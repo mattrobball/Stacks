@@ -65,13 +65,15 @@ the functor reflects monomorphisms.
 * [Stacks Project, Tag 098H](https://stacks.math.columbia.edu/tag/098H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type w} [Category.{v} C]
 
@@ -192,7 +194,7 @@ theorem isWeaklyContractible_of_clopenRefinements (J : GrothendieckTopology C)
         ProetaleWContractible.IsClopenDecompositionCover
           (fun i ↦ Q.obj (V i)) (fun i ↦ Q.map (f i)) ∧
         Sieve.ofArrows V f ∈ J U ∧ ∀ i, S.arrows (f i)) :
-    J.IsWeaklyContractible U := by
+    (IsWeaklyContractible J U) := by
   intro F G φ hφ
   exact surjective_sections_of_clopenRefinements J Q U hbot hmono href F G φ hφ
 
@@ -200,7 +202,7 @@ end CategoryTheory.GrothendieckTopology
 
 namespace ProetaleWContractible
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- A clopen decomposition cover of `X` transports along an isomorphism `X ≅ Y` to one of `Y`:
 the image of each composite is the preimage of the original image under the induced
@@ -233,7 +235,7 @@ Weak contractibility is a property of the object, so it transports along the can
 isomorphism of `T` with the spectrum of its ring of global sections, where Stacks 098H reads
 it back as w-contractibility of that ring. -/
 theorem isWContractible_of_isWeaklyContractible (T : Scheme.{u}) [IsAffine T]
-    (hW : Scheme.proetaleTopology.IsWeaklyContractible T) :
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible Scheme.proetaleTopology T)) :
     IsWContractible.{u, u} Γ(T, ⊤) := by
   let e : specOf Γ(T, ⊤) ≅ T := T.isoSpec.symm
   refine ((main_theorem Γ(T, ⊤)).out 2 1).mp fun F G φ hφ s ↦ ?_
@@ -251,6 +253,7 @@ theorem isWContractible_of_isWeaklyContractible (T : Scheme.{u}) [IsAffine T]
 end ProetaleWContractible
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open ProetaleWContractible
 
@@ -263,7 +266,7 @@ The refinement is produced for the spectrum of the ring of global sections by St
 transported along the canonical isomorphism with `T`; its members are open subschemes of `T`
 and therefore satisfy the size cutoff of the site. -/
 theorem exists_clopenRefinement_of_isWContractible (B : BigProetaleSite.{u}) (T : B.Scheme)
-    [IsAffine T.obj] (hW : IsWContractible.{u, u} Γ(T.obj, ⊤))
+    [AlgebraicGeometry.IsAffine T.obj] (hW : IsWContractible.{u, u} Γ(T.obj, ⊤))
     (S : Sieve T) (hS : S ∈ B.topology T) :
     ∃ (n : ℕ) (U : Fin n → B.Scheme) (f : (i : Fin n) → U i ⟶ T),
       IsClopenDecompositionCover (fun i ↦ (U i).obj) (fun i ↦ B.inclusion.map (f i)) ∧
@@ -272,15 +275,15 @@ theorem exists_clopenRefinement_of_isWContractible (B : BigProetaleSite.{u}) (T 
   let e : specOf Γ(T.obj, ⊤) ≅ T.obj := T.obj.isoSpec.symm
   obtain ⟨E, hE, hES⟩ := (B.mem_topology_iff S).mp hS
   have hAmb : Sieve.generate (E.map B.inclusion).presieve₀ ∈
-      Scheme.proetaleTopology T.obj :=
+      AlgebraicGeometry.Scheme.proetaleTopology T.obj :=
     Precoverage.generate_mem_toGrothendieck ((B.isProetaleCovering_iff ⟨T, E⟩).mp hE.1)
   obtain ⟨n, V, g, hdec, href⟩ :=
     everyProetaleCoverHasZariskiRefinement_of_wContractible Γ(T.obj, ⊤) hW
       ((Sieve.generate (E.map B.inclusion).presieve₀).pullback e.hom)
-      (Scheme.proetaleTopology.pullback_stable e.hom hAmb)
+      (AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable e.hom hAmb)
   have hdecT := IsClopenDecompositionCover.comp_iso e V g hdec
-  have hsize (i : Fin n) : (V i).size < B.cutoff := by
-    have : IsOpenImmersion (g i ≫ e.hom) := hdecT.openImmersion i
+  have hsize (i : Fin n) : (AlgebraicGeometry.Scheme.size (V i)) < B.cutoff := by
+    have : AlgebraicGeometry.IsOpenImmersion (g i ≫ e.hom) := hdecT.openImmersion i
     exact Scheme.size_lt_of_isOpenImmersion (g i ≫ e.hom) T.property
   let U : Fin n → B.Scheme := fun i ↦ ⟨V i, hsize i⟩
   let f : (i : Fin n) → U i ⟶ T := fun i ↦ B.inclusion.preimage
@@ -307,7 +310,7 @@ theorem exists_clopenRefinement_of_isWContractible (B : BigProetaleSite.{u}) (T 
 pro-étale covering generates a covering sieve. -/
 private theorem generate_presieve₀_mem_topology (B : BigProetaleSite.{u}) {T : B.Scheme}
     (E : PreZeroHypercover.{u + 1} T)
-    (h : (E.map B.inclusion).presieve₀ ∈ Scheme.proetalePrecoverage.coverings T.obj) :
+    (h : (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj) :
     Sieve.generate E.presieve₀ ∈ B.topology T := by
   refine Precoverage.generate_mem_toGrothendieck ?_
   rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
@@ -323,7 +326,7 @@ theorem BigProetaleSite.bot_mem_topology_of_isEmpty (B : BigProetaleSite.{u}) (Z
   refine Precoverage.generate_mem_toGrothendieck ?_
   change (⊥ : Presieve Z) ∈ B.precoverage.coverings Z
   rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_bot]
-  exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) (B.inclusion.obj Z)
+  exact AlgebraicGeometry.Scheme.bot_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) (B.inclusion.obj Z)
 
 /-- A finite family of morphisms of a chosen big pro-étale site whose images form a disjoint
 clopen cover of the target generates a covering sieve: the family is a Zariski covering of the
@@ -338,16 +341,16 @@ theorem BigProetaleSite.sieve_ofArrows_mem_topology_of_isClopenDecompositionCove
     { I₀ := ULift.{u + 1} (Fin n)
       X i := U i.down
       f i := f i.down }
-  let _ : MorphismProperty.ContainsIdentities @WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
-  have hZ : (E.map B.inclusion).presieve₀ ∈ Scheme.zariskiPrecoverage T.obj := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+  let _ : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
+  have hZ : (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage T.obj := by
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ hdec.openImmersion i.down⟩
     have hx : x ∈ ⋃ i, Set.range (B.inclusion.map (f i)).base :=
       (Set.ext_iff.mp hdec.cover x).mpr (Set.mem_univ x)
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hx
     exact ⟨ULift.up i, y, hy⟩
-  have hle : Scheme.zariskiPrecoverage ≤ Scheme.propQCPrecoverage @WeaklyEtale :=
-    Scheme.zariskiPrecoverage_le_propQCPrecoverage
+  have hle : AlgebraicGeometry.Scheme.zariskiPrecoverage ≤ AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale :=
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage
   have heq : E.presieve₀ = Presieve.ofArrows U f := by
     funext Y g
     exact propext ⟨fun ⟨i⟩ ↦ ⟨i.down⟩, fun ⟨i⟩ ↦ ⟨ULift.up i⟩⟩
@@ -364,8 +367,8 @@ theorem BigProetaleSite.isWeaklyContractible_of_clopenRefinements (B : BigProeta
       ∃ (n : ℕ) (U : Fin n → B.Scheme) (f : (i : Fin n) → U i ⟶ T),
         IsClopenDecompositionCover (fun i ↦ (U i).obj) (fun i ↦ B.inclusion.map (f i)) ∧
         ∀ i, S.arrows (f i)) :
-    B.topology.IsWeaklyContractible T := by
-  refine GrothendieckTopology.isWeaklyContractible_of_clopenRefinements B.topology B.inclusion T
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology T) := by
+  refine CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_clopenRefinements B.topology B.inclusion T
     B.bot_mem_topology_of_isEmpty (fun f hf ↦ B.inclusion.mono_of_mono_map hf) ?_
   intro S hS
   obtain ⟨n, U, f, hdec, href⟩ := h3 S hS
@@ -382,17 +385,17 @@ surjection of sheaves, which weak contractibility splits into a retraction of `A
 faithfully flat weakly étale `A → C` the base change `D → D ⊗_A C` is again one, so it is split
 by w-contractibility of `D`, and the two retractions compose to one of `A → C`. -/
 theorem BigProetaleSite.isWContractible_of_isWeaklyContractible (B : BigProetaleSite.{u})
-    (T : B.Scheme) [IsAffine T.obj] (h2 : B.topology.IsWeaklyContractible T) :
+    (T : B.Scheme) [AlgebraicGeometry.IsAffine T.obj] (h2 : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology T)) :
     IsWContractible.{u, u} Γ(T.obj, ⊤) := by
   classical
   let A := Γ(T.obj, ⊤)
-  let κ := T.obj.size
+  let κ := (AlgebraicGeometry.Scheme.size T.obj)
   have hκ : Cardinal.aleph0 ≤ κ := by
-    change Cardinal.aleph0 ≤ T.obj.size
+    change Cardinal.aleph0 ≤ (AlgebraicGeometry.Scheme.size T.obj)
     rw [Scheme.size_of_isAffine T.obj]
     exact le_max_left _ _
   have hA : Cardinal.mk A ≤ κ := by
-    change Cardinal.mk Γ(T.obj, ⊤) ≤ T.obj.size
+    change Cardinal.mk Γ(T.obj, ⊤) ≤ (AlgebraicGeometry.Scheme.size T.obj)
     rw [Scheme.size_of_isAffine T.obj]
     exact le_max_right _ _
   obtain ⟨D, hD, f₀, hff, hind, hwd, hDmk⟩ :=
@@ -408,36 +411,36 @@ theorem BigProetaleSite.isWContractible_of_isWeaklyContractible (B : BigProetale
   have hweak : Algebra.WeaklyEtale A D := Algebra.weaklyEtale_of_ind_etale
     (StacksDraft.indEtale_iff.mpr hindAlg)
   have hwe : IsWeaklyEtale A D := (Algebra.weaklyEtale_iff A D).mp hweak
-  have hDsize : (Spec (CommRingCat.of D)).size ≤ Cardinal.proetaleBound κ := by
+  have hDsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of D))) ≤ Cardinal.proetaleBound κ := by
     rw [Scheme.size_Spec]
     refine max_le ?_ (hDmk.trans (le_max_left _ _))
     exact hκ.trans ((Cardinal.self_le_power κ Cardinal.one_le_aleph0).trans
       ((le_max_left _ _).trans (le_max_right _ _)))
-  let V : B.Scheme := ⟨Spec (CommRingCat.of D), B.closed_under_proetaleBound T.property hDsize⟩
-  let e : Spec A ≅ T.obj := T.obj.isoSpec.symm
+  let V : B.Scheme := ⟨AlgebraicGeometry.Spec (CommRingCat.of D), B.closed_under_proetaleBound T.property hDsize⟩
+  let e : AlgebraicGeometry.Spec A ≅ T.obj := T.obj.isoSpec.symm
   let r : A ⟶ CommRingCat.of D := CommRingCat.ofHom (algebraMap A D)
-  let g₀ : V.obj ⟶ T.obj := Spec.map r ≫ e.hom
+  let g₀ : V.obj ⟶ T.obj := AlgebraicGeometry.Spec.map r ≫ e.hom
   let g : V ⟶ T := B.inclusion.preimage g₀
   have hg : B.inclusion.map g = g₀ := B.inclusion.map_preimage _
   have hffr : r.hom.FaithfullyFlat := RingHom.faithfullyFlat_algebraMap_iff.mpr hff
-  have hflat : Flat (Spec.map r) := ((flat_and_surjective_SpecMap_iff r).mpr hffr).1
-  have hsurjr : Surjective (Spec.map r) := ((flat_and_surjective_SpecMap_iff r).mpr hffr).2
-  have hdiag : Flat (pullback.diagonal (Spec.map r)) := by
-    change Flat (pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap A D))))
-    rw [diagonal_SpecMap A D]
-    have hm : Flat (Spec.map (CommRingCat.ofHom
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map r) := ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff r).mpr hffr).1
+  have hsurjr : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map r) := ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff r).mpr hffr).2
+  have hdiag : AlgebraicGeometry.Flat (pullback.diagonal (AlgebraicGeometry.Spec.map r)) := by
+    change AlgebraicGeometry.Flat (pullback.diagonal (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D))))
+    rw [AlgebraicGeometry.diagonal_SpecMap A D]
+    have hm : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.lmul' A (S := D)).toRingHom)) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Flat)]
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]
       exact hwe.2
     exact MorphismProperty.comp_mem _ _ _ hm inferInstance
-  have hwer : WeaklyEtale (Spec.map r) := ⟨hflat, hdiag⟩
-  have hweg : WeaklyEtale g₀ := by
-    change WeaklyEtale (Spec.map r ≫ e.hom); infer_instance
-  have hsurjg : Surjective g₀ := by
-    change Surjective (Spec.map r ≫ e.hom); infer_instance
-  have hqcg : QuasiCompact g₀ := quasiCompact_of_compactSpace _
-  have hsing : Presieve.singleton g₀ ∈ Scheme.proetalePrecoverage.coverings T.obj :=
-    Scheme.Hom.singleton_mem_propQCPrecoverage hweg
+  have hwer : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map r) := ⟨hflat, hdiag⟩
+  have hweg : AlgebraicGeometry.WeaklyEtale g₀ := by
+    change AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map r ≫ e.hom); infer_instance
+  have hsurjg : AlgebraicGeometry.Surjective g₀ := by
+    change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map r ≫ e.hom); infer_instance
+  have hqcg : AlgebraicGeometry.QuasiCompact g₀ := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have hsing : Presieve.singleton g₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj :=
+    AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage hweg
   let I : Type (u + 1) := ULift.{u + 1} Unit
   let E : PreZeroHypercover.{u + 1} T :=
     { I₀ := I
@@ -446,7 +449,7 @@ theorem BigProetaleSite.isWContractible_of_isWeaklyContractible (B : BigProetale
   have hcover : Sieve.ofArrows (fun _ : I ↦ V) (fun _ ↦ g) ∈ B.topology T := by
     refine generate_presieve₀_mem_topology B E ?_
     change Presieve.ofArrows (fun _ : I ↦ B.inclusion.obj V) (fun _ ↦ B.inclusion.map g) ∈
-      Scheme.proetalePrecoverage.coverings (B.inclusion.obj T)
+      AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (B.inclusion.obj T)
     rw [hg, Presieve.ofArrows_of_unique]
     exact hsing
   let J := B.topology
@@ -468,11 +471,11 @@ theorem BigProetaleSite.isWContractible_of_isWeaklyContractible (B : BigProetale
       simp only [yoneda_map_app]; rfl
     rw [hpsh, happ] at hs
     exact hs
-  have hsAmb : B.inclusion.map s ≫ Spec.map r ≫ e.hom = 𝟙 T.obj := by
+  have hsAmb : B.inclusion.map s ≫ AlgebraicGeometry.Spec.map r ≫ e.hom = 𝟙 T.obj := by
     have hmap := congrArg B.inclusion.map hs'
     rw [Functor.map_comp, hg] at hmap
     simpa [g₀, Category.assoc] using hmap
-  have hs0 : (e.hom ≫ B.inclusion.map s) ≫ Spec.map r = 𝟙 _ := by
+  have hs0 : (e.hom ≫ B.inclusion.map s) ≫ AlgebraicGeometry.Spec.map r = 𝟙 _ := by
     apply (cancel_mono e.hom).1
     simpa only [Category.assoc, Category.id_comp, Category.comp_id] using
       congrArg (fun q ↦ e.hom ≫ q) hsAmb
@@ -495,9 +498,9 @@ object of the site; every covering sieve of `T` is refined by a finite family of
 site whose images form a disjoint clopen cover of `T`. -/
 @[stacks 098H]
 theorem isWContractible_globalSections_tfae (B : BigProetaleSite.{u}) (T : B.Scheme)
-    [IsAffine T.obj] :
+    [AlgebraicGeometry.IsAffine T.obj] :
     [IsWContractible.{u, u} Γ(T.obj, ⊤),
-      B.topology.IsWeaklyContractible T,
+      (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology T),
       ∀ S : Sieve T, S ∈ B.topology T →
         ∃ (n : ℕ) (U : Fin n → B.Scheme) (f : (i : Fin n) → U i ⟶ T),
           IsClopenDecompositionCover (fun i ↦ (U i).obj) (fun i ↦ B.inclusion.map (f i)) ∧
@@ -511,3 +514,4 @@ theorem isWContractible_globalSections_tfae (B : BigProetaleSite.{u}) (T : B.Sch
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -34,7 +34,7 @@ pullback along a morphism of ringed spaces preserves this property.
 universe u
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.SheafOfModules
 

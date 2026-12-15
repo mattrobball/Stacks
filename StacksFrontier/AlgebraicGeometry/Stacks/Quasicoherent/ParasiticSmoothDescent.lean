@@ -71,15 +71,17 @@ literally the sections of `ℱ` at `f j (x)`.
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth morphism of the site through a prescribed point, along which a flat object lifts
 to a flat object.**
@@ -98,10 +100,10 @@ theorem exists_flatObject_lift_of_isSmooth_at_point
     (z : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS U))
     (hz : AlgebraicStacks.pointsMap B S hS (fibreObjectStackMap B S hS 𝒴 U y) z ∈
       Set.range (AlgebraicStacks.pointsMap B S hS f)) :
-    ∃ (T : B.Schemes) (m : T ⟶ U.left), Smooth (B.inclusion.map m) ∧
+    ∃ (T : B.Schemes) (m : T ⟶ U.left), AlgebraicGeometry.Smooth (B.inclusion.map m) ∧
       pointsHomeomorphScheme B S hS U z ∈ Set.range (B.inclusion.map m) ∧
       ∃ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x ∧
-        ∃ α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val,
+        ∃ α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val,
           𝒴.val.val.p.IsHomLift
             (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
   classical
@@ -110,14 +112,14 @@ theorem exists_flatObject_lift_of_isSmooth_at_point
     fibreObjectStackMap B S hS 𝒴 (𝒴.val.val.p.obj y) (Functor.Fiber.mk rfl)
   let Y : schemeFibredCategory B S hS (𝒴.val.val.p.obj y) ⟶ 𝒴.val := b.hom
   have hb : AlgebraicStacks.IsFlat B S hS b := isFlat_fibreObjectStackMap B S hS y hy
-  let P : Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  let P : CategoryTheory.Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b f
   have hPsm : AlgebraicStacks.IsSmooth B S hS P.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS f b P hP hsm
   have hPsnd : AlgebraicStacks.IsFlat B S hS P.snd :=
     AlgebraicStacks.isFlat_baseChange B S hS b f P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hb
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hb
   obtain ⟨V, c, hcsm, hcsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
   have hwsm : AlgebraicStacks.IsSmooth B S hS (c ≫ P.fst) :=
     AlgebraicStacks.isSmooth_comp B S hS c P.fst hcsm hPsm
@@ -154,12 +156,12 @@ theorem exists_flatObject_lift_of_isSmooth_at_point
     hsndflat ⟨Over.mk (𝟙 V), flatObject_schemeStack_id.{u, w} B S hS V⟩, ?_⟩
   obtain ⟨α, hα⟩ := exists_isHomLift_twoCellFibreLift 𝒳.val.val.p 𝒴.val.val.p
     (Functor.Fiber.mk (a := y) rfl) q f.hom.hom (c ≫ P.snd).hom.hom
-    (Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk rfl))
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk rfl)
       (Over.mk (𝟙 (𝒴.val.val.p.obj y)))).φ
-    ((Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    ((CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk rfl)
       (Over.mk (𝟙 (𝒴.val.val.p.obj y)))).isStronglyCartesian.toIsHomLift)
     ((Bicategory.whiskerLeft c P.iso.inv).hom.hom ≫
@@ -203,7 +205,7 @@ theorem isParasitic_of_isSmooth_jointlySurjective {J : Type v}
     exact map_zero _
   have key : ∀ pt : B.inclusion.obj (𝒴.val.val.p.obj y).left,
       ∃ (W : B.Schemes) (e : W ⟶ (𝒴.val.val.p.obj y).left),
-        Etale (B.inclusion.map e) ∧ pt ∈ Set.range (B.inclusion.map e) ∧
+        AlgebraicGeometry.Etale (B.inclusion.map e) ∧ pt ∈ Set.range (B.inclusion.map e) ∧
           ∃ (z : 𝒴.val.val.obj) (β : z ⟶ y),
             𝒴.val.val.p.IsHomLift
               (overHomMk B S hS e) β ∧
@@ -226,12 +228,12 @@ theorem isParasitic_of_isSmooth_jointlySurjective {J : Type v}
       (pointsHomeomorphScheme B S hS (𝒴.val.val.p.obj y)).apply_symm_apply pt] at hmhit
     obtain ⟨R, c, hce, hcpt⟩ := Space.exists_etale_site_factorisation_of_smooth B S hS
       (overHomMk B S hS m) hmsm pt hmhit
-    have hxbase : 𝒴.val.val.p.obj ((CatFiberedInGroupoids.homFunctor (f j).hom).obj x) =
+    have hxbase : 𝒴.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj x) =
         Over.mk (m ≫ (𝒴.val.val.p.obj y).hom) :=
       IsHomLift.domain_eq 𝒴.val.val.p
         (overHomMk B S hS m) α
     obtain ⟨z', ρ, hρ⟩ := 𝒴.val.isFiberedInGroupoids.exists_lift c
-      ((CatFiberedInGroupoids.homFunctor (f j).hom).obj x) hxbase
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj x) hxbase
     refine ⟨R.left,
       (c ≫ (overHomMk B S hS m)).left, hce, hcpt, z', ρ ≫ α, ?_, ?_⟩
     · exact isHomLift_homMk_left B S hS 𝒴.val.val.p _ (ρ ≫ α)
@@ -243,7 +245,7 @@ theorem isParasitic_of_isSmooth_jointlySurjective {J : Type v}
       ∃ (I : Type (u + 1)) (W : I → B.Schemes)
         (e : ∀ i, W i ⟶ (𝒴.val.val.p.obj y).left) (z : I → 𝒴.val.val.obj)
         (β : ∀ i, z i ⟶ y),
-        (∀ i, Etale (B.inclusion.map (e i))) ∧
+        (∀ i, AlgebraicGeometry.Etale (B.inclusion.map (e i))) ∧
           (∀ pt : B.inclusion.obj (𝒴.val.val.p.obj y).left,
               ∃ i, pt ∈ Set.range (B.inclusion.map (e i))) ∧
             (∀ i, 𝒴.val.val.p.IsHomLift
@@ -286,3 +288,4 @@ theorem isParasitic_of_isSmooth_jointlySurjective {J : Type v}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -39,10 +39,10 @@ the quotient maps `M → M/IⁿM`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -28,17 +28,19 @@ that need imports beyond those of that module.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A quasi-coherent module in a single degree -/
 
@@ -60,3 +62,4 @@ end RationalSingularitySituation
 end AlgebraicGeometry
 
 end
+end Stacks

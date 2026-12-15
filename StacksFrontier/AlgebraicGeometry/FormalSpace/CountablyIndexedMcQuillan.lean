@@ -57,11 +57,13 @@ refinement, and is stated for an arbitrary set-valued system.
 * [Stacks Project, Tag 0AII](https://stacks.math.columbia.edu/tag/0AII)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -111,12 +113,12 @@ private theorem exists_compatible_family_eq
   exact hyx.symm.trans hya
 
 /-- A thickening of an affine scheme is surjective on global sections. -/
-private theorem surjective_appTop_of_isThickening {Y Z : Scheme.{u}} [IsAffine Z] {i : Y ⟶ Z}
+private theorem surjective_appTop_of_isThickening {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] {i : Y ⟶ Z}
     (hi : Stacks.Thickenings.IsThickening i) : Function.Surjective i.appTop :=
   have := hi.1
-  (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
+  (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 0AIK**, item (6). A countably indexed affine formal algebraic space
 is McQuillan: it has a presentation by affine thickenings all of whose section-ring projections
@@ -153,9 +155,9 @@ theorem hasSomeSurjectivePresentation_of_isCountablyIndexed {X : FppfSheaf B S h
 
 /-- The ideal of a thickening of a quasi-compact scheme by an affine one consists of nilpotent
 global sections. -/
-theorem locallyNilpotent_ker_appTop_of_isThickening {Y Z : Scheme.{u}} [CompactSpace Z]
+theorem locallyNilpotent_ker_appTop_of_isThickening {Y Z : AlgebraicGeometry.Scheme.{u}} [CompactSpace Z]
     {i : Y ⟶ Z} (hi : Stacks.Thickenings.IsThickening i) :
-    (RingHom.ker i.appTop.hom).LocallyNilpotent :=
+    (Ideal.LocallyNilpotent (RingHom.ker i.appTop.hom)) :=
   fun _ ha ↦ hi.isNilpotent_of_mem_ker_appTop_of_compactSpace ha
 
 /-- A countably indexed affine formal algebraic space is the formal spectrum of the limit of
@@ -181,7 +183,7 @@ theorem exists_quotientSystem_of_isCountablyIndexed {X : FppfSheaf B S hS}
     hD (homOfLE (Nat.le_succ n))
   have hsurj (n : ℕ) : Function.Surjective (t n) :=
     surjective_appTop_of_isThickening (hthick n)
-  have hnil (n : ℕ) : (RingHom.ker (t n)).LocallyNilpotent :=
+  have hnil (n : ℕ) : (Ideal.LocallyNilpotent (RingHom.ker (t n))) :=
     locallyNilpotent_ker_appTop_of_isThickening (hthick n)
   refine ⟨TopologicalRing.SequentialLimit t, inferInstance, inferInstance, inferInstance,
     inferInstance, ?_⟩
@@ -219,3 +221,4 @@ theorem isPresentingRing_of_isCountablyIndexed {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

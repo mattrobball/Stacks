@@ -22,26 +22,28 @@ invariance of the module-theoretic Fitting ideal under a linear equivalence.
 * [Stacks Project, Tag 0C3D](https://stacks.math.columbia.edu/tag/0C3D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Isomorphic quasi-coherent modules of finite type on a scheme have equal `k`-th Fitting ideal
 sheaves, for every integer `k`. -/
-theorem fittingIdeal_congr {X : Scheme.{u}} {F G : X.Modules} [F.IsFiniteType]
+theorem fittingIdeal_congr {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} [F.IsFiniteType]
     [F.IsQuasicoherent] [G.IsFiniteType] [G.IsQuasicoherent] (e : F ≅ G) (k : ℤ) :
     fittingIdeal F k = fittingIdeal G k :=
   fittingIdeal_eq_of_iso e k
 
 /-- Isomorphic quasi-coherent modules of finite type on a scheme have equal `r`-th ℕ-indexed
 Fitting ideal sheaves, for every natural number `r`. -/
-theorem fittingIdealOfNat_congr {X : Scheme.{u}} {F G : X.Modules} [F.IsFiniteType]
+theorem fittingIdealOfNat_congr {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} [F.IsFiniteType]
     [F.IsQuasicoherent] [G.IsFiniteType] [G.IsQuasicoherent] (e : F ≅ G) (r : ℕ) :
     fittingIdealOfNat F r = fittingIdealOfNat G r :=
   fittingIdeal_congr e (r : ℤ)
@@ -51,3 +53,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

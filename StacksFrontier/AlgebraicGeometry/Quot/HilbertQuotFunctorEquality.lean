@@ -69,19 +69,21 @@ assumption of Situation 0CZY in which Stacks 0D00 is stated.
 * [Stacks Project, Tag 0D01](https://stacks.math.columbia.edu/tag/0D01)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 variable (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
   (T : SchemesOverPresheaf B S hS Y)
@@ -286,3 +288,4 @@ theorem exists_hilbertPresheafIso_quotSitePresheaf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

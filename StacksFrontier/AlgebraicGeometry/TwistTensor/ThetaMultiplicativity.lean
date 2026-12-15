@@ -156,7 +156,7 @@ attribute [local instance_reducible] Stacks.SheafOfModules.TensorSheafification.
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.RelativeVeryAmple
 open Stacks.SheafOfModules.TensorSheafification
@@ -188,7 +188,7 @@ unitors differ by `AlgebraicGeometry.SheafOfModules.unitIso` whiskered into the 
 The mirror of `AlgebraicGeometry.leftUnitor_sheafOfModulesMonoidal_hom`, which is stated on a
 site; `AlgebraicGeometry.rightUnitor_sheafOfModulesMonoidal_hom` is this statement for the
 modules of a scheme. -/
-theorem rightUnitor_monoidalCategory_hom (M : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem rightUnitor_monoidalCategory_hom (M : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (MonoidalCategoryStruct.rightUnitor (self :=
         (Stacks.SheafOfModules.monoidalCategory 𝒪 h𝒪).toMonoidalCategoryStruct) M).hom =
       M ◁ (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv ≫ (ρ_ M).hom := by
@@ -374,14 +374,14 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 /-- The strict monoidal structure of Stacks Tag 01CA, as a `MonoidalCategoryStruct`, so that its
 structural morphisms can be named while the localized structure is the one in scope. -/
-abbrev strStruct : MonoidalCategoryStruct (SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :=
+abbrev strStruct : MonoidalCategoryStruct (SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :=
   (Stacks.SheafOfModules.Strict.monoidalCategory 𝒪 h𝒪).toMonoidalCategoryStruct
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategory
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The tensor product of the strict structure is the tensor product sheaf of Stacks Tag 01CA. -/
-theorem strStruct_tensorObj (A B : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem strStruct_tensorObj (A B : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     MonoidalCategoryStruct.tensorObj (self := strStruct 𝒪 h𝒪) A B =
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪) (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj
@@ -393,8 +393,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 conjugated by the comparison isomorphism. This is
 `Stacks.SheafOfModules.Strict.whiskerRight_eq`, read with the other localized structure in
 scope. -/
-theorem str_whiskerRight {A A' : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)} (f : A ⟶ A')
-    (Z : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem str_whiskerRight {A A' : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (f : A ⟶ A')
+    (Z : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪) f Z =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A Z).inv ≫ f ▷ Z ≫
         (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A' Z).hom :=
@@ -403,8 +403,8 @@ theorem str_whiskerRight {A A' : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)}
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Left whiskering in the strict structure is left whiskering in the localized one**,
 conjugated by the comparison isomorphism. -/
-theorem str_whiskerLeft (A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪))
-    {B B' : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)} (g : B ⟶ B') :
+theorem str_whiskerLeft (A : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+    {B B' : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (g : B ⟶ B') :
     MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) A g =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A B).inv ≫ A ◁ g ≫
         (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A B').hom :=
@@ -413,7 +413,7 @@ theorem str_whiskerLeft (A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪))
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The associator of the strict structure is the localized associator**, conjugated by the
 comparison isomorphism on both sides. -/
-theorem str_associator (A B E : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem str_associator (A B E : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (MonoidalCategoryStruct.associator (self := strStruct 𝒪 h𝒪) A B E).hom =
       ((Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -434,19 +434,19 @@ comparison isomorphism. Unlike the associator and the two whiskerings, this is *
 unitor of `Stacks.SheafInternalHom.monoidalCategory`: the unit objects of the two localizations
 differ, and `AlgebraicGeometry.leftUnitor_sheafOfModulesMonoidal_hom` is what carries one to the
 other. -/
-theorem str_leftUnitor (A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem str_leftUnitor (A : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (MonoidalCategoryStruct.leftUnitor (self := strStruct 𝒪 h𝒪) A).hom =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪
-          (_root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) A).inv ≫ (λ_ A).hom :=
+          (_root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) A).inv ≫ (λ_ A).hom :=
   rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Right whiskering a morphism into the unit object, followed by the left unitor of the strict
 structure**: the two inner comparison isomorphisms cancel, so only the outer one survives. The
 objects are variables here, which is what lets the cancellation be done by `rw` at all. -/
-theorem str_whiskerRight_leftUnitor {A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)}
-    (g : A ⟶ _root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪))
-    (Z : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem str_whiskerRight_leftUnitor {A : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
+    (g : A ⟶ _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+    (Z : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪) g Z ≫
         (MonoidalCategoryStruct.leftUnitor (self := strStruct 𝒪 h𝒪) Z).hom =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A Z).inv ≫ g ▷ Z ≫ (λ_ Z).hom := by
@@ -457,19 +457,19 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 the comparison isomorphism. As for the left unitor, this is *not* the right unitor of
 `Stacks.SheafInternalHom.monoidalCategory`, and `rightUnitor_monoidalCategory_hom` is what carries
 one to the other. -/
-theorem str_rightUnitor (A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
+theorem str_rightUnitor (A : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (MonoidalCategoryStruct.rightUnitor (self := strStruct 𝒪 h𝒪) A).hom =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 A
-          (_root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪))).inv ≫ (ρ_ A).hom :=
+          (_root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))).inv ≫ (ρ_ A).hom :=
   rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Whiskering a morphism into the unit object on the left, followed by the right unitor of the
 strict structure**: as in `str_whiskerRight_leftUnitor` the two inner comparison isomorphisms
 cancel, so only the outer one survives. -/
-theorem str_whiskerLeft_rightUnitor (Z : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪))
-    {A : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)}
-    (g : A ⟶ _root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) :
+theorem str_whiskerLeft_rightUnitor (Z : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+    {A : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
+    (g : A ⟶ _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) Z g ≫
         (MonoidalCategoryStruct.rightUnitor (self := strStruct 𝒪 h𝒪) Z).hom =
       (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 Z A).inv ≫ Z ◁ g ≫ (ρ_ Z).hom := by
@@ -477,9 +477,9 @@ theorem str_whiskerLeft_rightUnitor (Z : SheafOfModules.{u} (structureSheaf 𝒪
 
 section Powers
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
-variable (L : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) [IsInvertible 𝒪 h𝒪 L]
+variable (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) [AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- The addition law of the tensor powers, retyped at `Stacks.SheafOfModules.monoidalCategory`.
 The body is `AlgebraicGeometry.SheafOfModules.tensorPowAddIso`, which is typed at
@@ -487,31 +487,31 @@ The body is `AlgebraicGeometry.SheafOfModules.tensorPowAddIso`, which is typed a
 keeps a composite with the comparison isomorphism type-correct at the transparency the
 simplifier checks its congruences at. -/
 def addIsoLoc (n m : ℤ) :
-    tensorPow 𝒪 h𝒪 L n ⊗ tensorPow 𝒪 h𝒪 L m ≅ tensorPow 𝒪 h𝒪 L (n + m) :=
-  tensorPowAddIso 𝒪 h𝒪 L n m
+    AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n ⊗ AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L m ≅ AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (n + m) :=
+  AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L n m
 
 /-- **The addition law with the tensor product sheaf as source is the localized addition law**,
 precomposed with the comparison isomorphism. This is the definition of
 `AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf`, read through `tensorIso_eq`. -/
 theorem addIsoSheaf_hom (n m : ℤ) :
-    (tensorPowAddIsoSheaf 𝒪 h𝒪 L n m).hom =
-      (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 (tensorPow 𝒪 h𝒪 L n) (tensorPow 𝒪 h𝒪 L m)).inv ≫
+    (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L n m).hom =
+      (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪 (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L m)).inv ≫
         (addIsoLoc 𝒪 h𝒪 L n m).hom :=
   congrArg (fun φ => φ ≫ (addIsoLoc 𝒪 h𝒪 L n m).hom)
-    (congrArg Iso.inv (tensorIso_eq 𝒪 h𝒪 (tensorPow 𝒪 h𝒪 L n) (tensorPow 𝒪 h𝒪 L m)))
+    (congrArg Iso.inv (tensorIso_eq 𝒪 h𝒪 (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L m)))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The associativity constraint of the addition law at the localized structure, read at the
 retyping `addIsoLoc`. -/
 theorem loc_addIso_assoc (a b c : ℕ) :
-    (addIsoLoc 𝒪 h𝒪 L (a : ℤ) (b : ℤ)).hom ▷ tensorPow 𝒪 h𝒪 L (c : ℤ) ≫
+    (addIsoLoc 𝒪 h𝒪 L (a : ℤ) (b : ℤ)).hom ▷ AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (c : ℤ) ≫
         (addIsoLoc 𝒪 h𝒪 L ((a : ℤ) + (b : ℤ)) (c : ℤ)).hom =
-      (α_ (tensorPow 𝒪 h𝒪 L (a : ℤ)) (tensorPow 𝒪 h𝒪 L (b : ℤ))
-          (tensorPow 𝒪 h𝒪 L (c : ℤ))).hom ≫
-        tensorPow 𝒪 h𝒪 L (a : ℤ) ◁ (addIsoLoc 𝒪 h𝒪 L (b : ℤ) (c : ℤ)).hom ≫
+      (α_ (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ)) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (b : ℤ))
+          (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (c : ℤ))).hom ≫
+        AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ) ◁ (addIsoLoc 𝒪 h𝒪 L (b : ℤ) (c : ℤ)).hom ≫
           (addIsoLoc 𝒪 h𝒪 L (a : ℤ) ((b : ℤ) + (c : ℤ))).hom ≫
-            (tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.add_assoc a b c).symm).hom :=
-  congrArg Iso.hom (tensorPowAddIso_assoc_natCast 𝒪 h𝒪 L a b c)
+            (AlgebraicGeometry.SheafOfModules.tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.add_assoc a b c).symm).hom :=
+  congrArg Iso.hom (AlgebraicGeometry.SheafOfModules.tensorPowAddIso_assoc_natCast 𝒪 h𝒪 L a b c)
 
 /-- **The associativity constraint on the multiplication of tensor powers, with the tensor
 product sheaf of Stacks Tag 01CA as source**, in nonnegative degree, against the associator of
@@ -520,14 +520,14 @@ the comparison isomorphism, where the constraint is
 `AlgebraicGeometry.SheafOfModules.tensorPowAddIso_assoc_natCast`. -/
 theorem addIsoSheaf_assoc (a b c : ℕ) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪)
-          (tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) (b : ℤ)).hom (tensorPow 𝒪 h𝒪 L (c : ℤ)) ≫
-        (tensorPowAddIsoSheaf 𝒪 h𝒪 L ((a : ℤ) + (b : ℤ)) (c : ℤ)).hom =
-      (MonoidalCategoryStruct.associator (self := strStruct 𝒪 h𝒪) (tensorPow 𝒪 h𝒪 L (a : ℤ))
-          (tensorPow 𝒪 h𝒪 L (b : ℤ)) (tensorPow 𝒪 h𝒪 L (c : ℤ))).hom ≫
-        MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (tensorPow 𝒪 h𝒪 L (a : ℤ))
-            (tensorPowAddIsoSheaf 𝒪 h𝒪 L (b : ℤ) (c : ℤ)).hom ≫
-          (tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) ((b : ℤ) + (c : ℤ))).hom ≫
-            (tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.add_assoc a b c).symm).hom := by
+          (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) (b : ℤ)).hom (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (c : ℤ)) ≫
+        (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L ((a : ℤ) + (b : ℤ)) (c : ℤ)).hom =
+      (MonoidalCategoryStruct.associator (self := strStruct 𝒪 h𝒪) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ))
+          (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (b : ℤ)) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (c : ℤ))).hom ≫
+        MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ))
+            (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L (b : ℤ) (c : ℤ)).hom ≫
+          (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) ((b : ℤ) + (c : ℤ))).hom ≫
+            (AlgebraicGeometry.SheafOfModules.tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.add_assoc a b c).symm).hom := by
   simp only [addIsoSheaf_hom 𝒪 h𝒪 L]
   exact assoc_conj_square (str_whiskerRight 𝒪 h𝒪 _ _) (str_associator 𝒪 h𝒪 _ _ _)
     (str_whiskerLeft 𝒪 h𝒪 _ _) (loc_addIso_assoc 𝒪 h𝒪 L a b c)
@@ -537,8 +537,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 the two unit objects: `tensorPowZeroIso` is `AlgebraicGeometry.SheafOfModules.unitIso` by
 definition, so the two cancel. -/
 theorem tensorPowZeroIso_hom_comp_unitIso_inv :
-    (tensorPowZeroIso 𝒪 h𝒪 L).hom ≫ (unitIso 𝒪 h𝒪).inv = 𝟙 (tensorPow 𝒪 h𝒪 L 0) :=
-  (tensorPowZeroIso 𝒪 h𝒪 L).hom_inv_id
+    (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom ≫ (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv = 𝟙 (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L 0) :=
+  (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom_inv_id
 
 /-- **The left unit constraint of the addition law with the tensor product sheaf as source**:
 multiplication by `L ^⊗ 0` on the left is the left unitor of the strict monoidal structure of
@@ -551,21 +551,21 @@ objects of the two localizations are matched by
 `AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_left_natCast`. -/
 theorem addIsoSheaf_zero_left (b : ℕ) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪)
-          (tensorPowZeroIso 𝒪 h𝒪 L).hom (tensorPow 𝒪 h𝒪 L (b : ℤ)) ≫
+          (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (b : ℤ)) ≫
         (MonoidalCategoryStruct.leftUnitor (self := strStruct 𝒪 h𝒪)
-          (tensorPow 𝒪 h𝒪 L (b : ℤ))).hom =
-      (tensorPowAddIsoSheaf 𝒪 h𝒪 L ((0 : ℕ) : ℤ) (b : ℤ)).hom ≫
-        (tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.zero_add b)).hom := by
-  have hzl := congrArg Iso.hom (tensorPowAddIso_zero_left_natCast 𝒪 h𝒪 L b)
+          (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (b : ℤ))).hom =
+      (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L ((0 : ℕ) : ℤ) (b : ℤ)).hom ≫
+        (AlgebraicGeometry.SheafOfModules.tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.zero_add b)).hom := by
+  have hzl := congrArg Iso.hom (AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_left_natCast 𝒪 h𝒪 L b)
   rw [Iso.trans_hom] at hzl
   rw [addIsoSheaf_hom, str_whiskerRight_leftUnitor,
-    _root_.AlgebraicGeometry.leftUnitor_sheafOfModulesMonoidal_hom, ← hzl]
+    leftUnitor_sheafOfModulesMonoidal_hom, ← hzl]
   refine Eq.trans (congrArg (fun z ↦ (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪
-      (tensorPow 𝒪 h𝒪 L 0) (tensorPow 𝒪 h𝒪 L (b : ℤ))).inv ≫ z)
-    (whiskerRight_comp_cancel (tensorPowZeroIso 𝒪 h𝒪 L).hom (unitIso 𝒪 h𝒪).inv
+      (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L 0) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (b : ℤ))).inv ≫ z)
+    (whiskerRight_comp_cancel (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv
       (tensorPowZeroIso_hom_comp_unitIso_inv 𝒪 h𝒪 L)
-      ((tensorPowAddIso 𝒪 h𝒪 L ((0 : ℕ) : ℤ) (b : ℤ)).hom ≫
-        (tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.zero_add b)).hom))) ?_
+      ((AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L ((0 : ℕ) : ℤ) (b : ℤ)).hom ≫
+        (AlgebraicGeometry.SheafOfModules.tensorPowNatCongrIso 𝒪 h𝒪 L (Nat.zero_add b)).hom))) ?_
   exact (Category.assoc _ _ _).symm
 
 /-- **The right unit constraint of the addition law with the tensor product sheaf as source**:
@@ -578,18 +578,18 @@ objects of the two localizations and
 `AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_right_natCast` — which carries no
 transport, the degrees `a + 0` and `a` being the same — as the input. -/
 theorem addIsoSheaf_zero_right (a : ℕ) :
-    MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (tensorPow 𝒪 h𝒪 L (a : ℤ))
-          (tensorPowZeroIso 𝒪 h𝒪 L).hom ≫
+    MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ))
+          (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom ≫
         (MonoidalCategoryStruct.rightUnitor (self := strStruct 𝒪 h𝒪)
-          (tensorPow 𝒪 h𝒪 L (a : ℤ))).hom =
-      (tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) ((0 : ℕ) : ℤ)).hom := by
-  have hzr := congrArg Iso.hom (tensorPowAddIso_zero_right_natCast 𝒪 h𝒪 L a)
+          (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ))).hom =
+      (AlgebraicGeometry.SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L (a : ℤ) ((0 : ℕ) : ℤ)).hom := by
+  have hzr := congrArg Iso.hom (AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_right_natCast 𝒪 h𝒪 L a)
   rw [addIsoSheaf_hom, str_whiskerLeft_rightUnitor, rightUnitor_monoidalCategory_hom, ← hzr]
   exact congrArg (fun z ↦ (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪
-      (tensorPow 𝒪 h𝒪 L (a : ℤ)) (tensorPow 𝒪 h𝒪 L 0)).inv ≫ z)
-    (whiskerLeft_comp_cancel (tensorPow 𝒪 h𝒪 L (a : ℤ)) (tensorPowZeroIso 𝒪 h𝒪 L).hom
-      (unitIso 𝒪 h𝒪).inv (tensorPowZeroIso_hom_comp_unitIso_inv 𝒪 h𝒪 L)
-      (tensorPowAddIso 𝒪 h𝒪 L (a : ℤ) ((0 : ℕ) : ℤ)).hom)
+      (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ)) (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L 0)).inv ≫ z)
+    (whiskerLeft_comp_cancel (AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L (a : ℤ)) (AlgebraicGeometry.SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom
+      (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv (tensorPowZeroIso_hom_comp_unitIso_inv 𝒪 h𝒪 L)
+      (AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L (a : ℤ) ((0 : ℕ) : ℤ)).hom)
 
 end Powers
 

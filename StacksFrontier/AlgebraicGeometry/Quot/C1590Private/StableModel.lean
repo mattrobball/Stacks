@@ -60,17 +60,19 @@ which is unconditionally stable under base change.
 * [Stacks Project, Tag 0E7Q](https://stacks.math.columbia.edu/tag/0E7Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -218,3 +220,4 @@ theorem IsStableModel.of_hom {g : ℕ} {X Y X' Y' : CurveFamily B hZ} {b : X.bas
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

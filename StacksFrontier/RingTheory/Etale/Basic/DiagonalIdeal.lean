@@ -34,6 +34,7 @@ left factor (`Algebra.TensorProduct.leftAlgebra`). For `n = 0` both sides are th
 * [StacksProject 0H93](https://stacks.math.columbia.edu/tag/0H93)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x y
@@ -43,6 +44,7 @@ open scoped TensorProduct
 /-! ### Powers of the diagonal ideal under a formally étale extension -/
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-! #### Base change and quotients -/
 
@@ -395,3 +397,4 @@ end Statement
 end KaehlerDifferential
 
 end
+end Stacks

@@ -16,6 +16,7 @@ anticommutation with wedging by forms of the base, and the fact that the Cartan 
 base change map factors through it (using assumptions (5)-(7) of Tag 07Q1).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct DirectSum
@@ -793,3 +794,4 @@ theorem cartanRemainder_mem_range
 end Crystalline
 
 end
+end Stacks

@@ -48,11 +48,13 @@ defines; it is `private` to this module for that reason.
 -/
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w
 
 /-- A finite-length module as an object of the groupoid of finite-length modules. -/
@@ -901,3 +903,4 @@ public theorem existsUnique_normalizedComparison
 end Module.FiniteLength
 
 end
+end Stacks

@@ -67,9 +67,10 @@ arbitrary polynomial presentation `p` of `φ`.
 * [Stacks Project, Tag 0DHS](https://stacks.math.columbia.edu/tag/0DHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -145,7 +146,7 @@ end PolynomialPresentation
 relative dualizing complex `ω_{A/R} = φ^!(R)` lies in `Dᵇ_Coh(A)`. -/
 @[stacks 0BZW "(1)(a)", sga "5 III 6.2" "partial"]
 theorem upperShriekFunctor_unit_derivedCategoryBBounded_of_perfect
-    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : f.Perfect) :
+    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     DerivedCategoryB.derivedCategoryBBounded
       (fun N : ModuleCat.{max v u} A ↦ Module.Finite A N)
       (p.upperShriekFunctor.{u, v}.obj
@@ -157,7 +158,7 @@ theorem upperShriekFunctor_unit_derivedCategoryBBounded_of_perfect
 /-- The relative dualizing complex `ω_{A/R} = φ^!(R)` of a perfect homomorphism of finite type of
 Noetherian rings is pseudo-coherent over `A`. -/
 theorem upperShriekFunctor_unit_isPseudoCoherent_of_perfect
-    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : f.Perfect) :
+    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
       (p.upperShriekFunctor.{u, v}.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} R) 0).obj
@@ -314,3 +315,4 @@ theorem nonempty_presentationDerivedHom_self_iso_doubleDual (p : PolynomialPrese
 end Dualizing
 
 end
+end Stacks

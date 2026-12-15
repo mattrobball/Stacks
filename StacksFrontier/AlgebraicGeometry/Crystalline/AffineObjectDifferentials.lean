@@ -94,11 +94,12 @@ enough basic opens of `V` inside a given open of the base.
 * [Stacks Project, Tag 07IX](https://stacks.math.columbia.edu/tag/07IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite TopologicalSpace
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -510,3 +511,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

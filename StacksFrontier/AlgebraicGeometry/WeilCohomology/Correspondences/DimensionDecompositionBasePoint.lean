@@ -141,19 +141,19 @@ variable {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX] [IsSeparated sX]
 omit [IsSeparated sX] in
 /-- A point of a part `X_e` of a smooth morphism of relative dimension `0` forces `e = 0`: the
 part is then of relative dimension both `e` and `0`, with a nonempty fibre. -/
-theorem eq_zero_of_mem_dimPart (h : RelativeDimension sX 0) {e : ℕ} {x : X}
+theorem eq_zero_of_mem_dimPart (h : AlgebraicGeometry.RelativeDimension sX 0) {e : ℕ} {x : X}
     (hx : x ∈ dimPart sX e) : e = 0 := by
   let y : (dimPart sX e).toScheme := ⟨x, hx⟩
-  have : LocallyQuasiFinite sX := (locallyQuasiFinite_iff_relativeDimension_zero sX).mpr h
-  have h0 : RelativeDimension (partBase sX e) 0 :=
-    (locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
+  have : LocallyQuasiFinite sX := (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero sX).mpr h
+  have h0 : AlgebraicGeometry.RelativeDimension (partBase sX e) 0 :=
+    (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
   have hy := ((relativeDimension_partBase sX e) _ ⟨(partBase sX e).asFiber y⟩).2.symm.trans
     (h0 _ ⟨(partBase sX e).asFiber y⟩).2
   exact_mod_cast hy
 
 omit [IsSeparated sX] in
 /-- For a smooth morphism of relative dimension `0`, the parts of nonzero dimension are empty. -/
-theorem dimPart_eq_bot_of_ne_zero (h : RelativeDimension sX 0) {e : ℕ} (he : e ≠ 0) :
+theorem dimPart_eq_bot_of_ne_zero (h : AlgebraicGeometry.RelativeDimension sX 0) {e : ℕ} (he : e ≠ 0) :
     dimPart sX e = ⊥ := by
   ext x
   simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
@@ -161,7 +161,7 @@ theorem dimPart_eq_bot_of_ne_zero (h : RelativeDimension sX 0) {e : ℕ} (he : e
 
 omit [IsSeparated sX] in
 /-- For a smooth morphism of relative dimension `0`, the part of dimension `0` is everything. -/
-theorem dimPart_zero_eq_top (h : RelativeDimension sX 0) : dimPart sX 0 = ⊤ := by
+theorem dimPart_zero_eq_top (h : AlgebraicGeometry.RelativeDimension sX 0) : dimPart sX 0 = ⊤ := by
   ext x
   simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
   obtain ⟨d, hd⟩ := (isClopenDecomposition_dimPart sX).exists_mem x
@@ -170,14 +170,14 @@ theorem dimPart_zero_eq_top (h : RelativeDimension sX 0) : dimPart sX 0 = ⊤ :=
 omit [IsSeparated sX] in
 /-- For a smooth morphism of relative dimension `0`, the parts of nonzero dimension are empty
 schemes. -/
-theorem isEmpty_dimPart_of_ne_zero (h : RelativeDimension sX 0) {e : ℕ} (he : e ≠ 0) :
+theorem isEmpty_dimPart_of_ne_zero (h : AlgebraicGeometry.RelativeDimension sX 0) {e : ℕ} (he : e ≠ 0) :
     IsEmpty (dimPart sX e).toScheme :=
   ⟨fun y ↦ he (eq_zero_of_mem_dimPart sX h y.property)⟩
 
 omit [IsSeparated sX] in
 /-- For a smooth morphism of relative dimension `0`, the inclusion of the part of dimension `0`
 is an isomorphism. -/
-theorem isIso_dimPart_zero_ι (h : RelativeDimension sX 0) : IsIso (dimPart sX 0).ι := by
+theorem isIso_dimPart_zero_ι (h : AlgebraicGeometry.RelativeDimension sX 0) : IsIso (dimPart sX 0).ι := by
   apply isIso_of_isOpenImmersion_of_opensRange_eq_top
   rw [Scheme.Opens.opensRange_ι, dimPart_zero_eq_top sX h]
 
@@ -339,9 +339,9 @@ integral Chow groups: for isomorphisms `φX : X' ≅ X`, `φY : Y' ≅ Y`, `φZ 
 classes. The triple product is transported along `φX × φY × φZ`, which carries the three
 projections to the three projections, and the product along it by iso-invariance. -/
 theorem chowPushforwardOfIso_compositionInt (hΔ : Δ.IsoInvariant) [IsProper sY] [IsProper sY']
-    {d e f : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
-    (hZ : RelativeDimension sZ f) (hX' : RelativeDimension sX' d)
-    (hY' : RelativeDimension sY' e) (hZ' : RelativeDimension sZ' f) (r s : ℤ)
+    {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hZ : AlgebraicGeometry.RelativeDimension sZ f) (hX' : AlgebraicGeometry.RelativeDimension sX' d)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e) (hZ' : AlgebraicGeometry.RelativeDimension sZ' f) (r s : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX' sY') ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY' sZ') ((f : ℤ) - s)) :
     chowPushforwardOfIso _ (prodBase sX' sZ') (prodBase sX sZ)
@@ -412,9 +412,9 @@ omit [IsSeparated sX] [IsSeparated sY] [IsSeparated sZ] [IsSeparated sX'] [IsSep
 isomorphisms `φX : X' ≅ X`, `φY : Y' ≅ Y`, `φZ : Z' ≅ Z` over `k`, the transport of `c' ∘ c` is
 the composition of the transports, for an iso-invariant family of diagonal classes. -/
 theorem correspondenceEquivOfIso_composition (hΔ : Δ.IsoInvariant) [IsProper sY] [IsProper sY']
-    {d e f : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
-    (hZ : RelativeDimension sZ f) (hX' : RelativeDimension sX' d)
-    (hY' : RelativeDimension sY' e) (hZ' : RelativeDimension sZ' f) (r s : ℤ)
+    {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hZ : AlgebraicGeometry.RelativeDimension sZ f) (hX' : AlgebraicGeometry.RelativeDimension sX' d)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e) (hZ' : AlgebraicGeometry.RelativeDimension sZ' f) (r s : ℤ)
     (c : Correspondence (fieldChowSituation k) sX' sY' e r)
     (c' : Correspondence (fieldChowSituation k) sY' sZ' f s) :
     correspondenceEquivOfIso _ sX sZ sX' sZ' φX φZ hφX hφZ f (r + s)
@@ -475,8 +475,8 @@ omit [IsSeparated sP] in
 `c ∈ Corrˢ(X', X)` and `β ∈ CH_{-r}(X) ⊗ ℚ`, the identification
 `CH_{-(s+r)}(X') ⊗ ℚ = Corr^{s+r}(X', P)` carries `c^*(β)` to `β ∘ c`. -/
 theorem correspondenceToPointEquivOfIso_correspondencePullback (hΔ : Δ.IsoInvariant)
-    [IsProper sX] {a b : ℕ} (hX' : RelativeDimension sX' a) (hX : RelativeDimension sX b)
-    (hP : RelativeDimension sP 0) (s r : ℤ)
+    [IsProper sX] {a b : ℕ} (hX' : AlgebraicGeometry.RelativeDimension sX' a) (hX : AlgebraicGeometry.RelativeDimension sX b)
+    (hP : AlgebraicGeometry.RelativeDimension sP 0) (s r : ℤ)
     (c : Correspondence (fieldChowSituation k) sX' sX b s)
     (β : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX (-r))) :
     correspondenceToPointEquivOfIso _ sX' sP (s + r)
@@ -497,8 +497,8 @@ omit [IsSeparated sP] in
 `c ∈ Corrˢ(X, Y)` and `α ∈ CH^i(X) ⊗ ℚ`, the identification
 `CH^{i+s}(Y) ⊗ ℚ = Corr^{i+s}(P, Y)` carries `c_*(α)` to `c ∘ α`. -/
 theorem correspondenceFromPointEquivOfIso_correspondencePushforward (hΔ : Δ.IsoInvariant)
-    (hΔs : Δ.IsSymmetric) [IsProper sX] {a b : ℕ} (hX : RelativeDimension sX a)
-    (hY : RelativeDimension sY b) (hP : RelativeDimension sP 0) (i s : ℤ)
+    (hΔs : Δ.IsSymmetric) [IsProper sX] {a b : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX a)
+    (hY : AlgebraicGeometry.RelativeDimension sY b) (hP : AlgebraicGeometry.RelativeDimension sP 0) (i s : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY b s)
     (α : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX ((a : ℤ) - i))) :
     correspondenceFromPointEquivOfIso _ sY sP b (i + s)

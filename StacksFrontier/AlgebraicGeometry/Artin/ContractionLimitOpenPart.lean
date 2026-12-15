@@ -26,17 +26,19 @@ restrictions to `V ∖ Z` agree already agree on `Vⱼ ∖ Z` for some `j ⟶ i`
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
   {κ : Cone D}
 
@@ -55,11 +57,11 @@ theorem range_pointsMap_opensObjectι_basicOpen_subset (V : BigFppfOver B S hS)
         Zᶜ := by
   rintro _ ⟨w, rfl⟩ hw
   rw [hI, Space.pointsToScheme_pointsMap_yoneda, Space.toScheme_map_opensObjectι] at hw
-  refine (Scheme.mem_zeroLocus_iff _ _ _).mp hw f hf ?_
+  refine (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mp hw f hf ?_
   have : (((BigFppfOver.toScheme B S hS).obj V).basicOpen f).ι
       (Space.pointsToScheme B S hS _ w) ∈ Set.range
         (((BigFppfOver.toScheme B S hS).obj V).basicOpen f).ι := ⟨_, rfl⟩
-  rwa [Scheme.Opens.range_ι] at this
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
 
 /-- A section `t` of `V` lies in the open subspace cut out by `W` iff its points land in `W`. -/
 private lemma mem_openSubspaceOfPoints_yoneda_iff {U V : BigFppfOver B S hS}
@@ -138,7 +140,7 @@ theorem sieve_ofArrows_pullback_opensObjectι_mem_topology (V : BigFppfOver B S 
     {U V' : BigFppfOver B S hS} (φ : V' ⟶ V) {t : U ⟶ V'}
     (ht : t ∈ (Space.openSubspaceOfPoints B S hS (yoneda.obj V')
       (Space.pointsMap B S hS _ (yoneda.map φ) ⁻¹' Z)ᶜ).obj (op U)) :
-    Sieve.ofArrows (fun f : gens => pullback (t ≫ φ) (Space.opensObjectι B S hS V
+    Sieve.ofArrows (fun f : gens => Limits.pullback (t ≫ φ) (Space.opensObjectι B S hS V
         (((BigFppfOver.toScheme B S hS).obj V).basicOpen f.val)))
       (fun f => pullback.fst (t ≫ φ) (Space.opensObjectι B S hS V
         (((BigFppfOver.toScheme B S hS).obj V).basicOpen f.val))) ∈
@@ -146,13 +148,13 @@ theorem sieve_ofArrows_pullback_opensObjectι_mem_topology (V : BigFppfOver B S 
   let X := (BigFppfOver.toScheme B S hS).obj V
   refine BigFppfOver.sieve_ofArrows_mem_topology_of_jointlySurjective B S hS _ U _
     (fun f => ?_) (fun y => ?_)
-  · change IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+  · change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
       (pullback.fst (t ≫ φ) (Space.opensObjectι B S hS V (X.basicOpen f.val))))
     rw [← PreservesPullback.iso_hom_fst (BigFppfOver.toScheme B S hS) (t ≫ φ)]
-    have : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
         (Space.opensObjectι B S hS V (X.basicOpen f.val))) := by
       rw [Space.toScheme_map_opensObjectι]
-      exact inferInstanceAs (IsOpenImmersion (X.basicOpen f.val).ι)
+      exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (X.basicOpen f.val).ι)
     infer_instance
   · have hy : (BigFppfOver.toScheme B S hS).map (t ≫ φ) y ∉
         X.zeroLocus (Iid : Set Γ(X, ⊤)) := by
@@ -164,11 +166,11 @@ theorem sieve_ofArrows_pullback_opensObjectι_mem_topology (V : BigFppfOver B S 
         (Space.pointsMap B S hS _ (yoneda.map t) w) ∈ Z
       rwa [hI, Space.pointsToScheme_pointsMap_yoneda, Space.pointsToScheme_pointsMap_yoneda,
         ← Space.schemePointsHomeomorph_apply, Homeomorph.apply_symm_apply,
-        ← Scheme.Hom.comp_apply, ← Functor.map_comp]
-    rw [← hgens, Scheme.zeroLocus_span, Scheme.mem_zeroLocus_iff] at hy
+        ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← hgens, AlgebraicGeometry.Scheme.zeroLocus_span, AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hy
     push Not at hy
     obtain ⟨f, hf, hyf⟩ := hy
-    obtain ⟨z, hz⟩ : _ ∈ Set.range (X.basicOpen f).ι := by rwa [Scheme.Opens.range_ι]
+    obtain ⟨z, hz⟩ : _ ∈ Set.range (X.basicOpen f).ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
     obtain ⟨w, hw⟩ := exists_toScheme_map_pullback_fst_eq (t ≫ φ)
       (Space.opensObjectι B S hS V (X.basicOpen f)) (y := y) (z := z) hz.symm
     exact ⟨⟨f, hf⟩, w, hw⟩
@@ -259,8 +261,8 @@ theorem exists_restrict_eq_of_isLimit (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hGs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     (hG : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) (i : I)
     {Z : Set (Space.points B S hS (yoneda.obj (D.obj i).obj))} (hZ : IsClosed Z)
     (α β : (Space.openSubspaceOfPoints B S hS (yoneda.obj (D.obj i).obj) Zᶜ).toFunctor ⟶ G)
     (h : Space.openSubspaceOfPointsRestrict B S hS (yoneda.map (κ.π.app i).hom)
@@ -275,10 +277,10 @@ theorem exists_restrict_eq_of_isLimit (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   classical
   let V := (D.obj i).obj
   let X := (BigFppfOver.toScheme B S hS).obj V
-  have : IsAffine X := hD i
-  have : IsLocallyNoetherian X := (D.obj i).property
+  have : AlgebraicGeometry.IsAffine X := hD i
+  have : AlgebraicGeometry.IsLocallyNoetherian X := (D.obj i).property
   have : IsNoetherianRing Γ(X, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   obtain ⟨Iid, hI⟩ := Space.exists_ideal_mem_iff_mem_zeroLocus B S hS V hZ
   obtain ⟨gens, hgens⟩ := (IsNoetherian.noetherian Iid : Iid.FG)
   have hmem : ∀ f ∈ gens, f ∈ Iid := fun f hf => hgens ▸ Ideal.subset_span hf
@@ -291,11 +293,11 @@ theorem exists_restrict_eq_of_isLimit (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
         G.map (pullback.snd (D.map g).hom (ι f)).op (β.app _ (σ f)) := by
     intro f
     refine exists_map_eq_of_isLimit_baseChange G hG hκ hD hpt i (ι f)
-      ((isAffineOpen_top X).basicOpen f.val) _ _ ?_
+      ((AlgebraicGeometry.isAffineOpen_top X).basicOpen f.val) _ _ ?_
     have hc := pullback.condition (f := (κ.π.app i).hom) (g := ι f)
     have ht := mem_openSubspaceOfPoints_of_comp_eq_opensObjectι V hI (hmem f.val
         f.property) _ _ _ hc
-    have e := congrArg (fun γ => γ.app (op (pullback (κ.π.app i).hom (ι f))) ⟨_, ht⟩) h
+    have e := congrArg (fun γ => γ.app (op (Limits.pullback (κ.π.app i).hom (ι f))) ⟨_, ht⟩) h
     simp only at e
     rwa [openSubspaceOfPointsRestrict_comp_app_of_comp_eq α _ (ι f) (σ f).property _ _ hc ht,
       openSubspaceOfPointsRestrict_comp_app_of_comp_eq β _ (ι f) (σ f).property _ _ hc ht] at e
@@ -306,7 +308,7 @@ theorem exists_restrict_eq_of_isLimit (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   have hF : ∀ f : gens, G.map (pullback.snd φ (ι f)).op (α.app _ (σ f)) =
       G.map (pullback.snd φ (ι f)).op (β.app _ (σ f)) := by
     intro f
-    let m : pullback φ (ι f) ⟶ pullback (D.map (gf f)).hom (ι f) :=
+    let m : Limits.pullback φ (ι f) ⟶ Limits.pullback (D.map (gf f)).hom (ι f) :=
       pullback.lift (pullback.fst _ _ ≫ (D.map (T f)).hom) (pullback.snd _ _) (by
         rw [Category.assoc, ← ObjectProperty.FullSubcategory.comp_hom, ← D.map_comp, htf f]
         exact pullback.condition)
@@ -319,3 +321,4 @@ theorem exists_restrict_eq_of_isLimit (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

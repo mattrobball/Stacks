@@ -21,7 +21,8 @@ map of the given triangle followed by `∏ χₙ`. Precomposing the first map wi
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -66,3 +67,4 @@ theorem distTriang_derivedLimit_precomp_iso {Y : ℕ → C} [HasProduct Y]
     CategoryTheory.Functor.map_id, Category.comp_id]
 
 end CategoryTheory.Pretriangulated
+end Stacks

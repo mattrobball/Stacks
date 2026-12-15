@@ -108,10 +108,10 @@ conclusion is about `𝒪(d * n)`; only the substitution of `d` for `d * 1` is l
 @[ega "II 2.5.8" "special case", ega "II 2.6.1" "more general"]
 theorem isInvertible_twistingSheaf {d : ℕ}
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible
+    SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj 𝒜).toRingedSpace.presheaf
       (structureSheafRing (AlgebraicGeometry.Proj 𝒜).toRingedSpace).property
-      (twistingSheaf 𝒜 (d : ℤ)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) := by
   have h := ProjInvertibleLocus.isInvertible_twistingSheaf_of_ratioLocus_eq_top 𝒜
     (ratioLocus_eq_top_of_degreeOpen_eq_top 𝒜 htop) 1
   rwa [mul_one] at h
@@ -126,7 +126,7 @@ with `deg p = deg q + d`, read at the twist index `1 * d = d`. -/
 @[ega "II 2.5.8" "special case", ega "II 2.6.1" "more general", ega "II 8.7.8" "special case"]
 theorem isInvertibleModule_twistingSheaf {d : ℕ}
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) :
-    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) :=
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) :=
   TwistMapsInvertible.isInvertibleModule_of_forall_exists_restrict_isoUnit _
     fun x => TwistMapsInvertible.exists_mem_restrict_isoUnit_twistingSheaf 𝒜 (d := d) (n := 1)
       (c := (d : ℤ)) (one_mul _)
@@ -149,8 +149,8 @@ nonvanishing exactly on that element's standard open. Stating the index as a var
 theorem mem_nonvanishingLocus_degreeSection_iff_of_eq {d k : ℕ} (hk : k = 1 * d) (f : 𝒜 k)
     {x : ProjectiveSpectrum.top 𝒜} (hx : x ∈ ProjInvertibleLocus.whereInvertible 𝒜 d) :
     x ∈ Stacks.SheafOfModules.nonvanishingLocus
-        (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace) (twistingSheaf 𝒜 (k : ℤ))
-        (Stacks.SheafOfModules.sectionsOfTop _ (degreeSection 𝒜 k f)) ↔
+        (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ))
+        (Stacks.SheafOfModules.sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒜 k f)) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) := by
   subst hk
   exact ProjInvertibleLocus.mem_nonvanishingLocus_degreeSection_iff 𝒜 d 1 f hx
@@ -166,10 +166,10 @@ at degree one by the trivializing sections it uses. Both inclusions come at once
 theorem nonvanishingOpen_homogeneousSection_eq_basicOpen {d : ℕ}
     [Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒜).toRingedSpace.presheaf
       (structureSheafRing (AlgebraicGeometry.Proj 𝒜).toRingedSpace).property
-      (twistingSheaf 𝒜 (d : ℤ))]
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))]
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) (f : A) (hf : f ∈ 𝒜 d) :
     Stacks.SheafOfModules.nonvanishingOpen (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-        (twistingSheaf 𝒜 (d : ℤ)) (Stacks.ProjTwistSection.homogeneousSection 𝒜 f hf)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (Stacks.ProjTwistSection.homogeneousSection 𝒜 f hf)
       = AlgebraicGeometry.Proj.basicOpen 𝒜 f := by
   ext x
   exact mem_nonvanishingLocus_degreeSection_iff_of_eq 𝒜 (one_mul d).symm ⟨f, hf⟩
@@ -197,12 +197,12 @@ theorem isAmple_twistingSheaf [IsNoetherianRing A] {d : ℕ} (hd : 0 < d)
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) :
     letI := isInvertible_twistingSheaf 𝒜 htop
     AlgebraicGeometry.Scheme.Modules.IsAmple (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 (d : ℤ)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) := by
   let := isInvertible_twistingSheaf 𝒜 htop
   let : Stacks.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj 𝒜).toRingedSpace.presheaf
       (structureSheafRing (AlgebraicGeometry.Proj 𝒜).toRingedSpace).property
-      (twistingSheaf 𝒜 (d : ℤ)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr inferInstance
   refine AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_exists_affine_nonvanishingOpen
     _ _ (compactSpace_proj 𝒜) fun x => ?_
@@ -224,10 +224,10 @@ search does not cross between the two realisations of [Stacks, Tag 01CS]; the cr
 theorem stacksIsInvertible_twistingSheaf {d : ℕ}
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) :
     Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒜).presheaf
-      (ProjTwistPowers.projSheafCond 𝒜) (twistingSheaf 𝒜 (d : ℤ)) :=
+      (ProjTwistPowers.projSheafCond 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       (AlgebraicGeometry.Proj 𝒜).presheaf (ProjTwistPowers.projSheafCond 𝒜)
-      (twistingSheaf 𝒜 (d : ℤ))).mpr (isInvertibleModule_twistingSheaf 𝒜 htop)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))).mpr (isInvertibleModule_twistingSheaf 𝒜 htop)
 
 /-- **Tensoring on the right by `𝒪(d)` on `Proj 𝒜`**, the degree-`d` analogue of
 `Stacks.AlgebraicGeometry.ProjTwistPowers.twistRight`. -/
@@ -236,7 +236,7 @@ def twistRightDeg (d : ℕ) :
   (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(AlgebraicGeometry.Proj 𝒜).presheaf,
     Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Proj 𝒜).presheaf
       (forget₂ CommRingCat RingCat) (ProjTwistPowers.projSheafCond 𝒜)⟩).flip.obj
-    (twistingSheaf 𝒜 (d : ℤ))
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))
 
 /-- **Tensoring by `𝒪(d)` is an autoequivalence of `𝒪_X`-modules** when the degree-`d` standard
 opens cover, because `𝒪(d)` is then invertible. -/
@@ -255,8 +255,8 @@ which is all the induction below needs. It is used at `m = 1`, where the second 
 that is substituted for `d` after `revert`, since the index occurs in the type of the morphism.
 The target is then `𝒪(dn + d)`, identified with `𝒪(d(n + 1))` by `eqToIso`. -/
 def twistMulIsoDeg {d : ℕ} (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) (n : ℤ) :
-    (twistRightDeg 𝒜 d).obj (twistingSheaf 𝒜 ((d : ℤ) * n)) ≅
-      twistingSheaf 𝒜 ((d : ℤ) * (n + 1)) :=
+    (twistRightDeg 𝒜 d).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n)) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * (n + 1)) :=
   @asIso _ _ _ _ (ProjInvertibleLocus.twistMultiplicationMap 𝒜 ((d : ℤ) * n) (d : ℤ))
       (by
         have key := TwistTensor.isIso_twistMultiplicationMap_of_ratioLocus_eq_top 𝒜
@@ -264,10 +264,10 @@ def twistMulIsoDeg {d : ℕ} (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = 
         revert key
         rw [mul_one]
         exact id) ≪≫
-    eqToIso (congrArg (twistingSheaf 𝒜) (by ring))
+    eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf 𝒜) (by ring))
 
 variable (d : ℕ)
-  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ))]
+  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))]
 
 /-- **The successor law for the tensor powers of `𝒪(d)`**, in the same functor spelling: the
 addition law `Stacks.Ample.tensorPowModuleAddIso` at `(n, 1)`, with the second factor rewritten
@@ -275,17 +275,17 @@ from `𝒪(d) ^⊗ 1` to `𝒪(d)` by functoriality of the tensor product. -/
 def twistPowSuccIsoDeg (n : ℤ) :
     (twistRightDeg 𝒜 d).obj
         (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 (d : ℤ)) n) ≅
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) (n + 1) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n) ≅
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (n + 1) :=
   show Stacks.RelativeVeryAmple.tensorModules (AlgebraicGeometry.Proj 𝒜)
         (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 (d : ℤ)) n) (twistingSheaf 𝒜 (d : ℤ)) ≅
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) (n + 1)
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ≅
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (n + 1)
     from
   Stacks.RelativeVeryAmple.tensorModulesMapIso (AlgebraicGeometry.Proj 𝒜) (Iso.refl _)
       (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 (d : ℤ))).symm ≪≫
-    Stacks.Ample.tensorPowModuleAddIso (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) n 1
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))).symm ≪≫
+    Stacks.Ample.tensorPowModuleAddIso (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n 1
 
 /-- **`𝒪(d) ^⊗ n ≅ 𝒪(dn)` on `Proj 𝒜` when the degree-`d` standard opens cover**, for every
 integer `n`.
@@ -300,22 +300,22 @@ The instance argument is discharged by `isInvertibleModule_twistingSheaf 𝒜 ht
 theorem nonempty_tensorPowModule_iso_twistingSheaf
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) (n : ℤ) :
     Nonempty (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 (d : ℤ)) n ≅ twistingSheaf 𝒜 ((d : ℤ) * n)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n)) :=
   let := isEquivalence_twistRightDeg 𝒜 htop
   ProjTwistPowers.nonempty_iso_of_shift (twistRightDeg 𝒜 d)
-    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) m)
-    (fun m => twistingSheaf 𝒜 ((d : ℤ) * m))
+    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) m)
+    (fun m => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * m))
     (fun m => twistPowSuccIsoDeg 𝒜 d m) (fun m => twistMulIsoDeg 𝒜 htop m) (k := 1)
-    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) ≪≫
-      eqToIso (congrArg (twistingSheaf 𝒜) (mul_one ((d : ℤ))).symm)) n
+    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ≪≫
+      eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf 𝒜) (mul_one ((d : ℤ))).symm)) n
 
 /-- **`𝒪(d) ^⊗ n ≅ 𝒪(dn)` as data**, chosen from `nonempty_tensorPowModule_iso_twistingSheaf`.
 This is the degree-`d` form of the `htw` hypothesis that the two [Stacks, Tag 0B5Q] theorems of
 `Stacks.AlgebraicGeometry.Tag0B5QAmpleRoute` bind. -/
 def tensorPowModuleIsoTwistingSheaf
     (htop : AlgebraicGeometry.Proj.degreeOpen 𝒜 d = ⊤) (n : ℤ) :
-    Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) n ≅
-      twistingSheaf 𝒜 ((d : ℤ) * n) :=
+    Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n) :=
   (nonempty_tensorPowModule_iso_twistingSheaf 𝒜 d htop n).some
 
 end Stacks.AlgebraicGeometry.ProjAmpleDegree

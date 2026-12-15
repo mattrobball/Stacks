@@ -112,7 +112,7 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
 
 /-- A morphism of a pretriangulated category is an isomorphism exactly when its cone is a zero
 object. -/
-public theorem ObjectProperty.trW_isZero_iff_isIso {X Y : C} (f : X ⟶ Y) :
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.trW_isZero_iff_isIso {X Y : C} (f : X ⟶ Y) :
     ObjectProperty.trW (IsZero (C := C)) f ↔ IsIso f := by
   constructor
   · rintro ⟨Z, g, h, hT, hZ⟩
@@ -123,31 +123,31 @@ public theorem ObjectProperty.trW_isZero_iff_isIso {X Y : C} (f : X ⟶ Y) :
 
 /-- A triangulated functor inverts a morphism exactly when the cone of that morphism lies in the
 kernel of the functor. -/
-public theorem Functor.trW_kernel_iff_isIso_map (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
+public theorem _root_.Stacks.CategoryTheory.Functor.trW_kernel_iff_isIso_map (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
     {X Y : C} (f : X ⟶ Y) :
     ObjectProperty.trW F.kernel f ↔ IsIso (F.map f) := by
   have : ObjectProperty.IsClosedUnderIsomorphisms (IsZero (C := D)) :=
     ⟨fun e hX => hX.of_iso e.symm⟩
   exact (ObjectProperty.inverseImage_trW_iff (P := IsZero (C := D)) (F := F) f).trans
-    (ObjectProperty.trW_isZero_iff_isIso _)
+    (Stacks.CategoryTheory.ObjectProperty.trW_isZero_iff_isIso _)
 
 /-- **The Verdier quotient by the kernel of a triangulated functor is its localization.** The
 morphisms whose cone lies in the kernel of a triangulated functor are exactly the morphisms the
 functor inverts. -/
-public theorem Functor.trW_kernel_eq_inverseImage_isomorphisms (F : C ⥤ D) [F.CommShift ℤ]
+public theorem _root_.Stacks.CategoryTheory.Functor.trW_kernel_eq_inverseImage_isomorphisms (F : C ⥤ D) [F.CommShift ℤ]
     [F.IsTriangulated] :
     ObjectProperty.trW F.kernel = (MorphismProperty.isomorphisms D).inverseImage F := by
   ext X Y f
-  rw [F.trW_kernel_iff_isIso_map f, MorphismProperty.inverseImage_iff,
+  rw [(Stacks.CategoryTheory.Functor.trW_kernel_iff_isIso_map F f), MorphismProperty.inverseImage_iff,
     MorphismProperty.isomorphisms.iff]
 
 /-- **A triangulated functor with a fully faithful left adjoint is the Verdier quotient by its
 kernel.** The counit `F G X ⟶ X` is inverted, so it becomes invertible in the quotient, and the
 map on `Hom`-sets is bijective because `F` provides an inverse. -/
-public theorem Functor.isLocalization_trW_kernel_of_leftAdjoint {F : D ⥤ C} {G : C ⥤ D}
+public theorem _root_.Stacks.CategoryTheory.Functor.isLocalization_trW_kernel_of_leftAdjoint {F : D ⥤ C} {G : C ⥤ D}
     [F.Full] [F.Faithful] (adj : F ⊣ G) [G.CommShift ℤ] [G.IsTriangulated] :
     G.IsLocalization (ObjectProperty.trW G.kernel) := by
-  rw [G.trW_kernel_eq_inverseImage_isomorphisms]
+  rw [(Stacks.CategoryTheory.Functor.trW_kernel_eq_inverseImage_isomorphisms G)]
   exact adj.isLocalization_rightAdjoint'
 
 end Triangulated
@@ -158,7 +158,7 @@ namespace Stacks.Adequate
 
 universe d u
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
   [HasSheafify B.topology AddCommGrpCat.{u}]
   [B.topology.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} B.structureSheaf)]
@@ -277,7 +277,7 @@ public theorem BigSite.isLocalization_trW_kernel_derivedAdequatePushforward :
     (BigSite.derivedAdequatePushforward B R hR).IsLocalization
       (ObjectProperty.trW (BigSite.derivedAdequatePushforward B R hR).kernel) := by
   obtain ⟨_, _⟩ := BigSite.full_and_faithful_derivedAdequatePullback B L R hL adj hR hunit
-  exact Functor.isLocalization_trW_kernel_of_leftAdjoint
+  exact CategoryTheory.Functor.isLocalization_trW_kernel_of_leftAdjoint
     (BigSite.derivedAdequateAdjunction B L R hL hR adj)
 
 include hL hR adj hunit in

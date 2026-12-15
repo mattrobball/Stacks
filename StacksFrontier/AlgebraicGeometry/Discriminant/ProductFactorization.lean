@@ -50,7 +50,7 @@ universe u v w x y z
 
 namespace Stacks.Discriminant
 
-open Topology
+open _root_.Topology
 
 /-- The spectrum of a product of ring maps, read through the decomposition of the spectrum of a
 product ring as a sum, is the sum of the two spectra maps. -/

@@ -31,12 +31,14 @@ be finite separable.
 * [Stacks Project, Tag 0EYF](https://stacks.math.columbia.edu/tag/0EYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable {O K L : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K]
   [Algebra O K] [IsFractionRing O K] [Field L] [Algebra K L] [FiniteDimensional K L]
@@ -120,3 +122,4 @@ theorem isTamelyRamifiedWithRespectTo_of_pow_eq_of_sup {π : O} (hπ : Irreducib
 end IsDiscreteValuationRing
 
 end
+end Stacks

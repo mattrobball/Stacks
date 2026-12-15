@@ -124,7 +124,7 @@ open Stacks.SchemeCohomology (hom)
 open Stacks.Cohomology.TorAmplitude
 open Stacks.Cohomology.RelativeMayerVietoris
 open Stacks.Cohomology.DerivedBaseChange (compact_open_immersion_induction_on)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -143,55 +143,55 @@ This is `Stacks.Cohomology.RelativeMayerVietoris.canonicalRestrictedPushforwardI
 spelling: inverse image along an open immersion of schemes is exact, so it carries no derivation,
 and its witness as a right derived functor is
 `CategoryTheory.Functor.isRightDerivedFunctor_of_inverts`. -/
-def restrictedDerivedPushforwardIso {Z X W : Scheme.{u}} (G : X ⟶ W) (i : Z ⟶ X)
+def _root_.Stacks.AlgebraicGeometry.restrictedDerivedPushforwardIso {Z X W : Scheme.{u}} (G : X ⟶ W) (i : Z ⟶ X)
     [IsOpenImmersion i] :
     canonicalRightDerived (restrictedPushforwardAlong (hom G) (hom i)) ≅
-      (Scheme.Modules.pullback i).mapDerivedCategory ⋙ schemeDerivedPushforward (i ≫ G) :=
+      (Scheme.Modules.pullback i).mapDerivedCategory ⋙ Stacks.AlgebraicGeometry.schemeDerivedPushforward (i ≫ G) :=
   have hiR : (Scheme.Modules.pullback i).mapDerivedCategory.IsRightDerivedFunctor
       (Scheme.Modules.pullback i).mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
     Functor.isRightDerivedFunctor_of_inverts _ _
       (Scheme.Modules.pullback i).mapDerivedCategoryFactorsh
-  have hgR : (schemeDerivedPushforward (i ≫ G)).IsRightDerivedFunctor
-      (schemeDerivedPushforwardUnit (i ≫ G))
+  have hgR : (Stacks.AlgebraicGeometry.schemeDerivedPushforward (i ≫ G)).IsRightDerivedFunctor
+      (Stacks.AlgebraicGeometry.schemeDerivedPushforwardUnit (i ≫ G))
       (HomotopyCategory.quasiIso Z.Modules (ComplexShape.up ℤ)) := inferInstance
   @canonicalRestrictedPushforwardIso _ _ _ (hom G) (hom i) _
-    (Scheme.Modules.pullback i).mapDerivedCategory (schemeDerivedPushforward (i ≫ G))
+    (Scheme.Modules.pullback i).mapDerivedCategory (Stacks.AlgebraicGeometry.schemeDerivedPushforward (i ≫ G))
     (Scheme.Modules.pullback i).mapDerivedCategoryFactorsh.inv
-    (schemeDerivedPushforwardUnit (i ≫ G)) hiR hgR
+    (Stacks.AlgebraicGeometry.schemeDerivedPushforwardUnit (i ≫ G)) hiR hgR
 
 /-- `AlgebraicGeometry.restrictedDerivedPushforwardIso` with the restriction edge written as
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor`, which is the spelling the Tor-amplitude
 statements of this chapter are phrased at. -/
-def restrictedDerivedPushforwardRestrictFunctorIso {Z X W : Scheme.{u}} (G : X ⟶ W) (i : Z ⟶ X)
+def _root_.Stacks.AlgebraicGeometry.restrictedDerivedPushforwardRestrictFunctorIso {Z X W : Scheme.{u}} (G : X ⟶ W) (i : Z ⟶ X)
     [IsOpenImmersion i] :
     canonicalRightDerived (restrictedPushforwardAlong (hom G) (hom i)) ≅
       (Scheme.Modules.restrictFunctor i).mapDerivedCategory ⋙
-        schemeDerivedPushforward (i ≫ G) :=
-  restrictedDerivedPushforwardIso G i ≪≫
+        Stacks.AlgebraicGeometry.schemeDerivedPushforward (i ≫ G) :=
+  Stacks.AlgebraicGeometry.restrictedDerivedPushforwardIso G i ≪≫
     Functor.isoWhiskerRight
-      (Scheme.Modules.mapDerivedCategoryRestrictFunctorIsoPullback i).symm
-      (schemeDerivedPushforward (i ≫ G))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.mapDerivedCategoryRestrictFunctorIsoPullback i).symm
+      (Stacks.AlgebraicGeometry.schemeDerivedPushforward (i ≫ G))
 
 /-! ### The cover conditions of the triangle, for a two-open cover of a scheme -/
 
 /-- The image of the inclusion of an open subscheme is that open. -/
-theorem range_hom_opensι {Z : Scheme.{u}} (U : Z.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.range_hom_opensι {Z : Scheme.{u}} (U : Z.Opens) :
     Set.range (hom U.ι).hom.base = (U : Set Z) := U.range_ι
 
 /-- Two opens covering a scheme have inclusions whose images cover its space, which is the cover
 hypothesis of [Stacks, Tag 08HZ]. -/
-theorem range_hom_opensι_union {Z : Scheme.{u}} (U V : Z.Opens) (hUV : U ⊔ V = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.range_hom_opensι_union {Z : Scheme.{u}} (U V : Z.Opens) (hUV : U ⊔ V = ⊤) :
     Set.range (hom U.ι).hom.base ∪ Set.range (hom V.ι).hom.base = Set.univ := by
-  rw [range_hom_opensι U, range_hom_opensι V, ← TopologicalSpace.Opens.coe_sup, hUV,
+  rw [Stacks.AlgebraicGeometry.range_hom_opensι U, Stacks.AlgebraicGeometry.range_hom_opensι V, ← TopologicalSpace.Opens.coe_sup, hUV,
     TopologicalSpace.Opens.coe_top]
 
 /-- The inclusion of the intersection of two opens has for image the intersection of their
 images, which is the intersection hypothesis of [Stacks, Tag 08HZ]. -/
-theorem range_hom_opensι_inter {Z : Scheme.{u}} (U V : Z.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.range_hom_opensι_inter {Z : Scheme.{u}} (U V : Z.Opens) :
     Set.range (hom (U ⊓ V).ι).hom.base =
       Set.range (hom U.ι).hom.base ∩ Set.range (hom V.ι).hom.base := by
-  rw [range_hom_opensι U, range_hom_opensι V, range_hom_opensι (U ⊓ V),
+  rw [Stacks.AlgebraicGeometry.range_hom_opensι U, Stacks.AlgebraicGeometry.range_hom_opensι V, Stacks.AlgebraicGeometry.range_hom_opensι (U ⊓ V),
     TopologicalSpace.Opens.coe_inf]
 
 /-! ### Finite Tor dimension restricts to an open subscheme -/
@@ -201,7 +201,7 @@ theorem range_hom_opensι_inter {Z : Scheme.{u}} (U V : Z.Opens) :
 (`Stacks.Cohomology.TorAmplitude.hasTorAmplitude_restrictModules`) read at Mathlib's spelling of
 restriction. The interval is replaced by `[min a b, max a b]` because the restriction statement
 asks for a nonempty interval and `HasFiniteTorDimension` does not provide one. -/
-theorem hasFiniteTorDimension_restrictFunctor {Z : Scheme.{u}} (O : Z.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.hasFiniteTorDimension_restrictFunctor {Z : Scheme.{u}} (O : Z.Opens)
     (B : DerivedCategory Z.Modules) (hB : HasFiniteTorDimension Z.toRingedSpace B) :
     HasFiniteTorDimension (O.toScheme).toRingedSpace
       ((Scheme.Modules.restrictFunctor O.ι).mapDerivedCategory.obj B) := by
@@ -229,7 +229,7 @@ the relative Mayer--Vietoris triangle of [Stacks, Tag 08HZ], read with [Stacks, 
 biproduct vertex and [Stacks, Tag 08CJ] (1) at the vertex being bounded. The object is universally
 quantified in the inductive statement rather than restricted along the way, so no compatibility of
 iterated restrictions is needed. -/
-theorem hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction
+theorem _root_.Stacks.AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction
     {Y W : Scheme.{u}} [CompactSpace Y] [QuasiSeparatedSpace Y] (g : Y ⟶ W)
     (H : ∀ {Z : Scheme.{u}}, (Z ⟶ Y) → DerivedCategory Z.Modules → Prop)
     (hres : ∀ {Z : Scheme.{u}} (jZ : Z ⟶ Y) [IsOpenImmersion jZ] (O : Z.Opens)
@@ -237,12 +237,12 @@ theorem hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction
         H (O.ι ≫ jZ) ((Scheme.Modules.restrictFunctor O.ι).mapDerivedCategory.obj B))
     (hbase : ∀ {Z : Scheme.{u}} [IsAffine Z] (jZ : Z ⟶ Y) [IsOpenImmersion jZ]
       (B : DerivedCategory Z.Modules), H jZ B →
-        HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward (jZ ≫ g)).obj B))
+        HasFiniteTorDimension W.toRingedSpace ((Stacks.AlgebraicGeometry.schemeDerivedPushforward (jZ ≫ g)).obj B))
     (A : DerivedCategory Y.Modules) (hA : H (𝟙 Y) A) :
-    HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward g).obj A) := by
+    HasFiniteTorDimension W.toRingedSpace ((Stacks.AlgebraicGeometry.schemeDerivedPushforward g).obj A) := by
   set P : ∀ Z : Scheme.{u}, (Z ⟶ Y) → Prop := fun Z jZ =>
     IsOpenImmersion jZ → ∀ B : DerivedCategory Z.Modules, H jZ B →
-      HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward (jZ ≫ g)).obj B)
+      HasFiniteTorDimension W.toRingedSpace ((Stacks.AlgebraicGeometry.schemeDerivedPushforward (jZ ≫ g)).obj B)
   have hP : P Y (𝟙 Y) := by
     refine compact_open_immersion_induction_on P ?_ ?_
     · intro Z _ _ _ jZ _ _ B hB
@@ -256,20 +256,20 @@ theorem hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction
         obtain ⟨a, b, hab⟩ := hO inferInstance _ (hres jZ O B hB)
         rw [Category.assoc] at hab
         exact ⟨a, b, FlatOpcycles.hasTorAmplitude_of_iso (X := W.toRingedSpace) hab
-          ((restrictedDerivedPushforwardRestrictFunctorIso (jZ ≫ g) O.ι).app B)⟩
+          ((Stacks.AlgebraicGeometry.restrictedDerivedPushforwardRestrictFunctorIso (jZ ≫ g) O.ι).app B)⟩
       obtain ⟨a₂, b₂, h₂⟩ := hasFiniteTorDimension_biprod.{u, u + 1} (X := W.toRingedSpace)
         ((canonicalRightDerived (restrictedPushforwardAlong (hom (jZ ≫ g)) (hom U.ι))).obj B)
         ((canonicalRightDerived (restrictedPushforwardAlong (hom (jZ ≫ g)) (hom V.ι))).obj B)
         (key U hPU) (key V hPV)
       obtain ⟨a₃, b₃, h₃⟩ := key (U ⊓ V) hPUV
       have hT := canonicalPushforwardTriangle_distinguished (hom (jZ ≫ g)) (hom U.ι) (hom V.ι)
-        (hom (U ⊓ V).ι) (range_hom_opensι_union U V hUV) (range_hom_opensι_inter U V) B
+        (hom (U ⊓ V).ι) (Stacks.AlgebraicGeometry.range_hom_opensι_union U V hUV) (Stacks.AlgebraicGeometry.range_hom_opensι_inter U V) B
       have hobj₁ := canonicalPushforwardTriangle_obj₁ (hom (jZ ≫ g)) (hom U.ι) (hom V.ι)
-        (hom (U ⊓ V).ι) (range_hom_opensι_union U V hUV) (range_hom_opensι_inter U V) B
+        (hom (U ⊓ V).ι) (Stacks.AlgebraicGeometry.range_hom_opensι_union U V hUV) (Stacks.AlgebraicGeometry.range_hom_opensι_inter U V) B
       have hobj₂ := canonicalPushforwardTriangle_obj₂ (hom (jZ ≫ g)) (hom U.ι) (hom V.ι)
-        (hom (U ⊓ V).ι) (range_hom_opensι_union U V hUV) (range_hom_opensι_inter U V) B
+        (hom (U ⊓ V).ι) (Stacks.AlgebraicGeometry.range_hom_opensι_union U V hUV) (Stacks.AlgebraicGeometry.range_hom_opensι_inter U V) B
       have hobj₃ := canonicalPushforwardTriangle_obj₃ (hom (jZ ≫ g)) (hom U.ι) (hom V.ι)
-        (hom (U ⊓ V).ι) (range_hom_opensι_union U V hUV) (range_hom_opensι_inter U V) B
+        (hom (U ⊓ V).ι) (Stacks.AlgebraicGeometry.range_hom_opensι_union U V hUV) (Stacks.AlgebraicGeometry.range_hom_opensι_inter U V) B
       refine ⟨min (a₂ - 1) a₃ + 1, max (b₂ - 1) b₃ + 1, ?_⟩
       have hmain := FlatOpcycles.hasTorAmplitude_obj₁.{u, u + 1} (X := W.toRingedSpace) _ hT
         (min (a₂ - 1) a₃) (max (b₂ - 1) b₃)
@@ -301,28 +301,28 @@ stable under composition ([Stacks, Tag 0689]).
 No properness is assumed, and none is available: the opens of `Y` that the induction passes
 through are not proper over `W`. -/
 @[sga "5 III 6.3" "special case"]
-theorem hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_target
+theorem _root_.Stacks.AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_target
     {Y W : Scheme.{u}} [IsAffine W] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (g : Y ⟶ W) [Perfect g] (A : DerivedCategory Y.Modules)
+    (g : Y ⟶ W) [Stacks.AlgebraicGeometry.Perfect g] (A : DerivedCategory Y.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Y.Modules i).obj A).IsQuasicoherent)
     (hTor : HasFiniteTorDimension Y.toRingedSpace A) :
-    HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward g).obj A) :=
-  hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction g
+    HasFiniteTorDimension W.toRingedSpace ((Stacks.AlgebraicGeometry.schemeDerivedPushforward g).obj A) :=
+  Stacks.AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_affine_induction g
     (fun {Z} _ B =>
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor Z.Modules i).obj B).IsQuasicoherent) ∧
         HasFiniteTorDimension Z.toRingedSpace B)
-    (fun _ _ O B hB => ⟨isQuasicoherent_homology_restrictFunctor_mapDerivedCategory O.ι hB.1,
-      hasFiniteTorDimension_restrictFunctor O B hB.2⟩)
+    (fun _ _ O B hB => ⟨Stacks.AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory O.ι hB.1,
+      Stacks.AlgebraicGeometry.hasFiniteTorDimension_restrictFunctor O B hB.2⟩)
     (fun jZ _ B hB => by
-      have : Perfect jZ := inferInstance
-      exact hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine (jZ ≫ g) B hB.1 hB.2)
+      have : Stacks.AlgebraicGeometry.Perfect jZ := inferInstance
+      exact Stacks.AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine (jZ ≫ g) B hB.1 hB.2)
     A ⟨hqc, hTor⟩
 
 end AlgebraicGeometry
 
 namespace Stacks.AlgebraicGeometry.PerfectProperDirectImage
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -340,7 +340,7 @@ quasi-coherent; and `E` has finite Tor dimension on `X` because it is perfect an
 quasi-compact. So
 `AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_target` applies. -/
 theorem hasFiniteTorDimension_derivedPushforward_affineOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [Perfect f] [IsProper f]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [Perfect f] [IsProper f]
     (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (V : S.affineOpens) :
@@ -348,7 +348,7 @@ theorem hasFiniteTorDimension_derivedPushforward_affineOpen
       (S.toRingedSpace.restrict (V : S.Opens).isOpenEmbedding)
       ((schemeDerivedPushforward (f ∣_ (V : S.Opens))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).mapDerivedCategory.obj E)) := by
-  have hX : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hX : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have : IsAffine (V : S.Opens).toScheme := V.property
   have : Perfect (f ∣_ (V : S.Opens)) :=
     IsZariskiLocalAtTarget.restrict (P := @Perfect) inferInstance _
@@ -389,7 +389,7 @@ source's own hypotheses. -/
   sga "6 IV 3.3.2" "3.3.2.3, special case",
   sga "6 XIV 2.2" "special case"]
 theorem isPerfect_derivedPushforward_of_isPerfect {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsNoetherian S] [Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.IsNoetherian S] [Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforwardModules f).obj E) :=

@@ -52,9 +52,9 @@ namespace Stacks.RelativeCech
 universe vC vD uC uD w vX vU vY vV uX uU uY uV
 
 variable {C : Type uC} [Category.{vC} C]
-  {X U Y : CatFiberedInGroupoids.{vC, vD, uC, uD} C}
+  {X U Y : CategoryTheory.CatFiberedInGroupoids.{vC, vD, uC, uD} C}
   (f : U ⟶ X) (e : Y ⟶ X)
-  (P : Bicategory.TwoCommSq f e)
+  (P : CategoryTheory.Bicategory.TwoCommSq f e)
 
 section SquareNatIso
 
@@ -78,7 +78,7 @@ structure morphisms to that object. -/
 private theorem over_map_bijective
     {X : Type uX} {Y : Type uY} [Category.{vX} X] [Category.{vY} Y]
     (p : X ⥤ C) (e : Y ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (he : (e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p)))
     {y y₁ y₂ : Y} (β : y₁ ⟶ y) (γ : y₂ ⟶ y)
     (a : e.obj y₁ ⟶ e.obj y₂) (ha : a ≫ e.map γ = e.map β) :
     ∃! b : y₁ ⟶ y₂, e.map b = a ∧ b ≫ γ = β := by
@@ -95,13 +95,13 @@ isomorphism followed by the image of a morphism of `Y`. -/
 private theorem over_obj_lift
     {X : Type uX} {Y : Type uY} [Category.{vX} X] [Category.{vY} Y]
     (p : X ⥤ C) (e : Y ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (he : (e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p)))
     {x : X} {y : Y} (a : x ⟶ e.obj y) :
     ∃ (y' : Y) (β : y' ⟶ y) (i : x ≅ e.obj y'),
       p.IsHomLift (𝟙 (p.obj x)) i.hom ∧ i.hom ≫ e.map β = a := by
   obtain ⟨y', β, hβ⟩ := he.exists_lift (p.map a) y rfl
   have hβ' : p.IsHomLift (p.map a) (e.map β) :=
-    (Functor.isHomLift_comp_iff e p _ _).mp hβ
+    (CategoryTheory.Functor.isHomLift_comp_iff e p _ _).mp hβ
   have := hp.isStronglyCartesian_homLift (p.map a) (e.map β)
   have := hp.isStronglyCartesian a
   exact ⟨y', β, IsCartesian.domainUniqueUpToIso p (p.map a) (e.map β) a,
@@ -127,7 +127,7 @@ private theorem isHomLift_app_hom
 /-- The comparison functor from `V` to the concrete `2`-fibre product of `f` and `e` over the
 base, attached to the given `2`-commutative square. -/
 private abbrev twoFibreComparison :=
-  TwoFibreProductOver.lift (f ⋙ p) (e ⋙ p) p f e (g ⋙ e ⋙ p) h g hh rfl α
+  CategoryTheory.TwoFibreProductOver.lift (f ⋙ p) (e ⋙ p) p f e (g ⋙ e ⋙ p) h g hh rfl α
     (isHomLift_app_hom p f e g h α hα hh)
 
 /-- When the comparison functor is full, a compatible pair of morphisms of `U` and `Y` comes
@@ -141,7 +141,7 @@ private theorem comparison_lift_hom
   have hmap (v : V) : p.map (α.hom.app v) = eqToHom (Functor.congr_obj hh v) := by
     have := hα v
     simpa using IsHomLift.fac' p (𝟙 (p.obj (f.obj (h.obj v)))) (α.hom.app v)
-  let P : V → TwoFibreProductOver (f ⋙ p) (e ⋙ p) p f e := fun v =>
+  let P : V → CategoryTheory.TwoFibreProductOver (f ⋙ p) (e ⋙ p) p f e := fun v =>
     { base := (g ⋙ e ⋙ p).obj v
       x := h.obj v
       y := g.obj v
@@ -149,7 +149,7 @@ private theorem comparison_lift_hom
       hy := rfl
       iso := α.app v
       vertical := isHomLift_app_hom p f e g h α hα hh v }
-  let ab : P v ⟶ P v' := TwoFibreProductOver.Hom.mk' a b (by
+  let ab : P v ⟶ P v' := CategoryTheory.TwoFibreProductOver.Hom.mk' a b (by
     have heq := congrArg (fun t => p.map t) hab
     simp only [Functor.map_comp, hmap] at heq
     simp only [P, Functor.comp_obj, Functor.comp_map, eqToHom_refl, Category.id_comp,
@@ -157,40 +157,40 @@ private theorem comparison_lift_hom
     rw [heq]
     simp) hab
   have hK := K.map_preimage (ab : K.obj v ⟶ K.obj v')
-  exact ⟨_, congrArg TwoFibreProductOver.Hom.a hK, congrArg TwoFibreProductOver.Hom.b hK⟩
+  exact ⟨_, congrArg CategoryTheory.TwoFibreProductOver.Hom.a hK, congrArg CategoryTheory.TwoFibreProductOver.Hom.b hK⟩
 
 /-- When the comparison functor is faithful, a morphism of `V` is determined by its images in
 `U` and in `Y`. -/
 private theorem comparison_hom_ext
     [(twoFibreComparison p f e g h α hα hh).Faithful]
     {v v' : V} {a b : v ⟶ v'} (ha : h.map a = h.map b) (hb : g.map a = g.map b) : a = b :=
-  (twoFibreComparison p f e g h α hα hh).map_injective (TwoFibreProductOver.Hom.ext' ha hb)
+  (twoFibreComparison p f e g h α hα hh).map_injective (CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb)
 
 /-- When the comparison functor is an equivalence, a vertical isomorphism `f u ≅ e y` is induced
 by an object of `V` together with isomorphisms to `u` and to `y`. -/
 private theorem comparison_lift_iso
     [(twoFibreComparison p f e g h α hα hh).IsEquivalence]
-    (hp : p.IsFiberedInGroupoids) (hf : (f ⋙ p).IsFiberedInGroupoids)
-    (he : (e ⋙ p).IsFiberedInGroupoids) (hg : (g ⋙ e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hf : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ p)))
+    (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p))) (hg : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ p)))
     {u : U} {y : Y} (i : f.obj u ≅ e.obj y)
     (hi : p.IsHomLift (𝟙 (p.obj (e.obj y))) i.hom) :
     ∃ (v : V) (a : h.obj v ≅ u) (b : g.obj v ≅ y),
       (e ⋙ p).IsHomLift (𝟙 (p.obj (e.obj y))) b.hom ∧
         f.map a.hom ≫ i.hom = α.hom.app v ≫ e.map b.hom := by
   let K := twoFibreComparison p f e g h α hα hh
-  let q := TwoFibreProductOver.structureFunctor (f ⋙ p) (e ⋙ p) p f e
-  let z : TwoFibreProductOver (f ⋙ p) (e ⋙ p) p f e :=
+  let q := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ p) (e ⋙ p) p f e
+  let z : CategoryTheory.TwoFibreProductOver (f ⋙ p) (e ⋙ p) p f e :=
     ⟨p.obj (e.obj y), u, y, @IsHomLift.domain_eq _ _ _ _ p _ _ _ _ _ _ hi,
       rfl, i, hi⟩
-  obtain ⟨v, hv, j, hj⟩ := Functor.quasiInverse_choice (g ⋙ e ⋙ p) q hg
-    (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hf he hp rfl rfl)
-    K (TwoFibreProductOver.lift_comp_structureFunctor ..) inferInstance z
-  let a := (TwoFibreProductOver.fst (f ⋙ p) (e ⋙ p) p f e).mapIso j.symm
-  let b := (TwoFibreProductOver.snd (f ⋙ p) (e ⋙ p) p f e).mapIso j.symm
+  obtain ⟨v, hv, j, hj⟩ := CategoryTheory.Functor.quasiInverse_choice (g ⋙ e ⋙ p) q hg
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hf he hp rfl rfl)
+    K (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..) inferInstance z
+  let a := (CategoryTheory.TwoFibreProductOver.fst (f ⋙ p) (e ⋙ p) p f e).mapIso j.symm
+  let b := (CategoryTheory.TwoFibreProductOver.snd (f ⋙ p) (e ⋙ p) p f e).mapIso j.symm
   refine ⟨v, a, b, ?_, j.inv.w⟩
-  apply (Functor.isHomLift_map_iff_of_comp_eq q (e ⋙ p)
-    (TwoFibreProductOver.snd (f ⋙ p) (e ⋙ p) p f e)
-    (TwoFibreProductOver.snd_comp_eq ..) _ j.inv).mpr
+  apply (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq q (e ⋙ p)
+    (CategoryTheory.TwoFibreProductOver.snd (f ⋙ p) (e ⋙ p) p f e)
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq ..) _ j.inv).mpr
   have := hj
   exact inferInstanceAs (q.IsHomLift (𝟙 (q.obj z)) j.inv)
 
@@ -217,7 +217,7 @@ private def nerveOverMap (n : ℕ) (y : Y) :
 /-- The induced functor on costructured arrows is full. -/
 private theorem nerveOverMap_full
     [(twoFibreComparison p f e g h α hα hh).Full]
-    (hp : p.IsFiberedInGroupoids) (he : (e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p)))
     (n : ℕ) (y : Y) : (nerveOverMap p f e g h α hα n y).Full := by
   classical
   constructor
@@ -245,7 +245,7 @@ private theorem nerveOverMap_full
 /-- The induced functor on costructured arrows is faithful. -/
 private theorem nerveOverMap_faithful
     [(twoFibreComparison p f e g h α hα hh).Faithful]
-    (hp : p.IsFiberedInGroupoids) (he : (e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p)))
     (n : ℕ) (y : Y) : (nerveOverMap p f e g h α hα n y).Faithful := by
   constructor
   intro a b t t' ht
@@ -268,8 +268,8 @@ private theorem nerveOverMap_faithful
 /-- The induced functor on costructured arrows is essentially surjective. -/
 private theorem nerveOverMap_essSurj
     [(twoFibreComparison p f e g h α hα hh).IsEquivalence]
-    (hp : p.IsFiberedInGroupoids) (hf : (f ⋙ p).IsFiberedInGroupoids)
-    (he : (e ⋙ p).IsFiberedInGroupoids) (hg : (g ⋙ e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hf : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ p)))
+    (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p))) (hg : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ p)))
     (n : ℕ) (y : Y) : (nerveOverMap p f e g h α hα n y).EssSurj := by
   classical
   constructor
@@ -312,8 +312,8 @@ private def baseChangeSquare (n : ℕ) :
 degree the induced functor on costructured arrows is an equivalence, hence final. -/
 private theorem baseChangeSquare_exact
     [(twoFibreComparison p f e g h α hα hh).IsEquivalence]
-    (hp : p.IsFiberedInGroupoids) (hf : (f ⋙ p).IsFiberedInGroupoids)
-    (he : (e ⋙ p).IsFiberedInGroupoids) (hg : (g ⋙ e ⋙ p).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hf : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ p)))
+    (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ p))) (hg : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ p)))
     (n : ℕ) : (baseChangeSquare p f e g h α hα n).GuitartExact := by
   let sq : TwoSquare (Cech.nerveMap p (e ⋙ p) f g h e α rfl hα n)
       (Tuple.projection (e ⋙ p) g n) (Tuple.projection p f n) e :=
@@ -379,9 +379,9 @@ public theorem isIso_baseChangeMap_of_isTwoFibreProduct
     (α : h₀ ⋙ f₀ ≅ g₀ ⋙ e₀)
     (hα : ∀ v : V₀, pX.IsHomLift
       (𝟙 (pX.obj (f₀.obj (h₀.obj v)))) (α.hom.app v))
-    (hpX : pX.IsFiberedInGroupoids) (hpU : pU.IsFiberedInGroupoids)
-    (hpY : pY.IsFiberedInGroupoids) (hpV : pV.IsFiberedInGroupoids)
-    (hP : (TwoFibreProductOver.lift pU pY pX f₀ e₀ pV h₀ g₀
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpU : (CategoryTheory.Functor.IsFiberedInGroupoids pU))
+    (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY)) (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids pV))
+    (hP : (CategoryTheory.TwoFibreProductOver.lift pU pY pX f₀ e₀ pV h₀ g₀
       hh hg α (by
         intro v
         have hv : pX.obj (f₀.obj (h₀.obj v)) = pV.obj v := by

@@ -66,27 +66,29 @@ locally Noetherian (Stacks 0CUY).
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- A morphism of algebraic spaces which is locally of finite type induces a morphism of chart
 schemes which is locally of finite type, on every chart diagram (Stacks 03XF (1)). -/
 theorem locallyOfFiniteType_chartDiagramSchemeMap (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
-    LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
+    AlgebraicGeometry.LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
   hf _ _ d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
 
 /-- The point of an algebraic space cut out by a point of one of its étale scheme charts is the
@@ -102,7 +104,7 @@ the sense of Stacks 05VV, that is `x ∈ AlgebraicGeometry.Space.flatLocus`. The
 diagram `d` for `f`, at every point `w` of the source chart scheme over `x`, the chart
 restriction `𝓕|_U` is flat over the target chart at `w` (Stacks 05VU). -/
 theorem isFlatOverAt_chartDiagram_of_mem_flatLocus (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U)
     (hw : chartSchemeToPoints B S hS X.obj d.U w ∈ flatLocus B S hS X.property f.hom F) :
     IsFlatOverAt (chartDiagramSchemeMap B S hS f d).toLRSHom.toShHom
@@ -121,8 +123,8 @@ chart diagram through `x`, with a projective chart stalk of `𝓕`, `x` is weakl
 theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_projective_stalk (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hpb : HasLocalInverseImagePresentations B S hS f) [G.IsQuasicoherentOnSite]
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] (x : points B S hS X.obj)
+    (hpb : HasLocalInverseImagePresentations B S hS f) [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] (x : points B S hS X.obj)
     (hflat : x ∈ flatLocus B S hS X.property f.hom F)
     (hchart : ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U),
       chartSchemeToPoints B S hS X.obj d.U w = x ∧
@@ -133,7 +135,7 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_projective_stalk (f
       (w ∈ Stacks.Divisors.relativeAssassin (chartDiagramSchemeMap B S hS f d)
             (chartDiagramRestrictSource B S hS f F d) ↔
           IsRelativeWeaklyAssociatedPoint B S hS f F x) ∧
-      LocallyOfFinitePresentation (chartDiagramSchemeMap B S hS f d) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (chartDiagramSchemeMap B S hS f d) ∧
       (chartDiagramRestrictSource B S hS f F d).IsFinitePresentation ∧
       (let N := TopCat.Presheaf.stalk (C := Ab.{u})
             (chartDiagramRestrictSource B S hS f F d).val.presheaf w;
@@ -148,7 +150,7 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_projective_stalk (f
   obtain ⟨d, w, rfl, hfgV, ⟨cmp⟩, hrel, hlfp, hfp, hproj⟩ := hchart
   have := hlfp
   have := hfp
-  have _ : LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
     locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
   have := isQuasicoherentOnSite_tensorObj_modulePullback B S hS f hpb F G
   exact isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram B S hS f F G d w
@@ -165,8 +167,8 @@ the target chart. -/
 theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finite_stalk (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hpb : HasLocalInverseImagePresentations B S hS f) [G.IsQuasicoherentOnSite]
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] (x : points B S hS X.obj)
+    (hpb : HasLocalInverseImagePresentations B S hS f) [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] (x : points B S hS X.obj)
     (hflat : x ∈ flatLocus B S hS X.property f.hom F)
     (hchart : ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U),
       chartSchemeToPoints B S hS X.obj d.U w = x ∧
@@ -177,7 +179,7 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finite_stalk (f : X
       (w ∈ Stacks.Divisors.relativeAssassin (chartDiagramSchemeMap B S hS f d)
             (chartDiagramRestrictSource B S hS f F d) ↔
           IsRelativeWeaklyAssociatedPoint B S hS f F x) ∧
-      LocallyOfFinitePresentation (chartDiagramSchemeMap B S hS f d) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (chartDiagramSchemeMap B S hS f d) ∧
       (chartDiagramRestrictSource B S hS f F d).IsFinitePresentation ∧
       (let N := TopCat.Presheaf.stalk (C := Ab.{u})
             (chartDiagramRestrictSource B S hS f F d).val.presheaf w;
@@ -192,7 +194,7 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finite_stalk (f : X
   obtain ⟨d, w, rfl, hfgV, ⟨cmp⟩, hrel, hlfp, hfp, hfin⟩ := hchart
   have := hlfp
   have := hfp
-  have _ : LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
     locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
   have := isQuasicoherentOnSite_tensorObj_modulePullback B S hS f hpb F G
   exact isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram B S hS f F G d w
@@ -205,3 +207,4 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finite_stalk (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

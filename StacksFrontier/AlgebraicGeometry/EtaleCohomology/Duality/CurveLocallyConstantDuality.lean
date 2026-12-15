@@ -53,7 +53,7 @@ most one over an algebraically closed field (Tag 0A53). -/
 theorem subsingleton_ext_unitSheaf_of_curve {k : Type u} [Field k] [IsAlgClosed k]
     {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) [IsSeparated g] [LocallyOfFiniteType g]
     [QuasiCompact g] (hdim : topologicalKrullDim T ≤ 1) (K : EtaleModules.{u, 0} (ZMod ℓ) T)
-    (q : ℕ) (hq : 2 < q) : Subsingleton (Ext (unitSheaf (X := T) ℓ) K q) := by
+    (q : ℕ) (hq : 2 < q) : Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K q) := by
   let S : TorsionSheafSituation.{u, 0} :=
     { k := k
       X := T
@@ -71,8 +71,8 @@ theorem subsingleton_ext_unitSheaf_of_curve {k : Type u} [Field k] [IsAlgClosed 
 
 /-- A connected finite étale cover of a curve is a curve. -/
 private theorem isCurve_comp_of_finiteEtale {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] {T : Scheme.{u}} (π : T ⟶ X)
-    [IsFinite π] [Etale π] [ConnectedSpace T] : IsCurve k (π ≫ f) := by
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {T : Scheme.{u}} (π : T ⟶ X)
+    [IsFinite π] [Etale π] [ConnectedSpace T] : AlgebraicGeometry.IsCurve k (π ≫ f) := by
   have : IsFinite (Scheme.Etale.mk π).hom := ‹IsFinite π›
   have : ConnectedSpace (Scheme.Etale.mk π).left := ‹ConnectedSpace T›
   exact isCurve_comp_of_isFinite f (V := Scheme.Etale.mk π)
@@ -80,31 +80,31 @@ private theorem isCurve_comp_of_finiteEtale {k : Type u} [Field k] {X : Scheme.{
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 omit [IsProper f] in
 include f in
 /-- `Ext^q(ℤ/ℓ_T, K) = 0` for `q > 2` on a finite étale cover `T` of a curve. -/
 theorem subsingleton_ext_unitSheaf_of_finiteEtale_curve {T : Scheme.{u}} (π : T ⟶ X)
     [IsFinite π] [Etale π] (K : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext (unitSheaf (X := T) ℓ) K q) := by
+    Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K q) := by
   have hdim : topologicalKrullDim T ≤ 1 :=
-    IsCurve.topologicalKrullDim_eq_one f ▸ topologicalKrullDim_le_of_etale π
+    AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one f ▸ AlgebraicGeometry.topologicalKrullDim_le_of_etale π
   exact subsingleton_ext_unitSheaf_of_curve (π ≫ f) hdim K q hq
 
 include f in
 /-- On a connected finite étale cover `T` of a smooth proper curve, the trace transferred from an
 injective trace on `H²(X, ℤ/ℓ)` is injective on `H²(T, ℤ/ℓ)`. -/
 theorem injective_coverTrace_of_smoothProperCurve (hℓ : IsUnit (ℓ : k))
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     {T : Scheme.{u}} (π : T ⟶ X) [IsFinite π] [Etale π] [ConnectedSpace T] :
     Function.Injective (coverTrace π 2 t) := by
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have := surjective_of_finiteEtale_of_connectedSpace π
-  have : IsCurve k (π ≫ f) := isCurve_comp_of_finiteEtale f π
-  have hT : Nat.card (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 2) = ℓ :=
+  have : AlgebraicGeometry.IsCurve k (π ≫ f) := isCurve_comp_of_finiteEtale f π
+  have hT : Nat.card (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 2) = ℓ :=
     natCard_ext_two_unitSheaf (π ≫ f) hℓ
-  have : Finite (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 2) :=
+  have : Finite (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 2) :=
     Nat.finite_of_card_ne_zero (by rw [hT]; exact (Fact.out : ℓ.Prime).ne_zero)
   exact injective_coverTrace π 2 t ht
     (fun K => subsingleton_ext_unitSheaf_of_finiteEtale_curve f (𝟙 X) K 3 (by norm_num))
@@ -117,15 +117,15 @@ curve** over an algebraically closed field, `ℓ` invertible: for an injective t
 every degree. -/
 @[sga "4½ Arcata 6.1" "special case"]
 theorem isDualityPerfect_of_isFiniteTypeLocallyConstant_of_smoothProperCurve
-    (hℓ : IsUnit (ℓ : k)) (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ)
+    (hℓ : IsUnit (ℓ : k)) (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ)
     (ht : Function.Injective t) (F : EtaleModules.{u, 0} (ZMod ℓ) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) X.smallEtaleTopology F) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t F := by
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t F := by
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   refine isDualityPerfect_of_isFiniteTypeLocallyConstant 2 t
     (fun T π _ _ K => subsingleton_ext_unitSheaf_of_finiteEtale_curve f π K 3 (by norm_num))
     (fun T π _ _ _ => ?_) F hF
-  have : IsCurve k (π ≫ f) := isCurve_comp_of_finiteEtale f π
+  have : AlgebraicGeometry.IsCurve k (π ≫ f) := isCurve_comp_of_finiteEtale f π
   exact isDualityPerfect_unitSheaf (π ≫ f) hℓ (coverTrace π 2 t)
     (injective_coverTrace_of_smoothProperCurve f hℓ t ht π)
 

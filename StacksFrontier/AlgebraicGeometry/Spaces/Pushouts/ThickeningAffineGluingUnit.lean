@@ -39,17 +39,19 @@ cartesian square of charts descends along the surjective étale chart of `V'` by
 * [Stacks Project, Tag 07W0](https://stacks.math.columbia.edu/tag/07W0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ThickeningAffineGluingChart
 
@@ -122,3 +124,4 @@ end ThickeningAffineGluingChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,15 +53,17 @@ lemma.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -89,10 +91,10 @@ restrictions do.
 disjoint open cover; this is the presentation by the universal property, which is what
 `AlgebraicGeometry.isAlgebraicSpace_coproduct` and
 `AlgebraicGeometry.isAlgebraicSpace_of_isCovering` consume. -/
-theorem BigFppfOver.exists_isColimit_cofan_of_size_le (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem BigFppfOver.exists_isColimit_cofan_of_size_le (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {K : Type u} (R : K → BigFppfOver B S hS) {μ : Cardinal.{u}}
     (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
-    (hsize : ∀ k, ((BigFppfOver.toScheme B S hS).obj (R k)).size ≤ μ) :
+    (hsize : ∀ k, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (R k))) ≤ μ) :
     ∃ (Z : BigFppfOver B S hS) (c : ∀ k, R k ⟶ Z), Nonempty (IsColimit (Cofan.mk Z c)) :=
   BigFppfOver.exists_isColimit_cofan_of_size_sigma_lt B S hS R
     ((schemeSize_coproduct_le _ μ hℵ hK hsize).trans_lt hμ)
@@ -104,14 +106,14 @@ base: an fppf covering family is flat and locally of finite presentation by defi
 private lemma locallyOfFinitePresentation_toScheme_map_covering
     (E : PreZeroHypercover.{u + 1} (Over.mk (𝟙 (B.obj hS))))
     (hE : BigFppfOver.IsCovering B S hS ⟨Over.mk (𝟙 (B.obj hS)), E⟩) (i : E.I₀) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (E.f i)) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (E.f i)) := by
   have hfp := B.isFppfCovering_of_isCovering hE
   rw [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map] at hfp
   rw [show (((PreZeroHypercover.map (BigFppfOver.forget B S hS) E).map
       (schemeBelowInclusion B.cutoff)).presieve₀) =
       Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (E.X i))
         (fun i => (BigFppfOver.toScheme B S hS).map (E.f i)) from rfl,
-    Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfp
+    AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfp
   exact (hfp.2 i).2
 
 /-- Let `F` be a presheaf of sets on the big fppf site of `S` and let `{S i → S}` be a covering
@@ -140,14 +142,14 @@ theorem isAlgebraicSpace_of_isCovering_of_isFiniteType
       (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i))) :
     IsAlgebraicSpace B S hS F := by
   classical
-  refine isAlgebraicSpace_of_isCovering_of_atlas_size_le hF E hE hFi (κ := S.size) hS
+  refine isAlgebraicSpace_of_isCovering_of_atlas_size_le hF E hE hFi (κ := (AlgebraicGeometry.Scheme.size S)) hS
     (fun i W j hWaff hjoi => ?_)
   -- the restriction to `W` is a base change of `h_{S i} × F ⟶ h_{S i}`
   have sq := IsPullback.of_hasPullback
     (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j)
   have hW : IsAlgebraicSpace B S hS (yoneda.obj W) := isAlgebraicSpace_yoneda B S hS W
   have hX : IsAlgebraicSpace B S hS
-      (pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j)) :=
+      (Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j)) :=
     isAlgebraicSpace_of_relativelyRepresentable B S hS (pullback.fst _ _)
       ((Functor.relativelyRepresentable.isStableUnderBaseChange yoneda).of_isPullback sq.flip
         (Functor.relativelyRepresentable.map yoneda j))
@@ -162,11 +164,11 @@ theorem isAlgebraicSpace_of_isCovering_of_isFiniteType
         ⟨_, isAlgebraicSpace_yoneda B S hS (E.X i)⟩) :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _) sq
   have hqlft : Space.IsLocallyOfFiniteType B S hS (pullback.snd _ _ :
-      pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j) ⟶
+      Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j) ⟶
         yoneda.obj W) :=
     (Space.isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback sq' (hft i).1
   have hqc : Space.IsQuasiCompactSpace B S hS
-      (pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j)) :=
+      (Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j)) :=
     Space.isQuasiCompactSpace_of_iso B S hS (asIso (pullback.snd (𝟙 (yoneda.obj W))
       (pullback.snd _ _)))
       (Space.isQuasiCompact_of_isPullback B S hS sq (hft i).2 _ hW
@@ -179,18 +181,18 @@ theorem isAlgebraicSpace_of_isCovering_of_isFiniteType
   have hcompose : Space.IsLocallyOfFiniteType B S hS (a ≫ pullback.snd _ _) :=
     Space.isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS Y) hX hW a _
       (Space.holdsOnEveryEtaleChart_of_isEtale B S hS
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (fun _ hg => have := hg; inferInstance) hX hYet)
       hqlft
   have hgmap : Space.IsLocallyOfFiniteType B S hS
       (yoneda.map (yoneda.preimage (a ≫ pullback.snd _ _))) := by
     rwa [Functor.map_preimage]
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (a ≫ pullback.snd _ _))) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
       (yoneda.preimage (a ≫ pullback.snd _ _))).1 hgmap
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (E.f i)) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (E.f i)) :=
     locallyOfFinitePresentation_toScheme_map_covering E hE i
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj Y) := by
     have := hYaff
@@ -202,3 +204,4 @@ theorem isAlgebraicSpace_of_isCovering_of_isFiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

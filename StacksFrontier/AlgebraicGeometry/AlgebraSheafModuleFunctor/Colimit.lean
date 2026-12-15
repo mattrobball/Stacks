@@ -51,7 +51,7 @@ universe v w u
 
 namespace Stacks.RelativeSpec.AlgebraSheaf
 
-variable {X : Scheme.{u}} {K : Type w} [Category.{v} K] [IsConnected K]
+variable {X : Scheme.{u}} {K : Type w} [Category.{v} K] [CategoryTheory.IsConnected K]
   {F : K ⥤ AlgebraSheaf X}
 
 /-- **A cocone of algebra sheaves over a connected diagram is colimiting as soon as the

@@ -40,9 +40,10 @@ first in its sub-namespace `RingedAugmentation`.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -59,7 +60,7 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 
 section RingedToposHom
 
-variable {S O} {Y : RingedSite.{u, u, u}} (f : RingedToposHom (S.totalRingedTopos O) Y)
+variable {S O} {Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedToposHom (S.totalRingedTopos O) Y)
   [hf : IsIso f.fSharpInverseImage]
 
 /-- `f⁻¹` of the underlying sheaf of sets of `O_Y` is that of `O`, since the
@@ -91,17 +92,17 @@ theorem descent_modules_of_ringedToposHom_augmentationModuleDescentHypercovering
     @Adjunction.unit_isIso_of_L_fully_faithful _ _ _ _ _ _ f.toToposHom.adj hL.full hL.faithful
   have hO : S.IsCartesianSheaf ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O) :=
     (hess _).mp ⟨_, ⟨forgetStructureSheafIsoInverseImage f⟩⟩
-  have hmod := @RingedToposHom.fullyFaithfulPullbackModules _ _ _ _ _ _ _ _ _ _ f hf
+  have hmod := @AlgebraicGeometry.RingedToposHom.fullyFaithfulPullbackModules _ _ _ _ _ _ _ _ _ _ f hf
     hL.full hL.faithful
   have hessM : ∀ F : SheafOfModules.{u} (S.totalRingSheaf O),
       f.toModulesHom.pullbackModules.essImage F ↔ S.IsCartesianModule O F := fun F =>
-    ((@RingedToposHom.pullbackModules_essImage_iff_ringedToposMorphismAdjunction
+    ((@AlgebraicGeometry.RingedToposHom.pullbackModules_essImage_iff_ringedToposMorphismAdjunction
         _ _ _ _ _ _ _ _ _ _ f hf hunit F).trans (hess _)).trans
       (S.isCartesianModule_iff_isCartesianSheaf_cartesianModuleIffCartesianSheaf O hO F).symm
   have := hmod.full
   have := hmod.faithful
   have hu : IsIso f.pullbackAdjPushforwardModules.unit :=
-    @RingedToposHom.isIso_pullbackAdjPushforwardModules_unit_of_isIso_ringedToposMorphismAdjunction
+    @AlgebraicGeometry.RingedToposHom.isIso_pullbackAdjPushforwardModules_unit_of_isIso_ringedToposMorphismAdjunction
       _ _ _ _ _ _ _ _ _ _ f hf hunit
   refine ⟨⟨hmod⟩, hessM, hu, fun F hF => ?_⟩
   exact (f.pullbackAdjPushforwardModules.isIso_counit_app_iff_mem_essImage).mpr ((hessM F).mpr hF)
@@ -237,3 +238,4 @@ end RingedAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

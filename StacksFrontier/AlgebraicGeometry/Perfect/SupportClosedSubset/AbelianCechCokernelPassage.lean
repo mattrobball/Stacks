@@ -152,7 +152,7 @@ open Stacks.Perfect.CechDerivedSupport (equationsClosedSet)
 open Stacks.Perfect.ExtendedAlternatingCech
 open Stacks.Perfect.SupportedFraction
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 
@@ -174,7 +174,7 @@ in. -/
 def forgetHomologyIso (L : CochainComplex X.Modules ℤ) (p : ℤ) :
     (((abelianSheaf X).mapHomologicalComplex (ComplexShape.up ℤ)).obj L).homology p ≅
       (abelianSheaf X).obj (L.homology p) :=
-  ((abelianSheaf X).mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) p).app L
+  ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (abelianSheaf X) (ComplexShape.up ℤ) p)).app L
 
 /-- **Forgetting the module structure commutes with the cycles of a cochain complex.**  The
 forgetful functor is exact, so it preserves the kernel that cuts out the cycles. -/
@@ -189,7 +189,7 @@ lemma forgetCyclesIso_inv_iCycles (L : CochainComplex X.Modules ℤ) (p : ℤ) :
     (forgetCyclesIso L p).inv ≫
         (((abelianSheaf X).mapHomologicalComplex (ComplexShape.up ℤ)).obj L).iCycles p =
       (abelianSheaf X).map (L.iCycles p) :=
-  ShortComplex.mapCyclesIso_inv_comp_iCycles (L.sc p) (abelianSheaf X)
+  CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles (L.sc p) (abelianSheaf X)
 
 /-- **The identification of the homology is compatible with the projection from the cycles**:
 `Stacks.Perfect.AbelianCechCokernelPassage.forgetCyclesIso` on the source and
@@ -200,7 +200,7 @@ lemma homologyπ_comp_forgetHomologyIso_hom (L : CochainComplex X.Modules ℤ) (
     (((abelianSheaf X).mapHomologicalComplex (ComplexShape.up ℤ)).obj L).homologyπ p ≫
         (forgetHomologyIso L p).hom =
       (forgetCyclesIso L p).hom ≫ (abelianSheaf X).map (L.homologyπ p) :=
-  ShortComplex.homologyπ_comp_mapHomologyIso_hom (L.sc p) (abelianSheaf X)
+  CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom (L.sc p) (abelianSheaf X)
 
 /-- The inverted form of `homologyπ_comp_forgetHomologyIso_hom`. -/
 lemma map_homologyπ_comp_forgetHomologyIso_inv (L : CochainComplex X.Modules ℤ) (p : ℤ) :
@@ -208,7 +208,7 @@ lemma map_homologyπ_comp_forgetHomologyIso_inv (L : CochainComplex X.Modules �
         (forgetHomologyIso L p).inv =
       (forgetCyclesIso L p).inv ≫
         (((abelianSheaf X).mapHomologicalComplex (ComplexShape.up ℤ)).obj L).homologyπ p :=
-  ShortComplex.π_comp_mapHomologyIso_inv (L.sc p) (abelianSheaf X)
+  CategoryTheory.ShortComplex.π_comp_mapHomologyIso_inv (L.sc p) (abelianSheaf X)
 
 /-- **Forgetting the module structure commutes with the cohomology of the derived category**:
 `Hᵖ(Φ K) ≅ Φ(Hᵖ K)` naturally in `K`, where `Φ` is the forgetful functor on derived categories.
@@ -224,7 +224,7 @@ def forgetDerivedHomologyIso (X : Scheme.{u}) (p : ℤ) :
         DerivedCategory.homologyFunctor
           (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) p ≅
       DerivedCategory.homologyFunctor X.Modules p ⋙ abelianSheaf X :=
-  (abelianSheaf X).mapDerivedCategoryHomologyIso p
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianSheaf X) p)
 
 /-- The comparison identifying the forgetful functor on derived categories with the forgetful
 functor applied degreewise, at a complex, with both ends spelled as `Functor.obj` applied to an

@@ -102,74 +102,74 @@ between base change along `k` and base change along `g` followed by base change 
 
 This is the two-step form of `prodHomEquivBaseChangeHom_prod_map`, which is the case `g = 𝟙 S`. -/
 private theorem prodHomEquivBaseChangeHom_prod_map_comp {S T T' : Scheme.{u}}
-    (A B : FiniteEtaleOver S)
+    (A B : AlgebraicGeometry.FiniteEtaleOver S)
     (g : T ⟶ S) (h : T' ⟶ T) (k : T' ⟶ S) (hk : k = h ≫ g)
     (ξ : (Over.mk A.hom ⨯ Over.mk g : Over S) ⟶ Over.mk B.hom) :
     prodHomEquivBaseChangeHom A B k (prod.map (𝟙 (Over.mk A.hom : Over S))
           (Over.homMk h hk.symm : (Over.mk k : Over S) ⟶ Over.mk g) ≫ ξ) ≫
-        (finiteEtaleBaseChangeComp h g k hk).hom.app B
-      = (finiteEtaleBaseChangeComp h g k hk).hom.app A ≫
-          (finiteEtaleBaseChange h).map (prodHomEquivBaseChangeHom A B g ξ) := by
-  have hcomp : ∀ m : (finiteEtaleBaseChange k).obj A ⟶
-      (finiteEtaleBaseChange h).obj ((finiteEtaleBaseChange g).obj B),
-      (m.left ≫ finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj B)) ≫
-          ((finiteEtaleBaseChange g).obj B).hom
-        = ((finiteEtaleBaseChange k).obj A).hom ≫ h := by
+        (AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app B
+      = (AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A ≫
+          (AlgebraicGeometry.finiteEtaleBaseChange h).map (prodHomEquivBaseChangeHom A B g ξ) := by
+  have hcomp : ∀ m : (AlgebraicGeometry.finiteEtaleBaseChange k).obj A ⟶
+      (AlgebraicGeometry.finiteEtaleBaseChange h).obj ((AlgebraicGeometry.finiteEtaleBaseChange g).obj B),
+      (m.left ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj B)) ≫
+          ((AlgebraicGeometry.finiteEtaleBaseChange g).obj B).hom
+        = ((AlgebraicGeometry.finiteEtaleBaseChange k).obj A).hom ≫ h := by
     intro m
-    rw [Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc,
+    rw [Category.assoc, AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc,
       MorphismProperty.Over.w m]
-  refine finiteEtaleOver_hom_ext h
-    (finiteEtaleBaseChangeProj_hom_ext g B ?_ ((hcomp _).trans (hcomp _).symm))
+  refine AlgebraicGeometry.finiteEtaleOver_hom_ext h
+    (AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext g B ?_ ((hcomp _).trans (hcomp _).symm))
   have hkey : (prodLeftIsoBaseChange A k).inv ≫
         (prod.map (𝟙 (Over.mk A.hom : Over S))
           (Over.homMk h hk.symm : (Over.mk k : Over S) ⟶ Over.mk g)).left ≫
         (prodLeftIsoBaseChange A g).hom
-      = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-          finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj A) := by
-    refine finiteEtaleBaseChangeProj_hom_ext g A ?_ ?_
+      = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+          AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A) := by
+    refine AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext g A ?_ ?_
     · rw [Category.assoc, Category.assoc, prodLeftIsoBaseChange_hom_proj, ← Over.comp_left,
         prod.map_fst,
         Over.comp_left, Over.id_left, Category.comp_id, prodLeftIsoBaseChange_inv_fst]
-      exact (finiteEtaleBaseChangeComp_hom_app_left_proj h g k hk A).symm
+      exact (AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj h g k hk A).symm
     · rw [Category.assoc, Category.assoc, prodLeftIsoBaseChange_hom_hom, ← Over.comp_left,
         prod.map_snd,
         Over.comp_left, ← Category.assoc, prodLeftIsoBaseChange_inv_snd]
-      change ((finiteEtaleBaseChange k).obj A).hom ≫ h
-        = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-            finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj A) ≫
-            ((finiteEtaleBaseChange g).obj A).hom
-      rw [finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc]
+      change ((AlgebraicGeometry.finiteEtaleBaseChange k).obj A).hom ≫ h
+        = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+            AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A) ≫
+            ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A).hom
+      rw [AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc]
       exact congrArg
-        (fun z : ((finiteEtaleBaseChange k).obj A).left ⟶ T' => z ≫ h)
-        (MorphismProperty.Over.w ((finiteEtaleBaseChangeComp h g k hk).hom.app A)).symm
+        (fun z : ((AlgebraicGeometry.finiteEtaleBaseChange k).obj A).left ⟶ T' => z ≫ h)
+        (MorphismProperty.Over.w ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A)).symm
   have hx : (prodLeftIsoBaseChange A k).inv ≫ (prod.map (𝟙 (Over.mk A.hom : Over S))
         (Over.homMk h hk.symm : (Over.mk k : Over S) ⟶ Over.mk g)).left ≫ ξ.left
-      = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-          finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj A) ≫
+      = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+          AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A) ≫
           (prodLeftIsoBaseChange A g).inv ≫ ξ.left := by
-    rw [← Category.assoc ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left, ← hkey]
+    rw [← Category.assoc ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left, ← hkey]
     simp only [Category.assoc, Iso.hom_inv_id_assoc]
   rw [MorphismProperty.Comma.comp_left, MorphismProperty.Comma.comp_left, Category.assoc,
     Category.assoc, Category.assoc]
-  rw [finiteEtaleBaseChangeComp_hom_app_left_proj h g k hk B]
-  change baseChangeLift B k _ ≫ finiteEtaleBaseChangeProj k B
-      = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-          (((finiteEtaleBaseChange h).map (prodHomEquivBaseChangeHom A B g ξ)).left ≫
-            finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj B)) ≫
-          finiteEtaleBaseChangeProj g B
-  rw [baseChangeLift_proj, finiteEtaleBaseChangeProj_naturality]
+  rw [AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj h g k hk B]
+  change baseChangeLift B k _ ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj k B
+      = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+          (((AlgebraicGeometry.finiteEtaleBaseChange h).map (prodHomEquivBaseChangeHom A B g ξ)).left ≫
+            AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj B)) ≫
+          AlgebraicGeometry.finiteEtaleBaseChangeProj g B
+  rw [baseChangeLift_proj, AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality]
   change (prodLeftIsoBaseChange A k).inv ≫
       (prod.map (𝟙 (Over.mk A.hom : Over S))
         (Over.homMk h hk.symm : (Over.mk k : Over S) ⟶ Over.mk g) ≫ ξ).left
-    = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-        (finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj A) ≫
-          (prodHomEquivBaseChangeHom A B g ξ).left) ≫ finiteEtaleBaseChangeProj g B
+    = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+        (AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A) ≫
+          (prodHomEquivBaseChangeHom A B g ξ).left) ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g B
   change (prodLeftIsoBaseChange A k).inv ≫
       (prod.map (𝟙 (Over.mk A.hom : Over S))
         (Over.homMk h hk.symm : (Over.mk k : Over S) ⟶ Over.mk g) ≫ ξ).left
-    = ((finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
-        (finiteEtaleBaseChangeProj h ((finiteEtaleBaseChange g).obj A) ≫
-          baseChangeLift B g _) ≫ finiteEtaleBaseChangeProj g B
+    = ((AlgebraicGeometry.finiteEtaleBaseChangeComp h g k hk).hom.app A).left ≫
+        (AlgebraicGeometry.finiteEtaleBaseChangeProj h ((AlgebraicGeometry.finiteEtaleBaseChange g).obj A) ≫
+          baseChangeLift B g _) ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g B
   rw [Category.assoc, baseChangeLift_proj, Over.comp_left]
   exact hx
 
@@ -177,7 +177,7 @@ private theorem prodHomEquivBaseChangeHom_prod_map_comp {S T T' : Scheme.{u}}
 
 /-- The section over `S` of the representing object `W` attached to a morphism of finite étale
 covers `A ⟶ B` of `S`, through a representation `e` of the internal hom. -/
-private def internalSection {S : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over S}
+private def internalSection {S : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S} {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ : A ⟶ B) : S ⟶ W.left :=
   ((Iso.toEquiv (e.app (Opposite.op (Over.mk (𝟙 S) : Over S)))).symm
@@ -185,7 +185,7 @@ private def internalSection {S : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over
 
 /-- The restriction along `g` of the section attached to a morphism of covers, as a morphism of
 `S`-schemes from `T` into the representing object. -/
-private def internalSectionOver {S T : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over S}
+private def internalSectionOver {S T : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S} {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ : A ⟶ B) (g : T ⟶ S) : (Over.mk g : Over S) ⟶ W :=
   overToSelf g ≫ (Iso.toEquiv (e.app (Opposite.op (Over.mk (𝟙 S) : Over S)))).symm
@@ -193,7 +193,7 @@ private def internalSectionOver {S T : Scheme.{u}} {A B : FiniteEtaleOver S} {W 
 
 /-- The underlying morphism of schemes of `internalSectionOver` is the restriction of the
 section attached to the morphism of covers. -/
-private theorem internalSectionOver_left {S T : Scheme.{u}} {A B : FiniteEtaleOver S}
+private theorem internalSectionOver_left {S T : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S}
     {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ : A ⟶ B) (g : T ⟶ S) :
@@ -201,7 +201,7 @@ private theorem internalSectionOver_left {S T : Scheme.{u}} {A B : FiniteEtaleOv
   rfl
 
 /-- The section attached to a morphism of covers is a section of the representing object. -/
-private theorem internalSection_hom {S : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over S}
+private theorem internalSection_hom {S : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S} {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ : A ⟶ B) : internalSection e φ ≫ W.hom = 𝟙 S :=
   Over.w _
@@ -210,10 +210,10 @@ private theorem internalSection_hom {S : Scheme.{u}} {A B : FiniteEtaleOver S} {
 `g : T ⟶ S` of a morphism `φ : A ⟶ B` of finite étale covers of `S` corresponds, under the
 representation `e` of the internal hom and the identification of morphisms out of a product, to
 the restriction along `g` of the section attached to `φ`. -/
-private theorem baseChange_map_eq {S T : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over S}
+private theorem baseChange_map_eq {S T : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S} {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ : A ⟶ B) (g : T ⟶ S) :
-    (finiteEtaleBaseChange g).map φ
+    (AlgebraicGeometry.finiteEtaleBaseChange g).map φ
       = prodHomEquivBaseChangeHom A B g (Iso.toEquiv (e.app (Opposite.op (Over.mk g : Over S)))
           (internalSectionOver e φ g)) := by
   have hnat := NatTrans.naturality_apply e.hom (overToSelf g).op
@@ -235,17 +235,17 @@ private theorem baseChange_map_eq {S T : Scheme.{u}} {A B : FiniteEtaleOver S} {
       (Equiv.apply_symm_apply
         (Iso.toEquiv (e.app (Opposite.op (Over.mk (𝟙 S) : Over S))))
         ((prodSelfHomEquiv A B).symm φ)))
-  refine ((congrArg (fun z : A ⟶ B => (finiteEtaleBaseChange g).map z)
+  refine ((congrArg (fun z : A ⟶ B => (AlgebraicGeometry.finiteEtaleBaseChange g).map z)
       (Equiv.apply_symm_apply (prodSelfHomEquiv A B) φ)).symm.trans
     (prodHomEquivBaseChangeHom_prod_map g A B ((prodSelfHomEquiv A B).symm φ)).symm).trans ?_
   exact congrArg (fun z : (Over.mk A.hom ⨯ Over.mk g : Over S) ⟶ Over.mk B.hom =>
     prodHomEquivBaseChangeHom A B g z) h2.symm
 
 /-- **Two morphisms of covers agree after a base change exactly when their sections do.** -/
-private theorem baseChange_map_eq_iff {S T : Scheme.{u}} {A B : FiniteEtaleOver S} {W : Over S}
+private theorem baseChange_map_eq_iff {S T : Scheme.{u}} {A B : AlgebraicGeometry.FiniteEtaleOver S} {W : Over S}
     (e : yoneda.obj W ≅ (prod.functor.obj (Over.mk A.hom)).op ⋙ yoneda.obj (Over.mk B.hom))
     (φ ψ : A ⟶ B) (g : T ⟶ S) :
-    (finiteEtaleBaseChange g).map φ = (finiteEtaleBaseChange g).map ψ ↔
+    (AlgebraicGeometry.finiteEtaleBaseChange g).map φ = (AlgebraicGeometry.finiteEtaleBaseChange g).map ψ ↔
       g ≫ internalSection e φ = g ≫ internalSection e ψ := by
   rw [baseChange_map_eq e φ g, baseChange_map_eq e ψ g]
   constructor
@@ -280,13 +280,13 @@ section sets form a strict functor on the neighbourhoods. Since the neighbourhoo
 the two conditions together say exactly that the canonical map
 `colim_{V' ⊆ V} Γ(V', U) ⟶ Γ(Y, U)` is bijective. -/
 def SectionsExtendNearSubscheme : Prop :=
-  (∀ (V : Neighborhood X Y) (U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
+  (∀ (V : Neighborhood X Y) (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
       (t : Y.subscheme ⟶ U.left), t ≫ U.hom = Neighborhood.toSchemeHom X Y V →
     ∃ (V' : Neighborhood X Y) (i : V ⟶ V')
       (s : (Neighborhood.open X Y V').toScheme ⟶ U.left),
       s ≫ U.hom = X.homOfLE i.le ∧ Neighborhood.toSchemeHom X Y V' ≫ s = t) ∧
   (∀ (V V' : Neighborhood X Y) (i : V ⟶ V')
-      (U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
       (s₁ s₂ : (Neighborhood.open X Y V').toScheme ⟶ U.left),
       s₁ ≫ U.hom = X.homOfLE i.le → s₂ ≫ U.hom = X.homOfLE i.le →
       Neighborhood.toSchemeHom X Y V' ≫ s₁ = Neighborhood.toSchemeHom X Y V' ≫ s₂ →
@@ -315,22 +315,22 @@ source `(A|_{V'})|_Y` while `f` has source `A|_Y`; the two are identified by
 that identification fits in. -/
 def FiniteEtaleColimitFullyFaithful : Prop :=
   (∀ (V : Neighborhood X Y)
-      (A B : FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
-      (f : (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj A ⟶
-        (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj B),
+      (A B : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
+      (f : (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj A ⟶
+        (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj B),
     ∃ (V' : Neighborhood X Y) (i : V ⟶ V')
-      (φ : (finiteEtaleBaseChange (X.homOfLE i.le)).obj A ⟶
-        (finiteEtaleBaseChange (X.homOfLE i.le)).obj B),
+      (φ : (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).obj A ⟶
+        (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).obj B),
       (Neighborhood.baseChangeCompIso X Y i).hom.app A ≫
-          (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V')).map φ
+          (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V')).map φ
         = f ≫ (Neighborhood.baseChangeCompIso X Y i).hom.app B) ∧
   (∀ (V : Neighborhood X Y)
-      (A B : FiniteEtaleOver (Neighborhood.open X Y V).toScheme) (φ ψ : A ⟶ B),
-      (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).map φ =
-        (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).map ψ →
+      (A B : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme) (φ ψ : A ⟶ B),
+      (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).map φ =
+        (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).map ψ →
     ∃ (V' : Neighborhood X Y) (i : V ⟶ V'),
-      (finiteEtaleBaseChange (X.homOfLE i.le)).map φ =
-        (finiteEtaleBaseChange (X.homOfLE i.le)).map ψ)
+      (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).map φ =
+        (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).map ψ)
 
 /-! ### Tag 0ELA -/
 
@@ -439,8 +439,8 @@ theorem finiteEtaleColimitFullyFaithful_of_sectionsExtendNearSubscheme
     exact (prodHomEquivBaseChangeHom_prod_map_comp A B (X.homOfLE i.le)
           (Neighborhood.toSchemeHom X Y V') (Neighborhood.toSchemeHom X Y V)
           (Neighborhood.toSchemeHom_comp X Y i).symm _).symm.trans
-      (congrArg (fun z : (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj A ⟶
-            (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj B =>
+      (congrArg (fun z : (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj A ⟶
+            (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y V)).obj B =>
           z ≫ (Neighborhood.baseChangeCompIso X Y i).hom.app B) hf.symm)
   · intro V A B φ ψ hφψ
     have _ : IsFinite (Over.mk A.hom :

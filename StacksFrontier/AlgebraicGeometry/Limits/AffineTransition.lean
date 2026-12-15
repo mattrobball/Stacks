@@ -37,6 +37,7 @@ schemes try to prove that every object of it is affine.
 * [Stacks Project, Tag 01YW](https://stacks.math.columbia.edu/tag/01YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,24 +45,25 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) [∀ i, IsAffine (D.obj i)]
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
 
 /-- The limit cone of a diagram of affine schemes, with apex `Spec` applied to the limit in
 `CommRingCatᵒᵖ` of the diagram of rings of global sections. -/
 @[stacks 01YW "the limit cone, as Spec of the colimit of global sections",
   sga "4 VII 5.1" "all schemes affine"]
 noncomputable def affineLimitCone : LimitCone D :=
-  letI e : D ⟶ (D ⋙ Scheme.Γ.rightOp) ⋙ Scheme.Spec := Functor.whiskerLeft D ΓSpec.adjunction.unit
-  haveI (i : I) : IsIso (e.app i) := IsAffine.affine
+  letI e : D ⟶ (D ⋙ AlgebraicGeometry.Scheme.Γ.rightOp) ⋙ AlgebraicGeometry.Scheme.Spec := Functor.whiskerLeft D AlgebraicGeometry.ΓSpec.adjunction.unit
+  haveI (i : I) : IsIso (e.app i) := AlgebraicGeometry.IsAffine.affine
   haveI : IsIso e := NatIso.isIso_of_isIso_app e
   ⟨_, (IsLimit.postcomposeInvEquiv (asIso e) _).symm
-    (isLimitOfPreserves Scheme.Spec (limit.isLimit (D ⋙ Scheme.Γ.rightOp)))⟩
+    (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (limit.isLimit (D ⋙ AlgebraicGeometry.Scheme.Γ.rightOp)))⟩
 
 /-- The apex of `AlgebraicGeometry.Scheme.affineLimitCone` is the spectrum of the limit of the
 rings of global sections of the diagram, that is, of their colimit as rings. -/
 theorem affineLimitCone_pt :
-    (affineLimitCone D).cone.pt = Scheme.Spec.obj (limit (D ⋙ Scheme.Γ.rightOp)) :=
+    (affineLimitCone D).cone.pt = AlgebraicGeometry.Scheme.Spec.obj (limit (D ⋙ AlgebraicGeometry.Scheme.Γ.rightOp)) :=
   rfl
 
 /-- A diagram of affine schemes has a limit in the category of schemes. -/
@@ -69,16 +71,16 @@ theorem affineLimitCone_pt :
 theorem hasLimit_of_isAffine : HasLimit D := ⟨⟨affineLimitCone D⟩⟩
 
 /-- The limit of a diagram of affine schemes is affine. -/
-theorem isAffine_affineLimitCone_pt : IsAffine (affineLimitCone D).cone.pt :=
-  Scheme.isAffine_of_isLimit _ (affineLimitCone D).isLimit
+theorem isAffine_affineLimitCone_pt : AlgebraicGeometry.IsAffine (affineLimitCone D).cone.pt :=
+  AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (affineLimitCone D).isLimit
 
-omit [∀ i, IsAffine (D.obj i)] in
+omit [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- Let `D` be a diagram of schemes with affine transition morphisms and let `U` be an affine open
 of `D i`. Then the diagram `j ↦ (D j ⟶ D i)⁻¹ U` of inverse images of `U`, indexed by the objects
 of `D` over `i`, consists of affine schemes and therefore has a limit. -/
-theorem hasLimit_opensDiagram [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (i : I)
-    {U : (D.obj i).Opens} (hU : IsAffineOpen U) : HasLimit (opensDiagram D i U) :=
-  have (j : Over i) : IsAffine ((opensDiagram D i U).obj j) := hU.preimage (D.map j.hom)
+theorem hasLimit_opensDiagram [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] (i : I)
+    {U : (D.obj i).Opens} (hU : AlgebraicGeometry.IsAffineOpen U) : HasLimit (AlgebraicGeometry.opensDiagram D i U) :=
+  have (j : Over i) : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i U).obj j) := hU.preimage (D.map j.hom)
   hasLimit_of_isAffine _
 
 /-! ### The affine stage of section 01YV
@@ -95,3 +97,4 @@ add_to_stacks 01YV "existence of the limit when all the schemes of the system ar
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -64,7 +64,7 @@ are abstract, and instantiated by a single term.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 /-! ### The formal core -/
@@ -193,7 +193,7 @@ end Stacks.SingleComparison
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe u
 
@@ -218,7 +218,7 @@ theorem derivedToOrdinaryPullbackSingle_eq_singleComparison
         DerivedCategory.Qh
         (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) d)
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f)
-        (Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d) M :=
+        (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d) M :=
   rfl
 
 /-! ### The two hypotheses, concretely -/
@@ -265,15 +265,15 @@ complexes, so this is `singleMapHomologicalComplex_comp`. -/
 theorem mapHomotopyCategorySingleFunctor_comp (f : X ⟶ Y) (g : Y ⟶ Z) (d : ℤ)
     (M : SheafOfModules.{u} (structureSheafRing Z)) :
     ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((Functor.mapHomotopyCategorySingleFunctor (modulePullback g) d).hom.app M) ≫
-        (Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback g) d).hom.app M) ≫
+        (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app
           ((modulePullback g).obj M) ≫
         (HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
           ((Stacks.DerivedPullback.Composition.modulePullbackComp f g).hom.app M) =
       (Stacks.DerivedPullback.Composition.pullbackOnHomotopyCompIso f g).hom.app
           ((HomotopyCategory.singleFunctor
             (SheafOfModules.{u} (structureSheafRing Z)) d).obj M) ≫
-        (Functor.mapHomotopyCategorySingleFunctor (modulePullback (f ≫ g)) d).hom.app M := by
+        (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback (f ≫ g)) d).hom.app M := by
   have hgen := singleMapHomologicalComplex_comp (ComplexShape.up ℤ) d
     (modulePullback g) (modulePullback f) (modulePullback (f ≫ g))
     (Stacks.DerivedPullback.Composition.modulePullbackComp f g) M
@@ -345,9 +345,9 @@ theorem derivedToOrdinaryPullbackSingle_comp (f : X ⟶ Y) (g : Y ⟶ Z) (d : �
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison g)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison (f ≫ g))
-    (Functor.mapHomotopyCategorySingleFunctor (modulePullback g) d)
-    (Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)
-    (Functor.mapHomotopyCategorySingleFunctor (modulePullback (f ≫ g)) d)
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback g) d)
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)
+    (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback (f ≫ g)) d)
     (Stacks.DerivedPullback.Composition.modulePullbackComp f g)
     (Stacks.DerivedPullback.Composition.pullbackOnHomotopyCompIso f g)
     (Stacks.DerivedPullback.Composition.derivedPullbackCompComparisonCanonical f g)

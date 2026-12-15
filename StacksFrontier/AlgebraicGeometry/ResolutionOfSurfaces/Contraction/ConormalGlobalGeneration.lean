@@ -32,14 +32,16 @@ section of `𝒪_X(-E)|_E`.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -60,35 +62,36 @@ public theorem projectiveLineProj_exists_mem_nonvanishingLocus (k : Type u) [Fie
     (MvPolynomial.homogeneousSubmodule (Fin 2) k) 1 1 ⟨f.val, f.property⟩ hinv).mpr hf⟩
 
 namespace Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme} [IsEffectiveCartierDivisor D]
   (hE : IsExceptionalCurveOfFirstKind D k e)
 
 /-- The nonvanishing locus of the image of a section under `curveSections` is the inverse
 image along `e` of the nonvanishing locus of the section. -/
 public theorem nonvanishingLocus_curveSections
-    (σ : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
+    (σ : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
       (⊤ : D.subscheme.Opens))) :
     Stacks.Ample.nonvanishingLocus (X := projectiveLineProj k)
         (ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin 2) k) ((0 + 1 : ℕ) : ℤ))
         (hE.curveSections 0 σ) =
       e.hom.base ⁻¹' Stacks.Ample.nonvanishingLocus
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) σ := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) σ := by
   exact (Stacks.Ample.nonvanishingLocus_congr (hE.curveTwistIso (0 + 1))
-    (((Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit.app
-      ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))))).app ⊤ σ)).trans
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))))).app ⊤ σ)).trans
     (Stacks.NonvanishingPullback.preimage_nonvanishingLocus e.hom _ σ).symm
 
 include hE in
 /-- **Every point of the curve lies in the nonvanishing locus of a global section of the
 conormal sheaf `𝒪_X(-E)|_E`.** -/
 public theorem exists_mem_nonvanishingLocus (z : D.subscheme) :
-    ∃ σ : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
+    ∃ σ : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
       (⊤ : D.subscheme.Opens)),
       z ∈ Stacks.Ample.nonvanishingLocus
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) σ := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) σ := by
   obtain ⟨w, hw⟩ := projectiveLineProj_exists_mem_nonvanishingLocus k (e.inv.base z)
   obtain ⟨σ, hσ⟩ := (hE.curveSections_bijective 0).2 w
   refine ⟨σ, ?_⟩
@@ -104,3 +107,4 @@ end Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
 end AlgebraicGeometry
 
 end
+end Stacks

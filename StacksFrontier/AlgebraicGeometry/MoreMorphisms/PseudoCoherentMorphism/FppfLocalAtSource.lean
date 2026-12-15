@@ -56,25 +56,27 @@ Tag 0699 outright.
 * [The Stacks Project, Definition 37.60.2 (067Z)](https://stacks.math.columbia.edu/tag/067Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat morphism locally of finite presentation is pseudo-coherent (Tag 0695). -/
-private theorem pseudoCoherent_of_flat_inf_locallyOfFinitePresentation {X Y : Scheme.{u}}
-    {f : X ⟶ Y} (hf : (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) f) :
+private theorem pseudoCoherent_of_flat_inf_locallyOfFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} (hf : (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) f) :
     PseudoCoherent f := by
-  have : Flat f := hf.1
-  have : LocallyOfFinitePresentation f := hf.2
+  have : AlgebraicGeometry.Flat f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.2
   exact inferInstance
 
 /-- A finite locally free morphism is pseudo-coherent, being flat and locally of finite
 presentation. -/
-private theorem pseudoCoherent_of_isFiniteLocallyFree {X Y : Scheme.{u}} {f : X ⟶ Y}
+private theorem pseudoCoherent_of_isFiniteLocallyFree {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : Stacks.Morphisms.IsFiniteLocallyFree f) : PseudoCoherent f :=
   pseudoCoherent_of_flat_inf_locallyOfFinitePresentation
     ⟨Stacks.Morphisms.IsFiniteLocallyFree.flat _,
@@ -86,8 +88,8 @@ pseudo-coherence of morphisms of schemes.
 A flat morphism locally of finite presentation is pseudo-coherent by Tag 0695, and a composition
 of pseudo-coherent morphisms is pseudo-coherent by Tag 0681. -/
 theorem PseudoCoherent.respectsLeft_flat_inf_locallyOfFinitePresentation :
-    MorphismProperty.RespectsLeft (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsLeft (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi f hf := by
     have : PseudoCoherent i := pseudoCoherent_of_flat_inf_locallyOfFinitePresentation hi
     have : PseudoCoherent f := hf
@@ -111,17 +113,17 @@ two finite locally free morphisms.
 The remaining hypothesis is the whole mathematical content left open here; a consumer that
 discharges it obtains Tag 0699 outright. -/
 theorem pseudoCoherent_isLocalAtSource_fppf_of_finiteLocallyFree_descent
-    (hflf : ∀ {T W Y : Scheme.{u}} (h : T ⟶ W) (f : W ⟶ Y), Surjective h →
+    (hflf : ∀ {T W Y : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ W) (f : W ⟶ Y), AlgebraicGeometry.Surjective h →
       Stacks.Morphisms.IsFiniteLocallyFree h → PseudoCoherent (h ≫ f) → PseudoCoherent f) :
-    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage := by
-  have hls : IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
+    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
+  have hls : AlgebraicGeometry.IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
   have : MorphismProperty.RespectsIso (@PseudoCoherent.{u}) := hls.toRespects
   refine MorphismProperty.IsLocalAtSource.mk_of_iff_of_zeroHypercover ?_
   intro X Y f 𝒮
   have hmem (i : 𝒮.I₀) : PseudoCoherent (𝒮.f i) :=
-    pseudoCoherent_of_flat_inf_locallyOfFinitePresentation (Scheme.Cover.map_prop 𝒮 i)
+    pseudoCoherent_of_flat_inf_locallyOfFinitePresentation (AlgebraicGeometry.Scheme.Cover.map_prop 𝒮 i)
   refine ⟨fun hf i ↦ ?_, fun hcomp ↦ ?_⟩
   · have : PseudoCoherent (𝒮.f i) := hmem i
     have : PseudoCoherent f := hf
@@ -145,11 +147,12 @@ theorem pseudoCoherent_isLocalAtSource_fppf_of_finiteLocallyFree_descent
   have peel₁ : ∀ j k, PseudoCoherent ((𝒲 j).f k ≫ g j ≫ 𝒰.f j ≫ f) := fun j k ↦
     hflf (h j k) _ (hh j k).1 (hh j k).2 (key j k)
   have peel₂ : ∀ j, PseudoCoherent (g j ≫ 𝒰.f j ≫ f) := fun j ↦
-    IsZariskiLocalAtSource.of_openCover (𝒲 j) (peel₁ j)
+    AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (𝒲 j) (peel₁ j)
   have peel₃ : ∀ j, PseudoCoherent (𝒰.f j ≫ f) := fun j ↦
     hflf (g j) _ (hg j).1 (hg j).2 (peel₂ j)
-  exact IsZariskiLocalAtSource.of_openCover 𝒰 peel₃
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 peel₃
 
 end AlgebraicGeometry
 
 end
+end Stacks

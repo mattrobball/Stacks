@@ -43,6 +43,7 @@ Everything stated is proved.  The hypothesis `p^{N+e} = 0` in `E(n)` is explicit
 claimed for smaller `e`.  No tag attribute is placed.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers Simplicial
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,13 +85,13 @@ theorem isDPMorphism_completedFormsRingHom (p : ℕ) {A : Type u} [CommRing A] {
     {C : Type*} [CommRing C] [Algebra A C] {K : Ideal C} {hK : DividedPowers K}
     (θ : E →ₐ[A] C) (hθ : IsDPMorphism h hK θ.toRingHom) :
     IsDPMorphism (completionDividedPowers p h hpJ) hK (completedFormsRingHom p hE θ) := by
-  have hof := (completionDPMorphism J h p hpJ).isDPMorphism
-  have hb : Function.Bijective (algebraMap E (AdicCompletion (pAdicIdeal (A := E) p) E)) :=
+  have hof := (Stacks.DividedPowers.completionDPMorphism J h p hpJ).isDPMorphism
+  have hb : Function.Bijective (algebraMap E (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E)) :=
     (pAdicOfRingEquiv p hE).bijective
   have hsymm := isDPMorphism_ringEquivOfBijective_symm hb hof fun x hx ↦ by
     obtain ⟨y, rfl⟩ := hb.2 x
-    have h0 : completionToQuotient J p hpJ (algebraMap E _ y) = 0 := hx
-    rw [completionToQuotient_algebraMap] at h0
+    have h0 : Stacks.DividedPowers.completionToQuotient J p hpJ (algebraMap E _ y) = 0 := hx
+    rw [Stacks.DividedPowers.completionToQuotient_algebraMap] at h0
     exact Ideal.mem_map_of_mem _ (Ideal.Quotient.eq_zero_iff_mem.1 h0)
   exact hθ.comp _ hsymm
 
@@ -152,7 +153,7 @@ theorem exists_pow_eq_zero_wsEnvelope (hA : IsNilpotent (S.p : Γ(S.S.scheme, �
 variable {hp} in
 /-- **The reduction `E(n) → Γ(T(n)_e, 𝒪)` is bijective once `p^{N+e} = 0` in `E(n)`.** -/
 theorem bijective_envLevelMap_of_pow_eq_zero {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     Function.Bijective (envLevelMap hp n e) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, surjective_envLevelMap hp n e⟩
@@ -163,7 +164,7 @@ variable {hp} in
 /-- **The inverse of the reduction is a divided power morphism** once `p^{N+e} = 0` in `E(n)`: the
 reduction carries the divided power ideal of `E(n)` onto that of `Γ(T(n)_e, 𝒪)`. -/
 theorem isDPMorphism_envLevelMap_symm {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     IsDPMorphism (crysDividedPowers S (levelObj hp n e).obj) (wsEnvelope hp n).dividedPowers
       (RingEquiv.ofBijective (envLevelMap hp n e)
@@ -173,26 +174,26 @@ theorem isDPMorphism_envLevelMap_symm {n e : ℕ}
   have hz := (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp n
       e).ideal_comp (Ideal.mem_map_of_mem _ hy)
   obtain ⟨x, hx⟩ := surjective_mk_algebraMap (R := wsEnvelope hp n) S.p
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+    (uniformLevel (affineSituation S hp) + e)
     (wholeSpaceEnvelopeRingLevelEquiv hp n e y)
   have hz' : Ideal.Quotient.mk _ (wsCompletionMap hp n x) ∈
       (wholeSpaceEnvelopeDPRing hp n).ideal.map (Ideal.Quotient.mk (DividedPowers.pAdicIdeal
         (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))) := by
+          (uniformLevel (affineSituation S hp) + e))) := by
     have hx' : Ideal.Quotient.mk (DividedPowers.pAdicIdeal
         (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) (wsCompletionMap hp n x) =
+          (uniformLevel (affineSituation S hp) + e)) (wsCompletionMap hp n x) =
         wholeSpaceEnvelopeRingLevelEquiv hp n e y := hx
     rw [hx']
     exact hz
   obtain ⟨w, hw, hwx⟩ := (Ideal.mem_map_iff_of_surjective (Ideal.Quotient.mk
     (DividedPowers.pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u))
-      (affineSituation S hp).p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+      (affineSituation S hp).p ^ (uniformLevel (affineSituation S hp) + e)))
     Ideal.Quotient.mk_surjective).1 hz'
   have hmem : wsCompletionMap hp n x ∈ (wholeSpaceEnvelopeDPRing hp n).ideal := by
     have hd : wsCompletionMap hp n x - w ∈ DividedPowers.pAdicIdeal
         (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) :=
+          (uniformLevel (affineSituation S hp) + e) :=
       Ideal.Quotient.eq.1 hwx.symm
     have hsplit : wsCompletionMap hp n x = (wsCompletionMap hp n x - w) + w :=
       (sub_add_cancel _ _).symm
@@ -214,7 +215,7 @@ variable {hp} in
 /-- **The inverse of the reduction `E(n) → Γ(T(n)_e, 𝒪)`**, as a morphism of `Γ(S, ⊤)`-algebras,
 once `p^{N+e} = 0` in `E(n)`. -/
 def levelEnvelopeAlgHomInv {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     Γ((levelObj hp n e).obj.thickening.target.scheme, ⊤) →ₐ[(Γ(S.S.scheme, ⊤) : Type u)]
       wsEnvelope hp n :=
@@ -224,7 +225,7 @@ def levelEnvelopeAlgHomInv {n e : ℕ}
 variable {hp} in
 /-- The inverse is a left inverse. -/
 theorem levelEnvelopeAlgHomInv_comp {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     (levelEnvelopeAlgHomInv hpe).comp (levelEnvelopeAlgHom hp n e) = AlgHom.id _ _ :=
   AlgHom.ext fun x ↦ (AlgEquiv.ofBijective (levelEnvelopeAlgHom hp n e)
@@ -233,7 +234,7 @@ theorem levelEnvelopeAlgHomInv_comp {n e : ℕ}
 variable {hp} in
 /-- The inverse is a right inverse. -/
 theorem comp_levelEnvelopeAlgHomInv {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     (levelEnvelopeAlgHom hp n e).comp (levelEnvelopeAlgHomInv hpe) = AlgHom.id _ _ :=
   AlgHom.ext fun x ↦ (AlgEquiv.ofBijective (levelEnvelopeAlgHom hp n e)
@@ -242,7 +243,7 @@ theorem comp_levelEnvelopeAlgHomInv {n e : ℕ}
 variable {hp} in
 /-- The inverse is a divided power morphism. -/
 theorem isDPMorphism_levelEnvelopeAlgHomInv {n e : ℕ}
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       wsEnvelope hp n) = 0) :
     IsDPMorphism (crysDividedPowers S (levelObj hp n e).obj) (wsEnvelope hp n).dividedPowers
       (levelEnvelopeAlgHomInv hpe).toRingHom :=
@@ -251,3 +252,4 @@ theorem isDPMorphism_levelEnvelopeAlgHomInv {n e : ℕ}
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

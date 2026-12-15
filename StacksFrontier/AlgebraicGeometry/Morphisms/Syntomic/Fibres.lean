@@ -21,9 +21,11 @@ alias.
 * [Stacks Project, Tag 01UF](https://stacks.math.columbia.edu/tag/01UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 @[inherit_doc syntomic_of_lci_fibers, ega "IV 19.3.6" "partial"]
 alias syntomic_of_isLocalCompleteIntersection_fiber := syntomic_of_lci_fibers
@@ -31,3 +33,4 @@ alias syntomic_of_isLocalCompleteIntersection_fiber := syntomic_of_lci_fibers
 end AlgebraicGeometry
 
 end
+end Stacks

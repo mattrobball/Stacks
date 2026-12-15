@@ -35,7 +35,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization Stacks.ModuleSkyscraper
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -46,7 +46,7 @@ rings**, being free. -/
 theorem stalkTorsionBounded_of_isFiniteLocallyFree {t : Γ(X, ⊤)} {k : ℕ}
     (hk : ∀ (x : X) (a : X.presheaf.stalk x) (j : ℕ),
       (X.presheaf.Γgerm x).hom t ^ j * a = 0 → (X.presheaf.Γgerm x).hom t ^ k * a = 0)
-    (E : X.Modules) (hE : E.IsFiniteLocallyFree) : StalkTorsionBounded E t k := fun x v j hv =>
+    (E : X.Modules) (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E)) : StalkTorsionBounded E t k := fun x v j hv =>
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators E).mp hE
   have : Module.Free (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj E) :=
@@ -100,13 +100,13 @@ theorem exists_sections_lift (F : X.Modules) [F.IsQuasicoherent] {k e : ℕ}
     (he : ∀ (c : cohomologyOver A f 1 (adicFiltration f (Ideal.span {π}) k F).toSheafOfModules)
       (i : ℕ), π ^ i • c = 0 → π ^ e • c = 0)
     {n : ℕ} (hn : k ≤ n) (s : Γ(adicQuotient f (Ideal.span {π}) (n + e) F, ⊤)) :
-    ∃ t : Γ(F, ⊤), (adicProj f (Ideal.span {π}) n F).app ⊤ t =
+    ∃ t : Γ(F, ⊤), (BaseAdicFiltration.adicProj f (Ideal.span {π}) n F).app ⊤ t =
       (idealPowerQuotientDrop (baseIdeal f (Ideal.span {π})) (Nat.le_add_right n e) F).app ⊤ s := by
   let ζ := (Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedZeroIsoSelf
   obtain ⟨t', ht'⟩ := exists_cohomology_lift f π F hk he hn
     ((ζ.app (adicQuotient f (Ideal.span {π}) (n + e) F)).inv s)
   refine ⟨(ζ.app F).hom t', ?_⟩
-  have h₁ := ConcreteCategory.congr_hom (ζ.hom.naturality (adicProj f (Ideal.span {π}) n F)) t'
+  have h₁ := ConcreteCategory.congr_hom (ζ.hom.naturality (BaseAdicFiltration.adicProj f (Ideal.span {π}) n F)) t'
   have h₂ := ConcreteCategory.congr_hom (ζ.hom.naturality
     (idealPowerQuotientDrop (baseIdeal f (Ideal.span {π})) (Nat.le_add_right n e) F))
     ((ζ.app (adicQuotient f (Ideal.span {π}) (n + e) F)).inv s)
@@ -120,20 +120,20 @@ isomorphism is `F ⟶ F / πⁿ F ≅ G / πⁿ G ⟶ G / πʲ G`. -/
 theorem adicProj_comp_adicQuotientIsoOfLE_hom {F G : X.Modules} [F.IsQuasicoherent]
     [G.IsQuasicoherent] {j n : ℕ} (h : j ≤ n)
     (φ : adicQuotient f (Ideal.span {π}) n F ≅ adicQuotient f (Ideal.span {π}) n G) :
-    adicProj f (Ideal.span {π}) j F ≫ (adicQuotientIsoOfLE h φ).hom =
-      adicProj f (Ideal.span {π}) n F ≫ φ.hom ≫
+    BaseAdicFiltration.adicProj f (Ideal.span {π}) j F ≫ (adicQuotientIsoOfLE h φ).hom =
+      BaseAdicFiltration.adicProj f (Ideal.span {π}) n F ≫ φ.hom ≫
         idealPowerQuotientDrop (baseIdeal f (Ideal.span {π})) h G := by
   have key : cokernel.π (C := X.Modules) (idealPowerMultiple (baseIdeal f (Ideal.span {π})) j
       (adicQuotient f (Ideal.span {π}) n G)).ι =
       idealPowerQuotientDrop (baseIdeal f (Ideal.span {π})) h G ≫
-        idealPowerQuotientMap _ _ j j le_rfl (adicProj f (Ideal.span {π}) n G) := by
-    refine (cancel_epi (adicProj f (Ideal.span {π}) n G)).1 ?_
+        idealPowerQuotientMap _ _ j j le_rfl (BaseAdicFiltration.adicProj f (Ideal.span {π}) n G) := by
+    refine (cancel_epi (BaseAdicFiltration.adicProj f (Ideal.span {π}) n G)).1 ?_
     rw [idealPowerQuotientDrop_π_assoc, idealPowerQuotientMap_π]
   simp only [adicQuotientIsoOfLE, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv]
   rw [idealPowerQuotientMap_π_assoc]
   have := isIso_idealPowerQuotientMap_cokernel_π (baseIdeal f (Ideal.span {π}))
     (baseIdeal f (Ideal.span {π})) j n (Scheme.IdealSheafData.pow_le_pow_of_le _ h) G
-  exact congrArg (fun g => adicProj f (Ideal.span {π}) n F ≫ φ.hom ≫ g)
+  exact congrArg (fun g => BaseAdicFiltration.adicProj f (Ideal.span {π}) n F ≫ φ.hom ≫ g)
     ((IsIso.comp_inv_eq _).2 key)
 
 /-- A torsion bound at one exponent bounds all the `π`-power torsion: if `πᵉ` kills the
@@ -153,14 +153,14 @@ theorem pow_smul_eq_zero_of_torsionBy_succ {M : Type*} [AddCommGroup M] [Module 
 
 /-- A free module of finite rank is finite locally free. -/
 theorem isFiniteLocallyFree_free (r : ℕ) :
-    (Scheme.Modules.free X (ULift.{u} (Fin r))).IsFiniteLocallyFree :=
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (Scheme.Modules.free X (ULift.{u} (Fin r)))) :=
   fun _ => ⟨⊤, trivial, ULift.{u} (Fin r), inferInstance,
     ⟨(Scheme.Modules.restrictFunctorIsoPullback (⊤ : X.Opens).ι).app _ ≪≫
       Scheme.Modules.pullbackFreeIso _ _⟩⟩
 
 /-- A finite locally free module on a locally Noetherian scheme is coherent. -/
 private theorem isCoherent_of_isFiniteLocallyFree' [IsLocallyNoetherian X] (E : X.Modules)
-    (hE : E.IsFiniteLocallyFree) : E.IsCoherent :=
+    (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E)) : (Root.SheafOfModules.IsCoherent E) :=
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators E).mp hE
   Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree _ E
@@ -190,7 +190,7 @@ geometrically connected is dropped, since it serves only to reduce to the case o
 this proof needs no section; the integer is `n = k + 1 + e`, with `0 < n`"]
 theorem exists_thickening_exponent_free (A : Type u) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
-    ∃ n : ℕ, 0 < n ∧ ∀ E : X.Modules, E.IsFiniteLocallyFree →
+    ∃ n : ℕ, 0 < n ∧ ∀ E : X.Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
       IsFreeOfFiniteRank (genericFibreRestrict A f E) →
       IsFreeOfFiniteRank (thickeningRestrict A f n E) →
       IsFreeOfFiniteRank E := by
@@ -199,13 +199,13 @@ theorem exists_thickening_exponent_free (A : Type u) [CommRing A] [IsDomain A]
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X :=
     ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
-  have : IsNoetherian X := { }
+  have : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨k, hk⟩ := exists_forall_germ_pow_mul_eq_zero (baseScalarMap f π)
   obtain ⟨e, he⟩ := exists_pow_smul_cohomology_adicSub_free_eq_zero f π k
   refine ⟨k + 1 + e, by omega, fun E hE ⟨r', ⟨eη⟩⟩ ⟨r, ⟨en⟩⟩ => ?_⟩
   have hO := isFiniteLocallyFree_free (X := X) r
-  have : E.IsCoherent := isCoherent_of_isFiniteLocallyFree' E hE
-  have : (Scheme.Modules.free X (ULift.{u} (Fin r))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent E) := isCoherent_of_isFiniteLocallyFree' E hE
+  have : (Root.SheafOfModules.IsCoherent (Scheme.Modules.free X (ULift.{u} (Fin r)))) :=
     isCoherent_of_isFiniteLocallyFree' _ hO
   have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
   have : (Scheme.Modules.free X (ULift.{u} (Fin r))).IsQuasicoherent :=
@@ -230,15 +230,15 @@ theorem exists_thickening_exponent_free (A : Type u) [CommRing A] [IsDomain A]
     (pow_smul_torsionBy_eq_bot_iff.2 fun c hc => he r c (e + 1) hc)
   -- The sections of `𝓔 / πⁿ 𝓔` corresponding to the basis of `𝒪_X^r / πⁿ 𝒪_X^r`.
   let s : Fin r → Γ(adicQuotient f (Ideal.span {π}) (k + 1 + e) E, ⊤) := fun j =>
-    φ.inv.app ⊤ ((adicProj f (Ideal.span {π}) (k + 1 + e)
+    φ.inv.app ⊤ ((BaseAdicFiltration.adicProj f (Ideal.span {π}) (k + 1 + e)
       (Scheme.Modules.free X (ULift.{u} (Fin r)))).app ⊤ (freeSectionsBasis X r j))
   choose t ht using fun j => exists_sections_lift f π E hEk
     (fun c i => pow_smul_eq_zero_of_torsionBy_succ (A := A) π hE₁ i c) (n := k + 1)
     (by omega) (s j)
   let α := Scheme.Modules.freeHomOfSections E t
   let ψ := adicQuotientIsoOfLE (Nat.le_add_right (k + 1) e) φ.symm
-  have hα : α ≫ adicProj f (Ideal.span {π}) (k + 1) E =
-      adicProj f (Ideal.span {π}) (k + 1)
+  have hα : α ≫ BaseAdicFiltration.adicProj f (Ideal.span {π}) (k + 1) E =
+      BaseAdicFiltration.adicProj f (Ideal.span {π}) (k + 1)
         (Scheme.Modules.free X (ULift.{u} (Fin r))) ≫ ψ.hom := by
     rw [adicProj_comp_adicQuotientIsoOfLE_hom]
     refine Scheme.Modules.free_hom_ext fun j => ?_

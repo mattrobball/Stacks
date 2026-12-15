@@ -153,11 +153,11 @@ of `τ₀` under `π_* ⊣ π⁻¹` is an isomorphism, then `y ↦ τ₀ ∘ π_
 `Ext^q_Z(Λ_Z, Λ_Z) → Ext^q_S(π_* Λ_Z, Λ_S)`. -/
 theorem bijective_comp_mapExactFunctor_directImage_of_isIso {Z S : Scheme.{u}} (π : Z ⟶ S)
     [IsFinite π] [Etale π]
-    (e : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
+    (e : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0)
     (he : IsIso ((etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π).homEquiv _ _
       (Ext.homEquiv₀ e))) (q : ℕ) :
-    Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
+    Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) π)).comp e (add_zero q)) := by
   let := etaleModules_enoughInjectives.{u, 0} (ZMod ℓ) S
   let adj := etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π
@@ -169,7 +169,7 @@ theorem bijective_comp_mapExactFunctor_directImage_of_isIso {Z S : Scheme.{u}} (
       adj.counit.app (unitSheaf (X := S) ℓ) :=
     ((adj.homEquiv _ _).symm_apply_apply τ₀).symm.trans (Adjunction.homEquiv_counit adj _ _ _)
   have : IsIso τb := he
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) π)).comp e (add_zero q)) =
       ⇑(Stacks.ExtAdjunction.extMap adj (unitSheaf (X := Z) ℓ) (unitSheaf (X := S) ℓ) q) ∘
         ⇑((Ext.mk₀ τb).postcomp (a := q) (b := q) (unitSheaf (X := Z) ℓ) (add_zero q)) := by
@@ -185,7 +185,7 @@ theorem bijective_comp_mapExactFunctor_directImage_of_isIso {Z S : Scheme.{u}} (
 invertible adjoint `τ♭ : Λ_Z ⟶ π⁻¹ Λ_S`. -/
 theorem isIso_homEquiv_directImageInverseImageAdj_of_ne_zero {Z S : Scheme.{u}} (π : Z ⟶ S)
     [IsFinite π] [Etale π] [IrreducibleSpace Z]
-    (e : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
+    (e : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0) (he : e ≠ 0) :
     IsIso ((etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π).homEquiv _ _
       (Ext.homEquiv₀ e)) := by
@@ -269,7 +269,7 @@ theorem bijective_traceMap_derivedDirectImageComp_extPlus
         ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (0 : ℤ))
     (ht₁ : IsIso (derivedDirectImageCompTraceAdjoint ℓ fbar i t₁)) (q : ℕ) {c : ℤ}
     (h : 0 + (q : ℤ) = c) :
-    Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
+    Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t₁
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) q c h
@@ -286,7 +286,7 @@ theorem bijective_traceMap_derivedDirectImageComp_extPlus
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ)))
       ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) ((0 : ℕ) : ℤ) :=
     (ShiftedHom.mk₀ (0 : ℤ) rfl (DerivedCategory.Plus.ι.map κ.inv)).comp t₁ (add_zero 0)
-  let e₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
+  let e₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0 := Ext.homEquiv.symm t₂
   have he₀ : e₀.hom = t₂ := Ext.homEquiv.apply_symm_apply t₂
   have hF := traceMap_comp_extPlus_degreeZero
@@ -296,7 +296,7 @@ theorem bijective_traceMap_derivedDirectImageComp_extPlus
     (etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar))
     (derivedDirectImageCompTopHomologyIso ℓ i fbar) DerivedCategory.Plus.ι
     (M := unitSheaf (X := Z) ℓ) t₁ q h
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t₁
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) q q h
@@ -305,9 +305,9 @@ theorem bijective_traceMap_derivedDirectImageComp_extPlus
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ)))
           ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (q : ℤ) ↦
         (ShiftedHom.mk₀ (0 : ℤ) rfl (DerivedCategory.Plus.ι.map κ.hom)).comp x (add_zero _)) ∘
-        (fun w : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj
+        (fun w : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj
           (unitSheaf (X := Z) ℓ)) (unitSheaf (X := S) ℓ) q ↦ Ext.homEquiv w) ∘
-        (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+        (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
           (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar))).comp e₀
             (add_zero q)) := by
     funext y
@@ -343,7 +343,7 @@ theorem isIso_derivedDirectImageCompTraceAdjoint_of_ne_zero [IrreducibleSpace Z]
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ)))
       ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) ((0 : ℕ) : ℤ) :=
     (ShiftedHom.mk₀ (0 : ℤ) rfl (DerivedCategory.Plus.ι.map κ.inv)).comp t₁ (add_zero 0)
-  let e₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
+  let e₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0 := Ext.homEquiv.symm t₂
   have he₀ : e₀.hom = t₂ := Ext.homEquiv.apply_symm_apply t₂
   have hne : e₀ ≠ 0 := fun h0 ↦ mk₀_comp_ne_zero_of_iso (DerivedCategory.Plus.ι.mapIso κ.symm) ht₁
@@ -397,12 +397,12 @@ theorem bijective_traceMap_directImage_extPlus_mapExactFunctor
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))))
         ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (0 : ℤ))
     (hτ : IsIso (boundaryTraceAdjoint ℓ fbar i τ)) (q : ℕ) {c : ℤ} (h : 0 + (q : ℤ) = c) :
-    Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
+    Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q =>
       traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι) τ
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) q c h
         (Stacks.TopTruncationExt.extPlus
-          (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ q))) := by
+          (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ q))) := by
   let := etaleModules_enoughInjectives.{u, 0} (ZMod ℓ) Z
   let κ := HomologicalDuality.degreeZeroIso (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i)
     (isLE_derivedDirectImage_single_of_isIntegralHom ℓ i)
@@ -423,19 +423,19 @@ theorem bijective_traceMap_directImage_extPlus_mapExactFunctor
     (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι)
     (M := unitSheaf (X := Z) ℓ) t q h
   have hS2 := bijective_traceMap_derivedDirectImageComp_extPlus ℓ fbar i t hτ q h
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) q c h
           (Stacks.TopTruncationExt.extPlus y)) =
       (fun x ↦ (ShiftedHom.mk₀ (0 : ℤ) rfl ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).map κ.hom)).comp x (add_zero c)) ∘
-      (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+      (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
         traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι) τ
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) q c h
           (Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ q))) := by
+            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ q))) := by
     funext y
     simp only [Function.comp_apply]
     rw [← htτ, ← hF y]
@@ -449,7 +449,7 @@ theorem bijective_traceMap_directImage_extPlus_mapExactFunctor
 `t : Rf̄_*(f̄⁻¹ Λ) ⟶ Λ[-2]`: the adjoint `τ♭ : Λ_Z ⟶ π⁻¹ Λ` of the morphism `π_* Λ_Z ⟶ Λ`
 underlying the Gysin trace `t ∘ Rf̄_*(γ) : Rf̄_*(i_* Λ_Z) ⟶ Λ`. -/
 def boundaryGysinTraceAdjoint
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -463,7 +463,7 @@ def boundaryGysinTraceAdjoint
 
 /-- On an irreducible `Z`, a nonzero Gysin trace has invertible adjoint. -/
 theorem isIso_boundaryGysinTraceAdjoint_of_ne_zero [IrreducibleSpace Z]
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -478,7 +478,7 @@ theorem isIso_boundaryGysinTraceAdjoint_of_ne_zero [IrreducibleSpace Z]
 Gysin trace `t ∘ Rf̄_*(γ)` has invertible adjoint `boundaryGysinTraceAdjoint`, the trace map of `t`
 at `i_* Λ_Z` is bijective in degree `q + 2`. -/
 theorem bijective_traceMap_directImage_of_isPurityClass
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -491,7 +491,7 @@ theorem bijective_traceMap_directImage_of_isPurityClass
       DerivedCategory.Plus.ι) t ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ)))
       ((q + 2 : ℕ) : ℤ) c h) := by
-  have hβ : Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+  have hβ : Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
       Stacks.TopTruncationExt.extPlus ((y.mapExactFunctor
         (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ (rfl : q + 2 = q + 2))) :=
     (HomologicalDuality.extPlus_bijective _ _ (q + 2)).comp (hγ.1 (unitSheaf (X := Z) ℓ) q)
@@ -500,17 +500,17 @@ theorem bijective_traceMap_directImage_of_isPurityClass
   have e : ⇑(traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
       DerivedCategory.Plus.ι) t ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ)))
-      ((q + 2 : ℕ) : ℤ) c h) ∘ (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+      ((q + 2 : ℕ) : ℤ) c h) ∘ (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
         Stacks.TopTruncationExt.extPlus ((y.mapExactFunctor
           (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ (rfl : q + 2 = q + 2))) =
-      (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
+      (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) q ↦
         traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι)
           (((Stacks.TopTruncationExt.extPlus γ).map (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ)
             fbar ⋙ DerivedCategory.Plus.ι)).comp t hc0)
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) q c
           (by omega) (Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ q))) := by
+            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ q))) := by
     funext y
     simp only [Function.comp_apply]
     rw [Stacks.TopTruncationExt.extPlus_comp]
@@ -523,7 +523,7 @@ that the adjoint `boundaryGysinTraceAdjoint` of the Gysin trace `t ∘ Rf̄_*(γ
 trace map `Hom_X̄(i_* Λ_Z, f̄⁻¹ Λ[m]) → Hom_S(Rf̄_* i_* Λ_Z, Λ[m - 2])` is bijective for every `m`.
 -/
 theorem isBijectiveAt_directImage_of_isPurityClass
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -582,9 +582,9 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Field k] [IsAlgClosed k]
 def BoundaryDivisorPurityInput : Prop :=
   IsUnit (ℓ : k) → ∀ (S Xbar Z : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] (fbar : Xbar ⟶ S) (i : Z ⟶ Xbar)
-    [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar] [IsClosedImmersion i]
-    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], IsProjectiveMorphism fbar →
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar] [IsClosedImmersion i]
+    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], AlgebraicGeometry.IsProjectiveMorphism fbar →
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2,
       IsPurityClass i _ γ
 
@@ -595,9 +595,9 @@ isomorphism. -/
 def BoundaryDivisorGysinTraceInput : Prop :=
   IsUnit (ℓ : k) → ∀ (S Xbar Z : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] (fbar : Xbar ⟶ S) (i : Z ⟶ Xbar)
-    [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar] [IsClosedImmersion i]
-    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], IsProjectiveMorphism fbar →
-    ∀ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar] [IsClosedImmersion i]
+    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], AlgebraicGeometry.IsProjectiveMorphism fbar →
+    ∀ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2,
       IsPurityClass i _ γ →
     ∀ t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙

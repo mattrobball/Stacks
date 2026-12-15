@@ -77,7 +77,7 @@ namespace Stacks.Chow
 corresponding points agree. -/
 theorem relativeDimension_eq_of_openImmersion {X Y S : Scheme.{u}}
     (j : X ⟶ Y) [IsOpenImmersion j] (f : Y ⟶ S) (g : X ⟶ S)
-    (h : j ≫ f = g) (δ : DimensionFunction S) (x : X) :
+    (h : j ≫ f = g) (δ : TopologicalSpace.DimensionFunction S) (x : X) :
     relativeDimension δ g x = relativeDimension δ f (j x) := by
   let e : Y.residueField (j x) ≃+* X.residueField x :=
     (asIso (j.residueFieldMap x)).commRingCatIsoToRingEquiv
@@ -187,7 +187,7 @@ theorem relativeDimension_eq_of_openImmersion_over_iso
     {X Y S T : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
     (sX : X ⟶ S) (sY : Y ⟶ T) (e : S ≅ T)
     (h : sX ≫ e.hom = j ≫ sY)
-    (δS : DimensionFunction S) (δT : DimensionFunction T)
+    (δS : TopologicalSpace.DimensionFunction S) (δT : TopologicalSpace.DimensionFunction T)
     (hδ : ∀ x : X, δS (sX x) = δT (e.hom (sX x))) (x : X) :
     relativeDimension δS sX x = relativeDimension δT sY (j x) := by
   let R := T.residueField (e.hom (sX x))
@@ -252,19 +252,19 @@ theorem flatPullbackCoeff_open
     have hrange : Set.range i.base = closure ({x} : Set X) := by
       change Set.range JX.subschemeι.base = _
       rw [JX.range_subschemeι, hsupp]
-    have : IsReduced J.subscheme :=
-      Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
+    have : AlgebraicGeometry.IsReduced J.subscheme :=
+      AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
         (Closeds.closure ({f x} : Set Y))
-    have : IsReduced (pullback f J.subschemeι) :=
+    have : AlgebraicGeometry.IsReduced (Limits.pullback f J.subschemeι) :=
       isReduced_of_isOpenImmersion (pullback.snd f J.subschemeι)
-    have : IsReduced Z := isReduced_of_isOpenImmersion (J.comapIso f).hom
+    have : AlgebraicGeometry.IsReduced Z := isReduced_of_isOpenImmersion (J.comapIso f).hom
     have hEmb : Topology.IsEmbedding i.base := IsPreimmersion.isEmbedding i
     let homeo : Z ≃ₜ Set.range i.base := hEmb.toHomeomorph
     have : IrreducibleSpace (Set.range i.base) := isIrreducible_iff_irreducibleSpace.mp <| by
       rw [hrange]
       exact isIrreducible_singleton.closure
     have : IrreducibleSpace Z := homeo.symm.surjective.irreducibleSpace homeo.symm.continuous
-    let : IsIntegral Z := isIntegral_of_irreducibleSpace_of_isReduced Z
+    let : AlgebraicGeometry.IsIntegral Z := isIntegral_of_irreducibleSpace_of_isReduced Z
     let ξ : genericPoints Z :=
       genericPoints.ofComponent ⟨Set.univ, by rw [irreducibleComponents_eq_singleton]; simp⟩
     have hclosure : closure ({i ξ.val} : Set X) = closure ({x} : Set X) := by
@@ -311,10 +311,10 @@ def restrictedFamily {X S U V : Scheme.{u}} (f : X ⟶ S)
       ∀ (t : V) (x : fU.fiber t),
         (β t : AlgebraicCycle (fU.fiber t) ℤ) x =
           (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ)
-            (restrictedFiberMap f fU j i h t x)} := by
+            (AlgebraicGeometry.restrictedFiberMap f fU j i h t x)} := by
   classical
   refine ⟨fun t => ?_, ?_⟩
-  · let g := restrictedFiberMap f fU j i h t
+  · let g := AlgebraicGeometry.restrictedFiberMap f fU j i h t
     let sX := fU.fiberToSpecResidueField t
     let sY := f.fiberToSpecResidueField (i t)
     letI : LocallyOfFiniteType sX :=
@@ -402,12 +402,12 @@ def baseChangedFlatPullbackFamily {X S U V : Scheme.{u}} (f : X ⟶ S)
           flatPullbackCoeff (fieldChowSituation (S.residueField (i t)))
             (fU.fiberToSpecResidueField t ≫ Spec.map (i.residueFieldMap t))
             (f.fiberToSpecResidueField (i t))
-            (restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x} := by
+            (AlgebraicGeometry.restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x} := by
   classical
   let ρ := restrictedFamily f fU j i h r α
   refine ⟨ρ.val, ?_⟩
   intro t x
-  let g := restrictedFiberMap f fU j i h t
+  let g := AlgebraicGeometry.restrictedFiberMap f fU j i h t
   let sX := fU.fiberToSpecResidueField t
   let sY := f.fiberToSpecResidueField (i t)
   let : LocallyOfFiniteType sX := by
@@ -477,7 +477,7 @@ def IsFibrewiseRestriction {X S U V : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinite
     (h : j ≫ f = fU ≫ i) {r : ℕ} (α : FamilyOfCycles f r) (β : FamilyOfCycles fU r) : Prop :=
   ∀ (t : V) (x : fU.fiber t),
     (β t : AlgebraicCycle (fU.fiber t) ℤ) x =
-      (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) (restrictedFiberMap f fU j i h t x)
+      (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) (AlgebraicGeometry.restrictedFiberMap f fU j i h t x)
 
 /-- `β` is the fibrewise flat pullback, of relative dimension zero, of the base change of `α`
 to `V`: on the fibre over each `t ∈ V` the coefficient of `β` at a point `x` is the flat
@@ -498,7 +498,7 @@ def IsBaseChangedFlatPullback {X S U V : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
       flatPullbackCoeff (fieldChowSituation (S.residueField (i t)))
         (fU.fiberToSpecResidueField t ≫ Spec.map (i.residueFieldMap t))
         (f.fiberToSpecResidueField (i t))
-        (restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x
+        (AlgebraicGeometry.restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x
 
 /-- The two descriptions of the restricted family single out the same families: a family of
 cycles on the fibres of `U/V` restricts `α` coefficientwise exactly when its coefficients are
@@ -521,11 +521,11 @@ theorem isFibrewiseRestriction_iff_isBaseChangedFlatPullback {X S U V : Scheme.{
       flatPullbackCoeff (fieldChowSituation (S.residueField (i t)))
           (fU.fiberToSpecResidueField t ≫ Spec.map (i.residueFieldMap t))
           (f.fiberToSpecResidueField (i t))
-          (restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x =
-        (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) (restrictedFiberMap f fU j i h t x) := by
+          (AlgebraicGeometry.restrictedFiberMap f fU j i h t) 0 (r : ℤ) (α (i t)) x =
+        (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) (AlgebraicGeometry.restrictedFiberMap f fU j i h t x) := by
     intro t x
-    have : IsOpenImmersion (restrictedFiberMap f fU j i h t) :=
-      restrictedFiberMap_isOpenImmersion f fU j i h t
+    have : IsOpenImmersion (AlgebraicGeometry.restrictedFiberMap f fU j i h t) :=
+      AlgebraicGeometry.restrictedFiberMap_isOpenImmersion f fU j i h t
     have : LocallyOfFiniteType (fU.fiberToSpecResidueField t) := by
       change LocallyOfFiniteType (pullback.snd fU (V.fromSpecResidueField t))
       infer_instance
@@ -533,7 +533,7 @@ theorem isFibrewiseRestriction_iff_isBaseChangedFlatPullback {X S U V : Scheme.{
       change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (i t)))
       infer_instance
     exact flatPullbackCoeff_open (fieldChowSituation (S.residueField (i t))) _ _ _
-      (restrictedFiberMap_comp_fiberToSpecResidueField f fU j i h t) (r : ℤ) (α (i t)) x
+      (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField f fU j i h t) (r : ℤ) (α (i t)) x
   constructor
   · intro H t x
     exact (H t x).trans (key t x).symm

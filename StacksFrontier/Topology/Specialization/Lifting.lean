@@ -15,6 +15,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- **Stacks 0063**, as stated in the source: specializations lift along `f : X → Y` if for every
@@ -36,3 +37,4 @@ theorem generalizingMap_iff_forall_exists_specializes (f : X → Y) :
     GeneralizingMap f ↔
       ∀ ⦃x : X⦄ ⦃y' y : Y⦄, f x = y → y' ⤳ y → ∃ x' : X, x' ⤳ x ∧ f x' = y' :=
   ⟨fun h _ _ _ hfx hsp => h (hfx ▸ hsp), fun h _ _ hab => h rfl hab⟩
+end Stacks

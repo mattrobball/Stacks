@@ -103,9 +103,9 @@ device as `Stacks.DerivedQCoh.hasDerivedCategorySheafOfModules` in
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -170,7 +170,7 @@ of exact functors is the composite of the derived functors, on the right by
 `AlgebraicGeometry.derivedTildeCompι`. -/
 def derivedTildeEquivCompComparisonIso :
     (derivedTildeEquiv.{u, u} R).functor ⋙ derivedQuasicoherentComparison.{u} (Spec R) ≅
-      derivedTilde R :=
+      AlgebraicGeometry.derivedTilde R :=
   ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).fullyFaithfulι.whiskeringRight
         (DerivedCategory (ModuleCat.{u} R))).preimageIso
@@ -179,7 +179,7 @@ def derivedTildeEquivCompComparisonIso :
       Functor.mapDerivedCategoryCompIso
         (F := (tildeEquiv (R := R)).functor)
         (G := (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).ι) ≪≫
-      (derivedTildeCompι R).symm)
+      (AlgebraicGeometry.derivedTildeCompι R).symm)
 
 /-- **The remaining content of Stacks 06Z0 for an affine scheme, in one statement.** Derived
 sheafification `D(R) ⥤ D_QCoh(𝒪_{Spec R})` is an equivalence exactly when the comparison functor
@@ -191,7 +191,7 @@ cohomology. Neither side is proved here — that the comparison functor is an eq
 affine scheme is the first assertion of [Stacks, Tag 08D9] part (3) — but both are proved in
 `StacksFrontier/AlgebraicGeometry/DerivedQCoh/AffineDerivedEquivalence.lean`. -/
 theorem derivedTilde_isEquivalence_iff_comparison :
-    (derivedTilde R).IsEquivalence ↔
+    (AlgebraicGeometry.derivedTilde R).IsEquivalence ↔
       (derivedQuasicoherentComparison.{u} (Spec R)).IsEquivalence := by
   have hEquiv : (derivedTildeEquiv.{u, u} R).functor.IsEquivalence :=
     (derivedTildeEquiv.{u, u} R).isEquivalence_functor
@@ -212,7 +212,7 @@ unconditionally available; the unconditional form of the conclusion is
 `AlgebraicGeometry.derivedTilde_isEquivalence`. -/
 theorem derivedTilde_isEquivalence
     (h : (derivedQuasicoherentComparison.{u} (Spec R)).IsEquivalence) :
-    (derivedTilde R).IsEquivalence :=
+    (AlgebraicGeometry.derivedTilde R).IsEquivalence :=
   (derivedTilde_isEquivalence_iff_comparison R).mpr h
 
 end Stacks.DerivedQCoh

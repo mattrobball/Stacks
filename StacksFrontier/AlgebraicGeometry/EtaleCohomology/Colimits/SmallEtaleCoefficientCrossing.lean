@@ -147,12 +147,12 @@ is invertible because the forgetful functor preserves the left Kan extension alo
 étale schemes — base change is representably flat, so the categories indexing the extension are
 filtered — and the sheafification of the small étale topology. -/
 public def etaleForgetInverseImageIso :
-    sheafCompose (smallEtaleTopology X) (forget AddCommGrpCat.{u + 1}) ⋙
+    sheafCompose (smallEtaleTopology X) (CategoryTheory.forget AddCommGrpCat.{u + 1}) ⋙
         smallEtaleInverseImage.{u, 0} f ≅
       etaleAbelianInverseImage.{u, u + 1} f ⋙
-        sheafCompose (smallEtaleTopology Y) (forget AddCommGrpCat.{u + 1}) :=
+        sheafCompose (smallEtaleTopology Y) (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
   (asIso (coefficientPullbackTwoSquare (smallEtaleBaseChange f) (smallEtaleTopology X)
-    (smallEtaleTopology Y) (forget AddCommGrpCat.{u + 1})) : _ ≅ _)
+    (smallEtaleTopology Y) (CategoryTheory.forget AddCommGrpCat.{u + 1})) : _ ≅ _)
 
 omit [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}] in
 /-- **The coefficient crossing is the existing comparison and nothing else**: the forward direction
@@ -164,7 +164,7 @@ it unchanged. -/
 public theorem etaleForgetInverseImageIso_hom :
     (etaleForgetInverseImageIso f).hom =
       (coefficientPullbackTwoSquare (smallEtaleBaseChange f) (smallEtaleTopology X)
-        (smallEtaleTopology Y) (forget AddCommGrpCat.{u + 1})) :=
+        (smallEtaleTopology Y) (CategoryTheory.forget AddCommGrpCat.{u + 1})) :=
   rfl
 
 /-- **The sections of the two inverse images agree.** For an abelian sheaf `F` on Mathlib's small
@@ -181,10 +181,10 @@ public def etaleForgetInverseImageSections
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}) (V : Y.Etale) :
     ((smallEtaleInverseImage.{u, 0} f).obj
           ((sheafCompose (smallEtaleTopology X)
-            (forget AddCommGrpCat.{u + 1})).obj F)).obj.obj (op V) ≃
-      (forget AddCommGrpCat.{u + 1}).obj
-        (((etaleAbelianInverseImage.{u, u + 1} f).obj F).obj.obj (op V)) :=
-  (((sheafSections (smallEtaleTopology Y) (Type (u + 1))).obj (op V)).mapIso
+            (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj F)).obj.obj (Opposite.op V) ≃
+      (CategoryTheory.forget AddCommGrpCat.{u + 1}).obj
+        (((etaleAbelianInverseImage.{u, u + 1} f).obj F).obj.obj (Opposite.op V)) :=
+  (((sheafSections (smallEtaleTopology Y) (Type (u + 1))).obj (Opposite.op V)).mapIso
     ((etaleForgetInverseImageIso f).app F)).toEquiv
 
 end Stacks.EtaleCohomology

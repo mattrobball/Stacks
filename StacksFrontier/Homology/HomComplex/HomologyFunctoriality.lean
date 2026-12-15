@@ -44,6 +44,7 @@ identification carries the class of a cycle to the cohomology class of the corre
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CochainComplex.HomComplex
@@ -120,3 +121,4 @@ theorem homologyAddEquiv_precomp {K K' : CochainComplex C ℤ} (f : K' ⟶ K)
   exact cohomologyClassPrecomp_mk ..
 
 end
+end Stacks

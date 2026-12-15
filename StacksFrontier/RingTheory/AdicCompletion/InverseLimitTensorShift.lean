@@ -66,6 +66,7 @@ relation `ker (M_{e+1} ⟶ M_e) = I^{N+e} M_{e+1}` to that form is
 * [Stacks Project, Tag 09B8](https://stacks.math.columbia.edu/tag/09B8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -320,3 +321,4 @@ end Annihilation
 end Crystalline
 
 end
+end Stacks

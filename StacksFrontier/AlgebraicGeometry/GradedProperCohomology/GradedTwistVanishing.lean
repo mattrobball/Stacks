@@ -98,12 +98,12 @@ The module `F'` on `X'` and the identification `ε : ∐ₙ Mₙ ≅ π_* F'` ar
 coherence is `isCoherent_gradedBaseChangeModule`, and the cohomological content is
 `Stacks.GradedProperCohomology.exists_isZero_Hgroup_tensorPowTwist_of_coprodIso`. -/
 public theorem exists_isZero_Hgroup_tensorPowTwist_of_gradedModule {X : Scheme.{u}}
-    (𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
+    (𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
     (hc : ∀ (i j : ℤ) (W : (Opens ↥X)ᵒᵖ) (a : (𝓑.piece i).val.obj W)
       (b : (𝓑.piece j).val.obj W), HEq ((𝓑.mul i j).app W a b) ((𝓑.mul j i).app W b a))
     [𝓑.IsCommutative] [AlgebraSheaf.IsQuasicoherent (gradedAlgebraSheaf X 𝓑 hc)]
     [IsLocallyNoetherian (relativeSpecOver (gradedAlgebraSheaf X 𝓑 hc)).left]
-    (M : _root_.SheafOfModules.GradedModule.{u, u, u} 𝓑)
+    (M : SheafOfModules.GradedModule.{u, u, u} 𝓑)
     (hB : ((_root_.SheafOfModules.restrictScalars 𝓑.ungradedStructureMap).obj
       (_root_.SheafOfModules.unit 𝓑.ungradedSheaf)).IsQuasicoherent)
     (hcop : (∐ fun n : ℕ => M.piece (n : ℤ)).IsQuasicoherent)
@@ -116,7 +116,7 @@ public theorem exists_isZero_Hgroup_tensorPowTwist_of_gradedModule {X : Scheme.{
     ∃ d₀ : ℕ, ∀ d p : ℕ, d₀ ≤ d → 0 < p → ∀ n : ℕ,
       IsZero (Hgroup X.ringCatSheaf ⊤ p
         (tensorModules X (M.piece (n : ℤ)) (tensorPowModule X L (d : ℤ)))) :=
-  have : (gradedBaseChangeModule 𝓑 hc M hB hcop hneg).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (gradedBaseChangeModule 𝓑 hc M hB hcop hneg)) :=
     isCoherent_gradedBaseChangeModule 𝓑 hc M hB hcop hneg hft
   exists_isZero_Hgroup_tensorPowTwist_of_coprodIso
     (relativeSpecOver (gradedAlgebraSheaf X 𝓑 hc)).hom f' L hL

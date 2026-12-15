@@ -40,9 +40,10 @@ the same maps, so the comparison is an isomorphism by uniqueness of factorisatio
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -213,3 +214,4 @@ noncomputable def situationTotalInverseImageIsoTotalAugmentationComparison :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -38,15 +38,17 @@ conclusion, proved.
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0D01 over every base.** For every algebraic space `Q` over `S` and every morphism
 `W ⟶ Q` of algebraic spaces which is of finite presentation and separated, the Hilbert functor
@@ -73,3 +75,4 @@ theorem properFlatSpacesStack_hasRepresentableDiagonal :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

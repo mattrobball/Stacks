@@ -92,125 +92,125 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u v
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
-attribute [local instance] hasLimitsOfSizeModuleCatSmall
-attribute [local instance] preservesFilteredColimitsTensorLeftSmall
-attribute [local instance] preservesFilteredColimitsTensorRightSmall
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasLimitsOfSizeModuleCatSmall
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.preservesFilteredColimitsTensorLeftSmall
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.preservesFilteredColimitsTensorRightSmall
 
 variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The fibre of the projection map is the fibre comparison.** -/
-public theorem presheafFiber_map_modFiniteSupportTensorPresheafMap (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
-        (modFiniteSupportTensorPresheafMap B Λ f F G) =
-      (modProjectionFiberIso.{u, v} B Λ f s F G).hom := by
-  refine (geometricPointSitePoint B Y.obj Y.property s).presheafFiber_hom_ext fun V y => ?_
-  rw [toPresheafFiber_modFiniteSupportTensorPresheafMap B Λ f F G s V y]
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.presheafFiber_map_modFiniteSupportTensorPresheafMap (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
+        (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G) =
+      (Stacks.AlgebraicGeometry.SmallEtale.modProjectionFiberIso.{u, v} B Λ f s F G).hom := by
+  refine (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber_hom_ext fun V y => ?_
+  rw [Stacks.AlgebraicGeometry.SmallEtale.toPresheafFiber_modFiniteSupportTensorPresheafMap B Λ f F G s V y]
   refine Stacks.comp_iso_cancel _ _
-    (modFiniteSupportFiberIso B Λ f
-      (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) s)
-    (moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s
-      (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) ?_
+    (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportFiberIso B Λ f
+      (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) s)
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s
+      (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) ?_
   refine ModuleCat.hom_ext (TensorProduct.ext' fun pp tt => ?_)
-  obtain ⟨n, Z, aa, rfl⟩ := exists_modFiniteSupportGenerator_sum B Λ f F V pp
+  obtain ⟨n, Z, aa, rfl⟩ := Stacks.AlgebraicGeometry.SmallEtale.exists_modFiniteSupportGenerator_sum B Λ f F V pp
   rw [TensorProduct.sum_tmul, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => DFinsupp.ext fun x => ?_
-  exact (modFiniteSupportTensorBilinear_germ_generator B Λ f s F G (Functor.elementsMk _ V y)
+  exact (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorBilinear_germ_generator B Λ f s F G (Functor.elementsMk _ V y)
       (Z i) (aa i) tt x).trans
-    (modProjectionFiberIso_germ_generator B Λ f s F G (Functor.elementsMk _ V y)
+    (Stacks.AlgebraicGeometry.SmallEtale.modProjectionFiberIso_germ_generator B Λ f s F G (Functor.elementsMk _ V y)
       (Z i) (aa i) tt x).symm
 
 /-- The fibre of the projection map at a geometric point of `Y` is an isomorphism. -/
-public theorem isIso_presheafFiber_map_modFiniteSupportTensorPresheafMap
-    (s : GeometricPoint Y.obj) (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    IsIso ((geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
-      (modFiniteSupportTensorPresheafMap B Λ f F G)) := by
-  rw [presheafFiber_map_modFiniteSupportTensorPresheafMap B Λ f s F G]
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_presheafFiber_map_modFiniteSupportTensorPresheafMap
+    (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    IsIso ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
+      (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G)) := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.presheafFiber_map_modFiniteSupportTensorPresheafMap B Λ f s F G]
   infer_instance
 
 /-- The fibre of the sheafified projection map at a geometric point of `Y` is an isomorphism:
 the fibre of a sheafification is the fibre of the presheaf. -/
-public theorem isIso_presheafFiber_map_sheafify_modFiniteSupportTensorPresheafMap
-    (s : GeometricPoint Y.obj) (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    IsIso ((geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
-      (((presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_presheafFiber_map_sheafify_modFiniteSupportTensorPresheafMap
+    (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    IsIso ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map
+      (((presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
           (ModuleCat.{max (u + 1) v} Λ)).map
-        (modFiniteSupportTensorPresheafMap B Λ f F G)).hom)) := by
-  have := isIso_presheafFiber_map_modFiniteSupportTensorPresheafMap B Λ f s F G
+        (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G)).hom)) := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.isIso_presheafFiber_map_modFiniteSupportTensorPresheafMap B Λ f s F G
   exact (NatIso.isIso_map_iff
-    ((geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
-      (ModuleCat.{max (u + 1) v} Λ)) (modFiniteSupportTensorPresheafMap B Λ f F G)).2 this
+    ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
+      (ModuleCat.{max (u + 1) v} Λ)) (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G)).2 this
 
 /-- The stalk at a geometric point of the abelian sheaf morphism underlying the sheafified
 projection map is an isomorphism: the fibre of the underlying abelian presheaf is the abelian
 group underlying the fibre. -/
-public theorem isIso_etaleStalk_map_sheafify_modFiniteSupportTensorPresheafMap
-    (s : GeometricPoint Y.obj) (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    IsIso ((etaleStalkPresheafFunctor B Y.obj Y.property s AddCommGrpCat.{max (u + 1) v}).map
-      (((sheafCompose (SmallEtale.topology B Y.obj Y.property)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_etaleStalk_map_sheafify_modFiniteSupportTensorPresheafMap
+    (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    IsIso ((Stacks.AlgebraicGeometry.etaleStalkPresheafFunctor B Y.obj Y.property s AddCommGrpCat.{max (u + 1) v}).map
+      (((sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
             (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v})).map
-          ((presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
+          ((presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
               (ModuleCat.{max (u + 1) v} Λ)).map
-            (modFiniteSupportTensorPresheafMap B Λ f F G))).hom)) := by
-  have := isIso_presheafFiber_map_sheafify_modFiniteSupportTensorPresheafMap B Λ f s F G
-  exact (NatIso.isIso_map_iff ((geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
+            (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G))).hom)) := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.isIso_presheafFiber_map_sheafify_modFiniteSupportTensorPresheafMap B Λ f s F G
+  exact (NatIso.isIso_map_iff ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
     (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}))
-    ((presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
-      (ModuleCat.{max (u + 1) v} Λ)).map (modFiniteSupportTensorPresheafMap B Λ f F G)).hom).2
+    ((presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (ModuleCat.{max (u + 1) v} Λ)).map (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G)).hom).2
     (Functor.map_isIso (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v})
-      ((geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map _))
+      ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber.map _))
 
 /-- **The projection map of presheaves is a local isomorphism.** Its fibre at every geometric
 point of `Y` is the fibre comparison, which is an isomorphism; the geometric stalks of the
 underlying abelian sheaves therefore detect that the sheafification is an isomorphism, and a map
 of presheaves inverted by sheafification lies in `J.W`. -/
-public theorem W_modFiniteSupportTensorPresheafMap
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (SmallEtale.topology B Y.obj Y.property).W
-      (modFiniteSupportTensorPresheafMap B Λ f F G) := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.W_modFiniteSupportTensorPresheafMap
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property).W
+      (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G) := by
   rw [GrothendieckTopology.W_iff]
-  have : IsIso ((sheafCompose (SmallEtale.topology B Y.obj Y.property)
+  have : IsIso ((sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v})).map
-      ((presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
+      ((presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
           (ModuleCat.{max (u + 1) v} Λ)).map
-        (modFiniteSupportTensorPresheafMap B Λ f F G))) :=
-    isIso_of_isIso_etaleStalkMap.{u, max (u + 1) v} B Y.obj Y.property _
-      fun s => isIso_etaleStalk_map_sheafify_modFiniteSupportTensorPresheafMap B Λ f s F G
-  exact isIso_of_reflects_iso _ (sheafCompose (SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorPresheafMap B Λ f F G))) :=
+    Stacks.AlgebraicGeometry.isIso_of_isIso_etaleStalkMap.{u, max (u + 1) v} B Y.obj Y.property _
+      fun s => Stacks.AlgebraicGeometry.SmallEtale.isIso_etaleStalk_map_sheafify_modFiniteSupportTensorPresheafMap B Λ f s F G
+  exact isIso_of_reflects_iso _ (sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
     (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}))
 
 /-- **Stacks 0GKF**, the projection formula for the direct image with compact support: for a
 locally quasi-finite morphism `f : X ⟶ Y` the canonical map
 `can : f_!F ⊗_Λ G ⟶ f_!(F ⊗_Λ f^{-1}G)` of
 `AlgebraicGeometry.SmallEtale.modFShriekProjectionMap` is an isomorphism. -/
-public theorem isIso_modFShriekProjectionMap
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    IsIso (modFShriekProjectionMap B Λ f F G) :=
-  isIso_modFShriekProjectionMap_of_W B Λ f F G
-    (W_modFiniteSupportTensorPresheafMap B Λ f F G)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_modFShriekProjectionMap
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    IsIso (Stacks.AlgebraicGeometry.SmallEtale.modFShriekProjectionMap B Λ f F G) :=
+  Stacks.AlgebraicGeometry.SmallEtale.isIso_modFShriekProjectionMap_of_W B Λ f F G
+    (Stacks.AlgebraicGeometry.SmallEtale.W_modFiniteSupportTensorPresheafMap B Λ f F G)
 
 /-- **Stacks 0GKF**, the canonical isomorphism of the projection formula
 `f_!F ⊗_Λ G ≅ f_!(F ⊗_Λ f^{-1}G)` for a locally quasi-finite morphism `f : X ⟶ Y`. -/
 @[stacks 0GKF "the projection formula isomorphism"]
-public def modFShriekProjectionIso
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G ≅
-      (fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
-        (F ⊗ ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) :=
-  haveI := isIso_modFShriekProjectionMap B Λ f F G
-  asIso (modFShriekProjectionMap B Λ f F G)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modFShriekProjectionIso
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
+        (F ⊗ ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) :=
+  haveI := Stacks.AlgebraicGeometry.SmallEtale.isIso_modFShriekProjectionMap B Λ f F G
+  asIso (Stacks.AlgebraicGeometry.SmallEtale.modFShriekProjectionMap B Λ f F G)
 
 end AlgebraicGeometry.SmallEtale
 

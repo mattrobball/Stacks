@@ -30,9 +30,10 @@ independent object, morphism and section universes.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -107,3 +108,4 @@ def pullbackModulesCoefficientMorphismIso :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

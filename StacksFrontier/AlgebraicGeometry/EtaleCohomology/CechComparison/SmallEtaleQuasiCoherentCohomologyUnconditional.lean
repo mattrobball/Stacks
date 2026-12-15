@@ -65,21 +65,21 @@ attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt in
 /-- **`smallEtaleQuasiCoherentGlobalCohomologyIso` is natural** for a morphism `φ : F ⟶ F'` of
 quasi-coherent modules together with a morphism `ψ : Fᵃ ⟶ F'ᵃ` of the associated sheaves which
 `AlgebraicGeometry.smallEtaleSectionsUnitIso` intertwines with `φ`. -/
-public theorem smallEtaleQuasiCoherentGlobalCohomologyIso_hom_naturality (φ : F ⟶ F')
-    (ψ : smallEtaleAssociatedSheaf S F ⟶ smallEtaleAssociatedSheaf S F')
-    (h : (SheafOfModules.toSheaf S.ringCatSheaf).map φ ≫ (smallEtaleSectionsUnitIso S F').hom =
-      (smallEtaleSectionsUnitIso S F).hom ≫ (smallEtaleZariskiPushforward S).map ψ) (p : ℕ) :
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso_hom_naturality (φ : F ⟶ F')
+    (ψ : Stacks.AlgebraicGeometry.smallEtaleAssociatedSheaf S F ⟶ Stacks.AlgebraicGeometry.smallEtaleAssociatedSheaf S F')
+    (h : (SheafOfModules.toSheaf S.ringCatSheaf).map φ ≫ (Stacks.AlgebraicGeometry.smallEtaleSectionsUnitIso S F').hom =
+      (Stacks.AlgebraicGeometry.smallEtaleSectionsUnitIso S F).hom ≫ (Stacks.AlgebraicGeometry.smallEtaleZariskiPushforward S).map ψ) (p : ℕ) :
     ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology S) p).map
         ((SheafOfModules.toSheaf S.ringCatSheaf).map φ)).app (op ⊤) ≫
-        (smallEtaleQuasiCoherentGlobalCohomologyIso S F' p).hom =
-      (smallEtaleQuasiCoherentGlobalCohomologyIso S F p).hom ≫
+        (Stacks.AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso S F' p).hom =
+      (Stacks.AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso S F p).hom ≫
         ((Sheaf.cohomologyPresheafFunctor (Scheme.smallEtaleTopology S) p).map ψ).app
-          (op ((opensToEtale S).obj ⊤)) := by
-  simp only [smallEtaleQuasiCoherentGlobalCohomologyIso, smallEtaleQuasiCoherentCohomologyIso,
+          (op ((Stacks.AlgebraicGeometry.opensToEtale S).obj ⊤)) := by
+  simp only [Stacks.AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso, Stacks.AlgebraicGeometry.smallEtaleQuasiCoherentCohomologyIso,
     Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom]
   rw [← NatTrans.comp_app_assoc, ← Functor.map_comp, h, Functor.map_comp, NatTrans.comp_app_assoc,
     Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso_hom_naturality
-      (hF := fun q hq _ ↦ isZero_rightDerived_pushforward_opensToEtale S F q hq),
+      (hF := fun q hq _ ↦ Stacks.AlgebraicGeometry.isZero_rightDerived_pushforward_opensToEtale S F q hq),
     Category.assoc]
 
 end Naturality

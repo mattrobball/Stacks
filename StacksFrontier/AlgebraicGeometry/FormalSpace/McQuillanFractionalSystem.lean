@@ -808,7 +808,7 @@ theorem Rmap_inl {i j : I} (h : j ≤ i) (a : A K i) :
 
 /-! ### The inverse systems of rings -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- The inverse system of the rings `Aᵢ`. -/
 def Afun : Iᵒᵖ ⥤ CommRingCat.{u} where

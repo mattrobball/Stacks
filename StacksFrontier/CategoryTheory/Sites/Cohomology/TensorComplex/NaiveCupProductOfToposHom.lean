@@ -64,7 +64,7 @@ namespace Stacks.Cohomology.NaiveCupProductOfToposHom
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -73,7 +73,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-! ## Direct image of complexes and the adjunction on complexes -/
 
@@ -82,12 +82,12 @@ ringed topoi. -/
 abbrev pushforwardComplex :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ ⥤
       CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ :=
-  (RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)
+  (AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The adjunction `f^* ⊣ f_*` on cochain complexes of modules, induced degreewise by the
 adjunction of Stacks 03D7.  Its unit and counit are those of Stacks 03D7 in each degree. -/
 def complexAdjunction : pullbackComplex f ⊣ pushforwardComplex f :=
-  Adjunction.mapHomologicalComplexAdjunction (RingedToposHom.pullbackAdjPushforwardModules f)
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f)
     (ComplexShape.up ℤ)
 
 omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
@@ -97,7 +97,7 @@ lemma complexAdjunction_counit_app_f
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (n : ℤ) :
     ((complexAdjunction f).counit.app K).f n =
-      (RingedToposHom.pullbackAdjPushforwardModules f).counit.app (K.X n) := rfl
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).counit.app (K.X n) := rfl
 
 /-! ## The naive cup product -/
 

@@ -35,13 +35,15 @@ a Milnor patching square.
 * [Stacks Project, Tag 08KQ](https://stacks.math.columbia.edu/tag/08KQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A property of ring maps glued along a Milnor patching square -/
 
@@ -173,21 +175,21 @@ private theorem ringHom_iff_of_isPullback
 /-- A cartesian square of schemes whose three given opens are affine induces a Milnor patching
 square on sections. -/
 private theorem ringPushout_appLE_of_isPullback
-    {X Y S T : Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
+    {X Y S T : AlgebraicGeometry.Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
     (H : IsPullback g iY iX f) {US : S.Opens} {UT : T.Opens} {UX : X.Opens}
     (hUST : UT ≤ f ⁻¹ᵁ US) (hUSX : UX ≤ iX ⁻¹ᵁ US)
     {UY : Y.Opens} (hUY : UY = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UT)
-    (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT) (hUX : IsAffineOpen UX) :
+    (hUS : AlgebraicGeometry.IsAffineOpen US) (hUT : AlgebraicGeometry.IsAffineOpen UT) (hUX : AlgebraicGeometry.IsAffineOpen UX) :
     MilnorPatching.ringPushout (iX.appLE US UX hUSX).hom (f.appLE US UT hUST).hom
       (g.appLE UX UY (by simp [*])).hom (iY.appLE UT UY (by simp [*])).hom :=
-  MilnorPatching.ringPushout_of_isPushout _ _ _ _ <| (isIso_pushoutSection_iff H hUST hUSX hUY).mp
-    (isIso_pushoutSection_of_isAffineOpen H hUST hUSX hUY hUS hUT hUX)
+  MilnorPatching.ringPushout_of_isPushout _ _ _ _ <| (AlgebraicGeometry.isIso_pushoutSection_iff H hUST hUSX hUY).mp
+    (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen H hUST hUSX hUY hUS hUT hUX)
 
 /-- The sections of the pushout of two closed immersions over an open form the fibre product of
 the sections on the two pieces over the sections on the common closed subscheme.  This is the
 last assertion of [Stacks Project, Tag 0E25] for the pushout of [Stacks Project, Tag 0B7M]. -/
-private theorem pushout_sections_isPullback {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [IsClosedImmersion i] [IsClosedImmersion j] (U : (pushout i j).Opens)
+private theorem pushout_sections_isPullback {Z X Y : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion j] (U : (pushout i j).Opens)
     (e : i ⁻¹ᵁ (pushout.inl i j ⁻¹ᵁ U) = j ⁻¹ᵁ (pushout.inr i j ⁻¹ᵁ U)) :
     IsPullback ((pushout.inr i j).appLE U (pushout.inr i j ⁻¹ᵁ U) le_rfl)
       ((pushout.inl i j).appLE U (pushout.inl i j ⁻¹ᵁ U) le_rfl)
@@ -196,7 +198,7 @@ private theorem pushout_sections_isPullback {Z X Y : Scheme.{u}} (i : Z ⟶ X) (
   have h := structureSheaf_isPullback_of_isPushout_of_isAffineHom
     (IsPushout.of_hasPushout i j) U
   rw [← app_comp_eqToHom_eq_appLE i e e.ge]
-  simpa only [Scheme.Hom.app_eq_appLE] using h
+  simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using h
 
 /-! ### The induced morphism on an affine chart -/
 
@@ -234,7 +236,7 @@ private theorem appLE_induced_iff
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
     (hQiso : RingHom.RespectsIso Q) (hQglue : GluedOnMilnorPatching Q)
     {U : (pushout S.i S.j).Opens} {V : S.sourcePushout.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U)
     (eX : pushout.inl S.toX' S.toY' ⁻¹ᵁ V ≤ S.f ⁻¹ᵁ (pushout.inl S.i S.j ⁻¹ᵁ U))
     (eY : pushout.inr S.toX' S.toY' ⁻¹ᵁ V ≤ S.g ⁻¹ᵁ (pushout.inr S.i S.j ⁻¹ᵁ U)) :
     Q (S.induced.appLE U V e).hom ↔
@@ -257,16 +259,16 @@ private theorem appLE_induced_iff
   have hVz : S.toX' ⁻¹ᵁ Vx = Vz :=
     congrArg (fun k : S.intersection ⟶ S.sourcePushout ↦ k ⁻¹ᵁ V)
       (IsPushout.of_hasPushout S.toX' S.toY').w
-  have hUx : IsAffineOpen Ux := hU.preimage a
-  have hUy : IsAffineOpen Uy := hU.preimage b
-  have hVx : IsAffineOpen Vx := hV.preimage a'
-  have hVy : IsAffineOpen Vy := hV.preimage b'
-  have hUzAff : IsAffineOpen Uz := hUy.preimage S.j
+  have hUx : AlgebraicGeometry.IsAffineOpen Ux := hU.preimage a
+  have hUy : AlgebraicGeometry.IsAffineOpen Uy := hU.preimage b
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.preimage a'
+  have hVy : AlgebraicGeometry.IsAffineOpen Vy := hV.preimage b'
+  have hUzAff : AlgebraicGeometry.IsAffineOpen Uz := hUy.preimage S.j
   set q := pullback.snd S.f S.i
   have eZ : Vz ≤ q ⁻¹ᵁ Uz := by
     intro z hz
     change S.j (q z) ∈ Uy
-    rw [← Scheme.Hom.comp_apply, ← S.isPullback_toY'.w, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← S.isPullback_toY'.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact eY hz
   have hVzinf : Vz = S.toY' ⁻¹ᵁ Vy ⊓ q ⁻¹ᵁ Uz := (inf_eq_left.mpr eZ).symm
   have hVzinf' : Vz = S.toX' ⁻¹ᵁ Vx ⊓ q ⁻¹ᵁ Uz := by rw [hVz, ← hVzinf]
@@ -279,41 +281,41 @@ private theorem appLE_induced_iff
   have hsurj := appLE_surjective_of_isClosedImmersion S.i hUx hUz hUz.ge
   have hmD : (b'.appLE V Vy le_rfl).hom.comp (S.induced.appLE U V e).hom =
       (S.g.appLE Uy Vy eY).hom.comp (b.appLE U Uy le_rfl).hom := by
-    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE,
-      Scheme.Hom.appLE_comp_appLE, appLE_eq_appLE_of_eq S.inr_comp_induced]
+    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE,
+      AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, appLE_eq_appLE_of_eq S.inr_comp_induced]
   have hmC' : (a'.appLE V Vx le_rfl).hom.comp (S.induced.appLE U V e).hom =
       (S.f.appLE Ux Vx eX).hom.comp (a.appLE U Ux le_rfl).hom := by
-    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE,
-      Scheme.Hom.appLE_comp_appLE, appLE_eq_appLE_of_eq S.inl_comp_induced]
+    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE,
+      AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, appLE_eq_appLE_of_eq S.inl_comp_induced]
   exact (ringHom_iff_of_isPullback hQiso hQglue hsurj hD hC' hR hP _ hmD hmC').trans and_comm
 
 /-- A property of morphisms of schemes coming from a property of ring maps that is glued on
 Milnor patching squares holds for the induced morphism exactly when it holds for the morphisms on
 the two pieces. -/
 private theorem induced_iff_of_hasRingHomProperty
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty P Q] (hQsrc : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
+    [AlgebraicGeometry.HasRingHomProperty P Q] (hQsrc : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
     (hQiso : RingHom.RespectsIso Q) (hQglue : GluedOnMilnorPatching Q) :
     P S.induced ↔ P S.f ∧ P S.g := by
   constructor
   · intro h
-    rw [HasRingHomProperty.iff_exists_appLE (P := P) hQsrc] at h
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := P) hQsrc] at h
     refine ⟨?_, ?_⟩
-    · rw [HasRingHomProperty.iff_exists_appLE (P := P) hQsrc]
+    · rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := P) hQsrc]
       intro x
       obtain ⟨⟨U, hU⟩, ⟨V, hV⟩, hxV, e, hring⟩ := h (pushout.inl S.toX' S.toY' x)
       obtain ⟨eX, eY⟩ := S.piece_le_preimage e
       exact ⟨⟨_, hU.preimage _⟩, ⟨_, hV.preimage _⟩, hxV, eX,
         ((S.appLE_induced_iff hQiso hQglue hU hV e eX eY).1 hring).1⟩
-    · rw [HasRingHomProperty.iff_exists_appLE (P := P) hQsrc]
+    · rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := P) hQsrc]
       intro y
       obtain ⟨⟨U, hU⟩, ⟨V, hV⟩, hyV, e, hring⟩ := h (pushout.inr S.toX' S.toY' y)
       obtain ⟨eX, eY⟩ := S.piece_le_preimage e
       exact ⟨⟨_, hU.preimage _⟩, ⟨_, hV.preimage _⟩, hyV, eY,
         ((S.appLE_induced_iff hQiso hQglue hU hV e eX eY).1 hring).2⟩
   · rintro ⟨hf, hg⟩
-    rw [HasRingHomProperty.iff_appLE (P := P)] at hf hg ⊢
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := P)] at hf hg ⊢
     rintro ⟨U, hU⟩ ⟨V, hV⟩ e
     obtain ⟨eX, eY⟩ := S.piece_le_preimage e
     exact (S.appLE_induced_iff hQiso hQglue hU hV e eX eY).2
@@ -327,8 +329,8 @@ end CompatiblePushoutMorphismSituation
 and only if the morphisms on both pieces are étale. -/
 @[stacks 0CYY "etale"]
 theorem etale_induced_iff (S : CompatiblePushoutMorphismSituation.{u}) :
-    Etale S.induced ↔ (Etale S.f ∧ Etale S.g) :=
-  S.induced_iff_of_hasRingHomProperty @Etale
+    AlgebraicGeometry.Etale S.induced ↔ (AlgebraicGeometry.Etale S.f ∧ AlgebraicGeometry.Etale S.g) :=
+  S.induced_iff_of_hasRingHomProperty @AlgebraicGeometry.Etale
     (RingHom.Etale.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       (RingHom.Etale.propertyIsLocal.HoldsForLocalizationAway
         RingHom.Etale.containsIdentities)).1
@@ -338,8 +340,8 @@ theorem etale_induced_iff (S : CompatiblePushoutMorphismSituation.{u}) :
 if and only if the morphisms on both pieces are smooth. -/
 @[stacks 0CYY "smooth"]
 theorem smooth_induced_iff (S : CompatiblePushoutMorphismSituation.{u}) :
-    Smooth S.induced ↔ (Smooth S.f ∧ Smooth S.g) :=
-  S.induced_iff_of_hasRingHomProperty @Smooth
+    AlgebraicGeometry.Smooth S.induced ↔ (AlgebraicGeometry.Smooth S.f ∧ AlgebraicGeometry.Smooth S.g) :=
+  S.induced_iff_of_hasRingHomProperty @AlgebraicGeometry.Smooth
     (RingHom.Smooth.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.Smooth.holdsForLocalizationAway).1
     RingHom.Smooth.propertyIsLocal.respectsIso gluedOnMilnorPatching_smooth
@@ -347,3 +349,4 @@ theorem smooth_induced_iff (S : CompatiblePushoutMorphismSituation.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

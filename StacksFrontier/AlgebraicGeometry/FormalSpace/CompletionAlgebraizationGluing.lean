@@ -59,9 +59,10 @@ construction of the descent datum. No attribute is placed in this file: the stat
 * [Stacks Project, Tag 06NR](https://stacks.math.columbia.edu/tag/06NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -79,8 +80,9 @@ theorem familyTransportOfGluing_gluing_move {C : Type*} [Category C] [HasBinaryP
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -98,12 +100,12 @@ theorem isLocallyOfFiniteType_of_comp_of_jointlyLocallySurjective
     (hf : ∀ (U : BigFppfOver B S hS) (s : Y.obj (Opposite.op U)),
       (⨆ j, Presheaf.imageSieve (f j) s) ∈ BigFppfOver.topology B S hS U) :
     IsLocallyOfFiniteType B S hS g := by
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
   apply holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective B S hS
-    (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ?_ hX hY f g hfg hf
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ?_ hX hY f g hfg hf
   intro A B' C f' g' hcomp hcover
-  let _ : LocallyOfFiniteType (f' ≫ g') := hcomp
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (f' ≫ g') := hcomp
   exact locallyOfFiniteType_of_comp_of_fppf_refinement f' g' hcover
 
 /-! ### The canonical maps into a descended sheaf -/
@@ -129,7 +131,7 @@ theorem descentInclusion_transport_move {i j : ι} {Z : Over Y₀}
   have h2 : (fibreDescentData f hcov.target_isAlgebraicSpace hcov.source_isAlgebraicSpace
       E).transport.move (v ≫ (Over.map (f i)).map (φ.hom i)) y =
       fibreMove f E.obj (v ≫ (Over.map (f i)).map (φ.hom i)) y :=
-    familyTransportOfGluing_gluing_move (fibreTransport f E.obj) _ y
+    CategoryTheory.familyTransportOfGluing_gluing_move (fibreTransport f E.obj) _ y
   have h3 := congrArg (fun k => k.left ≫ pullback.fst E.obj.hom (f j)) h1
   simp only [Over.comp_left, Over.map_map_left, Category.assoc, h2, fibreMove_left_fst] at h3
   exact h3
@@ -235,7 +237,7 @@ private theorem familyImageSieve_fromPreimage_mem
 
 namespace CompletionAlgebraization
 
-open _root_.AlgebraicGeometry.Space.Descent
+open _root_.Stacks.AlgebraicGeometry.Space.Descent
 
 variable {Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : Set (points B S hS Y₀)}
   {W : FormalSpace.FppfSheaf B S hS} (g : W ⟶ completionSheaf B S hS Y₀ T)
@@ -244,14 +246,14 @@ variable {Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : Set (points B S hS 
   {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {e : ∀ i, X i ⟶ Y₀}
   (hX : ∀ i, IsAlgebraicSpace B S hS (X i))
   (hXnoeth : ∀ i, HasEtaleLocalProperty B S hS (X i)
-    (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+    (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
   (he : ∀ i, IsLocallyOfFiniteType B S hS (e i))
   {M : ∀ i, Over (X i)}
   (hM : ∀ i, IsFiniteTypeModification B S hS
     (openSubspaceOfPoints B S hS (X i) (pointsMap B S hS (X i) (e i) ⁻¹' T)ᶜ) (M i))
   (γ : ∀ i, completionSheaf B S hS (M i).left
     (pointsMap B S hS (M i).left (M i).hom ⁻¹' (pointsMap B S hS (X i) (e i) ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS (e i) T))
+      Limits.pullback g (completionSheafMap B S hS (e i) T))
   (hγ : ∀ i, (γ i).hom ≫ pullback.snd g (completionSheafMap B S hS (e i) T) =
     completionSheafMap B S hS (M i).hom (pointsMap B S hS (X i) (e i) ⁻¹' T))
   (hcov : IsFppfCovering B S hS X e)
@@ -308,7 +310,7 @@ theorem isIso_glued (hW : FormalSpace.SatisfiesSetTheoreticCondition B S hS W) :
     rwa [← preimage_openSubspaceOfPoints_compl] at this
   let ρ : ∀ i, (U.preimage (e i)).toFunctor ⟶ U.toFunctor := fun i => U.fromPreimage (e i)
   have hρ : ∀ i, ρ i ≫ U.ι = (U.preimage (e i)).ι ≫ e i := fun i => U.fromPreimage_ι (e i)
-  let π : ∀ i, pullback (M i).hom (U.preimage (e i)).ι ⟶ pullback F.hom U.ι := fun i =>
+  let π : ∀ i, Limits.pullback (M i).hom (U.preimage (e i)).ι ⟶ Limits.pullback F.hom U.ι := fun i =>
     pullback.lift (pullback.fst _ _ ≫
         (gluedInclusion g hT hY₀ hX hXnoeth he hM γ hγ hcov i).left)
       (pullback.snd _ _ ≫ ρ i) (by
@@ -325,7 +327,7 @@ theorem isIso_glued (hW : FormalSpace.SatisfiesSetTheoreticCondition B S hS W) :
     exact IsPullback.of_right houter (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback F.hom U.ι)
   exact SheafTorsors.isIso_of_covering_pullbacks (BigFppfOver.topology B S hS)
-    (Presheaf.isSheaf_pullback _ F.hom U.ι hF.isSheaf hU hY₀.isSheaf) hU
+    (CategoryTheory.Presheaf.isSheaf_pullback _ F.hom U.ι hF.isSheaf hU hY₀.isSheaf) hU
     (pullback.snd F.hom U.ι) (𝟙 _) (pullback.snd F.hom U.ι) (Category.comp_id _) ρ π ρ
     (fun i => pullback.snd _ _) (fun _ => 𝟙 _) hπ (fun i => IsPullback.id_vert (ρ i))
     (familyImageSieve_fromPreimage_mem hcov U)
@@ -722,7 +724,7 @@ theorem mem_essImage_completionFiniteTypeModificationFunctor_of_cover
     {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {e : ∀ i, X i ⟶ Y₀}
     (hcov : IsFppfCovering B S hS X e)
     (hXnoeth : ∀ i, HasEtaleLocalProperty B S hS (X i)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (he : ∀ i, IsLocallyOfFiniteType B S hS (e i))
     (hloc : ∀ i, ∃ M : FiniteTypeModification B S hS
         (openSubspaceOfPoints B S hS (X i) (pointsMap B S hS (X i) (e i) ⁻¹' T)ᶜ),
@@ -744,3 +746,4 @@ end CompletionAlgebraization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

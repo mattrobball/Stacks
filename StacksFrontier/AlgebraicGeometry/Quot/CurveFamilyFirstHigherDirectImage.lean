@@ -59,13 +59,15 @@ whose squares are cartesian, and "`h^*(R¹f_*𝒪_X) = R¹f'_*𝒪_{X'}`" is tha
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
@@ -76,16 +78,16 @@ over a field `k` whose structure morphism is separated, flat and of finite prese
 `k = H⁰(X, 𝒪_X)`. Then `A' = H⁰(X_{A'}, 𝒪)` for every `k`-algebra `A'` whose spectrum lies in
 the site. -/
 theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_field {k : Type u} [Field k]
-    {hk : B.Contains (Spec (.of k))} {X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (.of k)) hk f) (hflat : IsFlat B (Spec (.of k)) hk f)
-    (hfp : IsFinitePresentation B (Spec (.of k)) hk f)
-    (h : Function.Bijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X)))
-    (A' : Type u) [CommRing A'] [Algebra k A'] (hA' : B.Contains (Spec (.of A')))
+    {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk f) (hflat : IsFlat B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (h : Function.Bijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)))
+    (A' : Type u) [CommRing A'] [Algebra k A'] (hA' : B.Contains (AlgebraicGeometry.Spec (.of A')))
     (g : B.obj hA' ⟶ B.obj hk)
-    (hg : B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap k A'))) :
+    (hg : B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A'))) :
     Function.Bijective (algebraMap A'
-      (globalFunctions B (Spec (.of A')) hA' ((OverShriek.relocalizeRestrict g).obj X))) := by
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A')) hA' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))) := by
   obtain ⟨W, R, p, r₁, r₂, hps, hpe, hR, hW, hRa, -, -, -, -⟩ :=
     exists_affine_atlas_flat_finitePresentation B hX f hsep hflat hfp
   let := siteObjectAlgebra B k W
@@ -94,11 +96,11 @@ theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_field {k : Ty
     hW hRa g hg).mpr ?_
   exact ((bijective_algebraMap_globalFunctions_iff B X hX p hps hpe r₁ r₂ hR).mp h).of_flat
 
-variable {B} {S : Scheme.{u}} {hS : B.Contains S} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The fibre of `f` over a section depends on the section only through its equality class: a
 section over `g` and the corresponding section over an equal `g'` have isomorphic fibres. -/
-theorem nonempty_restrictedFibre_iso_of_eq (f : X ⟶ Y) {T : Scheme.{u}} (hT : B.Contains T)
+theorem nonempty_restrictedFibre_iso_of_eq (f : X ⟶ Y) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     {g g' : B.obj hT ⟶ B.obj hS} (hg : g = g') (v : Y.obj (op (Over.mk g))) :
     Nonempty (restrictedFibre B S hS f hT g v ≅
       restrictedFibre B S hS f hT g' (Y.map (eqToHom (congrArg Over.mk hg.symm)).op v)) := by
@@ -118,7 +120,7 @@ field point: `κ(s) → H⁰(X_s, 𝒪_{X_s})` is bijective, with `X_s` the fibr
 theorem bijective_algebraMap_globalFunctions_residueFieldValuedPoint (X : CurveFamily B hZ)
     (h : X.HasResidueFieldGlobalFunctions) (s : X.base.left.obj) :
     Function.Bijective (algebraMap (residueFieldValuedPoint B hZ X.base s).carrier
-      (Space.globalFunctions B (Spec (.of (residueFieldValuedPoint B hZ X.base s).carrier))
+      (Space.globalFunctions B (AlgebraicGeometry.Spec (.of (residueFieldValuedPoint B hZ X.base s).carrier))
         (residueFieldValuedPoint B hZ X.base s).contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom
           (residueFieldValuedPoint B hZ X.base s)))) :=
@@ -132,24 +134,24 @@ theorem bijective_algebraMap_globalFunctions_fibre_of_residueField (X : CurveFam
     (h : X.HasResidueFieldGlobalFunctions)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
     Function.Bijective (algebraMap p.carrier
-      (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+      (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))) := by
   obtain ⟨K, hK, t, v⟩ := p
-  change Function.Bijective (algebraMap K (Space.globalFunctions B (Spec (.of K)) hK
+  change Function.Bijective (algebraMap K (Space.globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK
     (Space.restrictedFibre B integerBase hZ X.toBase.hom hK ⟨t⟩ v)))
-  let φ : Spec (.of K) ⟶ X.base.left.obj := v.left.hom
+  let φ : AlgebraicGeometry.Spec (.of K) ⟶ X.base.left.obj := v.left.hom
   let s : X.base.left.obj := φ (IsLocalRing.closedPoint K)
   let ι : X.base.left.obj.residueField s ⟶ CommRingCat.of K :=
-    X.base.left.obj.descResidueField (Scheme.stalkClosedPointTo φ)
+    X.base.left.obj.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo φ)
   let : Algebra (X.base.left.obj.residueField s) K := ι.hom.toAlgebra
   let q := residueFieldValuedPoint B hZ X.base s
-  let m : B.obj hK ⟶ B.obj q.contained := ⟨Spec.map ι⟩
-  have hφ : Spec.map ι ≫ X.base.left.obj.fromSpecResidueField s = φ :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K _ φ
+  let m : B.obj hK ⟶ B.obj q.contained := ⟨AlgebraicGeometry.Spec.map ι⟩
+  have hφ : AlgebraicGeometry.Spec.map ι ≫ X.base.left.obj.fromSpecResidueField s = φ :=
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K _ φ
   have hg : (⟨t⟩ : B.obj hK ⟶ B.obj hZ) = m ≫ (⟨q.toBase⟩ : B.obj q.contained ⟶ B.obj hZ) := by
     refine (Over.w v).symm.trans ?_
     apply ObjectProperty.hom_ext
-    change φ ≫ X.base.hom.hom = Spec.map ι ≫ (X.base.left.obj.fromSpecResidueField s ≫
+    change φ ≫ X.base.hom.hom = AlgebraicGeometry.Spec.map ι ≫ (X.base.left.obj.fromSpecResidueField s ≫
         X.base.hom.hom)
     rw [← Category.assoc, hφ]
   have hv : (schemeSpace X.base).obj.map (eqToHom (congrArg Over.mk hg.symm)).op v =
@@ -157,7 +159,7 @@ theorem bijective_algebraMap_globalFunctions_fibre_of_residueField (X : CurveFam
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     change (eqToHom (congrArg Over.mk hg.symm)).left.hom ≫ φ =
-      Spec.map ι ≫ X.base.left.obj.fromSpecResidueField s
+      AlgebraicGeometry.Spec.map ι ≫ X.base.left.obj.fromSpecResidueField s
     rw [hφ, Over.eqToHom_left, eqToHom_refl]
     rfl
   obtain ⟨e₁⟩ := Space.nonempty_restrictedFibre_iso_of_eq X.toBase.hom hK hg v
@@ -178,7 +180,7 @@ theorem bijective_algebraMap_globalFunctions_fibre_of_residueField (X : CurveFam
     q.value X.total.property (schemeSpace X.base).property X.flat
   have hfp := Space.isFinitePresentation_restrictedFibre B integerBase hZ X.toBase.hom q.contained
     ⟨q.toBase⟩ q.value X.total.property (schemeSpace X.base).property X.finitePresentation
-  have hm : B.inclusion.map m = Spec.map (CommRingCat.ofHom
+  have hm : B.inclusion.map m = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (X.base.left.obj.residueField s) K)) := rfl
   exact Space.bijective_algebraMap_globalFunctions_relocalizeRestrict_of_field B
     (k := X.base.left.obj.residueField s) (hk := q.contained)
@@ -238,3 +240,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

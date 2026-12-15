@@ -56,10 +56,12 @@ its underlying cardinality, visible in the statement.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped Pointwise
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,49 +69,49 @@ variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The base change of a scheme over `Spec R` to `Spec S`. -/
 public noncomputable abbrev SchemeOver.baseChange
-    (X : Over (Spec (.of R))) : Scheme :=
+    (X : Over (AlgebraicGeometry.Spec (.of R))) : AlgebraicGeometry.Scheme :=
   ((Over.pullback
-    (Spec.map (CommRingCat.ofHom (algebraMap R S)))).obj X).left
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))).obj X).left
 
 /-- The automorphism of `Spec S` associated to an `R`-algebra automorphism of `S`. -/
 public noncomputable def specMapAlgAut (σ : S ≃ₐ[R] S) :
-    Spec (.of S) ⟶ Spec (.of S) :=
-  Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom)
+    AlgebraicGeometry.Spec (.of S) ⟶ AlgebraicGeometry.Spec (.of S) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom)
 
 /-- The identity automorphism induces the identity of `Spec S`. -/
 @[simp]
-public theorem specMapAlgAut_one : specMapAlgAut R S 1 = 𝟙 (Spec (.of S)) := by
+public theorem specMapAlgAut_one : specMapAlgAut R S 1 = 𝟙 (AlgebraicGeometry.Spec (.of S)) := by
   unfold specMapAlgAut
   rw [show (1 : S ≃ₐ[R] S).toRingEquiv.toRingHom = RingHom.id S by ext; rfl]
-  exact Spec.map_id _
+  exact AlgebraicGeometry.Spec.map_id _
 
 /-- Taking spectra turns composition of automorphisms into composition in the other order. -/
 public theorem specMapAlgAut_mul (σ τ : S ≃ₐ[R] S) :
     specMapAlgAut R S (σ * τ) = specMapAlgAut R S σ ≫ specMapAlgAut R S τ := by
-  unfold specMapAlgAut; rw [← Spec.map_comp]; congr 1
+  unfold specMapAlgAut; rw [← AlgebraicGeometry.Spec.map_comp]; congr 1
 
 /-- The automorphism of `Spec S` attached to an `R`-algebra automorphism lies over `Spec R`. -/
 @[reassoc (attr := simp)]
 public theorem specMapAlgAut_comp_structureMap (σ : S ≃ₐ[R] S) :
     specMapAlgAut R S σ ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R S)) =
-    Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
-  unfold specMapAlgAut; rw [← Spec.map_comp]; congr 1
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
+  unfold specMapAlgAut; rw [← AlgebraicGeometry.Spec.map_comp]; congr 1
   ext r; exact σ.commutes r
 
 /-- The action of the opposite algebra-automorphism group on a scheme after base change. -/
 @[implicit_reducible, sga "7 XIII 1.1.1"]
 public noncomputable def galoisActionOnBaseChange
-    (X : Over (Spec (.of R))) :
-    Action Scheme (MulOpposite (S ≃ₐ[R] S)) where
+    (X : Over (AlgebraicGeometry.Spec (.of R))) :
+    Action AlgebraicGeometry.Scheme (MulOpposite (S ≃ₐ[R] S)) where
   V := SchemeOver.baseChange R S X
   ρ :=
     { toFun := fun σ => End.of <|
         pullback.map X.hom
-          (Spec.map (CommRingCat.ofHom (algebraMap R S))) X.hom
-          (Spec.map (CommRingCat.ofHom (algebraMap R S)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) X.hom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))
           (𝟙 X.left) (specMapAlgAut R S σ.unop)
-          (𝟙 (Spec (.of R))) (by simp)
+          (𝟙 (AlgebraicGeometry.Spec (.of R))) (by simp)
           (by simp)
       map_one' := by
         ext1; simp
@@ -118,11 +120,11 @@ public noncomputable def galoisActionOnBaseChange
         symm
         simpa [specMapAlgAut_mul] using
           (pullback.map_comp (f := X.hom)
-            (g := Spec.map (CommRingCat.ofHom (algebraMap R S)))
-            (f' := X.hom) (g' := Spec.map (CommRingCat.ofHom (algebraMap R S)))
-            (f'' := X.hom) (g'' := Spec.map (CommRingCat.ofHom (algebraMap R S)))
+            (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))
+            (f' := X.hom) (g' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))
+            (f'' := X.hom) (g'' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))
             (𝟙 X.left) (𝟙 X.left) (specMapAlgAut R S τ.unop)
-            (specMapAlgAut R S σ.unop) (𝟙 (Spec (.of R))) (𝟙 (Spec (.of R)))
+            (specMapAlgAut R S σ.unop) (𝟙 (AlgebraicGeometry.Spec (.of R))) (𝟙 (AlgebraicGeometry.Spec (.of R)))
             (by simp) (by simp) (by simp) (by simp)) }
 
 add_to_stacks 038A "For a Galois extension `kbar/k` the group `kbar ≃ₐ[k] kbar` is `Gal(kbar/k)`,
@@ -160,21 +162,21 @@ after base change. A component is sent to its image under the corresponding auto
 base-changed scheme. -/
 @[stacks 038J "galois_action_on_geometric_irreducible_components", implicit_reducible]
 public noncomputable def galoisActionOnGeometricIrreducibleComponents
-    (X : Over (Spec (.of R))) :
+    (X : Over (AlgebraicGeometry.Spec (.of R))) :
     Action (Type u) (MulOpposite (S ≃ₐ[R] S)) :=
   irreducibleComponentsAction
-    ((Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
+    ((AlgebraicGeometry.Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
       (galoisActionOnBaseChange R S X))
 
 /-- The Galois action sends an irreducible component to its pointwise image under the
 corresponding automorphism of the base-changed scheme. -/
 @[simp]
 public theorem galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe
-    (X : Over (Spec (.of R))) (σ : MulOpposite (S ≃ₐ[R] S))
+    (X : Over (AlgebraicGeometry.Spec (.of R))) (σ : MulOpposite (S ≃ₐ[R] S))
     (Z : (galoisActionOnGeometricIrreducibleComponents R S X).V) :
     (ConcreteCategory.hom
       ((galoisActionOnGeometricIrreducibleComponents R S X).ρ σ).asHom Z).val =
-      (fun x => Scheme.forget.map ((galoisActionOnBaseChange R S X).ρ σ).asHom x) '' Z.val :=
+      (fun x => AlgebraicGeometry.Scheme.forget.map ((galoisActionOnBaseChange R S X).ρ σ).asHom x) '' Z.val :=
   rfl
 
 /-- The canonical projection from the base change along `R → T` to the base change along
@@ -182,15 +184,15 @@ public theorem galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe
 public noncomputable def baseChangeComparison
     (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of R)) :
-    pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap R T))) ⟶
-      pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of R)) :
+    pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) ⟶
+      pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
   pullback.lift
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R T))))
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R T))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap S T)))
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))))
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S T)))
     (by
-      rw [pullback.condition, Category.assoc, ← Spec.map_comp]
+      rw [pullback.condition, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext x
       exact IsScalarTower.algebraMap_apply R S T x)
@@ -203,7 +205,7 @@ private theorem baseChangeComparison_naturality
     [Algebra k k'] [Algebra k ksep] [Algebra k' ksep'] [Algebra k ksep']
     [Algebra ksep ksep'] [IsScalarTower k k' ksep'] [IsScalarTower k ksep ksep']
     [IsSepClosure k ksep] [IsSepClosure k' ksep']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (σ : ksep' ≃ₐ[k'] ksep') :
     ((galoisActionOnBaseChange k ksep' (Over.mk f)).ρ
         (MulOpposite.op (AlgEquiv.restrictScalars k σ))).asHom ≫
@@ -214,13 +216,13 @@ private theorem baseChangeComparison_naturality
           (AlgEquiv.restrictScalars k σ)))).asHom := by
   have hspec :
       specMapAlgAut k ksep' (AlgEquiv.restrictScalars k σ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap ksep ksep')) =
-        Spec.map (CommRingCat.ofHom (algebraMap ksep ksep')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ksep ksep')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ksep ksep')) ≫
           specMapAlgAut k ksep ((AlgEquiv.restrictNormalHom ksep)
             (AlgEquiv.restrictScalars k σ)) := by
     unfold specMapAlgAut
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    refine congrArg Spec.map ?_
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    refine congrArg AlgebraicGeometry.Spec.map ?_
     ext x
     exact (AlgEquiv.restrictNormal_commutes (AlgEquiv.restrictScalars k σ) ksep x).symm
   dsimp [galoisActionOnBaseChange, SchemeOver.baseChange]
@@ -242,13 +244,13 @@ public theorem galoisActionOnGeometricIrreducibleComponents_equivariant
     [Algebra k k'] [Algebra k ksep] [Algebra k' ksep'] [Algebra k ksep']
     [Algebra ksep ksep'] [IsScalarTower k k' ksep'] [IsScalarTower k ksep ksep']
     [IsSepClosure k ksep] [IsSepClosure k' ksep']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (e : irreducibleComponents
-        (pullback (C := Scheme.{u}) f
-          (Spec.map (CommRingCat.ofHom (algebraMap k ksep')))) ≃
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep')))) ≃
       irreducibleComponents
-        (pullback (C := Scheme.{u}) f
-          (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))))
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))))
     (he : ∀ Z, (e Z : Set _) =
       (baseChangeComparison k ksep ksep' X f).base '' (Z : Set _))
     (σ : MulOpposite (ksep' ≃ₐ[k'] ksep'))
@@ -272,7 +274,7 @@ public theorem galoisActionOnGeometricIrreducibleComponents_equivariant
       (MulOpposite.op (AlgEquiv.restrictScalars k σ.unop))).asHom Z)
   rw [hleft, galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe, hrightAction]
   change (baseChangeComparison k ksep ksep' X f).base ''
-      ((fun x => Scheme.forget.map
+      ((fun x => AlgebraicGeometry.Scheme.forget.map
         ((galoisActionOnBaseChange k ksep' (Over.mk f)).ρ
           (MulOpposite.op (AlgEquiv.restrictScalars k σ.unop))).asHom x) '' Z.val) = _
   rw [he Z]
@@ -283,10 +285,11 @@ public theorem galoisActionOnGeometricIrreducibleComponents_equivariant
     simpa [TopCat.coe_comp] using (congrArg (fun q => q.base y)
       (baseChangeComparison_naturality k k' ksep ksep' X f σ.unop)).symm
   · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-    refine ⟨Scheme.forget.map
+    refine ⟨AlgebraicGeometry.Scheme.forget.map
       ((galoisActionOnBaseChange k ksep' (Over.mk f)).ρ
         (MulOpposite.op (AlgEquiv.restrictScalars k σ.unop))).asHom z, ⟨z, hz, rfl⟩, ?_⟩
     simpa [TopCat.coe_comp] using congrArg (fun q => q.base z)
       (baseChangeComparison_naturality k k' ksep ksep' X f σ.unop)
 
 end AlgebraicGeometry
+end Stacks

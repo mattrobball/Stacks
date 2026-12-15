@@ -35,6 +35,7 @@ map: any two levels of one comparison give the same additive map.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -248,3 +249,4 @@ end Composite
 end Crystalline
 
 end
+end Stacks

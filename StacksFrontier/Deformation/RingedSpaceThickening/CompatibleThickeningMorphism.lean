@@ -32,7 +32,8 @@ the two structure maps `𝒪_S ⟶ f_*𝒪_{X'}` and `𝒪_S ⟶ f_*g_*𝒪_{Y'}
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
 
 universe u
 
@@ -67,3 +68,4 @@ structure CompatibleMorphism (P : SquareZeroAlgebraExtension f F)
       Q.incl (op ((Opens.map g.hom.base).obj U)) (c.val.app (op U) s)
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

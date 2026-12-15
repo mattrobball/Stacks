@@ -18,10 +18,11 @@ on the algebraized module. This file states that reduction.
 * [Stacks Project, Tag 088F](https://stacks.math.columbia.edu/tag/088F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.TwistMultTransport (tensorSheafMap_comp)
 
@@ -63,7 +64,7 @@ public theorem adicFiniteAlgebraAlgebraization_of_moduleAlgebraData (A : Type u)
       (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
       (hBtrans : ∀ n, Nonempty
         ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-      (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+      (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
       (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
         (AlgebraSheaf.underlyingModule (B 0)))
       (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -81,3 +82,4 @@ end Chain
 end AlgebraicGeometry
 
 end
+end Stacks

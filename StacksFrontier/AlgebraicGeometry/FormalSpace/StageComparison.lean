@@ -48,13 +48,15 @@ and shows that the family `φ_J` is compatible with the stage transitions.
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 namespace PushoutQuotient
 
@@ -180,10 +182,10 @@ noncomputable def quotientEquivOfIsPushout {Rb Ab R0 A0 : CommRingCat.{u}} {φ :
     {ψ : Rb ⟶ R0} {θ : Ab ⟶ A0} {ρ : R0 ⟶ A0} (hsq : IsPushout φ ψ θ ρ) {K : Ideal Rb}
     (hK : RingHom.ker ψ.hom = K) (hψ : Function.Surjective ψ.hom) :
     (Ab ⧸ K.map φ.hom) ≃+* A0 :=
-  RingEquiv.ofRingHom (hom hsq hK) (inv hsq hK hψ).hom
+  RingEquiv.ofRingHom (hom hsq hK) (PushoutQuotient.inv hsq hK hψ).hom
     (RingHom.ext fun y => congrArg (fun f : A0 ⟶ A0 => f.hom y) (inv_comp_hom hsq hK hψ))
     (Ideal.Quotient.ringHom_ext (RingHom.ext fun a => by
-      change (inv hsq hK hψ).hom (hom hsq hK (Ideal.Quotient.mk _ a)) = _
+      change (PushoutQuotient.inv hsq hK hψ).hom (hom hsq hK (Ideal.Quotient.mk _ a)) = _
       rw [hom_mk hsq hK a, inv_theta hsq hK hψ a]
       rfl))
 
@@ -495,8 +497,8 @@ theorem stageComparison_naturality {J K : WeakIdealsBelow R J₀} (g : J ⟶ K) 
   let instT : Algebra (R ⧸ (OrderDual.ofDual K.val).val) (stageBaseChangeRing D v hY hV hv J.val) :=
     ((stageBaseChangeRingHom D v hY hV hv J.val).comp
       (Ideal.Quotient.factor (le_of_weakIdealsBelowHom g))).toAlgebra
-  have hnil : ((stageNilIdeal J).map (algebraMap (R ⧸ (OrderDual.ofDual J.val).val)
-      (stageBaseChangeRing D v hY hV hv J.val))).IsLocallyNilpotent := fun x hx =>
+  have hnil : (Stacks.Ideal.IsLocallyNilpotent ((stageNilIdeal J).map (algebraMap (R ⧸ (OrderDual.ofDual J.val).val)
+      (stageBaseChangeRing D v hY hV hv J.val)))) := fun x hx =>
     Ideal.IsLocallyNilpotent0544.map _ _
       (fun _ hy => mem_nilradical.mp (stageNilIdeal_le_nilradical J hy)) x hx
   let f₁ : stageLiftReduction D v hY hV hv J₀ K →ₐ[R ⧸ (OrderDual.ofDual K.val).val]
@@ -532,3 +534,4 @@ theorem stageComparison_naturality {J K : WeakIdealsBelow R J₀} (g : J ⟶ K) 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

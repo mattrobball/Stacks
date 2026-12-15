@@ -96,7 +96,7 @@ them collides.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -112,7 +112,7 @@ isomorphism of the factors. This is the shape
 abstract category, because the scheme-level statement cannot be rewritten in — see the
 implementation notes of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroupScheme.AltProjectorFreeSheaf`. -/
-lemma Sigma.ι_comp_whiskerEquiv_isoCoproduct {C : Type*} [Category C] [HasZeroMorphisms C]
+lemma _root_.Stacks.CategoryTheory.Limits.Sigma.ι_comp_whiskerEquiv_isoCoproduct {C : Type*} [Category C] [HasZeroMorphisms C]
     {J K : Type*} (f : J → C) (g : K → C) [HasCoproduct f] [HasCoproduct g] [HasBiproduct g]
     (e : J ≃ K) (w : ∀ j, g (e j) ≅ f j) (j : J) :
     Sigma.ι f j ≫ (Sigma.whiskerEquiv e w ≪≫ (biproduct.isoCoproduct g).symm).hom
@@ -132,7 +132,7 @@ carries the `i`-th tautological point to the `i`-th biproduct inclusion. -/
 theorem freeInj_comp_freeBiproductIso_hom (S : Scheme.{u}) (I : Type) [Finite I] (i : I) :
     freeInj (S := S) (ULift.up i) ≫ (freeBiproductIso S I).hom
       = Limits.biproduct.ι (fun _ : I => 𝟙_ (ModuleSheaf S)) i := by
-  have h := Limits.Sigma.ι_comp_whiskerEquiv_isoCoproduct
+  have h := CategoryTheory.Limits.Sigma.ι_comp_whiskerEquiv_isoCoproduct
     (fun _ : ULift.{u, 0} I => _root_.SheafOfModules.unit (Tensor.ringSheaf S.sheaf))
     (fun _ : I => 𝟙_ (ModuleSheaf S)) (Equiv.ulift (α := I))
     (fun _ => Iso.refl (𝟙_ (ModuleSheaf S))) (ULift.up i)

@@ -44,9 +44,10 @@ defeq only at default transparency.
 * [Stacks Project, Tag 04IY](https://stacks.math.columbia.edu/tag/04IY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u v w
@@ -94,3 +95,4 @@ add_to_stacks 04IY "iterated-slice site equivalence"
   CategoryTheory.instIsContinuousOverLeftIteratedSliceForwardOver
 
 end
+end Stacks

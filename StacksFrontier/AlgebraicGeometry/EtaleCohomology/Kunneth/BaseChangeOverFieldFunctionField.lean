@@ -262,9 +262,9 @@ nonempty directed index and cover `T`, the inclusions exhibit `T` as their colim
 `CommRingCat`. -/
 def isColimitSubalgebraCocone [IsDirected J (· ≤ ·)] [Nonempty J] (hsup : ∀ x, ∃ j, x ∈ K j) :
     IsColimit (subalgebraCocone K hK) := by
-  haveI : ReflectsColimitsOfShape J (forget CommRingCat.{u}) :=
+  haveI : ReflectsColimitsOfShape J (CategoryTheory.forget CommRingCat.{u}) :=
     reflectsColimitsOfShape_of_reflectsIsomorphisms
-  refine isColimitOfReflects (forget CommRingCat.{u}) ?_
+  refine isColimitOfReflects (CategoryTheory.forget CommRingCat.{u}) ?_
   refine Types.FilteredColimit.isColimitOf _ _ (fun x => ?_) (fun i j xi xj h => ?_)
   · obtain ⟨j, hj⟩ := hsup x
     exact ⟨j, ⟨x, hj⟩, rfl⟩
@@ -555,7 +555,7 @@ theorem isIso_higherBaseChangeMapAb_level (i : (Index k B L)ᵒᵖ) (d : ℕ)
       (isPullback_baseChangeDiagramMapOfHom (locToBase k B L) (baseToField k B L) sZ i).w
       q).app G) := by
   let sT := (locToBase k B L).app i ≫ (baseToField k B L).app i
-  have hG' : ∀ (t : GeometricPoint ((locSchemes k B L).obj i))
+  have hG' : ∀ (t : AlgebraicGeometry.GeometricPoint ((locSchemes k B L).obj i))
       (a : (smallEtaleStalkAb t.hom).obj G), ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : k) ∧ n • a = 0 :=
     fun t a => by
       obtain ⟨n, hn, hu, ha⟩ := (hasTorsionOrdersInvertibleOn_of_zsmul_eq_zero
@@ -595,7 +595,7 @@ theorem isIso_higherBaseChangeMapAb_of_fractionField
       (x : (FirstFailureDiagram.constantZMod (Spec (.of k)) d).obj.obj (op V)), (d : ℤ) • x = 0 :=
     FirstFailureDiagram.zsmul_constantZMod_eq_zero _ d dvd_rfl
   generalize FirstFailureDiagram.constantZMod (Spec (.of k)) d = G at hG ⊢
-  have : IsConnected (Index k B L)ᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (Index k B L)ᵒᵖ := IsCofiltered.isConnected _
   -- the limit cones of the bases
   let cS : Cone (baseSchemes k B L) :=
     Cone.mk S' ((Functor.const (Index k B L)ᵒᵖ).map σ ≫ (baseCone k B L).π)

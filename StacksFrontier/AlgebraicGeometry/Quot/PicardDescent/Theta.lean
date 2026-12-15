@@ -30,13 +30,15 @@ same target.
   comparison is the transport along the equality are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A composite of fibre morphisms, as an isomorphism: the component of the comparison, the
 image of the second factor and the first factor. -/
@@ -51,8 +53,9 @@ theorem asIso_fibreComp {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} [Category* 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison of Stacks 03LU for a morphism equal to a composite, applied to a module, is
 the comparison of iterated inverse images of
@@ -113,16 +116,16 @@ theorem asIso_comp_fibre (r : PicardHom P' P) (m : PicardHom P A₁) :
           (baseChangeMap_comp_base r m) A₁.lineBundle ≪≫
         (modulePullback B S hS (baseChangeMap s.f r.base)).mapIso (asIso m.fibre) ≪≫
           asIso r.fibre := by
-  have : IsIso (Functor.fibreComp (baseChangeCompComparison s.f r.base m.base) r.fibre
+  have : IsIso (CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f r.base m.base) r.fibre
       m.fibre) := (r.comp m).isIso_fibre
-  have e₁ : asIso (r.comp m).fibre = asIso (Functor.fibreComp
+  have e₁ : asIso (r.comp m).fibre = asIso (CategoryTheory.Functor.fibreComp
       (baseChangeCompComparison s.f r.base m.base) r.fibre m.fibre) := rfl
   have e₂ : (baseChangeCompComparison s.f r.base m.base).app A₁.lineBundle =
       QuasiCoherentDescent.pullbackComparison B S hS (baseChangeMap s.f r.base)
         (baseChangeMap s.f m.base) (baseChangeMap s.f (r.base ≫ m.base))
         (baseChangeMap_comp s.f r.base m.base).symm A₁.lineBundle := by
     rw [baseChangeCompComparison, modulePullbackTriangle_app]
-  refine e₁.trans ((Functor.asIso_fibreComp _ _ _).trans ?_)
+  refine e₁.trans ((CategoryTheory.Functor.asIso_fibreComp _ _ _).trans ?_)
   rw [e₂]
   rfl
 
@@ -169,3 +172,4 @@ end PicardHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

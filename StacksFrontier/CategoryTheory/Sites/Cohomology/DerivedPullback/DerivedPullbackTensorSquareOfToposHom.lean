@@ -48,7 +48,7 @@ section Square
 
 open Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -85,8 +85,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X) (f' : RingedToposHom X' Y')
-  (g : RingedToposHom Y' Y) (h : g.comp f' = f.comp g')
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X) (f' : AlgebraicGeometry.RingedToposHom X' Y')
+  (g : AlgebraicGeometry.RingedToposHom Y' Y) (h : g.comp f' = f.comp g')
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X'.O).Additive]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
@@ -100,9 +100,9 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X'.O).Additive]
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- The identification of the derived pullbacks along two equal morphisms is the transport along
 the equality, read through the family of all derived pullbacks. -/
-private lemma derivedPullbackCongr_eq {m₁ m₂ : RingedToposHom X' Y} (e : m₁ = m₂) :
+private lemma derivedPullbackCongr_eq {m₁ m₂ : AlgebraicGeometry.RingedToposHom X' Y} (e : m₁ = m₂) :
     derivedPullbackCongr e =
-      eqToIso (congrArg (fun m : RingedToposHom X' Y ↦ derivedPullback m) e) := by
+      eqToIso (congrArg (fun m : AlgebraicGeometry.RingedToposHom X' Y ↦ derivedPullback m) e) := by
   subst e
   rfl
 
@@ -144,7 +144,7 @@ theorem tensorComparisonCompatible_derivedPullbackTensorIso
       (derivedPullbackTensorIso g).hom (derivedPullbackTensorIso g').hom M N := by
   have heg : derivedPullbackCompIsoLeft f' g ≪≫ (derivedPullbackCongr h.symm).symm =
       derivedPullbackCompIso f' g ≪≫
-        eqToIso (congrArg (fun m : RingedToposHom X' Y ↦ derivedPullback m) h) := by
+        eqToIso (congrArg (fun m : AlgebraicGeometry.RingedToposHom X' Y ↦ derivedPullback m) h) := by
     rw [derivedPullbackCongr_eq]
     exact Iso.ext (by simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.inv, eqToIso.hom]; rfl)
   refine tensorComparisonCompatible_trans_iso _ (derivedPullbackCompIso g' f)
@@ -163,7 +163,7 @@ theorem tensorComparisonCompatible_derivedPullbackTensorIso
       (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X'.O))
       (derivedPullbackTensorIso g).hom (derivedPullbackTensorIso f').hom
       (derivedPullbackTensorIso f).hom (derivedPullbackTensorIso g').hom
-      (fun m : RingedToposHom X' Y ↦ derivedPullback m)
+      (fun m : AlgebraicGeometry.RingedToposHom X' Y ↦ derivedPullback m)
       (fun m ↦ (derivedPullbackTensorIso m).hom) h (derivedPullbackCompIso f' g)
       (derivedPullbackCompIso g' f) _ heg
       (derivedPullbackTensorIso_comp f' g)

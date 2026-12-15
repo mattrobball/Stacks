@@ -68,7 +68,7 @@ a bicone over `f : J → C` exhibiting the direct sum of the `f j` and `Q` is an
 a category of modules, then every element of `Q b.pt` is the sum of the images of its components
 `Q(πⱼ) s`. -/
 theorem eq_sum_map_bicone {C : Type u₁} [Category.{v₁} C] [Preadditive C] {A : Type u₂} [Ring A]
-    (Q : C ⥤ ModuleCat.{v₂} A) [Q.Additive] {J : Type} [Fintype J] {f : J → C} {b : Bicone f}
+    (Q : C ⥤ ModuleCat.{v₂} A) [Q.Additive] {J : Type} [Fintype J] {f : J → C} {b : Limits.Bicone f}
     (hb : b.IsBilimit) (s : Q.obj b.pt) :
     s = ∑ j, (Q.map (b.ι j)).hom ((Q.map (b.π j)).hom s) := by
   have key : 𝟙 (Q.obj b.pt) = ∑ j, Q.map (b.π j) ≫ Q.map (b.ι j) := by
@@ -142,7 +142,7 @@ theorem map_mem_degreeOneSections {F G : SheafOfModules.{u} (projRingSheaf 𝒮)
 
 /-- A twisted global section of a finite direct sum is the sum of the images of its components. -/
 theorem eq_sum_bicone_twistedSections {r : ℕ}
-    {f : Fin r → SheafOfModules.{u} (projRingSheaf 𝒮)} {b : Bicone f} (hb : b.IsBilimit) (d : ℤ)
+    {f : Fin r → SheafOfModules.{u} (projRingSheaf 𝒮)} {b : Limits.Bicone f} (hb : b.IsBilimit) (d : ℤ)
     (s : twistedSectionsComponent 𝒮 b.pt d) :
     s = ∑ j, twistedSectionsAddHom 𝒮 (b.ι j) d (twistedSectionsAddHom 𝒮 (b.π j) d s) :=
   eq_sum_map_bicone (twistFunctor 𝒮 d ⋙ _root_.SheafOfModules.evaluation.{u} (projRingSheaf 𝒮)
@@ -152,7 +152,7 @@ theorem eq_sum_bicone_twistedSections {r : ℕ}
 `ℱⱼ(1 + d)` is a degree-one combination of sections of `ℱⱼ(d)`, the same holds for the direct
 sum. -/
 theorem mem_degreeOneSections_of_isBilimit {r : ℕ}
-    {f : Fin r → SheafOfModules.{u} (projRingSheaf 𝒮)} {b : Bicone f} (hb : b.IsBilimit) (d : ℤ)
+    {f : Fin r → SheafOfModules.{u} (projRingSheaf 𝒮)} {b : Limits.Bicone f} (hb : b.IsBilimit) (d : ℤ)
     (hf : ∀ (j : Fin r) (z : twistedSectionsComponent 𝒮 (f j) ((1 : ℤ) + d)),
       z ∈ degreeOneSections 𝒮 (f j) d)
     (s : twistedSectionsComponent 𝒮 b.pt ((1 : ℤ) + d)) :

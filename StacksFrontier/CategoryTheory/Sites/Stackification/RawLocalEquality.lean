@@ -42,11 +42,13 @@ longer match the ones in context.
 * [Stacks Project, Tag 02ZN](https://stacks.math.columbia.edu/tag/02ZN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v vb v₂ v₃ u₁ u₂ u₃
 
@@ -75,18 +77,18 @@ theorem fullyFaithful_fiberFunctorOfCompEq (hN : N ⋙ r = q) (hfull : N.Full)
     Nonempty (fiberFunctorOfCompEq hN U).FullyFaithful := by
   refine (Functor.FullyFaithful.nonempty_iff_map_bijective _).mpr fun A B =>
     ⟨fun m₁ m₂ hm => ?_, fun n => ?_⟩
-  · refine Fiber.hom_ext (hfaith.map_injective ?_)
+  · refine Functor.Fiber.hom_ext (hfaith.map_injective ?_)
     rw [← fiberInclusion_map_fiberFunctorOfCompEq_map hN m₁,
       ← fiberInclusion_map_fiberFunctorOfCompEq_map hN m₂]
-    exact congrArg Fiber.fiberInclusion.map hm
-  · obtain ⟨g, hg⟩ := hfull.map_surjective (Fiber.fiberInclusion.map n)
+    exact congrArg Functor.Fiber.fiberInclusion.map hm
+  · obtain ⟨g, hg⟩ := hfull.map_surjective (Functor.Fiber.fiberInclusion.map n)
     have hlift : r.IsHomLift (𝟙 U) (N.map g) := by
       rw [hg]
       exact n.property
     have hqlift : q.IsHomLift (𝟙 U) g :=
       isHomLift_of_isHomLift_map_of_comp_eq hN (𝟙 U) g hlift
-    refine ⟨Fiber.homMk q U g, Fiber.hom_ext ?_⟩
-    exact (fiberInclusion_map_fiberFunctorOfCompEq_map hN (Fiber.homMk q U g)).trans hg
+    refine ⟨Functor.Fiber.homMk q U g, Functor.Fiber.hom_ext ?_⟩
+    exact (fiberInclusion_map_fiberFunctorOfCompEq_map hN (Functor.Fiber.homMk q U g)).trans hg
 
 end FibreFullyFaithful
 
@@ -96,25 +98,25 @@ variable [q.IsFibered] [r.IsFibered]
 omit [q.IsFibered] [r.IsFibered] in
 /-- **A 1-morphism of fibred categories identifies the vertical factors of two morphisms it
 identifies**, the factors taken through a strongly cartesian morphism of the source. -/
-private lemma map_map_eq_of_map_eq_of_isStronglyCartesian (hN : q.IsFibredOneMorphism r N) {R S : 𝒞}
+private lemma map_map_eq_of_map_eq_of_isStronglyCartesian (hN : (IsFibredOneMorphism q r N)) {R S : 𝒞}
     (f : R ⟶ S) {x a b : 𝒜} (φ : x ⟶ b) [q.IsStronglyCartesian f φ] (hf : f = 𝟙 R ≫ f)
     (m₁ m₂ : a ⟶ b) [q.IsHomLift f m₁] [q.IsHomLift f m₂] (h : N.map m₁ = N.map m₂) :
-    N.map (IsStronglyCartesian.map q f φ hf m₁) = N.map (IsStronglyCartesian.map q f φ hf m₂) := by
+    N.map (Functor.IsStronglyCartesian.map q f φ hf m₁) = N.map (Functor.IsStronglyCartesian.map q f φ hf m₂) := by
   have := hN.map_isStronglyCartesian f φ inferInstance
-  have := hN.map_isHomLift (𝟙 R) (IsStronglyCartesian.map q f φ hf m₁)
-  have := hN.map_isHomLift (𝟙 R) (IsStronglyCartesian.map q f φ hf m₂)
-  refine IsStronglyCartesian.ext r f (N.map φ) (𝟙 R) ?_
-  rw [← N.map_comp, ← N.map_comp, IsStronglyCartesian.fac q f φ hf m₁,
-    IsStronglyCartesian.fac q f φ hf m₂, h]
+  have := hN.map_isHomLift (𝟙 R) (Functor.IsStronglyCartesian.map q f φ hf m₁)
+  have := hN.map_isHomLift (𝟙 R) (Functor.IsStronglyCartesian.map q f φ hf m₂)
+  refine Functor.IsStronglyCartesian.ext r f (N.map φ) (𝟙 R) ?_
+  rw [← N.map_comp, ← N.map_comp, Functor.IsStronglyCartesian.fac q f φ hf m₁,
+    Functor.IsStronglyCartesian.fac q f φ hf m₂, h]
 
 /-- **Two morphisms identified by a 1-morphism of fibred categories factor through one cartesian
 lift via vertical morphisms with equal image** in the fibre functor. -/
 private lemma exists_vertical_factors {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {N : 𝒜 ⥤ ℬ} [q.IsFibered]
-    (hN : q.IsFibredOneMorphism r N) {a b : 𝒜}
+    (hN : (IsFibredOneMorphism q r N)) {a b : 𝒜}
     (m₁ m₂ : a ⟶ b) (h : N.map m₁ = N.map m₂) :
     q.map m₁ = q.map m₂ ∧ ∃ (fb : q.Fiber (q.obj a)) (lam : fb.val ⟶ b)
       (n₁ n₂ : (Functor.Fiber.mk (rfl : q.obj a = q.obj a) : q.Fiber (q.obj a)) ⟶ fb),
-      Fiber.fiberInclusion.map n₁ ≫ lam = m₁ ∧ Fiber.fiberInclusion.map n₂ ≫ lam = m₂ ∧
+      Functor.Fiber.fiberInclusion.map n₁ ≫ lam = m₁ ∧ Functor.Fiber.fiberInclusion.map n₂ ≫ lam = m₂ ∧
       (fiberFunctorOfCompEq hN.comp_eq (q.obj a)).map n₁ =
         (fiberFunctorOfCompEq hN.comp_eq (q.obj a)).map n₂ := by
   have l₁ : r.IsHomLift (q.map m₁) (N.map m₁) := hN.map_isHomLift (q.map m₁) m₁
@@ -129,10 +131,10 @@ private lemma exists_vertical_factors {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {N 
         m₁) lam := Functor.IsPreFibered.pullbackMap.IsCartesian bF.property _
     infer_instance
   have hone : q.map m₁ = 𝟙 (q.obj a) ≫ q.map m₁ := by simp
-  have e₁ : q.IsHomLift (q.map m₁) m₁ := IsHomLift.map m₁
+  have e₁ : q.IsHomLift (q.map m₁) m₁ := Functor.IsHomLift.map m₁
   have e₂ : q.IsHomLift (q.map m₁) m₂ := by
     rw [hbase]
-    exact IsHomLift.map m₂
+    exact Functor.IsHomLift.map m₂
   -- the two vertical factors
   set t₁ := Functor.IsStronglyCartesian.map q (q.map m₁) lam hone m₁
   set t₂ := Functor.IsStronglyCartesian.map q (q.map m₁) lam hone m₂
@@ -159,11 +161,11 @@ followed by the chosen cartesian lift of `f`; the images of the two vertical fac
 `N` carries that lift to a strongly cartesian morphism. Local injectivity of the morphism
 presheaves, read on the vertical factors, produces a covering sieve along whose members they agree,
 and composing back with the cartesian lift gives local equality of the original morphisms. -/
-theorem locallyEqual_of_map_eq (hN : q.IsFibredOneMorphism r N) (J : GrothendieckTopology 𝒞)
+theorem locallyEqual_of_map_eq (hN : (IsFibredOneMorphism q r N)) (J : GrothendieckTopology 𝒞)
     (hinj : ∀ (U : 𝒞) (x y : q.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hN.morPresheafMap x y))
     {a b : 𝒜} (m₁ m₂ : a ⟶ b) (h : N.map m₁ = N.map m₂) :
-    q.LocallyEqual J m₁ m₂ := by
+    (LocallyEqual q J m₁ m₂) := by
   obtain ⟨hbase, fb, lam, n₁, n₂, hn₁, hn₂, hfiber⟩ := exists_vertical_factors hN m₁ m₂ h
   obtain ⟨R, hR, hspec⟩ := exists_covering_eq_of_baseHomUniverse hN J
     (hinj (q.obj a) (Functor.Fiber.mk (rfl : q.obj a = q.obj a)) fb) n₁ n₂ hfiber
@@ -199,7 +201,7 @@ This is the exact counterpart of
 injective one gets local equality, and where the induced functors on fibres are faithful one gets
 equality. -/
 @[sga "1 VI 6.10" "Faithfulness clause"]
-theorem faithful_of_faithful_fiberFunctorOfCompEq (hN : q.IsFibredOneMorphism r N)
+theorem faithful_of_faithful_fiberFunctorOfCompEq (hN : (IsFibredOneMorphism q r N))
     (hfib : ∀ U : 𝒞, (fiberFunctorOfCompEq hN.comp_eq U).Faithful) : N.Faithful where
   map_injective {a b} m₁ m₂ h := by
     obtain ⟨-, fb, lam, n₁, n₂, hn₁, hn₂, hfiber⟩ := exists_vertical_factors hN m₁ m₂ h
@@ -209,3 +211,4 @@ theorem faithful_of_faithful_fiberFunctorOfCompEq (hN : q.IsFibredOneMorphism r 
 end CategoryTheory.Functor
 
 end
+end Stacks

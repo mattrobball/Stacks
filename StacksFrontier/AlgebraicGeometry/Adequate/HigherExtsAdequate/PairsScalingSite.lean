@@ -49,7 +49,7 @@ namespace AdequateFunctor
 variable {A : Type u} [CommRing A]
 
 /-- An isomorphism of pairs from an algebra isomorphism and a semilinear additive isomorphism. -/
-def AlgebraModulePair.isoMk {X Y : AlgebraModulePair.{u} A} (eC : X.algebra ≃ₐ[A] Y.algebra)
+def _root_.Stacks.AdequateFunctor.AlgebraModulePair.isoMk {X Y : Stacks.AdequateFunctor.AlgebraModulePair.{u} A} (eC : X.algebra ≃ₐ[A] Y.algebra)
     (eV : X.module ≃+ Y.module) (h : ∀ (c : X.algebra) (v : X.module), eV (c • v) = eC c • eV v) :
     X ≅ Y where
   hom :=
@@ -67,26 +67,26 @@ def AlgebraModulePair.isoMk {X Y : AlgebraModulePair.{u} A} (eC : X.algebra ≃�
             change eV (eV.symm (c • v)) = eV (eC.symm c • eV.symm v)
             rw [h, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply,
               AlgEquiv.apply_symm_apply]) } }
-  hom_inv_id := AlgebraModulePair.Hom.ext _ _ (AlgHom.ext fun c => eC.symm_apply_apply c)
+  hom_inv_id := Stacks.AdequateFunctor.AlgebraModulePair.Hom.ext _ _ (AlgHom.ext fun c => eC.symm_apply_apply c)
     fun v => eV.symm_apply_apply v
-  inv_hom_id := AlgebraModulePair.Hom.ext _ _ (AlgHom.ext fun c => eC.apply_symm_apply c)
+  inv_hom_id := Stacks.AdequateFunctor.AlgebraModulePair.Hom.ext _ _ (AlgHom.ext fun c => eC.apply_symm_apply c)
     fun v => eV.apply_symm_apply v
 
 /-- **The pairs `AdequateFunctor.sitePairs κ` are essentially small**: the algebra and the module
 of such a pair have cardinality below `κ`, so the pair is isomorphic to one carried by subsets of
 `κ.out`. -/
-theorem essentiallySmall_sitePairs {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) :
-    ObjectProperty.EssentiallySmall.{u} (sitePairs (A := A) κ) := by
+theorem _root_.Stacks.AdequateFunctor.essentiallySmall_sitePairs {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) :
+    ObjectProperty.EssentiallySmall.{u} (Stacks.AdequateFunctor.sitePairs (A := A) κ) := by
   classical
   let model (p : Σ T W : Set κ.out, Σ (_ : CommRing T) (_ : Algebra A T) (_ : AddCommGroup W),
-      Module T W) : AlgebraModulePair.{u} A :=
+      Module T W) : Stacks.AdequateFunctor.AlgebraModulePair.{u} A :=
     let := p.2.2.1
     let := p.2.2.2.1
     let := p.2.2.2.2.1
     let := p.2.2.2.2.2
     { algebra := p.1, module := p.2.1 }
   refine ⟨ObjectProperty.ofObj model, inferInstance, fun X hX ↦ ?_⟩
-  have hC : #X.algebra < κ := (schemeSizeBelow_spec_iff hκ X.algebra).1 hX.1
+  have hC : #X.algebra < κ := (Stacks.AlgebraicGeometry.schemeSizeBelow_spec_iff hκ X.algebra).1 hX.1
   obtain ⟨f⟩ : Nonempty (X.algebra ↪ κ.out) := hC.le.trans_eq (Cardinal.mk_out κ).symm
   obtain ⟨g⟩ : Nonempty (X.module ↪ κ.out) := hX.2.le.trans_eq (Cardinal.mk_out κ).symm
   let e : Set.range f ≃ X.algebra := (Equiv.ofInjective f f.injective).symm
@@ -101,7 +101,7 @@ theorem essentiallySmall_sitePairs {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) :
   let p : Σ T W : Set κ.out, Σ (_ : CommRing T) (_ : Algebra A T) (_ : AddCommGroup W),
       Module T W := ⟨Set.range f, Set.range g, inferInstance, inferInstance, inferInstance,
         inferInstance⟩
-  refine ⟨model p, ObjectProperty.ofObj_apply model p, ⟨(AlgebraModulePair.isoMk
+  refine ⟨model p, ObjectProperty.ofObj_apply model p, ⟨(Stacks.AdequateFunctor.AlgebraModulePair.isoMk
     (X := model p) (Y := X) eC eV fun c v => ?_).symm⟩⟩
   exact (eV.linearEquiv X.algebra).map_smul (eC c) v
 
@@ -109,9 +109,9 @@ end AdequateFunctor
 
 namespace Stacks.Adequate
 
-open AdequateFunctor
+open _root_.AdequateFunctor
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 attribute [local instance] HasDerivedCategory.standard in
 /-- **`Ext^i(L, M̲) = 0` over the algebras of a big site.** In the module-valued functors on the
@@ -120,22 +120,22 @@ and every `i > 0`, `Ext^i(L, M̲) = 0`. This is the hypothesis of
 `Stacks.Adequate.bijective_mapExtAddHom_ι_adequate_of_siteZExt`. -/
 public theorem subsingleton_zExt_siteModuleFunctors_isLinearlyAdequate :
     ∀ X : siteModuleFunctors B,
-      IsLinearlyAdequate (siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X →
+      AdequateFunctor.IsLinearlyAdequate (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X →
       ∀ (M : ModuleCat.{u} A) (i : ℤ), 0 < i →
-        Subsingleton (Abelian.zExt X
-          ((moduleExtensionFunctorOn.{u, u}
-            (siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M) i) := by
+        Subsingleton (CategoryTheory.Abelian.zExt X
+          ((AdequateFunctor.moduleExtensionFunctorOn.{u, u}
+            (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M) i) := by
   intro X hX M i hi
-  have hκ : ℵ₀ < B.cutoff := (Spec A).aleph0_le_size.trans_lt B.base_mem
-  have := essentiallySmall_algebraInSite (A : Type u) B.cutoff
-  have := essentiallySmall_sitePairs (A := A) hκ
-  have : EnoughInjectives (PresheafOfModules.{u} (pairRingDiagramOn (sitePairs (A := A)
+  have hκ : ℵ₀ < B.cutoff := (AlgebraicGeometry.Scheme.aleph0_le_size (Spec A)).trans_lt B.base_mem
+  have := AdequateFunctor.essentiallySmall_algebraInSite (A : Type u) B.cutoff
+  have := AdequateFunctor.essentiallySmall_sitePairs (A := A) hκ
+  have : EnoughInjectives (PresheafOfModules.{u} (AdequateFunctor.pairRingDiagramOn (AdequateFunctor.sitePairs (A := A)
       B.cutoff))) := PresheafOfModules.enoughInjectives_of_essentiallySmall _
   have : EnoughInjectives (siteModuleFunctors B) :=
     PresheafOfModules.enoughInjectives_of_essentiallySmall _
-  exact subsingleton_zExt_isLinearlyAdequate_moduleExtensionOn
-    (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow B.cutoff) B.base_mem)
-    (fun N _ _ _ => pairsDomainClosed_site hκ B.base_mem N) X hX M i hi
+  exact AdequateFunctor.subsingleton_zExt_isLinearlyAdequate_moduleExtensionOn
+    (AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow B.cutoff) B.base_mem)
+    (fun N _ _ _ => AdequateFunctor.pairsDomainClosed_site hκ B.base_mem N) X hX M i hi
 
 end Stacks.Adequate
 

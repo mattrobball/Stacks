@@ -27,15 +27,17 @@ is stated over.
   **Stacks 0CIA**, part (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIA, part (1).** Let `f : 𝒳 ⟶ 𝒴` be a DM 1-morphism of algebraic stacks. For every
 DM algebraic stack `𝒵` and 1-morphism `g : 𝒵 ⟶ 𝒴` there is a scheme with a surjective étale
@@ -68,3 +70,4 @@ theorem isDeligneMumfordStack_twoFibreProduct_of_isDM_algebraicSpace
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

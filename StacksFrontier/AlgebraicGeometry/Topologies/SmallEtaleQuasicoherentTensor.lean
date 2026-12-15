@@ -48,21 +48,23 @@ is essentially small.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf of rings underlying the structure sheaf of commutative rings of the small étale
 site is the structure sheaf of rings of Stacks 03DU, in the `CategoryTheory.Sheaf.toRingCat`
 spelling in which the tensor product of sheaves of modules names its coefficients. -/
 public theorem toRingCat_commRingStructureSheaf :
-    Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS) =
+    CategoryTheory.Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS) =
       structureSheaf B S hS :=
   rfl
 
@@ -71,19 +73,20 @@ public theorem toRingCat_commRingStructureSheaf :
 @[stacks 0GNB "clause (5): the tensor product of two quasi-coherent modules is quasi-coherent"]
 public theorem tensorSheaf_isQuasicoherentOnSite
     (F G : SheafOfModules.{u} (structureSheaf B S hS))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [(SheafOfModules.IsQuasicoherentOnSite G)] :
     SheafOfModules.IsQuasicoherentOnSite
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         (commRingStructureSheaf B S hS))).obj (F, G)) := by
   let hF : SheafOfModules.IsQuasicoherentOnSite
-      (R := Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS))
-      F := ‹F.IsQuasicoherentOnSite›
+      (R := CategoryTheory.Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS))
+      F := ‹(SheafOfModules.IsQuasicoherentOnSite F)›
   let hG : SheafOfModules.IsQuasicoherentOnSite
-      (R := Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS))
-      G := ‹G.IsQuasicoherentOnSite›
+      (R := CategoryTheory.Sheaf.toRingCat.{u, u + 1, u} (topology B S hS) (commRingStructureSheaf B S hS))
+      G := ‹(SheafOfModules.IsQuasicoherentOnSite G)›
   exact Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite
     (topology B S hS) (commRingStructureSheaf B S hS) F G
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

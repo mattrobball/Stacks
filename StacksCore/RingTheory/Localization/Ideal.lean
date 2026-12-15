@@ -9,6 +9,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! # Localization and quotients of rings -/
 
+namespace Stacks
 add_to_stacks 00CT "(1)" Ideal.localized'_eq_map
 add_to_stacks 02C9 IsLocalization.map_under
 add_to_stacks 00E3 IsLocalization.primeSpectrumOrderIso
@@ -19,6 +20,7 @@ variable {A : Type*} [CommRing A] (S : Submonoid A) (I : Ideal A)
 variable (A_S : Type*) [CommRing A_S] [Algebra A A_S] [IsLocalization S A_S]
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable (Q : Type*) [CommRing Q] [Algebra (A ⧸ I) Q]
 variable [IsLocalization (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q]
@@ -28,7 +30,7 @@ variable [IsLocalization (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q]
 isomorphism `S̄⁻¹(A/I) ≅ S⁻¹A/S⁻¹I`. -/
 @[stacks 00CT "(2)"]
 noncomputable def quotientEquiv : Q ≃ₐ[A ⧸ I] A_S ⧸ I.map (algebraMap A A_S) :=
-  algEquiv (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q (A_S ⧸ I.map (algebraMap A A_S))
+  IsLocalization.algEquiv (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q (A_S ⧸ I.map (algebraMap A A_S))
 
 end IsLocalization
 
@@ -66,7 +68,7 @@ theorem Submodule.localized'_smul_top {X Y : Type*} [AddCommGroup X] [AddCommGro
 section AddIdeal
 
 variable {B : Type*} [CommRing B] (T : Submonoid B) (J : Ideal B)
-variable (B_T : Type*) [CommRing B_T] [Algebra B B_T] [hT : IsLocalization (T.addIdeal J) B_T]
+variable (B_T : Type*) [CommRing B_T] [Algebra B B_T] [hT : IsLocalization ((Stacks.Submonoid.addIdeal T J)) B_T]
 
 -- `hT` is what pins down `T`; the conclusion alone does not mention it.
 include hT in
@@ -76,7 +78,9 @@ This is the reason `T + J` is the submonoid Stacks 0GLX localizes at: it is the 
 enlargement of `T` for which Nakayama's lemma applies to `J` downstairs. -/
 theorem Ideal.map_addIdeal_le_ringJacobson :
     J.map (algebraMap B B_T) ≤ Ring.jacobson B_T :=
-  Ideal.map_le_ringJacobson_of_add_mem (T.addIdeal J) J B_T
+  Ideal.map_le_ringJacobson_of_add_mem ((Stacks.Submonoid.addIdeal T J)) J B_T
     fun _ ht _ hi => Submonoid.add_mem_addIdeal ht hi
 
 end AddIdeal
+end
+end Stacks

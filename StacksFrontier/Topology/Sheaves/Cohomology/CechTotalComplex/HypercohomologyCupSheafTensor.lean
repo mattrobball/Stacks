@@ -32,7 +32,7 @@ global cup product of Section 0FKU through [Stacks, Tag 0FKV].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cohomology.CechSheaf (coverObject SectionRing)
 

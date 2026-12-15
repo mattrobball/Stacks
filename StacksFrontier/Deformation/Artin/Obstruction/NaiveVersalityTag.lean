@@ -50,9 +50,10 @@ through `c.immersion` being an open immersion, `IsNoetherianRing P.ring` from th
 * [Stacks Project, Tag 07YN](https://stacks.math.columbia.edu/tag/07YN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -62,9 +63,9 @@ universe u v w
 
 section Tag
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsLocallyNoetherian S]
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-variable (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsLocallyNoetherian S]
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
 variable (P : ChartedObject B S hS p c) [Algebra.FiniteType c.ring P.ring]
 variable (hΩ : B.Contains (Spec (squareZeroRing P.ring (differentialsModule c.ring P.ring))))
 variable (E : DerivedCategory (ModuleCat.{u} P.ring))
@@ -129,7 +130,7 @@ public theorem isOpenVersalityAt_of_naiveObstructionAt
     (hversal : IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u₀ P.point
       P.overScheme_eq) :
     ∃ V : Set (Spec (.of P.ring)), IsOpen V ∧ u₀ ∈ V ∧
-      ∀ u ∈ V, IsFiniteTypePoint u →
+      ∀ u ∈ V, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u P.point
           P.overScheme_eq :=
   exists_isOpen_isVersalAt_of_naiveObstructionAt (hE := hE) (data := data) (hFinite := hFinite)
@@ -141,3 +142,4 @@ end Tag
 end Deformation.Artin
 
 end
+end Stacks

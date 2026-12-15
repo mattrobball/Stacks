@@ -45,10 +45,11 @@ modules of the derived pullback this class is fed into.
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
@@ -133,7 +134,7 @@ theorem existsUnique_baseIdealInclusion (U : B.Cᵒᵖ) (a : S.baseExtension.obj
   let e := (SheafOfModules.evaluation _ U).mapIso
     (Deformation.ComplexLift.restrictSquareZeroIdealIso S.baseReduction
       S.baseLocallySurjective S.baseReduction_mul_eq_zero)
-  have hmem : a ∈ (SheafOfModules.kerSubmodule
+  have hmem : a ∈ (Root.SheafOfModules.kerSubmodule
       (Deformation.ComplexLift.structureModuleMap S.baseReduction)).obj U :=
     (SheafOfModules.mem_kerSubmodule
       (Deformation.ComplexLift.structureModuleMap S.baseReduction) U a).2
@@ -185,3 +186,4 @@ end Class
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

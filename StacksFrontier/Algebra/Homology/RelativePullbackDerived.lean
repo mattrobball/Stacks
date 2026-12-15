@@ -156,7 +156,7 @@ private lemma mapExtendXIso_comp_hom {ι : Type*} {c : ComplexShape ι} (F₁ : 
       (Stacks.DerivedIndexing.mapExtendXIso F₂ ((F₁.mapHomologicalComplex c).obj K) o).hom ≫
         F₂.map (Stacks.DerivedIndexing.mapExtendXIso F₁ K o).hom := by
   cases o with
-  | none => exact (isZero_zero _).eq_of_src _ _
+  | none => exact (Limits.isZero_zero _).eq_of_src _ _
   | some a =>
     change 𝟙 _ = 𝟙 _ ≫ F₂.map (𝟙 _)
     rw [F₂.map_id, id_comp]

@@ -137,17 +137,17 @@ of the cohomology functor on the derived category through the cohomology functor
 -/
 def derivedSheafExtIsoHomologySheafHomComplex (n : ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
     (A : DerivedCategory (StructureSheafModules Rc))
     (e : DerivedCategory.Q.obj P ≅ A) :
     derivedSheafExt Rc A (DerivedCategory.Q.obj M) n ≅
-      (RingedSite.sheafHomComplex (ringedSite Rc) P M).obj.homology n :=
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P M).obj.homology n :=
   derivedSheafExtMapIso Rc n e (Iso.refl _) ≪≫
     ((DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).mapIso
       (@asIso _ _ _ _ (strictlyPerfectHomComparison Rc P M)
         (strictlyPerfectHomComparison_isIso Rc P M hbdd hterm))).symm ≪≫
     (DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) n).app
-      (RingedSite.sheafHomComplex (ringedSite Rc) P M).obj
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P M).obj
 
 /-- **Ext sheaves are computed by a strictly perfect resolution.** Let `π : P ⟶ K` be a
 quasi-isomorphism of complexes of `O_X`-modules with `P` bounded and every term of `P` a direct
@@ -160,10 +160,10 @@ the derived category is `Q(K)` and the isomorphism `Q(P) ≅ Q(K)` is the image 
 quasi-isomorphism `π`. -/
 def derivedSheafExtIsoHomologyOfResolution (n : ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
     {K : CochainComplex (StructureSheafModules Rc) ℤ} (π : P ⟶ K) [QuasiIso π] :
     derivedSheafExt Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj M) n ≅
-      (RingedSite.sheafHomComplex (ringedSite Rc) P M).obj.homology n :=
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P M).obj.homology n :=
   have : IsIso (DerivedCategory.Q.map π) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ π).2 inferInstance
   derivedSheafExtIsoHomologySheafHomComplex Rc P M n hbdd hterm _

@@ -24,15 +24,17 @@ site of the chart, through the comparison equivalence of Stacks 04M0. Finite pre
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **Finite presentation is invariant under the comparison of Stacks 04M0.** The restriction of
@@ -61,3 +63,4 @@ theorem isFinitePresentation_chartSmallEtaleRestriction_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

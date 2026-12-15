@@ -758,7 +758,7 @@ private theorem depth_tensorProduct_aux (n : ℕ) :
 
 end Main
 
-open Module in
+open _root_.Module in
 /-- For a local homomorphism `R → S` of Noetherian local rings, a finite `R`-module `M` and a
 finite `S`-module `N` flat over `R`, `depth_S(N ⊗_R M) = depth_R(M) + depth_S(N/𝔪_R N)`. -/
 public theorem solution {R S M N : Type*} [CommRing R] [CommRing S]
@@ -766,8 +766,8 @@ public theorem solution {R S M N : Type*} [CommRing R] [CommRing S]
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] [Module.Finite S N]
     [Module.Flat R N] :
-    depth S (maximalIdeal S) (N ⊗[R] M) = depth R (maximalIdeal R) M +
-      depth S (maximalIdeal S)
+    Module.depth S (maximalIdeal S) (N ⊗[R] M) = Module.depth R (maximalIdeal R) M +
+      Module.depth S (maximalIdeal S)
         (N ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S N))) := by
   rcases subsingleton_or_nontrivial M with hM | hM
   · have : Subsingleton (N ⊗[R] M) := subsingleton_tensorProduct_right
@@ -783,8 +783,8 @@ public theorem solution {R S M N : Type*} [CommRing R] [CommRing S]
         depth_eq_top_of_smul_top (R := S)
           (M := N ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S N))) _
           (smul_top_eq_top_of_subsingleton _), add_top]
-    · have hane : depth R (maximalIdeal R) M ≠ ⊤ := depth_ne_top _ smul_top_ne_top
-      have hbne : depth S (maximalIdeal S)
+    · have hane : Module.depth R (maximalIdeal R) M ≠ ⊤ := depth_ne_top _ smul_top_ne_top
+      have hbne : Module.depth S (maximalIdeal S)
           (N ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S N))) ≠ ⊤ :=
         depth_ne_top _ smul_top_ne_top
       obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.mp hane
@@ -810,13 +810,13 @@ flat over `R`. Then `depth_S(N ⊗_R M) = depth_R(M) + depth_S(N/𝔪_R N)`. -/
 @[stacks 0338 "The fibre `N/𝔪_R N` has its depth taken over `S` along `𝔪_S` rather than over \
   `S/𝔪_R S`, which is the same value, and the tensor product is written with `N` on the left.", ega
     "IV 6.3.1", ega "IV 6.3.4" "more general", sga "2 III 2.11" "special case"]
-public theorem depth_tensorProduct_of_flat {R S M N : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Module.depth_tensorProduct_of_flat {R S M N : Type*} [CommRing R] [CommRing S]
     [IsNoetherianRing R] [IsNoetherianRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] [Module.Finite S N]
     [Module.Flat R N] :
-    depth S (maximalIdeal S) (N ⊗[R] M) = depth R (maximalIdeal R) M +
-      depth S (maximalIdeal S)
+    Stacks.Module.depth S (maximalIdeal S) (N ⊗[R] M) = Stacks.Module.depth R (maximalIdeal R) M +
+      Stacks.Module.depth S (maximalIdeal S)
         (N ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S N))) :=
   Stacks.Depth.FlatLocalAdditivity.solution
 
@@ -876,12 +876,12 @@ which is its depth as a local ring in its own right. -/
   ring spelled as the `S`-module `S ⧸ 𝔪_R S`, of the same depth as the local ring `S/𝔪_R S`, \
   and with `IsNoetherianRing R` dropped, being a consequence of faithful flatness. See the \
   module docstring.", ega "IV 6.3.1" "case M = R, N = S", sga "2 III 2.11" "M = A"]
-public theorem depth_self_eq_depth_self_add_depth_quotient_map_maximalIdeal (R S : Type*)
+public theorem _root_.Stacks.Module.depth_self_eq_depth_self_add_depth_quotient_map_maximalIdeal (R S : Type*)
     [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [Module.Flat R S] :
-    depth S (IsLocalRing.maximalIdeal S) S =
-      depth R (IsLocalRing.maximalIdeal R) R +
-        depth S (IsLocalRing.maximalIdeal S)
+    Stacks.Module.depth S (IsLocalRing.maximalIdeal S) S =
+      Stacks.Module.depth R (IsLocalRing.maximalIdeal R) R +
+        Stacks.Module.depth S (IsLocalRing.maximalIdeal S)
           (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S)) :=
   Stacks.Depth.FlatLocalFibreRing.solution R S
 

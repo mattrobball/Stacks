@@ -63,13 +63,15 @@ source's appeal to Stacks 04U0, used directly.
 * [Stacks Project, Tag 04U0](https://stacks.math.columbia.edu/tag/04U0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An fppf covering of a scheme is refined by a small fppf covering by affine schemes.**
 
@@ -78,9 +80,9 @@ Let `𝒞` be an fppf covering of a scheme `X`. There is an fppf covering `𝒲`
 `size X`. The members are affine opens of members of `𝒞`, finitely many for each affine open
 of `X`. Each is quasi-compact and locally of finite type over `X`, so Stacks 04T7 bounds its
 size. -/
-theorem exists_small_affine_refinement (X : Scheme.{u}) (𝒞 : FppfCovering.{v} X) :
-    ∃ 𝒲 : FppfCovering.{u} X, 𝒲.IsRefinement 𝒞 ∧ #𝒲.ι ≤ X.size ∧
-      (∀ j, IsAffine (𝒲.X j)) ∧ ∀ j, (𝒲.X j).size ≤ X.size := by
+theorem exists_small_affine_refinement (X : AlgebraicGeometry.Scheme.{u}) (𝒞 : FppfCovering.{v} X) :
+    ∃ 𝒲 : FppfCovering.{u} X, 𝒲.IsRefinement 𝒞 ∧ #𝒲.ι ≤ (AlgebraicGeometry.Scheme.size X) ∧
+      (∀ j, AlgebraicGeometry.IsAffine (𝒲.X j)) ∧ ∀ j, (AlgebraicGeometry.Scheme.size (𝒲.X j)) ≤ (AlgebraicGeometry.Scheme.size X) := by
   choose n a V hVaff hVcov using 𝒞.exists_finite_affineOpens_cover
   refine ⟨{ ι := Σ U : X.affineOpens, Fin (n U)
             X := fun j => (V j.1 j.2).toScheme
@@ -97,21 +99,21 @@ theorem exists_small_affine_refinement (X : Scheme.{u}) (𝒞 : FppfCovering.{v}
       rw [hVcov ⟨W, hW⟩]; exact htW
     obtain ⟨k, x, hxV, hxt⟩ := Set.mem_iUnion.mp htU
     exact ⟨⟨⟨W, hW⟩, k⟩, ⟨x, hxV⟩, hxt⟩
-  · change #(Σ U : X.affineOpens, Fin (n U)) ≤ X.size
+  · change #(Σ U : X.affineOpens, Fin (n U)) ≤ (AlgebraicGeometry.Scheme.size X)
     rw [Cardinal.mk_sigma]
     refine (sum_le_sum _ (fun _ => (ℵ₀ : Cardinal.{0})) fun _ => mk_lt_aleph0.le).trans ?_
     rw [sum_const, lift_uzero, lift_aleph0]
-    exact (mul_le_mul' X.mk_affineOpens_le_size X.aleph0_le_size).trans_eq
-      (Cardinal.mul_eq_self X.aleph0_le_size)
+    exact (mul_le_mul' (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X) (AlgebraicGeometry.Scheme.aleph0_le_size X)).trans_eq
+      (Cardinal.mul_eq_self (AlgebraicGeometry.Scheme.aleph0_le_size X))
   · rintro ⟨U, k⟩
     have := 𝒞.flat (a U k)
     have := 𝒞.lfp (a U k)
-    have : IsAffine (V U k).toScheme := hVaff U k
+    have : AlgebraicGeometry.IsAffine (V U k).toScheme := hVaff U k
     exact Scheme.size_le_of_locallyOfFiniteType ((V U k).ι ≫ 𝒞.f (a U k))
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An fppf covering of an algebraic space is refined by a bounded fppf covering by affine
 objects of the site.**
@@ -131,9 +133,9 @@ theorem exists_affine_refinement_of_isFppfCovering {ι : Type v}
     ∃ (K : Type u) (R : K → BigFppfOver B S hS) (r : ∀ k, yoneda.obj (R k) ⟶ T)
       (a : K → ι) (b : ∀ k, yoneda.obj (R k) ⟶ X (a k)) (μ : Cardinal.{u}),
       IsFppfCovering B S hS (fun k ↦ yoneda.obj (R k)) r ∧ (∀ k, b k ≫ f (a k) = r k) ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (R k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (R k))) ∧
       ℵ₀ ≤ μ ∧ μ < B.cutoff ∧ #K ≤ μ ∧
-      ∀ k, ((BigFppfOver.toScheme B S hS).obj (R k)).size ≤ μ := by
+      ∀ k, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (R k))) ≤ μ := by
   classical
   have hT := hcov.target_isAlgebraicSpace
   obtain ⟨U, u, hus, hue⟩ := hT.exists_atlas
@@ -145,7 +147,7 @@ theorem exists_affine_refinement_of_isFppfCovering {ι : Type v}
   let fsp : ∀ i, Xsp i ⟶ Tsp := fun i ↦ ObjectProperty.homMk (f i)
   have hP := isFppfCovering_fibreProduct B S hS Xsp fsp usp hcov
   obtain ⟨W, h, hW⟩ := exists_fppfCovering_scheme_refinement B S hS _ _ hP
-  change ∀ i, yoneda.obj (W i) ⟶ pullback u (f i) at h
+  change ∀ i, yoneda.obj (W i) ⟶ Limits.pullback u (f i) at h
   let q : ∀ i, W i ⟶ U := fun i ↦ yoneda.preimage (h i ≫ pullback.fst u (f i))
   have hq : ∀ i, yoneda.map (q i) = h i ≫ pullback.fst u (f i) := fun i ↦ yoneda.map_preimage _
   have hW' : IsFppfCovering B S hS (fun i ↦ yoneda.obj (W i)) (fun i ↦ yoneda.map (q i)) := by
@@ -193,8 +195,8 @@ theorem exists_affine_refinement_of_isFppfCovering {ι : Type v}
     (σ := fun k : 𝒲.ι ↦ (⟨PUnit.unit, k⟩ : Σ _ : PUnit.{1}, 𝒲.ι))
     (fun p ↦ by obtain ⟨⟨⟩, k⟩ := p; exact ⟨k, rfl⟩)
   refine ⟨𝒲.ι, R, fun k ↦ yoneda.map (ρ k) ≫ u, c,
-    fun k ↦ yoneda.map (γ k) ≫ h (c k) ≫ pullback.snd u (f (c k)), (G.obj U).size, hcovR,
-    fun k ↦ ?_, haff, (G.obj U).aleph0_le_size, U.left.property, hcard, hsize⟩
+    fun k ↦ yoneda.map (γ k) ≫ h (c k) ≫ pullback.snd u (f (c k)), (AlgebraicGeometry.Scheme.size (G.obj U)), hcovR,
+    fun k ↦ ?_, haff, (AlgebraicGeometry.Scheme.aleph0_le_size (G.obj U)), U.left.property, hcard, hsize⟩
   rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc (h (c k)), ← hq,
     ← Category.assoc, ← Functor.map_comp, hργ]
 
@@ -208,15 +210,15 @@ affine surjective étale atlas `V` (Stacks 03H6). The composite `V ⟶ R` is loc
 type, so Stacks 04T7 bounds `size V` by `size R`. -/
 theorem exists_atlas_size_le_of_isFiniteType {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZ : IsAlgebraicSpace B S hS Z) {R : BigFppfOver B S hS}
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj R)) (p : Z ⟶ yoneda.obj R)
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)) (p : Z ⟶ yoneda.obj R)
     (hp : IsFiniteType B S hS p) :
     ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        ((BigFppfOver.toScheme B S hS).obj R).size := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) := by
   have hR' := isAlgebraicSpace_yoneda B S hS R
   have hqc : IsQuasiCompactSpace B S hS Z :=
     isQuasiCompactSpace_of_iso B S hS (asIso (pullback.snd (𝟙 (yoneda.obj R)) p))
@@ -227,12 +229,12 @@ theorem exists_atlas_size_le_of_isFiniteType {Z : (BigFppfOver B S hS)ᵒᵖ ⥤
   have hcomp : IsLocallyOfFiniteType B S hS (a ≫ p) :=
     isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS V) hZ hR' a p
       (holdsOnEveryEtaleChart_of_isEtale B S hS
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (fun _ hg => have := hg; inferInstance) hZ hetale)
       hp.1
   have hgmap : IsLocallyOfFiniteType B S hS (yoneda.map (yoneda.preimage (a ≫ p))) := by
     rwa [Functor.map_preimage]
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ p))) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ p))) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget (yoneda.preimage (a ≫ p))).1 hgmap
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := by
@@ -254,10 +256,10 @@ theorem isAlgebraicSpace_sigma_of_size_le {ι : Type v} [Small.{u} ι]
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hι : #(Shrink.{u} ι) ≤ μ)
     (hat : ∀ i, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z i),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ) :
     IsAlgebraicSpace B S hS (∐ fun i ↦ spaceSheaf (Z i) (hZ i)).obj := by
   choose V a hsurj hetale hsize using hat
   exact isAlgebraicSpace_coproduct_of_size_le B S hS Z hZ _ (Sigma.ι _)
@@ -287,16 +289,16 @@ theorem isEffective_of_size_le [Small.{u} ι] (hcov : IsFppfCovering B S hS X f)
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hι : #(Shrink.{u} ι) ≤ μ)
     (hXat : ∀ i, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ X i),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ)
     (hYat : ∀ i, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ (D.obj i).left),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ) :
     D.IsEffective :=
   (isAlgebraicSpace_inverse_iff_isEffective f hcov D).1 <|
     isAlgebraicSpace_of_isPullback_of_isAlgebraicSpace_sigma hcov
@@ -327,7 +329,7 @@ theorem isEffective_of_isFiniteType (hcov : IsFppfCovering B S hS X f)
   obtain ⟨K, R, r, a, b, μ, hcovR, hbr, haff, hℵ, hμ, hK, hsize⟩ :=
     exists_affine_refinement_of_isFppfCovering hcov
   have hKs : #(Shrink.{u} K) ≤ μ := (Cardinal.mk_congr (equivShrink.{u} K)).symm.trans_le hK
-  let Z : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun k ↦ pullback (D.obj (a k)).hom (b k)
+  let Z : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun k ↦ Limits.pullback (D.obj (a k)).hom (b k)
   have hZ : ∀ k, IsAlgebraicSpace B S hS (Z k) := fun k ↦
     isAlgebraicSpace_pullback B S hS _ _ (D.obj_isAlgebraicSpace (a k))
       (isAlgebraicSpace_yoneda B S hS (R k)) (hX (a k))
@@ -340,10 +342,10 @@ theorem isEffective_of_isFiniteType (hcov : IsFppfCovering B S hS X f)
       (isPullback_descentInclusion f hcov D (a k))
   have hZat : ∀ k, ∃ (V : BigFppfOver B S hS) (e : yoneda.obj V ⟶ Z k),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := fun k ↦ by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := fun k ↦ by
     obtain ⟨V, e, hsurj, hetale, hV⟩ := exists_atlas_size_le_of_isFiniteType (hZ k) (haff k)
       (pullback.snd (D.obj (a k)).hom (b k))
       (IsFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback (D.obj (a k)).hom (b k)).flip
@@ -351,10 +353,10 @@ theorem isEffective_of_isFiniteType (hcov : IsFppfCovering B S hS X f)
     exact ⟨V, e, hsurj, hetale, hV.trans (hsize k)⟩
   have hRat : ∀ k, ∃ (V : BigFppfOver B S hS) (e : yoneda.obj V ⟶ yoneda.obj (R k)),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := fun k ↦
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) e ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := fun k ↦
     ⟨R k, 𝟙 _, presheaf_surjective_id B S hS (R k), presheaf_etale_id B S hS (R k), hsize k⟩
   exact (isAlgebraicSpace_inverse_iff_isEffective f hcov D).1 <|
     isAlgebraicSpace_of_isPullback_of_isAlgebraicSpace_sigma (hX := fun k ↦
@@ -375,3 +377,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

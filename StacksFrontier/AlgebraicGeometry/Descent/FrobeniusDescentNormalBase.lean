@@ -39,19 +39,21 @@ isomorphism, by the argument of Stacks Tag 0EXG.
 * [Stacks Project, Tag 0EXG](https://stacks.math.columbia.edu/tag/0EXG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Points of a Noetherian scheme -/
 
 /-- **A closed subset of a Noetherian scheme has only finitely many points with no proper
 generization inside it**: they are the generic points of its irreducible components. -/
-theorem Scheme.finite_setOf_forall_specializes_eq {Y : Scheme.{u}} [IsNoetherian Y] (T : Set Y)
+theorem Scheme.finite_setOf_forall_specializes_eq {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (T : Set Y)
     (hT : IsClosed T) : {z | z ∈ T ∧ ∀ t ∈ T, t ⤳ z → t = z}.Finite := by
   obtain ⟨𝒮, h𝒮fin, h𝒮closed, h𝒮irred, h𝒮union⟩ :=
     TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible hT
@@ -70,10 +72,10 @@ theorem Scheme.finite_setOf_forall_specializes_eq {Y : Scheme.{u}} [IsNoetherian
 
 /-- In a scheme, a strict generization of a point whose local ring has dimension one has a local
 ring of dimension zero. -/
-theorem Scheme.ringKrullDim_stalk_eq_zero_of_specializes {Y : Scheme.{u}} {t z : Y}
+theorem Scheme.ringKrullDim_stalk_eq_zero_of_specializes {Y : AlgebraicGeometry.Scheme.{u}} {t z : Y}
     (hz : ringKrullDim (Y.presheaf.stalk z) = 1) (htz : t ⤳ z) (hne : t ≠ z) :
     ringKrullDim (Y.presheaf.stalk t) = 0 := by
-  rw [ringKrullDim_stalk_eq_coheight] at hz ⊢
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hz ⊢
   have hlt : z < t := lt_of_le_not_ge htz (fun h ↦ hne (htz.antisymm h).eq)
   have h1 : Order.coheight z = 1 := by exact_mod_cast hz
   have h2 := Order.coheight_add_one_le hlt
@@ -87,18 +89,18 @@ theorem Scheme.ringKrullDim_stalk_eq_zero_of_specializes {Y : Scheme.{u}} {t z :
   rfl
 
 /-- **The points of codimension zero of a Noetherian scheme are finite in number.** -/
-theorem Scheme.finite_setOf_ringKrullDim_stalk_eq_zero (Y : Scheme.{u}) [IsNoetherian Y] :
+theorem Scheme.finite_setOf_ringKrullDim_stalk_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] :
     {z : Y | ringKrullDim (Y.presheaf.stalk z) = 0}.Finite := by
   refine (Scheme.finite_setOf_forall_specializes_eq Set.univ isClosed_univ).subset
     fun z hz ↦ ⟨trivial, fun t _ htz ↦ ?_⟩
   have hz' : Order.coheight z = 0 := by
-    rw [Set.mem_ofPred_eq, ringKrullDim_stalk_eq_coheight] at hz
+    rw [Set.mem_ofPred_eq, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hz
     exact_mod_cast hz
   exact (htz.antisymm (Order.coheight_eq_zero.mp hz' htz)).eq
 
 /-- **Outside an open set containing all the points of codimension zero, a Noetherian scheme has
 only finitely many points of codimension one.** -/
-theorem Scheme.finite_setOf_ringKrullDim_stalk_eq_one_of_notMem {Y : Scheme.{u}} [IsNoetherian Y]
+theorem Scheme.finite_setOf_ringKrullDim_stalk_eq_one_of_notMem {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (O : Set Y) (hO : IsOpen O) (h0 : ∀ y, ringKrullDim (Y.presheaf.stalk y) = 0 → y ∈ O) :
     {z : Y | z ∉ O ∧ ringKrullDim (Y.presheaf.stalk z) = 1}.Finite := by
   refine (Scheme.finite_setOf_forall_specializes_eq Oᶜ hO.isClosed_compl).subset ?_
@@ -109,7 +111,7 @@ theorem Scheme.finite_setOf_ringKrullDim_stalk_eq_one_of_notMem {Y : Scheme.{u}}
 
 /-- The spectrum of a local ring of dimension zero has a single point. -/
 theorem subsingleton_spec_of_ringKrullDim_eq_zero (R : CommRingCat.{u}) [IsLocalRing R]
-    (h : ringKrullDim R = 0) : Subsingleton (Spec R) := by
+    (h : ringKrullDim R = 0) : Subsingleton (AlgebraicGeometry.Spec R) := by
   have : Ring.KrullDimLE 0 R := Ring.krullDimLE_iff.mpr h.le
   exact Ring.KrullDimLE.subsingleton_primeSpectrum R
 
@@ -135,18 +137,18 @@ theorem subsingleton_primeSpectrum_quotient_maximalIdeal_pow (A : Type u) [CommR
 /-- A sheaf of modules `ℰ` on `X` is **free of finite rank over the local scheme at `s`** (for a
 morphism `f : X ⟶ Y` and `s ∈ Y`) if its pullback to `X ×_Y Spec 𝒪_{Y,s}` is isomorphic to
 `𝒪^{⊕r}` for some `r`. -/
-def IsFreeOverLocalScheme {X Y : Scheme.{u}} (f : X ⟶ Y) (E : X.Modules) (s : Y) : Prop :=
-  ∃ r : ℕ, Nonempty ((Scheme.Modules.pullback (pullback.fst f (Y.fromSpecStalk s))).obj E ≅
+def IsFreeOverLocalScheme {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : X.Modules) (s : Y) : Prop :=
+  ∃ r : ℕ, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (Y.fromSpecStalk s))).obj E ≅
     SheafOfModules.free (ULift.{u} (Fin r)))
 
 variable {p : ℕ} [Fact p.Prime]
 
 /-- **Freeness after a pullback survives further Frobenius power pullbacks.** -/
-theorem nonempty_iso_free_frobeniusPullbackIter_add {T X : Scheme.{u}} (a : T ⟶ X)
-    (hT : IsInCharacteristic T p) (hX : IsInCharacteristic X p) (E : X.Vect) (N m r : ℕ)
-    (e : (Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX N).obj E).obj ≅
+theorem nonempty_iso_free_frobeniusPullbackIter_add {T X : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X)
+    (hT : IsInCharacteristic T p) (hX : IsInCharacteristic X p) (E : (AlgebraicGeometry.Scheme.Vect X)) (N m r : ℕ)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX N).obj E).obj ≅
       SheafOfModules.free (ULift.{u} (Fin r))) :
-    Nonempty ((Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX (N + m)).obj E).obj ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX (N + m)).obj E).obj ≅
       SheafOfModules.free (ULift.{u} (Fin r))) := by
   let e' : (Scheme.Vect.pullback a).obj ((frobeniusPullbackIter X p hX N).obj E) ≅
       Scheme.Vect.freeRank T r := ObjectProperty.isoMk _ e
@@ -157,18 +159,18 @@ theorem nonempty_iso_free_frobeniusPullbackIter_add {T X : Scheme.{u}} (a : T �
 
 /-- Freeness of a Frobenius power pullback of `a^*ℰ` gives freeness of `a^*` of a further
 Frobenius power pullback of `ℰ`. -/
-private theorem nonempty_iso_free_pullback_frobeniusPullbackIter_add {T X : Scheme.{u}} (a : T ⟶ X)
-    (hT : IsInCharacteristic T p) (hX : IsInCharacteristic X p) (E : X.Vect) (N m r : ℕ)
+private theorem nonempty_iso_free_pullback_frobeniusPullbackIter_add {T X : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X)
+    (hT : IsInCharacteristic T p) (hX : IsInCharacteristic X p) (E : (AlgebraicGeometry.Scheme.Vect X)) (N m r : ℕ)
     (e : ((frobeniusPullbackIter T p hT N).obj ((Scheme.Vect.pullback a).obj E)).obj ≅
       SheafOfModules.free (ULift.{u} (Fin r))) :
-    Nonempty ((Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX (N + m)).obj E).obj ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback a).obj ((frobeniusPullbackIter X p hX (N + m)).obj E).obj ≅
       SheafOfModules.free (ULift.{u} (Fin r))) :=
   nonempty_iso_free_frobeniusPullbackIter_add a hT hX E N m r
     ((ObjectProperty.ι _).mapIso (frobeniusPullbackIterPullbackIso a p hT hX N E) ≪≫ e)
 
 /-- **Freeness over a local scheme survives further Frobenius power pullbacks.** -/
-theorem IsFreeOverLocalScheme.frobeniusPullbackIter_mono {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hX : IsInCharacteristic X p) {E : X.Vect} {N N' : ℕ} (hNN' : N ≤ N') {s : Y}
+theorem IsFreeOverLocalScheme.frobeniusPullbackIter_mono {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    (hX : IsInCharacteristic X p) {E : (AlgebraicGeometry.Scheme.Vect X)} {N N' : ℕ} (hNN' : N ≤ N') {s : Y}
     (h : IsFreeOverLocalScheme f ((frobeniusPullbackIter X p hX N).obj E).obj s) :
     IsFreeOverLocalScheme f ((frobeniusPullbackIter X p hX N').obj E).obj s := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hNN'
@@ -178,8 +180,8 @@ theorem IsFreeOverLocalScheme.frobeniusPullbackIter_mono {X Y : Scheme.{u}} {f :
 
 /-- **Freeness over the local schemes is an open condition**, for a quasi-compact quasi-separated
 morphism and a finite locally free module. -/
-theorem isOpen_setOf_isFreeOverLocalScheme {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
-    [QuasiSeparated f] (E : X.Vect) : IsOpen {s : Y | IsFreeOverLocalScheme f E.obj s} := by
+theorem isOpen_setOf_isFreeOverLocalScheme {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (E : (AlgebraicGeometry.Scheme.Vect X)) : IsOpen {s : Y | IsFreeOverLocalScheme f E.obj s} := by
   have : E.obj.IsFinitePresentation :=
     @Stacks.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree _ _ _ _ _ _ E.obj E.property
   refine isOpen_iff_forall_mem_open.mpr fun s ⟨r, ⟨e⟩⟩ ↦ ?_
@@ -187,18 +189,19 @@ theorem isOpen_setOf_isFreeOverLocalScheme {X Y : Scheme.{u}} (f : X ⟶ Y) [Qua
     Stacks.AlgebraicGeometry.ModuleLimits.exists_mem_pullback_iso_free_of_fromSpecStalk f E.obj
       s r e
   refine ⟨W, fun s' hs' ↦ ⟨r, ⟨?_⟩⟩, W.isOpen, hsW⟩
-  let σ : pullback f (Y.fromSpecStalk s') ⟶ pullback f W.ι :=
+  let σ : Limits.pullback f (Y.fromSpecStalk s') ⟶ Limits.pullback f W.ι :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ W.fromSpecStalkOfMem s' hs')
-      (by rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι, pullback.condition])
+      (by rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι, pullback.condition])
   have hσ : σ ≫ pullback.fst f W.ι = pullback.fst f (Y.fromSpecStalk s') :=
     pullback.lift_fst _ _ _
-  exact (Scheme.Modules.pullbackCongr hσ.symm).app _ ≪≫
-    ((Scheme.Modules.pullbackComp σ _).app _).symm ≪≫
-      (Scheme.Modules.pullback σ).mapIso eW ≪≫ Scheme.Modules.pullbackFreeIso σ _
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackCongr hσ.symm).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp σ _).app _).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback σ).mapIso eW ≪≫ Scheme.Modules.pullbackFreeIso σ _
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -206,18 +209,18 @@ open Scheme.Vect in
 /-- **At a point of codimension zero, the fibre condition of Stacks Tag 0EXH gives freeness over
 the local scheme after a Frobenius power pullback.** The local scheme is a single point, and its
 base change is Noetherian. -/
-theorem exists_isFreeOverLocalScheme_of_ringKrullDim_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsLocallyNoetherian Y]
-    (hX : IsInCharacteristic X p) {E : X.Vect} (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E)
+theorem exists_isFreeOverLocalScheme_of_ringKrullDim_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (hX : IsInCharacteristic X p) {E : (AlgebraicGeometry.Scheme.Vect X)} (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E)
     (y : Y) (hy : ringKrullDim (Y.presheaf.stalk y) = 0) :
     ∃ N, IsFreeOverLocalScheme f ((frobeniusPullbackIter X p hX N).obj E).obj y := by
   let g := Y.fromSpecStalk y
   let a := pullback.fst f g
-  have hT : IsInCharacteristic (pullback f g) p := isInCharacteristic_of_hom a p hX
+  have hT : IsInCharacteristic (Limits.pullback f g) p := isInCharacteristic_of_hom a p hX
   have hET := hE.pullback (f' := pullback.snd f g) pullback.condition hX hT
-  have : Subsingleton (Spec (Y.presheaf.stalk y)) :=
+  have : Subsingleton (AlgebraicGeometry.Spec (Y.presheaf.stalk y)) :=
     subsingleton_spec_of_ringKrullDim_eq_zero _ hy
-  have : IsNoetherian (pullback f g) := isNoetherian_of_locallyOfFiniteType (pullback.snd f g)
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) := isNoetherian_of_locallyOfFiniteType (pullback.snd f g)
   obtain ⟨N, r, ⟨e⟩⟩ := hET.exists_free (IsLocalRing.closedPoint _)
   exact ⟨N, r, nonempty_iso_free_pullback_frobeniusPullbackIter_add a hT hX E N 0 r e⟩
 
@@ -228,9 +231,9 @@ freeness over the local scheme after a Frobenius power pullback.** The local rin
 valuation ring `A`; after a Frobenius power pullback `ℰ` is free on the generic fibre and on the
 thickening `X_n` of the special fibre of `X ×_Y Spec A ⟶ Spec A`, both one-point-based and
 Noetherian, where `n` is the integer of Stacks Tag 0EXF; and then Tag 0EXF gives freeness. -/
-theorem exists_isFreeOverLocalScheme_of_ringKrullDim_eq_one {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsProper f] [IsLocallyNoetherian Y] [IsNormal Y]
-    (hX : IsInCharacteristic X p) {E : X.Vect} (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E)
+theorem exists_isFreeOverLocalScheme_of_ringKrullDim_eq_one {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian Y] [IsNormal Y]
+    (hX : IsInCharacteristic X p) {E : (AlgebraicGeometry.Scheme.Vect X)} (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E)
     (z : Y) (hz : ringKrullDim (Y.presheaf.stalk z) = 1) :
     ∃ N, IsFreeOverLocalScheme f ((frobeniusPullbackIter X p hX N).obj E).obj z := by
   have : IsDiscreteValuationRing (Y.presheaf.stalk z) :=
@@ -238,30 +241,30 @@ theorem exists_isFreeOverLocalScheme_of_ringKrullDim_eq_one {X Y : Scheme.{u}} (
   let A : Type u := Y.presheaf.stalk z
   let g := Y.fromSpecStalk z
   let a := pullback.fst f g
-  let fz : pullback f g ⟶ Spec (.of A) := pullback.snd f g
-  have hXz : IsInCharacteristic (pullback f g) p := isInCharacteristic_of_hom a p hX
+  let fz : Limits.pullback f g ⟶ AlgebraicGeometry.Spec (.of A) := pullback.snd f g
+  have hXz : IsInCharacteristic (Limits.pullback f g) p := isInCharacteristic_of_hom a p hX
   let Ez := (Scheme.Vect.pullback a).obj E
   have hEz : IsFreeOnReducedFibresAfterFrobenius fz p hXz Ez :=
     hE.pullback (f' := fz) pullback.condition hX hXz
-  have : IsProper fz := inferInstanceAs (IsProper (pullback.snd f g))
+  have : AlgebraicGeometry.IsProper fz := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f g))
   obtain ⟨n, hn, h0EXF⟩ := exists_thickening_exponent_free A fz
   -- the generic fibre
-  let gen := genericPoint (Spec (.of A))
+  let gen := genericPoint (AlgebraicGeometry.Spec (.of A))
   let Gι := fz.fiberι gen
   have hG : IsInCharacteristic (fz.fiber gen) p := isInCharacteristic_of_hom Gι p hXz
-  have hEG := hEz.pullback (Scheme.Hom.fiber_fac fz gen) hXz hG
-  have : IsNoetherian (fz.fiber gen) :=
+  have hEG := hEz.pullback (AlgebraicGeometry.Scheme.Hom.fiber_fac fz gen) hXz hG
+  have : AlgebraicGeometry.IsNoetherian (fz.fiber gen) :=
     isNoetherian_of_locallyOfFiniteType (fz.fiberToSpecResidueField gen)
-  have : Subsingleton (Spec ((Spec (.of A)).residueField gen)) :=
+  have : Subsingleton (AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of A)).residueField gen)) :=
     Ring.KrullDimLE.subsingleton_primeSpectrum _
   obtain ⟨N₁, r₁, ⟨e₁⟩⟩ := hEG.exists_free (IsLocalRing.closedPoint _)
   -- the thickening
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A ^ n)))
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A ^ n)))
   let Tι := pullback.fst fz q
-  have hTh : IsInCharacteristic (pullback fz q) p := isInCharacteristic_of_hom Tι p hXz
+  have hTh : IsInCharacteristic (Limits.pullback fz q) p := isInCharacteristic_of_hom Tι p hXz
   have hET := hEz.pullback (f' := pullback.snd fz q) pullback.condition hXz hTh
-  have : IsNoetherian (pullback fz q) := isNoetherian_of_locallyOfFiniteType (pullback.snd fz q)
-  have : Subsingleton (Spec (.of (A ⧸ IsLocalRing.maximalIdeal A ^ n))) :=
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback fz q) := isNoetherian_of_locallyOfFiniteType (pullback.snd fz q)
+  have : Subsingleton (AlgebraicGeometry.Spec (.of (A ⧸ IsLocalRing.maximalIdeal A ^ n))) :=
     subsingleton_primeSpectrum_quotient_maximalIdeal_pow A n
   have : Nontrivial (A ⧸ IsLocalRing.maximalIdeal A ^ n) := Ideal.Quotient.nontrivial_iff.mpr <|
     ne_top_of_le_ne_top (IsLocalRing.maximalIdeal.isMaximal A).ne_top
@@ -286,9 +289,9 @@ proper and surjective with `Y` normal and Noetherian and `f_*𝒪_X = 𝒪_Y`, a
 `p`, and let `ℰ` be a finite locally free `𝒪_X`-module satisfying the fibre condition of Stacks
 Tag 0EXH. Then some Frobenius power pullback `F^{n,*}ℰ` is isomorphic to the pullback of a finite
 locally free `𝒪_Y`-module. -/
-theorem descendsAfterFrobenius_of_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsProper f]
-    [Surjective f] [IsNoetherian Y] [IsNormal Y] (hO : IsIso f.c)
-    (hX : IsInCharacteristic X p) (E : X.Vect)
+theorem descendsAfterFrobenius_of_isNormal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsNoetherian Y] [IsNormal Y] (hO : IsIso f.c)
+    (hX : IsInCharacteristic X p) (E : (AlgebraicGeometry.Scheme.Vect X))
     (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E) : DescendsAfterFrobenius f p hX E := by
   classical
   -- a Frobenius power making `ℰ` free over the local schemes at the points of codimension zero
@@ -336,34 +339,34 @@ theorem descendsAfterFrobenius_of_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [Fla
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} EN :=
     ((frobeniusPullbackIter X p hX N).obj E).property
   have hO₂ : IsIso f.toLRSHom.toHom.c := hO
-  let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   let _ : EN.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree EN
-  let _ : EN.IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent EN) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X EN
-  let M := (Scheme.Modules.pushforward f).obj EN
-  let _ : M.IsCoherent := ProperCoherenceWitness.isCoherent_pushforward f EN
+  let M := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj EN
+  let _ : (Root.SheafOfModules.IsCoherent M) := ProperCoherenceWitness.isCoherent_pushforward f EN
   have hMqc : M.IsQuasicoherent := AlgebraicGeometry.pushforward_isQuasicoherent f EN
   let _ : M.IsQuasicoherent := hMqc
-  let _ : ((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj EN).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj EN)) :=
     isCoherent_pullback f M
-  let _ : ((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj EN).IsQuasicoherent :=
+  let _ : ((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj EN).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ f.toLRSHom.toShHom M hMqc
   let _ : ((𝟭 X.Modules).obj EN).IsQuasicoherent := inferInstanceAs EN.IsQuasicoherent
   have hstalkFinite : ∀ s : Y, Module.Finite (Y.presheaf.stalk s)
       (TopCat.Presheaf.stalk (C := Ab.{u}) M.val.presheaf s) := fun s => by
-    have : M.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+    have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
     exact SheafOfModules.finite_stalk Y.sheaf M s
   have hcodim : ∀ x : X, ringKrullDim (Y.presheaf.stalk (f x)) ≤ 1 →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app EN).val)) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app EN).val)) := by
     intro x hx
     obtain ⟨r, ⟨e⟩⟩ := hP (f x) hx
     let g := Y.fromSpecStalk (f x)
-    let _ : IsLocallyNoetherian (pullback f g) :=
-      LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f g)
-    have hcoh : ((Scheme.Modules.pullback (pullback.fst f g)).obj EN).IsCoherent :=
+    let _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f g)
+    have hcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj EN)) :=
       isCoherent_pullback (pullback.fst f g) EN
     exact VectorBundleCodimensionOne.isIso_stalk_counit_of_iso_free f hO₂ EN (f x) _ e
       hcoh.isFiniteType x specializes_rfl
@@ -374,3 +377,4 @@ theorem descendsAfterFrobenius_of_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [Fla
 end AlgebraicGeometry
 
 end
+end Stacks

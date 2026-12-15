@@ -68,7 +68,8 @@ thickening `(B, J, δ)` to the `C`-algebra `B/J`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -704,3 +705,4 @@ public noncomputable def quotientEnvelopeEquiv (e : ℕ)
 end FiniteLevelEnvelope
 
 end Crystalline
+end Stacks

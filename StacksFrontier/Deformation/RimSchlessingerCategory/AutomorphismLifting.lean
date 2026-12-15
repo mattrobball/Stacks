@@ -42,10 +42,11 @@ arrows.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁
 
@@ -788,3 +789,4 @@ theorem automorphismsLift_iff_smallExtensions
 end
 
 end Deformation
+end Stacks

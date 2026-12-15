@@ -48,6 +48,7 @@ containing both. No relation between them, and none between either of them and t
 at an arbitrary `HasExt` universe.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe t w v u
@@ -55,6 +56,7 @@ universe t w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   {ι : Type t} (X : ι → C) [HasCoproduct X]
@@ -62,31 +64,31 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 /-- Restriction of an extension class out of a coproduct to its summands: the map
 `Ext^n(∐ X, Y) ⟶ ∏ Ext^n(X i, Y)` given by precomposition with the inclusions. -/
 def coproductRestriction (Y : C) (n : ℕ) :
-    Ext.{w} (∐ X) Y n →+ ((i : ι) → Ext.{w} (X i) Y n) where
-  toFun e i := (mk₀ (Sigma.ι X i)).precomp Y (zero_add n) e
+    Abelian.Ext.{w} (∐ X) Y n →+ ((i : ι) → Abelian.Ext.{w} (X i) Y n) where
+  toFun e i := (Abelian.Ext.mk₀ (Sigma.ι X i)).precomp Y (zero_add n) e
   map_zero' := by funext i; exact map_zero _
   map_add' a b := by funext i; exact map_add _ _ _
 
 /-- The `i`-th component of `coproductRestriction X Y n e` is the Yoneda composition of the
 inclusion `X i ⟶ ∐ X` with `e`. -/
-lemma coproductRestriction_apply (Y : C) (n : ℕ) (e : Ext.{w} (∐ X) Y n) (i : ι) :
-    coproductRestriction X Y n e i = (mk₀ (Sigma.ι X i)).comp e (zero_add n) :=
+lemma coproductRestriction_apply (Y : C) (n : ℕ) (e : Abelian.Ext.{w} (∐ X) Y n) (i : ι) :
+    coproductRestriction X Y n e i = (Abelian.Ext.mk₀ (Sigma.ι X i)).comp e (zero_add n) :=
   rfl
 
 /-- Restriction to the summands commutes with Yoneda postcomposition. This is the naturality of
 `coproductRestriction` in the second variable. -/
-lemma coproductRestriction_comp {Y Z : C} {a b c : ℕ} (e : Ext.{w} (∐ X) Y a)
-    (β : Ext.{w} Y Z b) (h : a + b = c) (i : ι) :
+lemma coproductRestriction_comp {Y Z : C} {a b c : ℕ} (e : Abelian.Ext.{w} (∐ X) Y a)
+    (β : Abelian.Ext.{w} Y Z b) (h : a + b = c) (i : ι) :
     coproductRestriction X Z c (e.comp β h) i =
       (coproductRestriction X Y a e i).comp β h :=
-  (comp_assoc (mk₀ (Sigma.ι X i)) e β (zero_add a) h (by lia)).symm
+  (Abelian.Ext.comp_assoc (Abelian.Ext.mk₀ (Sigma.ι X i)) e β (zero_add a) h (by lia)).symm
 
 /-- In degree zero, restriction to the summands is the restriction of a morphism out of the
 coproduct. -/
-lemma homEquiv₀_coproductRestriction (Y : C) (e : Ext.{w} (∐ X) Y 0) (i : ι) :
-    homEquiv₀ (coproductRestriction X Y 0 e i) = Sigma.ι X i ≫ homEquiv₀ e := by
-  apply (mk₀_bijective _ _).injective
-  rw [mk₀_homEquiv₀_apply, ← mk₀_comp_mk₀, mk₀_homEquiv₀_apply]
+lemma homEquiv₀_coproductRestriction (Y : C) (e : Abelian.Ext.{w} (∐ X) Y 0) (i : ι) :
+    Abelian.Ext.homEquiv₀ (coproductRestriction X Y 0 e i) = Sigma.ι X i ≫ Abelian.Ext.homEquiv₀ e := by
+  apply (Abelian.Ext.mk₀_bijective _ _).injective
+  rw [Abelian.Ext.mk₀_homEquiv₀_apply, ← Abelian.Ext.mk₀_comp_mk₀, Abelian.Ext.mk₀_homEquiv₀_apply]
   rfl
 
 /-- The inductive step of `bijective_coproductRestriction`: for a short exact sequence whose
@@ -97,27 +99,27 @@ private lemma bijective_coproductRestriction_succ {S : ShortComplex C} (hS : S.S
     (h₂ : Function.Bijective (coproductRestriction X S.X₂ n))
     (h₃ : Function.Bijective (coproductRestriction X S.X₃ n)) :
     Function.Bijective (coproductRestriction X S.X₁ (n + 1)) := by
-  have hδ : ∀ (Z : C) (y : Ext.{w} Z S.X₁ (n + 1)),
-      ∃ z : Ext.{w} Z S.X₃ n, z.comp hS.extClass rfl = y := fun Z y =>
-    covariant_sequence_exact₁ Z hS y (eq_zero_of_injective _) rfl
-  have key : ∀ e : Ext.{w} (∐ X) S.X₁ (n + 1),
+  have hδ : ∀ (Z : C) (y : Abelian.Ext.{w} Z S.X₁ (n + 1)),
+      ∃ z : Abelian.Ext.{w} Z S.X₃ n, z.comp hS.extClass rfl = y := fun Z y =>
+    Abelian.Ext.covariant_sequence_exact₁ Z hS y (Abelian.Ext.eq_zero_of_injective _) rfl
+  have key : ∀ e : Abelian.Ext.{w} (∐ X) S.X₁ (n + 1),
       coproductRestriction X S.X₁ (n + 1) e = 0 → e = 0 := by
     intro e he
     obtain ⟨z, hz⟩ := hδ (∐ X) e
     have hzero : ∀ i : ι,
-        ∃ u : Ext.{w} (X i) S.X₂ n,
-          u.comp (mk₀ S.g) (add_zero n) = coproductRestriction X S.X₃ n z i := by
+        ∃ u : Abelian.Ext.{w} (X i) S.X₂ n,
+          u.comp (Abelian.Ext.mk₀ S.g) (add_zero n) = coproductRestriction X S.X₃ n z i := by
       intro i
-      refine covariant_sequence_exact₃ (X i) hS _ (n₁ := n + 1) rfl ?_
+      refine Abelian.Ext.covariant_sequence_exact₃ (X i) hS _ (n₁ := n + 1) rfl ?_
       rw [← coproductRestriction_comp X z hS.extClass rfl i, hz, he]
       rfl
     choose u hu using hzero
     obtain ⟨v, hv⟩ := h₂.2 u
-    have hvz : v.comp (mk₀ S.g) (add_zero n) = z := by
+    have hvz : v.comp (Abelian.Ext.mk₀ S.g) (add_zero n) = z := by
       refine h₃.1 (funext fun i => ?_)
-      rw [coproductRestriction_comp X v (mk₀ S.g) (add_zero n) i, hv, hu]
-    rw [← hz, ← hvz, comp_assoc v (mk₀ S.g) hS.extClass (add_zero n) (zero_add 1) (by lia),
-      hS.comp_extClass, comp_zero]
+      rw [coproductRestriction_comp X v (Abelian.Ext.mk₀ S.g) (add_zero n) i, hv, hu]
+    rw [← hz, ← hvz, Abelian.Ext.comp_assoc v (Abelian.Ext.mk₀ S.g) hS.extClass (add_zero n) (zero_add 1) (by lia),
+      hS.comp_extClass, Abelian.Ext.comp_zero]
   refine ⟨fun e₁ e₂ he => ?_, fun y => ?_⟩
   · rw [← sub_eq_zero]
     exact key _ (by rw [map_sub, he, sub_self])
@@ -134,10 +136,10 @@ theorem bijective_coproductRestriction [EnoughInjectives C] (n : ℕ) (Y : C) :
   induction n generalizing Y with
   | zero =>
     refine ⟨fun e₁ e₂ he => ?_, fun y => ?_⟩
-    · refine homEquiv₀.injective (Sigma.hom_ext _ _ fun i => ?_)
+    · refine Abelian.Ext.homEquiv₀.injective (Sigma.hom_ext _ _ fun i => ?_)
       rw [← homEquiv₀_coproductRestriction, ← homEquiv₀_coproductRestriction, congrFun he i]
-    · refine ⟨homEquiv₀.symm (Sigma.desc fun i => homEquiv₀ (y i)), funext fun i => ?_⟩
-      refine homEquiv₀.injective ?_
+    · refine ⟨Abelian.Ext.homEquiv₀.symm (Sigma.desc fun i => Abelian.Ext.homEquiv₀ (y i)), funext fun i => ?_⟩
+      refine Abelian.Ext.homEquiv₀.injective ?_
       rw [homEquiv₀_coproductRestriction, Equiv.apply_symm_apply, Sigma.ι_comp_desc]
   | succ n ih =>
     exact bijective_coproductRestriction_succ X
@@ -148,16 +150,17 @@ theorem bijective_coproductRestriction [EnoughInjectives C] (n : ℕ) (Y : C) :
 an abelian category with enough injectives admitting a coproduct, restriction along the
 inclusions is an isomorphism `Ext^n(∐ X, Y) ≅ ∏ Ext^n(X i, Y)`. -/
 def coproductAddEquiv [EnoughInjectives C] (Y : C) (n : ℕ) :
-    Ext.{w} (∐ X) Y n ≃+ ((i : ι) → Ext.{w} (X i) Y n) where
+    Abelian.Ext.{w} (∐ X) Y n ≃+ ((i : ι) → Abelian.Ext.{w} (X i) Y n) where
   __ := Equiv.ofBijective _ (bijective_coproductRestriction X n Y)
   map_add' := (coproductRestriction X Y n).map_add
 
 /-- The `i`-th component of `coproductAddEquiv X Y n e` is the Yoneda composition of the
 inclusion `X i ⟶ ∐ X` with `e`. -/
-lemma coproductAddEquiv_apply [EnoughInjectives C] (Y : C) (n : ℕ) (e : Ext.{w} (∐ X) Y n)
-    (i : ι) : coproductAddEquiv X Y n e i = (mk₀ (Sigma.ι X i)).comp e (zero_add n) :=
+lemma coproductAddEquiv_apply [EnoughInjectives C] (Y : C) (n : ℕ) (e : Abelian.Ext.{w} (∐ X) Y n)
+    (i : ι) : coproductAddEquiv X Y n e i = (Abelian.Ext.mk₀ (Sigma.ι X i)).comp e (zero_add n) :=
   rfl
 
 end CategoryTheory.Abelian.Ext
 
 end
+end Stacks

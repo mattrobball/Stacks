@@ -34,28 +34,30 @@ equivalent descriptions of regularity.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules Stacks.SheafOfModules
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules
 
 /-- **The determinant line bundles of the first two terms of a complex of coherent modules of
 generic rank `r`, whose last term lives on an effective Cartier divisor, differ by at most
 `min s r` copies of that divisor.** -/
-theorem exists_pow_le_min_tensorIso_detMap_of_isCoherent (X : Scheme.{u}) [IsIntegral X]
+theorem exists_pow_le_min_tensorIso_detMap_of_isCoherent (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (hX : AlgebraicGeometry.IsRegular X) (hXdim : topologicalKrullDim X ≤ 2)
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     {G : D.subscheme.Modules} (S : ShortComplex X.Modules)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] (hS : S.Exact)
-    (hquot : S.X₃ ≅ (Scheme.Modules.pushforward D.subschemeι).obj G)
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] (hS : S.Exact)
+    (hquot : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj G)
     (r s : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.X₁.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.X₂.over U) r]
@@ -69,18 +71,18 @@ theorem exists_pow_le_min_tensorIso_detMap_of_isCoherent (X : Scheme.{u}) [IsInt
         ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
           (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
         ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-        ((reflexiveHull (exteriorPower S.X₁ (r : ℤ))))) ≅
-      reflexiveHull (exteriorPower S.X₂ (r : ℤ))) := by
-  have : IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
+        ((reflexiveHull (Scheme.Modules.exteriorPower S.X₁ (r : ℤ))))) ≅
+      reflexiveHull (Scheme.Modules.exteriorPower S.X₂ (r : ℤ))) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
   have := isQuasicoherent_of_isCoherent S.X₁
   have := isQuasicoherent_of_isCoherent S.X₂
-  have : (exteriorPower S.X₁ (r : ℤ)).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
-  have : (exteriorPower S.X₂ (r : ℤ)).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
-  have : (dualSheaf (exteriorPower S.X₁ (r : ℤ))).IsFinitePresentation :=
+  have : (Scheme.Modules.exteriorPower S.X₁ (r : ℤ)).IsFinitePresentation :=
+    isFinitePresentation_of_isCoherent _
+  have : (Scheme.Modules.exteriorPower S.X₂ (r : ℤ)).IsFinitePresentation :=
+    isFinitePresentation_of_isCoherent _
+  have : (ReflexiveModules.dualSheaf (Scheme.Modules.exteriorPower S.X₁ (r : ℤ))).IsFinitePresentation :=
     isFinitePresentation_dualSheaf _
-  have : (dualSheaf (exteriorPower S.X₂ (r : ℤ))).IsFinitePresentation :=
+  have : (ReflexiveModules.dualSheaf (Scheme.Modules.exteriorPower S.X₂ (r : ℤ))).IsFinitePresentation :=
     isFinitePresentation_dualSheaf _
   have := isInvertible_reflexiveHull_exteriorPower_of_genericRank X hX hXdim S.X₁ r U hU
   have := isInvertible_reflexiveHull_exteriorPower_of_genericRank X hX hXdim S.X₂ r U hU
@@ -94,3 +96,4 @@ theorem exists_pow_le_min_tensorIso_detMap_of_isCoherent (X : Scheme.{u}) [IsInt
 end AlgebraicGeometry
 
 end
+end Stacks

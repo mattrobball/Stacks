@@ -50,6 +50,7 @@ is natural in both, by `DifferentialGradedModule.HomModuleData.compareHom_unique
   [Tag 0FQJ](https://stacks.math.columbia.edu/tag/0FQJ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -242,3 +243,4 @@ theorem precompHom_unique (φ : HN.module ⟶ HM.module)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

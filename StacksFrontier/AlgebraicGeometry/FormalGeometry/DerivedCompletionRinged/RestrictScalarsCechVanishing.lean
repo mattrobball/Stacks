@@ -39,13 +39,15 @@ so the left-hand side is `Hom_{D(𝒪)}(M, Y)`.
 * [Stacks Project, Tag 099I](https://stacks.math.columbia.edu/tag/099I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -57,7 +59,7 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
       (ComplexShape.up ℤ)),
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -92,3 +94,4 @@ theorem subsingleton_hom_of_isZero_derivedTensor_extendedAlternatingCech
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

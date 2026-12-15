@@ -36,15 +36,17 @@ delivers it.
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} [ConnectedSpace S] {s : GeometricPoint S} {T : FiniteEtaleOver S}
+variable {S : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S] {s : GeometricPoint S} {T : FiniteEtaleOver S}
   {y : (finiteEtaleFiberFunctor s).obj T}
 
 /-- An action with a point whose orbit is everything is transitive. -/
@@ -72,7 +74,7 @@ theorem isConnected_finiteEtaleOver_of_exists_smul_eq
     rw [← hg] at hσ
     exact hσ
   have : Nonempty ((finiteEtaleFiberFintypeFunctor S s).obj T) := ⟨y⟩
-  let _ : IsGaloisCategory (setValuedFiberFunctor (finiteEtaleFiberFintypeFunctor S s)) :=
+  let _ : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor (finiteEtaleFiberFintypeFunctor S s)) :=
     Stacks.FundamentalGroup.isGaloisCategory_finiteEtaleFiberFunctor s
   exact CategoryTheory.isConnected_of_fiber_pretransitive
     (finiteEtaleFiberFintypeFunctor S s) T
@@ -87,3 +89,4 @@ theorem connectedSpace_left_of_exists_smul_eq
 end AlgebraicGeometry
 
 end
+end Stacks

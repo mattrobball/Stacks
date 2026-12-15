@@ -140,7 +140,7 @@ theorem prod_pow_mem_span_pow (v : Fin d → R) (n : ℕ) (e : Fin d → ℕ)
 
 end Stacks.QuasiregularSequence
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -170,18 +170,18 @@ theorem bijective_stalk_idealPowerDesc_of_completedStalk (n : ℕ) {k : ℕ}
       F.obj.map (homOfLE (Nat.zero_le (n + 1))).op)
     (y : S.U.toScheme)
     (hinj : y ∈ (idealOnOpen S).support → ∀ z : Fin k → completedStalk (idealOnOpen S) F y,
-      ∑ i, germOfBase S y (a i) • z i ∈ IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
+      ∑ i, germOfBase S y (a i) • z i ∈ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             (completedStalk (idealOnOpen S) F y)) →
-        ∀ i, z i ∈ IdealSheafData.stalk (idealOnOpen S) y •
+        ∀ i, z i ∈ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y) (completedStalk (idealOnOpen S) F y)))
     (hsurj : y ∈ (idealOnOpen S).support → ∀ u : completedStalk (idealOnOpen S) F y,
-      u ∈ IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+      u ∈ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             (completedStalk (idealOnOpen S) F y)) →
         ∃ z : Fin k → completedStalk (idealOnOpen S) F y,
           u - ∑ i, germOfBase S y (a i) • z i ∈
-            IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
+            AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
               (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
                 (completedStalk (idealOnOpen S) F y))) :
     Function.Bijective ((modulesStalkFunctor S.U.toScheme y).map (C := S.U.toScheme.Modules)
@@ -196,7 +196,7 @@ theorem bijective_stalk_idealPowerDesc_of_completedStalk (n : ℕ) {k : ℕ}
     (ModuleCat.mono_iff_injective _).mp (Functor.map_mono _ _)
   have hiyrange : LinearMap.range ((modulesStalkFunctor S.U.toScheme y).map
         (C := S.U.toScheme.Modules) (idealPowerSub S F n).ι).hom =
-      IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
         (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
           ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))))) :=
     stalk_idealPowerMultiple (idealOnOpen S) (n + 1) (F.obj.obj (op (n + 1))) y
@@ -215,7 +215,7 @@ theorem bijective_stalk_idealPowerDesc_of_completedStalk (n : ℕ) {k : ℕ}
       obtain ⟨q, hq⟩ := (completedStalkQuotientEquivStalk F y (n + 1)).surjective m
       obtain ⟨z, hz⟩ := Submodule.Quotient.mk_surjective _ q
       exact ⟨z, by rw [hπL, hz, hq]⟩
-    have hπker : ∀ z, πL z = 0 ↔ z ∈ IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
+    have hπker : ∀ z, πL z = 0 ↔ z ∈ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1 + 1) •
         (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
           (completedStalk (idealOnOpen S) F y)) := by
       intro z
@@ -268,7 +268,7 @@ theorem bijective_stalk_idealPowerDesc_of_completedStalk (n : ℕ) {k : ℕ}
     · intro ξ
       have hξ : ((modulesStalkFunctor S.U.toScheme y).map (C := S.U.toScheme.Modules)
           (idealPowerSub S F n).ι).hom ξ ∈
-          IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+          AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
             (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
               ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))))) := by
         rw [← hiyrange]
@@ -374,7 +374,7 @@ theorem exists_isIso_idealPowerDesc_of_regularSequence {d : ℕ} (f : Fin d → 
     rwa [hmz, ← hJ] at h
   · intro hy u hu
     obtain ⟨hJ, -⟩ := hreg y hy
-    have hpow : IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) =
+    have hpow : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) =
         Ideal.span (Set.range fun j => germOfBase S y (f j)) ^ (n + 1) := by rw [hJ]
     rw [hpow] at hu
     obtain ⟨m, hm⟩ := Stacks.QuasiregularSequence.exists_eq_sum_monomial_smul _ (n + 1) u hu

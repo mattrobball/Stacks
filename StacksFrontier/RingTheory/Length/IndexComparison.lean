@@ -50,6 +50,7 @@ and `lengthIndex_zero_of_finiteLength_correction` that discards the correction c
 multiplication by the element `f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,6 +58,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 public theorem lengthIndex_eq_of_common_refinement
     (A : Type u) [CommRing A]
@@ -202,3 +204,4 @@ public theorem lengthIndex_zero_of_finiteLength_correction
 end Module
 
 end
+end Stacks

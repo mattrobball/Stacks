@@ -78,17 +78,19 @@ Cartier divisor, by [Stacks, Tag 0BXH].
 * [Stacks Project, Tag 0BXH](https://stacks.math.columbia.edu/tag/0BXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order Stacks.ResolutionOfSurfaces TopologicalSpace Stacks.Topology.Dimension
+open _root_.CategoryTheory _root_.Order Stacks.ResolutionOfSurfaces _root_.TopologicalSpace Stacks.Topology.Dimension
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of an integral scheme of dimension one is not closed. -/
-private theorem not_isClosed_genericPoint_of_topologicalKrullDim_eq_one {Y : Scheme.{u}}
-    [IsIntegral Y] (hYdim : topologicalKrullDim Y = 1) :
+private theorem not_isClosed_genericPoint_of_topologicalKrullDim_eq_one {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral Y] (hYdim : topologicalKrullDim Y = 1) :
     ¬ IsClosed ({genericPoint Y} : Set Y) := by
   intro hclosed
   have hsingle : ({genericPoint Y} : Set Y) = Set.univ := by
@@ -104,19 +106,19 @@ private theorem not_isClosed_genericPoint_of_topologicalKrullDim_eq_one {Y : Sch
 
 
 /-- An isomorphism of integral schemes is birational. -/
-theorem isBirational_of_isIso {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B]
+theorem isBirational_of_isIso {A B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
     (f : A ⟶ B) [IsIso f] : IsBirational f := by
   have : IsIso (f.stalkMap (genericPoint A)) :=
-    ((isIso_iff_isIso_stalkMap f).mp inferInstance).2 _
+    ((AlgebraicGeometry.isIso_iff_isIso_stalkMap f).mp inferInstance).2 _
   exact isBirational_of_isIso_stalkMap_genericPoint f
 
 /-- The reduced closed point is a nonzero ideal sheaf, as soon as the ambient scheme carries a
 proper birational morphism to an integral scheme of dimension one: otherwise the point would be
 the generic point, whose image would then be a closed generic point downstairs. -/
-private theorem vanishingIdeal_singleton_ne_bot {Y W : Scheme.{u}} [IsIntegral Y] [IsIntegral W]
-    (hYdim : topologicalKrullDim Y = 1) (h : W ⟶ Y) [IsProper h] (hb : IsBirational h)
+private theorem vanishingIdeal_singleton_ne_bot {Y W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral W]
+    (hYdim : topologicalKrullDim Y = 1) (h : W ⟶ Y) [AlgebraicGeometry.IsProper h] (hb : IsBirational h)
     (w : W) (hw : IsClosed ({w} : Set W)) :
-    Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) ≠ ⊥ := by
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) ≠ ⊥ := by
   intro hbot
   have huniv : (Set.univ : Set W) = {w} := by
     rw [← supportSet_vanishingIdeal_singleton hw, hbot]
@@ -133,27 +135,27 @@ private theorem vanishingIdeal_singleton_ne_bot {Y W : Scheme.{u}} [IsIntegral Y
 /-- **A chain of blowups at closed points over a one-dimensional integral Noetherian scheme is a
 modification**: its source is Noetherian and integral and the composite morphism is proper and
 birational. -/
-theorem pointBlowupChain_properties {Y W : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y]
+theorem pointBlowupChain_properties {Y W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hYdim : topologicalKrullDim Y = 1) {h : W ⟶ Y}
     (hc : PointBlowupChain Y Set.univ W h) :
-    IsNoetherian W ∧ IsIntegral W ∧ IsProper h ∧ IsBirational h := by
+    AlgebraicGeometry.IsNoetherian W ∧ AlgebraicGeometry.IsIntegral W ∧ AlgebraicGeometry.IsProper h ∧ IsBirational h := by
   induction hc with
   | refl =>
       exact ⟨inferInstance, inferInstance, inferInstance, isBirational_of_isIso (𝟙 Y)⟩
   | @step W h hh w hw _ ih =>
       obtain ⟨hWn, hWi, hWp, hWb⟩ := ih
-      have : IsNoetherian W := hWn
-      have : IsIntegral W := hWi
-      have : IsProper h := hWp
-      have hJ : Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) ≠ ⊥ :=
+      have : AlgebraicGeometry.IsNoetherian W := hWn
+      have : AlgebraicGeometry.IsIntegral W := hWi
+      have : AlgebraicGeometry.IsProper h := hWp
+      have hJ : AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) ≠ ⊥ :=
         vanishingIdeal_singleton_ne_bot hYdim h hWb w hw
-      have : IsIntegral (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
+      have : AlgebraicGeometry.IsIntegral (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
         isIntegral_blowUp _ hJ
       have hbb : IsBirational
-          (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
+          (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
         isBirational_blowUpToBase _ hJ
       exact ⟨isNoetherian_of_isProper_over_noetherian
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))),
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))),
         inferInstance, inferInstance, hbb.comp hWb⟩
 
 /-! ### Effective Cartier divisors on a regular curve -/
@@ -162,8 +164,8 @@ theorem pointBlowupChain_properties {Y W : Scheme.{u}} [IsIntegral Y] [IsNoether
 support is an effective Cartier divisor.** The support is then a finite set of closed points, so
 the closed subscheme it cuts out has no embedded points and each of its components has
 codimension one. -/
-theorem isEffectiveCartierDivisor_of_isRegular_of_support_ne_univ {X : Scheme.{u}}
-    [IsNoetherian X] [IsIntegral X] (hdim : topologicalKrullDim X ≤ 1) (hreg : IsRegular X)
+theorem isEffectiveCartierDivisor_of_isRegular_of_support_ne_univ {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X] (hdim : topologicalKrullDim X ≤ 1) (hreg : IsRegular X)
     (I : X.IdealSheafData) (hproper : (I.support : Set X) ≠ Set.univ) :
     Stacks.Divisors.IsEffectiveCartierDivisor I := by
   have hclosed : ∀ x : I.subscheme, IsClosed ({I.subschemeι x} : Set X) := fun x =>
@@ -175,7 +177,7 @@ theorem isEffectiveCartierDivisor_of_isRegular_of_support_ne_univ {X : Scheme.{u
     rw [specializes_iff_mem_closure, (hclosed y).closure_eq, Set.mem_singleton_iff] at hspec
     exact hne (I.subschemeι.isClosedEmbedding.injective hspec).symm
   · intro Z hZ x hx
-    let a := IrreducibleCloseds.closureSingleton (I.subschemeι x)
+    let a := TopologicalSpace.IrreducibleCloseds.closureSingleton (I.subschemeι x)
     let b : IrreducibleCloseds X :=
       ⟨Set.univ, IrreducibleSpace.isIrreducible_univ X, isClosed_univ⟩
     have hab : a < b := by
@@ -195,15 +197,15 @@ theorem isEffectiveCartierDivisor_of_isRegular_of_support_ne_univ {X : Scheme.{u
 
 /-- The inverse image of an ideal with proper support along a dominant morphism again has
 proper support. -/
-private theorem comap_support_ne_univ {X Z : Scheme.{u}} (I : X.IdealSheafData) (f : Z ⟶ X)
-    [IsDominant f] (hproper : (I.support : Set X) ≠ Set.univ) :
+private theorem comap_support_ne_univ {X Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (f : Z ⟶ X)
+    [AlgebraicGeometry.IsDominant f] (hproper : (I.support : Set X) ≠ Set.univ) :
     ((I.comap f).support : Set Z) ≠ Set.univ := by
   intro htop
   refine hproper (Set.eq_univ_of_univ_subset ?_)
   have hrange : Set.range (f : Z → X) ⊆ (I.support : Set X) := by
     rintro x ⟨z, rfl⟩
     have hz : z ∈ ((I.comap f).support : Set Z) := htop ▸ Set.mem_univ z
-    rwa [Scheme.IdealSheafData.support_comap] at hz
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hz
   calc
     (Set.univ : Set X) = closure (Set.range (f : Z → X)) := f.denseRange.closure_eq.symm
     _ ⊆ (I.support : Set X) := closure_minimal hrange I.support.isClosed
@@ -211,9 +213,9 @@ private theorem comap_support_ne_univ {X Z : Scheme.{u}} (I : X.IdealSheafData) 
 /-- **A dominant morphism from a regular one-dimensional integral Noetherian scheme factors
 through the blowup of any ideal with proper support**, by the universal property of blowing up,
 [Stacks, Tag 0806]. -/
-theorem exists_lift_blowUpToBase_of_isRegular {X Z : Scheme.{u}} [IsNoetherian Z] [IsIntegral Z]
+theorem exists_lift_blowUpToBase_of_isRegular {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsIntegral Z]
     (hdim : topologicalKrullDim Z ≤ 1) (hreg : IsRegular Z) (I : X.IdealSheafData) (f : Z ⟶ X)
-    [IsDominant f] (hproper : (I.support : Set X) ≠ Set.univ) :
+    [AlgebraicGeometry.IsDominant f] (hproper : (I.support : Set X) ≠ Set.univ) :
     ∃ g : Z ⟶ blowUp I, g ≫ blowUpToBase I = f := by
   obtain ⟨_, ⟨hterminal⟩⟩ := Stacks.Blowup.isTerminal_blowUp I
   have hI' : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f) :=
@@ -229,11 +231,11 @@ theorem exists_lift_blowUpToBase_of_isRegular {X Z : Scheme.{u}} [IsNoetherian Z
 Cartier divisors is regular.** At a closed point the maximal ideal is then principal, so the
 local ring is a field or a discrete valuation ring; either way it is a normal domain, and a
 normal scheme of dimension at most one is regular by [Stacks, Tag 0BX2]. -/
-theorem isRegular_of_forall_isEffectiveCartierDivisor_vanishingIdeal {Y : Scheme.{u}}
-    [IsIntegral Y] [IsNoetherian Y] (hdim : topologicalKrullDim Y ≤ 1)
+theorem isRegular_of_forall_isEffectiveCartierDivisor_vanishingIdeal {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] (hdim : topologicalKrullDim Y ≤ 1)
     (hpoints : ∀ (y : Y) (hy : IsClosed ({y} : Set Y)),
       Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :
     IsRegular Y := by
   have hn : IsNormal Y := by
     refine (isNormal_iff_stalk_normal Y).mpr fun y => ⟨inferInstance, ?_⟩
@@ -259,26 +261,26 @@ theorem isRegular_of_forall_isEffectiveCartierDivisor_vanishingIdeal {Y : Scheme
 
 section Sections
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The map on sections over the preimage of an open of the base induced by a morphism over the
 base. -/
 private def sectionMap (U : S.Opens) {A B : Over S} (g : A ⟶ B) :
     Γ(B.left, B.hom ⁻¹ᵁ U) ⟶ Γ(A.left, A.hom ⁻¹ᵁ U) :=
-  g.left.appLE _ _ (by rw [← Scheme.Hom.comp_preimage, Over.w g])
+  g.left.appLE _ _ (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, Over.w g])
 
 private lemma sectionMap_comm (U : S.Opens) {A B : Over S} (g : A ⟶ B) :
     B.hom.app U ≫ sectionMap U g = A.hom.app U := by
   have h : (g.left ≫ B.hom).appLE U (A.hom ⁻¹ᵁ U)
       (by rw [Over.w g]) = A.hom.app U := by
-    simp only [Over.w g, Scheme.Hom.appLE_eq_app]
+    simp only [Over.w g, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   rw [← h]
-  exact (Scheme.Hom.comp_appLE g.left B.hom U (A.hom ⁻¹ᵁ U) _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.comp_appLE g.left B.hom U (A.hom ⁻¹ᵁ U) _).symm
 
 private lemma sectionMap_comp (U : S.Opens) {A B C : Over S} (g : A ⟶ B) (h : B ⟶ C) :
     sectionMap U (g ≫ h) = sectionMap U h ≫ sectionMap U g := by
   dsimp only [sectionMap]
-  rw [Scheme.Hom.appLE_comp_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   congr 1
 
 /-- The map on sections as a map of modules over the sections of the base. -/
@@ -298,14 +300,14 @@ private lemma sectionMap_iff_app (U : S.Opens) {A B : Over S} (g : A ⟶ B)
     (P : ∀ {R T : CommRingCat.{u}} (_ : R ⟶ T), Prop) :
     P (sectionMap U g) ↔ P (g.left.app (B.hom ⁻¹ᵁ U)) := by
   have he : A.hom ⁻¹ᵁ U = g.left ⁻¹ᵁ (B.hom ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, Over.w g]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, Over.w g]
   dsimp only [sectionMap]
   rw [g.left.appLE_congr _ rfl he P]
-  simp only [Scheme.Hom.appLE_eq_app]
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
 
-private lemma sectionMap_injective (U : S.Opens) {A B : Over S} (g : A ⟶ B) [IsReduced B.left]
-    [IsDominant g.left] [QuasiCompact g.left] : Function.Injective (sectionMap U g) := by
-  have := IsSchemeTheoreticallyDominant.of_isDominant g.left
+private lemma sectionMap_injective (U : S.Opens) {A B : Over S} (g : A ⟶ B) [AlgebraicGeometry.IsReduced B.left]
+    [AlgebraicGeometry.IsDominant g.left] [AlgebraicGeometry.QuasiCompact g.left] : Function.Injective (sectionMap U g) := by
+  have := AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant g.left
   exact (sectionMap_iff_app U g fun f => Function.Injective f).mpr
     (g.left.app_injective (B.hom ⁻¹ᵁ U))
 
@@ -337,24 +339,24 @@ private lemma sectionMap_surjective_of_sectionImage_eq (U : S.Opens) {A B C : Ov
   rwa [sectionMap_comp] at hy
 
 private lemma isIso_of_sectionMap_bijective {ι : Type*} (U : ι → S.Opens)
-    (hU : ∀ i, IsAffineOpen (U i)) (hcover : iSup U = ⊤) {A B : Over S} (g : A ⟶ B)
-    [IsAffineHom B.hom] [IsAffineHom g.left]
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hcover : iSup U = ⊤) {A B : Over S} (g : A ⟶ B)
+    [AlgebraicGeometry.IsAffineHom B.hom] [AlgebraicGeometry.IsAffineHom g.left]
     (hg : ∀ i, Function.Bijective (sectionMap (U i) g)) : IsIso g.left := by
   have hcover' : (⨆ i, B.hom ⁻¹ᵁ U i) = ⊤ := by
-    rw [← Scheme.Hom.preimage_iSup, hcover, Scheme.Hom.preimage_top]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hcover, AlgebraicGeometry.Scheme.Hom.preimage_top]
   rw [← MorphismProperty.isomorphisms.iff]
-  refine (IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
+  refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
     (fun i => B.hom ⁻¹ᵁ U i) hcover').mpr fun i => ?_
   rw [MorphismProperty.isomorphisms.iff,
-    isIso_morphismRestrict_iff_isIso_app _ ((hU i).preimage B.hom)]
+    AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app _ ((hU i).preimage B.hom)]
   exact (ConcreteCategory.isIso_iff_bijective _).mpr
     ((sectionMap_iff_app (U i) g fun f => Function.Bijective f).mp (hg i))
 
 /-- Among a nonempty family of morphisms out of a fixed finite scheme over a locally Noetherian
 base there is one whose images of sections, on a fixed finite family of affine opens, cannot be
 properly enlarged. -/
-private lemma exists_maximal_sectionImage {X : Scheme.{u}} [IsLocallyNoetherian S] (f : X ⟶ S)
-    [IsFinite f] {ι : Type*} [Finite ι] (U : ι → S.Opens) (hU : ∀ i, IsAffineOpen (U i))
+private lemma exists_maximal_sectionImage {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] {ι : Type*} [Finite ι] (U : ι → S.Opens) (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     {α : Type*} [Nonempty α] (B : α → Over S) (g : ∀ a, Over.mk f ⟶ B a) :
     ∃ a, ∀ b, (∀ i, sectionImage (U i) (g a) ≤ sectionImage (U i) (g b)) →
       ∀ i, sectionImage (U i) (g a) = sectionImage (U i) (g b) := by
@@ -363,7 +365,7 @@ private lemma exists_maximal_sectionImage {X : Scheme.{u}} [IsLocallyNoetherian 
   let M (i : ι) := Γ(X, f ⁻¹ᵁ U i)
   let algebraInst (i : ι) : Algebra (R i) (M i) := (f.app (U i)).hom.toAlgebra
   have noetherianInst (i : ι) : IsNoetherianRing (R i) :=
-    IsLocallyNoetherian.component_noetherian ⟨U i, hU i⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U i, hU i⟩
   have finiteInst (i : ι) : Module.Finite (R i) (M i) := f.finite_app (U i) (hU i)
   let v : α → ∀ i, (Submodule (R i) (M i))ᵒᵈ :=
     fun a i => OrderDual.toDual (sectionImage (U i) (g a))
@@ -379,7 +381,7 @@ end Sections
 /-! ### A resolution is dominated by a chain of point blowups -/
 
 /-- A factorization of a morphism through a chain of blowups at closed points. -/
-private structure ResolutionFactorization {X Y : Scheme.{u}} (f : X ⟶ Y) where
+private structure ResolutionFactorization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) where
   /-- The intermediate scheme, as an object over `Y`. -/
   obj : Over Y
   /-- The chain of blowups at closed points producing it. -/
@@ -389,30 +391,30 @@ private structure ResolutionFactorization {X Y : Scheme.{u}} (f : X ⟶ Y) where
   /-- The factorization is birational. -/
   birational : IsBirational lift.left
 
-private lemma resolutionFactorization_properties {X Y : Scheme.{u}} [IsIntegral Y]
-    [IsNoetherian Y] (hYdim : topologicalKrullDim Y = 1) {f : X ⟶ Y} [IsFinite f]
+private lemma resolutionFactorization_properties {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsNoetherian Y] (hYdim : topologicalKrullDim Y = 1) {f : X ⟶ Y} [AlgebraicGeometry.IsFinite f]
     (a : ResolutionFactorization f) :
-    IsNoetherian a.obj.left ∧ IsIntegral a.obj.left ∧ IsFinite a.obj.hom ∧
-      IsFinite a.lift.left := by
+    AlgebraicGeometry.IsNoetherian a.obj.left ∧ AlgebraicGeometry.IsIntegral a.obj.left ∧ AlgebraicGeometry.IsFinite a.obj.hom ∧
+      AlgebraicGeometry.IsFinite a.lift.left := by
   obtain ⟨hN, hI, hP, hB⟩ := pointBlowupChain_properties hYdim a.chain
   have := hI
   have := hP
-  have : IsFinite a.obj.hom :=
+  have : AlgebraicGeometry.IsFinite a.obj.hom :=
     isFinite_of_isProper_of_isBirational a.obj.hom hB (le_of_eq hYdim)
-  have hcomp : IsFinite (a.lift.left ≫ a.obj.hom) := by
+  have hcomp : AlgebraicGeometry.IsFinite (a.lift.left ≫ a.obj.hom) := by
     rw [Over.w a.lift]
-    exact inferInstanceAs (IsFinite f)
-  exact ⟨hN, hI, inferInstance, IsFinite.of_comp a.lift.left a.obj.hom⟩
+    exact inferInstanceAs (AlgebraicGeometry.IsFinite f)
+  exact ⟨hN, hI, inferInstance, AlgebraicGeometry.IsFinite.of_comp a.lift.left a.obj.hom⟩
 
 /-- **A resolution of a one-dimensional integral Noetherian scheme is dominated by a regular
 chain of blowups at closed points.** This is the substantial implication of [Stacks, Tag 0BI4],
 (2) ⇒ (3). -/
-theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsFinite f]
+theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (hf : IsBirational f) (hYdim : topologicalKrullDim Y = 1) (hreg : IsRegular X) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Y), PointBlowupChain Y Set.univ W g ∧ IsRegular W := by
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ Y), PointBlowupChain Y Set.univ W g ∧ IsRegular W := by
   classical
-  have hXsrc : IsIntegral (Over.mk f).left := inferInstanceAs (IsIntegral X)
+  have hXsrc : AlgebraicGeometry.IsIntegral (Over.mk f).left := inferInstanceAs (AlgebraicGeometry.IsIntegral X)
   have : Nonempty (ResolutionFactorization f) :=
     ⟨{ obj := Over.mk (𝟙 Y)
        chain := .refl
@@ -420,11 +422,11 @@ theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : Scheme.{u}} [Is
        birational := hf }⟩
   let 𝒰 := Y.affineCover.finiteSubcover
   let U (i : 𝒰.I₀) : Y.Opens := (𝒰.f i).opensRange
-  have hU (i : 𝒰.I₀) : IsAffineOpen (U i) := by
-    have : IsAffine (𝒰.X i) := by
-      dsimp only [𝒰, Scheme.OpenCover.finiteSubcover]
+  have hU (i : 𝒰.I₀) : AlgebraicGeometry.IsAffineOpen (U i) := by
+    have : AlgebraicGeometry.IsAffine (𝒰.X i) := by
+      dsimp only [𝒰, AlgebraicGeometry.Scheme.OpenCover.finiteSubcover]
       infer_instance
-    exact isAffineOpen_opensRange (𝒰.f i)
+    exact AlgebraicGeometry.isAffineOpen_opensRange (𝒰.f i)
   have hcover : iSup U = ⊤ := 𝒰.iSup_opensRange
   obtain ⟨a, ha⟩ := exists_maximal_sectionImage f U hU
     (fun a : ResolutionFactorization f => a.obj) (fun a => a.lift)
@@ -438,12 +440,12 @@ theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : Scheme.{u}} [Is
   refine ⟨a.obj.left, a.obj.hom, a.chain, ?_⟩
   refine isRegular_of_forall_isEffectiveCartierDivisor_vanishingIdeal hdimW fun y hy => ?_
   set J : a.obj.left.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds a.obj.left) with hJdef
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds a.obj.left) with hJdef
   have hJ : J ≠ ⊥ := vanishingIdeal_singleton_ne_bot hYdim a.obj.hom
     (pointBlowupChain_properties hYdim a.chain).2.2.2 y hy
-  have : IsIntegral (blowUp J) := isIntegral_blowUp J hJ
+  have : AlgebraicGeometry.IsIntegral (blowUp J) := isIntegral_blowUp J hJ
   have hbb : IsBirational (blowUpToBase J) := isBirational_blowUpToBase J hJ
-  have hdomLift : IsDominant a.lift.left := a.birational.isDominant
+  have hdomLift : AlgebraicGeometry.IsDominant a.lift.left := a.birational.isDominant
   have hXdim : topologicalKrullDim X ≤ 1 :=
     (topologicalKrullDim_le_of_isIntegralHom f).trans (le_of_eq hYdim)
   have hsupp : (J.support : Set a.obj.left) ≠ Set.univ := by
@@ -473,11 +475,11 @@ theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : Scheme.{u}} [Is
   have := hI'
   have := hF'
   have := hL'
-  have hkfin : IsFinite k.left := by
-    have : IsFinite (k.left ≫ a.obj.hom) := hF'
-    exact IsFinite.of_comp k.left a.obj.hom
-  have hdomLift' : IsDominant a'.lift.left := a'.birational.isDominant
-  have hdomk : IsDominant k.left := hbb.isDominant
+  have hkfin : AlgebraicGeometry.IsFinite k.left := by
+    have : AlgebraicGeometry.IsFinite (k.left ≫ a.obj.hom) := hF'
+    exact AlgebraicGeometry.IsFinite.of_comp k.left a.obj.hom
+  have hdomLift' : AlgebraicGeometry.IsDominant a'.lift.left := a'.birational.isDominant
+  have hdomk : AlgebraicGeometry.IsDominant k.left := hbb.isDominant
   have hkiso : IsIso k.left := isIso_of_sectionMap_bijective U hU hcover k fun i =>
     ⟨sectionMap_injective (U i) k,
       sectionMap_surjective_of_sectionImage_eq (U i) a'.lift k
@@ -491,13 +493,13 @@ theorem exists_pointBlowupChain_isRegular_of_isResolution {X Y : Scheme.{u}} [Is
 finite.** An alteration is finite over a nonempty open of the target, hence quasi-finite at the
 generic point of its source, so [Stacks, Tag 0AB7] makes it finite over a neighbourhood of every
 point of the target; finiteness is Zariski local on the target. -/
-theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsAlteration f)
-    (hY : topologicalKrullDim Y ≤ 1) : IsFinite f := by
-  have : IsProper f := hf.1
-  have : IsIntegral X := hf.2.2.1
+theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsAlteration f)
+    (hY : topologicalKrullDim Y ≤ 1) : AlgebraicGeometry.IsFinite f := by
+  have : AlgebraicGeometry.IsProper f := hf.1
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
   obtain ⟨U, hUne, hUfin⟩ := hf.2.2.2
-  have : IsFinite (f ∣_ U) := hUfin
+  have : AlgebraicGeometry.IsFinite (f ∣_ U) := hUfin
   have hgen : f (genericPoint X) = genericPoint Y :=
     ((tfae_isDominant_of_isIntegral f).out 1 2).mp hf.2.1
   have hηY : genericPoint Y ∈ U :=
@@ -513,17 +515,17 @@ theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : Scheme.{u}
         hxW (f ⁻¹ᵁ W).is_open'
       exact ⟨⟨W, hW⟩, ⟨V, hV⟩, hxV, hVW, f.finiteType_appLE hW hV hVW⟩
     · have h2 : ((f ∣_ U) ≫ U.ι).QuasiFiniteAt (⟨genericPoint X, hηU⟩ : (f ⁻¹ᵁ U)) :=
-        (Scheme.Hom.quasiFiniteAt_comp_iff (f := f ∣_ U) (g := U.ι)).mpr
+        (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff (f := f ∣_ U) (g := U.ι)).mpr
           ((f ∣_ U).quasiFiniteAt _)
       have h1 : ((f ⁻¹ᵁ U).ι ≫ f).QuasiFiniteAt (⟨genericPoint X, hηU⟩ : (f ⁻¹ᵁ U)) := by
-        rwa [← morphismRestrict_ι f U]
-      have h3 := (Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion
+        rwa [← AlgebraicGeometry.morphismRestrict_ι f U]
+      have h3 := (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion
         (f := (f ⁻¹ᵁ U).ι) (g := f)).mp h1
-      simpa only [Scheme.Opens.ι_apply] using h3
-  have key : ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧ IsFinite (f ∣_ V) := by
+      simpa only [AlgebraicGeometry.Scheme.Opens.ι_apply] using h3
+  have key : ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧ AlgebraicGeometry.IsFinite (f ∣_ V) := by
     intro y
     have hstalk : ringKrullDim (Y.presheaf.stalk y) ≤ 1 := by
-      rw [ringKrullDim_stalk_eq_coheight]
+      rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
       calc (coheight y : WithBot ℕ∞)
           ≤ topologicalKrullDim (Y : Type u) := by
             rw [topologicalKrullDim,
@@ -535,9 +537,9 @@ theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : Scheme.{u}
     rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hη
     subst hη
     exact hqf
-  have hzl : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have hzl : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
-  exact IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict key
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict key
 
 /-! ### The equivalence -/
 
@@ -546,46 +548,46 @@ following are equivalent: there is an alteration `X → Y` with `X` regular; the
 of singularities of `Y`; there is a finite sequence of blowups in closed points
 `Y_n → … → Y_1 → Y` with `Y_n` regular; and the normalization `Y^ν → Y` is finite. -/
 @[stacks 0BI4, ega "IV 7.9.1" "more general"]
-theorem resolveCurve_tfae (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
+theorem resolveCurve_tfae (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hYdim : topologicalKrullDim Y = 1) :
     List.TFAE [
-      ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X,
-      ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsResolution f,
-      ∃ (X : Scheme.{u}) (f : X ⟶ Y), PointBlowupChain Y Set.univ X f ∧ IsRegular X,
-      IsFinite (Scheme.normalization Y
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X,
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsResolution f,
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), PointBlowupChain Y Set.univ X f ∧ IsRegular X,
+      AlgebraicGeometry.IsFinite (Scheme.normalization Y
         finite_irreducibleComponents_isCompactOpen_of_isNoetherian)] := by
   classical
   set hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompactOpen_of_isNoetherian
   tfae_have 1 → 4 := by
     rintro ⟨X, f, hf, hreg⟩
-    have : IsProper f := hf.1
-    have : IsIntegral X := hf.2.2.1
-    have : IsNoetherian X := isNoetherian_of_isProper_over_noetherian f
-    have hdom : IsDominant f := hf.2.1
-    have : IsFinite f :=
+    have : AlgebraicGeometry.IsProper f := hf.1
+    have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
+    have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_noetherian f
+    have hdom : AlgebraicGeometry.IsDominant f := hf.2.1
+    have : AlgebraicGeometry.IsFinite f :=
       isFinite_of_isAlteration_of_topologicalKrullDim_le_one f hf (le_of_eq hYdim)
     exact normalization_isFinite_of_isFinite_regular_alteration Y X f hf hreg
   tfae_have 4 → 2 := by
     intro hfinite
-    refine ⟨Y.normalizationScheme hY, Scheme.normalization Y hY, ⟨?_, ?_, inferInstance⟩, ?_⟩
+    refine ⟨(AlgebraicGeometry.Scheme.normalizationScheme Y hY), Scheme.normalization Y hY, ⟨?_, ?_, inferInstance⟩, ?_⟩
     · exact Scheme.isBirational_normalization Y hY
-    · have : IsFinite (Scheme.normalization Y hY) := hfinite
+    · have : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) := hfinite
       infer_instance
-    · have : IsFinite (Scheme.normalization Y hY) := hfinite
-      have : IsLocallyNoetherian (Y.normalizationScheme hY) :=
-        LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
-      have hNdim : topologicalKrullDim (Y.normalizationScheme hY) = 1 := by
+    · have : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) := hfinite
+      have : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
+      have hNdim : topologicalKrullDim ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) = 1 := by
         rw [topologicalKrullDim_eq_of_isIntegralHom_of_surjective (Scheme.normalization Y hY),
           hYdim]
-      have : IsNormal (Y.normalizationScheme hY) := Scheme.isNormal_normalizationScheme Y hY
+      have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := Scheme.isNormal_normalizationScheme Y hY
       exact isRegular_of_isNormal_of_topologicalKrullDim_le_one _ (le_of_eq hNdim)
   tfae_have 2 → 1 := by
     rintro ⟨X, f, hmod, hreg⟩
-    have : IsProper f := hmod.2.1
-    have : IsIntegral X := hmod.2.2
-    have hdom : IsDominant f := hmod.1.isDominant
-    have hfin (Z : Scheme.{u}) [IsIntegral Z] : Finite (irreducibleComponents Z) := by
+    have : AlgebraicGeometry.IsProper f := hmod.2.1
+    have : AlgebraicGeometry.IsIntegral X := hmod.2.2
+    have hdom : AlgebraicGeometry.IsDominant f := hmod.1.isDominant
+    have hfin (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] : Finite (irreducibleComponents Z) := by
       rw [irreducibleComponents_eq_singleton]
       infer_instance
     obtain ⟨V, hVdense, hViso⟩ :=
@@ -597,10 +599,10 @@ theorem resolveCurve_tfae (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
     infer_instance
   tfae_have 2 → 3 := by
     rintro ⟨X, f, hmod, hreg⟩
-    have : IsProper f := hmod.2.1
-    have : IsIntegral X := hmod.2.2
-    have : IsNoetherian X := isNoetherian_of_isProper_over_noetherian f
-    have : IsFinite f := isFinite_of_isProper_of_isBirational f hmod.1 (le_of_eq hYdim)
+    have : AlgebraicGeometry.IsProper f := hmod.2.1
+    have : AlgebraicGeometry.IsIntegral X := hmod.2.2
+    have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_noetherian f
+    have : AlgebraicGeometry.IsFinite f := isFinite_of_isProper_of_isBirational f hmod.1 (le_of_eq hYdim)
     exact exists_pointBlowupChain_isRegular_of_isResolution f hmod.1 hYdim hreg
   tfae_have 3 → 2 := by
     rintro ⟨X, f, hchain, hreg⟩
@@ -611,3 +613,4 @@ theorem resolveCurve_tfae (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
 end AlgebraicGeometry
 
 end
+end Stacks

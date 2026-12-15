@@ -55,7 +55,7 @@ section Uniqueness
 
 variable {A A' C : Type*} [Category A] [Category A'] [Category C] [Abelian A] [Abelian A']
   [Abelian C] [EnoughInjectives A] [EnoughInjectives A'] (P : A' ⥤ A) [P.Additive]
-  (T : DeltaFunctor A C) (U : ℕ → A' → C)
+  (T : CategoryTheory.DeltaFunctor A C) (U : ℕ → A' → C)
   (δU : ∀ {S' : ShortComplex A'}, S'.ShortExact → ∀ q : ℕ, U q S'.X₃ ⟶ U (q + 1) S'.X₁)
 
 /-- **Families of maps out of a δ-functor indexed by pairs are determined in degree zero.** Let
@@ -215,7 +215,7 @@ public theorem isZero_projectionSource_biprod (I : X.Modules) [Injective I] (J :
       Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.rightAcyclic_pushforward_obj_injective
         g' f ((Stacks.ProjectionFormula.tensorRightInvertible X'
           ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback f).obj G))).obj J)
-    have hz := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).1.1 hac).2
+    have hz := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).1.1 hac).2
       ((q + 1 : ℕ) : ℤ) (by omega)
     refine (hz.of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ (q + 1)).app _)).of_iso ?_
     exact ((Scheme.Modules.pushforward f).rightDerived (q + 1)).mapIso
@@ -555,7 +555,7 @@ public theorem projectionFormulaDeltaApp_zero (F : X.Modules) :
         (Stacks.ProjectionFormula.pushforwardTensorRightFiniteLocallyFreeNatIso f G).hom.app F ≫
         (Stacks.ProjectionFormula.tensorRightInvertible S G).map
           ((rightDerivedZeroIsoPlus (Scheme.Modules.pushforward f)).inv.app F) :=
-  (congrArg (fun η => η.app F) (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
+  (congrArg (fun η => η.app F) (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
     (projectionFormulaZero f G))).trans rfl
 
 /-- The projection formula map of `Stacks.ProjectionFormula` is that of
@@ -848,7 +848,7 @@ public theorem projectionFormulaDeltaApp_naturality_right (F : X.Modules) (q : �
       (pushDelta f).precompNatTrans
           (tensorRightInvertibleNatTrans X ((Scheme.Modules.pullback f).map γ)) ≫
         (projectionFormulaDelta f G').hom := by
-    refine DeltaFunctor.IsUniversal.hom_ext_zero (F := projectionSourceDelta f G) ?_
+    refine CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero (F := projectionSourceDelta f G) ?_
     refine NatTrans.ext (funext fun A => ?_)
     change (projectionFormulaDeltaApp f G A 0).hom ≫ (tensorRightInvertibleNatTrans S γ).app _ =
       ((Scheme.Modules.pushforward f).rightDerived 0).map

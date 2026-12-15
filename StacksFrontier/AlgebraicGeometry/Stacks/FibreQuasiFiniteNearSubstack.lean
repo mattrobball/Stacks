@@ -151,26 +151,28 @@ point of `|F|` is excluded by stating the hypothesis on `|Fsp|`.
 * [Stacks Project, Tag 06UA](https://stacks.math.columbia.edu/tag/06UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
 
 variable (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 /-! ### From an open subspace of a representing algebraic space to an open substack -/
 
@@ -211,7 +213,7 @@ theorem relativeProperty_locallyQuasiFinite_openSubspaceFibreMap_comp
     (yoneda.obj (fieldPointObject B S hS k hk toBase)) hWsp
     (isAlgebraicSpace_yoneda B S hS _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)).mpr ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)).mpr ?_
   rw [representingMap_openSubspaceFibreMap_comp.{u, w} B S hS 𝒳 U hU k hk toBase f g
     Fsp hFsp eF W hWsp]
   exact hqf
@@ -249,7 +251,7 @@ theorem fibreIsLocallyQuasiFiniteNear_of_isLocallyQuasiFinite_isOpenSubspace
     (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp) hiImm
   obtain ⟨c, hce, ⟨hcα⟩⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage
     (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp) hiImm hP
-  refine ⟨⟨(CatFiberedInGroupoids.homFunctor
+  refine ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor
       (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g
         Fsp hFsp eF W hWsp).hom).essImage, inferInstance, hP,
     AlgebraicStacks.isOpenImmersion_essImageInclusion
@@ -338,11 +340,11 @@ theorem isLocallyOfFiniteType_fibreSpaceStructureMorphism
     (𝒴 := schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase))
     Fsp (yoneda.obj (fieldPointObject B S hS k hk toBase)) hFsp
     (isAlgebraicSpace_yoneda B S hS _) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g)
     (AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f g
       (twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)) hf)
 
 include hFsp in
@@ -375,7 +377,7 @@ theorem fibreIsLocallyQuasiFiniteNear_of_dimensionAtPoint_eq_zero
           (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val eF).functor z) := by
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (fieldPointObject B S hS k hk toBase)) := by
-    change Subsingleton (Spec (CommRingCat.of k))
+    change Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k))
     infer_instance
   have hft := isLocallyOfFiniteType_fibreSpaceStructureMorphism.{u, w} B S hS 𝒳 U hU k hk
     toBase f g Fsp hFsp eF hf
@@ -492,3 +494,4 @@ theorem exists_isOpenSubspace_isLocallyQuasiFinite_of_dimensionAtPoint_eq_zero
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

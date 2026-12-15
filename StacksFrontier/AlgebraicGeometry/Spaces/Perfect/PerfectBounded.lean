@@ -20,6 +20,7 @@ Let `X` be a quasi-compact algebraic space over a scheme `S` and `E` a perfect o
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -32,11 +33,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -46,7 +48,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A perfect object on a quasi-compact algebraic space is bounded**: its cohomology sheaves
 vanish outside a finite interval of degrees. -/
@@ -80,11 +82,12 @@ theorem exists_isZero_homology_of_isPerfect (X : AlgebraicSpaces B S hS)
     rcases hi with hi | hi
     · exact DerivedCategory.isZero_of_isGE _ a i hi
     · exact DerivedCategory.isZero_of_isLE _ b i hi
-  refine IsZero.of_iso ?_ ((L.mapDerivedCategoryHomologyIso i).app E).symm
+  refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L i)).app E).symm
   refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ i).mapIso e)
   exact IsZero.of_iso ((representedAffineAssociated B S hS W).map_isZero hPi)
-    (((representedAffineAssociated B S hS W).mapDerivedCategoryHomologyIso i).app _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS W) i)).app _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

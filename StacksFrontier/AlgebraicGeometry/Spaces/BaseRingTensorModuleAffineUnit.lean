@@ -56,17 +56,19 @@ The argument is the following.
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The global functions of the model of the small étale site are those of the site.** The
 model is equivalent to the small étale site, so restricting a compatible family along the
@@ -122,10 +124,10 @@ theorem bijective_globalFunctionsOfMap_id :
     Function.Bijective (globalFunctionsOfMap (𝟙 (schemeSpace T))) := by
   refine Function.bijective_iff_has_inverse.2
     ⟨fun s => s.val (op (selfChart B S hS T)), fun r => ?_, fun s => ?_⟩
-  · change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  · change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartToBaseOfMap (𝟙 (schemeSpace T)) (selfChart B S hS T))).op).hom r = r
     rw [chartToBase_id_selfChart]
-    have h : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 T)).op = 𝟙 _ := by
+    have h : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 T)).op = 𝟙 _ := by
       rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
     exact ConcreteCategory.congr_hom h r
   · refine Subtype.ext (funext fun U => ?_)
@@ -136,9 +138,9 @@ bijective on the sections over the identity chart is an isomorphism**: every aff
 the identity chart, so the morphism is bijective over every affine chart
 (`AlgebraicGeometry.Space.bijective_val_app_of_bijective_of_cartesian`), hence an isomorphism
 (`AlgebraicGeometry.Space.isIso_of_bijective_app_of_isAffineChart`). -/
-theorem isIso_of_bijective_app_selfChart (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem isIso_of_bijective_app_selfChart (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {G₁ G₂ : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property}
-    (hG₁ : G₁.IsQuasicoherentOnSite) (hG₂ : G₂.IsQuasicoherentOnSite) (φ : G₁ ⟶ G₂)
+    (hG₁ : (SheafOfModules.IsQuasicoherentOnSite G₁)) (hG₂ : (SheafOfModules.IsQuasicoherentOnSite G₂)) (φ : G₁ ⟶ G₂)
     (h : Function.Bijective (φ.val.app (op (selfChart B S hS T)))) : IsIso φ :=
   SmallEtale.isIso_of_bijective_app_of_isAffineChart B S hS (schemeSpace T).obj (schemeSpace
       T).property φ
@@ -168,7 +170,7 @@ base-ring datum `φ : R →+* Γ(X, 𝒪_X)`.** The datum `φ'` of `M ↦ g^*(ε
 `φ = φ' ∘ σ` with `σ` a ring isomorphism, and `𝒪_X ⊗_φ - ≅ 𝒪_X ⊗_{φ'} (A ⊗_σ -)` is the
 composite of extension of scalars along `σ` with the fully faithful `M ↦ g^*(ε^*(M̃))`. -/
 def baseRingTensorModuleFullyFaithfulOfIso {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (p : Spec (CommRingCat.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
     (g : X ≅ schemeSpace (BigFppfOver.mk B S hS hA p))
     (φ : R →+* modelGlobalFunctions B S hS X) (hφ : Function.Bijective φ) :
     (baseRingTensorModule B S hS X φ).FullyFaithful := by
@@ -211,7 +213,7 @@ end FullyFaithful
 ring acting through the identity of `T`: Stacks 07UZ for the algebraic space represented by an
 affine object of the site. -/
 theorem isIso_baseRingTensorModuleAdjunction_unit_id_of_isAffine
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsIso (baseRingTensorModuleAdjunction B S hS (schemeSpace T)
       (baseRingHomOfMap (𝟙 (schemeSpace T)))).unit :=
   isIso_baseRingTensorModuleAdjunction_unit_of_isAffineSpace
@@ -256,7 +258,7 @@ variable {T₀ : BigFppfOver B S hS} (h : T ⟶ T₀)
 
 /-- The ring map `Γ(T₀, 𝒪_{T₀}) ⟶ Γ(T, 𝒪_T)` of a morphism `h : T ⟶ T₀` of the site. -/
 abbrev baseRingMapOfHom : baseRing B S hS T₀ →+* baseRing B S hS T :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom
+  (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom
 
 /-- `Γ(T₀, h_* -) ≅ Res_α Γ(T, -)` as `Γ(T₀)`-modules, for `h : T ⟶ T₀` and `α = Γ(h)`. -/
 def pushforwardGlobalSectionsRestrictScalarsIso :
@@ -313,8 +315,8 @@ identity chart, that is on global sections; there it is the composite of the inv
 `Res M ⟶ Γ(T₀, 𝒪_{T₀} ⊗ Res M)` with `Res M ≅ Res Γ(T, 𝒪_T ⊗ M) ≅ Γ(T₀, h_*(𝒪_T ⊗ M))`, the
 units being invertible on affines. -/
 theorem isIso_pushforwardBaseRingTensorMap
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     IsIso (pushforwardBaseRingTensorMap T h) := by
   refine (NatTrans.isIso_iff_isIso_app _).2 fun M => ?_
   let adj₀ := baseRingTensorModuleAdjunction B S hS (schemeSpace T₀)
@@ -331,13 +333,13 @@ theorem isIso_pushforwardBaseRingTensorMap
     rw [pushforwardBaseRingTensorMap_app]
     exact (adj₀.homEquiv_unit _ _ _).symm.trans ((adj₀.homEquiv _ _).apply_symm_apply _)
   have := IsIso.of_isIso_fac_left hcomp
-  have h₁ : ((baseRingTensorModule B S hS (schemeSpace T₀)
+  have h₁ : (SheafOfModules.IsQuasicoherentOnSite ((baseRingTensorModule B S hS (schemeSpace T₀)
       (baseRingHomOfMap (𝟙 (schemeSpace T₀)))).obj
-      ((ModuleCat.restrictScalars.{u} (baseRingMapOfHom T h)).obj M)).IsQuasicoherentOnSite :=
+      ((ModuleCat.restrictScalars.{u} (baseRingMapOfHom T h)).obj M))) :=
     isQuasicoherentOnSite_baseRingTensorModule B S hS (schemeSpace T₀) _ _
-  have h₂ : ((modulePushforward B S hS (schemeSpaceMap h)).obj
+  have h₂ : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (schemeSpaceMap h)).obj
       ((baseRingTensorModule B S hS (schemeSpace T) (baseRingHomOfMap (𝟙 (schemeSpace T)))).obj
-        M)).IsQuasicoherentOnSite :=
+        M))) :=
     isQuasicoherentOnSite_modulePushforward_of_isAffineHom' (schemeSpaceMap h)
       (isAffineHom_yoneda_map B S hS h)
       (isQuasicoherentOnSite_baseRingTensorModule B S hS (schemeSpace T) _ M)
@@ -349,8 +351,8 @@ theorem isIso_pushforwardBaseRingTensorMap
 /-- `𝒪_{T₀} ⊗_{R₀} Res_α M ≅ h_*(𝒪_T ⊗_R M)` naturally in `M`, for `h : T ⟶ T₀` of affine
 objects. -/
 def pushforwardBaseRingTensorIso
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ModuleCat.restrictScalars.{u} (baseRingMapOfHom T h) ⋙
         baseRingTensorModule B S hS (schemeSpace T₀) (baseRingHomOfMap (𝟙 (schemeSpace T₀))) ≅
       baseRingTensorModule B S hS (schemeSpace T) (baseRingHomOfMap (𝟙 (schemeSpace T))) ⋙
@@ -363,3 +365,4 @@ end AffinePushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

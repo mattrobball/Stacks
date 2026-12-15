@@ -119,22 +119,22 @@ The main result is that for a multiplicative subset `S ⊆ R` the family
 contains the whole ring `R` (as a top ideal) and is closed under the Oka
 condition: whenever both the colon ideal `(I : a) = I.colon (span {a})` and the
 ideal `(I, a) = I ⊔ span {a}` belong to `F`, then `I` belongs to `F`. -/
-def IsOkaFamilyUniversal {R : Type*} [CommSemiring R] (F : Set (Ideal R)) : Prop :=
+def _root_.Stacks.IsOkaFamilyUniversal {R : Type*} [CommSemiring R] (F : Set (Ideal R)) : Prop :=
   (⊤ : Ideal R) ∈ F ∧
     ∀ (I : Ideal R) (a : R),
       (I.colon (Ideal.span {a}) ∈ F) → (I ⊔ Ideal.span {a} ∈ F) → I ∈ F
 
 /-- The family of ideals meeting a multiplicative subset `S`: those ideals `I`
 with `(I : Set R) ∩ (S : Set R) ≠ ∅`. -/
-def meetsSubmonoidFamily {R : Type*} [CommSemiring R] (S : Submonoid R) :
+def _root_.Stacks.meetsSubmonoidFamily {R : Type*} [CommSemiring R] (S : Submonoid R) :
     Set (Ideal R) :=
   {I : Ideal R | ((I : Set R) ∩ (S : Set R)).Nonempty}
 
 /-- **Stacks Tag 05KA.** For a commutative semiring `R` and a multiplicative subset
 `S` of `R`, the family of ideals meeting `S` is an Oka family. -/
 @[stacks 05KA]
-theorem isOkaFamilyUniversal_meetsSubmonoidFamily {R : Type*} [CommSemiring R]
-    (S : Submonoid R) : IsOkaFamilyUniversal (meetsSubmonoidFamily S) := by
+theorem _root_.Stacks.isOkaFamilyUniversal_meetsSubmonoidFamily {R : Type*} [CommSemiring R]
+    (S : Submonoid R) : Stacks.IsOkaFamilyUniversal (Stacks.meetsSubmonoidFamily S) := by
   have h := Stacks.Algebra.OkaFamily.Ideal.isOka_intersects_multiplicative_set S
   refine ⟨⟨1, trivial, S.one_mem⟩, fun I a ⟨t, htI, htS⟩ ⟨s, hsI, hsS⟩ ↦ ?_⟩
   obtain ⟨u, hu, huI⟩ := h.oka (I := I) (a := a) ⟨s, hsS, hsI⟩ ⟨t, htS, htI⟩

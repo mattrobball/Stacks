@@ -35,13 +35,15 @@ the punctured spectrum, whose hypotheses are supplied by
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,13 +55,13 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (A B : Type u) [CommRing A] [I
     [Algebra A B] [FaithfulSMul A B] (p : ℕ) [Fact p.Prime] [CharP A p] (ρ : B → A)
     (hρ : ∀ s, algebraMap A B (ρ s) = s ^ p) (θ : A →+ A) (hθ : ∀ a z, θ (a ^ p * z) = a * θ z)
     (c : A) {n : ℕ} (b β : Fin n → B) (hc : ∀ s : B, c • s = ∑ i, θ (ρ (b i) * ρ s) • β i)
-    {X Y : Scheme.{u}} [IsNormal X] [IsNormal Y] (f : X ⟶ Spec (.of A)) (g : Y ⟶ Spec (.of B))
-    (π : Y ⟶ X) [IsFinite π] [Surjective π] (hf : IsModification f) (hg : IsModification g)
-    (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    {X Y : AlgebraicGeometry.Scheme.{u}} [IsNormal X] [IsNormal Y] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ AlgebraicGeometry.Spec (.of B))
+    (π : Y ⟶ X) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] (hf : IsModification f) (hg : IsModification g)
+    (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
     (hX : IsZeroFirstStructureSheafCohomology X) (x : firstCohomologyAsBaseModule Y g) :
     algebraMap A B c • x = 0 := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   let : Algebra A X.functionField := baseFunctionFieldAlgebra f
   let : Algebra B Y.functionField := baseFunctionFieldAlgebra g
   let : Algebra X.functionField Y.functionField := functionFieldAlgebra π
@@ -120,7 +122,7 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (A B : Type u) [CommRing A] [I
     apply E.injective
     rw [map_smul, map_zero]
     let y : ((Scheme.sectionsFunctor X).rightDerived 1).obj
-        ((Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)) := E x'
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)) := E x'
     change baseSection X f c • y = 0
     rw [← Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X (baseSection X f c) 1 _ y,
       hmod]
@@ -134,3 +136,4 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (A B : Type u) [CommRing A] [I
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

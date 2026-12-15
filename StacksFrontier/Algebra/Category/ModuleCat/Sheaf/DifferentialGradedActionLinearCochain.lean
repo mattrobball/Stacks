@@ -46,14 +46,16 @@ action-linearity is stated with `HEq` and why the transport lemmas `cochain_v_he
 * [Stacks Project, Tag 0FS0](https://stacks.math.columbia.edu/tag/0FS0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -277,3 +279,4 @@ theorem exists_actionLinear_colimit {K : Type max u v w} [Category.{max u v w} K
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -91,16 +91,18 @@ only parts (3) and (4), the stalkwise statement.
 * [Stacks Project, Tag 0EMF](https://stacks.math.columbia.edu/tag/0EMF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The germs at a geometric point `x` of the regular sections of the structure sheaf of `F`,
@@ -193,17 +195,17 @@ theorem regularSectionsStalk_le_nonZeroDivisors (hF : IsAlgebraicSpace B S hS F)
 
 section SchemeLevel
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- Two successive restrictions of a section of the structure sheaf are the single restriction:
 there is at most one morphism between two opens. -/
-private theorem res_comp_eq {X : Scheme.{u}} {Z W' W : X.Opens} (iZ : Z ⟶ W') (iW : W' ⟶ W)
+private theorem res_comp_eq {X : AlgebraicGeometry.Scheme.{u}} {Z W' W : X.Opens} (iZ : Z ⟶ W') (iW : W' ⟶ W)
     (hZW : Z ≤ W) (t : Γ(X, W)) :
     X.presheaf.map iZ.op (X.presheaf.map iW.op t) = X.presheaf.map (homOfLE hZW).op t := by
   rw [← Functor.map_comp_apply, ← op_comp, Subsingleton.elim (iZ ≫ iW) (homOfLE hZW)]
 
 /-- Restricting a regular section to a smaller open keeps it regular. -/
-private theorem isRegularSectionOn_restrict {X : Scheme.{u}} {W W' : X.Opens} (h : W' ≤ W)
+private theorem isRegularSectionOn_restrict {X : AlgebraicGeometry.Scheme.{u}} {W W' : X.Opens} (h : W' ≤ W)
     (t : Γ(X, W)) (ht : IsRegularSectionOn X.toLocallyRingedSpace W t) :
     IsRegularSectionOn X.toLocallyRingedSpace W' (X.presheaf.map (homOfLE h).op t) := by
   rw [Stacks.Meromorphic.isRegularSectionOn_iff_forall_le] at ht ⊢
@@ -214,7 +216,7 @@ private theorem isRegularSectionOn_restrict {X : Scheme.{u}} {W W' : X.Opens} (h
 /-- The germs at a point of a scheme of the sections of the structure sheaf that are regular on
 some open neighbourhood of that point.  These form a multiplicative subset of the local ring:
 the regular sections over an open are a multiplicative subset, stable under restriction. -/
-private noncomputable def regularGermSubmonoid (X : Scheme.{u}) (z : X) :
+private noncomputable def regularGermSubmonoid (X : AlgebraicGeometry.Scheme.{u}) (z : X) :
     Submonoid (X.presheaf.stalk z) where
   carrier := {a | ∃ (W : X.Opens) (hz : z ∈ W) (t : Γ(X, W)),
     IsRegularSectionOn X.toLocallyRingedSpace W t ∧ X.presheaf.germ W z hz t = a}
@@ -246,12 +248,12 @@ affine open neighbourhood of that point.
 By Stacks 0EMF the germ is the germ of a section that is regular on some open neighbourhood;
 the two sections agree on a smaller neighbourhood, and shrinking further to an affine open
 makes the restriction of the global section a nonzerodivisor. -/
-private theorem exists_isAffineOpen_isSMulRegular_restrict (X : Scheme.{u})
+private theorem exists_isAffineOpen_isSMulRegular_restrict (X : AlgebraicGeometry.Scheme.{u})
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ (U : X.Opens), IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (z : X) (f : Γ(X, ⊤))
     (hf : X.presheaf.germ ⊤ z trivial f ∈ (X.presheaf.stalk z)⁰) :
-    ∃ O : X.Opens, IsAffineOpen O ∧ ∃ _hz : z ∈ O,
+    ∃ O : X.Opens, AlgebraicGeometry.IsAffineOpen O ∧ ∃ _hz : z ∈ O,
       IsSMulRegular Γ(X, O) (X.presheaf.map (homOfLE (le_top (a := O))).op f) := by
   have hmem : X.presheaf.germ ⊤ z trivial f ∈ regularGermSubmonoid X z := by
     have hsup :
@@ -272,7 +274,7 @@ private theorem exists_isAffineOpen_isSMulRegular_restrict (X : Scheme.{u})
   obtain ⟨W, hzW, t, hreg, hgerm⟩ := hmem
   obtain ⟨W', hzW', iW, iT, he⟩ :=
     TopCat.Presheaf.germ_eq X.presheaf (V := ⊤) z hzW trivial t f hgerm
-  obtain ⟨O, hO, hzO, hOW'set⟩ := exists_isAffineOpen_mem_and_subset hzW'
+  obtain ⟨O, hO, hzO, hOW'set⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hzW'
   have hOW' : O ≤ W' := hOW'set
   refine ⟨O, hO, hzO, ?_⟩
   have hOW : O ≤ W := hOW'.trans iW.le
@@ -291,7 +293,7 @@ end SchemeLevel
 
 section Converse
 
-open TopologicalSpace IsLocalRing
+open _root_.TopologicalSpace _root_.IsLocalRing
 
 variable (B) (S) (hS)
 
@@ -326,7 +328,7 @@ private theorem neighborhoodChartMap_openNeighborhoodRefinement
 variable {B} {S} {hS}
 
 /-- Regularity of the restriction of a global section transports along an equality of opens. -/
-private lemma isSMulRegular_res_top_congr {X : Scheme.{u}} {W W' : X.Opens} (e : W' = W)
+private lemma isSMulRegular_res_top_congr {X : AlgebraicGeometry.Scheme.{u}} {W W' : X.Opens} (e : W' = W)
     (s : Γ(X, ⊤))
     (hr : IsSMulRegular Γ(X, W) (X.presheaf.map (homOfLE (le_top (a := W))).op s)) :
     IsSMulRegular Γ(X, W') (X.presheaf.map (homOfLE (le_top (a := W'))).op s) := by
@@ -379,15 +381,15 @@ theorem nonZeroDivisors_le_regularSectionsStalk (X : AlgebraicSpaces B S hS)
     (chartScheme V.chart) hassY hfinY (chartPoint B S hS X.obj V) f hregY
   -- the shrunken chart
   set N := openNeighborhoodRefinement B S hS V O huO with hN
-  have hIsAff : IsAffine O.toScheme := hO
-  have hnd : Scheme.Γ.map O.ι.op f ∈ Γ(O.toScheme, ⊤)⁰ :=
+  have hIsAff : AlgebraicGeometry.IsAffine O.toScheme := hO
+  have hnd : AlgebraicGeometry.Scheme.Γ.map O.ι.op f ∈ Γ(O.toScheme, ⊤)⁰ :=
     (isSMulRegular_iff_mem_nonZeroDivisors _).mp
       (isSMulRegular_res_top_congr O.ι_image_top f hregO)
-  have hreg2 : IsRegularSectionOn O.toScheme.toLocallyRingedSpace ⊤ (Scheme.Γ.map O.ι.op f) :=
+  have hreg2 : IsRegularSectionOn O.toScheme.toLocallyRingedSpace ⊤ (AlgebraicGeometry.Scheme.Γ.map O.ι.op f) :=
     (isRegularSectionOn_top_iff_mem_nonZeroDivisors O.toScheme _).mpr hnd
-  have hval : (structurePresheaf B S hS X.obj).map N.hom.hom.op f = Scheme.Γ.map O.ι.op f :=
+  have hval : (structurePresheaf B S hS X.obj).map N.hom.hom.op f = AlgebraicGeometry.Scheme.Γ.map O.ι.op f :=
     congrArg (fun k : smallEtaleScheme B S hS X.obj N.left.chart ⟶ chartScheme V.chart =>
-      Scheme.Γ.map k.op f) (neighborhoodChartMap_openNeighborhoodRefinement B S hS V O huO)
+      AlgebraicGeometry.Scheme.Γ.map k.op f) (neighborhoodChartMap_openNeighborhoodRefinement B S hS V O huO)
   have hRS : IsRegularSection B S hS X.obj N.left.chart
       ((structurePresheaf B S hS X.obj).map N.hom.hom.op f) := by
     rw [hval]; exact hreg2
@@ -626,3 +628,4 @@ end MeromorphicStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,11 +49,11 @@ variable {𝒞 𝒞' : Type*} [Category* 𝒞] [Abelian 𝒞] [HasDerivedCategor
   (F : 𝒞' ⥤ 𝒞) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
   {L : DerivedCategory 𝒞' ⥤ DerivedCategory 𝒞} {R : DerivedCategory 𝒞 ⥤ DerivedCategory 𝒞'}
   (adj : L ⊣ R) [L.CommShift ℤ] [L.IsTriangulated] (eL : L ≅ F.mapDerivedCategory)
-  (A : ObjectProperty 𝒞) (A' : ObjectProperty 𝒞') [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  (A : ObjectProperty 𝒞) (A' : ObjectProperty 𝒞') [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (hA : ∀ M, A' M → A (F.obj M))
 
 include hA eL in
-omit [L.CommShift ℤ] [L.IsTriangulated] [A'.IsWeakSerreClass] in
+omit [L.CommShift ℤ] [L.IsTriangulated] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- `L` carries `D⁺_{𝒜'}` into `D⁺_𝒜`: it preserves boundedness below, and its cohomology objects
 are `F` of those of the source. -/
 theorem derivedCategoryBPlus_obj_of_iso_adjunctionBoundedBelowEquivalence (K : DerivedCategory 𝒞')
@@ -80,7 +80,7 @@ variable (hEquiv : (A.lift (A'.ι ⋙ F) (fun N ↦ hA N.obj N.property)).IsEqui
 
 include hEquiv hUnit eL
 
-omit [L.CommShift ℤ] [L.IsTriangulated] [A.IsWeakSerreClass] in
+omit [L.CommShift ℤ] [L.IsTriangulated] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- **For `ℱ` in `𝒜` the object `R ℱ` is the object of `𝒜'` whose image under `F` is `ℱ`.** -/
 theorem derivedCategoryBPlus_obj_singleFunctor_obj_of_iso_adjunctionBoundedBelowEquivalence
     (M : 𝒞) (hM : A M) :
@@ -97,7 +97,7 @@ theorem derivedCategoryBPlus_obj_singleFunctor_obj_of_iso_adjunctionBoundedBelow
     (DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj A'
       (WeakSerre.isWeakSerre_of_isWeakSerreClass A') N hN')
 
-omit [L.CommShift ℤ] [L.IsTriangulated] [A.IsWeakSerreClass] [A'.IsWeakSerreClass] in
+omit [L.CommShift ℤ] [L.IsTriangulated] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **For `ℱ` in `𝒜` the counit `L R ℱ ⟶ ℱ` is invertible.** Write `ℱ = F ℱ'`; then `ℱ` in
 degree zero is `L` of `ℱ'` in degree zero, at which the unit is invertible. -/
 theorem isIso_counit_app_singleFunctor_obj_of_iso_adjunctionBoundedBelowEquivalence
@@ -108,10 +108,10 @@ theorem isIso_counit_app_singleFunctor_obj_of_iso_adjunctionBoundedBelowEquivale
   have hN := hUnit N hN'
   have eL' := singleFunctorObjIsoOfIsoAdjunctionBoundedBelowDescent F eL N ≪≫
     (DerivedCategory.singleFunctor 𝒞 0).mapIso e
-  have hcounit := Adjunction.isIso_counit_app_obj_of_isIso_unit_app adj _ hN
+  have hcounit := CategoryTheory.Adjunction.isIso_counit_app_obj_of_isIso_unit_app adj _ hN
   exact (NatTrans.isIso_app_iff_of_iso adj.counit eL').mp hcounit
 
-omit [A.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- `R` carries `D⁺_𝒜` into `D⁺_{𝒜'}`: it is exact, it preserves boundedness below, and it carries
 the cohomology objects of its argument, placed in degree zero, into `D⁺_{𝒜'}`. -/
 theorem derivedCategoryBPlus_rightAdjoint_obj_of_iso_adjunctionBoundedBelowEquivalence
@@ -150,12 +150,12 @@ omit hUnit in
 invertible on `D⁺_{𝒜'}` and the counit on `D⁺_𝒜`: both restricted adjoints are then fully
 faithful. -/
 noncomputable def equivalenceBoundedBelowOfIsoAdjunctionBoundedBelowEquivalence
-    (hUnitPlus : DerivedCategoryB.derivedCategoryBPlus A' ≤ adj.unitIsIso)
-    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ adj.counitIsIso) :
+    (hUnitPlus : DerivedCategoryB.derivedCategoryBPlus A' ≤ (CategoryTheory.Adjunction.unitIsIso adj))
+    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ (CategoryTheory.Adjunction.counitIsIso adj)) :
     (DerivedCategoryB.derivedCategoryBPlus A').FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryBPlus A).FullSubcategory :=
-  letI hL := adj.fullyFaithfulιCompLeftAdjointOfLE hUnitPlus
-  letI hR := adj.fullyFaithfulιCompRightAdjointOfLE hCounitPlus
+  letI hL := (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE adj hUnitPlus)
+  letI hR := (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE adj hCounitPlus)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full

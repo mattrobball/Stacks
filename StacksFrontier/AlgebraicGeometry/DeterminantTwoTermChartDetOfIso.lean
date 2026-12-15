@@ -55,17 +55,19 @@ both spellings is type-correct only at default transparency, where `rw` does not
 * [Stacks Project, Lemma 15.124.4 (Tag 0FJM)](https://stacks.math.columbia.edu/tag/0FJM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The determinant of an isomorphism on an affine chart.** For an isomorphism `a : L ≅ K` of
 perfect objects of `D(𝒪_X)` of Tor-amplitude in `[-1, 0]` and an affine open `V` of `X`, the
@@ -107,7 +109,7 @@ sections of the associated sheaves is
 `AlgebraicGeometry.DeterminantTwoTerm.chartDetSpecOfEquiv_chartDelta`. -/
 theorem chartDetSpecIso_chartDelta {L K : PerfectTwoTermAmplitude X} (a : L.obj ≅ K.obj)
     (hL : IsRankZeroOn L) (hK : IsRankZeroOn K) (V : X.affineOpens) :
-    Scheme.Modules.Hom.app
+    AlgebraicGeometry.Scheme.Modules.Hom.app
         (chartDetSpecOfEquiv V (detLinearEquivOfIso (chartComplexIso a V))).hom ⊤
         (chartDelta hL V) = chartDelta hK V :=
   chartDetSpecOfEquiv_chartDelta hL hK V (detLinearEquivOfIso (chartComplexIso a V))
@@ -116,3 +118,4 @@ theorem chartDetSpecIso_chartDelta {L K : PerfectTwoTermAmplitude X} (a : L.obj 
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

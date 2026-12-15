@@ -79,6 +79,7 @@ The existence of an algebraization is not proved in this file; it is
 * [Stacks Project, Tag 0889](https://stacks.math.columbia.edu/tag/0889)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderCokernels
@@ -91,13 +92,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -168,8 +170,8 @@ theorem isIso_π_idealPowerMultiple_of_eq_bot (k : ℕ) (M : Modules.{u, u} B S 
 
 section Completion
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
 
 /-- The projection of a coherent module `M` onto the `n`-th term `M / 𝓘 ^ (n + 1) M` of its
 completion. -/
@@ -328,8 +330,8 @@ attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_comple
 
 section Algebraization
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     [PreservesFiniteLimits (completionFunctor B S hS F hF 𝓘 hI)]
 
 /-- The completion functor is additive, being left exact. -/
@@ -539,3 +541,4 @@ end Algebraization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

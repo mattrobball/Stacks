@@ -72,6 +72,7 @@ in `StacksFrontier.Deformation.RingedSpaceThickening.DeformationLiftingObstructi
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -304,3 +305,4 @@ end Torsor
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

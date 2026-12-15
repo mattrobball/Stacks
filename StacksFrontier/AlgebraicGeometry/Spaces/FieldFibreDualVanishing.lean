@@ -67,6 +67,7 @@ wins and the chart model's statements no longer elaborate).
 * [Stacks Project, Tag 064T](https://stacks.math.columbia.edu/tag/064T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -80,12 +81,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two facts of linear algebra -/
 
@@ -227,17 +229,17 @@ end Algebra
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor `ε^* ∘ (-)~ : D(A) ⥤ D(𝒪_{h_{Spec A}})` through which
 `AlgebraicGeometry.Space.exists_isBoundedAboveFiniteFree_etaleModulePullback_iso` models a
 pseudo-coherent object on an affine étale chart `h_{Spec A}`. -/
-abbrev chartModelFunctor {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+abbrev chartModelFunctor {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (g : B.obj hA ⟶ B.obj hS) :
     DerivedCategory (ModuleCat.{u} A) ⥤
       DerivedCategory (Modules.{u, u} B S hS (yoneda.obj (specFppfOver B S hS hA g))
         (isAlgebraicSpace_yoneda B S hS _)) :=
-  (tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+  (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom
       ).mapDerivedCategory ⋙
     representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)
@@ -245,18 +247,18 @@ abbrev chartModelFunctor {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommR
 /-- **The chart model of the structure sheaf.**  The chart model of `A` placed in degree `n` is
 the structure sheaf of `h_{Spec A}` placed in degree `n`: `Ã = 𝒪_{Spec A}` and `ε^*𝒪 = 𝒪`. -/
 def chartModelFunctorSingleIso {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS) (n : ℤ) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS) (n : ℤ) :
     (chartModelFunctor B S hS hA g).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) n).obj (ModuleCat.of A A)) ≅
       (structureObject B S hS (schemeSpace (specFppfOver B S hS hA g)))⟦-n⟧ :=
   let T := specFppfOver B S hS hA g
-  let G₁ := tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+  let G₁ := AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj T)).hom
   let eA : G₁.obj (ModuleCat.of A A) ≅
       SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf :=
-    (Scheme.Modules.restrictFunctor
-      (Iso.refl ((BigFppfOver.toScheme B S hS).obj T)).hom).mapIso tildeSelf ≪≫
-      Scheme.Modules.restrictUnitIso _
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor
+      (Iso.refl ((BigFppfOver.toScheme B S hS).obj T)).hom).mapIso AlgebraicGeometry.tildeSelf ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictUnitIso _
   (representedDerivedAssociatedModule B S hS T).mapIso
       ((Functor.mapDerivedCategorySingleFunctor G₁ n).app (ModuleCat.of A A)) ≪≫
     (Functor.mapDerivedCategorySingleFunctor
@@ -270,7 +272,7 @@ def chartModelFunctorSingleIso {A : Type u} [CommRing A]
 /-- **The structure sheaf of the spectrum of a field is not zero**, as an object of the derived
 category of its small étale site: its sections over the spectrum itself are the field. -/
 theorem not_isZero_structureObject_specFppfOver {k : Type u} [Field k]
-    (hk : B.Contains (Spec (CommRingCat.of k))) (g : B.obj hk ⟶ B.obj hS) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (g : B.obj hk ⟶ B.obj hS) :
     ¬ IsZero (structureObject B S hS (schemeSpace (specFppfOver B S hS hk g))) := by
   intro h
   let T := specFppfOver B S hS hk g
@@ -280,13 +282,13 @@ theorem not_isZero_structureObject_specFppfOver {k : Type u} [Field k]
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _).symm
   have hsub : Subsingleton (R.obj.obj (Opposite.op (idChart B S hS T))) :=
     ModuleCat.subsingleton_of_isZero
-      ((SheafOfModules.evaluation R (Opposite.op (idChart B S hS T))).map_isZero h₀)
+      ((_root_.SheafOfModules.evaluation R (Opposite.op (idChart B S hS T))).map_isZero h₀)
   let ψ : RingCat.of k ⟶ R.obj.obj (Opposite.op (idChart B S hS T)) :=
-    (forget₂ CommRingCat RingCat).map (Scheme.ΓSpecIso (.of k)).inv
+    (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv
   let χ : R.obj.obj (Opposite.op (idChart B S hS T)) ⟶ RingCat.of k :=
-    (forget₂ CommRingCat RingCat).map (Scheme.ΓSpecIso (.of k)).hom
+    (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom
   have hψχ : ∀ x : k, χ (ψ x) = x := fun x => by
-    change (Scheme.ΓSpecIso (.of k)).hom ((Scheme.ΓSpecIso (.of k)).inv x) = x
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv x) = x
     simp
   exact zero_ne_one (α := k) ((hψχ 0).symm.trans
     ((congrArg χ (Subsingleton.elim (ψ 0) (ψ 1))).trans (hψχ 1)))
@@ -323,7 +325,7 @@ and the chart model of `k[-n]` is `𝒪[-n]`; the retraction gives a nonzero map
 `L_y ⟶ 𝒪_y[-n]`. -/
 theorem isLE_zero_of_chartModel_of_forall_field {Y : AlgebraicSpaces B S hS}
     (L : derivedModules B S hS Y) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ Y)
     (P : CochainComplex (ModuleCat.{u} A) ℤ)
@@ -365,13 +367,13 @@ theorem isLE_zero_of_chartModel_of_forall_field {Y : AlgebraicSpaces B S hS}
     (hP'fin n).1 hP'1 hH'
   let : Field (A ⧸ m) := Ideal.Quotient.field m
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m)))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  have hk : B.Contains (Spec (CommRingCat.of (A ⧸ m))) :=
+  have hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ m))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact
-      (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m))))) hA
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m))))) hA
   let gk : B.obj hk ⟶ B.obj hS :=
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m)))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ m)))) :
       B.obj hk ⟶ B.obj hA) ≫ gA
   let rg := representedSpaceMap B S hS (specFppfOverMap B S hS hA gA hk gk rfl)
   let T₀ : SchemesOver Y := CostructuredArrow.mk
@@ -430,9 +432,9 @@ theorem fieldFibreDualVanishingIsLE : FieldFibreDualVanishingIsLE B S hS := by
   refine isLE_of_isLE_smallEtaleDerivedModulePullback_chartToSpace B S hS
     (SmallEtale.coversTop_affineCharts B S hS Y.obj) L 0 fun ⟨V, hV⟩ => ?_
   let U := (SmallEtale.toOver B S hS Y.obj).obj V
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hV
   let e := ((BigFppfOver.toScheme B S hS).obj U).isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) U.left.property
   let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk e.inv ≫ U.hom
   let eV : specFppfOver B S hS hA gA ≅ U :=
@@ -450,16 +452,16 @@ theorem fieldFibreDualVanishingIsLE : FieldFibreDualVanishingIsLE B S hS := by
   have hPLE := isLE_zero_of_chartModel_of_forall_field L hA gA φ P hP (e₁.symm ≪≫ eP) hfib
   have hM : ((chartModelFunctor B S hS hA gA).obj (DerivedCategory.Q.obj P)).IsLE 0 := by
     have := Stacks.Homology.isLE_mapDerivedCategory_obj
-      (tilde.functor (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ⋙
-        Scheme.Modules.restrictFunctor
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom)
       (DerivedCategory.Q.obj P) 0
     exact Stacks.Homology.isLE_mapDerivedCategory_obj (representedAssociatedModule B S hS
       (specFppfOver B S hS hA gA) (isAlgebraicSpace_yoneda B S hS _)) _ 0
   have hφLE : (((smallEtaleDerivedPullbackData B S hS).pull φ).obj L).IsLE 0 := by
     have : ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-        ((tilde.functor (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ⋙
-          Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
             ).mapDerivedCategory.obj (DerivedCategory.Q.obj P))).IsLE 0 := hM
     exact DerivedCategory.TStructure.t.isLE_of_iso (e₁.symm ≪≫ eP).symm 0
@@ -508,7 +510,7 @@ fibre-to-stalk hypothesis discharged by `AlgebraicGeometry.Space.fieldFibreDualV
 The hypothesis `h0DKY` is Stacks 0DKY, not yet proved here. -/
 theorem negativeExtVanishesOfFibres_of_quasiCompact_of_quasiSeparated_of_dualExists
     (h0DKY : RelativeDerivedHomDualExists B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hp : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -525,3 +527,5 @@ theorem negativeExtVanishesOfFibres_of_quasiCompact_of_quasiSeparated_of_dualExi
 end QuasiCompactBase
 
 end AlgebraicGeometry.Space
+end
+end Stacks

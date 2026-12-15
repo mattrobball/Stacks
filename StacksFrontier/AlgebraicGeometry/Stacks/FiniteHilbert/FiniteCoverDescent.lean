@@ -74,21 +74,23 @@ of the datum.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v u₁ v₁ u₂ v₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A descent datum transported along an arrow of its sieve -/
 
 section SieveTransport
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
@@ -98,14 +100,14 @@ variable {C : Type u₁} [Category.{v₁} C] {E : Type u₂} [Category.{v₂} E]
 /-- The morphism between the objects a sieve-indexed descent datum attaches to two arrows of its
 sieve, one of which factors through the other: contract the chosen pullback of the object at the
 longer arrow onto the object at the shorter one, and follow the chosen cartesian lift. -/
-private def datumMap (D : SieveDescentDatum p R)
+private def datumMap (D : CategoryTheory.Functor.SieveDescentDatum p R)
     {V W : C} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
     (a : W ⟶ V) (ha : a ≫ f = g) : (D.obj g hg).val ⟶ (D.obj f hf).val :=
   CategoryTheory.Functor.SieveDescentDatum.transportMap D hf hg a ha
 
 /-- The transport `datumMap` of a descent datum along a factorization lies cartesianly over that
 factorization. -/
-private lemma datumMap_cartesian (D : SieveDescentDatum p R)
+private lemma datumMap_cartesian (D : CategoryTheory.Functor.SieveDescentDatum p R)
     {V W : C} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
     (a : W ⟶ V) (ha : a ≫ f = g) : p.IsCartesian a (datumMap D hf hg a ha) := by
   have : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map (D.contract hf a hg ha).inv) :=
@@ -119,7 +121,7 @@ private lemma datumMap_cartesian (D : SieveDescentDatum p R)
 
 /-- The transport of a descent datum absorbs a contraction of the datum into a gluing
 isomorphism: this is the cocycle condition read at a triple whose third arrow is an identity. -/
-private lemma datumMap_glue (D : SieveDescentDatum p R)
+private lemma datumMap_glue (D : CategoryTheory.Functor.SieveDescentDatum p R)
     {V W Z : C} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
     {b : Z ⟶ U} (hb : R b) (a : Z ⟶ V) (a' : Z ⟶ W)
     (ha : a ≫ f = b) (ha' : a' ≫ g = b) :
@@ -129,31 +131,31 @@ private lemma datumMap_glue (D : SieveDescentDatum p R)
   have h : (D.contract hf a hb ha).hom ≫ (D.contract hg a' hb ha').inv =
       (D.iso hf hg a a' (ha.trans ha'.symm)).hom := by
     rw [Iso.comp_inv_eq]
-    simp only [SieveDescentDatum.contract, Iso.trans_hom, ← Category.assoc]
+    simp only [CategoryTheory.Functor.SieveDescentDatum.contract, Iso.trans_hom, ← Category.assoc]
     rw [D.cocycle hf hg hb a a' (𝟙 Z)]
   simp only [datumMap, CategoryTheory.Functor.SieveDescentDatum.transportMap, ← Category.assoc,
     ← Functor.map_comp, h]
 
 /-- The transport of a descent datum is functorial in the factorization. -/
-private lemma datumMap_comp (D : SieveDescentDatum p R)
+private lemma datumMap_comp (D : CategoryTheory.Functor.SieveDescentDatum p R)
     {V W Z : C} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
     {b : Z ⟶ U} (hb : R b) (a : W ⟶ V) (a' : Z ⟶ W)
     (ha : a ≫ f = g) (ha' : a' ≫ g = b) :
     datumMap D hg hb a' ha' ≫ datumMap D hf hg a ha =
       datumMap D hf hb (a' ≫ a) (by rw [Category.assoc, ha, ha']) := by
-  have he : pullbackFiberIso (D.contract hf a hg ha) a' ≪≫ D.contract hg a' hb ha' =
-      pullbackFiberCompIso (D.obj f hf) a a' ≪≫
+  have he : CategoryTheory.Functor.pullbackFiberIso (D.contract hf a hg ha) a' ≪≫ D.contract hg a' hb ha' =
+      CategoryTheory.Functor.pullbackFiberCompIso (D.obj f hf) a a' ≪≫
         D.contract hf (a' ≫ a) hb (by rw [Category.assoc, ha, ha']) := by
     apply Iso.ext
-    simp only [Iso.trans_hom, pullbackFiberIso_hom]
+    simp only [Iso.trans_hom, CategoryTheory.Functor.pullbackFiberIso_hom]
     rw [D.pullbackFiberHom_contract]
-    simp only [SieveDescentDatum.contract, Iso.trans_hom, Category.assoc]
+    simp only [CategoryTheory.Functor.SieveDescentDatum.contract, Iso.trans_hom, Category.assoc]
     rw [← Category.assoc (D.iso hf hg (a' ≫ a) a' _).hom, D.cocycle]
   have hi := congrArg Iso.inv he
-  simp only [Iso.trans_inv, pullbackFiberIso_inv] at hi
+  simp only [Iso.trans_inv, CategoryTheory.Functor.pullbackFiberIso_inv] at hi
   simp only [datumMap, CategoryTheory.Functor.SieveDescentDatum.transportMap, Category.assoc]
-  rw [← pullbackFiberHom_fac_assoc, ← Category.assoc, ← Functor.map_comp, hi,
-    Functor.map_comp, Category.assoc, pullbackFiberCompIso_inv_fac]
+  rw [← CategoryTheory.Functor.pullbackFiberHom_fac_assoc, ← Category.assoc, ← Functor.map_comp, hi,
+    Functor.map_comp, Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso_inv_fac]
 
 end SieveTransport
 
@@ -161,23 +163,23 @@ end SieveTransport
 
 section Site
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **The source of a finite locally free morphism over an object of a big fppf site is again an
 object of that site.** A finite locally free morphism is finite and locally of finite
 presentation, hence of finite type, and the size cutoff of a big fppf site is closed under the
 source of a finite type morphism, Stacks 000R (5). -/
 private theorem contains_source_of_isFiniteLocallyFreeOfRank (B : BigFppfSite.{u})
-    {T Z : Scheme.{u}} (q : Z ⟶ T) (r : ℕ) (hT : B.Contains T)
+    {T Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T) (r : ℕ) (hT : B.Contains T)
     (hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r) : B.Contains Z := by
   let : Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r := hq
   have hproperties :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation q).mp
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree q r)
-  let : IsFinite q := hproperties.1
-  let : QuasiCompact q := inferInstance
-  let : LocallyOfFinitePresentation q := hproperties.2.2
-  let : LocallyOfFiniteType q := inferInstance
+  let : AlgebraicGeometry.IsFinite q := hproperties.1
+  let : AlgebraicGeometry.QuasiCompact q := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation q := hproperties.2.2
+  let : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hT
 
 /-- **A cocone of schemes over a finite locally free morphism lifts to the site.** Given a family
@@ -189,7 +191,7 @@ fibre products. -/
 private lemma exists_site_cover_of_scheme_cocone
     {U : BigFppfOver B S hS} {L : Type v} {V W : L → BigFppfOver B S hS}
     (f : ∀ l, V l ⟶ U) (pr : ∀ l, W l ⟶ V l)
-    {Z : Scheme.{u}} (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (r : ℕ) (hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r)
     (g : ∀ l, (BigFppfOver.toScheme B S hS).obj (W l) ⟶ Z)
     (sq : ∀ l, IsPullback (g l) ((BigFppfOver.toScheme B S hS).map (pr l)) q
@@ -240,17 +242,17 @@ end Site
 
 section Descent
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
   Functor.Fiber.mk finiteCoverProjection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- The projection from `ℋ_d` to the site is a fibered category. -/
 local instance isFibered_finiteCoverProjection :
     (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
-  Functor.IsFiberedInGroupoids.isFibered
+  CategoryTheory.Functor.IsFiberedInGroupoids.isFibered
     (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
 
 /-- The base object of the cover a descent datum for `ℋ_d` attaches to an arrow of its sieve is
@@ -258,7 +260,7 @@ the source of that arrow. This is the second component of the object of the fibr
 the field of the cover rather than with the projection, so that the identifications appearing in
 the statements below are literally the same term. -/
 private lemma obj_U {U : BigFppfOver B S hS} {R : Sieve U}
-    (D : SieveDescentDatum
+    (D : CategoryTheory.Functor.SieveDescentDatum
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R)
     {X : BigFppfOver B S hS} (f : X ⟶ U) (hf : R f) : (D.obj f hf).val.U = X :=
   (D.obj f hf).property
@@ -266,7 +268,7 @@ private lemma obj_U {U : BigFppfOver B S hS} {R : Sieve U}
 /-- The base component of the transport of a descent datum for `ℋ_d` along a factorization is
 that factorization, read through the identifications of the base objects. -/
 private lemma datumMap_f {U : BigFppfOver B S hS} {R : Sieve U}
-    (D : SieveDescentDatum
+    (D : CategoryTheory.Functor.SieveDescentDatum
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R)
     {X Y : BigFppfOver B S hS} {f : X ⟶ U} (hf : R f) {g : Y ⟶ U} (hg : R g)
     (a : Y ⟶ X) (ha : a ≫ f = g) :
@@ -280,7 +282,7 @@ private lemma datumMap_f {U : BigFppfOver B S hS} {R : Sieve U}
 by transporting along a factorization and then following a morphism over a member of the family,
 lies over the arrow. -/
 private lemma isHomLift_datumMap_comp {U : BigFppfOver B S hS} {R : Sieve U}
-    (D : SieveDescentDatum
+    (D : CategoryTheory.Functor.SieveDescentDatum
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R)
     {X Y : BigFppfOver B S hS} {f : X ⟶ U} (hf : R f) {b : Y ⟶ U} (hb : R b)
     (a : Y ⟶ X) (ha : a ≫ f = b) {cv : FiniteCover B S hS d} (ζ : (D.obj f hf).val ⟶ cv)
@@ -330,7 +332,7 @@ private lemma isPullback_eqToHom_conj {C : Type u₁} [Category.{v₁} C]
 
 /-- The identification of the base object of a cover with an object of the site, moved from the
 structure morphism of the cover to the morphism of the site, on underlying schemes. -/
-private lemma isPullback_map_eqToHom_of_cover {U : BigFppfOver B S hS} {Z₀ : Scheme.{u}}
+private lemma isPullback_map_eqToHom_of_cover {U : BigFppfOver B S hS} {Z₀ : AlgebraicGeometry.Scheme.{u}}
     (q₀ : Z₀ ⟶ (BigFppfOver.toScheme B S hS).obj U) (W : BigFppfOver B S hS)
     (P : FiniteCover B S hS d) (eW : P.U = W) (fW : W ⟶ U)
     (G : (BigFppfOver.toScheme B S hS).obj P.Z ⟶ Z₀)
@@ -362,12 +364,12 @@ The last clause is the gluing identity in the form the verification of effectivi
 two factorizations of one and the same arrow of the sieve through two members of the family give
 one and the same morphism to the descended cover. -/
 private lemma exists_descended_cover_of_fpqc_family {U : BigFppfOver B S hS} {R : Sieve U}
-    (D : SieveDescentDatum
+    (D : CategoryTheory.Functor.SieveDescentDatum
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R)
     {L : Type v} {V : L → BigFppfOver B S hS} (f : ∀ l, V l ⟶ U) (hR : ∀ l, R (f l))
     (hfpqc : Presieve.ofArrows (fun l ↦ (BigFppfOver.toScheme B S hS).obj (V l))
       (fun l ↦ (BigFppfOver.toScheme B S hS).map (f l)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ (cv : FiniteCover B S hS d),
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).obj cv = U ∧
       ∃ (ζ : ∀ l, (D.obj (f l) (hR l)).val ⟶ cv),
@@ -388,7 +390,7 @@ private lemma exists_descended_cover_of_fpqc_family {U : BigFppfOver B S hS} {R 
   let e (l m : L) := datumMap D (hR m) (h₂ l m) (pr₂ l m) pullback.condition.symm
   let fP (l : L) : (P l).U ⟶ U := eqToHom (obj_U D (f l) (hR l)) ≫ f l
   have hfpqc' : Presieve.ofArrows (fun l ↦ H.obj (P l).U) (fun l ↦ H.map (fP l)) ∈
-      Scheme.fpqcPrecoverage (H.obj U) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (H.obj U) := by
     have he {X Y : L → BigFppfOver B S hS} (h : ∀ l, X l = Y l) (a : ∀ l, Y l ⟶ U) :
         Presieve.ofArrows (fun l ↦ H.obj (X l)) (fun l ↦ H.map (eqToHom (h l) ≫ a l)) =
           Presieve.ofArrows (fun l ↦ H.obj (Y l)) (fun l ↦ H.map (a l)) := by
@@ -503,8 +505,8 @@ private lemma sieveDescentDatum_isEffective_of_fpqc_family {U : BigFppfOver B S 
     {L : Type v} {V : L → BigFppfOver B S hS} (f : ∀ l, V l ⟶ U)
     (hfpqc : Presieve.ofArrows (fun l ↦ (BigFppfOver.toScheme B S hS).obj (V l))
       (fun l ↦ (BigFppfOver.toScheme B S hS).map (f l)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
-    (D : SieveDescentDatum
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
+    (D : CategoryTheory.Functor.SieveDescentDatum
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) (Sieve.ofArrows V f)) :
     D.IsEffective := by
   classical
@@ -513,7 +515,7 @@ private lemma sieveDescentDatum_isEffective_of_fpqc_family {U : BigFppfOver B S 
     exists_descended_cover_of_fpqc_family D f hR hfpqc
   have hex : ∀ (A : BigFppfOver B S hS) (h : A ⟶ U), (Sieve.ofArrows V f).arrows h →
       ∃ (l : L) (b : A ⟶ V l), b ≫ f l = h :=
-    fun _ _ hh ↦ Functor.exists_factorization_of_ofArrows hh
+    fun _ _ hh ↦ CategoryTheory.Functor.exists_factorization_of_ofArrows hh
   choose idx arr harr using hex
   obtain ⟨ζ, hζdef⟩ :
       ∃ ζ : ∀ ⦃A : BigFppfOver B S hS⦄ (h : A ⟶ U) (hh : (Sieve.ofArrows V f).arrows h),
@@ -523,7 +525,7 @@ private lemma sieveDescentDatum_isEffective_of_fpqc_family {U : BigFppfOver B S 
             ζfam (idx A h hh) :=
     ⟨fun {A} h hh ↦ datumMap D (hR (idx A h hh)) hh (arr A h hh) (harr A h hh) ≫
       ζfam (idx A h hh), fun _ _ _ ↦ rfl⟩
-  refine (SieveDescentDatum.isEffective_iff_exists_descends
+  refine (CategoryTheory.Functor.SieveDescentDatum.isEffective_iff_exists_descends
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) D).mpr
     ⟨Functor.Fiber.mk hcv, ζ,
       D.descends_of_isoAlong (Functor.Fiber.mk hcv) ζ (fun {A} h hh ↦ ?_) ?_⟩
@@ -555,7 +557,7 @@ end Descent
 
 /-! ### Condition (3) of Stacks 05WB for the category of finite locally free covers -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **Condition (3) of Stacks 05WB for the category `ℋ_d` of degree-`d` finite locally free
 covers: every descent datum is effective.** Let `{f i : V i ⟶ U}` be a covering family of the big
@@ -585,17 +587,17 @@ theorem descentDatum_isEffective_finiteCoverProjection {U : BigFppfOver B S hS} 
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : Functor.DescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+    (D : CategoryTheory.Functor.DescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
       V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     D.IsEffective := by
   let : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
-    Functor.IsFiberedInGroupoids.isFibered
+    CategoryTheory.Functor.IsFiberedInGroupoids.isFibered
       (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
-  refine Functor.DescentDatum.isEffective_of_refinements
+  refine CategoryTheory.Functor.DescentDatum.isEffective_of_refinements
     (isMorSheaf_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
     (fun {W} R hR ↦ ?_) D hf
   obtain ⟨L, V', f', hle, hcov, hfpqc⟩ := BigFppfOver.exists_fpqc_family_refining R hR
-  exact ⟨Sieve.ofArrows V' f', Sieve.ofArrows_le_of_forall_mem V' f' hle, hcov,
+  exact ⟨Sieve.ofArrows V' f', CategoryTheory.Sieve.ofArrows_le_of_forall_mem V' f' hle, hcov,
     fun D' ↦ sieveDescentDatum_isEffective_of_fpqc_family f' hfpqc D'⟩
 
 end AlgebraicGeometry.Stack
@@ -603,3 +605,4 @@ end AlgebraicGeometry.Stack
 end
 
 end
+end Stacks

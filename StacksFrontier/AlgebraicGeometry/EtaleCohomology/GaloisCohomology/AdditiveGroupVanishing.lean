@@ -134,58 +134,58 @@ open Stacks.GaloisCohomology
 
 universe u
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] Stacks.AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
 attribute [local instance]
-  preservesFilteredColimitsOfSize_forget_addCommGrpCat
-  isGrothendieckAbelian_sheaf_smallEtale_pinnedCoefficients
+  Stacks.AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_addCommGrpCat
+  Stacks.AlgebraicGeometry.isGrothendieckAbelian_sheaf_smallEtale_pinnedCoefficients
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
+  (sbar : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of K)))
 
 include B hK sbar in
 /-- **`H ¹_étale(Spec K, 𝐆_a) = 0` for an arbitrary field**, with no hypothesis.  This is the
 additive analogue of Hilbert's theorem 90, read through Tag 03QU part (3) at `𝐆_a`. -/
-theorem subsingleton_additiveSheafH_one :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_one :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) 1) :=
-  (subsingleton_additiveSheafH_iff_isZero B K hK sbar 1).mpr
+  (Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_iff_isZero B K hK sbar 1).mpr
     (isZero_continuousGroupCohomology_addLift_one.{u, u + 1} _ _)
 
 include B hK sbar in
 /-- **`H ²_étale(Spec K, 𝐆_a) = 0` for an arbitrary field**, with no hypothesis. -/
-theorem subsingleton_additiveSheafH_two :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_two :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) 2) :=
-  (subsingleton_additiveSheafH_iff_isZero B K hK sbar 2).mpr
+  (Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_iff_isZero B K hK sbar 2).mpr
     (isZero_continuousGroupCohomology_addLift_two.{u, u + 1} _ _)
 
 /-- **The separable closure at a geometric point of the spectrum of a field of characteristic
 zero has characteristic zero.**  The residue field at the image of the point is a copy of `K` by
 `AlgebraicGeometry.residueFieldSpecRingEquiv`, and the separable closure is an extension of
 it. -/
-theorem charZero_separableClosure [CharZero K] :
-    CharZero ↥(GeometricPoint.separableClosure sbar) := by
+theorem _root_.Stacks.AlgebraicGeometry.charZero_separableClosure [CharZero K] :
+    CharZero ↥(Stacks.AlgebraicGeometry.GeometricPoint.separableClosure sbar) := by
   let : Algebra K ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) :=
-    (residueFieldSpecRingEquiv K (sbar.hom default)).toRingHom.toAlgebra
+    (Stacks.AlgebraicGeometry.residueFieldSpecRingEquiv K (sbar.hom default)).toRingHom.toAlgebra
   have : CharZero ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) :=
     charZero_of_injective_algebraMap
-      (residueFieldSpecRingEquiv K (sbar.hom default)).injective
+      (Stacks.AlgebraicGeometry.residueFieldSpecRingEquiv K (sbar.hom default)).injective
   exact charZero_of_injective_algebraMap
     (algebraMap ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default))
-      ↥(GeometricPoint.separableClosure sbar)).injective
+      ↥(Stacks.AlgebraicGeometry.GeometricPoint.separableClosure sbar)).injective
 
 include B hK sbar in
 /-- **`H ^q_étale(Spec K, 𝐆_a) = 0` in every degree `q ≥ 1` when `K` has characteristic zero.**
 This is [Stacks, Tag 0DV3] part (2) — the vanishing of the positive-degree continuous cohomology
 of a profinite group with rational coefficients — read through Tag 03QU part (3) at `𝐆_a`. -/
-theorem subsingleton_additiveSheafH_of_charZero [CharZero K] (q : ℕ) (hq : 1 ≤ q) :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_of_charZero [CharZero K] (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q) :=
-  have := charZero_separableClosure K sbar
-  (subsingleton_additiveSheafH_iff_isZero B K hK sbar q).mpr
+  have := Stacks.AlgebraicGeometry.charZero_separableClosure K sbar
+  (Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_iff_isZero B K hK sbar q).mpr
     (isZero_continuousGroupCohomology_addLift_of_charZero.{u, u + 1} _ _ q hq)
 
 end Comparison
@@ -198,30 +198,30 @@ variable (K : Type u) [Field K]
 
 /-- **`H ¹_étale(Spec K, 𝐆_a) = 0` for an arbitrary field**, with no choice of big étale site or
 geometric point in the statement. -/
-theorem subsingleton_sheafH_additiveSheaf_one :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sheafH_additiveSheaf_one :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) 1) :=
-  subsingleton_additiveSheafH_one (BigEtaleSite.containing (Spec (.of K))) K
-    (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K)
+  Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_one (Stacks.AlgebraicGeometry.BigEtaleSite.containing (Spec (.of K))) K
+    (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing _) (Stacks.AlgebraicGeometry.GeometricPoint.ofAlgebraicClosure K)
 
 /-- **`H ²_étale(Spec K, 𝐆_a) = 0` for an arbitrary field**, with no choice of big étale site or
 geometric point in the statement. -/
-theorem subsingleton_sheafH_additiveSheaf_two :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sheafH_additiveSheaf_two :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) 2) :=
-  subsingleton_additiveSheafH_two (BigEtaleSite.containing (Spec (.of K))) K
-    (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K)
+  Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_two (Stacks.AlgebraicGeometry.BigEtaleSite.containing (Spec (.of K))) K
+    (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing _) (Stacks.AlgebraicGeometry.GeometricPoint.ofAlgebraicClosure K)
 
 /-- **`H ^q_étale(Spec K, 𝐆_a) = 0` in every degree `q ≥ 1` when `K` has characteristic zero**,
 with no choice of big étale site or geometric point in the statement.  Together with
 `AlgebraicGeometry.isZero_hgroup_structureSheaf_spec_field` and the comparison
 `AlgebraicGeometry.additiveSheafHAddEquivContinuousGroupCohomology` this is the whole additive
 chain of equalities of [Stacks, Tag 03QV] for a field of characteristic zero. -/
-theorem subsingleton_sheafH_additiveSheaf_of_charZero [CharZero K] (q : ℕ) (hq : 1 ≤ q) :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sheafH_additiveSheaf_of_charZero [CharZero K] (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q) :=
-  subsingleton_additiveSheafH_of_charZero (BigEtaleSite.containing (Spec (.of K))) K
-    (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K) q hq
+  Stacks.AlgebraicGeometry.subsingleton_additiveSheafH_of_charZero (Stacks.AlgebraicGeometry.BigEtaleSite.containing (Spec (.of K))) K
+    (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing _) (Stacks.AlgebraicGeometry.GeometricPoint.ofAlgebraicClosure K) q hq
 
 end Absolute
 

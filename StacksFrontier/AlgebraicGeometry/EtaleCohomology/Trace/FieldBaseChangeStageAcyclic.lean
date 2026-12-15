@@ -51,7 +51,7 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 /-- **A sheaf without higher cohomology at every finite stage `Y_E` has none on `Y_K`**, at the
 level of the underlying abelian sheaves: every class comes from a finite stage (Stacks 09YQ). -/
 theorem subsingleton_H_fieldBaseChange_of_stage (I : EtaleModules.{u, 0} Λ Y.left)
-    (hI : ∀ (i : FExt k kbar) (q : ℕ), 0 < q → Subsingleton (Sheaf.H.{u + 1}
+    (hI : ∀ (i : AlgebraicGeometry.FExt k kbar) (q : ℕ), 0 < q → Subsingleton (Sheaf.H.{u + 1}
       ((etaleModuleUnderlyingAbelian _ Λ).obj
         ((etaleModuleInverseImage.{u, 0} Λ (fieldStageSystem Y kbar |>.obj (op i)).hom).obj I)) q))
     (q : ℕ) (hq : 0 < q) :
@@ -61,7 +61,7 @@ theorem subsingleton_H_fieldBaseChange_of_stage (I : EtaleModules.{u, 0} Λ Y.le
   let W := fieldStageSystem Y kbar
   let D := W ⋙ Scheme.Etale.forget Y.left ⋙ Over.forget Y.left
   let c := fieldStageCone Y kbar
-  have : ∀ {i j : (FExt k kbar)ᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) :=
+  have : ∀ {i j : (AlgebraicGeometry.FExt k kbar)ᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) :=
     fun a => isAffineHom_fieldStageMap Y kbar a
   have : CompactSpace (D.obj (op ⊥)) := compactSpace_fieldStage Y kbar ⊥
   have : QuasiSeparatedSpace (D.obj (op ⊥)) := quasiSeparatedSpace_fieldStage Y kbar ⊥
@@ -92,7 +92,7 @@ theorem subsingleton_H_fieldBaseChange_of_stage (I : EtaleModules.{u, 0} Λ Y.le
 /-- **`H^q(Y_K, G|_{Y_K}) = 0` for `q > 0`** as soon as `H^q(Y_E, G|_{Y_E}) = 0` for every finite
 stage `Y_E` and `q > 0`. -/
 theorem isZero_rightDerived_fieldBaseChange_of_stage (I : EtaleModules.{u, 0} Λ Y.left)
-    (hI : ∀ (i : FExt k kbar) (q : ℕ), 0 < q → Subsingleton (Sheaf.H.{u + 1}
+    (hI : ∀ (i : AlgebraicGeometry.FExt k kbar) (q : ℕ), 0 < q → Subsingleton (Sheaf.H.{u + 1}
       ((etaleModuleUnderlyingAbelian _ Λ).obj
         ((etaleModuleInverseImage.{u, 0} Λ (fieldStageSystem Y kbar |>.obj (op i)).hom).obj I)) q))
     (q : ℕ) (hq : 0 < q) :

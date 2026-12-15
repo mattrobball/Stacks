@@ -197,7 +197,7 @@ theorem cochainBaseChange_sectionCochain (s : Γ(F, ⊤)) :
     Stacks.Cech.cochainBaseChange g U (fun i => g ⁻¹ᵁ U i) (Equiv.refl _) F (fun _ => rfl) 0
         (sectionCochain U F s) =
       sectionCochain (fun i => g ⁻¹ᵁ U i) ((Scheme.Modules.pullback g).obj F)
-        (pullbackGlobalSections g F s) := by
+        (AlgebraicGeometry.pullbackGlobalSections g F s) := by
   funext i
   have key := congr($(Stacks.Cech.map_comp_pullbackSections g F
     (le_top : CechCochains.inter U ((Equiv.refl Cover.{u}) ∘ i) ≤ ⊤)) s)
@@ -205,7 +205,7 @@ theorem cochainBaseChange_sectionCochain (s : Γ(F, ⊤)) :
   change CechCochains.restr _ _ (Stacks.Cech.pullbackSections g F _
     (F.presheaf.map (homOfLE le_top).op s)) = _
   rw [key]
-  simp only [CechCochains.restr, sectionCochain, pullbackGlobalSections]
+  simp only [CechCochains.restr, sectionCochain, AlgebraicGeometry.pullbackGlobalSections]
   exact presheaf_map_map_eq _ _ _ _ _ _
 
 end BaseChange
@@ -226,7 +226,7 @@ theorem baseChangeEquiv_zero_one_tmul_sectionAlt (s : Γ(F, ⊤)) :
     altCochain f' (fun i => g ⁻¹ᵁ U i) ((Scheme.Modules.pullback g).obj F)
         (baseChangeEquiv φ f f' g hsq U F hUaff 0 ((1 : K) ⊗ₜ[A] sectionAlt f U F s)) =
       sectionCochain (fun i => g ⁻¹ᵁ U i) ((Scheme.Modules.pullback g).obj F)
-        (pullbackGlobalSections g F s) := by
+        (AlgebraicGeometry.pullbackGlobalSections g F s) := by
   let : Algebra A K := φ.toAlgebra
   have h := Stacks.Cech.alternatingCechModuleObjBaseChangeIso_hom_one_tmul g U
     (fun i => g ⁻¹ᵁ U i) (Equiv.refl _) F (fun _ => rfl) φ f f'
@@ -241,7 +241,7 @@ theorem pullbackGlobalSections_ne_zero_of_tmul_ne_zero
     (hd : Function.Surjective (cechD f U F)) (s : Γ(F, ⊤))
     (hne : letI : Algebra A K := φ.toAlgebra
       (1 : K) ⊗ₜ[A] sectionCocycle f U F s ≠ 0) :
-    pullbackGlobalSections g F s ≠ 0 := by
+    AlgebraicGeometry.pullbackGlobalSections g F s ≠ 0 := by
   let : Algebra A K := φ.toAlgebra
   intro h0
   apply hne
@@ -259,7 +259,7 @@ include hsq hUaff in
 /-- **A section pulling back to a nonzero section of the fibre at a field point has a cocycle
 surviving in that fibre.** -/
 theorem tmul_ne_zero_of_pullbackGlobalSections_ne_zero (hU : (⊤ : X.Opens) = ⨆ i, U i)
-    (s : Γ(F, ⊤)) (hne : pullbackGlobalSections g F s ≠ 0) :
+    (s : Γ(F, ⊤)) (hne : AlgebraicGeometry.pullbackGlobalSections g F s ≠ 0) :
     letI : Algebra A K := φ.toAlgebra
     (1 : K) ⊗ₜ[A] sectionCocycle f U F s ≠ 0 := by
   let : Algebra A K := φ.toAlgebra

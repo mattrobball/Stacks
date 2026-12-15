@@ -32,6 +32,7 @@ complex are homotopy classes of maps on both sides.
   `Hom(A, B)` for `B ∈ D_QCoh(𝒪_X)`.**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_toSpacesEtaleModules_2
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_toSpacesEtaleModules_2
@@ -41,11 +42,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale site, which is
 -- not a `SmallCategory`; at low priority the standard model chooses nothing where a global one
@@ -53,7 +55,7 @@ namespace AlgebraicGeometry.Space
 attribute [local instance low] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The universe lift of `𝒪_X`-modules on `X_étale` preserves injective objects.** -/
 theorem preservesInjectiveObjects_smallEtaleModuleULift :
@@ -102,18 +104,19 @@ theorem bijective_toSpacesEtaleDerivedModules_map
   have := enoughInjectives_modules B S hS X.obj X.property
   let K₀ := DerivedCategory.Q.objPreimage K
   let eK : DerivedCategory.Q.obj K₀ ≅ K := DerivedCategory.Q.objObjPreimageIso K
-  have hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
+  have hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X.obj X.property)
-      q).obj (DerivedCategory.Q.obj K₀)).IsQuasicoherentOnSite :=
+      q).obj (DerivedCategory.Q.obj K₀))) :=
     fun q ↦ SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctor _ q).mapIso eK).symm (hK q)
   have hconv : Stacks.KInjectiveTower.TruncGEConvergent (DerivedCategory.Q.obj K₀) :=
     fun L c p δ hL hc ↦
       isIso_of_isDerivedLimit_truncGETower_unconditional B S hS X.obj X.property _ hE L c p δ hL hc
-  exact (toSpacesEtaleDerivedModules B S hS X).bijective_map_of_iso (Iso.refl A) eK
+  exact (CategoryTheory.Functor.bijective_map_of_iso (toSpacesEtaleDerivedModules B S hS X) (Iso.refl A) eK
     (Stacks.KInjectiveTower.bijective_mapDerivedCategory_map_of_truncGEConvergent
-      (toSpacesEtaleModules B S hS X) A K₀ hconv)
+      (toSpacesEtaleModules B S hS X) A K₀ hconv))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

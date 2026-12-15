@@ -21,11 +21,13 @@ global sections.
 * `CategoryTheory.Functor.isZero_rightDerived_obj_iff_of_iso_comp`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] [Abelian C] [HasInjectiveResolutions C]
   {C' : Type*} [Category* C'] [Abelian C'] [HasInjectiveResolutions C']
@@ -43,7 +45,7 @@ theorem isZero_rightDerived_obj_iff_of_iso_comp (Φ : C ⥤ C') [Φ.IsEquivalenc
   have : Φ.PreservesInjectiveObjects := inferInstance
   have : Φ.PreservesHomology := inferInstance
   rw [((Functor.rightDerivedIsoOfNatIso e n).app X).isZero_iff,
-    ((Φ.compRightDerivedIso (F' ⋙ E) n).app X).isZero_iff]
+    (((compRightDerivedIso Φ (F' ⋙ E) n)).app X).isZero_iff]
   change IsZero (((F' ⋙ E).rightDerived n).obj (Φ.obj X)) ↔ _
   rw [((Functor.rightDerivedCompIso F' E n).app (Φ.obj X)).isZero_iff]
   exact ⟨hE _, E.map_isZero⟩
@@ -51,3 +53,4 @@ theorem isZero_rightDerived_obj_iff_of_iso_comp (Φ : C ⥤ C') [Φ.IsEquivalenc
 end CategoryTheory.Functor
 
 end
+end Stacks

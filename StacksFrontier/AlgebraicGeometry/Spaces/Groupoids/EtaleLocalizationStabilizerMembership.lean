@@ -170,7 +170,7 @@ spectrum of a field is reduced, which is the case this is used in. -/
   sga "3 VIB 7.1" "partial",
   sga "3 VIB 7.3.0",
   sga "3 X 8.9" "partial"]
-theorem exists_lift_of_immersion_of_isReduced {X Y Z : Scheme.{u}} (i : X ⟶ Y) [IsImmersion i]
+theorem _root_.Stacks.AlgebraicGeometry.exists_lift_of_immersion_of_isReduced {X Y Z : Scheme.{u}} (i : X ⟶ Y) [IsImmersion i]
     (f : Z ⟶ Y) [IsReduced Z] (hrange : Set.range f.base ⊆ Set.range i.base) :
     ∃ l : Z ⟶ X, l ≫ i = f := by
   have hsub : Set.range f.base ⊆ Set.range i.coborderRange.ι.base := by
@@ -203,23 +203,23 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
-open GroupoidInAlgebraicSpaces
+open _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
-local instance (priority := high) hasPullbacks_presheaf_etaleLocalizationStabilizerMembership
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_etaleLocalizationStabilizerMembership
+    {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-local instance (priority := high) hasPullback_presheaf_etaleLocalizationStabilizerMembership
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-    {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_etaleLocalizationStabilizerMembership
+    {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
-  hasPullbacks_presheaf_etaleLocalizationStabilizerMembership.has_limit _
+  Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_etaleLocalizationStabilizerMembership.has_limit _
 
 variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-  (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+  (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
   (hR : C.Contains G.arrows.left) (u : G.objects.left)
   (hK : C.Contains (Spec (G.objects.left.residueField u)))
   (hP : C.Contains (pullback G.source G.target).left)
@@ -228,49 +228,49 @@ variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
 
 /-- The inclusion of a scheme-theoretic fibre is injective, being the composition of the
 homeomorphism onto the set-theoretic preimage with the inclusion of that preimage. -/
-theorem injective_fiberι : Function.Injective (G.source.left.fiberι u) := fun _a _b h =>
+theorem _root_.Stacks.AlgebraicGeometry.Space.injective_fiberι : Function.Injective (G.source.left.fiberι u) := fun _a _b h =>
   (G.source.left.fiberHomeo u).injective (Subtype.ext h)
 
 /-- The point of the fibre determined by a point of the arrow scheme whose source is `u`. -/
-theorem exists_fiber_eq_of_source_eq (r : G.arrows.left) (hr : G.source.left r = u) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_fiber_eq_of_source_eq (r : G.arrows.left) (hr : G.source.left r = u) :
     ∃ x : G.source.left.fiber u, G.source.left.fiberι u x = r :=
   ⟨(G.source.left.fiberHomeo u).symm ⟨r, hr⟩,
     Scheme.Hom.fiberι_fiberHomeo_symm G.source.left u ⟨r, hr⟩⟩
 
 /-- The site-level square of a section of the ambient fibre product commutes, as it does after
 Yoneda. -/
-private theorem comp_eq_of_yoneda_hc (V' : BigFppfOver C S hS)
-    (base : V' ⟶ schemeSiteObject C hS (X := residueOver G u) hK)
-    (arr : V' ⟶ schemeSiteObject C hS (X := G.arrows) hR)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_eq_of_yoneda_hc (V' : Stacks.AlgebraicGeometry.BigFppfOver C S hS)
+    (base : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)
+    (arr : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := G.arrows) hR)
     (hc : yoneda.map base ≫
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
         yoneda.map arr ≫ (G.realization C hS hU hR hP).source.hom) :
-    base ≫ residueSiteMap G C hS hU u hK = arr ≫ sourceSiteMap G C hS hU hR :=
+    base ≫ Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK = arr ≫ Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR :=
   yoneda.map_injective ((yoneda.map_comp _ _).trans
-    ((hc : yoneda.map base ≫ yoneda.map (residueSiteMap G C hS hU u hK) =
-      yoneda.map arr ≫ yoneda.map (sourceSiteMap G C hS hU hR)).trans
+    ((hc : yoneda.map base ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK) =
+      yoneda.map arr ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR)).trans
         (yoneda.map_comp _ _).symm))
 
 /-- A point of the fibre scheme lies in the range of the open immersion of `W` exactly when it
 goes into `W` under the identification of the fibre. -/
-private theorem mem_range_fibreOpenImmersion_iff
-    (y : (BigFppfOver.toScheme C S hS).obj (fibreSiteObject G C hS hU hR u hK)) :
-    y ∈ Set.range (fibreOpenImmersion G C hS hU hR u hK W).base ↔
-      (etaleLocalFibreIso G C hS hU hR u hK).hom y ∈ W := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_range_fibreOpenImmersion_iff
+    (y : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj (Stacks.AlgebraicGeometry.Space.fibreSiteObject G C hS hU hR u hK)) :
+    y ∈ Set.range (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W).base ↔
+      (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom y ∈ W := by
   constructor
   · rintro ⟨x, rfl⟩
-    have h1 : (etaleLocalFibreIso G C hS hU hR u hK).hom
-        ((fibreOpenImmersion G C hS hU hR u hK W) x) = W.ι x := by
-      change ((W.ι ≫ (etaleLocalFibreIso G C hS hU hR u hK).inv) ≫
-        (etaleLocalFibreIso G C hS hU hR u hK).hom) x = W.ι x
+    have h1 : (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom
+        ((Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W) x) = W.ι x := by
+      change ((W.ι ≫ (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).inv) ≫
+        (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom) x = W.ι x
       rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rw [h1]
     have hx : W.ι x ∈ Set.range W.ι.base := ⟨x, rfl⟩
     rwa [Scheme.Opens.range_ι] at hx
   · intro hy
-    refine ⟨⟨(etaleLocalFibreIso G C hS hU hR u hK).hom y, hy⟩, ?_⟩
-    change (etaleLocalFibreIso G C hS hU hR u hK).inv
-      ((etaleLocalFibreIso G C hS hU hR u hK).hom y) = y
+    refine ⟨⟨(Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom y, hy⟩, ?_⟩
+    change (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).inv
+      ((Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom y) = y
     rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
 
@@ -284,23 +284,23 @@ This is `AlgebraicGeometry.Space.exists_lift_fibrePair_iff` with its support hyp
 that theorem uses the hypothesis only to rewrite the final containment of set-theoretic images,
 and what is proved here is the containment itself.  Both the open of Stacks 04RL and the
 stabilizer-supported open of Stacks 0DTB are instances. -/
-theorem exists_lift_fibreOpenPair_iff (V' : BigFppfOver C S hS)
-    (base : V' ⟶ schemeSiteObject C hS (X := residueOver G u) hK)
-    (arr : V' ⟶ schemeSiteObject C hS (X := G.arrows) hR)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_fibreOpenPair_iff (V' : Stacks.AlgebraicGeometry.BigFppfOver C S hS)
+    (base : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)
+    (arr : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := G.arrows) hR)
     (hc : yoneda.map base ≫
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
         yoneda.map arr ≫ (G.realization C hS hU hR hP).source.hom) :
     (∃ n : yoneda.obj V' ⟶
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
-        n ≫ (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
+        n ≫ (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
           pullback.lift (yoneda.map base) (yoneda.map arr) hc) ↔
-      ∀ p : (BigFppfOver.toScheme C S hS).obj V',
+      ∀ p : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V',
         ∃ x : G.source.left.fiber u, x ∈ W ∧
-          G.source.left.fiberι u x = (BigFppfOver.toScheme C S hS).map arr p := by
-  have hmono := mono_fibreOpenPresheafMap G C hS hU hR u hK W
-  have hc₀ := comp_eq_of_yoneda_hc G C hS hU hR u hK hP W hWfin V' base arr hc
+          G.source.left.fiberι u x = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr p := by
+  have hmono := Stacks.AlgebraicGeometry.Space.mono_fibreOpenPresheafMap G C hS hU hR u hK W
+  have hc₀ := Stacks.AlgebraicGeometry.Space.comp_eq_of_yoneda_hc G C hS hU hR u hK hP W hWfin V' base arr hc
   have hk₀ : yoneda.map (pullback.lift base arr hc₀) ≫
-      (fibreYonedaIso G C hS hU hR u hK).hom =
+      (Stacks.AlgebraicGeometry.Space.fibreYonedaIso G C hS hU hR u hK).hom =
       pullback.lift (yoneda.map base) (yoneda.map arr) hc := by
     refine pullback.hom_ext ?_ ?_
     · refine Eq.trans ?_ (pullback.lift_fst (yoneda.map base) (yoneda.map arr) hc).symm
@@ -309,24 +309,24 @@ theorem exists_lift_fibreOpenPair_iff (V' : BigFppfOver C S hS)
     · refine Eq.trans ?_ (pullback.lift_snd (yoneda.map base) (yoneda.map arr) hc).symm
       rw [Category.assoc, IsPullback.isoPullback_hom_snd, ← yoneda.map_comp,
         pullback.lift_snd]
-  have hiso : ∀ l : yoneda.obj V' ⟶ yoneda.obj (fibreOpenSite G C hS hU hR u hK W),
-      (l ≫ fibreOpenPresheafMap G C hS hU hR u hK W =
+  have hiso : ∀ l : yoneda.obj V' ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.fibreOpenSite G C hS hU hR u hK W),
+      (l ≫ Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap G C hS hU hR u hK W =
           pullback.lift (yoneda.map base) (yoneda.map arr) hc) ↔
-        l ≫ yoneda.map (fibreOpenSiteMap G C hS hU hR u hK W) =
+        l ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W) =
           yoneda.map (pullback.lift base arr hc₀) := by
     intro l
     rw [← hk₀]
-    exact ⟨fun h => (Iso.cancel_iso_hom_right _ _ (fibreYonedaIso G C hS hU hR u hK)).1
-        ((Category.assoc l (yoneda.map (fibreOpenSiteMap G C hS hU hR u hK W))
-          (fibreYonedaIso G C hS hU hR u hK).hom).trans h),
-      fun h => (Category.assoc l (yoneda.map (fibreOpenSiteMap G C hS hU hR u hK W))
-          (fibreYonedaIso G C hS hU hR u hK).hom).symm.trans
-        (congrArg (fun z => z ≫ (fibreYonedaIso G C hS hU hR u hK).hom) h)⟩
-  have step2 : (∃ l : yoneda.obj V' ⟶ yoneda.obj (fibreOpenSite G C hS hU hR u hK W),
-        l ≫ fibreOpenPresheafMap G C hS hU hR u hK W =
+    exact ⟨fun h => (Iso.cancel_iso_hom_right _ _ (Stacks.AlgebraicGeometry.Space.fibreYonedaIso G C hS hU hR u hK)).1
+        ((Category.assoc l (yoneda.map (Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W))
+          (Stacks.AlgebraicGeometry.Space.fibreYonedaIso G C hS hU hR u hK).hom).trans h),
+      fun h => (Category.assoc l (yoneda.map (Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W))
+          (Stacks.AlgebraicGeometry.Space.fibreYonedaIso G C hS hU hR u hK).hom).symm.trans
+        (congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.Space.fibreYonedaIso G C hS hU hR u hK).hom) h)⟩
+  have step2 : (∃ l : yoneda.obj V' ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.fibreOpenSite G C hS hU hR u hK W),
+        l ≫ Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap G C hS hU hR u hK W =
           pullback.lift (yoneda.map base) (yoneda.map arr) hc) ↔
-      ∃ l₀ : V' ⟶ fibreOpenSite G C hS hU hR u hK W,
-        l₀ ≫ fibreOpenSiteMap G C hS hU hR u hK W = pullback.lift base arr hc₀ := by
+      ∃ l₀ : V' ⟶ Stacks.AlgebraicGeometry.Space.fibreOpenSite G C hS hU hR u hK W,
+        l₀ ≫ Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W = pullback.lift base arr hc₀ := by
     constructor
     · rintro ⟨l, hl⟩
       refine ⟨yoneda.preimage l, yoneda.map_injective ?_⟩
@@ -335,34 +335,34 @@ theorem exists_lift_fibreOpenPair_iff (V' : BigFppfOver C S hS)
     · rintro ⟨l₀, hl₀⟩
       refine ⟨yoneda.map l₀, (hiso (yoneda.map l₀)).2 ?_⟩
       rw [← yoneda.map_comp, hl₀]
-  have htgt : ∀ p : (BigFppfOver.toScheme C S hS).obj V',
-      G.source.left.fiberι u ((etaleLocalFibreIso G C hS hU hR u hK).hom
-        ((BigFppfOver.toScheme C S hS).map (pullback.lift base arr hc₀) p)) =
-        (BigFppfOver.toScheme C S hS).map arr p := by
+  have htgt : ∀ p : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V',
+      G.source.left.fiberι u ((Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (pullback.lift base arr hc₀) p)) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr p := by
     intro p
-    have h := congrArg (fun k => k ((BigFppfOver.toScheme C S hS).map
-        (pullback.lift base arr hc₀) p)) (fibreIso_hom_comp_fiberι G C hS hU hR u hK)
+    have h := congrArg (fun k => k ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+        (pullback.lift base arr hc₀) p)) (Stacks.AlgebraicGeometry.Space.fibreIso_hom_comp_fiberι G C hS hU hR u hK)
     simp only [Scheme.Hom.comp_apply] at h
     rw [h]
-    have h2 : (BigFppfOver.toScheme C S hS).map (pullback.lift base arr hc₀) ≫
-        (BigFppfOver.toScheme C S hS).map
-          (pullback.snd (residueSiteMap G C hS hU u hK) (sourceSiteMap G C hS hU hR)) =
-        (BigFppfOver.toScheme C S hS).map arr := by
+    have h2 : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (pullback.lift base arr hc₀) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+          (pullback.snd (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK) (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR)) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr := by
       rw [← Functor.map_comp, pullback.lift_snd]
     exact (Scheme.Hom.comp_apply _ _ p).symm.trans (congrArg (fun k => k p) h2)
-  refine (exists_lift_range_iff (fibreOpenPresheafMap G C hS hU hR u hK W) _).trans
+  refine (Stacks.AlgebraicGeometry.Space.exists_lift_range_iff (Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap G C hS hU hR u hK W) _).trans
     (step2.trans
-    (((exists_siteOpen_lift_iff (fibreSiteObject G C hS hU hR u hK)
-        (fibreOpenImmersion G C hS hU hR u hK W)
-        (isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) V'
+    (((Stacks.AlgebraicGeometry.Space.exists_siteOpen_lift_iff (Stacks.AlgebraicGeometry.Space.fibreSiteObject G C hS hU hR u hK)
+        (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W)
+        (Stacks.AlgebraicGeometry.Space.isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) V'
         (pullback.lift base arr hc₀)).trans
-      ((exists_scheme_lift_iff_range_subset _
-        (isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) _).trans ?_))))
+      ((Stacks.AlgebraicGeometry.Space.exists_scheme_lift_iff_range_subset _
+        (Stacks.AlgebraicGeometry.Space.isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) _).trans ?_))))
   rw [Set.range_subset_iff]
   refine forall_congr' fun p =>
-    (mem_range_fibreOpenImmersion_iff G C hS hU hR u hK W _).trans ⟨fun hy => ⟨_, hy, htgt p⟩, ?_⟩
+    (Stacks.AlgebraicGeometry.Space.mem_range_fibreOpenImmersion_iff G C hS hU hR u hK W _).trans ⟨fun hy => ⟨_, hy, htgt p⟩, ?_⟩
   rintro ⟨x, hxW, hx⟩
-  exact injective_fiberι G u (hx.trans (htgt p).symm) ▸ hxW
+  exact Stacks.AlgebraicGeometry.Space.injective_fiberι G u (hx.trans (htgt p).symm) ▸ hxW
 
 /-- **The membership criterion for the open of Stacks 04RL**, recovered from the neutral form:
 for an open whose points are exactly the arrows with target `u`, a section factors through the
@@ -371,54 +371,54 @@ scheme to `u`.
 
 This is `AlgebraicGeometry.Space.exists_lift_fibrePair_iff`, proved again as a check that the
 neutral form loses nothing. -/
-theorem exists_lift_fibrePair_iff'
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_fibrePair_iff'
     (hW : ∀ x : G.source.left.fiber u,
       x ∈ W ↔ G.target.left (G.source.left.fiberι u x) = u)
-    (V' : BigFppfOver C S hS)
-    (base : V' ⟶ schemeSiteObject C hS (X := residueOver G u) hK)
-    (arr : V' ⟶ schemeSiteObject C hS (X := G.arrows) hR)
+    (V' : Stacks.AlgebraicGeometry.BigFppfOver C S hS)
+    (base : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)
+    (arr : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := G.arrows) hR)
     (hc : yoneda.map base ≫
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
         yoneda.map arr ≫ (G.realization C hS hU hR hP).source.hom) :
     (∃ n : yoneda.obj V' ⟶
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
-        n ≫ (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
+        n ≫ (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
           pullback.lift (yoneda.map base) (yoneda.map arr) hc) ↔
-      ∀ p : (BigFppfOver.toScheme C S hS).obj V',
-        G.target.left ((BigFppfOver.toScheme C S hS).map arr p) = u := by
-  refine (exists_lift_fibreOpenPair_iff G C hS hU hR u hK hP W hWfin V' base arr hc).trans
+      ∀ p : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V',
+        G.target.left ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr p) = u := by
+  refine (Stacks.AlgebraicGeometry.Space.exists_lift_fibreOpenPair_iff G C hS hU hR u hK hP W hWfin V' base arr hc).trans
     (forall_congr' fun p => ⟨?_, ?_⟩)
   · rintro ⟨x, hxW, hx⟩
     exact hx ▸ (hW x).1 hxW
   · intro hp
-    have hsrc : G.source.left ((BigFppfOver.toScheme C S hS).map arr p) = u := by
-      have hc₀ := comp_eq_of_yoneda_hc G C hS hU hR u hK hP W hWfin V' base arr hc
-      have hsch := congrArg (BigFppfOver.toScheme C S hS).map hc₀
+    have hsrc : G.source.left ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr p) = u := by
+      have hc₀ := Stacks.AlgebraicGeometry.Space.comp_eq_of_yoneda_hc G C hS hU hR u hK hP W hWfin V' base arr hc
+      have hsch := congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map hc₀
       rw [Functor.map_comp, Functor.map_comp] at hsch
       have hval := congrArg (fun k => k p) hsch
       simp only [Scheme.Hom.comp_apply] at hval
       exact hval.symm.trans (Scheme.fromSpecResidueField_apply u _)
-    obtain ⟨x, hx⟩ := exists_fiber_eq_of_source_eq G u _ hsrc
+    obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.Space.exists_fiber_eq_of_source_eq G u _ hsrc
     exact ⟨x, (hW x).2 (hx ▸ hp), hx⟩
 
 /-! ### The stabilizer-supported open -/
 
-variable (hWstab : ∀ x : G.source.left.fiber u, x ∈ W ↔ ∃ g : (stabilizer G).left,
-  (stabilizer G).hom g = u ∧ stabilizerArrow G g = G.source.left.fiberι u x)
+variable (hWstab : ∀ x : G.source.left.fiber u, x ∈ W ↔ ∃ g : (Stacks.AlgebraicGeometry.stabilizer G).left,
+  (Stacks.AlgebraicGeometry.stabilizer G).hom g = u ∧ Stacks.AlgebraicGeometry.stabilizerArrow G g = G.source.left.fiberι u x)
 
 include hWstab in
 /-- **Membership in the stabilizer-supported open, read on points of the arrow scheme.**  A
 point of the arrow scheme lies in the image of the open exactly when it is the arrow underlying
 a point of the stabilizer group scheme lying over `u`. -/
-theorem mem_fiberOpen_iff_stabilizer (r : G.arrows.left) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_fiberOpen_iff_stabilizer (r : G.arrows.left) :
     (∃ x : G.source.left.fiber u, x ∈ W ∧ G.source.left.fiberι u x = r) ↔
-      ∃ g : (stabilizer G).left, (stabilizer G).hom g = u ∧ stabilizerArrow G g = r := by
+      ∃ g : (Stacks.AlgebraicGeometry.stabilizer G).left, (Stacks.AlgebraicGeometry.stabilizer G).hom g = u ∧ Stacks.AlgebraicGeometry.stabilizerArrow G g = r := by
   constructor
   · rintro ⟨x, hxW, rfl⟩
     exact (hWstab x).1 hxW
   · rintro ⟨g, hg, hgr⟩
-    obtain ⟨x, hx⟩ := exists_fiber_eq_of_source_eq G u r
-      (hgr ▸ (stabilizerArrow_source_apply G g).trans hg)
+    obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.Space.exists_fiber_eq_of_source_eq G u r
+      (hgr ▸ (Stacks.AlgebraicGeometry.stabilizerArrow_source_apply G g).trans hg)
     exact ⟨x, (hWstab x).2 ⟨g, hg, hgr.trans hx.symm⟩, hx⟩
 
 include hWstab in
@@ -432,21 +432,21 @@ it is the replacement for `AlgebraicGeometry.Space.exists_lift_fibrePair_iff`, w
 open of Situation 04RL instead.  The two conditions are different: the arrows with both endpoints
 at `u` need not lie on the stabilizer, by the remark on
 `AlgebraicGeometry.Space.StrongSplittingSituation.toSplittingSituation`. -/
-theorem exists_lift_stabilizerFibrePair_iff (V' : BigFppfOver C S hS)
-    (base : V' ⟶ schemeSiteObject C hS (X := residueOver G u) hK)
-    (arr : V' ⟶ schemeSiteObject C hS (X := G.arrows) hR)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_stabilizerFibrePair_iff (V' : Stacks.AlgebraicGeometry.BigFppfOver C S hS)
+    (base : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)
+    (arr : V' ⟶ Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := G.arrows) hR)
     (hc : yoneda.map base ≫
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).toBase.hom =
         yoneda.map arr ≫ (G.realization C hS hU hR hP).source.hom) :
     (∃ n : yoneda.obj V' ⟶
-          (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
-        n ≫ (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
+          (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.toFunctor,
+        n ≫ (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin).subspace.ι =
           pullback.lift (yoneda.map base) (yoneda.map arr) hc) ↔
-      ∀ p : (BigFppfOver.toScheme C S hS).obj V',
-        ∃ g : (stabilizer G).left, (stabilizer G).hom g = u ∧
-          stabilizerArrow G g = (BigFppfOver.toScheme C S hS).map arr p :=
-  (exists_lift_fibreOpenPair_iff G C hS hU hR u hK hP W hWfin V' base arr hc).trans
-    (forall_congr' fun _p => mem_fiberOpen_iff_stabilizer G u W hWstab _)
+      ∀ p : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V',
+        ∃ g : (Stacks.AlgebraicGeometry.stabilizer G).left, (Stacks.AlgebraicGeometry.stabilizer G).hom g = u ∧
+          Stacks.AlgebraicGeometry.stabilizerArrow G g = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map arr p :=
+  (Stacks.AlgebraicGeometry.Space.exists_lift_fibreOpenPair_iff G C hS hU hR u hK hP W hWfin V' base arr hc).trans
+    (forall_congr' fun _p => Stacks.AlgebraicGeometry.Space.mem_fiberOpen_iff_stabilizer G u W hWstab _)
 
 include hWstab in
 /-- **A section of the arrow scheme whose source and target agree lands in the
@@ -459,17 +459,17 @@ so a *section* whose source and target agree factors through it on the nose, by
 factorization.  This is what replaces, for the stabilizer-supported open, the one-line argument
 of the strong splitting situation, where the open is described by the target condition which the
 section satisfies by hypothesis. -/
-theorem mem_fiber_of_stabilizer_section {T : Scheme.{u}} (r : T ⟶ G.arrows.left)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_fiber_of_stabilizer_section {T : Scheme.{u}} (r : T ⟶ G.arrows.left)
     (k : T ⟶ Spec (G.objects.left.residueField u))
     (hsrc : r ≫ G.source.left = k ≫ G.objects.left.fromSpecResidueField u)
     (htgt : r ≫ G.target.left = k ≫ G.objects.left.fromSpecResidueField u) (y : T) :
     ∃ x : G.source.left.fiber u, x ∈ W ∧ G.source.left.fiberι u x = r y := by
-  obtain ⟨z, hz, hzhom⟩ := exists_stabilizer_lift G r (hsrc.trans htgt.symm)
-  refine (mem_fiberOpen_iff_stabilizer G u W hWstab (r y)).2 ⟨z y, ?_, ?_⟩
+  obtain ⟨z, hz, hzhom⟩ := Stacks.AlgebraicGeometry.exists_stabilizer_lift G r (hsrc.trans htgt.symm)
+  refine (Stacks.AlgebraicGeometry.Space.mem_fiberOpen_iff_stabilizer G u W hWstab (r y)).2 ⟨z y, ?_, ?_⟩
   · have hval := congrArg (fun m => m y) (hzhom.trans hsrc)
     simp only [Scheme.Hom.comp_apply] at hval
     exact hval.trans (Scheme.fromSpecResidueField_apply u _)
-  · exact (Scheme.Hom.comp_apply z (stabilizerArrow G) y).symm.trans
+  · exact (Scheme.Hom.comp_apply z (Stacks.AlgebraicGeometry.stabilizerArrow G) y).symm.trans
       (congrArg (fun m => m y) hz)
 
 include hWstab in
@@ -490,42 +490,42 @@ target agree factors through the stabilizer because the stabilizer is a fibre pr
 This is the reason Stacks 0DTC goes through at all: the open of Situation 0DTB is *not* the open
 of Situation 04RL — the arrows with both endpoints at `u` need not lie on the stabilizer — but the
 two become the same condition on the field-valued points at which the splitting is tested. -/
-theorem mem_fiberOpen_iff_target_of_isReduced {T : Scheme.{u}} [IsReduced T]
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_fiberOpen_iff_target_of_isReduced {T : Scheme.{u}} [IsReduced T]
     (r : T ⟶ G.arrows.left) (k : T ⟶ Spec (G.objects.left.residueField u))
     (hsrc : r ≫ G.source.left = k ≫ G.objects.left.fromSpecResidueField u) :
     (∀ y : T, ∃ x : G.source.left.fiber u, x ∈ W ∧
         G.source.left.fiberι u x = r y) ↔
       r ≫ G.target.left = k ≫ G.objects.left.fromSpecResidueField u := by
-  have himm : _root_.AlgebraicGeometry.IsImmersion (stabilizerArrow G) :=
-    stabilizerArrow_isImmersion G
-  refine ⟨fun hmem => ?_, mem_fiber_of_stabilizer_section G u W hWstab r k hsrc⟩
-  have hrange : Set.range r.base ⊆ Set.range (stabilizerArrow G).base := by
+  have himm : _root_.AlgebraicGeometry.IsImmersion (Stacks.AlgebraicGeometry.stabilizerArrow G) :=
+    Stacks.AlgebraicGeometry.stabilizerArrow_isImmersion G
+  refine ⟨fun hmem => ?_, Stacks.AlgebraicGeometry.Space.mem_fiber_of_stabilizer_section G u W hWstab r k hsrc⟩
+  have hrange : Set.range r.base ⊆ Set.range (Stacks.AlgebraicGeometry.stabilizerArrow G).base := by
     rintro _ ⟨y, rfl⟩
-    obtain ⟨g, _, hg⟩ := (mem_fiberOpen_iff_stabilizer G u W hWstab (r y)).1 (hmem y)
+    obtain ⟨g, _, hg⟩ := (Stacks.AlgebraicGeometry.Space.mem_fiberOpen_iff_stabilizer G u W hWstab (r y)).1 (hmem y)
     exact ⟨g, hg⟩
-  obtain ⟨z, hz⟩ := exists_lift_of_immersion_of_isReduced (stabilizerArrow G) r hrange
-  calc r ≫ G.target.left = z ≫ stabilizerArrow G ≫ G.target.left := by
+  obtain ⟨z, hz⟩ := Stacks.AlgebraicGeometry.exists_lift_of_immersion_of_isReduced (Stacks.AlgebraicGeometry.stabilizerArrow G) r hrange
+  calc r ≫ G.target.left = z ≫ Stacks.AlgebraicGeometry.stabilizerArrow G ≫ G.target.left := by
         rw [← Category.assoc, hz]
-    _ = z ≫ stabilizerArrow G ≫ G.source.left := by
-        rw [stabilizerArrow_comp_target_etaleLocal,
-          stabilizerArrow_comp_source_etaleLocal]
+    _ = z ≫ Stacks.AlgebraicGeometry.stabilizerArrow G ≫ G.source.left := by
+        rw [Stacks.AlgebraicGeometry.stabilizerArrow_comp_target_etaleLocal,
+          Stacks.AlgebraicGeometry.stabilizerArrow_comp_source_etaleLocal]
     _ = k ≫ G.objects.left.fromSpecResidueField u := by
         rw [← Category.assoc, hz, hsrc]
 
 /-! ### The unit of the finite part lands in the stabilizer-supported open -/
 
-variable (F : FinitePartUniversalOpen (G.realization C hS hU hR hP))
+variable (F : Stacks.AlgebraicGeometry.Space.FinitePartUniversalOpen (G.realization C hS hU hR hP))
 
 /-- On schemes, the unit arrow at `u` followed by the source is the canonical morphism
 `Spec κ(u) ⟶ U`.  This is the source-side companion of
 `AlgebraicGeometry.Space.toScheme_map_unitArrowSite_comp_target`. -/
-theorem toScheme_map_unitArrowSite_comp_source :
-    (BigFppfOver.toScheme C S hS).map (unitArrowSite G C hS hU hR u hK hP F) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_map_unitArrowSite_comp_source :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (Stacks.AlgebraicGeometry.Space.unitArrowSite G C hS hU hR u hK hP F) ≫
         G.source.left = G.objects.left.fromSpecResidueField u := by
-  have h : (BigFppfOver.toScheme C S hS).map
-      (unitArrowSite G C hS hU hR u hK hP F ≫ sourceSiteMap G C hS hU hR) =
-      (BigFppfOver.toScheme C S hS).map (residueSiteMap G C hS hU u hK) :=
-    congrArg _ (unitArrowSite_comp_source G C hS hU hR u hK hP F)
+  have h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+      (Stacks.AlgebraicGeometry.Space.unitArrowSite G C hS hU hR u hK hP F ≫ Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK) :=
+    congrArg _ (Stacks.AlgebraicGeometry.Space.unitArrowSite_comp_source G C hS hU hR u hK hP F)
   rw [Functor.map_comp] at h
   exact h
 
@@ -543,36 +543,36 @@ identified with the Yoneda image of the identity `e : U ⟶ R` of the groupoid s
 implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/EtaleLocalizationSplittingExistence.lean` record
 as the apparent obstruction. -/
-theorem unitFibrePoint_mem_stabilizer
-    (y : (BigFppfOver.toScheme C S hS).obj
-      (schemeSiteObject C hS (X := residueOver G u) hK)) :
-    (etaleLocalFibreIso G C hS hU hR u hK).hom
-      ((BigFppfOver.toScheme C S hS).map
-        (unitFibreSection G C hS hU hR u hK hP F) y) ∈ W := by
-  obtain ⟨x, hxW, hx⟩ := mem_fiber_of_stabilizer_section G u W hWstab
-    ((BigFppfOver.toScheme C S hS).map (unitArrowSite G C hS hU hR u hK hP F))
-    (𝟙 (BigFppfOver.toScheme C S hS).obj (schemeSiteObject C hS (X := residueOver G u) hK))
-    ((toScheme_map_unitArrowSite_comp_source G C hS hU hR u hK hP F).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitFibrePoint_mem_stabilizer
+    (y : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj
+      (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)) :
+    (Stacks.AlgebraicGeometry.Space.etaleLocalFibreIso G C hS hU hR u hK).hom
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+        (Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F) y) ∈ W := by
+  obtain ⟨x, hxW, hx⟩ := Stacks.AlgebraicGeometry.Space.mem_fiber_of_stabilizer_section G u W hWstab
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (Stacks.AlgebraicGeometry.Space.unitArrowSite G C hS hU hR u hK hP F))
+    (𝟙 (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+    ((Stacks.AlgebraicGeometry.Space.toScheme_map_unitArrowSite_comp_source G C hS hU hR u hK hP F).trans
       (Category.id_comp _).symm)
-    ((toScheme_map_unitArrowSite_comp_target G C hS hU hR u hK hP F).trans
+    ((Stacks.AlgebraicGeometry.Space.toScheme_map_unitArrowSite_comp_target G C hS hU hR u hK hP F).trans
       (Category.id_comp _).symm) y
-  have h := congrArg (fun k => k y) (unitFibrePoint_comp_fiberι G C hS hU hR u hK hP F)
+  have h := congrArg (fun k => k y) (Stacks.AlgebraicGeometry.Space.unitFibrePoint_comp_fiberι G C hS hU hR u hK hP F)
   simp only [Scheme.Hom.comp_apply] at h
   rw [← h] at hx
-  exact (injective_fiberι G u hx) ▸ hxW
+  exact (Stacks.AlgebraicGeometry.Space.injective_fiberι G u hx) ▸ hxW
 
 include hWstab in
 /-- **The unit section factors through the stabilizer-supported open set-theoretically.**  This
 is the hypothesis which the factorization
 `AlgebraicGeometry.Space.unitOpenLift` of the strong splitting situation consumes, proved here
 for the open of Situation 0DTB. -/
-theorem unitFibreSection_range_le_stabilizer :
-    Set.range ((BigFppfOver.toScheme C S hS).map
-        (unitFibreSection G C hS hU hR u hK hP F)) ⊆
-      Set.range (fibreOpenImmersion G C hS hU hR u hK W) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitFibreSection_range_le_stabilizer :
+    Set.range ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+        (Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F)) ⊆
+      Set.range (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W) := by
   rintro _ ⟨y, rfl⟩
-  exact (mem_range_fibreOpenImmersion_iff G C hS hU hR u hK W _).2
-    (unitFibrePoint_mem_stabilizer G C hS hU hR u hK hP W hWstab F y)
+  exact (Stacks.AlgebraicGeometry.Space.mem_range_fibreOpenImmersion_iff G C hS hU hR u hK W _).2
+    (Stacks.AlgebraicGeometry.Space.unitFibrePoint_mem_stabilizer G C hS hU hR u hK hP W hWstab F y)
 
 /-! ### The point `u'` of the finite part in Situation 0DTB -/
 
@@ -580,80 +580,80 @@ include hWstab in
 /-- The factorization of the unit section through the stabilizer-supported open, which exists by
 the universal property of an open immersion.  This is
 `AlgebraicGeometry.Space.unitOpenLift` for the open of Situation 0DTB. -/
-def unitOpenLiftStabilizer :
-    (BigFppfOver.toScheme C S hS).obj (schemeSiteObject C hS (X := residueOver G u) hK) ⟶
-      (BigFppfOver.toScheme C S hS).obj (fibreOpenSite G C hS hU hR u hK W) :=
+def _root_.Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK) ⟶
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj (Stacks.AlgebraicGeometry.Space.fibreOpenSite G C hS hU hR u hK W) :=
   AlgebraicGeometry.IsOpenImmersion.lift
-    (H := isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W)
-    (fibreOpenImmersion G C hS hU hR u hK W)
-    ((BigFppfOver.toScheme C S hS).map (unitFibreSection G C hS hU hR u hK hP F))
-    (unitFibreSection_range_le_stabilizer G C hS hU hR u hK hP W hWstab F)
+    (H := Stacks.AlgebraicGeometry.Space.isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W)
+    (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F))
+    (Stacks.AlgebraicGeometry.Space.unitFibreSection_range_le_stabilizer G C hS hU hR u hK hP W hWstab F)
 
 include hWstab in
 /-- That morphism is a factorization of the unit section through the open. -/
-theorem unitOpenLiftStabilizer_fac :
-    unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F ≫
-        fibreOpenImmersion G C hS hU hR u hK W =
-      (BigFppfOver.toScheme C S hS).map (unitFibreSection G C hS hU hR u hK hP F) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer_fac :
+    Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F ≫
+        Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F) :=
   AlgebraicGeometry.IsOpenImmersion.lift_fac
-    (H := isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) _ _ _
+    (H := Stacks.AlgebraicGeometry.Space.isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W) _ _ _
 
 include hWstab in
 /-- The factorization of the unit section through the stabilizer-supported open, as a morphism of
 the site over `S`. -/
-def unitOpenSectionStabilizer :
-    schemeSiteObject C hS (X := residueOver G u) hK ⟶ fibreOpenSite G C hS hU hR u hK W :=
+def _root_.Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer :
+    Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK ⟶ Stacks.AlgebraicGeometry.Space.fibreOpenSite G C hS hU hR u hK W :=
   Over.homMk (ObjectProperty.homMk
-    (unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F)) (by
+    (Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F)) (by
     apply ObjectProperty.hom_ext
-    change unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F ≫
-      (fibreOpenImmersion G C hS hU hR u hK W ≫
-        (fibreSiteObject G C hS hU hR u hK).hom.hom) = _
+    change Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer G C hS hU hR u hK hP W hWstab F ≫
+      (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W ≫
+        (Stacks.AlgebraicGeometry.Space.fibreSiteObject G C hS hU hR u hK).hom.hom) = _
     exact ((Category.assoc _ _ _).symm.trans
-      (congrArg (fun k => k ≫ (fibreSiteObject G C hS hU hR u hK).hom.hom)
-        (unitOpenLiftStabilizer_fac G C hS hU hR u hK hP W hWstab F))).trans
-      (congrArg (fun k => k.hom) (Over.w (unitFibreSection G C hS hU hR u hK hP F))))
+      (congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.Space.fibreSiteObject G C hS hU hR u hK).hom.hom)
+        (Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer_fac G C hS hU hR u hK hP W hWstab F))).trans
+      (congrArg (fun k => k.hom) (Over.w (Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F))))
 
 include hWstab in
 /-- That morphism of the site is a factorization of the unit section. -/
-theorem unitOpenSectionStabilizer_comp :
-    unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
-        fibreOpenSiteMap G C hS hU hR u hK W =
-      unitFibreSection G C hS hU hR u hK hP F :=
-  (BigFppfOver.toScheme C S hS).map_injective
-    (((BigFppfOver.toScheme C S hS).map_comp _ _).trans
-      ((congrArg (fun k => (BigFppfOver.toScheme C S hS).map
-            (unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
-          (toScheme_map_siteOpenMap C S hS (fibreSiteObject G C hS hU hR u hK)
-            (fibreOpenImmersion G C hS hU hR u hK W)
-            (isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W))).trans
-        (unitOpenLiftStabilizer_fac G C hS hU hR u hK hP W hWstab F)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp :
+    Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
+        Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W =
+      Stacks.AlgebraicGeometry.Space.unitFibreSection G C hS hU hR u hK hP F :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_injective
+    (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_comp _ _).trans
+      ((congrArg (fun k => (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
+            (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
+          (Stacks.AlgebraicGeometry.Space.toScheme_map_siteOpenMap C S hS (Stacks.AlgebraicGeometry.Space.fibreSiteObject G C hS hU hR u hK)
+            (Stacks.AlgebraicGeometry.Space.fibreOpenImmersion G C hS hU hR u hK W)
+            (Stacks.AlgebraicGeometry.Space.isOpenImmersion_fibreOpenImmersion G C hS hU hR u hK W))).trans
+        (Stacks.AlgebraicGeometry.Space.unitOpenLiftStabilizer_fac G C hS hU hR u hK hP W hWstab F)))
 
 include hWstab in
 /-- Composing it with the inclusion of the open and the projection to `Spec κ(u)` is the
 identity. -/
-theorem unitOpenSectionStabilizer_comp_fst :
-    unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
-        (fibreOpenSiteMap G C hS hU hR u hK W ≫
-          pullback.fst (residueSiteMap G C hS hU u hK) (sourceSiteMap G C hS hU hR)) = 𝟙 _ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp_fst :
+    Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
+        (Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W ≫
+          pullback.fst (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK) (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR)) = 𝟙 _ :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (fun k => k ≫ pullback.fst (residueSiteMap G C hS hU u hK)
-        (sourceSiteMap G C hS hU hR))
-      (unitOpenSectionStabilizer_comp G C hS hU hR u hK hP W hWstab F)).trans
-      (unitFibreSection_comp_fst G C hS hU hR u hK hP F))
+    ((congrArg (fun k => k ≫ pullback.fst (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK)
+        (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR))
+      (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp G C hS hU hR u hK hP W hWstab F)).trans
+      (Stacks.AlgebraicGeometry.Space.unitFibreSection_comp_fst G C hS hU hR u hK hP F))
 
 include hWstab in
 /-- Composing it with the inclusion of the open and the projection to `R` is the unit arrow. -/
-theorem unitOpenSectionStabilizer_comp_snd :
-    unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
-        (fibreOpenSiteMap G C hS hU hR u hK W ≫
-          pullback.snd (residueSiteMap G C hS hU u hK) (sourceSiteMap G C hS hU hR)) =
-      unitArrowSite G C hS hU hR u hK hP F :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp_snd :
+    Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F ≫
+        (Stacks.AlgebraicGeometry.Space.fibreOpenSiteMap G C hS hU hR u hK W ≫
+          pullback.snd (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK) (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR)) =
+      Stacks.AlgebraicGeometry.Space.unitArrowSite G C hS hU hR u hK hP F :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (fun k => k ≫ pullback.snd (residueSiteMap G C hS hU u hK)
-        (sourceSiteMap G C hS hU hR))
-      (unitOpenSectionStabilizer_comp G C hS hU hR u hK hP W hWstab F)).trans
-      (unitFibreSection_comp_snd G C hS hU hR u hK hP F))
+    ((congrArg (fun k => k ≫ pullback.snd (Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK)
+        (Stacks.AlgebraicGeometry.Space.sourceSiteMap G C hS hU hR))
+      (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp G C hS hU hR u hK hP W hWstab F)).trans
+      (Stacks.AlgebraicGeometry.Space.unitFibreSection_comp_snd G C hS hU hR u hK hP F))
 
 include hWstab in
 /-- **The pair `(u, Z_u)` of Situation 0DTB contains the unit**, which is the condition of Stacks
@@ -664,52 +664,52 @@ stabilizer-supported open.  Where the strong splitting situation argues that the
 target `u` and the open is cut out by that condition, here the unit arrow is factored through the
 stabilizer group scheme as a section, by
 `AlgebraicGeometry.Space.unitFibrePoint_mem_stabilizer`. -/
-theorem containsSection_fibreFiniteOpenSubspace_stabilizer :
-    ContainsSection C S hS (G.realization C hS hU hR hP).source F.unit F.unit_source
-      (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin) := by
-  refine ⟨yoneda.map (unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫
-    Subfunctor.toRange (fibreOpenPresheafMap G C hS hU hR u hK W), ?_⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.containsSection_fibreFiniteOpenSubspace_stabilizer :
+    Stacks.AlgebraicGeometry.Space.ContainsSection C S hS (G.realization C hS hU hR hP).source F.unit F.unit_source
+      (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin) := by
+  refine ⟨yoneda.map (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫
+    Subfunctor.toRange (Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap G C hS hU hR u hK W), ?_⟩
   refine ((Category.assoc _ _ _).trans
     (congrArg (fun k =>
-      yoneda.map (unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
-      (Subfunctor.toRange_ι (fibreOpenPresheafMap G C hS hU hR u hK W)))).trans
+      yoneda.map (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
+      (Subfunctor.toRange_ι (Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap G C hS hU hR u hK W)))).trans
     (pullback.hom_ext ?_ ?_)
   · exact ((Category.assoc _ _ _).trans
       ((congrArg (fun k =>
-            yoneda.map (unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
-          (fibreOpenPresheafMap_comp_fst G C hS hU hR u hK W)).trans
+            yoneda.map (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
+          (Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap_comp_fst G C hS hU hR u hK W)).trans
         (((yoneda.map_comp _ _).symm.trans
             (congrArg yoneda.map
-              (unitOpenSectionStabilizer_comp_fst G C hS hU hR u hK hP W hWstab F))).trans
+              (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp_fst G C hS hU hR u hK hP W hWstab F))).trans
           (yoneda.map_id _)))).trans (pullback.lift_fst _ _ _).symm
   · exact ((Category.assoc _ _ _).trans
       ((congrArg (fun k =>
-            yoneda.map (unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
-          (fibreOpenPresheafMap_comp_snd G C hS hU hR u hK W)).trans
+            yoneda.map (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer G C hS hU hR u hK hP W hWstab F) ≫ k)
+          (Stacks.AlgebraicGeometry.Space.fibreOpenPresheafMap_comp_snd G C hS hU hR u hK W)).trans
         (((yoneda.map_comp _ _).symm.trans
             (congrArg yoneda.map
-              (unitOpenSectionStabilizer_comp_snd G C hS hU hR u hK hP W hWstab F))).trans
-          (yoneda_map_unitArrowSite G C hS hU hR u hK hP F)))).trans
+              (Stacks.AlgebraicGeometry.Space.unitOpenSectionStabilizer_comp_snd G C hS hU hR u hK hP W hWstab F))).trans
+          (Stacks.AlgebraicGeometry.Space.yoneda_map_unitArrowSite G C hS hU hR u hK hP F)))).trans
       (pullback.lift_snd _ _ _).symm
 
 include hWstab in
 /-- The section of the finite part which the pair `(u, Z_u)` of Situation 0DTB names lies in the
 open subspace `(R_s/U, e)_fin` cut out by containing the unit, by Stacks 04RR. -/
-theorem mem_finitePartWithSection_stabilizer :
-    fibrePresheafSection G C hS hU hR u hK hP W hWfin ∈
-      (finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_finitePartWithSection_stabilizer :
+    Stacks.AlgebraicGeometry.Space.fibrePresheafSection G C hS hU hR u hK hP W hWfin ∈
+      (Stacks.AlgebraicGeometry.Space.finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
         F.unit_source).toSubfunctor.obj
-        (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)) := by
-  rw [(finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)) := by
+  rw [(Stacks.AlgebraicGeometry.Space.finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
     F.unit_source).mem_iff]
-  refine containsSection_restrict (G.realization C hS hU hR hP).source F.unit F.unit_source
-    ((finiteOpenSubspaceEquiv C S hS (G.realization C hS hU hR hP).source
-      (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).val.symm
-      (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin))
-    ?_ (schemeSiteObject C hS (X := residueOver G u) hK)
-    (𝟙 (schemeSiteObject C hS (X := residueOver G u) hK))
+  refine Stacks.AlgebraicGeometry.Space.containsSection_restrict (G.realization C hS hU hR hP).source F.unit F.unit_source
+    ((Stacks.AlgebraicGeometry.Space.finiteOpenSubspaceEquiv C S hS (G.realization C hS hU hR hP).source
+      (Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))).val.symm
+      (Stacks.AlgebraicGeometry.Space.fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin))
+    ?_ (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)
+    (𝟙 (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
   rw [Equiv.apply_symm_apply]
-  exact containsSection_fibreFiniteOpenSubspace_stabilizer G C hS hU hR u hK hP W hWfin hWstab F
+  exact Stacks.AlgebraicGeometry.Space.containsSection_fibreFiniteOpenSubspace_stabilizer G C hS hU hR u hK hP W hWfin hWstab F
 
 include hWstab in
 /-- **The point `u' : Spec κ(u) ⟶ U'` of Situation 0DTB.**  The pair `(u, Z_u)` with `Z_u` the
@@ -718,54 +718,54 @@ part of the groupoid.
 
 This is `AlgebraicGeometry.Space.etaleLocalFibrePoint` for the open of Situation 0DTB, and it is
 the point which Stacks 0DTC asserts to exist. -/
-def etaleLocalStabilizerFibrePoint :
-    F.objects.obj.obj (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)) :=
+def _root_.Stacks.AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint :
+    F.objects.obj.obj (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)) :=
   F.objectsEquiv.inv.app _
-    ⟨fibrePresheafSection G C hS hU hR u hK hP W hWfin,
-      mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩
+    ⟨Stacks.AlgebraicGeometry.Space.fibrePresheafSection G C hS hU hR u hK hP W hWfin,
+      Stacks.AlgebraicGeometry.Space.mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩
 
 include hWstab in
 /-- The image of that point under the projection `g : U' ⟶ U` is the canonical morphism
 `Spec κ(u) ⟶ U`, read in the site. -/
-theorem objectProjection_stabilizerFibrePoint :
+theorem _root_.Stacks.AlgebraicGeometry.Space.objectProjection_stabilizerFibrePoint :
     F.objectProjection.hom.app
-        (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
-        (etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F) =
-      residueSiteMap G C hS hU u hK := by
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+        (Stacks.AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F) =
+      Stacks.AlgebraicGeometry.Space.residueSiteMap G C hS hU u hK := by
   have h1 := congrArg (fun k : F.objects.obj ⟶ (G.realization C hS hU hR hP).objects.obj =>
-      k.app (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
-        (etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F))
+      k.app (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+        (Stacks.AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F))
     F.objectProjection_spec
   have h2 : F.objectsEquiv.hom.app
-      (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
-      (etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F) =
-      ⟨fibrePresheafSection G C hS hU hR u hK hP W hWfin,
-        mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩ :=
+      (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+      (Stacks.AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F) =
+      ⟨Stacks.AlgebraicGeometry.Space.fibrePresheafSection G C hS hU hR u hK hP W hWfin,
+        Stacks.AlgebraicGeometry.Space.mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩ :=
     congrArg (fun k => k.app
-      (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
-      ⟨fibrePresheafSection G C hS hU hR u hK hP W hWfin,
-        mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩)
+      (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+      ⟨Stacks.AlgebraicGeometry.Space.fibrePresheafSection G C hS hU hR u hK hP W hWfin,
+        Stacks.AlgebraicGeometry.Space.mem_finitePartWithSection_stabilizer G C hS hU hR u hK hP W hWfin hWstab F⟩)
       F.objectsEquiv.inv_hom_id
   refine h1.trans ((congrArg (fun z =>
-    (finiteOpenSubspacePresheaf C S hS (G.realization C hS hU hR hP).source).baseMap.app
-      (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
-      ((finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
+    (Stacks.AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS (G.realization C hS hU hR hP).source).baseMap.app
+      (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
+      ((Stacks.AlgebraicGeometry.Space.finitePartWithSection C S hS (G.realization C hS hU hR hP).source F.unit
         F.unit_source).toSubfunctor.ι.app
-        (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)) z)) h2).trans ?_)
-  exact baseMap_fibrePresheafSection G C hS hU hR u hK hP W hWfin
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK)) z)) h2).trans ?_)
+  exact Stacks.AlgebraicGeometry.Space.baseMap_fibrePresheafSection G C hS hU hR u hK hP W hWfin
 
 include hWstab in
 /-- **The point `u'` of Situation 0DTB lies over `u`**: its composition with the étale projection
 `g : U' ⟶ U` is the canonical morphism `Spec κ(u) ⟶ U`. -/
-theorem lies_over_stabilizerFibrePoint :
-    (yonedaSchemePointEquiv C hS hU
-        (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK))
+theorem _root_.Stacks.AlgebraicGeometry.Space.lies_over_stabilizerFibrePoint :
+    (Stacks.AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hU
+        (Opposite.op (Stacks.AlgebraicGeometry.Space.schemeSiteObject C hS (X := Stacks.AlgebraicGeometry.Space.residueOver G u) hK))
         (F.objectProjection.hom.app _
-          (etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F))).left =
+          (Stacks.AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F))).left =
       G.objects.left.fromSpecResidueField u := by
-  rw [objectProjection_stabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F]
-  exact congrArg Over.Hom.left (siteToOver_map_schemeSiteMap C hS
-    (X := residueOver G u) (Y := G.objects) hK hU (residuePoint G u))
+  rw [Stacks.AlgebraicGeometry.Space.objectProjection_stabilizerFibrePoint G C hS hU hR u hK hP W hWfin hWstab F]
+  exact congrArg Over.Hom.left (Stacks.AlgebraicGeometry.Space.siteToOver_map_schemeSiteMap C hS
+    (X := Stacks.AlgebraicGeometry.Space.residueOver G u) (Y := G.objects) hK hU (Stacks.AlgebraicGeometry.Space.residuePoint G u))
 
 end AlgebraicGeometry.Space
 
@@ -773,7 +773,7 @@ end AlgebraicGeometry.Space
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry AlgebraicGeometry.Space
+open AlgebraicGeometry _root_.AlgebraicGeometry.Space
 
 /-- **Stacks Project, Tag 0DTC, weaker: the étale neighbourhood and the point, not the
 splitting.**
@@ -798,25 +798,25 @@ theorem exists_etale_point_of_splittingSituation
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u))) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
-      IsEtale C D.S hS g.hom ∧
+      Space.IsEtale C D.S hS g.hom ∧
       ∃ v : U'.obj.obj (Opposite.op
-          (residueFieldSiteObject C hS (X := D.groupoid.objects) D.u hK)),
-        (yonedaSchemePointEquiv C hS hU (Opposite.op
-            (residueFieldSiteObject C hS (X := D.groupoid.objects) D.u hK))
+          (Space.residueFieldSiteObject C hS (X := D.groupoid.objects) D.u hK)),
+        (Space.yonedaSchemePointEquiv C hS hU (Opposite.op
+            (Space.residueFieldSiteObject C hS (X := D.groupoid.objects) D.u hK))
             (g.hom.app _ v)).left =
           D.groupoid.objects.left.fromSpecResidueField D.u := by
   obtain ⟨W, hWstab, _, _, hWfin⟩ := D.exists_fiberOpens_stabilizer
-  exact ⟨(realizationFinitePart D.groupoid C hS hU hR hP).objects,
-    (realizationFinitePart D.groupoid C hS hU hR hP).objectProjection,
-    (realizationFinitePart D.groupoid C hS hU hR hP).objectProjection_etale,
-    etaleLocalStabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab
-      (realizationFinitePart D.groupoid C hS hU hR hP),
-    lies_over_stabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab
-      (realizationFinitePart D.groupoid C hS hU hR hP)⟩
+  exact ⟨(Space.realizationFinitePart D.groupoid C hS hU hR hP).objects,
+    (Space.realizationFinitePart D.groupoid C hS hU hR hP).objectProjection,
+    (Space.realizationFinitePart D.groupoid C hS hU hR hP).objectProjection_etale,
+    Space.etaleLocalStabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab
+      (Space.realizationFinitePart D.groupoid C hS hU hR hP),
+    Space.lies_over_stabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab
+      (Space.realizationFinitePart D.groupoid C hS hU hR hP)⟩
 
 end Stacks.Groupoids.GroupoidScheme
 

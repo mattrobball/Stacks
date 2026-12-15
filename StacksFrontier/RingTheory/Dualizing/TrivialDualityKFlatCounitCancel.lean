@@ -47,9 +47,10 @@ interface constrains it; the hypothesis below therefore cannot be met from the i
 * [The Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -105,3 +106,4 @@ theorem isIso_comparison_of_exists_restricted_iso
 end Stacks0BZE
 
 end
+end Stacks

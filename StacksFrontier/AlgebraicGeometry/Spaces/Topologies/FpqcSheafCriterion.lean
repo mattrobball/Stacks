@@ -33,15 +33,17 @@ it for the finite fpqc coverings of affine schemes by affine schemes.
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (F : (Over X)ᵒᵖ ⥤ Type w)
 
 /-! ### Affine scheme-valued points of an object of the slice -/
@@ -68,7 +70,7 @@ def IsAffineFpqcSheafOver : Prop :=
     (a : (schemeSpaceFunctor B S hS).obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X)
     (R : PreZeroHypercover.{u + 1} T), Finite R.I₀ →
     Presieve.map (BigAffineFppf.toScheme B S hS) R.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) →
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) →
     Presieve.IsSheafFor F (Presieve.ofArrows
       (fun j ↦ Over.mk ((schemeSpaceFunctor B S hS).map
         ((BigAffineFppf.inclusion B S hS).map (R.f j)) ≫ a))
@@ -210,33 +212,33 @@ of the represented algebraic spaces.** -/
 theorem isFpqcCovering_yoneda_of_mem_fpqcPrecoverage {T : BigAffineFppf B S hS}
     (R : PreZeroHypercover.{u + 1} T) [Finite R.I₀]
     (hR : Presieve.map (BigAffineFppf.toScheme B S hS) R.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)) :
     IsFpqcCovering B S hS (fun j ↦ yoneda.map ((BigAffineFppf.inclusion B S hS).map (R.f j))) := by
   let G := BigFppfOver.toScheme B S hS
   let A := BigAffineFppf.inclusion B S hS
   have hR' : Presieve.ofArrows (fun j ↦ G.obj (A.obj (R.X j))) (fun j ↦ G.map (A.map (R.f j))) ∈
-      Scheme.fpqcPrecoverage (G.obj (A.obj T)) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj (A.obj T)) := by
     rwa [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hR
-  have hflat : ∀ j, Flat (G.map (A.map (R.f j))) := fun j ↦
-    ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp hR'.2).2 j
+  have hflat : ∀ j, AlgebraicGeometry.Flat (G.map (A.map (R.f j))) := fun j ↦
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp hR'.2).2 j
   refine ⟨fun j ↦ isFlat_yoneda_map B S hS _ (hflat j), fun T' h ↦ ?_⟩
   let φ : A.obj T' ⟶ A.obj T := yoneda.preimage h
   have hφ : yoneda.map φ = h := yoneda.map_preimage _
   have sq : ∀ j, IsPullback (G.map (pullback.fst φ (A.map (R.f j))))
       (G.map (pullback.snd φ (A.map (R.f j)))) (G.map φ) (G.map (A.map (R.f j))) :=
     fun j ↦ (IsPullback.of_hasPullback φ (A.map (R.f j))).map G
-  have hT' : IsAffine (G.obj (A.obj T')) := T'.property
-  have hRj : ∀ j, IsAffine (G.obj (A.obj (R.X j))) := fun j ↦ (R.X j).property
-  have hT : IsAffine (G.obj (A.obj T)) := T.property
-  have hP : ∀ j, IsAffine (G.obj (pullback φ (A.map (R.f j)))) :=
-    fun j ↦ IsAffine.of_isIso (sq j).isoPullback.hom
+  have hT' : AlgebraicGeometry.IsAffine (G.obj (A.obj T')) := T'.property
+  have hRj : ∀ j, AlgebraicGeometry.IsAffine (G.obj (A.obj (R.X j))) := fun j ↦ (R.X j).property
+  have hT : AlgebraicGeometry.IsAffine (G.obj (A.obj T)) := T.property
+  have hP : ∀ j, AlgebraicGeometry.IsAffine (G.obj (Limits.pullback φ (A.map (R.f j)))) :=
+    fun j ↦ AlgebraicGeometry.IsAffine.of_isIso (sq j).isoPullback.hom
   let R' : PreZeroHypercover.{u + 1} T' :=
     { I₀ := R.I₀
-      X := fun j ↦ ⟨pullback φ (A.map (R.f j)), hP j⟩
+      X := fun j ↦ ⟨Limits.pullback φ (A.map (R.f j)), hP j⟩
       f := fun j ↦ ObjectProperty.homMk (pullback.fst φ (A.map (R.f j))) }
   refine ⟨R', ‹Finite R.I₀›, ?_, fun j ↦ ⟨j, yoneda.map (pullback.snd φ (A.map (R.f j))), ?_⟩⟩
   · rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
-    exact Precoverage.mem_coverings_of_isPullback (J := Scheme.fpqcPrecoverage) _ hR' (G.map φ)
+    exact Precoverage.mem_coverings_of_isPullback (J := AlgebraicGeometry.Scheme.fpqcPrecoverage) _ hR' (G.map φ)
         (fun j ↦ G.map (pullback.fst φ (A.map (R.f j))))
         (fun j ↦ G.map (pullback.snd φ (A.map (R.f j)))) sq
   · change yoneda.map (pullback.snd φ (A.map (R.f j))) ≫ yoneda.map (A.map (R.f j)) =
@@ -261,7 +263,7 @@ theorem map_eq_of_refinement (h₁ : IsEtaleSheafOnSlice B S hS X F)
     (h : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ U.left.obj)
     (R : PreZeroHypercover.{u + 1} T) [Finite R.I₀]
     (hR : Presieve.map (BigAffineFppf.toScheme B S hS) R.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
     (i : R.I₀ → I)
     (a : ∀ j, yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (R.X j)) ⟶ (V (i j)).left.obj)
     (ha : ∀ j, a j ≫ (f (i j)).left.hom =
@@ -343,3 +345,4 @@ theorem isSheafFor_of_isFpqcCovering (h₁ : IsEtaleSheafOnSlice B S hS X F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

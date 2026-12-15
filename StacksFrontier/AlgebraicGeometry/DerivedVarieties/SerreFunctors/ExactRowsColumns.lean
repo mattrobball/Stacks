@@ -32,6 +32,7 @@ proved for each of the three residues of the degree modulo three.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
@@ -244,3 +245,4 @@ theorem d₂_exact (K : HomDoubleComplexSetup (C := C)) (p q : ℤ) :
   postcomp_triangleMap_exact K.Y K.Y_distinguished q (K.XObject (-p))
 
 end AlgebraicGeometry.HomDoubleComplexSetup
+end Stacks

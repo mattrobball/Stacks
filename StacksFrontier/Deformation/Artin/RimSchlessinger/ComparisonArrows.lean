@@ -34,13 +34,14 @@ groupoids, are `Deformation.Artin.fiberSquareComparison_arrow_ext` and
 * [Stacks Project, Tag 07Y8](https://stacks.math.columbia.edu/tag/07Y8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.FiberSquare
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -50,7 +51,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
-variable (q : Y ⥤ C) (c : q.ChoiceOfPullbacks)
+variable (q : Y ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (w : f ≫ i = g ≫ j)
 
@@ -59,7 +60,7 @@ faithful. The comparison at a commutative square is an equivalence as soon as (g
 arrows out of an object over `U`, over `f` and over `g`, are followed by arrows over `i` and `j`
 into a common object over `Z`, and (separation) two objects over `Z` receiving arrows over `i`
 from a common object and arrows over `j` from a common object are isomorphic in the fibre. -/
-theorem isEquivalence_of_faithful (hq : q.IsFiberedInGroupoids) [q.Faithful]
+theorem isEquivalence_of_faithful (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) [q.Faithful]
     (hglue : ∀ (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W) (α : x.val ⟶ y.val)
       (β : x.val ⟶ z.val), q.IsHomLift f α → q.IsHomLift g β →
       ∃ (t : q.Fiber Z) (γ : y.val ⟶ t.val) (δ : z.val ⟶ t.val), q.IsHomLift i γ ∧ q.IsHomLift j δ)
@@ -87,10 +88,10 @@ theorem isEquivalence_of_faithful (hq : q.IsFiberedInGroupoids) [q.Faithful]
     obtain ⟨t, γ, δ, hγ, hδ⟩ := hglue (c.obj f e.fst) e.fst e.snd (c.map f e.fst)
       (Fiber.fiberInclusion.map e.iso.hom ≫ c.map g e.snd) inferInstance hβ
     exact ⟨t, ⟨CategoricalPullback.mkIso
-      (fiberIsoOfCartesian i (c.map i t) γ
+      (CategoryTheory.Functor.fiberIsoOfCartesian i (c.map i t) γ
         (hq.isStronglyCartesian_homLift i (c.map i t)).isCartesian_of_isStronglyCartesian
         (hq.isStronglyCartesian_homLift i γ).isCartesian_of_isStronglyCartesian)
-      (fiberIsoOfCartesian j (c.map j t) δ
+      (CategoryTheory.Functor.fiberIsoOfCartesian j (c.map j t) δ
         (hq.isStronglyCartesian_homLift j (c.map j t)).isCartesian_of_isStronglyCartesian
         (hq.isStronglyCartesian_homLift j δ).isCartesian_of_isStronglyCartesian)
       ((hhom _ _).elim _ _)⟩⟩⟩
@@ -99,3 +100,4 @@ theorem isEquivalence_of_faithful (hq : q.IsFiberedInGroupoids) [q.Faithful]
 end Deformation.Artin.FiberSquare
 
 end
+end Stacks

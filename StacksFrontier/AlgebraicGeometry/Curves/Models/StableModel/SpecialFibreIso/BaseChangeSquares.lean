@@ -50,7 +50,7 @@ theorem isPullback_pullbackMap {X Y B S : Scheme.{u}} (p : X ⟶ S) (pY : Y ⟶ 
 
 /-- `𝒪 ⟶ e_*𝒪` is an isomorphism for an isomorphism of schemes `e`. -/
 theorem isIso_unitToPushforwardUnit_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e] :
-    IsIso (Scheme.Modules.unitToPushforwardUnit e) := by
+    IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit e) := by
   apply Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
   intro U
   change IsIso (((forget₂ CommRingCat RingCat) ⋙ forget₂ RingCat Ab).map (e.app U))
@@ -60,11 +60,11 @@ theorem isIso_unitToPushforwardUnit_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [I
 for `e ≫ f` is that for `f` followed by `f_*` of the comparison for `e`, an isomorphism, and the
 identification `(e ≫ f)_* = f_* ∘ e_*`. -/
 theorem epi_unitToPushforwardUnit_iso_comp {X' X Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e]
-    (f : X ⟶ Y) (hf : Epi (Scheme.Modules.unitToPushforwardUnit f)) :
-    Epi (Scheme.Modules.unitToPushforwardUnit (e ≫ f)) := by
+    (f : X ⟶ Y) (hf : Epi (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f)) :
+    Epi (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (e ≫ f)) := by
   have := isIso_unitToPushforwardUnit_of_isIso e
-  rw [← Scheme.Modules.unitToPushforwardUnit_comp]
-  have h₂ : IsIso ((Scheme.Modules.pushforward f).map (Scheme.Modules.unitToPushforwardUnit e)) :=
+  rw [← AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit_comp]
+  have h₂ : IsIso ((Scheme.Modules.pushforward f).map (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit e)) :=
     Functor.map_isIso _ _
   exact epi_comp' hf (epi_comp' (IsIso.epi_of_iso _) (IsIso.epi_of_iso _))
 
@@ -82,7 +82,7 @@ theorem isZero_rightDerived_unit_iso_comp {X' X Y : Scheme.{u}} (e : X' ⟶ X) [
     (Stacks.AlgebraicGeometry.ProperSupportCoherent.rightDerivedPushforwardCompIso e f
       (SheafOfModules.unit X'.ringCatSheaf) n)
   exact hf.of_iso (((Scheme.Modules.pushforward f).rightDerived n).mapIso
-    (asIso (Scheme.Modules.unitToPushforwardUnit e)).symm)
+    (asIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit e)).symm)
 
 end Stacks.Models.SpecialFibreIso
 

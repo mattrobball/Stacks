@@ -30,16 +30,18 @@ registrations sit on the equivalences; that of **Stacks 06N3** is
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The easy direction of Stacks 06N3.** A Deligne–Mumford algebraic stack is DM. -/
 theorem isAbsolutelyDMOfExistsEtalePresentation :
@@ -52,7 +54,7 @@ theorem isAbsolutelyDMOfExistsEtalePresentation :
     isRelativelySmooth_of_isRelativelyEtale B S hS pres hEt
   have hDiag := fun P => hasPropertyOnSomeSmoothDiagram_of_isRelativelySmooth B S hS P f.hom
     (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) hSm
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) hSm
   have hFlat : AlgebraicStacks.IsFlat B S hS f :=
     (AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS f).2
       (hDiag _ (Space.isFlat_id B S hS (isAlgebraicSpace_yoneda B S hS W)))
@@ -79,3 +81,4 @@ theorem isAbsolutelyQuasiDMOfHasQuasiDMPresentation :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

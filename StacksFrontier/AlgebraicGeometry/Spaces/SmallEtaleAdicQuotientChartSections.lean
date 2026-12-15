@@ -29,15 +29,17 @@ as a linear equivalence, and this equivalence carries the transition maps of the
   intertwines the transition maps** of the sheaf tower with those of the module tower.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -50,7 +52,7 @@ projection is surjective on the sections over an affine chart, with kernel `𝓘
 def smallEtaleAdicQuotientChartSectionsEquiv
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (Z : Modules.{u, m} B S hS F hF) (hZcart : IsCartesianOnAffineCharts Z) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (Z.val.obj (op V) ⧸ chartSectionIdeal B S hS F hF 𝓘 V ^ k •
           (⊤ : Submodule (chartRing B S hS F hF V) (Z.val.obj (op V))))
         ≃ₗ[chartRing B S hS F hF V]
@@ -65,7 +67,7 @@ the projection onto `Z / 𝓘 ^ k Z`.** -/
 theorem smallEtaleAdicQuotientChartSectionsEquiv_mk
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (Z : Modules.{u, m} B S hS F hF) (hZcart : IsCartesianOnAffineCharts Z) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (z : Z.val.obj (op V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (z : Z.val.obj (op V)) :
     smallEtaleAdicQuotientChartSectionsEquiv B S hS F hF 𝓘 hIcart Z hZcart k hV
         (Submodule.Quotient.mk z) =
       (smallEtaleAdicQuotientProjection B S hS F hF 𝓘 k Z).val.app (op V) z :=
@@ -79,7 +81,7 @@ theorem smallEtaleAdicQuotientChartSectionsEquiv_mk
 theorem transition_val_app_smallEtaleAdicQuotientChartSectionsEquiv
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (Z : Modules.{u, m} B S hS F hF) (hZcart : IsCartesianOnAffineCharts Z) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V))
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (w : Z.val.obj (op V) ⧸ chartSectionIdeal B S hS F hF 𝓘 V ^ (k + 1) •
       (⊤ : Submodule (chartRing B S hS F hF V) (Z.val.obj (op V)))) :
     (smallEtaleAdicQuotientTransition B S hS F hF 𝓘 k Z).val.app (op V)
@@ -99,3 +101,4 @@ theorem transition_val_app_smallEtaleAdicQuotientChartSectionsEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

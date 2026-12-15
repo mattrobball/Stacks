@@ -51,6 +51,7 @@ point-set arguments go through; it is recorded first.
 * [Stacks Project, Lemma 29.45.4](https://stacks.math.columbia.edu/tag/0817)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -58,6 +59,7 @@ open CategoryTheory
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `B` is integral over `A`, every prime of an intermediate `A`-subalgebra `S` is
 the contraction of a prime of `B`. -/
@@ -83,14 +85,14 @@ the same holds for the morphism associated to any subalgebra. -/
 lemma universallyClosed_specMap_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (B' : Subalgebra A B)
-    [UniversallyClosed (Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
-    UniversallyClosed (Spec.map (CommRingCat.ofHom (algebraMap A B'))) := by
+    [AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
+    AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B'))) := by
   have : Algebra.IsIntegral A B := algebraMap_isIntegral_iff.mp <|
-    (IsIntegralHom.SpecMap_iff (φ := CommRingCat.ofHom (algebraMap A B))).mp <|
-      IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
+    (AlgebraicGeometry.IsIntegralHom.SpecMap_iff (φ := CommRingCat.ofHom (algebraMap A B))).mp <|
+      AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
   have : Algebra.IsIntegral A B' := .of_injective B'.val Subtype.val_injective
-  exact (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp
-    (IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance))).1
+  exact (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp
+    (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance))).1
 
 /-- **Stacks 0CN7.** Universal injectivity of the map on spectra passes from an algebra to any
 of its subalgebras, provided the original map is universally closed and universally
@@ -98,44 +100,44 @@ injective. -/
 @[stacks 0CN7 "universally_closed_and_injective"]
 lemma universallyInjective_specMap_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [UniversallyClosed (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
-    [UniversallyInjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
+    [AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
+    [AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
     (B' : Subalgebra A B) :
-    UniversallyInjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) := by
+    AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) := by
   classical
-  let f₀ : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  let g : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of B') :=
-    Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B').toRingHom).op
-  let f' : Spec (CommRingCat.of B') ⟶ Spec (CommRingCat.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op
+  let f₀ : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let g : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B') :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B').toRingHom).op
+  let f' : AlgebraicGeometry.Spec (CommRingCat.of B') ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op
   have hcomp : g ≫ f' = f₀ := by
-    change Spec.map (CommRingCat.ofHom (Subalgebra.val B').toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A B')) =
-      Spec.map (CommRingCat.ofHom (algebraMap A B))
-    rw [← Spec.map_comp, Spec.map_inj]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.val B').toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B')) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
     apply CommRingCat.hom_ext
     ext a
     simp
-  have hIntHom : IsIntegralHom f₀ :=
-    IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
+  have hIntHom : AlgebraicGeometry.IsIntegralHom f₀ :=
+    AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
   have : Algebra.IsIntegral A B :=
-    algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp hIntHom)
+    algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp hIntHom)
   have hLift : Function.Surjective g := primeSpectrum_comap_subalgebra_surjective_of_isIntegral B'
-  let f : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) := g ≫ f'
-  have hUi : UniversallyInjective f := by
+  let f : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) := g ≫ f'
+  have hUi : AlgebraicGeometry.UniversallyInjective f := by
     rw [show f = f₀ from hcomp]
     infer_instance
-  have hcrit := ((tfae_universallyInjective f).out 1 3).mp hUi
-  apply ((tfae_universallyInjective f').out 1 3).mpr
+  have hcrit := ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mp hUi
+  apply ((AlgebraicGeometry.tfae_universallyInjective f').out 1 3).mpr
   refine ⟨fun x y hxy => ?_, fun x => ?_⟩
   · obtain ⟨qx, rfl⟩ := hLift x
     obtain ⟨qy, rfl⟩ := hLift y
-    exact congrArg g (hcrit.1 (by simpa [f, Scheme.Hom.comp_apply] using hxy))
+    exact congrArg g (hcrit.1 (by simpa [f, AlgebraicGeometry.Scheme.Hom.comp_apply] using hxy))
   · obtain ⟨q, rfl⟩ := hLift x
-    let K : Type u := (Spec (CommRingCat.of A)).residueField (f' (g q))
-    let E : Type u := (Spec (CommRingCat.of B')).residueField (g q)
-    let L : Type u := (Spec (CommRingCat.of B)).residueField q
+    let K : Type u := (AlgebraicGeometry.Spec (CommRingCat.of A)).residueField (f' (g q))
+    let E : Type u := (AlgebraicGeometry.Spec (CommRingCat.of B')).residueField (g q)
+    let L : Type u := (AlgebraicGeometry.Spec (CommRingCat.of B)).residueField q
     let α : K →+* E := (f'.residueFieldMap (g q)).hom
     let β : E →+* L := (g.residueFieldMap q).hom
     let γ : K →+* L := (f.residueFieldMap q).hom
@@ -155,37 +157,37 @@ is the map on spectra of any intermediate subalgebra. -/
 lemma universalHomeomorphism_specMap_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
     (B' : Subalgebra A B) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) := by
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) := by
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   obtain ⟨hi, hj, hs⟩ :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
       inferInstance
-  have : UniversallyClosed f := (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hi).1
-  have : Algebra.IsIntegral A B := algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp hi)
+  have : AlgebraicGeometry.UniversallyClosed f := (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hi).1
+  have : Algebra.IsIntegral A B := algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp hi)
   refine (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
-    ⟨IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr
+    ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr
       (Algebra.IsIntegral.of_injective B'.val Subtype.val_injective)),
       universallyInjective_specMap_subalgebra B', ?_⟩
-  let g := Scheme.Spec.map (CommRingCat.ofHom (B'.val : B' →+* B)).op
-  have hc : g ≫ Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op = f := by
-    change Spec.map (CommRingCat.ofHom (B'.val : B' →+* B)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A B')) =
-      Spec.map (CommRingCat.ofHom (algebraMap A B))
-    rw [← Spec.map_comp]
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (B'.val : B' →+* B)).op
+  have hc : g ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op = f := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (B'.val : B' →+* B)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B')) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   rw [← hc] at hs
-  exact Surjective.of_comp g _
+  exact AlgebraicGeometry.Surjective.of_comp g _
 
 /-- Every prime of an intermediate subalgebra lifts to a prime of the larger ring, read as a
 statement about the induced morphism of affine schemes. -/
 private lemma exists_spec_point_lift_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.IsIntegral A B] (B' : Subalgebra A B) (x : Spec (.of B')) :
-    ∃ y : Spec (.of B),
-      (Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op) y = x := by
+    [Algebra.IsIntegral A B] (B' : Subalgebra A B) (x : AlgebraicGeometry.Spec (.of B')) :
+    ∃ y : AlgebraicGeometry.Spec (.of B),
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op) y = x := by
   change ∃ y : PrimeSpectrum B,
     PrimeSpectrum.comap (Subalgebra.val B').toRingHom y = x
   exact primeSpectrum_comap_subalgebra_surjective_of_isIntegral B' x
@@ -195,9 +197,9 @@ attached to the whole algebra. -/
 private lemma specMap_subalgebra_comp
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (B' : Subalgebra A B) :
-    (Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op) ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op =
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op) ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
   rw [← Functor.map_comp]
   congr 1
 
@@ -206,9 +208,9 @@ attached to `A → C`, is the morphism attached to `A → B`. -/
 private lemma specMap_algebraMap_subalgebra_comp
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (C : Subalgebra A B) :
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op =
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
   rw [← Functor.map_comp]
   congr 1
 
@@ -218,23 +220,23 @@ on residue fields, then so does the map associated to any intermediate subalgebr
 lemma isIso_residueFieldMap_specMap_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
-    (hres : ∀ x : Spec (.of B),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)]
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
     (B' : Subalgebra A B) :
-    ∀ x : Spec (.of B'),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op).residueFieldMap x) := by
+    ∀ x : AlgebraicGeometry.Spec (.of B'),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op).residueFieldMap x) := by
   intro x
   have : Algebra.IsIntegral A B :=
     universalHomeomorphism_algebra_isIntegral (A := A) (B := B)
   obtain ⟨y', rfl⟩ := exists_spec_point_lift_subalgebra B' x
-  let g : Spec (.of B) ⟶ Spec (.of B') :=
-    Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op
-  let f : Spec (.of B') ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op
+  let g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of B') :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Subalgebra.val B')).op
+  let f : AlgebraicGeometry.Spec (.of B') ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op
   have hcomp : IsIso ((g ≫ f).residueFieldMap y') := by
-    rw [Scheme.Hom.residueFieldMap_congr (specMap_subalgebra_comp B') y']
-    exact IsIso.comp_isIso' (Scheme.residueFieldCongr _).isIso_hom (hres y')
+    rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (specMap_subalgebra_comp B') y']
+    exact IsIso.comp_isIso' (AlgebraicGeometry.Scheme.residueFieldCongr _).isIso_hom (hres y')
   exact isIso_residueFieldMap_of_isIso_comp g f y' hcomp
 
 /-- A subalgebra and its underlying subring are the same ring. -/
@@ -252,13 +254,13 @@ then `Spec B → Spec C` is a universal homeomorphism too. -/
 lemma universalHomeomorphism_specMap_to_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (hAB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (C : Subalgebra A B) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op) := by
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  let g := Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
-  let h := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op) := by
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
+  let h := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have hcomp : g ≫ h = f := specMap_algebraMap_subalgebra_comp C
   exact (universalHomeomorphism_hasTwoOutOfThreeProperty.toHasOfPostcompProperty).of_postcomp
     g h (universalHomeomorphism_specMap_subalgebra C) (hcomp ▸ hAB)
@@ -268,21 +270,21 @@ an intermediate subalgebra, then `Spec B → Spec C` has unchanged residue field
 lemma isIso_residueFieldMap_specMap_to_subalgebra
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (hAB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hres : ∀ x : Spec (.of B), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap x))
     (C : Subalgebra A B) :
-    ∀ x : Spec (.of B), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op).residueFieldMap x) := by
-  let fCB := Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
-  let fAC := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
-  have hACres : ∀ x : Spec (.of C), IsIso (fAC.residueFieldMap x) :=
+    ∀ x : AlgebraicGeometry.Spec (.of B), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op).residueFieldMap x) := by
+  let fCB := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
+  let fAC := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+  have hACres : ∀ x : AlgebraicGeometry.Spec (.of C), IsIso (fAC.residueFieldMap x) :=
     isIso_residueFieldMap_specMap_subalgebra hres C
   intro x
   have hcomp : IsIso (fAC.residueFieldMap (fCB x) ≫ fCB.residueFieldMap x) := by
-    rw [← Scheme.residueFieldMap_comp,
-      Scheme.Hom.residueFieldMap_congr (specMap_algebraMap_subalgebra_comp C) x]
-    exact IsIso.comp_isIso' (Scheme.residueFieldCongr _).isIso_hom (hres x)
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp,
+      AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (specMap_algebraMap_subalgebra_comp C) x]
+    exact IsIso.comp_isIso' (AlgebraicGeometry.Scheme.residueFieldCongr _).isIso_hom (hres x)
   exact (isIso_comp_left_iff _ _).mp hcomp
 
 /-- If `Spec B → Spec C` is a universal homeomorphism for a subalgebra `C`, then so is the
@@ -290,21 +292,21 @@ morphism attached to the underlying subring of `C`. -/
 lemma universalHomeomorphism_specMap_to_subring
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (C : Subalgebra A B)
     (hCB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op) := by
   let e := subalgebraToSubringEquiv C
-  let g := Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
-  let j := Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C B)).op
+  let j := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op
   have hj : UniversalHomeomorphism j := by
     have : IsIso (CommRingCat.ofHom e.symm.toRingHom) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr e.symm.bijective
     exact universalHomeomorphism_of_isIso _
   have hcomp : g ≫ j =
-      Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op := by
-    change Scheme.Spec.map ((CommRingCat.ofHom (algebraMap C B)).op) ≫
-      Scheme.Spec.map ((CommRingCat.ofHom e.symm.toRingHom).op) =
-      Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op := by
+    change AlgebraicGeometry.Scheme.Spec.map ((CommRingCat.ofHom (algebraMap C B)).op) ≫
+      AlgebraicGeometry.Scheme.Spec.map ((CommRingCat.ofHom e.symm.toRingHom).op) =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom C.toSubring.subtype).op
     rw [← Functor.map_comp]
     congr 1
   exact hcomp ▸
@@ -313,3 +315,4 @@ lemma universalHomeomorphism_specMap_to_subring
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,7 +42,7 @@ universe u
 
 namespace Stacks.TraceFormula
 
-variable {X : Scheme.{u}} [IsIntegral X] [ConnectedSpace X] {n ℓ : ℕ}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [ConnectedSpace X] {n ℓ : ℕ}
 
 /-- `ρ : π₁(X, base) → GL_n(F_ℓ[[t]])` has an attached automorphic form: there are a field `Λ`
 with an embedding `ι : F_ℓ[[t]] → Λ`, sizes `n_j > 0` with `∑ n_j = n`, and unramified cusp forms
@@ -50,15 +50,15 @@ with an embedding `ι : F_ℓ[[t]] → Λ`, sizes `n_j > 0` with `∑ n_j = n`, 
 `t_j v i`, such that for every place `v` of the function field and every geometric Frobenius
 element `F` at `v`, the characteristic polynomial of `ρ(F)`, mapped by `ι`, is the product of the
 Hecke polynomials `∑_i (-1)^i q_v^{i(i-1)/2} t_j v i X^{n_j - i}`. -/
-public def HasCuspidalHeckeEigenforms (base : GeometricPoint X)
-    (ρ : EtaleFundamentalGroup X base →ₜ*
+public def HasCuspidalHeckeEigenforms (base : AlgebraicGeometry.GeometricPoint X)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) : Prop :=
   ∃ (Λ : Type u) (_ : Field Λ) (ι : PowerSeries (ZMod ℓ) →+* Λ) (m : ℕ) (d : Fin m → ℕ)
     (F : ∀ j, GL (Fin (d j)) (AdeleRing X.functionField) → Λ)
     (t : Fin m → Place X.functionField → ℕ → Λ),
     Function.Injective ι ∧ ∑ j, d j = n ∧ (∀ j, 0 < d j) ∧
       (∀ j, IsUnramifiedCuspFormGL (d j) (F j)) ∧ (∀ j, IsHeckeEigenformGL (F j) (t j)) ∧
-      ∀ (v : Place X.functionField) (g : EtaleFundamentalGroup X base),
+      ∀ (v : Place X.functionField) (g : AlgebraicGeometry.EtaleFundamentalGroup X base),
         GlobalFunctionField.IsGeometricFrobeniusAt base v g →
           (ρ g : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.map ι =
             ∏ j, heckePolynomial (d j) v.residueCard (t j v)

@@ -40,6 +40,7 @@ glued.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -47,11 +48,12 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A rational function that is a unit at every point of `V` is a unit section over `V`.** For
 an integral scheme `X` and a nonempty open `V`, an element of the function field which is the
 image of a unit of the local ring at every point of `V` is the image of a unit of `Γ(X, V)`. -/
-theorem exists_units_germToFunctionField_eq_of_forall_isUnit (X : Scheme.{u}) [IsIntegral X]
+theorem exists_units_germToFunctionField_eq_of_forall_isUnit (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (V : X.Opens) [Nonempty V] (z : X.functionField)
     (hz : ∀ x : V, ∃ a : X.presheaf.stalk x.val, IsUnit a ∧
       algebraMap (X.presheaf.stalk x.val) X.functionField a = z) :
@@ -79,7 +81,7 @@ theorem exists_units_germToFunctionField_eq_of_forall_isUnit (X : Scheme.{u}) [I
 an integral scheme by a unit of the local ring there are related over `V` by a unit of
 `Γ(X, V)`. This is the form the penultimate paragraph of [Stacks, Tag 0BD7] needs: the two
 meromorphic multipliers are not sections, but their ratio is an invertible one. -/
-theorem exists_units_germToFunctionField_mul_eq_of_forall_isUnit (X : Scheme.{u}) [IsIntegral X]
+theorem exists_units_germToFunctionField_mul_eq_of_forall_isUnit (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (V : X.Opens) [Nonempty V] (z₁ z₂ : X.functionField) (hz₂ : z₂ ≠ 0)
     (h : ∀ x : V, ∃ a : X.presheaf.stalk x.val, IsUnit a ∧
       algebraMap (X.presheaf.stalk x.val) X.functionField a * z₂ = z₁) :
@@ -93,3 +95,4 @@ theorem exists_units_germToFunctionField_mul_eq_of_forall_isUnit (X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

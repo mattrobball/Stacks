@@ -62,18 +62,20 @@ membership proof is `rfl` and no `eqToHom` enters on that side.  On the other si
 * [Stacks Project, Tag 003V](https://stacks.math.columbia.edu/tag/003V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] finiteCoverPointObj finiteCoverProjection
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **The category of degree-`d` finite locally free covers is a fibred category over the big
 fppf site of `S`.**  This is the `IsFibered` half of
@@ -131,9 +133,9 @@ It is an `abbrev` so that the two factorisations of
 further pair of restatements. -/
 abbrev pullbackFiberIsoPointObj {V U : BigFppfOver B S hS}
     (x : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber U) (ε : V ⟶ U) :
-    Functor.pullbackFiber (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε ≅
+    CategoryTheory.Functor.pullbackFiber (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x ε ≅
       fiberPointObj x ε :=
-  Functor.fiberIsoOfCartesian ε (Functor.IsPreFibered.pullbackMap x.property ε)
+  CategoryTheory.Functor.fiberIsoOfCartesian ε (Functor.IsPreFibered.pullbackMap x.property ε)
     (fiberPointHom x (Over.mk ε))
     (Functor.IsPreFibered.pullbackMap.IsCartesian x.property ε) (isCartesian_fiberPointHom x ε)
 
@@ -163,3 +165,4 @@ theorem fiberInclusion_pullbackFiberIsoPointObj_inv_comp {V U : BigFppfOver B S 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

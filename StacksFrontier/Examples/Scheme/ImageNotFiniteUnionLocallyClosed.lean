@@ -251,9 +251,9 @@ private def polynomialAlgebraMap :
 private def projection : totalScheme ⟶ baseScheme :=
   Spec.map (CommRingCat.ofHom polynomialAlgebraMap)
 
-private theorem projection_finitePresentation : FinitePresentation projection := by
-  change FinitePresentation (Spec.map (CommRingCat.ofHom polynomialAlgebraMap))
-  apply FinitePresentation.mk
+private theorem projection_finitePresentation : AlgebraicGeometry.FinitePresentation projection := by
+  change AlgebraicGeometry.FinitePresentation (Spec.map (CommRingCat.ofHom polynomialAlgebraMap))
+  apply AlgebraicGeometry.FinitePresentation.mk
   · rw [LocallyOfFinitePresentation.SpecMap_iff]
     exact RingHom.finitePresentation_algebraMap.mpr inferInstance
   · infer_instance
@@ -411,7 +411,7 @@ subset to a set that is not a finite union of locally closed subsets. -/
 @[stacks 0GZM]
 theorem exists_affine_finitePresentation_image_not_finiteUnionLocallyClosed :
     ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (T : Set X),
-      IsAffine X ∧ IsAffine Y ∧ FinitePresentation f ∧
+      IsAffine X ∧ IsAffine Y ∧ AlgebraicGeometry.FinitePresentation f ∧
         IsLocallyClosed T ∧ ¬ IsFiniteUnionLocallyClosed (f.base '' T) := by
   refine ⟨totalScheme, baseScheme, projection, locallyClosedPart,
     AlgebraicGeometry.isAffine_Spec _, AlgebraicGeometry.isAffine_Spec _,

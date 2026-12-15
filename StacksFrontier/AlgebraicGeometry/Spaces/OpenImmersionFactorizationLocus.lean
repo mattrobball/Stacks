@@ -58,17 +58,19 @@ closedness of a set of points is written `_root_.IsClosed`, as elsewhere in this
 * [Stacks Project, Tag 03IE](https://stacks.math.columbia.edu/tag/03IE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersions with an arbitrary source -/
 
@@ -129,11 +131,11 @@ theorem isOpenImmersion_of_isOpenSubspace_range_preimage (f : F ⟶ G) [Mono f]
     (h : ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ G),
       IsOpenSubspace B S hS ((Subfunctor.range f).preimage g)) :
     IsOpenImmersion B S hS f := by
-  apply MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
+  apply CategoryTheory.MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
   intro T g
   have _ : Mono (pullback.snd f g) := pullback.snd_of_mono
   have hι : IsOpenImmersion B S hS (Subfunctor.range (pullback.snd f g)).ι := by
-    rw [Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback f g).flip]
+    rw [CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback f g).flip]
     exact (h T g).2
   simpa only [Subfunctor.toRange_ι] using
     isOpenImmersion_comp_of_isIso B S hS (Subfunctor.toRange (pullback.snd f g)) hι
@@ -214,3 +216,4 @@ theorem factorsThrough_factorizationLocus_iff (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

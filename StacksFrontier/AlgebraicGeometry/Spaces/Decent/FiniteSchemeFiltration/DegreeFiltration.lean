@@ -32,9 +32,10 @@ This is the fourth part of
 `StacksFrontier.AlgebraicGeometry.Spaces.Decent.FiniteSchemeFiltration`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
@@ -241,7 +242,7 @@ theorem exists_degreeFiltration_symmetricPower_cover_of_quasiCompact
       (∀ (p : ℕ) (Z : Subfunctor (D p).toFunctor),
         AlgebraicGeometry.Space.IsClosedSubspace B S hS Z →
         AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z.toFunctor
-          (fun Y : Scheme.{u} => IsReduced Y) →
+          (fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y) →
         Set.range (AlgebraicGeometry.Space.pointsMap B S hS Z.toFunctor (Z.ι ≫ (D p).ι)) =
           Set.range (AlgebraicGeometry.Space.pointsMap B S hS (D p).toFunctor (D p).ι) \
             Set.range (AlgebraicGeometry.Space.pointsMap B S hS (D (p + 1)).toFunctor
@@ -600,7 +601,7 @@ theorem exists_degreeFiltration_symmetricPower_cover_of_quasiCompact
     simpa only [AlgebraicGeometry.Space.actionRelationTarget,
       AlgebraicGeometry.Space.actionRelationSource,
       ← Category.assoc, Sigma.ι_comp_desc, Category.id_comp] using heq
-  let P := pullback Z.ι (h p)
+  let P := Limits.pullback Z.ι (h p)
   let π : P ⟶ Z.toFunctor := pullback.fst Z.ι (h p)
   let v : P ⟶ yoneda.obj (V p) := pullback.snd Z.ι (h p)
   have hP : AlgebraicGeometry.IsAlgebraicSpace B S hS P :=
@@ -626,7 +627,7 @@ theorem exists_degreeFiltration_symmetricPower_cover_of_quasiCompact
   apply isIso_of_etale_surjective_of_fieldValuedPoint_lifts B S hS hP hZclosed.1
     π hπetale hπsurj
   intro z
-  let K := pullback π π
+  let K := Limits.pullback π π
   let β₁ : K ⟶ yoneda.obj (V p) := pullback.fst π π ≫ v
   let β₂ : K ⟶ yoneda.obj (V p) := pullback.snd π π ≫ v
   let κ : K ⟶ Z.toFunctor := pullback.fst π π ≫ π
@@ -962,3 +963,4 @@ theorem exists_symmetricPower_etaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

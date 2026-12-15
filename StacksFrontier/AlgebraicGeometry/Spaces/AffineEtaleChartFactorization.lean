@@ -55,15 +55,17 @@ fullness of the functor to schemes on morphisms over `S`,
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section of an algebraic space over an object of the site factors, over a covering
 family of affine objects, through an affine étale chart of the space.**  Let `F` be an algebraic
@@ -82,8 +84,8 @@ theorem exists_affine_etale_chart_factorization
         (W : I → BigFppfOver B S hS) (w : ∀ i, yoneda.obj (W i) ⟶ F)
         (m : ∀ i, V i ⟶ W i),
       Sieve.generate (Presieve.ofArrows V π) ∈ BigFppfOver.topology B S hS T ∧
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
         (∀ i, IsEtale B S hS (w i)) ∧
         ∀ i, yoneda.map (m i) ≫ w i = yoneda.map (π i) ≫ g := by
   classical
@@ -93,9 +95,9 @@ theorem exists_affine_etale_chart_factorization
   set a : P ⟶ U := hfE.rep.fst' g with hadef
   set b : P ⟶ T := hfE.rep.snd g with hbdef
   have hsq : yoneda.map a ≫ f = yoneda.map b ≫ g := (hfE.rep.isPullback' g).w
-  have hbs : Surjective ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b) :=
     hfS.property g (hfE.rep.fst g) (hfE.rep.snd g) (hfE.rep.isPullback g)
-  have hbe : Etale ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) :=
     hfE.property g (hfE.rep.fst g) (hfE.rep.snd g) (hfE.rep.isPullback g)
   set α : (BigFppfOver.toScheme B S hS).obj P ⟶ (BigFppfOver.toScheme B S hS).obj U :=
     (BigFppfOver.toScheme B S hS).map a with hαdef
@@ -103,13 +105,13 @@ theorem exists_affine_etale_chart_factorization
   have hchoice : ∀ x : (BigFppfOver.toScheme B S hS).obj P,
       ∃ (A : ((BigFppfOver.toScheme B S hS).obj U).Opens)
         (C : ((BigFppfOver.toScheme B S hS).obj P).Opens),
-        IsAffineOpen A ∧ IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
+        AlgebraicGeometry.IsAffineOpen A ∧ AlgebraicGeometry.IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
     intro x
     obtain ⟨A, hA, hAx, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
         (x := α.base x) (U := ⊤) trivial
     obtain ⟨C, hC, hCx, hCsub⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
         (x := x) (U := α ⁻¹ᵁ A) hAx
     exact ⟨A, C, hA, hC, hCx, hCsub⟩
   choose A C hA hC hCx hCle using hchoice
@@ -137,17 +139,17 @@ theorem exists_affine_etale_chart_factorization
       (α.resLE (A x) (C x) (hCle x)) ?_
     change α.resLE (A x) (C x) (hCle x) ≫ (A x).ι ≫ B.inclusion.map U.hom =
       (C x).ι ≫ B.inclusion.map P.hom
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hPover]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hPover]
   choose m hmmap using hm
   -- The triangle `m ≫ ι = ρ ≫ a` in the site.
   have htri : ∀ x, m x ≫ ι U (A x) = ι P (C x) ≫ a := by
     intro x
     refine (BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp, Functor.map_comp, hmmap, hιmap, hιmap, ← hαdef]
-    exact Scheme.Hom.resLE_comp_ι α (hCle x)
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι α (hCle x)
   -- The charts of `F`: an affine open of the atlas, composed with the atlas.
   have hκetale : ∀ x, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (ι U (A x))) := by
     intro x
     refine (presheaf_yoneda_map_etale_iff B S hS (ι U (A x))).2 ?_
@@ -164,7 +166,7 @@ theorem exists_affine_etale_chart_factorization
       intro y
       have := hbs
       obtain ⟨p, hp⟩ :=
-        Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) y
+        AlgebraicGeometry.Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) y
       refine ⟨p, ⟨p, hCx p⟩, ?_⟩
       rw [Functor.map_comp, hιmap]
       exact hp
@@ -175,7 +177,7 @@ theorem exists_affine_etale_chart_factorization
       have := hbe
       infer_instance
     exact Scheme.etalePrecoverage_le_fppfPrecoverage _
-      ((Scheme.ofArrows_mem_precoverage_iff _).2 ⟨hjs, hje⟩)
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨hjs, hje⟩)
   · exact (isEtale_iff_presheaf_of_yoneda B S hS _).2
       (MorphismProperty.comp_mem _ _ _ (hκetale x) hfE)
   · have h1 : yoneda.map (m x) ≫ yoneda.map (ι U (A x)) =
@@ -187,3 +189,4 @@ theorem exists_affine_etale_chart_factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

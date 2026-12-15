@@ -31,13 +31,15 @@ together with the counit this makes `p⁻¹` and `p_*` inverse equivalences of t
   `p⁻¹ ⊣ p_*` is an isomorphism for a finite universal homeomorphism `p`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Counit
 
@@ -64,7 +66,7 @@ public theorem isIso_of_isIso_smallInverseImage_of_surjective {X Y : B.Scheme} (
 `p : T ⟶ S` be a finite morphism of a big étale site which is a universal homeomorphism and let
 `𝒢` be a sheaf of sets on the small étale site of `S`. Then `𝒢 ⟶ p_*p⁻¹𝒢` is an isomorphism. -/
 public theorem isIso_unit_smallPullbackAdjunction_of_universalHomeomorphism
-    [IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
     (G : Sheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1))) :
     IsIso ((B.smallPullbackAdjunction p (Type (u + 1))).unit.app G) := by
   have := isIso_counit_smallPullbackAdjunction_of_universalHomeomorphism B p
@@ -87,3 +89,4 @@ end Constructible
 end AlgebraicGeometry
 
 end
+end Stacks

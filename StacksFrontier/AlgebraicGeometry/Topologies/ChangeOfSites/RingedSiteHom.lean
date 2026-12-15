@@ -77,21 +77,23 @@ sheaves, which is the universe at which the underlying topos of a ringed topos i
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ChangeOfSites
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}} {C : Type (u + 1)} [Category.{u} C] {D : Type (u + 1)}
+variable {S T : AlgebraicGeometry.Scheme.{u}} {C : Type (u + 1)} [Category.{u} C] {D : Type (u + 1)}
   [Category.{u} D]
 
 /-- A site of schemes over `S`, presented as in Stacks 03DU by a functor `toOver` recording the
 structure morphism of each object, together with its sheaf of global functions, as a ringed site
 in the sense of Stacks 03AD. -/
-public noncomputable def ringedSite (S : Scheme.{u}) (J : GrothendieckTopology C)
+public noncomputable def ringedSite (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology C)
     (toOver : C ⥤ Over S)
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf S toOver)) :
     RingedSite.{u + 1, u, u} where
@@ -102,7 +104,7 @@ public noncomputable def ringedSite (S : Scheme.{u}) (J : GrothendieckTopology C
 /-- The structure sheaf of `ringedSite S J toOver hJ` is the sheaf of global functions
 `commStructureSheaf S J toOver hJ`. -/
 @[simp]
-public theorem ringedSite_O (S : Scheme.{u}) (J : GrothendieckTopology C) (toOver : C ⥤ Over S)
+public theorem ringedSite_O (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology C) (toOver : C ⥤ Over S)
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf S toOver)) :
     (ringedSite S J toOver hJ).O = commStructureSheaf S J toOver hJ := rfl
 
@@ -123,7 +125,7 @@ public noncomputable def structureSharp [F.IsContinuous J K]
     commStructureSheaf S J toOver hJ ⟶
       (F.sheafPushforwardContinuous CommRingCat.{u} J K).obj
         (commStructureSheaf T K toOver' hK) :=
-  ⟨Functor.whiskerRight (NatTrans.op p) Scheme.Γ⟩
+  ⟨Functor.whiskerRight (NatTrans.op p) AlgebraicGeometry.Scheme.Γ⟩
 
 /-- On an object `S'/S` of the target site the structure-sheaf homomorphism is the map on
 global functions induced by the projection `T ×_S S' ⟶ S'`. -/
@@ -133,7 +135,7 @@ public theorem structureSharp_hom_app [F.IsContinuous J K]
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf S toOver))
     (hK : Presheaf.IsSheaf K (Stacks.Sites.structurePresheaf T toOver')) (X : C) :
     (structureSharp J K toOver toOver' F p hJ hK).hom.app (op X) =
-      Scheme.Γ.map (op (p.app X)) := rfl
+      AlgebraicGeometry.Scheme.Γ.map (op (p.app X)) := rfl
 
 /-- The projections of a functor between sites of schemes exhibited as scheme-theoretic base
 change along `f : T ⟶ S`: at an object `S'/S` of the target site the projection is
@@ -142,7 +144,7 @@ public noncomputable def baseChangeProjections (f : T ⟶ S)
     (bc : F ⋙ toOver' ≅ toOver ⋙ Over.pullback f) :
     F ⋙ toOver' ⋙ Over.forget T ⟶ toOver ⋙ Over.forget S :=
   Functor.whiskerRight bc.hom (Over.forget T) ≫
-    Functor.whiskerLeft toOver (Over.pullbackForget f)
+    Functor.whiskerLeft toOver (CategoryTheory.Over.pullbackForget f)
 
 /-- At an object `X` of the target site, the base-change projection is the comparison
 isomorphism `bc` at `X` followed by the first projection of the fibre product. -/
@@ -174,7 +176,7 @@ public theorem structureSharpOfBaseChange_hom_app [F.IsContinuous J K] (f : T �
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf S toOver))
     (hK : Presheaf.IsSheaf K (Stacks.Sites.structurePresheaf T toOver')) (X : C) :
     (structureSharpOfBaseChange J K toOver toOver' F f bc hJ hK).hom.app (op X) =
-      Scheme.Γ.map (op ((bc.hom.app X).left ≫ pullback.fst (toOver.obj X).hom f)) := rfl
+      AlgebraicGeometry.Scheme.Γ.map (op ((bc.hom.app X).left ≫ pullback.fst (toOver.obj X).hom f)) := rfl
 
 /-- **Stacks 070R.**  A change-of-topologies morphism of sites, together with its
 structure-sheaf homomorphism, is a morphism of ringed sites
@@ -234,3 +236,4 @@ public theorem ringedSiteHomOfBaseChange_u (hF : IsMorphismOfSites.{u} F J K) (f
 end AlgebraicGeometry.ChangeOfSites
 
 end
+end Stacks

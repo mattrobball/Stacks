@@ -47,44 +47,46 @@ the centre, which forces the inclusion of the smaller one to be an isomorphism t
 * [Stacks Project, Tag 0EV8](https://stacks.math.columbia.edu/tag/0EV8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An ideal sheaf is contained in the kernel of a morphism exactly when its inverse image along
 that morphism is the zero ideal. -/
-public theorem le_ker_iff_comap_eq_bot {X Y : Scheme.{u}} (J : X.IdealSheafData) (f : Y ⟶ X) :
+public theorem le_ker_iff_comap_eq_bot {X Y : AlgebraicGeometry.Scheme.{u}} (J : X.IdealSheafData) (f : Y ⟶ X) :
     J ≤ f.ker ↔ J.comap f = ⊥ := by
-  rw [← Scheme.IdealSheafData.map_bot f, Scheme.IdealSheafData.le_map_iff_comap_le, le_bot_iff]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_bot f, AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le, le_bot_iff]
 
 /-- The inverse image of the kernel of a morphism along that same morphism vanishes. -/
-public theorem ker_comap_self {X Y : Scheme.{u}} (f : Y ⟶ X) : f.ker.comap f = ⊥ :=
+public theorem ker_comap_self {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : f.ker.comap f = ⊥ :=
   (le_ker_iff_comap_eq_bot f.ker f).mp le_rfl
 
 /-- Pushing an ideal sheaf forward along a closed immersion identifies the closed subscheme it
 cuts out with the closed subscheme of the pushforward, as schemes over the target. -/
-public def idealMapSubschemeIso {P Q : Scheme.{u}} (f : Q ⟶ P) [IsClosedImmersion f]
+public def idealMapSubschemeIso {P Q : AlgebraicGeometry.Scheme.{u}} (f : Q ⟶ P) [AlgebraicGeometry.IsClosedImmersion f]
     (K : Q.IdealSheafData) (L : P.IdealSheafData) (hmap : K.map f = L) :
     Over.mk L.subschemeι ≅ Over.mk (K.subschemeι ≫ f) := by
   have hker : (K.subschemeι ≫ f).ker = L := by
-    rw [Scheme.Hom.ker_comp, K.ker_subschemeι, hmap]
+    rw [AlgebraicGeometry.Scheme.Hom.ker_comp, K.ker_subschemeι, hmap]
   let m : L.subscheme ⟶ K.subscheme :=
-    IsClosedImmersion.lift (K.subschemeι ≫ f) L.subschemeι
-      (by rw [hker, Scheme.IdealSheafData.ker_subschemeι])
-  have hmfac : m ≫ (K.subschemeι ≫ f) = L.subschemeι := IsClosedImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsClosedImmersion.lift (K.subschemeι ≫ f) L.subschemeι
+      (by rw [hker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
+  have hmfac : m ≫ (K.subschemeι ≫ f) = L.subschemeι := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hm : IsIso m :=
-    IsClosedImmersion.isIso_of_ker_eq L.subschemeι (K.subschemeι ≫ f) m hmfac
-      (by rw [hker, Scheme.IdealSheafData.ker_subschemeι])
+    AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq L.subschemeι (K.subschemeι ≫ f) m hmfac
+      (by rw [hker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
   exact Over.isoMk (asIso m) hmfac
 
 /-- A morphism which is an isomorphism over the complement of a closed subset carries the ideal
 of sections supported on the preimage of that subset onto the ideal of sections supported on the
 subset. -/
-public theorem supportedSectionsIdeal_map_of_restrict_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem supportedSectionsIdeal_map_of_restrict_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (Z : Set X) (hZ : IsClosed Z)
     (hf : IsIso (f ∣_ (⟨Zᶜ, hZ.isOpen_compl⟩ : X.Opens))) :
     (supportedSectionsIdeal (f.base ⁻¹' Z)).map f = supportedSectionsIdeal Z := by
@@ -95,7 +97,7 @@ public theorem supportedSectionsIdeal_map_of_restrict_isIso {X Y : Scheme.{u}} (
     simp [W, U, Set.preimage_compl]
   have hcomp : W.ι ≫ f = (f ∣_ U) ≫ U.ι := by
     cases hWU
-    exact (morphismRestrict_ι f U).symm
+    exact (AlgebraicGeometry.morphismRestrict_ι f U).symm
   have hWker : supportedSectionsIdeal (f.base ⁻¹' Z) = W.ι.ker :=
     supportedSectionsIdeal_eq_complementKernel (f.base ⁻¹' Z) (hZ.preimage f.continuous)
   have hUker : supportedSectionsIdeal Z = U.ι.ker :=
@@ -103,18 +105,18 @@ public theorem supportedSectionsIdeal_map_of_restrict_isIso {X Y : Scheme.{u}} (
   have : IsIso (f ∣_ U) := hf
   rw [hWker, hUker]
   calc
-    (W.ι.ker).map f = (W.ι ≫ f).ker := Scheme.IdealSheafData.map_ker _ _
+    (W.ι.ker).map f = (W.ι ≫ f).ker := AlgebraicGeometry.Scheme.IdealSheafData.map_ker _ _
     _ = ((f ∣_ U) ≫ U.ι).ker := by
       rw [hcomp]
       rfl
-    _ = U.ι.ker := Scheme.Hom.ker_comp_of_isIso (f ∣_ U) U.ι
+    _ = U.ι.ker := AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso (f ∣_ U) U.ι
 
 /-- **Stacks Project, Tag 0EV8.** For a finitely presented closed subscheme of the modification
 of an almost blowup square, containing the blowup of the centre is equivalent to the induced
 square, with the scheme-theoretic inverse image of the centre, being again an almost blowup
 square. -/
 @[stacks 0EV8 "(2) iff (3)"]
-public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : Scheme.{u}}
+public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (b : X' ⟶ X) (h : IsAlmostBlowUpSquare I b)
     (J : X'.IdealSheafData) (hJ : FinitePresentation J.subschemeι) :
     J ≤ supportedSectionsIdeal (I.comap b).support ↔
@@ -129,10 +131,10 @@ public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : Scheme
   · intro hJK
     have hfIso : IsIso (f ∣_ U) := key.1 hJK
     refine ⟨h.center_finitePresentation, ?_, ?_, ?_, ?_⟩
-    · rw [Scheme.IdealSheafData.comap_comp]
+    · rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
       exact Stacks.Divisors.isLocallyPrincipal_comap f (I.comap b)
         h.exceptional_locallyPrincipal
-    · have : IsProper b := h.proper
+    · have : AlgebraicGeometry.IsProper b := h.proper
       infer_instance
     · have := hJ.locallyOfFinitePresentation
       have := hJ.quasiCompact
@@ -145,8 +147,8 @@ public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : Scheme
       let L := supportedSectionsIdeal ((I.comap (f ≫ b)).support : Set J.subscheme)
       have hmap : L.map f = K := by
         have h' := supportedSectionsIdeal_map_of_restrict_isIso f (E : Set X') E.isClosed hfIso
-        simpa [L, K, E, Scheme.IdealSheafData.support_comap,
-          Scheme.IdealSheafData.comap_comp] using h'
+        simpa [L, K, E, AlgebraicGeometry.Scheme.IdealSheafData.support_comap,
+          AlgebraicGeometry.Scheme.IdealSheafData.comap_comp] using h'
       let e0 : Over.mk K.subschemeι ≅ Over.mk (L.subschemeι ≫ f) :=
         idealMapSubschemeIso f L K hmap
       let e : Over.mk (K.subschemeι ≫ b) ≅ Over.mk (L.subschemeι ≫ f ≫ b) :=
@@ -157,13 +159,13 @@ public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : Scheme
     let V : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
     have hV : b ⁻¹ᵁ V = U := by
       ext x
-      simp [V, U, E, Scheme.IdealSheafData.support_comap]
+      simp [V, U, E, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     have : IsIso (b ∣_ V) := isIso_restrict_compl_support I b h
     have : IsIso ((f ≫ b) ∣_ V) := isIso_restrict_compl_support I (f ≫ b) hnew
     have hfIsoPre : IsIso (f ∣_ (b ⁻¹ᵁ V)) := by
       have hcancel : IsIso (((f ≫ b) ∣_ V) ≫ inv (b ∣_ V)) := inferInstance
       have heq : ((f ≫ b) ∣_ V) ≫ inv (b ∣_ V) = f ∣_ (b ⁻¹ᵁ V) := by
-        rw [morphismRestrict_comp]
+        rw [AlgebraicGeometry.morphismRestrict_comp]
         simp
       exact heq ▸ hcancel
     exact key.2 (by rw [← hV]; exact hfIsoPre)
@@ -171,3 +173,4 @@ public theorem le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare {X X' : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

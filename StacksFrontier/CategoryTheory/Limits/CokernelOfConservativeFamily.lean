@@ -42,6 +42,7 @@ is phrased with `CategoryTheory.Limits.CokernelCofork.ofπ` so that it matches t
 `CategoryTheory.Limits.isColimitCoforkMapOfIsColimit'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -108,3 +109,4 @@ end Family
 end CategoryTheory.Limits
 
 end
+end Stacks

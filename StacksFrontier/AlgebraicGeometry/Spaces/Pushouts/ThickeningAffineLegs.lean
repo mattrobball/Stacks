@@ -32,18 +32,20 @@ hence representable, and their sections over an affine chart are computed on aff
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_ThickeningAffineLegs
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -51,11 +53,11 @@ local instance (priority := high) hasPullback_presheaf_ThickeningAffineLegs
 
 /-- Pullbacks in presheaves on `BigFppfOver B S hS`, given directly (see above). -/
 local instance (priority := high) hasPullbacks_presheaf_ThickeningAffineLegs
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A thickening of algebraic spaces is affine: it is a closed immersion (Stacks 07U2). -/
 theorem isAffineHom_of_isThickeningHom {X Y : AlgebraicSpaces B S hS} (b : X ⟶ Y)
@@ -117,3 +119,4 @@ theorem isAffineHom_pushout_inl {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

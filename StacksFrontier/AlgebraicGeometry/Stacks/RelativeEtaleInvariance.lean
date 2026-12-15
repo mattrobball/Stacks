@@ -68,17 +68,19 @@ three comparison theorems.
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable {𝒳' 𝒴' 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Stacks 0457 at étaleness.** In a 2-commutative square of categories fibred in groupoids
 over the big fppf site of `S` whose two horizontal 1-morphisms are equivalences, one vertical
@@ -135,18 +137,18 @@ This is the étale reading of
 `AlgebraicGeometry.Stack.isRelativelyEtale_preHom_of_isTwoFibreProduct`, which asks the source
 square to be a 2-fibre product as well and concludes that the comparison is étale outright. -/
 theorem isRelativelyEtale_preHom_of_preHom
-    {𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ Q₂ : Bicategory.TwoCommSq g f}
-    (hQ₁ : Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : Bicategory.IsTwoFibreProduct Q₂)
-    (k₁ : Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : Bicategory.TwoCommSq.PreHom T Q₂)
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ Q₂ : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₂)
+    (k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₂)
     (h : IsRelativelyEtale B S hS k₁.hom) :
     IsRelativelyEtale B S hS k₂.hom := by
   -- the comparison of the two 2-fibre products, as a morphism of 2-commutative squares
-  let d : Bicategory.TwoCommSq.PreHom Q₂ Q₁ := Quotient.out (hQ₁.from Q₂)
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom Q₂ Q₁ := Quotient.out (hQ₁.from Q₂)
   have hd : Functor.IsEquivalence d.hom.hom.toFunctor :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct hQ₂ hQ₁ d
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ₂ hQ₁ d
   -- terminality of `Q₁` identifies `k₂ ≫ d` with `k₁` up to a 2-isomorphism
-  obtain ⟨θ, -, -⟩ : Bicategory.TwoCommSq.PreHom.Rel (k₂.comp d) k₁ :=
+  obtain ⟨θ, -, -⟩ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (k₂.comp d) k₁ :=
     Quotient.exact (hQ₁.hom_ext (Quotient.mk _ (k₂.comp d)) (Quotient.mk _ k₁))
   exact isRelativelyEtale_of_equivalences B S hS k₂.hom k₁.hom (BasedFunctor.id T.pt.val)
     d.hom.hom (twoIsoHomIso B S hS θ.symm) h
@@ -162,14 +164,15 @@ This is the shape in which the condition occurs in
 2-fibre product of `(b, f)` and every comparison out of the diagram's cone so that the condition
 does not depend on a chosen product. -/
 theorem isRelativelyEtale_preHom_of_one
-    {𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ : Bicategory.TwoCommSq g f}
-    (hQ₁ : Bicategory.IsTwoFibreProduct Q₁) (k₁ : Bicategory.TwoCommSq.PreHom T Q₁)
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁) (k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₁)
     (h : IsRelativelyEtale B S hS k₁.hom) :
-    ∀ (Q : Bicategory.TwoCommSq g f) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom T Q), IsRelativelyEtale B S hS k.hom :=
+    ∀ (Q : CategoryTheory.Bicategory.TwoCommSq g f) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q), IsRelativelyEtale B S hS k.hom :=
   fun _ hQ k => isRelativelyEtale_preHom_of_preHom B S hS hQ₁ hQ k₁ k h
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -32,15 +32,17 @@ higher étale cohomology (Stacks 03QO).
 * [Stacks Project, Tag 03QO](https://stacks.math.columbia.edu/tag/03QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.EtaleCohomology AlgebraicGeometry.Scheme
+open Stacks.EtaleCohomology _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -49,7 +51,7 @@ attribute [local instance high]
 quasi-compact open immersion, `𝓕` an abelian sheaf on `U_ét`, `q > 0`, and `s` a geometric point
 of `Y` lying over `U`. Then the stalk of `R^qj_*𝓕` at `s` is zero. -/
 public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_isOpenImmersion
-    {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j] [QuasiCompact j] (s : GeometricPoint Y)
+    {U Y : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] (s : GeometricPoint Y)
     (hs : s.hom (IsLocalRing.closedPoint s.residueField) ∈ Set.range j)
     (F : Sheaf (smallEtaleTopology U) Ab.{u + 1}) (q : ℕ) (hq : 0 < q) :
     IsZero ((smallEtaleStalkAb s.hom).obj
@@ -62,14 +64,14 @@ public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_isOpenImmers
     rintro _ ⟨z, rfl⟩
     have hz : strictHenselizationToBase B Y hS s z ∈
         Set.range (Y.fromSpecStalk (s.hom (IsLocalRing.closedPoint s.residueField))) := by
-      rw [strictHenselizationToBase, Scheme.Hom.comp_apply]
+      rw [strictHenselizationToBase, Hom.comp_apply]
       exact ⟨_, rfl⟩
     rw [range_fromSpecStalk] at hz
     exact (j.isOpenEmbedding.isOpen_range.stableUnderGeneralization hz) hs
   let e := strictHenselizationBaseChangeToStrictHenselization B hS j s
   have hiso : IsIso e := by
     change IsIso (pullback.snd j (strictHenselizationToBase B Y hS s))
-    rw [← IsOpenImmersion.lift_fac j (strictHenselizationToBase B Y hS s) hrange]
+    rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac j (strictHenselizationToBase B Y hS s) hrange]
     infer_instance
   have := etaleLocalRing_strictHenselian B Y hS s
   exact (sheafHSmallEtalePushforwardAddEquiv e _ q).toEquiv.subsingleton_congr.2
@@ -81,3 +83,4 @@ public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_isOpenImmers
 end AlgebraicGeometry
 
 end
+end Stacks

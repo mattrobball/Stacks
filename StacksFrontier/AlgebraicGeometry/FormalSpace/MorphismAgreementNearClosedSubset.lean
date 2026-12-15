@@ -49,17 +49,19 @@ fppf covering of `V` on whose members `p ≫ a` and `p ≫ b` agree.
 * [Stacks Project, Tag 0A43](https://stacks.math.columbia.edu/tag/0A43)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -71,7 +73,7 @@ subset of `|Y|`. If `a, b : Y ⟶ W` induce the same morphism `Y_{/T} ⟶ W`, th
 theorem eq_of_completion_eq_of_closed_meets
     {Y W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hW : IsAlgebraicSpace B S hS W)
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS Y)} (hT : IsClosed T)
     (hmeets : ∀ C : Set (points B S hS Y), IsClosed C → C.Nonempty → (C ∩ T).Nonempty)
     (a b : Y ⟶ W)
@@ -80,7 +82,7 @@ theorem eq_of_completion_eq_of_closed_meets
         (completionSubfunctor B S hS Y T).ι ≫ Functor.whiskerRight b uliftFunctor.{u + 1}) :
     a = b := by
   obtain ⟨V, p, hsurj, hetale, hVnoeth⟩ := hYnoeth
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
   have hpEt : IsEtale B S hS p := isEtale_of_presheaf_etale B S hS hetale
   have hpsurj := surjective_pointsMap_of_presheaf_surjective B S hS p hsurj
   -- the inverse image of `T` in the atlas
@@ -118,7 +120,7 @@ theorem eq_of_completion_eq_of_closed_meets
   let E := hrep.pullback (prod.lift (p ≫ a) (p ≫ b))
   let e : E ⟶ V := hrep.snd (prod.lift (p ≫ a) (p ≫ b))
   have hmono : Mono ((BigFppfOver.toScheme B S hS).map e) := hmonoP.property_snd _
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) :=
     hlftP.property_snd _
   have hdict : ∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ V),
       yoneda.map z ≫ p ≫ a = yoneda.map z ≫ p ≫ b → ∃ w : Zo ⟶ E, w ≫ e = z := by
@@ -135,13 +137,13 @@ theorem eq_of_completion_eq_of_closed_meets
     exact h4.symm.trans h5
   -- a closed subscheme supported on `Ws`
   obtain ⟨Zs, i, hiCI, hirange⟩ :
-      ∃ (Zs : Scheme.{u}) (i : Zs ⟶ (BigFppfOver.toScheme B S hS).obj V),
+      ∃ (Zs : AlgebraicGeometry.Scheme.{u}) (i : Zs ⟶ (BigFppfOver.toScheme B S hS).obj V),
         AlgebraicGeometry.IsClosedImmersion i ∧ Set.range i.base = Ws :=
-    ⟨_, (Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWsclosed⟩ :
+    ⟨_, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWsclosed⟩ :
       TopologicalSpace.Closeds ((BigFppfOver.toScheme B S hS).obj V))).subschemeι,
       inferInstance, by
-        rw [Scheme.IdealSheafData.range_subschemeι,
-          Scheme.IdealSheafData.coe_support_vanishingIdeal]
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+          AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
         rfl⟩
   have := hiCI
   -- the sections of the agreement locus over the infinitesimal neighbourhoods
@@ -151,8 +153,8 @@ theorem eq_of_completion_eq_of_closed_meets
     intro n
     have hmn : Mono (Stacks.Thickenings.nthOrderToBase i n) := by
       have heq' : Stacks.Thickenings.nthOrderToBase i n =
-          (Scheme.Hom.ker (Scheme.Hom.liftCoborder i) ^ (n + 1)).subschemeι ≫
-            (Scheme.Hom.coborderRange i).ι := rfl
+          (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Scheme.Hom.liftCoborder i) ^ (n + 1)).subschemeι ≫
+            (AlgebraicGeometry.Scheme.Hom.coborderRange i).ι := rfl
       rw [heq']
       infer_instance
     let Zo : BigFppfOver B S hS := BigFppfOver.mk B S hS
@@ -223,7 +225,7 @@ theorem eq_of_completion_eq_of_closed_meets
     exact hyC (hA y hyT)
   -- (C) the base changes of these charts cover the atlas
   have hC : ∀ v : (BigFppfOver.toScheme B S hS).obj V, ∃ (P : BigFppfOver B S hS) (pp : P ⟶ V),
-      Etale ((BigFppfOver.toScheme B S hS).map pp) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pp) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map pp).base ∧
       yoneda.map pp ≫ p ≫ a = yoneda.map pp ≫ p ≫ b := by
     intro v
@@ -243,11 +245,11 @@ theorem eq_of_completion_eq_of_closed_meets
     (fun j => (pp j.down).left)
     (fun j => by
       have := hppEt j.down
-      exact inferInstanceAs (Flat ((BigFppfOver.toScheme B S hS).map (pp j.down))))
+      exact inferInstanceAs (AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (pp j.down))))
     (fun j => by
       have := hppEt j.down
       exact inferInstanceAs
-        (LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (pp j.down))))
+        (AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (pp j.down))))
     (fun x => ⟨ULift.up x, hppv x⟩)
   have hsf : Presieve.IsSheafFor W (Presieve.ofArrows
       (fun j : ULift.{u + 1} ((BigFppfOver.toScheme B S hS).obj V) =>
@@ -277,3 +279,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

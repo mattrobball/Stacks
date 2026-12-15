@@ -42,15 +42,17 @@ only propositionally, and `rfl` did not identify them even with all unfolding. T
 `CategoryTheory.Functor.map_preimage`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) (V : ((BigFppfOver.toScheme B S hS).obj T).Opens)
 
 /-- An open subscheme of the scheme underlying an object of the big fppf site over `S` again
@@ -85,3 +87,4 @@ theorem map_openSiteObjectHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,6 +32,7 @@ of Stacks 0GHJ.
 * [Stacks Project, Tag 0GHJ](https://stacks.math.columbia.edu/tag/0GHJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -50,11 +51,12 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
 attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify
   AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -81,12 +83,12 @@ theorem isRelativelyPerfectCanonical_iff_isGE {R A : Type u} [CommRing R] [CommR
     (canonicalTensorComparison R)
     (canonicalTensorIsLeftDerived R) K hK
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS}
 
-private theorem exists_isAffineOpen_mem_of_scheme {Y : Scheme} (t : Y) :
-    ∃ O : Y.Opens, IsAffineOpen O ∧ t ∈ O := by
-  obtain ⟨O, hO, htO, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.Opens)) (x := t) trivial
+private theorem exists_isAffineOpen_mem_of_scheme {Y : AlgebraicGeometry.Scheme} (t : Y) :
+    ∃ O : Y.Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ∈ O := by
+  obtain ⟨O, hO, htO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.Opens)) (x := t) trivial
   exact ⟨O, hO, htO⟩
 
 /-- The derived sections of a pseudo-coherent `E` on the chart of an affine chart square are
@@ -137,8 +139,8 @@ private theorem isPerfectRelativeToCanonical_chart_iff_isGE (f : X ⟶ represent
   (isPerfectRelativeToCanonical_chart_iff f hfl hlfp c.toChartDiagram E hEq).trans
     ((isPerfectRelativeTo_chartObject_iff_of_isAffine f hfl hlfp c.toChartDiagram E hEq).trans
       (isRelativelyPerfectCanonical_iff_isGE _
-        (HasRingHomProperty.appTop (P := @Flat) _ (flat_chartDiagram_g f hfl c.toChartDiagram))
-        (HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) _
+        (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ (flat_chartDiagram_g f hfl c.toChartDiagram))
+        (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) _
           (locallyOfFinitePresentation_chartDiagram_g f hlfp c.toChartDiagram)) _
         (isPseudoCoherent_representedAffineDerivedSections_chart c E hE hEq)))
 
@@ -260,3 +262,4 @@ theorem isPerfectRelativeToCanonical_iff_isLocallyBoundedBelow (f : X ⟶ repres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

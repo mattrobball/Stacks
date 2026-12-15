@@ -107,15 +107,17 @@ Stacks 0CLX, not an assertion of the Stacks Project.
 * [Stacks Project, Tag 0CLX](https://stacks.math.columbia.edu/tag/0CLX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.ValuativeSquare
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
 
 /-- The spectrum of the valuation ring of a valuative square, as an algebraic stack over `S`. -/
@@ -127,7 +129,7 @@ noncomputable abbrev specialStack (q : ValuativeSquare B S hS f) :
 noncomputable abbrev genericStack (q : ValuativeSquare B S hS f) :
     AlgebraicStacks.{u, w} B S hS :=
   schemeAlgebraicStack.{u, w} B S hS (siteObject B S hS q.field_mem
-    (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))
 
 /-- The special point of a valuative square, as a 1-morphism of algebraic stacks. -/
 noncomputable abbrev specialMor (q : ValuativeSquare B S hS f) :
@@ -148,17 +150,17 @@ noncomputable abbrev sourceMor (q : ValuativeSquare B S hS f) :
 the cospan of the special point and `f`. The filler is the filler of the valuative square, read
 as a 2-isomorphism. -/
 noncomputable def solidSquare (q : ValuativeSquare B S hS f) :
-    Bicategory.TwoCommSq (specialMor.{u, w} B S hS q) f where
+    CategoryTheory.Bicategory.TwoCommSq (specialMor.{u, w} B S hS q) f where
   pt := genericStack.{u, w} B S hS q
   fst := leftMor.{u, w} B S hS q
   snd := sourceMor.{u, w} B S hS q
-  iso := Bicategory.InducedBicategory.isoMk (CatFiberedInGroupoids.twoIso q.γ)
+  iso := Bicategory.InducedBicategory.isoMk (CategoryTheory.CatFiberedInGroupoids.twoIso q.γ)
 
 /-- **The canonical base change of `f` along the special point of a valuative square**
 (**Stacks 04T2**). Its first projection is the 1-morphism `Spec A ×_𝒴 𝒳 ⟶ Spec A` and its second
 projection is `Spec A ×_𝒴 𝒳 ⟶ 𝒳`. -/
 noncomputable abbrev baseChangeSquare (q : ValuativeSquare B S hS f) :
-    Bicategory.TwoCommSq (specialMor.{u, w} B S hS q) f :=
+    CategoryTheory.Bicategory.TwoCommSq (specialMor.{u, w} B S hS q) f :=
   twoFibreProductSquareAlgebraicStacks B S hS (specialMor.{u, w} B S hS q) f
 
 /-- **The generic section of a valuative square**: the 1-morphism
@@ -201,7 +203,7 @@ theorem isQuasiSeparated_baseChange (q : ValuativeSquare B S hS f)
     AlgebraicStacks.IsQuasiSeparated B S hS (baseChangeSquare.{u, w} B S hS q).fst :=
   AlgebraicStacks.isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f
     (specialMor.{u, w} B S hS q) (baseChangeSquare.{u, w} B S hS q).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (specialMor.{u, w} B S hS q) f)) hqs
 
@@ -212,7 +214,7 @@ theorem leftMor_eq (q : ValuativeSquare B S hS f) :
     leftMor.{u, w} B S hS q = schemeAlgebraicStackMap.{u, w} B S hS q.genericMap := by
   refine congrArg Bicategory.InducedBicategory.mkHom ?_
   refine congrArg Bicategory.InducedBicategory.mkHom ?_
-  exact BasedFunctor.eq_of_toFunctor_eq q.j_canonical
+  exact CategoryTheory.BasedFunctor.eq_of_toFunctor_eq q.j_canonical
 
 /-- **The left edge of a valuative square is quasi-compact as a morphism of representable
 algebraic spaces** (**Stacks 03HE**). Both of its ends are spectra of rings, so the morphism of
@@ -220,14 +222,14 @@ schemes it induces is affine, and an affine morphism of the site is quasi-compac
 algebraic spaces. -/
 theorem isQuasiCompact_yoneda_map_genericMap (q : ValuativeSquare B S hS f) :
     Space.IsQuasiCompact B S hS (yoneda.map q.genericMap) := by
-  have hK : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hK : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of q.K)))
-  have hR : IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS q.ring_mem q.base)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of q.R)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of q.K)))
+  have hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS q.ring_mem q.base)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of q.R)))
   exact Space.isQuasiCompact_yoneda_map_of_isAffineHom B S hS q.genericMap
-    (isAffineHom_of_isAffine _)
+    (AlgebraicGeometry.isAffineHom_of_isAffine _)
 
 /-- **The generic section of a valuative square is quasi-compact** as soon as `f` is
 quasi-separated.
@@ -252,3 +254,4 @@ theorem isQuasiCompactMorphism_genericSection (q : ValuativeSquare B S hS f)
 end AlgebraicGeometry.Stack.ValuativeSquare
 
 end
+end Stacks

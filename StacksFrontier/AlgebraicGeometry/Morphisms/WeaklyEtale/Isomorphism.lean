@@ -28,52 +28,55 @@ the relative Frobenius of `U` over `X` is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A weakly étale universal homeomorphism of schemes is an isomorphism. -/
 @[stacks 0F6V]
 instance isIso_of_weaklyEtale_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [WeaklyEtale f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.WeaklyEtale f]
     [UniversalHomeomorphism f] : IsIso f := by
   have hhomeo : IsHomeomorph f.base :=
     UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
-  have : QuasiCompact f := ⟨fun U hU hUc => hhomeo.homeomorph.isCompact_preimage.mpr hUc⟩
-  have : Surjective f := ⟨hhomeo.surjective⟩
+  have : AlgebraicGeometry.QuasiCompact f := ⟨fun U hU hUc => hhomeo.homeomorph.isCompact_preimage.mpr hUc⟩
+  have : AlgebraicGeometry.Surjective f := ⟨hhomeo.surjective⟩
   have hfst : IsHomeomorph (pullback.fst f f).base :=
     UniversalHomeomorphism.universally_isHomeomorph _ _ _
       (IsPullback.of_hasPullback f f)
   have hdiag_homeo : IsHomeomorph ⇑(pullback.diagonal f) := by
     convert hfst.homeomorph.symm.isHomeomorph using 1
     funext x; apply hfst.injective
-    rw [← Scheme.Hom.comp_apply, pullback.diagonal_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.diagonal_fst]
     exact (hfst.homeomorph.apply_symm_apply x).symm
-  have : QuasiCompact (pullback.diagonal f) :=
+  have : AlgebraicGeometry.QuasiCompact (pullback.diagonal f) :=
     ⟨fun U hU hUc => hdiag_homeo.homeomorph.isCompact_preimage.mpr hUc⟩
-  have : Surjective (pullback.diagonal f) := ⟨hdiag_homeo.surjective⟩
+  have : AlgebraicGeometry.Surjective (pullback.diagonal f) := ⟨hdiag_homeo.surjective⟩
   have : Mono f :=
-    (pullback.isIso_diagonal_iff f).mp (Flat.isIso_of_surjective_of_mono (pullback.diagonal f))
-  exact Flat.isIso_of_surjective_of_mono f
+    (pullback.isIso_diagonal_iff f).mp (AlgebraicGeometry.Flat.isIso_of_surjective_of_mono (pullback.diagonal f))
+  exact AlgebraicGeometry.Flat.isIso_of_surjective_of_mono f
 
 /-- The relative Frobenius of a weakly étale scheme is an isomorphism. -/
 @[stacks 0F6W,
   sga "4½ Fonctions_L 3.4" "more general",
   sga "4½ Rapport 1.2" "special case",
   sga "5 XV 1.Proposition2" "more general"]
-instance isIso_relativeFrobenius_of_weaklyEtale (X : Scheme.{u}) (p : ℕ)
-    [Fact p.Prime] (hX : IsInCharacteristic X p) (U : Over X) [WeaklyEtale U.hom] :
+instance isIso_relativeFrobenius_of_weaklyEtale (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
+    [Fact p.Prime] (hX : IsInCharacteristic X p) (U : Over X) [AlgebraicGeometry.WeaklyEtale U.hom] :
     IsIso (relativeFrobenius X p hX U) := by
   let f := relativeFrobenius X p hX U
-  have : WeaklyEtale ((frobeniusTwist X p hX).obj U).hom := by
-    change WeaklyEtale (pullback.snd U.hom (absoluteFrobenius X p hX)); infer_instance
-  have : WeaklyEtale (f.left ≫ ((frobeniusTwist X p hX).obj U).hom) := by
+  have : AlgebraicGeometry.WeaklyEtale ((frobeniusTwist X p hX).obj U).hom := by
+    change AlgebraicGeometry.WeaklyEtale (pullback.snd U.hom (absoluteFrobenius X p hX)); infer_instance
+  have : AlgebraicGeometry.WeaklyEtale (f.left ≫ ((frobeniusTwist X p hX).obj U).hom) := by
     rw [frobeniusTwist_obj_hom, relativeFrobenius_snd]; infer_instance
-  have : WeaklyEtale f.left := WeaklyEtale.of_comp f.left ((frobeniusTwist X p hX).obj U).hom
+  have : AlgebraicGeometry.WeaklyEtale f.left := AlgebraicGeometry.WeaklyEtale.of_comp f.left ((frobeniusTwist X p hX).obj U).hom
   have : IsIso ((Over.forget X).map f) := by change IsIso f.left; infer_instance
   exact isIso_of_reflects_iso _ (Over.forget X)
 
 end AlgebraicGeometry
+end Stacks

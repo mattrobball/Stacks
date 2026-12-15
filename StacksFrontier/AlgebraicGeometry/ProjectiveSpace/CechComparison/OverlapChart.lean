@@ -116,7 +116,7 @@ def laurentMonomialsUnivFinTwoEquiv (d : ℤ) :
     laurentMonomials 1 d (Set.univ : Set (Fin 2)) ≃ ℤ where
   toFun e := e.val 1
   invFun a := ⟨lineOverlapExponents d a, lineOverlapExponents_mem d a⟩
-  left_inv e := Subtype.ext (funext fun j => by
+  left_inv e := Subtype.ext (_root_.funext fun j => by
     have hsum := add_eq_of_mem_laurentMonomials_univ e.property
     change lineOverlapExponents d (e.val 1) j = e.val j
     rcases eq_or_ne j 0 with rfl | hj

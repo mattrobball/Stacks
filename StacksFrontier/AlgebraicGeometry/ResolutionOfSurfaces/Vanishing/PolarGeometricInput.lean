@@ -38,9 +38,10 @@ modification. This file supplies the geometric inputs of
 * [Stacks Project, Tag 0AXB](https://stacks.math.columbia.edu/tag/0AXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
@@ -90,32 +91,33 @@ theorem exists_height_eq_one_notMem_of_finite {R : Type*} [CommRing R] [IsNoethe
       ⟨hS.mem_toFinset.mpr hmem, hm⟩)) htP0
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A proper generization of a point is strictly smaller in the specialization order. -/
-private lemma lt_of_specializes_of_ne {X : Scheme.{u}} {x y : X} (h : x ⤳ y) (hne : x ≠ y) :
+private lemma lt_of_specializes_of_ne {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x ⤳ y) (hne : x ≠ y) :
     y < x :=
-  lt_of_le_not_ge (Scheme.le_iff_specializes.mpr h)
-    fun h' => hne (h.antisymm (Scheme.le_iff_specializes.mp h')).eq
+  lt_of_le_not_ge (AlgebraicGeometry.Scheme.le_iff_specializes.mpr h)
+    fun h' => hne (h.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp h')).eq
 
 /-- The source of a modification of the spectrum of a Noetherian ring is a Noetherian scheme. -/
 private lemma isNoetherian_source {B : Type u} [CommRing B] [IsNoetherianRing B]
-    [IsDomain B] [IsIntegrallyClosed B] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of B))
-    (hp : IsModification p) : IsNoetherian Y := by
-  have : IsProper p := hp.isProper
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
-  have : CompactSpace Y := (quasiCompact_iff_compactSpace p).mp inferInstance
+    [IsDomain B] [IsIntegrallyClosed B] {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of B))
+    (hp : IsModification p) : AlgebraicGeometry.IsNoetherian Y := by
+  have : AlgebraicGeometry.IsProper p := hp.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : CompactSpace Y := (AlgebraicGeometry.quasiCompact_iff_compactSpace p).mp inferInstance
   exact {}
 
 /-- Over the punctured spectrum, a modification restricts to an isomorphism. -/
 private lemma exists_isIso_restrict_punctured {A : Type u} [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
-    ∃ V : (Spec (.of A)).Opens, (∀ x, x ∈ V ↔ x ≠ closedPoint A) ∧ IsIso (f ∣_ V) :=
+    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) :
+    ∃ V : (AlgebraicGeometry.Spec (.of A)).Opens, (∀ x, x ∈ V ↔ x ≠ closedPoint A) ∧ IsIso (f ∣_ V) :=
   ⟨⟨{closedPoint A}ᶜ, (isClosed_singleton_closedPoint A).isOpen_compl⟩, fun _ => Iff.rfl,
     isIso_morphismRestrict_of_isModification (.of A) hdim.le f hf _ (fun h => h rfl)⟩
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
-  (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of A))
+  (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec (.of A))
   (hf : IsModification f)
 
 include hdim hf
@@ -124,7 +126,7 @@ omit [IsNoetherianRing A] in
 /-- The generic point of the source of the modification does not lie over the closed point. -/
 lemma apply_genericPoint_ne_closedPoint : f (genericPoint X) ≠ closedPoint A := by
   intro h
-  rw [IsBirational.genericPoint_eq f hf.isBirational, genericPoint_eq_bot_of_affine] at h
+  rw [IsBirational.genericPoint_eq f hf.isBirational, AlgebraicGeometry.genericPoint_eq_bot_of_affine] at h
   have hm : maximalIdeal A = ⊥ := (congrArg PrimeSpectrum.asIdeal h).symm
   have hh := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)
   rw [hm, Ideal.height_bot, hdim] at hh
@@ -220,12 +222,12 @@ theorem not_isClosed_singleton_of_coheight_eq_one {y : X} (hy1 : coheight y = 1)
     have := (f.fiberHomeo (closedPoint A)).symm.isOpenMap {p} hopen
     rwa [Set.image_singleton] at this
   have : IsIso f := hf.isIso_of_isOpen_singleton_fiber _ hopen'
-  have hco : coheight y = coheight (f y) := (coheight_eq_of_isOpenImmersion f).symm
+  have hco : coheight y = coheight (f y) := (AlgebraicGeometry.coheight_eq_of_isOpenImmersion f).symm
   have hh := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)
   rw [hdim] at hh
   have hh2 : (maximalIdeal A).height = 2 := WithBot.coe_injective (hh.trans rfl)
   have hfy : (f y).asIdeal = maximalIdeal A := by rw [hys]; rfl
-  have h2 : coheight (f y) = 2 := by rw [← idealHeight_eq_coheight, hfy, hh2]
+  have h2 : coheight (f y) = 2 := by rw [← AlgebraicGeometry.idealHeight_eq_coheight, hfy, hh2]
   rw [hy1, h2] at hco
   exact absurd hco (by decide)
 
@@ -234,8 +236,8 @@ codimension-one point not over the closed point. -/
 theorem exists_horizontal_through_closure {y : X} (hy1 : coheight y = 1)
     (hys : f y = closedPoint A) :
     ∃ x : X, y ⤳ x ∧ ∃ Q : X, coheight Q = 1 ∧ f Q ≠ closedPoint A ∧ Q ⤳ x := by
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hncl := not_isClosed_singleton_of_coheight_eq_one hdim f hf hy1 hys
   obtain ⟨x, hxcl, hxy⟩ : ∃ x ∈ closure ({y} : Set X), x ≠ y := by
     by_contra! h
@@ -247,7 +249,7 @@ theorem exists_horizontal_through_closure {y : X} (hy1 : coheight y = 1)
     have := coheight_add_one_le (lt_of_specializes_of_ne hyx hxy.symm)
     rwa [hy1] at this
   have h2 : 2 ≤ (maximalIdeal (X.presheaf.stalk x)).height := by
-    have hd : ringKrullDim (X.presheaf.stalk x) = coheight x := ringKrullDim_stalk_eq_coheight x
+    have hd : ringKrullDim (X.presheaf.stalk x) = coheight x := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x
     rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim] at hd
     have : (maximalIdeal (X.presheaf.stalk x)).height = coheight x := by exact_mod_cast hd
     rwa [this]
@@ -267,14 +269,14 @@ lemma asIdeal_ne_bot_of_coheight_eq_one {Q : X} (hQ1 : coheight Q = 1)
   intro hbot
   obtain ⟨V, hV, hiso⟩ := exists_isIso_restrict_punctured hdim f hf
   have hgen : f (genericPoint X) = f Q := by
-    rw [IsBirational.genericPoint_eq f hf.isBirational, genericPoint_eq_bot_of_affine]
+    rw [IsBirational.genericPoint_eq f hf.isBirational, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     exact PrimeSpectrum.ext hbot.symm
   have hQV : Q ∈ f ⁻¹ᵁ V := (hV _).mpr hfQ
   have hgV : genericPoint X ∈ f ⁻¹ᵁ V :=
     (hV _).mpr (apply_genericPoint_ne_closedPoint hdim f hf)
   have heq : (⟨Q, hQV⟩ : f ⁻¹ᵁ V) = ⟨genericPoint X, hgV⟩ :=
-    (f ∣_ V).isOpenEmbedding.injective <| Subtype.ext <| (morphismRestrict_base_coe f V _).trans
-      (hgen.symm.trans (morphismRestrict_base_coe f V ⟨genericPoint X, hgV⟩).symm)
+    (f ∣_ V).isOpenEmbedding.injective <| Subtype.ext <| (AlgebraicGeometry.morphismRestrict_base_coe f V _).trans
+      (hgen.symm.trans (AlgebraicGeometry.morphismRestrict_base_coe f V ⟨genericPoint X, hgV⟩).symm)
   have hQg : Q = genericPoint X := congrArg Subtype.val heq
   rw [hQg, coheight_eq_zero.mpr (isMax_genericPoint X)] at hQ1
   exact zero_ne_one hQ1
@@ -289,7 +291,7 @@ lemma baseFun_ne_zero {a : A} (ha : a ≠ 0) : baseFun f a ≠ 0 := by
     (ConcreteCategory.bijective_of_isIso (f.stalkMap (genericPoint X))).1
   let P : PrimeSpectrum A := f (genericPoint X)
   have hinj2 : Function.Injective
-      (algebraMap A ((Spec.structureSheaf A).presheaf.stalk P)) :=
+      (algebraMap A ((AlgebraicGeometry.Spec.structureSheaf A).presheaf.stalk P)) :=
     IsLocalization.injective _ P.asIdeal.primeCompl_le_nonZeroDivisors
   intro h0
   apply ha
@@ -342,8 +344,8 @@ theorem forall_mem_stalkSubring_of_polar_of_isModification [IsNormal X]
     (hA : ∀ y : X, coheight y = 1 → f y ≠ closedPoint A → h y ∈ stalkSubring y)
     (hB : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∀ y ∈ U, h x - h y ∈ stalkSubring y) :
     ∀ x : X, h x ∈ stalkSubring x := by
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨φ, hφ0, hφT, hG⟩ := exists_polar_auxiliary hdim f hf
   exact forall_mem_stalkSubring_of_polar f (finite_setOf_coheight_eq_one_closedFibre hdim f hf)
     φ hφ0 hφT hG h hA hB
@@ -351,3 +353,4 @@ theorem forall_mem_stalkSubring_of_polar_of_isModification [IsNormal X]
 end AlgebraicGeometry
 
 end
+end Stacks

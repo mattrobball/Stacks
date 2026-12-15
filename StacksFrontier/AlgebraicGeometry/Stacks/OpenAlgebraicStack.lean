@@ -34,15 +34,17 @@ algebraic stack, by Stacks 04XG and 04XL.
 * [Stacks Project, Tag 06U2](https://stacks.math.columbia.edu/tag/06U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` *is open* when the map `|𝒳| → |𝒴|` it
 induces on the topological spaces of points is an open map. -/
@@ -63,3 +65,4 @@ abbrev UniversallyOpen {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

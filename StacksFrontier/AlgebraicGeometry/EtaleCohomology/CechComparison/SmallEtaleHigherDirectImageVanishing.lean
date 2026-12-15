@@ -59,21 +59,23 @@ flipped there, and here because
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImageOnACover
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The affine opens of `S` contained in a given open, as a presieve on that open.  Not a
 sieve: an open subset of an affine open need not be affine. -/
 public def affineOpensPresieve (V : S.Opens) : Presieve V :=
-  fun W _ ↦ IsAffineOpen W
+  fun W _ ↦ AlgebraicGeometry.IsAffineOpen W
 
 /-- **The affine opens below an open generate a covering sieve of it**, the affine opens of a
 scheme being a basis of its topology. -/
@@ -88,7 +90,7 @@ public theorem generate_affineOpensPresieve_mem (V : S.Opens) :
 /-- **An affine open of `S`, read as an object of the small étale site, has affine total
 space.**  An open immersion is étale and the total space of the resulting object is the open
 subscheme itself, so this is `AlgebraicGeometry.IsAffineOpen` unfolded. -/
-public theorem mem_smallEtaleAffineObjects_opensToEtale {V : S.Opens} (hV : IsAffineOpen V) :
+public theorem mem_smallEtaleAffineObjects_opensToEtale {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     (opensToEtale S).obj V ∈ smallEtaleAffineObjects S := hV
 
 /-- **The higher direct images of `Fᵃ` along the comparison `ε : S_étale ⟶ S_Zar` vanish.**
@@ -97,18 +99,19 @@ This is the hypothesis of the Leray collapse of [Stacks, Tag 03P2] in the case
 public theorem isZero_rightDerived_pushforward_opensToEtale (F : S.Modules)
     [F.IsQuasicoherent] (p : ℕ) (hp : 0 < p) :
     IsZero ((((opensToEtale S).sheafPushforwardContinuous AddCommGrpCat.{u}
-      (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S)).rightDerived p).obj
-        (((Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
-          (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S)).obj
+      (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S)).rightDerived p).obj
+        (((AlgebraicGeometry.Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
+          (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
             (fpqcOverAssociatedSheaf S F))) := by
   refine isZero_rightDerived_pushforward_of_presieve (opensToEtale S) p
-    (_ : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) (fun V ↦ ?_)
+    (_ : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) (fun V ↦ ?_)
   refine ⟨affineOpensPresieve S V, generate_affineOpensPresieve_mem S V, fun W g hg ↦ ?_⟩
   exact (isZero_sheafCohomology_succ_smallEtaleAffine S F ((opensToEtale S).obj W)
       (mem_smallEtaleAffineObjects_opensToEtale S hg) p hp).of_iso
     (Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections
-      (Scheme.smallEtaleTopology S) _ p ((opensToEtale S).obj W)).symm
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S) _ p ((opensToEtale S).obj W)).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

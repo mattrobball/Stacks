@@ -51,6 +51,7 @@ algebra homomorphism back to the base ring.
 * [Stacks Project, Tag 0982](https://stacks.math.columbia.edu/tag/0982)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -58,6 +59,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An ind-Zariski algebra is ind-étale. -/
 theorem indEtale_of_isIndZariski (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
@@ -156,3 +158,4 @@ theorem wLocal_extremallyDisconnected_strictlyHenselian_of_isWContractible (A : 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

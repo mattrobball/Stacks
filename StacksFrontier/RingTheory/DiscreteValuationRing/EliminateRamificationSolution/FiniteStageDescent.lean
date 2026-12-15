@@ -18,8 +18,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- A finite type algebra is generated over its base by one member of a directed ring cover. -/
 private theorem exists_adjoin_range_eq_top_of_directed_ranges

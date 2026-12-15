@@ -130,10 +130,10 @@ private noncomputable def schemeHigherDirectImageRestrictIso
 
 private noncomputable def schemeRightDerivedPlusRestrictObjIso
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (p : ℕ) (F : X.Modules) :
-    ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) ≅
       (Scheme.Modules.restrictFunctor V.ι).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F) :=
   CategoryTheory.rightDerivedPlusObjIso (Scheme.Modules.pushforward (f ∣_ V))
     ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) p ≪≫
   (schemeHigherDirectImageRestrictIso f V p).app F ≪≫
@@ -459,7 +459,7 @@ the base, so it may be checked on the affine opens of `S`, where
 `rightDerived_isQuasicoherent_of_qcqs_affineTarget` applies to the restricted morphism. -/
 private theorem isQuasicoherent_higherDirectImage_of_nat {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F).IsQuasicoherent :=
   AlgebraicGeometry.isQuasicoherent_of_restrict_isAffineOpen _ (fun U hU => by
     let FU := (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj F
     have hFU : FU.IsQuasicoherent := by
@@ -471,8 +471,8 @@ private theorem isQuasicoherent_higherDirectImage_of_nat {X S : Scheme.{u}} (f :
       let : IsAffine U.toScheme := hU
       exact rightDerived_isQuasicoherent_of_qcqs_affineTarget (f ∣_ U) FU n
     have hLocalPlus :
-        (((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus
-          (n : ℤ)).obj FU).IsQuasicoherent :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U))
+          (n : ℤ))).obj FU).IsQuasicoherent :=
       isQuasicoherent_of_iso _ _
         (CategoryTheory.rightDerivedPlusObjIso
           (Scheme.Modules.pushforward (f ∣_ U)) FU n).symm hLocalNat
@@ -484,7 +484,7 @@ quasi-coherent. -/
 @[stacks 01XJ "quasicoherence", ega "III 1.4.10" "more general"]
 instance isQuasicoherent_higherDirectImage {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent :=
   isQuasicoherent_higherDirectImage_of_forall_pos f F
     (fun n _ => isQuasicoherent_higherDirectImage_of_nat f F n) p
 

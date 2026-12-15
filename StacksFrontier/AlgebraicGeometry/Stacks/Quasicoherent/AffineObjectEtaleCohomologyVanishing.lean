@@ -41,23 +41,25 @@ big site), and Stacks 03FJ on them
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
   Stacks.Cohomology.ModuleDirectImageOnACover
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The cartesian condition along étale morphisms of affines: the comparison
 `Γ(Z, 𝒪) ⊗_{Γ(X, 𝒪)} ℱ(x) ⟶ ℱ(z)` is invertible at every object `z ⟶ x` of the slice at an
 object `x` lying over an affine scheme, with `z` lying over an affine scheme étale over it. -/
 def IsCartesianAlongEtaleAffines
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .etale)) : Prop :=
-  ∀ (x : 𝒳), IsAffine (schemeOf B S hS p x) → ∀ Z : Over x, IsAffine (schemeOf B S hS p Z.left) →
-    Etale ((sliceToSchemes B S hS p x).obj Z).hom →
+  ∀ (x : 𝒳), AlgebraicGeometry.IsAffine (schemeOf B S hS p x) → ∀ Z : Over x, AlgebraicGeometry.IsAffine (schemeOf B S hS p Z.left) →
+    AlgebraicGeometry.Etale ((sliceToSchemes B S hS p x).obj Z).hom →
       IsIso (tensorToSectionsApp B S hS p hp .etale x F (op Z))
 
 /-- **A locally quasi-coherent module is cartesian along étale morphisms of affines**: the
@@ -79,24 +81,24 @@ schemes. -/
 def affineEtaleCoverings (x : 𝒳) :
     Set { E : PreZeroHypercover.{u} x //
       E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .etale x } :=
-  { E | IsAffine (schemeOf B S hS p x) ∧ Finite E.val.I₀ ∧
-      (∀ i, IsAffine (schemeOf B S hS p (E.val.X i))) ∧
+  { E | AlgebraicGeometry.IsAffine (schemeOf B S hS p x) ∧ Finite E.val.I₀ ∧
+      (∀ i, AlgebraicGeometry.IsAffine (schemeOf B S hS p (E.val.X i))) ∧
       Presieve.ofArrows (fun i => schemeOf B S hS p (E.val.X i))
         (fun i => (p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) ∈
-      Scheme.fppfPrecoverage (schemeOf B S hS p x) ∧
-      ∀ i, Etale ((p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) }
+      AlgebraicGeometry.Scheme.fppfPrecoverage (schemeOf B S hS p x) ∧
+      ∀ i, AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) }
 
 include hp in
 /-- **The finite étale coverings by affine objects are cofinal** among the coverings of an
 object lying over an affine scheme, for the associated étale topology. -/
-theorem exists_affineEtaleCoverings_le {x : 𝒳} (hx : IsAffine (schemeOf B S hS p x))
+theorem exists_affineEtaleCoverings_le {x : 𝒳} (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x))
     (R : Sieve x) (hR : R ∈ BigFppfOver.associatedTopology B S hS p .etale x) :
     ∃ E : { E : PreZeroHypercover.{u} x //
         E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .etale x },
       E ∈ affineEtaleCoverings B S hS p x ∧ E.val.sieve₀ ≤ R := by
   classical
   have hR₀ : R.functorPushforward p ∈ BigFppfOver.baseOverTopology B S hS .etale (p.obj x) :=
-    (Functor.mem_inheritedTopology_iff_functorPushforward p
+    (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward p
       (BigFppfOver.baseOverTopology B S hS .etale) hp R).mp hR
   have hR' : R.functorPushforward p ∈ (etaleTopology B).over (B.obj hS) (p.obj x) := hR₀
   obtain ⟨E, hfin, haff, hEt, hle⟩ :=
@@ -117,16 +119,16 @@ theorem exists_affineEtaleCoverings_le {x : 𝒳} (hx : IsAffine (schemeOf B S h
   let E' : PreZeroHypercover.{u} x :=
     ⟨ULift (Fin n), fun i => z (e.symm i.down), fun i => φ (e.symm i.down) ≫ g (e.symm i.down)⟩
   let L := BigFppfOver.toScheme B S hS
-  obtain ⟨hsurj, hEtk⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hEt.2
-  have hEtk' : ∀ k, Etale (L.map (E.f k)) := hEtk
-  have hEtE' : ∀ i : ULift (Fin n), Etale ((p ⋙ L).map (E'.f i)) := by
+  obtain ⟨hsurj, hEtk⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hEt.2
+  have hEtk' : ∀ k, AlgebraicGeometry.Etale (L.map (E.f k)) := hEtk
+  have hEtE' : ∀ i : ULift (Fin n), AlgebraicGeometry.Etale ((p ⋙ L).map (E'.f i)) := by
     intro i
-    change Etale (L.map (p.map (φ (e.symm i.down) ≫ g (e.symm i.down))))
+    change AlgebraicGeometry.Etale (L.map (p.map (φ (e.symm i.down) ≫ g (e.symm i.down))))
     rw [hmap, L.map_comp]
     have := hEtk' (e.symm i.down)
     infer_instance
   have hcovE' : E'.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .etale x := by
-    apply (Functor.mem_inheritedTopology_iff_functorPushforward p _ hp _).mpr
+    apply (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward p _ hp _).mpr
     have hEcov : Sieve.generate E.presieve₀ ∈ (etaleTopology B).over (B.obj hS) (p.obj x) := by
       rw [GrothendieckTopology.mem_over_iff]
       change Sieve.overEquiv _ (Sieve.ofArrows E.X E.f) ∈ _
@@ -146,13 +148,13 @@ theorem exists_affineEtaleCoverings_le {x : 𝒳} (hx : IsAffine (schemeOf B S h
     rw [hmap k]
     simp
   refine ⟨⟨E', hcovE'⟩, ⟨hx, inferInstance, fun i => ?_, ?_, hEtE'⟩, ?_⟩
-  · change IsAffine (L.obj (p.obj (z (e.symm i.down))))
+  · change AlgebraicGeometry.IsAffine (L.obj (p.obj (z (e.symm i.down))))
     rw [hdom]
     exact haff _
   · have hEf : Presieve.ofArrows (fun k => L.obj (E.X k)) (fun k => L.map (E.f k)) ∈
-        Scheme.fppfPrecoverage (L.obj (p.obj x)) := by
-      unfold Scheme.fppfPrecoverage
-      refine (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun t => ?_, fun k => ?_⟩
+        AlgebraicGeometry.Scheme.fppfPrecoverage (L.obj (p.obj x)) := by
+      unfold AlgebraicGeometry.Scheme.fppfPrecoverage
+      refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun t => ?_, fun k => ?_⟩
       · obtain ⟨k, hk⟩ := hsurj t
         exact ⟨k, hk⟩
       · have := hEtk' k
@@ -180,27 +182,27 @@ scheme.** -/
 theorem isZero_sheafCohomology_of_isAffine_etale
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .etale))
     (hF : IsCartesianAlongEtaleAffines B S hS p hp F) {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
     IsZero (Sheaf.H'.{u} ((SheafOfModules.toSheaf (ringStructureSheafCore B S hS p hp .etale)).obj
       F) n x) := by
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
   let hfl : ∀ y : 𝒳, HasFiniteLimits (Over y) :=
     fun y => hasFiniteLimits_of_hasTerminal_and_pullbacks
-  let : MorphismProperty.ContainsIdentities @Etale :=
-    ⟨fun X => inferInstanceAs (Etale (𝟙 X))⟩
-  let : MorphismProperty.IsStableUnderComposition @Etale :=
-    ⟨fun f g hf hg => by have := hf; have := hg; exact inferInstanceAs (Etale (f ≫ g))⟩
+  let : MorphismProperty.ContainsIdentities @AlgebraicGeometry.Etale :=
+    ⟨fun X => inferInstanceAs (AlgebraicGeometry.Etale (𝟙 X))⟩
+  let : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Etale :=
+    ⟨fun f g hf hg => by have := hf; have := hg; exact inferInstanceAs (AlgebraicGeometry.Etale (f ≫ g))⟩
   refine sheafCohomology_isZero_of_cechCohomology_isZero_of_enoughInjectives.{u, u, u, v}
-    (BigFppfOver.associatedTopology B S hS p .etale) {y | IsAffine (schemeOf B S hS p y)}
+    (BigFppfOver.associatedTopology B S hS p .etale) {y | AlgebraicGeometry.IsAffine (schemeOf B S hS p y)}
     (affineEtaleCoverings B S hS p) (fun E _ q i => inferInstance) ?_ ?_ _ ?_ x hx n hn
   · intro y E hE
     obtain ⟨hy, hfin, haff, hfppf, het⟩ := hE
-    exact ⟨hy, haff, fun q i => (isAffine_prop_piObj B S hS p hp @Etale hy E.val haff het q i).1⟩
+    exact ⟨hy, haff, fun q i => (isAffine_prop_piObj B S hS p hp @AlgebraicGeometry.Etale hy E.val haff het q i).1⟩
   · intro y hy R hR
     exact exists_affineEtaleCoverings_le B S hS p hp hy R hR
   · intro y E hE q hq
     obtain ⟨hy, hfin, haff, hfppf, het⟩ := hE
-    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @Etale hy E.val hfin haff
+    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @AlgebraicGeometry.Etale hy E.val hfin haff
       hfppf het _ (abelianPresheaf B S hS p hp .etale F) (tensorToSections B S hS p hp .etale y F)
       (fun Z hZ hZf => hF y hy Z hZ hZf) q hq
 
@@ -215,8 +217,8 @@ affines.** -/
 theorem isZero_rightDerived_evaluation_of_isAffine_etale
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .etale))
     (hF : IsCartesianAlongEtaleAffines B S hS p hp F) {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp .etale)
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
+    IsZero (((_root_.SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp .etale)
       (op x)).rightDerived n).obj F) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact isZero_rightDerived_evaluation_of_isZero_H'_chgUniv.{v, u, u}
@@ -224,3 +226,4 @@ theorem isZero_rightDerived_evaluation_of_isAffine_etale
     x m F (isZero_sheafCohomology_of_isAffine_etale B S hS p hp F hF hx (m + 1) (by omega))
 
 end AlgebraicGeometry.FibredSite
+end Stacks

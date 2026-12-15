@@ -32,8 +32,8 @@ of the inverses in the opposite order, in which that transpose occurs un-inverte
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -44,7 +44,7 @@ universe v u
 /-- **An isomorphism given as a composite of five isomorphisms, inverted.**  If the hom direction
 of `e` is `a ≫ b ≫ c ≫ d ≫ g` for isomorphisms `a`, `b`, `c`, `d`, `g`, then its inv direction is
 `g⁻¹ ≫ d⁻¹ ≫ c⁻¹ ≫ b⁻¹ ≫ a⁻¹`. -/
-theorem inv_eq_of_hom_eq_comp_five {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.Iso.inv_eq_of_hom_eq_comp_five {C : Type u} [Category.{v} C]
     {X₁ X₂ X₃ X₄ X₅ X₆ : C} (e : X₁ ≅ X₆)
     (a : X₁ ≅ X₂) (b : X₂ ≅ X₃) (c : X₃ ≅ X₄) (d : X₄ ≅ X₅) (g : X₅ ≅ X₆)
     (h : e.hom = a.hom ≫ b.hom ≫ c.hom ≫ d.hom ≫ g.hom) :
@@ -84,8 +84,8 @@ public theorem derivedHomChangeOfRingsModelIso_inv_eq_monoidalIso
     letI : IsIso (α.app K) :=
       BaseChange.isIso_extendScalarsCounit_app_of_kFlat f F α K hK
     letI := BaseChange.quasiIso_homComplexChangeOfRingsMap_of_kFlat.{u, u, u} f K J I q F α hK
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z

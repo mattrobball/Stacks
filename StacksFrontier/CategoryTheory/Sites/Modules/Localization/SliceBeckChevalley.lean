@@ -35,9 +35,10 @@ product, so the first components determine them.
 
 @[expose] public section
 
+namespace Stacks
 namespace MorphismOfTopoi
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 
 universe v v' u u'
 
@@ -105,30 +106,30 @@ private theorem inverseImageCompToOverIso_baseChange_left {G G' : D} (b : G' ⟶
     (hm' : m'.left ≫ f.inverseImage.map ((forgetAdjToOver G').counit.app H) =
       (forgetAdjToOver (f.inverseImage.obj G')).counit.app (f.inverseImage.obj H)) :
     ((Over.pullback (f.inverseImage.map b)).map m).left ≫
-        ((Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
-        ((Over.post f.inverseImage).map ((toOverCompPullbackIso b).hom.app H)).left ≫
+        ((CategoryTheory.Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
+        ((Over.post f.inverseImage).map ((CategoryTheory.toOverCompPullbackIso b).hom.app H)).left ≫
         f.inverseImage.map ((forgetAdjToOver G').counit.app H) =
-      ((toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H)).left ≫
+      ((CategoryTheory.toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H)).left ≫
         m'.left ≫ f.inverseImage.map ((forgetAdjToOver G').counit.app H) := by
-  have hb := forget_map_toOverCompPullbackIso_hom_app b H
-  have hfb := forget_map_toOverCompPullbackIso_hom_app (f.inverseImage.map b)
+  have hb := CategoryTheory.forget_map_toOverCompPullbackIso_hom_app b H
+  have hfb := CategoryTheory.forget_map_toOverCompPullbackIso_hom_app (f.inverseImage.map b)
     (f.inverseImage.obj H)
-  have hpost : ((Over.post f.inverseImage).map ((toOverCompPullbackIso b).hom.app H)).left ≫
+  have hpost : ((Over.post f.inverseImage).map ((CategoryTheory.toOverCompPullbackIso b).hom.app H)).left ≫
       f.inverseImage.map ((forgetAdjToOver G').counit.app H) =
       f.inverseImage.map (pullback.fst ((toOver G).obj H).hom b) ≫
         f.inverseImage.map ((forgetAdjToOver G).counit.app H) :=
     ((f.inverseImage.map_comp _ _).symm.trans
       (congrArg f.inverseImage.map hb)).trans (f.inverseImage.map_comp _ _)
   calc ((Over.pullback (f.inverseImage.map b)).map m).left ≫
-          ((Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
-          ((Over.post f.inverseImage).map ((toOverCompPullbackIso b).hom.app H)).left ≫
+          ((CategoryTheory.Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
+          ((Over.post f.inverseImage).map ((CategoryTheory.toOverCompPullbackIso b).hom.app H)).left ≫
           f.inverseImage.map ((forgetAdjToOver G').counit.app H)
       = ((Over.pullback (f.inverseImage.map b)).map m).left ≫
-          ((Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
+          ((CategoryTheory.Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫
           f.inverseImage.map (pullback.fst ((toOver G).obj H).hom b) ≫
           f.inverseImage.map ((forgetAdjToOver G).counit.app H) :=
         congrArg (fun z => ((Over.pullback (f.inverseImage.map b)).map m).left ≫
-          ((Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫ z) hpost
+          ((CategoryTheory.Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H)).left ≫ z) hpost
     _ = ((Over.pullback (f.inverseImage.map b)).map m).left ≫
           pullback.fst (f.inverseImage.map ((toOver G).obj H).hom) (f.inverseImage.map b) ≫
           f.inverseImage.map ((forgetAdjToOver G).counit.app H) :=
@@ -145,9 +146,9 @@ private theorem inverseImageCompToOverIso_baseChange_left {G G' : D} (b : G' ⟶
           (congrArg (fun z => pullback.fst
             ((toOver (f.inverseImage.obj G)).obj (f.inverseImage.obj H)).hom
             (f.inverseImage.map b) ≫ z) hm)
-    _ = ((toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H)).left ≫
+    _ = ((CategoryTheory.toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H)).left ≫
           m'.left ≫ f.inverseImage.map ((forgetAdjToOver G').counit.app H) :=
-        ((congrArg (fun z => ((toOverCompPullbackIso
+        ((congrArg (fun z => ((CategoryTheory.toOverCompPullbackIso
           (f.inverseImage.map b)).hom.app (f.inverseImage.obj H)).left ≫ z) hm').trans hfb).symm
 
 /-- **Stacks 04H1, compatibility of the square on inverse images with base change.**  Let
@@ -162,9 +163,9 @@ identity `j_{U/U'}⁻¹ ∘ j_{U'}⁻¹ = j_U⁻¹`, gives the comparison at `G'
 This is the naturality of Stacks 04H1's square in the sheaf on the target. -/
 theorem inverseImageCompToOverIso_baseChange {G G' : D} (b : G' ⟶ G) (H : D) :
     (Over.pullback (f.inverseImage.map b)).map ((f.inverseImageCompToOverIso G).hom.app H) ≫
-        (Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H) ≫
-        (Over.post f.inverseImage).map ((toOverCompPullbackIso b).hom.app H) =
-      (toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H) ≫
+        (CategoryTheory.Over.postPullbackIso f.inverseImage b).inv.app ((toOver G).obj H) ≫
+        (Over.post f.inverseImage).map ((CategoryTheory.toOverCompPullbackIso b).hom.app H) =
+      (CategoryTheory.toOverCompPullbackIso (f.inverseImage.map b)).hom.app (f.inverseImage.obj H) ≫
         (f.inverseImageCompToOverIso G').hom.app H :=
   f.overPostToOver_hom_ext (((Category.assoc _ _ _).trans
     (congrArg (fun z =>
@@ -175,3 +176,4 @@ theorem inverseImageCompToOverIso_baseChange {G G' : D} (b : G' ⟶ G) (H : D) :
       (f.inverseImageCompToOverIso_hom_app_left_counit G' H)).trans (Category.assoc _ _ _).symm))
 
 end MorphismOfTopoi
+end Stacks

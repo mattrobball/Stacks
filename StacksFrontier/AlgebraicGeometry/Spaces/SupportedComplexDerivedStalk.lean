@@ -66,17 +66,19 @@ priority.
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of geometric points under composition -/
 
@@ -155,7 +157,7 @@ def derivedSmallEtaleAbelianPushforwardStalkIso (i : Z ⟶ X)
         smallEtaleDerivedAbelianStalk B S hS x ≅
       smallEtaleDerivedAbelianStalk B S hS z := by
   letI := preservesFiniteColimits_smallEtaleAbelianPushforward_of_isClosedImmersion B S hS i hi
-  exact Functor.mapDerivedCategoryCompIsoOfCompIso
+  exact CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     (smallEtaleAbelianPushforwardStalkIso B S hS i hi z x hx)
 
 /-- **Stacks 04K2 part (4) on unbounded derived categories.** The stalk of the degreewise inverse
@@ -176,7 +178,7 @@ def derivedSmallEtaleAbelianInverseImageStalkIso (g : W ⟶ Z)
       preservesFiniteLimits_smallEtaleAbelianInverseImage B S hS g hg
   letI := preservesFiniteColimits_smallEtaleAbelianInverseImage B S hS g hg
   subst hz
-  exact Functor.mapDerivedCategoryCompIsoOfCompIso
+  exact CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     (smallEtaleAbelianInverseImageStalkIso B S hS g hg w)
 
 /-! ### The datum which is carried -/
@@ -331,3 +333,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,6 +41,7 @@ Combined, the vanishing of `H¹(T, 𝒪_T)` for a scheme `T` over `Spec K` gives
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.abelian_sheafOfModules_representedStructureRingSheaf
 attribute [local instance]
@@ -50,11 +51,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.SiteModules
 
@@ -62,7 +64,7 @@ open Stacks.Cohomology.SiteModules
 
 section Iso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The vanishing of `Hⁿ(X, 𝒪_X)` is invariant under isomorphism of algebraic spaces**: for
 `X ≅ Y` over the same base, `Hⁿ(X, 𝒪_X) = 0` exactly when `Hⁿ(Y, 𝒪_Y) = 0`. The small étale
@@ -107,7 +109,7 @@ end Iso
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **The vanishing of `Hⁿ(X, 𝒪_X)` does not depend on the base**: for an algebraic space `X`
@@ -151,7 +153,7 @@ end Relocalize
 
 section Represented
 
-variable {B : BigFppfSite.{u}} {K : Type u} [CommRing K] {hK : B.Contains (Spec (.of K))}
+variable {B : BigFppfSite.{u}} {K : Type u} [CommRing K] {hK : B.Contains (AlgebraicGeometry.Spec (.of K))}
 
 /-- **The Zariski cohomology of `𝒪_T` vanishes exactly when the étale cohomology of `𝒪` on the
 represented space does.** For an object `U` of the big fppf site over `Spec K`, with underlying
@@ -159,36 +161,36 @@ scheme `T`, `Hⁿ(T, 𝒪_T) = 0` exactly when `Hⁿ(h_T, 𝒪) = 0` on the smal
 algebraic space `h_T = AlgebraicGeometry.schemeSpace U`. This is
 `AlgebraicGeometry.Space.representedCohomologyAssociatedModuleIso` at `𝓕 = 𝒪_T`, whose associated
 module is the structure sheaf. -/
-theorem isZero_rightDerived_unit_schemeSpace_iff (U : BigFppfOver B (Spec (.of K)) hK) (n : ℕ) :
-    have := hasInjectiveResolutions_modules B (Spec (.of K)) hK (schemeSpace U).obj
+theorem isZero_rightDerived_unit_schemeSpace_iff (U : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK) (n : ℕ) :
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of K)) hK (schemeSpace U).obj
       (schemeSpace U).property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of K)) hK
+      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of K)) hK
         (schemeSpace U).obj (schemeSpace U).property).O)).rightDerived n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of K)) hK (schemeSpace U).obj
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of K)) hK (schemeSpace U).obj
                 (schemeSpace U).property).O))) ↔
-    IsZero (((SheafOfModules.evaluation
-        ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj U).ringCatSheaf (op ⊤)).rightDerived n).obj
+    IsZero (((_root_.SheafOfModules.evaluation
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U).ringCatSheaf (op ⊤)).rightDerived n).obj
           (SheafOfModules.unit _)) := by
   intro _
-  let T := (BigFppfOver.toScheme B (Spec (.of K)) hK).obj U
-  let eT := _root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) T
+  let T := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U
+  let eT := SmallEtale.structureMap (associatedBigEtaleSite B) T
     U.left.property
   have hI : IsIso (SheafOfModules.pullbackObjUnitToUnit.{u} eT) := inferInstance
-  let a : (_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+  let a : (SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
       T U.left.property).obj (SheafOfModules.unit T.ringCatSheaf) ≅
-      SheafOfModules.unit (representedSchemeStructureSheaf B (Spec (.of K)) hK U) :=
+      SheafOfModules.unit (representedSchemeStructureSheaf B (AlgebraicGeometry.Spec (.of K)) hK U) :=
     @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u} eT) hI
-  let b : (representedSmallEtaleModuleEquivalence B (Spec (.of K)) hK U).functor.obj
-      (SheafOfModules.unit (representedSchemeStructureSheaf B (Spec (.of K)) hK U)) ≅
-      SheafOfModules.unit (representedStructureRingSheaf B (Spec (.of K)) hK U) :=
+  let b : (representedSmallEtaleModuleEquivalence B (AlgebraicGeometry.Spec (.of K)) hK U).functor.obj
+      (SheafOfModules.unit (representedSchemeStructureSheaf B (AlgebraicGeometry.Spec (.of K)) hK U)) ≅
+      SheafOfModules.unit (representedStructureRingSheaf B (AlgebraicGeometry.Spec (.of K)) hK U) :=
     Stacks.SheafOfModules.reindexEquivalenceUnitIso _ _ _
   have e := representedCohomologyAssociatedModuleIso K B hK U (SheafOfModules.unit T.ringCatSheaf)
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit T) n
   have h₁ := (((globalSectionsFunctor.{u + 1, u, u, u}
-    (representedStructureRingSheaf B (Spec (.of K)) hK U)).rightDerived n).mapIso
-      ((representedSmallEtaleModuleEquivalence B (Spec (.of K)) hK U).functor.mapIso a ≪≫ b))
+    (representedStructureRingSheaf B (AlgebraicGeometry.Spec (.of K)) hK U)).rightDerived n).mapIso
+      ((representedSmallEtaleModuleEquivalence B (AlgebraicGeometry.Spec (.of K)) hK U).functor.mapIso a ≪≫ b))
   refine (h₁.isZero_iff.symm.trans ?_)
   rw [ModuleCat.isZero_iff_subsingleton, ModuleCat.isZero_iff_subsingleton]
   refine Iff.trans ?_ ((ModuleCat.isZero_iff_subsingleton.symm.trans e.isZero_iff).trans
@@ -208,19 +210,19 @@ of the big fppf site, and `U` an object of the big fppf site over `Spec K`, with
 so does the étale cohomology `H¹(Z, 𝒪_Z)`. -/
 theorem isZero_rightDerived_one_unit_of_iso_relocalizeSpace
     {B : BigFppfSite.{u}} {K A : Type u} [CommRing K] [CommRing A]
-    {hK : B.Contains (Spec (.of K))} {hA : B.Contains (Spec (.of A))}
-    (h : B.obj hA ⟶ B.obj hK) (U : BigFppfOver B (Spec (.of K)) hK)
-    (Z : AlgebraicSpaces B (Spec (.of A)) hA)
+    {hK : B.Contains (AlgebraicGeometry.Spec (.of K))} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+    (h : B.obj hA ⟶ B.obj hK) (U : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK)
+    (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
     (φ : schemeSpace U ≅ relocalizeSpace B hA hK h Z)
-    (hH1 : IsZero (((SheafOfModules.evaluation
-        ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj U).ringCatSheaf
+    (hH1 : IsZero (((_root_.SheafOfModules.evaluation
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U).ringCatSheaf
           (Opposite.op ⊤)).rightDerived 1).obj (SheafOfModules.unit _))) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA Z.obj Z.property
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA Z.obj Z.property).O)).rightDerived 1).obj
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property).O)).rightDerived 1).obj
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA Z.obj Z.property).O)))) := by
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property).O)))) := by
   intro _
   have h₁ := (isZero_rightDerived_unit_schemeSpace_iff U 1).2 hH1
   have h₂ := (isZero_rightDerived_unit_iff_of_iso φ 1).1 h₁
@@ -229,3 +231,4 @@ theorem isZero_rightDerived_one_unit_of_iso_relocalizeSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

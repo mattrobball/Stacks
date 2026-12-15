@@ -35,7 +35,8 @@ condition is stated directly for the presieve of each V covering family.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -74,3 +75,4 @@ public abbrev IsVSheaf (F : Scheme.{u}ᵒᵖ ⥤ Type w) : Prop :=
     IsVCovering X f → (Presieve.ofArrows X f).IsSheafFor F
 
 end AlgebraicGeometry
+end Stacks

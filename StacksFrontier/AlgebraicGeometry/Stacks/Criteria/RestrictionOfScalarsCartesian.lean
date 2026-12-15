@@ -57,9 +57,10 @@ description of a pair used here is the projection `T ×_{a, Q} Z ⟶ Z`.
 * [Stacks Project, Tag 05YE](https://stacks.math.columbia.edu/tag/05YE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ u₁
 
@@ -108,8 +109,9 @@ end Limits
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Operations on pairs -/
 
@@ -172,8 +174,8 @@ theorem RelativeMorphism.morphism_eq_of_eq {Z X Q T : (BigFppfOver B S hS)ᵒᵖ
     p.morphism = (pullback.congrHom hbase rfl).hom ≫ q.morphism := by
   subst h
   have hid : (pullback.congrHom hbase (rfl : z = z)).hom = 𝟙 (pullback p.base z) :=
-    pullback.hom_ext (by rw [pullback.congrHom_hom_fst, Category.id_comp])
-      (by rw [pullback.congrHom_hom_snd, Category.id_comp])
+    pullback.hom_ext (by rw [CategoryTheory.Limits.pullback.congrHom_hom_fst, Category.id_comp])
+      (by rw [CategoryTheory.Limits.pullback.congrHom_hom_snd, Category.id_comp])
   rw [hid, Category.id_comp]
 
 /-- Postcomposition commutes with base change of pairs. -/
@@ -189,7 +191,7 @@ theorem RelativeMorphism.restrict_identity {Z Q T T' : (BigFppfOver B S hS)ᵒ�
     (z : Z ⟶ Q) (a : T ⟶ Q) (t : T' ⟶ T) :
     RelativeMorphism.restrict t (RelativeMorphism.identity z a) =
       RelativeMorphism.identity z (t ≫ a) :=
-  RelativeMorphism.mk_eq_mk (pullback.map_id_snd t a z _ _)
+  RelativeMorphism.mk_eq_mk (CategoryTheory.Limits.pullback.map_id_snd t a z _ _)
 
 /-- The base change of a pair along a morphism is unique: a pair `p'` presented as a base change
 of `p` along `f`, by a comparison of the two fibre products, equals
@@ -257,7 +259,7 @@ theorem RelativeMorphism.liesOverZ_of_postcomp_eq_identity {X Z Q : AlgebraicSpa
     (h : RelativeMorphism.postcomp x.hom rfl p = RelativeMorphism.identity z.hom a) :
     RelativeMorphism.LiesOverZ x z p :=
   (RelativeMorphism.morphism_eq_of_eq h (congrArg RelativeMorphism.base h)).trans
-    (pullback.congrHom_hom_snd z.hom (congrArg RelativeMorphism.base h))
+    (CategoryTheory.Limits.pullback.congrHom_hom_snd z.hom (congrArg RelativeMorphism.base h))
 
 /-! ### The arrows of the diagram -/
 
@@ -310,7 +312,7 @@ noncomputable def relativeHomIdentity {Z Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     refine (H.sections U.unop).injective ?_
     have hy : (yonedaEquiv.symm (Q.map f a) : yoneda.obj U.unop ⟶ Q) =
         yoneda.map f.unop ≫ yonedaEquiv.symm a :=
-      yonedaEquiv_symm_naturality a f.unop
+      CategoryTheory.yonedaEquiv_symm_naturality a f.unop
     change H.sections U.unop ((H.sections U.unop).symm
           (RelativeMorphism.identity z (yonedaEquiv.symm (Q.map f a)))) =
         H.sections U.unop (H.functor.map f ((H.sections T.unop).symm
@@ -505,3 +507,4 @@ theorem isPullback_restrictionOfScalars_relativeHomData {X Z Q : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

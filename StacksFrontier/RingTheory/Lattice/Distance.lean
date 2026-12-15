@@ -73,6 +73,7 @@ antisymmetric, and `d(M, M') = length_R(M/M')` when `M' ⊆ M`.
 * [StacksProject 02MH](https://stacks.math.columbia.edu/tag/02MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Lattices -/
@@ -171,7 +172,7 @@ finite over `R` and `span_K M = ⊤`; over the fraction field the linear indepen
 `K`-vector space `V`; the source's further hypotheses (`R` Noetherian local of dimension one, `V`
 finite dimensional) are not needed."]
 theorem Submodule.isBaseChangeLattice_iff_isFullLattice [IsFractionRing R K] (M : Submodule R V) :
-    M.IsBaseChangeLattice K ↔ Submodule.IsFullLattice K M := by
+    (IsBaseChangeLattice (M := M) K) ↔ Submodule.IsFullLattice K M := by
   rw [Submodule.IsBaseChangeLattice, Submodule.isBaseChange_subtype_iff_span_eq_top K]
   exact ⟨fun ⟨h₁, h₂⟩ ↦ { toIsLattice := Submodule.IsLattice.of_fg K h₁, span_eq_top := h₂ },
     fun h ↦ ⟨Submodule.IsLattice.fg K M, h.span_eq_top⟩⟩
@@ -526,7 +527,7 @@ noncomputable def Submodule.lengthDist {R : Type*} [Ring R] {V : Type*} [AddComm
 @[stacks 02MG "The remark following the definition. Stated for arbitrary submodules of a module
 over a ring; on a pair of lattices the length is finite by 02MF (2)."]
 theorem Submodule.lengthDist_of_le {M M' : Submodule R V} (h : M' ≤ M) :
-    M.lengthDist M' = (Module.length R (↥M ⧸ M'.submoduleOf M)).toNat := by
+    (lengthDist M M') = (Module.length R (↥M ⧸ M'.submoduleOf M)).toNat := by
   rw [Submodule.lengthDist, inf_of_le_right h, Submodule.submoduleOf_self]
   simp
 
@@ -534,7 +535,7 @@ theorem Submodule.lengthDist_of_le {M M' : Submodule R V} (h : M' ≤ M) :
 @[stacks 02MH "(2). Stated for arbitrary submodules of a module over a ring: with both quotients
 normalised by `M ⊓ M'` the identity is the antisymmetry of a difference."]
 theorem Submodule.lengthDist_antisymm (M M' : Submodule R V) :
-    M.lengthDist M' = - M'.lengthDist M := by
+    (lengthDist M M') = - (lengthDist M') M := by
   rw [Submodule.lengthDist, Submodule.lengthDist, inf_comm]
   ring
 
@@ -569,7 +570,7 @@ spelled as the pair `Ring.KrullDimLE 1 R` and `¬ IsField R`, which over a Noeth
 theorem Submodule.lengthDist_eq_sub (hR : ¬ IsField R) {M M' N : Submodule R V}
     [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K N]
     (hNM : N ≤ M) (hNM' : N ≤ M') :
-    M.lengthDist M' = ((Module.length R (↥M ⧸ N.submoduleOf M)).toNat : ℤ)
+    (lengthDist M M') = ((Module.length R (↥M ⧸ N.submoduleOf M)).toNat : ℤ)
       - ((Module.length R (↥M' ⧸ N.submoduleOf M')).toNat : ℤ) := by
   rw [Submodule.lengthDist,
     toNat_length_quotient_submoduleOf_eq_add (K := K) hR (le_inf hNM hNM') inf_le_left,
@@ -582,7 +583,7 @@ theorem Submodule.lengthDist_eq_sub (hR : ¬ IsField R) {M M' N : Submodule R V}
 theorem Submodule.lengthDist_eq_sub_of_le (hR : ¬ IsField R) {M M' N' : Submodule R V}
     [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K N']
     (hMN' : M ≤ N') (hM'N' : M' ≤ N') :
-    M.lengthDist M' = ((Module.length R (↥N' ⧸ M'.submoduleOf N')).toNat : ℤ)
+    (lengthDist M M') = ((Module.length R (↥N' ⧸ M'.submoduleOf N')).toNat : ℤ)
       - ((Module.length R (↥N' ⧸ M.submoduleOf N')).toNat : ℤ) := by
   have h := (toNat_length_quotient_submoduleOf_eq_add (K := K) hR (inf_le_left (b := M')) hMN').symm
     |>.trans (toNat_length_quotient_submoduleOf_eq_add (K := K) hR (inf_le_right (a := M)) hM'N')
@@ -592,7 +593,7 @@ theorem Submodule.lengthDist_eq_sub_of_le (hR : ¬ IsField R) {M M' N' : Submodu
 /-- For lattices `M`, `M'`, `d(M, M') = length_R((M + M')/M') - length_R((M + M')/M)`. -/
 theorem Submodule.lengthDist_eq_sub_sup (hR : ¬ IsField R) (M M' : Submodule R V)
     [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] :
-    M.lengthDist M' = ((Module.length R (↥(M ⊔ M') ⧸ M'.submoduleOf (M ⊔ M'))).toNat : ℤ)
+    (lengthDist M M') = ((Module.length R (↥(M ⊔ M') ⧸ M'.submoduleOf (M ⊔ M'))).toNat : ℤ)
       - ((Module.length R (↥(M ⊔ M') ⧸ M.submoduleOf (M ⊔ M'))).toNat : ℤ) :=
   Submodule.lengthDist_eq_sub_of_le (K := K) hR le_sup_left le_sup_right
 
@@ -634,7 +635,7 @@ theorem Submodule.lengthDist_eq_sub_of_le_inf_of_sup_le (hR : ¬ IsField R)
 finite dimensionality of `V` follows from the existence of a lattice."]
 theorem Submodule.lengthDist_additive (hR : ¬ IsField R) (M M' M'' : Submodule R V)
     [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K M''] :
-    M.lengthDist M'' = M.lengthDist M' + M'.lengthDist M'' := by
+    (lengthDist M M'') = (lengthDist M M') + (lengthDist M' M'') := by
   have h₁ : M ⊓ M' ⊓ M'' ≤ M := inf_le_left.trans inf_le_left
   have h₂ : M ⊓ M' ⊓ M'' ≤ M' := inf_le_left.trans inf_le_right
   rw [Submodule.lengthDist_eq_sub (K := K) hR h₁ inf_le_right,
@@ -645,3 +646,4 @@ theorem Submodule.lengthDist_additive (hR : ¬ IsField R) (M M' M'' : Submodule 
 end LatticeDistance
 
 end
+end Stacks

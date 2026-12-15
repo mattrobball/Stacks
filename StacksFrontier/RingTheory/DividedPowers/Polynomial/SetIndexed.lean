@@ -71,9 +71,11 @@ compatibility of the augmentations with the finite-stage inclusions.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u w
 
@@ -774,3 +776,4 @@ public theorem setIndexedDividedPowerPolynomialDividedPowers_unique
 end DividedPowers
 
 end
+end Stacks

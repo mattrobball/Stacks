@@ -51,9 +51,11 @@ tangent class, up to the sign recorded here.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -64,15 +66,15 @@ triangles `T = (P → Q → R → P[1])` and `T' = (G₃ → G₂ → G₁ → G
 the third square commutes up to sign as soon as every morphism `P ⟶ G₁` vanishes:
 `δ_T ≫ γ[1] = -(e₁ ≫ δ_{T'}[1])`. -/
 public theorem mor₃_comp_shift_eq_neg_comp_shift_mor₃
-    (T : Triangle C) (hT : T ∈ distTriang C) (T' : Triangle C) (hT' : T' ∈ distTriang C)
+    (T : Pretriangulated.Triangle C) (hT : T ∈ distTriang C) (T' : Pretriangulated.Triangle C) (hT' : T' ∈ distTriang C)
     (γ : T.obj₁ ⟶ T'.obj₁⟦(1 : ℤ)⟧) (e₂ : T.obj₂ ⟶ T'.obj₂⟦(1 : ℤ)⟧)
     (e₁ : T.obj₃ ⟶ T'.obj₃⟦(1 : ℤ)⟧)
     (h₁ : T.mor₁ ≫ e₂ = γ ≫ T'.mor₁⟦(1 : ℤ)⟧')
     (h₂ : T.mor₂ ≫ e₁ = e₂ ≫ T'.mor₂⟦(1 : ℤ)⟧')
     (hvan : ∀ f : T.obj₁ ⟶ T'.obj₃, f = 0) :
     T.mor₃ ≫ γ⟦(1 : ℤ)⟧' = -(e₁ ≫ T'.mor₃⟦(1 : ℤ)⟧') := by
-  obtain ⟨w, hw₂, hw₃⟩ := complete_distinguished_triangle_morphism T _ hT
-    (Triangle.shift_distinguished T' hT' 1) γ (-e₂) (by
+  obtain ⟨w, hw₂, hw₃⟩ := Pretriangulated.complete_distinguished_triangle_morphism T _ hT
+    (Pretriangulated.Triangle.shift_distinguished T' hT' 1) γ (-e₂) (by
     change T.mor₁ ≫ (-e₂) = γ ≫ ((1 : ℤ).negOnePow • T'.mor₁⟦(1 : ℤ)⟧')
     simp [h₁])
   let w' : T.obj₃ ⟶ T'.obj₃⟦(1 : ℤ)⟧ := w
@@ -90,7 +92,7 @@ public theorem mor₃_comp_shift_eq_neg_comp_shift_mor₃
   -- `w` and `e₁` agree after `T.mor₂`, so they differ by a morphism out of `P[1]`, which vanishes
   have hdiff : T.mor₂ ≫ (w' - e₁) = 0 := by
     rw [Preadditive.comp_sub, hw₂', h₂, sub_self]
-  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₃ T hT (w' - e₁) hdiff
+  obtain ⟨g, hg⟩ := Pretriangulated.Triangle.yoneda_exact₃ T hT (w' - e₁) hdiff
   have hg0 : g = 0 := by
     obtain ⟨g', rfl⟩ := (shiftFunctor C (1 : ℤ)).map_surjective g
     rw [hvan g', Functor.map_zero]
@@ -100,8 +102,9 @@ public theorem mor₃_comp_shift_eq_neg_comp_shift_mor₃
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
-open CategoryTheory.Pretriangulated
+open CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated
 
 variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasDerivedCategory 𝒜]
 
@@ -113,15 +116,15 @@ two squares commute, then `δ_T ≫ γ[1] = -(e₁ ≫ ∂[1])`. -/
 public theorem mor₃_comp_shift_eq_neg_comp_shift_singleδ
     (T : Triangle (DerivedCategory 𝒜)) (hT : T ∈ distTriang (DerivedCategory 𝒜))
     {S : ShortComplex 𝒜} (hS : S.ShortExact) [hP : T.obj₁.IsLE (-1)]
-    (γ : T.obj₁ ⟶ ((singleFunctor 𝒜 0).obj S.X₁)⟦(1 : ℤ)⟧)
-    (e₂ : T.obj₂ ⟶ ((singleFunctor 𝒜 0).obj S.X₂)⟦(1 : ℤ)⟧)
-    (e₁ : T.obj₃ ⟶ ((singleFunctor 𝒜 0).obj S.X₃)⟦(1 : ℤ)⟧)
-    (h₁ : T.mor₁ ≫ e₂ = γ ≫ ((singleFunctor 𝒜 0).map S.f)⟦(1 : ℤ)⟧')
-    (h₂ : T.mor₂ ≫ e₁ = e₂ ≫ ((singleFunctor 𝒜 0).map S.g)⟦(1 : ℤ)⟧') :
+    (γ : T.obj₁ ⟶ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₁)⟦(1 : ℤ)⟧)
+    (e₂ : T.obj₂ ⟶ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₂)⟦(1 : ℤ)⟧)
+    (e₁ : T.obj₃ ⟶ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₃)⟦(1 : ℤ)⟧)
+    (h₁ : T.mor₁ ≫ e₂ = γ ≫ ((_root_.DerivedCategory.singleFunctor 𝒜 0).map S.f)⟦(1 : ℤ)⟧')
+    (h₂ : T.mor₂ ≫ e₁ = e₂ ≫ ((_root_.DerivedCategory.singleFunctor 𝒜 0).map S.g)⟦(1 : ℤ)⟧') :
     T.mor₃ ≫ γ⟦(1 : ℤ)⟧' = -(e₁ ≫ hS.singleδ⟦(1 : ℤ)⟧') :=
   mor₃_comp_shift_eq_neg_comp_shift_mor₃ T hT hS.singleTriangle hS.singleTriangle_distinguished
-    γ e₂ e₁ h₁ h₂ fun f => TStructure.t.zero_of_isLE_of_isGE f (-1) 0 (by decide) inferInstance
-      (show TStructure.t.IsGE ((singleFunctor 𝒜 0).obj S.X₃) 0 from inferInstance)
+    γ e₂ e₁ h₁ h₂ fun f => _root_.DerivedCategory.TStructure.t.zero_of_isLE_of_isGE f (-1) 0 (by decide) inferInstance
+      (show _root_.DerivedCategory.TStructure.t.IsGE ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₃) 0 from inferInstance)
 
 /-- **The comparison of connecting morphisms, in degree-two `Ext` form.** Under the hypotheses of
 `mor₃_comp_shift_eq_neg_comp_shift_singleδ`, the negative of the degree-two class
@@ -131,11 +134,11 @@ is `-(δ_T ∘ γ)` and the connecting map of `Ext` groups is composition with `
 public theorem neg_shiftedHom_comp_eq_comp_singleδ
     (T : Triangle (DerivedCategory 𝒜)) (hT : T ∈ distTriang (DerivedCategory 𝒜))
     {S : ShortComplex 𝒜} (hS : S.ShortExact) [hP : T.obj₁.IsLE (-1)]
-    (γ : ShiftedHom T.obj₁ ((singleFunctor 𝒜 0).obj S.X₁) (1 : ℤ))
-    (e₂ : ShiftedHom T.obj₂ ((singleFunctor 𝒜 0).obj S.X₂) (1 : ℤ))
-    (e₁ : ShiftedHom T.obj₃ ((singleFunctor 𝒜 0).obj S.X₃) (1 : ℤ))
-    (h₁ : T.mor₁ ≫ e₂ = γ ≫ ((singleFunctor 𝒜 0).map S.f)⟦(1 : ℤ)⟧')
-    (h₂ : T.mor₂ ≫ e₁ = e₂ ≫ ((singleFunctor 𝒜 0).map S.g)⟦(1 : ℤ)⟧') :
+    (γ : ShiftedHom T.obj₁ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₁) (1 : ℤ))
+    (e₂ : ShiftedHom T.obj₂ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₂) (1 : ℤ))
+    (e₁ : ShiftedHom T.obj₃ ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj S.X₃) (1 : ℤ))
+    (h₁ : T.mor₁ ≫ e₂ = γ ≫ ((_root_.DerivedCategory.singleFunctor 𝒜 0).map S.f)⟦(1 : ℤ)⟧')
+    (h₂ : T.mor₂ ≫ e₁ = e₂ ≫ ((_root_.DerivedCategory.singleFunctor 𝒜 0).map S.g)⟦(1 : ℤ)⟧') :
     -(ShiftedHom.comp (a := (1 : ℤ)) T.mor₃ γ (show (1 : ℤ) + 1 = 2 by norm_num)) =
       e₁.comp hS.singleδ (show (1 : ℤ) + 1 = 2 by norm_num) := by
   simp only [ShiftedHom.comp]
@@ -143,3 +146,4 @@ public theorem neg_shiftedHom_comp_eq_comp_singleδ
     Preadditive.neg_comp, neg_neg, Category.assoc]
 
 end DerivedCategory
+end Stacks

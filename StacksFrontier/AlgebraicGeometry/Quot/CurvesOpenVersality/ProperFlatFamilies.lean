@@ -74,11 +74,12 @@ directions.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -93,17 +94,17 @@ public abbrev OpenVersalityOf {S : Scheme.{u}} {X : Type vX} [Category.{wX} X]
     (q : X ⥤ Over S) : Prop :=
   ∀ (U : Over S), LocallyOfFiniteType U.hom →
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
-      IsFiniteTypePoint u₀ →
+      AlgebraicGeometry.IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
       ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
         ∀ (u : U.left), u ∈ V.carrier →
-          IsFiniteTypePoint u →
+          AlgebraicGeometry.IsFiniteTypePoint u →
           IsVersalAt U q u x hx
 
 /-- `Deformation.Artin.OpenVersalityOf` is `Deformation.Artin.IsOpenVersality`: the fibredness
 datum the latter carries does not enter the proposition. -/
 public theorem isOpenVersality_iff_openVersalityOf {S : Scheme.{u}} {X : Type vX}
-    [Category.{wX} X] (q : X ⥤ Over S) (hq : q.IsFiberedInGroupoids) :
+    [Category.{wX} X] (q : X ⥤ Over S) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
     IsOpenVersality q hq ↔ OpenVersalityOf q := Iff.rfl
 
 end Deformation.Artin
@@ -189,7 +190,7 @@ private noncomputable def smallerBaseEquivalenceData (B : BigFppfSite.{u}) (S S'
           Over.forget (yoneda.obj (Over.mk g))) ≅
         ((ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
             IsAlgebraicSpace B S hS F)) ⋙
-          OverShriek.relocalizePresheafFunctor g) :=
+          CategoryTheory.OverShriek.relocalizePresheafFunctor g) :=
   ⟨spacesOverSmallerBaseEquivalence B S S' hS hS' g,
     spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g⟩
 
@@ -198,14 +199,14 @@ private noncomputable def smallerBaseEquivalenceData (B : BigFppfSite.{u}) (S S'
 local instance schemeCutoff_isClosedUnderIsomorphisms
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) where
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) where
   of_iso {X Y} e h := by rwa [← Scheme.size_congr e]
 
 /-- Schemes of size below the cutoff of `B` form a property closed under pullbacks. -/
 local instance schemeCutoff_isClosedUnderPullbacks
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
@@ -666,3 +667,4 @@ end CurvesVersality
 end AlgebraicGeometry
 
 end
+end Stacks

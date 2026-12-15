@@ -143,8 +143,8 @@ binders of `Stacks.Cohomology.PerfectPushforward.tensorStructureComplexIso`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open StrictlyPerfect
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -198,11 +198,11 @@ public def derivedTensorDerivedTildeIsoOfKFlatStandard (R : CommRingCat.{u})
   ((specDerivedTensor R).mapIso
       ((tilde.functor R).mapDerivedCategoryFactors.app P)).app _ ≪≫
     ((specDerivedTensor R).obj
-        (DerivedCategory.Q.obj (tildeComplexMod P))).mapIso
+        (DerivedCategory.Q.obj (AlgebraicGeometry.tildeComplexMod P))).mapIso
       ((tilde.functor R).mapDerivedCategoryFactors.app P') ≪≫
     (Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).comparison _ _
-      (kFlat_tilde P hP) (kFlat_tilde P' hP') ≪≫
-    DerivedCategory.Q.mapIso (affineTensorComplexIso R P P').val.symm ≪≫
+      (AlgebraicGeometry.kFlat_tilde P hP) (AlgebraicGeometry.kFlat_tilde P' hP') ≪≫
+    DerivedCategory.Q.mapIso (AlgebraicGeometry.affineTensorComplexIso R P P').val.symm ≪≫
     ((tilde.functor R).mapDerivedCategoryFactors.app (P ⊗ P')).symm
 
 /-- **The derived tensor product of two derived sheafifications is a derived sheafification**, at
@@ -257,7 +257,7 @@ public theorem isQuasicoherent_homology_specDerivedTensor (R : CommRingCat.{u})
       ((specDerivedTensor R).obj
         ((tilde.functor R).mapDerivedCategory.obj M)).mapIso eN.symm ≪≫ eW
   exact isQuasicoherent_homology_of_iso e i
-    (isQuasicoherent_homology_mapDerivedCategory_obj R W i)
+    (AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj R W i)
 
 /-! ### The derived pushforward along a closed embedding, computed termwise -/
 
@@ -461,7 +461,7 @@ variable {R S : CommRingCat.{u}} (f : R ⟶ S)
 /-- The ringed site of the opens of `Spec R`. The unit of the derived tensor product of
 [Stacks, Tag 06YU] is stated over a ringed site, and this is the one whose sheaf of rings is
 `𝒪_{Spec R}`. -/
-public abbrev specRingedSite (R : CommRingCat.{u}) : RingedSite.{u, u, u} :=
+public abbrev specRingedSite (R : CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} :=
   Stacks.Cohomology.SpaceInverseSystems.ringedSiteOfSpace (Spec R).toRingedSpace
 
 /-- **The unit of the derived tensor product on `Spec R`:** `𝒪_{Spec R}[0] ⊗ᴸ A ≅ A`, with the

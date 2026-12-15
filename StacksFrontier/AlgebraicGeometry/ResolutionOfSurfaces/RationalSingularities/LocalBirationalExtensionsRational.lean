@@ -58,28 +58,30 @@ Mayer–Vietoris in place of the first conclusion of [Stacks, Tag 0AXF] and flat
 * [Stacks Project, Tag 0B3X](https://stacks.math.columbia.edu/tag/0B3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GlueingNearPoint
 
 /-- The ideal sheaf on `Spec A` of a nonzero ideal of a domain is nonzero. -/
 theorem ofIdealTop_ne_bot {A : Type u} [CommRing A] {J : Ideal A} (hJ : J ≠ ⊥) :
-    Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom J) ≠ ⊥ := by
-  have hinj : Function.Injective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom J) ≠ ⊥ := by
+  have hinj : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
     (ConcreteCategory.bijective_of_isIso _).1
   intro h
   have htop := congrArg
-    (fun I : (Spec (CommRingCat.of A)).IdealSheafData =>
-      I.ideal ⟨⊤, isAffineOpen_top (Spec (CommRingCat.of A))⟩) h
-  have hbot : Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom J = ⊥ := by
-    simpa [Scheme.IdealSheafData.ofIdealTop_ideal] using htop
+    (fun I : (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData =>
+      I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of A))⟩) h
+  have hbot : Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom J = ⊥ := by
+    simpa [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal] using htop
   exact hJ ((Ideal.map_eq_bot_iff_of_injective hinj).mp hbot)
 
 /-- **Stacks Project, Tag 0BG0.** Let `(A, 𝔪)` be a two-dimensional local normal Nagata domain
@@ -99,42 +101,42 @@ theorem definesRationalSingularity_of_essFiniteType (A B : Type u) [CommRing A] 
   obtain ⟨J, t, ht, ht0, hint, P, hP, ⟨eB⟩⟩ :=
     Stacks.Blowup.exists_affineBlowup_localization_of_essFiniteType A B K hN hft
   have hJ : J ≠ ⊥ := fun h => ht0 (by rw [h] at ht; exact (Submodule.mem_bot A).mp ht)
-  set ℐ := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom J) with hℐ
+  set ℐ := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom J) with hℐ
   have hℐ0 : ℐ ≠ ⊥ := ofIdealTop_ne_bot hJ
   have : IsNoetherianRing (CommRingCat.of A) := ‹IsNoetherianRing A›
-  have : IsIntegral (blowUp ℐ) := isIntegral_blowUp _ hℐ0
+  have : AlgebraicGeometry.IsIntegral (blowUp ℐ) := isIntegral_blowUp _ hℐ0
   have hX₀ := finite_irreducibleComponents_blowUp_spec A ℐ
-  have : IsFinite (Scheme.normalization (blowUp ℐ) hX₀) :=
+  have : AlgebraicGeometry.IsFinite (Scheme.normalization (blowUp ℐ) hX₀) :=
     Scheme.isFinite_normalization
       (isNagataScheme_of_locallyOfFiniteType (blowUpToBase ℐ)
         (isNagataScheme_spec_of_isNagataRing A hN)) hX₀
   let X := Scheme.normalizationScheme (blowUp ℐ) hX₀
   let ν : X ⟶ blowUp ℐ := Scheme.normalization (blowUp ℐ) hX₀
-  let f : X ⟶ Spec (.of A) := ν ≫ blowUpToBase ℐ
+  let f : X ⟶ AlgebraicGeometry.Spec (.of A) := ν ≫ blowUpToBase ℐ
   have hf : IsModification f :=
     ⟨(Scheme.isBirational_normalization _ _).comp (isBirational_blowUpToBase _ hℐ0),
       inferInstance, inferInstance⟩
   have : IsNormal X := Scheme.isNormal_normalizationScheme _ _
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   obtain ⟨e⟩ := Stacks.Blowup.nonempty_over_iso_blowUpToBase (R := A) (K := J)
-  let j : Spec (CommRingCat.of (affineBlowup J t)) ⟶ blowUp ℐ :=
+  let j : AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t)) ⟶ blowUp ℐ :=
     Stacks.Blowup.specAffineBlowupι J t ht ≫ e.hom.left
   have hei : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
-  have heo : IsOpenImmersion e.hom.left := @IsOpenImmersion.of_isIso _ _ e.hom.left hei
-  have : IsOpenImmersion j :=
-    @IsOpenImmersion.comp _ _ _ (Stacks.Blowup.specAffineBlowupι J t ht) e.hom.left _ heo
+  have heo : AlgebraicGeometry.IsOpenImmersion e.hom.left := @AlgebraicGeometry.IsOpenImmersion.of_isIso _ _ e.hom.left hei
+  have : AlgebraicGeometry.IsOpenImmersion j :=
+    @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ (Stacks.Blowup.specAffineBlowupι J t ht) e.hom.left _ heo
   have : IsDomain (affineBlowup J t) :=
     Function.Injective.isDomain ((Stacks.Blowup.awayToFractionField (K := K) t ht0).toRingHom.comp
       (affineBlowup J t).val.toRingHom)
       ((Stacks.Blowup.awayToFractionField_injective t ht0).comp Subtype.val_injective)
   let W : (blowUp ℐ).Opens := j.opensRange
   have hW : IsNormal W.toScheme := by
-    have : IsNormal (Spec (CommRingCat.of (affineBlowup J t))) :=
+    have : IsNormal (AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t))) :=
       isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed _)
-    exact isNormal_of_iso (Scheme.Hom.isoOpensRange j).symm
+    exact isNormal_of_iso (AlgebraicGeometry.Scheme.Hom.isoOpensRange j).symm
   have hiso : IsIso (ν ∣_ W) := Scheme.isIso_normalization_restrict_of_isNormal _ hX₀ W hW
-  let p₀ : Spec (CommRingCat.of (affineBlowup J t)) := ⟨P, hP⟩
+  let p₀ : AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t)) := ⟨P, hP⟩
   have hx₀W : j p₀ ∈ W := ⟨p₀, rfl⟩
   obtain ⟨x', hx'⟩ : ∃ x' : (ν ⁻¹ᵁ W).toScheme, (ν ∣_ W) x' = ⟨j p₀, hx₀W⟩ :=
     (ν ∣_ W).surjective _
@@ -142,24 +144,24 @@ theorem definesRationalSingularity_of_essFiniteType (A B : Type u) [CommRing A] 
   have hxW : x ∈ ν ⁻¹ᵁ W := x'.property
   have hx : ν x = j p₀ := by
     have h := congrArg Subtype.val hx'
-    rwa [morphismRestrict_base_coe] at h
+    rwa [AlgebraicGeometry.morphismRestrict_base_coe] at h
   have hνst : IsIso (ν.stalkMap x) := isIso_stalkMap_of_isIso_morphismRestrict ν hiso hxW
   let eStalk : ↥(X.presheaf.stalk x) ≃+* B := by
     let : Algebra (affineBlowup J t)
-        ((Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀) :=
-      StructureSheaf.stalkAlgebra _ p₀
+        ((AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra _ p₀
     have : IsLocalization.AtPrime
-        ((Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀) P :=
-      StructureSheaf.IsLocalization.to_stalk _ p₀
+        ((AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀) P :=
+      AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk _ p₀
     let e₁ : Localization.AtPrime P ≃+*
-        (Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀ :=
+        (AlgebraicGeometry.Spec (CommRingCat.of (affineBlowup J t))).presheaf.stalk p₀ :=
       (IsLocalization.algEquiv P.primeCompl (Localization.AtPrime P) _).toRingEquiv
     let e₂ := (asIso (j.stalkMap p₀)).commRingCatIsoToRingEquiv
     let e₃ := ((blowUp ℐ).presheaf.stalkCongr (Inseparable.of_eq hx)).commRingCatIsoToRingEquiv
     let e₄ := (asIso (ν.stalkMap x)).commRingCatIsoToRingEquiv
     exact ((e₄.symm.trans e₃).trans (e₂.trans e₁.symm)).trans eB.symm
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   have hdimX : topologicalKrullDim X = 2 := by
     rw [hf.1.topologicalKrullDim_eq_of_isClosedMap f.isClosedMap]
     change topologicalKrullDim (PrimeSpectrum A) = 2
@@ -181,3 +183,4 @@ theorem definesRationalSingularity_of_essFiniteType (A B : Type u) [CommRing A] 
 end AlgebraicGeometry
 
 end
+end Stacks

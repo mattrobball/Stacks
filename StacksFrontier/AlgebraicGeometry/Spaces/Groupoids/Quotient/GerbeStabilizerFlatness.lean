@@ -38,22 +38,24 @@ the presheaf of arrows from `a` to `a` is flat and locally of finite presentatio
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of scheme morphisms read on étale charts passes to base changes between algebraic
 spaces**, when it is étale local on the source and target and stable under base change: for a
 cartesian square of presheaves all of whose corners are algebraic spaces, if the property holds
 on every étale chart of `f` then it holds on every étale chart of its base change `p`. -/
 theorem holdsOnEveryEtaleChart_of_isPullback_of_isAlgebraicSpace
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange]
     {W X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y}
     {f : X ⟶ Y} (sq : IsPullback p q g f) (hW : IsAlgebraicSpace B S hS W)
@@ -75,10 +77,11 @@ theorem holdsOnEveryEtaleChart_of_isPullback_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- For points `a` over `T` and `a' = h ≫ a` over `T'` of the object space, the presheaf of
@@ -196,7 +199,7 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
   have hU := G.objects.property
   have hR := G.arrows.property
   let π := pullback.lift G.source.hom G.target.hom hq
-  have hR' : IsAlgebraicSpace C S hS (pullback q q) :=
+  have hR' : IsAlgebraicSpace C S hS (Limits.pullback q q) :=
     isAlgebraicSpace_pullback C S hS q q hU hU hZ
   have hπ₁ : π ≫ pullback.fst q q = G.source.hom := pullback.lift_fst _ _ _
   have hπ₂ : π ≫ pullback.snd q q = G.target.hom := pullback.lift_snd _ _ _
@@ -206,7 +209,7 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
     isLocallyOfFinitePresentation_of_comp_of_locallySurjective C S hS hR hR' hU π _
       (by rwa [hπ₁]) hπ
   have hp₁S : Space.IsSurjective C S hS (pullback.fst q q) := by
-    let δ : G.objects.obj ⟶ pullback q q := pullback.lift (𝟙 _) (𝟙 _) rfl
+    let δ : G.objects.obj ⟶ Limits.pullback q q := pullback.lift (𝟙 _) (𝟙 _) rfl
     have hδ : δ ≫ pullback.fst q q = 𝟙 _ := pullback.lift_fst _ _ _
     intro x
     refine ⟨pointsMap C S hS _ δ x, ?_⟩
@@ -215,7 +218,7 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
   obtain ⟨U₀, e, hes, hee⟩ := hR'.exists_atlas
   obtain ⟨V₀, f, hfF, hfL, hfS, r, hr⟩ := exists_single_fppf_lift_of_isLocallySurjective C S hS
     hR.isSheaf hR'.isSheaf π hπ U₀ (yonedaEquiv e)
-  let v : yoneda.obj V₀ ⟶ pullback q q := yoneda.map f ≫ e
+  let v : yoneda.obj V₀ ⟶ Limits.pullback q q := yoneda.map f ≫ e
   let σ : yoneda.obj V₀ ⟶ G.arrows.obj := yonedaEquiv.symm r
   have hσ : σ ≫ π = v := by
     apply yonedaEquiv.injective
@@ -235,7 +238,7 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
         LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget f hfL)
       (isLocallyOfFinitePresentation_of_isEtale C S hS heEt)
   have := Space.inverseImage_isStableUnderBaseChange C S hS
-    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@Surjective.{u}))
+    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective.{u}))
   have hvS : Space.IsSurjective C S hS v :=
     isSurjective_comp C S hS
       (isSurjective_of_presheafSurjective C S hS _ (MorphismProperty.relative_map hfS))
@@ -244,7 +247,7 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
   let b : yoneda.obj V₀ ⟶ G.objects.obj := σ ≫ G.target.hom
   have hvw : v ≫ pullback.fst q q = w := by rw [← hσ, Category.assoc, hπ₁]
   have hvb : v ≫ pullback.snd q q = b := by rw [← hσ, Category.assoc, hπ₂]
-  let Y := pullback w G.source.hom
+  let Y := Limits.pullback w G.source.hom
   let yF : Y ⟶ yoneda.obj V₀ := pullback.fst w G.source.hom
   let yS : Y ⟶ G.arrows.obj := pullback.snd w G.source.hom
   have hYw : yF ≫ w = yS ≫ G.source.hom := pullback.condition
@@ -253,10 +256,10 @@ theorem isFlat_stabilizer_id_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒ
     (IsPullback.of_hasPullback w G.source.hom) hY hR hV hU ⟨hsF, hsL⟩
   have hcondY : (yF ≫ w) ≫ q = (yS ≫ G.target.hom) ≫ q := by
     rw [hYw, Category.assoc, Category.assoc, hq]
-  let y' : Y ⟶ pullback q q := pullback.lift (yF ≫ w) (yS ≫ G.target.hom) hcondY
+  let y' : Y ⟶ Limits.pullback q q := pullback.lift (yF ≫ w) (yS ≫ G.target.hom) hcondY
   have hy'₁ : y' ≫ pullback.fst q q = yF ≫ w := pullback.lift_fst _ _ _
   have hy'₂ : y' ≫ pullback.snd q q = yS ≫ G.target.hom := pullback.lift_snd _ _ _
-  let Zs := pullback y' v
+  let Zs := Limits.pullback y' v
   let zF : Zs ⟶ Y := pullback.fst y' v
   let zS : Zs ⟶ yoneda.obj V₀ := pullback.snd y' v
   have hZv : zF ≫ y' = zS ≫ v := pullback.condition
@@ -367,10 +370,11 @@ theorem isFlat_stabilizer_of_isLocallySurjective {Z : (BigFppfOver C S hS)ᵒᵖ
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- **For a quotient stack which is a gerbe over an algebraic space `Y`, the arrows cover the
@@ -379,7 +383,7 @@ related pairs.** Let `Φ : [U/R] ⟶ Y` make `[U/R]` a gerbe over an algebraic s
 is a surjection of fppf sheaves. -/
 theorem isLocallySurjective_of_isGerbeOver_restrictedMorphism {Y : AlgebraicSpaces C S hS}
     (Φ : quotientStack G ⥤ᵇ (fibredCategory C S hS Y.obj).val)
-    (hΦ : IsGerbeOver (BigFppfOver.topology C S hS) (fibredCategory C S hS Y.obj).val.p
+    (hΦ : CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS) (fibredCategory C S hS Y.obj).val.p
       Φ.toFunctor)
     (hq : G.source.hom ≫ (restrictedMorphism G Φ).hom =
       G.target.hom ≫ (restrictedMorphism G Φ).hom) :
@@ -388,7 +392,7 @@ theorem isLocallySurjective_of_isGerbeOver_restrictedMorphism {Y : AlgebraicSpac
   let ψ := (restrictedMorphism G Φ).hom
   let r := (fibredCategory C S hS Y.obj).val.p
   let p := (quotientStack G).p
-  have hp : p.IsFiberedInGroupoids := isFiberedInGroupoids_quotientStack G
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := isFiberedInGroupoids_quotientStack G
   have hΦw : Φ.toFunctor ⋙ r = p := Φ.w
   have hspec := restrictedMorphism_spec G Φ
   have himage : ∀ (T : BigFppfOver C S hS) (a : G.objects.obj.obj (op T)),
@@ -409,7 +413,7 @@ theorem isLocallySurjective_of_isGerbeOver_restrictedMorphism {Y : AlgebraicSpac
         (fibredCategory C S hS G.objects.obj).val.obj) ⟶ ⟨T, Discrete.mk a⟩ := ⟨i, eqToHom rfl⟩
     have h : (fibredCategory C S hS G.objects.obj).val.p.IsHomLift i φ :=
       IsHomLift.map (fibredCategory C S hS G.objects.obj).val.p φ
-    exact Functor.isHomLift_map_of_comp_eq (quotientStackProjection G).w i φ
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (quotientStackProjection G).w i φ
   let lift := pullback.lift G.source.hom G.target.hom hq
   refine ⟨?_⟩
   intro T x
@@ -449,7 +453,7 @@ theorem isLocallySurjective_of_isGerbeOver_restrictedMorphism {Y : AlgebraicSpac
   let rr := G.toGroupoidInFunctors.evaluationArrowEquiv (op V) a' b' (hff.preimage βf)
   refine ⟨rr.val, ?_⟩
   have hmor : yonedaEquiv.symm (lift.app (op V) rr.val) =
-      yonedaEquiv.symm ((pullback ψ ψ).map i.op x) := by
+      yonedaEquiv.symm ((Limits.pullback ψ ψ).map i.op x) := by
     rw [← yonedaEquiv_symm_naturality_right V lift rr.val, yonedaEquiv_symm_map]
     apply pullback.hom_ext
     · simp only [Category.assoc, lift, pullback.lift_fst]
@@ -467,3 +471,4 @@ theorem isLocallySurjective_of_isGerbeOver_restrictedMorphism {Y : AlgebraicSpac
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

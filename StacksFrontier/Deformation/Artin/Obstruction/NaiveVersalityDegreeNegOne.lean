@@ -80,7 +80,8 @@ how [Stacks, Tag 07YM] presents the affine open, and the change of deformation b
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -94,13 +95,13 @@ section VersalDegreeNegOne
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
   [IsNoetherianRing Λ] [IsNoetherianRing A] [Algebra.FiniteType Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (CommRingCat.of A) ⟶ S) (hA : B.Contains (Spec (CommRingCat.of A)))
   (baseMap : Spec (CommRingCat.of Λ) ⟶ S) [Mono baseMap]
   (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 variable (E : DerivedCategory (ModuleCat.{u} A))
   (hE : (DerivedCategory.TStructure.t (C := ModuleCat.{u} A)).minus E)
   (ξ : E ⟶ derivedNaiveCotangentComplex Λ A)
@@ -140,7 +141,7 @@ public theorem surjective_derivedTensorFibre_neg_one_of_isVersalAt
     (congrArg (Over.post B.inclusion).obj hx).trans rfl
   have : u₀.asIdeal.IsMaximal :=
     AlgebraicGeometry.isMaximal_asIdeal_of_isClosed_singleton hclosed
-  have : Algebra.FiniteType A u₀.asIdeal.ResidueField := u₀.asIdeal.finiteType_residueField
+  have : Algebra.FiniteType A u₀.asIdeal.ResidueField := (Ideal.finiteType_residueField u₀.asIdeal)
   by_contra hξ
   -- Stacks 07YL: the square-zero extension that kills `ξ`
   obtain ⟨A', _, _, _, _, hsurj, hsq, _, hcomp, ⟨eI⟩, hbij, hkill⟩ :=
@@ -163,9 +164,9 @@ public theorem surjective_derivedTensorFibre_neg_one_of_isVersalAt
   have hlift : schemeMap (p ⋙ Over.post B.inclusion) hxS hx'S wlift.val.hom =
       Spec.map (CommRingCat.ofHom (algebraMap A' A)) := by
     rw [schemeMap_lift_hom B S hS p hx D.arrow wlift hxS hx'S rfl rfl]
-    change 𝟙 ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) ≫
-        (BigFppfOver.toScheme B S hS).map D.arrow ≫
-        𝟙 ((BigFppfOver.toScheme B S hS).obj (Over.mk D.toS' : BigFppfOver B S hS)) =
+    change 𝟙 ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) ≫
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map D.arrow ≫
+        𝟙 ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Over.mk D.toS' : AlgebraicGeometry.BigFppfOver B S hS)) =
       Spec.map (CommRingCat.ofHom (algebraMap A' A))
     rw [Category.id_comp, Category.comp_id]
     exact D.arrow_spec
@@ -212,3 +213,4 @@ public theorem surjective_derivedTensorFibre_neg_one_of_isVersalAt
 end VersalDegreeNegOne
 
 end Deformation.Artin
+end Stacks

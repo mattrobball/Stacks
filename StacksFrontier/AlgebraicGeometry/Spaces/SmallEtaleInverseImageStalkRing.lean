@@ -105,9 +105,10 @@ arbitrary rather than taken in `Type (u + 1)`, which is what the ring-valued cas
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v v' uC uD uA vA u
@@ -154,7 +155,7 @@ theorem piReindex_id {ι : Type w} (M : A) : piReindex (id : ι → ι) M = 𝟙
 /-- The map of products of copies of one object induced by a morphism of that object. -/
 noncomputable def piValueMap (ι : Type w) {M N : A} (k : M ⟶ N) :
     (∏ᶜ fun _ : ι => M) ⟶ (∏ᶜ fun _ : ι => N) :=
-  Pi.map (β := ι) (f := fun _ => M) (g := fun _ => N) fun _ => k
+  Limits.Pi.map (β := ι) (f := fun _ => M) (g := fun _ => N) fun _ => k
 
 /-- The `a`-th projection of `piValueMap ι k` is the `a`-th projection followed by `k`. -/
 @[reassoc (attr := simp)]
@@ -172,6 +173,7 @@ theorem piReindex_comp_piValueMap {ι κ : Type w} (p : κ → ι) {M N : A} (k 
 end CategoryTheory.Limits
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type uC} [Category.{v} C] {D : Type uD} [Category.{v'} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -186,47 +188,47 @@ def skyscraperPushforwardPresheafIso (M : A) :
     ((u.sheafPushforwardContinuous A J K).obj (Φ.skyscraperSheaf M)).obj ≅
       (Ψ.skyscraperSheaf M).obj where
   hom :=
-    { app V := piReindex (fun y => e.inv.app V.unop y) M
+    { app V := Limits.piReindex (fun y => e.inv.app V.unop y) M
       naturality := by
         intro V W g
-        change piReindex (fun z => Φ.fiber.map (u.map g.unop) z) M ≫
-            piReindex (fun y => e.inv.app W.unop y) M =
-          piReindex (fun y => e.inv.app V.unop y) M ≫
-            piReindex (fun z => Ψ.fiber.map g.unop z) M
-        rw [piReindex_comp, piReindex_comp]
-        exact congrArg (fun p => piReindex p M)
+        change Limits.piReindex (fun z => Φ.fiber.map (u.map g.unop) z) M ≫
+            Limits.piReindex (fun y => e.inv.app W.unop y) M =
+          Limits.piReindex (fun y => e.inv.app V.unop y) M ≫
+            Limits.piReindex (fun z => Ψ.fiber.map g.unop z) M
+        rw [Limits.piReindex_comp, Limits.piReindex_comp]
+        exact congrArg (fun p => Limits.piReindex p M)
           (congrArg (fun k => (ConcreteCategory.hom k : _ → _))
             (e.inv.naturality g.unop)).symm }
   inv :=
-    { app V := piReindex (fun y => e.hom.app V.unop y) M
+    { app V := Limits.piReindex (fun y => e.hom.app V.unop y) M
       naturality := by
         intro V W g
-        change piReindex (fun z => Ψ.fiber.map g.unop z) M ≫
-            piReindex (fun y => e.hom.app W.unop y) M =
-          piReindex (fun y => e.hom.app V.unop y) M ≫
-            piReindex (fun z => Φ.fiber.map (u.map g.unop) z) M
-        rw [piReindex_comp, piReindex_comp]
-        exact congrArg (fun p => piReindex p M)
+        change Limits.piReindex (fun z => Ψ.fiber.map g.unop z) M ≫
+            Limits.piReindex (fun y => e.hom.app W.unop y) M =
+          Limits.piReindex (fun y => e.hom.app V.unop y) M ≫
+            Limits.piReindex (fun z => Φ.fiber.map (u.map g.unop) z) M
+        rw [Limits.piReindex_comp, Limits.piReindex_comp]
+        exact congrArg (fun p => Limits.piReindex p M)
           (congrArg (fun k => (ConcreteCategory.hom k : _ → _))
             (e.hom.naturality g.unop)).symm }
   hom_inv_id := by
     refine NatTrans.ext (funext fun V => ?_)
-    change piReindex (fun y => e.inv.app V.unop y) M ≫
-        piReindex (fun y => e.hom.app V.unop y) M = 𝟙 _
-    rw [piReindex_comp]
-    refine Eq.trans (congrArg (fun p => piReindex p M)
+    change Limits.piReindex (fun y => e.inv.app V.unop y) M ≫
+        Limits.piReindex (fun y => e.hom.app V.unop y) M = 𝟙 _
+    rw [Limits.piReindex_comp]
+    refine Eq.trans (congrArg (fun p => Limits.piReindex p M)
       (congrArg (fun k => (ConcreteCategory.hom k : _ → _))
         (NatTrans.congr_app e.hom_inv_id V.unop))) ?_
-    exact piReindex_id M
+    exact Limits.piReindex_id M
   inv_hom_id := by
     refine NatTrans.ext (funext fun V => ?_)
-    change piReindex (fun y => e.hom.app V.unop y) M ≫
-        piReindex (fun y => e.inv.app V.unop y) M = 𝟙 _
-    rw [piReindex_comp]
-    refine Eq.trans (congrArg (fun p => piReindex p M)
+    change Limits.piReindex (fun y => e.hom.app V.unop y) M ≫
+        Limits.piReindex (fun y => e.inv.app V.unop y) M = 𝟙 _
+    rw [Limits.piReindex_comp]
+    refine Eq.trans (congrArg (fun p => Limits.piReindex p M)
       (congrArg (fun k => (ConcreteCategory.hom k : _ → _))
         (NatTrans.congr_app e.inv_hom_id V.unop))) ?_
-    exact piReindex_id M
+    exact Limits.piReindex_id M
 
 /-- The direct image along a continuous functor of sites of the skyscraper at a point of the
 target site is the skyscraper at a point of the source site whose fibre functor the restricted
@@ -245,9 +247,9 @@ def skyscraperPushforwardIso :
         (fullyFaithfulSheafToPresheaf J A).map_preimage,
         (fullyFaithfulSheafToPresheaf J A).map_preimage]
       refine NatTrans.ext (funext fun V => ?_)
-      change piValueMap _ k ≫ piReindex (fun y => e.inv.app V.unop y) N =
-        piReindex (fun y => e.inv.app V.unop y) M ≫ piValueMap _ k
-      exact (piReindex_comp_piValueMap _ k).symm)
+      change Limits.piValueMap _ k ≫ Limits.piReindex (fun y => e.inv.app V.unop y) N =
+        Limits.piReindex (fun y => e.inv.app V.unop y) M ≫ Limits.piValueMap _ k
+      exact (Limits.piReindex_comp_piValueMap _ k).symm)
 
 /-- Every projection of the skyscraper comparison is a projection: the component at a lift `y`
 of the point of the source site is the component at the lift of the point of the target site
@@ -261,7 +263,7 @@ theorem skyscraperPushforwardIso_hom_app_π (M : A) (V : C) (y : Ψ.fiber.obj V)
       (skyscraperPushforwardPresheafIso Φ Ψ u e M).hom :=
     (fullyFaithfulSheafToPresheaf J A).map_preimage _
   rw [h]
-  exact piReindex_π _ M y
+  exact Limits.piReindex_π _ M y
 
 /-- **The transpose skyscraper comparison on sections.**  The comparison of the direct image of
 the skyscraper at a point of the target site with the skyscraper at a point of the source site,
@@ -350,8 +352,9 @@ theorem comapSkyscraperPushforward_hom_app_π [HasColimitsOfSize.{w, w} A]
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### The ring-level direct-image comparison, factor by factor
@@ -717,7 +720,7 @@ def spacesBaseChangeSkyscraperRingIso :
   set Px := spacesEtaleSitePoint x with hPx
   set Py := spacesEtaleSitePoint (geometricPointMap f.hom x) with hPy
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SpacesEtale.isTerminal_idObj B S hS Y)
       (isTerminal_spacesBaseChange_idObj B S hS f)
   letI : HasFiniteLimits (SpacesEtale B S hS Y) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -728,11 +731,11 @@ def spacesBaseChangeSkyscraperRingIso :
   let efib : u ⋙ Px.fiber ≅ Py.fiber := spacesBaseChangeFiberIso B S hS f x
   haveI : InitiallySmall.{u} (u ⋙ Px.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   exact Px.skyscraperSheafFunctorCompSheafPushforwardContinuous u hcover CommRingCat.{u} ≪≫
     Adjunction.rightAdjointUniq
       ((Px.comap u hcover).skyscraperSheafAdjunction.ofNatIsoLeft
-        (Point.sheafFiberIsoOfFiberIso (Px.comap u hcover) Py efib))
+        (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (Px.comap u hcover) Py efib))
       Py.skyscraperSheafAdjunction
 
 /-- The direct image of sheaves of commutative rings along the canonical morphism of small étale
@@ -789,7 +792,7 @@ theorem spacesBaseChangeSkyscraperRingIso_hom_app_π (M : CommRingCat.{u})
         ((spacesBaseChangeFiberIso B S hS f x).inv.app V v) := by
   have := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) (spacesBaseChange B S hS f).functor :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal _
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal _
       (SpacesEtale.isTerminal_idObj B S hS Y)
       (isTerminal_spacesBaseChange_idObj B S hS f)
   have : HasFiniteLimits (SpacesEtale B S hS Y) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -803,11 +806,12 @@ theorem spacesBaseChangeSkyscraperRingIso_hom_app_π (M : CommRingCat.{u})
   have : InitiallySmall.{u}
       ((spacesBaseChange B S hS f).functor ⋙ (spacesEtaleSitePoint x).fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
-  exact Point.comapSkyscraperPushforward_hom_app_π (spacesEtaleSitePoint x)
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
+  exact CategoryTheory.GrothendieckTopology.Point.comapSkyscraperPushforward_hom_app_π (spacesEtaleSitePoint x)
     (spacesEtaleSitePoint (geometricPointMap f.hom x)) (spacesBaseChange B S hS f).functor
     (CoverPreserving.of_isContinuous _ _ _) (spacesBaseChangeFiberIso B S hS f x) M V v
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

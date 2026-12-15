@@ -35,8 +35,8 @@ tagged statements are in `TorsionSheavesCurves/CurveCohomologyTheorem.lean`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -62,12 +62,12 @@ variable (X : Scheme.{u})
 site. -/
 instance preservesSheafification_etaleUlift :
     X.smallEtaleTopology.PreservesSheafification AddCommGrpCat.uliftFunctor.{v, u + 1} :=
-  (etaleUlift_properties.{u, u + 1, v} X).1
+  (AlgebraicGeometry.etaleUlift_properties.{u, u + 1, v} X).1
 
 /-- The universe lift of abelian sheaves on the small étale site preserves injective objects. -/
 instance preservesInjectiveObjects_etaleUlift :
     (etaleUlift.{v} X).PreservesInjectiveObjects :=
-  (etaleUlift_properties.{u, u + 1, v} X).2
+  (AlgebraicGeometry.etaleUlift_properties.{u, u + 1, v} X).2
 
 /-- The universe lift of abelian sheaves preserves finite limits. -/
 instance preservesFiniteLimits_etaleUlift : PreservesFiniteLimits (etaleUlift.{v} X) :=
@@ -525,7 +525,7 @@ theorem curveStatements_partial_of_torsionSheafProperty {k : Type u} [Field k] [
     fun _ ↦ IsGrothendieckAbelian.hasExt _
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ := exists_isColimit_etaleUlift_mono F
   choose G hG using fun j ↦ (hD j).2
   have he : ∀ j, (etaleUlift.{v} X).obj (G j) ≅ D.obj j := fun j ↦ (hG j).some

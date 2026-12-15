@@ -36,20 +36,22 @@ constancy of the local dimension of a fibre and equidimensionality of that fibre
 * [Stacks Project, Tag 02FY](https://stacks.math.columbia.edu/tag/02FY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of a morphism locally of finite type is locally of finite type over the residue
 field. -/
 private theorem locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) :
-    LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-  change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (s : S) :
+    AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
   infer_instance
 
 /-- In a cartesian square over a morphism `f` of relative dimension `d`, the fibre of the base
@@ -57,8 +59,8 @@ change has local dimension `d` at every point of its source: the fibre of `f'` t
 the same local dimension as the fibre of `f` through the image of `x'`, and the latter is
 equidimensional of dimension `d`. -/
 private theorem topologicalKrullDimAt_fiber_eq_of_isPullback_of_relativeDimension
-    {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (hsq : IsPullback g' f' f g) [LocallyOfFiniteType f] {d : ℕ}
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (hf : RelativeDimension f d) (x' : X') :
     topologicalKrullDimAt (f'.fiber (f' x')) (f'.asFiber x') = (d : WithBot ℕ∞) := by
   have := locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f (f (g' x'))
@@ -71,12 +73,12 @@ private theorem topologicalKrullDimAt_fiber_eq_of_isPullback_of_relativeDimensio
 an arbitrary base change: every nonempty fibre of the base change has local dimension `d` at each
 of its points, hence is equidimensional of dimension `d`. -/
 @[stacks 02NK "relative dimension d"]
-public theorem RelativeDimension.of_isPullback {X' X S' S : Scheme.{u}} {g' : X' ⟶ X}
+public theorem RelativeDimension.of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
     {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimension f d) :
-    letI : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+    [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimension f d) :
+    letI : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
     RelativeDimension f' d := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
   intro s' hs'
   have hlocal : ∀ w : f'.fiber s', topologicalKrullDimAt (f'.fiber s') w = (d : WithBot ℕ∞) :=
     fun w ↦ (Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f' s' w).symm.trans
@@ -84,9 +86,9 @@ public theorem RelativeDimension.of_isPullback {X' X S' S : Scheme.{u}} {g' : X'
   have := locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f' s'
   refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S'.residueField s') (f'.fiber s')
     (f'.fiberToSpecResidueField s') hlocal, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc : ∀ w : f'.fiber s', localKrullDim (f'.fiber s') w = (d : WithBot ℕ∞) := fun w ↦ by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]; exact hlocal w
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc : ∀ w : f'.fiber s', TopologicalSpace.localKrullDim (f'.fiber s') w = (d : WithBot ℕ∞) := fun w ↦ by
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]; exact hlocal w
   simp_rw [hloc]
   have : Nonempty (f'.fiber s') := hs'
   exact iSup_const
@@ -95,12 +97,12 @@ public theorem RelativeDimension.of_isPullback {X' X S' S : Scheme.{u}} {g' : X'
 Tag 02NJ is preserved by an arbitrary base change, because the local dimension of a fibre is
 unchanged along the square. -/
 @[stacks 02NK "relative dimension at most d"]
-public theorem RelativeDimensionLE.of_isPullback {X' X S' S : Scheme.{u}} {g' : X' ⟶ X}
+public theorem RelativeDimensionLE.of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
     {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) :
-    letI : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+    [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) :
+    letI : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
     RelativeDimensionLE f' d := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
   intro x'
   rw [relativeDimensionLEAt_iff, topologicalKrullDimAt_fiber_eq_of_isPullback hsq x']
   exact hf (g' x')
@@ -108,3 +110,4 @@ public theorem RelativeDimensionLE.of_isPullback {X' X S' S : Scheme.{u}} {g' : 
 end AlgebraicGeometry
 
 end
+end Stacks

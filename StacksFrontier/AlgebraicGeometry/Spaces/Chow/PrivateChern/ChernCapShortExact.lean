@@ -42,21 +42,23 @@ For the total Chern classes the Chern classes vanish above the rank.
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inverse image along a flat morphism carries short exact sequences of modules to short
 exact sequences**: it is right exact, being a left adjoint, and left exact by flatness. -/
-theorem shortExact_map_modulePullback_of_isFlat {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem shortExact_map_modulePullback_of_isFlat {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) (hg : IsFlat B S hS g.hom)
     {T : ShortComplex (Modules.{u, u} B S hS X.obj X.property)} (hT : T.ShortExact) :
     (T.map (modulePullback B S hS g)).ShortExact :=
@@ -178,3 +180,4 @@ theorem totalChernCap_shortExact_of_succ
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

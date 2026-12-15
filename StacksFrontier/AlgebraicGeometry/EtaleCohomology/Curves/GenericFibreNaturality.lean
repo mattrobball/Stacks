@@ -149,7 +149,7 @@ theorem genericFibreToFunctionField_appTop_of_flat_over [AlgebraicGeometry.IsInt
       pullback.fst gV (genericPointInclusion X) ≫ w)
     (a : Γ(pullback g (genericPointInclusion X), ⊤)) :
     genericFibreToFunctionField gV (q.appTop a) =
-      dominantFunctionFieldMap w (genericFibreToFunctionField g a) := by
+      AlgebraicGeometry.dominantFunctionFieldMap w (genericFibreToFunctionField g a) := by
   have hgen : w.base (genericPoint V) = genericPoint U :=
     base_genericPoint_eq_genericPoint_of_flat w
   have hV : (pullback.fst gV (genericPointInclusion X)).base (genericFibrePoint gV) =
@@ -162,9 +162,9 @@ theorem genericFibreToFunctionField_appTop_of_flat_over [AlgebraicGeometry.IsInt
     change w.base ((pullback.fst gV (genericPointInclusion X)).base (genericFibrePoint gV)) = _
     rw [hV, hgen]
   have hisoV := isIso_stalkMap_pullback_fst_genericPointInclusion X gV (genericFibrePoint gV)
-  have hfield : dominantFunctionFieldMap w =
+  have hfield : AlgebraicGeometry.dominantFunctionFieldMap w =
       (eqToHom (congrArg U.presheaf.stalk hgen.symm) ≫ w.stalkMap (genericPoint V)).hom := by
-    rw [dominantFunctionFieldMap,
+    rw [AlgebraicGeometry.dominantFunctionFieldMap,
       Stacks.Chow.stalkMap_eqToHom_eq_cast w (genericPoint V) _ hgen]
   have hgermq : q.appTop ≫ (pullback gV (genericPointInclusion X)).presheaf.germ ⊤
         (genericFibrePoint gV) trivial =

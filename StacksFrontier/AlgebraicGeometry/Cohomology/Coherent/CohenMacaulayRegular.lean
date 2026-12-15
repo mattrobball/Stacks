@@ -65,14 +65,16 @@ finds, and the two transports are
 * [Stacks Project, Tag 01J7](https://stacks.math.columbia.edu/tag/01J7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Depth of a finite free module over a Noetherian local ring -/
 
@@ -160,14 +162,14 @@ private lemma free_of_forall_min_le_depth {R : Type*} [CommRing R] [IsRegularLoc
 
 /-! ### Support of the stalks of a module with full support -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The stalks of a module with full support have full support.** If every stalk of `F` is
 nonzero then, at each point `x`, every prime of `𝒪_{X,x}` lies in the support of `F_x`: the
 prime is the image of a point `y ⤳ x` under `Spec 𝒪_{X,x} ⟶ X` ([Stacks, Tag 01J7]) and the
 localization of `F_x` at it is the stalk `F_y`, which is nonzero. -/
 public theorem support_stalk_eq_univ_of_supp_eq_univ (F : X.Modules) [F.IsQuasicoherent]
-    (hsupp : _root_.SheafOfModules.supp F = Set.univ) (x : X) :
+    (hsupp : SheafOfModules.supp F = Set.univ) (x : X) :
     Module.support (X.presheaf.stalk x) (F.presheaf.stalk x) = Set.univ := by
   rw [Set.eq_univ_iff_forall]
   intro q
@@ -176,12 +178,12 @@ public theorem support_stalk_eq_univ_of_supp_eq_univ (F : X.Modules) [F.IsQuasic
         (IsLocalRing.closedPoint (X.presheaf.stalk y)) = q := by
     have hyx : X.fromSpecStalk x q ⤳ x := by
       have hmem : X.fromSpecStalk x q ∈ Set.range (X.fromSpecStalk x) := ⟨q, rfl⟩
-      rwa [Scheme.range_fromSpecStalk] at hmem
+      rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
     refine ⟨X.fromSpecStalk x q, hyx, (X.fromSpecStalk x).isEmbedding.injective ?_⟩
-    change (Spec.map (X.presheaf.stalkSpecializes hyx) ≫ X.fromSpecStalk x)
+    change (AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes hyx) ≫ X.fromSpecStalk x)
       (IsLocalRing.closedPoint (X.presheaf.stalk (X.fromSpecStalk x q))) = _
-    rw [Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-    exact Scheme.fromSpecStalk_closedPoint
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   let : Algebra (X.presheaf.stalk x) (X.presheaf.stalk y) :=
     (X.presheaf.stalkSpecializes hyx).hom.toAlgebra
   let := Stacks.ModuleStalkSpecialization.stalkModule F x
@@ -194,12 +196,12 @@ public theorem support_stalk_eq_univ_of_supp_eq_univ (F : X.Modules) [F.IsQuasic
     Stacks.ModuleStalkSpecialization.isLocalizedModule_atPrime_stalkSpecializes F hyx
   exact Module.mem_support_iff.mpr ((IsLocalizedModule.iso _
     (Stacks.ModuleStalkSpecialization.stalkSpecializesₗ F hyx)).toEquiv.nontrivial_congr.mpr
-      ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk F y).mp (hsupp ▸ Set.mem_univ y)))
+      ((SheafOfModules.mem_supp_iff_nontrivial_stalk F y).mp (hsupp ▸ Set.mem_univ y)))
 
 /-! ### Tag 0B3K -/
 
 private lemma fiberRank_pos_iff_nontrivial_stalk (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [F.IsFiniteType] (x : X)
+    [Root.SheafOfModules.IsCoherent F] [F.IsFiniteType] (x : X)
     (hfree :
       letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -217,12 +219,12 @@ private lemma fiberRank_pos_iff_nontrivial_stalk (F : X.Modules)
 locally free of positive rank at every point. -/
 @[stacks 0B3K, ega "0 17.3.5" "(i)"]
 public theorem sheafIsCohenMacaulay_and_supp_eq_univ_iff_isFiniteLocallyFree
-    (hX : IsRegular X) (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] :
-    (SheafIsCohenMacaulay X F ∧ _root_.SheafOfModules.supp F = Set.univ) ↔
+    (hX : IsRegular X) (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    (SheafIsCohenMacaulay X F ∧ SheafOfModules.supp F = Set.univ) ↔
       SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F ∧
         ∀ x : X, 0 < Scheme.Modules.fiberRank F x := by
   obtain ⟨hNoeth, hstalk⟩ := ((isRegular_tfae X).out 1 2).mp hX
-  have : IsLocallyNoetherian X := hNoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian X := hNoeth
   have hfp : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   obtain ⟨hqc, hft⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation
@@ -233,7 +235,7 @@ public theorem sheafIsCohenMacaulay_and_supp_eq_univ_iff_isFiniteLocallyFree
   constructor
   · rintro ⟨hCM, hsupp⟩
     have hnt : ∀ x : X, Nontrivial (F.presheaf.stalk x) := fun x =>
-      (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk F x).mp (hsupp ▸ Set.mem_univ x)
+      (SheafOfModules.mem_supp_iff_nontrivial_stalk F x).mp (hsupp ▸ Set.mem_univ x)
     have hfree : ∀ x : X,
         let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
           PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -260,8 +262,9 @@ public theorem sheafIsCohenMacaulay_and_supp_eq_univ_iff_isFiniteLocallyFree
       have : Module.Free (X.presheaf.stalk x) (F.presheaf.stalk x) := hfree x
       exact min_le_depth_of_free (F.presheaf.stalk x) k
     · exact Set.eq_univ_iff_forall.mpr fun x =>
-        (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk F x).mpr (hnt x)
+        (SheafOfModules.mem_supp_iff_nontrivial_stalk F x).mpr (hnt x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

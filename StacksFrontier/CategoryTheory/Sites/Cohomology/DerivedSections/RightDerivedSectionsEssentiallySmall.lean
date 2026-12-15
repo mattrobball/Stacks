@@ -107,7 +107,7 @@ noncomputable section
 
 /-- Postcomposing a degree-zero `Ext`-class with the class of a morphism is, under
 `CategoryTheory.Abelian.Ext.addEquiv₀`, composition of morphisms. -/
-theorem addEquiv₀_comp_mk₀ {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A]
+theorem _root_.Stacks.ModuleSheafCohomology.addEquiv₀_comp_mk₀ {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A]
     {X Y Z : A} (e : Ext X Y 0) (f : Y ⟶ Z) :
     Ext.addEquiv₀ (e.comp (Ext.mk₀ f) (add_zero 0)) = Ext.addEquiv₀ e ≫ f := by
   apply Ext.addEquiv₀.symm.injective
@@ -125,26 +125,26 @@ read in degree-zero `Ext` instead of in `preadditiveCoyoneda`; both `extDeltaFun
 the right derived `δ`-functor of `G` are universal, so [Stacks, Tag 010U] extends the degree-zero
 identification to every degree. -/
 @[sga "3 XXIV 1.13" "more general"]
-theorem nonempty_extFunctorObj_iso_rightDerived_of_extZeroIso
+theorem _root_.Stacks.ModuleSheafCohomology.nonempty_extFunctorObj_iso_rightDerived_of_extZeroIso
     {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A] [EnoughInjectives A]
     (G : A ⥤ AddCommGrpCat.{w}) [G.Additive] [PreservesFiniteLimits G] (X : A)
     (α : extFunctorObj X 0 ≅ G) (n : ℕ) :
     Nonempty (extFunctorObj X n ≅ G.rightDerived n) := by
   let := HasDerivedCategory.standard A
   let := HasDerivedCategory.standard AddCommGrpCat.{w}
-  let : (extDeltaFunctor (𝟭 A) X).IsUniversal :=
-    extDeltaFunctor_isUniversal (𝟭 A) X (by
+  let : (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).IsUniversal :=
+    Stacks.ModuleSheafCohomology.extDeltaFunctor_isUniversal (𝟭 A) X (by
       intro I hI m a
       change Ext X I (m + 1) at a
       exact Ext.eq_zero_of_injective a)
   let : (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).IsUniversal :=
-    DeltaFunctor.isUniversal_of_isZero_injective _ (by
+    Stacks.CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ (by
       intro m I _
       exact Functor.isZero_rightDerived_obj_injective_succ G m I)
-  let e₀ : (extDeltaFunctor (𝟭 A) X).functor 0 ≅
+  let e₀ : (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).functor 0 ≅
       (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).functor 0 :=
     Functor.leftUnitor _ ≪≫ α ≪≫ G.rightDerivedZeroIsoSelf.symm
-  let β := DeltaFunctor.IsUniversal.isoOfIso e₀
+  let β := Stacks.CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso e₀
   exact ⟨(Functor.leftUnitor _).symm ≪≫
     { hom := β.hom.app n
       inv := β.inv.app n

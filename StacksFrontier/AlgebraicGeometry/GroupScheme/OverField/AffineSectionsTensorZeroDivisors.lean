@@ -30,9 +30,10 @@ spectrum of `A ⊗[k] κ` is irreducible, and its local rings are local rings of
 divisors are nilpotent by `AlgebraicGeometry.zeroDivisorsNilpotent_stalk_of_charZero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TensorProduct
+open _root_.CategoryTheory Limits _root_.TensorProduct
 
 universe u
 
@@ -72,25 +73,26 @@ theorem ZeroDivisorsNilpotent.of_isPrime_nilradical {A : Type*} [CommRing A]
   · exact (mem_nilradical.1 (hnil.mem_of_pow_mem n h))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Zero divisors of `A ⊗[k] κ` are nilpotent** when `Spec A` is an open subscheme of a
 geometrically irreducible group scheme `G` over a field `k` of characteristic zero: `Spec (A ⊗ κ)`
 is an open subscheme of the irreducible group scheme `G_κ`. -/
 theorem zeroDivisorsNilpotent_tensor_of_isOpenImmersion (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) [GeometricallyIrreducible G.X.hom]
-    (A : Type u) [CommRing A] [Algebra k A] (j : Spec (CommRingCat.of A) ⟶ G.X.left)
-    [IsOpenImmersion j] (hj : j ≫ G.X.hom = Spec.map (CommRingCat.ofHom (algebraMap k A)))
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) [AlgebraicGeometry.GeometricallyIrreducible G.X.hom]
+    (A : Type u) [CommRing A] [Algebra k A] (j : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ G.X.left)
+    [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ G.X.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
     (κ : Type u) [Field κ] [Algebra k κ] : ZeroDivisorsNilpotent (A ⊗[k] κ) := by
   rcases subsingleton_or_nontrivial (A ⊗[k] κ) with hB | hB
   · exact fun r _ => ⟨1, Subsingleton.elim _ _⟩
-  set fκ := Spec.map (CommRingCat.ofHom (algebraMap k κ))
-  set fA := Spec.map (CommRingCat.ofHom (algebraMap k A))
+  set fκ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ))
+  set fA := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
   have : CharZero κ := charZero_of_injective_algebraMap (algebraMap k κ).injective
-  have : IrreducibleSpace (pullback G.X.hom fκ : Scheme.{u}) :=
-    GeometricallyIrreducible.geometrically_irreducibleSpace (f := G.X.hom) fκ (pullback.fst _ _)
+  have : IrreducibleSpace (Limits.pullback G.X.hom fκ : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.GeometricallyIrreducible.geometrically_irreducibleSpace (f := G.X.hom) fκ (pullback.fst _ _)
       (pullback.snd _ _) (IsPullback.of_hasPullback _ _)
   -- the open immersion `Spec A ×_k Spec κ ⟶ G_κ`
-  let φ : pullback fA fκ ⟶ pullback G.X.hom fκ :=
+  let φ : Limits.pullback fA fκ ⟶ Limits.pullback G.X.hom fκ :=
     pullback.map _ _ _ _ j (𝟙 _) (𝟙 _) (by rw [hj, Category.comp_id]) (by simp)
   have hsq : IsPullback φ (pullback.fst fA fκ) (pullback.fst G.X.hom fκ) j := by
     refine IsPullback.of_right (h₁₂ := pullback.snd G.X.hom fκ) (h₂₂ := G.X.hom) (v₁₃ := fκ)
@@ -100,17 +102,17 @@ theorem zeroDivisorsNilpotent_tensor_of_isOpenImmersion (k : Type u) [Field k] [
       simp only [φ, pullback.map]; exact (pullback.lift_snd _ _ _).trans (Category.comp_id _)
     rw [h1, hj]
     exact (IsPullback.of_hasPullback fA fκ).flip
-  have : IsOpenImmersion φ := MorphismProperty.of_isPullback hsq.flip ‹IsOpenImmersion j›
-  let ψ : Spec (CommRingCat.of (A ⊗[k] κ)) ⟶ pullback G.X.hom fκ :=
-    (pullbackSpecIso k A κ).inv ≫ φ
+  have : AlgebraicGeometry.IsOpenImmersion φ := MorphismProperty.of_isPullback hsq.flip ‹AlgebraicGeometry.IsOpenImmersion j›
+  let ψ : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[k] κ)) ⟶ Limits.pullback G.X.hom fκ :=
+    (AlgebraicGeometry.pullbackSpecIso k A κ).inv ≫ φ
   -- irreducibility
-  have : IrreducibleSpace (Spec (CommRingCat.of (A ⊗[k] κ))) :=
+  have : IrreducibleSpace (AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[k] κ))) :=
     ψ.isOpenEmbedding.irreducibleSpace
   refine ZeroDivisorsNilpotent.of_isPrime_nilradical
     (PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.1 ‹_›) fun Q _ => ?_
-  let x : Spec (CommRingCat.of (A ⊗[k] κ)) := ⟨Q, inferInstance⟩
+  let x : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[k] κ)) := ⟨Q, inferInstance⟩
   refine ZeroDivisorsNilpotent.of_ringEquiv
-    (Spec.stalkIso (CommRingCat.of (A ⊗[k] κ)) x).symm.commRingCatIsoToRingEquiv ?_
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of (A ⊗[k] κ)) x).symm.commRingCatIsoToRingEquiv ?_
   exact ZeroDivisorsNilpotent.of_ringEquiv
     (asIso (ψ.stalkMap x)).symm.commRingCatIsoToRingEquiv
     (zeroDivisorsNilpotent_stalk_of_charZero κ ((GroupScheme.baseChange fκ).obj G) (ψ x))
@@ -120,17 +122,18 @@ geometrically irreducible group scheme `G` over a field `k` of characteristic ze
 extension `κ` of `k`.  The `k`-algebra structure on `Γ(G, U)` is any one whose structure map is
 the composite `k ≅ Γ(Spec k) ⟶ Γ(G, U)` of the structure morphism of `G`. -/
 theorem zeroDivisorsNilpotent_tensor_of_isAffineOpen (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) [GeometricallyIrreducible G.X.hom]
-    {U : G.X.left.Opens} (hU : IsAffineOpen U) [Algebra k Γ(G.X.left, U)]
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) [AlgebraicGeometry.GeometricallyIrreducible G.X.hom]
+    {U : G.X.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) [Algebra k Γ(G.X.left, U)]
     (halg : CommRingCat.ofHom (algebraMap k Γ(G.X.left, U)) =
-      (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ G.X.hom.appLE ⊤ U (by simp))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ G.X.hom.appLE ⊤ U (by simp))
     (κ : Type u) [Field κ] [Algebra k κ] : ZeroDivisorsNilpotent (Γ(G.X.left, U) ⊗[k] κ) := by
   refine zeroDivisorsNilpotent_tensor_of_isOpenImmersion k G Γ(G.X.left, U) hU.fromSpec ?_ κ
-  have h := IsAffineOpen.SpecMap_appLE_fromSpec G.X.hom (isAffineOpen_top _) hU
+  have h := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec G.X.hom (AlgebraicGeometry.isAffineOpen_top _) hU
     (U := ⊤) (V := U) (by simp)
-  rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at h
-  rw [← h, halg, Spec.map_comp]
+  rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv] at h
+  rw [← h, halg, AlgebraicGeometry.Spec.map_comp]
 
 end AlgebraicGeometry
 
 end
+end Stacks

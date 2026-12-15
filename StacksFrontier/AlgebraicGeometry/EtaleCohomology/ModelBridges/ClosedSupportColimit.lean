@@ -43,19 +43,21 @@ degree as a filtered colimit of sheaves supported on closed subschemes contained
 * [Stacks Project, Tag 0F0W](https://stacks.math.columbia.edu/tag/0F0W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stalk at a geometric point of an abelian sheaf on Mathlib's small étale site vanishes
 exactly when the stalk of its restriction to the size-bounded small étale site does, the
 restriction being the inverse of `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
-private theorem isZero_etaleStalk_sheafEquiv_inverse_iff (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+private theorem isZero_etaleStalk_sheafEquiv_inverse_iff (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (t : GeometricPoint X)
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :
     IsZero (etaleStalk B X hX t
@@ -71,8 +73,8 @@ a Noetherian scheme and let `E ⊆ X` be stable under specialization. An abelian
 abelian subsheaves `D i` (the legs `ι i : D i ⟶ G` are monomorphisms), for each of which there is a
 closed subset `W ⊆ E` such that the stalk of `D i` vanishes at every geometric point not lying over
 `W`. -/
-public theorem exists_isFilteredColimit_isClosed_support_smallEtale {X : Scheme.{u}}
-    [IsNoetherian X] (E : Set X) (hE : StableUnderSpecialization E)
+public theorem exists_isFilteredColimit_isClosed_support_smallEtale {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] (E : Set X) (hE : StableUnderSpecialization E)
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : ∀ s : GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∉ E →
       IsZero ((smallEtaleStalkAb s.hom).obj G)) :
@@ -86,7 +88,7 @@ public theorem exists_isFilteredColimit_isClosed_support_smallEtale {X : Scheme.
   let B := BigEtaleSite.containing X
   let hX : B.Contains X := BigEtaleSite.contains_containing X
   let X' : B.Scheme := ⟨X, hX⟩
-  have : IsNoetherian X'.obj := inferInstanceAs (IsNoetherian X)
+  have : AlgebraicGeometry.IsNoetherian X'.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian X)
   let e := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   let : Abelian (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) := sheafIsAbelian
   have hpt : ∀ s : GeometricPoint X,
@@ -125,3 +127,4 @@ public theorem exists_isFilteredColimit_isClosed_support_smallEtale {X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

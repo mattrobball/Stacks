@@ -45,7 +45,7 @@ local instance hasSheafify_etaleModules_laumonKernelTwist (Λ : Type) [CommRing 
 
 section Twist
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ] {m : ℕ}
 
 /-- The pairing `Λ^m × Λ → Λ^m`, `(v, a) ↦ a v`, on the carriers of the matrix and character
@@ -62,12 +62,12 @@ variable {Λ} in
 omit [Finite Λ] in
 /-- The pairing `(v, a) ↦ a v` is equivariant from `Λ^m_σ × Λ_χ` to `Λ^m_{σ ⊗ χ}`. -/
 theorem matrixCharacterSMulBilinear_equivariant
-    (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ)
-    (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup X.obj x)))
-    (χ : EtaleFundamentalGroup X.obj x →* Λˣ)
-    (hχ : IsOpen (χ.ker : Set (EtaleFundamentalGroup X.obj x)))
-    (hσχ : IsOpen ((characterTwist σ χ).ker : Set (EtaleFundamentalGroup X.obj x)))
-    (g : EtaleFundamentalGroup X.obj x)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ)
+    (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Λˣ)
+    (hχ : IsOpen (χ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (hσχ : IsOpen ((characterTwist σ χ).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
     (a : (matrixContinuousModule.{u + 1, u + 1} Λ σ hσ).obj.obj.obj.V)
     (b : (characterContinuousModule Λ χ hχ).obj.obj.obj.V) :
     matrixCharacterSMulBilinear Λ
@@ -87,11 +87,11 @@ theorem matrixCharacterSMulBilinear_equivariant
 representation and of a character is the lisse sheaf of the twisted representation; the pairing
 `(v, a) ↦ a v` is equivariant and onto, and `Λ^m ⊗ Λ ≅ Λ^m`. -/
 def lisseEtaleSheafMatrixTensorCharacterIso
-    (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ)
-    (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup X.obj x)))
-    (χ : EtaleFundamentalGroup X.obj x →* Λˣ)
-    (hχ : IsOpen (χ.ker : Set (EtaleFundamentalGroup X.obj x)))
-    (hσχ : IsOpen ((characterTwist σ χ).ker : Set (EtaleFundamentalGroup X.obj x))) :
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ)
+    (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Λˣ)
+    (hχ : IsOpen (χ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (hσχ : IsOpen ((characterTwist σ χ).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))) :
     (lisseEtaleSheaf B X x Λ).obj (matrixContinuousModule.{u + 1, u + 1} Λ σ hσ) ⊗
         (lisseEtaleSheaf B X x Λ).obj (characterContinuousModule Λ χ hχ) ≅
       (lisseEtaleSheaf B X x Λ).obj
@@ -118,9 +118,9 @@ def lisseEtaleSheafMatrixTensorCharacterIso
 /-- The matrix module of `σ` restricted along a continuous homomorphism `φ` is the matrix module
 of `σ ∘ φ`. -/
 def finiteTypeContinuousModuleResMatrixIso {G : Type (u + 1)} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] (φ : EtaleFundamentalGroup X.obj x →ₜ* G)
+    [IsTopologicalGroup G] (φ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →ₜ* G)
     (σ : G →* GL (Fin m) Λ) (hσ : IsOpen (σ.ker : Set G))
-    (hσφ : IsOpen ((σ.comp φ.toMonoidHom).ker : Set (EtaleFundamentalGroup X.obj x))) :
+    (hσφ : IsOpen ((σ.comp φ.toMonoidHom).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))) :
     (finiteTypeContinuousModuleRes Λ φ).obj (matrixContinuousModule.{u + 1, u + 1} Λ σ hσ) ≅
       matrixContinuousModule.{u + 1, u + 1} Λ (σ.comp φ.toMonoidHom) hσφ :=
   finiteTypeContinuousModuleIsoOfLinearEquiv Λ (LinearEquiv.refl Λ _) fun _ _ => rfl
@@ -130,27 +130,27 @@ end Twist
 section Laumon
 
 variable (k' : Type u) [Field k'] [Fintype k'] (Λ : Type) [CommRing Λ] [Finite Λ]
-  (ψ : AddChar k' Λ) (B : BigEtaleSite.{u})
+  (ψ : AddChar k' Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **The Fourier integrand of a lisse matrix sheaf on Laumon's plane**:
 `pr₁⁻¹ ℱ_σ ⊗ L_ψ(x t) ≅ ℱ_{pr₁^* σ ⊗ ψ(-χ_{x t})}` on `Spec k'[x][t]`, for a representation `σ` of
 `π₁(𝔸¹_x)` on `Λ^m` with open kernel. -/
 theorem nonempty_inverseImage_lisseEtaleSheaf_tensor_artinSchreierLevelSheaf_iso
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (pK : (finiteEtaleFiberFunctor z).obj
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (pK : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k'))
         (Polynomial.C Polynomial.X * Polynomial.X))) {m : ℕ}
-    (σ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) Λ)
-    (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')))))
     (hσ' : IsOpen ((characterTwist
-      (σ.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+      (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
       (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
         (Polynomial.C Polynomial.X * Polynomial.X) ψ z pK)).ker :
-          Set (EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z))) :
+          Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z))) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (laumonFamilyPr₁ k')).obj
         ((lisseEtaleSheaf B (Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
           (z.map (laumonFamilyPr₁ k')) Λ).obj (matrixContinuousModule.{u + 1, u + 1} Λ σ hσ)) ⊗
@@ -164,8 +164,8 @@ theorem nonempty_inverseImage_lisseEtaleSheaf_tensor_artinSchreierLevelSheaf_iso
   have : ConnectedSpace Y.obj :=
     inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial (Polynomial k')))))
   let f : Y ⟶ X := ObjectProperty.homMk (laumonFamilyPr₁ k')
-  let φ := etaleFundamentalGroupMap (laumonFamilyPr₁ k') z
-  have hσφ : IsOpen ((σ.comp φ.toMonoidHom).ker : Set (EtaleFundamentalGroup Y.obj z)) :=
+  let φ := AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z
+  have hσφ : IsOpen ((σ.comp φ.toMonoidHom).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup Y.obj z)) :=
     hσ.preimage φ.continuous
   obtain ⟨a⟩ := nonempty_etaleModuleInverseImage_lisseEtaleSheaf_iso B f z Λ
     (matrixContinuousModule.{u + 1, u + 1} Λ σ hσ)

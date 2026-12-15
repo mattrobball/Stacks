@@ -54,10 +54,10 @@ alias finite_specModule := Stacks.AlgebraicGeometry.CoherentFinite.finite_specMo
 Noetherian scheme is coherent. -/
 @[stacks 01Y1 "quasi_coherent_quotient"]
 theorem isCoherent_of_epi_of_isQuasicoherent [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsCoherent] [G.IsQuasicoherent]
-    (f : F ⟶ G) [Epi f] : G.IsCoherent := by
-  have hFft : F.IsFiniteType := (‹F.IsCoherent›).isFiniteType
-  have hiff : (G.IsQuasicoherent ∧ G.IsFiniteType) ↔ G.IsCoherent :=
+    {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent]
+    (f : F ⟶ G) [Epi f] : (Root.SheafOfModules.IsCoherent G) := by
+  have hFft : F.IsFiniteType := (‹(Root.SheafOfModules.IsCoherent F)›).isFiniteType
+  have hiff : (G.IsQuasicoherent ∧ G.IsFiniteType) ↔ (Root.SheafOfModules.IsCoherent G) :=
     (coherent_tfae X G).out 2 1
   exact hiff.mp
     ⟨inferInstance, @Stacks.SheafOfModules.isFiniteType_of_epi _ _ _ _ _ _ _ F G f ‹Epi f› hFft⟩
@@ -73,14 +73,14 @@ theorem preservesMonomorphisms_restrictFunctor {Y Z : Scheme.{u}} (f : Y ⟶ Z)
 Noetherian scheme is coherent. -/
 @[stacks 01Y1 "quasi_coherent_submodule"]
 theorem isCoherent_of_mono_of_isQuasicoherent [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsCoherent] [G.IsQuasicoherent]
-    (f : G ⟶ F) [Mono f] : G.IsCoherent := by
+    {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent]
+    (f : G ⟶ F) [Mono f] : (Root.SheafOfModules.IsCoherent G) := by
   refine ((coherent_tfae X G).out 1 4).mpr ?_
   intro U hU
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   obtain ⟨_, _⟩ := isQuasicoherent_isFiniteType_of_isCoherent F
   have : Module.Finite Γ(X, U) (specModule F hU) := finite_specModule F hU
-  have : IsNoetherian Γ(X, U) (specModule F hU) :=
+  have : _root_.IsNoetherian Γ(X, U) (specModule F hU) :=
     isNoetherian_of_isNoetherianRing_of_finite _ (specModule F hU)
   have := preservesMonomorphisms_restrictFunctor U.ι
   have := preservesMonomorphisms_restrictFunctor hU.isoSpec.inv

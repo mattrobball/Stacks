@@ -20,9 +20,10 @@ variant of the declaration `X` there.
 * `isLocallyOfFiniteType_tfae'`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -31,8 +32,9 @@ namespace TopologicalRing
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -141,3 +143,4 @@ theorem formalSpectrumMap_finiteType_tfae_countablyWeaklyAdmissible {A C : Type 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

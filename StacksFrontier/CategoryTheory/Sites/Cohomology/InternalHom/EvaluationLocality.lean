@@ -44,14 +44,16 @@ over each member of a family of objects covering the final object is a quasi-iso
 * [Stacks Project, Tag 0G40](https://stacks.math.columbia.edu/tag/0G40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Kit
 
@@ -335,3 +337,4 @@ end Bidual
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

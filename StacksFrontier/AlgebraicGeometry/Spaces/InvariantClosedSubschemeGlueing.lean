@@ -49,25 +49,27 @@ discharged by `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_is
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Glueing
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -184,7 +186,7 @@ square formed with `i`, the inclusion of `W` and `φ` is cartesian. -/
 theorem exists_isPullback_yoneda_of_preimage_eq {φ : yoneda.obj U ⟶ X} {W : Subfunctor X}
     {C : Subobject ((BigFppfOver.toScheme B S hS).obj U)}
     (hWC : W.preimage φ = subschemePoints B S hS C) {V : BigFppfOver B S hS} (i : V ⟶ U)
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ (C : Scheme.{u}))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ (C : AlgebraicGeometry.Scheme.{u}))
     (hei : e.hom ≫ C.arrow = (BigFppfOver.toScheme B S hS).map i) :
     ∃ k : yoneda.obj V ⟶ W.toFunctor, IsPullback k (yoneda.map i) W.ι φ := by
   have hmono : Mono i := (BigFppfOver.toScheme B S hS).mono_of_mono_map
@@ -193,8 +195,8 @@ theorem exists_isPullback_yoneda_of_preimage_eq {φ : yoneda.obj U ⟶ X} {W : S
     hWC.trans (subschemePoints_eq_range B S hS i e hei)
   have hkι : Subfunctor.lift (yoneda.map i) key.ge ≫ (W.preimage φ).ι = yoneda.map i :=
     Subfunctor.lift_ι _ _
-  have hkiso := Subfunctor.isIso_lift key.ge key.le
-  have h₁ := Subfunctor.isPullback_fromPreimage W φ
+  have hkiso := CategoryTheory.Subfunctor.isIso_lift key.ge key.le
+  have h₁ := CategoryTheory.Subfunctor.isPullback_fromPreimage W φ
   refine ⟨Subfunctor.lift (yoneda.map i) key.ge ≫ W.fromPreimage φ, ?_⟩
   refine IsPullback.of_iso_pullback
     ⟨by rw [Category.assoc, W.fromPreimage_ι φ, ← Category.assoc, hkι]⟩
@@ -207,3 +209,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

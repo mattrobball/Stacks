@@ -323,10 +323,10 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] (hA : IsNilpotent (maximalIde
 /-- `galoisTensorPi (galoisAction hA K)` is surjective: modulo the maximal ideal of `Lift A K` its
 image contains the image of `K ⊗[k] K → (G → K)`, which is everything
 (`IsGalois.bijective_tensorProductPi`), so Nakayama applies to the finite module `G → Lift A K`. -/
-theorem surjective_galoisTensorPi : Function.Surjective (galoisTensorPi (galoisAction hA K)) := by
+theorem surjective_galoisTensorPi : Function.Surjective (AlgebraicGeometry.galoisTensorPi (galoisAction hA K)) := by
   classical
   let N : Submodule (Lift A K) ((K ≃ₐ[ResidueField A] K) → Lift A K) :=
-    LinearMap.range (galoisTensorPi (galoisAction hA K)).toLinearMap
+    LinearMap.range (AlgebraicGeometry.galoisTensorPi (galoisAction hA K)).toLinearMap
   have hred : ∀ t : K ⊗[ResidueField A] K, ∃ n ∈ N,
       ∀ σ, toField A K (n σ) = IsGalois.tensorProductPi (ResidueField A) K t σ := by
     intro t
@@ -355,7 +355,7 @@ theorem surjective_galoisTensorPi : Function.Surjective (galoisTensorPi (galoisA
 
 /-- `galoisTensorPi (galoisAction hA K)` is injective: it is a surjection between free
 `Lift A K`-modules of the same finite rank `[K : k] = #G`. -/
-theorem injective_galoisTensorPi : Function.Injective (galoisTensorPi (galoisAction hA K)) := by
+theorem injective_galoisTensorPi : Function.Injective (AlgebraicGeometry.galoisTensorPi (galoisAction hA K)) := by
   have hcard : Nat.card (K ≃ₐ[ResidueField A] K) =
       (AdjoinRoot.powerBasis' (monic_liftPoly A K)).dim := by
     rw [IsGalois.card_aut_eq_finrank, AdjoinRoot.powerBasis'_dim, natDegree_liftPoly]
@@ -364,11 +364,11 @@ theorem injective_galoisTensorPi : Function.Injective (galoisTensorPi (galoisAct
       (AdjoinRoot.powerBasis' (monic_liftPoly A K)).basis).equiv (Pi.basisFun _ _)
       (Finite.equivFinOfCardEq hcard).symm
   exact OrzechProperty.injective_of_surjective_of_injective e.toLinearMap
-    (galoisTensorPi (galoisAction hA K)).toLinearMap e.injective (surjective_galoisTensorPi hA K)
+    (AlgebraicGeometry.galoisTensorPi (galoisAction hA K)).toLinearMap e.injective (surjective_galoisTensorPi hA K)
 
 /-- **The Galois condition.** `b ⊗ b' ↦ (σ ↦ b · σ̃ b')` is a bijection
 `Lift A K ⊗[A] Lift A K → (Gal(K/k) → Lift A K)`. -/
-theorem bijective_galoisTensorPi : Function.Bijective (galoisTensorPi (galoisAction hA K)) :=
+theorem bijective_galoisTensorPi : Function.Bijective (AlgebraicGeometry.galoisTensorPi (galoisAction hA K)) :=
   ⟨injective_galoisTensorPi hA K, surjective_galoisTensorPi hA K⟩
 
 /-- **`Lift A K` is a Galois covering of `A` with group `Gal(K/k)`**: the isomorphism

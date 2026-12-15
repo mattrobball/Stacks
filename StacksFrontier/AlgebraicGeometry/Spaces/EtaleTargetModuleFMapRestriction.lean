@@ -97,15 +97,17 @@ goals of that shape; `Eq.trans` and `congrArg` do not care.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### Restrictions of sections, on the underlying presheaf -/
@@ -135,13 +137,13 @@ along `φ ≫ ψ`.
 Stated on sections, and for two morphisms of the big fppf site alone, so that it applies to any
 two chart diagrams whose vertical morphisms compose. -/
 theorem chartDiagramPullback_comp_apply {U V W : BigFppfOver B S hS} (φ : U ⟶ V) (ψ : V ⟶ W)
-    (r : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)))) :
+    (r : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)))) :
     ((forget₂ CommRingCat.{u} RingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op))
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op))
         (((forget₂ CommRingCat.{u} RingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op)) r) =
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op)) r) =
       ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (φ ≫ ψ)).op)) r := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (φ ≫ ψ)).op)) r := by
   rw [CategoryTheory.Functor.map_comp, op_comp, CategoryTheory.Functor.map_comp,
     CategoryTheory.Functor.map_comp]
   rfl
@@ -551,7 +553,7 @@ theorem etaleExtend_smul
             ((SmallEtale.toOver B S hS Z.obj).map
               (etaleChartProjection B S hS p hp hrep D.V)) r)
           (congrArg (fun m ↦ ((forget₂ CommRingCat.{u} RingCat.{u}).map
-              (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r)
+              (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r)
             (baseChangeTarget_g_comp_projection B S hS a p hp hrep D)))))
 
 /-- **The extension of a linear map of sections along `a` to one along `a ≫ p`**: its value at a
@@ -705,3 +707,4 @@ end Restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

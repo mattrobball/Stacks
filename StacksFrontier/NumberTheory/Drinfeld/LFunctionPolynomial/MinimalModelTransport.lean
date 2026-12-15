@@ -143,7 +143,7 @@ theorem range_d_le_maximalIdeal_smul_of_finrank_fibre_homology
   have hfinH : ∀ i, Module.Finite (IsLocalRing.ResidueField A)
       ((StacksDraft.Perfect.FibreCycleLift.fibreComplex κ F).homology i) := fun i => by
     have hle :=
-      (StacksDraft.Perfect.FibreCycleLift.fibreComplex κ F).moduleCat_length_homology_le i
+      (HomologicalComplex.moduleCat_length_homology_le (StacksDraft.Perfect.FibreCycleLift.fibreComplex κ F) i)
     have : IsFiniteLength (IsLocalRing.ResidueField A)
         ((StacksDraft.Perfect.FibreCycleLift.fibreComplex κ F).homology i) := by
       exact Module.length_ne_top_iff.1 (ne_top_of_le_ne_top (hlenX i) hle)
@@ -185,10 +185,10 @@ theorem isZero_X_of_finrank_fibre_homology {F P : CochainComplex (ModuleCat.{u} 
 finite projective modules in a universe above that of the ring is homotopy equivalent to a bounded
 complex `F` of finite projective modules all of whose differentials have image in `𝔪 F`. -/
 theorem exists_minimal_homotopyEquiv (P : CochainComplex (ModuleCat.{max u w} A) ℤ)
-    (hP : FilteredDerived.finiteProjectiveComplex A P) :
+    (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex A P) :
     ∃ (F : CochainComplex (ModuleCat.{max u w} A) ℤ) (r : ℤ → ℕ),
       (∀ i, Nonempty (F.X i ≅ ModuleCat.of A (ULift.{w} (Fin (r i) → A)))) ∧
-      FilteredDerived.finiteProjectiveComplex A F ∧
+      CategoryTheory.FilteredDerived.finiteProjectiveComplex A F ∧
       (∀ i j, LinearMap.range (F.d i j).hom ≤
         (IsLocalRing.maximalIdeal A) • (⊤ : Submodule A (F.X j))) ∧
       Nonempty (HomotopyEquiv F P) := by
@@ -270,13 +270,13 @@ degrees at most `∑_{i odd} rᵢ` and `∑_{i even} rᵢ`, `rᵢ = dim_κ Hⁱ(
 those degrees are units. -/
 theorem exists_polynomial_mul_inv_alternatingCharSeries_of_homotopy
     (P : CochainComplex (ModuleCat.{max u w} A) ℤ)
-    (hP : FilteredDerived.finiteProjectiveComplex A P) {φ ψ : P ⟶ P}
+    (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex A P) {φ ψ : P ⟶ P}
     (H : Homotopy (φ ≫ ψ) (𝟙 P)) :
     ∃ S : Finset ℤ, ∃ P' Q' : A[X], P'.natDegree ≤ ∑ i ∈ S with ¬ Even i, fibreRank P i ∧
       Q'.natDegree ≤ ∑ i ∈ S with Even i, fibreRank P i ∧
       IsUnit (P'.coeff (∑ i ∈ S with ¬ Even i, fibreRank P i)) ∧
       IsUnit (Q'.coeff (∑ i ∈ S with Even i, fibreRank P i)) ∧
-      (Q' : A⟦X⟧) * (((FilteredDerived.alternatingCharSeries A P hP φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) =
+      (Q' : A⟦X⟧) * (((CategoryTheory.FilteredDerived.alternatingCharSeries A P hP φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) =
         P' := by
   classical
   obtain ⟨F, r, hX, hF, hmin, ⟨h⟩⟩ := exists_minimal_homotopyEquiv P hP
@@ -294,17 +294,17 @@ theorem exists_polynomial_mul_inv_alternatingCharSeries_of_homotopy
       (H.compRight h.inv).compLeft h.hom
     have h5 : Homotopy (h.hom ≫ (𝟙 P ≫ h.inv)) (h.hom ≫ h.inv) := Homotopy.ofEq (by simp)
     exact (((h1.trans h2).trans h3).trans h4).trans (h5.trans h.homotopyHomInvId)
-  have halt : FilteredDerived.alternatingCharSeries A F hF φF =
-      FilteredDerived.alternatingCharSeries A P hP φ := by
+  have halt : CategoryTheory.FilteredDerived.alternatingCharSeries A F hF φF =
+      CategoryTheory.FilteredDerived.alternatingCharSeries A P hP φ := by
     rw [show φF = h.hom ≫ (φ ≫ h.inv) from rfl,
-      FilteredDerived.alternatingCharSeries_comp_comm A F P hF hP h.hom (φ ≫ h.inv)]
-    exact FilteredDerived.alternatingCharSeries_eq_of_homotopy A P hP
+      CategoryTheory.FilteredDerived.alternatingCharSeries_comp_comm A F P hF hP h.hom (φ ≫ h.inv)]
+    exact CategoryTheory.FilteredDerived.alternatingCharSeries_eq_of_homotopy A P hP
       ((Homotopy.ofEq (Category.assoc _ _ _)).trans
         ((h.homotopyInvHomId.compLeft φ).trans (Homotopy.ofEq (Category.comp_id _))))
-  let S := (FilteredDerived.finite_nonzero_degrees A F hF).toFinset
+  let S := (CategoryTheory.FilteredDerived.finite_nonzero_degrees A F hF).toFinset
   have hS : ∀ i ∉ S, IsZero (F.X i) := fun i hi => by
     by_contra h'
-    exact hi ((FilteredDerived.finite_nonzero_degrees A F hF).mem_toFinset.2 h')
+    exact hi ((CategoryTheory.FilteredDerived.finite_nonzero_degrees A F hF).mem_toFinset.2 h')
   have hrank : ∀ i, Module.finrank A (F.X i) = fibreRank P i := fun i => by
     rw [← fibreRank_eq_of_homotopyEquiv h, fibreRank_eq_of_minimal F r hX hmin,
       finrank_eq_of_nonempty_iso (hX i)]
@@ -327,16 +327,16 @@ theorem exists_polynomial_mul_inv_perfectDerivedCharSeries
     (K : DerivedCategory (ModuleCat.{max u w} A)) (hK : StacksDraft.Perfect.IsPerfect K)
     (φ : K ⟶ K) [IsIso φ] :
     ∃ S : Finset ℤ, ∃ P' Q' : A[X],
-      P'.natDegree ≤ ∑ i ∈ S with ¬ Even i, fibreRank (FilteredDerived.perfectRep A K hK) i ∧
-      Q'.natDegree ≤ ∑ i ∈ S with Even i, fibreRank (FilteredDerived.perfectRep A K hK) i ∧
-      IsUnit (P'.coeff (∑ i ∈ S with ¬ Even i, fibreRank (FilteredDerived.perfectRep A K hK) i)) ∧
-      IsUnit (Q'.coeff (∑ i ∈ S with Even i, fibreRank (FilteredDerived.perfectRep A K hK) i)) ∧
+      P'.natDegree ≤ ∑ i ∈ S with ¬ Even i, fibreRank (CategoryTheory.FilteredDerived.perfectRep A K hK) i ∧
+      Q'.natDegree ≤ ∑ i ∈ S with Even i, fibreRank (CategoryTheory.FilteredDerived.perfectRep A K hK) i ∧
+      IsUnit (P'.coeff (∑ i ∈ S with ¬ Even i, fibreRank (CategoryTheory.FilteredDerived.perfectRep A K hK) i)) ∧
+      IsUnit (Q'.coeff (∑ i ∈ S with Even i, fibreRank (CategoryTheory.FilteredDerived.perfectRep A K hK) i)) ∧
       (Q' : A⟦X⟧) *
-          (((FilteredDerived.perfectDerivedCharSeries A K hK φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) = P' := by
+          (((CategoryTheory.FilteredDerived.perfectDerivedCharSeries A K hK φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) = P' := by
   classical
-  let P := FilteredDerived.perfectRep A K hK
-  let hP := FilteredDerived.perfectRep_spec A K hK
-  let e := FilteredDerived.perfectRepIso A K hK
+  let P := CategoryTheory.FilteredDerived.perfectRep A K hK
+  let hP := CategoryTheory.FilteredDerived.perfectRep_spec A K hK
+  let e := CategoryTheory.FilteredDerived.perfectRepIso A K hK
   let : CochainComplex.IsKProjective P := by
     obtain ⟨⟨_, ⟨d, hd⟩⟩, hproj⟩ := hP
     have : P.IsStrictlyLE d := hd
@@ -353,8 +353,8 @@ theorem exists_polynomial_mul_inv_perfectDerivedCharSeries
     (hbij.surjective _).choose_spec
   let g : (K ⟶ K) → (P ⟶ P) := fun θ => Qt.preimage (gH θ)
   have hg : ∀ θ, Qt.map (g θ) = gH θ := fun θ => Qt.map_preimage _
-  have hdef : FilteredDerived.perfectDerivedCharSeries A K hK φ =
-      FilteredDerived.alternatingCharSeries A P hP (g φ) := rfl
+  have hdef : CategoryTheory.FilteredDerived.perfectDerivedCharSeries A K hK φ =
+      CategoryTheory.FilteredDerived.alternatingCharSeries A P hP (g φ) := rfl
   have H : Homotopy (g φ ≫ g (inv φ)) (𝟙 P) := by
     apply HomotopyCategory.homotopyOfEq
     rw [CategoryTheory.Functor.map_comp, hg, hg, CategoryTheory.Functor.map_id]

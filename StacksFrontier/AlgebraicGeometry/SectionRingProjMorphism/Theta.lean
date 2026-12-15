@@ -58,7 +58,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedTheta (twistM)
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.TensorPowerTrivialize (resTop)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.SectionRingGluedComparison (canonicalSections coveringOpen_canonicalSections
   nonvanishingOpen_canonicalSections_of lift_eq_chartRingMap)
 
@@ -84,7 +84,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 [Stacks, Tag 01NK] at `s`**, with no hypothesis on `L`: the inclusion `V ⟶ ⋃_a X_a` followed by
 `Stacks.SectionRingProjMorphism.projHom` is the chart morphism `V ⟶ Proj S` at `s`. -/
 theorem homOfLE_projHom_eq_chartToProj {e : ℕ} (s : powSections L e) (he : 0 < e)
-    (hf : DirectSum.of (powSections L) e s ∈ grading L e) {V : X.Opens}
+    (hf : DirectSum.of (powSections L) e s ∈ AmpleFiniteAvoidance.grading L e) {V : X.Opens}
     (hV : V ≤ nonvanishingOpen X (natTensorPow L e) ((canonicalSections L).toFun e ⟨_, hf⟩))
     (hVU : V ≤ Stacks.SectionRingProjMorphism.nvUnion L) :
     X.homOfLE hVU ≫ Stacks.SectionRingProjMorphism.projHom L
@@ -97,7 +97,7 @@ theorem homOfLE_projHom_eq_chartToProj {e : ℕ} (s : powSections L e) (he : 0 <
     Stacks.SectionRingChartOpen.chartHomOn_val L s he hV']
   change _ = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
       (((canonicalSections L).homogeneousRatios hf hV).lift he)) ≫
-    AlgebraicGeometry.Proj.awayι (grading L) _ hf he
+    AlgebraicGeometry.Proj.awayι (AmpleFiniteAvoidance.grading L) _ hf he
   rw [lift_eq_chartRingMap L s he hf hV hV']
 
 /-- **The canonical morphism `Stacks.SectionRingProjMorphism.projHom` is the morphism `r_{L, ψ}` of
@@ -124,7 +124,7 @@ right-hand side being `X_s`, which lies inside it. -/
 f = r_{L,psi} that clauses (2), (3) and (4) are stated at, as opens of its source U(psi)"]
 theorem glued_preimage_projBasicOpen {d : ℕ} (a : powSections L d) (hd : 0 < d) :
     (canonicalSections L).glued ⁻¹ᵁ
-        AlgebraicGeometry.Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)
+        AlgebraicGeometry.Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)
       = (canonicalSections L).coveringOpen.ι ⁻¹ᵁ nvOpen L a := by
   rw [(canonicalSections L).preimage_basicOpen_glued
     (Stacks.ExternalGrading.of_mem_summand d a) hd,
@@ -144,13 +144,13 @@ homomorphism of sheaves of Z-graded algebras, whose map_mul is their compatibili
 multiplication maps of Constructions Equation 01MO"]
 def projTheta : SheafOfModules.GradedAlgebra.Hom
     (Stacks.Conormal.gradedPullback (canonicalSections L).glued
-      (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (grading L)))
-    (laurentRestrict (grading L) (canonicalSections L)) :=
-  theta (grading L) (canonicalSections L)
+      (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (AmpleFiniteAvoidance.grading L)))
+    (laurentRestrict (AmpleFiniteAvoidance.grading L) (canonicalSections L)) :=
+  theta (AmpleFiniteAvoidance.grading L) (canonicalSections L)
 
 /-- The degree-`n` component of `projTheta` is the degree-`n` component of `θ`. -/
 theorem projTheta_app (n : ℤ) :
-    (projTheta L).app n = ((theta (grading L) (canonicalSections L)).app n) := rfl
+    (projTheta L).app n = ((theta (AmpleFiniteAvoidance.grading L) (canonicalSections L)).app n) := rfl
 
 /-! ### Situation 01QH: the canonical morphism and its graded algebra map -/
 
@@ -172,8 +172,8 @@ U(psi) = X and r_{L,psi} is the canonical morphism of Tag 01PZ, which is \
 coveringOpen_eq_top_and_ι_comp_projHomOfIsAmple"]
 def projThetaUnital : SheafOfModules.GradedAlgebra.UnitalHom
     (Stacks.Conormal.gradedPullback (canonicalSections L).glued
-      (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (grading L)))
-    (laurentRestrict (grading L) (canonicalSections L)) :=
+      (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (AmpleFiniteAvoidance.grading L)))
+    (laurentRestrict (AmpleFiniteAvoidance.grading L) (canonicalSections L)) :=
   Stacks.AlgebraicGeometry.ProjChartGradedTriple.thetaUnital (canonicalSections L)
 
 /-- Forgetting the unit law, `projThetaUnital` is `projTheta`. -/
@@ -207,11 +207,11 @@ the family `Stacks.AmpleProjectiveImmersion.tensorPowerModule` and compared with
 tensor power by `Stacks.AlgebraicGeometry.CoherentMulSections.powCompare`. -/
 @[stacks 01PZ "clause (3): the composite S_d -> Gamma(Y, O_Y(d)) -> Gamma(X, L^{tensor d}) is the \
 identity map, read on the open where the canonical morphism is defined"]
-theorem projTheta_app_top_degreeSection (d : ℕ) {z : sectionRing L} (hz : z ∈ grading L d) :
+theorem projTheta_app_top_degreeSection (d : ℕ) {z : sectionRing L} (hz : z ∈ AmpleFiniteAvoidance.grading L d) :
     ((projTheta L).app (d : ℤ)).val.app (op ⊤)
-        (Scheme.Modules.pullbackSection (canonicalSections L).glued
-          (twistM (grading L) (d : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
-          (degreeSection (grading L) d ⟨z, hz⟩))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (canonicalSections L).glued
+          (twistM (AmpleFiniteAvoidance.grading L) (d : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
+          (degreeSection (AmpleFiniteAvoidance.grading L) d ⟨z, hz⟩))
       = resTop (tensorPowerModule X L (d : ℤ))
           ((powCompare L d).hom.app ⊤ (globalSection X (natTensorPow L d) (z d)))
           ((canonicalSections L).coveringOpen.ι ''ᵁ ⊤) :=

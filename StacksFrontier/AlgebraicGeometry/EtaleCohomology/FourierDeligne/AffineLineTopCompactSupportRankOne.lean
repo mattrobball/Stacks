@@ -46,8 +46,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 section ShortExact
 
-variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [_root_.Ring Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- A sheaf placed in degree zero is a bounded below complex. -/
@@ -97,7 +97,7 @@ include kbar in
 /-- **`H²_c(𝔸¹_k̄, -)` carries a surjection of finite modules to a surjection**, `#k` invertible
 in `Λ`: the kernel has `H³_c = 0`. -/
 theorem surjective_compactSupportSheafCohomology_two_map_constantSheaf_of_surjective
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     {M N : ModuleCat.{u + 1} Λ} [Finite M] (g : M ⟶ N) (hg : Function.Surjective g.hom) :
     Function.Surjective ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).map
       ((affineLineConstantSheaf k Λ).map g)).hom := by
@@ -118,7 +118,7 @@ include kbar in
 and any compactification of `𝔸¹_k`. -/
 theorem nonempty_linearEquiv_compactSupportSheafCohomology_two_constantSheaf_affineLine
     (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) :
     Nonempty ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj (ModuleCat.of Λ (ULift.{u + 1} Λ))) ≃ₗ[Λ] Λ) := by
   let H := compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2

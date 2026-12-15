@@ -11,6 +11,7 @@ public import StacksFrontier.Algebra.Homology.SpectralSequence.FilteredComplex.B
 public import StacksFrontier.Algebra.Homology.SpectralSequence.FilteredComplex.Cycles
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -76,9 +77,10 @@ complex shapes.
 * [The Stacks Project, Tag 012X](https://stacks.math.columbia.edu/tag/012X)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.Tor
+open scoped _root_.CochainComplex
 
 universe u v w
 
@@ -793,11 +795,11 @@ public theorem subobjectModule_pullback
   apply le_antisymm
   · rw [← Submodule.map_le_iff_le_comap, ← subobjectModule_exists]
     exact (ModuleCat.subobjectModule N).monotone
-      ((Subobject.exists_le_iff_le_pullback _ _ _).2 le_rfl)
+      ((CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).2 le_rfl)
   · rw [← (ModuleCat.subobjectModule M).apply_symm_apply
       ((ModuleCat.subobjectModule N A).comap f.hom)]
     apply (ModuleCat.subobjectModule M).monotone
-    rw [← Subobject.exists_le_iff_le_pullback]
+    rw [← CategoryTheory.Subobject.exists_le_iff_le_pullback]
     apply (ModuleCat.subobjectModule N).le_iff_le.mp
     rw [subobjectModule_exists, OrderIso.apply_symm_apply]
     exact Submodule.map_comap_le f.hom _
@@ -1252,7 +1254,7 @@ theorem factors_filtration_arrow_comp_d {A : Type u} [Category.{v} A] [Abelian A
     (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.filtration.ι.app (Opposite.op p)).f n))
     (p n m : ℤ) (hm : m = n + 1) : (F p m).Factors ((F p n).arrow ≫ K.X.d n m) := by
   subst hm
-  rw [← Subobject.le_pullback_iff]
+  rw [← CategoryTheory.Subobject.le_pullback_iff]
   have h := FilteredComplexSpectralSequence.cycles_zero_eq K F hF p n
   rw [FilteredComplexSpectralSequence.cycles, add_zero] at h
   exact h.ge.trans inf_le_right
@@ -1262,3 +1264,4 @@ end Model
 end CochainComplex.Tor
 
 end
+end Stacks

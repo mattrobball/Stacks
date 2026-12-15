@@ -104,7 +104,7 @@ universe u w v
 
 namespace Stacks.InverseSystem
 
-open CategoryTheory.FilteredDerived (finite_nonzero_degrees)
+open _root_.Stacks.CategoryTheory.FilteredDerived (finite_nonzero_degrees)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -213,7 +213,7 @@ public structure PerfectTower (ℓ : ℕ) where
 
 /-- The perfect object `Kₙ` regarded as an object of `D_perf(ℤ/ℓⁿ⁺¹ℤ)`. -/
 public abbrev PerfectTower.perfectObj {ℓ : ℕ} (T : PerfectTower.{v} ℓ) (n : ℕ) :
-    FilteredDerived.PerfectDerivedCategory.{0, v} (ZMod (ℓ ^ (n + 1))) :=
+    CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} (ZMod (ℓ ^ (n + 1))) :=
   ⟨T.obj n, T.isPerfect n⟩
 
 /-! ### Part (1): the traces assemble into an ℓ-adic integer -/
@@ -221,22 +221,22 @@ public abbrev PerfectTower.perfectObj {ℓ : ℕ} (T : PerfectTower.{v} ℓ) (n 
 /-- The trace `tₙ = Tr(πₙ | Kₙ) ∈ ℤ/ℓⁿ⁺¹ℤ`. -/
 public def traceAtLevel {ℓ : ℕ} (T : PerfectTower.{v} ℓ) (n : ℕ) : ZMod (ℓ ^ (n + 1)) :=
   commutativeAdditiveCommutatorQuotientEval _
-    (FilteredDerived.perfectDerivedTrace (ZMod (ℓ ^ (n + 1))) (T.perfectObj n) (T.endo n))
+    (CategoryTheory.FilteredDerived.perfectDerivedTrace (ZMod (ℓ ^ (n + 1))) (T.perfectObj n) (T.endo n))
 
 private lemma commutatorQuotientEval_mk {R : Type u} [CommRing R] (x : R) :
     commutativeAdditiveCommutatorQuotientEval R
-      (FilteredDerived.additiveCommutatorQuotientMk R x) = x := by
+      (CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk R x) = x := by
   simp [commutativeAdditiveCommutatorQuotientEval,
-    FilteredDerived.additiveCommutatorQuotientMk]
+    CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk]
 
 private lemma freeModuleTrace_eval {R : Type u} [CommRing R]
     (ι : Type v) [Fintype ι] (f : Module.End R (ι → R)) :
     commutativeAdditiveCommutatorQuotientEval R
-      (FilteredDerived.freeModuleTrace R ι f) = LinearMap.trace R (ι → R) f := by
+      (CategoryTheory.FilteredDerived.freeModuleTrace R ι f) = LinearMap.trace R (ι → R) f := by
   classical
-  rw [FilteredDerived.freeModuleTrace_apply, commutatorQuotientEval_mk]
+  rw [CategoryTheory.FilteredDerived.freeModuleTrace_apply, commutatorQuotientEval_mk]
   rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι)]
-  simp [Matrix.trace, FilteredDerived.standardBasisVector]
+  simp [Matrix.trace, CategoryTheory.FilteredDerived.standardBasisVector]
 
 private lemma projectiveTrace_eval_eq_trace_of_split {R : Type u} [CommRing R]
     (P : Type v) [AddCommGroup P] [Module R P] [Module.Finite R P] [Module.Projective R P]
@@ -266,7 +266,7 @@ private lemma projectiveTrace_eval_eq_trace_of_split {R : Type u} [CommRing R]
     simp only [LinearMap.comp_apply, a, b]
     rw [hi_apply]
   change commutativeAdditiveCommutatorQuotientEval R
-    (FilteredDerived.freeModuleTrace R (Fin n) (i₀.comp (f.comp p₀))) = _
+    (CategoryTheory.FilteredDerived.freeModuleTrace R (Fin n) (i₀.comp (f.comp p₀))) = _
   rw [freeModuleTrace_eval]
   rw [← hba, ← hab]
   exact LinearMap.trace_comp_comm' b a
@@ -325,8 +325,8 @@ private theorem finite_extendScalars {R S : Type} [CommRing R] [CommRing S]
 
 private theorem finiteProjectiveComplex_extendScalars {R S : Type} [CommRing R] [CommRing S]
     (φ : R →+* S) (P : CochainComplex (ModuleCat.{v} R) ℤ)
-    (hP : FilteredDerived.finiteProjectiveComplex R P) :
-    FilteredDerived.finiteProjectiveComplex S
+    (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex R P) :
+    CategoryTheory.FilteredDerived.finiteProjectiveComplex S
       (((ModuleCat.extendScalars.{0,0,v} φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
   let E := ModuleCat.extendScalars.{0,0,v} φ
   let : Algebra R S := φ.toAlgebra
@@ -363,15 +363,15 @@ private lemma projectiveTrace_zero_of_subsingleton {R : Type} [Ring R]
 
 private theorem alternatingTrace_eval_baseChange {R S : Type} [CommRing R] [CommRing S]
     (φ : R →+* S) (P : CochainComplex (ModuleCat.{v} R) ℤ)
-    (hP : FilteredDerived.finiteProjectiveComplex R P) (g : P ⟶ P) :
+    (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex R P) (g : P ⟶ P) :
     commutativeAdditiveCommutatorQuotientEval S
-      (FilteredDerived.alternatingTrace S
+      (CategoryTheory.FilteredDerived.alternatingTrace S
         (((ModuleCat.extendScalars.{0,0,v} φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (finiteProjectiveComplex_extendScalars φ P hP)
         (((ModuleCat.extendScalars.{0,0,v} φ).mapHomologicalComplex (ComplexShape.up ℤ)).map g)) =
       φ
         (commutativeAdditiveCommutatorQuotientEval R
-          (FilteredDerived.alternatingTrace R P hP g)) := by
+          (CategoryTheory.FilteredDerived.alternatingTrace R P hP g)) := by
   classical
   let E := ModuleCat.extendScalars.{0,0,v} φ
   let : Algebra R S := φ.toAlgebra
@@ -379,14 +379,14 @@ private theorem alternatingTrace_eval_baseChange {R S : Type} [CommRing R] [Comm
   let hP' := finiteProjectiveComplex_extendScalars φ P hP
   let g' := (E.mapHomologicalComplex (ComplexShape.up ℤ)).map g
   let t : ∀ (A : Type) [CommRing A] (Q : CochainComplex (ModuleCat.{v} A) ℤ),
-      FilteredDerived.finiteProjectiveComplex A Q → (Q ⟶ Q) →
-        ℤ → FilteredDerived.AdditiveCommutatorQuotient A := fun A _ Q hQ g' i => by
+      CategoryTheory.FilteredDerived.finiteProjectiveComplex A Q → (Q ⟶ Q) →
+        ℤ → CategoryTheory.FilteredDerived.AdditiveCommutatorQuotient A := fun A _ Q hQ g' i => by
     let : Module.Projective A (Q.X i) := (hQ.2 i).1
     let : Module.Finite A (Q.X i) := (hQ.2 i).2
     exact if Even i then projectiveModuleTrace A (Q.X i) (g'.f i).hom
       else -projectiveModuleTrace A (Q.X i) (g'.f i).hom
   have hfinite : ∀ (A : Type) [CommRing A] (Q : CochainComplex (ModuleCat.{v} A) ℤ)
-      (hQ : FilteredDerived.finiteProjectiveComplex A Q) (g' : Q ⟶ Q),
+      (hQ : CategoryTheory.FilteredDerived.finiteProjectiveComplex A Q) (g' : Q ⟶ Q),
       Function.HasFiniteSupport (t A Q hQ g') := by
     intro A _ Q hQ g'
     apply (finite_nonzero_degrees _ Q hQ).subset
@@ -415,9 +415,9 @@ private theorem alternatingTrace_eval_baseChange {R S : Type} [CommRing R] [Comm
     apply hi
     simp [hzero]
   have hmφ := AddMonoidHom.map_finsum φ.toAddMonoidHom hfiniteEv
-  change evS (FilteredDerived.alternatingTrace S P' hP' g') =
-    φ (evR (FilteredDerived.alternatingTrace R P hP g))
-  unfold FilteredDerived.alternatingTrace
+  change evS (CategoryTheory.FilteredDerived.alternatingTrace S P' hP' g') =
+    φ (evR (CategoryTheory.FilteredDerived.alternatingTrace R P hP g))
+  unfold CategoryTheory.FilteredDerived.alternatingTrace
   change evS (∑ᶠ i, tS i) = φ (evR (∑ᶠ i, tR i))
   rw [hmS, hmR]
   change (∑ᶠ i, evS (tS i)) = φ.toAddMonoidHom (∑ᶠ i, (evR ∘ tR) i)
@@ -454,7 +454,7 @@ private lemma baseChange_endo_compatible {ℓ : ℕ} (T : PerfectTower.{v} ℓ) 
   exact T.endo_compatible n
 
 lemma exists_cochainEndo {S : Type} [Ring S]
-    (P : CochainComplex (ModuleCat.{v} S) ℤ) (hP : FilteredDerived.finiteProjectiveComplex S P)
+    (P : CochainComplex (ModuleCat.{v} S) ℤ) (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex S P)
     (K : DerivedCategory (ModuleCat.{v} S)) (e : DerivedCategory.Q.obj P ≅ K) (f : K ⟶ K) :
     ∃ g : P ⟶ P, DerivedCategory.Q.map g = e.hom ≫ f ≫ e.inv := by
   obtain ⟨upper, hupper⟩ := hP.1.2
@@ -495,23 +495,23 @@ lemma exists_cochainEndo {S : Type} [Ring S]
   exact ⟨g, hg⟩
 
 private lemma perfectTrace_baseChange {S R : Type} [CommRing S] [CommRing R]
-    (φ : S →+* R) (M : FilteredDerived.PerfectDerivedCategory.{0, v} S)
-    (N : FilteredDerived.PerfectDerivedCategory.{0, v} R)
+    (φ : S →+* R) (M : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} S)
+    (N : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} R)
     (a : M.obj ⟶ M.obj) (b : N.obj ⟶ N.obj)
     (β₀ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{0, 0, v}
       φ).functor.obj M.obj ⟶ N.obj) [IsIso β₀]
     (hβ₀ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{0, 0, v}
       φ).functor.map a ≫ β₀ = β₀ ≫ b) :
     φ (commutativeAdditiveCommutatorQuotientEval S
-      (FilteredDerived.perfectDerivedTrace S M a)) =
+      (CategoryTheory.FilteredDerived.perfectDerivedTrace S M a)) =
       commutativeAdditiveCommutatorQuotientEval R
-        (FilteredDerived.perfectDerivedTrace R N b) := by
+        (CategoryTheory.FilteredDerived.perfectDerivedTrace R N b) := by
   classical
   let K := M.obj
   let f := a
-  let h := (FilteredDerived.isPerfect_iff S K).mp (M.property)
+  let h := (CategoryTheory.FilteredDerived.isPerfect_iff S K).mp (M.property)
   let P := h.choose
-  let hP : FilteredDerived.finiteProjectiveComplex S P := h.choose_spec.1
+  let hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex S P := h.choose_spec.1
   let e : DerivedCategory.Q.obj P ≅ K := h.choose_spec.2.some
   obtain ⟨upper, hupper⟩ := hP.1.2
   let : P.IsStrictlyLE upper := hupper
@@ -520,10 +520,10 @@ private lemma perfectTrace_baseChange {S R : Type} [CommRing S] [CommRing R]
   obtain ⟨g, hg⟩ := exists_cochainEndo P hP K e f
   have htraceHigh :
       commutativeAdditiveCommutatorQuotientEval S
-          (FilteredDerived.perfectDerivedTrace S (M) f) =
+          (CategoryTheory.FilteredDerived.perfectDerivedTrace S (M) f) =
         commutativeAdditiveCommutatorQuotientEval S
-          (FilteredDerived.alternatingTrace S P hP g) := by
-    rw [FilteredDerived.perfectDerivedTrace_eq_alternatingTrace S
+          (CategoryTheory.FilteredDerived.alternatingTrace S P hP g) := by
+    rw [CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace S
       (M) f P hP e g hg]
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{0, 0, v} φ
   let E := ModuleCat.extendScalars.{0,0,v} φ
@@ -607,15 +607,15 @@ private lemma perfectTrace_baseChange {S R : Type} [CommRing S] [CommRing R]
       _ = α'.hom ≫ b ≫ α'.inv := by simp [Category.assoc]
   have htraceLow :
       commutativeAdditiveCommutatorQuotientEval R
-          (FilteredDerived.perfectDerivedTrace R (N) (b)) =
+          (CategoryTheory.FilteredDerived.perfectDerivedTrace R (N) (b)) =
         commutativeAdditiveCommutatorQuotientEval R
-          (FilteredDerived.alternatingTrace R P' hP' g') := by
-    rw [FilteredDerived.perfectDerivedTrace_eq_alternatingTrace R
+          (CategoryTheory.FilteredDerived.alternatingTrace R P' hP' g') := by
+    rw [CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace R
       (N) (b) P' hP' α' g' hg']
   change φ (commutativeAdditiveCommutatorQuotientEval S
-      (FilteredDerived.perfectDerivedTrace S (M) f)) =
+      (CategoryTheory.FilteredDerived.perfectDerivedTrace S (M) f)) =
     commutativeAdditiveCommutatorQuotientEval R
-      (FilteredDerived.perfectDerivedTrace R (N) (b))
+      (CategoryTheory.FilteredDerived.perfectDerivedTrace R (N) (b))
   rw [htraceHigh, htraceLow]
   exact (alternatingTrace_eval_baseChange φ P hP g).symm
 

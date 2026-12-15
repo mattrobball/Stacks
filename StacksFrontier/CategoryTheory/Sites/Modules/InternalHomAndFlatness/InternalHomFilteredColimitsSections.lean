@@ -102,7 +102,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (O : Sheaf J CommRingCat.{u})
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
+attribute [local instance] monoidalCategorySheafTensor
 
 /-- **Sections are morphisms out of the unit module, naturally.** The bijection
 `SheafOfModules.unitHomEquiv` between the sections of a sheaf of modules and the morphisms from
@@ -143,14 +143,14 @@ def coyonedaIsoInternalHomSections :
   coyoneda.mapIso (ρ_ F).op ≪≫ coyonedaTensorUnitIsoInternalHomCoyoneda O F ≪≫
     Functor.isoWhiskerLeft _
       (eqToIso (congrArg (fun Z => coyoneda.obj (Opposite.op Z))
-          (_root_.SheafOfModules.tensorUnit_sheafTensor O)) ≪≫
+          (tensorUnit_sheafTensor O)) ≪≫
         (sectionsFunctorIsoCoyonedaUnit O).symm)
 
 end Sections
 
 section RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- A site whose objects and morphisms lie in the module universe is essentially small
 there. -/
@@ -201,7 +201,7 @@ theorem sectionsFunctor_preservesColimitsOfShape (K : Type u) [Category.{u} K] [
     (hX : ∃ S : Set (Sheaf X.J (Type u)),
       (∀ H : Sheaf X.J (Type u), Sheaf.IsLocallySurjective (terminal.from H) →
           ∃ L ∈ S, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ S, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     PreservesColimitsOfShape K
       (_root_.SheafOfModules.sectionsFunctor.{u} (Tensor.ringSheaf X.O)) := by
   have hΓ : PreservesColimitsOfShape K (Sheaf.Γ X.J (Type u)) := by
@@ -209,7 +209,7 @@ theorem sectionsFunctor_preservesColimitsOfShape (K : Type u) [Category.{u} K] [
     intro D
     have : IsIso (colimit.post D (Sheaf.Γ X.J (Type u))) :=
       (isIso_iff_bijective _).mpr
-        ((Sheaf.injective_and_bijective_colimit_post_globalSections X.J D).2.2.2 hX)
+        ((CategoryTheory.Sheaf.injective_and_bijective_colimit_post_globalSections X.J D).2.2.2 hX)
     exact preservesColimit_of_isIso_post _ _
   have _ := toSheaf_preservesColimitsOfShape X K
   have _ := sheafCompose_forget_preservesColimitsOfShape X K
@@ -235,7 +235,7 @@ theorem coyoneda_preservesColimitsOfShape_of_isFinitePresentation
     (hX : ∃ S : Set (Sheaf X.J (Type u)),
       (∀ H : Sheaf X.J (Type u), Sheaf.IsLocallySurjective (terminal.from H) →
           ∃ L ∈ S, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ S, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op F)) := by
   have _ := internalHomSecondFunctor_preservesFilteredColimits X F K
   have _ := sectionsFunctor_preservesColimitsOfShape X K hX
@@ -251,7 +251,7 @@ theorem isIso_colimitPost_coyoneda_of_isFinitePresentation
     (hX : ∃ S : Set (Sheaf X.J (Type u)),
       (∀ H : Sheaf X.J (Type u), Sheaf.IsLocallySurjective (terminal.from H) →
           ∃ L ∈ S, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ S, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     IsIso (colimit.post D (coyoneda.obj (Opposite.op F))) :=
   have _ := coyoneda_preservesColimitsOfShape_of_isFinitePresentation X F K hX
   inferInstance
@@ -271,12 +271,12 @@ theorem coyoneda_preservesColimitsOfShape_of_coveringSet
         ∃ L' ∈ S, ∃ g : L' ⟶ H, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ L ∈ S, ∀ L' ∈ S,
       ∃ L'' ∈ S, ∃ f : L'' ⟶ L ⨯ L', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ L ∈ S, Sheaf.IsQuasiCompact L) :
+    (h_quasiCompact : ∀ L ∈ S, CategoryTheory.Sheaf.IsQuasiCompact L) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op F)) :=
   coyoneda_preservesColimitsOfShape_of_isFinitePresentation X F K
     ⟨S, fun _ hH =>
-        Sheaf.exists_mem_hom_isLocallySurjective_terminal_of_coveringSet h_terminal h_lift _ hH,
-      fun _ hL => Sheaf.isQuasiCompact_prod_self_of_coveringSet h_product h_quasiCompact _ hL⟩
+        CategoryTheory.Sheaf.exists_mem_hom_isLocallySurjective_terminal_of_coveringSet h_terminal h_lift _ hH,
+      fun _ hL => CategoryTheory.Sheaf.isQuasiCompact_prod_self_of_coveringSet h_product h_quasiCompact _ hL⟩
 
 end RingedSite
 

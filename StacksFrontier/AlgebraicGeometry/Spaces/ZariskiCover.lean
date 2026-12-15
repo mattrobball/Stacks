@@ -20,19 +20,21 @@ whose coproduct maps onto it locally for the fppf topology.
 * [Stacks Project, Tag 02YY](https://stacks.math.columbia.edu/tag/02YY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A family `U` of subfunctors of a presheaf `F` on the big fppf site of `S` is a *Zariski
 covering* of `F` when every member is an open subspace and the map from the coproduct of the
 members to `F` is locally surjective for the fppf topology. -/
 @[stacks 02YY]
-abbrev IsZariskiCover (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsZariskiCover (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (I : Type u) (U : I → Subfunctor F) : Prop :=
   (∀ i, IsOpenSubspace B S hS (U i)) ∧
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
@@ -41,3 +43,4 @@ abbrev IsZariskiCover (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

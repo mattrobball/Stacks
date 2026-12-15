@@ -52,16 +52,18 @@ complexes.
 * [Stacks Project, Tag 09DM](https://stacks.math.columbia.edu/tag/09DM)
 -/
 
+namespace Stacks
 attribute [local instance high] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -75,6 +77,7 @@ theorem restrictScalarsIdIso_hom_val_app_apply (α : R ⟶ R) (hα : α = 𝟙 R
 end SheafOfModules
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe t
 
@@ -97,6 +100,7 @@ theorem squareCotangentComplexMap_algebraSquareId_apply {R : Type t} [CommRing R
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [LocallySmall.{max u v w} C] (Φ : J.Point.{max u v w})
@@ -125,7 +129,7 @@ theorem pointStalkSquare_eq_pointBaseSquare (a : A₁ ⟶ A₂) (hsq : f₁ ≫ 
     pointStalkSquare J Φ f₁ a (𝟙 D) hsq = pointBaseSquare J Φ a hsq := by
   refine (CommAlgCat.AlgebraSquare.mk.injEq _ _ _ _ _ _).mpr ⟨rfl, ?_⟩
   change ((Φ.presheafFiber (A := CommRingCat)).map (𝟙 D.obj)).hom = RingHom.id _
-  rw [Functor.map_id]
+  rw [CategoryTheory.Functor.map_id]
   rfl
 
 omit [LocallySmall.{max u v w} C] in
@@ -147,7 +151,7 @@ theorem pointBaseSquare_id (hsq : f₁ ≫ 𝟙 D = 𝟙 A₁ ≫ f₁) :
     pointBaseSquare J Φ (𝟙 A₁) hsq = CommAlgCat.AlgebraSquare.id _ (pointStalkAlgebra J Φ f₁) := by
   refine (CommAlgCat.AlgebraSquare.mk.injEq _ _ _ _ _ _).mpr ⟨?_, rfl⟩
   change ((Φ.presheafFiber (A := CommRingCat)).map (𝟙 A₁.obj)).hom = RingHom.id _
-  rw [Functor.map_id]
+  rw [CategoryTheory.Functor.map_id]
   rfl
 
 omit [LocallySmall.{max u v w} C] in
@@ -238,7 +242,7 @@ private theorem isPointStalkBaseMap_of_comp_eq_id {a : A₁ ⟶ A₂} {a' : A₂
     have := ConcreteCategory.congr_hom (Functor.map_comp (Stacks.sheafModuleFiberOfCommRing Φ D)
       (φ'.f n) (φ.f n)) m
     have hf : φ'.f n ≫ φ.f n = 𝟙 _ := by rw [← HomologicalComplex.comp_f, hφ]; rfl
-    erw [hf, Functor.map_id] at this
+    erw [hf, CategoryTheory.Functor.map_id] at this
     exact this.symm
   rw [e, ← h n, hm] at key
   exact (CommAlgCat.squareCotangentComplexMap_algebraSquareId_apply _ n _).symm.trans key
@@ -371,3 +375,4 @@ end Tower
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -34,19 +34,21 @@ the monoidal functor `y^*`, it identifies `y^*M ⊗_R y^*(g_{QCoh,*}𝒪_𝒰)` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} {g : 𝒰 ⟶ 𝒳} (hg : IsAffineHom B S hS g)
   {R : Type u} [CommRing R] {y : 𝒳.val.val.obj}
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
-  {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+  {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
 
 /-- **The projection formula at a point**: for `g` affine, `y` over `Spec R` and `(x₀, g x₀ ⟶ y)`
 the terminal arrow, `y^*(M ⊗ g_{QCoh,*}𝒪_𝒰) ≃ (g^*M)(x₀) = M(g x₀)` as abelian groups: the
@@ -98,7 +100,7 @@ theorem pointPullbackProjectionAddEquiv_naturality {M N : quasicoherentModules B
     ((projectionFormulaIso hg).hom.naturality φ)
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at h
   rw [pointPullbackProjectionAddEquiv_apply, pointPullbackProjectionAddEquiv_apply]
-  rw [show (tensorRight ((quasicoherentDirectImage B S hS g).obj (𝟙_ _))).map φ =
+  rw [show (MonoidalCategory.tensorRight ((quasicoherentDirectImage B S hS g).obj (𝟙_ _))).map φ =
     φ ▷ (quasicoherentDirectImage B S hS g).obj (𝟙_ _) from rfl] at h
   rw [h]
   exact pointPullbackQuasicoherentDirectImageAddEquiv_naturality B S hS g hg e ht _ _
@@ -116,3 +118,4 @@ def pointPullbackTensorProjectionAddEquiv (M : quasicoherentModules B S hS 𝒳)
     (pointPullbackProjectionAddEquiv hg e ht M)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

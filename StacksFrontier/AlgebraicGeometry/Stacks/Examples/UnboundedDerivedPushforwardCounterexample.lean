@@ -74,7 +74,7 @@ structure sheaf with its sections lifted to that universe. The field `𝔽₂` i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Stack
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Stack
 open Stacks.Cohomology.CohomologySheafOfProducts Stacks.GroupCohomology.TrivialBar
 
 /- The global instance `HasDerivedCategory.{max u v r w} (SheafOfModules.{max u v r w} O)`
@@ -145,7 +145,7 @@ acyclic on the objects of a covering class and `2 = 0` on `F`, the inhomogeneous
 complex of `ℤ/2` with coefficients `F` represents the product `∏_n F[0]⟦-n⟧` in the derived
 category: it is homotopy equivalent to the complex with zero differential and `F` in every
 degree `n ≥ 0`. -/
-def barCochainComplexIntIsoPi {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+def barCochainComplexIntIsoPi {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (F : SheafOfModules.{v} R)
     (hF : ∀ ⦃U : C⦄, B U → ∀ q : ℕ, 0 < q →
       IsZero (((_root_.SheafOfModules.evaluation R (op U)).rightDerived q).obj F))
@@ -199,10 +199,10 @@ section CharTwo
 
 /-- If `2 = 0` in `Γ(S, 𝒪_S)`, then `2 = 0` in the ring of sections of the structure sheaf of a
 category fibred in groupoids over `S`, over every object. -/
-theorem two_eq_zero_ringStructureSheafCore {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind) (h2 : (2 : Γ(S, ⊤)) = 0) (X : 𝒳ᵒᵖ) :
-    (2 : (FibredSite.ringStructureSheafCore B S hS p hp τ).obj.obj X) = 0 := by
+theorem two_eq_zero_ringStructureSheafCore {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : AlgebraicGeometry.SiteKind) (h2 : (2 : Γ(S, ⊤)) = 0) (X : 𝒳ᵒᵖ) :
+    (2 : (AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).obj.obj X) = 0 := by
   let Y := (Over.post B.inclusion).obj (p.obj X.unop)
   change (2 : Γ(Y.left, ⊤)) = 0
   calc (2 : Γ(Y.left, ⊤)) = Y.hom.appTop.hom 2 := (map_ofNat _ 2).symm
@@ -226,7 +226,7 @@ end CharTwo
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ enoughInjectives_fppfModulesUnivLESucc
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (E : AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 variable (𝒵 : AlgebraicStacks.{u, w} B S hS)
@@ -247,8 +247,8 @@ theorem shiftedStructureSheafProduct_mem :
   have := isGrothendieckAbelian_fppfModulesUnivLESucc B S hS 𝒵
   intro j
   let O : fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒵 := Stacks.SheafOfModules.uliftUnit.{u + 1} _
-  have hB : (BigFppfOver.associatedTopology B S hS 𝒵.val.val.p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (𝒵.val.val.p.obj x)) :=
+  have hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒵.val.val.p .fppf)
+      (fun x => AlgebraicGeometry.IsAffineOver B S hS (𝒵.val.val.p.obj x))) :=
     FlatFppf.hasEnoughObjects_isAffine B S hS 𝒵
   have e := homologyPiShiftSingleIso.{u, u + 1, u + 1, u, u + 1, u + 2} hB
     (fun _ : ℕ => O)
@@ -301,9 +301,9 @@ theorem not_mem_derivedPushforward_of_iso {k : Type u} [CommRing k] [Nontrivial 
   let O : fppfModulesUnivLE.{u, w, u + 1} B _ hS
       (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))) :=
     Stacks.SheafOfModules.uliftUnit.{u + 1} _
-  have hB : (BigFppfOver.associatedTopology B _ hS
-      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B _ hS
+  have hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (AlgebraicGeometry.BigFppfOver.associatedTopology B _ hS
+      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p .fppf))
+      (fun x => AlgebraicGeometry.IsAffineOver B _ hS
         ((schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p.obj x)) :=
     FlatFppf.hasEnoughObjects_isAffine B _ hS (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS))))
   have h2 : (2 : ℤ) • 𝟙 O = 0 := two_zsmul_id_eq_zero O
@@ -341,7 +341,7 @@ countable product of copies of `𝒪_S`, which is not locally quasi-coherent
 quotient it is (Tag 07B6), and Rf_* is the unbounded total derived direct image; the witness is \
 the counterexample of Tag 07DC with p = 2"]
 theorem not_forall_derivedPushforward_mem_derivedLocallyQuasicoherentFlatBaseChange :
-    ¬ ∀ (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : Scheme.{u})
+    ¬ ∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (E : AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : Scheme.{u})
         (hS : B.Contains S) (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS)
         [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
         [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)] (f : 𝒳 ⟶ 𝒴),

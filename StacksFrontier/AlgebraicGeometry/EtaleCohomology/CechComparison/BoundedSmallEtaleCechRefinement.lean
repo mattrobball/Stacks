@@ -47,15 +47,17 @@ surjectivity of `AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite`, the p
 * [Stacks Project, Tag 03XA](https://stacks.math.columbia.edu/tag/03XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
   [F.IsQuasicoherent]
 
 /-- **Every covering sieve of an object of the size-bounded small étale site with affine total
@@ -96,3 +98,4 @@ public theorem exists_sigma_sieve₀_le_isZero_cechCohomology_succ_associatedMod
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

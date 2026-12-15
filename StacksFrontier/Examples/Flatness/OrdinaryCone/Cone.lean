@@ -120,7 +120,7 @@ end Cone
 
 /-- The image of the cubic under `k[x, y, z] ≃ k[y, z][x]`. -/
 private theorem finSuccEquiv_equation :
-    finSuccEquiv k 2 (equation k) = Polynomial.X ^ 3 + Polynomial.C (X 0 * X 1) * Polynomial.X +
+    _root_.MvPolynomial.finSuccEquiv k 2 (equation k) = Polynomial.X ^ 3 + Polynomial.C (X 0 * X 1) * Polynomial.X +
       Polynomial.C (X 1 ^ 3 + X 0 ^ 2 * X 1) := by
   have h1 : (1 : Fin 3) = (0 : Fin 2).succ := rfl
   have h2 : (2 : Fin 3) = (1 : Fin 2).succ := rfl
@@ -131,7 +131,7 @@ private theorem finSuccEquiv_equation :
 /-- Over a field the cubic `z³ + (y² + xy) z + x³` is irreducible: as a polynomial in `x` over
 `k[y, z]` it is Eisenstein at the prime `(z)`. -/
 theorem irreducible_equation (k : Type*) [Field k] : Irreducible (equation k) := by
-  rw [← MulEquiv.irreducible_iff (finSuccEquiv k 2), finSuccEquiv_equation]
+  rw [← MulEquiv.irreducible_iff (_root_.MvPolynomial.finSuccEquiv k 2), finSuccEquiv_equation]
   set f : Polynomial (MvPolynomial (Fin 2) k) := Polynomial.X ^ 3 +
     Polynomial.C (X 0 * X 1) * Polynomial.X + Polynomial.C (X 1 ^ 3 + X 0 ^ 2 * X 1)
   have hmonic : f.Monic := by simp only [f]; monicity!

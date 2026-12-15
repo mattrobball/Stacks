@@ -107,15 +107,15 @@ exact functor computes the cohomology of a complex objectwise. -/
 private lemma isIso_mapDerivedNatTrans_iff {F G : A ⥤ B} [F.Additive] [G.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G] (α : F ⟶ G) (K : DerivedCategory A) :
-    IsIso ((derivedNatTrans _ _ α).app K) ↔
+    IsIso ((CategoryTheory.derivedNatTrans _ _ α).app K) ↔
       ∀ n : ℤ, IsIso (α.app ((DerivedCategory.homologyFunctor A n).obj K)) := by
   have e : DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage K) ≅ K :=
     DerivedCategory.Q.objObjPreimageIso K
-  rw [← NatTrans.isIso_app_iff_of_iso (derivedNatTrans _ _ α) e]
+  rw [← NatTrans.isIso_app_iff_of_iso (CategoryTheory.derivedNatTrans _ _ α) e]
   have he (n : ℤ) := NatTrans.isIso_app_iff_of_iso α
     ((DerivedCategory.homologyFunctor A n).mapIso e)
   simp only [← he]
-  simp only [derivedNatTrans, Localization.liftNatTrans_app, whiskerRight_app,
+  simp only [CategoryTheory.derivedNatTrans, Localization.liftNatTrans_app, whiskerRight_app,
     isIso_comp_left_iff, isIso_comp_right_iff, DerivedCategory.isIso_Q_map_iff_quasiIso,
     quasiIso_iff, quasiIsoAt_iff_isIso_homologyMap]
   refine forall_congr' fun n ↦ ?_
@@ -138,14 +138,14 @@ private lemma mapDerivedCategory_homEquiv_symm {F : A ⥤ B} {G : B ⥤ A} [F.Ad
     [PreservesFiniteLimits G] [PreservesFiniteColimits G] (adj : F ⊣ G)
     (P : CochainComplex A ℤ) (T : CochainComplex B ℤ)
     (f : P ⟶ (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj T) :
-    (((Adjunction.mapDerivedCategory adj).homEquiv
+    (((CategoryTheory.Adjunction.mapDerivedCategory adj).homEquiv
       (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj T)).symm
         (DerivedCategory.Q.map f ≫ G.mapDerivedCategoryFactors.inv.app T)) =
       F.mapDerivedCategoryFactors.hom.app P ≫
-        DerivedCategory.Q.map (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv
+        DerivedCategory.Q.map ((((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).homEquiv
           P T).symm f) := by
   simp only [Adjunction.homEquiv_counit]
-  dsimp only [Adjunction.mapDerivedCategory]
+  dsimp only [CategoryTheory.Adjunction.mapDerivedCategory]
   rw [Adjunction.localization_counit_app]
   dsimp only [CatCommSq.iso, Iso.symm_inv]
   simp only [Functor.map_comp, Category.assoc]
@@ -184,7 +184,7 @@ private lemma homEquiv_symm_mapHomologicalComplex_restriction {U V : Cᵒᵖ} (a
     {E : ModuleCat.{max u v r w} (O.obj V) ⥤ ModuleCat.{max u v r w} (O.obj U)}
     [E.Additive] (adj : E ⊣ ModuleCat.restrictScalars.{max u v r w} (O.map a).hom)
     (P : CochainComplex (PresheafOfModules.{max u v r w} O) ℤ) :
-    ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv
+    (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).homEquiv
           (((PresheafOfModules.evaluation.{max u v r w} O V).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P)
           (((PresheafOfModules.evaluation.{max u v r w} O U).mapHomologicalComplex
@@ -204,16 +204,16 @@ private lemma isIso_comparison_Q_iff {U V : Cᵒᵖ} (a : V ⟶ U)
     (adj : E ⊣ ModuleCat.restrictScalars.{max u v r w} (O.map a).hom)
     (bc : BaseChangeData.{w} O) (P : CochainComplex (PresheafOfModules.{max u v r w} O) ℤ) :
     IsIso (comparison.{w} bc a (DerivedCategory.Q.obj P)) ↔
-      IsIso ((derivedNatTrans _ _ (sectionsBaseChange.{w} O a adj)).app
+      IsIso ((CategoryTheory.derivedNatTrans _ _ (sectionsBaseChange.{w} O a adj)).app
         (DerivedCategory.Q.obj P)) := by
   unfold comparison
-  rw [isIso_homEquiv_symm_iff (bc.baseChangeAdj a) (Adjunction.mapDerivedCategory adj),
+  rw [isIso_homEquiv_symm_iff (bc.baseChangeAdj a) (CategoryTheory.Adjunction.mapDerivedCategory adj),
     restrictionMap_Q]
   simp only [← Category.assoc, Adjunction.homEquiv_naturality_right_symm, isIso_comp_right_iff]
   rw [Category.assoc, Adjunction.homEquiv_naturality_left_symm, isIso_comp_left_iff]
   dsimp only [Functor.comp_obj]
   rw [mapDerivedCategory_homEquiv_symm, homEquiv_symm_mapHomologicalComplex_restriction]
-  simp only [derivedNatTrans, Localization.liftNatTrans_app, whiskerRight_app,
+  simp only [CategoryTheory.derivedNatTrans, Localization.liftNatTrans_app, whiskerRight_app,
     isIso_comp_left_iff, isIso_comp_right_iff]
 
 /-- **The derived criterion.** Let `a : V ⟶ U` in `Cᵒᵖ`, let `E` be an exact left adjoint of
@@ -233,7 +233,7 @@ public lemma isIso_comparison_iff {U V : Cᵒᵖ} (a : V ⟶ U)
   rw [show comparison.{w} bc a K = (comparisonNatTrans.{w} bc a).app K from rfl,
     ← NatTrans.isIso_app_iff_of_iso (comparisonNatTrans.{w} bc a)
       (DerivedCategory.Q.objObjPreimageIso K),
-    ← NatTrans.isIso_app_iff_of_iso (derivedNatTrans _ _ (sectionsBaseChange.{w} O a adj))
+    ← NatTrans.isIso_app_iff_of_iso (CategoryTheory.derivedNatTrans _ _ (sectionsBaseChange.{w} O a adj))
       (DerivedCategory.Q.objObjPreimageIso K)]
   exact isIso_comparison_Q_iff O a adj bc _
 
@@ -247,7 +247,7 @@ open _root_.AlgebraicGeometry
 commutative ring.  The underlying ring structure is the one that `RingCat` supplies, so that
 this is compatible with the categories of modules over the section rings. -/
 @[instance_reducible]
-private instance sectionCommRing (X : RingedSite.{u, v, r}) (U : X.Cᵒᵖ) :
+private instance sectionCommRing (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.Cᵒᵖ) :
     CommRing ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) :=
   { (inferInstance : Ring ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) with
     mul_comm := fun x y ↦
@@ -255,7 +255,7 @@ private instance sectionCommRing (X : RingedSite.{u, v, r}) (U : X.Cᵒᵖ) :
 
 /-- Extension of scalars along the restriction homomorphism of `a : V ⟶ U` in `Cᵒᵖ`, as a left
 adjoint of restriction of scalars. -/
-private def extendScalarsAdj (X : RingedSite.{u, v, r}) {U V : X.Cᵒᵖ} (a : V ⟶ U) :
+private def extendScalarsAdj (X : AlgebraicGeometry.RingedSite.{u, v, r}) {U V : X.Cᵒᵖ} (a : V ⟶ U) :
     ModuleCat.extendScalars.{r, r, max u v r w}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map a).hom ⊣
       ModuleCat.restrictScalars.{max u v r w}
@@ -264,13 +264,13 @@ private def extendScalarsAdj (X : RingedSite.{u, v, r}) {U V : X.Cᵒᵖ} (a : V
     ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map a).hom
 
 /-- Extension of scalars is additive, being a left adjoint between additive categories. -/
-private instance extendScalarsAdditive (X : RingedSite.{u, v, r}) {U V : X.Cᵒᵖ} (a : V ⟶ U) :
+private instance extendScalarsAdditive (X : AlgebraicGeometry.RingedSite.{u, v, r}) {U V : X.Cᵒᵖ} (a : V ⟶ U) :
     (ModuleCat.extendScalars.{r, r, max u v r w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map a).hom).Additive :=
   extendScalars_additive.{r, r, max u v r w} _
 
 /-- Extension of scalars preserves finite colimits, being a left adjoint. -/
-private instance extendScalarsPreservesFiniteColimits (X : RingedSite.{u, v, r})
+private instance extendScalarsPreservesFiniteColimits (X : AlgebraicGeometry.RingedSite.{u, v, r})
     {U V : X.Cᵒᵖ} (a : V ⟶ U) :
     PreservesFiniteColimits
       (ModuleCat.extendScalars.{r, r, max u v r w}
@@ -284,13 +284,13 @@ private instance extendScalarsPreservesFiniteColimits (X : RingedSite.{u, v, r})
 /-- An object of `D(O)` on a ringed site has quasi-coherent cohomology when every one of its
 cohomology sheaves is quasi-coherent in the sense of `SheafOfModules.IsQuasicoherentOnSite`.
 This is the object condition cutting out the subcategory `D_QCoh(O) ⊆ D(O)`. -/
-def hasQuasicoherentCohomology (X : RingedSite.{u, v, r})
+def hasQuasicoherentCohomology (X : AlgebraicGeometry.RingedSite.{u, v, r})
     (K : DMod.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) : Prop :=
   ∀ n : ℤ, ∃ hM : Presheaf.IsSheaf X.J ((DerivedCategory.homologyFunctor
       (PresheafOfModules.{max u v r w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) n).obj
         K).presheaf,
-    (⟨_, hM⟩ : SheafOfModules.{max u v r w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite (⟨_, hM⟩ : SheafOfModules.{max u v r w}
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- **Quasi-coherent cohomology under flat restrictions.** Let `C` be a category viewed as a
 site with the chaotic topology, let `O` be its sheaf of rings, and assume that for every
@@ -298,7 +298,7 @@ morphism `U → V` of `C` the restriction homomorphism `O(V) → O(U)` is flat. 
 `D(O)` lies in `QC(O)` exactly when all of its cohomology sheaves are quasi-coherent, that is,
 `QC(O) = D_QCoh(O)`. -/
 @[stacks 0GZR]
-theorem isQC_iff_hasQuasicoherentCohomology (X : RingedSite.{u, v, r}) (hX : X.J = ⊥)
+theorem isQC_iff_hasQuasicoherentCohomology (X : AlgebraicGeometry.RingedSite.{u, v, r}) (hX : X.J = ⊥)
     (hflat : ∀ {U V : X.Cᵒᵖ} (a : V ⟶ U), RingHom.Flat (X.O.obj.map a).hom)
     (bc : BaseChangeData.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
     (K : DMod.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
@@ -318,14 +318,14 @@ theorem isQC_iff_hasQuasicoherentCohomology (X : RingedSite.{u, v, r}) (hX : X.J
       (Presheaf.isSheaf_bot _), ?_⟩
     rw [Stacks.ModulesOnACategory.isQuasicoherentOnSite_iff_isUniversalArrow.{u, v, r, w} hX]
     intro U V a
-    exact (Functor.isUniversalArrow_iff_isIso (extendScalarsAdj.{w} X a) _).mpr
+    exact (CategoryTheory.Functor.isUniversalArrow_iff_isIso (extendScalarsAdj.{w} X a) _).mpr
       ((isIso_comparison_iff _ a _ bc K).mp (h a) n)
   · intro h U V a
     refine (isIso_comparison_iff _ a (extendScalarsAdj.{w} X a) bc K).mpr fun n ↦ ?_
     obtain ⟨hM, hQC⟩ := h n
     rw [Stacks.ModulesOnACategory.isQuasicoherentOnSite_iff_isUniversalArrow.{u, v, r, w}
       hX] at hQC
-    exact (Functor.isUniversalArrow_iff_isIso (extendScalarsAdj.{w} X a) _).mp (hQC a)
+    exact (CategoryTheory.Functor.isUniversalArrow_iff_isIso (extendScalarsAdj.{w} X a) _).mp (hQC a)
 
 end RingedSite
 

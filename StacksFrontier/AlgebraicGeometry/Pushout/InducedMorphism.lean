@@ -36,6 +36,7 @@ closed immersions, being base changes of `i` and `j`, so the pushout exists by
 * [Stacks Project, Tag 0CYY](https://stacks.math.columbia.edu/tag/0CYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -43,21 +44,22 @@ open CategoryTheory Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing situation of [Stacks Project, Tag 0CYY]: two closed immersions `i : Z ⟶ X`
 and `j : Z ⟶ Y`, morphisms `f : X' ⟶ X` and `g : Y' ⟶ Y`, and an isomorphism over `Z` between
 the two inverse images of `Z`. -/
 structure CompatiblePushoutMorphismSituation where
   /-- The common closed subscheme. -/
-  Z : Scheme.{u}
+  Z : AlgebraicGeometry.Scheme.{u}
   /-- The first target scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The second target scheme. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The first scheme mapping to `X`. -/
-  X' : Scheme.{u}
+  X' : AlgebraicGeometry.Scheme.{u}
   /-- The second scheme mapping to `Y`. -/
-  Y' : Scheme.{u}
+  Y' : AlgebraicGeometry.Scheme.{u}
   /-- The first closed immersion. -/
   i : Z ⟶ X
   /-- The second closed immersion. -/
@@ -67,9 +69,9 @@ structure CompatiblePushoutMorphismSituation where
   /-- The morphism from the second source piece. -/
   g : Y' ⟶ Y
   /-- The morphism `i` is a closed immersion. -/
-  [isClosedImmersion_i : IsClosedImmersion i]
+  [isClosedImmersion_i : AlgebraicGeometry.IsClosedImmersion i]
   /-- The morphism `j` is a closed immersion. -/
-  [isClosedImmersion_j : IsClosedImmersion j]
+  [isClosedImmersion_j : AlgebraicGeometry.IsClosedImmersion j]
   /-- The identification between the two inverse images of `Z`. -/
   φ : pullback f i ≅ pullback g j
   /-- The identification of the inverse images of `Z` is a morphism over `Z`. -/
@@ -84,7 +86,7 @@ variable (S : CompatiblePushoutMorphismSituation.{u})
 
 /-- The inverse image of `Z` in `X'`, in the situation of [Stacks Project, Tag 0CYY].  It is
 also the inverse image of `Z` in `Y'`, through the given identification. -/
-abbrev intersection : Scheme.{u} := pullback S.f S.i
+abbrev intersection : AlgebraicGeometry.Scheme.{u} := pullback S.f S.i
 
 /-- The map from the common inverse image of `Z` to `X'`, in the situation of
 [Stacks Project, Tag 0CYY]. -/
@@ -96,18 +98,18 @@ abbrev toY' : S.intersection ⟶ S.Y' := S.φ.hom ≫ pullback.fst S.g S.j
 
 /-- The map to `X'` out of the common inverse image of `Z` is a closed immersion, being a base
 change of `i`.  This is part of the situation of [Stacks Project, Tag 0CYY]. -/
-instance isClosedImmersion_toX' : IsClosedImmersion S.toX' := inferInstance
+instance isClosedImmersion_toX' : AlgebraicGeometry.IsClosedImmersion S.toX' := inferInstance
 
 /-- The map to `Y'` out of the common inverse image of `Z` is a closed immersion, being a base
 change of `j` composed with an isomorphism.  This is part of the situation of
 [Stacks Project, Tag 0CYY]. -/
-instance isClosedImmersion_toY' : IsClosedImmersion S.toY' :=
-  (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion) S.φ.hom
+instance isClosedImmersion_toY' : AlgebraicGeometry.IsClosedImmersion S.toY' :=
+  (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion) S.φ.hom
     (pullback.fst S.g S.j)).2 inferInstance
 
 /-- The scheme obtained by gluing `X'` and `Y'` along their identified inverse images of `Z`,
 in the situation of [Stacks Project, Tag 0CYY].  It exists by [Stacks Project, Tag 0B7M]. -/
-abbrev sourcePushout : Scheme.{u} := pushout S.toX' S.toY'
+abbrev sourcePushout : AlgebraicGeometry.Scheme.{u} := pushout S.toX' S.toY'
 
 /-- The morphism from the glued source to the pushout of `X` and `Y` along `Z`, in the
 situation of [Stacks Project, Tag 0CYY].  This is the morphism whose properties that tag
@@ -136,3 +138,4 @@ end CompatiblePushoutMorphismSituation
 end AlgebraicGeometry
 
 end
+end Stacks

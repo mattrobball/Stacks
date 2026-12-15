@@ -28,33 +28,35 @@ spectrum `V` of `A` over `U` to the terminal object of the slice at `U` is the a
 * [Stacks Project, Tag 023L](https://stacks.math.columbia.edu/tag/023L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology Stacks.CechSite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology Stacks.CechSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left] (A : Type u) [CommRing A]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left] (A : Type u) [CommRing A]
   [Algebra (Γ(U.left, ⊤) : Type u) A]
 
 /-- The universe lift of `A` as a `ULift Γ(U.left, 𝒪)`-algebra, the target of
 `AlgebraicTopology.algebraMapArrow Γ(U.left, 𝒪) A`. -/
 public abbrev overAffineAlgObj : CommAlgCat.{u} (ULift.{u} (Γ(U.left, ⊤) : Type u)) :=
-  (algebraMapArrow (Γ(U.left, ⊤) : Type u) A).right
+  (AlgebraicTopology.algebraMapArrow (Γ(U.left, ⊤) : Type u) A).right
 
 /-- The arrow on sections induced by the morphism from `Spec A`, over `U`, to the terminal object
 of `Over U` is isomorphic to the algebra map `Γ(U.left, 𝒪) ⟶ A`. -/
 public def sectionsTerminalArrowIsoAlgebraMapArrow :
     sectionsTerminalArrow ((overAffineAlgSpec U).obj (op (overAffineAlgObj U A)))
         (overAffineAlgΓ U).leftOp ≅
-      algebraMapArrow (Γ(U.left, ⊤) : Type u) A :=
+      AlgebraicTopology.algebraMapArrow (Γ(U.left, ⊤) : Type u) A :=
   sectionsTerminalArrowIsoOfAdjunction (overAffineAlgAdjunction U) CommAlgCat.isInitialSelf
-    (algebraMapArrow (Γ(U.left, ⊤) : Type u) A).hom
+    (AlgebraicTopology.algebraMapArrow (Γ(U.left, ⊤) : Type u) A).hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

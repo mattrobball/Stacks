@@ -46,15 +46,17 @@ representable `f`, carry the same tag at
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIF, the equivalence of conditions (1) and (2).** Let `P` be a property of
 morphisms of algebraic spaces over `S` which is étale-smooth local on the source-and-target, and
@@ -78,3 +80,4 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_iff_some
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -61,9 +61,10 @@ therefore in the support of `H^i(ω^•_{A/R})` exactly when the localization is
 * [Stacks Project, Tag 0E9P](https://stacks.math.columbia.edu/tag/0E9P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -136,12 +137,12 @@ theorem ringKrullDim_eq_height_of_ringEquiv
 private theorem nontrivial_localized_derivedExt_congr
     {P M : Type u} [CommRing P] [AddCommGroup M] [Module P M]
     (r s : Ideal P) [r.IsPrime] [s.IsPrime] (h : r = s) (k : ℤ) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime r)) 0).obj
         (ModuleCat.of (Localization.AtPrime r) (LocalizedModule r.primeCompl M)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime r)) 0).obj
         (ModuleCat.of (Localization.AtPrime r) (Localization.AtPrime r))) k) ↔
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime s)) 0).obj
         (ModuleCat.of (Localization.AtPrime s) (LocalizedModule s.primeCompl M)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime s)) 0).obj
@@ -157,7 +158,7 @@ private theorem ext_subsingleton_of_lt_depth
     (hIM : I • (⊤ : Submodule R M) ≠ ⊤)
     (hN : ∃ n : ℕ, I ^ n ≤ Module.annihilator R N)
     (i : ℕ) (hi : (i : ℕ∞) < Module.depth R I M) :
-    Subsingleton (Ext N M i) := by
+    Subsingleton (Abelian.Ext N M i) := by
   obtain ⟨n, hn⟩ := hN
   exact ModuleCat.subsingleton_ext_of_lt_ideal_depth I M N hIM hn hi
 
@@ -202,7 +203,7 @@ private theorem finite_of_surjective_scalarMap
 /-- `Ext` between modules placed in degree zero vanishes in negative degrees. -/
 theorem subsingleton_derivedExt_of_neg
     {P : Type u} [CommRing P] (N M : ModuleCat.{u} P) (k : ℤ) (hk : ¬ 0 ≤ k) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj N)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M) k) := by
   have hsrc : (((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj N)).IsLE 0 :=
@@ -222,7 +223,7 @@ theorem subsingleton_derivedExt_of_neg
 theorem finite_derivedExt
     {P : Type u} [CommRing P] [IsNoetherianRing P] [Small.{u} P]
     (N M : ModuleCat.{u} P) [Module.Finite P N] [Module.Finite P M] (k : ℤ) :
-    Module.Finite P (DerivedCategory.Ext
+    Module.Finite P (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj N)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M) k) := by
   classical
@@ -232,7 +233,7 @@ theorem finite_derivedExt
   by_cases hk : 0 ≤ k
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
     let e₀ : Abelian.Ext N M n ≃+
-        DerivedCategory.Ext
+        CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj N)
           ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M) (n : ℤ) :=
       Abelian.Ext.homAddEquiv.{u + 1, u, u, u + 1}
@@ -305,7 +306,7 @@ private theorem nontrivial_localized_ext_of_nontrivial_localizedHomology
             ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))))) :
     Nontrivial
       (LocalizedModule (PrimeSpectrum.comap p.toRingHom q).asIdeal.primeCompl
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} p.Poly) 0).obj
             ((ModuleCat.restrictScalars p.toRingHom).obj (ModuleCat.of A (ULift.{u} A))))
           ((DerivedCategory.singleFunctor (ModuleCat.{u} p.Poly) 0).obj
@@ -346,7 +347,7 @@ private theorem nontrivial_localized_ext_of_nontrivial_localizedHomology
   let α := (coextendScalarsToDerivedCategory p.toRingHom).totalRightDerivedUnit
     DerivedCategory.Qh (HomotopyCategory.quasiIso (ModuleCat.{u} P) (ComplexShape.up ℤ))
   let eExt := (derivedCoextendScalarsHomologyLinearEquivExt p.toRingHom RF α).linearEquiv input k
-  have hfiniteExt : Module.Finite P (DerivedCategory.Ext extSource input k) :=
+  have hfiniteExt : Module.Finite P (CategoryTheory.DerivedCategory.Ext extSource input k) :=
     finite_derivedExt _ _ k
   have hfiniteHP : Module.Finite P ((ModuleCat.restrictScalars p.toRingHom).obj H) :=
     Module.Finite.equiv eExt.symm
@@ -379,9 +380,9 @@ private theorem nontrivial_ext_localization_of_nontrivial_localized_ext
     {P : Type u} [CommRing P] [IsNoetherianRing P] (M : ModuleCat.{u} P) [Module.Finite P M]
     (r : Ideal P) [r.IsPrime] (k : ℤ)
     (h : Nontrivial (LocalizedModule r.primeCompl
-      (DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M)
+      (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M)
         ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj (ModuleCat.of P P)) k))) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime r)) 0).obj
         (ModuleCat.of (Localization.AtPrime r)
           (LocalizedModule r.primeCompl (M : Type u))))
@@ -391,7 +392,7 @@ private theorem nontrivial_ext_localization_of_nontrivial_localized_ext
   let input := (DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj (ModuleCat.of P P)
   let G := ModuleCat.localizedModuleFunctor T
   have hKge : ∃ b : ℤ, input.IsGE b := ⟨0, inferInstance⟩
-  have h' : Nontrivial (DerivedCategory.Ext
+  have h' : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj (G.obj M))
       (G.mapDerivedCategory.obj input) k) :=
     (localized_ext_nontrivial_iff (A := P) (T := T) (K := input) hKge
@@ -439,7 +440,7 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
   let M₀ := (ModuleCat.restrictScalars p.toRingHom).obj (ModuleCat.of A (ULift.{u} A))
   let instM₀ : Module P (M₀ : Type u) := M₀.isModule
   have hM₀ : Module.Finite P (M₀ : Type u) := finite_restrictScalars_ulift p
-  have hrLocal : Nontrivial (DerivedCategory.Ext
+  have hrLocal : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime r.asIdeal)) 0).obj
         (ModuleCat.of (Localization.AtPrime r.asIdeal)
           (LocalizedModule r.asIdeal.primeCompl (M₀ : Type u))))
@@ -551,7 +552,7 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
   let eFiberP := Ideal.Fiber.localizationAlgEquivQuotient pBase Qp
   have hCMQ : Module.IsMaximalCohenMacaulay (Localization.AtPrime Qp)
       (Localization.AtPrime Qp) :=
-    pBase.isMaximalCohenMacaulay_localization_fiber_mvPolynomial (Fin p.variableCount) Qp
+    (Stacks.Ideal.isMaximalCohenMacaulay_localization_fiber_mvPolynomial pBase (Fin p.variableCount) Qp)
   let : Nontrivial (S₀ ⧸ J₀') :=
     eFiberP.toRingEquiv.toEquiv.nontrivial_congr.mp inferInstance
   let : IsLocalRing (S₀ ⧸ J₀') := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
@@ -626,7 +627,7 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
         change ULift.up (p.toRingHom x * a.down) = ULift.up 0
         rw [RingHom.mem_ker.mp hx, zero_mul]
       rw [hxa, LocalizedModule.zero_mk]
-  have hrLocal' : Nontrivial (DerivedCategory.Ext
+  have hrLocal' : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} S₀) 0).obj N)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} S₀) 0).obj (ModuleCat.of S₀ S₀)) k) :=
     (nontrivial_localized_derivedExt_congr (M := (M₀ : Type u)) rP r.asIdeal hQpcomp k).mpr
@@ -661,3 +662,4 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
 end Dualizing
 
 end
+end Stacks

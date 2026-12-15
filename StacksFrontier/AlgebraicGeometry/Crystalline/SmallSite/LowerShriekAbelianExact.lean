@@ -61,6 +61,7 @@ also what makes `i_!` preserve the final *set-valued* sheaf, hence what makes th
 * [Stacks Project, Tag 00X6](https://stacks.math.columbia.edu/tag/00X6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,7 +73,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -129,3 +130,4 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -49,7 +49,7 @@ read against.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 
 universe u
@@ -81,7 +81,7 @@ private theorem projective_singleBase_X (i n : ℤ) : Projective ((singleBase X 
       (ModuleCat.of (baseRing X) (baseRing X)) n hn).projective
 
 /-- The single complex of the free module `A` in degree `i` is K-flat (Tag 064K). -/
-private theorem kFlat_singleBase (i : ℤ) : (singleBase X i).KFlat := by
+private theorem kFlat_singleBase (i : ℤ) : (CochainComplex.KFlat (singleBase X i)) := by
   have h (k : ℤ) : Module.Flat (baseRing X) ((singleBase X i).X k) :=
     have := projective_singleBase_X X i k
     have : Module.Projective (baseRing X) ((singleBase X i).X k) := inferInstance

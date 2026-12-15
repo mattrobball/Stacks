@@ -116,9 +116,9 @@ lemma bijective_comp_adjunctionTensorMap (G : D) (H T : C)
     [(tensorRightOf B (L.obj H)).Full] [(tensorRightOf B (L.obj H)).Faithful]
     [IsIso (α.app (T, H))] :
     Function.Bijective (fun s : T ⟶ R.obj G =>
-      (tensorRightOf A H).map s ≫ adjunctionTensorMap adj A B α G H) := by
+      (tensorRightOf A H).map s ≫ CategoryTheory.adjunctionTensorMap adj A B α G H) := by
   have hrw : (fun s : T ⟶ R.obj G =>
-        (tensorRightOf A H).map s ≫ adjunctionTensorMap adj A B α G H) =
+        (tensorRightOf A H).map s ≫ CategoryTheory.adjunctionTensorMap adj A B α G H) =
       (adj.homEquiv ((tensorRightOf A H).obj T) ((tensorRightOf B (L.obj H)).obj G)) ∘
         (fun w : (tensorRightOf B (L.obj H)).obj (L.obj T) ⟶
             (tensorRightOf B (L.obj H)).obj G => α.app (T, H) ≫ w) ∘
@@ -146,15 +146,15 @@ equivalence hypotheses say that `H` and `f^* H` are invertible modules. -/
 theorem isIso_adjunctionTensorMap (G : D) (H : C)
     [(tensorRightOf A H).IsEquivalence] [(tensorRightOf B (L.obj H)).IsEquivalence]
     (hα : ∀ M : C, IsIso (α.app (M, H))) :
-    IsIso (adjunctionTensorMap adj A B α G H) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G H) := by
   have key : ∀ T : C, Function.Bijective (fun s : T ⟶ R.obj G =>
-      A.map (s ×ₘ 𝟙 H) ≫ adjunctionTensorMap adj A B α G H) := fun T =>
+      A.map (s ×ₘ 𝟙 H) ≫ CategoryTheory.adjunctionTensorMap adj A B α G H) := fun T =>
     @bijective_comp_adjunctionTensorMap _ _ _ _ _ _ adj A B α G H T _ _ (hα T)
   -- Composition with the map is injective on endomorphisms of its source: every one of those
   -- is the image of an endomorphism of `R G`, because tensoring by `H` is full.
   have inj : ∀ t₁ t₂ : A.obj (R.obj G, H) ⟶ A.obj (R.obj G, H),
-      t₁ ≫ adjunctionTensorMap adj A B α G H =
-        t₂ ≫ adjunctionTensorMap adj A B α G H → t₁ = t₂ := by
+      t₁ ≫ CategoryTheory.adjunctionTensorMap adj A B α G H =
+        t₂ ≫ CategoryTheory.adjunctionTensorMap adj A B α G H → t₁ = t₂ := by
     intro t₁ t₂ h
     obtain ⟨u₁, rfl⟩ := (tensorRightOf A H).map_surjective t₁
     obtain ⟨u₂, rfl⟩ := (tensorRightOf A H).map_surjective t₂
@@ -163,13 +163,13 @@ theorem isIso_adjunctionTensorMap (G : D) (H : C)
   -- surjectivity of composition with the map there produces a section.
   obtain ⟨P, i, s, hs⟩ : ∃ (P : C) (i : A.obj (P, H) ≅ R.obj (B.obj (G, L.obj H)))
       (s : P ⟶ R.obj G),
-      A.map (s ×ₘ 𝟙 H) ≫ adjunctionTensorMap adj A B α G H = i.hom := by
+      A.map (s ×ₘ 𝟙 H) ≫ CategoryTheory.adjunctionTensorMap adj A B α G H = i.hom := by
     refine ⟨(tensorRightOf A H).objPreimage (R.obj (B.obj (G, L.obj H))),
       (tensorRightOf A H).objObjPreimageIso (R.obj (B.obj (G, L.obj H))), ?_⟩
     exact (key ((tensorRightOf A H).objPreimage
       (R.obj (B.obj (G, L.obj H))))).surjective
       ((tensorRightOf A H).objObjPreimageIso (R.obj (B.obj (G, L.obj H)))).hom
-  have hsect : (i.inv ≫ A.map (s ×ₘ 𝟙 H)) ≫ adjunctionTensorMap adj A B α G H = 𝟙 _ := by
+  have hsect : (i.inv ≫ A.map (s ×ₘ 𝟙 H)) ≫ CategoryTheory.adjunctionTensorMap adj A B α G H = 𝟙 _ := by
     rw [Category.assoc, hs, Iso.inv_hom_id]
   refine ⟨i.inv ≫ A.map (s ×ₘ 𝟙 H), inj _ _ ?_, hsect⟩
   rw [Category.assoc, hsect, Category.comp_id, Category.id_comp]

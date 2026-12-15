@@ -83,13 +83,13 @@ generic point.** An associated point is a weakly associated point ([Stacks, Tag 
 weakly associated points of a reduced scheme are the generic points of its irreducible
 components ([Stacks, Tag 0EME]), and an irreducible scheme has exactly one generic point. -/
 theorem eq_genericPoint_of_isAssociatedPoint_structureModule {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] {x : X}
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] {x : X}
     (hx : Stacks.Divisors.IsAssociatedPoint (Stacks.Divisors.structureModule X) x) :
     x = genericPoint (X : Type u) := by
   have hmem : x ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints X :=
     (Stacks.Divisors.mem_schemeWeaklyAssociatedPoints_iff X x).2
-      (associatedPoints_subset_weaklyAssociatedPoints _ hx)
-  rw [weaklyAssociatedPointsOfScheme_eq_genericPoints X, genericPoints_eq_singleton] at hmem
+      (AlgebraicGeometry.associatedPoints_subset_weaklyAssociatedPoints _ hx)
+  rw [AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints X, genericPoints_eq_singleton] at hmem
   exact hmem
 
 /-- **The stalk of a dualizing module at a point whose local ring is a field is nontrivial.**
@@ -122,7 +122,7 @@ epimorphism `𝒪_X ⟶ ω` is an isomorphism.
 
 See the module documentation for the argument. -/
 theorem isIso_of_epi_structureModule_to_dualizingModule {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (ω : X.Modules)
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (ω : X.Modules)
     (hω : letI := HasDerivedCategory.standard X.Modules
       IsDualizingModule ω)
     (φ : Stacks.Divisors.structureModule X ⟶ ω) (hepi : Epi φ) :
@@ -141,11 +141,11 @@ theorem isIso_of_epi_structureModule_to_dualizingModule {X : Scheme.{u}}
         nontrivial_stalk_of_isDualizingModule_of_isField ω n hn
           (Field.toIsField (X.presheaf.stalk (genericPoint (X : Type u))))
       have hsurj : Function.Surjective
-          (stalkLinearMap (Stacks.Divisors.structureModule X) ω φ
+          (Root.AlgebraicGeometry.stalkLinearMap (Stacks.Divisors.structureModule X) ω φ
             (genericPoint (X : Type u))) :=
         Stacks.Chow.surjective_stalkLinearMap_of_epi φ hepi _
       have hinj : Function.Injective
-          ((stalkLinearMap (Stacks.Divisors.structureModule X) ω φ
+          ((Root.AlgebraicGeometry.stalkLinearMap (Stacks.Divisors.structureModule X) ω φ
               (genericPoint (X : Type u))).comp
             (Stacks.Divisors.unitStalkLinearEquiv
               (genericPoint (X : Type u))).toLinearMap) :=

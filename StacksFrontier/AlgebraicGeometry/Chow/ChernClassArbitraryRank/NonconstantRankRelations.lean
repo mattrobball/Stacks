@@ -120,11 +120,11 @@ theorem res_totalChernClassOfModule_tensorObj_of_rank {Y' : Scheme.{u}} {sY' : Y
       ((Scheme.Modules.pullback h).obj E) a]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback h).obj F) b] :
-    TotalChowClass.res h hs (totalChernClassOfModule C sX (Scheme.Modules.tensorObj E F)) =
-      totalChern C sY' (Scheme.Modules.tensorObj ((Scheme.Modules.pullback h).obj E)
+    TotalChowClass.res h hs (totalChernClassOfModule C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) =
+      totalChern C sY' (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback h).obj E)
         ((Scheme.Modules.pullback h).obj F)) (a * b) := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback h).obj (Scheme.Modules.tensorObj E F)) (a * b) :=
+      ((Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (a * b) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (pullbackTensorObjIso h E F).symm inferInstance
   rw [res_totalChernClassOfModule_of_rank C sX _ h hs (a * b)]
@@ -138,7 +138,7 @@ locally free on `X`, of ranks not necessarily constant,
 in the ring of total classes, at the rank classes and Chern classes of Stacks 0ESW. On the pieces
 where both ranks are constant this is Stacks 0FA6. -/
 theorem homComponent_one_totalChernClassOfModule_tensorObj :
-    TotalChowClass.homComponent 1 (totalChernClassOfModule C sX (Scheme.Modules.tensorObj E F)) =
+    TotalChowClass.homComponent 1 (totalChernClassOfModule C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) =
       rankTotalClass C sX E * TotalChowClass.homComponent 1 (totalChernClassOfModule C sX F) +
         rankTotalClass C sX F * TotalChowClass.homComponent 1 (totalChernClassOfModule C sX E) := by
   refine TotalChowClass.eq_of_res_eq_of_rank E F fun V a b ha hb ↦ ?_
@@ -162,7 +162,7 @@ in the ring of total classes, at the rank classes and Chern classes of Stacks 0E
 `(r(ℰ) choose 2)` is `Stacks.Chow.rankChooseTwoClass`. On the pieces where both ranks are
 constant this is Stacks 0FA6. -/
 theorem homComponent_two_totalChernClassOfModule_tensorObj :
-    TotalChowClass.homComponent 2 (totalChernClassOfModule C sX (Scheme.Modules.tensorObj E F)) =
+    TotalChowClass.homComponent 2 (totalChernClassOfModule C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) =
       rankTotalClass C sX E * TotalChowClass.homComponent 2 (totalChernClassOfModule C sX F) +
         rankTotalClass C sX F * TotalChowClass.homComponent 2 (totalChernClassOfModule C sX E) +
         rankChooseTwoClass C sX E *
@@ -261,7 +261,7 @@ variable (E : X.Modules) [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyF
 /-- **`ℰ ⊗ ℰ^∨ ≅ 𝓗om(ℰ, ℰ)`** for a finite locally free module (Stacks 0FNV): the canonical map
 sending `f ⊗ λ` to `g ↦ λ(g) f` is an isomorphism. -/
 def tensorObjDualSheafIsoSheafHom :
-    Scheme.Modules.tensorObj E (dualSheaf E) ≅
+    AlgebraicGeometry.Scheme.Modules.tensorObj E (dualSheaf E) ≅
       Stacks.SheafOfModules.OnSpace.sheafHom X.toRingedSpace E E :=
   haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := structureSheafRing X.toRingedSpace) E := hE
@@ -278,24 +278,24 @@ theorem isFiniteLocallyFree_sheafHom :
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (tensorObjDualSheafIsoSheafHom E)
 
 /-- The polynomial `P = 2 r c₂ - (r - 1) c₁²` of Stacks 0FA7, homogeneous of degree `2`. -/
-def sheafEndChernPolynomial : ChernPolynomial.homogeneousSubmodule 2 :=
+def sheafEndChernPolynomial : AlgebraicGeometry.ChernPolynomial.homogeneousSubmodule 2 :=
   ⟨2 * MvPolynomial.X none * MvPolynomial.X (some 2) -
       (MvPolynomial.X none - 1) * MvPolynomial.X (some 1) ^ 2, by
-    have hr := MvPolynomial.isWeightedHomogeneous_X ℤ chernPolynomialWeight none
-    have h1 := MvPolynomial.isWeightedHomogeneous_X ℤ chernPolynomialWeight (some 1)
-    have h2 := MvPolynomial.isWeightedHomogeneous_X ℤ chernPolynomialWeight (some 2)
-    have hc : MvPolynomial.IsWeightedHomogeneous chernPolynomialWeight
-        (2 : ChernPolynomial) 0 := by
-      rw [show (2 : ChernPolynomial) = MvPolynomial.C 2 from (map_ofNat _ 2).symm]
-      exact MvPolynomial.isWeightedHomogeneous_C chernPolynomialWeight 2
-    have hone : MvPolynomial.IsWeightedHomogeneous chernPolynomialWeight
-        (1 : ChernPolynomial) 0 := MvPolynomial.isWeightedHomogeneous_one ℤ chernPolynomialWeight
+    have hr := MvPolynomial.isWeightedHomogeneous_X ℤ AlgebraicGeometry.chernPolynomialWeight none
+    have h1 := MvPolynomial.isWeightedHomogeneous_X ℤ AlgebraicGeometry.chernPolynomialWeight (some 1)
+    have h2 := MvPolynomial.isWeightedHomogeneous_X ℤ AlgebraicGeometry.chernPolynomialWeight (some 2)
+    have hc : MvPolynomial.IsWeightedHomogeneous AlgebraicGeometry.chernPolynomialWeight
+        (2 : AlgebraicGeometry.ChernPolynomial) 0 := by
+      rw [show (2 : AlgebraicGeometry.ChernPolynomial) = MvPolynomial.C 2 from (map_ofNat _ 2).symm]
+      exact MvPolynomial.isWeightedHomogeneous_C AlgebraicGeometry.chernPolynomialWeight 2
+    have hone : MvPolynomial.IsWeightedHomogeneous AlgebraicGeometry.chernPolynomialWeight
+        (1 : AlgebraicGeometry.ChernPolynomial) 0 := MvPolynomial.isWeightedHomogeneous_one ℤ AlgebraicGeometry.chernPolynomialWeight
     refine Submodule.sub_mem _ ?_ ?_
     · exact (hc.mul hr).mul h2
     · rw [pow_two]
       exact (Submodule.sub_mem (MvPolynomial.weightedHomogeneousSubmodule ℤ
-        chernPolynomialWeight 0) hr hone :
-          MvPolynomial.IsWeightedHomogeneous chernPolynomialWeight _ 0).mul (h1.mul h1)⟩
+        AlgebraicGeometry.chernPolynomialWeight 0) hr hone :
+          MvPolynomial.IsWeightedHomogeneous AlgebraicGeometry.chernPolynomialWeight _ 0).mul (h1.mul h1)⟩
 
 /-- **The example of Stacks 0FA7 in the ring of total classes**: `c₂(𝓗om(ℰ, ℰ)) = P(ℰ)` for
 `P = 2 r c₂ - (r - 1) c₁²`. -/
@@ -303,7 +303,7 @@ theorem homComponent_two_totalChernClassOfModule_sheafHom :
     haveI := isFiniteLocallyFree_sheafHom E
     TotalChowClass.homComponent 2 (totalChernClassOfModule C sX
         (Stacks.SheafOfModules.OnSpace.sheafHom X.toRingedSpace E E)) =
-      chernPolynomialClass C sX E (sheafEndChernPolynomial : ChernPolynomial) := by
+      chernPolynomialClass C sX E (sheafEndChernPolynomial : AlgebraicGeometry.ChernPolynomial) := by
   have := isFiniteLocallyFree_sheafHom E
   have := isFiniteLocallyFree_dualSheaf E hE
   rw [← totalChernClassOfModule_congr C sX (tensorObjDualSheafIsoSheafHom E),
@@ -436,7 +436,7 @@ cohomology ring A^*(X): c_1(E tensor F) = r(E) c_1(F) + r(F) c_1(E), at the rank
 of Tag 0ESW"]
 theorem chernClassOfLocallyFree_tensorObj_one_chowCohomology :
     letI := chowCohomologyRingOfInvertible C sX
-    chernClassOfLocallyFreeChowCohomology C sX (Scheme.Modules.tensorObj E F) 1 =
+    chernClassOfLocallyFreeChowCohomology C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) 1 =
       rankChowCohomology C sX E * chernClassOfLocallyFreeChowCohomology C sX F 1 +
         rankChowCohomology C sX F * chernClassOfLocallyFreeChowCohomology C sX E 1 := by
   let := chowCohomologyRingOfInvertible C sX
@@ -467,7 +467,7 @@ cohomology ring A^*(X): c_2(E tensor F) = r(E) c_2(F) + r(F) c_2(E) + binom(r(E)
 binom(r(E),2) being the class which is binom(r,2) where the rank is r"]
 theorem chernClassOfLocallyFree_tensorObj_two_chowCohomology :
     letI := chowCohomologyRingOfInvertible C sX
-    chernClassOfLocallyFreeChowCohomology C sX (Scheme.Modules.tensorObj E F) 2 =
+    chernClassOfLocallyFreeChowCohomology C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) 2 =
       rankChowCohomology C sX E * chernClassOfLocallyFreeChowCohomology C sX F 2 +
         rankChowCohomology C sX F * chernClassOfLocallyFreeChowCohomology C sX E 2 +
         rankChooseTwoChowCohomology C sX E * chernClassOfLocallyFreeChowCohomology C sX F 1 ^ 2 +

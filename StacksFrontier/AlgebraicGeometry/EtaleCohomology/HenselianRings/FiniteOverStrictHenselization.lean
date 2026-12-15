@@ -29,42 +29,45 @@ decomposition, with components indexed by the lifts of the geometric point, is
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite scheme over the spectrum of a strictly henselian local ring is a finite coproduct
 of spectra of strictly henselian local rings, each finite over the base. -/
 @[sga "4 VIII 5.4"]
 theorem exists_finite_coproduct_strictHenselian_of_finite
-    (R : Type u) [CommRing R] [_root_.StrictlyHenselianLocalRing R]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of R)) [IsFinite f] :
+    (R : Type u) [CommRing R] [StrictlyHenselianLocalRing R]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsFinite f] :
     ∃ (ι : Type u) (_ : Finite ι) (B : ι → Type u)
       (_ : ∀ i, CommRing (B i))
-      (_ : ∀ i, Algebra (Γ(Spec (.of R), ⊤)) (B i))
-      (_ : ∀ i, _root_.StrictlyHenselianLocalRing (B i)),
-      (∀ i, Module.Finite (Γ(Spec (.of R), ⊤)) (B i)) ∧
-      Nonempty ((∐ fun i : ι => Spec (.of (B i))) ≅ X) := by
-  let P := Γ(Spec (.of R), ⊤)
-  let eP : P ≃+* R := (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+      (_ : ∀ i, Algebra (Γ(AlgebraicGeometry.Spec (.of R), ⊤)) (B i))
+      (_ : ∀ i, StrictlyHenselianLocalRing (B i)),
+      (∀ i, Module.Finite (Γ(AlgebraicGeometry.Spec (.of R), ⊤)) (B i)) ∧
+      Nonempty ((∐ fun i : ι => AlgebraicGeometry.Spec (.of (B i))) ≅ X) := by
+  let P := Γ(AlgebraicGeometry.Spec (.of R), ⊤)
+  let eP : P ≃+* R := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
   let : IsLocalRing P := eP.symm.isLocalRing
-  let : _root_.StrictlyHenselianLocalRing P := strictlyHenselianLocalRing_of_ringEquiv eP.symm
+  let : StrictlyHenselianLocalRing P := strictlyHenselianLocalRing_of_ringEquiv eP.symm
   let A := Γ(X, ⊤)
-  let : IsAffine X := isAffine_of_isAffineHom f
+  let : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom f
   let : Algebra P A := f.appTop.hom.toAlgebra
   have hfinite : Module.Finite P A := by
     rw [← RingHom.finite_algebraMap]
-    exact IsFinite.finite_app f ⊤ (isAffineOpen_top _)
+    exact AlgebraicGeometry.IsFinite.finite_app f ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   obtain ⟨ι, hι, B, hBcomm, hBalg, hBstrict, hBfinite, ⟨e⟩⟩ :=
     exists_algEquiv_pi_strictHenselian_of_module_finite P A
   exact ⟨ι, hι, B, hBcomm, hBalg, hBstrict, hBfinite,
-    ⟨asIso (sigmaSpec fun i ↦ CommRingCat.of (B i)) ≪≫
-      Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.op ≪≫ X.isoSpec.symm⟩⟩
+    ⟨asIso (AlgebraicGeometry.sigmaSpec fun i ↦ CommRingCat.of (B i)) ≪≫
+      AlgebraicGeometry.Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.op ≪≫ X.isoSpec.symm⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

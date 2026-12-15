@@ -39,17 +39,19 @@ are bundled as `AlgebraicGeometry.Space.ProperKernelPairCoequalizerCore`.
 * [Stacks Project, Tag 0AGG](https://stacks.math.columbia.edu/tag/0AGG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Universal homeomorphisms from universal bijectivity and universal closedness -/
 
@@ -87,26 +89,26 @@ proper and surjective. -/
 structure ProperKernelPairCoequalizerCore : Prop where
   /-- A coequalizer of the kernel pair exists. -/
   nonempty_coequalizer : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → Nonempty (KernelPairCoequalizer B S hS g)
   /-- Clause (1): the morphism from the coequalizer to the target is finite. -/
   isFinite_toTarget : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsFinite B S hS D.toTarget.hom
   /-- Clause (2): the quotient morphism is proper. -/
   isProper_π : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsProper B S hS D.π.hom
   /-- Clause (3): the quotient morphism is surjective. -/
   isSurjective_π : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsSurjective B S hS D.π.hom
   /-- Clause (4): the morphism from the coequalizer to the target is universally injective. -/
   universallyInjective_toTarget : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       UniversallyInjective B S hS D.toTarget.hom
 
@@ -138,3 +140,4 @@ theorem properKernelPairCoequalizers_of_core
 end AlgebraicGeometry.Space
 
 end
+end Stacks

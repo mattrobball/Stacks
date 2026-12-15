@@ -24,13 +24,15 @@ witness: the restriction to the limit is the naturality of the dictionary
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -39,7 +41,7 @@ local instance instTopologicalSpaceAdicCompletion' {A : Type u} [CommRing A] (I 
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
   {I : Type u} [Category.{u} I] {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D}
   {ξ : Triple c κ.pt.obj} {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat}
@@ -50,9 +52,9 @@ component `x̂ = ω ∘ e⁻¹ ∘ Spf(φ)` of `ξ`, read through a chart `ω : 
 restriction of `ω ∘ e⁻¹ ∘ Spf(φ_k)` for a continuous ring map `φ_k : B → A_k^∧` over `S` with
 `φ = (A_k^∧ → A^∧) ∘ φ_k`, whose morphism is adic and compatible with the stage witness. -/
 theorem StageWitness.exists_mapTriple_eq_of_continuousHom {k : I} (W : StageWitness c κ ξ w k)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj κ.pt.obj, ⊤)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj, ⊤)]
     {Iℓ : Ideal Γ((BigFppfOver.toScheme B S hS).obj κ.pt.obj, ⊤)}
     {Ik : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj, ⊤)}
@@ -87,3 +89,4 @@ theorem StageWitness.exists_mapTriple_eq_of_continuousHom {k : I} (W : StageWitn
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

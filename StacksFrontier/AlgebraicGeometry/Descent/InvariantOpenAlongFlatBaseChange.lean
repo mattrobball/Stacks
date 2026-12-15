@@ -54,6 +54,7 @@ the universal property anyway.
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,14 +62,15 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 03N0 for a single surjective quasi-compact flat morphism.** An open subscheme `V` of
 the source of a surjective, quasi-compact, flat morphism `f : X ⟶ S` whose two inverse images
 under the projections of `X ×_S X` agree is the inverse image of a unique open subscheme of
 `S`. -/
-theorem existsUnique_opens_preimage_eq (f : X ⟶ S) [Surjective f] [QuasiCompact f] [Flat f]
+theorem existsUnique_opens_preimage_eq (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
     (V : X.Opens) (hV : pullback.fst f f ⁻¹ᵁ V = pullback.snd f f ⁻¹ᵁ V) :
     ∃! W : S.Opens, f ⁻¹ᵁ W = V := by
   obtain ⟨W, hW, huniq⟩ := existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage
@@ -86,15 +88,15 @@ stability of surjectivity, quasi-compactness and flatness; it is stated separate
 descent datum presents its covering as a Cartesian square rather than as a morphism already known
 to be faithfully flat. -/
 @[sga "3 V 7.3" "more general"]
-theorem existsUnique_opens_preimage_eq_of_isPullback {a c o v : Scheme.{u}} {q : c ⟶ a}
-    [Surjective q] [QuasiCompact q] [Flat q] {w : v ⟶ c} {t : v ⟶ o} {n : o ⟶ a}
+theorem existsUnique_opens_preimage_eq_of_isPullback {a c o v : AlgebraicGeometry.Scheme.{u}} {q : c ⟶ a}
+    [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Flat q] {w : v ⟶ c} {t : v ⟶ o} {n : o ⟶ a}
     (sqv : IsPullback w t q n) (V : v.Opens)
     (hV : pullback.fst t t ⁻¹ᵁ V = pullback.snd t t ⁻¹ᵁ V) :
     ∃! W : o.Opens, t ⁻¹ᵁ W = V :=
-  have _hs : Surjective t := MorphismProperty.of_isPullback (P := @Surjective) sqv inferInstance
-  have _hq : QuasiCompact t :=
-    MorphismProperty.of_isPullback (P := @QuasiCompact) sqv inferInstance
-  have _hf : Flat t := MorphismProperty.of_isPullback (P := @Flat) sqv inferInstance
+  have _hs : AlgebraicGeometry.Surjective t := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) sqv inferInstance
+  have _hq : AlgebraicGeometry.QuasiCompact t :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) sqv inferInstance
+  have _hf : AlgebraicGeometry.Flat t := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) sqv inferInstance
   existsUnique_opens_preimage_eq t V hV
 
 /-- **An open immersion whose image is the inverse image of an open of the target factors
@@ -105,14 +107,14 @@ is a morphism `ρ : z ⟶ W` making the square of `ρ`, `ι`, `W.ι` and `t` Car
 The square is `AlgebraicGeometry.isPullback_morphismRestrict` read through the isomorphism
 `AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq` between `z` and the open `t ⁻¹ᵁ W`. -/
 @[ega "I 4.4.1" "open clause", sga "5 IIIB 2.1" "(1)"]
-theorem exists_isPullback_of_preimage_eq_opensRange {o v z : Scheme.{u}} (t : v ⟶ o) (ι : z ⟶ v)
-    [IsOpenImmersion ι] {W : o.Opens} (h : t ⁻¹ᵁ W = ι.opensRange) :
+theorem exists_isPullback_of_preimage_eq_opensRange {o v z : AlgebraicGeometry.Scheme.{u}} (t : v ⟶ o) (ι : z ⟶ v)
+    [AlgebraicGeometry.IsOpenImmersion ι] {W : o.Opens} (h : t ⁻¹ᵁ W = ι.opensRange) :
     ∃ ρ : z ⟶ W.toScheme, IsPullback ρ ι W.ι t := by
   have hrange : Set.range ι.base = Set.range (t ⁻¹ᵁ W).ι.base := by
-    rw [← Scheme.Hom.coe_opensRange, ← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι, h]
-  let e : z ≅ (t ⁻¹ᵁ W).toScheme := IsOpenImmersion.isoOfRangeEq ι (t ⁻¹ᵁ W).ι hrange
-  have hfac : e.hom ≫ (t ⁻¹ᵁ W).ι = ι := IsOpenImmersion.isoOfRangeEq_hom_fac ι _ hrange
-  refine ⟨e.hom ≫ (t ∣_ W), (isPullback_morphismRestrict t W).of_iso e.symm (Iso.refl _)
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι, h]
+  let e : z ≅ (t ⁻¹ᵁ W).toScheme := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ι (t ⁻¹ᵁ W).ι hrange
+  have hfac : e.hom ≫ (t ⁻¹ᵁ W).ι = ι := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac ι _ hrange
+  refine ⟨e.hom ≫ (t ∣_ W), (AlgebraicGeometry.isPullback_morphismRestrict t W).of_iso e.symm (Iso.refl _)
     (Iso.refl _) (Iso.refl _) (by simp) ?_ (by simp) (by simp)⟩
   simp only [Iso.symm_hom, Iso.refl_hom, Category.comp_id]
   rw [← hfac, Iso.inv_hom_id_assoc]
@@ -127,9 +129,9 @@ the unique open of `o` whose inverse image is the image of `ι`.
 This is the candidate for the descended object of a descent problem whose datum is an open of a
 descended hull: the open immersion `W.ι` is the descended morphism and the Cartesian square
 identifies its base change along `t` with the given datum. -/
-theorem exists_opens_isPullback_of_preimage_eq_opensRange {a c o v z : Scheme.{u}} {q : c ⟶ a}
-    [Surjective q] [QuasiCompact q] [Flat q] {w : v ⟶ c} {t : v ⟶ o} {n : o ⟶ a}
-    (sqv : IsPullback w t q n) (ι : z ⟶ v) [IsOpenImmersion ι]
+theorem exists_opens_isPullback_of_preimage_eq_opensRange {a c o v z : AlgebraicGeometry.Scheme.{u}} {q : c ⟶ a}
+    [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Flat q] {w : v ⟶ c} {t : v ⟶ o} {n : o ⟶ a}
+    (sqv : IsPullback w t q n) (ι : z ⟶ v) [AlgebraicGeometry.IsOpenImmersion ι]
     (hinv : pullback.fst t t ⁻¹ᵁ ι.opensRange = pullback.snd t t ⁻¹ᵁ ι.opensRange) :
     ∃ W : o.Opens, (t ⁻¹ᵁ W = ι.opensRange ∧
       ∀ W' : o.Opens, t ⁻¹ᵁ W' = ι.opensRange → W' = W) ∧
@@ -141,3 +143,4 @@ theorem exists_opens_isPullback_of_preimage_eq_opensRange {a c o v z : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

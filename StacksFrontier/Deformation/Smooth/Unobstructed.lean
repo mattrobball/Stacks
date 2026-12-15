@@ -57,9 +57,10 @@ this file is `noncomputable` in that step.
 * [Stacks Project, Tag 0DZK](https://stacks.math.columbia.edu/tag/0DZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -206,7 +207,7 @@ public theorem isSmooth_baseProjection_iff_formallySmoothNAdic
   have : M.toFunctor.EssSurj := associatedMorphism_essentiallySurjective hp ξ P hξ
   have hcomp : BasedFunctor.comp M (baseProjection p) =
       restrictedCoyonedaProjection ξ.base :=
-    BasedCategory.BasedFunctor.ext' M.w
+    CategoryTheory.BasedCategory.BasedFunctor.ext' M.w
   have hcriterion := (smooth_formallySmooth_flat_specialFibre_tfae ξ.base).out 1 2
   rw [← hcomp] at hcriterion
   exact ⟨fun h => hcriterion.mp (isSmooth_comp M (baseProjection p) (hξ P) h),
@@ -230,3 +231,4 @@ public theorem isSmooth_baseProjection_iff_powerSeries
 end Deformation
 
 end
+end Stacks

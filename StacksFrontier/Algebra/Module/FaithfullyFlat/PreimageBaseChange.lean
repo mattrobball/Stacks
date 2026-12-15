@@ -29,6 +29,7 @@ bijectivity of `C' ⊗_C P → P'` when `C' = A' ⊗_A C`
 * `Submodule.mem_span_image_of_isPushout`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -141,3 +142,4 @@ theorem Submodule.mem_span_image_of_isPushout (A A' C C' : Type*)
   · intro c' z _ hz; exact hC' c' hz
 
 end
+end Stacks

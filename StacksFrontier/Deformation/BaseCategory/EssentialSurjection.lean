@@ -47,6 +47,7 @@ absolute and relative cotangent spaces.
 * [Stacks Project, Tag 06S5](https://stacks.math.columbia.edu/tag/06S5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -305,3 +306,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

@@ -34,18 +34,20 @@ between invertible modules is an isomorphism), the structure sheaf being inverti
 * [Stacks Project, Tag 0D2W](https://stacks.math.columbia.edu/tag/0D2W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] smallEtaleModulesAbelian
 
@@ -90,3 +92,4 @@ theorem isIso_modulePullback_map_of_range_subset_sectionGeneratingLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

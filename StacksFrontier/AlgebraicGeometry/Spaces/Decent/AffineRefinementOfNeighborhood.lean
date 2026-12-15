@@ -24,15 +24,17 @@ are refined by a common affine one.
 * [Stacks Project, Tag 0BGV](https://stacks.math.columbia.edu/tag/0BGV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X)
 
@@ -42,7 +44,7 @@ namespace ElementaryEtaleNeighborhood
 whose scheme is affine. -/
 theorem exists_affine_refinement (U : ElementaryEtaleNeighborhood B S hS X hX x) :
     ∃ (V : ElementaryEtaleNeighborhood B S hS X hX x) (_ : V ⟶ U),
-      IsAffine V.scheme.left.obj := by
+      AlgebraicGeometry.IsAffine V.scheme.left.obj := by
   obtain ⟨-, ⟨W, hW, rfl⟩, hxW, -⟩ :=
     U.scheme.left.obj.isBasis_affineOpens.exists_subset_of_mem_open
       (show U.point ∈ (⊤ : U.scheme.left.obj.Opens) from trivial)
@@ -56,7 +58,7 @@ common elementary étale neighborhood whose scheme is affine. -/
 @[stacks 0BGV "two neighbourhoods are refined by a common one whose scheme is affine"]
 theorem exists_affine_cone_objs (U V : ElementaryEtaleNeighborhood B S hS X hX x) :
     ∃ (W : ElementaryEtaleNeighborhood B S hS X hX x) (_ : W ⟶ U) (_ : W ⟶ V),
-      IsAffine W.scheme.left.obj := by
+      AlgebraicGeometry.IsAffine W.scheme.left.obj := by
   obtain ⟨T, a, b, -⟩ := exists_cone_objs B S hS X hX x U V
   obtain ⟨W, c, hW⟩ := exists_affine_refinement B S hS X hX x T
   exact ⟨W, c ≫ a, c ≫ b, hW⟩
@@ -66,3 +68,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

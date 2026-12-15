@@ -44,16 +44,18 @@ to the action space, and record the relations between those morphisms as hypothe
 * [Stacks Project, Tag 043Q](https://stacks.math.columbia.edu/tag/043Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
 
 /-- A morphism of algebraic spaces over `B` into the action space `G ×_B X`, read as a morphism
@@ -199,3 +201,4 @@ end EquivariantQuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

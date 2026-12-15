@@ -22,17 +22,19 @@ restricted along base change of étale charts to `X`.
   functions along the cartesian projections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SquareZeroExtension
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- The inclusion of the whole chart as an open of itself is an isomorphism of charts. -/
@@ -43,7 +45,7 @@ instance isIso_openChartInclusion_top (W : SmallEtale B S hS X.obj) :
     change IsIso ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map (openChartInclusion B S hS X.obj W ⊤)))
     rw [toScheme_map_toOver_map_openChartInclusion]
-    exact (Scheme.topIso _).isIso_hom
+    exact (AlgebraicGeometry.Scheme.topIso _).isIso_hom
   exact isIso_of_reflects_iso _ (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS)
 
 /-- **The global functions on the thickened chart are the sections of the extension.** -/
@@ -60,7 +62,7 @@ theorem thickeningΓIso_hom (W : SmallEtale B S hS X.obj) :
 theorem thickeningΓIso_naturality {W₁ W₂ : SmallEtale B S hS X.obj} (h : W₁ ⟶ W₂) :
     (thickeningΓIso E W₂).hom ≫ (chartThickeningMap B S hS E h).appTop =
       E.A.obj.map h.op ≫ (thickeningΓIso E W₁).hom := by
-  rw [thickeningΓIso_hom, thickeningΓIso_hom, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+  rw [thickeningΓIso_hom, thickeningΓIso_hom, AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   refine (congrArg (_ ≫ ·) (chartThickeningMap_appLE B S hS E h ⊤ ⊤ le_top)).trans ?_
   refine ((E.A.obj.map_comp _ _).symm).trans (Eq.trans ?_ (E.A.obj.map_comp _ _))
   exact congrArg E.A.obj.map (congrArg Quiver.Hom.op
@@ -70,14 +72,14 @@ theorem thickeningΓIso_naturality {W₁ W₂ : SmallEtale B S hS X.obj} (h : W�
 theorem thickeningΓIso_hom_comp_appTop (W : SmallEtale B S hS X.obj) :
     (thickeningΓIso E W).hom ≫ (chartImmersion B S hS E W).appTop = E.π.hom.app (op W) := by
   ext a
-  change (Scheme.restrictFunctorΓ (X := chartScheme W)).hom.app (op ⊤)
+  change (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme W)).hom.app (op ⊤)
       (E.π.hom.app (op (openChart B S hS X.obj W ⊤))
         (E.A.obj.map (openChartInclusion B S hS X.obj W ⊤).op a)) = _
   have h1 := ConcreteCategory.congr_hom
     (E.π.hom.naturality (openChartInclusion B S hS X.obj W ⊤).op) a
   have h3 := ConcreteCategory.congr_hom (appTop_openChartInclusion_top_restrictFunctorΓ B S hS W)
     (E.π.hom.app (op W) a)
-  exact (congrArg ((Scheme.restrictFunctorΓ (X := chartScheme W)).hom.app (op ⊤)) h1).trans h3
+  exact (congrArg ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme W)).hom.app (op ⊤)) h1).trans h3
 
 attribute [local instance] hasSheafify_bigFppfOver
 
@@ -132,7 +134,7 @@ instance isCoverDense_chartFactorable :
     (ambTarget E C hcU hcR)).property V.obj.hom _ _ hpb
   have hE' := (quotientMap_etale_unconditional B S hS (ambSource E C hcU hcR)
     (ambTarget E C hcU hcR)).property V.obj.hom _ _ hpb
-  exact (Scheme.ofArrows_mem_precoverage_iff @Etale).2
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.Etale).2
     ⟨fun x => ⟨⟨⟩, hS'.surj x⟩, fun _ => hE'⟩
 
 variable (i : X ⟶ ambient E C hcU hcR)
@@ -174,7 +176,7 @@ theorem ambientChartRingHom_naturality {V₁ V₂ : SmallEtale B S hS (ambient E
     exact (Iso.eq_comp_inv _).2
       (thickeningΓIso_naturality E ((smallBaseChange B S hS i (ambRep i hi)).map g)).symm
   rw [ambientChartRingHom, ambientChartRingHom, Category.assoc, hΓ', ← Category.assoc,
-    ← Scheme.Hom.comp_appTop, F₂.thickenHom_naturality g, Scheme.Hom.comp_appTop,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, F₂.thickenHom_naturality g, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     Category.assoc]
 
 /-- **The comparison of the structure sheaf of the ambient space with the restricted extension**,
@@ -202,8 +204,8 @@ theorem ambientChartRingHom_comp_π (V : SmallEtale B S hS (ambient E C hcU hcR)
       (chartImmersion B S hS E (chartX i hi V)).appTop :=
     (Iso.inv_comp_eq _).2 (thickeningΓIso_hom_comp_appTop E (chartX i hi V)).symm
   refine (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h).trans ?_)
-  exact (Scheme.Hom.comp_appTop _ _).symm.trans
-    (congrArg Scheme.Hom.appTop F.immersion_thickenHom)
+  exact (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).symm.trans
+    (congrArg AlgebraicGeometry.Scheme.Hom.appTop F.immersion_thickenHom)
 
 /-- **The structure sheaf of the ambient space is the extension restricted along base change of
 étale charts**, as a morphism of sheaves of rings; it is an isomorphism. -/
@@ -230,7 +232,7 @@ instance isIso_ambientSheafHom : IsIso (ambientSheafHom i hi) := by
       (thickeningΓIso E (chartX i hi V.unop.obj)).inv)
     have := ChartFactor.isIso_thickenHom (hi := hi) V.unop.property.some
     have : IsIso ((V.unop.property.some.thickenHom (hi := hi)).appTop) :=
-      (Scheme.Γ.mapIso (asIso (V.unop.property.some.thickenHom (hi := hi))).op).isIso_hom
+      (AlgebraicGeometry.Scheme.Γ.mapIso (asIso (V.unop.property.some.thickenHom (hi := hi))).op).isIso_hom
     infer_instance
   exact NatIso.isIso_of_isIso_app _
 
@@ -256,3 +258,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

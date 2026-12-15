@@ -51,9 +51,10 @@ needs neither 09YU nor the Noetherian hypothesis anywhere:
 * [Stacks Project, Tag 095N](https://stacks.math.columbia.edu/tag/095N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 
 universe u
 
@@ -61,6 +62,7 @@ attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFinite
 attribute [local instance 3000] Abelian.hasFiniteBiproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
@@ -103,7 +105,7 @@ private def constantSheafPointFiberIso {C : Type*} [Category C] {J : Grothendiec
     (p : J.Point.{u}) {A : Type*} [Category A] [HasProducts.{u} A] [HasColimitsOfSize.{u, u} A]
     [HasWeakSheafify J A] (M : A) :
     p.sheafFiber.obj ((constantSheaf J A).obj M) ≅ M := by
-  have : IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
   exact (p.presheafToSheafCompSheafFiberIso A).app ((Functor.const _).obj M) ≪≫
     ((isColimitConstCocone p.fiber.Elementsᵒᵖ M).coconePointUniqueUpToIso
       (p.isColimitPresheafFiberCocone ((Functor.const _).obj M))).symm
@@ -154,12 +156,12 @@ theorem exists_presentation_sheafEquiv (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hG : IsConstructibleModuleSheaf B X Λ G) :
-    ∃ (n : ℕ) (W : Fin n → Scheme.{u}) (e : ∀ i, W i ⟶ X.obj) (_ : ∀ i, Etale (e i))
-      (_ : ∀ i, IsAffine (W i))
+    ∃ (n : ℕ) (W : Fin n → AlgebraicGeometry.Scheme.{u}) (e : ∀ i, W i ⟶ X.obj) (_ : ∀ i, AlgebraicGeometry.Etale (e i))
+      (_ : ∀ i, AlgebraicGeometry.IsAffine (W i))
       (p : (∐ fun i => Stacks.EtaleCohomology.extensionByZeroConstant Λ (e i)) ⟶
         (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj G)
-      (_ : Epi p) (m : ℕ) (W' : Fin m → Scheme.{u}) (e' : ∀ l, W' l ⟶ X.obj)
-      (_ : ∀ l, Etale (e' l)) (_ : ∀ l, IsAffine (W' l))
+      (_ : Epi p) (m : ℕ) (W' : Fin m → AlgebraicGeometry.Scheme.{u}) (e' : ∀ l, W' l ⟶ X.obj)
+      (_ : ∀ l, AlgebraicGeometry.Etale (e' l)) (_ : ∀ l, AlgebraicGeometry.IsAffine (W' l))
       (q : (∐ fun l => Stacks.EtaleCohomology.extensionByZeroConstant Λ (e' l)) ⟶ kernel p),
       Epi q := by
   let eX := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)
@@ -171,7 +173,7 @@ theorem exists_presentation_sheafEquiv (X : B.Scheme)
     exists_finite_epi_sigma_moduleShriekConstant_affine_of_isConstructibleModuleSheaf B X Λ G hG
   let P : ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
       (ModuleCat.{u + 1} Λ)) := fun H => IsConstructibleModuleSheaf B X Λ H
-  let _ : P.IsWeakSerreClass :=
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   have hK : P (kernel f) :=
     P.prop_kernel f (isConstructibleModuleSheaf_sigma_moduleShriekConstant B X Λ V hV) hG
@@ -199,18 +201,18 @@ attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 /-- A monomorphism into a sheaf of `Λ`-modules on Mathlib's small étale site whose stalk at a
 point vanishes has a source with vanishing stalk there: the fibre functor of a point is left
 exact. -/
-theorem isZero_sheafFiber_of_mono_module {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
-    (s : Spec (.of Ω) ⟶ S) (Λ : Type (u + 1)) [Ring Λ]
+theorem isZero_sheafFiber_of_mono_module {S : AlgebraicGeometry.Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ S) (Λ : Type (u + 1)) [Ring Λ]
     {K L : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ)} (m : K ⟶ L) [Mono m]
-    (hL : IsZero ((Scheme.pointSmallEtale s).sheafFiber.obj L)) :
-    IsZero ((Scheme.pointSmallEtale s).sheafFiber.obj K) := by
+    (hL : IsZero ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber.obj L)) :
+    IsZero ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber.obj K) := by
   have hfil : HasFilteredColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ) :=
     hasFilteredColimitsOfSize_of_univLE.{u, u, u + 1, u + 1}
   have hab : AB5OfSize.{u, u} (ModuleCat.{u + 1} Λ) :=
     AB5OfSize_of_univLE.{u, u, u + 1, u + 1} _
-  have hm : Mono ((Scheme.pointSmallEtale s).sheafFiber.map m) := Functor.map_mono _ _
+  have hm : Mono ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber.map m) := Functor.map_mono _ _
   exact (IsZero.iff_id_eq_zero _).2
-    ((cancel_mono ((Scheme.pointSmallEtale s).sheafFiber.map m)).1 (hL.eq_of_tgt _ _))
+    ((cancel_mono ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber.map m)).1 (hL.eq_of_tgt _ _))
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -223,25 +225,25 @@ stalk of the sheaf at a geometric point of `X`, finite by Stacks 0GKC
 theorem module_finite_globalSections_inverseImage_sheafEquiv (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
-    (s : Spec (.of Ω) ⟶ X.obj) :
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ X.obj) :
     Module.Finite Λ ((Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, u + 1} Λ
-      (Spec (.of Ω))).obj ((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, u + 1} Λ s).obj
+      (AlgebraicGeometry.Spec (.of Ω))).obj ((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, u + 1} Λ s).obj
         ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F))) := by
   let G := (Stacks.EtaleCohomology.etaleModuleInverseImage.{u, u + 1} Λ s).obj
     ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)
-  let M := (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, u + 1} Λ (Spec (.of Ω))).obj G
+  let M := (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, u + 1} Λ (AlgebraicGeometry.Spec (.of Ω))).obj G
   have : HasLimitsOfSize.{0, u} (ModuleCat.{u + 1} Λ) := ModuleCat.hasLimitsOfSize.{0, u, u + 1}
   have := Stacks.EtaleCohomology.isEquivalence_globalSections_of_isSepClosed Ω
     (ModuleCat.{u + 1} Λ)
   let α : (constantSheaf _ (ModuleCat.{u + 1} Λ)).obj M ≅ G :=
-    asIso ((constantSheafΓAdj (Spec (.of Ω)).smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)
+    asIso ((constantSheafΓAdj (AlgebraicGeometry.Spec (.of Ω)).smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)
   let Ωb := AlgebraicClosure Ω
-  let a : Spec (.of Ωb) ⟶ Spec (.of Ω) := Spec.map (CommRingCat.ofHom (algebraMap Ω Ωb))
+  let a : AlgebraicGeometry.Spec (.of Ωb) ⟶ AlgebraicGeometry.Spec (.of Ω) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ω Ωb))
   let t : GeometricPoint X.obj := ⟨Ωb, a ≫ s⟩
   have : HasProducts.{u} (ModuleCat.{u + 1} Λ) := ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
-  let e₁ : (Scheme.pointSmallEtale a).sheafFiber.obj G ≅ M :=
-    (Scheme.pointSmallEtale a).sheafFiber.mapIso α.symm ≪≫ constantSheafPointFiberIso _ M
-  let e₂ : (Scheme.pointSmallEtale a).sheafFiber.obj G ≅
+  let e₁ : (AlgebraicGeometry.Scheme.pointSmallEtale a).sheafFiber.obj G ≅ M :=
+    (AlgebraicGeometry.Scheme.pointSmallEtale a).sheafFiber.mapIso α.symm ≪≫ constantSheafPointFiberIso _ M
+  let e₂ : (AlgebraicGeometry.Scheme.pointSmallEtale a).sheafFiber.obj G ≅
       (etaleModuleStalkFunctor.{u, u + 1, u + 1} B X Λ t).obj F :=
     (Stacks.EtaleCohomology.etaleModuleStalkPullbackIso.{u, u + 1} Λ s a).app _ ≪≫
       (sheafEquivCompSheafFiberIso.{u, u + 1, u + 1} B X Λ t).app F
@@ -258,7 +260,7 @@ theorem exists_pointEmbedding_of_isConstructibleModuleSheaf (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F) (x : X.obj) :
-    ∃ (Y : B.Scheme) (f : Y ⟶ X) (_ : IsFinite (B.inclusion.map f))
+    ∃ (Y : B.Scheme) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map f))
       (_ : FinitePresentation (B.inclusion.map f)) (M : ModuleCat.{u + 1} Λ)
       (_ : Module.Finite Λ M)
       (ψ : ((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} Λ)
@@ -272,7 +274,7 @@ theorem exists_pointEmbedding_of_isConstructibleModuleSheaf (X : B.Scheme)
   obtain ⟨Y, f, hf, hfp, M, hM, ψ, Ω, _, _, t, ht, hz⟩ :=
     Stacks.EtaleCohomology.exists_stage_pointEmbedding Λ (eX.functor.obj F) e p e' q
       (module_finite_globalSections_inverseImage_sheafEquiv B Λ X F hF) x
-  have : LocallyOfFinitePresentation f := hfp.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f X.property
   let YB : B.Scheme := B.obj Y hY
   let fB : YB ⟶ X := ObjectProperty.homMk f
@@ -283,7 +285,7 @@ theorem exists_pointEmbedding_of_isConstructibleModuleSheaf (X : B.Scheme)
   let ψB := eY.fullyFaithfulFunctor.preimage (Pb.inv ≫ ψ ≫ γ.inv)
   have hψB : eY.functor.map ψB = Pb.inv ≫ ψ ≫ γ.inv := eY.fullyFaithfulFunctor.map_preimage _
   let Ωb := AlgebraicClosure Ω
-  let a : Spec (.of Ωb) ⟶ Spec (.of Ω) := Spec.map (CommRingCat.ofHom (algebraMap Ω Ωb))
+  let a : AlgebraicGeometry.Spec (.of Ωb) ⟶ AlgebraicGeometry.Spec (.of Ω) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ω Ωb))
   let tb : GeometricPoint YB.obj := ⟨Ωb, a ≫ t⟩
   refine ⟨YB, fB, hf, hfp, M, hM, ψB, tb, ht _, ?_⟩
   have hcomp : (eY.functor.map (kernel.ι ψB) ≫ Pb.inv) ≫ ψ = 0 := by
@@ -292,8 +294,8 @@ theorem exists_pointEmbedding_of_isConstructibleModuleSheaf (X : B.Scheme)
       kernel.condition, Functor.map_zero, zero_comp]
   have : Mono (eY.functor.map (kernel.ι ψB)) := Functor.map_mono _ _
   have hmono : Mono (kernel.lift ψ _ hcomp) := mono_of_mono_fac (kernel.lift_ι _ _ _)
-  have hzK : IsZero ((Scheme.pointSmallEtale tb.hom).sheafFiber.obj (kernel ψ)) :=
-    IsZero.of_iso (Functor.map_isZero (Scheme.pointSmallEtale a).sheafFiber hz)
+  have hzK : IsZero ((AlgebraicGeometry.Scheme.pointSmallEtale tb.hom).sheafFiber.obj (kernel ψ)) :=
+    IsZero.of_iso (Functor.map_isZero (AlgebraicGeometry.Scheme.pointSmallEtale a).sheafFiber hz)
       ((Stacks.EtaleCohomology.etaleModuleStalkPullbackIso.{u, u + 1} Λ t a).app (kernel ψ)).symm
   exact IsZero.of_iso (isZero_sheafFiber_of_mono_module tb.hom Λ (kernel.lift ψ _ hcomp) hzK)
     ((sheafEquivCompSheafFiberIso.{u, u + 1, u + 1} B YB Λ tb).app (kernel ψB)).symm
@@ -311,7 +313,7 @@ theorem exists_mono_biproduct_pushforward_constantSheaf_of_isConstructibleModule
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F) :
     ∃ (n : ℕ) (Y : Fin n → B.Scheme) (f : ∀ k, Y k ⟶ X)
-      (_ : ∀ k, IsFinite (B.inclusion.map (f k)))
+      (_ : ∀ k, AlgebraicGeometry.IsFinite (B.inclusion.map (f k)))
       (_ : ∀ k, FinitePresentation (B.inclusion.map (f k)))
       (M : Fin n → ModuleCat.{u + 1} Λ) (_ : ∀ k, Module.Finite Λ (M k))
       (φ : F ⟶ ⨁ fun k => ((smallEtaleBaseChange B (f k)).sheafPushforwardContinuous
@@ -321,7 +323,7 @@ theorem exists_mono_biproduct_pushforward_constantSheaf_of_isConstructibleModule
             (ModuleCat.{u + 1} Λ)).obj (M k))), Mono φ := by
   choose Y f hf hfp M hM ψ t ht hz using
     exists_pointEmbedding_of_isConstructibleModuleSheaf B Λ X F hF
-  have : ∀ x, LocallyOfFinitePresentation (B.inclusion.map (f x)) := fun x => (hfp x).1
+  have : ∀ x, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (f x)) := fun x => (hfp x).1
   have hG : ∀ x, IsConstructibleModuleSheaf B (Y x) Λ
       ((constantSheaf (SmallEtale.topology B (Y x).obj (Y x).property)
         (ModuleCat.{u + 1} Λ)).obj (M x)) := fun x =>
@@ -338,3 +340,4 @@ end Embedding
 end AlgebraicGeometry
 
 end
+end Stacks

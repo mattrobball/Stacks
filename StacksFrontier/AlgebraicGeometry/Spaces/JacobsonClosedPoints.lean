@@ -56,15 +56,17 @@ on points of Stacks 03BU acts on, so the conclusion is stated with it.
 * [Stacks Project, Tag 0BA4](https://stacks.math.columbia.edu/tag/0BA4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BA4.** Let `X` be a Jacobson algebraic space over `S`, written as having a
 surjective étale atlas by a Jacobson scheme, and let `g : h_W ⟶ X` be locally of finite type
@@ -75,10 +77,10 @@ theorem exists_isClosed_pointsToScheme_of_isFiniteTypePoint
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hJac : ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U))
     (W : BigFppfOver B S hS) (g : yoneda.obj W ⟶ X)
     (hg : IsLocallyOfFiniteType B S hS g)
@@ -89,14 +91,14 @@ theorem exists_isClosed_pointsToScheme_of_isFiniteTypePoint
         Set ((BigFppfOver.toScheme B S hS).obj W)) ∧
       pointsMap B S hS (yoneda.obj W) g y = x := by
   classical
-  have _ : ObjectProperty.IsLocal (fun Z : Scheme.{u} ↦ JacobsonSpace Z)
-      Scheme.etalePrecoverage :=
+  have _ : ObjectProperty.IsLocal (fun Z : AlgebraicGeometry.Scheme.{u} ↦ JacobsonSpace Z)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
     ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_fppfPrecoverage
   have _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   -- A Jacobson atlas makes every étale scheme chart, in particular the identity, Jacobson.
   have jacobson_of_atlas (V : BigFppfOver B S hS) :
-      HasEtaleLocalProperty B S hS (yoneda.obj V) (fun Z : Scheme.{u} ↦ JacobsonSpace Z) →
+      HasEtaleLocalProperty B S hS (yoneda.obj V) (fun Z : AlgebraicGeometry.Scheme.{u} ↦ JacobsonSpace Z) →
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj V) := fun h ↦
     (exists_atlas_iff_forall_etale B S hS (yoneda.obj V) _
       (isAlgebraicSpace_yoneda B S hS V)).mp h V (𝟙 _) (presheaf_etale_id B S hS V)
@@ -160,7 +162,7 @@ theorem exists_isClosed_pointsToScheme_of_isFiniteTypePoint
     schemePointRepresentative_point B S hS R y
   refine ⟨pointsMap B S hS (yoneda.obj R) (yoneda.map r) c, ?_, ?_⟩
   · rw [pointsToScheme_pointsMap B S hS r c, hc]
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) :=
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) :=
       hrLft R W (𝟙 (yoneda.obj R)) (𝟙 (yoneda.obj W)) r (presheaf_etale_id B S hS R)
         (presheaf_etale_id B S hS W) (by simp)
     exact ((BigFppfOver.toScheme B S hS).map r).closedPoints_subset_preimage_closedPoints
@@ -175,3 +177,4 @@ theorem exists_isClosed_pointsToScheme_of_isFiniteTypePoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

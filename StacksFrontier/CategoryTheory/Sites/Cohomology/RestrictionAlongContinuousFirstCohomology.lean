@@ -155,7 +155,7 @@ public theorem restrictH1_injective (F : Sheaf K AddCommGrpCat.{v}) (U : C) :
   rw [injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨E, i, p, w, h, rfl⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 x
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 x
   have hP := h.map_of_exact (restriction J K G)
   have hx' : (Ext.mk₀ (unitMap J K G U)).comp hP.extClass (zero_add 1) = 0 := by
     rw [← Ext.mapExactFunctor_extClass]

@@ -114,8 +114,8 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- Reading a point of `U'` as a point of the object space of the restriction `R|_{U'}`, along
 the identification `AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.objects_eq` of the
@@ -123,25 +123,25 @@ two spaces, changes nothing.
 
 The two forms in which the point `u'` of Stacks 03FM is stated — as a point of `U'` and as a
 point of the object space of `R|_{U'}` — differ by exactly this transport. -/
-theorem pointsMap_eqToHom_restrict_objects (G : GroupoidInAlgebraicSpaces C S hS B)
-    {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
-    (p : Space.points C S hS U'.obj) :
-    Space.pointsMap C S hS U'.obj
-        (eqToHom (restrict G g).objects_eq.symm).hom p = p :=
-  congrFun (Space.pointsMap_id C S hS U'.obj) p
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.pointsMap_eqToHom_restrict_objects (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    {U' : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
+    (p : Stacks.AlgebraicGeometry.Space.points C S hS U'.obj) :
+    Stacks.AlgebraicGeometry.Space.pointsMap C S hS U'.obj
+        (eqToHom (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).objects_eq.symm).hom p = p :=
+  congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_id C S hS U'.obj) p
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Space.FinitePartUniversalOpen
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
 
 /-- The finite part of Stacks 04RU, read as the input which the conditional form of the étale
 localization consumes: its object space with its étale projection, together with the universal
 open read as an open finite subgroupoid of the restriction along that projection. -/
-def toFinitePartSubgroupoid (F : FinitePartUniversalOpen G) :
-    GroupoidInAlgebraicSpaces.FinitePartSubgroupoid G where
+def _root_.Stacks.AlgebraicGeometry.Space.FinitePartUniversalOpen.toFinitePartSubgroupoid (F : Stacks.AlgebraicGeometry.Space.FinitePartUniversalOpen G) :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.FinitePartSubgroupoid G where
   objects := F.objects
   objectProjection := F.objectProjection
   objectProjection_etale := F.objectProjection_etale
@@ -151,26 +151,26 @@ end AlgebraicGeometry.Space.FinitePartUniversalOpen
 
 namespace AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- **The finite-part hypothesis of the conditional étale localization is not an assumption.**
 For a groupoid in algebraic spaces whose source and target are separated and locally of finite
 type, the finite part of Stacks 04RU supplies an algebraic space with an étale morphism to the
 object space together with an open finite subgroupoid of the restriction along it. -/
-def Space.finitePartSubgroupoid (G : GroupoidInAlgebraicSpaces C S hS B)
-    (hs_sep : Space.IsSeparated C S hS G.source.hom)
-    (ht_sep : Space.IsSeparated C S hS G.target.hom)
-    (hs_lft : Space.IsLocallyOfFiniteType C S hS G.source.hom)
-    (ht_lft : Space.IsLocallyOfFiniteType C S hS G.target.hom) :
-    GroupoidInAlgebraicSpaces.FinitePartSubgroupoid G :=
-  (Space.finitePartUniversalOpen G hs_sep ht_sep hs_lft ht_lft).toFinitePartSubgroupoid
+def _root_.Stacks.AlgebraicGeometry.Space.finitePartSubgroupoid (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    (hs_sep : Stacks.AlgebraicGeometry.Space.IsSeparated C S hS G.source.hom)
+    (ht_sep : Stacks.AlgebraicGeometry.Space.IsSeparated C S hS G.target.hom)
+    (hs_lft : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType C S hS G.source.hom)
+    (ht_lft : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType C S hS G.target.hom) :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.FinitePartSubgroupoid G :=
+  (Stacks.AlgebraicGeometry.Space.finitePartUniversalOpen G hs_sep ht_sep hs_lft ht_lft).toFinitePartSubgroupoid
 
 end AlgebraicGeometry
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open AlgebraicGeometry _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 /-- In the quasi-splitting situation of Stacks 04RV there is an algebraic space `U'`, an étale
 morphism `g : U' ⟶ U` of algebraic spaces, and the restriction `R|_{U'}` is quasi-split at every
@@ -184,13 +184,13 @@ theorem exists_etale_quasiSplitting_unconditional
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left) :
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       ∀ u' : AlgebraicGeometry.Space.points C D.S hS
-          (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
-        IsQuasiSplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' :=
+          (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
+        GroupoidInAlgebraicSpaces.IsQuasiSplitAt (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' :=
   exists_etale_quasiSplitting D C hS hU hR hP
     (AlgebraicGeometry.Space.finitePartSubgroupoid _
       (AlgebraicGeometry.Space.isSeparated_realization_source D.groupoid C hS hU hR hP)
@@ -221,7 +221,7 @@ theorem exists_etale_strongSplitting_unconditional
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u))) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
@@ -234,9 +234,9 @@ theorem exists_etale_strongSplitting_unconditional
               (X := D.groupoid.objects) D.u hK))
             (g.hom.app _ v)).left =
               D.groupoid.objects.left.fromSpecResidueField D.u ∧
-        IsStronglySplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
+        GroupoidInAlgebraicSpaces.IsStronglySplitAt (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
           (AlgebraicGeometry.Space.pointsMap C D.S hS U'.obj
-            (eqToHom (restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
+            (eqToHom (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
             (AlgebraicGeometry.Space.FieldValuedPoint.class C D.S hS U'.obj
               { carrier := D.groupoid.objects.left.residueField D.u
                 contained := hK
@@ -246,7 +246,7 @@ theorem exists_etale_strongSplitting_unconditional
   obtain ⟨U', g, hg, v, hv, hsplit⟩ :=
     AlgebraicGeometry.Space.exists_stronglySplit_of_strongSplittingSituation
       D C hS hU hR hP hK
-  exact ⟨U', g, hg, v, hv, by rwa [pointsMap_eqToHom_restrict_objects]⟩
+  exact ⟨U', g, hg, v, hv, by rwa [GroupoidInAlgebraicSpaces.pointsMap_eqToHom_restrict_objects]⟩
 
 /-- **The conclusion of Stacks Project, Tag 0DTC, in the strong splitting situation of Stacks
 04RL** — *not* Stacks 0DTC, whose standing hypotheses are those of Stacks 0DTB.
@@ -265,7 +265,7 @@ theorem exists_etale_splitting_of_strongSplittingSituation
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u))) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
@@ -278,9 +278,9 @@ theorem exists_etale_splitting_of_strongSplittingSituation
               (X := D.groupoid.objects) D.u hK))
             (g.hom.app _ v)).left =
               D.groupoid.objects.left.fromSpecResidueField D.u ∧
-        IsSplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
+        GroupoidInAlgebraicSpaces.IsSplitAt (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
           (AlgebraicGeometry.Space.pointsMap C D.S hS U'.obj
-            (eqToHom (restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
+            (eqToHom (GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).objects_eq.symm).hom
             (AlgebraicGeometry.Space.FieldValuedPoint.class C D.S hS U'.obj
               { carrier := D.groupoid.objects.left.residueField D.u
                 contained := hK
@@ -289,7 +289,7 @@ theorem exists_etale_splitting_of_strongSplittingSituation
                 value := v })) := by
   obtain ⟨U', g, hg, v, hv, hsplit⟩ :=
     exists_etale_strongSplitting_unconditional D C hS hU hR hP hK
-  exact ⟨U', g, hg, v, hv, isSplitAt_of_isStronglySplitAt hsplit⟩
+  exact ⟨U', g, hg, v, hv, GroupoidInAlgebraicSpaces.isSplitAt_of_isStronglySplitAt hsplit⟩
 
 end Stacks.Groupoids.GroupoidScheme
 

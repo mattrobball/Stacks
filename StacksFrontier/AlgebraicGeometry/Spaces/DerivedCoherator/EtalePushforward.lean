@@ -36,6 +36,7 @@ image `Rf_* : D(𝒪_X) ⥤ D(𝒪_Y)` at the standard model `spaceDerivedCatego
   `D_QCoh(𝒪_Y)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceDerivedCategory
@@ -47,15 +48,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Coreflective objects -/
 
@@ -70,7 +72,7 @@ abbrev spaceCoreflective (X : AlgebraicSpaces B S hS) :
 /-- **[Stacks, Tag 0CQR]**: the coreflective objects form a triangulated subcategory. -/
 theorem isTriangulated_spaceCoreflective (X : AlgebraicSpaces B S hS) :
     (spaceCoreflective B S hS X).IsTriangulated :=
-  ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
+  CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
 
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceCoreflective
 
@@ -195,7 +197,7 @@ theorem rightOrthogonal_spaceDerivedPushforward (f : X ⟶ Y) (hf : IsEtale B S 
   obtain ⟨φ₀, hφ₀⟩ := (CochainComplex.IsKInjective.Qh_map_bijective Mh
     (((modulePushforward B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)).2
       (eM.hom ≫ φ ≫ eJ.inv)
-  let adj := (etaleModulePullbackAdjunction B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ)
+  let adj := (CategoryTheory.Adjunction.mapHomotopyCategory (etaleModulePullbackAdjunction B S hS f hf) (ComplexShape.up ℤ))
   let φ₁ := (adj.homEquiv Mh ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj J)).symm φ₀
   have hqc : spaceQuasicoherentProp B S hS X
       (DerivedCategory.Qh.obj
@@ -220,3 +222,4 @@ theorem rightOrthogonal_spaceDerivedPushforward (f : X ⟶ Y) (hf : IsEtale B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

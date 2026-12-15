@@ -21,33 +21,35 @@ as `R¹g_*𝒪_T` is finite locally free of rank `r` on the small Zariski site o
 * `AlgebraicGeometry.CurveFamily.hasGenus_curveFamilyOfFiberDimensionLE`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- **A family of curves given by a morphism of schemes has genus `r` when `R¹g_*𝒪_T` is locally
 free of rank `r`** on the small Zariski site of the base. -/
 theorem hasGenus_curveFamilyOfFiberDimensionLE {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hfib : ∀ x, topologicalKrullDimAt
       (((BigFppfOver.toScheme B integerBase hZ).map g).fiber
         (((BigFppfOver.toScheme B integerBase hZ).map g) x))
       (((BigFppfOver.toScheme B integerBase hZ).map g).asFiber x) ≤ 1) (r : ℕ)
     (h : RingedSite.IsFiniteLocallyFreeOfRank
-      ((BigFppfOver.toScheme B integerBase hZ).obj U).zariskiRingedSite
-      (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
+      (Scheme.zariskiRingedSite ((BigFppfOver.toScheme B integerBase hZ).obj U))
+      (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
         1).obj (SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj T).ringCatSheaf))
       r) :
     HasGenus B hZ (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) r := by
@@ -66,3 +68,4 @@ theorem hasGenus_curveFamilyOfFiberDimensionLE {T U : BigFppfOver B integerBase 
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

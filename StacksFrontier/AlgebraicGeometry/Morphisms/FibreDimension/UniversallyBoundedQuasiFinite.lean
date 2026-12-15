@@ -76,21 +76,23 @@ of affine schemes is identified with the spectrum of a base change by
 * [Stacks Project, Tag 00Q9](https://stacks.math.columbia.edu/tag/00Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An auxiliary fact -/
 
 /-- A compact scheme stays compact after passing to the source of a quasi-compact morphism. -/
-private theorem compactSpace_of_quasiCompact {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
+private theorem compactSpace_of_quasiCompact {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
     [CompactSpace Y] : CompactSpace X :=
-  ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
+  ⟨by simpa using AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
 
 /-! ### The algebraic chart bound -/
 
@@ -163,41 +165,41 @@ theorem exists_notMem_and_finrank_tensorProduct_le {R S : Type u} [CommRing R] [
 induced morphism of schemes, are the algebra itself. -/
 private noncomputable def gammaSpecAlgEquiv (K C : Type u) [CommRing K] [CommRing C]
     [Algebra K C] :
-    letI : Algebra K ↑Γ(Spec (CommRingCat.of C), ⊤) :=
-      ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap K C))).appTop).hom.toAlgebra
-    C ≃ₐ[K] ↑Γ(Spec (CommRingCat.of C), ⊤) := by
-  let g : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of K) :=
-    Spec.map (CommRingCat.ofHom (algebraMap K C))
-  let _ : Algebra K ↑Γ(Spec (CommRingCat.of C), ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom.toAlgebra
+    letI : Algebra K ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of C), ⊤) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C))).appTop).hom.toAlgebra
+    C ≃ₐ[K] ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of C), ⊤) := by
+  let g : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of K) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C))
+  let _ : Algebra K ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of C), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom.toAlgebra
   refine AlgEquiv.ofCommutes
-    (Scheme.ΓSpecIso (CommRingCat.of C)).symm.commRingCatIsoToRingEquiv fun a ↦ ?_
-  change (Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom (algebraMap K C a) =
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom a
-  have hvalue : (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom
-      (g.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) = algebraMap K C a := by
-    calc _ = ((Spec.map (CommRingCat.ofHom (algebraMap K C))).appTop ≫
-          (Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom
-            ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a) := rfl
-      _ = ((Scheme.ΓSpecIso (CommRingCat.of K)).hom ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).symm.commRingCatIsoToRingEquiv fun a ↦ ?_
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom (algebraMap K C a) =
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom a
+  have hvalue : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom
+      (g.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) = algebraMap K C a := by
+    calc _ = ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C))).appTop ≫
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a) := rfl
+      _ = ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).hom ≫
           CommRingCat.ofHom (algebraMap K C)).hom
-            ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a) :=
-        congrArg (fun φ : CommRingCat.of ↑Γ(Spec (CommRingCat.of K), ⊤) ⟶ CommRingCat.of C ↦
-          φ.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a))
-            (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap K C)))
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a) :=
+        congrArg (fun φ : CommRingCat.of ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) ⟶ CommRingCat.of C ↦
+          φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a))
+            (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap K C)))
       _ = _ := by simp
-  simpa using (congrArg (Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom hvalue).symm
+  simpa using (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom hvalue).symm
 
 /-- A morphism of affine schemes induced by a finite-dimensional algebra over a field is finite
 locally free, of rank the dimension of that algebra. -/
 theorem isFiniteLocallyFreeOfRank_specMap_algebraMap {K C : Type u} [Field K] [CommRing C]
     [Algebra K C] (d : ℕ) (hfin : Module.Finite K C) (hd : Module.finrank K C = d) :
-    IsFiniteLocallyFreeOfRank (Spec.map (CommRingCat.ofHom (algebraMap K C))) d := by
-  let g : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of K) :=
-    Spec.map (CommRingCat.ofHom (algebraMap K C))
-  let _ : Algebra K ↑Γ(Spec (CommRingCat.of C), ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom.toAlgebra
+    IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C))) d := by
+  let g : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of K) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C))
+  let _ : Algebra K ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of C), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom.toAlgebra
   let E := gammaSpecAlgEquiv K C
   have : Module.Finite K C := hfin
   rw [isFiniteLocallyFreeOfRank_iff_finrank_sections_eq g d]
@@ -210,32 +212,32 @@ theorem boundsFiberDegrees_specMap_of_finrank_le {A L : Type u} [CommRing A] [Co
     [Algebra A L] (n : ℕ)
     (h : ∀ (K : Type u) [Field K] [Algebra A K],
       Module.Finite K (K ⊗[A] L) ∧ Module.finrank K (K ⊗[A] L) ≤ n) :
-    BoundsFiberDegrees (Spec.map (CommRingCat.ofHom (algebraMap A L))) (n : ℤ) := by
+    BoundsFiberDegrees (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L))) (n : ℤ) := by
   intro q
   have : (q : PrimeSpectrum A).asIdeal.IsPrime := (q : PrimeSpectrum A).isPrime
   obtain ⟨hfin, hrank⟩ := h q.asIdeal.ResidueField
   refine ⟨Module.finrank q.asIdeal.ResidueField (q.asIdeal.Fiber L), by exact_mod_cast hrank, ?_⟩
   exact ((IsFiniteLocallyFreeOfRank.property
     (Module.finrank q.asIdeal.ResidueField (q.asIdeal.Fiber L))).arrow_mk_iso_iff
-      (Spec.fiberToSpecResidueFieldIso A L q)).mpr
+      (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso A L q)).mpr
     (isFiniteLocallyFreeOfRank_specMap_algebraMap _ hfin rfl)
 
 /-- A bound on the degrees of the fibres of a morphism survives composition with an open
 immersion: the new fibres over points outside the image are empty, and over points of the image
 they agree with the old ones. -/
-theorem boundsFiberDegrees_comp_isOpenImmersion {W V Y : Scheme.{u}} (h : W ⟶ V) (j : V ⟶ Y)
-    [IsOpenImmersion j] (n : ℕ) (hb : BoundsFiberDegrees h (n : ℤ)) :
+theorem boundsFiberDegrees_comp_isOpenImmersion {W V Y : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ V) (j : V ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (n : ℕ) (hb : BoundsFiberDegrees h (n : ℤ)) :
     BoundsFiberDegrees (h ≫ j) (n : ℤ) := by
   rw [boundsFiberDegrees_iff_field_baseChange] at hb ⊢
   intro K _ g
   by_cases hr : Set.range g.base ⊆ Set.range j.base
-  · obtain ⟨r, hrn, hrank⟩ := hb K (IsOpenImmersion.lift j g hr)
+  · obtain ⟨r, hrn, hrank⟩ := hb K (AlgebraicGeometry.IsOpenImmersion.lift j g hr)
     refine ⟨r, hrn, ?_⟩
-    have sq : IsPullback (pullback.fst (IsOpenImmersion.lift j g hr) h)
-        (pullback.snd (IsOpenImmersion.lift j g hr) h) g (h ≫ j) := by
+    have sq : IsPullback (pullback.fst (AlgebraicGeometry.IsOpenImmersion.lift j g hr) h)
+        (pullback.snd (AlgebraicGeometry.IsOpenImmersion.lift j g hr) h) g (h ≫ j) := by
       have := isPullback_comp_mono
-        (IsPullback.of_hasPullback (IsOpenImmersion.lift j g hr) h) j
-      rwa [IsOpenImmersion.lift_fac j g hr] at this
+        (IsPullback.of_hasPullback (AlgebraicGeometry.IsOpenImmersion.lift j g hr) h) j
+      rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac j g hr] at this
     have hpb := IsPullback.of_hasPullback g (h ≫ j)
     refine ((IsFiniteLocallyFreeOfRank.property r).cancel_left_of_respectsIso
       (sq.isoIsPullback _ _ hpb).hom (pullback.fst g (h ≫ j))).mp ?_
@@ -256,12 +258,12 @@ theorem boundsFiberDegrees_comp_isOpenImmersion {W V Y : Scheme.{u}} (h : W ⟶ 
 
 /-- Every point of the source of a locally quasi-finite morphism of finite type has an affine open
 neighbourhood over which the degrees of the fibres are bounded. -/
-theorem exists_isAffineOpen_mem_and_boundsFiberDegrees {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (x : X) :
-    ∃ (W : X.Opens) (n : ℕ), x ∈ W ∧ IsAffineOpen W ∧ BoundsFiberDegrees (W.ι ≫ f) (n : ℤ) := by
-  obtain ⟨V, hV, hfxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (f x))
+theorem exists_isAffineOpen_mem_and_boundsFiberDegrees {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
+    ∃ (W : X.Opens) (n : ℕ), x ∈ W ∧ AlgebraicGeometry.IsAffineOpen W ∧ BoundsFiberDegrees (W.ι ≫ f) (n : ℤ) := by
+  obtain ⟨V, hV, hfxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (f x))
   obtain ⟨U, hU, hxU, hUV'⟩ :=
-    exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ V from hfxV)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ V from hfxV)
   have hUV : U ≤ f ⁻¹ᵁ V := hUV'
   let _ : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have hft : Algebra.FiniteType ↑Γ(Y, V) ↑Γ(X, U) := f.finiteType_appLE hV hU hUV
@@ -280,34 +282,34 @@ theorem exists_isAffineOpen_mem_and_boundsFiberDegrees {X Y : Scheme.{u}} (f : X
   have htower : IsScalarTower ↑Γ(Y, V) ↑Γ(X, U) ↑Γ(X, X.basicOpen t) := by
     refine .of_algebraMap_eq fun a ↦ ?_
     change (f.appLE V (X.basicOpen t) hWV).hom a = _
-    rw [← Scheme.Hom.appLE_map f hUV (homOfLE hWU).op]
+    rw [← AlgebraicGeometry.Scheme.Hom.appLE_map f hUV (homOfLE hWU).op]
     rfl
   have hloc : IsLocalization.Away t ↑Γ(X, X.basicOpen t) := hU.isLocalization_basicOpen t
   have hspec : BoundsFiberDegrees
-      (Spec.map (CommRingCat.ofHom (algebraMap ↑Γ(Y, V) ↑Γ(X, X.basicOpen t)))) (n : ℤ) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↑Γ(Y, V) ↑Γ(X, X.basicOpen t)))) (n : ℤ) :=
     boundsFiberDegrees_specMap_of_finrank_le n (hbound ↑Γ(X, X.basicOpen t))
   -- Transport the bound to the restriction `D(t) ⟶ V` and then to `D(t) ⟶ Y`.
-  have _ : IsAffine (X.basicOpen t).toScheme := hU.basicOpen t
-  have _ : IsAffine V.toScheme := hV
+  have _ : AlgebraicGeometry.IsAffine (X.basicOpen t).toScheme := hU.basicOpen t
+  have _ : AlgebraicGeometry.IsAffine V.toScheme := hV
   have hres : BoundsFiberDegrees (f.resLE V (X.basicOpen t) hWV) (n : ℤ) := by
-    have hmap : Spec.map (CommRingCat.ofHom (algebraMap ↑Γ(Y, V) ↑Γ(X, X.basicOpen t))) =
-        Spec.map (f.appLE V (X.basicOpen t) hWV) := rfl
+    have hmap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↑Γ(Y, V) ↑Γ(X, X.basicOpen t))) =
+        AlgebraicGeometry.Spec.map (f.appLE V (X.basicOpen t) hWV) := rfl
     rw [hmap] at hspec
-    let P : MorphismProperty Scheme.{u} := fun _ _ g ↦ BoundsFiberDegrees g (n : ℤ)
+    let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := fun _ _ g ↦ BoundsFiberDegrees g (n : ℤ)
     have _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := P)
     change P (f.resLE V (X.basicOpen t) hWV)
-    rw [P.arrow_mk_iso_iff (arrowIsoSpecΓOfIsAffine (f.resLE V (X.basicOpen t) hWV)),
-      Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Spec.map_comp, Spec.map_comp,
+    rw [P.arrow_mk_iso_iff (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (f.resLE V (X.basicOpen t) hWV)),
+      AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp,
       Category.assoc, P.cancel_left_of_respectsIso, P.cancel_right_of_respectsIso]
     exact hspec
   have hfinal := boundsFiberDegrees_comp_isOpenImmersion (f.resLE V (X.basicOpen t) hWV) V.ι n hres
-  rwa [Scheme.Hom.resLE_comp_ι] at hfinal
+  rwa [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] at hfinal
 
 /-! ### Stacks 03JA -/
 
 /-- The dimension of the ring of global sections of a scheme is at most the sum of the dimensions
 over a finite open cover: a global section is determined by its restrictions. -/
-private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : Scheme.{u}}
+private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
     (𝒰 : Z.OpenCover) [Fintype 𝒰.I₀] [Module K ↑Γ(Z, ⊤)] [∀ i, Module K ↑Γ(𝒰.X i, ⊤)]
     (n : 𝒰.I₀ → ℕ) (hfinite : ∀ i, Module.Finite K ↑Γ(𝒰.X i, ⊤))
     (hbound : ∀ i, Module.finrank K ↑Γ(𝒰.X i, ⊤) ≤ n i)
@@ -330,26 +332,26 @@ private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z
 /-- **Stacks 03JA**, with the quasi-compactness of the source named in the statement. This is
 `AlgebraicGeometry.hasUniversallyBoundedFibers_of_locallyQuasiFinite`; the two differ only in
 their names. -/
-theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite_of_compactSpace {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
+theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite_of_compactSpace {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [CompactSpace X] :
     HasUniversallyBoundedFibers f :=
   hasUniversallyBoundedFibers_of_locallyQuasiFinite f
 
 /-- **Stacks 03JA for a quasi-finite morphism of affine schemes.** An affine scheme is
 quasi-compact, so no hypothesis beyond affineness of the source is needed. -/
-theorem hasUniversallyBoundedFibers_of_isAffine {U V : Scheme.{u}} (g : U ⟶ V)
-    [IsAffine U] [IsAffine V] [LocallyOfFiniteType g] [LocallyQuasiFinite g] :
+theorem hasUniversallyBoundedFibers_of_isAffine {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V)
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] :
     HasUniversallyBoundedFibers g :=
   hasUniversallyBoundedFibers_of_locallyQuasiFinite g
 
 /-- **Stacks 03JA for a finite morphism of affine schemes.** A finite morphism is locally of
 finite type and locally quasi-finite, so this is the previous statement. -/
-theorem hasUniversallyBoundedFibers_of_isFinite_of_isAffine {Z V : Scheme.{u}} (π : Z ⟶ V)
-    [IsAffine Z] [IsAffine V] [IsFinite π] : HasUniversallyBoundedFibers π :=
+theorem hasUniversallyBoundedFibers_of_isFinite_of_isAffine {Z V : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ V)
+    [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsFinite π] : HasUniversallyBoundedFibers π :=
   hasUniversallyBoundedFibers_of_isAffine π
 
 /-- A fibre of a morphism of schemes with finitely many points is quasi-compact. -/
-theorem compactSpace_fiber_of_finite {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+theorem compactSpace_fiber_of_finite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (h : (f ⁻¹' {y}).Finite) : CompactSpace (f.fiber y) := by
   have := h.to_subtype
   have h2 : Finite (f.fiber y) := Finite.of_equiv _ (f.fiberHomeo y).toEquiv.symm
@@ -358,3 +360,4 @@ theorem compactSpace_fiber_of_finite {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,12 +53,13 @@ the separator.
 * [Stacks Project, Tag 077P](https://stacks.math.columbia.edu/tag/077P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry Scheme.Modules
+open _root_.AlgebraicGeometry Scheme.Modules
 
 namespace AlgebraicGeometry
 
@@ -143,3 +144,4 @@ lemma quasicoherentModules_isGrothendieckAbelian_of_hasSeparator (X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -154,7 +154,7 @@ Mathlib's `CategoryTheory.tensorRightHomEquiv_symm_coevaluation_comp_whiskerRigh
 at the coevaluation.  It is the mirror of
 `Stacks.SheafOfModules.OnSpace.coevaluation_bijective`, which says instead that composing with
 the coevaluation is a bijection on morphisms out of the dual. -/
-theorem coevaluation_eq_of_trace_eq_id {C : Type u} [Category.{v} C] [MonoidalCategory C]
+theorem _root_.Stacks.CategoryTheory.coevaluation_eq_of_trace_eq_id {C : Type u} [Category.{v} C] [MonoidalCategory C]
     {A A' : C} (p : ExactPairing A A') (s : 𝟙_ C ⟶ A ⊗ A')
     (h : (λ_ A).inv ≫ s ▷ A ≫ (α_ A A' A).hom ≫
         A ◁ @ExactPairing.evaluation _ _ _ A A' p ≫ (ρ_ A).hom = 𝟙 A) :
@@ -169,7 +169,7 @@ theorem coevaluation_eq_of_trace_eq_id {C : Type u} [Category.{v} C] [MonoidalCa
 out as: a first factor which splits as `m₁ ≫ m₂` and a square `m₂ ≫ c₂ = c₁ ≫ w`.  Stated in an
 abstract category because that is where `CategoryTheory.Category.assoc` can be rewritten
 with. -/
-private theorem assoc_comp_eq_of_factor {C : Type u} [Category.{v} C] {A B D F G H : C}
+private theorem _root_.Stacks.CategoryTheory.assoc_comp_eq_of_factor {C : Type u} [Category.{v} C] {A B D F G H : C}
     (k : A ⟶ B) (m₁ : B ⟶ D) (m₂ : D ⟶ F) (mD : B ⟶ F) (c₂ : F ⟶ G) (c₁ : D ⟶ H) (w : H ⟶ G)
     (hmD : mD = m₁ ≫ m₂) (hnat : m₂ ≫ c₂ = c₁ ≫ w) :
     (k ≫ m₁ ≫ c₁) ≫ w = k ≫ mD ≫ c₂ := by
@@ -228,19 +228,19 @@ end Stacks.SheafOfModules.OnSpace
 
 namespace AlgebraicGeometry
 
-open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
+open Stacks.AlgebraicGeometry.ReflexiveModules _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul unitSection sheaf_comp_app_apply
   coevaluation_locally_sum coevaluation_sum_identity dualEval map_id_apply hom_ext_of_locally
   trace_apply_of_sum evaluation_tmul whiskerRight_tmul)
 
-attribute [local instance] onSpaceModulesMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.onSpaceModulesMonoidal
 
 variable {W X : Scheme.{u}} (q : W ⟶ X)
 
 /-! ### Extensionality for morphisms out of a pullback -/
 
 /-- The identity morphism of a sheaf of modules on a scheme does nothing to a local section. -/
-private theorem id_val_app_apply (Z : Scheme.{u}) (N : Z.Modules) (V : Z.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.id_val_app_apply (Z : Scheme.{u}) (N : Z.Modules) (V : Z.Opens)
     (y : N.val.obj (op V)) : (((𝟙 N : N ⟶ N)).val.app (op V)).hom y = y := rfl
 
 /-- **Two morphisms out of `q^*ℰ` which agree on the canonical images of local sections of `ℰ`
@@ -248,7 +248,7 @@ over the members of a covering of `X` are equal.**  A morphism out of `q^*ℰ` i
 its adjoint transpose, which is a morphism `ℰ ⟶ q_*(−)` of sheaves of modules on `X` and is
 determined on the sections of `ℰ`, and a morphism of sheaves of modules is determined locally,
 `Stacks.SheafOfModules.OnSpace.hom_ext_of_locally`. -/
-theorem hom_ext_of_pullbackUnit_locally (A : X.Modules) (N : W.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.hom_ext_of_pullbackUnit_locally (A : X.Modules) (N : W.Modules)
     (φ ψ : (Scheme.Modules.pullback q).obj A ⟶ N)
     (h : ∀ x : X.toRingedSpace.carrier, ∃ V₀ : X.Opens, x ∈ V₀ ∧
       ∀ (V : X.Opens) (_ : V ⟶ V₀) (m : A.val.obj (op V)),
@@ -279,16 +279,16 @@ morphism acts on canonical images as the morphism does,
 `Stacks.Chow.pullback_map_unit_app`; and the comparison of [Stacks, Tag 01CD] carries the
 canonical image of a pure tensor to the pure tensor of the canonical images,
 `Stacks.Chow.comparison_tensorSheafPure`. -/
-theorem pullbackCoevaluation_apply_one (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackCoevaluation_apply_one (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (U : X.Opens) {n : ℕ} (e : Fin n → E.val.obj (op U))
     (l : Fin n → (dualSheaf E).val.obj (op U))
-    (hexp : ((@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+    (hexp : ((@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
           (dualSheafExactPairing X E hE)).val.app (op U)).hom (1 : X.presheaf.obj (op U)) =
       ∑ j, tensorObjTmul X.toRingedSpace E (dualSheaf E) (op U) (e j) (l j)) :
     (((Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback q).map
-          (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+          (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
             (dualSheafExactPairing X E hE)) ≫
         (Stacks.Chow.pullbackTensorIso q E (dualSheaf E)).hom).val.app
         (op (q ⁻¹ᵁ U))).hom (unitSection W.toRingedSpace (op (q ⁻¹ᵁ U)) 1) =
@@ -313,7 +313,7 @@ theorem pullbackCoevaluation_apply_one (E : X.Modules)
       (Stacks.Chow.iso_inv_val_app_hom_val_app
         (Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom) (q ⁻¹ᵁ U) _)
   have hg : (((Scheme.Modules.pullback q).map
-        (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+        (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
           (dualSheafExactPairing X E hE))).val.app (op (q ⁻¹ᵁ U))).hom
       (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
         (SheafOfModules.unit X.ringCatSheaf)).val.app (op U) (1 : X.presheaf.obj (op U))) =
@@ -323,7 +323,7 @@ theorem pullbackCoevaluation_apply_one (E : X.Modules)
               (dualSheaf E)))).val.app (op U)
         (∑ j, tensorObjTmul X.toRingedSpace E (dualSheaf E) (op U) (e j) (l j)) :=
     (Stacks.Chow.pullback_map_unit_app q
-        (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+        (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
           (dualSheafExactPairing X E hE)) U (unitSection X.toRingedSpace (op U) 1)).trans
       (congrArg (fun z => ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
         ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -358,13 +358,13 @@ isomorphism followed by the canonical evaluation,
 `CategoryTheory.exactPairingCongrRight_evaluation`; and on the canonical image of a local
 functional the dual base-change map is computed by
 `Stacks.FundamentalGroup.pullbackDualSheafIso_unit_apply`. -/
-theorem pullbackDualPairing_evaluation_tmul (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackDualPairing_evaluation_tmul (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (U : X.Opens) (lam : (dualSheaf E).val.obj (op U)) (m : E.val.obj (op U)) :
-    ((@ExactPairing.evaluation _ _ (onSpaceModulesMonoidal W)
+    ((@ExactPairing.evaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
           ((Scheme.Modules.pullback q).obj E)
           ((Scheme.Modules.pullback q).obj (dualSheaf E))
-          (@exactPairingCongrRight _ _ (onSpaceModulesMonoidal W)
+          (@exactPairingCongrRight _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
             ((Scheme.Modules.pullback q).obj E)
             ((Scheme.Modules.pullback q).obj (dualSheaf E))
             (dualSheaf ((Scheme.Modules.pullback q).obj E))
@@ -384,7 +384,7 @@ theorem pullbackDualPairing_evaluation_tmul (E : X.Modules)
         (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
           (dualSheaf E)).val.app (op U) lam)
         (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app E).val.app (op U) m)))
-    (@exactPairingCongrRight_evaluation _ _ (onSpaceModulesMonoidal W)
+    (@Stacks.CategoryTheory.exactPairingCongrRight_evaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
       ((Scheme.Modules.pullback q).obj E)
       ((Scheme.Modules.pullback q).obj (dualSheaf E))
       (dualSheaf ((Scheme.Modules.pullback q).obj E))
@@ -392,7 +392,7 @@ theorem pullbackDualPairing_evaluation_tmul (E : X.Modules)
         (isFiniteLocallyFree_pullback q E hE))
       (pullbackDualSheafIso q E hE))) ?_
   refine Eq.trans (sheaf_comp_app_apply W.toRingedSpace _ _ (op (q ⁻¹ᵁ U)) _) ?_
-  refine Eq.trans (congrArg (fun z => ((@ExactPairing.evaluation _ _ (onSpaceModulesMonoidal W)
+  refine Eq.trans (congrArg (fun z => ((@ExactPairing.evaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
       ((Scheme.Modules.pullback q).obj E)
       (dualSheaf ((Scheme.Modules.pullback q).obj E))
       (dualSheafExactPairing W ((Scheme.Modules.pullback q).obj E)
@@ -411,7 +411,7 @@ theorem pullbackDualPairing_evaluation_tmul (E : X.Modules)
 section and the evaluation left as variables and their values on local sections taken as
 hypotheses.  Keeping them free is what makes the statement proved here and the statement that
 lemma consumes syntactically the same; see the implementation notes. -/
-private theorem pullbackDualPairing_trace_eq_id (E : X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.pullbackDualPairing_trace_eq_id (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (s : 𝟙_ W.Modules ⟶ ((Scheme.Modules.pullback q).obj E) ⊗
       ((Scheme.Modules.pullback q).obj (dualSheaf E)))
@@ -419,7 +419,7 @@ private theorem pullbackDualPairing_trace_eq_id (E : X.Modules)
       ((Scheme.Modules.pullback q).obj E) ⟶ 𝟙_ W.Modules)
     (hs : ∀ (V : X.Opens) (n : ℕ) (e : Fin n → E.val.obj (op V))
         (l : Fin n → (dualSheaf E).val.obj (op V)),
-        ((@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+        ((@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
               (dualSheafExactPairing X E hE)).val.app (op V)).hom
             (1 : X.presheaf.obj (op V)) =
           ∑ j, tensorObjTmul X.toRingedSpace E (dualSheaf E) (op V) (e j) (l j) →
@@ -449,7 +449,7 @@ private theorem pullbackDualPairing_trace_eq_id (E : X.Modules)
         (ρ_ ((Scheme.Modules.pullback q).obj E)).hom) :
     chi = 𝟙 ((Scheme.Modules.pullback q).obj E) := by
   classical
-  refine hom_ext_of_pullbackUnit_locally q E _ _ _ fun x => ?_
+  refine Stacks.AlgebraicGeometry.hom_ext_of_pullbackUnit_locally q E _ _ _ fun x => ?_
   obtain ⟨V₀, hxV₀, hV₀⟩ := coevaluation_locally_sum X.toRingedSpace E
     (isLocallyFiniteFreeSummand_of_isFiniteLocallyFree X E hE) x
   refine ⟨V₀, hxV₀, fun V k m => ?_⟩
@@ -470,7 +470,7 @@ private theorem pullbackDualPairing_trace_eq_id (E : X.Modules)
         (dualSheaf E)).val.app (op V) (l j))
       (fun j => (q.app V).hom (dualEval X.toRingedSpace E (l j) m))
       (hs V n e l hexp) (fun j => heps V (l j) m)
-  refine Eq.trans ?_ (id_val_app_apply W ((Scheme.Modules.pullback q).obj E) (q ⁻¹ᵁ V)
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.id_val_app_apply W ((Scheme.Modules.pullback q).obj E) (q ⁻¹ᵁ V)
     (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app E).val.app (op V) m)).symm
   exact hT.trans ((Finset.sum_congr rfl fun j _ =>
       (Stacks.RingedSpace.pullbackUnit_smul q.toLRSHom.toShHom E (op V) _ (e j)).symm).trans
@@ -491,12 +491,12 @@ coevaluation by `CategoryTheory.coevaluation_eq_of_trace_eq_id`; the check is th
 computation of `AlgebraicGeometry.pullbackCoevaluation_apply_one` and
 `AlgebraicGeometry.pullbackDualPairing_evaluation_tmul` together with the dual-basis
 identity. -/
-theorem pullbackDualSheafIso_coevaluation_eq_pullback (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullback (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal W)
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
         ((Scheme.Modules.pullback q).obj E)
         ((Scheme.Modules.pullback q).obj (dualSheaf E))
-        (@exactPairingCongrRight _ _ (onSpaceModulesMonoidal W)
+        (@exactPairingCongrRight _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
           ((Scheme.Modules.pullback q).obj E)
           ((Scheme.Modules.pullback q).obj (dualSheaf E))
           (dualSheaf ((Scheme.Modules.pullback q).obj E))
@@ -505,27 +505,27 @@ theorem pullbackDualSheafIso_coevaluation_eq_pullback (E : X.Modules)
           (pullbackDualSheafIso q E hE)) =
       (Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback q).map
-          (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+          (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
             (dualSheafExactPairing X E hE)) ≫
         (Stacks.Chow.pullbackTensorIso q E (dualSheaf E)).hom :=
-  (coevaluation_eq_of_trace_eq_id
-    (@exactPairingCongrRight _ _ (onSpaceModulesMonoidal W)
+  (Stacks.CategoryTheory.coevaluation_eq_of_trace_eq_id
+    (@exactPairingCongrRight _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
       ((Scheme.Modules.pullback q).obj E)
       ((Scheme.Modules.pullback q).obj (dualSheaf E))
       (dualSheaf ((Scheme.Modules.pullback q).obj E))
       (dualSheafExactPairing W ((Scheme.Modules.pullback q).obj E)
         (isFiniteLocallyFree_pullback q E hE))
       (pullbackDualSheafIso q E hE)) _
-    (pullbackDualPairing_trace_eq_id q E hE _ _
-      (fun V _n e l hexp => pullbackCoevaluation_apply_one q E hE V e l hexp)
-      (fun V lam m => pullbackDualPairing_evaluation_tmul q E hE V lam m) _ rfl)).symm
+    (Stacks.AlgebraicGeometry.pullbackDualPairing_trace_eq_id q E hE _ _
+      (fun V _n e l hexp => Stacks.AlgebraicGeometry.pullbackCoevaluation_apply_one q E hE V e l hexp)
+      (fun V lam m => Stacks.AlgebraicGeometry.pullbackDualPairing_evaluation_tmul q E hE V lam m) _ rfl)).symm
 
 /-! ### The factor section -/
 
 /-- Tensoring a morphism with the identity of a fixed second factor is right whiskering, at the
 uncurried spelling `Stacks.SheafOfModules.Tensor.sheafTensor` of the tensor product bifunctor on
 a ringed space that `Stacks.RingedSpace.comparisonNatTrans` is natural in. -/
-private theorem tensorSheaf_map_id_right {Z : Scheme.{u}} {P P₂ : Z.Modules} (Q : Z.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.tensorSheaf_map_id_right {Z : Scheme.{u}} {P P₂ : Z.Modules} (Q : Z.Modules)
     (u : P ⟶ P₂) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
@@ -540,14 +540,14 @@ the comparison at `(𝒜, ℬ)` followed by `q^*a ▷ q^*ℬ`.
 
 This is the naturality of `Stacks.RingedSpace.comparisonNatTrans` at `(a, 𝟙 ℬ)`, with the action
 of the tensor product bifunctor rewritten as a whiskering by `tensorSheaf_map_id_right`. -/
-theorem pullbackTensorIso_whiskerRight {A A₂ : X.Modules} (B : X.Modules) (a : A ⟶ A₂) :
+theorem _root_.Stacks.AlgebraicGeometry.pullbackTensorIso_whiskerRight {A A₂ : X.Modules} (B : X.Modules) (a : A ⟶ A₂) :
     (Scheme.Modules.pullback q).map (MonoidalCategory.whiskerRight a B) ≫
         (Stacks.Chow.pullbackTensorIso q A₂ B).hom =
       (Stacks.Chow.pullbackTensorIso q A B).hom ≫
         MonoidalCategory.whiskerRight ((Scheme.Modules.pullback q).map a)
           ((Scheme.Modules.pullback q).obj B) := by
   refine Eq.trans (congrArg (fun z => (Scheme.Modules.pullback q).map z ≫
-      (Stacks.Chow.pullbackTensorIso q A₂ B).hom) (tensorSheaf_map_id_right B a).symm) ?_
+      (Stacks.Chow.pullbackTensorIso q A₂ B).hom) (Stacks.AlgebraicGeometry.tensorSheaf_map_id_right B a).symm) ?_
   refine Eq.trans ((Stacks.RingedSpace.comparisonNatTrans q.toLRSHom.toShHom).naturality
     ((a, 𝟙 B) : ((A, B) : _ × _) ⟶ (A₂, B))) ?_
   refine congrArg (fun z => (Stacks.Chow.pullbackTensorIso q A B).hom ≫ z) ?_
@@ -558,7 +558,7 @@ theorem pullbackTensorIso_whiskerRight {A A₂ : X.Modules} (B : X.Modules) (a :
         ((((Scheme.Modules.pullback q).obj A), ((Scheme.Modules.pullback q).obj B)) : _ × _) ⟶
           (((Scheme.Modules.pullback q).obj A₂), ((Scheme.Modules.pullback q).obj B))))
     ((Scheme.Modules.pullback q).map_id B)) ?_
-  exact tensorSheaf_map_id_right ((Scheme.Modules.pullback q).obj B)
+  exact Stacks.AlgebraicGeometry.tensorSheaf_map_id_right ((Scheme.Modules.pullback q).obj B)
     ((Scheme.Modules.pullback q).map a)
 
 /-- **The duality section of `q^*a` is the pullback of the duality section of `a`.**  For
@@ -570,12 +570,12 @@ comparisons as in `AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullba
 This is that theorem, the formula
 `AlgebraicGeometry.dualTensorHomEquiv_eq_coevaluation_comp` for the duality section, and
 `AlgebraicGeometry.pullbackTensorIso_whiskerRight` to move `a` past the comparison. -/
-theorem pullbackDualSheafIso_dualSection_eq_pullback (E E₂ : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackDualSheafIso_dualSection_eq_pullback (E E₂ : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) (a : E ⟶ E₂) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal W)
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
           ((Scheme.Modules.pullback q).obj E)
           ((Scheme.Modules.pullback q).obj (dualSheaf E))
-          (@exactPairingCongrRight _ _ (onSpaceModulesMonoidal W)
+          (@exactPairingCongrRight _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal W)
             ((Scheme.Modules.pullback q).obj E)
             ((Scheme.Modules.pullback q).obj (dualSheaf E))
             (dualSheaf ((Scheme.Modules.pullback q).obj E))
@@ -585,17 +585,17 @@ theorem pullbackDualSheafIso_dualSection_eq_pullback (E E₂ : X.Modules)
         MonoidalCategory.whiskerRight ((Scheme.Modules.pullback q).map a)
           ((Scheme.Modules.pullback q).obj (dualSheaf E)) =
       (Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom).inv ≫
-        (Scheme.Modules.pullback q).map (dualTensorHomEquiv X E E₂ hE a) ≫
+        (Scheme.Modules.pullback q).map (Stacks.AlgebraicGeometry.dualTensorHomEquiv X E E₂ hE a) ≫
         (Stacks.Chow.pullbackTensorIso q E₂ (dualSheaf E)).hom :=
   (congrArg (fun z => z ≫ MonoidalCategory.whiskerRight
       ((Scheme.Modules.pullback q).map a)
       ((Scheme.Modules.pullback q).obj (dualSheaf E)))
-    (pullbackDualSheafIso_coevaluation_eq_pullback q E hE)).trans
-    (assoc_comp_eq_of_factor _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullback q E hE)).trans
+    (Stacks.CategoryTheory.assoc_comp_eq_of_factor _ _ _ _ _ _ _
       ((congrArg ((Scheme.Modules.pullback q).map)
-          (dualTensorHomEquiv_eq_coevaluation_comp X E E₂ hE a)).trans
+          (Stacks.AlgebraicGeometry.dualTensorHomEquiv_eq_coevaluation_comp X E E₂ hE a)).trans
         (Functor.map_comp _ _ _))
-      (pullbackTensorIso_whiskerRight q (dualSheaf E) a))
+      (Stacks.AlgebraicGeometry.pullbackTensorIso_whiskerRight q (dualSheaf E) a))
 
 /-! ### The two factor pairings of the external tensor product -/
 
@@ -606,75 +606,75 @@ along `pr₁` of the coevaluation of `ℰ`.**  This is
 `AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullback` at `q = pr₁`, the first factor
 pairing being by definition the canonical pairing of `pr₁^*ℰ` transported along the dual
 base-change isomorphism. -/
-theorem externalTensorProductFirstPairing_coevaluation_eq_pullback (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorProductFirstPairing_coevaluation_eq_pullback (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g))
         ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
         ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-        (externalTensorProductFirstPairing f g E hE) =
+        (Stacks.AlgebraicGeometry.externalTensorProductFirstPairing f g E hE) =
       (Stacks.PullbackAlgebra.pullbackUnitIso
           (Limits.pullback.fst f g).toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback (Limits.pullback.fst f g)).map
-          (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal X) E (dualSheaf E)
+          (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal X) E (dualSheaf E)
             (dualSheafExactPairing X E hE)) ≫
         (Stacks.Chow.pullbackTensorIso (Limits.pullback.fst f g) E (dualSheaf E)).hom :=
-  pullbackDualSheafIso_coevaluation_eq_pullback (Limits.pullback.fst f g) E hE
+  Stacks.AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullback (Limits.pullback.fst f g) E hE
 
 /-- **The first factor section of the duality bijection is a pullback.**  For `a : ℰ ⟶ ℰ₂` the
 section of `AlgebraicGeometry.externalTensorProductFirstPairing` composed with `pr₁^*a` — the
 first of the two factor sections of
 `AlgebraicGeometry.externalTensorDualTensorHomEquiv_externalTensorProductMap_swapped` — is the
 pullback along `pr₁` of the `X`-level duality section of `a`. -/
-theorem externalTensorProductFirstPairing_dualSection_eq_pullback (E E₂ : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorProductFirstPairing_dualSection_eq_pullback (E E₂ : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) (a : E ⟶ E₂) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g))
           ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
           ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-          (externalTensorProductFirstPairing f g E hE) ≫
+          (Stacks.AlgebraicGeometry.externalTensorProductFirstPairing f g E hE) ≫
         MonoidalCategory.whiskerRight
           ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
           ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E)) =
       (Stacks.PullbackAlgebra.pullbackUnitIso
           (Limits.pullback.fst f g).toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback (Limits.pullback.fst f g)).map
-          (dualTensorHomEquiv X E E₂ hE a) ≫
+          (Stacks.AlgebraicGeometry.dualTensorHomEquiv X E E₂ hE a) ≫
         (Stacks.Chow.pullbackTensorIso (Limits.pullback.fst f g) E₂ (dualSheaf E)).hom :=
-  pullbackDualSheafIso_dualSection_eq_pullback (Limits.pullback.fst f g) E E₂ hE a
+  Stacks.AlgebraicGeometry.pullbackDualSheafIso_dualSection_eq_pullback (Limits.pullback.fst f g) E E₂ hE a
 
 /-- **The coevaluation of `AlgebraicGeometry.externalTensorProductSecondPairing` is the pullback
 along `pr₂` of the coevaluation of `𝒢`**, the mirror image of
 `AlgebraicGeometry.externalTensorProductFirstPairing_coevaluation_eq_pullback`. -/
-theorem externalTensorProductSecondPairing_coevaluation_eq_pullback (G : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorProductSecondPairing_coevaluation_eq_pullback (G : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g))
         ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
         ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
-        (externalTensorProductSecondPairing f g G hG) =
+        (Stacks.AlgebraicGeometry.externalTensorProductSecondPairing f g G hG) =
       (Stacks.PullbackAlgebra.pullbackUnitIso
           (Limits.pullback.snd f g).toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback (Limits.pullback.snd f g)).map
-          (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal Y) G (dualSheaf G)
+          (@ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal Y) G (dualSheaf G)
             (dualSheafExactPairing Y G hG)) ≫
         (Stacks.Chow.pullbackTensorIso (Limits.pullback.snd f g) G (dualSheaf G)).hom :=
-  pullbackDualSheafIso_coevaluation_eq_pullback (Limits.pullback.snd f g) G hG
+  Stacks.AlgebraicGeometry.pullbackDualSheafIso_coevaluation_eq_pullback (Limits.pullback.snd f g) G hG
 
 /-- **The second factor section of the duality bijection is a pullback**, the mirror image of
 `AlgebraicGeometry.externalTensorProductFirstPairing_dualSection_eq_pullback`. -/
-theorem externalTensorProductSecondPairing_dualSection_eq_pullback (G G₂ : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorProductSecondPairing_dualSection_eq_pullback (G G₂ : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) (b : G ⟶ G₂) :
-    @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
+    @ExactPairing.coevaluation _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g))
           ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
           ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
-          (externalTensorProductSecondPairing f g G hG) ≫
+          (Stacks.AlgebraicGeometry.externalTensorProductSecondPairing f g G hG) ≫
         MonoidalCategory.whiskerRight
           ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)
           ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G)) =
       (Stacks.PullbackAlgebra.pullbackUnitIso
           (Limits.pullback.snd f g).toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback (Limits.pullback.snd f g)).map
-          (dualTensorHomEquiv Y G G₂ hG b) ≫
+          (Stacks.AlgebraicGeometry.dualTensorHomEquiv Y G G₂ hG b) ≫
         (Stacks.Chow.pullbackTensorIso (Limits.pullback.snd f g) G₂ (dualSheaf G)).hom :=
-  pullbackDualSheafIso_dualSection_eq_pullback (Limits.pullback.snd f g) G G₂ hG b
+  Stacks.AlgebraicGeometry.pullbackDualSheafIso_dualSection_eq_pullback (Limits.pullback.snd f g) G G₂ hG b
 
 /-- **The value of the duality bijection at a pure map `a ⊠ b`, with both factor sections
 written as pullbacks.**  This is
@@ -682,41 +682,41 @@ written as pullbacks.**  This is
 factor sections replaced, by the two theorems above, by the pullbacks along `pr₁` and `pr₂` of
 the `X`-level duality section of `a` and the `Y`-level duality section of `b`: the value at
 `a ⊠ b` depends on `a` and on `b` only through two sections on `X` and on `Y`. -/
-theorem externalTensorDualTensorHomEquiv_externalTensorProductMap_pullback
+theorem _root_.Stacks.AlgebraicGeometry.externalTensorDualTensorHomEquiv_externalTensorProductMap_pullback
     (E E₂ : X.Modules) (G G₂ : Y.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G)
     (a : E ⟶ E₂) (b : G ⟶ G₂) :
-    externalTensorDualTensorHomEquiv f g E G (externalTensorProduct f g E₂ G₂) hE hG
-        (externalTensorProductMap f g a b) =
-      @nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
+    Stacks.AlgebraicGeometry.externalTensorDualTensorHomEquiv f g E G (Stacks.AlgebraicGeometry.externalTensorProduct f g E₂ G₂) hE hG
+        (Stacks.AlgebraicGeometry.externalTensorProductMap f g a b) =
+      @Stacks.CategoryTheory.nestedTensorSection _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
           ((Stacks.PullbackAlgebra.pullbackUnitIso
               (Limits.pullback.fst f g).toLRSHom.toShHom).inv ≫
             (Scheme.Modules.pullback (Limits.pullback.fst f g)).map
-              (dualTensorHomEquiv X E E₂ hE a) ≫
+              (Stacks.AlgebraicGeometry.dualTensorHomEquiv X E E₂ hE a) ≫
             (Stacks.Chow.pullbackTensorIso (Limits.pullback.fst f g) E₂ (dualSheaf E)).hom)
           ((Stacks.PullbackAlgebra.pullbackUnitIso
               (Limits.pullback.snd f g).toLRSHom.toShHom).inv ≫
             (Scheme.Modules.pullback (Limits.pullback.snd f g)).map
-              (dualTensorHomEquiv Y G G₂ hG b) ≫
+              (Stacks.AlgebraicGeometry.dualTensorHomEquiv Y G G₂ hG b) ≫
             (Stacks.Chow.pullbackTensorIso (Limits.pullback.snd f g) G₂ (dualSheaf G)).hom) ≫
-        MonoidalCategory.whiskerLeft (externalTensorProduct f g E₂ G₂)
+        MonoidalCategory.whiskerLeft (Stacks.AlgebraicGeometry.externalTensorProduct f g E₂ G₂)
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
-            (structureSheafRing (Limits.pullback f g).toRingedSpace).property
+            (Stacks.structureSheafRing (Limits.pullback f g).toRingedSpace).property
             ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
             ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv :=
-  (externalTensorDualTensorHomEquiv_externalTensorProductMap f g E E₂ G G₂ hE hG a b).trans
-    (congrArg (fun z => z ≫ MonoidalCategory.whiskerLeft (externalTensorProduct f g E₂ G₂)
+  (Stacks.AlgebraicGeometry.externalTensorDualTensorHomEquiv_externalTensorProductMap f g E E₂ G G₂ hE hG a b).trans
+    (congrArg (fun z => z ≫ MonoidalCategory.whiskerLeft (Stacks.AlgebraicGeometry.externalTensorProduct f g E₂ G₂)
         (Stacks.SheafOfModules.tensorSheafBraiding
           (Limits.pullback f g).toRingedSpace.presheaf
-          (structureSheafRing (Limits.pullback f g).toRingedSpace).property
+          (Stacks.structureSheafRing (Limits.pullback f g).toRingedSpace).property
           ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
           ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv)
-      (congrArg₂ (fun s t => @nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
+      (congrArg₂ (fun s t => @Stacks.CategoryTheory.nestedTensorSection _ _ (Stacks.AlgebraicGeometry.onSpaceModulesMonoidal (Limits.pullback f g))
           _ _ _ _ s t)
-        (externalTensorProductFirstPairing_dualSection_eq_pullback f g E E₂ hE a)
-        (externalTensorProductSecondPairing_dualSection_eq_pullback f g G G₂ hG b)))
+        (Stacks.AlgebraicGeometry.externalTensorProductFirstPairing_dualSection_eq_pullback f g E E₂ hE a)
+        (Stacks.AlgebraicGeometry.externalTensorProductSecondPairing_dualSection_eq_pullback f g G G₂ hG b)))
 
 end AlgebraicGeometry
 

@@ -12,7 +12,8 @@ expansions modulo powers of a uniformizer.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -24,6 +25,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- For a finite subgroup `V` contained in an ideal `I`, the product `∏_{v ∈ V} (x - v)` agrees
 with `x ^ |V|` modulo the extension of `I`. -/
@@ -528,3 +530,4 @@ theorem exists_laurent_expansion {B L : Type*}
   field_simp
 
 end IsDiscreteValuationRing
+end Stacks

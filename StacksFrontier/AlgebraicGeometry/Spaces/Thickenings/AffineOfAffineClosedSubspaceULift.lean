@@ -35,15 +35,17 @@ and a relative morphism property is unchanged by the universe lift
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A representable thickening of an affine scheme into an algebraic space has an affine
 target**, for presheaves with values in `Type (max w u)`. Let `F` be an algebraic space over `S`
@@ -57,9 +59,9 @@ theorem exists_isAffine_iso_uliftYoneda_of_isRepresentableThickeningULift
     {F₀ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (i : F₀ ⟶ F)
     (hF : IsAlgebraicSpaceULift.{w} B S hS F)
     (hi : IsRepresentableThickeningULift.{w} B S hS i)
-    (G : BigFppfOver B S hS) (hG : IsAffine ((BigFppfOver.toScheme B S hS).obj G))
+    (G : BigFppfOver B S hS) (hG : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj G))
     (e : F₀ ≅ uliftYoneda.{w}.obj G) :
-    ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+    ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty (F ≅ uliftYoneda.{w}.obj T) := by
   obtain ⟨F', hF', ⟨eF⟩⟩ := exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hF
   let a : yoneda.obj G ⋙ uliftFunctor.{w} ⟶ F' ⋙ uliftFunctor.{w} := e.inv ≫ i ≫ eF.inv
@@ -68,7 +70,7 @@ theorem exists_isAffine_iso_uliftYoneda_of_isRepresentableThickeningULift
     (MorphismProperty.cancel_left_of_respectsIso _ e.inv _).mpr
       ((MorphismProperty.cancel_right_of_respectsIso _ i eF.inv).mpr hi)
   have hpre : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a' := by
     rw [← ha'] at hthick
     exact (relative_comp_map_iff yoneda
@@ -85,3 +87,4 @@ theorem exists_isAffine_iso_uliftYoneda_of_isRepresentableThickeningULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

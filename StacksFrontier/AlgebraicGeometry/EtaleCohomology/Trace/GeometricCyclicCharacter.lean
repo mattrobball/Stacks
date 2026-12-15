@@ -30,14 +30,16 @@ homomorphism with open kernel
 * `AlgebraicGeometry.exists_surjective_geometricFundamentalGroup_zmod` — the surjection.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Enough injectives for continuous discrete modules at the module universe of the group. -/
 local instance (priority := 3000) enoughInjectives_continuousModule_groupUniverse_cyclic (Λ : Type)
@@ -47,18 +49,18 @@ local instance (priority := 3000) enoughInjectives_continuousModule_groupUnivers
 
 /-- Sheafification of presheaves of `Λ`-modules on the small étale site, pinned at `u + 1`. -/
 local instance (priority := 3000) etaleModules_hasSheafify_objectUniverse_cyclic (Λ : Type)
-    [Ring Λ] (Y : Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
+    [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   etaleModules_hasSheafify.{u, 0} Λ Y
 
 /-- Enough injectives for sheaves of `Λ`-modules on the small étale site, pinned at `u + 1`. -/
 local instance (priority := 3000) etaleModules_enoughInjectives_objectUniverse_cyclic
-    (Λ : Type) [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
+    (Λ : Type) [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {k : Type u} [Field k]
-  (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+  (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
   (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
@@ -99,8 +101,8 @@ curve of genus `≥ 1` over an algebraic closure `K` of `k` and `ℓ` is inverti
 theorem exists_surjective_geometricFundamentalGroup_zmod [IsAlgClosure k K] [CompactSpace X.obj]
     [QuasiSeparatedSpace X.obj]
     [IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
     (hg : 1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)))
     (ℓ j : ℕ) [NeZero ℓ] (hℓ : IsUnit (ℓ : K)) :
     ∃ χ : EtaleFundamentalGroup (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) y →*
@@ -157,3 +159,4 @@ theorem exists_surjective_geometricFundamentalGroup_zmod [IsAlgClosure k K] [Com
 end AlgebraicGeometry
 
 end
+end Stacks

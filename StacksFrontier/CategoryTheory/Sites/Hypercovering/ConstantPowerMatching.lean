@@ -125,7 +125,7 @@ private noncomputable abbrev constantSimplexPower {D : Type u} [Category.{v} D] 
       (fun _ : (simplexPowerIndex k).obj m.unop =>
         T)] :=
   letI := hasProduct_constObj k T inst
-  ((SimplicialObject.const D).obj T).power (simplexPowerIndex k)
+  (SimplicialObject.power ((SimplicialObject.const D).obj T) (simplexPowerIndex k))
 
 /-- Two morphisms into a degree of `Hom(C[k], T)` agree as soon as their coordinates do. This is
 `Limits.Pi.hom_ext` for the product that a degree of the power *is*; stating it here is what keeps
@@ -602,7 +602,7 @@ public theorem power_cosk_unit_isProjection
     letI : ∀ F : SimplicialObject.Truncated D n,
         (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F :=
       fun F =>
-        (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+        (SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
             (C := D)).2 (fun _ => inferInstance) n hn F;
     letI : ∀ m : SimplexCategoryᵒᵖ,
         Fintype ((uliftCoyoneda.{w}.obj (op ⦋k⦌)).obj m.unop) :=
@@ -612,23 +612,23 @@ public theorem power_cosk_unit_isProjection
     ∃ S : Finset ((uliftCoyoneda.{w}.obj (op ⦋k⦌)).obj ⦋n + 1⦌),
       ∃ e : ∀ T : D,
           (((SimplicialObject.cosk n).obj
-            (((SimplicialObject.const D).obj T).power
-              (uliftCoyoneda.{w}.obj (op ⦋k⦌)))).obj (op ⦋n + 1⦌)) ≅
+            ((SimplicialObject.power ((SimplicialObject.const D).obj T)
+              (uliftCoyoneda.{w}.obj (op ⦋k⦌))))).obj (op ⦋n + 1⦌)) ≅
             ∏ᶜ fun _ : ↥S => T,
         (∀ T : D,
           (((SimplicialObject.coskAdj n).unit.app
-            (((SimplicialObject.const D).obj T).power
-              (uliftCoyoneda.{w}.obj (op ⦋k⦌)))).app
+            ((SimplicialObject.power ((SimplicialObject.const D).obj T)
+              (uliftCoyoneda.{w}.obj (op ⦋k⦌))))).app
               (op ⦋n + 1⦌)) ≫ (e T).hom =
             eqToHom (SimplicialObject.power_obj
               ((SimplicialObject.const D).obj T)
               (uliftCoyoneda.{w}.obj (op ⦋k⦌)) (op ⦋n + 1⦌)) ≫
               Limits.Pi.map' (fun s : ↥S => (s : _)) (fun _ => 𝟙 T)) ∧
         (∀ (T T' : D) (f : T ⟶ T')
-          (g : (((SimplicialObject.const D).obj T).power
-              (uliftCoyoneda.{w}.obj (op ⦋k⦌))) ⟶
-            (((SimplicialObject.const D).obj T').power
-              (uliftCoyoneda.{w}.obj (op ⦋k⦌)))),
+          (g : ((SimplicialObject.power ((SimplicialObject.const D).obj T)
+              (uliftCoyoneda.{w}.obj (op ⦋k⦌)))) ⟶
+            ((SimplicialObject.power ((SimplicialObject.const D).obj T')
+              (uliftCoyoneda.{w}.obj (op ⦋k⦌))))),
           (∀ m : SimplexCategoryᵒᵖ,
             g.app m = Limits.Pi.map (fun _ => f)) →
           (((SimplicialObject.cosk n).map g).app (op ⦋n + 1⦌)) ≫ (e T').hom =
@@ -636,7 +636,7 @@ public theorem power_cosk_unit_isProjection
   let : ∀ F : SimplicialObject.Truncated D n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F :=
     fun F =>
-      (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+      (SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := D)).2 (fun _ => inferInstance) n hn F
   let : ∀ r : SimplexCategoryᵒᵖ,
       Fintype ((uliftCoyoneda.{w}.obj (op ⦋k⦌)).obj r.unop) := fun r => by
@@ -657,8 +657,8 @@ public theorem power_cosk_unit_isProjection
     let productIso (T : D) :
         (∏ᶜ fun _ : ↥S => T) ≅ ∏ᶜ fun _ : ProperSimplexCoordinate k m => T :=
       Limits.Pi.whiskerEquiv indexEquiv (fun _ => Iso.refl T)
-    let X (T : D) := ((SimplicialObject.const D).obj T).power
-      (simplexPowerIndex k)
+    let X (T : D) := (SimplicialObject.power ((SimplicialObject.const D).obj T)
+      (simplexPowerIndex k))
     let F (T : D) : SimplicialObject.Truncated D (m + 1) :=
       (SimplicialObject.truncation (m + 1)).obj (X T)
     let L := (SimplexCategory.Truncated.inclusion (m + 1)).op

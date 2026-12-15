@@ -69,7 +69,7 @@ attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPl
 
 variable {k : Type u} [Field k] {S : Scheme.{u}} (fS : S ⟶ Spec (.of k))
   [LocallyOfFiniteType fS] [QuasiCompact fS] [IsSeparated fS]
-  (jS : CompactificationOf (Over.mk fS)) (N : ℕ) [NeZero N]
+  (jS : AlgebraicGeometry.CompactificationOf (Over.mk fS)) (N : ℕ) [NeZero N]
 
 omit [LocallyOfFiniteType fS] [QuasiCompact fS] [IsSeparated fS] in
 /-- **`RΓ_c(S, M[-q])` lives in degrees `≤ q + 2d`** when the compactification of `S` has
@@ -103,7 +103,7 @@ theorem isLE_compactlySupportedCohomology_single [IsSepClosed k] (d : ℕ)
       let e := etaleModuleRightDerivedPlusIsoExt (ZMod N) jS.space
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jS.immersion).obj M) p
       have : Subsingleton ((forget₂ (ModuleCat.{u + 1} (ZMod N)) AddCommGrpCat.{u + 1}).obj
-          (((etaleModuleGlobalSections.{u, 0} (ZMod N) jS.space).rightDerivedPlus (p : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} (ZMod N) jS.space) (p : ℤ))).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jS.immersion).obj M))) :=
         e.addCommGroupIsoToAddEquiv.toEquiv.subsingleton
       exact ModuleCat.isZero_of_subsingleton _)
@@ -167,7 +167,7 @@ section Leray
 variable {U : Scheme.{u}} (f : U ⟶ S) [CompactSpace U] [QuasiSeparatedSpace U] [CompactSpace S]
   [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f] {g : U ⟶ Spec (.of k)}
   [LocallyOfFiniteType g] [QuasiCompact g] [IsSeparated g] (hg : f ≫ fS = g)
-  (jf : CompactificationOf (Over.mk f)) (j : CompactificationOf (Over.mk g))
+  (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j : AlgebraicGeometry.CompactificationOf (Over.mk g))
 
 omit [QuasiCompact fS] in
 include hg in
@@ -185,10 +185,10 @@ theorem nonempty_ext_top_addEquiv_of_higherDirectImage_two_iso [IsSepClosed k] (
       ((derivedLowerShriek.{u, 0} f jf (ZMod N)).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           (ExtensionTorsor.unitSheaf (X := U) N))) ≅ ExtensionTorsor.unitSheaf (X := S) N)) :
-    Nonempty (Ext (ExtensionTorsor.unitSheaf (X := j.space) N)
+    Nonempty (Abelian.Ext (ExtensionTorsor.unitSheaf (X := j.space) N)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j.immersion).obj
           (ExtensionTorsor.unitSheaf (X := U) N)) (2 * d + 2) ≃+
-      Ext (ExtensionTorsor.unitSheaf (X := jS.space) N)
+      Abelian.Ext (ExtensionTorsor.unitSheaf (X := jS.space) N)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jS.immersion).obj
           (ExtensionTorsor.unitSheaf (X := S) N)) (2 * d)) := by
   subst hg

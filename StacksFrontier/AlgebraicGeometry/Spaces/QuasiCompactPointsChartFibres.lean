@@ -78,13 +78,15 @@ corollary keeps the source's affineness hypothesis.
 * [Stacks Project, Tag 0AAY](https://stacks.math.columbia.edu/tag/0AAY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism of schemes has finite fibres on an affine open of its source which it
 carries into an affine open of its target.
@@ -92,27 +94,27 @@ carries into an affine open of its target.
 The restricted morphism is étale between affine schemes, hence quasi-compact and locally
 quasi-finite, so Stacks 0AAY applies: the quasi-finite points of one of its fibres are finite in
 number, and étaleness makes every point quasi-finite. -/
-theorem finite_inter_preimage_singleton_of_etale {T V : Scheme.{u}} (f : T ⟶ V) [Etale f]
-    {A : T.Opens} (hA : IsAffineOpen A) {V' : V.Opens} (hV' : IsAffineOpen V')
+theorem finite_inter_preimage_singleton_of_etale {T V : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ V) [AlgebraicGeometry.Etale f]
+    {A : T.Opens} (hA : AlgebraicGeometry.IsAffineOpen A) {V' : V.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hle : A ≤ f ⁻¹ᵁ V') (v : V) :
     (f ⁻¹' {v} ∩ (A : Set T)).Finite := by
-  have hAaff : IsAffine (A : Scheme.{u}) := hA
-  have hV'aff : IsAffine (V' : Scheme.{u}) := hV'
-  set g : (A : Scheme.{u}) ⟶ (V' : Scheme.{u}) := T.homOfLE hle ≫ (f ∣_ V') with hg
+  have hAaff : AlgebraicGeometry.IsAffine (A : AlgebraicGeometry.Scheme.{u}) := hA
+  have hV'aff : AlgebraicGeometry.IsAffine (V' : AlgebraicGeometry.Scheme.{u}) := hV'
+  set g : (A : AlgebraicGeometry.Scheme.{u}) ⟶ (V' : AlgebraicGeometry.Scheme.{u}) := T.homOfLE hle ≫ (f ∣_ V') with hg
   have hgι : g ≫ V'.ι = A.ι ≫ f := by
-    rw [hg, Category.assoc, morphismRestrict_ι, ← Category.assoc, T.homOfLE_ι]
-  have hgpt : ∀ a : (A : Scheme.{u}), V'.ι (g a) = f (A.ι a) :=
-    fun a => congrFun (congrArg (fun k : (A : Scheme.{u}) ⟶ V => (k : _ → _)) hgι) a
+    rw [hg, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, T.homOfLE_ι]
+  have hgpt : ∀ a : (A : AlgebraicGeometry.Scheme.{u}), V'.ι (g a) = f (A.ι a) :=
+    fun a => congrFun (congrArg (fun k : (A : AlgebraicGeometry.Scheme.{u}) ⟶ V => (k : _ → _)) hgι) a
   obtain ⟨hft, hlqf⟩ := locallyQuasiFinite_of_etale g
   by_cases hv : v ∈ V'
   · have hfin := finite_setOf_mapsTo_and_quasiFiniteAt g ⟨v, hv⟩
-    have heq : {a : (A : Scheme.{u}) | g a = ⟨v, hv⟩ ∧ quasiFiniteAt g a} =
-        {a : (A : Scheme.{u}) | g a = ⟨v, hv⟩} := by
+    have heq : {a : (A : AlgebraicGeometry.Scheme.{u}) | g a = ⟨v, hv⟩ ∧ quasiFiniteAt g a} =
+        {a : (A : AlgebraicGeometry.Scheme.{u}) | g a = ⟨v, hv⟩} := by
       ext a
       simp only [Set.mem_ofPred_eq,
         and_iff_left ((forall_quasiFiniteAt_iff g).mpr ⟨hft, hlqf⟩ a)]
     rw [heq] at hfin
-    have himg : A.ι '' {a : (A : Scheme.{u}) | g a = ⟨v, hv⟩} = f ⁻¹' {v} ∩ (A : Set T) := by
+    have himg : A.ι '' {a : (A : AlgebraicGeometry.Scheme.{u}) | g a = ⟨v, hv⟩} = f ⁻¹' {v} ∩ (A : Set T) := by
       ext t
       constructor
       · rintro ⟨a, ha, rfl⟩
@@ -129,8 +131,8 @@ theorem finite_inter_preimage_singleton_of_etale {T V : Scheme.{u}} (f : T ⟶ V
 
 /-- An étale morphism of schemes has finite preimage of a finite set on an affine open of its
 source which it carries into an affine open of its target. -/
-theorem finite_inter_preimage_of_etale {T V : Scheme.{u}} (f : T ⟶ V) [Etale f]
-    {A : T.Opens} (hA : IsAffineOpen A) {V' : V.Opens} (hV' : IsAffineOpen V')
+theorem finite_inter_preimage_of_etale {T V : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ V) [AlgebraicGeometry.Etale f]
+    {A : T.Opens} (hA : AlgebraicGeometry.IsAffineOpen A) {V' : V.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hle : A ≤ f ⁻¹ᵁ V') {E : Set V} (hE : E.Finite) :
     (f ⁻¹' E ∩ (A : Set T)).Finite :=
   (hE.biUnion fun v _ => finite_inter_preimage_singleton_of_etale f hA hV' hle v).subset
@@ -138,8 +140,8 @@ theorem finite_inter_preimage_of_etale {T V : Scheme.{u}} (f : T ⟶ V) [Etale f
 
 /-- Every point of the source of a morphism of schemes lies in an affine open which the morphism
 carries into an affine open of its target. -/
-theorem exists_isAffineOpen_le_preimage {X Y : Scheme.{u}} (g : X ⟶ Y) (t : X) :
-    ∃ (A : X.Opens) (V' : Y.Opens), IsAffineOpen A ∧ IsAffineOpen V' ∧
+theorem exists_isAffineOpen_le_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (t : X) :
+    ∃ (A : X.Opens) (V' : Y.Opens), AlgebraicGeometry.IsAffineOpen A ∧ AlgebraicGeometry.IsAffineOpen V' ∧
       A ≤ g ⁻¹ᵁ V' ∧ t ∈ A := by
   obtain ⟨-, ⟨V', hV', rfl⟩, hvV', -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (g t)) isOpen_univ
@@ -152,7 +154,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Joint surjectivity on points -/
 
@@ -199,9 +201,9 @@ theorem finite_image_inter_chartFibre
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {x : points B S hS F}
     {T U V : BigFppfOver B S hS} {q : T ⟶ U} {p : T ⟶ V}
     {φ : yoneda.obj U ⟶ F} {ψ : yoneda.obj V ⟶ F} (hw : yoneda.map q ≫ φ = yoneda.map p ≫ ψ)
-    [Etale ((BigFppfOver.toScheme B S hS).map p)] (hfin : (chartFibre B S hS F ψ x).Finite)
-    {A : ((BigFppfOver.toScheme B S hS).obj T).Opens} (hA : IsAffineOpen A)
-    {V' : ((BigFppfOver.toScheme B S hS).obj V).Opens} (hV' : IsAffineOpen V')
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)] (hfin : (chartFibre B S hS F ψ x).Finite)
+    {A : ((BigFppfOver.toScheme B S hS).obj T).Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
+    {V' : ((BigFppfOver.toScheme B S hS).obj V).Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hle : A ≤ (BigFppfOver.toScheme B S hS).map p ⁻¹ᵁ V') :
     (pointsMap B S hS (yoneda.obj T) (yoneda.map q) ''
       (pointsToScheme B S hS T ⁻¹' (A : Set _)) ∩ chartFibre B S hS F φ x).Finite := by
@@ -252,9 +254,9 @@ theorem finite_chartFibre_of_jointlySurjective
   set qr : ∀ i, T i ⟶ U := fun i => hφp.rep.fst' (ψ i)
   have hsq : ∀ i, IsPullback (yoneda.map (qr i)) (yoneda.map (pr i)) φ (ψ i) := fun i =>
     hφp.rep.isPullback' (ψ i)
-  have hprEt : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (pr i)) := fun i =>
+  have hprEt : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pr i)) := fun i =>
     hφp.property_snd (ψ i)
-  have hqrEt : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (qr i)) := fun i =>
+  have hqrEt : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (qr i)) := fun i =>
     (presheaf_etale_of_isEtale B S hS (hψ i)).property φ (yoneda.map (pr i)) (qr i) (hsq i).flip
   have hqrOpen : ∀ i,
       IsOpenMap (pointsMap B S hS (yoneda.obj (T i)) (yoneda.map (qr i))) := fun i =>
@@ -265,7 +267,7 @@ theorem finite_chartFibre_of_jointlySurjective
   have hchoice : ∀ a : points B S hS (yoneda.obj U), ∃ (i : I)
       (A : ((BigFppfOver.toScheme B S hS).obj (T i)).Opens)
       (V' : ((BigFppfOver.toScheme B S hS).obj (V i)).Opens),
-      IsAffineOpen A ∧ IsAffineOpen V' ∧
+      AlgebraicGeometry.IsAffineOpen A ∧ AlgebraicGeometry.IsAffineOpen V' ∧
       A ≤ (BigFppfOver.toScheme B S hS).map (pr i) ⁻¹ᵁ V' ∧
       a ∈ pointsMap B S hS (yoneda.obj (T i)) (yoneda.map (qr i)) ''
         (pointsToScheme B S hS (T i) ⁻¹' (A : Set _)) := by
@@ -312,7 +314,7 @@ theorem finite_chartFibre_of_etaleCover
     {I : Type u} {V : I → BigFppfOver B S hS} (ψ : ∀ i, yoneda.obj (V i) ⟶ F)
     (hψ : ∀ i, IsEtale B S hS (ψ i)) (hsurj : IsSurjective B S hS (Sigma.desc ψ))
     (hfin : ∀ i, (chartFibre B S hS F (ψ i) x).Finite)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (φ : yoneda.obj U ⟶ F) (hφ : IsEtale B S hS φ) :
     (chartFibre B S hS F φ x).Finite :=
   finite_chartFibre_of_jointlySurjective B S hS hψ
@@ -330,7 +332,7 @@ whose surjectivity argument this repeats. -/
 theorem exists_etaleCover_finite_chartFibre
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {x : points B S hS F}
-    (h : ∀ U : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ U : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ φ : yoneda.obj U ⟶ F, IsEtale B S hS φ → (chartFibre B S hS F φ x).Finite) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (ψ : ∀ i, yoneda.obj (V i) ⟶ F),
       (∀ i, IsEtale B S hS (ψ i)) ∧ IsSurjective B S hS (Sigma.desc ψ) ∧
@@ -343,13 +345,13 @@ theorem exists_etaleCover_finite_chartFibre
   obtain ⟨u, hu⟩ := isSurjective_of_presheafSurjective B S hS f hfS y
   obtain ⟨i, w, hw⟩ : ∃ (i : I) (w : (BigFppfOver.toScheme B S hS).obj (W i)),
       (BigFppfOver.toScheme B S hS).map (j i) w = pointsToScheme B S hS U u := by
-    set z := (sigmaMk fun k => (BigFppfOver.toScheme B S hS).obj (W k)).symm
+    set z := (AlgebraicGeometry.sigmaMk fun k => (BigFppfOver.toScheme B S hS).obj (W k)).symm
       (e.inv (pointsToScheme B S hS U u)) with hz
     refine ⟨z.1, z.2, ?_⟩
     have hι : Sigma.ι (fun k => (BigFppfOver.toScheme B S hS).obj (W k)) z.1 z.2 =
         e.inv (pointsToScheme B S hS U u) := by
-      rw [← sigmaMk_mk, hz, Homeomorph.apply_symm_apply]
-    rw [← hje z.1, Scheme.Hom.comp_apply, hι, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+      rw [← AlgebraicGeometry.sigmaMk_mk, hz, Homeomorph.apply_symm_apply]
+    rw [← hje z.1, AlgebraicGeometry.Scheme.Hom.comp_apply, hι, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     rfl
   obtain ⟨a, ha⟩ := surjective_pointsToScheme B S hS (W i) w
   have hau : pointsMap B S hS (yoneda.obj (W i)) (yoneda.map (j i)) a = u :=
@@ -364,3 +366,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

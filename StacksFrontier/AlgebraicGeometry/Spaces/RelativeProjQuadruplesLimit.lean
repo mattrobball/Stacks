@@ -50,11 +50,12 @@ quasi-compact opens of `T`, and it spares the construction of the morphism to `X
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
@@ -172,3 +173,4 @@ end GradedAlgebraRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

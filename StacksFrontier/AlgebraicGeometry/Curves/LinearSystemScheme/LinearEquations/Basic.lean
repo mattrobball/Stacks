@@ -75,7 +75,7 @@ theorem ker_gradedSymAlgMap_mkQ (E : Submodule k V) :
 theorem image_ι_subset_symmetricPower_one (E : Submodule k V) :
     SymmetricAlgebra.ι k V '' (E : Set V) ⊆ (SymPow.symmetricPower 1 k V : Set _) := by
   rintro _ ⟨v, -, rfl⟩
-  exact ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V v
+  exact AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V v
 
 /-- **The ideal of `𝐏(V / E)` in `𝐏(V)` on a standard chart.** Over the standard open `D₊(g)` of
 a degree-one element `g` of `Sym(V)`, the ideal sheaf of the closed immersion
@@ -87,7 +87,7 @@ theorem ker_linearImmersion_mkQ_ideal_basicOpen (E : Submodule k V) {g : Symmetr
           Proj.isAffineOpen_basicOpen _ g hg Nat.one_pos⟩ =
       Ideal.span (Set.range fun e : E =>
         Stacks.ProjectiveSpace.degreeOneChartFraction (fun n => SymPow.symmetricPower n k V) hg
-          (ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V))) := by
+          (AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V))) := by
   rw [Scheme.Hom.ker_apply]
   unfold linearImmersion
   rw [ker_app_projMap_basicOpen_eq_span (fun n => SymPow.symmetricPower n k V)
@@ -107,8 +107,8 @@ theorem isInvertible_twistingSheaf_projectiveSpaceOfModule (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (fun n => SymPow.symmetricPower n k V)).sheaf.obj
       (AlgebraicGeometry.Proj (fun n => SymPow.symmetricPower n k V)).ringCatSheaf.property
-      (twistingSheaf (fun n => SymPow.symmetricPower n k V) n) :=
-  algebraicGeometry_isInvertible_twistingSheaf (fun n => SymPow.symmetricPower n k V)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (fun n => SymPow.symmetricPower n k V) n) :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf (fun n => SymPow.symmetricPower n k V)
     (SymmetricAlgebra.adjoin_symmetricPower_one_eq_top k V) n
 
 /-- **The closed subscheme of `𝐏(V)` cut out by a space `E` of linear equations is `𝐏(V / E)`.**
@@ -118,16 +118,16 @@ global sections of `𝒪(1)` they define. -/
 theorem ker_linearImmersion_mkQ_eq_iSup_zeroScheme (E : Submodule k V) :
     haveI := isInvertible_twistingSheaf_projectiveSpaceOfModule k V ((1 : ℕ) : ℤ)
     (linearImmersion E.mkQ E.mkQ_surjective).ker =
-      ⨆ e : E, AlgebraicGeometry.zeroScheme (projectiveSpaceOfModule k V)
-        (twistingSheafModule (fun n => SymPow.symmetricPower n k V) ((1 : ℕ) : ℤ))
-        (degreeSection (fun n => SymPow.symmetricPower n k V) 1
+      ⨆ e : E, AlgebraicGeometry.zeroScheme (AlgebraicGeometry.projectiveSpaceOfModule k V)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (fun n => SymPow.symmetricPower n k V) ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (fun n => SymPow.symmetricPower n k V) 1
           ⟨SymmetricAlgebra.ι k V e,
-            ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V)⟩) := by
+            AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V)⟩) := by
   have := isInvertible_twistingSheaf_projectiveSpaceOfModule k V ((1 : ℕ) : ℤ)
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun g : SymPow.symmetricPower 1 k V => (⟨Proj.basicOpen _ (g : SymmetricAlgebra k V),
       Proj.isAffineOpen_basicOpen _ (g : SymmetricAlgebra k V) g.property Nat.one_pos⟩ :
-        (projectiveSpaceOfModule k V).affineOpens)) ?_ fun g => ?_
+        (AlgebraicGeometry.projectiveSpaceOfModule k V).affineOpens)) ?_ fun g => ?_
   · refine Proj.iSup_basicOpen_eq_top' _ (fun g : SymPow.symmetricPower 1 k V =>
       (g : SymmetricAlgebra k V)) (fun g => ⟨1, g.property⟩) ?_
     rw [show Set.range (fun g : SymPow.symmetricPower 1 k V => (g : SymmetricAlgebra k V)) =
@@ -136,20 +136,20 @@ theorem ker_linearImmersion_mkQ_eq_iSup_zeroScheme (E : Submodule k V) :
   · rw [ker_linearImmersion_mkQ_ideal_basicOpen k E g.property, Scheme.IdealSheafData.ideal_iSup,
       iSup_apply, ← Set.iUnion_singleton_eq_range, Ideal.span_iUnion]
     refine iSup_congr fun e => ?_
-    rw [zeroScheme_degreeSection_ideal_basicOpen_of_degree_eq
+    rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.zeroScheme_degreeSection_ideal_basicOpen_of_degree_eq
       (fun n => SymPow.symmetricPower n k V) g.property Nat.one_pos 1 (m := 1) (by simp)
       ⟨SymmetricAlgebra.ι k V e,
-        ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V)⟩
-      (by rw [one_smul]; exact ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V))]
+        AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V)⟩
+      (by rw [one_smul]; exact AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k V (e : V))]
     rfl
 
 end Linear
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] in
 /-- **Stacks Project, Tag 0CCT.** The closed subscheme `linearEquationsSubscheme E` of
 `|D| = 𝐏(W)`, `W = H⁰(X, 𝒪_X(D))^∨`, is the closed subscheme cut out by the linear equations
@@ -162,15 +162,15 @@ theorem linearEquationsSubscheme_eq_iSup_zeroScheme (E : Submodule k (dualSectio
       ((1 : ℕ) : ℤ)
     linearEquationsSubscheme k f D E =
       ⨆ e : E, AlgebraicGeometry.zeroScheme (linearSystemScheme k f D)
-        (twistingSheafModule (fun n => SymPow.symmetricPower n k (dualSections k f D))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (fun n => SymPow.symmetricPower n k (dualSections k f D))
           ((1 : ℕ) : ℤ))
-        (degreeSection (fun n => SymPow.symmetricPower n k (dualSections k f D)) 1
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (fun n => SymPow.symmetricPower n k (dualSections k f D)) 1
           ⟨SymmetricAlgebra.ι k (dualSections k f D) e,
-            ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k (dualSections k f D)
+            AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k (dualSections k f D)
               (e : dualSections k f D)⟩) :=
   ker_linearImmersion_mkQ_eq_iSup_zeroScheme k E
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] in
 /-- **Stacks Project, Tag 0CCT.** A closed subscheme `L ⊆ |D|` is a linear system exactly when it
 is a closed subvariety cut out by linear equations: `L` is integral, and its ideal sheaf is
@@ -186,13 +186,13 @@ theorem isLinearSystem_iff_exists_eq_iSup_zeroScheme
     IsLinearSystem k f D L ↔
       (∃ E : Submodule k (dualSections k f D),
         L = ⨆ e : E, AlgebraicGeometry.zeroScheme (linearSystemScheme k f D)
-          (twistingSheafModule (fun n => SymPow.symmetricPower n k (dualSections k f D))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (fun n => SymPow.symmetricPower n k (dualSections k f D))
             ((1 : ℕ) : ℤ))
-          (degreeSection (fun n => SymPow.symmetricPower n k (dualSections k f D)) 1
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (fun n => SymPow.symmetricPower n k (dualSections k f D)) 1
             ⟨SymmetricAlgebra.ι k (dualSections k f D) e,
-              ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k (dualSections k f D)
+              AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_symmetricPower_one k (dualSections k f D)
                 (e : dualSections k f D)⟩)) ∧
-        IsIntegral L.subscheme := by
+        AlgebraicGeometry.IsIntegral L.subscheme := by
   refine ⟨fun h => ⟨?_, h.isIntegral⟩, fun h => ⟨?_, h.2⟩⟩
   · obtain ⟨E, hE⟩ := h.exists_eq_linearEquationsSubscheme
     exact ⟨E, hE.trans (linearEquationsSubscheme_eq_iSup_zeroScheme k f D E)⟩

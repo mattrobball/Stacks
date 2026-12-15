@@ -29,9 +29,10 @@ The derived category `D(𝒪_X)` is the one given by the local instance
 * [Stacks Project, Tag 06UQ](https://stacks.math.columbia.edu/tag/06UQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Triangulated
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance] HasDerivedCategory.standard
@@ -39,20 +40,22 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical t-structure on `D(𝒪_X)` induces a t-structure on the full subcategory
 `D^b_{Coh}(𝒪_X)` of cohomologically bounded objects with coherent cohomology sheaves. -/
-public instance hasInducedTStructure_boundedCoherentDerived (X : Scheme.{u}) :
+public instance hasInducedTStructure_boundedCoherentDerived (X : AlgebraicGeometry.Scheme.{u}) :
     (boundedCoherentDerived X).HasInducedTStructure
       (DerivedCategory.TStructure.t (C := X.Modules)) :=
   DerivedCategoryB.hasInducedTStructure_derivedCategoryBBounded _
 
 /-- The t-structure on `D^b_{Coh}(𝒪_X)` induced by the canonical t-structure of `D(𝒪_X)`:
 its truncation functors are those of `D(𝒪_X)`. -/
-public def boundedCoherentTStructure (X : Scheme.{u}) :
+public def boundedCoherentTStructure (X : AlgebraicGeometry.Scheme.{u}) :
     TStructure (BoundedCoherentDerived X) :=
   (boundedCoherentDerived X).tStructure (DerivedCategory.TStructure.t)
 
 end AlgebraicGeometry
 
 end
+end Stacks

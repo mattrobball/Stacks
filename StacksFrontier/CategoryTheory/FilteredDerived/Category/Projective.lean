@@ -48,9 +48,10 @@ between categorical projectivity and `Module.Projective` requires.
 * [Stacks Project, Tag 03TL](https://stacks.math.columbia.edu/tag/03TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
@@ -107,7 +108,7 @@ theorem IsFilteredFiniteProjective.finite_projective_forget
       Projective.of_iso e.symm inferInstance⟩
   have hbase : Module.Finite R (P.obj.filtration.obj (op (max a b))) ∧
       Projective (P.obj.filtration.obj (op (max a b))) := by
-    have h := P.obj.filtration.isZero_obj_of_le (le_max_right a b) hb
+    have h := (Filtration.isZero_obj_of_le P.obj.filtration (le_max_right a b) hb)
     have := ModuleCat.subsingleton_of_isZero h
     exact ⟨inferInstance, h.projective⟩
   have hall : ∀ p ≤ max a b, Module.Finite R (P.obj.filtration.obj (op p)) ∧
@@ -122,3 +123,4 @@ theorem IsFilteredFiniteProjective.finite_projective_forget
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

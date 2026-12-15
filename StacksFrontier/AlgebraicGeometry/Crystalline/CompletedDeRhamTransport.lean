@@ -38,6 +38,7 @@ Everything lives in the namespace `Crystalline.CompletedDeRham`.
 * [Stacks Project, Tag 07JC](https://stacks.math.columbia.edu/tag/07JC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,9 +48,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe v w uD uD'
 
@@ -246,3 +247,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

@@ -38,13 +38,15 @@ nonzero linear form, and derives the normal form `x₃² = Σ aᵢⱼₖ xᵢx�
 * [Stacks Project, Tag 0BGD](https://stacks.math.columbia.edu/tag/0BGD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Symmetrizing the coefficient matrix of a quadratic expression -/
 
@@ -69,8 +71,8 @@ private theorem finsupp_fin_two_eq_iff (m n : Fin 2 →₀ ℕ) : m = n ↔ m 0 
 
 /-- The six-term quadratic polynomial in two variables, written with its monomials. -/
 private theorem sixTerm_eq_monomialSum {k : Type*} [Field k] (a b c d e f : k) :
-    (C a + C b * X 0 + C c * X 1 + C d * X 0 ^ 2 +
-        C e * X 0 * X 1 + C f * X 1 ^ 2 : MvPolynomial (Fin 2) k) =
+    (C a + C b * _root_.MvPolynomial.X 0 + C c * _root_.MvPolynomial.X 1 + C d * _root_.MvPolynomial.X 0 ^ 2 +
+        C e * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C f * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) =
       monomial 0 a + monomial (Finsupp.single 0 1) b + monomial (Finsupp.single 1 1) c +
         monomial (Finsupp.single 0 2) d +
         monomial (Finsupp.single 0 1 + Finsupp.single 1 1) e +
@@ -85,10 +87,10 @@ private theorem sixTerm_eq_monomialSum {k : Type*} [Field k] (a b c d e f : k) :
 /-- A scalar times the square of an affine linear polynomial in two variables, expanded into the
 six-term form. -/
 private theorem smul_sq_affineLinear_eq {k : Type*} [Field k] (j g h i : k) :
-    (C j * (C g + C h * X 0 + C i * X 1) ^ 2 : MvPolynomial (Fin 2) k) =
-      C (j * g ^ 2) + C (2 * (j * g * h)) * X 0 + C (2 * (j * g * i)) * X 1 +
-        C (j * h ^ 2) * X 0 ^ 2 + C (2 * (j * h * i)) * X 0 * X 1 +
-        C (j * i ^ 2) * X 1 ^ 2 := by
+    (C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2 : MvPolynomial (Fin 2) k) =
+      C (j * g ^ 2) + C (2 * (j * g * h)) * _root_.MvPolynomial.X 0 + C (2 * (j * g * i)) * _root_.MvPolynomial.X 1 +
+        C (j * h ^ 2) * _root_.MvPolynomial.X 0 ^ 2 + C (2 * (j * h * i)) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 +
+        C (j * i ^ 2) * _root_.MvPolynomial.X 1 ^ 2 := by
   simp only [map_mul, map_pow, map_ofNat]
   ring
 
@@ -96,9 +98,9 @@ private theorem smul_sq_affineLinear_eq {k : Type*} [Field k] (j g h i : k) :
 variables. Together they say that the homogeneous quadratic form
 `a t₁² + b t₁t₂ + c t₁t₃ + d t₂² + e t₂t₃ + f t₃²` is `j · (g t₁ + h t₂ + i t₃)²`. -/
 public theorem coeffs_of_eq_smul_sq_affineLinear {k : Type*} [Field k] (a b c d e f j g h i : k)
-    (hid : (C a + C b * X 0 + C c * X 1 + C d * X 0 ^ 2 +
-        C e * X 0 * X 1 + C f * X 1 ^ 2 : MvPolynomial (Fin 2) k) =
-      C j * (C g + C h * X 0 + C i * X 1) ^ 2) :
+    (hid : (C a + C b * _root_.MvPolynomial.X 0 + C c * _root_.MvPolynomial.X 1 + C d * _root_.MvPolynomial.X 0 ^ 2 +
+        C e * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C f * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) =
+      C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2) :
     a = j * g ^ 2 ∧ b = 2 * (j * g * h) ∧ c = 2 * (j * g * i) ∧
       d = j * h ^ 2 ∧ e = 2 * (j * h * i) ∧ f = j * i ^ 2 := by
   rw [smul_sq_affineLinear_eq, sixTerm_eq_monomialSum, sixTerm_eq_monomialSum] at hid
@@ -133,9 +135,9 @@ public theorem coeffs_of_eq_smul_sq_affineLinear {k : Type*} [Field k] (a b c d 
 nonzero coefficient has a nonzero scalar, and its linear polynomial has a nonzero coefficient. -/
 public theorem ne_zero_of_eq_smul_sq_affineLinear {k : Type*} [Field k] (a b c d e f j g h i : k)
     (hnonzero : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 ∨ d ≠ 0 ∨ e ≠ 0 ∨ f ≠ 0)
-    (hid : (C a + C b * X 0 + C c * X 1 + C d * X 0 ^ 2 +
-        C e * X 0 * X 1 + C f * X 1 ^ 2 : MvPolynomial (Fin 2) k) =
-      C j * (C g + C h * X 0 + C i * X 1) ^ 2) :
+    (hid : (C a + C b * _root_.MvPolynomial.X 0 + C c * _root_.MvPolynomial.X 1 + C d * _root_.MvPolynomial.X 0 ^ 2 +
+        C e * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C f * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) =
+      C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2) :
     j ≠ 0 ∧ (g ≠ 0 ∨ h ≠ 0 ∨ i ≠ 0) := by
   obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ :=
     coeffs_of_eq_smul_sq_affineLinear a b c d e f j g h i hid
@@ -160,18 +162,18 @@ polynomials in variables indexed by `ℕ` also holds among polynomials in variab
 `Fin 2`. -/
 private theorem eq_smul_sq_affineLinear_finTwo_of_nat {k : Type*} [Field k]
     (a b c d e f j g h i : k)
-    (hid : (C a + C b * X 0 + C c * X 1 + C d * X 0 ^ 2 +
-        C e * X 0 * X 1 + C f * X 1 ^ 2 : MvPolynomial ℕ k) =
-      C j * (C g + C h * X 0 + C i * X 1) ^ 2) :
-    (C a + C b * X 0 + C c * X 1 + C d * X 0 ^ 2 +
-        C e * X 0 * X 1 + C f * X 1 ^ 2 : MvPolynomial (Fin 2) k) =
-      C j * (C g + C h * X 0 + C i * X 1) ^ 2 := by
+    (hid : (C a + C b * _root_.MvPolynomial.X 0 + C c * _root_.MvPolynomial.X 1 + C d * _root_.MvPolynomial.X 0 ^ 2 +
+        C e * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C f * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial ℕ k) =
+      C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2) :
+    (C a + C b * _root_.MvPolynomial.X 0 + C c * _root_.MvPolynomial.X 1 + C d * _root_.MvPolynomial.X 0 ^ 2 +
+        C e * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C f * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) =
+      C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2 := by
   set φ : MvPolynomial ℕ k →+* MvPolynomial (Fin 2) k :=
     (MvPolynomial.aeval (R := k) fun n : ℕ =>
-      if n = 0 then (X 0 : MvPolynomial (Fin 2) k) else if n = 1 then X 1 else 0).toRingHom
+      if n = 0 then (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) k) else if n = 1 then _root_.MvPolynomial.X 1 else 0).toRingHom
     with hφ
-  have hX0 : φ (X 0) = X 0 := by simp [hφ]
-  have hX1 : φ (X 1) = X 1 := by simp [hφ]
+  have hX0 : φ (_root_.MvPolynomial.X 0) = _root_.MvPolynomial.X 0 := by simp [hφ]
+  have hX1 : φ (_root_.MvPolynomial.X 1) = _root_.MvPolynomial.X 1 := by simp [hφ]
   have hC : ∀ t : k, φ (C t) = C t := fun t => by simp [hφ]
   simpa only [map_add, map_mul, map_pow, hX0, hX1, hC] using congrArg φ hid
 
@@ -183,9 +185,9 @@ public theorem exists_rankOne_of_eq_smul_sq_affineLinear {k : Type*} [Field k]
     (a : Fin 3 → Fin 3 → k)
     (hnonzero : a 0 0 ≠ 0 ∨ a 0 1 ≠ 0 ∨ a 0 2 ≠ 0 ∨ a 1 1 ≠ 0 ∨ a 1 2 ≠ 0 ∨ a 2 2 ≠ 0)
     (j g h i : k)
-    (hid : (C (a 0 0) + C (a 0 1) * X 0 + C (a 0 2) * X 1 + C (a 1 1) * X 0 ^ 2 +
-        C (a 1 2) * X 0 * X 1 + C (a 2 2) * X 1 ^ 2 : MvPolynomial (Fin 2) k) =
-      C j * (C g + C h * X 0 + C i * X 1) ^ 2) :
+    (hid : (C (a 0 0) + C (a 0 1) * _root_.MvPolynomial.X 0 + C (a 0 2) * _root_.MvPolynomial.X 1 + C (a 1 1) * _root_.MvPolynomial.X 0 ^ 2 +
+        C (a 1 2) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C (a 2 2) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) =
+      C j * (C g + C h * _root_.MvPolynomial.X 0 + C i * _root_.MvPolynomial.X 1) ^ 2) :
     ∃ (c : k) (l : Fin 3 → k), c ≠ 0 ∧ l ≠ 0 ∧
       (∀ p, a p p = c * l p * l p) ∧ (∀ p q, p < q → a p q = 2 * (c * l p * l q)) := by
   obtain ⟨hc00, hc01, hc02, hc11, hc12, hc22⟩ := coeffs_of_eq_smul_sq_affineLinear
@@ -208,12 +210,12 @@ public theorem exists_rankOne_of_dehomogenized_mem_sq {k : Type*} [Field k]
     (a : Fin 3 → Fin 3 → k) (hunit : ∃ p q, p ≤ q ∧ a p q ≠ 0)
     (I : Ideal (MvPolynomial (Fin 2) k))
     (hcolength : 1 < Module.rank k (MvPolynomial (Fin 2) k ⧸ I))
-    (hmem : (C (a 0 0) + C (a 0 1) * X 0 + C (a 0 2) * X 1 + C (a 1 1) * X 0 ^ 2 +
-      C (a 1 2) * X 0 * X 1 + C (a 2 2) * X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
+    (hmem : (C (a 0 0) + C (a 0 1) * _root_.MvPolynomial.X 0 + C (a 0 2) * _root_.MvPolynomial.X 1 + C (a 1 1) * _root_.MvPolynomial.X 0 ^ 2 +
+      C (a 1 2) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C (a 2 2) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
     ∃ (c : k) (l : Fin 3 → k), c ≠ 0 ∧ l ≠ 0 ∧
       (∀ p, a p p = c * l p * l p) ∧ (∀ p q, p < q → a p q = 2 * (c * l p * l q)) := by
   have hnonzero := ne_zero_of_exists_ne_zero a hunit
-  obtain ⟨j, g, h, i, hi⟩ := eq_smul_sq_affineLinear_of_mem_ideal_sq I
+  obtain ⟨j, g, h, i, hi⟩ := Stacks.MvPolynomial.eq_smul_sq_affineLinear_of_mem_ideal_sq I
     (a 0 0) (a 0 1) (a 0 2) (a 1 1) (a 1 2) (a 2 2) hnonzero hmem hcolength
   exact exists_rankOne_of_eq_smul_sq_affineLinear a hnonzero j g h i
     (eq_smul_sq_affineLinear_finTwo_of_nat _ _ _ _ _ _ j g h i hi)
@@ -268,3 +270,4 @@ public theorem exists_sq_eq_cubicExpansion_of_rankOne_residue (x : Fin 3 → A)
 end AlgebraicGeometry
 
 end
+end Stacks

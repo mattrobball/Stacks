@@ -61,15 +61,17 @@ belongs to the equivalence of the four conditions, which is not proved here.
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The target of a relative diagonal of algebraic stacks is an algebraic stack.** For a
 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S`, the 2-fibre product `𝒳 ×_{f, 𝒴, f} 𝒳` —
@@ -96,10 +98,11 @@ over the big fppf site of `S` which is proper in the sense of Stacks 04XB is uni
 in that sense: properness of a morphism of algebraic spaces includes universal closedness, and
 the two conditions of Stacks 04XB are quantified over the same data. -/
 theorem universallyClosed_of_isProper
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsProper B S hS f) : UniversallyClosed B S hS f :=
   fun U y hy F hF hEq => (hf U y hy F hF hEq).2.2
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

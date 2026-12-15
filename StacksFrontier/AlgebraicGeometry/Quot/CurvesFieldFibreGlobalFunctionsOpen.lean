@@ -40,13 +40,15 @@ flat, proper morphism of finite presentation is locally constant (Stacks 0D4R).
 * [Stacks Project, Tag 0D4R](https://stacks.math.columbia.edu/tag/0D4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -129,3 +131,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

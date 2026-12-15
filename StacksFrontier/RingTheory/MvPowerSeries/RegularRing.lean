@@ -15,9 +15,11 @@ power series variable at a time, and the power series ring over a regular ring i
 * `MvPowerSeries.isRegularRing_fin`: `R[[x_1, …, x_n]]` is regular when `R` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- **Power series in finitely many variables over a regular ring form a regular ring.** -/
 theorem isRegularRing_fin (R : Type*) [CommRing R] [IsRegularRing R] (n : ℕ) :
@@ -29,3 +31,4 @@ theorem isRegularRing_fin (R : Type*) [CommRing R] [IsRegularRing R] (n : ℕ) :
 end MvPowerSeries
 
 end
+end Stacks

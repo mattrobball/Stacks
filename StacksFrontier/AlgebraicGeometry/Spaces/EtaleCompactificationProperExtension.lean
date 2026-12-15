@@ -69,15 +69,17 @@ generality; it is used here with `X ⟶ B` also separated, which holds in the ap
 * [Stacks Project, Tag 0CP3](https://stacks.math.columbia.edu/tag/0CP3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The inverse image of an open subspace under a blowup avoiding it, as the range of a
 lift.** Let `b : Y' ⟶ Y` be the blowup of `Y` in a closed subspace `Zc` and let `j : V ⟶ Y` be a
@@ -137,7 +139,7 @@ in `Y'` is the inverse image of `V` — such that `f` extends to a proper morphi
 over `T`. -/
 @[stacks 0F4A]
 theorem exists_isAdmissibleBlowup_isProper_extension_of_isEtale
-    (hZ : B.Contains (⊤_ Scheme.{u})) {T U V Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T U V Y : AlgebraicSpaces B S hS}
     (hTqc : IsQuasiCompactSpace B S hS T.obj) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.obj)
     (g : U.obj ⟶ T.obj) (hgft : IsFiniteType B S hS g) (hgsep : IsSeparated B S hS g)
     (f : V.obj ⟶ U.obj) (_hf : IsEtale B S hS f)
@@ -301,3 +303,4 @@ theorem exists_isAdmissibleBlowup_isProper_extension_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

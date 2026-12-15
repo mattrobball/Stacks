@@ -65,30 +65,32 @@ its generic point.
 * [Stacks Project, Tag 01C9](https://stacks.math.columbia.edu/tag/01C9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of finite local freeness of a fixed rank -/
 
 /-- The `Stacks` version of finite local freeness of a fixed rank implies the Mathlib-style one. -/
-private theorem isFiniteLocallyFreeOfRank_of_invertible {X : Scheme.{u}} {M : X.Modules} {p : ℕ}
+private theorem isFiniteLocallyFreeOfRank_of_invertible {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} {p : ℕ}
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M p :=
   ⟨h.exists_isFiniteLocallyFreeOfRankData⟩
 
 /-- The Mathlib-style version of finite local freeness of a fixed rank implies the `Stacks` one. -/
-private theorem invertible_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} {M : X.Modules} {p : ℕ}
+private theorem invertible_of_isFiniteLocallyFreeOfRank {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} {p : ℕ}
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M p) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p :=
   ⟨h.exists_isFiniteLocallyFreeOfRankData⟩
 
 /-- Finite local freeness of a fixed rank is invariant under an isomorphism of modules. -/
-theorem invertibleRank_of_moduleIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (p : ℕ)
+theorem invertibleRank_of_moduleIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (p : ℕ)
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} N p :=
   invertible_of_isFiniteLocallyFreeOfRank
@@ -96,54 +98,54 @@ theorem invertibleRank_of_moduleIso {X : Scheme.{u}} {M N : X.Modules} (e : M �
       (isFiniteLocallyFreeOfRank_of_invertible h))
 
 /-- Finite local freeness of a fixed rank is stable under pullback. -/
-theorem invertibleRank_pullback {X Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules) (p : ℕ)
+theorem invertibleRank_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : X.Modules) (p : ℕ)
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback f).obj M) p := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) p := by
   have : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
   exact invertible_of_isFiniteLocallyFreeOfRank
     (Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData f.base f.toRingCatSheafHom M p
       (isFiniteLocallyFreeOfRank_of_invertible h))
 
 /-- If the pullback of a module along a morphism is finite locally free of rank `p`, then so is
 its pullback along that morphism precomposed with any other. -/
-theorem invertibleRank_pullback_comp {X Y Z : Scheme.{u}} (F : X.Modules) (p : ℕ)
+theorem invertibleRank_pullback_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (p : ℕ)
     {b : Z ⟶ X} {a : Y ⟶ Z} {d : Y ⟶ X} (hd : a ≫ b = d)
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback b).obj F) p) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) p) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback d).obj F) p :=
-  invertibleRank_of_moduleIso ((Scheme.Modules.pullbackComp a b).app F ≪≫
-    eqToIso (congrArg (fun k : Y ⟶ X => (Scheme.Modules.pullback k).obj F) hd)) p
+      ((AlgebraicGeometry.Scheme.Modules.pullback d).obj F) p :=
+  invertibleRank_of_moduleIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).app F ≪≫
+    eqToIso (congrArg (fun k : Y ⟶ X => (AlgebraicGeometry.Scheme.Modules.pullback k).obj F) hd)) p
     (invertibleRank_pullback a _ p h)
 
 /-- Finite local freeness of a fixed rank on an open set passes to a smaller open set. -/
-theorem invertibleRank_pullback_of_le {X : Scheme.{u}} (F : X.Modules) (p : ℕ) {U V : X.Opens}
+theorem invertibleRank_pullback_of_le {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (p : ℕ) {U V : X.Opens}
     (hUV : U ≤ V)
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback V.ι).obj F) p) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F) p) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) p :=
-  invertibleRank_pullback_comp F p (Scheme.homOfLE_ι X hUV) h
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) p :=
+  invertibleRank_pullback_comp F p (AlgebraicGeometry.Scheme.homOfLE_ι X hUV) h
 
 /-! ### Freeness of a fixed rank near a point -/
 
 /-- The locus where a module is free of a fixed rank is open: a witness neighbourhood of one of
 its points witnesses the condition at every point of that neighbourhood. -/
-theorem isOpen_setOf_freeAtPointOfRank {X : Scheme.{u}} (F : X.Modules) (p : ℕ) :
+theorem isOpen_setOf_freeAtPointOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (p : ℕ) :
     IsOpen {x : X | FreeAtPointOfRank F x p} :=
   isOpen_iff_forall_mem_open.mpr fun _ ⟨U, hxU, hU⟩ => ⟨U, fun _ hy => ⟨U, hy, hU⟩, U.is_open', hxU⟩
 
 /-- The rank of a module free of a fixed rank near a point is determined: on the intersection of
 two witness neighbourhoods, which contains the point, both ranks are the fibre rank. -/
 @[sga "6 I 6.10" "special case"]
-theorem freeAtPointOfRank_unique {X : Scheme.{u}} (F : X.Modules) {x : X} {n m : ℕ}
+theorem freeAtPointOfRank_unique {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {x : X} {n m : ℕ}
     (hn : FreeAtPointOfRank F x n) (hm : FreeAtPointOfRank F x m) : n = m := by
   obtain ⟨U, hxU, hU⟩ := hn
   obtain ⟨V, hxV, hV⟩ := hm
   exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique
-    ((Scheme.Modules.pullback (U ⊓ V).ι).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (U ⊓ V).ι).obj F)
     (isFiniteLocallyFreeOfRank_of_invertible
       (invertibleRank_pullback_of_le F n (inf_le_left : U ⊓ V ≤ U) hU))
     (isFiniteLocallyFreeOfRank_of_invertible
@@ -157,19 +159,19 @@ variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 /-! ### The base change of the family is flat, of finite presentation and open -/
 
 /-- The base change `X ×_S T ⟶ T` of the family along `T ⟶ S` is flat. -/
-instance flat_baseChangeMap (T : Over D.S) : Flat (D.baseChangeMap T) :=
+instance flat_baseChangeMap (T : Over D.S) : AlgebraicGeometry.Flat (D.baseChangeMap T) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
 
 /-- The base change `X ×_S T ⟶ T` of the family along `T ⟶ S` is locally of finite
 presentation. -/
 instance locallyOfFinitePresentation_baseChangeMap (T : Over D.S) :
-    LocallyOfFinitePresentation (D.baseChangeMap T) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation (D.baseChangeMap T) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
 
 /-- The base change of the family is an open map: it is flat and locally of finite presentation,
 hence universally open. -/
 theorem isOpenMap_baseChangeMap (T : Over D.S) : IsOpenMap (D.baseChangeMap T) :=
-  Scheme.Hom.isOpenMap _
+  AlgebraicGeometry.Scheme.Hom.isOpenMap _
 
 /-! ### The free-rank locus and its image in the base -/
 
@@ -191,10 +193,10 @@ theorem freeAtPointOfRank_transitionHom {T T' : Over D.S} (g : T' ⟶ T)
   refine ⟨D.transitionHom g ⁻¹ᵁ A, hA, ?_⟩
   refine invertibleRank_of_moduleIso ?_ p
     (invertibleRank_pullback_comp (D.baseChangeModule T) p
-      (morphismRestrict_ι (D.transitionHom g) A) hrank)
-  exact ((Scheme.Modules.pullbackComp (D.transitionHom g ⁻¹ᵁ A).ι (D.transitionHom g)).app
+      (AlgebraicGeometry.morphismRestrict_ι (D.transitionHom g) A) hrank)
+  exact ((AlgebraicGeometry.Scheme.Modules.pullbackComp (D.transitionHom g ⁻¹ᵁ A).ι (D.transitionHom g)).app
       (D.baseChangeModule T)).symm ≪≫
-    (Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ A).ι).mapIso (D.transitionModuleIso g)
+    (AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ A).ι).mapIso (D.transitionModuleIso g)
 
 /-- The image in `T` of the locus where the pulled-back module is free of rank `p`. -/
 noncomputable def baseRankLocus (T : Over D.S) : Set T.left :=
@@ -215,7 +217,7 @@ theorem mem_baseRankLocus_iff (T : Over D.S) (t : T.left) :
   · rintro ⟨y, ⟨A, hyA, hA⟩, hyt⟩ ξ hξ
     refine ⟨A, ?_, hA⟩
     obtain ⟨y₀, rfl⟩ : y ∈ Set.range ((D.baseChangeMap T).fiberι t) := by
-      rwa [Scheme.Hom.range_fiberι]
+      rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     exact mem_of_isGenericPoint hξ (A.is_open'.preimage ((D.baseChangeMap T).fiberι t).continuous)
       hyA (Set.mem_univ y₀)
   · intro h
@@ -249,3 +251,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

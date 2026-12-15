@@ -183,7 +183,7 @@ separated.
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules AlgebraicGeometry.RingedSite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules _root_.Stacks.AlgebraicGeometry.RingedSite
 
 universe u
 
@@ -342,12 +342,12 @@ section Helpers
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
 
 /-- The `m`-th power of a global section of the structure sheaf, as a compatible family of
 local sections of the underlying sheaf of rings. -/
-def powSection (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m : ℕ) :
+def powSection (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m : ℕ) :
     KoszulGlobalSections.GlobalSection X.O :=
   ⟨fun U ↦ globalSectionVal h U ^ m, by
     intro U V g
@@ -358,22 +358,22 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommG
   [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The section of `powSection X h m` over `U` is the `m`-th power of the section of `h` over
 `U`. -/
-@[simp] theorem powSection_val (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+@[simp] theorem powSection_val (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (m : ℕ) (U : X.Cᵒᵖ) : (powSection X h m).val U = globalSectionVal h U ^ m := rfl
 
 /-- A global section of the structure sheaf, as a compatible family of local sections of the
 underlying sheaf of rings. -/
-def genSection (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def genSection (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     KoszulGlobalSections.GlobalSection X.O :=
   ⟨fun U ↦ globalSectionVal h U, fun g ↦ globalSectionVal_map h g⟩
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The section of `genSection X h` over `U` is the section of `h` over `U`. -/
-@[simp] theorem genSection_val (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+@[simp] theorem genSection_val (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (U : X.Cᵒᵖ) : (genSection X h).val U = globalSectionVal h U := rfl
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The family of `(n+1)`-st powers of the chosen global sections. -/
 abbrev powFamily (n : ℕ) : Fin r → KoszulGlobalSections.GlobalSection X.O :=
@@ -409,7 +409,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommG
 Koszul power complex of `AlgebraicGeometry.RingedSite.koszulPowerComplex`. -/
 theorem koszulComplex_powFamily_eq (n : ℕ) :
     KoszulGlobalSections.koszulComplex X.O (powFamily X f n) = koszulPowerComplex X f n :=
-  congrArg AlternatingCech.complex (koszulFunctor_powFamily_eq X f n)
+  congrArg CategoryTheory.AlternatingCech.complex (koszulFunctor_powFamily_eq X f n)
 
 end Helpers
 
@@ -427,13 +427,13 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 alternating Čech complex is built for a ringed site, while extension of scalars along a
 morphism of sheaves of rings is built for a bare sheaf of commutative rings on a site; this is
 the passage from the second setting to the first. -/
-abbrev ringedSite (O : Sheaf J CommRingCat.{u}) : RingedSite.{u, u, u} where
+abbrev ringedSite (O : Sheaf J CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := C
   J := J
   O := O
 
 variable (O : Sheaf J CommRingCat.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
   {O' : Sheaf J CommRingCat.{u}} (φ : O ⟶ O')
   [PreservesFiniteLimits (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
     (RestrictedRingModule φ)))]
@@ -491,14 +491,14 @@ def tensorExtendedAlternatingCechIso :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
           (RestrictedRingModule φ))).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (extendedAlternatingCech (ringedSite O) f) ≅
-      AlternatingCech.complex
+      CategoryTheory.AlternatingCech.complex
         (awayLocalizationFunctor (ringedSite O) f ⋙
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
             (RestrictedRingModule φ))) :=
   letI : Functor.Additive (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
       (RestrictedRingModule φ))) :=
     Functor.additive_of_preserves_binary_products _
-  AlternatingCech.mapComplexIso _ _
+  CategoryTheory.AlternatingCech.mapComplexIso _ _
 
 /-! ### The lower row is the extended alternating Čech complex of `O'` -/
 
@@ -518,7 +518,7 @@ local instance isMulCommutative_underlyingRingSheafOfSite_obj (A : Sheaf J CommR
 
 /-- The images in `O'` of the chosen global sections of `O`. -/
 abbrev baseChangeFamily (k : Fin r) :
-    Presheaf.globalSections (O'.obj ⋙ forget CommRingCat.{u}) :=
+    CategoryTheory.Presheaf.globalSections (O'.obj ⋙ forget CommRingCat.{u}) :=
   baseChangeGlobalSection (ringedSite O) O' φ (f k)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -741,8 +741,8 @@ def extendedAlternatingCechBaseChangeIso :
       (baseChangeRingSheafMap (ringedSite O) O' φ)).Additive :=
     SheafOfModules.instAdditiveRestrictScalars _
   (tensorExtendedAlternatingCechIso O f φ).trans
-    ((AlternatingCech.complexMapIso (awayLocalizationBaseChangeIso O f φ)).trans
-      (AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
+    ((CategoryTheory.AlternatingCech.complexMapIso (awayLocalizationBaseChangeIso O f φ)).trans
+      (CategoryTheory.AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
           (baseChangeRingSheafMap (ringedSite O) O' φ))
         (awayLocalizationFunctor (ringedSite O') (baseChangeFamily O f φ))).symm)
 

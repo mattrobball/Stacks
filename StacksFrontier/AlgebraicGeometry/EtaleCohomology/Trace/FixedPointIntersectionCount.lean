@@ -56,13 +56,15 @@ This is the statement "the fixed points of `φ` all have multiplicity one" of th
 * [Stacks Project, Tag 02OO](https://stacks.math.columbia.edu/tag/02OO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace Algebra.IsFiniteSplit
+open scoped _root_.Algebra _root_.Algebra.IsFiniteSplit
 
 /-- **A finite reduced algebra over an algebraically closed field is totally split.** It is
 Artinian and reduced, so it is the product of its residue fields at the maximal ideals. Each
@@ -79,74 +81,75 @@ theorem of_isReduced_of_isAlgClosed (K A : Type*) [Field K] [IsAlgClosed K] [Com
   let e : A ≃ₐ[K] (MaximalSpectrum A → K) :=
     ((IsArtinianRing.equivPi A).restrictScalars K).trans
       (AlgEquiv.piCongrRight fun I => (AlgEquiv.ofBijective (Algebra.ofId K _) (hbij I)).symm)
-  exact of_algEquiv e.symm
+  exact _root_.Algebra.IsFiniteSplit.of_algEquiv e.symm
 
 end Algebra.IsFiniteSplit
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite reduced scheme over an algebraically closed field `k` has `dim_k Γ(Z, 𝒪_Z)`
 points with values in `k`.** `Z` is affine, so its `k`-points are the `k`-algebra maps
 `Γ(Z, 𝒪_Z) ⟶ k`, and `Γ(Z, 𝒪_Z)` is totally split. -/
-theorem natCard_sections_eq_finrank {k : Type u} [Field k] [IsAlgClosed k] {Z : Scheme.{u}}
-    (q : Z ⟶ Spec (.of k)) [IsFinite q] [IsReduced Z] :
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
-    Nat.card {s : Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _} = Module.finrank k Γ(Z, ⊤) := by
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
-  have : IsAffine Z := isAffine_of_isAffineHom q
+theorem natCard_sections_eq_finrank {k : Type u} [Field k] [IsAlgClosed k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite q] [AlgebraicGeometry.IsReduced Z] :
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
+    Nat.card {s : AlgebraicGeometry.Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _} = Module.finrank k Γ(Z, ⊤) := by
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom q
   have hfin : Module.Finite k Γ(Z, ⊤) := by
-    have hiso : Function.Surjective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom :=
-      (ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv)).surjective
-    have h : ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.Finite := by
+    have hiso : Function.Surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom :=
+      (ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv)).surjective
+    have h : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.Finite := by
       rw [CommRingCat.hom_comp]
-      exact RingHom.Finite.comp (Scheme.Hom.finite_appTop q) (RingHom.Finite.of_surjective _ hiso)
+      exact RingHom.Finite.comp (AlgebraicGeometry.Scheme.Hom.finite_appTop q) (RingHom.Finite.of_surjective _ hiso)
     exact h
   have := Algebra.IsFiniteSplit.of_isReduced_of_isAlgClosed k Γ(Z, ⊤)
   rw [← Algebra.IsFiniteSplit.natCard_algHom_eq_finrank]
   -- a section `s` gives the algebra map `s^* : Γ(Z, 𝒪_Z) ⟶ Γ(Spec k, 𝒪) = k`
-  have hcomm : ∀ s : {s : Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _},
-      (Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
+  have hcomm : ∀ s : {s : AlgebraicGeometry.Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _},
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ s.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom =
         𝟙 _ := by
     intro s
-    rw [← Category.assoc q.appTop, ← Scheme.Hom.comp_appTop, s.property]
+    rw [← Category.assoc q.appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, s.property]
     simp
-  let Φ : {s : Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _} → (Γ(Z, ⊤) →ₐ[k] k) := fun s =>
-    { toRingHom := (s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
+  let Φ : {s : AlgebraicGeometry.Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _} → (Γ(Z, ⊤) →ₐ[k] k) := fun s =>
+    { toRingHom := (s.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom
       commutes' := fun c => congrArg (fun φ => φ.hom c) (hcomm s) }
-  refine Nat.card_eq_of_bijective Φ ⟨fun s s' h => Subtype.ext (ext_of_isAffine ?_), fun g => ?_⟩
-  · have h' : s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
-        s'.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom := by
+  refine Nat.card_eq_of_bijective Φ ⟨fun s s' h => Subtype.ext (AlgebraicGeometry.ext_of_isAffine ?_), fun g => ?_⟩
+  · have h' : s.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom =
+        s'.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom := by
       ext x
       exact congrArg (fun φ : Γ(Z, ⊤) →ₐ[k] k => φ x) h
     simpa using h'
   · -- the section `Spec g ≫ Z ≅ Spec Γ(Z, 𝒪_Z)`
     let g' : Γ(Z, ⊤) ⟶ CommRingCat.of k := CommRingCat.ofHom g.toRingHom
-    let s₀ : Spec (.of k) ⟶ Z := Spec.map g' ≫ Z.isoSpec.inv
-    have happ : s₀.appTop = g' ≫ (Scheme.ΓSpecIso (.of k)).inv := by
-      have h1 : Z.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
+    let s₀ : AlgebraicGeometry.Spec (.of k) ⟶ Z := AlgebraicGeometry.Spec.map g' ≫ Z.isoSpec.inv
+    have happ : s₀.appTop = g' ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv := by
+      have h1 : Z.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
         have e : Z.isoSpec.inv.appTop ≫ Z.isoSpec.hom.appTop = 𝟙 _ := by
-          rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-        have hhom : Z.isoSpec.hom.appTop = (Scheme.ΓSpecIso Γ(Z, ⊤)).hom :=
-          Scheme.toSpecΓ_appTop Z
-        rw [← Category.comp_id Z.isoSpec.inv.appTop, ← Iso.hom_inv_id (Scheme.ΓSpecIso Γ(Z, ⊤)),
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
+        have hhom : Z.isoSpec.hom.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).hom :=
+          AlgebraicGeometry.Scheme.toSpecΓ_appTop Z
+        rw [← Category.comp_id Z.isoSpec.inv.appTop, ← Iso.hom_inv_id (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)),
           ← Category.assoc, ← hhom, e, Category.id_comp]
-      rw [Scheme.Hom.comp_appTop, h1, ← cancel_mono (Scheme.ΓSpecIso (.of k)).hom,
-        Category.assoc, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc, Category.assoc,
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, h1, ← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom,
+        Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc, Category.assoc,
         Iso.inv_hom_id, Category.comp_id]
     have hs₀ : s₀ ≫ q = 𝟙 _ := by
-      refine ext_of_isAffine ?_
-      rw [Scheme.Hom.comp_appTop, happ, Scheme.Hom.id_appTop,
-        ← cancel_epi (Scheme.ΓSpecIso (.of k)).inv, Category.comp_id]
+      refine AlgebraicGeometry.ext_of_isAffine ?_
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, happ, AlgebraicGeometry.Scheme.Hom.id_appTop,
+        ← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv, Category.comp_id]
       ext c
-      exact congrArg (Scheme.ΓSpecIso (.of k)).inv.hom (g.commutes c)
+      exact congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom (g.commutes c)
     refine ⟨⟨s₀, hs₀⟩, AlgHom.ext fun x => ?_⟩
-    change (s₀.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom x = g x
+    change (s₀.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom x = g x
     rw [happ, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rfl
 
 namespace CurveGraph
 
-variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The fixed-point locus** `Γ_φ^{-1}(Δ_C)` of a morphism `φ : C ⟶ C` over `k`: the inverse
 image of the diagonal under the graph. It is the equalizer of `𝟙` and `φ`. -/
@@ -154,22 +157,22 @@ def fixedPointLocus (φ : C ⟶ C) (w : φ ≫ f = f) : C.IdealSheafData :=
   (diagonalDivisor f).comap (graph f φ w)
 
 /-- The diagonal, through its closed subscheme, has equal projections. -/
-theorem diagonalDivisor_subschemeι_fst [IsSeparated f] :
+theorem diagonalDivisor_subschemeι_fst [AlgebraicGeometry.IsSeparated f] :
     (diagonalDivisor f).subschemeι ≫ pullback.fst f f =
       (diagonalDivisor f).subschemeι ≫ pullback.snd f f := by
   let g := graph f (𝟙 C) (Category.id_comp f)
   have hiso : IsIso g.toImage :=
-    IsClosedImmersion.isIso_of_ker_eq g g.imageι g.toImage g.toImage_imageι
-      (Scheme.IdealSheafData.ker_subschemeι g.ker).symm
+    AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq g g.imageι g.toImage g.toImage_imageι
+      (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι g.ker).symm
   change g.imageι ≫ _ = g.imageι ≫ _
   rw [← cancel_epi g.toImage, g.toImage_imageι_assoc, g.toImage_imageι_assoc, graph_fst, graph_snd]
 
 /-- The fixed-point locus is fixed by `φ`: `ι ≫ φ = ι` for its inclusion `ι`. -/
 @[reassoc, sga "1 IX 5.8" "partial"]
-theorem fixedPointLocus_subschemeι_comp [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
+theorem fixedPointLocus_subschemeι_comp [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
     (fixedPointLocus f φ w).subschemeι ≫ φ = (fixedPointLocus f φ w).subschemeι := by
   have hι := (diagonalDivisor f).comapIso_hom_fst (graph f φ w)
-  have e := fun p : pullback f f ⟶ C =>
+  have e := fun p : Limits.pullback f f ⟶ C =>
     pullback.condition (f := graph f φ w) (g := (diagonalDivisor f).subschemeι) =≫ p
   have e1 := e (pullback.snd f f)
   have e2 := e (pullback.fst f f)
@@ -186,10 +189,10 @@ def diagonalLift : C ⟶ (diagonalDivisor f).subscheme :=
 @[reassoc (attr := simp)]
 theorem diagonalLift_subschemeι :
     diagonalLift f ≫ (diagonalDivisor f).subschemeι = graph f (𝟙 C) (Category.id_comp f) :=
-  Scheme.Hom.toImage_imageι _
+  AlgebraicGeometry.Scheme.Hom.toImage_imageι _
 
 /-- A morphism `y : T ⟶ C` fixed by `φ` factors through the fixed-point locus. -/
-def fixedPointLocusLift [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) {T : Scheme.{u}}
+def fixedPointLocusLift [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) {T : AlgebraicGeometry.Scheme.{u}}
     (y : T ⟶ C) (hy : y ≫ φ = y) : T ⟶ (fixedPointLocus f φ w).subscheme :=
   pullback.lift y (y ≫ diagonalLift f) (by
       rw [Category.assoc, diagonalLift_subschemeι]
@@ -198,17 +201,17 @@ def fixedPointLocusLift [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) {T : S
 
 /-- The lift of a fixed morphism `y` followed by the inclusion of the fixed-point locus is `y`. -/
 @[reassoc (attr := simp), sga "1 IX 5.8" "partial"]
-theorem fixedPointLocusLift_subschemeι [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f)
-    {T : Scheme.{u}} (y : T ⟶ C) (hy : y ≫ φ = y) :
+theorem fixedPointLocusLift_subschemeι [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f)
+    {T : AlgebraicGeometry.Scheme.{u}} (y : T ⟶ C) (hy : y ≫ φ = y) :
     fixedPointLocusLift f φ w y hy ≫ (fixedPointLocus f φ w).subschemeι = y := by
   change _ ≫ ((diagonalDivisor f).comapIso (graph f φ w)).inv ≫
     ((diagonalDivisor f).comap (graph f φ w)).subschemeι = y
-  rw [Scheme.IdealSheafData.comapIso_inv_subschemeι, pullback.lift_fst]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι, pullback.lift_fst]
 
 /-- **The `k`-points of the fixed-point locus are the fixed `k`-points of `φ`.** -/
-def fixedSectionsEquivFixedPointLocus [IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
+def fixedSectionsEquivFixedPointLocus [AlgebraicGeometry.IsSeparated f] (φ : C ⟶ C) (w : φ ≫ f = f) :
     Stacks.EtaleCohomology.fixedSections f φ ≃
-      {s : Spec (.of k) ⟶ (fixedPointLocus f φ w).subscheme //
+      {s : AlgebraicGeometry.Spec (.of k) ⟶ (fixedPointLocus f φ w).subscheme //
         s ≫ (fixedPointLocus f φ w).subschemeι ≫ f = 𝟙 _} where
   toFun y := ⟨fixedPointLocusLift f φ w y.val y.property.2, by
     rw [fixedPointLocusLift_subschemeι_assoc, y.property.1]⟩
@@ -223,7 +226,7 @@ point of the integral scheme `C` is its generic point `η`. If `Γ_φ(η)` lay o
 closed set `Γ_φ^{-1}(Δ_C)` would contain `η` and so be all of `C`. Every point `c` would then
 satisfy `Γ_φ(c) = Δ(x)` for some `x`, which gives `c = x = φ(c)` after projecting. So the pullback
 is defined ([Stacks, Tag 02OO]). -/
-theorem isPullbackDefined_graph_diagonalDivisor [IsCurve k f] [Smooth f]
+theorem isPullbackDefined_graph_diagonalDivisor [IsCurve k f] [AlgebraicGeometry.Smooth f]
     (φ : C ⟶ C) (w : φ ≫ f = f) (hmoved : ∃ c : C, φ.base c ≠ c) :
     Stacks.Divisors.IsPullbackDefined (graph f φ w) (diagonalDivisor f) := by
   refine Stacks.Divisors.isPullbackDefined_of_notMem_support_of_weaklyAssociated _ _
@@ -234,7 +237,7 @@ theorem isPullbackDefined_graph_diagonalDivisor [IsCurve k f] [Smooth f]
   have hclosed : IsClosed ((graph f φ w).base ⁻¹' ((diagonalDivisor f).support : Set _)) :=
     (diagonalDivisor f).support.isClosed.preimage (graph f φ w).base.hom.continuous
   have hη : x ∈ (graph f φ w).base ⁻¹' ((diagonalDivisor f).support : Set _) :=
-    Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hmem
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hmem
   have hcmem : c ∈ (graph f φ w).base ⁻¹' ((diagonalDivisor f).support : Set _) := by
     have hgen : IsGenericPoint x (Set.univ : Set C) := by
       rw [Set.mem_singleton_iff.mp hx]
@@ -242,22 +245,22 @@ theorem isPullbackDefined_graph_diagonalDivisor [IsCurve k f] [Smooth f]
     exact hclosed.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr hη)
       (hgen.symm ▸ Set.mem_univ c :)
   change (graph f φ w).base c ∈ ((graph f (𝟙 C) _).ker.support : Set _) at hcmem
-  rw [Scheme.Hom.support_ker, (graph f (𝟙 C) _).isClosedEmbedding.isClosed_range.closure_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, (graph f (𝟙 C) _).isClosedEmbedding.isClosed_range.closure_eq]
     at hcmem
   obtain ⟨x', hx'⟩ := hcmem
   have h1 := congrArg (pullback.fst f f).base hx'
   have h2 := congrArg (pullback.snd f f).base hx'
-  simp only [← Scheme.Hom.comp_apply, graph_fst, graph_snd] at h1 h2
+  simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, graph_fst, graph_snd] at h1 h2
   exact h2.symm.trans h1
 
 /-- **`V(φ)` is the dimension of the ring of functions on the fixed-point locus**, when that
 locus is an effective Cartier divisor: `𝒪(Δ_C)` pulls back along `Γ_φ` to
 `𝒪(Γ_φ^{-1}Δ_C)` ([Stacks, Tag 0C4U]), whose degree is `dim_k Γ(Γ_φ^{-1}Δ_C, 𝒪)`. -/
-theorem fixedPointIntersection_eq_finrank [IsCurve k f] [Smooth f] [IsProper f]
+theorem fixedPointIntersection_eq_finrank [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
     [Stacks.Divisors.IsPullbackDefined (graph f φ w) (diagonalDivisor f)] :
     letI : Algebra k Γ((fixedPointLocus f φ w).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((fixedPointLocus f φ w).subschemeι ≫ f).appTop).hom.toAlgebra
     fixedPointIntersection f hdim φ w =
       (Module.finrank k Γ((fixedPointLocus f φ w).subscheme, ⊤) : ℤ) := by
@@ -270,14 +273,14 @@ theorem fixedPointIntersection_eq_finrank [IsCurve k f] [Smooth f] [IsProper f]
 /-- **`V(φ)` counts the fixed points of `φ` when they are simple** ([Stacks, Tag 03UJ]). Over an
 algebraically closed field `k`, let `φ` move some point of `C` and have reduced fixed-point locus.
 Then `V(φ) = (𝒪(Δ_C) · Γ_φ)` is the number of `k`-points `c` of `C` with `φ(c) = c`. -/
-theorem fixedPointIntersection_eq_natCard_fixedSections [IsAlgClosed k] [IsCurve k f] [Smooth f]
-    [IsProper f] (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
-    (hmoved : ∃ c : C, φ.base c ≠ c) (hred : IsReduced (fixedPointLocus f φ w).subscheme) :
+theorem fixedPointIntersection_eq_natCard_fixedSections [IsAlgClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
+    (hmoved : ∃ c : C, φ.base c ≠ c) (hred : AlgebraicGeometry.IsReduced (fixedPointLocus f φ w).subscheme) :
     fixedPointIntersection f hdim φ w = Nat.card (Stacks.EtaleCohomology.fixedSections f φ) := by
   have := isPullbackDefined_graph_diagonalDivisor f φ w hmoved
   have : Stacks.Divisors.IsEffectiveCartierDivisor (fixedPointLocus f φ w) :=
     ‹Stacks.Divisors.IsPullbackDefined (graph f φ w) (diagonalDivisor f)›
-  have : IsFinite ((fixedPointLocus f φ w).subschemeι ≫ f) :=
+  have : AlgebraicGeometry.IsFinite ((fixedPointLocus f φ w).subschemeι ≫ f) :=
     isFinite_divisorSubscheme k f hdim (fixedPointLocus f φ w)
   rw [fixedPointIntersection_eq_finrank f hdim φ w,
     Nat.card_congr (fixedSectionsEquivFixedPointLocus f φ w),
@@ -288,3 +291,4 @@ end CurveGraph
 end AlgebraicGeometry
 
 end
+end Stacks

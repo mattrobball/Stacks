@@ -72,9 +72,9 @@ private theorem exists_poly_computes_hilbert_and_multiplicity_eq {c : ℕ} (f : 
     (hf : RingTheory.Sequence.IsRegular A (List.ofFn f)) (I : Ideal A)
     (hI : I = Ideal.span (Set.range f)) (M : Type u) [AddCommGroup M] [Module A M]
     [Module.Finite A M] (hM : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0) :
-    ∃ P : ℚ[X], I.ComputesGeneralizedHilbertPoly M P ∧
+    ∃ P : ℚ[X], (Ideal.ComputesGeneralizedHilbertPoly I M P) ∧
       P.degree.map (Nat.cast : ℕ → ℕ∞) = Module.supportDim A M ∧
-      I.localIntersectionMultiplicity M = (c.factorial : ℚ) * P.coeff c := by
+      (Ideal.localIntersectionMultiplicity I M) = (c.factorial : ℚ) * P.coeff c := by
   obtain ⟨P, hP⟩ := Ideal.exists_computesGeneralizedHilbertPoly I hM
   refine ⟨P, hP, Ideal.degree_eq_supportDim_of_computesGeneralizedHilbertPoly I hM hP, ?_⟩
   rw [Ideal.localIntersectionMultiplicity_eq_generalizedHilbertSamuelMultiplicity f I M hf hI hM,
@@ -89,7 +89,7 @@ theorem localIntersectionMultiplicity_eq_zero_of_supportDim_lt {c : ℕ} (f : Fi
     (hI : I = Ideal.span (Set.range f)) (M : Type u) [AddCommGroup M] [Module A M]
     [Module.Finite A M] (hM : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0)
     (hlt : Module.supportDim A M < (c : WithBot ℕ∞)) :
-    I.localIntersectionMultiplicity M = 0 := by
+    (Ideal.localIntersectionMultiplicity I M) = 0 := by
   obtain ⟨P, hP, hdeg, hmul⟩ :=
     exists_poly_computes_hilbert_and_multiplicity_eq f hf I hI M hM
   rw [hmul]
@@ -111,7 +111,7 @@ theorem localIntersectionMultiplicity_pos_of_supportDim_eq {c : ℕ} (f : Fin c 
     (hI : I = Ideal.span (Set.range f)) (M : Type u) [AddCommGroup M] [Module A M]
     [Module.Finite A M] (hM : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0)
     (heq : Module.supportDim A M = (c : WithBot ℕ∞)) :
-    0 < I.localIntersectionMultiplicity M := by
+    0 < (Ideal.localIntersectionMultiplicity I M) := by
   obtain ⟨P, hP, hmap, hmul⟩ :=
     exists_poly_computes_hilbert_and_multiplicity_eq f hf I hI M hM
   have hdeg : P.degree = (c : WithBot ℕ) := degree_eq_of_map_eq hmap heq

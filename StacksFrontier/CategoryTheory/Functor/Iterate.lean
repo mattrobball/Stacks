@@ -24,26 +24,28 @@ For an endofunctor `F : C ⥤ C` and `n : ℕ`, the `n`-fold composite `F^{∘ n
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] (F : C ⥤ C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (F : C ⥤ C)
 
 /-- **The iterates of an autoequivalence are autoequivalences.** -/
-instance isEquivalence_iterate [F.IsEquivalence] : ∀ n : ℕ, (F.iterate n).IsEquivalence
+instance isEquivalence_iterate [F.IsEquivalence] : ∀ n : ℕ, ((iterate F n)).IsEquivalence
   | 0 => inferInstanceAs (𝟭 C).IsEquivalence
   | n + 1 =>
     have := isEquivalence_iterate n
-    inferInstanceAs (F.iterate n ⋙ F).IsEquivalence
+    inferInstanceAs ((iterate F n) ⋙ F).IsEquivalence
 
 variable {F}
 
 /-- The `n`-fold iterate `𝟭 ⟶ F^{∘ n}` of a natural transformation `μ : 𝟭 ⟶ F`: its component at
 `X` is the composite `X ⟶ F X ⟶ ⋯ ⟶ F^{∘ n} X` of the components of `μ`. -/
-def iterateNatTrans (μ : 𝟭 C ⟶ F) : ∀ n : ℕ, 𝟭 C ⟶ F.iterate n
+def iterateNatTrans (μ : 𝟭 C ⟶ F) : ∀ n : ℕ, 𝟭 C ⟶ (iterate F n)
   | 0 => 𝟙 _
-  | n + 1 => iterateNatTrans μ n ≫ (F.iterate n).rightUnitor.inv ≫ whiskerLeft (F.iterate n) μ
+  | n + 1 => iterateNatTrans μ n ≫ ((iterate F n)).rightUnitor.inv ≫ CategoryTheory.Functor.whiskerLeft ((iterate F n)) μ
 
 /-- The component of the `0`-fold iterate is the identity. -/
 @[simp]
@@ -55,7 +57,8 @@ the component of `μ` at `F^{∘ n} X`. -/
 @[simp]
 theorem iterateNatTrans_app_succ (μ : 𝟭 C ⟶ F) (n : ℕ) (X : C) :
     (iterateNatTrans μ (n + 1)).app X =
-      (iterateNatTrans μ n).app X ≫ μ.app ((F.iterate n).obj X) :=
-  congrArg ((iterateNatTrans μ n).app X ≫ ·) (Category.id_comp (μ.app ((F.iterate n).obj X)))
+      (iterateNatTrans μ n).app X ≫ μ.app (((iterate F n)).obj X) :=
+  congrArg ((iterateNatTrans μ n).app X ≫ ·) (CategoryTheory.Category.id_comp (μ.app (((iterate F n)).obj X)))
 
 end CategoryTheory.Functor
+end Stacks

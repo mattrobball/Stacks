@@ -58,11 +58,13 @@ over `A` to the unit over `A'`.
 * [Stacks Project, Tag 08SY](https://stacks.math.columbia.edu/tag/08SY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -74,7 +76,7 @@ of the previous one under the endofunctor, followed by the comparison. -/
 lemma iterateCompHomObj_succ (e : K ⋙ G ⟶ G' ⋙ K) (n : ℕ) {X : D} {Z : E}
     (u : X ⟶ K.obj Z) :
     Functor.iterateCompHomObj e (n + 1) u =
-      G.map (Functor.iterateCompHomObj e n u) ≫ e.app ((G'.iterate n).obj Z) := by
+      G.map (Functor.iterateCompHomObj e n u) ≫ e.app (((iterate G' n)).obj Z) := by
   rw [Functor.iterateCompHomObj, Functor.iterateCompHomObj, Functor.iterateCompHom_succ_app,
     G.map_comp, Category.assoc]
   rfl
@@ -82,6 +84,7 @@ lemma iterateCompHomObj_succ (e : K ⋙ G ⟶ G' ⋙ K) (n : ℕ) {X : D} {Z : E
 end CategoryTheory.Functor
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe u v w
 
@@ -108,6 +111,7 @@ theorem squareCotangentComplexMap_degreeIso_inv (sq : AlgebraSquare.{u, v, w} A 
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -243,13 +247,13 @@ theorem iterateCompHomObj_sectionsComonadLax (U : Cᵒᵖ) (n : ℕ)
                 (A.obj.obj U) (sectionsAlgebra J f U) n q') =
             (sectionsOfSets J U).map ((freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app
               ((forgetAlgebraSheaf.{v, u, w} J A).obj
-                ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-                  Under A ⥤ Under A).iterate n).obj (Under.mk f))))
+                (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+                  Under A ⥤ Under A) n)).obj (Under.mk f))))
               (((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)).hom q') :=
           (iterateSectionsComonadLax_succ_apply J f U n _).trans
             ((congrArg (fun z => ((sectionsComonadLax J U).app
-                ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-                  Under A ⥤ Under A).iterate n).obj (Under.mk f))).hom z)
+                (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+                  Under A ⥤ Under A) n)).obj (Under.mk f))).hom z)
               (CommAlgCat.polynomialComonad_map_X.{max u v w, max u v w} (A.obj.obj U)
                 ((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)) q')).trans
               (sectionsComonadLax_variable J U _ _))
@@ -261,8 +265,8 @@ theorem iterateCompHomObj_sectionsComonadLax (U : Cᵒᵖ) (n : ℕ)
                     (A.obj.obj U) (sectionsAlgebra J f U) n q')) =
             (sectionsOfSets J U).map ((freeAlgebraSheafAdjunction.{v, u, w} J A').unit.app
               ((forgetAlgebraSheaf.{v, u, w} J A').obj
-                ((((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
-                  Under A' ⥤ Under A').iterate n).obj (Under.mk f'))))
+                (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
+                  Under A' ⥤ Under A') n)).obj (Under.mk f'))))
               (((Functor.iterateLaxHom (sectionsComonadLax J (A := A') U) n).app
                 (Under.mk f')).hom
                 (CommAlgCat.standardTowerMap.{max u v w, max u v w, max u v w}
@@ -273,8 +277,8 @@ theorem iterateCompHomObj_sectionsComonadLax (U : Cᵒᵖ) (n : ℕ)
               (sectionsSquare J a b hsq U) n q')).trans
           ((iterateSectionsComonadLax_succ_apply J f' U n _).trans
             ((congrArg (fun z => ((sectionsComonadLax J (A := A') U).app
-                ((((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
-                  Under A' ⥤ Under A').iterate n).obj (Under.mk f'))).hom z)
+                (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
+                  Under A' ⥤ Under A') n)).obj (Under.mk f'))).hom z)
               (CommAlgCat.polynomialComonad_map_X.{max u v w, max u v w} (A'.obj.obj U)
                 ((Functor.iterateLaxHom (sectionsComonadLax J (A := A') U) n).app
                   (Under.mk f')) _)).trans
@@ -295,8 +299,8 @@ theorem iterateCompHomObj_sectionsComonadLax (U : Cᵒᵖ) (n : ℕ)
         rw [hL, hR, Functor.iterateCompHomObj_succ, ← ih]
         exact (congrArg (sectionsSquareHom J a U
             ((standardResolutionComonadSquareHom.{u, v, w} J a).app
-              ((((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
-                Under A' ⥤ Under A').iterate n).obj (Under.mk f'))))
+              (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A' : Comonad (Under A')) :
+                Under A' ⥤ Under A') n)).obj (Under.mk f'))))
           (freeAlgebraSheafAdjunction_unit_sections J U _ _)).trans
           (standardResolutionComonadSquareHom_variable J a U _ _)
     exact RingHom.congr_fun key q
@@ -495,3 +499,4 @@ end Square
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -78,13 +78,15 @@ over `Spec k`, and likewise the action morphism of `(GL₂)^m` on `(ℙ¹_k)^m`.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -106,7 +108,7 @@ theorem projectiveSpaceOfModuleMap_comp_toSpec (g : LinearMap.GeneralLinearGroup
     ProjectiveSpaceOfModule.map k V g ≫ projectiveSpaceOfModuleToSpec k V =
       projectiveSpaceOfModuleToSpec k V := by
   rw [projectiveSpaceOfModuleToSpec, ProjectiveSpaceOfModule.map, ← Category.assoc,
-    Proj.map_toSpecZero, Category.assoc, ← Spec.map_comp, ← ofHom_comp,
+    Proj.map_toSpecZero, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← ofHom_comp,
     gradedZeroRingHom_gradedSymAlgMap_comp_algebraMap]
 
 variable {n : ℕ} (b : Module.Basis (Fin (n + 1)) k V)
@@ -115,19 +117,19 @@ variable {n : ℕ} (b : Module.Basis (Fin (n + 1)) k V)
 the underlying isomorphism of `AlgebraicGeometry.basisProjectiveSpaceOfModuleIso`. -/
 def projectiveSpaceOfModuleIso :
     projectiveSpaceOfModule k V ≅ projectiveSpaceOverRing n (.of k) :=
-  (Over.forget (Spec (.of k))).mapIso (basisProjectiveSpaceOfModuleIso b)
+  (Over.forget (AlgebraicGeometry.Spec (.of k))).mapIso (basisProjectiveSpaceOfModuleIso b)
 
 /-- The identification of `𝐏(V)` with `ℙⁿ_k` is a morphism over `Spec k`. -/
 theorem projectiveSpaceOfModuleIso_hom_comp_structureMorphism :
     (projectiveSpaceOfModuleIso b).hom ≫
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) =
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) =
       projectiveSpaceOfModuleToSpec k V :=
   Over.w (basisProjectiveSpaceOfModuleIso b).hom
 
 /-- The identification of `ℙⁿ_k` with `𝐏(V)` is a morphism over `Spec k`. -/
 theorem projectiveSpaceOfModuleIso_inv_comp_toSpec :
     (projectiveSpaceOfModuleIso b).inv ≫ projectiveSpaceOfModuleToSpec k V =
-      projectiveSpaceOverRing n (.of k) ↘ Spec (.of k) :=
+      projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k) :=
   Over.w (basisProjectiveSpaceOfModuleIso b).inv
 
 /-- The action of the general linear group of `V` by automorphisms of `ℙⁿ_k`, for `V` with a
@@ -151,8 +153,8 @@ morphism to `Spec k`. -/
 theorem projectiveSpaceLinearToAut_hom_comp_structureMorphism
     (g : LinearMap.GeneralLinearGroup k V) :
     (projectiveSpaceLinearToAut b g).asIso.hom ≫
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) =
-      projectiveSpaceOverRing n (.of k) ↘ Spec (.of k) := by
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) =
+      projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k) := by
   rw [projectiveSpaceLinearToAut_hom, Category.assoc, Category.assoc,
     projectiveSpaceOfModuleIso_hom_comp_structureMorphism,
     projectiveSpaceOfModuleMap_comp_toSpec, projectiveSpaceOfModuleIso_inv_comp_toSpec]
@@ -177,8 +179,8 @@ morphism to `Spec k`. -/
 theorem projectiveSpaceMatrixToAut_hom_comp_structureMorphism
     (M : Matrix.GeneralLinearGroup (Fin (n + 1)) k) :
     (projectiveSpaceMatrixToAut k n M).asIso.hom ≫
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) =
-      projectiveSpaceOverRing n (.of k) ↘ Spec (.of k) :=
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) =
+      projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k) :=
   projectiveSpaceLinearToAut_hom_comp_structureMorphism _ _
 
 end Matrix
@@ -228,19 +230,19 @@ theorem isPullback_projectiveLineOverGeneralLinearTwo :
     IsPullback
       (projectiveSpaceOverRingMap 1 (ofHom (algebraMap k (generalLinearTwoCoordinateRing k))))
       (projectiveSpaceOverRing 1 (.of (generalLinearTwoCoordinateRing k)) ↘
-        Spec (.of (generalLinearTwoCoordinateRing k)))
-      (projectiveSpaceOverRing 1 (.of k) ↘ Spec (.of k))
-      (Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))) :=
+        AlgebraicGeometry.Spec (.of (generalLinearTwoCoordinateRing k)))
+      (projectiveSpaceOverRing 1 (.of k) ↘ AlgebraicGeometry.Spec (.of k))
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))) :=
   isPullback_projectiveSpaceOverMap 1
-    (Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k))))
+    (AlgebraicGeometry.Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k))))
 
 /-- The action morphism of `GL₂` on `ℙ¹` lies over `Spec k`, the structure morphism of its source
 being the projection to `GL₂` followed by the structure morphism of `GL₂`. -/
 theorem projectiveLineGeneralLinearAction_comp_structureMorphism :
-    projectiveLineGeneralLinearAction k ≫ (projectiveSpaceOverRing 1 (.of k) ↘ Spec (.of k)) =
+    projectiveLineGeneralLinearAction k ≫ (projectiveSpaceOverRing 1 (.of k) ↘ AlgebraicGeometry.Spec (.of k)) =
       (projectiveSpaceOverRing 1 (.of (generalLinearTwoCoordinateRing k)) ↘
-          Spec (.of (generalLinearTwoCoordinateRing k))) ≫
-        Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k))) := by
+          AlgebraicGeometry.Spec (.of (generalLinearTwoCoordinateRing k))) ≫
+        AlgebraicGeometry.Spec.map (ofHom (algebraMap k (generalLinearTwoCoordinateRing k))) := by
   rw [projectiveLineGeneralLinearAction, Category.assoc,
     (isPullback_projectiveLineOverGeneralLinearTwo k).w,
     ← Category.assoc, projectiveSpaceMatrixToAut_hom_comp_structureMorphism]
@@ -254,7 +256,7 @@ variable (k : Type u) [CommRing k] (n : ℕ)
 /-- The matrix action on `ℙⁿ_R` by automorphisms of `ℙⁿ_R` as a scheme over `Spec R`. -/
 def projectiveSpaceMatrixToAutOver :
     Matrix.GeneralLinearGroup (Fin (n + 1)) k →*
-      Aut ((projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k))) where
+      Aut ((projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k))) where
   toFun M := .of (Over.isoMk (projectiveSpaceMatrixToAut k n M).asIso
     (projectiveSpaceMatrixToAut_hom_comp_structureMorphism k n M))
   map_one' := by
@@ -273,8 +275,8 @@ def projectiveSpaceMatrixToAutOver :
     rfl
 
 /-- The `m`-fold self-product of `ℙⁿ_R` over `Spec R`. -/
-abbrev projectiveSpacePowerOver (m : ℕ) : Over (Spec (.of k)) :=
-  ∏ᶜ fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k))
+abbrev projectiveSpacePowerOver (m : ℕ) : Over (AlgebraicGeometry.Spec (.of k)) :=
+  ∏ᶜ fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k))
 
 /-- The action of the `m`-th power of the general linear group on the `m`-fold self-product of
 `ℙⁿ_R` over `Spec R`: the `i`-th matrix acts on the `i`-th factor. -/
@@ -287,8 +289,8 @@ def projectiveSpacePowerMatrixAut (m : ℕ)
 theorem projectiveSpacePowerMatrixAut_hom_π (m : ℕ)
     (M : Fin m → Matrix.GeneralLinearGroup (Fin (n + 1)) k) (i : Fin m) :
     (projectiveSpacePowerMatrixAut k n m M).asIso.hom ≫
-        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k))) i =
-      Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k))) i ≫
+        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k))) i =
+      Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k))) i ≫
         (projectiveSpaceMatrixToAutOver k n (M i)).asIso.hom :=
   Pi.mapIso_hom_π (fun i => (projectiveSpaceMatrixToAutOver k n (M i)).asIso) i
 
@@ -448,17 +450,17 @@ variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) (n m : ℕ)
 
 /-- `ℙⁿ_B` is the base change of `ℙⁿ_A` along `Spec B ⟶ Spec A`, as an object over `Spec B`. -/
 def projectiveSpacePullbackIso :
-    (Over.pullback (Spec.map (ofHom φ))).obj
-        ((projectiveSpaceOverRing n (.of A)).asOver (Spec (.of A))) ≅
-      (projectiveSpaceOverRing n (.of B)).asOver (Spec (.of B)) :=
-  Over.isoMk (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback.symm
-    (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback_inv_snd
+    (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).obj
+        ((projectiveSpaceOverRing n (.of A)).asOver (AlgebraicGeometry.Spec (.of A))) ≅
+      (projectiveSpaceOverRing n (.of B)).asOver (AlgebraicGeometry.Spec (.of B)) :=
+  Over.isoMk (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback.symm
+    (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback_inv_snd
 
 /-- The `m`-fold self-product of `ℙⁿ` is stable under base change along `Spec B ⟶ Spec A`. -/
 def projectiveSpacePowerPullbackIso :
-    (Over.pullback (Spec.map (ofHom φ))).obj (projectiveSpacePowerOver A n m) ≅
+    (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).obj (projectiveSpacePowerOver A n m) ≅
       projectiveSpacePowerOver B n m :=
-  Limits.PreservesProduct.iso (Over.pullback (Spec.map (ofHom φ))) _ ≪≫
+  Limits.PreservesProduct.iso (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))) _ ≪≫
     Pi.mapIso fun _ => projectiveSpacePullbackIso φ n
 
 end BaseChange
@@ -475,8 +477,8 @@ abbrev generalLinearTwoPowerStructureMap : CommRingCat.of k ⟶
 /-- `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m`, as an object over `(GL₂)^m`: the base change of the `m`-fold
 self-product of the projective line along the structure morphism of `(GL₂)^m`. -/
 abbrev projectiveLinePowerOverGeneralLinearTwoPower : Over
-    (Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
-  (Over.pullback (Spec.map (generalLinearTwoPowerStructureMap k m))).obj
+    (AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) :=
+  (Over.pullback (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))).obj
     (projectiveSpacePowerOver k 1 m)
 
 /-- The automorphism of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` over `(GL₂)^m` given by the `m` generic
@@ -495,18 +497,18 @@ def projectiveLinePowerGeneralLinearAction :
       (projectiveSpacePowerOver k 1 m).left :=
   (projectiveLinePowerGenericAutBaseChange k m).asIso.hom.left ≫
     pullback.fst (projectiveSpacePowerOver k 1 m).hom
-      (Spec.map (generalLinearTwoPowerStructureMap k m))
+      (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
 
 /-- The action morphism of `(GL₂)^m` on `(ℙ¹_k)^m` lies over `Spec k`, the structure morphism of
 its source being the projection to `(GL₂)^m` followed by the structure morphism of `(GL₂)^m`. -/
 theorem projectiveLinePowerGeneralLinearAction_comp_structureMorphism :
     projectiveLinePowerGeneralLinearAction k m ≫ (projectiveSpacePowerOver k 1 m).hom =
       pullback.snd (projectiveSpacePowerOver k 1 m).hom
-          (Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
-        Spec.map (generalLinearTwoPowerStructureMap k m) := by
+          (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
+        AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m) := by
   rw [projectiveLinePowerGeneralLinearAction, Category.assoc, pullback.condition,
     ← Category.assoc]
-  exact congrArg (fun u ↦ u ≫ Spec.map (generalLinearTwoPowerStructureMap k m))
+  exact congrArg (fun u ↦ u ≫ AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
     (Over.w (projectiveLinePowerGenericAutBaseChange k m).asIso.hom)
 
 end PowerActionMorphism
@@ -514,3 +516,4 @@ end PowerActionMorphism
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -115,7 +115,7 @@ variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C
 `Q` on `E` and sheaves on `D`, `C` and `C'` be identified with its restrictions by equalities.
 If `Q` carries each component of `ψ` to the identity on sections, then the comparison of the two
 iterated restrictions of `Q` induced by `ψ` is the composite of the transports. -/
-theorem sheafPushforwardContinuousComp'_hom_app_comp_eqToHom
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_app_comp_eqToHom
     (u : C ⥤ D) (f : D ⥤ E) (v : C ⥤ C') (u' : C' ⥤ E) [u.IsContinuous J K]
     [f.IsContinuous K L] [v.IsContinuous J J'] [u'.IsContinuous J' L] [(u ⋙ f).IsContinuous J L]
     (ψ : u ⋙ f ≅ v ⋙ u') (Q : Sheaf L (Type w₁)) {P : Sheaf K (Type w₁)}
@@ -150,8 +150,8 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ w₀
 
-variable {A : RingedSite.{u₁, v₁, w₀}} {B : RingedSite.{u₂, v₂, w₀}}
-  {C : RingedSite.{u₃, v₃, w₀}} {D : RingedSite.{u₄, v₄, w₀}}
+variable {A : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w₀}} {B : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w₀}}
+  {C : Stacks.AlgebraicGeometry.RingedSite.{u₃, v₃, w₀}} {D : Stacks.AlgebraicGeometry.RingedSite.{u₄, v₄, w₀}}
   [A.J.HasSheafCompose (forget RingCat.{w₀})] [B.J.HasSheafCompose (forget RingCat.{w₀})]
   [C.J.HasSheafCompose (forget RingCat.{w₀})] [D.J.HasSheafCompose (forget RingCat.{w₀})]
   [A.J.HasSheafCompose (forget₂ CommRingCat.{w₀} RingCat.{w₀})]
@@ -166,8 +166,8 @@ the underlying sheaf of `𝒪_B` to that of `𝒪_A`, in such a way that the str
 becomes the identity. Then an isomorphism `γ : iG⁻¹ ∘ R ≅ f⁻¹ ∘ iF⁻¹` which carries the composite
 of the structure maps of `iG` (read through `R`) to the composite of those of `f` and `iF` gives a
 2-isomorphism of ringed topoi `f ∘ iF ≅ iG ∘ fs`. -/
-noncomputable def TwoIso.ofSquareInverseImage (iF : RingedToposHom A C) (f : RingedToposHom C D)
-    (fs : RingedToposHom A B) (iG : RingedToposHom B D) {R : B.Topos ⥤ A.Topos}
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofSquareInverseImage (iF : Stacks.AlgebraicGeometry.RingedToposHom A C) (f : Stacks.AlgebraicGeometry.RingedToposHom C D)
+    (fs : Stacks.AlgebraicGeometry.RingedToposHom A B) (iG : Stacks.AlgebraicGeometry.RingedToposHom B D) {R : B.Topos ⥤ A.Topos}
     (ι : fs.toToposHom.inverseImage ≅ R) (hR : R.obj (B.forgetRing.obj B.O) = A.forgetRing.obj A.O)
     (hι : A.forgetRing.map fs.fSharpInverseImage =
       ι.hom.app (B.forgetRing.obj B.O) ≫ eqToHom hR)
@@ -176,13 +176,13 @@ noncomputable def TwoIso.ofSquareInverseImage (iF : RingedToposHom A C) (f : Rin
         iF.toToposHom.inverseImage.map (C.forgetRing.map f.fSharpInverseImage) ≫
           A.forgetRing.map iF.fSharpInverseImage =
       R.map (B.forgetRing.map iG.fSharpInverseImage) ≫ eqToHom hR) :
-    TwoIso (f.comp iF) (iG.comp fs) :=
-  TwoIso.ofInverseImageIso (Functor.isoWhiskerLeft iG.toToposHom.inverseImage ι ≪≫ γ) <|
-    ((congrArg (CategoryStruct.comp _) (comp_fSharpInverseImage_forget f iF)).trans
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (f.comp iF) (iG.comp fs) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso (Functor.isoWhiskerLeft iG.toToposHom.inverseImage ι ≪≫ γ) <|
+    ((congrArg (CategoryStruct.comp _) (Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_forget f iF)).trans
       (Category.assoc _ _ _)).trans <|
     (congrArg (CategoryStruct.comp (ι.hom.app _)) h).trans <|
     (ι.hom.naturality_assoc (B.forgetRing.map iG.fSharpInverseImage) _).symm.trans <|
-    (congrArg (CategoryStruct.comp _) hι.symm).trans (comp_fSharpInverseImage_forget iG fs).symm
+    (congrArg (CategoryStruct.comp _) hι.symm).trans (Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_forget iG fs).symm
 
 end AlgebraicGeometry.RingedToposHom
 
@@ -192,20 +192,20 @@ universe u v w v' w'
 
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
-attribute [local instance] hasSheafCompose_forget_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-  (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
-  (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G)
+  (eF : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+  (eG : Stacks.StacksRepresentableCFG.EquivalenceOver q
+    (Stacks.CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (Stacks.CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 section UpperSquare
 
@@ -213,135 +213,135 @@ variable [∀ P : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension P]
 
 /-- The composite `f ∘ i_F` around the upper square of Stacks 0GQA: the morphism of ringed topoi
 `i_F` of Stacks 073M followed by the morphism of ringed topoi of Stacks 06TW induced by `f`. -/
-noncomputable def etaleSquareFibredLeg :
-    RingedToposHom (smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-      (FibredSite.associatedRingedTopos B S hS q hq .etale) :=
-  RingedToposHom.comp (X := smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-    (Y := FibredSite.associatedRingedTopos B S hS p hp .etale)
-    (Z := FibredSite.associatedRingedTopos B S hS q hq .etale)
-    (FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale)
-    (restrictionRingedToposHom B S hS F p hp eF hF)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleSquareFibredLeg :
+    Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+      (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.comp (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+    (Y := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale)
+    (Z := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale)
+    (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale)
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF)
 
 /-- The composite `i_G ∘ f_small` around the upper square of Stacks 0GQA: the morphism of small
 étale ringed topoi of the induced morphism of algebraic spaces followed by the morphism of ringed
 topoi `i_G` of Stacks 073M. -/
-noncomputable def etaleSquareSpaceLeg :
-    RingedToposHom (smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-      (FibredSite.associatedRingedTopos B S hS q hq .etale) :=
-  RingedToposHom.comp (X := smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-    (Y := smallEtaleRingedTopos B S hS ⟨G, hG⟩)
-    (Z := FibredSite.associatedRingedTopos B S hS q hq .etale)
-    (restrictionRingedToposHom B S hS G q hq eG hG)
-    (smallEtaleRingedToposHom B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleSquareSpaceLeg :
+    Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+      (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.comp (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩)
+    (Z := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale)
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS G q hq eG hG)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq))
 
 /-- The comparison of the inverse images of the upper square of Stacks 0GQA, with the inverse
 image of `f_small` replaced by restriction along postcomposition: restriction along
 `G_étale ⥤ 𝒴` and then along postcomposition `F_étale ⥤ G_étale` is restriction along
 `F_étale ⥤ 𝒳` and then along `f`, through the isomorphism of composite functors
 `AlgebraicGeometry.Space.restrictionFunctorPostcompIso`. -/
-noncomputable def etaleSquareInverseImageIso
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
-    (restrictionRingedToposHom B S hS G q hq eG hG).toToposHom.inverseImage ⋙
-        smallEtaleSetRestriction B S hS
-          (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg ≅
-      (FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).toToposHom.inverseImage ⋙
-        (restrictionRingedToposHom B S hS F p hp eF hF).toToposHom.inverseImage := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleSquareInverseImageIso
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS G q hq eG hG).toToposHom.inverseImage ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+          (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg ≅
+      (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).toToposHom.inverseImage ⋙
+        (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF).toToposHom.inverseImage := by
   letI := hp.isFibered
   letI := hq.isFibered
   letI := (hf.isContinuous_and_isCocontinuous_inheritedTopology
     ((B.baseTopology .etale).over (B.obj hS))).1
-  letI := restrictionFunctor_isContinuous B S hS F p hp eF
-  letI := restrictionFunctor_isContinuous B S hS G q hq eG
-  letI := Functor.isContinuous_comp (restrictionFunctor B S hS F p eF) f
-    (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale)
-    (BigFppfOver.associatedTopology B S hS q .etale)
-  letI : (smallEtalePostcomp B S hS _ hg).IsContinuous (SmallEtale.topology B S hS F)
-      (SmallEtale.topology B S hS G) := smallEtalePostcomp_isContinuous B S hS _ hg
-  exact Functor.sheafPushforwardContinuousComp' (restrictionFunctorPostcompIso B S hS
+  letI := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp eF
+  letI := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS G q hq eG
+  letI := Functor.isContinuous_comp (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF) f
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)
+  letI : (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS _ hg).IsContinuous (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS G) := Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_isContinuous B S hS _ hg
+  exact Functor.sheafPushforwardContinuousComp' (Stacks.AlgebraicGeometry.Space.restrictionFunctorPostcompIso B S hS
         (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq hg).symm (Type u)
-      (SmallEtale.topology B S hS F) (SmallEtale.topology B S hS G)
-      (BigFppfOver.associatedTopology B S hS q .etale) ≪≫
-    (Functor.sheafPushforwardContinuousComp (restrictionFunctor B S hS F p eF) f (Type u)
-      (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale)
-      (BigFppfOver.associatedTopology B S hS q .etale)).symm
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS G)
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale) ≪≫
+    (Functor.sheafPushforwardContinuousComp (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF) f (Type u)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)).symm
 
 /-- The inverse-image form of the structure map of `i_F` is the comparison of the inverse image
 of the structure sheaf with its restriction, followed by the identification of the restricted
 structure sheaf of `𝒳` with that of `F`. -/
-theorem restrictionRingedToposHom_fSharpInverseImage :
-    letI := restrictionFunctor_isContinuous B S hS F p hp eF
-    (restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
-      (restrictionCommRingIso (SmallEtale.topology B S hS F)
-        (BigFppfOver.associatedTopology B S hS p .etale)
-        (restrictionFunctor B S hS F p eF)
-        (FibredSite.structureSheaf B S hS p hp .etale)).hom ≫
-      eqToHom (inverseImage_structureSheaf_eq B S hS F p hp eF hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom_fSharpInverseImage :
+    letI := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp eF
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
+      (restrictionCommRingIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+        (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF)
+        (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .etale)).hom ≫
+      eqToHom (Stacks.AlgebraicGeometry.Space.inverseImage_structureSheaf_eq B S hS F p hp eF hF) :=
   Equiv.symm_apply_apply _ _
 
 /-- The inverse-image structure map of `i_F`, on underlying sheaves of sets, is a transport. -/
-theorem forgetRing_map_restrictionRingedToposHom_fSharpInverseImage :
-    letI := restrictionFunctor_isContinuous B S hS F p hp eF
-    (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
-        (restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
-      eqToHom (congrArg (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.obj
-        (inverseImage_structureSheaf_eq B S hS F p hp eF hF)) :=
-  let := restrictionFunctor_isContinuous B S hS F p hp eF
-  (congrArg (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
-    (restrictionRingedToposHom_fSharpInverseImage B S hS F p hp hF eF)).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.forgetRing_map_restrictionRingedToposHom_fSharpInverseImage :
+    letI := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp eF
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
+      eqToHom (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.obj
+        (Stacks.AlgebraicGeometry.Space.inverseImage_structureSheaf_eq B S hS F p hp eF hF)) :=
+  let := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp eF
+  (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom_fSharpInverseImage B S hS F p hp hF eF)).trans
     (Stacks.Sheaves.ToposPullback.forget_map_restrictionCommRingIso_hom_comp_eqToHom
-      (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale)
-      (restrictionFunctor B S hS F p eF) (FibredSite.structureSheaf B S hS p hp .etale)
-      (inverseImage_structureSheaf_eq B S hS F p hp eF hF))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+      (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF) (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .etale)
+      (Stacks.AlgebraicGeometry.Space.inverseImage_structureSheaf_eq B S hS F p hp eF hF))
 
 /-- The inverse-image structure map of the morphism of ringed topoi of a 1-morphism, on
 underlying sheaves of sets, is a transport. -/
-theorem forgetRing_map_ringedToposMorphism_fSharpInverseImage :
+theorem _root_.Stacks.AlgebraicGeometry.Space.forgetRing_map_ringedToposMorphism_fSharpInverseImage :
     letI := hp.isFibered
     letI := hq.isFibered
     letI := (hf.isContinuous_and_isCocontinuous_inheritedTopology
       ((B.baseTopology .etale).over (B.obj hS))).1
-    (FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
-        (FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).fSharpInverseImage =
-      eqToHom (congrArg (FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.obj
-        (FibredSite.inverseImageStructureSheaf_eq B S hS p q hp hq f hf .etale)) :=
+    (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
+        (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).fSharpInverseImage =
+      eqToHom (congrArg (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.obj
+        (Stacks.AlgebraicGeometry.FibredSite.inverseImageStructureSheaf_eq B S hS p q hp hq f hf .etale)) :=
   let := hp.isFibered
   let := hq.isFibered
   let := (hf.isContinuous_and_isCocontinuous_inheritedTopology
     ((B.baseTopology .etale).over (B.obj hS))).1
-  (congrArg (FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
-    (FibredSite.ringedToposMorphism_fSharpInverseImage B S hS p q hp hq f hf .etale)).trans
+  (congrArg (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
+    (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism_fSharpInverseImage B S hS p q hp hq f hf .etale)).trans
     (Stacks.Sheaves.ToposPullback.forget_map_restrictionCommRingIso_hom_comp_eqToHom
-      (BigFppfOver.associatedTopology B S hS p .etale)
-      (BigFppfOver.associatedTopology B S hS q .etale) f
-      (FibredSite.structureSheaf B S hS q hq .etale)
-      (FibredSite.inverseImageStructureSheaf_eq B S hS p q hp hq f hf .etale))
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale) f
+      (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS q hq .etale)
+      (Stacks.AlgebraicGeometry.FibredSite.inverseImageStructureSheaf_eq B S hS p q hp hq f hf .etale))
 
 omit [∀ (P : 𝒳ᵒᵖ ⥤ Type u), f.op.HasPointwiseRightKanExtension P] in
 /-- The structure sheaf of `𝒴` carries each component of the comparison isomorphism of the
 étale square to the identity on sections. -/
-theorem forgetRing_structureSheaf_map_restrictionFunctorPostcompIso_hom_app_heq
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom)
-    (U : SmallEtale B S hS F)
-    (z : ((sheafCompose (BigFppfOver.associatedTopology B S hS q .etale)
-      (forget CommRingCat.{u})).obj (FibredSite.structureSheaf B S hS q hq .etale)).obj.obj
-        (Opposite.op ((restrictionFunctor B S hS G q eG).obj ((smallEtalePostcomp B S hS
-          (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq)
+theorem _root_.Stacks.AlgebraicGeometry.Space.forgetRing_structureSheaf_map_restrictionFunctorPostcompIso_hom_app_heq
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (z : ((sheafCompose (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)
+      (forget CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS q hq .etale)).obj.obj
+        (Opposite.op ((Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS G q eG).obj ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS
+          (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq)
             hg).obj U)))) :
-    HEq (((sheafCompose (BigFppfOver.associatedTopology B S hS q .etale)
-      (forget CommRingCat.{u})).obj (FibredSite.structureSheaf B S hS q hq .etale)).obj.map
-        ((restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
+    HEq (((sheafCompose (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)
+      (forget CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS q hq .etale)).obj.map
+        ((Stacks.AlgebraicGeometry.Space.restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
           hf.comp_eq hg).hom.app U).op z) z := by
-  have := isHomLift_restrictionFunctorPostcompIso_hom_app B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩)
+  have := Stacks.AlgebraicGeometry.Space.isHomLift_restrictionFunctorPostcompIso_hom_app B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩)
     p q eF eG f hf.comp_eq hg U
   have hφ := IsHomLift.fac' q
-    (𝟙 (q.obj ((restrictionFunctor B S hS F p eF ⋙ f).obj U)))
-    ((restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
+    (𝟙 (q.obj ((Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF ⋙ f).obj U)))
+    ((Stacks.AlgebraicGeometry.Space.restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
         hf.comp_eq hg).hom.app U)
-  change HEq ((forget CommRingCat).map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
-    (q.map ((restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
+  change HEq ((forget CommRingCat).map (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+    (q.map ((Stacks.AlgebraicGeometry.Space.restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
         hf.comp_eq hg).hom.app U))).op) z) z
   rw [hφ, Category.id_comp, eqToHom_trans, eqToHom_map, eqToHom_op, eqToHom_map, eqToHom_map]
   have key : ∀ {T T' : Type u} (h : T = T') (x : T),
@@ -354,100 +354,100 @@ theorem forgetRing_structureSheaf_map_restrictionFunctorPostcompIso_hom_app_heq
 omit [∀ (P : 𝒳ᵒᵖ ⥤ Type u), f.op.HasPointwiseRightKanExtension P] in
 /-- Restricting the underlying sheaf of `𝒪_G` along postcomposition gives the underlying sheaf of
 `𝒪_F`, on the nose. -/
-theorem etaleSquare_hR
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
-    (smallEtaleSetRestriction B S hS
-          (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg).obj
-        ((smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.obj
-          (smallEtaleRingedTopos B S hS ⟨G, hG⟩).O) =
-      (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.obj
-        (smallEtaleRingedTopos B S hS ⟨F, hF⟩).O :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSquare_hR
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+          (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).O) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).O :=
   rfl
 
 /-- The structure maps of the upper square of Stacks 0GQA, on underlying sheaves of sets, are
 matched by the comparison of inverse images. -/
-theorem etaleSquare_h
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
-    (etaleSquareInverseImageIso B S hS F G p q hp hq hF hG eF eG f hf hg).hom.app
-        ((FibredSite.associatedRingedTopos B S hS q hq .etale).forgetRing.obj
-          (FibredSite.associatedRingedTopos B S hS q hq .etale).O) ≫
-      (restrictionRingedToposHom B S hS F p hp eF hF).toToposHom.inverseImage.map
-        ((FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
-          (FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).fSharpInverseImage) ≫
-      (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
-        (restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
-    (smallEtaleSetRestriction B S hS
-          (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg).map
-        ((smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.map
-          (restrictionRingedToposHom B S hS G q hq eG hG).fSharpInverseImage) ≫
-      eqToHom (etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg) := by
-  rw [forgetRing_map_restrictionRingedToposHom_fSharpInverseImage,
-    forgetRing_map_restrictionRingedToposHom_fSharpInverseImage,
-    forgetRing_map_ringedToposMorphism_fSharpInverseImage]
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSquare_h
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+    (Stacks.AlgebraicGeometry.Space.etaleSquareInverseImageIso B S hS F G p q hp hq hF hG eF eG f hf hg).hom.app
+        ((Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).forgetRing.obj
+          (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).O) ≫
+      (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF).toToposHom.inverseImage.map
+        ((Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).forgetRing.map
+          (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale).fSharpInverseImage) ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF).fSharpInverseImage =
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+          (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq) hg).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.map
+          (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS G q hq eG hG).fSharpInverseImage) ≫
+      eqToHom (Stacks.AlgebraicGeometry.Space.etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg) := by
+  rw [Stacks.AlgebraicGeometry.Space.forgetRing_map_restrictionRingedToposHom_fSharpInverseImage,
+    Stacks.AlgebraicGeometry.Space.forgetRing_map_restrictionRingedToposHom_fSharpInverseImage,
+    Stacks.AlgebraicGeometry.Space.forgetRing_map_ringedToposMorphism_fSharpInverseImage]
   let := hp.isFibered
   let := hq.isFibered
   let := (hf.isContinuous_and_isCocontinuous_inheritedTopology
     ((B.baseTopology .etale).over (B.obj hS))).1
-  let := restrictionFunctor_isContinuous B S hS F p hp eF
-  let := restrictionFunctor_isContinuous B S hS G q hq eG
-  let := Functor.isContinuous_comp (restrictionFunctor B S hS F p eF) f
-    (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale)
-    (BigFppfOver.associatedTopology B S hS q .etale)
-  let : (smallEtalePostcomp B S hS _ hg).IsContinuous (SmallEtale.topology B S hS F)
-      (SmallEtale.topology B S hS G) := smallEtalePostcomp_isContinuous B S hS _ hg
-  refine Functor.sheafPushforwardContinuousComp'_hom_app_comp_eqToHom
-    (J := SmallEtale.topology B S hS F) (J' := SmallEtale.topology B S hS G)
-    (K := BigFppfOver.associatedTopology B S hS p .etale)
-    (L := BigFppfOver.associatedTopology B S hS q .etale)
-    (restrictionFunctor B S hS F p eF) f (smallEtalePostcomp B S hS _ hg)
-    (restrictionFunctor B S hS G q eG)
-    (restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
+  let := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp eF
+  let := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS G q hq eG
+  let := Functor.isContinuous_comp (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF) f
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)
+  let : (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS _ hg).IsContinuous (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS G) := Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_isContinuous B S hS _ hg
+  refine Stacks.CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_app_comp_eqToHom
+    (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS G)
+    (K := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+    (L := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale)
+    (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p eF) f (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS _ hg)
+    (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS G q eG)
+    (Stacks.AlgebraicGeometry.Space.restrictionFunctorPostcompIso B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f
       hf.comp_eq hg)
-    ((sheafCompose (BigFppfOver.associatedTopology B S hS q .etale) (forget CommRingCat.{u})).obj
-      (FibredSite.structureSheaf B S hS q hq .etale)) _ _ _ _ ?_
+    ((sheafCompose (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q .etale) (forget CommRingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS q hq .etale)) _ _ _ _ ?_
   intro U z
-  exact forgetRing_structureSheaf_map_restrictionFunctorPostcompIso_hom_app_heq B S hS F G p q hq hF
+  exact Stacks.AlgebraicGeometry.Space.forgetRing_structureSheaf_map_restrictionFunctorPostcompIso_hom_app_heq B S hS F G p q hq hF
       hG eF eG f hf hg U z
 
 omit [∀ (P : 𝒳ᵒᵖ ⥤ Type u), f.op.HasPointwiseRightKanExtension P] in
 /-- The structure map of `f_small`, for an étale `f`, through the identification of its inverse
 image with restriction along postcomposition. -/
-theorem forgetRing_map_smallEtaleRingedToposHom_fSharpInverseImage_eq
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
-    (smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
-        (smallEtaleRingedToposHom B S hS (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩)
+theorem _root_.Stacks.AlgebraicGeometry.Space.forgetRing_map_smallEtaleRingedToposHom_fSharpInverseImage_eq
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩)
           p q eF eG f hf.comp_eq)).fSharpInverseImage =
-      (smallToposMorphismTypeU_inverseImageIso B S hS _ hg).hom.app
-          ((smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.obj
-            (smallEtaleRingedTopos B S hS ⟨G, hG⟩).O) ≫
-        eqToHom (etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg) :=
-  (forgetRing_fSharpInverseImage_eq_inverseImageIso B S hS _ hg).trans (Category.comp_id _).symm
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS _ hg).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).forgetRing.obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).O) ≫
+        eqToHom (Stacks.AlgebraicGeometry.Space.etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg) :=
+  (Stacks.AlgebraicGeometry.Space.forgetRing_fSharpInverseImage_eq_inverseImageIso B S hS _ hg).trans (Category.comp_id _).symm
 
 /-- **The upper square of Stacks 0GQA commutes.** For an étale induced morphism of algebraic
 spaces, the two composites `f ∘ i_F` and `i_G ∘ f_small` are 2-isomorphic morphisms of ringed
 topoi. -/
-noncomputable def etaleSquareUpperTwoIso
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
-    RingedToposHom.TwoIso (A := smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-      (B := FibredSite.associatedRingedTopos B S hS q hq .etale)
-      (etaleSquareFibredLeg B S hS F p q hp hq hF eF f hf)
-      (etaleSquareSpaceLeg B S hS F G p q hq hF hG eF eG f hf) :=
-  RingedToposHom.TwoIso.ofSquareInverseImage
-    (restrictionRingedToposHom B S hS F p hp eF hF)
-    (FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale)
-    (smallEtaleRingedToposHom B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq))
-    (restrictionRingedToposHom B S hS G q hq eG hG)
-    (smallToposMorphismTypeU_inverseImageIso B S hS _ hg)
-    (etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg)
-    (forgetRing_map_smallEtaleRingedToposHom_fSharpInverseImage_eq B S hS F G p q hF hG eF eG f
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleSquareUpperTwoIso
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (A := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+      (B := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale)
+      (Stacks.AlgebraicGeometry.Space.etaleSquareFibredLeg B S hS F p q hp hq hF eF f hf)
+      (Stacks.AlgebraicGeometry.Space.etaleSquareSpaceLeg B S hS F G p q hq hF hG eF eG f hf) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofSquareInverseImage
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS F p hp eF hF)
+    (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq f hf .etale)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq))
+    (Stacks.AlgebraicGeometry.Space.restrictionRingedToposHom B S hS G q hq eG hG)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS _ hg)
+    (Stacks.AlgebraicGeometry.Space.etaleSquare_hR B S hS F G p q hF hG eF eG f hf hg)
+    (Stacks.AlgebraicGeometry.Space.forgetRing_map_smallEtaleRingedToposHom_fSharpInverseImage_eq B S hS F G p q hF hG eF eG f
       hf hg)
-    (etaleSquareInverseImageIso B S hS F G p q hp hq hF hG eF eG f hf hg)
-    (etaleSquare_h B S hS F G p q hp hq hF hG eF eG f hf hg)
+    (Stacks.AlgebraicGeometry.Space.etaleSquareInverseImageIso B S hS F G p q hp hq hF hG eF eG f hf hg)
+    (Stacks.AlgebraicGeometry.Space.etaleSquare_h B S hS F G p q hp hq hF hG eF eG f hf hg)
 
 end UpperSquare
 
@@ -477,24 +477,24 @@ is a commutative diagram of ringed topoi: the first component is a 2-isomorphism
 `AlgebraicGeometry.Space.hasPointwiseRightKanExtension_op_of_equivalenceOver`. -/
 @[stacks 0GQA "both squares of the diagram formed by i_F, i_G, pi_F, pi_G, f and f_small commute \
 as diagrams of ringed topoi, for an etale induced morphism f : F -> G"]
-noncomputable def etaleLocalizationRingedSquares
-    (hg : IsEtale B S hS
-      (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleLocalizationRingedSquares
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq).hom) :
     letI : ∀ P : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension P :=
-      hasPointwiseRightKanExtension_op_of_equivalenceOver B S hS F p G q eF eG f
-    RingedToposHom.TwoIso (A := smallEtaleRingedTopos B S hS ⟨F, hF⟩)
-        (B := FibredSite.associatedRingedTopos B S hS q hq .etale)
-        (etaleSquareFibredLeg B S hS F p q hp hq hF eF f hf)
-        (etaleSquareSpaceLeg B S hS F G p q hq hF hG eF eG f hf) ×
-      RingedToposHom.TwoIso (A := FibredSite.associatedRingedTopos B S hS p hp .etale)
-        (B := smallEtaleRingedTopos B S hS ⟨G, hG⟩)
-        (restrictionSquareFibredLeg B S hS G p q hp hq hG eG f hf)
-        (restrictionSquareSpaceLeg B S hS F G p hp hF hG eF
-          (inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq)) :=
+      Stacks.AlgebraicGeometry.Space.hasPointwiseRightKanExtension_op_of_equivalenceOver B S hS F p G q eF eG f
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (A := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩)
+        (B := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale)
+        (Stacks.AlgebraicGeometry.Space.etaleSquareFibredLeg B S hS F p q hp hq hF eF f hf)
+        (Stacks.AlgebraicGeometry.Space.etaleSquareSpaceLeg B S hS F G p q hq hF hG eF eG f hf) ×
+      Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (A := Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale)
+        (B := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩)
+        (Stacks.AlgebraicGeometry.Space.restrictionSquareFibredLeg B S hS G p q hp hq hG eG f hf)
+        (Stacks.AlgebraicGeometry.Space.restrictionSquareSpaceLeg B S hS F G p hp hF hG eF
+          (Stacks.AlgebraicGeometry.Space.inducedSpacesHom B S hS (X := ⟨F, hF⟩) (Y := ⟨G, hG⟩) p q eF eG f hf.comp_eq)) :=
   letI : ∀ P : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension P :=
-    hasPointwiseRightKanExtension_op_of_equivalenceOver B S hS F p G q eF eG f
-  (etaleSquareUpperTwoIso B S hS F G p q hp hq hF hG eF eG f hf hg,
-    restrictionRingedSquareTwoIso B S hS F G p q hp hq hF hG eF eG f hf)
+    Stacks.AlgebraicGeometry.Space.hasPointwiseRightKanExtension_op_of_equivalenceOver B S hS F p G q eF eG f
+  (Stacks.AlgebraicGeometry.Space.etaleSquareUpperTwoIso B S hS F G p q hp hq hF hG eF eG f hf hg,
+    Stacks.AlgebraicGeometry.Space.restrictionRingedSquareTwoIso B S hS F G p q hp hq hF hG eF eG f hf)
 
 end AlgebraicGeometry.Space
 

@@ -84,25 +84,25 @@ theorem picardClass_tensorPowerNat
 /-- **On a proper integral curve, an invertible module of degree `0` with nonzero Picard class
 has no nonzero global section** ([Stacks, Tag 0B40] part (4)). -/
 theorem eq_zero_of_picardClass_ne_zero (k : Type u) [Field k] (f : Z ⟶ Spec (.of k)) [IsProper f]
-    [IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1) (M : Z.Modules)
+    [AlgebraicGeometry.IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1) (M : Z.Modules)
     (hM : Stacks.SheafOfModules.IsInvertible Z.presheaf (structureIsSheaf Z.toRingedSpace) M)
     (hc : Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) M hM ≠ 0)
-    (hdeg : invertibleCurveDegreeHom k f hdim
+    (hdeg : AlgebraicGeometry.invertibleCurveDegreeHom k f hdim
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) M hM) ≤ 0)
     (x : M.val.obj (op ⊤)) : x = 0 := by
   by_contra hx
-  rw [invertibleCurveDegreeHom_picardClass] at hdeg
+  rw [AlgebraicGeometry.invertibleCurveDegreeHom_picardClass] at hdeg
   exact hc ((Stacks.SheafOfModules.picardClass_eq_zero_iff _ _ _ _).2
-    (@isTrivial_of_invertibleCurveDegree_nonpos k _ Z f _ _ hdim M hM
+    (@AlgebraicGeometry.isTrivial_of_invertibleCurveDegree_nonpos k _ Z f _ _ hdim M hM
       (Stacks.PresheafOfModules.sectionOfTop M.val x) (by simpa using hx) hdeg))
 
 /-- A class `c` of finite order `n ≠ 0` has degree `0`, since `n deg c = deg (n c) = 0`. -/
 private theorem invertibleCurveDegreeHom_eq_zero_of_addOrderOf (k : Type u) [Field k]
     (f : Z ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim Z ≤ 1)
     (c : Stacks.Picard.ofScheme Z) {n : ℕ} (hord : addOrderOf c = n) (hn : n ≠ 0) :
-    invertibleCurveDegreeHom k f hdim c = 0 := by
+    AlgebraicGeometry.invertibleCurveDegreeHom k f hdim c = 0 := by
   have hc : n • c = 0 := hord ▸ addOrderOf_nsmul_eq_zero c
-  have hdeg : (n : ℤ) * invertibleCurveDegreeHom k f hdim c = 0 := by
+  have hdeg : (n : ℤ) * AlgebraicGeometry.invertibleCurveDegreeHom k f hdim c = 0 := by
     rw [← smul_eq_mul, ← map_zsmul, natCast_zsmul, hc, map_zero]
   exact (mul_eq_zero.1 hdeg).resolve_left (by exact_mod_cast hn)
 
@@ -110,7 +110,7 @@ private theorem invertibleCurveDegreeHom_eq_zero_of_addOrderOf (k : Type u) [Fie
 for `0 < i < n`**: its class `i [L]` is nonzero, and its degree `i deg L` is zero since
 `n deg L = deg(n [L]) = 0`. -/
 theorem tensorPowerNat_eq_zero (k : Type u) [Field k] (f : Z ⟶ Spec (.of k)) [IsProper f]
-    [IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
+    [AlgebraicGeometry.IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
     (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf (structureIsSheaf Z.toRingedSpace) L)
     {n : ℕ} (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L hL) = n)
@@ -152,14 +152,14 @@ def symPowIsoTensorPower (i : ℕ) : symPow f L i ≅ tensorPow L i :=
   haveI : Stacks.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).2 ‹_›
   SheafOfModules.GradedAlgebra.IsUniversal.pieceIso
-    (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z L)
+    (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra Z L)
     (SheafOfModules.algebras _ L).symmetric_isSymmetricAlgebra (i : ℤ) ≪≫
   Stacks.SheafOfModules.symmetricPowerIsoTensorPowerOfIsInvertible Z.sheaf L
     (SheafOfModules.algebras _ L) i
 
 
 /-- For `L` of order `n`, `Symⁱ L` has no nonzero global section for `0 < i < n`. -/
-theorem symPow_eq_zero [IsProper f] [IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
+theorem symPow_eq_zero [IsProper f] [AlgebraicGeometry.IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n)
     {i : ℕ} (hi : 0 < i) (hin : i < n)
@@ -213,7 +213,7 @@ theorem flat_specMap_algebraMap : Flat (Spec.map (CommRingCat.ofHom (algebraMap 
 
 /-- For `L` of order `n`, `(Symⁱ L)_S` has no nonzero global section for `0 < i < n`, by flat base
 change in degree zero ([Stacks, Tag 02KH]). -/
-theorem pullbackSymPow_eq_zero [IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
+theorem pullbackSymPow_eq_zero [AlgebraicGeometry.IsIntegral Z] (hdim : topologicalKrullDim Z ≤ 1)
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n)
     {i : ℕ} (hi : 0 < i) (hin : i < n)
@@ -262,7 +262,7 @@ theorem bijective_tmul_of_linearEquiv {R T N : Type*} [CommRing R] [CommRing T] 
 
 section H0
 
-variable [IsProper f] [IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable [IsProper f] [AlgebraicGeometry.IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 omit [IsProper f] [AlgebraicGeometry.IsIntegral Z] in
 include f in
@@ -408,7 +408,7 @@ end H0
 
 section Genus
 
-variable [IsProper f] [IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable [IsProper f] [AlgebraicGeometry.IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 omit [AlgebraicGeometry.IsIntegral Z]
     [IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ Scheme.Hom.appTop f)] in
@@ -417,10 +417,10 @@ theorem invertibleCurveDegree_tensorPow (hdim : topologicalKrullDim Z ≤ 1) (hn
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n)
     (i : ℕ) :
-    @invertibleCurveDegree k _ Z f _ hdim (tensorPow L i)
+    @AlgebraicGeometry.invertibleCurveDegree k _ Z f _ hdim (tensorPow L i)
       (Stacks.AlgebraicGeometry.ProjRepresentsF1.isInvertible_tensorPowerNat L ‹_› i) = 0 := by
   set c := Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›
-  rw [← invertibleCurveDegreeHom_picardClass, picardClass_tensorPowerNat L ‹_› i, map_zsmul,
+  rw [← AlgebraicGeometry.invertibleCurveDegreeHom_picardClass, picardClass_tensorPowerNat L ‹_› i, map_zsmul,
     invertibleCurveDegreeHom_eq_zero_of_addOrderOf k f hdim c hord hn, smul_zero]
 
 /-- **`h¹(L^{⊗ i}) = g - 1` for `0 < i < n`**, by Riemann–Roch: `L^{⊗ i}` has degree `0` and no
@@ -429,19 +429,19 @@ theorem finrank_cohomologyOverField_one_tensorPow (hdim : topologicalKrullDim Z 
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n)
     {i : ℕ} (hi : 0 < i) (hin : i < n) :
-    (Module.finrank k (cohomologyOverField k f (tensorPow L i) 1) : ℤ) = genus f - 1 := by
+    (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (tensorPow L i) 1) : ℤ) = AlgebraicGeometry.genus f - 1 := by
   have := Stacks.AlgebraicGeometry.ProjRepresentsF1.isInvertible_tensorPowerNat L ‹_› i
-  have hdeg := invertibleCurveDegree_eq_sub_of_isZero k f hdim (tensorPow L i)
-    (isZero_cohomologyOverField_two_le k f hdim _) (isZero_cohomologyOverField_two_le k f hdim _)
-  have h0 : Module.finrank k (cohomologyOverField k f (tensorPow L i) 0) = 0 := by
-    have : Subsingleton (cohomologyOverField k f (tensorPow L i) 0) :=
-      ⟨fun a b => (cohomologyOverFieldZeroEquivSections k f _).injective
+  have hdeg := AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero k f hdim (tensorPow L i)
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _) (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _)
+  have h0 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (tensorPow L i) 0) = 0 := by
+    have : Subsingleton (AlgebraicGeometry.cohomologyOverField k f (tensorPow L i) 0) :=
+      ⟨fun a b => (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f _).injective
         ((tensorPowerNat_eq_zero L k f hdim ‹_› hord hi hin _).trans
           (tensorPowerNat_eq_zero L k f hdim ‹_› hord hi hin _).symm)⟩
     exact Module.finrank_zero_of_subsingleton
   rw [invertibleCurveDegree_tensorPow f hdim (by omega) hord i, h0,
-    finrank_cohomologyOverField_unit_zero_eq_one f,
-    ← genus_eq_finrank_cohomologyOverField_unit_one' k f] at hdeg
+    AlgebraicGeometry.finrank_cohomologyOverField_unit_zero_eq_one f,
+    ← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' k f] at hdeg
   push_cast at hdeg
   linarith
 
@@ -449,18 +449,18 @@ omit [AlgebraicGeometry.IsIntegral Z]
     [IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ Scheme.Hom.appTop f)] in
 /-- The cohomology of `Symⁱ L` is finite-dimensional ([Stacks, Tag 02O6]). -/
 theorem finiteDimensional_cohomologyOverField_symPow (i m : ℕ) :
-    FiniteDimensional k (cohomologyOverField k f (symPow f L i) m) := by
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (symPow f L i) m) := by
   have := Stacks.AlgebraicGeometry.ProjRepresentsF1.isInvertible_tensorPowerNat L ‹_› i
-  have := SheafOfModules.isCoherent_of_isInvertible k f (tensorPow L i)
-  have := finiteDimensional_cohomologyOverField_of_isProper k f (tensorPow L i) m
+  have := AlgebraicGeometry.SheafOfModules.isCoherent_of_isInvertible k f (tensorPow L i)
+  have := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f (tensorPow L i) m
   exact LinearEquiv.finiteDimensional
-    (cohomologyOverFieldIso k f (symPowIsoTensorPower f L i) m).toLinearEquiv.symm
+    (AlgebraicGeometry.cohomologyOverFieldIso k f (symPowIsoTensorPower f L i) m).toLinearEquiv.symm
 
 end Genus
 
 section GenusCover
 
-variable [IsProper f] [IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable [IsProper f] [AlgebraicGeometry.IsIntegral Z] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 variable (n) in
 /-- **The genus of the cyclic cover over a field is `n(g - 1) + 1`.** For `L` of order `n ≥ 1` on
@@ -470,54 +470,54 @@ theorem genus_cover (hdim : topologicalKrullDim Z ≤ 1) (hn : n ≠ 0)
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n)
     (K : Type u) [Field K] [Algebra k K] (c : K) :
-    (genus (coverSnd f φ K c) : ℤ) = n * (genus f - 1) + 1 := by
+    (AlgebraicGeometry.genus (coverSnd f φ K c) : ℤ) = n * (AlgebraicGeometry.genus f - 1) + 1 := by
   have := isFinite_coverMap f φ K c hn
   have := isIso_pushforwardDecomposition f n φ K c hn
   have : ∀ i : Fin n, (symPow f L i).IsQuasicoherent := fun i =>
     (situation f L).isQuasicoherent_symmetricAlgebra_piece i
   have key : ∀ g : cover f φ K c ⟶ Spec (.of K), g = coverMap f φ K c ≫ baseChangeSnd f K →
       Module.finrank K
-          (cohomologyOverField K g (SheafOfModules.unit (cover f φ K c).ringCatSheaf) 1)
-        = Module.finrank K (cohomologyOverField K (coverMap f φ K c ≫ baseChangeSnd f K)
+          (AlgebraicGeometry.cohomologyOverField K g (SheafOfModules.unit (cover f φ K c).ringCatSheaf) 1)
+        = Module.finrank K (AlgebraicGeometry.cohomologyOverField K (coverMap f φ K c ≫ baseChangeSnd f K)
           (SheafOfModules.unit (cover f φ K c).ringCatSheaf) 1) := by
     rintro _ rfl
     rfl
-  rw [genus_eq_finrank_cohomologyOverField_unit_one' K (coverSnd f φ K c),
+  rw [AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' K (coverSnd f φ K c),
     key _ (coverMap_snd f φ K c).symm,
-    (cohomologyOverFieldPushforwardIsoOfIsAffineHom K (coverMap f φ K c) (baseChangeSnd f K)
+    (AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsAffineHom K (coverMap f φ K c) (baseChangeSnd f K)
       (SheafOfModules.unit _) 1).toLinearEquiv.finrank_eq,
-    ← finrank_cohomologyOverField_eq_of_iso K (baseChangeSnd f K)
+    ← AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso K (baseChangeSnd f K)
       (asIso (pushforwardDecomposition f n φ K c)) 1]
-  have e1 := finrank_cohomologyOverField_eq_of_iso K (baseChangeSnd f K)
+  have e1 := AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso K (baseChangeSnd f K)
     ((Scheme.Modules.pullback (baseChangeFst f K)).mapBiproduct
       (fun i : Fin n => symPow f L i)) 1
   refine (congrArg (fun x : ℕ => (x : ℤ)) e1.symm).trans ?_
-  have e2 := finrank_cohomologyOverField_eq_of_iso k f
+  have e2 := AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f
     (biproduct.whiskerEquiv (f := fun j : ULift.{u} (Fin n) => symPow f L j.down)
       (g := fun i : Fin n => symPow f L i) (Equiv.ulift.{u} : ULift (Fin n) ≃ Fin n)
       (fun j => Iso.refl _)) 1
-  rw [finrank_cohomologyOverField_baseChange_field k K (baseChangeFst f K) (baseChangeSnd f K) f
+  rw [AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k K (baseChangeFst f K) (baseChangeSnd f K) f
       (IsPullback.of_hasPullback _ _) _ 1, ← e2]
-  have e3 := finrank_cohomologyOverField_biproduct k f
+  have e3 := AlgebraicGeometry.finrank_cohomologyOverField_biproduct k f
     (fun j : ULift.{u} (Fin n) => symPow f L j.down) 1
     (fun j => finiteDimensional_cohomologyOverField_symPow f j.down 1)
   have e4 : (∑ j : ULift.{u} (Fin n),
-      Module.finrank k (cohomologyOverField k f (symPow f L j.down) 1)) =
-      ∑ i : Fin n, Module.finrank k (cohomologyOverField k f (symPow f L i) 1) :=
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (symPow f L j.down) 1)) =
+      ∑ i : Fin n, Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (symPow f L i) 1) :=
     Equiv.sum_comp Equiv.ulift
-      (fun i : Fin n => Module.finrank k (cohomologyOverField k f (symPow f L i) 1))
+      (fun i : Fin n => Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (symPow f L i) 1))
   rw [e3, e4]
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   rw [Fin.sum_univ_succ]
-  have h0 : Module.finrank k (cohomologyOverField k f (symPow f L ((0 : Fin (m + 1)) : ℕ)) 1) =
-      genus f := by
-    change Module.finrank k (cohomologyOverField k f (symPow f L 0) 1) = _
-    rw [finrank_cohomologyOverField_eq_of_iso k f (symPowIsoTensorPower f L 0) 1,
-      genus_eq_finrank_cohomologyOverField_unit_one' k f]
+  have h0 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (symPow f L ((0 : Fin (m + 1)) : ℕ)) 1) =
+      AlgebraicGeometry.genus f := by
+    change Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (symPow f L 0) 1) = _
+    rw [AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f (symPowIsoTensorPower f L 0) 1,
+      AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' k f]
     rfl
-  have hs : ∀ j : Fin m, (Module.finrank k (cohomologyOverField k f
-      (symPow f L ((Fin.succ j : Fin (m + 1)) : ℕ)) 1) : ℤ) = genus f - 1 := fun j => by
-    rw [finrank_cohomologyOverField_eq_of_iso k f (symPowIsoTensorPower f L _) 1]
+  have hs : ∀ j : Fin m, (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
+      (symPow f L ((Fin.succ j : Fin (m + 1)) : ℕ)) 1) : ℤ) = AlgebraicGeometry.genus f - 1 := fun j => by
+    rw [AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f (symPowIsoTensorPower f L _) 1]
     exact finrank_cohomologyOverField_one_tensorPow f hdim hord (Nat.succ_pos _)
       (Fin.succ j).isLt
   push_cast

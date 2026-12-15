@@ -76,11 +76,13 @@ section universes are independent; see also
 
 @[expose] public section
 
+namespace Stacks
 universe v v₁ u₁ u
 
 open CategoryTheory Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -91,37 +93,37 @@ variable {M₀ M₁ M₂ M : PresheafOfModules.{v} R}
 /-- The family of pointwise ranges of a morphism of presheaves of modules. It is stable
 under restriction by naturality, hence is a `PresheafOfModules.Submodule` of the target. -/
 def Submodule.range (f : M₁ ⟶ M₂) : M₂.Submodule where
-  obj X := LinearMap.range (Hom.app f X).hom
+  obj X := LinearMap.range (_root_.PresheafOfModules.Hom.app f X).hom
   map {_ _} g := by
     rintro x ⟨p, rfl⟩
-    exact ⟨M₁.map g p, by simpa using naturality_apply f g p⟩
+    exact ⟨M₁.map g p, by simpa using _root_.PresheafOfModules.naturality_apply f g p⟩
 
 /-- The value of `Submodule.range f` at `X` is the range of `f` at `X`. -/
 @[simp]
 lemma Submodule.range_obj (f : M₁ ⟶ M₂) (X : Cᵒᵖ) :
-    (Submodule.range f).obj X = LinearMap.range (Hom.app f X).hom :=
+    (Submodule.range f).obj X = LinearMap.range (_root_.PresheafOfModules.Hom.app f X).hom :=
   rfl
 
 /-- The range of the inclusion `N.ι` of a submodule `N` is `N` itself. -/
 @[simp]
 lemma Submodule.range_ι (N : M.Submodule) : Submodule.range N.ι = N := by
-  refine Submodule.ext fun X => ?_
+  refine _root_.PresheafOfModules.Submodule.ext fun X => ?_
   rw [Submodule.range_obj,
-    show (Hom.app N.ι X).hom = (N.obj X).subtype from rfl]
+    show (_root_.PresheafOfModules.Hom.app N.ι X).hom = (N.obj X).subtype from rfl]
   exact _root_.Submodule.range_subtype _
 
 /-- The range of a composite `f ≫ g` is contained in the range of `g`. -/
 lemma Submodule.range_comp_le (f : M₁ ⟶ M₂) (g : M₂ ⟶ M) :
     Submodule.range (f ≫ g) ≤ Submodule.range g := fun X => by
-  simpa only [Submodule.range_obj, comp_app, ModuleCat.hom_comp] using
-    LinearMap.range_comp_le_range (Hom.app f X).hom (Hom.app g X).hom
+  simpa only [Submodule.range_obj, _root_.PresheafOfModules.comp_app, ModuleCat.hom_comp] using
+    LinearMap.range_comp_le_range (_root_.PresheafOfModules.Hom.app f X).hom (_root_.PresheafOfModules.Hom.app g X).hom
 
 /-- Precomposing with an isomorphism does not change the range. -/
 lemma Submodule.range_isIso_comp (i : M₀ ⟶ M₁) [IsIso i] (g : M₁ ⟶ M) :
     Submodule.range (i ≫ g) = Submodule.range g := by
-  refine Submodule.ext fun X => ?_
-  rw [Submodule.range_obj, Submodule.range_obj, comp_app, ModuleCat.hom_comp,
-    LinearMap.range_comp, LinearMap.range_eq_top.2 (surjective_of_epi i X),
+  refine _root_.PresheafOfModules.Submodule.ext fun X => ?_
+  rw [Submodule.range_obj, Submodule.range_obj, _root_.PresheafOfModules.comp_app, ModuleCat.hom_comp,
+    LinearMap.range_comp, LinearMap.range_eq_top.2 (_root_.PresheafOfModules.surjective_of_epi i X),
     _root_.Submodule.map_top]
 
 end Range
@@ -134,25 +136,25 @@ variable {M₁ M₂ M : PresheafOfModules.{v} R} (f : M₁ ⟶ M) (g : M₂ ⟶ 
 /-- The value at `X` of the factorization of `f` through the monomorphism `g`. -/
 noncomputable def factorThruApp (X : Cᵒᵖ) : M₁.obj X ⟶ M₂.obj X :=
   ModuleCat.ofHom
-    ((LinearEquiv.ofInjective (Hom.app g X).hom (injective_of_mono g X)).symm.toLinearMap ∘ₗ
-      LinearMap.codRestrict _ (Hom.app f X).hom fun a => h X ⟨a, rfl⟩)
+    ((LinearEquiv.ofInjective (_root_.PresheafOfModules.Hom.app g X).hom (_root_.PresheafOfModules.injective_of_mono g X)).symm.toLinearMap ∘ₗ
+      LinearMap.codRestrict _ (_root_.PresheafOfModules.Hom.app f X).hom fun a => h X ⟨a, rfl⟩)
 
 /-- The component `factorThruApp f g h X` composed with `g` at `X` is `f` at `X`. -/
 @[simp]
 lemma app_factorThruApp (X : Cᵒᵖ) (a : M₁.obj X) :
-    Hom.app g X (factorThruApp f g h X a) = Hom.app f X a :=
+    _root_.PresheafOfModules.Hom.app g X (factorThruApp f g h X a) = _root_.PresheafOfModules.Hom.app f X a :=
   congrArg Subtype.val
-    ((LinearEquiv.ofInjective (Hom.app g X).hom (injective_of_mono g X)).apply_symm_apply
-      (LinearMap.codRestrict _ (Hom.app f X).hom (fun a => h X ⟨a, rfl⟩) a))
+    ((LinearEquiv.ofInjective (_root_.PresheafOfModules.Hom.app g X).hom (_root_.PresheafOfModules.injective_of_mono g X)).apply_symm_apply
+      (LinearMap.codRestrict _ (_root_.PresheafOfModules.Hom.app f X).hom (fun a => h X ⟨a, rfl⟩) a))
 
 /-- The components `factorThruApp f g h` commute with the restriction maps of `M₁` and `M₂`. -/
 lemma factorThruApp_naturality {X Y : Cᵒᵖ} (u : X ⟶ Y) (a : M₁.obj X) :
     factorThruApp f g h Y (M₁.map u a) = M₂.map u (factorThruApp f g h X a) :=
-  injective_of_mono g Y
+  _root_.PresheafOfModules.injective_of_mono g Y
     ((app_factorThruApp f g h Y (M₁.map u a)).trans
-      ((naturality_apply f u a).trans
+      ((_root_.PresheafOfModules.naturality_apply f u a).trans
         ((congrArg (fun z : M.obj X => M.map u z) (app_factorThruApp f g h X a)).symm.trans
-          (naturality_apply g u (factorThruApp f g h X a)).symm)))
+          (_root_.PresheafOfModules.naturality_apply g u (factorThruApp f g h X a)).symm)))
 
 /-- The factorization of `f : M₁ ⟶ M` through a monomorphism `g : M₂ ⟶ M` whose pointwise
 ranges contain those of `f`. -/
@@ -218,3 +220,4 @@ instance wellPowered' : WellPowered.{max u₁ v} (PresheafOfModules.{v} R) where
 end Subobject
 
 end PresheafOfModules
+end Stacks

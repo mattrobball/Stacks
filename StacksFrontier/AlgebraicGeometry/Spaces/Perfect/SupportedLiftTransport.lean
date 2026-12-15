@@ -40,6 +40,7 @@ preserves perfectness, quasi-coherence and supports.
 * [Stacks Project, Tag 08HN](https://stacks.math.columbia.edu/tag/08HN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -49,13 +50,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -98,7 +100,7 @@ theorem cohomologySupportedOn_etaleModulePullback {X Y : AlgebraicSpaces B S hS}
       ((etaleModulePullback.{u, u} B S hS g hg).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj E))) :=
     (supportOfSheaf_eq_of_iso B S hS Y
-      (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso i).app E)).le hp
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i)).app E)).le hp
   rw [supportOfSheaf_toSheaf_etaleModulePullback] at hp'
   exact hE i hp'
 
@@ -174,9 +176,9 @@ theorem supportedLiftProperty_of_iso {Y Z Y' Z' : AlgebraicSpaces B S hS} (j : Z
       etaleModulePullbackCongr B S hS (hcomm ▸ hjj) hjj hcomm ≪≫
       (etaleModulePullbackCompIso B S hS j eY.hom hj (hE _) _).symm
   let σ : R₀ ⋙ EZ.functor ≅ EY.functor ⋙ R :=
-    (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS j' hj') FZ).symm ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS j' hj') FZ).symm ≪≫
       Stacks.DerivedGlueing.mapDerivedCategoryCongr ι ≪≫
-      Functor.mapDerivedCategoryComp FY (etaleModulePullback.{u, u} B S hS j hj)
+      CategoryTheory.Functor.mapDerivedCategoryComp FY (etaleModulePullback.{u, u} B S hS j hj)
   let P₁ := EZ.inverse.obj P
   let G₁ := EY.inverse.obj G
   let eP : EZ.functor.obj P₁ ≅ P := EZ.counitIso.app P
@@ -210,7 +212,7 @@ theorem supportedLiftProperty_of_iso {Y Z Y' Z' : AlgebraicSpaces B S hS} (j : Z
 /-- **The supported lifting property for a quasi-compact open of an affine represented algebraic
 space** (Stacks 08EK and 08EH, carried across `ε^*`). -/
 theorem supportedLiftProperty_representedOpen (V₀ : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
     (O : ((BigFppfOver.toScheme B S hS).obj V₀).Opens)
     (hO : IsCompact (O : Set ((BigFppfOver.toScheme B S hS).obj V₀)))
     (Z : Set ((BigFppfOver.toScheme B S hS).obj V₀)) (hZ : IsClosed Z) (hZc : IsCompact Zᶜ) :
@@ -220,3 +222,5 @@ theorem supportedLiftProperty_representedOpen (V₀ : BigFppfOver B S hS)
     exists_represented_supported_lift_biprod_shift_hom B S hS V₀ O hO Z hZ hZc P hP hPZ G hG α
 
 end AlgebraicGeometry.Space
+end
+end Stacks

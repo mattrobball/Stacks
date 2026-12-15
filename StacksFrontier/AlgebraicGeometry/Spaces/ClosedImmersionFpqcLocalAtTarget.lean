@@ -98,9 +98,10 @@ the same, which is what the rewrites of that proof need.
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w'
 
@@ -108,11 +109,12 @@ universe u v w w'
 times out under Lean v4.35.0. -/
 local instance (priority := high)
     AlgebraicGeometry.Space.hasPullback_presheaf_ClosedImmersionFpqcLocalAtTarget
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) : HasPullback f g :=
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 private theorem hasSheafify_of_small_dense
     {C : Type w} [Category.{u} C] [EssentiallySmall.{u} C]
@@ -153,7 +155,7 @@ private theorem snd_iff_of_isPullback {C : Type*} [Category* C] (P : MorphismPro
   rw [← h.isoIsPullback_hom_snd _ _ h', P.cancel_left_of_respectsIso]
 
 private theorem closedImmersion_pullback_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Z ⟶ Y) :
     (fun {A D : AlgebraicSpaces B S hS} (h : A ⟶ D) =>
       IsClosedImmersion B S hS h.hom) (pullback.snd f g) ↔
@@ -172,7 +174,7 @@ private theorem closedImmersion_pullback_iff
     (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS f g)
 
 private theorem closedImmersion_iff_affine_tests
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     (fun {A D : AlgebraicSpaces B S hS} (h : A ⟶ D) =>
       IsClosedImmersion B S hS h.hom) f ↔
@@ -189,7 +191,7 @@ private theorem closedImmersion_iff_affine_tests
   have htfae : IsClosedImmersion B S hS f.hom ↔
       ∀ (U : BigFppfOver B S hS)
         (g : yoneda.obj U ⟶ Y.obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
           IsClosedImmersion B S hS (pullback.snd f.hom g) :=
     (isClosedImmersion_tfae B S hS X.property Y.property f.hom).out 1 3
   refine ⟨fun hf T g => (closedImmersion_pullback_iff B S hS f g).mpr
@@ -202,7 +204,7 @@ private theorem closedImmersion_iff_affine_tests
   exact (closedImmersion_pullback_iff B S hS f g').mp (hf T g')
 
 private theorem closedImmersion_schemeMap_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T T' : BigFppfOver B S hS} (f : T' ⟶ T) :
     IsClosedImmersion B S hS
         (yoneda.map f) ↔
@@ -213,7 +215,7 @@ private theorem closedImmersion_schemeMap_iff
   let Q : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion) Tscheme
   let : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   let : Q.IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X Y Z S f g f' g' hp hg
@@ -223,9 +225,9 @@ private theorem closedImmersion_schemeMap_iff
   exact MorphismProperty.relative_map_iff (P := Q) (F := yoneda)
 
 private theorem isFlat_schemeSpaceMap_inclusion_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T T' : BigAffineFppf B S hS} (g : T' ⟶ T)
-    (hflat : Flat ((BigAffineFppf.toScheme B S hS).map g)) :
+    (hflat : AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map g)) :
     IsFlat B S hS (schemeSpaceMap ((BigAffineFppf.inclusion B S hS).map g)).hom := by
   let incl := BigAffineFppf.inclusion B S hS
   let Tscheme := BigFppfOver.toScheme B S hS
@@ -235,32 +237,32 @@ private theorem isFlat_schemeSpaceMap_inclusion_map
   let : G.IsRepresentable := inferInstance
   let eF : F.reprX ≅ incl.obj T' := yoneda.preimageIso F.reprW
   let eG : incl.obj T ≅ G.reprX := yoneda.preimageIso G.reprW.symm
-  change HoldsOnEveryEtaleChart B S hS (@Flat) (yoneda.map (incl.map g))
+  change HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Flat) (yoneda.map (incl.map g))
   apply (holdsOnEveryEtaleChart_iff_representable
     (B := B) (S := S) (hS := hS)
-    (P := @Flat) Flat.isEtaleLocalOnSourceAndTarget
+    (P := @AlgebraicGeometry.Flat) Flat.isEtaleLocalOnSourceAndTarget
     (yoneda.map (incl.map g))).2
   have hrepr : yoneda.preimage (F.reprW.hom ≫ yoneda.map (incl.map g) ≫ G.reprW.inv) =
       eF.hom ≫ incl.map g ≫ eG.hom := by
     apply Yoneda.fullyFaithful.map_injective
     simp [eF, eG]
   rw [hrepr]
-  let : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
-    (inferInstance : MorphismProperty.IsStableUnderBaseChange @Flat).respectsIso
-  have h₁ : Flat (Tscheme.map eF.hom ≫ Tscheme.map (incl.map g)) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (inferInstance : MorphismProperty.IsStableUnderBaseChange @AlgebraicGeometry.Flat).respectsIso
+  have h₁ : AlgebraicGeometry.Flat (Tscheme.map eF.hom ≫ Tscheme.map (incl.map g)) :=
     (MorphismProperty.cancel_left_of_respectsIso
-      (P := @Flat) (Tscheme.map eF.hom) (Tscheme.map (incl.map g))).mpr hflat
-  have h₂ : Flat
+      (P := @AlgebraicGeometry.Flat) (Tscheme.map eF.hom) (Tscheme.map (incl.map g))).mpr hflat
+  have h₂ : AlgebraicGeometry.Flat
       (Tscheme.map eF.hom ≫ Tscheme.map (incl.map g) ≫ Tscheme.map eG.hom) :=
     (MorphismProperty.cancel_right_of_respectsIso
-      (P := @Flat) (Tscheme.map eF.hom ≫ Tscheme.map (incl.map g))
+      (P := @AlgebraicGeometry.Flat) (Tscheme.map eF.hom ≫ Tscheme.map (incl.map g))
       (Tscheme.map eG.hom)).mpr h₁
   simpa only [Functor.map_comp] using h₂
 
 private theorem isAffine_toScheme_pullback_inclusion_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A T T' : BigAffineFppf B S hS} (p : A ⟶ T) (g : T' ⟶ T) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback
       ((BigAffineFppf.inclusion B S hS).map p) ((BigAffineFppf.inclusion B S hS).map g))) := by
   let incl := BigAffineFppf.inclusion B S hS
   let Tscheme := BigFppfOver.toScheme B S hS
@@ -268,60 +270,60 @@ private theorem isAffine_toScheme_pullback_inclusion_map
   let D := cospan (incl.map p) (incl.map g) ⋙ Tscheme
   let c : Cone D := Tscheme.mapCone (limit.cone (cospan (incl.map p) (incl.map g)))
   have hc : IsLimit c := isLimitOfPreserves Tscheme (limit.isLimit _)
-  let : ∀ i, IsAffine (D.obj i) := by
+  let : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := by
     intro i
     cases i with
     | none =>
-        change IsAffine ((BigAffineFppf.toScheme B S hS).obj T)
+        change AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj T)
         exact T.property
     | some j =>
         cases j with
         | left =>
-            change IsAffine ((BigAffineFppf.toScheme B S hS).obj A)
+            change AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj A)
             exact A.property
         | right =>
-            change IsAffine ((BigAffineFppf.toScheme B S hS).obj T')
+            change AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj T')
             exact T'.property
-  exact Scheme.isAffine_of_isLimit c hc
+  exact AlgebraicGeometry.Scheme.isAffine_of_isLimit c hc
 
 private theorem singleton_toScheme_map_pullback_fst_mem_fpqcPrecoverage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A T T' : BigAffineFppf B S hS} (p : A ⟶ T) (g : T' ⟶ T)
-    (hflat : Flat ((BigAffineFppf.toScheme B S hS).map g))
-    (hsurj : Surjective ((BigAffineFppf.toScheme B S hS).map g)) :
+    (hflat : AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map g))
+    (hsurj : AlgebraicGeometry.Surjective ((BigAffineFppf.toScheme B S hS).map g)) :
     Presieve.singleton ((BigAffineFppf.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).preimage (pullback.fst
         ((BigAffineFppf.inclusion B S hS).map p) ((BigAffineFppf.inclusion B S hS).map g)) :
         (⟨_, isAffine_toScheme_pullback_inclusion_map B S hS p g⟩ : BigAffineFppf B S hS) ⟶ A)) ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj A) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj A) := by
   let incl := BigAffineFppf.inclusion B S hS
   let Tscheme := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan Tscheme := inferInstance
   let W : BigAffineFppf B S hS := ⟨_, isAffine_toScheme_pullback_inclusion_map B S hS p g⟩
   let b : W ⟶ A := incl.preimage (pullback.fst (incl.map p) (incl.map g))
   have hpb := (IsPullback.of_hasPullback (incl.map p) (incl.map g)).map Tscheme
-  let : Surjective (Tscheme.map (incl.map g)) := hsurj
-  let : Flat (Tscheme.map (incl.map g)) := hflat
-  have hbc {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+  let : AlgebraicGeometry.Surjective (Tscheme.map (incl.map g)) := hsurj
+  let : AlgebraicGeometry.Flat (Tscheme.map (incl.map g)) := hflat
+  have hbc {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
       (h : P (Tscheme.map (incl.map g))) : P (Tscheme.map (incl.map b)) := by
     dsimp [b]
     rw [incl.map_preimage]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip h
-  let : Surjective (Tscheme.map (incl.map b)) := hbc (P := @Surjective) hsurj
-  let : Flat (Tscheme.map (incl.map b)) := hbc (P := @Flat) hflat
-  let : IsAffine (Tscheme.obj (incl.obj W)) := W.property
-  let : IsAffine (Tscheme.obj (incl.obj A)) := A.property
+  let : AlgebraicGeometry.Surjective (Tscheme.map (incl.map b)) := hbc (P := @AlgebraicGeometry.Surjective) hsurj
+  let : AlgebraicGeometry.Flat (Tscheme.map (incl.map b)) := hbc (P := @AlgebraicGeometry.Flat) hflat
+  let : AlgebraicGeometry.IsAffine (Tscheme.obj (incl.obj W)) := W.property
+  let : AlgebraicGeometry.IsAffine (Tscheme.obj (incl.obj A)) := A.property
   let : _root_.AlgebraicGeometry.IsAffineHom (Tscheme.map (incl.map b)) := inferInstance
-  let : QuasiCompact (Tscheme.map (incl.map b)) := inferInstance
-  change Presieve.singleton (Tscheme.map (incl.map b)) ∈ Scheme.fpqcPrecoverage _
+  let : AlgebraicGeometry.QuasiCompact (Tscheme.map (incl.map b)) := inferInstance
+  change Presieve.singleton (Tscheme.map (incl.map b)) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage _
   simpa only [BigAffineFppf.toScheme, Tscheme] using
-    (Scheme.Hom.singleton_mem_fpqcPrecoverage (Tscheme.map (incl.map b)))
+    (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage (Tscheme.map (incl.map b)))
 
 private theorem singleton_schemeMap_fpqcCover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T T' : BigAffineFppf B S hS) (g : T' ⟶ T)
-    (hflat : Flat ((BigAffineFppf.toScheme B S hS).map g))
-    (hsurj : Surjective ((BigAffineFppf.toScheme B S hS).map g)) :
+    (hflat : AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map g))
+    (hsurj : AlgebraicGeometry.Surjective ((BigAffineFppf.toScheme B S hS).map g)) :
     Topology.IsCovering .fpqc B S hS
       (fun _ : PUnit => (schemeSpace
         ((BigAffineFppf.inclusion B S hS).obj T')).obj)
@@ -339,7 +341,7 @@ private theorem singleton_schemeMap_fpqcCover
   let a : W ⟶ T' := incl.preimage (pullback.snd pOver (incl.map g))
   let E : PreZeroHypercover.{u + 1} A := PreZeroHypercover.singleton b
   have hcover : E.presieve₀.map (BigAffineFppf.toScheme B S hS) ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj A) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj A) := by
     rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
     exact singleton_toScheme_map_pullback_fst_mem_fpqcPrecoverage B S hS p g hflat hsurj
   refine ⟨E, inferInstance, hcover, ?_⟩
@@ -361,7 +363,7 @@ private theorem singleton_schemeMap_fpqcCover
 attribute [local instance] algebraicSpacesToSheaf_full algebraicSpacesToSheaf_faithful
 
 private noncomputable def sheaf_isColimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Finite I] (X : I → AlgebraicSpaces B S hS)
     (X₀ : AlgebraicSpaces B S hS) (ι : ∀ i, X i ⟶ X₀)
     (hc : IsColimit (Cofan.mk X₀ ι)) :
@@ -410,10 +412,10 @@ theorem coproduct_locallySurjective
     {C : Type w} [Category.{v} C] (J : GrothendieckTopology C)
     {I : Type u} (F : I → Sheaf J (Type u)) {G : Sheaf J (Type u)}
     (ι : ∀ i, F i ⟶ G) (hG : IsColimit (Cofan.mk G ι)) :
-    Presheaf.IsLocallySurjective J (Sigma.desc fun i => (ι i).hom) := by
+    Presheaf.IsLocallySurjective J (Limits.Sigma.desc fun i => (ι i).hom) := by
   classical
   let P : I → Cᵒᵖ ⥤ Type u := fun i => (F i).obj
-  let q : (∐ P) ⟶ G.obj := Sigma.desc fun i => (ι i).hom
+  let q : (∐ P) ⟶ G.obj := Limits.Sigma.desc fun i => (ι i).hom
   let R : Subfunctor G.obj := Subfunctor.range q
   let H : Sheaf J (Type u) :=
     ⟨(R.sheafify J).toFunctor, (isSheaf_iff_isSheaf_of_type J _).mpr
@@ -461,7 +463,7 @@ private theorem coproduct_binary_decomposition
   let Fr : R → C := fun j => F j.val
   let H := ∐ Fr
   let η : ∀ j : R, Fr j ⟶ H := Sigma.ι Fr
-  let m : H ⟶ G := Sigma.desc fun j : R => ι j.val
+  let m : H ⟶ G := Limits.Sigma.desc fun j : R => ι j.val
   have hm (j : R) : η j ≫ m = ι j.val := by simp [η, m]
   let δ (Z : C) (f : F i ⟶ Z) (g : H ⟶ Z) (j : I) : F j ⟶ Z :=
     if h : j = i then eqToHom (congrArg F h) ≫ f else η ⟨j, h⟩ ≫ g
@@ -500,7 +502,7 @@ private alias isOpenSubspace_range_of_presheaf_isOpenImmersion :=
   AlgebraicGeometry.Space.isOpenSubspace_range_of_isAlgebraicSpace
 
 private theorem isOpenImmersion_hom_of_isColimit_sheaf_cofan
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} (Y : I → AlgebraicSpaces B S hS) (Y₀ : AlgebraicSpaces B S hS)
     (ιY : ∀ i, Y i ⟶ Y₀)
     (hy : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj Y₀)
@@ -519,7 +521,7 @@ private theorem isOpenImmersion_hom_of_isColimit_sheaf_cofan
   exact coproductInl_isOpenImmersion B S hS _ _ _ _ _ hm
 
 private theorem isZariskiCover_range_of_isColimit_sheaf_cofan
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} (Y : I → AlgebraicSpaces B S hS) (Y₀ : AlgebraicSpaces B S hS)
     (ιY : ∀ i, Y i ⟶ Y₀)
     (hy : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj Y₀)
@@ -530,27 +532,27 @@ private theorem isZariskiCover_range_of_isColimit_sheaf_cofan
     (Y i).property _ (isOpenImmersion_hom_of_isColimit_sheaf_cofan B S hS Y Y₀ ιY hy i), ?_⟩
   have hsurj : Presheaf.IsLocallySurjective
       (BigFppfOver.topology B S hS)
-      (Sigma.desc fun i : I => (ιY i).hom) :=
+      (Limits.Sigma.desc fun i : I => (ιY i).hom) :=
     coproduct_locallySurjective (BigFppfOver.topology B S hS) _ _ hy
   let m : (∐ fun i : I => (Y i).obj) ⟶ ∐ fun i => (U i).toFunctor :=
-    Sigma.desc (fun i => Subfunctor.toRange (ιY i).hom ≫
+    Limits.Sigma.desc (fun i => Subfunctor.toRange (ιY i).hom ≫
       Sigma.ι (fun i => (U i).toFunctor) i)
-  have he : m ≫ (Sigma.desc fun i => (U i).ι) =
-      Sigma.desc (fun i : I => (ιY i).hom) := by
+  have he : m ≫ (Limits.Sigma.desc fun i => (U i).ι) =
+      Limits.Sigma.desc (fun i : I => (ιY i).hom) := by
     apply Sigma.hom_ext
     intro i
     simp [m, U]
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _ he
 
 private theorem isClosedImmersion_pullback_snd_range_of_isPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y X₀ Y₀ : AlgebraicSpaces B S hS} (f : X ⟶ Y) (ιX : X ⟶ X₀) (ιY : Y ⟶ Y₀)
     (g : X₀ ⟶ Y₀) (hs : IsPullback ιX.hom f.hom g.hom ιY.hom)
     (hopen : IsOpenImmersion B S hS ιY.hom) (hf : IsClosedImmersion B S hS f.hom) :
     IsClosedImmersion B S hS (pullback.snd g.hom (Subfunctor.range ιY.hom).ι) := by
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   let : Q.RespectsIso := MorphismProperty.relative_respectsIso _
   have hc : Q (pullback.snd g.hom ιY.hom) :=
@@ -570,7 +572,7 @@ private theorem isClosedImmersion_pullback_snd_range_of_isPullback
   exact (Q.cancel_right_of_respectsIso _ e.hom).mpr hc
 
 private theorem closedImmersion_preserved_by_finite_coproducts
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ∀ (n : ℕ)
       (X Y : Fin n → AlgebraicSpaces B S hS)
       (f : ∀ i, X i ⟶ Y i)
@@ -615,44 +617,44 @@ private theorem closedImmersion_preserved_by_finite_coproducts
     (hf i.down)
 
 private theorem isClosedImmersion_le_monomorphisms :
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      MorphismProperty.monomorphisms Scheme.{u} :=
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} :=
   fun _ _ z (_ : _root_.AlgebraicGeometry.IsClosedImmersion z) => inferInstanceAs (Mono z)
 
 private theorem inverseImage_isClosedImmersion_le_isAffineHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤ (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
   fun _ _ z (_ : _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map z)) =>
     inferInstanceAs (_root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map z))
 
 private theorem quasiCompact_toScheme_map_inclusion_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T T' : BigAffineFppf B S hS} (g : T' ⟶ T) :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map g)) := by
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map g)) := by
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj T)) := T.property
-  have hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj T')) := T'.property
   have hqaff : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
     ((BigAffineFppf.inclusion B S hS).map g)) := inferInstance
   infer_instance
 
 private theorem isClosedImmersion_toScheme_map_of_iso_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U V : BigFppfOver B S hS}
     (e : P ≅ yoneda.obj U) (w : U ⟶ V)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (e.hom ≫ yoneda.map w)) :
     _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map w) := by
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
   have : Q.RespectsIso := MorphismProperty.relative_respectsIso _
   exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
@@ -683,11 +685,11 @@ identified with `X` by
 needs no fpqc sheaf condition. -/
 @[sga "3 IV 6.4.1" "special case"]
 private theorem closedImmersion_descends_affine_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T T' : BigAffineFppf B S hS)
     (g : T' ⟶ T)
-    (hgFlat : Flat ((BigAffineFppf.toScheme B S hS).map g))
-    (hgSurjective : Surjective ((BigAffineFppf.toScheme B S hS).map g))
+    (hgFlat : AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map g))
+    (hgSurjective : AlgebraicGeometry.Surjective ((BigAffineFppf.toScheme B S hS).map g))
     (X : AlgebraicSpaces B S hS)
     (f : X ⟶ schemeSpace
       ((BigAffineFppf.inclusion B S hS).obj T))
@@ -698,7 +700,7 @@ private theorem closedImmersion_descends_affine_fpqc
     IsClosedImmersion B S hS f.hom := by
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
   have hQiso : Q.RespectsIso := MorphismProperty.relative_respectsIso _
   -- name the morphism with the represented presheaf as its target, so that the identity of
@@ -707,13 +709,13 @@ private theorem closedImmersion_descends_affine_fpqc
       f₀ = f.hom := ⟨f.hom, rfl⟩
   rw [← hf₀]
   -- the chart, with both ends affine
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj T)) := T.property
-  have hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj T')) := T'.property
-  have hqs : Surjective ((BigFppfOver.toScheme B S hS).map
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map g)) := hgSurjective
-  have hqf : Flat ((BigFppfOver.toScheme B S hS).map
+  have hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map g)) := hgFlat
   have hqc := quasiCompact_toScheme_map_inclusion_map B S hS g
   -- the datum is a closed immersion, hence an affine morphism
@@ -740,7 +742,7 @@ private theorem closedImmersion_descends_affine_fpqc
   have hiCI : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map i) :=
     MorphismProperty.of_isPullback_of_descendsAlong csq.flip
-      (show (@Surjective.{u} ⊓ @Flat.{u} ⊓ @QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (show (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map g)) from
         ⟨⟨hqs, hqf⟩, hqc⟩)
       (isClosedImmersion_toScheme_map_of_iso_comp B S hS e w (by rwa [he]))
@@ -757,7 +759,7 @@ algebraic spaces over `S`: such a morphism is a closed immersion exactly when it
 to every member of some fpqc covering of its target is one. -/
 @[stacks 0420, sga "3 IV 6.4.1" "(N')"]
 theorem isClosedImmersion_isLocalAtTarget_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty.IsLocalAtTarget
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => IsClosedImmersion B S hS f.hom)
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
@@ -769,3 +771,4 @@ theorem isClosedImmersion_isLocalAtTarget_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

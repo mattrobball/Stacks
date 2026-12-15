@@ -119,9 +119,10 @@ the module at two objects of `𝒳` produced by two different chosen quasi-inver
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -129,7 +130,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Clause (a) of the forward direction of Stacks 06WK**, at the module universe `m`: every
 module quasi-coherent on the inherited fppf site of `𝒳` (Stacks 06WG) is locally quasi-coherent
@@ -163,9 +164,9 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- **The functorial spelling of equation 075K on modules is the one with a 1-morphism folded
 in, at the identity 1-morphism.** The value of `AlgebraicGeometry.Space.moduleRestriction` at an
@@ -179,7 +180,7 @@ theorem moduleRestriction_obj_eq_etaleRestrictedModuleInverseImage
     (ℱ : inheritedEtaleModules B S hS p hp) :
     (moduleRestriction.{u, v, w, m} B S hS X p hp e).obj ℱ =
       etaleRestrictedModuleInverseImage B S hS p p hp hp e (𝟭 𝒳)
-        (Functor.IsFibredOneMorphism.id p) ℱ :=
+        (CategoryTheory.Functor.IsFibredOneMorphism.id p) ℱ :=
   rfl
 
 /-- **Stacks 0GQC for the functorial restriction.** Let `𝒳 ⥤ (Sch/S)_{fppf}` be a category
@@ -254,3 +255,4 @@ theorem isEquivalence_quasicoherentRestriction_of_forallIsLocallyQuasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

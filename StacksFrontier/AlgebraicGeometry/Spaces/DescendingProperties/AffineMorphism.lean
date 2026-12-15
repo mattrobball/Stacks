@@ -53,13 +53,15 @@ then `f_i` is affine for some `i ≥ 0`.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the second factor of a fibre product -/
 
@@ -71,7 +73,7 @@ variable {C : Type*} [Category C] [HasPullbacks C]
 `y : Y ⟶ Z` and a morphism `f : X ⟶ Y` over `Z`, the induced morphism
 `A ×_Z X ⟶ A ×_Z Y` of fibre products with common first factor `b : A ⟶ Z`. -/
 noncomputable def baseChangeSnd {A Z X Y : C} (b : A ⟶ Z) {x : X ⟶ Z} {y : Y ⟶ Z}
-    (f : X ⟶ Y) (hf : f ≫ y = x) : pullback b x ⟶ pullback b y :=
+    (f : X ⟶ Y) (hf : f ≫ y = x) : Limits.pullback b x ⟶ Limits.pullback b y :=
   pullback.lift (pullback.fst b x) (pullback.snd b x ≫ f)
     (by rw [Category.assoc, hf, pullback.condition])
 
@@ -113,7 +115,7 @@ end BaseChangeSnd
 
 /-! ### A morphism between affine algebraic spaces -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -137,7 +139,7 @@ theorem isAffineSpace_source_of_isAffineHom {F G : (BigFppfOver B S hS)ᵒᵖ �
 
 namespace MorphismDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-! ### The stages of a base change of a fixed space over the distinguished stage -/
@@ -198,14 +200,14 @@ theorem stagesBaseChangeDescentSituation_system_obj
     (hT : IsAlgebraicSpace B S hS T) (hTqc : IsQuasiCompactSpace B S hS T)
     (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T) (j : D.Stages) :
     (D.stagesBaseChangeDescentSituation t hT hTqc hTqs).system.obj (op j) =
-      pullback (D.baseAtToInitial j.val j.property) t := rfl
+      Limits.pullback (D.baseAtToInitial j.val j.property) t := rfl
 
 @[simp]
 theorem stagesBaseChangeDescentSituation_limitCone_pt
     (hT : IsAlgebraicSpace B S hS T) (hTqc : IsQuasiCompactSpace B S hS T)
     (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T) :
     (D.stagesBaseChangeDescentSituation t hT hTqc hTqs).limitCone.pt =
-      pullback (limit.π D.base (op D.initial)) t := rfl
+      Limits.pullback (limit.π D.base (op D.initial)) t := rfl
 
 end BaseChangeSituation
 
@@ -216,7 +218,7 @@ section Chart
 variable {V₀ : BigFppfOver B S hS} (v : yoneda.obj V₀ ⟶ D.target₀)
 
 /-- The space `T = X₀ ×_{Y₀} V₀` cut out of the source by an étale chart of the target. -/
-noncomputable abbrev chartSource : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := pullback D.map₀ v
+noncomputable abbrev chartSource : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := Limits.pullback D.map₀ v
 
 /-- The projection `X₀ ×_{Y₀} V₀ ⟶ V₀` is a morphism over the distinguished stage `B₀`. -/
 theorem chart_snd_comp :
@@ -248,8 +250,8 @@ theorem mapAt_eq_baseChangeSnd (i : I) (hi : D.initial ≤ i) :
 system of bases is small for the site and `V₀` is affine, then the base change `B ×_{B₀} V₀` is
 an affine algebraic space. -/
 theorem isAffineSpace_limitChartTarget (hb : IsSiteSmall B S hS D.base)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)) :
-    IsAffineSpace B S hS (pullback (limit.π D.base (op D.initial)) ((v ≫ D.targetToBase))) := by
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)) :
+    IsAffineSpace B S hS (Limits.pullback (limit.π D.base (op D.initial)) ((v ≫ D.targetToBase))) := by
   obtain ⟨W, p, q, hpb⟩ :=
     D.isAffineHom_limit_π_initial hb ⟨V₀, hV₀⟩ (v ≫ D.targetToBase)
   exact ⟨W.obj, W.property, ⟨hpb.isoPullback.symm⟩⟩
@@ -258,10 +260,10 @@ theorem isAffineSpace_limitChartTarget (hb : IsSiteSmall B S hS D.base)
 of bases is small for the site, `V₀` is affine and `f` is affine, then
 `B ×_{B₀} (X₀ ×_{Y₀} V₀)` is an affine algebraic space. -/
 theorem isAffineSpace_limitBaseChange_of_isAffineHom_mapLimit (hb : IsSiteSmall B S hS D.base)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (hf : IsAffineHom B S hS D.mapLimit) :
     IsAffineSpace B S hS
-      (pullback (limit.π D.base (op D.initial)) (pullback.fst D.map₀ v ≫ D.sourceToBase)) :=
+      (Limits.pullback (limit.π D.base (op D.initial)) (pullback.fst D.map₀ v ≫ D.sourceToBase)) :=
   isAffineSpace_source_of_isAffineHom
     (isAffineHom_of_isPullback
       (D.isPullback_chartSquare v (limit.π D.base (op D.initial))) hf)
@@ -270,18 +272,18 @@ theorem isAffineSpace_limitBaseChange_of_isAffineHom_mapLimit (hb : IsSiteSmall 
 /-- If `v : V₀ ⟶ Y₀` is surjective and étale with `V₀` affine, and the base change
 `B_i ×_{B₀} (X₀ ×_{Y₀} V₀)` is an affine algebraic space, then `f_i` is affine. -/
 theorem isAffineHom_mapAt_of_isAffineSpace_baseChange
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
-    (hvSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hvSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v)
     (hvEtale : IsEtale B S hS v) (i : I) (hi : D.initial ≤ i)
     (haff : IsAffineSpace B S hS
-      (pullback (D.baseAtToInitial i hi) (pullback.fst D.map₀ v ≫ D.sourceToBase))) :
+      (Limits.pullback (D.baseAtToInitial i hi) (pullback.fst D.map₀ v ≫ D.sourceToBase))) :
     IsAffineHom B S hS (D.mapAt i hi) := by
   set a := D.baseAtToInitial i hi
   obtain ⟨W, p, q, hpb⟩ := D.transition_affine (homOfLE hi).op ⟨V₀, hV₀⟩ (v ≫ D.targetToBase)
-  let eV : pullback a (v ≫ D.targetToBase) ≅ yoneda.obj W.obj := hpb.isoPullback.symm
-  let g : yoneda.obj W.obj ⟶ pullback a D.targetToBase := eV.inv ≫ baseChangeSnd a v rfl
-  let w : pullback a (pullback.fst D.map₀ v ≫ D.sourceToBase) ⟶ yoneda.obj W.obj :=
+  let eV : Limits.pullback a (v ≫ D.targetToBase) ≅ yoneda.obj W.obj := hpb.isoPullback.symm
+  let g : yoneda.obj W.obj ⟶ Limits.pullback a D.targetToBase := eV.inv ≫ baseChangeSnd a v rfl
+  let w : Limits.pullback a (pullback.fst D.map₀ v ≫ D.sourceToBase) ⟶ yoneda.obj W.obj :=
     baseChangeSnd a (pullback.snd D.map₀ v) (D.chart_snd_comp v) ≫ eV.hom
   have hsq : IsPullback (baseChangeSnd a (pullback.fst D.map₀ v) rfl) w
       (baseChangeSnd a D.map₀ D.map₀_over) g := by
@@ -294,7 +296,7 @@ theorem isAffineHom_mapAt_of_isAffineSpace_baseChange
       (baseChangeSnd a v rfl) v (pullback.snd a D.targetToBase) :=
     isPullback_baseChangeSnd a v rfl
   have hgSurj : IsSurjective B S hS g := by
-    let P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     have _ : P.presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange P
@@ -370,3 +372,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

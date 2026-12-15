@@ -40,19 +40,21 @@ instantiates both.
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry.FourierMukaiKernelObj
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S S₁ : Scheme.{u}}
+variable {S S₁ : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0G0F]: the category of Fourier-Mukai kernels over `S`.** Its objects are the
 proper smooth schemes over `S` (`AlgebraicGeometry.FourierMukaiKernelObj`), its morphisms from `X`
@@ -116,3 +118,4 @@ theorem baseChangeFunctor_map_mk (s : S₁ ⟶ S) {X Y : FourierMukaiKernelObj S
 end AlgebraicGeometry.FourierMukaiKernelObj
 
 end
+end Stacks

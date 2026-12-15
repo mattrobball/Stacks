@@ -94,9 +94,10 @@ The bookkeeping that is left is the two `HomologicalComplex.cyclesIsoSc'`, which
   equation belongs to.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
@@ -111,6 +112,7 @@ private theorem CategoryTheory.comp_id_mid {D : Type*} [Category D] {X Y Z : D} 
   rw [h, Category.id_comp]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
   [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -179,7 +181,7 @@ theorem coreLHS_step2 (n : ℤ) (Y : CochainComplex A ℤ) :
         (homDerivedLiftForgetIsoMid_inv_app A K _)).trans
       ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_id _)
   refine (coreLHS_step1 A K n _).trans ?_
-  refine Eq.trans (comp_id_mid _ _ hid) ?_
+  refine Eq.trans (CategoryTheory.comp_id_mid _ _ hid) ?_
   refine Eq.trans (congrArg (fun t => t ≫ _)
     (homologyMap_homEvaluationDerivedIso_inv_app A K n Y)) ?_
   refine Eq.trans (congrArg (fun t => _ ≫ t)
@@ -191,8 +193,9 @@ theorem coreLHS_step2 (n : ℤ) (Y : CochainComplex A ℤ) :
         (homologyFunctorFactorsh_hom_app_comp
           ((homEvaluationComplexFunctor A K).obj Y) n))).trans
       (Category.assoc _ _ _))) ?_
-  exact comp_cancel_mid' _ _ _ h4
+  exact CategoryTheory.comp_cancel_mid' _ _ _ h4
 
 end CochainComplex
 
 end
+end Stacks

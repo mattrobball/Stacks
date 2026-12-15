@@ -57,15 +57,17 @@ descent along the section.
 * [Stacks Project, Tag 0DN8](https://stacks.math.columbia.edu/tag/0DN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity 1-morphism of an algebraic stack over `S` is smooth.** A smooth presentation
 of `𝒳` by an algebraic space `V`, surjective on objects, is a diagram of Stacks 06FM over `𝟙 𝒳`
@@ -110,3 +112,4 @@ theorem isSurjective_and_isSmooth_of_isGerbeOver {𝒳 𝒴 : Stack.AlgebraicSta
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

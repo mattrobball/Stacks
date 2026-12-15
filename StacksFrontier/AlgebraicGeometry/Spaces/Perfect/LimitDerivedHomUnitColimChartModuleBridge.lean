@@ -112,15 +112,17 @@ over the factor instead.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z : AlgebraicSpaces B S hS}
 
@@ -131,12 +133,12 @@ section both sides reindex along the same arrow of the model. -/
 theorem moduleSheafFunctor_map_spacesEtaleModelChartModules_map (W : AlgebraicSpaces B S hS)
     {M N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS W))} (ψ : M ⟶ N) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map
         ((spacesEtaleModelChartModules B S hS W).map ψ) =
       (spacesEtaleModelChartRestriction B S hS W).map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS W))).map ψ) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-! ### From the set spelling of the cocycle to the module spelling, one factor at a time -/
 
@@ -148,20 +150,20 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₁ (f : X
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
           ((smallModelBaseChangeRestrictionComp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS X))).obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
       (spacesEtaleModelChartDirectImageIso B S hS g).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Y))).obj
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
             ((spacesEtaleModelChartDirectImageIso B S hS f).hom.app
-              ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+              ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
                 (spacesEtaleModelStructureSheaf B S hS X))).obj M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   rw [moduleSheafFunctor_map_spacesEtaleModelChartModulesPushforwardIso_hom_app B S hS (f ≫ g)
     M]
@@ -176,19 +178,19 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₂ (f : X
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
           ((smallModelBaseChangeRestrictionComp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS X))).obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
       (spacesEtaleModelChartDirectImageIso B S hS g).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Y))).obj
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   rw [moduleSheafFunctor_map_spacesEtaleModelChartModulesPushforwardIso_hom_app B S hS f M]
   exact moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₁ B S hS f g M
@@ -200,20 +202,20 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₃ (f : X
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Z))).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
       (spacesEtaleModelChartDirectImageIso B S hS g).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Y))).obj
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   rw [moduleSheafFunctor_map_spacesEtaleModelPushforwardComp_hom_app]
   exact moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₂ B S hS f g M
@@ -224,19 +226,19 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₄ (f : X
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Z))).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   rw [moduleSheafFunctor_map_spacesEtaleModelChartModulesPushforwardIso_hom_app B S hS g
     ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)]
@@ -250,19 +252,19 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₅ (f : X
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS Z))).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforward B S hS g).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   rw [moduleSheafFunctor_map_modulePushforward_map_geometric]
   exact moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₄ B S hS f g M
@@ -273,22 +275,22 @@ composition comparison of Stacks 03LU is still read on sheaves of sets. -/
 theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₆ (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModules B S hS Z).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforward B S hS g).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   refine (congrArg (fun t ↦ t ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M))
     (moduleSheafFunctor_map_spacesEtaleModelChartModules_map B S hS Z
       ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M))).trans
@@ -305,22 +307,22 @@ implementation notes. -/
 theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModules B S hS Z).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforward B S hS g).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforwardCompIso B S hS f g).hom.app
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
-  refine Sheaf.hom_ext_sections fun W s ↦ ?_
-  refine (congrArg (fun n ↦ (Sheaf.sectionsFunctor _ W).map n s)
+  refine CategoryTheory.Sheaf.hom_ext_sections fun W s ↦ ?_
+  refine (congrArg (fun n ↦ (CategoryTheory.Sheaf.sectionsFunctor _ W).map n s)
     (moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_step₆ B S hS f g M)).trans ?_
   exact (modulePushforwardCompIso_hom_app_val_app B S hS f g
     ((spacesEtaleModelChartModules B S hS X).obj M) W _).symm
@@ -331,11 +333,11 @@ side a single image of a composite of morphisms of modules, which is the form
 theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((spacesEtaleModelChartModules B S hS Z).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M) ≫
           (spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M) ≫
           (modulePushforward B S hS g).map
@@ -344,7 +346,7 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_comp (f : X �
               ((spacesEtaleModelChartModules B S hS X).obj M)) := by
   refine (CategoryTheory.Functor.map_comp _ _ _).trans
     ((moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle B S hS f g M).trans
-      ((congrArg (fun t ↦ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      ((congrArg (fun t ↦ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
               ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫ t)
           (CategoryTheory.Functor.map_comp _ _ _).symm).trans
@@ -363,12 +365,12 @@ theorem comp_eq_of_moduleSheafFunctor_sections (W : AlgebraicSpaces B S hS)
     {M N P Q R : Modules.{u, u} B S hS W.obj W.property} (a : M ⟶ N) (b : N ⟶ P) (c : M ⟶ Q)
     (d : Q ⟶ R) (e : R ⟶ P)
     (h : ∀ (V : (SmallEtale B S hS W.obj)ᵒᵖ)
-      (x : ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).obj M).obj.obj V),
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map a ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map b).hom.app V x =
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map d ≫
-              (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map e).hom.app V x) :
+      (x : ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).obj M).obj.obj V),
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map a ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map b).hom.app V x =
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map d ≫
+              (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map e).hom.app V x) :
     a ≫ b = c ≫ d ≫ e :=
   Stacks.SheafOfModules.comp_eq_of_forall_val_app_apply a b c (d ≫ e) fun V x ↦ h V x
 
@@ -381,27 +383,28 @@ theorem moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle_sections (f : 
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X)))
     (V : (SmallEtale B S hS Z.obj)ᵒᵖ)
-    (x : ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
+    (x : ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
       ((spacesEtaleModelChartModules B S hS Z).obj
         (((spacesEtaleModelHom B S hS f).pushforwardTopos ⋙
         (spacesEtaleModelHom B S hS g).pushforwardTopos).obj M))).obj.obj V) :
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModules B S hS Z).map
             ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g)).hom.app M)).hom.app V x =
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
           ((spacesEtaleModelChartModulesPushforwardIso B S hS g).hom.app
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforward B S hS g).map
               ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M)) ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
             ((modulePushforwardCompIso B S hS f g).hom.app
               ((spacesEtaleModelChartModules B S hS X).obj M))).hom.app V x :=
-  Sheaf.hom_congr_app_apply
+  CategoryTheory.Sheaf.hom_congr_app_apply
     (moduleSheafFunctor_map_chartModulesPushforwardIso_cocycle B S hS f g M) V x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

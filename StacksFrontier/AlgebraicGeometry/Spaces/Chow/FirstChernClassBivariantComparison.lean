@@ -46,13 +46,15 @@ bivariant class characterized by the relation of Stacks 0ERY) as an equality in 
 * [Stacks Project, Tag 0EQT](https://stacks.math.columbia.edu/tag/0EQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -144,7 +146,7 @@ theorem chernCap_one_eq_firstChernBivariantClass_cap
     chowGroupProperPushforward_chowClass]
   refine congrArg (DirectSum.of (fun k => chowGroup.{u + 1} D (g ≫ sX) hY' k) (k - 1))
     (chowClass_eq_of_chowClassCanonical_eq D (g ≫ sX) hY' ?_)
-  let q : (⟨pullback (𝟙 X) g, hX'.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
+  let q : (⟨Limits.pullback (𝟙 X) g, hX'.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
       ⟨Y', hY'.1⟩ := ObjectProperty.homMk (pullback.snd (𝟙 X) g)
   let gY : (⟨Y', hY'.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨X, hX.1⟩ :=
     ObjectProperty.homMk g
@@ -184,3 +186,4 @@ theorem chernCap_one_eq_firstChernBivariantClass_cap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

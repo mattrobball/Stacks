@@ -82,38 +82,40 @@ three steps are:
 * [Stacks Project, Tag 0DMX](https://stacks.math.columbia.edu/tag/0DMX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Descent
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
-    (A' : Type u) [CommRing A'] [Algebra k A'] (hA' : B.Contains (Spec (.of A')))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
+    (A' : Type u) [CommRing A'] [Algebra k A'] (hA' : B.Contains (AlgebraicGeometry.Spec (.of A')))
 
 variable {k B hS}
 
 /-- The structure morphism of an object of the big fppf site over `Spec k` to the terminal object
 of the slice, which is the base read as an object over itself. -/
-def siteToBase (U : BigFppfOver B (Spec (.of k)) hS) : U ⟶ Over.mk (𝟙 (B.obj hS)) :=
+def siteToBase (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS) : U ⟶ Over.mk (𝟙 (B.obj hS)) :=
   Over.homMk U.hom (by simp)
 
 /-- The structure morphism of a representable presheaf to the representable presheaf of the
 terminal object of the slice is the Yoneda image of `AlgebraicGeometry.Space.siteToBase`:  there
 is only one morphism to that presheaf. -/
-theorem toYonedaMkId_yoneda_obj (U : BigFppfOver B (Spec (.of k)) hS) :
-    OverShriek.toYonedaMkId (yoneda.obj U) = yoneda.map (siteToBase U) := by
+theorem toYonedaMkId_yoneda_obj (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS) :
+    CategoryTheory.OverShriek.toYonedaMkId (yoneda.obj U) = yoneda.map (siteToBase U) := by
   ext W x
-  exact (OverShriek.subsingleton_yoneda_obj_mkId W).elim _ _
+  exact (CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId W).elim _ _
 
 variable (k B hS)
 
@@ -123,21 +125,21 @@ fibre products, so the presheaf fibre product is represented by the fibre produc
 site objects, whose underlying scheme is `Spec A' ×_{Spec k} Spec k'`;  that is
 `Spec (A' ⊗_k k')` by `AlgebraicGeometry.pullbackSpecIso`. -/
 def pointsPullbackSpecHomeomorph (k' : Type u) [Field k'] [Algebra k k']
-    (hk' : B.Contains (Spec (.of k'))) :
-    points B (Spec (.of k)) hS
-        (pullback (yoneda.map (siteToBase (specSiteObject k B hS A' hA')))
+    (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) :
+    points B (AlgebraicGeometry.Spec (.of k)) hS
+        (Limits.pullback (yoneda.map (siteToBase (specSiteObject k B hS A' hA')))
           (yoneda.map (siteToBase (Over.mk (specMapOfExtension B k hS k' hk'))))) ≃ₜ
       PrimeSpectrum (A' ⊗[k] k') :=
-  have := preservesLimitsOfShape_walkingCospan_toScheme B (Spec (.of k)) hS
-  (pointsHomeomorphOfIso B (Spec (.of k)) hS
-      (PreservesPullback.iso (yoneda (C := BigFppfOver B (Spec (.of k)) hS))
+  have := preservesLimitsOfShape_walkingCospan_toScheme B (AlgebraicGeometry.Spec (.of k)) hS
+  (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of k)) hS
+      (PreservesPullback.iso (yoneda (C := BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS))
         (siteToBase (specSiteObject k B hS A' hA'))
         (siteToBase (Over.mk (specMapOfExtension B k hS k' hk')))).symm).trans
-    ((schemePointsHomeomorph B (Spec (.of k)) hS _).trans
-      ((Scheme.homeoOfIso (PreservesPullback.iso (BigFppfOver.toScheme B (Spec (.of k)) hS)
+    ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of k)) hS _).trans
+      ((AlgebraicGeometry.Scheme.homeoOfIso (PreservesPullback.iso (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS)
           (siteToBase (specSiteObject k B hS A' hA'))
           (siteToBase (Over.mk (specMapOfExtension B k hS k' hk'))))).trans
-        (Scheme.homeoOfIso (pullbackSpecIso k A' k'))))
+        (AlgebraicGeometry.Scheme.homeoOfIso (AlgebraicGeometry.pullbackSpecIso k A' k'))))
 
 include hX
 
@@ -147,15 +149,15 @@ definition of geometric connectedness at the trivial extension `k/k`, whose site
 identity and whose base change is therefore `X` itself. -/
 theorem connectedSpace_points_of_isGeometricallyConnected
     (hconn : IsGeometricallyConnected B k hS X) :
-    ConnectedSpace (points B (Spec (.of k)) hS X) := by
+    ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hS X) := by
   have hid : fieldExtensionMap B k k hS hS = 𝟙 (B.obj hS) := by
     apply B.inclusion.map_injective
     rw [map_fieldExtensionMap, CategoryTheory.Functor.map_id]
-    change Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 _
     simp
   have h := hconn k hS
   rw [hid] at h
-  exact connectedSpace_points_of_iso B (Spec (.of k)) hS
+  exact connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of k)) hS
     (((Functor.whiskeringLeft (Over (B.obj hS))ᵒᵖ (Over (B.obj hS))ᵒᵖ (Type u)).mapIso
       (NatIso.op (Over.mapId (B.obj hS)).symm)).app X) h
 
@@ -176,49 +178,49 @@ which is connected, and its target is `Spec (A' ⊗_k k')` by
 theorem connectedSpace_primeSpectrum_tensorProduct_of_isGeometricallyConnected
     [Subsingleton (PrimeSpectrum A')]
     (hconn : IsGeometricallyConnected B k hS X)
-    (e : globalFunctions B (Spec (.of k)) hS X ≃ₐ[k] A')
-    (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (Spec (.of k'))) :
+    (e : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ≃ₐ[k] A')
+    (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) :
     ConnectedSpace (PrimeSpectrum (A' ⊗[k] k')) := by
   set T := specSiteObject k B hS A' hA' with hT
   set a := specMapOfExtension B k hS k' hk' with ha
   set p : X ⟶ yoneda.obj T :=
     toSpecOfAlgHom k B hS ⟨X, hX⟩ A' hA' e.symm.toAlgHom with hp
   -- the point space of the base change of `X` to `k'`, read over `Spec k`, is connected
-  have hXk' : ConnectedSpace (points B (Spec (.of k')) hk'
-      ((OverShriek.relocalizeRestrict a).obj X)) := by
+  have hXk' : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k')) hk'
+      ((CategoryTheory.OverShriek.relocalizeRestrict a).obj X)) := by
     rw [ha, specMapOfExtension_eq_fieldExtensionMap B k hS k' hk']
     exact hconn k' hk'
-  have hRX : IsAlgebraicSpace B (Spec (.of k')) hk' ((OverShriek.relocalizeRestrict a).obj X) :=
-    isAlgebraicSpace_relocalizeRestrict B (Spec (.of k')) (Spec (.of k)) hk' hS a X hX
-  have hhX := relocalizedPointsHomeo B (Spec (.of k')) (Spec (.of k)) hk' hS a
-    ((OverShriek.relocalizeRestrict a).obj X) hRX
-  have hΛX : ConnectedSpace (points B (Spec (.of k)) hS
-      ((OverShriek.relocalizePresheafFunctor a).obj
-        ((OverShriek.relocalizeRestrict a).obj X))) :=
+  have hRX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k')) hk' ((CategoryTheory.OverShriek.relocalizeRestrict a).obj X) :=
+    isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of k')) (AlgebraicGeometry.Spec (.of k)) hk' hS a X hX
+  have hhX := relocalizedPointsHomeo B (AlgebraicGeometry.Spec (.of k')) (AlgebraicGeometry.Spec (.of k)) hk' hS a
+    ((CategoryTheory.OverShriek.relocalizeRestrict a).obj X) hRX
+  have hΛX : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hS
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj
+        ((CategoryTheory.OverShriek.relocalizeRestrict a).obj X))) :=
     hhX.surjective.connectedSpace hhX.continuous
   -- `|X|` is nonempty, and `|Spec A'|` is a single point, so `p` is surjective on points
-  have hne : Nonempty (points B (Spec (.of k)) hS X) :=
-    ⟨pointsMap B (Spec (.of k)) hS _ (OverShriek.relocalizeRestrictCounit a X)
+  have hne : Nonempty (points B (AlgebraicGeometry.Spec (.of k)) hS X) :=
+    ⟨pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (CategoryTheory.OverShriek.relocalizeRestrictCounit a X)
       (Classical.choice hΛX.toNonempty)⟩
-  have hTsub : Subsingleton (points B (Spec (.of k)) hS (yoneda.obj T)) :=
-    have : Subsingleton ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj T) :=
+  have hTsub : Subsingleton (points B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj T)) :=
+    have : Subsingleton ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj T) :=
       ⟨fun x y => Subsingleton.elim (α := PrimeSpectrum A') x y⟩
-    (schemePointsHomeomorph B (Spec (.of k)) hS T).injective.subsingleton
-  have hpsurj : Function.Surjective (pointsMap B (Spec (.of k)) hS X p) :=
+    (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of k)) hS T).injective.subsingleton
+  have hpsurj : Function.Surjective (pointsMap B (AlgebraicGeometry.Spec (.of k)) hS X p) :=
     fun _ => ⟨Classical.choice hne, Subsingleton.elim _ _⟩
   -- Tag 03MH: the base change of `p` along `Spec k' ⟶ Spec k` is surjective on points
-  have husurj := surjective_pointsMap_of_isPullback B (Spec (.of k)) hS
-    (OverShriek.isPullback_map_relocalizeRestrictCounit a p) hpsurj
-  have hΛY : ConnectedSpace (points B (Spec (.of k)) hS
-      ((OverShriek.relocalizePresheafFunctor a).obj
-        ((OverShriek.relocalizeRestrict a).obj (yoneda.obj T)))) :=
-    husurj.connectedSpace (continuous_pointsMap B (Spec (.of k)) hS _)
+  have husurj := surjective_pointsMap_of_isPullback B (AlgebraicGeometry.Spec (.of k)) hS
+    (CategoryTheory.OverShriek.isPullback_map_relocalizeRestrictCounit a p) hpsurj
+  have hΛY : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hS
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj
+        ((CategoryTheory.OverShriek.relocalizeRestrict a).obj (yoneda.obj T)))) :=
+    husurj.connectedSpace (continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _)
   -- and its target is the spectrum of `A' ⊗_k k'`
-  have hc := OverShriek.isPullback_relocalizeRestrictCounit a (yoneda.obj T)
-    OverShriek.subsingleton_yoneda_obj_mkId (OverShriek.toYonedaMkId (yoneda.obj T))
-    (OverShriek.toYonedaMkId (yoneda.obj (Over.mk a)))
+  have hc := CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit a (yoneda.obj T)
+    CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId (CategoryTheory.OverShriek.toYonedaMkId (yoneda.obj T))
+    (CategoryTheory.OverShriek.toYonedaMkId (yoneda.obj (Over.mk a)))
   rw [toYonedaMkId_yoneda_obj T, toYonedaMkId_yoneda_obj (Over.mk a)] at hc
-  have hfin := (pointsHomeomorphOfIso B (Spec (.of k)) hS hc.isoPullback).trans
+  have hfin := (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of k)) hS hc.isoPullback).trans
     (pointsPullbackSpecHomeomorph k B hS A' hA' k' hk')
   exact hfin.surjective.connectedSpace hfin.continuous
 
@@ -228,9 +230,9 @@ section Tag0DMY
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 include hX
@@ -249,57 +251,57 @@ descent step
 applied to the extension `A'/k` itself makes `|Spec (A' ⊗_k A')|` connected, and a finite
 separable extension whose tensor square has connected spectrum is trivial
 (`Stacks.SeparableSelfTensor.bijective_algebraMap_of_connectedSpace`). -/
-theorem bijective_baseToGlobalFunctions_of_finite (hf : IsProper B (Spec (.of k)) hS f)
-    (hfin : Module.Finite k (globalFunctions B (Spec (.of k)) hS X))
+theorem bijective_baseToGlobalFunctions_of_finite (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hfin : Module.Finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X))
     (hgr : IsGeometricallyReduced k B hS X hX)
     (hconn : IsGeometricallyConnected B k hS X) :
     Function.Bijective (baseToGlobalFunctions k B hS X) := by
   classical
   obtain ⟨fac⟩ := nonempty_componentwiseArtinianFactorization_of_isProper_of_field k B hS X hX f hf
   -- the single connected component, and the identification of the global functions with it
-  have hXconn : ConnectedSpace (points B (Spec (.of k)) hS X) :=
+  have hXconn : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hS X) :=
     connectedSpace_points_of_isGeometricallyConnected k B hS X hconn
-  let _ : Unique (ConnectedComponents (points B (Spec (.of k)) hS X)) :=
+  let _ : Unique (_root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :=
     uniqueOfSubsingleton (Classical.arbitrary _)
-  let (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
-  let e₀ : globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
-      componentFunctions B (Spec (.of k)) hS X default :=
+  let (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := fac.factorAlgebra c
+  let e₀ : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ≃ₐ[k]
+      componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X default :=
     fac.equivalence.trans (AlgEquiv.ofCommutes
-      (RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
+      (RingEquiv.piUnique fun c => componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c)
       (fun _ => rfl))
   -- the factor is a finite separable field extension, and so are the global functions
   obtain ⟨hfield, -, hsep⟩ :=
     isSeparable_componentFunctions_of_finite k B hS X hX hfin hgr fac default
-  let _ : Field (componentFunctions B (Spec (.of k)) hS X default) := hfield.toField
-  let _ : Field (globalFunctions B (Spec (.of k)) hS X) :=
+  let _ : Field (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X default) := hfield.toField
+  let _ : Field (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
     (e₀.toRingEquiv.toMulEquiv.isField hfield).toField
-  have : Algebra.IsSeparable k (globalFunctions B (Spec (.of k)) hS X) :=
+  have : Algebra.IsSeparable k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
     AlgEquiv.Algebra.isSeparable e₀.symm
   -- a model of the global functions in the universe of the site
-  have : Small.{u} (globalFunctions B (Spec (.of k)) hS X) :=
-    Module.Finite.small (R := k) (M := globalFunctions B (Spec (.of k)) hS X)
-  let eA : Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) ≃ₐ[k]
-      globalFunctions B (Spec (.of k)) hS X :=
-    Shrink.algEquiv k (globalFunctions B (Spec (.of k)) hS X)
+  have : Small.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
+    Module.Finite.small (R := k) (M := globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)
+  let eA : Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) ≃ₐ[k]
+      globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X :=
+    Shrink.algEquiv k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)
   have := Module.Finite.of_surjective eA.symm.toAlgHom.toLinearMap eA.symm.surjective
-  have : Algebra.IsSeparable k (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) :=
+  have : Algebra.IsSeparable k (Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)) :=
     AlgEquiv.Algebra.isSeparable eA.symm
-  have hA' : B.Contains (Spec (.of (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)))) :=
+  have hA' : B.Contains (AlgebraicGeometry.Spec (.of (Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)))) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k _ hS
   -- the descent step at the extension `A'/k` itself
   have hconnSq := connectedSpace_primeSpectrum_tensorProduct_of_isGeometricallyConnected k B hS
-    X hX (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) hA' hconn eA.symm _ hA'
+    X hX (Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)) hA' hconn eA.symm _ hA'
   have hbij : Function.Bijective
-      (algebraMap k (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X))) :=
+      (algebraMap k (Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X))) :=
     Stacks.SeparableSelfTensor.bijective_algebraMap_of_connectedSpace k _ hconnSq
   -- transport back along the model
-  have hcomp : (baseToGlobalFunctions k B hS X : k → globalFunctions B (Spec (.of k)) hS X) =
-      eA ∘ algebraMap k (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) := by
+  have hcomp : (baseToGlobalFunctions k B hS X : k → globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) =
+      eA ∘ algebraMap k (Shrink.{u} (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)) := by
     rw [← algebraMap_globalFunctions k B hS X]
     funext x
     exact (eA.commutes x).symm
-  rw [show (baseToGlobalFunctions k B hS X : k → globalFunctions B (Spec (.of k)) hS X) =
+  rw [show (baseToGlobalFunctions k B hS X : k → globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) =
     _ from hcomp]
   exact eA.bijective.comp hbij
 
@@ -311,7 +313,7 @@ geometrically connected, every base change having an irreducible and so connecte
 and it is geometrically reduced, by the argument of Tag 0DMX — the base change to an algebraic
 closure of `k` is reduced, and reducedness there is geometric reducedness over `k`. -/
 theorem isGeometricallyReduced_and_isGeometricallyConnected_of_isGeometricallyIntegral
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X) (hint : IsGeometricallyIntegral B k hS X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X) (hint : IsGeometricallyIntegral B k hS X) :
     IsGeometricallyReduced k B hS X hX ∧ IsGeometricallyConnected B k hS X := by
   refine ⟨?_, ?_⟩
   · have hK := contains_specAlgebraicClosure B k hS
@@ -328,3 +330,4 @@ end Tag0DMY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

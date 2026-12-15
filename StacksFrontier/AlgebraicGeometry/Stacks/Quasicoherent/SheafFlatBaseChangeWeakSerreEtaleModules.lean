@@ -41,11 +41,13 @@ where it is proved here: a quasi-coherent module `𝒢` on `V_ét` is the associ
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ : Type*} [Category* C₀] {C₁ : Type*} [Category* C₁] {C₂ : Type*} [Category* C₂]
   {L : C₁ ⥤ C₂} {G : C₂ ⥤ C₁} (adj : L ⊣ G)
@@ -66,7 +68,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Mono
 
@@ -86,7 +88,7 @@ theorem mono_sheafifiedPullbackComparison_map {x y : 𝒳} (φ : x ⟶ y)
     (hflat : Flat (B.inclusion.map (p.map φ).left))
     {G G' : SheafOfModules.{u} (SmallEtale.structureSheaf E (p.obj y).left.obj
       (contains_base B E h S hS p y))} (m : G ⟶ G') [Mono m]
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) :
     Mono ((sheafifiedPullbackComparison B E h S hS p hp τ hτ φ).map m) := by
   let V := (p.obj y).left.obj
   let hV := contains_base B E h S hS p y
@@ -157,9 +159,9 @@ def sheafifiedRestrictModulePullbackComparisonNatTrans :
         sheafifiedPullbackComparison B E h S hS p hp (etaleTopology B)
           (etaleTopology_le_topology B) φ ⟶
       restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x :=
-  (PresheafOfModules.sheafificationAdjunction
+  (CategoryTheory.Adjunction.natTransOfHomEquivSymm (PresheafOfModules.sheafificationAdjunction
       (𝟙 (SmallEtale.structureSheaf E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj)).natTransOfHomEquivSymm
+        (contains_base B E h S hS p x)).obj)))
     (SheafOfModules.forget _ ⋙ restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B) y ⋙
         PresheafOfModules.pullback.{u} (smallEtaleStructureComparison B E h S hS p hp φ
@@ -194,7 +196,7 @@ and extensions (Stacks 06WM (3)). -/
 theorem isWeakSerreClass_isLocallyQuasicoherent :
     haveI := hasSheafify_etaleAssociatedTopology B S hS p hp
     haveI := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
-    (isLocallyQuasicoherent.{u, v, w, u} B E h S hS p hp).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (isLocallyQuasicoherent.{u, v, w, u} B E h S hS p hp)) := by
   have := hasSheafify_etaleAssociatedTopology B S hS p hp
   have := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
   have hk := isClosedUnderKernels_isLocallyQuasicoherent B E h S hS p hp
@@ -224,7 +226,7 @@ of the source by `AlgebraicGeometry.Stack.isIso_sheafifiedRestrictModulePullback
 theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange :
     haveI := hasSheafify_etaleAssociatedTopology B S hS p hp
     haveI := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B)))
       (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, u} B E h S hS p hp
@@ -232,7 +234,7 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange :
   have := hasSheafify_etaleAssociatedTopology B S hS p hp
   have := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
   let Q := isLocallyQuasicoherent.{u, v, w, u} B E h S hS p hp
-  have : Q.IsWeakSerreClass := isWeakSerreClass_isLocallyQuasicoherent B E h S hS p hp
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) := isWeakSerreClass_isLocallyQuasicoherent B E h S hS p hp
   let T : ∀ i : FlatArrowIndex B S hS p, _ := fun i =>
     restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp i.val.2.1 ⋙
       sheafifiedPullbackComparison B E h S hS p hp (etaleTopology B)
@@ -258,7 +260,7 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange :
       (etaleTopology_le_topology B) i.val.2.2 i.property _
       ((isLocallyQuasicoherent_iff B E h S hS p hp X).1 hX i.val.2.1)
       ((isLocallyQuasicoherent_iff B E h S hS p hp Y).1 hY i.val.2.1)
-  have hmain := ObjectProperty.isWeakSerreClass_isoLocus Q T R c hT
+  have hmain := CategoryTheory.ObjectProperty.isWeakSerreClass_isoLocus Q T R c hT
   convert hmain using 1
   funext F
   apply propext
@@ -275,3 +277,4 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange :
 end WeakSerre
 
 end AlgebraicGeometry.Stack
+end Stacks

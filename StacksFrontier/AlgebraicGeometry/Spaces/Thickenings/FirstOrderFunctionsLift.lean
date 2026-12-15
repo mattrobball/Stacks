@@ -128,118 +128,118 @@ end Stacks.Cohomology.GlobalSectionsZero
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
+attribute [local instance] Stacks.AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale Stacks.AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-! ### The sequence `0 → 𝓘 → 𝒪_X → i_*𝒪_Z → 0` -/
 
 /-- The structure sheaf of an algebraic space, as a sheaf of abelian groups. -/
-abbrev structureAddSheaf (X : AlgebraicSpaces B S hS) :
-    Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u} :=
-  (SheafOfModules.toSheaf (structureRingSheaf B S hS X)).obj
-    (SheafOfModules.unit (structureRingSheaf B S hS X))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.structureAddSheaf (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u} :=
+  (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj
+    (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 /-- The direct image `i_*𝒪_Z` of the structure sheaf of the closed member of a first-order
 thickening, as a sheaf of abelian groups on the small étale site of the ambient space: its
 sections over an étale chart `U` are the regular functions on `Z ×_X U`. -/
-abbrev thickeningRestrictStructureAddSheaf (hG : IsFirstOrderThickening B S hS X G) :
-    Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u} :=
-  (thickeningRestrictAddSheaf B S hS hG.1).obj
-    (structureAddSheaf B S hS (IsThickening.space B S hS hG.1))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.thickeningRestrictStructureAddSheaf (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u} :=
+  (Stacks.AlgebraicGeometry.Space.thickeningRestrictAddSheaf B S hS hG.1).obj
+    (Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1))
 
 /-- The inclusion `𝓘 ⟶ 𝒪_X` of the defining ideal sheaf. -/
-def thickeningIdealInclusion (hG : IsFirstOrderThickening B S hS X G) :
-    thickeningIdealAddSheaf B S hS hG ⟶ structureAddSheaf B S hS X :=
-  (SheafOfModules.toSheaf (structureRingSheaf B S hS X)).map
-    (definingIdealSheaf B S hS X (firstOrderThickeningSubspace B S hS hG)).ι
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningIdealInclusion (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    Stacks.AlgebraicGeometry.Space.thickeningIdealAddSheaf B S hS hG ⟶ Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS X :=
+  (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).map
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG)).ι
 
 /-- The reduction `𝒪_X ⟶ i_*𝒪_Z`, pullback of regular functions along the cartesian
 projections `Z ×_X U ⟶ U`. -/
-def thickeningReduction (hG : IsFirstOrderThickening B S hS X G) :
-    structureAddSheaf B S hS X ⟶ thickeningRestrictStructureAddSheaf B S hS hG :=
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningReduction (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS X ⟶ Stacks.AlgebraicGeometry.Space.thickeningRestrictStructureAddSheaf B S hS hG :=
   ObjectProperty.homMk
     { app := fun U ↦ AddCommGrpCat.ofHom
-        ((thickeningStructureSharp B S hS hG).hom.app U).hom.toAddMonoidHom
+        ((Stacks.AlgebraicGeometry.Space.thickeningStructureSharp B S hS hG).hom.app U).hom.toAddMonoidHom
       naturality := fun U V f ↦ by
         ext x
         exact congrArg (fun φ => φ.hom x)
-          ((thickeningStructureSharp B S hS hG).hom.naturality f) }
+          ((Stacks.AlgebraicGeometry.Space.thickeningStructureSharp B S hS hG).hom.naturality f) }
 
 /-- The component of `thickeningReduction` over an étale chart `U` sends a regular function to
 its image under `thickeningStructureSharp` at `U`. -/
-theorem thickeningReduction_app (hG : IsFirstOrderThickening B S hS X G)
-    (U : (SmallEtale B S hS X.obj)ᵒᵖ) (x : ToType ((structureAddSheaf B S hS X).obj.obj U)) :
-    (thickeningReduction B S hS hG).hom.app U x =
-      ((thickeningStructureSharp B S hS hG).hom.app U).hom x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningReduction_app (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (x : ToType ((Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS X).obj.obj U)) :
+    (Stacks.AlgebraicGeometry.Space.thickeningReduction B S hS hG).hom.app U x =
+      ((Stacks.AlgebraicGeometry.Space.thickeningStructureSharp B S hS hG).hom.app U).hom x :=
   rfl
 
 /-- **The sequence `0 → 𝓘 → 𝒪_X → i_*𝒪_Z → 0` of a first-order thickening**, as sheaves of
 abelian groups on the small étale site of the ambient space. -/
-def thickeningStructureSequence (hG : IsFirstOrderThickening B S hS X G) :
-    ShortComplex (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u}) :=
-  ShortComplex.mk (thickeningIdealInclusion B S hS hG) (thickeningReduction B S hS hG) <| by
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningStructureSequence (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    ShortComplex (Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u}) :=
+  ShortComplex.mk (Stacks.AlgebraicGeometry.Space.thickeningIdealInclusion B S hS hG) (Stacks.AlgebraicGeometry.Space.thickeningReduction B S hS hG) <| by
     refine ObjectProperty.hom_ext _ ?_
     ext U f
-    change ((thickeningStructureSharp B S hS hG).hom.app U).hom f.val = 0
-    have h : (f.val : _) ∈ definingIdealAt B S hS X (firstOrderThickeningSubspace B S hS hG)
+    change ((Stacks.AlgebraicGeometry.Space.thickeningStructureSharp B S hS hG).hom.app U).hom f.val = 0
+    have h : (f.val : _) ∈ Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG)
         (op U.unop) := f.property
-    rwa [← ker_thickeningStructureSharp_app B S hS hG U.unop] at h
+    rwa [← Stacks.AlgebraicGeometry.Space.ker_thickeningStructureSharp_app B S hS hG U.unop] at h
 
 /-- **The sequence `0 → 𝓘 → 𝒪_X → i_*𝒪_Z → 0` of a first-order thickening is short exact.** -/
-theorem thickeningStructureSequence_shortExact (hG : IsFirstOrderThickening B S hS X G) :
-    (thickeningStructureSequence B S hS hG).ShortExact := by
-  have hmono : Mono (thickeningStructureSequence B S hS hG).f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningStructureSequence_shortExact (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).ShortExact := by
+  have hmono : Mono (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).f :=
     Sheaf.mono_of_injective _ fun U x y h ↦ Subtype.ext h
-  have hloc : Sheaf.IsLocallySurjective (thickeningStructureSequence B S hS hG).g := by
+  have hloc : Sheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g := by
     refine ⟨fun {U} t ↦ ?_⟩
-    obtain ⟨_, Y, a, haff, hcov, -⟩ := SmallEtale.exists_affine_etale_ofArrows B S hS X.obj U
-    have key : ∀ j, (Presheaf.imageSieve (thickeningStructureSequence B S hS hG).g.hom t).arrows
+    obtain ⟨_, Y, a, haff, hcov, -⟩ := Stacks.AlgebraicGeometry.Space.SmallEtale.exists_affine_etale_ofArrows B S hS X.obj U
+    have key : ∀ j, (Presheaf.imageSieve (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g.hom t).arrows
         (a j) := fun j ↦
-      surjective_thickeningStructureSharp_app_of_isAffine B S hS hG (Y j) (haff j) _
-    refine (SmallEtale.topology B S hS X.obj).superset_covering ?_ hcov
+      Stacks.AlgebraicGeometry.Space.surjective_thickeningStructureSharp_app_of_isAffine B S hS hG (Y j) (haff j) _
+    refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).superset_covering ?_ hcov
     rintro V f ⟨_, h, _, ⟨j⟩, rfl⟩
-    exact (Presheaf.imageSieve (thickeningStructureSequence B S hS hG).g.hom t).downward_closed
+    exact (Presheaf.imageSieve (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g.hom t).downward_closed
       (key j) h
-  have hepi : Epi (thickeningStructureSequence B S hS hG).g := Sheaf.epi_of_isLocallySurjective _
-  refine { exact := (thickeningStructureSequence B S hS hG).exact_iff_epi_kernel_lift.mpr ?_ }
-  have : Sheaf.IsLocallySurjective (kernel.lift (thickeningStructureSequence B S hS hG).g
-      (thickeningStructureSequence B S hS hG).f
-      (thickeningStructureSequence B S hS hG).zero) := by
+  have hepi : Epi (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g := Sheaf.epi_of_isLocallySurjective _
+  refine { exact := (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).exact_iff_epi_kernel_lift.mpr ?_ }
+  have : Sheaf.IsLocallySurjective (kernel.lift (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g
+      (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).f
+      (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).zero) := by
     refine Presheaf.isLocallySurjective_of_surjective _ _ fun U w ↦ ?_
-    have hzero : (thickeningStructureSequence B S hS hG).g.hom.app U
-        ((kernel.ι (thickeningStructureSequence B S hS hG).g).hom.app U w) = 0 :=
-      congrArg (fun k : kernel (thickeningStructureSequence B S hS hG).g ⟶
-          (thickeningStructureSequence B S hS hG).X₃ ↦ k.hom.app U w)
-        (kernel.condition (thickeningStructureSequence B S hS hG).g)
-    have hmem : (kernel.ι (thickeningStructureSequence B S hS hG).g).hom.app U w ∈
-        definingIdealAt B S hS X (firstOrderThickeningSubspace B S hS hG) U := by
-      rwa [← ker_thickeningStructureSharp_app B S hS hG U.unop]
-    refine ⟨⟨_, hmem⟩, injective_kernel_ι_app B S hS _ U ?_⟩
-    exact congrArg (fun k : (thickeningStructureSequence B S hS hG).X₁ ⟶
-        (thickeningStructureSequence B S hS hG).X₂ ↦ k.hom.app U ⟨_, hmem⟩)
-      (kernel.lift_ι (thickeningStructureSequence B S hS hG).g
-        (thickeningStructureSequence B S hS hG).f
-        (thickeningStructureSequence B S hS hG).zero)
+    have hzero : (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g.hom.app U
+        ((kernel.ι (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g).hom.app U w) = 0 :=
+      congrArg (fun k : kernel (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g ⟶
+          (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).X₃ ↦ k.hom.app U w)
+        (kernel.condition (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g)
+    have hmem : (kernel.ι (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g).hom.app U w ∈
+        Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG) U := by
+      rwa [← Stacks.AlgebraicGeometry.Space.ker_thickeningStructureSharp_app B S hS hG U.unop]
+    refine ⟨⟨_, hmem⟩, Stacks.AlgebraicGeometry.Space.injective_kernel_ι_app B S hS _ U ?_⟩
+    exact congrArg (fun k : (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).X₁ ⟶
+        (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).X₂ ↦ k.hom.app U ⟨_, hmem⟩)
+      (kernel.lift_ι (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).g
+        (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).f
+        (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG).zero)
   exact Sheaf.epi_of_isLocallySurjective _
 
 /-! ### The terminal chart of an affine closed member -/
 
 section Terminal
 
-variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T₀ : BigFppfOver B S hS}
+variable {Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
   (e : yoneda.obj T₀ ≅ Y)
 
 /-- The étale chart `yoneda T₀ ≅ Y` of a presheaf isomorphic to a representable one. -/
-def thickeningIsoChart : SmallEtale B S hS Y :=
-  ⟨CostructuredArrow.mk e.hom, isEtaleChart_of_isIso B S hS T₀ e.hom⟩
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningIsoChart : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y :=
+  ⟨CostructuredArrow.mk e.hom, Stacks.AlgebraicGeometry.Space.isEtaleChart_of_isIso B S hS T₀ e.hom⟩
 
 /-- **The chart `yoneda T₀ ≅ Y` is a terminal object of the small étale site of `Y`.** -/
-def isTerminalIsoChart : IsTerminal (thickeningIsoChart B S hS e) :=
+def _root_.Stacks.AlgebraicGeometry.Space.isTerminalIsoChart : IsTerminal (Stacks.AlgebraicGeometry.Space.thickeningIsoChart B S hS e) :=
   IsTerminal.ofUniqueHom
     (fun A ↦ ObjectProperty.homMk (CostructuredArrow.homMk
-      (yoneda.preimage (A.obj.hom ≫ e.inv)) (by simp [thickeningIsoChart])))
+      (yoneda.preimage (A.obj.hom ≫ e.inv)) (by simp [Stacks.AlgebraicGeometry.Space.thickeningIsoChart])))
     (fun A m ↦ by
       refine ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _ ?_)
       apply yoneda.map_injective
@@ -256,17 +256,17 @@ end Terminal
 restriction along base change of étale charts of the conormal module.**  This is Stacks 04CJ in
 the form `𝓘 ≅ i_*i^*𝓘` (`AlgebraicGeometry.Space.firstOrderConormalModuleIso`), with the direct
 image read as base change of charts (`AlgebraicGeometry.Space.modulePushforwardChartIso`). -/
-def thickeningIdealAddSheafIso (hG : IsFirstOrderThickening B S hS X G) :
-    thickeningIdealAddSheaf B S hS hG ≅
-      (thickeningRestrictAddSheaf B S hS hG.1).obj
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningIdealAddSheafIso (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G) :
+    Stacks.AlgebraicGeometry.Space.thickeningIdealAddSheaf B S hS hG ≅
+      (Stacks.AlgebraicGeometry.Space.thickeningRestrictAddSheaf B S hS hG.1).obj
         ((SheafOfModules.toSheaf _).obj
-          (conormalModule B S hS X (firstOrderThickeningSubspace B S hS hG))) :=
-  (SheafOfModules.toSheaf (structureRingSheaf B S hS X)).mapIso
-    (firstOrderConormalModuleIso B S hS (firstOrderThickeningSubspace B S hS hG) hG ≪≫
-      (modulePushforwardChartIso B S hS
-        (subspaceInclusion B S hS X (firstOrderThickeningSubspace B S hS hG))
-        (firstOrderThickeningSubspace B S hS hG).property.2.rep).app
-          (conormalModule B S hS X (firstOrderThickeningSubspace B S hS hG)))
+          (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG))) :=
+  (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).mapIso
+    (Stacks.AlgebraicGeometry.Space.firstOrderConormalModuleIso B S hS (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG) hG ≪≫
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG))
+        (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG).property.2.rep).app
+          (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X (Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG)))
 
 /-- **`H¹(X, 𝓘) = 0` for a first-order thickening whose closed member is affine.**  The ideal
 sheaf is the restriction of the conormal module (`thickeningIdealAddSheafIso`), the cohomology
@@ -276,28 +276,28 @@ cohomology over the terminal chart, and the conormal module is quasi-coherent (S
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isClosedImmersion`), so its
 higher cohomology over an affine chart vanishes
 (`AlgebraicGeometry.Space.isZero_sheafCohomology_succ_of_isAffineChart`). -/
-theorem subsingleton_H_one_thickeningIdealAddSheaf (hG : IsFirstOrderThickening B S hS X G)
-    {T₀ : BigFppfOver B S hS} (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_H_one_thickeningIdealAddSheaf (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G)
+    {T₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (hT₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀))
     (e : yoneda.obj T₀ ≅ G.toFunctor) :
-    Subsingleton (Sheaf.H.{u + 1} (thickeningIdealAddSheaf B S hS hG) 1) := by
-  let Z := firstOrderThickeningSubspace B S hS hG
-  let 𝒞 := conormalModule B S hS X Z
-  have hqc : 𝒞.IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isClosedImmersion B S hS (subspaceInclusion B S hS X Z)
-      Z.property.2 _ (isQuasicoherentOnSite_definingIdealSheaf B S hS X Z)
-  let W := IsThickening.space B S hS hG.1
-  let F𝒞 : Sheaf (SmallEtale.topology B S hS W.obj) AddCommGrpCat.{u} :=
+    Subsingleton (Sheaf.H.{u + 1} (Stacks.AlgebraicGeometry.Space.thickeningIdealAddSheaf B S hS hG) 1) := by
+  let Z := Stacks.AlgebraicGeometry.Space.firstOrderThickeningSubspace B S hS hG
+  let 𝒞 := Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒞) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isClosedImmersion B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+      Z.property.2 _ (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdealSheaf B S hS X Z)
+  let W := Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1
+  let F𝒞 : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS W.obj) AddCommGrpCat.{u} :=
     (SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS W.obj W.property).O)).obj 𝒞
-  have hzero : IsZero (Sheaf.H'.{u + 1} F𝒞 1 (thickeningIsoChart B S hS (Y := W.obj) e)) :=
-    isZero_sheafCohomology_succ_of_isAffineChart B S hS W.obj W.property 𝒞 hqc
-      (thickeningIsoChart B S hS (Y := W.obj) e) hT₀ 1 one_pos
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).O)).obj 𝒞
+  have hzero : IsZero (Sheaf.H'.{u + 1} F𝒞 1 (Stacks.AlgebraicGeometry.Space.thickeningIsoChart B S hS (Y := W.obj) e)) :=
+    Stacks.AlgebraicGeometry.Space.isZero_sheafCohomology_succ_of_isAffineChart B S hS W.obj W.property 𝒞 hqc
+      (Stacks.AlgebraicGeometry.Space.thickeningIsoChart B S hS (Y := W.obj) e) hT₀ 1 one_pos
   have : Subsingleton (Sheaf.H.{u + 1} F𝒞 1) :=
     (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H' _ F𝒞 1
-      (thickeningIsoChart B S hS (Y := W.obj) e) (isTerminalIsoChart B S hS (Y := W.obj) e)).2
+      (Stacks.AlgebraicGeometry.Space.thickeningIsoChart B S hS (Y := W.obj) e) (Stacks.AlgebraicGeometry.Space.isTerminalIsoChart B S hS (Y := W.obj) e)).2
       (AddCommGrpCat.isZero_iff_subsingleton.1 hzero)
-  have h2 := (thickeningCohomologyAddEquiv B S hS hG.1 F𝒞 1).symm.toEquiv.subsingleton
-  let i := thickeningIdealAddSheafIso B S hS hG
+  have h2 := (Stacks.AlgebraicGeometry.Space.thickeningCohomologyAddEquiv B S hS hG.1 F𝒞 1).symm.toEquiv.subsingleton
+  let i := Stacks.AlgebraicGeometry.Space.thickeningIdealAddSheafIso B S hS hG
   refine ⟨fun x y => ?_⟩
   have key : ∀ z, z = Sheaf.H.map i.inv 1 (Sheaf.H.map i.hom 1 z) := fun z ↦ by
     rw [← Sheaf.H.map_comp_apply, i.hom_inv_id, Sheaf.H.map_id_apply]
@@ -315,37 +315,37 @@ pullback of `a` along the unique morphism from `Z ×_X V` to the terminal chart 
 This is the surjectivity of `Γ(X, 𝒪_X) → Γ(Z, 𝒪_Z)` used in the proof for finite order
 thickenings of Stacks 05ZR, proved as in the source: by the long exact cohomology sequence of
 `0 → 𝓘 → 𝒪_X → i_*𝒪_Z → 0` and the vanishing of `H¹(X, 𝓘)`. -/
-theorem exists_lift_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S hS X G)
-    {T₀ : BigFppfOver B S hS} (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_of_isFirstOrderThickening (hG : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X G)
+    {T₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (hT₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀))
     (e : yoneda.obj T₀ ≅ G.toFunctor)
-    (a : ToType ((structureAddSheaf B S hS (IsThickening.space B S hS hG.1)).obj.obj
-      (op (thickeningIsoChart B S hS (Y := (IsThickening.space B S hS hG.1).obj) e)))) :
-    ∃ φ : ∀ V : (SmallEtale B S hS X.obj)ᵒᵖ, ToType ((structureAddSheaf B S hS X).obj.obj V),
-      (∀ {V W : (SmallEtale B S hS X.obj)ᵒᵖ} (f : V ⟶ W),
-        (structureAddSheaf B S hS X).obj.map f (φ V) = φ W) ∧
-      ∀ V, (thickeningReduction B S hS hG).hom.app V (φ V) =
-        (structureAddSheaf B S hS (IsThickening.space B S hS hG.1)).obj.map
-          ((isTerminalIsoChart B S hS (Y := (IsThickening.space B S hS hG.1).obj) e).from
-            ((thickeningChartBaseChange B S hS hG.1).obj V.unop)).op a := by
-  let W := IsThickening.space B S hS hG.1
-  let tT := isTerminalIsoChart B S hS (Y := W.obj) e
-  let Sq := thickeningStructureSequence B S hS hG
-  let s : ∀ V : (SmallEtale B S hS X.obj)ᵒᵖ, ToType (Sq.X₃.obj.obj V) := fun V ↦
-    (structureAddSheaf B S hS W).obj.map
-      (tT.from ((thickeningChartBaseChange B S hS hG.1).obj V.unop)).op a
-  have hs : ∀ {V V' : (SmallEtale B S hS X.obj)ᵒᵖ} (f : V ⟶ V'), Sq.X₃.obj.map f (s V) = s V' := by
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1)).obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.thickeningIsoChart B S hS (Y := (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1).obj) e)))) :
+    ∃ φ : ∀ V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ, ToType ((Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS X).obj.obj V),
+      (∀ {V W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ} (f : V ⟶ W),
+        (Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS X).obj.map f (φ V) = φ W) ∧
+      ∀ V, (Stacks.AlgebraicGeometry.Space.thickeningReduction B S hS hG).hom.app V (φ V) =
+        (Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1)).obj.map
+          ((Stacks.AlgebraicGeometry.Space.isTerminalIsoChart B S hS (Y := (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1).obj) e).from
+            ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG.1).obj V.unop)).op a := by
+  let W := Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG.1
+  let tT := Stacks.AlgebraicGeometry.Space.isTerminalIsoChart B S hS (Y := W.obj) e
+  let Sq := Stacks.AlgebraicGeometry.Space.thickeningStructureSequence B S hS hG
+  let s : ∀ V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ, ToType (Sq.X₃.obj.obj V) := fun V ↦
+    (Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS W).obj.map
+      (tT.from ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG.1).obj V.unop)).op a
+  have hs : ∀ {V V' : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ} (f : V ⟶ V'), Sq.X₃.obj.map f (s V) = s V' := by
     intro V V' f
-    change ConcreteCategory.hom ((structureAddSheaf B S hS W).obj.map
-        ((thickeningChartBaseChange B S hS hG.1).map f.unop).op)
-        (ConcreteCategory.hom ((structureAddSheaf B S hS W).obj.map
-          (tT.from ((thickeningChartBaseChange B S hS hG.1).obj V.unop)).op) a) = s V'
+    change ConcreteCategory.hom ((Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS W).obj.map
+        ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG.1).map f.unop).op)
+        (ConcreteCategory.hom ((Stacks.AlgebraicGeometry.Space.structureAddSheaf B S hS W).obj.map
+          (tT.from ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG.1).obj V.unop)).op) a) = s V'
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp,
-      tT.hom_ext ((thickeningChartBaseChange B S hS hG.1).map f.unop ≫ tT.from _) (tT.from _)]
+      tT.hom_ext ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG.1).map f.unop ≫ tT.from _) (tT.from _)]
   let y : Sheaf.H.{u + 1} Sq.X₃ 0 := Stacks.Cohomology.GlobalSectionsZero.ofFamily Sq.X₃ s hs
   have : Subsingleton (Sheaf.H.{u + 1} Sq.X₁ (0 + 1)) :=
-    subsingleton_H_one_thickeningIdealAddSheaf B S hS hG hT₀ e
+    Stacks.AlgebraicGeometry.Space.subsingleton_H_one_thickeningIdealAddSheaf B S hS hG hT₀ e
   obtain ⟨x, hx⟩ := (Stacks.Cohomology.GlobalLongExactSequence.exact_map_boundary
-    (thickeningStructureSequence_shortExact B S hS hG) 0 y).1 (Subsingleton.elim _ _)
+    (Stacks.AlgebraicGeometry.Space.thickeningStructureSequence_shortExact B S hS hG) 0 y).1 (Subsingleton.elim _ _)
   refine ⟨fun V ↦ Stacks.Cohomology.GlobalSectionsZero.eval x V,
     fun f ↦ Stacks.Cohomology.GlobalSectionsZero.eval_restrict x f, fun V ↦ ?_⟩
   have := Stacks.Cohomology.GlobalSectionsZero.eval_map Sq.g x V

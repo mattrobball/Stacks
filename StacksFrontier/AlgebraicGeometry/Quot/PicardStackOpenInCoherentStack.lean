@@ -208,20 +208,22 @@ inputs are needed, and all three are available:
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The Picard situation of a coherent situation -/
 
@@ -296,7 +298,7 @@ proof of Stacks 0D03.  It is
 arbitrary site, at the structure sheaf of the algebraic space. -/
 theorem isFinitePresentationOnSite_of_isInvertibleModule {Z : AlgebraicSpaces B S hS}
     (L : Modules.{u, u} B S hS Z.obj Z.property) (hL : IsInvertibleModule Z L) :
-    L.IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite L) :=
   Stacks.SheafOfModules.isFinitePresentationOnSite_of_isInvertible
     (structureRingPresheaf_isSheaf B S hS Z.obj Z.property) L hL
 
@@ -551,8 +553,8 @@ theorem isFlatOver_of_isInvertibleModule {Z W : AlgebraicSpaces B S hS} (p : Z �
     (L : Modules.{u, u} B S hS Z.obj Z.property) (hp : IsFlat B S hS p.hom)
     (hL : IsInvertibleModule Z L) :
     IsFlatOver B S hS Z.property p.hom L := by
-  have : L.IsFinitePresentationOnSite := isFinitePresentationOnSite_of_isInvertibleModule L hL
-  have : L.IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsFinitePresentationOnSite L) := isFinitePresentationOnSite_of_isInvertibleModule L hL
+  have : (SheafOfModules.IsQuasicoherentOnSite L) :=
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite L
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS p L]
   intro xbar
@@ -571,7 +573,7 @@ finite type is closed (Stacks 07TZ). -/
 theorem isClosed_supportOfSheaf_of_isInvertibleModule {Z : AlgebraicSpaces B S hS}
     (L : Modules.{u, u} B S hS Z.obj Z.property) (hL : IsInvertibleModule Z L) :
     IsClosed (supportOfSheaf B S hS Z.obj ((SheafOfModules.toSheaf _).obj L)) :=
-  have : L.IsFinitePresentationOnSite := isFinitePresentationOnSite_of_isInvertibleModule L hL
+  have : (SheafOfModules.IsFinitePresentationOnSite L) := isFinitePresentationOnSite_of_isInvertibleModule L hL
   isClosed_supportOfSheaf_of_isFiniteTypeOnSite B S hS Z.obj Z.property L
 
 /-- **The support of an invertible module is proper over the base along a proper morphism.**
@@ -614,7 +616,7 @@ morphism: the former is a condition on the restrictions of the module to étale 
 the latter a condition on the induced morphisms of charts, and no comparison of the two is
 proved anywhere.  The flat morphism this hypothesis is applied to below is the one Stacks 03MO
 produces, so what is assumed is only the module-theoretic half of the source's step. -/
-def InvertibleIsFlatOver (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def InvertibleIsFlatOver (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {Z W : AlgebraicSpaces B S hS} (p : Z ⟶ W) (L : Modules.{u, u} B S hS Z.obj Z.property),
     IsFlat B S hS p.hom → IsInvertibleModule Z L → IsFlatOver B S hS Z.property p.hom L
 
@@ -632,7 +634,7 @@ the reduced induced closed subspace, and the identification of that subspace at 
 `|Z|` with `Z` is not proved.  The proper morphism this hypothesis is applied to below is the one
 Stacks 04WP produces, and the locally-finite-type hypothesis is the one that properness supplies,
 so again only the module-theoretic half of the source's step is assumed. -/
-def InvertibleHasProperSupport (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def InvertibleHasProperSupport (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ {Z W : AlgebraicSpaces B S hS} (p : Z ⟶ W) (hp : IsLocallyOfFiniteType B S hS p.hom)
     (L : Modules.{u, u} B S hS Z.obj Z.property), IsProper B S hS p.hom → IsInvertibleModule Z L →
@@ -656,7 +658,7 @@ change by Stacks 05WY, and
 `StacksFrontier/AlgebraicGeometry/Spaces/GeometricFibreStalkFreeness.lean` states clauses (1) and
 (2) of Stacks 0CZS only, recording in its own notes the five further inputs the implication
 (1) ⟹ (4) needs.  Only the opposite inclusion is reachable without clause (4). -/
-def EtaleFreeLocusBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def EtaleFreeLocusBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T' T : SchemesOver Y} (g : T' ⟶ T)
     (F : Modules.{u, u} B S hS (baseChangeSpace f T).obj (baseChangeSpace f T).property),
     etaleFreeLocus B S hS ((modulePullback B S hS (baseChangeMap f g)).obj F) ⊆
@@ -694,7 +696,7 @@ def picardObjectToCoherent (D : CoherentSituation B S hS) (hflat : IsFlat B S hS
   T := A.T
   F := A.lineBundle
   quasicoherent :=
-    haveI : A.lineBundle.IsFinitePresentationOnSite :=
+    haveI : (SheafOfModules.IsFinitePresentationOnSite A.lineBundle) :=
       isFinitePresentationOnSite_of_isInvertibleModule A.lineBundle A.invertible
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite A.lineBundle
   finitePresentation := isFinitePresentationOnSite_of_isInvertibleModule A.lineBundle A.invertible
@@ -742,7 +744,7 @@ def picardToCoherentObject (D : CoherentSituation B S hS) (hflat : IsFlat B S hS
   T := A.T
   F := A.lineBundle
   quasicoherent :=
-    haveI : A.lineBundle.IsFinitePresentationOnSite :=
+    haveI : (SheafOfModules.IsFinitePresentationOnSite A.lineBundle) :=
       isFinitePresentationOnSite_of_isInvertibleModule A.lineBundle A.invertible
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite A.lineBundle
   finitePresentation := isFinitePresentationOnSite_of_isInvertibleModule A.lineBundle A.invertible
@@ -1095,7 +1097,7 @@ theorem range_pointsMap_relativeMap_subset_etaleFreeLocus_of_forall_mem
     (D : CoherentSituation B S hS)
     {T' T : SchemesOver D.Y} (g : T' ⟶ T)
     (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hqc : F.IsQuasicoherentOnSite) (hfp : F.IsFinitePresentationOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
     (hF : ∀ x' : points B S hS (D.space T').obj,
       x' ∈ etaleFreeLocus B S hS ((modulePullback B S hS (D.relativeMap g)).obj F)) :
@@ -1148,7 +1150,7 @@ theorem range_pointsMap_relativeMap_subset_etaleFreeLocus_of_isInvertibleModule
     (D : CoherentSituation B S hS)
     {T' T : SchemesOver D.Y} (g : T' ⟶ T)
     (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hqc : F.IsQuasicoherentOnSite) (hfp : F.IsFinitePresentationOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
     (hF : IsInvertibleModule (D.space T')
       ((modulePullback B S hS (D.relativeMap g)).obj F)) :
@@ -1208,3 +1210,4 @@ theorem isInvertibleModule_modulePullback_relativeMap_of_subset_fibrewiseEtaleRa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -154,7 +154,7 @@ variable (J : GrothendieckTopology C)
 /-- The topology `Δ × C` inherits from `(C, J)` along the projection, which is the topology in
 which Stacks 09D1 takes the sheaf condition on a simplicial module. -/
 abbrev projectionTopology : GrothendieckTopology (SimplexCategory × C) :=
-  (projection C).inheritedTopology J
+  (CategoryTheory.Functor.inheritedTopology (projection C) J)
 
 variable [(projection C).IsContinuous (projectionTopology C J) J]
   [(projection C).IsCocontinuous (projectionTopology C J) J]

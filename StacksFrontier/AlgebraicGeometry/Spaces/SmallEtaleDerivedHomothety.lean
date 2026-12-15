@@ -31,6 +31,7 @@ The derived internal Hom of an algebraic space is that of the equi-universe mode
 way.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.sliceEquivTransport_additive
 attribute [local instance] AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous
 attribute [local instance] AlgebraicGeometry.Space.chartModelSliceEquivalence_inverse_isContinuous
@@ -45,16 +46,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The total tensor complexes of sheaves of modules on a slice of the small étale model site
 exist, read at the universes of the model site. -/
@@ -193,3 +195,4 @@ theorem isIso_map_smallEtaleDerivedHomothety_chartToSpace_iff (A : SmallEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

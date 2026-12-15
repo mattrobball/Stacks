@@ -353,11 +353,13 @@ here alters it.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -365,24 +367,24 @@ universe u
 them times out under Lean v4.35.0. -/
 local instance (priority := high)
     hasLimitsOfShape_discrete_presheaf_QuotientPrestackBackwardTransition
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} (J : Type) :
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} (J : Type) :
     Limits.HasLimitsOfShape (Discrete J) ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_QuotientPrestackBackwardTransition
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} :
     Limits.HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_QuotientPrestackBackwardTransition
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     Limits.HasLimit (Limits.cospan f g) :=
   hasPullbacks_presheaf_QuotientPrestackBackwardTransition.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section is a morphism out of a representable algebraic space.**  A `T`-point of an
 algebraic space `X`, for `T` a test object of the big fppf site, read as a morphism of algebraic
@@ -429,10 +431,11 @@ theorem yonedaSectionHom_comp {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-! ### The module of the formula -/
@@ -591,13 +594,14 @@ restriction map of the backward functor be read on the representing schemes at a
 theorem isQuasicoherentOnSite_prestackPointModule
     (G : GroupoidInAlgebraicSpaces C S hS A) (M : Space.QuasicoherentModule C S hS G)
     (T : BigFppfOver C S hS) (w : G.objects.obj.obj (op T)) :
-    (prestackPointModule G M T w).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (prestackPointModule G M T w)) :=
   Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite C S hS
     (Space.yonedaSectionHom C S hS G.objects T w) M.F.obj M.F.property
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -606,7 +610,7 @@ attribute [local instance high]
   AlgebraicGeometry.Space.hasPullbacks_presheaf_QuotientPrestackBackwardTransition
   AlgebraicGeometry.Space.hasPullback_presheaf_QuotientPrestackBackwardTransition
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS}
 
 /-! ### The composite of a composable pair of arrows -/
@@ -702,6 +706,7 @@ theorem arrowComp_yonedaSectionHom (G : GroupoidInAlgebraicSpaces B S hS A)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -723,7 +728,7 @@ unfolds and the proofs are the generic row-composite pastings.
 The composite is written at `CategoryTheory.comp₃`, for the reason recorded at
 `AlgebraicGeometry.Space.transitionPair`: unfolded to a chain of `≫` the two
 `AlgebraicGeometry.Space.pullbackTransport` factors drive the kernel into their `Eq.rec`. -/
-def groupoidPullbackTransitionAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def groupoidPullbackTransitionAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
     (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -731,13 +736,13 @@ def groupoidPullbackTransitionAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
     {P : AlgebraicSpaces B S hS} (a : P ⟶ G.arrows) {x y : P ⟶ G.objects}
     (hx : a ≫ G.target = x) (hy : a ≫ G.source = y) :
     (Space.modulePullback B S hS x).obj F ⟶ (Space.modulePullback B S hS y).obj F :=
-  comp₃ (Space.pullbackTransport F hx.symm)
+  CategoryTheory.comp₃ (Space.pullbackTransport F hx.symm)
     (Space.groupoidPullbackTransition B S hS G F α a)
     (Space.pullbackTransport F hy)
 
 /-- `AlgebraicGeometry.Space.groupoidPullbackTransitionAt` read as an equation, so that a
 consumer which has to see through it does so propositionally and factor by factor. -/
-theorem groupoidPullbackTransitionAt_eq₃ (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionAt_eq₃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
     (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -745,14 +750,14 @@ theorem groupoidPullbackTransitionAt_eq₃ (B : BigFppfSite.{u}) (S : Scheme.{u}
     {P : AlgebraicSpaces B S hS} (a : P ⟶ G.arrows) {x y : P ⟶ G.objects}
     (hx : a ≫ G.target = x) (hy : a ≫ G.source = y) :
     groupoidPullbackTransitionAt B S hS G F α a hx hy =
-      comp₃ (Space.pullbackTransport F hx.symm)
+      CategoryTheory.comp₃ (Space.pullbackTransport F hx.symm)
         (Space.groupoidPullbackTransition B S hS G F α a)
         (Space.pullbackTransport F hy) :=
   rfl
 
 /-- **The retargeted reindexing is natural in the groupoid module.**  This is where the
 compatibility of a morphism of groupoid modules with the two transition morphisms is consumed. -/
-theorem groupoidPullbackTransitionAt_naturality (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionAt_naturality (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     {M N : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property}
     {α : (Space.modulePullback B S hS G.target).obj M ⟶
@@ -769,21 +774,21 @@ theorem groupoidPullbackTransitionAt_naturality (B : BigFppfSite.{u}) (S : Schem
       groupoidPullbackTransitionAt B S hS G M α a hx hy ≫
         (Space.modulePullback B S hS y).map φ := by
   rw [groupoidPullbackTransitionAt_eq₃, groupoidPullbackTransitionAt_eq₃]
-  exact comp₃_naturality (Space.pullbackTransport_naturality φ hx.symm)
+  exact CategoryTheory.comp₃_naturality (Space.pullbackTransport_naturality φ hx.symm)
     (Space.groupoidPullbackTransition_naturality B S hS G φ hφ a)
     (Space.pullbackTransport_naturality φ hy)
 
 /-- **A row of three transports of inverse images along equal morphisms, returning to where it
 started, is the identity.**  Every factor is an `eqToHom`, so the row is the `eqToHom` of the
 composite equality, which is a reflexivity. -/
-theorem pullbackTransport_comp₃_id (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem pullbackTransport_comp₃_id (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T X : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS X.obj X.property) {f g h : T ⟶ X}
     (p : f = g) (q : g = h) (r : h = f) :
-    comp₃ (pullbackTransport F p) (pullbackTransport F q) (pullbackTransport F r) =
+    CategoryTheory.comp₃ (pullbackTransport F p) (pullbackTransport F q) (pullbackTransport F r) =
       𝟙 ((modulePullback B S hS f).obj F) := by
   subst p
   subst q
-  simp [pullbackTransport, comp₃]
+  simp [pullbackTransport, CategoryTheory.comp₃]
 
 /-- **The unit law of the retargeted reindexing**: along the unit arrow of the groupoid at a
 morphism `x` into the object space, the transition is the identity.
@@ -794,7 +799,7 @@ what makes the condition at the unit arrow itself suffice.  It is one of the two
 the backward functor of Stacks 06WT needs: the identity morphism of `[U/_pR]` at an object
 `(T, w)` is the one whose arrow component is the unit arrow at `w`, so this says that the
 backward functor's restriction map along an identity is an identity. -/
-theorem groupoidPullbackTransitionAt_identityArrow (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionAt_identityArrow (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (M : QuasicoherentModule B S hS G) {P : AlgebraicSpaces B S hS} (x : P ⟶ G.objects)
     (hx : (x ≫ GroupoidInAlgebraicSpaces.identityArrow G) ≫ G.target = x)
@@ -820,7 +825,7 @@ condition, and the retargeted reindexing above.
 This is the shape of the restriction map of the backward functor of Stacks 06WT: `Q = h_{T'}`,
 `P = h_T`, `g` the represented arrow of `f : T' ⟶ T`, and `a` the `T'`-point of the arrow space
 that the morphism of `[U/_pR]` carries. -/
-def groupoidPullbackTransitionBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
+def groupoidPullbackTransitionBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
     (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -829,12 +834,12 @@ def groupoidPullbackTransitionBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
     {y : Q ⟶ G.objects} (hx : a ≫ G.target = g ≫ x) (hy : a ≫ G.source = y) :
     (Space.modulePullback B S hS g).obj ((Space.modulePullback B S hS x).obj F) ⟶
       (Space.modulePullback B S hS y).obj F :=
-  comp₃ ((Space.modulePullbackCompIso B S hS g x).hom.app F)
+  CategoryTheory.comp₃ ((Space.modulePullbackCompIso B S hS g x).hom.app F)
     (Space.pullbackTransport F hx.symm)
     (groupoidPullbackTransitionAt B S hS G F α a rfl hy)
 
 /-- `AlgebraicGeometry.Space.groupoidPullbackTransitionBaseChange` read as an equation. -/
-theorem groupoidPullbackTransitionBaseChange_eq₃ (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionBaseChange_eq₃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
     (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -842,7 +847,7 @@ theorem groupoidPullbackTransitionBaseChange_eq₃ (B : BigFppfSite.{u}) (S : Sc
     {Q P : AlgebraicSpaces B S hS} (g : Q ⟶ P) (x : P ⟶ G.objects) (a : Q ⟶ G.arrows)
     {y : Q ⟶ G.objects} (hx : a ≫ G.target = g ≫ x) (hy : a ≫ G.source = y) :
     groupoidPullbackTransitionBaseChange B S hS G F α g x a hx hy =
-      comp₃ ((Space.modulePullbackCompIso B S hS g x).hom.app F)
+      CategoryTheory.comp₃ ((Space.modulePullbackCompIso B S hS g x).hom.app F)
         (Space.pullbackTransport F hx.symm)
         (groupoidPullbackTransitionAt B S hS G F α a rfl hy) :=
   rfl
@@ -851,7 +856,7 @@ theorem groupoidPullbackTransitionBaseChange_eq₃ (B : BigFppfSite.{u}) (S : Sc
 are the naturality of the composition comparison of Stacks 03LU, the naturality of the transport
 along an equality of morphisms, and
 `AlgebraicGeometry.Space.groupoidPullbackTransitionAt_naturality`. -/
-theorem groupoidPullbackTransitionBaseChange_naturality (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionBaseChange_naturality (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     {M N : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property}
     {α : (Space.modulePullback B S hS G.target).obj M ⟶
@@ -868,7 +873,7 @@ theorem groupoidPullbackTransitionBaseChange_naturality (B : BigFppfSite.{u}) (S
       groupoidPullbackTransitionBaseChange B S hS G M α g x a hx hy ≫
         (Space.modulePullback B S hS y).map φ := by
   rw [groupoidPullbackTransitionBaseChange_eq₃, groupoidPullbackTransitionBaseChange_eq₃]
-  exact comp₃_naturality ((Space.modulePullbackCompIso B S hS g x).hom.naturality φ)
+  exact CategoryTheory.comp₃_naturality ((Space.modulePullbackCompIso B S hS g x).hom.naturality φ)
     (Space.pullbackTransport_naturality φ hx.symm)
     (groupoidPullbackTransitionAt_naturality B S hS G φ hφ a rfl hy)
 
@@ -876,7 +881,7 @@ theorem groupoidPullbackTransitionBaseChange_naturality (B : BigFppfSite.{u}) (S
 
 section Cocycle
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
   (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -898,8 +903,8 @@ theorem groupoidPullbackTransitionAt_eq_comp {P : AlgebraicSpaces B S hS} (a : P
         modulePullbackReindex (M := F) (a := G.target) (b := G.source) a α ≫
         pullbackTransport F hy :=
   (groupoidPullbackTransitionAt_eq₃ B S hS G F α a hx hy).trans
-    ((comp₃_eq _ _ _).trans
-      (comp₃_congr rfl (groupoidPullbackTransition_eq_transitionReindex B S hS G F α a) rfl))
+    ((CategoryTheory.comp₃_eq _ _ _).trans
+      (CategoryTheory.comp₃_congr rfl (groupoidPullbackTransition_eq_transitionReindex B S hS G F α a) rfl))
 
 /-- **The cocycle law, read between two canonical transports.**  If the transition morphism
 satisfies the cocycle law at a triple `a₁`, `a₂`, `c` of morphisms into the arrow space, then the
@@ -993,7 +998,7 @@ compatible with a composite of base changes.  The content is the associativity c
 
 A trailing morphism `σ` is carried along so that the statement can be rewritten into a row whose
 last factor is itself a composite, which is the shape the base-changed transition has. -/
-theorem modulePullbackCompIso_inv_comp_map_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem modulePullbackCompIso_inv_comp_map_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Q P' P U : AlgebraicSpaces B S hS} (g₂ : Q ⟶ P') (g₁ : P' ⟶ P)
     (x : P ⟶ U) (F : Modules.{u, u} B S hS U.obj U.property) {y : P' ⟶ U}
     (φ : (modulePullback B S hS (g₁ ≫ x)).obj F ⟶ (modulePullback B S hS y).obj F)
@@ -1013,7 +1018,7 @@ theorem modulePullbackCompIso_inv_comp_map_comp (B : BigFppfSite.{u}) (S : Schem
 
 section CocycleBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   (F : Space.Modules.{u, u} B S hS G.objects.obj G.objects.property)
   (α : (Space.modulePullback B S hS G.target).obj F ⟶
@@ -1028,7 +1033,7 @@ theorem groupoidPullbackTransitionBaseChange_eq_comp {Q P : AlgebraicSpaces B S 
     groupoidPullbackTransitionBaseChange B S hS G F α g x a hx hy =
       (modulePullbackCompIso B S hS g x).hom.app F ≫
         groupoidPullbackTransitionAt B S hS G F α a hx hy := by
-  rw [groupoidPullbackTransitionBaseChange_eq₃, comp₃_eq,
+  rw [groupoidPullbackTransitionBaseChange_eq₃, CategoryTheory.comp₃_eq,
     groupoidPullbackTransitionAt_eq_comp, groupoidPullbackTransitionAt_eq_comp,
     ← Category.assoc (pullbackTransport F hx.symm),
     pullbackTransport_comp F hx.symm (Eq.refl (a ≫ G.target)).symm hx.symm]
@@ -1081,7 +1086,7 @@ theorem groupoidPullbackTransitionBaseChange_comp {Q' Q P : AlgebraicSpaces B S 
     ((modulePullbackCompIso_inv_comp_map_comp B S hS g₂ g₁ x F
           (groupoidPullbackTransitionAt B S hS G F α a₁ hx₁ hy₁)
           (groupoidPullbackTransitionAt B S hS G F α a₂ hx₂ hy₂)).symm.trans
-      (comp₃_congr rfl
+      (CategoryTheory.comp₃_congr rfl
         (congrArg (fun m => (modulePullback B S hS g₂).map m)
           (groupoidPullbackTransitionBaseChange_eq_comp B S hS G F α g₁ x a₁ hx₁ hy₁).symm)
         (groupoidPullbackTransitionBaseChange_eq_comp B S hS G F α g₂ y a₂ hx₂ hy₂).symm))
@@ -1123,7 +1128,7 @@ precomposition, and it is what discharges the `hcoc` hypothesis of
 algebraic space of a test object the composable pair is a composable pair of `T`-points of the
 arrow space and the composite is their composite in the groupoid of `T`-points, by
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.arrowComp_hom`. -/
-theorem transitionCocycle_arrowComp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem transitionCocycle_arrowComp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (M : QuasicoherentModule B S hS G) {P : AlgebraicSpaces B S hS} (a₁ a₂ : P ⟶ G.arrows)
     (h : a₁ ≫ G.source = a₂ ≫ G.target) :
@@ -1141,7 +1146,7 @@ theorem transitionCocycle_arrowComp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
 groupoid.**  `AlgebraicGeometry.Space.groupoidPullbackTransitionAt_comp` with its cocycle
 hypothesis discharged from the `cocycle` field, at the composite of a composable pair of
 arrows. -/
-theorem groupoidPullbackTransitionAt_arrowComp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionAt_arrowComp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (M : QuasicoherentModule B S hS G) {P : AlgebraicSpaces B S hS} (a₁ a₂ : P ⟶ G.arrows)
     (h : a₁ ≫ G.source = a₂ ≫ G.target) {x y z : P ⟶ G.objects}
@@ -1163,7 +1168,7 @@ composite of the restriction of the first arrow and the second, whose cocycle la
 
 This is the composition half of the coherence of the restriction map of Stacks 06WT, stated with
 no hypothesis beyond the data of the two morphisms being composed. -/
-theorem groupoidPullbackTransitionBaseChange_arrowComp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem groupoidPullbackTransitionBaseChange_arrowComp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (M : QuasicoherentModule B S hS G) {Q' Q P : AlgebraicSpaces B S hS} (g₂ : Q' ⟶ Q)
     (g₁ : Q ⟶ P) (x : P ⟶ G.objects) {y : Q ⟶ G.objects} {z : Q' ⟶ G.objects}
@@ -1186,10 +1191,11 @@ theorem groupoidPullbackTransitionBaseChange_arrowComp (B : BigFppfSite.{u}) (S 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-! ### The transition morphisms of the backward functor -/
@@ -1399,7 +1405,7 @@ here. -/
 theorem isSheaf_fppf_quasiCoherentPresheaf_prestackPointSchemeModule
     (G : GroupoidInAlgebraicSpaces C S hS A) (M : Space.QuasicoherentModule C S hS G)
     (T : BigFppfOver C S hS) (w : G.objects.obj.obj (op T)) :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over ((BigFppfOver.toScheme C S hS).obj T))
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fppfTopology.over ((BigFppfOver.toScheme C S hS).obj T))
       (quasiCoherentPresheafFunctor ((BigFppfOver.toScheme C S hS).obj T)
         (prestackPointSchemeModule G M T w)) :=
   quasiCoherentPresheaf_isSheaf_fppf' _ _
@@ -1484,3 +1490,4 @@ theorem isSheaf_fppf_of_prestackPointSections (G : GroupoidInAlgebraicSpaces C S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

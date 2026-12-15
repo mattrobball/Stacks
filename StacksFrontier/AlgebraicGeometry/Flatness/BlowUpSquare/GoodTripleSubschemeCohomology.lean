@@ -87,13 +87,14 @@ chart of `(X, D, M)` inside `W` already has finite projective cohomology.
 * [Stacks Project, Tag 0GTV](https://stacks.math.columbia.edu/tag/0GTV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u d
@@ -194,7 +195,7 @@ def homologyDerivedPullbackSpecIso (C : AffineChart S)
       Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat _ _ hK ≪≫
       DerivedCategory.Q.mapIso ((tildePullbackComplexIso _ R ψ).app C.etaComplex) ≪≫
       ((tilde.functor R).mapDerivedCategoryFactors.app L).symm) ≪≫
-    ((tilde.functor R).mapDerivedCategoryHomologyIso n).app (DerivedCategory.Q.obj L) ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor R) n)).app (DerivedCategory.Q.obj L) ≪≫
     (tilde.functor R).mapIso ((DerivedCategory.homologyFunctorFactors _ n).app L)
 
 end AffineChart
@@ -208,7 +209,7 @@ def restrictHomologyDerivedPullbackIso {Y Z W : Scheme.{u}} (j : Y ⟶ Z) (g : W
           ((derivedPullback j.toLRSHom.toShHom).obj K)) ≅
       (DerivedCategory.homologyFunctor W.Modules n).obj
         ((derivedPullback (g ≫ j).toLRSHom.toShHom).obj K) :=
-  (((Scheme.Modules.restrictFunctor g).mapDerivedCategoryHomologyIso n).app _).symm ≪≫
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor g) n)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor W.Modules n).mapIso
       ((Scheme.Modules.derivedRestrictIsoDerivedPullback g).app _ ≪≫
         (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
@@ -308,7 +309,7 @@ theorem mem_range_subschemeChartι (C : AffineChart S)
     (ht : T.subschemeι t ∈ S.D.subschemeι ⁻¹ᵁ C.U.val) :
     t ∈ Set.range (C.subschemeChartι T hT) := by
   have hA : IsAffineOpen (T.subschemeι ⁻¹ᵁ C.divisorAffineOpen.val) :=
-    T.isAffineOpen_preimage_subschemeι C.divisorAffineOpen
+    (AlgebraicGeometry.Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι T C.divisorAffineOpen)
   obtain ⟨z, rfl⟩ : t ∈ Set.range hA.fromSpec := by
     rw [hA.range_fromSpec]
     exact ht
@@ -708,7 +709,7 @@ theorem finiteLocallyFreeRank_etaDerivedPullbackRestrictHomology_eq_fiberRank
       Scheme.Modules.fiberRank ((S.pullback b hb).cohomologySheaf n)
         ((T.subschemeι ≫ (S.pullback b hb).D.subschemeι) t) := by
   obtain ⟨C, hI, hxC, hCW⟩ := (S.pullback b hb).exists_good_chart_le_locallyFreeLocus hS _
-    ((S.pullback b hb).D.mem_supportSet_subschemeι (T.subschemeι t)) ht
+    ((AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι (S.pullback b hb).D (T.subschemeι t))) ht
   obtain ⟨z, rfl⟩ := C.mem_range_subschemeChartι T (hT C hI) (t := t) hxC
   obtain ⟨_, _⟩ := C.finite_projective_homology_of_le_locallyFreeLocus hCW n
   have hpt : (T.subschemeι ≫ (S.pullback b hb).D.subschemeι)
@@ -774,7 +775,7 @@ theorem finiteLocallyFreeRank_etaDerivedPullbackRestrictHomology_eq_fiberRank_co
         (((T.subschemeι ≫ (S.pullback b hb).D.subschemeι) ≫ b) t) := by
   obtain ⟨C₁, V', hVle', C, hI, hle, hproj₁, hyC, hiso⟩ :=
     exists_principal_chart_homology_iso_extendScalars hS
-      ((S.pullback b hb).D.mem_supportSet_subschemeι (T.subschemeι t)) hx
+      ((AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι (S.pullback b hb).D (T.subschemeι t))) hx
   obtain ⟨z, rfl⟩ := C.mem_range_subschemeChartι T (hT C hI) (t := t) hyC
   let φ := C₁.pullbackRingHom b V' hVle'
   let ρ := (S.pullback b hb).X.presheaf.map (homOfLE hle).op
@@ -835,15 +836,15 @@ theorem comap_preimage_locallyFreeLocus_eq_bot (hS : (S.pullback b hb).IsGoodTri
       (V.val : (S.pullback b hb).D.subscheme.Opens) ≤
         (S.pullback b hb).D.subschemeι ⁻¹ᵁ (b ⁻¹ᵁ S.locallyFreeLocus) → T.ideal V = ⊥ := by
     intro V hVW
-    refine T.ideal_eq_bot_of_cover_eq_bot
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot T
       (fun C : {C : AffineChart (S.pullback b hb) //
           (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) ∧ ∀ k,
             Module.Finite Γ((S.pullback b hb).X, C.U) (C.complex.toCochainComplex.homology k) ∧
             Module.Projective Γ((S.pullback b hb).X, C.U)
               (C.complex.toCochainComplex.homology k)} ↦ C.val.divisorAffineOpen) V
-      (fun z ↦ ?_) fun C ↦ ?_
+      (fun z ↦ ?_)) fun C ↦ ?_
     · obtain ⟨C, hI, hyC, hproj⟩ := exists_principal_chart_finite_projective hS
-        ((S.pullback b hb).D.mem_supportSet_subschemeι z.val) (hVW z.property)
+        ((AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι (S.pullback b hb).D z.val)) (hVW z.property)
       exact ⟨⟨C, hI, hproj⟩, hyC⟩
     · exact (hT C.val C.property.1).trans (C.val.obstructionIdeal_eq_bot_of_finite_projective
         C.property.1 C.property.2)
@@ -974,3 +975,4 @@ end GoodBlowup
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

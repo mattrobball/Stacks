@@ -32,11 +32,13 @@ module category has arbitrary direct sums for every commutative ring.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Stacks Project, Tag 0GP9.** An additive functor on finite modules has a
 direct-sum-preserving filtered-colimit extension to all modules. -/
@@ -54,3 +56,4 @@ lemma FGFilteredColimitExtension.preservesCoproducts
   exact preservesCoproducts_of_finiteModuleRestriction A E.functor J
 
 end ModuleCat
+end Stacks

@@ -63,7 +63,7 @@ vacuously. Otherwise `Stacks.Algebraization.exists_shortExact_serreOne_of_nonemp
 hypothesis to `F'`, and the middle clause of Stacks 0H48 concludes for `F`. -/
 public theorem isIso_comparisonMap_of_associatedRank_le_of_completedComplement
     (h0BLX : CompletedComplementIsFormalSections.{u}) :
-    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules), F.IsCoherent →
+    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules), (Root.SheafOfModules.IsCoherent F) →
       BootstrapHypotheses A I a F → associatedRank A I a F ≤ n →
         IsIso (comparisonMap A I a F) := by
   intro n
@@ -83,9 +83,9 @@ public theorem isIso_comparisonMap_of_associatedRank_le_of_completedComplement
       have h₃ : IsIso (comparisonMap A I a F'') :=
         isIso_comparisonMap_of_serreOne_of_completedComplementIsFormalSections h0BLX hF.le F''
           hF''c hF'' hS''
-      let : (ShortComplex.mk f g w).X₁.IsCoherent := hF'c
-      let : (ShortComplex.mk f g w).X₂.IsCoherent := hFc
-      let : (ShortComplex.mk f g w).X₃.IsCoherent := hF''c
+      let : (Root.SheafOfModules.IsCoherent (ShortComplex.mk f g w).X₁) := hF'c
+      let : (Root.SheafOfModules.IsCoherent (ShortComplex.mk f g w).X₂) := hFc
+      let : (Root.SheafOfModules.IsCoherent (ShortComplex.mk f g w).X₃) := hF''c
       exact isIso_comparisonMap_middle_of_ends A I a (ShortComplex.mk f g w) hSE h₁ h₃
 
 /-- **Stacks 0EG2, granted `Stacks.Algebraization.CompletedComplementIsFormalSections`.** Let
@@ -97,7 +97,7 @@ neighbourhoods of `U ∩ V(I)` to the compatible families of sections of `F / I�
 isomorphism. -/
 public theorem isIso_comparisonMap_of_bootstrapHypotheses_of_completedComplement
     (h0BLX : CompletedComplementIsFormalSections.{u})
-    (F : (complementZeroLocus A a : Scheme).Modules) [hFc : F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [hFc : (Root.SheafOfModules.IsCoherent F)]
     (hF : BootstrapHypotheses A I a F) :
     IsIso (comparisonMap A I a F) :=
   isIso_comparisonMap_of_associatedRank_le_of_completedComplement A I a h0BLX

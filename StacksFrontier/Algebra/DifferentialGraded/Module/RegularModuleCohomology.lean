@@ -58,9 +58,10 @@ modules all live in a single universe `u`, following Stacks Tag 09JJ.
   [Tag 09R9](https://stacks.math.columbia.edu/tag/09R9) for the use made of the result.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded
+open _root_.CategoryTheory DifferentialGraded
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -279,3 +280,4 @@ def cohomologyEquivDerivedHom (k : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -34,7 +34,8 @@ base records the images of both points.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -267,3 +268,4 @@ theorem valuation_lifting_iff_specialization_lifting {X Y : Scheme.{u}}
   ⟨specialization_lifting_of_valuation_lifting f, valuation_lifting_of_specialization_lifting f⟩
 
 end AlgebraicGeometry
+end Stacks

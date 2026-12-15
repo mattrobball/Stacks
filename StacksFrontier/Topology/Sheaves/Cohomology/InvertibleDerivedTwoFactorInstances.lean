@@ -81,9 +81,9 @@ theorem isZero_derivedTensor_factor_zero_one
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, u + 1}
       (twoFactorSpace p₀ p₁ R S)
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 0).obj L))
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 1).obj L'))) :=
   (twoFactorDecomposition p₀ p₁ R S).isZero_derivedTensor_toOXMod_of_ne.{u, u + 1}
     one_ne_zero L L'
@@ -95,11 +95,11 @@ theorem isZero_derivedTensor_unit_zero_one :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, u + 1}
       (twoFactorSpace p₀ p₁ R S)
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             ((twoFactorDecomposition p₀ p₁ R S).factor 0)))))
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 1).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             ((twoFactorDecomposition p₀ p₁ R S).factor 1)))))) :=
@@ -112,7 +112,7 @@ theorem isInvertibleObject_sigma_twoFactor :
     letI : HasCoproducts.{u} (DerivedModules (twoFactorSpace p₀ p₁ R S).sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
     IsInvertibleObject.{u, u + 1} (X := twoFactorSpace p₀ p₁ R S) (∐ fun n : ℤ =>
-      (DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) n).obj
+      (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) n).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             ((twoFactorDecomposition p₀ p₁ R S).factor n))))) :=
@@ -146,11 +146,11 @@ theorem not_isZero_derivedTensor_diagonal [Nontrivial R] :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, u + 1}
       (twoFactorSpace p₀ p₁ R S)
     ¬ IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             ((twoFactorDecomposition p₀ p₁ R S).factor 0)))))
-      ((DerivedCategory.singleFunctor (Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod (twoFactorSpace p₀ p₁ R S).sheaf) 0).obj
         (((twoFactorDecomposition p₀ p₁ R S).toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             ((twoFactorDecomposition p₀ p₁ R S).factor 0)))))) := by
@@ -170,11 +170,11 @@ theorem isZero_derivedTensor_witness :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, u + 1}
       witnessSpace.{u}
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod witnessSpace.{u}.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessSpace.{u}.sheaf) 0).obj
         ((witnessDecomposition.{u}.toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (witnessDecomposition.{u}.factor 0)))))
-      ((DerivedCategory.singleFunctor (Mod witnessSpace.{u}.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessSpace.{u}.sheaf) 0).obj
         ((witnessDecomposition.{u}.toOXMod 1).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (witnessDecomposition.{u}.factor 1)))))) :=
@@ -186,11 +186,11 @@ theorem not_isZero_derivedTensor_diagonal_witness :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, u + 1}
       witnessSpace.{u}
     ¬ IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod witnessSpace.{u}.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessSpace.{u}.sheaf) 0).obj
         ((witnessDecomposition.{u}.toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (witnessDecomposition.{u}.factor 0)))))
-      ((DerivedCategory.singleFunctor (Mod witnessSpace.{u}.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessSpace.{u}.sheaf) 0).obj
         ((witnessDecomposition.{u}.toOXMod 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (witnessDecomposition.{u}.factor 0)))))) :=
@@ -202,7 +202,7 @@ theorem isInvertibleObject_sigma_witness :
     letI : HasCoproducts.{u} (DerivedModules witnessSpace.{u}.sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
     IsInvertibleObject.{u, u + 1} (X := witnessSpace.{u}) (∐ fun n : ℤ =>
-      (DerivedCategory.singleFunctor (Mod witnessSpace.{u}.sheaf) n).obj
+      (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessSpace.{u}.sheaf) n).obj
         ((witnessDecomposition.{u}.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (witnessDecomposition.{u}.factor n))))) :=

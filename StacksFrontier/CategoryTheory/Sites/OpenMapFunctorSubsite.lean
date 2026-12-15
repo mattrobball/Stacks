@@ -32,9 +32,10 @@ only if the sieve it generates on `f(U)` covers `f(U)`.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksOpenMapSite
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -115,3 +116,4 @@ theorem mem_grothendieckTopology_iff_functorPushforward_mem (hf : Topology.IsOpe
       (Opens.grothendieckTopology Y) hT
 
 end StacksOpenMapSite
+end Stacks

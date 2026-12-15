@@ -90,6 +90,7 @@ there.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -99,14 +100,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {U X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {U X : AlgebraicSpaces B S hS}
 
 /-- The abelian structure on modules over an algebraic space, at the universe of the schemes. -/
 private abbrev modulesAbelian (Y : AlgebraicSpaces B S hS) :
@@ -149,12 +151,12 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension (j : U ⟶ X)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (G : Subobject ((etaleModulePullback.{u, u} B S hS j
       (isEtale_of_isOpenImmersion B S hS hj)).obj F))
-    [(G : Modules.{u, u} B S hS U.obj U.property).IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS U.obj U.property))]
     [(G : Modules.{u, u} B S hS U.obj U.property).IsFiniteType] :
-    ∃ G' : Subobject F, (G' : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite ∧
+    ∃ G' : Subobject F, (SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, u} B S hS X.obj X.property)) ∧
       (G' : Modules.{u, u} B S hS X.obj X.property).IsFiniteType ∧
       ∃ e : (etaleModulePullback.{u, u} B S hS j
             (isEtale_of_isOpenImmersion B S hS hj)).obj
@@ -200,20 +202,20 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension (j : U ⟶ X)
   have he₀ : e₀.hom ≫ G.arrow = (etaleModulePullback.{u, u} B S hS j hje).map p :=
     Stacks.GraphKernel.graphKernelPullbackIso_hom_comp adj F G.arrow
   -- `ℋ` is quasi-coherent
-  have hRG : ((modulePushforward B S hS j).obj
-      (G : Modules.{u, u} B S hS U.obj U.property)).IsQuasicoherentOnSite :=
+  have hRG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj
+      (G : Modules.{u, u} B S hS U.obj U.property))) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS j hjqc hjqs _ inferInstance
-  have hLF : (((etaleModulePullback.{u, u} B S hS j hje).obj F)).IsQuasicoherentOnSite :=
+  have hLF : (SheafOfModules.IsQuasicoherentOnSite (((etaleModulePullback.{u, u} B S hS j hje).obj F))) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS j hje F inferInstance
-  have hRLF : ((modulePushforward B S hS j).obj
-      ((etaleModulePullback.{u, u} B S hS j hje).obj F)).IsQuasicoherentOnSite :=
+  have hRLF : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj
+      ((etaleModulePullback.{u, u} B S hS j hje).obj F))) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS j hjqc hjqs _ hLF
-  have hsum : (F ⊞ (modulePushforward B S hS j).obj
-      (G : Modules.{u, u} B S hS U.obj U.property)).IsQuasicoherentOnSite :=
+  have hsum : (SheafOfModules.IsQuasicoherentOnSite (F ⊞ (modulePushforward B S hS j).obj
+      (G : Modules.{u, u} B S hS U.obj U.property))) :=
     SheafOfModules.IsQuasicoherentOnSite.biprod
       (fun M _ _ a h => Stacks.SheafOfModules.hasGlobalPresentation_overMap M a h)
       inferInstance hRG
-  have hHq : H.IsQuasicoherentOnSite :=
+  have hHq : (SheafOfModules.IsQuasicoherentOnSite H) :=
     isQuasicoherentOnSite_kernel_of_quasicoherent B S hS X.obj X.property
       (Stacks.GraphKernel.graphKernelMap adj F G.arrow)
   -- Stacks 0829 for `ℋ`
@@ -272,7 +274,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension (j : U ⟶ X)
         ((Category.assoc a (c'.ι.app i) p).trans
           (hab.trans (Category.assoc b (c'.ι.app i) p).symm)))⟩
   have hiso : IsIso ((etaleModulePullback.{u, u} B S hS j hje).map (c'.ι.app i)) := hi
-  have hKq : (D'.obj i).IsQuasicoherentOnSite := (eqv.functor.obj i).property.1
+  have hKq : (SheafOfModules.IsQuasicoherentOnSite (D'.obj i)) := (eqv.functor.obj i).property.1
   have hKf : (D'.obj i).IsFiniteType := (eqv.functor.obj i).property.2
   refine ⟨Subobject.mk (c'.ι.app i ≫ p), ?_, ?_, ?_⟩
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -296,3 +298,4 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension (j : U ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -101,9 +101,10 @@ once, through `Stacks.Cohomology.ModulePushforwardDelta.sectionsRestrictionDelta
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ModulePushforwardDelta
 
@@ -120,7 +121,7 @@ variable {S W : Scheme.{u}} (q : W ⟶ S) {T T' : Over S} (α : T' ⟶ T)
 /-- The base-change immersion `i : W_{T'} → W_T`, as a morphism of ringed spaces. This is the
 spelling in which `Stacks.Cohomology.ModulePushforwardDelta` and the exactness instance for
 `i_*` are stated. -/
-abbrev immersionShHom : (pullback T'.hom q).toRingedSpace ⟶ (pullback T.hom q).toRingedSpace :=
+abbrev immersionShHom : (Limits.pullback T'.hom q).toRingedSpace ⟶ (Limits.pullback T.hom q).toRingedSpace :=
   (baseChangeMap q α).toLRSHom.toShHom
 
 /-- **The δ-compatible comparison of cohomology along the base-change immersion**,
@@ -132,9 +133,9 @@ Its only hypothesis is that `i` is a closed immersion, through which `i_*` is ex
 acyclicity input behind it is [Stacks, Tag 01EX] part (2) and is unconditional. -/
 def baseChangeCohomologyComparison (n : ℕ) :
     modulePushforward (immersionShHom q α) ⋙
-        (sections (pullback T.hom q).toRingedSpace ⊤).rightDerived n ⟶
+        (sections (Limits.pullback T.hom q).toRingedSpace ⊤).rightDerived n ⟶
       (modulePushforward (immersionShHom q α) ⋙
-        sections (pullback T.hom q).toRingedSpace ⊤).rightDerived n :=
+        sections (Limits.pullback T.hom q).toRingedSpace ⊤).rightDerived n :=
   comparison (immersionShHom q α) ⊤ n
 
 /-- The comparison along the base-change immersion is an isomorphism in every degree. -/
@@ -153,13 +154,13 @@ statement about `baseChangeCohomologyComparison` and not about
 `Deformation.Artin.SectionsSheaf.baseChangeCohomologyIso`, which is built by another route. -/
 theorem baseChangeCohomologyComparison_comp_δ
     {Sq : ShortComplex
-      (SheafOfModules.{u} (structureSheafRing (pullback T'.hom q).toRingedSpace))}
+      (SheafOfModules.{u} (structureSheafRing (Limits.pullback T'.hom q).toRingedSpace))}
     (hSq : Sq.ShortExact) (n : ℕ) :
     (baseChangeCohomologyComparison q α n).app Sq.X₃ ≫
         (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
           (modulePushforward (immersionShHom q α) ⋙
-            sections (pullback T.hom q).toRingedSpace ⊤)).δ hSq n =
-      (cohomologyDeltaFunctor (pullback T.hom q).toRingedSpace ⊤).δ
+            sections (Limits.pullback T.hom q).toRingedSpace ⊤)).δ hSq n =
+      (cohomologyDeltaFunctor (Limits.pullback T.hom q).toRingedSpace ⊤).δ
           (hSq.map_of_exact (modulePushforward (immersionShHom q α))) n ≫
         (baseChangeCohomologyComparison q α (n + 1)).app Sq.X₁ :=
   comparison_comp_δ (immersionShHom q α) ⊤ hSq n
@@ -170,14 +171,15 @@ along `i`, against the cohomology on `W_T` of the pushforward. This is the one d
 which the crossing between the two spellings is paid. -/
 def baseChangeCohomologyDeltaIso :
     Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-        (sections (pullback T'.hom q).toRingedSpace
+        (sections (Limits.pullback T'.hom q).toRingedSpace
             ((opensMap (immersionShHom q α)).obj ⊤) ⋙
           ModuleCat.restrictScalars
             ((structureSheafHom (immersionShHom q α)).hom.app (op ⊤)).hom) ≅
-      (cohomologyDeltaFunctor (pullback T.hom q).toRingedSpace ⊤).precomp
+      (cohomologyDeltaFunctor (Limits.pullback T.hom q).toRingedSpace ⊤).precomp
         (modulePushforward (immersionShHom q α)) :=
   sectionsRestrictionDeltaIso (immersionShHom q α) ⊤
 
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

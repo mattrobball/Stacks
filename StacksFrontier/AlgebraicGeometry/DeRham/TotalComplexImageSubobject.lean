@@ -39,11 +39,13 @@ index, so in degree `n` the step is the image of the single summand
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GradedObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GradedObject
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category C] [Abelian C]
   {I₁ I₂ I₁₂ : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c₁₂ : ComplexShape I₁₂}
@@ -92,3 +94,4 @@ theorem imageSubobject_eq_of_isGreatest {Z : C} {i₁₂ : I₁₂} (W : (K.tota
 end HomologicalComplex₂
 
 end
+end Stacks

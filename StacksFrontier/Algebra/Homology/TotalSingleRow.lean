@@ -52,9 +52,10 @@ isomorphism `(K⟦n⟧).homology a ≅ K.homology a'` for `n + a = a'`.
 * [The Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex
+open _root_.CategoryTheory Limits HomologicalComplex
 
 namespace StacksDraft.TotalSingleRow
 
@@ -278,3 +279,4 @@ end Acyclic
 end StacksDraft.TotalSingleRow
 
 end
+end Stacks

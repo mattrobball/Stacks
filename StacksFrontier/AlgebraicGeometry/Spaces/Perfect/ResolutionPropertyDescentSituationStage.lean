@@ -48,17 +48,19 @@ situation of Stacks 0GUY.
 * [Stacks Project, Tag 07SN](https://stacks.math.columbia.edu/tag/07SN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- A morphism conjugated by isomorphisms on both sides is étale and surjective if it is. -/
 private theorem isEtale_and_isSurjective_iso_comp_comp_iso
@@ -161,7 +163,7 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
     isPullback_hom_of_isPullback B S hS sq
   have hbig : IsPullback ((openComplement B S hS Zi.val).fromPreimage gi.hom)
       (((openComplement B S hS Zi.val).preimage gi.hom).ι ≫ sit.π) t (limit.π D (op i)) :=
-    (Subfunctor.isPullback_preimage gi.hom (openComplement B S hS Zi.val)).paste_vert sqp
+    (CategoryTheory.Subfunctor.isPullback_preimage gi.hom (openComplement B S hS Zi.val)).paste_vert sqp
   have : Mono sit.j := mono_of_presheaf_isOpenImmersion sit.isOpenImmersion_j
   have hjT : Set.range (pointsMap B S hS (yoneda.obj sit.V) sit.j) =
       (Set.range (pointsMap B S hS (Zi.val.preimage gi.hom).toFunctor
@@ -183,7 +185,7 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
       simp
     · simp
     · simp
-  let eV : yoneda.obj sit.V ≅ pullback (limit.π D (op i)) t := hV.flip.isoPullback
+  let eV : yoneda.obj sit.V ≅ Limits.pullback (limit.π D (op i)) t := hV.flip.isoPullback
   have heV : eV.hom ≫ pullback.fst (limit.π D (op i)) t = sit.φ := hV.flip.isoPullback_hom_fst
   have : IsIso M.targetToBase := (inferInstance : IsIso (𝟙 (D.obj (op i))))
   let κ := asIso (pullback.fst (limit.π M.base (op M.initial)) M.targetToBase)
@@ -209,13 +211,13 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
   have hsu' : IsSurjective B S hS (M.mapAt i' hii') :=
     M.isSurjective_mapAt_of_le hi₂ (hk₂.trans hk') hsu₂
   obtain ⟨V', hV'aff, ⟨eV'⟩⟩ :
-      IsAffineSpace B S hS (pullback (M.baseAtToInitial i' hii') M.sourceToBase) :=
+      IsAffineSpace B S hS (Limits.pullback (M.baseAtToInitial i' hii') M.sourceToBase) :=
     isAffineSpace_source_of_isAffineHom
       (DS.transition_affine (homOfLE (show j₃ ≤ ⟨i', hii'⟩ from hj₃')).op) haff₃
   let gst : (⟨D.obj (op i'), hD _⟩ : AlgebraicSpaces B S hS) ⟶ ⟨D.obj (op i), hD _⟩ :=
     ObjectProperty.homMk (D.map (homOfLE hii').op)
   let Y' : AlgebraicSpaces B S hS :=
-    ⟨pullback πi.hom gst.hom,
+    ⟨Limits.pullback πi.hom gst.hom,
         isAlgebraicSpace_pullback B S hS πi.hom gst.hom Yi.property (hD _) (hD _)⟩
   let π' : Y' ⟶ ⟨D.obj (op i'), hD _⟩ := ObjectProperty.homMk (pullback.snd πi.hom gst.hom)
   let g' : Y' ⟶ Yi := ObjectProperty.homMk (pullback.fst πi.hom gst.hom)
@@ -246,7 +248,7 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
     isPullback_hom_of_isPullback B S hS sq'
   have hstage : IsPullback (((openComplement B S hS Zi.val).preimage g'.hom).ι ≫ π'.hom)
       ((openComplement B S hS Zi.val).fromPreimage g'.hom) (M.baseAtToInitial i' hii') t :=
-    ((Subfunctor.isPullback_preimage g'.hom (openComplement B S hS Zi.val)).paste_vert sq'p).flip
+    ((CategoryTheory.Subfunctor.isPullback_preimage g'.hom (openComplement B S hS Zi.val)).paste_vert sq'p).flip
   let e₂ := hstage.isoIsPullback _ _ (M.sourceAt_isPullback i' hii')
   have he₂ : e₂.hom ≫ pullback.fst (M.baseAtToInitial i' hii') M.sourceToBase =
       ((openComplement B S hS Zi.val).preimage g'.hom).ι ≫ π'.hom :=
@@ -272,7 +274,7 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
   let Z' := preimageSubspace B S hS g' Zi
   have hZ'fp : IsFinitePresentation B S hS Z'.val.ι :=
     isFinitePresentation_of_isPullback B S hS Z'.property.1 Zi.property.1 Y'.property Yi.property
-      (Subfunctor.isPullback_preimage g'.hom Zi.val) hZi
+      (CategoryTheory.Subfunctor.isPullback_preimage g'.hom Zi.val) hZi
   have hZ'ft : SheafOfModules.IsFiniteTypeOnSite
       (definingIdealSheaf B S hS Y' Z').toSheafOfModules :=
     (isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf B S hS
@@ -298,3 +300,4 @@ theorem exists_resolutionPropertyDescentSituation_stage_of_siteContainsBaseChang
 end AlgebraicGeometry.Space
 
 end
+end Stacks

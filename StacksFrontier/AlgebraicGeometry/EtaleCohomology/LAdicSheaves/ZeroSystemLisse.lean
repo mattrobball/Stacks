@@ -19,7 +19,7 @@ whose levels are all zero, is lisse.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -46,24 +46,24 @@ end Stacks.ConstantSheaf
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ n : ℕ, HasWeakSheafify
-    (SmallEtale.topology B X.obj X.property)
+    (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [Fact ℓ.Prime] [IsNoetherian X.obj]
+  [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **The zero ℓ-adic sheaf is lisse**: every level is zero, hence locally constant. -/
 theorem LAdicSheaf.isLisse_zeroSystem : (LAdicSheaf.zeroSystem B X ℓ).IsLisse := by
   intro n
-  let J := SmallEtale.topology B X.obj X.property
+  let J := topology B X.obj X.property
   have : ∀ V, HasSheafify (J.over V) (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) := fun V =>
     Stacks.ConstantSheaf.hasSheafify_moduleCat.{u + 1, u, 0, 0} _ _
   have : ∀ V, (constantSheaf (J.over V)

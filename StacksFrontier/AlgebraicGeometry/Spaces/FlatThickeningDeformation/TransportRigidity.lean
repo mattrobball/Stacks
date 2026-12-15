@@ -24,15 +24,17 @@ structure sheaves needs this rigidity. The 2-isomorphisms moving between `transp
 * `AlgebraicGeometry.Space.FlatThickeningDeformation.eq_of_withRingsHom_twoIso`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatThickeningDeformation.isEquivalence_withRingsHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
 section FullyFaithfulRigidity
 
@@ -170,3 +172,4 @@ end RingedGeneric
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

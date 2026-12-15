@@ -46,15 +46,17 @@ algebraic spaces.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -140,10 +142,10 @@ theorem presheafEtale_of_etaleCover
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (ι : ∀ i, Fi i ⟶ G) (hcoprod : IsColimit (Cofan.mk G ι)) (g : G.obj ⟶ F)
     (hetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g)) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) g := by
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) g := by
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists fun V γ => ?_
   obtain ⟨X, σ, fst, c, hsq, hsqi⟩ := exists_isPullback_sigma_of_etaleCover B S hS hF ι hcoprod g
@@ -187,14 +189,14 @@ theorem isAlgebraicSpace_of_etale_cover
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)}
     (ι : ∀ i, Fi i ⟶ G) (hcoprod : IsColimit (Cofan.mk G ι)) (g : G.obj ⟶ F)
     (hetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) g) :
     IsAlgebraicSpace B S hS F := by
   have hG : IsAlgebraicSpace B S hS G.obj :=
     isAlgebraicSpace_coproduct_of_admitsCoproductIndex B S hS (fun i => (Fi i).obj) hFi G ι
       hcoprod
   have het : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) g :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) g :=
     Space.presheafEtale_of_etaleCover B S hS hF ι hcoprod g hetale
   exact isAlgebraicSpace_of_relativelyRepresentable_surjective_etale B S hS hG hF g
     (Space.presheaf_surjective_of_isLocallySurjective B S hS het.rep hsurj) het
@@ -202,3 +204,4 @@ theorem isAlgebraicSpace_of_etale_cover
 end AlgebraicGeometry
 
 end
+end Stacks

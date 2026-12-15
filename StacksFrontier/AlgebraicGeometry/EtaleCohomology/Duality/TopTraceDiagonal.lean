@@ -63,7 +63,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.
 
 /-- **The action of `c ∈ Ext^n(𝟙, 𝟙)` on the unit is `c`**: `- ⊗ 𝟙` is the identity through the
 right unitor, and the two unitors of `𝟙` agree. -/
-theorem action_tensorUnit {n : ℕ} (c : Ext.{w} (𝟙_ C) (𝟙_ C) n)
+theorem action_tensorUnit {n : ℕ} (c : Abelian.Ext.{w} (𝟙_ C) (𝟙_ C) n)
     [(MonoidalCategory.tensorRight (𝟙_ C)).Additive]
     [PreservesFiniteLimits (MonoidalCategory.tensorRight (𝟙_ C))]
     [PreservesFiniteColimits (MonoidalCategory.tensorRight (𝟙_ C))] :
@@ -97,7 +97,7 @@ theorem flatFibres_constantModuleSheaf {N : ℕ} (S : Scheme.{u}) :
       (forget₂ (ModuleCat.{u + 1} (ZMod N)) AddCommGrpCat.{u + 1} ⋙ forget AddCommGrpCat.{u + 1})
     infer_instance
   exact Module.Flat.of_linearEquiv (CategoryTheory.Sites.constantSheafFiberIso
-    ((Scheme.pointSmallEtale s).ulift.{u + 1})
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s)))
       (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N)))).toLinearEquiv
 
 /-- The fibres of a morphism smooth of relative dimension one have dimension `≤ 1`. -/
@@ -106,7 +106,7 @@ theorem topologicalKrullDim_fiber_le_one {X S : Scheme.{u}} (p : X ⟶ S)
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
-    topologicalKrullDimAt_fiber_eq_of_smoothOfRelativeDimension p 1 s z]
+    AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_smoothOfRelativeDimension p 1 s z]
   simp
 
 /-- **A criterion for a morphism out of a constant sheaf to be an isomorphism**: `v : A ⟶ G` with
@@ -115,19 +115,19 @@ of order `n` and the restriction of `ε ≫ v` generates the morphisms `ℤ ⟶ 
 of order `n`. -/
 theorem isIso_of_isZModGenerator_at {S : Scheme.{u}} {n : ℕ} [NeZero n]
     {A G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}} (v : A ⟶ G) (ε : intSheaf S ⟶ A)
-    (hA : ∀ x : S, Nat.card (intSheaf (Spec (.of (GeometricPoint.ofPoint S x).residueField)) ⟶
-      (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint S x).hom).obj A) = n)
+    (hA : ∀ x : S, Nat.card (intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint S x).residueField)) ⟶
+      (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint S x).hom).obj A) = n)
     (hG : ∀ x : S, IsZModGenerator n
-      ((intSheafInverseImageIso (GeometricPoint.ofPoint S x).hom).inv ≫
-        (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint S x).hom).map (ε ≫ v))) :
+      ((intSheafInverseImageIso (AlgebraicGeometry.GeometricPoint.ofPoint S x).hom).inv ≫
+        (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint S x).hom).map (ε ≫ v))) :
     IsIso v := by
   refine isIso_of_geometricStalkAb_family
-    (Ω := fun x : S => (GeometricPoint.ofPoint S x).residueField)
-    (fun x : S => (GeometricPoint.ofPoint S x).hom) ?_ v (fun x => ?_)
+    (Ω := fun x : S => (AlgebraicGeometry.GeometricPoint.ofPoint S x).residueField)
+    (fun x : S => (AlgebraicGeometry.GeometricPoint.ofPoint S x).hom) ?_ v (fun x => ?_)
   · exact Set.eq_univ_of_forall fun s =>
-      Set.mem_iUnion.2 ⟨s, default, GeometricPoint.ofPoint_liesOver S s⟩
-  refine isIso_stalk_of_isIso_etaleAbelianInverseImage_map (GeometricPoint.ofPoint S x) v ?_
-  set y := (GeometricPoint.ofPoint S x).hom
+      Set.mem_iUnion.2 ⟨s, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver S s⟩
+  refine isIso_stalk_of_isIso_etaleAbelianInverseImage_map (AlgebraicGeometry.GeometricPoint.ofPoint S x) v ?_
+  set y := (AlgebraicGeometry.GeometricPoint.ofPoint S x).hom
   refine isIso_of_bijective_comp_intSheaf _ _ ?_
   obtain ⟨e, he⟩ := hG x
   set g := (intSheafInverseImageIso y).inv ≫ (etaleAbelianInverseImage.{u, 0} y).map (ε ≫ v)
@@ -135,7 +135,7 @@ theorem isIso_of_isZModGenerator_at {S : Scheme.{u}} {n : ℕ} [NeZero n]
   have hd : d ≫ (etaleAbelianInverseImage.{u, 0} y).map v = g := by
     simp only [d, g, Category.assoc, ← Functor.map_comp]
   have hsurj : Function.Surjective
-      (fun z : intSheaf (Spec (.of (GeometricPoint.ofPoint S x).residueField)) ⟶
+      (fun z : intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint S x).residueField)) ⟶
         (etaleAbelianInverseImage.{u, 0} y).obj A =>
           z ≫ (etaleAbelianInverseImage.{u, 0} y).map v) := by
     intro c
@@ -144,7 +144,7 @@ theorem isIso_of_isZModGenerator_at {S : Scheme.{u}} {n : ℕ} [NeZero n]
       rw [map_nsmul, he, nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val])
     simp only [Preadditive.nsmul_comp, hd]
     exact hc.symm
-  have : Finite (intSheaf (Spec (.of (GeometricPoint.ofPoint S x).residueField)) ⟶
+  have : Finite (intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint S x).residueField)) ⟶
       (etaleAbelianInverseImage.{u, 0} y).obj A) :=
     Nat.finite_of_card_ne_zero (hA x ▸ NeZero.ne n)
   refine hsurj.bijective_of_nat_card_le ?_
@@ -154,7 +154,7 @@ theorem isIso_of_isZModGenerator_at {S : Scheme.{u}} {n : ℕ} [NeZero n]
 square with `p` proper and `A` with flat fibres, the edge map of `g'⁻¹ c` at `g⁻¹ A` is invertible
 as soon as `g⁻¹ Θ_A` is (proper base change, Tag 0DDE). -/
 theorem isIso_edge_of_isIso_inverseImage_edge {N : ℕ} {Y Y' B B' : Scheme.{u}} (g' : Y' ⟶ Y)
-    (c : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2) (p : Y ⟶ B) (g : B' ⟶ B)
+    (c : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2) (p : Y ⟶ B) (g : B' ⟶ B)
     (p' : Y' ⟶ B') [IsProper p] (hN : N ≠ 0) (sq : IsPullback g' p' p g)
     (A : EtaleModules.{u, 0} (ZMod N) B) (hA : FlatFibres A)
     (h : IsIso ((etaleAbelianInverseImage.{u, 0} g).map (edge p c A (hA.inverseImage p)))) :
@@ -200,7 +200,7 @@ theorem isIso_edge_of_isIso_inverseImage_edge {N : ℕ} {Y Y' B B' : Scheme.{u}}
 /-- **The action of a class on the constant sheaf is the class itself**, read in the derived
 category of abelian sheaves. -/
 private theorem classHom_constantModuleSheaf {Y : Scheme.{u}} {N : ℕ}
-    (c : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
+    (c : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
     (hΛ : FlatFibres (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
       Y.smallEtaleTopology)) :
     classHom c (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
@@ -220,7 +220,7 @@ section Class
 
 variable {k : Type u} [Field k] {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
   [SmoothOfRelativeDimension 1 f] {N : ℕ} (hN0 : N ≠ 0)
-  (hY : IsUnit ((N : ℕ) : Γ(pullback f f, ⊤))) (qY : pullback f f ⟶ Spec (.of k)) {ζ : k}
+  (hY : IsUnit ((N : ℕ) : Γ(Limits.pullback f f, ⊤))) (qY : Limits.pullback f f ⟶ Spec (.of k)) {ζ : k}
   (hζ : IsPrimitiveRoot ζ N)
 
 /-- `U(ℤ/N) ≅ μ_N` through `m ↦ ζ^m` (`Stacks.Kummer.etaleModuleConstantUnderlyingIso`), with the
@@ -236,24 +236,24 @@ def constantUnderlyingRootsOfUnityIso {Y : Scheme.{u}} (qY : Y ⟶ Spec (.of k))
 in `H²(Y, ℤ/N)` through `μ_N ≅ ℤ/N` (`m ↦ ζ^m`), and in `Ext²(Λ_Y, Λ_Y)` through the bijection
 `Stacks.EtaleCohomology.extForgetSheafHAddEquiv`. -/
 def diagonalModuleClass :
-    Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) (pullback f f))) (𝟙_ _) 2 :=
-  (extForgetSheafHAddEquiv (ZMod N) (pullback f f)
+    Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) (Limits.pullback f f))) (𝟙_ _) 2 :=
+  (extForgetSheafHAddEquiv (ZMod N) (Limits.pullback f f)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
-        (pullback f f).smallEtaleTopology) 2).symm
+        (Limits.pullback f f).smallEtaleTopology) 2).symm
     ((Stacks.Kummer.diagonalKummerClass f hN0 hY).comp
       (Ext.mk₀ (constantUnderlyingRootsOfUnityIso qY hN0 hζ).inv) (add_zero 2))
 
 /-- **The defining property of the class**: under the forgetful functor and `ℤ ⟶ ℤ/N`, it is the
 Kummer class of the diagonal read in `H²(Y, ℤ/N)`. -/
 theorem mk₀_comp_mapExactFunctor_diagonalModuleClass :
-    (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (pullback f f))).comp
+    (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (Limits.pullback f f))).comp
         ((diagonalModuleClass f hN0 hY qY hζ).mapExactFunctor
-          (etaleModuleUnderlyingAbelian (pullback f f) (ZMod N))) (zero_add 2) =
+          (etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N))) (zero_add 2) =
       (Stacks.Kummer.diagonalKummerClass f hN0 hY).comp
         (Ext.mk₀ (constantUnderlyingRootsOfUnityIso qY hN0 hζ).inv) (add_zero 2) :=
-  (extForgetSheafHAddEquiv (ZMod N) (pullback f f)
+  (extForgetSheafHAddEquiv (ZMod N) (Limits.pullback f f)
     (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
-      (pullback f f).smallEtaleTopology) 2).apply_symm_apply _
+      (Limits.pullback f f).smallEtaleTopology) 2).apply_symm_apply _
 
 /-- **The action of the class on `pr₂⁻¹ Λ_X`, precomposed with `ℤ ⟶ ℤ/N`, is the Kummer class of
 the diagonal**, up to the identification `μ_N ≅ ℤ/N ≅ pr₂⁻¹ ℤ/N`. -/
@@ -270,36 +270,36 @@ theorem inverseImage_single_comp_classHom
       (Stacks.Kummer.diagonalKummerClass f hN0 hY).hom ≫
         ((DerivedCategory.singleFunctor _ 0).map
           ((constantUnderlyingRootsOfUnityIso qY hN0 hζ).inv ≫
-            (etaleModuleUnderlyingAbelian (pullback f f) (ZMod N)).map
+            (etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N)).map
               ((etaleModuleInverseImageConstantIso.{u, 0} (ZMod N) (pullback.snd f f)).inv.app
                 (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))))))⟦((2 : ℕ) : ℤ)⟧' := by
   set pr := pullback.snd f f
   set c := diagonalModuleClass f hN0 hY qY hζ
-  set U := etaleModuleUnderlyingAbelian (pullback f f) (ZMod N)
+  set U := etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N)
   set ψ := (etaleModuleInverseImageConstantIso.{u, 0} (ZMod N) pr).inv.app
     (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N)))
   have hΛ : FlatFibres (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
-      (pullback f f).smallEtaleTopology) := flatFibres_constantModuleSheaf _
+      (Limits.pullback f f).smallEtaleTopology) := flatFibres_constantModuleSheaf _
   have hL' : (etaleAbelianInverseImage.{u, 0} pr).map
         (etaleModuleUnderlyingAbelianConstantMap (ZMod N) X) ≫
       (etaleModuleUnderlyingAbelianInverseImageIso (ZMod N) pr).hom.app
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) =
       (etaleAbelianInverseImageConstantIso.{u, 0} pr).hom.app (AddCommGrpCat.of (ULift.{u + 1} ℤ)) ≫
-        etaleModuleUnderlyingAbelianConstantMap (ZMod N) (pullback f f) ≫ U.map ψ := by
+        etaleModuleUnderlyingAbelianConstantMap (ZMod N) (Limits.pullback f f) ≫ U.map ψ := by
     rw [etaleModuleUnderlyingAbelianConstantMap_comp_inverseImageConstantIso,
       Iso.hom_inv_id_app_assoc]
   have hcl₀ := congrArg Ext.hom (mk₀_comp_mapExactFunctor_diagonalModuleClass f hN0 hY qY hζ)
   have e1 := Ext.comp_hom
-    (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (pullback f f)))
+    (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (Limits.pullback f f)))
     (c.mapExactFunctor U) (zero_add 2)
   have e2 := Ext.comp_hom (Stacks.Kummer.diagonalKummerClass f hN0 hY)
     (Ext.mk₀ (constantUnderlyingRootsOfUnityIso qY hN0 hζ).inv) (add_zero 2)
   have hcl := e1.symm.trans (hcl₀.trans e2)
   simp only [Ext.mk₀_hom, ShiftedHom.mk₀_comp, ShiftedHom.comp_mk₀] at hcl
   have hcl2 : (DerivedCategory.singleFunctor _ 0).map
-        (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (pullback f f)) ≫
+        (etaleModuleUnderlyingAbelianConstantMap (ZMod N) (Limits.pullback f f)) ≫
         classHom c (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
-          (pullback f f).smallEtaleTopology) hΛ =
+          (Limits.pullback f f).smallEtaleTopology) hΛ =
       (Stacks.Kummer.diagonalKummerClass f hN0 hY).hom ≫
         ((DerivedCategory.singleFunctor _ 0).map
           (constantUnderlyingRootsOfUnityIso qY hN0 hζ).inv)⟦((2 : ℕ) : ℤ)⟧' := by
@@ -323,11 +323,11 @@ end Class
 section Generator
 
 variable {k : Type u} [Field k] {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-  [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f] {N : ℕ} [NeZero N]
-  (hX : IsUnit ((N : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((N : ℕ) : Γ(pullback f f, ⊤)))
-  (qY : pullback f f ⟶ Spec (.of k)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
+  [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f] {N : ℕ} [NeZero N]
+  (hX : IsUnit ((N : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((N : ℕ) : Γ(Limits.pullback f f, ⊤)))
+  (qY : Limits.pullback f f ⟶ Spec (.of k)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- **The edge map of the class at `Λ`, precomposed with `ℤ ⟶ ℤ/N`, is the edge map of the
 Kummer class of the diagonal**, up to the identification `μ_N ≅ pr₂⁻¹ ℤ/N`. -/
 theorem single_comp_edgeHom_unit
@@ -340,7 +340,7 @@ theorem single_comp_edgeHom_unit
         (etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f)).map
           (((DerivedCategory.singleFunctor _ 0).map
             ((constantUnderlyingRootsOfUnityIso qY (NeZero.ne N) hζ).inv ≫
-              (etaleModuleUnderlyingAbelian (pullback f f) (ZMod N)).map
+              (etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N)).map
                 ((etaleModuleInverseImageConstantIso.{u, 0} (ZMod N) (pullback.snd f f)).inv.app
                   (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))))))⟦((2 : ℕ) : ℤ)⟧') := by
   rw [edgeHom, diagonalEdge, ← Adjunction.homEquiv_naturality_left,
@@ -352,15 +352,15 @@ theorem single_comp_edgeHom_unit
 point `x`. -/
 private theorem natCard_hom_intSheaf_inverseImage_constantModuleSheaf {N : ℕ} (X : Scheme.{u})
     (x : X) :
-    Nat.card (intSheaf (Spec (.of (GeometricPoint.ofPoint X x).residueField)) ⟶
-      (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint X x).hom).obj
+    Nat.card (intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)) ⟶
+      (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).obj
         ((etaleModuleUnderlyingAbelian X (ZMod N)).obj
           (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology))) =
       N := by
-  let i := (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint X x).hom).mapIso
+  let i := (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).mapIso
       ((Stacks.ModuleCatLift.constantSheafForget₂Iso.{u + 1} (ZMod N) X.smallEtaleTopology).app
         (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N)))) ≪≫
-    (etaleAbelianInverseImageConstantIso.{u, 0} (GeometricPoint.ofPoint X x).hom).app
+    (etaleAbelianInverseImageConstantIso.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).app
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod N)))
   refine (Nat.card_congr (Iso.homCongr (Iso.refl _) i)).trans ?_
   rw [natCard_hom_intSheaf_constantSheaf, Nat.card_ulift, Nat.card_zmod]
@@ -369,7 +369,7 @@ private theorem natCard_hom_intSheaf_inverseImage_constantModuleSheaf {N : ℕ} 
 every point `x`. -/
 private theorem isUnit_natCast_residueField_ofPoint {X : Scheme.{u}} {N : ℕ}
     (hX : IsUnit (N : Γ(X, ⊤))) (x : X) :
-    IsUnit (N : (GeometricPoint.ofPoint X x).residueField) := by
+    IsUnit (N : (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField) := by
   have := (hX.map ((X.presheaf.germ ⊤ x trivial ≫ X.residue x).hom)).map
     (algebraMap (X.residueField x) (AlgebraicClosure (X.residueField x)))
   rwa [map_natCast, map_natCast] at this
@@ -385,12 +385,12 @@ theorem isIso_edge_unit
   set ε := etaleModuleUnderlyingAbelianConstantMap (ZMod N) X
   set J := (DerivedCategory.singleFunctor _ 0).mapIso
     ((constantUnderlyingRootsOfUnityIso qY (NeZero.ne N) hζ).symm ≪≫
-      (etaleModuleUnderlyingAbelian (pullback f f) (ZMod N)).mapIso
+      (etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N)).mapIso
         ((etaleModuleInverseImageConstantIso.{u, 0} (ZMod N) (pullback.snd f f)).app
           (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N)))).symm)
   refine isIso_of_isZModGenerator_at (n := N) _ ε (fun x => ?_) (fun x => ?_)
   · exact natCard_hom_intSheaf_inverseImage_constantModuleSheaf X x
-  · set y := (GeometricPoint.ofPoint X x).hom
+  · set y := (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom
     have h := isZModGenerator_homologyMap_diagonalEdge f (NeZero.ne N) hY y
       (isUnit_natCast_residueField_ofPoint hX x)
     have hE : ε ≫ (singleHomologyZeroIso _).hom ≫ (DerivedCategory.homologyFunctor _ 0).map
@@ -413,7 +413,7 @@ theorem isIso_edge_unit
       (ν.app ((DerivedCategory.singleFunctor _ 0).obj (intSheaf X))).symm
     let I₂ := ν.app ((etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f)).obj
         (((DerivedCategory.singleFunctor _ 0).obj
-          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) N))⟦(2 : ℤ)⟧)) ≪≫
+          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) N))⟦(2 : ℤ)⟧)) ≪≫
       (etaleAbelianInverseImage.{u, 0} y).mapIso ((DerivedCategory.homologyFunctor _ 0).mapIso
         ((etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f)).mapIso
           ((shiftFunctor _ ((2 : ℕ) : ℤ)).mapIso J)))
@@ -451,7 +451,7 @@ theorem isIso_trace_diagonalModuleClass (G : EtaleModules.{u, 0} (ZMod N) X) :
   have := isIso_edge_unit f hX hY qY hζ hF
   refine isIso_trace_of_fibres (pullback.snd f f) (topologicalKrullDim_fiber_le_one _) hN c
     (fun b A hA => ?_) G
-  set x := (GeometricPoint.ofPoint X b).hom
+  set x := (AlgebraicGeometry.GeometricPoint.ofPoint X b).hom
   have : SmoothOfRelativeDimension 1 (pullback.snd (pullback.snd f f) x) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback (pullback.snd f f) x) inferInstance

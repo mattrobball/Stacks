@@ -36,14 +36,16 @@ the three vertices of the triangle of that homomorphism and its cone.
 * [Stacks Project, Tag 0FSC](https://stacks.math.columbia.edu/tag/0FSC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
   AlgebraicGeometry.RingedSite.hasSheafify_addCommGrpCat
@@ -55,7 +57,7 @@ section Instances
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+  (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- The quasi-isomorphisms of differential graded `A`-modules over the site of a ringed topos are
 multiplicative. -/
@@ -154,8 +156,8 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   (f : RingedToposHom X Y)
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
@@ -170,7 +172,7 @@ instance derivedToposPullbackTensor_commShift :
 /-- The comparison map of the functor of Tag 0FTF commutes with the translations. -/
 instance derivedToposPullbackTensorCounit_commShift :
     NatTrans.CommShift (derivedToposPullbackTensorCounit f φ hφ N) ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedToposPullbackTensor f φ hφ N)
+  CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedToposPullbackTensor f φ hφ N)
     (derivedToposPullbackTensorCounit f φ hφ N) (quasiIsomorphisms.{u, u, u} B) ℤ
 
 /-- **The functor of Tag 0FTF is an exact functor of triangulated categories.** Every morphism of
@@ -181,15 +183,15 @@ instance derivedToposPullbackTensor_isTriangulated :
     (derivedToposPullbackTensor f φ hφ N).IsTriangulated := by
   let W := quasiIsomorphisms.{u, u, u} B
   let P : ObjectProperty (HomotopyCategory.{u, u, u} B) := IsGoodObj
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, s, hs, hK⟩ := exists_quasiIso_isGoodObj B M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ toDerivedCategory.{u, u, u} B).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) (toDerivedCategory.{u, u, u} B)
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) (toDerivedCategory.{u, u, u} B)
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ toDerivedCategory.{u, u, u} B) (W.inverseImage P.ι)
   refine Functor.isTriangulated_of_rightExtension (derivedToposPullbackTensor f φ hφ N)
@@ -213,8 +215,8 @@ section Tags
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
   (N : DifferentialGradedBimodule.{u, u, u} A A')
@@ -269,3 +271,4 @@ end Tags
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

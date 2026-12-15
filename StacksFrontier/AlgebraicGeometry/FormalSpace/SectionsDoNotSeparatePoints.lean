@@ -55,11 +55,13 @@ uncountable set countable, so the limit vanishes.
 * [Stacks Project, Tag 0AI7](https://stacks.math.columbia.edu/tag/0AI7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Polynomial
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -288,8 +290,8 @@ private theorem derivativeSections_isField (K : Type u) [Field K] [CharZero K]
 private theorem specMap_isThickening_of_sqZero {R S : CommRingCat.{u}}
     (f : R ⟶ S) (hf : Function.Surjective f)
     (hker : ∀ x y, f x = 0 → f y = 0 → x * y = 0) :
-    Stacks.Thickenings.IsThickening (Spec.map f) := by
-  refine ⟨IsClosedImmersion.spec_of_surjective f hf, ?_⟩
+    Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map f) := by
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective f hf, ?_⟩
   change Function.Surjective (PrimeSpectrum.comap f.hom)
   intro p
   have hp : p ∈ PrimeSpectrum.zeroLocus (RingHom.ker f.hom) := by
@@ -317,8 +319,8 @@ private theorem infinite_polynomial_spectrum (K : Type u) [Field K] [Infinite K]
 /-- The directed diagram of affine schemes `Spec(A_s)` of the system, indexed by the countable
 subsets of `α` ordered by inclusion. -/
 private def derivativeSchemeDiagram (K : Type u) [CommRing K] (α : Type u) :
-    CountableSubset α ⥤ Scheme.{u} :=
-  (derivativeFunctor K (sparseEmbeddingSystem α)).rightOp ⋙ Scheme.Spec
+    CountableSubset α ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (derivativeFunctor K (sparseEmbeddingSystem α)).rightOp ⋙ AlgebraicGeometry.Scheme.Spec
 
 private theorem derivativeSchemeDiagram_isThickening (K : Type u) [CommRing K]
     (α : Type u) {s t : CountableSubset α} (f : s ⟶ t) :
@@ -339,10 +341,10 @@ private def ringSectionsMap {J : Type v} [Category J]
       _ = f.app j (F.map g (x.val i)) :=
         (congrArg (fun k : F.obj i ⟶ G.obj j => k (x.val i)) (f.naturality g)).symm
       _ = _ := congrArg (fun z => f.app j z) (x.property g)⟩
-  map_one' := Subtype.ext <| funext fun j => map_one (f.app j).hom
-  map_mul' x y := Subtype.ext <| funext fun j => map_mul (f.app j).hom _ _
-  map_zero' := Subtype.ext <| funext fun j => map_zero (f.app j).hom
-  map_add' x y := Subtype.ext <| funext fun j => map_add (f.app j).hom _ _
+  map_one' := Subtype.ext <| _root_.funext fun j => map_one (f.app j).hom
+  map_mul' x y := Subtype.ext <| _root_.funext fun j => map_mul (f.app j).hom _ _
+  map_zero' := Subtype.ext <| _root_.funext fun j => map_zero (f.app j).hom
+  map_add' x y := Subtype.ext <| _root_.funext fun j => map_add (f.app j).hom _ _
 
 /-- Isomorphic diagrams of rings have isomorphic inverse limits. -/
 private def ringSectionsEquiv {J : Type v} [Category J]
@@ -351,27 +353,27 @@ private def ringSectionsEquiv {J : Type v} [Category J]
       RingCat.sectionsSubring (G ⋙ forget₂ CommRingCat RingCat) where
   __ := ringSectionsMap e.hom
   invFun := ringSectionsMap e.inv
-  left_inv x := Subtype.ext <| funext fun j => (e.app j).hom_inv_id_apply (x.val j)
-  right_inv x := Subtype.ext <| funext fun j => (e.app j).inv_hom_id_apply (x.val j)
+  left_inv x := Subtype.ext <| _root_.funext fun j => (e.app j).hom_inv_id_apply (x.val j)
+  right_inv x := Subtype.ext <| _root_.funext fun j => (e.app j).inv_hom_id_apply (x.val j)
 
 /-- The global sections of the stages of the diagram of spectra are the rings of the system. -/
 private def derivativeGlobalSectionsIso (K : Type u) [CommRing K] (α : Type u) :
-    (derivativeSchemeDiagram K α).op ⋙ Scheme.Γ ≅
+    (derivativeSchemeDiagram K α).op ⋙ AlgebraicGeometry.Scheme.Γ ≅
       derivativeFunctor K (sparseEmbeddingSystem α) :=
-  NatIso.ofComponents (fun _ => Scheme.ΓSpecIso _) fun f =>
-    Scheme.ΓSpecIso_naturality ((derivativeFunctor K (sparseEmbeddingSystem α)).map f)
+  NatIso.ofComponents (fun _ => AlgebraicGeometry.Scheme.ΓSpecIso _) fun f =>
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality ((derivativeFunctor K (sparseEmbeddingSystem α)).map f)
 
 private theorem derivativeGlobalSections_isField (K : Type u) [Field K] [CharZero K]
     (α : Type u) [Uncountable α] :
     IsField (RingCat.sectionsSubring
-      ((derivativeSchemeDiagram K α).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat)) :=
+      ((derivativeSchemeDiagram K α).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat)) :=
   (ringSectionsEquiv (derivativeGlobalSectionsIso K α)).toMulEquiv.isField
     (derivativeSections_isField K α)
 
 /-- The diagram of spectra of the system, reindexed by the universe lift of its index set, as
 the index of a presentation of a formal algebraic space must be. -/
 private def liftedDerivativeDiagram (K : Type u) [CommRing K] (α : Type u) :
-    ULift.{u + 1} (CountableSubset α) ⥤ Scheme.{u} :=
+    ULift.{u + 1} (CountableSubset α) ⥤ AlgebraicGeometry.Scheme.{u} :=
   ULift.orderIso.equivalence.functor ⋙ derivativeSchemeDiagram K α
 
 /-- Reindexing an inverse system of rings along the universe lift of its index preorder does
@@ -395,8 +397,8 @@ private def ringSectionsUliftEquiv {I : Type u} [Preorder I]
 private theorem liftedDerivativeGlobalSections_isField
     (K : Type u) [Field K] [CharZero K] (α : Type u) [Uncountable α] :
     IsField (RingCat.sectionsSubring
-      ((liftedDerivativeDiagram K α).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat)) :=
-  (ringSectionsUliftEquiv ((derivativeSchemeDiagram K α).op ⋙ Scheme.Γ)).toMulEquiv.isField
+      ((liftedDerivativeDiagram K α).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat)) :=
+  (ringSectionsUliftEquiv ((derivativeSchemeDiagram K α).op ⋙ AlgebraicGeometry.Scheme.Γ)).toMulEquiv.isField
     (derivativeGlobalSections_isField K α)
 
 /-- The ground field, as a constant subring of every ring of the system. -/
@@ -415,35 +417,35 @@ private def derivativeConstantsNatTrans (K : Type u) [CommRing K] (α : Type u) 
 /-- The structure morphism `Spec(A_s) ⟶ Spec(K)` of a stage over the ground field. -/
 private def derivativeStructureMap (K : Type u) [CommRing K] (α : Type u)
     (s : CountableSubset α) :
-    (derivativeSchemeDiagram K α).obj s ⟶ Spec (CommRingCat.of K) :=
-  Spec.map ((derivativeConstantsNatTrans K α).app (op s))
+    (derivativeSchemeDiagram K α).obj s ⟶ AlgebraicGeometry.Spec (CommRingCat.of K) :=
+  AlgebraicGeometry.Spec.map ((derivativeConstantsNatTrans K α).app (op s))
 
 private theorem derivativeStructureMap_naturality (K : Type u) [CommRing K]
     (α : Type u) {s t : CountableSubset α} (f : s ⟶ t) :
     (derivativeSchemeDiagram K α).map f ≫ derivativeStructureMap K α t =
       derivativeStructureMap K α s := by
-  change Spec.map ((derivativeFunctor K (sparseEmbeddingSystem α)).map f.op) ≫
-      Spec.map ((derivativeConstantsNatTrans K α).app (op t)) =
-      Spec.map ((derivativeConstantsNatTrans K α).app (op s))
-  rw [← Spec.map_comp, ← (derivativeConstantsNatTrans K α).naturality f.op]
+  change AlgebraicGeometry.Spec.map ((derivativeFunctor K (sparseEmbeddingSystem α)).map f.op) ≫
+      AlgebraicGeometry.Spec.map ((derivativeConstantsNatTrans K α).app (op t)) =
+      AlgebraicGeometry.Spec.map ((derivativeConstantsNatTrans K α).app (op s))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← (derivativeConstantsNatTrans K α).naturality f.op]
   simp
 
 /-- A stage of the system as an affine scheme over `Spec(K)` in the big fppf site. -/
 private def derivativeBigAffineObject (K : Type u) [CommRing K] (α : Type u)
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (CommRingCat.of K)))
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
     (hstage : ∀ s, B.Contains ((derivativeSchemeDiagram K α).obj s))
-    (s : CountableSubset α) : BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
+    (s : CountableSubset α) : BigAffineFppf B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS :=
   ⟨Over.mk (show B.obj (hstage s) ⟶ B.obj hS from
     ObjectProperty.homMk (derivativeStructureMap K α s)), by
-      change IsAffine (Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s))))
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s))))
       infer_instance⟩
 
 /-- The presentation of the example: the directed diagram of the affine schemes `Spec(A_s)`
 over `Spec(K)` in the big fppf site. -/
 private def derivativeBigAffineDiagram (K : Type u) [CommRing K] (α : Type u)
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (CommRingCat.of K)))
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
     (hstage : ∀ s, B.Contains ((derivativeSchemeDiagram K α).obj s)) :
-    ULift.{u + 1} (CountableSubset α) ⥤ BigAffineFppf B (Spec (CommRingCat.of K)) hS where
+    ULift.{u + 1} (CountableSubset α) ⥤ BigAffineFppf B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS where
   obj s := derivativeBigAffineObject K α B hS hstage s.down
   map {s t} f := ObjectProperty.homMk (Over.homMk
       (ObjectProperty.homMk ((derivativeSchemeDiagram K α).map
@@ -464,11 +466,11 @@ private def derivativeBigAffineDiagram (K : Type u) [CommRing K] (α : Type u)
 
 private theorem derivativeBigAffineDiagram_isThickening (K : Type u) [CommRing K]
     (α : Type u) (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (CommRingCat.of K)))
+    (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
     (hstage : ∀ s, B.Contains ((derivativeSchemeDiagram K α).obj s))
     {s t : ULift.{u + 1} (CountableSubset α)} (f : s ⟶ t) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+      ((BigAffineFppf.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).map
         ((derivativeBigAffineDiagram K α B hS hstage).map f)) :=
   derivativeSchemeDiagram_isThickening K α
     (homOfLE (show s.down ≤ t.down from (leOfHom f : s ≤ t)))
@@ -517,7 +519,7 @@ private theorem derivative_contains (K : Type u) [CommRing K] (α : Type u)
     (B : BigFppfSite.{u}) (hK : Cardinal.mk K < B.cutoff)
     (hα : Cardinal.mk α < B.cutoff) (s : CountableSubset α) :
     B.Contains ((derivativeSchemeDiagram K α).obj s) := by
-  change (Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s)))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s))))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff
     (derivative_card_lt B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit K α hK hα s)
@@ -553,8 +555,8 @@ private theorem derivative_coproduct_contains (K : Type u) [CommRing K] (α : Ty
   have hμκ : μ < B.cutoff := max_lt B.aleph0_lt_cutoff (max_lt hK hα)
   have hγ : Cardinal.aleph0 ≤ 2 ^ ((2 : Cardinal.{u}) ^ μ) :=
     (hμ.trans (Cardinal.cantor μ).le).trans (Cardinal.cantor _).le
-  change (∐ fun s : ULift.{u + 1} (CountableSubset α) =>
-      (derivativeSchemeDiagram K α).obj s.down).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (∐ fun s : ULift.{u + 1} (CountableSubset α) =>
+      (derivativeSchemeDiagram K α).obj s.down)) < B.cutoff
   let e : (∐ fun s : ULift.{u + 1} (CountableSubset α) =>
       (derivativeSchemeDiagram K α).obj s.down) ≅ ∐ (derivativeSchemeDiagram K α).obj :=
     Sigma.reindex (Equiv.ulift : ULift.{u + 1} (CountableSubset α) ≃ CountableSubset α)
@@ -566,7 +568,7 @@ private theorem derivative_coproduct_contains (K : Type u) [CommRing K] (α : Ty
     rw [Cardinal.mk_set]
     exact (Cardinal.power_le_power_left (by norm_num) hαμ).trans (Cardinal.cantor _).le
   · intro s
-    change (Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s)))).size ≤ _
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (derivativeSubring K (SparseEmbedding s))))) ≤ _
     rw [Scheme.size_Spec]
     exact max_le hγ (derivative_card_le K α μ hμ hKμ hαμ s)
 
@@ -601,19 +603,19 @@ attribute [local instance] sparseEmbedding_empty_subsingleton
 the empty subset is one dimensional, so its square-zero ideal is zero. -/
 private def derivativeEmptyIso (K : Type u) [CommRing K] (α : Type u) :
     (derivativeSchemeDiagram K α).obj ⟨∅, Set.countable_empty⟩ ≅
-      Spec (CommRingCat.of K[X]) := by
+      AlgebraicGeometry.Spec (CommRingCat.of K[X]) := by
   let s : CountableSubset α := ⟨∅, Set.countable_empty⟩
   letI : Nonempty (SparseEmbedding s) := sparseEmbedding_nonempty s
   let e := RingEquiv.ofBijective (derivativeProjection K (SparseEmbedding s))
     ⟨derivativeProjection_injective_of_subsingleton K _, derivativeProjection_surjective K _⟩
-  exact (Scheme.Spec.mapIso e.toCommRingCatIso.op).symm
+  exact (AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op).symm
 
 /-- The empty stage of the system over an infinite field has infinitely many points. -/
 private theorem infinite_derivativeSchemeDiagram_empty (K : Type u) [Field K] [Infinite K]
     (α : Type u) : Infinite ((derivativeSchemeDiagram K α).obj ⟨∅, Set.countable_empty⟩) := by
-  have : Infinite (Spec (CommRingCat.of K[X])) := infinite_polynomial_spectrum K
-  exact Infinite.of_injective (Scheme.homeoOfIso (derivativeEmptyIso K α)).symm
-    (Scheme.homeoOfIso (derivativeEmptyIso K α)).symm.injective
+  have : Infinite (AlgebraicGeometry.Spec (CommRingCat.of K[X])) := infinite_polynomial_spectrum K
+  exact Infinite.of_injective (AlgebraicGeometry.Scheme.homeoOfIso (derivativeEmptyIso K α)).symm
+    (AlgebraicGeometry.Scheme.homeoOfIso (derivativeEmptyIso K α)).symm.injective
 
 /-! ### The coproduct of the stages is representable -/
 
@@ -646,30 +648,30 @@ private theorem mono_of_self_pullback_mono
 /-- A morphism of fppf sheaves whose base changes along represented sheaves are thickenings of
 schemes is a monomorphism. -/
 private theorem mono_of_represented_thickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T : BigFppfOver B S hS} {X : FppfSheaf B S hS}
-    (f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (f : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) : Mono f := by
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hf.rep.snd f)) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) : Mono f := by
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hf.rep.snd f)) :=
     (hf.property_snd f).1
   have : Mono (hf.rep.snd f) := (BigFppfOver.toScheme B S hS).mono_of_mono_map
     (inferInstance : Mono ((BigFppfOver.toScheme B S hS).map (hf.rep.snd f)))
-  have := Sheaf.mono_sheafifiedYoneda_map (J := BigFppfOver.topology B S hS) (hf.rep.snd f)
+  have := CategoryTheory.Sheaf.mono_sheafifiedYoneda_map (J := BigFppfOver.topology B S hS) (hf.rep.snd f)
   exact mono_of_self_pullback_mono (hf.rep.isPullback f)
 
 /-- A morphism of presheaves on the big fppf site over `S` which is surjective and étale after
 every base change along a universe-lifted represented presheaf is locally surjective. -/
 private theorem isLocallySurjective_of_surjective_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
     (hs : (MorphismProperty.relative (uliftYoneda.{w}) (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (he : (MorphismProperty.relative (uliftYoneda.{w}) (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f := by
   refine ⟨fun {T} y => ?_⟩
@@ -702,24 +704,24 @@ alias isLocallySurjective_of_surjective_etale' := isLocallySurjective_of_surject
 the site lifts through the thickening: its base change is a surjective closed immersion onto a
 reduced scheme, hence an isomorphism. -/
 private theorem reduced_lift_thickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : FppfSheaf B S hS} (f : Y ⟶ X)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
     (T : BigFppfOver B S hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
     ∃ l, l ≫ f = g := by
   let q := hf.rep.snd g
   have hq := hf.property_snd g
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) := hq.1
-  have : Surjective ((BigFppfOver.toScheme B S hS).map q) := ⟨hq.2⟩
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) := hq.1
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := ⟨hq.2⟩
   have : IsIso ((BigFppfOver.toScheme B S hS).map q) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have : IsIso q := isIso_of_reflects_iso q (BigFppfOver.toScheme B S hS)
-  refine ⟨inv ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) ≫
+  refine ⟨inv ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) ≫
     hf.rep.fst g, ?_⟩
   rw [Category.assoc, hf.rep.w g, IsIso.inv_hom_id_assoc]
 
@@ -727,27 +729,27 @@ private theorem reduced_lift_thickening
 source: every morphism to the target from an algebraic space admitting a reduced scheme atlas
 factors uniquely through it. -/
 private theorem existsUnique_lift_of_reduced_thickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : FppfSheaf B S hS} (T : BigFppfOver B S hS)
-    (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
     (hι : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) ι)
     (U : FppfSheaf B S hS)
     (V : BigFppfOver B S hS) (q : (uliftYoneda.{u + 1}).obj V ⟶ U.obj)
     (hqs : (MorphismProperty.relative (uliftYoneda.{u + 1}) (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqe : (MorphismProperty.relative (uliftYoneda.{u + 1}) (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
     (g : U ⟶ X) :
-    ∃! l : U ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T, l ≫ ι = g := by
+    ∃! l : U ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T, l ≫ ι = g := by
   let J := BigFppfOver.topology B S hS
-  let H := Sheaf.sheafifiedYoneda J
+  let H := CategoryTheory.Sheaf.sheafifiedYoneda J
   have hmono : Mono ι := mono_of_represented_thickening B S hS ι hι
   let e := representedSheafIso B S hS V
   let q' : H.obj V ⟶ U := ⟨e.inv ≫ q⟩
@@ -786,7 +788,7 @@ private theorem mk_ulift_rat_lt_cutoff (B : BigFppfSite.{u}) :
   (Cardinal.mk_le_aleph0 (α := ULift.{u} ℚ)).trans_lt B.aleph0_lt_cutoff
 
 private theorem contains_spec_ulift_rat (B : BigFppfSite.{u}) :
-    B.Contains (Spec (CommRingCat.of (ULift.{u} ℚ))) := by
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℚ))) := by
   rw [BigFppfSite.Contains, Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (mk_ulift_rat_lt_cutoff B)
 
@@ -801,7 +803,7 @@ private theorem exists_site_field_set :
     ∃ (B : BigFppfSite.{u}) (K : Type u) (_ : Field K) (_ : CharZero K)
       (A : Type u) (_ : Uncountable A),
       Cardinal.mk K < B.cutoff ∧ Cardinal.mk A < B.cutoff ∧
-        B.Contains (Spec (CommRingCat.of K)) := by
+        B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)) := by
   obtain ⟨B, _⟩ := AlgebraicGeometry.exists_common_bigFppfSite.{u, 0}
     (fun e : PEmpty.{1} => (e.elim : BigFppfSite.{u}))
   exact ⟨B, ULift.{u} ℚ, inferInstance, (ULift.ringEquiv : ULift.{u} ℚ ≃+* ℚ).toRingHom.charZero,
@@ -811,22 +813,22 @@ private theorem exists_site_field_set :
 /-- The colimit of the stages of the system is an affine formal algebraic space. -/
 private theorem derivative_isAffineFormalAlgebraicSpace (K : Type u) [CommRing K] (α : Type u)
     (B : BigFppfSite.{u}) (hK : Cardinal.mk K < B.cutoff) (hα : Cardinal.mk α < B.cutoff)
-    (hS : B.Contains (Spec (CommRingCat.of K))) :
-    IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS
+    (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K))) :
+    IsAffineFormalAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS
       (colimit (derivativeBigAffineDiagram K α B hS (derivative_contains K α B hK hα) ⋙
-        BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))) := by
+        BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS))) := by
   let D := derivativeBigAffineDiagram K α B hS (derivative_contains K α B hK hα)
   have : Nonempty (ULift.{u + 1} (CountableSubset α)) := ⟨ULift.up ⟨∅, Set.countable_empty⟩⟩
   have : IsDirected (ULift.{u + 1} (CountableSubset α)) (· ≤ ·) :=
     isDirected_ulift_countableSubset α
   have hD : ∀ ⦃i j : ULift.{u + 1} (CountableSubset α)⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening
-        ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map (D.map f)) :=
+        ((BigAffineFppf.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).map (D.map f)) :=
     fun {_ _} f => derivativeBigAffineDiagram_isThickening K α B hS _ f
-  exact ⟨satisfiesSetTheoreticCondition_of_colimit B (Spec (CommRingCat.of K)) hS D hD _
-      ⟨Iso.refl _⟩ (exists_represented_coproduct B (Spec (CommRingCat.of K)) hS
-        (fun i => (BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj (D.obj i))
+  exact ⟨satisfiesSetTheoreticCondition_of_colimit B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS D hD _
+      ⟨Iso.refl _⟩ (exists_represented_coproduct B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS
+        (fun i => (BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).obj (D.obj i))
         (derivative_coproduct_contains K α B hK hα)),
     _, inferInstance, inferInstance, inferInstance, D, hD, ⟨Iso.refl _⟩⟩
 
@@ -838,7 +840,7 @@ representable thickening `T ⟶ X` through which every morphism to `X` from a re
 space factors uniquely, which determines it up to unique isomorphism. -/
 @[stacks 0CBD]
 public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_reduction_infinite :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
       IsAffineFormalAlgebraicSpace B S hS X ∧
       (∃ (I : Type (u + 1)) (pre : Preorder I),
         letI : Preorder I := pre
@@ -849,34 +851,34 @@ public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_reduction_in
                 ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
             Nonempty (X ≅ colimit
               (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-                Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
+                CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
             (letI : CommRing (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections :=
               @Subring.toCommRing (∀ j, (sectionDiagram B S hS D).obj j) _
                 (RingCat.sectionsSubring
                   (sectionDiagram B S hS D ⋙ forget₂ CommRingCat RingCat.{u}))
             IsField (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections)) ∧
       (∃ T : BigFppfOver B S hS,
-        IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
         Infinite ((BigFppfOver.toScheme B S hS).obj T) ∧
-        ∃ ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X,
+        ∃ ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X,
           (MorphismProperty.relative
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
             (MorphismProperty.inverseImage
-              (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+              (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS))) ι ∧
           ∀ U : FppfSheaf B S hS, Space.IsAlgebraicSpaceULift.{u + 1} B S hS U.obj →
             (∃ (V : BigFppfOver B S hS) (p : (uliftYoneda.{u + 1}).obj V ⟶ U.obj),
               (MorphismProperty.relative (uliftYoneda.{u + 1})
                 (MorphismProperty.inverseImage
-                  (@Surjective.{u} : MorphismProperty Scheme.{u})
+                  (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                   (BigFppfOver.toScheme B S hS))) p ∧
               (MorphismProperty.relative (uliftYoneda.{u + 1})
                 (MorphismProperty.inverseImage
-                  (@Etale.{u} : MorphismProperty Scheme.{u})
+                  (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                   (BigFppfOver.toScheme B S hS))) p ∧
-              IsReduced ((BigFppfOver.toScheme B S hS).obj V)) →
+              AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)) →
             ∀ g : U ⟶ X, ∃! l : U ⟶
-              (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T, l ≫ ι = g) := by
+              (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T, l ≫ ι = g) := by
   classical
   obtain ⟨B, K, _, _, A, _, hK, hA, hS⟩ := exists_site_field_set
   let hstage := derivative_contains K A B hK hA
@@ -884,33 +886,33 @@ public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_reduction_in
   let I := ULift.{u + 1} (CountableSubset A)
   have : Nonempty I := ⟨ULift.up ⟨∅, Set.countable_empty⟩⟩
   have : IsDirected I (· ≤ ·) := isDirected_ulift_countableSubset A
-  let E := D ⋙ BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS)
+  let E := D ⋙ BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS)
   let X := colimit E
   have hD : ∀ ⦃i j : I⦄ (f : i ⟶ j), Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map (D.map f)) :=
+      ((BigAffineFppf.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).map (D.map f)) :=
     fun {_ _} f => derivativeBigAffineDiagram_isThickening K A B hS hstage f
-  refine ⟨B, Spec (CommRingCat.of K), hS, X,
+  refine ⟨B, AlgebraicGeometry.Spec (CommRingCat.of K), hS, X,
     derivative_isAffineFormalAlgebraicSpace K A B hK hA hS, ?_, ?_⟩
   · exact ⟨I, inferInstance, inferInstance, inferInstance, D, hD, ⟨Iso.refl _⟩,
       liftedDerivativeGlobalSections_isField K A⟩
   · let i : I := ULift.up ⟨∅, Set.countable_empty⟩
-    let T := (BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj (D.obj i)
-    have hT : IsReduced ((BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS).obj T) := by
-      change IsReduced ((derivativeSchemeDiagram K A).obj ⟨∅, Set.countable_empty⟩)
-      exact isReduced_of_isOpenImmersion (derivativeEmptyIso K A).hom
-    have hι := isThickening_colimitι B (Spec (CommRingCat.of K)) hS D hD X (Iso.refl _) i
+    let T := (BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).obj (D.obj i)
+    have hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).obj T) := by
+      change AlgebraicGeometry.IsReduced ((derivativeSchemeDiagram K A).obj ⟨∅, Set.countable_empty⟩)
+      exact AlgebraicGeometry.isReduced_of_isOpenImmersion (derivativeEmptyIso K A).hom
+    have hι := isThickening_colimitι B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS D hD X (Iso.refl _) i
     refine ⟨T, hT, infinite_derivativeSchemeDiagram_empty K A,
       colimit.ι E i ≫ (Iso.refl X).hom, hι, ?_⟩
     rintro U - ⟨V, p, hps, hpe, hV⟩ g
-    exact existsUnique_lift_of_reduced_thickening B (Spec (CommRingCat.of K)) hS T _ hι
+    exact existsUnique_lift_of_reduced_thickening B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS T _ hι
       U V p hps hpe hV g
 
 /-- The example of Stacks 0CBD, with the two features that obstruct McQuillan's criterion
 collected for a single presentation: the inverse limit of the section rings is a field, while
 one of the stages has infinitely many points. -/
 public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_infinite_stage :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
       IsAffineFormalAlgebraicSpace B S hS X ∧
       ∃ (I : Type (u + 1)) (pre : Preorder I),
         letI : Preorder I := pre
@@ -921,7 +923,7 @@ public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_infinite_sta
                 ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
             Nonempty (X ≅ colimit
               (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-                Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
+                CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
             (letI : CommRing (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections :=
               @Subring.toCommRing (∀ j, (sectionDiagram B S hS D).obj j) _
                 (RingCat.sectionsSubring
@@ -935,14 +937,14 @@ public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_infinite_sta
   let I := ULift.{u + 1} (CountableSubset A)
   have : Nonempty I := ⟨ULift.up ⟨∅, Set.countable_empty⟩⟩
   have : IsDirected I (· ≤ ·) := isDirected_ulift_countableSubset A
-  let E := D ⋙ BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS)
+  let E := D ⋙ BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS)
   let X := colimit E
   have hD : ∀ ⦃i j : I⦄ (f : i ⟶ j), Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map (D.map f)) :=
+      ((BigAffineFppf.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hS).map (D.map f)) :=
     fun {_ _} f => derivativeBigAffineDiagram_isThickening K A B hS hstage f
   let i : I := ULift.up ⟨∅, Set.countable_empty⟩
-  refine ⟨B, Spec (CommRingCat.of K), hS, X,
+  refine ⟨B, AlgebraicGeometry.Spec (CommRingCat.of K), hS, X,
     derivative_isAffineFormalAlgebraicSpace K A B hK hA hS, I, inferInstance, inferInstance,
     inferInstance, D, hD, ⟨Iso.refl _⟩, liftedDerivativeGlobalSections_isField K A, i,
     infinite_derivativeSchemeDiagram_empty K A⟩
@@ -950,3 +952,4 @@ public theorem exists_isAffineFormalAlgebraicSpace_sections_isField_infinite_sta
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

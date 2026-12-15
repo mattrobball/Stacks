@@ -29,13 +29,15 @@ and the inverse image of the constant sheaf with value `E` is the constant sheaf
 * [Stacks Project, Tag 0GL2](https://stacks.math.columbia.edu/tag/0GL2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -76,3 +78,4 @@ public abbrev smallEtaleConstantPullbackIso {S T : B.Scheme} (f : T ⟶ S) (E : 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -57,22 +57,22 @@ variable {X Y : Scheme.{u}}
 `L`. -/
 theorem pullbackPicardClass_schemeTensorPower_add_one (φ : X ⟶ Y)
     (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L) (m : ℤ) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L) (m : ℤ) :
     pullbackPicardClass φ (schemeTensorPower Y L hL (m + 1))
         (isInvertible_schemeTensorPower Y L hL (m + 1)) =
       pullbackPicardClass φ (schemeTensorPower Y L hL m)
           (isInvertible_schemeTensorPower Y L hL m) +
         pullbackPicardClass φ L hL := by
-  have := @TensorPower.isEquivalence_tensorRightFunctor _ _ _ Y.presheaf Y.ringCatIsSheaf _ _
+  have := @TensorPower.isEquivalence_tensorRightFunctor _ _ _ Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) _ _
     L hL
   rw [← pullbackPicardClass_schemeTensor φ _ L (isInvertible_schemeTensorPower Y L hL m) hL]
   exact pullbackPicardClass_congr φ _ _ _ _
-    (TensorPower.tensorPowerSuccIso Y.presheaf Y.ringCatIsSheaf L m).symm
+    (TensorPower.tensorPowerSuccIso Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L m).symm
 
 /-- **The pullback class of `L^{⊗ n}` is `n` times the pullback class of `L`.** -/
 theorem pullbackPicardClass_schemeTensorPower (φ : X ⟶ Y)
     (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L) (n : ℤ) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L) (n : ℤ) :
     pullbackPicardClass φ (schemeTensorPower Y L hL n)
         (isInvertible_schemeTensorPower Y L hL n) =
       n • pullbackPicardClass φ L hL := by
@@ -100,7 +100,7 @@ theorem triangularNumber_sub_triangularNumber_neg (n : ℤ) :
 
 variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
   (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 /-! ### Functoriality of the classes of `[n]^*L` -/
 
@@ -117,14 +117,14 @@ theorem zpowIdPicardClass_comp (m n : ℤ) :
 theorem pullbackPicardClass_inv_pullbackOver_inv :
     pullbackPicardClass (ι : A ⟶ A).left (pullbackOver (ι : A ⟶ A) L)
         (isInvertible_pullbackOver (ι : A ⟶ A) L hL) =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
   rw [← Stacks.SheafOfModules.pullbackPicardClass_comp, ← Over.comp_left, GrpObj.inv_comp_inv,
     Over.id_left, Stacks.SheafOfModules.pullbackPicardClass_id]
 
 /-- The class of `[n]^*L` only depends on the isomorphism class of `L`. -/
 theorem zpowIdPicardClass_congr
     (M : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf M)
+    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) M)
     (e : L ≅ M) (n : ℤ) :
     zpowIdPicardClass A L hL n = zpowIdPicardClass A M hM n :=
   Stacks.SheafOfModules.pullbackPicardClass_congr _ L M hL hM e
@@ -132,7 +132,7 @@ theorem zpowIdPicardClass_congr
 /-- **`[n]^*(L ⊗ M) ≅ [n]^*L ⊗ [n]^*M`**, at the level of classes in `Pic(A)`. -/
 theorem zpowIdPicardClass_schemeTensor
     (M : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf M) (n : ℤ) :
+    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) M) (n : ℤ) :
     zpowIdPicardClass A (schemeTensor A.left L M)
         (Stacks.SheafOfModules.isInvertible_schemeTensor A.left L M hL hM) n =
       zpowIdPicardClass A L hL n + zpowIdPicardClass A M hM n :=
@@ -143,12 +143,12 @@ theorem zpowIdPicardClass_schemeTensor
 /-- `[-1]^*(L ⊗ P) ≅ Q` as soon as the classes of `[-1]^*L + [-1]^*P` and `Q` in `Pic(A)` agree. -/
 private theorem nonempty_pullbackOver_inv_schemeTensor_iso
     {P Q : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace)}
-    (hP : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf P)
-    (hQ : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf Q)
+    (hP : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) P)
+    (hQ : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) Q)
     (h : pullbackPicardClass (ι : A ⟶ A).left L hL + pullbackPicardClass (ι : A ⟶ A).left P hP =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf Q hQ) :
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) Q hQ) :
     Nonempty (pullbackOver (ι : A ⟶ A) (schemeTensor A.left L P) ≅ Q) := by
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver (ι : A ⟶ A) _
       (Stacks.SheafOfModules.isInvertible_schemeTensor A.left _ _ hL hP)) hQ).mp ?_
   rw [← Stacks.SheafOfModules.pullbackPicardClass_eq_picardClass _ _
@@ -200,9 +200,9 @@ theorem nonempty_pullbackOver_inv_antisymmetrization :
 /-- `[n]^*L ≅ L^{⊗ m}` as soon as the class of `[n]^*L` in `Pic(A)` is `m` times that of `L`. -/
 theorem nonempty_zpowId_pullback_iso_tensorPower_of_zpowIdPicardClass_eq {n m : ℤ}
     (h : zpowIdPicardClass A L hL n =
-      m • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL) :
+      m • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL) :
     Nonempty (pullbackOver ((𝟙 A : A ⟶ A) ^ n) L ≅ schemeTensorPower A.left L hL m) := by
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver ((𝟙 A : A ⟶ A) ^ n) L hL)
     (Stacks.SheafOfModules.isInvertible_schemeTensorPower A.left L hL m)).mp ?_
   rw [Stacks.SheafOfModules.picardClass_schemeTensorPower, ← h]
@@ -218,7 +218,7 @@ variable [AlgebraicGeometry.IsAbelianVariety k A]
 times the class of `[-1]^*L`. -/
 theorem zpowIdPicardClass_eq_triangularNumber (n : ℤ) :
     zpowIdPicardClass A L hL n =
-      triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL :=
   zpowIdPicardClass_eq A L hL (hasTheoremOfTheCube k A) n
 
@@ -227,11 +227,11 @@ times the class of `L`. -/
 theorem zpowIdPicardClass_eq_of_antisymmetric
     (hanti : Nonempty (pullbackOver (ι : A ⟶ A) L ≅ schemeTensorPower A.left L hL (-1)))
     (n : ℤ) :
-    zpowIdPicardClass A L hL n = n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+    zpowIdPicardClass A L hL n = n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
   have h : pullbackPicardClass (ι : A ⟶ A).left L hL =
-      (-1 : ℤ) • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+      (-1 : ℤ) • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
     rw [← Stacks.SheafOfModules.picardClass_schemeTensorPower A.left L hL (-1)]
-    exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+    exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
       (isInvertible_pullbackOver (ι : A ⟶ A) L hL)
       (Stacks.SheafOfModules.isInvertible_schemeTensorPower A.left L hL (-1))).mpr hanti
   rw [zpowIdPicardClass_eq_triangularNumber A L hL, h, smul_smul, mul_neg_one,

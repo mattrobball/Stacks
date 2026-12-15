@@ -55,14 +55,16 @@ spaces, and the sheafification instances of the small étale ringed topos are su
 * [Stacks Project, Tag 0D12](https://stacks.math.columbia.edu/tag/0D12)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward _root_.TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v₁ u₁ w₁
 
@@ -99,8 +101,9 @@ theorem isZero_homology_negOne_stalk_baseChangedCotangentComplex_iff
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The inverse-image form of `f♯` on the image of a section under the unit of
 `f⁻¹ ⊣ f_*`** is the pullback of that section along `f`: on an open `V` of `Y`, the inverse-image
@@ -114,7 +117,7 @@ theorem fSharpInverseImage_app_zariskiInverseImageAdjunction_unit (V : Y.Opens) 
   let JX := Opens.grothendieckTopology X
   let adj := commRingImageAdjunction (zariskiRingedToposHom f).toToposHom
   let rN := restrictionCommRingNatIso JY JX (Opens.map f.base)
-  have key : (adj.ofNatIsoRight rN).homEquiv Y.zariskiRingedTopos.O _ (𝟙 _) ≫
+  have key : (adj.ofNatIsoRight rN).homEquiv (zariskiRingedTopos Y).O _ (𝟙 _) ≫
       ((Opens.map f.base).sheafPushforwardContinuous CommRingCat.{u} JY JX).map
         (zariskiRingedToposHom f).fSharpInverseImage = zariskiSharp f := by
     refine ((adj.ofNatIsoRight rN).homEquiv_naturality_right (𝟙 _)
@@ -131,15 +134,16 @@ theorem fSharpInverseImage_app_zariskiInverseImageAdjunction_unit (V : Y.Opens) 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T₁ T₂ : BigFppfOver B S hS} (h : T₁ ⟶ T₂)
 
 /-- `H⁻¹` of the cotangent complex of a morphism of represented algebraic spaces is `H⁻¹` of
 `ε^*L_{X₀/Y₀} = L_{ε⁻¹𝒪_{X₀}/ε⁻¹f₀⁻¹𝒪_{Y₀}} ⊗ 𝒪_X`. -/
 theorem isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_baseChanged :
     IsZero ((cotangentComplex B S hS (representedSpaceMap B S hS h)).homology (-1)) ↔
-      IsZero ((Sheaf.baseChangedCotangentComplex.{u + 1, u, u}
+      IsZero ((CategoryTheory.Sheaf.baseChangedCotangentComplex.{u + 1, u, u}
         (SmallEtale.topology B S hS (yoneda.obj T₁))
         (representedInverseImageStructureMap B S hS h)
         (representedToZariskiRingedToposHom B S hS T₁).fSharpInverseImage).homology (-1)) := by
@@ -153,7 +157,7 @@ theorem isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_baseChan
 geometric point, with fibres in the universe of the coefficients. -/
 noncomputable abbrev representedSitePoint (xb : GeometricPoint B S hS (yoneda.obj T₁)) :
     (SmallEtale.topology B S hS (yoneda.obj T₁)).Point.{u + 1} :=
-  (etaleSitePoint B S hS (yoneda.obj T₁) xb (isAlgebraicSpace_yoneda B S hS T₁)).ulift.{u + 1}
+  (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS (yoneda.obj T₁) xb (isAlgebraicSpace_yoneda B S hS T₁)))
 
 /-- A cohomology sheaf of a complex of `𝒪_X`-modules on a represented algebraic space vanishes
 exactly when the corresponding cohomology of every stalk complex at a geometric point does. -/
@@ -207,7 +211,7 @@ the naive cotangent complex of the stalk ring map of `ε⁻¹f₀⁻¹𝒪_{Y₀
 theorem isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_forall :
     IsZero ((cotangentComplex B S hS (representedSpaceMap B S hS h)).homology (-1)) ↔
       ∀ xb : GeometricPoint B S hS (yoneda.obj T₁),
-        Subsingleton (@Algebra.H1Cotangent _ (Sheaf.pointStalkAlgebra.{u + 1, u, u}
+        Subsingleton (@Algebra.H1Cotangent _ (CategoryTheory.Sheaf.pointStalkAlgebra.{u + 1, u, u}
           (SmallEtale.topology B S hS (yoneda.obj T₁)) (representedSitePoint B S hS xb)
           (representedInverseImageStructureMap B S hS h)) _ _ (CommAlgCat.algebra _)) := by
   let := hasSheafify_smallEtaleRingedTopos B S hS
@@ -218,7 +222,7 @@ theorem isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_forall :
     (isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_baseChanged B S hS h).trans
     ((isZero_homology_iff_forall_representedSitePoint B S hS _ (-1)).trans
       (forall_congr' fun xb ↦ ?_))
-  exact Sheaf.isZero_homology_negOne_stalk_baseChangedCotangentComplex_iff
+  exact CategoryTheory.Sheaf.isZero_homology_negOne_stalk_baseChangedCotangentComplex_iff
     (representedSitePoint B S hS xb) _ _
     (faithfullyFlat_stalkRingHom_representedToZariskiRingedToposHom B S hS xb)
 
@@ -254,8 +258,8 @@ theorem representedInverseImageStalkIso_stalk_structureMap_germ
       (chartPoint B S hS (yoneda.obj T₁) (yonedaIdentityNeighborhood T₁ xb)) ∈ V)
     (b : Γ((BigFppfOver.toScheme B S hS).obj T₂, V)) :
     (representedInverseImageStalkIso B S hS T₁ xb ((BigFppfOver.toScheme B S hS).obj T₁).sheaf).hom
-      ((((etaleSitePoint B S hS (yoneda.obj T₁) xb
-        (isAlgebraicSpace_yoneda B S hS T₁)).ulift.{u + 1}).presheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS (yoneda.obj T₁) xb
+        (isAlgebraicSpace_yoneda B S hS T₁)))).presheafFiber
           (A := CommRingCat.{u + 1})).map (representedInverseImageStructureMap B S hS h).hom
         (representedBaseMapSourceGerm B S hS h xb V hy b)) =
       ULift.up (((BigFppfOver.toScheme B S hS).map h).stalkMap
@@ -264,18 +268,18 @@ theorem representedInverseImageStalkIso_stalk_structureMap_germ
           ((BigFppfOver.toScheme B S hS).obj T₂).presheaf V _ hy b)) := by
   let f₀ := (BigFppfOver.toScheme B S hS).map h
   let Φ₀ := etaleSitePoint B S hS (yoneda.obj T₁) xb (isAlgebraicSpace_yoneda B S hS T₁)
-  let Φ := Φ₀.ulift.{u + 1}
+  let Φ := (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ₀)
   let G₁ := representedImageOpenFunctor B S hS T₁
   let x := chartPoint B S hS (yoneda.obj T₁) (yonedaIdentityNeighborhood T₁ xb)
   let N := (inverseImageCommRingFunctor (Scheme.Hom.zariskiRingedToposHom f₀).toToposHom).obj
-    ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O
   let L := sheafCompose (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
     SheafOfModules.commRingCatULift.{u, u + 1}
   let M := L.obj N
   let O₁ := ((BigFppfOver.toScheme B S hS).obj T₁).sheaf
   let α := (Scheme.Hom.zariskiRingedToposHom f₀).fSharpInverseImage
   let unitZ := (Scheme.Hom.zariskiInverseImageAdjunction f₀).homEquiv
-    ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O N (𝟙 N)
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O N (𝟙 N)
   let W := f₀ ⁻¹ᵁ V
   let Nx := chartOpenNeighborhood B S hS (yonedaIdentityNeighborhood T₁ xb) W hy
   let U := (representedOpensToSmallEtale B S hS T₁).obj W
@@ -310,20 +314,20 @@ theorem representedInverseImageStalkIso_stalk_structureMap_germ
   rw [h3, Scheme.Hom.fSharpInverseImage_app_zariskiInverseImageAdjunction_unit f₀ V b]
   refine (TopCat.Presheaf.germ_res_apply (X := ((BigFppfOver.toScheme B S hS).obj T₁).toTopCat)
     O₁.obj res x (chartPoint_yonedaIdentityNeighborhood_mem B S hS T₁ xb U s) (f₀.app V b)).trans ?_
-  exact (Scheme.Hom.germ_stalkMap_apply f₀ V x hy b).symm
+  exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f₀ V x hy b).symm
 
 /-- Every element of the stalk of `ε⁻¹f₀⁻¹𝒪_{Y₀}` at the point attached to `x̄` is the germ
 of a function on an open of `Y₀` containing the image point. -/
 theorem exists_representedBaseMapSourceGerm_eq (xb : GeometricPoint B S hS (yoneda.obj T₁))
-    (r : (((etaleSitePoint B S hS (yoneda.obj T₁) xb
-      (isAlgebraicSpace_yoneda B S hS T₁)).ulift.{u + 1}).presheafFiber
+    (r : (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS (yoneda.obj T₁) xb
+      (isAlgebraicSpace_yoneda B S hS T₁)))).presheafFiber
         (A := CommRingCat.{u + 1})).obj
       ((representedToZariskiRingedToposHom B S hS T₁).toToposHom.inverseImageRing.obj
         ((sheafCompose (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
           SheafOfModules.commRingCatULift.{u, u + 1}).obj
           ((inverseImageCommRingFunctor (Scheme.Hom.zariskiRingedToposHom
             ((BigFppfOver.toScheme B S hS).map h)).toToposHom).obj
-            ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O))).obj) :
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O))).obj) :
     ∃ (V : ((BigFppfOver.toScheme B S hS).obj T₂).Opens)
       (hy : (BigFppfOver.toScheme B S hS).map h
         (chartPoint B S hS (yoneda.obj T₁) (yonedaIdentityNeighborhood T₁ xb)) ∈ V)
@@ -343,18 +347,18 @@ identifications of Stacks 05V1 of its source and target with `𝒪_{Y₀, f₀ x
 stalk map of `f₀` at `x`. -/
 theorem representedInverseImageStalkIso_stalk_structureMap
     (xb : GeometricPoint B S hS (yoneda.obj T₁))
-    (r : (((etaleSitePoint B S hS (yoneda.obj T₁) xb
-      (isAlgebraicSpace_yoneda B S hS T₁)).ulift.{u + 1}).presheafFiber
+    (r : (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS (yoneda.obj T₁) xb
+      (isAlgebraicSpace_yoneda B S hS T₁)))).presheafFiber
         (A := CommRingCat.{u + 1})).obj
       ((representedToZariskiRingedToposHom B S hS T₁).toToposHom.inverseImageRing.obj
         ((sheafCompose (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
           SheafOfModules.commRingCatULift.{u, u + 1}).obj
           ((inverseImageCommRingFunctor (Scheme.Hom.zariskiRingedToposHom
             ((BigFppfOver.toScheme B S hS).map h)).toToposHom).obj
-            ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O))).obj) :
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O))).obj) :
     ((representedInverseImageStalkIso B S hS T₁ xb ((BigFppfOver.toScheme B S hS).obj T₁).sheaf).hom
-      ((((etaleSitePoint B S hS (yoneda.obj T₁) xb
-        (isAlgebraicSpace_yoneda B S hS T₁)).ulift.{u + 1}).presheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS (yoneda.obj T₁) xb
+        (isAlgebraicSpace_yoneda B S hS T₁)))).presheafFiber
           (A := CommRingCat.{u + 1})).map (representedInverseImageStructureMap B S hS h).hom
         r)).down =
       ((BigFppfOver.toScheme B S hS).map h).stalkMap
@@ -371,7 +375,7 @@ isomorphisms of Stacks 05V1, the stalk map `𝒪_{Y₀, f₀ x} → 𝒪_{X₀, 
 `X₀` under `x̄`, so the two have the same `H¹` of the naive cotangent complex. -/
 theorem subsingleton_h1Cotangent_pointStalkAlgebra_iff
     (xb : GeometricPoint B S hS (yoneda.obj T₁)) :
-    Subsingleton (@Algebra.H1Cotangent _ (Sheaf.pointStalkAlgebra.{u + 1, u, u}
+    Subsingleton (@Algebra.H1Cotangent _ (CategoryTheory.Sheaf.pointStalkAlgebra.{u + 1, u, u}
         (SmallEtale.topology B S hS (yoneda.obj T₁)) (representedSitePoint B S hS xb)
         (representedInverseImageStructureMap B S hS h)) _ _ (CommAlgCat.algebra _)) ↔
       letI := (((BigFppfOver.toScheme B S hS).map h).stalkMap
@@ -423,3 +427,4 @@ theorem isZero_homology_negOne_cotangentComplex_representedSpaceMap_iff_stalkMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

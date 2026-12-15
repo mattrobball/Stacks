@@ -23,16 +23,18 @@ equivalence.
   statement for a slice followed by an equivalence of ringed sites.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.sliceEquivTransport_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -187,7 +189,7 @@ theorem isIso_map_derivedHomothety_sliceEquivTransport_iff
   have := pushforward_preservesFiniteColimitsOfIso (X := X.over U) (Y := Y) eqv φ
   have : (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).Additive :=
-    SheafOfModules.overFunctor_additive _ _
+    Root.SheafOfModules.overFunctor_additive _ _
   have : (sliceEquivPushforward U eqv φ).Additive :=
     pushforward_additive (X := X.over U) (Y := Y) eqv φ
   let c := Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
@@ -208,3 +210,4 @@ end SliceTransport
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -26,15 +26,17 @@ site, one over each `V i`, glues to a single point over `W`.
   of a jointly surjective family of open immersions are equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two sections of a sheaf over `U` agreeing on every member of a covering family of arrows
 are equal. -/
@@ -98,7 +100,7 @@ theorem exists_amalgamation_of_disjoint_openCover
       have : IsEmpty ((BigFppfOver.toScheme B S hS).obj T) :=
         ⟨fun z => hdisj i j hij ((BigFppfOver.toScheme B S hS).map a z)
           ((BigFppfOver.toScheme B S hS).map b z) (by
-            rw [← Scheme.Hom.comp_apply, hw, Scheme.Hom.comp_apply])⟩
+            rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hw, AlgebraicGeometry.Scheme.Hom.comp_apply])⟩
       have := subsingleton_sections_of_isEmpty B S hS X T
       ext z
       exact Subsingleton.elim _ _
@@ -141,11 +143,11 @@ theorem exists_map_from_coproduct
     infer_instance
   have hcov : ∀ w : (BigFppfOver.toScheme B S hS).obj W,
       ∃ i, w ∈ Set.range ((BigFppfOver.toScheme B S hS).map (k i)) :=
-    (sigmaOpenCover D).exists_eq
+    (AlgebraicGeometry.sigmaOpenCover D).exists_eq
   have hdisj : ∀ i j, i ≠ j → ∀ (z : D i) (z' : D j),
       (BigFppfOver.toScheme B S hS).map (k i) z ≠
         (BigFppfOver.toScheme B S hS).map (k j) z' := fun i j hij z z' hz =>
-    hij (congrArg Sigma.fst ((sigmaι_eq_iff D i j z z').mp hz))
+    hij (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff D i j z z').mp hz))
   obtain ⟨q, hq⟩ := exists_amalgamation_of_disjoint_openCover B S hS X V k hk hcov hdisj f
   exact ⟨W, k, q, hq, hk, hcov, hdisj⟩
 
@@ -172,3 +174,4 @@ theorem hom_ext_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

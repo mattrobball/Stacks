@@ -26,12 +26,14 @@ families given on a family covering the site. This is the shape of the gluing pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.DerivedCategoryComparisons
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.DerivedCategoryComparisons
 open Stacks.SheafOfModules.Tensor
 
 universe w₁ w₂ v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -205,3 +207,4 @@ theorem existsUnique_restrictQMap_eq_of_transport {P I : CochainComplex C₁ ℤ
   exact ((key d₂ i).symm.trans (hd₂ i)).trans (hβ i).symm
 
 end AlgebraicGeometry.RingedSite
+end Stacks

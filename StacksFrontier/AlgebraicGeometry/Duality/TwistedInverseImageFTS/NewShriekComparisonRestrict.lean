@@ -35,24 +35,24 @@ universe u
 namespace Stacks.Duality.NormalizedOnOpens
 
 open Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
 section
-variable {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] {A B : FTS T} (g : A ⟶ B)
-  (j : CompactificationOf (Over.mk g.left)) {K : Std B.left} (hK : IsDualizing K) {ω : Std A.left}
+variable {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] {A B : AlgebraicGeometry.FTS T} (g : A ⟶ B)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std B.left} (hK : IsDualizing K) {ω : Std A.left}
   (e : upperShriekDualizing g j hK ≅ ω)
 
 /-- The components of `upperShriekStdIsoFNewShriekOfIso`. -/
 theorem upperShriekStdIsoFNewShriekOfIso_hom_app (M : (plusCoh B.left).FullSubcategory) :
     (upperShriekStdIsoFNewShriekOfIso g j hK e).hom.app M =
       (upperShriekDualityIso g j hK).hom.app M ≫
-        ((sheafHom A.left).obj ((pull g.left).op.obj
-          (((sheafHom B.left).flip.obj K).rightOp.obj ((plusCoh B.left).ι.obj M)))).map e.hom ≫
+        ((TwistedInverseImageDuality.sheafHom A.left).obj ((pull g.left).op.obj
+          (((TwistedInverseImageDuality.sheafHom B.left).flip.obj K).rightOp.obj ((plusCoh B.left).ι.obj M)))).map e.hom ≫
         (relativeDualIsoSheafHom ω).inv.app ((pull g.left).op.obj
-          (((sheafHom B.left).flip.obj K).rightOp.obj ((plusCoh B.left).ι.obj M))) ≫
+          (((TwistedInverseImageDuality.sheafHom B.left).flip.obj K).rightOp.obj ((plusCoh B.left).ι.obj M))) ≫
         ((pull g.left).op ⋙ dualInto ω).map
           ((natIsoRightOp (relativeDualIsoSheafHom K).symm).hom.app
             ((plusCoh B.left).ι.obj M)) := by
@@ -105,8 +105,8 @@ theorem map_hom_comp_map_symm_trans_hom {𝒞 𝒟 : Type*} [Category 𝒞] [Cat
     {a b c : 𝒞} (δ : a ≅ b) (ε : a ≅ c) : G.map δ.hom ≫ G.map (δ.symm ≪≫ ε).hom = G.map ε.hom := by
   rw [← G.map_comp, Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X' X Y : FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
-  (g : X ⟶ Y) (j : CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X' X Y : AlgebraicGeometry.FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
+  (g : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K)
   {ω : Std X.left} (e : upperShriekDualizing g j hK ≅ ω)
 
 /-- **`f^! ≅ f_new^!` restricts to opens.** For an open immersion `h : X' ⟶ X` and an
@@ -135,11 +135,11 @@ theorem upperShriekStdIsoFNewShriekOfIso_restrict (M : (plusCoh Y.left).FullSubc
         ((plusCoh Y.left).ι.obj M)).unop).symm
     ((pull h.left).obj ω)
   have F7 := pullSheafHomMap_naturality_right h.left
-    ((pull g.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K)) e.hom
-  have F6 := ((sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
-      (((sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality ((pull h.left).map e.hom)
-  have F5 := map_hom_comp_map_symm_trans_hom ((sheafHom X'.left).obj
-      (op ((pull (h ≫ g).left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))))
+    ((pull g.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)) e.hom
+  have F6 := ((TwistedInverseImageDuality.sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
+      (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality ((pull h.left).map e.hom)
+  have F5 := map_hom_comp_map_symm_trans_hom ((TwistedInverseImageDuality.sheafHom X'.left).obj
+      (op ((pull (h ≫ g).left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))))
     (upperShriekDualizingRestrictIso h g j hK) ((pull h.left).mapIso e)
   have T2 := upperShriekDualityIso_restrict h g j hK M
   have F9 := (relativeDualIsoSheafHom ((pull h.left).obj ω)).inv.naturality

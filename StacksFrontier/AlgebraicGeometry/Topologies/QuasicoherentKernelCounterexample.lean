@@ -82,6 +82,7 @@ map, since `x + x = 0` in `ℤ/2`.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Functor.OplaxMonoidal
@@ -316,3 +317,4 @@ public theorem not_quasicoherent_closed_under_kernels :
 end ChaoticQCoh.KernelCounterexample
 
 end
+end Stacks

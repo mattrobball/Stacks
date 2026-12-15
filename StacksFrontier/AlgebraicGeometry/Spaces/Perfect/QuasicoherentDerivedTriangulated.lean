@@ -29,20 +29,22 @@ from Descent, Proposition 03DW.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`D_QCoh(𝒪_X)` is a strictly full saturated triangulated subcategory of `D(𝒪_X)`**, for every
 algebraic space `X` (Stacks 06UQ): it is closed under isomorphisms, triangulated, and stable
@@ -70,3 +72,4 @@ theorem qcohDerivedProp_isClosedUnderIsomorphisms (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

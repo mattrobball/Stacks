@@ -26,24 +26,26 @@ or embeds, by a closed immersion, into a fibre of `g`, so it has dimension at mo
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre over a rational point of a compactification of the base.** Let `g : U ⟶ A` be a
 morphism of schemes all of whose fibres have dimension at most `d`, `i : A ⟶ P` an open immersion
 and `y : Spec k ⟶ P` a section of a morphism `P ⟶ Spec k`. Then every scheme `Z` in a cartesian
 square `Z ⟶ U`, `Z ⟶ Spec k` over `g ≫ i` and `y` has dimension at most `d`. -/
 theorem topologicalKrullDim_le_of_isPullback_of_isOpenImmersion {k : Type u} [Field k]
-    {U A P Z : Scheme.{u}} (g : U ⟶ A) (i : A ⟶ P) [IsOpenImmersion i] (fP : P ⟶ Spec (.of k))
-    (y : Spec (.of k) ⟶ P) (hy : y ≫ fP = 𝟙 _) {d : WithBot ℕ∞}
+    {U A P Z : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ A) (i : A ⟶ P) [AlgebraicGeometry.IsOpenImmersion i] (fP : P ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : AlgebraicGeometry.Spec (.of k) ⟶ P) (hy : y ≫ fP = 𝟙 _) {d : WithBot ℕ∞}
     (hfib : ∀ a : A, topologicalKrullDim (g.base ⁻¹' {a}) ≤ d)
-    (a : Z ⟶ U) (c : Z ⟶ Spec (.of k)) (h : IsPullback a c (g ≫ i) y) :
+    (a : Z ⟶ U) (c : Z ⟶ AlgebraicGeometry.Spec (.of k)) (h : IsPullback a c (g ≫ i) y) :
     topologicalKrullDim Z ≤ d := by
-  have : IsClosedImmersion y := isClosedImmersion_of_comp_eq_id fP y hy
-  have : IsClosedImmersion a := by
+  have : AlgebraicGeometry.IsClosedImmersion y := AlgebraicGeometry.isClosedImmersion_of_comp_eq_id fP y hy
+  have : AlgebraicGeometry.IsClosedImmersion a := by
     rw [← h.isoPullback_hom_fst]
     infer_instance
   rcases isEmpty_or_nonempty Z with hZ | hZ
@@ -54,7 +56,7 @@ theorem topologicalKrullDim_le_of_isPullback_of_isOpenImmersion {k : Type u} [Fi
   obtain ⟨z₀⟩ := hZ
   have hmem (z : Z) : a.base z ∈ g.base ⁻¹' {g.base (a.base z₀)} := by
     have hw (t : Z) : i.base (g.base (a.base t)) = y.base (c.base t) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, h.w]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, h.w]
     exact i.isOpenEmbedding.injective ((hw z).trans
       ((congrArg y.base (Subsingleton.elim (c.base z) (c.base z₀))).trans (hw z₀).symm))
   exact (a.isClosedEmbedding.isInducing.codRestrict hmem).topologicalKrullDim_le.trans (hfib _)
@@ -63,21 +65,22 @@ theorem topologicalKrullDim_le_of_isPullback_of_isOpenImmersion {k : Type u} [Fi
 one.** For `Spec R` of finite type over a field `k` and of dimension at most `n + 1` there is a
 morphism `g : Spec R ⟶ 𝔸ⁿ_k` over `k` all of whose fibres have dimension at most one. -/
 theorem exists_mvPolynomial_fibration {k : Type u} [Field k] (R : CommRingCat.{u})
-    (ψ : CommRingCat.of k ⟶ R) [LocallyOfFiniteType (Spec.map ψ)] (n : ℕ)
-    (hdim : topologicalKrullDim (Spec R) ≤ n + 1) :
-    ∃ g : Spec R ⟶ Spec (.of (MvPolynomial (Fin n) k)),
-      g ≫ Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k))) = Spec.map ψ ∧
+    (ψ : CommRingCat.of k ⟶ R) [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ψ)] (n : ℕ)
+    (hdim : topologicalKrullDim (AlgebraicGeometry.Spec R) ≤ n + 1) :
+    ∃ g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)),
+      g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k))) = AlgebraicGeometry.Spec.map ψ ∧
         ∀ a, topologicalKrullDim (g.base ⁻¹' {a}) ≤ 1 := by
   let : Algebra k R := ψ.hom.toAlgebra
   have : Algebra.FiniteType k R :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType) (φ := ψ)).1 inferInstance
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType) (φ := ψ)).1 inferInstance
   obtain ⟨φ, hφ⟩ :=
     Stacks.NoetherNormalization.exists_algHom_mvPolynomial_topologicalKrullDim_fibre_le_one_of_le
       k R n (by rwa [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim])
-  refine ⟨Spec.map (CommRingCat.ofHom φ.toRingHom), ?_, fun a => hφ a⟩
-  rw [← Spec.map_comp]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom), ?_, fun a => hφ a⟩
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext x
   exact φ.commutes x
 
 end AlgebraicGeometry
+end Stacks

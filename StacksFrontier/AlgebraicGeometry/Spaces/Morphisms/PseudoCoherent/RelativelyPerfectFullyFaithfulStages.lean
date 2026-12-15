@@ -28,16 +28,18 @@ at a later stage, `AlgebraicGeometry.Space.RelativeDescentSituation.atStage`, an
 * [Stacks Project, Tag 0DKV](https://stacks.math.columbia.edu/tag/0DKV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- The situation moved to a later stage `i` is the base's reindexing at `i`. -/
@@ -58,3 +60,4 @@ theorem relativelyPerfectFullyFaithful_of_homDescentOfPseudoCoherent
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

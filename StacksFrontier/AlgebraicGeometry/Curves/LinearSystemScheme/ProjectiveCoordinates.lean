@@ -103,7 +103,7 @@ theorem away_mk_eq_eval₂ (j : Fin (n + 1)) (m : ℕ) (p : MvPolynomial (Fin (n
     have h2 : (algebraMap (Away (coordGrading k n) (MvPolynomial.X j)) L) ∘ chartElem k n j =
         fun i => v * algebraMap R L (MvPolynomial.X i) := funext hch
     rw [h1, h2]
-  rw [hval, hhom.eval₂_const_mul]
+  rw [hval, (Stacks.MvPolynomial.IsHomogeneous.eval₂_const_mul hhom)]
   change (Localization.mk p ⟨(MvPolynomial.X j : R) ^ m, ⟨m, rfl⟩⟩ : L) = _
   rw [Localization.mk_eq_mk', IsLocalization.mk'_eq_iff_eq_mul]
   have he : MvPolynomial.eval₂ (algebraMap k L) (fun i => algebraMap R L (MvPolynomial.X i)) p =
@@ -210,8 +210,8 @@ theorem comp_coordMor (g : T' ⟶ T) (c : Fin (n + 1) → Γ(T, ⊤))
     (hc : Ideal.span (Set.range c) = ⊤) :
     g ≫ coordMor h c hc =
       coordMor (g ≫ h) (fun i => g.appTop (c i)) (span_range_comp_eq_top g c hc) := by
-  rw [coordMor, Proj.comp_fromOfGlobalSections _ g _ _
-    (Proj.map_irrelevant_comp_appTop_eq_top _ g _ (map_irrelevant_evalHom h c hc)), coordMor]
+  rw [coordMor, AlgebraicGeometry.Proj.comp_fromOfGlobalSections _ g _ _
+    (AlgebraicGeometry.Proj.map_irrelevant_comp_appTop_eq_top _ g _ (map_irrelevant_evalHom h c hc)), coordMor]
   refine fromOfGlobalSections_congr' ?_ _ _
   refine MvPolynomial.ringHom_ext (fun a => ?_) (fun i => ?_)
   · simp [evalHom, structRingHom_comp]
@@ -221,9 +221,9 @@ theorem comp_coordMor (g : T' ⟶ T) (c : Fin (n + 1) → Γ(T, ⊤))
 theorem coordMor_unit_mul (c : Fin (n + 1) → Γ(T, ⊤)) (hc : Ideal.span (Set.range c) = ⊤)
     (u : Γ(T, ⊤)ˣ) (hc' : Ideal.span (Set.range (fun i => (u : Γ(T, ⊤)) * c i)) = ⊤) :
     coordMor h (fun i => (u : Γ(T, ⊤)) * c i) hc' = coordMor h c hc := by
-  refine (Proj.fromOfGlobalSections_congr_unit (coordGrading k n) _ _ u ?_ _ _).symm
+  refine (AlgebraicGeometry.Proj.fromOfGlobalSections_congr_unit (coordGrading k n) _ _ u ?_ _ _).symm
   intro m a ha
-  exact ((MvPolynomial.mem_homogeneousSubmodule _ _).mp ha).eval₂Hom_const_mul _ _ _
+  exact (Stacks.MvPolynomial.IsHomogeneous.eval₂Hom_const_mul ((MvPolynomial.mem_homogeneousSubmodule _ _).mp ha) _ _ _)
 
 /-- **The chart coordinates `g^♯(Tᵢ / Tⱼ)`** of a morphism `g : T ⟶ Proj k[T₀, …, Tₙ]` landing in
 `D₊(Tⱼ)`. -/

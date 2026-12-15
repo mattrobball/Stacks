@@ -28,7 +28,7 @@ private lemma exists_chartThickening
     Nonempty (ChartThickening B S hS h) := by
   obtain ⟨V, U, a, b, ψ, hae, hbe, has, hbs, hcomm, hψ⟩ :=
     exists_formallyUnramified_surjectiveEtale_chart B S hS h hh
-  let : FormallyUnramified
+  let : AlgebraicGeometry.FormallyUnramified
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) := hψ
   exact ⟨⟨V, U, a, b, ψ, hae, hbe, has, hbs, hcomm, hψ,
     Stacks.Thickenings.universalFirstOrderThickening
@@ -157,7 +157,7 @@ lemma exists_universalThickening_of_relation_pair
     {R V U V' : Scheme.{u}} (s t : R ⟶ V) (q : V ⟶ U)
     (i : V ⟶ V') (p : V' ⟶ U)
     (hu : Stacks.Thickenings.IsUniversalFirstOrderThickening q i p)
-    (hfu : FormallyUnramified (s ≫ q))
+    (hfu : AlgebraicGeometry.FormallyUnramified (s ≫ q))
     (hbase : t ≫ q = s ≫ q) :
     ∃ (H : Stacks.Thickenings.UniversalFirstOrderThickening (s ≫ q))
       (k : H.ambient ⟶ Limits.pullback p p),
@@ -165,7 +165,7 @@ lemma exists_universalThickening_of_relation_pair
       (H.inclusion ≫ k ≫ Limits.pullback.snd p p = t ≫ i) ∧
       (k ≫ Limits.pullback.fst p p ≫ p = H.toBase) ∧
       (k ≫ Limits.pullback.snd p p ≫ p = H.toBase) := by
-  let : FormallyUnramified (s ≫ q) := hfu
+  let : AlgebraicGeometry.FormallyUnramified (s ≫ q) := hfu
   let H := Stacks.Thickenings.universalFirstOrderThickening (s ≫ q)
   have hs : H.inclusion ≫ H.toBase = s ≫ q :=
     H.isUniversal.inclusion_toBase
@@ -180,7 +180,7 @@ lemma exists_universalThickening_of_etale_relation_pair
     {R V U V' : Scheme.{u}} (s t : R ⟶ V) (q : V ⟶ U)
     (i : V ⟶ V') (p : V' ⟶ U)
     (hu : Stacks.Thickenings.IsUniversalFirstOrderThickening q i p)
-    (hs : Etale s) (hq : FormallyUnramified q)
+    (hs : Etale s) (hq : AlgebraicGeometry.FormallyUnramified q)
     (hbase : t ≫ q = s ≫ q) :
     ∃ (H : Stacks.Thickenings.UniversalFirstOrderThickening (s ≫ q))
       (k : H.ambient ⟶ Limits.pullback p p),
@@ -189,15 +189,15 @@ lemma exists_universalThickening_of_etale_relation_pair
       (k ≫ Limits.pullback.fst p p ≫ p = H.toBase) ∧
       (k ≫ Limits.pullback.snd p p ≫ p = H.toBase) := by
   let : Etale s := hs
-  let : FormallyUnramified s := inferInstance
+  let : AlgebraicGeometry.FormallyUnramified s := inferInstance
   exact exists_universalThickening_of_relation_pair s t q i p hu
-    (MorphismProperty.comp_mem @FormallyUnramified s q inferInstance hq) hbase
+    (MorphismProperty.comp_mem @AlgebraicGeometry.FormallyUnramified s q inferInstance hq) hbase
 
 lemma exists_universal_relation_pair_lift
     {R W V U V' : Scheme.{u}} (r : R ⟶ W) (f g : W ⟶ U)
     (s t : R ⟶ V) (q : V ⟶ U) (i : V ⟶ V') (p : V' ⟶ U)
     (hu : Stacks.Thickenings.IsUniversalFirstOrderThickening q i p)
-    (hr : FormallyUnramified r)
+    (hr : AlgebraicGeometry.FormallyUnramified r)
     (hf : Etale f) (hg : Etale g)
     (hsource : r ≫ f = s ≫ q) (htarget : r ≫ g = t ≫ q) :
     let H := Stacks.Thickenings.universalFirstOrderThickening r
@@ -206,9 +206,9 @@ lemma exists_universal_relation_pair_lift
       (H.inclusion ≫ k ≫ Limits.prod.snd = t ≫ i) ∧
       (k ≫ Limits.prod.fst ≫ p = H.toBase ≫ f) ∧
       (k ≫ Limits.prod.snd ≫ p = H.toBase ≫ g) ∧
-      FormallyUnramified (k ≫ Limits.prod.fst) ∧
-      FormallyUnramified (k ≫ Limits.prod.snd) := by
-  let : FormallyUnramified r := hr
+      AlgebraicGeometry.FormallyUnramified (k ≫ Limits.prod.fst) ∧
+      AlgebraicGeometry.FormallyUnramified (k ≫ Limits.prod.snd) := by
+  let : AlgebraicGeometry.FormallyUnramified r := hr
   let H := Stacks.Thickenings.universalFirstOrderThickening r
   have hlift : ∀ (c : R ⟶ V) (e : W ⟶ U), r ≫ e = c ≫ q →
       H.inclusion ≫ (H.toBase ≫ e) = c ≫ q := fun c e he => by
@@ -218,15 +218,15 @@ lemma exists_universal_relation_pair_lift
   obtain ⟨k, hk, _⟩ := universalThickening_lift_pair_distinct_base
     H.inclusion H.isUniversal.isFirstOrderThickening s t (H.toBase ≫ f) (H.toBase ≫ g)
     q i p hu hs ht
-  let : FormallyUnramified H.toBase :=
+  let : AlgebraicGeometry.FormallyUnramified H.toBase :=
     Stacks.Thickenings.UniversalFirstOrderThickening.formallyUnramified_toBase H
   have hproj : ∀ (e : W ⟶ U) (π : V' ⨯ V' ⟶ V'), Etale e →
-      k ≫ π ≫ p = H.toBase ≫ e → FormallyUnramified (k ≫ π) := by
+      k ≫ π ≫ p = H.toBase ≫ e → AlgebraicGeometry.FormallyUnramified (k ≫ π) := by
     intro e π he hke
     let : Etale e := he
-    let : FormallyUnramified ((k ≫ π) ≫ p) := by
+    let : AlgebraicGeometry.FormallyUnramified ((k ≫ π) ≫ p) := by
       rw [Category.assoc, hke]
-      exact MorphismProperty.comp_mem @FormallyUnramified H.toBase e inferInstance inferInstance
+      exact MorphismProperty.comp_mem @AlgebraicGeometry.FormallyUnramified H.toBase e inferInstance inferInstance
     exact FormallyUnramified.of_comp (k ≫ π) p
   exact ⟨k, hk.1, hk.2.1, hk.2.2.1, hk.2.2.2, hproj f _ hf hk.2.2.1, hproj g _ hg hk.2.2.2⟩
 
@@ -334,11 +334,11 @@ lemma formallyUnramified_yoneda_map_of_formallyUnramified_chart
     (a : yoneda.obj V ⟶ F)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) a a)
     (hrα : r ≫ α = s ≫ q) (hrβ : r ≫ β = t ≫ q)
-    (hq : FormallyUnramified
+    (hq : AlgebraicGeometry.FormallyUnramified
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)) :
     AlgebraicGeometry.Space.FormallyUnramified (yoneda.map r) := by
   let Tscheme := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  let : FormallyUnramified (Tscheme.map q) := hq
+  let : AlgebraicGeometry.FormallyUnramified (Tscheme.map q) := hq
   intro T T' hT hT' j hj x y hxy z₁ z₂ hz₁ hz₂
   rcases hz₁ with ⟨hz₁r, hz₁b⟩
   rcases hz₂ with ⟨hz₂r, hz₂b⟩
@@ -347,7 +347,7 @@ lemma formallyUnramified_yoneda_map_of_formallyUnramified_chart
   change j ≫ z₂ = x at hz₂r
   change z₂ ≫ r = y at hz₂b
   change Stacks.Thickenings.IsFirstOrderThickening (Tscheme.map j) at hj
-  let : IsClosedImmersion (Tscheme.map j) := hj.1
+  let : AlgebraicGeometry.IsClosedImmersion (Tscheme.map j) := hj.1
   have key : ∀ (c : R ⟶ V) (γ : W ⟶ U), r ≫ γ = c ≫ q → z₁ ≫ c = z₂ ≫ c := by
     intro c γ hrγ
     have hRestr : j ≫ (z₁ ≫ c) = j ≫ (z₂ ≫ c) := by
@@ -369,7 +369,7 @@ lemma formallyUnramified_scheme_map_of_yoneda
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {R W : AlgebraicGeometry.BigFppfOver B S hS} (r : R ⟶ W)
     (hr : AlgebraicGeometry.Space.FormallyUnramified (yoneda.map r)) :
-    FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r) := by
+    AlgebraicGeometry.FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r) := by
   let hR := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R
   let hW := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W
   have hchart :=
@@ -420,8 +420,8 @@ private lemma exists_lifted_chartKernelPair_over_targetRelation
           H.toBase ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map α) ∧
         (k ≫ Limits.prod.snd ≫ D.thickening.toBase =
           H.toBase ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map β) ∧
-        FormallyUnramified (k ≫ Limits.prod.fst) ∧
-        FormallyUnramified (k ≫ Limits.prod.snd) := by
+        AlgebraicGeometry.FormallyUnramified (k ≫ Limits.prod.fst) ∧
+        AlgebraicGeometry.FormallyUnramified (k ≫ Limits.prod.snd) := by
   obtain ⟨W, α, β, r, hrα, hrβ, hα, hβ, hWpb⟩ :=
     exists_targetRelation_map_of_chartKernelPair B S hS D K
   have hrSite := formallyUnramified_yoneda_map_of_formallyUnramified_chart
@@ -593,7 +593,7 @@ lemma bridge_isPullback_of_preimage_eq_range
   · simp
   · change Subfunctor.toRange i ≫
       eqToHom (congrArg Subfunctor.toFunctor hi.symm) ≫ (Z.preimage f).ι = i ≫ 𝟙 _
-    rw [subfunctor_eqToHom_ι hi.symm,
+    rw [AlgebraicGeometry.subfunctor_eqToHom_ι hi.symm,
       Subfunctor.toRange_ι, Category.comp_id]
   · simp
   · simp

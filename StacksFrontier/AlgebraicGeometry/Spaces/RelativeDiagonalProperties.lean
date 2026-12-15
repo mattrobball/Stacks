@@ -36,15 +36,17 @@ Part (1) of Stacks 03HK — representability of `Δ_f` — is
 * [Stacks Project, Tag 02X4](https://stacks.math.columbia.edu/tag/02X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03HK, part (2).** The relative diagonal of a morphism out of an algebraic space
@@ -53,7 +55,7 @@ over `S` is locally of finite type. -/
 theorem presheaf_locallyOfFiniteType_pullbackDiagonal (f : F ⟶ G)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) :=
   presheaf_pullbackDiagonal_of_diag B S hS f _
     (presheaf_locallyOfFiniteType_diag B S hS F hF)
@@ -64,7 +66,7 @@ morphism out of an algebraic space over `S` is a monomorphism of schemes. -/
 theorem presheaf_monomorphisms_pullbackDiagonal (f : F ⟶ G)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u})
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) :=
   presheaf_pullbackDiagonal_of_diag B S hS f _
     (presheaf_monomorphisms_diag B S hS F hF)
@@ -75,7 +77,7 @@ over `S` is separated. -/
 theorem presheaf_isSeparated_pullbackDiagonal (f : F ⟶ G)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) :=
   presheaf_pullbackDiagonal_of_diag B S hS f _
     (presheaf_isSeparated_diag B S hS F hF)
@@ -86,8 +88,8 @@ over `S` is locally quasi-finite. -/
 theorem presheaf_locallyQuasiFinite_pullbackDiagonal (f : F ⟶ G)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) :=
   presheaf_pullbackDiagonal_of_diag B S hS f _
     (presheaf_locallyQuasiFinite_diag B S hS F hF)
@@ -95,3 +97,4 @@ theorem presheaf_locallyQuasiFinite_pullbackDiagonal (f : F ⟶ G)
 end AlgebraicGeometry
 
 end
+end Stacks

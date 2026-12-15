@@ -64,7 +64,7 @@ universe u
 
 namespace Stacks.DeRham.GysinCohomologyDeRhamConormal
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCohomologyDeRham
 open Stacks.Gysin
@@ -180,7 +180,7 @@ theorem conormalGysinHom_comm_deRham (i : Z ⟶ X) [IsClosedImmersion i]
     [LocallyOfFinitePresentation i] (π : X ⟶ S) {c : ℕ} (p : ℕ)
     (hE : ConormalRank i c) :
     (abelianSheaf X).map (conormalGysinHom i π p hE) ≫ gysinTargetDeRhamHom i π c p =
-      pushforwardDeRhamDifferentialAbHom i π p ≫
+      AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p ≫
         (abelianSheaf X).map (conormalGysinHom i π (p + 1) hE) := by
   refine abSectionsHom_ext fun V x => ?_
   rw [abSectionsHom_comp, abSectionsHom_comp, abSectionsHom_abelianSheaf_map,
@@ -210,24 +210,24 @@ theorem conormalGysinCohomologyMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion 
     [LocallyOfFinitePresentation i] (π : X ⟶ S) {c : ℕ} (p q : ℕ)
     (hE : ConormalRank i c)
     (hvan : SupportVanishing X.toRingedSpace (Set.range i.base) (isClosed_range_base i) c
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))
     (hvan' : SupportVanishing X.toRingedSpace (Set.range i.base) (isClosed_range_base i) c
-      (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)))) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)))) :
     gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q ≫
         abelianHgroupMap X.toRingedSpace (0 : ℤ) ((q : ℤ) + (c : ℤ)) (q + c)
           (by omega) (ambientDeRhamShiftAbHom π c p) =
       abelianHgroupMap X.toRingedSpace (c : ℤ) ((q : ℤ) + (c : ℤ)) q
-          (by omega) (pushforwardDeRhamDifferentialAbHom i π p) ≫
+          (by omega) (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p) ≫
         gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π ((p + 1 : ℕ) : ℤ))
-          (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) hvan'
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) hvan'
           (conormalGysinHom i π (p + 1) hE ≫
             (conormalGysinTargetIso i π c (p + 1)).hom) q :=
   gysinCohomologyMap_comm X.toRingedSpace (Set.range i.base) (isClosed_range_base i) c q
-    hvan hvan' _ _ (pushforwardDeRhamDifferentialAbHom i π p)
+    hvan hvan' _ _ (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p)
     (ambientDeRhamShiftAbHom π c p)
     (pushforwardLocalCohomologyAbelianMap (isClosed_range_base i) c
       (ambientDeRhamShiftAbHom π c p))
@@ -253,15 +253,15 @@ theorem gysinHodgeFormsMapOfConormalRank_eq (i : Z ⟶ X) [IsClosedImmersion i]
     [LocallyOfFinitePresentation i] (π : X ⟶ S) {c : ℕ} (p : ℕ)
     (hE : ConormalRank i c)
     (hvan : SupportVanishing X.toRingedSpace (Set.range i.base) (isClosed_range_base i) c
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))
     (q : ℕ) :
     gysinHodgeFormsMapOfConormalRank i π p hE hvan q =
       ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-          ⟨relativeDifferentialForms (i ≫ π) (p : ℤ),
-            isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
+          ⟨AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ),
+            AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
         gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q := rfl
 
 end Stacks.DeRham.GysinCohomologyDeRhamConormal

@@ -28,27 +28,29 @@ determined by its values on the sections `N ⟶ V` with image in `Z` and `N` loc
 * [Stacks Project, Tag 0AIX](https://stacks.math.columbia.edu/tag/0AIX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `x : U ⟶ V` into a locally Noetherian scheme whose image lies in a closed subset
 `Ws` factors, near any point of `U`, through a monomorphism `N ⟶ V` from a locally Noetherian
 scheme whose image lies in `Ws`. -/
-theorem Scheme.exists_factor_isLocallyNoetherian_of_range_subset {U V : Scheme.{u}}
-    [IsLocallyNoetherian V] (x : U ⟶ V) {Ws : Set V} (hWs : IsClosed Ws)
+theorem Scheme.exists_factor_isLocallyNoetherian_of_range_subset {U V : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian V] (x : U ⟶ V) {Ws : Set V} (hWs : IsClosed Ws)
     (hx : Set.range x.base ⊆ Ws) (u : U) :
-    ∃ (O : U.Opens) (N : Scheme.{u}) (n : N ⟶ V) (y : O.toScheme ⟶ N),
-      u ∈ O ∧ Mono n ∧ IsLocallyNoetherian N ∧ Set.range n.base ⊆ Ws ∧ y ≫ n = O.ι ≫ x := by
-  obtain ⟨A, hA', hxA, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x.base u)
+    ∃ (O : U.Opens) (N : AlgebraicGeometry.Scheme.{u}) (n : N ⟶ V) (y : O.toScheme ⟶ N),
+      u ∈ O ∧ Mono n ∧ AlgebraicGeometry.IsLocallyNoetherian N ∧ Set.range n.base ⊆ Ws ∧ y ≫ n = O.ι ≫ x := by
+  obtain ⟨A, hA', hxA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x.base u)
     (by simp)
-  obtain ⟨O, hO', huO, hOA₀⟩ := exists_isAffineOpen_mem_and_subset (U := x ⁻¹ᵁ A) (x := u) hxA
+  obtain ⟨O, hO', huO, hOA₀⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := x ⁻¹ᵁ A) (x := u) hxA
   have hOA : O ≤ x ⁻¹ᵁ A := hOA₀
-  have : IsNoetherianRing Γ(V, A) := IsLocallyNoetherian.component_noetherian ⟨A, hA'⟩
+  have : IsNoetherianRing Γ(V, A) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨A, hA'⟩
   let W' : Set (PrimeSpectrum Γ(V, A)) := hA'.fromSpec.base ⁻¹' Ws
   have hW' : IsClosed W' := hWs.preimage hA'.fromSpec.base.hom.continuous
   let I : Ideal Γ(V, A) := PrimeSpectrum.vanishingIdeal W'
@@ -60,7 +62,7 @@ theorem Scheme.exists_factor_isLocallyNoetherian_of_range_subset {U V : Scheme.{
     change IsNilpotent (φ f)
     have hempty : U.basicOpen (φ f) = ⊥ := by
       change U.basicOpen (x.appLE A O hOA f) = ⊥
-      rw [Scheme.basicOpen_appLE]
+      rw [AlgebraicGeometry.Scheme.basicOpen_appLE]
       ext o
       simp only [TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe,
         TopologicalSpace.Opens.mem_bot, iff_false, not_and]
@@ -81,18 +83,18 @@ theorem Scheme.exists_factor_isLocallyNoetherian_of_range_subset {U V : Scheme.{
     refine (PrimeSpectrum.basicOpen_eq_bot_iff _).mp ?_
     rw [← h]
     ext z
-    simp only [Hom.preimage_bot, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, false_iff]
+    simp only [AlgebraicGeometry.Scheme.Hom.preimage_bot, TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, false_iff]
     exact fun hz => (hz : False)
   obtain ⟨m, hm⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hnil (hIfg.map _)
   have hker : I ^ m ≤ RingHom.ker φ.hom := fun a ha =>
     Ideal.mem_bot.mp (hm (Ideal.map_pow φ.hom I m ▸ Ideal.mem_map_of_mem _ ha :
       φ.hom a ∈ (I.map φ.hom) ^ m))
   let lift : Γ(V, A) ⧸ I ^ m →+* U.presheaf.obj (op O) := Ideal.Quotient.lift (I ^ m) φ.hom hker
-  let n : Spec (CommRingCat.of (Γ(V, A) ⧸ I ^ m)) ⟶ V :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ m))) ≫ hA'.fromSpec
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ m)))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  refine ⟨O, _, n, hO'.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift), huO, inferInstance,
+  let n : AlgebraicGeometry.Spec (CommRingCat.of (Γ(V, A) ⧸ I ^ m)) ⟶ V :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ m))) ≫ hA'.fromSpec
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ m)))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  refine ⟨O, _, n, hO'.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom lift), huO, inferInstance,
     inferInstance, ?_, ?_⟩
   · rintro _ ⟨q, rfl⟩
     change PrimeSpectrum.comap (Ideal.Quotient.mk (I ^ m)) q ∈ W'
@@ -104,13 +106,13 @@ theorem Scheme.exists_factor_isLocallyNoetherian_of_range_subset {U V : Scheme.{
         exact q.asIdeal.zero_mem)
   · have hcomp : CommRingCat.ofHom (Ideal.Quotient.mk (I ^ m)) ≫ CommRingCat.ofHom lift = φ := by
       ext a; rfl
-    simp only [n, Category.assoc, ← Spec.map_comp_assoc, hcomp]
-    rw [IsAffineOpen.SpecMap_appLE_fromSpec x hA' hO' hOA, ← IsAffineOpen.isoSpec_inv_ι,
+    simp only [n, Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, hcomp]
+    rw [AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec x hA' hO' hOA, ← AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι,
       Category.assoc, Iso.hom_inv_id_assoc]
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -142,11 +144,11 @@ and `Z ⊆ |V|` closed. Two morphisms `V_{/Z} ⟶ G` into an fppf sheaf agree as
 agree on the sections of `V_{/Z}` given by the morphisms `N ⟶ V` with point-set image in `Z`
 and `N` locally Noetherian. -/
 theorem completionSheaf_yoneda_hom_ext_of_isLocallyNoetherian {V : BigFppfOver B S hS}
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     {G : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     {φ ψ : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ G}
-    (H : ∀ (N : BigFppfOver B S hS), IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj N) →
+    (H : ∀ (N : BigFppfOver B S hS), AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj N) →
       ∀ (x : N ⟶ V) (hx : Space.HasImageIn B S hS (yoneda.obj V) Z N x),
         φ.hom.app (op N) (presheafSection B S hS x hx) =
           ψ.hom.app (op N) (presheafSection B S hS x hx)) :
@@ -184,9 +186,9 @@ theorem completionSheaf_yoneda_hom_ext_of_isLocallyNoetherian {V : BigFppfOver B
   have hfac : ∀ w, k w ≫ x = yw w ≫ nw w := fun w =>
     Over.OverMorphism.ext (B.inclusion.map_injective (hyn w).symm)
   have hmem := FormalSpace.fppf_ofArrows_mem B S hS Ow k
-    (fun w => by change Flat (O w).ι; infer_instance)
-    (fun w => by change LocallyOfFinitePresentation (O w).ι; infer_instance)
-    (fun w => ⟨w, by change w ∈ Set.range (O w).ι; rw [Scheme.Opens.range_ι]; exact huO w⟩)
+    (fun w => by change AlgebraicGeometry.Flat (O w).ι; infer_instance)
+    (fun w => by change AlgebraicGeometry.LocallyOfFinitePresentation (O w).ι; infer_instance)
+    (fun w => ⟨w, by change w ∈ Set.range (O w).ι; rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact huO w⟩)
   refine ConcreteCategory.congr_hom (G.property.hom_ext_ofArrows k hmem
     (x := (↾fun _ : PUnit.{u + 2} => φ.hom.app W (presheafSection B S hS x hx)))
     (y := (↾fun _ : PUnit.{u + 2} => ψ.hom.app W (presheafSection B S hS x hx))) ?_) PUnit.unit
@@ -222,3 +224,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

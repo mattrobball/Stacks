@@ -21,9 +21,10 @@ Noncommutative algebra, centralizer, tensor product
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Algebra.TensorProduct Subalgebra
 
@@ -51,7 +52,7 @@ variable {F A A' : Type*} [Field F] [Ring A] [Algebra F A] [Ring A']
   [Algebra F A'] (B : Subalgebra F A) (B' : Subalgebra F A')
 
 lemma centralizer_tensor_le_inf_centralizer :
-    centralizer F (A := A ⊗[F] A') (map B.val B'.val).range =
+    centralizer F (A := A ⊗[F] A') (_root_.Algebra.TensorProduct.map B.val B'.val).range =
     centralizer F (A := A ⊗[F] A') ((includeLeft (R := F) (S := F) (A := A) (B := A')).comp
       B.val).range ⊓ centralizer F (A := A ⊗[F] A')
       ((includeRight (R := F) (A := A)).comp B'.val).range := by
@@ -74,8 +75,9 @@ lemma centralizer_tensor_centralizer :
     Subalgebra.centralizer F (A := A ⊗[F] A') (Algebra.TensorProduct.map B.val B'.val).range =
     (Algebra.TensorProduct.map (centralizer F B).val (centralizer F B').val).range := by
   rw [centralizer_tensor_le_inf_centralizer,
-    centralizer_coe_image_includeLeft_eq_center_tensorProduct',
-    centralizer_coe_image_includeRight_eq_center_tensorProduct']
+    Stacks.Subalgebra.centralizer_coe_image_includeLeft_eq_center_tensorProduct',
+    Stacks.Subalgebra.centralizer_coe_image_includeRight_eq_center_tensorProduct']
   apply toSubmodule.injective
   exact (TensorProduct.submodule_tensor_inf_tensor_submodule
     (centralizer F (B : Set A)).toSubmodule (centralizer F (B' : Set A')).toSubmodule)
+end Stacks

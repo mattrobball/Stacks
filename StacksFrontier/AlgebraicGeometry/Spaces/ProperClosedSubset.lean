@@ -77,13 +77,15 @@ proof to the reader.
 * [Stacks Project, Tag 0CZE](https://stacks.math.columbia.edu/tag/0CZE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -91,7 +93,7 @@ attribute [local instance] pointTopology
 
 section Monotone
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
 
 /-- The functor of points of a subscheme of an object of the site is monotone in that
@@ -117,9 +119,9 @@ theorem atlasReducedSubscheme_mono (φ : yoneda.obj U ⟶ X) (T' T : Set (points
     atlasReducedSubscheme B S hS φ T' hT' ≤ atlasReducedSubscheme B S hS φ T hT := by
   have hpt : atlasPointSet B S hS φ T' ⊆ atlasPointSet B S hS φ T := fun _ hx => hsub hx
   have hid : atlasVanishingIdeal B S hS φ T hT ≤ atlasVanishingIdeal B S hS φ T' hT' :=
-    Scheme.IdealSheafData.vanishingIdeal_antimono hpt
-  exact Subobject.mk_le_mk_of_comm (Scheme.IdealSheafData.inclusion hid)
-    (Scheme.IdealSheafData.inclusion_subschemeι hid)
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono hpt
+  exact Subobject.mk_le_mk_of_comm (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hid)
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι hid)
 
 /-- **The reduced closed subspace is monotone in the closed set of points.** Both sides are
 computed at the chart furnished by the algebraic-space hypothesis, so this is
@@ -137,7 +139,7 @@ end Monotone
 
 section ProperOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The inclusion of a closed subspace of `X` into a larger subfunctor of `X` is a closed
@@ -151,7 +153,7 @@ theorem isClosedImmersion_homOfLe' {W Z : Subfunctor X}
     (hW : IsClosedImmersion B S hS W.ι) (hle : W ≤ Z) :
     IsClosedImmersion B S hS (Subfunctor.homOfLe hle) := by
   let P := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : (MorphismProperty.presheaf P).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
@@ -189,3 +191,4 @@ end ProperOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

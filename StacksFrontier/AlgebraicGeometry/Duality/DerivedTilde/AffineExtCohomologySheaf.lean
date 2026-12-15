@@ -40,15 +40,17 @@ image restricts to zero near every point. Here `P(D(f)) = Ext^n_{A_f}(K ⊗_A A_
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `A` be a commutative ring, let `K`, `L` be objects of `D(A)` and let `n` be an integer.
 The `n`-th cohomology sheaf of `R𝓗om(K̃, L̃)` on `Spec A` is the sheaf of `𝒪_{Spec A}`-modules
@@ -74,12 +76,12 @@ theorem cohomologySheaf_isSheafification_extPresheaf (R : CommRingCat.{u})
         (cohomologySheaf R K L n).presheaf.map (homOfLE h).op
             (extToCohomologySheafLinear R K L n f α) =
           extToCohomologySheafLinear R K L n g (localizedExtRestrict R K L h n α)) ∧
-      (∀ (f : R) (s : Γ(cohomologySheaf R K L n, basicOpen R f)) (x : Spec R),
+      (∀ (f : R) (s : Γ(cohomologySheaf R K L n, basicOpen R f)) (x : AlgebraicGeometry.Spec R),
         x ∈ basicOpen R f → ∃ (g : R) (h : basicOpen R g ≤ basicOpen R f),
           x ∈ basicOpen R g ∧ ∃ α, extToCohomologySheafLinear R K L n g α =
             (cohomologySheaf R K L n).presheaf.map (homOfLE h).op s) ∧
       (∀ (f : R) (α : localizedExt R K L f n), extToCohomologySheafLinear R K L n f α = 0 →
-        ∀ x : Spec R, x ∈ basicOpen R f → ∃ (g : R) (h : basicOpen R g ≤ basicOpen R f),
+        ∀ x : AlgebraicGeometry.Spec R, x ∈ basicOpen R f → ∃ (g : R) (h : basicOpen R g ≤ basicOpen R f),
           x ∈ basicOpen R g ∧ localizedExtRestrict R K L h n α = 0) :=
   ⟨fun _ _ h α => extToCohomologySheaf_restrict R K L n h α,
     extToCohomologySheaf_locally_surjective R K L n,
@@ -88,3 +90,4 @@ theorem cohomologySheaf_isSheafification_extPresheaf (R : CommRingCat.{u})
 end AlgebraicGeometry.AffineExt
 
 end
+end Stacks

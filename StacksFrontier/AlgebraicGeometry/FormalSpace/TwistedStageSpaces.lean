@@ -52,7 +52,7 @@ presentations are `Iso.refl`.
 
 namespace Stacks.Coherent
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.FormalSpace
 
 universe u
@@ -95,12 +95,12 @@ theorem mk_index_le_mk_lam (I : Type u) [LinearOrder I] [WellFoundedLT I] :
 /-! ### The stages lie in the site -/
 
 /-- The spectrum of a ring smaller than the cutoff lies in the site. -/
-private theorem contains_spec_of_mk_lt (B : BigFppfSite.{u}) (R : Type u) [CommRing R]
+private theorem contains_spec_of_mk_lt (B : AlgebraicGeometry.BigFppfSite.{u}) (R : Type u) [CommRing R]
     (h : Cardinal.mk R < B.cutoff) : B.Contains (Spec (CommRingCat.of R)) := by
-  rw [BigFppfSite.Contains, Scheme.size_Spec]
+  rw [AlgebraicGeometry.BigFppfSite.Contains, AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff h
 
-variable (B : BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
 
 include hcard in
 /-- The base lies in the site. -/
@@ -136,7 +136,7 @@ instance instIsDirectedIndex : IsDirected (Index I) (· ≤ ·) :=
 
 /-- A stage of the target, as an affine scheme over the base in the big fppf site. -/
 def targetBigAffineObject (b : I) :
-    BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) :=
+    AlgebraicGeometry.BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) :=
   ⟨Over.mk (show B.obj (contains_targetScheme B hcard b) ⟶
       B.obj (contains_baseScheme B hcard) from
     ObjectProperty.homMk (targetStructureMap b)), by
@@ -146,7 +146,7 @@ def targetBigAffineObject (b : I) :
 /-- The target's presentation: its directed system of affine schemes over the base, in the big
 fppf site. -/
 def targetBigAffineDiagram :
-    Index I ⥤ BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) where
+    Index I ⥤ AlgebraicGeometry.BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) where
   obj b := targetBigAffineObject B hcard b.down
   map {s t} f := ObjectProperty.homMk (Over.homMk
       (ObjectProperty.homMk ((targetSchemeDiagram I).map
@@ -169,13 +169,13 @@ def targetBigAffineDiagram :
 /-- Every transition map of the target's presentation is a thickening. -/
 theorem targetBigAffineDiagram_isThickening {s t : Index I} (f : s ⟶ t) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map
         ((targetBigAffineDiagram B hcard).map f)) :=
   targetSchemeDiagram_isThickening (homOfLE (show s.down ≤ t.down from (leOfHom f : s ≤ t)))
 
 /-- A stage of the source, as an affine scheme over the base in the big fppf site. -/
 def sourceBigAffineObject (hcnt : ∀ a : I, (Set.Iio a).Countable) (b : I) :
-    BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) :=
+    AlgebraicGeometry.BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) :=
   ⟨Over.mk (show B.obj (contains_sourceScheme B hcard hcnt b) ⟶
       B.obj (contains_baseScheme B hcard) from
     ObjectProperty.homMk (sourceStructureMap hcnt b)), by
@@ -185,7 +185,7 @@ def sourceBigAffineObject (hcnt : ∀ a : I, (Set.Iio a).Countable) (b : I) :
 /-- The source's presentation: its directed system of affine schemes over the base, in the big
 fppf site. -/
 def sourceBigAffineDiagram (hcnt : ∀ a : I, (Set.Iio a).Countable) :
-    Index I ⥤ BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) where
+    Index I ⥤ AlgebraicGeometry.BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard) where
   obj b := sourceBigAffineObject B hcard hcnt b.down
   map {s t} f := ObjectProperty.homMk (Over.homMk
       (ObjectProperty.homMk ((sourceSchemeDiagram hcnt).map
@@ -210,7 +210,7 @@ def sourceBigAffineDiagram (hcnt : ∀ a : I, (Set.Iio a).Countable) :
 theorem sourceBigAffineDiagram_isThickening (hcnt : ∀ a : I, (Set.Iio a).Countable)
     {s t : Index I} (f : s ⟶ t) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map
         ((sourceBigAffineDiagram B hcard hcnt).map f)) :=
   sourceSchemeDiagram_isThickening hcnt
     (homOfLE (show s.down ≤ t.down from (leOfHom f : s ≤ t)))
@@ -220,33 +220,33 @@ theorem sourceBigAffineDiagram_isThickening (hcnt : ∀ a : I, (Set.Iio a).Count
 /-- The target of the morphism: the colimit of the target's presentation. -/
 def targetSpace : FppfSheaf B (baseScheme I) (contains_baseScheme B hcard) :=
   colimit (targetBigAffineDiagram B hcard ⋙
-    BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-    Sheaf.sheafifiedYoneda
-      (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))
+    AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda
+      (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))
 
 /-- The source of the morphism: the colimit of the source's presentation. -/
 def sourceSpace (hcnt : ∀ a : I, (Set.Iio a).Countable) :
     FppfSheaf B (baseScheme I) (contains_baseScheme B hcard) :=
   colimit (sourceBigAffineDiagram B hcard hcnt ⋙
-    BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-    Sheaf.sheafifiedYoneda
-      (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))
+    AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda
+      (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))
 
 /-! ### Both colimits are affine formal algebraic spaces -/
 
 /-- A presentation by affine schemes whose rings are all dominated by `Lam I` satisfies the
 set-theoretic condition. -/
 private theorem satisfiesSetTheoreticCondition_of_mk_le [Nonempty I]
-    (D : Index I ⥤ BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard))
+    (D : Index I ⥤ AlgebraicGeometry.BigAffineFppf B (baseScheme I) (contains_baseScheme B hcard))
     (hD : ∀ ⦃s t : Index I⦄ (f : s ⟶ t), Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map (D.map f)))
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B (baseScheme I) (contains_baseScheme B hcard)).map (D.map f)))
     (R : I → Type u) [∀ b, CommRing (R b)] (hR : ∀ b, Cardinal.mk (R b) ≤ Cardinal.mk (Lam I))
-    (hobj : ∀ i : Index I, (BigAffineFppf.toScheme B (baseScheme I)
+    (hobj : ∀ i : Index I, (AlgebraicGeometry.BigAffineFppf.toScheme B (baseScheme I)
       (contains_baseScheme B hcard)).obj (D.obj i) = Spec (CommRingCat.of (R i.down))) :
     SatisfiesSetTheoreticCondition B (baseScheme I) (contains_baseScheme B hcard)
-      (colimit (D ⋙ BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-        Sheaf.sheafifiedYoneda
-          (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))) := by
+      (colimit (D ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda
+          (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard)))) := by
   refine satisfiesSetTheoreticCondition_of_bounded_colimit B (baseScheme I)
     (contains_baseScheme B hcard) D hD
     (μ := max Cardinal.aleph0.{u} (Cardinal.mk (Lam I)))
@@ -254,7 +254,7 @@ private theorem satisfiesSetTheoreticCondition_of_mk_le [Nonempty I]
   · rw [Cardinal.mk_uLift]
     exact Cardinal.lift_le.mpr ((mk_index_le_mk_lam I).trans (le_max_right _ _))
   · intro i
-    rw [hobj, Scheme.size_Spec]
+    rw [hobj, AlgebraicGeometry.Scheme.size_Spec]
     exact max_le_max le_rfl (hR i.down)
 
 include hcard in

@@ -59,18 +59,20 @@ which Stacks 089J introduces only on the *complement*.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The degree stratification of Stacks 07S8, with the degree bound chosen least.** A flat,
 locally finitely presented, separated, locally quasi-finite morphism from a scheme to an
@@ -163,7 +165,7 @@ theorem exists_isOpen_isFiniteLocallyFreeOfRank_of_minimal_degree_of_isEtale
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : BigFppfOver B S hS)
     (g : yoneda.obj W ⟶ X) (hX : IsAlgebraicSpace B S hS X)
     (hR : IsReasonableSpace B S hS X)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (hgEt : IsEtale B S hS g) (hsep : IsSeparated B S hS g)
     (hne : Nonempty (points B S hS X)) :
     ∃ (d : ℕ) (U : Set (points B S hS X)), IsOpen U ∧ U.Nonempty ∧
@@ -181,3 +183,4 @@ theorem exists_isOpen_isFiniteLocallyFreeOfRank_of_minimal_degree_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

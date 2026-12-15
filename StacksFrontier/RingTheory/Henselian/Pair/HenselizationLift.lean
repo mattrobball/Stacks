@@ -35,6 +35,7 @@ is available for targets in the universe of `A`, so is this lift.
 * [Stacks Project, Tag 0A02](https://stacks.math.columbia.edu/tag/0A02)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -83,3 +84,4 @@ theorem henselizationLift_unique (A : Type u) {C : Type u} [CommRing A] [CommRin
   exact h
 
 end
+end Stacks

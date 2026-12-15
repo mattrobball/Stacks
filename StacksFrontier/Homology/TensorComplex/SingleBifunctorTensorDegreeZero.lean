@@ -17,11 +17,13 @@ total complex; the other summands vanish, so this last equation determines the i
 * `HomologicalComplex.ι_mapBifunctorSingleIso_hom`: the isomorphism on the `(0, 0)` summand.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v₁ v₂ v u₁ u₂ u
 
@@ -29,7 +31,7 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} [Category.{v₁} C�
   [Category.{v} D] [Preadditive C₁] [Preadditive C₂] [Preadditive D]
   [HasZeroObject C₁] [HasZeroObject C₂] [HasZeroObject D]
   (F : C₁ ⥤ C₂ ⥤ D) [F.Additive] [∀ M : C₁, (F.obj M).Additive] (M : C₁) (N : C₂)
-  [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
+  [HomologicalComplex.HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
     ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
 
 /-- **The degree-zero component of
@@ -47,10 +49,10 @@ definition of `HomologicalComplex.mapBifunctorSingleXZeroIso` unfolded. -/
 @[reassoc]
 lemma mapBifunctorSingleIso_inv_f_zero :
     (mapBifunctorSingleIso F M N).inv.f 0 =
-      ((F.obj M).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
-          (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 M).inv).app
+      ((F.obj M).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
+          (F.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv).app
             (((CochainComplex.singleFunctor C₂ 0).obj N).X 0)) ≫
-        ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
+        HomologicalComplex.ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
           ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) 0 0 0 (by simp) :=
   rfl
 
@@ -60,20 +62,20 @@ inverts the coprojection of the `(0, 0)` summand, and what is left is the bifunc
 the two identifications of the degree-zero terms of `M[0]` and `N[0]`. -/
 @[reassoc]
 lemma ι_mapBifunctorSingleIso_hom :
-    ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
+    HomologicalComplex.ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
           ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) 0 0 0 (by simp) ≫
         (mapBifunctorSingleIso F M N).hom.f 0 =
-      (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 M).hom).app
+      (F.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).hom).app
           (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) ≫
-        (F.obj M).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).hom := by
+        (F.obj M).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).hom := by
   refine Eq.trans ((Iso.inv_comp_eq
-    ((F.mapIso (singleObjXSelf (ComplexShape.up ℤ) 0 M)).app
+    ((F.mapIso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M)).app
           (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) ≪≫
-        (F.obj M).mapIso (singleObjXSelf (ComplexShape.up ℤ) 0 N))).mp ?_) (Category.comp_id _)
-  change ((F.obj M).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
-        (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 M).inv).app
+        (F.obj M).mapIso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N))).mp ?_) (Category.comp_id _)
+  change ((F.obj M).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
+        (F.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv).app
           (((CochainComplex.singleFunctor C₂ 0).obj N).X 0)) ≫
-      (ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
+      (HomologicalComplex.ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
             ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) 0 0 0 (by simp) ≫
           (mapBifunctorSingleIso F M N).hom.f 0) = 𝟙 _
   rw [← Category.assoc, ← mapBifunctorSingleIso_inv_f_zero]
@@ -84,3 +86,4 @@ lemma ι_mapBifunctorSingleIso_hom :
 end HomologicalComplex
 
 end
+end Stacks

@@ -57,13 +57,14 @@ then carries the base change property from `N` to `K`.
 * [Stacks Project, Tag 0H0X](https://stacks.math.columbia.edu/tag/0H0X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.additive_affineFppfModuleRestrictionSucc
 attribute [local instance]
   AlgebraicGeometry.Stack.FlatFppf.isEquivalence_affineFppfDerivedRestrictionSucc
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge
 open Stacks.ModulesOnACategory.ChaoticComparison
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
@@ -71,6 +72,7 @@ open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -88,7 +90,7 @@ attribute [local instance] restrictScalarsSucc_preservesFiniteLimits
   restrictScalarsSucc_preservesFiniteColimits
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The derived category of sheaves of modules on the affine subsite `𝒳_{affine, fppf}`, at module
 universe `u + 1`, in the small-Hom model at which `Q_𝒳` is defined. -/
@@ -126,9 +128,9 @@ def derivedSectionsChaoticIso (x : AffineCategory B S hS 𝒳.val.val.p) :
   let Φ₀ := affineFppfModuleRestrictionSucc B S hS 𝒳
   let ε := epsilonPushforward.{u + 1} R'
   let ev := PresheafOfModules.evaluation.{u + 1} R'.obj (op x)
-  let e₀ : Φ₀ ⋙ ε ⋙ ev ≅ SheafOfModules.evaluation.{u + 1} O (op x.obj) :=
+  let e₀ : Φ₀ ⋙ ε ⋙ ev ≅ _root_.SheafOfModules.evaluation.{u + 1} O (op x.obj) :=
     affineFppfModuleRestrictionSuccEvaluationIso B S hS 𝒳 x
-  have hEv : (SheafOfModules.evaluation.{u + 1} O (op x.obj)).Additive :=
+  have hEv : (_root_.SheafOfModules.evaluation.{u + 1} O (op x.obj)).Additive :=
     Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.evaluation_additive O (op x.obj)
   have hΞ : (Φ₀ ⋙ ε ⋙ ev).Additive := inferInstance
   let d₁ : Φ₀.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -158,7 +160,7 @@ def derivedSectionsChaoticIso (x : AffineCategory B S hS 𝒳.val.val.p) :
       (Φ₀ ⋙ ε ⋙ ev).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh :=
     Functor.isoWhiskerRight (@Stacks.Homology.mapHomotopyCategoryIso
       (SheafOfModules.{u + 1} O) (ModuleCat.{u + 1} (O.obj.obj (op x.obj))) _ _ _ _
-      (SheafOfModules.evaluation.{u + 1} O (op x.obj)) (Φ₀ ⋙ ε ⋙ ev) hEv hΞ e₀.symm
+      (_root_.SheafOfModules.evaluation.{u + 1} O (op x.obj)) (Φ₀ ⋙ ε ⋙ ev) hEv hΞ e₀.symm
       (ComplexShape.up ℤ)) DerivedCategory.Qh
   let G : DerivedCategory (SheafOfModules.{u + 1} O) ⥤
       DerivedCategory (ModuleCat.{u + 1} (O.obj.obj (op x.obj))) :=
@@ -215,15 +217,15 @@ theorem hasAffineDerivedSectionsBaseChange_of_isTerminal
     (ξ : AffineCategory B S hS 𝒳.val.val.p) (hξ : IsTerminal ξ)
     (hξf : flatObject B S hS 𝒳.val ξ.obj)
     (hmap : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      ∃ a : x ⟶ ξ.obj, Flat (B.inclusion.map (𝒳.val.val.p.map a).left)) :
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      ∃ a : x ⟶ ξ.obj, AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map a).left)) :
     HasAffineDerivedSectionsBaseChange B S hS 𝒳 K := by
   let O := ambientRingStructureSheaf B S hS 𝒳
   let R' := Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O
   have hO : ∀ (U : (AffineCategory B S hS 𝒳.val.val.p)ᵒᵖ) (a b : R'.obj.obj U), a * b = b * a :=
     affineStructurePresheaf_comm B S hS 𝒳.val.val.p
   let mos := Stacks.ModulesOnACategory.TerminalMorphismOfSites.morphismOfSites.{u + 1} R'.obj hO hξ
-  have hme := main_equivalence.{u + 1} hξ hO
+  have hme := ModulesOnACategory.QuasiCoherentEquivalence.main_equivalence.{u + 1} hξ hO
   let Φ := affineFppfDerivedRestrictionSucc B S hS 𝒳
   let adjF : Φ.asEquivalence.inverse ⊣ Φ := Φ.asEquivalence.symm.toAdjunction
   let adjE := derivedEpsilonAdjunction.{u + 1} R'
@@ -287,7 +289,7 @@ The object `𝟙 X` is terminal and flat, every object of `(Sch/X)_{flat}` is a 
 `D_{Parasitic ∩ LQCoh^fbc}(𝒪_X)` (Stacks 07BA), so
 `hasAffineDerivedSectionsBaseChange_of_isTerminal` applies. -/
 theorem hasAffineDerivedSectionsBaseChange_derivedModuleLowerShriekSucc_schemeStack
-    (X : BigFppfOver B S hS) (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (X : BigFppfOver B S hS) (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
     (H : DerivedCategory (SheafOfModules.{u + 1}
       (subsiteRingStructureSheaf B S hS (schemeStack.{u, w} B S hS X))))
     (hH : DerivedCategoryB.derivedCategoryB
@@ -301,7 +303,7 @@ theorem hasAffineDerivedSectionsBaseChange_derivedModuleLowerShriekSucc_schemeSt
       (fun Y f => ObjectProperty.hom_ext _ ((Over.mkIdTerminal (X := X)).hom_ext _ _))
   have hξf : flatObject B S hS 𝒴.val ξ.obj :=
     (flatObject_schemeStack_iff.{u, w} B S hS X ξ.obj).2 (by
-      change Flat ((BigFppfOver.toScheme B S hS).map (𝟙 X))
+      change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝟙 X))
       have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (𝟙 X)) :=
         inferInstance
       infer_instance)
@@ -313,3 +315,4 @@ theorem hasAffineDerivedSectionsBaseChange_derivedModuleLowerShriekSucc_schemeSt
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

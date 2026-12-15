@@ -102,9 +102,9 @@ open scoped TensorProduct
 universe u v w
 
 /-- A directed union of normal subrings is a normal ring. -/
-theorem isNormalRing_of_directedUnion {R : Type*} [CommRing R] {ι : Type*} [Preorder ι]
+theorem _root_.Stacks.isNormalRing_of_directedUnion {R : Type*} [CommRing R] {ι : Type*} [Preorder ι]
     [IsDirectedOrder ι] [Nonempty ι] (S : ι → Subring R) (hmono : Monotone S)
-    (hcover : ∀ x : R, ∃ i, x ∈ S i) (hnormal : ∀ i, IsNormalRing (S i)) : IsNormalRing R := by
+    (hcover : ∀ x : R, ∃ i, x ∈ S i) (hnormal : ∀ i, Stacks.IsNormalRing (S i)) : Stacks.IsNormalRing R := by
   set G : ι → Type _ := fun i => ↥(S i)
   set φ : (i j : ι) → i ≤ j → G i →+* G j := fun i j h => Subring.inclusion (hmono h)
   have hdir : DirectedSystem G (fun i j h => (φ i j h : G i → G j)) :=
@@ -116,40 +116,40 @@ theorem isNormalRing_of_directedUnion {R : Type*} [CommRing R] {ι : Type*} [Pre
     refine ⟨Ring.DirectLimit.lift_injective R _ Hg fun i => Subtype.val_injective, fun x => ?_⟩
     obtain ⟨i, hi⟩ := hcover x
     exact ⟨Ring.DirectLimit.of G _ i ⟨x, hi⟩, by rw [Ring.DirectLimit.lift_of]; rfl⟩
-  exact IsNormalRing.congr (RingEquiv.ofBijective _ hbij)
-    (directLimit_isNormalRing G φ hdir hnormal)
+  exact Stacks.IsNormalRing.congr (RingEquiv.ofBijective _ hbij)
+    (Stacks.directLimit_isNormalRing G φ hdir hnormal)
 
 /-- A polynomial ring in finitely many variables `Fin n` over a normal ring is normal. -/
-private theorem isNormalRing_mvPolynomial_fin {R : Type*} [CommRing R] (h : IsNormalRing R) :
-    ∀ n : ℕ, IsNormalRing (MvPolynomial (Fin n) R)
-  | 0 => IsNormalRing.congr (MvPolynomial.isEmptyAlgEquiv R (Fin 0)).symm.toRingEquiv h
-  | n + 1 => IsNormalRing.congr (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
-      (polynomial_ring_normal _ (isNormalRing_mvPolynomial_fin h n))
+private theorem _root_.Stacks.isNormalRing_mvPolynomial_fin {R : Type*} [CommRing R] (h : Stacks.IsNormalRing R) :
+    ∀ n : ℕ, Stacks.IsNormalRing (MvPolynomial (Fin n) R)
+  | 0 => Stacks.IsNormalRing.congr (MvPolynomial.isEmptyAlgEquiv R (Fin 0)).symm.toRingEquiv h
+  | n + 1 => Stacks.IsNormalRing.congr (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
+      (Stacks.polynomial_ring_normal _ (Stacks.isNormalRing_mvPolynomial_fin h n))
 
 /-- A polynomial ring in finitely many variables over a normal ring is normal. -/
-private theorem isNormalRing_mvPolynomial_fintype (τ : Type*) [Finite τ] {R : Type*} [CommRing R]
-    (h : IsNormalRing R) : IsNormalRing (MvPolynomial τ R) := by
+private theorem _root_.Stacks.isNormalRing_mvPolynomial_fintype (τ : Type*) [Finite τ] {R : Type*} [CommRing R]
+    (h : Stacks.IsNormalRing R) : Stacks.IsNormalRing (MvPolynomial τ R) := by
   let _ := Fintype.ofFinite τ
-  exact IsNormalRing.congr (MvPolynomial.renameEquiv R (Fintype.equivFin τ)).symm.toRingEquiv
-    (isNormalRing_mvPolynomial_fin h _)
+  exact Stacks.IsNormalRing.congr (MvPolynomial.renameEquiv R (Fintype.equivFin τ)).symm.toRingEquiv
+    (Stacks.isNormalRing_mvPolynomial_fin h _)
 
 /-- A polynomial ring in an arbitrary number of variables over a normal ring is normal. -/
-theorem isNormalRing_mvPolynomial (σ : Type*) {R : Type*} [CommRing R] (h : IsNormalRing R) :
-    IsNormalRing (MvPolynomial σ R) := by
-  refine isNormalRing_of_directedUnion
+theorem _root_.Stacks.isNormalRing_mvPolynomial (σ : Type*) {R : Type*} [CommRing R] (h : Stacks.IsNormalRing R) :
+    Stacks.IsNormalRing (MvPolynomial σ R) := by
+  refine Stacks.isNormalRing_of_directedUnion
     (fun t : Finset σ => (MvPolynomial.supported R (t : Set σ)).toSubring) ?_ ?_ ?_
   · exact fun s t hst _ hx => MvPolynomial.supported_mono (by exact_mod_cast hst) hx
   · exact fun p => ⟨p.vars, MvPolynomial.mem_supported.mpr (by simp)⟩
-  · exact fun t => IsNormalRing.congr
+  · exact fun t => Stacks.IsNormalRing.congr
       (MvPolynomial.supportedEquivMvPolynomial (R := R) (t : Set σ)).symm.toRingEquiv
-      (isNormalRing_mvPolynomial_fintype _ h)
+      (Stacks.isNormalRing_mvPolynomial_fintype _ h)
 
 /-! ### Étale algebras over normal rings -/
 
 /-- If `D` is integrally closed in `Q`, then every element of `S ⊗[D] integralClosure D Q` has
 image in `S ⊗[D] Q` of the form `algebraMap S (S ⊗[D] Q) y`: on a pure tensor `s ⊗ₜ c` the
 second factor is `algebraMap D Q d`, and `s ⊗ₜ algebraMap D Q d = (d • s) ⊗ₜ 1`. -/
-theorem TensorProduct.exists_algebraMap_eq_toIntegralClosure {D Q S : Type*} [CommRing D]
+theorem _root_.Stacks.TensorProduct.exists_algebraMap_eq_toIntegralClosure {D Q S : Type*} [CommRing D]
     [CommRing Q] [Algebra D Q] [CommRing S] [Algebra D S] (h : integralClosure D Q = ⊥)
     (z : S ⊗[D] (integralClosure D Q)) :
     ∃ y : S,
@@ -171,7 +171,7 @@ theorem TensorProduct.exists_algebraMap_eq_toIntegralClosure {D Q S : Type*} [Co
 /-- A ring with finitely many minimal primes, whose total ring of fractions is a base change
 `S ⊗[D] Frac D`: the minimal primes of `S` avoid the nonzerodivisors, so they are among the
 primes of the total ring of fractions, of which there are finitely many when it is Artinian. -/
-private theorem finite_minimalPrimes_of_isArtinianRing {D S : Type*} [CommRing D] [IsDomain D]
+private theorem _root_.Stacks.finite_minimalPrimes_of_isArtinianRing {D S : Type*} [CommRing D] [IsDomain D]
     [CommRing S] [IsReduced S] [Algebra D S] [IsArtinianRing (S ⊗[D] FractionRing D)]
     [IsFractionRing S (S ⊗[D] FractionRing D)] : (minimalPrimes S).Finite := by
   have hdisj : ∀ p ∈ minimalPrimes S,
@@ -180,7 +180,7 @@ private theorem finite_minimalPrimes_of_isArtinianRing {D S : Type*} [CommRing D
     rw [Set.disjoint_right]
     intro x hx hx'
     obtain ⟨y, hy0, hxy⟩ :=
-      mem_zeroDivisorSet.mp (mem_minimalPrime_imp_zeroDivisor S p hp x hx)
+      Stacks.mem_zeroDivisorSet.mp (Stacks.mem_minimalPrime_imp_zeroDivisor S p hp x hx)
     exact hy0 (mem_nonZeroDivisors_iff_right.mp hx' y (by rw [mul_comm]; exact hxy))
   have : Finite (minimalPrimes S) := by
     refine Finite.of_injective (fun p : minimalPrimes S ↦ (⟨_, ((IsLocalization.orderIsoOfPrime
@@ -200,8 +200,8 @@ minimal primes; and `S` is integrally closed in it, since integral closure commu
 base change (`TensorProduct.toIntegralClosure_bijective_of_smooth`). Lemma 030C turns those three
 facts into normality. -/
 @[ega "IV 7.5.3" "(vi), special case"]
-theorem IsNormalRing.of_etale_of_isDomain (D S : Type*) [CommRing D] [IsDomain D]
-    [IsIntegrallyClosed D] [CommRing S] [Algebra D S] [Algebra.Etale D S] : IsNormalRing S := by
+theorem _root_.Stacks.IsNormalRing.of_etale_of_isDomain (D S : Type*) [CommRing D] [IsDomain D]
+    [IsIntegrallyClosed D] [CommRing S] [Algebra D S] [Algebra.Etale D S] : Stacks.IsNormalRing S := by
   have hredA : IsReduced (FractionRing D ⊗[D] S) :=
     Algebra.FormallyUnramified.isReduced_of_field (FractionRing D) _
   have : Module.Finite (FractionRing D) (FractionRing D ⊗[D] S) :=
@@ -234,10 +234,10 @@ theorem IsNormalRing.of_etale_of_isDomain (D S : Type*) [CommRing D] [IsDomain D
     refine isIntegrallyClosedIn_iff.mpr ⟨hinj, fun {x} hx ↦ ?_⟩
     obtain ⟨z, hz⟩ := (TensorProduct.toIntegralClosure_bijective_of_smooth
       (R := D) (S := S) (B := FractionRing D)).2 ⟨x, hx⟩
-    obtain ⟨y, hy⟩ := TensorProduct.exists_algebraMap_eq_toIntegralClosure hbot z
+    obtain ⟨y, hy⟩ := Stacks.TensorProduct.exists_algebraMap_eq_toIntegralClosure hbot z
     exact ⟨y, hy.trans (congrArg Subtype.val hz)⟩
-  exact ((isIntegrallyClosed_tfae_of_finite_minimalPrimes
-    (finite_minimalPrimes_of_isArtinianRing (D := D))).out 1 2).mpr hIC
+  exact ((Stacks.isIntegrallyClosed_tfae_of_finite_minimalPrimes
+    (Stacks.finite_minimalPrimes_of_isArtinianRing (D := D))).out 1 2).mpr hIC
 
 section
 
@@ -246,9 +246,9 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 /-- A localization of an `R`-algebra `S` at a prime `q` is a localization of `R_𝔭 ⊗[R] S`, for
 `𝔭` the contraction of `q`; so `S_q` is a normal domain as soon as `R_𝔭 ⊗[R] S` is a normal ring.
 -/
-theorem IsNormalRing.of_localization_atPrime_tensorProduct {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] (H : ∀ (p : Ideal R) [p.IsPrime], IsNormalRing (Localization.AtPrime p ⊗[R] S)) :
-    IsNormalRing S := by
+theorem _root_.Stacks.IsNormalRing.of_localization_atPrime_tensorProduct {R S : Type*} [CommRing R] [CommRing S]
+    [Algebra R S] (H : ∀ (p : Ideal R) [p.IsPrime], Stacks.IsNormalRing (Localization.AtPrime p ⊗[R] S)) :
+    Stacks.IsNormalRing S := by
   intro q hq
   have : (q.comap (algebraMap R S)).IsPrime := hq.comap _
   set p : Ideal R := q.comap (algebraMap R S)
@@ -269,12 +269,12 @@ end
 
 /-- **An étale algebra over a normal ring is a normal ring.** Normality is local on the base, and
 over the normal domain `R_𝔭` it is `IsNormalRing.of_etale_of_isDomain`. -/
-theorem IsNormalRing.of_etale {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.Etale R S] (hR : IsNormalRing R) : IsNormalRing S :=
-  of_localization_atPrime_tensorProduct fun p _ ↦
+theorem _root_.Stacks.IsNormalRing.of_etale {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.Etale R S] (hR : Stacks.IsNormalRing R) : Stacks.IsNormalRing S :=
+  Stacks.IsNormalRing.of_localization_atPrime_tensorProduct fun p _ ↦
     have := (hR p).1
     have := (hR p).2
-    of_etale_of_isDomain (Localization.AtPrime p) _
+    Stacks.IsNormalRing.of_etale_of_isDomain (Localization.AtPrime p) _
 
 /-! ### Reduction to finitely generated subextensions -/
 
@@ -283,68 +283,68 @@ section FG
 variable {k L A : Type*} [Field k] [Field L] [Algebra k L] [CommRing A] [Algebra k A]
 
 /-- The base change of `A` along a subextension `F` of `L/k`, mapped into `L ⊗[k] A`. -/
-private noncomputable def inclIntermediateField (F : IntermediateField k L) :
+private noncomputable def _root_.Stacks.inclIntermediateField (F : IntermediateField k L) :
     ↥F ⊗[k] A →ₐ[k] L ⊗[k] A :=
   Algebra.TensorProduct.map F.val (AlgHom.id k A)
 
 /-- `incl` is injective, since `↥F → L` is injective and `A` is flat over the field `k`. -/
-private theorem inclIntermediateField_injective (F : IntermediateField k L) :
-    Function.Injective (inclIntermediateField (A := A) F) := by
-  have h : ((inclIntermediateField (A := A) F).toLinearMap : ↥F ⊗[k] A →ₗ[k] L ⊗[k] A)
+private theorem _root_.Stacks.inclIntermediateField_injective (F : IntermediateField k L) :
+    Function.Injective (Stacks.inclIntermediateField (A := A) F) := by
+  have h : ((Stacks.inclIntermediateField (A := A) F).toLinearMap : ↥F ⊗[k] A →ₗ[k] L ⊗[k] A)
       = LinearMap.rTensor A F.val.toLinearMap := by
-    ext x a; simp [inclIntermediateField]
+    ext x a; simp [Stacks.inclIntermediateField]
   have := Module.Flat.rTensor_preserves_injective_linearMap (M := A) F.val.toLinearMap
     F.val.injective
   rwa [← h] at this
 
 /-- The image of `↥F ⊗[k] A` in `L ⊗[k] A`, as a subring. -/
-private noncomputable def inclIntermediateFieldRange (F : IntermediateField k L) :
+private noncomputable def _root_.Stacks.inclIntermediateFieldRange (F : IntermediateField k L) :
     Subring (L ⊗[k] A) :=
-  (inclIntermediateField (A := A) F).range.toSubring
+  (Stacks.inclIntermediateField (A := A) F).range.toSubring
 
 /-- The images of the base changes grow with the subextension. -/
-private theorem inclIntermediateFieldRange_mono {F₁ F₂ : IntermediateField k L}
+private theorem _root_.Stacks.inclIntermediateFieldRange_mono {F₁ F₂ : IntermediateField k L}
     (h : F₁ ≤ F₂) :
-    inclIntermediateFieldRange (A := A) F₁ ≤ inclIntermediateFieldRange (A := A) F₂ := by
-  have hcomp : (inclIntermediateField (A := A) F₂).comp
+    Stacks.inclIntermediateFieldRange (A := A) F₁ ≤ Stacks.inclIntermediateFieldRange (A := A) F₂ := by
+  have hcomp : (Stacks.inclIntermediateField (A := A) F₂).comp
       (Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id k A))
-      = inclIntermediateField (A := A) F₁ := by
-    ext x <;> simp [inclIntermediateField]
+      = Stacks.inclIntermediateField (A := A) F₁ := by
+    ext x <;> simp [Stacks.inclIntermediateField]
   have hle := AlgHom.range_comp_le_range
     (Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id k A))
-    (inclIntermediateField (A := A) F₂)
+    (Stacks.inclIntermediateField (A := A) F₂)
   rw [hcomp] at hle
   exact fun x hx => hle hx
 
 /-- Normality of a base change `L ⊗[k] A` along a field extension `L/k` is detected by the
 finitely generated subextensions of `L/k`. -/
-theorem isNormalRing_tensorProduct_of_forall_fg_intermediateField
+theorem _root_.Stacks.isNormalRing_tensorProduct_of_forall_fg_intermediateField
     {k L A : Type*} [Field k]
     [Field L] [Algebra k L] [CommRing A] [Algebra k A]
-    (H : ∀ F : IntermediateField k L, F.FG → IsNormalRing (↥F ⊗[k] A)) :
-    IsNormalRing (L ⊗[k] A) := by
+    (H : ∀ F : IntermediateField k L, F.FG → Stacks.IsNormalRing (↥F ⊗[k] A)) :
+    Stacks.IsNormalRing (L ⊗[k] A) := by
   have : Nonempty {F : IntermediateField k L // F.FG} := ⟨⟨⊥, IntermediateField.fg_bot⟩⟩
   have : IsDirectedOrder {F : IntermediateField k L // F.FG} :=
     ⟨fun i j => ⟨⟨i.val ⊔ j.val, IntermediateField.fg_sup i.property j.property⟩,
       Subtype.coe_le_coe.mp le_sup_left, Subtype.coe_le_coe.mp le_sup_right⟩⟩
-  refine isNormalRing_of_directedUnion (ι := {F : IntermediateField k L // F.FG})
-    (fun i => inclIntermediateFieldRange (A := A) i.val)
-    (fun _ _ h => inclIntermediateFieldRange_mono h) (fun x => ?_) (fun i => ?_)
+  refine Stacks.isNormalRing_of_directedUnion (ι := {F : IntermediateField k L // F.FG})
+    (fun i => Stacks.inclIntermediateFieldRange (A := A) i.val)
+    (fun _ _ h => Stacks.inclIntermediateFieldRange_mono h) (fun x => ?_) (fun i => ?_)
   · induction x with
     | tmul l a =>
         refine ⟨⟨IntermediateField.adjoin k {l},
           IntermediateField.fg_adjoin_of_finite (Set.finite_singleton l)⟩,
           ⟨⟨l, IntermediateField.subset_adjoin k _ rfl⟩ ⊗ₜ[k] a, ?_⟩⟩
-        simp [inclIntermediateField]
+        simp [Stacks.inclIntermediateField]
     | add x y hx hy =>
         obtain ⟨i, hi⟩ := hx
         obtain ⟨j, hj⟩ := hy
         obtain ⟨m, him, hjm⟩ := exists_ge_ge i j
-        exact ⟨m, add_mem (inclIntermediateFieldRange_mono him hi)
-          (inclIntermediateFieldRange_mono hjm hj)⟩
-  · exact IsNormalRing.congr
-      (AlgEquiv.ofInjective (inclIntermediateField (A := A) i.val)
-        (inclIntermediateField_injective i.val)).toRingEquiv (H i.val i.property)
+        exact ⟨m, add_mem (Stacks.inclIntermediateFieldRange_mono him hi)
+          (Stacks.inclIntermediateFieldRange_mono hjm hj)⟩
+  · exact Stacks.IsNormalRing.congr
+      (AlgEquiv.ofInjective (Stacks.inclIntermediateField (A := A) i.val)
+        (Stacks.inclIntermediateField_injective i.val)).toRingEquiv (H i.val i.property)
 
 end FG
 
@@ -609,16 +609,16 @@ commutative `k`-algebra. The following are equivalent:
 @[stacks 037Z "The source's four conditions in its order, with a normal ring spelled by the
   library's `IsNormalRing` (Definition 00GV), a finitely generated field extension by
   `Algebra.EssFiniteType`, and the perfect closure taken abstractly, as `IsPerfectClosure`."]
-public theorem isNormalRing_tensorProduct_tfae
+public theorem _root_.Stacks.Algebra.isNormalRing_tensorProduct_tfae
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (A : Type v) [CommRing A] [Algebra k A]
     (kperf : Type w) [Field kperf] [Algebra k kperf] [ExpChar kperf p] [PerfectRing kperf p]
     [IsPerfectClosure (algebraMap k kperf) p] :
-    [∀ (k' : Type u) [Field k'] [Algebra k k'], IsNormalRing (k' ⊗[k] A),
+    [∀ (k' : Type u) [Field k'] [Algebra k k'], Stacks.IsNormalRing (k' ⊗[k] A),
       ∀ (k' : Type u) [Field k'] [Algebra k k'] [EssFiniteType k k'],
-        IsNormalRing (k' ⊗[k] A),
+        Stacks.IsNormalRing (k' ⊗[k] A),
       ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
-        [IsPurelyInseparable k k'], IsNormalRing (k' ⊗[k] A),
-      IsNormalRing (kperf ⊗[k] A)].TFAE :=
+        [IsPurelyInseparable k k'], Stacks.IsNormalRing (k' ⊗[k] A),
+      Stacks.IsNormalRing (kperf ⊗[k] A)].TFAE :=
   Stacks.GeometricallyNormal.Criterion.solution k p A kperf
 
 end Algebra

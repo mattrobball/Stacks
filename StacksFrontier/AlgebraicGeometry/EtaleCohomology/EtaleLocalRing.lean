@@ -71,15 +71,17 @@ the universal property of the henselization applied to each stage of that presen
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An algebra endomorphism of an ind-étale henselian local algebra which induces the identity
 on the residue field is the identity: each étale stage of the presentation lifts its residual
@@ -105,7 +107,7 @@ private theorem algHom_eq_id_of_residue_eq {R H : Type u} [CommRing R] [CommRing
     pres.isColimit.hom_ext fun j => CommAlgCat.hom_ext (hlegs j)
   exact AlgHom.ext fun a => ConcreteCategory.congr_hom hid a
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The cocone on the ordinary open neighbourhoods of the image of a geometric point whose
 vertex is the stalk of the étale structure sheaf, given by viewing an ordinary neighbourhood as
@@ -127,7 +129,7 @@ public def zariskiStalkCocone :
     fun {_ _} i => zariskiNeighborhoodMap B S hS s x rfl i
   let eStage (V : TopologicalSpace.OpenNhds x) :
       D.obj (Opposite.op V) ≅ F.obj (Opposite.op (stage V)) :=
-    (Q.mapIso (Scheme.Opens.topIso (X := S) V.val)).symm
+    (Q.mapIso (AlgebraicGeometry.Scheme.Opens.topIso (X := S) V.val)).symm
   exact {
     pt := etaleLocalRing B S hS s
     ι := {
@@ -143,8 +145,8 @@ public def zariskiStalkCocone :
         have hnat : D.map f ≫ (eStage (unop W)).hom =
             (eStage (unop V)).hom ≫ F.map (Opposite.op (stageMap i)) := by
           change Q.map (S.presheaf.map (homOfLE hle).op) ≫
-              Q.map ((Scheme.Opens.topIso (X := S) (unop W).val).inv) =
-            Q.map ((Scheme.Opens.topIso (X := S) (unop V).val).inv) ≫
+              Q.map ((AlgebraicGeometry.Scheme.Opens.topIso (X := S) (unop W).val).inv) =
+            Q.map ((AlgebraicGeometry.Scheme.Opens.topIso (X := S) (unop V).val).inv) ≫
               F.map (Opposite.op (stageMap i))
           rw [hFmap]
           exact congrArg Q.map (opens_topIso_homOfLE S hle)
@@ -169,7 +171,7 @@ public def geometricEvaluationCocone :
   pt := RingCat.of s.residueField
   ι :=
     { app := fun U => RingCat.ofHom
-        (((U.unop.val.val).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom)
+        (((U.unop.val.val).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom).hom)
       naturality := by
         intro U V f
         dsimp [SmallEtale.structureSheaf, Stacks.Sites.structurePresheaf,
@@ -179,12 +181,12 @@ public def geometricEvaluationCocone :
         let g : (SmallEtale.toScheme B S hS).obj V.unop.obj ⟶
             (SmallEtale.toScheme B S hS).obj U.unop.obj :=
           Over.Hom.left ((Over.post B.inclusion).map f.unop.hom.hom)
-        change (Scheme.ΓSpecIso (.of s.residueField)).hom.hom
+        change (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom.hom
             ((g.appTop ≫ (V.unop.val.val).appTop) a) =
-          (Scheme.ΓSpecIso (.of s.residueField)).hom.hom ((U.unop.val.val).appTop a)
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom.hom ((U.unop.val.val).appTop a)
         have hp : V.unop.val.val ≫ g = U.unop.val.val := by
           simpa [geometricPointFiber, g] using congrArg Subtype.val f.unop.map_val
-        rw [← Scheme.Hom.comp_appTop, hp] }
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hp] }
 
 /-- An étale neighbourhood which is isomorphic over `S` to an ordinary open neighbourhood of the
 image of the geometric point receives the germ of a section over that open as the class of the
@@ -192,21 +194,21 @@ transported section. -/
 private theorem structureSheafStalkFromLocalRing_eq_of_opensIso (U : S.Opens)
     (hx : s.hom (closedPoint s.residueField) ∈ U)
     (N : (geometricPointFiber B S hS s).Elements)
-    (g : (SmallEtale.toScheme B S hS).obj N.obj ⟶ Scheme.Opens.toScheme (X := S) U)
-    (hg : g ≫ Scheme.Opens.ι (X := S) U = B.inclusion.map N.obj.obj.hom) (a : Γ(S, U)) :
+    (g : (SmallEtale.toScheme B S hS).obj N.obj ⟶ AlgebraicGeometry.Scheme.Opens.toScheme (X := S) U)
+    (hg : g ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) U = B.inclusion.map N.obj.obj.hom) (a : Γ(S, U)) :
     structureSheafStalkFromLocalRing B S hS s
         (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hx a) =
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
         (SmallEtale.structureSheaf B S hS).obj) (op N)).hom
-          (g.appTop ((Scheme.Opens.topIso (X := S) U).inv a)) := by
+          (g.appTop ((AlgebraicGeometry.Scheme.Opens.topIso (X := S) U).inv a)) := by
   let Z := zariskiNeighborhood B S hS s (s.hom (closedPoint s.residueField)) rfl ⟨U, hx⟩
   have hp : N.val.val ≫ g = Z.val.val := by
-    apply (cancel_mono (Scheme.Opens.ι (X := S) U)).1
+    apply (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := S) U)).1
     rw [Category.assoc, hg]
-    exact N.val.property.trans (IsOpenImmersion.lift_fac _ _ _).symm
+    exact N.val.property.trans (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm
   rw [structureSheafStalkFromLocalRing_open_germ]
   exact (colimit_ι_neighborhoodHom B S hS s N Z g hg hp
-    ((Scheme.Opens.topIso (X := S) U).inv a)).symm
+    ((AlgebraicGeometry.Scheme.Opens.topIso (X := S) U).inv a)).symm
 
 /-- Comparison of the étale local ring with an ind-étale algebra over an affine chart at the
 image of the geometric point: if that algebra receives every augmented étale algebra uniquely,
@@ -219,8 +221,8 @@ private theorem nonempty_comparison_of_indEtale (H A : Type u) [CommRing H] [Com
     [IsScalarTower A ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField))) H]
     [Algebra A s.residueField] (p : Ideal A) [p.IsPrime]
     [IsLocalization.AtPrime ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField))) p]
-    (j : Spec (.of A) ⟶ S) [IsOpenImmersion j]
-    (hj : Spec.map (CommRingCat.ofHom (algebraMap A s.residueField)) ≫ j = s.hom)
+    (j : AlgebraicGeometry.Spec (.of A) ⟶ S) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A s.residueField)) ≫ j = s.hom)
     (π : H →ₐ[A] s.residueField)
     (hind : (CommAlgCat.etale.{u} A).ind.{u} (CommAlgCat.of A H))
     (hlift : ∀ C : CommAlgCat.AugmentedEtale A s.residueField,
@@ -231,7 +233,7 @@ private theorem nonempty_comparison_of_indEtale (H A : Type u) [CommRing H] [Com
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
         (SmallEtale.structureSheaf B S hS).obj)
         (op (augmentedNeighborhood B S hS s A j hj C₀))).hom
-          ((Scheme.ΓSpecIso (.of C₀.left.obj)).inv (algebraMap A C₀.left.obj a))) :
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of C₀.left.obj)).inv (algebraMap A C₀.left.obj a))) :
     Nonempty { e : H ≃+* ↥(etaleLocalRing B S hS s) //
       (∀ r, e (algebraMap ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField))) H r) =
         structureSheafStalkFromLocalRing B S hS s r) ∧
@@ -250,22 +252,22 @@ private theorem nonempty_comparison_of_indEtale (H A : Type u) [CommRing H] [Com
 
 /-- A geometric point factors through any affine open neighbourhood of its image, through the
 map induced by the germ of the ordinary local ring at that point. -/
-private theorem fromSpec_germ_stalkClosedPointTo (U : S.Opens) (hU : IsAffineOpen U)
+private theorem fromSpec_germ_stalkClosedPointTo (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hx : s.hom (closedPoint s.residueField) ∈ U) :
-    Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hx ≫
-        Scheme.stalkClosedPointTo s.hom) ≫ hU.fromSpec = s.hom := by
-  rw [Spec.map_comp, Category.assoc]
-  change Spec.map (Scheme.stalkClosedPointTo s.hom) ≫ hU.fromSpecStalk hx = s.hom
+    AlgebraicGeometry.Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hx ≫
+        AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom) ≫ hU.fromSpec = s.hom := by
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+  change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom) ≫ hU.fromSpecStalk hx = s.hom
   rw [hU.fromSpecStalk_eq_fromSpecStalk hx]
-  exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk s.hom
+  exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk s.hom
 
 /-- On an affine open neighbourhood `U` of the image of a geometric point, the germ of a section
 of `U` is sent into the étale local ring as the class of that section on the étale
 neighbourhood `Spec Γ(S, U)`. -/
 private theorem structureSheafStalkFromLocalRing_germ_eq_augmentedNeighborhood (U : S.Opens)
-    (hU : IsAffineOpen U) (hx : s.hom (closedPoint s.residueField) ∈ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hx : s.hom (closedPoint s.residueField) ∈ U)
     [Algebra Γ(S, U) s.residueField]
-    (hj : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) s.residueField)) ≫ hU.fromSpec =
+    (hj : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) s.residueField)) ≫ hU.fromSpec =
       s.hom) (a : Γ(S, U)) :
     structureSheafStalkFromLocalRing B S hS s
         (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hx a) =
@@ -274,19 +276,19 @@ private theorem structureSheafStalkFromLocalRing_germ_eq_augmentedNeighborhood (
         (op (augmentedNeighborhood B S hS s Γ(S, U) hU.fromSpec hj
           (CostructuredArrow.mk (Y := ⟨CommAlgCat.of Γ(S, U) Γ(S, U), inferInstance⟩)
             (CommAlgCat.ofHom (Algebra.ofId Γ(S, U) s.residueField)))))).hom
-        ((Scheme.ΓSpecIso (.of Γ(S, U))).inv a) := by
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(S, U))).inv a) := by
   let N := augmentedNeighborhood B S hS s Γ(S, U) hU.fromSpec hj
     (CostructuredArrow.mk (Y := ⟨CommAlgCat.of Γ(S, U) Γ(S, U), inferInstance⟩)
       (CommAlgCat.ofHom (Algebra.ofId Γ(S, U) s.residueField)))
   have hf : hU.isoSpec.inv ≫ U.ι = B.inclusion.map N.obj.obj.hom := by
     change hU.isoSpec.inv ≫ U.ι =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) Γ(S, U))) ≫ hU.fromSpec
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) Γ(S, U))) ≫ hU.fromSpec
     rw [show CommRingCat.ofHom (algebraMap Γ(S, U) Γ(S, U)) = 𝟙 (CommRingCat.of Γ(S, U)) from rfl,
-      Spec.map_id, Category.id_comp]
+      AlgebraicGeometry.Spec.map_id, Category.id_comp]
     exact hU.isoSpec_inv_ι
-  have hv : hU.isoSpec.inv.appTop (U.topIso.inv a) = (Scheme.ΓSpecIso (.of Γ(S, U))).inv a := by
+  have hv : hU.isoSpec.inv.appTop (U.topIso.inv a) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(S, U))).inv a := by
     rw [hU.isoSpec_inv_appTop]
-    change (Scheme.ΓSpecIso (.of Γ(S, U))).inv (U.topIso.hom (U.topIso.inv a)) = _
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(S, U))).inv (U.topIso.hom (U.topIso.inv a)) = _
     rw [Iso.inv_hom_id_apply]
   rw [structureSheafStalkFromLocalRing_eq_of_opensIso B S hS s U hx N hU.isoSpec.inv hf a]
   exact congrArg
@@ -329,7 +331,7 @@ public theorem nonempty_etaleLocalRing_strictHenselization_comparison
         change (eL.symm (eL (algebraMap k L (residue R r))) : K) = _
         rw [eL.symm_apply_apply]
         rfl }
-  obtain ⟨U, hU, hx, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := x) (U := ⊤) (by trivial)
   let A := Γ(S, U)
   let : Algebra A R := TopCat.Presheaf.algebra_section_stalk S.presheaf ⟨x, hx⟩
@@ -341,12 +343,12 @@ public theorem nonempty_etaleLocalRing_strictHenselization_comparison
   have : IsScalarTower A k K := .of_algebraMap_eq fun _ => rfl
   let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
   have : IsLocalization.AtPrime R p := hU.isLocalization_stalk ⟨x, hx⟩
-  let j : Spec (.of A) ⟶ S := hU.fromSpec
-  have hRK : CommRingCat.ofHom (algebraMap R K) = Scheme.stalkClosedPointTo s.hom :=
-    S.residue_descResidueField (Scheme.stalkClosedPointTo s.hom)
-  have hj : Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ j = s.hom := by
+  let j : AlgebraicGeometry.Spec (.of A) ⟶ S := hU.fromSpec
+  have hRK : CommRingCat.ofHom (algebraMap R K) = AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom :=
+    S.residue_descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom)
+  have hj : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ j = s.hom := by
     have hh : CommRingCat.ofHom (algebraMap A K) =
-        S.presheaf.germ U x hx ≫ Scheme.stalkClosedPointTo s.hom := by
+        S.presheaf.germ U x hx ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom := by
       rw [← hRK]
       rfl
     rw [hh]
@@ -357,10 +359,11 @@ public theorem nonempty_etaleLocalRing_strictHenselization_comparison
       (CommAlgCat.ofHom (Algebra.ofId A K))
   exact nonempty_comparison_of_indEtale B S hS s H A p j hj π
     (CommAlgCat.ind_etale_comp (CommAlgCat.ind_etale_atPrime A R p)
-      (IsHenselization.ind_etale_of_universe_le L))
+      (IsLocalRing.IsHenselization.ind_etale_of_universe_le L))
     (existsUnique_lift_augmentedEtale eL π (fun _ => rfl)) C₀
     (structureSheafStalkFromLocalRing_germ_eq_augmentedNeighborhood B S hS s U hU hx hj)
 
 end AlgebraicGeometry
 
 end
+end Stacks

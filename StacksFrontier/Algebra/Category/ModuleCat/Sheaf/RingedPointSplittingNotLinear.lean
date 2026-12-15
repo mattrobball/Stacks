@@ -94,7 +94,7 @@ a ring satisfying it. The identification `𝒪_p = R` is `sectionsAtRegularRingE
 
 namespace Stacks.Sheaves.RingedPoint.GSets
 
-open CategoryTheory Stacks.Sites.GSets
+open _root_.CategoryTheory Stacks.Sites.GSets
 
 universe w v u
 

@@ -50,11 +50,13 @@ cross it to find the two coherence hypotheses.
 * [Stacks Project, Tag 0B5R](https://stacks.math.columbia.edu/tag/0B5R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u w
 
@@ -67,7 +69,7 @@ type is coherent, and `𝒪(q)` is of finite type because `S` is of finite type 
 public theorem isCoherent_twistingSheaf_of_isNoetherianRing {S : Type u} {σ : Type w}
     [CommRing S] [IsNoetherianRing S] [SetLike σ S] [AddSubgroupClass σ S] (𝒮 : ℕ → σ)
     [GradedRing 𝒮] (q : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒮 q) :=
+    Root.SheafOfModules.IsCoherent (twistingSheaf 𝒮 q) :=
   have : Algebra.FiniteType (𝒮 0) S :=
     Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing 𝒮
   have hqc : SheafOfModules.IsQuasicoherent.{u, u, u} (twistingSheaf 𝒮 q) := inferInstance
@@ -83,8 +85,8 @@ tensor product of two coherent sheaves of modules is coherent. -/
 public theorem isCoherent_twistSheafOfModules_of_isNoetherianRing {S : Type u} {σ : Type w}
     [CommRing S] [IsNoetherianRing S] [SetLike σ S] [AddSubgroupClass σ S] (𝒮 : ℕ → σ)
     [GradedRing 𝒮] (F : (AlgebraicGeometry.Proj 𝒮).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (q : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistSheafOfModules 𝒮 F q) :=
+    (hF : Root.SheafOfModules.IsCoherent F) (q : ℤ) :
+    Root.SheafOfModules.IsCoherent (twistSheafOfModules 𝒮 F q) :=
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent
     (AlgebraicGeometry.Proj 𝒮).toRingedSpace F (twistingSheaf 𝒮 q) hF
     (isCoherent_twistingSheaf_of_isNoetherianRing 𝒮 q)
@@ -92,3 +94,4 @@ public theorem isCoherent_twistSheafOfModules_of_isNoetherianRing {S : Type u} {
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

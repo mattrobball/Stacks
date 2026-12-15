@@ -50,6 +50,7 @@ cohomology, kernels and cokernels are compared elementwise (`AnnihilatedKerCoker
 * [Stacks Project, Tag 07QB](https://stacks.math.columbia.edu/tag/07QB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,8 +63,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u w w' wB wA wS
 
@@ -103,7 +104,7 @@ omit [HasDerivedCategory.{wB} (BigModuleSheaf S)] in
 `...SmallSite.rightAcyclic_moduleRestrictι_obj`, and the module-valued and abelian cohomology
 agree, [Stacks, Tag 03FD]. -/
 theorem rightAcyclic_bigRestrictToAbelian (I : BigModuleSheaf S) (hI : Injective I) :
-    (globalSections S).rightAcyclic ((bigRestrictToAbelian S).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (globalSections S) ((bigRestrictToAbelian S).obj I)) :=
   (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat (globalSections S) _).2 fun n hn =>
     (isZero_moduleCohomology_iff S _ n).1
       ((Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat (baseModuleGlobalSections S) _).1
@@ -112,7 +113,7 @@ theorem rightAcyclic_bigRestrictToAbelian (I : BigModuleSheaf S) (hI : Injective
 /-- **`RΓ(CRIS(X/S), N)`, the `A`-action forgotten, is `RΓ(Cris(X/S), i^{-1}N)` of abelian
 sheaves.** -/
 def isoSource (N : BigModuleSheaf S') :
-    (forgetBaseAction S').mapDerivedCategoryPlus.obj ((derivedBigModuleGlobalSections S').obj N) ≅
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forgetBaseAction S')).obj ((derivedBigModuleGlobalSections S').obj N) ≅
       (derivedGlobalSections S').obj ((bigRestrictToAbelian S').obj N) :=
   (Stacks.LerayPullbackComparison.splitIso (bigBaseModuleGlobalSections S')
         (forgetBaseAction S')).symm.app _ ≪≫
@@ -121,7 +122,7 @@ def isoSource (N : BigModuleSheaf S') :
       (bigRestrictToAbelian S') (globalSections S') (rightAcyclic_bigRestrictToAbelian S')
       (bigSectionsIsoAbelian S')).app _ ≪≫
     (globalSections S').rightDerivedFunctorPlus.mapIso
-      ((bigRestrictToAbelian S').mapDerivedCategoryPlusObjSingleIso N)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (bigRestrictToAbelian S') N))
 
 /-- `bigSectionsIsoAbelian` after a restriction of scalars along
 `...SmallSite.baseChangeRingHom`. -/
@@ -133,8 +134,8 @@ def bigSectionsIsoAbelianRestrictScalars :
 /-- **`res_* RΓ(CRIS(X/S), M)`, the action forgotten, is `RΓ(Cris(X/S), i^{-1}M)` of abelian
 sheaves**, for `M` the pullback of a sheaf of modules on `CRIS(X'/S')`. -/
 def isoTarget (N : BigModuleSheaf S') :
-    (forgetBaseAction S').mapDerivedCategoryPlus.obj
-        ((ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom fS)).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forgetBaseAction S')).obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom fS))).obj
           ((derivedBigModuleGlobalSections S).obj
             ((changeBaseBigModulePullback S S' fS fX hf).obj N))) ≅
       (derivedGlobalSections S).obj
@@ -144,8 +145,8 @@ def isoTarget (N : BigModuleSheaf S') :
       (forgetBaseAction S') (rightAcyclic_bigRestrictToAbelian S)
       (bigSectionsIsoAbelianRestrictScalars fS)).app _ ≪≫
     (globalSections S).rightDerivedFunctorPlus.mapIso
-      ((bigRestrictToAbelian S).mapDerivedCategoryPlusObjSingleIso
-        ((changeBaseBigModulePullback S S' fS fX hf).obj N))
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (bigRestrictToAbelian S)
+        ((changeBaseBigModulePullback S S' fS fX hf).obj N)))
 
 omit [HasDerivedCategory.{w'} AddCommGrpCat.{u + 1}] in
 /-- Bookkeeping for `derivedChangeBaseBigGlobalSectionsMap_comp_isoTarget`, in arbitrary
@@ -162,7 +163,7 @@ private lemma finishGeneric {𝒦 𝒦' : Type*} [Category* 𝒦] [Category* �
 [Stacks, Tag 07QA]**: read through `isoSource` and `isoTarget`, it is
 `...SmallSite.derivedModulePullbackMap` followed by the counit of `i_! ⊣ i^{-1}`. -/
 theorem derivedChangeBaseBigGlobalSectionsMap_comp_isoTarget (N : BigModuleSheaf S') :
-    (forgetBaseAction S').mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forgetBaseAction S')).map
         (derivedChangeBaseBigGlobalSectionsMap fS fX hf N) ≫ (isoTarget fS fX hf N).hom =
       (isoSource N).hom ≫ derivedModulePullbackMap S S' fS fX hf ((moduleRestrictι S').obj N) ≫
         (derivedGlobalSections S).map
@@ -299,7 +300,7 @@ theorem annihilatedKerCoker_derivedChangeBaseBigGlobalSectionsMap (N : BigModule
     rw [crisModuleCohomologyMap_eq_derivedModulePullbackMap, Iso.hom_inv_id_assoc]
   -- step C: the derived identification
   have hC : AnnihilatedKerCoker ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1}
-      (i : ℤ)).map ((forgetBaseAction S').mapDerivedCategoryPlus.map
+      (i : ℤ)).map ((CategoryTheory.Functor.mapDerivedCategoryPlus (forgetBaseAction S')).map
         (derivedChangeBaseBigGlobalSectionsMap fS fX hf N))) m := by
     refine hD.of_comm ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} (i : ℤ)).mapIso
       (isoSource N))
@@ -311,8 +312,8 @@ theorem annihilatedKerCoker_derivedChangeBaseBigGlobalSectionsMap (N : BigModule
     exact map_comm_of_eq _ _ _ _ _ _
       (derivedChangeBaseBigGlobalSectionsMap_comp_isoTarget fS fX hf N)
   -- step B: forgetting the action commutes with cohomology
-  let e := (forgetBaseAction S').mapDerivedCategoryHomologyIso (i : ℤ)
-  let e := (forgetBaseAction S').mapDerivedCategoryHomologyIso (i : ℤ)
+  let e := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forgetBaseAction S') (i : ℤ))
+  let e := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forgetBaseAction S') (i : ℤ))
   exact annihilatedKerCoker_of_natIso (Functor.isoWhiskerLeft DerivedCategory.Plus.ι e) _ hC
 
 end GenericCohomology
@@ -397,7 +398,7 @@ theorem isIso_lowerShriekCounitPullback_sigmaModulePullback (E : Crystalline.FCr
       (𝟙 T.global.S) T.relativeFrobeniusToTwist
       T.toClosedFiber_comp_closedFiberMap_id
       ((bigModuleULift T.frobeniusTwistSituation).obj (T.sigmaModulePullback.obj E.crystal))) := by
-  have hqc : (T.sigmaModulePullback.obj E.crystal).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (T.sigmaModulePullback.obj E.crystal)) :=
     isQuasicoherentOnSite_changeBaseModulePullback (S := T.frobeniusTwistSituation)
       (S' := T.global) T.specSigma T.twistProjection
       T.twistToClosedFiber_comp_closedFiberMap_specSigma E.crystal
@@ -544,3 +545,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

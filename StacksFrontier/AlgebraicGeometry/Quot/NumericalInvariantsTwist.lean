@@ -108,17 +108,19 @@ specialised situation is `ℤ`, so the situation produced lives at
 * [Stacks Project, Tag 027X](https://stacks.math.columbia.edu/tag/027X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -126,7 +128,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section TensorPower
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The integer tensor power `L^{⊗ n}` of an invertible module on the small étale ringed site of
@@ -165,7 +167,7 @@ end TensorPower
 
 section Specialisation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : CoherentSituation B S hS)
     [∀ U : (smallEtaleRingedSite B S hS D.X.obj D.X.property).C,
       HasSheafify ((smallEtaleRingedSite B S hS D.X.obj D.X.property).J.over U) AddCommGrpCat.{u}]
@@ -320,3 +322,4 @@ theorem isPrescribedTwistedEuler_iff_reindexMul {ι : Type v} {P : ℤ → ℤ} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

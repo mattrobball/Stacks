@@ -62,31 +62,33 @@ pulled back along the unit.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open ZeroObject
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
-private instance quasicoherentInclusion_preservesZeroMorphisms (X : Scheme.{u}) :
+private instance quasicoherentInclusion_preservesZeroMorphisms (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.PreservesZeroMorphisms :=
   ⟨fun _ _ => rfl⟩
 
 /-- A module sheaf `E` is set-theoretically supported on the support of `F` when every point
 where the stalk of `E` is nonzero is also a point where the stalk of `F` is nonzero.  This is
 the support containment of [Stacks, Tag 0GPG]. -/
-public def IsSupportedOn {X : Scheme.{u}} (E F : X.Modules) : Prop :=
+public def IsSupportedOn {X : AlgebraicGeometry.Scheme.{u}} (E F : X.Modules) : Prop :=
   ∀ x : X,
-    (∃ a : ((Scheme.Modules.toPresheaf X).obj E).stalk x, a ≠ 0) →
-      ∃ a : ((Scheme.Modules.toPresheaf X).obj F).stalk x, a ≠ 0
+    (∃ a : ((toPresheaf X).obj E).stalk x, a ≠ 0) →
+      ∃ a : ((toPresheaf X).obj F).stalk x, a ≠ 0
 
-private theorem isSupportedOn_self {X : Scheme.{u}} (F : X.Modules) : IsSupportedOn F F :=
+private theorem isSupportedOn_self {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) : IsSupportedOn F F :=
   fun _ h ↦ h
 
-private instance stalkAddCommGroup_preservesZeroMorphisms {X : Scheme.{u}} (x : X) :
+private instance stalkAddCommGroup_preservesZeroMorphisms {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).PreservesZeroMorphisms := ⟨by
   intro Y Z
   change (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
@@ -95,21 +97,21 @@ private instance stalkAddCommGroup_preservesZeroMorphisms {X : Scheme.{u}} (x : 
   rw [Functor.map_zero, Functor.map_zero, Functor.map_zero]⟩
 
 /-- The stalk of a module at `x` is zero exactly when it has no nonzero element. -/
-private theorem isZero_stalk_iff {X : Scheme.{u}} (E : X.Modules) (x : X) :
+private theorem isZero_stalk_iff {X : AlgebraicGeometry.Scheme.{u}} (E : X.Modules) (x : X) :
     IsZero ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).obj E) ↔
-      ¬ ∃ a : ((Scheme.Modules.toPresheaf X).obj E).stalk x, a ≠ 0 := by
+      ¬ ∃ a : ((toPresheaf X).obj E).stalk x, a ≠ 0 := by
   rw [AddCommGrpCat.isZero_iff_subsingleton, subsingleton_iff_forall_eq 0]
   simp only [not_exists, not_not]
   rfl
 
-private theorem isSupportedOn_iff_stalk_zero (X : Scheme.{u}) (E F : X.Modules) :
+private theorem isSupportedOn_iff_stalk_zero (X : AlgebraicGeometry.Scheme.{u}) (E F : X.Modules) :
     IsSupportedOn E F ↔ ∀ x : X,
       IsZero ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).obj F) →
       IsZero ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).obj E) := by
   simp only [IsSupportedOn, isZero_stalk_iff]
   exact forall_congr' fun x ↦ not_imp_not.symm
 
-private theorem supportedOn_middle_of_exact (X : Scheme.{u}) (F : X.Modules)
+private theorem supportedOn_middle_of_exact (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     (S : ShortComplex X.Modules) (hS : S.Exact)
     (h₁ : IsSupportedOn S.X₁ F) (h₃ : IsSupportedOn S.X₃ F) :
     IsSupportedOn S.X₂ F := by
@@ -123,11 +125,11 @@ private theorem supportedOn_middle_of_exact (X : Scheme.{u}) (F : X.Modules)
   exact (isZero_stalk_iff _ x).1 (hex.isZero_of_both_isZero h1zero h3zero) hx
 
 /-- A zero module is supported on the support of any module. -/
-private theorem supportedOn_of_isZero (X : Scheme.{u}) (F : X.Modules) {E : X.Modules}
+private theorem supportedOn_of_isZero (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) {E : X.Modules}
     (hE : IsZero E) : IsSupportedOn E F := fun x hx ↦
   absurd hx ((isZero_stalk_iff E x).1 (Functor.map_isZero _ hE))
 
-private theorem stalkAddCommGroup_preservesColimits {X : Scheme.{u}} (x : X) :
+private theorem stalkAddCommGroup_preservesColimits {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     PreservesColimits (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x) := by
   let F := SheafOfModules.stalkFunctor X.ringCatSheaf x
   let G := forget₂ (ModuleCat.{u}
@@ -138,7 +140,7 @@ private theorem stalkAddCommGroup_preservesColimits {X : Scheme.{u}} (x : X) :
   have hG : PreservesColimits G := inferInstance
   exact comp_preservesColimits F G
 
-private theorem supportedOn_of_isColimit (X : Scheme.{u}) (F : X.Modules)
+private theorem supportedOn_of_isColimit (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     (ι : Type u) (D : Discrete ι ⥤ X.Modules)
     (c : Cocone D) (hc : IsColimit c)
     (hE : ∀ i, IsSupportedOn (D.obj i) F)
@@ -157,7 +159,7 @@ private theorem supportedOn_of_isColimit (X : Scheme.{u}) (F : X.Modules)
   have hzero : IsZero (T.obj c.pt) := hTC.isZero_pt hTD
   exact (isZero_stalk_iff _ x).1 hzero hx
 
-private theorem isZero_of_all_stalks_isZero (X : Scheme.{u}) (E : X.Modules)
+private theorem isZero_of_all_stalks_isZero (X : AlgebraicGeometry.Scheme.{u}) (E : X.Modules)
     (h : ∀ x : X, IsZero ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).obj E)) :
     IsZero E := by
   let F := SheafOfModules.toSheaf X.ringCatSheaf
@@ -174,7 +176,7 @@ private theorem isZero_of_all_stalks_isZero (X : Scheme.{u}) (E : X.Modules)
   have : IsIso f := Functor.ReflectsIsomorphisms.reflects F f
   exact (isZero_zero X.Modules).of_iso (asIso f)
 
-private theorem exists_nonzero_stalk_of_not_isZero (X : Scheme.{u}) (E : X.Modules)
+private theorem exists_nonzero_stalk_of_not_isZero (X : AlgebraicGeometry.Scheme.{u}) (E : X.Modules)
     (hE : ¬ IsZero E) :
     ∃ x : X, ∃ a : E.presheaf.stalk x, a ≠ 0 := by
   by_contra h
@@ -183,29 +185,29 @@ private theorem exists_nonzero_stalk_of_not_isZero (X : Scheme.{u}) (E : X.Modul
   intro x
   exact (isZero_stalk_iff E x).2 fun ⟨a, ha⟩ ↦ h ⟨x, a, ha⟩
 
-private theorem preservesFiniteLimits_restrictFunctor {X Y : Scheme.{u}}
-    (j : X ⟶ Y) [IsOpenImmersion j] :
-    PreservesFiniteLimits (Scheme.Modules.restrictFunctor j) := by
-  have : PreservesLimitsOfSize.{0, 0} (Scheme.Modules.toPresheaf Y) :=
+private theorem preservesFiniteLimits_restrictFunctor {X Y : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] :
+    PreservesFiniteLimits (restrictFunctor j) := by
+  have : PreservesLimitsOfSize.{0, 0} (toPresheaf Y) :=
     preservesLimitsOfSize_shrink _
-  have : PreservesFiniteLimits (Scheme.Modules.toPresheaf Y) := inferInstance
+  have : PreservesFiniteLimits (toPresheaf Y) := inferInstance
   have : PreservesFiniteLimits
       ((Functor.whiskeringLeft _ _ Ab.{u}).obj j.opensFunctor.op) := inferInstance
-  have e : Scheme.Modules.restrictFunctor j ⋙ Scheme.Modules.toPresheaf X ≅
-      Scheme.Modules.toPresheaf Y ⋙
+  have e : restrictFunctor j ⋙ toPresheaf X ≅
+      toPresheaf Y ⋙
         (Functor.whiskeringLeft _ _ _).obj j.opensFunctor.op := Iso.refl _
   have : PreservesFiniteLimits
-      (Scheme.Modules.restrictFunctor j ⋙ Scheme.Modules.toPresheaf X) :=
+      (restrictFunctor j ⋙ toPresheaf X) :=
     preservesFiniteLimits_of_natIso e.symm
-  exact preservesFiniteLimits_of_reflects_of_preserves _ (Scheme.Modules.toPresheaf X)
+  exact preservesFiniteLimits_of_reflects_of_preserves _ (toPresheaf X)
 
-private theorem isIso_restrict_unit {X : Scheme.{u}} {U : X.Opens}
+private theorem isIso_restrict_unit {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
     (j : U.toScheme ⟶ X)
-    [IsOpenImmersion j] (E : X.Modules) :
-    IsIso ((Scheme.Modules.restrictFunctor j).map
-      ((Scheme.Modules.restrictAdjunction j).unit.app E)) := by
-  let L := Scheme.Modules.restrictFunctor j
-  let adj := Scheme.Modules.restrictAdjunction j
+    [AlgebraicGeometry.IsOpenImmersion j] (E : X.Modules) :
+    IsIso ((restrictFunctor j).map
+      ((restrictAdjunction j).unit.app E)) := by
+  let L := restrictFunctor j
+  let adj := restrictAdjunction j
   let c := adj.counit.app (L.obj E)
   have : IsIso c := inferInstance
   have htri : L.map (adj.unit.app E) ≫ c = 𝟙 (L.obj E) := adj.left_triangle_components E
@@ -216,14 +218,14 @@ private theorem isIso_restrict_unit {X : Scheme.{u}} {U : X.Opens}
   rw [heq]
   infer_instance
 
-private theorem isZero_kernel_stalk_of_isIso_restriction {X : Scheme.{u}}
+private theorem isZero_kernel_stalk_of_isIso_restriction {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens)
     (E P : X.Modules) (η : E ⟶ P)
-    (hη : IsIso ((Scheme.Modules.restrictFunctor U.ι).map η))
+    (hη : IsIso ((restrictFunctor U.ι).map η))
     (x : X) (hx : x ∈ U) :
-    IsZero ((Scheme.Modules.presheaf (kernel η)).stalk x) := by
+    IsZero ((presheaf (kernel η)).stalk x) := by
   let j := U.ι
-  let L := Scheme.Modules.restrictFunctor j
+  let L := restrictFunctor j
   have : PreservesFiniteLimits L := preservesFiniteLimits_restrictFunctor j
   have : IsIso (L.map η) := hη
   let eK := PreservesKernel.iso L η
@@ -232,20 +234,20 @@ private theorem isZero_kernel_stalk_of_isIso_restriction {X : Scheme.{u}}
   have hLK : IsZero (L.obj (kernel η)) := hK.of_iso eK
   let xU : U.toScheme := ⟨x, hx⟩
   have hLStalk : IsZero
-      ((Scheme.Modules.restrictFunctor j ⋙ Scheme.Modules.toPresheaf U.toScheme ⋙
+      ((restrictFunctor j ⋙ toPresheaf U.toScheme ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} xU).obj (kernel η)) := by
     change IsZero
       ((SheafOfModules.stalkAddCommGroupFunctor U.toScheme.ringCatSheaf xU).obj
         (L.obj (kernel η)))
     exact Functor.map_isZero _ hLK
   have hglobal : IsZero
-      ((Scheme.Modules.toPresheaf X ⋙
+      ((toPresheaf X ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (j xU)).obj
         (kernel η)) :=
-    hLStalk.of_iso ((Scheme.Modules.restrictStalkNatIso j xU).app (kernel η)).symm
+    hLStalk.of_iso ((restrictStalkNatIso j xU).app (kernel η)).symm
   simpa [L, j, xU] using hglobal
 
-private theorem supportedOn_of_mono (X : Scheme.{u}) (F : X.Modules)
+private theorem supportedOn_of_mono (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     {E G : X.Modules} (i : E ⟶ G) [Mono i] (hG : IsSupportedOn G F) :
     IsSupportedOn E F := by
   let S : ShortComplex X.Modules := ShortComplex.mk (0 : (0 : X.Modules) ⟶ E) i (by simp)
@@ -253,7 +255,7 @@ private theorem supportedOn_of_mono (X : Scheme.{u}) (F : X.Modules)
   simpa [S] using
     supportedOn_middle_of_exact X F S hS (supportedOn_of_isZero X F (isZero_zero _)) hG
 
-private theorem supportedOn_of_epi (X : Scheme.{u}) (F : X.Modules)
+private theorem supportedOn_of_epi (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     {E G : X.Modules} (p : E ⟶ G) [Epi p] (hE : IsSupportedOn E F) :
     IsSupportedOn G F := by
   let S : ShortComplex X.Modules := ShortComplex.mk p (0 : G ⟶ (0 : X.Modules)) (by simp)
@@ -347,7 +349,7 @@ private theorem exists_maximal_subobject_of_quotients_and_coproducts
   ⟨Subobject.sSup {T | P (T : C)}, prop_sSup_of_serre_coprod P hcoprod _ fun _ hT ↦ hT,
     fun T hT ↦ Subobject.le_sSup _ T hT⟩
 
-private theorem exists_maximal_generated_subobject (X : Scheme.{u})
+private theorem exists_maximal_generated_subobject (X : AlgebraicGeometry.Scheme.{u})
     (F E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     ∃ S : Subobject E,
       serreCoproductClosure F
@@ -361,7 +363,7 @@ private theorem exists_maximal_generated_subobject (X : Scheme.{u})
     (fun _ => inferInstance) E
 
 /-- The inclusion of the quasi-coherent modules into all modules is left exact. -/
-private lemma preservesFiniteLimits_quasicoherentι (X : Scheme.{u}) :
+private lemma preservesFiniteLimits_quasicoherentι (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι := by
   let Q := SheafOfModules.isQuasicoherent X.ringCatSheaf
   let : Q.IsClosedUnderKernels := inferInstance
@@ -371,7 +373,7 @@ private lemma preservesFiniteLimits_quasicoherentι (X : Scheme.{u}) :
   exact Functor.preservesFiniteLimits_of_preservesKernels Q.ι
 
 /-- The inclusion of the quasi-coherent modules into all modules is right exact. -/
-private lemma preservesFiniteColimits_quasicoherentι (X : Scheme.{u}) :
+private lemma preservesFiniteColimits_quasicoherentι (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι := by
   let Q := SheafOfModules.isQuasicoherent X.ringCatSheaf
   let : Q.IsClosedUnderCokernels := inferInstance
@@ -384,7 +386,7 @@ private lemma preservesFiniteColimits_quasicoherentι (X : Scheme.{u}) :
 /-- Every nonzero quasi-coherent module supported on the support of `F` receives a nonzero map
 from an object generated by `F` under Serre operations and direct sums.  This is the inductive
 heart of [Stacks, Tag 0GPG], run over a finite affine cover of `X`. -/
-private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace X]
+private theorem exists_nonzero_hom_from_generator (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules)
     [SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) F]
     (E' : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
@@ -411,11 +413,11 @@ private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace
     intro R hRF hzero hsub hquot hext hcop
     exact hRF
   obtain ⟨s, hs, hcover⟩ :=
-    (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp
+    (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp
       isCompact_univ
   have haux : ∀ (s : Set X.affineOpens), s.Finite →
       ∀ (A : Q.FullSubcategory), IsSupportedOn A.obj F →
-        (∀ x : X, (∃ a : (Scheme.Modules.presheaf A.obj).stalk x, a ≠ 0) →
+        (∀ x : X, (∃ a : (presheaf A.obj).stalk x, a ≠ 0) →
           x ∈ ⋃ i ∈ s, (i : X.Opens)) →
         ¬ IsZero A →
         ∃ G : Q.FullSubcategory, B G ∧ ∃ f : G ⟶ A, f ≠ 0 := by
@@ -430,23 +432,23 @@ private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace
     | @insert a s ha hs ih =>
         intro A hA hcov hne
         let U : X.Opens := a
-        have hU : IsAffineOpen U := a.property
+        have hU : AlgebraicGeometry.IsAffineOpen U := a.property
         let j := U.ι
-        have : IsOpenImmersion j := by dsimp [j, U]; infer_instance
+        have : AlgebraicGeometry.IsOpenImmersion j := by dsimp [j, U]; infer_instance
         have : A.obj.IsQuasicoherent := by simpa [Q] using A.property
-        let EU := (Scheme.Modules.restrictFunctor j).obj A.obj
+        let EU := (restrictFunctor j).obj A.obj
         have : EU.IsQuasicoherent :=
-          Scheme.Modules.isQuasicoherent_restrictFunctor j A.obj
-        let Praw := (Scheme.Modules.pushforward j).obj EU
-        have : QuasiCompact j := by infer_instance
-        have : QuasiSeparated j := by infer_instance
+          isQuasicoherent_restrictFunctor j A.obj
+        let Praw := (pushforward j).obj EU
+        have : AlgebraicGeometry.QuasiCompact j := by infer_instance
+        have : AlgebraicGeometry.QuasiSeparated j := by infer_instance
         have : Praw.IsQuasicoherent := inferInstance
-        let adj := Scheme.Modules.restrictAdjunction j
+        let adj := restrictAdjunction j
         let ηraw := adj.unit.app A.obj
         have hId : (𝟭 X.Modules).obj A.obj = A.obj := rfl
         let η : A.obj ⟶ Praw := hId ▸ ηraw
-        have hηU : IsIso ((Scheme.Modules.restrictFunctor j).map η) := by
-          change IsIso ((Scheme.Modules.restrictFunctor j).map ηraw)
+        have hηU : IsIso ((restrictFunctor j).map η) := by
+          change IsIso ((restrictFunctor j).map ηraw)
           exact isIso_restrict_unit j A.obj
         have hKqc : (kernel η).IsQuasicoherent :=
           Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel η
@@ -461,7 +463,7 @@ private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace
           @supportedOn_of_mono X A.obj K.obj A.obj kc.ι hMonoK
             (isSupportedOn_self A.obj)
         have hKcover : ∀ x : X,
-            (∃ z : (Scheme.Modules.presheaf K.obj).stalk x, z ≠ 0) →
+            (∃ z : (presheaf K.obj).stalk x, z ≠ 0) →
               x ∈ ⋃ i ∈ s, (i : X.Opens) := by
           intro x hx
           by_cases hxU : x ∈ U
@@ -485,42 +487,42 @@ private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace
           have hEU : ¬ IsZero EU := by
             intro hEU0
             have hP0 : IsZero Praw := Functor.map_isZero
-              (Scheme.Modules.pushforward j) hEU0
+              (pushforward j) hEU0
             exact hne (IsZero.of_full_of_faithful_of_isZero Q.ι A (IsZero.of_mono η hP0))
-          let FU := (Scheme.Modules.restrictFunctor j).obj F
+          let FU := (restrictFunctor j).obj F
           have : FU.IsFinitePresentation := by
             have hp := @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
               j.toLRSHom.toShHom F (inferInstance : F.IsFinitePresentation)
             exact (SheafOfModules.isFinitePresentation U.toScheme.ringCatSheaf).prop_of_iso
-              ((Scheme.Modules.restrictFunctorIsoPullback j).app F).symm hp
+              ((restrictFunctorIsoPullback j).app F).symm hp
           have hsuppU :
-              {y : U.toScheme | ∃ z : (Scheme.Modules.presheaf EU).stalk y, z ≠ 0} ⊆
-              {y : U.toScheme | ∃ z : (Scheme.Modules.presheaf FU).stalk y, z ≠ 0} := by
+              {y : U.toScheme | ∃ z : (presheaf EU).stalk y, z ≠ 0} ⊆
+              {y : U.toScheme | ∃ z : (presheaf FU).stalk y, z ≠ 0} := by
             intro y hy
-            let eE := (Scheme.Modules.restrictStalkNatIso j y).app A.obj
-            let eF := (Scheme.Modules.restrictStalkNatIso j y).app F
-            have hyE : ∃ z : (Scheme.Modules.presheaf A.obj).stalk (j y), z ≠ 0 :=
+            let eE := (restrictStalkNatIso j y).app A.obj
+            let eF := (restrictStalkNatIso j y).app F
+            have hyE : ∃ z : (presheaf A.obj).stalk (j y), z ≠ 0 :=
               (exists_nonzero_iff_of_addCommGrpCat_iso eE).mp hy
             have hyF := hA (j y) hyE
             exact (exists_nonzero_iff_of_addCommGrpCat_iso eF).mpr hyF
-          let : IsAffine U.toScheme := hU
+          let : AlgebraicGeometry.IsAffine U.toScheme := hU
           obtain ⟨f, hf⟩ :=
             exists_nonzero_hom_of_supp_subset U.toScheme FU EU hEU hsuppU
           let Pobj : Q.FullSubcategory := ⟨Praw, inferInstance⟩
           let ηq : A ⟶ Pobj := Q.homMk η
           let gRaw : F ⟶ Praw := (adj.homEquiv F EU) f
           let gq : Fgen ⟶ Pobj := Q.homMk gRaw
-          have hfg : (Scheme.Modules.restrictFunctor j).map gRaw ≫
+          have hfg : (restrictFunctor j).map gRaw ≫
               (adj.counit.app EU) = f := by
             change (adj.homEquiv F EU).symm gRaw = f
             exact (adj.homEquiv F EU).symm_apply_apply f
           let : Mono ηq := Q.ι.mono_of_mono_map (by simpa [ηq] using ‹Mono η›)
           let : HasPullback ηq gq := by infer_instance
-          let G : Q.FullSubcategory := pullback ηq gq
+          let G : Q.FullSubcategory := Limits.pullback ηq gq
           have hG : B G := by
             let : Mono (pullback.snd ηq gq) := pullback.snd_of_mono
             exact B.prop_of_mono (pullback.snd ηq gq) hBgen
-          let L := Scheme.Modules.restrictFunctor j
+          let L := restrictFunctor j
           let R := Q.ι ⋙ L
           have : PreservesFiniteLimits Q.ι := hPresLim
           have hLlim : PreservesFiniteLimits L := preservesFiniteLimits_restrictFunctor j
@@ -586,7 +588,7 @@ private theorem exists_nonzero_hom_from_generator (X : Scheme.{u}) [CompactSpace
 
 
 /-- The zero module is supported on the support of `F`. -/
-private lemma containsZero_isSupportedOn (X : Scheme.{u}) (F : X.Modules) :
+private lemma containsZero_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     ObjectProperty.ContainsZero
       (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
         IsSupportedOn E.obj F) := by
@@ -598,7 +600,7 @@ private lemma containsZero_isSupportedOn (X : Scheme.{u}) (F : X.Modules) :
 
 /-- A quasi-coherent submodule of a module supported on the support of `F` is supported
 there too. -/
-private lemma isClosedUnderSubobjects_isSupportedOn (X : Scheme.{u}) (F : X.Modules) :
+private lemma isClosedUnderSubobjects_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     ObjectProperty.IsClosedUnderSubobjects
       (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
         IsSupportedOn E.obj F) := by
@@ -612,7 +614,7 @@ private lemma isClosedUnderSubobjects_isSupportedOn (X : Scheme.{u}) (F : X.Modu
 
 /-- A quasi-coherent quotient of a module supported on the support of `F` is supported there
 too. -/
-private lemma isClosedUnderQuotients_isSupportedOn (X : Scheme.{u}) (F : X.Modules) :
+private lemma isClosedUnderQuotients_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     ObjectProperty.IsClosedUnderQuotients
       (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
         IsSupportedOn E.obj F) := by
@@ -625,7 +627,7 @@ private lemma isClosedUnderQuotients_isSupportedOn (X : Scheme.{u}) (F : X.Modul
   exact @supportedOn_of_epi X F _ _ (Q.ι.map f) (Functor.map_epi Q.ι f) hE
 
 /-- An extension of modules supported on the support of `F` is supported there too. -/
-private lemma isClosedUnderExtensions_isSupportedOn (X : Scheme.{u}) (F : X.Modules) :
+private lemma isClosedUnderExtensions_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     ObjectProperty.IsClosedUnderExtensions
       (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
         IsSupportedOn E.obj F) := by
@@ -645,7 +647,7 @@ private lemma isClosedUnderExtensions_isSupportedOn (X : Scheme.{u}) (F : X.Modu
 
 /-- A direct sum of quasi-coherent modules supported on the support of `F` is supported
 there too. -/
-private lemma isClosedUnderDiscreteColimits_isSupportedOn (X : Scheme.{u}) (F : X.Modules)
+private lemma isClosedUnderDiscreteColimits_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     (ι : Type u) :
     ObjectProperty.IsClosedUnderColimitsOfShape
       (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
@@ -685,7 +687,7 @@ private theorem eq_zero_of_hom_to_cokernel_of_isMax {A : Type (u + 1)} [Category
   classical
   by_contra hg
   let q := cokernel.π S.arrow
-  let H : A := pullback q g
+  let H : A := Limits.pullback q g
   let fst : H ⟶ E := pullback.fst q g
   let snd : H ⟶ G := pullback.snd q g
   have : Epi q := inferInstance
@@ -745,7 +747,7 @@ private theorem eq_zero_of_hom_to_cokernel_of_isMax {A : Type (u + 1)} [Category
 /-- A quasi-coherent module supported on the support of `F` lies in the smallest Serre
 subcategory containing `F` and closed under direct sums; the substantial half of
 [Stacks, Tag 0GPG]. -/
-private theorem mem_serreCoproductClosure_of_isSupportedOn (X : Scheme.{u}) [CompactSpace X]
+private theorem mem_serreCoproductClosure_of_isSupportedOn (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules)
     [SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) F]
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
@@ -777,7 +779,7 @@ private theorem mem_serreCoproductClosure_of_isSupportedOn (X : Scheme.{u}) [Com
 quasi-coherent modules supported on the support of a finitely presented module are exactly
 the smallest Serre subcategory containing it and closed under arbitrary direct sums. -/
 @[stacks 0GPG]
-theorem supportContained_eq_serreCoproductClosure (X : Scheme.{u}) [CompactSpace X]
+theorem supportContained_eq_serreCoproductClosure (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules)
     [SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) F] :
     (fun E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ↦
@@ -808,3 +810,4 @@ theorem supportContained_eq_serreCoproductClosure (X : Scheme.{u}) [CompactSpace
     simpa [P] using hE P hgen hzero hsub hquot hext hcop
 
 end AlgebraicGeometry
+end Stacks

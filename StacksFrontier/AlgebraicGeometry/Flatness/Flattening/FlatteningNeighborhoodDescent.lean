@@ -61,9 +61,10 @@ transform is `Stacks.StrictTransform.sheaf` at `b = AlgebraicGeometry.blowUpToBa
 * [Stacks Project, Tag 01TP](https://stacks.math.columbia.edu/tag/01TP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -192,3 +193,4 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_flatteningN
 end AlgebraicGeometry
 
 end
+end Stacks

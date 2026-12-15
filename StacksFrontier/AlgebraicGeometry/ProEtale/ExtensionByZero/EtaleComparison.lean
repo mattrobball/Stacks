@@ -65,9 +65,10 @@ used.
 * [Stacks Project, Tag 09AE](https://stacks.math.columbia.edu/tag/09AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -75,29 +76,30 @@ attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comparison morphism on abelian sheaves -/
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The direct image `ε_*` of abelian sheaves along the comparison morphism from the small
 pro-étale site of `X` to its small étale site: restriction along the inclusion of the étale
 objects among the weakly étale ones. -/
 abbrev epsilonDirectImage :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} ⥤
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-  X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    X.smallEtaleTopology (Scheme.ProEt.topology X)
+  (AlgebraicGeometry.Scheme.etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+    X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The inverse image `ε^{-1}` of abelian sheaves along the comparison morphism: the
 sheafification of the left Kan extension along the inclusion of the small étale site into the
 small pro-étale site. -/
 abbrev epsilonInverseImage :
     Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   haveI := hasSheafify_proetale.{u, v} X
-  Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-    AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology (Scheme.ProEt.topology X)
+  Functor.sheafPullbackConstruction.sheafPullback (AlgebraicGeometry.Scheme.etaleToProetale X)
+    AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The comparison morphism is a morphism of sites: `ε^{-1} ⊣ ε_*` on abelian sheaves. -/
 def epsilonAdjunction : epsilonInverseImage.{u, v} X ⊣ epsilonDirectImage.{u, v} X :=
@@ -106,14 +108,14 @@ def epsilonAdjunction : epsilonInverseImage.{u, v} X ⊣ epsilonDirectImage.{u, 
 
 /-! ### The commuting square of sites -/
 
-variable {X} {U : Scheme.{u}} (j : U ⟶ X) [Etale j]
+variable {X} {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.Etale j]
 
 /-- An étale `U`-scheme, pushed to an étale `X`-scheme and then viewed as a weakly étale
 `X`-scheme, is the same as one viewed as a weakly étale `U`-scheme and then pushed to a weakly
 étale `X`-scheme: the square of sites underlying Stacks Tag 09AF commutes. -/
 theorem smallEtaleCompose_comp_etaleToProetale :
-    Scheme.Etale.smallEtaleCompose j ⋙ X.etaleToProetale =
-      U.etaleToProetale ⋙ proetalePostcompose j :=
+    Scheme.Etale.smallEtaleCompose j ⋙ (AlgebraicGeometry.Scheme.etaleToProetale X) =
+      (AlgebraicGeometry.Scheme.etaleToProetale U) ⋙ proetalePostcompose j :=
   rfl
 
 /-- `ε_* j^{-1} = j^{-1} ε_*`: restriction of abelian pro-étale sheaves along `j` followed by
@@ -157,3 +159,4 @@ def epsilonInverseImageExtensionByZeroObjIso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

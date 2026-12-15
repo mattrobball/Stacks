@@ -99,21 +99,21 @@ of the reduced closure of `x`, a scheme of delta-dimension `k`. -/
 private theorem exists_flatPullbackWeight_ne_zero_specializes (B : FlatBaseChangeSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (k : ℤ)
     (x : X) (hx : relativeDimension B.base.dimensionFunction f x = k)
-    (w : (pullback f B.g : Scheme.{u})) (hw : (pullback.fst f B.g).base w = x) :
-    ∃ y : (pullback f B.g : Scheme.{u}), w ∈ closure ({y} : Set _) ∧
+    (w : (Limits.pullback f B.g : Scheme.{u})) (hw : (pullback.fst f B.g).base w = x) :
+    ∃ y : (Limits.pullback f B.g : Scheme.{u}), w ∈ closure ({y} : Set _) ∧
       flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g) (k + B.c) y ≠ 0 ∧
       (pullback.fst f B.g).base y = x := by
   classical
-  set q : (pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g
+  set q : (Limits.pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
-  have : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   obtain ⟨ξ, hspec, hξ⟩ := exists_comap_genericPoint_over q x w hw
   refine ⟨(I.comap q).subschemeι.base ξ.val, hspec, ?_, hξ⟩
-  set Z : Scheme.{u} := pullback (I.subschemeι ≫ f) B.g
+  set Z : Scheme.{u} := Limits.pullback (I.subschemeι ≫ f) B.g
   set e : (I.comap q).subscheme ≅ Z := I.comapIso q ≪≫ pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso f B.g I.subschemeι with he
-  set j : Z ⟶ (pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
+  set j : Z ⟶ (Limits.pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
   have : IsClosedImmersion j := by
     rw [hj]
     infer_instance
@@ -184,7 +184,7 @@ inverse image of the support of the original family on the fibre over `g t`. -/
 theorem tsupport_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (r : ℕ) (α : FamilyOfCycles f r) (t : S') :
     tsupport (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) =
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) ⁻¹'
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) ⁻¹'
         tsupport (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ) := by
   have hfun : ⇑(baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) =
       ⇑(baseChangeCyclePullback (residueFieldBaseChangeSituation g t)
@@ -206,28 +206,28 @@ theorem supportOfFamily_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S)
     supportOfFamily (pullback.snd f g) (baseChangeFamily f g r α) =
       pullback.fst f g ⁻¹' supportOfFamily f α := by
   have hmap : ∀ (t : S') (y : (pullback.snd f g).fiber t),
-      f.fiberι (g t) (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+      f.fiberι (g t) (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
         pullback.condition t y) = pullback.fst f g ((pullback.snd f g).fiberι t y) := fun t y =>
     congrArg (fun m : (pullback.snd f g).fiber t ⟶ X => m y)
-      (restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
   ext x
   simp only [Set.mem_preimage, mem_supportOfFamily]
   constructor
   · rintro ⟨t, y, hy, hyx⟩
     rw [tsupport_baseChangeFamily f g r α t] at hy
-    exact ⟨g t, restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+    exact ⟨g t, AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t y, hy, by rw [hmap, hyx]⟩
   · rintro ⟨s, y, hy, hyx⟩
     have hcond : f ((pullback.fst f g).base x) = g ((pullback.snd f g).base x) := by
       simpa only [Scheme.Hom.comp_apply] using
-        congrArg (fun m : (pullback f g : Scheme.{u}) ⟶ S => m x)
+        congrArg (fun m : (Limits.pullback f g : Scheme.{u}) ⟶ S => m x)
           (pullback.condition (f := f) (g := g))
     obtain rfl : s = g ((pullback.snd f g).base x) := by
-      rw [← hcond, ← hyx, Scheme.Hom.apply_fiberι]
+      rw [← hcond, ← hyx, AlgebraicGeometry.Scheme.Hom.apply_fiberι]
     refine ⟨(pullback.snd f g).base x, (pullback.snd f g).asFiber x, ?_,
       Scheme.Hom.fiberι_asFiber _ _⟩
     rw [tsupport_baseChangeFamily f g r α ((pullback.snd f g).base x)]
-    have hmy : restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    have hmy : AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
         ((pullback.snd f g).base x) ((pullback.snd f g).asFiber x) = y := by
       apply (f.fiberι (g ((pullback.snd f g).base x))).isEmbedding.injective
       rw [hmap, Scheme.Hom.fiberι_asFiber, ← hyx]

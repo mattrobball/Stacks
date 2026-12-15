@@ -28,10 +28,11 @@ map of `O'₂`-modules along `h^♯`, and records that it is `κ` on kernel modu
 * [Stacks Project, Tag 08MJ](https://stacks.math.columbia.edu/tag/08MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v₂ u₂
@@ -84,7 +85,7 @@ attribute [local instance] sectionsModuleOverSqZero sectionsModuleOfSqZeroExt
 namespace PushoutExtensionData
 
 variable {D : MorphismOfFirstOrderThickenings i} (dat : D.PushoutExtensionData)
-  (E₂ : Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+  (E₂ : CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
     ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₂) 0)
 
 variable (hE₂ : (extensionActionMap D.second E₂).val = dat.c₂)
@@ -218,3 +219,4 @@ end PushoutExtension
 end Deformation.ToposThickening
 
 end
+end Stacks

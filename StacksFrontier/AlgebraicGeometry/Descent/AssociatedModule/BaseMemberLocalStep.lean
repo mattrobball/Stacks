@@ -43,15 +43,17 @@ quasi-coherent `𝒪_X`-module `𝓕`. This is the local step in the proof of [S
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
 
 /-! ### Modules presented by free modules -/
 
@@ -103,7 +105,7 @@ public theorem exists_isQuasicoherent_iso_baseAssociatedModule_of_presentation
 /-- A module with a global presentation on `(Sch/S)_τ` has a `SheafOfModules.Presentation`. -/
 public theorem nonempty_presentation_of_hasGlobalPresentation_base
     {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (h : G.HasGlobalPresentation) : Nonempty G.Presentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation G)) : Nonempty G.Presentation :=
   let : HasSheafify (baseOverTopology B S hS τ) AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   h.nonempty_presentation_of_isTerminal (isTerminalOpensObjTop B S hS)
@@ -198,8 +200,8 @@ public noncomputable abbrev baseObjRestrict :
 global presentation of its restriction to the big `τ` site of the scheme of `T`. -/
 public theorem hasGlobalPresentation_baseObjRestrict
     {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (h : (G.over T).HasGlobalPresentation) :
-    ((baseObjRestrict B S hS τ T).obj G).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((baseObjRestrict B S hS τ T).obj G)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_reindex (objEquiv B S hS T)
     ((FibredSite.baseRingStructureSheaf B S hS τ).over T) (G.over T) h
 
@@ -216,7 +218,7 @@ presentation, then its restriction to the big `τ` site of the scheme `X` of `T`
 associated module `𝓕^a` of a quasi-coherent `𝒪_X`-module `𝓕`. -/
 public theorem exists_isQuasicoherent_iso_baseAssociatedModule_baseObjRestrict
     {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (h : (G.over T).HasGlobalPresentation) :
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
     ∃ F : (objScheme B S hS T).Modules, F.IsQuasicoherent ∧
       Nonempty ((baseAssociatedModule B (objScheme B S hS T)
         (contains_objScheme B S hS T) τ).obj F ≅ (baseObjRestrict B S hS τ T).obj G) :=
@@ -229,3 +231,4 @@ end Obj
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

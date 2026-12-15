@@ -36,19 +36,21 @@ space.
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
   {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ BigAffineFppf B S hS) (c : Cone E)
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -71,7 +73,7 @@ theorem exists_stage_module_of_stage (A₀ : CoherentObject D)
     (v : A₀.T ≅ (D.stageTestCone E c g).pt) (hv : v.hom.left = eqToHom hA₀) :
     ∃ (j : Over i) (Q : Modules.{u, u} B S hS (D.space ((D.stageTestSystem E g).obj j)).obj
         (D.space ((D.stageTestSystem E g).obj j)).property),
-      Q.IsFinitePresentationOnSite ∧ D.IsFlatWithProperSupport ((D.stageTestSystem E g).obj j) Q ∧
+      (SheafOfModules.IsFinitePresentationOnSite Q) ∧ D.IsFlatWithProperSupport ((D.stageTestSystem E g).obj j) Q ∧
         Nonempty ((modulePullback B S hS
           (D.relativeMap (((D.stageTestCone E c g).extend v.hom).π.app j))).obj Q ≅ A₀.F) := by
   have hZ := B.contains_terminal
@@ -92,7 +94,7 @@ theorem exists_stage_module_of_stage (A₀ : CoherentObject D)
     D.flatProperSupportDescends E c hc A₀ hA₀ g k (cT.π.app k) hβ Q hQ α.symm
   exact ⟨j, (modulePullback B S hS (D.relativeMap ((D.stageTestSystem E g).map e))).obj Q,
     isFinitePresentationOnSite_modulePullback B S hS _ Q hQ, hfps,
-    ⟨(pullbackComparison B S hS (D.relativeMap (cT.π.app j))
+    ⟨(QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (cT.π.app j))
       (D.relativeMap ((D.stageTestSystem E g).map e)) (D.relativeMap (cT.π.app k))
       (D.relativeMap_cone_comp _ cT e) Q).symm ≪≫ α.symm⟩⟩
 
@@ -135,3 +137,4 @@ theorem exists_coherentHom_stage_of_stage (A₀ : CoherentObject D)
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

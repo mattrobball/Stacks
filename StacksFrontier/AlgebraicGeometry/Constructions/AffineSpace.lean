@@ -271,7 +271,7 @@ def affineSpace : Over S :=
 
 /-- Affine space over `S` is Mathlib's `𝔸(σ; S)`, the base change `S ×_ℤ 𝔸^σ_ℤ`, over `S`. -/
 def affineSpaceIso : Over.mk (𝔸(σ; S) ↘ S) ≅ affineSpace S σ :=
-  relativeSpecIsoOfAlgebraIso (𝔸(σ; S) ↘ S) (polynomialSheafification S σ)
+  AlgebraicGeometry.relativeSpecIsoOfAlgebraIso (𝔸(σ; S) ↘ S) (polynomialSheafification S σ)
     (sheafificationIso S σ).symm
 
 /-- **Affine `n`-space over a scheme.** For a scheme `S` and an integer `n ≥ 0`, affine `n`-space

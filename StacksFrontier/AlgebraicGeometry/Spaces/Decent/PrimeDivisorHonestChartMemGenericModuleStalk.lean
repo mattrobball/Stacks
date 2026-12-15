@@ -30,17 +30,19 @@ is an honest section of `ℒ` over **one** étale chart `W` of `X` whose image o
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism out of the spectrum of a local ring has its image inside every open containing
 the image of the closed point.** Let `A` be an object of the big fppf site of `S` and let `a` be
@@ -80,7 +82,7 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S 
       (IsLocalRing.ResidueField
         ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
           (Z.genericChart B S hS hX hdec).point)) R]
-    (hR : B.Contains (Spec (.of R)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **The image of `c_ξ` on points lies inside every open subset of `|X|` containing `ξ`.** -/
 theorem PrimeDivisor.range_pointsMap_genericHenselianMorphism_subset
@@ -163,3 +165,4 @@ theorem PrimeDivisor.memGenericModuleStalk_of_eval_eq_of_mem_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,15 +36,17 @@ Nothing is assumed beyond smoothness of `f`: no splitting of the transitivity se
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits AlgebraicGeometry Opposite
-  PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+  _root_.PresheafOfModules _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage (restrictToOpen)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -52,11 +54,11 @@ variable {X Y S : Scheme.{u}}
 point, for `f` smooth. -/
 private theorem locally_split_relativeDifferentialsShortComplex (f : X ⟶ Y) (g : Y ⟶ S)
     [Smooth f] :
-    ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ Nonempty (_root_.SheafOfModules.openSubspaceShortComplex
+    ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ Nonempty (SheafOfModules.openSubspaceShortComplex
       (X := X.toRingedSpace) U (T := relativeDifferentialsShortComplex f g)).Splitting :=
   fun x => (exists_nonempty_splitting_relativeDifferentialsRestrict f g x).imp
     (fun U h => ⟨h.1, h.2.map (fun sp =>
-      _root_.SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp)⟩)
+      SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp)⟩)
 
 /-- **The wedge-product morphism `⋀^p(f^*Ω_{Y/S}) ⊗_{𝒪_X} ⋀^0Ω_{X/S} ⟶ Ω^p_{X/S}` is a
 monomorphism**, for `f : X ⟶ Y` smooth over a base `S`. Equivalently: the top step of the
@@ -64,16 +66,16 @@ filtration of `Ω^p_{X/S}` by the forms pulled back from `Y` is its source, not 
 of it. The complementary degree `q` is given with the equation `q = 0`. -/
 theorem mono_relativeDifferentialsProdWedgeHom_of_eq_zero (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f]
     (p q : ℕ) (hq : q = 0) :
-    Mono (_root_.SheafOfModules.prodWedgeHom
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    Mono (SheafOfModules.prodWedgeHom
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₁)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₂)
       (relativeDifferentialsShortComplex f g).f
       (𝟙 (relativeDifferentialsShortComplex f g).X₂) p q) :=
-  _root_.SheafOfModules.mono_prodWedgeHom_id_right_of_locally_split _ _ p q hq
+  SheafOfModules.mono_prodWedgeHom_id_right_of_locally_split _ _ p q hq
     (locally_split_relativeDifferentialsShortComplex f g)
 
 /-- `AlgebraicGeometry.Scheme.Hom.mono_relativeDifferentialsProdWedgeHom_of_eq_zero` at the
@@ -81,18 +83,19 @@ transported total degree, which is the spelling `SheafOfModules.exteriorImageFil
 presents the steps of the filtration in. -/
 theorem mono_relativeDifferentialsProdWedgeHomOfEq_of_eq_zero (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f]
     (p q n : ℕ) (hq : q = 0) (h : p + q = n) :
-    Mono (_root_.SheafOfModules.prodWedgeHomOfEq
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    Mono (SheafOfModules.prodWedgeHomOfEq
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₁)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
         (relativeDifferentialsShortComplex f g).X₂)
       (relativeDifferentialsShortComplex f g).f
       (𝟙 (relativeDifferentialsShortComplex f g).X₂) p q n h) :=
-  _root_.SheafOfModules.mono_prodWedgeHomOfEq_id_right_of_locally_split _ _ p q n hq h
+  SheafOfModules.mono_prodWedgeHomOfEq_id_right_of_locally_split _ _ p q n hq h
     (locally_split_relativeDifferentialsShortComplex f g)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

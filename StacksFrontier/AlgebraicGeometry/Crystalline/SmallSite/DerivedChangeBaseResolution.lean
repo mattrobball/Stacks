@@ -32,6 +32,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
   of `N` whose pullback `u^* J` is a complex of acyclic sheaves.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,7 +45,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u wB wA
 
@@ -72,31 +73,31 @@ theorem derivedChangeBaseBigGlobalSectionsMap_eq_of_resolutions (f : S.S ⟶ S'.
     {N : BigModuleSheaf S'} {J : HomotopyCategory.Plus (BigModuleSheaf S')}
     (ι : (HomotopyCategory.Plus.singleFunctor (BigModuleSheaf S') 0).obj N ⟶ J)
     (hι : IsIso (DerivedCategory.Plus.Qh.map ι))
-    (hJ : ∀ n : ℤ, (bigBaseModuleGlobalSections S').rightAcyclic (J.obj.as.X n))
+    (hJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S') (J.obj.as.X n)))
     {J' : HomotopyCategory.Plus (BigModuleSheaf S)}
     (ι' : (HomotopyCategory.Plus.singleFunctor (BigModuleSheaf S) 0).obj
       ((changeBaseBigModulePullback S S' f g h).obj N) ⟶ J')
     (hι' : IsIso (DerivedCategory.Plus.Qh.map ι'))
-    (hJ' : ∀ n : ℤ, (bigBaseModuleGlobalSections S).rightAcyclic (J'.obj.as.X n))
+    (hJ' : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S) (J'.obj.as.X n)))
     (τ : (changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlus.obj J ⟶ J')
     (hτ : (changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlus.map ι ≫ τ =
-      ((changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlusObjSingleIso 0 N).hom ≫
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso (changeBaseBigModulePullback S S' f g h) 0 N)).hom ≫
         ι') :
     derivedChangeBaseBigGlobalSectionsMap f g h N =
-      (Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution
+      (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution
           (bigBaseModuleGlobalSections S') ι hι hJ).hom ≫
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (changeBaseBigBaseGlobalSectionsTrans f g h)).app J ≫
           (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapHomotopyCategoryPlus.map
             ((bigBaseModuleGlobalSections S).mapHomotopyCategoryPlus.map τ)) ≫
-        (ModuleCat.restrictScalars.{u + 1}
-            (baseChangeRingHom f)).mapDerivedCategoryPlusFactorsh.inv.app
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{u + 1}
+            (baseChangeRingHom f))).inv.app
           ((bigBaseModuleGlobalSections S).mapHomotopyCategoryPlus.obj J') ≫
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.map
-          (Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).map
+          (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution
             (bigBaseModuleGlobalSections S) ι' hι' hJ').inv := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  exact Functor.derivedSquareMap_eq_of_resolutions _ ι hι hJ ι' hι' hJ' τ hτ
+  exact CategoryTheory.Functor.derivedSquareMap_eq_of_resolutions _ ι hι hJ ι' hι' hJ' τ hτ
 
 /-- **The comparison along a change of divided power base is an isomorphism when it is one on
 acyclic resolutions**: in the situation of
@@ -110,23 +111,23 @@ theorem isIso_derivedChangeBaseBigGlobalSectionsMap_of_resolutions (f : S.S ⟶ 
     {N : BigModuleSheaf S'} {J : HomotopyCategory.Plus (BigModuleSheaf S')}
     (ι : (HomotopyCategory.Plus.singleFunctor (BigModuleSheaf S') 0).obj N ⟶ J)
     (hι : HomotopyCategory.Plus.quasiIso _ ι)
-    (hJ : ∀ n : ℤ, (bigBaseModuleGlobalSections S').rightAcyclic (J.obj.as.X n))
+    (hJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S') (J.obj.as.X n)))
     {J' : HomotopyCategory.Plus (BigModuleSheaf S)}
     (ι' : (HomotopyCategory.Plus.singleFunctor (BigModuleSheaf S) 0).obj
       ((changeBaseBigModulePullback S S' f g h).obj N) ⟶ J')
     (hι' : HomotopyCategory.Plus.quasiIso _ ι')
-    (hJ' : ∀ n : ℤ, (bigBaseModuleGlobalSections S).rightAcyclic (J'.obj.as.X n))
+    (hJ' : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S) (J'.obj.as.X n)))
     (τ : (changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlus.obj J ⟶ J')
     (hτ : (changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlus.map ι ≫ τ =
-      ((changeBaseBigModulePullback S S' f g h).mapHomotopyCategoryPlusObjSingleIso 0 N).hom ≫
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso (changeBaseBigModulePullback S S' f g h) 0 N)).hom ≫
         ι')
-    (hα : HomotopyCategory.Plus.quasiIso _ ((Functor.mapHomotopyCategoryPlusNatTrans
+    (hα : HomotopyCategory.Plus.quasiIso _ ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (changeBaseBigBaseGlobalSectionsTrans f g h)).app J ≫
       (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapHomotopyCategoryPlus.map
         ((bigBaseModuleGlobalSections S).mapHomotopyCategoryPlus.map τ))) :
     IsIso (derivedChangeBaseBigGlobalSectionsMap f g h N) := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  exact Functor.isIso_derivedSquareMap_of_resolutions _ ι hι hJ ι' hι' hJ' τ hτ hα
+  exact CategoryTheory.Functor.isIso_derivedSquareMap_of_resolutions _ ι hι hJ ι' hι' hJ' τ hτ hα
 
 /-- **The comparison along a change of divided power base is an isomorphism when it is one on an
 acyclic resolution**: for a quasi-isomorphism `ι : N[0] ⟶ J` onto a bounded below complex of
@@ -140,13 +141,16 @@ theorem isIso_derivedChangeBaseBigGlobalSectionsMap_of_resolution (f : S.S ⟶ S
     {N : BigModuleSheaf S'} {J : HomotopyCategory.Plus (BigModuleSheaf S')}
     (ι : (HomotopyCategory.Plus.singleFunctor (BigModuleSheaf S') 0).obj N ⟶ J)
     (hι : HomotopyCategory.Plus.quasiIso _ ι)
-    (hJ : ∀ n : ℤ, (bigBaseModuleGlobalSections S').rightAcyclic (J.obj.as.X n))
-    (hPJ : ∀ n : ℤ, (bigBaseModuleGlobalSections S).rightAcyclic
-      ((changeBaseBigModulePullback S S' f g h).obj (J.obj.as.X n)))
-    (hα : HomotopyCategory.Plus.quasiIso _ ((Functor.mapHomotopyCategoryPlusNatTrans
+    (hJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S') (J.obj.as.X n)))
+    (hPJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S)
+      ((changeBaseBigModulePullback S S' f g h).obj (J.obj.as.X n))))
+    (hα : HomotopyCategory.Plus.quasiIso _ ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (changeBaseBigBaseGlobalSectionsTrans f g h)).app J)) :
     IsIso (derivedChangeBaseBigGlobalSectionsMap f g h N) := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  exact Functor.isIso_derivedSquareMap_of_resolution _ ι hι hJ hPJ hα
+  exact CategoryTheory.Functor.isIso_derivedSquareMap_of_resolution _ ι hι hJ hPJ hα
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

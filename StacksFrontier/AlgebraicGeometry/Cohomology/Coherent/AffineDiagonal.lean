@@ -40,11 +40,13 @@ immersion, and that every closed immersion is affine.
 
 public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0BDX "separated case: the structure morphism is separated"
   AlgebraicGeometry.Scheme.IsSeparated.isSeparated_terminal_from
@@ -60,32 +62,32 @@ add_to_ega "II 1.6.2" AlgebraicGeometry.IsClosedImmersion.instIsAffineHom
 
 /-- A scheme with an affine open cover whose pairwise intersections are affine has affine
 diagonal. -/
-private theorem isAffineHom_diagonal_of_affineOpenCover {X : Scheme.{u}}
-    (𝒰 : Scheme.AffineOpenCover.{u} X)
-    (h𝒰 : ∀ i j : 𝒰.I₀, IsAffineOpen ((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange)) :
-    IsAffineHom (pullback.diagonal (terminal.from X)) := by
-  let Q : AffineTargetMorphismProperty := fun T _ _ => IsAffine T
-  have : HasAffineProperty @IsAffineHom Q := by
-    change HasAffineProperty @IsAffineHom (fun T _ _ _ => IsAffine T)
-    exact instHasAffinePropertyIsAffineHomIsAffine
-  have : Q.IsLocal := HasAffineProperty.isLocal_affineProperty (P := @IsAffineHom)
-  have : ∀ i, IsAffine (𝒰.openCover.X i) := Scheme.isAffine_affineOpenCover X 𝒰
+private theorem isAffineHom_diagonal_of_affineOpenCover {X : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : AlgebraicGeometry.Scheme.AffineOpenCover.{u} X)
+    (h𝒰 : ∀ i j : 𝒰.I₀, AlgebraicGeometry.IsAffineOpen ((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange)) :
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := by
+  let Q : AlgebraicGeometry.AffineTargetMorphismProperty := fun T _ _ => AlgebraicGeometry.IsAffine T
+  have : AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.IsAffineHom Q := by
+    change AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.IsAffineHom (fun T _ _ _ => AlgebraicGeometry.IsAffine T)
+    exact AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
+  have : Q.IsLocal := AlgebraicGeometry.HasAffineProperty.isLocal_affineProperty (P := @AlgebraicGeometry.IsAffineHom)
+  have : ∀ i, AlgebraicGeometry.IsAffine (𝒰.openCover.X i) := AlgebraicGeometry.Scheme.isAffine_affineOpenCover X 𝒰
   have hLocal (i j : 𝒰.I₀) :
       Q (pullback.mapDesc (𝒰.f i) (𝒰.f j) (terminal.from X)) := by
-    have : IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
-    have : IsOpenImmersion (𝒰.f j) := 𝒰.map_prop j
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f j) := 𝒰.map_prop j
     let g := pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i
     have hg : g.opensRange = (𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange :=
-      TopologicalSpace.Opens.ext (IsOpenImmersion.range_pullback_to_base_of_left _ _)
-    have : IsAffine (pullback (𝒰.f i ≫ terminal.from X) (𝒰.f j ≫ terminal.from X)) :=
+      TopologicalSpace.Opens.ext (AlgebraicGeometry.IsOpenImmersion.range_pullback_to_base_of_left _ _)
+    have : AlgebraicGeometry.IsAffine (pullback (𝒰.f i ≫ terminal.from X) (𝒰.f j ≫ terminal.from X)) :=
       inferInstance
-    change IsAffine (pullback (𝒰.f i) (𝒰.f j))
-    have : IsAffine g.opensRange := by
+    change AlgebraicGeometry.IsAffine (pullback (𝒰.f i) (𝒰.f j))
+    have : AlgebraicGeometry.IsAffine g.opensRange := by
       rw [hg]
       exact h𝒰 i j
-    exact IsAffine.of_isIso g.isoOpensRange.hom
-  exact (HasAffineProperty.diagonal_iff (P := @IsAffineHom) (Q := Q)).mp
-    (AffineTargetMorphismProperty.diagonal_of_openCover_source (Q := Q)
+    exact AlgebraicGeometry.IsAffine.of_isIso g.isoOpensRange.hom
+  exact (AlgebraicGeometry.HasAffineProperty.diagonal_iff (P := @AlgebraicGeometry.IsAffineHom) (Q := Q)).mp
+    (AlgebraicGeometry.AffineTargetMorphismProperty.diagonal_of_openCover_source (Q := Q)
       (terminal.from X) 𝒰.openCover hLocal)
 
 /-- **Stacks Project, Tag 0BDX.** For a scheme `X`, the following are
@@ -93,19 +95,19 @@ equivalent: its diagonal is affine; intersections of two affine opens are
 affine; and it admits an affine open cover all of whose nonempty finite
 intersections are affine. -/
 @[stacks 0BDX "equivalent conditions"]
-theorem isAffineHom_diagonal_tfae (X : Scheme.{u}) : List.TFAE [
-    IsAffineHom (pullback.diagonal (terminal.from X)),
-    ∀ (U V : X.Opens), IsAffineOpen U → IsAffineOpen V → IsAffineOpen (U ⊓ V),
-    ∃ 𝒰 : Scheme.AffineOpenCover.{u} X,
+theorem isAffineHom_diagonal_tfae (X : AlgebraicGeometry.Scheme.{u}) : List.TFAE [
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)),
+    ∀ (U V : X.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen (U ⊓ V),
+    ∃ 𝒰 : AlgebraicGeometry.Scheme.AffineOpenCover.{u} X,
       ∀ (p : ℕ) (i : Fin (p + 1) → 𝒰.I₀),
-        IsAffineOpen (⨅ j, (𝒰.f (i j)).opensRange)] := by
+        AlgebraicGeometry.IsAffineOpen (⨅ j, (𝒰.f (i j)).opensRange)] := by
   tfae_have 1 → 2 := fun h U V hU hV =>
-    (isAffineHom_diagonal_iff (f := terminal.from X)).mp h
-      ⊤ (isAffineOpen_top _) U (by simp) V (by simp) hU hV
+    (AlgebraicGeometry.isAffineHom_diagonal_iff (f := terminal.from X)).mp h
+      ⊤ (AlgebraicGeometry.isAffineOpen_top _) U (by simp) V (by simp) hU hV
   tfae_have 2 → 3 := fun h =>
     ⟨X.affineOpenCover, fun p i =>
-      InfClosed.iInf_mem_of_nonempty (s := Set.ofPred IsAffineOpen)
-        (fun U hU V hV => h U V hU hV) fun j => isAffineOpen_opensRange _⟩
+      InfClosed.iInf_mem_of_nonempty (s := Set.ofPred AlgebraicGeometry.IsAffineOpen)
+        (fun U hU V hV => h U V hU hV) fun j => AlgebraicGeometry.isAffineOpen_opensRange _⟩
   tfae_have 3 → 1 := by
     rintro ⟨𝒰, h𝒰⟩
     refine isAffineHom_diagonal_of_affineOpenCover 𝒰 fun i j => ?_
@@ -122,9 +124,10 @@ theorem isAffineHom_diagonal_tfae (X : Scheme.{u}) : List.TFAE [
 
 /-- **A scheme with affine diagonal is quasi-separated.**  An affine morphism is quasi-compact,
 and quasi-separatedness of a scheme is quasi-compactness of its diagonal. -/
-instance quasiSeparatedSpace_of_isAffineHom_diagonal (Z : Scheme.{u})
-    [IsAffineHom (pullback.diagonal (terminal.from Z))] : QuasiSeparatedSpace Z :=
-  have : QuasiSeparated (terminal.from Z) := ⟨inferInstance⟩
-  quasiSeparatedSpace_of_quasiSeparated (terminal.from Z)
+instance quasiSeparatedSpace_of_isAffineHom_diagonal (Z : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from Z))] : QuasiSeparatedSpace Z :=
+  have : AlgebraicGeometry.QuasiSeparated (terminal.from Z) := ⟨inferInstance⟩
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (terminal.from Z)
 
 end AlgebraicGeometry
+end Stacks

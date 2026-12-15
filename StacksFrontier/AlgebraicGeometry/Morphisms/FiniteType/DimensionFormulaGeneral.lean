@@ -58,23 +58,25 @@ have at hand. The transcendence degrees are `Cardinal`-valued and are moved into
 * [Stacks Project, Tag 01J7](https://stacks.math.columbia.edu/tag/01J7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The point of an affine open cut out by a prime of its section ring lies in that open. -/
-theorem mem_of_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem mem_of_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (r : PrimeSpectrum Γ(X, U)) : hU.fromSpec r ∈ U := by
   have hmem : hU.fromSpec r ∈ Set.range hU.fromSpec.base := ⟨r, rfl⟩
   rwa [hU.range_fromSpec] at hmem
 
 /-- The prime of the section ring cut out by the point of an affine open determined by a prime
 is that prime again. -/
-theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem primeIdealOf_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (r : PrimeSpectrum Γ(X, U)) :
     hU.primeIdealOf ⟨hU.fromSpec r, mem_of_fromSpec hU r⟩ = r :=
   hU.fromSpec.isOpenEmbedding.injective (hU.fromSpec_primeIdealOf _)
@@ -83,14 +85,14 @@ theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen 
 of an irreducible component of `X`: a generalization of it lies in `U`, because a generalization
 of a point lies in every open set containing that point, and there it corresponds to a prime
 below the given one, hence equal to it. -/
-theorem mem_genericPoints_fromSpec_of_mem_minimalPrimes {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (r : Ideal Γ(X, U)) (hr : r ∈ minimalPrimes Γ(X, U)) :
+theorem mem_genericPoints_fromSpec_of_mem_minimalPrimes {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (r : Ideal Γ(X, U)) (hr : r ∈ minimalPrimes Γ(X, U)) :
     hU.fromSpec ⟨r, hr.isPrime⟩ ∈ genericPoints X := by
   have hrp : r.IsPrime := hr.isPrime
   set η : X := hU.fromSpec ⟨r, hrp⟩
   have hηU : η ∈ U := mem_of_fromSpec hU ⟨r, hrp⟩
   have hprime : hU.primeIdealOf ⟨η, hηU⟩ = ⟨r, hrp⟩ := primeIdealOf_fromSpec hU ⟨r, hrp⟩
-  refine (mem_genericPoints_iff_forall_specializes_eq η).2 fun z hz => ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq η).2 fun z hz => ?_
   have hzU : z ∈ U := hz.mem_open U.is_open' hηU
   have hsub : (⟨z, hzU⟩ : ↥U) ⤳ ⟨η, hηU⟩ := by
     rwa [← Topology.IsInducing.subtypeVal.specializes_iff]
@@ -108,8 +110,8 @@ theorem mem_genericPoints_fromSpec_of_mem_minimalPrimes {X : Scheme.{u}} {U : X.
 
 /-- A prime of `Γ(X, U)` contained in the prime cut out by `x ∈ U` corresponds to a
 generalization of `x`. -/
-theorem specializes_fromSpec_of_le_primeIdealOf {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (r : Ideal Γ(X, U)) [r.IsPrime] (x : X) (hx : x ∈ U)
+theorem specializes_fromSpec_of_le_primeIdealOf {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (r : Ideal Γ(X, U)) [r.IsPrime] (x : X) (hx : x ∈ U)
     (hrq : r ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal) :
     hU.fromSpec ⟨r, ‹r.IsPrime›⟩ ⤳ x := by
   have hspec : (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum Γ(X, U)) ⤳ hU.primeIdealOf ⟨x, hx⟩ :=
@@ -120,14 +122,14 @@ theorem specializes_fromSpec_of_le_primeIdealOf {X : Scheme.{u}} {U : X.Opens}
 /-- On a pair of compatible affine charts the residue-field transcendence degree of `f` at a
 point of the source is the transcendence degree of the residue-field extension of the
 corresponding pair of primes of the chart rings. -/
-theorem toNat_trdeg_residueField_eq_affine {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
-    (hU : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (x : X)
+theorem toNat_trdeg_residueField_eq_affine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (x : X)
     (hx : x ∈ V) :
     letI : Algebra Γ(S, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
     letI := (f.residueFieldMap x).hom.toAlgebra
     letI : (hV.primeIdealOf ⟨x, hx⟩).asIdeal.LiesOver
         (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal :=
-      ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
+      ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
     letI := Ideal.ResidueField.algebraOfLiesOver (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal
       (hV.primeIdealOf ⟨x, hx⟩).asIdeal
     Algebra.trdeg (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal.ResidueField
@@ -136,7 +138,7 @@ theorem toNat_trdeg_residueField_eq_affine {X S : Scheme.{u}} (f : X ⟶ S) (U :
   let p := (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal
   let q := (hV.primeIdealOf ⟨x, hx⟩).asIdeal
   let : Algebra Γ(S, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
-  let : q.LiesOver p := ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU
+  let : q.LiesOver p := ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU
       hx).asIdeal).symm⟩
   let := Ideal.ResidueField.algebraOfLiesOver p q
   let : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -149,22 +151,22 @@ theorem toNat_trdeg_residueField_eq_affine {X S : Scheme.{u}} (f : X ⟶ S) (U :
 
 /-- The residue-field extension of a morphism locally of finite type has finite transcendence
 degree. -/
-theorem trdeg_residueField_lt_aleph0 {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+theorem trdeg_residueField_lt_aleph0 {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Algebra.trdeg (S.residueField (f x)) (X.residueField x) < Cardinal.aleph0 := by
   let : Algebra (S.residueField (f x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
   let : Algebra.EssFiniteType (S.residueField (f x)) (X.residueField x) :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f x)
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   exact trdeg_lt_aleph0 (S.residueField (f x)) (X.residueField x)
 
 /-- At a minimal prime `r` of a chart ring `Γ(X, V)` below the prime of `x`, the residue-field
 transcendence degree over `Γ(S, U)` is bounded by any `E` bounding the residue-field transcendence
 degrees of `f` at the generic points of `X` specializing to `x`. -/
-theorem underResidueTrdeg_le_of_mem_minimalPrimes {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens}
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) {x : X} (hxV : x ∈ V) {E : ℕ∞}
+theorem underResidueTrdeg_le_of_mem_minimalPrimes {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) {x : X} (hxV : x ∈ V) {E : ℕ∞}
     (hE : ∀ η : X, η ∈ genericPoints X → η ⤳ x →
       Cardinal.toENat (@Algebra.trdeg (S.residueField (f η)) (X.residueField η) _ _
         (f.residueFieldMap η).hom.toAlgebra) ≤ E)
@@ -180,9 +182,9 @@ theorem underResidueTrdeg_le_of_mem_minimalPrimes {X S : Scheme.{u}} (f : X ⟶ 
   let pη : Ideal Γ(S, U) := (hU.primeIdealOf ⟨f η, hVU hηV⟩).asIdeal
   have hpη : Ideal.under Γ(S, U) r = pη := by
     rw [← hprimeη]
-    exact congrArg PrimeSpectrum.asIdeal (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV)
+    exact congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV)
   let : (hV.primeIdealOf ⟨η, hηV⟩).asIdeal.LiesOver pη :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV).asIdeal).symm⟩
   let : r.LiesOver pη := ⟨by rw [← hpη]⟩
   let : Algebra (S.residueField (f η)) (X.residueField η) := (f.residueFieldMap η).hom.toAlgebra
   have hchart := toNat_trdeg_residueField_eq_affine f U hU V hV hVU η hηV
@@ -204,8 +206,8 @@ residue-field extension `κ(η)/κ(f η)` at every generic point `η` of an irre
 This is the form the dimension formula (Stacks 02JU) takes when the integrality assumptions on
 `X` and `S` are dropped: the function-field term is replaced by the bound `E`. -/
 @[ega "IV 5.5.8" "more general"]
-theorem ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] (x : X) (E : ℕ∞)
+theorem ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (E : ℕ∞)
     (hE : ∀ η : X, η ∈ genericPoints X → η ⤳ x →
       Cardinal.toENat (@Algebra.trdeg (S.residueField (f η)) (X.residueField η) _ _
         (f.residueFieldMap η).hom.toAlgebra) ≤ E) :
@@ -224,16 +226,16 @@ theorem ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints {X S : Scheme.{u
   let A : Type u := Γ(S, U)
   let B : Type u := Γ(X, V)
   let : Algebra A B := (f.appLE U V hVU).hom.toAlgebra
-  let : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  let : IsNoetherianRing A := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : Algebra.FiniteType A B := f.finiteType_appLE hU hV hVU
   let p : Ideal A := (hU.primeIdealOf ⟨f x, hVU hxV⟩).asIdeal
   let q : Ideal B := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   let : q.LiesOver p :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm⟩
   let := Ideal.ResidueField.algebraOfLiesOver p q
   have hchart := toNat_trdeg_residueField_eq_affine f U hU V hV hVU x hxV
   dsimp at hchart
-  rw [hV.ringKrullDim_stalk_eq_height x hxV, hU.ringKrullDim_stalk_eq_height (f x) (hVU hxV),
+  rw [(AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_eq_height hV x hxV), (AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_eq_height hU (f x) (hVU hxV)),
     Cardinal.toENat_eq_toNat_of_lt_aleph0 (trdeg_residueField_lt_aleph0 f x), ← hchart]
   exact_mod_cast height_add_trdeg_residue_le_of_forall_minimalPrimes p q E
     fun r _ hr hrq => underResidueTrdeg_le_of_mem_minimalPrimes f hU hV hVU hxV hE r hr hrq
@@ -241,3 +243,4 @@ theorem ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints {X S : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

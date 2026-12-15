@@ -70,9 +70,10 @@ two clauses compose.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.Tag01YEIntegralReduction (isIso_restrictFunctor_map_of_forall_app
@@ -81,8 +82,9 @@ open Stacks.AlgebraicGeometry.Tag01YEIntegralReduction (isIso_restrictFunctor_ma
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism from an `𝒪_X`-module to the structure sheaf, on sections over an open, as a
 linear map with values in `Γ(X, V)` on the nose.  This is
@@ -213,15 +215,15 @@ theorem epi_toIdealPowOfHom (A : X.Modules) [A.IsQuasicoherent]
 /-- The image of a quasi-coherent module of finite type is a finite type sheaf of ideals. -/
 theorem isFiniteType_idealSheafDataOfHom (A : X.Modules) [A.IsQuasicoherent] [A.IsFiniteType]
     (φ : A ⟶ structureModule X) :
-    (idealSheafDataOfHom A φ).IsFiniteType := by
+    (Scheme.IdealSheafData.IsFiniteType (idealSheafDataOfHom A φ)) := by
   intro V
   rw [idealSheafDataOfHom_ideal, idealOfHom, LinearMap.range_eq_map]
   exact (Module.finite_def.mp (moduleFinite_sections_on_affine A V.val V.property)).map _
 
 /-- The vanishing ideal of a closed subset is the unit ideal on an affine open disjoint from it. -/
 theorem Scheme.IdealSheafData.vanishingIdeal_ideal_eq_top_of_subset_compl (Z : Closeds X)
-    (V : X.affineOpens) (hV : (V.val : Set X) ⊆ (Z : Set X)ᶜ) : (vanishingIdeal Z).ideal V = ⊤ := by
-  rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
+    (V : X.affineOpens) (hV : (V.val : Set X) ⊆ (Z : Set X)ᶜ) : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).ideal V = ⊤ := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal]
   refine Eq.trans (congrArg PrimeSpectrum.vanishingIdeal ?_) PrimeSpectrum.vanishingIdeal_empty
   ext p
   simp only [Set.mem_empty_iff_false, iff_false]
@@ -233,18 +235,18 @@ theorem Scheme.IdealSheafData.vanishingIdeal_ideal_eq_top_of_subset_compl (Z : C
 theorem Scheme.IdealSheafData.notMem_support_of_ideal_eq_top {I : X.IdealSheafData}
     (V : X.affineOpens) {x : X} (hxV : x ∈ V.val) (h : I.ideal V = ⊤) : x ∉ I.support := by
   intro hx
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := V) hxV, h] at hx
-  simp only [Scheme.mem_zeroLocus_iff, SetLike.mem_coe] at hx
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := V) hxV, h] at hx
+  simp only [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, SetLike.mem_coe] at hx
   exact hx 1 Submodule.mem_top (by simpa using hxV)
 
 /-- If an ideal sheaf is the unit ideal on every affine open inside `U`, then every section of
 `𝒪_X` over an open inside `U` lies in it. -/
 theorem Scheme.IdealSheafData.mem_unitSubmodule_obj_of_forall_ideal_eq_top
     (J : X.IdealSheafData) {U : X.Opens} (hJ : ∀ V : X.affineOpens, V.val ≤ U → J.ideal V = ⊤)
-    {W : X.Opens} (hW : W ≤ U) (a : Γ(X, W)) : a ∈ J.unitSubmodule.toSubmodule.obj (op W) := by
-  refine Stacks.AlgebraicGeometry.IdealPower.mem_of_forall_affineOpens J.unitSubmodule
+    {W : X.Opens} (hW : W ≤ U) (a : Γ(X, W)) : a ∈ (unitSubmodule J).toSubmodule.obj (op W) := by
+  refine Stacks.AlgebraicGeometry.IdealPower.mem_of_forall_affineOpens (unitSubmodule J)
     (show Γ(structureModule X, W) from a) fun V hV ↦ ?_
-  have hV' : J.unitSubmodule.toSubmodule.obj (op V.val) = (J.ideal V : Ideal Γ(X, V.val)) :=
+  have hV' : (unitSubmodule J).toSubmodule.obj (op V.val) = (J.ideal V : Ideal Γ(X, V.val)) :=
     Scheme.IdealSheafData.unitSubmodule_obj_affine J V
   rw [hV', hJ V (hV.trans hW)]
   trivial
@@ -253,16 +255,16 @@ theorem Scheme.IdealSheafData.mem_unitSubmodule_obj_of_forall_ideal_eq_top
 to `U` is of finite type. -/
 theorem Scheme.IdealSheafData.isFiniteType_restrict_unitSubmodule_of_forall_ideal_eq_top
     (J : X.IdealSheafData) (U : X.Opens) (hJ : ∀ V : X.affineOpens, V.val ≤ U → J.ideal V = ⊤) :
-    ((subMod J.unitSubmodule).restrict U.ι).IsFiniteType := by
-  set ν : subMod J.unitSubmodule ⟶ structureModule X := J.unitSubmodule.ι
+    ((subMod (unitSubmodule J)).restrict U.ι).IsFiniteType := by
+  set ν : subMod (unitSubmodule J) ⟶ structureModule X := (unitSubmodule J).ι
   have hιiso : ∀ W : X.Opens, W ≤ U → IsIso (ν.app W) := fun W hW ↦ by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact ⟨fun y₁ y₂ h ↦ Subtype.ext h,
-      fun a ↦ ⟨⟨a, J.mem_unitSubmodule_obj_of_forall_ideal_eq_top hJ hW a⟩, rfl⟩⟩
-  have : IsIso ((Scheme.Modules.restrictFunctor U.ι).map ν) :=
+      fun a ↦ ⟨⟨a, (mem_unitSubmodule_obj_of_forall_ideal_eq_top J hJ hW a)⟩, rfl⟩⟩
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ν) :=
     isIso_restrictFunctor_map_of_forall_app ν U hιiso
   exact isFiniteType_of_iso_modules
-    (asIso ((Scheme.Modules.restrictFunctor U.ι).map ν) ≪≫ Scheme.Modules.restrictUnitIso U.ι)
+    (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ν) ≪≫ AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι)
     (unit_isQuasicoherent_and_isFiniteType (X := U.toScheme)).2
 
 /-- On a quasi-compact quasi-separated scheme, an ideal sheaf which is the unit ideal on every
@@ -271,13 +273,13 @@ property. -/
 theorem Scheme.IdealSheafData.exists_isFiniteType_le_forall_ideal_eq_top
     [CompactSpace X] [QuasiSeparatedSpace X] (J : X.IdealSheafData) (U : X.Opens)
     (hU : IsCompact (U : Set X)) (hJ : ∀ V : X.affineOpens, V.val ≤ U → J.ideal V = ⊤) :
-    ∃ I : X.IdealSheafData, I.IsFiniteType ∧ I ≤ J ∧
+    ∃ I : X.IdealSheafData, (IsFiniteType I) ∧ I ≤ J ∧
       ∀ V : X.affineOpens, V.val ≤ U → I.ideal V = ⊤ := by
   classical
-  set N : (structureModule X).Submodule := J.unitSubmodule
+  set N : (structureModule X).Submodule := (unitSubmodule J)
   set ν : subMod N ⟶ structureModule X := N.ι
   have hFwft : ((subMod N).restrict U.ι).IsFiniteType :=
-    J.isFiniteType_restrict_unitSubmodule_of_forall_ideal_eq_top U hJ
+    (isFiniteType_restrict_unitSubmodule_of_forall_ideal_eq_top J U hJ)
   have hqcJ : (subMod N).IsQuasicoherent :=
     AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_isQuasicoherent J
   set eTop : ((⊤ : Subobject ((subMod N).restrict U.ι)) : U.toScheme.Modules) ≅
@@ -288,7 +290,7 @@ theorem Scheme.IdealSheafData.exists_isFiniteType_le_forall_ideal_eq_top
     isFiniteType_of_iso_modules eTop hFwft
   obtain ⟨G, hGqc, hGft, e, he⟩ :=
     exists_finiteTypeQuasicoherentSubobject_extension (subMod N) U hU ⊤
-  have hGresiso : IsIso ((Scheme.Modules.restrictFunctor U.ι).map G.arrow) := by
+  have hGresiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map G.arrow) := by
     rw [he]
     infer_instance
   have hGiso : ∀ W : X.Opens, W ≤ U → IsIso (G.arrow.app W) :=
@@ -301,7 +303,7 @@ theorem Scheme.IdealSheafData.exists_isFiniteType_le_forall_ideal_eq_top
   · rintro y ⟨x, rfl⟩
     rw [hφapp]
     exact (Scheme.IdealSheafData.unitSubmodule_obj_affine J V).le (G.arrow.app V.val x).property
-  have hNtop := J.mem_unitSubmodule_obj_of_forall_ideal_eq_top hJ hVU (1 : Γ(X, V.val))
+  have hNtop := (mem_unitSubmodule_obj_of_forall_ideal_eq_top J hJ hVU (1 : Γ(X, V.val)))
   have h1 : (1 : Γ(X, V.val)) ∈ idealOfHom (G : X.Modules) φ V.val := by
     have hiso : IsIso (G.arrow.app V.val) := hGiso V.val hVU
     refine ⟨inv (G.arrow.app V.val) ⟨(1 : Γ(X, V.val)), hNtop⟩, ?_⟩
@@ -319,12 +321,12 @@ vanishing locus of a finite type quasi-coherent sheaf of ideals.** -/
 @[stacks 01PH "(2) ⟹ (4)"]
 theorem exists_isFiniteType_idealSheafData_support_eq_compl
     [CompactSpace X] [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    ∃ I : X.IdealSheafData, I.IsFiniteType ∧ (I.support : Set X) = (U : Set X)ᶜ := by
+    ∃ I : X.IdealSheafData, (Scheme.IdealSheafData.IsFiniteType I) ∧ (I.support : Set X) = (U : Set X)ᶜ := by
   set Z : Closeds X := ⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩
-  have hJsupp : ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (U : Set X)ᶜ :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal Z
-  obtain ⟨I, hI, hle, htop⟩ := (Scheme.IdealSheafData.vanishingIdeal Z)
-    |>.exists_isFiniteType_le_forall_ideal_eq_top U hU fun V hV ↦
+  have hJsupp : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (U : Set X)ᶜ :=
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z
+  obtain ⟨I, hI, hle, htop⟩ := Scheme.IdealSheafData.exists_isFiniteType_le_forall_ideal_eq_top
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z) U hU fun V hV ↦
       Scheme.IdealSheafData.vanishingIdeal_ideal_eq_top_of_subset_compl Z V
         fun _ hx hxZ ↦ hxZ (hV hx)
   refine ⟨I, hI, subset_antisymm (fun x hx hxU ↦ ?_) ?_⟩
@@ -333,8 +335,9 @@ theorem exists_isFiniteType_idealSheafData_support_eq_compl
     exact Scheme.IdealSheafData.notMem_support_of_ideal_eq_top ⟨V, hVaff⟩ hxV
       (htop ⟨V, hVaff⟩ hVU) hx
   · rw [← hJsupp]
-    exact fun x hx ↦ Scheme.IdealSheafData.support_antitone hle hx
+    exact fun x hx ↦ AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hle hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

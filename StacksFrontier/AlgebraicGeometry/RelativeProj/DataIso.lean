@@ -154,17 +154,17 @@ public def projIso (U : S.affineOpens) : Proj (𝒜 U) ≅ Proj (ℬ U) where
   hom_inv_id := by
     refine Eq.trans (Proj.map_comp (i.hom U) (i.inv U) (i.irrelevant_le_hom U)
       (i.irrelevant_le_inv U)).symm ?_
-    exact (Proj.map_congr (i.inv_comp_hom U) _ (by simp)).trans Proj.map_id
+    exact (AlgebraicGeometry.Proj.map_congr (i.inv_comp_hom U) _ (by simp)).trans Proj.map_id
   inv_hom_id := by
     refine Eq.trans (Proj.map_comp (i.inv U) (i.hom U) (i.irrelevant_le_inv U)
       (i.irrelevant_le_hom U)).symm ?_
-    exact (Proj.map_congr (i.hom_comp_inv U) _ (by simp)).trans Proj.map_id
+    exact (AlgebraicGeometry.Proj.map_congr (i.hom_comp_inv U) _ (by simp)).trans Proj.map_id
 
 /-- **The chart isomorphism is a morphism over the base.** -/
 public theorem projIso_hom_chartToOpen (U : S.affineOpens) :
     (i.projIso U).hom ≫ chartToOpen ℬ U (e.base U) = chartToOpen 𝒜 U (d.base U) := by
   change Proj.map (i.inv U) (i.irrelevant_le_inv U) ≫ chartToOpen ℬ U (e.base U) = _
-  rw [chartToOpen, chartToOpen, Proj.map_toSpecZero_assoc, ← Spec.map_comp_assoc,
+  rw [chartToOpen, chartToOpen, AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp_assoc,
     i.base_comp_inv U]
 
 /-- **The chart isomorphism is natural in the affine open**: for `U ≤ V`, the
@@ -179,7 +179,7 @@ public theorem map_projIso_hom {U V : S.affineOpens} (h : U ≤ V) :
     (d.irrelevant_le h)).symm ?_
   refine Eq.trans ?_ (Proj.map_comp (e.restrict h) (i.inv U) (e.irrelevant_le h)
     (i.irrelevant_le_inv U))
-  exact Proj.map_congr (i.restrict_comp_inv h) _ _
+  exact AlgebraicGeometry.Proj.map_congr (i.restrict_comp_inv h) _ _
 
 /-- **The induced isomorphism of the diagrams of charts.** -/
 public def natIso : d.gluingData.functor ≅ e.gluingData.functor :=

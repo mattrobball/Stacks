@@ -57,15 +57,17 @@ containing the dense image of `h`, and **Stacks 0CQK** gives properness of `f`.
 * [Stacks Project, Tag 0512](https://stacks.math.columbia.edu/tag/0512)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of schemes underlying a 1-morphism of represented algebraic stacks which is
 locally of finite type is itself locally of finite type. -/
@@ -98,8 +100,8 @@ site satisfying the existence part of the valuative criterion, and `p ≫ f` is 
 1-morphism induced by a separated quasi-compact morphism `φ : X' ⟶ V` locally of finite type,
 then `f` is proper. -/
 theorem isProper_of_denseTestExistence_of_schemeCover
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ schemeStack.{u, w} B S hS V) (h : 𝒰 ⟶ 𝒳)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : letI := Stack.pointTopology B S hS 𝒳.val
@@ -109,8 +111,8 @@ theorem isProper_of_denseTestExistence_of_schemeCover
     (hpuc : UniversallyClosed B S hS p) (hpex : ValuativeCriterion.Existence B S hS p)
     (hps : Stack.IsSurjective B S hS p) (φ : X' ⟶ V)
     (hφsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map φ))
-    (hφlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ))
-    (hφqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map φ))
+    (hφlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ))
+    (hφqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map φ))
     (eφ : p ≫ f ≅ schemeStackMap.{u, w} B S hS φ) :
     IsProper B S hS f := by
   classical
@@ -124,15 +126,15 @@ theorem isProper_of_denseTestExistence_of_schemeCover
   let P := twoFibreProductSquareAlgebraicStacks B S hS p h
   have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS p h
   have hPft : IsFiniteType B S hS P.fst := isFiniteType_baseChange B S hS h p P hP hh
-  have hX'c : CompactSpace (T.obj X') := QuasiCompact.compactSpace_of_compactSpace (T.map φ)
+  have hX'c : CompactSpace (T.obj X') := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T.map φ)
   have hX'qc := isQuasiCompactStack_schemeStack.{u, w} B S hS X'
     (Space.isQuasiCompactSpace_yoneda B S hS X' hX'c)
   have hPqc := isQuasiCompactStack_of_isQuasiCompactMorphism B S hS P.fst hPft.2 hX'qc
   obtain ⟨W, hW, c, hcsurj, hcsm⟩ :=
     (isQuasiCompactStack_iff_hasAffineSmoothPresentation B S hS P.pt).1 hPqc
   let c' : schemeStack.{u, w} B S hS W ⟶ P.pt := c
-  have _ : IsAffine (T.obj W) := hW
-  have hidlft : Space.IsLocallyOfFiniteType B S hS (𝟙 (yoneda.obj W)) := by
+  have _ : AlgebraicGeometry.IsAffine (T.obj W) := hW
+  have hidlft : Space.IsLocallyOfFiniteType B S hS (𝟙 (CategoryTheory.yoneda.obj W)) := by
     simpa using (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget (𝟙 W)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
@@ -143,16 +145,16 @@ theorem isProper_of_denseTestExistence_of_schemeCover
       (schemeStack.{u, w} B S hS W).property P.pt.property c'.hom).2
       (hasPropertyOnSomeSmoothDiagram_of_isRelativelySmooth B S hS
         (fun _ _ h ↦ Space.IsLocallyOfFiniteType B S hS h) c'.hom
-        (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) hcsm hidlft)
+        (CategoryTheory.yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) hcsm hidlft)
   -- the morphism of schemes `W ⟶ X'`
   let ψ₀ : W ⟶ X' := schemeMapOfFunctor B S hS (c' ≫ P.fst).hom.hom
-  have _ : LocallyOfFiniteType (T.map ψ₀) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map ψ₀) :=
     locallyOfFiniteType_toScheme_map_schemeMapOfFunctor B S hS (c' ≫ P.fst)
       (isLocallyOfFiniteType_comp B S hS c' P.fst hclft hPft.1)
-  have _ : QuasiCompact (T.map ψ₀) := by
-    have : QuasiCompact (T.map ψ₀ ≫ T.map φ) := inferInstance
-    exact QuasiCompact.of_comp (T.map ψ₀) (T.map φ)
+  have _ : AlgebraicGeometry.QuasiCompact (T.map ψ₀) := by
+    have : AlgebraicGeometry.QuasiCompact (T.map ψ₀ ≫ T.map φ) := inferInstance
+    exact AlgebraicGeometry.QuasiCompact.of_comp (T.map ψ₀) (T.map φ)
   -- the scheme-theoretic image `Z` of `W ⟶ X'`
   let g := T.map ψ₀
   have hZsize : B.Contains g.image :=
@@ -163,17 +165,17 @@ theorem isProper_of_denseTestExistence_of_schemeCover
   let ψ' : W ⟶ Zobj := Over.homMk (⟨g.toImage⟩ : W.left ⟶ Zobj.left) (by
     apply B.inclusion.map_injective
     change g.toImage ≫ g.imageι ≫ B.inclusion.map X'.hom = B.inclusion.map W.hom
-    rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     have h1 := congrArg B.inclusion.map (Over.w ψ₀)
     rwa [B.inclusion.map_comp] at h1)
   have hψ'ι : ψ' ≫ ι = ψ₀ :=
-    Over.OverMorphism.ext (B.inclusion.map_injective (Scheme.Hom.toImage_imageι g))
+    Over.OverMorphism.ext (B.inclusion.map_injective (AlgebraicGeometry.Scheme.Hom.toImage_imageι g))
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion (T.map ι) :=
     inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion g.imageι)
-  have _ : IsDominant (T.map ψ') := inferInstanceAs (IsDominant g.toImage)
-  have _ : QuasiCompact (T.map ψ') := inferInstanceAs (QuasiCompact g.toImage)
-  have _ : LocallyOfFiniteType (T.map ψ') := by
-    have : LocallyOfFiniteType (T.map ψ' ≫ T.map ι) := by
+  have _ : AlgebraicGeometry.IsDominant (T.map ψ') := inferInstanceAs (AlgebraicGeometry.IsDominant g.toImage)
+  have _ : AlgebraicGeometry.QuasiCompact (T.map ψ') := inferInstanceAs (AlgebraicGeometry.QuasiCompact g.toImage)
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map ψ') := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (T.map ψ' ≫ T.map ι) := by
       rw [← T.map_comp, hψ'ι]
       infer_instance
     exact LocallyOfFiniteType.of_comp (f := T.map ψ') (g := T.map ι) this
@@ -202,20 +204,20 @@ theorem isProper_of_denseTestExistence_of_schemeCover
       (fun _ F G ↦ subsingleton_hom₂_schemeFibredCategory B S hS F G) hpZex hlift
   -- `Z ⟶ V` is proper, by condition (4) of Stacks 0208
   have hZV : _root_.AlgebraicGeometry.IsProper (T.map (ι ≫ φ)) := by
-    have _ : LocallyOfFiniteType (T.map ι) :=
-      ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType (T.map ι)).mp inferInstance).2
-    have _ : LocallyOfFiniteType (T.map (ι ≫ φ)) := by
+    have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map ι) :=
+      ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType (T.map ι)).mp inferInstance).2
+    have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map (ι ≫ φ)) := by
       rw [T.map_comp]; infer_instance
-    have _ : QuasiCompact (T.map (ι ≫ φ)) := by
+    have _ : AlgebraicGeometry.QuasiCompact (T.map (ι ≫ φ)) := by
       rw [T.map_comp]; infer_instance
     have hZsep : _root_.AlgebraicGeometry.IsSeparated (T.map (ι ≫ φ)) := by
       rw [T.map_comp]; infer_instance
-    have huniq := ((_root_.AlgebraicGeometry.isSeparated_tfae_of_locallyOfFiniteType
+    have huniq := ((isSeparated_tfae_of_locallyOfFiniteType
       (T.map (ι ≫ φ))).out 1 4).mp hZsep
     refine isProper_of_genericDiscreteValuativeCriterion (T.map (ι ≫ φ)) ?_
     intro η hη A hA hAK i₂ sq
     exact ⟨nonempty_liftStruct_of_denseTestExistence B S hS ψ' (ι ≫ φ)
-        (IsDominant.denseRange (f := T.map ψ')) hE η hη A hA hAK i₂ sq,
+        (AlgebraicGeometry.IsDominant.denseRange (f := T.map ψ')) hE η hη A hA hAK i₂ sq,
       huniq η hη A hA hAK i₂ sq⟩
   -- `Z ⟶ 𝒳` is surjective
   have hpZsurj : Stack.IsSurjective B S hS pZ := by
@@ -263,3 +265,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

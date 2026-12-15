@@ -97,7 +97,7 @@ along `A → Bc` is bijective as soon as the base change of `r'` is.
 The identification of the targets is asked to be `Bc`-linear and not merely `A`-linear because the
 base change is a map of `Bc`-modules; the one of the sources is `A`-linear, which is all that is
 needed to base change it. -/
-theorem bijective_liftBaseChange_of_comm
+theorem _root_.Stacks.Module.BaseChange.bijective_liftBaseChange_of_comm
     {A Bc : Type*} [CommRing A] [CommRing Bc] [Algebra A Bc]
     {MT MT' MW MW' : Type*}
     [AddCommGroup MT] [Module A MT] [AddCommGroup MT'] [Module A MT']
@@ -132,7 +132,7 @@ ring identified with both of them.**
 Let `X` be a module over `R₁` and `Y` a module over `R₂`, let `e₀` be an additive identification
 carrying the action of `c` to the action of `ρ c`, and let a commutative ring `A` act on both
 through ring identifications `fA` and `fA'` compatible with `ρ`.  Then `e₀` is `A`-linear. -/
-noncomputable def linearEquivOfRingEquivComp {R₁ R₂ : Type*} [Ring R₁] [Ring R₂]
+noncomputable def _root_.Stacks.Module.linearEquivOfRingEquivComp {R₁ R₂ : Type*} [Ring R₁] [Ring R₂]
     {X Y : Type*} [AddCommGroup X] [Module R₁ X] [AddCommGroup Y] [Module R₂ Y]
     (ρ : R₁ ≃+* R₂) (e₀ : X ≃+ Y) (he : ∀ (c : R₁) (n : X), e₀ (c • n) = ρ c • e₀ n)
     (A : Type*) [CommRing A] [Module A X] [Module A Y]
@@ -151,14 +151,14 @@ noncomputable def linearEquivOfRingEquivComp {R₁ R₂ : Type*} [Ring R₁] [Ri
 
 /-- `Module.linearEquivOfRingEquivComp` is the given additive identification; the equation is
 definitional and is stated so that a consumer may rewrite with it. -/
-lemma linearEquivOfRingEquivComp_apply {R₁ R₂ : Type*} [Ring R₁] [Ring R₂]
+lemma _root_.Stacks.Module.linearEquivOfRingEquivComp_apply {R₁ R₂ : Type*} [Ring R₁] [Ring R₂]
     {X Y : Type*} [AddCommGroup X] [Module R₁ X] [AddCommGroup Y] [Module R₂ Y]
     (ρ : R₁ ≃+* R₂) (e₀ : X ≃+ Y) (he : ∀ (c : R₁) (n : X), e₀ (c • n) = ρ c • e₀ n)
     (A : Type*) [CommRing A] [Module A X] [Module A Y]
     (fA : R₁ ≃+* A) (hfA : ∀ (c : R₁) (n : X), fA c • n = c • n)
     (fA' : R₂ ≃+* A) (hfA' : ∀ (c : R₂) (n : Y), fA' c • n = c • n)
     (hρ : ∀ c : R₁, fA' (ρ c) = fA c) (n : X) :
-    linearEquivOfRingEquivComp ρ e₀ he A fA hfA fA' hfA' hρ n = e₀ n := rfl
+    Stacks.Module.linearEquivOfRingEquivComp ρ e₀ he A fA hfA fA' hfA' hρ n = e₀ n := rfl
 
 end Module
 
@@ -228,19 +228,19 @@ namespace AlgebraicGeometry.FibredSite
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 /-- A module over a ring identified with `R` acts as `R` does, through the identification. -/
-private theorem smul_eq_symm_smul {R A M : Type*} [Ring R] [Ring A] [AddCommGroup M] [Module R M]
+private theorem _root_.Stacks.AlgebraicGeometry.FibredSite.smul_eq_symm_smul {R A M : Type*} [Ring R] [Ring A] [AddCommGroup M] [Module R M]
     [Module A M] (f : R ≃+* A) (hf : ∀ (c : R) (n : M), f c • n = c • n) (c : A) (n : M) :
     c • n = f.symm c • n := by
   rw [← hf (f.symm c) n, f.apply_symm_apply]
 
 /-- If `algebraMap A Bc` is `σ` read through identifications, `σ` carries `fA.symm c` to
 `fB.symm (algebraMap A Bc c)`. -/
-private theorem map_symm_eq_symm_algebraMap {R₁ R₂ A Bc : Type*} [Ring R₁] [Ring R₂] [CommRing A]
+private theorem _root_.Stacks.AlgebraicGeometry.FibredSite.map_symm_eq_symm_algebraMap {R₁ R₂ A Bc : Type*} [Ring R₁] [Ring R₂] [CommRing A]
     [CommRing Bc] [Algebra A Bc] (σ : R₁ →+* R₂) (fA : R₁ ≃+* A) (fB : R₂ ≃+* Bc)
     (halg : ∀ c : A, algebraMap A Bc c = fB (σ (fA.symm c))) (c : A) :
     σ (fA.symm c) = fB.symm (algebraMap A Bc c) := by
@@ -248,7 +248,7 @@ private theorem map_symm_eq_symm_algebraMap {R₁ R₂ A Bc : Type*} [Ring R₁]
 
 /-- A semilinear map is linear over a ring `A` acting through `s` at the source and through `g` at
 the target, when `s` and `g` are intertwined by the ring map. -/
-private def linearMapOfSemilinear {R₁ R₂ A M₂ M : Type*} [Semiring R₁] [Semiring R₂] [CommRing A]
+private def _root_.Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear {R₁ R₂ A M₂ M : Type*} [Semiring R₁] [Semiring R₂] [CommRing A]
     [AddCommGroup M] [AddCommGroup M₂] [Module R₁ M] [Module R₂ M₂] [Module A M] [Module A M₂]
     {σ : R₁ →+* R₂} (φ : M →ₛₗ[σ] M₂) (s : A → R₁) (g : A → R₂) (hσ : ∀ c, σ (s c) = g c)
     (hs : ∀ (c : A) (n : M), c • n = s c • n := by intros; rfl)
@@ -258,7 +258,7 @@ private def linearMapOfSemilinear {R₁ R₂ A M₂ M : Type*} [Semiring R₁] [
   map_smul' c n := by rw [hs, hg, φ.map_smulₛₗ, hσ]; rfl
 
 /-- The module structure pulled back along the inverse of `f` makes `f` act as the identity. -/
-private theorem apply_smul_compHom {R A M : Type*} [Ring R] [Ring A] [AddCommGroup M]
+private theorem _root_.Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom {R A M : Type*} [Ring R] [Ring A] [AddCommGroup M]
     [Module R M] (f : R ≃+* A) (c : R) (n : M) :
     letI := Module.compHom M f.symm.toRingHom
     f c • n = c • n :=
@@ -287,119 +287,119 @@ A global presentation presents the universe lift of the module, whose sections a
 the module lifted, so the conclusion for the module itself is the conclusion for the lift
 transported along that identification by
 `Module.BaseChange.bijective_liftBaseChange_of_comm`. -/
-theorem bijective_liftBaseChange_of_hasGlobalPresentation
-    (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation
+    (M : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x))
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M))
     {T W : Over x} (h : W ⟶ T)
-    (hT : IsAffineOver B S hS (p.obj T.left)) (hW : IsAffineOver B S hS (p.obj W.left))
+    (hT : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj T.left)) (hW : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (M.val.obj (op T))] [Module A (M.val.obj (op W))] [Module Bc (M.val.obj (op W))]
     [IsScalarTower A Bc (M.val.obj (op W))]
-    (fA : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u) ≃+* A)
-    (hfA : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
+    (fA : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u) ≃+* A)
+    (hfA : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
       (n : M.val.obj (op T)), fA c • n = c • n)
-    (fB : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
-    (hfB : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
+    (fB : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
+    (hfB : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
       (n : M.val.obj (op W)), fB c • n = c • n)
     (halg : ∀ c : A, algebraMap A Bc c =
-      fB ((((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map h.op).hom (fA.symm c)))
+      fB ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map h.op).hom (fA.symm c)))
     (r : M.val.obj (op T) →ₗ[A] M.val.obj (op W))
     (hr : ∀ n, r n = M.val.restrictₛₗ h.op n) :
     Function.Bijective (r.liftBaseChange Bc) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hM
-  have _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
+  have _ : HasSheafify ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x)
       AddCommGrpCat.{max v w u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
-  have _ : ((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
+  have _ : ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
       AddCommGrpCat.{max v w u} :=
-    SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
   have _ : Epi b := Cofork.IsColimit.epi hcok
   have hzero : ∀ {Y Z : SheafOfModules.{max v w u}
-      ((ringStructureSheafCore B S hS p hp .fppf).over x)}, (0 : Y ⟶ Z).val = 0 := rfl
+      ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x)}, (0 : Y ⟶ Z).val = 0 := rfl
   have hab' : a.val ≫ b.val = 0 := by rw [← SheafOfModules.comp_val, hab, hzero]
   -- the `A`-module structures at `T`
   let mQT : Module A (Q.val.obj (op T)) := Module.compHom _ fA.symm.toRingHom
   let mPT : Module A (P.val.obj (op T)) := Module.compHom _ fA.symm.toRingHom
   let mNT : Module A
-      ((SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op T)) :=
+      ((Stacks.SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op T)) :=
     Module.compHom _ fA.symm.toRingHom
   -- the `Bc`-module structures at `W`
   let mQWB : Module Bc (Q.val.obj (op W)) := Module.compHom _ fB.symm.toRingHom
   let mPWB : Module Bc (P.val.obj (op W)) := Module.compHom _ fB.symm.toRingHom
   let mNWB : Module Bc
-      ((SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
+      ((Stacks.SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
     Module.compHom _ fB.symm.toRingHom
   let mQWA : Module A (Q.val.obj (op W)) := Module.compHom _ (algebraMap A Bc)
   let mPWA : Module A (P.val.obj (op W)) := Module.compHom _ (algebraMap A Bc)
   let mNWA : Module A
-      ((SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
+      ((Stacks.SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
     Module.compHom _ (algebraMap A Bc)
   have twQ : IsScalarTower A Bc (Q.val.obj (op W)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have twP : IsScalarTower A Bc (P.val.obj (op W)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have twN : IsScalarTower A Bc
-      ((SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
+      ((Stacks.SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M).val.obj (op W)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let NU := SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M
-  have hfQT : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
+  let NU := Stacks.SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M
+  have hfQT : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
       (n : Q.val.obj (op T)), fA c • n = c • n := fun c n =>
-    apply_smul_compHom fA c n
-  have hfPT : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
+    Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fA c n
+  have hfPT : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
       (n : P.val.obj (op T)), fA c • n = c • n := fun c n =>
-    apply_smul_compHom fA c n
-  have hfQW : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
+    Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fA c n
+  have hfQW : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
       (n : Q.val.obj (op W)), fB c • n = c • n := fun c n =>
-    apply_smul_compHom fB c n
-  have hfPW : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
+    Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fB c n
+  have hfPW : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
       (n : P.val.obj (op W)), fB c • n = c • n := fun c n =>
-    apply_smul_compHom fB c n
-  have hid := map_symm_eq_symm_algebraMap _ fA fB halg
+    Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fB c n
+  have hid := Stacks.AlgebraicGeometry.FibredSite.map_symm_eq_symm_algebraMap _ fA fB halg
   let rQ : Q.val.obj (op T) →ₗ[A] Q.val.obj (op W) :=
-    linearMapOfSemilinear (Q.val.restrictₛₗ h.op) fA.symm _ hid
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (Q.val.restrictₛₗ h.op) fA.symm _ hid
   let rP : P.val.obj (op T) →ₗ[A] P.val.obj (op W) :=
-    linearMapOfSemilinear (P.val.restrictₛₗ h.op) fA.symm _ hid
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (P.val.restrictₛₗ h.op) fA.symm _ hid
   let rNU : NU.val.obj (op T) →ₗ[A] NU.val.obj (op W) :=
-    linearMapOfSemilinear (NU.val.restrictₛₗ h.op) fA.symm _ hid
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (NU.val.restrictₛₗ h.op) fA.symm _ hid
   let aT : Q.val.obj (op T) →ₗ[A] P.val.obj (op T) :=
-    linearMapOfSemilinear (a.val.app (op T)).hom fA.symm _ fun _ => rfl
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (a.val.app (op T)).hom fA.symm _ fun _ => rfl
   let bT : P.val.obj (op T) →ₗ[A] NU.val.obj (op T) :=
-    linearMapOfSemilinear (b.val.app (op T)).hom fA.symm _ fun _ => rfl
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (b.val.app (op T)).hom fA.symm _ fun _ => rfl
   let aW : Q.val.obj (op W) →ₗ[Bc] P.val.obj (op W) :=
-    linearMapOfSemilinear (a.val.app (op W)).hom fB.symm _ fun _ => rfl
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (a.val.app (op W)).hom fB.symm _ fun _ => rfl
   let bW : P.val.obj (op W) →ₗ[Bc] NU.val.obj (op W) :=
-    linearMapOfSemilinear (b.val.app (op W)).hom fB.symm _ fun _ => rfl
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (b.val.app (op W)).hom fB.symm _ fun _ => rfl
   have hbijU : Function.Bijective (rNU.liftBaseChange Bc) :=
-    SheafOfModules.bijective_liftBaseChange_of_exact_sections κ ι h A Bc
-      (tautBasisOfIsAffineOverCoeffs B S hS p hp κ hQ T hT fA hfQT)
-      (tautBasisOfIsAffineOverCoeffs B S hS p hp κ hQ W hW fB hfQW)
-      (tautBasisOfIsAffineOverCoeffs B S hS p hp ι hP T hT fA hfPT)
-      (tautBasisOfIsAffineOverCoeffs B S hS p hp ι hP W hW fB hfPW)
-      (fun k => tautBasisOfIsAffineOverCoeffs_apply B S hS p hp κ hQ T hT fA hfQT k)
-      (fun k => tautBasisOfIsAffineOverCoeffs_apply B S hS p hp κ hQ W hW fB hfQW k)
-      (fun i => tautBasisOfIsAffineOverCoeffs_apply B S hS p hp ι hP T hT fA hfPT i)
-      (fun i => tautBasisOfIsAffineOverCoeffs_apply B S hS p hp ι hP W hW fB hfPW i)
+    Stacks.SheafOfModules.bijective_liftBaseChange_of_exact_sections κ ι h A Bc
+      (Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs B S hS p hp κ hQ T hT fA hfQT)
+      (Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs B S hS p hp κ hQ W hW fB hfQW)
+      (Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs B S hS p hp ι hP T hT fA hfPT)
+      (Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs B S hS p hp ι hP W hW fB hfPW)
+      (fun k => Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs_apply B S hS p hp κ hQ T hT fA hfQT k)
+      (fun k => Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs_apply B S hS p hp κ hQ W hW fB hfQW k)
+      (fun i => Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs_apply B S hS p hp ι hP T hT fA hfPT i)
+      (fun i => Stacks.AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs_apply B S hS p hp ι hP W hW fB hfPW i)
       rQ (fun _ => rfl) rP (fun _ => rfl) rNU (fun _ => rfl) a b aT (fun _ => rfl) bT
       (fun _ => rfl) aW (fun _ => rfl) bW (fun _ => rfl)
       (fun q => by
         have hz := congr($(hab).val.app (op T) q)
         rwa [SheafOfModules.comp_val] at hz)
-      (surjective_val_app_of_isColimit_of_isAffineOver B S hS p hp κ ι hQ hP a b hab' hab hcok
+      (Stacks.AlgebraicGeometry.FibredSite.surjective_val_app_of_isColimit_of_isAffineOver B S hS p hp κ ι hQ hP a b hab' hab hcok
         T hT)
-      (surjective_val_app_of_isColimit_of_isAffineOver B S hS p hp κ ι hQ hP a b hab' hab hcok
+      (Stacks.AlgebraicGeometry.FibredSite.surjective_val_app_of_isColimit_of_isAffineOver B S hS p hp κ ι hQ hP a b hab' hab hcok
         W hW)
-      (fun y hy => mem_range_val_app_of_isColimit_cokernelCofork_of_isAffineOver B S hS p hp κ ι
+      (fun y hy => Stacks.AlgebraicGeometry.FibredSite.mem_range_val_app_of_isColimit_cokernelCofork_of_isAffineOver B S hS p hp κ ι
         hQ hP a b hab hab' hcok W hW hy)
-  exact Module.BaseChange.bijective_liftBaseChange_of_comm r rNU
+  exact Stacks.Module.BaseChange.bijective_liftBaseChange_of_comm r rNU
     { toFun := ULift.up
       map_add' := fun _ _ => rfl
-      map_smul' := fun c n => by rw [smul_eq_symm_smul fA hfA c n]; rfl
+      map_smul' := fun c n => by rw [Stacks.AlgebraicGeometry.FibredSite.smul_eq_symm_smul fA hfA c n]; rfl
       invFun := ULift.down
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     { toFun := ULift.up
       map_add' := fun _ _ => rfl
-      map_smul' := fun c n => by rw [smul_eq_symm_smul fB hfB c n]; rfl
+      map_smul' := fun c n => by rw [Stacks.AlgebraicGeometry.FibredSite.smul_eq_symm_smul fB hfB c n]; rfl
       invFun := ULift.down
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
@@ -420,28 +420,28 @@ sections are `Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv` made linea
 `Module.linearEquivOfRingEquivComp`.  Only the objects of the canonical shape occur, so no
 isomorphism of objects is involved; the general case is
 `AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_over`. -/
-theorem bijective_liftBaseChange_of_hasGlobalPresentation_mk
-    {N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x)}
-    (V : Over x) (hN : (N.over V).HasGlobalPresentation)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_mk
+    {N : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x)}
+    (V : Over x) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)))
     {TL WL : 𝒳} (ct : TL ⟶ V.left) (cw : WL ⟶ V.left) (hl : WL ⟶ TL) (hcl : hl ≫ ct = cw)
-    (hT : IsAffineOver B S hS (p.obj TL)) (hW : IsAffineOver B S hS (p.obj WL))
+    (hT : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj TL)) (hW : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj WL))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (N.val.obj (op (Over.mk (ct ≫ V.hom) : Over x)))]
     [Module A (N.val.obj (op (Over.mk (cw ≫ V.hom) : Over x)))]
     [Module Bc (N.val.obj (op (Over.mk (cw ≫ V.hom) : Over x)))]
     [IsScalarTower A Bc (N.val.obj (op (Over.mk (cw ≫ V.hom) : Over x)))]
-    (fA : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    (fA : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (ct ≫ V.hom) : Over x)) : Type u) ≃+* A)
-    (hfA : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    (hfA : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
         (op (Over.mk (ct ≫ V.hom) : Over x)) : Type u))
       (n : N.val.obj (op (Over.mk (ct ≫ V.hom) : Over x))), fA c • n = c • n)
-    (fB : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    (fB : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (cw ≫ V.hom) : Over x)) : Type u) ≃+* Bc)
-    (hfB : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    (hfB : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
         (op (Over.mk (cw ≫ V.hom) : Over x)) : Type u))
       (n : N.val.obj (op (Over.mk (cw ≫ V.hom) : Over x))), fB c • n = c • n)
     (halg : ∀ c : A, algebraMap A Bc c =
-      fB (((ringStructureSheafCore B S hS p hp .fppf).obj.map hl.op).hom (fA.symm c)))
+      fB (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map hl.op).hom (fA.symm c)))
     (r : N.val.obj (op (Over.mk (ct ≫ V.hom) : Over x)) →ₗ[A]
       N.val.obj (op (Over.mk (cw ≫ V.hom) : Over x)))
     (hr : ∀ n, r n = N.val.restrictₛₗ (Over.homMk hl (by
@@ -450,76 +450,76 @@ theorem bijective_liftBaseChange_of_hasGlobalPresentation_mk
       (Over.mk (cw ≫ V.hom) : Over x) ⟶ Over.mk (ct ≫ V.hom)).op n) :
     Function.Bijective (r.liftBaseChange Bc) := by
   let h' : (Over.mk cw : Over V.left) ⟶ Over.mk ct := Over.homMk hl hcl
-  let fAU : (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+  let fAU : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
       (op (Over.mk ct)) : Type u) ≃+* A :=
     (Stacks.SheafOfModules.iteratedSliceLeftRingEquiv
-      (ringStructureSheafCore B S hS p hp .fppf) V ct).symm.trans fA
-  let fBU : (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V ct).symm.trans fA
+  let fBU : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
       (op (Over.mk cw)) : Type u) ≃+* Bc :=
     (Stacks.SheafOfModules.iteratedSliceLeftRingEquiv
-      (ringStructureSheafCore B S hS p hp .fppf) V cw).symm.trans fB
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V cw).symm.trans fB
   let mATU : Module A ((Stacks.SheafOfModules.iteratedSliceLeft
-      (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct))) :=
-    Module.compHom (R := (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct))) :=
+    Module.compHom (R := (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
       (op (Over.mk ct)) : Type u)) _ fAU.symm.toRingHom
   let mBWU : Module Bc ((Stacks.SheafOfModules.iteratedSliceLeft
-      (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
-    Module.compHom (R := (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
+    Module.compHom (R := (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
       (op (Over.mk cw)) : Type u)) _ fBU.symm.toRingHom
   let mAWU : Module A ((Stacks.SheafOfModules.iteratedSliceLeft
-      (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
     Module.compHom _ (algebraMap A Bc)
   have twWU : IsScalarTower A Bc ((Stacks.SheafOfModules.iteratedSliceLeft
-      (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have hfAU : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+  have hfAU : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
         (op (Over.mk ct)) : Type u))
       (n : (Stacks.SheafOfModules.iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct))),
-      fAU c • n = c • n := fun c n => apply_smul_compHom fAU c n
-  have hfBU : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct))),
+      fAU c • n = c • n := fun c n => Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fAU c n
+  have hfBU : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.obj
         (op (Over.mk cw)) : Type u))
       (n : (Stacks.SheafOfModules.iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))),
-      fBU c • n = c • n := fun c n => apply_smul_compHom fBU c n
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw))),
+      fBU c • n = c • n := fun c n => Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fBU c n
   have halgU : ∀ c : A, algebraMap A Bc c =
-      fBU ((((ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.map h'.op).hom
+      fBU ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over V.left).obj.map h'.op).hom
         (fAU.symm c)) := halg
   let rU : (Stacks.SheafOfModules.iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct)) →ₗ[A]
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk ct)) →ₗ[A]
       (Stacks.SheafOfModules.iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw)) :=
-    linearMapOfSemilinear ((Stacks.SheafOfModules.iteratedSliceLeft
-      (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.restrictₛₗ h'.op) fAU.symm _
-        (map_symm_eq_symm_algebraMap _ fAU fBU halgU)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.obj (op (Over.mk cw)) :=
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear ((Stacks.SheafOfModules.iteratedSliceLeft
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V)).val.restrictₛₗ h'.op) fAU.symm _
+        (Stacks.AlgebraicGeometry.FibredSite.map_symm_eq_symm_algebraMap _ fAU fBU halgU)
   have hbijU : Function.Bijective (rU.liftBaseChange Bc) :=
-    bijective_liftBaseChange_of_hasGlobalPresentation B S hS p hp
+    Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation B S hS p hp
       (Stacks.SheafOfModules.iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V))
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V))
       (Stacks.SheafOfModules.hasGlobalPresentation_iteratedSliceLeft
-        (ringStructureSheafCore B S hS p hp .fppf) x V (N.over V) hN)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) x V (N.over V) hN)
       h' hT hW A Bc fAU hfAU fBU hfBU halgU rU (fun _ => rfl)
-  exact Module.BaseChange.bijective_liftBaseChange_of_comm r rU
-    (Module.linearEquivOfRingEquivComp
+  exact Stacks.Module.BaseChange.bijective_liftBaseChange_of_comm r rU
+    (Stacks.Module.linearEquivOfRingEquivComp
       (Stacks.SheafOfModules.iteratedSliceLeftRingEquiv
-        (ringStructureSheafCore B S hS p hp .fppf) V ct)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V ct)
       (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv
-        (ringStructureSheafCore B S hS p hp .fppf) V N ct)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N ct)
       (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv_smul
-        (ringStructureSheafCore B S hS p hp .fppf) V N ct)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N ct)
       A fA hfA fAU hfAU (fun _ => rfl))
-    (Module.linearEquivOfRingEquivComp
+    (Stacks.Module.linearEquivOfRingEquivComp
       (Stacks.SheafOfModules.iteratedSliceLeftRingEquiv
-        (ringStructureSheafCore B S hS p hp .fppf) V cw)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V cw)
       (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv
-        (ringStructureSheafCore B S hS p hp .fppf) V N cw)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N cw)
       (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv_smul
-        (ringStructureSheafCore B S hS p hp .fppf) V N cw)
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N cw)
       Bc fB hfB fBU hfBU (fun _ => rfl))
     (fun n => (congrArg (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv
-        (ringStructureSheafCore B S hS p hp .fppf) V N cw) (hr n)).trans
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N cw) (hr n)).trans
       (Stacks.SheafOfModules.iteratedSliceLeftSectionAddEquiv_restrictₛₗ
-        (ringStructureSheafCore B S hS p hp .fppf) V N ct cw h' n))
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) V N ct cw h' n))
     hbijU
 
 include hp in
@@ -544,22 +544,22 @@ field, so the objects are isomorphic by an isomorphism which is the identity on 
 restriction along it is bijective and linear, because the induced map of the rings of sections is
 the identity, and `Module.BaseChange.bijective_liftBaseChange_of_comm` transports the
 conclusion. -/
-theorem bijective_liftBaseChange_of_hasGlobalPresentation_over
-    {N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x)}
-    (V : Over x) (hN : (N.over V).HasGlobalPresentation)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_over
+    {N : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x)}
+    (V : Over x) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)))
     {T W : Over x} (cT : T ⟶ V) (cW : W ⟶ V) (h : W ⟶ T) (hc : h ≫ cT = cW)
-    (hT : IsAffineOver B S hS (p.obj T.left)) (hW : IsAffineOver B S hS (p.obj W.left))
+    (hT : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj T.left)) (hW : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (N.val.obj (op T))] [Module A (N.val.obj (op W))] [Module Bc (N.val.obj (op W))]
     [IsScalarTower A Bc (N.val.obj (op W))]
-    (fA : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u) ≃+* A)
-    (hfA : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
+    (fA : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u) ≃+* A)
+    (hfA : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op T) : Type u))
       (n : N.val.obj (op T)), fA c • n = c • n)
-    (fB : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
-    (hfB : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
+    (fB : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
+    (hfB : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
       (n : N.val.obj (op W)), fB c • n = c • n)
     (halg : ∀ c : A, algebraMap A Bc c =
-      fB ((((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map h.op).hom (fA.symm c)))
+      fB ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map h.op).hom (fA.symm c)))
     (r : N.val.obj (op T) →ₗ[A] N.val.obj (op W))
     (hr : ∀ n, r n = N.val.restrictₛₗ h.op n) :
     Function.Bijective (r.liftBaseChange Bc) := by
@@ -577,29 +577,29 @@ theorem bijective_liftBaseChange_of_hasGlobalPresentation_over
   have hWW : eW' ≫ eW = 𝟙 W := by ext; simp [eW, eW']
   have hWW' : eW ≫ eW' = 𝟙 (Over.mk (cW.left ≫ V.hom) : Over x) := by ext; simp [eW, eW']
   have hsq : eW ≫ h = gh ≫ eT := by ext; simp [eW, eT, gh]
-  have hringT : ∀ d : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+  have hringT : ∀ d : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (cT.left ≫ V.hom) : Over x)) : Type u),
-      ((((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eT.op)).hom d = d := fun d => by
-    have h0 : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eT.op) =
-        (ringStructureSheafCore B S hS p hp .fppf).obj.map (𝟙 (op T.left)) := rfl
+      ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eT.op)).hom d = d := fun d => by
+    have h0 : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eT.op) =
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map (𝟙 (op T.left)) := rfl
     rw [h0, CategoryTheory.Functor.map_id]
     rfl
-  have hringW : ∀ d : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+  have hringW : ∀ d : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (cW.left ≫ V.hom) : Over x)) : Type u),
-      ((((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eW.op)).hom d = d := fun d => by
-    have h0 : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eW.op) =
-        (ringStructureSheafCore B S hS p hp .fppf).obj.map (𝟙 (op W.left)) := rfl
+      ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eW.op)).hom d = d := fun d => by
+    have h0 : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map eW.op) =
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map (𝟙 (op W.left)) := rfl
     rw [h0, CategoryTheory.Functor.map_id]
     rfl
-  let fA0 : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+  let fA0 : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
     (op (Over.mk (cT.left ≫ V.hom) : Over x)) : Type u) ≃+* A := fA
-  let fB0 : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+  let fB0 : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
     (op (Over.mk (cW.left ≫ V.hom) : Over x)) : Type u) ≃+* Bc := fB
   let mAT0 : Module A (N.val.obj (op (Over.mk (cT.left ≫ V.hom) : Over x))) :=
-    Module.compHom (R := (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    Module.compHom (R := (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (cT.left ≫ V.hom) : Over x)) : Type u)) _ fA0.symm.toRingHom
   let mBW0 : Module Bc (N.val.obj (op (Over.mk (cW.left ≫ V.hom) : Over x))) :=
-    Module.compHom (R := (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
+    Module.compHom (R := (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj
       (op (Over.mk (cW.left ≫ V.hom) : Over x)) : Type u)) _ fB0.symm.toRingHom
   let mAW0 : Module A (N.val.obj (op (Over.mk (cW.left ≫ V.hom) : Over x))) :=
     Module.compHom _ (algebraMap A Bc)
@@ -607,39 +607,39 @@ theorem bijective_liftBaseChange_of_hasGlobalPresentation_over
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let r0 : N.val.obj (op (Over.mk (cT.left ≫ V.hom) : Over x)) →ₗ[A]
       N.val.obj (op (Over.mk (cW.left ≫ V.hom) : Over x)) :=
-    linearMapOfSemilinear (N.val.restrictₛₗ gh.op) fA0.symm _
-      (map_symm_eq_symm_algebraMap _ fA0 fB0 halg)
+    Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (N.val.restrictₛₗ gh.op) fA0.symm _
+      (Stacks.AlgebraicGeometry.FibredSite.map_symm_eq_symm_algebraMap _ fA0 fB0 halg)
   have hbij0 : Function.Bijective (r0.liftBaseChange Bc) :=
-    bijective_liftBaseChange_of_hasGlobalPresentation_mk B S hS p hp V hN cT.left cW.left h.left
+    Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_mk B S hS p hp V hN cT.left cW.left h.left
       hcl hT hW A Bc fA0
-      (apply_smul_compHom fA0)
+      (Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fA0)
       fB0
-      (apply_smul_compHom fB0)
+      (Stacks.AlgebraicGeometry.FibredSite.apply_smul_compHom fB0)
       halg r0 (fun _ => rfl)
   have hLT : ∀ n, N.val.restrictₛₗ eT'.op (N.val.restrictₛₗ eT.op n) = n := fun n => by
-    rw [N.val.restrictₛₗ_restrictₛₗ_op, hTT]; simp
+    rw [(Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hTT]; simp
   have hRT : ∀ n, N.val.restrictₛₗ eT.op (N.val.restrictₛₗ eT'.op n) = n := fun n => by
-    rw [N.val.restrictₛₗ_restrictₛₗ_op, hTT']; simp
+    rw [(Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hTT']; simp
   have hLW : ∀ n, N.val.restrictₛₗ eW'.op (N.val.restrictₛₗ eW.op n) = n := fun n => by
-    rw [N.val.restrictₛₗ_restrictₛₗ_op, hWW]; simp
+    rw [(Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hWW]; simp
   have hRW : ∀ n, N.val.restrictₛₗ eW.op (N.val.restrictₛₗ eW'.op n) = n := fun n => by
-    rw [N.val.restrictₛₗ_restrictₛₗ_op, hWW']; simp
-  refine Module.BaseChange.bijective_liftBaseChange_of_comm r r0
-    { linearMapOfSemilinear (N.val.restrictₛₗ eT.op) fA.symm fA0.symm
-        (fun c => hringT (fA.symm c)) (smul_eq_symm_smul fA hfA)
+    rw [(Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hWW']; simp
+  refine Stacks.Module.BaseChange.bijective_liftBaseChange_of_comm r r0
+    { Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (N.val.restrictₛₗ eT.op) fA.symm fA0.symm
+        (fun c => hringT (fA.symm c)) (Stacks.AlgebraicGeometry.FibredSite.smul_eq_symm_smul fA hfA)
       with
       invFun := fun n => N.val.restrictₛₗ eT'.op n
       left_inv := hLT
       right_inv := hRT }
-    { linearMapOfSemilinear (N.val.restrictₛₗ eW.op) fB.symm fB0.symm
-        (fun c => hringW (fB.symm c)) (smul_eq_symm_smul fB hfB)
+    { Stacks.AlgebraicGeometry.FibredSite.linearMapOfSemilinear (N.val.restrictₛₗ eW.op) fB.symm fB0.symm
+        (fun c => hringW (fB.symm c)) (Stacks.AlgebraicGeometry.FibredSite.smul_eq_symm_smul fB hfB)
       with
       invFun := fun n => N.val.restrictₛₗ eW'.op n
       left_inv := hLW
       right_inv := hRW }
     (fun n => ?_) hbij0
   change N.val.restrictₛₗ eW.op (r n) = N.val.restrictₛₗ gh.op (N.val.restrictₛₗ eT.op n)
-  rw [hr n, N.val.restrictₛₗ_restrictₛₗ_op, N.val.restrictₛₗ_restrictₛₗ_op, hsq]
+  rw [hr n, (Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), (Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hsq]
 
 include hp in
 /-- **The sections over an affine object lying over a member of a covering family are the base
@@ -649,26 +649,26 @@ member itself as the base, and it is the hypothesis `hbij₂` of
 `SheafOfModules.sectionSpan_eq_top_of_family_cancelBaseChange`: there `V` is the `j`-th member of
 the family and `W` the double overlap of the `i`-th and the `j`-th, mapping to it by the second
 projection. -/
-theorem bijective_liftBaseChange_of_hasGlobalPresentation_self
-    {N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x)}
-    (V : Over x) (hN : (N.over V).HasGlobalPresentation)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_self
+    {N : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x)}
+    (V : Over x) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)))
     {W : Over x} (a : W ⟶ V)
-    (hV : IsAffineOver B S hS (p.obj V.left)) (hW : IsAffineOver B S hS (p.obj W.left))
+    (hV : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj V.left)) (hW : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (N.val.obj (op V))] [Module A (N.val.obj (op W))] [Module Bc (N.val.obj (op W))]
     [IsScalarTower A Bc (N.val.obj (op W))]
-    (fA : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op V) : Type u) ≃+* A)
-    (hfA : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op V) : Type u))
+    (fA : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op V) : Type u) ≃+* A)
+    (hfA : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op V) : Type u))
       (n : N.val.obj (op V)), fA c • n = c • n)
-    (fB : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
-    (hfB : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
+    (fB : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* Bc)
+    (hfB : ∀ (c : (((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
       (n : N.val.obj (op W)), fB c • n = c • n)
     (halg : ∀ c : A, algebraMap A Bc c =
-      fB ((((ringStructureSheafCore B S hS p hp .fppf).over x).obj.map a.op).hom (fA.symm c)))
+      fB ((((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj.map a.op).hom (fA.symm c)))
     (r : N.val.obj (op V) →ₗ[A] N.val.obj (op W))
     (hr : ∀ n, r n = N.val.restrictₛₗ a.op n) :
     Function.Bijective (r.liftBaseChange Bc) :=
-  bijective_liftBaseChange_of_hasGlobalPresentation_over B S hS p hp V hN (𝟙 V) a a
+  Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_hasGlobalPresentation_over B S hS p hp V hN (𝟙 V) a a
     (Category.comp_id a) hV hW A Bc fA hfA fB hfB halg r hr
 
 end AlgebraicGeometry.FibredSite

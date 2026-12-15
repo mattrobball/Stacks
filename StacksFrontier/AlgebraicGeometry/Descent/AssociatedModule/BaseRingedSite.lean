@@ -108,52 +108,55 @@ along this morphism.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ringed topos `(S_Zar, 𝒪_S)` of a scheme: the small Zariski site of `S`, presented by
 the opens of its underlying space, together with the structure sheaf `𝒪_S`. -/
-public def Scheme.zariskiRingedTopos (S : Scheme.{u}) : RingedSite.{u, u, u} where
+public def Scheme.zariskiRingedTopos (S : AlgebraicGeometry.Scheme.{u}) : RingedSite.{u, u, u} where
   C := S.Opens
   J := Opens.grothendieckTopology ↥S
   O := S.sheaf
 
 /-- The sheaf of rings of `AlgebraicGeometry.Scheme.zariskiRingedTopos S` is `S.sheaf`. -/
 @[simp]
-public theorem Scheme.zariskiRingedTopos_O (S : Scheme.{u}) :
-    S.zariskiRingedTopos.O = S.sheaf := rfl
+public theorem Scheme.zariskiRingedTopos_O (S : AlgebraicGeometry.Scheme.{u}) :
+    (zariskiRingedTopos S).O = S.sheaf := rfl
 
 /-- The ringed site `(S_Zar, 𝒪_S)` of a scheme, in the sense of Stacks 03AD: the same data as
 `AlgebraicGeometry.Scheme.zariskiRingedTopos`, read through `AlgebraicGeometry.RingedSite`.  It
 is a reducible abbreviation because the sheaf-of-modules and sheafification instances are stated
 for the projections `.C`, `.J` and `.O`, which have to reduce at instance transparency for those
 instances to be found. -/
-public abbrev Scheme.zariskiRingedSite (S : Scheme.{u}) : RingedSite.{u, u, u} where
+public abbrev Scheme.zariskiRingedSite (S : AlgebraicGeometry.Scheme.{u}) : RingedSite.{u, u, u} where
   C := S.Opens
   J := Opens.grothendieckTopology ↥S
   O := S.sheaf
 
 /-- The sheaf of rings of `AlgebraicGeometry.Scheme.zariskiRingedSite S` is `S.sheaf`. -/
 @[simp]
-public theorem Scheme.zariskiRingedSite_O (S : Scheme.{u}) :
-    S.zariskiRingedSite.O = S.sheaf := rfl
+public theorem Scheme.zariskiRingedSite_O (S : AlgebraicGeometry.Scheme.{u}) :
+    (zariskiRingedSite S).O = S.sheaf := rfl
 
 /-- The sheaf of rings of the small Zariski ringed site of a scheme is the scheme's own sheaf of
 rings: an `𝒪_S`-module *is* a sheaf of modules on that ringed site, with no comparison. -/
-public theorem Scheme.zariskiRingedSite_ringSheaf (S : Scheme.{u}) :
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) = S.ringCatSheaf :=
+public theorem Scheme.zariskiRingedSite_ringSheaf (S : AlgebraicGeometry.Scheme.{u}) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O) = S.ringCatSheaf :=
   rfl
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Continuity of the small Zariski site in each of the five big sites -/
 
@@ -165,21 +168,21 @@ generating the same presieve. -/
 public theorem sieve₀_mem_baseTopology_of_isOpenImmersion (τ : SiteKind) {X : B.Schemes}
     (E : PreZeroHypercover.{u + 1} X)
     (hsurj : ∀ x : ↥(B.inclusion.obj X), ∃ i, x ∈ Set.range ⇑(B.inclusion.map (E.f i)))
-    (himm : ∀ i, IsOpenImmersion (B.inclusion.map (E.f i))) :
+    (himm : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (E.f i))) :
     Sieve.generate E.presieve₀ ∈ B.baseTopology τ X := by
-  have key : ∀ P : MorphismProperty Scheme.{u},
-      (∀ {Y Z : Scheme.{u}} (f : Y ⟶ Z), IsOpenImmersion f → P f) →
+  have key : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u},
+      (∀ {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z), AlgebraicGeometry.IsOpenImmersion f → P f) →
       ∀ F : PreZeroHypercover.{u + 1} X, F.presieve₀ = E.presieve₀ →
       (F.map B.inclusion).presieve₀ ∈
-        (Scheme.precoverage P).coverings (B.inclusion.obj X) := by
+        (AlgebraicGeometry.Scheme.precoverage P).coverings (B.inclusion.obj X) := by
     intro P hP F hF
     rw [PreZeroHypercover.presieve₀_map, hF, ← PreZeroHypercover.presieve₀_map,
-      Scheme.presieve₀_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨hsurj, fun i => hP _ (himm i)⟩
   have hfppf : IsFppfCovering (κ := B.cutoff) ⟨X, E⟩ := by
-    change Presieve.map B.inclusion E.presieve₀ ∈ Scheme.fppfPrecoverage.coverings _
+    change Presieve.map B.inclusion E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
     rw [← PreZeroHypercover.presieve₀_map]
-    exact key (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u})
+    exact key (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
       (fun _ hf => ⟨inferInstance, inferInstance⟩) E rfl
   obtain ⟨E', hE', hcomb⟩ := B.fppf_has_representative ⟨X, E⟩ hfppf
   obtain ⟨W, F⟩ := E'
@@ -187,22 +190,22 @@ public theorem sieve₀_mem_baseTopology_of_isOpenImmersion (τ : SiteKind) {X :
   cases hobj
   dsimp only at hce
   have hpre : F.presieve₀ = E.presieve₀ :=
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
   rw [← hpre]
   cases τ with
   | fppf => exact Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hE'⟩
   | zariski =>
       exact Precoverage.generate_mem_toGrothendieck
-        ⟨F, rfl, hE', key (@IsOpenImmersion.{u}) (fun _ hf => hf) F hpre⟩
+        ⟨F, rfl, hE', key (@AlgebraicGeometry.IsOpenImmersion.{u}) (fun _ hf => hf) F hpre⟩
   | etale =>
       exact Precoverage.generate_mem_toGrothendieck
-        ⟨F, rfl, hE', key (@Etale.{u}) (fun _ hf => inferInstance) F hpre⟩
+        ⟨F, rfl, hE', key (@AlgebraicGeometry.Etale.{u}) (fun _ hf => inferInstance) F hpre⟩
   | smooth =>
       exact Precoverage.generate_mem_toGrothendieck
-        ⟨F, rfl, hE', key (@Smooth.{u}) (fun _ hf => inferInstance) F hpre⟩
+        ⟨F, rfl, hE', key (@AlgebraicGeometry.Smooth.{u}) (fun _ hf => inferInstance) F hpre⟩
   | syntomic =>
       refine Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hE', ?_⟩
-      have h := (Scheme.presieve₀_mem_precoverage_iff (F.map B.inclusion)).1
+      have h := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (F.map B.inclusion)).1
         (key (@Syntomic.{u}) (fun _ hf => syntomic_of_isOpenImmersion _) F hpre)
       exact ⟨h.2, Set.eq_univ_iff_forall.2 fun x => Set.mem_iUnion.2 (h.1 x)⟩
 
@@ -214,13 +217,13 @@ public theorem sieve₀_opensHypercover_mem_baseTopology (τ : SiteKind) {U : S.
     Sieve.generate (opensHypercover B S hS R).presieve₀ ∈
       B.baseTopology τ (opensObj B S hS U).left := by
   have hfppf : ((opensHypercover B S hS R).map B.inclusion).presieve₀ ∈
-      (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)).coverings
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).coverings
         (B.inclusion.obj (opensObj B S hS U).left) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact isFppfCovering_opensHypercover B S hS R hR
   exact sieve₀_mem_baseTopology_of_isOpenImmersion B τ _
-    ((Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
-    (fun i => inferInstanceAs (IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
+    (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
 
 /-- The small Zariski site of `S` is cover preserving into each of the five localized
 topologies on the big fppf category over `S`. -/
@@ -278,7 +281,7 @@ public noncomputable def baseStructureMap (τ : SiteKind) :
 public theorem baseStructureMap_hom_app (τ : SiteKind) (U : (S.Opens)ᵒᵖ) :
     (baseStructureMap B S hS τ).hom.app U
       = (CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-          (Scheme.Opens.topIso U.unop).inv := rfl
+          (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv := rfl
 
 /-- The pushforward of presheaves of modules along the structure-sheaf comparison of the
 indicated big site has a left adjoint. -/
@@ -347,12 +350,12 @@ Zariski site of `S` into the indicated big site of schemes over `S`: over an ope
 identification of the sections of `𝒪_S` over `U` with the global functions of the open
 subscheme `U`. -/
 public noncomputable def baseCommStructureMap (τ : SiteKind) :
-    S.zariskiRingedTopos.O ⟶
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O ⟶
       ((opensToBig B S hS).sheafPushforwardContinuous CommRingCat.{u}
         (Opens.grothendieckTopology ↥S) (baseOverTopology B S hS τ)).obj
           (baseRingedTopos B S hS τ).O where
   hom :=
-    { app := fun U => (Scheme.Opens.topIso U.unop).inv
+    { app := fun U => (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv
       naturality := fun _ _ h =>
         (Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm }
 
@@ -360,7 +363,7 @@ public noncomputable def baseCommStructureMap (τ : SiteKind) :
 `AlgebraicGeometry.Scheme.Opens.topIso U`. -/
 @[simp]
 public theorem baseCommStructureMap_hom_app (τ : SiteKind) (U : (S.Opens)ᵒᵖ) :
-    (baseCommStructureMap B S hS τ).hom.app U = (Scheme.Opens.topIso U.unop).inv := rfl
+    (baseCommStructureMap B S hS τ).hom.app U = (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv := rfl
 
 /-- The data of the morphism `f : ((Sch/S)_τ, 𝒪) ⟶ (S_Zar, 𝒪_S)` of Stacks 070U, for each
 `τ ∈ {Zariski, étale, smooth, syntomic, fppf}`, as an `AlgebraicGeometry.RingedToposSiteHom`:
@@ -372,7 +375,7 @@ sites, so it is not yet a morphism of ringed sites in the sense of Stacks 03AD. 
 with the same functor and structure map and the exactness of the inverse image added, is
 `AlgebraicGeometry.BigFppfOver.baseToZariskiRingedSiteHom`, which carries Stacks 070U. -/
 public noncomputable def baseToZariskiRingedToposHom (τ : SiteKind) :
-    RingedToposSiteHom (baseRingedTopos B S hS τ) S.zariskiRingedTopos where
+    RingedToposSiteHom (baseRingedTopos B S hS τ) (AlgebraicGeometry.Scheme.zariskiRingedTopos S) where
   u := opensToBig B S hS
   isContinuous := isContinuous_baseOpensToBig B S hS τ
   fSharp := baseCommStructureMap B S hS τ
@@ -398,3 +401,4 @@ public theorem baseStructureMap_hom_eq_whiskerRight (τ : SiteKind) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

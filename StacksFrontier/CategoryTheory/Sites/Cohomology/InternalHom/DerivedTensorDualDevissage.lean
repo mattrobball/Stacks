@@ -113,11 +113,13 @@ complete:
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -315,3 +317,4 @@ theorem isIso_derivedTensorDualToSheafHom_of_biproduct
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

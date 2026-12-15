@@ -58,6 +58,7 @@ bijectivity statements.  No tag attribute is placed.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -70,12 +71,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers Simplicial
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+open scoped _root_.Crystalline
 
 open AffineConnection
 
@@ -191,7 +193,7 @@ theorem exists_pow_eq_zero_liftingFormsRing :
   refine ⟨k, ?_⟩
   have h := congrArg (algebraMap
     (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object
-    (AdicCompletion (pAdicIdeal (A :=
+    (AdicCompletion (DividedPowers.pAdicIdeal (A :=
       (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object) S.p)
       (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)) hk
   rw [map_pow, map_natCast, map_zero] at h
@@ -491,7 +493,7 @@ theorem liftingComponent_liftingInclusion (e : ℕ) (he : T.levelBound ≤ e)
 /-- **`λ_Y` is bijective** once `p^{N+e} = 0` in `E(0)`: it is the base change of sections of the
 crystal along `ψ` (bijective, `ℱ` being a crystal) after the bijective reduction. -/
 theorem bijective_liftingComponent (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0) :
     Function.Bijective (T.liftingComponent Fc e he) := by
   let := T.envelopeFormsAlgebra e he
@@ -690,7 +692,7 @@ theorem liftingDeRhamComplexHom_f_of_tmul (e : ℕ) (he : T.levelBound ≤ e) (a
 
 /-- **`liftingDeRhamComplexHom` is an isomorphism** once `p^{N+e} = 0` in `E(0)`. -/
 theorem isIso_liftingDeRhamComplexHom (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0) :
     IsIso (T.liftingDeRhamComplexHom Fc e he) :=
   (T.liftingConnModule Fc e he).isIso_reduceComplexHom T.liftingRingHom
@@ -700,3 +702,4 @@ theorem isIso_liftingDeRhamComplexHom (e : ℕ) (he : T.levelBound ≤ e)
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 end
+end Stacks

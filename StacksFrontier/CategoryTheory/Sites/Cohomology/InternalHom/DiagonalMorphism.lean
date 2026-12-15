@@ -99,9 +99,10 @@ other.
 * [Stacks Project, Tag 0A62](https://stacks.math.columbia.edu/tag/0A62)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -659,3 +660,4 @@ end Natural
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -91,7 +91,7 @@ public abbrev ringSec {U : (Opens X.carrier)ᵒᵖ} (a : X.presheaf.obj U) :
 
 /-- A section of the underlying abelian presheaf of an `𝒪_X`-module, read as a section of the
 module. -/
-public abbrev modSec {F : Mod X.sheaf} {U : (Opens X.carrier)ᵒᵖ} (m : F.val.presheaf.obj U) :
+public abbrev modSec {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf} {U : (Opens X.carrier)ᵒᵖ} (m : F.val.presheaf.obj U) :
     F.val.obj U := m
 
 end Scalars
@@ -441,12 +441,12 @@ public theorem productDecomposition_iso_hom_π (n : ℤ) :
 open Stacks.SheafOfModules.DerivedMonoidal
 
 /-- `e_n` acts as the identity on the `𝒪_X`-module `F`. -/
-public def ActsAsOne (n : ℤ) (F : Mod X.sheaf) : Prop :=
+public def ActsAsOne (n : ℤ) (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) : Prop :=
   ∀ (U : (Opens X.carrier)ᵒᵖ) (m : F.val.obj U), ringSec (U := U) (globalRes (E.e n) U.unop) • m = m
 
 section ActsAsOne
 
-variable {E} {n : ℤ} {F : Mod X.sheaf} (hF : E.ActsAsOne n F)
+variable {E} {n : ℤ} {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf} (hF : E.ActsAsOne n F)
 
 /-- The module structure over the corner `e_n 𝒪_X(U)` of the sections of a module on which `e_n`
 acts as the identity. -/
@@ -489,7 +489,7 @@ public theorem productDecomposition_proj_app_val (n : ℤ) (U : (Opens X.carrier
 
 section ActsAsOne
 
-variable {E} {n : ℤ} {F : Mod X.sheaf} (hF : E.ActsAsOne n F)
+variable {E} {n : ℤ} {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf} (hF : E.ActsAsOne n F)
 
 include hF in
 /-- On a module on which `e_n` acts as the identity, `(e_n r) • m = r • m`. -/
@@ -523,7 +523,7 @@ end ActsAsOne
 
 section Invertible
 
-variable {E} {n : ℤ} {F : Mod X.sheaf} (hF : E.ActsAsOne n F)
+variable {E} {n : ℤ} {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf} (hF : E.ActsAsOne n F)
 
 /-- **The factor module of `F` is invertible over the `n`-th factor** as soon as `F` is locally
 freely generated over the corner rings by one section. -/

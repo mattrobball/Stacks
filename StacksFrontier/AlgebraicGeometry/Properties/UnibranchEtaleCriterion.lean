@@ -35,9 +35,11 @@ set of subsets.
 * [Stacks Project, Tag 0CB4](https://stacks.math.columbia.edu/tag/0CB4)
 -/
 
+namespace Stacks
 public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,7 +69,7 @@ lemma one_le_encard_irreducibleComponentsThrough {T : Type*} [TopologicalSpace T
 elementary étale neighbourhood of that point has exactly one irreducible component passing
 through its distinguished point. -/
 @[stacks 0CB4 "unibranch_iff"]
-theorem isUnibranchAt_iff_existsUnique_irreducibleComponent (X : Scheme.{u}) (x : X) :
+theorem isUnibranchAt_iff_existsUnique_irreducibleComponent (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     IsUnibranchAt X x ↔
       ∀ U : EtaleNeighborhood X x, U.IsElementary →
         ∃! Z : irreducibleComponents U.scheme, U.point ∈ (Z : Set U.scheme) := by
@@ -87,7 +89,7 @@ distinguished point. -/
   ega "IV 7.9.10" "more general",
   sga "3 X 5.14.0" "partial"]
 theorem isGeometricallyUnibranchAt_iff_existsUnique_irreducibleComponent
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     IsGeometricallyUnibranchAt X x ↔
       ∀ U : EtaleNeighborhood X x,
         ∃! Z : irreducibleComponents U.scheme, U.point ∈ (Z : Set U.scheme) := by
@@ -102,3 +104,4 @@ theorem isGeometricallyUnibranchAt_iff_existsUnique_irreducibleComponent
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,17 +53,19 @@ identifications of the columns and the slices are therefore `rfl`, and are state
 rather than as isomorphisms so that no transport is needed downstream.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable (C : Type*) [Category* C] [Preadditive C] {I₁ I₂ : Type*}
   (c₁ : ComplexShape I₁) (c₂ : ComplexShape I₂)
 
 /-- Exchanging the two directions of a bicomplex is an additive functor. -/
-instance flipFunctor_additive : (flipFunctor C c₁ c₂).Additive where
+instance flipFunctor_additive : (HomologicalComplex₂.flipFunctor C c₁ c₂).Additive where
   map_add := by intros; ext; rfl
 
 end HomologicalComplex₂
@@ -146,3 +148,4 @@ end
 end HomologicalComplex₃
 
 end
+end Stacks

@@ -52,13 +52,15 @@ proved here, and the registration is one application of this theorem once that t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A colimit cocone `L` stays a colimit after a functor `G` followed by a functor `P` with
 `G ⋙ P ≅ 𝟭`, read through the same functors `ι₁ ⋙ ι₂`. -/
@@ -82,11 +84,11 @@ theorem exists_directed_limit_of_isAffineHom_of_noetherianApproximation
     (hf : IsAffineHom B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
       (D : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
       (t : D ⟶ (Functor.const Iᵒᵖ).obj Y) (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
@@ -144,7 +146,7 @@ theorem exists_directed_limit_of_isAffineHom_of_noetherianApproximation
         rw [← Functor.map_comp, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]))
   have : IsFiltered I := inferInstance
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   have hw : ∀ {U V : AffineOver B S hS Y'} (g : U ⟶ V),
       g.hom.left.hom ≫ V.obj.hom.hom = U.obj.hom.hom := fun g => by
     have h := congrArg (fun k => k.hom) (Over.w g.hom)
@@ -175,3 +177,4 @@ theorem exists_directed_limit_of_isAffineHom_of_noetherianApproximation
   · exact hw (cu.π.app i)
 
 end AlgebraicGeometry.Space
+end Stacks

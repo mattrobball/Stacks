@@ -149,7 +149,7 @@ theorem exists_stalkCompletionAlgEquiv_of_etale
   have : IsLocalHom (algebraMap A B) := inferInstanceAs (IsLocalHom (g.stalkMap y).hom)
   have hmax : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) =
       IsLocalRing.maximalIdeal B := by
-    apply map_maximalIdeal_eq_of_etale_fibers
+    apply AlgebraicGeometry.map_maximalIdeal_eq_of_etale_fibers
     intro z
     infer_instance
   obtain ⟨e, heA, heK⟩ := exists_adicCompletionRingEquiv_of_flat (K := K)
@@ -232,7 +232,7 @@ theorem residueFieldMap_bijective_of_etale_closed
   let _ : Algebra (X.residueField (g y)) (Y.residueField y) :=
     (g.residueFieldMap y).hom.toAlgebra
   have hfinite : Module.Finite (X.residueField (g y)) (Y.residueField y) :=
-    finite_residueField_of_etale_fibers g (fun _ => inferInstance) y
+    AlgebraicGeometry.finite_residueField_of_etale_fibers g (fun _ => inferInstance) y
   have : IsAlgClosed (IsLocalRing.ResidueField (X.presheaf.stalk (g y))) :=
     .of_ringEquiv K _ (residueFieldIsoBase pX (g y) hx).commRingCatIsoToRingEquiv.symm
   have hmapFinite : (IsLocalRing.ResidueField.map (g.stalkMap y).hom).Finite := hfinite

@@ -70,19 +70,21 @@ Stacks 03F3.
 * [Stacks Project, Tag 0H10](https://stacks.math.columbia.edu/tag/0H10)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **`Lg_!` on the flat-fppf site is computed degreewise on a bounded above complex of direct
@@ -141,10 +143,11 @@ def derivedSectionsRestrictionIsoOfFlatObject
 end AlgebraicGeometry.Stack.FlatFppf
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **`Lg_!` on the lisse-étale site is computed degreewise on a bounded above complex of direct
@@ -239,3 +242,4 @@ def derivedSectionsRestrictionIso (x : LisseEtale.{u, w} B S hS 𝒳) :
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

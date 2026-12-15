@@ -56,16 +56,18 @@ instances of Stacks 03YK appear because its definition carries them.
 * [Stacks Project, Tag 045A](https://stacks.math.columbia.edu/tag/045A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek Opposite
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The scheme-valued point of `S_G` named by a scheme-valued point of `G`.** A point
 `ξ : h_U ⟶ G` of a presheaf `G` on the big fppf site of `S` sends an object `τ` of the big fppf
@@ -78,7 +80,7 @@ fppf site of `S` at `U`, of `CategoryTheory.PresheafOfCategories.sliceToElements
 1-morphism of categories of elements induced by `ξ`. -/
 def pointOfSchemePoint (U : BigFppfOver B S hS) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (ξ : yoneda.obj U ⟶ G) :
-    BigFppfOver B U.left.obj U.left.property ⥤ (presheafOfCategories (G ⋙ typeToCat)).obj :=
+    BigFppfOver B U.left.obj U.left.property ⥤ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj :=
   Over.iteratedSliceBackward U ⋙ sliceToElements U ⋙ elementsMap ξ
 
 /-- `AlgebraicGeometry.Stack.pointOfSchemePoint` is a scheme-valued point: it lies over
@@ -116,12 +118,12 @@ theorem prop_pullback_iff_prop_representative
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : Space.IsRepresentableByAlgebraicSpaces B S hS a)
     (U : BigFppfOver B S hS)
-    (y : BigFppfOver B U.left.obj U.left.property ⥤ (presheafOfCategories (G ⋙ typeToCat)).obj)
+    (y : BigFppfOver B U.left.obj U.left.property ⥤ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
     (hy : y ⋙ discreteProjection G = Over.map U.hom)
     (H : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hH : IsAlgebraicSpace B U.left.obj U.left.property H)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (discreteProjection F) (discreteProjection G) y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (discreteProjection F) (discreteProjection G) y
         (elementsMap a)) (discreteProjection H))
     (ξ : yoneda.obj (Over.mk U.hom) ⟶ G)
     (hξ : ∀ τ : BigFppfOver B U.left.obj U.left.property,
@@ -157,3 +159,4 @@ theorem prop_pullback_iff_prop_representative
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

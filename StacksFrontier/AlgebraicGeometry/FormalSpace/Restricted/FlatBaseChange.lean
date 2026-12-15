@@ -95,17 +95,19 @@ countably indexed hypotheses of the Stacks 0GC7 leg below are those of that tag.
 * [Stacks Project, Tag 0GCE](https://stacks.math.columbia.edu/tag/0GCE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A Noetherian adic topological ring is weakly admissible with a countable fundamental system
 of open ideals: the powers of an ideal of definition are a countable basis of neighbourhoods of
@@ -222,3 +224,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_isFlatAdicOfFiniteTypeHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

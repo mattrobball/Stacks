@@ -30,15 +30,17 @@ comparison is an open immersion with dense — in fact full — image, hence an 
 * [Stacks Project, Section 03SF](https://stacks.math.columbia.edu/tag/03SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
 
 /-- The action of `Aut A` on a finite étale cover `A` through inverses, as a monoid map from the
 opposite group. -/
@@ -85,13 +87,13 @@ private theorem agreeLocus_ι_fst_comp_pullback_section :
 
 include hf hs₁ hs₂ in
 /-- The graph `s = (id, f)` of an endomorphism of the unramified `A ⟶ X` is an open immersion. -/
-private theorem isOpenImmersion_of_pullback_section : IsOpenImmersion s := by
+private theorem isOpenImmersion_of_pullback_section : AlgebraicGeometry.IsOpenImmersion s := by
   let O := Scheme.Hom.agreeLocus A.hom (pullback.fst A.hom A.hom ≫ f)
     (pullback.snd A.hom A.hom) hf
-  let l : A.left ⟶ O := IsOpenImmersion.lift O.ι s (by
-    simpa only [Scheme.Opens.range_ι] using
+  let l : A.left ⟶ O := AlgebraicGeometry.IsOpenImmersion.lift O.ι s (by
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using
       range_subset_agreeLocus_of_pullback_section A hf hs₁ hs₂)
-  have hl : l ≫ O.ι = s := IsOpenImmersion.lift_fac _ _ _
+  have hl : l ≫ O.ι = s := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have : IsIso l := ⟨⟨O.ι ≫ pullback.fst A.hom A.hom, by rw [← Category.assoc, hl, hs₁], by
     rw [← cancel_mono O.ι, Category.assoc, hl,
       agreeLocus_ι_fst_comp_pullback_section A hf hs₁ hs₂, Category.id_comp]⟩⟩
@@ -105,14 +107,14 @@ private theorem range_eq_agreeLocus_of_pullback_section :
       (pullback.snd A.hom A.hom) hf : Set (pullback A.hom A.hom).carrier) := by
   refine (range_subset_agreeLocus_of_pullback_section A hf hs₁ hs₂).antisymm fun z hz => ?_
   obtain ⟨w, rfl⟩ : z ∈ Set.range (Scheme.Hom.agreeLocus A.hom _ _ hf).ι.base := by
-    simpa only [Scheme.Opens.range_ι] using hz
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hz
   refine ⟨((Scheme.Hom.agreeLocus A.hom _ _ hf).ι ≫ pullback.fst A.hom A.hom).base w, ?_⟩
-  rw [← Scheme.Hom.comp_apply, agreeLocus_ι_fst_comp_pullback_section A hf hs₁ hs₂]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, agreeLocus_ι_fst_comp_pullback_section A hf hs₁ hs₂]
 
 end PullbackSection
 
 /-- Two automorphisms of a connected finite étale cover whose agreement loci meet are equal. -/
-private theorem eq_of_mem_agreeLocus_aut (A : FiniteEtaleOver X) [IsConnected A] {σ τ : Aut A}
+private theorem eq_of_mem_agreeLocus_aut (A : FiniteEtaleOver X) [PreGaloisCategory.IsConnected A] {σ τ : Aut A}
     (hσ : (pullback.fst A.hom A.hom ≫ σ.asIso.hom.left) ≫ A.hom = pullback.snd A.hom A.hom ≫ A.hom)
     (hτ : (pullback.fst A.hom A.hom ≫ τ.asIso.hom.left) ≫ A.hom = pullback.snd A.hom A.hom ≫ A.hom)
     {z : (pullback A.hom A.hom).carrier} (hzσ : z ∈ Scheme.Hom.agreeLocus A.hom _ _ hσ)
@@ -121,9 +123,9 @@ private theorem eq_of_mem_agreeLocus_aut (A : FiniteEtaleOver X) [IsConnected A]
   let O₂ := Scheme.Hom.agreeLocus A.hom _ _ hτ
   let V : (pullback A.hom A.hom).Opens := O₁ ⊓ O₂
   have : Nonempty V := ⟨⟨z, hzσ, hzτ⟩⟩
-  let j₁ : (V : Scheme.{u}) ⟶ O₁ := (pullback A.hom A.hom).homOfLE inf_le_left
-  let j₂ : (V : Scheme.{u}) ⟶ O₂ := (pullback A.hom A.hom).homOfLE inf_le_right
-  have hj : j₁ ≫ O₁.ι = j₂ ≫ O₂.ι := by simp only [j₁, j₂, Scheme.homOfLE_ι]
+  let j₁ : (V : AlgebraicGeometry.Scheme.{u}) ⟶ O₁ := (pullback A.hom A.hom).homOfLE inf_le_left
+  let j₂ : (V : AlgebraicGeometry.Scheme.{u}) ⟶ O₂ := (pullback A.hom A.hom).homOfLE inf_le_right
+  have hj : j₁ ≫ O₁.ι = j₂ ≫ O₂.ι := by simp only [j₁, j₂, AlgebraicGeometry.Scheme.homOfLE_ι]
   have h₁ := congrArg (j₁ ≫ ·) (Scheme.Hom.agreeLocus_ι_comp A.hom _ _ hσ)
   have h₂ := congrArg (j₂ ≫ ·) (Scheme.Hom.agreeLocus_ι_comp A.hom _ _ hτ)
   simp only [← Category.assoc] at h₁ h₂
@@ -132,7 +134,7 @@ private theorem eq_of_mem_agreeLocus_aut (A : FiniteEtaleOver X) [IsConnected A]
     (by simpa only [Category.assoc] using h₁.trans h₂.symm)
 
 /-- **The comparison map of a Galois object is an isomorphism.** -/
-theorem isIso_galoisCoverComparison_of_isGalois (A : FiniteEtaleOver X) [IsGalois A] :
+theorem isIso_galoisCoverComparison_of_isGalois (A : FiniteEtaleOver X) [PreGaloisCategory.IsGalois A] :
     IsIso (Stacks.Descent.galoisCoverComparison A.hom
       (((MorphismProperty.Over.forget finiteEtale ⊤ X).mapAut A).comp (autInvAction A))) := by
   let p₁ := pullback.fst A.hom A.hom
@@ -145,14 +147,14 @@ theorem isIso_galoisCoverComparison_of_isGalois (A : FiniteEtaleOver X) [IsGaloi
   have hs₁ : ∀ σ, s σ ≫ p₁ = 𝟙 _ := fun σ => pullback.lift_fst _ _ _
   have hs₂ : ∀ σ, s σ ≫ p₂ = (σ⁻¹).asIso.hom.left := fun σ => pullback.lift_snd _ _ _
   have hrange (σ : Aut A) := range_eq_agreeLocus_of_pullback_section A (hO σ) (hs₁ σ) (hs₂ σ)
-  have : ∀ σ, IsOpenImmersion (s σ) := fun σ =>
+  have : ∀ σ, AlgebraicGeometry.IsOpenImmersion (s σ) := fun σ =>
     isOpenImmersion_of_pullback_section A (hO σ) (hs₁ σ) (hs₂ σ)
-  have hdisj : Pairwise (Function.onFun Disjoint fun σ => Set.range (s σ).base) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint fun σ => Set.range (s σ).base) := by
     intro σ τ hστ
     change Disjoint (Set.range (s σ).base) (Set.range (s τ).base)
     rw [hrange σ, hrange τ, Set.disjoint_left]
     exact fun z hzσ hzτ => hστ (inv_injective (eq_of_mem_agreeLocus_aut A (hO σ) (hO τ) hzσ hzτ))
-  have hsurj : Function.Surjective (Sigma.desc s).base := by
+  have hsurj : Function.Surjective (Limits.Sigma.desc s).base := by
     intro z
     obtain ⟨τ, h, hz⟩ := exists_aut_mem_agreeLocus p₁ p₂ pullback.condition z
     obtain ⟨y, hy⟩ : z ∈ Set.range (s τ⁻¹).base := by
@@ -160,14 +162,14 @@ theorem isIso_galoisCoverComparison_of_isGalois (A : FiniteEtaleOver X) [IsGaloi
       simp only [inv_inv]
       exact hz
     exact ⟨(Sigma.ι (fun _ : Aut A => A.left) τ⁻¹).base y, by
-      rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hy]⟩
-  change IsIso (Sigma.desc s)
-  rw [isIso_iff_isOpenImmersion_and_surjective]
-  exact ⟨isOpenImmersion_sigmaDesc _ s hdisj, ⟨hsurj⟩⟩
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hy]⟩
+  change IsIso (Limits.Sigma.desc s)
+  rw [AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective]
+  exact ⟨AlgebraicGeometry.isOpenImmersion_sigmaDesc _ s hdisj, ⟨hsurj⟩⟩
 
 /-- **A Galois object of `FÉt_X` is a finite étale Galois cover with group its automorphism
 group**, acting through inverses. -/
-def FiniteEtaleGaloisCover.ofIsGalois (A : FiniteEtaleOver X) [IsGalois A] :
+def FiniteEtaleGaloisCover.ofIsGalois (A : FiniteEtaleOver X) [PreGaloisCategory.IsGalois A] :
     FiniteEtaleGaloisCover X (Aut A) where
   obj := A
   connected := connectedSpace_left_of_isConnected A inferInstance
@@ -177,3 +179,4 @@ def FiniteEtaleGaloisCover.ofIsGalois (A : FiniteEtaleOver X) [IsGalois A] :
 end AlgebraicGeometry
 
 end
+end Stacks

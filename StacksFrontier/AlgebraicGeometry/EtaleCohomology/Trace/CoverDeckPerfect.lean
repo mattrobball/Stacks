@@ -35,11 +35,11 @@ and the last is `ℤ/ℓⁿ` in degree zero.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius Stacks.ZModPrimePower Stacks.InverseSystem CategoryTheory.FilteredDerived
+open Stacks.Frobenius Stacks.ZModPrimePower Stacks.InverseSystem _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u r
 
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
@@ -52,7 +52,7 @@ variable (ℓ n : ℕ) [Fact ℓ.Prime] [NeZero n]
 omit [NeZero n] in
 /-- The constant sheaf `(ℤ/ℓⁿ)_X` with value the free module of rank one is flat. -/
 theorem powExact_constantSheaf_zmod (X : Scheme.{u}) :
-    PowExact ℓ n ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod (ℓ ^ n)))).obj
+    CategoryTheory.Abelian.PowExact ℓ n ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod (ℓ ^ n)))).obj
       (ModuleCat.of (ZMod (ℓ ^ n)) (ULift.{u + 1} (ZMod (ℓ ^ n))))) := by
   let M := ModuleCat.of (ZMod (ℓ ^ n)) (ULift.{u + 1} (ZMod (ℓ ^ n)))
   have hM : (ℓ ^ n) • 𝟙 M = 0 := by
@@ -63,14 +63,14 @@ theorem powExact_constantSheaf_zmod (X : Scheme.{u}) :
     (isPowExact_finsupp (Unit)).of_addEquiv
       ((Finsupp.uniqueLinearEquiv (ZMod (ℓ ^ n)) (ZMod (ℓ ^ n)) ()).toAddEquiv.trans
         AddEquiv.ulift.symm)
-  exact PowExact.map _ hM (powExact_of_isPowExact hM')
+  exact CategoryTheory.Abelian.PowExact.map _ hM (powExact_of_isPowExact hM')
 
 section
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 /-- **The constant sheaf `Λ_X` is constructible** on a quasi-compact quasi-separated member of a
 big étale site: it is `j_!Λ` for `j` the identity (Stacks 03S8). -/
-theorem isBigSiteConstructibleEtaleModule_constantSheaf (B : BigEtaleSite.{u}) (X : B.Scheme)
+theorem isBigSiteConstructibleEtaleModule_constantSheaf (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (Λ : Type r) [CommRing Λ]
     [IsNoetherianRing Λ] :
     IsBigSiteConstructibleEtaleModule.{u, r} B X Λ ((constantSheaf X.obj.smallEtaleTopology
@@ -87,7 +87,7 @@ dimension at most one over a finite field. -/
 private theorem isPerfect_compactSupportFrobeniusCohomology_constantSheaf {k : Type u} [Field k]
     [Finite k] {V : Scheme.{u}} [CompactSpace V] [QuasiSeparatedSpace V] (f : V ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (J : CompactificationOf (Over.mk f)) (hdim : topologicalKrullDim V ≤ 1) (kbar : Type u)
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hdim : topologicalKrullDim V ≤ 1) (kbar : Type u)
     [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) f J kbar
@@ -95,8 +95,8 @@ private theorem isPerfect_compactSupportFrobeniusCohomology_constantSheaf {k : T
           ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} (ZMod (ℓ ^ n)))).obj
             (ModuleCat.of (ZMod (ℓ ^ n)) (ULift.{u + 1} (ZMod (ℓ ^ n))))),
           CochainComplex.plus_singleFunctor_obj _⟩)) := by
-  let B := BigEtaleSite.containing V
-  let X := B.obj V (BigEtaleSite.contains_containing V)
+  let B := AlgebraicGeometry.BigEtaleSite.containing V
+  let X := B.obj V (AlgebraicGeometry.BigEtaleSite.contains_containing V)
   have : CompactSpace X.obj := inferInstanceAs (CompactSpace V)
   have : QuasiSeparatedSpace X.obj := inferInstanceAs (QuasiSeparatedSpace V)
   exact isPerfect_compactSupportFrobeniusCohomology_single_of_powExact_of_topologicalKrullDim_le_one
@@ -119,7 +119,7 @@ theorem isPerfect_selfMapCohomology_etaleModuleConstantComplex_zmod {k : Type u}
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
   have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
   have hP := isPerfect_compactSupportFrobeniusCohomology_constantSheaf ℓ n Y.hom
-    (CompactificationOf.ofProper Y.hom) hdim kbar
+    (AlgebraicGeometry.CompactificationOf.ofProper Y.hom) hdim kbar
   let F := (constantSheaf Y.left.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M
   let fst := pullback.fst Y.hom (specAlgebraMap k kbar)
   let snd := pullback.snd Y.hom (specAlgebraMap k kbar)
@@ -164,10 +164,10 @@ theorem isPerfect_extensionByZeroConstantComplex_zmod {k : Type u} [Field k] [Fi
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
   have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
   have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
-  have : IsNoetherian Y.left := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y.left := ⟨⟩
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace (jV ≫ Y.hom)
   have : QuasiSeparatedSpace V := quasiSeparatedSpace_of_quasiSeparated (jV ≫ Y.hom)
-  let jY : CompactificationOf (Over.mk (jV ≫ Y.hom)) :=
+  let jY : AlgebraicGeometry.CompactificationOf (Over.mk (jV ≫ Y.hom)) :=
     ⟨StructuredArrow.mk (Y := Over.mk Y.hom)
       (Over.homMk (U := Over.mk (jV ≫ Y.hom)) (V := Over.mk Y.hom) jV rfl),
       ⟨inferInstanceAs (IsOpenImmersion jV), inferInstanceAs (IsProper Y.hom)⟩⟩
@@ -231,9 +231,9 @@ end Constant
 section CoverDeck
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U : Scheme.{u}} {H : Type} [Group H]
-  [Fintype H] {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU]
-  (J : CompactificationOf (Over.mk pU))
-  (G : EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
+  [Fintype H] {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
   [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
@@ -256,13 +256,13 @@ theorem map_perfectDerivedTrace_canonicalCompactSupportFrobenius_regularDescent_
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj G.regularDescentSheaf)))) = 0 := by
   have : NeZero n := ⟨by lia⟩
   have : IsProper (Over.mk J.toBase).hom := inferInstanceAs (IsProper J.toBase)
-  obtain ⟨C⟩ := nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion
     (show J.immersion ≫ (Over.mk J.toBase).hom = pU from Over.w J.obj.hom)
     (G.cover.hom : G.cover.left ⟶ U)
   have : IsProper C.toOver.hom := C.isProper
   have : IsProper C.boundaryOver.hom := inferInstanceAs (IsProper (C.boundaryι ≫ C.q))
   have hdim : topologicalKrullDim C.toOver.left ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one C.q).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one C.q).le
   have hdimW : topologicalKrullDim C.boundaryOver.left ≤ 1 :=
     C.boundaryι.isClosedEmbedding.isInducing.topologicalKrullDim_le.trans hdim
   have hℓ' : (ℓ : kbar) ≠ 0 := by

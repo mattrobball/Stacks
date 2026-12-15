@@ -37,7 +37,7 @@ derived completion along `IΛ̲` is computed in [Stacks, Tag 099M].
 * [Stacks Project, Tag 099N](https://stacks.math.columbia.edu/tag/099N)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
 
 @[expose] public noncomputable section
 
@@ -49,63 +49,63 @@ namespace MorphismOfTopoi
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   {D : Type u} [Category.{u} D] {K : GrothendieckTopology D} (Λ : Type u) [CommRing Λ]
-  (f : MorphismOfTopoi (Sheaf K (Type u)) (Sheaf J (Type u)))
+  (f : Stacks.MorphismOfTopoi (Sheaf K (Type u)) (Sheaf J (Type u)))
 
 /-- **The structure map of `MorphismOfTopoi.constantRingedToposHom` carries `a̲` to `a̲`**, as
 global sections. -/
-theorem pullbackTerminalSection_constantSectionHom (a : Λ) :
+theorem _root_.Stacks.MorphismOfTopoi.pullbackTerminalSection_constantSectionHom (a : Λ) :
     Stacks.Sheaves.RingedToposModules.pullbackTerminalSection
-        (constantRingedToposHom Λ f).toModulesHom (RingedSite.constantSectionHom J Λ a) =
-      RingedSite.constantSectionHom K Λ a := by
+        (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom (Stacks.AlgebraicGeometry.RingedSite.constantSectionHom J Λ a) =
+      Stacks.AlgebraicGeometry.RingedSite.constantSectionHom K Λ a := by
   change f.inverseImageTerminalIso.inv ≫
-    (f.inverseImage.map (RingedSite.constantSectionHom J Λ a) ≫
+    (f.inverseImage.map (Stacks.AlgebraicGeometry.RingedSite.constantSectionHom J Λ a) ≫
       (sheafCompose K (forget RingCat.{u})).map
-        (constantRingedToposHom Λ f).fSharpInverseImageRing) = _
-  rw [map_constantSectionHom_comp_fSharpInverseImageRing, Iso.inv_hom_id_assoc]
+        (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).fSharpInverseImageRing) = _
+  rw [Stacks.MorphismOfTopoi.map_constantSectionHom_comp_fSharpInverseImageRing, Iso.inv_hom_id_assoc]
 
 /-- **The pullback carries multiplication by `a̲` to multiplication by `a̲`**, under the
 identification `f^*Λ̲ ≅ Λ̲`. -/
-theorem pullbackModules_map_constantScalar (a : Λ) :
-    (constantRingedToposHom Λ f).toModulesHom.pullbackModules.map
-        ((Stacks.SheafOfModules.globalSectionToEnd _ (RingedSite.constantSection J Λ a)).asHom.app
+theorem _root_.Stacks.MorphismOfTopoi.pullbackModules_map_constantScalar (a : Λ) :
+    (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules.map
+        ((Stacks.SheafOfModules.globalSectionToEnd _ (Stacks.AlgebraicGeometry.RingedSite.constantSection J Λ a)).asHom.app
           (SheafOfModules.unit _)) ≫
         (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
-          (constantRingedToposHom Λ f).toModulesHom).inv =
+          (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom).inv =
       (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
-          (constantRingedToposHom Λ f).toModulesHom).inv ≫
-        (Stacks.SheafOfModules.globalSectionToEnd _ (RingedSite.constantSection K Λ a)).asHom.app
+          (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom).inv ≫
+        (Stacks.SheafOfModules.globalSectionToEnd _ (Stacks.AlgebraicGeometry.RingedSite.constantSection K Λ a)).asHom.app
           (SheafOfModules.unit _) := by
   have h := Stacks.Sheaves.RingedToposModules.pullbackModules_map_globalSectionToEnd_unit
-    (constantRingedToposHom Λ f).toModulesHom (RingedSite.constantSectionHom J Λ a)
-  rw [pullbackTerminalSection_constantSectionHom] at h
+    (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom (Stacks.AlgebraicGeometry.RingedSite.constantSectionHom J Λ a)
+  rw [Stacks.MorphismOfTopoi.pullbackTerminalSection_constantSectionHom] at h
   exact h
 
 /-- The functor `M ↦ f^*M̲` from `Λ`-modules to sheaves of `Λ̲`-modules on `𝒟`. -/
-abbrev constantPullbackFunctor :
+abbrev _root_.Stacks.MorphismOfTopoi.constantPullbackFunctor :
     ModuleCat.{u} Λ ⥤ SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant K Λ).O) :=
-  RingedSite.constantModuleFunctor J Λ ⋙ (constantRingedToposHom Λ f).toModulesHom.pullbackModules
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant K Λ).O) :=
+  Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ ⋙ (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules
 
 /-- The pullback of sheaves of modules along `MorphismOfTopoi.constantRingedToposHom` is
 additive. -/
-theorem additive_constantRingedToposHom_pullbackModules :
-    (constantRingedToposHom Λ f).toModulesHom.pullbackModules.Additive :=
-  RingedToposHom.pullbackModules_additive (constantRingedToposHom Λ f)
+theorem _root_.Stacks.MorphismOfTopoi.additive_constantRingedToposHom_pullbackModules :
+    (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules.Additive :=
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f)
 
-attribute [local instance] MorphismOfTopoi.additive_constantRingedToposHom_pullbackModules
+attribute [local instance] Stacks.MorphismOfTopoi.additive_constantRingedToposHom_pullbackModules
 
 /-- **`f^*Λ̲ ≅ Λ̲`**, read as constant sheaves of modules on `Λ`. -/
-def constantPullbackUnitIso :
-    (constantPullbackFunctor Λ f).obj (ModuleCat.of Λ Λ) ≅
-      (RingedSite.constantModuleFunctor K Λ).obj (ModuleCat.of Λ Λ) :=
-  (constantRingedToposHom Λ f).toModulesHom.pullbackModules.mapIso
-      (RingedSite.constantModuleFunctorUnitIso J Λ) ≪≫
+def _root_.Stacks.MorphismOfTopoi.constantPullbackUnitIso :
+    (Stacks.MorphismOfTopoi.constantPullbackFunctor Λ f).obj (ModuleCat.of Λ Λ) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ).obj (ModuleCat.of Λ Λ) :=
+  (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules.mapIso
+      (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctorUnitIso J Λ) ≪≫
     (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
-      (constantRingedToposHom Λ f).toModulesHom).symm ≪≫
-    (RingedSite.constantModuleFunctorUnitIso K Λ).symm
+      (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom).symm ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctorUnitIso K Λ).symm
 
 /-- Every endomorphism of the `Λ`-module `Λ` is multiplication by its value at `1`. -/
-theorem _root_.ModuleCat.self_hom_eq_smul_id (φ : ModuleCat.of Λ Λ ⟶ ModuleCat.of Λ Λ) :
+theorem _root_.Stacks.ModuleCat.self_hom_eq_smul_id (φ : ModuleCat.of Λ Λ ⟶ ModuleCat.of Λ Λ) :
     φ = (φ.hom (1 : Λ)) • 𝟙 (ModuleCat.of Λ Λ) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   change φ.hom x = φ.hom 1 • x
@@ -113,65 +113,65 @@ theorem _root_.ModuleCat.self_hom_eq_smul_id (φ : ModuleCat.of Λ Λ ⟶ Module
 
 /-- **`f^*Λ̲ ≅ Λ̲` is compatible with the action of `Λ`**: it intertwines the two images of every
 endomorphism of the `Λ`-module `Λ`. -/
-theorem constantPullbackUnitIso_naturality (φ : ModuleCat.of Λ Λ ⟶ ModuleCat.of Λ Λ) :
-    (constantPullbackFunctor Λ f).map φ ≫ (constantPullbackUnitIso Λ f).hom =
-      (constantPullbackUnitIso Λ f).hom ≫ (RingedSite.constantModuleFunctor K Λ).map φ := by
-  rw [ModuleCat.self_hom_eq_smul_id Λ φ]
+theorem _root_.Stacks.MorphismOfTopoi.constantPullbackUnitIso_naturality (φ : ModuleCat.of Λ Λ ⟶ ModuleCat.of Λ Λ) :
+    (Stacks.MorphismOfTopoi.constantPullbackFunctor Λ f).map φ ≫ (Stacks.MorphismOfTopoi.constantPullbackUnitIso Λ f).hom =
+      (Stacks.MorphismOfTopoi.constantPullbackUnitIso Λ f).hom ≫ (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ).map φ := by
+  rw [Stacks.ModuleCat.self_hom_eq_smul_id Λ φ]
   set a := φ.hom 1
-  have hC := RingedSite.constantModuleFunctor_map_smul_unitIso J Λ a
-  have hD := RingedSite.constantModuleFunctor_map_smul_unitIso K Λ a
-  have hD' : (RingedSite.constantModuleFunctorUnitIso K Λ).inv ≫
-      (RingedSite.constantModuleFunctor K Λ).map (a • 𝟙 (ModuleCat.of Λ Λ)) =
-      (Stacks.SheafOfModules.globalSectionToEnd _ (RingedSite.constantSection K Λ a)).asHom.app
-          (SheafOfModules.unit _) ≫ (RingedSite.constantModuleFunctorUnitIso K Λ).inv := by
+  have hC := Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor_map_smul_unitIso J Λ a
+  have hD := Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor_map_smul_unitIso K Λ a
+  have hD' : (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctorUnitIso K Λ).inv ≫
+      (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ).map (a • 𝟙 (ModuleCat.of Λ Λ)) =
+      (Stacks.SheafOfModules.globalSectionToEnd _ (Stacks.AlgebraicGeometry.RingedSite.constantSection K Λ a)).asHom.app
+          (SheafOfModules.unit _) ≫ (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctorUnitIso K Λ).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, ← hD, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  simp only [constantPullbackUnitIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
+  simp only [Stacks.MorphismOfTopoi.constantPullbackUnitIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
     Category.assoc, hD']
-  change (constantRingedToposHom Λ f).toModulesHom.pullbackModules.map
-      ((RingedSite.constantModuleFunctor J Λ).map (a • 𝟙 (ModuleCat.of Λ Λ))) ≫ _ = _
+  change (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules.map
+      ((Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).map (a • 𝟙 (ModuleCat.of Λ Λ))) ≫ _ = _
   rw [← Functor.map_comp_assoc, hC, Functor.map_comp_assoc, reassoc_of%
-    pullbackModules_map_constantScalar Λ f a]
+    Stacks.MorphismOfTopoi.pullbackModules_map_constantScalar Λ f a]
 
 variable {r : ℕ} (x : Fin r → Λ)
 
 /-- **The pullback of the constant Koszul complex**: `f^*K(Λ, x^{n+1})̲ ≅ K(Λ, x^{n+1})̲`,
 degreewise the comparison of the finite sums of copies of `Λ̲` given by the exterior bases. -/
-def constantKoszulPullbackIso (n : ℕ) :
-    ((constantPullbackFunctor Λ f).mapHomologicalComplex _).obj
-        (RingedSite.ringKoszulComplex x n) ≅
-      ((RingedSite.constantModuleFunctor K Λ).mapHomologicalComplex _).obj
-        (RingedSite.ringKoszulComplex x n) :=
-  Functor.mapHomologicalComplexIsoOfSummands (constantPullbackUnitIso Λ f)
-    (constantPullbackUnitIso_naturality Λ f) (RingedSite.ringKoszulComplex x n)
-    (fun j => AlternatingCech.Idx r (-j)) (fun _ S => RingedSite.ringKoszulCoord x n S)
-    (fun _ => Functor.summandsOfIsIsoPiLift (fun S => RingedSite.ringKoszulCoord x n S))
-    (fun _ => Functor.sum_comp_summandsOfIsIsoPiLift _)
+def _root_.Stacks.MorphismOfTopoi.constantKoszulPullbackIso (n : ℕ) :
+    ((Stacks.MorphismOfTopoi.constantPullbackFunctor Λ f).mapHomologicalComplex _).obj
+        (Stacks.AlgebraicGeometry.RingedSite.ringKoszulComplex x n) ≅
+      ((Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ).mapHomologicalComplex _).obj
+        (Stacks.AlgebraicGeometry.RingedSite.ringKoszulComplex x n) :=
+  Stacks.CategoryTheory.Functor.mapHomologicalComplexIsoOfSummands (Stacks.MorphismOfTopoi.constantPullbackUnitIso Λ f)
+    (Stacks.MorphismOfTopoi.constantPullbackUnitIso_naturality Λ f) (Stacks.AlgebraicGeometry.RingedSite.ringKoszulComplex x n)
+    (fun j => Stacks.CategoryTheory.AlternatingCech.Idx r (-j)) (fun _ S => Stacks.AlgebraicGeometry.RingedSite.ringKoszulCoord x n S)
+    (fun _ => Stacks.CategoryTheory.Functor.summandsOfIsIsoPiLift (fun S => Stacks.AlgebraicGeometry.RingedSite.ringKoszulCoord x n S))
+    (fun _ => Stacks.CategoryTheory.Functor.sum_comp_summandsOfIsIsoPiLift _)
 
 /-- **The pullback of the tower of constant Koszul complexes is the tower of constant Koszul
 complexes**, naturally in the exponent. -/
-def constantKoszulPullbackSystemIso :
-    RingedSite.ringKoszulSystem x ⋙ (constantPullbackFunctor Λ f).mapHomologicalComplex _ ≅
-      RingedSite.ringKoszulSystem x ⋙
-        (RingedSite.constantModuleFunctor K Λ).mapHomologicalComplex _ :=
-  NatIso.ofComponents (fun n => constantKoszulPullbackIso Λ f x n.unop) (fun _ =>
-    Functor.mapHomologicalComplexIsoOfSummands_hom_naturality (constantPullbackUnitIso Λ f)
-      (constantPullbackUnitIso_naturality Λ f) _ _ _ _ _ _ _ _ _ _ _)
+def _root_.Stacks.MorphismOfTopoi.constantKoszulPullbackSystemIso :
+    Stacks.AlgebraicGeometry.RingedSite.ringKoszulSystem x ⋙ (Stacks.MorphismOfTopoi.constantPullbackFunctor Λ f).mapHomologicalComplex _ ≅
+      Stacks.AlgebraicGeometry.RingedSite.ringKoszulSystem x ⋙
+        (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ).mapHomologicalComplex _ :=
+  NatIso.ofComponents (fun n => Stacks.MorphismOfTopoi.constantKoszulPullbackIso Λ f x n.unop) (fun _ =>
+    Stacks.CategoryTheory.Functor.mapHomologicalComplexIsoOfSummands_hom_naturality (Stacks.MorphismOfTopoi.constantPullbackUnitIso Λ f)
+      (Stacks.MorphismOfTopoi.constantPullbackUnitIso_naturality Λ f) _ _ _ _ _ _ _ _ _ _ _)
 
 /-- **The pullback of the tower of dual Koszul complexes on the constant site of `𝒞` is the tower
 of dual Koszul complexes on the constant site of `𝒟`**, for the sections `x̲_1, …, x̲_r` on both
 sides. -/
-def koszulPowerDualComplexSystemPullbackIso :
-    RingedSite.koszulPowerDualComplexSystem (RingedSite.constant J Λ)
-        (fun i => RingedSite.constantGlobalSection J Λ (x i)) ⋙
-      (constantRingedToposHom Λ f).toModulesHom.pullbackModules.mapHomologicalComplex _ ≅
-      RingedSite.koszulPowerDualComplexSystem (RingedSite.constant K Λ)
-        (fun i => RingedSite.constantGlobalSection K Λ (x i)) :=
-  Functor.isoWhiskerRight (RingedSite.koszulPowerDualComplexSystemIso J Λ x).symm _ ≪≫
+def _root_.Stacks.MorphismOfTopoi.koszulPowerDualComplexSystemPullbackIso :
+    Stacks.AlgebraicGeometry.RingedSite.koszulPowerDualComplexSystem (Stacks.AlgebraicGeometry.RingedSite.constant J Λ)
+        (fun i => Stacks.AlgebraicGeometry.RingedSite.constantGlobalSection J Λ (x i)) ⋙
+      (Stacks.MorphismOfTopoi.constantRingedToposHom Λ f).toModulesHom.pullbackModules.mapHomologicalComplex _ ≅
+      Stacks.AlgebraicGeometry.RingedSite.koszulPowerDualComplexSystem (Stacks.AlgebraicGeometry.RingedSite.constant K Λ)
+        (fun i => Stacks.AlgebraicGeometry.RingedSite.constantGlobalSection K Λ (x i)) :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSite.koszulPowerDualComplexSystemIso J Λ x).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft (RingedSite.ringKoszulSystem x)
-      (Functor.mapHomologicalComplexCompIso (Iso.refl (constantPullbackFunctor Λ f)) _) ≪≫
-    constantKoszulPullbackSystemIso Λ f x ≪≫ RingedSite.koszulPowerDualComplexSystemIso K Λ x
+    Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.RingedSite.ringKoszulSystem x)
+      (Functor.mapHomologicalComplexCompIso (Iso.refl (Stacks.MorphismOfTopoi.constantPullbackFunctor Λ f)) _) ≪≫
+    Stacks.MorphismOfTopoi.constantKoszulPullbackSystemIso Λ f x ≪≫ Stacks.AlgebraicGeometry.RingedSite.koszulPowerDualComplexSystemIso K Λ x
 
 end MorphismOfTopoi
 

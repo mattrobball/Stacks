@@ -26,10 +26,10 @@ tags.
 
 @[expose] public section
 
-add_to_stacks 0CR5 AlgebraicGeometry.Space.quasicoherentDerivedPushforwardCompCoheratorIso
+add_to_stacks 0CR5 Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPushforwardCompCoheratorIso
 
-add_to_stacks 08FB AlgebraicGeometry.Space.preservesCoproducts_quasicoherentDerivedPushforward
+add_to_stacks 08FB Stacks.AlgebraicGeometry.Space.preservesCoproducts_quasicoherentDerivedPushforward
 
-add_to_stacks 08FA "part (1)" AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj
+add_to_stacks 08FA "part (1)" Stacks.AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj
 
 end

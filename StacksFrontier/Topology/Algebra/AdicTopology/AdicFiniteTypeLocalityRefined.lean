@@ -30,6 +30,7 @@ weakly admissible adic-star rings, and this property is stable under composition
   stable under composition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -37,7 +38,7 @@ namespace TopologicalRing
 universe u
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Adic morphisms of topologically finite type form a local property on weakly admissible
 adic-star rings. -/
@@ -56,3 +57,4 @@ public theorem adicAndFiniteType_propertyIsStableUnderComposition' :
 end TopologicalRing
 
 end
+end Stacks

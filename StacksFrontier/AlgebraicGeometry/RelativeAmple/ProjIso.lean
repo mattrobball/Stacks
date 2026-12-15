@@ -233,7 +233,7 @@ theorem sectionRingEquiv_of (n : ℕ) (a : (directImageAlgebra f L).sectionPiece
 
 /-- **The ring isomorphism `𝒜(V) ≅ Γ_*(f⁻¹V, L|_{f⁻¹V})`, as a homomorphism of graded rings.** -/
 def sectionGradedHom :
-    (directImageAlgebra f L).grading V →+*ᵍ grading (restrictedModule f L V) where
+    (directImageAlgebra f L).grading V →+*ᵍ AmpleFiniteAvoidance.grading (restrictedModule f L V) where
   toRingHom := (sectionRingEquiv f L V).toRingHom
   map_mem := by
     rintro i x ⟨a, rfl⟩
@@ -241,7 +241,7 @@ def sectionGradedHom :
 
 /-- The inverse of `sectionGradedHom`, as a homomorphism of graded rings. -/
 def sectionGradedHomInv :
-    grading (restrictedModule f L V) →+*ᵍ (directImageAlgebra f L).grading V where
+    AmpleFiniteAvoidance.grading (restrictedModule f L V) →+*ᵍ (directImageAlgebra f L).grading V where
   toRingHom := (sectionRingEquiv f L V).symm.toRingHom
   map_mem := by
     rintro i y ⟨b, rfl⟩

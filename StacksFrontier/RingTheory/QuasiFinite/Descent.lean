@@ -43,6 +43,7 @@ in Mathlib and so has to be introduced by hand. Faithful flatness of `κ(p) → 
 * [Stacks Project, Tag 02KO](https://stacks.math.columbia.edu/tag/02KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -75,6 +76,7 @@ lemma RingHom.QuasiFinite.codescendsAlong_faithfullyFlat :
   refine .mk _ RingHom.QuasiFinite.respectsIso fun R S T _ _ _ _ _ h h' ↦ ?_
   rw [RingHom.quasiFinite_algebraMap] at h' ⊢
   rw [RingHom.faithfullyFlat_algebraMap_iff] at h
-  exact .of_quasiFinite_tensorProduct_of_faithfullyFlat S
+  exact Algebra.QuasiFinite.of_quasiFinite_tensorProduct_of_faithfullyFlat S
 
 end
+end Stacks

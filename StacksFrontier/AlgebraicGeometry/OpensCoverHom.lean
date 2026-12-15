@@ -36,6 +36,7 @@ apply to one.
 * [Stacks Project, Tag 01NV](https://stacks.math.columbia.edu/tag/01NV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Morphisms out of a scheme glue along an open covering.** A family of morphisms `g a` out of
 the members of a family of opens covering `T` which agree on the intersections `W a ⊓ W b` is the
@@ -52,7 +54,7 @@ The existence is `AlgebraicGeometry.Scheme.Cover.glueMorphisms`, after
 `AlgebraicGeometry.isPullback_opens_inf` has rewritten the agreement on the intersection of two
 opens as agreement on the chosen fibre product of their inclusions; the uniqueness is
 `AlgebraicGeometry.Scheme.Cover.hom_ext`. -/
-theorem existsUnique_hom_of_opens_cover {T Z : Scheme.{u}} {s : Type*} (W : s → T.Opens)
+theorem existsUnique_hom_of_opens_cover {T Z : AlgebraicGeometry.Scheme.{u}} {s : Type*} (W : s → T.Opens)
     (hW : ∀ x : T, ∃ a, x ∈ W a) (g : ∀ a, (W a).toScheme ⟶ Z)
     (hg : ∀ a b, T.homOfLE (inf_le_left : W a ⊓ W b ≤ W a) ≫ g a =
       T.homOfLE (inf_le_right : W a ⊓ W b ≤ W b) ≫ g b) :
@@ -64,10 +66,11 @@ theorem existsUnique_hom_of_opens_cover {T Z : Scheme.{u}} {s : Type*} (W : s �
     fun f' hf' => 𝒰.hom_ext _ _ fun a => (hf' a).trans (𝒰.ι_glueMorphisms g _ a).symm⟩
   intro a b
   change pullback.fst (W a).ι (W b).ι ≫ g a = pullback.snd (W a).ι (W b).ι ≫ g b
-  rw [← cancel_epi (isPullback_opens_inf (W a) (W b)).isoPullback.hom, ← Category.assoc,
+  rw [← cancel_epi (AlgebraicGeometry.isPullback_opens_inf (W a) (W b)).isoPullback.hom, ← Category.assoc,
     ← Category.assoc, IsPullback.isoPullback_hom_fst, IsPullback.isoPullback_hom_snd]
   exact hg a b
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

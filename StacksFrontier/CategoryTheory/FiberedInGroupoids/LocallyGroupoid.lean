@@ -29,9 +29,10 @@ an isomorphism, hence so is the `2`-morphism. So that `2`-category is locally gr
   underlying functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -50,7 +51,7 @@ theorem BasedFunctor.eq_of_toFunctor_eq {𝒳 𝒴 : BasedCategory.{v₂, u₂} 
 /-- For a category `𝒴` fibred in groupoids over `𝒞`, the category of functors over `𝒞` from a
 category `𝒳` over `𝒞` to `𝒴` is a groupoid. -/
 theorem BasedCategory.isGroupoid_basedFunctor {𝒳 𝒴 : BasedCategory.{v₂, u₂} 𝒞}
-    (h𝒴 : 𝒴.p.IsFiberedInGroupoids) : IsGroupoid (𝒳 ⥤ᵇ 𝒴) where
+    (h𝒴 : (Functor.IsFiberedInGroupoids 𝒴.p)) : IsGroupoid (𝒳 ⥤ᵇ 𝒴) where
   all_isIso {F _} α := by
     have happ : ∀ a : 𝒳.obj, IsIso (α.toNatTrans.app a) := by
       intro a
@@ -101,3 +102,4 @@ end CatFiberedInGroupoids
 end CategoryTheory
 
 end
+end Stacks

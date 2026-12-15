@@ -53,6 +53,7 @@ rejects.
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_represe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 section KFlat
@@ -80,13 +82,13 @@ variable (T : BigFppfOver B S hS)
 /-- The small étale ringed topos of the scheme `T` underlying an object of the big fppf site,
 over the big étale site carried by the same category of schemes. -/
 abbrev representedSchemeRingedTopos : RingedSite.{u + 1, u, u} :=
-  _root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+  SmallEtale.ringedTopos (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- Sheafification of presheaves of abelian groups exists on the small étale site of `T`. -/
 theorem hasSheafify_representedSchemeRingedTopos_addCommGrpCat :
     HasSheafify (representedSchemeRingedTopos B S hS T).J AddCommGrpCat.{u} :=
-  (inferInstance : HasSheafify (_root_.AlgebraicGeometry.SmallEtale.topology
+  (inferInstance : HasSheafify (AlgebraicGeometry.SmallEtale.topology
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       AddCommGrpCat.{u})
 
@@ -96,7 +98,7 @@ attribute [local instance]
 /-- Sheafification of presheaves of sets exists on the small étale site of `T`. -/
 theorem hasSheafify_representedSchemeRingedTopos_type :
     HasSheafify (representedSchemeRingedTopos B S hS T).J (Type u) :=
-  (inferInstance : HasSheafify (_root_.AlgebraicGeometry.SmallEtale.topology
+  (inferInstance : HasSheafify (AlgebraicGeometry.SmallEtale.topology
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property) (Type u))
 
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSchemeRingedTopos_type
@@ -136,10 +138,10 @@ attribute [local instance]
 `T` underlying an object of the big fppf site, in the two-field form of Stacks 01D3 (2). -/
 abbrev representedToZariski :
     RingedToposHom
-      (_root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+      (SmallEtale.ringedTopos (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-      ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos :=
-  _root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)) :=
+  SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- The degreewise pullback of complexes along `ε` is the degreewise associated-module functor of
@@ -147,13 +149,13 @@ Stacks 03DU (4): the two are left adjoints of the same direct image
 (`AlgebraicGeometry.SmallEtale.assocIso`). -/
 def representedToZariskiPullbackIso :
     (representedToZariski B S hS T).toModulesHom.pullbackModules ≅
-      _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property :=
   eqToIso (by
     have h := RingedToposHom.toModulesHom_eq_toRingedToposModulesHom (representedToZariski B S hS T)
-    unfold _root_.AlgebraicGeometry.SmallEtale.toZariskiModulePullback
+    unfold SmallEtale.toZariskiModulePullback
     congr 1) ≪≫
-    _root_.AlgebraicGeometry.SmallEtale.assocIso (associatedBigEtaleSite B)
+    SmallEtale.assocIso (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- **`ε^*` carries K-flat complexes with flat terms to K-flat complexes with flat terms**, from
@@ -163,21 +165,21 @@ site.  This is Stacks 0G7E for the morphism of ringed topoi `ε`
 through the identification of the pullback along `ε` with the associated-module functor. -/
 theorem isKFlat_associatedModule_mapHomologicalComplex
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos.O)) ℤ)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)).O)) ℤ)
     (hK : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos)
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)))
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := representedSchemeRingedTopos B S hS T)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-        (((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K)) := by
   have h₁ := Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.isKFlat_pullbackMapHomotopy
     (representedToZariski B S hS T) _ hK
   let iso₁ : ((representedToZariski B S hS T).toModulesHom.pullbackModules.mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K ≅
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K :=
     HomologicalComplex.Hom.isoOfComponents
@@ -223,9 +225,9 @@ site of the algebraic space `T` represents**: the composite of
 `AlgebraicGeometry.Space.isKFlat_representedModulePushforward_mapHomologicalComplex`. -/
 theorem isKFlat_representedAssociatedModule
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos.O)) ℤ)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)).O)) ℤ)
     (hK : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos)
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)))
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
@@ -295,10 +297,10 @@ spellings of the pullback of modules is used. -/
 theorem isQuasicoherentOnSite_homology_pullbackModules_iff {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (C : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS Y).O)) ℤ) (i : ℤ) :
-    ((((smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj C).homology i).IsQuasicoherentOnSite ↔
-      ((((modulePullback B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj C).homology
-        i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((((smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj C).homology i)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite ((((modulePullback B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj C).homology
+        i)) :=
   @mapHomologicalComplex_obj_congr _ _ _ _ _ _ _ _
     (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _ _
       (pullbackModules_smallEtaleRingedToposHom_additive B S hS f))
@@ -374,12 +376,12 @@ Stacks 03LC (1) for the small étale sites of the two schemes
 def representedAssociatedModulePullbackFunctorIso :
     representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T) ⋙
         modulePullback B S hS (representedSpaceMap B S hS g) ≅
-      Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
         representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T') :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (representedModuleEquivalencePullbackSquare B S hS g) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+    Functor.isoWhiskerRight (SmallEtale.associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left).symm _ ≪≫
     Functor.associator _ _ _
 
@@ -388,7 +390,7 @@ complexes: the module square
 `AlgebraicGeometry.Space.representedAssociatedModulePullbackFunctorIso` applied to each term. -/
 def representedAssociatedModulePullbackComplexIso
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedTopos.O)) ℤ) :
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T)).O)) ℤ) :
     ((modulePullback B S hS (representedSpaceMap B S hS g)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj
         (((representedAssociatedModule B S hS T
@@ -396,7 +398,7 @@ def representedAssociatedModulePullbackComplexIso
           (ComplexShape.up ℤ)).obj K) ≅
       ((representedAssociatedModule B S hS T'
         (isAlgebraicSpace_yoneda B S hS T')).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) :=
   let sq := representedAssociatedModulePullbackFunctorIso B S hS g
   HomologicalComplex.Hom.isoOfComponents (fun i => sq.app (K.X i))
@@ -421,10 +423,10 @@ theorem isQuasicoherentOnSite_homology_pullbackModules_representedSpaceMap
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
-    (hPq : ∀ j : ℤ, (P.homology j).IsQuasicoherentOnSite) (i : ℤ) :
-    ((((smallEtaleRingedToposHom B S hS
+    (hPq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite (P.homology j))) (i : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((smallEtaleRingedToposHom B S hS
         (representedSpaceMap B S hS g)).toModulesHom.pullbackModules.mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj P).homology i).IsQuasicoherentOnSite := by
+      (ComplexShape.up ℤ)).obj P).homology i)) := by
   have hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj T)
@@ -456,7 +458,7 @@ theorem isQuasicoherentOnSite_homology_pullbackModules_representedSpaceMap
   let e₁ := (derivedPullbackObjIsoOfIsKFlat B S hS (representedSpaceMap B S hS g) P hP).symm ≪≫
     (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g)).mapIso eM ≪≫
     derivedPullbackObjIsoOfIsKFlat B S hS (representedSpaceMap B S hS g) M hM
-  let G := ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
+  let G := ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj K
   let e₂ := representedAssociatedModulePullbackComplexIso B S hS g K
   let e₃ : G ≅ (((RingedSpaceModuleAdjunction.modulePullback
@@ -472,13 +474,13 @@ theorem isQuasicoherentOnSite_homology_pullbackModules_representedSpaceMap
       ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).mapIso e₃).symm
       (Stacks.Duality.isQuasicoherent_homology_modulePullback_of_kFlat
         ((BigFppfOver.toScheme B S hS).map g) K hK hKq j)
-  have hεG : (((representedAssociatedModule B S hS T'
+  have hεG : (SheafOfModules.IsQuasicoherentOnSite (((representedAssociatedModule B S hS T'
       (isAlgebraicSpace_yoneda B S hS T')).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        G |>.homology i).IsQuasicoherentOnSite :=
+        G |>.homology i)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (((representedAssociatedModule B S hS T'
-        (isAlgebraicSpace_yoneda B S hS T')).mapHomologicalComplexHomologyIso
-          (ComplexShape.up ℤ) i).app G).symm
+      (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (representedAssociatedModule B S hS T'
+        (isAlgebraicSpace_yoneda B S hS T'))
+          (ComplexShape.up ℤ) i)).app G).symm
       (isQuasicoherentOnSite_representedAssociatedModule B S hS T' _ _ (hG i))
   have hfin' := SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) i).mapIso e₂).symm hεG
@@ -494,3 +496,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

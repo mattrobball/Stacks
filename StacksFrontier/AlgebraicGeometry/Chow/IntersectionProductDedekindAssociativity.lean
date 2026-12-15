@@ -150,7 +150,7 @@ variable {C : ChowSituation.{u}} (hS : IsDedekindChowBase C) {X Y Z T V : Scheme
   (hu : u ≫ sZ = sY) (p : ℤ) (c : BivariantClass C (gysinSystemOfInvertible C) sY sZ u hu p)
   (h : T ⟶ Z) [LocallyOfFiniteType h] (sT : T ⟶ C.S) [LocallyOfFiniteType sT]
   (hT : h ≫ sZ = sT) (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ T)
-  [LocallyOfFiniteType v] (hV : v ≫ sT = sV) (θ : (pullback u h : Scheme.{u}) ≅ V)
+  [LocallyOfFiniteType v] (hV : v ≫ sT = sV) (θ : (Limits.pullback u h : Scheme.{u}) ≅ V)
   (hθ : θ.hom ≫ v = pullback.snd u h)
 
 omit [LocallyOfFiniteType v] in
@@ -561,7 +561,7 @@ with the Gysin class `Δ^! ∈ A^d(X ⟶ X ×_S X)` of the diagonal of Stacks 0F
 read through the associator `(Y ×_X Z) ×_X W ≅ Y ×_X (Z ×_X W)` and the matching of the degrees
 `(n + m - 1 - d) + l - 1 - d` and `n + (m + l - 1 - d) - 1 - d`. -/
 theorem IsDedekindChowBase.intersectionProduct_assoc_of_relativeDimension [Smooth sX] {d : ℕ}
-    (hd : RelativeDimension sX d) (n m l : ℤ) (α : chowGroup C (a ≫ sX) n)
+    (hd : AlgebraicGeometry.RelativeDimension sX d) (n m l : ℤ) (α : chowGroup C (a ≫ sX) n)
     (β : chowGroup C (b ≫ sX) m) (γ : chowGroup C (g ≫ sX) l) :
     chowGroupDegreeEquiv C (pullback.fst a (pullback.fst b g ≫ b) ≫ (a ≫ sX))
         (by ring : n + m - 1 - d + l - 1 - d = n + (m + l - 1 - d) - 1 - d)

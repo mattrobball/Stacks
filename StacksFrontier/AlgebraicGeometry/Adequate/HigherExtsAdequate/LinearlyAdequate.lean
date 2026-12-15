@@ -79,9 +79,10 @@ erratum with its surjectivity conjunct only,
 * [Stacks Project, Tag 06ZG](https://stacks.math.columbia.edu/tag/06ZG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w c d
 
@@ -93,7 +94,7 @@ attribute [local instance] HasDerivedCategory.standard
 private lemma subsingleton_zExt_iff_ext
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     [HasExt.{max c d} C] (X Y : C) (n : ℕ) (i : ℤ) (hn : (n : ℤ) = i) :
-    Subsingleton (Abelian.zExt X Y i) ↔ Subsingleton (Abelian.Ext.{max c d} X Y n) := by
+    Subsingleton (CategoryTheory.Abelian.zExt X Y i) ↔ Subsingleton (Abelian.Ext.{max c d} X Y n) := by
   subst hn
   exact (Abelian.Ext.homEquiv.{max c d, max c d} (X := X) (Y := Y) (n := n)).subsingleton_congr.symm
 
@@ -102,9 +103,9 @@ for a short exact sequence `0 → X₁ → X₂ → X₃ → 0` and `i ≥ 0`. -
 private lemma subsingleton_zExt_of_shortExact
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     {S : ShortComplex C} (hS : S.ShortExact) (Y : C) (i : ℤ) (hi : 0 ≤ i)
-    (hX₂ : Subsingleton (Abelian.zExt S.X₂ Y i))
-    (hX₃ : Subsingleton (Abelian.zExt S.X₃ Y (i + 1))) :
-    Subsingleton (Abelian.zExt S.X₁ Y i) := by
+    (hX₂ : Subsingleton (CategoryTheory.Abelian.zExt S.X₂ Y i))
+    (hX₃ : Subsingleton (CategoryTheory.Abelian.zExt S.X₃ Y (i + 1))) :
+    Subsingleton (CategoryTheory.Abelian.zExt S.X₁ Y i) := by
   let n := i.toNat
   have hn : (n : ℤ) = i := Int.toNat_of_nonneg hi
   let _ : HasExt.{max c d} C := HasExt.standard C
@@ -122,8 +123,8 @@ private lemma subsingleton_zExt_of_shortExact
 private lemma subsingleton_zExt_of_iso
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     {X Y Z : C} (e : X ≅ Y) (i : ℤ)
-    (hY : Subsingleton (Abelian.zExt Y Z i)) :
-    Subsingleton (Abelian.zExt X Z i) :=
+    (hY : Subsingleton (CategoryTheory.Abelian.zExt Y Z i)) :
+    Subsingleton (CategoryTheory.Abelian.zExt X Z i) :=
   (Iso.homCongr ((DerivedCategory.singleFunctor C 0).mapIso e)
     (Iso.refl _)).subsingleton_congr.mpr hY
 
@@ -131,7 +132,7 @@ private lemma subsingleton_zExt_of_iso
 private lemma subsingleton_zExt_of_projective
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     (X Y : C) [Projective X] (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt X Y i) := by
+    Subsingleton (CategoryTheory.Abelian.zExt X Y i) := by
   let n := (i - 1).toNat
   let _ : HasExt.{max c d} C := HasExt.standard C
   exact (subsingleton_zExt_iff_ext X Y (n + 1) i (by omega)).mpr
@@ -142,16 +143,16 @@ private lemma subsingleton_zExt_of_projective
 private lemma subsingleton_zExt_kernel
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     {X Y Z : C} (f : X ⟶ Y) (i : ℤ) (hi : 0 ≤ i)
-    (hX : Subsingleton (Abelian.zExt X Z i))
-    (hY : Subsingleton (Abelian.zExt Y Z (i + 1)))
-    (hcoker : Subsingleton (Abelian.zExt (cokernel f) Z (i + 2))) :
-    Subsingleton (Abelian.zExt (kernel f) Z i) := by
+    (hX : Subsingleton (CategoryTheory.Abelian.zExt X Z i))
+    (hY : Subsingleton (CategoryTheory.Abelian.zExt Y Z (i + 1)))
+    (hcoker : Subsingleton (CategoryTheory.Abelian.zExt (cokernel f) Z (i + 2))) :
+    Subsingleton (CategoryTheory.Abelian.zExt (kernel f) Z i) := by
   have hS₁ : (ShortComplex.mk (Abelian.image.ι f) (cokernel.π f) (by simp)).ShortExact :=
     ⟨(ShortComplex.exact_iff_exact_image_ι _).mp (ShortComplex.exact_cokernel f)⟩
-  have himage : Subsingleton (Abelian.zExt (Abelian.image f) Z (i + 1)) :=
+  have himage : Subsingleton (CategoryTheory.Abelian.zExt (Abelian.image f) Z (i + 1)) :=
     subsingleton_zExt_of_shortExact hS₁ Z (i + 1) (by omega) hY
       (by simpa only [show i + 1 + 1 = i + 2 from by ring] using hcoker)
-  have hcoimage : Subsingleton (Abelian.zExt (Abelian.coimage f) Z (i + 1)) :=
+  have hcoimage : Subsingleton (CategoryTheory.Abelian.zExt (Abelian.coimage f) Z (i + 1)) :=
     subsingleton_zExt_of_iso (Abelian.coimageIsoImage f) (i + 1) himage
   have hS₂ : (ShortComplex.mk (kernel.ι f) (cokernel.π (kernel.ι f)) (by simp)).ShortExact :=
     ⟨ShortComplex.exact_cokernel (kernel.ι f)⟩
@@ -161,7 +162,7 @@ private lemma subsingleton_zExt_kernel
 groups out of it vanish in positive degrees. -/
 private lemma subsingleton_zExt_moduleExtension_finiteFreeModule {A : Type u} [CommRing A]
     (k : ℕ) (Z : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt
+    Subsingleton (CategoryTheory.Abelian.zExt
       (moduleExtension.{max u v w, v} A (finiteFreeModule.{max u v w} A k)) Z i) := by
   have : Module.Projective A (finiteFreeModule.{max u v w} A k) := by
     dsimp [finiteFreeModule]
@@ -184,10 +185,10 @@ public theorem subsingleton_zExt_of_isLinearlyAdequate {A : Type u} [CommRing A]
     (L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) (hL : IsLinearlyAdequate (𝟭 _) L)
     (M : ModuleCat.{max u v w} A)
     (hM : ∀ P : ModuleCat.{max u v w} A, Module.FinitePresentation A P → ∀ j : ℤ, 0 < j →
-      Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+      Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
         (moduleExtension.{max u v w, v} A M) j))
     (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt L (moduleExtension.{max u v w, v} A M) i) := by
+    Subsingleton (CategoryTheory.Abelian.zExt L (moduleExtension.{max u v w, v} A M) i) := by
   obtain ⟨n, m, f, hf⟩ := (isLinearlyAdequate_iff_exists_module_map L).mp hL
   obtain ⟨e⟩ := (isKernelPresentation_iff L f).mp hf
   have freeFP : ∀ k : ℕ, Module.FinitePresentation A (finiteFreeModule.{max u v w} A k) := by
@@ -210,3 +211,4 @@ public theorem subsingleton_zExt_of_isLinearlyAdequate {A : Type u} [CommRing A]
 end AdequateFunctor
 
 end
+end Stacks

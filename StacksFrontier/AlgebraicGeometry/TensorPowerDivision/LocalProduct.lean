@@ -49,7 +49,7 @@ commutativity and interchange law, and its behaviour on quotients `a / t` of glo
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (unitIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (unitIso)
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf structureRingPresheaf)
 open Stacks.SheafOfModules.TensorPower (tensorPower mulBilinear mulBilinear_app mulBilinear_assoc
   mulBilinear_comm)

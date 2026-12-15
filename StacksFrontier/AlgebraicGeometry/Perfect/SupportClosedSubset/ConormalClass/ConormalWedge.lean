@@ -23,7 +23,7 @@ is the section of the determinant of the conormal sheaf through which Stacks 0G7
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -191,18 +191,18 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 /-- **The wedge `ω_f = [f₁] ∧ ⋯ ∧ [f_c]`** of the conormal classes of functions on `A` vanishing
 on `Z`, a section of `⋀^c 𝒞_{Z/X}` over `Z ∩ A`. -/
 def wedge {A : X.Opens} {c : ℕ} (f : Fin c → Γ(X, A)) (hf : ∀ j, (i.app A).hom (f j) = 0) :
-    Γ(Scheme.Modules.exteriorPower (conormal i) c, i ⁻¹ᵁ A) :=
-  (Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra.homogeneousProd
+    Γ(AlgebraicGeometry.Scheme.Modules.exteriorPower (conormal i) c, i ⁻¹ᵁ A) :=
+  (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra.homogeneousProd
     (op (i ⁻¹ᵁ A)) c fun j =>
-      (Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))
         (conormalClass i (f j) (hf j))
 
 /-- The degree-one generator of the exterior algebra of `𝒞_{Z/X}` squares to zero. -/
 theorem genSquareZero_conormal :
     Stacks.GradedAlgebra.GenSquareZero
-      (Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
-      (Scheme.Modules.exteriorGenerator (conormal i)).val :=
-  fun Y x => (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (conormal i)).1 Y x
+      (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val :=
+  fun Y x => (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (conormal i)).1 Y x
 
 /-- **The determinant law**: if `g = a f`, then `ω_g = det(a) ω_f`. -/
 theorem wedge_det {A : X.Opens} {c : ℕ} (f g : Fin c → Γ(X, A))
@@ -216,14 +216,14 @@ theorem wedge_det {A : X.Opens} {c : ℕ} (f g : Fin c → Γ(X, A))
         ⟨∑ k, a j k * f k, (ha j) ▸ hg j⟩)).trans
       (conormalClass_sum i (a j) f hf _)
   refine (congrArg
-      ((Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra.homogeneousProd
+      ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra.homogeneousProd
         (op (i ⁻¹ᵁ A)) c)
       (funext fun j => congrArg
-        ((Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))).hom
+        ((AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))).hom
         (hcl j))).trans ?_
   refine (homogeneousProd_sum_smul
-    (Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
-    (Scheme.Modules.exteriorGenerator (conormal i)).val (genSquareZero_conormal i)
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val (genSquareZero_conormal i)
     (op (i ⁻¹ᵁ A)) c (fun j k => (i.app A).hom (a j k))
     (fun k => conormalClass i (f k) (hf k))).trans ?_
   exact congrArg (fun r : Γ(Z, i ⁻¹ᵁ A) => r • wedge i f hf)
@@ -234,19 +234,19 @@ theorem wedge_restrict {A' A : X.Opens} (h : A' ≤ A) {c : ℕ} (f : Fin c → 
     (hf : ∀ j, (i.app A).hom (f j) = 0)
     (hf' : ∀ j, (i.app A').hom (X.presheaf.map (homOfLE h).op (f j)) = 0) :
     wedge i (fun j => X.presheaf.map (homOfLE h).op (f j)) hf' =
-      (Scheme.Modules.exteriorPower (conormal i) c).presheaf.map (homOfLE (i.preimage_mono h)).op
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (conormal i) c).presheaf.map (homOfLE (i.preimage_mono h)).op
         (wedge i f hf) := by
   have key := Stacks.GradedAlgebra.homogeneousProd_naturality
-    (Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (conormal i)).toPresheafGradedAlgebra
     (homOfLE (i.preimage_mono h)).op c fun j =>
-      (Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A))
         (conormalClass i (f j) (hf j))
   refine Eq.symm (key.trans ?_)
   refine congrArg _ (funext fun j => ?_)
   refine (congrArg (fun q => q.hom (conormalClass i (f j) (hf j)))
-    ((Scheme.Modules.exteriorGenerator (conormal i)).val.naturality
+    ((AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val.naturality
       (homOfLE (i.preimage_mono h)).op)).symm.trans ?_
-  exact congrArg ((Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A'))).hom
+  exact congrArg ((AlgebraicGeometry.Scheme.Modules.exteriorGenerator (conormal i)).val.app (op (i ⁻¹ᵁ A'))).hom
     (conormalClass_restrict i h (f j) (hf j) (hf' j)).symm
 
 end Wedge

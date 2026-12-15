@@ -30,14 +30,16 @@ curried into.
   functors and so unusable for transporting a shift datum.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v v' u₁ u₂ u u'
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} {E : Type u'}
-  [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v} D] [Category.{v'} E]
+  [CategoryTheory.Category.{v₁} C₁] [CategoryTheory.Category.{v₂} C₂] [CategoryTheory.Category.{v} D] [CategoryTheory.Category.{v'} E]
 
 /-- **Postcomposing a bifunctor with a functor is the currying of the postcomposite on the
 product category.**  Both are `(X₁, X₂) ↦ H((G X₁) X₂)` on objects, by `Iso.refl`; the content is
@@ -46,9 +48,10 @@ the `CategoryTheory.Functor.map_comp` in the second that `CategoryTheory.Functor
 composite inserts are discharged. -/
 @[simps!]
 def curryObjUncurryObjCompIso (G : C₁ ⥤ C₂ ⥤ D) (H : D ⥤ E) :
-    G ⋙ (whiskeringRight C₂ D E).obj H ≅ curry.obj (uncurry.obj G ⋙ H) :=
-  NatIso.ofComponents (fun _ => NatIso.ofComponents (fun _ => Iso.refl _))
+    G ⋙ (CategoryTheory.Functor.whiskeringRight C₂ D E).obj H ≅ CategoryTheory.Functor.curry.obj (CategoryTheory.Functor.uncurry.obj G ⋙ H) :=
+  CategoryTheory.NatIso.ofComponents (fun _ => CategoryTheory.NatIso.ofComponents (fun _ => CategoryTheory.Iso.refl _))
 
 end CategoryTheory.Functor
 
 end
+end Stacks

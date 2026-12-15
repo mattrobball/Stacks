@@ -30,29 +30,31 @@ All of these live in the namespace `AlgebraicGeometry.Space.QuotSituation`.
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **Quotients lift along cofiltered limits of affine schemes of the site, on the Quot
 presheaf.** Let `F` be of finite presentation and `T = lim T_i` a cofiltered limit of affine
 schemes of the site, taken in schemes. A section `x` of the Quot presheaf over `T` lying over the
 restriction of a point `y` of `B` at a stage `T_i` is the restriction of a section over a later
 stage `T_j` lying over the restriction of `y`. -/
-theorem exists_stage_lift_quotSitePresheaf (hF : D.F.IsFinitePresentationOnSite) :
+theorem exists_stage_lift_quotSitePresheaf (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
       (E : I ⥤ BigFppfOver B S hS) (c : Cone E),
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       ∀ (x : D.quotSitePresheaf.obj (op c.pt)) (i : I) (y : D.Y.obj.obj (op (E.obj i))),
         (D.quotSitePresheafToBase.app (op c.pt) x).down = D.Y.obj.map (c.π.app i).op y →
         ∃ (j : I) (g : j ⟶ i) (z : D.quotSitePresheaf.obj (op (E.obj j))),
@@ -102,7 +104,7 @@ the morphism of schemes underlying every commuting square of étale charts of th
 @[stacks 0DM3 "the finite-presentation clause: if F is of finite presentation, \
 Quot_{F/X/B} → B is locally of finite presentation"]
 theorem isLocallyOfFinitePresentationULift_quotSitePresheafToBase
-    (hF : D.F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     IsLocallyOfFinitePresentationULift.{u + 1} B S hS D.quotSitePresheafToBase :=
   D.isLocallyOfFinitePresentationULift_quotSitePresheafToBase_of_exists_stage_lift
     D.exists_stage_lift_quotSitePresheaf hF
@@ -112,7 +114,7 @@ locally of finite presentation. -/
 @[stacks 0DM3]
 theorem isSeparatedULift_and_imp_isLocallyOfFinitePresentationULift_quotSitePresheafToBase :
     IsSeparatedULift.{u + 1} B S hS D.quotSitePresheafToBase ∧
-      (D.F.IsFinitePresentationOnSite →
+      ((SheafOfModules.IsFinitePresentationOnSite D.F) →
         IsLocallyOfFinitePresentationULift.{u + 1} B S hS D.quotSitePresheafToBase) :=
   D.isSeparatedULift_and_isLocallyOfFinitePresentationULift_quotSitePresheafToBase
     D.exists_stage_lift_quotSitePresheaf
@@ -120,3 +122,4 @@ theorem isSeparatedULift_and_imp_isLocallyOfFinitePresentationULift_quotSitePres
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

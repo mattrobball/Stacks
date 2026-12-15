@@ -64,16 +64,18 @@ identification reduces to one fact about `τ`: **it is multiplicative**, which i
 * [Stacks Project, Tag 04TI](https://stacks.math.columbia.edu/tag/04TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] liftedObjectSpace liftedSpace liftedFibredCategory
 
@@ -84,7 +86,7 @@ arrow space: the second half of
 `AlgebraicGeometry.Stack.GroupoidPresentation.atlasRelationEquivalence`. -/
 noncomputable abbrev atlasArrowEquivalence :
     StacksRepresentableCFG.EquivalenceOver (atlasRelationBaseProjection P)
-      (presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p :=
   (atlasArrowBaseEquivalence P).symm.trans (atlasArrowLiftEquivalence P).symm
 
 variable {W : BigFppfOver B S hS}
@@ -137,25 +139,25 @@ theorem atlasRelationToBaseSwap_obj_atlasRelationTriple
 quasi-inverse are carried by the exchanged comparison to the image of `r`, the second only up to
 the counit, and naming a section is insensitive to a vertical morphism. -/
 theorem sectionOfObj_atlasRelationTriple (r : P.groupoid.arrows.obj.obj (op W)) :
-    PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         (atlasRelationTriple P r) rfl = r :=
   have hswap : (atlasRelationBaseProjection P).obj
       ((atlasRelationToBaseSwap P).obj (atlasRelationArrow P r)) = W :=
     (Functor.congr_obj (atlasRelationToBaseSwap_comp_projection P)
       (atlasRelationArrow P r)).trans (atlasRelationArrow_over P r)
-  have e1 : PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+  have e1 : CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         (atlasRelationTriple P r) rfl =
-      PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
         (atlasRelationArrowImage P r) (atlasRelationArrowImage_over P r) := rfl
-  have e2 : PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+  have e2 : CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         (atlasRelationArrow P r) (atlasRelationArrow_over P r) =
-      PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
         ((atlasRelationToBaseSwap P).obj (atlasRelationArrow P r)) hswap := rfl
-  have e3 : PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
+  have e3 : CategoryTheory.PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
         ((atlasRelationToBaseSwap P).obj (atlasRelationArrow P r)) hswap =
-      PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasArrowEquivalence P)
         (atlasRelationArrowImage P r) (atlasRelationArrowImage_over P r) :=
-    PresheafOfCategories.sectionOfObj_eq_of_hom (atlasArrowEquivalence P) hswap
+    CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom (atlasArrowEquivalence P) hswap
       (atlasRelationArrowImage_over P r) (atlasRelationArrowCounit P r)
       (isHomLift_atlasRelationArrowCounit P r)
   e1.trans (e3.symm.trans (e2.symm.trans (sectionOfObj_atlasRelationArrow P r)))
@@ -232,8 +234,8 @@ noncomputable def atlasComposableTriple
     SelfIntersection.composable B S hS (objectStack P) 𝒳 (atlasMap P).hom :=
   SelfIntersection.composableMk (γ := atlasRelationTriple P a) (ϱ := atlasRelationTriple P b)
     rfl rfl
-    (Functor.Fiber.isoMk (eqToIso (atlasRelationTriple_middle P a b h))
-      (Functor.isHomLift_id_eqToHom (objectStack P).val.p
+    (CategoryTheory.Functor.Fiber.isoMk (eqToIso (atlasRelationTriple_middle P a b h))
+      (CategoryTheory.Functor.isHomLift_id_eqToHom (objectStack P).val.p
         (atlasRelationTriple_middle P a b h)))
 
 /-- The first component of the composable pair is the explicit triple of the first factor. -/
@@ -280,7 +282,7 @@ theorem composition_obj_atlasComposableTriple
       (atlasRelationTriple P
         (P.groupoid.toGroupoidInFunctors.compose (op W) a b h)).y :=
     objectStack_mk_congr P (source_compose P a b h).symm
-  refine TwoFibreProductOver.ext_of_heq_iso rfl hx hy ?_
+  refine CategoryTheory.TwoFibreProductOver.ext_of_heq_iso rfl hx hy ?_
   have E1 : (atlasMap P).hom.toFunctor.obj
         (atlasRelationTriple P
           (P.groupoid.toGroupoidInFunctors.compose (op W) a b h)).y =
@@ -340,8 +342,8 @@ theorem compositionLaw_app_atlasRelationEquivalence
       (hz : (SelfIntersection.relation B S hS (objectStack P) 𝒳
         (atlasMap P).hom).val.p.obj z = W)
       (_ : z = atlasRelationTriple P (P.groupoid.toGroupoidInFunctors.compose (op W) a b h)),
-      PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) z hz =
-        PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) z hz =
+        CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
           (atlasRelationTriple P
             (P.groupoid.toGroupoidInFunctors.compose (op W) a b h)) rfl := by
     intro z hz hzz
@@ -381,3 +383,4 @@ end Composition
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

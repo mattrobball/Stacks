@@ -15,6 +15,7 @@ tested, and the class for which flatness is a local property by Stacks 0GC9.
 * `TopologicalRing.IsNoetherianAdic`: the topology is adic and the ring is Noetherian.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -30,3 +31,4 @@ abbrev IsNoetherianAdic (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopolo
 end TopologicalRing
 
 end
+end Stacks

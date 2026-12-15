@@ -46,9 +46,10 @@ total complex exists as soon as the first does: no coproducts of complexes need 
 * [Stacks Project, Tag 08BI](https://stacks.math.columbia.edu/tag/08BI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace HomologicalComplex₃
 
@@ -252,3 +253,4 @@ lemma ιInt₁₂_int₁₂IsoTotal_hom (i₁ : I₁) (i₂ : I₂) (i₁₂ : I
 end HomologicalComplex₃
 
 end
+end Stacks

@@ -40,37 +40,39 @@ functors `- ⊗_Λ^L N` are triangulated.
 * [Stacks Project, Tag 09C3](https://stacks.math.columbia.edu/tag/09C3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Stacks.ModuleSheaf.derivedMonoidal Stacks.ModuleSheaf.derivedSymmetric
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
 
 section Reduction
 
 variable [IsNoetherianRing Λ]
 
 /-- `Λ/I`, as a constant sheaf of `Λ`-modules. -/
-abbrev quotientConstantSheaf : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
-  (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+abbrev quotientConstantSheaf : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
+  (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
     ((ModuleCat.restrictScalars.{max (u + 1) w} (Ideal.Quotient.mk I)).obj
       (ModuleCat.of (Λ ⧸ I) (Λ ⧸ I)))
 
-example : Abelian (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) := inferInstance
+example : Abelian (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) := inferInstance
 
 /-- The category of sheaves of `Λ`-modules on `X_proét` has finite biproducts. -/
-instance : HasFiniteBiproducts (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+instance : HasFiniteBiproducts (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- **Bounded complexes with locally constant reduction.** An object `K` of the derived category
@@ -87,19 +89,19 @@ locally constant reduction over a quasi-compact `X` satisfies it
 (`AlgebraicGeometry.ProEtale.exists_hasBoundedLocallyConstantReduction`), and the cone of a lift
 of generators of the top cohomology satisfies it on the smaller range. -/
 def HasBoundedLocallyConstantReduction
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (a b : ℤ) : Prop :=
   RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I)
       ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj K) ∧
     (∀ i : ℤ, i ∉ Set.Icc a b → IsZero ((DerivedCategory.homologyFunctor _ i).obj K)) ∧
-    (∀ N : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
+    (∀ N : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
       (∀ x ∈ I, x • 𝟙 N = 0) → ∀ i : ℤ, i ∉ Set.Icc a b →
         IsZero ((DerivedCategory.homologyFunctor _ i).obj
           (K ⊗ (DerivedCategory.singleFunctor _ 0).obj N))) ∧
     ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
-      max (u + 1) w, max (u + 1) w} (Scheme.ProEt.topology X) Λ
+      max (u + 1) w, max (u + 1) w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
       ((DerivedCategory.homologyFunctor _ i).obj
         (K ⊗ (DerivedCategory.singleFunctor _ 0).obj (quotientConstantSheaf X Λ I)))
 
@@ -107,7 +109,7 @@ omit [IsNoetherianRing Λ] in
 variable {X Λ I} in
 /-- The condition on `[a, b]` implies the condition on every larger range. -/
 theorem HasBoundedLocallyConstantReduction.mono
-    {K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
+    {K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
     {a b a' b' : ℤ} (h : HasBoundedLocallyConstantReduction X Λ I K a b) (ha : a' ≤ a)
     (hb : b ≤ b') : HasBoundedLocallyConstantReduction X Λ I K a' b' := by
   have hS : Set.Icc a b ⊆ Set.Icc a' b' := Set.Icc_subset_Icc ha hb
@@ -118,7 +120,7 @@ omit [IsNoetherianRing Λ] in
 variable {X Λ I} in
 /-- The condition is invariant under isomorphism. -/
 theorem HasBoundedLocallyConstantReduction.of_iso
-    {K K' : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
+    {K K' : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
     {a b : ℤ} (h : HasBoundedLocallyConstantReduction X Λ I K a b) (e : K ≅ K') :
     HasBoundedLocallyConstantReduction X Λ I K' a b :=
   ⟨(RingedSite.isDerivedComplete_iff_of_iso _ _
@@ -137,7 +139,7 @@ locally constant of finite type. -/
 theorem exists_hasBoundedLocallyConstantReduction [CompactSpace X]
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) :
     ∃ a b : ℤ, HasBoundedLocallyConstantReduction X Λ I
       ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K) a b := by
@@ -152,7 +154,7 @@ theorem exists_hasBoundedLocallyConstantReduction [CompactSpace X]
   refine ⟨a, b, (RingedSite.isDerivedComplete_iff_of_iso _ _ (e.counitIso.app K)).2 hK.1,
     fun i hi => ?_, fun N hN i hi => ?_, fun i => ?_⟩
   · have h₁ : IsZero (E.functor.obj ((DerivedCategory.homologyFunctor _ i).obj K')) :=
-      (h1 i hi).of_iso (((E.functor.mapDerivedCategoryHomologyIso i).app K').symm ≪≫
+      (h1 i hi).of_iso ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor i)).app K').symm ≪≫
         (DerivedCategory.homologyFunctor _ i).mapIso (e.counitIso.app K))
     exact (E.inverse.map_isZero h₁).of_iso (E.unitIso.app _)
   · exact (Stacks.ModuleSheaf.HasTorAmplitude.isZero_homology_single_tensor_of_smul_id_eq_zero
@@ -162,19 +164,19 @@ theorem exists_hasBoundedLocallyConstantReduction [CompactSpace X]
       (hK.2.1 i) (hl := hloc i)
     replace h3 :=
       (Stacks.ModuleSheaf.isFiniteTypeLocallyConstantModuleSheaf_restrictScalars_iff.{w, u, u + 1}
-        (Scheme.ProEt.topology X) (f := Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective _).2 h3
+        (AlgebraicGeometry.Scheme.ProEt.topology X) (f := Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective _).2 h3
     obtain ⟨b'⟩ := Stacks.ModuleSheaf.nonempty_restrictScalars_derivedExtendScalars_iso
-      (J := Scheme.ProEt.topology X) (Ideal.Quotient.mk I) K'
+      (J := AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk I) K'
     exact ObjectProperty.prop_of_iso _
-      ((((Stacks.ModuleSheaf.restrictScalars _ (Ideal.Quotient.mk I)).mapDerivedCategoryHomologyIso
-        i).app _).symm ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso (b' ≪≫ β_ _ _)) h3
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSheaf.restrictScalars _ (Ideal.Quotient.mk I))
+        i)).app _).symm ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso (b' ≪≫ β_ _ _)) h3
 
 omit [IsNoetherianRing Λ] in
 variable {X Λ I} in
 /-- If the condition holds on `[a, a]`, then `K` is isomorphic to its cohomology sheaf in degree
 `a`, placed in degree `a`. -/
 theorem HasBoundedLocallyConstantReduction.nonempty_iso_singleFunctor_homology
-    {K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))} {a : ℤ}
+    {K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))} {a : ℤ}
     (hK : HasBoundedLocallyConstantReduction X Λ I K a a) :
     Nonempty (K ≅ (DerivedCategory.singleFunctor _ a).obj
       ((DerivedCategory.homologyFunctor _ a).obj K)) :=
@@ -184,3 +186,5 @@ theorem HasBoundedLocallyConstantReduction.nonempty_iso_singleFunctor_homology
 end Reduction
 
 end AlgebraicGeometry.ProEtale
+end
+end Stacks

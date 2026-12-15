@@ -80,7 +80,7 @@ vanishes; the reduced complement of `V` has strictly smaller delta-dimension, an
 of the affine line over it is again a trivial bundle, so
 `Stacks.Chow.mem_range_flatPullbackChow_of_opens_of_comap` applies. -/
 theorem mem_range_flatPullbackChow_primeCycle_of_rationallyEquivalentToZero_restrict
-    (C : ChowSituation.{u}) {Y : Scheme.{u}} [IsIntegral Y] (sY : Y ⟶ C.S)
+    (C : ChowSituation.{u}) {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (k : ℤ) {n : ℤ} (hn : schemeDeltaDimension C sY = (n : EInt))
     (hsmaller : ∀ (B : Scheme.{u}) (sB : B ⟶ C.S) [LocallyOfFiniteType sB],
       schemeDeltaDimension C sB < (n : EInt) →
@@ -141,7 +141,7 @@ generic point of `Y` other than the generic point of `𝔸¹_Y` has, over some n
 subscheme of `Y`, its prime cycle rationally equivalent to zero. It is the one thing not proved
 here. -/
 theorem mem_range_flatPullbackChow_primeCycle_affineLineOver_of_dominant
-    (C : ChowSituation.{u}) {Y : Scheme.{u}} [IsIntegral Y] (sY : Y ⟶ C.S)
+    (C : ChowSituation.{u}) {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (k : ℤ) {n : ℤ} (hn : schemeDeltaDimension C sY = (n : EInt))
     (hsmaller : ∀ (B : Scheme.{u}) (sB : B ⟶ C.S) [LocallyOfFiniteType sB],
       schemeDeltaDimension C sB < (n : EInt) →

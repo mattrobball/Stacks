@@ -27,24 +27,26 @@ a presentation are checked on the atlas.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] CategoryTheory.yoneda
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
 
 /-- **Inverse image along the atlas of a presentation is injective on morphisms of quasi-coherent
 modules**: two morphisms `G ⟶ H` of quasi-coherent `𝒪_X`-modules whose inverse images along the
 atlas agree are equal. -/
 theorem presentationAtlas_map_injective {G H : Modules.{u, u} B S hS X.obj X.property}
-    [G.IsQuasicoherentOnSite] [H.IsQuasicoherentOnSite] {φ ψ : G ⟶ H}
+    [(SheafOfModules.IsQuasicoherentOnSite G)] [(SheafOfModules.IsQuasicoherentOnSite H)] {φ ψ : G ⟶ H}
     (h : (modulePullback B S hS (presentationAtlas P)).map φ =
       (modulePullback B S hS (presentationAtlas P)).map ψ) :
     φ = ψ := by
@@ -61,3 +63,4 @@ theorem presentationAtlas_map_injective {G H : Modules.{u, u} B S hS X.obj X.pro
 end AlgebraicGeometry.Space
 
 end
+end Stacks

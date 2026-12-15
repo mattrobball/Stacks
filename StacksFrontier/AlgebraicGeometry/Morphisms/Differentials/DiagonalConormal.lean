@@ -64,7 +64,7 @@ restriction, and zero on products of two vanishing sections.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -85,9 +85,9 @@ variable {Z Y : Scheme.{u}} (a : Z ⟶ Y) (F : Y.Modules) (U : Y.Opens) (V : Z.O
 
 /-- Pulling a section back is additive. -/
 theorem pullbackSection_add (x y : F.val.obj (op U)) :
-    Scheme.Modules.pullbackSection a F U V h (x + y) =
-      Scheme.Modules.pullbackSection a F U V h x +
-        Scheme.Modules.pullbackSection a F U V h y :=
+    AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h (x + y) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h x +
+        AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h y :=
   (congrArg
       (ConcreteCategory.hom (((Scheme.Modules.pullback a).obj F).val.map (homOfLE h).op))
       (map_add (ConcreteCategory.hom
@@ -96,7 +96,7 @@ theorem pullbackSection_add (x y : F.val.obj (op U)) :
     (map_add _ _ _)
 
 /-- Pulling the zero section back gives zero. -/
-theorem pullbackSection_zero : Scheme.Modules.pullbackSection a F U V h 0 = 0 :=
+theorem pullbackSection_zero : AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h 0 = 0 :=
   (congrArg
       (ConcreteCategory.hom (((Scheme.Modules.pullback a).obj F).val.map (homOfLE h).op))
       (map_zero (ConcreteCategory.hom
@@ -106,10 +106,10 @@ theorem pullbackSection_zero : Scheme.Modules.pullbackSection a F U V h 0 = 0 :=
 /-- Pulling a section back is semilinear, over an open `V` of the source contained in the
 preimage of `U`. -/
 theorem pullbackSection_smul_le (r : Y.ringCatSheaf.obj.obj (op U)) (x : F.val.obj (op U)) :
-    Scheme.Modules.pullbackSection a F U V h (r • x) =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h (r • x) =
       (show Z.ringCatSheaf.obj.obj (op V) from
           (a.appLE U V h).hom (show Γ(Y, U) from r)) •
-        Scheme.Modules.pullbackSection a F U V h x := by
+        AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h x := by
   refine (pullbackSection_restrict_target a F U (a ⁻¹ᵁ U) V le_rfl h (r • x)).symm.trans ?_
   refine Eq.trans ?_ (congrArg
     (fun y => (show Z.ringCatSheaf.obj.obj (op V) from
@@ -257,7 +257,7 @@ section of the conormal sheaf `𝒞_{Z/Y}` over an open `V ≤ i ⁻¹ᵁ U` giv
 modulo the square of the ideal. -/
 def conormalClass (U : Y.Opens) {V : Z.Opens} (hV : V ≤ i ⁻¹ᵁ U) (r : Γ(Y, U))
     (hr : (i.app U).hom r = 0) : (conormalSheaf i).val.obj (op V) :=
-  Scheme.Modules.pullbackSection i.liftCoborder
+  AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder
     (Stacks.ClosedImmersion.idealSheaf i.liftCoborder.toLRSHom.toShHom)
     (i.coborderRange.ι ⁻¹ᵁ U) V (le_liftCoborder_preimage i U hV) (idealSectionOf i U r hr)
 
@@ -276,7 +276,7 @@ theorem appLE_liftCoborder_comp (U : Y.Opens) {V : Z.Opens} (hV : V ≤ i ⁻¹�
       i.appLE U V hV := by
   have h1 := Scheme.Hom.appLE_comp_appLE i.liftCoborder i.coborderRange.ι U
     (i.coborderRange.ι ⁻¹ᵁ U) V le_rfl (le_liftCoborder_preimage i U hV)
-  rw [Scheme.Hom.appLE_preimage_self] at h1
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self] at h1
   exact h1.trans (appLE_eq_of_eq i.liftCoborder_ι U V _ hV)
 
 /-- `Stacks.Conormal.conormalClass` is additive. -/
@@ -479,7 +479,7 @@ theorem appLE_diffSection (U W : X.Opens)
 `Stacks.Diagonal.prodOpen f U`. -/
 theorem app_diffSection (U : X.Opens) (b : Γ(X, U)) :
     ((pullback.diagonal f).app (prodOpen f U)).hom (diffSection f U b) = 0 := by
-  rw [← Scheme.Hom.appLE_preimage_self (pullback.diagonal f) (prodOpen f U)]
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self (pullback.diagonal f) (prodOpen f U)]
   exact appLE_diffSection f U _ le_rfl b
 
 /-- The restriction of `p₁^♯ b` along the diagonal is `b`. -/
@@ -513,7 +513,7 @@ theorem diffSection_app_eq_zero (W : S.Opens) (b : Γ(S, W)) :
       (p.appLE (f ⁻¹ᵁ W) (prodOpen f (f ⁻¹ᵁ W)) e).hom ((f.app W).hom b) =
         ((pullback.fst f f ≫ f).appLE W (prodOpen f (f ⁻¹ᵁ W)) e2).hom b := by
     intro p e hpf e2
-    rw [← Scheme.Hom.appLE_preimage_self f W, ← CommRingCat.comp_apply,
+    rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self f W, ← CommRingCat.comp_apply,
       Scheme.Hom.appLE_comp_appLE]
     exact ConcreteCategory.congr_hom (appLE_eq_of_eq hpf W (prodOpen f (f ⁻¹ᵁ W)) _ e2) b
   rw [diffSection,
@@ -628,18 +628,18 @@ theorem diagonalD_app_eq_zero (W : S.Opens) (b : Γ(S, W)) :
 constant sheaf `ℤ`, with values in the conormal sheaf of the diagonal. -/
 def conormalDerivationData :
     PresheafOfModulesOfCommRing.Derivation' (conormalSheaf (pullback.diagonal f)).val
-      (SheafOfModules.constIntMap X.presheaf) where
+      (AlgebraicGeometry.SheafOfModules.constIntMap X.presheaf) where
   d {W} := AddMonoidHom.mk' (fun b => diagonalD f W.unop b) (diagonalD_add f W.unop)
   d_mul {W} a b := diagonalD_mul f W.unop a b
   d_map idx x := (diagonalD_restrict f idx.unop.le x).symm
-  d_app {W} a := SheafOfModules.constIntMap_app_eq_zero _ (diagonalD_one f W.unop) a
+  d_app {W} a := AlgebraicGeometry.SheafOfModules.constIntMap_app_eq_zero _ (diagonalD_one f W.unop) a
 
 /-- The relative derivation `d = s₂ - s₁` of [Stacks, Tag 08S2]: an `S`-derivation of `𝒪_X`
 with values in the conormal sheaf of the diagonal, sending a local section `b` of `𝒪_X` to the
 conormal class of `p₂^♯ b - p₁^♯ b`. -/
-def conormalDerivation : SheafOfModules.SheafDerivation (inverseImageStructureMap f)
+def conormalDerivation : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f)
     (conormalSheaf (pullback.diagonal f)) :=
-  SheafOfModules.ofComorphism f (conormalDerivationData f) (diagonalD_app_eq_zero f)
+  AlgebraicGeometry.SheafOfModules.ofComorphism f (conormalDerivationData f) (diagonalD_app_eq_zero f)
 
 /-- The derivation `d = s₂ - s₁`, read on sections. -/
 theorem conormalDerivation_d (U : X.Opens) (b : Γ(X, U)) :
@@ -648,29 +648,29 @@ theorem conormalDerivation_d (U : X.Opens) (b : Γ(X, U)) :
 /-- The `𝒪_X`-linear map `Ω_{X/S} ⟶ 𝒞_{X/X ×_S X}` of [Stacks, Tag 08S2] induced by the
 derivation `d = s₂ - s₁` through the universal property of the sheaf of relative differentials. -/
 def differentialsToConormal :
-    f.relativeDifferentials ⟶ conormalSheaf (pullback.diagonal f) :=
-  (SheafOfModules.universalDerivation_isUniversal (inverseImageStructureMap f)).desc
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ⟶ conormalSheaf (pullback.diagonal f) :=
+  (AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal (AlgebraicGeometry.inverseImageStructureMap f)).desc
     (conormalDerivation f)
 
 /-- The canonical map `Stacks.Diagonal.differentialsToConormal` carries the universal differential
 `d b` of a local section `b` of `𝒪_X` to the conormal class of `p₂^♯ b - p₁^♯ b`. -/
 theorem differentialsToConormal_d (U : X.Opens) (b : Γ(X, U)) :
-    ((differentialsToConormal f).val.app (op U)).hom (f.universalRelativeDerivation.d b) =
+    ((differentialsToConormal f).val.app (op U)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) =
       diagonalD f U b :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    ((SheafOfModules.universalDerivation_isUniversal
-      (inverseImageStructureMap f)).postcomp_desc (conormalDerivation f)) b
+    ((AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
+      (AlgebraicGeometry.inverseImageStructureMap f)).postcomp_desc (conormalDerivation f)) b
 
 /-- `Stacks.Diagonal.differentialsToConormal` is the only morphism of
 `𝒪_X`-modules `Ω_{X/S} ⟶ 𝒞_{X/X ×_S X}` carrying `d b` to the conormal class of
 `p₂^♯ b - p₁^♯ b`. -/
 theorem eq_differentialsToConormal
-    (g : f.relativeDifferentials ⟶ conormalSheaf (pullback.diagonal f))
+    (g : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ⟶ conormalSheaf (pullback.diagonal f))
     (hg : ∀ (U : X.Opens) (b : Γ(X, U)),
-      (g.val.app (op U)).hom (f.universalRelativeDerivation.d b) = diagonalD f U b) :
+      (g.val.app (op U)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) = diagonalD f U b) :
     g = differentialsToConormal f := by
-  refine (SheafOfModules.universalDerivation_isUniversal
-    (inverseImageStructureMap f)).desc_eq g ?_
+  refine (AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
+    (AlgebraicGeometry.inverseImageStructureMap f)).desc_eq g ?_
   ext W x
   exact hg W.unop x
 

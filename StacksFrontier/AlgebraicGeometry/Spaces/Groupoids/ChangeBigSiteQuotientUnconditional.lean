@@ -35,15 +35,17 @@ the canonical comparison `u_p [U/R] ⟶ [f⁻¹U/f⁻¹R]`.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -68,7 +70,7 @@ fibred categories over the enlarged localized big fppf site: it has a quasi-inve
 the site, with vertical unit and counit. -/
 @[stacks 04WX]
 theorem isEquivalenceOver_changeBigSiteQuotientEquivalence :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
       (pullbackQuotientStack h S hS G).p
       (changeBigSiteQuotientEquivalence B B' h S hS G)) :=
@@ -78,3 +80,4 @@ theorem isEquivalenceOver_changeBigSiteQuotientEquivalence :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

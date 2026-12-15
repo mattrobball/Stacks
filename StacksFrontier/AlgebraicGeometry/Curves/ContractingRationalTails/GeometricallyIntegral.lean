@@ -52,14 +52,14 @@ variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
 /-- **A rational tail is one-dimensional.** Its support is an irreducible component of the
 equidimensional one-dimensional curve `X`. -/
 theorem topologicalKrullDim_subscheme_eq_one_of_isRationalTail
-    (hdim : topologicalKrullDim X = 1) (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (hdim : topologicalKrullDim X = 1) (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     topologicalKrullDim C.subscheme = 1 := by
   have hCrange : (Set.range C.subschemeι : Set X) = (C.support : Set X) := C.range_subschemeι
   exact (IsHomeomorph.topologicalKrullDim_eq _
     (C.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr hCrange)).isHomeomorph).trans
     (topologicalKrullDim_irreducibleComponent_eq_one (X ↘ Spec (.of k))
-      (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim)
+      (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim)
       hdim (C.support : Set X) hC.support_mem_irreducibleComponents)
 
 omit [IsProper (X ↘ Spec (.of k))]
@@ -68,13 +68,13 @@ omit [IsProper (X ↘ Spec (.of k))]
 of `X` by the minimal prime of the tail.** The stalk map of the closed immersion is surjective
 with kernel the stalk of the ideal sheaf. -/
 theorem nonempty_ringEquiv_stalk_attachingPoint {C : X.IdealSheafData}
-    (hC : IsRationalTail k X C) :
+    (hC : AlgebraicGeometry.IsRationalTail k X C) :
     Nonempty ((X.presheaf.stalk (C.subschemeι hC.attachingPoint) ⧸
-        IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) ≃+*
+        AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) ≃+*
       C.subscheme.presheaf.stalk hC.attachingPoint) := by
   have hker : RingHom.ker (C.subschemeι.stalkMap hC.attachingPoint).hom =
-      IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) := by
-    rw [← IdealSheafData.stalk_ker_of_isClosedImmersion C.subschemeι hC.attachingPoint,
+      AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) := by
+    rw [← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion C.subschemeι hC.attachingPoint,
       Scheme.IdealSheafData.ker_subschemeι]
   rw [← hker]
   exact ⟨RingHom.quotientKerEquivOfSurjective (C.subschemeι.stalkMap_surjective _)⟩
@@ -85,20 +85,20 @@ local ring has two minimal primes, so it is not a field; and it is at most one-d
 the tail is. -/
 theorem ringKrullDim_stalk_attachingPoint_eq_one
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     ringKrullDim (C.subscheme.presheaf.stalk hC.attachingPoint) = 1 := by
   have hmin := stalk_mem_minimalPrimes_of_isRationalTail hC
-  have hne : IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ≠
+  have hne : AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ≠
       IsLocalRing.maximalIdeal _ :=
     ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard hmin (by
       rw [encard_minimalPrimes_stalk_attachingPoint_eq_two k X hdim hnodal C hC]
       decide)
-  have : (IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)).IsPrime := hmin.1.1
+  have : (AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)).IsPrime := hmin.1.1
   obtain ⟨e⟩ := nonempty_ringEquiv_stalk_attachingPoint k X hC
   have hone : 1 ≤ ringKrullDim (X.presheaf.stalk (C.subschemeι hC.attachingPoint) ⧸
-      IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) := by
+      AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) := by
     have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk (C.subschemeι hC.attachingPoint) ⧸
-        IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) := fun _ =>
+        AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint)) := fun _ =>
       hne (IsLocalRing.eq_maximalIdeal ((Ideal.Quotient.maximal_ideal_iff_isField_quotient
         _).mpr Ring.KrullDimLE.isField_of_isDomain))
     rw [Ring.krullDimLE_iff] at hnk
@@ -106,7 +106,7 @@ theorem ringKrullDim_stalk_attachingPoint_eq_one
   rw [ringKrullDim_eq_of_ringEquiv e] at hone
   refine le_antisymm ?_ hone
   rw [← topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC]
-  exact ringKrullDim_stalk_le_topologicalKrullDim _
+  exact AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim _
 
 /-- **The local ring of a rational tail at its attaching point is regular.** The local ring of
 `X` at the attaching point is reduced with delta invariant one and exactly two minimal primes,
@@ -115,7 +115,7 @@ one-dimensional (`Ring.isDiscreteValuationRing_quotient_minimalPrimes_of_deltaIn
 the local ring of the tail is that quotient. -/
 theorem isRegularLocalRing_stalk_attachingPoint
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     IsRegularLocalRing (C.subscheme.presheaf.stalk hC.attachingPoint) := by
   let y := C.subschemeι hC.attachingPoint
   obtain ⟨hred, hδ, -⟩ :=
@@ -124,11 +124,11 @@ theorem isRegularLocalRing_stalk_attachingPoint
   have htwo := encard_minimalPrimes_stalk_attachingPoint_eq_two k X hdim hnodal C hC
   have := hred
   have : IsNagataRing (X.presheaf.stalk y) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
   have hmin := stalk_mem_minimalPrimes_of_isRationalTail hC
-  have : (IdealSheafData.stalk C y).IsPrime := hmin.1.1
+  have : (AlgebraicGeometry.IdealSheafData.stalk C y).IsPrime := hmin.1.1
   obtain ⟨e⟩ := nonempty_ringEquiv_stalk_attachingPoint k X hC
-  have hdimq : ringKrullDim (X.presheaf.stalk y ⧸ IdealSheafData.stalk C y) = 1 := by
+  have hdimq : ringKrullDim (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk C y) = 1 := by
     rw [ringKrullDim_eq_of_ringEquiv e]
     exact ringKrullDim_stalk_attachingPoint_eq_one k X hdim hnodal C hC
   obtain ⟨a, b, hab, hset⟩ := Set.encard_eq_two.mp htwo
@@ -146,9 +146,9 @@ theorem isRegularLocalRing_stalk_attachingPoint
     Ring.isDiscreteValuationRing_quotient_minimalPrimes_of_deltaInvariant_eq_one
       (X.presheaf.stalk y) inferInstance hfin hab' hδ ⟨_, hmin⟩ hdimq
   have := hdom
-  have : IsLocalRing (X.presheaf.stalk y ⧸ IdealSheafData.stalk C y) :=
+  have : IsLocalRing (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk C y) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  have : IsRegularLocalRing (X.presheaf.stalk y ⧸ IdealSheafData.stalk C y) :=
+  have : IsRegularLocalRing (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk C y) :=
     ((isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _ hdimq).out 3 1).mp hdvr
   exact IsRegularLocalRing.of_ringEquiv e
 
@@ -158,14 +158,14 @@ local ring is regular (`Stacks.Curves.isRegularLocalRing_stalk_attachingPoint`),
 `AlgebraicGeometry.geometricallyIntegral_toSpecΓ_of_isRegularLocalRing` applies. -/
 theorem geometricallyIntegral_toSpecΓ_of_isRationalTail
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-    GeometricallyIntegral C.subscheme.toSpecΓ := by
-  have : IsIntegral C.subscheme := hC.isIntegral
+    AlgebraicGeometry.GeometricallyIntegral C.subscheme.toSpecΓ := by
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have : IsIso (C.subscheme.Γevaluation hC.attachingPoint) := hC.isIso_Γevaluation_attachingPoint
-  exact geometricallyIntegral_toSpecΓ_of_isRegularLocalRing (C.subschemeι ≫ (X ↘ Spec (.of k)))
+  exact AlgebraicGeometry.geometricallyIntegral_toSpecΓ_of_isRegularLocalRing (C.subschemeι ≫ (X ↘ Spec (.of k)))
     hC.attachingPoint (isRegularLocalRing_stalk_attachingPoint k X hdim hnodal C hC)
 
 /-- **The field of global functions of a rational tail is a separable extension of `k`.** It is
@@ -175,15 +175,15 @@ extension of `k` because the attaching point is a node
 (`Stacks.Curves.isFiniteSeparable_residueField_attachingPoint`). -/
 theorem isSeparable_globalSections_of_isRationalTail
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
     letI : Algebra k Γ(C.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
         (C.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.toAlgebra
     Algebra.IsSeparable k Γ(C.subscheme, ⊤) := by
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let algC : Algebra k Γ(C.subscheme, ⊤) :=

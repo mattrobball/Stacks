@@ -43,9 +43,10 @@ These are the ideal-level ingredients of the naturality of
   `Stacks.ClosedImmersion.pullbackCompIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -58,18 +59,19 @@ theorem SheafOfModules.Submodule.eqToHom_toSheafOfModules_comp_ι {C : Type*} [C
   exact Category.id_comp _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section SchemeSquare
 
-variable {Z' Z T' T : Scheme.{u}}
+variable {Z' Z T' T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The composition law of inverse images of modules on schemes is the inverse of the one of
 ringed spaces. -/
 theorem scheme_modules_pullbackComp_hom_app_eq (f : Z' ⟶ Z) (g : Z ⟶ T)
     (N : T.Modules) :
-    (Scheme.Modules.pullbackComp f g).hom.app N =
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app N =
       (RingedSpaceModuleAdjunction.modulePullbackComp f.toLRSHom.toShHom
         g.toLRSHom.toShHom).inv.app N :=
   rfl
@@ -89,7 +91,7 @@ theorem schemePullbackCompOfEq_hom_app_comp_inv_app (i : Z' ⟶ T') (k : T' ⟶ 
     simp only [schemePullbackCompOfEq, eqToIso_refl, Iso.trans_refl]
     rfl
   have hR : (schemePullbackCompOfEq i k (f ≫ j) h₂).inv.app N =
-      (eqToHom (congrArg Scheme.Modules.pullback h₂.symm)).app N ≫
+      (eqToHom (congrArg AlgebraicGeometry.Scheme.Modules.pullback h₂.symm)).app N ≫
         (RingedSpaceModuleAdjunction.modulePullbackComp i.toLRSHom.toShHom
           k.toLRSHom.toShHom).hom.app N := by
     simp only [schemePullbackCompOfEq, Iso.trans_inv, eqToIso.inv, NatTrans.comp_app]
@@ -218,9 +220,9 @@ theorem modulePullback_map_yonedaSpaceMap {T T' : BigFppfOver B S hS} (b : T' �
 
 /-- The inverse images of modules on schemes in the spellings of Mathlib and of ringed spaces
 agree on morphisms. -/
-theorem scheme_modules_pullback_map_eq_pullbackFunctor_map {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem scheme_modules_pullback_map_eq_pullbackFunctor_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {M N : Y.Modules} (g : M ⟶ N) :
-    (Scheme.Modules.pullback f).map g =
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map g =
       (Stacks.RingedSpace.pullbackFunctor (ringedSpaceHom f)).map g :=
   rfl
 
@@ -229,11 +231,11 @@ theorem scheme_modules_pullback_map_eq_pullbackFunctor_map {X Y : Scheme.{u}} (f
 theorem zariskiReadingPullbackHom_naturality_yonedaSpaceMap
     {M N : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS
         T).property} (g : M ⟶ N) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
           ((zariskiReadingFunctor T).map g) ≫ (zariskiReadingPullbackHom b).app N =
       (zariskiReadingPullbackHom b).app M ≫
         (zariskiReadingFunctor T').map ((modulePullback B S hS (yonedaSpaceMap b)).map g) := by
-  have h : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
+  have h : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
           ((zariskiReadingFunctor T).map g) ≫ (zariskiReadingPullbackHom b).app N =
       (zariskiReadingPullbackHom b).app M ≫
         (zariskiReadingFunctor T').map
@@ -297,7 +299,7 @@ theorem zariskiReadingKernelIdealIso_naturality_left
           (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j) (yonedaSpaceMap b) sq hb) ≫
         (zariskiReadingKernelIdealIso j').hom ≫
         Stacks.ClosedImmersion.idealSheafι ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map b)).map
           ((zariskiReadingFunctor T).map (kernelIdealSheaf B S hS (yonedaSpaceMap j)).ι) ≫
         (Stacks.RingedSpace.pullbackFunctor
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map b))).map
@@ -359,3 +361,4 @@ end KernelIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -81,6 +81,7 @@ A graded ring acts on a ℤ-graded module by `VAdd ℕ ℤ`, supplied here as a 
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 01M6 "part (1), the structure sheaf"
   AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf
 
@@ -88,9 +89,10 @@ add_to_stacks 01M6 "part (2), the homogeneous spectrum as a locally ringed space
   AlgebraicGeometry.Proj.toLocallyRingedSpace
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 open CategoryTheory TopologicalSpace Opposite TopCat DirectSum
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u v w t
 
@@ -990,3 +992,4 @@ public noncomputable def associatedModuleSheafStandardOpenEquiv {f : S} {d : ℕ
       degreeZeroToSection_surjective 𝒜 𝒨 hf hd⟩).symm
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
+end Stacks

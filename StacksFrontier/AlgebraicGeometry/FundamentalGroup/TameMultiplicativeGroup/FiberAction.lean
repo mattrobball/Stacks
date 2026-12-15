@@ -30,13 +30,15 @@ base points.
   determined by its values at the base points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial Stacks.TraceFormula
+open _root_.CategoryTheory _root_.Polynomial Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -155,7 +157,7 @@ omit [Fintype k] in
 /-- Two elements of `π₁ᵗ` agreeing at every point of every fibre are equal. -/
 theorem tameFundamentalGroup_ext {σ τ : tameFundamentalGroup k}
     (h : ∀ Y y, autApply σ Y y = autApply τ Y y) : σ = τ :=
-  Aut.ext (Iso.ext (NatTrans.ext (funext fun Y ↦ by
+  Aut.ext (Iso.ext (NatTrans.ext (_root_.funext fun Y ↦ by
     ext y
     exact h Y y)))
 
@@ -187,27 +189,27 @@ theorem autApply_tameAutHom (γ : Gamma (inverseCharacter (Fintype.card k))) (Y 
 variable (k) in
 /-- **The base point of the layer `K_m`**, the point `Spec k₀^{(m)} : Spec Ω ⟶ K_m`. -/
 def basePoint (m : ℕ) : (tameFiberFunctor k).obj (towerCover k m) :=
-  (⟨Spec.map (CommRingCat.ofHom (towerPoint k m)), by
-    change Spec.map (CommRingCat.ofHom (towerPoint k m)) ≫
-      Spec.map (CommRingCat.ofHom (kummerMap k (towerField k m) (towerN k m))) = _
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, towerPoint_comp_kummerMap, specMap_baseHom]⟩ :
+  (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (towerPoint k m)), by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (towerPoint k m)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (kummerMap k (towerField k m) (towerN k m))) = _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, towerPoint_comp_kummerMap, specMap_baseHom]⟩ :
     finiteEtaleFiber (genericGeometricPoint k) (towerCover k m).obj)
 
 /-- The map `Γ(K_m) → Ω` of the base point of `K_m` is `Γ(Spec R) ≅ R` followed by
 `towerPoint k m`. -/
 theorem pointRingHom_basePoint (m : ℕ) :
     pointRingHom (basePoint k m).val =
-      (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom (towerPoint k m) := by
-  apply Spec.map_injective
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom (towerPoint k m) := by
+  apply AlgebraicGeometry.Spec.map_injective
   rw [specMap_pointRingHom]
-  change Spec.map (CommRingCat.ofHom (towerPoint k m)) ≫
-    (Spec (CommRingCat.of (Ring (towerField k m)))).isoSpec.hom = _
-  rw [Scheme.isoSpec_Spec_hom]
-  exact (Spec.map_comp _ _).symm
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (towerPoint k m)) ≫
+    (AlgebraicGeometry.Spec (CommRingCat.of (Ring (towerField k m)))).isoSpec.hom = _
+  rw [AlgebraicGeometry.Scheme.isoSpec_Spec_hom]
+  exact (AlgebraicGeometry.Spec.map_comp _ _).symm
 
 /-- The ring map of the base point of `K_m` is `towerPoint k m ∘ (Γ(Spec R) ≅ R)`. -/
 theorem fiberRingHom_basePoint (m : ℕ) :
-    fiberRingHom (basePoint k m) = (towerPoint k m).comp (Scheme.ΓSpecIso _).hom.hom := by
+    fiberRingHom (basePoint k m) = (towerPoint k m).comp (AlgebraicGeometry.Scheme.ΓSpecIso _).hom.hom := by
   rw [fiberRingHom, pointRingHom_basePoint]
   rfl
 
@@ -215,8 +217,8 @@ theorem fiberRingHom_basePoint (m : ℕ) :
 `R ≅ Γ(Spec R)`. -/
 theorem strHom_towerCover (m : ℕ) :
     strHom (towerCover k m).obj =
-      CommRingCat.ofHom (kummerMap k (towerField k m) (towerN k m)) ≫ (Scheme.ΓSpecIso _).inv := by
-  rw [Scheme.ΓSpecIso_inv_naturality]
+      CommRingCat.ofHom (kummerMap k (towerField k m) (towerN k m)) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv := by
+  rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 /-- The ring map `Γ(Y) → 𝔽_{m!}[X]_X` of a point with values in the `m`-th layer. -/
@@ -247,13 +249,13 @@ theorem factorRingHom_comp_strHom {Y : TameCover k} (y : (tameFiberFunctor k).ob
 def factorTheta {Y : TameCover k} (y : (tameFiberFunctor k).obj Y) (m : ℕ)
     (hm : ∀ c, fiberRingHom y c ∈ (towerPoint k m).range) :
     Γ(Y.obj.left, ⊤) ⟶ Γ((towerCover k m).obj.left, ⊤) :=
-  CommRingCat.ofHom (factorRingHom y m hm) ≫ (Scheme.ΓSpecIso _).inv
+  CommRingCat.ofHom (factorRingHom y m hm) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv
 
 /-- `factorTheta y m hm` is `factorRingHom y m hm` followed by `R ≅ Γ(Spec R)`. -/
 theorem factorTheta_apply {Y : TameCover k} (y : (tameFiberFunctor k).obj Y) (m : ℕ)
     (hm : ∀ c, fiberRingHom y c ∈ (towerPoint k m).range) (c : Γ(Y.obj.left, ⊤)) :
     (factorTheta y m hm).hom c =
-      (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom (factorRingHom y m hm c) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom (factorRingHom y m hm c) :=
   rfl
 
 /-- `factorTheta y m hm` is compatible with the structure maps of `Y` and of `K_m`. -/
@@ -265,7 +267,7 @@ theorem strHom_comp_factorTheta {Y : TameCover k} (y : (tameFiberFunctor k).obj 
     ext z
     exact RingHom.congr_fun (factorRingHom_comp_strHom y m hm) z
   exact (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ (Scheme.ΓSpecIso _).inv) h1).trans (strHom_towerCover m).symm)
+    ((congrArg (· ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv) h1).trans (strHom_towerCover m).symm)
 
 /-- **The map of covers `K_m → Y`** sending the base point to a point with values in the `m`-th
 layer. -/
@@ -286,12 +288,12 @@ theorem map_factorMap_basePoint {Y : TameCover k} (y : (tameFiberFunctor k).obj 
     rfl
   rw [h1, RingHom.comp_apply, fiberRingHom_basePoint]
   refine (congrArg ((towerPoint k m).comp
-    (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom)
       (factorTheta_apply y m hm c)).trans ?_
-  have hinv : (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
+  have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
         (factorRingHom y m hm c)) = factorRingHom y m hm c :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso _).inv_hom_id _
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso _).inv_hom_id _
   exact (congrArg (towerPoint k m) hinv).trans
     (RingHom.congr_fun (towerPoint_factorRingHom y m hm) c)
 
@@ -319,3 +321,4 @@ theorem autApply_basePoint_of_succ {σ τ : tameFundamentalGroup k} (m : ℕ)
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

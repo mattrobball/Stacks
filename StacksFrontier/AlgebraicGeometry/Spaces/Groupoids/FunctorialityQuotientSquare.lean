@@ -100,17 +100,19 @@ not rewrite here, as those two docstrings record.
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The two legs of the square -/
@@ -136,20 +138,20 @@ noncomputable def auxQuotientToSource (φ : Hom G G') :
 the big fppf site: the 2-fibre product of Stacks 0040 of the canonical projection of Stacks 044R
 and the induced 1-morphism of Stacks 046Q. -/
 noncomputable abbrev auxTwoFibreProductObj (φ : Hom G G') : Type (u + 1) :=
-  TwoFibreProductOver (fibredCategory C S hS G'.objects.obj).val.p (quotientStack G).p
+  CategoryTheory.TwoFibreProductOver (fibredCategory C S hS G'.objects.obj).val.p (quotientStack G).p
     (quotientStack G').p (quotientStackProjection G').toFunctor (quotientStackMap φ).toFunctor
 
 /-- The structure functor of the 2-fibre product of Stacks 04Y4. -/
 noncomputable abbrev auxTwoFibreProduct (φ : Hom G G') :
     auxTwoFibreProductObj φ ⥤ BigFppfOver C S hS :=
-  TwoFibreProductOver.structureFunctor _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _
 
 /-- **The 2-fibre product of Stacks 04Y4 is fibred in groupoids**, by Stacks 0041: the fibred
 category of an algebraic space and the two quotient stacks are, and the projection and the induced
 1-morphism are strictly over the site. -/
 theorem isFiberedInGroupoids_auxTwoFibreProduct (φ : Hom G G') :
-    (auxTwoFibreProduct φ).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (auxTwoFibreProduct φ)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (fibredCategory C S hS G'.objects.obj).property
     (isFiberedInGroupoids_quotientStack G) (isFiberedInGroupoids_quotientStack G')
     (quotientStackProjection G').w (quotientStackMap φ).w
@@ -166,7 +168,7 @@ noncomputable def auxComparison (φ : Hom G G')
     (ht : ∀ x, (quotientStack G').p.IsHomLift
       (𝟙 ((quotientStack (auxGroupoid φ)).p.obj x)) (t.hom.app x)) :
     (quotientStack (auxGroupoid φ)).obj ⥤ auxTwoFibreProductObj φ :=
-  TwoFibreProductOver.lift _ _ _ _ _ _ (auxQuotientToTargetObjects φ).toFunctor
+  CategoryTheory.TwoFibreProductOver.lift _ _ _ _ _ _ (auxQuotientToTargetObjects φ).toFunctor
     (auxQuotientToSource φ).toFunctor (auxQuotientToTargetObjects φ).w
     (auxQuotientToSource φ).w t ht
 
@@ -178,7 +180,7 @@ theorem auxComparison_comp (φ : Hom G G')
     (ht : ∀ x, (quotientStack G').p.IsHomLift
       (𝟙 ((quotientStack (auxGroupoid φ)).p.obj x)) (t.hom.app x)) :
     auxComparison φ t ht ⋙ auxTwoFibreProduct φ = (quotientStack (auxGroupoid φ)).p :=
-  TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- **The first projection of the comparison 1-morphism is the first leg**, on the nose. -/
 theorem auxComparison_comp_fst (φ : Hom G G')
@@ -187,7 +189,7 @@ theorem auxComparison_comp_fst (φ : Hom G G')
     (ht : ∀ x, (quotientStack G').p.IsHomLift
       (𝟙 ((quotientStack (auxGroupoid φ)).p.obj x)) (t.hom.app x)) :
     auxComparison φ t ht ⋙
-        TwoFibreProductOver.fst (fibredCategory C S hS G'.objects.obj).val.p
+        CategoryTheory.TwoFibreProductOver.fst (fibredCategory C S hS G'.objects.obj).val.p
           (quotientStack G).p (quotientStack G').p (quotientStackProjection G').toFunctor
           (quotientStackMap φ).toFunctor =
       (auxQuotientToTargetObjects φ).toFunctor :=
@@ -200,7 +202,7 @@ theorem auxComparison_comp_snd (φ : Hom G G')
     (ht : ∀ x, (quotientStack G').p.IsHomLift
       (𝟙 ((quotientStack (auxGroupoid φ)).p.obj x)) (t.hom.app x)) :
     auxComparison φ t ht ⋙
-        TwoFibreProductOver.snd (fibredCategory C S hS G'.objects.obj).val.p
+        CategoryTheory.TwoFibreProductOver.snd (fibredCategory C S hS G'.objects.obj).val.p
           (quotientStack G).p (quotientStack G').p (quotientStackProjection G').toFunctor
           (quotientStackMap φ).toFunctor =
       (auxQuotientToSource φ).toFunctor :=
@@ -211,9 +213,9 @@ theorem auxComparison_comp_snd (φ : Hom G G')
 /-- The first leg read on the pointwise groupoid presentations: a point `(u, r')` of `U''` over a
 test object goes to the point `s'(r')` of `U'`, included in the evaluated groupoid of `G'`. -/
 noncomputable def auxPointwiseFst (φ : Hom G G') :
-    (presheafOfGroupoids
+    (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj ⥤
-      (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj :=
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj :=
   (pointwiseOfInvariant (auxGroupoid φ) (auxToTargetObjects φ).hom
       (hom_comp_eq_of_invariant (auxGroupoid φ) (auxToTargetObjects_invariant φ))).toFunctor ⋙
     pointwiseObjectInclusion G'
@@ -221,28 +223,28 @@ noncomputable def auxPointwiseFst (φ : Hom G G') :
 /-- The second leg read on the pointwise groupoid presentations: a point `(u, r')` of `U''` over a
 test object goes to the point `f(u)` of `U'`. -/
 noncomputable def auxPointwiseSnd (φ : Hom G G') :
-    (presheafOfGroupoids
+    (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj ⥤
-      (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj :=
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj :=
   (quotientPointwiseMap (auxHom φ)).toFunctor ⋙ (quotientPointwiseMap φ).toFunctor
 
 /-- The two pointwise legs agree on test objects. -/
 @[simp]
 theorem auxPointwiseFst_obj_base (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     ((auxPointwiseFst φ).obj P).base = P.base := rfl
 
 /-- The two pointwise legs agree on test objects. -/
 @[simp]
 theorem auxPointwiseSnd_obj_base (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     ((auxPointwiseSnd φ).obj P).base = P.base := rfl
 
 /-- **The first pointwise leg sends `(u, r')` to `s'(r')`.** -/
 theorem auxPointwiseFst_obj_fiber (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     ((auxPointwiseFst φ).obj P).fiber =
       G'.source.hom.app (Opposite.op P.base)
@@ -250,7 +252,7 @@ theorem auxPointwiseFst_obj_fiber (φ : Hom G G')
 
 /-- **The second pointwise leg sends `(u, r')` to `f(u)`.** -/
 theorem auxPointwiseSnd_obj_fiber (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     ((auxPointwiseSnd φ).obj P).fiber =
       φ.toGroupoidHom.mapObjects.app (Opposite.op P.base)
@@ -279,7 +281,7 @@ composed by the `Category` instance of `CategoryTheory.Pseudofunctor.CoGrothendi
 chain `AlgebraicGeometry.Stack.presheafOfGroupoids` to that instance is not type-correct at the
 `implicit` transparency level that `rw` and `simp` re-check against. -/
 theorem pointwiseComp_base {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Grpd.{u, u}}
-    {X Y Z : (presheafOfGroupoids F).obj} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    {X Y Z : (CategoryTheory.presheafOfGroupoids F).obj} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).base = f.base ≫ g.base := rfl
 
 /-- **The fibre component of a composite of arrows of a pointwise groupoid fibration**: the
@@ -292,7 +294,7 @@ This is `CategoryTheory.Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber` 
 instance and does not rewrite an arrow of a pointwise groupoid fibration, so the naturality square
 of a 2-cell between two legs read on the pointwise presentations cannot be opened with it. -/
 theorem pointwiseComp_fiber {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Grpd.{u, u}}
-    {X Y Z : (presheafOfGroupoids F).obj} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    {X Y Z : (CategoryTheory.presheafOfGroupoids F).obj} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).fiber =
       f.fiber ≫
         ((F ⋙ Grpd.forgetToCat).toPseudofunctor'.map f.base.op.toLoc).toFunctor.map g.fiber ≫
@@ -310,7 +312,7 @@ of the evaluated groupoid of `G'`, which goes from `s'(r')` — the value of the
 — to `f(u)` — the value of the second — the target of `r'` being `f(u)` by the defining square of
 `U''`. It is vertical: its base component is an identity. -/
 noncomputable def auxPointwiseCellHom (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     (auxPointwiseFst φ).obj P ⟶ (auxPointwiseSnd φ).obj P where
   base := 𝟙 P.base
@@ -321,7 +323,7 @@ noncomputable def auxPointwiseCellHom (φ : Hom G G')
 /-- The component of the 2-cell lies over an identity of the site. -/
 @[simp]
 theorem auxPointwiseCellHom_base (φ : Hom G G')
-    (P : (presheafOfGroupoids
+    (P : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     (auxPointwiseCellHom φ P).base = 𝟙 P.base := rfl
 
@@ -329,7 +331,7 @@ theorem auxPointwiseCellHom_base (φ : Hom G G')
 pointwise legs act on test objects as the identity, so each side lies over the base morphism of
 the given arrow. -/
 theorem auxPointwiseCellHom_naturality_base (φ : Hom G G')
-    {P Q : (presheafOfGroupoids
+    {P Q : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj} (m : P ⟶ Q) :
     (((auxPointwiseFst φ).map m ≫ auxPointwiseCellHom φ Q) :
         (auxPointwiseFst φ).obj P ⟶ (auxPointwiseSnd φ).obj Q).base =
@@ -342,3 +344,4 @@ end Cell
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

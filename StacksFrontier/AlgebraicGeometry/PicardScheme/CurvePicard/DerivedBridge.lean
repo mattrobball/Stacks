@@ -59,20 +59,20 @@ affine open.** -/
 theorem isZero_cohomology_preimage_of_isZero_homology (F : Y.Modules) [F.IsQuasicoherent] (p : ℕ)
     (h : IsZero ((homologyFunctor T.Modules (p : ℤ)).obj (derivedPushforwardModule f F)))
     (V : T.Opens) (hV : IsAffineOpen V) :
-    IsZero (((moduleGlobalSections (f ⁻¹ᵁ V)).rightDerived p).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections (f ⁻¹ᵁ V)).rightDerived p).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) := by
   have : IsAffine V := hV
-  have h1 : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F) :=
+  have h1 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F) :=
     open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
     isZero_rightDerivedPlus_of_isZero_homologyFunctor_derivedPushforward f F p h
-  have h3 : IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj
+  have h3 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) :=
     ((Scheme.Modules.restrictFunctor V.ι).map_isZero h1).of_iso
-      (ProjectiveCoherentImage.higherDirectImageRestrictObjIso f V F p)
+      (AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso f V F p)
   have h4 : IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerived p).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) :=
     h3.of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ p).app _)
-  have h5 := (moduleGlobalSections V).map_isZero h4
+  have h5 := (AlgebraicGeometry.moduleGlobalSections V).map_isZero h4
   have h6 := h5.of_iso
     (Stacks.AlgebraicGeometry.HigherDirectImageQcoh.sectionsRightDerivedPushforwardIso (f ∣_ V)
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) p)
@@ -147,8 +147,8 @@ theorem finrank_fibreCohomology_one_eq_zero_of_isZero_homology
   have : IsSeparated (chartMap fT V hV) := isSeparated_of_isPullback' fX _ _ hsq
   have : IsProper (chartMap fT V hV) := isProper_of_isPullback' fX _ _ hsq
   have h1 := isZero_cohomology_preimage_of_isZero_homology fT L 1 h V hV
-  have h1' : IsZero (((moduleGlobalSections (fT ⁻¹ᵁ V)).rightDerived 1).obj L') :=
-    h1.of_iso (((moduleGlobalSections (fT ⁻¹ᵁ V)).rightDerived 1).mapIso
+  have h1' : IsZero (((AlgebraicGeometry.moduleGlobalSections (fT ⁻¹ᵁ V)).rightDerived 1).obj L') :=
+    h1.of_iso (((AlgebraicGeometry.moduleGlobalSections (fT ⁻¹ᵁ V)).rightDerived 1).mapIso
       ((Scheme.Modules.restrictFunctorIsoPullback (fT ⁻¹ᵁ V).ι).app L)).symm
   have hU' := iSup_sqCover U hU ((fT ⁻¹ᵁ V).ι ≫ gT)
   have hUaff' := isAffineOpen_sqCover fX U hUaff _ _ hsq

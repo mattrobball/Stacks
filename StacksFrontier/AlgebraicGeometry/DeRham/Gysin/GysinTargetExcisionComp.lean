@@ -138,19 +138,19 @@ coherence of one that does.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.SupportedFraction
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 
 universe u
 
@@ -721,10 +721,10 @@ isomorphism the Gysin material uses. -/
 theorem mapDerivedCategoryHomologyIso_eq {A B : Type*} [Category* A] [Category* B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] (F : A ⥤ B) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (n : ℤ) :
-    mapDerivedCategoryHomologyIso F n = F.mapDerivedCategoryHomologyFunctorIso n := by
+    mapDerivedCategoryHomologyIso F n = (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n) := by
   refine Iso.ext (Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso A (ComplexShape.up ℤ)) fun P => ?_)
-  rw [Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q]
+  rw [CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q]
   simp [mapDerivedCategoryHomologyIso, mapHomologicalComplexHomologyIso]
   rfl
 
@@ -897,8 +897,8 @@ theorem mapDerivedCategoryHomologyIso_comp (n : ℤ)
               (modulePullback (f ≫ g))
               (Stacks.DerivedPullback.Composition.modulePullbackComp f g)).hom.app A) ≫ _ = _
   rw [Functor.map_comp, Category.assoc,
-    Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app, ← Category.assoc,
-    Functor.mapDerivedCategoryHomologyFunctorIso_comp_app, Category.assoc]
+    CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app, ← Category.assoc,
+    CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp_app, Category.assoc]
 
 /-- **Transitivity of the derived isomorphism.**  `supportCohomologyDerivedIso` for `f ≫ g` is
 the one for `g`, read inside `D(f^*)`, followed by the one for `f` at `g^* M`, with the

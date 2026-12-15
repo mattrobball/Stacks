@@ -11,10 +11,12 @@ extension; Tag 0BRN: iterating it, a solution yields a separable solution.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 universe uA uB uK uL uK₁ uK₂
 
@@ -810,3 +812,4 @@ theorem exists_isSeparableSolution_of_exists_isSolution
     (Field.finInsepDegree K K₂) K₂ rfl hsolution
 
 end IsDiscreteValuationRing
+end Stacks

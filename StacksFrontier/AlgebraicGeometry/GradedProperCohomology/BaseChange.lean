@@ -113,7 +113,7 @@ variable {X : Scheme.{u}}
 
 /-- **The scheme `X' = Spec(B) ×_{Spec(A)} X`** of [Stacks, Tag 0897]'s proof. -/
 abbrev baseChange (f : X ⟶ Spec (.of A)) : Scheme.{u} :=
-  pullback (specAlgebraMap A B) f
+  Limits.pullback (specAlgebraMap A B) f
 
 /-- **The projection `π : X' ⟶ X`** of [Stacks, Tag 0897]'s proof. -/
 abbrev baseChangeProj (f : X ⟶ Spec (.of A)) : baseChange A B f ⟶ X :=
@@ -153,7 +153,7 @@ instance isLocallyNoetherian_baseChange [IsNoetherianRing A] [Algebra.FiniteType
 
 /-! ### The two parts of Tag 0897 over the constructed square -/
 
-variable {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+variable {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-- **[Stacks, Tag 0897] part (1), over the fibre product square of the source's own proof.** Let
 `A` be a Noetherian ring, `B` a finitely generated graded `A`-algebra, `f : X ⟶ Spec A` proper
@@ -169,11 +169,11 @@ the affine `Stacks.Coherent.IsFiniteTypeOnAffine`, as in
 theorem moduleFinite_gradedCohomologySum_baseChange
     [IsNoetherianRing A] (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (p : ℕ)
-    (F' : (baseChange A B f).Modules) [F'.IsCoherent]
+    (F' : (baseChange A B f).Modules) [(Root.SheafOfModules.IsCoherent F')]
     [Module B (gradedCohomologySum F p)]
     (cmp : gradedCohomologySum F p ≃ₗ[B]
       ↥((ModuleCat.restrictScalars (specAlgebraRingHom B (baseChangeToSpec A B f))).obj
@@ -193,15 +193,15 @@ affine projection `π` are no longer binders. -/
 theorem exists_isZero_pieceTwistCohomology_baseChange
     [IsNoetherianRing A] (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L)
-    (F' : (baseChange A B f).Modules) [F'.IsCoherent]
+    (F' : (baseChange A B f).Modules) [(Root.SheafOfModules.IsCoherent F')]
     (hcmp : ∀ p d : ℕ,
       IsZero ((ModuleCat.restrictScalars (baseChangeToSpec A B f).appTop.hom).obj
           (cohomologyOf (baseChange A B f) p
-            (tensorModules (baseChange A B f) F'
+            (RelativeVeryAmple.tensorModules (baseChange A B f) F'
               (tensorPowModule (baseChange A B f)
                 (Stacks.AmpleLocallyClosed.pullbackModule (baseChangeProj A B f) L)
                 (d : ℤ))))) →

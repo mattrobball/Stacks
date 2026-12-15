@@ -95,9 +95,10 @@ restricting to the identity is of that form by **Stacks 08LJ**, and is invertibl
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -475,3 +476,4 @@ theorem exists_identityLiftAut_equiv_ext_zero [CategoryTheory.HasExt.{w}
 end AlgebraicGeometry.RingedSpaceThickening.FlatModuleDeformation
 
 end
+end Stacks

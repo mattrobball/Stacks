@@ -38,7 +38,7 @@ Chern classes are defined (Stacks 0GUE (2)), and its total Chern class is the al
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -58,7 +58,7 @@ abbrev zeroSecObject : DerivedCategory (space 𝒞).Modules :=
 
 /-- The Koszul complex of `φ` vanishes in the degrees below `-r`. -/
 theorem isZero_koszulComplex_X_of_lt {m : ℤ} (hm : m < -(r : ℤ)) :
-    IsZero ((Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)).X m) := by
+    IsZero ((AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)).X m) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, -(n : ℤ) = m := ⟨(-m).toNat, by omega⟩
   have h := isFiniteLocallyFreeOfRank_koszulComplex (kernelModule 𝒞) (koszulMap 𝒞) r (-(n : ℤ))
   rw [koszulRank_neg, Nat.choose_eq_zero_of_lt (by omega)] at h
@@ -68,17 +68,17 @@ include r in
 /-- The Koszul complex of `φ` is bounded. -/
 theorem bounded_koszulComplex :
     CochainComplex.bounded (space 𝒞).Modules
-      (Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) :=
+      (AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) :=
   (CochainComplex.bounded_iff _).2 ⟨-(r : ℤ), 0,
     (CochainComplex.isStrictlyGE_iff _ _).2 fun _ hi => isZero_koszulComplex_X_of_lt 𝒞 r hi,
     (CochainComplex.isStrictlyLE_iff _ _).2 fun _ hi =>
-      Scheme.Modules.isZero_koszulComplex_X _ _ hi⟩
+      AlgebraicGeometry.Scheme.Modules.isZero_koszulComplex_X _ _ hi⟩
 
 include r in
 /-- The terms of the Koszul complex of `φ` are finite locally free. -/
 theorem isFiniteLocallyFree_koszulComplex_X (m : ℤ) :
-    SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings (space 𝒞).toRingedSpace)
-      ((Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)).X m) :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings (space 𝒞).toRingedSpace)
+      ((AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)).X m) :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _
     (koszulRank r m) (hM := isFiniteLocallyFreeOfRank_koszulComplex (kernelModule 𝒞)
@@ -88,7 +88,7 @@ include r in
 /-- The Koszul complex of `φ` is a locally bounded complex of finite locally free modules. -/
 theorem isLocallyBoundedFiniteLocallyFree_koszulComplex :
     IsLocallyBoundedFiniteLocallyFree
-      (Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) :=
+      (AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) :=
   isLocallyBoundedFiniteLocallyFree_of_bounded _ (bounded_koszulComplex 𝒞 r)
     (isFiniteLocallyFree_koszulComplex_X 𝒞 r)
 
@@ -117,7 +117,7 @@ theorem perfectChernClass_zeroSecObject :
     letI := locallyOfFiniteType_proj_comp 𝒞 r C sX
     perfectChernClass C (proj 𝒞 ≫ sX) (hasDefinedChernClasses_zeroSecObject 𝒞 r) =
       complexChernBounded C (proj 𝒞 ≫ sX)
-        (Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) (koszulRank r)
+        (AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) (koszulRank r)
         (isFiniteLocallyFreeOfRank_koszulComplex (kernelModule 𝒞) (koszulMap 𝒞) r) := by
   let := locallyOfFiniteType_proj_comp 𝒞 r C sX
   exact (perfectChernClass_eq_complexChern C (proj 𝒞 ≫ sX) _

@@ -37,18 +37,20 @@ The two agree on the nose.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The étale pullback of an `𝒪_X`-module to a chart space is the 04M0 reading of its
@@ -84,3 +86,5 @@ theorem isFinitePresentation_etaleModulePullback_chartToSpace_iff
   isFinitePresentation_chartSmallEtaleRestriction_iff B S hS X M W
 
 end AlgebraicGeometry.Space
+end
+end Stacks

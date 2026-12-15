@@ -39,15 +39,17 @@ open substack with the open substack cut out by its points is needed.
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object of the final algebraic stack `(Sch/S)` named by an object `V` of the site: the
 morphism `V ⟶ S`, read in the slice over the identity of `S`. -/
@@ -64,16 +66,16 @@ theorem objectStackMap_finalStackObject (V : BigFppfOver B S hS) :
 
 /-- The composite of an open subscheme inclusion with `f` is smooth exactly when the preimage of
 the smooth locus of `f` is everything. -/
-private theorem smooth_ι_comp_iff_preimage_smoothLocus_eq_top {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] (U : X.Opens) :
-    Smooth (U.ι ≫ f) ↔ U.ι ⁻¹ᵁ f.smoothLocus = ⊤ := by
-  rw [Scheme.Hom.preimage_smoothLocus_eq, Scheme.Hom.smoothLocus_eq_top_iff]
+private theorem smooth_ι_comp_iff_preimage_smoothLocus_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : X.Opens) :
+    AlgebraicGeometry.Smooth (U.ι ≫ f) ↔ U.ι ⁻¹ᵁ f.smoothLocus = ⊤ := by
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq, AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff]
 
 /-- **The structure morphism of the stack of a scheme is smooth exactly when the scheme is
 smooth over `S`.** -/
 theorem isSmooth_structureMorphism_schemeStack_iff (V : BigFppfOver B S hS) :
     AlgebraicStacks.IsSmooth B S hS (structureMorphism B S hS (schemeStack.{u, w} B S hS V)) ↔
-      Smooth (B.inclusion.map V.hom) := by
+      AlgebraicGeometry.Smooth (B.inclusion.map V.hom) := by
   rw [← objectStackMap_finalStackObject.{u, w} B S hS V]
   exact smoothObject_schemeStack_iff.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))
     (finalStackObject.{u, w} B S hS V)
@@ -84,7 +86,7 @@ smooth locus (Stacks 0DZR) of the structure morphism of `(Sch/V)`. An object `z`
 lies in `W` exactly when every point of its underlying scheme maps into the smooth locus of
 `V ⟶ S`. -/
 theorem IsSmoothLocus.property_schemeStack_iff (V : BigFppfOver B S hS)
-    [LocallyOfFinitePresentation (B.inclusion.map V.hom)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom)]
     {W : OpenSubstack (schemeStack.{u, w} B S hS V)}
     (hW : IsSmoothLocus B S hS (structureMorphism B S hS (schemeStack.{u, w} B S hS V)) W)
     (z : Over V) :
@@ -131,34 +133,34 @@ theorem IsSmoothLocus.property_schemeStack_iff (V : BigFppfOver B S hS)
     rw [eq_structureMorphism B S hS _ (Bicategory.InducedBicategory.mkHom _),
       isSmooth_structureMorphism_schemeStack_iff] at hsm
     let V'' : (B.inclusion.obj V.left).Opens := V'
-    change Smooth (V''.ι ≫ B.inclusion.map V.hom) at hsm
+    change AlgebraicGeometry.Smooth (V''.ι ≫ B.inclusion.map V.hom) at hsm
     have htop := (smooth_ι_comp_iff_preimage_smoothLocus_eq_top _ V'').1 hsm
     exact (htop ▸ trivial : (⟨_, hv⟩ : V'') ∈ V''.ι ⁻¹ᵁ (B.inclusion.map V.hom).smoothLocus)
   · intro H
     set O := (B.inclusion.map V.hom).smoothLocus
     let g := BigFppfOver.openSubHom B S hS V O
     have hc : AlgebraicStacks.IsSmooth B S hS (schemeStackMap.{u, w} B S hS g) :=
-      isSmooth_schemeStackMap.{u, w} B S hS g (by change Smooth O.ι; infer_instance)
+      isSmooth_schemeStackMap.{u, w} B S hS g (by change AlgebraicGeometry.Smooth O.ι; infer_instance)
     have hcf : AlgebraicStacks.IsSmooth B S hS (schemeStackMap.{u, w} B S hS g ≫
         structureMorphism B S hS (schemeStack.{u, w} B S hS V)) := by
       rw [comp_structureMorphism, isSmooth_structureMorphism_schemeStack_iff]
-      change Smooth (O.ι ≫ B.inclusion.map V.hom)
-      exact (smooth_ι_comp_iff_preimage_smoothLocus_eq_top _ O).2 (Scheme.Opens.ι_preimage_self O)
+      change AlgebraicGeometry.Smooth (O.ι ≫ B.inclusion.map V.hom)
+      exact (smooth_ι_comp_iff_preimage_smoothLocus_eq_top _ O).2 (AlgebraicGeometry.Scheme.Opens.ι_preimage_self O)
     have hle := hW.2 _ (isSmooth_openImage_inclusion_comp B S hS _ _ hc hcf)
     have hrange : Set.range (B.inclusion.map z.hom.left).base ⊆ Set.range O.ι.base := by
       rintro _ ⟨t, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact H t
     let k : z.left ⟶ BigFppfOver.openSubObj B S hS V O := Over.homMk (ObjectProperty.homMk
-      (IsOpenImmersion.lift O.ι (B.inclusion.map z.hom.left) hrange)) (by
+      (AlgebraicGeometry.IsOpenImmersion.lift O.ι (B.inclusion.map z.hom.left) hrange)) (by
         apply ObjectProperty.hom_ext
-        change IsOpenImmersion.lift O.ι (B.inclusion.map z.hom.left) hrange ≫
+        change AlgebraicGeometry.IsOpenImmersion.lift O.ι (B.inclusion.map z.hom.left) hrange ≫
           (O.ι ≫ B.inclusion.map V.hom) = B.inclusion.map z.left.hom
-        rw [← Category.assoc, IsOpenImmersion.lift_fac, ← Functor.map_comp, Over.w])
+        rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, ← Functor.map_comp, Over.w])
     have hk : k ≫ g = z.hom := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact IsOpenImmersion.lift_fac _ _ _
+      exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have := W.strictlyFull
     refine W.property.prop_of_iso ?_
       (hle _ (property_openImage_obj B S hS (schemeStackMap.{u, w} B S hS g) hc (Over.mk k)))
@@ -167,3 +169,4 @@ theorem IsSmoothLocus.property_schemeStack_iff (V : BigFppfOver B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

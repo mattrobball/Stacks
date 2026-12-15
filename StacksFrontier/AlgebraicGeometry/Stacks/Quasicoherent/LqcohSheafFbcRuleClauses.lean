@@ -33,16 +33,18 @@ quasi-coherence and **Stacks 0764** part (3) for the flat base change property.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u t s
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (2) of Stacks 076Z for `LQCoh^fbc`**: the inverse image of a member of the rule
 along a smooth 1-morphism of algebraic stacks is a member. This is **Stacks 0771** part (3),
@@ -58,8 +60,8 @@ theorem isStableUnderSmoothPullback_lqcohSheafFbcModuleRule :
 `F ⋙ q`, is that of the inverse image of presheaves of modules over the strict presentation. -/
 theorem hasSheafFlatBaseChangeProperty_moduleInverseImage_iff {𝒵 𝒳 : Type (u + 1)}
     [Category.{u} 𝒵] [Category.{u} 𝒳] (p : 𝒵 ⥤ BigFppfOver B S hS)
-    (q : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p) (hFq : (F ⋙ q).IsFiberedInGroupoids)
+    (q : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p) (hFq : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ q)))
     (G : SheafOfModules.{u} (Stacks.RelativeCech.moduleRingSheaf B S hS q hq .etale)) :
     HasSheafFlatBaseChangeProperty B E h S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B)
@@ -97,3 +99,4 @@ theorem isSmoothLocal_lqcohSheafFbcModuleRule :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

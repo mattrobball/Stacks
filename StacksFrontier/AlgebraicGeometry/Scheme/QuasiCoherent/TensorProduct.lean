@@ -33,9 +33,11 @@ sectionwise map.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -43,16 +45,17 @@ universe u
 maps `f : M ⟶ M'` and `g : N ⟶ N'`. -/
 public noncomputable def tildeTensorSheafMap (R : CommRingCat.{u})
     {M M' N N' : ModuleCat.{u} R} (f : M ⟶ M') (g : N ⟶ N') :
-    ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Spec R).presheaf,
-      Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-        (Spec R).ringCatSheaf.property⟩).obj (tilde M)).obj (tilde N) ⟶
-      ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Spec R).presheaf,
-        Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-          (Spec R).ringCatSheaf.property⟩).obj (tilde M')).obj (tilde N') :=
-  (Stacks.SheafOfModules.Tensor.sheafification ⟨(Spec R).presheaf,
-      Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-        (Spec R).ringCatSheaf.property⟩).map
-    (PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := (Spec R).presheaf)
-      (tilde.map f).val (tilde.map g).val)
+    ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(AlgebraicGeometry.Spec R).presheaf,
+      Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec R).presheaf (forget₂ CommRingCat RingCat)
+        (AlgebraicGeometry.Spec R).ringCatSheaf.property⟩).obj (AlgebraicGeometry.tilde M)).obj (AlgebraicGeometry.tilde N) ⟶
+      ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(AlgebraicGeometry.Spec R).presheaf,
+        Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec R).presheaf (forget₂ CommRingCat RingCat)
+          (AlgebraicGeometry.Spec R).ringCatSheaf.property⟩).obj (AlgebraicGeometry.tilde M')).obj (AlgebraicGeometry.tilde N') :=
+  (Stacks.SheafOfModules.Tensor.sheafification ⟨(AlgebraicGeometry.Spec R).presheaf,
+      Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec R).presheaf (forget₂ CommRingCat RingCat)
+        (AlgebraicGeometry.Spec R).ringCatSheaf.property⟩).map
+    (PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := (AlgebraicGeometry.Spec R).presheaf)
+      (AlgebraicGeometry.tilde.map f).val (AlgebraicGeometry.tilde.map g).val)
 
 end AlgebraicGeometry
+end Stacks

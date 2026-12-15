@@ -32,7 +32,9 @@ contraction is injective with 2-torsion cokernel.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The numerical type obtained from `T` by relabelling its components along `e`: every datum of
 the component `i` is the datum of the component `e.symm i` of `T`. -/
@@ -242,3 +244,4 @@ public theorem picardGroup_addEquiv_int_of_genus_nonpos (T : NumericalType)
   picardGroup_equiv_int_of_genus_nonpos_aux T.componentCount T rfl hT
 
 end AlgebraicGeometry.NumericalType
+end Stacks

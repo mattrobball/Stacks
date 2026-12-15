@@ -119,11 +119,13 @@ field of a formal modification, by
 * [Stacks Project, Tag 0GDN](https://stacks.math.columbia.edu/tag/0GDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -192,7 +194,7 @@ theorem isPullback_diagonal_selfPullbackMap {W X Y Z : C} {p : W ‚ü∂ Z} {q : W ‚
 
 end Categorical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Properness and local finite typeness -/
 
@@ -278,3 +280,4 @@ theorem isFormalModification_pullback_snd
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

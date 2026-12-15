@@ -36,7 +36,7 @@ the proof of [Stacks, Tag 03UG].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u r
 
@@ -50,10 +50,10 @@ variable {A C' : Type*} [Category* A] [Category* C'] [Abelian A] [Abelian C']
   (tw' : g' ⟶ g' ⋙ PZ) (aBC : S ⋙ g' ⟶ g' ⋙ Sg) (c : Sg ⋙ PZ ≅ P')
 
 /-- The components of `CategoryTheory.Functor.twistedBaseChangeTwistHC`. -/
-lemma twistedBaseChangeTwistHC_f (M : CochainComplex A ℤ) (ε : ∀ n, M.X n ⟶ S.obj (M.X n))
+lemma _root_.Stacks.CategoryTheory.Functor.twistedBaseChangeTwistHC_f (M : CochainComplex A ℤ) (ε : ∀ n, M.X n ⟶ S.obj (M.X n))
     (hε : ∀ i j, M.d i j ≫ ε j = ε i ≫ S.map (M.d i j)) (n : ℤ) :
-    (twistedBaseChangeTwistHC P' g' PZ Sg S tw' aBC c M ε hε).f n =
-      twistedBaseChangeTwist P' g' PZ Sg S tw' aBC c (M.X n) (ε n) := rfl
+    (Stacks.CategoryTheory.Functor.twistedBaseChangeTwistHC P' g' PZ Sg S tw' aBC c M ε hε).f n =
+      Stacks.CategoryTheory.Functor.twistedBaseChangeTwist P' g' PZ Sg S tw' aBC c (M.X n) (ε n) := rfl
 
 end TwistedBaseChangeComponents
 
@@ -220,7 +220,7 @@ omit [IsIntegralHom σ.left] in
 twist. -/
 lemma twistedBaseChangeTwist_eq_twistedFrobeniusTwist (C : EtaleModules.{u, 0} Λ Y.left)
     (ε : C ⟶ (etaleModuleDirectImage.{u, 0} Λ σ.left).obj C) :
-    Functor.twistedBaseChangeTwist
+    CategoryTheory.Functor.twistedBaseChangeTwist
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
         (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
@@ -243,7 +243,7 @@ abbrev extensionByZeroConstantTwistedFrobeniusHC :
           _).obj (((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj Y kbar)).mapHomologicalComplex
             _).obj (extensionByZeroConstantComplex Λ Y jV N).obj) :=
-  Functor.twistedBaseChangeTwistHC
+  CategoryTheory.Functor.twistedBaseChangeTwistHC
     (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
     (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
@@ -264,7 +264,7 @@ lemma extensionByZeroConstantTwistedFrobeniusHC_f (n : ℤ) :
       twistedFrobeniusTwist.{u, 0} Λ Y σ kbar p q hcard _
         (extensionByZeroTwist Λ jV σV σ.left sq (etaleModuleConstantSheaf Λ (N.obj.X n) Y.left)
           (constantSelfMapTwist Λ (N.obj.X n) σ.left)) :=
-  (Functor.twistedBaseChangeTwistHC_f _ _ _ _ _ _ _ _ _ _ _ n).trans
+  (CategoryTheory.Functor.twistedBaseChangeTwistHC_f _ _ _ _ _ _ _ _ _ _ _ n).trans
     (twistedBaseChangeTwist_eq_twistedFrobeniusTwist Λ Y σ kbar p q hcard _ _)
 
 /-- **The twist `τ₁` of `j'_! j'^{-1} f^{-1} N_{k̄}`**: the twisted Frobenius twist transported
@@ -398,7 +398,7 @@ theorem perfectDerivedTrace_twistedFrobenius_extensionByZeroConstant_eq_openTwis
     (hp₁ : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2}
       (selfMapOpenCohomology Λ (pullback.snd Y.hom (specAlgebraMap k kbar)) j'
         (etaleModuleConstantComplex Λ kbar N))) :
-    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -417,14 +417,14 @@ theorem perfectDerivedTrace_twistedFrobenius_extensionByZeroConstant_eq_openTwis
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex Λ Y jV N)))
           (extensionByZeroConstantTwistedFrobeniusHC Λ Y σ kbar p q hcard jV σV sq N)))) =
-      perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
         (etaleModuleDirectImageComp.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard)
           (pullback.snd Y.hom (specAlgebraMap k kbar)) (pullback.snd Y.hom (specAlgebraMap k kbar))
           (twistedGeometricFrobenius_comp_toBase Y σ kbar p q hcard).symm)
-        _ (Functor.plusTwist (etaleModuleDirectImage.{u, 0} Λ
+        _ (CategoryTheory.Functor.plusTwist (etaleModuleDirectImage.{u, 0} Λ
             (twistedGeometricFrobenius Y σ kbar p q hcard))
           (((etaleModuleExtensionByZero.{u, 0} Λ j').mapCochainComplexPlus.obj
             ((etaleModuleRestriction.{u, 0} Λ j').mapCochainComplexPlus.obj
@@ -436,7 +436,7 @@ theorem perfectDerivedTrace_twistedFrobenius_extensionByZeroConstant_eq_openTwis
   set E := fieldBaseChangeExtensionByZeroConstantComplexIso Λ Y kbar jV iW hij j' i' hij' gW hW gV
     hV N with hE
   have hEE : E.hom.hom ≫ E.inv.hom = 𝟙 _ := congrArg (fun t => t.hom) E.hom_inv_id
-  refine Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso
+  refine CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso
     (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -491,7 +491,7 @@ theorem perfectDerivedTrace_twistedFrobenius_extensionByZeroConstant_eq_zero (φ
           (etaleModuleConstantComplex Λ kbar N))) =
       Nat.card (fixedSections (pullback.snd Y.hom (specAlgebraMap k kbar))
         (twistedGeometricFrobenius Y σ kbar p q hcard)) • perfectDerivedTrace Λ ⟨_, hΓ⟩ (𝟙 _)) :
-    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -509,7 +509,7 @@ theorem perfectDerivedTrace_twistedFrobenius_extensionByZeroConstant_eq_zero (φ
             ((etaleModuleInverseImage.{u, 0} Λ
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex Λ Y jV N)))
-          (Functor.twistedBaseChangeTwistHC
+          (CategoryTheory.Functor.twistedBaseChangeTwistHC
             (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
             (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))

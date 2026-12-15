@@ -102,7 +102,7 @@ every specialization is open: on a Noetherian open neighbourhood of a point the 
 stable under specialization and under generalization, and there are only finitely many
 irreducible components. -/
 theorem isOpen_of_specializes_iff {X : Type u} [TopologicalSpace X] [QuasiSober X]
-    (hX : IsLocallyNoetherianSpace X) {A : Set X}
+    (hX : Stacks.TopologicalSpace.IsLocallyNoetherianSpace X) {A : Set X}
     (hA : ∀ x y : X, x ⤳ y → (x ∈ A ↔ y ∈ A)) : IsOpen A := by
   rw [isOpen_iff_forall_mem_open]
   intro u hu
@@ -114,14 +114,14 @@ theorem isOpen_of_specializes_iff {X : Type u} [TopologicalSpace X] [QuasiSober 
   have hgen : StableUnderGeneralization (Subtype.val ⁻¹' A : Set W) := fun a b hab ha ↦
     (hA b.val a.val ((subtype_specializes_iff b a).mp hab)).mpr ha
   exact ⟨Subtype.val '' (Subtype.val ⁻¹' A : Set W), Set.image_preimage_subset _ _,
-    hWopen.isOpenEmbedding_subtypeVal.isOpenMap _ (hspec.isOpen_of_stableUnderGeneralization hgen
-      (NoetherianSpace.finite_irreducibleComponents (α := W))), ⟨⟨u, huW⟩, hu, rfl⟩⟩
+    hWopen.isOpenEmbedding_subtypeVal.isOpenMap _ ((Stacks.StableUnderSpecialization.isOpen_of_stableUnderGeneralization hspec hgen
+      (NoetherianSpace.finite_irreducibleComponents (α := W)))), ⟨⟨u, huW⟩, hu, rfl⟩⟩
 
 /-- **Stacks Project, Lemma 0H5B**, topological step. A subset of a quasi-sober locally
 Noetherian space whose membership is unchanged along every specialization is open and closed:
 the complement satisfies the same hypothesis. -/
 theorem isClopen_of_specializes_iff {X : Type u} [TopologicalSpace X] [QuasiSober X]
-    (hX : IsLocallyNoetherianSpace X) {A : Set X}
+    (hX : Stacks.TopologicalSpace.IsLocallyNoetherianSpace X) {A : Set X}
     (hA : ∀ x y : X, x ⤳ y → (x ∈ A ↔ y ∈ A)) : IsClopen A := by
   refine ⟨?_, isOpen_of_specializes_iff hX hA⟩
   rw [← isOpen_compl_iff]
@@ -140,7 +140,7 @@ formula for the base change of a family of cycles this is what makes the fibrewi
 unchanged by a base change whose fibres stay reduced. -/
 theorem flatPullbackWeight_eq_one_of_reduced (C : ChowSituation.{u}) {T Y : Scheme.{u}}
     (sT : T ⟶ C.S) [LocallyOfFiniteType sT] (h : T ⟶ Y) (j : ℤ) (x : T)
-    (hred : IsReduced (((Scheme.IdealSheafData.vanishingIdeal
+    (hred : AlgebraicGeometry.IsReduced (((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({h.base x} : Set Y))).comap h).subscheme))
     (ξ : genericPoints (((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({h.base x} : Set Y))).comap h).subscheme))
@@ -167,7 +167,7 @@ theorem flatPullbackWeight_eq_one_of_reduced (C : ChowSituation.{u}) {T Y : Sche
 generic point: at every other point both sides vanish, and `[Y]_k` has coefficient one at the
 generic point because `Y` is integral. -/
 theorem cycle_eq_smul_fundamentalCycle_of_unique_top_point (C : ChowSituation.{u})
-    {Y : Scheme.{u}} [IsIntegral Y] (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (hgen : relativeDimension C.dimensionFunction p (genericPoint Y) = k)
     (hlt : ∀ x : Y, x ≠ genericPoint Y → relativeDimension C.dimensionFunction p x < k)
     (c : CycleGroup C p k) :
@@ -202,7 +202,7 @@ theorem cycle_eq_smul_fundamentalCycle_of_unique_top_point (C : ChowSituation.{u
 support otherwise: the support is closed and contains the generic point in the first case, and
 the cycle is zero in the second. -/
 theorem mem_tsupport_iff_genericPoint_coeff_ne_zero (C : ChowSituation.{u}) {Y : Scheme.{u}}
-    [IsIntegral Y] (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
+    [AlgebraicGeometry.IsIntegral Y] (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (hgen : relativeDimension C.dimensionFunction p (genericPoint Y) = k)
     (hlt : ∀ x : Y, x ≠ genericPoint Y → relativeDimension C.dimensionFunction p x < k)
     (c : CycleGroup C p k) (x : Y) :
@@ -225,13 +225,13 @@ scheme is a coproduct of integral schemes; connectedness forces the index set of
 to be a singleton. -/
 @[ega "IV 19.7.5" "special case"]
 theorem isIntegral_of_connectedSpace_of_smooth {k : Type u} [Field k] {Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [Smooth p] [ConnectedSpace Y] : IsIntegral Y := by
+    (p : Y ⟶ Spec (.of k)) [Smooth p] [ConnectedSpace Y] : AlgebraicGeometry.IsIntegral Y := by
   classical
   let _ : LocallyOfFiniteType p := inferInstance
   let _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
   obtain ⟨ι, Z, -, hZint, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_coproduct_integral_normal Y).mp
-      (isNormal_of_isRegular Y (isRegular_of_smooth_over_field p))
+    (AlgebraicGeometry.isNormal_iff_exists_iso_coproduct_integral_normal Y).mp
+      (AlgebraicGeometry.isNormal_of_isRegular Y (AlgebraicGeometry.isRegular_of_smooth_over_field p))
   let h : Y ≃ₜ (Σ i, Z i) := e.hom.homeomorph.trans (sigmaMk Z).symm
   have hclopen (i : ι) : IsClopen (h ⁻¹' Set.range (Sigma.mk i) : Set Y) :=
     isClopen_range_sigmaMk.preimage h.continuous
@@ -292,7 +292,7 @@ theorem isClopen_supportOfFamily_of_specializes {X S : Scheme.{u}} (f : X ⟶ S)
     (hα : ∀ x y : X, x ⤳ y → (x ∈ supportOfFamily f α ↔ y ∈ supportOfFamily f α)) :
     IsClopen (supportOfFamily f α) :=
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  isClopen_of_specializes_iff (isLocallyNoetherianSpace_of_isLocallyNoetherian X) hα
+  isClopen_of_specializes_iff (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) hα
 
 /-! ### Components of a smooth scheme over a field -/
 
@@ -306,15 +306,15 @@ theorem isOpen_connectedComponent_of_smooth {k : Type u} [Field k] {Y : Scheme.{
     (p : Y ⟶ Spec (.of k)) [Smooth p] (y : Y) : IsOpen (connectedComponent y) :=
   let _ : LocallyOfFiniteType p := inferInstance
   let _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
-  let _ : LocallyConnectedSpace Y := IsLocallyNoetherianSpace.locallyConnectedSpace _
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian Y)
+  let _ : LocallyConnectedSpace Y := Stacks.TopologicalSpace.IsLocallyNoetherianSpace.locallyConnectedSpace _
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian Y)
   isOpen_connectedComponent
 
 /-- The connected component of a point of a scheme smooth over a field, viewed as an open
 subscheme, is integral: it is connected and smooth over the field. -/
 theorem isIntegral_connectedComponent_of_smooth {k : Type u} [Field k] {Y : Scheme.{u}}
     (p : Y ⟶ Spec (.of k)) [Smooth p] (y : Y) (hopen : IsOpen (connectedComponent y)) :
-    IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u}) :=
+    AlgebraicGeometry.IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u}) :=
   let U : Y.Opens := ⟨connectedComponent y, hopen⟩
   let _ : ConnectedSpace (U : Scheme.{u}) :=
     Subtype.connectedSpace (s := connectedComponent y) isConnected_connectedComponent
@@ -329,7 +329,7 @@ theorem irreducibleComponent_eq_connectedComponent_of_smooth {k : Type u} [Field
     {Y : Scheme.{u}} (p : Y ⟶ Spec (.of k)) [Smooth p] (y : Y) :
     irreducibleComponent y = connectedComponent y := by
   have hopen : IsOpen (connectedComponent y) := isOpen_connectedComponent_of_smooth p y
-  let _ : IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u}) :=
+  let _ : AlgebraicGeometry.IsIntegral ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u}) :=
     isIntegral_connectedComponent_of_smooth p y hopen
   have hirr : IsIrreducible (connectedComponent y) := isIrreducible_iff_irreducibleSpace.mpr
     (inferInstance : IrreducibleSpace ((⟨connectedComponent y, hopen⟩ : Y.Opens) : Scheme.{u}))
@@ -361,7 +361,7 @@ This is the sentence of the source which replaces local constancy of the coeffic
 @[stacks 0H5B "the reduction of local constancy of the fibrewise coefficient function to its
 invariance along specializations; not that invariance itself"]
 theorem isLocallyConstant_of_specializes_eq {A : Type u} [TopologicalSpace A] [QuasiSober A]
-    {β : Type*} (hA : IsLocallyNoetherianSpace A) {n : A → β}
+    {β : Type*} (hA : Stacks.TopologicalSpace.IsLocallyNoetherianSpace A) {n : A → β}
     (hn : ∀ x y : A, x ⤳ y → n x = n y) : IsLocallyConstant n :=
   IsLocallyConstant.iff_isOpen_fiber.2 fun b ↦
     isOpen_of_specializes_iff hA fun x y hxy ↦ by

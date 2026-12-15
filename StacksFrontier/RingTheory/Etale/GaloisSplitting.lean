@@ -258,7 +258,7 @@ theorem splitHom_surjective : Function.Surjective (splitHom k A L) := by
       have := hle (Submodule.subset_span ⟨a, rfl⟩)
       rw [LinearMap.mem_ker, hfc] at this
       simpa [LinearMap.sum_apply] using this
-    have hc : c = 0 := funext (Fintype.linearIndependent_iff.mp
+    have hc : c = 0 := _root_.funext (Fintype.linearIndependent_iff.mp
       (linearIndependent_toLinearMap k A L) c hrel)
     exact hf0 (LinearMap.pi_ext' fun σ ↦ LinearMap.ext_ring (by
       simpa [c] using congrFun hc σ))

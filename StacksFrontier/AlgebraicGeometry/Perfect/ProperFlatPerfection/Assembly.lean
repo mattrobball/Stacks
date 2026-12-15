@@ -57,24 +57,26 @@ the unconditional statement supplies it with `baseChangeDerivedPushforward`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Assuming `BaseChangeDerivedPushforward`: for `V` affine, `f : X ⟶ V` proper of finite
 presentation and `ℱ` of finite presentation and flat over `V`, `Rf_*ℱ` is perfect. -/
 theorem isPerfect_derivedPushforwardModule_of_isAffine_of_baseChange
-    (hbc : BaseChangeDerivedPushforward.{u}) {X V : Scheme.{u}} [IsAffine V] (f : X ⟶ V)
-    (hfp : FinitePresentation f) [IsProper f] (F : X.Modules) [F.IsFinitePresentation]
+    (hbc : BaseChangeDerivedPushforward.{u}) {X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (f : X ⟶ V)
+    (hfp : FinitePresentation f) [AlgebraicGeometry.IsProper f] (F : X.Modules) [F.IsFinitePresentation]
     (hF : IsFlatOver f.toLRSHom.toShHom F) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := V.toRingedSpace)
       (derivedPushforwardModule f F) :=
@@ -93,3 +95,5 @@ theorem perfectDerivedPushforward : PerfectDerivedPushforward.{u} :=
   perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward
 
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+end
+end Stacks

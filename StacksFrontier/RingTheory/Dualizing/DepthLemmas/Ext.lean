@@ -50,6 +50,7 @@ is universe bookkeeping only.
 * [Stacks Project, Tag 0AVZ](https://stacks.math.columbia.edu/tag/0AVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Stacks.Depth.ShortExactInequalities
@@ -180,3 +181,4 @@ theorem Module.depth_eq_sInf_nontrivial_ext (R : Type u) [CommRing R] [IsNoether
   exact sInf_le ⟨d, rfl, hnt⟩
 
 end
+end Stacks

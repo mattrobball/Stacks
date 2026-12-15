@@ -29,9 +29,10 @@ too.
   isomorphism satisfying the cocycle condition satisfies the cocycle condition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Invertible
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat (pullHom)
 open scoped Stacks.AlgebraicGeometry.AmpleLimit
@@ -39,6 +40,7 @@ open scoped Stacks.AlgebraicGeometry.AmpleLimit
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X T T' : Scheme.{u}} {M : X.Modules}
 
@@ -46,14 +48,14 @@ variable {X T T' : Scheme.{u}} {M : X.Modules}
 `κ : a^* M ≅ b^* M` and `g : T' ⟶ T` with `g ≫ a = ga` and `g ≫ b = gb`, the isomorphism
 `ga^* M ≅ gb^* M` obtained by pulling `κ` back along `g`; its underlying morphism is
 `pullHom κ.hom g ga gb` (`AlgebraicGeometry.Scheme.Modules.pullHomIso_hom`). -/
-def pullHomIso {a b : T ⟶ X} (κ : (pullback a).obj M ≅ (pullback b).obj M) (g : T' ⟶ T)
+def pullHomIso {a b : T ⟶ X} (κ : (AlgebraicGeometry.Scheme.Modules.pullback a).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback b).obj M) (g : T' ⟶ T)
     (ga gb : T' ⟶ X) (ha : g ≫ a = ga) (hb : g ≫ b = gb) :
-    (pullback ga).obj M ≅ (pullback gb).obj M := by
+    (AlgebraicGeometry.Scheme.Modules.pullback ga).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback gb).obj M := by
   subst ha hb
-  exact (pullbackComp g a).symm.app M ≪≫ (pullback g).mapIso κ ≪≫ (pullbackComp g b).app M
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackComp g a).symm.app M ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso κ ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp g b).app M
 
 /-- The underlying morphism of `pullHomIso κ g ga gb ha hb` is `pullHom κ.hom g ga gb ha hb`. -/
-theorem pullHomIso_hom {a b : T ⟶ X} (κ : (pullback a).obj M ≅ (pullback b).obj M)
+theorem pullHomIso_hom {a b : T ⟶ X} (κ : (AlgebraicGeometry.Scheme.Modules.pullback a).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback b).obj M)
     (g : T' ⟶ T) (ga gb : T' ⟶ X) (ha : g ≫ a = ga) (hb : g ≫ b = gb) :
     (pullHomIso κ g ga gb ha hb).hom =
       pullHom (F := modulePullbackPseudofunctor) κ.hom g ga gb ha hb := by
@@ -65,7 +67,7 @@ variable [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
 
 /-- **`pullHom` of a transfer is the transfer of the restriction.** -/
 theorem pullHom_tensorPowerTransfer {a b : T ⟶ X}
-    (κ : (pullback a).obj M ≅ (pullback b).obj M) (g : T' ⟶ T) (ga gb : T' ⟶ X)
+    (κ : (AlgebraicGeometry.Scheme.Modules.pullback a).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback b).obj M) (g : T' ⟶ T) (ga gb : T' ⟶ X)
     (ha : g ≫ a = ga) (hb : g ≫ b = gb) (n : ℕ) :
     pullHom (F := modulePullbackPseudofunctor) (tensorPowerTransfer a b M κ n).hom g ga gb ha hb =
       (tensorPowerTransfer ga gb M (pullHomIso κ g ga gb ha hb) n).hom := by
@@ -76,7 +78,7 @@ theorem pullHom_tensorPowerTransfer {a b : T ⟶ X}
 condition along `σ₁₂ σ₂₃ σ₁₃ : T₃ ⟶ T`, written with `pullHom`, then so does its transfer to
 every tensor power. -/
 theorem pullHom_tensorPowerTransfer_cocycle {a b : T ⟶ X}
-    (κ : (pullback a).obj M ≅ (pullback b).obj M) {T₃ : Scheme.{u}}
+    (κ : (AlgebraicGeometry.Scheme.Modules.pullback a).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback b).obj M) {T₃ : Scheme.{u}}
     (σ₁₂ σ₂₃ σ₁₃ : T₃ ⟶ T) (t₁ t₂ t₃ : T₃ ⟶ X) (h₁₂₁ : σ₁₂ ≫ a = t₁) (h₁₂₂ : σ₁₂ ≫ b = t₂)
     (h₂₃₁ : σ₂₃ ≫ a = t₂) (h₂₃₂ : σ₂₃ ≫ b = t₃) (h₁₃₁ : σ₁₃ ≫ a = t₁) (h₁₃₂ : σ₁₃ ≫ b = t₃)
     (hcoc : pullHom (F := modulePullbackPseudofunctor) κ.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
@@ -98,3 +100,4 @@ theorem pullHom_tensorPowerTransfer_cocycle {a b : T ⟶ X}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

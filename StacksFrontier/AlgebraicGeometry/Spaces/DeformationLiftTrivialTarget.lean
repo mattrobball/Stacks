@@ -38,15 +38,17 @@ carried as the hypothesis `H = ⊤` on an arbitrary thickening `H` of `Y'`.
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- **The trivial thickening is a first order thickening.**  The top closed subspace `H = ⊤` of
 `Y'` is a first order thickening of `Y'`. -/
@@ -161,3 +163,4 @@ theorem liftSubfunctor_remark_of_eq_top (hHtop : H = ⊤) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

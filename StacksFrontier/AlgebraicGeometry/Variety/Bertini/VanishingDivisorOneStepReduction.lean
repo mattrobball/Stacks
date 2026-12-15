@@ -113,7 +113,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 (`AlgebraicGeometry.geometricallyReduced_of_smooth`) and flat, and `Spec k` is reduced and locally
 noetherian, so `AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian`
 applies. -/
-theorem isReduced_of_smooth_over_field [Smooth f] : IsReduced X :=
+theorem isReduced_of_smooth_over_field [Smooth f] : AlgebraicGeometry.IsReduced X :=
   have := AlgebraicGeometry.geometricallyReduced_of_smooth f
   AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian f
 
@@ -126,11 +126,11 @@ This is the integrality that
 `Stacks.SectionsVanishingOnSubscheme.topologicalKrullDim_divisorOnX_eq` and
 `Stacks.SectionsVanishingOnSubscheme.geometricallyIrreducible_divisorOnX_of_isAmple` both assume,
 derived from the hypotheses the induction of [Stacks, Tag 0FH7] actually carries. -/
-theorem isIntegral_of_smooth_of_geometricallyIrreducible [Smooth f] [GeometricallyIrreducible f] :
+theorem isIntegral_of_smooth_of_geometricallyIrreducible [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
     AlgebraicGeometry.IsIntegral X :=
   have : IrreducibleSpace X :=
     AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
-  have : IsReduced X := isReduced_of_smooth_over_field k f
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_smooth_over_field k f
   isIntegral_of_irreducibleSpace_of_isReduced X
 
 /-- **On an irreducible scheme locally of finite type over a field the local dimension at every
@@ -167,7 +167,7 @@ is about `AlgebraicGeometry.pointOfClosedPoint f z hz`, to the given section `x`
 `AlgebraicGeometry.ext_of_apply_closedPoint_eq`: two sections of `f` agreeing at the closed point
 are equal. -/
 theorem exists_bound_forall_exists_smooth_geometricallyIrreducible_divisorOnX_pair
-    [IsAlgClosed k] [Smooth f] [IsProper f] [GeometricallyIrreducible f]
+    [IsAlgClosed k] [Smooth f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
     {L : X.Modules} [IsInvertibleModule X L] (hL : IsAmple X L)
     {d : ℕ} (hd : 1 ≤ d)
     (hdim : topologicalKrullDim X = ((d + 1 : ℕ) : WithBot ℕ∞))
@@ -185,7 +185,7 @@ theorem exists_bound_forall_exists_smooth_geometricallyIrreducible_divisorOnX_pa
           {hb' : (ambientFamilyDivisors k f (L := L) (n : ℤ)).GeneratesBy b'},
           (ambientFamilyDivisors k f (L := L) (n : ℤ)).IsImmersive b' hb' →
         ∃ (H : Scheme.{u}) (ι : H ⟶ X) (_ : IsClosedImmersion ι) (_ : Smooth (ι ≫ f))
-          (_ : GeometricallyIrreducible (ι ≫ f)),
+          (_ : AlgebraicGeometry.GeometricallyIrreducible (ι ≫ f)),
           topologicalKrullDim H = (d : WithBot ℕ∞) ∧
             ∃ x_H x'_H : Spec (.of k) ⟶ H, x_H ≫ ι = x ∧ x'_H ≫ ι = x' := by
   have : AlgebraicGeometry.IsIntegral X :=

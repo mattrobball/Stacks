@@ -45,7 +45,8 @@ is represented by a sheaf of modules, the sheaf of relative differentials.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v v₁ u u₁ w₀
 
@@ -327,7 +328,7 @@ universe w
 theorem siteHasSheafify {C : Type u₁} [Category.{v₁} C]
     {J : GrothendieckTopology C} [EssentiallySmall.{w} C] :
     HasSheafify J AddCommGrpCat.{w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
 
 /-- On an essentially small site, sheafification inverts exactly the locally bijective maps. -/
 theorem siteWEqualsLocallyBijective {C : Type u₁} [Category.{v₁} C]
@@ -419,3 +420,4 @@ instance derivationsFunctor_isCorepresentable {C : Type u₁} [Category.{v₁} C
   exact (universalDerivationCorepresentableBy O₁ O₂ φ dS hUniversal).isCorepresentable
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

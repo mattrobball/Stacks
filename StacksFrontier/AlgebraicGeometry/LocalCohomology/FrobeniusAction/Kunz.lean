@@ -48,7 +48,8 @@ the ring, so that the source action and the target's regular-module action remai
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 universe u
 
@@ -754,3 +755,4 @@ lemma isRegularRing_iff_frobeniusOfPrime_flat {A : Type*} [CommRing A] [IsNoethe
     RingHom.Flat.localRingHom hflat P P hcomap
   rw [localization_frobenius_eq p hp hchar P hcomap] at hloc
   exact isRegularLocalRing_of_frobeniusOfPrime_flat p hp _ hloc
+end Stacks

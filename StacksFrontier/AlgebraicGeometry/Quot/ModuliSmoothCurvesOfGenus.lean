@@ -48,13 +48,15 @@ That characterization is part (1) of Stacks 0E83, a consequence of cohomology an
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -83,7 +85,7 @@ fibred in groupoids over the big fppf site of `Spec(ℤ)`. It lies in
 `g` over fields, as in part (2) of Stacks 0E83. -/
 @[stacks 0E82 "the moduli stack of smooth proper curves of genus g, 𝓜_g"]
 def moduliSmoothCurvesOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsSmoothH0FamilyOfFibreGenus B hZ g)
     (CurveFamily.isSmoothH0FamilyOfFibreGenus_of_hom)
 
@@ -96,3 +98,4 @@ def moduliSmoothCurvesOfGenusInclusion (g : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,8 +66,8 @@ modules and for every stalk ring.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -206,14 +206,14 @@ theorem bijective_appₗ_homology_iff [HasDerivedCategory.{w} X.Modules]
     {U : X.Opens} (hU : IsAffineOpen U) :
     Function.Bijective (appₗ ((DerivedCategory.homologyFunctor X.Modules n).map φ) U) ↔
       ∀ x : X, x ∈ U → IsIso ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (X.presheaf.stalk x)) n).map ((derivedStalkFunctor x).map φ)) := by
+        (ModuleCat.{u} (X.presheaf.stalk x)) n).map ((AlgebraicGeometry.derivedStalkFunctor x).map φ)) := by
   rw [bijective_appₗ_iff_forall_bijective_stalkMap _ hU]
   refine forall_congr' fun x => imp_congr_right fun _ => ?_
   have hx : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} (X.presheaf.stalk x)) n).map
-        ((derivedStalkFunctor x).map φ)) ↔
+        ((AlgebraicGeometry.derivedStalkFunctor x).map φ)) ↔
       IsIso ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).map
         ((DerivedCategory.homologyFunctor X.Modules n).map φ)) :=
-    Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ φ n
+    CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ φ n
   rw [hx, ConcreteCategory.isIso_iff_bijective]
 
 /-! ### The affine case -/
@@ -225,7 +225,7 @@ variable (R : CommRingCat.{u})
 /-- A morphism of `𝒪_{Spec R}`-modules is carried to an isomorphism by `R`-linear global
 sections exactly when its map on global sections is bijective. -/
 theorem isIso_globalSectionsOver_map_iff {K L : (Spec R).Modules} (ψ : K ⟶ L) :
-    IsIso ((globalSectionsOver (𝟙 (Spec R))).map ψ) ↔
+    IsIso ((AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).map ψ) ↔
       Function.Bijective (appₗ ψ ⊤) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   exact Iff.rfl
@@ -238,10 +238,10 @@ theorem isIso_homology_derivedGlobalSections_iff (n : ℤ)
     {E F : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory} (φ : E ⟶ F) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).map
-        ((derivedGlobalSectionsQuasicoherent R).map φ)) ↔
+        ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R).map φ)) ↔
       ∀ x : Spec R, IsIso ((DerivedCategory.homologyFunctor
         (ModuleCat.{u} ((Spec R).presheaf.stalk x)) n).map
-          ((derivedStalkFunctor x).map ((DerivedCategoryB.derivedCategoryB
+          ((AlgebraicGeometry.derivedStalkFunctor x).map ((DerivedCategoryB.derivedCategoryB
             (A := (Spec R).Modules)
             (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.map φ))) := by
   have hq (G : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
@@ -252,7 +252,7 @@ theorem isIso_homology_derivedGlobalSections_iff (n : ℤ)
     G.property n
   have := hq E
   have := hq F
-  refine (NatIso.isIso_map_iff (derivedGlobalSectionsQuasicoherentCompHomologyIso R n) φ).trans ?_
+  refine (NatIso.isIso_map_iff (AlgebraicGeometry.derivedGlobalSectionsQuasicoherentCompHomologyIso R n) φ).trans ?_
   rw [Functor.comp_map, Functor.comp_map, isIso_globalSectionsOver_map_iff,
     bijective_appₗ_homology_iff ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.map φ) n

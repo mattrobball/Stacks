@@ -88,6 +88,7 @@ elaborate at all, and is no additional assumption.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
 attribute [local instance] AlgebraicGeometry.Space.epi_completionTermProjection
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
@@ -104,11 +105,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Testing a morphism through an epimorphism.**  Let `p : M ⟶ A` be an epimorphism of an
 abelian category and let `f, g` be morphisms out of `A`.  If every morphism into `M` whose
@@ -126,7 +128,7 @@ theorem comp_eq_zero_of_epi_of_comp_eq_zero {C : Type w} [Category.{v} C] [Abeli
   refine h _ (pullback.fst p α) ?_
   rw [pullback.condition, Category.assoc, hα, comp_zero]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -182,8 +184,8 @@ theorem mono_hom_of_mono_coherentModules {M N : CoherentModules.{u, u} B S hS F 
 
 section Completion
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
 
 /-- **The completion functor is additive.**  Both its source and its target are full
 subcategories of additive categories, and the map induced on the quotients by `𝓘 ^ (n + 1)` is
@@ -369,7 +371,7 @@ identifies `M` with `G`, so `G` is coherent.  Artin-Rees (Stacks 07UL) supplies 
 `𝓘 ^ (n + 1) · G`, because a section of `𝓘 ^ (n + 1) · G` is a product of a section of
 `𝓘 ^ (n + 1)` with a section of `G`, and the latter comes from `M`; so a morphism as in the
 statement factors through `𝓘 ^ (n + 1) M`. -/
-theorem exists_comp_completionTermProjection_eq_zero_of_mono (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_comp_completionTermProjection_eq_zero_of_mono (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) {M N : CoherentModules.{u, u} B S hS F hF} (f : M ⟶ N)
     [Mono f] :
     ∃ c : ℕ, ∀ (n : ℕ) {T : Modules.{u, u} B S hS F hF} (g : T ⟶ M.obj),
@@ -443,7 +445,7 @@ level `n + c` is an epimorphism, so it suffices to kill the morphism at level `n
 transition, and the quotient projection out of `M` is an epimorphism, so that in turn is the
 Artin-Rees step. -/
 @[stacks 08B5 "preservation of monomorphisms"]
-theorem preservesMonomorphisms_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesMonomorphisms_completionFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) :
     (completionFunctor B S hS F hF 𝓘 hI).PreservesMonomorphisms := by
   constructor
@@ -485,7 +487,7 @@ preserves monomorphisms; so a morphism killed by the completion of `f` is alread
 completion of `q`.  The completion of `kernel.ι f` is a monomorphism, hence by hypothesis a
 kernel of some morphism `g`, and `g` factors through the completion of `q`; so the morphism is
 killed by `g` and therefore factors through the completion of `kernel.ι f`. -/
-theorem preservesKernel_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesKernel_completionFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) {M N : CoherentModules.{u, u} B S hS F hF} (f : M ⟶ N) :
     PreservesLimit (parallelPair f 0) (completionFunctor B S hS F hF 𝓘 hI) := by
   have := preservesMonomorphisms_completionFunctor B S hS F hF 𝓘 hI hZ hN
@@ -519,7 +521,7 @@ theorem preservesKernel_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- The completion functor preserves homology: it preserves cokernels unconditionally and
 kernels by `AlgebraicGeometry.Space.preservesKernel_completionFunctor`. -/
-theorem preservesHomology_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesHomology_completionFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) :
     (completionFunctor B S hS F hF 𝓘 hI).PreservesHomology :=
   { preservesKernels := fun {_ _} f =>
@@ -542,7 +544,7 @@ the source's own: `F` is Noetherian — which is where Artin–Rees, Stacks 07UL
 `AlgebraicGeometry.Space.preservesMonomorphisms_completionFunctor` — and `𝓘` is
 quasi-coherent. -/
 @[stacks 08B5 "left exactness: the completion functor preserves finite limits"]
-theorem preservesFiniteLimits_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesFiniteLimits_completionFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) :
     PreservesFiniteLimits (completionFunctor B S hS F hF 𝓘 hI) :=
   have : IsNormalMonoCategory (CoherentAdicSystems B S hS F hF 𝓘) :=
@@ -558,7 +560,7 @@ Right exactness is `AlgebraicGeometry.Space.preservesFiniteColimits_completionFu
 no Noetherian hypothesis; left exactness is
 `AlgebraicGeometry.Space.preservesFiniteLimits_completionFunctor`. -/
 @[stacks 08B5 "exactness: the completion functor is exact"]
-theorem exactFunctor_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exactFunctor_completionFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) :
     exactFunctor (CoherentModules.{u, u} B S hS F hF) (CoherentAdicSystems B S hS F hF 𝓘)
       (completionFunctor B S hS F hF 𝓘 hI) :=
@@ -570,3 +572,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,7 +29,7 @@ This is the core of the proof of Stacks 0FHM that the realization of Stacks 0FHL
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-  CategoryTheory.GradedCategory Stacks.Chow
+  _root_.Stacks.CategoryTheory.GradedCategory Stacks.Chow
 
 universe u w
 
@@ -85,40 +85,40 @@ abbrev kunnethMot (X Y : (SmoothProjectiveScheme k).FullSubcategory) :
 theorem of_map_kunnethMot_gradedMul (X Y : (SmoothProjectiveScheme k).FullSubcategory) (i j : ℤ)
     (x : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i)
     (y : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) j) :
-    DirectSum.of (G.cohAlg (prod X Y)).piece (i + j)
+    DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece (i + j)
         (G.functorTK.map (kunnethMot X Y) (i + j)
-          (Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y)) =
+          (CategoryTheory.Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y)) =
       G.toWeilData.pull (fst X Y) (DirectSum.of (G.cohAlg X).piece i x) *
         G.toWeilData.pull (snd X Y) (DirectSum.of (G.cohAlg Y).piece j y) := by
   change _ = G.cohPull _ (DirectSum.of (G.cohAlg X).piece i x) *
     G.cohPull _ (DirectSum.of (G.cohAlg Y).piece j y)
   rw [cohPull, cohPull]
-  refine Eq.trans ?_ (congrArg₂ (· * ·) (G.functorTK.cohomologyMap_of _ i x).symm
-    (G.functorTK.cohomologyMap_of _ j y).symm)
-  refine Eq.trans ?_ ((G.cohAlg (prod X Y)).of_mul_of _ _).symm
+  refine Eq.trans ?_ (congrArg₂ (· * ·) ((CategoryTheory.Functor.cohomologyMap_of G.functorTK _ i x)).symm
+    ((CategoryTheory.Functor.cohomologyMap_of G.functorTK _ j y)).symm)
+  refine Eq.trans ?_ ((G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).of_mul_of _ _).symm
   congr 1
-  exact (Functor.gradedMonMul_map_map _ _ i j (i + j) rfl x y).symm
+  exact (CategoryTheory.Functor.gradedMonMul_map_map _ _ i j (i + j) rfl x y).symm
 
 /-- **The trace of a cup product in terms of `G`**: `∫_X a ∪ x = [X](a x ⊗ e_d)`. -/
 theorem traceProj_mul_eq_gradedTrace {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
     (hX : IsNonemptyEquidimensional X d) {p q : ℤ} (h : p + q = 2 * (d : ℤ))
     (a : G.toWeilData.grade X p) (x : G.toWeilData.grade X q) :
     G.toWeilData.traceProj X d hX ((a : G.toWeilData.H X) * x) =
-      G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+      (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
         (G.tateGen d) (2 * d) (by ring)
-        (Functor.gradedMonMul G.functorTK _ p q (2 * d) h ((G.cohAlg X).gradeEquiv p a)
-          ((G.cohAlg X).gradeEquiv q x)) := by
+        (CategoryTheory.Functor.gradedMonMul G.functorTK _ p q (2 * d) h ((G.cohAlg X).gradeEquiv p a)
+          ((G.cohAlg X).gradeEquiv q x))) := by
   rw [show ((a : G.toWeilData.H X) * x) =
       (G.toWeilData.cup X p q (2 * d) h a x : G.toWeilData.H X) from rfl,
     WeilData.traceProj_eq_traceCoord, toWeilData_traceCoord]
-  exact congrArg (G.functorTK.gradedTrace _ _ _ _) (G.gradeEquiv_cup X p q _ h a x)
+  exact congrArg ((CategoryTheory.Functor.gradedTrace G.functorTK _ _ _ _)) (G.gradeEquiv_cup X p q _ h a x)
 
 /-- The action `z ↦ pr₂,*(z ∪ pr₁^*a)` of classes on a fixed `a`, as a linear map. -/
 def blockActLeft (hP : G.toWeilData.PerfectPairing)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e) (n : ℤ)
     (a : G.toWeilData.grade X n) :
-    G.toWeilData.H (prod X Y) →ₗ[F] G.toWeilData.grade Y n where
+    G.toWeilData.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) →ₗ[F] G.toWeilData.grade Y n where
   toFun z := G.toWeilData.blockAct hP hX hY z n a
   map_add' z z' := by rw [WeilData.blockAct_add]; rfl
   map_smul' c z := by rw [WeilData.blockAct_smul]; rfl
@@ -128,7 +128,7 @@ def blockActLeft (hP : G.toWeilData.PerfectPairing)
 theorem blockActLeft_apply (hP : G.toWeilData.PerfectPairing)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e) (n : ℤ)
-    (a : G.toWeilData.grade X n) (z : G.toWeilData.H (prod X Y)) :
+    (a : G.toWeilData.grade X n) (z : G.toWeilData.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
     G.blockActLeft hP hX hY n a z = G.toWeilData.blockAct hP hX hY z n a :=
   rfl
 
@@ -141,23 +141,23 @@ theorem gradedContract_gradedMul_eq_blockAct (hP : G.toWeilData.PerfectPairing)
     (x : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i)
     (y : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) j) :
     letI := ChowMotiveCat.exactPairingMotive hX.relativeDimension
-    Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+    CategoryTheory.Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (n + -2 * d)
-        (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
           (-2 * d) (n + -2 * d) rfl ((G.cohAlg X).gradeEquiv n a) (G.tateGen d))
-        (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
             TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
           i (j + -2 * d) 0 (by omega) x
-          (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+          (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
             (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) j
             (-2 * d) (j + -2 * d) rfl y (G.tateGen d))) =
-      Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+      CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
         (-2 * d) (n + -2 * d) rfl
         ((G.cohAlg Y).gradeEquiv n (G.toWeilData.blockAct hP hX hY
@@ -188,16 +188,16 @@ theorem gradedContract_gradedMul_eq_blockAct (hP : G.toWeilData.PerfectPairing)
       refine (((G.cohAlg Y).gradeEquiv j).map_smul _ _).trans ?_
       refine (congrArg (_ • ·) (((G.cohAlg Y).gradeEquiv j).map_smul _ _)).trans ?_
       exact smul_smul _ _ _
-    have hs : G.functorTK.gradedCounit (G.functorTK.map (ε_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+    have hs : (CategoryTheory.Functor.gradedCounit G.functorTK (G.functorTK.map (ε_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)) 0
-        (Functor.gradedMul G.functorTK _ _ (j + -2 * d) i 0 (by omega)
-          (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK _ _ (j + -2 * d) i 0 (by omega)
+          (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
             (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) j
             (-2 * d) (j + -2 * d) rfl ((G.cohAlg X).gradeEquiv j a) (G.tateGen d))
-          ((G.cohAlg X).gradeEquiv i x'))) =
+          ((G.cohAlg X).gradeEquiv i x')))) =
         (((j * j).negOnePow : ℤ) : F) * G.toWeilData.traceProj X d hX (x'.val * a.val) := by
-      refine (Functor.gradedCounit_map_evaluation_gradedMul (G := G.functorTK)
+      refine (CategoryTheory.Functor.gradedCounit_map_evaluation_gradedMul (G := G.functorTK)
         (P := ChowMotiveCat.exactPairingMotive hX.relativeDimension) _ _
         (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
         (ChowMotiveCat.evaluation_exactPairingMotive hX.relativeDimension) ⟨-(d : ℤ), by ring⟩
@@ -210,13 +210,13 @@ theorem gradedContract_gradedMul_eq_blockAct (hP : G.toWeilData.PerfectPairing)
         Int.negOnePow_even _ ⟨(d : ℤ) * j, by linear_combination j * hl⟩, Units.val_one,
         Int.cast_one, one_mul]
     rw [hb]
-    exact (Functor.gradedContract_gradedMul (G := G.functorTK)
+    exact (CategoryTheory.Functor.gradedContract_gradedMul (G := G.functorTK)
       (P := ChowMotiveCat.exactPairingMotive hX.relativeDimension) (by omega) _ _ _).trans
       ((congrArg (· • _) hs).trans (LinearMap.map_smul₂ _ _ _ _).symm)
   · rw [WeilData.blockAct_pull_fst_mul_pull_snd_of_ne hP hK hX hY x'.val y'.property hj a]
-    exact (Functor.gradedContract_gradedMul_of_ne (G := G.functorTK)
+    exact (CategoryTheory.Functor.gradedContract_gradedMul_of_ne (G := G.functorTK)
       (P := ChowMotiveCat.exactPairingMotive hX.relativeDimension) _ (by omega) _ _ _).trans
-      ((LinearMap.map_zero₂ _ _).symm.trans (congrArg (fun z ↦ Functor.gradedMul G.functorTK
+      ((LinearMap.map_zero₂ _ _).symm.trans (congrArg (fun z ↦ CategoryTheory.Functor.gradedMul G.functorTK
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n (-2 * d)
         (n + -2 * d) rfl z (G.tateGen d)) (map_zero ((G.cohAlg Y).gradeEquiv n)).symm))
@@ -229,29 +229,29 @@ theorem gradedContract_gradedMul_eq_blockAct_kunneth (hP : G.toWeilData.PerfectP
     (x : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i)
     (y : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) j) :
     letI := ChowMotiveCat.exactPairingMotive hX.relativeDimension
-    Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+    CategoryTheory.Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (n + -2 * d)
-        (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
           (-2 * d) (n + -2 * d) rfl ((G.cohAlg X).gradeEquiv n a) (G.tateGen d))
-        (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
             TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
           i (j + -2 * d) 0 (by omega) x
-          (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+          (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
             (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) j
             (-2 * d) (j + -2 * d) rfl y (G.tateGen d))) =
-      Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+      CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
         (-2 * d) (n + -2 * d) rfl
         ((G.cohAlg Y).gradeEquiv n (G.toWeilData.blockAct hP hX hY
-          (DirectSum.of (G.cohAlg (prod X Y)).piece (i + j)
+          (DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece (i + j)
             (G.functorTK.map (kunnethMot X Y) (i + j)
-              (Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y))) n a))
+              (CategoryTheory.Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y))) n a))
         (G.tateGen d) := by
   rw [of_map_kunnethMot_gradedMul]
   exact gradedContract_gradedMul_eq_blockAct G hP hK hX hY n a hl x y
@@ -275,83 +275,83 @@ theorem map_eq_blockAct (hP : G.toWeilData.PerfectPairing) (hK : G.toWeilData.Ku
             TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) ≫
         TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ◁
           (c ▷ TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)) 0
-          (Functor.gradedOne G.functorTK) =
+          (CategoryTheory.Functor.gradedOne G.functorTK) =
         G.functorTK.map (α_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom 0
-          (Functor.gradedMul G.functorTK _ _ l (-2 * d) 0 (by omega) v (G.tateGen d)))
+          (CategoryTheory.Functor.gradedMul G.functorTK _ _ l (-2 * d) 0 (by omega) v (G.tateGen d)))
     (n : ℤ) (a : G.toWeilData.grade X n) :
     G.functorTK.map c n ((G.cohAlg X).gradeEquiv n a) =
       (G.cohAlg Y).gradeEquiv n (G.toWeilData.blockAct hP hX hY
-        (DirectSum.of (G.cohAlg (prod X Y)).piece l (G.functorTK.map (kunnethMot X Y) l v)) n
+        (DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece l (G.functorTK.map (kunnethMot X Y) l v)) n
         a) := by
   let := ChowMotiveCat.exactPairingMotive hX.relativeDimension
   have hT : ∀ i, i ≠ -2 * (d : ℤ) → IsZero (G.functorTK.obj
       (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) i) :=
     fun i hi ↦ ChowMotiveCat.isZero_tate_apply G.tate_degree d i hi
-  have hinj := (Functor.bijective_gradedMul_right hT (G.tateGen_ne_zero d)
+  have hinj := (CategoryTheory.Functor.bijective_gradedMul_right hT (G.tateGen_ne_zero d)
     (ChowMotiveCat.finrank_tate_apply G.tate_degree d) (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) n
     (n + -2 * d) rfl).1
   apply hinj
   dsimp only
-  refine (Functor.map_whiskerRight_gradedMul (G := G.functorTK) c
+  refine (CategoryTheory.Functor.map_whiskerRight_gradedMul (G := G.functorTK) c
       (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n (-2 * d)
       (n + -2 * d) rfl _ (G.tateGen d)).symm.trans ?_
-  refine (Functor.map_eq_gradedContract (A := TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+  refine (CategoryTheory.Functor.map_eq_gradedContract (A := TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
     (B := TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
       TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
     (c ▷ TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) _
     _).trans ?_
   rw [hv]
-  have key : (Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+  have key : (CategoryTheory.Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
-        (n + -2 * d) (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (n + -2 * d) (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
           (-2 * d) (n + -2 * d) rfl ((G.cohAlg X).gradeEquiv n a) (G.tateGen d))) ∘ₗ
       (G.functorTK.map (α_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom
             0).hom ∘ₗ
-      (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
+      (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
         TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) l (-2 * d)
         0 (by omega)).flip (G.tateGen d) =
-      (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+      (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n (-2 * d)
         (n + -2 * d) rfl).flip (G.tateGen d) ∘ₗ
         ((G.cohAlg Y).gradeEquiv n).toLinearMap ∘ₗ G.blockActLeft hP hX hY n a ∘ₗ
-        DirectSum.lof F ℤ (G.cohAlg (prod X Y)).piece l ∘ₗ
+        DirectSum.lof F ℤ (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece l ∘ₗ
         (G.functorTK.map (kunnethMot X Y) l).hom := by
-    refine Functor.linearMap_ext_gradedMul fun i j hij x y ↦ ?_
+    refine CategoryTheory.Functor.linearMap_ext_gradedMul fun i j hij x y ↦ ?_
     subst hij
-    change Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+    change CategoryTheory.Functor.gradedContract G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y) ⊗
           TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
         (n + -2 * d)
-        (Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+        (CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
           (-2 * d) (n + -2 * d) rfl
           ((G.cohAlg X).gradeEquiv n a) (G.tateGen d))
         (G.functorTK.map (α_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
           (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom 0
-          (Functor.gradedMul G.functorTK _
+          (CategoryTheory.Functor.gradedMul G.functorTK _
             (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
             (i + j) (-2 * d) 0 _
-            (Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y) (G.tateGen d))) =
-      Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
+            (CategoryTheory.Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y) (G.tateGen d))) =
+      CategoryTheory.Functor.gradedMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) n
         (-2 * d) (n + -2 * d) rfl
         ((G.cohAlg Y).gradeEquiv n (G.toWeilData.blockAct hP hX hY
-          (DirectSum.of (G.cohAlg (prod X Y)).piece (i + j)
+          (DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece (i + j)
             (G.functorTK.map (kunnethMot X Y) (i + j)
-              (Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y))) n a)) (G.tateGen d)
-    rw [Functor.map_associator_gradedMul' (G := G.functorTK) (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+              (CategoryTheory.Functor.gradedMul G.functorTK _ _ i j (i + j) rfl x y))) n a)) (G.tateGen d)
+    rw [CategoryTheory.Functor.map_associator_gradedMul' (G := G.functorTK) (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
       (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
       (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) i j (-2 * d)
       (i + j) (j + -2 * d) 0 rfl rfl _ (by omega) x y (G.tateGen d)]

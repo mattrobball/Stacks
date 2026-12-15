@@ -89,9 +89,10 @@ properties rather than by instance search.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.TopologicalSpace Opposite
 open Stacks.ModuleSkyscraper (modulesStalkFunctor)
 open Stacks.AlgebraicGeometry.ComponentDegrees (genericPointsOne mem_genericPointsOne_iff)
 open Stacks.Ample (nonvanishingLocus)
@@ -100,6 +101,7 @@ open Stacks.TensorSectionNonvanishing (mulRight)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -115,14 +117,14 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 `Stacks.ModuleStalk.mapFun`.** Both are the stalk map of the underlying morphism of presheaves of
 abelian groups, so this is `rfl`; it exists because the two spellings are used by disjoint parts
 of the library. -/
-public theorem modulesStalkFunctor_map_apply {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
+public theorem modulesStalkFunctor_map_apply {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
     (x : X) (m : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x) :
     ((modulesStalkFunctor X x).map φ).hom m = Stacks.ModuleStalk.mapFun φ x m := rfl
 
 /-- A module whose stalk over the local ring at `x` has at most one element is not supported at
 `x`: the support of [Stacks, Tag 056J] is the set of points with a nonzero germ, and the carrier
 of the stalk module is that stalk. -/
-public theorem notMem_supp_of_subsingleton_modulesStalk {X : Scheme.{u}} (M : X.Modules) (x : X)
+public theorem notMem_supp_of_subsingleton_modulesStalk {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (x : X)
     (h : Subsingleton ((modulesStalkFunctor X x).obj M)) : x ∉ SheafOfModules.supp M := by
   intro hmem
   obtain ⟨a, ha⟩ := hmem
@@ -132,7 +134,7 @@ public theorem notMem_supp_of_subsingleton_modulesStalk {X : Scheme.{u}} (M : X.
 morphism is surjective.** The stalk functor of [Stacks, Tag 01AH] is a left adjoint, so it
 carries the cokernel to the cokernel of the stalk map, which vanishes because a surjective map of
 modules is an epimorphism. -/
-public theorem notMem_supp_cokernel_of_surjective_mapFun {X : Scheme.{u}} {M N : X.Modules}
+public theorem notMem_supp_cokernel_of_surjective_mapFun {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) (x : X) (h : Function.Surjective (Stacks.ModuleStalk.mapFun φ x)) :
     x ∉ SheafOfModules.supp (cokernel φ) := by
   have hsurj : Function.Surjective ((modulesStalkFunctor X x).map φ) := fun z => by
@@ -149,7 +151,7 @@ public theorem notMem_supp_cokernel_of_surjective_mapFun {X : Scheme.{u}} {M N :
 morphism is injective.** The stalk functor of [Stacks, Tag 01AH] preserves finite limits, so it
 carries the kernel to the kernel of the stalk map, which vanishes because an injective map of
 modules is a monomorphism. -/
-public theorem notMem_supp_kernel_of_injective_mapFun {X : Scheme.{u}} {M N : X.Modules}
+public theorem notMem_supp_kernel_of_injective_mapFun {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) (x : X) (h : Function.Injective (Stacks.ModuleStalk.mapFun φ x)) :
     x ∉ SheafOfModules.supp (kernel φ) := by
   have hinj : Function.Injective ((modulesStalkFunctor X x).map φ) := fun a b hab =>
@@ -168,7 +170,7 @@ public theorem notMem_supp_kernel_of_injective_mapFun {X : Scheme.{u}} {M N : X.
 `Sheaf (Opens.grothendieckTopology Y) RingCat`. -/
 public theorem isCoherent_kernel_of_isCoherent_aux {Y : TopCat.{u}}
     {O : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}} {A B : SheafOfModules.{u} O}
-    (hA : A.IsCoherent) (hB : B.IsCoherent) (ψ : A ⟶ B) : (kernel ψ).IsCoherent :=
+    (hA : (Root.SheafOfModules.IsCoherent A)) (hB : (Root.SheafOfModules.IsCoherent B)) (ψ : A ⟶ B) : (Root.SheafOfModules.IsCoherent (kernel ψ)) :=
   have := hA
   have := hB
   AlgebraicGeometry.CoherentAbelian.isCoherent_kernel ψ
@@ -177,21 +179,21 @@ public theorem isCoherent_kernel_of_isCoherent_aux {Y : TopCat.{u}}
 `Sheaf (Opens.grothendieckTopology Y) RingCat`. -/
 public theorem isCoherent_cokernel_of_isCoherent_aux {Y : TopCat.{u}}
     {O : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}} {A B : SheafOfModules.{u} O}
-    (hA : A.IsCoherent) (hB : B.IsCoherent) (ψ : A ⟶ B) : (cokernel ψ).IsCoherent :=
+    (hA : (Root.SheafOfModules.IsCoherent A)) (hB : (Root.SheafOfModules.IsCoherent B)) (ψ : A ⟶ B) : (Root.SheafOfModules.IsCoherent (cokernel ψ)) :=
   have := hA
   have := hB
   AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel ψ
 
 /-- **The kernel of a morphism of coherent `𝒪_X`-modules on a scheme is coherent**, which is
 [Stacks, Tag 01BY] (3). -/
-public theorem isCoherent_kernel_of_isCoherent {X : Scheme.{u}} {M N : X.Modules}
-    (hM : M.IsCoherent) (hN : N.IsCoherent) (φ : M ⟶ N) : (kernel φ).IsCoherent :=
+public theorem isCoherent_kernel_of_isCoherent {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (hM : (Root.SheafOfModules.IsCoherent M)) (hN : (Root.SheafOfModules.IsCoherent N)) (φ : M ⟶ N) : (Root.SheafOfModules.IsCoherent (kernel φ)) :=
   isCoherent_kernel_of_isCoherent_aux (O := X.ringCatSheaf) hM hN φ
 
 /-- **The cokernel of a morphism of coherent `𝒪_X`-modules on a scheme is coherent**, which is
 [Stacks, Tag 01BY] (3). -/
-public theorem isCoherent_cokernel_of_isCoherent {X : Scheme.{u}} {M N : X.Modules}
-    (hM : M.IsCoherent) (hN : N.IsCoherent) (φ : M ⟶ N) : (cokernel φ).IsCoherent :=
+public theorem isCoherent_cokernel_of_isCoherent {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (hM : (Root.SheafOfModules.IsCoherent M)) (hN : (Root.SheafOfModules.IsCoherent N)) (φ : M ⟶ N) : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
   isCoherent_cokernel_of_isCoherent_aux (O := X.ringCatSheaf) hM hN φ
 
 /-! ### Points closed in a curve are not generic points of its components -/
@@ -199,7 +201,7 @@ public theorem isCoherent_cokernel_of_isCoherent {X : Scheme.{u}} {M N : X.Modul
 /-- **A point whose singleton is closed is not the generic point of a one-dimensional irreducible
 component.** The closure of such a point is the singleton, and a singleton has dimension at most
 zero, not one. -/
-public theorem notMem_genericPointsOne_of_isClosed_singleton {X : Scheme.{u}} {x : X}
+public theorem notMem_genericPointsOne_of_isClosed_singleton {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hx : IsClosed ({x} : Set X)) : x ∉ genericPointsOne X := by
   intro hmem
   have hdim := (mem_genericPointsOne_iff.mp hmem).2
@@ -216,7 +218,7 @@ the sheafified tensor product of [Stacks, Tag 01CB]. It is
 `Stacks.TensorSectionNonvanishing.mulRight` at the monoidal spelling of that tensor product,
 followed by the comparison isomorphism
 `Stacks.SchemeModulesSpelling.tensorSheafIsoMonoidal`. -/
-public def sectionMulHom {X : Scheme.{u}} (ω L : X.Modules) (s : Γ(L, ⊤)) :
+public def sectionMulHom {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules) (s : Γ(L, ⊤)) :
     ω ⟶ (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
         (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (ω)).obj (L)) :=
@@ -224,7 +226,7 @@ public def sectionMulHom {X : Scheme.{u}} (ω L : X.Modules) (s : Γ(L, ⊤)) :
     (Stacks.SchemeModulesSpelling.tensorSheafIsoMonoidal X ω L).hom
 
 /-- Stalkwise, `sectionMulHom` is `mulRight` followed by the comparison isomorphism. -/
-private theorem mapFun_sectionMulHom_apply {X : Scheme.{u}} (ω L : X.Modules) (s : Γ(L, ⊤))
+private theorem mapFun_sectionMulHom_apply {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules) (s : Γ(L, ⊤))
     (y : X) (m : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) ω.presheaf y) :
     Stacks.ModuleStalk.mapFun (sectionMulHom ω L s) y m =
       Stacks.ModuleStalk.mapFun
@@ -235,7 +237,7 @@ private theorem mapFun_sectionMulHom_apply {X : Scheme.{u}} (ω L : X.Modules) (
 /-- **Multiplication by a global section of an invertible module is bijective on the stalk at
 every point of its nonvanishing locus**, which is clause 2 of [Stacks, Tag 01CY]. The comparison
 isomorphism contributes a bijection on every stalk. -/
-public theorem bijective_mapFun_sectionMulHom {X : Scheme.{u}} (ω L : X.Modules)
+public theorem bijective_mapFun_sectionMulHom {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) {y : X}
     (hy : y ∈ nonvanishingLocus L s) :
     Function.Bijective (Stacks.ModuleStalk.mapFun (sectionMulHom ω L s) y) := by
@@ -251,7 +253,7 @@ vanishes.** A germ of `ω` at `x` is the germ of a section over some open, multi
 sends it to the germ of the product of that section with the restriction of `s`, and the germ of
 such a product lies in `𝔪_x` times the stalk as soon as the germ of `s` does — which is exactly
 what lying outside the nonvanishing locus of [Stacks, Tag 01CY] says. -/
-public theorem mem_maximalSmul_mapFun_sectionMulHom {X : Scheme.{u}} (ω L : X.Modules)
+public theorem mem_maximalSmul_mapFun_sectionMulHom {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules)
     (s : Γ(L, ⊤)) {x : X} (hx : x ∉ nonvanishingLocus L s)
     (m : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) ω.presheaf x) :
     Stacks.ModuleStalk.mapFun (sectionMulHom ω L s) x m ∈
@@ -271,7 +273,7 @@ public theorem mem_maximalSmul_mapFun_sectionMulHom {X : Scheme.{u}} (ω L : X.M
 
 /-- `AlgebraicGeometry.mem_maximalSmul_mapFun_sectionMulHom` as a bound on the range of the map
 of stalk modules, which is the form [Stacks, Tag 0B5F] applies Nakayama's lemma to. -/
-public theorem range_modulesStalkFunctor_map_sectionMulHom_le {X : Scheme.{u}} (ω L : X.Modules)
+public theorem range_modulesStalkFunctor_map_sectionMulHom_le {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules)
     (s : Γ(L, ⊤)) {x : X} (hx : x ∉ nonvanishingLocus L s) :
     LinearMap.range ((modulesStalkFunctor X x).map (sectionMulHom ω L s)).hom ≤
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) •
@@ -290,7 +292,7 @@ at no generic point of a one-dimensional irreducible component at all.** This is
 turns the conclusion of [Stacks, Tag 0B58] into the hypothesis that
 `AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne` asks
 for. -/
-public theorem mem_nonvanishingLocus_of_mem_genericPointsOne {X : Scheme.{u}} (L : X.Modules)
+public theorem mem_nonvanishingLocus_of_mem_genericPointsOne {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     (s : Γ(L, ⊤)) {x : X} (hx : IsClosed ({x} : Set X))
     (hgen : ∀ Z ∈ irreducibleComponents X, ∀ y, IsGenericPoint y Z → y ≠ x →
       y ∈ nonvanishingLocus L s)
@@ -319,11 +321,11 @@ unsupported at every generic point of a one-dimensional component, because multi
 is bijective on the stalk wherever `s` does not vanish; so its support has dimension at most
 zero and the kernel is zero. -/
 public theorem exists_shortExact_sectionMul (ω L : S.X.Modules)
-    [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] [ω.IsCoherent]
-    [((((Stacks.SheafOfModules.Tensor.sheafTensor
+    [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] [(Root.SheafOfModules.IsCoherent ω)]
+    [(Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
-        (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))).IsCoherent]
-    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ ω), Mono u → M.IsCoherent →
+        (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))))]
+    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ ω), Mono u → (Root.SheafOfModules.IsCoherent M) →
       topologicalKrullDim (SheafOfModules.supp M) ≤ 0 → IsZero M)
     (x : S.X) (hx : IsClosed ({x} : Set S.X)) (s : Γ(L, ⊤))
     (hsx : x ∉ nonvanishingLocus L s)
@@ -336,7 +338,7 @@ public theorem exists_shortExact_sectionMul (ω L : S.X.Modules)
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L)) ⟶ Q)
       (hc : α ≫ β = 0),
-      (ShortComplex.mk α β hc).ShortExact ∧ Q.IsCoherent ∧ Q.IsQuasicoherent ∧
+      (ShortComplex.mk α β hc).ShortExact ∧ (Root.SheafOfModules.IsCoherent Q) ∧ Q.IsQuasicoherent ∧
       topologicalKrullDim (SheafOfModules.supp Q) ≤ 0 ∧
       LinearMap.range ((modulesStalkFunctor S.X x).map α).hom ≤
         IsLocalRing.maximalIdeal (S.X.presheaf.stalk x) •
@@ -352,8 +354,8 @@ public theorem exists_shortExact_sectionMul (ω L : S.X.Modules)
   have hbij : ∀ y ∈ nonvanishingLocus L s,
       Function.Bijective (Stacks.ModuleStalk.mapFun (sectionMulHom ω L s) y) :=
     fun y hy => bijective_mapFun_sectionMulHom ω L s hy
-  have hkercoh : (kernel (sectionMulHom ω L s)).IsCoherent :=
-    isCoherent_kernel_of_isCoherent ‹ω.IsCoherent› ‹_› (sectionMulHom ω L s)
+  have hkercoh : (Root.SheafOfModules.IsCoherent (kernel (sectionMulHom ω L s))) :=
+    isCoherent_kernel_of_isCoherent ‹(Root.SheafOfModules.IsCoherent ω)› ‹_› (sectionMulHom ω L s)
   have hkerdim : topologicalKrullDim
       (SheafOfModules.supp (kernel (sectionMulHom ω L s))) ≤ 0 :=
     topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim1 _ hkercoh
@@ -366,8 +368,8 @@ public theorem exists_shortExact_sectionMul (ω L : S.X.Modules)
     (Preadditive.mono_iff_isZero_kernel _).mpr hkerzero
   have hepi : Epi (cokernel.π (sectionMulHom ω L s)) :=
     ⟨fun _ _ h => Cofork.IsColimit.hom_ext (cokernelIsCokernel (sectionMulHom ω L s)) h⟩
-  have hcokcoh : (cokernel (sectionMulHom ω L s)).IsCoherent :=
-    isCoherent_cokernel_of_isCoherent ‹ω.IsCoherent› ‹_› (sectionMulHom ω L s)
+  have hcokcoh : (Root.SheafOfModules.IsCoherent (cokernel (sectionMulHom ω L s))) :=
+    isCoherent_cokernel_of_isCoherent ‹(Root.SheafOfModules.IsCoherent ω)› ‹_› (sectionMulHom ω L s)
   have hcokqc : (cokernel (sectionMulHom ω L s)).IsQuasicoherent :=
     (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       _ _ hcokcoh).1
@@ -383,3 +385,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

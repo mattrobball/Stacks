@@ -130,7 +130,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X)
 
 /-- The identification `Z ≅ Z ×_X Z` of the source of a monomorphism with its self fibre product,
 whose two projections are both the identity. -/
-def selfPullbackIso [Mono i] : Z ≅ pullback i i :=
+def selfPullbackIso [Mono i] : Z ≅ Limits.pullback i i :=
   (IsKernelPair.id_of_mono i).isoPullback
 
 /-- The first projection of the self fibre product undoes the identification with `Z`. -/
@@ -145,7 +145,7 @@ theorem selfPullbackIso_hom_snd [Mono i] : (selfPullbackIso i).hom ≫ pullback.
 
 /-- The identification `Z ≅ X ×_X Z` of the source of `i : Z ⟶ X` with the base change of `i`
 along the identity of `X`. -/
-def pullbackIdIso : Z ≅ pullback i (𝟙 X) :=
+def pullbackIdIso : Z ≅ Limits.pullback i (𝟙 X) :=
   (IsPullback.of_horiz_isIso (fst := 𝟙 Z) (snd := i) (f := i) (g := 𝟙 X)
     ⟨by rw [Category.id_comp, Category.comp_id]⟩).isoPullback
 
@@ -161,7 +161,7 @@ theorem pullbackIdIso_hom_snd : (pullbackIdIso i).hom ≫ pullback.snd i (𝟙 X
 
 /-- The identification `Z ≅ (Z ×_X Z) ×_Z Z` of `Z` with the base change, along the identity of
 `Z`, of the second projection of the self fibre product of a monomorphism. -/
-def selfPullbackIdIso [Mono i] : Z ≅ pullback (pullback.snd i i) (𝟙 Z) :=
+def selfPullbackIdIso [Mono i] : Z ≅ Limits.pullback (pullback.snd i i) (𝟙 Z) :=
   (IsPullback.of_horiz_isIso (fst := (selfPullbackIso i).hom) (snd := 𝟙 Z)
     (f := pullback.snd i i) (g := 𝟙 Z) ⟨by simp⟩).isoPullback
 
@@ -179,7 +179,7 @@ theorem selfPullbackIdIso_hom_snd [Mono i] :
 
 /-- The identification `Z ≅ Z ×_X Z` of `Z` with the fibre product of `i` and `i ≫ 𝟙 X`, for a
 monomorphism `i`. -/
-def selfPullbackCompIdIso [Mono i] : Z ≅ pullback i (i ≫ 𝟙 X) :=
+def selfPullbackCompIdIso [Mono i] : Z ≅ Limits.pullback i (i ≫ 𝟙 X) :=
   (selfPullbackIso i).trans (pullback.congrHom rfl (Category.comp_id i)).symm
 
 /-- The first projection of the fibre product of `i` and `i ≫ 𝟙 X` undoes the identification
@@ -204,7 +204,7 @@ theorem selfPullbackCompIdIso_inv [Mono i] :
 
 /-- The base change of a monomorphism `i : Z ⟶ X` along the second projection `X ×_X Z ⟶ X`: an
 isomorphism `Z ×_X Z ≅ X ×_X Z`, which is the morphism `Z ⟶ Z` of the source of Stacks 0FA1. -/
-def pullbackIdBaseChangeIso [Mono i] : pullback i (i ≫ 𝟙 X) ≅ pullback i (𝟙 X) :=
+def pullbackIdBaseChangeIso [Mono i] : Limits.pullback i (i ≫ 𝟙 X) ≅ Limits.pullback i (𝟙 X) :=
   (selfPullbackCompIdIso i).symm.trans (pullbackIdIso i)
 
 /-- The base change isomorphism `Z ×_X Z ≅ X ×_X Z` is compatible with the projections
@@ -225,7 +225,7 @@ theorem pullbackIdBaseChangeIso_isPullback [Mono i] :
 
 /-- The comparison isomorphism `(Z ×_X Z) ×_Z Z ≅ Z ×_X Z` of the two fibre products through which
 the restriction of a bivariant class along `i` operates at the test scheme `𝟙 Z`. -/
-def selfRestrictionCompIso : pullback (pullback.snd i i) (𝟙 Z) ≅ pullback i i :=
+def selfRestrictionCompIso : Limits.pullback (pullback.snd i i) (𝟙 Z) ≅ Limits.pullback i i :=
   (pullbackLeftPullbackSndIso i i (𝟙 Z)).trans (pullback.congrHom rfl (Category.id_comp i))
 
 /-- The comparison isomorphism `(Z ×_X Z) ×_Z Z ≅ Z ×_X Z` is compatible with the projections

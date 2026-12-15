@@ -43,13 +43,15 @@ written. Carrying the isomorphism keeps every composite honestly typed.
 * [Stacks Project, Tag 013I](https://stacks.math.columbia.edu/tag/013I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -62,13 +64,13 @@ identity of that restriction, so `ComplexShape.Embedding.homRestrict` carries it
 identity. -/
 theorem extendRestrictionUpNatIso_hom_f_zero (K : CochainComplex A ℤ) [K.IsStrictlyGE 0]
     (h : ComplexShape.embeddingUpNat.f 0 = (0 : ℤ)) :
-    K.extendRestrictionUpNatIso.hom.f 0 =
+    (extendRestrictionUpNatIso K).hom.f 0 =
       (HomologicalComplex.restrictionXIso K ComplexShape.embeddingUpNat h).inv ≫
         (HomologicalComplex.extendXIso (K.restriction ComplexShape.embeddingUpNat)
           ComplexShape.embeddingUpNat h).inv := by
   have hh : h = rfl := rfl
   subst hh
-  have hR : ComplexShape.embeddingUpNat.homRestrict K.toExtendRestrictionUpNat = 𝟙 _ :=
+  have hR : ComplexShape.embeddingUpNat.homRestrict (toExtendRestrictionUpNat K) = 𝟙 _ :=
     ComplexShape.Embedding.homRestrict_liftExtend _ _ _
   have h1 := congrArg (fun ψ ↦ HomologicalComplex.Hom.f ψ 0) hR
   rw [ComplexShape.Embedding.homRestrict_f _ _
@@ -98,7 +100,7 @@ theorem toNatResolution_ι_f_zero
           ((HomologicalComplex.single A (ComplexShape.up ℕ) 0).obj X)
           ComplexShape.embeddingUpNat h).inv ≫
         ((HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat X 0 0 h).hom ≫
-          R.ι ≫ R.cocomplex.extendRestrictionUpNatIso.hom).f 0 ≫
+          R.ι ≫ (extendRestrictionUpNatIso R.cocomplex).hom).f 0 ≫
         (HomologicalComplex.extendXIso (R.cocomplex.restriction ComplexShape.embeddingUpNat)
           ComplexShape.embeddingUpNat h).hom := rfl
   rw [hι, HomologicalComplex.comp_f, HomologicalComplex.comp_f,
@@ -112,6 +114,7 @@ end InjectiveResolution
 end CochainComplex
 
 namespace CategoryTheory.ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -185,8 +188,8 @@ theorem exists_injectiveResolution_shortExact [EnoughInjectives A]
       K₁.cochainComplex K₃.cochainComplex inferInstance inferInstance
       (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) K₁.ι' K₃.ι' inferInstance inferInstance
   -- the three `ℤ`-indexed resolutions, the outer two coming from `K₁` and `K₃`
-  let R₁ := K₁.toCochainComplexResolution
-  let R₃ := K₃.toCochainComplexResolution
+  let R₁ := (CategoryTheory.InjectiveResolution.toCochainComplexResolution K₁)
+  let R₃ := (CategoryTheory.InjectiveResolution.toCochainComplexResolution K₃)
   let R₂ : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj S.X₂) :=
     { cocomplex := T₂
       boundedBelow := (CochainComplex.plus_iff A T₂).2 ⟨0, hge₂⟩
@@ -235,3 +238,4 @@ theorem exists_injectiveResolution_shortExact [EnoughInjectives A]
 end CategoryTheory.ShortComplex.ShortExact
 
 end
+end Stacks

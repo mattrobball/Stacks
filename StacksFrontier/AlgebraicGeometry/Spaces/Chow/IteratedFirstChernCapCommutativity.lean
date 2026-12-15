@@ -51,13 +51,15 @@ the canonical embeddings `R(V) → Q(𝒪^h_{V, ξ})` of Stacks 0ENK
 * [Stacks Project, Tag 0EQ8](https://stacks.math.columbia.edu/tag/0EQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -823,3 +825,4 @@ end Commutativity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

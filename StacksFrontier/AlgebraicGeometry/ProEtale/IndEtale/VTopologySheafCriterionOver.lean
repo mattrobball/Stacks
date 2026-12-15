@@ -34,7 +34,8 @@ This is the relative form of Stacks 0EVQ.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u v
 
@@ -74,7 +75,7 @@ theorem exists_affineSystem_over_of_isStandardVCovering_singleton {Y X : Over S}
     exists_affineSystem_of_isStandardVCovering_singleton f.left hStd
   let _ : Category.{u} J := hJ
   let _ : IsCofiltered J := hJcof
-  let _ : IsConnected J := IsCofiltered.isConnected J
+  let _ : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hnat : ∀ {i j : J} (α : i ⟶ j), D₀.map α ≫ t₀.app j = t₀.app i := by simp
   have hpt : ∀ i, p₀.app i ≫ t₀.app i = f.left := fun i ↦ by
     simpa using NatTrans.congr_app hcompat i
@@ -163,3 +164,4 @@ theorem isVSheafOver_of_isSheafFor_vCovering_of_isLimitPreserving (F : (Over S)�
   exact RelativeSquares.isSheafFor_singleton_of_isColimit t (Cone.mk X p) f hfi F hcol hsq hstage
 
 end AlgebraicGeometry.ExtendingFunctors
+end Stacks

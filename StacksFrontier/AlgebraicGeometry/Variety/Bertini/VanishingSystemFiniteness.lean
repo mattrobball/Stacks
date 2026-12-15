@@ -115,7 +115,7 @@ Bertini linear systems use.
 
 This is `AlgebraicGeometry.finiteDimensional_globalSectionsOverField` transported along
 `Stacks.Bertini.globalSections_eq_globalSectionsOverField`. -/
-instance finiteDimensional_globalSections [IsProper f] (F : X.Modules) [F.IsCoherent] :
+instance finiteDimensional_globalSections [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     FiniteDimensional k (globalSections k f F) := by
   rw [globalSections_eq_globalSectionsOverField k f F]
   infer_instance
@@ -148,8 +148,8 @@ instance moduleFinite_subschemeSections [IsProper f] :
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (tensorPowModule X L n) := (inferInstance : IsInvertibleModule X (tensorPowModule X L n))
-  have : IsLocallyNoetherian I.subscheme := isLocallyNoetherian_of_isClosedImmersion I.subschemeι
-  have : ((Scheme.Modules.pullback I.subschemeι).obj (tensorPowModule X L n)).IsCoherent :=
+  have : IsLocallyNoetherian I.subscheme := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion I.subschemeι
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback I.subschemeι).obj (tensorPowModule X L n))) :=
     AlgebraicGeometry.isCoherent_pullback I.subschemeι (tensorPowModule X L n)
   exact Stacks.Bertini.finiteDimensional_globalSections k (I.subschemeι ≫ f) _
 

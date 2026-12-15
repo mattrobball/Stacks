@@ -35,7 +35,7 @@ degree. This is a step of the proof of [Stacks, Tag 0G8K].
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex naiveCupProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 
 universe u
 
@@ -82,8 +82,8 @@ theorem mapBifunctorMap_commShiftIso_shiftedPairing_pushedCupMap
         (((pushforwardComplex (toInverseImageBase f)).commShiftIso a).hom.app A)
         (((pushforwardComplex (toInverseImageBase f)).commShiftIso b).hom.app B)
         (Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf) (ComplexShape.up ℤ) ≫
-      (tensorComplexBifunctorOn (inverseImageBase f)).shiftedPairing (pushedCupMap f h) a b hab =
-      pushedCupMap f ((tensorComplexBifunctorOn X.toRingedSpace).shiftedPairing h a b hab) := by
+      (CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn (inverseImageBase f)) (pushedCupMap f h) a b hab) =
+      pushedCupMap f ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn X.toRingedSpace) h a b hab)) := by
   have key := CochainComplex.mapBifunctorMap_commShiftIso_shiftedPairing_eq_of_lax
     (C₁ := ModulesOn X.toRingedSpace) (C₂ := ModulesOn X.toRingedSpace)
     (D := ModulesOn X.toRingedSpace) (C₁' := ModulesOn (inverseImageBase f))
@@ -99,7 +99,7 @@ theorem mapBifunctorMap_commShiftIso_shiftedPairing_pushedCupMap
     exact ιMapBifunctor_pushedCupMap_f f h i j k hk
   · intro i j k hk
     have t := ιMapBifunctor_pushedCupMap_f f
-      ((tensorComplexBifunctorOn X.toRingedSpace).shiftedPairing h a b hab) i j k hk
+      ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn X.toRingedSpace) h a b hab)) i j k hk
     refine t.trans ?_
     refine congrArg (_ ≫ ·)
       (congrArg (StacksDraft.KFlat.modulePushforward (toInverseImageBase f)).map ?_)

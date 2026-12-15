@@ -53,11 +53,13 @@ Guitart exact.
   Guitart exact.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.TwoSquare
+open scoped _root_.CategoryTheory.TwoSquare
 
 variable {C₁ C₂ C₃ C₄ : Type*} [Category* C₁] [Category* C₂] [Category* C₃] [Category* C₄]
   {T : C₁ ⥤ C₂} {L : C₁ ⥤ C₃} {R : C₂ ⥤ C₄} {B : C₃ ⥤ C₄} (w : TwoSquare T L R B)
@@ -83,13 +85,13 @@ under the right Kan extension adjunctions of `R.op` and `L.op`, of the 2-cell of
 theorem mateEquiv_presheafInverseImage [∀ F : C₁ᵒᵖ ⥤ A, L.op.HasRightKanExtension F]
     [∀ F : C₂ᵒᵖ ⥤ A, R.op.HasRightKanExtension F] :
     (mateEquiv (R.op.ranAdjunction A) (L.op.ranAdjunction A)
-      (w.presheafInverseImage A)) = w.op.ranBaseChange := by
+      ((TwoSquare.presheafInverseImage w A))) = w.op.ranBaseChange := by
   refine NatTrans.ext (funext fun F => ?_)
   rw [TwoSquare.ranBaseChange_app]
   refine ((L.op.ranAdjunction A).homEquiv _ _).symm.injective ?_
   rw [Equiv.symm_apply_apply, Adjunction.homEquiv_counit]
   refine (mateEquiv_counit (R.op.ranAdjunction A) (L.op.ranAdjunction A)
-    (w.presheafInverseImage A) F).trans ?_
+    ((TwoSquare.presheafInverseImage w A)) F).trans ?_
   rw [Functor.ranAdjunction_counit]
   ext X
   simp
@@ -128,13 +130,13 @@ noncomputable def sheafBaseChange :
     R.sheafPushforwardCocontinuous A J₂ J₄ ⋙ B.sheafPushforwardContinuous A J₃ J₄ ⟶
       T.sheafPushforwardContinuous A J₁ J₂ ⋙ L.sheafPushforwardCocontinuous A J₁ J₃ :=
   (mateEquiv (R.sheafAdjunctionCocontinuous A J₂ J₄) (L.sheafAdjunctionCocontinuous A J₁ J₃)
-    (w.sheafInverseImage A J₁ J₂ J₃ J₄))
+    ((TwoSquare.sheafInverseImage w A J₁ J₂ J₃ J₄)))
 
 /-- **The base change map on underlying presheaves.** The underlying transformation of presheaves
 of the base change map at a sheaf `F` is the base change of right Kan extensions of the opposite
 square at the underlying presheaf of `F`. -/
 theorem sheafBaseChange_app_hom (F : Sheaf J₂ A) :
-    ((w.sheafBaseChange A J₁ J₂ J₃ J₄).app F).hom = w.op.ranBaseChange.app F.obj := by
+    (((TwoSquare.sheafBaseChange w A J₁ J₂ J₃ J₄)).app F).hom = w.op.ranBaseChange.app F.obj := by
   rw [← mateEquiv_presheafInverseImage]
   have hc : (T.sheafPushforwardContinuous A J₁ J₂).map
       ((R.sheafAdjunctionCocontinuous A J₂ J₄).counit.app F) =
@@ -154,10 +156,10 @@ theorem sheafBaseChange_app_hom (F : Sheaf J₂ A) :
 /-- **The base change map of a Guitart exact square is an isomorphism**: on underlying presheaves
 it is the base change of right Kan extensions of the opposite square, which is invertible for a
 Guitart exact square, and `sheafToPresheaf` reflects isomorphisms. -/
-instance isIso_sheafBaseChange [w.GuitartExact] : IsIso (w.sheafBaseChange A J₁ J₂ J₃ J₄) := by
+instance isIso_sheafBaseChange [w.GuitartExact] : IsIso ((TwoSquare.sheafBaseChange w A J₁ J₂ J₃ J₄)) := by
   refine (NatTrans.isIso_iff_isIso_app _).2 fun F => ?_
-  have : IsIso ((sheafToPresheaf J₃ A).map ((w.sheafBaseChange A J₁ J₂ J₃ J₄).app F)) := by
-    change IsIso ((w.sheafBaseChange A J₁ J₂ J₃ J₄).app F).hom
+  have : IsIso ((sheafToPresheaf J₃ A).map (((TwoSquare.sheafBaseChange w A J₁ J₂ J₃ J₄)).app F)) := by
+    change IsIso (((TwoSquare.sheafBaseChange w A J₁ J₂ J₃ J₄)).app F).hom
     rw [sheafBaseChange_app_hom]
     exact w.op.isIso_ranBaseChange_app F.obj
   exact isIso_of_reflects_iso _ (sheafToPresheaf J₃ A)
@@ -167,3 +169,4 @@ end BaseChange
 end CategoryTheory.TwoSquare
 
 end
+end Stacks

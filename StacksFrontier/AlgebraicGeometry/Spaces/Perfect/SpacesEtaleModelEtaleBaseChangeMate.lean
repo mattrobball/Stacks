@@ -45,6 +45,7 @@ by `h_*` on it; the comparison of the two mates is
   of restriction along postcomposition is.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,9 +57,10 @@ attribute [local instance]
 
 universe u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {ι : Type*} {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Category* A] [Category* B]
   [Category* C] [Category* D] [Preadditive A] [Preadditive B] [Preadditive C] [Preadditive D]
@@ -220,6 +222,7 @@ theorem Functor.mapHomotopyCategoryCompIso_hom_comp_comp_inv_app_quotient (c : C
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
@@ -228,7 +231,7 @@ attribute [local instance high] HasDerivedCategory.standard
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Generic
 
@@ -368,7 +371,7 @@ theorem spacesEtaleModelHomotopyPullbackSquare_app_quotient
       (HomotopyCategory.quotient _ _).map ((NatTrans.mapHomologicalComplex
         (spacesEtaleModelPullbackSquare B S hS g h j j' comm)
           (ComplexShape.up ℤ)).app K) :=
-  Functor.mapHomotopyCategoryCompIso_hom_comp_comp_inv_app_quotient (ComplexShape.up ℤ)
+  CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_comp_comp_inv_app_quotient (ComplexShape.up ℤ)
     (spacesEtaleModelPullbackComp B S hS h j) (spacesEtaleModelPullbackComp B S hS j' g) _ _
     (spacesEtaleModelHomotopyPullbackCongr_hom_app_quotient B S hS comm) K
 
@@ -467,7 +470,7 @@ theorem exists_isKInjective_isIso_comparisons (hj : IsEtale B S hS j.hom)
       DerivedCategory.Q.objObjPreimageIso X⟩,
     isIso_derivedPushforwardUnit_app_of_isKInjective (spacesEtaleModelHom B S hS g) I hI,
     inferInstance,
-    Adjunction.isIso_mateEquiv_mapHomotopyCategoryAdjunction_app _ _ _ _ _
+    CategoryTheory.Adjunction.isIso_mateEquiv_mapHomotopyCategoryAdjunction_app _ _ _ _ _
       (spacesEtaleModelHomotopyPullbackSquare_app_quotient B S hS g h j j' comm) _,
     isIso_derivedPushforwardUnit_app_of_isKInjective (spacesEtaleModelHom B S hS h)
       (((spacesEtaleModelHom B S hS j').pullbackTopos.mapHomologicalComplex
@@ -480,7 +483,7 @@ theorem isIso_spacesEtaleModelDerivedPushforwardBaseChange (hj : IsEtale B S hS 
     (hj' : IsEtale B S hS j'.hom)
     [IsIso (spacesEtaleModelPushforwardBaseChange B S hS g h j j' comm)] :
     IsIso (spacesEtaleModelDerivedPushforwardBaseChange B S hS g h j j' comm) :=
-  Adjunction.isIso_mateEquiv_of_fac
+  CategoryTheory.Adjunction.isIso_mateEquiv_of_fac
     (QW := DerivedCategory.Qh) (QW' := DerivedCategory.Qh) (QY := DerivedCategory.Qh)
     (QY' := DerivedCategory.Qh)
     (homotopyPullbackPushforwardAdjunction (spacesEtaleModelHom B S hS g))
@@ -568,8 +571,9 @@ theorem isIso_spacesEtaleModelPushforwardBaseChange_iff (hj : IsEtale B S hS j.h
       (spacesEtaleModelHom B S hS j).pullbackPushforwardAdjunctionTopos) _).symm
     exact iterated_mateEquiv_conjugateEquiv _ _ _ _ _
   rw [h]
-  exact Adjunction.isIso_mateEquiv_symm_iff_of_rightAdjoint _ _ _ _ _
+  exact CategoryTheory.Adjunction.isIso_mateEquiv_symm_iff_of_rightAdjoint _ _ _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

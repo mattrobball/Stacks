@@ -28,26 +28,26 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.DeRhamDirectImage
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open scoped CategoryTheory.Prod
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Cohomology.BoxKunnethFlat
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-    (F : FiniteOrderDifferentialOperatorCategory a)
-  (G : FiniteOrderDifferentialOperatorCategory b) (i j : ℤ)
+    (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+  (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (i j : ℤ)
 
 /-- **The relative box map at single complexes is an isomorphism**: at `𝓕[-i]` and `𝓖[-j]` with
 `𝓖` flat over `S`, for `a` and `b` quasi-compact and quasi-separated. -/
 theorem isIso_relativeBoxMap_single [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b]
-    [QuasiSeparated b] (hG : IsFlatOver b.toLRSHom.toShHom G.module) :
+    [QuasiSeparated b] (hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G.module) :
     IsIso (relativeBoxMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F)
       ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G)) := by
   have hX : IsIso
@@ -68,27 +68,27 @@ theorem isIso_relativeBoxMap_single [QuasiCompact a] [QuasiSeparated a] [QuasiCo
       (Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ
       (toInverseImageBase (pullback.fst a b ≫ a)) ((totalComplexPair
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (pullback a b).toRingedSpace.sheaf)).obj ((pullbackComplex
-      ((pullback.fst a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶ X.toRingedSpace)).obj
+      (Limits.pullback a b).toRingedSpace.sheaf)).obj ((pullbackComplex
+      ((pullback.fst a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶ X.toRingedSpace)).obj
       ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module),
-      (pullbackComplex ((pullback.snd a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶
+      (pullbackComplex ((pullback.snd a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶
       Y.toRingedSpace)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj
       G.module)))) :=
     Stacks.Cohomology.ClosedEmbeddingProjectionFormulaComplexes.isIso_pushforwardComparisonQ
         (toInverseImageBase (pullback.fst a b ≫ a)) (isClosedEmbedding_toInverseImageBase
         (pullback.fst a b ≫ a))
         ((totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (pullback a b).toRingedSpace.sheaf)).obj ((pullbackComplex
-        ((pullback.fst a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶ X.toRingedSpace)).obj
+        (Limits.pullback a b).toRingedSpace.sheaf)).obj ((pullbackComplex
+        ((pullback.fst a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶ X.toRingedSpace)).obj
         ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module),
-        (pullbackComplex ((pullback.snd a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶
+        (pullbackComplex ((pullback.snd a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶
         Y.toRingedSpace)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj
         G.module)))
   exact isIso_kunnethMap_of_crossing (toInverseImageBase a) (inverseImageBaseProjection a)
       (toInverseImageBase b) (inverseImageBaseProjection b)
       (toInverseImageBase (pullback.fst a b ≫ a)) (inverseImageBaseProjection
-      (pullback.fst a b ≫ a)) ((pullback.fst a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶
-      X.toRingedSpace) ((pullback.snd a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶
+      (pullback.fst a b ≫ a)) ((pullback.fst a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶
+      X.toRingedSpace) ((pullback.snd a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶
       Y.toRingedSpace) (Stacks.Cohomology.BoxKunneth.fstProjection a b)
       (Stacks.Cohomology.BoxKunneth.sndProjection a b)
       (Stacks.Cohomology.BoxKunneth.fstProjection_comp a b)

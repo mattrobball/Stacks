@@ -43,7 +43,7 @@ variable {Y : Scheme.{u}} (L : Y.Modules)
 open where the module is free on a generator `g`, the section is `b • g` and the zero scheme is
 cut out by `b`. -/
 theorem isLocallyPrincipal_zeroScheme (s : Γ(L, ⊤)) :
-    Stacks.Divisors.IsLocallyPrincipal (zeroScheme Y L s) := by
+    Stacks.Divisors.IsLocallyPrincipal (AlgebraicGeometry.zeroScheme Y L s) := by
   intro y
   have hL : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L :=
@@ -55,18 +55,18 @@ theorem isLocallyPrincipal_zeroScheme (s : Γ(L, ⊤)) :
     Y.isBasis_affineOpens.exists_subset_of_mem_open hyW W.is_open'
   obtain ⟨b, hb⟩ := (hbij V hVW).2 (L.presheaf.map (homOfLE le_top).op s)
   refine ⟨⟨V, hV⟩, hyV, ⟨b, ?_⟩⟩
-  rw [zeroScheme_ideal_eq_span_singleton_of_bijective_smul Y L s ⟨V, hV⟩ _ (hbij V hVW) b hb.symm]
+  rw [AlgebraicGeometry.zeroScheme_ideal_eq_span_singleton_of_bijective_smul Y L s ⟨V, hV⟩ _ (hbij V hVW) b hb.symm]
 
 /-- **The zero scheme of a family of sections nonzero on every fibre is a relative effective
 Cartier divisor.** -/
 theorem isRelativeEffectiveCartierDivisor_zeroScheme {S : Scheme.{u}} (fY : Y ⟶ S) [Flat fY]
-    [LocallyOfFinitePresentation fY] [∀ t : S, IsIntegral (fY.fiber t)] (s : Γ(L, ⊤))
+    [LocallyOfFinitePresentation fY] [∀ t : S, AlgebraicGeometry.IsIntegral (fY.fiber t)] (s : Γ(L, ⊤))
     (hfib : ∀ t : S, AlgebraicGeometry.pullbackGlobalSections (fY.fiberι t) L s ≠ 0) :
-    Stacks.Divisors.IsRelativeEffectiveCartierDivisor fY (zeroScheme Y L s) := by
+    Stacks.Divisors.IsRelativeEffectiveCartierDivisor fY (AlgebraicGeometry.zeroScheme Y L s) := by
   refine Stacks.Divisors.isRelativeEffectiveCartierDivisor_of_isLocallyPrincipal_of_fibres fY _
     (isLocallyPrincipal_zeroScheme L s) fun t => ?_
   rw [← Stacks.Divisors.zeroScheme_pullback]
-  exact isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _ (hfib t)
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _ (hfib t)
 
 end Stacks.AbelMap
 

@@ -45,6 +45,7 @@ isomorphisms, but instance search does not find `MorphismProperty.RespectsIso` f
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,8 +53,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (U : X.Opens)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) (U : X.Opens)
 
 /-- The defining pullback square of the scheme-theoretic fibre of `f` at `y`: the embedding of
 the fibre into `X` and the map to `Spec κ(y)` are the two legs of the pullback of `f` along
@@ -71,7 +73,7 @@ public theorem isPullback_fiberToSpecResidueField_comp_opens :
     IsPullback (f.fiberι y ∣_ U)
       ((f.fiberι y ⁻¹ᵁ U).ι ≫ f.fiberToSpecResidueField y) (U.ι ≫ f)
       (Y.fromSpecResidueField y) :=
-  (isPullback_morphismRestrict (f.fiberι y) U).paste_vert
+  (AlgebraicGeometry.isPullback_morphismRestrict (f.fiberι y) U).paste_vert
     (isPullback_fiberι_fiberToSpecResidueField f y)
 
 /-- The trace of an open subscheme `U ⊆ X` on the fibre of `f` at `y` is isomorphic to the fibre
@@ -99,23 +101,24 @@ public theorem fiberOpensIso_hom_fiberι :
 geometrically irreducible exactly when the trace of `U` on the fibre of `f` at `y` is
 geometrically irreducible over `κ(y)`. -/
 public theorem geometricallyIrreducible_opens_fiber_iff :
-    GeometricallyIrreducible ((f.fiberι y ⁻¹ᵁ U).ι ≫ f.fiberToSpecResidueField y) ↔
-      GeometricallyIrreducible ((U.ι ≫ f).fiberToSpecResidueField y) := by
-  have : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+    AlgebraicGeometry.GeometricallyIrreducible ((f.fiberι y ⁻¹ᵁ U).ι ≫ f.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyIrreducible ((U.ι ≫ f).fiberToSpecResidueField y) := by
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← fiberOpensIso_hom_fiberToSpecResidueField f y U]
-  exact MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIrreducible) _ _
+  exact MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIrreducible) _ _
 
 /-- If an open subscheme `U` of the source of `f` is dense in the fibre of `f` at `y`, and the
 fibre at `y` of the restriction `U ⟶ Y` of `f` is geometrically irreducible, then the fibre of
 `f` at `y` is geometrically irreducible. -/
 public theorem geometricallyIrreducible_fiberToSpecResidueField_of_dense_opens_comp
     (hU : Dense ((f.fiberι y ⁻¹ᵁ U : (f.fiber y).Opens) : Set ↥(f.fiber y)))
-    (h : GeometricallyIrreducible ((U.ι ≫ f).fiberToSpecResidueField y)) :
-    GeometricallyIrreducible (f.fiberToSpecResidueField y) :=
+    (h : AlgebraicGeometry.GeometricallyIrreducible ((U.ι ≫ f).fiberToSpecResidueField y)) :
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField y) :=
   geometricallyIrreducible_fiberToSpecResidueField_of_dense_open f y U hU
     ((geometricallyIrreducible_opens_fiber_iff f y U).mpr h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

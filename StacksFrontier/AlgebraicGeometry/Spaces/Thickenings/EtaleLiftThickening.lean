@@ -66,15 +66,17 @@ That the descended arrow restricts to the given one on `T` is tested against the
 * [Stacks Project, Tag 0611](https://stacks.math.columbia.edu/tag/0611)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart case -/
 
@@ -83,7 +85,7 @@ section Site
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
 
 variable (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
 
 /-- A morphism `yoneda.obj U ⟶ X` lying over `b` is a section of the base change of `f` along
@@ -111,7 +113,7 @@ Both are sections of the base change of `f` along `b`, which is étale, and
 a morphism surjective on points. No closed immersion hypothesis is used, and nothing is assumed
 about the order of the thickening. -/
 theorem Etale.hom_ext_site_of_isThickening (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     {U₀ U : BigFppfOver B S hS} (i : U₀ ⟶ U)
     (hsj : Function.Surjective ((BigFppfOver.toScheme B S hS).map i).base)
@@ -152,7 +154,7 @@ Nothing is assumed about the order of the thickening: the extension is Stacks 02
 surjective on points. -/
 @[sga "1 I 5.6" "more general"]
 theorem Etale.existsUnique_lift_site_of_isThickening (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     {U₀ U : BigFppfOver B S hS} (i : U₀ ⟶ U)
     (hci : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
@@ -234,7 +236,7 @@ epimorphism of sheaves. -/
 theorem Etale.existsUnique_lift_of_isThickening
     {X Y T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (T : Subfunctor T'.obj) (hT : IsThickening B S hS T' T)
     (a : T.toFunctor ⟶ X.obj) (b : T'.obj ⟶ Y.obj) (hsq : a ≫ f.hom = T.ι ≫ b) :
@@ -306,11 +308,11 @@ theorem Etale.existsUnique_lift_of_isThickening
     rw [← Category.assoc, hqd, hc₂]
   have hd₁ : T.ι ≫ dsh.hom = a := by
     have hstabS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hstabE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hpS := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hqS
@@ -358,7 +360,7 @@ theorem Etale.existsUnique_hom_presheaf_of_isThickening
     {v : F ⟶ Y.obj} {π : H ⟶ F} {q : H ⟶ X.obj} (hpb : IsPullback π q v f.hom)
     (w : G ⟶ Y.obj)
     (hw : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (d : H ⟶ G) (hd : d ≫ w = π ≫ v) :
     ∃! α : F ⟶ G, π ≫ α = d ∧ α ≫ w = v := by
@@ -369,7 +371,7 @@ theorem Etale.existsUnique_hom_presheaf_of_isThickening
   have hiso : IsPullback (inv (Subfunctor.toRange f.hom)) (Subfunctor.range f.hom).ι f.hom
       (𝟙 Y.obj) :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id]; exact hinv⟩
-  have hpaste := (Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
+  have hpaste := (CategoryTheory.Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
   rw [Category.comp_id] at hpaste
   obtain ⟨θ, hθiso, hθ⟩ :
       ∃ θ : H ⟶ ((Subfunctor.range f.hom).preimage v).toFunctor,
@@ -406,7 +408,7 @@ theorem Etale.hom_ext_presheaf_of_isThickening
     {v : F ⟶ Y.obj} {π : H ⟶ F} {q : H ⟶ X.obj} (hpb : IsPullback π q v f.hom)
     (w : G ⟶ Y.obj)
     (hw : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (α β : F ⟶ G) (hα : α ≫ w = v) (hβ : β ≫ w = v) (h : π ≫ α = π ≫ β) : α = β := by
   obtain ⟨α₀, -, huniq⟩ := Etale.existsUnique_hom_presheaf_of_isThickening B S hS f hT hF hG
@@ -416,3 +418,4 @@ theorem Etale.hom_ext_presheaf_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -149,14 +149,14 @@ variable {C : Type u} [Category.{w} C] [Preadditive C] {ι : Type*} {c : Complex
 
 open homotopyCofiber in
 /-- The induced map of homotopy cofibers is compatible with the first projections. -/
-theorem mapArrowHom_f_fstX (j k : ι) (hjk : c.Rel j k) :
+theorem _root_.Stacks.MappingCoconeAux.mapArrowHom_f_fstX (j k : ι) (hjk : c.Rel j k) :
     (mapArrowHom φ φ' Hc α).f j ≫ fstX φ' j k hjk = fstX φ j k hjk ≫ α.left.f k := by
   rw [mapArrowHom, desc_f _ _ _ _ _ hjk]
   simp [inrCompHomotopy_hom _ _ _ _ hjk]
 
 open homotopyCofiber in
 /-- The induced map of homotopy cofibers is compatible with the second projections. -/
-theorem mapArrowHom_f_sndX (j : ι) :
+theorem _root_.Stacks.MappingCoconeAux.mapArrowHom_f_sndX (j : ι) :
     (mapArrowHom φ φ' Hc α).f j ≫ sndX φ' j = sndX φ j ≫ α.right.f j := by
   rw [mapArrowHom]
   by_cases hj : c.Rel j (c.next j)
@@ -173,32 +173,32 @@ variable {C : Type u} [Category.{w} C] [Preadditive C] {K L : CochainComplex C �
   [HasHomotopyCofiber φ]
 
 /-- The first projection of a mapping cocone, in terms of the mapping cone. -/
-theorem cocone_fst_f (p : ℤ) :
+theorem _root_.Stacks.MappingCoconeAux.cocone_fst_f (p : ℤ) :
     (mappingCocone.fst φ).f p = (mappingCone.fst φ).val.v (p + -1) p (by omega) := by
   simp [mappingCocone.fst,
     Cochain.leftShift_v (n := 1) _ (-1) 0 (by omega) p p (add_zero p) (p + -1) (by omega)]
   rfl
 
 /-- The second projection of a mapping cocone, in terms of the mapping cone. -/
-theorem cocone_snd_v (p : ℤ) :
+theorem _root_.Stacks.MappingCoconeAux.cocone_snd_v (p : ℤ) :
     (mappingCocone.snd φ).v p (p + -1) rfl =
       (mappingCone.snd φ).v (p + -1) (p + -1) (add_zero _) :=
   (Cochain.leftShift_v (mappingCone.snd φ) (-1) (-1) (by omega) p (p + -1) rfl (p + -1)
     (by omega)).trans (by simp [Int.negOnePow_even 2 ⟨1, rfl⟩])
 
 /-- The first projection of a mapping cone is the first projection of the homotopy cofiber. -/
-theorem fst_v_eq (i j : ℤ) (hij : i + 1 = j) :
+theorem _root_.Stacks.MappingCoconeAux.fst_v_eq (i j : ℤ) (hij : i + 1 = j) :
     (mappingCone.fst φ).val.v i j hij =
       homotopyCofiber.fstX φ i j (ComplexShape.up_mk _ _ hij) := rfl
 
 /-- The second projection of a mapping cone is the second projection of the homotopy cofiber. -/
-theorem snd_v_eq (i : ℤ) :
+theorem _root_.Stacks.MappingCoconeAux.snd_v_eq (i : ℤ) :
     (mappingCone.snd φ).v i i (add_zero i) = homotopyCofiber.sndX φ i := by
   rw [mappingCone.snd]
   exact Cochain.ofHoms_v _ i
 
 /-- Maps into a mapping cocone are determined by their two components. -/
-theorem hom_ext {M : CochainComplex C ℤ} {f g : M ⟶ mappingCocone φ}
+theorem _root_.Stacks.MappingCoconeAux.hom_ext {M : CochainComplex C ℤ} {f g : M ⟶ mappingCocone φ}
     (h₁ : ∀ p, f.f p ≫ (mappingCocone.fst φ).f p = g.f p ≫ (mappingCocone.fst φ).f p)
     (h₂ : ∀ p, f.f p ≫ (mappingCocone.snd φ).v p (p + -1) rfl =
       g.f p ≫ (mappingCocone.snd φ).v p (p + -1) rfl) :
@@ -223,7 +223,7 @@ variable {V : Type*} [Category V] [Preadditive V] [Limits.HasBinaryBiproducts V]
 
 /-- An additive functor inverts the biproduct of two maps as soon as it inverts each of
 them: the inverse is assembled from the two projections and inclusions. -/
-theorem isIso_map_biprod_map {A B A' B' : V} (u : A ⟶ A') (v : B ⟶ B')
+theorem _root_.Stacks.MappingCoconeAux.isIso_map_biprod_map {A B A' B' : V} (u : A ⟶ A') (v : B ⟶ B')
     [IsIso (F.map u)] [IsIso (F.map v)] :
     IsIso (F.map (Limits.biprod.map u v)) := by
   refine ⟨F.map (Limits.biprod.fst : A' ⊞ B' ⟶ A') ≫ inv (F.map u) ≫
@@ -259,44 +259,44 @@ variable {C : Type u} [Category.{w} C] [Preadditive C] [Limits.HasBinaryBiproduc
 
 /-- The map of mapping cones induced by a commutative square is compatible with the
 first projections. -/
-theorem coneMap_f_fst_v (p q : ℤ) (hpq : p + 1 = q) :
+theorem _root_.Stacks.MappingCoconeAux.coneMap_f_fst_v (p q : ℤ) (hpq : p + 1 = q) :
     (mappingCone.map φ₁ φ₂ a b comm).f p ≫ (mappingCone.fst φ₂).val.v p q hpq =
       (mappingCone.fst φ₁).val.v p q hpq ≫ a.f q := by
   simp [mappingCone.ext_from_iff _ q p hpq, mappingCone.map]
 
 /-- The map of mapping cones induced by a commutative square is compatible with the
 second projections. -/
-theorem coneMap_f_snd_v (p : ℤ) :
+theorem _root_.Stacks.MappingCoconeAux.coneMap_f_snd_v (p : ℤ) :
     (mappingCone.map φ₁ φ₂ a b comm).f p ≫ (mappingCone.snd φ₂).v p p (add_zero p) =
       (mappingCone.snd φ₁).v p p (add_zero p) ≫ b.f p := by
   simp [mappingCone.ext_from_iff _ (p + 1) p rfl, mappingCone.map]
 
 /-- The first-projection compatibility of `mappingCone.map`, in homotopy-cofiber form. -/
-theorem coneMap_f_fstX (p q : ℤ) (hpq : p + 1 = q) :
+theorem _root_.Stacks.MappingCoconeAux.coneMap_f_fstX (p q : ℤ) (hpq : p + 1 = q) :
     (mappingCone.map φ₁ φ₂ a b comm).f p ≫
         homotopyCofiber.fstX φ₂ p q (ComplexShape.up_mk _ _ hpq) =
       homotopyCofiber.fstX φ₁ p q (ComplexShape.up_mk _ _ hpq) ≫ a.f q :=
-  coneMap_f_fst_v φ₁ φ₂ a b comm p q hpq
+  Stacks.MappingCoconeAux.coneMap_f_fst_v φ₁ φ₂ a b comm p q hpq
 
 /-- The second-projection compatibility of `mappingCone.map`, in homotopy-cofiber form. -/
-theorem coneMap_f_sndX (p : ℤ) :
+theorem _root_.Stacks.MappingCoconeAux.coneMap_f_sndX (p : ℤ) :
     (mappingCone.map φ₁ φ₂ a b comm).f p ≫ homotopyCofiber.sndX φ₂ p =
       homotopyCofiber.sndX φ₁ p ≫ b.f p := by
-  rw [← snd_v_eq, ← snd_v_eq]
-  exact coneMap_f_snd_v φ₁ φ₂ a b comm p
+  rw [← Stacks.MappingCoconeAux.snd_v_eq, ← Stacks.MappingCoconeAux.snd_v_eq]
+  exact Stacks.MappingCoconeAux.coneMap_f_snd_v φ₁ φ₂ a b comm p
 
 /-- The homotopy-cofiber map induced by a morphism of arrows is the map of mapping cones
 induced by the underlying commutative square. -/
-theorem mapArrowHom_eq_coneMap (Hc : ∀ j : ℤ, ∃ i, (ComplexShape.up ℤ).Rel i j)
+theorem _root_.Stacks.MappingCoconeAux.mapArrowHom_eq_coneMap (Hc : ∀ j : ℤ, ∃ i, (ComplexShape.up ℤ).Rel i j)
     (α : Arrow.mk φ₁ ⟶ Arrow.mk φ₂) :
     homotopyCofiber.mapArrowHom φ₁ φ₂ Hc α =
       mappingCone.map φ₁ φ₂ α.left α.right α.w.symm := by
   ext p
   refine homotopyCofiber.ext_to_X φ₂ p (p + 1) (ComplexShape.up_mk _ _ rfl) ?_ ?_
-  · exact (mapArrowHom_f_fstX Hc α p (p + 1) (ComplexShape.up_mk _ _ rfl)).trans
-      (coneMap_f_fstX φ₁ φ₂ α.left α.right _ p (p + 1) rfl).symm
-  · exact (mapArrowHom_f_sndX Hc α p).trans
-      (coneMap_f_sndX φ₁ φ₂ α.left α.right _ p).symm
+  · exact (Stacks.MappingCoconeAux.mapArrowHom_f_fstX Hc α p (p + 1) (ComplexShape.up_mk _ _ rfl)).trans
+      (Stacks.MappingCoconeAux.coneMap_f_fstX φ₁ φ₂ α.left α.right _ p (p + 1) rfl).symm
+  · exact (Stacks.MappingCoconeAux.mapArrowHom_f_sndX Hc α p).trans
+      (Stacks.MappingCoconeAux.coneMap_f_sndX φ₁ φ₂ α.left α.right _ p).symm
 
 end
 
@@ -309,7 +309,7 @@ variable {A : Type u} [Category.{w} A] [Abelian A] [HasDerivedCategory A]
 /-- Two K-injective complexes whose images in the derived category are isomorphic are
 homotopy equivalent: morphisms into a K-injective complex are computed by `Qh`, so the
 derived isomorphism and its inverse both lift, uniquely, to homotopy classes. -/
-theorem nonempty_homotopyEquiv_of_derivedIso (I I' : CochainComplex A ℤ)
+theorem _root_.Stacks.MappingCoconeAux.nonempty_homotopyEquiv_of_derivedIso (I I' : CochainComplex A ℤ)
     [I.IsKInjective] [I'.IsKInjective]
     (e : DerivedCategory.Q.obj I ≅ DerivedCategory.Q.obj I') :
     Nonempty (HomotopyEquiv I I') := by
@@ -332,7 +332,7 @@ end MappingCoconeAux
 
 namespace Stacks.MayerVietoris.CanonicalMapOfComplexes.General
 
-open MappingCoconeAux
+open _root_.MappingCoconeAux
 
 section Chain
 
@@ -420,8 +420,8 @@ theorem mappingCoconeMap_f_fst_f {I I' : CochainComplex A ℤ} (f : I ⟶ I') (p
       (CochainComplex.mappingCocone.fst (secondMap S sq I)).f p ≫
         (biprod.map ((complexFunctor S sq.X₃).map f)
           ((complexFunctor S sq.X₂).map f)).f p := by
-  simp only [cocone_fst_f, fst_v_eq, mappingCoconeMap]
-  exact mapArrowHom_f_fstX _ _ _ _ _
+  simp only [MappingCoconeAux.cocone_fst_f, MappingCoconeAux.fst_v_eq, mappingCoconeMap]
+  exact MappingCoconeAux.mapArrowHom_f_fstX _ _ _ _ _
 
 /-- The induced map of mapping cocones is compatible with the second projections. -/
 theorem mappingCoconeMap_f_snd_v {I I' : CochainComplex A ℤ} (f : I ⟶ I') (p : ℤ) :
@@ -429,8 +429,8 @@ theorem mappingCoconeMap_f_snd_v {I I' : CochainComplex A ℤ} (f : I ⟶ I') (p
         (CochainComplex.mappingCocone.snd (secondMap S sq I')).v p (p + -1) rfl =
       (CochainComplex.mappingCocone.snd (secondMap S sq I)).v p (p + -1) rfl ≫
         ((complexFunctor S sq.X₁).map f).f (p + -1) := by
-  simp only [cocone_snd_v, snd_v_eq, mappingCoconeMap]
-  exact mapArrowHom_f_sndX _ _ _
+  simp only [MappingCoconeAux.cocone_snd_v, MappingCoconeAux.snd_v_eq, mappingCoconeMap]
+  exact MappingCoconeAux.mapArrowHom_f_sndX _ _ _
 
 /-- The first map is natural in the complex. -/
 theorem firstMap_natural {I I' : CochainComplex A ℤ} (f : I ⟶ I') :
@@ -444,7 +444,7 @@ theorem firstMap_natural {I I' : CochainComplex A ℤ} (f : I ⟶ I') :
 theorem cSquare_natural {I I' : CochainComplex A ℤ} (f : I ⟶ I') :
     (complexFunctor S sq.X₄).map f ≫ cSquare S sq I' =
       cSquare S sq I ≫ mappingCoconeMap S sq f := by
-  refine hom_ext _ (fun p => ?_) (fun p => ?_)
+  refine MappingCoconeAux.hom_ext _ (fun p => ?_) (fun p => ?_)
   · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Category.assoc, Category.assoc,
       cSquare, CochainComplex.mappingCocone.lift_f_fst_f, mappingCoconeMap_f_fst_f,
       ← Category.assoc, cSquare, CochainComplex.mappingCocone.lift_f_fst_f]
@@ -477,7 +477,7 @@ theorem cSquare_arrow_iso_of_isKInjective (K : DerivedCategory A) (I I' : Cochai
     (e : DerivedCategory.Q.obj I ≅ K) (e' : DerivedCategory.Q.obj I' ≅ K) :
     Nonempty (Arrow.mk (DerivedCategory.Q.map (cSquare S sq I)) ≅
       Arrow.mk (DerivedCategory.Q.map (cSquare S sq I'))) := by
-  obtain ⟨he⟩ := nonempty_homotopyEquiv_of_derivedIso I I' (e.trans e'.symm)
+  obtain ⟨he⟩ := MappingCoconeAux.nonempty_homotopyEquiv_of_derivedIso I I' (e.trans e'.symm)
   have hsec : ∀ U : ι, IsIso (DerivedCategory.Q.map ((complexFunctor S U).map he.hom)) := by
     intro U
     have : QuasiIso ((complexFunctor S U).map he.hom) := by
@@ -488,7 +488,7 @@ theorem cSquare_arrow_iso_of_isKInjective (K : DerivedCategory A) (I I' : Cochai
   have h₂ := hsec sq.X₂
   have hbip : IsIso (DerivedCategory.Q.map (biprod.map ((complexFunctor S sq.X₃).map he.hom)
       ((complexFunctor S sq.X₂).map he.hom))) :=
-    isIso_map_biprod_map DerivedCategory.Q _ _
+    MappingCoconeAux.isIso_map_biprod_map DerivedCategory.Q _ _
   have hcone : QuasiIso (CochainComplex.mappingCone.map _ _ _ _
       (secondMapArrowMap S sq he.hom).w.symm) := by
     rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
@@ -499,7 +499,7 @@ theorem cSquare_arrow_iso_of_isKInjective (K : DerivedCategory A) (I I' : Cochai
       (DerivedCategory.mappingCone_triangle_distinguished _) hbip (hsec sq.X₁)
   have hcocone : IsIso (DerivedCategory.Q.map (mappingCoconeMap S sq he.hom)) := by
     have : QuasiIso (mappingCoconeMap S sq he.hom) := by
-      rw [mappingCoconeMap, mapArrowHom_eq_coneMap]
+      rw [mappingCoconeMap, MappingCoconeAux.mapArrowHom_eq_coneMap]
       exact (CochainComplex.quasiIso_shift_iff _ _).2 hcone
     infer_instance
   have h₄ := hsec sq.X₄
@@ -514,7 +514,7 @@ end Stacks.MayerVietoris.CanonicalMapOfComplexes.General
 
 namespace Stacks.MayerVietoris.CanonicalMapOfComplexes
 
-open MappingCoconeAux
+open _root_.MappingCoconeAux
 
 variable {C : Type u} [Category.{w} C] {J : GrothendieckTopology C}
 

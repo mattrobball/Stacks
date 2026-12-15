@@ -309,8 +309,8 @@ def SectionRingGeneratedInDegreesLeThree (k : Type u) [Field k] : Prop :=
     topologicalKrullDim X = 1 → Mono s →
       IsZero (AlgebraicGeometry.cohomologyOverField k f L 1) → IsAmple X L →
         ∃ (r : ℕ) (g : Fin r → sectionRing L) (deg : Fin r → ℕ), (∀ i, 1 ≤ deg i) ∧
-          (∀ i, deg i ≤ 3) ∧ (∀ i, g i ∈ grading L (deg i)) ∧
-            Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤
+          (∀ i, deg i ≤ 3) ∧ (∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i)) ∧
+            Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤
 
 /-- **The geometric half of the proof of [Stacks, Tag 0E8V]**, as a degree-agnostic statement: if
 `ℒ` is an ample invertible `𝒪_X`-module whose graded section ring `S = Γ_*(X, ℒ)` has its `d`-th
@@ -353,7 +353,7 @@ exponent `6` enters this statement: the exponent `6` of [Stacks, Tag 0E8V] comes
 `Stacks.Curves.VeryAmpleSixthPower.veroneseGeneratedInDegOne_six`, which is proved. -/
 def VeroneseVeryAmpleBridge (k : Type u) [Field k] : Prop :=
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] (d : ℕ),
-    IsAmple X L → 0 < d → Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) d →
+    IsAmple X L → 0 < d → Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) d →
       Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f (tensorPowModule X L (d : ℤ))
 
 /-- **[Stacks, Tag 0E8V].** Let `k` be a field, let `X` be a proper scheme over `k` of dimension
@@ -388,7 +388,7 @@ theorem isRelativelyVeryAmple_tensorPowModule_six (k : Type u) [Field k]
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f (tensorPowModule X L (6 : ℤ)) := by
   obtain ⟨r, g, deg, hdeg1, hdeg3, hgmem, hgen⟩ := hcoh f L s hdim hs hH1 hample
   exact hbridge f L 6 hample (by omega)
-    (veroneseGeneratedInDegOne_six (grading L) g deg hdeg1 hdeg3 hgmem hgen)
+    (veroneseGeneratedInDegOne_six (AmpleFiniteAvoidance.grading L) g deg hdeg1 hdeg3 hgmem hgen)
 
 end Geometry
 

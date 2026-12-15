@@ -35,13 +35,15 @@ hypothesis of that conversion.
 * [Stacks Project, Tag 0E0I](https://stacks.math.columbia.edu/tag/0E0I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -54,23 +56,23 @@ Cohen–Macaulay, which is the defining condition of `Curves^{CM}`. -/
   whose Cohen–Macaulayness is the defining condition of the Cohen–Macaulay open substack"]
 theorem Space.isCohenMacaulay_schemeSpaceMap_of_geometricallyReduced
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    [Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)]
-    [GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g)]
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)]
+    [AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g)]
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     Space.IsCohenMacaulay B integerBase hZ (schemeSpaceMap g).hom := by
-  have hLNU : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) :=
-    hU ▸ (inferInstance : IsLocallyNoetherian (Spec (CommRingCat.of k)))
-  have hRedU : IsReduced ((BigFppfOver.toScheme B integerBase hZ).obj U) :=
-    hU ▸ (inferInstance : IsReduced (Spec (CommRingCat.of k)))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map g)
-  have : IsReduced ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
+  have hLNU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) :=
+    hU ▸ (inferInstance : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of k)))
+  have hRedU : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B integerBase hZ).obj U) :=
+    hU ▸ (inferInstance : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of k)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map g)
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
+    AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
       ((BigFppfOver.toScheme B integerBase hZ).map g)
   refine (isCohenMacaulay_schemeSpaceMap_iff_of_target_eq_spec B hZ g k hU fun v =>
-    inferInstanceAs (IsLocallyNoetherian (Limits.pullback
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback
       ((BigFppfOver.toScheme B integerBase hZ).map g)
       (((BigFppfOver.toScheme B integerBase hZ).obj U).fromSpecResidueField v)))).mpr ?_
   exact isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one _ hdim
@@ -78,3 +80,4 @@ theorem Space.isCohenMacaulay_schemeSpaceMap_of_geometricallyReduced
 end AlgebraicGeometry
 
 end
+end Stacks

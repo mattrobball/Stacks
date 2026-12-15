@@ -68,10 +68,11 @@ multiplication by `h^♯(b)`, and
 * [Stacks Project, Tag 08MM](https://stacks.math.columbia.edu/tag/08MM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -100,7 +101,7 @@ noncomputable def restrictHIso
     D.ringMapH_comp_structureRingMap.symm M).symm
 
 variable {F K : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-  (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+  (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
     ((structureRestrict i).obj K) 0)
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] in
@@ -115,7 +116,7 @@ theorem restrictedShortComplex_zero :
 /-- An extension `0 ⟶ K ⟶ F' ⟶ F ⟶ 0` of `O'₁`-modules as in Stacks 08MB, read along `h^♯` as
 an extension of `O'₂`-modules. -/
 noncomputable def restrictedExtension :
-    Abelian.YonedaExtension
+    CategoryTheory.Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).obj K) 0 :=
   letI hex := restrictScalars_exact D.ringMapH
@@ -175,3 +176,4 @@ end MorphismOfFirstOrderThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

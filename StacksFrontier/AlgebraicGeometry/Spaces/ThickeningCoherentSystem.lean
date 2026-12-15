@@ -81,13 +81,14 @@ arguments, without unfolding the module categories.
 * [Stacks Project, Tag 08B4](https://stacks.math.columbia.edu/tag/08B4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -426,7 +427,7 @@ theorem map_unit_comp_pullbackPushforwardIso_restriction_hom (Q : ObjectProperty
   rw [pullbackPushforwardIso_hom, restriction_obj_transitionIso, Iso.app_hom]
   dsimp only [restriction_obj_term_obj, Functor.comp_obj, Functor.id_obj]
   rw [NatTrans.naturality_assoc, Functor.comp_map, ← Functor.map_comp_assoc,
-    Adjunction.left_triangle_components, Functor.map_id, Category.id_comp, Iso.inv_hom_id_app]
+    Adjunction.left_triangle_components, CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_app]
 
 /-- The transition maps of the direct image of a restricted object are compatible with the units
 of the adjunctions. -/
@@ -593,8 +594,9 @@ end CategoryTheory
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison `f^* ∘ g^* ≅ h^*` of inverse images along a factorization `f ≫ g = h`. -/
 def modulePullbackCompIsoOfEq {X Y W : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ W)
@@ -644,7 +646,7 @@ theorem cokernel_π_comp_submoduleCokernelIsoOfEq_hom {Y : AlgebraicSpaces B S h
 morphisms `t n : Z n ⟶ Z (n + 1)`: systems `(F_n, φ_n)` of coherent `𝒪_{Z n}`-modules `F_n`
 with isomorphisms `φ_n : t n ^* F_{n + 1} ≅ F_n`. -/
 abbrev ThickeningCoherentSystem (Z : ℕ → AlgebraicSpaces B S hS) (t : ∀ n, Z n ⟶ Z (n + 1)) :=
-  TowerSystem (C := fun n => Modules.{u, u} B S hS (Z n).obj (Z n).property)
+  CategoryTheory.TowerSystem (C := fun n => Modules.{u, u} B S hS (Z n).obj (Z n).property)
     (fun n => isCoherent.{u, u} B S hS (Z n).obj (Z n).property)
     (fun n => modulePullback B S hS (t n))
 
@@ -656,9 +658,9 @@ variable {X : AlgebraicSpaces B S hS} {Z : ℕ → AlgebraicSpaces B S hS} (ι :
 /-- **Restriction to the thickenings**, `F ↦ (ι n ^* F)_n`. -/
 abbrev thickeningRestriction
     (hZ : ∀ n,
-        HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+        HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     CoherentModules.{u, u} B S hS X.obj X.property ⥤ ThickeningCoherentSystem B S hS Z t :=
-  TowerSystem.restriction (isCoherent.{u, u} B S hS X.obj
+  CategoryTheory.TowerSystem.restriction (isCoherent.{u, u} B S hS X.obj
       X.property) (fun n => modulePullback B S hS (ι n))
     (fun n => modulePullbackCompIsoOfEq B S hS (t n) (ι (n + 1)) (hι n))
     (fun n M hM => haveI : Fact _ := ⟨hZ n⟩
@@ -668,9 +670,9 @@ abbrev thickeningRestriction
 `ι n ^*`. -/
 theorem thickeningRestriction_eq
     (hZ : ∀ n,
-        HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+        HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     thickeningRestriction B S hS ι t hι hZ =
-      TowerSystem.restriction (isCoherent.{u, u} B S hS X.obj X.property)
+      CategoryTheory.TowerSystem.restriction (isCoherent.{u, u} B S hS X.obj X.property)
         (fun n => modulePullback B S hS (ι n))
         (fun n => modulePullbackCompIsoOfEq B S hS (t n) (ι (n + 1)) (hι n))
         (fun n M hM => haveI : Fact _ := ⟨hZ n⟩
@@ -761,7 +763,7 @@ inverse system of `𝒪_X`-modules: the transition map `(ι (n + 1))_* F_{n + 1}
 adjoint of the identification `ι n ^* (ι (n + 1))_* F_{n + 1} ≅ F_n`. -/
 abbrev thickeningPushforwardSystems :
     ThickeningCoherentSystem B S hS Z t ⥤ (ℕᵒᵖ ⥤ Modules.{u, u} B S hS X.obj X.property) :=
-  (TowerSystem.pushforward (C := fun n => Modules.{u, u} B S hS (Z n).obj (Z n).property)
+  (CategoryTheory.TowerSystem.pushforward (C := fun n => Modules.{u, u} B S hS (Z n).obj (Z n).property)
       (T := fun n => modulePullback B S hS (t n))
       (fun n => isCoherent.{u, u} B S hS (Z n).obj (Z n).property)
       (fun n => modulePullbackAdjunction B S hS (ι n))
@@ -772,11 +774,11 @@ abbrev thickeningPushforwardSystems :
 `𝒪_X`-modules is fully faithful.** -/
 def thickeningPushforwardSystemsFullyFaithful :
     (thickeningPushforwardSystems B S hS ι t hι hi).FullyFaithful :=
-  TowerSystem.fullyFaithfulPushforward _ _ _ _
+  CategoryTheory.TowerSystem.fullyFaithfulPushforward _ _ _ _
 
 /-- The terms of the direct image of a coherent system on the thickenings are coherent. -/
 theorem isCoherent_thickeningPushforwardSystems_obj_obj
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (A : ThickeningCoherentSystem B S hS Z t) (n : ℕ) :
     IsCoherent B S hS X.obj X.property
       (((thickeningPushforwardSystems B S hS ι t hι hi).obj A).obj (op n)) :=
@@ -807,13 +809,13 @@ theorem exists_idealPowerQuotient_iso_thickeningPushforwardSystems
       cokernel.π ((idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1)
         (((thickeningPushforwardSystems B S hS ι t hι hi).obj A).obj (op (n + 1)))).ι) ≫ e.hom =
         ((thickeningPushforwardSystems B S hS ι t hι hi).obj A).map (homOfLE (Nat.le_succ n)).op :=
-  TowerSystem.exists_iso_comp_eq_pushforward_obj_map _ _ _ A n _ _
+  CategoryTheory.TowerSystem.exists_iso_comp_eq_pushforward_obj_map _ _ _ A n _ _
     (cokernel_π_comp_kerIdealSmulQuotientUnitIso_of_eq B S hS ι hi hker n _)
 
 include hi in
 /-- **The direct image of a coherent system on the thickenings is a coherent `𝓘`-adic system.** -/
 theorem isCoherentAdicSystem_thickeningPushforwardSystems
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
     (A : ThickeningCoherentSystem B S hS Z t) :
@@ -827,7 +829,7 @@ theorem isCoherentAdicSystem_thickeningPushforwardSystems
 `(F_n, φ_n) ↦ ((ι n)_* F_n)_n`, for a tower of closed immersions `ι n` whose ideals are the powers
 `𝓘 ^ (n + 1)`. -/
 def thickeningPushforward
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M) :
     ThickeningCoherentSystem B S hS Z t ⥤ CoherentAdicSystems B S hS X.obj X.property 𝓘 :=
@@ -836,7 +838,7 @@ def thickeningPushforward
 
 /-- **The direct image functor `Ψ` to `Coh(X, 𝓘)` is fully faithful.** -/
 def thickeningPushforwardFullyFaithful
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M) :
     (thickeningPushforward B S hS ι t hι hi hX hker).FullyFaithful :=
@@ -862,13 +864,13 @@ theorem unit_comp_kerIdealSmulQuotientUnitIso_inv_of_eq
 /-- The units of the closed immersions `ι n` are compatible with the transition maps of the
 direct image of the restriction of a coherent module to the thickenings. -/
 theorem unit_comp_thickeningPushforwardSystems_obj_map
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (F : CoherentModules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     (modulePullbackAdjunction B S hS (ι (n + 1))).unit.app F.obj ≫
         ((thickeningPushforwardSystems B S hS ι t hι hi).obj
           ((thickeningRestriction B S hS ι t hι hZ).obj F)).map (homOfLE (Nat.le_succ n)).op =
       (modulePullbackAdjunction B S hS (ι n)).unit.app F.obj :=
-  TowerSystem.unit_comp_pushforward_obj_map_restriction _ _ _ _ _ F n
+  CategoryTheory.TowerSystem.unit_comp_pushforward_obj_map_restriction _ _ _ _ _ F n
 
 include hi in
 /-- The identifications `(ι n)_* ι n ^* F ≅ F / 𝓘 ^ (n + 1) F` are natural in `F`. -/
@@ -948,7 +950,7 @@ theorem isUnitQuotient_idealPowerQuotient
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    TowerSystem.IsUnitQuotient (fun n => modulePullbackAdjunction B S hS (ι n)) M
+    CategoryTheory.TowerSystem.IsUnitQuotient (fun n => modulePullbackAdjunction B S hS (ι n)) M
       (K := fun n => cokernel (idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M).ι)
       (fun n => (adicQuotientSystem B S hS X.obj X.property 𝓘 M).map (homOfLE (Nat.le_succ n)).op)
       (idealPowerQuotientPushforwardPullbackIso B S hS ι hi hker M)
@@ -963,7 +965,7 @@ theorem isUnitQuotient_idealPowerQuotient_obj
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
     (F : CoherentModules.{u, u} B S hS X.obj X.property) :
-    TowerSystem.IsUnitQuotient (fun n => modulePullbackAdjunction B S hS (ι n)) F.obj
+    CategoryTheory.TowerSystem.IsUnitQuotient (fun n => modulePullbackAdjunction B S hS (ι n)) F.obj
       (K := fun n => cokernel (idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) F.obj).ι)
       (fun n =>
         (adicQuotientSystem B S hS X.obj X.property 𝓘 F.obj).map (homOfLE (Nat.le_succ n)).op)
@@ -973,7 +975,7 @@ theorem isUnitQuotient_idealPowerQuotient_obj
 
 /-- The restriction of a coherent module to a thickening is coherent. -/
 theorem isCoherent_modulePullback_thickening
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (n : ℕ) (M : Modules.{u, u} B S hS X.obj X.property) (hM : isCoherent.{u, u} B S hS X.obj
         X.property M) :
     isCoherent.{u, u} B S hS (Z n).obj (Z n).property ((modulePullback B S hS (ι n)).obj M) :=
@@ -983,14 +985,14 @@ theorem isCoherent_modulePullback_thickening
 /-- **The direct image of the restriction of a coherent module `F` to the thickenings is its
 completion**: `((ι n)_* ι n ^* F)_n ≅ (F / 𝓘 ^ (n + 1) F)_n` as inverse systems. -/
 def thickeningPushforwardRestrictionIso
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
     (F : CoherentModules.{u, u} B S hS X.obj X.property) :
     (thickeningPushforwardSystems B S hS ι t hι hi).obj
         ((thickeningRestriction B S hS ι t hι hZ).obj F) ≅
       adicQuotientSystem B S hS X.obj X.property 𝓘 F.obj :=
-  TowerSystem.pushforwardRestrictionIsoOfUnit
+  CategoryTheory.TowerSystem.pushforwardRestrictionIsoOfUnit
     (fun n => modulePullbackAdjunction B S hS (ι n))
     (fun n => fullyFaithfulModulePushforward B S hS (ι n) (hi n))
     (fun n => modulePullbackCompIsoOfEq B S hS (t n) (ι (n + 1)) (hι n))
@@ -998,14 +1000,14 @@ def thickeningPushforwardRestrictionIso
     (isCoherent.{u, u} B S hS X.obj X.property)
     (isCoherent_modulePullback_thickening B S hS ι hZ) F
     (isUnitQuotient_idealPowerQuotient_obj B S hS ι hi hker F) ≪≫
-  Functor.ofOpSequenceMapIso (adicQuotientSystem B S hS X.obj X.property 𝓘 F.obj)
+  CategoryTheory.Functor.ofOpSequenceMapIso (adicQuotientSystem B S hS X.obj X.property 𝓘 F.obj)
 
 /-- The completion `F ↦ (F / 𝓘 ^ (n + 1) F)_n` of coherent modules is a functor of quotients
 identified with the `(ι n)_* ι n ^* F` through the units, naturally in `F`. -/
 theorem isUnitQuotientFunctor_adicQuotientFunctor
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M) :
-    TowerSystem.IsUnitQuotientFunctor (fun n => modulePullbackAdjunction B S hS (ι n))
+    CategoryTheory.TowerSystem.IsUnitQuotientFunctor (fun n => modulePullbackAdjunction B S hS (ι n))
       (isCoherent.{u, u} B S hS X.obj X.property)
       (ObjectProperty.ι (isCoherent.{u, u} B S hS X.obj X.property) ⋙ adicQuotientFunctor B S hS
           X.obj X.property 𝓘)
@@ -1018,13 +1020,13 @@ theorem isUnitQuotientFunctor_adicQuotientFunctor
 coherent modules to inverse systems of modules: `((ι n)_* ι n ^* F)_n ≅ (F / 𝓘 ^ (n + 1) F)_n`,
 naturally in `F`. -/
 def thickeningRestrictionCompPushforwardSystemsIso
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M) :
     thickeningRestriction B S hS ι t hι hZ ⋙ thickeningPushforwardSystems B S hS ι t hι hi ≅
       ObjectProperty.ι (isCoherent.{u, u} B S hS X.obj
           X.property) ⋙ adicQuotientFunctor B S hS X.obj X.property 𝓘 :=
-  TowerSystem.restrictionCompPushforwardIsoOfUnit
+  CategoryTheory.TowerSystem.restrictionCompPushforwardIsoOfUnit
     (fun n => modulePullbackAdjunction B S hS (ι n))
     (fun n => fullyFaithfulModulePushforward B S hS (ι n) (hi n))
     (fun n => modulePullbackCompIsoOfEq B S hS (t n) (ι (n + 1)) (hι n))
@@ -1037,11 +1039,11 @@ def thickeningRestrictionCompPushforwardSystemsIso
 the direct image to `Coh(X, 𝓘)` is the completion functor
 `AlgebraicGeometry.Space.completionFunctor`. -/
 def thickeningRestrictionCompPushforwardIso
-    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) :
     thickeningRestriction B S hS ι t hι hZ ⋙ thickeningPushforward B S hS ι t hι hi hX.out hker ≅
       completionFunctor B S hS X.obj X.property 𝓘 hI :=
   ((ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
@@ -1052,11 +1054,11 @@ def thickeningRestrictionCompPushforwardIso
 
 /-- **The restriction `Φ` to the thickenings is fully faithful if the completion functor is.** -/
 def thickeningRestrictionFullyFaithful
-    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hC : (completionFunctor B S hS X.obj X.property 𝓘 hI).FullyFaithful) :
     (thickeningRestriction B S hS ι t hι hZ).FullyFaithful :=
   have := (thickeningPushforwardFullyFaithful B S hS ι t hι hi hX.out hker).faithful
@@ -1067,11 +1069,11 @@ include hi in
 /-- **The restriction `Φ` to the thickenings is essentially surjective if the completion functor
 is.** -/
 theorem essSurj_thickeningRestriction
-    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hker : ∀ n (M : Modules.{u, u} B S hS X.obj X.property),
       kerIdealSmul B S hS (ι n) M = idealPowerMultiple B S hS X.obj X.property 𝓘 (n + 1) M)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     [(completionFunctor B S hS X.obj X.property 𝓘 hI).EssSurj] :
     (thickeningRestriction B S hS ι t hι hZ).EssSurj where
   mem_essImage A :=
@@ -1087,3 +1089,4 @@ end Thickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

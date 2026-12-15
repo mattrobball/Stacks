@@ -38,7 +38,7 @@ namespace AlgebraicGeometry.Stack
 
 universe u uX
 
-variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 end AlgebraicGeometry.Stack
 

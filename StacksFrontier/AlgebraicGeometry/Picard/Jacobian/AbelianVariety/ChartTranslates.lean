@@ -27,13 +27,15 @@ scheme cover it ([Stacks, Tag 0B9Y]), and `Hilb^g_{X/k}` is smooth of relative d
 * [Stacks Project, Tag 0B9Z](https://stacks.math.columbia.edu/tag/0B9Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -41,34 +43,35 @@ variable {k : Type u} [Field k]
 group scheme over `k` and `c : W ⟶ G` an open immersion with `W` smooth of relative dimension `n`
 over `k`. If every point of `G` is carried into the image of `c` by right translation by some
 `k`-point of `G`, then `G` is smooth of relative dimension `n` over `k`. -/
-theorem smoothOfRelativeDimension_of_rightTranslates (G : Grp (Over (Spec (.of k)))) (n : ℕ)
-    {W : Scheme.{u}} (c : W ⟶ G.X.left) [IsOpenImmersion c]
-    [SmoothOfRelativeDimension n (c ≫ G.X.hom)]
-    (hcov : ∀ p : G.X.left, ∃ r : 𝟙_ (Over (Spec (.of k))) ⟶ G.X,
+theorem smoothOfRelativeDimension_of_rightTranslates (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (n : ℕ)
+    {W : AlgebraicGeometry.Scheme.{u}} (c : W ⟶ G.X.left) [AlgebraicGeometry.IsOpenImmersion c]
+    [AlgebraicGeometry.SmoothOfRelativeDimension n (c ≫ G.X.hom)]
+    (hcov : ∀ p : G.X.left, ∃ r : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G.X,
       (rightTranslationIso G r).hom.left p ∈ Set.range c) :
-    SmoothOfRelativeDimension n G.X.hom := by
+    AlgebraicGeometry.SmoothOfRelativeDimension n G.X.hom := by
   choose r hr using hcov
   let map : ∀ p : G.X.left, W ⟶ G.X.left := fun p => c ≫ (rightTranslationIso G (r p)).inv.left
-  have (p : G.X.left) : IsOpenImmersion (map p) := by
+  have (p : G.X.left) : AlgebraicGeometry.IsOpenImmersion (map p) := by
     have : IsIso (rightTranslationIso G (r p)).inv.left :=
       inferInstanceAs (IsIso ((Over.forget _).map (rightTranslationIso G (r p)).inv))
     dsimp only [map]
     infer_instance
-  let 𝒰 : G.X.left.OpenCover := Scheme.Cover.mkOfCovers G.X.left (fun _ => W) map (fun p => by
+  let 𝒰 : G.X.left.OpenCover := AlgebraicGeometry.Scheme.Cover.mkOfCovers G.X.left (fun _ => W) map (fun p => by
     obtain ⟨w, hw⟩ := hr p
     refine ⟨p, w, ?_⟩
     change (rightTranslationIso G (r p)).inv.left (c w) = p
-    rw [hw, ← Scheme.Hom.comp_apply, ← Over.comp_left, Iso.hom_inv_id, Over.id_left]
+    rw [hw, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, Iso.hom_inv_id, Over.id_left]
     rfl)
-  let : IsZariskiLocalAtSource (@SmoothOfRelativeDimension.{u} n) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.SmoothOfRelativeDimension.{u} n) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (Q := RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension n))
-  refine IsZariskiLocalAtSource.of_openCover (P := @SmoothOfRelativeDimension.{u} n) 𝒰
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} n) 𝒰
     fun p => ?_
-  change SmoothOfRelativeDimension n ((c ≫ (rightTranslationIso G (r p)).inv.left) ≫ G.X.hom)
+  change AlgebraicGeometry.SmoothOfRelativeDimension n ((c ≫ (rightTranslationIso G (r p)).inv.left) ≫ G.X.hom)
   rw [Category.assoc, Over.w]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,9 +34,10 @@ Stacks 03KC for the open immersion property.
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -89,3 +90,4 @@ theorem mem_range_of_mem_subfunctor {T : BigFppfOver C S hS} (i : F ≅ yoneda.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,6 +23,7 @@ subscheme of an affine scheme.
 * [Stacks Project, Tag 0F1W](https://stacks.math.columbia.edu/tag/0F1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -30,25 +31,27 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-affine morphism of schemes is ind-quasi-affine. -/
 @[stacks 0F1W "quasi-affine morphisms"]
-instance isIndQuasiAffineHom_of_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
+instance isIndQuasiAffineHom_of_isQuasiAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IsQuasiAffineHom f] : IsIndQuasiAffineHom f := by
   refine ⟨fun U hU => ⟨fun W hW => ?_⟩⟩
   have : (f ⁻¹ᵁ U).toScheme.IsQuasiAffine := IsQuasiAffineHom.isQuasiAffine_preimage U hU
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
-  exact Scheme.IsQuasiAffine.of_isImmersion W.ι
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion W.ι
 
 /-- An immersion of schemes is ind-quasi-affine. -/
 @[stacks 0F1W "immersions"]
-instance isIndQuasiAffineHom_of_isImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsImmersion f] : IsIndQuasiAffineHom f := by
+instance isIndQuasiAffineHom_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsImmersion f] : IsIndQuasiAffineHom f := by
   refine ⟨fun U hU => ⟨fun W hW => ?_⟩⟩
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
-  exact Scheme.IsQuasiAffine.of_isImmersion (W.ι ≫ f ∣_ U)
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (W.ι ≫ f ∣_ U)
 
 end AlgebraicGeometry
 
 end
+end Stacks

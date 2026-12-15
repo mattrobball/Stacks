@@ -27,6 +27,7 @@ and commutes with the localized differentials.
   `η_c (C^•|_A) ≅ (η_c C^•)|_A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -230,3 +231,4 @@ end Complex
 end EtaComplex
 
 end
+end Stacks

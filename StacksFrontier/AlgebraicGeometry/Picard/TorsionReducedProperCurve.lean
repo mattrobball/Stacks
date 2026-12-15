@@ -154,7 +154,7 @@ step are injective on sections over every open, and a scheme receiving an inject
 from a reduced scheme is reduced. -/
 theorem IsElementaryStep.isReduced_target {k : Type u} [Field k] [IsAlgClosed k]
     {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsElementaryStep f)
-    (hred : IsReduced Y'.left) : IsReduced Y.left := by
+    (hred : AlgebraicGeometry.IsReduced Y'.left) : AlgebraicGeometry.IsReduced Y.left := by
   have := hred
   rcases hf with ⟨a, b, hg⟩ | ⟨θ, hs⟩
   · exact isReduced_of_injective_app f.left (injective_app_of_isGlueingTwoPoints f.left a b hg)
@@ -168,11 +168,11 @@ which case (3) of the induction of [Stacks, Tag 0C20] asks of the source of ever
 itself: each individual step is injective on sections, which is all that reducedness uses. -/
 theorem IsElementaryChain.isReduced_target {k : Type u} [Field k] [IsAlgClosed k]
     {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsElementaryChain k f)
-    (hred : IsReduced Y'.left) : IsReduced Y.left := by
+    (hred : AlgebraicGeometry.IsReduced Y'.left) : AlgebraicGeometry.IsReduced Y.left := by
   induction hf with
   | @of_isIso A B g hg =>
     have := hg
-    exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => IsReduced Z)
+    exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => AlgebraicGeometry.IsReduced Z)
       (show A.left ≅ B.left from (Over.forget (Spec (.of k))).mapIso (asIso g)) hred
   | of_step g hg => exact hg.isReduced_target hred
   | comp _ _ ihg ihf => exact ihf (ihg hred)
@@ -184,7 +184,7 @@ theorem IsElementaryChain.topologicalKrullDim_source_le {k : Type u} [Field k] [
     {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsElementaryChain k f) :
     topologicalKrullDim (Y'.left : Type u) ≤ topologicalKrullDim (Y.left : Type u) := by
   have := hf.isFinite
-  exact topologicalKrullDim_le_of_isIntegralHom f.left
+  exact AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom f.left
 
 /-! ### The one per-step comparison across two connected components -/
 
@@ -203,7 +203,7 @@ def GlueingGenusInvariance (k : Type u) [Field k] [IsAlgClosed k] : Prop :=
     IsProper (Y.left ↘ Spec (.of k)) → IsProper (Y'.left ↘ Spec (.of k)) →
     topologicalKrullDim (Y.left : Type u) ≤ 1 →
     topologicalKrullDim (Y'.left : Type u) ≤ 1 →
-    genus (Y.left ↘ Spec (.of k)) = genus (Y'.left ↘ Spec (.of k))
+    AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k))
 
 /-- **`h⁰` rises by exactly one when two rational points on different connected components of a
 proper `X'` are glued.** This is the global-sections half of [Stacks, Tag 0C1J] as the source's
@@ -252,7 +252,7 @@ theorem finrank_globalSections_eq_add_one_of_ne_connectedComponents {k : Type u}
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k
       (f ≫ X ↘ Spec (.of k))
   have hle : (⊤ : X'.Opens) ≤ (X' ↘ Spec (.of k)) ⁻¹ᵁ ⊤ := by simp
-  have halg : ∀ c : k, algebraMap k Γ(X', ⊤) c = constHom X' ⊤ hle c := by
+  have halg : ∀ c : k, algebraMap k Γ(X', ⊤) c = AlgebraicGeometry.constHom X' ⊤ hle c := by
     intro c
     change ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ X ↘ Spec (.of k)).appTop).hom c = _
     rw [constHom_top X' hle c, hover]
@@ -268,7 +268,7 @@ theorem finrank_globalSections_eq_add_one_of_ne_connectedComponents {k : Type u}
           AlgebraicGeometry.sectionAt p ⊤ (Opens.mem_top _) t :=
     fun p s t => map_add (AlgebraicGeometry.sectionAtHom p ⊤ (Opens.mem_top _)) s t
   have hsmul : ∀ (p : Spec (.of k) ⟶ X'),
-      (∀ c : k, AlgebraicGeometry.sectionAt p ⊤ (Opens.mem_top _) (constHom X' ⊤ hle c) = c) →
+      (∀ c : k, AlgebraicGeometry.sectionAt p ⊤ (Opens.mem_top _) (AlgebraicGeometry.constHom X' ⊤ hle c) = c) →
       ∀ (c : k) (s : Γ(X', ⊤)),
       AlgebraicGeometry.sectionAt p ⊤ (Opens.mem_top _) (c • s) =
         c * AlgebraicGeometry.sectionAt p ⊤ (Opens.mem_top _) s := fun p hp c s => by
@@ -376,7 +376,7 @@ theorem genus_eq_of_isGlueingTwoPoints_of_ne_connectedComponents (k : Type u) [F
     (hab : ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k)) ≠
       ConnectedComponents.mk (b.base (IsLocalRing.closedPoint k)))
     (hdim : topologicalKrullDim X ≤ 1) (hdim' : topologicalKrullDim X' ≤ 1) :
-    genus (X ↘ Spec (.of k)) = genus (f ≫ X ↘ Spec (.of k)) := by
+    AlgebraicGeometry.genus (X ↘ Spec (.of k)) = AlgebraicGeometry.genus (f ≫ X ↘ Spec (.of k)) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hfin, ⟨W, hWset, hWiso⟩, -, -, -⟩ := id h
   have := hfin
   have := hWiso
@@ -390,12 +390,12 @@ theorem genus_eq_of_isGlueingTwoPoints_of_ne_connectedComponents (k : Type u) [F
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop).hom.toAlgebra
   let : Algebra k Γ(X', ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ X ↘ Spec (.of k)).appTop).hom.toAlgebra
-  have h1 : (Module.finrank k Γ(X', ⊤) : ℤ) - (genus (f ≫ X ↘ Spec (.of k)) : ℤ) =
-      (Module.finrank k Γ(X, ⊤) : ℤ) - (genus (X ↘ Spec (.of k)) : ℤ) +
-        (Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+  have h1 : (Module.finrank k Γ(X', ⊤) : ℤ) - (AlgebraicGeometry.genus (f ≫ X ↘ Spec (.of k)) : ℤ) =
+      (Module.finrank k Γ(X, ⊤) : ℤ) - (AlgebraicGeometry.genus (X ↘ Spec (.of k)) : ℤ) +
+        (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (X ↘ Spec (.of k))
           (Limits.cokernel (structureUnitHom f)) 0) : ℤ) :=
     finrank_globalSections_sub_genus_eq k f (X ↘ Spec (.of k)) hmono hWset hdim hdim'
-  have h2 : Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+  have h2 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k (X ↘ Spec (.of k))
       (Limits.cokernel (structureUnitHom f)) 0) = 1 :=
     finrank_cohomologyOverField_zero_cokernel_eq_one_of_isGlueingTwoPoints f a b h
   have h3 : Module.finrank k Γ(X', ⊤) = Module.finrank k Γ(X, ⊤) + 1 :=
@@ -433,13 +433,13 @@ private theorem exists_rank_torsionBy_picard_genus_of_isGlueingTwoPoints {k : Ty
       Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y.left) (ℓ : ℤ)) =
         (n : Cardinal.{u + 1}) +
           Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y'.left) (ℓ : ℤ)) ∧
-      genus (Y.left ↘ Spec (.of k)) = n + genus (Y'.left ↘ Spec (.of k)) := by
+      AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = n + AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k)) := by
   have := hprop
   have hstep : IsElementaryStep f := Or.inl ⟨a, b, hg⟩
   have hfin : IsFinite f.left := hstep.isFinite
   have hpropsrc : IsProper (Y'.left ↘ Spec (.of k)) := hstep.isProper_source
   have hdim' : topologicalKrullDim (Y'.left : Type u) ≤ 1 :=
-    (topologicalKrullDim_le_of_isIntegralHom f.left).trans hdim
+    (AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom f.left).trans hdim
   have hw : f.left ≫ (Y.left ↘ Spec (.of k)) = Y'.left ↘ Spec (.of k) := Over.w f
   by_cases hab : ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k)) =
     ConnectedComponents.mk (b.base (IsLocalRing.closedPoint k))
@@ -470,20 +470,20 @@ for a squishing of a tangent vector. -/
 theorem exists_rank_torsionBy_picard_genus_of_isElementaryStep {k : Type u} [Field k]
     [IsAlgClosed k] (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0)
     {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsElementaryStep f)
-    (hprop : IsProper (Y.left ↘ Spec (.of k))) (hred : IsReduced Y'.left)
+    (hprop : IsProper (Y.left ↘ Spec (.of k))) (hred : AlgebraicGeometry.IsReduced Y'.left)
     (hdim : topologicalKrullDim (Y.left : Type u) ≤ 1) :
     ∃ n m : ℕ, n ≤ m ∧
       Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y.left) (ℓ : ℤ)) =
         (n : Cardinal.{u + 1}) +
           Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y'.left) (ℓ : ℤ)) ∧
-      genus (Y.left ↘ Spec (.of k)) = m + genus (Y'.left ↘ Spec (.of k)) ∧
+      AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = m + AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k)) ∧
       ((IsGlueingChain k f ∧ n = m) ∨ n < m) := by
   have := hprop
   have := hred
   have hfin := hf.isFinite
   have hpropsrc : IsProper (Y'.left ↘ Spec (.of k)) := hf.isProper_source
   have hdim' : topologicalKrullDim (Y'.left : Type u) ≤ 1 :=
-    (topologicalKrullDim_le_of_isIntegralHom f.left).trans hdim
+    (AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom f.left).trans hdim
   have hw : f.left ≫ (Y.left ↘ Spec (.of k)) = Y'.left ↘ Spec (.of k) := Over.w f
   rcases hf with ⟨a, b, hg⟩ | ⟨θ, hs⟩
   · obtain ⟨n, hr, hgn⟩ :=
@@ -526,10 +526,10 @@ theorem rank_torsionBy_picard_eq_of_isIso {k : Type u} [Field k] [IsAlgClosed k]
 /-- The genus is unchanged by an isomorphism of objects over `Spec k`. -/
 theorem genus_eq_of_isIso {k : Type u} [Field k] {Y' Y : Over (Spec (.of k))} (g : Y' ⟶ Y)
     [IsIso g] (hprop : IsProper (Y.left ↘ Spec (.of k))) :
-    genus (Y.left ↘ Spec (.of k)) = genus (Y'.left ↘ Spec (.of k)) := by
+    AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k)) := by
   have := hprop
   have hw : g.left ≫ (Y.left ↘ Spec (.of k)) = Y'.left ↘ Spec (.of k) := Over.w g
-  have h := genus_comp_iso_eq k (Y.left ↘ Spec (.of k))
+  have h := AlgebraicGeometry.genus_comp_iso_eq k (Y.left ↘ Spec (.of k))
     (asIso ((Over.forget (Spec (.of k))).map g))
   rw [← hw]
   exact h.symm
@@ -549,13 +549,13 @@ because an elementary modification is finite. -/
 theorem exists_rank_torsionBy_picard_genus_of_isElementaryChain {k : Type u} [Field k]
     [IsAlgClosed k] (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0)
     {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsElementaryChain k f) :
-    IsProper (Y.left ↘ Spec (.of k)) → IsReduced Y'.left →
+    IsProper (Y.left ↘ Spec (.of k)) → AlgebraicGeometry.IsReduced Y'.left →
       topologicalKrullDim (Y.left : Type u) ≤ 1 →
       ∃ n m : ℕ, n ≤ m ∧
         Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y.left) (ℓ : ℤ)) =
           (n : Cardinal.{u + 1}) +
             Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y'.left) (ℓ : ℤ)) ∧
-        genus (Y.left ↘ Spec (.of k)) = m + genus (Y'.left ↘ Spec (.of k)) ∧
+        AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = m + AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k)) ∧
         ((IsGlueingChain k f ∧ n = m) ∨ n < m) := by
   induction hf with
   | @of_isIso A B g hg =>
@@ -574,7 +574,7 @@ theorem exists_rank_torsionBy_picard_genus_of_isElementaryChain {k : Type u} [Fi
     have hpropB : IsProper (B.left ↘ Spec (.of k)) := by
       have := hprop
       exact hp.isProper_source
-    have hredB : IsReduced B.left := hg.isReduced_target hred
+    have hredB : AlgebraicGeometry.IsReduced B.left := hg.isReduced_target hred
     have hdimB : topologicalKrullDim (B.left : Type u) ≤ 1 :=
       hp.topologicalKrullDim_source_le.trans hdim
     obtain ⟨n₂, m₂, hnm₂, hr₂, hg₂, hd₂⟩ := ihp hprop hredB hdim
@@ -602,7 +602,7 @@ theorem exists_rank_torsionBy_picard_genus_of_isGlueingChain {k : Type u} [Field
         Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y.left) (ℓ : ℤ)) =
           (n : Cardinal.{u + 1}) +
             Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y'.left) (ℓ : ℤ)) ∧
-        genus (Y.left ↘ Spec (.of k)) = n + genus (Y'.left ↘ Spec (.of k)) := by
+        AlgebraicGeometry.genus (Y.left ↘ Spec (.of k)) = n + AlgebraicGeometry.genus (Y'.left ↘ Spec (.of k)) := by
   induction hf with
   | @of_isIso A B g hg =>
     intro hprop _
@@ -640,7 +640,7 @@ open Stacks.GlueSquishFactor
 /-! ### The genus of the normalization is the geometric genus -/
 
 /-- In `WithBot ℕ∞` nothing lies strictly between `0` and `1`. -/
-private theorem le_zero_of_lt_one {a : WithBot ℕ∞} (h : a < 1) : a ≤ 0 := by
+private theorem _root_.Stacks.AlgebraicGeometry.le_zero_of_lt_one {a : WithBot ℕ∞} (h : a < 1) : a ≤ 0 := by
   rw [← WithBot.coe_one] at h
   induction a using WithBot.recBotCoe with
   | bot => exact bot_le
@@ -660,10 +660,10 @@ summands agree componentwise: on a component of dimension one by
 `AlgebraicGeometry.geometricGenus_eq_ite_genus_normalizationOverField`, and on a component of
 dimension zero because both are then zero, the normalization of such a component again having
 dimension zero.  This upgrades the inequality to an equality. -/
-theorem genus_normalizationOverField_eq_geometricGenus (k : Type u) [Field k] [IsAlgClosed k]
+theorem _root_.Stacks.AlgebraicGeometry.genus_normalizationOverField_eq_geometricGenus (k : Type u) [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] [IsReduced X]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
-    genus (normalizationOverField k p ≫ p) = geometricGenus k p := by
+    Stacks.AlgebraicGeometry.genus (Stacks.AlgebraicGeometry.normalizationOverField k p ≫ p) = Stacks.AlgebraicGeometry.geometricGenus k p := by
   classical
   have : IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian p
@@ -671,27 +671,27 @@ theorem genus_normalizationOverField_eq_geometricGenus (k : Type u) [Field k] [I
   have : Finite (irreducibleComponents X) :=
     (finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
   let : Fintype (irreducibleComponents X) := Fintype.ofFinite _
-  rw [geometricGenus_eq_sum_all_components p, genus_normalizationOverField_eq_sum_components k p]
+  rw [Stacks.AlgebraicGeometry.geometricGenus_eq_sum_all_components p, Stacks.AlgebraicGeometry.genus_normalizationOverField_eq_sum_components k p]
   refine Finset.sum_congr rfl fun W _ ↦ ?_
-  have hirr : IrreducibleSpace (irreducibleComponentIdeal W).subscheme := by
-    apply Scheme.IdealSheafData.irreducibleSpace_subscheme
-    rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+  have hirr : IrreducibleSpace (Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subscheme := by
+    apply Stacks.AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme
+    rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
     exact W.property.1
-  have hdimW : topologicalKrullDim ((irreducibleComponentIdeal W).subscheme : Type u) ≤ 1 :=
-    le_trans (irreducibleComponentIdeal
+  have hdimW : topologicalKrullDim ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subscheme : Type u) ≤ 1 :=
+    le_trans (Stacks.AlgebraicGeometry.irreducibleComponentIdeal
       W).subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le hdim
-  rw [geometricGenus_eq_ite_genus_normalizationOverField k
-    ((irreducibleComponentIdeal W).subschemeι ≫ p) hdimW]
-  by_cases h1 : topologicalKrullDim ((irreducibleComponentIdeal W).subscheme : Type u) = 1
+  rw [Stacks.AlgebraicGeometry.geometricGenus_eq_ite_genus_normalizationOverField k
+    ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subschemeι ≫ p) hdimW]
+  by_cases h1 : topologicalKrullDim ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subscheme : Type u) = 1
   · rw [ite_eq_left h1]
   · rw [ite_eq_right h1]
-    have hfin := isFinite_normalizationOverField k ((irreducibleComponentIdeal W).subschemeι ≫ p)
-    have hprop := isProper_normalizationOverField_comp k
-      ((irreducibleComponentIdeal W).subschemeι ≫ p)
-    exact genus_eq_zero_of_topologicalKrullDim_le_zero k _
-      ((topologicalKrullDim_le_of_isIntegralHom
-        (normalizationOverField k ((irreducibleComponentIdeal W).subschemeι ≫ p))).trans
-        (le_zero_of_lt_one (lt_of_le_of_ne hdimW h1)))
+    have hfin := Stacks.AlgebraicGeometry.isFinite_normalizationOverField k ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subschemeι ≫ p)
+    have hprop := Stacks.AlgebraicGeometry.isProper_normalizationOverField_comp k
+      ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subschemeι ≫ p)
+    exact Stacks.AlgebraicGeometry.genus_eq_zero_of_topologicalKrullDim_le_zero k _
+      ((Stacks.AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom
+        (Stacks.AlgebraicGeometry.normalizationOverField k ((Stacks.AlgebraicGeometry.irreducibleComponentIdeal W).subschemeι ≫ p))).trans
+        (Stacks.AlgebraicGeometry.le_zero_of_lt_one (lt_of_le_of_ne hdimW h1)))
 
 /-- **The bookkeeping of [Stacks, Tag 0C20] read along the normalization.** The factorization of
 [Stacks, Tag 0C1L] applied to `ν : X^ν ⟶ X` and
@@ -701,43 +701,43 @@ spelled in terms of `X` and its normalization: there are `n ≤ m` with
 `dim_{F_ℓ} Pic(X)[ℓ] = n + dim_{F_ℓ} Pic(X^ν)[ℓ]` and `h¹(X) = m + h¹(X^ν)`,
 
 and `n = m` only if `ν` factors with no squishing of a tangent vector. -/
-theorem exists_rank_picardTorsion_genus_normalization (k : Type u) [Field k] [IsAlgClosed k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_rank_picardTorsion_genus_normalization (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IsReduced X]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : (ℓ : k) ≠ 0) :
     ∃ n m : ℕ, n ≤ m ∧
       Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) =
         (n : Cardinal.{u + 1}) + Module.rank (ZMod ℓ) (AddSubgroup.torsionBy
-          (ofScheme (normalizationSchemeOverField k (X ↘ Spec (.of k)))) (ℓ : ℤ)) ∧
-      genus (X ↘ Spec (.of k)) =
-        m + genus (normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) ∧
-      ((IsGlueingChain k (normalizationOver k X) ∧ n = m) ∨ n < m) := by
-  have hredν : IsReduced (normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
-    Scheme.isReduced_normalizationScheme X
-      (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k)))
+          (ofScheme (Stacks.AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k)))) (ℓ : ℤ)) ∧
+      Stacks.AlgebraicGeometry.genus (X ↘ Spec (.of k)) =
+        m + Stacks.AlgebraicGeometry.genus (Stacks.AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) ∧
+      ((IsGlueingChain k (Stacks.AlgebraicGeometry.normalizationOver k X) ∧ n = m) ∨ n < m) := by
+  have hredν : IsReduced (Stacks.AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
+    Stacks.AlgebraicGeometry.Scheme.isReduced_normalizationScheme X
+      (Stacks.AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k)))
   exact exists_rank_torsionBy_picard_genus_of_isElementaryChain ℓ hℓ
-    (isElementaryChain_normalizationOverField k (X ↘ Spec (.of k)) hdim)
+    (Stacks.AlgebraicGeometry.isElementaryChain_normalizationOverField k (X ↘ Spec (.of k)) hdim)
     ‹IsProper (X ↘ Spec (.of k))› hredν hdim
 
 /-- **The equality case of the bookkeeping read along the normalization**: if `ν` factors as a
 chain of glueings with no squishing, the two jumps coincide. -/
-theorem exists_rank_picardTorsion_genus_normalization_of_isGlueingChain (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_rank_picardTorsion_genus_normalization_of_isGlueingChain (k : Type u) [Field k]
     [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     [IsReduced X] (hdim : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : (ℓ : k) ≠ 0)
-    (hchain : IsGlueingChain k (normalizationOver k X)) :
+    (hchain : IsGlueingChain k (Stacks.AlgebraicGeometry.normalizationOver k X)) :
     ∃ n : ℕ,
       Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) =
         (n : Cardinal.{u + 1}) + Module.rank (ZMod ℓ) (AddSubgroup.torsionBy
-          (ofScheme (normalizationSchemeOverField k (X ↘ Spec (.of k)))) (ℓ : ℤ)) ∧
-      genus (X ↘ Spec (.of k)) =
-        n + genus (normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) :=
+          (ofScheme (Stacks.AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k)))) (ℓ : ℤ)) ∧
+      Stacks.AlgebraicGeometry.genus (X ↘ Spec (.of k)) =
+        n + Stacks.AlgebraicGeometry.genus (Stacks.AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) :=
   exists_rank_torsionBy_picard_genus_of_isGlueingChain ℓ hℓ hchain
     ‹IsProper (X ↘ Spec (.of k))› hdim
 
 /-- A vector space whose rank is a sum of two natural numbers is finite-dimensional, of that
 finrank. -/
-private theorem finiteDimensional_and_finrank_eq_of_rank_eq_add {K V : Type*} [Field K]
+private theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_and_finrank_eq_of_rank_eq_add {K V : Type*} [Field K]
     [AddCommGroup V] [Module K V] {n c : ℕ}
     (h : Module.rank K V = (n : Cardinal) + (c : Cardinal)) :
     FiniteDimensional K V ∧ Module.finrank K V = n + c := by
@@ -765,23 +765,23 @@ the far end `h¹(X^ν) = g_geom`
 (`Stacks.Picard.nonempty_torsionBy_addEquiv_pi_zmod_of_smoothProjectiveCurve`) by
 `AlgebraicGeometry.rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus`. -/
 @[stacks 0C20 "the bound dim Pic(X)[l] ≤ g + g_geom (connectedness not needed)"]
-theorem finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one (k : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one (k : Type u)
     [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IsReduced X]
     (hdim : topologicalKrullDim (X : Type u) = 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
-        genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)) := by
-  have hnorm := rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus k
+        Stacks.AlgebraicGeometry.genus (X ↘ Spec (.of k)) + Stacks.AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)) := by
+  have hnorm := Stacks.AlgebraicGeometry.rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus k
     (X ↘ Spec (.of k)) hdim.le ℓ (isUnit_iff_ne_zero.mpr hℓ)
     fun C c _ _ _ hu => Stacks.Picard.nonempty_torsionBy_addEquiv_pi_zmod_of_smoothProjectiveCurve
       k c ℓ (Fact.out : ℓ.Prime).one_lt.le hu
   obtain ⟨n, m, hnm, hr, hgen, -⟩ :=
-    exists_rank_picardTorsion_genus_normalization k X hdim.le ℓ hℓ
+    Stacks.AlgebraicGeometry.exists_rank_picardTorsion_genus_normalization k X hdim.le ℓ hℓ
   rw [hnorm] at hr
-  obtain ⟨hfd, hfr⟩ := finiteDimensional_and_finrank_eq_of_rank_eq_add hr
+  obtain ⟨hfd, hfr⟩ := Stacks.AlgebraicGeometry.finiteDimensional_and_finrank_eq_of_rank_eq_add hr
   refine ⟨hfd, ?_⟩
-  rw [genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le] at hgen
+  rw [Stacks.AlgebraicGeometry.genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le] at hgen
   omega
 
 /-- **Stacks Project, Tag 0C20, the equality criterion.**
@@ -799,28 +799,28 @@ factorization contains no squishing exactly when every singularity of `X` is mul
 the source leaves out: "just glue the local sequences for each point to find one that works for
 all singular points"). -/
 @[stacks 0C20 "the equality criterion: equality iff all singularities are multicross"]
-theorem finrank_picardTorsion_eq_iff_forall_isMulticrossSingularity_of_isReduced_dim_one
+theorem _root_.Stacks.AlgebraicGeometry.finrank_picardTorsion_eq_iff_forall_isMulticrossSingularity_of_isReduced_dim_one
     (k : Type u) [Field k]
     [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     [IsReduced X] (hdim : topologicalKrullDim (X : Type u) = 1) (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : (ℓ : k) ≠ 0) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       (Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) =
-        genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)) ↔
+        Stacks.AlgebraicGeometry.genus (X ↘ Spec (.of k)) + Stacks.AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)) ↔
       ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
         Stacks.Curves.IsMulticrossSingularity k X x) := by
-  refine ⟨(finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one k X hdim ℓ
+  refine ⟨(Stacks.AlgebraicGeometry.finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one k X hdim ℓ
     hℓ).1, ?_⟩
-  have hnorm := rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus k
+  have hnorm := Stacks.AlgebraicGeometry.rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus k
     (X ↘ Spec (.of k)) hdim.le ℓ (isUnit_iff_ne_zero.mpr hℓ)
     fun C c _ _ _ hu => Stacks.Picard.nonempty_torsionBy_addEquiv_pi_zmod_of_smoothProjectiveCurve
       k c ℓ (Fact.out : ℓ.Prime).one_lt.le hu
   obtain ⟨n, m, hnm, hr, hgen, hdisj⟩ :=
-    exists_rank_picardTorsion_genus_normalization k X hdim.le ℓ hℓ
+    Stacks.AlgebraicGeometry.exists_rank_picardTorsion_genus_normalization k X hdim.le ℓ hℓ
   rw [hnorm] at hr
-  rw [genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le]
+  rw [Stacks.AlgebraicGeometry.genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le]
     at hgen
-  have hfr := (finiteDimensional_and_finrank_eq_of_rank_eq_add hr).2
+  have hfr := (Stacks.AlgebraicGeometry.finiteDimensional_and_finrank_eq_of_rank_eq_add hr).2
   rw [hfr, hgen]
   have hiff := Stacks.Curves.isGlueingChain_normalizationOver_iff_forall_isMulticrossSingularity
     k X hdim.le
@@ -829,12 +829,12 @@ theorem finrank_picardTorsion_eq_iff_forall_isMulticrossSingularity_of_isReduced
     · exact hc
     · omega
   · obtain ⟨n', hr', hgen'⟩ :=
-      exists_rank_picardTorsion_genus_normalization_of_isGlueingChain k X hdim.le ℓ hℓ
+      Stacks.AlgebraicGeometry.exists_rank_picardTorsion_genus_normalization_of_isGlueingChain k X hdim.le ℓ hℓ
         (hiff.mpr hall)
     rw [hnorm] at hr'
-    rw [genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le]
+    rw [Stacks.AlgebraicGeometry.genus_normalizationOverField_eq_geometricGenus k (X ↘ Spec (.of k)) hdim.le]
       at hgen'
-    have hfr' := (finiteDimensional_and_finrank_eq_of_rank_eq_add hr').2
+    have hfr' := (Stacks.AlgebraicGeometry.finiteDimensional_and_finrank_eq_of_rank_eq_add hr').2
     omega
 
 end AlgebraicGeometry

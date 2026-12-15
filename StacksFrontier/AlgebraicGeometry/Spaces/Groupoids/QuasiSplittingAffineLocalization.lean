@@ -94,7 +94,7 @@ theorem exists_isAffine_isQuasiSplitAt_of_quasiSplittingSituation
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     [IsAffine D.groupoid.objects.left]
     [Flat D.groupoid.source.left] [LocallyOfFinitePresentation D.groupoid.source.left]
@@ -104,7 +104,7 @@ theorem exists_isAffine_isQuasiSplitAt_of_quasiSplittingSituation
       (R' : AlgebraicGeometry.GroupoidScheme.Restriction D.groupoid gp)
       (U'' : Over D.S) (j : U'' ⟶ R'.groupoid.objects) (u'' : U''.left),
       AlgebraicGeometry.IsSeparated gp.left ∧ Etale gp.left ∧
-      IsAffine U''.left ∧ IsOpenImmersion j.left ∧
+      IsAffine U''.left ∧ AlgebraicGeometry.IsOpenImmersion j.left ∧
       Etale (j ≫ R'.hom.mapObjects).left ∧
       (j ≫ R'.hom.mapObjects).left.base u'' = D.u ∧
       IsIso ((j ≫ R'.hom.mapObjects).left.residueFieldMap u'') ∧

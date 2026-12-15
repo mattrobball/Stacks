@@ -59,13 +59,15 @@ than relying on the two spellings to be recognized.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- **The restriction map of a presheaf read along a functor**, with every datum a variable: it is
 the presheaf's restriction map at the morphism the functor produces.  See the implementation
@@ -74,7 +76,7 @@ theorem opComp_map {D C A : Type*} [Category D] [Category C] [Category A]
     (F : D ⥤ C) (P : Cᵒᵖ ⥤ A) {p q : Dᵒᵖ} (g : p ⟶ q) :
     (F.op ⋙ P).map g = P.map (F.map g.unop).op := rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -168,3 +170,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

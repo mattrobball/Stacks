@@ -20,17 +20,19 @@ spectrum belongs to the site, and `E` is isomorphic over `T'` to `specObj Γ(E, 
 * `AlgebraicGeometry.Space.ChartGlue.specIso_hom_comp`: the isomorphism lies over `T'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {E : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj E)] (e : E ⟶ T')
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {E : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E)] (e : E ⟶ T')
 
 /-- The ring `Γ(E, ⊤)`. -/
 abbrev ringE : Type u := Γ((BigFppfOver.toScheme B S hS).obj E, ⊤)
@@ -40,8 +42,8 @@ abbrev ringAlg : Algebra (ringOf B S hS T') (ringE B S hS (E := E)) :=
   ((BigFppfOver.toScheme B S hS).map e).appTop.hom.toAlgebra
 
 /-- The spectrum of `Γ(E, ⊤)` belongs to the site. -/
-lemma contains_specRingE : B.Contains (Spec (CommRingCat.of (ringE B S hS (E := E)))) := by
-  change (Spec Γ((BigFppfOver.toScheme B S hS).obj E, ⊤)).size < B.cutoff
+lemma contains_specRingE : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ringE B S hS (E := E)))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj E, ⊤))) < B.cutoff
   rw [← Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj E).isoSpec]
   exact E.left.property
 
@@ -51,7 +53,7 @@ lemma isoSpec_inv_comp :
     ((BigFppfOver.toScheme B S hS).obj E).isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map e =
       specStr B S hS T' (ringE B S hS (E := E)) := by
   let := ringAlg B S hS T' e
-  exact (Scheme.isoSpec_inv_naturality ((BigFppfOver.toScheme B S hS).map e)).symm
+  exact (AlgebraicGeometry.Scheme.isoSpec_inv_naturality ((BigFppfOver.toScheme B S hS).map e)).symm
 
 /-- The morphism `Spec Γ(E, ⊤) ≅ E` lies over `S`. -/
 lemma isoSpec_inv_over :
@@ -94,8 +96,8 @@ lemma specIso_hom_comp :
 
 section Naturality
 
-variable {E₁ E₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj E₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj E₂)] (e₁ : E₁ ⟶ T') (e₂ : E₂ ⟶ T')
+variable {E₁ E₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E₂)] (e₁ : E₁ ⟶ T') (e₂ : E₂ ⟶ T')
   (h : E₁ ⟶ E₂) (he : h ≫ e₂ = e₁)
 
 /-- The algebra map `Γ(E₂) → Γ(E₁)` of a morphism over `T'`. -/
@@ -107,7 +109,7 @@ def homRing : letI := ringAlg B S hS T' e₁; letI := ringAlg B S hS T' e₂
       change ((BigFppfOver.toScheme B S hS).map h).appTop.hom
         (((BigFppfOver.toScheme B S hS).map e₂).appTop.hom r) =
           ((BigFppfOver.toScheme B S hS).map e₁).appTop.hom r
-      rw [← he, Functor.map_comp, Scheme.Hom.comp_appTop]
+      rw [← he, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl }
 
 include he in
@@ -120,13 +122,14 @@ lemma specMap_homRing_comp :
   let := ringAlg B S hS T' e₁
   let := ringAlg B S hS T' e₂
   apply (BigFppfOver.toScheme B S hS).map_injective
-  change Spec.map (((BigFppfOver.toScheme B S hS).map h).appTop) ≫
+  change AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map h).appTop) ≫
       ((BigFppfOver.toScheme B S hS).obj E₂).isoSpec.inv =
     ((BigFppfOver.toScheme B S hS).obj E₁).isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map h
-  exact Scheme.isoSpec_inv_naturality ((BigFppfOver.toScheme B S hS).map h)
+  exact AlgebraicGeometry.Scheme.isoSpec_inv_naturality ((BigFppfOver.toScheme B S hS).map h)
 
 end Naturality
 
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

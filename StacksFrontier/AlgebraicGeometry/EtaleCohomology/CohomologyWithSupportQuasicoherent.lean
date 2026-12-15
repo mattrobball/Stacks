@@ -79,9 +79,10 @@ by uniqueness of adjoints, which is what makes it compatible with the units.
 * [Stacks Project, Tag 0G7G](https://stacks.math.columbia.edu/tag/0G7G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ExtensionByZeroModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ExtensionByZeroModules
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.SheafOfModules.SupportedSections
@@ -89,9 +90,10 @@ open Stacks.SheafOfModules.SupportedSections
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- **Restriction to the open complement is the pullback along its inclusion.**  The functor
 `ExtensionByZeroModules.jStar` of the ringed-space development and
@@ -99,9 +101,9 @@ variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
 image along `j`, and this is the comparison of left adjoints given by uniqueness of adjoints. -/
 public def complementJStarIsoPullback :
     jStar (closedComplementOpen B i) (structureSheafRing X.obj.toRingedSpace) ≅
-      Scheme.Modules.pullback (closedComplementSchemeHom B i) :=
+      AlgebraicGeometry.Scheme.Modules.pullback (closedComplementSchemeHom B i) :=
   Adjunction.leftAdjointUniq (jStarAdjunction _ _)
-    (Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i))
 
 /-- `AlgebraicGeometry.complementJStarIsoPullback` carries the unit of `j^* ⊣ j_*` in the
 ringed-space spelling to the unit of `AlgebraicGeometry.Scheme.Modules.pullback` along `j` and
@@ -110,7 +112,7 @@ public theorem jStarAdjunction_unit_app_comp_complementJStarIsoPullback (F : X.o
     (jStarAdjunction (closedComplementOpen B i) (structureSheafRing X.obj.toRingedSpace)).unit.app
         F ≫ (jPush (closedComplementOpen B i) (structureSheafRing X.obj.toRingedSpace)).map
           ((complementJStarIsoPullback B i).hom.app F) =
-      (Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app F :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app F :=
   Adjunction.unit_leftAdjointUniq_hom_app _ _ F
 
 /-- The underlying closed subset of `X` of a closed immersion `i` is closed. -/
@@ -121,7 +123,7 @@ public theorem isClosed_range_closedImmersion :
 /-- A retrocompact open complement has quasi-compact inclusion. -/
 public theorem quasiCompact_closedComplementSchemeHom
     (hU : IsRetrocompact (Set.range (B.inclusion.map i).base)ᶜ) :
-    QuasiCompact (closedComplementSchemeHom B i) :=
+    AlgebraicGeometry.QuasiCompact (closedComplementSchemeHom B i) :=
   Stacks.Perfect.SupportedQuasicoherent.quasiCompact_ι_of_isRetrocompact X.obj
     (closedComplementOpen B i) hU
 
@@ -201,3 +203,4 @@ public theorem supportedCohomology_isQuasicoherent_and_associatedSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

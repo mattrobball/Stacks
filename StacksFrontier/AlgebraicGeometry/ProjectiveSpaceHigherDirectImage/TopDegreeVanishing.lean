@@ -74,8 +74,8 @@ sheaf, a polynomial algebra having no homogeneous part in a negative degree. -/
 @[sga "6 VI 2.8" "partial"]
 theorem isZero_rightDerivedPlus_pushforward_twistOver_top_of_lt (m : ℕ) (S : Scheme.{u}) {d : ℤ}
     (hd : -((m + 1 : ℕ) : ℤ) - 1 < d) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-      ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) S d)) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+      ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) S d)) :=
   isZero_rightDerivedPlus_pushforward_twistOver_of_isZero (m + 1) S d (m + 1)
     fun R _ => isZero_twistCohomology_top_of_lt R m hd
 

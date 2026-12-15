@@ -79,15 +79,17 @@ open `V` of `S` has open image `V`, so the object chosen over an affine open is 
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure-sheaf comparison in `CommRingCat`-valued form -/
 
@@ -103,7 +105,7 @@ are its own global functions**, in `CommRingCat`. The components are
 public noncomputable def smallZariskiCommStructurePresheafIso :
     (smallZariskiToOpens B S hS).op ⋙ S.presheaf ≅ smallZariskiCommRings B S hS :=
   NatIso.ofComponents
-    (fun X => (IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S hS X.unop)).symm)
+    (fun X => (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S hS X.unop)).symm)
     (fun {X Y} f =>
       openImmersion_ΓIsoTop_naturality
         ((SmallZariski.toScheme B S hS).map f.unop)
@@ -143,17 +145,17 @@ public theorem smallZariskiToOpens_opensToSmallZariski_obj (V : S.Opens) :
     ((smallZariskiSiteEquiv B S hS).counitIso.inv.app V).le
 
 /-- **The object of the small Zariski site chosen over an affine open is affine.** -/
-public theorem isAffine_opensToSmallZariski_obj (V : S.Opens) (hV : IsAffineOpen V) :
-    IsAffine ((SmallZariski.toScheme B S hS).obj
+public theorem isAffine_opensToSmallZariski_obj (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj
       ((SmallZariski.opensToSmallZariski B S hS).obj V)) := by
   have hr : (smallZariskiOpenImmersion B S hS
       ((SmallZariski.opensToSmallZariski B S hS).obj V)).opensRange = V :=
     smallZariskiToOpens_opensToSmallZariski_obj B S hS V
-  have : IsAffine (V : Scheme.{u}) := hV
-  exact IsAffine.of_isIso
-    (IsOpenImmersion.isoOfRangeEq
+  have : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  exact AlgebraicGeometry.IsAffine.of_isIso
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq
       (smallZariskiOpenImmersion B S hS ((SmallZariski.opensToSmallZariski B S hS).obj V)) V.ι
-      (by rw [← Scheme.Hom.coe_opensRange, hr]; exact (Scheme.Opens.range_ι V).symm)).hom
+      (by rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hr]; exact (AlgebraicGeometry.Scheme.Opens.range_ι V).symm)).hom
 
 /-! ### Cartesian sections descend to the opens of `S` -/
 
@@ -180,10 +182,10 @@ public theorem smallZariski_bijective_restrictionBaseChange_restrictModule
 is quasi-coherent is cartesian between affine objects.** -/
 public theorem smallZariski_bijective_restrictionBaseChange_of_affineRestriction
     (G : SheafOfModules.{u} (SmallZariski.structureSheaf B S hS))
-    (hG : ((smallAffineZariskiModuleRestriction B S hS).obj G).IsQuasicoherentOnSite)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallAffineZariskiModuleRestriction B S hS).obj G)))
     {T T' : SmallZariski B S hS}
-    (hT : IsAffine ((SmallZariski.toScheme B S hS).obj T))
-    (hT' : IsAffine ((SmallZariski.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj T'))
     (f : T ⟶ T') :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange
       (R := smallZariskiCommRings B S hS) G.val f.op) := by
@@ -204,7 +206,7 @@ the affine objects is quasi-coherent is a quasi-coherent `𝒪_S`-module** in th
 Stacks 01BD. -/
 public theorem smallZariski_isQuasicoherent_restrictModule_of_affineRestriction
     (G : SheafOfModules.{u} (SmallZariski.structureSheaf B S hS))
-    (hG : ((smallAffineZariskiModuleRestriction B S hS).obj G).IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallAffineZariskiModuleRestriction B S hS).obj G))) :
     SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((SmallZariski.restrictModule B S hS).obj G) := by
   refine Stacks.AlgebraicGeometry.CartesianQuasicoherent.isQuasicoherent_of_bijective_restriction
@@ -239,13 +241,13 @@ ringed site `(S_{affine, Zar}, 𝒪_affine)` is the restriction of a quasi-coher
 public theorem smallAffineZariski_exists_isQuasicoherentOnSite_restriction_iso
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite) :
-    ∃ N : SheafOfModules.{u} (SmallZariski.structureSheaf B S hS), N.IsQuasicoherentOnSite ∧
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
+    ∃ N : SheafOfModules.{u} (SmallZariski.structureSheaf B S hS), (Stacks.SheafOfModules.IsQuasicoherentOnSite N) ∧
       Nonempty ((smallAffineZariskiModuleRestriction B S hS).obj N ≅ F) := by
   refine ⟨(smallAffineZariskiModuleRestriction B S hS).objPreimage F, ?_,
     ⟨(smallAffineZariskiModuleRestriction B S hS).objObjPreimageIso F⟩⟩
-  have hN : ((smallAffineZariskiModuleRestriction B S hS).obj
-      ((smallAffineZariskiModuleRestriction B S hS).objPreimage F)).IsQuasicoherentOnSite :=
+  have hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallAffineZariskiModuleRestriction B S hS).obj
+      ((smallAffineZariskiModuleRestriction B S hS).objPreimage F))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((smallAffineZariskiModuleRestriction B S hS).objObjPreimageIso F).symm hF
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -261,7 +263,7 @@ procedure of Descent, Section 35.8: it is in the essential image of
 public theorem smallAffineZariski_essImage_associatedModuleQcoh
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     (smallAffineZariskiAssociatedModuleQcoh B S hS).essImage F := by
   obtain ⟨N, -, ⟨e⟩⟩ :=
     smallAffineZariski_exists_isQuasicoherentOnSite_restriction_iso B S hS F hF
@@ -304,7 +306,7 @@ public noncomputable abbrev smallAffineZariskiModuleRestrictionQcoh :
 /-- The restriction functor on quasi-coherent modules is fully faithful. -/
 public noncomputable def fullyFaithfulSmallAffineZariskiModuleRestrictionQcoh :
     (smallAffineZariskiModuleRestrictionQcoh B S hS).FullyFaithful :=
-  ObjectProperty.fullyFaithfulLift _ _
+  CategoryTheory.ObjectProperty.fullyFaithfulLift _ _
     ((ObjectProperty.fullyFaithfulι _).comp
       (fullyFaithfulSmallAffineZariskiModuleRestriction B S hS))
 
@@ -346,7 +348,7 @@ public noncomputable abbrev smallAffineZariskiAssociatedModuleQcohOnSite :
 /-- The corestricted functor `𝒢 ↦ 𝒢ᵃ|_{S_{affine, Zar}}` is fully faithful. -/
 public noncomputable def fullyFaithfulSmallAffineZariskiAssociatedModuleQcohOnSite :
     (smallAffineZariskiAssociatedModuleQcohOnSite B S hS).FullyFaithful :=
-  ObjectProperty.fullyFaithfulLift _ _
+  CategoryTheory.ObjectProperty.fullyFaithfulLift _ _
     (fullyFaithfulSmallAffineZariskiAssociatedModuleQcoh B S hS)
 
 /-- The corestricted functor `𝒢 ↦ 𝒢ᵃ|_{S_{affine, Zar}}` is essentially surjective. -/
@@ -383,3 +385,4 @@ public noncomputable def smallAffineZariskiAssociatedModuleQcohEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,6 +50,7 @@ which satisfies condition (1) of Stacks 0ANG over every morphism of fppf sheaves
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -86,6 +87,7 @@ end
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -112,9 +114,9 @@ theorem completedTensorBaseChangeAxiom_of_isStableUnderBaseChange
 
 end
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The whole conclusion of **Stacks 0GBD** for the second projection: the three conditions of
 Stacks 0ANG are equivalent for `pr₂ : X ×_Y Z ⟶ Z` and all three of them hold.
@@ -159,7 +161,7 @@ theorem hasProperty_pullback_snd_of_isStableUnderBaseChange
     (hcolim : ColimitOfThickeningsIsFormalAlgebraicSpace B S hS)
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y)
     (hZ : IsLocallyCountablyIndexed B S hS Z)
-    (hpb : IsLocallyCountablyIndexed B S hS (pullback f g))
+    (hpb : IsLocallyCountablyIndexed B S hS (Limits.pullback f g))
     (hcover : HasBaseChangeCoverOverPullbackSndOn B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible f g)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
@@ -196,3 +198,4 @@ theorem hasProperty_pullback_snd_of_isStableUnderBaseChange
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

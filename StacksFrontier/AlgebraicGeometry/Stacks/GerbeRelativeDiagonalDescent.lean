@@ -54,15 +54,17 @@ canonical 2-fibre product of [Stacks, Tag 04T2] over the cospan `(Δ_f, q)`.
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local finite presentation along an equivalence -/
 
@@ -71,16 +73,16 @@ If the functor underlying `k : 𝒵 ⟶ 𝒳` is an equivalence of categories an
 of finite presentation, then so is `k ≫ f`. -/
 theorem isLocallyOfFinitePresentation_comp_of_isEquivalence
     {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (k : 𝒵 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom))
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom))
     (hf : IsLocallyOfFinitePresentation B S hS f) :
     IsLocallyOfFinitePresentation B S hS (k ≫ f) := by
   obtain ⟨F, hF, η, ε, -, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
       𝒵.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
   have he : Functor.IsEquivalence F :=
-    (CategoryTheory.Equivalence.mk F (CatFiberedInGroupoids.homFunctor k.hom) ε.symm
+    (CategoryTheory.Equivalence.mk F (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) ε.symm
       η).isEquivalence_functor
   have hiso : (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩ : 𝒳.val ⟶ 𝒵.val) ≫ k.hom ≅
       𝟙 𝒳.val :=
@@ -146,7 +148,7 @@ and its cospan is `(i × i, Δ_{𝒵/𝒯})`. -/
 noncomputable def comparisonSquareAlgebraicStacks
     {𝒳 𝒴 𝒵 𝒯 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯) :
-    Bicategory.TwoCommSq (Stack.comparisonCospanRight B S hS f g h)
+    CategoryTheory.Bicategory.TwoCommSq (Stack.comparisonCospanRight B S hS f g h)
       (Stack.relativeDiagonalAlgebraicStacks B S hS h) where
   pt := Stack.twoFibreProductAlgebraicStack B S hS f g
   fst := Stack.comparison B S hS f g h
@@ -157,10 +159,11 @@ noncomputable def comparisonSquareAlgebraicStacks
 noncomputable def isTwoFibreProduct_comparisonSquareAlgebraicStacks
     {𝒳 𝒴 𝒵 𝒯 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯) :
-    Bicategory.IsTwoFibreProduct (comparisonSquareAlgebraicStacks B S hS f g h) :=
-  Bicategory.isTwoFibreProduct_of_underlying
+    CategoryTheory.Bicategory.IsTwoFibreProduct (comparisonSquareAlgebraicStacks B S hS f g h) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (Stack.isTwoFibreProduct_comparisonSquare B S hS f g h)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

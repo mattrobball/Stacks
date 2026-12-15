@@ -65,6 +65,7 @@ sides of the bijection be written at all. No universe restriction is needed: unl
 * [Stacks Project, Tag 04EC](https://stacks.math.columbia.edu/tag/04EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -72,9 +73,10 @@ open scoped TensorProduct
 universe u v w
 
 namespace Algebra.Extension.IsUniversalFirstOrderThickening
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable (R : Type u) {A : Type v} {B : Type*} [CommRing R] [CommRing A] [CommRing B]
-  [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] {P : Extension.{w} A B}
+  [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] {P : _root_.Algebra.Extension.{w} A B}
   (M : Type*) [AddCommGroup M] [Module R M] [Module A M] [Module P.Ring M] [Module B M]
   [IsScalarTower R A M] [IsScalarTower A B M] [IsScalarTower A P.Ring M]
   [IsScalarTower R P.Ring M] [IsScalarTower P.Ring B M]
@@ -103,7 +105,7 @@ omit [Module R M] [IsScalarTower R A M] [IsScalarTower R P.Ring M] in
 /-- **Linear maps out of `Ω_{A/R}` with values in a `B`-module are exactly those factoring
 through `Ω_{B'/R}`.** Precomposition with `KaehlerDifferential.map R R A P.Ring` is a bijection
 from the `B'`-linear maps `Ω_{B'/R} → M` to the `A`-linear maps `Ω_{A/R} → M`. -/
-theorem bijective_comp_kaehlerDifferentialMap (hP : P.IsUniversalFirstOrderThickening) :
+theorem bijective_comp_kaehlerDifferentialMap (hP : (IsUniversalFirstOrderThickening P)) :
     Function.Bijective fun Φ : Ω[P.Ring⁄R] →ₗ[P.Ring] M =>
       (Φ.restrictScalars A).comp (KaehlerDifferential.map R R A P.Ring) := by
   -- the bijection on base-changed `Hom`s supplied by Tag 04EF
@@ -129,7 +131,7 @@ theorem bijective_comp_kaehlerDifferentialMap (hP : P.IsUniversalFirstOrderThick
 thickening of `B` over `A` and `M` a module with compatible `A`-, `B'`- and `B`-actions,
 restriction of derivations along `A → B'` is a bijection
 `Derivation R B' M ≃ Derivation R A M`. -/
-theorem bijective_compAlgebraMap (hP : P.IsUniversalFirstOrderThickening) :
+theorem bijective_compAlgebraMap (hP : (IsUniversalFirstOrderThickening P)) :
     Function.Bijective fun D : Derivation R P.Ring M => D.compAlgebraMap A := by
   have hsq : ∀ Φ : Ω[P.Ring⁄R] →ₗ[P.Ring] M,
       (KaehlerDifferential.linearMapEquivDerivation R P.Ring Φ).compAlgebraMap A
@@ -149,20 +151,20 @@ theorem bijective_compAlgebraMap (hP : P.IsUniversalFirstOrderThickening) :
 /-- Restriction of derivations along `A → B'` as an equivalence
 `Derivation R B' M ≃ Derivation R A M`, for `B' → B` a universal first-order thickening of `B`
 over `A`. -/
-noncomputable def derivationEquiv (hP : P.IsUniversalFirstOrderThickening) :
+noncomputable def derivationEquiv (hP : (IsUniversalFirstOrderThickening P)) :
     Derivation R P.Ring M ≃ Derivation R A M :=
   Equiv.ofBijective _ (bijective_compAlgebraMap R M hP)
 
 /-- `derivationEquiv` sends a derivation `D` of `B'` to its restriction `D.compAlgebraMap A`. -/
 @[simp]
-theorem derivationEquiv_apply (hP : P.IsUniversalFirstOrderThickening)
+theorem derivationEquiv_apply (hP : (IsUniversalFirstOrderThickening P))
     (D : Derivation R P.Ring M) : derivationEquiv R M hP D = D.compAlgebraMap A :=
   rfl
 
 /-- The derivation of `B'` produced by the inverse of `derivationEquiv` from a derivation `D` of
 `A` agrees with `D` on the image of `A → B'`. -/
 @[simp]
-theorem derivationEquiv_symm_apply_algebraMap (hP : P.IsUniversalFirstOrderThickening)
+theorem derivationEquiv_symm_apply_algebraMap (hP : (IsUniversalFirstOrderThickening P))
     (D : Derivation R A M) (a : A) :
     (derivationEquiv R M hP).symm D (algebraMap A P.Ring a) = D a :=
   congrFun (congrArg (fun E : Derivation R A M => (E : A → M))
@@ -171,3 +173,4 @@ theorem derivationEquiv_symm_apply_algebraMap (hP : P.IsUniversalFirstOrderThick
 end Algebra.Extension.IsUniversalFirstOrderThickening
 
 end
+end Stacks

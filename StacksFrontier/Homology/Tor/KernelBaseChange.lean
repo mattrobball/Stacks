@@ -54,13 +54,15 @@ through Schanuel's comparison of `M` with `Ker(F → H) × N₀`).
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2), the final assertion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Function TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Function TensorProduct
 
 universe u
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 section Elementwise
 
@@ -68,7 +70,7 @@ variable {R : Type*} [CommRing R] (T : Type*) [AddCommGroup T] [Module R T]
 
 /-- Tensoring the inclusion `M → M × N` is injective: it has the left inverse `C ⊗ fst`. -/
 theorem lTensor_inl_injective (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N]
-    [Module R N] : Injective ((LinearMap.inl R M N).lTensor T) := by
+    [Module R N] : Function.Injective ((LinearMap.inl R M N).lTensor T) := by
   intro x y hxy
   have h := congrArg ((LinearMap.fst R M N).lTensor T) hxy
   rwa [← LinearMap.lTensor_comp_apply, ← LinearMap.lTensor_comp_apply, LinearMap.fst_comp_inl,
@@ -84,10 +86,10 @@ it right exact. -/
 theorem lTensor_injective_of_exact_of_projective {K' F' Q : Type*} [AddCommGroup K'] [Module R K']
     [AddCommGroup F'] [Module R F'] [Module.Projective R F'] [AddCommGroup Q] [Module R Q]
     {ι' : K' →ₗ[R] F'} {f' : F' →ₗ[R] Q} (h' : Exact ι' f') (hf' : Surjective f')
-    (hT : Injective (ι'.lTensor T))
+    (hT : Function.Injective (ι'.lTensor T))
     {K E : Type*} [AddCommGroup K] [Module R K] [AddCommGroup E] [Module R E]
-    {ι : K →ₗ[R] E} {g : E →ₗ[R] Q} (hι : Injective ι) (h : Exact ι g) (hg : Surjective g) :
-    Injective (ι.lTensor T) := by
+    {ι : K →ₗ[R] E} {g : E →ₗ[R] Q} (hι : Function.Injective ι) (h : Exact ι g) (hg : Surjective g) :
+    Function.Injective (ι.lTensor T) := by
   obtain ⟨φ, hφ⟩ := Module.projective_lifting_property g f' hg
   have hgφ : ∀ y, g (φ y) = f' y := fun y => LinearMap.congr_fun hφ y
   have hmem : ∀ z, (φ ∘ₗ ι') z ∈ LinearMap.range ι := fun z =>
@@ -146,16 +148,16 @@ theorem lTensor_injective_of_retract_of_exact_of_projective {K' F' Q' Q : Type*}
     [AddCommGroup K'] [Module R K'] [AddCommGroup F'] [Module R F'] [Module.Projective R F']
     [AddCommGroup Q'] [Module R Q'] [AddCommGroup Q] [Module R Q]
     {ι' : K' →ₗ[R] F'} {f' : F' →ₗ[R] Q'} (h' : Exact ι' f') (hf' : Surjective f')
-    (hT : Injective (ι'.lTensor T)) (a : Q →ₗ[R] Q') (b : Q' →ₗ[R] Q)
+    (hT : Function.Injective (ι'.lTensor T)) (a : Q →ₗ[R] Q') (b : Q' →ₗ[R] Q)
     (hab : b ∘ₗ a = LinearMap.id)
     {K E : Type*} [AddCommGroup K] [Module R K] [AddCommGroup E] [Module R E]
-    {ι : K →ₗ[R] E} {g : E →ₗ[R] Q} (hι : Injective ι) (h : Exact ι g) (hg : Surjective g) :
-    Injective (ι.lTensor T) := by
+    {ι : K →ₗ[R] E} {g : E →ₗ[R] Q} (hι : Function.Injective ι) (h : Exact ι g) (hg : Surjective g) :
+    Function.Injective (ι.lTensor T) := by
   have hba : ∀ q, b (a q) = q := fun q => LinearMap.congr_fun hab q
   let C := LinearMap.ker b
   let g'' : E × C →ₗ[R] Q' := LinearMap.coprod (a ∘ₗ g) C.subtype
   let ι'' : K →ₗ[R] E × C := LinearMap.inl R E C ∘ₗ ι
-  have hι'' : Injective ι'' := fun x y hxy => hι (congrArg Prod.fst hxy)
+  have hι'' : Function.Injective ι'' := fun x y hxy => hι (congrArg Prod.fst hxy)
   have h'' : Exact ι'' g'' := by
     rintro ⟨e, c⟩
     change a (g e) + (c : Q') = 0 ↔ ∃ k, ι'' k = (e, c)
@@ -198,7 +200,7 @@ noncomputable abbrev shortComplexOfExact {K E Q : Type u} [AddCommGroup K] [Modu
 /-- The sequence `shortComplexOfExact` is short exact. -/
 theorem shortExact_shortComplexOfExact {K E Q : Type u} [AddCommGroup K] [Module S K]
     [AddCommGroup E] [Module S E] [AddCommGroup Q] [Module S Q] {ι : K →ₗ[S] E}
-    {g : E →ₗ[S] Q} (hι : Injective ι) (h : Exact ι g) (hg : Surjective g) :
+    {g : E →ₗ[S] Q} (hι : Function.Injective ι) (h : Exact ι g) (hg : Surjective g) :
     (shortComplexOfExact h).ShortExact where
   exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2 h
   mono_f := (ModuleCat.mono_iff_injective _).2 hι
@@ -220,13 +222,13 @@ instance : PreservesFiniteColimits (tensorRightFunctor (S := S) T) := by
 `S`-modules, if `Tor₁^S(Q, T) = 0` then `T ⊗_S K → T ⊗_S E` is injective. -/
 theorem lTensor_injective_of_isZero_tor'_one {K E Q : Type u} [AddCommGroup K] [Module S K]
     [AddCommGroup E] [Module S E] [AddCommGroup Q] [Module S Q] {ι : K →ₗ[S] E}
-    {g : E →ₗ[S] Q} (hι : Injective ι) (h : Exact ι g) (hg : Surjective g)
+    {g : E →ₗ[S] Q} (hι : Function.Injective ι) (h : Exact ι g) (hg : Surjective g)
     (hTor : IsZero (((Tor' (ModuleCat.{u} S) 1).obj (ModuleCat.of S Q)).obj
       (ModuleCat.of S T))) :
-    Injective (ι.lTensor T) := by
+    Function.Injective (ι.lTensor T) := by
   have hS := shortExact_shortComplexOfExact hι h hg
   let F := tensorRightFunctor (S := S) T
-  have hex := F.leftDerived_exact_δ₂ hS 0
+  have hex := (CategoryTheory.Functor.leftDerived_exact_δ₂ F hS 0)
   have hz : IsZero ((F.leftDerived (0 + 1)).obj (shortComplexOfExact h).X₃) := hTor
   have hmono : Mono ((F.leftDerived 0).map (shortComplexOfExact h).f) :=
     hex.mono_g (hz.eq_of_src _ _)
@@ -244,13 +246,13 @@ theorem lTensor_injective_of_isZero_tor'_one {K E Q : Type u} [AddCommGroup K] [
 `S`-modules with `E` projective, `Tor₂^S(Q, T) = 0` implies `Tor₁^S(K, T) = 0`. -/
 theorem isZero_tor'_one_of_isZero_tor'_two {K E Q : Type u} [AddCommGroup K] [Module S K]
     [AddCommGroup E] [Module S E] [Module.Projective S E] [AddCommGroup Q] [Module S Q]
-    {ι : K →ₗ[S] E} {g : E →ₗ[S] Q} (hι : Injective ι) (h : Exact ι g) (hg : Surjective g)
+    {ι : K →ₗ[S] E} {g : E →ₗ[S] Q} (hι : Function.Injective ι) (h : Exact ι g) (hg : Surjective g)
     (hTor : IsZero (((Tor' (ModuleCat.{u} S) 2).obj (ModuleCat.of S Q)).obj
       (ModuleCat.of S T))) :
     IsZero (((Tor' (ModuleCat.{u} S) 1).obj (ModuleCat.of S K)).obj (ModuleCat.of S T)) := by
   have hS := shortExact_shortComplexOfExact hι h hg
   let F := tensorRightFunctor (S := S) T
-  have hex := F.leftDerived_exact_δ₂ hS 1
+  have hex := (CategoryTheory.Functor.leftDerived_exact_δ₂ F hS 1)
   have hz₃ : IsZero ((F.leftDerived (1 + 1)).obj (shortComplexOfExact h).X₃) := hTor
   have hz₂ : IsZero ((F.leftDerived 1).obj (shortComplexOfExact h).X₂) :=
     isZero_Tor'_succ_of_projective (ModuleCat.{u} S) (ModuleCat.of S E) (ModuleCat.of S T) 0
@@ -270,7 +272,7 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
     (hdp : Exact d p) (hp : Surjective p)
     (h₁ : IsZero (((Tor' (ModuleCat.{u} S) 1).obj (ModuleCat.of S Q)).obj (ModuleCat.of S T)))
     (h₂ : IsZero (((Tor' (ModuleCat.{u} S) 2).obj (ModuleCat.of S Q)).obj (ModuleCat.of S T))) :
-    Injective ((LinearMap.ker d).subtype.lTensor T) ∧
+    Function.Injective ((LinearMap.ker d).subtype.lTensor T) ∧
       LinearMap.range ((LinearMap.ker d).subtype.lTensor T) = LinearMap.ker (d.lTensor T) := by
   -- A free resolution `G → F → Q` in the universe of `S`.
   let q : (Q →₀ S) →ₗ[S] Q := Finsupp.linearCombination S (_root_.id : Q → Q)
@@ -278,19 +280,19 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
   let K₀ := LinearMap.ker q
   let e : (K₀ →₀ S) →ₗ[S] K₀ := Finsupp.linearCombination S (_root_.id : K₀ → K₀)
   have he : Surjective e := fun x => ⟨Finsupp.single x (1 : S), by simp [e]⟩
-  have hA : Injective (K₀.subtype.lTensor T) :=
+  have hA : Function.Injective (K₀.subtype.lTensor T) :=
     lTensor_injective_of_isZero_tor'_one T K₀.injective_subtype (LinearMap.exact_subtype_ker_map q)
       hq h₁
   have hK₀ : IsZero (((Tor' (ModuleCat.{u} S) 1).obj (ModuleCat.of S K₀)).obj
       (ModuleCat.of S T)) :=
     isZero_tor'_one_of_isZero_tor'_two T K₀.injective_subtype (LinearMap.exact_subtype_ker_map q)
       hq h₂
-  have hB : Injective ((LinearMap.ker e).subtype.lTensor T) :=
+  have hB : Function.Injective ((LinearMap.ker e).subtype.lTensor T) :=
     lTensor_injective_of_isZero_tor'_one T (LinearMap.ker e).injective_subtype
       (LinearMap.exact_subtype_ker_map e) he hK₀
   -- `M = Ker(p) = Im(d)` and the surjection `d' : N₁ → M`.
   let M := LinearMap.ker p
-  have hi : Injective (M.subtype.lTensor T) :=
+  have hi : Function.Injective (M.subtype.lTensor T) :=
     lTensor_injective_of_exact_of_projective T (LinearMap.exact_subtype_ker_map q) hq hA
       M.injective_subtype (LinearMap.exact_subtype_ker_map p) hp
   let d' : N₁ →ₗ[S] M := d.codRestrict M fun x => hdp.apply_apply_eq_zero x
@@ -338,10 +340,10 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
   have hf' : Surjective f' := fun ⟨k, x⟩ => by
     obtain ⟨y, hy⟩ := he k
     exact ⟨(y, x), by simp [f', hy]⟩
-  have hT' : Injective (ι'.lTensor T) := by
+  have hT' : Function.Injective (ι'.lTensor T) := by
     rw [LinearMap.lTensor_comp, LinearMap.coe_comp]
     exact (lTensor_inl_injective T _ _).comp hB
-  have hii : Injective ((LinearMap.ker d).subtype.lTensor T) :=
+  have hii : Function.Injective ((LinearMap.ker d).subtype.lTensor T) :=
     lTensor_injective_of_retract_of_exact_of_projective T h' hf' hT' a b hab
       (LinearMap.ker d).injective_subtype hexd' hd'
   refine ⟨hii, ?_⟩
@@ -356,3 +358,4 @@ end Tor
 end LinearMap
 
 end
+end Stacks

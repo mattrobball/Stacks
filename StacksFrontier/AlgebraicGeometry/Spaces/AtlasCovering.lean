@@ -68,15 +68,17 @@ hand was stated at.
 * [Stacks Project, Tag 03YH](https://stacks.math.columbia.edu/tag/03YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- In a commuting square of étale charts over a morphism `h` of the site, with an étale
 morphism `a` out of a representable presheaf on the right, the morphism of schemes underlying
@@ -90,10 +92,10 @@ theorem etale_of_etaleChart_square
     {U V : BigFppfOver B S hS} {a' : yoneda.obj U ⟶ yoneda.obj T} {b : yoneda.obj V ⟶ F}
     {h : U ⟶ V}
     (ha' : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a')
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hsq : yoneda.map h ≫ b = a' ≫ a) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) := by
@@ -111,8 +113,8 @@ theorem etale_of_etaleChart_square
 /-- A property of morphisms of schemes implied by étaleness holds on every étale chart of an
 étale morphism out of a representable presheaf. -/
 theorem holdsOnEveryEtaleChart_of_isEtale
-    (Q : MorphismProperty Scheme.{u})
-    (hQ : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → Q g)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hQ : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → Q g)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ F} (ha : IsEtale B S hS a) :
     HoldsOnEveryEtaleChart B S hS Q a := fun _ _ _ _ _ ha' hb hsq =>
@@ -125,7 +127,7 @@ theorem isFlat_atlas
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ F} (ha : IsEtale B S hS a) :
     IsFlat B S hS a :=
   holdsOnEveryEtaleChart_of_isEtale B S hS
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ hg => have := hg; inferInstance) hF ha
 
 /-- A scheme atlas of an algebraic space is locally of finite presentation in the sense of
@@ -135,7 +137,7 @@ theorem isLocallyOfFinitePresentation_atlas
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ F} (ha : IsEtale B S hS a) :
     IsLocallyOfFinitePresentation B S hS a :=
   holdsOnEveryEtaleChart_of_isEtale B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ hg => have := hg; inferInstance) hF ha
 
 /-- A scheme atlas of an algebraic space over `S` which is surjective and étale after every
@@ -145,10 +147,10 @@ theorem isFppfCovering_atlas
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ F}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     IsFppfCovering B S hS (fun _ : PUnit.{v + 1} => yoneda.obj T) (fun _ => a) := by
   have ha : IsEtale B S hS a := (isEtale_iff_presheaf_of_yoneda B S hS a).2 hetale
@@ -165,10 +167,10 @@ theorem ofArrows_atlas_mem_fppf_precoverage
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ F}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Presieve.ofArrows
         (fun _ : PUnit.{v + 1} =>
@@ -201,10 +203,10 @@ theorem prop_iff_pullbackSnd_atlas
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ Y.obj}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     P f ↔ P (Limits.pullback.snd f (ObjectProperty.homMk a :
       (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)) := by
@@ -247,3 +249,4 @@ theorem exists_etale_scheme_chart_through_point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

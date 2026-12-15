@@ -32,15 +32,17 @@ quasi-coherent, and hence cuts out a closed subspace of `Y`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -48,19 +50,19 @@ variable {X Y : AlgebraicSpaces B S hS}
 bijective over a morphism of affine étale charts.** -/
 theorem bijective_sectionsBaseChange_kernelIdealSheaf (f : X ⟶ Y)
     (hf : IsQuasiCompact B S hS f.hom) {U V : SmallEtale B S hS Y.obj} (m : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Function.Bijective (sectionsBaseChange (kernelIdealSheaf B S hS f).toSheafOfModules m) := by
   obtain ⟨j₀, hj₀aff, hj₀⟩ := exists_isAffine_isSurjective_index B S hS f U hU hf
   obtain ⟨j₁, r, _, hj₁, hpb⟩ :=
     exists_isAffine_isSurjective_index_pullback B S hS f m hU hV j₀ hj₀aff hj₀
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y.obj).obj U)) := hU
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y.obj).obj V)) := hV
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X.obj).obj j₀.right.unop)) := hj₀aff
-  have hpo := isPushout_appTop_of_isPullback hpb
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
   refine bijective_sectionsBaseChange_kerSubmodule_of_isPushout _ m
     ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f U j₀)).appTop.hom
     ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f V j₁)).appTop.hom
@@ -83,7 +85,7 @@ quasi-coherent sheaf of ideals.** -/
 @[stacks 082Z "part (1): the ideal sheaf of the image is quasi-coherent"]
 theorem isQuasicoherentOnSite_kernelIdealSheaf (f : X ⟶ Y)
     (hf : IsQuasiCompact B S hS f.hom) :
-    (kernelIdealSheaf B S hS f).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (kernelIdealSheaf B S hS f).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_kernelIdealSheaf B S hS f hf)
 
@@ -100,3 +102,4 @@ theorem exists_definingIdealSheaf_eq_kernelIdealSheaf (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

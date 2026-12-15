@@ -126,17 +126,19 @@ monomorphism route used instead needs no thinning at all.
 * [Stacks Project, Tag 0B80](https://stacks.math.columbia.edu/tag/0B80)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change along an object of the site -/
 
@@ -203,7 +205,7 @@ theorem isAlgebraicSpace_baseChangeSiteFunctor_obj (hX : IsAlgebraicSpace B S hS
 is quasi-compact: this is the implication (1) ⇒ (3) of Stacks 03KG. -/
 theorem isQuasiCompactSpace_baseChangeSiteFunctor_obj (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompact B S hS f) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsQuasiCompactSpace B S hS ((baseChangeSiteFunctor f).obj T) := by
   have h := ((isQuasiCompact_tfae B S hS hX
     (isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))) f).out 1 3).mp hqc
@@ -215,7 +217,7 @@ being a base change of the structure morphism, and an affine object of the site 
 quasi-separated, so Stacks 04ZH part (2) applies. -/
 theorem isAbsolutelyQuasiSeparated_baseChangeSiteFunctor_obj (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsQuasiSeparated B S hS f) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsAbsolutelyQuasiSeparated B S hS B.contains_terminal
       ((baseChangeSiteFunctor f).obj T) := by
   have _ := hT
@@ -232,8 +234,8 @@ theorem isAbsolutelyQuasiSeparated_baseChangeSiteFunctor_obj (hX : IsAlgebraicSp
 it is a base change of the represented morphism, which is affine because a morphism of affine
 schemes is. -/
 theorem isAffineHom_baseChangeSiteFunctor_map {T T' : BigFppfOver B S hS} (g : T ⟶ T')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     IsAffineHom B S hS ((baseChangeSiteFunctor f).map g) :=
   isAffineHom_of_isPullback (isPullback_baseChangeSiteFunctor_map B S hS f g).flip
     (have := hT; have := hT'; isAffineHom_yoneda_map B S hS g)
@@ -300,8 +302,8 @@ Over the terminal object of the site the fibre product is a product, so this is
 `CategoryTheory.OverShriek.isRepresentable_relocalizeRestrict_iff`. -/
 theorem isRepresentable_baseChangeSiteFunctor_obj_iff (T : BigFppfOver B S hS) :
     ((baseChangeSiteFunctor f).obj T).IsRepresentable ↔
-      ((OverShriek.relocalizeRestrict T.hom).obj X).IsRepresentable := by
-  rw [OverShriek.isRepresentable_relocalizeRestrict_iff]
+      ((CategoryTheory.OverShriek.relocalizeRestrict T.hom).obj X).IsRepresentable := by
+  rw [CategoryTheory.OverShriek.isRepresentable_relocalizeRestrict_iff]
   constructor
   · intro h
     exact isRepresentable_of_natIso _ (baseChangeSiteFunctorObjIsoProd B S hS f T)
@@ -354,7 +356,7 @@ identified with `Spec(𝒪_{S, s})` over `S`, the base changes `X ×_S U` over t
 neighbourhoods `U` of `s` form a limit situation whose limit is `X ×_S T`. -/
 noncomputable def affineNhdsDescentSituation (s : S) (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompact B S hS f) (hqs : IsQuasiSeparated B S hS f)
-    (T : BigFppfOver B S hS) (e : T.left.obj ≅ Spec (S.presheaf.stalk s))
+    (T : BigFppfOver B S hS) (e : T.left.obj ≅ AlgebraicGeometry.Spec (S.presheaf.stalk s))
     (he : B.inclusion.map T.hom = e.hom ≫ S.fromSpecStalk s) :
     DescentSituation B S hS B.contains_terminal (Scheme.AffineNhds S s) where
   system := affineNhdsSiteSystem B S hS s ⋙ baseChangeSiteFunctor f
@@ -431,7 +433,7 @@ theorem isRepresentable_of_isRepresentable_baseChange_specStalk
     (hqs : IsQuasiSeparated B S hS f)
     (hloc : ∀ p : FieldValuedPoint B S hS X,
       ∃ (T : BigFppfOver B S hS) (e : T.left.obj ≅
-          Spec (S.presheaf.stalk (p.toBase (IsLocalRing.closedPoint p.carrier)))),
+          AlgebraicGeometry.Spec (S.presheaf.stalk (p.toBase (IsLocalRing.closedPoint p.carrier)))),
         B.inclusion.map T.hom =
             e.hom ≫ S.fromSpecStalk (p.toBase (IsLocalRing.closedPoint p.carrier)) ∧
           ((baseChangeSiteFunctor f).obj T).IsRepresentable) :
@@ -451,12 +453,12 @@ theorem isRepresentable_of_isRepresentable_baseChange_specStalk
     have hle := range_baseChangeSiteFunctor_le_schematicLocus B S hS f hX
       (affineNhdsSiteObject B S hS _ U)
       (isOpenImmersion_yonedaStructure_affineNhdsSiteObject B S hS _ U) hU
-    have hfac : (Spec.map (Scheme.stalkClosedPointTo p.toBase) ≫
+    have hfac : (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo p.toBase) ≫
         U.opens.fromSpecStalkOfMem _ U.property.2) ≫ U.opens.ι = p.toBase := by
-      rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι]
-      exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk p.toBase
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
+      exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk p.toBase
     let k : p.siteObject ⟶ affineNhdsSiteObject B S hS _ U :=
-      Over.homMk (ObjectProperty.homMk (Spec.map (Scheme.stalkClosedPointTo p.toBase) ≫
+      Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo p.toBase) ≫
         U.opens.fromSpecStalkOfMem _ U.property.2)) (by
           apply ObjectProperty.hom_ext
           exact hfac)
@@ -482,10 +484,10 @@ theorem isRepresentable_of_isRepresentable_relocalizeRestrict_specStalk
     (hqs : IsQuasiSeparated B S hS f)
     (hloc : ∀ p : FieldValuedPoint B S hS X,
       ∃ (T : BigFppfOver B S hS) (e : T.left.obj ≅
-          Spec (S.presheaf.stalk (p.toBase (IsLocalRing.closedPoint p.carrier)))),
+          AlgebraicGeometry.Spec (S.presheaf.stalk (p.toBase (IsLocalRing.closedPoint p.carrier)))),
         B.inclusion.map T.hom =
             e.hom ≫ S.fromSpecStalk (p.toBase (IsLocalRing.closedPoint p.carrier)) ∧
-          ((OverShriek.relocalizeRestrict T.hom).obj X).IsRepresentable) :
+          ((CategoryTheory.OverShriek.relocalizeRestrict T.hom).obj X).IsRepresentable) :
     X.IsRepresentable :=
   isRepresentable_of_isRepresentable_baseChange_specStalk B S hS f hX hqc hqs
     (fun p => by
@@ -526,7 +528,7 @@ theorem isRepresentable_of_isRepresentable_relocalizeRestrict_specStalkSiteObjec
     (hX : IsAlgebraicSpace B S hS X) (hqc : IsQuasiCompact B S hS f)
     (hqs : IsQuasiSeparated B S hS f)
     (hloc : ∀ p : FieldValuedPoint B S hS X,
-      ((OverShriek.relocalizeRestrict (specStalkSiteObject B S hS
+      ((CategoryTheory.OverShriek.relocalizeRestrict (specStalkSiteObject B S hS
         (p.toBase (IsLocalRing.closedPoint p.carrier))).hom).obj X).IsRepresentable) :
     X.IsRepresentable :=
   isRepresentable_of_isRepresentable_baseChange_specStalkSiteObject B S hS f hX hqc hqs
@@ -539,3 +541,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

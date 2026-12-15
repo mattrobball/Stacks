@@ -83,7 +83,7 @@ theorem localizedChernClassOfIsZero_regularImmersionStructureSheafSituation {t :
         (mem_range_strictTransformToFibreAtInfinity sX i)
         (exists_isFiniteLocallyFreeOfRankLT_of_isZero _
           (isZero_derivedPullback_strictTransform_lineToBlowupAtInfinity sX i) ht) := by
-  have := perfect_of_isRegularImmersion i hreg.isRegularImmersion
+  have := AlgebraicGeometry.perfect_of_isRegularImmersion i hreg.isRegularImmersion
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   rw [← localizedChern_pushforwardStructureSheafSituation C sX i hX ht]
   exact (LocalizedSituation.modificationChernClass_eq_localizedChern

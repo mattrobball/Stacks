@@ -44,10 +44,12 @@ the inverse is the descent of a lift along it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory MonObj
 open scoped TensorProduct
 
 namespace Bimod
+open scoped _root_.Bimod
 
 universe u
 
@@ -256,3 +258,4 @@ public theorem tensorHomEquiv_apply {A B : Mon (ModuleCat.{u} R)}
   rfl
 
 end Bimod
+end Stacks

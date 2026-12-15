@@ -20,6 +20,7 @@ maps are the hom groups and the compositions on the nose.
   `preadditiveCoyoneda.obj (op A) ≅ homAddCommGrpFunctor A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -89,3 +90,4 @@ theorem preadditiveCoyonedaIsoHomAddCommGrpFunctor_hom_app_hom_apply (A X : C) (
 end CategoryTheory
 
 end
+end Stacks

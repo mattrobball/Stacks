@@ -67,11 +67,12 @@ integrality of `𝒪_X ⟶ 𝒜₀`, which follows from its finiteness (Stacks 0
 * [Stacks Project, Tag 00GK](https://stacks.math.columbia.edu/tag/00GK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u m
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
@@ -193,3 +194,4 @@ theorem tfae_finiteType_and_isProper_π :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

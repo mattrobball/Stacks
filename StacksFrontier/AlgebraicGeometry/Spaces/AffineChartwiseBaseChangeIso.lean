@@ -19,8 +19,8 @@ isomorphism: if `e : K₁ ≅ K₂` and `e' : K₁' ≅ K₂'` carry `φ₁` to 
   `AlgebraicGeometry.Space.affineChartwiseBaseChange_iff_of_iso`.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -93,86 +93,86 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Affine
 
-variable {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {U V U' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V')] in
 /-- **The map of condition (2) of Stacks 0DJ8 on an affine square is invariant under
 isomorphism**: for `e : K₁ ≅ K₂`, `e' : K₁' ≅ K₂'` carrying `φ₁` to `φ₂`, the composite of
 Stacks 065Z with the map induced by `φ₁` is invertible exactly when the one for `φ₂` is. -/
-theorem isIso_representedAffineSectionsBaseChangeComp_iff_of_iso
-    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-      ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩))}
-    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-      ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩))}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedAffineSectionsBaseChangeComp_iff_of_iso
+    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+      ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩))}
+    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+      ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩))}
     (e : K₁ ≅ K₂) (e' : K₁' ≅ K₂')
-    (φ₁ : (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj K₁ ⟶ K₁')
-    (φ₂ : (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj K₂ ⟶ K₂')
+    (φ₁ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj K₁ ⟶ K₁')
+    (φ₂ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj K₂ ⟶ K₂')
     (h : φ₁ ≫ e'.hom =
-      (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).map e.hom ≫ φ₂) :
-    IsIso (representedAffineSectionsBaseChangeComp B S hS f₀ g₀ f₀' g₀' w₀ K₁ K₁' φ₁) ↔
-      IsIso (representedAffineSectionsBaseChangeComp B S hS f₀ g₀ f₀' g₀' w₀ K₂ K₂' φ₂) := by
-  unfold representedAffineSectionsBaseChangeComp representedAffineSectionsBaseChangeMap
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).map e.hom ≫ φ₂) :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedAffineSectionsBaseChangeComp B S hS f₀ g₀ f₀' g₀' w₀ K₁ K₁' φ₁) ↔
+      IsIso (Stacks.AlgebraicGeometry.Space.representedAffineSectionsBaseChangeComp B S hS f₀ g₀ f₀' g₀' w₀ K₂ K₂' φ₂) := by
+  unfold Stacks.AlgebraicGeometry.Space.representedAffineSectionsBaseChangeComp Stacks.AlgebraicGeometry.Space.representedAffineSectionsBaseChangeMap
   exact Stacks.Generic.isIso_comp_transpose_iff_of_iso
-    (representedAffineDerivedAdjunction B S hS U) (representedAffineDerivedAdjunction B S hS U')
-    (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀'))
-    (representedAffineDerivedExtension B S hS g₀').functor
-    (representedAffineToposDerivedBaseChangeIso B S hS g₀') _ _
-    (RingTheory.TorIndependence.ringHomSquareComparison
-      (representedAffineCommRingCatHom B S hS f₀).hom
-      (representedAffineCommRingCatHom B S hS g₀).hom
-      (representedAffineCommRingCatHom B S hS g₀').hom
-      (representedAffineCommRingCatHom B S hS f₀').hom
-      ((representedAffineRingHom_square B S hS f₀ g₀ f₀' g₀' w₀).trans
-        (representedAffineRingHom_comp B S hS f₀' g₀))) e e' φ₁ φ₂ h
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAdjunction B S hS U) (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAdjunction B S hS U')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀'))
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀').functor
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀') _ _
+    (Stacks.RingTheory.TorIndependence.ringHomSquareComparison
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS f₀).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀').hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS f₀').hom
+      ((Stacks.AlgebraicGeometry.Space.representedAffineRingHom_square B S hS f₀ g₀ f₀' g₀' w₀).trans
+        (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS f₀' g₀))) e e' φ₁ φ₂ h
 
 end Affine
 
 section Condition
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X)
 
 /-- **Condition (2) of Stacks 0DKG transfers along isomorphisms** of `(K, K', φ)`. -/
-theorem AffineChartwiseBaseChange.of_iso (w : g' ≫ f = f' ≫ g)
-    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange.of_iso (w : g' ≫ f = f' ≫ g)
+    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
+    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
     (e : K₁ ≅ K₂) (e' : K₁' ≅ K₂')
-    (φ₁ : (smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
-    (φ₂ : (smallEtaleDerivedModulePullback B S hS g').obj K₂ ⟶ K₂')
-    (h : φ₁ ≫ e'.hom = (smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₂)
-    (h₁ : AffineChartwiseBaseChange B S hS f g f' g' w K₁ K₁' φ₁) :
-    AffineChartwiseBaseChange B S hS f g f' g' w K₂ K₂' φ₂ := by
+    (φ₁ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
+    (φ₂ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K₂ ⟶ K₂')
+    (h : φ₁ ≫ e'.hom = (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₂)
+    (h₁ : Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w K₁ K₁' φ₁) :
+    Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w K₂ K₂' φ₂ := by
   refine ⟨fun U V V' U' _ _ _ _ a b c a' f₀ g₀ f₀' g₀' w₀ ha hb hc hpb h₁' h₂' h₃' ha' => ?_⟩
   have hc₀ := Stacks.Generic.three_trans_map_naturality
-    (smallEtaleDerivedModulePullback B S hS g') (smallEtaleDerivedModulePullback B S hS a')
-    (smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₀') a).hom
-    (smallEtaleDerivedModulePullbackCongr B S hS ha').hom
-    (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv e.hom e'.hom φ₁ φ₂ h
-  exact (isIso_representedAffineSectionsBaseChangeComp_iff_of_iso f₀ g₀ f₀' g₀' w₀
-    ((smallEtaleDerivedModulePullback B S hS a).mapIso e)
-    ((smallEtaleDerivedModulePullback B S hS a').mapIso e') _ _ hc₀).mp
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') a).hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS ha').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv e.hom e'.hom φ₁ φ₂ h
+  exact (Stacks.AlgebraicGeometry.Space.isIso_representedAffineSectionsBaseChangeComp_iff_of_iso f₀ g₀ f₀' g₀' w₀
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).mapIso e)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').mapIso e') _ _ hc₀).mp
     (h₁.isIso U V V' U' a b c a' f₀ g₀ f₀' g₀' w₀ ha hb hc hpb h₁' h₂' h₃' ha')
 
 /-- **Condition (2) of Stacks 0DKG is invariant under isomorphisms** of `(K, K', φ)`. -/
-theorem affineChartwiseBaseChange_iff_of_iso (w : g' ≫ f = f' ≫ g)
-    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
+theorem _root_.Stacks.AlgebraicGeometry.Space.affineChartwiseBaseChange_iff_of_iso (w : g' ≫ f = f' ≫ g)
+    {K₁ K₂ : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
+    {K₁' K₂' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
     (e : K₁ ≅ K₂) (e' : K₁' ≅ K₂')
-    (φ₁ : (smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
-    (φ₂ : (smallEtaleDerivedModulePullback B S hS g').obj K₂ ⟶ K₂')
-    (h : φ₁ ≫ e'.hom = (smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₂) :
-    AffineChartwiseBaseChange B S hS f g f' g' w K₁ K₁' φ₁ ↔
-      AffineChartwiseBaseChange B S hS f g f' g' w K₂ K₂' φ₂ := by
-  refine ⟨AffineChartwiseBaseChange.of_iso f g f' g' w e e' φ₁ φ₂ h,
-    AffineChartwiseBaseChange.of_iso f g f' g' w e.symm e'.symm φ₂ φ₁ ?_⟩
+    (φ₁ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
+    (φ₂ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K₂ ⟶ K₂')
+    (h : φ₁ ≫ e'.hom = (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₂) :
+    Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w K₁ K₁' φ₁ ↔
+      Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w K₂ K₂' φ₂ := by
+  refine ⟨Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange.of_iso f g f' g' w e e' φ₁ φ₂ h,
+    Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange.of_iso f g f' g' w e.symm e'.symm φ₂ φ₁ ?_⟩
   rw [Iso.symm_hom, Iso.symm_hom, Iso.comp_inv_eq, Category.assoc, h, ← Functor.map_comp_assoc,
     Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
 

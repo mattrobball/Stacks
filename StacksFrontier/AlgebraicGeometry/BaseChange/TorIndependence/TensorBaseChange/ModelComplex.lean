@@ -22,12 +22,14 @@ computed.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' A' R₀ : Type u}
   [CommRing R] [CommRing A] [CommRing R'] [CommRing A'] [CommRing R₀]
@@ -226,3 +228,4 @@ def modelMap (M : CochainComplex (ModuleCat.{u} A) ℤ) :
 end Complex
 
 end RingTheory.TorIndependence
+end Stacks

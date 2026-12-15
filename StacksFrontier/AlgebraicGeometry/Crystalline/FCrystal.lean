@@ -176,9 +176,10 @@ morphisms in a preadditive category.  The source's `V ∘ F_E` is the diagrammat
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe t u
 
@@ -391,7 +392,7 @@ structure IsFiniteLocallyFreeQuasicoherentCrystal {S : GlobalCrystallineSituatio
     (M : SheafOfModules.{u} (crystallineStructureSheaf S)) : Prop where
   /-- The module is quasi-coherent, which is what it is for it to be a crystal in quasi-coherent
   modules. -/
-  isQuasicoherentOnSite : M.IsQuasicoherentOnSite
+  isQuasicoherentOnSite : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)
   /-- The module is finite locally free. -/
   isFiniteLocallyFree : SheafOfModules.IsFiniteLocallyFreeOnSite M
 
@@ -423,8 +424,8 @@ noncomputable def crystallineFrobeniusInverseImageIso :
     (crystallineFrobenius T).inverseImage ≅
       (frobeniusChangeBase T).sheafPushforwardContinuous (Type (u + 1))
         (topology T.global) (topology T.global) :=
-  (frobeniusChangeBase T).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) (topology T.global) (topology T.global)
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (frobeniusChangeBase T)
+    (Type (u + 1)) (topology T.global) (topology T.global))
 
 /-- **The Frobenius pullback `(F_X)_cris^*` of sheaves of `𝒪_{X/S}`-modules.**  It is the pullback
 of sheaves of modules along the Frobenius endofunctor of the big crystalline category, that is,
@@ -480,3 +481,4 @@ def FCrystal.Nondegenerate {T : FCrystalSituation.{u}} (E : FCrystal T) : Prop :
 end Crystalline
 
 end
+end Stacks

@@ -29,7 +29,9 @@ direct images, which are concrete, enter.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 variable {Ai Aj AX Ci Cj CX : Type*} [Category* Ai] [Category* Aj] [Category* AX]
   [Category* Ci] [Category* Cj] [Category* CX]
@@ -58,11 +60,11 @@ theorem unitCharacterized_transport
     (H : Ci) :
     βT H ≫ Fj.map (Λ' H) ≫ τj.app (Pi'.obj H) = Λ (Fi.obj H) ≫ Rj.map (βP H) := by
   apply (adjT.homEquiv _ _).injective
-  simp only [homEquiv_unit, Functor.map_comp]
+  simp only [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Functor.map_comp]
   have h₁ := τT.naturality (Λ' H)
   have h₂ := c.naturality (βP H)
-  simp only [Functor.comp_map] at h₁ h₂
-  rw [reassoc_of% hβT, ← reassoc_of% h₁, ← Fi.map_comp_assoc, hΛ', Fi.map_comp, Category.assoc,
+  simp only [CategoryTheory.Functor.comp_map] at h₁ h₂
+  rw [reassoc_of% hβT, ← reassoc_of% h₁, ← Fi.map_comp_assoc, hΛ', Fi.map_comp, CategoryTheory.Category.assoc,
     hc, ← reassoc_of% hβP, h₂, reassoc_of% hΛ]
 
 section CompositionIso
@@ -77,12 +79,13 @@ unit of `F₀₁ ⊣ G₁₀`, followed by `G₁₀` applied to the unit of `F�
 `F₁₂ F₀₁ ≅ F₀₂`, is the unit of `F₀₂ ⊣ G₂₀` followed by the comparison of the right adjoints. -/
 theorem unit_comp_map_leftAdjointCompIso_hom (e : G₂₁ ⋙ G₁₀ ≅ G₂₀) (X : C₀) :
     adj₀₁.unit.app X ≫ G₁₀.map (adj₁₂.unit.app (F₀₁.obj X) ≫
-        G₂₁.map ((leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e).hom.app X)) =
+        G₂₁.map ((CategoryTheory.Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e).hom.app X)) =
       adj₀₂.unit.app X ≫ e.inv.app (F₀₂.obj X) := by
-  rw [unit_conjugateEquiv_symm adj₀₂ (adj₀₁.comp adj₁₂) e.inv X, comp_unit_app]
-  simp only [Functor.comp_map, Functor.map_comp, Category.assoc]
+  rw [CategoryTheory.unit_conjugateEquiv_symm adj₀₂ (adj₀₁.comp adj₁₂) e.inv X, CategoryTheory.Adjunction.comp_unit_app]
+  simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rfl
 
 end CompositionIso
 
 end CategoryTheory.Adjunction
+end Stacks

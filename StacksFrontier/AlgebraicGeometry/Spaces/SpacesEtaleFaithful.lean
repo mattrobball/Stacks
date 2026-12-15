@@ -35,15 +35,17 @@ setting of Stacks 05ZH.
 * [Stacks Project, Tag 05ZH](https://stacks.math.columbia.edu/tag/05ZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -75,7 +77,7 @@ private theorem isOpenImmersion_of_isPullback_presheaf
     IsOpenImmersion B S hS snd :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sq hf
 
 /-- Let `v : 𝒱 ⟶ 𝒴` be étale, let `α, β : 𝒱' ⟶ 𝒱` be two morphisms over `𝒴`, and let `p : 𝒲 ⟶ 𝒱'`
@@ -97,7 +99,7 @@ theorem eq_of_isSurjective_of_isEtale (h𝒴 : IsAlgebraicSpace B S hS 𝒴)
       pullback.fst (pullback.diagonal v) (pullback.lift α β hv') := by
     simpa [pullback.lift_snd] using (congrArg (· ≫ pullback.snd v v) hsq.w).symm
   have hE : IsAlgebraicSpace B S hS
-      (pullback (pullback.diagonal v) (pullback.lift α β hv')) :=
+      (Limits.pullback (pullback.diagonal v) (pullback.lift α β hv')) :=
     isAlgebraicSpace_pullback B S hS _ _ h𝒱 h𝒱'
       (isAlgebraicSpace_pullback B S hS v v h𝒱 h𝒱 h𝒴)
   have hincl : IsOpenImmersion B S hS
@@ -160,3 +162,4 @@ theorem faithful_spacesBaseChange_of_isIntegralHom_of_universallyInjective (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

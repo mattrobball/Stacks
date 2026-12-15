@@ -26,9 +26,11 @@ tensor powers of `F E` for any object `D'` with `F E' ≅ D'`, and the products
   `F(E_1^{⊗ n_1} ⊗ ⋯ ⊗ E_r^{⊗ n_r}) ≅ (F E_1)^{⊗ n_1} ⊗' ⋯ ⊗' (F E_r)^{⊗ n_r}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] (T : C ⥤ C ⥤ C) (one : C)
   (T' : D ⥤ D ⥤ D) (one' : D)
@@ -37,8 +39,8 @@ variable {C D : Type*} [Category* C] [Category* D] (T : C ⥤ C ⥤ C) (one : C)
 ones**: for families `f`, `g` indexed by `ι` with `f i ≅ g i`, the tensor products of the lists
 `l.map f` and `l.map g` are isomorphic. -/
 def tensorListCongrIso {ι : Type*} {f g : ι → D} (e : ∀ i, f i ≅ g i) :
-    ∀ l : List ι, T'.tensorList one' (l.map f) ≅ T'.tensorList one' (l.map g)
-  | [] => Iso.refl _
+    ∀ l : List ι, (tensorList T' one' (l.map f)) ≅ (tensorList T' one' (l.map g))
+  | [] => CategoryTheory.Iso.refl _
   | [i] => e i
   | i :: j :: l =>
       (T'.mapIso (e i)).app _ ≪≫ (T'.obj (g i)).mapIso (tensorListCongrIso e (j :: l))
@@ -50,9 +52,9 @@ tensor product of the list of images**: `F(A₁ ⊗ ⋯ ⊗ A_r) ≅ F A₁ ⊗'
 def tensorListMapIso (F : C ⥤ D)
     (μ : ∀ A B, F.obj ((T.obj A).obj B) ≅ (T'.obj (F.obj A)).obj (F.obj B))
     (ε : F.obj one ≅ one') :
-    ∀ l : List C, F.obj (T.tensorList one l) ≅ T'.tensorList one' (l.map F.obj)
+    ∀ l : List C, F.obj ((tensorList T one l)) ≅ (tensorList T' one' (l.map F.obj))
   | [] => ε
-  | [_] => Iso.refl _
+  | [_] => CategoryTheory.Iso.refl _
   | A :: A' :: l => μ A _ ≪≫ (T'.obj (F.obj A)).mapIso (tensorListMapIso F μ ε (A' :: l))
 
 /-- **A functor compatible with the tensor products carries integer tensor powers to integer
@@ -61,15 +63,15 @@ the chosen dual `E'` and those of `F E` with any object `D'` isomorphic to `F E'
 def intTensorPowMapIso (F : C ⥤ D)
     (μ : ∀ A B, F.obj ((T.obj A).obj B) ≅ (T'.obj (F.obj A)).obj (F.obj B))
     (ε : F.obj one ≅ one') (E E' : C) (D' : D) (eD : F.obj E' ≅ D') :
-    ∀ n : ℤ, F.obj (T.intTensorPow one E E' n) ≅ T'.intTensorPow one' (F.obj E) D' n
+    ∀ n : ℤ, F.obj ((intTensorPow T one E E' n)) ≅ (intTensorPow T' one' (F.obj E) D' n)
   | .ofNat n =>
-      tensorListMapIso F μ ε (List.replicate n E) ≪≫ eqToIso (by rw [List.map_replicate]; rfl)
+      tensorListMapIso F μ ε (List.replicate n E) ≪≫ CategoryTheory.eqToIso (by rw [List.map_replicate]; rfl)
   | .negSucc n =>
       tensorListMapIso F μ ε (List.replicate (n + 1) E') ≪≫
-        eqToIso (by rw [List.map_replicate, List.map_replicate]) ≪≫
+        CategoryTheory.eqToIso (by rw [List.map_replicate, List.map_replicate]) ≪≫
         tensorListCongrIso T' one' (f := fun _ : Unit => F.obj E') (g := fun _ => D')
           (fun _ => eD) (List.replicate (n + 1) ()) ≪≫
-        eqToIso (by rw [List.map_replicate]; rfl)
+        CategoryTheory.eqToIso (by rw [List.map_replicate]; rfl)
 
 /-- **A functor compatible with the tensor products carries the products of integer tensor
 powers to the corresponding products**:
@@ -79,13 +81,14 @@ def multiTensorPowMapIso (F : C ⥤ D)
     (μ : ∀ A B, F.obj ((T.obj A).obj B) ≅ (T'.obj (F.obj A)).obj (F.obj B))
     (ε : F.obj one ≅ one') {r : ℕ} (E E' : Fin r → C) (D' : Fin r → D)
     (eD : ∀ j, F.obj (E' j) ≅ D' j) (n : Fin r → ℤ) :
-    F.obj (T.multiTensorPow one E E' n) ≅ T'.multiTensorPow one' (fun j => F.obj (E j)) D' n :=
+    F.obj ((multiTensorPow T one E E' n)) ≅ (multiTensorPow T' one' (fun j => F.obj (E j)) D' n) :=
   tensorListMapIso F μ ε _ ≪≫
-    eqToIso (by rw [List.map_ofFn, List.ofFn_eq_map]; rfl) ≪≫
+    CategoryTheory.eqToIso (by rw [List.map_ofFn, List.ofFn_eq_map]; rfl) ≪≫
     tensorListCongrIso T' one' (fun j => intTensorPowMapIso F μ ε (E j) (E' j) (D' j) (eD j) (n j))
       (List.finRange r) ≪≫
-    eqToIso (by rw [multiTensorPow, List.ofFn_eq_map])
+    CategoryTheory.eqToIso (by rw [multiTensorPow, List.ofFn_eq_map])
 
 end CategoryTheory.Functor
 
 end
+end Stacks

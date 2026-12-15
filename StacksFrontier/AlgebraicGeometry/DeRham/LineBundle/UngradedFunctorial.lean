@@ -220,12 +220,12 @@ end Stacks.GradedAlgebra
 namespace SheafOfModules.GradedAlgebra.UnitalHom
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-  {A B : SheafOfModules.GradedAlgebra.{w, a} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{w, a} R}
 
 /-- A unital homomorphism of sheaves of graded algebras, read on the underlying graded algebras
 of presheaves of modules: the degreewise morphisms, the multiplicativity and the unit law are
 the same data, only the sheaf conditions on the pieces being forgotten. -/
-def toPresheafUnitalHom (ψ : UnitalHom A B) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
     Stacks.GradedAlgebra.UnitalHom A.toPresheafGradedAlgebra B.toPresheafGradedAlgebra where
   app n := (ψ.app n).val
   map_mul := ψ.map_mul
@@ -234,23 +234,23 @@ def toPresheafUnitalHom (ψ : UnitalHom A B) :
 /-- In each degree, the presheaf-level homomorphism is the underlying morphism of presheaves of
 the sheaf-level one. -/
 @[simp]
-lemma toPresheafUnitalHom_app (ψ : UnitalHom A B) (n : ℤ) :
-    (toPresheafUnitalHom ψ).app n = (ψ.app n).val := rfl
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom_app (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom ψ).app n = (ψ.app n).val := rfl
 
 /-- The identity of a sheaf of graded algebras is read as the identity of its underlying graded
 algebra of presheaves. -/
 @[simp]
-lemma toPresheafUnitalHom_id :
-    toPresheafUnitalHom (UnitalHom.id A) =
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom_id :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id A) =
       Stacks.GradedAlgebra.UnitalHom.id A.toPresheafGradedAlgebra := rfl
 
 /-- A composite of unital homomorphisms of sheaves of graded algebras is read as the composite
 of the underlying homomorphisms of presheaves. -/
 @[simp]
-lemma toPresheafUnitalHom_comp {D : SheafOfModules.GradedAlgebra.{w, a} R} (ψ : UnitalHom A B)
-    (χ : UnitalHom B D) :
-    toPresheafUnitalHom (ψ.comp χ) =
-      (toPresheafUnitalHom ψ).comp (toPresheafUnitalHom χ) := rfl
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom_comp {D : Stacks.SheafOfModules.GradedAlgebra.{w, a} R} (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B)
+    (χ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom B D) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom (ψ.comp χ) =
+      (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom ψ).comp (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafUnitalHom χ) := rfl
 
 end SheafOfModules.GradedAlgebra.UnitalHom
 

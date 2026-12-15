@@ -35,7 +35,7 @@ universe u
 /-- **The exterior powers of the Kähler differentials of a map of commutative rings
 `φ : R ⟶ B`, in its two spellings** `CommRingCat.KaehlerDifferential φ` and `Ω[B⁄R]`: the same
 module, and this is the identity between them. -/
-def CommRingCat.KaehlerDifferential.exteriorPowerEquiv {R B : CommRingCat.{u}} (φ : R ⟶ B)
+def _root_.Stacks.CommRingCat.KaehlerDifferential.exteriorPowerEquiv {R B : CommRingCat.{u}} (φ : R ⟶ B)
     (p : ℕ) :
     letI := φ.hom.toAlgebra
     ⋀[B]^p (CommRingCat.KaehlerDifferential φ) ≃ₗ[B] ⋀[B]^p Ω[B⁄R] :=
@@ -74,7 +74,7 @@ abbrev ΩA : ModuleCat.{u} c.A := CommRingCat.KaehlerDifferential (D.f.appLE c.V
 
 /-- **The relative forms of `X` over `U`, as Kähler forms** `⋀^p Ω[Γ(X, U)⁄Γ(S, V)]`. -/
 abbrev formsX (p : ℕ) :
-    ModuleCat.of c.A Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) ≅
+    ModuleCat.of c.A Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) ≅
       ModuleCat.of c.A (⋀[c.A]^p c.ΩA) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso D.f c.U.property c.V.property c.le p
 

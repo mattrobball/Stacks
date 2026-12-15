@@ -38,13 +38,14 @@ zero (Stacks 0DGP for the coarsening `ε_X`), and objects with good cohomology, 
 under `Lε_X^*`, are derived limits of their truncation towers (Stacks 0D6P).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtaleRingedHom_isContinuous
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtale_hasLeftDerivedFunctor
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtale_pullbackTopos_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
@@ -68,7 +69,7 @@ abbrev epsilonHom :
 
 /-- Sheaves of modules on the big étale ringed site of an algebraic space have enough
 injectives. -/
-theorem _root_.AlgebraicGeometry.BigEtaleSpaceSite.enoughInjectives_modules (X' : E.Spaces) :
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.enoughInjectives_modules (X' : E.Spaces) :
     EnoughInjectives (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (E.bigEtaleRingedSite X')).O)) :=
   Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{u + 1, u + 1, u + 1, u + 1} _
@@ -112,12 +113,12 @@ theorem isZero_moduleCohomology_of_isZero {C : Type*} [Category C] {J : Grothend
     {O : Sheaf J RingCat} [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat]
     [EnoughInjectives (SheafOfModules O)] {F : SheafOfModules O} (hF : IsZero F) (U : C) (p : ℕ)
     (hp : 0 < p) : IsZero (Stacks.Cohomology.moduleCohomology O U p F) := by
-  have hEv : (SheafOfModules.evaluation O (.op U)).Additive := by
-    dsimp [SheafOfModules.evaluation]; infer_instance
+  have hEv : (_root_.SheafOfModules.evaluation O (.op U)).Additive := by
+    dsimp [_root_.SheafOfModules.evaluation]; infer_instance
   have := hF.injective
   obtain ⟨p, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
   unfold Stacks.Cohomology.moduleCohomology
-  exact Functor.isZero_rightDerived_obj_injective_succ (SheafOfModules.evaluation O (.op U)) p F
+  exact Functor.isZero_rightDerived_obj_injective_succ (_root_.SheafOfModules.evaluation O (.op U)) p F
 
 /-- The derived category of modules on the big étale site of `X` has countable products. -/
 theorem hasProductsOfShape_derivedCategory_bigEtaleModules :
@@ -153,7 +154,7 @@ theorem isDerivedLimit_truncGETower_of_homologyIn_good (B : Set (Over X))
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
         (E.bigEtaleRingedSite (etaleSpace T E h X))).O)))
     (hM : HomologyIn (FppfToBigEtaleGood T E h X B) M) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{u + 1}
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
           (E.bigEtaleRingedSite (etaleSpace T E h X))).O)) M) M :=
@@ -174,7 +175,7 @@ theorem isDerivedLimit_truncGETower_derivedPullback_of_homologyIn_good (B : Set 
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
         (E.bigEtaleRingedSite (etaleSpace T E h X))).O)))
     (hM : HomologyIn (FppfToBigEtaleGood T E h X B) M) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{u + 1}
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X)).O))
         ((derivedPullback (epsilonHom T E h X)).obj M))
@@ -287,3 +288,4 @@ theorem isIso_fppfToBigEtale_derivedAdjunction_unit_app (B : Set (Over X))
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

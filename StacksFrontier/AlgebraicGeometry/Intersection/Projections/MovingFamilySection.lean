@@ -52,9 +52,10 @@ and needs no identification of the scheme-theoretic fibre with `𝐏(V)`.
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -242,3 +243,4 @@ public theorem mem_image_ambLine_of_movingFibre_nonempty (lam : movingLine k V L
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

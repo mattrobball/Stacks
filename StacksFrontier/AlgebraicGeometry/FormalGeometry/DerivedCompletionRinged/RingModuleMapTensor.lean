@@ -53,14 +53,16 @@ and `F ⊗ η` carries `x ⊗ 1` to `x ⊗ φ(1) = x ⊗ 1`.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.FlatNeighbourhood (RestrictedRingModule tensorUnitMap tensorUnitComplexMap)
 
@@ -133,7 +135,7 @@ theorem rowComplexMapRight_ringModuleMap
         (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
             (RestrictedRingModule.{u, u, u} φ))
-          (@Functor.flip_obj_additive _ _ _ _ _ _ _ _
+          (@CategoryTheory.Functor.flip_obj_additive _ _ _ _ _ _ _ _
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
             (Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} X.O)
             (RestrictedRingModule.{u, u, u} φ))) ℤ (ComplexShape.up ℤ) K) := by
@@ -157,7 +159,7 @@ def rowComplexMapRightArrowIso
         (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
             (RestrictedRingModule.{u, u, u} φ))
-          (@Functor.flip_obj_additive _ _ _ _ _ _ _ _
+          (@CategoryTheory.Functor.flip_obj_additive _ _ _ _ _ _ _ _
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
             (Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} X.O)
             (RestrictedRingModule.{u, u, u} φ))) ℤ (ComplexShape.up ℤ) K)) :=
@@ -232,7 +234,7 @@ theorem isIso_of_arrow_iso {𝒜 : Type*} [Category 𝒜] {f g : Arrow 𝒜} (e 
     (hg : IsIso g.hom) : IsIso f.hom :=
   ((MorphismProperty.isomorphisms 𝒜).arrow_iso_iff e).mpr hg
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 099H] read through `R𝑆heafHom(-, Y)`.** Let `φ : 𝒪 ⟶ 𝒪'` be flat and an
 isomorphism modulo an ideal sheaf `ℐ` (the pair `e`, `he`, as in [Stacks, Tag 099H]), and let
@@ -272,3 +274,4 @@ theorem isIso_derivedSheafHom_ringModuleMap_of_globalSections
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

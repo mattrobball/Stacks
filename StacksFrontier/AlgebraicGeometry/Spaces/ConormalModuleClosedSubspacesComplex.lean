@@ -63,15 +63,17 @@ is a different matter and is not proved; see the "What is not proved" section of
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS X.obj)
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
       (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS))
@@ -128,3 +130,4 @@ theorem conormalMap_comp_conormalMap_closedSubspaces_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

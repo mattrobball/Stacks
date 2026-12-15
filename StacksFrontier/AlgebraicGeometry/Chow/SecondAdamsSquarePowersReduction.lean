@@ -78,14 +78,16 @@ claims no tag; it records that four of the six fields of `SquarePowersData` are 
 * [Stacks Project, Tag 01CJ](https://stacks.math.columbia.edu/tag/01CJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.FiniteLocallyFree
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The three independent facts -/
 
@@ -101,7 +103,7 @@ read as identities of classes in `K₀(Vect(X))`:
 `AlgebraicGeometry.VectorBundleKZero.SquarePowersCore.toSquarePowersData` shows these three
 imply all six fields of `SquarePowersData`. The two symmetric relations of that predicate are
 redundant given the exterior ones, and the two finite-local-freeness fields are theorems. -/
-structure SquarePowersCore (X : Scheme.{u}) : Prop where
+structure SquarePowersCore (X : AlgebraicGeometry.Scheme.{u}) : Prop where
   /-- The class identity of the short exact sequence `0 → ⋀² ℰ → ℰ ⊗ ℰ → Sym² ℰ → 0`. -/
   classOf_tensorSelf : ∀ E : X.Modules,
     IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
@@ -129,7 +131,7 @@ structure SquarePowersCore (X : Scheme.{u}) : Prop where
 
 namespace SquarePowersCore
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Every symmetric class is a square minus an exterior class.**
 
@@ -192,3 +194,4 @@ end SquarePowersCore
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

@@ -40,9 +40,10 @@ chosen category of schemes below the cutoff by construction, so the bound is the
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,3 +84,4 @@ theorem exists_affineSpaceBundle_of_isQuasiAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

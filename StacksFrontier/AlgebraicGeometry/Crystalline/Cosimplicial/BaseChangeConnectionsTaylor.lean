@@ -36,6 +36,7 @@ over the box `K ≤ L` and the support of `L`.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,8 +48,8 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -63,7 +64,7 @@ variable {A : Type u} [CommRing A] {E : CosimplicialDPAlgebra.{u, u} A} {p : ℕ
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
 
@@ -127,7 +128,7 @@ def coordinateDifference (i : ι) : E.carrier 1 :=
 
 /-- The completed divided power monomials `ξ^{[K]}` of the coordinate differences. -/
 def taylorCoefficient (K : ι →₀ ℕ) : E.completedRing p 1 :=
-  AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+  AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
     (taylorMonomial (degreeOneDPRing (E := E)) (coordinateDifference x) K)
 
 omit [DecidableEq ι] in
@@ -140,7 +141,7 @@ theorem differential_taylorCoefficient (hξ : ∀ i, coordinateDifference x i �
     E.differential p 1 (taylorCoefficient (p := p) x K) =
       ∑ i ∈ K.support, taylorCoefficient (p := p) x (K - Finsupp.single i 1) •
         E.differential p 1
-          (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
             (coordinateDifference x i)) := by
   have h := dividedPowerDerivation_taylorMonomial
     (completedFormsDPDerivation p A (E.dividedPowers 1)) (xi := coordinateDifference x) hξ K
@@ -159,11 +160,11 @@ omit [DecidableEq ι] in
 /-- **The differential of `δ(x_i)`** is the differential of `σ(x_i)` minus the differential of the
 coordinate difference `ξ_i`. -/
 theorem differential_map_delta_eq (i : ι) :
-    E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+    E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
         (E.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (x i))) =
-      E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+      E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
           (E.map (CosimplicialDPAlgebra.coprojection 1) (x i))) -
-        E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+        E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
           (coordinateDifference x i)) := by
   rw [← differential_sub', ← map_sub, coordinateDifference, sub_sub_cancel]
 
@@ -172,10 +173,10 @@ the double complex. -/
 theorem tensorMap_tmul_differential_of (φ : ⦋0⦌ ⟶ ⦋1⦌) (z : V.carrier 0) (y : E.carrier 0) :
     V.tensorMap φ 1 (toCompletedTensor p (E.completedRing p 0) (E.forms p 1 0) (V.carrier 0)
         (z ⊗ₜ[E.completedRing p 0] E.differential p 0
-          (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p) (E.carrier 0) y))) =
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p) (E.carrier 0) y))) =
       toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1) (V.carrier 1)
         (V.map φ z ⊗ₜ[E.completedRing p 1] E.differential p 1
-          (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1) (E.map φ y))) := by
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1) (E.map φ y))) := by
   rw [V.tensorMap_of_tmul φ 1 z, E.formsMap_differential p φ]
   congr 3
 
@@ -234,12 +235,12 @@ variable (hθ : ∀ (K L : ι →₀ ℕ) (m : V.carrier 0), theta L (theta K m)
 
 /-- The coordinate differential `d σ(x_i)` of the degree `1`. -/
 abbrev sigmaDx (i : ι) : E.forms p 1 1 :=
-  E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+  E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
     (E.map (CosimplicialDPAlgebra.coprojection 1) (x i)))
 
 /-- The differential `d ξ_i` of a coordinate difference. -/
 abbrev xiDx (i : ι) : E.forms p 1 1 :=
-  E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+  E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
     (coordinateDifference x i))
 
 omit [DecidableEq ι] in
@@ -250,7 +251,7 @@ theorem smul_tensorMap_coprojection_expansion (c : E.completedRing p 1) (K : ι 
     c • V.tensorMap (CosimplicialDPAlgebra.coprojection 1) 1
         (∑ i ∈ t, toCompletedTensor p (E.completedRing p 0) (E.forms p 1 0) (V.carrier 0)
           ((-theta (Finsupp.single i 1) (theta K m)) ⊗ₜ[E.completedRing p 0]
-            E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+            E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
               (E.carrier 0) (x i)))) =
       ∑ i ∈ t, toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1) (V.carrier 1)
         ((c • V.map (CosimplicialDPAlgebra.coprojection 1)
@@ -265,12 +266,12 @@ theorem tensorMap_delta_expansion (m : V.carrier 0) (t : Finset ι) :
     V.tensorMap (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) 1
         (∑ i ∈ t, toCompletedTensor p (E.completedRing p 0) (E.forms p 1 0) (V.carrier 0)
           ((-theta (Finsupp.single i 1) m) ⊗ₜ[E.completedRing p 0]
-            E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+            E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
               (E.carrier 0) (x i)))) =
       ∑ i ∈ t, toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1) (V.carrier 1)
         (V.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (-theta (Finsupp.single i 1) m)
           ⊗ₜ[E.completedRing p 1] E.differential p 1
-            (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+            (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
               (E.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (x i)))) := by
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ => tensorMap_tmul_differential_of V _ _ _
@@ -284,7 +285,7 @@ theorem taylorSum_tmul_differential_delta (S : Finset (ι →₀ ℕ)) (m : V.ca
         ((∑ K ∈ S, taylorCoefficient (p := p) x K •
             V.map (CosimplicialDPAlgebra.coprojection 1)
               (theta K (-theta (Finsupp.single i 1) m))) ⊗ₜ[E.completedRing p 1]
-          E.differential p 1 (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+          E.differential p 1 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
             (E.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (x i)))) =
       ∑ K ∈ S, toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1) (V.carrier 1)
           ((taylorCoefficient (p := p) x K • V.map (CosimplicialDPAlgebra.coprojection 1)
@@ -315,7 +316,7 @@ theorem taylorDeriv_sum_val (hξ : ∀ i, coordinateDifference x i ∈ E.ideal 1
               xiDx (p := p) x i)).val n :=
   taylorDeriv_toCompletedTensor_val p n (taylorCoefficient (p := p) x)
     (E.differential p 1)
-    (fun i => AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+    (fun i => AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
       (coordinateDifference x i))
     (differential_taylorCoefficient x hξ)
     (fun K => V.map (CosimplicialDPAlgebra.coprojection 1) (theta K m)) L
@@ -346,7 +347,7 @@ include hθ in
 `ξ^{[K]}`, at the level `n`. -/
 theorem smul_tensorMap_coprojection_val (n : ℕ) (K : ι →₀ ℕ) (m : V.carrier 0) (t : Finset ι)
     (hexp : CompletedDeRham.IsLevelExpansionAt p (E.completedRing p 0) (E.forms p 1 0)
-      (fun i => E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+      (fun i => E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
         (E.carrier 0) (x i))) nabla (fun i m => -theta (Finsupp.single i 1) m) n t
       (theta K m)) :
     (taylorCoefficient (p := p) x K •
@@ -372,7 +373,7 @@ theorem taylorSum_tmul_differential_delta_val (n : ℕ) (S : Finset (ι →₀ �
     (toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1) (V.carrier 1)
         (V.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (-theta (Finsupp.single i 1) m)
           ⊗ₜ[E.completedRing p 1] E.differential p 1
-            (AdicCompletion.of (pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
+            (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 1) p) (E.carrier 1)
               (E.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) (x i))))).val n =
       (∑ K ∈ S, toCompletedTensor p (E.completedRing p 1) (E.forms p 1 1)
           (V.carrier 1) ((taylorCoefficient (p := p) x K •
@@ -404,7 +405,7 @@ the source's proof of [Stacks, Lemma 60.17.3, Tag 07JG], where `δ`, `σ` are th
 theorem baseChangeConnection_map_delta_of_taylor
     (hθ : ∀ (K L : ι →₀ ℕ) (m : V.carrier 0), theta L (theta K m) = theta (K + L) m)
     (hco : IsCoordinateExpansion p (E.completedRing p 0) (E.forms p 1 0)
-      (fun i => E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+      (fun i => E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
         (E.carrier 0) (x i))) nabla (fun i m => -theta (Finsupp.single i 1) m))
     (hfin : ∀ (m : V.carrier 0) (n : ℕ),
       {K | theta K m ∉ pPowSmul p (E.completedRing p 0) (V.carrier 0) n}.Finite)
@@ -441,13 +442,13 @@ theorem baseChangeConnection_map_delta_of_taylor
     omega
   have hexp : ∀ K : ι →₀ ℕ, CompletedDeRham.IsLevelExpansionAt p (E.completedRing p 0)
       (E.forms p 1 0)
-      (fun i => E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+      (fun i => E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
         (E.carrier 0) (x i))) nabla (fun i m => -theta (Finsupp.single i 1) m) n L.support
       (theta K m) := fun K =>
     isLevelExpansionAt_of_support_subset p _ _ _ hco (theta K m) n L.support fun i hi =>
       hsupp K i fun h => hi (by rw [hθ]; exact Submodule.neg_mem _ h)
   have hexp0 : CompletedDeRham.IsLevelExpansionAt p (E.completedRing p 0) (E.forms p 1 0)
-      (fun i => E.differential p 0 (AdicCompletion.of (pAdicIdeal (A := E.carrier 0) p)
+      (fun i => E.differential p 0 (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier 0) p)
         (E.carrier 0) (x i))) nabla (fun i m => -theta (Finsupp.single i 1) m) n L.support m :=
     isLevelExpansionAt_of_support_subset p _ _ _ hco m n L.support fun i hi =>
       hsupp 0 i fun h => hi (Submodule.neg_mem _ (by rwa [zero_add] at h))
@@ -475,3 +476,4 @@ end CosimplicialCompletedModule
 end Crystalline
 
 end
+end Stacks

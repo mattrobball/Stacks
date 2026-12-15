@@ -90,11 +90,12 @@ surjection has its second factor injective, which is the conclusion.
   target and of the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open Algebra TensorProduct
+open _root_.Algebra TensorProduct
 
 namespace NaiveCotangent
 
@@ -492,3 +493,4 @@ end AtPrime
 end NaiveCotangent
 
 end
+end Stacks

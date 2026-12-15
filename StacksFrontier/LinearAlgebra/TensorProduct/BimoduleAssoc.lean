@@ -44,6 +44,7 @@ and the outer tensor products then carry the structures obtained in the same two
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace TensorProduct
@@ -71,7 +72,7 @@ theorem smulCommClass_rightModule [Module R'' M] [SMulCommClass R R'' M] :
     SMulCommClass R'' S (M ⊗[R] N) where
   smul_comm r s x := by
     induction x with
-    | tmul m n => rw [rightModule_smul_tmul, smul_tmul', smul_tmul', rightModule_smul_tmul]
+    | tmul m n => rw [rightModule_smul_tmul, TensorProduct.smul_tmul', TensorProduct.smul_tmul', rightModule_smul_tmul]
     | add x y hx hy => rw [smul_add, smul_add, hx, hy, smul_add, smul_add]
 
 end RightModule
@@ -114,8 +115,8 @@ theorem smulCommClass_bimoduleAssoc_right : SMulCommClass A B (M ⊗[A] (N ⊗[B
 /-- The `A`-linear map `n ↦ n ⊗ p` from `N` to `N ⊗[B] P`. -/
 noncomputable def tmulRightA (p : P) : N →ₗ[A] N ⊗[B] P where
   toFun n := n ⊗ₜ p
-  map_add' n n' := add_tmul n n' p
-  map_smul' a n := (smul_tmul' (R := B) a n p).symm
+  map_add' n n' := TensorProduct.add_tmul n n' p
+  map_smul' a n := (TensorProduct.smul_tmul' (R := B) a n p).symm
 
 @[simp]
 theorem tmulRightA_apply (p : P) (n : N) : tmulRightA (A := A) p n = n ⊗ₜ[B] p := rfl
@@ -123,7 +124,7 @@ theorem tmulRightA_apply (p : P) (n : N) : tmulRightA (A := A) p n = n ⊗ₜ[B]
 /-- The `B`-linear map `n ↦ m ⊗ n` from `N` to `M ⊗[A] N`, with `B` acting through `N`. -/
 noncomputable def tmulLeftB (m : M) : N →ₗ[B] M ⊗[A] N where
   toFun n := m ⊗ₜ n
-  map_add' n n' := tmul_add m n n'
+  map_add' n n' := TensorProduct.tmul_add m n n'
   map_smul' b n := (rightModule_smul_tmul b m n).symm
 
 @[simp]
@@ -131,7 +132,7 @@ theorem tmulLeftB_apply (m : M) (n : N) : tmulLeftB (B := B) m n = m ⊗ₜ[A] n
 
 /-- The forward map `(m ⊗ n) ⊗ p ↦ m ⊗ (n ⊗ p)`, as an additive map. -/
 noncomputable def bimoduleAssocFun : (M ⊗[A] N) ⊗[B] P →+ M ⊗[A] (N ⊗[B] P) :=
-  liftAddHom
+  TensorProduct.liftAddHom
     { toFun x :=
         { toFun p := (tmulRightA p).lTensor M x
           map_zero' := by
@@ -140,13 +141,13 @@ noncomputable def bimoduleAssocFun : (M ⊗[A] N) ⊗[B] P →+ M ⊗[A] (N ⊗[
             | add x y hx hy => simp_all
           map_add' p p' := by
             induction x with
-            | tmul m n => simp [tmul_add]
+            | tmul m n => simp [TensorProduct.tmul_add]
             | add x y hx hy => simp only [map_add, hx, hy]; abel }
       map_zero' := by ext; simp
       map_add' x y := by ext; simp }
     fun b x p => by
       induction x with
-      | tmul m n => simp [rightModule_smul_tmul, smul_tmul]
+      | tmul m n => simp [rightModule_smul_tmul, TensorProduct.smul_tmul]
       | add x y hx hy => simp_all [smul_add]
 
 @[simp]
@@ -155,17 +156,17 @@ theorem bimoduleAssocFun_tmul (m : M) (n : N) (p : P) :
 
 /-- The inverse map `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p`, as an additive map. -/
 noncomputable def bimoduleAssocInvFun : M ⊗[A] (N ⊗[B] P) →+ (M ⊗[A] N) ⊗[B] P :=
-  liftAddHom
+  TensorProduct.liftAddHom
     { toFun m := ((tmulLeftB m).rTensor P).toAddMonoidHom
       map_zero' := by ext y; induction y with
         | tmul n p => simp
         | add x y hx hy => simp_all
       map_add' m m' := by ext y; induction y with
-        | tmul n p => simp [add_tmul]
+        | tmul n p => simp [TensorProduct.add_tmul]
         | add x y hx hy => simp only [AddMonoidHom.add_apply, map_add] at *; rw [hx, hy] }
     fun a m y => by
       induction y with
-      | tmul n p => rw [smul_tmul' (R := B)]; simp [smul_tmul]
+      | tmul n p => rw [TensorProduct.smul_tmul' (R := B)]; simp [TensorProduct.smul_tmul]
       | add x y hx hy => simp_all [smul_add]
 
 @[simp]
@@ -186,22 +187,22 @@ noncomputable def bimoduleAssoc : ((M ⊗[A] N) ⊗[B] P) ≃ₗ[A] M ⊗[A] (N 
     induction z with
     | tmul x p =>
       induction x with
-      | tmul m n => simp [smul_tmul']
-      | add x y hx hy => simp_all [add_tmul, smul_add]
+      | tmul m n => simp [TensorProduct.smul_tmul']
+      | add x y hx hy => simp_all [TensorProduct.add_tmul, smul_add]
     | add x y hx hy => simp_all [smul_add]
   left_inv z := by
     induction z with
     | tmul x p =>
       induction x with
       | tmul m n => simp
-      | add x y hx hy => simp_all [add_tmul]
+      | add x y hx hy => simp_all [TensorProduct.add_tmul]
     | add x y hx hy => simp_all
   right_inv z := by
     induction z with
     | tmul m y =>
       induction y with
       | tmul n p => simp
-      | add x y hx hy => simp_all [tmul_add]
+      | add x y hx hy => simp_all [TensorProduct.tmul_add]
     | add x y hx hy => simp_all
 
 @[simp]
@@ -217,10 +218,10 @@ theorem bimoduleAssoc_smul_right (b : B) (z : (M ⊗[A] N) ⊗[B] P) :
     bimoduleAssoc (b • z) = b • bimoduleAssoc z := by
   induction z with
   | tmul x p =>
-    rw [smul_tmul']
+    rw [TensorProduct.smul_tmul']
     induction x with
-    | tmul m n => simp [rightModule_smul_tmul, smul_tmul']
-    | add x y hx hy => simp_all [add_tmul, smul_add]
+    | tmul m n => simp [rightModule_smul_tmul, TensorProduct.smul_tmul']
+    | add x y hx hy => simp_all [TensorProduct.add_tmul, smul_add]
   | add x y hx hy => simp_all [smul_add]
 
 /-- **Stacks 00D2**: `bimoduleAssoc` as a `B`-linear isomorphism; its underlying map is that of
@@ -240,3 +241,4 @@ theorem bimoduleAssocRight_toAddEquiv :
 end BimoduleAssoc
 
 end TensorProduct
+end Stacks

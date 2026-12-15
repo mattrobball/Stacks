@@ -29,15 +29,17 @@ chart with its kernel pair.
   form the kernel pair of the base-changed chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS} (π : U ⟶ yoneda.obj T)
 
 /-- The morphism of the site underlying `v ≫ π`. -/
@@ -168,3 +170,4 @@ end KernelPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

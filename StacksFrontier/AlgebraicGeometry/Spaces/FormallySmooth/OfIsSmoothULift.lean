@@ -32,15 +32,17 @@ morphism to `T'` is smooth, hence formally smooth by Stacks 04AM
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A smooth morphism representable by algebraic spaces is formally smooth**, for presheaves with
 values in `Type (max w u)`. -/
@@ -98,3 +100,4 @@ theorem formallySmooth_of_hasPropertyULift_isSmoothULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

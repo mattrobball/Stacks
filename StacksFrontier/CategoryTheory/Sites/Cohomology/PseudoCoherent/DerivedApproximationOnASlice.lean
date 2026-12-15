@@ -48,13 +48,15 @@ the restriction of `γ`.
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Slice
 
@@ -187,3 +189,4 @@ end Slice
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

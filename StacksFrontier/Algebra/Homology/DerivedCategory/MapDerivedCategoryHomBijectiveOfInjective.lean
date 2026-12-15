@@ -30,9 +30,11 @@ up to homotopy.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -106,3 +108,4 @@ theorem mapDerivedCategory_map_bijective_of_isGE [EnoughInjectives A] [F.Full] [
     (mapDerivedCategory_map_bijective_of_isKInjective F _ I)
 
 end CategoryTheory.Functor
+end Stacks

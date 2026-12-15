@@ -74,7 +74,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -89,13 +89,13 @@ variable (X : RingedSite.{u, u, u}) (U : X.C)
 /-- Sheafification on the slice, at the localized spelling `(X.over U).J` the derived tensor
 product of `X.over U` is stated over. It needs sheafification on the one slice `X.J.over U` and
 nothing else, so it is stated with that single hypothesis rather than the section variables. -/
-local instance sliceHasSheafify {X : RingedSite.{u, u, u}} {U : X.C}
+local instance sliceHasSheafify {X : AlgebraicGeometry.RingedSite.{u, u, u}} {U : X.C}
     [HasSheafify (X.J.over U) AddCommGrpCat.{u}] : HasSheafify (X.over U).J AddCommGrpCat.{u} :=
   inferInstanceAs (HasSheafify (X.J.over U) AddCommGrpCat.{u})
 
 /-- Local bijectivity of the weak equivalences on the slice, at the localized spelling, from the
 same property on the one slice `X.J.over U`. -/
-local instance sliceWEqualsLocallyBijective {X : RingedSite.{u, u, u}} {U : X.C}
+local instance sliceWEqualsLocallyBijective {X : AlgebraicGeometry.RingedSite.{u, u, u}} {U : X.C}
     [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] :
     (X.over U).J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   inferInstanceAs ((X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})

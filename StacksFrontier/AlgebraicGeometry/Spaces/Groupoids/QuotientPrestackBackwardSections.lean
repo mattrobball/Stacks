@@ -119,15 +119,17 @@ here alters it.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category, read as a commuting diagram of étale charts of the
 two represented algebraic spaces.**  Both charts are identity charts
@@ -181,8 +183,9 @@ theorem modulePullbackChartSection_square {X Y : AlgebraicSpaces B S hS} (g : X 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- **The sections of the formula of Stacks 06WT are the sections of `w_small^*𝒢` over the
@@ -248,3 +251,4 @@ def prestackTransitionSections (G : GroupoidInAlgebraicSpaces C S hS A)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

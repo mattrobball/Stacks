@@ -62,9 +62,10 @@ algebraic stacks, and it is detected by inverse image along a jointly surjective
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m t s
 
@@ -76,7 +77,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 /-- Local quasi-coherence (**Stacks 06WJ**) transports along an isomorphism of presheaves of
 modules over the structure sheaf of a category fibred in groupoids. -/
 theorem isLocallyQuasicoherent_of_iso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {F G : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj} (e : F ≅ G)
     (hF : IsLocallyQuasicoherent B E h S hS p hp F) :
@@ -131,11 +132,11 @@ theorem isLocallyQuasicoherent_stackModulePresheafPullback (g : 𝒵 ⟶ 𝒳)
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F) :
     IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       ((stackModulePresheafPullback.{u, t, m} B S hS g).obj F) :=
   isLocallyQuasicoherent_modulePullback.{u, u + 1, u, u + 1, u, m} B E h S hS
-    𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+    𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
     (isFibredOneMorphism_homFunctor_comp B S hS g.hom) F hF
 
@@ -155,7 +156,7 @@ theorem isLocallyQuasicoherent_iff_forall_isSmooth_jointlySurjective {J : Type s
       F.presheaf) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F ↔
       ∀ j, IsLocallyQuasicoherent B E h S hS
-        (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
         ((stackModulePresheafPullback.{u, t, u} B S hS (f j)).obj F) :=
   ⟨fun hlqc j =>
@@ -169,7 +170,7 @@ section DegreeZero
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (g : 𝒳 ⥤ 𝒴) (hg : g ⋙ q = p)
   [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B))
     AddCommGrpCat.{max u v w v' w'}]
@@ -209,25 +210,26 @@ structure functor of the target. -/
 noncomputable abbrev IsLocallyQuasicoherentHigherDirectImage
     {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) (i : ℕ) : Prop :=
   let := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   let := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (etaleTopology B) (etaleTopology_le_topology B)),
     IsLocallyQuasicoherent B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val →
       IsLocallyQuasicoherent B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
         ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
           (etaleTopology_le_topology B) i).obj F).val
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

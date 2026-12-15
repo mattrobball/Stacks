@@ -26,6 +26,7 @@ reduction of the weight bound of Weil II ([Tag 03VH](https://stacks.math.columbi
 
 public section
 
+namespace Stacks
 open TensorProduct Polynomial Pointwise
 
 /-- **The fibre of `M ⧸ ⟨v⟩` vanishes where `M` has a one-dimensional fibre spanned by `v`.** -/
@@ -160,3 +161,4 @@ theorem RingHom.IsIntegralElem.exists_smul_of_isLocalization {A B B' : Type*} [C
     rw [this]
     exact hu
   rw [this, mul_zero]
+end Stacks

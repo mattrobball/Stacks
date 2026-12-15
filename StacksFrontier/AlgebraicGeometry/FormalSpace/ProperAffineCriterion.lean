@@ -71,15 +71,17 @@ base-change stability of the property of morphisms of schemes enters.
 * [Stacks Project, Tag 0ART](https://stacks.math.columbia.edu/tag/0ART)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of the conjuncts of properness -/
 
@@ -96,7 +98,7 @@ universe-lifted Yoneda embedding, and both constructions preserve base-change st
 theorem isSeparatedULift_of_isPullback (sq : IsPullback k a' a g)
     (ha : IsSeparatedULift.{w} B S hS a) : IsSeparatedULift.{w} B S hS a' := by
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
         (uliftYoneda.{w} (C := BigFppfOver B S hS)) |>.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange (F := uliftYoneda.{w}) _
@@ -142,7 +144,7 @@ A surjective étale chart of the source of the morphism has representable fibre 
 the point of the target, since both of the morphisms it is taken over come from the site; that
 fibre product is a surjective étale chart of the base change, and its morphism to the point is
 the base change in the site of the chart's morphism to the target. -/
-theorem holdsOnEveryEtaleChartULift_pullback_fst_uliftYoneda (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_pullback_fst_uliftYoneda (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) (hPbc : P.IsStableUnderBaseChange)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (hF : IsAlgebraicSpaceULift.{w} B S hS F)
     {Z U : BigFppfOver B S hS} (a : F ⟶ (uliftYoneda.{w}).obj Z)
@@ -154,7 +156,7 @@ theorem holdsOnEveryEtaleChartULift_pullback_fst_uliftYoneda (P : MorphismProper
     ⟨(uliftYoneda.{w}).preimage (αF ≫ a), by simp⟩
   obtain ⟨ξ₀, hξ₀⟩ : ∃ ξ₀ : U ⟶ Z, (uliftYoneda.{w}).map ξ₀ = ξ :=
     ⟨(uliftYoneda.{w}).preimage ξ, by simp⟩
-  have hT : IsAlgebraicSpaceULift.{w} B S hS (pullback ξ a) :=
+  have hT : IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback ξ a) :=
     isAlgebraicSpaceULift_pullback B S hS ξ a
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U) hF
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS Z)
@@ -169,7 +171,7 @@ theorem holdsOnEveryEtaleChartULift_pullback_fst_uliftYoneda (P : MorphismProper
       ((uliftYoneda.{w}).map (pullback.fst m ξ₀) ≫ αF) ≫ a := by
     rw [Category.assoc, ← hm, ← hξ₀, ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg (uliftYoneda.{w}).map pullback.condition.symm
-  let α₀ : (uliftYoneda.{w}).obj (pullback m ξ₀) ⟶ pullback ξ a :=
+  let α₀ : (uliftYoneda.{w}).obj (Limits.pullback m ξ₀) ⟶ Limits.pullback ξ a :=
     pullback.lift ((uliftYoneda.{w}).map (pullback.snd m ξ₀))
       ((uliftYoneda.{w}).map (pullback.fst m ξ₀) ≫ αF) hcond
   have hα₀fst : α₀ ≫ pullback.fst ξ a = (uliftYoneda.{w}).map (pullback.snd m ξ₀) :=
@@ -183,7 +185,7 @@ theorem holdsOnEveryEtaleChartULift_pullback_fst_uliftYoneda (P : MorphismProper
     IsPullback.of_right (by rw [hα₀fst]; exact houter) (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback ξ a)
   exact holdsOnEveryEtaleChartULift_of_surjectiveChart B S hS P hP hT
-    (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U) (pullback m ξ₀) U α₀ (𝟙 _)
+    (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U) (Limits.pullback m ξ₀) U α₀ (𝟙 _)
     (pullback.snd m ξ₀) (relative_of_isPullback B S hS hsqα₀ hαFet)
     (relative_id_etale.{w} B S hS U) (relative_of_isPullback B S hS hsqα₀ hαFsurj)
     (by rw [Category.comp_id, hα₀fst]) hQ
@@ -222,8 +224,9 @@ theorem isProperULift_pullback_fst_uliftYoneda
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` whose target is a scheme of the
 site, whose source is an algebraic space over `S` and which is proper as a morphism of
@@ -269,3 +272,4 @@ theorem isProperOnAffineBaseChanges_iff_isAlgebraicAndProper {X Y : FppfSheaf B 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

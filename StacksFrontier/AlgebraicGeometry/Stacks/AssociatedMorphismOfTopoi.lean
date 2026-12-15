@@ -58,14 +58,16 @@ topologies, `AlgebraicGeometry.BigFppfOver.isContinuous_and_isCocontinuous_assoc
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w t
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)} (G : 𝒳 ⟶ 𝒴)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)} (G : 𝒳 ⟶ 𝒴)
   (τ : SiteKind)
 
 /-- **Stacks 06TK**, the pullback and pushforward of presheaves and their adjointness. For a
@@ -75,9 +77,9 @@ pullback `G^p : PSh(𝒴) ⥤ PSh(𝒳)` of presheaves of sets is precomposition
 Kan extension along `G.op`; `G^p` is left adjoint to `{}_pG`. -/
 @[stacks 06TK "presheaf pullback f^p, pushforward {}_pf, and the adjunction f^p ⊣ {}_pf"]
 noncomputable def presheafAdjunction :
-    (Functor.whiskeringLeft _ _ (Type max v w t)).obj (CatFiberedInGroupoids.homFunctor G).op ⊣
-      (CatFiberedInGroupoids.homFunctor G).op.ran :=
-  (CatFiberedInGroupoids.homFunctor G).op.ranAdjunction _
+    (Functor.whiskeringLeft _ _ (Type max v w t)).obj (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op ⊣
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ran :=
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ranAdjunction _
 
 /-- **Stacks 06TK**, the formula `({}_pG ℱ)(y) = lim_{G(x) → y} ℱ(x)` for the pushforward of a
 presheaf of sets `ℱ` on `𝒳` along a 1-morphism `G : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over
@@ -86,10 +88,10 @@ object `x` of `𝒳` and a morphism `G(x) → y`. -/
 @[stacks 06TK "the formula ({}_pf F)(y) = lim_{f(x) -> y} F(x) for the pushforward"]
 noncomputable def presheafPushforwardObjObjIsoLimit (ℱ : 𝒳.val.objᵒᵖ ⥤ Type (max v w t))
     (y : 𝒴.val.obj) :
-    ((CatFiberedInGroupoids.homFunctor G).op.ran.obj ℱ).obj (Opposite.op y) ≅
-      Limits.limit (StructuredArrow.proj (Opposite.op y) (CatFiberedInGroupoids.homFunctor G).op ⋙
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ran.obj ℱ).obj (Opposite.op y) ≅
+      Limits.limit (StructuredArrow.proj (Opposite.op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op ⋙
         ℱ) :=
-  (CatFiberedInGroupoids.homFunctor G).op.ranObjObjIsoLimit ℱ (Opposite.op y)
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ranObjObjIsoLimit ℱ (Opposite.op y)
 
 /-- **Stacks 06TS**, preservation of sheaves. For a 1-morphism `G : 𝒳 ⟶ 𝒴` of categories fibred in
 groupoids over the big fppf category of `S` and `τ` one of the five topologies, the pullback
@@ -100,14 +102,14 @@ sheaf on `𝒴`. -/
 sheaves"]
 theorem isSheaf_comp_op_and_isSheaf_ran_obj :
     (∀ 𝒢 : 𝒴.val.objᵒᵖ ⥤ Type t, IsSheaf B S hS 𝒴.val.p τ 𝒢 →
-      IsSheaf B S hS 𝒳.val.p τ ((CatFiberedInGroupoids.homFunctor G).op ⋙ 𝒢)) ∧
+      IsSheaf B S hS 𝒳.val.p τ ((CategoryTheory.CatFiberedInGroupoids.homFunctor G).op ⋙ 𝒢)) ∧
     ∀ ℱ : 𝒳.val.objᵒᵖ ⥤ Type (max v w t), IsSheaf B S hS 𝒳.val.p τ ℱ →
-      IsSheaf B S hS 𝒴.val.p τ ((CatFiberedInGroupoids.homFunctor G).op.ran.obj ℱ) := by
+      IsSheaf B S hS 𝒴.val.p τ ((CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ran.obj ℱ) := by
   have h := isContinuous_and_isCocontinuous_associatedTopology B S hS G τ
   have := h.1
   have := h.2
-  exact ⟨fun 𝒢 h𝒢 ↦ (CatFiberedInGroupoids.homFunctor G).op_comp_isSheaf_of_isSheaf _ _ 𝒢 h𝒢,
-    fun ℱ hℱ ↦ ran_isSheaf_of_isCocontinuous (CatFiberedInGroupoids.homFunctor G)
+  exact ⟨fun 𝒢 h𝒢 ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op_comp_isSheaf_of_isSheaf _ _ 𝒢 h𝒢,
+    fun ℱ hℱ ↦ ran_isSheaf_of_isCocontinuous (CategoryTheory.CatFiberedInGroupoids.homFunctor G)
       (associatedTopology B S hS 𝒴.val.p τ)
       (⟨ℱ, hℱ⟩ : Sheaf (associatedTopology B S hS 𝒳.val.p τ) _)⟩
 
@@ -123,9 +125,9 @@ noncomputable def morphismOfTopoi_associatedSheaf :
       (AssociatedSheaf.{u, v, w, max v w t} B S hS 𝒴.val.p τ) :=
   letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
   letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).2
-  { pushforward := (CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous _
+  { pushforward := (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous _
       (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ)
-    inverseImage := (CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous _
+    inverseImage := (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous _
       (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ)
     adj := sheafAdjunction_associatedTopology B S hS G τ _
     preservesFiniteLimits := preservesFiniteLimits_inverseImage_associatedTopology B S hS G τ _ }
@@ -138,7 +140,7 @@ noncomputable def morphismOfTopoi_associatedSheaf_pushforwardCompSheafToPresheaf
     (morphismOfTopoi_associatedSheaf.{u, v, w, t} B S hS G τ).pushforward ⋙
         sheafToPresheaf (associatedTopology B S hS 𝒴.val.p τ) (Type max v w t) ≅
       sheafToPresheaf (associatedTopology B S hS 𝒳.val.p τ) (Type max v w t) ⋙
-        (CatFiberedInGroupoids.homFunctor G).op.ran :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ran :=
   directImageCompSheafToPresheafIso_associatedTopology B S hS G τ _
 
 /-- **Stacks 06TS**, `f⁻¹ = G^p`. The inverse image of the morphism of topoi
@@ -149,7 +151,8 @@ noncomputable def morphismOfTopoi_associatedSheaf_inverseImageCompSheafToPreshea
     (morphismOfTopoi_associatedSheaf.{u, v, w, t} B S hS G τ).inverseImage ⋙
         sheafToPresheaf (associatedTopology B S hS 𝒳.val.p τ) (Type max v w t) ≅
       sheafToPresheaf (associatedTopology B S hS 𝒴.val.p τ) (Type max v w t) ⋙
-        (Functor.whiskeringLeft _ _ _).obj (CatFiberedInGroupoids.homFunctor G).op :=
+        (Functor.whiskeringLeft _ _ _).obj (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op :=
   inverseImageCompSheafToPresheafIso_associatedTopology B S hS G τ _
 
 end AlgebraicGeometry.BigFppfOver
+end Stacks

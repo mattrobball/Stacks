@@ -167,10 +167,10 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 `P`. -/
 def natExtendPageOneIsoOfRightAcyclic (p : ℕ) (q : ℤ)
     (e : C ⋙ HomologicalComplex.eval B (ComplexShape.up ℕ) p ≅ R ⋙ P)
-    (hR : ∀ X : A, Injective X → P.rightAcyclic (R.obj X)) :
+    (hR : ∀ X : A, Injective X → (CategoryTheory.Functor.rightAcyclic P (R.obj X))) :
     derivedFunctor (natExtend C) ⋙ CategoryTheory.SpectralSequence.pageFunctor B _ 1 1 le_rfl ⋙
         HomologicalComplex.eval B _ ((p : ℤ), q) ≅
-      R.mapDerivedCategoryPlus ⋙ P.rightDerivedFunctorPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus R) ⋙ P.rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor B q :=
   derivedPageOneIsoOfRightAcyclic (natExtend C) (p : ℤ) q R P (natExtendCompEvalIso C p ≪≫ e) hR
 

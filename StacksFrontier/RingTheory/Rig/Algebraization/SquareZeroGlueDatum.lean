@@ -20,11 +20,12 @@ compatibilities of a glueing datum with the comparison maps `μ_s` and `μ̂_s`.
 * `Rig.SquareZeroLift.etaleDatum`: the glueing datum of étale lifts.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -168,3 +169,4 @@ end GlueDatum
 end Rig.SquareZeroLift
 
 end
+end Stacks

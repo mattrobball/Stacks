@@ -35,11 +35,13 @@ is exact and so preserves quasi-isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d d'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -117,3 +119,4 @@ theorem isPerfect_derivedRestriction_general
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V).mapDerivedCategory.mapIso eK
 
 end AlgebraicGeometry.RingedSite
+end Stacks

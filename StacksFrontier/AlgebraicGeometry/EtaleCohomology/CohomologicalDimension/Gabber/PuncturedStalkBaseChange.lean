@@ -49,22 +49,24 @@ because the punctured spectrum is empty when `d = 0`.
 * [Stacks Project, Tag 06LK](https://stacks.math.columbia.edu/tag/06LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.EtaleCohomology AlgebraicGeometry.Scheme
+open Stacks.EtaleCohomology _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
 
 section LocalRing
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hS : B.Contains X) (s : GeometricPoint X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains X) (s : GeometricPoint X)
 
 /-- **The strict henselization of a Noetherian local ring is Noetherian** (Stacks 06LJ), for the
 étale local ring at a geometric point. -/
@@ -99,9 +101,9 @@ theorem eq_closedPoint_of_strictHenselizationToBase_eq (p : strictHenselization 
     p = closedPoint ↥(etaleLocalRing B X hS s) := by
   set x := s.hom (closedPoint s.residueField)
   let φ := structureSheafStalkFromLocalRing B X hS s
-  have h1 : Spec.map (CommRingCat.ofHom φ) p = closedPoint ↥(X.presheaf.stalk x) := by
+  have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) p = closedPoint ↥(X.presheaf.stalk x) := by
     apply (X.fromSpecStalk x).isEmbedding.injective
-    rw [Scheme.fromSpecStalk_closedPoint]
+    rw [fromSpecStalk_closedPoint]
     exact hp
   have h2 : (p.asIdeal).comap φ = maximalIdeal ↥(X.presheaf.stalk x) :=
     congrArg PrimeSpectrum.asIdeal h1
@@ -115,7 +117,7 @@ end LocalRing
 
 section BaseChange
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hS : B.Contains X) (s : GeometricPoint X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains X) (s : GeometricPoint X)
   (U : X.Opens)
 
 /-- **The base change of an open immersion to the strict henselization at a maximal point of the
@@ -129,7 +131,7 @@ theorem range_strictHenselizationBaseChangeToStrictHenselization_opensι
     Set.range (strictHenselizationBaseChangeToStrictHenselization B hS U.ι s) =
       Set.range (Stacks.puncturedSpectrum ↥(etaleLocalRing B X hS s)).ι := by
   change Set.range (pullback.snd U.ι (strictHenselizationToBase B X hS s)) = _
-  rw [Scheme.Pullback.range_snd, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+  rw [Pullback.range_snd, Opens.range_ι, Opens.range_ι]
   ext p
   simp only [Set.mem_preimage, SetLike.mem_coe]
   constructor
@@ -152,7 +154,7 @@ def strictHenselizationBaseChangeOpensιIsoPuncturedSpectrum
       x = s.hom (closedPoint s.residueField)) :
     strictHenselizationBaseChange B hS U.ι s ≅
       (Stacks.puncturedSpectrum ↥(etaleLocalRing B X hS s)).toScheme :=
-  IsOpenImmersion.isoOfRangeEq _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq _ _
     (range_strictHenselizationBaseChangeToStrictHenselization_opensι B hS s U hηU hmax)
 
 end BaseChange
@@ -179,7 +181,7 @@ theorem isTorsionVanishingBound_puncturedSpectrum_of_ringKrullDim_eq_zero (A : T
 `n` is invertible in the étale local ring, the cohomology of the punctured spectrum of the étale
 local ring with coefficients killed by `n` vanishes in degrees `m ≥ 2 dim 𝒪_{X,η}`. -/
 theorem exists_isTorsionVanishingBound_puncturedSpectrum_etaleLocalRing
-    (h : PuncturedSpectrumVanishingBound.{u} n) (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+    (h : PuncturedSpectrumVanishingBound.{u} n) (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains X) (s : GeometricPoint X)
     [IsNoetherianRing ↥(X.presheaf.stalk (s.hom (closedPoint s.residueField)))]
     (hn : IsUnit (n : ↥(etaleLocalRing B X hS s))) (m : ℕ)
@@ -230,14 +232,14 @@ theorem puncturedStalkVanishing_of_puncturedSpectrumVanishingBound
   let B := BigEtaleSite.containing X
   have hS : B.Contains X := BigEtaleSite.contains_containing _
   -- instance search for these goals wanders off in the present import closure
-  have : QuasiCompact U.ι := @instQuasiCompactOfIsLocallyNoetherianOfIsOpenImmersion X U.toScheme
-    IsNoetherian.toIsLocallyNoetherian U.ι (Scheme.Opens.instIsOpenImmersionι U)
-  have : QuasiSeparated U.ι := @IsSeparated.instQuasiSeparated _ _ U.ι
-    (@IsSeparated.isSeparated_of_mono _ _ U.ι
-      (@IsOpenImmersion.mono _ _ U.ι (Scheme.Opens.instIsOpenImmersionι U)))
+  have : AlgebraicGeometry.QuasiCompact U.ι := @AlgebraicGeometry.instQuasiCompactOfIsLocallyNoetherianOfIsOpenImmersion X U.toScheme
+    AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian U.ι (Opens.instIsOpenImmersionι U)
+  have : AlgebraicGeometry.QuasiSeparated U.ι := @AlgebraicGeometry.IsSeparated.instQuasiSeparated _ _ U.ι
+    (@AlgebraicGeometry.IsSeparated.isSeparated_of_mono _ _ U.ι
+      (@AlgebraicGeometry.IsOpenImmersion.mono _ _ U.ι (Opens.instIsOpenImmersionι U)))
   have : IsNoetherianRing ↥(X.presheaf.stalk (s.hom (closedPoint s.residueField))) :=
-    @instIsNoetherianRingCarrierStalkCommRingCatPresheafOfIsLocallyNoetherian X
-      IsNoetherian.toIsLocallyNoetherian _
+    @AlgebraicGeometry.instIsNoetherianRingCarrierStalkCommRingCatPresheafOfIsLocallyNoetherian X
+      AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian _
   refine (isZero_stalk_rightDerived_iff_subsingleton_sheafH B hS U.ι s G m).2 ?_
   have hnO : IsUnit (n : ↥(etaleLocalRing B X hS s)) := by
     have := hn.map ((structureSheafStalkFromLocalRing B X hS s).comp
@@ -264,3 +266,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

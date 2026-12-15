@@ -42,13 +42,15 @@ the site because the open subschemes of an object of the site are (Stacks 000R (
 * [Stacks Project, Tag 0F0J](https://stacks.math.columbia.edu/tag/0F0J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigEtaleSite
 
@@ -58,7 +60,7 @@ variable (E : BigEtaleSite.{u})
 site presents a covering of the site: it is an étale covering, and the site has a chosen covering
 with the same presieve. -/
 public theorem ofArrows_mem_precoverage_of_isOpenImmersion {T : E.Scheme} {ι : Type (u + 1)}
-    (Y : ι → E.Scheme) (g : ∀ i, Y i ⟶ T) (hopen : ∀ i, IsOpenImmersion (E.inclusion.map (g i)))
+    (Y : ι → E.Scheme) (g : ∀ i, Y i ⟶ T) (hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (E.inclusion.map (g i)))
     (hsurj : ∀ x : E.inclusion.obj T, ∃ i, x ∈ Set.range (E.inclusion.map (g i))) :
     Presieve.ofArrows Y g ∈ E.precoverage T := by
   let W : Covering E.Scheme := ⟨T, ⟨ι, Y, g⟩⟩
@@ -66,17 +68,17 @@ public theorem ofArrows_mem_precoverage_of_isOpenImmersion {T : E.Scheme} {ι : 
     change Presieve.ofArrows _ (fun i => E.inclusion.map (g i)) ∈
       AlgebraicGeometry.Scheme.etalePrecoverage _
     unfold AlgebraicGeometry.Scheme.etalePrecoverage
-    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@Etale)).2
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).2
       ⟨hsurj, fun i => inferInstance⟩
   obtain ⟨⟨Wb, Wf⟩, hW', hT, hcomb⟩ := E.exists_covering_rep W hW
   obtain rfl : T = Wb := hT
-  exact ⟨Wf, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hW'⟩
+  exact ⟨Wf, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hW'⟩
 
 /-- A jointly surjective family of open immersions into an object of a big étale site presents a
 covering, after replacing its sources by the corresponding objects of the site. -/
 private theorem ofArrows_obj_mem_precoverage {T : E.Scheme} {J : Type u}
     (V : J → AlgebraicGeometry.Scheme.{u}) (j : ∀ k, V k ⟶ E.inclusion.obj T)
-    (hj : ∀ k, IsOpenImmersion (j k)) (hcov : ⋃ k, Set.range (j k) = Set.univ) :
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (j k)) (hcov : ⋃ k, Set.range (j k) = Set.univ) :
     Presieve.ofArrows
       (fun k : ULift.{u + 1} J =>
         E.obj (V k.down)
@@ -95,18 +97,18 @@ opens), then over each member by the single proper morphism `f`, then by an éta
 source of `f` (the given open subschemes). -/
 public theorem exists_properRefinement_of_affine (K : Precoverage E.Scheme) {U : E.Scheme}
     {R : Presieve U}
-    (h : ∀ (O : (E.inclusion.obj U).Opens), IsAffineOpen O →
+    (h : ∀ (O : (E.inclusion.obj U).Opens), AlgebraicGeometry.IsAffineOpen O →
       ∃ (W : E.Scheme)
         (f : W ⟶
             E.obj O.toScheme (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion O.ι U.property)),
-        IsProper (E.inclusion.map f) ∧ Presieve.singleton f ∈ K _ ∧
+        AlgebraicGeometry.IsProper (E.inclusion.map f) ∧ Presieve.singleton f ∈ K _ ∧
         ∃ (J : Type u) (V : J → AlgebraicGeometry.Scheme.{u}) (j : ∀ k, V k ⟶ E.inclusion.obj W),
-          (∀ k, IsOpenImmersion (j k)) ∧ (⋃ k, Set.range (j k)) = Set.univ ∧
+          (∀ k, AlgebraicGeometry.IsOpenImmersion (j k)) ∧ (⋃ k, Set.range (j k)) = Set.univ ∧
           ∀ k, ∃ (Z : E.Scheme) (e : Z ⟶ U), R e ∧ ∃ h : V k ⟶ E.inclusion.obj Z,
             h ≫ E.inclusion.map e = j k ≫ E.inclusion.map f ≫ O.ι) :
     ∃ S : Presieve U, S ∈ E.precoverage U ∧
       ∀ ⦃V : E.Scheme⦄ (v : V ⟶ U), S v →
-        ∃ (W : E.Scheme) (f : W ⟶ V), IsProper (E.inclusion.map f) ∧
+        ∃ (W : E.Scheme) (f : W ⟶ V), AlgebraicGeometry.IsProper (E.inclusion.map f) ∧
           Presieve.singleton f ∈ K V ∧
           ∃ T : Presieve W, T ∈ E.precoverage W ∧ T.FactorsThruAlong R (f ≫ v) := by
   refine ⟨_, E.ofArrows_obj_mem_precoverage
@@ -114,7 +116,7 @@ public theorem exists_properRefinement_of_affine (K : Precoverage E.Scheme) {U :
     (fun a => inferInstance) ?_, ?_⟩
   · refine Set.eq_univ_of_forall fun x => ?_
     have hx : x ∈ (⨆ V : (E.inclusion.obj U).affineOpens, V.val) := by
-      rw [iSup_affineOpens_eq_top]; trivial
+      rw [AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
     obtain ⟨V, hxV⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     exact Set.mem_iUnion.2 ⟨V, by simpa using hxV⟩
   rintro _ _ ⟨a⟩
@@ -132,3 +134,4 @@ end BigEtaleSite
 end AlgebraicGeometry
 
 end
+end Stacks

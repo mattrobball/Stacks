@@ -41,9 +41,10 @@ annihilates the top `E_s`.
 * [Stacks Project, Tag 08EK](https://stacks.math.columbia.edu/tag/08EK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -65,7 +66,7 @@ theorem sq_eq_zero_of_comp_mor₂_eq_zero_of_comp_mor₃_eq_zero (T : Triangle C
       comm₁ := h₂.trans zero_comp.symm
       comm₂ := comp_zero.trans h₃.symm
       comm₃ := by rw [Functor.map_zero]; exact comp_zero.trans zero_comp.symm }
-  exact _root_.comp_middle_zero_of_endomorphisms T.rotate (rot_of_distTriang T hT) φ φ rfl rfl
+  exact comp_middle_zero_of_endomorphisms T.rotate (rot_of_distTriang T hT) φ φ rfl rfl
 
 /-- **An endomorphism of a distinguished triangle whose two outer components vanish has a
 square-zero middle component on the third vertex.** -/
@@ -174,3 +175,4 @@ end Linear
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

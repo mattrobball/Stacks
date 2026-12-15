@@ -68,9 +68,10 @@ geometric points.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -115,6 +116,7 @@ private lemma colimitIsoTerminalIndex_naturality {C : Type*} [Category* C] {A : 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ContinuousGSet
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -156,10 +158,11 @@ end
 end AlgebraicGeometry.ContinuousGSet
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GeometricPoint
 
-variable (K : Type u) [Field K] [IsAlgClosed K] (s : GeometricPoint (Spec (.of K)))
+variable (K : Type u) [Field K] [IsAlgClosed K] (s : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- **Stacks Project, Tag 04JN.** An algebraically closed field has trivial absolute Galois
 group at every geometric point of its spectrum. -/
@@ -168,13 +171,13 @@ theorem subsingleton_absoluteGaloisGroup_of_isAlgClosed :
     Subsingleton (absoluteGaloisGroup s) := by
   classical
   let := residueFieldAlgebra s
-  let F : Type u := (Spec (.of K)).residueField (s.hom default)
+  let F : Type u := (AlgebraicGeometry.Spec (.of K)).residueField (s.hom default)
   let E := s.residueField
   let L := separableClosure s
   let p := (s.hom default).asIdeal
   have hp : p.IsPrime := (s.hom default).isPrime
   let := hp
-  let i := Scheme.Spec.residueFieldIso (.of K) (s.hom default)
+  let i := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (s.hom default)
   let e : K ≃+* F := p.algEquivResidueFieldOfField.toRingEquiv.trans
     i.symm.commRingCatIsoToRingEquiv
   let : IsAlgClosed F := ⟨fun q => by
@@ -192,19 +195,19 @@ theorem subsingleton_absoluteGaloisGroup_of_isAlgClosed :
 end GeometricPoint
 
 variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] [IsAlgClosed K]
-  (hK : B.Contains (Spec (.of K)))
+  (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- The identity of the spectrum of an algebraically closed field, as a geometric point of that
 spectrum. -/
-private abbrev canonicalGeometricPoint : GeometricPoint (Spec (.of K)) :=
-  ⟨K, 𝟙 (Spec (.of K))⟩
+private abbrev canonicalGeometricPoint : GeometricPoint (AlgebraicGeometry.Spec (.of K)) :=
+  ⟨K, 𝟙 (AlgebraicGeometry.Spec (.of K))⟩
 
 /-- The final étale object, with the identity as lift, as a pointed étale neighbourhood of the
 canonical geometric point of the spectrum of an algebraically closed field. -/
 private abbrev canonicalPointFinalElement :
-    (geometricPointFiber B (Spec (.of K)) hK (canonicalGeometricPoint K)).Elements :=
-  Functor.elementsMk _ (SmallEtale.final B (Spec (.of K)) hK)
-    ⟨𝟙 (Spec (.of K)), by simp [SmallEtale.final, canonicalGeometricPoint]⟩
+    (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK (canonicalGeometricPoint K)).Elements :=
+  Functor.elementsMk _ (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)
+    ⟨𝟙 (AlgebraicGeometry.Spec (.of K)), by simp [SmallEtale.final, canonicalGeometricPoint]⟩
 
 /-- The final étale object with the identity lift is a terminal index for the colimit computing
 the stalk at the canonical geometric point: an étale neighbourhood of that point is an étale
@@ -212,57 +215,57 @@ scheme over `Spec K` with a section, and a section determines a unique map from 
 object. -/
 private def canonicalPointFiberTerminalIndex :
     IsTerminal (op (canonicalPointFinalElement B K hK)) := by
-  let s : GeometricPoint (Spec (.of K)) := canonicalGeometricPoint K
+  let s : GeometricPoint (AlgebraicGeometry.Spec (.of K)) := canonicalGeometricPoint K
   let xT := (canonicalPointFinalElement B K hK).val
   let eT := canonicalPointFinalElement B K hK
-  let lift (X : (geometricPointFiber B (Spec (.of K)) hK s).Elements) : eT ⟶ X := by
+  let lift (X : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK s).Elements) : eT ⟶ X := by
     rcases X with @⟨V, x⟩
-    let q : B.inclusion.obj (B.obj (Spec (.of K)) hK) ⟶
+    let q : B.inclusion.obj (B.obj (AlgebraicGeometry.Spec (.of K)) hK) ⟶
         B.inclusion.obj V.obj.left := x.val
-    have hq : (B.inclusion.preimage q) ≫ V.obj.hom = 𝟙 (B.obj (Spec (.of K)) hK) := by
+    have hq : (B.inclusion.preimage q) ≫ V.obj.hom = 𝟙 (B.obj (AlgebraicGeometry.Spec (.of K)) hK) := by
       apply B.inclusion.map_injective
       rw [B.inclusion.map_comp, B.inclusion.map_preimage, B.inclusion.map_id]
       simpa [q, s] using x.property
     let f : eT.obj ⟶ V := ObjectProperty.homMk (Over.homMk (B.inclusion.preimage q) hq)
-    have hf : (geometricPointFiber B (Spec (.of K)) hK s).map f xT = x := by
+    have hf : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK s).map f xT = x := by
       apply Subtype.ext
-      change 𝟙 (Spec (.of K)) ≫ B.inclusion.map (B.inclusion.preimage q) = q
+      change 𝟙 (AlgebraicGeometry.Spec (.of K)) ≫ B.inclusion.map (B.inclusion.preimage q) = q
       rw [B.inclusion.map_preimage]
       simp
     exact Functor.Elements.homMk f hf
   refine IsTerminal.ofUniqueHom (fun X => (lift X.unop).op) (fun X f => ?_)
   apply Quiver.Hom.unop_inj
   apply Functor.Elements.hom_ext
-  apply (SmallEtale.toScheme B (Spec (.of K)) hK).map_injective
+  apply (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map_injective
   have hv := congrArg Subtype.val (f.unop.map_val.trans (lift X.unop).map_val.symm)
   dsimp [geometricPointFiber] at hv
-  change xT.val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map f.unop.hom =
-    xT.val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map (lift X.unop).hom at hv
+  change xT.val ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f.unop.hom =
+    xT.val ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map (lift X.unop).hom at hv
   simp only [xT] at hv
   exact hv
 
 /-- The stalk at the canonical geometric point of the spectrum of an algebraically closed field
 is evaluation at the final étale object. -/
 private def etaleStalkIsoEvaluationAtCanonicalPoint :
-    etaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK (canonicalGeometricPoint K) ≅
-      sheafToPresheaf (SmallEtale.topology B (Spec (.of K)) hK) (Type (u + 1)) ⋙
-        (evaluation _ _).obj (op (SmallEtale.final B (Spec (.of K)) hK)) := by
-  let s : GeometricPoint (Spec (.of K)) := canonicalGeometricPoint K
+    etaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK (canonicalGeometricPoint K) ≅
+      sheafToPresheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) (Type (u + 1)) ⋙
+        (evaluation _ _).obj (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) := by
+  let s : GeometricPoint (AlgebraicGeometry.Spec (.of K)) := canonicalGeometricPoint K
   let tI := op (canonicalPointFinalElement B K hK)
   have htI : IsTerminal tI := canonicalPointFiberTerminalIndex B K hK
-  refine NatIso.ofComponents (fun F => colimitIsoTerminalIndex
-    ((Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK s)).op ⋙ F.obj)
+  refine NatIso.ofComponents (fun F => CategoryTheory.Limits.colimitIsoTerminalIndex
+    ((Functor.Elements.π (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK s)).op ⋙ F.obj)
     tI htI) ?_
   intro F G α
-  exact colimitIsoTerminalIndex_naturality (Functor.whiskerLeft
-    (Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK s)).op α.hom) tI htI
+  exact CategoryTheory.Limits.colimitIsoTerminalIndex_naturality (Functor.whiskerLeft
+    (Functor.Elements.π (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK s)).op α.hom) tI htI
 
 /-- **Stacks Project, Tag 04JN.** Over an algebraically closed field, taking global sections is
 an equivalence from the small étale topos to the category of sets. -/
 @[stacks 04JN "equivalence by global sections"]
 theorem globalSections_isEquivalence_of_isAlgClosed :
-    (Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK) (Type (u + 1))).IsEquivalence := by
-  let s : GeometricPoint (Spec (.of K)) := canonicalGeometricPoint K
+    (Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) (Type (u + 1))).IsEquivalence := by
+  let s : GeometricPoint (AlgebraicGeometry.Spec (.of K)) := canonicalGeometricPoint K
   let E := etaleSheafStalkEquivalence.{u, u + 1} B K hK s
   let : Subsingleton (GeometricPoint.absoluteGaloisGroup s) :=
     GeometricPoint.subsingleton_absoluteGaloisGroup_of_isAlgClosed K s
@@ -270,39 +273,39 @@ theorem globalSections_isEquivalence_of_isAlgClosed :
       (GeometricPoint.absoluteGaloisGroup s)).IsEquivalence :=
     AlgebraicGeometry.ContinuousGSet.forget_isEquivalence
       (GeometricPoint.absoluteGaloisGroup s)
-  let : (etaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK s).IsEquivalence :=
+  let : (etaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK s).IsEquivalence :=
     Functor.isEquivalence_of_iso E.2.val
   exact Functor.isEquivalence_of_iso
     (etaleStalkIsoEvaluationAtCanonicalPoint B K hK ≪≫
       (Sheaf.ΓNatIsoSheafSections _ _
-        (SmallEtale.finalIsTerminal B (Spec (.of K)) hK)).symm)
+        (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of K)) hK)).symm)
 
 /-- Under the identification of the stalk at the canonical geometric point with evaluation at
 the final étale object, the germ of a section over the final object is that section. -/
 private lemma etaleStalkIsoEvaluationAtCanonicalPoint_hom_app_etaleStalkGerm
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) (Type (u + 1)))
-    (z : F.obj.obj (op (SmallEtale.final B (Spec (.of K)) hK))) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) (Type (u + 1)))
+    (z : F.obj.obj (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK))) :
     (etaleStalkIsoEvaluationAtCanonicalPoint B K hK).hom.app F
-        (etaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK (canonicalGeometricPoint K) F
+        (etaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK (canonicalGeometricPoint K) F
           (canonicalPointFinalElement B K hK) z) = z := by
-  let tI : (geometricPointFiber B (Spec (.of K)) hK
+  let tI : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK
     (canonicalGeometricPoint K)).Elementsᵒᵖ := op (canonicalPointFinalElement B K hK)
   let hI : IsTerminal tI := canonicalPointFiberTerminalIndex B K hK
-  let G := (Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK
+  let G := (Functor.Elements.π (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK
     (canonicalGeometricPoint K))).op ⋙ F.obj
-  change (colimitIsoTerminalIndex G tI hI).hom (colimit.ι G tI z) = z
+  change (CategoryTheory.Limits.colimitIsoTerminalIndex G tI hI).hom (colimit.ι G tI z) = z
   have hfrom : hI.from tI = 𝟙 tI := hI.hom_ext _ _
-  have hz := congrArg (fun k => k z) (colimitIsoTerminalIndex_hom_ι G tI hI tI)
+  have hz := congrArg (fun k => k z) (CategoryTheory.Limits.colimitIsoTerminalIndex_hom_ι G tI hI tI)
   simpa [hfrom] using hz
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A geometric point is the canonical geometric point of the spectrum of its residue field,
 composed with its own structure morphism. -/
 private lemma canonicalGeometricPoint_map_hom (s : GeometricPoint S)
-    (hK : B.Contains (Spec (.of s.residueField))) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of s.residueField))) :
     ((canonicalGeometricPoint s.residueField).map
-        (B.inclusion.map (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+        (B.inclusion.map (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
           (⟨S, hS⟩ : B.Scheme)))).hom =
       s.hom :=
   Category.id_comp s.hom
@@ -311,10 +314,10 @@ private lemma canonicalGeometricPoint_map_hom (s : GeometricPoint S)
 geometric point of the spectrum of its residue field are the same, naturally in the étale
 neighbourhood. -/
 private def canonicalGeometricPointFiberIso (s : GeometricPoint S)
-    (hK : B.Contains (Spec (.of s.residueField))) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of s.residueField))) :
     geometricPointFiber B S hS
         ((canonicalGeometricPoint s.residueField).map
-          (B.inclusion.map (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+          (B.inclusion.map (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
             (⟨S, hS⟩ : B.Scheme)))) ≅
       geometricPointFiber B S hS s :=
   NatIso.ofComponents
@@ -337,25 +340,25 @@ geometric point `sbar` of `S`: it is the functor sending a sheaf to the global s
 pullback along `sbar`. -/
 @[stacks 04JN "the stalk as global sections of the pullback", no_expose]
 def etaleStalkIsoPullbackGlobalSections (s : GeometricPoint S)
-    (hK : B.Contains (Spec (.of s.residueField))) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of s.residueField))) :
     letI : (smallEtaleBaseChange B (⟨s.hom⟩ :
-        (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))).IsContinuous
+        (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))).IsContinuous
         (SmallEtale.topology B S hS)
-        (SmallEtale.topology B (Spec (.of s.residueField)) hK) :=
+        (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) :=
       smallEtaleBaseChange_isContinuous B
-        (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))
-    (smallEtaleBaseChange B (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+        (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))
+    (smallEtaleBaseChange B (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
             (⟨S, hS⟩ : B.Scheme))).sheafPullback (Type (u + 1)) (SmallEtale.topology B S hS)
-          (SmallEtale.topology B (Spec (.of s.residueField)) hK) ⋙
-        Sheaf.Γ (SmallEtale.topology B (Spec (.of s.residueField)) hK) (Type (u + 1)) ≅
+          (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) ⋙
+        Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) (Type (u + 1)) ≅
       etaleStalkFunctor.{u, u + 1} B S hS s :=
-  let f : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme) := ⟨s.hom⟩
+  let f : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme) := ⟨s.hom⟩
   letI : (smallEtaleBaseChange B f).IsContinuous (SmallEtale.topology B S hS)
-      (SmallEtale.topology B (Spec (.of s.residueField)) hK) :=
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) :=
     smallEtaleBaseChange_isContinuous B f
   let P := (smallEtaleBaseChange B f).sheafPullback (Type (u + 1))
-    (SmallEtale.topology B S hS) (SmallEtale.topology B (Spec (.of s.residueField)) hK)
-  let σ : P ⋙ etaleStalkFunctor.{u, u + 1} B (Spec (.of s.residueField)) hK
+    (SmallEtale.topology B S hS) (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK)
+  let σ : P ⋙ etaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of s.residueField)) hK
         (canonicalGeometricPoint s.residueField) ≅
       etaleStalkFunctor.{u, u + 1} B S hS
         ((canonicalGeometricPoint s.residueField).map (B.inclusion.map f)) :=
@@ -363,11 +366,11 @@ def etaleStalkIsoPullbackGlobalSections (s : GeometricPoint S)
   let δ : etaleStalkFunctor.{u, u + 1} B S hS
         ((canonicalGeometricPoint s.residueField).map (B.inclusion.map f)) ≅
       etaleStalkFunctor.{u, u + 1} B S hS s :=
-    CategoryOfElements.sheafColimIsoOfNatIso (SmallEtale.topology B S hS)
+    CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIso (SmallEtale.topology B S hS)
       (canonicalGeometricPointFiberIso B S hS s hK)
   Functor.isoWhiskerLeft P (Sheaf.ΓNatIsoSheafSections
-      (SmallEtale.topology B (Spec (.of s.residueField)) hK) (Type (u + 1))
-      (SmallEtale.finalIsTerminal B (Spec (.of s.residueField)) hK)) ≪≫
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) (Type (u + 1))
+      (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of s.residueField)) hK)) ≪≫
     Functor.isoWhiskerLeft P
       (etaleStalkIsoEvaluationAtCanonicalPoint B s.residueField hK).symm ≪≫ σ ≪≫ δ
 
@@ -377,62 +380,62 @@ neighbourhood to the section of the pullback obtained by restricting along the c
 morphism from the final étale object over `sbar`. -/
 @[stacks 04JN "the comparison on germs"]
 theorem etaleStalkIsoPullbackGlobalSections_inv_app_etaleStalkGerm (s : GeometricPoint S)
-    (hK : B.Contains (Spec (.of s.residueField)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of s.residueField)))
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     (V : (geometricPointFiber B S hS s).Elements)
-    (a : SmallEtale.final B (Spec (.of s.residueField)) hK ⟶
-      (smallEtaleBaseChange B (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+    (a : SmallEtale.final B (AlgebraicGeometry.Spec (.of s.residueField)) hK ⟶
+      (smallEtaleBaseChange B (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
         (⟨S, hS⟩ : B.Scheme))).obj V.obj)
-    (ha : (SmallEtale.toScheme B (Spec (.of s.residueField)) hK).map a ≫
+    (ha : (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of s.residueField)) hK).map a ≫
       B.inclusion.map (pullback.fst V.obj.obj.hom
-        (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+        (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
           (⟨S, hS⟩ : B.Scheme))) = V.val.val)
     (t : F.obj.obj (op V.obj)) :
     letI : (smallEtaleBaseChange B (⟨s.hom⟩ :
-        (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))).IsContinuous
+        (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))).IsContinuous
         (SmallEtale.topology B S hS)
-        (SmallEtale.topology B (Spec (.of s.residueField)) hK) :=
+        (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) :=
       smallEtaleBaseChange_isContinuous B
-        (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))
-    (Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (Spec (.of s.residueField)) hK)
+        (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme))
+    (Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK)
           (Type (u + 1))
-          (SmallEtale.finalIsTerminal B (Spec (.of s.residueField)) hK)).hom.app
+          (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of s.residueField)) hK)).hom.app
         (((smallEtaleBaseChange B (⟨s.hom⟩ :
-            (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+            (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
               (⟨S, hS⟩ : B.Scheme))).sheafPullback (Type (u + 1))
               (SmallEtale.topology B S hS)
-              (SmallEtale.topology B (Spec (.of s.residueField)) hK)).obj F)
+              (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK)).obj F)
         ((etaleStalkIsoPullbackGlobalSections B S hS s hK).inv.app F
           (etaleStalkGerm.{u, u + 1} B S hS s F V t)) =
-      pullbackSectionAlong B (⟨s.hom⟩ : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
+      pullbackSectionAlong B (⟨s.hom⟩ : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶
           (⟨S, hS⟩ : B.Scheme)) F V.obj
-        (SmallEtale.final B (Spec (.of s.residueField)) hK) a t := by
-  let f : (⟨Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme) := ⟨s.hom⟩
+        (SmallEtale.final B (AlgebraicGeometry.Spec (.of s.residueField)) hK) a t := by
+  let f : (⟨AlgebraicGeometry.Spec (.of s.residueField), hK⟩ : B.Scheme) ⟶ (⟨S, hS⟩ : B.Scheme) := ⟨s.hom⟩
   have : (smallEtaleBaseChange B f).IsContinuous (SmallEtale.topology B S hS)
-      (SmallEtale.topology B (Spec (.of s.residueField)) hK) :=
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) :=
     smallEtaleBaseChange_isContinuous B f
-  let s₀ : GeometricPoint (Spec (.of s.residueField)) := canonicalGeometricPoint s.residueField
+  let s₀ : GeometricPoint (AlgebraicGeometry.Spec (.of s.residueField)) := canonicalGeometricPoint s.residueField
   let P := (smallEtaleBaseChange B f).sheafPullback (Type (u + 1))
-    (SmallEtale.topology B S hS) (SmallEtale.topology B (Spec (.of s.residueField)) hK)
+    (SmallEtale.topology B S hS) (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK)
   let γ := Sheaf.ΓNatIsoSheafSections
-    (SmallEtale.topology B (Spec (.of s.residueField)) hK) (Type (u + 1))
-    (SmallEtale.finalIsTerminal B (Spec (.of s.residueField)) hK)
+    (SmallEtale.topology B (AlgebraicGeometry.Spec (.of s.residueField)) hK) (Type (u + 1))
+    (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of s.residueField)) hK)
   let β := etaleStalkIsoEvaluationAtCanonicalPoint B s.residueField hK
-  let σ : P ⋙ etaleStalkFunctor.{u, u + 1} B (Spec (.of s.residueField)) hK s₀ ≅
+  let σ : P ⋙ etaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of s.residueField)) hK s₀ ≅
       etaleStalkFunctor.{u, u + 1} B S hS (s₀.map (B.inclusion.map f)) :=
     smallEtalePullbackStalkIso B f s₀
   let δ : etaleStalkFunctor.{u, u + 1} B S hS (s₀.map (B.inclusion.map f)) ≅
       etaleStalkFunctor.{u, u + 1} B S hS s :=
-    CategoryOfElements.sheafColimIsoOfNatIso (SmallEtale.topology B S hS)
+    CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIso (SmallEtale.topology B S hS)
       (canonicalGeometricPointFiberIso B S hS s hK)
-  let U : (geometricPointFiber B (Spec (.of s.residueField)) hK s₀).Elements :=
+  let U : (geometricPointFiber B (AlgebraicGeometry.Spec (.of s.residueField)) hK s₀).Elements :=
     canonicalPointFinalElement B s.residueField hK
   let V₀ : (geometricPointFiber B S hS (s₀.map (B.inclusion.map f))).Elements :=
     Functor.elementsMk _ V.obj
       ⟨V.val.val, V.val.property.trans (canonicalGeometricPoint_map_hom B S hS s hK).symm⟩
   have hδ : δ.inv.app F (etaleStalkGerm.{u, u + 1} B S hS s F V t) =
       etaleStalkGerm.{u, u + 1} B S hS (s₀.map (B.inclusion.map f)) F V₀ t := by
-    have h := congrArg (fun k => k t) (CategoryOfElements.ι_sheafColimIsoOfNatIso_hom
+    have h := congrArg (fun k => k t) (CategoryTheory.CategoryOfElements.ι_sheafColimIsoOfNatIso_hom
       (SmallEtale.topology B S hS) (canonicalGeometricPointFiberIso B S hS s hK) F V₀)
     rw [CategoryTheory.comp_apply] at h
     have h' : δ.hom.app F
@@ -441,16 +444,16 @@ theorem etaleStalkIsoPullbackGlobalSections_inv_app_etaleStalkGerm (s : Geometri
     exact inv_app_eq_of_hom_app_eq δ F h'
   have hσ : σ.inv.app F
         (etaleStalkGerm.{u, u + 1} B S hS (s₀.map (B.inclusion.map f)) F V₀ t) =
-      etaleStalkGerm.{u, u + 1} B (Spec (.of s.residueField)) hK s₀ (P.obj F) U
-        (pullbackSectionAlong B f F V.obj (SmallEtale.final B (Spec (.of s.residueField)) hK)
+      etaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of s.residueField)) hK s₀ (P.obj F) U
+        (pullbackSectionAlong B f F V.obj (SmallEtale.final B (AlgebraicGeometry.Spec (.of s.residueField)) hK)
           a t) := by
-    have haU : U.val.val ≫ (SmallEtale.toScheme B (Spec (.of s.residueField)) hK).map a ≫
+    have haU : U.val.val ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of s.residueField)) hK).map a ≫
         B.inclusion.map (pullback.fst V₀.obj.obj.hom f) = V₀.val.val :=
       (Category.id_comp _).trans ha
     have h' : σ.hom.app F
-        (etaleStalkGerm.{u, u + 1} B (Spec (.of s.residueField)) hK s₀ (P.obj F) U
+        (etaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of s.residueField)) hK s₀ (P.obj F) U
           (pullbackSectionAlong B f F V.obj
-            (SmallEtale.final B (Spec (.of s.residueField)) hK) a t)) =
+            (SmallEtale.final B (AlgebraicGeometry.Spec (.of s.residueField)) hK) a t)) =
         etaleStalkGerm.{u, u + 1} B S hS (s₀.map (B.inclusion.map f)) F V₀ t :=
       smallEtalePullbackStalkIso_germ B f s₀ F U V₀ a haU t
     exact inv_app_eq_of_hom_app_eq σ F h'
@@ -464,3 +467,4 @@ theorem etaleStalkIsoPullbackGlobalSections_inv_app_etaleStalkGerm (s : Geometri
 end AlgebraicGeometry
 
 end
+end Stacks

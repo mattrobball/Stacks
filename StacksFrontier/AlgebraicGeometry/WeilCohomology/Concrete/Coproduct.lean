@@ -82,12 +82,12 @@ theorem smooth_coprod_desc {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [Smo
 `f : X ⟶ Spec(k)` and `g : Y ⟶ Spec(k)` are projective, so is `coprod.desc f g`. -/
 @[ega "II 5.5.6" "special case"]
 theorem isProjectiveMorphism_coprod_desc {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (hf : IsProjectiveMorphism f)
-    (hg : IsProjectiveMorphism g) : IsProjectiveMorphism (coprod.desc f g) := by
-  have hS : HasAmpleInvertibleSheaf (Spec (.of k)) := (hasAmpleInvertibleSheaf_iff _).mpr
+    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (hf : AlgebraicGeometry.IsProjectiveMorphism f)
+    (hg : AlgebraicGeometry.IsProjectiveMorphism g) : AlgebraicGeometry.IsProjectiveMorphism (coprod.desc f g) := by
+  have hS : AlgebraicGeometry.HasAmpleInvertibleSheaf (Spec (.of k)) := (AlgebraicGeometry.hasAmpleInvertibleSheaf_iff _).mpr
     ⟨Stacks.Ample.unitModule _, inferInstance, Stacks.Ample.isAmple_unitModule_of_isAffine _⟩
-  rw [← isProjective_iff_isProjectiveMorphism_of_hasAmpleInvertibleSheaf _ hS] at hf hg ⊢
-  exact isProjective_coprod_desc f g hS hf hg
+  rw [← AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_hasAmpleInvertibleSheaf _ hS] at hf hg ⊢
+  exact AlgebraicGeometry.isProjective_coprod_desc f g hS hf hg
 
 variable {k : Type u} [Field k] (X Y : (SmoothProjectiveScheme k).FullSubcategory)
 
@@ -97,9 +97,9 @@ def coprodObj : (SmoothProjectiveScheme k).FullSubcategory :=
   ⟨Over.mk (coprod.desc X.obj.hom Y.obj.hom),
     smooth_coprod_desc _ _,
     (isProjectiveMorphism_coprod_desc _ _
-        ((isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+        ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
         (SmoothProjectiveScheme.isProjective X))
-      ((isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+      ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
           (SmoothProjectiveScheme.isProjective Y))).isProjective⟩
 
 /-- The underlying scheme of `coprodObj X Y` is the disjoint union of the underlying schemes. -/
@@ -313,19 +313,19 @@ private theorem fiberDimensionAt_of_comp_eq {U V S : Scheme.{u}} (j : U ⟶ V) [
     topologicalKrullDimAt (g.fiber (g x)) (g.asFiber x) =
       topologicalKrullDimAt (f.fiber (f (j x))) (f.asFiber (j x)) := by
   subst h
-  exact fiberDimensionAt_comp_openImmersion j f x
+  exact AlgebraicGeometry.fiberDimensionAt_comp_openImmersion j f x
 
 /-- **A disjoint union is equidimensional of dimension `d` exactly when both summands are**: the
 structure morphism of `X ⨿ Y` has relative dimension `d` over `k` if and only if those of `X` and
 `Y` do. -/
 theorem relativeDimension_pt_iff (hc : IsColimit c) (d : ℕ) :
-    RelativeDimension c.pt.obj.hom d ↔
-      RelativeDimension X.obj.hom d ∧ RelativeDimension Y.obj.hom d := by
+    AlgebraicGeometry.RelativeDimension c.pt.obj.hom d ↔
+      AlgebraicGeometry.RelativeDimension X.obj.hom d ∧ AlgebraicGeometry.RelativeDimension Y.obj.hom d := by
   have := isOpenImmersion_inl hc
   have := isOpenImmersion_inr hc
   have hl := fiberDimensionAt_of_comp_eq _ _ _ (Over.w c.inl.hom)
   have hr := fiberDimensionAt_of_comp_eq _ _ _ (Over.w c.inr.hom)
-  simp only [relativeDimension_iff_forall_topologicalKrullDimAt]
+  simp only [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   refine ⟨fun h => ⟨fun x => (hl x).trans (h _), fun y => (hr y).trans (h _)⟩, fun ⟨hX, hY⟩ z => ?_⟩
   rcases Set.eq_univ_iff_forall.mp (isCompl_range_inl_inr hc).sup_eq_top z with
     ⟨x, rfl⟩ | ⟨y, rfl⟩
@@ -333,8 +333,8 @@ theorem relativeDimension_pt_iff (hc : IsColimit c) (d : ℕ) :
   · exact (hr y).symm.trans (hY y)
 
 /-- **If `X` and `Y` are equidimensional of the same dimension `d`, so is `X ⨿ Y`.** -/
-theorem relativeDimension_pt (hc : IsColimit c) {d : ℕ} (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom d) : RelativeDimension c.pt.obj.hom d :=
+theorem relativeDimension_pt (hc : IsColimit c) {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom d) : AlgebraicGeometry.RelativeDimension c.pt.obj.hom d :=
   (relativeDimension_pt_iff hc d).mpr ⟨hX, hY⟩
 
 end SmoothProjectiveScheme

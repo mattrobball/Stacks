@@ -99,7 +99,7 @@ topology.  This is the form that applies to the chosen big `τ`-sites and to the
 site, neither of which is the full slice `Over S`. -/
 public theorem isSheaf_associatedPresheaf_of_isContinuous :
     Presheaf.IsSheaf K (Stacks.Sites.associatedPresheaf S F toOver) :=
-  toOver.op_comp_isSheaf_of_isSheaf _ _ _ (quasiCoherentPresheaf_isSheaf_fpqc' S F)
+  toOver.op_comp_isSheaf_of_isSheaf _ _ _ (AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc' S F)
 
 /-- The structure sheaf `𝒪` of a site of schemes over `S` presented by a functor continuous for
 the fpqc topology.  Its sections over an object are the global functions on the underlying

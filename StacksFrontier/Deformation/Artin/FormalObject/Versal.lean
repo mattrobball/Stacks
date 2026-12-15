@@ -64,11 +64,12 @@ category over the big fppf site keeps its own object and morphism universes.
 * [Stacks Project, Tag 0CXH](https://stacks.math.columbia.edu/tag/0CXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -90,8 +91,8 @@ public instance versal_predeformationCategory_category
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- A formal object of a category over the big fppf site of `S`, read as a formal object of the
 predeformation category of its closed fibre: the same complete local base, the level `n` being
@@ -118,8 +119,8 @@ end
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- A formal object `ξ` of a category fibred in groupoids over the big fppf site of `S` is
 versal *relative to `Λ`*, for a ring `Λ` with a morphism `iΛ : Spec Λ ⟶ S` through which the
@@ -136,7 +137,7 @@ the two agree, and the answer does not depend on the affine open
 (`Deformation.Artin.FormalObject.isVersal_iff_of_isOpenImmersion`). The notion of
 **Stacks 0CXJ** itself, which depends on no auxiliary data, is
 `Deformation.Artin.FormalObject.IsVersalOverScheme`. -/
-def FormalObject.IsVersal (hp : p.IsFiberedInGroupoids) (ξ : FormalObject B S hS p)
+def FormalObject.IsVersal (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (ξ : FormalObject B S hS p)
     (Λ : Type u) [CommRing Λ] [Algebra Λ ξ.base.R] (iΛ : Spec (.of Λ) ⟶ S)
     (hR : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS) : Prop :=
   Deformation.IsVersal
@@ -161,7 +162,7 @@ opens. In particular it is the same for the affine opens with `Λ → k` finite 
 **Stacks 07T2** picks. -/
 @[stacks 0CXJ "versal for one, equivalently every, affine open `Spec Λ ⊆ S` through which \
 the closed point factors; the independence is `FormalObject.isVersal_iff_of_isOpenImmersion`"]
-def FormalObject.IsVersalOverScheme (hp : p.IsFiberedInGroupoids)
+def FormalObject.IsVersalOverScheme (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (ξ : FormalObject B S hS p) : Prop :=
   ∃ (Λ : Type u) (_ : CommRing Λ) (iΛ : Spec (.of Λ) ⟶ S) (_ : IsOpenImmersion iΛ)
     (_ : Algebra Λ ξ.base.R)
@@ -170,7 +171,7 @@ def FormalObject.IsVersalOverScheme (hp : p.IsFiberedInGroupoids)
 
 /-- Versality of `ξ` relative to `Λ` is versality, in the sense of **Stacks 06HR**, of the formal
 object of the predeformation category of its closed fibre that `ξ` determines. -/
-theorem FormalObject.isVersal_iff (hp : p.IsFiberedInGroupoids) (ξ : FormalObject B S hS p)
+theorem FormalObject.isVersal_iff (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (ξ : FormalObject B S hS p)
     (Λ : Type u) [CommRing Λ] [Algebra Λ ξ.base.R] (iΛ : Spec (.of Λ) ⟶ S)
     (hR : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS) :
     FormalObject.IsVersal B S hS p hp ξ Λ iΛ hR ↔
@@ -183,7 +184,7 @@ theorem FormalObject.isVersal_iff (hp : p.IsFiberedInGroupoids) (ξ : FormalObje
 /-- A versal formal object exhibits its complete local base as the base of a versal formal
 object of the predeformation category of its closed fibre. -/
 theorem FormalObject.exists_versalPredeformationFormalObject
-    (hp : p.IsFiberedInGroupoids) (ξ : FormalObject B S hS p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (ξ : FormalObject B S hS p)
     (Λ : Type u) [CommRing Λ] [Algebra Λ ξ.base.R] (iΛ : Spec (.of Λ) ⟶ S)
     (hR : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS)
     (hversal : FormalObject.IsVersal B S hS p hp ξ Λ iΛ hR) :
@@ -201,3 +202,4 @@ end
 end Deformation.Artin
 
 end
+end Stacks

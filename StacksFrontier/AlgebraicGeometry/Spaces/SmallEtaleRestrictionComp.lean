@@ -143,9 +143,10 @@ functor of sites.
 * [Stacks Project, Tag 03LS](https://stacks.math.columbia.edu/tag/03LS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### A general fact about equivalences
 
@@ -177,8 +178,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The comparison of the small étale inverse image of an étale morphism with restriction of
@@ -239,7 +241,7 @@ theorem smallToposMorphism_comparison_inverseCompIso (f : X ⟶ Y) :
     Iso.inverseCompIso (G := smallEtaleToposEquiv B S hS X)
         (smallToposMorphism_comparison B S hS f).symm =
       Iso.refl _ :=
-  inverseCompIso_unitIso _ _
+  CategoryTheory.inverseCompIso_unitIso _ _
 
 /-- `AlgebraicGeometry.Space.smallEtalePostcompAdjunctionPushforward` is the conjugate of the
 spaces-étale restriction adjunction by the comparison equivalences of Stacks 03G1, retyped on
@@ -259,7 +261,7 @@ theorem smallEtalePostcompAdjunctionPushforward_eq_ofNatIsoLeft (f : X ⟶ Y)
             (Iso.inverseCompIso (G := smallEtaleToposEquiv B S hS Y)
               (smallEtalePostcompComparisonSquare B S hS f hf).symm)).ofNatIsoRight e)
       (smallToposMorphism_comparison_inverseCompIso B S hS f)).trans
-    (Adjunction.ofNatIsoRight_refl _)
+    (CategoryTheory.Adjunction.ofNatIsoRight_refl _)
 
 /-- The canonical comparison
 `AlgebraicGeometry.Space.smallToposMorphism_inverseImageUniq` of the two left adjoints is the
@@ -274,7 +276,7 @@ theorem smallToposMorphism_inverseImageUniq_eq_transport (f : X ⟶ Y)
       Functor.isoWhiskerLeft (smallEtaleToposEquiv B S hS Y).inverse
         (Functor.isoWhiskerRight (spacesToposMorphism_inverseImageIso B S hS f hf)
           (smallEtaleToposEquiv B S hS X).functor) :=
-  leftAdjointUniq_transport _ _ _ _
+  CategoryTheory.leftAdjointUniq_transport _ _ _ _
 
 /-- The comparison `AlgebraicGeometry.Space.smallToposMorphism_inverseImageIso` Stacks 03LQ
 supplies, with the identity comparison square of
@@ -310,7 +312,7 @@ theorem smallToposMorphism_inverseImageIso_eq_uniq (f : X ⟶ Y) (hf : IsEtale B
     ((congrArg (fun i => i ≪≫ Iso.inverseCompIso (G := smallEtaleToposEquiv B S hS Y)
           (smallEtalePostcompComparisonSquare B S hS f hf).symm)
         (smallToposMorphism_inverseImageUniq_eq_transport B S hS f hf).symm).trans
-      ((Adjunction.leftAdjointUniq_ofNatIsoLeft (smallToposMorphism B S hS f).adj _ _).symm.trans
+      ((CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoLeft (smallToposMorphism B S hS f).adj _ _).symm.trans
         (congrArg (fun a => Adjunction.leftAdjointUniq (smallToposMorphism B S hS f).adj a)
           (smallEtalePostcompAdjunctionPushforward_eq_ofNatIsoLeft B S hS f hf).symm)))
 
@@ -472,7 +474,7 @@ theorem conjugateEquiv_smallEtalePostcompAdjunctionPushforward (k : X ⟶ Y) (l 
   rw [smallEtalePostcompAdjunctionPushforward_eq_ofNatIsoLeft B S hS k hk,
     smallEtalePostcompAdjunctionPushforward_eq_ofNatIsoLeft B S hS l hl,
     smallEtalePostcompAdjunctionPushforward_eq_ofNatIsoLeft B S hS (k ≫ l) hkl]
-  refine Eq.trans (conjugateEquiv_transport_comp_ofNatIsoLeft
+  refine Eq.trans (CategoryTheory.conjugateEquiv_transport_comp_ofNatIsoLeft
     (smallEtaleToposEquiv B S hS X) (smallEtaleToposEquiv B S hS Y)
       (smallEtaleToposEquiv B S hS Z)
     (spacesEtalePostcompSheafAdjunction B S hS (Type (u + 1)) k hk)
@@ -498,7 +500,7 @@ theorem smallEtalePostcompAdjunctionPushforward_comp (k : X ⟶ Y) (l : Y ⟶ Z)
       ((smallEtalePostcompAdjunctionPushforward B S hS l hl).comp
         (smallEtalePostcompAdjunctionPushforward B S hS k hk)).ofNatIsoRight
           (smallToposMorphism_comp B S hS k l) :=
-  Adjunction.eq_ofNatIsoRight_of_conjugateEquiv_id _ _ _
+  CategoryTheory.Adjunction.eq_ofNatIsoRight_of_conjugateEquiv_id _ _ _
     (conjugateEquiv_smallEtalePostcompAdjunctionPushforward B S hS k l hk hl hkl)
 
 /-- **The bridge between Stacks 03LQ and Stacks 03G2, part (3)**, for the canonical comparison
@@ -524,7 +526,7 @@ theorem smallToposMorphism_inverseImageUniq_comp (k : X ⟶ Y) (l : Y ⟶ Z)
             (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Z.obj))
           (smallToposMorphism_inverseImageUniq B S hS k hk).hom =
       (smallToposMorphism_inverseImageUniq B S hS (k ≫ l) hkl).hom :=
-  Adjunction.leftAdjointUniq_hom_comp_whisker _ _ _ _ _ _ _
+  CategoryTheory.Adjunction.leftAdjointUniq_hom_comp_whisker _ _ _ _ _ _ _
     (smallEtalePostcompAdjunctionPushforward_comp B S hS k l hk hl hkl)
 
 /-- **The bridge between Stacks 03LQ and Stacks 03G2, part (3)**, for the comparison
@@ -552,3 +554,4 @@ theorem smallToposMorphism_inverseImageIso_comp (k : X ⟶ Y) (l : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -156,26 +156,26 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (𝒮 : ℕ → 
 homogeneity proof, which is the form `Stacks.RingTheory.HomogeneousQuotient.quotientGrading`
 consumes. It is the absolute analogue of the graded ideal of Stacks Tag 0801. -/
 @[ega "II 2.9.2", ega "II 3.6.2" "(ii), special case"]
-def homogeneousIdealOfClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+def homogeneousIdealOfClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     HomogeneousIdeal 𝒮 :=
   ⟨idealOfClosedSubscheme 𝒮 i, idealOfClosedSubscheme_isHomogeneous 𝒮 i⟩
 
 /-- **`Proj` of the quotient by the ideal of `Z`.** The absolute analogue of the target of Tag
 0801's isomorphism. -/
-abbrev projQuotient {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] : Scheme.{u} :=
-  Proj (quotientGrading 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i))
+abbrev projQuotient {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] : Scheme.{u} :=
+  AlgebraicGeometry.Proj (quotientGrading 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i))
 
 /-! ### The clauses that come from existing results -/
 
 /-- **Tag 0801's `quotient_epi` clause, in every degree.** The degree-`n` piece of the quotient is
 by construction the image of `𝒮 n`. -/
-theorem surjective_quotientMk {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (n : ℕ) :
+theorem surjective_quotientMk {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (n : ℕ) :
     Function.Surjective
       (GradedRingHom.gradedAddHom (quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i)) n) :=
   surjective_gradedAddHom_quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i) n
 
 /-- Degreewise surjectivity in the eventual form the `Proj` machinery consumes. -/
-theorem eventually_surjective_quotientMk {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem eventually_surjective_quotientMk {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] :
     ∀ᶠ d : ℕ in Filter.atTop,
       Function.Surjective
@@ -185,7 +185,7 @@ theorem eventually_surjective_quotientMk {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
 /-- **Tag 0801's `domain_eq_top` clause.** The induced morphism on `Proj` is everywhere defined,
 because the quotient map is surjective in every degree. This is
 `Stacks.AlgebraicGeometry.RelativeProjChain.mapDomain_eq_top_of_eventually_surjective`. -/
-theorem mapDomain_eq_top {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+theorem mapDomain_eq_top {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     Stacks.AlgebraicGeometry.ProjShared.mapDomain 𝒮
       (quotientGrading 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i))
       (quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i)) = ⊤ :=
@@ -196,8 +196,8 @@ theorem mapDomain_eq_top {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersi
 whole of `Proj (𝒮 / I)` by `Stacks.ClosedSubschemeProjQuotient.mapDomain_eq_top`. The absolute
 analogue of Tag 07ZG's `relativeProjMap`, as Tag 0801 reads it through its `domain_eq_top`
 clause. -/
-abbrev ambientHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
-    projQuotient 𝒮 i ⟶ Proj 𝒮 :=
+abbrev ambientHom {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
+    projQuotient 𝒮 i ⟶ AlgebraicGeometry.Proj 𝒮 :=
   Stacks.AlgebraicGeometry.RelativeProj.mapHomOfTop 𝒮
     (quotientGrading 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i))
     (quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i)) (mapDomain_eq_top 𝒮 i)
@@ -207,7 +207,7 @@ abbrev ambientHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
 part (2) on the whole of `Proj` — at the graded quotient map, whose degreewise
 surjectivity is `Stacks.ClosedSubschemeProjQuotient.surjective_quotientMk`. -/
 @[ega "II 2.9.2" "(i), special case"]
-theorem isClosedImmersion_ambientHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+theorem isClosedImmersion_ambientHom {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     IsClosedImmersion (ambientHom 𝒮 i) :=
   Stacks.AlgebraicGeometry.SegreClosedImmersion.isClosedImmersion_mapHomOfTop _ _ _ _
     (eventually_surjective_quotientMk 𝒮 i)
@@ -221,14 +221,14 @@ theorem isClosedImmersion_ambientHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsC
 its lines 136-144 why it has to be bundled — the target is reached through a semireducible
 `Scheme.Modules.presheaf`, so `map_zero` cannot be instantiated against the unbundled
 application. It is `private` there, so it is rebuilt here rather than reused. -/
-private def equationHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (n : ℕ) :
+private def equationHom {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (n : ℕ) :
     𝒮 n →+ Γ((Scheme.Modules.pullback i).obj
       (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)), ⊤) :=
   AddMonoidHom.comp
     (AddMonoidHom.mk'
-      (fun s => pullbackGlobalSections i
+      (fun s => AlgebraicGeometry.pullbackGlobalSections i
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) s)
-      (fun s t => map_add (ConcreteCategory.hom (pullbackGlobalSections i
+      (fun s t => map_add (ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections i
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)))) s t))
     (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSectionHom 𝒮 n)
 
@@ -238,9 +238,9 @@ components pulls back to zero on `Z`.
 
 This is `Stacks.RingTheory.HomogeneousQuotient.ker_quotientMk` followed by
 `Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.mem_idealOfClosedSubscheme_iff`. -/
-theorem quotientMk_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (a : S) :
+theorem quotientMk_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (a : S) :
     quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i) a = 0 ↔
-      ∀ n : ℕ, pullbackGlobalSections i
+      ∀ n : ℕ, AlgebraicGeometry.pullbackGlobalSections i
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n
           ((DirectSum.decompose 𝒮 a) n)) = 0 := by
@@ -256,10 +256,10 @@ is specified by its kernel against the restriction of the canonical homogeneous 
 closed subscheme, degree by degree. The reduction from
 `Stacks.ClosedSubschemeProjQuotient.quotientMk_eq_zero_iff` is that a homogeneous element has one
 nonzero component. -/
-theorem quotientMk_coe_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
+theorem quotientMk_coe_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
     (n : ℕ) (a : 𝒮 n) :
     quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i) (a : S) = 0 ↔
-      pullbackGlobalSections i
+      AlgebraicGeometry.pullbackGlobalSections i
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) = 0 := by
   classical
@@ -288,7 +288,7 @@ ambient `Proj`, and the identification of `Z` with `Proj` of the quotient over t
 Tag 0801's `domain_eq_top` is not a field here: it is proved outright by
 `Stacks.ClosedSubschemeProjQuotient.mapDomain_eq_top` and is already inside `ambientHom`. Tag
 0801's `twist_comparison` has no absolute analogue; see the module documentation. -/
-structure ProjQuotientPresentation {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+structure ProjQuotientPresentation {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] where
   /-- The quotient maps are surjective in every degree. -/
   quotient_epi (n : ℕ) :
@@ -297,7 +297,7 @@ structure ProjQuotientPresentation {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
   /-- The quotient ideal is exactly the degreewise set of equations for `Z`. -/
   quotient_kernel (n : ℕ) (a : 𝒮 n) :
     quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i) (a : S) = 0 ↔
-      pullbackGlobalSections i
+      AlgebraicGeometry.pullbackGlobalSections i
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) = 0
   /-- `Proj` of the quotient is a closed subscheme of the ambient `Proj`. -/
@@ -339,7 +339,7 @@ Noetherian graded ring generated in degree one, and
 `Stacks.ProjQuotientFiniteCover.saturationIdentification_of_cover`
 (`../ProjQuotientFiniteCover/Basic.lean`) for a graded ring generated in degree one carrying a
 finite family of degree-one elements whose standard opens cover `Proj 𝒮`. -/
-def SaturationIdentification {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] : Prop :=
+def SaturationIdentification {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] : Prop :=
   ∃ e : Z ≅ projQuotient 𝒮 i, e.hom ≫ ambientHom 𝒮 i = i
 
 /-- **Stacks Tag 0801's presentation at the absolute `Proj`, from the one clause named above.**
@@ -348,7 +348,7 @@ the seven fields of Tag 0801's presentation are discharged from existing results
 absolute analogue, and
 `SaturationIdentification` supplies only the isomorphism and its compatibility. -/
 theorem projQuotientPresentation_of_saturationIdentification
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (h : SaturationIdentification 𝒮 i) :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (h : SaturationIdentification 𝒮 i) :
     Nonempty (ProjQuotientPresentation 𝒮 i) := by
   obtain ⟨e, he⟩ := h
   exact ⟨{ quotient_epi := surjective_quotientMk 𝒮 i

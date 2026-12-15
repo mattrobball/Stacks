@@ -124,13 +124,15 @@ proved for the scheme-level theory and are used verbatim. Only the analogue of
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -138,9 +140,9 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Functoriality
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- The map `Hⁱ(X, F) ⟶ Hⁱ(X, G)` of `A`-modules induced by a morphism `F ⟶ G` of
 `𝒪_X`-modules: functoriality of `AlgebraicGeometry.Space.cohomologyOverBase` in the module.
@@ -148,30 +150,30 @@ variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec 
 Like `AlgebraicGeometry.Space.cohomologyOverBaseIso` this is a composite of the functoriality of
 the derived global sections of the small étale ringed site and of restriction of scalars along
 `AlgebraicGeometry.Space.baseRingHom`. -/
-def cohomologyOverBaseMap {M N : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX}
+def cohomologyOverBaseMap {M N : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX}
     (φ : M ⟶ N) (i : ℕ) :
     cohomologyOverBase.{u, w} A B hA X hX M i ⟶ cohomologyOverBase.{u, w} A B hA X hX N i :=
   (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map
     ((Stacks.Cohomology.SiteModules.globalModuleCohomology.{u + 1, u, u, max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) i).map φ)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) i).map φ)
 
 /-- **`AlgebraicGeometry.Space.cohomologyOverBaseMap` takes the identity to the identity**, since
 both functors it is composed from do. -/
-theorem cohomologyOverBaseMap_id (M : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX)
+theorem cohomologyOverBaseMap_id (M : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
     (i : ℕ) :
     cohomologyOverBaseMap.{u, w} A B hA X hX (𝟙 M) i =
       𝟙 (cohomologyOverBase.{u, w} A B hA X hX M i) :=
   (congrArg (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map
     ((Stacks.Cohomology.SiteModules.globalModuleCohomology.{u + 1, u, u, max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) i).map_id M)).trans
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) i).map_id M)).trans
     ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map_id _)
 
 /-- **`AlgebraicGeometry.Space.cohomologyOverBaseMap` takes a composite to the composite**, since
 both functors it is composed from do. -/
 theorem cohomologyOverBaseMap_comp
-    {M N P : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX} (φ : M ⟶ N) (ψ : N ⟶ P)
+    {M N P : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX} (φ : M ⟶ N) (ψ : N ⟶ P)
     (i : ℕ) :
     cohomologyOverBaseMap.{u, w} A B hA X hX (φ ≫ ψ) i =
       cohomologyOverBaseMap.{u, w} A B hA X hX φ i ≫
@@ -179,7 +181,7 @@ theorem cohomologyOverBaseMap_comp
   (congrArg (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map
     ((Stacks.Cohomology.SiteModules.globalModuleCohomology.{u + 1, u, u, max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) i).map_comp φ ψ)).trans
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) i).map_comp φ ψ)).trans
     ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map_comp _ _)
 
 end Functoriality
@@ -188,9 +190,9 @@ end Functoriality
 
 section LongExactSequence
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- Restriction of scalars along `AlgebraicGeometry.Space.baseRingHom` changes neither the
 underlying types nor the underlying functions, so it carries exactness of a short complex of
@@ -198,7 +200,7 @@ modules over the global functions to exactness of the pair of `A`-linear maps. -
 private lemma function_exact_restrictScalars
     {T : ShortComplex (ModuleCat.{max (u + 1) w} (Stacks.Cohomology.SiteModules.GlobalSectionRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))))}
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))))}
     (h : T.Exact) :
     Function.Exact ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map T.f)
       ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map T.g) :=
@@ -210,7 +212,7 @@ are connecting maps `Hⁱ(X, F₃) ⟶ Hⁱ⁺¹(X, F₁)` of `A`-modules for wh
 `0 ⟶ H⁰(X, F₁) ⟶ H⁰(X, F₂) ⟶ H⁰(X, F₃) ⟶ H¹(X, F₁) ⟶ H¹(X, F₂) ⟶ ⋯` is exact. There is no
 hypothesis on the base ring, on a morphism to the base, or on the modules. -/
 theorem exists_cohomologyOverBase_longExactSequence
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX)}
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX)}
     (hS : S.ShortExact) :
     ∃ d : ∀ i : ℕ, cohomologyOverBase.{u, w} A B hA X hX S.X₃ i ⟶
         cohomologyOverBase.{u, w} A B hA X hX S.X₁ (i + 1),
@@ -220,7 +222,7 @@ theorem exists_cohomologyOverBase_longExactSequence
         (∀ i, Function.Exact (cohomologyOverBaseMap.{u, w} A B hA X hX S.g i) (d i)) ∧
         ∀ i, Function.Exact (d i) (cohomologyOverBaseMap.{u, w} A B hA X hX S.f (i + 1)) := by
   let E := Stacks.Cohomology.SiteModules.cohomologyDeltaFunctor.{u + 1, u, u, max (u + 1) w}
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
   refine ⟨fun i => (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).map (E.δ hS i),
     ?_, ?_, ?_, ?_⟩
   · exact fun _ _ hab => (ModuleCat.mono_iff_injective _).1 (E.mono_map_f hS) hab
@@ -234,9 +236,9 @@ end LongExactSequence
 
 section Propagation
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
 
 /-- A cohomology module over a field that vanishes is finite-dimensional. This restates
 `AlgebraicGeometry.finiteDimensional_of_isZero`, which is available only for `ModuleCat.{u} k`,
@@ -252,7 +254,7 @@ and `Hⁱ(X, F₃)` are finite-dimensional over `k`, so is `Hⁱ(X, F₂)`: the 
 sequence by `AlgebraicGeometry.Space.exists_cohomologyOverBase_longExactSequence`. There is no
 hypothesis on a morphism to the base or on the modules. -/
 theorem finiteDimensional_cohomologyOverBase_of_shortExact
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
     (i : ℕ) (h₁ : FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i))
     (h₃ : FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i)) :
     FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₂ i) := by
@@ -266,7 +268,7 @@ theorem finiteDimensional_cohomologyOverBase_of_shortExact
 `Hⁱ(X, F₃)` vanish then so does `Hⁱ(X, F₂)`: a class in the middle maps to zero, hence comes from
 the left, which is zero. There is no hypothesis on a morphism to the base or on the modules. -/
 theorem isZero_cohomologyOverBase_of_shortExact
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
     (i : ℕ) (h₁ : IsZero (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i))
     (h₃ : IsZero (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i)) :
     IsZero (cohomologyOverBase.{u, w} k B hk X hX S.X₂ i) := by
@@ -285,25 +287,25 @@ end Propagation
 
 section EulerCharacteristic
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
 
 /-- **Stacks 0DN1.** The Euler characteristic of a coherent module `F` on a proper algebraic
 space `X` over a field `k`: the alternating sum `∑ᵢ (-1)ⁱ dim_k Hⁱ(X, F)` of the dimensions over
 `k` of the cohomology modules of `F` on the small étale site of `X`. -/
 @[stacks 0DN1]
 def eulerCharacteristic (f : X ⟶ yoneda.obj (baseObject k B hk))
-    (_hf : IsProper B (Spec (.of k)) hk f)
-    (F : Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)
-    [IsCoherent B (Spec (.of k)) hk X hX F] : ℤ :=
+    (_hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX F] : ℤ :=
   ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX F i) : ℤ)
 
 /-- The defining alternating-sum formula for the Euler characteristic. -/
 theorem eulerCharacteristic_eq_finsum (f : X ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f)
-    (F : Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)
-    [IsCoherent B (Spec (.of k)) hk X hX F] :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX F] :
     eulerCharacteristic.{u, w} k B hk X hX f hf F =
       ∑ᶠ i : ℕ,
         (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX F i) : ℤ) :=
@@ -317,9 +319,9 @@ The isomorphism induces one of the cohomology modules in every degree, by
 `AlgebraicGeometry.Space.cohomologyOverBaseIso`, and isomorphic `k`-modules have the same
 dimension, so the two alternating sums agree term by term. -/
 theorem eulerCharacteristic_congr (f : X ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f)
-    {M N : Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX} (e : M ≅ N)
-    [IsCoherent B (Spec (.of k)) hk X hX M] [IsCoherent B (Spec (.of k)) hk X hX N] :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    {M N : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX} (e : M ≅ N)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX M] [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX N] :
     eulerCharacteristic.{u, w} k B hk X hX f hf M =
       eulerCharacteristic.{u, w} k B hk X hX f hf N := by
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
@@ -331,7 +333,7 @@ sequence**: the two steps of the proof of Stacks 0DN2, namely the long exact seq
 rank-nullity, with the finiteness of Stacks 08AS and the vanishing in large degrees carried as
 hypotheses for all three modules. -/
 theorem finsum_alternating_finrank_cohomologyOverBase_add_of_shortExact
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
     (hfin₁ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i))
     (hfin₂ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₂ i))
     (hfin₃ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i)) (N : ℕ)
@@ -346,7 +348,7 @@ theorem finsum_alternating_finrank_cohomologyOverBase_add_of_shortExact
           (Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i) : ℤ) := by
   obtain ⟨d, hinj, hfg, hgd, hdf⟩ :=
     exists_cohomologyOverBase_longExactSequence.{u, w} k B hk X hX hS
-  have hzero {F : Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX} {i : ℕ}
+  have hzero {F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX} {i : ℕ}
       (h : IsZero (cohomologyOverBase.{u, w} k B hk X hX F i)) :
       Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX F i) = 0 :=
     have := ModuleCat.subsingleton_of_isZero h
@@ -365,7 +367,7 @@ from the outer two terms.** The finiteness of Stacks 08AS and the vanishing in l
 assumed for `F₁` and `F₃` only, the finiteness only in the degrees below the vanishing bound;
 for `F₂` both follow from the long exact sequence. -/
 theorem finsum_alternating_finrank_cohomologyOverBase_add_of_shortExact_of_outer
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
     (N : ℕ)
     (hfin₁ : ∀ i < N, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i))
     (hfin₃ : ∀ i < N, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i))
@@ -377,7 +379,7 @@ theorem finsum_alternating_finrank_cohomologyOverBase_add_of_shortExact_of_outer
           (Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i) : ℤ)) +
         ∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
           (Module.finrank k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i) : ℤ) := by
-  have hall : ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX,
+  have hall : ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX,
       (∀ i < N, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX F i)) →
       (∀ i, N ≤ i → IsZero (cohomologyOverBase.{u, w} k B hk X hX F i)) →
       ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX F i) := fun F hfin hvan i =>
@@ -399,10 +401,10 @@ over a field and a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of 
 and vanishes beyond a common bound. Properness and coherence are hypotheses of
 `AlgebraicGeometry.Space.eulerCharacteristic` and are used nowhere in the proof. -/
 theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional_of_isZero
-    (f : X ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
-    [IsCoherent B (Spec (.of k)) hk X hX S.X₁] [IsCoherent B (Spec (.of k)) hk X hX S.X₂]
-    [IsCoherent B (Spec (.of k)) hk X hX S.X₃]
+    (f : X ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₁] [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₂]
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₃]
     (hfin₁ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₁ i))
     (hfin₂ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₂ i))
     (hfin₃ : ∀ i, FiniteDimensional k (cohomologyOverBase.{u, w} k B hk X hX S.X₃ i)) (N : ℕ)
@@ -428,26 +430,26 @@ rank-nullity is
 -/
 @[stacks 0DN2]
 theorem eulerCharacteristic_add_of_shortExact_of_outer
-    (f : X ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    {S : ShortComplex (Modules.{u, max (u + 1) w} B (Spec (.of k)) hk X hX)} (hS : S.ShortExact)
-    [IsCoherent B (Spec (.of k)) hk X hX S.X₁] [IsCoherent B (Spec (.of k)) hk X hX S.X₂]
-    [IsCoherent B (Spec (.of k)) hk X hX S.X₃] :
+    (f : X ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    {S : ShortComplex (Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of k)) hk X hX)} (hS : S.ShortExact)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₁] [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₂]
+    [IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X hX S.X₃] :
     eulerCharacteristic.{u, w} k B hk X hX f hf S.X₂ =
       eulerCharacteristic.{u, w} k B hk X hX f hf S.X₁ +
         eulerCharacteristic.{u, w} k B hk X hX f hf S.X₃ := by
   -- `X` is quasi-compact, being universally closed over the affine `Spec k`, and absolutely
   -- quasi-separated, being separated over the quasi-separated `Spec k`.
-  have hqc : IsQuasiCompactSpace B (Spec (.of k)) hk X :=
-    isQuasiCompactSpace_of_universallyClosed_of_isAffine B (Spec (.of k)) hk
-      (baseObject k B hk) (inferInstanceAs (IsAffine (Spec (CommRingCat.of k)))) hX
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) f hf.universallyClosed
-  have hqs : IsAbsolutelyQuasiSeparated B (Spec (.of k)) hk B.contains_terminal X :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of k)) hk B.contains_terminal hX
-      (isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (Spec (.of k)) hk
+  have hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of k)) hk X :=
+    isQuasiCompactSpace_of_universallyClosed_of_isAffine B (AlgebraicGeometry.Spec (.of k)) hk
+      (baseObject k B hk) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of k)))) hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) f hf.universallyClosed
+  have hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of k)) hk B.contains_terminal X :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (AlgebraicGeometry.Spec (.of k)) hk B.contains_terminal hX
+      (isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (AlgebraicGeometry.Spec (.of k)) hk
         (yoneda.obj (baseObject k B hk)) B.contains_terminal
-        ⟨baseObject k B hk, inferInstanceAs (QuasiSeparatedSpace (Spec (CommRingCat.of k))),
+        ⟨baseObject k B hk, inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (CommRingCat.of k))),
           ⟨Functor.RepresentableBy.yoneda _⟩⟩)
-      (isQuasiSeparated_of_isSeparated B (Spec (.of k)) hk hf.1)
+      (isQuasiSeparated_of_isSeparated B (AlgebraicGeometry.Spec (.of k)) hk hf.1)
   obtain ⟨N, hN⟩ := exists_forall_isZero_cohomologyOverBase_of_isCoherent_of_qcqs.{u, w} k B hk
     B.contains_terminal X hX hqc hqs
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
@@ -464,3 +466,4 @@ end EulerCharacteristic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

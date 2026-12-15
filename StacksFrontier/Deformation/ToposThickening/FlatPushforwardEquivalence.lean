@@ -37,10 +37,11 @@ fully faithful, has the pullback as a left inverse.
 * [Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 
 universe v u v' u' w vS uS wS
@@ -154,3 +155,4 @@ theorem isFlatOverBase_pushforward_iff {S : RingedSite.{uS, vS, wS}}
 end Deformation.ToposThickening
 
 end
+end Stacks

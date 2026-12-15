@@ -35,6 +35,7 @@ they detect when a morphism of `𝒪_W`-modules is an isomorphism or an epimorph
   and epimorphisms of modules are detected on `U` and `V`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -45,18 +46,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -121,7 +123,7 @@ theorem supportOfSheaf_homology_etaleRestrict (f : X ⟶ Y) (hf : IsEtale B S hS
     Set.eq_of_subset_of_subset (supportOfSheaf_subset_of_mono B S hS X.obj X.property e.hom)
       (supportOfSheaf_subset_of_mono B S hS X.obj X.property e.inv)
   exact key ((SheafOfModules.toSheaf _).mapIso
-    (((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryHomologyIso i).app E))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS f hf) i)).app E))
 
 /-- If `E` is supported on `T ⊆ |Y|`, its restriction along an étale `f : X ⟶ Y` is supported
 on `|f|⁻¹ T`. -/
@@ -147,7 +149,7 @@ theorem exists_chart_lift_of_isEtale (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
   have sq := IsPullback.of_hasPullback U.obj.hom f.hom
   obtain ⟨q, hq1, -⟩ := exists_point_of_isPullback_presheaf B S hS sq u y hy
   have hU : IsEtale B S hS U.obj.hom := (isEtale_iff_presheaf_of_yoneda B S hS _).2 U.property
-  have hQ : IsAlgebraicSpace B S hS (pullback U.obj.hom f.hom) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback U.obj.hom f.hom) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS _) Y.property X.property
   have hfst : IsEtale B S hS (pullback.fst U.obj.hom f.hom) := by
     have h := isEtale_pullback_snd B S hS (isAlgebraicSpace_yoneda B S hS _) X.property Y.property
@@ -217,7 +219,7 @@ theorem isPerfect_of_forall_isPerfect_etaleRestrict {ι : Type*} (Y : ι → Alg
     change (BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS (Y i).obj).map m'' ≫ p) _ = _
     rw [← hw, ← hw', Functor.map_comp, Functor.map_comp, Functor.map_comp,
-      Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+      AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 end Restrict
 
@@ -325,3 +327,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

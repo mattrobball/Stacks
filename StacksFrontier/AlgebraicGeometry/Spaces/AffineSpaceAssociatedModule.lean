@@ -52,19 +52,21 @@ This file constructs, at the module universe `u` of the schemes:
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (e : F ≅ yoneda.obj U)
 
 /-! ### The quasi-coherent modules on `X` and on the small étale site of the chart -/
@@ -102,9 +104,9 @@ def affineChartAssociatedModuleEquivalence :
     ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ≌
       QuasicoherentSheaves.{u, u} B S hS F hF :=
   letI := hU
-  (_root_.AlgebraicGeometry.affineQuasicoherentModulesEquiv
+  (affineQuasicoherentModulesEquiv
       ((BigFppfOver.toScheme B S hS).obj U)).trans
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
+    ((AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).trans
       (affineChartQuasicoherentEquivalence B S hS F hF U e))
@@ -118,7 +120,7 @@ def affineChartGlobalSections :
       ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
   letI := hU
   (affineChartModuleEquivalence B S hS F hF U e).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     Stacks.AlgebraicGeometry.BaseModuleOnScheme.globalSectionsFunctor
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom
@@ -138,12 +140,12 @@ def affineChartAssociatedModuleAdjunction :
   Adjunction.ofNatIsoLeft
     (((Stacks.AlgebraicGeometry.BaseModuleOnScheme.adjunction
         ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).comp
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction _ _ _)).comp
+      (AlgebraicGeometry.SmallEtale.associatedModuleAdjunction _ _ _)).comp
         (affineChartModuleEquivalence B S hS F hF U e).toAdjunction)
     (Functor.isoWhiskerRight
-      (_root_.AlgebraicGeometry.affineQuasicoherentModulesEquivCompι
+      (affineQuasicoherentModulesEquivCompι
         ((BigFppfOver.toScheme B S hS).obj U)).symm
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         (affineChartModuleEquivalence B S hS F hF U e).functor))
 
@@ -153,7 +155,7 @@ theorem additive_affineChartGlobalSections :
   letI := hU
   inferInstanceAs
     (((affineChartModuleEquivalence B S hS F hF U e).inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
       Stacks.AlgebraicGeometry.BaseModuleOnScheme.globalSectionsFunctor
         ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).Additive)
@@ -191,22 +193,22 @@ the image, under the two equivalences of small étale sites
 def affineChartTerminalChart : SmallEtale B S hS F :=
   (SmallEtale.congr B S hS e).inverse.obj
     ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤))
 
 /-- The chart `AlgebraicGeometry.Space.affineChartTerminalChart` is terminal in the small étale
 site of `X`. -/
 def isTerminal_affineChartTerminalChart :
     IsTerminal (affineChartTerminalChart B S hS F U e) :=
-  ((_root_.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
+  ((AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).isTerminalObj
     (representedSmallEtaleEquivalence B S hS U).inverse _).isTerminalObj
       (SmallEtale.congr B S hS e).inverse _
 
 /-- Global sections of a module on a scheme over `Spec k`, read as a `k`-module, are its sections
 over `⊤`. -/
-theorem baseModuleGlobalSections_obj_carrier {k : CommRingCat.{u}} {X : Scheme.{u}}
-    (π : X ⟶ Spec k) (G : X.Modules) :
+theorem baseModuleGlobalSections_obj_carrier {k : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    (π : X ⟶ AlgebraicGeometry.Spec k) (G : X.Modules) :
     ((Stacks.AlgebraicGeometry.BaseModuleOnScheme.globalSectionsFunctor π).obj G).carrier =
       (G.presheaf.obj (op (⊤ : X.Opens)) : Type u) := rfl
 
@@ -215,7 +217,7 @@ the image of the object. -/
 theorem representedSmallEtaleModuleEquivalence_inverse_obj_presheaf_obj
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (V : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (V : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
     (((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N).val.presheaf.obj
         (op V) : Type u) =
@@ -240,7 +242,7 @@ theorem affineChartGlobalSections_obj_carrier (M : Modules.{u, u} B S hS F hF) :
   let := hU
   (baseModuleGlobalSections_obj_carrier _ _).trans
     ((congrArg (fun G : AddCommGrpCat.{u} => (G : Type u))
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule_obj_presheaf_obj
+        (AlgebraicGeometry.SmallEtale.restrictModule_obj_presheaf_obj
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
           ((affineChartModuleEquivalence B S hS F hF U e).inverse.obj M) ⊤)).trans
       ((representedSmallEtaleModuleEquivalence_inverse_obj_presheaf_obj B S hS U
@@ -298,3 +300,4 @@ theorem globalSectionsEquivSectionsAtTerminalChart_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

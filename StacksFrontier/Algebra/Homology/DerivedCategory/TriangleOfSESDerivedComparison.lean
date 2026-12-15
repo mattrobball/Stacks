@@ -32,11 +32,13 @@ other direction, `Q ⋙ G ⟶ Ψ ⋙ Q`.)
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{w₂} D]
@@ -55,39 +57,39 @@ include hed he₃ in
 /-- **The connecting morphism of `Ψ S` is carried by `σ` to `G` of that of `S`**:
 `δ(Ψ S) ≫ σ_{S.X₁}[1] = σ_{S.X₃} ≫ G(δ S)`, read through the shift isomorphism of `G`. -/
 theorem triangleOfSESδ_comp_natTrans_map :
-    triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
-      σ.app S.X₃ ≫ G.map (triangleOfSESδ hS) ≫
-        (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) := by
+    DerivedCategory.triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
+      σ.app S.X₃ ≫ G.map (DerivedCategory.triangleOfSESδ hS) ≫
+        (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) := by
   have := CochainComplex.mappingCone.quasiIso_descShortComplex hS
   have := CochainComplex.mappingCone.quasiIso_descShortComplex hΨS
-  have hiso : IsIso (Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S))) := by
-    rw [hed, Q.map_comp]
+  have hiso : IsIso (DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S))) := by
+    rw [hed, DerivedCategory.Q.map_comp]
     infer_instance
-  refine (cancel_epi (Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
+  refine (cancel_epi (DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
   have hnat₃ := σ.naturality (CochainComplex.mappingCone.descShortComplex S)
   have hnat₁ := σ.naturality (CochainComplex.mappingCone.triangle S.f).mor₃
-  have e₁ := Functor.commShiftIso_comp_hom_app Q G (1 : ℤ) S.X₁
-  have e₂ := Functor.commShiftIso_comp_hom_app Ψ Q (1 : ℤ) S.X₁
+  have e₁ := Functor.commShiftIso_comp_hom_app DerivedCategory.Q G (1 : ℤ) S.X₁
+  have e₂ := Functor.commShiftIso_comp_hom_app Ψ DerivedCategory.Q (1 : ℤ) S.X₁
   simp only [Functor.comp_map, Functor.comp_obj] at hnat₃ hnat₁ e₁ e₂
-  have hL : Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)) ≫
-        triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
-      Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
-        ((Ψ ⋙ Q).commShiftIso (1 : ℤ)).hom.app S.X₁ ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' := by
-    have h₃ : Q.map e.hom ≫ Q.map (CochainComplex.mappingCone.triangle (Ψ.map S.f)).mor₃ =
-        Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
-          Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) :=
-      (Q.map_comp _ _).symm.trans ((congrArg Q.map he₃).symm.trans (Q.map_comp _ _))
-    rw [hed, Q.map_comp, Category.assoc, reassoc_of% (descShortComplex_triangleOfSESδ hΨS), e₂]
+  have hL : DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)) ≫
+        DerivedCategory.triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
+      DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
+        ((Ψ ⋙ DerivedCategory.Q).commShiftIso (1 : ℤ)).hom.app S.X₁ ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' := by
+    have h₃ : DerivedCategory.Q.map e.hom ≫ DerivedCategory.Q.map (CochainComplex.mappingCone.triangle (Ψ.map S.f)).mor₃ =
+        DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
+          DerivedCategory.Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) :=
+      (DerivedCategory.Q.map_comp _ _).symm.trans ((congrArg DerivedCategory.Q.map he₃).symm.trans (DerivedCategory.Q.map_comp _ _))
+    rw [hed, DerivedCategory.Q.map_comp, Category.assoc, reassoc_of% (DerivedCategory.descShortComplex_triangleOfSESδ hΨS), e₂]
     exact ((reassoc_of% h₃) _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _).symm)
-  have hR : Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)) ≫ σ.app S.X₃ ≫
-        G.map (triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) =
+  have hR : DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.descShortComplex S)) ≫ σ.app S.X₃ ≫
+        G.map (DerivedCategory.triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) =
       σ.app (CochainComplex.mappingCone S.f) ≫
-        G.map (Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
-          ((Q ⋙ G).commShiftIso (1 : ℤ)).hom.app S.X₁ := by
-    rw [reassoc_of% hnat₃, ← G.map_comp_assoc, descShortComplex_triangleOfSESδ hS, e₁,
+        G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
+          ((DerivedCategory.Q ⋙ G).commShiftIso (1 : ℤ)).hom.app S.X₁ := by
+    rw [reassoc_of% hnat₃, ← G.map_comp_assoc, DerivedCategory.descShortComplex_triangleOfSESδ hS, e₁,
       G.map_comp_assoc]
   refine hL.trans (Eq.trans ?_ hR.symm)
-  refine (congrArg (Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫ ·)
+  refine (congrArg (DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫ ·)
     (NatTrans.shift_app_comm σ (1 : ℤ) S.X₁)).trans ?_
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hnat₁).trans (Category.assoc _ _ _))
 
@@ -97,12 +99,13 @@ theorem triangleOfSESδ_comp_natTrans_map_of_mapHomologicalComplex (H : C ⥤ D)
     (σ : H.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ⟶
       DerivedCategory.Q ⋙ G) [NatTrans.CommShift σ ℤ]
     (hΨS : (S.map (H.mapHomologicalComplex (ComplexShape.up ℤ))).ShortExact) :
-    triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
-      σ.app S.X₃ ≫ G.map (triangleOfSESδ hS) ≫
-        (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) :=
+    DerivedCategory.triangleOfSESδ hΨS ≫ (σ.app S.X₁)⟦(1 : ℤ)⟧' =
+      σ.app S.X₃ ≫ G.map (DerivedCategory.triangleOfSESδ hS) ≫
+        (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) :=
   triangleOfSESδ_comp_natTrans_map (H.mapHomologicalComplex (ComplexShape.up ℤ)) G σ hS hΨS
     (CochainComplex.mappingCone.mapHomologicalComplexIso S.f H)
     (CochainComplex.mappingCone.map_δ S.f H)
     (CochainComplex.mappingCone.mapHomologicalComplexIso_hom_descShortComplex H S).symm
 
 end DerivedCategory
+end Stacks

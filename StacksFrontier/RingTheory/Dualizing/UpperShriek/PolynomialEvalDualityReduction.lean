@@ -78,9 +78,10 @@ mentions them is therefore private, except the final theorem, whose statement do
 * [Stacks Project, Tag 0BYK](https://stacks.math.columbia.edu/tag/0BYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.Polynomial CochainComplex.DerivedTensor
 
 -- `StacksFrontier/Homology/DerivedCategory/LocallySmall.lean` installs a locally small model of
 -- `D(Mod R)` as a global instance, and the statements imported here are all read at the standard
@@ -326,3 +327,4 @@ theorem polynomialEvalDuality_of_isIso_comparison
 end Dualizing
 
 end
+end Stacks

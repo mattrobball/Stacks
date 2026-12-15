@@ -81,15 +81,17 @@ chart of the source. Condition (3) packaged as an equivalence is
 * [Stacks Project, Tag 03FT](https://stacks.math.columbia.edu/tag/03FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The projection `F ×_G h_V ⟶ F` of the fibre product of a morphism `f : F ⟶ G` of presheaves
@@ -99,7 +101,7 @@ change of `ψ`.
 
 This is `AlgebraicGeometry.Space.presheaf_of_isPullback` at the canonical fibre product
 square. -/
-theorem presheaf_pullback_fst {V : BigFppfOver B S hS} {Q : MorphismProperty Scheme.{u}}
+theorem presheaf_pullback_fst {V : BigFppfOver B S hS} {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (ψ : yoneda.obj V ⟶ G) (f : F ⟶ G)
     (hψ : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf ψ) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
@@ -114,7 +116,7 @@ target is required to be an algebraic space, and the chart is not required to be
 theorem isEtale_pullback_snd_of_isEtale (f : F ⟶ G) (hf : IsEtale B S hS f)
     {V : BigFppfOver B S hS} (ψ : yoneda.obj V ⟶ G)
     (hψe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ) :
     IsEtale B S hS (pullback.snd f ψ) := by
   intro U φ hφ
@@ -126,7 +128,7 @@ theorem isEtale_pullback_snd_of_isEtale (f : F ⟶ G) (hf : IsEtale B S hS f)
       (by rwa [Category.assoc, ← pullback.condition, ← Category.assoc]) hψe (by rw [hlm])
   rw [← hlm]
   exact presheaf_yoneda_map_of_inverseImage B S hS
-    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})) inferInstance l hl
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) inferInstance l hl
 
 /-- A morphism of algebraic spaces over `S` whose base change along one surjective étale scheme
 chart of its target is étale is itself étale.
@@ -136,10 +138,10 @@ is needed. -/
 theorem isEtale_of_isEtale_pullback_snd (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     {V : BigFppfOver B S hS} (ψ : yoneda.obj V ⟶ G)
     (hψs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hψe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hbc : IsEtale B S hS (pullback.snd f ψ)) :
     IsEtale B S hS f := by
@@ -177,30 +179,30 @@ theorem isEtale_tfae (hF : IsAlgebraicSpace B S hS F)
       IsEtale B S hS f,
       (∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         IsEtale B S hS (p ≫ f)),
       (∃ (V : BigFppfOver B S hS) (ψ : yoneda.obj V ⟶ G),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf ψ ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf ψ ∧
         IsEtale B S hS (pullback.snd f ψ)),
       (∃ (U V : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F) (q : yoneda.obj V ⟶ G) (α : U ⟶ V),
         p ≫ f = yoneda.map α ≫ q ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf q ∧
         AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α))
     ] := by
@@ -212,3 +214,4 @@ theorem isEtale_tfae (hF : IsAlgebraicSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

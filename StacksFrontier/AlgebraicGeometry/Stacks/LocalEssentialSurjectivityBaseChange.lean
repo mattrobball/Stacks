@@ -27,16 +27,18 @@ isomorphism makes `(x, y')` an object of the 2-fibre product over `V`, and `ψ` 
 arrow of `𝒴`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **The base change of a locally essentially surjective 1-morphism is locally essentially
 surjective.** If `f : 𝒳 ⟶ 𝒵` is locally essentially surjective, so is the second projection
@@ -45,14 +47,14 @@ theorem localEssSurj_twoFibreProductSquare_snd (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶
     (hf : ∀ (U : BigFppfOver B S hS) (t : 𝒵.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒳.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor f).obj z ⟶ t.val,
+          ∃ z : 𝒳.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z ⟶ t.val,
             𝒵.val.p.IsHomLift k φ) :
     ∀ (U : BigFppfOver B S hS) (t : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor
-                (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd).obj z ⟶
+          ∃ z : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.obj,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
+                (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd).obj z ⟶
                 t.val,
               𝒴.val.p.IsHomLift k φ := by
   intro U t
@@ -81,3 +83,4 @@ theorem localEssSurj_twoFibreProductSquare_snd (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -79,7 +79,7 @@ private lemma isNodalAlgebra_stalk_of_isNode_fieldToStalk
     [LocallyOfFiniteType f] (hdim : topologicalKrullDim X = 1) (x : X)
     (hnode : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       IsNode k X x) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
     IsNodalAlgebra k (X.presheaf.stalk x) :=
   letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   haveI : LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) :=
@@ -104,19 +104,19 @@ theorem exists_isSplitNode_baseChange_of_quadraticAlgebraHom
       IsNode k X x)
     (ψ : quadraticAlgebra (X.presheaf.stalk x) →+* K)
     (hψ : ∀ c : k, ψ (algebraMap (ResidueField (X.presheaf.stalk x))
-        (quadraticAlgebra (X.presheaf.stalk x)) ((fieldToResidue f x).hom c)) =
+        (quadraticAlgebra (X.presheaf.stalk x)) ((AlgebraicGeometry.fieldToResidue f x).hom c)) =
       algebraMap k K c) :
-    ∃ y : (pullback f (AlgebraicGeometry.Spec.map
+    ∃ y : (Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}),
       (pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y = x ∧
-      letI : (pullback f (AlgebraicGeometry.Spec.map
+      letI : (Limits.pullback f (AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
             (AlgebraicGeometry.Spec (.of K)) :=
         ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
-      IsSplitNode K (pullback f (AlgebraicGeometry.Spec.map
+      IsSplitNode K (Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))) y := by
-  have hσ : fieldToResidue f x ≫ CommRingCat.ofHom (ψ.comp (algebraMap
+  have hσ : AlgebraicGeometry.fieldToResidue f x ≫ CommRingCat.ofHom (ψ.comp (algebraMap
         (ResidueField (X.presheaf.stalk x)) (quadraticAlgebra (X.presheaf.stalk x)))) =
       CommRingCat.ofHom (algebraMap k K) :=
     CommRingCat.hom_ext (RingHom.ext fun c => hψ c)
@@ -129,24 +129,24 @@ theorem exists_isSplitNode_baseChange_of_quadraticAlgebraHom
   have : LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) :=
     inferInstanceAs (LocallyOfFiniteType f)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : (pullback f (AlgebraicGeometry.Spec.map
+  let : (Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
         (AlgebraicGeometry.Spec (.of K)) :=
     ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
-  have : LocallyOfFiniteType ((pullback f (AlgebraicGeometry.Spec.map
+  have : LocallyOfFiniteType ((Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) ↘
         AlgebraicGeometry.Spec (.of K)) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))))
-  have : IsLocallyNoetherian (pullback f (AlgebraicGeometry.Spec.map
+  have : IsLocallyNoetherian (Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))))
   -- the node upstairs, Stacks Tag 0C56
-  have hnodeY : IsNode K (pullback f (AlgebraicGeometry.Spec.map
+  have hnodeY : IsNode K (Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) y :=
     (isNode_iff_of_fieldExtension k K X f hdim _ y rfl).mp hnode
-  have hdimY : topologicalKrullDim (pullback f (AlgebraicGeometry.Spec.map
+  have hdimY : topologicalKrullDim (Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 :=
     (AlgebraicGeometry.topologicalKrullDim_baseChange k K
       (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
@@ -156,21 +156,21 @@ theorem exists_isSplitNode_baseChange_of_quadraticAlgebraHom
   -- the two local rings, as algebras over the two ground fields and over one another
   let : Algebra k (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))).base y)) :=
-    (fieldToStalk f ((pullback.fst f (AlgebraicGeometry.Spec.map
+    (AlgebraicGeometry.fieldToStalk f ((pullback.fst f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))).base y)).hom.toAlgebra
-  let : Algebra K ((pullback f (AlgebraicGeometry.Spec.map
+  let : Algebra K ((Limits.pullback f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y) :=
-    (fieldToStalk (pullback.snd f (AlgebraicGeometry.Spec.map
+    (AlgebraicGeometry.fieldToStalk (pullback.snd f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))) y).hom.toAlgebra
   let : Algebra (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y))
-      ((pullback f (AlgebraicGeometry.Spec.map
+      ((Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y) :=
     ((pullback.fst f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom.toAlgebra
   have : IsLocalHom (algebraMap (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y))
-      ((pullback f (AlgebraicGeometry.Spec.map
+      ((Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y)) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
@@ -181,11 +181,11 @@ theorem exists_isSplitNode_baseChange_of_quadraticAlgebraHom
   -- the maximal ideal extends, Stacks Tag 0C50
   have hmax : Ideal.map (algebraMap (X.presheaf.stalk ((pullback.fst f
           (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))
-        ((pullback f (AlgebraicGeometry.Spec.map
+        ((Limits.pullback f (AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y))
       (maximalIdeal (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y))) =
-      maximalIdeal ((pullback f (AlgebraicGeometry.Spec.map
+      maximalIdeal ((Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y) := by
     rw [RingHom.algebraMap_toAlgebra]
     exact
@@ -193,11 +193,11 @@ theorem exists_isSplitNode_baseChange_of_quadraticAlgebraHom
   rw [residueFieldCongr_hom_of_eq_self, Category.id_comp] at hcompat
   refine ⟨hnodeY, hbij,
     nonempty_quadraticAlgebra_algEquiv_prod_of_map_maximalIdeal_eq_of_ringHom k K hA hB hmax
-      ((fieldToResidue (pullback.snd f (AlgebraicGeometry.Spec.map
+      ((AlgebraicGeometry.fieldToResidue (pullback.snd f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))) y).hom.comp ψ) (fun z => ?_)⟩
   exact congrArg (fun φ : X.residueField ((pullback.fst f (AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (algebraMap k K)))).base y) ⟶
-      (pullback f (AlgebraicGeometry.Spec.map
+      (Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).residueField y => φ.hom z) hcompat
 
 /-- **A node becomes a split node after a finite separable extension of the ground field.** At a
@@ -214,22 +214,22 @@ theorem exists_finiteSeparable_isSplitNode_baseChange
     (hdim : topologicalKrullDim X = 1) (x : X)
     (hnode : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       IsNode k X x)
-    (hfin : letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+    (hfin : letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
       Module.Finite k (ResidueField (X.presheaf.stalk x))) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
       (_ : Algebra.IsTranscendentalSeparable k K)
-      (y : (pullback f (AlgebraicGeometry.Spec.map
+      (y : (Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})),
       (pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y = x ∧
-      letI : (pullback f (AlgebraicGeometry.Spec.map
+      letI : (Limits.pullback f (AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
             (AlgebraicGeometry.Spec (.of K)) :=
         ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
-      IsSplitNode K (pullback f (AlgebraicGeometry.Spec.map
+      IsSplitNode K (Limits.pullback f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))) y := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
   have hA := isNodalAlgebra_stalk_of_isNode_fieldToStalk k X f hdim x hnode
   obtain ⟨L, hfld, halgres, halgk, htower, hfinL, hsepL, ⟨ψ₀⟩⟩ :=
     exists_finiteSeparable_algHom_quadraticAlgebra_over_base k (X.presheaf.stalk x) hA hfin
@@ -238,10 +238,10 @@ theorem exists_finiteSeparable_isSplitNode_baseChange
   let : Algebra k L := halgk
   let : IsScalarTower k (ResidueField (X.presheaf.stalk x)) L := htower
   have hψ : ∀ c : k, ψ₀.toRingHom (algebraMap (ResidueField (X.presheaf.stalk x))
-      (quadraticAlgebra (X.presheaf.stalk x)) ((fieldToResidue f x).hom c)) =
+      (quadraticAlgebra (X.presheaf.stalk x)) ((AlgebraicGeometry.fieldToResidue f x).hom c)) =
       algebraMap k L c := by
     intro c
-    exact (ψ₀.commutes ((fieldToResidue f x).hom c)).trans
+    exact (ψ₀.commutes ((AlgebraicGeometry.fieldToResidue f x).hom c)).trans
       (IsScalarTower.algebraMap_apply k (ResidueField (X.presheaf.stalk x)) L c).symm
   obtain ⟨y, hy, hsplit⟩ := exists_isSplitNode_baseChange_of_quadraticAlgebraHom k L X f hdim x
     hnode ψ₀.toRingHom hψ

@@ -59,13 +59,15 @@ one carried, and fails.
 * [Stacks Project, Tag 064T](https://stacks.math.columbia.edu/tag/064T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- The data of the small étale ringed site of an algebraic space, of its slices, and the
 -- derived-category models of the chart transport, all declared with their `instance` attribute
@@ -91,7 +93,7 @@ attribute [local instance] smallEtaleRingedSite_essentiallySmall
   additive_chartLocalizationReindex additive_representedSchemeReindex
   hasDerivedCategoryStandard_spaceChartSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- **The restriction map of `𝒪_X` along an isomorphism of étale charts is a bijection.**  For an
@@ -202,3 +204,4 @@ theorem isPseudoCoherent_chartDerivedSections_iff_chartTransportTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

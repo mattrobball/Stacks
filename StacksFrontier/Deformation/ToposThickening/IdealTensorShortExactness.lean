@@ -109,10 +109,11 @@ rather than inside the main proof.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor)
 
 universe v u v₂ u₂ w vB uB wB vB' uB' wB' v' u' w'
@@ -360,10 +361,10 @@ theorem inverseImageBaseIdealToIdeal_naturality
         (SheafOfModules.restrictScalars (ringMap
           (inverseImageReducedStructureMap i t f (RingedToposHom.mk P s₁) comm₁))).map
             D.idealMap := by
-  have hsheaf : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
+  have hsheaf : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
         E.idealMap ≫ E.first.inclSheafSets =
       E.second.inclSheafSets ≫ (sheafCompose B'.J (forget CommRingCat.{wB'})).map E.hSharp :=
-    Sheaf.hom_ext_sections fun V b ↦ E.inclOne_idealMap V b
+    CategoryTheory.Sheaf.hom_ext_sections fun V b ↦ E.inclOne_idealMap V b
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
     ModuleCat.hom_ext (LinearMap.ext fun z ↦ ?_))
   have star : (inverseImageBaseIdealIncl t (RingedToposHom.mk P s₁) E.first).val.app U
@@ -381,40 +382,40 @@ theorem inverseImageBaseIdealToIdeal_naturality
         RingedToposHom (reshape Y D.O₂) (reshape B' E.O₂))) E.second U z
     have h3 : ((inverseImageModules P (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
           E.idealMap).val.app U z =
-        (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
+        (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
             E.idealMap)) z := by
       rw [← Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_inverseImageModules_map]
       rfl
     have h5 := congrArg
-      (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map m) z) hsheaf
-    have hA : (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
+      (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map m) z) hsheaf
+    have hA : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
               E.idealMap ≫
             E.first.inclSheafSets)) z =
-        (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map E.first.inclSheafSets)
-          ((Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
-            ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
+        (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map E.first.inclSheafSets)
+          ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing t))).map
               E.idealMap)) z) :=
-      (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m z)
+      (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m z)
           (P.inverseImage.map_comp _ _)).trans
-        ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ z)
-    have hB : (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ z)
+    have hB : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
           (E.second.inclSheafSets ≫
             (sheafCompose B'.J (forget CommRingCat.{wB'})).map E.hSharp)) z =
-        (Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
+        (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (P.inverseImage.map
             ((sheafCompose B'.J (forget CommRingCat.{wB'})).map E.hSharp))
-          ((Sheaf.sectionsFunctor Y.J U).map
+          ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
             (P.inverseImage.map E.second.inclSheafSets) z) :=
-      (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m z)
+      (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m z)
           (P.inverseImage.map_comp _ _)).trans
-        ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ z)
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ z)
     have h6 : (sheafCompose Y.J (forget CommRingCat.{w})).map
           ((inverseImageCommRingFunctor P).map E.hSharp) =
         P.inverseImage.map ((sheafCompose B'.J (forget CommRingCat.{wB'})).map E.hSharp) :=
       Stacks.Sheaves.ToposPullback.underlyingRingSheaf_map_pullbackCommRingSheafMap
         (J := Y.J) (K := B'.J) (Φ := P.inverseImage) E.hSharp
-    have h7 : ∀ y, (Sheaf.sectionsFunctor Y.J U).map
+    have h7 : ∀ y, (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
           (P.inverseImage.map ((sheafCompose B'.J (forget CommRingCat.{wB'})).map E.hSharp)) y =
         ((inverseImageCommRingFunctor P).map E.hSharp).hom.app U y := by
       intro y
@@ -580,7 +581,7 @@ theorem isIso_canonicalFirstFactor_of_isFlat (i' : RingedToposHom X Y)
       (inferInstance : IsIso (pullbackIdealIso t' f' ht).inv) hidealMap
   exact (isIso_tensor_pullbackBaseIdealMap_iff_isIso_canonicalFirstFactor
       i' t' f f' hi ht comm F).mp
-    (Functor.isIso_map_of_isIso ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).flip.obj
+    (CategoryTheory.Functor.isIso_map_of_isIso ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).flip.obj
         ((SheafOfModules.restrictScalars (ringMap i'.fSharp)).obj F)) _ hpb)
 
 end FirstFactorIso
@@ -740,3 +741,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

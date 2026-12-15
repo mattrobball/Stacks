@@ -35,6 +35,7 @@ two completed polynomial presentations of `B` are homotopy equivalent as complex
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -1716,3 +1717,4 @@ public theorem completedNaiveCotangentComplex_homotopyEquiv
 end Rig
 
 end
+end Stacks

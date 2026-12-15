@@ -78,15 +78,17 @@ proved is at least as strong as the source's.
 * [Stacks Project, Tag 0CJS](https://stacks.math.columbia.edu/tag/0CJS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Étaleness of a morphism of algebraic spaces, read in the 2-category of algebraic stacks.**
 A morphism `f` of algebraic spaces over `S` is étale exactly when the 1-morphism of algebraic
@@ -162,12 +164,12 @@ theorem isEtale_of_isTwoFibreProduct_of_isThickening (hι : IsThickening ι)
     {y' : (algebraicSpaceStackFunctor B S hS).obj V' ⟶ 𝒳'}
     {α : u ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'}
     {β : v ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map j ≫ y'}
-    (hU : IsTwoFibreProduct
+    (hU : CategoryTheory.Bicategory.IsTwoFibreProduct
       (⟨(algebraicSpaceStackFunctor B S hS).obj U, u,
-        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x'))
-    (hV : IsTwoFibreProduct
+        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'))
+    (hV : CategoryTheory.Bicategory.IsTwoFibreProduct
       (⟨(algebraicSpaceStackFunctor B S hS).obj V, v,
-        (algebraicSpaceStackFunctor B S hS).map j, β⟩ : TwoCommSq ι y'))
+        (algebraicSpaceStackFunctor B S hS).map j, β⟩ : CategoryTheory.Bicategory.TwoCommSq ι y'))
     (hx'flat : AlgebraicStacks.IsFlat B S hS x')
     (hx'fp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS x')
     (hy'ft : AlgebraicStacks.IsLocallyOfFiniteType B S hS y')
@@ -196,8 +198,8 @@ theorem isEtale_of_isTwoFibreProduct_of_isThickening (hι : IsThickening ι)
       ((algebraicSpaceStackFunctor B S hS).map f ◁ β.inv) = 𝟙 _ := by
     rw [← whiskerLeft_comp, Iso.hom_inv_id, whiskerLeft_id]
   refine (isEtale_algebraicSpaceStackFunctor_map_iff.{u, w} f').1 ?_
-  refine isEtale_ambient_of_isEtale B S hS (PX := TwoCommSq.swap _) (PY := TwoCommSq.swap _)
-    hι (isTwoFibreProduct_swap hU) (isTwoFibreProduct_swap hV) (asIso γ).symm (eqToIso hmap)
+  refine isEtale_ambient_of_isEtale B S hS (PX := CategoryTheory.Bicategory.TwoCommSq.swap _) (PY := CategoryTheory.Bicategory.TwoCommSq.swap _)
+    hι (CategoryTheory.Bicategory.isTwoFibreProduct_swap hU) (CategoryTheory.Bicategory.isTwoFibreProduct_swap hV) (asIso γ).symm (eqToIso hmap)
     (Iso.refl _) ?_ hy'ft hx'flat hx'fp
     ((isEtale_algebraicSpaceStackFunctor_map_iff.{u, w} f).2 hf)
   -- the compatibility of the cube is the coherence `hcoh`, inverted
@@ -243,3 +245,4 @@ end EtaleSmoothLift.Hom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

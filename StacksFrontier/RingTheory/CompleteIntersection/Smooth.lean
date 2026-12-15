@@ -78,17 +78,18 @@ from the one for `rs` because `ofList (rs.take c) ≤ ofList rs`, again by `ofLi
   `Algebra.isRegularRing_of_smooth`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open RingTheory.Sequence IsLocalRing
+open _root_.RingTheory.Sequence _root_.IsLocalRing
 
 /-- **An initial segment of a regular sequence is a regular sequence.** Weak regularity of
 `rs.take c` is weak regularity of the first factor of `rs = rs.take c ++ rs.drop c`, and
 `M/(rs.take c)M ≠ 0` because `ofList (rs.take c) ≤ ofList rs`. -/
 theorem RingTheory.Sequence.IsRegular.take {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M]
-    [Module R M] {rs : List R} (h : IsRegular M rs) (c : ℕ) : IsRegular M (rs.take c) := by
+    [Module R M] {rs : List R} (h : RingTheory.Sequence.IsRegular M rs) (c : ℕ) : RingTheory.Sequence.IsRegular M (rs.take c) := by
   have hle : Ideal.ofList (rs.take c) ≤ Ideal.ofList rs :=
     Ideal.span_mono fun _ hx ↦ List.mem_of_mem_take hx
   refine ⟨?_, fun htop ↦ h.top_ne_smul (le_antisymm ?_ le_top)⟩
@@ -119,10 +120,10 @@ theorem isCompleteIntersection_of_isRegularLocalRing (k : Type u) [Field k] (S :
   obtain ⟨xs, hxs, hlen, c, -, hcI, -⟩ :=
     IsRegularLocalRing.exists_ofList_eq_maximalIdeal_length_eq_spanFinrank_and_ofList_take_eq
       (RingHom.ker f) hquot
-  have hreg : IsRegular (Localization.AtPrime p) xs :=
+  have hreg : RingTheory.Sequence.IsRegular (Localization.AtPrime p) xs :=
     ((IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       (Localization.AtPrime p)).1 xs hxs hlen).1
-  exact isCompleteIntersection_of_ker_eq_ofList hf (hreg.take c) hcI
+  exact isCompleteIntersection_of_ker_eq_ofList hf ((RingTheory.Sequence.IsRegular.take hreg c)) hcI
 
 /-- **A smooth algebra over a field is a local complete intersection.** Let `k` be a field and let
 `S` be a smooth `k`-algebra. Then `S` is a local complete intersection over `k`: there is a family
@@ -146,3 +147,4 @@ public theorem isLocalCompleteIntersection_of_smooth (k : Type u) [Field k] (S :
   exact isCompleteIntersection_of_isRegularLocalRing k Sq
 
 end
+end Stacks

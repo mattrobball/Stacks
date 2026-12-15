@@ -49,17 +49,19 @@ uses, as `AlgebraicGeometry.RingedSite.isKInjective_sheafHomComplex_awayComplex`
 * [Stacks Project, Tag 0996](https://stacks.math.columbia.edu/tag/0996)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- Weak sheafification of abelian presheaves on a small site, from Mathlib's plus construction.
 It is named and made a local instance of high priority so that the declarations below meet it as
@@ -74,7 +76,7 @@ section AwayComplex
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **`𝒪_f`, placed in degree zero, is a K-flat complex of `𝒪`-modules.** Flatness of the
 localization map is flatness of `𝒪_f` as an `𝒪`-module, and a flat module in a single degree is
@@ -92,7 +94,7 @@ end AwayComplex
 section AwayModule
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **`𝒪_f` is a flat sheaf of `𝒪`-modules.** This is flatness of the map `𝒪 ⟶ 𝒪_f`
 (`AlgebraicGeometry.RingedSite.isFlatMap_toAwaySheaf`), which is by definition flatness of the
@@ -153,3 +155,4 @@ end AwayModule
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

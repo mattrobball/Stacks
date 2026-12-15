@@ -64,13 +64,15 @@ transport of exactness, with the comparison of the terms taken as data.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe w u v r m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{r}} (P : PresheafOfModules.{m} R)
 
@@ -124,6 +126,7 @@ theorem exists_familyCechDiff₀_eq {ι : Type w} {Y : ι → C} {Pb : ι → ι
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -186,7 +189,7 @@ theorem jointlyDetectsRange_of_familyCechH1Vanishing {P N : SheafOfModules.{m} R
       (P.val.restrictₛₗ (pr₁ i j).op (p i) - P.val.restrictₛₗ (pr₂ i j).op (p j)) = 0 := by
     intro i j
     rw [map_sub, hnat _ _ _ (p i), hnat _ _ _ (p j), hp i, hp j,
-      N.val.restrictₛₗ_restrictₛₗ_op, N.val.restrictₛₗ_restrictₛₗ_op, hw i j, sub_self]
+      (PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hw i j, sub_self]
   have hcoc : ∀ i j k,
       P.val.restrictₛₗ (s₁ i j k).op
           (P.val.restrictₛₗ (pr₁ j k).op (p j) - P.val.restrictₛₗ (pr₂ j k).op (p k)) -
@@ -195,10 +198,10 @@ theorem jointlyDetectsRange_of_familyCechH1Vanishing {P N : SheafOfModules.{m} R
         P.val.restrictₛₗ (s₃ i j k).op
           (P.val.restrictₛₗ (pr₁ i j).op (p i) - P.val.restrictₛₗ (pr₂ i j).op (p j)) = 0 := by
     intro i j k
-    rw [map_sub, map_sub, map_sub, P.val.restrictₛₗ_restrictₛₗ_op,
-      P.val.restrictₛₗ_restrictₛₗ_op, P.val.restrictₛₗ_restrictₛₗ_op,
-      P.val.restrictₛₗ_restrictₛₗ_op, P.val.restrictₛₗ_restrictₛₗ_op,
-      P.val.restrictₛₗ_restrictₛₗ_op, hc₁ i j k, hc₂ i j k, hc₃ i j k]
+    rw [map_sub, map_sub, map_sub, (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val),
+      (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val),
+      (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val),
+      (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P.val), hc₁ i j k, hc₂ i j k, hc₃ i j k]
     abel
   obtain ⟨z, hz, hzd₀⟩ := hker _ hbζ hcoc
   have hzd : ∀ i j, P.val.restrictₛₗ (pr₁ i j).op (z i) -
@@ -223,3 +226,4 @@ theorem jointlyDetectsRange_of_familyCechH1Vanishing {P N : SheafOfModules.{m} R
 end SheafOfModules
 
 end
+end Stacks

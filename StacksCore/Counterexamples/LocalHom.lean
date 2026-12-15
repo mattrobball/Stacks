@@ -18,6 +18,7 @@ non-maximal prime of *every* local ring gives a failure.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-- **Stacks 0H70**: for a local ring `R` and a non-maximal prime `𝔭`, the localization map
@@ -46,3 +47,4 @@ theorem not_isLocalHom_algebraMap_atPrime_bot {R : Type*} [CommRing R] [IsDomain
     ¬ IsLocalHom (algebraMap R (Localization.AtPrime (⊥ : Ideal R))) :=
   not_isLocalHom_algebraMap_atPrime ⊥
     fun hc => h (isField_iff_maximalIdeal_eq.2 hc.symm)
+end Stacks

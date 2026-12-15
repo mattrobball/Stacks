@@ -47,13 +47,13 @@ variable {C : ChowSituation.{u}} {X Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfF
 /-- The restriction of the fundamental cycle of an integral scheme to a nonempty open subscheme
 is the fundamental cycle of the open subscheme. -/
 theorem cycleGroupRestrict_fundamentalCycle_val (C : ChowSituation.{u}) {T : Scheme.{u}}
-    [IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] (V : T.Opens) [Nonempty V] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] (V : T.Opens) [Nonempty V] {k : ℤ}
     (hk : schemeDeltaDimension C q = (k : EInt)) (q' : V.toScheme ⟶ C.S)
     [LocallyOfFiniteType q'] (hq : V.ι ≫ q = q') :
     (cycleGroupRestrict C q q' V.ι hq k (fundamentalCycle C q k)).val =
       (fundamentalCycle C q' k).val := by
   subst hq
-  have : IsIntegral V := isIntegral_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsIntegral V := isIntegral_of_isOpenImmersion V.ι
   refine Function.locallyFinsuppWithin.ext fun v ↦ ?_
   rw [cycleGroupRestrict_apply, fundamentalCycle_apply_of_isIntegral C _ hk,
     fundamentalCycle_apply_of_isIntegral C _ (schemeDeltaDimension_opensι_comp C q V hk),
@@ -72,7 +72,7 @@ theorem exists_isAffineOpen_mem {T : Scheme.{u}} (t : T) :
 omit [LocallyOfFiniteType p] in
 /-- A point of `T ×_Y X` lying over an open subscheme `V ⊆ T` comes from `V ×_Y X`. -/
 theorem mem_range_bivariantBaseChangeMap_opensι {T : Scheme.{u}} (g : T ⟶ Y) (V : T.Opens)
-    (w : ↥(pullback p g)) (hw : (pullback.snd p g).base w ∈ V) :
+    (w : ↥(Limits.pullback p g)) (hw : (pullback.snd p g).base w ∈ V) :
     w ∈ Set.range (bivariantBaseChangeMap p g V.ι).base := by
   rw [range_fst_of_isPullback (isPullback_bivariantBaseChangeMap p g V.ι).flip]
   exact ⟨⟨_, hw⟩, rfl⟩
@@ -81,7 +81,7 @@ theorem mem_range_bivariantBaseChangeMap_opensι {T : Scheme.{u}} (g : T ⟶ Y) 
 `c ∩ β|_V`. -/
 private theorem CycleCapRule.exists_cap_cycleGroupRestrict_eq (d : CycleCapRule C sY p r)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (V : T.Opens) (e : ℤ)
-    (β : CycleGroup C (g ≫ sY) e) (w : ↥(pullback p g)) (hw : (pullback.snd p g).base w ∈ V) :
+    (β : CycleGroup C (g ≫ sY) e) (w : ↥(Limits.pullback p g)) (hw : (pullback.snd p g).base w ∈ V) :
     ∃ w', (d.cap (V.ι ≫ g) e (cycleGroupRestrict C (g ≫ sY) ((V.ι ≫ g) ≫ sY) V.ι
       (Category.assoc V.ι g sY).symm e β)).val w' = (d.cap g e β).val w := by
   obtain ⟨w', hw'⟩ := mem_range_bivariantBaseChangeMap_opensι g V w hw
@@ -92,7 +92,7 @@ compatible with proper pushforward and flat pullback kills `[T]` for every integ
 `T`, it kills every cycle on every test scheme: restricted to an affine open, a cycle is a finite
 sum of pushforwards of fundamental cycles of integral closed subschemes. -/
 theorem CycleCapRule.cap_eq_zero_of_cap_fundamentalCycle_eq_zero (d : CycleCapRule C sY p r)
-    (hd : ∀ {T : Scheme.{u}} [IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ),
+    (hd : ∀ {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ),
       schemeDeltaDimension C (g ≫ sY) = (k : EInt) →
         d.cap g k (fundamentalCycle C (g ≫ sY) k) = 0)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (e : ℤ)
@@ -126,7 +126,7 @@ theorem CycleCapRule.cap_eq_zero_of_cap_fundamentalCycle_eq_zero (d : CycleCapRu
 attribute [local instance] isIntegral_integralComponentAt in
 /-- A morphism from an integral scheme factors through the integral closed subscheme with generic
 point the image of its generic point, sending generic point to generic point. -/
-theorem exists_lift_integralComponentAt_genericPoint {T : Scheme.{u}} [IsIntegral T] (g : T ⟶ Y)
+theorem exists_lift_integralComponentAt_genericPoint {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (g : T ⟶ Y)
     [LocallyOfFiniteType g] {y : Y} (hy : g.base (genericPoint T) = y) :
     ∃ g' : T ⟶ (integralComponentAt y).subscheme, g' ≫ (integralComponentAt y).subschemeι = g ∧
       LocallyOfFiniteType g' ∧
@@ -134,7 +134,7 @@ theorem exists_lift_integralComponentAt_genericPoint {T : Scheme.{u}} [IsIntegra
   subst hy
   obtain ⟨g', hg'⟩ : ∃ g' : T ⟶ (integralComponentAt (g.base (genericPoint T))).subscheme,
       g' ≫ (integralComponentAt (g.base (genericPoint T))).subschemeι = g := by
-    refine (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ g).mpr ?_
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ g).mpr ?_
     rintro _ ⟨t, rfl⟩
     rw [coe_support_integralComponentAt]
     exact specializes_iff_mem_closure.mp ((genericPoint_specializes t).map g.base.hom.continuous)
@@ -196,7 +196,7 @@ theorem CycleCapRule.cap_fundamentalCycle_eq_zero_of_hasGenericSupport (d : Cycl
     (hZ : ∀ y : Y, d.cap (integralComponentAt y).subschemeι
       (relativeDimension C.dimensionFunction sY y)
       (fundamentalCycle C ((integralComponentAt y).subschemeι ≫ sY) _) = 0)
-    {T : Scheme.{u}} [IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ)
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ)
     (hk : schemeDeltaDimension C (g ≫ sY) = (k : EInt)) :
     d.cap g k (fundamentalCycle C (g ≫ sY) k) = 0 := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun w ↦ ?_)

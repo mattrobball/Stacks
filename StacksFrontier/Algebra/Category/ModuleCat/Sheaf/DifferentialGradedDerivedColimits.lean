@@ -112,14 +112,16 @@ direct sums.
 * [Stacks Project, Tag 0150](https://stacks.math.columbia.edu/tag/0150)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.CountableCoproducts
 
 universe w v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasWeakSheafify X.J (Type max u v w)]
@@ -221,10 +223,10 @@ in which the statement is read is the one Tag 0FT4 produces, found by instance s
 @[stacks 0FTC]
 theorem isHomotopyColimit_moduleToDerivedCategory_obj_colimit
     (F : ℕ ⥤ DifferentialGradedModule.{u, v, max u v w} A) :
-    IsHomotopyColimit (F ⋙ moduleToDerivedCategory.{u, v, max u v w} A)
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (F ⋙ moduleToDerivedCategory.{u, v, max u v w} A)
       ((moduleToDerivedCategory.{u, v, max u v w} A).obj (colimit F)) := by
-  have d : (moduleToDerivedCategory.{u, v, max u v w} A).DeltaFunctorStructure
-      (DifferentialGradedModule.{u, v, max u v w} A) (derivedCategory.{u, v, max u v w} A) :=
+  have d : (CategoryTheory.Functor.DeltaFunctorStructure (G := (moduleToDerivedCategory.{u, v, max u v w} A))
+      (DifferentialGradedModule.{u, v, max u v w} A) (derivedCategory.{u, v, max u v w} A)) :=
     deltaFunctorStructure
   have : HasCoproduct fun n =>
     (moduleToDerivedCategory.{u, v, max u v w} A).obj (F.obj n) := inferInstance
@@ -242,3 +244,4 @@ end DerivedColimit
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

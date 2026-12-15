@@ -90,7 +90,7 @@ public def smallEtaleAdjunctionAb {X Y : Scheme.{u}} (f : X ⟶ Y) :
 `Z i` which sit as one half of a disjoint union decomposition `Z i ⨿ Z' i ≅ X ×_Y V i` of the base
 change of an object `V i` of the small étale site of `Y`. -/
 private lemma exists_clopen_cover_of_hasPropertyA {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : HasPropertyA f) (U : X.Etale) :
+    (hf : AlgebraicGeometry.HasPropertyA f) (U : X.Etale) :
     ∃ (I : Type u) (Z : I → X.Etale) (p : ∀ i, Z i ⟶ U) (V : I → Y.Etale)
       (b : ∀ i, Z i ⟶ (smallEtaleBaseChange f).obj (V i)) (Z' : I → X.Etale)
       (b' : ∀ i, Z' i ⟶ (smallEtaleBaseChange f).obj (V i)),
@@ -255,7 +255,7 @@ private lemma imageSieve_baseChange_mem {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- Direct image along a morphism with property (A) reflects local surjectivity of maps of
 abelian sheaves. -/
 private lemma isLocallySurjective_of_pushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : HasPropertyA f) {F F' : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (a : F ⟶ F')
+    (hf : AlgebraicGeometry.HasPropertyA f) {F F' : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (a : F ⟶ F')
     (ha : Presheaf.IsLocallySurjective (smallEtaleTopology Y)
       ((smallEtalePushforwardAb f).map a).hom) :
     Presheaf.IsLocallySurjective (smallEtaleTopology X) a.hom := by
@@ -283,7 +283,7 @@ surjections, the counit `f^{-1} f_* F ⟶ F` is surjective for every abelian she
 small étale site of `X`, and direct image is faithful. -/
 @[stacks 04DK]
 public theorem smallEtalePushforwardAb_properties_of_hasPropertyA {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hf : HasPropertyA f) :
+    (f : X ⟶ Y) (hf : AlgebraicGeometry.HasPropertyA f) :
     (smallEtalePushforwardAb f).ReflectsMonomorphisms ∧
       (smallEtalePushforwardAb f).ReflectsEpimorphisms ∧
       (∀ F : Sheaf (smallEtaleTopology X) Ab.{u + 1},

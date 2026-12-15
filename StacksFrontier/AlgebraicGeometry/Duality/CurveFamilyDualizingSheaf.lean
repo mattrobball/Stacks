@@ -41,9 +41,9 @@ a family of curves of [Stacks, Tag 0E6Q] and of its base change property.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -55,7 +55,7 @@ namespace Stacks.Duality
 
 open DerivedPushforward
 
-variable {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsProper f]
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsProper f]
 
 /-- The underlying morphism `X ⟶ S` of `ftsHomToBase f` is proper, since it is `f`. -/
 instance isProper_ftsHomToBase_left : IsProper (ftsHomToBase f).left :=
@@ -64,7 +64,7 @@ instance isProper_ftsHomToBase_left : IsProper (ftsHomToBase f).left :=
 /-- **`a(𝒪_S) ≅ ω_{X/S}[1]`** for a proper Cohen–Macaulay morphism `f : X ⟶ S` all of whose fibres
 have local dimension one ([Stacks, Tag 0BV8] at the compactification `X` of itself). -/
 theorem nonempty_relativeDualizingComplexStructureSheaf_iso_shift
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞)) :
     Nonempty ((relativeDualizingComplexStructureSheaf f).obj ≅
       ((DerivedCategory.singleFunctor X.Modules 0).obj (relativeDualizingSheaf (ftsHomToBase f)
@@ -83,7 +83,7 @@ theorem nonempty_relativeDualizingComplexStructureSheaf_iso_shift
 `g' : X' ⟶ X` and `f' : X' ⟶ Spec K`. Then `g'^*ω_{X/S} ≅ ω_{X'}`, the dualizing sheaf
 `H^{-1}(a_{f'}(𝒪_{Spec K}))` of [Stacks, Tag 0BS2]. -/
 theorem nonempty_pullback_relativeDualizingSheaf_iso [Flat f]
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     {K : Type u} [Field K] {X' : Scheme.{u}} {y : Spec (CommRingCat.of K) ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ Spec (CommRingCat.of K)} (sq : IsPullback g' f' f y)

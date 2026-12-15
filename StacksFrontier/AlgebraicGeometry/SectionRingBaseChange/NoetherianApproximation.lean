@@ -160,16 +160,16 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R] {Yi Y T : Scheme.{u}} [I
 omit [IsNoetherianRing R] in
 /-- Serre vanishing for the model, read on the pieces of the Laurent algebra. -/
 theorem exists_isZero_laurentPowers (hpr : IsProper gi) (hfl : Flat gi)
-    (hfpi : _root_.AlgebraicGeometry.FinitePresentation gi)
+    (hfpi : FinitePresentation gi)
     (hampi : Stacks.RelativeAmple.IsRelativelyAmple gi Li) :
     ∃ d₁ : ℕ, ∀ n : ℕ, d₁ ≤ n → ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward gi).rightDerivedPlus i).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward gi) i)).obj
         ((Stacks.RelativeAmple.laurentPowers Li).piece (n : ℤ))) := by
   obtain ⟨d₁, hd₁⟩ :=
     AmpleTwistLimitVanishing.exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_isAffine
       gi hfpi Li hampi
   exact ⟨d₁, fun n hn i hi => (hd₁ n hn i hi).of_iso
-    (((Scheme.Modules.pushforward gi).rightDerivedPlus i).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward gi) i)).mapIso
       (Stacks.PowerFamilyBridge.tensorPowerModuleIso Yi Li (n : ℤ)))⟩
 
 variable (q : Y ⟶ Yi) (g : Y ⟶ T) [QuasiCompact g] [QuasiSeparated g]
@@ -181,7 +181,7 @@ flat and of finite presentation with `ℒ_i` relatively ample, then the tail rin
 `Γ(T, 𝒪_T ⊕ ⨁_{n ≥ e} g_* ℳ^{⊗ n})` is finitely presented over `Γ(T, 𝒪_T)` as soon as the
 sections of `g_* ℳ^{⊗ n}`, `n ≥ e`, are finitely presented modules. -/
 theorem finitePresentation_tailAlgebra_strHom_of_isPullback (hpr : IsProper gi) (hfl : Flat gi)
-    (hfpi : _root_.AlgebraicGeometry.FinitePresentation gi)
+    (hfpi : FinitePresentation gi)
     (hampi : Stacks.RelativeAmple.IsRelativelyAmple gi Li) (hpb : IsPullback q g gi h)
     (ε : (Scheme.Modules.pullback q).obj Li ≅ M) (e : ℕ) (he : 0 < e)
     (hband : ∀ n : ℕ, e ≤ n → Module.FinitePresentation Γ(T, ⊤)
@@ -252,7 +252,7 @@ the sections of `g_* ℳ^{⊗ n}`, `n ≥ e`, are finitely presented modules.
 `T` is the limit of the spectra of the finitely generated subrings of `Γ(T, ⊤)`, and
 [Stacks, Tag 0D43] descends `(g, ℳ)` to a Noetherian stage. -/
 theorem finitePresentation_tailAlgebra_strHom_of_isAffine {Y T : Scheme.{u}} [IsAffine T]
-    (g : Y ⟶ T) [IsProper g] [Flat g] (hfp : _root_.AlgebraicGeometry.FinitePresentation g)
+    (g : Y ⟶ T) [IsProper g] [Flat g] (hfp : FinitePresentation g)
     (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M]
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) (e : ℕ) (he : 0 < e)
     (hband : ∀ n : ℕ, e ≤ n → Module.FinitePresentation Γ(T, ⊤)
@@ -263,16 +263,16 @@ theorem finitePresentation_tailAlgebra_strHom_of_isAffine {Y T : Scheme.{u}} [Is
   -- `exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_isAffine` (in the namespace
   -- `AmpleTwistLimitVanishing`).
   obtain ⟨i, Yi, gi, Li, hLiinv, q, hpr, hfl, hfpi, hampi, hpb, ⟨eL⟩⟩ :=
-    @_root_.AlgebraicGeometry.exists_stage_polarizedModel _ _ _
-      (_root_.AlgebraicGeometry.specAdjoinFinsetDiagram Γ(T, ⊤)) _
-      (_root_.AlgebraicGeometry.affineStageCone T)
-      (_root_.AlgebraicGeometry.isLimit_affineStageCone T) _ g ‹IsProper g› ‹Flat g› hfp M
+    @exists_stage_polarizedModel _ _ _
+      (specAdjoinFinsetDiagram Γ(T, ⊤)) _
+      (affineStageCone T)
+      (isLimit_affineStageCone T) _ g ‹IsProper g› ‹Flat g› hfp M
       (‹Stacks.Ample.IsInvertibleModule Y M›) hM
   have _hLiinv : Stacks.Ample.IsInvertibleModule Yi Li := hLiinv
-  have := _root_.AlgebraicGeometry.isNoetherianRing_adjoinFinset_int Γ(T, ⊤) i.unop
+  have := isNoetherianRing_adjoinFinset_int Γ(T, ⊤) i.unop
   exact finitePresentation_tailAlgebra_strHom_of_isPullback
     (R := Algebra.adjoin ℤ ((i.unop : Finset Γ(T, ⊤)) : Set Γ(T, ⊤))) gi Li q g
-    ((_root_.AlgebraicGeometry.affineStageCone T).π.app i) M hpr hfl hfpi hampi hpb eL e he hband
+    ((affineStageCone T).π.app i) M hpr hfl hfpi hampi hpb eL e he hband
 
 /-! ### Over an affine open of an arbitrary base -/
 
@@ -299,7 +299,7 @@ Restricting to the affine scheme `U` identifies the tail ring over `U` with that
 `g ∣_ U : g⁻¹U ⟶ U` over all of `U` (`U ⟶ S` is an open immersion), and the affine case
 `finitePresentation_tailAlgebra_strHom_of_isAffine` applies there. -/
 theorem finitePresentation_tailAlgebra_strHom
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hfp : FinitePresentation g)
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) (e : ℕ) (he : 0 < e) (hU : IsAffineOpen U)
     (hband : ∀ n : ℕ, e ≤ n → Module.FinitePresentation Γ(S, U)
       Γ((Scheme.Modules.pushforward g).obj

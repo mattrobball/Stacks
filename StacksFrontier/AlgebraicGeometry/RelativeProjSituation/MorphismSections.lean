@@ -53,6 +53,7 @@ as an instance.
 * [Stacks Project, Tag 01N2](https://stacks.math.columbia.edu/tag/01N2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -60,8 +61,9 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
   {U : X.Opens} {V : Y.Opens}
 
 /-- **The sections of the pullback of a quasi-coherent module over a compatible pair of affine
@@ -69,12 +71,12 @@ opens, as a base change.** For `U ⊆ X` and `V ⊆ Y` affine with `V ≤ f⁻¹
 quasi-coherent, extending the scalars of `Γ(F, U)` along `f.appLE U V` gives the sections of
 `f^*F` over `V`. -/
 public theorem isBaseChange_pullbackSection_of_isAffineOpen
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     [inst : Algebra Γ(X, U) Γ(Y, V)]
     (halg : ∀ r : Γ(X, U), algebraMap Γ(X, U) Γ(Y, V) r = (f.appLE U V hVU).hom r)
-    [Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj F, V)]
-    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V)]
-    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((Scheme.Modules.pullback f).obj F, V))
+    [Module Γ(X, U) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (hρ : ∀ a, ρ a = Scheme.Modules.pullbackSection f F U V hVU a) :
     IsBaseChange Γ(Y, V) ρ :=
   ModuleCat.isBaseChange_of_extendScalarsIso (f.appLE U V hVU).hom
@@ -96,17 +98,17 @@ the square
 
 is a pushout of commutative rings. -/
 public theorem isPushout_pullbackSections_of_isAffineOpen
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     [inst : Algebra Γ(X, U) Γ(Y, V)]
     (halg : ∀ r : Γ(X, U), algebraMap Γ(X, U) Γ(Y, V) r = (f.appLE U V hVU).hom r)
-    [Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj F, V)]
-    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V)]
-    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((Scheme.Modules.pullback f).obj F, V))
+    [Module Γ(X, U) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (hρ : ∀ a, ρ a = Scheme.Modules.pullbackSection f F U V hVU a)
     {A B : Type u} [CommRing A] [CommRing B]
     [Algebra Γ(X, U) A] [Algebra Γ(Y, V) B] [Algebra A B] [Algebra Γ(X, U) B]
     [IsScalarTower Γ(X, U) A B] [IsScalarTower Γ(X, U) Γ(Y, V) B]
-    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((Scheme.Modules.pullback f).obj F, V))
+    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (he : ∀ a : A, eB (algebraMap A B a) = Scheme.Modules.pullbackSection f F U V hVU (eA a)) :
     Algebra.IsPushout Γ(X, U) Γ(Y, V) A B :=
   ⟨IsBaseChange.of_linearEquiv
@@ -118,17 +120,17 @@ public theorem isPushout_pullbackSections_of_isAffineOpen
 `AlgebraicGeometry.isPushout_pullbackSections_of_isAffineOpen`, the square of `CommRingCat`
 formed by `Γ(X, U) ⟶ Γ(Y, V)`, `Γ(X, U) ⟶ A`, `Γ(Y, V) ⟶ B` and `A ⟶ B` is a pushout. -/
 public theorem isPushout_commRingCat_pullbackSections_of_isAffineOpen
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     [inst : Algebra Γ(X, U) Γ(Y, V)]
     (halg : ∀ r : Γ(X, U), algebraMap Γ(X, U) Γ(Y, V) r = (f.appLE U V hVU).hom r)
-    [Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj F, V)]
-    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V)]
-    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((Scheme.Modules.pullback f).obj F, V))
+    [Module Γ(X, U) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (hρ : ∀ a, ρ a = Scheme.Modules.pullbackSection f F U V hVU a)
     {A B : Type u} [CommRing A] [CommRing B]
     [Algebra Γ(X, U) A] [Algebra Γ(Y, V) B] [Algebra A B] [Algebra Γ(X, U) B]
     [IsScalarTower Γ(X, U) A B] [IsScalarTower Γ(X, U) Γ(Y, V) B]
-    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((Scheme.Modules.pullback f).obj F, V))
+    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (he : ∀ a : A, eB (algebraMap A B a) = Scheme.Modules.pullbackSection f F U V hVU (eA a)) :
     CategoryTheory.IsPushout
       (CommRingCat.ofHom (algebraMap Γ(X, U) Γ(Y, V)))
@@ -141,26 +143,27 @@ public theorem isPushout_commRingCat_pullbackSections_of_isAffineOpen
 /-- **The cartesian square of affine schemes.** `Spec B` is the base change of `Spec A` along
 `Spec Γ(Y, V) ⟶ Spec Γ(X, U)`. -/
 public theorem isPullback_SpecMap_pullbackSections_of_isAffineOpen
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     [inst : Algebra Γ(X, U) Γ(Y, V)]
     (halg : ∀ r : Γ(X, U), algebraMap Γ(X, U) Γ(Y, V) r = (f.appLE U V hVU).hom r)
-    [Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj F, V)]
-    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V)]
-    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((Scheme.Modules.pullback f).obj F, V))
+    [Module Γ(X, U) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    [IsScalarTower Γ(X, U) Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)]
+    (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (hρ : ∀ a, ρ a = Scheme.Modules.pullbackSection f F U V hVU a)
     {A B : Type u} [CommRing A] [CommRing B]
     [Algebra Γ(X, U) A] [Algebra Γ(Y, V) B] [Algebra A B] [Algebra Γ(X, U) B]
     [IsScalarTower Γ(X, U) A B] [IsScalarTower Γ(X, U) Γ(Y, V) B]
-    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((Scheme.Modules.pullback f).obj F, V))
+    (eA : A ≃ₗ[Γ(X, U)] Γ(F, U)) (eB : B ≃ₗ[Γ(Y, V)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V))
     (he : ∀ a : A, eB (algebraMap A B a) = Scheme.Modules.pullbackSection f F U V hVU (eA a)) :
     CategoryTheory.IsPullback
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, V) B)))
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) Γ(Y, V))))
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) A))) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, V) B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) Γ(Y, V))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) A))) :=
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (isPushout_commRingCat_pullbackSections_of_isAffineOpen f F hU hV hVU halg ρ hρ eA eB he)
 
 end AlgebraicGeometry
 
 end
+end Stacks

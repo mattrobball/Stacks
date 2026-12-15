@@ -96,9 +96,10 @@ it as an isomorphism with a restricted groupoid.
 * [Stacks Project, Tag 022P](https://stacks.math.columbia.edu/tag/022P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
@@ -106,8 +107,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The arrow scheme of a groupoid scheme whose object scheme is affine and whose source map is
 finite locally free is affine: a finite locally free morphism is affine, and a scheme affine over
@@ -424,12 +426,12 @@ end Invariance
 /-- A finite locally free surjection generates a covering sieve of the fppf topology on
 schemes over `S`. -/
 lemma singletonCover_fppf {X Y : Over S} (f : X ⟶ Y) [IsFiniteLocallyFree f.left]
-    [Surjective f.left] : SingletonCover (Scheme.fppfTopology.over S) f := by
+    [AlgebraicGeometry.Surjective f.left] : SingletonCover (AlgebraicGeometry.Scheme.fppfTopology.over S) f := by
   have := IsFiniteLocallyFree.flat f.left
   have := IsFiniteLocallyFree.locallyOfFinitePresentation f.left
   rw [SingletonCover, ← Sieve.generateSingleton_eq, GrothendieckTopology.mem_over_iff]
   change Sieve.functorPushforward (Over.forget S) (Sieve.generate (Presieve.singleton f)) ∈
-    Scheme.fppfTopology Y.left
+    AlgebraicGeometry.Scheme.fppfTopology Y.left
   rw [← Sieve.generate_map_eq_functorPushforward, Presieve.map_singleton]
   exact Precoverage.generate_mem_toGrothendieck f.left.singleton_mem_fppfPrecoverage
 
@@ -445,9 +447,9 @@ The arrow scheme descends by Tag 02W8 along `U ×_S U ⟶ Ū ×_S Ū` with the d
 `AlgebraicGeometry.GroupoidQuotientArrows.arrowTransport`, and the structure morphisms descend
 by `AlgebraicGeometry.exists_descendedOperations`. -/
 theorem exists_groupoid_division {G : GroupoidScheme S} {Ub : Over S} {q : G.objects ⟶ Ub}
-    (K : GroupoidQuotientArrows G q) [Surjective q.left] [IsFiniteLocallyFree q.left]
-    [IsSeparated (groupoidPreRelation G).left] [LocallyQuasiFinite (groupoidPreRelation G).left]
-    [LocallyOfFiniteType (groupoidPreRelation G).left] :
+    (K : GroupoidQuotientArrows G q) [AlgebraicGeometry.Surjective q.left] [IsFiniteLocallyFree q.left]
+    [AlgebraicGeometry.IsSeparated (groupoidPreRelation G).left] [AlgebraicGeometry.LocallyQuasiFinite (groupoidPreRelation G).left]
+    [AlgebraicGeometry.LocallyOfFiniteType (groupoidPreRelation G).left] :
     ∃ (K' : GroupoidScheme S) (he : K'.objects = Ub) (F : GroupoidScheme.Hom G K'),
       F.mapObjects = q ≫ eqToHom he.symm ∧
         IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K')
@@ -494,21 +496,21 @@ hypotheses (`j ∘ i = (i × i) ∘ j|_P` is a monomorphism) and is not used. -/
 theorem exists_finiteFlatQuotient_isAffine_of_mono_groupoidPreRelation (G H : GroupoidScheme S)
     (i : GroupoidScheme.Hom H G) [IsIso i.mapObjects]
     [IsFiniteLocallyFree H.source.left] [IsFiniteLocallyFree H.target.left]
-    [Mono (groupoidPreRelation H)] [IsAffine G.objects.left]
-    [IsSeparated (groupoidPreRelation G).left] [LocallyQuasiFinite (groupoidPreRelation G).left]
-    [LocallyOfFiniteType (groupoidPreRelation G).left] :
-    ∃ Q : FiniteFlatQuotient H, IsAffine Q.space.left ∧
+    [Mono (groupoidPreRelation H)] [AlgebraicGeometry.IsAffine G.objects.left]
+    [AlgebraicGeometry.IsSeparated (groupoidPreRelation G).left] [AlgebraicGeometry.LocallyQuasiFinite (groupoidPreRelation G).left]
+    [AlgebraicGeometry.LocallyOfFiniteType (groupoidPreRelation G).left] :
+    ∃ Q : FiniteFlatQuotient H, AlgebraicGeometry.IsAffine Q.space.left ∧
       ∃ (K : GroupoidScheme S) (he : K.objects = Q.space) (F : GroupoidScheme.Hom G K),
         F.mapObjects = (inv i.mapObjects ≫ Q.quotientMap) ≫ eqToHom he.symm ∧
           IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
             (prod.map F.mapObjects F.mapObjects) ∧
           ∀ T : Over S, Nonempty (F.evaluation T).FullyFaithful := by
   have : IsIso i.mapObjects.left := (Over.forget S).map_isIso i.mapObjects
-  have : IsAffine H.objects.left := IsAffine.of_isIso i.mapObjects.left
-  have _ : IsAffine H.arrows.left := isAffine_arrows_of_isFiniteLocallyFree_source H
+  have : AlgebraicGeometry.IsAffine H.objects.left := AlgebraicGeometry.IsAffine.of_isIso i.mapObjects.left
+  have _ : AlgebraicGeometry.IsAffine H.arrows.left := isAffine_arrows_of_isFiniteLocallyFree_source H
   have _ : IsEquivalenceRelation H.target H.source :=
     isEquivalenceRelation_of_mono_groupoidPreRelation H
-  have hQ : IsAffine (quotientOver H).left := by
+  have hQ : AlgebraicGeometry.IsAffine (quotientOver H).left := by
     rw [quotientOver_left]
     infer_instance
   let Q : FiniteFlatQuotient H := affineFiniteFlatQuotient H
@@ -521,7 +523,7 @@ theorem exists_finiteFlatQuotient_isAffine_of_mono_groupoidPreRelation (G H : Gr
       ⟨inferInstance, inferInstance, inferInstance⟩
   have : IsFiniteLocallyFree (inv i.mapObjects ≫ Q.quotientMap).left :=
     isFiniteLocallyFree_comp (inv i.mapObjects).left Q.quotientMap.left
-  have : Surjective (inv i.mapObjects ≫ Q.quotientMap).left := by
+  have : AlgebraicGeometry.Surjective (inv i.mapObjects ≫ Q.quotientMap).left := by
     rw [Over.comp_left]
     infer_instance
   exact (GroupoidQuotientArrows.ofSubgroupoid i Q.kernelPair).exists_groupoid_division
@@ -531,3 +533,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

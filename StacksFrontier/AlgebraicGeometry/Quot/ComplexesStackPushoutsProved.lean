@@ -32,15 +32,17 @@ is left.
 * [Stacks Project, Tag 0DLK](https://stacks.math.columbia.edu/tag/0DLK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory.Functor
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory.Functor
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
@@ -68,7 +70,7 @@ theorem isEquivalence_complexesFiberSquareComparison_proved
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
     (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-      (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
   isEquivalence_complexesFiberSquareComparison_of_derivedPushoutEssentialImage D
     (derivedPushoutEssentialImage.{u + 1, u + 1, u + 1, u + 1, u} B S hS) i f a b w hi hpush
 
@@ -85,3 +87,4 @@ theorem satisfiesRS_complexesFunctor_proved :
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

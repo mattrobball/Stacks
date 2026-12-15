@@ -28,12 +28,12 @@ characteristic polynomials on `Hⁱ_c(X_k̄, - ⊗ ℚ_ℓ)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology
 
@@ -47,23 +47,23 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 section Conj
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (e : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory)
+      (topology B X.obj X.property)).FullSubcategory ≌
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).FullSubcategory)
   [e.functor.Additive] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **Two continuous `ℤ_ℓ`-representations conjugate over `ℚ_ℓ` have isogenous sheaves**: if
 `τ₂ = M⁻¹ τ₁ M` over `ℚ_ℓ`, then `ℓᵇ M⁻¹ : ℱ_{τ₁} → ℱ_{τ₂}` and `ℓᵃ M : ℱ_{τ₂} → ℱ_{τ₁}`, for
 `a`, `b` making them integral, have composites multiplication by `ℓᵃ⁺ᵇ`. -/
 public theorem exists_representationLAdicSheaf_isogeny_of_conj
-    {τ₁ τ₂ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ₁ : Continuous τ₁)
+    {τ₁ τ₂ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ₁ : Continuous τ₁)
     (hτ₂ : Continuous τ₂) (M : GL (Fin r) ℚ_[ℓ])
     (hM : ∀ g, (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (τ₂ g).val =
       M⁻¹.val * (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (τ₁ g).val * M.val) :
@@ -99,7 +99,7 @@ public theorem exists_representationLAdicSheaf_isogeny_of_conj
     rw [map_mul, IsIntegralMatrix.mapMatrix_lift, IsIntegralMatrix.mapMatrix_lift, map_nsmul,
       map_one, Matrix.smul_mul, Matrix.mul_smul, hMM', smul_smul, ← pow_add, add_comm b a,
       ← hscal, Nat.cast_pow]
-  have hcongr : ∀ {τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
+  have hcongr : ∀ {τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
       (hτ : Continuous τ) {N N' : Matrix (Fin r) (Fin r) ℤ_[ℓ]}
       (_ : N = N') (hN : ∀ g, N * (τ g).val = (τ g).val * N)
       (hN' : ∀ g, N' * (τ g).val = (τ g).val * N'),
@@ -135,36 +135,36 @@ public theorem isogeny_iso_comp {C : Type*} [Category* C] [Preadditive C] {F G H
 
 section InverseImage
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
   [ConnectedSpace Y.obj] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj] (y : GeometricPoint Y.obj)
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (y : AlgebraicGeometry.GeometricPoint Y.obj)
 
 /-- **`f⁻¹ℱ_ρ` is isogenous to `ℱ_{ρ ∘ f_*}`** for a continuous `ρ : π₁(X, f(ȳ)) → GL_r(ℚ_ℓ)`. -/
 public theorem exists_inverseImage_representationSheaf_isogeny
-    (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ) :
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ) :
     ∃ (φ : LAdicSheaf.inverseImage (ℓ := ℓ) f
           (LAdicSheaf.representationSheaf B X (y.map f.hom) ρ hρ) ⟶
-        LAdicSheaf.representationSheaf B Y y (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous))
+        LAdicSheaf.representationSheaf B Y y (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous))
       (ψ : LAdicSheaf.representationSheaf B Y y
-          (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) ⟶
+          (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) ⟶
         LAdicSheaf.inverseImage (ℓ := ℓ) f (LAdicSheaf.representationSheaf B X (y.map f.hom) ρ hρ))
       (N : ℕ), φ ≫ ψ = (ℓ ^ N) • 𝟙 _ ∧ ψ ≫ φ = (ℓ ^ N) • 𝟙 _ := by
-  have := compactSpace_etaleFundamentalGroup X.obj (y.map f.hom)
-  have := compactSpace_etaleFundamentalGroup Y.obj y
-  set φ₀ := (etaleFundamentalGroupMap f.hom y).toMonoidHom
-  have hφ₀ : Continuous φ₀ := (etaleFundamentalGroupMap f.hom y).continuous
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj (y.map f.hom)
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup Y.obj y
+  set φ₀ := (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom
+  have hφ₀ : Continuous φ₀ := (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous
   set ρ' := ρ.comp φ₀
   have hρ' : Continuous ρ' := hρ.comp hφ₀
   let I := representationLAdicSheafInverseImageIso B f y (integralModel ρ hρ)
@@ -194,20 +194,20 @@ end InverseImage
 
 section Isogeny
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 

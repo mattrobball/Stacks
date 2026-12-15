@@ -90,7 +90,7 @@ search does not see through `AlgebraicGeometry.Scheme.ringCatSheaf` to find this
 supplied explicitly where needed below. -/
 theorem isInvertible_unitModule (A : Scheme.{u}) :
     AlgebraicGeometry.SheafOfModules.IsInvertible A.sheaf.obj A.ringCatSheaf.property
-      (Scheme.unitModule A) :=
+      (AlgebraicGeometry.Scheme.unitModule A) :=
   Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _
     (Stacks.SheafOfModules.isInvertible_unit A.sheaf.obj A.ringCatSheaf.property)
 
@@ -99,8 +99,8 @@ attribute [local instance] isInvertible_unitModule
 /-- The coordinate `T₁/T₀` of `𝔸¹_S`, read as a global section of the structure sheaf regarded
 as a module over itself. -/
 def affineCoordinateSection (S : Scheme.{u}) :
-    SheafOfModules.sections (Scheme.unitModule (affineLineOver S)) :=
-  Stacks.Divisors.sectionsOfTop (Scheme.unitModule (affineLineOver S)) (affineCoordinate S)
+    SheafOfModules.sections (AlgebraicGeometry.Scheme.unitModule (affineLineOver S)) :=
+  Stacks.Divisors.sectionsOfTop (AlgebraicGeometry.Scheme.unitModule (affineLineOver S)) (affineCoordinate S)
 
 /-- The affine coordinate section evaluates to the affine coordinate. -/
 @[simp]
@@ -116,12 +116,12 @@ theorem zeroScheme_affineCoordinateSection_eq
     (S : Scheme.{u}) (D : (affineLineOver S).IdealSheafData)
     (hD : ∀ V : (affineLineOver S).affineOpens, D.ideal V =
       Ideal.span {(affineLineOver S).presheaf.map (homOfLE le_top).op (affineCoordinate S)}) :
-    AlgebraicGeometry.zeroScheme (affineLineOver S) (Scheme.unitModule (affineLineOver S))
+    AlgebraicGeometry.zeroScheme (affineLineOver S) (AlgebraicGeometry.Scheme.unitModule (affineLineOver S))
         ((affineCoordinateSection S).eval (op ⊤)) = D := by
   refine Scheme.IdealSheafData.ext (funext fun V => ?_)
   rw [hD V]
   refine AlgebraicGeometry.zeroScheme_ideal_of_trivialization (affineLineOver S)
-    (Scheme.unitModule (affineLineOver S)) _ V (LinearEquiv.refl _ _) _ ?_
+    (AlgebraicGeometry.Scheme.unitModule (affineLineOver S)) _ V (LinearEquiv.refl _ _) _ ?_
   rw [affineCoordinateSection_eval_top]
   rfl
 
@@ -135,18 +135,18 @@ Cartier divisor, so Stacks 01X0 identifies `𝒪_A(D ∩ A)` with the structure 
 theorem isTrivial_pullback_divisorSheaf_of_zeroScheme
     {P A : Scheme.{u}} (c : A ⟶ P) [IsOpenImmersion c] (D : P.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
-    (t : SheafOfModules.sections (Scheme.unitModule A))
-    (ht : AlgebraicGeometry.zeroScheme A (Scheme.unitModule A) (t.eval (op ⊤)) = D.comap c) :
+    (t : SheafOfModules.sections (AlgebraicGeometry.Scheme.unitModule A))
+    (ht : AlgebraicGeometry.zeroScheme A (AlgebraicGeometry.Scheme.unitModule A) (t.eval (op ⊤)) = D.comap c) :
     AlgebraicGeometry.SheafOfModules.IsTrivial A.sheaf.obj A.ringCatSheaf.property
       ((Scheme.Modules.pullback c).obj (Stacks.Divisors.divisorSheaf D)) := by
   have := hD
   have hpb : Stacks.Divisors.IsPullbackDefined c D :=
     Stacks.Divisors.isPullbackDefined_of_flat c D hD
-  have hreg : IsRegularSection A.sheaf.obj A.ringCatSheaf.property t :=
+  have hreg : AlgebraicGeometry.IsRegularSection A.sheaf.obj A.ringCatSheaf.property t :=
     (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection A
-      (Scheme.unitModule A) t).mp (by rw [ht]; exact hpb)
+      (AlgebraicGeometry.Scheme.unitModule A) t).mp (by rw [ht]; exact hpb)
   have h := (AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme A
-    (Scheme.unitModule A) t hreg).exists
+    (AlgebraicGeometry.Scheme.unitModule A) t hreg).exists
   rw [ht] at h
   obtain ⟨e, -⟩ := h
   exact ⟨Stacks.Divisors.invertibleSheafPullbackIso c D ≪≫ e⟩

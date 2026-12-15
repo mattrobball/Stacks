@@ -32,15 +32,17 @@ Noetherian base, where it is
 * [Stacks Project, Tag 087E](https://stacks.math.columbia.edu/tag/087E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CQ4 over a locally Noetherian base.** Let `f : 𝒳 ⟶ Y` be a 1-morphism from an
 algebraic stack to an algebraic space and `V ⊆ Y` an open subspace, with `Y` quasi-compact,
@@ -57,7 +59,7 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_of_noetherian
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYN : Space.HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     (hft : IsFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (V : Subfunctor Y) (hV : Space.IsOpenSubspace B S hS V)
@@ -103,7 +105,7 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_of_noetherian
   -- the chart `U_{Y'} ⟶ 𝒳_{Y'}`
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let P := Space.strictTransformPullback B S hS g b
   obtain ⟨c', hc'sm, hc'su, ⟨ec'⟩, -⟩ := Stack.exists_smooth_surjective_baseChangedChart B S hS
     hY Y'.property hUsp P.property f b.hom c φ ec (IsPullback.of_hasPullback φ b.hom).flip Q hQ
@@ -126,3 +128,4 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_of_noetherian
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

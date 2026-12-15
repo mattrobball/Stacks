@@ -89,7 +89,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 section Assemble
 
@@ -132,13 +132,13 @@ stages over `i` persists after precomposing that morphism with another one. -/
 theorem pullback_resLE_map_eq_of_overHom_comp {i : I} {k₂ k₁ k₀ : Over i}
     (g : k₂ ⟶ k₁) (e : k₁ ⟶ k₀) (b : k₂ ⟶ k₀) (hb : g ≫ e = b) (U : (D.obj i).Opens)
     {M N : (D.map k₀.hom ⁻¹ᵁ U).toScheme.Modules} {ψ₁ ψ₂ : M ⟶ N}
-    (h : (pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₁.hom ⁻¹ᵁ U)
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₁.hom ⁻¹ᵁ U)
           (preimage_le_of_overHom D e U))).map ψ₁ =
-      (pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₁.hom ⁻¹ᵁ U)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₁.hom ⁻¹ᵁ U)
           (preimage_le_of_overHom D e U))).map ψ₂) :
-    (pullback ((D.map b.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₂.hom ⁻¹ᵁ U)
+    (AlgebraicGeometry.Scheme.Modules.pullback ((D.map b.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₂.hom ⁻¹ᵁ U)
         (preimage_le_of_overHom D b U))).map ψ₁ =
-      (pullback ((D.map b.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₂.hom ⁻¹ᵁ U)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((D.map b.left).resLE (D.map k₀.hom ⁻¹ᵁ U) (D.map k₂.hom ⁻¹ᵁ U)
         (preimage_le_of_overHom D b U))).map ψ₂ := by
   subst hb
   have hcc := pullback_map_eq_of_precomp ((EventualLimit.preimageDiagram D i U).map g)
@@ -160,11 +160,11 @@ This is `exists_isChartDescent_of_isAffineOpen` together with
 theorem exists_chartDescent_family (hc : Limits.IsLimit c) (i : I)
     {ι : Type u} [Finite ι] (V : ι → (D.obj i).Opens) (hV : ∀ a, IsAffineOpen (V a))
     (F G : (D.obj i).Modules) [F.IsFinitePresentation] [G.IsFinitePresentation]
-    (φ : (pullback (coneProj D c i)).obj F ⟶ (pullback (coneProj D c i)).obj G) :
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj G) :
     ∃ (k : Over i) (hk : k ⟶ Over.mk (𝟙 i))
       (χ : ∀ a, (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj
-            ((pullback (stageHom D hk)).obj F) ⟶
-          (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((pullback (stageHom D hk)).obj G)),
+            ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj F) ⟶
+          (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj G)),
       ∀ a, IsChartDescent (coneProj D c k.left) (stageHom D hk) (coneProj D c i)
         (coneProj_comp_stageHom D c hk) (coneProj_preimage_le D c i k (V a)) φ (χ a) := by
   classical
@@ -193,14 +193,14 @@ theorem exists_over_pullback_resLE_map_eq (hc : Limits.IsLimit c) (i : I) (k : O
     {U : (D.obj i).Opens} (hU : IsCompact (U : Set (D.obj i)))
     (M N : (D.map k.hom ⁻¹ᵁ U).toScheme.Modules)
     [M.IsFinitePresentation] [N.IsFinitePresentation] (ψ₁ ψ₂ : M ⟶ N)
-    (h : (pullback ((coneProj D c k.left).resLE (D.map k.hom ⁻¹ᵁ U)
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback ((coneProj D c k.left).resLE (D.map k.hom ⁻¹ᵁ U)
           (coneProj D c i ⁻¹ᵁ U) (coneProj_preimage_le D c i k U))).map ψ₁ =
-      (pullback ((coneProj D c k.left).resLE (D.map k.hom ⁻¹ᵁ U)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((coneProj D c k.left).resLE (D.map k.hom ⁻¹ᵁ U)
           (coneProj D c i ⁻¹ᵁ U) (coneProj_preimage_le D c i k U))).map ψ₂) :
     ∃ (k' : Over i) (e : k' ⟶ k),
-      (pullback ((D.map e.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map k'.hom ⁻¹ᵁ U)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map k'.hom ⁻¹ᵁ U)
           (preimage_le_of_overHom D e U))).map ψ₁ =
-        (pullback ((D.map e.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map k'.hom ⁻¹ᵁ U)
+        (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map k'.hom ⁻¹ᵁ U)
           (preimage_le_of_overHom D e U))).map ψ₂ :=
   @exists_pullback_map_eq_of_isLimit'.{u, u} (Over i) inferInstance inferInstance
     (EventualLimit.preimageDiagram D i U)
@@ -226,17 +226,17 @@ theorem exists_agreeing_chartDescent_family (hc : Limits.IsLimit c) (i : I)
     {ι : Type u} [Finite ι] (V : ι → (D.obj i).Opens)
     (hVc : ∀ a, IsCompact (V a : Set (D.obj i)))
     (F G : (D.obj i).Modules) [F.IsFinitePresentation] [G.IsFinitePresentation]
-    (φ : (pullback (coneProj D c i)).obj F ⟶ (pullback (coneProj D c i)).obj G)
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj G)
     (k₀ : Over i) (hk₀ : k₀ ⟶ Over.mk (𝟙 i))
     (χ : ∀ a, (restrictFunctor (D.map k₀.hom ⁻¹ᵁ V a).ι).obj
-          ((pullback (stageHom D hk₀)).obj F) ⟶
-        (restrictFunctor (D.map k₀.hom ⁻¹ᵁ V a).ι).obj ((pullback (stageHom D hk₀)).obj G))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj F) ⟶
+        (restrictFunctor (D.map k₀.hom ⁻¹ᵁ V a).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj G))
     (hχ : ∀ a, IsChartDescent (coneProj D c k₀.left) (stageHom D hk₀) (coneProj D c i)
       (coneProj_comp_stageHom D c hk₀) (coneProj_preimage_le D c i k₀ (V a)) φ (χ a)) :
     ∃ (k : Over i) (hk : k ⟶ Over.mk (𝟙 i))
       (χ' : ∀ a, (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj
-            ((pullback (stageHom D hk)).obj F) ⟶
-          (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((pullback (stageHom D hk)).obj G)),
+            ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj F) ⟶
+          (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj G)),
       (∀ a, IsChartDescent (coneProj D c k.left) (stageHom D hk) (coneProj D c i)
         (coneProj_comp_stageHom D c hk) (coneProj_preimage_le D c i k (V a)) φ (χ' a)) ∧
       ∀ a b, restrictHomOfLE (inf_le_left :
@@ -245,24 +245,24 @@ theorem exists_agreeing_chartDescent_family (hc : Limits.IsLimit c) (i : I)
             D.map k.hom ⁻¹ᵁ V a ⊓ D.map k.hom ⁻¹ᵁ V b ≤ D.map k.hom ⁻¹ᵁ V b) (χ' b) := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
-  have hpF : ((pullback (stageHom D hk₀)).obj F).IsFinitePresentation :=
+  have hpF : ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj F).IsFinitePresentation :=
     isFinitePresentation_pullback _ F
-  have hpG : ((pullback (stageHom D hk₀)).obj G).IsFinitePresentation :=
+  have hpG : ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj G).IsFinitePresentation :=
     isFinitePresentation_pullback _ G
   have h3 : ∀ p : ι × ι, ∃ (k' : Over i) (e : k' ⟶ k₀),
-      (pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
+      (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
           (D.map k'.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
           (preimage_le_of_overHom D e (V p.1 ⊓ V p.2)))).map
           (restrictHomOfLE (Scheme.Hom.preimage_mono (D.map k₀.hom) inf_le_left) (χ p.1)) =
-        (pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
+        (AlgebraicGeometry.Scheme.Modules.pullback ((D.map e.left).resLE (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
           (D.map k'.hom ⁻¹ᵁ (V p.1 ⊓ V p.2))
           (preimage_le_of_overHom D e (V p.1 ⊓ V p.2)))).map
           (restrictHomOfLE (Scheme.Hom.preimage_mono (D.map k₀.hom) inf_le_right) (χ p.2)) := by
     intro p
-    have hrF : (Scheme.Modules.restrict ((pullback (stageHom D hk₀)).obj F)
+    have hrF : (Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj F)
         (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2)).ι).IsFinitePresentation :=
       isFinitePresentation_restrict _ _
-    have hrG : (Scheme.Modules.restrict ((pullback (stageHom D hk₀)).obj G)
+    have hrG : (Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk₀)).obj G)
         (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2)).ι).IsFinitePresentation :=
       isFinitePresentation_restrict _ _
     exact exists_over_pullback_resLE_map_eq D c hc i k₀
@@ -321,19 +321,19 @@ over the members of the covering by `hom_ext_of_restrict_cover`: restricted to t
 theorem canonical_of_agreeing_chartDescent_family (i : I)
     {ι : Type u} (V : ι → (D.obj i).Opens) (hcov : ∀ x : D.obj i, ∃ a, x ∈ V a)
     (F G : (D.obj i).Modules)
-    (φ : (pullback (coneProj D c i)).obj F ⟶ (pullback (coneProj D c i)).obj G)
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c i)).obj G)
     (k : Over i) (hk : k ⟶ Over.mk (𝟙 i))
     (χ : ∀ a, (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj
-          ((pullback (stageHom D hk)).obj F) ⟶
-        (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((pullback (stageHom D hk)).obj G))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj F) ⟶
+        (restrictFunctor (D.map k.hom ⁻¹ᵁ V a).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj G))
     (hχ : ∀ a, IsChartDescent (coneProj D c k.left) (stageHom D hk) (coneProj D c i)
       (coneProj_comp_stageHom D c hk) (coneProj_preimage_le D c i k (V a)) φ (χ a))
     (hagree : ∀ a b, restrictHomOfLE (inf_le_left :
           D.map k.hom ⁻¹ᵁ V a ⊓ D.map k.hom ⁻¹ᵁ V b ≤ D.map k.hom ⁻¹ᵁ V a) (χ a) =
         restrictHomOfLE (inf_le_right :
           D.map k.hom ⁻¹ᵁ V a ⊓ D.map k.hom ⁻¹ᵁ V b ≤ D.map k.hom ⁻¹ᵁ V b) (χ b)) :
-    ∃ φk : (pullback (stageHom D hk)).obj F ⟶ (pullback (stageHom D hk)).obj G,
-      (pullback (coneProj D c k.left)).map φk ≫
+    ∃ φk : (AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (stageHom D hk)).obj G,
+      (AlgebraicGeometry.Scheme.Modules.pullback (coneProj D c k.left)).map φk ≫
           canHom (coneProj D c k.left) (stageHom D hk) (coneProj D c i)
             (coneProj_comp_stageHom D c hk) G =
         canHom (coneProj D c k.left) (stageHom D hk) (coneProj D c i)
@@ -363,9 +363,9 @@ refinable to a single one. -/
 theorem exists_canonical_map_of_isLimit (hc : Limits.IsLimit c) (i : I)
     [CompactSpace (D.obj i)] [QuasiSeparatedSpace (D.obj i)]
     (F G : (D.obj i).Modules) [F.IsFinitePresentation] [G.IsFinitePresentation]
-    (φ : (pullback (c.π.app i)).obj F ⟶ (pullback (c.π.app i)).obj G) :
-    ∃ (j : I) (e : j ⟶ i) (φj : (pullback (D.map e)).obj F ⟶ (pullback (D.map e)).obj G),
-      (pullback (c.π.app j)).map φj ≫ canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) G =
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj G) :
+    ∃ (j : I) (e : j ⟶ i) (φj : (AlgebraicGeometry.Scheme.Modules.pullback (D.map e)).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (D.map e)).obj G),
+      (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app j)).map φj ≫ canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) G =
         canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) F ≫ φ := by
   classical
   obtain ⟨ι, _, V, hVaff, hcov⟩ :

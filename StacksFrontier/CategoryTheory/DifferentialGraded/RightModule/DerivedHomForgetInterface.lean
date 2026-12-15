@@ -78,13 +78,14 @@ a differential graded algebra, whose single object lives in any universe.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory
 
 universe w w' u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace RightModule
 
@@ -107,8 +108,8 @@ def derivedHomForgetUnitOfLiftInterface
       DerivedCategory.Qh ⋙ Rt ⋙ endDerivedForget C L :=
   CochainComplex.derivedHomForgetUnitOfLift A K (endDerivedForget C L) Rt V ι η
 
-variable (h : (CochainComplex.homToDerivedCategoryForget A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+variable (h : (CategoryTheory.Functor.IsRightDerivable (CochainComplex.homToDerivedCategoryForget A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
   (β : CochainComplex.homToDerivedCategoryForget A K ⟶
     DerivedCategory.Qh ⋙ Rt ⋙ endDerivedForget C L)
 
@@ -174,3 +175,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

@@ -79,15 +79,17 @@ unconditionally.
   datum of a quasi-coherent module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y U R : AlgebraicSpaces B S hS}
 
 /-- Being a comparison map of Stacks 04CX for a square depends on the upper edge only through
@@ -191,7 +193,7 @@ This is `AlgebraicGeometry.Space.sheafOfDifferentialsDescentIso_canonicalCompari
 theorem sheafOfDifferentialsDescentIso_canonicalDescentDatum_transition (pX : X ⟶ Y)
     {I : Type v} (V : I → AlgebraicSpaces B S hS)
     (π : ∀ j, V j ⟶ X)
-    (hM : (sheafOfDifferentials B S hS pX).IsQuasicoherentOnSite) (i : I) (p : V i ⟶ Y)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite (sheafOfDifferentials B S hS pX))) (i : I) (p : V i ⟶ Y)
     (q : QuasiCoherentDescent.pair B S hS V π i i ⟶ Y)
     {cπ : (modulePullback B S hS (π i)).obj (sheafOfDifferentials B S hS pX) ⟶
       sheafOfDifferentials B S hS p}
@@ -216,3 +218,4 @@ theorem sheafOfDifferentialsDescentIso_canonicalDescentDatum_transition (pX : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

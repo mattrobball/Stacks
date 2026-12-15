@@ -39,9 +39,10 @@ actions are pushforwards along the same arrow.
 * [Stacks Project, Tag 06JX](https://stacks.math.columbia.edu/tag/06JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ v₁ u₂ v₂
 
@@ -287,3 +288,4 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_infinitesimalAu
 end Deformation
 
 end
+end Stacks

@@ -69,12 +69,13 @@ it does not change what `inferType` returns, while a `show` on the scalar itself
 * [Stacks Project, Tag 01MS](https://stacks.math.columbia.edu/tag/01MS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.RelativeProj
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading twistingSheaf)
 
 universe u
 
@@ -383,3 +384,4 @@ theorem chartEquiv_map {V W : (blowUp I).Opens}
 end AlgebraicGeometry
 
 end
+end Stacks

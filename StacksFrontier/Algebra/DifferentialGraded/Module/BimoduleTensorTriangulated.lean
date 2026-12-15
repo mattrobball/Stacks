@@ -69,7 +69,8 @@ exact sequences) rather than against the cone-triangle structure that file uses.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -668,3 +669,4 @@ theorem tensorHomotopyFunctor_isTriangulated' (N : Bimodule A B) :
   exact Functor.isTriangulated_of_iso (tensorHomotopyLiftIso N)
 
 end DifferentialGraded.Bimodule
+end Stacks

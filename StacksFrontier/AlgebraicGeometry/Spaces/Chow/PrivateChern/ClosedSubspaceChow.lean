@@ -38,13 +38,15 @@ sum of principal divisors
 * [Stacks Project, Tag 04XZ](https://stacks.math.columbia.edu/tag/04XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} (sX : X ⟶ D.space)
   (hX : D.IsGood sX) (Y : ClosedSubspaces D.site D.base D.base_mem X)
@@ -115,3 +117,4 @@ theorem firstChernCapChow_closedSubspacePushforwardChow
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

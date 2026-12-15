@@ -36,6 +36,7 @@ Two statements are recorded.
   still covers the final object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u v' u'
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- **Covering the final object is monotone.** If the family `Y : I → C` covers the final
 object and every `Y i` admits a morphism to some member of a second family `Y' : I' → C`, then
@@ -94,3 +96,4 @@ theorem coversTop_obj_subtype {C : Type u} [Category.{v} C] {D : Type u'} [Categ
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

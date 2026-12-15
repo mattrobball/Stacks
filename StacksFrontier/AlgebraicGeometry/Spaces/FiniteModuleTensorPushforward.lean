@@ -73,13 +73,15 @@ invertible and that route is unavailable too.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open TensorProduct DirectSum
+open _root_.TensorProduct _root_.DirectSum
 
 universe u v w t
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Base change cancels against a tensor product over the base-changed ring.** For a
 commutative ring `R`, an `R`-algebra `A`, an `R`-module `G` and an `A`-module `F` whose
@@ -120,3 +122,4 @@ def fibreTensorDirectSumEquiv (R : Type u) [CommRing R] (ι : Type v) [Decidable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

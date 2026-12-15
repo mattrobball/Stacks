@@ -34,13 +34,15 @@ presheaf and compatibly with the restriction to sheaves.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology
 
 universe u v w uA vA
 
 namespace CategoryTheory.CategoryOfElements
+open scoped _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type v} [Category.{w} C] {P Q : C ⥤ Type u}
   {A : Type uA} [Category.{vA} A]
@@ -67,6 +69,7 @@ public def sheafColimIsoOfNatIsoOfCoefficients (J : GrothendieckTopology C) (e :
 end CategoryTheory.CategoryOfElements
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03Q1** for arbitrary coefficients. Inverse image of a sheaf on the small étale site
 commutes naturally with the stalk at a geometric point. -/
@@ -90,7 +93,7 @@ public def smallEtalePullbackSheafFiberIso (B : BigEtaleSite.{u})
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   letI : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -101,7 +104,7 @@ public def smallEtalePullbackSheafFiberIso (B : BigEtaleSite.{u})
   let eFiber : geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)) ≅
       u ⋙ geometricPointFiber B T.obj T.property x :=
     geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso
     (C := SmallEtale B S.obj S.property)
     (P := geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)))
     (Q := u ⋙ geometricPointFiber B T.obj T.property x) eFiber
@@ -119,7 +122,7 @@ public def smallEtalePullbackSheafFiberIso (B : BigEtaleSite.{u})
   letI : HasColimitsOfShape
       (u ⋙ geometricPointFiber B T.obj T.property x).Elementsᵒᵖ A :=
     hasColimitsOfShape_of_finallySmall _ _
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients (A := A) J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients (A := A) J eFiber
   let eComap := q.sheafFiberComapIso u hcover A
   change (u.sheafPullback A J K ⋙ q.sheafFiber) ≅ p.sheafFiber
   exact eComap.symm ≪≫ eStalk.symm
@@ -143,3 +146,4 @@ public def etaleStalkSmallEtalePullObjIso (B : BigEtaleSite.{u}) {S T : B.Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

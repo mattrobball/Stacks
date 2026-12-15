@@ -87,9 +87,10 @@ definitional equality rather than by rewriting.
 * [Stacks Project, Tag 0B40](https://stacks.math.columbia.edu/tag/0B40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Ample (IsInvertibleModule)
 open Stacks.AmpleProjectiveImmersion (twistingSheafAtUniverse projectiveSpaceTwistingSheaf)
 open Stacks.ProjectiveFromSections (GeneratesStalks toProjectiveSpaceOver)
@@ -98,13 +99,14 @@ open Stacks.TwistPullbackPinned (coordGlobalSection)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The homogeneous coordinates as global sections of `𝒪(1)` on `ℙʳ_S` -/
 
 /-- The `j`-th homogeneous coordinate as a global section of `𝒪(1)` on `ℙʳ_S`. The hyperplane
 sheaf of `ℙʳ_S` is the pullback of the one on the integral model `ℙʳ_ℤ`, and the coordinate
 `Stacks.TwistPullbackPinned.coordGlobalSection` is pulled back along that morphism. -/
-private def twistCoordSection (r : ℕ) (S : Scheme.{u}) (j : Fin (r + 1)) :
+private def twistCoordSection (r : ℕ) (S : AlgebraicGeometry.Scheme.{u}) (j : Fin (r + 1)) :
     Γ(projectiveSpaceTwistingSheaf r S, ⊤) :=
   pullbackSectionTop (projectiveSpaceOver.toIntegralAtUniverse r S)
     (twistingSheafAtUniverse.{u} r) (coordGlobalSection.{u} r j)
@@ -116,23 +118,23 @@ private def twistCoordSection (r : ℕ) (S : Scheme.{u}) (j : Fin (r + 1)) :
 `u` of global sections of `𝒲` to a family `s` of global sections of `ℒ`, the canonical
 isomorphism `g ^* ψ ^* ≅ (g ≫ ψ)^*` of pullback functors turns `θ₀` into an isomorphism
 `g ^* ψ ^* 𝒲 ≅ ℒ` carrying the pullback along `g` of the pullback along `ψ` of `u` to `s`. -/
-private theorem exists_iso_pullback_pullback_of_comp_eq {X Y Z : Scheme.{u}} (g : X ⟶ Y)
+private theorem exists_iso_pullback_pullback_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (ψ : Y ⟶ Z) (φ : X ⟶ Z) (hfac : g ≫ ψ = φ) (W : Z.Modules) {L : X.Modules}
-    (θ₀ : (Scheme.Modules.pullback φ).obj W ≅ L) {ι : Type*} (u : ι → Γ(W, ⊤))
+    (θ₀ : (AlgebraicGeometry.Scheme.Modules.pullback φ).obj W ≅ L) {ι : Type*} (u : ι → Γ(W, ⊤))
     (s : ι → Γ(L, ⊤)) (hθ₀ : ∀ j, θ₀.hom.app ⊤ (pullbackSectionTop φ W (u j)) = s j) :
-    ∃ θ : (Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback ψ).obj W) ≅ L,
-      ∀ j, θ.hom.app ⊤ (pullbackGlobalSections g ((Scheme.Modules.pullback ψ).obj W)
+    ∃ θ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj W) ≅ L,
+      ∀ j, θ.hom.app ⊤ (pullbackGlobalSections g ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj W)
           (pullbackSectionTop ψ W (u j))) = s j := by
-  refine ⟨(Scheme.Modules.pullbackComp g ψ).app W ≪≫
-      (Scheme.Modules.pullbackCongr hfac).app W ≪≫ θ₀, fun j => ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullbackComp g ψ).app W ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).app W ≪≫ θ₀, fun j => ?_⟩
   rw [← pullbackGlobalSections_eq_pullbackSectionTop ψ W (u j)]
-  calc ((Scheme.Modules.pullbackComp g ψ).app W ≪≫
-          (Scheme.Modules.pullbackCongr hfac).app W ≪≫ θ₀).hom.app ⊤
-        (pullbackGlobalSections g ((Scheme.Modules.pullback ψ).obj W)
+  calc ((AlgebraicGeometry.Scheme.Modules.pullbackComp g ψ).app W ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).app W ≪≫ θ₀).hom.app ⊤
+        (pullbackGlobalSections g ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj W)
           (pullbackGlobalSections ψ W (u j)))
-      = θ₀.hom.app ⊤ (((Scheme.Modules.pullbackCongr hfac).hom.app W).app ⊤
-          (((Scheme.Modules.pullbackComp g ψ).hom.app W).app ⊤
-            (pullbackGlobalSections g ((Scheme.Modules.pullback ψ).obj W)
+      = θ₀.hom.app ⊤ (((AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).hom.app W).app ⊤
+          (((AlgebraicGeometry.Scheme.Modules.pullbackComp g ψ).hom.app W).app ⊤
+            (pullbackGlobalSections g ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj W)
               (pullbackGlobalSections ψ W (u j))))) := rfl
     _ = s j := by
         rw [SectionsEqualizer.pullbackGlobalSections_comp,
@@ -148,12 +150,12 @@ cohomology.** Degree-zero cohomology over the base field is the global sections
 `k`-linear (`Stacks.EnriquesSeveriZariski.pullbackGlobalSectionsOverField`), and an isomorphism
 `g ^* ℰ ≅ ℒ` induces a `k`-linear map on cohomology
 (`AlgebraicGeometry.cohomologyOverFieldMap`). -/
-private def cohomologyPullbackCompMap (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
-    (θ : (Scheme.Modules.pullback g).obj E ≅ L) :
+private def cohomologyPullbackCompMap (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ≅ L) :
     cohomologyOverField k pY E 0 →ₗ[k] cohomologyOverField k (g ≫ pY) L 0 :=
   (cohomologyOverFieldMap k (g ≫ pY) θ.hom 0).hom ∘ₗ
-    (cohomologyOverFieldZeroIso k (g ≫ pY) ((Scheme.Modules.pullback g).obj E)).inv.hom ∘ₗ
+    (cohomologyOverFieldZeroIso k (g ≫ pY) ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E)).inv.hom ∘ₗ
       Stacks.EnriquesSeveriZariski.pullbackGlobalSectionsOverField k pY g E ∘ₗ
         (cohomologyOverFieldZeroIso k pY E).hom.hom
 
@@ -161,9 +163,9 @@ private def cohomologyPullbackCompMap (k : Type u) [Field k] {X Y : Scheme.{u}}
 pinning sections.** The bijection `H⁰ ≃ Γ(-, ⊤)` intertwines
 `AlgebraicGeometry.cohomologyOverFieldMap` at `θ` with `θ` on sections, and the two outer factors
 of `AlgebraicGeometry.cohomologyPullbackCompMap` are that bijection and its inverse. -/
-private theorem cohomologyPullbackCompMap_apply (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
-    (θ : (Scheme.Modules.pullback g).obj E ≅ L) (t : Γ(E, ⊤)) :
+private theorem cohomologyPullbackCompMap_apply (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ≅ L) (t : Γ(E, ⊤)) :
     cohomologyPullbackCompMap k pY g E θ
         ((cohomologyOverFieldZeroEquivSections k pY E).symm t) =
       (cohomologyOverFieldZeroEquivSections k (g ≫ pY) L).symm
@@ -173,19 +175,19 @@ private theorem cohomologyPullbackCompMap_apply (k : Type u) [Field k] {X Y : Sc
       ((cohomologyOverFieldZeroEquivSections k pY E).symm t) = t :=
     (cohomologyOverFieldZeroEquivSections k pY E).apply_symm_apply t
   have h2 : (cohomologyOverFieldZeroEquivSections k (g ≫ pY)
-        ((Scheme.Modules.pullback g).obj E))
-      ((cohomologyOverFieldZeroIso k (g ≫ pY) ((Scheme.Modules.pullback g).obj E)).inv.hom
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E))
+      ((cohomologyOverFieldZeroIso k (g ≫ pY) ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E)).inv.hom
         (Stacks.EnriquesSeveriZariski.pullbackGlobalSectionsOverField k pY g E t)) =
       pullbackGlobalSections g E t :=
     (cohomologyOverFieldZeroEquivSections k (g ≫ pY)
-      ((Scheme.Modules.pullback g).obj E)).apply_symm_apply _
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E)).apply_symm_apply _
   calc (cohomologyOverFieldZeroEquivSections k (g ≫ pY) L)
         (cohomologyPullbackCompMap k pY g E θ
           ((cohomologyOverFieldZeroEquivSections k pY E).symm t))
       = θ.hom.app ⊤ ((cohomologyOverFieldZeroEquivSections k (g ≫ pY)
-          ((Scheme.Modules.pullback g).obj E))
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E))
             ((cohomologyOverFieldZeroIso k (g ≫ pY)
-              ((Scheme.Modules.pullback g).obj E)).inv.hom
+              ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E)).inv.hom
               (Stacks.EnriquesSeveriZariski.pullbackGlobalSectionsOverField k pY g E
                 ((cohomologyOverFieldZeroIso k pY E).hom.hom
                   ((cohomologyOverFieldZeroEquivSections k pY E).symm t))))) :=
@@ -197,9 +199,9 @@ private theorem cohomologyPullbackCompMap_apply (k : Type u) [Field k] {X Y : Sc
 sections `t` of `ℰ` to `s`, then the classes of `t` are `k`-linearly independent: they are
 carried to the classes of `s` by the `k`-linear map
 `AlgebraicGeometry.cohomologyPullbackCompMap`. -/
-private theorem linearIndependent_cohomology_of_pinned {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pY : Y ⟶ Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
-    (θ : (Scheme.Modules.pullback g).obj E ≅ L) {ι : Type*} (t : ι → Γ(E, ⊤))
+private theorem linearIndependent_cohomology_of_pinned {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (g : X ⟶ Y) (E : Y.Modules) {L : X.Modules}
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ≅ L) {ι : Type*} (t : ι → Γ(E, ⊤))
     (s : ι → Γ(L, ⊤)) (hpin : ∀ j, θ.hom.app ⊤ (pullbackGlobalSections g E (t j)) = s j)
     (hli : LinearIndependent k fun j =>
       (cohomologyOverFieldZeroEquivSections k (g ≫ pY) L).symm (s j)) :
@@ -220,23 +222,23 @@ nonconstant morphism `g : X ⟶ Y` of proper curves over `k` of degree `m` and a
 locally free of rank one, the degree is an isomorphism invariant, and the two notions of degree
 agree at rank one. -/
 private theorem mul_invertibleCurveDegree_of_iso_pullback {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsProper pX] [IsCurve k pY] [IsProper pY]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [AlgebraicGeometry.IsProper pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pY]
     (hdimX : topologicalKrullDim X ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
     (g : X ⟶ Y) (hg : g ≫ pY = pX) (hgnc : ¬ ∃ y : Y, ∀ x : X, g.base x = y) (m : ℕ)
     (hm : @degreeOver X Y g inferInstance inferInstance
       (locallyOfFiniteType_of_isCurve_comp k pX pY g hg)
       (isDominant_of_not_constant k pX pY g hgnc) = m)
     (E : Y.Modules) [IsInvertibleModule Y E] {L : X.Modules} [IsInvertibleModule X L]
-    (θ : (Scheme.Modules.pullback g).obj E ≅ L) :
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ≅ L) :
     (m : ℤ) * @invertibleCurveDegree k _ Y pY _ hdimY E inferInstance =
       @invertibleCurveDegree k _ X pX _ hdimX L inferInstance := by
-  have : IsInvertibleModule X ((Scheme.Modules.pullback g).obj E) :=
+  have : IsInvertibleModule X ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback g E
   calc (m : ℤ) * @invertibleCurveDegree k _ Y pY _ hdimY E inferInstance
       = (m : ℤ) * curveDegree k pY hdimY E 1 := by
         rw [invertibleCurveDegree_eq_curveDegree_one]
-    _ = curveDegree k pX hdimX ((Scheme.Modules.pullback g).obj E) 1 := by
+    _ = curveDegree k pX hdimX ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) 1 := by
         rw [← hm]
         exact (curveDegree_pullback_eq_degreeOver_mul k pX pY g hg hgnc E 1).symm
     _ = curveDegree k pX hdimX L 1 := curveDegree_eq_of_iso k pX hdimX 1 θ
@@ -258,8 +260,8 @@ The space of sections is the span of the classes of the pullbacks along `ψ` of 
 coordinates; those classes are linearly independent because the pinned comparison
 `g ^* ψ ^* 𝒪(1) ≅ ℒ` carries their pullbacks along `g` to the `sᵢ`. -/
 theorem exists_linearSeries_of_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsProper pX] [IsCurve k pY] [IsProper pY]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [AlgebraicGeometry.IsProper pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pY]
     (hdimX : topologicalKrullDim X ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
     (g : X ⟶ Y) (hg : g ≫ pY = pX) (hgnc : ¬ ∃ y : Y, ∀ x : X, g.base x = y)
     (m : ℕ)
@@ -271,18 +273,18 @@ theorem exists_linearSeries_of_comp_eq_toProjectiveSpaceOver {k : Type u} [Field
     (s : Fin (r + 1) → Γ(L, ⊤)) (hs : Stacks.ProjectiveFromSections.GeneratesStalks s)
     (hli : LinearIndependent k fun j =>
       (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k pX L).symm (s j))
-    (ψ : Y ⟶ projectiveSpaceOver r (Spec (.of k)))
-    (_hψ : ψ ≫ (projectiveSpaceOver r (Spec (.of k)) ↘ Spec (.of k)) = pY)
+    (ψ : Y ⟶ projectiveSpaceOver r (AlgebraicGeometry.Spec (.of k)))
+    (_hψ : ψ ≫ (projectiveSpaceOver r (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = pY)
     (hfac : g ≫ ψ = Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX) :
     ∃ d' : ℕ, (m * d' : ℤ) = @invertibleCurveDegree k _ X pX _ hdimX L inferInstance ∧
       Nonempty (LinearSeries k pY hdimY d' r) := by
   classical
   obtain ⟨θ₀, hθ₀⟩ := exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver s hs pX
   obtain ⟨θ, hθ⟩ := exists_iso_pullback_pullback_of_comp_eq g ψ
-    (toProjectiveSpaceOver s hs pX) hfac (projectiveSpaceTwistingSheaf r (Spec (.of k))) θ₀
-    (twistCoordSection r (Spec (.of k))) s hθ₀
+    (toProjectiveSpaceOver s hs pX) hfac (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k))) θ₀
+    (twistCoordSection r (AlgebraicGeometry.Spec (.of k))) s hθ₀
   have hdeg := mul_invertibleCurveDegree_of_iso_pullback pX pY hdimX hdimY g hg hgnc m hm
-    ((Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (Spec (.of k)))) θ
+    ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k)))) θ
   have hs0 : s 0 ≠ 0 := by
     intro h0
     refine hli.ne_zero 0 ?_
@@ -297,7 +299,7 @@ theorem exists_linearSeries_of_comp_eq_toProjectiveSpaceOver {k : Type u} [Field
     exact hs0
   have hmpos : (0 : ℤ) < (m : ℤ) := by exact_mod_cast hm1
   have hdegN : 0 ≤ @invertibleCurveDegree k _ Y pY _ hdimY
-      ((Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (Spec (.of k))))
+      ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k))))
       inferInstance := by
     by_contra hneg
     exact hdegL.not_gt (hdeg ▸ mul_neg_of_pos_of_neg hmpos (not_le.mp hneg))
@@ -306,17 +308,18 @@ theorem exists_linearSeries_of_comp_eq_toProjectiveSpaceOver {k : Type u} [Field
       (cohomologyOverFieldZeroEquivSections k (g ≫ pY) L).symm (s j) := by
     rwa [hg]
   have hc := linearIndependent_cohomology_of_pinned pY g
-    ((Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (Spec (.of k)))) θ
-    (fun j => pullbackSectionTop ψ (projectiveSpaceTwistingSheaf r (Spec (.of k)))
-      (twistCoordSection r (Spec (.of k)) j)) s hθ hli'
+    ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k)))) θ
+    (fun j => pullbackSectionTop ψ (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k)))
+      (twistCoordSection r (AlgebraicGeometry.Spec (.of k)) j)) s hθ hli'
   refine ⟨d', ?_, ⟨⟨_, inferInstance, hd', Submodule.span k (Set.range fun j =>
-      (cohomologyOverFieldZeroEquivSections k pY ((Scheme.Modules.pullback ψ).obj
-        (projectiveSpaceTwistingSheaf r (Spec (.of k))))).symm
-          (pullbackSectionTop ψ (projectiveSpaceTwistingSheaf r (Spec (.of k)))
-            (twistCoordSection r (Spec (.of k)) j))),
+      (cohomologyOverFieldZeroEquivSections k pY ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj
+        (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k))))).symm
+          (pullbackSectionTop ψ (projectiveSpaceTwistingSheaf r (AlgebraicGeometry.Spec (.of k)))
+            (twistCoordSection r (AlgebraicGeometry.Spec (.of k)) j))),
     by rw [finrank_span_eq_card hc]; simp⟩⟩⟩
   rwa [← hd']
 
 end AlgebraicGeometry
 
 end
+end Stacks

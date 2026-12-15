@@ -113,7 +113,7 @@ only through the comparison of the ideal sheaf with its restriction, which
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open AlgebraicGeometry.Scheme.Modules (restrictFunctor restrictFunctorComp restrictFunctorCongr)
 open Stacks.IdealTorsion.Eta (etaObj sectionsComplex generatorSection)
 open Stacks.Divisors.Eta (idealSheaf idealSheafι)
@@ -195,7 +195,7 @@ theorem subsingleton_sections_of_isZero (F : X.Modules) (U : X.Opens)
       ((AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U).app F).symm
   have h2 : Subsingleton Γ(Scheme.Modules.restrict F U.ι, (⊤ : U.toScheme.Opens)) :=
     subsingleton_of_isZero
-      (Functor.map_isZero (_root_.AlgebraicGeometry.sectionsOn U.toScheme ⊤) h')
+      (Functor.map_isZero (AlgebraicGeometry.sectionsOn U.toScheme ⊤) h')
   exact U.ι_image_top ▸ h2
 
 /-- **The sections of a quasi-coherent module over an affine open inside a trivialising open are
@@ -215,12 +215,12 @@ theorem module_free_sections_of_restrict_iso_free (F : X.Modules) [F.IsQuasicohe
 /-- **The sections of a finite locally free module over an affine open form a finite locally free
 module.**  This is Tag 05JM, transported along `Stacks.Modules.tildeIsoRestrictFromSpec`. -/
 theorem module_isFiniteLocallyFree_sections (F : X.Modules) [F.IsQuasicoherent]
-    (hF : Scheme.Modules.IsFiniteLocallyFree F) {U : X.Opens} (hU : IsAffineOpen U) :
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) {U : X.Opens} (hU : IsAffineOpen U) :
     Module.IsFiniteLocallyFree Γ(X, U) Γ(F, U) :=
   (Stacks.Modules.tilde_isFiniteLocallyFree_iff_module Γ(X, U) Γ(F, U)).mp
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
       (Stacks.Modules.tildeIsoRestrictFromSpec F hU).symm
-      (h := (Scheme.Modules.isFiniteLocallyFree_iff _).mp (hF.restrict hU.fromSpec)))
+      (h := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp (hF.restrict hU.fromSpec)))
 
 /-- **Finite local freeness is affine-local on sections.**  A quasi-coherent module each of whose
 points lies in an affine open over which its sections form a finite locally free module is a
@@ -228,7 +228,7 @@ finite locally free module. -/
 theorem isFiniteLocallyFree_of_module_affineOpens (F : X.Modules) [F.IsQuasicoherent]
     (h : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
       Module.IsFiniteLocallyFree Γ(X, U.val) Γ(F, U.val)) :
-    Scheme.Modules.IsFiniteLocallyFree F := by
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F := by
   choose U hU hmod using h
   have hUa : ∀ x : X, IsAffineOpen (U x).val := fun x => (U x).property
   have hcov : ∀ x : X, ∃ (y : X) (z : Spec Γ(X, (U y).val)), (hUa y).fromSpec.base z = x := by
@@ -240,7 +240,7 @@ theorem isFiniteLocallyFree_of_module_affineOpens (F : X.Modules) [F.IsQuasicohe
   refine Stacks.Modules.isFiniteLocallyFree_of_openCover F
     (Scheme.Cover.mkOfCovers X (fun x => Spec Γ(X, (U x).val)) (fun x => (hUa x).fromSpec)
       hcov fun x => inferInstance) fun x => ?_
-  refine (Scheme.Modules.isFiniteLocallyFree_iff _).mpr ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr ?_
   exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
     (Stacks.Modules.tildeIsoRestrictFromSpec F (hUa x))
     (h := (Stacks.Modules.tilde_isFiniteLocallyFree_iff_module Γ(X, (U x).val) Γ(F, (U x).val)).mpr
@@ -263,7 +263,7 @@ def sectionsTildeComplexIso (ℳ : CochainComplex X.Modules ℤ)
       change IsIso (Scheme.Modules.fromTildeΓ ((restrictFunctor hU.fromSpec).obj (ℳ.X i)))
       exact (isQuasicoherent_iff_isIso_fromTildeΓ _).mp inferInstance
   ((tilde.functor Γ(X, U)).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
-      ((Functor.mapHomologicalComplexCompIso hU.restrictFromSpecGlobalSectionsIso
+      ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.IsAffineOpen.restrictFromSpecGlobalSectionsIso hU)
         (ComplexShape.up ℤ)).app ℳ).symm ≪≫
     Stacks.AffineTilde.tildeGammaComplexIso _ hP
 
@@ -287,7 +287,7 @@ open AlgebraicGeometry.ComplexAndDivisorSituation in
 a complex `ℳ^•` of quasi-coherent `𝒪_X`-modules represents `M`, and the bounded complex `N` of
 finite free `Γ(X, U)`-modules is its complex of sections over an affine open `U`, then `N`
 represents `M|_U` in the sense that `AffineChart.isPrincipal_idealI_of_eq_basicOpen` asks for. -/
-theorem nonempty_tildeModel_of_represents (S : ComplexAndDivisorSituation.{u, d})
+theorem nonempty_tildeModel_of_represents (S : AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
     (ℳ : CochainComplex S.X.Modules ℤ) (hqc : ∀ i : ℤ, (ℳ.X i).IsQuasicoherent)
     (e : (@DerivedCategory.Q _ _ _ S.hasDerivedCategory).obj ℳ ≅ S.M)
     {U : S.X.Opens} (hU : IsAffineOpen U) (N : BoundedComplex Γ(S.X, U))
@@ -310,7 +310,7 @@ enough affine opens.**  Every point has a neighbourhood `W` such that over every
 inside `W` all the modules of sections are free and all but finitely many vanish. -/
 theorem exists_nhd_free_sections (ℳ : CochainComplex X.Modules ℤ)
     (hqc : ∀ n : ℤ, (ℳ.X n).IsQuasicoherent)
-    (hflf : ∀ n : ℤ, Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
+    (hflf : ∀ n : ℤ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
     (hlb : ∀ x : X, ∃ U : Opens X, x ∈ U ∧ ∃ lo hi : ℤ, ∀ n : ℤ, (n < lo ∨ hi < n) →
       IsZero ((restrictModules X.toRingedSpace U).obj (ℳ.X n)))
     (x : X) :
@@ -408,9 +408,9 @@ point.**  Over a basic open of a good chart the determinantal ideals of the comp
 of `ℳ^•` are principal by the transfer of Tag 0GSS; off the divisor the equation of `D` is a
 unit, so they are the unit ideal. -/
 theorem exists_affineOpen_module_isFiniteLocallyFree_etaComplex
-    (S : ComplexAndDivisorSituation.{u, d}) (hgood : S.IsGoodTriple)
+    (S : AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) (hgood : S.IsGoodTriple)
     (ℳ : CochainComplex S.X.Modules ℤ) (hqc : ∀ n : ℤ, (ℳ.X n).IsQuasicoherent)
-    (hflf : ∀ n : ℤ, Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
+    (hflf : ∀ n : ℤ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
     (hlb : ∀ x : S.X, ∃ U : Opens S.X, x ∈ U ∧ ∃ lo hi : ℤ, ∀ n : ℤ, (n < lo ∨ hi < n) →
       IsZero ((restrictModules S.X.toRingedSpace U).obj (ℳ.X n)))
     (e : (@DerivedCategory.Q _ _ _ S.hasDerivedCategory).obj ℳ ≅ S.M)
@@ -471,21 +471,21 @@ theorem exists_affineOpen_module_isFiniteLocallyFree_etaComplex
 open AlgebraicGeometry.ComplexAndDivisorSituation in
 /-- **Every term of the décalage of a locally bounded complex of vector bundles on a good triple
 is a finite locally free module.** -/
-theorem isFiniteLocallyFree_etaComplex (S : ComplexAndDivisorSituation.{u, d})
+theorem isFiniteLocallyFree_etaComplex (S : AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
     (hgood : S.IsGoodTriple) (ℳ : CochainComplex S.X.Modules ℤ)
-    (hflf : ∀ n : ℤ, Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
+    (hflf : ∀ n : ℤ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (ℳ.X n))
     (hlb : ∀ x : S.X, ∃ U : Opens S.X, x ∈ U ∧ ∃ lo hi : ℤ, ∀ n : ℤ, (n < lo ∨ hi < n) →
       IsZero ((restrictModules S.X.toRingedSpace U).obj (ℳ.X n)))
     (e : (@DerivedCategory.Q _ _ _ S.hasDerivedCategory).obj ℳ ≅ S.M)
     (htf : ∀ n : ℤ, Stacks.IdealTorsion.IsIdealTorsionFree S.X.toRingedSpace
       (idealSheafι S.D) (ℳ.X n))
     (i : ℤ) :
-    Scheme.Modules.IsFiniteLocallyFree
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       ((etaComplex S.D S.isEffectiveCartierDivisor ℳ htf).X i) := by
   have := S.isEffectiveCartierDivisor
   have hqc : ∀ n : ℤ, (ℳ.X n).IsQuasicoherent := fun n =>
     Stacks.DerivedQCoh.isQuasicoherent_of_isFiniteLocallyFree (ℳ.X n)
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mp (hflf n))
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp (hflf n))
   have : ((etaComplex S.D S.isEffectiveCartierDivisor ℳ htf).X i).IsQuasicoherent :=
     Stacks.Divisors.Eta.isQuasicoherent_etaObj S.D ℳ hqc htf i
   exact isFiniteLocallyFree_of_module_affineOpens _
@@ -496,7 +496,7 @@ of an effective Cartier divisor is locally generated by a nonzerodivisor, so the
 of Tag 0GT5 applies. -/
 theorem isIdealTorsionFree_of_isFiniteLocallyFree (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (F : X.Modules)
-    (h : Scheme.Modules.IsFiniteLocallyFree F) :
+    (h : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
     Stacks.IdealTorsion.IsIdealTorsionFree X.toRingedSpace (idealSheafι D) F :=
   have := hD
   @Stacks.IdealTorsion.isIdealTorsionFree_of_isFlat X.toRingedSpace _
@@ -505,7 +505,7 @@ theorem isIdealTorsionFree_of_isFiniteLocallyFree (D : X.IdealSheafData)
       inferInstance _ (idealSheafι D) (Stacks.Divisors.Eta.mono_idealSheafι D)
       (Stacks.Divisors.Eta.isInvertible_idealSheaf D)) F
     (AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree F
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mp h))
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp h))
 
 /-- **The décalage of a locally bounded complex is locally bounded**, with the range of degrees
 extended by one downwards. -/
@@ -536,7 +536,7 @@ The representing complex for `Lη_ℐ M` is the chain-level décalage `η_ℐ �
 theorem exists_isLocallyBoundedFiniteLocallyFree_derivedEta (X : Scheme.{u})
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (M : DerivedCategory X.Modules)
-    (hM : RingedSpace.IsPerfect (X := X.toRingedSpace) M)
+    (hM : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) M)
     (hgood : IsGoodTriple
       { X := X, D := D, isEffectiveCartierDivisor := hD, M := M, isPerfect := hM })
     (hrep : ∃ ℳ : CochainComplex X.Modules ℤ,
@@ -547,15 +547,15 @@ theorem exists_isLocallyBoundedFiniteLocallyFree_derivedEta (X : Scheme.{u})
         Nonempty (DerivedCategory.Q.obj 𝒬 ≅
           (@Stacks.Divisors.Eta.derivedEtaData X D hD).functor.obj M) := by
   obtain ⟨ℳ, ⟨hflf, hlb⟩, ⟨e⟩⟩ := hrep
-  have hflf' : ∀ n : ℤ, Scheme.Modules.IsFiniteLocallyFree (ℳ.X n) := fun n =>
-    (Scheme.Modules.isFiniteLocallyFree_iff _).mpr (hflf n)
+  have hflf' : ∀ n : ℤ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (ℳ.X n) := fun n =>
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr (hflf n)
   have htf : ∀ n : ℤ, Stacks.IdealTorsion.IsIdealTorsionFree X.toRingedSpace
       (idealSheafι D) (ℳ.X n) := fun n =>
     isIdealTorsionFree_of_isFiniteLocallyFree D hD (ℳ.X n) (hflf' n)
   refine ⟨etaComplex D hD ℳ htf, ⟨fun n => ?_, isLocallyBounded_etaComplex D hD ℳ htf hlb⟩,
     ⟨((@Stacks.Divisors.Eta.derivedEtaData X D hD).objIso ℳ htf).symm ≪≫
       (@Stacks.Divisors.Eta.derivedEtaData X D hD).functor.mapIso e⟩⟩
-  exact (Scheme.Modules.isFiniteLocallyFree_iff _).mp
+  exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp
     (isFiniteLocallyFree_etaComplex
       { X := X, D := D, isEffectiveCartierDivisor := hD, M := M, isPerfect := hM }
       hgood ℳ hflf' hlb e htf n)

@@ -36,6 +36,7 @@ along the identification.
 * [Stacks Project, Situation 75.24.1 (Tag 09RH)](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -45,18 +46,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **A directed system over `W` presented as the base change of Situation 09RH along
@@ -64,7 +66,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirect
 `W_∞ ⟶ X` making the vertex the fibre product `X ×_{X₀} W`, compatibly with the transition
 morphisms and the projections. -/
 structure BaseChangeData {W : AlgebraicSpaces B S hS} (y : W ⟶ D.stage D.base)
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages) where
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages) where
   /-- The morphism `W_j ⟶ X_j`. -/
   fst : ∀ j : D.Stages, Sys.stage j ⟶ D.stage j.val
   /-- Each stage `W_j` is the fibre product `X_j ×_{X₀} W`. -/
@@ -170,7 +172,7 @@ section BaseChangeData
 
 variable {D} {W : AlgebraicSpaces B S hS} {hWqc : IsQuasiCompactSpace B S hS W.obj}
   {hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj} {y : W ⟶ D.stage D.base}
-  {Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
+  {Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
   (β : D.BaseChangeData y Sys)
 
 namespace BaseChangeData
@@ -236,7 +238,7 @@ theorem stage_hom_ext (j : D.Stages) {T : AlgebraicSpaces B S hS} {a b : T ⟶ S
 presented system** (on the stages beyond the chosen one, which are all of them). -/
 def homToSystem (hWqc : IsQuasiCompactSpace B S hS W.obj)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj) :
-    PullbackData.LimitSystem.Hom
+    CategoryTheory.PullbackData.LimitSystem.Hom
       ((D.stagesBaseChangeAlong W.property hWqc hWqs (stagePoint D y)).toRelative.toLimitSystem.comp
         (stagesBaseChangeSnd hWqc hWqs y (baseStage D)))
       (Sys.restrictIndex (baseStage D)) where
@@ -293,16 +295,16 @@ theorem isColim_of_isPerfect (hconv : SiteContainsBaseChangeLimits B S hS D.syst
     (isPerfect_smallEtaleDerivedModulePullback f X hX)
     (isPerfect_smallEtaleDerivedModulePullback f Y hY)
   have hF' := (Db.toRelative.homDescent_iff_isColim _ _ _).1 hF
-  have h₂ := (PullbackData.LimitSystem.isColim_comp_iff (S := Db.toRelative.toLimitSystem)
+  have h₂ := (CategoryTheory.PullbackData.LimitSystem.isColim_comp_iff (S := Db.toRelative.toLimitSystem)
     hP f X Y).2 hF'
-  have h₃ := (PullbackData.LimitSystem.Hom.isColim_iff (β.homToSystem hWqc hWqs) X Y hP
-    (fun k => PullbackData.bijective_factorHom_of_fullyFaithful _ _
+  have h₃ := (CategoryTheory.PullbackData.LimitSystem.Hom.isColim_iff (β.homToSystem hWqc hWqs) X Y hP
+    (fun k => CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (β.stageIso hWqc hWqs k.val)).fullyFaithfulFunctor _ _)
-    (PullbackData.bijective_factorHom_of_fullyFaithful _ _
+    (CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (β.limitIso hWqc hWqs)).fullyFaithfulFunctor _ _)).2 h₂
-  exact PullbackData.LimitSystem.isColim_of_restrictIndex hP (baseStage D) h₃
+  exact CategoryTheory.PullbackData.LimitSystem.isColim_of_restrictIndex hP (baseStage D) h₃
 
 end BaseChangeData
 
@@ -313,3 +315,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

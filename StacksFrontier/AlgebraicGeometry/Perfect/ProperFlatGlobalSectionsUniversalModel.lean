@@ -100,7 +100,7 @@ of the base-change map of [Stacks, Tag 07VK] (2) followed by that model and by t
 derived with termwise extension of scalars, which is invertible because the terms of `M` are
 projective, hence flat. -/
 theorem exists_finiteProjectiveModel_derivedIso [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+    [(Root.SheafOfModules.IsCoherent F)] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     ∃ (M : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ),
       M.IsStrictlyGE a ∧ M.IsStrictlyLE b ∧
         (∀ i : ℤ, Module.Finite A (M.X i)) ∧ (∀ i : ℤ, Module.Projective A (M.X i)) ∧
@@ -144,7 +144,7 @@ The comparison is obtained from `exists_finiteProjectiveModel_derivedIso` by app
 functor of `D(A')` and reading the homology of a complex through
 `DerivedCategory.homologyFunctorFactors`. -/
 theorem exists_finiteProjectiveModel_homology_iso [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+    [(Root.SheafOfModules.IsCoherent F)] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     ∃ (M : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ),
       M.IsStrictlyGE a ∧ M.IsStrictlyLE b ∧
         (∀ i : ℤ, Module.Finite A (M.X i)) ∧ (∀ i : ℤ, Module.Projective A (M.X i)) ∧

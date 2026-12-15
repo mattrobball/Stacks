@@ -58,9 +58,10 @@ same datum as an `A`-linear map into the restriction of scalars of `T_y(N)`.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -69,11 +70,11 @@ section TangentPullback
 universe u v w
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S}
   {hA : B.Contains (Spec (.of A))} {hC : B.Contains (Spec (.of C))}
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toSC)
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC}
   (φ : y ⟶ x) (hφ : p.IsHomLift (algebraOverMapOfRingHom f B S hS toS toSC hA hC hf) φ)
@@ -308,19 +309,19 @@ universe u v w
 /-- The pullback of lift classes depends only on the arrows of the base square, not on the
 proofs that it commutes. -/
 public theorem underFiberClassPullback_congr {C : Type*} [Category C] {X : Type*} [Category X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {U U' V V' : C} {aa : U ⟶ U'} {cc : V ⟶ V'}
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U U' V V' : C} {aa : U ⟶ U'} {cc : V ⟶ V'}
     {bb bb' : V ⟶ U} {D D' : V' ⟶ U'} (hb : bb = bb') (hD : D = D')
     (hsq : bb ≫ aa = cc ≫ D) (hsq' : bb' ≫ aa = cc ≫ D')
     {x y : X} {hx : p.obj x = U} {hy : p.obj y = V} (φ : y ⟶ x) (hφ : p.IsHomLift bb φ)
     (hφ' : p.IsHomLift bb' φ)
-    (a : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
+    (a : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
     underFiberClassPullback p hp D hsq φ hφ (hy := hy) a =
       underFiberClassPullback p hp D' hsq' φ hφ' (hy := hy) a := by
   subst hb hD
   rfl
 
 variable {A C E : Type u} [CommRing A] [CommRing C] [CommRing E] (f₁ : A →+* C) (f₂ : C →+* E)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S} {toSE : Spec (.of E) ⟶ S}
   {hA : B.Contains (Spec (.of A))} {hC : B.Contains (Spec (.of C))}
   {hE : B.Contains (Spec (.of E))}
@@ -363,7 +364,7 @@ public theorem tangentPullbackBase_comp {M : SiteModule A B} {N : SiteModule C B
   intro z
   exact TrivSqZeroExt.ext rfl (hψ z.snd).symm
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y z : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC} {hz : p.obj z = algebraOver E B S hS toSE hE}
   (φ₁ : y ⟶ x) (hφ₁ : p.IsHomLift (algebraOverMapOfRingHom f₁ B S hS toS toSC hA hC hf₁) φ₁)
@@ -409,3 +410,4 @@ end Composition
 end Deformation.Artin
 
 end
+end Stacks

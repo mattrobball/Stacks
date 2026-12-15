@@ -104,6 +104,7 @@ formulated in terms of the other.
 * [Stacks Project, Tag 05HI](https://stacks.math.columbia.edu/tag/05HI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -111,48 +112,49 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A one-step dévissage with a free-module map which is an isomorphism on the generic
 fibre. -/
-structure DevissageStage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
+structure DevissageStage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
   /-- The underlying one-step dévissage. -/
   oneStep : OneStepDevissage f F s
   /-- The rank of the free module. -/
   rank : ℕ
   /-- The map from the free module to the finite pushforward. -/
   alpha : SheafOfModules.free (R := oneStep.Y.ringCatSheaf) (ULift.{u} (Fin rank)) ⟶
-    (Scheme.Modules.pushforward oneStep.π).obj oneStep.G
+    (AlgebraicGeometry.Scheme.Modules.pushforward oneStep.π).obj oneStep.G
   /-- The generic point of the distinguished fibre. -/
   genericPoint : oneStep.g.fiber s
   genericPoint_spec : IsGenericPoint genericPoint Set.univ
   /-- The free-module map induces an isomorphism over the residue field of the generic
   point. -/
-  genericFiber_isIso : IsIso ((Scheme.Modules.pullback
+  genericFiber_isIso : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
     (oneStep.Y.fromSpecResidueField (oneStep.g.fiberι s genericPoint))).map alpha)
 
 /-- The cokernel of the free-module map of a stage. It is a module on the stage's smooth
 scheme, and is the module dévissed by the next stage. -/
-abbrev DevissageStage.coker {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+abbrev DevissageStage.coker {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (stage : DevissageStage f F s) : stage.oneStep.Y.Modules := cokernel stage.alpha
 
 /-- The recursively indexed data of a finite nonempty dévissage. -/
-inductive DevissageChain {S : Scheme.{u}} (s : S) :
-    (X : Scheme.{u}) → (f : X ⟶ S) → (F : X.Modules) → LocallyOfFiniteType f →
+inductive DevissageChain {S : AlgebraicGeometry.Scheme.{u}} (s : S) :
+    (X : AlgebraicGeometry.Scheme.{u}) → (f : X ⟶ S) → (F : X.Modules) → AlgebraicGeometry.LocallyOfFiniteType f →
       F.IsQuasicoherent → F.IsFiniteType → Type (u + 1) where
   /-- The last stage: its free-module map has zero cokernel. -/
-  | last {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : LocallyOfFiniteType f}
+  | last {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f}
       {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
       (stage : @DevissageStage X S f F s hl hq ht)
       (finalCokernel : IsZero stage.coker) : DevissageChain s X f F hl hq ht
   /-- A nonfinal stage followed by a complete dévissage of its cokernel. -/
-  | more {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : LocallyOfFiniteType f}
+  | more {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f}
       {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
       (stage : @DevissageStage X S f F s hl hq ht)
       (cokernel_quasicoherent : stage.coker.IsQuasicoherent)
       (cokernel_finiteType : stage.coker.IsFiniteType)
-      (base_locallyFiniteType : LocallyOfFiniteType stage.oneStep.g)
+      (base_locallyFiniteType : AlgebraicGeometry.LocallyOfFiniteType stage.oneStep.g)
       (tail : DevissageChain s stage.oneStep.Y stage.oneStep.g stage.coker
         base_locallyFiniteType cokernel_quasicoherent cokernel_finiteType) :
       DevissageChain s X f F hl hq ht
@@ -163,8 +165,8 @@ dévissage of `F/X/S` over `s`, whose `k`-th stage for `k ≥ 2` is a one-step d
 `Coker(α_{k-1})/Y_{k-1}/S` over `s`, each `α_k` inducing an isomorphism over the residue field
 of the generic point of `(Y_k)_s`, and with `Coker(α_n) = 0`. -/
 @[stacks 05HH]
-structure NonemptyCompleteDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
-    [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
+structure NonemptyCompleteDevissage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
   /-- The chain of stages. -/
   chain : DevissageChain s X f F hl hq ht
 
@@ -172,8 +174,8 @@ structure NonemptyCompleteDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modu
 dévissage, which exists precisely for the zero module, or a complete dévissage in the sense of
 [Stacks, Tag 05HH], which is `AlgebraicGeometry.NonemptyCompleteDevissage`. Stacks' definition
 has no empty dévissage; this variant adds it for the zero module. -/
-inductive CompleteDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
-    [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
+inductive CompleteDevissage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
   /-- The empty dévissage, with no stages and no conditions imposed. It exists precisely for
   the zero module. -/
   | empty (isZero : IsZero F)
@@ -182,8 +184,8 @@ inductive CompleteDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s 
 
 /-- A zero-extended complete dévissage exists exactly when the module is zero or it has a
 complete dévissage in the sense of [Stacks, Tag 05HH]. -/
-lemma CompleteDevissage.nonempty_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] :
+lemma CompleteDevissage.nonempty_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] :
     Nonempty (CompleteDevissage f F s) ↔
       IsZero F ∨ Nonempty (NonemptyCompleteDevissage f F s) := by
   refine ⟨fun ⟨D⟩ => ?_, fun h => h.elim (fun hF => ⟨.empty hF⟩) fun ⟨D⟩ => ⟨.nonempty D⟩⟩
@@ -193,8 +195,8 @@ lemma CompleteDevissage.nonempty_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mod
 
 /-- A stage of a complete dévissage, equipped with the one-step dévissage at the current
 distinguished point. -/
-structure PointedDevissageStage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+structure PointedDevissageStage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (stage : DevissageStage f F s) where
   /-- The one-step dévissage at the current point. -/
   atPoint : OneStepDevissageAt f F x
@@ -206,12 +208,12 @@ structure PointedDevissageStage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
   sameY : HEq atPoint.y y
 
 /-- The compatible distinguished points in a nonempty complete dévissage. -/
-inductive PointedDevissageChain {S : Scheme.{u}} (s : S) :
-    (X : Scheme.{u}) → (f : X ⟶ S) → (F : X.Modules) → (hl : LocallyOfFiniteType f) →
+inductive PointedDevissageChain {S : AlgebraicGeometry.Scheme.{u}} (s : S) :
+    (X : AlgebraicGeometry.Scheme.{u}) → (f : X ⟶ S) → (F : X.Modules) → (hl : AlgebraicGeometry.LocallyOfFiniteType f) →
       (hq : F.IsQuasicoherent) → (ht : F.IsFiniteType) → (x : X) →
       DevissageChain s X f F hl hq ht → Type (u + 1) where
   /-- The final stage is pointed at the current point. -/
-  | last {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : LocallyOfFiniteType f}
+  | last {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f}
       {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} (x : X)
       (stage : @DevissageStage X S f F s hl hq ht)
       (finalCokernel : IsZero stage.coker)
@@ -219,12 +221,12 @@ inductive PointedDevissageChain {S : Scheme.{u}} (s : S) :
       PointedDevissageChain s X f F hl hq ht x (.last stage finalCokernel)
   /-- A pointed nonfinal stage is followed by a pointed dévissage at its distinguished target
   point. -/
-  | more {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : LocallyOfFiniteType f}
+  | more {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f}
       {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} (x : X)
       (stage : @DevissageStage X S f F s hl hq ht)
       (cokernel_quasicoherent : stage.coker.IsQuasicoherent)
       (cokernel_finiteType : stage.coker.IsFiniteType)
-      (base_locallyFiniteType : LocallyOfFiniteType stage.oneStep.g)
+      (base_locallyFiniteType : AlgebraicGeometry.LocallyOfFiniteType stage.oneStep.g)
       (chain : DevissageChain s stage.oneStep.Y stage.oneStep.g stage.coker
         base_locallyFiniteType cokernel_quasicoherent cokernel_finiteType)
       (pointed : @PointedDevissageStage X S f F s x hl hq ht stage)
@@ -240,8 +242,8 @@ places `x` in the support of the fibre module
 (`AlgebraicGeometry.NonemptyCompleteDevissageAt.mem_fiber_support`), so the zero module has
 none. -/
 @[stacks 05HI]
-structure NonemptyCompleteDevissageAt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
+structure NonemptyCompleteDevissageAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
   /-- The underlying nonempty complete dévissage over the image of `x`. -/
   toNonemptyCompleteDevissage : NonemptyCompleteDevissage f F (f x)
   /-- The sequence of compatible distinguished points. -/
@@ -252,8 +254,8 @@ dévissage, which exists precisely for the zero module and at every point, or a 
 dévissage at `x` in the sense of the source (`AlgebraicGeometry.NonemptyCompleteDevissageAt`).
 The source has no empty dévissage; for a nonzero module the two notions agree
 (`AlgebraicGeometry.nonempty_nonemptyCompleteDevissageAt_iff`). -/
-inductive CompleteDevissageAt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
+inductive CompleteDevissageAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent] [ht : F.IsFiniteType] where
   /-- The empty dévissage, with no stages and no conditions imposed. It exists precisely for
   the zero module. -/
   | empty (isZero : IsZero F)
@@ -261,21 +263,21 @@ inductive CompleteDevissageAt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (
   | nonempty (data : NonemptyCompleteDevissageAt f F x)
 
 /-- The one-step dévissage at the base point carried by the first stage of a pointed chain. -/
-def PointedDevissageChain.firstAtPoint {S : Scheme.{u}} {s : S} {X : Scheme.{u}} {f : X ⟶ S}
-    {F : X.Modules} {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
+def PointedDevissageChain.firstAtPoint {S : AlgebraicGeometry.Scheme.{u}} {s : S} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
     {x : X} {c : DevissageChain s X f F hl hq ht} :
     PointedDevissageChain s X f F hl hq ht x c → @OneStepDevissageAt X S f F x hl hq ht
   | .last _ _ _ pointed => pointed.atPoint
   | .more _ _ _ _ _ _ pointed _ => pointed.atPoint
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- A complete dévissage of `F/X/S` at `x` places `x` in the support of the fibre module
 `F_s`, `s = f x`: its first stage is a one-step dévissage at `x`. -/
 theorem NonemptyCompleteDevissageAt.mem_fiber_support (D : NonemptyCompleteDevissageAt f F x) :
     f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) :=
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) :=
   D.pointed.firstAtPoint.mem_fiber_support
 
 /-- For a nonzero module, a complete dévissage at `x` under the zero-module convention is one
@@ -288,3 +290,4 @@ def CompleteDevissageAt.toNonemptyCompleteDevissageAt (hF : ¬ IsZero F) :
 end AlgebraicGeometry
 
 end
+end Stacks

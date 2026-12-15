@@ -95,11 +95,12 @@ keep finiteness on the homomorphism, since that is all their proofs use.
 * [Stacks Project, Tag 05WR](https://stacks.math.columbia.edu/tag/05WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u m
 
@@ -213,8 +214,9 @@ theorem isWeaklyAssociatedPrime_maximalIdeal_tensorProduct_iff_of_finite_flat
       (R := R) (A := A) (M := M) hN'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The base-change form, at a free module universe, of the equivalence tagged below. Let
@@ -408,3 +410,4 @@ theorem isWeaklyAssociatedPoint_modulePullback (f : X ⟶ Y) (x : points B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

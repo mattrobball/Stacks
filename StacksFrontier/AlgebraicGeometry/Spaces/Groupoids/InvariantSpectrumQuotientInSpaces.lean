@@ -32,27 +32,29 @@ by the base changes of the charts.
 * [Stacks Project, Tag 0DUR](https://stacks.math.columbia.edu/tag/0DUR)
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids Stacks.Morphisms
 open AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S)
-  {G : GroupoidScheme S} [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+  {G : GroupoidScheme S} [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (σ : Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
-  (hM : B.Contains (Spec (.of (invariantRing G))))
+  (σ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
+  (hM : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))))
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   (ψ : yoneda.obj (schemeSiteObject B hS hU) ⟶ Y)
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- **A morphism from the base change of a chart factors as required.** Given a chart `W ⟶ M`
 with `U'' = W ×_M U` on which `ψ` is read off `h_W : W ⟶ Y`, any two morphisms `x₁ : X ⟶ U` and
@@ -91,7 +93,7 @@ def ChartAt (p : (BigFppfOver.toScheme B S hS).obj (invariantSpectrumSite hS G �
   ∃ (W U'' R'' : BigFppfOver B S hS) (e : W ⟶ invariantSpectrumSite hS G σ hM)
     (a : U'' ⟶ schemeSiteObject B hS hU) (b : U'' ⟶ W) (s'' t'' : R'' ⟶ U'')
     (hW : yoneda.obj W ⟶ Y),
-    Etale ((BigFppfOver.toScheme B S hS).map e) ∧
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e) ∧
       IsPullback ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b)
         ((BigFppfOver.toScheme B S hS).map (quotientSite hS G hU σ hσ hM))
         ((BigFppfOver.toScheme B S hS).map e) ∧
@@ -101,9 +103,9 @@ def ChartAt (p : (BigFppfOver.toScheme B S hS).obj (invariantSpectrumSite hS G �
 /-- **Every point of an object of the site lies in an affine open subobject.** -/
 private theorem exists_affine_open_mem_range (W₀ : BigFppfOver B S hS)
     (w₀ : (BigFppfOver.toScheme B S hS).obj W₀) :
-    ∃ (Vs : BigFppfOver B S hS) (ιV : Vs ⟶ W₀), IsAffine ((siteToOver B hS).obj Vs).left ∧
+    ∃ (Vs : BigFppfOver B S hS) (ιV : Vs ⟶ W₀), AlgebraicGeometry.IsAffine ((siteToOver B hS).obj Vs).left ∧
       _root_.AlgebraicGeometry.IsSeparated ((siteToOver B hS).obj Vs).hom ∧
-      Etale ((BigFppfOver.toScheme B S hS).map ιV) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ιV) ∧
       w₀ ∈ Set.range ((BigFppfOver.toScheme B S hS).map ιV).base := by
   obtain ⟨_, ⟨V₀', hV₀, rfl⟩, hwV₀, -⟩ :=
     ((BigFppfOver.toScheme B S hS).obj W₀).isBasis_affineOpens.exists_subset_of_mem_open
@@ -116,8 +118,8 @@ private theorem exists_affine_open_mem_range (W₀ : BigFppfOver B S hS)
   let ιV : Vs ⟶ W₀ := BigFppfOver.homOfCompEq B S hS (T := Vs) (W := W₀) V₀.ι rfl
   have hιV : (BigFppfOver.toScheme B S hS).map ιV = V₀.ι :=
     BigFppfOver.toScheme_map_homOfCompEq B S hS (T := Vs) (W := W₀) V₀.ι rfl
-  have hVa : IsAffine ((siteToOver B hS).obj Vs).left := hV₀
-  refine ⟨Vs, ιV, hVa, ?_, by rw [hιV]; exact (inferInstance : Etale V₀.ι), ⟨(⟨_, hwV₀⟩ : V₀), ?_⟩⟩
+  have hVa : AlgebraicGeometry.IsAffine ((siteToOver B hS).obj Vs).left := hV₀
+  refine ⟨Vs, ιV, hVa, ?_, by rw [hιV]; exact (inferInstance : AlgebraicGeometry.Etale V₀.ι), ⟨(⟨_, hwV₀⟩ : V₀), ?_⟩⟩
   · have : _root_.AlgebraicGeometry.IsSeparated
         (((siteToOver B hS).obj Vs).hom ≫ terminal.from S) := by
       rw [Subsingleton.elim (((siteToOver B hS).obj Vs).hom ≫ terminal.from S)
@@ -139,7 +141,7 @@ theorem chartAt
   obtain ⟨W₀, b₀, hsurj₀, het₀⟩ := hY.exists_atlas
   set hv₀ := Functor.relativelyRepresentable.of_diag hY.diagonal_representable b₀
   -- a point of `U ×_Y W₀` over `u`
-  have hsurj₁ : Surjective ((BigFppfOver.toScheme B S hS).map (hv₀.snd ψ)) :=
+  have hsurj₁ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hv₀.snd ψ)) :=
     MorphismProperty.relative.property_snd hsurj₀ ψ
   obtain ⟨u₁, hu₁⟩ := hsurj₁.surj u
   -- an affine open of `W₀` around its image
@@ -147,16 +149,16 @@ theorem chartAt
     (((BigFppfOver.toScheme B S hS).map (hv₀.fst' ψ)).base u₁)
   let v : yoneda.obj Vs ⟶ Y := yoneda.map ιV ≫ b₀
   have hv : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) v :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) v :=
     (isEtale_iff_presheaf_of_yoneda B S hS v).1 (isEtale_comp B S hS
       (isEtale_of_presheaf_etale B S hS
         ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ιV).2 hιe))
       ((isEtale_iff_presheaf_of_yoneda B S hS b₀).2 het₀))
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback u₁ w hw.symm
+  obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback u₁ w hw.symm
   have hpbV := (IsPullback.of_hasPullback (hv₀.fst' ψ) ιV).map (BigFppfOver.toScheme B S hS)
   have hx₀ : ((BigFppfOver.toScheme B S hS).map (pullback.fst (hv₀.fst' ψ) ιV)).base
       (hpbV.isoPullback.inv.base z) = u₁ := by
-    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz]
   have hcond : yoneda.map (pullback.snd (hv₀.fst' ψ) ιV) ≫ v =
       yoneda.map (pullback.fst (hv₀.fst' ψ) ιV ≫ hv₀.snd ψ) ≫ ψ := by
     rw [← Category.assoc, ← Functor.map_comp, ← pullback.condition, Functor.map_comp,
@@ -166,8 +168,8 @@ theorem chartAt
     Functor.relativelyRepresentable.lift'_snd _ _ _ _
   have hu' : ((BigFppfOver.toScheme B S hS).map (twistedProj hU hY ψ v)).base
       (((BigFppfOver.toScheme B S hS).map ℓ).base (hpbV.isoPullback.inv.base z)) = u := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hℓ, Functor.map_comp,
-      Scheme.Hom.comp_apply, hx₀, hu₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hℓ, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hx₀, hu₁]
   -- the chart
   obtain ⟨W, U'', R'', e, k, a, b, j, s'', t'', he, hpb, hja, hbk, hq, hrange⟩ :=
     exists_siteChart hU hR σ hσ hM hY ψ hψ v hv
@@ -177,8 +179,8 @@ theorem chartAt
       twisted_w, ← Category.assoc, ← Functor.map_comp, hja]
   · obtain ⟨x, hx⟩ := hrange
     refine ⟨((BigFppfOver.toScheme B S hS).map b).base x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← hpb.w, Scheme.Hom.comp_apply, ← hja, Functor.map_comp,
-      Scheme.Hom.comp_apply, hx, hu']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hpb.w, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hja, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hx, hu']
     exact hu
 
 include hR hY in
@@ -208,17 +210,17 @@ theorem existsUnique_comp_quotientSite
       congr 1
       -- agreement on `W_p ×_M W_q`, checked on an affine étale cover
       obtain ⟨I, Z, π, hZ, hπ, hZc⟩ := BigFppfOver.exists_affine_etale_cover B S hS
-        (pullback (e p) (e q))
+        (Limits.pullback (e p) (e q))
       refine hom_ext_of_cover B S hS hY.isSheaf _ Z π hZc fun i => ?_
       have := hZ i
-      have hπe : Etale ((BigFppfOver.toScheme B S hS).map (π i)) :=
+      have hπe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (π i)) :=
         (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (π i)).1
           ((isEtale_iff_presheaf_of_yoneda B S hS _).1 (hπ i))
       have hpbpq := (IsPullback.of_hasPullback (e p) (e q)).map (BigFppfOver.toScheme B S hS)
-      have hfst : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst (e p) (e q))) :=
+      have hfst : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst (e p) (e q))) :=
         MorphismProperty.of_isPullback hpbpq.flip (he q)
       let ζ := π i ≫ pullback.fst (e p) (e q) ≫ e p
-      have hζ : Etale ((BigFppfOver.toScheme B S hS).map ζ) := by
+      have hζ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ζ) := by
         have := he p
         simp only [ζ, Functor.map_comp]
         infer_instance
@@ -250,9 +252,9 @@ theorem existsUnique_comp_quotientSite
       (fun p => MorphismProperty.of_isPullback (hpb p).flip (he p)) fun x => ?_
     let p := ((BigFppfOver.toScheme B S hS).map (quotientSite hS G hU σ hσ hM)).base x
     obtain ⟨w, hw⟩ := hrange p
-    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback x w hw.symm
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x w hw.symm
     refine ⟨p, ((hpb p).isoPullback.inv).base z, ?_⟩
-    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz]
   refine hom_ext_of_cover B S hS hY.isSheaf _ U'' a hacover fun p => ?_
   have hab : a p ≫ quotientSite hS G hU σ hσ hM = b p ≫ e p :=
     (BigFppfOver.toScheme B S hS).map_injective (by simpa only [Functor.map_comp] using (hpb p).w)
@@ -263,3 +265,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

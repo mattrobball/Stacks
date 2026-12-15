@@ -44,6 +44,7 @@ parts cover `V i ×_S X j`.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -51,14 +52,15 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace MorphismOfSchemeFamilies
 
 /-- The fibre product of two base changes along a morphism is the base change of the fibre
 product: a morphism `m` of fibre products whose two projections are the given base changes `a` and
 `b` is a base change of `i₃`. -/
 @[ega "I 3.3.10"]
-lemma isPullback_pullback_lift {A A' B B' S' T' : Scheme.{u}} {f₁ : A' ⟶ S'} {f₂ : B' ⟶ S'}
+lemma isPullback_pullback_lift {A A' B B' S' T' : AlgebraicGeometry.Scheme.{u}} {f₁ : A' ⟶ S'} {f₂ : B' ⟶ S'}
     {g₁ : A ⟶ T'} {g₂ : B ⟶ T'} {a : A' ⟶ A} {b : B' ⟶ B} {i₃ : S' ⟶ T'}
     (ha : IsPullback a f₁ g₁ i₃) (hb : IsPullback b f₂ g₂ i₃)
     (m : pullback f₁ f₂ ⟶ pullback g₁ g₂)
@@ -76,7 +78,7 @@ end MorphismOfSchemeFamilies
 
 namespace DescentData
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 section SourceMap
 
@@ -158,8 +160,8 @@ lemma isPullback_sourceMap_restrictBase (U : S.Opens) (i j : 𝒰.I₀) :
       (pullback.fst ((D.obj i).hom ≫ 𝒰.f i) (𝒰.f j) ≫ (D.obj i).hom ≫ 𝒰.f i) U.ι :=
   isPullback_pullback_lift
     ((IsPullback.of_hasPullback (D.obj i).hom (((𝒰.f i) ⁻¹ᵁ U).ι)).paste_vert
-      (isPullback_morphismRestrict (𝒰.f i) U).flip)
-    (isPullback_morphismRestrict (𝒰.f j) U).flip _
+      (AlgebraicGeometry.isPullback_morphismRestrict (𝒰.f i) U).flip)
+    (AlgebraicGeometry.isPullback_morphismRestrict (𝒰.f j) U).flip _
     (sourceMap_restrictBase_comp_fst 𝒰 D U i j) (sourceMap_restrictBase_comp_snd 𝒰 D U i j)
 
 end SourceMap
@@ -170,10 +172,10 @@ attribute [local implicit_reducible] MorphismOfSchemeFamilies.ofRestrictBase
   MorphismOfSchemeFamilies.pulledBackDatum
 
 variable {𝒰 : PreZeroHypercover.{u} S}
-  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
+  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
   (hD : ∀ U : S.affineOpens, ((MorphismOfSchemeFamilies.pullbackFunctor
     (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U.val)).functor.obj D).IsFamilyEffective)
-  {X : Scheme.{u}}
+  {X : AlgebraicGeometry.Scheme.{u}}
   (c : ∀ U : S.affineOpens, (affineChart D hD U).base.left ⟶ X)
   (hcres : ∀ {V U : S.affineOpens} (h : V.val ≤ U.val), res h𝒰 D hD h ≫ c U = c V)
 
@@ -186,12 +188,12 @@ def gluingSourceCover (i j : 𝒰.I₀) :
     (PreZeroHypercover.restrictBase 𝒰 U.val).f i) ((PreZeroHypercover.restrictBase 𝒰 U.val).f j)
   f U := srcMapRestrictBase 𝒰 D U.val i j
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun z ↦ ?_, fun U ↦ ?_⟩
-    · obtain ⟨V, hV, hzV, -⟩ := Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens S)
+    · obtain ⟨V, hV, hzV, -⟩ := Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens S)
         (U := ⊤) (Opens.mem_top ((pullback.fst ((D.obj i).hom ≫ 𝒰.f i) (𝒰.f j) ≫
           (D.obj i).hom ≫ 𝒰.f i) z))
-      obtain ⟨w, hw, -⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         (isPullback_sourceMap_restrictBase 𝒰 D V i j) z ⟨_, hzV⟩ rfl
       exact ⟨⟨V, hV⟩, ⟨w, hw⟩⟩
     · exact MorphismProperty.of_isPullback
@@ -203,7 +205,7 @@ lemma compat_globalProj (i j : 𝒰.I₀) :
     (D.gluingPullbackIso i j).hom ≫
         pullback.snd (𝒰.f i) ((D.obj j).hom ≫ 𝒰.f j) ≫ globalProj h𝒰 D hD c hcres j =
       pullback.fst ((D.obj i).hom ≫ 𝒰.f i) (𝒰.f j) ≫ globalProj h𝒰 D hD c hcres i := by
-  refine Scheme.Cover.hom_ext (gluingSourceCover D i j) _ _ fun U ↦ ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext (gluingSourceCover D i j) _ _ fun U ↦ ?_
   have hcompat : ((pulledBackDatum (ofRestrictBase 𝒰 U.val) D).gluingPullbackIso i j).hom ≫
       pullback.snd ((PreZeroHypercover.restrictBase 𝒰 U.val).f i)
           (((pulledBackDatum (ofRestrictBase 𝒰 U.val) D).obj j).hom ≫
@@ -240,3 +242,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

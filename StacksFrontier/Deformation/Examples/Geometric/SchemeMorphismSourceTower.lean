@@ -39,9 +39,10 @@ Given a family `p : U ⟶ Spec A` flat over an Artinian local base, a closed imm
 * [Stacks Project, Tag 05YV](https://stacks.math.columbia.edu/tag/05YV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,13 +77,13 @@ include hkm in
 `schemeMorphismSourceTowerInvariant` holds at level `0` for `Y` over `Spec A` via `q₀`. -/
 theorem schemeMorphismSourceTowerInvariant_zero
     (hcomm : iX ≫ p = fXY ≫ q₀)
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit fXY)) :
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY)) :
     schemeMorphismSourceTowerInvariant p iX hkm fXY q₀ 0 Y q₀ := by
   refine ⟨(adicStageZeroIso p (IsLocalRing.maximalIdeal A) iX hkm).inv ≫ fXY, 𝟙 Y, ?_, ?_,
     Stacks.Thickenings.isThickening_of_isIso (𝟙 Y), Category.id_comp _, ?_⟩
   · exact Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_comp _ fXY
-      (Scheme.isIso_c_of_isIso_app fXY
-        (Scheme.isIso_app_of_isIso_unitToPushforwardUnit fXY h0))
+      (AlgebraicGeometry.Scheme.isIso_c_of_isIso_app fXY
+        (AlgebraicGeometry.Scheme.isIso_app_of_isIso_unitToPushforwardUnit fXY h0))
   · rw [Category.assoc, ← hcomm, adicStageToBase, ← adicStageZeroIso_inv_comp
       p (IsLocalRing.maximalIdeal A) iX hkm, Category.assoc]
   · rw [adicStageLift_zero, ← Category.assoc, Iso.hom_inv_id, Category.id_comp, Category.comp_id]
@@ -93,7 +94,7 @@ include hkm in
 square-zero extension `E` of `W` and a realization `r` of `E` for which it holds at level `n + 1`
 for the ambient scheme of `r`. -/
 theorem schemeMorphismSourceTowerInvariant_step [IsArtinianRing A] [AlgebraicGeometry.Flat p]
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit fXY))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY))
     (hR : IsZero (((Scheme.Modules.pushforward fXY).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (n : ℕ) (W : Scheme.{u}) (q : W ⟶ Spec (CommRingCat.of A))
@@ -144,7 +145,7 @@ out its special fibre, and let `f : X ⟶ Y` be a morphism over `Spec A` with `f
 restricts to `f` on special fibres. -/
 theorem exists_pushforwardTarget_of_specialFibre [IsArtinianRing A] [AlgebraicGeometry.Flat p]
     (hcomm : iX ≫ p = fXY ≫ q₀)
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit fXY))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY))
     (hR : IsZero (((Scheme.Modules.pushforward fXY).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     ∃ (V : Scheme.{u}) (pV : V ⟶ Spec (CommRingCat.of A)) (g : U ⟶ V) (iY : Y ⟶ V),
@@ -168,3 +169,4 @@ theorem exists_pushforwardTarget_of_specialFibre [IsArtinianRing A] [AlgebraicGe
 end Deformation.Examples
 
 end
+end Stacks

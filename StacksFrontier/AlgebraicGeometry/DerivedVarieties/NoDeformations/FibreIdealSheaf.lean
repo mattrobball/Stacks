@@ -54,26 +54,28 @@ closed immersion is its range (`Stacks.AffineClosedUnion.support_ker_eq_range`).
 * [Stacks Project, Tag 0G03](https://stacks.math.columbia.edu/tag/0G03)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
-  [LocallyOfFiniteType q] [QuasiCompact q] [Smooth g] [IsProper g]
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
+  [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
 
-omit [LocallyOfFiniteType q] [QuasiCompact q] [Smooth g] in
+omit [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Smooth g] in
 /-- **The cohomology of `L i^*K` is supported on the diagonal.** This is the hypothesis of
 [Stacks, Tag 0G0R] read through [Stacks, Tag 0CSJ]: the derived restriction is the diagonal
 kernel, whose cohomology is supported on the image of the diagonal. -/
@@ -106,13 +108,13 @@ theorem notMem_support_cohomologySupportIdeal_of_notMem_range_diagonal (hs : s �
     (w : fibreAtRationalPointSelfProduct g s)
     (hw : w ∉ Set.range (Limits.pullback.diagonal (fibreAtRationalPointπ g s)).base) :
     (fibreSquareToProductComparison q g s hs) w ∉ (cohomologySupportIdeal K hK).support := by
-  have hci : IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
     isClosedImmersion_fibreSquareToProductComparison q g s hs
-  have hNoeth : IsNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
+  have hNoeth : AlgebraicGeometry.IsNoetherian (Limits.pullback (constantFamilyπ q g s) g) :=
     isNoetherian_fibreProduct q g s
   have hT := cohomologySupportedOn_derivedPullback_diagonal q g s hs K hdiag
   have hJ : JacobsonSpace ↥(fibreAtRationalPointSelfProduct g s) :=
-    LocallyOfFiniteType.jacobsonSpace
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace
       (Limits.pullback.snd (fibreAtRationalPointπ g s) (fibreAtRationalPointπ g s) ≫
         fibreAtRationalPointπ g s)
   intro hmem
@@ -148,7 +150,7 @@ theorem comap_cohomologySupportIdeal_eq_ker_diagonal (hs : s ≫ q = 𝟙 _)
       diagonalKernel (fibreAtRationalPointπ g s))) :
     (cohomologySupportIdeal K hK).comap (fibreSquareToProductComparison q g s hs) =
       (Limits.pullback.diagonal (fibreAtRationalPointπ g s)).ker := by
-  have hci : IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
     isClosedImmersion_fibreSquareToProductComparison q g s hs
   refine IdealSheafData.eq_of_stalk_eq _ _ fun w => ?_
   rw [IdealSheafData.stalk_comap]
@@ -174,3 +176,4 @@ theorem comap_cohomologySupportIdeal_eq_ker_diagonal (hs : s ≫ q = 𝟙 _)
 end AlgebraicGeometry
 
 end
+end Stacks

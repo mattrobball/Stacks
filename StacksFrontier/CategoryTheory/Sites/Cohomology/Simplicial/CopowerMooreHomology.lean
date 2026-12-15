@@ -123,7 +123,7 @@ def sigmaYonedaIso : sigmaYoneda X ≅ ∐ fun i => yoneda.obj (X i) where
       naturality z z' f := by
         ext ⟨i, g⟩
         exact NatTrans.naturality_apply (Sigma.ι (fun i => yoneda.obj (X i)) i) f g }
-  inv := Sigma.desc (sigmaYonedaInc X)
+  inv := Limits.Sigma.desc (sigmaYonedaInc X)
   hom_inv_id := by
     ext z ⟨i, g⟩
     exact ConcreteCategory.congr_hom (NatTrans.congr_app
@@ -151,7 +151,7 @@ simplices. -/
 def sigmaYonedaSection (V : C) : sigmaYonedaBaseFibre X V ⟶ sigmaYonedaFibre X V where
   app _ := TypeCat.ofHom fun t => ⟨t.1, (SimplexCategory.const _ _ (Fin.last _), t.2)⟩
 
-open Simplicial SSet.stdSimplex MonoidalCategory in
+open Simplicial _root_.SSet.stdSimplex MonoidalCategory in
 /-- The contraction of each simplex `Δ[x_i]` onto its last vertex, on the fibre over `V`. -/
 def sigmaYonedaContraction (V : C) :
     (sigmaYonedaFibre X V : SSet.{u}) ⊗ Δ[1] ⟶ (sigmaYonedaFibre X V : SSet.{u}) where
@@ -165,7 +165,7 @@ def sigmaYonedaContraction (V : C) :
       · exact le_rfl⟩, z.1.2.2)⟩
   naturality _ _ _ := rfl
 
-open Simplicial SSet.stdSimplex MonoidalCategory in
+open Simplicial _root_.SSet.stdSimplex MonoidalCategory in
 /-- The `k`-th vertex of the contracted simplex is the `k`-th vertex of the original simplex
 where the `Δ[1]` coordinate is `0`, and the last vertex otherwise. -/
 lemma sigmaYonedaContraction_app_apply (V : C) (m : SimplexCategoryᵒᵖ)
@@ -174,7 +174,7 @@ lemma sigmaYonedaContraction_app_apply (V : C) (m : SimplexCategoryᵒᵖ)
       if asOrderHom z.2 k = 0 then z.1.2.1.toOrderHom k else Fin.last _ :=
   rfl
 
-open Simplicial SSet.stdSimplex MonoidalCategory in
+open Simplicial _root_.SSet.stdSimplex MonoidalCategory in
 /-- The contraction is a homotopy from the identity to the projection followed by the section. -/
 def sigmaYonedaHomotopy (V : C) :
     SSet.Homotopy (𝟙 (sigmaYonedaFibre X V : SSet.{u}))
@@ -201,7 +201,7 @@ def sigmaYonedaHomotopy (V : C) :
 last vertices give a section, and contracting each simplex `Δ[x_i]` onto its last vertex is a
 homotopy from the identity to the composite the other way round. -/
 theorem homotopyEquivalences_sigmaYonedaProj (V : C) :
-    SimplicialObject.homotopyEquivalences (Type u)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
       (Functor.whiskerLeft (projectionCosimplicial.obj V).op (sigmaYonedaProj X)) :=
   ⟨sigmaYonedaSection X V,
     (Relation.EqvGen.rel _ _ ⟨(sigmaYonedaHomotopy X V).toSimplicialObjectHomotopy⟩).symm, by
@@ -214,16 +214,16 @@ homotopy equivalence of simplicial sets. -/
 theorem isIso_homologyMap_moore_copowerMap_sigmaYonedaProj
     (Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) (n : ℕ) :
     IsIso (HomologicalComplex.homologyMap
-      ((mooreComplex J).map (Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) n) := by
-  let φ := Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X)
+      ((mooreComplex J).map (CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) n) := by
+  let φ := CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X)
   change IsIso ((mooreComplex J ⋙ HomologicalComplex.homologyFunctor _ _ n).map φ)
   rw [NatTrans.isIso_iff_isIso_app]
   rintro ⟨V⟩
   change IsIso (((mooreComplex J ⋙ HomologicalComplex.homologyFunctor _ _ n) ⋙
     (evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op V)).map φ)
   rw [NatIso.isIso_map_iff (mooreComplexHomologyCompIso J n _)]
-  exact SimplicialObject.isInvertedBy_homologyFunctor_alternatingFaceMapComplex n _
-    (SimplicialObject.homotopyEquivalences_copowerMap_id
+  exact CategoryTheory.SimplicialObject.isInvertedBy_homologyFunctor_alternatingFaceMapComplex n _
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_copowerMap_id
       ((projectionCosimplicial.obj V).op ⋙ Q) (homotopyEquivalences_sigmaYonedaProj X V))
 
 end SigmaYoneda
@@ -237,19 +237,19 @@ variable {D : Type*} [Category* D] (T : D ⥤ Type u)
 /-- The functor `F ↦ F ⊗ T`, `d ↦ ⊕_{t ∈ T(d)} F(d)`, on abelian presheaves. -/
 @[simps]
 def copowerFunctor : (D ⥤ AddCommGrpCat.{u}) ⥤ (D ⥤ AddCommGrpCat.{u}) where
-  obj F := F.copower T
-  map η := Functor.copowerMap η (𝟙 T)
-  map_id F := Functor.copowerMap_id F T
-  map_comp η η' := by rw [Functor.copowerMap_comp, Category.comp_id]
+  obj F := (CategoryTheory.Functor.copower F T)
+  map η := CategoryTheory.Functor.copowerMap η (𝟙 T)
+  map_id F := CategoryTheory.Functor.copowerMap_id F T
+  map_comp η η' := by rw [CategoryTheory.Functor.copowerMap_comp, Category.comp_id]
 
 /-- The functor `F ↦ F ⊗ T` is additive. -/
 instance : (copowerFunctor T).Additive where
   map_add {F G η η'} := by
-    change Functor.copowerMap (η + η') (𝟙 T) =
-      Functor.copowerMap η (𝟙 T) + Functor.copowerMap η' (𝟙 T)
+    change CategoryTheory.Functor.copowerMap (η + η') (𝟙 T) =
+      CategoryTheory.Functor.copowerMap η (𝟙 T) + CategoryTheory.Functor.copowerMap η' (𝟙 T)
     ext d : 2
     refine Sigma.hom_ext _ _ fun t => ?_
-    simp only [NatTrans.app_add, Preadditive.comp_add, Functor.ι_copowerMap_app,
+    simp only [NatTrans.app_add, Preadditive.comp_add, CategoryTheory.Functor.ι_copowerMap_app,
       Preadditive.add_comp]
 
 /-- After evaluation at `d`, the copower by `T` is the coproduct of `T(d)` copies. -/
@@ -261,7 +261,7 @@ def copowerFunctorEvaluationIso (d : D) :
         colimit ((Functor.const (Discrete (T.obj d))).obj (F.obj d))))
     (fun {F F'} η => by
       refine colimit.hom_ext fun ⟨t⟩ => ?_
-      change Sigma.ι (fun _ : T.obj d => F.obj d) t ≫ (Functor.copowerMap η (𝟙 T)).app d ≫
+      change Sigma.ι (fun _ : T.obj d => F.obj d) t ≫ (CategoryTheory.Functor.copowerMap η (𝟙 T)).app d ≫
           (HasColimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _) :
             (∐ fun _ : T.obj d => F'.obj d) ≅
               colimit ((Functor.const (Discrete (T.obj d))).obj (F'.obj d))).hom =
@@ -270,7 +270,7 @@ def copowerFunctorEvaluationIso (d : D) :
             (∐ fun _ : T.obj d => F.obj d) ≅
               colimit ((Functor.const (Discrete (T.obj d))).obj (F.obj d))).hom ≫
             colimMap ((Functor.const (Discrete (T.obj d))).map (η.app d))
-      rw [Functor.ι_copowerMap_app_assoc, HasColimit.ι_isoOfNatIso_hom,
+      rw [CategoryTheory.Functor.ι_copowerMap_app_assoc, HasColimit.ι_isoOfNatIso_hom,
         HasColimit.ι_isoOfNatIso_hom_assoc, ι_colimMap]
       simp)
 
@@ -299,13 +299,13 @@ def pointEvaluationCopowerIso (T : Cᵒᵖ ⥤ Type u) :
       refine (Category.comp_id _).trans (Eq.trans ?_ (Category.id_comp _).symm)
       ext V : 2
       refine Sigma.hom_ext _ _ fun t => ?_
-      change Sigma.ι _ t ≫ (P.copower ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T)).map
+      change Sigma.ι _ t ≫ ((CategoryTheory.Functor.copower P ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T))).map
           ((((projectionSituation J).pointEvaluationShape projectionCosimplicial).map φ).app V) = _
-      rw [Functor.copower_map, Sigma.ι_comp_map']
-      change _ = Sigma.ι _ t ≫ (Functor.copowerMap
+      rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map']
+      change _ = Sigma.ι _ t ≫ (CategoryTheory.Functor.copowerMap
         (((projectionSituation J).pointEvaluation (projectionCosimplicial (C := C))).obj P |>.map φ)
           (𝟙 T)).app V
-      rw [Functor.ι_copowerMap_app, show ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T).map
+      rw [CategoryTheory.Functor.ι_copowerMap_app, show ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T).map
         ((((projectionSituation J).pointEvaluationShape projectionCosimplicial).map φ).app V) =
           𝟙 _ from T.map_id _]
       rfl))
@@ -326,7 +326,7 @@ theorem isIso_sheafify_homology_moore_copowerMap_snd
     (T : Cᵒᵖ ⥤ Type u) :
     IsIso ((presheafToSheaf J AddCommGrpCat.{u}).map
       (HomologicalComplex.homologyMap ((mooreComplex J).map
-        (Functor.copowerMap θ (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T)))) n)) := by
+        (CategoryTheory.Functor.copowerMap θ (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T)))) n)) := by
   let G := copowerFunctor T
   let H := HomologicalComplex.homologyFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{u}) (ComplexShape.down ℕ) n
   let e : copowerFunctor ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ T) ⋙
@@ -348,36 +348,36 @@ theorem isIso_sheafify_homology_moore_copowerMap
     {ι : Type u} (X : ι → SimplexCategory × C) :
     IsIso ((presheafToSheaf J AddCommGrpCat.{u}).map
       (HomologicalComplex.homologyMap ((mooreComplex J).map
-        (Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i))))) n)) := by
+        (CategoryTheory.Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i))))) n)) := by
   let τ := (sigmaYonedaIso X).inv ≫ sigmaYonedaProj X
   let F := mooreComplex J ⋙ HomologicalComplex.homologyFunctor _ (ComplexShape.down ℕ) n ⋙
     presheafToSheaf J AddCommGrpCat.{u}
   have key : ∀ Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u},
-      IsIso (F.map (Functor.copowerMap (𝟙 Q) τ)) := fun Q => by
-    have : IsIso (Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).inv) :=
-      ⟨Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).hom, by simp, by simp⟩
-    have : IsIso (F.map (Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) :=
+      IsIso (F.map (CategoryTheory.Functor.copowerMap (𝟙 Q) τ)) := fun Q => by
+    have : IsIso (CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).inv) :=
+      ⟨CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).hom, by simp, by simp⟩
+    have : IsIso (F.map (CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) :=
       have := isIso_homologyMap_moore_copowerMap_sigmaYonedaProj J X Q n
       inferInstanceAs (IsIso ((presheafToSheaf J AddCommGrpCat.{u}).map
         (HomologicalComplex.homologyMap
-          ((mooreComplex J).map (Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) n)))
-    rw [show Functor.copowerMap (𝟙 Q) τ = Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).inv ≫
-      Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X) by simp [τ], F.map_comp]
+          ((mooreComplex J).map (CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X))) n)))
+    rw [show CategoryTheory.Functor.copowerMap (𝟙 Q) τ = CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaIso X).inv ≫
+      CategoryTheory.Functor.copowerMap (𝟙 Q) (sigmaYonedaProj X) by simp [τ], F.map_comp]
     infer_instance
-  have h₁ : IsIso (F.map (Functor.copowerMap θ
+  have h₁ : IsIso (F.map (CategoryTheory.Functor.copowerMap θ
       (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ sigmaYonedaBase X)))) :=
     isIso_sheafify_homology_moore_copowerMap_snd J θ n h _
-  have hsq : Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i))) ≫
-      Functor.copowerMap (𝟙 P') τ = Functor.copowerMap (𝟙 P) τ ≫
-        Functor.copowerMap θ (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙
+  have hsq : CategoryTheory.Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i))) ≫
+      CategoryTheory.Functor.copowerMap (𝟙 P') τ = CategoryTheory.Functor.copowerMap (𝟙 P) τ ≫
+        CategoryTheory.Functor.copowerMap θ (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙
           sigmaYonedaBase X)) := by
     simp
   have := key P
   have := key P'
-  have : IsIso (F.map (Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i)))) ≫
-      F.map (Functor.copowerMap (𝟙 P') τ)) := by
+  have : IsIso (F.map (CategoryTheory.Functor.copowerMap θ (𝟙 (∐ fun i => yoneda.obj (X i)))) ≫
+      F.map (CategoryTheory.Functor.copowerMap (𝟙 P') τ)) := by
     rw [← F.map_comp, hsq, F.map_comp]
     infer_instance
-  exact IsIso.of_isIso_comp_right (F.map _) (F.map (Functor.copowerMap (𝟙 P') τ))
+  exact IsIso.of_isIso_comp_right (F.map _) (F.map (CategoryTheory.Functor.copowerMap (𝟙 P') τ))
 
 end Stacks.SimplicialModules

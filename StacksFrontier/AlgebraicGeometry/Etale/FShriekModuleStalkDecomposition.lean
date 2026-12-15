@@ -213,40 +213,40 @@ section FiberStalksFunctor
 
 universe u v
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (s : GeometricPoint Y.obj)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
 
 /-- **The direct sum of the stalks over a geometric fibre, as a functor** on abelian sheaves on
 the small étale site of `X`: the object is
 `AlgebraicGeometry.SmallEtale.fiberStalks` and the map is
 `AlgebraicGeometry.SmallEtale.fiberStalksMap`. This is the direct sum itself, not the coproduct
 it represents. -/
-public def fiberStalksFunctor :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max u v} ⥤
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.fiberStalksFunctor :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max u v} ⥤
       AddCommGrpCat.{max u v} where
-  obj F := AddCommGrpCat.of (fiberStalks.{u, v} B f s F)
-  map φ := AddCommGrpCat.ofHom (fiberStalksMap.{u, v} B f s φ)
+  obj F := AddCommGrpCat.of (Stacks.AlgebraicGeometry.SmallEtale.fiberStalks.{u, v} B f s F)
+  map φ := AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, v} B f s φ)
   map_id F := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun z => DFinsupp.ext fun x => ?_)
     exact ConcreteCategory.congr_hom
-      (((geometricPointSitePoint B X.obj X.property
+      (((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property
         (x.toGeometricPoint B f s)).sheafFiber (A := AddCommGrpCat.{max u v})).map_id F) (z x)
   map_comp φ ψ := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun z => DFinsupp.ext fun x => ?_)
     exact ConcreteCategory.congr_hom
-      (((geometricPointSitePoint B X.obj X.property
+      (((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property
         (x.toGeometricPoint B f s)).sheafFiber
           (A := AddCommGrpCat.{max u v})).map_comp φ ψ) (z x)
 
 /-- The direct sum of the stalks over a geometric fibre is an additive functor: each stalk
 functor is, and a direct sum of additive maps is additive. -/
-public instance fiberStalksFunctor_additive : (fiberStalksFunctor.{u, v} B f s).Additive where
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.fiberStalksFunctor_additive : (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksFunctor.{u, v} B f s).Additive where
   map_add {F G} {φ ψ} := by
-    change AddCommGrpCat.ofHom (fiberStalksMap.{u, v} B f s (φ + ψ)) =
-      AddCommGrpCat.ofHom (fiberStalksMap.{u, v} B f s φ) +
-        AddCommGrpCat.ofHom (fiberStalksMap.{u, v} B f s ψ)
+    change AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, v} B f s (φ + ψ)) =
+      AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, v} B f s φ) +
+        AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, v} B f s ψ)
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun z => DFinsupp.ext fun x => ?_)
     exact ConcreteCategory.congr_hom
-      (((geometricPointSitePoint B X.obj X.property
+      (((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property
         (x.toGeometricPoint B f s)).sheafFiber (A := AddCommGrpCat.{max u v})).map_add) (z x)
 
 end FiberStalksFunctor
@@ -255,24 +255,24 @@ section Decomposition
 
 universe u v r
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- **The stalk at a geometric point of a sheaf of `Λ`-modules**, as a `Λ`-module: the abelian
 stalk of Stacks 040R with the scalar action obtained from functoriality of the stalk. -/
-public def moduleEtaleStalkFunctor (S : B.Scheme) (s : GeometricPoint S.obj) :
-    ModuleSheaf.{u, v, r} B S Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor (S : B.Scheme) (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B S Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
   Stacks.ModuleCatLift.valueLift.{max (u + 1) v r, r, _, _} Λ
-    (SmallEtale.topology B S.obj S.property)
-    ((geometricPointSitePoint B S.obj S.property s).sheafFiber
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+    ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S.obj S.property s).sheafFiber
       (A := AddCommGrpCat.{max (u + 1) v r}))
 
 /-- The abelian group underlying the `Λ`-module stalk is the étale stalk of the underlying
 abelian sheaf. -/
-public lemma forget₂_obj_moduleEtaleStalkFunctor_obj (S : B.Scheme)
-    (s : GeometricPoint S.obj) (F : ModuleSheaf.{u, v, r} B S Λ) :
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.forget₂_obj_moduleEtaleStalkFunctor_obj (S : B.Scheme)
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj) (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B S Λ) :
     (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}).obj
-        ((moduleEtaleStalkFunctor.{u, v, r} B Λ S s).obj F) =
-      etaleStalk B S.obj S.property s ((forgetModuleSheaf.{u, v, r} B S Λ).obj F).obj :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ S s).obj F) =
+      Stacks.AlgebraicGeometry.etaleStalk B S.obj S.property s ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B S Λ).obj F).obj :=
   rfl
 
 variable {X Y : B.Scheme} (f : X ⟶ Y)
@@ -281,53 +281,53 @@ variable {X Y : B.Scheme} (f : X ⟶ Y)
 `Λ`-module: the `Λ`-module `⊕_{f(x̄) = ȳ} F_x̄`. Its underlying abelian group is
 `AlgebraicGeometry.SmallEtale.fiberStalks` of the underlying abelian sheaf, and the scalar
 action is summandwise the scalar action on the stalks of `F`. -/
-public def moduleFiberStalks (s : GeometricPoint Y.obj) :
-    ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
   Stacks.ModuleCatLift.valueLift.{max (u + 1) v r, r, _, _} Λ
-    (SmallEtale.topology B X.obj X.property)
-    (fiberStalksFunctor.{u, max (u + 1) v r} B f s)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksFunctor.{u, max (u + 1) v r} B f s)
 
 /-- The abelian group underlying `AlgebraicGeometry.SmallEtale.moduleFiberStalks` is the direct
 sum of the abelian stalks over the geometric fibre. -/
-public lemma forget₂_obj_moduleFiberStalks_obj (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) :
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.forget₂_obj_moduleFiberStalks_obj (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
     (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}).obj
-        ((moduleFiberStalks.{u, v, r} B Λ f s).obj F) =
-      AddCommGrpCat.of (fiberStalks.{u, max (u + 1) v r} B f s
-        ((forgetModuleSheaf.{u, v, r} B X Λ).obj F)) :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).obj F) =
+      AddCommGrpCat.of (Stacks.AlgebraicGeometry.SmallEtale.fiberStalks.{u, max (u + 1) v r} B f s
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).obj F)) :=
   rfl
 
 /-- The map `AlgebraicGeometry.SmallEtale.moduleFiberStalks` induces on a morphism of sheaves of
 `Λ`-modules is `AlgebraicGeometry.SmallEtale.fiberStalksMap` of the underlying morphism of
 abelian sheaves. -/
-public lemma forget₂_map_moduleFiberStalks_map (s : GeometricPoint Y.obj)
-    {F G : ModuleSheaf.{u, v, r} B X Λ} (φ : F ⟶ G) :
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.forget₂_map_moduleFiberStalks_map (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    {F G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ} (φ : F ⟶ G) :
     (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}).map
-        ((moduleFiberStalks.{u, v, r} B Λ f s).map φ) =
-      AddCommGrpCat.ofHom (fiberStalksMap.{u, max (u + 1) v r} B f s
-        ((forgetModuleSheaf.{u, v, r} B X Λ).map φ)) :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).map φ) =
+      AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, max (u + 1) v r} B f s
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).map φ)) :=
   rfl
 
 /-- Multiplication by a scalar on the direct sum of the stalks over the geometric fibre is the
 map that multiplication by that scalar on the underlying abelian sheaf induces on stalks. -/
-public lemma moduleFiberStalks_smul (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) (a : Λ) :
-    (((moduleFiberStalks.{u, v, r} B Λ f s).obj F).smul a).asHom =
-      AddCommGrpCat.ofHom (fiberStalksMap.{u, max (u + 1) v r} B f s
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks_smul (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) (a : Λ) :
+    (((Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).obj F).smul a).asHom =
+      AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.fiberStalksMap.{u, max (u + 1) v r} B f s
         (Stacks.ModuleCatLift.sheafScalarEnd Λ
-          (SmallEtale.topology B X.obj X.property) F a).asHom) :=
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F a).asHom) :=
   rfl
 
 /-- **The scalar action on `⊕_{f(x̄) = ȳ} F_x̄` is summandwise the scalar action on the stalks of
 `F`**: the target of the `Λ`-linear stalk decomposition really is the direct sum of the
 `Λ`-module stalks of `F` over the geometric fibre. -/
-public lemma moduleFiberStalks_smul_apply (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) (a : Λ)
-    (z : fiberStalks.{u, max (u + 1) v r} B f s
-      ((forgetModuleSheaf.{u, v, r} B X Λ).obj F)) :
-    (((moduleFiberStalks.{u, v, r} B Λ f s).obj F).smul a).asHom.hom z =
-      DirectSum.map (fun x : GeometricFiberPoint B f s =>
-        (((moduleEtaleStalkFunctor.{u, v, r} B Λ X
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks_smul_apply (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) (a : Λ)
+    (z : Stacks.AlgebraicGeometry.SmallEtale.fiberStalks.{u, max (u + 1) v r} B f s
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).obj F)) :
+    (((Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).obj F).smul a).asHom.hom z =
+      DirectSum.map (fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+        (((Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ X
           (x.toGeometricPoint B f s)).obj F).smul a).asHom.hom) z :=
   rfl
 
@@ -339,58 +339,58 @@ ring `Λ`.** The stalk of the `Λ`-linear `f_!F` of
 the direct sum of the stalks of `F` over the geometric points of `X` lying over `ȳ`:
 `(f_!F)_ȳ ≅ ⊕_{f(x̄) = ȳ} F_x̄`. This is the `Λ`-module form of the decomposition of Stacks
 0F5F. -/
-public def moduleFShriekStalkIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) :
-    (moduleEtaleStalkFunctor.{u, v, r} B Λ Y s).obj ((fShriekMod.{u, v, r} B Λ f).obj F) ≅
-      (moduleFiberStalks.{u, v, r} B Λ f s).obj F :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ Y s).obj ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f).obj F) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).obj F :=
   ModuleCat.isoMk
-    (fShriekStalkIso.{u, max v r} B f s ((forgetModuleSheaf.{u, v, r} B X Λ).obj F))
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekStalkIso.{u, max v r} B f s ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).obj F))
     fun a =>
       (congrArg
-        (fun z => (fShriekStalkIso.{u, max v r} B f s
-          ((forgetModuleSheaf.{u, v, r} B X Λ).obj F)).hom ≫ z)
-        (moduleFiberStalks_smul.{u, v, r} B Λ f s F a)).trans
-        (fShriekStalkIso_natural.{u, max v r} B f s
+        (fun z => (Stacks.AlgebraicGeometry.SmallEtale.fShriekStalkIso.{u, max v r} B f s
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).obj F)).hom ≫ z)
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks_smul.{u, v, r} B Λ f s F a)).trans
+        (Stacks.AlgebraicGeometry.SmallEtale.fShriekStalkIso_natural.{u, max v r} B f s
           (Stacks.ModuleCatLift.sheafScalarEnd Λ
-            (SmallEtale.topology B X.obj X.property) F a).asHom).symm
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F a).asHom).symm
 
 /-- **The `Λ`-linear stalk decomposition is the canonical one**: its underlying map of abelian
 groups is the decomposition `AlgebraicGeometry.SmallEtale.fShriekStalkIso` of Stacks 0F5F. With
 `AlgebraicGeometry.SmallEtale.fShriekStalkIso_comp_sheafification` this identifies it with the
 germ decomposition of the finite-support direct image. -/
-public lemma moduleFShriekStalkIso_forget₂ (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) :
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso_forget₂ (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
     (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}).map
-        (moduleFShriekStalkIso.{u, v, r} B Λ f s F).hom =
-      (fShriekStalkIso.{u, max v r} B f s
-        ((forgetModuleSheaf.{u, v, r} B X Λ).obj F)).hom :=
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso.{u, v, r} B Λ f s F).hom =
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekStalkIso.{u, max v r} B f s
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).obj F)).hom :=
   rfl
 
 /-- **The `Λ`-linear stalk decomposition is natural in the sheaf of `Λ`-modules:** a morphism of
 sheaves of `Λ`-modules on `X` acts on the direct sum of stalks over the geometric fibre by its
 maps on those stalks. -/
-public theorem moduleFShriekStalkIso_natural (s : GeometricPoint Y.obj)
-    {F G : ModuleSheaf.{u, v, r} B X Λ} (φ : F ⟶ G) :
-    (moduleEtaleStalkFunctor.{u, v, r} B Λ Y s).map ((fShriekMod.{u, v, r} B Λ f).map φ) ≫
-        (moduleFShriekStalkIso.{u, v, r} B Λ f s G).hom =
-      (moduleFShriekStalkIso.{u, v, r} B Λ f s F).hom ≫
-        (moduleFiberStalks.{u, v, r} B Λ f s).map φ := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso_natural (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    {F G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ} (φ : F ⟶ G) :
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ Y s).map ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f).map φ) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso.{u, v, r} B Λ f s G).hom =
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso.{u, v, r} B Λ f s F).hom ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).map φ := by
   refine (forget₂ (ModuleCat.{max (u + 1) v r} Λ)
     AddCommGrpCat.{max (u + 1) v r}).map_injective ?_
   rw [Functor.map_comp, Functor.map_comp,
-    forget₂_map_moduleFiberStalks_map.{u, v, r} B Λ f s φ]
-  exact fShriekStalkIso_natural.{u, max v r} B f s
-    ((forgetModuleSheaf.{u, v, r} B X Λ).map φ)
+    Stacks.AlgebraicGeometry.SmallEtale.forget₂_map_moduleFiberStalks_map.{u, v, r} B Λ f s φ]
+  exact Stacks.AlgebraicGeometry.SmallEtale.fShriekStalkIso_natural.{u, max v r} B f s
+    ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).map φ)
 
 /-- **The stalk decomposition of the direct image with compact support with coefficients in a
 ring `Λ`, as an isomorphism of functors.** Composing the `Λ`-linear `f_!` with the stalk at a
 geometric point `ȳ` of `Y` gives the direct sum over the geometric fibre of the stalk functors
 of `X`: `(f_!(-))_ȳ ≅ ⊕_{f(x̄) = ȳ} (-)_x̄` as functors on sheaves of `Λ`-modules. -/
-public def moduleFShriekStalkNatIso (s : GeometricPoint Y.obj) :
-    fShriekMod.{u, v, r} B Λ f ⋙ moduleEtaleStalkFunctor.{u, v, r} B Λ Y s ≅
-      moduleFiberStalks.{u, v, r} B Λ f s :=
-  NatIso.ofComponents (fun F => moduleFShriekStalkIso.{u, v, r} B Λ f s F)
-    fun {_ _} φ => moduleFShriekStalkIso_natural.{u, v, r} B Λ f s φ
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkNatIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f ⋙ Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ Y s ≅
+      Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s :=
+  NatIso.ofComponents (fun F => Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso.{u, v, r} B Λ f s F)
+    fun {_ _} φ => Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkIso_natural.{u, v, r} B Λ f s φ
 
 end Decomposition
 

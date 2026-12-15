@@ -108,7 +108,7 @@ functor**: the free abelian sheaf on the restriction along `w` of the representa
 `V`, whose sections over `W` are, before sheafification, the free abelian group on
 `w(W) ⟶ V`. -/
 abbrev pushforwardCorep (V : D) : Sheaf J AddCommGrpCat.{max u₁ u₂ v₁ v₂ w} :=
-  (Presheaf.freeAbelianSheaf.{max u₁ u₂ v₁ v₂ w} J).obj
+  (CategoryTheory.Presheaf.freeAbelianSheaf.{max u₁ u₂ v₁ v₂ w} J).obj
     (w.op ⋙ uliftYoneda.{max u₁ u₂ v₁ w}.obj V)
 
 /-- Morphisms out of `pushforwardCorep` are the sections over `V` of the direct image along a
@@ -226,7 +226,7 @@ theorem isIso_rightDerivedUnit_of_qh_bijective
   change IsIso (DerivedCategory.Qh.map ((Fs.mapHomotopyCategory (ComplexShape.up ℤ)).map
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map q)))
   rw [Functor.mapHomotopyCategory_map]
-  exact _root_.isIso_Qh_map_quotient_map_of_quasiIso _
+  exact isIso_Qh_map_quotient_map_of_quasiIso _
 
 end Derived
 

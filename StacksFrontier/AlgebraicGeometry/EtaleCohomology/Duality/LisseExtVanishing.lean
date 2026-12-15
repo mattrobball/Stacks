@@ -48,26 +48,26 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 /-- `SmallEtale.hasWeakSheafify_over_moduleCat_ring` at the coefficient universe `u + 1`. -/
-local instance hasWeakSheafify_over_moduleCat_ring_zero (B : BigEtaleSite.{u}) (Λ : Type)
-    [Ring Λ] (T : B.Scheme) (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring.{u, 0} B Λ T V
+local instance hasWeakSheafify_over_moduleCat_ring_zero (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type)
+    [Ring Λ] (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring.{u, 0} B Λ T V
 
 /-- `Stacks.ConstantSheaf.hasSheafify_over_moduleCat` on the slices of the small étale site of
 Stacks 021B, at the coefficient universe `u + 1`. -/
-local instance hasSheafify_smallEtaleOver_moduleCat_zero (B : BigEtaleSite.{u}) (Λ : Type)
-    [Ring Λ] (S : Scheme.{u}) (hS : B.Contains S) (V : SmallEtale B S hS) :
-    HasSheafify ((SmallEtale.topology B S hS).over V) (ModuleCat.{u + 1} Λ) :=
+local instance hasSheafify_smallEtaleOver_moduleCat_zero (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type)
+    [Ring Λ] (S : Scheme.{u}) (hS : B.Contains S) (V : AlgebraicGeometry.SmallEtale B S hS) :
+    HasSheafify ((AlgebraicGeometry.SmallEtale.topology B S hS).over V) (ModuleCat.{u + 1} Λ) :=
   Stacks.ConstantSheaf.hasSheafify_over_moduleCat.{u + 1, u, 0, u + 1} _ Λ V
 
 /-- `SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring` at the coefficient universe
 `u + 1`. -/
-local instance isRightAdjoint_smallEtalePushforward_moduleCat_ring_zero (B : BigEtaleSite.{u})
+local instance isRightAdjoint_smallEtalePushforward_moduleCat_ring_zero (B : AlgebraicGeometry.BigEtaleSite.{u})
     (Λ : Type) [Ring Λ] (S T : B.Scheme) (g : T ⟶ S) :
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring.{u, 0} B Λ S T g
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring.{u, 0} B Λ S T g
 
 /-- **Inverse image preserves finite type local constancy**, along any morphism of schemes. -/
 theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage_of_hom {T X : Scheme.{u}}
@@ -76,28 +76,28 @@ theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage_of_hom {T X : Scheme
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ T.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ g).obj F) := by
   let S₀ : Set Scheme.{u} := {X, T}
-  let B := BigEtaleSite.ofSet S₀
-  have hX : B.Contains X := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
-  have hT : B.Contains T := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet S₀
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  have hT : B.Contains T := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
   let XB : B.Scheme := ⟨X, hX⟩
   let TB : B.Scheme := ⟨T, hT⟩
   let gB : TB ⟶ XB := ObjectProperty.homMk g
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B gB
   have h₁ : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ
-      (SmallEtale.topology B XB.obj XB.property) ((etaleModulesToSmallEtale B XB Λ).obj F) :=
-    (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B XB Λ F).2 hF
+      (AlgebraicGeometry.SmallEtale.topology B XB.obj XB.property) ((etaleModulesToSmallEtale B XB Λ).obj F) :=
+    (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B XB Λ F).2 hF
   have h₂ : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ
-      (SmallEtale.topology B TB.obj TB.property)
+      (AlgebraicGeometry.SmallEtale.topology B TB.obj TB.property)
       (((AlgebraicGeometry.smallEtaleBaseChange B gB).sheafPullback (ModuleCat.{u + 1} Λ)
-        (SmallEtale.topology B XB.obj XB.property) (SmallEtale.topology B TB.obj TB.property)).obj
+        (AlgebraicGeometry.SmallEtale.topology B XB.obj XB.property) (AlgebraicGeometry.SmallEtale.topology B TB.obj TB.property)).obj
           ((etaleModulesToSmallEtale B XB Λ).obj F)) :=
-    isFiniteTypeLocallyConstant_smallEtaleSheafPullback.{u + 1} B Λ gB _ h₁
+    AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback.{u + 1} B Λ gB _ h₁
   have h₃ : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ
-      (SmallEtale.topology B TB.obj TB.property)
+      (AlgebraicGeometry.SmallEtale.topology B TB.obj TB.property)
       ((etaleModulesToSmallEtale B TB Λ).obj ((etaleModuleInverseImage.{u, 0} Λ g).obj F)) :=
     Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ Λ
       (etaleModulesToSmallEtalePullbackIso B Λ gB F).symm h₂
-  exact (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B TB Λ _).1 h₃
+  exact (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B TB Λ _).1 h₃
 
 section ExtensionByZero
 
@@ -150,8 +150,8 @@ section Vanishing
 
 /-- `Ext^q(A ⊞ B, Y) = 0` when `Ext^q(A, Y) = 0` and `Ext^q(B, Y) = 0`. -/
 theorem subsingleton_ext_biprod {C : Type*} [Category C] [Abelian C] [HasExt C] (A B Y : C)
-    {q : ℕ} (hA : Subsingleton (Ext A Y q)) (hB : Subsingleton (Ext B Y q)) :
-    Subsingleton (Ext (A ⊞ B) Y q) := by
+    {q : ℕ} (hA : Subsingleton (CategoryTheory.Abelian.Ext A Y q)) (hB : Subsingleton (CategoryTheory.Abelian.Ext B Y q)) :
+    Subsingleton (CategoryTheory.Abelian.Ext (A ⊞ B) Y q) := by
   let S := ShortComplex.mk (biprod.inl : A ⟶ A ⊞ B) biprod.snd biprod.inl_snd
   have hS : S.ShortExact := ShortComplex.Splitting.shortExact
     { r := biprod.fst
@@ -159,11 +159,11 @@ theorem subsingleton_ext_biprod {C : Type*} [Category C] [Abelian C] [HasExt C] 
       f_r := biprod.inl_fst
       s_g := biprod.inr_snd
       id := biprod.total }
-  exact Ext.subsingleton_ext_left_X₂_of_shortExact hS Y hA hB
+  exact CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact hS Y hA hB
 
 /-- `Ext^q(Y, Z) = 0` for a zero object `Y`. -/
 theorem subsingleton_ext_of_isZero_left {C : Type*} [Category C] [Abelian C] [HasExt C] {Y : C}
-    (hY : IsZero Y) (Z : C) {q : ℕ} : Subsingleton (Ext Y Z q) := by
+    (hY : IsZero Y) (Z : C) {q : ℕ} : Subsingleton (CategoryTheory.Abelian.Ext Y Z q) := by
   refine subsingleton_of_forall_eq 0 fun z ↦ ?_
   rw [← Ext.mk₀_id_comp z, hY.eq_of_src (𝟙 Y) 0, Ext.mk₀_zero, Ext.zero_comp]
 
@@ -171,7 +171,7 @@ theorem subsingleton_ext_of_isZero_left {C : Type*} [Category C] [Abelian C] [Ha
 `X₂ ⟶ X₃` is then an isomorphism. -/
 theorem subsingleton_ext_X₃_of_shortExact_of_isZero {C : Type*} [Category C] [Abelian C]
     [HasExt C] {S : ShortComplex C} (hS : S.ShortExact) (h₁ : IsZero S.X₁) (Y : C) {q : ℕ}
-    (h₂ : Subsingleton (Ext S.X₂ Y q)) : Subsingleton (Ext S.X₃ Y q) := by
+    (h₂ : Subsingleton (CategoryTheory.Abelian.Ext S.X₂ Y q)) : Subsingleton (CategoryTheory.Abelian.Ext S.X₃ Y q) := by
   have := hS.exact.mono_g (h₁.eq_of_src _ _)
   have := hS.epi_g
   have : IsIso S.g := isIso_of_mono_of_epi _
@@ -194,12 +194,12 @@ variable {p : ℕ} [Fact p.Prime]
 private theorem subsingleton_ext_etaleModuleExtensionByZeroOfRestriction_of_connectedSpace
     {X : Scheme.{u}} (q : ℕ) (W : X.Opens) [ConnectedSpace W]
     (hvan : ∀ (T : Scheme.{u}) (π : T ⟶ W) [IsFinite π] [Etale π]
-      (K : EtaleModules.{u, 0} (ZMod p) T), Subsingleton (Ext (unitSheaf (X := T) p) K q))
+      (K : EtaleModules.{u, 0} (ZMod p) T), Subsingleton (CategoryTheory.Abelian.Ext (unitSheaf (X := T) p) K q))
     (F : EtaleModules.{u, 0} (ZMod p) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod p) X.smallEtaleTopology F)
     (G : EtaleModules.{u, 0} (ZMod p) X) :
     Subsingleton
-      (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod p) W.ι).obj F) G q) := by
+      (CategoryTheory.Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod p) W.ι).obj F) G q) := by
   have hFW : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod p)
       W.toScheme.smallEtaleTopology ((etaleModuleRestriction.{u, 0} (ZMod p) W.ι).obj F) :=
     Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ (ZMod p)
@@ -217,17 +217,17 @@ theorem subsingleton_ext_of_isFiniteTypeLocallyConstant {X : Scheme.{u}}
     [Finite (_root_.ConnectedComponents X)] (q : ℕ)
     (hvan : ∀ (W : X.Opens) [ConnectedSpace W] (T : Scheme.{u}) (π : T ⟶ W) [IsFinite π]
       [Etale π] (K : EtaleModules.{u, 0} (ZMod p) T),
-        Subsingleton (Ext (unitSheaf (X := T) p) K q))
+        Subsingleton (CategoryTheory.Abelian.Ext (unitSheaf (X := T) p) K q))
     (F : EtaleModules.{u, 0} (ZMod p) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod p) X.smallEtaleTopology F)
-    (G : EtaleModules.{u, 0} (ZMod p) X) : Subsingleton (Ext F G q) := by
+    (G : EtaleModules.{u, 0} (ZMod p) X) : Subsingleton (CategoryTheory.Abelian.Ext F G q) := by
   have : DecidableEq (_root_.ConnectedComponents X) := Classical.decEq _
   have := Fintype.ofFinite (_root_.ConnectedComponents X)
   let WS : Set (_root_.ConnectedComponents X) → X.Opens :=
     fun S ↦ ⟨_, isOpen_preimage_connectedComponentsMk_of_finite S⟩
   have hmem : ∀ (S : Set (_root_.ConnectedComponents X)) (x : X),
       x ∈ WS S ↔ ConnectedComponents.mk x ∈ S := fun _ _ ↦ Iff.rfl
-  have hone : ∀ c : _root_.ConnectedComponents X, Subsingleton (Ext
+  have hone : ∀ c : _root_.ConnectedComponents X, Subsingleton (CategoryTheory.Abelian.Ext
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod p) (WS {c}).ι).obj F) G q) := by
     intro c
     obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
@@ -239,7 +239,7 @@ theorem subsingleton_ext_of_isFiniteTypeLocallyConstant {X : Scheme.{u}}
       exact isConnected_iff_connectedSpace.1 h
     exact subsingleton_ext_etaleModuleExtensionByZeroOfRestriction_of_connectedSpace q
       (WS {ConnectedComponents.mk x}) (hvan _) F hF G
-  have hfin : ∀ S : Finset (_root_.ConnectedComponents X), Subsingleton (Ext
+  have hfin : ∀ S : Finset (_root_.ConnectedComponents X), Subsingleton (CategoryTheory.Abelian.Ext
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod p) (WS ↑S).ι).obj F) G q) := by
     intro S
     induction S using Finset.cons_induction with

@@ -25,15 +25,17 @@ The rings `A[π^(1/n)]` and fields `K[π^(1/n)]` are the canonical Kummer models
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y z v' w'
 
-open Polynomial
+open _root_.Polynomial
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section Kummer
 
@@ -75,7 +77,7 @@ private theorem bij_A1_one (hπ : Irreducible π) :
 
 end Kummer
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem tame_of_unram {R K M : Type*} [CommRing R] [IsLocalRing R] [Field K] [Field M]
     [Algebra R K] [Algebra R M] [Algebra K M] [IsScalarTower R K M]
     [Module.Finite K M] [Algebra.IsSeparable K M]
@@ -104,7 +106,7 @@ private theorem coprime_of_isUnit {A : Type*} [CommRing A] [IsLocalRing A] {e : 
     exact not_isUnit_zero he
   · exact Or.inl hp
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem exists_common_exponent
     (A : Type*) (K : Type*) (L : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -150,7 +152,7 @@ private theorem exists_common_exponent
   · intro m hmax hlies
     exact Finset.dvd_prod_of_mem _ (hS.mem_toFinset.mpr ⟨hmax, hlies⟩)
 
-open IsLocalRing Stacks.KummerExtension in
+open _root_.IsLocalRing Stacks.KummerExtension in
 private theorem tame_of_has
     (A : Type u) (K : Type v) (L : Type w)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -770,3 +772,4 @@ theorem isTamelyRamifiedWithRespectTo_tfae_hasUnramifiedKummerOverfield
 end
 
 end IsDiscreteValuationRing
+end Stacks

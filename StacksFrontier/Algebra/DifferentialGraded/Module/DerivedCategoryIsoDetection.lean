@@ -54,9 +54,10 @@ together with the shift comparison of the localization functor.
   in the proof of [Tag 09R9](https://stacks.math.columbia.edu/tag/09R9).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -158,3 +159,4 @@ theorem isIso_iff_forall_isIso_degreeZeroCohomology {X Y : derivedCategory' A} (
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -84,13 +84,15 @@ morphism, which is the module case of the inverse-image comparison of étale sta
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 attribute [local instance 2000] Sheaf.instHasFiniteColimits
@@ -177,7 +179,7 @@ public theorem isConstructibleSetSheaf_of_isConstructibleSetSheaf_pullback
     h09Y9 (PullbackCone.mk (pullback.fst p p) (pullback.snd p p) pullback.condition).pt hRpull
   have := hq
   -- An epimorphism of sheaves of sets is a regular epimorphism, so `F` is the coequalizer.
-  obtain ⟨e⟩ := Sheaf.nonempty_coequalizer_iso_of_epi_of_epi p
+  obtain ⟨e⟩ := CategoryTheory.Sheaf.nonempty_coequalizer_iso_of_epi_of_epi p
     (PullbackCone.mk (pullback.fst p p) (pullback.snd p p) pullback.condition)
     (pullbackIsPullback p p) q
   refine isConstructibleSetSheaf_congr B Y e ?_
@@ -360,3 +362,4 @@ public theorem isConstructibleSetSheaf_pullback_iff_unconditional
 end AlgebraicGeometry
 
 end
+end Stacks

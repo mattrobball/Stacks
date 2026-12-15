@@ -58,7 +58,7 @@ can be used to produce one.
 
 namespace Stacks.Smoothing
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v
 

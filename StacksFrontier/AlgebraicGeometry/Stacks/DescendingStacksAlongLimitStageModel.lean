@@ -33,15 +33,17 @@ isomorphism sheaf that `AlgebraicGeometry.Stack.exists_shrunk_isomPresheaf` prod
 unconditionally.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The small-hom model of an algebraic quotient stack.** For a groupoid in algebraic spaces over
 an algebraic space `Y` whose quotient stack is algebraic, the shrunk model of `[U/R]` is an
@@ -54,17 +56,17 @@ theorem nonempty_quotientStackModel {Y : AlgebraicSpaces B S hS}
     Nonempty (QuotientStackModel.{u, w} Y G) := by
   have := locallySmall_quotientStack G
   let 𝒬 := quotientStack G
-  let e := BasedCategory.shrinkHomsEquivalenceOver.{u} 𝒬
-  have halg : IsAlgebraicStack.{u, w} B S hS (BasedCategory.shrinkHoms.{u} 𝒬) :=
+  let e := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver.{u} 𝒬
+  have halg : IsAlgebraicStack.{u, w} B S hS (CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒬) :=
     isAlgebraicStack_of_equivalenceOver B S hS e hG
   let 𝒳ᵢ : AlgebraicStacks.{u, w} B S hS :=
-    ⟨CatFiberedInGroupoids.mk (BasedCategory.shrinkHoms.{u} 𝒬) halg.1, halg⟩
-  let toBase : BasedCategory.shrinkHoms.{u} 𝒬 ⥤ᵇ
+    ⟨CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒬) halg.1, halg⟩
+  let toBase : CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒬 ⥤ᵇ
       (algebraicSpaceStack.{u, w} B S hS Y.obj Y.property).val.val :=
     { toFunctor := ShrinkHoms.inverse 𝒬.obj ⋙ (quotientStackToBase G).toFunctor
       w := (Functor.assoc _ _ _).trans
         (congrArg (ShrinkHoms.inverse 𝒬.obj ⋙ ·) (quotientStackToBase G).w) }
-  let E : BasedCategory.Equivalence 𝒬 (BasedCategory.shrinkHoms.{u} 𝒬) := e.toBasedEquivalence
+  let E : CategoryTheory.BasedCategory.Equivalence 𝒬 (CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒬) := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)
   refine ⟨{
     stack := 𝒳ᵢ
     structureMorphism := Bicategory.InducedBicategory.mkHom
@@ -80,7 +82,7 @@ theorem nonempty_quotientStackModel {Y : AlgebraicSpaces B S hS}
 
 namespace StackDescentSystem
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
     (C : StackDescentSystem B S hS hZ I)
 
@@ -94,3 +96,4 @@ end StackDescentSystem
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

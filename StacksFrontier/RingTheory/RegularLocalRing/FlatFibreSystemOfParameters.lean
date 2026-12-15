@@ -61,9 +61,10 @@ the initial segment of the concatenation an initial segment of `rs.map φ`, and 
 homomorphism carries the product of a list to the product of its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -111,7 +112,7 @@ theorem ofList_append_eq_maximalIdeal {rs : List R} (hrs : Ideal.ofList rs = max
 /-- A regular local ring has a regular system of parameters, that is a list generating the
 maximal ideal whose length is the dimension. -/
 @[ega "0 17.1.6" "partial", sga "2 IV 5.3" "partial"]
-theorem _root_.IsRegularLocalRing.exists_ofList_eq_maximalIdeal (A : Type u) [CommRing A]
+theorem _root_.Stacks.IsRegularLocalRing.exists_ofList_eq_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] :
     ∃ as : List A, Ideal.ofList as = maximalIdeal A ∧
       (as.length : WithBot ℕ∞) = ringKrullDim A := by
@@ -132,7 +133,7 @@ theorem exists_isSystemOfParameters_append [IsNoetherianRing R] [IsNoetherianRin
     (hflat : Module.Flat R S) (hF : IsRegularLocalRing (ClosedFibre R S))
     {rs : List R} (hgen : Ideal.ofList rs = maximalIdeal R)
     (hdim : ringKrullDim R = rs.length) :
-    ∃ ts : List S, IsSystemOfParameters (rs.map (algebraMap R S) ++ ts) ∧
+    ∃ ts : List S, IsLocalRing.IsSystemOfParameters (rs.map (algebraMap R S) ++ ts) ∧
       Ideal.ofList (rs.map (algebraMap R S) ++ ts) = maximalIdeal S := by
   set q : S →+* ClosedFibre R S := Ideal.Quotient.mk ((maximalIdeal R).map (algebraMap R S))
   have hsurj : Function.Surjective q := Ideal.Quotient.mk_surjective
@@ -162,7 +163,7 @@ theorem exists_isSystemOfParameters_span_singleton_prod_take [IsNoetherianRing R
     [IsNoetherianRing S] (hflat : Module.Flat R S) (hF : IsRegularLocalRing (ClosedFibre R S))
     {rs : List R} (hgen : Ideal.ofList rs = maximalIdeal R) (hdim : ringKrullDim R = rs.length)
     {r : ℕ} (hr1 : 1 ≤ r) (hr : r ≤ rs.length) :
-    ∃ (ss : List S) (r' : ℕ), IsSystemOfParameters ss ∧ Ideal.ofList ss = maximalIdeal S ∧
+    ∃ (ss : List S) (r' : ℕ), IsLocalRing.IsSystemOfParameters ss ∧ Ideal.ofList ss = maximalIdeal S ∧
       1 ≤ r' ∧ r' ≤ ss.length ∧
       Ideal.span {(ss.take r').prod}
         = Ideal.map (algebraMap R S) (Ideal.span {(rs.take r).prod}) := by
@@ -174,3 +175,4 @@ theorem exists_isSystemOfParameters_span_singleton_prod_take [IsNoetherianRing R
 end ClosedFibre
 
 end
+end Stacks

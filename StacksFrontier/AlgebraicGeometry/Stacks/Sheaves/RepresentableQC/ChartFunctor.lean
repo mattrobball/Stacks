@@ -58,23 +58,25 @@ covers exactly when its image in `𝒳` does, and the inclusion is fully faithfu
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- The object of `𝒳` attached to an affine étale chart of `F` lies over an affine scheme. -/
 theorem isAffineObject_restrictionFunctor_obj (y : AffineEtale B S hS F) :
     IsAffineObject B S hS p ((restrictionFunctor B S hS F p e).obj y.obj) := by
-  change IsAffine (((restrictionFunctor B S hS F p e ⋙ p) ⋙ BigFppfOver.toScheme B S hS).obj
+  change AlgebraicGeometry.IsAffine (((restrictionFunctor B S hS F p e ⋙ p) ⋙ BigFppfOver.toScheme B S hS).obj
     y.obj)
   rw [restrictionFunctor_comp]
   exact y.property
@@ -123,7 +125,7 @@ equal. -/
 theorem affineEtaleInclusion_op_comp_affineStructureCommPresheaf :
     (affineEtaleInclusion B S hS F p e).op ⋙ affineStructureCommPresheaf B S hS p =
       affineEtaleChartRings B S hS F := by
-  change (affineEtaleInclusion B S hS F p e ⋙ AffineCategory.toScheme B S hS p).op ⋙ Scheme.Γ = _
+  change (affineEtaleInclusion B S hS F p e ⋙ AffineCategory.toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ = _
   rw [affineEtaleInclusion_comp_toScheme]
   rfl
 
@@ -140,7 +142,7 @@ instance affineEtaleInclusion_preservesPullbacks :
 
 section Continuity
 
-variable (hF : IsAlgebraicSpace B S hS F) (hp : p.IsFiberedInGroupoids)
+variable (hF : IsAlgebraicSpace B S hS F) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 include hF hp
 
 /-- The composite `F_{affine, étale} ⥤ F_{étale} ⥤ 𝒳` is continuous for the étale topologies. -/
@@ -218,7 +220,7 @@ theorem isSheaf_of_cartesian_affineEtaleChartRings
     (AffineEtale.topology B S hS F) ?_
   · intro U E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (AffineEtale.toScheme B S hS F))).mp hE
     exact faithfullyFlat_pi_affineEtaleChartRings B S hS F E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -230,3 +232,4 @@ theorem isSheaf_of_cartesian_affineEtaleChartRings
     exact ⟨E, hfin, hE, hle⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

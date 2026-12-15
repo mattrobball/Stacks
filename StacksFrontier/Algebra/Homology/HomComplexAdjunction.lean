@@ -43,11 +43,13 @@ additive and that `F` and `G` are additive, so that the Hom-set bijection
 `f ↦ unit ≫ G.map f` is additive.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CochainComplex.HomComplex
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v u u'
 
@@ -125,3 +127,4 @@ theorem homComplexIso_inv_apply (adj : F ⊣ G) (K : CochainComplex V ℤ) (L : 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

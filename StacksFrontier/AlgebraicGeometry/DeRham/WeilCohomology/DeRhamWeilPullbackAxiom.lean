@@ -60,16 +60,16 @@ variable {X Y : (SmoothProjectiveScheme k).FullSubcategory}
 
 /-- **`f^*c₁^{dR}(ℒ) = c₁^{dR}(f^*ℒ)`** on Picard classes, in `H^2_{dR}(X/k)` (Lemma 0FMD). -/
 theorem pullbackPiece_firstChernClassPiece (f : X ⟶ Y)
-    (c : ((toScheme k).obj Y).picardGroup) :
+    (c : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj Y))) :
     pullbackPiece f 2 (firstChernClassPiece Y c) =
       firstChernClassPiece X (Stacks.Picard.schemePullbackClassHom ((toScheme k).map f) c) := by
-  have h := Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom ((toScheme k).map f)
+  have h := AlgebraicGeometry.Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom ((toScheme k).map f)
     Y.obj.hom X.obj.hom (𝟙 _) (square_w f) c
   let eY := AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
     (algebras Y) (differential Y) 2
   let eX := AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
     (algebras X) (differential X) 2
-  let P := Scheme.Hom.deRhamCohomologyPullback ((toScheme k).map f) Y.obj.hom X.obj.hom (𝟙 _)
+  let P := AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback ((toScheme k).map f) Y.obj.hom X.obj.hom (𝟙 _)
     (square_w f) 2
   let z := AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (algebras Y)
     (differential Y) (Stacks.GluePicard.picardModelAddEquiv _ c)

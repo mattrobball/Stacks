@@ -113,10 +113,10 @@ variable (C : ChowSituation.{u}) {X X₁ X₂ : Scheme.{u}} (sX : X ⟶ C.S) [Lo
 omit [IsClosedImmersion i₂] in
 /-- `E₂ = E|_{X₂}` is perfect when `E` is. -/
 theorem isPerfect_restriction
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E) :
-    RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E) :
+    AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace)
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback i₂.toLRSHom.toShHom).obj E) :=
-  RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E perfect
+  AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E perfect
 
 omit [IsClosedImmersion i₁] [IsClosedImmersion i₂] in
 /-- If `E|_{X₁}` is zero, so is `E₂|_{X₁ ∩ X₂}` for `E₂ = E|_{X₂}`. -/
@@ -135,11 +135,11 @@ theorem exists_iso_single_restriction_intersection
     (hres : ∃ M : X₁.Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           i₁.toLRSHom.toShHom).obj E ≅ (DerivedCategory.singleFunctor X₁.Modules 0).obj M)) :
-    ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback i₂.toLRSHom.toShHom).obj
-            E) ≅ (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M) :=
+            E) ≅ (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M) :=
   exists_iso_single_derivedPullback_of_comp_eq _ _ _ _ pullback.condition.symm E hres
 
 /-- **Stacks 0F9I, for the classes `P_p`.** Let `X` be locally of finite type over `S`, let
@@ -154,7 +154,7 @@ where `P'_p(E₂) ∈ A^p(X₂ ⟶ X)` is the class of Stacks 0F9H
 Stacks 0EPK and `P_p(E)` is the class of Definition 0F9E (2). -/
 @[stacks 0F9I "the classes P'_p: i_{2,*} ∘ P'_p(E₂) = P_p(E) for E|_{X₁} zero"]
 theorem pushforward_localizedPowerSumOfClosedCover
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       i₁.toLRSHom.toShHom).obj E)) :
     canonicalBivariantProperPushforward C (i₂ ≫ sX) sX sX i₂ (𝟙 X) rfl (Category.id_comp sX)
@@ -190,7 +190,7 @@ Stacks 0EPK and `c_p(E)` is the class of Definition 0F9E (2). -/
 @[stacks 0F9I "the classes c'_p: i_{2,*} ∘ c'_p(E₂) = c_p(E) for E|_{X₁} finite locally free of \
 rank < p in degree 0"]
 theorem pushforward_localizedChernClassOfClosedCover
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hres : ∃ M : X₁.Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           i₁.toLRSHom.toShHom).obj E ≅ (DerivedCategory.singleFunctor X₁.Modules 0).obj M)) :

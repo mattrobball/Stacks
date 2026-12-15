@@ -42,7 +42,7 @@ terms of the chain.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Functor
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 

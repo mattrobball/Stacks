@@ -62,15 +62,17 @@ not the ring.
 * [Stacks Project, Tag 0GXF](https://stacks.math.columbia.edu/tag/0GXF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIK, item (1).** A Noetherian affine formal algebraic space is adic\*: its
 presenting ring is adic, and an ideal of definition of a Noetherian ring is finitely
@@ -151,3 +153,4 @@ theorem isCountablyIndexed_of_isWeaklyAdic {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

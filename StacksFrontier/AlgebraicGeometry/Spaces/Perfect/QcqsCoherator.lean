@@ -49,6 +49,7 @@ inputs:
 * [Stacks Project, Tag 08H0](https://stacks.math.columbia.edu/tag/08H0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -56,18 +57,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Stacks 0CR4 for an algebraic space given as an object of `AlgebraicSpaces`. -/
 theorem isLeftAdjoint_qcohDerivedProp_ι_of_qcqs
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hFqc : IsQuasiCompactSpace B S hS X.obj) (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     (qcohDerivedProp B S hS X).ι.IsLeftAdjoint := by
   have := qcohDerivedProp_isTriangulated B S hS X
@@ -79,10 +81,10 @@ theorem isLeftAdjoint_qcohDerivedProp_ι_of_qcqs
   let eHC : (modulePushforward B S hS (𝟙 X)).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       𝟭 (HomotopyCategory (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)) :=
     (Functor.leftUnitor _).symm ≪≫
-      Functor.isoWhiskerRight (Functor.mapHomotopyCategoryIdIso
+      Functor.isoWhiskerRight (CategoryTheory.Functor.mapHomotopyCategoryIdIso
         (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)).symm _ ≪≫
       Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ) ≪≫
-      Functor.mapHomotopyCategoryIdIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)
+      CategoryTheory.Functor.mapHomotopyCategoryIdIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)
   let e' : DerivedCategory.Qh ⋙ 𝟭 (DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) ≅
       (modulePushforward B S hS (𝟙 X)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh :=
@@ -112,8 +114,8 @@ The proof is the source's first one; see the module documentation.  The conclusi
 asserts. -/
 @[stacks 0CR4]
 theorem quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hFqc : IsQuasiCompactSpace B S hS F) (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F) :
     (qcohDerivedProp B S hS ⟨F, hF⟩).ι.IsLeftAdjoint :=
@@ -122,3 +124,4 @@ theorem quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

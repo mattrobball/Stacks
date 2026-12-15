@@ -55,6 +55,7 @@ No Stacks tag is attached: Step D is not itself a tag of the source.
 * [Stacks Project, Tag 05DX](https://stacks.math.columbia.edu/tag/05DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -62,6 +63,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **Absolute irreducibility of the model polynomial, part of Step D of Stacks Tag 0559.** Let
 `K` be a field, let `K̄` be a field extension of `K` and let `L` be a `K`-algebra with
@@ -102,3 +104,4 @@ theorem irreducible_map_of_isGeometricallyIntegral {K Kbar L : Type u} [Field K]
 end MvPolynomial
 
 end
+end Stacks

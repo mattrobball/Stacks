@@ -115,14 +115,16 @@ Finite presentation is carried across the model equivalence by
 * [Stacks Project, Tag 0218](https://stacks.math.columbia.edu/tag/0218)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 universe a b v u
 
@@ -139,10 +141,11 @@ theorem coversTop_punit {C : Type u} [Category.{v} C] {J : GrothendieckTopology 
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The objects of the equi-universe model of the small étale site whose image in the small
@@ -170,8 +173,8 @@ private theorem mem_affineObjects_inverse_obj_aux {U : SmallEtale B S hS F}
   have hiso : (smallEtaleModelEquivalence B S hS F).functor.obj
       ((smallEtaleModelEquivalence B S hS F).inverse.obj U) ≅ U :=
     (smallEtaleModelEquivalence B S hS F).counitIso.app U
-  have _ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) := hU
-  exact IsAffine.of_isIso
+  have _ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) := hU
+  exact AlgebraicGeometry.IsAffine.of_isIso
     (((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).mapIso hiso).hom)
 
 include hF
@@ -196,14 +199,14 @@ theorem SmallEtaleModel.exists_finite_affineObjects_isLocallySurjective
     ∃ (ι : Type u) (_ : Finite ι) (U : ι → SmallEtaleModel B S hS F),
       (∀ i, U i ∈ SmallEtaleModel.affineObjects B S hS F) ∧
         Sheaf.IsLocallySurjective (terminal.from
-          (∐ fun i => (Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).obj (U i))) := by
+          (∐ fun i => (CategoryTheory.Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).obj (U i))) := by
   obtain ⟨U, hUaff, hcov⟩ := SmallEtale.exists_affineObject_coversTop B S hS F hF hqc
   refine ⟨PUnit.{u + 1}, inferInstance,
     fun _ => (smallEtaleModelEquivalence B S hS F).inverse.obj U, fun _ => ?_, ?_⟩
   · exact mem_affineObjects_inverse_obj_aux B S hS F hUaff
-  · exact Sheaf.isLocallySurjective_terminal_from_sigma_sheafifiedYoneda _ _
-      (GrothendieckTopology.coversTop_punit
-        (GrothendieckTopology.coversTop_inverse_obj (smallEtaleModelEquivalence B S hS F) hcov))
+  · exact CategoryTheory.Sheaf.isLocallySurjective_terminal_from_sigma_sheafifiedYoneda _ _
+      (CategoryTheory.GrothendieckTopology.coversTop_punit
+        (CategoryTheory.GrothendieckTopology.coversTop_inverse_obj (smallEtaleModelEquivalence B S hS F) hcov))
 
 omit hF in
 /-- The image under the inverse of the model equivalence of an affine object of the small étale
@@ -238,9 +241,9 @@ theorem SmallEtaleModel.exists_finite_affine_hypercover_hom
   set f' : ∀ i, V' i ⟶ U := fun i => (smallEtaleModelEquivalence B S hS F).inverse.map (f i) ≫
     (smallEtaleModelEquivalence B S hS F).unitIso.inv.app U with hf'
   have hcov' : Sieve.ofArrows V' f' ∈ smallEtaleModelTopology B S hS F U :=
-    Sieve.ofArrows_inverse_mem (smallEtaleModelEquivalence B S hS F) f hcov
+    CategoryTheory.Sieve.ofArrows_inverse_mem (smallEtaleModelEquivalence B S hS F) f hcov
   have hle' : Sieve.ofArrows V' f' ≤ 𝒰.sieve₀ :=
-    Sieve.ofArrows_inverse_le (smallEtaleModelEquivalence B S hS F) f hle
+    CategoryTheory.Sieve.ofArrows_inverse_le (smallEtaleModelEquivalence B S hS F) f hle
   have hVaff' : ∀ i, V' i ∈ SmallEtaleModel.affineObjects B S hS F := fun i =>
     SmallEtaleModel.mem_affineObjects_inverse_obj B S hS F (hVaff i)
   have key : ∀ k : ι, ∃ (j : 𝒰.I₀) (h : V' k ⟶ 𝒰.X j), h ≫ 𝒰.f j = f' k := by
@@ -280,19 +283,19 @@ theorem SmallEtale.exists_affineObject_singleton_mem_precoverage (Q : SmallEtale
   set p₀ : W₀ ⟶ T := yoneda.preimage a with hp₀def
   have hp₀ : yoneda.map p₀ = a := yoneda.map_preimage a
   have haet' := presheaf_etale_of_isEtale B S hS haet
-  have hetale : Etale ((BigFppfOver.toScheme B S hS).map p₀) :=
+  have hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p₀) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) p₀).1 (by rw [hp₀]; exact haet')
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map p₀) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) p₀).1 (by rw [hp₀]; exact haet')
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p₀) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) p₀).1 (by rw [hp₀]; exact hasurj)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) p₀).1 (by rw [hp₀]; exact hasurj)
   refine ⟨⟨CostructuredArrow.mk (yoneda.map p₀ ≫ Q.obj.hom),
       etale_comp_of_scheme B S hS p₀ Q.obj.hom hetale Q.property⟩,
     ObjectProperty.homMk (CostructuredArrow.homMk p₀ rfl), hW₀aff, ?_⟩
   rw [SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_singleton]
   exact B.singleton_mem_etalePrecoverage _ hsurj hetale
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 omit hF in
 /-- **The product of two quasi-compact objects of the small étale site of a quasi-separated
@@ -334,17 +337,17 @@ theorem SmallEtaleModel.exists_finite_affineObjects_isLocallySurjective_prod
       (∀ i, V i ∈ SmallEtaleModel.affineObjects B S hS F) ∧
         Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
           Limits.prod.lift
-            ((Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).map (a i))
-            ((Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).map (b i))) := by
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).map (a i))
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (smallEtaleModelTopology B S hS F)).map (b i))) := by
   set e := smallEtaleModelEquivalence B S hS F with he
   have hcompU : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (e.functor.obj U))) :=
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (e.functor.obj U))) := hU
     inferInstance
   have hcompU' : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (e.functor.obj U'))) :=
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (e.functor.obj U'))) := hU'
     inferInstance
   set κ : e.functor.obj (U ⨯ U') ≅ e.functor.obj U ⨯ e.functor.obj U' :=
@@ -367,13 +370,13 @@ theorem SmallEtaleModel.exists_finite_affineObjects_isLocallySurjective_prod
   have hcov' : Sieve.ofArrows (fun _ : PUnit.{u + 1} => e.inverse.obj W)
       (fun _ => e.inverse.map p ≫ e.unitIso.inv.app (U ⨯ U')) ∈
       smallEtaleModelTopology B S hS F (U ⨯ U') :=
-    Sieve.ofArrows_inverse_mem e (fun _ : PUnit.{u + 1} => p) hcov
+    CategoryTheory.Sieve.ofArrows_inverse_mem e (fun _ : PUnit.{u + 1} => p) hcov
   set q : e.inverse.obj W ⟶ U ⨯ U' :=
     e.inverse.map p ≫ e.unitIso.inv.app (U ⨯ U') with hq
   refine ⟨PUnit.{u + 1}, inferInstance, fun _ => e.inverse.obj W,
     fun _ => q ≫ Limits.prod.fst, fun _ => q ≫ Limits.prod.snd,
     fun _ => SmallEtaleModel.mem_affineObjects_inverse_obj B S hS F hWaff, ?_⟩
-  exact Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_mem _ q hcov'
+  exact CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_mem _ q hcov'
 
 /-! ### Stacks 07U7 -/
 
@@ -387,8 +390,8 @@ theorem SmallEtaleModel.exists_set_isLocallySurjective_and_isQuasiCompact_prod_s
       (∀ H : Sheaf (smallEtaleModelTopology B S hS F) (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L) :=
-  Sheaf.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self
+        ∀ L ∈ T, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L) :=
+  CategoryTheory.Sheaf.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self
     (B := SmallEtaleModel.affineObjects B S hS F)
     (SmallEtaleModel.exists_finite_affineObjects_isLocallySurjective B S hS F hF hqc)
     (fun U hU 𝒰 h𝒰 =>
@@ -421,3 +424,4 @@ theorem preservesColimitsOfShape_coyoneda_of_isFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

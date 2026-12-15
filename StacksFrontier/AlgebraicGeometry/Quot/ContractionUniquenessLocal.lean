@@ -45,14 +45,16 @@ condition and descends (Stacks 040L, 02L4).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {X Y : Scheme.{u}}
+variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`𝒪_Y ≅ f_*𝒪_X` over a local base, from the special fibre.** Let `f : X ⟶ Y` be a proper
 morphism over `Spec Λ`, `Λ` local with closed point `s`, with `Y` universally closed over
@@ -61,8 +63,8 @@ of `f_s : X_s ⟶ Y_s` of dimension at most one. If `R¹f_{s,*}𝒪_{X_s} = 0` a
 `𝒪_{Y_s} ≅ f_{s,*}𝒪_{X_s}`, then `𝒪_Y ≅ f_*𝒪_X`. Stacks 0E7L gives the isomorphism on stalks
 near every point of `Y_s`, and every point of `Y` specializes into `Y_s`. -/
 theorem isIso_unitToPushforwardUnit_of_specialFibre_of_isLocalRing (f : X ⟶ Y)
-    (q : Y ⟶ Spec (.of Λ)) [LocallyOfFinitePresentation (f ≫ q)] [LocallyOfFinitePresentation q]
-    [IsProper f] [UniversallyClosed q]
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ q)] [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.UniversallyClosed q]
     (hflat : ∀ x : X, (f ≫ q) x = IsLocalRing.closedPoint Λ →
       IsFlatAt (f ≫ q).toLRSHom.toShHom x)
     (hdim : ∀ y : q.fiber (IsLocalRing.closedPoint Λ),
@@ -94,22 +96,22 @@ theorem isIso_unitToPushforwardUnit_of_specialFibre_of_isLocalRing (f : X ⟶ Y)
 every open `U` the isomorphism `𝒪_Y ⟶ f_*𝒪_X` is the ring map `f.app U`, which is therefore
 injective, so the kernel ideal sheaf of `f` vanishes. -/
 theorem isSchemeTheoreticallyDominant_of_isIso_unitToPushforwardUnit (f : X ⟶ Y)
-    [QuasiCompact f] [IsIso (Scheme.Modules.unitToPushforwardUnit f)] :
-    IsSchemeTheoreticallyDominant f := by
-  refine ⟨Scheme.IdealSheafData.ext (funext fun U => ?_)⟩
-  rw [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply,
+    [AlgebraicGeometry.QuasiCompact f] [IsIso (Scheme.Modules.unitToPushforwardUnit f)] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant f := by
+  refine ⟨AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun U => ?_)⟩
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply,
     RingHom.ker_eq_bot_iff_eq_zero]
   intro a ha
   exact (ConcreteCategory.bijective_of_isIso
-    (((Scheme.Modules.toPresheaf Y).map (Scheme.Modules.unitToPushforwardUnit f)).app
+    (((AlgebraicGeometry.Scheme.Modules.toPresheaf Y).map (Scheme.Modules.unitToPushforwardUnit f)).app
       (Opposite.op U.val))).1
     ((Scheme.Hom.app_unitToPushforwardObjUnit f U.val a).trans (ha.trans (map_zero _).symm))
 
 /-- **`f` is scheme-theoretically dominant over a local base, from the special fibre**, under the
 hypotheses of `AlgebraicGeometry.isIso_unitToPushforwardUnit_of_specialFibre_of_isLocalRing`. -/
 theorem isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing (f : X ⟶ Y)
-    (q : Y ⟶ Spec (.of Λ)) [LocallyOfFinitePresentation (f ≫ q)] [LocallyOfFinitePresentation q]
-    [IsProper f] [UniversallyClosed q]
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ q)] [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.UniversallyClosed q]
     (hflat : ∀ x : X, (f ≫ q) x = IsLocalRing.closedPoint Λ →
       IsFlatAt (f ≫ q).toLRSHom.toShHom x)
     (hdim : ∀ y : q.fiber (IsLocalRing.closedPoint Λ),
@@ -119,7 +121,7 @@ theorem isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing (f : X ⟶ 
       (pullback.snd f (q.fiberι (IsLocalRing.closedPoint Λ)))))
     (hiso : IsIso (Scheme.Modules.unitToPushforwardUnit
       (pullback.snd f (q.fiberι (IsLocalRing.closedPoint Λ))))) :
-    IsSchemeTheoreticallyDominant f :=
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant f :=
   have := isIso_unitToPushforwardUnit_of_specialFibre_of_isLocalRing f q hflat hdim hR hiso
   isSchemeTheoreticallyDominant_of_isIso_unitToPushforwardUnit f
 
@@ -129,22 +131,22 @@ morphism are equal.** Let `u v : W ⟶ Y` be morphisms over `T` with `Y ⟶ T` s
 a closed subscheme of `W` (the base change of the diagonal of `Y ⟶ T`) through which `d` factors,
 so its ideal sheaf lies in the kernel of `d`, which vanishes: it is all of `W`. -/
 @[sga "3 IX 4.1" "partial"]
-theorem eq_of_comp_eq_of_isSchemeTheoreticallyDominant {D W Y T : Scheme.{u}} (b : Y ⟶ T)
-    [IsSeparated b] {u v : W ⟶ Y} (huv : u ≫ b = v ≫ b) (d : D ⟶ W)
-    [IsSchemeTheoreticallyDominant d] (hd : d ≫ u = d ≫ v) : u = v := by
-  let g : W ⟶ pullback b b := pullback.lift u v huv
+theorem eq_of_comp_eq_of_isSchemeTheoreticallyDominant {D W Y T : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ T)
+    [AlgebraicGeometry.IsSeparated b] {u v : W ⟶ Y} (huv : u ≫ b = v ≫ b) (d : D ⟶ W)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant d] (hd : d ≫ u = d ≫ v) : u = v := by
+  let g : W ⟶ Limits.pullback b b := pullback.lift u v huv
   let e := pullback.snd (pullback.diagonal b) g
-  let d' : D ⟶ pullback (pullback.diagonal b) g :=
+  let d' : D ⟶ Limits.pullback (pullback.diagonal b) g :=
     pullback.lift (d ≫ u) d (pullback.hom_ext
       (by rw [Category.assoc, pullback.diagonal_fst, Category.comp_id, Category.assoc,
         pullback.lift_fst])
       (by rw [Category.assoc, pullback.diagonal_snd, Category.comp_id, Category.assoc,
         pullback.lift_snd, hd]))
   have hke : e.ker = ⊥ := by
-    have h := Scheme.Hom.le_ker_comp d' e
+    have h := AlgebraicGeometry.Scheme.Hom.le_ker_comp d' e
     rw [pullback.lift_snd, d.ker_eq_bot] at h
     exact le_bot_iff.1 h
-  have : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.2 hke
+  have : IsIso e := AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.2 hke
   have hc := pullback.condition (f := pullback.diagonal b) (g := g)
   have h1 : pullback.fst (pullback.diagonal b) g = e ≫ u := by
     have := congrArg (· ≫ pullback.fst b b) hc
@@ -165,11 +167,11 @@ is the base change of a morphism `ψ : Y₁ ⟶ Y₂` over `S`, and then `c₁ �
 The descent condition of Stacks 040L holds because the two pullbacks of `ψ₀` to
 `Y₁,T ×_{Y₁} Y₁,T` agree after the base change of `c₁` to it, which is scheme-theoretically
 dominant (flat base change), and `Y₂` is separated. -/
-theorem exists_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : Scheme.{u}} (π : T ⟶ S)
-    [Flat π] [Surjective π] [QuasiCompact π] {fX : X ⟶ S} {fY₁ : Y₁ ⟶ S} {fY₂ : Y₂ ⟶ S}
-    [IsSeparated fY₂] (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) [IsSchemeTheoreticallyDominant c₁]
-    [QuasiCompact c₁] (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    (ψ₀ : pullback fY₁ π ⟶ pullback fY₂ π)
+theorem exists_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (π : T ⟶ S)
+    [AlgebraicGeometry.Flat π] [AlgebraicGeometry.Surjective π] [AlgebraicGeometry.QuasiCompact π] {fX : X ⟶ S} {fY₁ : Y₁ ⟶ S} {fY₂ : Y₂ ⟶ S}
+    [AlgebraicGeometry.IsSeparated fY₂] (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) [AlgebraicGeometry.IsSchemeTheoreticallyDominant c₁]
+    [AlgebraicGeometry.QuasiCompact c₁] (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
+    (ψ₀ : Limits.pullback fY₁ π ⟶ Limits.pullback fY₂ π)
     (hover : ψ₀ ≫ pullback.snd fY₂ π = pullback.snd fY₁ π)
     (hψ₀ : pullback.map fX π fY₁ π c₁ (𝟙 T) (𝟙 S) (by simp [hc₁]) (by simp) ≫ ψ₀ =
       pullback.map fX π fY₂ π c₂ (𝟙 T) (𝟙 S) (by simp [hc₂]) (by simp)) :
@@ -179,12 +181,12 @@ theorem exists_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : Scheme.{
   set m₂ := pullback.map fX π fY₂ π c₂ (𝟙 T) (𝟙 S) (by simp [hc₂]) (by simp)
   have hψ : m₁ ≫ ψ₀ ≫ pullback.fst fY₂ π = m₂ ≫ pullback.fst fY₂ π := by
     rw [← Category.assoc, hψ₀]
-  have hb : ∀ {A : Scheme.{u}} (j : A ⟶ pullback fY₁ π),
+  have hb : ∀ {A : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Limits.pullback fY₁ π),
       (j ≫ ψ₀ ≫ pullback.fst fY₂ π) ≫ fY₂ = (j ≫ pullback.fst fY₁ π) ≫ fY₁ := by
     intro A j
     simp only [Category.assoc]
     rw [pullback.condition (f := fY₂), reassoc_of% hover, ← pullback.condition]
-  have key : ∀ {Z : Scheme.{u}} (g : Z ⟶ Y₁) (j : Z ⟶ pullback fY₁ π),
+  have key : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y₁) (j : Z ⟶ Limits.pullback fY₁ π),
       j ≫ pullback.fst fY₁ π = g →
       pullback.snd c₁ g ≫ j ≫ ψ₀ ≫ pullback.fst fY₂ π = pullback.fst c₁ g ≫ c₂ := by
     intro Z g j hj
@@ -224,11 +226,11 @@ descends to an isomorphism.** Under the hypotheses of
 `AlgebraicGeometry.exists_desc_of_isSchemeTheoreticallyDominant`, if `ψ₀` is an isomorphism, so is
 the descended morphism `ψ : Y₁ ⟶ Y₂`: its base change along the surjective flat quasi-compact
 `π` is `ψ₀`, and isomorphisms descend along such morphisms (Stacks 02L4). -/
-theorem exists_iso_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : Scheme.{u}}
-    (π : T ⟶ S) [Flat π] [Surjective π] [QuasiCompact π] {fX : X ⟶ S} {fY₁ : Y₁ ⟶ S}
-    {fY₂ : Y₂ ⟶ S} [IsSeparated fY₂] (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX)
-    [IsSchemeTheoreticallyDominant c₁] [QuasiCompact c₁] (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    (ψ₀ : pullback fY₁ π ≅ pullback fY₂ π)
+theorem exists_iso_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}}
+    (π : T ⟶ S) [AlgebraicGeometry.Flat π] [AlgebraicGeometry.Surjective π] [AlgebraicGeometry.QuasiCompact π] {fX : X ⟶ S} {fY₁ : Y₁ ⟶ S}
+    {fY₂ : Y₂ ⟶ S} [AlgebraicGeometry.IsSeparated fY₂] (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant c₁] [AlgebraicGeometry.QuasiCompact c₁] (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
+    (ψ₀ : Limits.pullback fY₁ π ≅ Limits.pullback fY₂ π)
     (hover : ψ₀.hom ≫ pullback.snd fY₂ π = pullback.snd fY₁ π)
     (hψ₀ : pullback.map fX π fY₁ π c₁ (𝟙 T) (𝟙 S) (by simp [hc₁]) (by simp) ≫ ψ₀.hom =
       pullback.map fX π fY₂ π c₂ (𝟙 T) (𝟙 S) (by simp [hc₂]) (by simp)) :
@@ -241,12 +243,13 @@ theorem exists_iso_desc_of_isSchemeTheoreticallyDominant {S T X Y₁ Y₂ : Sche
     exact (IsPullback.of_hasPullback fY₁ π).flip
   have hpb : IsPullback ψ₀.hom (pullback.fst fY₁ π) (pullback.fst fY₂ π) ψ :=
     IsPullback.of_right hs hψ₂.symm (IsPullback.of_hasPullback fY₂ π).flip
-  have hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u})
+  have hQ : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (pullback.fst fY₂ π) := ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
-  have hiso : MorphismProperty.isomorphisms Scheme.{u} ψ :=
+  have hiso : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u} ψ :=
     MorphismProperty.of_isPullback_of_descendsAlong hpb hQ
       (show IsIso ψ₀.hom from inferInstance)
   have : IsIso ψ := hiso
   exact ⟨asIso ψ, hψ₁, hψ₂, hψ₃⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -262,12 +262,12 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-attribute [local irreducible] modulePullback modulePullbackCompIso
-  representedModuleObjPullbackIso
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.modulePullback Stacks.AlgebraicGeometry.Space.modulePullbackCompIso
+  Stacks.AlgebraicGeometry.Space.representedModuleObjPullbackIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {R V : BigFppfOver B S hS} (j : R ⟶ V)
-    [hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {R V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : R ⟶ V)
+    [hj : AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
 
 /-- **The comparison of [Stacks Project, Tag 04G2] (1), respelled as the transport of the
 inverse image at the ideal sheaf.**  The module which the Zariski conormal sheaf of a represented
@@ -279,65 +279,65 @@ It is the inverse of `AlgebraicGeometry.Space.representedAssociatedModulePullbac
 `AlgebraicGeometry.Space.representedAssociatedModuleIdealSheafIso`; that it is the registered
 comparison of part (1) is
 `AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom_comp`. -/
-noncomputable def representedConormalDefiningIdealIso :
-    (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
           (Stacks.ClosedImmersion.conormalSheaf
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
-      (modulePullback B S hS (representedSpaceMap B S hS j)).obj
-        (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-          (closedSubspaceRange B S hS j hj)).toSheafOfModules :=
-  (representedAssociatedModulePullbackIso B S hS j
-      (relativelyRepresentable_yoneda_map B S hS j)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).obj
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+          (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj)).toSheafOfModules :=
+  (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
       (Stacks.ClosedImmersion.idealSheaf
-        ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).symm ≪≫
-    (modulePullback B S hS (representedSpaceMap B S hS j)).mapIso
-      (representedAssociatedModuleIdealSheafIso B S hS V j hj)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).symm ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).mapIso
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleIdealSheafIso B S hS V j hj)
 
 /-- The two factors of `AlgebraicGeometry.Space.representedConormalDefiningIdealIso`, with the
 second written out.  True by `rfl`; it is a declaration of its own so that the generic bridge
 lemma receives it verbatim. -/
-theorem representedConormalDefiningIdealIso_inv :
-    (representedConormalDefiningIdealIso B S hS j).inv =
-      (modulePullback B S hS (representedSpaceMap B S hS j)).map
-          ((representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
-              (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-                (closedSubspaceRange B S hS j hj))
-              (isQuasicoherentOnSite_definingIdealSheaf B S hS
-                ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-                (closedSubspaceRange B S hS j hj))).inv ≫
-            (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                  ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
-                (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom)) ≫
-        (representedAssociatedModulePullbackIso B S hS j
-          (relativelyRepresentable_yoneda_map B S hS j)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso_inv :
+    (Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso B S hS j).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+          ((Stacks.AlgebraicGeometry.Space.representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
+              (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+                (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj))
+              (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdealSheaf B S hS
+                ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+                (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj))).inv ≫
+            (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).functor.map
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property).map
+                (Stacks.AlgebraicGeometry.Space.chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
           (Stacks.ClosedImmersion.idealSheaf
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).hom :=
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).hom :=
   rfl
 
 /-- The forward map of the registered comparison of part (1), written out.  True by `rfl`; the
 local `irreducible` attributes are what make it so — see the implementation notes. -/
-theorem representedDefiningIdealPullbackConormalSheafIso_hom :
-    (representedDefiningIdealPullbackConormalSheafIso B S hS j).hom =
-      (modulePullback B S hS (representedSpaceMap B S hS j)).map
-          (representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
-            (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-              (closedSubspaceRange B S hS j hj))
-            (isQuasicoherentOnSite_definingIdealSheaf B S hS
-              ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-              (closedSubspaceRange B S hS j hj))).inv ≫
-        (representedAssociatedModulePullbackIso B S hS j
-            (relativelyRepresentable_yoneda_map B S hS j)
-            (selfChartZariskiDefiningIdeal B S hS j)).hom ≫
-          (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom :
+    (Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso B S hS j).hom =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+          (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
+            (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+              (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj))
+            (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_definingIdealSheaf B S hS
+              ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+              (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj))).inv ≫
+        (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
+            (Stacks.AlgebraicGeometry.Space.selfChartZariskiDefiningIdeal B S hS j)).hom ≫
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               ((Scheme.Modules.pullback (B.inclusion.map j.left)).map
-                  (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom ≫
+                  (Stacks.AlgebraicGeometry.Space.chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom ≫
                 (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
-                  ((BigFppfOver.toScheme B S hS).map j)).inv)) :=
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).inv)) :=
   rfl
 
 /-- **The respelling is the registered comparison of [Stacks Project, Tag 04G2] (1).**  The
@@ -350,29 +350,29 @@ The two differ by the position of the identification
 of the defining ideal sheaf with `Stacks.ClosedImmersion.idealSheaf`: the registered comparison
 takes it after the transport and the respelling takes it before, and the naturality of the
 transport in the module moves it across. -/
-theorem representedDefiningIdealPullbackConormalSheafIso_hom_comp :
-    (representedDefiningIdealPullbackConormalSheafIso B S hS j).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom_comp :
+    (Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso B S hS j).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
-              ((BigFppfOver.toScheme B S hS).map j)).hom) =
-      (representedConormalDefiningIdealIso B S hS j).inv :=
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).hom) =
+      (Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso B S hS j).inv :=
   Stacks.CategoryTheory.transport_bridge_eq
-    (modulePullback B S hS (representedSpaceMap B S hS j))
-    (representedDefiningIdealPullbackConormalSheafIso_hom B S hS j)
-    (representedConormalDefiningIdealIso_inv B S hS j)
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j))
+    (Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom B S hS j)
+    (Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso_inv B S hS j)
     (Stacks.CategoryTheory.map_map_comp_inv_comp_map_map_hom
-      (representedSmallEtaleModuleEquivalence B S hS R).functor
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj R) R.left.property)
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property)
       ((Scheme.Modules.pullback (B.inclusion.map j.left)).map
-        (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom)
+        (Stacks.AlgebraicGeometry.Space.chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom)
       (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
-        ((BigFppfOver.toScheme B S hS).map j)))
-    (representedAssociatedModulePullbackIso_naturality B S hS j
-      (relativelyRepresentable_yoneda_map B S hS j)
-      (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom).symm
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)))
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso_naturality B S hS j
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
+      (Stacks.AlgebraicGeometry.Space.chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).hom).symm
 
 /-- **Stacks 04G2 (1) itself, read against the ringed-space presentation of the conormal
 sheaf.**  The registered comparison
@@ -383,81 +383,81 @@ the closed subspace followed by the inverse of
 
 This is `AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom_comp` with
 the first, transparent factor of the registered comparison carried along. -/
-theorem conormalModuleRepresentedIso_hom_comp :
-    (conormalModuleClosedSubspaceRangeIso B S hS j).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalModuleRepresentedIso_hom_comp :
+    (Stacks.AlgebraicGeometry.Space.conormalModuleClosedSubspaceRangeIso B S hS j).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
-              ((BigFppfOver.toScheme B S hS).map j)).hom) =
-      (modulePullbackRepresentedSpaceMapIso B S hS j).hom ≫
-        (representedConormalDefiningIdealIso B S hS j).inv :=
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).hom) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedSpaceMapIso B S hS j).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso B S hS j).inv :=
   (Category.assoc _ _ _).trans
-    (congrArg (fun t => (modulePullbackRepresentedSpaceMapIso B S hS j).hom ≫ t)
-      (representedDefiningIdealPullbackConormalSheafIso_hom_comp B S hS j))
+    (congrArg (fun t => (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedSpaceMapIso B S hS j).hom ≫ t)
+      (Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso_hom_comp B S hS j))
 
 /-- Ψ at the kernel-ideal-power spelling, which is the spelling the canonical map of a square
 uses. -/
-noncomputable def representedConormalKernelIdealZPowIso :
-    (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
           (Stacks.ClosedImmersion.conormalSheaf
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
-      (modulePullback B S hS (representedSpaceMap B S hS j)).obj
-        (kernelIdealSheafZPow B S hS (representedSpaceMap B S hS j) 1).toSheafOfModules :=
-  (representedAssociatedModulePullbackIso B S hS j
-      (relativelyRepresentable_yoneda_map B S hS j)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).obj
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j) 1).toSheafOfModules :=
+  (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
       (Stacks.ClosedImmersion.idealSheaf
-        ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).symm ≪≫
-    (modulePullback B S hS (representedSpaceMap B S hS j)).mapIso
-      (representedAssociatedModuleKernelIdealZPowIso B S hS j hj)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).symm ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).mapIso
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleKernelIdealZPowIso B S hS j hj)
 
 /-- The two factors of `AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso`. -/
-theorem representedConormalKernelIdealZPowIso_hom :
-    (representedConormalKernelIdealZPowIso B S hS j).hom =
-      (representedAssociatedModulePullbackIso B S hS j
-          (relativelyRepresentable_yoneda_map B S hS j)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso_hom :
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j).hom =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
           (Stacks.ClosedImmersion.idealSheaf
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).inv ≫
-        (modulePullback B S hS (representedSpaceMap B S hS j)).map
-          (representedAssociatedModuleKernelIdealZPowIso B S hS j hj).hom :=
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).inv ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+          (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleKernelIdealZPowIso B S hS j hj).hom :=
   rfl
 
 omit hj in
 /-- The schemes-side conormal map of a square is the ringed-space square comparison followed by
 the pullback of the map of ideal sheaves. -/
-theorem conormalSheafMap_eq {R' V' : BigFppfOver B S hS} (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
-    (comm : ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom ≫
-          ((BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom =
-        ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom ≫
-          ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSheafMap_eq {R' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
+    (comm : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom ≫
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom =
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom ≫
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) :
     Stacks.ClosedImmersion.conormalSheafMap comm =
       (Stacks.ClosedImmersion.pullbackCompIso comm
           (Stacks.ClosedImmersion.idealSheaf
-            ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
-        (RingedSpaceModuleAdjunction.modulePullback
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullback
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom).map
           (Stacks.ClosedImmersion.idealSheafMap comm) :=
   rfl
 
 /-- The two spellings of the part-(1) comparison differ by the equality of sheaves of ideals
 `AlgebraicGeometry.Space.kernelIdealSheafZPow_one_representedSpaceMap`. -/
-theorem representedConormalKernelIdealZPowIso_hom_eq :
-    (representedConormalKernelIdealZPowIso B S hS j).hom =
-      (representedConormalDefiningIdealIso B S hS j).hom ≫
-        (modulePullback B S hS (representedSpaceMap B S hS j)).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso_hom_eq :
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j).hom =
+      (Stacks.AlgebraicGeometry.Space.representedConormalDefiningIdealIso B S hS j).hom ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
           (eqToHom (congrArg
-            (fun N : (SheafOfModules.unit (structureRingSheaf B S hS
-                ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)).Submodule => N.toSheafOfModules)
-            (kernelIdealSheafZPow_one_representedSpaceMap B S hS j hj).symm)) :=
+            (fun N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS
+                ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩)).Submodule => N.toSheafOfModules)
+            (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow_one_representedSpaceMap B S hS j hj).symm)) :=
   Stacks.CategoryTheory.comp_map_eq_comp_map_comp_map
-    (modulePullback B S hS (representedSpaceMap B S hS j)) _ _ rfl _
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)) _ _ rfl _
 
 section Square
 
-variable {R' V' : BigFppfOver B S hS} (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
-    [hj' : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j')]
+variable {R' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
+    [hj' : AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')]
 
 /-- **The naturality of the comparison of [Stacks Project, Tag 04G2] (1) in the closed
 immersion.**
@@ -476,113 +476,113 @@ inverse image, read at `Stacks.ClosedImmersion.idealSheaf` of `j'`.  It is a sin
 between existing morphisms, and it is part (2) of [Stacks Project, Tag 04G2]'s one remaining
 obligation; see the section "What the naturality assumes, and what that assumption is" of
 the module documentation. -/
-theorem conormalSheafMap_representedConormalKernelIdealZPowIso (hsq : j ≫ a = b ≫ j')
-    (hΞ : (modulePullback B S hS (representedSpaceMap B S hS b)).map
-            (representedAssociatedModulePullbackIso B S hS j'
-              (relativelyRepresentable_yoneda_map B S hS j')
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSheafMap_representedConormalKernelIdealZPowIso (hsq : j ≫ a = b ≫ j')
+    (hΞ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)).map
+            (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j'
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j')
               (Stacks.ClosedImmersion.idealSheaf
-                ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).inv ≫
-          (squarePullbackCompIso B S hS (representedSpaceMap B S hS j)
-              (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-              (representedSpaceMap B S hS a)
-              (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)).hom.app
-            ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                  ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).inv ≫
+          (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)).hom.app
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V').functor.obj
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
                 (Stacks.ClosedImmersion.idealSheaf
-                  ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
-        (representedAssociatedModulePullbackIso B S hS b
-              (relativelyRepresentable_yoneda_map B S hS b)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
+        (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS b
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b)
               (Stacks.ClosedImmersion.conormalSheaf
-                ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
-          (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                  ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
                 (Stacks.ClosedImmersion.pullbackCompIso
-                    (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
-                    (j := ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
-                    (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-                    (k := ((BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
-                    (toShHom_square_of_comp_eq B S hS j j' b a hsq)
+                    (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
+                    (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
+                    (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+                    (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
+                    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq)
                     (Stacks.ClosedImmersion.idealSheaf
-                      ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom) ≫
-            (representedAssociatedModulePullbackIso B S hS j
-                (relativelyRepresentable_yoneda_map B S hS j)
+                      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom) ≫
+            (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS j
+                (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
                 ((Scheme.Modules.pullback (B.inclusion.map a.left)).obj
                   (Stacks.ClosedImmersion.idealSheaf
-                    ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))).inv ≫
-              (modulePullback B S hS (representedSpaceMap B S hS j)).map
-                (representedAssociatedModulePullbackIso B S hS a
-                  (relativelyRepresentable_yoneda_map B S hS a)
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))).inv ≫
+              (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+                (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS a
+                  (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS a)
                   (Stacks.ClosedImmersion.idealSheaf
-                    ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).inv) :
-    (modulePullback B S hS (representedSpaceMap B S hS b)).map
-          (representedConormalKernelIdealZPowIso B S hS j').hom ≫
-        (squarePullbackCompIso B S hS (representedSpaceMap B S hS j)
-            (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-            (representedSpaceMap B S hS a)
-            (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)).hom.app
-          (kernelIdealSheafZPow B S hS (representedSpaceMap B S hS j') 1).toSheafOfModules ≫
-          (modulePullback B S hS (representedSpaceMap B S hS j)).map
-            (kernelIdealSquareMap B S hS (representedSpaceMap B S hS j)
-              (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-              (representedSpaceMap B S hS a)
-              (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1) =
-      (representedAssociatedModulePullbackIso B S hS b
-            (relativelyRepresentable_yoneda_map B S hS b)
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).inv) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)).map
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j').hom ≫
+        (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)).hom.app
+          (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') 1).toSheafOfModules ≫
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+            (Stacks.AlgebraicGeometry.Space.kernelIdealSquareMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1) =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS b
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b)
             (Stacks.ClosedImmersion.conormalSheaf
-              ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               (Stacks.ClosedImmersion.conormalSheafMap
-                (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
-                (j := ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
-                (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-                (k := ((BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
-                (toShHom_square_of_comp_eq B S hS j j' b a hsq))) ≫
-          (representedConormalKernelIdealZPowIso B S hS j).hom :=
+                (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
+                (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
+                (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+                (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
+                (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq))) ≫
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j).hom :=
   Stacks.CategoryTheory.square_conormal_eq
     (Stacks.CategoryTheory.map_eq_map_comp_map
-      (modulePullback B S hS (representedSpaceMap B S hS b)) _ _
-      (representedConormalKernelIdealZPowIso_hom B S hS j'))
-    (squarePullbackCompIso_hom_app_naturality_comp B S hS (representedSpaceMap B S hS j)
-      (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-      (representedSpaceMap B S hS a)
-      (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)
-      (representedAssociatedModuleKernelIdealZPowIso B S hS j' hj').hom
-      ((modulePullback B S hS (representedSpaceMap B S hS j)).map
-        (kernelIdealSquareMap B S hS (representedSpaceMap B S hS j)
-          (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-          (representedSpaceMap B S hS a)
-          (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1)))
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)) _ _
+      (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso_hom B S hS j'))
+    (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso_hom_app_naturality_comp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleKernelIdealZPowIso B S hS j' hj').hom
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).map
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSquareMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1)))
     hΞ
     (Stacks.CategoryTheory.map_comp₃_eq_map_comp₂_of
-      (modulePullback B S hS (representedSpaceMap B S hS j)) _ _ _ _ _
-      (kernelIdealSquareMap_representedAssociatedModuleKernelIdealZPowIso B S hS j j' b a hj hj'
-        (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)
-        (toShHom_square_of_comp_eq B S hS j j' b a hsq)))
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)) _ _ _ _ _
+      (Stacks.AlgebraicGeometry.Space.kernelIdealSquareMap_representedAssociatedModuleKernelIdealZPowIso B S hS j j' b a hj hj'
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)
+        (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq)))
     (Stacks.CategoryTheory.map_inv_comp_map_hom
-      (modulePullback B S hS (representedSpaceMap B S hS j))
-      (representedAssociatedModulePullbackIso B S hS a
-        (relativelyRepresentable_yoneda_map B S hS a)
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j))
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS a
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS a)
         (Stacks.ClosedImmersion.idealSheaf
-          ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))
     (Stacks.CategoryTheory.inv_comp_eq_comp_inv_of _ _ _ _
-      (representedAssociatedModulePullbackIso_naturality B S hS j
-        (relativelyRepresentable_yoneda_map B S hS j)
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso_naturality B S hS j
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS j)
         (Stacks.ClosedImmersion.idealSheafMap
-          (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
-          (j := ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
-          (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-          (k := ((BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
-          (toShHom_square_of_comp_eq B S hS j j' b a hsq))))
-    (representedConormalKernelIdealZPowIso_hom B S hS j)
+          (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
+          (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
+          (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+          (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
+          (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq))))
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso_hom B S hS j)
     (Stacks.CategoryTheory.map_map_comp_eq_of
-      (representedSmallEtaleModuleEquivalence B S hS R).functor
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj R) R.left.property) _ _
-      (conormalSheafMap_eq B S hS j j' b a (toShHom_square_of_comp_eq B S hS j j' b a hsq)))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property) _ _
+      (Stacks.AlgebraicGeometry.Space.conormalSheafMap_eq B S hS j j' b a (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq)))
 
 end Square
 

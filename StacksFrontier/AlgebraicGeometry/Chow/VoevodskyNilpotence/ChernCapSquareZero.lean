@@ -97,7 +97,7 @@ topological dimension at most one — a curve — and for an invertible `𝒪_X`
 for every Chow class `z` of every test scheme `u : T ⟶ X` locally of finite type. No bound is
 placed on the dimension of `T`. -/
 theorem invCap_capOnChow_capOnChow_eq_zero_of_topologicalKrullDim_le_one {X : Scheme.{u}}
-    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
@@ -118,7 +118,7 @@ Noetherian `X` of topological dimension at most one carrying an ample invertible
 test scheme `u : T ⟶ X` locally of finite type, the shift operator of `u^*ℒ` squares to zero in
 `AddMonoid.End` of the graded product of the Chow groups of `T`. -/
 theorem firstChernShift_mul_self_eq_zero_of_topologicalKrullDim_le_one {X : Scheme.{u}}
-    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]

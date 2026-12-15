@@ -68,7 +68,7 @@ end General
 section Trace
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {n : ℕ} (hn : IsUnit (n : k))
 
 /-- **The trace map `H²(X, μ_n) ≅ ℤ/n` of a smooth proper curve** over an algebraically closed
 field, `n` invertible in the field: the Kummer isomorphism `H²(X, μ_n) ≅ Pic(X)/n` followed by
@@ -86,7 +86,7 @@ theorem neZero_of_isUnit : n ≠ 0 := by
   simp at hn
 
 include f hn in
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] in
 /-- A natural number invertible in `k` is invertible in the global sections of a `k`-scheme. -/
 theorem isUnit_globalSections : IsUnit ((n : ℕ) : Γ(X, ⊤)) :=
   isUnit_natCast_globalSections X n f hn
@@ -97,7 +97,7 @@ theorem smoothProperCurveTrace_kummerδ
     (x : Sheaf.H.{u + 1, u + 1} (multiplicativeSheaf.{u, u + 1} X) 1) :
     smoothProperCurveTrace f hn
         (kummerδ.{u + 1, u, u + 1} X (neZero_of_isUnit hn) (isUnit_globalSections f hn) 1 x) =
-      (Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+      (Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
         (etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} X x) : ZMod n) := by
   unfold smoothProperCurveTrace curveTrace h2RootsOfUnityAddEquivPicardQuotient_of_smoothCurve
   rw [AddEquiv.trans_apply, h2RootsOfUnityAddEquivPicardQuotient_kummerδ,
@@ -108,8 +108,8 @@ end Trace
 section Pullback
 
 variable {k k' : Type u} [Field k] [IsAlgClosed k] [Field k'] [IsAlgClosed k'] {X Y : Scheme.{u}}
-  (fX : X ⟶ Spec (.of k)) [IsCurve k fX] [Smooth fX] [IsProper fX]
-  (fY : Y ⟶ Spec (.of k')) [IsCurve k' fY] [Smooth fY] [IsProper fY] {n : ℕ}
+  (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX] [Smooth fX] [IsProper fX]
+  (fY : Y ⟶ Spec (.of k')) [AlgebraicGeometry.IsCurve k' fY] [Smooth fY] [IsProper fY] {n : ℕ}
   (hnX : IsUnit (n : k)) (hnY : IsUnit (n : k'))
 
 /-- **The trace under pullback.** For a morphism `π : X ⟶ Y` of smooth proper curves over
@@ -117,9 +117,9 @@ algebraically closed fields whose pullback on line bundles multiplies degrees by
 `tr_X(π^* y) = c · tr_Y(y)` for `y ∈ H²(Y, μ_n)`. -/
 theorem smoothProperCurveTrace_rootsOfUnityPullbackMap (π : X ⟶ Y) (c : ℤ)
     (hdeg : ∀ L : Picard.ofScheme Y,
-      Picard.picardDegree fX (IsCurve.topologicalKrullDim_eq_one (f := fX)).le
+      Picard.picardDegree fX (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := fX)).le
           (Picard.schemePullbackClassHom π L) =
-        c * Picard.picardDegree fY (IsCurve.topologicalKrullDim_eq_one (f := fY)).le L)
+        c * Picard.picardDegree fY (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := fY)).le L)
     (y : Sheaf.H.{u + 1, u + 1} (rootsOfUnitySheaf.{u, u + 1} Y n) 2) :
     smoothProperCurveTrace fX hnX
         (Stacks.EtaleCohomology.rootsOfUnityPullbackMap.{u, u + 1, u + 1} π n 2 y) =

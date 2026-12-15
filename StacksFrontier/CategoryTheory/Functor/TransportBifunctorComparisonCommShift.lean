@@ -33,21 +33,23 @@ second argument.
   `CategoryTheory.Functor.CommShift₂.precomp₁`, `precomp₂` and `postcompInt`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {Cs Cl Ds Dl : Type*} [Category Cs] [Category Cl] [Category Ds] [Category Dl]
   {A : Type*} [AddMonoid A] [HasShift Cs A] [HasShift Cl A] [HasShift Ds A] [HasShift Dl A]
   (GC : Cs ⥤ Cl) (GD : Ds ⥤ Dl) {Ts : Cs ⥤ Cs ⥤ Cs} {Tl : Cl ⥤ Cl ⥤ Cl}
   {Ts' : Ds ⥤ Ds ⥤ Ds} {Tl' : Dl ⥤ Dl ⥤ Dl} {Ls : Cs ⥤ Ds} {Ll : Cl ⥤ Dl}
   (pb : Ls ⋙ GD ≅ GC ⋙ Ll)
-  (τC : GC ⋙ Tl ⋙ (whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (whiskeringRight _ _ _).obj GC)
-  (τD : GD ⋙ Tl' ⋙ (whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (whiskeringRight _ _ _).obj GD)
-  (δs : uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ uncurry.obj Ts')
+  (τC : GC ⋙ Tl ⋙ (Functor.whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (Functor.whiskeringRight _ _ _).obj GC)
+  (τD : GD ⋙ Tl' ⋙ (Functor.whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (Functor.whiskeringRight _ _ _).obj GD)
+  (δs : Functor.uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ Functor.uncurry.obj Ts')
   [GC.CommShift A] [GD.CommShift A] [Ls.CommShift A] [Ll.CommShift A]
   [∀ L, (Ts.flip.obj L).CommShift A] [∀ L, (Tl.flip.obj L).CommShift A]
   [∀ L, (Ts'.flip.obj L).CommShift A] [∀ L, (Tl'.flip.obj L).CommShift A]
@@ -73,12 +75,12 @@ private theorem commShift_flip_of_conj {C D : Type*} [Category C] [Category D] [
     (h : ∀ K, σ.app K =
       F.map ((T.obj K).map e.hom) ≫ σ'.app K ≫ (T'.obj (F.obj K)).map (F.map e.inv)) :
     NatTrans.CommShift σ A := by
-  have : NatTrans.CommShift (isoWhiskerRight (T.flip.mapIso e) F).hom A :=
-    inferInstanceAs (NatTrans.CommShift (whiskerRight (T.flip.map e.hom) F) A)
-  have : NatTrans.CommShift (isoWhiskerLeft F (T'.flip.mapIso (F.mapIso e))).hom A :=
-    inferInstanceAs (NatTrans.CommShift (whiskerLeft F (T'.flip.map (F.map e.hom))) A)
-  exact NatTrans.commShift_of_eq_conj (isoWhiskerRight (T.flip.mapIso e) F)
-    (isoWhiskerLeft F (T'.flip.mapIso (F.mapIso e))) σ' (by ext K; exact h K)
+  have : NatTrans.CommShift (Functor.isoWhiskerRight (T.flip.mapIso e) F).hom A :=
+    inferInstanceAs (NatTrans.CommShift (Functor.whiskerRight (T.flip.map e.hom) F) A)
+  have : NatTrans.CommShift (Functor.isoWhiskerLeft F (T'.flip.mapIso (F.mapIso e))).hom A :=
+    inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft F (T'.flip.map (F.map e.hom))) A)
+  exact NatTrans.commShift_of_eq_conj (Functor.isoWhiskerRight (T.flip.mapIso e) F)
+    (Functor.isoWhiskerLeft F (T'.flip.mapIso (F.mapIso e))) σ' (by ext K; exact h K)
 
 /-- **The first-variable component of a comparison of bifunctors only depends on the fixed second
 argument up to isomorphism**: the components at isomorphic objects are conjugate by the images of
@@ -90,13 +92,13 @@ theorem commShift_bifunctorComparisonFlip_of_iso
     NatTrans.CommShift (bifunctorComparisonFlip δs L) A := by
   refine commShift_flip_of_conj e _ (bifunctorComparisonFlip δs L') (fun K => ?_)
   have := δs.naturality (𝟙 K ×ₘ e.hom)
-  simp only [Functor.comp_map, uncurry_obj_map, Functor.map_id, NatTrans.id_app,
+  simp only [Functor.comp_map, Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, NatTrans.id_app,
     Category.id_comp, Functor.prod_map] at this
   change δs.app (K, L) = Ls.map ((Ts.obj K).map e.hom) ≫ δs.app (K, L') ≫
     (Ts'.obj (Ls.obj K)).map (Ls.map e.inv)
   rw [reassoc_of% this]
-  simp only [Functor.prod_obj, Functor.map_id, NatTrans.id_app]
-  rw [← Functor.map_comp, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id, Functor.map_id]
+  simp only [Functor.prod_obj, CategoryTheory.Functor.map_id, NatTrans.id_app]
+  rw [← Functor.map_comp, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
   simp
 
 /-- The first-variable component at `L` of the transported comparison, as a morphism of
@@ -104,16 +106,16 @@ functors of `K` restricted along `G_C`, written as a composite of whiskerings. -
 def transportBifunctorComparisonFlipApp (L : Cs) :
     GC ⋙ (Tl.flip.obj (GC.obj L) ⋙ Ll) ⟶ GC ⋙ (Ll ⋙ Tl'.flip.obj (Ll.obj (GC.obj L))) :=
   (Functor.associator _ _ _).inv ≫
-    whiskerRight (show GC ⋙ Tl.flip.obj (GC.obj L) ⟶ Ts.flip.obj L ⋙ GC from τC.hom.flipApp L) Ll ≫
-    (Functor.associator _ _ _).hom ≫ whiskerLeft (Ts.flip.obj L) pb.inv ≫
+    Functor.whiskerRight (show GC ⋙ Tl.flip.obj (GC.obj L) ⟶ Ts.flip.obj L ⋙ GC from τC.hom.flipApp L) Ll ≫
+    (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft (Ts.flip.obj L) pb.inv ≫
     (Functor.associator _ _ _).inv ≫
-    whiskerRight (bifunctorComparisonFlip δs L) GD ≫
+    Functor.whiskerRight (bifunctorComparisonFlip δs L) GD ≫
     (Functor.associator _ _ _).hom ≫
-    whiskerLeft Ls (show Ts'.flip.obj (Ls.obj L) ⋙ GD ⟶ GD ⋙ Tl'.flip.obj (GD.obj (Ls.obj L))
+    Functor.whiskerLeft Ls (show Ts'.flip.obj (Ls.obj L) ⋙ GD ⟶ GD ⋙ Tl'.flip.obj (GD.obj (Ls.obj L))
       from τD.inv.flipApp (Ls.obj L)) ≫
     (Functor.associator _ _ _).inv ≫
-    whiskerRight pb.hom (Tl'.flip.obj (GD.obj (Ls.obj L))) ≫
-    whiskerLeft (GC ⋙ Ll) (Tl'.flip.map (pb.hom.app L)) ≫ (Functor.associator _ _ _).hom
+    Functor.whiskerRight pb.hom (Tl'.flip.obj (GD.obj (Ls.obj L))) ≫
+    Functor.whiskerLeft (GC ⋙ Ll) (Tl'.flip.map (pb.hom.app L)) ≫ (Functor.associator _ _ _).hom
 
 /-- The component at `K` of `transportBifunctorComparisonFlipApp` at `L` is the transported
 comparison `transportBifunctorComparison` at `(K, L)`. -/
@@ -163,7 +165,7 @@ theorem commShift_of_eq_transportBifunctorComparison [GC.EssSurj]
     { app := fun K => δl K (GC.obj L)
       naturality := fun {K K'} u => by
         have := hδl u (𝟙 (GC.obj L))
-        simp only [Functor.map_id, Category.comp_id] at this
+        simp only [CategoryTheory.Functor.map_id, Category.comp_id] at this
         simpa using this }
   have hσ' : NatTrans.CommShift σ' A := by
     refine NatTrans.commShift_of_whiskerLeft GC σ' ?_
@@ -175,11 +177,11 @@ theorem commShift_of_eq_transportBifunctorComparison [GC.EssSurj]
     exact (h K L).trans (transportBifunctorComparisonFlipApp_app GC GD pb τC τD δs L K).symm
   refine commShift_flip_of_conj e.symm _ σ' (fun K => ?_)
   have := hδl (𝟙 K) e.inv
-  simp only [Functor.map_id, NatTrans.id_app, Category.id_comp] at this
+  simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp] at this
   change σ.app K = Ll.map ((Tl.obj K).map e.inv) ≫ δl K (GC.obj L) ≫
     (Tl'.obj (Ll.obj K)).map (Ll.map e.hom)
   rw [reassoc_of% this, hσ, ← Functor.map_comp, ← Functor.map_comp, Iso.inv_hom_id,
-    Functor.map_id, Functor.map_id, Category.comp_id]
+    CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.comp_id]
 
 section Int
 
@@ -203,9 +205,9 @@ theorem commShift_of_eq_transportBifunctorComparisonInt
     (GC : Cs ⥤ Cl) (GD : Ds ⥤ Dl) {Ts : Cs ⥤ Cs ⥤ Cs} {Tl : Cl ⥤ Cl ⥤ Cl}
     {Ts' : Ds ⥤ Ds ⥤ Ds} {Tl' : Dl ⥤ Dl ⥤ Dl} {Ls : Cs ⥤ Ds} {Ll : Cl ⥤ Dl}
     (pb : Ls ⋙ GD ≅ GC ⋙ Ll)
-    (τC : GC ⋙ Tl ⋙ (whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (whiskeringRight _ _ _).obj GC)
-    (τD : GD ⋙ Tl' ⋙ (whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (whiskeringRight _ _ _).obj GD)
-    (δs : uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ uncurry.obj Ts')
+    (τC : GC ⋙ Tl ⋙ (Functor.whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (Functor.whiskeringRight _ _ _).obj GC)
+    (τD : GD ⋙ Tl' ⋙ (Functor.whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (Functor.whiskeringRight _ _ _).obj GD)
+    (δs : Functor.uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ Functor.uncurry.obj Ts')
     [GC.CommShift ℤ] [GD.CommShift ℤ] [GC.Additive] [GD.Additive] [Ls.CommShift ℤ]
     [Ll.CommShift ℤ] [sTs : Ts.CommShift₂Int] [sTl : Tl.CommShift₂Int] [sTs' : Ts'.CommShift₂Int]
     [sTl' : Tl'.CommShift₂Int] [GC.EssSurj] [NatTrans.CommShift pb.hom ℤ]
@@ -236,3 +238,4 @@ end Int
 end CategoryTheory.Functor
 
 end
+end Stacks

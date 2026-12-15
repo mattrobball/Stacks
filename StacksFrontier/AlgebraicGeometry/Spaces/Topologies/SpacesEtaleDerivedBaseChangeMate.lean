@@ -62,16 +62,18 @@ the adjunctions of sheaves of sets. The derived statement is then the abstract
 * [Stacks Project, Tag 0DG5](https://stacks.math.columbia.edu/tag/0DG5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Homology.DerivedSquare (totalRightDerived totalRightDerivedUnit derivedTwoSquare)
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
 
@@ -273,3 +275,4 @@ end Square
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

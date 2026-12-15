@@ -23,20 +23,22 @@ declarations beside the ones there: over more general coefficient universes, or 
 are carried there as hypotheses discharged, together with the new results built on them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- Forget the size cutoff on an étale neighborhood: an étale neighborhood of `s` inside the
 chosen site, as an étale neighborhood of `s` in Mathlib's small étale site of `S`. -/
 public def neighborhoodInclusionPublic : (geometricPointFiber B S hS s).Elements ⥤
-    (Scheme.pointSmallEtale s.hom).fiber.Elements where
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
     (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
@@ -72,3 +74,4 @@ public instance initial_neighborhoodInclusion : (neighborhoodInclusionPublic B S
 end AlgebraicGeometry
 
 end
+end Stacks

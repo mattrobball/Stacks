@@ -24,7 +24,7 @@ when `L(X, F ⊗ ℚ_ℓ) = ∏ᵢ det(1 - π_X^* T | Hⁱ_c(X_k̄, F ⊗ ℚ_�
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem PowerSeries
 
 universe u
@@ -32,8 +32,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  hasWeakSheafify_over_moduleCat_ring
+  isRightAdjoint_smallEtalePushforward_moduleCat_ring
 attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_univLE
 
 /-- A scheme locally of finite type and quasi-compact over a field is Noetherian. -/
@@ -45,7 +45,7 @@ public theorem isNoetherian_of_locallyOfFiniteType {k : Type u} [Field k] {X : S
     ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
   exact {}
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
@@ -62,9 +62,9 @@ has a compactification, and for every compactification `j` and every presentatio
 it is equivalent to 03V0 for F ⊗ Q_l since Z_l has no l-torsion"]
 public theorem LAdicSheaf.adicLFunction_eq_inv_charSeries_compactSupport (hℓ : (ℓ : k) ≠ 0) :
     haveI := isNoetherian_of_locallyOfFiniteType f
-    ∀ (F : LAdicSheaf B X ℓ) (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)),
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+    ∀ (F : LAdicSheaf B X ℓ) (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)),
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
         (hcard : Fintype.card k = p ^ q),
         ∃ hP : ∀ n, StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
             (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar

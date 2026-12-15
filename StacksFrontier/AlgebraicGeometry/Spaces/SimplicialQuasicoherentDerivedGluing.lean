@@ -43,11 +43,12 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
   (hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
     hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
     hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
@@ -70,7 +71,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open scoped Simplicial
@@ -170,8 +171,9 @@ theorem exists_iso_comp_eq_of_transition_comparisons_app
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 /-- **The face maps of an fppf hypercovering are flat** (Stacks 0DER, `faces_in_p`). -/
@@ -185,7 +187,7 @@ theorem isFlat_map_delta_of_isHypercoveringAugmentation
     { id_mem := fun Z => isFlat_id _ _ _ Z.property
       comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg =>
         isFlat_comp _ _ _ Z₁.property Z₂.property Z₃.property f.hom g.hom hf hg }
-  exact MorphismProperty.IsHypercovering.face_mem P (A := { left := U, right := X, hom := a })
+  exact CategoryTheory.MorphismProperty.IsHypercovering.face_mem P (A := { left := U, right := X, hom := a })
     { map_zero := isFlat_of_singleton_mem_pretopology _ h.1
       map_one := isFlat_of_singleton_mem_pretopology _ h.2.1
       matching := fun n hn => isFlat_of_singleton_mem_pretopology _ (h.2.2 n hn) } k i
@@ -224,7 +226,7 @@ theorem isFlat_map_const_last_of_isHypercoveringAugmentation
 
 open AlgebraicGeometry.Space renaming
 preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
-  → preservesFiniteLimits_pullbackModules_of_isFlat in
+  → preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact in
 /-- **Gluing along an fppf hypercovering, relative to transition comparisons.** Let
 `K₀ ∈ D_{QCoh}(𝒪_{U_0})` and `α : L(f_{δ¹₁})^* K₀ ≅ L(f_{δ¹₀})^* K₀` satisfy the cocycle condition
 on `U_2`, and let `Ext^i(K_n, K_n) = 0` for `i < 0`, where `K_n = L(f_{τⁿₙ})^* K₀`. Given
@@ -331,7 +333,7 @@ theorem exists_derivedPullback_degreeZero_iso_compatible_of_transitions
   have hface : ∀ (k : ℕ) (i : Fin (k + 2)), PreservesFiniteLimits
       (spacesEtaleRingedToposHom (U.map (SimplexCategory.δ i).op)).toModulesHom.pullbackModules :=
     fun k i ↦
-      preservesFiniteLimits_pullbackModules_of_isFlat
+      preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
         _ (isFlat_map_delta_of_isHypercoveringAugmentation h k i)
   have hK : ∀ k : SimplexCategory, @DerivedCategoryB.derivedCategoryB _ _ _
       (HasDerivedCategory.standard _)
@@ -341,7 +343,7 @@ theorem exists_derivedPullback_degreeZero_iso_compatible_of_transitions
       ((derivedPullback (spacesEtaleRingedToposHom
           (U.map (SimplexCategory.const (SimplexCategory.mk 0) k (Fin.last k.len)).op))).obj K₀) :=
     fun k ↦
-      have := preservesFiniteLimits_pullbackModules_of_isFlat
+      have := preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
           _ (isFlat_map_const_last_of_isHypercoveringAugmentation h k)
       open Stacks.Cohomology.CohomologicalDescent.OfRingedToposHom in
       derivedCategoryB_isQuasicoherentOnSite_derivedPullback_of_exact
@@ -423,15 +425,15 @@ theorem exists_derivedPullback_degreeZero_iso_compatible_of_transitions
     (strictComponentDerivedTransitionIso U (SimplexCategory.δ (0 : Fin 2)))
     (strictComponentDerivedTransitionIso U (SimplexCategory.δ (1 : Fin 2)))
     (strictAugmentationDegreeDerivedIso a ⦋0⦌) (strictAugmentationDegreeDerivedIso a ⦋0 + 1⦌)
-    θ₀ θ₁ K β ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation ⦋0⦌).mapIso eT)
+    θ₀ θ₁ K β ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation ⦋0⦌).mapIso eT)
     (eT.hom.app ⦋0 + 1⦌)
     ((strictSituation U).pairDerivedModuleTransitionIso (strictStructureSheaf U) Pr
       (SimplexCategory.δ (0 : Fin 2)))
     ((strictSituation U).pairDerivedModuleTransition (strictStructureSheaf U) Pr
       (SimplexCategory.δ (1 : Fin 2)))
-    (SimplicialSiteSituation.SimplicialDerivedModuleSystem.Hom.naturality eT.hom
+    (CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.Hom.naturality eT.hom
       (SimplexCategory.δ (0 : Fin 2)))
-    (SimplicialSiteSituation.SimplicialDerivedModuleSystem.Hom.naturality eT.hom
+    (CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.Hom.naturality eT.hom
       (SimplexCategory.δ (1 : Fin 2)))
     j Pr.iso hj e α he (hC₀ K) (hC₁ K)
 
@@ -546,3 +548,4 @@ theorem exists_derivedPullback_degreeZero_iso_compatible
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

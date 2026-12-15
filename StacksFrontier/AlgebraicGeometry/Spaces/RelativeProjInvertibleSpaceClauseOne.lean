@@ -53,15 +53,17 @@ The morphism form is what the descent of `θ` along a presentation of `U(ψ)` de
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u m
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafify
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
@@ -101,7 +103,7 @@ abbrev clauseOneSource (d : ℤ) :
 
 /-- `π_{U(ψ)}^*𝒜_d` is quasi-coherent ([Stacks, Tag 03GA]). -/
 theorem isQuasicoherentOnSite_clauseOneSource (d : ℤ) :
-    (clauseOneSource s f L ψ d).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (clauseOneSource s f L ψ d)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite _ _ _ (locusToBase s f L ψ)
     (s.shrink.algebra.piece d) (s.shrink.isQuasicoherent d)
 
@@ -163,3 +165,4 @@ theorem clauseOneSections_of_clauseOneHom
   rw [h d]
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+end Stacks

@@ -30,19 +30,21 @@ identity, and the module comparisons as variables related by the comparisons of 
 the proofs substitute the equations away before computing.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.CoherentSituation.isIso_idApp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- The identity law along the identity itself. -/
@@ -306,7 +308,7 @@ theorem eq_of_autOf_eq {T : SchemesOver D.Y} (e : T ⟶ T) (he : e = 𝟙 T)
   (cancel_epi (inv (D.idAppOf e he F))).1 h
 
 /-- **A morphism of `Coh_{X/Y}` over the identity is determined by its module automorphism.** -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.eq_of_autOf_eq {A : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.eq_of_autOf_eq {A : CoherentObject D}
     (m n : CoherentHom A A) (hm : m.base = 𝟙 A.T) (hn : n.base = 𝟙 A.T)
     (h : D.autOf m.base hm A.F m.fibre = D.autOf n.base hn A.F n.fibre) : m = n := by
   obtain ⟨mb, mf, mi⟩ := m
@@ -323,3 +325,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

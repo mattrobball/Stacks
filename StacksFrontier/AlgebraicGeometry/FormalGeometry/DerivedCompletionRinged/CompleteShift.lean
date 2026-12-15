@@ -49,9 +49,10 @@ properties of the slice restriction alone.
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -128,3 +129,4 @@ instance (X : RingedSite.{u, v, r})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -49,6 +49,7 @@ monomials of the same family.
 * [Stacks Project, Tag 07HM](https://stacks.math.columbia.edu/tag/07HM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 -- The name `Finset.antidiagonal` is ambiguous once `Mathlib/Data/Finset/MulAntidiagonal.lean`
 -- is in scope: the additive form of `Finset.mulAntidiagonal` carries it too, with a different
@@ -231,7 +232,7 @@ theorem taylorMonomial_mul {xi : ι → (B : Type u)} (hxi : ∀ i, xi i ∈ B.i
       (∏ i ∈ (J + K).support, ((J + K) i).choose (J i)) • taylorMonomial B xi (J + K) := by
   classical
   simp only [taylorMonomial, nsmul_eq_mul, Nat.cast_prod]
-  rw [B.dividedPowers.prod_dpow_mul_support hxi J K]
+  rw [(DividedPowers.prod_dpow_mul_support B.dividedPowers hxi J K)]
   exact congrArg₂ _ (Finset.prod_congr rfl fun i _ ↦ by rw [Finsupp.add_apply]) rfl
 
 omit [DecidableEq ι] in
@@ -460,3 +461,4 @@ end Semilinear
 end Crystalline
 
 end
+end Stacks

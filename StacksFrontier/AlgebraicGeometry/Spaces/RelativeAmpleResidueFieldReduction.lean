@@ -33,24 +33,26 @@ covering, and Stacks 0D3C, (2) implies (1), descends ampleness along it.
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A flat surjective morphism of affine schemes of the site is a one-member fpqc covering of
 algebraic spaces (Stacks 03MQ): the refinement clause at an affine test object `T` is the base
 change of the morphism to `T`, a flat surjective morphism of affine schemes. -/
 theorem isFpqcCovering_yoneda_map_of_flat_of_surjective {U V : BigFppfOver B S hS} (b : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hf : Flat ((BigFppfOver.toScheme B S hS).map b))
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map b)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map b))
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b)) :
     IsFpqcCovering B S hS (fun _ : PUnit.{v + 1} => yoneda.map b) := by
   let G := BigFppfOver.toScheme B S hS
   let A := BigAffineFppf.inclusion B S hS
@@ -58,16 +60,16 @@ theorem isFpqcCovering_yoneda_map_of_flat_of_surjective {U V : BigFppfOver B S h
   let h : A.obj T ⟶ V := yoneda.preimage g
   have hg : yoneda.map h = g := yoneda.map_preimage _
   have sq := (IsPullback.of_hasPullback h b).map G
-  have : IsAffine (G.obj U) := hU
-  have : IsAffine (G.obj V) := hV
-  have : IsAffine (G.obj (A.obj T)) := T.property
-  have hW : IsAffine (G.obj (pullback h b)) := IsAffine.of_isIso sq.isoPullback.hom
-  let W : BigAffineFppf B S hS := ⟨pullback h b, hW⟩
+  have : AlgebraicGeometry.IsAffine (G.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (G.obj V) := hV
+  have : AlgebraicGeometry.IsAffine (G.obj (A.obj T)) := T.property
+  have hW : AlgebraicGeometry.IsAffine (G.obj (Limits.pullback h b)) := AlgebraicGeometry.IsAffine.of_isIso sq.isoPullback.hom
+  let W : BigAffineFppf B S hS := ⟨Limits.pullback h b, hW⟩
   let q : W ⟶ T := ObjectProperty.homMk (pullback.fst h b)
   let E : PreZeroHypercover.{u + 1} T := .singleton q
   refine ⟨E, inferInstance, ?_, ?_⟩
-  · have : Flat (G.map (pullback.fst h b)) := MorphismProperty.of_isPullback sq.flip hf
-    have : Surjective (G.map (pullback.fst h b)) := MorphismProperty.of_isPullback sq.flip hs
+  · have : AlgebraicGeometry.Flat (G.map (pullback.fst h b)) := MorphismProperty.of_isPullback sq.flip hf
+    have : AlgebraicGeometry.Surjective (G.map (pullback.fst h b)) := MorphismProperty.of_isPullback sq.flip hs
     rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
     exact (G.map (pullback.fst h b)).singleton_mem_fpqcPrecoverage
   · intro j
@@ -82,14 +84,14 @@ which `r` factors (`AlgebraicGeometry.Space.residueFieldLift_comp`). -/
 def residueFieldLift (U : BigFppfOver B S hS) (r : FieldValuedPoint B S hS (yoneda.obj U)) :
     r.siteObject ⟶ residueFieldObject B S hS U (schemePoint B S hS U r)
       (B.residueField_spec_contains U.left.property (schemePoint B S hS U r)) :=
-  Over.homMk ⟨Spec.map (Scheme.SpecToEquivOfField r.carrier U.left.obj
+  Over.homMk ⟨AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj
       ((BigFppfOver.toScheme B S hS).map r.value)).2⟩ (by
     apply ObjectProperty.hom_ext
-    change Spec.map (Scheme.SpecToEquivOfField r.carrier U.left.obj
+    change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj
         ((BigFppfOver.toScheme B S hS).map r.value)).2 ≫
       (U.left.obj.fromSpecResidueField _ ≫ U.hom.hom) = r.toBase
     rw [← Category.assoc]
-    exact (congrArg (· ≫ U.hom.hom) ((Scheme.SpecToEquivOfField r.carrier U.left.obj).left_inv
+    exact (congrArg (· ≫ U.hom.hom) ((AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj).left_inv
       ((BigFppfOver.toScheme B S hS).map r.value))).trans
       (congrArg (fun k => k.hom) (Over.w r.value)))
 
@@ -100,7 +102,7 @@ theorem residueFieldLift_comp (U : BigFppfOver B S hS)
         (B.residueField_spec_contains U.left.property (schemePoint B S hS U r)) = r.value := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact (Scheme.SpecToEquivOfField r.carrier U.left.obj).left_inv
+  exact (AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj).left_inv
     ((BigFppfOver.toScheme B S hS).map r.value)
 
 /-- The residue-field morphism of a field-valued point is a one-member fpqc covering: it is a
@@ -109,11 +111,11 @@ theorem isFpqcCovering_residueFieldLift (U : BigFppfOver B S hS)
     (r : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsFpqcCovering B S hS (fun _ : PUnit.{v + 1} => yoneda.map (residueFieldLift U r)) := by
   refine isFpqcCovering_yoneda_map_of_flat_of_surjective _
-    (inferInstanceAs (IsAffine (Spec (.of r.carrier))))
-    (inferInstanceAs (IsAffine (Spec (.of (U.left.obj.residueField (schemePoint B S hS U r))))))
-    (inferInstanceAs (Flat (Spec.map (Scheme.SpecToEquivOfField r.carrier U.left.obj
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of r.carrier))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (U.left.obj.residueField (schemePoint B S hS U r))))))
+    (inferInstanceAs (AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj
       ((BigFppfOver.toScheme B S hS).map r.value)).2))) ?_
-  change Surjective (Spec.map (Scheme.SpecToEquivOfField r.carrier U.left.obj
+  change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.SpecToEquivOfField r.carrier U.left.obj
     ((BigFppfOver.toScheme B S hS).map r.value)).2)
   exact ⟨fun _ => ⟨IsLocalRing.closedPoint r.carrier, Subsingleton.elim _ _⟩⟩
 
@@ -178,3 +180,4 @@ theorem isRelativelyAmple_residueField_of_fieldValuedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

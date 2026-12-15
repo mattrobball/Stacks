@@ -83,7 +83,7 @@ variable {C : Type*} [Category C] [HasBinaryProducts C]
 /-- The map `prod.map (𝟙 X) h` is the base change of `h` along the second projection. This is
 the mirror image of `CategoryTheory.IsPullback.of_prod_fst_with_id`. -/
 @[ega "I 3.3.2" "partial"]
-lemma isPullback_prodMap_id_left {A B : C} (h : A ⟶ B) (X : C) :
+lemma _root_.Stacks.CategoryTheory.Limits.isPullback_prodMap_id_left {A B : C} (h : A ⟶ B) (X : C) :
     IsPullback (prod.snd (X := X) (Y := A)) (prod.map (𝟙 X) h) h prod.snd := by
   refine IsPullback.mk' (by simp) ?_ ?_
   · intro T φ φ' h₁ h₂
@@ -96,7 +96,7 @@ lemma isPullback_prodMap_id_left {A B : C} (h : A ⟶ B) (X : C) :
 /-- The section `w ↦ (w, h w)` of the first projection of `W ⨯ A` is the base change of the
 diagonal of `A` along `prod.map h (𝟙 A)`. -/
 @[ega "IV 14.5.11.1" "special case"]
-lemma isPullback_prodLift_left {W A : C} (h : W ⟶ A) :
+lemma _root_.Stacks.CategoryTheory.Limits.isPullback_prodLift_left {W A : C} (h : W ⟶ A) :
     IsPullback (prod.lift (𝟙 W) h) h (prod.map h (𝟙 A)) (diag A) := by
   refine IsPullback.mk' (by simp) ?_ ?_
   · intro T φ φ' h₁ _
@@ -111,7 +111,7 @@ lemma isPullback_prodLift_left {W A : C} (h : W ⟶ A) :
 /-- The section `w ↦ (h w, w)` of the second projection of `A ⨯ W` is the base change of the
 diagonal of `A` along `prod.map (𝟙 A) h`. -/
 @[ega "IV 14.5.11.1" "special case"]
-lemma isPullback_prodLift_right {W A : C} (h : W ⟶ A) :
+lemma _root_.Stacks.CategoryTheory.Limits.isPullback_prodLift_right {W A : C} (h : W ⟶ A) :
     IsPullback (prod.lift h (𝟙 W)) h (prod.map (𝟙 A) h) (diag A) := by
   refine IsPullback.mk' (by simp) ?_ ?_
   · intro T φ φ' h₁ _
@@ -124,21 +124,21 @@ lemma isPullback_prodLift_right {W A : C} (h : W ⟶ A) :
     exact ⟨a ≫ prod.snd, prod.hom_ext (by simp [hfst, hsnd]) (by simp), by simp [hsnd]⟩
 
 /-- The diagonal of the left-associated triple product. -/
-noncomputable abbrev prodTripleDiag (A : C) : A ⟶ (A ⨯ A) ⨯ A :=
+noncomputable abbrev _root_.Stacks.CategoryTheory.Limits.prodTripleDiag (A : C) : A ⟶ (A ⨯ A) ⨯ A :=
   prod.lift (diag A) (𝟙 A)
 
 /-- The triple diagonal is the diagonal followed by the diagonal in the first two factors. -/
-lemma prodTripleDiag_eq_diag_comp (A : C) :
-    prodTripleDiag A = diag A ≫ prod.map (diag A) (𝟙 A) := by
-  simp [prodTripleDiag]
+lemma _root_.Stacks.CategoryTheory.Limits.prodTripleDiag_eq_diag_comp (A : C) :
+    Stacks.CategoryTheory.Limits.prodTripleDiag A = diag A ≫ prod.map (diag A) (𝟙 A) := by
+  simp [Stacks.CategoryTheory.Limits.prodTripleDiag]
 
 /-- The section `w ↦ ((w, h w), h w)` of `(W ⨯ A) ⨯ A` is the base change of the triple
 diagonal of `A` along `prod.map (prod.map h (𝟙 A)) (𝟙 A)`. -/
 @[ega "IV 14.5.11.1" "special case"]
-lemma isPullback_prodLift_triple {W A : C} (h : W ⟶ A) :
+lemma _root_.Stacks.CategoryTheory.Limits.isPullback_prodLift_triple {W A : C} (h : W ⟶ A) :
     IsPullback (prod.lift (prod.lift (𝟙 W) h) h) h
-      (prod.map (prod.map h (𝟙 A)) (𝟙 A)) (prodTripleDiag A) := by
-  refine IsPullback.mk' (by simp [prodTripleDiag]) ?_ ?_
+      (prod.map (prod.map h (𝟙 A)) (𝟙 A)) (Stacks.CategoryTheory.Limits.prodTripleDiag A) := by
+  refine IsPullback.mk' (by simp [Stacks.CategoryTheory.Limits.prodTripleDiag]) ?_ ?_
   · intro T φ φ' h₁ _
     simpa using congrArg (fun t => t ≫ prod.fst ≫ prod.fst) h₁
   · intro T a b hab
@@ -158,49 +158,49 @@ variable {A B C₀ D E : C} (ψ : B ⨯ C₀ ⟶ D ⨯ E)
 /-- The first factor of a left-associated triple product is untouched by
 `CategoryTheory.Limits.prodMapLastTwo`. -/
 @[reassoc (attr := simp)]
-lemma prodMapLastTwo_fst_fst :
-    prodMapLastTwo (A := A) ψ ≫ prod.fst ≫ prod.fst = prod.fst ≫ prod.fst := by
-  simp [prodMapLastTwo]
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapLastTwo_fst_fst :
+    Stacks.CategoryTheory.Limits.prodMapLastTwo (A := A) ψ ≫ prod.fst ≫ prod.fst = prod.fst ≫ prod.fst := by
+  simp [Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 /-- The second factor of the target of `CategoryTheory.Limits.prodMapLastTwo` is the first
 factor of the target of `ψ`. -/
 @[reassoc (attr := simp)]
-lemma prodMapLastTwo_fst_snd :
-    prodMapLastTwo (A := A) ψ ≫ prod.fst ≫ prod.snd =
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapLastTwo_fst_snd :
+    Stacks.CategoryTheory.Limits.prodMapLastTwo (A := A) ψ ≫ prod.fst ≫ prod.snd =
       (prod.lift (prod.fst ≫ prod.snd) prod.snd : (A ⨯ B) ⨯ C₀ ⟶ B ⨯ C₀) ≫ ψ ≫ prod.fst := by
-  simp [prodMapLastTwo]
+  simp [Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 /-- The third factor of the target of `CategoryTheory.Limits.prodMapLastTwo` is the second
 factor of the target of `ψ`. -/
 @[reassoc (attr := simp)]
-lemma prodMapLastTwo_snd :
-    prodMapLastTwo (A := A) ψ ≫ prod.snd =
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapLastTwo_snd :
+    Stacks.CategoryTheory.Limits.prodMapLastTwo (A := A) ψ ≫ prod.snd =
       (prod.lift (prod.fst ≫ prod.snd) prod.snd : (A ⨯ B) ⨯ C₀ ⟶ B ⨯ C₀) ≫ ψ ≫ prod.snd := by
-  simp [prodMapLastTwo]
+  simp [Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 variable (χ : A ⨯ C₀ ⟶ D ⨯ E)
 
 /-- The first factor of the target of `CategoryTheory.Limits.prodMapFirstThird` is the first
 factor of the target of `χ`. -/
 @[reassoc (attr := simp)]
-lemma prodMapFirstThird_fst_fst :
-    prodMapFirstThird (B := B) χ ≫ prod.fst ≫ prod.fst =
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapFirstThird_fst_fst :
+    Stacks.CategoryTheory.Limits.prodMapFirstThird (B := B) χ ≫ prod.fst ≫ prod.fst =
       (prod.lift (prod.fst ≫ prod.fst) prod.snd : (A ⨯ B) ⨯ C₀ ⟶ A ⨯ C₀) ≫ χ ≫ prod.fst := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [Stacks.CategoryTheory.Limits.prodMapFirstThird, Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 /-- The middle factor is untouched by `CategoryTheory.Limits.prodMapFirstThird`. -/
 @[reassoc (attr := simp)]
-lemma prodMapFirstThird_fst_snd :
-    prodMapFirstThird (B := B) χ ≫ prod.fst ≫ prod.snd = prod.fst ≫ prod.snd := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapFirstThird_fst_snd :
+    Stacks.CategoryTheory.Limits.prodMapFirstThird (B := B) χ ≫ prod.fst ≫ prod.snd = prod.fst ≫ prod.snd := by
+  simp [Stacks.CategoryTheory.Limits.prodMapFirstThird, Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 /-- The third factor of the target of `CategoryTheory.Limits.prodMapFirstThird` is the second
 factor of the target of `χ`. -/
 @[reassoc (attr := simp)]
-lemma prodMapFirstThird_snd :
-    prodMapFirstThird (B := B) χ ≫ prod.snd =
+lemma _root_.Stacks.CategoryTheory.Limits.prodMapFirstThird_snd :
+    Stacks.CategoryTheory.Limits.prodMapFirstThird (B := B) χ ≫ prod.snd =
       (prod.lift (prod.fst ≫ prod.fst) prod.snd : (A ⨯ B) ⨯ C₀ ⟶ A ⨯ C₀) ≫ χ ≫ prod.snd := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [Stacks.CategoryTheory.Limits.prodMapFirstThird, Stacks.CategoryTheory.Limits.prodMapLastTwo]
 
 end Components
 
@@ -208,7 +208,7 @@ end CategoryTheory.Limits
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -230,28 +230,28 @@ products being taken in `Over S`. -/
 lemma prodMap_id_left_left_mem [P.IsStableUnderBaseChange] {A B : Over S} (h : A ⟶ B)
     (hP : P h.left) (X : Over S) : P (prod.map (𝟙 X) h).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    ((isPullback_prodMap_id_left h X).map (Over.forget S)) hP
+    ((CategoryTheory.Limits.isPullback_prodMap_id_left h X).map (Over.forget S)) hP
 
 /-- A morphism property stable under base change passes from the diagonal of `A` to the
 section `prod.lift (𝟙 W) h` of the first projection of `W ⨯ A`. -/
 lemma prodLift_left_mem [P.IsStableUnderBaseChange] {W A : Over S} (h : W ⟶ A)
     (hP : P (diag A).left) : P (prod.lift (𝟙 W) h).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    ((isPullback_prodLift_left h).flip.map (Over.forget S)) hP
+    ((CategoryTheory.Limits.isPullback_prodLift_left h).flip.map (Over.forget S)) hP
 
 /-- A morphism property stable under base change passes from the diagonal of `A` to the
 section `prod.lift h (𝟙 W)` of the second projection of `A ⨯ W`. -/
 lemma prodLift_right_mem [P.IsStableUnderBaseChange] {W A : Over S} (h : W ⟶ A)
     (hP : P (diag A).left) : P (prod.lift h (𝟙 W)).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    ((isPullback_prodLift_right h).flip.map (Over.forget S)) hP
+    ((CategoryTheory.Limits.isPullback_prodLift_right h).flip.map (Over.forget S)) hP
 
 /-- A morphism property stable under base change passes from the triple diagonal of `A` to the
 section `prod.lift (prod.lift (𝟙 W) h) h` of `(W ⨯ A) ⨯ A`. -/
 lemma prodLift_triple_mem [P.IsStableUnderBaseChange] {W A : Over S} (h : W ⟶ A)
-    (hP : P (prodTripleDiag A).left) : P (prod.lift (prod.lift (𝟙 W) h) h).left :=
+    (hP : P (CategoryTheory.Limits.prodTripleDiag A).left) : P (prod.lift (prod.lift (𝟙 W) h) h).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    ((isPullback_prodLift_triple h).flip.map (Over.forget S)) hP
+    ((CategoryTheory.Limits.isPullback_prodLift_triple h).flip.map (Over.forget S)) hP
 
 /-- The diagonal of an object of `Over S`, read as a morphism of schemes, is the diagonal of its
 structure morphism. -/
@@ -271,27 +271,27 @@ end Transport
 
 section Diagonals
 
-variable (A : Over S) [UniversalHomeomorphism A.hom]
+variable (A : Over S) [AlgebraicGeometry.UniversalHomeomorphism A.hom]
 
 /-- The diagonal of an object of `Over S` whose structure morphism is a universal homeomorphism
 is itself a universal homeomorphism. -/
-theorem universalHomeomorphism_diag_left : UniversalHomeomorphism (diag A).left :=
+theorem universalHomeomorphism_diag_left : AlgebraicGeometry.UniversalHomeomorphism (diag A).left :=
   diag_left_mem _ A (universalHomeomorphism_diagonal A.hom)
 
 /-- A morphism property stable under base change and composition passes from the diagonal of `A`
 to the triple diagonal of `A`. -/
 private theorem prodTripleDiag_left_mem (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] (A : Over S) (hP : P (diag A).left) :
-    P (prodTripleDiag A).left := by
-  rw [prodTripleDiag_eq_diag_comp, Over.comp_left]
+    P (CategoryTheory.Limits.prodTripleDiag A).left := by
+  rw [CategoryTheory.Limits.prodTripleDiag_eq_diag_comp, Over.comp_left]
   exact MorphismProperty.comp_mem _ _ _ hP (prodMap_id_right_left_mem P (diag A) hP A)
 
 /-- The triple diagonal of an object of `Over S` whose structure morphism is a universal
 homeomorphism is a universal homeomorphism. -/
 theorem universalHomeomorphism_prodTripleDiag_left :
-    UniversalHomeomorphism (prodTripleDiag A).left :=
-  have : MorphismProperty.IsStableUnderComposition (@UniversalHomeomorphism.{u}) :=
-    universalHomeomorphism_hasTwoOutOfThreeProperty.toIsStableUnderComposition
+    AlgebraicGeometry.UniversalHomeomorphism (CategoryTheory.Limits.prodTripleDiag A).left :=
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.UniversalHomeomorphism.{u}) :=
+    AlgebraicGeometry.universalHomeomorphism_hasTwoOutOfThreeProperty.toIsStableUnderComposition
   prodTripleDiag_left_mem _ A (universalHomeomorphism_diag_left A)
 
 /-- The diagonal of an object of `Over S` whose structure morphism is a universal homeomorphism
@@ -302,7 +302,7 @@ theorem isClosedImmersion_diag_left : IsClosedImmersion (diag A).left :=
 /-- The triple diagonal of an object of `Over S` whose structure morphism is a universal
 homeomorphism is a closed immersion. -/
 theorem isClosedImmersion_prodTripleDiag_left :
-    IsClosedImmersion (prodTripleDiag A).left :=
+    IsClosedImmersion (CategoryTheory.Limits.prodTripleDiag A).left :=
   have : MorphismProperty.IsStableUnderComposition (@IsClosedImmersion.{u}) :=
     ⟨fun _ _ _ _ => inferInstance⟩
   prodTripleDiag_left_mem (@IsClosedImmersion) A (isClosedImmersion_diag_left A)
@@ -315,9 +315,9 @@ theorem surjective_diag_left : Surjective (diag A).left :=
 
 /-- The triple diagonal of an object of `Over S` whose structure morphism is a universal
 homeomorphism is surjective on points. -/
-theorem surjective_prodTripleDiag_left : Surjective (prodTripleDiag A).left :=
+theorem surjective_prodTripleDiag_left : Surjective (CategoryTheory.Limits.prodTripleDiag A).left :=
   have := universalHomeomorphism_prodTripleDiag_left A
-  surjective_of_universalHomeomorphism (prodTripleDiag A).left
+  surjective_of_universalHomeomorphism (CategoryTheory.Limits.prodTripleDiag A).left
 
 end Diagonals
 
@@ -371,7 +371,7 @@ end Relative
 
 section Gluing
 
-variable (A : Over S) [UniversalHomeomorphism A.hom] {W : Over S} (h : W ⟶ A) [Etale h.left]
+variable (A : Over S) [AlgebraicGeometry.UniversalHomeomorphism A.hom] {W : Over S} (h : W ⟶ A) [Etale h.left]
 
 /-- **The gluing map of the canonical descent datum, in the product spelling.** Let `A` be an
 object of `Over S` whose structure morphism is a universal homeomorphism and let `h : W ⟶ A`
@@ -445,7 +445,7 @@ end Gluing
 
 section Cocycle
 
-variable (A : Over S) [UniversalHomeomorphism A.hom] {W : Over S} (h : W ⟶ A) [Etale h.left]
+variable (A : Over S) [AlgebraicGeometry.UniversalHomeomorphism A.hom] {W : Over S} (h : W ⟶ A) [Etale h.left]
 
 /-- Two morphisms `(W ⨯ A) ⨯ A ⟶ (A ⨯ A) ⨯ W` over the triple product `(A ⨯ A) ⨯ A` which
 agree after restriction along the triple diagonal of `A` are equal. -/
@@ -483,20 +483,20 @@ lemma prodGluing_hom_left_restrict_snd :
 /-- One way around the cocycle triangle lies over the triple product. -/
 lemma prodMapLastTwo_prodGluing_over :
     (prod.map (prodGluing A h).hom.left (𝟙 A) ≫
-        prodMapLastTwo (prodGluing A h).hom.left) ≫ prod.map (𝟙 (A ⨯ A)) h =
+        CategoryTheory.Limits.prodMapLastTwo (prodGluing A h).hom.left) ≫ prod.map (𝟙 (A ⨯ A)) h =
       prod.map (prod.map h (𝟙 A)) (𝟙 A) := by
   refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_ <;> simp [prod.comp_lift]
 
 /-- The other way around the cocycle triangle lies over the triple product. -/
 lemma prodMapFirstThird_prodGluing_over :
-    prodMapFirstThird (prodGluing A h).hom.left ≫ prod.map (𝟙 (A ⨯ A)) h =
+    CategoryTheory.Limits.prodMapFirstThird (prodGluing A h).hom.left ≫ prod.map (𝟙 (A ⨯ A)) h =
       prod.map (prod.map h (𝟙 A)) (𝟙 A) := by
   refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_ <;> simp [prod.comp_lift]
 
 /-- The restriction of one way around the cocycle triangle along the triple diagonal. -/
 lemma prodMapLastTwo_prodGluing_restrict :
     prod.lift (prod.lift (𝟙 W) h) h ≫ prod.map (prodGluing A h).hom.left (𝟙 A) ≫
-        prodMapLastTwo (prodGluing A h).hom.left =
+        CategoryTheory.Limits.prodMapLastTwo (prodGluing A h).hom.left =
       prod.lift (prod.lift h h) (𝟙 W) := by
   have hstep : prod.lift (prod.lift (𝟙 W) h) h ≫
       prod.map (prodGluing A h).hom.left (𝟙 A) = prod.lift (prod.lift h (𝟙 W)) h := by
@@ -508,7 +508,7 @@ lemma prodMapLastTwo_prodGluing_restrict :
 
 /-- The restriction of the other way around the cocycle triangle along the triple diagonal. -/
 lemma prodMapFirstThird_prodGluing_restrict :
-    prod.lift (prod.lift (𝟙 W) h) h ≫ prodMapFirstThird (prodGluing A h).hom.left =
+    prod.lift (prod.lift (𝟙 W) h) h ≫ CategoryTheory.Limits.prodMapFirstThird (prodGluing A h).hom.left =
       prod.lift (prod.lift h h) (𝟙 W) := by
   refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_ <;> simp only [← Category.assoc] <;>
     simp [prod.comp_lift]
@@ -517,8 +517,8 @@ lemma prodMapFirstThird_prodGluing_restrict :
 over the triple product `(A ⨯ A) ⨯ A` agree. -/
 theorem prodGluing_cocycle :
     prod.map (prodGluing A h).hom.left (𝟙 A) ≫
-        prodMapLastTwo (prodGluing A h).hom.left =
-      prodMapFirstThird (prodGluing A h).hom.left :=
+        CategoryTheory.Limits.prodMapLastTwo (prodGluing A h).hom.left =
+      CategoryTheory.Limits.prodMapFirstThird (prodGluing A h).hom.left :=
   hom_ext_prodTriple A h _ _ (prodMapLastTwo_prodGluing_over A h)
     (prodMapFirstThird_prodGluing_over A h)
     ((prodMapLastTwo_prodGluing_restrict A h).trans
@@ -555,13 +555,13 @@ end Cocycle
 
 section Datum
 
-variable {S S' : Scheme.{u}} (g : S' ⟶ S) [UniversalHomeomorphism g]
+variable {S S' : Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g]
 
 /-- An `S`-scheme of the form `Over.mk g` has `g` as its structure morphism, so it inherits the
 hypothesis on `g`. -/
 instance universalHomeomorphism_overMk_hom :
-    UniversalHomeomorphism (Over.mk g).hom :=
-  inferInstanceAs (UniversalHomeomorphism g)
+    AlgebraicGeometry.UniversalHomeomorphism (Over.mk g).hom :=
+  inferInstanceAs (AlgebraicGeometry.UniversalHomeomorphism g)
 
 /-- An `S'`-scheme of the form `Over.mk p` is étale when `p` is. -/
 instance etale_overMk_hom {X Y : Scheme.{u}} (p : X ⟶ Y) [Etale p] :

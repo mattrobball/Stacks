@@ -40,9 +40,9 @@ These eigenvectors are bounded independently of `e`
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ namespace Stacks.Kummer
 closed field `K` and `n` invertible in `K`: global units are `n`-th powers. -/
 theorem injective_h1RootsOfUnityToPicard_of_isProper (X : Scheme.{u}) (n : ℕ)
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] {K : Type u}
-    [Field K] [IsAlgClosed K] (g : X ⟶ Spec (.of K)) [IsProper g] [IsIntegral X]
+    [Field K] [IsAlgClosed K] (g : X ⟶ Spec (.of K)) [IsProper g] [AlgebraicGeometry.IsIntegral X]
     (hn : IsUnit (n : K)) : Function.Injective (h1RootsOfUnityToPicard.{w, v, u} X n) := by
   have hn0 : n ≠ 0 := by
     rintro rfl
@@ -73,8 +73,8 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k] [Fintype k] (p N : ℕ) [Fact p.Prime] [CharP k p]
   (hq : Fintype.card k = p ^ N) {X : Scheme.{u}} [ConnectedSpace X] (f : X ⟶ Spec (.of k))
-  [IsProper f] [Smooth f] [IsCurve k f] (x : GeometricPoint X) (φ : EtaleFundamentalGroup X x)
-  (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p N hq (x.map f))⁻¹)
+  [IsProper f] [Smooth f] [Stacks.AlgebraicGeometry.IsCurve k f] (x : Stacks.AlgebraicGeometry.GeometricPoint X) (φ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)
+  (hφ : Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (Stacks.AlgebraicGeometry.finiteFieldFrobenius p N hq (x.map f))⁻¹)
   {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : ℓ ≠ p)
 
 include hφ hℓ hℓp in
@@ -84,41 +84,41 @@ field `k`, `H = π₁(X_k̄)`, `φ` a lift of the inverse Frobenius and `ℓ ≠
 open normal `U ⊆ π₁(X, x)` the locally constant characters `H ∩ U → ℤ/ℓᵉ` invariant under
 conjugation by `φ ^ [π₁ : U]` are at most `C` in number, `C` independent of `e`. The Weil pairing
 (`hWeil`) is an input. -/
-theorem exists_forall_encard_invariant_zmod_le_of_isProper
+theorem _root_.Stacks.AlgebraicGeometry.exists_forall_encard_invariant_zmod_le_of_isProper
     (hWeil : ∀ (K₀ : Type u) [Field K₀] [Fintype K₀] (Y : Over (Spec (.of K₀))) [IsProper Y.hom]
-      [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [IsCurve K₀ Y.hom], IsUnit (ℓ : K₀) →
+      [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [Stacks.AlgebraicGeometry.IsCurve K₀ Y.hom], IsUnit (ℓ : K₀) →
       ∀ n : ℕ, ∃ e : Submodule.torsionBy ℤ
-          (Stacks.Picard.ofScheme (SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
+          (Stacks.Picard.ofScheme (Stacks.AlgebraicGeometry.SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
           ((ℓ : ℤ) ^ n) →+
           Submodule.torsionBy ℤ
-            (Stacks.Picard.ofScheme (SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
+            (Stacks.Picard.ofScheme (Stacks.AlgebraicGeometry.SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
             ((ℓ : ℤ) ^ n) →+ ZMod (ℓ ^ n),
         (∀ a, (∀ b, e a b = 0) → a = 0) ∧
           ∀ a b, e (Stacks.Picard.torsionByRestrict (Stacks.Picard.frobeniusPicardHom Y) _ a)
             (Stacks.Picard.torsionByRestrict (Stacks.Picard.frobeniusPicardHom Y) _ b) =
               (Fintype.card K₀ : ℤ) • e a b) :
-    ∀ U : Subgroup (EtaleFundamentalGroup X x), U.Normal →
-      IsOpen (U : Set (EtaleFundamentalGroup X x)) →
+    ∀ U : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x), U.Normal →
+      IsOpen (U : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)) →
       ∃ C : ℕ, ∀ e : ℕ,
-        {χ : ↥((etaleFundamentalGroupMap f x).toMonoidHom.ker ⊓ U) → ZMod (ℓ ^ e) |
+        {χ : ↥((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker ⊓ U) → ZMod (ℓ ^ e) |
           (∀ a b, χ (a * b) = χ a + χ b) ∧ IsLocallyConstant χ ∧
-          ∀ a b : ↥((etaleFundamentalGroupMap f x).toMonoidHom.ker ⊓ U),
-            (b : EtaleFundamentalGroup X x) = φ ^ U.index * a * (φ ^ U.index)⁻¹ →
+          ∀ a b : ↥((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker ⊓ U),
+            (b : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) = φ ^ U.index * a * (φ ^ U.index)⁻¹ →
               χ b = χ a}.encard ≤ C := by
   classical
   intro U hU hUo
   have := hU
-  have : ∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y) := finite_finiteEtaleFiber x
-  set H := (etaleFundamentalGroupMap f x).toMonoidHom.ker
-  have hH := isClosed_ker_etaleFundamentalGroupMap f x
-  have hdense := dense_ker_sup_zpowers_of_etaleFundamentalGroupMap_eq_inv p N hq f x φ hφ
-  have hO := exists_isOpen_ker_le_zpow_mem_dvd p N hq f x φ hφ
+  have : ∀ Y, Finite ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y) := Stacks.AlgebraicGeometry.finite_finiteEtaleFiber x
+  set H := (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
+  have hH := Stacks.AlgebraicGeometry.isClosed_ker_etaleFundamentalGroupMap f x
+  have hdense := Stacks.AlgebraicGeometry.dense_ker_sup_zpowers_of_etaleFundamentalGroupMap_eq_inv p N hq f x φ hφ
+  have hO := Stacks.AlgebraicGeometry.exists_isOpen_ker_le_zpow_mem_dvd p N hq f x φ hφ
   have hext := fun e : ℕ => Stacks.LAdic.isOpen_and_exists_extension (A := ZMod (ℓ ^ e)) hH
     hdense hO hUo
   have hVo := (hext 0).1
-  obtain ⟨Y, eY, heY⟩ := exists_quotientCover hVo
-  have := connectedSpace_of_quotient_equiv Y eY heY
-  obtain ⟨K₀, iF, iA, iM, r, hr, iP, iS, iG, iC⟩ := exists_constantField_of_finiteEtale k f Y
+  obtain ⟨Y, eY, heY⟩ := Stacks.AlgebraicGeometry.exists_quotientCover hVo
+  have := Stacks.AlgebraicGeometry.connectedSpace_of_quotient_equiv Y eY heY
+  obtain ⟨K₀, iF, iA, iM, r, hr, iP, iS, iG, iC⟩ := Stacks.AlgebraicGeometry.exists_constantField_of_finiteEtale k f Y
   have : Finite K₀ := Module.finite_of_finite k
   let : Fintype K₀ := Fintype.ofFinite K₀
   have : CharP K₀ p := charP_of_injective_algebraMap (algebraMap k K₀).injective p
@@ -127,7 +127,7 @@ theorem exists_forall_encard_invariant_zmod_le_of_isProper
   have : IsProper (Over.mk r).hom := iP
   have : Smooth (Over.mk r).hom := iS
   have : GeometricallyIrreducible (Over.mk r).hom := iG
-  have : IsCurve K₀ (Over.mk r).hom := iC
+  have : Stacks.AlgebraicGeometry.IsCurve K₀ (Over.mk r).hom := iC
   -- `ℓ` is invertible in `k₀`, and `#k₀` is prime to `ℓ`
   have hℓ0 : (ℓ : K₀) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff K₀ p]
@@ -145,16 +145,16 @@ theorem exists_forall_encard_invariant_zmod_le_of_isProper
   -- the geometric base `Ȳ`
   set K := AlgebraicClosure K₀
   have : IsGrothendieckAbelian.{u + 1}
-      (Sheaf (pullback r (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+      (Sheaf (pullback r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     isGrothendieckAbelian_sheaf_smallEtale_objectUniverse _
   let : HasExt.{u + 1}
-      (Sheaf (pullback r (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+      (Sheaf (pullback r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     CategoryTheory.IsGrothendieckAbelian.hasExt _
-  have : GeometricallyReduced r := geometricallyReduced_of_smooth r
+  have : GeometricallyReduced r := Stacks.AlgebraicGeometry.geometricallyReduced_of_smooth r
   have : GeometricallyIntegral r :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible r
-  have : IsIntegral (pullback r (spectrumMap K₀ K)) :=
-    GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd r (spectrumMap K₀ K))
+  have : IsIntegral (pullback r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)) :=
+    GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd r (Stacks.AlgebraicGeometry.spectrumMap K₀ K))
   have hℓK : ∀ e : ℕ, IsUnit ((ℓ ^ e : ℕ) : K) := fun e => by
     rw [Nat.cast_pow]
     exact (by simpa using hℓK₀.map (algebraMap K₀ K) : IsUnit (ℓ : K)).pow e
@@ -162,38 +162,38 @@ theorem exists_forall_encard_invariant_zmod_le_of_isProper
   -- the sets of invariant characters
   set S : ∀ e : ℕ, Set (↥(H ⊓ U) → ZMod (ℓ ^ e)) := fun e =>
     {χ | (∀ a b, χ (a * b) = χ a + χ b) ∧ IsLocallyConstant χ ∧
-      ∀ a b : ↥(H ⊓ U), (b : EtaleFundamentalGroup X x) = φ ^ U.index * a * (φ ^ U.index)⁻¹ →
+      ∀ a b : ↥(H ⊓ U), (b : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) = φ ^ U.index * a * (φ ^ U.index)⁻¹ →
         χ b = χ a}
   -- their extensions to `V`, and the classes of the torsors of the extensions
   have hcls : ∀ (e : ℕ) (χ : ↥(H ⊓ U) → ZMod (ℓ ^ e)),
-      ∃ c : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, 0} (pullback r (spectrumMap K₀ K)) (ℓ ^ e)) 1,
+      ∃ c : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, 0} (pullback r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)) (ℓ ^ e)) 1,
         χ ∈ S e → ∃ (χ' : ↥(H ⊓ U ⊔ (Subgroup.zpowers (φ ^ U.index)).topologicalClosure) →
             ZMod (ℓ ^ e)) (hadd : ∀ a b, χ' (a * b) = χ' a + χ' b)
-          (D : CharacterTorsorData x χ' hadd Y eY),
+          (D : Stacks.AlgebraicGeometry.CharacterTorsorData x χ' hadd Y eY),
           (∀ n : ↥(H ⊓ U), χ' ⟨n, Subgroup.mem_sup_left n.property⟩ = χ n) ∧
           c = torsorIsoClassesEquivH1 _ (Quotient.mk _ (D.baseTorsor (hζ e)
-            (pullback.snd r (spectrumMap K₀ K)) (pullback.fst r (spectrumMap K₀ K)))) := by
+            (pullback.snd r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)) (pullback.fst r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)))) := by
     intro e χ
     by_cases hχ : χ ∈ S e
     · obtain ⟨χ', hadd', hχc', hres, -⟩ := (hext e).2 χ hχ.1 hχ.2.1 hχ.2.2
-      obtain ⟨D⟩ := nonempty_characterTorsorData (χ := χ') (hadd := hadd') hVo hχc' Y eY heY
+      obtain ⟨D⟩ := Stacks.AlgebraicGeometry.nonempty_characterTorsorData (χ := χ') (hadd := hadd') hVo hχc' Y eY heY
       exact ⟨_, fun _ => ⟨χ', hadd', D, hres, rfl⟩⟩
     · exact ⟨0, fun h => absurd h hχ⟩
   choose c hc using hcls
   set Φ : ∀ e : ℕ, (↥(H ⊓ U) → ZMod (ℓ ^ e)) →
-      Stacks.Picard.ofScheme (SchemeOver.baseChange K₀ K (Over.mk r)) := fun e χ =>
-    h1RootsOfUnityToPicard.{u + 1, 0, u} (pullback r (spectrumMap K₀ K)) (ℓ ^ e) (c e χ)
+      Stacks.Picard.ofScheme (Stacks.AlgebraicGeometry.SchemeOver.baseChange K₀ K (Over.mk r)) := fun e χ =>
+    h1RootsOfUnityToPicard.{u + 1, 0, u} (pullback r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)) (ℓ ^ e) (c e χ)
   have hinj : ∀ e, Set.InjOn (Φ e) (S e) := by
     intro e χ₁ h₁ χ₂ h₂ h12
     obtain ⟨χ₁', hadd₁, D₁, hres₁, hc₁⟩ := hc e χ₁ h₁
     obtain ⟨χ₂', hadd₂, D₂, hres₂, hc₂⟩ := hc e χ₂ h₂
     have h12' := injective_h1RootsOfUnityToPicard_of_isProper.{u + 1, 0, u} _ (ℓ ^ e)
-      (pullback.snd r (spectrumMap K₀ K)) (hℓK e) h12
+      (pullback.snd r (Stacks.AlgebraicGeometry.spectrumMap K₀ K)) (hℓK e) h12
     rw [hc₁, hc₂] at h12'
     have h := (torsorIsoClassesEquivH1 _).injective h12'
     funext n
     rw [← hres₁ n, ← hres₂ n]
-    refine CharacterTorsorData.eq_of_baseTorsor_eq f heY r hr (hζ e) D₁ D₂ h _ ?_
+    refine Stacks.AlgebraicGeometry.CharacterTorsorData.eq_of_baseTorsor_eq f heY r hr (hζ e) D₁ D₂ h _ ?_
     exact (MonoidHom.mem_ker).1 n.property.1
   have htor : ∀ e, ∀ χ ∈ S e, ((ℓ : ℤ) ^ e) • Φ e χ = 0 := by
     intro e χ _

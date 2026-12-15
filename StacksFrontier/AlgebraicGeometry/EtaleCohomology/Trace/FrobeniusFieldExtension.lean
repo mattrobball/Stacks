@@ -122,16 +122,16 @@ lemma geometricFrobeniusBaseChangePow_fst (m : ℕ) :
     geometricFrobeniusBaseChangePow Y kbar p q hcard m ≫
         pullback.fst Y.hom (specAlgebraMap k kbar) =
       pullback.fst Y.hom (specAlgebraMap k kbar) ≫
-        absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m) := by
+        AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) (q * m) := by
   induction m with
   | zero =>
-      rw [Nat.mul_zero, absoluteFrobeniusPow_zero]
+      rw [Nat.mul_zero, AlgebraicGeometry.absoluteFrobeniusPow_zero]
       simp only [geometricFrobeniusBaseChangePow, pow_zero, End.one_asHom, Category.id_comp,
         Category.comp_id]
   | succ m ih =>
       rw [geometricFrobeniusBaseChangePow_succ, Category.assoc, ih,
         geometricFrobeniusBaseChange_comp_fst_assoc, geometricFrobenius_left, Nat.mul_succ]
-      simp only [absoluteFrobeniusPow, pow_add, End.mul_asHom]
+      simp only [AlgebraicGeometry.absoluteFrobeniusPow, pow_add, End.mul_asHom]
 
 /-- `π̄_Y ^ m` is the identity on the second factor. -/
 @[reassoc]
@@ -162,7 +162,7 @@ theorem geometricFrobeniusBaseChange_extension_comp_hom :
       geometricFrobeniusBaseChangePow_fst, fieldBaseChangeExtensionIso_hom_fst_assoc,
       geometricFrobeniusBaseChange_comp_fst_assoc, geometricFrobenius_left]
     congr 1
-    exact absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)
+    exact AlgebraicGeometry.absoluteFrobeniusPow_naturality (extensionProj Y k') p _ _ (q * m)
   · rw [Category.assoc, Category.assoc, fieldBaseChangeExtensionIso_hom_snd,
       geometricFrobeniusBaseChangePow_snd, fieldBaseChangeExtensionIso_hom_snd,
       geometricFrobeniusBaseChange_comp_snd]

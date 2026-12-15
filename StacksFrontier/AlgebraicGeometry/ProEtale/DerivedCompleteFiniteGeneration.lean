@@ -76,11 +76,12 @@ universe, which is where the module-theoretic input
 * [Stacks Project, Tag 09B9](https://stacks.math.columbia.edu/tag/09B9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe t u v w
 
@@ -114,8 +115,9 @@ end DerivedCompleteRecurrence
 
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Gluing along a disjoint clopen decomposition.** Over a finite family of objects of
 `X_proétale` which generates a covering sieve and whose underlying schemes form a disjoint clopen
@@ -125,8 +127,8 @@ theorem existsUnique_glue_of_isClopenDecompositionCover {W : X.ProEt} {n : ℕ}
     (V : Fin n → X.ProEt) (f : (i : Fin n) → V i ⟶ W)
     (hdec : IsClopenDecompositionCover (fun i ↦ (ProEtale.proetaleToScheme X).obj (V i))
       (fun i ↦ (ProEtale.proetaleToScheme X).map (f i)))
-    (hcover : Sieve.ofArrows V f ∈ ProEt.topology X W)
-    (F : Sheaf (ProEt.topology X) (Type t)) (s : ∀ i, F.obj.obj (op (V i))) :
+    (hcover : Sieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.ProEt.topology X W)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type t)) (s : ∀ i, F.obj.obj (op (V i))) :
     ∃! x : F.obj.obj (op W), ∀ i, F.obj.map (f i).op x = s i := by
   classical
   let Q := ProEtale.proetaleToScheme X
@@ -149,7 +151,7 @@ theorem existsUnique_glue_of_isClopenDecompositionCover {W : X.ProEt} {n : ℕ}
         exact (hdec.disjoint i j hij).le_bot ⟨⟨_, rfl⟩, hmemj⟩
       have _ : IsEmpty Z.left := hZ
       let _ : Unique (F.obj.obj (op Z)) :=
-        Types.isTerminalEquivUnique _ (Sheaf.isTerminalOfBotCover F Z (ProEt.bot_mem_topology Z))
+        Types.isTerminalEquivUnique _ (Sheaf.isTerminalOfBotCover F Z (AlgebraicGeometry.Scheme.ProEt.bot_mem_topology Z))
       exact Subsingleton.elim _ _
   have hFsh : Presieve.IsSheafFor F.obj (Presieve.ofArrows V f) := by
     rw [Presieve.isSheafFor_iff_generate]; exact F.property.isSheafFor _ hcover
@@ -159,19 +161,20 @@ theorem existsUnique_glue_of_isClopenDecompositionCover {W : X.ProEt} {n : ℕ}
 end AlgebraicGeometry.Scheme.ProEt
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification of presheaves of modules in `Type (u + 1)` on a slice of the small pro-étale
 site of `X : Scheme.{u}`, with the value universe pinned. -/
-theorem hasSheafify_proetale_over_moduleCat_succ (X : Scheme.{u}) (R : Type (u + 1)) [Ring R]
+theorem hasSheafify_proetale_over_moduleCat_succ (X : AlgebraicGeometry.Scheme.{u}) (R : Type (u + 1)) [Ring R]
     (V : X.ProEt) :
-    HasSheafify ((Scheme.ProEt.topology X).over V) (ModuleCat.{u + 1} R) :=
+    HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) (ModuleCat.{u + 1} R) :=
   Stacks.ConstantSheaf.hasSheafify_over_moduleCat.{u + 1, u, u + 1, u} _ R V
 
 /-- Sheafification on a slice of the small pro-étale site commutes with the forgetful functor of
 modules in `Type (u + 1)`, with the value universe pinned. -/
-theorem preservesSheafification_proetale_over_forget_moduleCat_succ (X : Scheme.{u})
+theorem preservesSheafification_proetale_over_forget_moduleCat_succ (X : AlgebraicGeometry.Scheme.{u})
     (R : Type (u + 1)) [Ring R] (V : X.ProEt) :
-    ((Scheme.ProEt.topology X).over V).PreservesSheafification (forget (ModuleCat.{u + 1} R)) :=
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).PreservesSheafification (forget (ModuleCat.{u + 1} R)) :=
   Stacks.ConstantSheaf.preservesSheafification_forget_moduleCat_of_univLE.{u + 1, u, u + 1, u + 1}
     _ R
 
@@ -181,9 +184,9 @@ attribute [local instance] hasSheafify_proetale_moduleCat_succ
 
 /-- The sieve of arrows `Z ⟶ V` along which a section `y` of a sheaf of `R`-modules on
 `X_proétale` restricts into the span of the restrictions of a family of global sections. -/
-def globalSectionsSpanSieve (X : Scheme.{u}) {R : Type (u + 1)} [CommRing R]
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} R)) {ι : Type}
-    (σ : ι → G.obj.obj (op (Scheme.ProEt.mk (𝟙 X)))) {V : X.ProEt} (y : G.obj.obj (op V)) :
+def globalSectionsSpanSieve (X : AlgebraicGeometry.Scheme.{u}) {R : Type (u + 1)} [CommRing R]
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} R)) {ι : Type}
+    (σ : ι → G.obj.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) {V : X.ProEt} (y : G.obj.obj (op V)) :
     Sieve V where
   arrows Z g := G.obj.map g.op y ∈ Submodule.span R (Set.range fun i =>
     G.obj.map ((isTerminalProEtId X).from Z).op (σ i))
@@ -204,9 +207,9 @@ def globalSectionsSpanSieve (X : Scheme.{u}) {R : Type (u + 1)} [CommRing R]
     exact h1
 
 /-- Membership in `globalSectionsSpanSieve`. -/
-theorem mem_globalSectionsSpanSieve_iff (X : Scheme.{u}) {R : Type (u + 1)} [CommRing R]
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} R)) {ι : Type}
-    (σ : ι → G.obj.obj (op (Scheme.ProEt.mk (𝟙 X)))) {V : X.ProEt} (y : G.obj.obj (op V))
+theorem mem_globalSectionsSpanSieve_iff (X : AlgebraicGeometry.Scheme.{u}) {R : Type (u + 1)} [CommRing R]
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} R)) {ι : Type}
+    (σ : ι → G.obj.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) {V : X.ProEt} (y : G.obj.obj (op V))
     {Z : X.ProEt} (g : Z ⟶ V) :
     globalSectionsSpanSieve X G σ y g ↔ G.obj.map g.op y ∈ Submodule.span R (Set.range fun i =>
       G.obj.map ((isTerminalProEtId X).from Z).op (σ i)) := Iff.rfl
@@ -220,17 +223,17 @@ locally an `R`-linear combination of their restrictions.
 The covering trivializing `G` is refined by a finite disjoint clopen decomposition of `X`
 ([Stacks, Tag 098F]); on each piece `G` is the constant sheaf of a finite module, whose
 generators give sections over the piece; these are extended by zero to the other pieces. -/
-theorem exists_finite_globalSections_locallyGenerating (X : Scheme.{u}) [IsAffine X]
+theorem exists_finite_globalSections_locallyGenerating (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hX : IsWContractible.{u, u} Γ(X, ⊤)) {R : Type (u + 1)} [CommRing R]
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} R))
-    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R (Scheme.ProEt.topology X) G) :
-    ∃ (ι : Type) (_ : Fintype ι) (σ : ι → G.obj.obj (op (Scheme.ProEt.mk (𝟙 X)))),
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} R))
+    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R (AlgebraicGeometry.Scheme.ProEt.topology X) G) :
+    ∃ (ι : Type) (_ : Fintype ι) (σ : ι → G.obj.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))),
       ∀ (V : X.ProEt) (y : G.obj.obj (op V)),
-        globalSectionsSpanSieve X G σ y ∈ Scheme.ProEt.topology X V := by
+        globalSectionsSpanSieve X G σ y ∈ AlgebraicGeometry.Scheme.ProEt.topology X V := by
   classical
-  let J := Scheme.ProEt.topology X
-  let T := Scheme.ProEt.mk (𝟙 X)
-  have hT : IsAffine T.left := ‹IsAffine X›
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
+  let T := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
+  have hT : AlgebraicGeometry.IsAffine T.left := ‹AlgebraicGeometry.IsAffine X›
   obtain ⟨K, Vf, v, hv, hV⟩ := hG T
   obtain ⟨n, U, f, hdec, hcov, hmem⟩ :=
     Scheme.ProEt.exists_clopenRefinement_of_isWContractible T hX (Sieve.ofArrows Vf v) hv
@@ -324,7 +327,7 @@ attribute [local instance] HasDerivedCategory.standard
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
 
-variable (X : Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ] (I : Ideal Λ)
 
 /-- Scalars restrict to scalars. -/
 theorem constantCoefficientScalar_map {U V : X.ProEt} (h : V ⟶ U) (l : Λ) :
@@ -355,7 +358,7 @@ theorem constantCoefficientRingReduction_app_ringMap (U : X.ProEt) (c : ULift.{u
   let π : ULift.{u + 1} Λ →+* ULift.{u + 1} (Λ ⧸ I) :=
     (ULift.ringEquiv.{u + 1, u + 1} (R := Λ ⧸ I)).symm.toRingHom.comp
       ((Ideal.Quotient.mk I).comp (ULift.ringEquiv.{u + 1, u + 1} (R := Λ)).toRingHom)
-  have h₀ := NatTrans.congr_app (toSheafify_naturality (Scheme.ProEt.topology X)
+  have h₀ := NatTrans.congr_app (toSheafify_naturality (AlgebraicGeometry.Scheme.ProEt.topology X)
     ((Functor.const X.ProEtᵒᵖ).map (CommRingCat.ofHom π))) (op U)
   have h := congrArg (fun φ => CommRingCat.Hom.hom φ c) h₀
   simp only [NatTrans.comp_app, CommRingCat.hom_comp, RingHom.coe_comp,
@@ -367,14 +370,14 @@ variable [IsNoetherianRing Λ]
 /-- **The sections of `IΛ̲` over an affine weakly contractible object are generated by `I`.** A
 section of `Λ̲` over such an object which vanishes modulo `I` lies in the ideal generated by the
 scalars of the elements of `I`. -/
-theorem mem_span_constantCoefficientScalar_of_reduction_eq_zero (W : X.ProEt) [IsAffine W.left]
+theorem mem_span_constantCoefficientScalar_of_reduction_eq_zero (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
     (f : (Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.obj (op W))
     (hf : ((constantCoefficientRingReduction.{u, u + 1, u} X Λ I).hom.app (op W)).hom f = 0) :
     f ∈ Ideal.span (constantCoefficientScalar X Λ W '' I) := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let O :=
     Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O
   let a := constantCoefficientRingMap.{u, u + 1, u} X Λ
@@ -443,14 +446,14 @@ the members of a family of objects covering the site is an epimorphism. -/
 theorem epi_of_surjective_sections
     {A F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ)}
     (α : A ⟶ F) (P : ObjectProperty X.ProEt)
-    (hP : (Scheme.ProEt.topology X).HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (AlgebraicGeometry.Scheme.ProEt.topology X) P))
     (h : ∀ W, P W → Function.Surjective (α.val.app (op W))) : Epi α := by
   let R :=
     Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O
   have hls : Sheaf.IsLocallySurjective ((SheafOfModules.toSheaf R).map α) := by
     refine ⟨fun {U} x => ?_⟩
     obtain ⟨ι, V, f, hf, hV⟩ := hP U
-    refine (Scheme.ProEt.topology X).superset_covering (fun Z g hg => ?_) hf
+    refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering (fun Z g hg => ?_) hf
     obtain ⟨i, a, rfl⟩ := (Sieve.mem_ofArrows_iff V f g).mp hg
     obtain ⟨t, ht⟩ := h (V i) (hV i) (F.val.map (f i).op x)
     refine ⟨A.val.map a.op t, ?_⟩
@@ -508,28 +511,28 @@ w-contractible ring of global sections, and let `M` be a sheaf of `Λ̲`-modules
 whose underlying sheaf of `Λ`-modules is a locally constant sheaf of `Λ/I`-modules of finite type.
 There are finitely many global sections of `M` whose restrictions generate the sections of `M`
 over every affine object with w-contractible ring of global sections. -/
-theorem exists_finite_globalSections_span (hX : IsWContractible.{u, u} Γ(X, ⊤)) [IsAffine X]
+theorem exists_finite_globalSections_span (hX : IsWContractible.{u, u} Γ(X, ⊤)) [AlgebraicGeometry.IsAffine X]
     (M : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} (Λ ⧸ I)))
-    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (Λ ⧸ I) (Scheme.ProEt.topology X) G)
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} (Λ ⧸ I)))
+    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (Λ ⧸ I) (AlgebraicGeometry.Scheme.ProEt.topology X) G)
     (e : (toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj M ≅
       (restrictQuotientScalars.{u + 1, u + 1, u} X Λ I).obj G) :
-    ∃ (ι : Type) (_ : Fintype ι) (σ : ι → M.val.obj (op (Scheme.ProEt.mk (𝟙 X)))),
-      ∀ (W : X.ProEt) [IsAffine W.left], IsWContractible.{u, u} Γ(W.left, ⊤) →
+    ∃ (ι : Type) (_ : Fintype ι) (σ : ι → M.val.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))),
+      ∀ (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left], IsWContractible.{u, u} Γ(W.left, ⊤) →
         ∀ q : M.val.obj (op W), q ∈ Submodule.span
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.obj (op W))
           (Set.range fun k => sectionRestriction X Λ M ((isTerminalProEtId X).from W) (σ k)) := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let O :=
     Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O
-  let tr : ∀ V : X.ProEt, V ⟶ Scheme.ProEt.mk (𝟙 X) := fun V => (isTerminalProEtId X).from V
+  let tr : ∀ V : X.ProEt, V ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X) := fun V => (isTerminalProEtId X).from V
   obtain ⟨ι, _, σ', hσ'⟩ := exists_finite_globalSections_locallyGenerating X hX G hG
   let ψ : ∀ V : X.ProEt, ((restrictQuotientScalars.{u + 1, u + 1, u} X Λ I).obj G).obj.obj (op V)
       →ₗ[Λ] ((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj M).obj.obj (op V) :=
     fun V => (e.inv.hom.app (op V)).hom
-  let σ : ι → M.val.obj (op (Scheme.ProEt.mk (𝟙 X))) := fun k => ψ _ (σ' k)
+  let σ : ι → M.val.obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))) := fun k => ψ _ (σ' k)
   refine ⟨ι, inferInstance, σ, fun W _ hW q => ?_⟩
   let x : G.obj.obj (op W) := e.hom.hom.app (op W) q
   obtain ⟨n, V, g, hdec, hcov, hmem⟩ :=
@@ -599,7 +602,7 @@ attribute [local instance] KoszulCompletion.derivedCountableProducts
 
 /-- Over an affine weakly contractible object, the sections of the ideal sheaf `IΛ̲` form the
 ideal generated by the scalars of `I`. -/
-theorem idealSections_constantCoefficientIdealSheaf_eq (W : X.ProEt) [IsAffine W.left]
+theorem idealSections_constantCoefficientIdealSheaf_eq (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) :
     RingedSite.idealSections (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
       (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I) (op W) =
@@ -613,7 +616,7 @@ theorem idealSections_constantCoefficientIdealSheaf_eq (W : X.ProEt) [IsAffine W
 
 /-- Over an affine weakly contractible object, the sections of the ideal sheaf `IΛ̲` are
 finitely generated. -/
-theorem fg_constantCoefficientIdealSheaf_obj_of_isWContractible (W : X.ProEt) [IsAffine W.left]
+theorem fg_constantCoefficientIdealSheaf_obj_of_isWContractible (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) :
     ((constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I).toSubmodule.obj (op W)).FG := by
   change (RingedSite.idealSections (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
@@ -625,7 +628,7 @@ theorem fg_constantCoefficientIdealSheaf_obj_of_isWContractible (W : X.ProEt) [I
 `Λ̲`-modules is an `I`-multiple of it. -/
 theorem mem_ideal_smul_of_mem_idealSections_smul
     (M : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
-    (W : X.ProEt) [IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
+    (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
     (m : M.val.obj (op W))
     (hm : m ∈ RingedSite.idealSections (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
       (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I) (op W) •
@@ -681,28 +684,28 @@ which is derived complete, and such that `ℱ/Iℱ` is a locally constant sheaf 
 finite type. Then there is an integer `t` and a surjection `(Λ̲^∧)^{⊕t} ⟶ ℱ`. -/
 @[stacks 09BZ]
 theorem exists_epi_sigma_completedConstantSheaf_of_isDerivedComplete
-    [IsAffine X] (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
+    [AlgebraicGeometry.IsAffine X] (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
     (hF : RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1}
       (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
       (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj F))
-    (hFI : ∃ G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} (Λ ⧸ I)),
-      Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (Λ ⧸ I) (Scheme.ProEt.topology X) G ∧
+    (hFI : ∃ G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} (Λ ⧸ I)),
+      Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (Λ ⧸ I) (AlgebraicGeometry.Scheme.ProEt.topology X) G ∧
       Nonempty ((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj
           (cokernel (RingedSite.idealPowerProduct (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
             (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I) F 1).ι) ≅
         (restrictQuotientScalars.{u + 1, u + 1, u} X Λ I).obj G)) :
     ∃ t : ℕ, ∃ α : (∐ fun _ : Fin t =>
         (moduleSheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj
-          (Stacks.ConstantSheaf.completedConstantSheaf (Scheme.ProEt.topology X) I)) ⟶ F,
+          (Stacks.ConstantSheaf.completedConstantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) I)) ⟶ F,
       Epi α := by
   classical
   obtain ⟨G, hG, ⟨e⟩⟩ := hFI
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let 𝒪 := constantCoefficientRingedSite.{u, u + 1, u} X Λ
   let R := Stacks.SheafOfModules.Tensor.ringSheaf 𝒪.O
-  let T := Scheme.ProEt.mk (𝟙 X)
+  let T := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
   let tr : ∀ V : X.ProEt, V ⟶ T := fun V => (isTerminalProEtId X).from V
   have hXw : IsWContractible.{u, u} Γ(X, ⊤) := isWContractible_of_isWeaklyContractible X hX
   let hS := Scheme.ProEt.slicedObjectsSituation X R
@@ -725,7 +728,7 @@ theorem exists_epi_sigma_completedConstantSheaf_of_isDerivedComplete
       exact ⟨x, hfac x⟩
     · rw [hfac] at hx
       exact (Submodule.Quotient.mk_eq_zero _).mp (hbij.1 (hx.trans (map_zero _).symm))
-  have hTa : IsAffine T.left := ‹IsAffine X›
+  have hTa : AlgebraicGeometry.IsAffine T.left := ‹AlgebraicGeometry.IsAffine X›
   have hTB : hS.B T := ⟨hTa, isWeaklyContractible_of_isWContractible T hXw⟩
   -- finitely many global sections generating the reduction
   obtain ⟨ι, _, σ, hσ⟩ := exists_finite_globalSections_span X Λ I hXw Q G hG e
@@ -734,7 +737,7 @@ theorem exists_epi_sigma_completedConstantSheaf_of_isDerivedComplete
   choose φ' φ hφT hφrange using fun k =>
     exists_completedConstantSheaf_hom_of_isDerivedComplete X Λ I F hF (s k)
   let eι : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm
-  let α := Sigma.desc (fun j : Fin (Fintype.card ι) => φ (eι j))
+  let α := Limits.Sigma.desc (fun j : Fin (Fintype.card ι) => φ (eι j))
   refine ⟨Fintype.card ι, α, ?_⟩
   refine epi_of_surjective_sections X Λ α hS.B hS.hasEnoughObjects fun W hW => ?_
   obtain ⟨hWa, hWw⟩ := hW
@@ -834,3 +837,5 @@ theorem exists_epi_sigma_completedConstantSheaf_of_isDerivedComplete
 
 end AlgebraicGeometry.ProEtale
 
+end
+end Stacks

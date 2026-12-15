@@ -71,15 +71,17 @@ Pushing `𝔪_{𝒪_{V, v}}` forward along the two equal composites
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart stalk map -/
 
@@ -92,7 +94,7 @@ isomorphism of stalks at two equal points.
 This is Stacks 00UW for the stalk map, `AlgebraicGeometry.map_maximalIdeal_stalkMap_of_etale`,
 together with the fact that an isomorphism of local rings carries the maximal ideal onto the
 maximal ideal. -/
-theorem map_maximalIdeal_chartStalkMap_of_etale {P Q : Scheme.{u}} (j : Q ⟶ P)
+theorem map_maximalIdeal_chartStalkMap_of_etale {P Q : AlgebraicGeometry.Scheme.{u}} (j : Q ⟶ P)
     [AlgebraicGeometry.Etale j] {u : Q} {v : P} (hj : j.base u = v) :
     Ideal.map ((P.presheaf.stalkCongr (Inseparable.of_eq hj.symm)).hom ≫
         j.stalkMap u).hom (maximalIdeal (P.presheaf.stalk v)) =
@@ -124,7 +126,7 @@ theorem etale_chartSquare_of_isEtale {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     AlgebraicGeometry.Etale j.left.hom := by
   have hUY : IsEtale B S hS (U.toSpace ≫ f) := isEtale_comp B S hS U.etale_toSpace hf
   have hetV : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.toSpace :=
     (isEtale_iff_presheaf_of_yoneda B S hS V.toSpace).1 V.etale_toSpace
   exact etale_of_etaleChart_square B S hS hY hUY (a' := 𝟙 (yoneda.obj U.scheme))
@@ -202,7 +204,7 @@ theorem exists_henselianLocalRingHom_chartSquare_map_maximalIdeal_of_isEtale
       (φ : (henselianLocalRing B S hS Y hY (pointsMap B S hS X f x) hYd : Type (u + 1)) →+*
         (henselianLocalRing B S hS X hX x hXd : Type (u + 1))),
       yoneda.map j ≫ V.toSpace = U.toSpace ≫ f ∧
-        IsAffine V.scheme.left.obj ∧
+        AlgebraicGeometry.IsAffine V.scheme.left.obj ∧
         IsLocalHom φ ∧
         (∀ a, φ (stalkToHenselianLocalRing B S hS Y hY (pointsMap B S hS X f x) hYd V a) =
           stalkToHenselianLocalRing B S hS X hX x hXd U
@@ -321,3 +323,4 @@ end PrimeDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

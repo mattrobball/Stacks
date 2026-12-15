@@ -31,16 +31,18 @@ faithfully flat over `Γ(y)`, and `ℱ` is cartesian between affine objects (Sta
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 attribute [local instance] objModule
 
@@ -105,7 +107,7 @@ include hp in
 object, for a quasi-coherent module: the comparison `Γ(z) ⊗ ℱ(y) ⟶ ℱ(z)` is surjective. -/
 theorem mem_span_range_restrictₛₗ
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) {y z : 𝒳} (k : z ⟶ y) (hy : IsAffineOver B S hS (p.obj y))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {y z : 𝒳} (k : z ⟶ y) (hy : IsAffineOver B S hS (p.obj y))
     (hz : IsAffineOver B S hS (p.obj z)) (x : F.val.obj (op z)) :
     x ∈ Submodule.span (objRing B S hS p z) (Set.range (F.val.restrictₛₗ k.op)) := by
   let := objAlgebra B S hS p k
@@ -128,7 +130,7 @@ for an fppf covering sieve of `y` the restriction of `x` to each member `z ⟶ y
 scheme lies in the span of the restriction of `N`, then `x ∈ N`. -/
 theorem mem_of_forall_mem_restrictedSpan
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) {y : 𝒳} (hy : IsAffineOver B S hS (p.obj y))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {y : 𝒳} (hy : IsAffineOver B S hS (p.obj y))
     (N : Submodule (objRing B S hS p y) (F.val.obj (op y))) {Sv : Sieve y}
     (hSv : Sv ∈ BigFppfOver.associatedTopology B S hS p .fppf y) {x : F.val.obj (op y)}
     (hx : ∀ ⦃z : 𝒳⦄ (k : z ⟶ y), Sv k → IsAffineOver B S hS (p.obj z) →
@@ -142,10 +144,10 @@ theorem mem_of_forall_mem_restrictedSpan
     Module.compHom _ (algebraMap (objRing B S hS p y) (objRing B S hS p (z i)))
   have : ∀ i, IsScalarTower (objRing B S hS p y) (objRing B S hS p (z i))
       (F.val.obj (op (z i))) := fun i => IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
-  have : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
+  have : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
   have : Module.FaithfullyFlat (objRing B S hS p y) (∀ i, objRing B S hS p (z i)) :=
-    _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
+    AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
       (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) hfppf fun _ => rfl
   exact Submodule.mem_of_forall_mem_span_image_of_bijective_liftBaseChange_pi
     (objRing B S hS p y) (fun i => objRing B S hS p (z i))
@@ -156,3 +158,4 @@ theorem mem_of_forall_mem_restrictedSpan
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

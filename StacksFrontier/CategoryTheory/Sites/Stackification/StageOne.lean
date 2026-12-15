@@ -44,18 +44,20 @@ read as claiming them.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
 variable {p : 𝒳 ⥤ 𝒮} {J : GrothendieckTopology 𝒮}
 
 /-- The quotient functor is essentially surjective, being the identity on objects. -/
-instance essSurj_toMorQuotient : (p.toMorQuotient J).EssSurj :=
+instance essSurj_toMorQuotient : ((toMorQuotient p J)).EssSurj :=
   CategoryTheory.Quotient.essSurj_functor _
 
 /-- **Clause (2) of Stacks 02ZN for the first stage, with the trivial covering.** Every object
@@ -65,9 +67,9 @@ so no covering is needed at all.
 
 This is stated in the shape required by
 `CategoryTheory.Functor.IsFibredOneMorphism.of_fullyFaithful`. -/
-theorem exists_isHomLift_id_iso_toMorQuotient_obj (A : p.MorQuotient J) :
-    ∃ (x : 𝒳) (e : (p.toMorQuotient J).obj x ≅ A),
-      (p.morQuotientProj J).IsHomLift (𝟙 ((p.morQuotientProj J).obj A)) e.hom :=
+theorem exists_isHomLift_id_iso_toMorQuotient_obj (A : (MorQuotient p J)) :
+    ∃ (x : 𝒳) (e : ((toMorQuotient p J)).obj x ≅ A),
+      ((morQuotientProj p J)).IsHomLift (𝟙 (((morQuotientProj p J)).obj A)) e.hom :=
   ⟨A.as, Iso.refl _, IsHomLift.id rfl⟩
 
 /-- **The morphism map of the first stage is surjective.** Together with
@@ -77,8 +79,9 @@ quotient are exactly the quotients of those of `𝒳` by local equality; and tog
 
 This is *not* clause (1) of Stacks 02ZN: a separated quotient is not a sheafification. -/
 theorem toMorQuotient_map_surjective {x y : 𝒳}
-    (F : (p.toMorQuotient J).obj x ⟶ (p.toMorQuotient J).obj y) :
-    ∃ a : x ⟶ y, (p.toMorQuotient J).map a = F :=
+    (F : ((toMorQuotient p J)).obj x ⟶ ((toMorQuotient p J)).obj y) :
+    ∃ a : x ⟶ y, ((toMorQuotient p J)).map a = F :=
   exists_eq_toMorQuotient_map F
 
 end CategoryTheory.Functor
+end Stacks

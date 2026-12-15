@@ -41,10 +41,10 @@ objects, hence isomorphic, and the inclusion carries that isomorphism into `D(A)
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AdicCompletionFlatTensor
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AdicCompletionFlatTensor
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -15,6 +15,7 @@ public import Mathlib.Algebra.Module.Defs
 * `units_negOnePow_smul_eq`: the same identity for the action of the unit `Int.negOnePow n : ℤˣ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -33,3 +34,4 @@ public theorem units_negOnePow_smul_eq {R : Type u} [CommRing R] {M : Type*} [Ad
   exact negOnePow_smul_eq n x
 
 end
+end Stacks

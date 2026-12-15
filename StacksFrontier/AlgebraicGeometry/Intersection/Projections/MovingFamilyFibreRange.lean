@@ -59,9 +59,10 @@ undoes the projection to `𝐏(V)` *on the fibre over `λ`*; it is what makes bo
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -109,7 +110,7 @@ public theorem range_lineSection (lam : movingLine k V L) (hlam : IsClosed ({lam
     obtain ⟨z, hz⟩ : x ∈ Set.range (pullback.fst (ambLine k V L)
         (pointOfClosedPoint (movingLineToSpec k V L) lam hlam)).base := by
       rwa [range_pullback_fst_base, range_pointOfClosedPoint_movingLine]
-    exact ⟨_, (congrArg (fun m : pullback (ambLine k V L)
+    exact ⟨_, (congrArg (fun m : Limits.pullback (ambLine k V L)
       (pointOfClosedPoint (movingLineToSpec k V L) lam hlam) ⟶ movingAmbient k V L =>
         m.base z) (isPullback_lineSection k V L lam hlam).isoPullback_inv_fst).trans hz⟩
 
@@ -185,3 +186,4 @@ public theorem topologicalKrullDim_movingFibre (lam : movingLine k V L)
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -233,13 +233,13 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 
 /-- A germ of one presheaf and a finite family of germs of another are represented by sections
 over a single open neighbourhood. -/
-theorem exists_common_germ₂ (P Q : TopCat.Presheaf AddCommGrpCat.{u} X) (x : ↥X) (n : ℕ)
+theorem _root_.Stacks.SheafOfModules.SymPresentation.exists_common_germ₂ (P Q : TopCat.Presheaf AddCommGrpCat.{u} X) (x : ↥X) (n : ℕ)
     (b : ↑(TopCat.Presheaf.stalk P x)) (m : Fin n → ↑(TopCat.Presheaf.stalk Q x)) :
     ∃ (U : Opens ↥X) (hx : x ∈ U) (t : P.obj (op U)) (s : Fin n → Q.obj (op U)),
       TopCat.Presheaf.germ P U x hx t = b ∧
         ∀ i, TopCat.Presheaf.germ Q U x hx (s i) = m i := by
   obtain ⟨U₁, h₁, t₁, ht₁⟩ := TopCat.Presheaf.exists_germ_eq P b
-  obtain ⟨U₂, h₂, s₂, hs₂⟩ := exists_common_germ Q x n m
+  obtain ⟨U₂, h₂, s₂, hs₂⟩ := Stacks.SheafOfModules.SymPresentation.exists_common_germ Q x n m
   refine ⟨U₁ ⊓ U₂, ⟨h₁, h₂⟩, P.map (homOfLE inf_le_left).op t₁,
     fun i => Q.map (homOfLE inf_le_right).op (s₂ i), ?_, fun i => ?_⟩
   · exact (TopCat.Presheaf.germ_res_apply P (homOfLE inf_le_left) x ⟨h₁, h₂⟩ t₁).trans ht₁
@@ -250,7 +250,7 @@ theorem exists_common_germ₂ (P Q : TopCat.Presheaf AddCommGrpCat.{u} X) (x : �
 
 /-- The categorical transport of a degreewise family of sheaves of modules along an equality of
 degrees acts on local sections as `Stacks.degCast`. -/
-theorem eqToHom_val_app {O : Sheaf (Opens.grothendieckTopology ↥X) RingCat.{u}}
+theorem _root_.Stacks.SheafOfModules.SymPresentation.eqToHom_val_app {O : Sheaf (Opens.grothendieckTopology ↥X) RingCat.{u}}
     (Y : ℤ → SheafOfModules.{u} O) {i j : ℤ} (h : i = j) (U : (Opens ↥X)ᵒᵖ)
     (y : (Y i).val.obj U) :
     (eqToHom (congrArg Y h)).val.app U y =
@@ -259,54 +259,54 @@ theorem eqToHom_val_app {O : Sheaf (Opens.grothendieckTopology ↥X) RingCat.{u}
 
 /-! ### The complex of Tag 01CJ in degree `k + 1` -/
 
-variable {M₂ M₁ M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A' B' : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M₂ M₁ M : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A' B' : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ι : M₁ ⟶ A'.piece 1) (κ : M ⟶ B'.piece 1)
-  (hA' : GradedAlgebra.IsSymmetricAlgebra A' ι) (hB' : GradedAlgebra.IsSymmetricAlgebra B' κ)
+  (hA' : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A' ι) (hB' : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B' κ)
   (q : M₂ ⟶ M₁) (p : M₁ ⟶ M) (hqp : q ≫ p = 0)
 
 /-- The three-term complex of Tag 01CJ for symmetric powers in degree `k + 1`:
 `M₂ ⊗ Sym^k(M₁) ⟶ Sym^{k+1}(M₁) ⟶ Sym^{k+1}(M)`. -/
-noncomputable abbrev symComplex (k : ℕ) :
-    ShortComplex (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
-  GradedAlgebra.symmetricPresentationShortComplex
+noncomputable abbrev _root_.Stacks.SheafOfModules.SymPresentation.symComplex (k : ℕ) :
+    ShortComplex (SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+  Stacks.SheafOfModules.GradedAlgebra.symmetricPresentationShortComplex
     (Osharp := Osharp) (M₂ := M₂) (M₁ := M₁) (M := M) (A := A') (B := B') (ι := ι) (κ := κ)
     hA' hB'.1 q p hqp (k : ℤ) ((k + 1 : ℕ) : ℤ) (by omega)
 
 /-- The stalk of the first term of the sequence of Tag 01CJ: the stalk of `M₂ ⊗ Sym^k(M₁)` is
 `M₂ₓ ⊗ Sym^k(M₁ₓ)`. This is the stalk of a tensor product
 (`PresheafOfModules.tensorSheafStalkEquiv`) followed by Tag 01CH in the second factor. -/
-noncomputable def symTensorStalkEquiv (k : ℕ) (x : ↥X) :
+noncomputable def _root_.Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv (k : ℕ) (x : ↥X) :
     ↑(TopCat.Presheaf.stalk
-        (PresheafOfModules.tensorSheafVal Osharp M₂ (A'.piece (k : ℤ))).presheaf x)
+        (Stacks.PresheafOfModules.tensorSheafVal Osharp M₂ (A'.piece (k : ℤ))).presheaf x)
       ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
     ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) ⊗[↑(TopCat.Presheaf.stalk Osharp.obj x)]
-      SymPow.symmetricPower k ↑(TopCat.Presheaf.stalk Osharp.obj x)
+      Stacks.SymPow.symmetricPower k ↑(TopCat.Presheaf.stalk Osharp.obj x)
         ↑(TopCat.Presheaf.stalk M₁.val.presheaf x) :=
-  (PresheafOfModules.tensorSheafStalkEquiv Osharp M₂ (A'.piece (k : ℤ)) x).trans
-    (TensorProduct.congr (LinearEquiv.refl _ _) (symmetricPowerStalkEquiv A' ι hA' k x))
+  (Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp M₂ (A'.piece (k : ℤ)) x).trans
+    (TensorProduct.congr (LinearEquiv.refl _ _) (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' k x))
 
 /-- `symTensorStalkEquiv` sends the germ at `x` of `m ⊗ s₁ ⋯ s_k`, for local sections `m` of `M₂`
 and `sᵢ` of `M₁` over `U`, to `mₓ ⊗ (s₁)ₓ ⋯ (s_k)ₓ` in `M₂ₓ ⊗ Sym^k(M₁ₓ)`. -/
-theorem symTensorStalkEquiv_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (m : M₂.val.obj (op U)) (s : Fin k → M₁.val.obj (op U)) :
-    symTensorStalkEquiv ι hA' k x
-        (PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
+    Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x
+        (Stacks.PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
           (A'.toPresheafGradedAlgebra.homogeneousProd (op U) k
             fun i => ι.val.app (op U) (s i))) =
       TopCat.Presheaf.germ M₂.val.presheaf U x hx m ⊗ₜ
         ⟨∏ i : Fin k, SymmetricAlgebra.ι ↑(TopCat.Presheaf.stalk Osharp.obj x)
             ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
             (TopCat.Presheaf.germ M₁.val.presheaf U x hx (s i)),
-          SymmetricAlgebra.prod_ι_mem _ _⟩ := by
+          Stacks.SymmetricAlgebra.prod_ι_mem _ _⟩ := by
   refine Eq.trans (congrArg
     (TensorProduct.congr (LinearEquiv.refl ↑(TopCat.Presheaf.stalk Osharp.obj x)
-        ↑(TopCat.Presheaf.stalk M₂.val.presheaf x)) (symmetricPowerStalkEquiv A' ι hA' k x))
-    (PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x
+        ↑(TopCat.Presheaf.stalk M₂.val.presheaf x)) (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' k x))
+    (Stacks.PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x
       U hx m _)) ?_
   refine Eq.trans (TensorProduct.congr_tmul _ _ _ _) ?_
   exact congrArg (fun y => TopCat.Presheaf.germ M₂.val.presheaf U x hx m ⊗ₜ y)
-    (Subtype.ext (symmetricPowerStalkEquiv_germ_homogeneousProd A' ι hA' k x U hx s))
+    (Subtype.ext (Stacks.SheafOfModules.symmetricPowerStalkEquiv_germ_homogeneousProd A' ι hA' k x U hx s))
 
 /-! ### The first map of the complex, on the germ of a pure tensor -/
 
@@ -319,12 +319,12 @@ transports that to `A.piece ((k + 1 : ℕ) : ℤ)` along `eqToHom`, and the resu
 *left*-handed ordered product `Stacks.GradedAlgebra.homogeneousProdLeft`, which agrees with the
 right-handed `Stacks.GradedAlgebra.homogeneousProd` that Tag 01CH's germ formula is stated
 with. -/
-theorem stalkMapL_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.SymPresentation.stalkMapL_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (m : M₂.val.obj (op U)) (s : Fin k → M₁.val.obj (op U))
     (s' : Fin (k + 1) → M₁.val.obj (op U)) (hs0 : s' 0 = q.val.app (op U) m)
     (hs : ∀ i : Fin k, s' i.succ = s i) :
-    PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f)
-        (PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
+    Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f)
+        (Stacks.PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
           (A'.toPresheafGradedAlgebra.homogeneousProd (op U) k
             fun i => ι.val.app (op U) (s i))) =
       TopCat.Presheaf.germ (A'.piece ((k + 1 : ℕ) : ℤ)).val.presheaf U x hx
@@ -332,13 +332,13 @@ theorem stalkMapL_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : 
           fun i => ι.val.app (op U) (s' i)) := by
   have hk : (1 : ℤ) + (k : ℤ) = ((k + 1 : ℕ) : ℤ) := by omega
   refine Eq.trans (congrArg
-    (PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f))
-    (PresheafOfModules.tensorSheafGerm_eq Osharp M₂ (A'.piece (k : ℤ)) x U hx m _)) ?_
-  refine Eq.trans (PresheafOfModules.stalkMapL_germ x _ U hx _) ?_
+    (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f))
+    (Stacks.PresheafOfModules.tensorSheafGerm_eq Osharp M₂ (A'.piece (k : ℤ)) x U hx m _)) ?_
+  refine Eq.trans (Stacks.PresheafOfModules.stalkMapL_germ x _ U hx _) ?_
   refine congrArg (TopCat.Presheaf.germ (A'.piece ((k + 1 : ℕ) : ℤ)).val.presheaf U x hx) ?_
-  refine Eq.trans (GradedAlgebra.presentationShortComplex_f_unit hA'.isUniversal q p
-    (GradedAlgebra.pairwiseCommutes_comp p hB'.1) hqp (k : ℤ) ((k + 1 : ℕ) : ℤ) hk (op U) m _) ?_
-  refine Eq.trans (eqToHom_val_app A'.piece hk (op U) _) ?_
+  refine Eq.trans (Stacks.SheafOfModules.GradedAlgebra.presentationShortComplex_f_unit hA'.isUniversal q p
+    (Stacks.SheafOfModules.GradedAlgebra.pairwiseCommutes_comp p hB'.1) hqp (k : ℤ) ((k + 1 : ℕ) : ℤ) hk (op U) m _) ?_
+  refine Eq.trans (Stacks.SheafOfModules.SymPresentation.eqToHom_val_app A'.piece hk (op U) _) ?_
   refine Eq.symm (Eq.trans (A'.toPresheafGradedAlgebra.homogeneousProd_succ (op U) k hk
     (fun i => ι.val.app (op U) (s' i))) ?_)
   exact congrArg₂
@@ -352,33 +352,33 @@ theorem stalkMapL_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : 
 /-- **The first map of the sequence of Tag 01CJ read through the stalk identifications, on a
 germ.** Under Tag 01CH the stalk of the first map carries `germ m ⊗ germ s₁ ⋯ germ s_k` to
 `ι(qₓ(germ m)) · germ s₁ ⋯ germ s_k`, which is what `SymPow.symMulMap` does. -/
-theorem symmetricPowerStalkEquiv_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f_germ (k : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (m : M₂.val.obj (op U)) (s : Fin k → M₁.val.obj (op U))
     (s' : Fin (k + 1) → M₁.val.obj (op U)) (hs0 : s' 0 = q.val.app (op U) m)
     (hs : ∀ i : Fin k, s' i.succ = s i) :
-    (symmetricPowerStalkEquiv A' ι hA' (k + 1) x
-          (PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f)
-            (PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
+    (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x
+          (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f)
+            (Stacks.PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx m
               (A'.toPresheafGradedAlgebra.homogeneousProd (op U) k
                 fun i => ι.val.app (op U) (s i)))) :
         SymmetricAlgebra ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)) =
       SymmetricAlgebra.ι ↑(TopCat.Presheaf.stalk Osharp.obj x)
             ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
-            (PresheafOfModules.stalkMapL x (valHom q)
+            (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q)
               (TopCat.Presheaf.germ M₂.val.presheaf U x hx m)) *
         ∏ i : Fin k, SymmetricAlgebra.ι ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
           (TopCat.Presheaf.germ M₁.val.presheaf U x hx (s i)) := by
-  refine Eq.trans (congrArg (fun t => (symmetricPowerStalkEquiv A' ι hA' (k + 1) x t).val)
-    (stalkMapL_symComplex_f_germ ι κ hA' hB' q p hqp k x U hx m s s' hs0 hs)) ?_
-  refine Eq.trans (symmetricPowerStalkEquiv_germ_homogeneousProd A' ι hA' (k + 1) x U hx s') ?_
+  refine Eq.trans (congrArg (fun t => (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x t).val)
+    (Stacks.SheafOfModules.SymPresentation.stalkMapL_symComplex_f_germ ι κ hA' hB' q p hqp k x U hx m s s' hs0 hs)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.symmetricPowerStalkEquiv_germ_homogeneousProd A' ι hA' (k + 1) x U hx s') ?_
   refine Eq.trans (Fin.prod_univ_succ fun i => SymmetricAlgebra.ι
     ↑(TopCat.Presheaf.stalk Osharp.obj x) ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
     (TopCat.Presheaf.germ M₁.val.presheaf U x hx (s' i))) ?_
   refine congrArg₂ (· * ·) ?_ (Finset.prod_congr rfl fun i _ => ?_)
   · exact congrArg _ ((congrArg (TopCat.Presheaf.germ M₁.val.presheaf U x hx) hs0).trans
-      (PresheafOfModules.stalkMapL_germ x (valHom q) U hx m).symm)
+      (Stacks.PresheafOfModules.stalkMapL_germ x (Stacks.SheafOfModules.SymPresentation.valHom q) U hx m).symm)
   · exact congrArg _ (congrArg (TopCat.Presheaf.germ M₁.val.presheaf U x hx) (hs i))
 
 /-! ### The first map of the complex on every stalk element -/
@@ -391,26 +391,26 @@ statement is that equality applied to a stalk element.
 The identification of Tag 01CH is pinned down only on products of degree-one generators, so the
 proof is the germ computation `symmetricPowerStalkEquiv_symComplex_f_germ` extended by
 `SymPow.ext_of_prod_ι` in the second tensor factor and by `TensorProduct.ext'` in the first. -/
-theorem symmetricPowerStalkEquiv_symComplex_f_comp (k : ℕ) (x : ↥X) :
-    (symmetricPowerStalkEquiv A' ι hA' (k + 1) x).toLinearMap.comp
-        ((PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f)).comp
-          (symTensorStalkEquiv ι hA' k x).symm.toLinearMap) =
-      SymPow.symMulMap k (PresheafOfModules.stalkMapL x (valHom q) :
+theorem _root_.Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f_comp (k : ℕ) (x : ↥X) :
+    (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x).toLinearMap.comp
+        ((Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f)).comp
+          (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm.toLinearMap) =
+      Stacks.SymPow.symMulMap k (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q) :
           ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
             ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)) := by
   refine TensorProduct.ext' fun mbar ybar => ?_
-  have hlin : ((symmetricPowerStalkEquiv A' ι hA' (k + 1) x).toLinearMap.comp
-        ((PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f)).comp
-          (symTensorStalkEquiv ι hA' k x).symm.toLinearMap)).comp
+  have hlin : ((Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x).toLinearMap.comp
+        ((Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f)).comp
+          (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm.toLinearMap)).comp
           (TensorProduct.mk ↑(TopCat.Presheaf.stalk Osharp.obj x)
             ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) _ mbar) =
-      (SymPow.symMulMap k (PresheafOfModules.stalkMapL x (valHom q) :
+      (Stacks.SymPow.symMulMap k (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q) :
           ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
             ↑(TopCat.Presheaf.stalk M₁.val.presheaf x))).comp
         (TensorProduct.mk ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) _ mbar) := by
-    refine SymPow.ext_of_prod_ι fun sbar => ?_
-    refine (exists_common_germ₂ M₂.val.presheaf M₁.val.presheaf x k mbar sbar).elim
+    refine Stacks.SymPow.ext_of_prod_ι fun sbar => ?_
+    refine (Stacks.SheafOfModules.SymPresentation.exists_common_germ₂ M₂.val.presheaf M₁.val.presheaf x k mbar sbar).elim
       fun U hU => hU.elim fun hx hU' => hU'.elim fun mm hU'' =>
         hU''.elim fun ss hss => ?_
     have hm : mbar = TopCat.Presheaf.germ M₂.val.presheaf U x hx mm := hss.1.symm
@@ -418,31 +418,31 @@ theorem symmetricPowerStalkEquiv_symComplex_f_comp (k : ℕ) (x : ↥X) :
       (funext hss.2).symm
     subst hm
     subst hs
-    have hsymm : (symTensorStalkEquiv ι hA' k x).symm
+    have hsymm : (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm
           (TopCat.Presheaf.germ M₂.val.presheaf U x hx mm ⊗ₜ
             ⟨∏ i : Fin k, SymmetricAlgebra.ι ↑(TopCat.Presheaf.stalk Osharp.obj x)
                 ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
                 (TopCat.Presheaf.germ M₁.val.presheaf U x hx (ss i)),
-              SymmetricAlgebra.prod_ι_mem _ _⟩) =
-        PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx mm
+              Stacks.SymmetricAlgebra.prod_ι_mem _ _⟩) =
+        Stacks.PresheafOfModules.tensorSheafGerm Osharp M₂ (A'.piece (k : ℤ)) x U hx mm
           (A'.toPresheafGradedAlgebra.homogeneousProd (op U) k
             fun i => ι.val.app (op U) (ss i)) :=
-      (symTensorStalkEquiv ι hA' k x).symm_apply_eq.2
-        (symTensorStalkEquiv_germ ι hA' k x U hx mm ss).symm
-    refine Subtype.ext (Eq.trans (congrArg (fun y => (symmetricPowerStalkEquiv A' ι hA' (k + 1) x
-        (PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f) y)).val)
+      (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm_apply_eq.2
+        (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv_germ ι hA' k x U hx mm ss).symm
+    refine Subtype.ext (Eq.trans (congrArg (fun y => (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f) y)).val)
       hsymm) ?_)
-    refine Eq.trans (symmetricPowerStalkEquiv_symComplex_f_germ ι κ hA' hB' q p hqp k x U hx
+    refine Eq.trans (Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f_germ ι κ hA' hB' q p hqp k x U hx
       mm ss (Fin.cons (q.val.app (op U) mm) ss) (Fin.cons_zero _ _)
       fun i => Fin.cons_succ _ _ i) ?_
-    exact (SymPow.symMulMap_tmul k (PresheafOfModules.stalkMapL x (valHom q) :
+    exact (Stacks.SymPow.symMulMap_tmul k (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q) :
           ↑(TopCat.Presheaf.stalk M₂.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
             ↑(TopCat.Presheaf.stalk M₁.val.presheaf x))
       (TopCat.Presheaf.germ M₂.val.presheaf U x hx mm)
       ⟨∏ i : Fin k, SymmetricAlgebra.ι ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk M₁.val.presheaf x)
           (TopCat.Presheaf.germ M₁.val.presheaf U x hx (ss i)),
-        SymmetricAlgebra.prod_ι_mem _ _⟩).symm
+        Stacks.SymmetricAlgebra.prod_ι_mem _ _⟩).symm
   exact DFunLike.congr_fun hlin ybar
 
 /-- **The stalk of the first map of the sequence of Tag 01CJ is `SymPow.symMulMap`.** Read through
@@ -454,53 +454,53 @@ Tag 01CH on the target, the stalk at `x` of
 This is `symmetricPowerStalkEquiv_symComplex_f_comp` applied to `z`, after replacing `z` by
 `(symTensorStalkEquiv ι hA' k x).symm (symTensorStalkEquiv ι hA' k x z)` so that the composite
 there is the one being applied. -/
-theorem symmetricPowerStalkEquiv_symComplex_f (k : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f (k : ℕ) (x : ↥X)
     (z : ↑(TopCat.Presheaf.stalk
-      (PresheafOfModules.tensorSheafVal Osharp M₂ (A'.piece (k : ℤ))).presheaf x)) :
-    symmetricPowerStalkEquiv A' ι hA' (k + 1) x
-        (PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f) z) =
-      SymPow.symMulMap k (PresheafOfModules.stalkMapL x (valHom q))
-        (symTensorStalkEquiv ι hA' k x z) := by
-  refine Eq.trans (congrArg (fun y => symmetricPowerStalkEquiv A' ι hA' (k + 1) x
-    (PresheafOfModules.stalkMapL x (valHom (symComplex ι κ hA' hB' q p hqp k).f) y))
-    ((symTensorStalkEquiv ι hA' k x).symm_apply_apply z).symm) ?_
+      (Stacks.PresheafOfModules.tensorSheafVal Osharp M₂ (A'.piece (k : ℤ))).presheaf x)) :
+    Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f) z) =
+      Stacks.SymPow.symMulMap k (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q))
+        (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x z) := by
+  refine Eq.trans (congrArg (fun y => Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x
+    (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).f) y))
+    ((Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm_apply_apply z).symm) ?_
   exact DFunLike.congr_fun
-    (symmetricPowerStalkEquiv_symComplex_f_comp ι κ hA' hB' q p hqp k x)
-    (symTensorStalkEquiv ι hA' k x z)
+    (Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f_comp ι κ hA' hB' q p hqp k x)
+    (Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x z)
 
 /-! ### Exactness -/
 
 include hqp in
 /-- A composite of morphisms of sheaves of modules which is zero is zero on every stalk. Proved
 through germs, since every element of a stalk is a germ. -/
-theorem stalkMapL_comp_eq_zero (x : ↥X) (w : ↑(TopCat.Presheaf.stalk M₂.val.presheaf x)) :
-    PresheafOfModules.stalkMapL x (valHom p)
-      (PresheafOfModules.stalkMapL x (valHom q) w) = 0 := by
+theorem _root_.Stacks.SheafOfModules.SymPresentation.stalkMapL_comp_eq_zero (x : ↥X) (w : ↑(TopCat.Presheaf.stalk M₂.val.presheaf x)) :
+    Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom p)
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q) w) = 0 := by
   refine (TopCat.Presheaf.exists_germ_eq M₂.val.presheaf w).elim fun U hU =>
     hU.elim fun hx hU' => hU'.elim fun w₀ hw₀ => ?_
-  refine Eq.trans (congrArg (fun y => PresheafOfModules.stalkMapL x (valHom p)
-    (PresheafOfModules.stalkMapL x (valHom q) y)) hw₀.symm) ?_
-  refine Eq.trans (congrArg (PresheafOfModules.stalkMapL x (valHom p))
-    (PresheafOfModules.stalkMapL_germ x (valHom q) U hx w₀)) ?_
-  refine Eq.trans (PresheafOfModules.stalkMapL_germ x (valHom p) U hx _) ?_
+  refine Eq.trans (congrArg (fun y => Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom p)
+    (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q) y)) hw₀.symm) ?_
+  refine Eq.trans (congrArg (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom p))
+    (Stacks.PresheafOfModules.stalkMapL_germ x (Stacks.SheafOfModules.SymPresentation.valHom q) U hx w₀)) ?_
+  refine Eq.trans (Stacks.PresheafOfModules.stalkMapL_germ x (Stacks.SheafOfModules.SymPresentation.valHom p) U hx _) ?_
   refine Eq.trans (congrArg (TopCat.Presheaf.germ M.val.presheaf U x hx) ?_) (map_zero _)
-  exact ((comp_val_app_apply q p (op U) w₀).symm.trans
+  exact ((Stacks.Root.SheafOfModules.comp_val_app_apply q p (op U) w₀).symm.trans
     (congrArg (fun g : M₂ ⟶ M => g.val.app (op U) w₀) hqp)).trans
-    (zero_val_app_apply (op U) w₀)
+    (Stacks.Root.SheafOfModules.zero_val_app_apply (op U) w₀)
 
 /-- The stalkwise form of an exact presentation `M₂ ⟶ M₁ ⟶ M`: the image of `qₓ` is the kernel
 of `pₓ`, in the `CommRingCat`-linear spelling of the stalk maps. This is
 `AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact` read through
 `SheafOfModules.SymPresentation.stalkMap_apply`. -/
-theorem range_stalkMapL_eq_ker_stalkMapL (hS : (ShortComplex.mk q p hqp).Exact) (x : ↥X) :
-    LinearMap.range (PresheafOfModules.stalkMapL x (valHom q)) =
-      LinearMap.ker (PresheafOfModules.stalkMapL x (valHom p)) := by
-  have hstalk := (AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact
+theorem _root_.Stacks.SheafOfModules.SymPresentation.range_stalkMapL_eq_ker_stalkMapL (hS : (ShortComplex.mk q p hqp).Exact) (x : ↥X) :
+    LinearMap.range (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q)) =
+      LinearMap.ker (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom p)) := by
+  have hstalk := (Stacks.AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact
     (ShortComplex.mk q p hqp)).1 hS x
   refine SetLike.ext fun t => ⟨fun ht => ?_, fun ht => ?_⟩
   · refine LinearMap.mem_ker.2 ((LinearMap.mem_range.1 ht).elim fun w hw => ?_)
-    exact Eq.trans (congrArg (PresheafOfModules.stalkMapL x (valHom p)) hw.symm)
-      (stalkMapL_comp_eq_zero q p hqp x w)
+    exact Eq.trans (congrArg (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom p)) hw.symm)
+      (Stacks.SheafOfModules.SymPresentation.stalkMapL_comp_eq_zero q p hqp x w)
   · exact ((ShortComplex.moduleCat_exact_iff _).1 hstalk t (LinearMap.mem_ker.1 ht)).elim
       fun w hw => ⟨w, hw⟩
 
@@ -525,18 +525,18 @@ surjectivity clause alone, in every degree and with no exactness hypothesis, is 
 `SheafOfModules.ExtPresentation.exteriorPresentation_exact` in \
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ExteriorPresentationExact`; those four \
 declarations are the tag's covering set", ega "0 19.5.1" "more general"]
-theorem symmetricPresentation_exact (hS : (ShortComplex.mk q p hqp).Exact) [Epi p] (k : ℕ) :
-    (symComplex ι κ hA' hB' q p hqp k).Exact ∧ Epi (symComplex ι κ hA' hB' q p hqp k).g := by
-  refine ⟨?_, epi_symDesc_app ι κ hA' hB' p (k + 1)⟩
-  refine (AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact _).2 fun x => ?_
+theorem _root_.Stacks.SheafOfModules.SymPresentation.symmetricPresentation_exact (hS : (ShortComplex.mk q p hqp).Exact) [Epi p] (k : ℕ) :
+    (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).Exact ∧ Epi (Stacks.SheafOfModules.SymPresentation.symComplex ι κ hA' hB' q p hqp k).g := by
+  refine ⟨?_, Stacks.SheafOfModules.SymPresentation.epi_symDesc_app ι κ hA' hB' p (k + 1)⟩
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact _).2 fun x => ?_
   refine (ShortComplex.moduleCat_exact_iff _).2 fun t ht => ?_
-  refine ((stalkMapL_symDesc_eq_zero_iff ι κ hA' hB' p q k x
-    (range_stalkMapL_eq_ker_stalkMapL q p hqp hS x) t).1 ht).elim fun w hw => ?_
-  refine ⟨(symTensorStalkEquiv ι hA' k x).symm w,
-    (symmetricPowerStalkEquiv A' ι hA' (k + 1) x).injective ?_⟩
-  refine Eq.trans (symmetricPowerStalkEquiv_symComplex_f ι κ hA' hB' q p hqp k x _) ?_
-  exact Eq.trans (congrArg (SymPow.symMulMap k (PresheafOfModules.stalkMapL x (valHom q)))
-    ((symTensorStalkEquiv ι hA' k x).apply_symm_apply w)) hw
+  refine ((Stacks.SheafOfModules.SymPresentation.stalkMapL_symDesc_eq_zero_iff ι κ hA' hB' p q k x
+    (Stacks.SheafOfModules.SymPresentation.range_stalkMapL_eq_ker_stalkMapL q p hqp hS x) t).1 ht).elim fun w hw => ?_
+  refine ⟨(Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).symm w,
+    (Stacks.SheafOfModules.symmetricPowerStalkEquiv A' ι hA' (k + 1) x).injective ?_⟩
+  refine Eq.trans (Stacks.SheafOfModules.SymPresentation.symmetricPowerStalkEquiv_symComplex_f ι κ hA' hB' q p hqp k x _) ?_
+  exact Eq.trans (congrArg (Stacks.SymPow.symMulMap k (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.SymPresentation.valHom q)))
+    ((Stacks.SheafOfModules.SymPresentation.symTensorStalkEquiv ι hA' k x).apply_symm_apply w)) hw
 
 end SheafOfModules.SymPresentation
 

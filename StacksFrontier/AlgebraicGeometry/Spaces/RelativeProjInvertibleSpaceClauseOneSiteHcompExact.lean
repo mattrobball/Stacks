@@ -47,18 +47,20 @@ itself, and only the leaf identities are checked, each on its own.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section HcompHEq
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (Φ : ∀ {X Y : AlgebraicSpaces B S hS}, (X ⟶ Y) →
     Modules.{u, u} B S hS Y.obj Y.property ⥤ Modules.{u, u} B S hS X.obj X.property)
   (κ : ∀ {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z), Φ g ⋙ Φ f ≅ Φ (f ≫ g))
@@ -112,7 +114,7 @@ theorem compIso_hom_app_comp_eqToHom_comp_hom_eq_canHom_of_heq
       (ObjectProperty.homMk (Stacks.AlgebraicGeometry.ModuleLimits.canHom
           ((BigFppfOver.toScheme B S hS).map c₀) ((BigFppfOver.toScheme B S hS).map q₀) (𝟙 _)
           hcq₀' Z₀.obj ≫
-        (Scheme.Modules.pullbackId _).hom.app Z₀.obj) :
+        (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app Z₀.obj) :
         quasicoherentPullbackObj B S hS c₀ (quasicoherentPullbackObj B S hS q₀ Z₀) ⟶ Z₀)).hom) :
     (κ c q).hom.app Zr ≫ τZ ≫ ρr.hom = (Φ c).map ρq.hom ≫ ρc.hom ≫ Fq := by
   obtain rfl : @Φ = @modulePullback B S hS := eq_of_heq hΦ
@@ -150,6 +152,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -219,7 +222,7 @@ theorem targetSquare_hcomp_exact :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -271,7 +274,7 @@ theorem targetSquare_hcomp_exact :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -293,3 +296,4 @@ theorem targetSquare_hcomp_exact :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

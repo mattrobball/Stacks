@@ -82,13 +82,15 @@ hypothesis is kept in the shape the tag states it and discarded by the proof.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level input -/
 
@@ -96,41 +98,41 @@ namespace AlgebraicGeometry
 functions on its preimage is a finite module, for a finite type morphism with reduced source and
 Nagata target. -/
 theorem finite_integralClosure_of_isNagataScheme
-    {W V : Scheme.{u}} (g : W ⟶ V) [LocallyOfFiniteType g] [QuasiCompact g] [QuasiSeparated g]
-    [IsReduced W] (hV : IsNagataScheme V) (U : V.affineOpens) :
+    {W V : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ V) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+    [AlgebraicGeometry.IsReduced W] (hV : IsNagataScheme V) (U : V.affineOpens) :
     letI := (g.app U.val).hom.toAlgebra
     Module.Finite Γ(V, U.val) (integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val)) := by
-  have : IsFinite g.fromNormalization :=
+  have : AlgebraicGeometry.IsFinite g.fromNormalization :=
     AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType g hV
   let := (g.app U.val).hom.toAlgebra
   let : Algebra Γ(V, U.val) Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) :=
     (g.fromNormalization.app U.val).hom.toAlgebra
-  have h := IsFinite.finite_app g.fromNormalization U.val U.property
+  have h := AlgebraicGeometry.IsFinite.finite_app g.fromNormalization U.val U.property
   let : Module.Finite Γ(V, U.val)
       Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) := RingHom.finite_algebraMap.mp h
-  let e := Scheme.Hom.normalizationObjIso g U.property
+  let e := AlgebraicGeometry.Scheme.Hom.normalizationObjIso g U.property
   let er : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) ≃+*
       integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val) := e.commRingCatIsoToRingEquiv
   have e2 : g ⁻¹ᵁ U.val ≤ g.toNormalization ⁻¹ᵁ (g.fromNormalization ⁻¹ᵁ U.val) := by
-    rw [← Scheme.Hom.comp_preimage g.toNormalization g.fromNormalization U.val,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage g.toNormalization g.fromNormalization U.val,
       g.toNormalization_fromNormalization]
   have hcomp : g.fromNormalization.app U.val ≫
       g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val) (g ⁻¹ᵁ U.val) e2 = g.app U.val := by
     calc
-      _ = Scheme.Hom.appLE g.fromNormalization U.val (g.fromNormalization ⁻¹ᵁ U.val)
+      _ = AlgebraicGeometry.Scheme.Hom.appLE g.fromNormalization U.val (g.fromNormalization ⁻¹ᵁ U.val)
           le_rfl ≫ g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val)
-            (g ⁻¹ᵁ U.val) e2 := by rw [← Scheme.Hom.app_eq_appLE]
-      _ = Scheme.Hom.appLE (g.toNormalization ≫ g.fromNormalization) U.val
-          (g ⁻¹ᵁ U.val) _ := Scheme.Hom.appLE_comp_appLE g.toNormalization
+            (g ⁻¹ᵁ U.val) e2 := by rw [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+      _ = AlgebraicGeometry.Scheme.Hom.appLE (g.toNormalization ≫ g.fromNormalization) U.val
+          (g ⁻¹ᵁ U.val) _ := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE g.toNormalization
             g.fromNormalization U.val (g.fromNormalization ⁻¹ᵁ U.val) (g ⁻¹ᵁ U.val) le_rfl e2
       _ = g.app U.val := by
-        simp only [g.toNormalization_fromNormalization, Scheme.Hom.app_eq_appLE]
+        simp only [g.toNormalization_fromNormalization, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   have her (r : Γ(V, U.val)) : er (algebraMap Γ(V, U.val)
       Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) r) =
       algebraMap Γ(V, U.val) (integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val)) r := by
     apply Subtype.ext
     have hval := ConcreteCategory.congr_hom
-      (Scheme.Hom.normalizationObjIso_hom_val g U.property)
+      (AlgebraicGeometry.Scheme.Hom.normalizationObjIso_hom_val g U.property)
       ((g.fromNormalization.app U.val).hom r)
     calc
       _ = (g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val)
@@ -144,36 +146,36 @@ theorem finite_integralClosure_of_isNagataScheme
 /-- An integral morphism of affine schemes over a Nagata affine base is finite as soon as its
 sections embed into those of a reduced affine scheme of finite type over the base. -/
 theorem isFinite_of_isIntegralHom_of_injective_appTop
-    {V N W : Scheme.{u}} (n : N ⟶ V) (c : W ⟶ N)
-    [IsAffine V] [IsAffine N] [IsAffine W] [IsIntegralHom n]
-    [LocallyOfFiniteType (c ≫ n)] [IsReduced W] (hV : IsNagataScheme V)
+    {V N W : AlgebraicGeometry.Scheme.{u}} (n : N ⟶ V) (c : W ⟶ N)
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine N] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsIntegralHom n]
+    [AlgebraicGeometry.LocallyOfFiniteType (c ≫ n)] [AlgebraicGeometry.IsReduced W] (hV : IsNagataScheme V)
     (hinj : Function.Injective c.appTop.hom) :
-    IsFinite n := by
-  have hVnoeth : IsLocallyNoetherian V :=
+    AlgebraicGeometry.IsFinite n := by
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian V :=
     ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme V).mp hV).1
   have _ : IsNoetherianRing Γ(V, (⊤ : V.Opens)) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top V⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top V⟩
   let instA : Algebra Γ(V, (⊤ : V.Opens)) Γ(N, (⊤ : N.Opens)) := n.appTop.hom.toAlgebra
   let instC : Algebra Γ(V, (⊤ : V.Opens)) Γ(W, (⊤ : W.Opens)) := (c ≫ n).appTop.hom.toAlgebra
   have hfin : Module.Finite Γ(V, (⊤ : V.Opens))
       (integralClosure Γ(V, (⊤ : V.Opens)) Γ(W, (⊤ : W.Opens))) :=
-    finite_integralClosure_of_isNagataScheme (c ≫ n) hV ⟨⊤, isAffineOpen_top V⟩
+    finite_integralClosure_of_isNagataScheme (c ≫ n) hV ⟨⊤, AlgebraicGeometry.isAffineOpen_top V⟩
   have hint : Algebra.IsIntegral Γ(V, (⊤ : V.Opens)) Γ(N, (⊤ : N.Opens)) :=
-    ⟨fun x => n.isIntegral_app ⊤ (isAffineOpen_top V) x⟩
+    ⟨fun x => n.isIntegral_app ⊤ (AlgebraicGeometry.isAffineOpen_top V) x⟩
   let φ : Γ(N, (⊤ : N.Opens)) →ₐ[Γ(V, (⊤ : V.Opens))] Γ(W, (⊤ : W.Opens)) :=
     { c.appTop.hom with
       commutes' := fun r => congrArg (fun k : Γ(V, (⊤ : V.Opens)) ⟶ Γ(W, (⊤ : W.Opens)) => k.hom r)
-        (Scheme.Hom.comp_appTop c n).symm }
+        (AlgebraicGeometry.Scheme.Hom.comp_appTop c n).symm }
   let ψ : Γ(N, (⊤ : N.Opens)) →ₐ[Γ(V, (⊤ : V.Opens))]
       integralClosure Γ(V, (⊤ : V.Opens)) Γ(W, (⊤ : W.Opens)) :=
     AlgHom.codRestrict φ _ fun x => (hint.isIntegral x).map φ
   have hψ : Function.Injective ψ := fun x y h => hinj (congrArg Subtype.val h)
   have hmod : Module.Finite Γ(V, (⊤ : V.Opens)) Γ(N, (⊤ : N.Opens)) :=
     Module.Finite.of_injective ψ.toLinearMap hψ
-  have _ : IsFinite (Spec.map n.appTop) :=
-    (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hmod)
-  have hfac : n = N.isoSpec.hom ≫ Spec.map n.appTop ≫ V.isoSpec.inv := by
-    rw [← Category.assoc, Scheme.isoSpec_hom_naturality n, Category.assoc, Iso.hom_inv_id,
+  have _ : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map n.appTop) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hmod)
+  have hfac : n = N.isoSpec.hom ≫ AlgebraicGeometry.Spec.map n.appTop ≫ V.isoSpec.inv := by
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality n, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   rw [hfac]
   infer_instance
@@ -182,7 +184,7 @@ namespace Space
 
 /-! ### Reduction to affine étale charts of the target -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A representable morphism of algebraic spaces over `S` is finite as soon as, over every
 affine étale chart of its target, the morphism of schemes representing its base change is
@@ -191,16 +193,16 @@ private theorem isFinite_of_affine_etale_tests
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hrep : yoneda.relativelyRepresentable f)
-    (hf : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hf : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (q : yoneda.obj V ⟶ Y),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf q →
         _root_.AlgebraicGeometry.IsFinite
           ((BigFppfOver.toScheme B S hS).map (hrep.snd q))) :
     IsFinite B S hS f := by
   let T := BigFppfOver.toScheme B S hS
-  have key (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+  have key (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
       (P.inverseImage T).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS P
   have _ := key (@_root_.AlgebraicGeometry.IsFinite.{u})
@@ -211,7 +213,7 @@ private theorem isFinite_of_affine_etale_tests
   have hfin : _root_.AlgebraicGeometry.IsFinite (T.map (hrep.snd q)) := by
     have _ := isZariskiLocalAtTarget_isFinite.{u}
     let cover := (T.obj V).affineCover
-    refine IsZariskiLocalAtTarget.of_openCover
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover
       (P := @_root_.AlgebraicGeometry.IsFinite.{u}) cover fun j => ?_
     let T₀ : B.Schemes := B.obj (Scheme.size_lt_of_isOpenImmersion (cover.f j) V.left.property)
     let a₀ : T₀ ⟶ V.left :=
@@ -219,14 +221,14 @@ private theorem isFinite_of_affine_etale_tests
     let Tj : BigFppfOver B S hS := Over.mk (a₀ ≫ V.hom)
     let a : Tj ⟶ V := Over.homMk a₀
     have ha : T.map a = cover.f j := B.inclusion.map_preimage _
-    have hTaff : IsAffine (T.obj Tj) := by
-      change IsAffine (cover.X j); infer_instance
+    have hTaff : AlgebraicGeometry.IsAffine (T.obj Tj) := by
+      change AlgebraicGeometry.IsAffine (cover.X j); infer_instance
     have haEtale : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) a := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) a := by
       change AlgebraicGeometry.Etale (T.map a)
       rw [ha]; infer_instance
     have hqa : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
         (yoneda.map a ≫ q) :=
       (isEtale_of_presheaf_etale B S hS hetale) Tj (yoneda.map a)
         (MorphismProperty.relative_map haEtale)
@@ -252,10 +254,10 @@ private theorem isFinite_of_affine_etale_tests
   have hPull : IsAlgebraicSpace B S hS (Limits.pullback f q) :=
     isAlgebraicSpace_pullback B S hS f q hX hVspace hY
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).relative yoneda (Limits.pullback.snd f q) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).relative yoneda).cancel_left_of_respectsIso
       hpb.isoPullback.hom (Limits.pullback.snd f q)).mp ?_
     rw [hpb.isoPullback_hom_snd]
@@ -282,19 +284,19 @@ theorem IsRelativeNormalization.isFinite_of_isNagata
     (hnorm : IsRelativeNormalization B S hS f ν f')
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hX' : IsAlgebraicSpace B S hS X')
-    (hXnagata : HasEtaleLocalProperty B S hS X fun Z : Scheme.{u} => IsNagataScheme Z)
-    (hYred : HasEtaleLocalProperty B S hS Y fun Z : Scheme.{u} => IsReduced Z)
+    (hXnagata : HasEtaleLocalProperty B S hS X fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z)
+    (hYred : HasEtaleLocalProperty B S hS Y fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (hft : IsFiniteType B S hS f) (_hqs : IsQuasiSeparated B S hS f)
     (hdom : ∀ (V N W : BigFppfOver B S hS) (q : yoneda.obj V ⟶ X) (n : N ⟶ V)
       (i : yoneda.obj N ⟶ X') (w : yoneda.obj W ⟶ Limits.pullback q f) (c : W ⟶ N),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       IsPullback i (yoneda.map n) ν q →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf w →
       IsEtale B S hS w →
       yoneda.map c ≫ i = w ≫ Limits.pullback.snd q f ≫ f' →
@@ -305,13 +307,13 @@ theorem IsRelativeNormalization.isFinite_of_isNagata
   refine isFinite_of_affine_etale_tests B S hS ν hX' hX hrepν.1 fun V hV q hq => ?_
   -- the chart is Nagata, hence Noetherian
   have hVnag : IsNagataScheme (T.obj V) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) hX).mp
+    (exists_atlas_iff_forall_etale B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) hX).mp
       hXnagata V q hq
   -- the base change of `ν` along the chart is represented by an affine scheme, integral over it
   have hpb := hrepν.1.isPullback q
   have hnInt : _root_.AlgebraicGeometry.IsIntegralHom (T.map (hrepν.1.snd q)) :=
     hrepν.2.property q (hrepν.1.fst q) (hrepν.1.snd q) hpb
-  have hNaff : IsAffine (T.obj (hrepν.1.pullback q)) :=
+  have hNaff : AlgebraicGeometry.IsAffine (T.obj (hrepν.1.pullback q)) :=
     isAffine_of_isIntegralHom (T.map (hrepν.1.snd q)) hnInt hV
   -- an affine surjective étale cover of the part of `Y` lying over the chart
   have hVspace : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
@@ -323,21 +325,21 @@ theorem IsRelativeNormalization.isFinite_of_isNagata
       (hft.2 (yoneda.obj V) hVspace (isQuasiCompactSpace_yoneda_of_isAffine B S hS V hV) q)
   -- the cover is an étale chart of `Y`
   have hsnd : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (Limits.pullback.snd q f) :=
     presheaf_of_isPullback B S hS (IsPullback.of_hasPullback q f) hq
   have hchart : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (w ≫ Limits.pullback.snd q f) := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ _ _ (presheaf_etale_of_isEtale B S hS hwEt) hsnd
-  have hWred : IsReduced (T.obj W) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun Z : Scheme.{u} => IsReduced Z) hY).mp
+  have hWred : AlgebraicGeometry.IsReduced (T.obj W) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) hY).mp
       hYred W (w ≫ Limits.pullback.snd q f) hchart
   -- the cover maps to the chart, and that morphism of schemes is of finite type
   let m : W ⟶ V := yoneda.preimage (w ≫ Limits.pullback.fst q f)
   have hm : yoneda.map m = w ≫ Limits.pullback.fst q f := yoneda.map_preimage _
-  have hmft : LocallyOfFiniteType (T.map m) := by
+  have hmft : AlgebraicGeometry.LocallyOfFiniteType (T.map m) := by
     refine hft.1 W V (w ≫ Limits.pullback.snd q f) q m hchart hq ?_
     rw [hm, Category.assoc, Category.assoc, Limits.pullback.condition]
   -- the comparison of the cover with the base change of the normalization
@@ -357,7 +359,7 @@ theorem IsRelativeNormalization.isFinite_of_isNagata
   -- the sections of the base change embed in those of the cover
   have hinj := hdom V (hrepν.1.pullback q) W q (hrepν.1.snd q) (hrepν.1.fst q) w c hV hWaff hq
     hpb hwSurj hwEt hcfst
-  have hcomp : LocallyOfFiniteType (T.map c ≫ T.map (hrepν.1.snd q)) := by
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (T.map c ≫ T.map (hrepν.1.snd q)) := by
     rw [← Functor.map_comp, hcsnd]; exact hmft
   exact isFinite_of_isIntegralHom_of_injective_appTop
     (T.map (hrepν.1.snd q)) (T.map c) hVnag hinj
@@ -367,3 +369,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

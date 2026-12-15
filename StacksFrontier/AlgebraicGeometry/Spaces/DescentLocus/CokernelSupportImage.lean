@@ -54,6 +54,7 @@ This file proves three facts about `C`.
 * [Stacks Project, Tag 0H98](https://stacks.math.columbia.edu/tag/0H98)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -63,15 +64,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The pullback of a map of modules along a morphism of algebraic spaces is an epimorphism
 exactly when the pullback of its cokernel vanishes: pullback is a left adjoint, so it preserves
@@ -94,7 +96,7 @@ theorem epi_modulePullback_map_iff_isZero_cokernel {X' X : AlgebraicSpaces B S h
 `|f|(Supp(Coker φ))`. -/
 theorem epi_modulePullback_fst_map_iff_range_subset {X Y Y' : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y' ⟶ Y) {E F : Modules.{u, u} B S hS X.obj X.property}
-    [E.IsQuasicoherentOnSite] [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite E)] [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hF : SheafOfModules.IsFiniteTypeOnSite F) (φ : E ⟶ F) :
     Epi ((modulePullback B S hS (pullback.fst f g)).map φ) ↔
       Set.range (pointsMap B S hS Y'.obj g.hom) ⊆
@@ -154,7 +156,7 @@ theorem isEtaleLocallyConstructible_image_supportOfSheaf_cokernel
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hqc : IsQuasiCompact B S hS f.hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS
         f.hom) {E F : Modules.{u, u} B S hS X.obj X.property}
-    [E.IsQuasicoherentOnSite] [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite E)] [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hE : SheafOfModules.IsFiniteTypeOnSite E) (hF : SheafOfModules.IsFinitePresentationOnSite F)
     (φ : E ⟶ F) :
     IsEtaleLocallyConstructible B S hS Y.obj (pointsMap B S hS X.obj f.hom ''
@@ -189,3 +191,5 @@ theorem isEtaleLocallyConstructible_image_supportOfSheaf_cokernel
   rwa [himage] at h
 
 end AlgebraicGeometry.Space
+end
+end Stacks

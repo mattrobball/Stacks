@@ -94,7 +94,7 @@ def toTupleZeroCoordinateIso (A : Tuple p f 0) :
 `U ⥤ U₀` of one-entry tuples is an equivalence over `C`, with quasi-inverse the first
 coordinate and unit and counit vertical. -/
 def toTupleZeroIsEquivalenceOver :
-    Functor.IsEquivalenceOver (f ⋙ p) (Tuple.projection p f 0 ⋙ p) (toTupleZero p f) where
+    CategoryTheory.Functor.IsEquivalenceOver (f ⋙ p) (Tuple.projection p f 0 ⋙ p) (toTupleZero p f) where
   inv := Tuple.coordinate p f (0 : Fin 1)
   inv_over := coordinate_zero_comp_eq p f
   unitIso := NatIso.ofComponents (fun x => Iso.refl x)
@@ -153,11 +153,11 @@ def tupleSuccToNerveFibreProduct (n : ℕ) : Tuple p f (n + 1) ⥤ nerveFibrePro
         rfl)
       w := Tuple.Hom.comparison_naturality φ 0 }
   map_id A := by
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · rfl
     · exact Stacks.Cech.tupleHom_ext rfl rfl
   map_comp φ ψ := by
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · rfl
     · exact Stacks.Cech.tupleHom_ext rfl rfl
 
@@ -165,7 +165,7 @@ def tupleSuccToNerveFibreProduct (n : ℕ) : Tuple p f (n + 1) ⥤ nerveFibrePro
 its structure functor to `U_{n + 1}` with the structure functor `Tp (n + 1) ⋙ p`. -/
 theorem fibreProductToNerve_comp_eq (n : ℕ) :
     fibreProductToNerve p f n ⋙ Tuple.projection p f (n + 1) ⋙ p =
-      TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
+      CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
         (Tuple.projection p f n) :=
   CategoryTheory.Functor.ext (fun (P : nerveFibreProduct p f n) => P.hy)
     (fun (P Q : nerveFibreProduct p f n) (k : P ⟶ Q) => by
@@ -194,12 +194,12 @@ def tupleSuccToNerveFibreProductCompIso (n : ℕ) (A : Tuple p f (n + 1)) :
 /-- **The degree `n + 1` term of the Čech nerve of `f : U ⥤ X` is `U ×_X U_n`, over `C`.**
 Prepending a coordinate `U ×_X U_n ⥤ U_{n + 1}` is an equivalence over `C`. -/
 noncomputable def fibreProductToNerveIsEquivalenceOver (n : ℕ) :
-    Functor.IsEquivalenceOver
-      (TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
+    CategoryTheory.Functor.IsEquivalenceOver
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
         (Tuple.projection p f n))
       (Tuple.projection p f (n + 1) ⋙ p) (fibreProductToNerve p f n) :=
   have := isEquivalence_fibreProductToNerve p f n
-  Functor.isEquivalenceOver_of_exists_vertical_iso (fibreProductToNerve_comp_eq p f n)
+  CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso (fibreProductToNerve_comp_eq p f n)
     (fun A => ⟨(tupleSuccToNerveFibreProduct p f n).obj A, rfl,
       (tupleSuccToNerveFibreProductCompIso p f n A).symm,
       IsHomLift.of_fac' _ _ _ rfl rfl
@@ -209,7 +209,7 @@ noncomputable def fibreProductToNerveIsEquivalenceOver (n : ℕ) :
 is equivalent over `C` to the 2-fibre product `U ×_X U_n` with its structure functor. -/
 noncomputable def tupleSuccEquivalenceOver (n : ℕ) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
         (Tuple.projection p f n))
       (Tuple.projection p f (n + 1) ⋙ p) :=
   StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver

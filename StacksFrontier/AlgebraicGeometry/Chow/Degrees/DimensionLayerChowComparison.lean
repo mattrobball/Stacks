@@ -93,8 +93,8 @@ variable {X : Scheme.{u}}
 
 /-! ### The homomorphism `Bₖ(X) ⟶ CH_k(X)` of Stacks 02SC -/
 
-attribute [local instance] ObjectProperty.preservesFiniteLimits_ι
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+attribute [local instance] CategoryTheory.ObjectProperty.preservesFiniteLimits_ι
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
 
 /-- The inclusion `Coh_{≤k}(X) ⥤ Coh_{≤k+1}(X)` is an additive functor. -/
 instance additive_dimensionLayerInclusion (C : ChowSituation.{u}) (f : X ⟶ C.S)

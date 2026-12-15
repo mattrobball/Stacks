@@ -51,11 +51,13 @@ projections.
 * [Stacks Project, Tag 08QA](https://stacks.math.columbia.edu/tag/08QA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v vE u₁ u₂ u uE
 
@@ -115,9 +117,9 @@ lemma externalMate_eq_δ_comp (M₁ : A₁) (M₂ : A₂)
       ((S₁.map (adj₁.unit.app M₁) ≫ α₁.app (L₁.obj M₁)) ⊗ₘ
           (S₂.map (adj₂.unit.app M₂) ≫ α₂.app (L₂.obj M₂))) ≫
         μ R (L₁.obj M₁) (L₂.obj M₂) := by
-    rw [homEquiv_unit, Functor.map_comp, ← Category.assoc, adj.unit_app_tensor_comp_map_δ,
+    rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc, adj.unit_app_tensor_comp_map_δ,
       Category.assoc, ← μ_natural, ← Category.assoc, tensorHom_comp_tensorHom, hc₁, hc₂]
-  rw [hR, homEquiv_unit, unit_comp_map_externalMate]
+  rw [hR, Adjunction.homEquiv_unit, unit_comp_map_externalMate]
 
 /-- The canonical oplax tensorator of `L` is invertible at `(S₁ M₁, S₂ M₂)` as soon as the
 two-variable mate is invertible there and the two one-variable comparisons `c₁`, `c₂` are
@@ -153,3 +155,4 @@ end Oplax
 end CategoryTheory.Adjunction
 
 end
+end Stacks

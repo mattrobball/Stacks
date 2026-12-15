@@ -17,6 +17,7 @@ a module of their own, so that that module stays as it is on the base.
   topological ring, every weak ideal of definition contains an ideal of definition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -52,3 +53,4 @@ public theorem exists_isIdealOfDefinition_le_of_isWeakIdealOfDefinition
 end TopologicalRing
 
 end
+end Stacks

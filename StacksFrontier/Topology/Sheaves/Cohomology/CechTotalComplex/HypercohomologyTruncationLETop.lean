@@ -20,9 +20,9 @@ vanishes and the boundary map `H^{N-1}(X, σ^{≤p-1}K) ⟶ H^N(X, Kᵖ[-p])` is
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open Stacks.Cohomology.RightDerivedBoundary (toSC)
 
 universe u

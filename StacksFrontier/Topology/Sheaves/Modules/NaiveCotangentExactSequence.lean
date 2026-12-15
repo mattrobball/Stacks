@@ -346,7 +346,7 @@ universe u
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
 
 /-! ### Sheaves of rings on a topological space -/
 

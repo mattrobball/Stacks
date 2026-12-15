@@ -64,19 +64,21 @@ isomorphisms are kept opaque: they enter only through their two projections.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-! ### Flatness and proper support carried along a cartesian square -/
@@ -109,7 +111,7 @@ theorem HasProperSupportOver.of_iso {M N : Modules.{u, u} B S hS X.obj X.propert
 /-- **Stacks 0CZJ**, for a module of finite presentation: proper support over the target is
 carried along a cartesian square to the inverse image along its top morphism. -/
 theorem HasProperSupportOver.of_isPullback (sq : IsPullback g' f' f gg)
-    {M : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsFinitePresentationOnSite)
+    {M : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsFinitePresentationOnSite M))
     (h : HasProperSupportOver f M) :
     HasProperSupportOver f' ((modulePullback B S hS g').obj M) := by
   obtain ⟨hp, hU, hpr⟩ := h
@@ -121,23 +123,23 @@ theorem HasProperSupportOver.of_isPullback (sq : IsPullback g' f' f gg)
 /-- Flatness over the target, carried along a cartesian square to the inverse image of a module
 read through a factorization `g' ≫ p = q`. -/
 theorem isFlatOver_of_isPullback_of_comp (sq : IsPullback g' f' f gg)
-    (Q : Modules.{u, u} B S hS Z.obj Z.property) (hQ : Q.IsFinitePresentationOnSite) (p : X ⟶ Z)
+    (Q : Modules.{u, u} B S hS Z.obj Z.property) (hQ : (SheafOfModules.IsFinitePresentationOnSite Q)) (p : X ⟶ Z)
     (q : X' ⟶ Z) (hq : g' ≫ p = q)
     (h : IsFlatOver B S hS X.property f.hom ((modulePullback B S hS p).obj Q)) :
     IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS q).obj Q) :=
   let hst := modulePullbackStabilityOfFinitePresentation B S hS
-  IsFlatOver.of_iso B S hS X'.property (pullbackComparison B S hS g' p q hq Q).symm
+  IsFlatOver.of_iso B S hS X'.property (QuasiCoherentDescent.pullbackComparison B S hS g' p q hq Q).symm
     (hst.flat sq _ (hst.finitePresentation p Q hQ) h)
 
 /-- Proper support over the target, carried along a cartesian square to the inverse image of a
 module read through a factorization `g' ≫ p = q`. -/
 theorem HasProperSupportOver.of_isPullback_of_comp (sq : IsPullback g' f' f gg)
-    (Q : Modules.{u, u} B S hS Z.obj Z.property) (hQ : Q.IsFinitePresentationOnSite) (p : X ⟶ Z)
+    (Q : Modules.{u, u} B S hS Z.obj Z.property) (hQ : (SheafOfModules.IsFinitePresentationOnSite Q)) (p : X ⟶ Z)
     (q : X' ⟶ Z) (hq : g' ≫ p = q)
     (h : HasProperSupportOver f ((modulePullback B S hS p).obj Q)) :
     HasProperSupportOver f' ((modulePullback B S hS q).obj Q) :=
   (h.of_isPullback sq ((modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation
-    p Q hQ)).of_iso (pullbackComparison B S hS g' p q hq Q).symm
+    p Q hQ)).of_iso (QuasiCoherentDescent.pullbackComparison B S hS g' p q hq Q).symm
 
 end Transport
 
@@ -183,14 +185,14 @@ system of test schemes `T_a`, reindexed along `F`, the distinguished stage is `a
 morphism is the projection `X_{T_{a₀}} ⟶ T_{a₀}` over `T_{a₀}`. -/
 def stageSituation [IsCofiltered I] [F.Initial]
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
-    (hZ : B.Contains (⊤_ Scheme.{u})) (a₀ : α) : MorphismDescentSituation B S hS hZ α where
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (a₀ : α) : MorphismDescentSituation B S hS hZ α where
   base := (F ⋙ D.stageTestSystem E g) ⋙ CostructuredArrow.proj _ D.Y ⋙ yoneda
   base_isAlgebraicSpace _ := isAlgebraicSpace_yoneda B S hS _
   transition_affine {a b} m := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj
           ((F ⋙ D.stageTestSystem E g).obj a))) := (E.obj _).property
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj
           ((F ⋙ D.stageTestSystem E g).obj b))) := (E.obj _).property
     exact isAffineHom_yoneda_map B S hS _
@@ -207,10 +209,10 @@ def stageSituation [IsCofiltered I] [F.Initial]
   target₀_isAlgebraicSpace := isAlgebraicSpace_yoneda B S hS _
   base₀_quasiCompact := isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (E.obj _).property
   base₀_quasiSeparated := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj
           ((F ⋙ D.stageTestSystem E g).obj (op a₀)))) := (E.obj _).property
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((D.stageTestSystem E g).obj (F.obj (op a₀))).left) := (E.obj _).property
     exact isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
       ⟨_, inferInstance, ⟨Functor.RepresentableBy.yoneda _⟩⟩
@@ -218,16 +220,16 @@ def stageSituation [IsCofiltered I] [F.Initial]
   source₀_quasiSeparated := D.isAbsolutelyQuasiSeparated_space hZ _ (E.obj _).property
   target₀_quasiCompact := isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (E.obj _).property
   target₀_quasiSeparated := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj
           ((F ⋙ D.stageTestSystem E g).obj (op a₀)))) := (E.obj _).property
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((D.stageTestSystem E g).obj (F.obj (op a₀))).left) := (E.obj _).property
     exact isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
       ⟨_, inferInstance, ⟨Functor.RepresentableBy.yoneda _⟩⟩
 
 variable [IsCofiltered I] [F.Initial] (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
-  (hZ : B.Contains (⊤_ Scheme.{u})) (a₀ : α)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (a₀ : α)
 
 /-- **The system of test schemes of the situation satisfies the chapter's convention (Stacks
 07SD).** -/
@@ -248,7 +250,7 @@ is the source of that morphism: the target is the distinguished stage itself. -/
 noncomputable def stageTargetIso {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (t : W ⟶ (D.stageSituation E c g F hc hZ a₀).base.obj
       (op (D.stageSituation E c g F hc hZ a₀).initial)) :
-    pullback t (D.stageSituation E c g F hc hZ a₀).targetToBase ≅ W :=
+    Limits.pullback t (D.stageSituation E c g F hc hZ a₀).targetToBase ≅ W :=
   (IsPullback.of_hasPullback t (D.stageSituation E c g F hc hZ a₀).targetToBase).isoIsPullback
     _ _ (IsPullback.of_id_fst :
       IsPullback (𝟙 _) t t (D.stageSituation E c g F hc hZ a₀).targetToBase)
@@ -376,7 +378,7 @@ theorem exists_isPullback_stageSituation_mapLimit (T₀ : SchemesOver D.Y)
 
 variable {k : Over i} (e₀ : F.obj (op a₀) ⟶ k)
   (Q : Modules.{u, u} B S hS (D.space ((D.stageTestSystem E g).obj k)).obj
-    (D.space ((D.stageTestSystem E g).obj k)).property) (hQ : Q.IsFinitePresentationOnSite)
+    (D.space ((D.stageTestSystem E g).obj k)).property) (hQ : (SheafOfModules.IsFinitePresentationOnSite Q))
 
 /-- The module `F₀` of the situation on `X₀ = X_{T_{a₀}}`: the inverse image of `Q` along the
 morphism `X_{T_{a₀}} ⟶ X_{T_k}` of base changes. -/
@@ -441,7 +443,7 @@ theorem isFlatOver_of_stageSituation (a : α) (ha : (D.stageSituation E c g F hc
       ((modulePullback B S hS (D.relativeMap ε)).obj Q) := by
   obtain ⟨φ, ψ, sq, hφ⟩ := D.exists_isPullback_stageSituation_comp E c g F hc hZ a₀ e₀ a ha w ε hε
   exact isFlatOver_of_isPullback_of_comp sq Q hQ _ (D.relativeMap ε) hφ
-    (IsFlatOver.of_iso B S hS _ (pullbackComparison B S hS _ _ _ rfl Q).symm h)
+    (IsFlatOver.of_iso B S hS _ (QuasiCoherentDescent.pullbackComparison B S hS _ _ _ rfl Q).symm h)
 
 include hQ in
 /-- **Proper support at a stage of the situation is proper support of the stage module.** If
@@ -472,7 +474,7 @@ theorem hasProperSupportOver_of_stageSituation (a : α)
     HasProperSupportOver (D.projection U) ((modulePullback B S hS (D.relativeMap ε)).obj Q) := by
   obtain ⟨φ, ψ, sq, hφ⟩ := D.exists_isPullback_stageSituation_comp E c g F hc hZ a₀ e₀ a ha w ε hε
   exact HasProperSupportOver.of_isPullback_of_comp sq Q hQ _ (D.relativeMap ε) hφ
-    (h.of_iso (pullbackComparison B S hS _ _ _ rfl Q).symm)
+    (h.of_iso (QuasiCoherentDescent.pullbackComparison B S hS _ _ _ rfl Q).symm)
 
 /-- A cartesian square over the limit `X_{T₀} ⟶ T₀`, whose top morphism is compatible with the
 morphisms of base changes to `X_{T_{a₀}}` and `X_{T_k}`. -/
@@ -535,7 +537,7 @@ theorem isFlatOver_stageSituation_mapLimit (T₀ : SchemesOver D.Y)
     T₀ γ ι hι β hβ
   refine IsFlatOver.of_iso B S hS _ ?_ (isFlatOver_of_isPullback_of_comp sq Q hQ
     (D.relativeMap β) _ hφ (IsFlatOver.of_iso B S hS _ eM.symm h))
-  exact pullbackComparison B S hS _ _ _ rfl Q
+  exact QuasiCoherentDescent.pullbackComparison B S hS _ _ _ rfl Q
 
 include hQ in
 /-- **Proper support of the module of an object over the limit is proper support of `F` in the
@@ -571,7 +573,7 @@ theorem hasProperSupportOver_stageSituation_mapLimit (T₀ : SchemesOver D.Y)
     T₀ γ ι hι β hβ
   refine HasProperSupportOver.of_iso ?_ (HasProperSupportOver.of_isPullback_of_comp sq Q hQ
     (D.relativeMap β) _ hφ (h.of_iso eM.symm))
-  exact pullbackComparison B S hS _ _ _ rfl Q
+  exact QuasiCoherentDescent.pullbackComparison B S hS _ _ _ rfl Q
 
 include hQ in
 /-- **Flatness and proper support descend to a stage of the situation**, by Stacks 08K0 and
@@ -592,9 +594,9 @@ theorem exists_isFlatWithProperSupport_of_stageSituation [Nonempty α] (T₀ : S
       D.IsFlatWithProperSupport ((D.stageTestSystem E g).obj (F.obj (op b)))
         ((modulePullback B S hS
           (D.relativeMap ((D.stageTestSystem E g).map (F.map (homOfLE hb).op ≫ e₀)))).obj Q) := by
-  have : (D.stageModule₀ E c g F hc hZ a₀ e₀ Q).IsFinitePresentationOnSite :=
+  have : (SheafOfModules.IsFinitePresentationOnSite (D.stageModule₀ E c g F hc hZ a₀ e₀ Q)) :=
     (modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ Q hQ
-  have hqc : (D.stageModule₀ E c g F hc hZ a₀ e₀ Q).IsQuasicoherentOnSite := inferInstance
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (D.stageModule₀ E c g F hc hZ a₀ e₀ Q)) := inferInstance
   have hftm : SheafOfModules.IsFiniteTypeOnSite (D.stageModule₀ E c g F hc hZ a₀ e₀ Q) :=
     inferInstance
   have hfp := D.isLocallyOfFinitePresentation_stageSituation_map₀ E c g F hc hZ a₀
@@ -649,7 +651,7 @@ theorem flatProperSupportDescends [IsCofiltered I]
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
     D.FlatProperSupportDescends E c := by
   intro A₀ hA₀ i g k β hβ Q hQ eQ
-  obtain ⟨A, _, _, _, F, _⟩ := IsCofiltered.exists_directed_initial (Over i)
+  obtain ⟨A, _, _, _, F, _⟩ := CategoryTheory.IsCofiltered.exists_directed_initial (Over i)
   obtain ⟨a₀, ⟨e₀⟩⟩ : ∃ a₀ : A, Nonempty (F.obj (op a₀) ⟶ k) :=
     have x := (Functor.Initial.out (F := F) k).is_nonempty.some
     ⟨x.left.unop, ⟨x.hom⟩⟩
@@ -690,7 +692,7 @@ theorem flatProperSupportDescends [IsCofiltered I]
 
 end Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- **Stacks 08KD.** In Situation 08KB, let `f : X ⟶ Y` be a morphism of finite presentation of
@@ -712,3 +714,4 @@ theorem isLimitPreserving_coherent
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

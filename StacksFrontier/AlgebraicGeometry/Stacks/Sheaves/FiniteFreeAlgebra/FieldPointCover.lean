@@ -50,42 +50,44 @@ statement about schemes which that clause rests on.
 * [Stacks Project, Tag 06D7](https://stacks.math.columbia.edu/tag/06D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every degree-`d` finite locally free cover of the spectrum of a field is a base change of
 the universal degree-`d` cover.** There is a point of the spectrum of the global sections of the
 scheme of structure constants along which the universal cover pulls back to the given cover. -/
 theorem exists_point_isPullback_universalFiniteCoverMap_of_field {K : Type u} [Field K]
-    {Z : Scheme.{u}} (p : Z ⟶ Spec (.of K)) (d : ℕ) [NeZero d]
+    {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (d : ℕ) [NeZero d]
     (hp : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p d) :
-    ∃ (pt : Spec (.of K) ⟶ Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤)))
+    ∃ (pt : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤)))
       (g : Z ⟶ (specCover (universalStructure.{u} d)).left),
       IsPullback g p (specCover (universalStructure.{u} d)).hom pt := by
   obtain ⟨m, ⟨eo⟩⟩ := exists_structure_overIsoSpecCover_of_field p d hp
-  obtain ⟨pt, g, hpb⟩ := exists_point_isPullback_universalFiniteCoverMap d (Spec (.of K))
-    (map (Scheme.ΓSpecIso (.of K)).inv.hom m)
-  have : IsIso (Spec.map (CommRingCat.ofHom (Scheme.ΓSpecIso (.of K)).inv.hom)) := by
-    change IsIso (Spec.map (Scheme.ΓSpecIso (.of K)).inv)
+  obtain ⟨pt, g, hpb⟩ := exists_point_isPullback_universalFiniteCoverMap d (AlgebraicGeometry.Spec (.of K))
+    (map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom m)
+  have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom)) := by
+    change IsIso (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv)
     infer_instance
-  have hsq := isPullback_specCover_map (Scheme.ΓSpecIso (.of K)).inv.hom m
+  have hsq := isPullback_specCover_map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom m
   have := hsq.isIso_fst_of_isIso
-  have hbot : Spec.map (CommRingCat.ofHom (Scheme.ΓSpecIso (.of K)).inv.hom) =
-      (Spec (CommRingCat.of K)).isoSpec.inv :=
-    (Scheme.isoSpec_Spec_inv (CommRingCat.of K)).symm
-  have hwi : (Over.forget (Spec (CommRingCat.of K))).map eo.inv ≫ p = (specCover m).hom :=
+  have hbot : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom) =
+      (AlgebraicGeometry.Spec (CommRingCat.of K)).isoSpec.inv :=
+    (AlgebraicGeometry.Scheme.isoSpec_Spec_inv (CommRingCat.of K)).symm
+  have hwi : (Over.forget (AlgebraicGeometry.Spec (CommRingCat.of K))).map eo.inv ≫ p = (specCover m).hom :=
     Over.w eo.inv
-  obtain ⟨e₁, he₁⟩ : ∃ e₁ : (specCover (map (Scheme.ΓSpecIso (.of K)).inv.hom m)).left ≅ Z,
-      e₁.hom ≫ p = (specCover (map (Scheme.ΓSpecIso (.of K)).inv.hom m)).hom ≫
-        (Spec (CommRingCat.of K)).isoSpec.inv := by
-    refine ⟨asIso (Spec.map (CommRingCat.ofHom
-        (Carrier.mapRingHom (Scheme.ΓSpecIso (.of K)).inv.hom m))) ≪≫
-      ((Over.forget (Spec (CommRingCat.of K))).mapIso eo).symm, ?_⟩
+  obtain ⟨e₁, he₁⟩ : ∃ e₁ : (specCover (map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom m)).left ≅ Z,
+      e₁.hom ≫ p = (specCover (map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom m)).hom ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of K)).isoSpec.inv := by
+    refine ⟨asIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (Carrier.mapRingHom (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom m))) ≪≫
+      ((Over.forget (AlgebraicGeometry.Spec (CommRingCat.of K))).mapIso eo).symm, ?_⟩
     simp only [Iso.trans_hom, asIso_hom, Iso.symm_hom, Functor.mapIso_inv, Category.assoc]
     rw [hwi, ← hbot]
     exact hsq.w
@@ -95,3 +97,4 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_field {K : Type u} [F
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

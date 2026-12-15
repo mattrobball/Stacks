@@ -30,15 +30,17 @@ base change along every such chart be smooth.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Smoothness of a 1-morphism of algebraic stacks from one smooth surjective scheme chart of
 its target.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` and let
@@ -68,3 +70,4 @@ theorem isSmooth_of_forall_isSmooth_baseChange_schemeStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

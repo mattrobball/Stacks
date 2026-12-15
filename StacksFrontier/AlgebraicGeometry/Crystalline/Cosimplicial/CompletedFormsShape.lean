@@ -119,6 +119,7 @@ semilinear shape of `Crystalline.adicCompletionMapₛₗ`.  That is proved in
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -455,3 +456,4 @@ end Assembly
 end Crystalline
 
 end
+end Stacks

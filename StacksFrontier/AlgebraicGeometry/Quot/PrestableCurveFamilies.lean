@@ -49,23 +49,25 @@ family of curves is an algebraic space and need not be a scheme.
 * [Stacks Project, Tag 0DSE](https://stacks.math.columbia.edu/tag/0DSE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search
 for them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_prestableCurveFamilies
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_prestableCurveFamilies
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_prestableCurveFamilies (B := B) (S := S) (hS := hS)).has_limit _
@@ -92,3 +94,4 @@ abbrev IsPrestableCurveFamily (X : CurveFamily B hZ) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

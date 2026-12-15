@@ -54,7 +54,7 @@ because an isomorphism of modules carries nonvanishing loci to nonvanishing loci
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.GradedSections (powSections)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
 open Stacks.SectionProduct (globalSection)
@@ -107,7 +107,7 @@ theorem isAffineOpen_nonvanishingOpen_of_isAmple (hL : Stacks.Ample.IsAmple X L)
     exact Stacks.Ample.nonvanishingLocus_congr (oneIso L).symm s
   rw [← hnv, ← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL a
     Nat.one_pos]
-  exact (Proj.isAffineOpen_basicOpen (grading L) _
+  exact (Proj.isAffineOpen_basicOpen (AmpleFiniteAvoidance.grading L) _
     (Stacks.ExternalGrading.of_mem_summand 1 a) Nat.one_pos).preimage_of_isIso _
 
 /-- **Stacks Tag 0EKE.** Let `f : X ⟶ S` be a universally closed morphism, `L` an invertible

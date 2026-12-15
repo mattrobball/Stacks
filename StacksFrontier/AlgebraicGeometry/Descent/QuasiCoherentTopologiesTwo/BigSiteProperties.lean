@@ -104,17 +104,19 @@ form `AlgebraicGeometry.BigFppfOver.essImage_X₂_of_shortExact_big`
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- The big `τ`-site of `S` as a ringed site is `AlgebraicGeometry.BigFppfOver.baseRingedSite`,
 -- imported from
@@ -138,10 +140,10 @@ theorem isQuasicoherentOnSite_tensorSheaf (τ : SiteKind)
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         (FibredSite.baseStructureSheaf B S hS τ))).obj (F, G)) := by
   have hF : SheafOfModules.IsQuasicoherentOnSite
-    (R := Sheaf.toRingCat.{u, u + 1, u} (baseOverTopology B S hS τ)
+    (R := CategoryTheory.Sheaf.toRingCat.{u, u + 1, u} (baseOverTopology B S hS τ)
       (FibredSite.baseStructureSheaf B S hS τ)) F := ‹_›
   have hG : SheafOfModules.IsQuasicoherentOnSite
-    (R := Sheaf.toRingCat.{u, u + 1, u} (baseOverTopology B S hS τ)
+    (R := CategoryTheory.Sheaf.toRingCat.{u, u + 1, u} (baseOverTopology B S hS τ)
       (FibredSite.baseStructureSheaf B S hS τ)) G := ‹_›
   exact Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite _ _ F G
 
@@ -158,7 +160,7 @@ theorem isQuasicoherentOnSite_internalHomSheaf (τ : SiteKind)
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O))
     [SheafOfModules.IsQuasicoherentOnSite F] [SheafOfModules.IsQuasicoherentOnSite G]
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u + 1} F] :
-    (RingedSite.internalHomSheaf (baseRingedSite B S hS τ) F G).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (RingedSite.internalHomSheaf (baseRingedSite B S hS τ) F G)) :=
   RingedSite.internalHomSheaf_isQuasicoherent (baseRingedSite B S hS τ) F G
 
 end BigFppfOver
@@ -166,3 +168,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

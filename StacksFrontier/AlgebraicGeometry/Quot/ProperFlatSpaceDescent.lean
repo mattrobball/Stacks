@@ -95,17 +95,19 @@ follows from the fullness half of Stacks 07SK read on arbitrary morphisms togeth
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace ProperFlatFibre
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local implicit_reducible] Functor.Fiber
 
@@ -191,14 +193,14 @@ end ProperFlatFibre
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The comparison of two base changes of one family along a factorisation of the base
 morphism.** For `f : X ⟶ h_V` and a factorisation `r = p ≫ q` of `r : U ⟶ V` through
 `q : W ⟶ V`, the base change of `f` along `r` maps to its base change along `q`, over `p`. -/
 def pullbackBaseRestrict {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U W V : BigFppfOver B S hS}
     (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V} (h : p ≫ q = r) :
-    pullback (yoneda.map r) f ⟶ pullback (yoneda.map q) f :=
+    Limits.pullback (yoneda.map r) f ⟶ Limits.pullback (yoneda.map q) f :=
   pullback.lift (pullback.fst (yoneda.map r) f ≫ yoneda.map p)
     (pullback.snd (yoneda.map r) f)
     (by rw [Category.assoc, ← Functor.map_comp, h]; exact pullback.condition)
@@ -228,8 +230,8 @@ cone leg `c.π.app i` maps to its base change along `D.map s`, over the cone leg
 def coneBaseRestrict {I : Type v} [Category.{w} I] {D : I ⥤ BigAffineFppf B S hS} (c : Cone D)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {i k : I} (s : k ⟶ i)
     (f : X ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) :
-    pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f :=
+    Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f :=
   pullbackBaseRestrict f (p := (BigAffineFppf.inclusion B S hS).map (c.π.app k))
     (by rw [← Functor.map_comp, c.w s])
 
@@ -257,7 +259,7 @@ theorem coneBaseRestrict_snd {I : Type v} [Category.{w} I] {D : I ⥤ BigAffineF
 
 end BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of finitely presented, flat and proper families along an affine cofiltered limit.**
 Let `T = lim Tᵢ` be a cofiltered inverse system of affine schemes of the big fppf site of `S`
@@ -427,14 +429,14 @@ def ProperFlatFamilyIsomorphismDescendsAlongAffineLimit : Prop :=
       (g : Y ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i))),
       Space.IsFinitePresentation B S hS f → Space.IsFlat B S hS f → Space.IsProper B S hS f →
       Space.IsFinitePresentation B S hS g → Space.IsFlat B S hS g → Space.IsProper B S hS g →
-    ∀ u : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
-        pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g,
+    ∀ u : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
+        Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g,
       IsIso u →
       u ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g =
         pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f →
       ∃ (k : I) (s : k ⟶ i)
-        (v : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
-          pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g),
+        (v : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
+          Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g),
         IsIso v ∧
         v ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g =
           pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ∧
@@ -638,3 +640,4 @@ end HomDescent
 end AlgebraicGeometry
 
 end
+end Stacks

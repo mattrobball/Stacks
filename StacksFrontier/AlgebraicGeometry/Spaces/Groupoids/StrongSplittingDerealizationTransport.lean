@@ -52,9 +52,10 @@ comparison of the object spaces from the evaluation of the subgroupoid, which is
 * [Stacks Project, Tag 04RK](https://stacks.math.columbia.edu/tag/04RK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
@@ -276,7 +277,7 @@ theorem OpenFiniteSubgroupoid.isIso_fromPreimage (P : OpenFiniteSubgroupoid R.gr
     IsIso (P.arrows.fromPreimage (Restriction.arrowsCompIso E R R').hom.hom) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := MorphismProperty.isomorphisms ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u))
-    (Subfunctor.isPullback_preimage (Restriction.arrowsCompIso E R R').hom.hom P.arrows).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage (Restriction.arrowsCompIso E R R').hom.hom P.arrows).flip
     (MorphismProperty.isomorphisms.infer_property _)
 
 /-- **The arrows of an open finite subgroupoid are closed under the transported composition.**
@@ -676,3 +677,4 @@ end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 end
 
 end
+end Stacks

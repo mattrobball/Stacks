@@ -48,29 +48,31 @@ an unfolding lemma.
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0AD4.** An algebraic space over `S` is *integral* when it is reduced, decent,
 and its space of points is irreducible. -/
 @[stacks 0AD4]
 abbrev IsIntegralSpace : Prop :=
-  HasEtaleLocalProperty B S hS F (fun Y : Scheme.{u} => IsReduced Y) ∧
+  HasEtaleLocalProperty B S hS F (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
     IsDecentSpace B S hS F ∧ IrreducibleSpace (points B S hS F)
 
 /-- An integral algebraic space is reduced. -/
 theorem IsIntegralSpace.hasEtaleLocalProperty_isReduced (h : IsIntegralSpace B S hS F) :
-    HasEtaleLocalProperty B S hS F (fun Y : Scheme.{u} => IsReduced Y) := h.1
+    HasEtaleLocalProperty B S hS F (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := h.1
 
 /-- An integral algebraic space is decent. -/
 theorem IsIntegralSpace.isDecentSpace (h : IsIntegralSpace B S hS F) :
@@ -98,3 +100,4 @@ theorem IsIntegralSpace.finite_irreducibleComponents (h : IsIntegralSpace B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

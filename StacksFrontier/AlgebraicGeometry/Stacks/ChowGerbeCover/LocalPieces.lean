@@ -24,17 +24,19 @@ neighbourhood `y ∈ V_y ⊂ V` and isomorphisms `φᵢ : x₁|_{V_y} → xᵢ|_
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace SectionFamily
 
@@ -167,3 +169,4 @@ end SectionFamily
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

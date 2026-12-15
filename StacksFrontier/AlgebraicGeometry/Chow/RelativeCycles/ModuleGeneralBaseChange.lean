@@ -70,7 +70,7 @@ pullback, which is how it arises on a fibre of a base change. -/
 private theorem cycleGroupRestrict_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u})
     {Y U : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sU : U ⟶ C.S)
     [LocallyOfFiniteType sU] (j : U ⟶ Y) [IsOpenImmersion j] (hj : j ≫ sY = sU) (k : ℤ)
-    (N : Y.Modules) [N.IsCoherent] (P : U.Modules) [P.IsCoherent]
+    (N : Y.Modules) [(Root.SheafOfModules.IsCoherent N)] (P : U.Modules) [(Root.SheafOfModules.IsCoherent P)]
     (e : (Scheme.Modules.pullback j).obj N ≅ P)
     (hsupp : ∀ z : U, z ∈ SheafOfModules.supp P ↔ j.base z ∈ SheafOfModules.supp N)
     (hN : schemeDeltaDimension C ((reducedSupport N).subschemeι ≫ sY) ≤ (k : EInt))
@@ -146,13 +146,13 @@ theorem familyAssociatedToModule_baseChange_general (f : X ⟶ S) [LocallyOfFini
         (supportDimension_le_of_baseChange_general f g F r hdim) := by
   classical
   funext t
-  have : IsLocallyNoetherian (pullback (f.fiberToSpecResidueField (g t))
+  have : IsLocallyNoetherian (Limits.pullback (f.fiberToSpecResidueField (g t))
       (residueFieldBaseChangeSituation g t).g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd (f.fiberToSpecResidueField (g t))
       (residueFieldBaseChangeSituation g t).g)
-  have : ((Scheme.Modules.pullback (pullback.fst (f.fiberToSpecResidueField (g t))
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst (f.fiberToSpecResidueField (g t))
       (residueFieldBaseChangeSituation g t).g)).obj
-      ((Scheme.Modules.pullback (f.fiberι (g t))).obj F)).IsCoherent :=
+      ((Scheme.Modules.pullback (f.fiberι (g t))).obj F))) :=
     AlgebraicGeometry.isCoherent_pullback _ _
   have : IsOpenImmersion (fibreBaseChangeIso f g t).hom := inferInstance
   have hN : schemeDeltaDimension (fieldChowSituation (S'.residueField t))
@@ -189,9 +189,9 @@ theorem familyAssociatedToModule_baseChange_general (f : X ⟶ S) [LocallyOfFini
         ((Scheme.Modules.pullback (f.fiberι (g t))).obj F) ≪≫
       (Scheme.Modules.pullbackCongr (fibreBaseChangeIso_hom_fst f g t)).app
         ((Scheme.Modules.pullback (f.fiberι (g t))).obj F) ≪≫
-      (Scheme.Modules.pullbackComp (restrictedFiberMap f (pullback.snd f g)
+      (Scheme.Modules.pullbackComp (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g)
         (pullback.fst f g) g pullback.condition t) (f.fiberι (g t))).app F ≪≫
-      (Scheme.Modules.pullbackCongr (restrictedFiberMap_fiberι f (pullback.snd f g)
+      (Scheme.Modules.pullbackCongr (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g)
         (pullback.fst f g) g pullback.condition t)).app F ≪≫
       ((Scheme.Modules.pullbackComp ((pullback.snd f g).fiberι t)
         (pullback.fst f g)).app F).symm

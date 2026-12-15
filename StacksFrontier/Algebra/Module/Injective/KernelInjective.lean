@@ -31,9 +31,11 @@ ring `(ℤ/ℓⁿ)[H]` in the proof of [Stacks, Tag 03UG].
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [Ring R] {J₀ J₁ J₂ : Type v} [AddCommGroup J₀] [Module R J₀]
   [AddCommGroup J₁] [Module R J₁] [AddCommGroup J₂] [Module R J₂]
@@ -67,3 +69,4 @@ theorem injective_ker_of_injective_of_cocycle [Small.{v} R] [Module.Injective R 
   (baer_ker_of_injective_of_cocycle d₀ d₁ hd h).injective
 
 end Module
+end Stacks

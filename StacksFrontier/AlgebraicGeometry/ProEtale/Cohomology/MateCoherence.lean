@@ -51,9 +51,10 @@ continuous functors of sites to the categories of sheaves
 * [Stacks Project, Tag 09AA](https://stacks.math.columbia.edu/tag/09AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -209,7 +210,7 @@ theorem mateEquiv_restrictFullyFaithful_app
   simp only [Category.assoc, Iso.hom_inv_id_app]
   apply (adj₂'.homEquiv _ _).symm.injective
   simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
-    Functor.map_id, Category.id_comp, Functor.comp_obj]
+    CategoryTheory.Functor.map_id, Category.id_comp, Functor.comp_obj]
   rw [Adjunction.map_comm_restrictFullyFaithful_counit hiE hiF adj₂' c₁₂ c₂₂ (H.obj d),
     reassoc_of% nat12, ← Functor.map_comp iF,
     mateEquiv_counit, Functor.map_comp, reassoc_of% hα (R₁.obj d),
@@ -221,3 +222,4 @@ end Restrict
 end CategoryTheory
 
 end
+end Stacks

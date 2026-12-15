@@ -93,9 +93,10 @@ quantifies over are all the arrows of `𝒳`, as in the source.
 * [Stacks Project, Tag 0EM8](https://stacks.math.columbia.edu/tag/0EM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -103,7 +104,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The inherited étale topology is coarser than the inherited fppf topology -/
 
@@ -175,8 +176,8 @@ noncomputable abbrev IsQuasicoherentFppf
     (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj) : Prop :=
   ∃ hF : Presheaf.IsSheaf (associatedTopology B S hS p B.topology) F.presheaf,
-    (⟨F, hF⟩ : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp B.topology le_rfl)).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite (⟨F, hF⟩ : SheafOfModules.{u}
+      (ringStructureSheafCore B S hS p hp B.topology le_rfl)))
 
 /-! ### The left-hand side is quasi-coherence in the sense of Stacks 06WG -/
 
@@ -203,8 +204,8 @@ theorem isQuasicoherentFppf_iff_isQuasicoherentOnSite_fibredSite
       (etaleTopology_le_topology B)).obj) :
     IsQuasicoherentFppf B S hS p hp F ↔
       ∃ hF : Presheaf.IsSheaf (associatedTopology B S hS p B.topology) F.presheaf,
-        (⟨F, hF⟩ : SheafOfModules.{u}
-          (FibredSite.ringStructureSheafCore B S hS p hp .fppf)).IsQuasicoherentOnSite :=
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F, hF⟩ : SheafOfModules.{u}
+          (FibredSite.ringStructureSheafCore B S hS p hp .fppf))) :=
   Iff.rfl
 
 /-! ### Stacks 06WK, the implications that are available -/
@@ -243,3 +244,4 @@ theorem isSheaf_fppf_of_isLocallyQuasicoherent_of_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

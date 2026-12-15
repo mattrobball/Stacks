@@ -43,15 +43,17 @@ identify a single localization with the inverse image.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- **Restriction to the slice of the small étale site over its final object is an equivalence
 of sheaf categories.** The final object of the small étale site of `X` is `X` itself, which is
@@ -59,8 +61,8 @@ terminal there, so this is `CategoryTheory.GrothendieckTopology.sheafOverTermina
 public def SmallEtale.sheafOverFinalEquivalence (A : Type w) [Category.{t} A] :
     Sheaf (SmallEtale.topology B X hX) A ≌
       Sheaf ((SmallEtale.topology B X hX).over (SmallEtale.final B X hX)) A :=
-  (SmallEtale.topology B X hX).sheafOverTerminalEquivalence A
-    (SmallEtale.finalIsTerminal B X hX)
+  (CategoryTheory.GrothendieckTopology.sheafOverTerminalEquivalence (SmallEtale.topology B X hX) A
+    (SmallEtale.finalIsTerminal B X hX))
 
 /-- The functor of `AlgebraicGeometry.SmallEtale.sheafOverFinalEquivalence` is restriction to
 the slice site. -/
@@ -77,10 +79,10 @@ over its final object is represented by an object `V` of that slice, then the sh
 This is the small étale instance of
 `CategoryTheory.GrothendieckTopology.sheafifiedYonedaCompSheafOverTerminalEquivalenceInverse`. -/
 public def SmallEtale.sheafifiedYonedaCompSheafOverFinalEquivalenceInverse :
-    Sheaf.sheafifiedYoneda ((SmallEtale.topology B X hX).over (SmallEtale.final B X hX)) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda ((SmallEtale.topology B X hX).over (SmallEtale.final B X hX)) ⋙
         (SmallEtale.sheafOverFinalEquivalence B X hX (Type (u + 1))).inverse ≅
       Over.forget (SmallEtale.final B X hX) ⋙
-        Sheaf.sheafifiedYoneda (SmallEtale.topology B X hX) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X hX) :=
   CategoryTheory.GrothendieckTopology.sheafifiedYonedaCompSheafOverTerminalEquivalenceInverse.{u,
     u + 1} (SmallEtale.topology B X hX) (SmallEtale.finalIsTerminal B X hX)
 
@@ -109,9 +111,10 @@ public def smallEtaleSheafPullbackIsoOverMapPullback :
   smallEtaleSheafPullbackIsoPostcompose B X hX V A ≪≫
     eqToIso (overPullback_comp_sheafCongr_inverse B X hX V A).symm ≪≫
     Functor.isoWhiskerRight
-      ((SmallEtale.topology B X hX).overPullbackCompOverMapPullback A g).symm _ ≪≫
+      ((CategoryTheory.GrothendieckTopology.overPullbackCompOverMapPullback (SmallEtale.topology B X hX) A g)).symm _ ≪≫
     Functor.associator _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

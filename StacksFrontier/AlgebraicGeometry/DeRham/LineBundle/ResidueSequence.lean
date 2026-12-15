@@ -82,41 +82,41 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- `d ∘ d = 0` for the relative de Rham differential, read in abelian sheaves. -/
-theorem deRhamDifferentialAbHom_comp (p : ℕ) :
-    deRhamDifferentialAbHom f p ≫ deRhamDifferentialAbHom f (p + 1) = 0 :=
-  (deRhamAbComplex f).d_comp_d p (p + 1) (p + 1 + 1)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom_comp (p : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p ≫ Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f (p + 1) = 0 :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAbComplex f).d_comp_d p (p + 1) (p + 1 + 1)
 
 /-- The terms of `Ω^•_{X/S}[-1]`: `0` in degree `0`, `Ω^p_{X/S}` in degree `p + 1`. -/
-def deRhamShiftAbX : ℕ → Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX : ℕ → Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}
   | 0 => 0
-  | p + 1 => (abelianSheaf X).obj (relativeDifferentialForms f (p : ℤ))
+  | p + 1 => (abelianSheaf X).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))
 
 /-- The differential of `Ω^•_{X/S}[-1]`: `-d`, the sign of the shift. -/
-def deRhamShiftAbD : ∀ n : ℕ, deRhamShiftAbX f n ⟶ deRhamShiftAbX f (n + 1)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD : ∀ n : ℕ, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX f n ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX f (n + 1)
   | 0 => 0
-  | p + 1 => -deRhamDifferentialAbHom f p
+  | p + 1 => -Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p
 
 /-- The differential of `Ω^•_{X/S}[-1]` squares to zero. -/
-theorem deRhamShiftAbD_comp (n : ℕ) : deRhamShiftAbD f n ≫ deRhamShiftAbD f (n + 1) = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD_comp (n : ℕ) : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD f n ≫ Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD f (n + 1) = 0 := by
   cases n with
   | zero => exact zero_comp
   | succ p =>
-    change (-deRhamDifferentialAbHom f p) ≫ (-deRhamDifferentialAbHom f (p + 1)) = 0
+    change (-Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫ (-Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f (p + 1)) = 0
     rw [Preadditive.neg_comp_neg]
-    exact deRhamDifferentialAbHom_comp f p
+    exact Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom_comp f p
 
 /-- **The shifted relative de Rham complex `Ω^•_{X/S}[-1]`** of sheaves of abelian groups on `X`:
 `Ω^{n-1}_{X/S}` in degree `n`, with the differential negated. -/
-def deRhamShiftAbComplex :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex :
     CochainComplex (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) ℕ :=
-  CochainComplex.of (deRhamShiftAbX f) (deRhamShiftAbD f) (deRhamShiftAbD_comp f)
+  CochainComplex.of (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX f) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD f) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD_comp f)
 
 /-- The differential of `Ω^•_{X/S}[-1]` from degree `n` to `n + 1` is
 `AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD`. -/
-theorem deRhamShiftAbComplex_d (n : ℕ) :
-    (deRhamShiftAbComplex f).d n (n + 1) = deRhamShiftAbD f n := by
-  unfold deRhamShiftAbComplex
-  exact CochainComplex.of_d (deRhamShiftAbX f) (deRhamShiftAbD f) n
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex_d (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex f).d n (n + 1) = Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD f n := by
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex
+  exact CochainComplex.of_d (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX f) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD f) n
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -128,27 +128,27 @@ variable (D : Situation.{u})
 
 /-- **The pullback of forms along `π` commutes with restriction.** -/
 theorem Situation.pullbackG_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     (D.gradedAmbient p).presheaf.map (homOfLE hWU).op (D.pullbackG p U α) =
       D.pullbackG p W
-        ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op α) :=
-  (PresheafOfModules.naturality_apply ((Scheme.Hom.deRhamFormsPushforwardHom
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op α) :=
+  (PresheafOfModules.naturality_apply ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom
     D.laurentSpectrumToBase D.f (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S)
     ((Category.comp_id (D.laurentSpectrumToBase ≫ D.f)).symm)).app (p : ℤ)).val
     (homOfLE hWU).op α).symm
 
 /-- **The restriction of a decomposed form is decomposed**, with the restricted unit. -/
 theorem Situation.map_decomposition (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), U))
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), U))
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
     (w : (D.laurentSpectrum.sheaf.obj.obj (op (D.laurentSpectrumToBase ⁻¹ᵁ U)))ˣ) :
     (D.gradedAmbient (p + 1)).presheaf.map (homOfLE hWU).op
         (D.pullbackG (p + 1) U α + D.gradedWedge p U (D.pullbackG p U β) (D.laurentDlog U w)) =
       D.pullbackG (p + 1) W
-          ((Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ)).presheaf.map
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ)).presheaf.map
             (homOfLE hWU).op α) +
         D.gradedWedge p W (D.pullbackG p W
-          ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op β))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op β))
           (D.laurentDlog W (Units.map
             (D.laurentSpectrum.sheaf.obj.map (D.laurentPreimageHom hWU).op).hom.toMonoidHom
               w)) := by
@@ -180,7 +180,7 @@ theorem res_restrict (c c' : D.BaseChart) (h : c'.U.val ≤ c.U.val) (p : ℕ)
     {ω : Γ(D.gradedAmbient (p + 1), c.U.val)}
     (hω : ω ∈ (D.gradedLaurentForms (p + 1) 0).obj (op c.U.val)) :
     c'.model.res p ((D.gradedAmbient (p + 1)).presheaf.map (homOfLE h).op ω) =
-      (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
         (c.model.res p ω) := by
   obtain ⟨α, hα⟩ := c.model.exists_decomposition (x := ω) hω (c.isDlog_laurentDlog c.unit)
     c.unit_mem
@@ -279,10 +279,10 @@ theorem Situation.weightZeroVal_injective (p : ℕ) {U : D.X.Opens} :
 /-- `d ∘ d = 0` for the relative de Rham differential of `L^⋆`, on sections over an open of `X`. -/
 theorem Situation.gradedDiff_gradedDiff (p : ℕ) (U : D.X.Opens) (ω : Γ(D.gradedAmbient p, U)) :
     D.gradedDiff (p + 1) U (D.gradedDiff p U ω) = 0 :=
-  congrArg (fun g : (Scheme.Hom.deRhamComplex D.laurentToBase).X p ⟶
-      (Scheme.Hom.deRhamComplex D.laurentToBase).X (p + 1 + 1) =>
+  congrArg (fun g : (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).X p ⟶
+      (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).X (p + 1 + 1) =>
     g.val.app (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) ω)
-    ((Scheme.Hom.deRhamComplex D.laurentToBase).d_comp_d p (p + 1) (p + 1 + 1))
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d_comp_d p (p + 1) (p + 1 + 1))
 
 /-- The de Rham differential of the weight-zero forms on sections over `U`, as an additive map. -/
 def Situation.weightZeroD (p : ℕ) (U : D.X.Opens) :
@@ -343,7 +343,7 @@ attribute [local instance] Situation.AffineChart.algebraRA Situation.BaseChart.a
 `(-1)^p` times the residue against a right wedge of the model of the chart. -/
 def Situation.BaseChart.residueAdd {D : Situation.{u}} (c : D.BaseChart) (p : ℕ) :
     Γ(D.weightZero (p + 1), c.U.val) →+
-      Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) where
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) where
   toFun x := ((-1 : ℤ) ^ p) • c.model.res p (D.weightZeroVal (p + 1) x)
   map_zero' := (congrArg (((-1 : ℤ) ^ p) • ·) (c.model.res_zero p)).trans (smul_zero _)
   map_add' x y := (congrArg (((-1 : ℤ) ^ p) • ·)
@@ -353,7 +353,7 @@ def Situation.BaseChart.residueAdd {D : Situation.{u}} (c : D.BaseChart) (p : �
 /-- There is a morphism of `𝒪_X`-modules `Ω^{p+1}_{L^⋆/S,0} ⟶ Ω^p_{X/S}` which over every base
 chart is `(-1)^p` times the residue against a right wedge of the model of the chart. -/
 theorem Situation.exists_residueHom (p : ℕ) :
-    ∃ φ : D.weightZero (p + 1) ⟶ Scheme.Hom.relativeDifferentialForms D.f (p : ℤ),
+    ∃ φ : D.weightZero (p + 1) ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ),
       ∀ (c : D.BaseChart) (x : Γ(D.weightZero (p + 1), c.U.val)),
         φ.app c.U.val x = ((-1 : ℤ) ^ p) • c.model.res p (D.weightZeroVal (p + 1) x) :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.exists_hom_of_isBasis (fun c : D.BaseChart => c.U.val)
@@ -361,7 +361,7 @@ theorem Situation.exists_residueHom (p : ℕ) :
     (fun c c' h x => by
       change ((-1 : ℤ) ^ p) • c'.model.res p (D.weightZeroVal (p + 1)
           ((D.weightZero (p + 1)).presheaf.map (homOfLE h).op x)) =
-        (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
           (((-1 : ℤ) ^ p) • c.model.res p (D.weightZeroVal (p + 1) x))
       rw [D.weightZeroVal_map (p + 1) h x,
         Situation.BaseChart.res_restrict c c' h p (D.weightZeroVal_mem (p + 1) x), map_zsmul])
@@ -374,7 +374,7 @@ theorem Situation.exists_residueHom (p : ℕ) :
 degree one on `L^⋆`, it sends `π^*α + d log s ∧ π^*β` to `β`. This does not depend on the
 trivialization (`Stacks.LineBundle.Situation.BaseChart.res_restrict`). -/
 def Situation.residueHom (p : ℕ) :
-    D.weightZero (p + 1) ⟶ Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) :=
+    D.weightZero (p + 1) ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) :=
   (D.exists_residueHom p).choose
 
 /-- Over a base chart the residue is `(-1)^p` times the residue against a right wedge,
@@ -396,8 +396,8 @@ private theorem Situation.residueHom_app_eq_zero_iff (p : ℕ) (c : D.BaseChart)
 /-- **The residue in Stacks's normalization**: over a base chart with coordinate `s`, the residue
 of `π^*α + d log s ∧ π^*β` is `β`. -/
 theorem Situation.residueHom_decomposition (p : ℕ) (c : D.BaseChart)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val))
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val))
     (h : D.pullbackG (p + 1) c.U.val α +
       D.gradedWedge p c.U.val (D.pullbackG p c.U.val (((-1 : ℤ) ^ p) • β))
         (D.laurentDlog c.U.val c.unit) ∈ (D.gradedLaurentForms (p + 1) 0).obj (op c.U.val)) :
@@ -411,7 +411,7 @@ theorem Situation.residueHom_decomposition (p : ℕ) (c : D.BaseChart)
 
 /-- The pullback of forms along `π` over a base chart, with values in `Ω^p_{L^⋆/S,0}`. -/
 def Situation.BaseChart.pullbackAdd {D : Situation.{u}} (c : D.BaseChart) (p : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) →+ Γ(D.weightZero p, c.U.val) where
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) →+ Γ(D.weightZero p, c.U.val) where
   toFun α := D.weightZeroMk p (c.model.pull p α) (c.model.pull_mem p α)
   map_zero' := D.weightZeroVal_injective p (map_zero (c.model.pull p))
   map_add' α β := D.weightZeroVal_injective p (map_add (c.model.pull p) α β)
@@ -419,8 +419,8 @@ def Situation.BaseChart.pullbackAdd {D : Situation.{u}} (c : D.BaseChart) (p : �
 /-- There is a morphism of `𝒪_X`-modules `Ω^p_{X/S} ⟶ Ω^p_{L^⋆/S,0}` which over every base
 chart is the pullback of forms along `π`. -/
 theorem Situation.exists_pullbackHom (p : ℕ) :
-    ∃ φ : Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ⟶ D.weightZero p,
-      ∀ (c : D.BaseChart) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)),
+    ∃ φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ⟶ D.weightZero p,
+      ∀ (c : D.BaseChart) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)),
         φ.app c.U.val α = c.pullbackAdd p α :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.exists_hom_of_isBasis (fun c : D.BaseChart => c.U.val)
     D.isBasis_baseChart (fun c => c.pullbackAdd p)
@@ -430,12 +430,12 @@ theorem Situation.exists_pullbackHom (p : ℕ) :
 /-- **The inclusion `Ω^p_{X/S} ⟶ Ω^p_{L^⋆/S,0}`**, the pullback of forms along `π`, as a
 morphism of `𝒪_X`-modules. -/
 def Situation.pullbackHom (p : ℕ) :
-    Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ⟶ D.weightZero p :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ⟶ D.weightZero p :=
   (D.exists_pullbackHom p).choose
 
 /-- Over a base chart the inclusion is the pullback of forms along `π`. -/
 theorem Situation.pullbackHom_app (p : ℕ) (c : D.BaseChart)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     D.weightZeroVal p ((D.pullbackHom p).app c.U.val α) = D.pullbackG p c.U.val α :=
   congrArg (D.weightZeroVal p) ((D.exists_pullbackHom p).choose_spec c α)
 
@@ -452,11 +452,11 @@ theorem Situation.abelianSheaf_hom_ext {M N : D.X.Modules}
 
 /-- **The inclusion `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}`** of complexes: in degree `p` the pullback of
 forms along `π`, `Stacks.LineBundle.Situation.pullbackHom`. -/
-def Situation.inclusionMap : Scheme.Hom.deRhamAbComplex D.f ⟶ D.weightZeroComplex where
+def Situation.inclusionMap : AlgebraicGeometry.Scheme.Hom.deRhamAbComplex D.f ⟶ D.weightZeroComplex where
   f p := (abelianSheaf D.X).map (D.pullbackHom p)
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
-    rw [Scheme.Hom.deRhamAbComplex_d, D.weightZeroComplex_d]
+    rw [AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d, D.weightZeroComplex_d]
     refine D.abelianSheaf_hom_ext fun c α => D.weightZeroVal_injective (i + 1) ?_
     change D.gradedDiff i c.U.val (D.weightZeroVal i ((D.pullbackHom i).app c.U.val α)) =
       D.weightZeroVal (i + 1) ((D.pullbackHom (i + 1)).app c.U.val (D.dX i c.U.val α))
@@ -466,14 +466,14 @@ def Situation.inclusionMap : Scheme.Hom.deRhamAbComplex D.f ⟶ D.weightZeroComp
 /-- The residue in each degree: `0` in degree `0`, `Stacks.LineBundle.Situation.residueHom` in
 degree `p + 1`. -/
 def Situation.residueF :
-    ∀ n : ℕ, (abelianSheaf D.X).obj (D.weightZero n) ⟶ Scheme.Hom.deRhamShiftAbX D.f n
+    ∀ n : ℕ, (abelianSheaf D.X).obj (D.weightZero n) ⟶ AlgebraicGeometry.Scheme.Hom.deRhamShiftAbX D.f n
   | 0 => 0
   | p + 1 => (abelianSheaf D.X).map (D.residueHom p)
 
 /-- The residue in each degree commutes with the differentials of `Ω^•_{L^⋆/S,0}` and
 `Ω^•_{X/S}[-1]`. -/
 theorem Situation.residueF_comm (n : ℕ) :
-    D.residueF n ≫ Scheme.Hom.deRhamShiftAbD D.f n = D.weightZeroDAbHom n ≫ D.residueF (n + 1) := by
+    D.residueF n ≫ AlgebraicGeometry.Scheme.Hom.deRhamShiftAbD D.f n = D.weightZeroDAbHom n ≫ D.residueF (n + 1) := by
   cases n with
   | zero =>
     refine (zero_comp).trans ?_
@@ -489,9 +489,9 @@ theorem Situation.residueF_comm (n : ℕ) :
 
 /-- **The residue `Ω^•_{L^⋆/S,0} ⟶ Ω^•_{X/S}[-1]`** of complexes: in degree `p + 1` the residue
 `Stacks.LineBundle.Situation.residueHom`. -/
-def Situation.residueMap : D.weightZeroComplex ⟶ Scheme.Hom.deRhamShiftAbComplex D.f :=
+def Situation.residueMap : D.weightZeroComplex ⟶ AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex D.f :=
   CochainComplex.ofHom D.residueF fun n => by
-    rw [Scheme.Hom.deRhamShiftAbComplex_d, D.weightZeroComplex_d]
+    rw [AlgebraicGeometry.Scheme.Hom.deRhamShiftAbComplex_d, D.weightZeroComplex_d]
     exact (D.residueF_comm n).symm
 
 /-- The residue of the pullback of a form along `π` vanishes. -/
@@ -519,14 +519,14 @@ abbrev Situation.residueShortComplex :
 /-- **The inclusion is locally injective**: a form of `X` whose pullback to `L^⋆` vanishes
 vanishes near every point. -/
 theorem Situation.pullbackHom_locally_injective (p : ℕ) (U : D.X.Opens)
-    (s : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (s : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
     (hs : (D.pullbackHom p).app U s = 0) : ∀ x ∈ U, ∃ (V : D.X.Opens) (h : V ≤ U), x ∈ V ∧
-      (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op s = 0 := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op s = 0 := by
   intro x hx
   obtain ⟨c, hxc, hcU⟩ := D.exists_baseChart hx
   refine ⟨c.U.val, hcU, hxc, c.model.pull_injective p ?_⟩
   have h1 : (D.pullbackHom p).app c.U.val
-      ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op s) =
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op s) =
         (D.weightZero p).presheaf.map (homOfLE hcU).op ((D.pullbackHom p).app U s) :=
     PresheafOfModules.naturality_apply (D.pullbackHom p).val (homOfLE hcU).op s
   rw [hs, map_zero] at h1
@@ -537,14 +537,14 @@ theorem Situation.pullbackHom_locally_injective (p : ℕ) (U : D.X.Opens)
 short exact. -/
 theorem Situation.shortExact_eval_succ (p : ℕ) :
     (D.residueShortComplex.map (HomologicalComplex.eval _ _ (p + 1))).ShortExact :=
-  Scheme.Hom.shortExact_abelianSheaf_of_local (D.pullbackHom (p + 1)) (D.residueHom p) _
+  AlgebraicGeometry.Scheme.Hom.shortExact_abelianSheaf_of_local (D.pullbackHom (p + 1)) (D.residueHom p) _
     (fun U s hs x hx => D.pullbackHom_locally_injective (p + 1) U s hs x hx)
     (fun U s hs x hx => by
       obtain ⟨c, hxc, hcU⟩ := D.exists_baseChart hx
       refine ⟨c.U.val, hcU, hxc, ?_⟩
       have h1 : (D.residueHom p).app c.U.val
           ((D.weightZero (p + 1)).presheaf.map (homOfLE hcU).op s) =
-          (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hcU).op
             ((D.residueHom p).app U s) :=
         PresheafOfModules.naturality_apply (D.residueHom p).val (homOfLE hcU).op s
       rw [hs, map_zero] at h1
@@ -561,7 +561,7 @@ theorem Situation.shortExact_eval_succ (p : ℕ) :
 /-- In degree `0` the sequence `0 → Ω^0_{X/S} → Ω^0_{L^⋆/S,0} → 0 → 0` is short exact. -/
 theorem Situation.shortExact_eval_zero :
     (D.residueShortComplex.map (HomologicalComplex.eval _ _ 0)).ShortExact :=
-  Scheme.Hom.shortExact_abelianSheaf_of_local_zero (D.pullbackHom 0) _ _
+  AlgebraicGeometry.Scheme.Hom.shortExact_abelianSheaf_of_local_zero (D.pullbackHom 0) _ _
     (fun U s hs x hx => D.pullbackHom_locally_injective 0 U s hs x hx)
     (fun U s x hx => by
       obtain ⟨c, hxc, hcU⟩ := D.exists_baseChart hx

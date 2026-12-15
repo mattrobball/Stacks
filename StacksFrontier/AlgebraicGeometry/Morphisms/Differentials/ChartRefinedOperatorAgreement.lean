@@ -51,15 +51,15 @@ one.** An operator of order at most `k` on `X/Z` defined over the opens of `U₀
 sections over an open `V ⊆ U₀`, is a differential operator of order at most `k` relative to the
 sections of the structure sheaf over any open `U` containing `V`, acting by restriction of
 scalars. -/
-theorem order_section_of_isDiffOpOfOrder {X Z : Scheme.{u}} (p : X ⟶ Z) {M M' : X.Modules}
-    {U₀ : X.Opens} {k : ℕ} (D : DiffOp.RawOp M M' U₀)
-    (hD : DiffOp.IsDiffOpOfOrder p.relativeStructureSheafMap k D) {V U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.order_section_of_isDiffOpOfOrder {X Z : Scheme.{u}} (p : X ⟶ Z) {M M' : X.Modules}
+    {U₀ : X.Opens} {k : ℕ} (D : Stacks.DiffOp.RawOp M M' U₀)
+    (hD : Stacks.DiffOp.IsDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) k D) {V U : X.Opens}
     (i₀ : V ⟶ U₀) (i : V ⟶ U)
     (P : Γ(M, V) →ₗ[ℤ] Γ(M', V)) (hP : ∀ x, P x = D (Over.mk i₀) x) :
     letI : Algebra Γ(X, U) Γ(X, V) := (X.presheaf.map i.op).hom.toAlgebra
     letI : Module Γ(X, U) Γ(M, V) := Module.compHom _ (X.presheaf.map i.op).hom
     letI : Module Γ(X, U) Γ(M', V) := Module.compHom _ (X.presheaf.map i.op).hom
-    P.IsDifferentialOperatorOfOrderLE Γ(X, U) k := by
+    (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := P) Γ(X, U) k) := by
   let : Algebra Γ(X, U) Γ(X, V) := (X.presheaf.map i.op).hom.toAlgebra
   let : Module Γ(X, U) Γ(M, V) := Module.compHom _ (X.presheaf.map i.op).hom
   let : Module Γ(X, U) Γ(M', V) := Module.compHom _ (X.presheaf.map i.op).hom
@@ -67,32 +67,32 @@ theorem order_section_of_isDiffOpOfOrder {X Z : Scheme.{u}} (p : X ⟶ Z) {M M' 
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have : IsScalarTower Γ(X, U) Γ(X, V) Γ(M', V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  refine AffineDiffOp.order_restrict (T := Γ(X, V)) ?_
+  refine Stacks.AlgebraicGeometry.AffineDiffOp.order_restrict (T := Γ(X, V)) ?_
   obtain rfl : P = (D (Over.mk i₀)).toIntLinearMap := LinearMap.ext hP
-  exact AffineDiffOp.rawOrder_section p.relativeStructureSheafMap D hD (Over.mk i₀)
+  exact Stacks.AlgebraicGeometry.AffineDiffOp.rawOrder_section (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) D hD (Over.mk i₀)
 
 /-- **Restriction to an open equal to a principal open is a localization.** On a quasi-compact,
 quasi-separated open `U`, restriction of the sections of a quasi-coherent module to an open `V`
 which is the principal open of `s : Γ(X, U)` realizes them as the localization away from `s`. -/
-theorem isLocalizedModule_restriction_of_eq_basicOpen {X : Scheme.{u}} (M : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isLocalizedModule_restriction_of_eq_basicOpen {X : Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] {U : X.Opens} (hU : IsCompact U.carrier) (hU' : IsQuasiSeparated U.carrier)
     (s : Γ(X, U)) {V : X.Opens} (hV : X.basicOpen s = V) (i : V ⟶ U) :
     letI : Module Γ(X, U) Γ(M, V) := Module.compHom _ (X.presheaf.map i.op).hom
-    IsLocalizedModule.Away s (Scheme.Modules.restrictionLinearMap M i) := by
+    IsLocalizedModule.Away s (Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M i) := by
   subst hV
   obtain rfl := Subsingleton.elim i (homOfLE (X.basicOpen_le s))
-  exact isLocalizedModule_restriction_basicOpen_of_qcqs M hU hU' s
+  exact Stacks.AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs M hU hU' s
 
 /-- **Multiplication by a power of a section is injective on the sections over an open equal to its
 principal open.** -/
-theorem injective_smul_powers_of_eq_basicOpen {X : Scheme.{u}} (M : X.Modules) {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.injective_smul_powers_of_eq_basicOpen {X : Scheme.{u}} (M : X.Modules) {U : X.Opens}
     (f : Γ(X, U)) {V : X.Opens} (hV : X.basicOpen f = V) (i : V ⟶ U)
     (r : Submonoid.powers f) :
     letI : Module Γ(X, U) Γ(M, V) := Module.compHom _ (X.presheaf.map i.op).hom
     Function.Injective fun x : Γ(M, V) ↦ (r : Γ(X, U)) • x := by
   subst hV
   obtain rfl := Subsingleton.elim i (homOfLE (X.basicOpen_le f))
-  exact injective_smul_powers_basicOpen M f r
+  exact Stacks.AlgebraicGeometry.injective_smul_powers_basicOpen M f r
 
 end AlgebraicGeometry
 
@@ -114,7 +114,7 @@ theorem rawOp_ext_of_restriction (c e : Chart a b) (s : Γ(pullback a b, c.ι.op
     (he : (pullback a b).basicOpen s = e.ι.opensRange)
     (M M' : (pullback a b).Modules) [M.IsQuasicoherent] (k : ℕ)
     (P Q : {D : DiffOp.RawOp M M' e.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D})
     (hres : ∀ x : Γ(M, c.ι.opensRange),
       P.val (Over.mk (𝟙 _)) (M.presheaf.map (homOfLE hle).op x) =
         Q.val (Over.mk (𝟙 _)) (M.presheaf.map (homOfLE hle).op x)) :
@@ -126,17 +126,17 @@ theorem rawOp_ext_of_restriction (c e : Chart a b) (s : Γ(pullback a b, c.ι.op
   let : Module Γ(pullback a b, c.ι.opensRange) Γ(M', e.ι.opensRange) :=
     Module.compHom _ ((pullback a b).presheaf.map (homOfLE hle).op).hom
   have : IsLocalizedModule.Away s
-      (Scheme.Modules.restrictionLinearMap M (homOfLE hle)) :=
-    isLocalizedModule_restriction_of_eq_basicOpen M
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M (homOfLE hle)) :=
+    AlgebraicGeometry.isLocalizedModule_restriction_of_eq_basicOpen M
       c.isAffineOpen_opensRange_ι.isCompact c.isAffineOpen_opensRange_ι.isQuasiSeparated
       s he (homOfLE hle)
   have key : (P.val (Over.mk (𝟙 _))).toIntLinearMap = (Q.val (Over.mk (𝟙 _))).toIntLinearMap :=
-    AffineDiffOp.order_ext_localized (Submonoid.powers s)
-      (Scheme.Modules.restrictionLinearMap M (homOfLE hle))
-      (fun r ↦ injective_smul_powers_of_eq_basicOpen M' s he (homOfLE hle) r)
-      (order_section_of_isDiffOpOfOrder (pullback.snd a b) P.val P.property (𝟙 _) (homOfLE hle) _
+    AlgebraicGeometry.AffineDiffOp.order_ext_localized (Submonoid.powers s)
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M (homOfLE hle))
+      (fun r ↦ AlgebraicGeometry.injective_smul_powers_of_eq_basicOpen M' s he (homOfLE hle) r)
+      (AlgebraicGeometry.order_section_of_isDiffOpOfOrder (pullback.snd a b) P.val P.property (𝟙 _) (homOfLE hle) _
         fun _ ↦ rfl)
-      (order_section_of_isDiffOpOfOrder (pullback.snd a b) Q.val Q.property (𝟙 _) (homOfLE hle) _
+      (AlgebraicGeometry.order_section_of_isDiffOpOfOrder (pullback.snd a b) Q.val Q.property (𝟙 _) (homOfLE hle) _
         fun _ ↦ rfl)
       hres
   have gen : ∀ (T : Over e.ι.opensRange),

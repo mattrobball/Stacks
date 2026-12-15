@@ -28,17 +28,19 @@ diagrams of `X` glues to a family over the diagrams of `X'`.
 * [Stacks Project, Tag 03FP](https://stacks.math.columbia.edu/tag/03FP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S}
 
 /-- The localized inclusion of big fppf sites is fully faithful. -/
@@ -294,3 +296,4 @@ def fiberRestrictEquiv :
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

@@ -23,21 +23,23 @@ isomorphism the conormal clause of Stacks 0B4I is glued from.
 * `AlgebraicGeometry.Space.sectionConormalPointIso`: the isomorphism on the represented space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   (σ : X ⟶ relativeProjSymmetricAlgebra X E hE hb) (hσ : σ ≫ projectiveBundleπ X E hE hb = 𝟙 X)
   (Q : InvertibleQuotient X E)
 
@@ -59,7 +61,7 @@ include hE in
 /-- The source `Ker(q) ⊗ ℒ^{⊗ -1}` of the conormal isomorphism of Stacks 0B4I is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_sectionConormalSource :
-    (sectionConormalSource X E Q).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (sectionConormalSource X E Q)) :=
   have : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L :=
     Q.invertible.toAlgebraicGeometry
   isQuasicoherentOnSite_kernel_tensor_tensorPower_neg_one X Q.q hE
@@ -68,8 +70,8 @@ theorem isQuasicoherentOnSite_sectionConormalSource :
 the conormal module of the closed immersion `k_x` of schemes. -/
 theorem isQuasicoherentOnSite_pointPullback_sectionConormalTarget (T : BigFppfOver B S hS)
     (x : yoneda.obj T ⟶ X.obj) (hx : IsEtale B S hS x) :
-    ((modulePullback B S hS (pointHom x)).obj
-      (sectionConormalTarget X E hE hb σ hσ)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (pointHom x)).obj
+      (sectionConormalTarget X E hE hb σ hσ))) :=
   have := isClosedImmersion_sectionFibreLift X E hE hb σ hσ T x
   SheafOfModules.IsQuasicoherentOnSite.of_iso (sectionConormalChartIso X E hE hb σ hσ T x hx).symm
     (isQuasicoherentOnSite_conormalAlgebra_piece_one_yonedaSpaceMap
@@ -116,3 +118,4 @@ theorem zariskiReading_map_sectionConormalPointIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

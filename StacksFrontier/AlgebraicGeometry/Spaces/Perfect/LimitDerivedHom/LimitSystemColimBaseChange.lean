@@ -52,9 +52,10 @@ projections, as in
 * [Stacks Project, Tag 09RI](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -93,23 +94,24 @@ end LimitSystem
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentSituation
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_LimitSystemColimBaseChange {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_LimitSystemColimBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {W W' : AlgebraicSpaces B S hS}
 
 /-- **The morphism `X_i ×_{X₀} W' ⟶ X_i ×_{X₀} W` of base-changed stages** attached to a
@@ -180,7 +182,7 @@ theorem baseChangeRestrictLimit_comp_projection (i : D.Stages) :
 stage**: the system of `j ≫ g`, read over `W` through `j`, maps to the system of `g` by the
 morphisms `X_i ×_{X₀} W' ⟶ X_i ×_{X₀} W` and `X ×_{X₀} W' ⟶ X ×_{X₀} W`. -/
 def baseChangeSystemHom :
-    PullbackData.LimitSystem.Hom ((baseChangeSystem (D := D) (j ≫ g)).comp j)
+    CategoryTheory.PullbackData.LimitSystem.Hom ((baseChangeSystem (D := D) (j ≫ g)).comp j)
       (baseChangeSystem (D := D) g) where
   app i := baseChangeRestrict g j i
   app_toBase i := baseChangeRestrict_comp_toBase g j i
@@ -204,3 +206,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

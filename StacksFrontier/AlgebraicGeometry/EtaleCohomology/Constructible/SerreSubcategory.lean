@@ -53,17 +53,19 @@ live in any universe in which it is small in `Type (u + 1)` — every ring in `T
 * [Stacks Project, Tag 02MP](https://stacks.math.columbia.edu/tag/02MP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_univLE
 
@@ -82,7 +84,7 @@ attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_un
 quotients and extensions, which is a Serre subcategory by Stacks 02MP. -/
 @[stacks 09BH]
 public theorem isConstructibleSetSheaf_of_mono_of_epi_and_isSerreClass_abelian_and_module
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ] [Small.{u + 1} Λ] :
     haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
     ((∀ (F G : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) (i : G ⟶ F),
@@ -111,3 +113,4 @@ public theorem isConstructibleSetSheaf_of_mono_of_epi_and_isSerreClass_abelian_a
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -25,11 +25,13 @@ spaces chosen for convenience, as in the proof of Stacks 0D44.
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.PolarizedFamily
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,14 +40,14 @@ variable {B : BigFppfSite.{u}}
 /-- The comparison of polarizations of a composite of morphisms of polarized families. -/
 theorem comp_lineBundleIso_hom {x y z : PolarizedFamily B} (φ : x ⟶ y) (ψ : y ⟶ z) :
     (φ ≫ ψ).lineBundleIso.hom =
-      (Scheme.Modules.pullbackComp φ.totalMap ψ.totalMap).inv.app z.lineBundle ≫
-        (Scheme.Modules.pullback φ.totalMap).map ψ.lineBundleIso.hom ≫ φ.lineBundleIso.hom :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.totalMap ψ.totalMap).inv.app z.lineBundle ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback φ.totalMap).map ψ.lineBundleIso.hom ≫ φ.lineBundleIso.hom :=
   rfl
 
 /-- The comparison of polarizations of an identity morphism of polarized families. -/
 theorem id_lineBundleIso_hom (x : PolarizedFamily B) :
     (𝟙 x : x ⟶ x).lineBundleIso.hom =
-      (Scheme.Modules.pullbackId x.total).hom.app x.lineBundle :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackId x.total).hom.app x.lineBundle :=
   rfl
 
 /-- Two morphisms of polarized families with the same base map and the same map of total spaces
@@ -73,19 +75,19 @@ pullbacks of the polarization. -/
 theorem Hom.ext_of_lineBundleIso_hom {z y : PolarizedFamily B} {φ ψ : z ⟶ y}
     (hb : φ.baseMap = ψ.baseMap) (ht : φ.totalMap = ψ.totalMap)
     (hl : φ.lineBundleIso.hom = eqToHom (congrArg (fun k : z.total ⟶ y.total ↦
-      (Scheme.Modules.pullback k).obj y.lineBundle) ht) ≫ ψ.lineBundleIso.hom) : φ = ψ :=
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj y.lineBundle) ht) ≫ ψ.lineBundleIso.hom) : φ = ψ :=
   Hom.ext_of_arrow_mk_lineBundleIso_hom hb ht
     ((congrArg Arrow.mk hl).trans (Arrow.arrow_mk_eqToHom_comp _ _))
 
 section OfIsPullback
 
-variable (x : PolarizedFamily B) {V : B.Schemes} (k : V ⟶ x.base) {Z : Scheme.{u}}
+variable (x : PolarizedFamily B) {V : B.Schemes} (k : V ⟶ x.base) {Z : AlgebraicGeometry.Scheme.{u}}
   {a : Z ⟶ x.total} {b : Z ⟶ B.inclusion.obj V}
 
 /-- The polarization stays invertible after pullback along any morphism of total spaces. -/
 theorem isInvertible_pullback_of_hom (a : Z ⟶ x.total) :
     AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-      ((Scheme.Modules.pullback a).obj x.lineBundle) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback a).obj x.lineBundle) :=
   have := x.invertible
   Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback a.toLRSHom.toShHom
     x.lineBundle
@@ -100,17 +102,17 @@ abbrev ofIsPullback (hpb : IsPullback a b x.toBase (B.inclusion.map k)) : Polari
   base := V
   total := Z
   toBase := b
-  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
     hpb x.proper
-  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hpb x.flat
+  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hpb x.flat
   finitePresentation :=
-    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @LocallyOfFinitePresentation)
+    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
         hpb x.finitePresentation.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
         hpb x.finitePresentation.2.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiSeparated)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated)
         hpb x.finitePresentation.2.2⟩
-  lineBundle := (Scheme.Modules.pullback a).obj x.lineBundle
+  lineBundle := (AlgebraicGeometry.Scheme.Modules.pullback a).obj x.lineBundle
   invertible := x.isInvertible_pullback_of_hom a
   relativelyAmple :=
     have := x.invertible
@@ -144,7 +146,7 @@ theorem ofIsPullback_toBase (hpb : IsPullback a b x.toBase (B.inclusion.map k)) 
 /-- The polarization of the base change along a cartesian square is the pullback along `a`. -/
 @[simp]
 theorem ofIsPullback_lineBundle (hpb : IsPullback a b x.toBase (B.inclusion.map k)) :
-    (x.ofIsPullback k hpb).lineBundle = (Scheme.Modules.pullback a).obj x.lineBundle := rfl
+    (x.ofIsPullback k hpb).lineBundle = (AlgebraicGeometry.Scheme.Modules.pullback a).obj x.lineBundle := rfl
 
 /-- The base map of the morphism carried by a cartesian square is `k`. -/
 @[simp]
@@ -166,7 +168,7 @@ end OfIsPullback
 
 section Transport
 
-variable (x : PolarizedFamily B) {Z : Scheme.{u}} (e : x.total ≅ Z)
+variable (x : PolarizedFamily B) {Z : AlgebraicGeometry.Scheme.{u}} (e : x.total ≅ Z)
 
 /-- **A polarized family with its total space replaced by an isomorphic scheme**: the structure
 morphism and the polarization are carried across the isomorphism. -/
@@ -189,7 +191,7 @@ theorem transportTotal_toBase : (x.transportTotal e).toBase = e.inv ≫ x.toBase
 /-- The polarization of the transported family is the pullback along `e⁻¹`. -/
 @[simp]
 theorem transportTotal_lineBundle :
-    (x.transportTotal e).lineBundle = (Scheme.Modules.pullback e.inv).obj x.lineBundle := rfl
+    (x.transportTotal e).lineBundle = (AlgebraicGeometry.Scheme.Modules.pullback e.inv).obj x.lineBundle := rfl
 
 /-- The morphism from a transported polarized family back to the original one, over the identity
 of the base. -/
@@ -214,9 +216,9 @@ def transportTotalHom : x ⟶ x.transportTotal e where
     change IsPullback e.hom x.toBase (e.inv ≫ x.toBase) (B.inclusion.map (𝟙 x.base))
     exact IsPullback.of_horiz_isIso ⟨by simp⟩
   lineBundleIso :=
-    (Scheme.Modules.pullbackComp e.hom e.inv).app x.lineBundle ≪≫
-      (Scheme.Modules.pullbackCongr e.hom_inv_id).app x.lineBundle ≪≫
-        (Scheme.Modules.pullbackId x.total).app x.lineBundle
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom e.inv).app x.lineBundle ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr e.hom_inv_id).app x.lineBundle ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackId x.total).app x.lineBundle
 
 /-- The base map of the morphism to the transport is the identity. -/
 @[simp]
@@ -233,10 +235,11 @@ theorem transportTotalHom_comp_transportTotalInv :
     x.transportTotalHom e ≫ x.transportTotalInv e = 𝟙 x := by
   refine Hom.ext_of_arrow_mk_lineBundleIso_hom (Category.comp_id _) e.hom_inv_id ?_
   rw [comp_lineBundleIso_hom, id_lineBundleIso_hom]
-  simp [transportTotalHom, transportTotalInv, Scheme.Modules.pullbackCongr]
+  simp [transportTotalHom, transportTotalInv, AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 end Transport
 
 end AlgebraicGeometry.PolarizedFamily
 
 end
+end Stacks

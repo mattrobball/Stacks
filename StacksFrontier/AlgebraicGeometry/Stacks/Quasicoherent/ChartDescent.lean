@@ -38,15 +38,17 @@ and an object lying over an affine scheme with an arrow to a charted affine obje
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A chart of an algebraic stack**: the presentation clause of **Stacks 026O** as data.  A
 scheme `U` over `S` and a 1-morphism `f : (Sch/U) ⟶ 𝒳`, representable by algebraic spaces,
@@ -65,9 +67,9 @@ structure Chart (𝒳 : AlgebraicStacks.{u, w} B S hS) where
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
-          𝒳.val.val.p y (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
+          𝒳.val.val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g)
@@ -83,18 +85,18 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (c : Chart 𝒳)
 
 /-- The functor `Sch/U ⥤ 𝒳` underlying the chart. -/
 abbrev functor : (schemeFibredCategory B S hS c.U).val.obj ⥤ 𝒳.val.val.obj :=
-  CatFiberedInGroupoids.homFunctor c.f
+  CategoryTheory.CatFiberedInGroupoids.homFunctor c.f
 
 /-- **A chart affine**: an object of `Sch/U` whose scheme is affine and whose structure morphism
 to `U` is flat. -/
 def IsChartAffine (z : (schemeFibredCategory B S hS c.U).val.obj) : Prop :=
-  IsAffine ((BigFppfOver.toScheme B S hS).obj z.left) ∧
-    Flat ((BigFppfOver.toScheme B S hS).map z.hom)
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj z.left) ∧
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map z.hom)
 
 /-- **A charted affine object of `𝒳`**: an object lying over an affine scheme which admits an
 arrow to the image of a chart affine. -/
 def IsChartedAffine : ObjectProperty 𝒳.val.val.obj := fun y =>
-  IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
     ∃ (z : (schemeFibredCategory B S hS c.U).val.obj), c.IsChartAffine z ∧
       Nonempty (y ⟶ c.functor.obj z)
 
@@ -109,7 +111,7 @@ smooth over both factors and has an étale cover by affine schemes; `z''` is a m
 cover through which the point lifts. -/
 def FlatChartFactorization : Prop :=
   ∀ (y : 𝒳.val.val.obj),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) →
     ∀ (z z' : (schemeFibredCategory B S hS c.U).val.obj), c.IsChartAffine z →
       c.IsChartAffine z' → ∀ (ψ : y ⟶ c.functor.obj z) (ψ' : y ⟶ c.functor.obj z'),
       ∃ R ∈ associatedTopology B S hS 𝒳.val.val.p B.topology y,
@@ -118,11 +120,12 @@ def FlatChartFactorization : Prop :=
             (α : c.functor.obj z'' ⟶ c.functor.obj z)
             (α' : c.functor.obj z'' ⟶ c.functor.obj z') (β : y'' ⟶ c.functor.obj z''),
             β ≫ α = k ≫ ψ ∧ β ≫ α' = k ≫ ψ' ∧
-              Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α)) ∧
-              Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α'))
+              AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α)) ∧
+              AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α'))
 
 end Chart
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

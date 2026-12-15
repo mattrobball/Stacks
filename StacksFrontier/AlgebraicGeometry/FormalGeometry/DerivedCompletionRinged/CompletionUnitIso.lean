@@ -90,14 +90,16 @@ degree-zero index type is a singleton and `f_∅ = 1`. That is
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.HomologicalComplex ComplexShape
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Vanishing
 
@@ -148,10 +150,10 @@ theorem isZero_derivedSheafHom_of_isZero_shift
     (h : IsZero (((derivedSheafHomBifunctor X).obj (op (A⟦(1 : ℤ)⟧))).obj K)) :
     IsZero (((derivedSheafHomBifunctor X).obj (op A)).obj K) := by
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom X K (contractibleTriangle A).rotate
-    (rot_of_distTriang _ (contractible_distinguished A))
+    (rot_of_distTriang _ (Pretriangulated.contractible_distinguished A))
   refine Triangle.isZero₃_of_isZero₁₂ _ hδ h ?_
   exact ((derivedSheafHomBifunctor X).flip.obj K).map_isZero
-    (IsZero.op (isZero_zero
+    (IsZero.op (Limits.isZero_zero
       (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
 
 /-- The vanishing of the derived internal Hom into `K` descends along a shift by a natural
@@ -182,12 +184,12 @@ section Cech
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
 
 /-- A term of the extended alternating Čech complex whose index type is empty is zero: it is an
 empty product. -/
 theorem isZero_extendedAlternatingCech_X_of_isEmpty {p : ℤ}
-    (hp : IsEmpty (AlternatingCech.Idx r p)) :
+    (hp : IsEmpty (CategoryTheory.AlternatingCech.Idx r p)) :
     IsZero ((extendedAlternatingCech X f).X p) := by
   rw [IsZero.iff_id_eq_zero]
   exact Pi.hom_ext _ _ fun b ↦ hp.elim b
@@ -204,7 +206,7 @@ theorem finite_support_extendedAlternatingCech :
     exact hi (isZero_extendedAlternatingCech_X_of_neg X f (by omega))
   · by_contra hlt
     exact hi (isZero_extendedAlternatingCech_X_of_isEmpty X f
-      (AlternatingCech.isEmpty_idx_of_lt (by omega)))
+      (CategoryTheory.AlternatingCech.isEmpty_idx_of_lt (by omega)))
 
 /-- The inclusion `Č(f)^{≥0} ⟶ Č(f)` is an isomorphism: the Čech complex vanishes in negative
 degrees, so the truncation discards nothing. -/
@@ -227,7 +229,7 @@ singleton, so the projection onto its unique factor is an isomorphism, and inver
 `f_∅ = 1` changes nothing. -/
 theorem isIso_cechAugmentationZero : IsIso (cechAugmentationZero X f) := by
   have hπ : IsIso (Pi.π
-      (fun S : AlternatingCech.Idx r 0 ↦ awayModule X (prodGlobalSection f S.val)) default) :=
+      (fun S : CategoryTheory.AlternatingCech.Idx r 0 ↦ awayModule X (prodGlobalSection f S.val)) default) :=
     isIso_fan_proj_of_isZero (productIsProduct _) default
       fun a ha ↦ absurd (Subsingleton.elim a default) ha
   rw [cechAugmentationZero]
@@ -260,7 +262,7 @@ attribute [local instance] linearCatCenterRingSheaf
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
   (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- **`MemVanishingIdeal` in an arbitrary non-negative degree.** If
@@ -268,7 +270,7 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : �
 degree `p ≥ 0`: the shift identification of the single functors moves `(single p).obj 𝒪_g` to
 `(single 0).obj 𝒪_g`, and the vanishing descends along a shift. -/
 theorem isZero_derivedSheafHom_singleFunctor_awayModule
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) {p : ℤ} (hp : 0 ≤ p)
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u})) {p : ℤ} (hp : 0 ≤ p)
     (hh : MemVanishingIdeal X K h) :
     IsZero (((derivedSheafHomBifunctor X).obj
       (op ((DerivedCategory.singleFunctor
@@ -304,7 +306,7 @@ theorem isZero_derivedSheafHom_stupidTruncGE_one
     (PreservesProduct.iso
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i)
-      (fun S : AlternatingCech.Idx r i ↦ awayModule X (prodGlobalSection f S.val))).symm ?_
+      (fun S : CategoryTheory.AlternatingCech.Idx r i ↦ awayModule X (prodGlobalSection f S.val))).symm ?_
   refine isZero_derivedSheafHom_pi X K _ fun S ↦ ?_
   refine isZero_derivedSheafHom_singleFunctor_awayModule X K _ (by omega) ?_
   refine hv S.val (Finset.card_pos.1 ?_)
@@ -442,3 +444,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

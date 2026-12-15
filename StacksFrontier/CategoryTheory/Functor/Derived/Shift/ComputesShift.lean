@@ -511,20 +511,20 @@ end IsoEquiv
 an equivalence of the index categories under which the two ind-objects agree on the nose and the
 index `𝟙` corresponds to `𝟙`. -/
 theorem computesRightDerived_of_iso {X Y : sit.D} (φ : X ≅ Y)
-    (h : sit.F.ComputesRightDerived sit.S X) : sit.F.ComputesRightDerived sit.S Y := by
-  rw [Functor.computesRightDerived_iff] at h ⊢
+    (h : (CategoryTheory.Functor.ComputesRightDerived sit.F sit.S X)) : (CategoryTheory.Functor.ComputesRightDerived sit.F sit.S Y) := by
+  rw [CategoryTheory.Functor.computesRightDerived_iff] at h ⊢
   exact sit.canonical_of_rightFractions Y
-    (EssentiallyConstantInd.exists_isIso_of_equivalence (sit.isoRightEquiv φ).functor
+    (CategoryTheory.EssentiallyConstantInd.exists_isIso_of_equivalence (sit.isoRightEquiv φ).functor
       (𝟭 sit.D') (sit.isoRightDiagramIso φ) (sit.isoRightEquivIdIso φ)
       (sit.rightFractions_of_canonical X h))
 
 /-- Computing `LF` is invariant under an isomorphism of objects (dual of
 `computesRightDerived_of_iso`). -/
 theorem computesLeftDerived_of_iso {X Y : sit.D} (φ : X ≅ Y)
-    (h : sit.F.ComputesLeftDerived sit.S X) : sit.F.ComputesLeftDerived sit.S Y := by
-  rw [Functor.computesLeftDerived_iff] at h ⊢
+    (h : (CategoryTheory.Functor.ComputesLeftDerived sit.F sit.S X)) : (CategoryTheory.Functor.ComputesLeftDerived sit.F sit.S Y) := by
+  rw [CategoryTheory.Functor.computesLeftDerived_iff] at h ⊢
   exact sit.canonical_of_leftFractions Y
-    (EssentiallyConstantPro.exists_isIso_of_equivalence (sit.isoLeftEquiv φ).functor
+    (CategoryTheory.EssentiallyConstantPro.exists_isIso_of_equivalence (sit.isoLeftEquiv φ).functor
       (𝟭 sit.D') (sit.isoLeftDiagramIso φ).symm (sit.isoLeftEquivIdIso φ)
       (sit.leftFractions_of_canonical X h))
 
@@ -542,12 +542,12 @@ are carried across. The converse applies this to `X⟦n⟧` and `-n` and uses
 `computesRightDerived_of_iso` along `X⟦n⟧⟦-n⟧ ≅ X`. -/
 @[stacks 05SY "(1)"]
 theorem computesRightDerived_shift_iff (X : sit.D) (n : ℤ) :
-    sit.F.ComputesRightDerived sit.S X ↔ sit.F.ComputesRightDerived sit.S (X⟦n⟧) := by
+    (CategoryTheory.Functor.ComputesRightDerived sit.F sit.S X) ↔ (CategoryTheory.Functor.ComputesRightDerived sit.F sit.S (X⟦n⟧)) := by
   refine sit.iff_shift_of_fwd (fun φ => sit.computesRightDerived_of_iso φ) ?_ X n
   intro Y m h
-  rw [Functor.computesRightDerived_iff] at h ⊢
+  rw [CategoryTheory.Functor.computesRightDerived_iff] at h ⊢
   exact sit.canonical_of_rightFractions _
-    (EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightShiftEquiv Y m).inverse
+    (CategoryTheory.EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightShiftEquiv Y m).inverse
       (shiftFunctor sit.D' m) (sit.rightDiagramShiftIso Y m)
       (sit.rightShiftEquivInverseIdIso Y m) (sit.rightFractions_of_canonical Y h))
 
@@ -555,12 +555,12 @@ theorem computesRightDerived_shift_iff (X : sit.D) (n : ℤ) :
 Dual to `computesRightDerived_shift_iff`. -/
 @[stacks 05SY "(2)"]
 theorem computesLeftDerived_shift_iff (X : sit.D) (n : ℤ) :
-    sit.F.ComputesLeftDerived sit.S X ↔ sit.F.ComputesLeftDerived sit.S (X⟦n⟧) := by
+    (CategoryTheory.Functor.ComputesLeftDerived sit.F sit.S X) ↔ (CategoryTheory.Functor.ComputesLeftDerived sit.F sit.S (X⟦n⟧)) := by
   refine sit.iff_shift_of_fwd (fun φ => sit.computesLeftDerived_of_iso φ) ?_ X n
   intro Y m h
-  rw [Functor.computesLeftDerived_iff] at h ⊢
+  rw [CategoryTheory.Functor.computesLeftDerived_iff] at h ⊢
   exact sit.canonical_of_leftFractions _
-    (EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftShiftEquiv Y m).inverse
+    (CategoryTheory.EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftShiftEquiv Y m).inverse
       (shiftFunctor sit.D' m) (sit.leftDiagramShiftIso Y m).symm
       (sit.leftShiftEquivInverseIdIso Y m) (sit.leftFractions_of_canonical Y h))
 

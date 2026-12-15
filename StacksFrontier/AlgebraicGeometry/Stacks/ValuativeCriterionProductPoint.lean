@@ -55,9 +55,10 @@ the square — invertible because the fibres of `𝒴` are groupoids and it lies
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.Bicategory.InducedBicategory
@@ -75,7 +76,7 @@ variable (B : BigFppfSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
 scheme-valued point of `𝒴` is the special point of the square read on that site by
 `AlgebraicGeometry.Stack.sitePointOfSchemePoint`. -/
 abbrev valuativeBaseChange (q : ValuativeSquare B S hS f) :=
-  TwoFibreProductOver (Over.map (siteObject B S hS q.ring_mem q.base).hom)
+  CategoryTheory.TwoFibreProductOver (Over.map (siteObject B S hS q.ring_mem q.base).hom)
     𝒳.val.val.p 𝒴.val.val.p
     (sitePointOfSchemePoint B (siteObject B S hS q.ring_mem q.base) q.y)
     f.hom.hom.toFunctor
@@ -122,7 +123,7 @@ theorem productPointLink_lift (q : ValuativeSquare B S hS f) (A : valuativeBaseC
   have : 𝒴.val.val.p.IsHomLift (𝟙 A.base) A.iso.hom := A.vertical
   have hinv := IsHomLift.lift_id_inv_isIso 𝒴.val.val.p A.base A.iso.hom
   rw [← A.hx, IsIso.Iso.inv_hom] at hinv
-  have hterm := Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal 𝒴.val.val.p
+  have hterm := CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal 𝒴.val.val.p
     (siteObject B S hS q.ring_mem q.base) q.y.hom
     ((Over.iteratedSliceBackward (siteObject B S hS q.ring_mem q.base)).obj A.x)
   exact @IsHomLift.comp_lift_id_left _ _ _ _ 𝒴.val.val.p _ _ _ _ _ _ _ hterm _ hinv
@@ -157,7 +158,7 @@ noncomputable def genericProductPoint (q : ValuativeSquare B S hS f) :
     q.y.hom.toFunctor.mapIso (eqToIso hobj')
   have hγLift : 𝒴.val.val.p.IsHomLift (𝟙 V) (q.γ.hom.app zK) := q.γ.hom.isHomLift' zK
   have hγIso : IsIso (q.γ.hom.app zK) :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid V) _ hγLift
   let iso₀ : (q.j.hom.toFunctor ⋙ q.y.hom.toFunctor).obj zK ≅
       f.hom.hom.toFunctor.obj (q.x.hom.toFunctor.obj zK) :=
@@ -195,3 +196,4 @@ theorem genericProductPoint_link (q : ValuativeSquare B S hS f) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

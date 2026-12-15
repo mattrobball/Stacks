@@ -120,9 +120,10 @@ that spelling — without them the zero morphism out of a tensor product has no 
 * [Stacks Project, Tag 05NI](https://stacks.math.columbia.edu/tag/05NI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -146,6 +147,7 @@ theorem mono_comp_iso {C : Type*} [Category C] {A B D : C} (f : A ⟶ B) (hf : M
 end CategoryTheory
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 section Abstract
 
@@ -1150,3 +1152,4 @@ theorem extensionExistenceObstruction_val_eq
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

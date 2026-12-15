@@ -55,7 +55,7 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /-- **An open immersion is an isomorphism on sections over an open contained in its image.** -/
-theorem isIso_app_of_le_opensRange {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_app_of_le_opensRange {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     {V : Y.Opens} (hV : V ≤ f.opensRange) : IsIso (f.app V) := by
   have h : op V = op (f.opensRange ⊓ V) := congrArg op (inf_eq_right.mpr hV).symm
   have hmap : IsIso (Y.presheaf.map
@@ -80,7 +80,7 @@ def chartSectionsIso {V : s.relativeProj.Opens}
     Γ(relativeProj s, V) ≅
       Γ(AlgebraicGeometry.Proj (s.sectionRingGrading W.val), relativeProjChart s W ⁻¹ᵁ V) :=
   @asIso _ _ _ _ ((relativeProjChart s W).app V)
-    (Scheme.Hom.isIso_app_of_le_opensRange (relativeProjChart s W) hV)
+    (AlgebraicGeometry.Scheme.Hom.isIso_app_of_le_opensRange (relativeProjChart s W) hV)
 
 /-- The forward direction of `chartSectionsIso` is the chart's restriction map on sections. -/
 theorem chartSectionsIso_hom {V : s.relativeProj.Opens}

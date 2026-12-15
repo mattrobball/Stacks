@@ -39,13 +39,15 @@ the structure morphism of Tag 050D, and it passes to smaller properties.
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -104,3 +106,4 @@ theorem isSmoothOverIntegers_nodal_of_lciPlus
 end AlgebraicGeometry
 
 end
+end Stacks

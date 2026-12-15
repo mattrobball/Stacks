@@ -48,17 +48,19 @@ is ample relative to `X_W ⟶ W`, which is the clause of Stacks 0D36 at `W`
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The reading on a scheme of a tensor product of invertible modules is the tensor product of the
 readings. -/
@@ -129,10 +131,10 @@ theorem exists_threshold_isRelativelyAmple_comp {X Y Z : AlgebraicSpaces B S hS}
   obtain ⟨W, w, hWaff, hws, hwe⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Z.obj Z.property).mp hZ
   have hwe' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w := by
     have h := hwe W _ (idEtaleChart B S hS W).property
     change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) (𝟙 _ ≫ w) at h
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) (𝟙 _ ≫ w) at h
     rwa [Category.id_comp] at h
   -- the base changes `Y_W ⟶ W` and `X_W ⟶ Y_W`, both schemes
   set UY := hM.1.pullback w
@@ -149,7 +151,7 @@ theorem exists_threshold_isRelativelyAmple_comp {X Y Z : AlgebraicSpaces B S hS}
   obtain ⟨hinvY, hampY⟩ := hM.2 W UY w pY qY sqY
   have := hinvX
   have := hinvY
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   obtain ⟨n, hn⟩ := Stacks.AmplePullbackDatum.exists_threshold_isRelativelyAmple_comp
     ((BigFppfOver.toScheme B S hS).map qX) ((BigFppfOver.toScheme B S hS).map qY)
     (baseChangeModule B S hS L UX pX) (baseChangeModule B S hS M UY pY) hampX hampY
@@ -186,3 +188,4 @@ theorem exists_threshold_isRelativelyAmple_comp {X Y Z : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,13 +58,15 @@ composite with the cartesian comparison of realizations lying over `U(φ)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
@@ -73,7 +75,7 @@ open EtaleComponent
 abbrev EtaleTotal := Pseudofunctor.CoGrothendieck (etaleSimplicialSite A).totalPseudofunctor
 
 /-- The total category of `(Spaces/U)_total`, with objects the `V/U_n`. -/
-abbrev SpacesTotal := Grothendieck (SimplicialOver.slices A.left)
+abbrev SpacesTotal := Grothendieck (CategoryTheory.SimplicialOver.slices A.left)
 
 variable {A}
 
@@ -135,7 +137,7 @@ realization, an algebraic space over `U_b`. -/
 def phComparisonFib (b : SimplexCategoryᵒᵖ) :
     (etaleSimplicialSite A).totalPseudofunctor.obj ⟨op b⟩ ⥤ SpacesTotal A :=
   realizeFunctor (A := A) b.unop ⋙ SpacesEtale.inclusion B S hS (A.left.obj b) ⋙
-    Grothendieck.ι (SimplicialOver.slices A.left) b
+    Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b
 
 /-- The degree-`b` comparison functor sends a formal base change to its realization in degree
 `b`. -/
@@ -155,7 +157,7 @@ theorem totalPseudofunctor_map_toFunctor {R S : SimplexCategoryᵒᵖ} (f : R �
 of a simplicial degree. -/
 private theorem fiber_left_ι_map (b : SimplexCategoryᵒᵖ)
     {V W : Over (A.left.obj b)} (g : V ⟶ W) :
-    (Grothendieck.Hom.fiber ((Grothendieck.ι (SimplicialOver.slices A.left) b).map g)).left =
+    (Grothendieck.Hom.fiber ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b).map g)).left =
       g.left :=
   (congrArg (fun t => t ≫ g.left) (Over.eqToHom_left (by simp))).trans (Category.id_comp _)
 
@@ -198,7 +200,7 @@ theorem totalPseudofunctor_mapId_hom_app (S : SimplexCategoryᵒᵖ)
       eqToHom (show ((etaleSimplicialSite A).totalPseudofunctor.map
         (𝟙 (⟨op S⟩ : LocallyDiscrete SimplexCategoryᵒᵖᵒᵖ))).toFunctor.obj x = x from
           Index.push_id (A := A) (n := S.unop) x) := by
-  simp only [SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapId, eqToIso.hom]
+  simp only [CategoryTheory.SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapId, eqToIso.hom]
   exact Cat.eqToHom_app _ _ _ x
 
 /-- The comparison of realizations along an identity is the unit isomorphism of the total
@@ -225,7 +227,7 @@ theorem totalPseudofunctor_mapComp_hom_app {R S T : SimplexCategoryᵒᵖ} (f : 
           ((etaleSimplicialSite A).totalPseudofunctor.map f.op.toLoc).toFunctor.obj
             (((etaleSimplicialSite A).totalPseudofunctor.map g.op.toLoc).toFunctor.obj x) from
           Index.push_comp (A := A) g.unop f.unop x) := by
-  simp only [SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapComp, eqToIso.hom]
+  simp only [CategoryTheory.SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapComp, eqToIso.hom]
   exact Cat.eqToHom_app _ _ _ x
 
 /-- The comparison of realizations along a composite `f ≫ g` is the composition isomorphism of
@@ -259,7 +261,7 @@ variable (A) in
 realization, and a morphism `(φ, f)` goes to `(φ, f)` read through the cartesian comparison of
 realizations lying over `U(φ)`. -/
 def phComparisonFunctor : EtaleTotal A ⥤ SpacesTotal A :=
-  Pseudofunctor.CoGrothendieck.functorFrom phComparisonFib (fun f => phComparisonHom f)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.functorFrom phComparisonFib (fun f => phComparisonHom f)
     phComparisonHom_id (fun f g => phComparisonHom_comp f g)
 
 /-- The comparison functor sends a formal base change over `U_n` to its realization over `U_n`. -/
@@ -294,11 +296,11 @@ omit hJ in
 /-- The restriction of a sheaf on `(Spaces/U)_total` to simplicial degree `b` is a sheaf on
 `Spaces/U_b`. -/
 theorem spacesTotal_restrict_isSheaf (b : SimplexCategoryᵒᵖ)
-    (G : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
+    (G : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
     Presheaf.IsSheaf (J.over (A.left.obj b))
-      ((Grothendieck.ι (SimplicialOver.slices A.left) b).op ⋙ G.obj) := by
-  have h := (SimplicialOver.situation J A.left).restrict_isSheaf b.unop G
-  rwa [SimplicialOver.componentTopology_eq] at h
+      ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b).op ⋙ G.obj) := by
+  have h := (CategoryTheory.SimplicialOver.situation J A.left).restrict_isSheaf b.unop G
+  rwa [CategoryTheory.SimplicialOver.componentTopology_eq] at h
 
 /-- The degree-`b` part of the comparison functor is continuous. -/
 instance phComparisonFib_realize_isContinuous (b : SimplexCategoryᵒᵖ) :
@@ -315,21 +317,21 @@ instance phComparisonFib_realize_isContinuous (b : SimplexCategoryᵒᵖ) :
 comparison functor there is the inclusion of `U_{n, spaces, étale}` in `Spaces/U_n`. -/
 theorem phComparisonFunctor_isContinuous :
     (phComparisonFunctor A).IsContinuous (etaleSimplicialSite A).totalTopology
-      (SimplicialOver.totalTopology J A.left) where
+      (CategoryTheory.SimplicialOver.totalTopology J A.left) where
   op_comp_isSheaf_of_types G := by
     have := (etaleSimplicialSite A).totalCoverage_hasPullbacks
     have := (etaleSimplicialSite A).totalCoverage_isStableUnderBaseChange
     refine (Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange
       (J := (etaleSimplicialSite A).totalCoverage) _).mpr ?_
     rintro X _ ⟨T, hT, rfl⟩
-    refine Presieve.isSheafFor_map _ _ _ ?_
+    refine CategoryTheory.Presieve.isSheafFor_map _ _ _ ?_
     have hsheaf : Presheaf.IsSheaf (precoverage (A := A) X.base.unop).toGrothendieck
         ((phComparisonFib X.base).op ⋙ G.obj) :=
       Functor.op_comp_isSheaf_of_isSheaf
         (realizeFunctor (A := A) X.base.unop ⋙ SpacesEtale.inclusion B S hS (A.left.obj X.base))
         _ (J.over (A.left.obj X.base)) _ (spacesTotal_restrict_isSheaf J X.base G)
     refine Presieve.isSheafFor_iso (Functor.isoWhiskerRight (NatIso.op
-      (Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib
         (fun f => phComparisonHom f) phComparisonHom_id
           (fun f g => phComparisonHom_comp f g) X.base)) G.obj) ?_
     exact (Presieve.isSheafFor_iff_generate T).mpr ((isSheaf_iff_isSheaf_of_type _ _).mp hsheaf _
@@ -354,7 +356,7 @@ abbrev SpacesTotalEtale := (etaleObjects A).FullSubcategory
 of a simplicial degree. -/
 theorem grothendieckι_map_fiber_left (b : SimplexCategoryᵒᵖ) {V W : Over (A.left.obj b)}
     (g : V ⟶ W) :
-    (Grothendieck.Hom.fiber ((Grothendieck.ι (SimplicialOver.slices A.left) b).map g)).left =
+    (Grothendieck.Hom.fiber ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b).map g)).left =
       g.left :=
   fiber_left_ι_map b g
 
@@ -363,7 +365,7 @@ in simplicial degree `b`. -/
 def etaleDegreeInclusion (b : SimplexCategoryᵒᵖ) :
     SpacesEtale B S hS (A.left.obj b) ⥤ SpacesTotalEtale A :=
   (etaleObjects A).lift (SpacesEtale.inclusion B S hS (A.left.obj b) ⋙
-    Grothendieck.ι (SimplicialOver.slices A.left) b) (fun V => V.property)
+    Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b) (fun V => V.property)
 
 variable (t : SpacesTotal A)
 
@@ -376,7 +378,7 @@ def etaleArrowInclusion :
     StructuredArrow (SpacesTotal.over t) (SpacesEtale.inclusion B S hS (A.left.obj t.base)) ⥤
       StructuredArrow t (etaleObjects A).ι :=
   StructuredArrow.post (SpacesTotal.over t) (SpacesEtale.inclusion B S hS (A.left.obj t.base))
-      (Grothendieck.ι (SimplicialOver.slices A.left) t.base) ⋙
+      (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) t.base) ⋙
     StructuredArrow.pre t (etaleDegreeInclusion t.base) (etaleObjects A).ι
 
 /-- The base change to the degree of `t` of the target of a structured arrow from `t`, with the
@@ -408,7 +410,7 @@ theorem etaleArrowInclusion_hom_left {z : StructuredArrow (SpacesTotal.over t)
     z.hom.left ≫ (Grothendieck.Hom.fiber φ.right.hom).left = (Grothendieck.Hom.fiber k.hom).left :=
   (congrArg (fun m => m ≫ (Grothendieck.Hom.fiber φ.right.hom).left)
       (grothendieckι_map_fiber_left t.base z.hom).symm).trans
-    ((spacesTotal_comp_fiber_left ((Grothendieck.ι (SimplicialOver.slices A.left) t.base).map
+    ((spacesTotal_comp_fiber_left ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) t.base).map
       z.hom) φ.right.hom).symm.trans
         (congrArg SpacesTotal.homLeft (StructuredArrow.w φ)))
 
@@ -447,7 +449,7 @@ def etaleArrowHomEquivInvFun {z : StructuredArrow (SpacesTotal.over t)
           (congrArg (fun m => m ≫ A.left.map k.hom.base) (Over.w ψ.right.hom)))))⟩ :
       ((etaleDegreeInclusion t.base).obj z.right).obj ⟶ k.right.obj)) (by
     refine spacesTotal_hom_ext (Category.id_comp _) ?_
-    refine (spacesTotal_comp_fiber_left ((Grothendieck.ι (SimplicialOver.slices A.left)
+    refine (spacesTotal_comp_fiber_left ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left)
       t.base).map z.hom) _).trans ?_
     refine (congrArg (fun m => m ≫ ψ.right.hom.left ≫ pullback.fst _ _)
       (grothendieckι_map_fiber_left t.base z.hom)).trans ?_
@@ -559,7 +561,7 @@ the trivial one. -/
 instance phComparisonLift_essSurj : (phComparisonLift A).EssSurj where
   mem_essImage y := ⟨⟨y.obj.base, ofSpacesEtale (A := A) (n := y.obj.base.unop)
       ⟨SpacesTotal.over y.obj, y.property⟩⟩,
-    ⟨(etaleObjects A).isoMk ((Grothendieck.ι (SimplicialOver.slices A.left) y.obj.base).mapIso
+    ⟨(etaleObjects A).isoMk ((Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) y.obj.base).mapIso
       ((SpacesEtale.inclusion B S hS (A.left.obj y.obj.base)).mapIso
         (realizeOfSpacesEtaleIso (A := A) (n := y.obj.base.unop)
           ⟨SpacesTotal.over y.obj, y.property⟩)))⟩⟩
@@ -592,17 +594,17 @@ variable (J : GrothendieckTopology (AlgebraicSpaces B S hS))
 /-- **The comparison functor is a morphism of sites** `(Spaces/U)_total → U_{spaces, étale}`:
 it is continuous and representably flat. -/
 theorem phComparisonFunctor_isMorphismOfSites :
-    (phComparisonFunctor A).IsMorphismOfSites (etaleSimplicialSite A).totalTopology
-      (SimplicialOver.totalTopology J A.left) :=
+    (CategoryTheory.Functor.IsMorphismOfSites (phComparisonFunctor A) (etaleSimplicialSite A).totalTopology
+      (CategoryTheory.SimplicialOver.totalTopology J A.left)) :=
   have := phComparisonFunctor_isContinuous (A := A) J
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 variable (A) in
 /-- **The upper horizontal arrow of Tag 0DHJ**, `h : Sh((Spaces/U)_total) → Sh(U_étale)`, the
 morphism of topoi of the morphism of sites given by `V/U_n ↦ V/U_n`. -/
 @[stacks 0DHJ "the upper horizontal arrow h : Sh((Spaces/U)_{ph, total}) → Sh(U_étale)"]
 def phComparisonMorphism :
-    MorphismOfTopoi (Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1)))
+    MorphismOfTopoi (Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1)))
       (Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1))) :=
   (phComparisonFunctor_isMorphismOfSites J).morphismOfTopoi
 
@@ -611,14 +613,14 @@ theorem phComparisonMorphism_pushforward :
     haveI := phComparisonFunctor_isContinuous (A := A) J
     (phComparisonMorphism A J).pushforward =
       (phComparisonFunctor A).sheafPushforwardContinuous (Type (u + 1))
-        (etaleSimplicialSite A).totalTopology (SimplicialOver.totalTopology J A.left) :=
+        (etaleSimplicialSite A).totalTopology (CategoryTheory.SimplicialOver.totalTopology J A.left) :=
   rfl
 
 /-- The inclusion of `X_{spaces, étale}` in `Spaces/X` is a morphism of sites. -/
 theorem spacesEtale_inclusion_isMorphismOfSites (X : AlgebraicSpaces B S hS) :
-    (SpacesEtale.inclusion B S hS X).IsMorphismOfSites (SpacesEtale.topology B S hS X)
-      (J.over X) :=
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.final_isTerminal B S hS X)
+    (CategoryTheory.Functor.IsMorphismOfSites (SpacesEtale.inclusion B S hS X) (SpacesEtale.topology B S hS X)
+      (J.over X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.final_isTerminal B S hS X)
     Over.mkIdTerminal
 
 /-- **The lower horizontal arrow of Tag 0DHJ**, `h_{-1} : Sh(Spaces/X) → Sh(X_étale)`, the
@@ -632,3 +634,4 @@ def spacesEtaleComparisonMorphism (X : AlgebraicSpaces B S hS) :
 end Morphisms
 
 end AlgebraicGeometry.Space
+end Stacks

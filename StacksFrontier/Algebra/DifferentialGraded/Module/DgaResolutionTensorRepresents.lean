@@ -62,9 +62,10 @@ K-flatness is taken at `CochainComplex.KFlat.{u, u}`.
 * [Stacks Project, Tag 06Y0](https://stacks.math.columbia.edu/tag/06Y0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -121,3 +122,4 @@ def dgaResolutionDerivedTensorFunctorCompIso
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

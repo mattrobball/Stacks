@@ -61,17 +61,19 @@ flatness of `D` over the Noetherian ring `R` enters.
 * [Stacks Project, Tag 04XV](https://stacks.math.columbia.edu/tag/04XV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Morphisms out of the spectrum of a flat algebra agreeing off `V(I)`, along `V(I)` and
 after a proper modification are equal.** Let `R` be a Noetherian ring, `I ⊆ R` an ideal, `D` a
@@ -84,7 +86,7 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     {R D : Type u} [CommRing R] [IsNoetherianRing R] [CommRing D] [Algebra R D]
     [Module.Flat R D] (I : Ideal R)
-    (hD : B.Contains (Spec (.of D))) (a : Spec (.of D) ⟶ S)
+    (hD : B.Contains (AlgebraicGeometry.Spec (.of D))) (a : AlgebraicGeometry.Spec (.of D) ⟶ S)
     (c d : yoneda.obj (siteObject B S hS hD a) ⟶ W)
     (hoff : ∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ siteObject B S hS hD a),
       Set.range ((BigFppfOver.toScheme B S hS).map z).base ⊆
@@ -92,13 +94,13 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
       yoneda.map z ≫ c = yoneda.map z ≫ d)
     (hquot : ∀ (n : ℕ) (Zo : BigFppfOver B S hS) (z : Zo ⟶ siteObject B S hS hD a),
       (∃ t : (BigFppfOver.toScheme B S hS).obj Zo ⟶
-          Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))),
+          AlgebraicGeometry.Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))),
         (BigFppfOver.toScheme B S hS).map z =
-          t ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D))))) →
+          t ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D))))) →
       yoneda.map z ≫ c = yoneda.map z ≫ d)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (q : Y ⟶ yoneda.obj (siteObject B S hS hD a)) (hq : IsProper B S hS q)
-    (hqsurj : ∀ x : Spec (.of D),
+    (hqsurj : ∀ x : AlgebraicGeometry.Spec (.of D),
       x ∉ PrimeSpectrum.zeroLocus ((I.map (algebraMap R D) : Ideal D) : Set D) →
       ∃ y : points B S hS Y,
         pointsToScheme B S hS _ (pointsMap B S hS Y q y) = x)
@@ -109,10 +111,10 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
   have hrep : yoneda.relativelyRepresentable (diag W) := hW.diagonal_representable
   let E := hrep.pullback (prod.lift c d)
   let e : E ⟶ V := hrep.snd (prod.lift c d)
-  let eS : (BigFppfOver.toScheme B S hS).obj E ⟶ Spec (.of D) :=
+  let eS : (BigFppfOver.toScheme B S hS).obj E ⟶ AlgebraicGeometry.Spec (.of D) :=
     (BigFppfOver.toScheme B S hS).map e
   have hmono : Mono eS := (presheaf_monomorphisms_diag B S hS W hW).property_snd _
-  have : LocallyOfFiniteType eS := (presheaf_locallyOfFiniteType_diag B S hS W hW).property_snd _
+  have : AlgebraicGeometry.LocallyOfFiniteType eS := (presheaf_locallyOfFiniteType_diag B S hS W hW).property_snd _
   have hdict : ∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ V),
       yoneda.map z ≫ c = yoneda.map z ≫ d → ∃ w : Zo ⟶ E, w ≫ e = z := by
     intro Zo z hz
@@ -120,7 +122,7 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
       simp only [diag, prod.comp_lift, Category.comp_id, hz]
     exact ⟨hrep.lift (yoneda.map z ≫ c) z hi, hrep.lift_snd _ _ _⟩
   -- sections of `e` over monomorphisms into `Spec D` on which `c` and `d` agree
-  have hsec : ∀ {A : Scheme.{u}} (h : A ⟶ Spec (.of D)), Mono h →
+  have hsec : ∀ {A : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ AlgebraicGeometry.Spec (.of D)), Mono h →
       (∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ V),
         (∃ t : (BigFppfOver.toScheme B S hS).obj Zo ⟶ A,
           (BigFppfOver.toScheme B S hS).map z = t ≫ h) →
@@ -135,15 +137,15 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
     obtain ⟨w, hw⟩ := hdict Zo z (hagree Zo z ⟨𝟙 A, (Category.id_comp h).symm⟩)
     exact ⟨_, by simpa [eS, z] using congrArg (BigFppfOver.toScheme B S hS).map hw⟩
   -- the pieces away from `V(I)`
-  have haway : ∀ g ∈ I, ∃ s : Spec (.of (Localization.Away (algebraMap R D g))) ⟶
+  have haway : ∀ g ∈ I, ∃ s : AlgebraicGeometry.Spec (.of (Localization.Away (algebraMap R D g))) ⟶
       (BigFppfOver.toScheme B S hS).obj E,
-      s ≫ eS = Spec.map (CommRingCat.ofHom
+      s ≫ eS = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap D (Localization.Away (algebraMap R D g)))) := by
     intro g hg
     refine hsec _ inferInstance fun Zo z ⟨t, ht⟩ => hoff Zo z ?_
     rw [ht]
     rintro _ ⟨x, rfl⟩ hx
-    change (Spec.map (CommRingCat.ofHom
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap D (Localization.Away (algebraMap R D g))))).base (t.base x) ∈ _ at hx
     generalize t.base x = x at hx
     have hmem : algebraMap R D g ∈ (I.map (algebraMap R D) : Ideal D) :=
@@ -154,12 +156,12 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
     exact x.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h1
       (IsLocalization.Away.algebraMap_isUnit _))
   -- the pieces along `V(I)`
-  have hQCI (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom
+  have hQCI (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D))))) :=
     .spec_of_surjective _ Ideal.Quotient.mk_surjective
-  have hquot' : ∀ n : ℕ, ∃ s : Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))) ⟶
+  have hquot' : ∀ n : ℕ, ∃ s : AlgebraicGeometry.Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))) ⟶
       (BigFppfOver.toScheme B S hS).obj E,
-      s ≫ eS = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D)))) :=
+      s ≫ eS = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D)))) :=
     fun n => hsec _ inferInstance fun Zo z ht => hquot n Zo z ht
   -- a scheme proper over `Spec D` on which `c` and `d` agree, by Chow's lemma
   obtain ⟨X'', ψ, p, hp, hpsurj, hpq, -⟩ :=
@@ -178,8 +180,8 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
     simpa [eS] using congrArg (BigFppfOver.toScheme B S hS).map hψE
   obtain ⟨sQ, hsQ⟩ := hquot' 1
   -- `e` is universally closed
-  let P : Bool → Scheme.{u} := fun b =>
-    cond b ((BigFppfOver.toScheme B S hS).obj X'') (Spec (.of (D ⧸ (I ^ 1).map (algebraMap R D))))
+  let P : Bool → AlgebraicGeometry.Scheme.{u} := fun b =>
+    cond b ((BigFppfOver.toScheme B S hS).obj X'') (AlgebraicGeometry.Spec (.of (D ⧸ (I ^ 1).map (algebraMap R D))))
   let fam : ∀ b, P b ⟶ (BigFppfOver.toScheme B S hS).obj E := fun b =>
     Bool.rec (motive := fun b => P b ⟶ (BigFppfOver.toScheme B S hS).obj E) sQ
       ((BigFppfOver.toScheme B S hS).map ψE) b
@@ -193,16 +195,16 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
     · change AlgebraicGeometry.UniversallyClosed ((BigFppfOver.toScheme B S hS).map ψE ≫ eS)
       rw [hψEe]
       exact hψuc
-  have hcomp : Sigma.desc fam ≫ eS = Sigma.desc (fun b => fam b ≫ eS) := by
+  have hcomp : Limits.Sigma.desc fam ≫ eS = Limits.Sigma.desc (fun b => fam b ≫ eS) := by
     ext b
     simp
-  have hUC : AlgebraicGeometry.UniversallyClosed (Sigma.desc fam ≫ eS) := by
+  have hUC : AlgebraicGeometry.UniversallyClosed (Limits.Sigma.desc fam ≫ eS) := by
     rw [hcomp]
     exact universallyClosed_sigmaDesc _
   have hinj : Function.Injective eS.base := eS.injective
-  have hι : ∀ (b : Bool) (x : P b), (Sigma.desc fam).base ((Sigma.ι P b).base x) = (fam b).base x :=
-    fun b x => by rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
-  have hsurj : Surjective (Sigma.desc fam) := by
+  have hι : ∀ (b : Bool) (x : P b), (Limits.Sigma.desc fam).base ((Sigma.ι P b).base x) = (fam b).base x :=
+    fun b x => by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+  have hsurj : AlgebraicGeometry.Surjective (Limits.Sigma.desc fam) := by
     refine ⟨fun z => ?_⟩
     by_cases hv : eS.base z ∈
       PrimeSpectrum.zeroLocus ((I.map (algebraMap R D) : Ideal D) : Set D)
@@ -226,7 +228,7 @@ theorem eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper
       change ((BigFppfOver.toScheme B S hS).map ψE ≫ eS).base _ = _
       rw [hψEe, ← hy, ← pointsMap_comp_apply, hpq, pointsToScheme_pointsMap_yoneda]
   have : AlgebraicGeometry.UniversallyClosed eS :=
-    AlgebraicGeometry.UniversallyClosed.of_comp_surjective (Sigma.desc fam) eS
+    AlgebraicGeometry.UniversallyClosed.of_comp_surjective (Limits.Sigma.desc fam) eS
   -- `e` is a closed immersion, hence an isomorphism
   have : AlgebraicGeometry.IsClosedImmersion eS :=
     (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono eS).mpr ⟨{}, hmono⟩
@@ -248,3 +250,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

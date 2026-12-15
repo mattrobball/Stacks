@@ -32,7 +32,8 @@ of the resolution are the homogeneous continuous cochains.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe u r w
 
@@ -574,3 +575,4 @@ def rightDerivedRepAbSheafIso (hX : GoodCoefficients X) (n : ℕ) :
 end Cohomology
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

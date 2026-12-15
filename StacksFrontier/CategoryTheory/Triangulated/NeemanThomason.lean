@@ -80,19 +80,21 @@ closure cannot. See
   Yao and the smashing subcategories of Bousfield and Ravenel*][neeman1992]
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v' u' v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Opposite Preadditive Pretriangulated ZeroObject
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Preadditive _root_.CategoryTheory.Pretriangulated ZeroObject
 
 /-! ### Compactness inside a full subcategory -/
 
 section FullSubcategory
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasCoproducts.{v} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasCoproducts.{v} D]
 
 /-- **Compactness passes from the ambient category to a full subcategory** closed under the
 direct sums indexed by the morphism universe: the inclusion is full, faithful, additive and
@@ -101,10 +103,10 @@ preserves those direct sums, so compactness descends along it
 
 Only this direction is true in general. An object compact in the subcategory need not be compact
 in `D`, because a direct sum taken in `D` of objects of the subcategory need not lie in it. -/
-lemma isCompactObject_fullSubcategory (P : ObjectProperty D)
-    [∀ J : Type v, P.IsClosedUnderColimitsOfShape (Discrete J)] (X : P.FullSubcategory)
+lemma isCompactObject_fullSubcategory (P : CategoryTheory.ObjectProperty D)
+    [∀ J : Type v, P.IsClosedUnderColimitsOfShape (CategoryTheory.Discrete J)] (X : P.FullSubcategory)
     (hX : IsCompactObject.{v} X.obj) : IsCompactObject.{v} X := by
-  have : ∀ J : Type v, PreservesColimitsOfShape (Discrete J) P.ι := fun _ ↦ inferInstance
+  have : ∀ J : Type v, PreservesColimitsOfShape (CategoryTheory.Discrete J) P.ι := fun _ ↦ inferInstance
   exact isCompactObject_of_fullyFaithful P.ι X hX
 
 end FullSubcategory
@@ -113,15 +115,15 @@ end FullSubcategory
 
 section InverseImage
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-  {E : Type u'} [Category.{v'} E] [Preadditive E] [HasZeroObject E] [HasShift E ℤ]
-  [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E]
-  (P : ObjectProperty D) (F : E ⥤ D)
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
+  {E : Type u'} [CategoryTheory.Category.{v'} E] [CategoryTheory.Preadditive E] [HasZeroObject E] [CategoryTheory.HasShift E ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor E n).Additive] [CategoryTheory.Pretriangulated E]
+  (P : CategoryTheory.ObjectProperty D) (F : E ⥤ D)
 
-omit [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] [Preadditive E] [HasZeroObject E] [HasShift E ℤ]
-  [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] [CategoryTheory.Preadditive E] [HasZeroObject E] [CategoryTheory.HasShift E ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor E n).Additive] [CategoryTheory.Pretriangulated E] in
 /-- The preimage of a retract-closed property of objects is retract-closed: a functor carries a
 retract to a retract. -/
 lemma inverseImage_isStableUnderRetracts [P.IsStableUnderRetracts] :
@@ -134,7 +136,7 @@ because `F` commutes with the shift, and an extension in `E` is carried to an ex
 lemma isTriangulated_inverseImage [P.IsClosedUnderIsomorphisms] [P.IsTriangulated]
     [F.CommShift ℤ] [F.IsTriangulated] : (P.inverseImage F).IsTriangulated := by
   have hext : (P.inverseImage F).IsTriangulatedClosed₂ :=
-    IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦
+    CategoryTheory.ObjectProperty.IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦
       P.ext_of_isTriangulatedClosed₂ (F.mapTriangle.obj T) (F.map_distinguished T hT) h₁ h₃
   exact ⟨⟩
 
@@ -144,11 +146,11 @@ end InverseImage
 
 section NeemanThomason
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [CategoryTheory.IsTriangulated D]
   [HasCoproducts.{v} D] {ι : Type v} (G : ι → D) [∀ i, IsCompactObject.{v} (G i)]
 
-omit [IsTriangulated D] in
+omit [CategoryTheory.IsTriangulated D] in
 /-- A generator, read as an object of the localizing subcategory it helps generate, is compact
 *there* as soon as it is compact in the ambient category: the subcategory is closed under the
 direct sums of the ambient category. -/
@@ -161,17 +163,17 @@ omit [HasCoproducts.{v} D] [∀ i, IsCompactObject.{v} (G i)] in
 of the generators in `D`: the preimage of the latter is a retract-closed triangulated subcategory
 of `N.FullSubcategory` containing the generators, so the minimality of the envelope applies. -/
 lemma triangEnvelope_obj_of_triangEnvelope_localizingClosureGen [Nonempty ι]
-    {X : (ofObj G).localizingClosure.{v}.FullSubcategory}
-    (hX : (ofObj (localizingClosureGen G)).triangEnvelope X) :
-    (ofObj G).triangEnvelope X.obj := by
-  have := inverseImage_isStableUnderRetracts (ofObj G).triangEnvelope
-    (ofObj G).localizingClosure.{v}.ι
-  have := isTriangulated_inverseImage (ofObj G).triangEnvelope
-    (ofObj G).localizingClosure.{v}.ι
-  have hle : (ofObj (localizingClosureGen G)).triangEnvelope ≤
-      (ofObj G).triangEnvelope.inverseImage (ofObj G).localizingClosure.{v}.ι := by
-    rw [triangEnvelope_le_iff, ofObj_le_iff]
-    exact fun i ↦ le_triangEnvelope _ _ (ofObj_apply G i)
+    {X : (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).FullSubcategory}
+    (hX : (CategoryTheory.ObjectProperty.ofObj (localizingClosureGen G)).triangEnvelope X) :
+    (CategoryTheory.ObjectProperty.ofObj G).triangEnvelope X.obj := by
+  have := inverseImage_isStableUnderRetracts (CategoryTheory.ObjectProperty.ofObj G).triangEnvelope
+    (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι
+  have := isTriangulated_inverseImage (CategoryTheory.ObjectProperty.ofObj G).triangEnvelope
+    (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι
+  have hle : (CategoryTheory.ObjectProperty.ofObj (localizingClosureGen G)).triangEnvelope ≤
+      (CategoryTheory.ObjectProperty.ofObj G).triangEnvelope.inverseImage (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι := by
+    rw [CategoryTheory.ObjectProperty.triangEnvelope_le_iff, CategoryTheory.ObjectProperty.ofObj_le_iff]
+    exact fun i ↦ CategoryTheory.ObjectProperty.le_triangEnvelope _ _ (CategoryTheory.ObjectProperty.ofObj_apply G i)
   exact hle X hX
 
 /-- **The theorem of Neeman and Thomason.** Let `D` be a triangulated category with direct sums
@@ -187,24 +189,24 @@ reverse inclusion, and it is [Stacks, Tag 09SR] applied inside `N`: the family r
 a family of compact generators of `N`, so the triangulated envelope formed there is the whole
 subcategory of compact objects of `N`, and an object of `N` compact in `D` is compact in `N`. -/
 theorem localizingClosure_inf_isCompactObject_eq_triangEnvelope [Nonempty ι] :
-    (ofObj G).localizingClosure.{v} ⊓ IsCompactObject.{v, _, _} (C := D) =
-      (ofObj G).triangEnvelope := by
+    (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)) ⊓ IsCompactObject.{v, _, _} (C := D) =
+      (CategoryTheory.ObjectProperty.ofObj G).triangEnvelope := by
   obtain ⟨hiso, htri, -, -⟩ :
-      IsClosedUnderIsomorphisms (IsCompactObject.{v, _, _} (C := D)) ∧
-        ObjectProperty.IsTriangulated (IsCompactObject.{v, _, _} (C := D)) ∧
+      CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (IsCompactObject.{v, _, _} (C := D)) ∧
+        CategoryTheory.ObjectProperty.IsTriangulated (IsCompactObject.{v, _, _} (C := D)) ∧
         IsSaturated (IsCompactObject.{v, _, _} (C := D)) ∧
-        IsIdempotentComplete (FullSubcategory (IsCompactObject.{v, _, _} (C := D))) :=
+        CategoryTheory.IsIdempotentComplete (CategoryTheory.ObjectProperty.FullSubcategory (IsCompactObject.{v, _, _} (C := D))) :=
     isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
-  have hretr : IsStableUnderRetracts (IsCompactObject.{v, _, _} (C := D)) :=
+  have hretr : CategoryTheory.ObjectProperty.IsStableUnderRetracts (IsCompactObject.{v, _, _} (C := D)) :=
     ⟨fun r hB ↦ isCompactObject_of_retract hB r.i r.r r.retract⟩
   refine le_antisymm (fun X hX ↦ ?_) (le_inf ?_ ?_)
   · -- `X` lies in `N` and is compact in `D`, hence compact in `N`.
     have : ∀ i, IsCompactObject.{v} (localizingClosureGen G i) :=
       isCompactObject_localizingClosureGen G
     have : ∀ (i : ι) (α : Type v),
-        PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (G i))) :=
+        PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op (G i))) :=
       fun i α ↦ preservesColimitsOfShape_discrete_of_isCompactObject (G i) α
-    have : HasCoproducts.{v} (ofObj G).localizingClosure.{v}.FullSubcategory :=
+    have : HasCoproducts.{v} (localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).FullSubcategory :=
       ⟨fun α ↦ inferInstance⟩
     refine triangEnvelope_obj_of_triangEnvelope_localizingClosureGen G (X := ⟨X, hX.1⟩) ?_
     -- [Stacks, Tag 09SR] inside `N`.
@@ -212,7 +214,7 @@ theorem localizingClosure_inf_isCompactObject_eq_triangEnvelope [Nonempty ι] :
       (localizingClosureGen G) (isZero_of_rightOrthogonal_shiftClosure_localizingClosureGen G)]
     exact isCompactObject_fullSubcategory _ _ hX.2
   · exact triangEnvelope_le_localizingClosure _
-  · rw [triangEnvelope_le_iff, ofObj_le_iff]
+  · rw [CategoryTheory.ObjectProperty.triangEnvelope_le_iff, CategoryTheory.ObjectProperty.ofObj_le_iff]
     exact fun i ↦ inferInstance
 
 end NeemanThomason
@@ -220,3 +222,4 @@ end NeemanThomason
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

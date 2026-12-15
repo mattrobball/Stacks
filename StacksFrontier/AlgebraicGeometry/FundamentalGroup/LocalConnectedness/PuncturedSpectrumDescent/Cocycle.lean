@@ -30,22 +30,24 @@ public import StacksFrontier.AlgebraicGeometry.Descent.Scheme.SingleMorphismActi
 * [Stacks Project, Tag 02GE](https://stacks.math.columbia.edu/tag/02GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Agreement on a dense subset -/
 
 /-- Let `p : Y ⟶ B` be unramified and separated and let `g, h : Z ⟶ Y` be two morphisms over `B`.
 If `g` and `h` agree after precomposition with a morphism `k` whose image is dense in `Z`, then
 `g = h`. -/
-theorem eq_of_comp_eq_of_denseRange {B Y Z Z' : Scheme.{u}} (p : Y ⟶ B)
-    [Unramified p] [IsSeparated p] (g h : Z ⟶ Y) (hp : g ≫ p = h ≫ p)
+theorem eq_of_comp_eq_of_denseRange {B Y Z Z' : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ B)
+    [Unramified p] [AlgebraicGeometry.IsSeparated p] (g h : Z ⟶ Y) (hp : g ≫ p = h ≫ p)
     (k : Z' ⟶ Z) (hk : DenseRange k.base) (hgh : k ≫ g = k ≫ h) : g = h := by
   have hdiag : IsClosed (Set.range (pullback.diagonal p).base) :=
     (pullback.diagonal p).isClosedEmbedding.isClosed_range
@@ -69,8 +71,8 @@ theorem eq_of_comp_eq_of_denseRange {B Y Z Z' : Scheme.{u}} (p : Y ⟶ B)
   have hsub : Set.range (pullback.lift g h hp).base ⊆
       Set.range (pullback.diagonal p).base := Set.preimage_eq_univ_iff.mp huniv
   obtain ⟨l, hl⟩ : ∃ l : Z ⟶ Y, l ≫ pullback.diagonal p = pullback.lift g h hp :=
-    ⟨_, IsOpenImmersion.lift_fac _ _ hsub⟩
-  have key : ∀ π : pullback p p ⟶ Y, pullback.diagonal p ≫ π = 𝟙 Y →
+    ⟨_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hsub⟩
+  have key : ∀ π : Limits.pullback p p ⟶ Y, pullback.diagonal p ≫ π = 𝟙 Y →
       pullback.lift g h hp ≫ π = l := fun π hπ => by
     rw [← hl, Category.assoc, hπ, Category.comp_id]
   exact ((pullback.lift_fst g h hp).symm.trans (key _ (pullback.diagonal_fst p))).trans
@@ -80,18 +82,18 @@ theorem eq_of_comp_eq_of_denseRange {B Y Z Z' : Scheme.{u}} (p : Y ⟶ B)
 
 namespace DescentDatum
 
-variable {T₀ S : Scheme.{u}} {f : T₀ ⟶ S} (V : Over T₀)
+variable {T₀ S : AlgebraicGeometry.Scheme.{u}} {f : T₀ ⟶ S} (V : Over T₀)
 
 /-- The comparison isomorphism identifying the underlying scheme of the product `V ×_S T₀`,
 taken in `Over S`, with the literal fibre product of schemes. -/
 abbrev prodIsoPullbackSrc :
-    ((Over.map f).obj V ⨯ Over.mk f).left ≅ pullback (V.hom ≫ f) f :=
+    ((Over.map f).obj V ⨯ Over.mk f).left ≅ Limits.pullback (V.hom ≫ f) f :=
   Over.prodLeftIsoPullback ((Over.map f).obj V) (Over.mk f)
 
 /-- The comparison isomorphism identifying the underlying scheme of the product `T₀ ×_S V`,
 taken in `Over S`, with the literal fibre product of schemes. -/
 abbrev prodIsoPullbackTgt :
-    (Over.mk f ⨯ (Over.map f).obj V).left ≅ pullback f (V.hom ≫ f) :=
+    (Over.mk f ⨯ (Over.map f).obj V).left ≅ Limits.pullback f (V.hom ≫ f) :=
   Over.prodLeftIsoPullback (Over.mk f) ((Over.map f).obj V)
 
 /-- The source comparison isomorphism carries the first projection of the fibre product to the
@@ -127,7 +129,7 @@ lemma prodIsoPullbackTgt_inv_snd :
 /-- The morphism between the products `V ×_S T₀ ⟶ T₀ ×_S V` taken in `Over S` given by a morphism
 of the literal fibre products which carries the projection to `T₀` of the second factor to the
 composite of the projection of the first factor with the structure map of `V`. -/
-def gluingHomOfPullbackHom (e : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+def gluingHomOfPullbackHom (e : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (he₁ : e ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom) :
     (Over.map f).obj V ⨯ Over.mk f ⟶ Over.mk f ⨯ (Over.map f).obj V :=
   Over.homMk ((prodIsoPullbackSrc V).hom ≫ e ≫ (prodIsoPullbackTgt V).inv) (by
@@ -143,7 +145,7 @@ def gluingHomOfPullbackHom (e : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom �
     simp only [Category.assoc]
     rw [← Category.assoc ((prodIsoPullbackSrc V).hom), prodIsoPullbackSrc_hom_fst])
 
-variable (e : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+variable (e : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
   (he₁ : e ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom)
 
 /-- The underlying morphism of schemes of the candidate gluing map built from pullback data is
@@ -176,7 +178,7 @@ lemma gluingHomOfPullbackHom_comp_snd_structureMap
 
 /-- The action of a point `x` of `T₀` on a point `v` of `V` determined by a morphism `e` of the
 literal fibre products: the `V`-component of `e (v, x)`. -/
-def actPullback {Z : Scheme.{u}} (v : Z ⟶ V.left) (x : Z ⟶ T₀)
+def actPullback {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x : Z ⟶ T₀)
     (h : v ≫ V.hom ≫ f = x ≫ f) : Z ⟶ V.left :=
   pullback.lift v x h ≫ e ≫ pullback.snd f (V.hom ≫ f)
 
@@ -208,20 +210,20 @@ lemma left_gluingAction_gluingHomOfPullbackHom {Z : Over S}
 /-- The point produced by the action lies over the acting point of `T₀`. -/
 lemma actPullback_comp_hom
     (he₂ : e ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
-    {Z : Scheme.{u}} (v : Z ⟶ V.left) (x : Z ⟶ T₀) (h : v ≫ V.hom ≫ f = x ≫ f) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x : Z ⟶ T₀) (h : v ≫ V.hom ≫ f = x ≫ f) :
     actPullback V e v x h ≫ V.hom = x := by
   rw [actPullback, Category.assoc, Category.assoc, he₂, pullback.lift_snd]
 
 /-- The action depends on its two points only through their values, not through the proof that
 they lie over the same point of `S`. -/
-lemma actPullback_congr {Z : Scheme.{u}} {v v' : Z ⟶ V.left} {x x' : Z ⟶ T₀}
+lemma actPullback_congr {Z : AlgebraicGeometry.Scheme.{u}} {v v' : Z ⟶ V.left} {x x' : Z ⟶ T₀}
     (hv : v = v') (hx : x = x') (h : v ≫ V.hom ≫ f = x ≫ f)
     (h' : v' ≫ V.hom ≫ f = x' ≫ f) :
     actPullback V e v x h = actPullback V e v' x' h' := by
   subst hv; subst hx; rfl
 
 /-- The action commutes with change of test scheme. -/
-lemma comp_actPullback {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x : Z ⟶ T₀)
+lemma comp_actPullback {Z Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x : Z ⟶ T₀)
     (h : v ≫ V.hom ≫ f = x ≫ f) (h' : (k ≫ v) ≫ V.hom ≫ f = (k ≫ x) ≫ f) :
     k ≫ actPullback V e v x h = actPullback V e (k ≫ v) (k ≫ x) h' := by
   have hk : k ≫ pullback.lift v x h = pullback.lift (k ≫ v) (k ≫ x) h' := by
@@ -234,14 +236,14 @@ lemma comp_actPullback {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x 
 points lie over the same point of `S`. -/
 lemma actPullback_comp_hom_comp
     (he₂ : e ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
-    {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) :
     actPullback V e v x hv ≫ V.hom ≫ f = y ≫ f := by
   rw [← Category.assoc, actPullback_comp_hom V e he₂, hw]
 
 /-- If acting twice and acting once agree for the images of three points under `k`, then the two
 sides of the action law for the original three points agree after composition with `k`. -/
-lemma comp_actPullback_act_act {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+lemma comp_actPullback_act_act {Z Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f)
     (hvx : actPullback V e v x hv ≫ V.hom ≫ f = y ≫ f)
     (hv' : (k ≫ v) ≫ V.hom ≫ f = (k ≫ x) ≫ f) (hw' : (k ≫ x) ≫ f = (k ≫ y) ≫ f)
@@ -259,10 +261,10 @@ lemma comp_actPullback_act_act {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.l
 
 /-- The scheme carrying the universal triple of a point of `V` and two points of `T₀` lying over
 one point of `S`, namely `V ×_S T₀ ×_S T₀`. -/
-def tripleObj : Scheme.{u} := pullback (pullback.snd (V.hom ≫ f) f ≫ f) f
+def tripleObj : AlgebraicGeometry.Scheme.{u} := Limits.pullback (pullback.snd (V.hom ≫ f) f ≫ f) f
 
 /-- The projection of `AlgebraicGeometry.DescentDatum.tripleObj` to `V ×_S T₀`. -/
-def tripleFst : tripleObj V (f := f) ⟶ pullback (V.hom ≫ f) f :=
+def tripleFst : tripleObj V (f := f) ⟶ Limits.pullback (V.hom ≫ f) f :=
   pullback.fst (pullback.snd (V.hom ≫ f) f ≫ f) f
 
 /-- The second universal point of `T₀` on `AlgebraicGeometry.DescentDatum.tripleObj`. -/
@@ -278,39 +280,39 @@ def tripleX : tripleObj V (f := f) ⟶ T₀ :=
   tripleFst V ≫ pullback.snd (V.hom ≫ f) f
 
 /-- The triple product is flat over the base as soon as `V` and `f` are. -/
-instance flat_tripleY_comp [Flat f] [Flat V.hom] : Flat (tripleY V (f := f) ≫ f) :=
-  inferInstanceAs (Flat (pullback.snd (pullback.snd (V.hom ≫ f) f ≫ f) f ≫ f))
+instance flat_tripleY_comp [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat V.hom] : AlgebraicGeometry.Flat (tripleY V (f := f) ≫ f) :=
+  inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd (pullback.snd (V.hom ≫ f) f ≫ f) f ≫ f))
 
 /-- The second universal point of `T₀` is flat as soon as `V` and `f` are. -/
-instance flat_tripleY [Flat f] [Flat V.hom] : Flat (tripleY V (f := f)) :=
-  inferInstanceAs (Flat (pullback.snd (pullback.snd (V.hom ≫ f) f ≫ f) f))
+instance flat_tripleY [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat V.hom] : AlgebraicGeometry.Flat (tripleY V (f := f)) :=
+  inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd (pullback.snd (V.hom ≫ f) f ≫ f) f))
 
 /-- The morphism to `AlgebraicGeometry.DescentDatum.tripleObj` defined by a point of `V` and two
 points of `T₀` lying over one point of `S`. -/
-def tripleLift {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+def tripleLift {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) : Z ⟶ tripleObj V (f := f) :=
   pullback.lift (pullback.lift v x hv) y (by rw [← Category.assoc, pullback.lift_snd]; exact hw)
 
 /-- The universal triple projects to the pair of its first two points. -/
-lemma tripleLift_comp_tripleFst {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+lemma tripleLift_comp_tripleFst {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) :
     tripleLift V v x y hv hw ≫ tripleFst V (f := f) = pullback.lift v x hv :=
   pullback.lift_fst _ _ _
 
 /-- The universal triple has first component the given point of `V`. -/
-lemma tripleLift_comp_tripleV {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+lemma tripleLift_comp_tripleV {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) :
     tripleLift V v x y hv hw ≫ tripleV V (f := f) = v := by
   rw [tripleV, ← Category.assoc, tripleLift_comp_tripleFst, pullback.lift_fst]
 
 /-- The universal triple has second component the first given point of `T₀`. -/
-lemma tripleLift_comp_tripleX {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+lemma tripleLift_comp_tripleX {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) :
     tripleLift V v x y hv hw ≫ tripleX V (f := f) = x := by
   rw [tripleX, ← Category.assoc, tripleLift_comp_tripleFst, pullback.lift_snd]
 
 /-- The universal triple has third component the second given point of `T₀`. -/
-lemma tripleLift_comp_tripleY {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+lemma tripleLift_comp_tripleY {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f) :
     tripleLift V v x y hv hw ≫ tripleY V (f := f) = y :=
   pullback.lift_snd _ _ _
@@ -326,7 +328,7 @@ lemma tripleX_comp : tripleX V (f := f) ≫ f = tripleY V (f := f) ≫ f := by
 
 /-- The cocycle condition as the action law `(v · x) · y = v · y` on generalized points. -/
 def ActPullbackLaw : Prop :=
-  ∀ {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+  ∀ {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f)
     (hvx : actPullback V e v x hv ≫ V.hom ≫ f = y ≫ f),
       actPullback V e (actPullback V e v x hv) y hvx = actPullback V e v y (hv.trans hw)
@@ -369,12 +371,12 @@ theorem actPullbackLaw_of_universal
 
 /-- For `V` unramified and separated over `T₀`, an instance of the action law holds as soon as it
 holds after precomposition with a morphism of dense image. -/
-theorem actPullback_eq_of_denseRange [Unramified V.hom] [IsSeparated V.hom]
+theorem actPullback_eq_of_denseRange [Unramified V.hom] [AlgebraicGeometry.IsSeparated V.hom]
     (he₂ : e ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
-    {Z : Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ V.left) (x y : Z ⟶ T₀)
     (hv : v ≫ V.hom ≫ f = x ≫ f) (hw : x ≫ f = y ≫ f)
     (hvx : actPullback V e v x hv ≫ V.hom ≫ f = y ≫ f)
-    {Z' : Scheme.{u}} (k : Z' ⟶ Z) (hk : DenseRange k.base)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (hk : DenseRange k.base)
     (hagree : k ≫ actPullback V e (actPullback V e v x hv) y hvx =
       k ≫ actPullback V e v y (hv.trans hw)) :
     actPullback V e (actPullback V e v x hv) y hvx = actPullback V e v y (hv.trans hw) := by
@@ -383,7 +385,7 @@ theorem actPullback_eq_of_denseRange [Unramified V.hom] [IsSeparated V.hom]
 
 /-- `AlgebraicGeometry.DescentDatum.gluingHomOfPullbackHom` for an isomorphism of the literal fibre
 products. -/
-def gluingIsoOfPullbackIso (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom ≫ f))
+def gluingIsoOfPullbackIso (i : Limits.pullback (V.hom ≫ f) f ≅ Limits.pullback f (V.hom ≫ f))
     (hi₁ : i.hom ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom) :
     (Over.map f).obj V ⨯ Over.mk f ≅ Over.mk f ⨯ (Over.map f).obj V :=
   Over.isoMk ((prodIsoPullbackSrc V) ≪≫ i ≪≫ (prodIsoPullbackTgt V).symm)
@@ -392,7 +394,7 @@ def gluingIsoOfPullbackIso (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom �
 /-- The gluing isomorphism built from a pullback-form isomorphism has the expected underlying
 morphism. -/
 lemma gluingIsoOfPullbackIso_hom
-    (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom ≫ f))
+    (i : Limits.pullback (V.hom ≫ f) f ≅ Limits.pullback f (V.hom ≫ f))
     (hi₁ : i.hom ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom) :
     (gluingIsoOfPullbackIso V i hi₁).hom = gluingHomOfPullbackHom V i.hom hi₁ := rfl
 
@@ -408,7 +410,7 @@ other, `hi₁` and `hi₂` — and which satisfies the cocycle condition in the 
 `(v · x) · y = v · y` for generalized points, this is the descent datum relative to `f` with
 underlying scheme `V` and that gluing isomorphism. -/
 def ofPullbackIso
-    (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom ≫ f))
+    (i : Limits.pullback (V.hom ≫ f) f ≅ Limits.pullback f (V.hom ≫ f))
     (hi₁ : i.hom ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom)
     (hi₂ : i.hom ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
     (hcoc : ActPullbackLaw V i.hom) :
@@ -438,7 +440,7 @@ def ofPullbackIso
 /-- The scheme underlying the descent datum built from pullback-form gluing data is the given
 one. -/
 lemma ofPullbackIso_over
-    (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom ≫ f))
+    (i : Limits.pullback (V.hom ≫ f) f ≅ Limits.pullback f (V.hom ≫ f))
     (hi₁ : i.hom ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom)
     (hi₂ : i.hom ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
     (hcoc : ActPullbackLaw V i.hom) :
@@ -454,7 +456,7 @@ lemma prodIsoPullback_conjugate_cancel :
 /-- The gluing isomorphism of the descent datum built from pullback-form gluing data, read on the
 literal fibre products, is the given one. -/
 lemma ofPullbackIso_gluingPullbackIso_hom
-    (i : pullback (V.hom ≫ f) f ≅ pullback f (V.hom ≫ f))
+    (i : Limits.pullback (V.hom ≫ f) f ≅ Limits.pullback f (V.hom ≫ f))
     (hi₁ : i.hom ≫ pullback.fst f (V.hom ≫ f) = pullback.fst (V.hom ≫ f) f ≫ V.hom)
     (hi₂ : i.hom ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
     (hcoc : ActPullbackLaw V i.hom) :
@@ -470,7 +472,7 @@ end DescentDatum
 
 namespace DescentDatum
 
-variable {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (Y : FiniteEtaleOver T₀)
+variable {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (Y : FiniteEtaleOver T₀)
   (φ : (finiteEtaleBaseChange (pullback.fst f f)).obj Y ≅
     (finiteEtaleBaseChange (pullback.snd f f)).obj Y)
 
@@ -480,7 +482,7 @@ lemma fstSndLeftIso_hom : (fstSndLeftIso f Y φ).hom = φ.hom.left := rfl
 /-- For the gluing isomorphism in pullback form, acting by a point `x` of `T₀` on a point `v` of
 `Y` is applying `φ` to the point of the base change given by `v` and the point `(v ≫ Y.hom, x)` of
 `T₀ ×_B T₀`. -/
-lemma actPullback_gluingPullbackIsoOfFstSndIso {Z : Scheme.{u}} (v : Z ⟶ Y.left) (x : Z ⟶ T₀)
+lemma actPullback_gluingPullbackIsoOfFstSndIso {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ Y.left) (x : Z ⟶ T₀)
     (hv : v ≫ Y.hom ≫ f = x ≫ f) (hv' : (v ≫ Y.hom) ≫ f = x ≫ f)
     (hvp : v ≫ Y.hom = pullback.lift (v ≫ Y.hom) x hv' ≫ pullback.fst f f) :
     actPullback (Over.mk Y.hom) (gluingPullbackIsoOfFstSndIso f Y φ).hom v x hv =
@@ -507,7 +509,7 @@ lemma actPullback_gluingPullbackIsoOfFstSndIso {Z : Scheme.{u}} (v : Z ⟶ Y.lef
   exact key
 
 
-variable {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens) (Y : FiniteEtaleOver T₀)
+variable {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens) (Y : FiniteEtaleOver T₀)
   (V : FiniteEtaleOver U.toScheme)
   (ε : (finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y ≅ (finiteEtaleBaseChange (f ∣_ U)).obj V)
   (hff : (finiteEtaleBaseChange ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι).FullyFaithful)
@@ -515,7 +517,7 @@ variable {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens) (Y : FiniteEtaleOv
 /-- For the gluing isomorphism `AlgebraicGeometry.gluingIsoPullbackFstSnd`, the action of a point
 of `T₀` on a point of `Y`, when the acting pair lies over `U`, is transport to `V` along `ε` over
 the first component followed by transport back over the second. -/
-lemma actPullback_gluingIsoPullbackFstSnd {Z : Scheme.{u}} (u : Z ⟶ Y.left) (x : Z ⟶ T₀)
+lemma actPullback_gluingIsoPullbackFstSnd {Z : AlgebraicGeometry.Scheme.{u}} (u : Z ⟶ Y.left) (x : Z ⟶ T₀)
     (hu : u ≫ Y.hom ≫ f = x ≫ f) (hu' : (u ≫ Y.hom) ≫ f = x ≫ f)
     (w : Z ⟶ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme)
     (hw : w ≫ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι = pullback.lift (u ≫ Y.hom) x hu')
@@ -541,7 +543,7 @@ lemma actPullback_gluingIsoPullbackFstSnd {Z : Scheme.{u}} (u : Z ⟶ Y.left) (x
 
 /-- The action law for the gluing isomorphism `AlgebraicGeometry.gluingIsoPullbackFstSnd`, for a
 triple whose three pairs all lie in the preimage of `U` (the hypotheses `h₁₂`, `h₂₃`, `h₁₃`). -/
-lemma actPullback_act_act_of_le {Z : Scheme.{u}} (u : Z ⟶ Y.left) (x y : Z ⟶ T₀)
+lemma actPullback_act_act_of_le {Z : AlgebraicGeometry.Scheme.{u}} (u : Z ⟶ Y.left) (x y : Z ⟶ T₀)
     (hu : u ≫ Y.hom ≫ f = x ≫ f) (hxy : x ≫ f = y ≫ f)
     (hu' : (u ≫ Y.hom) ≫ f = x ≫ f) (hy' : (u ≫ Y.hom) ≫ f = y ≫ f)
     (hvx : actPullback (Over.mk Y.hom)
@@ -570,7 +572,7 @@ lemma actPullback_act_act_of_le {Z : Scheme.{u}} (u : Z ⟶ Y.left) (x y : Z ⟶
     refine comp_eq_of_comp_ι_eq (resSndPreimage_comp_ι f U) (resSndPreimage_comp_ι f U) w₁₃ w₂₃ ?_
     rw [← Category.assoc, ← Category.assoc, h₂₃, h₁₃, pullback.lift_snd, pullback.lift_snd]
   have hbase : ∀ (w : Z ⟶ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme) (p : Z ⟶ T₀)
-      {c : pullback f f ⟶ T₀} {ρ : ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme ⟶ (f ⁻¹ᵁ U).toScheme},
+      {c : Limits.pullback f f ⟶ T₀} {ρ : ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme ⟶ (f ⁻¹ᵁ U).toScheme},
       ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι ≫ c = ρ ≫ (f ⁻¹ᵁ U).ι →
       w ≫ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι ≫ c = p → p = (w ≫ ρ) ≫ (f ⁻¹ᵁ U).ι := by
     intro w p c ρ hc hp
@@ -625,13 +627,13 @@ lemma actPullback_act_act_of_le {Z : Scheme.{u}} (u : Z ⟶ Y.left) (x y : Z ⟶
 /-- **The cocycle condition for `AlgebraicGeometry.gluingIsoPullbackFstSnd`.** If `Y` is unramified
 and separated over `T₀` and the preimage of `U` in the triple product is dense, the gluing
 isomorphism in pullback form satisfies the action law `(v · x) · y = v · y`. -/
-theorem actPullbackLaw_gluingIsoPullbackFstSnd [Unramified Y.hom] [IsSeparated Y.hom]
+theorem actPullbackLaw_gluingIsoPullbackFstSnd [Unramified Y.hom] [AlgebraicGeometry.IsSeparated Y.hom]
     (hdense : DenseRange
       (((tripleY (Over.mk Y.hom) (f := f) ≫ f) ⁻¹ᵁ U).ι).base) :
     ActPullbackLaw (Over.mk Y.hom)
       (gluingPullbackIsoOfFstSndIso f Y (gluingIsoPullbackFstSnd f U Y V ε hff)).hom := by
   have : Unramified (Over.mk Y.hom).hom := inferInstanceAs (Unramified Y.hom)
-  have : IsSeparated (Over.mk Y.hom).hom := inferInstanceAs (IsSeparated Y.hom)
+  have : AlgebraicGeometry.IsSeparated (Over.mk Y.hom).hom := inferInstanceAs (AlgebraicGeometry.IsSeparated Y.hom)
   have he₂ := gluingPullbackIsoOfFstSndIso_hom_snd f Y (gluingIsoPullbackFstSnd f U Y V ε hff)
   apply actPullbackLaw_of_universal (Over.mk Y.hom)
     (gluingPullbackIsoOfFstSndIso f Y (gluingIsoPullbackFstSnd f U Y V ε hff)).hom he₂
@@ -670,19 +672,19 @@ theorem actPullbackLaw_gluingIsoPullbackFstSnd [Unramified Y.hom] [IsSeparated Y
         tripleX (Over.mk Y.hom) (f := f)) ≫ f := (Category.assoc _ _ _).trans hu
   refine actPullback_act_act_of_le f U Y V ε hff _ _ _ _ hxy hu' (hu'.trans hxy)
     (actPullback_comp_hom_comp (Over.mk Y.hom) _ he₂ _ _ _ hu hxy)
-    (Scheme.Hom.resLE _ _ _
+    (AlgebraicGeometry.Scheme.Hom.resLE _ _ _
       (le_of_eq (preimage_preimage_of_comp_eq (hlift _ _ hσ' hρ') U).symm))
-    (Scheme.Hom.resLE _ _ _ (le_of_eq (preimage_preimage_of_comp_eq
+    (AlgebraicGeometry.Scheme.Hom.resLE _ _ _ (le_of_eq (preimage_preimage_of_comp_eq
       (hlift _ _ (tripleX_comp (Over.mk Y.hom)) (tripleX_comp (Over.mk Y.hom))) U).symm))
-    (Scheme.Hom.resLE _ _ _
+    (AlgebraicGeometry.Scheme.Hom.resLE _ _ _
       (le_of_eq (preimage_preimage_of_comp_eq (hlift _ _ hρ' hρ') U).symm)) ?_ ?_ ?_
   all_goals
-    rw [Scheme.Hom.resLE_comp_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     refine pullback.hom_ext ?_ ?_ <;> simp
 
 /-- The descent datum relative to `f` with scheme `Y` and gluing isomorphism
 `AlgebraicGeometry.gluingIsoPullbackFstSnd`, read in pullback form. -/
-def ofGluingIsoPullbackFstSnd [Unramified Y.hom] [IsSeparated Y.hom]
+def ofGluingIsoPullbackFstSnd [Unramified Y.hom] [AlgebraicGeometry.IsSeparated Y.hom]
     (hdense : DenseRange
       (((tripleY (Over.mk Y.hom) (f := f) ≫ f) ⁻¹ᵁ U).ι).base) :
     DescentDatum f :=
@@ -693,14 +695,14 @@ def ofGluingIsoPullbackFstSnd [Unramified Y.hom] [IsSeparated Y.hom]
     (actPullbackLaw_gluingIsoPullbackFstSnd f U Y V ε hff hdense)
 
 /-- The scheme underlying `AlgebraicGeometry.DescentDatum.ofGluingIsoPullbackFstSnd` is `Y`. -/
-lemma ofGluingIsoPullbackFstSnd_over [Unramified Y.hom] [IsSeparated Y.hom]
+lemma ofGluingIsoPullbackFstSnd_over [Unramified Y.hom] [AlgebraicGeometry.IsSeparated Y.hom]
     (hdense : DenseRange
       (((tripleY (Over.mk Y.hom) (f := f) ≫ f) ⁻¹ᵁ U).ι).base) :
     (ofGluingIsoPullbackFstSnd f U Y V ε hff hdense).over = Over.mk Y.hom := rfl
 
 /-- The gluing isomorphism of `AlgebraicGeometry.DescentDatum.ofGluingIsoPullbackFstSnd`, read on
 the literal fibre products, is `AlgebraicGeometry.DescentDatum.gluingPullbackIsoOfFstSndIso`. -/
-lemma ofGluingIsoPullbackFstSnd_gluingPullbackIso_hom [Unramified Y.hom] [IsSeparated Y.hom]
+lemma ofGluingIsoPullbackFstSnd_gluingPullbackIso_hom [Unramified Y.hom] [AlgebraicGeometry.IsSeparated Y.hom]
     (hdense : DenseRange
       (((tripleY (Over.mk Y.hom) (f := f) ≫ f) ⁻¹ᵁ U).ι).base) :
     ((ofGluingIsoPullbackFstSnd f U Y V ε hff hdense).gluingPullbackIso () ()).hom =
@@ -712,3 +714,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

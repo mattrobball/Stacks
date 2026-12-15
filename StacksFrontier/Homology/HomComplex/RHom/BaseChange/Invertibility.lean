@@ -52,14 +52,14 @@ flat, `K` is pseudo-coherent and `M` is bounded below; or when `A` has finite To
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.HomComplex StacksDraft.DerivedHom
+open CochainComplex CochainComplex.HomComplex _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -73,50 +73,50 @@ open scoped TensorProduct ChangeOfRings
 open DiagonalModel
 
 noncomputable section
-open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R : Type u} [CommRing R]
 /-- `P ◁ g` corresponds, under `tensorLeftIso`, to tensoring `Q.map g` with `Q.obj P`. -/
 private lemma tensorLeftIso_inv_comp_map_comp_hom
-    {P X Y : CochainComplex (ModuleCat.{u} R) ℤ} (hP : P.KFlat) (g : X ⟶ Y) :
+    {P X Y : CochainComplex (ModuleCat.{u} R) ℤ} (hP : (Stacks.CochainComplex.KFlat P)) (g : X ⟶ Y) :
     (tensorLeftIso P X hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
         (DerivedCategory.Q.map g)) ≫ (tensorLeftIso P Y hP).hom =
       DerivedCategory.Q.map (P ◁ g) := by
-  have ht : (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+  have ht : (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
         (DerivedCategory.Q.map g)) ≫ (tensorLeftIso P Y hP).hom =
       (tensorLeftIso P X hP).hom ≫ DerivedCategory.Q.map (P ◁ g) := by
     simpa using tensorLeftIso_naturality (𝟙 P) g hP hP
   rw [ht, Iso.inv_hom_id_assoc]
 
 private lemma diagonal_action_model
-    (P K I Z : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hK : K.KFlat)
+    (P K I Z : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hK : (Stacks.CochainComplex.KFlat K))
     [I.IsKInjective] (B : DerivedCategory (ModuleCat.{u} R))
-    (p : DerivedCategory.Q.obj P ⟶ B) (t : Z ⟶ HomComplexR R K I)
-    (a : (tensor R).obj (B, DerivedCategory.Q.obj I) ⟶ DerivedCategory.Q.obj I)
+    (p : DerivedCategory.Q.obj P ⟶ B) (t : Z ⟶ Stacks.CochainComplex.HomComplexR R K I)
+    (a : (DerivedInternalHom.Model.tensor R).obj (B, DerivedCategory.Q.obj I) ⟶ DerivedCategory.Q.obj I)
     (q : P ⊗ I ⟶ I)
     (hq : DerivedCategory.Q.map q = (tensorLeftIso P I hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj I))) ≫ a) :
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj I))) ≫ a) :
     (tensorLeftIso P Z hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj Z))) ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) (DerivedCategory.Q.map t)) ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((adjunction R).homIso K I).inv) ≫
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj Z))) ≫
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) (DerivedCategory.Q.map t)) ≫
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((adjunction R).homIso K I).inv) ≫
       diagonal B (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj K) ≫
       (hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (DerivedCategory.Q.obj K))) (a)) ≫
       ((adjunction R).homIso K I).hom =
     DerivedCategory.Q.map ((P ◁ t) ≫ Stacks.HomComplex.TensorHomComparison.theta P I K ≫
       Stacks.HomComplex.TensorHomMap.postcomp R K (P ⊗ I) I q) := by
   have hmove :
-      (tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj Z))) ≫
-        (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) (DerivedCategory.Q.map t)) ≫
-        (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((adjunction R).homIso K I).inv) =
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj Z))) ≫
+        (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) (DerivedCategory.Q.map t)) ≫
+        (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((adjunction R).homIso K I).inv) =
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map
         t)) ≫
-        (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) ((adjunction
+        (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) ((adjunction
           R).homIso K I).inv) ≫
-        (tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 ((hom R).obj (Opposite.op
+        (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 ((hom R).obj (Opposite.op
           (DerivedCategory.Q.obj K), DerivedCategory.Q.obj I)))) := by
     simp only [← CategoryTheory.Functor.map_comp, prod_comp, Category.comp_id, Category.id_comp]
   have hn := StacksDraft.DerivedHom.derivedTensorHomDiagonal_natural.1
@@ -124,26 +124,26 @@ private lemma diagonal_action_model
   rw [reassoc_of% hmove]
   erw [reassoc_of% hn]
   have hq' : (tensorLeftIso P I hP).hom ≫ DerivedCategory.Q.map q =
-      (tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj I))) ≫ a := by rw [hq,
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (p) (𝟙 (DerivedCategory.Q.obj I))) ≫ a := by rw [hq,
         Iso.hom_inv_id_assoc]
   have hd := StacksDraft.DerivedHom.DerivedInternalHom.Model.diagonal_injective_model
     P I K I hP hK q
   rw [hq'] at hd
   have hm : (hom R).map (CategoryTheory.Prod.mkHom
       (𝟙 (Opposite.op (DerivedCategory.Q.obj K)))
-      ((tensor R).map (CategoryTheory.Prod.mkHom p (𝟙 (DerivedCategory.Q.obj I))))) ≫
+      ((DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom p (𝟙 (DerivedCategory.Q.obj I))))) ≫
       (hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (DerivedCategory.Q.obj K))) a) =
       (hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (DerivedCategory.Q.obj K)))
-        ((tensor R).map (CategoryTheory.Prod.mkHom p (𝟙 (DerivedCategory.Q.obj I))) ≫ a)) := by
+        ((DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom p (𝟙 (DerivedCategory.Q.obj I))) ≫ a)) := by
     rw [← (hom R).map_comp]
     simp only [prod_comp, Category.comp_id]
   erw [reassoc_of% hm, reassoc_of% hd]
   simp only [Iso.inv_hom_id, Category.comp_id]
-  have hc : (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+  have hc : (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
       ((adjunction R).homIso K I).inv) ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
         ((adjunction R).homIso K I).hom) = 𝟙 _ :=
-    ((tensor R).mapIso ((Iso.refl (DerivedCategory.Q.obj P)).prod
+    ((DerivedInternalHom.Model.tensor R).mapIso ((Iso.refl (DerivedCategory.Q.obj P)).prod
       ((adjunction R).homIso K I))).inv_hom_id
   rw [reassoc_of% hc]
   rw [reassoc_of% tensorLeftIso_inv_comp_map_comp_hom hP t, ← DerivedCategory.Q.map_comp]
@@ -168,10 +168,10 @@ private lemma unitComparison_natural
   rw [← F.map_comp_assoc (h.app _) (e'.app _), he, F.map_comp_assoc, hc]
 
 noncomputable section
-open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/
 local instance : (ModuleCat.extendScalars.{u,u,u} f).IsLeftAdjoint :=
@@ -210,12 +210,12 @@ private def modelRestrictionHomIso (K : DerivedCategory (ModuleCat.{u} R)) :
 
 set_option backward.isDefEq.respectTransparency false in
 private lemma modelComparison_linear_on_injective
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (J : CochainComplex (ModuleCat.{u} A) ℤ) [J.IsKInjective] :
     let U := (ModuleCat.restrictScalars f).mapDerivedCategory
     let B := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
-    let G := (Functor.curry.obj (tensor R)).obj B
+    let G := (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj B
     let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
     let JA := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
     let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
@@ -230,7 +230,7 @@ private lemma modelComparison_linear_on_injective
   let Bc := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
     ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
   let B := DerivedCategory.Q.obj Bc
-  let G := (Functor.curry.obj (tensor R)).obj B
+  let G := (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj B
   let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
   let JA := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
@@ -246,7 +246,7 @@ private lemma modelComparison_linear_on_injective
     α K hK
   have : QuasiIso (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q) :=
     Stacks.DerivedHom.BaseChange.quasiIso_homComplexChangeOfRingsMap_of_kFlat f K J I q F α hK
-  let Z := HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J
+  let Z := Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J
   let cY := β.app J ≪≫ asIso (DerivedCategory.Q.map q)
   let eA := Stacks.DerivedHom.BaseChange.homModelIso ((CochainComplex.extendScalarsLarge f).obj K) J
     (asIso (α.app K)) (Iso.refl _)
@@ -272,16 +272,16 @@ private lemma modelComparison_linear_on_injective
   obtain ⟨q', hq'⟩ :=
     StacksDraft.DerivedHom.Construction.Q_map_surjective_of_isKInjective (P ⊗ I) I
     ((tensorLeftIso P I hP).inv ≫
-      (tensor R).map (DerivedCategory.Q.map p, 𝟙 (DerivedCategory.Q.obj I)) ≫ aI)
-  let jZ := (tensor R).mapIso ((asIso (DerivedCategory.Q.map p)).symm.prod
+      (DerivedInternalHom.Model.tensor R).map (DerivedCategory.Q.map p, 𝟙 (DerivedCategory.Q.obj I)) ≫ aI)
+  let jZ := (DerivedInternalHom.Model.tensor R).mapIso ((asIso (DerivedCategory.Q.map p)).symm.prod
       (Iso.refl (DerivedCategory.Q.obj (Uc.obj Z)))) ≪≫ tensorLeftIso P (Uc.obj Z) hP
   apply (cancel_epi jZ.inv).1
   let aJ := (extensionRestrictionComplexIso f).inv.app (Uc.obj J) ≫
-    Uc.map (((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)).counit.app J)
+    Uc.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))).counit.app J)
   let aZ := (extensionRestrictionComplexIso f).inv.app (Uc.obj Z) ≫
-    Uc.map (((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)).counit.app Z)
+    Uc.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))).counit.app Z)
   have hjZ : jZ.inv = (tensorLeftIso P (Uc.obj Z) hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
         (𝟙 (DerivedCategory.Q.obj (Uc.obj Z)))) := rfl
   have hleft : jZ.inv ≫ G.map t.hom ≫ G.map cH.inv ≫ δ.app (DerivedCategory.Q.obj I) ≫
       H.map (G.map cY.inv ≫ act.app (DerivedCategory.Q.obj J) ≫ cY.hom) ≫ cH.hom =
@@ -315,29 +315,29 @@ private lemma modelComparison_linear_on_injective
     rw [DerivedCategory.Q.map_comp, hq']
     have hn' : DerivedCategory.Q.map (P ◁ q) ≫ (tensorLeftIso P I hP).inv =
         (tensorLeftIso P (Uc.obj J) hP).inv ≫
-          (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+          (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
             (DerivedCategory.Q.map q)) := by
       rw [← tensorLeftIso_inv_comp_map_comp_hom hP q]
       simp
     rw [reassoc_of% hn']
-    have hm : (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
+    have hm : (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P))
           (DerivedCategory.Q.map q)) ≫
-        (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
+        (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
           (𝟙 (DerivedCategory.Q.obj I))) ≫ G.map cY.inv =
-      (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p)
           (𝟙 (DerivedCategory.Q.obj (Uc.obj J)))) ≫ G.map (β.inv.app J) := by
       simp only [G, Functor.curry_obj_obj_map, cY, Iso.trans_inv, asIso_inv, Iso.app_inv,
         ← CategoryTheory.Functor.map_comp, prod_comp, Category.id_comp,
         IsIso.hom_inv_id_assoc]
     change (tensorLeftIso P (Uc.obj J) hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map
         q)) ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
         I))) ≫
       G.map cY.inv ≫ act.app (DerivedCategory.Q.obj J) ≫ cY.hom = _
     rw [reassoc_of% hm]
     change (tensorLeftIso P (Uc.obj J) hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
         (Uc.obj J)))) ≫
       G.map (β.inv.app J) ≫ act.app (DerivedCategory.Q.obj J) ≫ β.hom.app J ≫
       DerivedCategory.Q.map q = _
@@ -356,12 +356,12 @@ private lemma modelComparison_linear_on_injective
 end
 
 noncomputable section
-open CategoryTheory.MonoidalCategory CategoryTheory.Limits
+open CategoryTheory.MonoidalCategory _root_.CategoryTheory.Limits
 universe u
 attribute [local instance] HasDerivedCategory.standard
 private lemma kFlat_restrictScalars_ringEquiv
     {R S : Type u} [CommRing R] [CommRing S] (e : S ≃+* R)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     CochainComplex.KFlat (((ModuleCat.restrictScalars e.toRingHom).mapHomologicalComplex (.up
       ℤ)).obj K) := by
   let E := ModuleCat.restrictScalarsEquivalenceOfRingEquiv e
@@ -469,10 +469,10 @@ private def modelScalarCoefficientIso {R : Type uR} {A : Type uA}
 end
 
 noncomputable section
-open CategoryTheory.MonoidalCategory CochainComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/
 local instance : (ModuleCat.extendScalars.{u,u,u} f).IsLeftAdjoint :=
@@ -496,7 +496,7 @@ variable (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
 private lemma isIso_modelUnitComparison_of_kFlat
     (a : F ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (M : DerivedCategory (ModuleCat.{u} R))
     (hd : IsIso (diagonal
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -508,7 +508,7 @@ private lemma isIso_modelUnitComparison_of_kFlat
   let U := (ModuleCat.restrictScalars f).mapDerivedCategory
   let B := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
     ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
-  let G := (Functor.curry.obj (tensor R)).obj B
+  let G := (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj B
   let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
   let J := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
@@ -591,14 +591,14 @@ private lemma isIso_modelUnitComparison_of_diagonal
     ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
   have hn := StacksDraft.DerivedHom.derivedTensorHomDiagonal_natural.2.2 (K := B) (L := M) k.hom
   let hR := (Functor.curry.obj (hom R)).mapIso k.op
-  have i₁ : IsIso ((tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((hR.app M).hom))) :=
-    ((tensor R).mapIso ((Iso.refl B).prod (hR.app M))).isIso_hom
-  have i₂ : IsIso ((hR.app ((tensor R).obj (B, M))).hom) := inferInstance
+  have i₁ : IsIso ((DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (𝟙 B) ((hR.app M).hom))) :=
+    ((DerivedInternalHom.Model.tensor R).mapIso ((Iso.refl B).prod (hR.app M))).isIso_hom
+  have i₂ : IsIso ((hR.app ((DerivedInternalHom.Model.tensor R).obj (B, M))).hom) := inferInstance
   let : IsIso (diagonal B M K) := hd
-  rw [← isIso_comp_left_iff ((tensor R).map
+  rw [← isIso_comp_left_iff ((DerivedInternalHom.Model.tensor R).map
     (CategoryTheory.Prod.mkHom (𝟙 B) ((hR.app M).hom)))]
   erw [hn]
-  change IsIso (diagonal B M K ≫ (hR.app ((tensor R).obj (B, M))).hom)
+  change IsIso (diagonal B M K ≫ (hR.app ((DerivedInternalHom.Model.tensor R).obj (B, M))).hom)
   infer_instance
 end
 
@@ -617,7 +617,7 @@ public theorem isIso_derivedHomBaseChange
       (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isRightAdjoint
     letI : (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).IsLeftAdjoint :=
       (ModuleCat.restrictCoextendScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint
-    ∀ (F : Functor (DerivedCategory (ModuleCat.{max uR uA uM} R))
+    ∀ (F : CategoryTheory.Functor (DerivedCategory (ModuleCat.{max uR uA uM} R))
       (DerivedCategory (ModuleCat.{max uR uA uM} A)))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -722,8 +722,8 @@ public theorem isIso_derivedHomBaseChange
     f' T.B T.alphaB
   apply isIso_modelUnitComparison_of_diagonal f' T.B T.alphaB a'
   let i := modelScalarCoefficientIso.{uR,uA,uM} f
-  let H := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
-  let D := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor (ULift.{max uR uA uM} R)
+  let H := DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
+  let D := DerivedInternalHom.Model.tensor (ULift.{max uR uA uM} R)
   have hn := StacksDraft.DerivedHom.derivedTensorHomDiagonal_natural.1
     (L := E.obj M) (M := E.obj K) i.hom
   have hi₁ : IsIso (D.map (CategoryTheory.Prod.mkHom i.hom

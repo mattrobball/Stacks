@@ -21,12 +21,14 @@ complete intersection over `κ(p)` by Lemma 00T5.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra.Smooth
+open scoped _root_.Algebra _root_.Algebra.Smooth
 
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- A smooth algebra is syntomic. -/
-theorem syntomic [Smooth R S] : Syntomic R S where
+theorem syntomic [Algebra.Smooth R S] : Syntomic R S where
   isLocalCompleteIntersection_fiber p _ := isLocalCompleteIntersection_of_smooth _ _
 
 /-- **Stacks 00TA.** Let `R → S` be a smooth ring map. There are `g ∈ S` whose standard opens
@@ -35,9 +37,10 @@ theorem syntomic [Smooth R S] : Syntomic R S where
 @[stacks 00TA "The cover by standard opens `D(g)`, `g ∈ s`, is `Ideal.span s = ⊤`. Syntomic is
 `Algebra.Syntomic` (Definition 00SL); it is derived here directly from Lemma 00T5 on the fibres
 rather than through Lemmas 00T7, 00SW and 00SO."]
-theorem exists_span_eq_top_isStandardSmooth_and_syntomic [Smooth R S] :
-    (∃ s : Set S, Ideal.span s = ⊤ ∧ ∀ g ∈ s, IsStandardSmooth R (Localization.Away g)) ∧
+theorem exists_span_eq_top_isStandardSmooth_and_syntomic [Algebra.Smooth R S] :
+    (∃ s : Set S, Ideal.span s = ⊤ ∧ ∀ g ∈ s, Algebra.IsStandardSmooth R (Localization.Away g)) ∧
       Syntomic R S :=
-  ⟨exists_span_eq_top_isStandardSmooth R S, syntomic R S⟩
+  ⟨Algebra.Smooth.exists_span_eq_top_isStandardSmooth R S, syntomic R S⟩
 
 end Algebra.Smooth
+end Stacks

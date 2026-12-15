@@ -22,6 +22,7 @@ morphism of affine schemes, for instance between a ring map `φ : A → A'` and 
 * [Stacks Project, Tag 0ALQ](https://stacks.math.columbia.edu/tag/0ALQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u u₁ v v₁
@@ -72,3 +73,4 @@ theorem IsEtaleOutside.of_ringEquiv {A : Type u} {A₁ : Type u₁} {B : Type v}
 end Rig
 
 end
+end Stacks

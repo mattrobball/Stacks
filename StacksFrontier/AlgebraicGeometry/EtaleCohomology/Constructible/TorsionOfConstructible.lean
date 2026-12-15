@@ -134,7 +134,7 @@ namespace AlgebraicGeometry
 
 open Stacks.Torsion
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- Sheafification equivalences are the local bijections on a localized small étale site, at the
 coefficient universe of the site.
@@ -143,56 +143,56 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-private theorem wEqualsLocallyBijective_smallEtale_over (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    ((SmallEtale.topology B T.obj T.property).over V).WEqualsLocallyBijective
+private theorem _root_.Stacks.AlgebraicGeometry.wEqualsLocallyBijective_smallEtale_over (T : B.Scheme)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
-  wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u + 1, u + 1, u} _
+  Stacks.CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u + 1, u + 1, u} _
 
 /-- A pointwise torsion abelian étale sheaf is torsion. -/
-public theorem torsionSheafProperty_of_isTorsionAbelianSheaf (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsTorsionAbelianSheaf B X F) :
-    torsionSheafProperty (SmallEtale.topology B X.obj X.property) F := fun U x =>
-  ⟨⊤, (SmallEtale.topology B X.obj X.property).top_mem U,
+public theorem _root_.Stacks.AlgebraicGeometry.torsionSheafProperty_of_isTorsionAbelianSheaf (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsTorsionAbelianSheaf B X F) :
+    torsionSheafProperty (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F := fun U x =>
+  ⟨⊤, (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).top_mem U,
     fun V g _ => hF V (F.obj.map g.op x)⟩
 
 /-- If the stalks of the inverse image of `F` along `f` at `x` are torsion, so is the stalk of `F`
 at any geometric point with the same image as `x`. -/
-private theorem exists_nsmul_eq_zero_etaleStalk_of_pullback {X Y : B.Scheme} (f : X ⟶ Y)
-    [((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
-    (F : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
-    (x : GeometricPoint X.obj) (s : GeometricPoint Y.obj)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_pullback {X Y : B.Scheme} (f : X ⟶ Y)
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
+    (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
     (hx : (x.map (B.inclusion.map f)).hom default = s.hom default)
-    (h : ∀ z : ↑(etaleStalk B X.obj X.property x
-      (((smallEtaleBaseChange B f).sheafPullback AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)).obj F).obj), ∃ n : ℕ, 0 < n ∧ n • z = 0)
-    (g : ↑(etaleStalk B Y.obj Y.property s F.obj)) :
+    (h : ∀ z : ↑(Stacks.AlgebraicGeometry.etaleStalk B X.obj X.property x
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj F).obj), ∃ n : ℕ, 0 < n ∧ n • z = 0)
+    (g : ↑(Stacks.AlgebraicGeometry.etaleStalk B Y.obj Y.property s F.obj)) :
     ∃ n : ℕ, 0 < n ∧ n • g = 0 := by
   refine exists_nsmul_eq_zero_of_iso
-    ((etaleStalkPresheafFunctorIsoOfEqBase B Y.obj Y.property hx
+    ((Stacks.AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B Y.obj Y.property hx
       AddCommGrpCat.{u + 1}).app F.obj) (fun y => ?_) g
   exact exists_nsmul_eq_zero_of_iso
-    (etaleStalkSmallEtalePullObjIso B f x AddCommGrpCat.{u + 1} F) h y
+    (Stacks.AlgebraicGeometry.etaleStalkSmallEtalePullObjIso B f x AddCommGrpCat.{u + 1} F) h y
 
 section Stalks
 
 variable
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
 
 /-- **The geometric stalks of a constructible abelian étale sheaf are torsion groups.** -/
-public theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) (t : GeometricPoint X.obj)
-    (g : ↑(etaleStalk B X.obj X.property t F.obj)) :
+public theorem _root_.Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) (t : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
+    (g : ↑(Stacks.AlgebraicGeometry.etaleStalk B X.obj X.property t F.obj)) :
     ∃ n : ℕ, 0 < n ∧ n • g = 0 := by
   obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
@@ -204,41 +204,41 @@ public theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf (X
     have hx : t.hom default ∈ ⋃ i, Set.range (B.inclusion.map (s.inclusion i)).base := by
       rw [← s.covers]; exact hU
     exact Set.mem_iUnion.mp hx
-  set t' := GeometricPoint.ofPoint (s.piece i).obj z with ht'
+  set t' := Stacks.AlgebraicGeometry.GeometricPoint.ofPoint (s.piece i).obj z with ht'
   have hbase : (t'.map (B.inclusion.map (s.inclusion i))).hom default = t.hom default := by
     change (B.inclusion.map (s.inclusion i)).base (t'.hom default) = t.hom default
-    rwa [show t'.hom default = z from GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
+    rwa [show t'.hom default = z from Stacks.AlgebraicGeometry.GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
   have hG : torsionSheafProperty
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
-      (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F) :=
     torsionSheafProperty_of_isFiniteLocallyConstant _ _ (hs i)
-  exact exists_nsmul_eq_zero_etaleStalk_of_pullback B (s.inclusion i) F t' _ hbase
-    (SmallEtale.exists_nsmul_eq_zero_etaleStalk.{u, u + 1} B (s.piece i).obj
+  exact Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_pullback B (s.inclusion i) F t' _ hbase
+    (Stacks.AlgebraicGeometry.SmallEtale.exists_nsmul_eq_zero_etaleStalk.{u, u + 1} B (s.piece i).obj
       (s.piece i).property t' _ hG) g
 
 /-- **A constructible abelian étale sheaf is torsion.** -/
-public theorem torsionSheafProperty_of_isConstructibleAbelianSheaf (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) :
-    torsionSheafProperty (SmallEtale.topology B X.obj X.property) F :=
-  SmallEtale.torsionSheafProperty_of_forall_etaleStalk.{u, u + 1} B X.obj X.property F
-    fun t g => exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf B X F hF t g
+public theorem _root_.Stacks.AlgebraicGeometry.torsionSheafProperty_of_isConstructibleAbelianSheaf (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) :
+    torsionSheafProperty (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F :=
+  Stacks.AlgebraicGeometry.SmallEtale.torsionSheafProperty_of_forall_etaleStalk.{u, u + 1} B X.obj X.property F
+    fun t g => Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf B X F hF t g
 
 /-- **Torsion of an abelian étale sheaf descends along a surjective morphism whose inverse image
 is constructible.** Let `f : X ⟶ Y` be surjective and `ℱ` an abelian sheaf on `Y_étale` whose
 inverse image is constructible. Then `ℱ` is torsion. -/
-public theorem torsionSheafProperty_of_isConstructibleAbelianSheaf_pullback
+public theorem _root_.Stacks.AlgebraicGeometry.torsionSheafProperty_of_isConstructibleAbelianSheaf_pullback
     {X Y : B.Scheme} (f : X ⟶ Y) (hf : Function.Surjective (B.inclusion.map f).base)
-    (F : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X ((smallEtaleAbelianPullbackFunctor B f).obj F)) :
-    torsionSheafProperty (SmallEtale.topology B Y.obj Y.property) F := by
-  refine SmallEtale.torsionSheafProperty_of_forall_etaleStalk.{u, u + 1} B Y.obj Y.property F
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X ((Stacks.AlgebraicGeometry.smallEtaleAbelianPullbackFunctor B f).obj F)) :
+    torsionSheafProperty (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) F := by
+  refine Stacks.AlgebraicGeometry.SmallEtale.torsionSheafProperty_of_forall_etaleStalk.{u, u + 1} B Y.obj Y.property F
     fun s g => ?_
-  obtain ⟨x, hx⟩ := exists_geometricPoint_map_hom_base_eq_of_surjective (B.inclusion.map f) hf s
-  exact exists_nsmul_eq_zero_etaleStalk_of_pullback B f F x s hx
-    (exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf B X _ hF x) g
+  obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.exists_geometricPoint_map_hom_base_eq_of_surjective (B.inclusion.map f) hf s
+  exact Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_pullback B f F x s hx
+    (Stacks.AlgebraicGeometry.exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf B X _ hF x) g
 
 end Stalks
 

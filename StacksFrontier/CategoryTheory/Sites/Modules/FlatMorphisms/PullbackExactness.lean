@@ -75,9 +75,10 @@ implementation notes of
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksPullbackFactorization
 
 noncomputable section
@@ -85,6 +86,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}} (f : RingedToposSiteHom X Y)
 
@@ -112,7 +114,7 @@ modules along a flat morphism of ringed topoi preserves finite limits.
 `f^* ≅ g^* ⋙ h^*`, the inverse image with no change of rings followed by extension of scalars
 along `f⁻¹O_Y ⟶ O_X`; the first factor is left exact because `f.u` is a morphism of sites and
 the second because `f` is flat. -/
-theorem pullbackTopos_preservesFiniteLimits (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackTopos_preservesFiniteLimits (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hf : SheafOfModules.IsFlatMapULift.{u, u, u} (auxHomH f).fSharp) :
     PreservesFiniteLimits f.pullbackTopos :=
   have : PreservesFiniteLimits (auxHomG f).pullbackTopos :=
@@ -134,7 +136,7 @@ theorem pullbackTopos_preservesFiniteColimits :
 
 /-- **Stacks 04JC for the abstract module pullback.** The pullback of sheaves of modules along a
 flat morphism of ringed topoi is exact. -/
-theorem pullbackTopos_exact (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackTopos_exact (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hf : SheafOfModules.IsFlatMapULift.{u, u, u} (auxHomH f).fSharp) :
     exactFunctor (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) f.pullbackTopos :=
@@ -146,3 +148,4 @@ end AlgebraicGeometry.RingedToposSiteHom
 end
 
 end
+end Stacks

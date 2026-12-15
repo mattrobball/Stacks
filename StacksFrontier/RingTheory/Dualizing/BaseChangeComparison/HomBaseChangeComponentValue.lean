@@ -49,7 +49,7 @@ they always exist is `Stacks.DerivedHom.BaseChange.exists_kFlatKInjectiveJoin` t
 
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.ExtensionOfScalars
 
@@ -133,7 +133,7 @@ theorem derivedHomBaseChange_eq_of_models_Q
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj (F.obj M) ≅ DerivedCategory.Q.obj J),
     letI : IsIso (comparison.app X) :=
@@ -145,8 +145,8 @@ theorem derivedHomBaseChange_eq_of_models_Q
             (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op K))
               (φ.hom ≫
                 (DerivedCategory.Q.map
-                    (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                      uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+                    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                      uA} f) (ComplexShape.up ℤ))).unit.app X) ≫
                   (ModuleCat.restrictScalars.{max uR uA uM, uR,
                       uA} f).mapDerivedCategoryFactors.inv.app
                       (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -187,8 +187,8 @@ theorem derivedHomBaseChange_eq_of_models_Q
             comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR,
                 uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj Y) ≫
               DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                  uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app Y)) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                  uA} f) (ComplexShape.up ℤ))).counit.app Y)) ≫
           ψ.inv := by
   let : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint

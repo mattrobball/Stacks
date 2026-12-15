@@ -145,7 +145,7 @@ morphism whose first projection is the first projection of `X ×_S Y'` and whose
 projection is `h` after the second projection of `X ×_S Y'`. -/
 def exteriorProductSndMap {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (g' : Y' ⟶ S)
     (h : Y' ⟶ Y) (hh : h ≫ g = g') :
-    (pullback f g' : Scheme.{u}) ⟶ (pullback f g : Scheme.{u}) :=
+    (Limits.pullback f g' : Scheme.{u}) ⟶ (Limits.pullback f g : Scheme.{u}) :=
   pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
     (by rw [Category.assoc, hh]; exact pullback.condition)
 
@@ -167,7 +167,7 @@ theorem exteriorProductSndMap_comp_snd {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g 
 of `w`. -/
 @[simp]
 theorem exteriorProductSndMap_base_fst {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (g' : Y' ⟶ S) (h : Y' ⟶ Y) (hh : h ≫ g = g') (w : (pullback f g' : Scheme.{u})) :
+    (g' : Y' ⟶ S) (h : Y' ⟶ Y) (hh : h ≫ g = g') (w : (Limits.pullback f g' : Scheme.{u})) :
     (pullback.fst f g).base ((exteriorProductSndMap f g g' h hh).base w) =
       (pullback.fst f g').base w := by
   rw [← Scheme.Hom.comp_apply, exteriorProductSndMap_comp_fst]
@@ -176,7 +176,7 @@ theorem exteriorProductSndMap_base_fst {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g 
 projection of `w`. -/
 @[simp]
 theorem exteriorProductSndMap_base_snd {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (g' : Y' ⟶ S) (h : Y' ⟶ Y) (hh : h ≫ g = g') (w : (pullback f g' : Scheme.{u})) :
+    (g' : Y' ⟶ S) (h : Y' ⟶ Y) (hh : h ≫ g = g') (w : (Limits.pullback f g' : Scheme.{u})) :
     (pullback.snd f g).base ((exteriorProductSndMap f g g' h hh).base w) =
       h.base ((pullback.snd f g').base w) := by
   rw [← Scheme.Hom.comp_apply, exteriorProductSndMap_comp_snd, Scheme.Hom.comp_apply]
@@ -263,7 +263,7 @@ theorem closedSubschemeCycleCoeff_comap_exteriorProductSndMap (C : ChowSituation
     (hIle : schemeDeltaDimension C (I.subschemeι ≫ f) ≤ (n : EInt))
     (hJ : AlgebraicGeometry.RelativeDimension (J.subschemeι ≫ g) mm)
     (hJle : schemeDeltaDimension C (J.subschemeι ≫ g) ≤ (m : EInt))
-    (w : (pullback f g' : Scheme.{u})) (hw : (pullback.fst f g').base w ∈ I.support) :
+    (w : (Limits.pullback f g' : Scheme.{u})) (hw : (pullback.fst f g').base w ∈ I.support) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
           (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).subschemeι (n + m)
           ((exteriorProductSndMap f g g' h hh).base w) *
@@ -307,11 +307,11 @@ product consumes it: the exterior product multiplicity of `(1 × h)(w)` times th
 multiplicity of `1 × h` at `w` equals the flat pullback multiplicity of `h` at the second
 projection of `w` times the exterior product multiplicity of `w` itself. -/
 theorem exteriorProductWeight_mul_flatPullbackWeight_sndMap (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] {X Y Y' : Scheme.{u}} (f : X ⟶ C.S)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y Y' : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (g' : Y' ⟶ C.S)
     [LocallyOfFiniteType g'] (h : Y' ⟶ Y) [LocallyOfFiniteType h] [Flat h] (hh : h ≫ g = g')
     (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r) (n m : ℤ) (nn mm : ℕ)
-    (hn : (nn : ℤ) = n) (hm : (mm : ℤ) = m) (w : (pullback f g' : Scheme.{u}))
+    (hn : (nn : ℤ) = n) (hm : (mm : ℤ) = m) (w : (Limits.pullback f g' : Scheme.{u}))
     (hx : AlgebraicGeometry.RelativeDimension
       ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({(pullback.fst f g').base w} : Set X))).subschemeι ≫ f) nn)
@@ -353,7 +353,7 @@ product of two multiplicities, and the two products of multiplicities agree by
 on reduced point closures are only used at points where the two cycle coefficients are nonzero,
 which forces the relative dimensions to be `n` and `m`. -/
 theorem flatPullback_exteriorProduct_sndMap (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] {X Y Y' : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsIntegral C.S] {X Y Y' : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (g : Y ⟶ C.S) [LocallyOfFiniteType g] (g' : Y' ⟶ C.S) [LocallyOfFiniteType g']
     (h : Y' ⟶ Y) [LocallyOfFiniteType h] [Flat h] (hh : h ≫ g = g') (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r) (n m : ℤ) (nn mm : ℕ)
@@ -411,7 +411,7 @@ rational equivalence. The three instances of Stacks 02S1 it needs are the two th
 exterior product on Chow groups exist in each of the two products, and the one that makes flat
 pullback along `h` and along `1_X × h` descend. -/
 theorem flatPullbackChow_chowExteriorProduct_tmul (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y Y' : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (g' : Y' ⟶ C.S) [LocallyOfFiniteType g'] (h : Y' ⟶ Y)

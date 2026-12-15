@@ -83,7 +83,7 @@ the unifier, not `rw`, is what crosses between the spellings.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
@@ -92,8 +92,8 @@ open Stacks.Perfect.CechDerivedSupport
 open Stacks.Perfect.CechDerivedSupportBaseChange
 open Stacks.Perfect.ExtendedAlternatingCech (cplx)
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
-open StacksDraft.DerivedCategoryHomology
-open ComplexShape (embeddingUpNat_f)
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 

@@ -36,15 +36,17 @@ base changes.
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Postcomposing the right-hand and bottom sides of a cartesian square with a monomorphism
 keeps it cartesian. -/
@@ -61,7 +63,7 @@ monomorphism**: two sections with the same image give two sections of a thickeni
 monomorphism. -/
 theorem mono_of_relative_isThickening {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
         (BigFppfOver.topology B S hS).uliftYoneda.{u + 1} f) : Mono f := by
   refine ⟨fun {Q} g h hgh ↦ GrothendieckTopology.hom_ext_uliftYoneda.{u + 1, u}
@@ -93,7 +95,7 @@ variable {Λ' : Type (u + 1)} [Preorder Λ'] {D : Λ' ⥤ FppfSheaf B S hS} (cD 
 
 /-- The base changes of a morphism `b : Y ⟶ cD.pt` to the stages of a cocone, as a diagram. -/
 def stageDiagram : Λ' ⥤ FppfSheaf B S hS where
-  obj n := pullback b (cD.ι.app n)
+  obj n := Limits.pullback b (cD.ι.app n)
   map {n m} f := pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ D.map f)
     (by rw [Category.assoc, cD.w, pullback.condition])
   map_id n := pullback.hom_ext (by rw [pullback.lift_fst, Category.id_comp])
@@ -147,7 +149,7 @@ end Stages
 variable {Λ : Type (u + 1)} [Preorder Λ] [IsDirected Λ (· ≤ ·)] {o : Λ} (ho : ∀ n, o ≤ n)
   (E : Λ ⥤ FppfSheaf B S hS) (hmono : ∀ ⦃i j : Λ⦄ (f : i ⟶ j), Mono (E.map f))
   (hthick : ∀ ⦃i j : Λ⦄ (f : i ⟶ j), (MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative
       (BigFppfOver.topology B S hS).uliftYoneda.{u + 1} (E.map f))
 
@@ -162,7 +164,7 @@ theorem isAffineThickeningOver_colimitι :
   have : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have : Nonempty Λ := ⟨o⟩
   intro T hT t
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   obtain ⟨n, t', ht⟩ := exists_factor_through_stage_of_compact B S hS E hmono T t
   obtain ⟨T₀, k, i₀, hpb⟩ := (hthick (homOfLE (ho n))).1 t'
   have : Mono (colimit.ι E n) := (colimit.isColimit E).mono_ι_app_of_isFiltered n
@@ -209,7 +211,7 @@ theorem isPullback_stageChart (n : Λ) :
 include ho hmono hthick in
 /-- **The chart of the colimit is representable by algebraic spaces and étale.** -/
 theorem isRepresentableEtale_colimitChart
-    (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c.hom) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     IsRepresentableEtale B S hS (liftAlongBase B S hS (colimit.ι E o) c) :=
@@ -228,7 +230,7 @@ theorem isAffineFormalAlgebraicSpace_colimitChart
         Sheaf.instHasColimitsOfSize
       SatisfiesSetTheoreticCondition B S hS (liftAlong B S hS (colimit.ι E o) c))
     (hstage : ∀ n : Λ, ∃ A : BigFppfOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       Nonempty ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj A ≅
         liftAlong B S hS (E.map (homOfLE (ho n))) c)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -238,18 +240,18 @@ theorem isAffineFormalAlgebraicSpace_colimitChart
   set J := BigFppfOver.topology B S hS
   set b := liftAlongBase B S hS (colimit.ι E o) c
   obtain ⟨hcol⟩ :=
-    isColimit_stageCocone (colimit.cocone E) b (sheaf_filteredColimit_isUniversalColimit J E)
+    isColimit_stageCocone (colimit.cocone E) b (CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit J E)
   set D' := stageDiagram (colimit.cocone E) b
   refine isAffineFormalAlgebraicSpace_colimit B S hS D' (fun n ↦ ?_) (fun n m f ↦ ?_)
     (liftAlong B S hS (colimit.ι E o) c)
     (hcol.coconePointUniqueUpToIso (colimit.isColimit D')) hset
   · obtain ⟨A, hA, ⟨eA⟩⟩ := hstage n
-    have e₁ : D'.obj n ≅ (Sheaf.sheafifiedYoneda J).obj A :=
+    have e₁ : D'.obj n ≅ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj A :=
       (isPullback_stageChart ho E hmono c n).isoPullback.symm ≪≫ eA.symm ≪≫
-        (Sheaf.uliftYonedaIsoSheafifiedYoneda J).app A
+        (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J).app A
     exact isAffineFormalAlgebraicSpace_of_iso B S hS e₁.symm
       (isAffineFormalAlgebraicSpace_sheafifiedYoneda B S hS A hA)
-  · exact relative_of_natIso (Sheaf.uliftYonedaIsoSheafifiedYoneda J) _ _
+  · exact relative_of_natIso (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J) _ _
       ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (equifibered_stageDiagramπ (colimit.cocone E) b f).flip (hthick f))
 
@@ -261,7 +263,7 @@ section Cover
 
 variable {K : Type*} {W : K → BigFppfOver B S hS}
   (c : ∀ k, (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (W k) ⟶ E.obj o)
-  (hcE : ∀ k, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hcE : ∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (c k).hom)
   (hcov : ∀ (T : BigFppfOver B S hS)
     (x : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ E.obj o)
@@ -275,7 +277,7 @@ variable {K : Type*} {W : K → BigFppfOver B S hS}
 include ho hmono hthick hcE hcov in
 /-- **Over an affine point of the colimit, the charts of the colimit cover every point.** -/
 theorem exists_isPullback_colimitChart_of_mem {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶
       (letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize; colimit E))
@@ -293,14 +295,14 @@ theorem exists_isPullback_colimitChart_of_mem {T : BigFppfOver B S hS}
   obtain ⟨k, L₀, q₀, r₀, hpb', ⟨y, hy⟩⟩ := hcov T₀ i₀ x₀
   have hpre : IsPullback r₀.hom (uliftYoneda.{u + 1}.map q₀) (c k).hom i₀.hom :=
     (hpb'.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))).flip
-  have hq₀ : Etale ((BigFppfOver.toScheme B S hS).map q₀) := (hcE k).2 i₀.hom r₀.hom q₀ hpre
+  have hq₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q₀) := (hcE k).2 i₀.hom r₀.hom q₀ hpre
   obtain ⟨L, q, c₀, r, hr, -, hsq⟩ :=
     exists_isPullback_liftAlongBase_of_isThickening (colimit.ι E o) (c k) t k₀ i₀ hpb hk q₀ r₀
       hpb' hq₀
   have hq : (BigFppfOver.toScheme B S hS).map q ((BigFppfOver.toScheme B S hS).map c₀ y) =
       (BigFppfOver.toScheme B S hS).map k₀ x₀ := by
-    rw [← Scheme.Hom.comp_apply, ← (BigFppfOver.toScheme B S hS).map_comp, hsq.w,
-      (BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_apply, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← (BigFppfOver.toScheme B S hS).map_comp, hsq.w,
+      (BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
   exact ⟨k, L, q, r, hr, (BigFppfOver.toScheme B S hS).map c₀ y, hq.trans hx₀⟩
 
 include ho hmono hthick hcE hcov in
@@ -316,8 +318,8 @@ theorem exists_pointsMapULift_colimitChart_eq
   have : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   induction p using Quot.ind with | _ pt =>
   let A : BigFppfOver B S hS := pt.siteObject B S hS (colimit E).obj
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of pt.carrier)))
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of pt.carrier)))
   let ξ : uliftYoneda.{u + 1}.obj A ⟶ (colimit E).obj := uliftYonedaEquiv.{u + 1}.symm pt.value
   obtain ⟨k, L, q, r, hr, ⟨w, -⟩⟩ := exists_isPullback_colimitChart_of_mem ho E hmono hthick c
     hcE hcov hA ⟨ξ⟩ (IsLocalRing.closedPoint pt.carrier : (BigFppfOver.toScheme B S hS).obj A)
@@ -326,7 +328,7 @@ theorem exists_pointsMapULift_colimitChart_eq
   let q₀ : Space.FieldValuedPointULift.{u + 1} B S hS (uliftYoneda.{u + 1}.obj A) :=
     ⟨pt.carrier, pt.contained, pt.toBase, ULift.up (𝟙 A)⟩
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj A) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of pt.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of pt.carrier)))
   have hAp : Space.pointsMapULift B S hS _ (uliftYoneda.{u + 1}.map q) pW
       = q₀.class B S hS _ :=
     (Space.pointsEquivSchemeULift.{u + 1} B S hS A).injective (Subsingleton.elim _ _)
@@ -369,10 +371,10 @@ theorem isFormalAlgebraicSpace_colimit_of_affineStages
       SatisfiesSetTheoreticCondition B S hS (colimit E))
     (hstage : ∀ {W : BigFppfOver B S hS}
       (c : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ E.obj o),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c.hom →
-      ∀ n : Λ, ∃ A : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      ∀ n : Λ, ∃ A : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
         Nonempty ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj A ≅
           liftAlong B S hS (E.map (homOfLE (ho n))) c)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -401,3 +403,4 @@ theorem isFormalAlgebraicSpace_colimit_of_affineStages
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

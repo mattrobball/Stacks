@@ -150,7 +150,7 @@ public theorem rightAdjointUniq_comp {L₁ : C₀ ⥤ C₁} {R₁ R₁' : C₁ �
         Functor.isoWhiskerLeft R₂' (Adjunction.rightAdjointUniq adj₁ adj₁') := by
   refine Iso.ext ?_
   simp only [Iso.trans_hom, Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom]
-  rw [Adjunction.whiskerRight_rightAdjointUniq_hom, Adjunction.whiskerLeft_rightAdjointUniq_hom,
+  rw [CategoryTheory.Adjunction.whiskerRight_rightAdjointUniq_hom, CategoryTheory.Adjunction.whiskerLeft_rightAdjointUniq_hom,
     Adjunction.rightAdjointUniq_trans]
 
 /-- **The comparison of two right adjoints read in the other direction.**  Conjugation is
@@ -170,7 +170,7 @@ public theorem rightAdjointUniq_hom_app {L : C₀ ⥤ C₁} {R₁ R₂ : C₁ �
     (adj₂ : L ⊣ R₂) (X : C₁) :
     (Adjunction.rightAdjointUniq adj₁ adj₂).hom.app X =
       adj₂.unit.app (R₁.obj X) ≫ R₂.map (adj₁.counit.app X) := by
-  rw [Adjunction.rightAdjointUniq_hom_eq_conjugateEquiv, conjugateEquiv_apply_app]
+  rw [CategoryTheory.Adjunction.rightAdjointUniq_hom_eq_conjugateEquiv, conjugateEquiv_apply_app]
   rw [NatTrans.id_app, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- **A comparison of two right adjoints compatible with the counits is the canonical one.**  If
@@ -216,7 +216,7 @@ end Stacks.Mates
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of the two right adjoints of restriction to an object of the big fppf
 site.**  Restriction `𝒢 ↦ 𝒢|_{(Sch/X)_fppf}` to the big fppf site of the scheme `X` of `T` is a
@@ -234,14 +234,14 @@ big fppf site of `X` through Stacks 06WI, and the second is the pushforward alon
 product over `S` with `X`.  This isomorphism is what identifies them, and it is forced: it is
 determined by the counits, by
 `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_of_counit`. -/
-public noncomputable def objRestrictRightAdjointIso (T : BigFppfOver B S hS) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     (Stacks.SheafOfModules.reindexEquivalence
-          (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
-          (objEquiv B S hS T) ((structureSheaf B S hS).over T)).inverse ⋙
+          (J' := Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+          (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T) ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)).inverse ⋙
         SheafOfModules.pushforward.{u} (SheafOfModules.pushforwardOver T) ≅
       SheafOfModules.overPullback.{u} B.structureSheaf T.hom :=
-  Adjunction.rightAdjointUniq (objRestrictAdjunction B S hS T)
-    (objRestrictOverPullbackAdjunction B S hS T)
+  Adjunction.rightAdjointUniq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
 
 /-- **The comparison of the two right adjoints of restriction to an object is the mate of the
 identity.**  `Stacks.Mates.conjugateIsoEquiv_congr_source` and
@@ -250,11 +250,11 @@ identity.**  `Stacks.Mates.conjugateIsoEquiv_congr_source` and
 identity of `objRestrict`, and name no isomorphism for it; this says that isomorphism is
 `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso`, which is where the uniqueness API of
 right adjoints applies. -/
-public theorem conjugateIsoEquiv_refl_objRestrict (T : BigFppfOver B S hS) :
-    conjugateIsoEquiv (objRestrictAdjunction B S hS T)
-        (objRestrictOverPullbackAdjunction B S hS T)
-        (Iso.refl (objRestrict B S hS T)) =
-      objRestrictRightAdjointIso B S hS T :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_refl_objRestrict (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
+        (Iso.refl (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T)) =
+      Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T :=
   Stacks.Mates.conjugateIsoEquiv_refl _ _
 
 /-- **The comparison of the two right adjoints of restriction to an object is determined by the
@@ -266,16 +266,16 @@ counits *is* `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso`.
 This is the statement to use to identify the comparison with an explicitly constructed
 isomorphism: the only thing to check about a candidate is one equality of natural transformations
 of functors, with no object of either category of sheaves of modules appearing. -/
-public theorem objRestrictRightAdjointIso_eq_of_counit (T : BigFppfOver B S hS)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_of_counit (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (φ : (Stacks.SheafOfModules.reindexEquivalence
-            (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
-            (objEquiv B S hS T) ((structureSheaf B S hS).over T)).inverse ⋙
+            (J' := Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+            (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T) ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)).inverse ⋙
           SheafOfModules.pushforward.{u} (SheafOfModules.pushforwardOver T) ≅
         SheafOfModules.overPullback.{u} B.structureSheaf T.hom)
-    (h : Functor.whiskerRight φ.hom (objRestrict B S hS T) ≫
-        (objRestrictOverPullbackAdjunction B S hS T).counit =
-      (objRestrictAdjunction B S hS T).counit) :
-    φ = objRestrictRightAdjointIso B S hS T :=
+    (h : Functor.whiskerRight φ.hom (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).counit =
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T).counit) :
+    φ = Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T :=
   Stacks.Mates.rightAdjointUniq_eq_of_whiskerRight_counit _ _ φ h
 
 /-- **The comparison of the two right adjoints, with the transport between the two spellings of
@@ -289,26 +289,26 @@ a `cast`, and so therefore is the comparison.  Given the adjunction obtained by 
 This is the form in which the comparison can be computed: both adjunctions are then adjunctions
 of one of Mathlib's own functors, and neither involves the transport.  The two casts are stripped
 simultaneously by `Stacks.Mates.conjugateIsoEquiv_of_heq_adjunction`. -/
-public theorem objRestrictRightAdjointIso_eq_rightAdjointUniq (T : BigFppfOver B S hS)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_rightAdjointUniq (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     {adj : SheafOfModules.overMap.{u} B.structureSheaf T.hom ⊣
       (Stacks.SheafOfModules.reindexEquivalence
-          (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
-          (objEquiv B S hS T) ((structureSheaf B S hS).over T)).inverse ⋙
+          (J' := Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+          (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T) ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).over T)).inverse ⋙
         SheafOfModules.pushforward.{u} (SheafOfModules.pushforwardOver T)}
-    (e : HEq (objRestrictAdjunction B S hS T) adj) :
-    objRestrictRightAdjointIso B S hS T =
+    (e : HEq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T) adj) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T =
       Adjunction.rightAdjointUniq adj
         (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom) := by
   refine Eq.trans ?_ (Stacks.Mates.conjugateIsoEquiv_of_heq_adjunction
-    (objRestrict_eq_overMap B S hS T) (objRestrict_eq_overMap B S hS T)
-    (objRestrictAdjunction B S hS T) adj (objRestrictOverPullbackAdjunction B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T) adj (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
     (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom) e
-    (objRestrictOverPullbackAdjunction_heq B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq B S hS T)
     (Iso.refl (SheafOfModules.overMap.{u} B.structureSheaf T.hom)))
-  exact Eq.trans (conjugateIsoEquiv_refl_objRestrict B S hS T).symm
-    (congrArg (fun α => conjugateIsoEquiv (objRestrictAdjunction B S hS T)
-        (objRestrictOverPullbackAdjunction B S hS T) α)
-      (Stacks.Mates.eqToIso_conj_refl (objRestrict_eq_overMap B S hS T)).symm)
+  exact Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_refl_objRestrict B S hS T).symm
+    (congrArg (fun α => conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T) α)
+      (Stacks.Mates.eqToIso_conj_refl (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T)).symm)
 
 /-- **The comparison of the two right adjoints of an iterated restriction is the composite of
 the two comparisons.**  For `g : T' ⟶ T` the functor
@@ -321,18 +321,18 @@ that the pentagon of
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso_comp_of_pentagon` needs: the
 comparison is multiplicative, so transporting the mate of a composite is transporting the mates
 of the factors. -/
-public theorem rightAdjointUniq_objRestrictComp {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.rightAdjointUniq_objRestrictComp {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
     Adjunction.rightAdjointUniq
-        ((objRestrictOverPullbackAdjunction B S hS T).comp
-          (objRestrictOverPullbackAdjunction B (objScheme B S hS T)
-            (contains_objScheme B S hS T) (Over.mk g.left)))
-        ((objRestrictAdjunction B S hS T).comp
-          (objRestrictAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
             (Over.mk g.left))) =
-      Functor.isoWhiskerRight (objRestrictRightAdjointIso B (objScheme B S hS T)
-            (contains_objScheme B S hS T) (Over.mk g.left)).symm
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)).symm
           (SheafOfModules.overPullback.{u} B.structureSheaf T.hom) ≪≫
-        Functor.isoWhiskerLeft _ (objRestrictRightAdjointIso B S hS T).symm :=
+        Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T).symm :=
   Stacks.Mates.rightAdjointUniq_comp _ _ _ _
 
 /-- **The mate of the functoriality of restriction to an object, with respect to
@@ -350,37 +350,37 @@ This is the identity that makes the fourth entry of the pentagon of
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso_comp_of_pentagon` composable
 with the other three: all four are now mates with respect to one and the same family of
 adjunctions of restriction to an object. -/
-public theorem conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction
-    {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    conjugateIsoEquiv (objRestrictAdjunction B S hS T')
-        ((objRestrictAdjunction B S hS T).comp
-          (objRestrictAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction
+    {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T')
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
             (Over.mk g.left)))
-        (objRestrictComp B S hS g) =
-      objRestrictRightAdjointIso B S hS T' ≪≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g) =
+      Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T' ≪≫
         (Stacks.SheafOfModules.overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
             Stacks.SheafOfModules.overPullbackComp B.structureSheaf T.hom g.left) ≪≫
-          (Functor.isoWhiskerRight (objRestrictRightAdjointIso B (objScheme B S hS T)
-                (contains_objScheme B S hS T) (Over.mk g.left)).symm
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+                (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)).symm
               (SheafOfModules.overPullback.{u} B.structureSheaf T.hom) ≪≫
-            Functor.isoWhiskerLeft _ (objRestrictRightAdjointIso B S hS T).symm) := by
+            Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T).symm) := by
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_congr_target
-    (objRestrictOverPullbackAdjunction B S hS T') (objRestrictAdjunction B S hS T') _
-    (objRestrictComp B S hS g)) ?_
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T') (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T') _
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g)) ?_
   refine Eq.trans (congrArg
-    (fun x => conjugateIsoEquiv (objRestrictAdjunction B S hS T')
-        (objRestrictOverPullbackAdjunction B S hS T')
-        (Iso.refl (objRestrict B S hS T')) ≪≫ x)
+    (fun x => conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T')
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T')
+        (Iso.refl (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T')) ≪≫ x)
     (Stacks.Mates.conjugateIsoEquiv_congr_source
-      (objRestrictOverPullbackAdjunction B S hS T')
-      ((objRestrictOverPullbackAdjunction B S hS T).comp
-        (objRestrictOverPullbackAdjunction B (objScheme B S hS T)
-          (contains_objScheme B S hS T) (Over.mk g.left))) _
-      (objRestrictComp B S hS g))) ?_
-  exact congrArg₂ (fun a b => a ≪≫ b) (conjugateIsoEquiv_refl_objRestrict B S hS T')
-    (congrArg₂ (fun a b => a ≪≫ b) (conjugateIsoEquiv_objRestrictComp B S hS g)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T')
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).comp
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))) _
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g))) ?_
+  exact congrArg₂ (fun a b => a ≪≫ b) (Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_refl_objRestrict B S hS T')
+    (congrArg₂ (fun a b => a ≪≫ b) (Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp B S hS g)
       (Eq.trans (Stacks.Mates.conjugateIsoEquiv_refl _ _)
-        (rightAdjointUniq_objRestrictComp B S hS g)))
+        (Stacks.AlgebraicGeometry.BigFppfOver.rightAdjointUniq_objRestrictComp B S hS g)))
 
 end AlgebraicGeometry.BigFppfOver
 

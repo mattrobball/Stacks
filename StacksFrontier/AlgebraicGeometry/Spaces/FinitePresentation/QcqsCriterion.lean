@@ -79,13 +79,15 @@ asks nothing of the index, is
 `AlgebraicGeometry.Space.isPullback_qcqsLimitSquare_of_siteContainsBaseChangeLimits`, with its
 consequence `AlgebraicGeometry.Space.isPullback_qcqsLimitSquare_of_isLocallyOfFinitePresentation`.
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u v z z'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An elementwise description of the comparison square -/
 
@@ -274,8 +276,8 @@ private theorem colimSurj_uliftFunctor_iff :
 
 end Ulift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -309,8 +311,8 @@ def AffineLimitSquare (f : X ⟶ Y) : Prop :=
       (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
       #I < B.cutoff.ord.cof → (∀ i j : I, #(i ⟶ j) < B.cutoff.ord.cof) →
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       IsPullback
         (colimit.desc (D.op ⋙ X ⋙ uliftFunctor.{u, u})
           ((X ⋙ uliftFunctor.{u, u}).mapCocone c.op))
@@ -429,7 +431,7 @@ end YonedaTransport
 a given limit cone has that cone as a limit in the site as well. -/
 private noncomputable def isLimit_of_isLimit_toScheme {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigFppfOver B S hS) {c : Cone D} (hSize : #I < B.cutoff.ord.cof)
-    (hAff : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hAff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) : IsLimit c := by
   have _ : HasLimit D := BigFppfOver.hasLimit_of_isAffine D hAff hSize
   have _ : PreservesLimit D (BigFppfOver.toScheme B S hS) :=
@@ -441,8 +443,8 @@ private noncomputable def isLimit_of_isLimit_toScheme {I : Type u} [Category.{u}
 /-- A morphism between affine objects of the site is an affine morphism of algebraic
 spaces. -/
 private theorem isAffineHom_yoneda_map {T T' : BigFppfOver B S hS} (φ : T ⟶ T')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     IsAffineHom B S hS (yoneda.map φ) := by
   have _ := hT
   have _ := hT'
@@ -575,10 +577,10 @@ private structure StageData (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i
   /-- The covering morphism. -/
   f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀
   /-- The covering morphism is surjective. -/
-  surj₀ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  surj₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀
   /-- The covering morphism is étale. -/
-  etale₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀
   /-- An object of the site representing the self-intersection of the atlas. -/
   R₀ : BigFppfOver B S hS
@@ -593,10 +595,10 @@ private structure StageData (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i
   /-- The covering morphism of the self-intersection. -/
   w₀ : (BigAffineFppf.inclusion B S hS).obj W₀ ⟶ R₀
   /-- It is surjective. -/
-  surjW : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  surjW : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map w₀)
   /-- It is étale. -/
-  etaleW : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etaleW : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map w₀)
   /-- The first test projection of the self-intersection atlas to the atlas. -/
   α : (BigAffineFppf.inclusion B S hS).obj W₀ ⟶ (BigAffineFppf.inclusion B S hS).obj U₀
@@ -773,7 +775,7 @@ private theorem stageMap_surj
     (sd : StageData B S hS D i₀)
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
     (j : Over i₀) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
       ((chartU B S hS D i₀ sd hAffine).stageMap j) :=
   presheaf_of_isPullback B S hS ((chartU B S hS D i₀ sd hAffine).isPullback j).flip sd.surj₀
@@ -783,7 +785,7 @@ private theorem stageMap_etale
     (sd : StageData B S hS D i₀)
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
     (j : Over i₀) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
       ((chartU B S hS D i₀ sd hAffine).stageMap j) :=
   presheaf_of_isPullback B S hS ((chartU B S hS D i₀ sd hAffine).isPullback j).flip sd.etale₀
@@ -1277,3 +1279,4 @@ theorem isPullback_qcqsLimitSquare_of_isLocallyOfFinitePresentation (f : X ⟶ Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,17 +44,19 @@ consumer brings it into scope with `letI := functionField B S hS hX hInt`.
 * [Stacks Project, Tag 0EMP](https://stacks.math.columbia.edu/tag/0EMP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0ENE.** The function field, or field of rational functions, of an integral
@@ -86,3 +88,4 @@ theorem functionField_mul_inv_cancel (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

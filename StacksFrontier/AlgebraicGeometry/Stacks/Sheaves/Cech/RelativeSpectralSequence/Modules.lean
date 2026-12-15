@@ -41,8 +41,8 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (r : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (f : 𝒰 ⥤ 𝒳) (g : 𝒳 ⥤ 𝒴) (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f) (hg : q.IsFibredOneMorphism r g)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
 
 include hg in
 /-- The composite of a projection of the relative Čech nerve with `g` is a `1`-morphism to
@@ -248,8 +248,8 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (r : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (f : 𝒰 ⥤ 𝒳) (g : 𝒳 ⥤ 𝒴) (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f) (hg : q.IsFibredOneMorphism r g)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
 
 /-- The first page, first-quadrant vanishing and abutment of the relative Čech spectral
 sequence of a `1`-morphism `f` of categories fibred in groupoids, a sheaf of modules `𝓕` on

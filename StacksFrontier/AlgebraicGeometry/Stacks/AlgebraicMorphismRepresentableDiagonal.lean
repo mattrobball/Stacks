@@ -65,7 +65,7 @@ theorem isRepresentableCFG_overMap {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X 
   apply isRepresentableCFG_of_isRepresentable
   refine ⟨U, ⟨{
     hom := ⟨Over.iteratedSliceBackward U, rfl⟩
-    inv := ⟨Over.iteratedSliceForward U, Over.iteratedSliceForward_comp_map U⟩
+    inv := ⟨Over.iteratedSliceForward U, CategoryTheory.Over.iteratedSliceForward_comp_map U⟩
     unitIso := (Over.iteratedSliceEquiv U).counitIso.symm
     counitIso := (Over.iteratedSliceEquiv U).unitIso.symm
     unit_over := ?_
@@ -84,86 +84,86 @@ universe u w w'
 /-- Condition (3) of Stacks 045G from condition (1): if the diagonal of `𝒳` is representable by
 algebraic spaces, then so is every 1-morphism into `𝒳` from the category represented by a
 scheme over `S`. -/
-private theorem isRepresentableFromSchemes_of_hasRepresentableDiagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : HasRepresentableDiagonal B S hS 𝒳) :
-    IsRepresentableFromSchemes B S hS 𝒳 :=
-  (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒳).mp
-    ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp h𝒳)
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.isRepresentableFromSchemes_of_hasRepresentableDiagonal
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : Stacks.CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : Stacks.AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳) :
+    Stacks.AlgebraicGeometry.Stack.IsRepresentableFromSchemes B S hS 𝒳 :=
+  (Stacks.AlgebraicGeometry.Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒳).mp
+    ((Stacks.AlgebraicGeometry.Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp h𝒳)
 
 /-- Condition (5) of Stacks 045G from condition (1): if the diagonal of `𝒳` is representable by
 algebraic spaces, then so is every 1-morphism into `𝒳` from a representable category fibred in
 groupoids. -/
-private theorem isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : HasRepresentableDiagonal B S hS 𝒳) :
-    IsRepresentableFromRepresentableCategories.{u, u, u + 1, u, u + 1} B S hS 𝒳 :=
-  (hasAlgebraicSpaceSchemePointProducts_iff_isRepresentableFromRepresentableCategories.{
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : Stacks.CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : Stacks.AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳) :
+    Stacks.AlgebraicGeometry.Stack.IsRepresentableFromRepresentableCategories.{u, u, u + 1, u, u + 1} B S hS 𝒳 :=
+  (Stacks.AlgebraicGeometry.Stack.hasAlgebraicSpaceSchemePointProducts_iff_isRepresentableFromRepresentableCategories.{
       u, u, u + 1, u, u + 1} B S hS 𝒳).mp
-    ((isRepresentableFromSchemes_iff_hasAlgebraicSpaceSchemePointProducts B S hS 𝒳).mp
-      (isRepresentableFromSchemes_of_hasRepresentableDiagonal B S hS 𝒳 h𝒳))
+    ((Stacks.AlgebraicGeometry.Stack.isRepresentableFromSchemes_iff_hasAlgebraicSpaceSchemePointProducts B S hS 𝒳).mp
+      (Stacks.AlgebraicGeometry.Stack.isRepresentableFromSchemes_of_hasRepresentableDiagonal B S hS 𝒳 h𝒳))
 
 /-- **Stacks 0D3R.** An algebraic 1-morphism of stacks in groupoids over the big fppf site of
 `S` inherits a diagonal representable by algebraic spaces from its target. -/
 @[stacks 0D3R]
-theorem hasRepresentableDiagonal_of_isAlgebraicMorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1}
-      (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasRepresentableDiagonal_of_isAlgebraicMorphism
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : Stacks.CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1}
+      (Stacks.AlgebraicGeometry.BigFppfOver B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)}
     (f : 𝒳 ⟶ 𝒴)
-    (hf : IsAlgebraicMorphism.{u, w, w, w'} B S hS (𝒳 := 𝒳) (𝒴 := 𝒴) f.hom)
-    (h𝒴 : HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+    (hf : Stacks.AlgebraicGeometry.Stack.IsAlgebraicMorphism.{u, w, w, w'} B S hS (𝒳 := 𝒳) (𝒴 := 𝒴) f.hom)
+    (h𝒴 : Stacks.AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
         𝒴.isStackInGroupoids.isFiberedInGroupoids)) :
-    HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory
+    Stacks.AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory
         𝒳.isStackInGroupoids.isFiberedInGroupoids) := by
-  let X := CatFiberedInGroupoids.mk 𝒳.toBasedCategory
+  let X := Stacks.CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory
     𝒳.isStackInGroupoids.isFiberedInGroupoids
-  let Y := CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+  let Y := Stacks.CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
     𝒴.isStackInGroupoids.isFiberedInGroupoids
   let F : X ⟶ Y := Bicategory.InducedBicategory.mkHom f.hom
-  apply (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS X).mpr
-  apply (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS X).mpr
+  apply (Stacks.AlgebraicGeometry.Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS X).mpr
+  apply (Stacks.AlgebraicGeometry.Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS X).mpr
   intro U x
   -- `𝒜`, the relocalization of the site at `U`, is a representable category fibred in groupoids
   have hA : Stacks.RepresentableMorphism.IsRepresentableCFG (Over.map U.hom) :=
     Stacks.RepresentableMorphism.isRepresentableCFG_overMap U
-  let A := CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map U.hom))
-    (Functor.IsFiberedInGroupoids.over_map U.hom)
-  let back : A.val ⥤ᵇ (schemeFibredCategory B S hS U).val :=
+  let A := Stacks.CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map U.hom))
+    (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
+  let back : A.val ⥤ᵇ (Stacks.AlgebraicGeometry.Stack.schemeFibredCategory B S hS U).val :=
     ⟨Over.iteratedSliceBackward U, rfl⟩
   let xa : A ⟶ X := Bicategory.InducedBicategory.mkHom (BasedFunctor.comp back x)
   let ya : A ⟶ Y := xa ≫ F
   -- the 2-fibre product `𝒜 ×_𝒴 𝒳`, with its two projections exchanged so that Stacks 0302
   -- speaks about the projection to `𝒳`
-  let P : Bicategory.TwoCommSq F ya :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} ya F).swap
-  have hπ : IsRepresentableByAlgebraicSpaces B S hS P.fst.hom :=
-    isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS A Y X ya F P
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} ya F))
-      (isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal B S hS Y h𝒴 A hA
+  let P : Stacks.CategoryTheory.Bicategory.TwoCommSq F ya :=
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} ya F).swap
+  have hπ : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS P.fst.hom :=
+    Stacks.AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS A Y X ya F P
+      (Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} ya F))
+      (Stacks.AlgebraicGeometry.Stack.isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal B S hS Y h𝒴 A hA
         ya.hom)
   -- the tautological section of the 2-fibre product over `𝒜`
   let j : A ⟶ P.pt := Bicategory.InducedBicategory.mkHom
-    ⟨TwoFibreProductOver.lift A.val.p X.val.p Y.val.p ya.hom.toFunctor F.hom.toFunctor A.val.p
+    ⟨Stacks.CategoryTheory.TwoFibreProductOver.lift A.val.p X.val.p Y.val.p ya.hom.toFunctor F.hom.toFunctor A.val.p
       (𝟭 A.val.obj) xa.hom.toFunctor (Functor.id_comp _) xa.hom.w (Iso.refl _)
       (fun q => IsHomLift.id (ya.hom.w_obj q)),
-      TwoFibreProductOver.lift_comp_structureFunctor ..⟩
-  have hj : IsRepresentableByAlgebraicSpaces B S hS j.hom :=
-    isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal B S hS P.pt
+      Stacks.CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..⟩
+  have hj : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS j.hom :=
+    Stacks.AlgebraicGeometry.Stack.isRepresentableFromRepresentableCategories_of_hasRepresentableDiagonal B S hS P.pt
       (hf U ya.hom.toFunctor ya.hom.w).choose_spec.2.1 A hA j.hom
   have : back.toFunctor.IsEquivalence :=
     inferInstanceAs (Over.iteratedSliceEquiv U).inverse.IsEquivalence
   have : (BasedFunctor.id X.val).toFunctor.IsEquivalence :=
     inferInstanceAs (𝟭 X.val.obj).IsEquivalence
-  exact (isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS
-    (𝒳' := A) (𝒳 := schemeFibredCategory B S hS U) (𝒴' := X) (𝒴 := X)
+  exact (Stacks.AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS
+    (𝒳' := A) (𝒳 := Stacks.AlgebraicGeometry.Stack.schemeFibredCategory B S hS U) (𝒴' := X) (𝒴 := X)
     xa.hom x back (BasedFunctor.id X.val) (Iso.refl _)).mpr
-    (isRepresentableByAlgebraicSpaces_comp B S hS j P.fst hj hπ)
+    (Stacks.AlgebraicGeometry.isRepresentableByAlgebraicSpaces_comp B S hS j P.fst hj hπ)
 
 end AlgebraicGeometry.Stack
 

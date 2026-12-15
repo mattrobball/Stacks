@@ -52,7 +52,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry TopologicalSpace
 open Stacks.Cohomology.FormalFunctions Stacks.Coherent Stacks.ReesAlgebra
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
 open scoped AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
@@ -170,7 +170,7 @@ private theorem rightDerivedPlus_linear_of_linear
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
     [Linear R C] [Linear R D]
     (F : C ⥤ D) [F.Additive] (hF : Functor.Linear R F) (i : ℤ) :
-    Functor.Linear R (F.rightDerivedPlus i) := by
+    Functor.Linear R ((CategoryTheory.Functor.rightDerivedPlus F i)) := by
   let : Functor.Linear R F := hF
   let : Functor.Linear R F.rightDerivedFunctorPlus :=
     rightDerivedFunctorPlus_linear_of_linear F hF
@@ -195,7 +195,7 @@ private theorem rightDerivedPlus_linear_of_linear
 private theorem rightDerivedPlus_additive
     {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
-    (F : C ⥤ D) [F.Additive] (p : ℤ) : (F.rightDerivedPlus p).Additive := by
+    (F : C ⥤ D) [F.Additive] (p : ℤ) : ((CategoryTheory.Functor.rightDerivedPlus F p)).Additive := by
   let : F.rightDerivedFunctorPlus.CommShift ℤ :=
     Functor.IsRightDerivedFunctor.commShift _ F.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso C) ℤ
@@ -203,7 +203,7 @@ private theorem rightDerivedPlus_additive
     Functor.IsRightDerivedFunctor.natTrans_commShift F.rightDerivedFunctorPlus
       F.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso C) ℤ
   let : F.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
       F.rightDerivedFunctorPlusUnith
   change (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus ⋙
     DerivedCategory.Plus.homologyFunctor D p).Additive
@@ -220,7 +220,7 @@ private def baseRingHom : A →+* Γ(X, ⊤) :=
 the scalar `a : A` acts on a morphism by composing it with multiplication by the image of `a`. -/
 @[instance_reducible]
 private def baseLinear : Linear A X.Modules :=
-  Scheme.linearOfRingHom.{u, u} X A (baseRingHom A f)
+  AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} X A (baseRingHom A f)
 
 /-- **A base scalar acts on a morphism of `𝒪_X`-modules by its image in the sections.** In the
 `A`-linear structure `baseLinear`, the morphism `a • g` acts on sections over `U` as
@@ -250,14 +250,14 @@ private def baseModuleCatLinear : Linear A (ModuleCat.{u} Γ(X, ⊤)) :=
 private theorem globalSections_linear :
     letI := baseLinear A f
     letI := baseModuleCatLinear A f
-    Functor.Linear A (moduleGlobalSections X) := by
+    Functor.Linear A (AlgebraicGeometry.moduleGlobalSections X) := by
   let := baseLinear A f
   let := baseModuleCatLinear A f
-  apply (Functor.linear_iff (R := A) (moduleGlobalSections X)).2
+  apply (Functor.linear_iff (R := A) (AlgebraicGeometry.moduleGlobalSections X)).2
   intro M a
   apply ModuleCat.hom_ext
   ext x
-  exact Scheme.smul_val_app_top.{u, u} X A (baseRingHom A f) a (𝟙 M) x
+  exact AlgebraicGeometry.Scheme.smul_val_app_top.{u, u} X A (baseRingHom A f) a (𝟙 M) x
 
 /-- A base scalar acts on a morphism of `Γ(X, 𝒪_X)`-modules through its image in
 `Γ(X, 𝒪_X)`. -/
@@ -273,12 +273,12 @@ private theorem smul_moduleCat_hom (a : A) {M N : ModuleCat.{u} Γ(X, ⊤)} (g :
 multiplication by the image of `a` in `Γ(X, 𝒪_X)`. -/
 private theorem rightDerivedPlus_map_smul_id (p : ℤ) (M : X.Modules) (a : A) :
     letI := baseLinear A f
-    ((moduleGlobalSections X).rightDerivedPlus p).map (a • 𝟙 M) =
+    ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)).map (a • 𝟙 M) =
       ModuleCat.ofHom (baseRingHom A f a • LinearMap.id) := by
   let := baseLinear A f
   let := baseModuleCatLinear A f
-  rw [(Functor.linear_iff (R := A) ((moduleGlobalSections X).rightDerivedPlus p)).mp
-    (rightDerivedPlus_linear_of_linear (moduleGlobalSections X) (globalSections_linear A f) p) M a]
+  rw [(Functor.linear_iff (R := A) ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p))).mp
+    (rightDerivedPlus_linear_of_linear (AlgebraicGeometry.moduleGlobalSections X) (globalSections_linear A f) p) M a]
   rfl
 
 /-- **`I ^ (n+1)` annihilates the `n`-th term of an adic inverse system.** For `a ∈ I ^ (n+1)`
@@ -322,14 +322,14 @@ private theorem surjective_limitComparison_rightDerivedPlus
     (S : AdicInverseSystem.{u}) (p : ℕ) :
     Function.Surjective
       (AdicInverseSystem.limitComparison S
-        ((moduleGlobalSections S.X).rightDerivedPlus (p : ℤ))).hom := by
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) (p : ℤ)))).hom := by
   have hsurj := AdicInverseSystem.surjective_limitComparison_moduleCohomologyFunctor S p
   have hepi : Epi (AdicInverseSystem.limitComparison S
       (AdicInverseSystem.moduleCohomologyFunctor S.X p)) := by
     rw [ModuleCat.epi_iff_surjective]
     exact hsurj
   have h := AdicInverseSystem.epi_limitComparison_of_natIso S
-    (Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections S.X) p) hepi
+    (Stacks.DerivedIndexing.rightDerivedIso (AlgebraicGeometry.moduleGlobalSections S.X) p) hepi
   rw [← LinearMap.range_eq_top]
   exact ModuleCat.range_eq_top_of_epi _
 
@@ -338,8 +338,8 @@ private theorem isZero_rightDerivedPlus_obj_of_neg
     {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
     [EnoughInjectives C]
     (F : C ⥤ D) [F.Additive] {p : ℤ} (hp : p < 0) (Y : C) :
-    IsZero ((F.rightDerivedPlus p).obj Y) :=
-  ((Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj Y) :=
+  ((CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
     F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).1 p hp).obj Y
 
 /-- **The higher right derived functors are exact in the middle.** For a short exact sequence
@@ -349,15 +349,15 @@ private theorem rightDerivedPlus_exact_middle
     {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
     [EnoughInjectives C]
     (F : C ⥤ D) [F.Additive] {T : ShortComplex C} (hT : T.ShortExact) (p : ℤ) :
-    ∃ hz : (F.rightDerivedPlus p).map T.f ≫ (F.rightDerivedPlus p).map T.g = 0,
-      (ShortComplex.mk ((F.rightDerivedPlus p).map T.f)
-        ((F.rightDerivedPlus p).map T.g) hz).Exact := by
+    ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus F p)).map T.f ≫ ((CategoryTheory.Functor.rightDerivedPlus F p)).map T.g = 0,
+      (ShortComplex.mk (((CategoryTheory.Functor.rightDerivedPlus F p)).map T.f)
+        (((CategoryTheory.Functor.rightDerivedPlus F p)).map T.g) hz).Exact := by
   by_cases hp : 0 ≤ p
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hp
     exact (Stacks.Cohomology.CechDelta.rightDerivedPlus_deltaAxioms F).2.2.1 hT n
   · have h₂ := isZero_rightDerivedPlus_obj_of_neg F (lt_of_not_ge hp) T.X₂
     refine ⟨?_, ShortComplex.exact_of_isZero_X₂ _ h₂⟩
-    rw [h₂.eq_of_src ((F.rightDerivedPlus p).map T.g) 0, comp_zero]
+    rw [h₂.eq_of_src (((CategoryTheory.Functor.rightDerivedPlus F p)).map T.g) 0, comp_zero]
 
 /-- **The Milnor surjection in every integer degree.** For `p : ℤ` the comparison map
 `H^p(X, lim F_n) ⟶ lim_n H^p(X, F_n)` is surjective. -/
@@ -365,13 +365,13 @@ private theorem surjective_limitComparison_rightDerivedPlus_int
     (S : AdicInverseSystem.{u}) (p : ℤ) :
     Function.Surjective
       (AdicInverseSystem.limitComparison S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)).hom := by
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))).hom := by
   by_cases hp : 0 ≤ p
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hp
     exact surjective_limitComparison_rightDerivedPlus S n
-  · have hzero := isZero_rightDerivedPlus_obj_of_neg (moduleGlobalSections S.X) (lt_of_not_ge hp)
+  · have hzero := isZero_rightDerivedPlus_obj_of_neg (AlgebraicGeometry.moduleGlobalSections S.X) (lt_of_not_ge hp)
     have hlim : IsZero (AdicInverseSystem.cohomologyLimit S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)) := by
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) := by
       rw [IsZero.iff_id_eq_zero]
       refine limit.hom_ext fun n => ?_
       rw [Category.id_comp, zero_comp]
@@ -379,11 +379,11 @@ private theorem surjective_limitComparison_rightDerivedPlus_int
     intro y
     refine ⟨0, ?_⟩
     have hid : (𝟙 (AdicInverseSystem.cohomologyLimit S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)) : _ ⟶ _) = 0 :=
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) : _ ⟶ _) = 0 :=
       hlim.eq_of_src _ _
     have hy : y = 0 := by
       simpa using congrArg (fun g : AdicInverseSystem.cohomologyLimit S
-        ((moduleGlobalSections S.X).rightDerivedPlus p) ⟶ _ => g.hom y) hid
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)) ⟶ _ => g.hom y) hid
     rw [hy, map_zero]
 
 /-- **Cohomology as a functor into `Γ(X, 𝒪_X)`-modules, in an integer degree.** This is
@@ -391,7 +391,7 @@ private theorem surjective_limitComparison_rightDerivedPlus_int
 `Γ(X, 𝒪_X)`-modules on the bounded below derived category. -/
 public abbrev moduleCohomologyFunctorInt (X : Scheme.{u}) (p : ℤ) :
     X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) :=
-  (moduleGlobalSections X).rightDerivedPlus p
+  (CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)
 
 /-- **A finite sum of morphisms of `𝒪_X`-modules acts on sections by the sum of the actions.**
 This is the additivity of `AlgebraicGeometry.Scheme.Modules.Hom.app` over a `Finset`. -/
@@ -428,7 +428,7 @@ private theorem shortExact_of_cokernelIso
 private theorem isCoherentAdicSystem_of_adicInverseSystem (I : Ideal A)
     (S : AdicInverseSystem.{u}) (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX)
-    (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (S.system.obj (op n))) :
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (S.system.obj (op n))) :
     IsCoherentAdicSystem (baseIdealSheaf A I fX) S.system := by
   rw [← hSI]
   exact ⟨hcoh, fun n => S.idealPowerMultiple_eq_bot n,
@@ -438,7 +438,7 @@ private theorem isCoherentAdicSystem_of_adicInverseSystem (I : Ideal A)
 private theorem isFiniteType_of_baseIdealSheaf [IsNoetherianRing A] (I : Ideal A)
     (S : AdicInverseSystem.{u}) (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX) :
-    Scheme.IdealSheafData.IsFiniteType S.I := by
+    AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I := by
   intro U
   rw [hSI, baseIdealSheaf_ideal_eq_map]
   exact Ideal.FG.map (IsNoetherian.noetherian I) _
@@ -448,18 +448,18 @@ of `a` in `Γ(X, 𝒪_X)` is zero on `H^p(X, F_n)`. -/
 private theorem smul_cohomology_eq_zero (I : Ideal A)
     (S : AdicInverseSystem.{u}) (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX) (p : ℤ) (n : ℕ) (a : A) (ha : a ∈ I ^ (n + 1))
-    (x : ((moduleGlobalSections S.X).rightDerivedPlus p).obj (S.system.obj (op n))) :
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).obj (S.system.obj (op n))) :
     baseRingHom A fX a • x = 0 := by
   let := baseLinear A fX
-  let : ((moduleGlobalSections S.X).rightDerivedPlus p).Additive :=
-    rightDerivedPlus_additive (moduleGlobalSections S.X) p
-  have h0 : ((moduleGlobalSections S.X).rightDerivedPlus p).map
+  let : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).Additive :=
+    rightDerivedPlus_additive (AlgebraicGeometry.moduleGlobalSections S.X) p
+  have h0 : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
       (a • 𝟙 (S.system.obj (op n))) = 0 := by
     rw [smul_id_system_eq_zero A I S fX hSI n a ha]
     exact Functor.map_zero _ _ _
   rw [rightDerivedPlus_map_smul_id A fX p (S.system.obj (op n)) a] at h0
-  exact congrArg (fun g : ((moduleGlobalSections S.X).rightDerivedPlus p).obj
-    (S.system.obj (op n)) ⟶ ((moduleGlobalSections S.X).rightDerivedPlus p).obj
+  exact congrArg (fun g : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).obj
+    (S.system.obj (op n)) ⟶ ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).obj
       (S.system.obj (op n)) => g.hom x) h0
 
 /-- **Exactness of `H^p(X, -)` in the middle of `0 ⟶ I^(m+1) F ⟶ F ⟶ F_m ⟶ 0`.** The kernel of
@@ -468,10 +468,10 @@ private theorem smul_cohomology_eq_zero (I : Ideal A)
 private theorem ker_map_limitProjection_le (I : Ideal A)
     (S : AdicInverseSystem.{u}) (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX)
-    (hIft : Scheme.IdealSheafData.IsFiniteType S.I) (p : ℤ) (m : ℕ) :
-    LinearMap.ker (((moduleGlobalSections S.X).rightDerivedPlus p).map
+    (hIft : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I) (p : ℤ) (m : ℕ) :
+    LinearMap.ker (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
         (limit.π S.system (op m))).hom ≤
-      LinearMap.range (((moduleGlobalSections S.X).rightDerivedPlus p).map
+      LinearMap.range (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
         (AlgebraicGeometry.SheafOfModules.Submodule.ιModules
           (idealPowerMultiple (baseIdealSheaf A I fX) (m + 1) S.limitModule))).hom := by
   have hq : ∃ e : cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules
@@ -486,10 +486,10 @@ private theorem ker_map_limitProjection_le (I : Ideal A)
   have hse := shortExact_of_cokernelIso (C := S.X.Modules)
     (g := AlgebraicGeometry.SheafOfModules.Submodule.ιModules
       (idealPowerMultiple (baseIdealSheaf A I fX) (m + 1) S.limitModule)) e
-  obtain ⟨_hz, hex⟩ := rightDerivedPlus_exact_middle (moduleGlobalSections S.X) hse p
+  obtain ⟨_hz, hex⟩ := rightDerivedPlus_exact_middle (AlgebraicGeometry.moduleGlobalSections S.X) hse p
   intro x hx
   rw [hex.moduleCat_range_eq_ker]
-  change x ∈ LinearMap.ker (((moduleGlobalSections S.X).rightDerivedPlus p).map
+  change x ∈ LinearMap.ker (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
     (cokernel.π _ ≫ e.hom)).hom
   rw [he]
   exact hx
@@ -524,21 +524,21 @@ private theorem map_ι_eq_sum_smul (I : Ideal A) {r : ℕ} (gen : Fin r → A)
     (hψ : ∀ x : (I ^ d : Ideal A), (∑ j, gen j * ψ j x) = (x : A))
     {Ψ : GradedSplittingComponents A I f F r d}
     (hΨ : IsGradedSplitting A I f F d ψ Ψ) (p : ℤ) (k : ℕ)
-    (z : ((moduleGlobalSections X).rightDerivedPlus p).obj
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)).obj
       (asModules (idealPowerMultiple (baseIdealSheaf A I f) (k * d) F))) :
-    (((moduleGlobalSections X).rightDerivedPlus p).map
+    (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)).map
         (ιModules (idealPowerMultiple (baseIdealSheaf A I f) (k * d) F))).hom z =
       ∑ σ ∈ (degreeMonomials r k).attach,
         baseRingHom A f (∏ j, gen j ^ (σ.val : Fin r →₀ ℕ) j) •
-          (((moduleGlobalSections X).rightDerivedPlus p).map
+          (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)).map
             (gradedSplittingComponentAt Ψ (mem_degreeMonomials.1 σ.property))).hom z := by
   let := baseLinear A f
   let := baseModuleCatLinear A f
   let : Preadditive X.Modules := inferInstance
-  let : ((moduleGlobalSections X).rightDerivedPlus p).Additive :=
-    rightDerivedPlus_additive (moduleGlobalSections X) p
-  let : Functor.Linear A ((moduleGlobalSections X).rightDerivedPlus p) :=
-    rightDerivedPlus_linear_of_linear (moduleGlobalSections X) (globalSections_linear A f) p
+  let : ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)).Additive :=
+    rightDerivedPlus_additive (AlgebraicGeometry.moduleGlobalSections X) p
+  let : Functor.Linear A ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections X) p)) :=
+    rightDerivedPlus_linear_of_linear (AlgebraicGeometry.moduleGlobalSections X) (globalSections_linear A f) p
   rw [← sum_smul_gradedSplittingComponentAt A f I gen hgenmem hψ hΨ k,
     Functor.map_sum, ModuleCat.hom_sum, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun σ _ => by
@@ -566,12 +566,12 @@ private theorem pow_smul_top_le_ker (I : Ideal A)
     (hSI : S.I = baseIdealSheaf A I fX) (p : ℤ) (n : ℕ) :
     (I.map (baseRingHom A fX)) ^ (n + 1) •
         (⊤ : Submodule Γ(S.X, ⊤) (AdicInverseSystem.cohomologyLimit S
-          ((moduleGlobalSections S.X).rightDerivedPlus p))) ≤
+          ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)))) ≤
       LinearMap.ker (limit.π (AdicInverseSystem.cohomologySystem S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)) (op n)).hom := by
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) (op n)).hom := by
   have hle : ((I ^ (n + 1)).map (baseRingHom A fX)) ≤ Module.annihilator Γ(S.X, ⊤)
       ((AdicInverseSystem.cohomologySystem S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)).obj (op n)) := by
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))).obj (op n)) := by
     rw [Ideal.map_le_iff_le_comap]
     exact fun a ha => Module.mem_annihilator.mpr fun y =>
       smul_cohomology_eq_zero A I S fX hSI p n a ha y
@@ -587,16 +587,16 @@ private theorem exists_ker_le_pow_smul_top (I : Ideal A) {r : ℕ} (gen : Fin r 
     (hgenmem : ∀ j, gen j ∈ I)
     (S : AdicInverseSystem.{u}) (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX)
-    (hIft : Scheme.IdealSheafData.IsFiniteType S.I)
+    (hIft : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I)
     {d : ℕ} (hd : 1 ≤ d) {ψ : Fin r → (I ^ d : Ideal A) →ₗ[A] A}
     (hψ : ∀ x : (I ^ d : Ideal A), (∑ j, gen j * ψ j x) = (x : A))
     {Ψ : GradedSplittingComponents A I fX S.limitModule r d}
     (hΨ : IsGradedSplitting A I fX S.limitModule d ψ Ψ) (p : ℤ) (k : ℕ) :
     ∃ n : ℕ, LinearMap.ker (limit.π (AdicInverseSystem.cohomologySystem S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)) (op n)).hom ≤
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) (op n)).hom ≤
       (I.map (baseRingHom A fX)) ^ k •
         (⊤ : Submodule Γ(S.X, ⊤) (AdicInverseSystem.cohomologyLimit S
-          ((moduleGlobalSections S.X).rightDerivedPlus p))) := by
+          ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)))) := by
   rcases Nat.eq_zero_or_pos k with hk | hk
   · exact ⟨0, by simp [hk]⟩
   have hkd : 1 ≤ k * d := by simpa using Nat.mul_le_mul hk hd
@@ -604,17 +604,17 @@ private theorem exists_ker_le_pow_smul_top (I : Ideal A) {r : ℕ} (gen : Fin r 
   refine ⟨k * d - 1, ?_⟩
   refine AdicInverseSystem.ker_le_pow_smul_of_surjective (I.map (baseRingHom A fX)) k
     (AdicInverseSystem.limitComparison S
-      ((moduleGlobalSections S.X).rightDerivedPlus p)).hom
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))).hom
     (surjective_limitComparison_rightDerivedPlus_int S p)
     (limit.π (AdicInverseSystem.cohomologySystem S
-      ((moduleGlobalSections S.X).rightDerivedPlus p)) (op (k * d - 1))).hom
-    (((moduleGlobalSections S.X).rightDerivedPlus p).map
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) (op (k * d - 1))).hom
+    (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
       (limit.π S.system (op (k * d - 1)))).hom
     (AdicInverseSystem.limitComparison_π_apply S
-      ((moduleGlobalSections S.X).rightDerivedPlus p) (op (k * d - 1))) ?_
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)) (op (k * d - 1))) ?_
   intro w hw
   have hrange : w ∈ LinearMap.range
-      (((moduleGlobalSections S.X).rightDerivedPlus p).map
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p)).map
         (ιModules (idealPowerMultiple (baseIdealSheaf A I fX) (k * d) S.limitModule))).hom := by
     have h := ker_map_limitProjection_le A I S fX hSI hIft p (k * d - 1) hw
     rwa [hmd] at h
@@ -641,7 +641,7 @@ public theorem limitIntCohomologyTopology_eq_adicModuleTopology [IsNoetherianRin
     (S : AdicInverseSystem.{u}) [AlgebraicGeometry.IsNoetherian S.X]
     (fX : S.X ⟶ Spec (.of A))
     (hSI : S.I = baseIdealSheaf A I fX)
-    (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (S.system.obj (op n)))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (S.system.obj (op n)))
     (hcd : Stacks.LocalCohomology.cohomologicalDimension A I (IsNoetherian.noetherian I) = 1)
     (p : ℤ) :
     (⨅ n : ℕ, TopologicalSpace.induced
@@ -661,10 +661,10 @@ public theorem limitIntCohomologyTopology_eq_adicModuleTopology [IsNoetherianRin
       (isCoherentAdicSystem_of_adicInverseSystem A I S fX hSI hcoh)
   exact Stacks.AdicLimit.iInf_induced_eq_adicModuleTopology (I.map (baseRingHom A fX))
     (fun n => (limit.π (AdicInverseSystem.cohomologySystem S
-      ((moduleGlobalSections S.X).rightDerivedPlus p)) (op n)).hom)
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) (op n)).hom)
     (fun i j hij => AdicInverseSystem.ker_limitProjection_antitone
       (AdicInverseSystem.cohomologySystem S
-        ((moduleGlobalSections S.X).rightDerivedPlus p)) hij)
+        ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.moduleGlobalSections S.X) p))) hij)
     (fun n => ⟨n + 1, pow_smul_top_le_ker A I S fX hSI p n⟩)
     (fun k => exists_ker_le_pow_smul_top A I gen hgenmem S fX hSI
       (isFiniteType_of_baseIdealSheaf A I S fX hSI) (hc.trans hcd') hψsum hΨ1 p k)

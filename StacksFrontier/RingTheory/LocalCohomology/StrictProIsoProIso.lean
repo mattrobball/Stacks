@@ -34,7 +34,7 @@ variable {C : Type u} [Category.{v} C]
 /-- A strict pro-morphism `f` with shift `a`, followed by a strict pro-morphism `g` with shift
 `b`, which is equivalent to the identity at the shift `d` from the level `N`: the round trip of
 the components is a structural map from the level `n + d`, for `n ≥ N`. -/
-theorem map_comp_hom_app_eq_of_equivalent_id {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
+theorem map_comp_hom_app_eq_of_equivalent_id {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
     (g : StrictProHomRep Y X) {d N : ℕ} (hd : g.shift + f.shift ≤ d)
     (H : ∀ n, N ≤ n → X.map (opHomOfLE (Nat.add_le_add_left hd n)) ≫ (f.comp g).hom.app (op n) =
       X.map (opHomOfLE (Nat.add_le_add_left (Nat.zero_le d) n)) ≫
@@ -52,7 +52,7 @@ theorem map_comp_hom_app_eq_of_equivalent_id {X Y : Functor ℕᵒᵖ C} (f : St
   exact h.trans (Category.comp_id _)
 
 /-- The naturality of a strict pro-morphism, written with the structural maps. -/
-theorem StrictProHomRep.app_comp_map {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) {i j : ℕ}
+theorem StrictProHomRep.app_comp_map {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) {i j : ℕ}
     (h : i ≤ j) :
     f.hom.app (op j) ≫ Y.map (opHomOfLE h) =
       X.map (opHomOfLE (Nat.add_le_add_right h f.shift)) ≫ f.hom.app (op i) := by
@@ -61,7 +61,7 @@ theorem StrictProHomRep.app_comp_map {X Y : Functor ℕᵒᵖ C} (f : StrictProH
   exact hnat.symm
 
 /-- The round trip of two strict pro-morphisms inverse to each other from the level `K` on. -/
-theorem StrictProHomRep.round_trip {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
+theorem StrictProHomRep.round_trip {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
     (g : StrictProHomRep Y X) (K : ℕ) (hK : g.shift + f.shift ≤ K)
     (hX : ∀ n, K ≤ n → X.map (opHomOfLE (show n + g.shift + f.shift ≤ n + K by omega)) ≫
         f.hom.app (op (n + g.shift)) ≫ g.hom.app (op n) =
@@ -78,7 +78,7 @@ theorem StrictProHomRep.round_trip {X Y : Functor ℕᵒᵖ C} (f : StrictProHom
 
 /-- The pro-isomorphism built from two strict pro-morphisms inverse to each other from the level
 `K` on. -/
-noncomputable def proIsoOfStrictProHomRep {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
+noncomputable def proIsoOfStrictProHomRep {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
     (g : StrictProHomRep Y X) (K : ℕ) (hK : g.shift + f.shift ≤ K)
     (hK' : f.shift + g.shift ≤ K)
     (hX : ∀ n, K ≤ n → X.map (opHomOfLE (show n + g.shift + f.shift ≤ n + K by omega)) ≫
@@ -87,7 +87,7 @@ noncomputable def proIsoOfStrictProHomRep {X Y : Functor ℕᵒᵖ C} (f : Stric
     (hY : ∀ n, K ≤ n → Y.map (opHomOfLE (show n + f.shift + g.shift ≤ n + K by omega)) ≫
         g.hom.app (op (n + f.shift)) ≫ f.hom.app (op n) =
       Y.map (opHomOfLE (show n ≤ n + K by omega))) :
-    _root_.InverseSequence.ProIso X Y where
+    InverseSequence.ProIso X Y where
   α m := m + K + f.shift
   β m := m + K + g.shift
   αmono a b h := Nat.add_le_add_right (Nat.add_le_add_right h K) f.shift
@@ -97,7 +97,7 @@ noncomputable def proIsoOfStrictProHomRep {X Y : Functor ℕᵒᵖ C} (f : Stric
   φ m := f.hom.app (op (m + K)) ≫ Y.map (opHomOfLE (show m ≤ m + K by omega))
   ψ m := g.hom.app (op (m + K)) ≫ X.map (opHomOfLE (show m ≤ m + K by omega))
   φnat {m m'} h := by
-    simp only [_root_.InverseSequence.tr]
+    simp only [InverseSequence.tr]
     rw [inverseSequence_map_eq X (homOfLE _).op
       (opHomOfLE (show m + K + f.shift ≤ m' + K + f.shift by omega)), ← Category.assoc,
       ← f.app_comp_map (show m + K ≤ m' + K by omega), Category.assoc, Category.assoc]
@@ -105,7 +105,7 @@ noncomputable def proIsoOfStrictProHomRep {X Y : Functor ℕᵒᵖ C} (f : Stric
     rw [← Y.map_comp, ← Y.map_comp]
     exact inverseSequence_map_eq Y _ _
   ψnat {m m'} h := by
-    simp only [_root_.InverseSequence.tr]
+    simp only [InverseSequence.tr]
     rw [inverseSequence_map_eq Y (homOfLE _).op
       (opHomOfLE (show m + K + g.shift ≤ m' + K + g.shift by omega)), ← Category.assoc,
       ← g.app_comp_map (show m + K ≤ m' + K by omega), Category.assoc, Category.assoc]
@@ -113,17 +113,17 @@ noncomputable def proIsoOfStrictProHomRep {X Y : Functor ℕᵒᵖ C} (f : Stric
     rw [← X.map_comp, ← X.map_comp]
     exact inverseSequence_map_eq X _ _
   ψφ m := by
-    simp only [_root_.InverseSequence.tr]
+    simp only [InverseSequence.tr]
     rw [f.round_trip g K hK hX m]
     exact inverseSequence_map_eq X _ _
   φψ m := by
-    simp only [_root_.InverseSequence.tr]
+    simp only [InverseSequence.tr]
     rw [g.round_trip f K hK' hY m]
     exact inverseSequence_map_eq Y _ _
 
 /-- If the composite of `f` and `g` is equivalent to the identity, the round trip of the
 components is a structural map from the level `n + K`, for all `n ≥ K` and large enough `K`. -/
-private theorem exists_round_trip_of_equivalent_id {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
+private theorem exists_round_trip_of_equivalent_id {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
     (g : StrictProHomRep Y X) (h : (f.comp g).Equivalent (StrictProHomRep.id X)) :
     ∃ (K₀ : ℕ) (hK₀ : g.shift + f.shift ≤ K₀), ∀ (K : ℕ) (hK : K₀ ≤ K) (n : ℕ) (_ : K ≤ n),
       X.map (opHomOfLE (show n + g.shift + f.shift ≤ n + K by omega)) ≫
@@ -140,9 +140,9 @@ private theorem exists_round_trip_of_equivalent_id {X Y : Functor ℕᵒᵖ C} (
 
 /-- **A strict pro-isomorphism is a pro-isomorphism.**  Two inverse sequences which are
 isomorphic in the strict pro-category of [Stacks, Tag 0GA5] are pro-isomorphic. -/
-theorem nonempty_proIso_of_nonempty_iso_proObj {X Y : Functor ℕᵒᵖ C}
+theorem nonempty_proIso_of_nonempty_iso_proObj {X Y : CategoryTheory.Functor ℕᵒᵖ C}
     (h : Nonempty (proObj X ≅ proObj Y)) :
-    Nonempty (_root_.InverseSequence.ProIso X Y) := by
+    Nonempty (InverseSequence.ProIso X Y) := by
   obtain ⟨f, g, h₁, h₂⟩ := nonempty_iso_iff_exists_rep.1 h
   obtain ⟨K₁, hK₁, H₁⟩ := exists_round_trip_of_equivalent_id f g h₁
   obtain ⟨K₂, hK₂, H₂⟩ := exists_round_trip_of_equivalent_id g f h₂

@@ -151,7 +151,7 @@ omit [S.sourceTopology.WEqualsLocallyBijective AddCommGrpCat.{max w u₀ u₁ u�
 the instance for `S.sourceTopology`: instance search does not see through the `sourceTopos`
 projection, so a consumer that speaks of `(S.sourceTopos π').J` would re-derive it. -/
 theorem hasWeakSheafifySourceTopos
-    (π' : _root_.MorphismOfTopoi
+    (π' : MorphismOfTopoi
       (Sheaf S.sourceTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     HasWeakSheafify (S.sourceTopos π').J AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} :=
@@ -165,7 +165,7 @@ omit [HasWeakSheafify S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ 
 bijective morphisms. Registered at the projection spelling for the same reason as
 `hasWeakSheafifySourceTopos`. -/
 theorem wEqualsLocallyBijectiveSourceTopos
-    (π' : _root_.MorphismOfTopoi
+    (π' : MorphismOfTopoi
       (Sheaf S.sourceTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     (S.sourceTopos π').J.WEqualsLocallyBijective
@@ -209,7 +209,7 @@ theorem moduleRawDiagramInverseImage_isRightAdjoint (D : S.RingedToposDiagram) :
     S.sourceTopology S.totalTopology S.u
     (Stacks.SheafOfModules.Tensor.ringSheaf (S.totalTopos D.pi).O)
     D.gRinged.toToposHom
-    ((congrArg _root_.MorphismOfTopoi.inverseImage D.g_underlying).trans D.g_inverseImage)
+    ((congrArg MorphismOfTopoi.inverseImage D.g_underlying).trans D.g_inverseImage)
 
 attribute [local instance]
   Stacks.Sites.FibredCategory.MorphismSituation.moduleRawDiagramInverseImage_isRightAdjoint

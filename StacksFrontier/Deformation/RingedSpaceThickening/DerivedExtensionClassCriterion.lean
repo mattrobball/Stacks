@@ -63,9 +63,10 @@ so that `Nonempty (SolutionInClass …)` is `ExtensionOverBase.IsSolutionClass` 
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -118,13 +119,13 @@ variable {t : S ⟶ S'} (ht : IsFirstOrderThickening t) {f : X ⟶ S}
 `f^{-1}𝒪_{S'}`-algebras lies in the class `p`.  A solution carries its morphism to `S'` and the
 compatibility equation for `c` as data, so this is the source's set of lifts of the extension
 compatible with `f` and `c`, read on the class `p`. -/
-abbrev SolutionInClass (p : Quotient r) : Type _ :=
+abbrev SolutionInClass (p : _root_.Quotient r) : Type _ :=
   {Q : DeformationSolution t ht f G c // Quotient.mk r (toExtensionOverBase Q) = p}
 
 /-- A class of extensions of `f^{-1}𝒪_{S'}`-algebras is a class of solutions of
 **Stacks 08U7** exactly when it admits a compatible lift, i.e. when `SolutionInClass` is
 nonempty. -/
-theorem nonempty_solutionInClass_iff_isSolutionClass (p : Quotient r) :
+theorem nonempty_solutionInClass_iff_isSolutionClass (p : _root_.Quotient r) :
     Nonempty (SolutionInClass ht c r p) ↔ ExtensionOverBase.IsSolutionClass ht c r p :=
   ⟨fun h => h.elim fun Q => ⟨Q.val, Q.property⟩, fun h => h.elim fun Q hQ => ⟨⟨Q, hQ⟩⟩⟩
 
@@ -139,19 +140,19 @@ extensions: this is the hcrit hypothesis of solutionsEquivExtFibre, proved rathe
 assumed. Carried are the two-term structure P with hP, the per-class bijections e of Steps 1 \
 to 3 of 08U8, the per-class 0GPZ/08U8 compatibilities, and the 0GPZ bijection E"]
 theorem isSolutionClass_iff_eq_pullbackExtClass
-    (E : Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
+    (E : _root_.Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
     (q : derivedPullbackNaiveCotangent f t ⟶ relativeNaiveCotangentObj (f ≫ t))
     (xi : extOneNaiveCotangent t (baseIdealOnReduction t))
     (P : NaiveCotangentTwoTerm
       (DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0))
     (hP : P.obj = derivedPullbackNaiveCotangent f t)
-    (δ : Quotient r → (P.conormal ⟶ G))
-    (e : ∀ p : Quotient r, SolutionInClass ht c r p ≃
+    (δ : _root_.Quotient r → (P.conormal ⟶ G))
+    (e : ∀ p : _root_.Quotient r, SolutionInClass ht c r p ≃
       {θ : P.base ⟶ G // P.d ≫ θ = δ p})
-    (hcompat : ∀ p : Quotient r, eqToHom hP ≫
+    (hcompat : ∀ p : _root_.Quotient r, eqToHom hP ≫
       (pullbackExtClass f t c xi - restrictDerivedExtClass q (E p)) =
         P.conormalExtClass G (δ p))
-    (p : Quotient r) :
+    (p : _root_.Quotient r) :
     ExtensionOverBase.IsSolutionClass ht c r p ↔
       restrictDerivedExtClass q (E p) = pullbackExtClass f t c xi :=
   (nonempty_solutionInClass_iff_isSolutionClass ht c r p).symm.trans
@@ -171,19 +172,19 @@ fibre of Ext¹(𝖭𝖫_{X/S'}, 𝒢) ⟶ Ext¹(Lf^*𝖭𝖫_{S/S'}, 𝒢) over 
 map [X'] ↦ E [𝒪_{X'}]. Carried: the 0GPZ bijection E, the comparison q, and the inputs P, hP, \
 δ, e, hcompat of the 0GQ1 criterion — which is proved here, not assumed"]
 def solutionsEquivDerivedExtFibre
-    (E : Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
+    (E : _root_.Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
     (q : derivedPullbackNaiveCotangent f t ⟶ relativeNaiveCotangentObj (f ≫ t))
     (xi : extOneNaiveCotangent t (baseIdealOnReduction t))
     (P : NaiveCotangentTwoTerm
       (DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0))
     (hP : P.obj = derivedPullbackNaiveCotangent f t)
-    (δ : Quotient r → (P.conormal ⟶ G))
-    (e : ∀ p : Quotient r, SolutionInClass ht c r p ≃
+    (δ : _root_.Quotient r → (P.conormal ⟶ G))
+    (e : ∀ p : _root_.Quotient r, SolutionInClass ht c r p ≃
       {θ : P.base ⟶ G // P.d ≫ θ = δ p})
-    (hcompat : ∀ p : Quotient r, eqToHom hP ≫
+    (hcompat : ∀ p : _root_.Quotient r, eqToHom hP ≫
       (pullbackExtClass f t c xi - restrictDerivedExtClass q (E p)) =
         P.conormalExtClass G (δ p)) :
-    Quotient (solutionSetoid ht c r) ≃
+    _root_.Quotient (solutionSetoid ht c r) ≃
       {z : extOneNaiveCotangent (f ≫ t) G //
         restrictDerivedExtClass q z = pullbackExtClass f t c xi} :=
   solutionsEquivExtFibre ht c (restrictDerivedExtClass q) (pullbackExtClass f t c xi) r E
@@ -195,19 +196,19 @@ def solutionsEquivDerivedExtFibre
 sending the class of a solution to the class of its underlying extension read through the \
 0GPZ bijection, rather than an unspecified bijection of the two sides"]
 theorem solutionsEquivDerivedExtFibre_apply
-    (E : Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
+    (E : _root_.Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
     (q : derivedPullbackNaiveCotangent f t ⟶ relativeNaiveCotangentObj (f ≫ t))
     (xi : extOneNaiveCotangent t (baseIdealOnReduction t))
     (P : NaiveCotangentTwoTerm
       (DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0))
     (hP : P.obj = derivedPullbackNaiveCotangent f t)
-    (δ : Quotient r → (P.conormal ⟶ G))
-    (e : ∀ p : Quotient r, SolutionInClass ht c r p ≃
+    (δ : _root_.Quotient r → (P.conormal ⟶ G))
+    (e : ∀ p : _root_.Quotient r, SolutionInClass ht c r p ≃
       {θ : P.base ⟶ G // P.d ≫ θ = δ p})
-    (hcompat : ∀ p : Quotient r, eqToHom hP ≫
+    (hcompat : ∀ p : _root_.Quotient r, eqToHom hP ≫
       (pullbackExtClass f t c xi - restrictDerivedExtClass q (E p)) =
         P.conormalExtClass G (δ p))
-    (s : Quotient (solutionSetoid ht c r)) :
+    (s : _root_.Quotient (solutionSetoid ht c r)) :
     (solutionsEquivDerivedExtFibre ht c r E q xi P hP δ e hcompat s).val =
       solutionClassToExtClass ht c r E s :=
   solutionsEquivExtFibre_apply ht c (restrictDerivedExtClass q)
@@ -217,16 +218,16 @@ theorem solutionsEquivDerivedExtFibre_apply
 /-- The fibre of `Ext¹_{𝒪_X}(𝖭𝖫_{X/S'}, 𝒢) ⟶ Ext¹_{𝒪_X}(Lf^*𝖭𝖫_{S/S'}, 𝒢)` over the image of `ξ`
 is nonempty as soon as a solution of **Stacks 08U7** exists. -/
 theorem nonempty_derivedExtFibre_of_nonempty
-    (E : Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
+    (E : _root_.Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
     (q : derivedPullbackNaiveCotangent f t ⟶ relativeNaiveCotangentObj (f ≫ t))
     (xi : extOneNaiveCotangent t (baseIdealOnReduction t))
     (P : NaiveCotangentTwoTerm
       (DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0))
     (hP : P.obj = derivedPullbackNaiveCotangent f t)
-    (δ : Quotient r → (P.conormal ⟶ G))
-    (e : ∀ p : Quotient r, SolutionInClass ht c r p ≃
+    (δ : _root_.Quotient r → (P.conormal ⟶ G))
+    (e : ∀ p : _root_.Quotient r, SolutionInClass ht c r p ≃
       {θ : P.base ⟶ G // P.d ≫ θ = δ p})
-    (hcompat : ∀ p : Quotient r, eqToHom hP ≫
+    (hcompat : ∀ p : _root_.Quotient r, eqToHom hP ≫
       (pullbackExtClass f t c xi - restrictDerivedExtClass q (E p)) =
         P.conormalExtClass G (δ p))
     (hne : Nonempty (DeformationSolution t ht f G c)) :
@@ -241,3 +242,4 @@ end Classes
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

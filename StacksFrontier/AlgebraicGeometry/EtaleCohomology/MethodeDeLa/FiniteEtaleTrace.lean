@@ -89,11 +89,11 @@ variable {S Y : Scheme.{u}} (g : Y ⟶ S) [Etale g]
 /-- The base change `U ×_S Y` of an object `U` of the small étale site of `S`, viewed over `S`
 through `Y`: the object whose sections are those of `g_* g⁻¹ G` over `U`. -/
 abbrev baseChangeCompose (U : S.Etale) : S.Etale :=
-  (Scheme.Etale.smallEtaleCompose g).obj ((smallEtaleBaseChange g).obj U)
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose g).obj ((smallEtaleBaseChange g).obj U)
 
 /-- The projection `U ×_S Y ⟶ U`, the counit of composition with `g` against base change. -/
 abbrev baseChangeComposeπ (U : S.Etale) : baseChangeCompose g U ⟶ U :=
-  (Scheme.Etale.smallEtaleComposeBaseChangeAdj g).counit.app U
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj g).counit.app U
 
 /-- On underlying schemes, the projection `U ×_S Y ⟶ U` is the first projection of the pullback. -/
 lemma baseChangeComposeπ_left (U : S.Etale) :
@@ -154,7 +154,7 @@ is the sheet section of `k ≫ σ`, followed by the base change of `k`. -/
 lemma comp_sheetSection {U W : S.Etale} (k : W ⟶ U) {q : U.left ⟶ S}
     (h : Stacks.Etale.IsSplitOver g q) (hq : U.hom = q) (hq' : W.hom = k.left ≫ q) (i : h.I) :
     k ≫ sheetSection g U h hq i = sheetSection g W (h.comp k.left) hq' i ≫
-      (Scheme.Etale.smallEtaleCompose g).map ((smallEtaleBaseChange g).map k) :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose g).map ((smallEtaleBaseChange g).map k) :=
   MorphismProperty.Over.Hom.ext (comp_lift_id g k.left U.hom W.hom (MorphismProperty.Over.w k)
     (h.sheet i) ((h.sheet_comp i).trans hq.symm))
 
@@ -267,7 +267,7 @@ trace over `W` (for any sheet data over `W`) is taking the trace over `U` and re
 theorem map_splitTrace {U W : S.Etale} (k : W ⟶ U) {q : U.left ⟶ S}
     (h : Stacks.Etale.IsSplitOver g q) (hq : U.hom = q) {q' : W.left ⟶ S}
     (h' : Stacks.Etale.IsSplitOver g q') (hq' : W.hom = q') :
-    G.obj.map ((Scheme.Etale.smallEtaleCompose g).map ((smallEtaleBaseChange g).map k)).op ≫
+    G.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose g).map ((smallEtaleBaseChange g).map k)).op ≫
         splitTrace g G W h' hq' = splitTrace g G U h hq ≫ G.obj.map k.op := by
   have hW : W.hom = k.left ≫ q := by rw [← hq, MorphismProperty.Over.w k]
   rw [← splitTrace_eq g G W (h.comp k.left) hW h' hq']

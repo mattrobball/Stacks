@@ -37,51 +37,53 @@ That a quasi-projective morphism is of finite type is part of the definition of
 * [Stacks Project, Tag 01VI](https://stacks.math.columbia.edu/tag/01VI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- Being locally of finite type is Zariski-local at the target. -/
 private theorem zariskiLocalAtTarget_locallyOfFiniteType :
-    IsZariskiLocalAtTarget @LocallyOfFiniteType :=
-  HasRingHomProperty.instIsZariskiLocalAtTarget @LocallyOfFiniteType
+    AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.LocallyOfFiniteType :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget @AlgebraicGeometry.LocallyOfFiniteType
 
 /-- Quasi-compactness is Zariski-local at the target. -/
 private theorem zariskiLocalAtTarget_quasiCompact :
-    IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-    instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
 
 namespace IsHQuasiProjective
 
 /-- An H-quasi-projective morphism is a quasi-compact immersion followed by a proper morphism. -/
 private theorem exists_immersion_comp_isProper (hf : IsHQuasiProjective f) :
-    ∃ (Y : Scheme.{u}) (i : X ⟶ Y) (p : Y ⟶ S),
-      IsImmersion i ∧ QuasiCompact i ∧ IsProper p ∧ f = i ≫ p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (i : X ⟶ Y) (p : Y ⟶ S),
+      AlgebraicGeometry.IsImmersion i ∧ AlgebraicGeometry.QuasiCompact i ∧ AlgebraicGeometry.IsProper p ∧ f = i ≫ p := by
   obtain ⟨n, i, hi, hqc, hif⟩ := hf
   exact ⟨_, i, _, hi, hqc, isProper_projectiveSpaceOver n S, hif.symm⟩
 
 /-- An H-quasi-projective morphism of schemes is locally of finite type. -/
 @[stacks 01VX "finite_type"]
-theorem locallyOfFiniteType (hf : IsHQuasiProjective f) : LocallyOfFiniteType f := by
+theorem locallyOfFiniteType (hf : IsHQuasiProjective f) : AlgebraicGeometry.LocallyOfFiniteType f := by
   obtain ⟨Y, i, p, hi, hqc, hp, rfl⟩ := exists_immersion_comp_isProper hf
   infer_instance
 
 /-- An H-quasi-projective morphism of schemes is quasi-compact. -/
 @[stacks 01VX "finite_type"]
-theorem quasiCompact (hf : IsHQuasiProjective f) : QuasiCompact f := by
+theorem quasiCompact (hf : IsHQuasiProjective f) : AlgebraicGeometry.QuasiCompact f := by
   obtain ⟨Y, i, p, hi, hqc, hp, rfl⟩ := exists_immersion_comp_isProper hf
   infer_instance
 
 /-- An H-quasi-projective morphism of schemes is separated. -/
 @[stacks 01VX "separated"]
-theorem isSeparated (hf : IsHQuasiProjective f) : IsSeparated f := by
+theorem isSeparated (hf : IsHQuasiProjective f) : AlgebraicGeometry.IsSeparated f := by
   obtain ⟨Y, i, p, hi, hqc, hp, rfl⟩ := exists_immersion_comp_isProper hf
   infer_instance
 
@@ -91,7 +93,7 @@ namespace IsQuasiProjective
 
 /-- A quasi-projective morphism of schemes is separated. -/
 @[stacks 01VX "separated", ega "II 4.6.3" "special case"]
-theorem isSeparated (hf : IsQuasiProjective f) : IsSeparated f := by
+theorem isSeparated (hf : IsQuasiProjective f) : AlgebraicGeometry.IsSeparated f := by
   obtain ⟨-, L, hL, hL'⟩ := hf
   exact Scheme.Modules.IsRelativelyAmple.isSeparated hL'
 
@@ -101,25 +103,25 @@ namespace IsLocallyQuasiProjective
 
 /-- A locally quasi-projective morphism of schemes is locally of finite type. -/
 @[stacks 01VX "finite_type"]
-theorem locallyOfFiniteType (hf : IsLocallyQuasiProjective f) : LocallyOfFiniteType f := by
+theorem locallyOfFiniteType (hf : IsLocallyQuasiProjective f) : AlgebraicGeometry.LocallyOfFiniteType f := by
   obtain ⟨𝒰, h⟩ := hf
   have := zariskiLocalAtTarget_locallyOfFiniteType
-  exact (IsZariskiLocalAtTarget.iff_of_openCover (P := @LocallyOfFiniteType) 𝒰).mpr
+  exact (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType) 𝒰).mpr
     fun i => (h i).locallyOfFiniteType
 
 /-- A locally quasi-projective morphism of schemes is quasi-compact. -/
 @[stacks 01VX "finite_type"]
-theorem quasiCompact (hf : IsLocallyQuasiProjective f) : QuasiCompact f := by
+theorem quasiCompact (hf : IsLocallyQuasiProjective f) : AlgebraicGeometry.QuasiCompact f := by
   obtain ⟨𝒰, h⟩ := hf
   have := zariskiLocalAtTarget_quasiCompact
-  exact (IsZariskiLocalAtTarget.iff_of_openCover (P := @QuasiCompact) 𝒰).mpr
+  exact (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := @AlgebraicGeometry.QuasiCompact) 𝒰).mpr
     fun i => (h i).quasiCompact
 
 /-- A locally quasi-projective morphism of schemes is separated. -/
 @[stacks 01VX "separated"]
-theorem isSeparated (hf : IsLocallyQuasiProjective f) : IsSeparated f := by
+theorem isSeparated (hf : IsLocallyQuasiProjective f) : AlgebraicGeometry.IsSeparated f := by
   obtain ⟨𝒰, h⟩ := hf
-  exact (IsZariskiLocalAtTarget.iff_of_openCover (P := @IsSeparated) 𝒰).mpr
+  exact (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := @AlgebraicGeometry.IsSeparated) 𝒰).mpr
     fun i => (h i).isSeparated
 
 end IsLocallyQuasiProjective
@@ -127,3 +129,4 @@ end IsLocallyQuasiProjective
 end AlgebraicGeometry
 
 end
+end Stacks

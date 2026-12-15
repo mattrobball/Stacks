@@ -95,7 +95,7 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 namespace SmallEtale
 
@@ -103,27 +103,27 @@ namespace SmallEtale
 pairwise pullbacks: it is fully faithful, and it preserves pairwise pullbacks because
 `CategoryTheory.Over.forget` reflects them and the composite with it is the canonical functor to
 all schemes. -/
-public noncomputable instance createsLimitsOfShape_toOver :
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.SmallEtale.createsLimitsOfShape_toOver :
     CreatesLimitsOfShape WalkingCospan
-      (inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) := by
+      (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) := by
   have : PreservesLimitsOfShape WalkingCospan
-      ((inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) ⋙ Over.forget S) :=
-    inferInstanceAs (PreservesLimitsOfShape WalkingCospan (toScheme B S hS))
+      ((Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) ⋙ Over.forget S) :=
+    inferInstanceAs (PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS))
   have : PreservesLimitsOfShape WalkingCospan
-      (inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) :=
     preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget S)
   exact ⟨fun {_} => createsLimitOfFullyFaithfulOfPreserves⟩
 
 /-- The covering families of the small étale site of `S` are fpqc covering families of the
 schemes over `S`, in the form the continuity criterion asks for. -/
-public theorem precoverage_le_comap_toOver :
-    precoverage B S hS ≤
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.precoverage_le_comap_toOver :
+    Stacks.AlgebraicGeometry.SmallEtale.precoverage B S hS ≤
       (Scheme.fpqcTopology.{u}.over S).toPrecoverage.comap
-        (inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) := by
+        (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) := by
   intro X R hR
   rw [Precoverage.mem_comap_iff, GrothendieckTopology.mem_toPrecoverage_iff,
     Sieve.generate_map_eq_functorPushforward]
-  exact functorPushforward_toOver_mem B S hS hR
+  exact Stacks.AlgebraicGeometry.SmallEtale.functorPushforward_toOver_mem B S hS hR
 
 /-- **The site half of Tag 03O4 for the small étale site.** The canonical functor from the small
 étale site of `S` to the schemes over `S` is continuous for the fpqc topology.
@@ -131,30 +131,30 @@ public theorem precoverage_le_comap_toOver :
 Stated in the unfolded spelling of `AlgebraicGeometry.SmallEtale.toOver`, which is the spelling
 instance synthesis can use; see `AlgebraicGeometry.SmallEtale.isContinuous_toOver'` for the
 abbreviated one. -/
-public instance isContinuous_toOver :
-    (inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (topology B S hS) (Scheme.fpqcTopology.{u}.over S) :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_toOver :
+    (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion).IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Scheme.fpqcTopology.{u}.over S) :=
   Stacks.Sites.isContinuous_toGrothendieck_of_precoverage_le _ _ _
-    (precoverage_le_comap_toOver B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.precoverage_le_comap_toOver B S hS)
 
 /-- `AlgebraicGeometry.SmallEtale.isContinuous_toOver` at the abbreviated spelling of the
 functor.  Both are needed as instances: the two are `rfl`-equal, but instance synthesis at one
 spelling does not find the instance stated at the other, because the `CategoryTheory.Over.post`
 factor carries its base object implicitly. -/
-public instance isContinuous_toOver' :
-    (toOver B S hS).IsContinuous (topology B S hS) (Scheme.fpqcTopology.{u}.over S) :=
-  isContinuous_toOver B S hS
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_toOver' :
+    (Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS).IsContinuous (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Scheme.fpqcTopology.{u}.over S) :=
+  Stacks.AlgebraicGeometry.SmallEtale.isContinuous_toOver B S hS
 
 end SmallEtale
 
 /-- **Stacks 03O4.** Restriction of an fpqc sheaf to a chosen small étale site is a sheaf. -/
 @[stacks 03O4 "chosen small étale sheaves"]
-public theorem isSheaf_chosenSmallEtale_of_isSheaf_fpqc
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_chosenSmallEtale_of_isSheaf_fpqc
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
-    Presheaf.IsSheaf (SmallEtale.topology B S hS)
-      ((SmallEtale.inclusion B S hS ⋙
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙
         Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
   Functor.op_comp_isSheaf_of_isSheaf _ _ _ _ hF
 

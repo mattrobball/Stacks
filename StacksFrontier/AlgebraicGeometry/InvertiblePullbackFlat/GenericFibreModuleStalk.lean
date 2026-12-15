@@ -101,11 +101,12 @@ existential forms are kept, and are now one-line consequences, so their consumer
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace RingedSpaceModuleAdjunction Stacks.RingedSpace
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -134,10 +135,11 @@ theorem TensorProduct.lidOfBijectiveAlgebraMap_one_tmul
 end TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A surjective morphism of irreducible schemes carries the generic point of the source to the
 generic point of the target: the image of a dense singleton is dense. -/
-theorem base_genericPoint_eq_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem base_genericPoint_eq_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IrreducibleSpace X] [IrreducibleSpace Y] (hsurj : Function.Surjective f.base) :
     f.base (genericPoint X) = genericPoint Y := by
   refine IsGenericPoint.eq ?_ (genericPoint_spec Y)
@@ -147,7 +149,7 @@ theorem base_genericPoint_eq_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The generic fibre of a surjective morphism of irreducible schemes contains the generic
 point of the source. This is why a germ at the generic point of `X` may be read off the generic
 fibre. -/
-theorem genericPoint_mem_range_fiberι_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem genericPoint_mem_range_fiberι_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IrreducibleSpace X] [IrreducibleSpace Y] (hsurj : Function.Surjective f.base) :
     genericPoint X ∈ Set.range (f.fiberι (genericPoint Y)).base := by
   rw [f.range_fiberι (genericPoint Y)]
@@ -157,7 +159,7 @@ theorem genericPoint_mem_range_fiberι_genericPoint {X Y : Scheme.{u}} (f : X �
 bijective at every point of a fibre over a point whose local ring is a field.**
 `AlgebraicGeometry.bijective_stalkMap_fiberι` is the same statement at the point presented as
 `f.asFiber x`; this is the form a consumer holding a point of `f.fiber y` can apply. -/
-theorem bijective_stalkMap_fiberι_of_mem {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem bijective_stalkMap_fiberι_of_mem {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥) (x₀ : f.fiber y) :
     Function.Bijective ((f.fiberι y).stalkMap x₀).hom := by
   obtain ⟨x, hx₀⟩ : ∃ x : X, (f.fiberι y).base x₀ = x := ⟨_, rfl⟩
@@ -187,7 +189,7 @@ Both laws are stated about **one** isomorphism because the consumer needs both: 
 is what carries a *generator* across, which an additive bijection alone cannot do, and the germ
 law is what says *which* element the generator is. Two separate existential statements cannot be
 combined. -/
-theorem exists_addEquiv_germ_smul_stalk_pullback_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem exists_addEquiv_germ_smul_stalk_pullback_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y) :
     ∃ e : grpStalk (f.fiber y).toRingedSpace
@@ -232,7 +234,7 @@ generator it produces downstairs is not a function of the element upstairs and t
 at two points of the fibre give two unrelated witnesses. Fixing one choice makes it a function,
 which is what the later paragraphs of Stacks Tag 0BD7 need: the germ of a *single* section must
 generate at *every* point of the generic fibre. -/
-noncomputable def stalkPullbackFiberιAddEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+noncomputable def stalkPullbackFiberιAddEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y) :
     grpStalk (f.fiber y).toRingedSpace
@@ -242,7 +244,7 @@ noncomputable def stalkPullbackFiberιAddEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 /-- `AlgebraicGeometry.stalkPullbackFiberιAddEquiv` carries the germ of the restriction of a
 section `s` of `ℒ` to the germ of `s`. -/
-theorem stalkPullbackFiberιAddEquiv_grpGerm {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem stalkPullbackFiberιAddEquiv_grpGerm {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (V : Opens X) (hx : ((f.fiberι y).toLRSHom.toShHom).hom.base x₀ ∈ V)
@@ -257,7 +259,7 @@ theorem stalkPullbackFiberιAddEquiv_grpGerm {X Y : Scheme.{u}} (f : X ⟶ Y) {y
 
 /-- `AlgebraicGeometry.stalkPullbackFiberιAddEquiv` is semilinear along the stalk map of the
 fibre inclusion. -/
-theorem stalkPullbackFiberιAddEquiv_stalkMap_smul {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem stalkPullbackFiberιAddEquiv_stalkMap_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (c : ringStalk X.toRingedSpace (((f.fiberι y).toLRSHom.toShHom).hom.base x₀))
@@ -275,7 +277,7 @@ isomorphism carrying the germ of a restricted section to the germ of that sectio
 
 The germ law alone, from
 `AlgebraicGeometry.exists_addEquiv_germ_smul_stalk_pullback_fiberι`. -/
-theorem exists_addEquiv_stalk_pullback_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem exists_addEquiv_stalk_pullback_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y) :
     ∃ e : grpStalk (f.fiber y).toRingedSpace
@@ -293,8 +295,8 @@ theorem exists_addEquiv_stalk_pullback_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) 
 source.** The case of `AlgebraicGeometry.exists_addEquiv_stalk_pullback_fiberι` that the first
 paragraph of Stacks Tag 0BD7 uses: over the generic point of an integral target the hypothesis
 on the local ring is automatic, the local ring there being the function field. -/
-theorem exists_addEquiv_stalk_pullback_fiberι_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral Y] (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
+theorem exists_addEquiv_stalk_pullback_fiberι_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral Y] (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
     (x₀ : f.fiber (genericPoint Y)) :
     ∃ e : grpStalk (f.fiber (genericPoint Y)).toRingedSpace
         ((pullbackFunctor (f.fiberι (genericPoint Y)).toLRSHom.toShHom).obj L).val x₀ ≃+
@@ -324,7 +326,7 @@ shape that fires — but only the former finds the module structure on the tenso
 
 The scalar law alone, from
 `AlgebraicGeometry.exists_addEquiv_germ_smul_stalk_pullback_fiberι`. -/
-theorem exists_addEquiv_smul_stalk_pullback_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem exists_addEquiv_smul_stalk_pullback_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y) :
     ∃ e : grpStalk (f.fiber y).toRingedSpace
@@ -349,7 +351,7 @@ Both the bijection and its scalar law are needed: the bijection carries the gene
 onto everything, and the scalar law together with *surjectivity of the stalk map* — which is
 part of `AlgebraicGeometry.bijective_stalkMap_fiberι_of_mem` — turns each coefficient upstairs
 into a coefficient downstairs. -/
-theorem span_eq_top_grpStalk_of_addEquiv_smul {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem span_eq_top_grpStalk_of_addEquiv_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (e : grpStalk (f.fiber y).toRingedSpace
@@ -378,7 +380,7 @@ theorem span_eq_top_grpStalk_of_addEquiv_smul {X Y : Scheme.{u}} (f : X ⟶ Y) {
 generator of the fibre stalk is carried to a generator of `ℒ`'s stalk by
 `AlgebraicGeometry.stalkPullbackFiberιAddEquiv`. This is the `∀`-form of the statement, with the
 generator named. -/
-theorem span_eq_top_grpStalk_stalkPullbackFiberιAddEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem span_eq_top_grpStalk_stalkPullbackFiberιAddEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (v : grpStalk (f.fiber y).toRingedSpace
@@ -396,7 +398,7 @@ section `s` of `ℒ` to the fibre generates the fibre stalk, then the germ of `s
 
 This is what the later paragraphs of Stacks Tag 0BD7 ask for: the obligation is about the germ
 of the *given* meromorphic section, and no existential generator can discharge it. -/
-theorem span_eq_top_grpGerm_of_span_eq_top_grpGerm_pullbackUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem span_eq_top_grpGerm_of_span_eq_top_grpGerm_pullbackUnit {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {y : Y} (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (V : Opens X) (hx : ((f.fiberι y).toLRSHom.toShHom).hom.base x₀ ∈ V)
@@ -416,7 +418,7 @@ theorem span_eq_top_grpGerm_of_span_eq_top_grpGerm_pullbackUnit {X Y : Scheme.{u
 /-- **A generator on the fibre is a generator on the source.** The existential form of
 `AlgebraicGeometry.span_eq_top_grpStalk_stalkPullbackFiberιAddEquiv`, which is what an earlier
 consumer asks for. -/
-theorem exists_span_eq_top_stalk_pullback_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem exists_span_eq_top_stalk_pullback_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk y) = ⊥)
     (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace)) (x₀ : f.fiber y)
     (v : grpStalk (f.fiber y).toRingedSpace
@@ -432,8 +434,8 @@ a morphism to an integral scheme the hypothesis on the local ring is automatic, 
 at the generic point being the function field. This is the step of the first paragraph of Stacks
 Tag 0BD7 that reads a trivialization on the generic fibre as a generator of `ℒ` at the generic
 point. -/
-theorem exists_span_eq_top_stalk_pullback_fiberι_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral Y] (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
+theorem exists_span_eq_top_stalk_pullback_fiberι_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral Y] (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
     (x₀ : f.fiber (genericPoint Y))
     (v : grpStalk (f.fiber (genericPoint Y)).toRingedSpace
       ((pullbackFunctor (f.fiberι (genericPoint Y)).toLRSHom.toShHom).obj L).val x₀)
@@ -447,3 +449,4 @@ theorem exists_span_eq_top_stalk_pullback_fiberι_genericPoint {X Y : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

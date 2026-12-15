@@ -54,7 +54,7 @@ All objects are bounded below with torsion underlying cohomology sheaves (the ca
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,7 +105,7 @@ theorem torsionCohomologyProperty_etaleModuleForgetDerived_of_finite [Finite Λ]
     Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, 0} Λ X).obj E) := fun i ↦
   Stacks.Torsion.torsionSheafProperty_of_iso X.smallEtaleTopology
-    (((etaleModuleForgetAb.{u, 0} Λ X).mapDerivedCategoryHomologyIso i).app E).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleForgetAb.{u, 0} Λ X) i)).app E).symm
     (torsionSheafProperty_etaleModuleForget_of_finite Λ _)
 
 /-- **Stacks 0DDE for sheaves of modules over a finite ring.** Let `Λ` be a finite ring,
@@ -135,7 +135,7 @@ variable {X Y Z : Scheme.{u}}
 below and whose underlying complex of abelian sheaves has torsion cohomology sheaves,
 `Rf_!^{(1)} K ≅ Rf_!^{(2)} K`, through the compactification dominating both. -/
 def derivedLowerShriekUnboundedIndependenceIso {f : X ⟶ Y} [QuasiCompact f]
-    (j₁ j₂ : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (n : ℤ) [K.IsGE n]
     (hK : Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, 0} Λ X).obj K)) :
@@ -150,8 +150,8 @@ compactifications `j_f`, `j_g` and `j_{g ∘ f}` of `f`, `g` and `g ∘ f`. For 
 torsion cohomology sheaves, `Rg_! (Rf_! K) ≅ R(g ∘ f)_! K`, the three functors computed through
 `j_g`, `j_f` and `j_{g ∘ f}`. -/
 def derivedLowerShriekUnboundedCompositionIso {f : X ⟶ Y} {g : Y ⟶ Z} [QuasiCompact f]
-    [QuasiCompact g] (jg : CompactificationOf (Over.mk g)) (jf : CompactificationOf (Over.mk f))
-    (jgf : CompactificationOf (Over.mk (f ≫ g))) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    [QuasiCompact g] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jgf : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (n : ℤ) [K.IsGE n]
     (hK : Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, 0} Λ X).obj K)) :
@@ -174,7 +174,7 @@ abelian sheaves has torsion cohomology sheaves, the base change map
 `g⁻¹ Rf_! K ⟶ Rf'_! (g')⁻¹ K` is an isomorphism. -/
 theorem isIso_derivedLowerShriekRingUnboundedBaseChange_app {X' Y' : Scheme.{u}} {f : X ⟶ Y}
     {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) (n : ℤ) [K.IsGE n]
     (hK : Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, 0} Λ X).obj K)) :

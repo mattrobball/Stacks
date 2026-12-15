@@ -116,9 +116,10 @@ and is applied once, in `Deformation.Examples.residueConormalIsoUnit`.
 * [Stacks Project, Tag 0473](https://stacks.math.columbia.edu/tag/0473)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -299,10 +300,10 @@ def idealSheafIsoOfKerIsoTop
     (M : SheafOfModules.{u} (structureSheafRing Y))
     (E : ModuleCat.of (Y.presheaf.obj (op ⊤))
           (RingHom.ker ((structureSheafHom t).hom.app (op ⊤)).hom) ≅
-        (SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)).obj M) :
+        (_root_.SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)).obj M) :
     Stacks.ClosedImmersion.idealSheaf t ≅ M := by
   let f := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom t)
-  let F := SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)
+  let F := _root_.SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)
   letI : F.PreservesZeroMorphisms := ⟨fun _ _ ↦ rfl⟩
   let κ : F.obj (kernel f) ≅ kernel (F.map f) := asIso (kernelComparison f F)
   exact moduleIsoOfTop (κ ≪≫ ModuleCat.kernelIsoKer (F.map f) ≪≫ E)
@@ -321,7 +322,7 @@ def idealSheafIsoPushforwardUnitOfCoordinate
     (hker : ∀ x, ((structureSheafHom t).hom.app (op ⊤)).hom x = 0 ↔ (c x).fst = 0) :
     Stacks.ClosedImmersion.idealSheaf t ≅
       (modulePushforward t).obj (SheafOfModules.unit (structureSheafRing X)) :=
-  let q : Y.presheaf.obj (op ⊤) →+* X.presheaf.obj (op ((opensMap t).obj ⊤)) :=
+  let q : Y.presheaf.obj (op ⊤) →+* X.presheaf.obj (op ((RingedSpaceModuleAdjunction.opensMap t).obj ⊤)) :=
     (t.hom.c.app (op ⊤)).hom
   letI := q.toAlgebra
   idealSheafIsoOfKerIsoTop t _
@@ -564,3 +565,4 @@ def dualNumbersDeformationConormalIsoUnit
 end Deformation.Examples
 
 end
+end Stacks

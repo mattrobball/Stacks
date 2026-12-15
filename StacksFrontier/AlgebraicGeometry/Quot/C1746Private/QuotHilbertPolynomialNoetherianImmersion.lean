@@ -48,9 +48,9 @@ immersion `X' ⟶ ℙⁿ_W` by Stacks 0DP4), and `Quot^{P}_{F/U/W}` is an open s
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
-attribute [local instance] AlgebraicGeometry.Space.QuotSituation.isInvertible_projectiveTwist
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
+attribute [local instance] Stacks.AlgebraicGeometry.Space.QuotSituation.isInvertible_projectiveTwist
 
 @[expose] public noncomputable section
 
@@ -60,13 +60,13 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-open ProjectiveQuot ProjectiveQuotOverSpace QuotSituation
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace _root_.Stacks.AlgebraicGeometry.Space.QuotSituation
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
 local notation "ℤS" => B.contains_integerBase
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- **Stacks 0G41 on the algebraic spaces of schemes.** Let `j : U ⟶ X` be a morphism of the site
 whose morphism of schemes is a quasi-compact open immersion into a quasi-compact and
@@ -74,76 +74,76 @@ quasi-separated scheme. A quasi-coherent module `F` of finite type on `h_U` is `
 quasi-coherent module `G` of finite type on `h_X`. The extension is made on the Zariski readings
 (Stacks 03DX), where it is
 `AlgebraicGeometry.exists_finiteType_pullback_iso_of_isOpenImmersion`. -/
-theorem exists_finiteType_modulePullback_iso_of_isOpenImmersion
-    {U X : BigFppfOver B integerBase ℤS} (j : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_finiteType_modulePullback_iso_of_isOpenImmersion
+    {U X : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS} (j : U ⟶ X)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map j)] [QuasiCompact ((𝒯).map j)]
     [CompactSpace ((𝒯).obj X)] [QuasiSeparatedSpace ((𝒯).obj X)]
-    (F : Modules.{u, u} B integerBase ℤS (yoneda.obj U)
-      (isAlgebraicSpace_yoneda B integerBase ℤS U))
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
-    ∃ (G : Modules.{u, u} B integerBase ℤS (yoneda.obj X)
-        (isAlgebraicSpace_yoneda B integerBase ℤS X))
-      (_ : G.IsQuasicoherentOnSite) (_ : SheafOfModules.IsFiniteTypeOnSite G),
-      Nonempty ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS j)).obj G ≅
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase ℤS U))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hFft : Stacks.SheafOfModules.IsFiniteTypeOnSite F) :
+    ∃ (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS (yoneda.obj X)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase ℤS X))
+      (_ : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (_ : Stacks.SheafOfModules.IsFiniteTypeOnSite G),
+      Nonempty ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j)).obj G ≅
         F) := by
-  let N : ((𝒯).obj U).Modules := restrictToChartScheme B integerBase ℤS (yoneda.obj U)
-    (isAlgebraicSpace_yoneda B integerBase ℤS U) F (idEtaleChart B integerBase ℤS U)
+  let N : ((𝒯).obj U).Modules := Stacks.AlgebraicGeometry.Space.restrictToChartScheme B Stacks.AlgebraicGeometry.integerBase ℤS (yoneda.obj U)
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase ℤS U) F (Stacks.AlgebraicGeometry.Space.idEtaleChart B Stacks.AlgebraicGeometry.integerBase ℤS U)
   have : N.IsQuasicoherent :=
-    isQuasicoherent_restrictToChartScheme B integerBase ℤS (schemeSpace U) F hF
-      (idEtaleChart B integerBase ℤS U)
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpace U) F hF
+      (Stacks.AlgebraicGeometry.Space.idEtaleChart B Stacks.AlgebraicGeometry.integerBase ℤS U)
   have : N.IsFiniteType := Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso
-    (restrictToChartIsoRestrictToChartScheme B integerBase ℤS (G := F)
-      (U := idEtaleChart B integerBase ℤS U))
-    (isFiniteType_restrictToChart B integerBase ℤS (schemeSpace U) F hF hFft
-      (idEtaleChart B integerBase ℤS U))
+    (Stacks.AlgebraicGeometry.Space.restrictToChartIsoRestrictToChartScheme B Stacks.AlgebraicGeometry.integerBase ℤS (G := F)
+      (U := Stacks.AlgebraicGeometry.Space.idEtaleChart B Stacks.AlgebraicGeometry.integerBase ℤS U))
+    (Stacks.AlgebraicGeometry.Space.isFiniteType_restrictToChart B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpace U) F hF hFft
+      (Stacks.AlgebraicGeometry.Space.idEtaleChart B Stacks.AlgebraicGeometry.integerBase ℤS U))
   obtain ⟨G₀, hG₀qc, hG₀ft, ⟨e₀⟩⟩ :=
-    _root_.AlgebraicGeometry.exists_finiteType_pullback_iso_of_isOpenImmersion ((𝒯).map j) N
+    Stacks.AlgebraicGeometry.exists_finiteType_pullback_iso_of_isOpenImmersion ((𝒯).map j) N
   let G := (associatedSpaceModule X).obj G₀
-  have hGqc : G.IsQuasicoherentOnSite :=
-    ((representedQuasicoherentSchemeEquivalence B integerBase ℤS X).functor.obj
+  have hGqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B Stacks.AlgebraicGeometry.integerBase ℤS X).functor.obj
       ⟨G₀, hG₀qc⟩).property
-  have hGft : SheafOfModules.IsFiniteTypeOnSite G :=
-    isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B integerBase ℤS X G₀ hG₀qc hG₀ft
-  have hjG : ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS j)).obj
-      G).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B integerBase ℤS
-      (representedSpaceMap B integerBase ℤS j) G hGqc
+  have hGft : Stacks.SheafOfModules.IsFiniteTypeOnSite G :=
+    Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B Stacks.AlgebraicGeometry.integerBase ℤS X G₀ hG₀qc hG₀ft
+  have hjG : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j)).obj
+      G)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B Stacks.AlgebraicGeometry.integerBase ℤS
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j) G hGqc
   have := isIso_zariskiAdjunction_unit_app X G₀ hG₀qc
   refine ⟨G, hGqc, hGft, ⟨?_⟩⟩
-  let e₁ : (modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS j)).obj G ≅
-      (associatedSpaceModule U).obj (representedZariskiModule B integerBase ℤS U
-        ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS j)).obj G)) :=
+  let e₁ : (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j)).obj G ≅
+      (associatedSpaceModule U).obj (Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase ℤS U
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j)).obj G)) :=
     (associatedSpaceModuleReadingIso U _ hjG).symm
-  let e₂ : representedZariskiModule B integerBase ℤS U
-        ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS j)).obj G) ≅
-      (Scheme.Modules.pullback ((𝒯).map j)).obj (representedZariskiModule B integerBase ℤS X G) :=
-    (representedZariskiModulePullbackIso B integerBase ℤS j
+  let e₂ : Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase ℤS U
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase ℤS j)).obj G) ≅
+      (Scheme.Modules.pullback ((𝒯).map j)).obj (Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase ℤS X G) :=
+    (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B Stacks.AlgebraicGeometry.integerBase ℤS j
       (Functor.relativelyRepresentable.map yoneda j) G hGqc).symm
-  let e₃ : representedZariskiModule B integerBase ℤS X G ≅ G₀ :=
+  let e₃ : Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase ℤS X G ≅ G₀ :=
     (asIso ((zariskiAdjunction B X).unit.app G₀)).symm
-  let e₄ : N ≅ representedZariskiModule B integerBase ℤS U F :=
-    restrictToChartSchemeIdEtaleChartIso B integerBase ℤS U F
+  let e₄ : N ≅ Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase ℤS U F :=
+    Stacks.AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartIso B Stacks.AlgebraicGeometry.integerBase ℤS U F
   exact e₁ ≪≫ (associatedSpaceModule U).mapIso
       (e₂ ≪≫ (Scheme.Modules.pullback ((𝒯).map j)).mapIso e₃ ≪≫ e₀ ≪≫ e₄) ≪≫
     associatedSpaceModuleReadingIso U F hF
 
 /-- Pushing a quasi-coherent module of finite type forward along a closed immersion into
 `ℙⁿ_W`, read in the product `ℙⁿ × W`, gives a module of finite type. -/
-private theorem isFiniteTypeOnSite_modulePushforward_comp_projectiveSiteProductIso {n : ℕ}
-    {W X : BigFppfOver B integerBase ℤS} (c : X ⟶ projectiveSite B n W)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePushforward_comp_projectiveSiteProductIso {n : ℕ}
+    {W X : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS} (c : X ⟶ projectiveSite B n W)
     [_root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map c)]
-    (G : Modules.{u, u} B integerBase ℤS (yoneda.obj X)
-      (isAlgebraicSpace_yoneda B integerBase ℤS X))
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
-    SheafOfModules.IsFiniteTypeOnSite ((modulePushforward B integerBase ℤS
-      (schemeSpaceMap c ≫ (projectiveSiteProductIso n W).hom)).obj G) :=
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS (yoneda.obj X)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase ℤS X))
+    (hGqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hGft : Stacks.SheafOfModules.IsFiniteTypeOnSite G) :
+    Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.Space.modulePushforward B Stacks.AlgebraicGeometry.integerBase ℤS
+      (Stacks.AlgebraicGeometry.schemeSpaceMap c ≫ (projectiveSiteProductIso n W).hom)).obj G) :=
   Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
-    ((modulePushforwardCompIso B integerBase ℤS (schemeSpaceMap c)
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap c)
       (projectiveSiteProductIso n W).hom).app G)
     (Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
-      ((modulePushforwardInvIsoModulePullback B integerBase ℤS
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardInvIsoModulePullback B Stacks.AlgebraicGeometry.integerBase ℤS
         (projectiveSiteProductIso n W).symm).app _).symm
-      (isFiniteTypeOnSite_modulePullback B integerBase ℤS (projectiveSiteProductIso n W).inv _
+      (Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (projectiveSiteProductIso n W).inv _
         (isFiniteTypeOnSite_modulePushforward_representedSpaceMap c G hGqc hGft)))
 
 namespace QuotSituation
@@ -153,14 +153,14 @@ Noetherian, `i : U ⟶ ℙⁿ_W` an immersion with `i` followed by the projectio
 quasi-coherent module of finite type on `h_U` and `P` a numerical polynomial. Then
 `Quot^{P, i^*𝒪(1)}_{F/U/W}` is represented by a scheme separated, locally of finite
 presentation and quasi-compact over `W`. -/
-theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_isNoetherian
-    (W U : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U ⟶ W) (i : U ⟶ projectiveSite B n W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.QuotSituation.isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_isNoetherian
+    (W U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS) (n : ℕ) (q : U ⟶ W) (i : U ⟶ projectiveSite B n W)
     (hW : IsAffine ((𝒯).obj W)) (hWn : _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj W))
     (hi : _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i))
     (hiq : i ≫ projectiveSiteStructure B n W = q)
-    (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
-    (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hq : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap q).hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpace U).obj (Stacks.AlgebraicGeometry.schemeSpace U).property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hFft : Stacks.SheafOfModules.IsFiniteTypeOnSite F)
     (P : ℤ → ℤ) (p : Polynomial ℚ) (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
     (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
       ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot (projectiveTwist i) P) := by
@@ -168,124 +168,124 @@ theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_isNoet
   let h : (𝒯).obj U ⟶ (𝒯).obj (projectiveSite B n W) := (𝒯).map i
   have : _root_.AlgebraicGeometry.IsImmersion h := hi
   have : _root_.AlgebraicGeometry.IsProper ((𝒯).map (projectiveSiteStructure B n W)) :=
-    isProper_projectiveSpaceOver n _
+    Stacks.AlgebraicGeometry.isProper_projectiveSpaceOver n _
   have : _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj (projectiveSite B n W)) :=
-    isNoetherian_of_locallyOfFiniteType ((𝒯).map (projectiveSiteStructure B n W))
+    Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType ((𝒯).map (projectiveSiteStructure B n W))
   have : TopologicalSpace.NoetherianSpace ((𝒯).obj U) := h.isEmbedding.isInducing.noetherianSpace
   have : _root_.AlgebraicGeometry.IsClosedImmersion h.imageι := inferInstance
   have : _root_.AlgebraicGeometry.LocallyOfFiniteType h.imageι := inferInstance
   have hX'mem : B.Contains h.image :=
-    contains_of_locallyOfFiniteType_of_quasiCompact B integerBase ℤS
+    Stacks.AlgebraicGeometry.Space.contains_of_locallyOfFiniteType_of_quasiCompact B Stacks.AlgebraicGeometry.integerBase ℤS
       (Y₀ := projectiveSite B n W) h.imageι
-  let X' : BigFppfOver B integerBase ℤS := CurveFamily.ofScheme (hZ := ℤS) h.image hX'mem
-  let c : X' ⟶ projectiveSite B n W := CurveFamily.homOfScheme h.imageι
-  let j : U ⟶ X' := CurveFamily.homOfScheme h.toImage
+  let X' : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS := Stacks.AlgebraicGeometry.CurveFamily.ofScheme (hZ := ℤS) h.image hX'mem
+  let c : X' ⟶ projectiveSite B n W := Stacks.AlgebraicGeometry.CurveFamily.homOfScheme h.imageι
+  let j : U ⟶ X' := Stacks.AlgebraicGeometry.CurveFamily.homOfScheme h.toImage
   have hjo : _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map j) :=
     inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion h.toImage)
   have hcc : _root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map c) :=
     inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion h.imageι)
   have : _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj X') :=
-    isNoetherian_of_locallyOfFiniteType ((𝒯).map c)
+    Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType ((𝒯).map c)
   have hjc : j ≫ c = i := (𝒯).map_injective ((Functor.map_comp _ _ _).trans h.toImage_imageι)
   -- the extension `G` of `F` to `X'` (Stacks 0G41)
   obtain ⟨G, hGqc, hGft, ⟨eG⟩⟩ :=
-    exists_finiteType_modulePullback_iso_of_isOpenImmersion j F hF hFft
+    Stacks.AlgebraicGeometry.Space.exists_finiteType_modulePullback_iso_of_isOpenImmersion j F hF hFft
   -- the open immersion `U ⟶ X'` over `W`, as a situation of Stacks 0DP3
   subst hiq
   let πW := projectiveSiteStructure B n W
-  have hcomp : schemeSpaceMap j ≫ schemeSpaceMap (c ≫ πW) = schemeSpaceMap (i ≫ πW) := by
-    rw [← AlgebraicGeometry.schemeSpaceMap_comp, ← Category.assoc, hjc]
+  have hcomp : Stacks.AlgebraicGeometry.schemeSpaceMap j ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW) = Stacks.AlgebraicGeometry.schemeSpaceMap (i ≫ πW) := by
+    rw [← Stacks.AlgebraicGeometry.schemeSpaceMap_comp, ← Category.assoc, hjc]
   have hsep : ∀ {T} (g : T ⟶ projectiveSite B n W)
       [_root_.AlgebraicGeometry.IsSeparated ((𝒯).map g)],
-      IsSeparated B integerBase ℤS (schemeSpaceMap (g ≫ πW)).hom := fun g =>
-    (isSeparated_yoneda_map_iff B integerBase ℤS (g ≫ πW)).2 (by
+      Stacks.AlgebraicGeometry.Space.IsSeparated B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap (g ≫ πW)).hom := fun g =>
+    (Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase ℤS (g ≫ πW)).2 (by
       rw [Functor.map_comp]
       infer_instance)
-  have hfpY : IsFinitePresentation B integerBase ℤS (schemeSpaceMap (c ≫ πW)).hom :=
-    isFinitePresentation_yoneda_map B integerBase ℤS (c ≫ πW) (by
+  have hfpY : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW)).hom :=
+    Stacks.AlgebraicGeometry.Space.isFinitePresentation_yoneda_map B Stacks.AlgebraicGeometry.integerBase ℤS (c ≫ πW) (by
       rw [Functor.map_comp]
       exact ⟨inferInstance, inferInstance, inferInstance⟩)
-  let O : QuotOpenSubspaceSituation B integerBase ℤS :=
-    { base := schemeSpace W
-      X := schemeSpace U
-      Y := schemeSpace X'
-      j := schemeSpaceMap j
-      structureX := schemeSpaceMap (i ≫ πW)
-      structureY := schemeSpaceMap (c ≫ πW)
+  let O : Stacks.AlgebraicGeometry.Space.QuotOpenSubspaceSituation B Stacks.AlgebraicGeometry.integerBase ℤS :=
+    { base := Stacks.AlgebraicGeometry.schemeSpace W
+      X := Stacks.AlgebraicGeometry.schemeSpace U
+      Y := Stacks.AlgebraicGeometry.schemeSpace X'
+      j := Stacks.AlgebraicGeometry.schemeSpaceMap j
+      structureX := Stacks.AlgebraicGeometry.schemeSpaceMap (i ≫ πW)
+      structureY := Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW)
       comp := hcomp
       G := G
       quasicoherent := hGqc
-      openImmersion := isOpenImmersion_yoneda_map B integerBase ℤS j hjo
+      openImmersion := Stacks.AlgebraicGeometry.Space.isOpenImmersion_yoneda_map B Stacks.AlgebraicGeometry.integerBase ℤS j hjo
       separatedX := hsep i
       separatedY := hsep c
       finitePresentationX := hq
       finitePresentationY := hfpY }
   -- `Quot^P_{G/X'/W}` is represented by a scheme proper over `W` (Stacks 0DPB, 0DP4)
   let κ := projectiveSiteProductIso n W
-  let π' : schemeSpace X' ⟶ productSpace n (schemeSpace W) := schemeSpaceMap c ≫ κ.hom
+  let π' : Stacks.AlgebraicGeometry.schemeSpace X' ⟶ productSpace n (Stacks.AlgebraicGeometry.schemeSpace W) := Stacks.AlgebraicGeometry.schemeSpaceMap c ≫ κ.hom
   have : IsIso κ.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).mapIso κ).hom)
-  have hπ' : IsClosedImmersion B integerBase ℤS π'.hom :=
-    isClosedImmersion_comp B integerBase ℤS (yoneda.map c) κ.hom.hom
-      ((presheaf_yoneda_map_iff B integerBase ℤS inferInstance c).2 hcc)
-      (isClosedImmersion_of_isIso B integerBase ℤS κ.hom.hom)
-  have hcompπ : π' ≫ productSnd n (schemeSpace W) = schemeSpaceMap (c ≫ πW) := by
-    change (schemeSpaceMap c ≫ κ.hom) ≫ productSnd n (schemeSpace W) = schemeSpaceMap (c ≫ πW)
+  have hπ' : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B Stacks.AlgebraicGeometry.integerBase ℤS π'.hom :=
+    Stacks.AlgebraicGeometry.Space.isClosedImmersion_comp B Stacks.AlgebraicGeometry.integerBase ℤS (yoneda.map c) κ.hom.hom
+      ((Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase ℤS inferInstance c).2 hcc)
+      (Stacks.AlgebraicGeometry.Space.isClosedImmersion_of_isIso B Stacks.AlgebraicGeometry.integerBase ℤS κ.hom.hom)
+  have hcompπ : π' ≫ productSnd n (Stacks.AlgebraicGeometry.schemeSpace W) = Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW) := by
+    change (Stacks.AlgebraicGeometry.schemeSpaceMap c ≫ κ.hom) ≫ productSnd n (Stacks.AlgebraicGeometry.schemeSpace W) = Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW)
     rw [Category.assoc, projectiveSiteProductIso_hom_productSnd,
-      AlgebraicGeometry.schemeSpaceMap_comp]
-  let PS : QuotPushforwardSituation B integerBase ℤS :=
-    { base := schemeSpace W
-      X := schemeSpace X'
-      Y := productSpace n (schemeSpace W)
+      Stacks.AlgebraicGeometry.schemeSpaceMap_comp]
+  let PS : Stacks.AlgebraicGeometry.Space.QuotPushforwardSituation B Stacks.AlgebraicGeometry.integerBase ℤS :=
+    { base := Stacks.AlgebraicGeometry.schemeSpace W
+      X := Stacks.AlgebraicGeometry.schemeSpace X'
+      Y := productSpace n (Stacks.AlgebraicGeometry.schemeSpace W)
       π := π'
-      structureX := schemeSpaceMap (c ≫ πW)
-      structureY := productSnd n (schemeSpace W)
+      structureX := Stacks.AlgebraicGeometry.schemeSpaceMap (c ≫ πW)
+      structureY := productSnd n (Stacks.AlgebraicGeometry.schemeSpace W)
       comp := hcompπ
       F := G
       quasicoherent := hGqc
-      affine := isAffineHom_of_isClosedImmersion B integerBase ℤS π'.hom hπ'
-      quasiFinite := isQuasiFinite_of_isFinite B integerBase ℤS π'.hom (schemeSpace X').property
-        (productSpace n (schemeSpace W)).property
-        (isFinite_of_isClosedImmersion B integerBase ℤS π'.hom hπ')
+      affine := Stacks.AlgebraicGeometry.Space.isAffineHom_of_isClosedImmersion B Stacks.AlgebraicGeometry.integerBase ℤS π'.hom hπ'
+      quasiFinite := Stacks.AlgebraicGeometry.Space.isQuasiFinite_of_isFinite B Stacks.AlgebraicGeometry.integerBase ℤS π'.hom (Stacks.AlgebraicGeometry.schemeSpace X').property
+        (productSpace n (Stacks.AlgebraicGeometry.schemeSpace W)).property
+        (Stacks.AlgebraicGeometry.Space.isFinite_of_isClosedImmersion B Stacks.AlgebraicGeometry.integerBase ℤS π'.hom hπ')
       separatedX := hsep c
-      separatedY := (isProper_productSnd n (schemeSpace W)).isSeparated
+      separatedY := (isProper_productSnd n (Stacks.AlgebraicGeometry.schemeSpace W)).isSeparated
       finitePresentationX := hfpY
-      finitePresentationY := isFinitePresentation_productSnd n (schemeSpace W) }
-  have hG'qc : ((modulePushforward B integerBase ℤS π').obj G).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion B integerBase ℤS π' hπ' G hGqc
-  have hG'ft : SheafOfModules.IsFiniteTypeOnSite ((modulePushforward B integerBase ℤS π').obj G) :=
-    isFiniteTypeOnSite_modulePushforward_comp_projectiveSiteProductIso c G hGqc hGft
-  let M := (modulePullback B integerBase ℤS (productFst n (schemeSpace W))).obj
+      finitePresentationY := isFinitePresentation_productSnd n (Stacks.AlgebraicGeometry.schemeSpace W) }
+  have hG'qc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePushforward B Stacks.AlgebraicGeometry.integerBase ℤS π').obj G)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion B Stacks.AlgebraicGeometry.integerBase ℤS π' hπ' G hGqc
+  have hG'ft : Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.Space.modulePushforward B Stacks.AlgebraicGeometry.integerBase ℤS π').obj G) :=
+    Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePushforward_comp_projectiveSiteProductIso c G hGqc hGft
+  let M := (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (productFst n (Stacks.AlgebraicGeometry.schemeSpace W))).obj
     (twistingModuleBase B n)
   have hM : Stacks.SheafOfModules.IsInvertible
-      (structurePresheaf B integerBase ℤS (productSpace n (schemeSpace W)).obj)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B integerBase ℤS
-        (productSpace n (schemeSpace W)).obj
-            (productSpace n (schemeSpace W)).property).O)).property M :=
-    stacksIsInvertible_modulePullback_obj B integerBase ℤS
-      (productFst n (schemeSpace W)) (twistingModuleBase B n)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase ℤS (productSpace n (Stacks.AlgebraicGeometry.schemeSpace W)).obj)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase ℤS
+        (productSpace n (Stacks.AlgebraicGeometry.schemeSpace W)).obj
+            (productSpace n (Stacks.AlgebraicGeometry.schemeSpace W)).property).O)).property M :=
+    Stacks.AlgebraicGeometry.Space.stacksIsInvertible_modulePullback_obj B Stacks.AlgebraicGeometry.integerBase ℤS
+      (productFst n (Stacks.AlgebraicGeometry.schemeSpace W)) (twistingModuleBase B n)
   have hB := isRepresentedProper_hilbertPolynomialQuot_twistingModule_of_affine
-    (situation n (schemeSpace W) _ hG'qc) (situationFrame n (schemeSpace W) _ hG'qc) (Iso.refl _)
+    (situation n (Stacks.AlgebraicGeometry.schemeSpace W) _ hG'qc) (situationFrame n (Stacks.AlgebraicGeometry.schemeSpace W) _ hG'qc) (Iso.refl _)
     hG'ft hP
   have hA := PS.isRepresentedProper_hilbertPolynomialQuot_of_directImage hπ' M (hM := hM) P hB
   -- `Quot^P_{F/U/W}` is an open subscheme `V` of the proper `Z` (Stacks 0DP3)
   obtain ⟨Z, V, ι, q', e, hq', hι, he⟩ :=
     O.exists_isOpenImmersion_represented_hilbertPolynomialQuot
-      (M := (modulePullback B integerBase ℤS π').obj M)
-      (hM := isInvertible_modulePullback B integerBase ℤS π' M) (P := P) hA
+      (M := (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π').obj M)
+      (hM := Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π' M) (P := P) hA
   let q'' : Z ⟶ W := Yoneda.fullyFaithful.preimage q'
   have hq'' : yoneda.map q'' = q' := Yoneda.fullyFaithful.map_preimage q'
   have : _root_.AlgebraicGeometry.IsProper ((𝒯).map q'') :=
-    (isProper_yoneda_map_iff B integerBase ℤS q'').1 (hq''.symm ▸ hq')
+    (Stacks.AlgebraicGeometry.Space.isProper_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase ℤS q'').1 (hq''.symm ▸ hq')
   have := hι
   have : _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj Z) :=
-    isNoetherian_of_locallyOfFiniteType ((𝒯).map q'')
+    Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType ((𝒯).map q'')
   have : TopologicalSpace.NoetherianSpace ((𝒯).obj V) :=
     ((𝒯).map ι).isOpenEmbedding.isInducing.noetherianSpace
   have hrep : O.sourceSituation.IsRepresentedSeparatedFinitePresentation W (𝟙 _)
       (O.sourceSituation.hilbertPolynomialQuot
-        ((modulePullback B integerBase ℤS O.j).obj ((modulePullback B integerBase ℤS π').obj M))
-        (hL := isInvertible_modulePullback B integerBase ℤS O.j _
-          (hL := isInvertible_modulePullback B integerBase ℤS π' M)) P) := by
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS O.j).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π').obj M))
+        (hL := Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS O.j _
+          (hL := Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π' M)) P) := by
     refine ⟨V, ι ≫ q'', e, ?_, ?_, ?_, inferInstance⟩
     · refine he.trans (congrArg (fun k => Functor.whiskerRight k uliftFunctor.{u + 1, u}) ?_)
       rw [Functor.map_comp, hq'']
@@ -295,24 +295,24 @@ theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_isNoet
       infer_instance
   -- transport to `F` (along `j^*G ≅ F`) and to `i^*𝒪(1)` (along `j^*π'^*M ≅ i^*M`)
   let D := schemeQuotSituation (i ≫ πW) hq F hF
-  have hjπ : schemeSpaceMap j ≫ π' = schemeSpaceMap i ≫ κ.hom := by
-    change schemeSpaceMap j ≫ schemeSpaceMap c ≫ κ.hom = schemeSpaceMap i ≫ κ.hom
-    rw [← Category.assoc, ← AlgebraicGeometry.schemeSpaceMap_comp, hjc]
-  have hL₁ := isInvertible_modulePullback B integerBase ℤS π' M
-  let L := (modulePullback B integerBase ℤS (schemeSpaceMap j)).obj
-    ((modulePullback B integerBase ℤS π').obj M)
+  have hjπ : Stacks.AlgebraicGeometry.schemeSpaceMap j ≫ π' = Stacks.AlgebraicGeometry.schemeSpaceMap i ≫ κ.hom := by
+    change Stacks.AlgebraicGeometry.schemeSpaceMap j ≫ Stacks.AlgebraicGeometry.schemeSpaceMap c ≫ κ.hom = Stacks.AlgebraicGeometry.schemeSpaceMap i ≫ κ.hom
+    rw [← Category.assoc, ← Stacks.AlgebraicGeometry.schemeSpaceMap_comp, hjc]
+  have hL₁ := Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π' M
+  let L := (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap j)).obj
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS π').obj M)
   have hL : Stacks.SheafOfModules.IsInvertible
-      (structurePresheaf B integerBase ℤS (schemeSpace U).obj)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B integerBase ℤS
-        (schemeSpace U).obj (schemeSpace U).property).O)).property L :=
-    isInvertible_modulePullback B integerBase ℤS (schemeSpaceMap j) _
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpace U).obj)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase ℤS
+        (Stacks.AlgebraicGeometry.schemeSpace U).obj (Stacks.AlgebraicGeometry.schemeSpace U).property).O)).property L :=
+    Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap j) _
   let eL : L ≅ projectiveTwist i :=
-    (modulePullbackCompIso B integerBase ℤS (schemeSpaceMap j) π').app M ≪≫
-      eqToIso (congrArg (fun k => (modulePullback B integerBase ℤS k).obj M) hjπ)
-  have hjGqc : ((modulePullback B integerBase ℤS (schemeSpaceMap j)).obj G).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B integerBase ℤS
-      (schemeSpaceMap j) G hGqc
-  let φ : D.F ⟶ (modulePullback B integerBase ℤS (schemeSpaceMap j)).obj G := eG.inv
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap j) π').app M ≪≫
+      eqToIso (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS k).obj M) hjπ)
+  have hjGqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap j)).obj G)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B Stacks.AlgebraicGeometry.integerBase ℤS
+      (Stacks.AlgebraicGeometry.schemeSpaceMap j) G hGqc
+  let φ : D.F ⟶ (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase ℤS (Stacks.AlgebraicGeometry.schemeSpaceMap j)).obj G := eG.inv
   have : IsIso φ := ⟨⟨eG.hom, eG.inv_hom_id, eG.hom_inv_id⟩⟩
   refine IsRepresentedSeparatedFinitePresentation.of_eq
     (hilbertPolynomialQuot_congr D L (hL := hL) (hL' := isInvertible_projectiveTwist i) eL P) ?_

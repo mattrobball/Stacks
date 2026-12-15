@@ -100,14 +100,14 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
 
-variable (T : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+variable (T : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
 
 /-- **Stacks 0961, boundedness above.** If `K` and `L` are bounded above objects of the derived
@@ -118,12 +118,12 @@ product this is `K ⊗_Λ^L L ∈ D^-(X_étale, Λ)`.
 Neither constructibility nor Noetherian-ness of `Λ` enters: this half of the conclusion is the
 boundedness estimate on a single pair of degrees. -/
 theorem minus_derivedTensor
-    (hbound : ∀ (K L : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (hbound : ∀ (K L : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (a b : ℤ), K.IsLE a → L.IsLE b →
       ((T.obj K).obj L).IsLE (a + b))
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))) :
-    (DerivedCategory.TStructure.t (C := Sheaf (SmallEtale.topology B X.obj X.property)
+    (DerivedCategory.TStructure.t (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).minus ((T.obj K.obj).obj L.obj) := by
   obtain ⟨a, ha⟩ := K.property
   obtain ⟨b, hb⟩ := L.property
@@ -131,11 +131,11 @@ theorem minus_derivedTensor
 
 variable [IsNoetherianRing Λ]
   [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
-  [∀ (S : B.Scheme) (V : SmallEtale B S.obj S.property),
-    HasWeakSheafify ((SmallEtale.topology B S.obj S.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
+  [∀ (S : B.Scheme) (V : AlgebraicGeometry.SmallEtale B S.obj S.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B S.obj S.property).over V)
       (ModuleCat.{max (u + 1) w} Λ)]
   [∀ K, (T.obj K).CommShift ℤ] [∀ K, (T.obj K).IsTriangulated]
   [∀ L, (T.flip.obj L).CommShift ℤ] [∀ L, (T.flip.obj L).IsTriangulated]
@@ -152,21 +152,21 @@ they do not contribute to `H^i`. Propagating constructibility through that repla
 only that it contains zero and is closed under isomorphism, both consequences of the weak Serre
 property of Tag 03RZ (3). -/
 theorem isConstructible_derivedTensor
-    (hbound : ∀ (K L : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (hbound : ∀ (K L : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))) (a b : ℤ), K.IsLE a → L.IsLE b →
       ((T.obj K).obj L).IsLE (a + b))
     (hbounded : ∀ K L : DerivedCategory.Bounded
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)),
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)),
       IsConstructible B X Λ K.obj → IsConstructible B X Λ L.obj →
         IsConstructible B X Λ ((T.obj K.obj).obj L.obj))
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B X Λ K.obj) (hL : IsConstructible B X Λ L.obj) :
     IsConstructible B X Λ ((T.obj K.obj).obj L.obj) :=
-  have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, w, r} B X Λ
+  have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, w, r} B X Λ
   Stacks.ConstantSheaf.prop_homology_of_isLE_add T
-    (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) =>
-      IsConstructibleModuleSheaf B X Λ F)
+    (fun F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) =>
+      AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F)
     hbound hbounded K L hK hL
 
 end Stacks.EtaleCohomology

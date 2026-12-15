@@ -58,14 +58,14 @@ variable {X : Scheme.{u}} {F G : X.Modules}
 `σ : 𝒪_X ⟶ F` and `σ' : G ⟶ F` with retractions `τ : F ⟶ 𝒪_X` and `u`, so that `F = G ⊕ 𝒪_X`. -/
 structure UnitSplitting (u : F ⟶ G) where
   /-- The inclusion of `𝒪_X`. -/
-  σ : Scheme.unitModule X ⟶ F
+  σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F
   /-- The retraction onto `𝒪_X`. -/
-  τ : F ⟶ Scheme.unitModule X
+  τ : F ⟶ AlgebraicGeometry.Scheme.unitModule X
   /-- The section of the quotient map. -/
   σ' : G ⟶ F
   hsplit : τ ≫ σ + u ≫ σ' = 𝟙 F
   hσu : σ ≫ u = 0
-  hστ : σ ≫ τ = 𝟙 (Scheme.unitModule X)
+  hστ : σ ≫ τ = 𝟙 (AlgebraicGeometry.Scheme.unitModule X)
   hσ'τ : σ' ≫ τ = 0
   hσ'u : σ' ≫ u = 𝟙 G
 
@@ -82,23 +82,23 @@ section Quotients
 variable {T : Scheme.{u}} {g : T ⟶ X}
 
 /-- **The quotient `ρ_c = g^*τ + c ∘ g^*u : g^*F ⟶ 𝒪_T`** of a morphism `c : g^*G ⟶ 𝒪_T`. -/
-def splitQuotientMap (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
-    (Scheme.Modules.pullback g).obj F ⟶ Scheme.unitModule T :=
-  (Scheme.Modules.pullback g).map S.τ ≫ (Scheme.Modules.pullbackUnitIso g).hom +
+def splitQuotientMap (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
+    (Scheme.Modules.pullback g).obj F ⟶ AlgebraicGeometry.Scheme.unitModule T :=
+  (Scheme.Modules.pullback g).map S.τ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom +
     (Scheme.Modules.pullback g).map u ≫ c
 
 /-- `ρ_c ∘ g^*σ` is the comparison `g^*𝒪_X ≅ 𝒪_T`. -/
 theorem map_σ_comp_splitQuotientMap
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     (Scheme.Modules.pullback g).map S.σ ≫ S.splitQuotientMap c =
-      (Scheme.Modules.pullbackUnitIso g).hom := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom := by
   rw [splitQuotientMap, Preadditive.comp_add, ← Functor.map_comp_assoc, S.hστ,
     CategoryTheory.Functor.map_id, Category.id_comp, ← Functor.map_comp_assoc, S.hσu,
     Functor.map_zero, zero_comp, add_zero]
 
 /-- `ρ_c ∘ g^*σ' = c`. -/
 theorem map_σ'_comp_splitQuotientMap
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     (Scheme.Modules.pullback g).map S.σ' ≫ S.splitQuotientMap c = c := by
   rw [splitQuotientMap, Preadditive.comp_add, ← Functor.map_comp_assoc, S.hσ'τ,
     Functor.map_zero, zero_comp, zero_add, ← Functor.map_comp_assoc, S.hσ'u,
@@ -106,22 +106,22 @@ theorem map_σ'_comp_splitQuotientMap
 
 /-- `ρ_c` is a split epimorphism, split by `g^*σ`. -/
 instance isSplitEpi_splitQuotientMap
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     IsSplitEpi (S.splitQuotientMap c) :=
-  ⟨⟨(Scheme.Modules.pullbackUnitIso g).inv ≫ (Scheme.Modules.pullback g).map S.σ, by
+  ⟨⟨(AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫ (Scheme.Modules.pullback g).map S.σ, by
     rw [Category.assoc, map_σ_comp_splitQuotientMap, Iso.inv_hom_id]⟩⟩
 
 /-- **The invertible quotient `ρ_c : g^*F ⟶ 𝒪_T`.** -/
-def splitQuotient (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+def splitQuotient (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     Stacks.Divisors.InvertibleQuotient T ((Scheme.Modules.pullback g).obj F) where
-  L := Scheme.unitModule T
+  L := AlgebraicGeometry.Scheme.unitModule T
   invertible := (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (Stacks.SheafOfModules.isInvertible_unit _ _)
   q := S.splitQuotientMap c
   epi := inferInstance
 
 /-- The quotient map of the invertible quotient `ρ_c` is `ρ_c`. -/
-@[simp] theorem splitQuotient_q (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+@[simp] theorem splitQuotient_q (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     (S.splitQuotient c).q = S.splitQuotientMap c :=
   rfl
 
@@ -137,7 +137,7 @@ variable [F.IsQuasicoherent] [G.IsQuasicoherent] [Epi u] {T : Scheme.{u}} {g : T
 /-- **The pulled-back hyperplane section `μ_f = q_f ∘ g^*σ : g^*𝒪_X ⟶ f^*𝒪(1)`** of a morphism
 `f : T ⟶ 𝐏(F)` over `g`. -/
 def splitHyperplaneMap (f : T ⟶ projectiveBundle X F) (hg : f ≫ projectiveBundleToBase X F = g) :
-    (Scheme.Modules.pullback g).obj (Scheme.unitModule X) ⟶
+    (Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X) ⟶
       (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) :=
   (Scheme.Modules.pullback g).map S.σ ≫ (tautologicalDatum F).overQuotientMap f hg
 
@@ -146,9 +146,9 @@ omit [G.IsQuasicoherent] [Epi u] in
 theorem splitHyperplaneMap_eq (f : T ⟶ projectiveBundle X F)
     (hg : f ≫ projectiveBundleToBase X F = g) :
     S.splitHyperplaneMap f hg =
-      (Scheme.Modules.pullbackCongr hg).inv.app (Scheme.unitModule X) ≫
+      (Scheme.Modules.pullbackCongr hg).inv.app (AlgebraicGeometry.Scheme.unitModule X) ≫
         (Scheme.Modules.pullbackComp f (projectiveBundleToBase X F)).inv.app
-          (Scheme.unitModule X) ≫
+          (AlgebraicGeometry.Scheme.unitModule X) ≫
         (Scheme.Modules.pullback f).map
           ((Scheme.Modules.pullback (projectiveBundleToBase X F)).map S.σ ≫
             (tautologicalDatum F).univ) := by
@@ -177,7 +177,7 @@ theorem isIso_splitHyperplaneMap_iff (f : T ⟶ projectiveBundle X F)
 /-- `μ_f` as an isomorphism, for `f` landing in `U`. -/
 def splitHyperplaneIso (f : T ⟶ projectiveBundle X F) (hg : f ≫ projectiveBundleToBase X F = g)
     (hf : Set.range f.base ⊆ splitQuotientComplement u) :
-    (Scheme.Modules.pullback g).obj (Scheme.unitModule X) ≅
+    (Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X) ≅
       (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) :=
   haveI := (S.isIso_splitHyperplaneMap_iff f hg).2 hf
   asIso (S.splitHyperplaneMap f hg)
@@ -194,9 +194,9 @@ def splitHyperplaneIso (f : T ⟶ projectiveBundle X F) (hg : f ≫ projectiveBu
 `λ(σ'(k_j)) / λ(σ)` of the two pulled-back sections of `𝒪(1)`. -/
 def splitCoordMap (f : T ⟶ projectiveBundle X F) (hg : f ≫ projectiveBundleToBase X F = g)
     (hf : Set.range f.base ⊆ splitQuotientComplement u) :
-    (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T :=
+    (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T :=
   (Scheme.Modules.pullback g).map S.σ' ≫ (tautologicalDatum F).overQuotientMap f hg ≫
-    (S.splitHyperplaneIso f hg hf).inv ≫ (Scheme.Modules.pullbackUnitIso g).hom
+    (S.splitHyperplaneIso f hg hf).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom
 
 /-- **The coordinate morphism is the ratio `λ(σ') / λ(σ)`**: `q_f ∘ g^*σ' = μ_f ∘ c_f`, with
 `c_f` read through `g^*𝒪_X ≅ 𝒪_T`. -/
@@ -204,7 +204,7 @@ theorem map_σ'_comp_overQuotientMap (f : T ⟶ projectiveBundle X F)
     (hg : f ≫ projectiveBundleToBase X F = g)
     (hf : Set.range f.base ⊆ splitQuotientComplement u) :
     (Scheme.Modules.pullback g).map S.σ' ≫ (tautologicalDatum F).overQuotientMap f hg =
-      S.splitCoordMap f hg hf ≫ (Scheme.Modules.pullbackUnitIso g).inv ≫
+      S.splitCoordMap f hg hf ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫
         S.splitHyperplaneMap f hg := by
   simp only [splitCoordMap, Category.assoc, Iso.hom_inv_id_assoc]
   rw [← splitHyperplaneIso_hom _ f hg hf, Iso.inv_hom_id, Category.comp_id]
@@ -214,7 +214,7 @@ theorem overQuotientMap_comp_eq_splitQuotientMap (f : T ⟶ projectiveBundle X F
     (hg : f ≫ projectiveBundleToBase X F = g)
     (hf : Set.range f.base ⊆ splitQuotientComplement u) :
     (tautologicalDatum F).overQuotientMap f hg ≫ (S.splitHyperplaneIso f hg hf).inv ≫
-        (Scheme.Modules.pullbackUnitIso g).hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom =
       S.splitQuotientMap (S.splitCoordMap f hg hf) := by
   have e : (Scheme.Modules.pullback g).map S.τ ≫ (Scheme.Modules.pullback g).map S.σ +
       (Scheme.Modules.pullback g).map u ≫ (Scheme.Modules.pullback g).map S.σ' = 𝟙 _ := by
@@ -232,12 +232,12 @@ theorem overQuotientMap_comp_eq_splitQuotientMap (f : T ⟶ projectiveBundle X F
 `α : f^*𝒪(1) ≅ 𝒪_T`, then `f` lands in `U` and `c_f = c`. -/
 theorem range_subset_of_overQuotientMap_comp_eq (f : T ⟶ projectiveBundle X F)
     (hg : f ≫ projectiveBundleToBase X F = g)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T)
-    (α : (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) ≅ Scheme.unitModule T)
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T)
+    (α : (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) ≅ AlgebraicGeometry.Scheme.unitModule T)
     (hα : (tautologicalDatum F).overQuotientMap f hg ≫ α.hom = S.splitQuotientMap c) :
     Set.range f.base ⊆ splitQuotientComplement u := by
   rw [← S.isIso_splitHyperplaneMap_iff f hg]
-  have h : S.splitHyperplaneMap f hg ≫ α.hom = (Scheme.Modules.pullbackUnitIso g).hom := by
+  have h : S.splitHyperplaneMap f hg ≫ α.hom = (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom := by
     rw [splitHyperplaneMap, Category.assoc, hα, map_σ_comp_splitQuotientMap]
   have : IsIso (S.splitHyperplaneMap f hg ≫ α.hom) := by rw [h]; infer_instance
   exact IsIso.of_isIso_comp_right _ α.hom
@@ -246,13 +246,13 @@ theorem range_subset_of_overQuotientMap_comp_eq (f : T ⟶ projectiveBundle X F)
 theorem splitCoordMap_eq_of_overQuotientMap_comp_eq (f : T ⟶ projectiveBundle X F)
     (hg : f ≫ projectiveBundleToBase X F = g)
     (hf : Set.range f.base ⊆ splitQuotientComplement u)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T)
-    (α : (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) ≅ Scheme.unitModule T)
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T)
+    (α : (Scheme.Modules.pullback f).obj ((tautologicalDatum F).twist) ≅ AlgebraicGeometry.Scheme.unitModule T)
     (hα : (tautologicalDatum F).overQuotientMap f hg ≫ α.hom = S.splitQuotientMap c) :
     S.splitCoordMap f hg hf = c := by
-  have h : S.splitHyperplaneMap f hg ≫ α.hom = (Scheme.Modules.pullbackUnitIso g).hom := by
+  have h : S.splitHyperplaneMap f hg ≫ α.hom = (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom := by
     rw [splitHyperplaneMap, Category.assoc, hα, map_σ_comp_splitQuotientMap]
-  have hinv : (S.splitHyperplaneIso f hg hf).inv ≫ (Scheme.Modules.pullbackUnitIso g).hom =
+  have hinv : (S.splitHyperplaneIso f hg hf).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom =
       α.hom := by
     rw [← h, show S.splitHyperplaneMap f hg = (S.splitHyperplaneIso f hg hf).hom from rfl,
       Iso.inv_hom_id_assoc]
@@ -271,7 +271,7 @@ theorem eq_of_splitCoordMap_eq (f₁ f₂ : T ⟶ projectiveBundle X F)
   have e₂ := S.overQuotientMap_comp_eq_splitQuotientMap f₂ hg₂ hf₂
   rw [h, ← e₂] at e₁
   simp only [TautologicalDatum.overQuotient_q, Iso.refl_hom, Category.id_comp]
-  have := e₁ =≫ (Scheme.Modules.pullbackUnitIso g).inv ≫ (S.splitHyperplaneIso f₂ hg₂ hf₂).hom
+  have := e₁ =≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫ (S.splitHyperplaneIso f₂ hg₂ hf₂).hom
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id, Category.comp_id] at this
   exact this
 
@@ -285,7 +285,7 @@ variable [F.IsQuasicoherent] [G.IsQuasicoherent] [Epi u] {T : Scheme.{u}}
 
 /-- **The morphism `T ⟶ 𝐏(F)` over `g` classifying the quotient `ρ_c`** (Tag 01O4). -/
 def splitClassifyingMorphism (g : T ⟶ X)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) : T ⟶ projectiveBundle X F :=
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) : T ⟶ projectiveBundle X F :=
   ((tautologicalDatum F).classifyingMorphismOver ((Scheme.Modules.pullback g).obj F) (Iso.refl _)
     (S.splitQuotient c)).val
 
@@ -293,7 +293,7 @@ omit [G.IsQuasicoherent] [Epi u] in
 /-- The classifying morphism of `ρ_c` lies over `g`. -/
 @[reassoc (attr := simp)]
 theorem splitClassifyingMorphism_comp (g : T ⟶ X)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     S.splitClassifyingMorphism g c ≫ projectiveBundleToBase X F = g :=
   ((tautologicalDatum F).classifyingMorphismOver ((Scheme.Modules.pullback g).obj F) (Iso.refl _)
     (S.splitQuotient c)).property
@@ -301,9 +301,9 @@ theorem splitClassifyingMorphism_comp (g : T ⟶ X)
 omit [G.IsQuasicoherent] [Epi u] in
 /-- The classifying morphism of `ρ_c` pulls back `ρ_c`. -/
 theorem exists_overQuotientMap_splitClassifyingMorphism_comp (g : T ⟶ X)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     ∃ α : (Scheme.Modules.pullback (S.splitClassifyingMorphism g c)).obj
-        (tautologicalDatum F).twist ≅ Scheme.unitModule T,
+        (tautologicalDatum F).twist ≅ AlgebraicGeometry.Scheme.unitModule T,
       (tautologicalDatum F).overQuotientMap (S.splitClassifyingMorphism g c)
           (S.splitClassifyingMorphism_comp g c) ≫ α.hom = S.splitQuotientMap c := by
   obtain ⟨α, hα⟩ := (tautologicalDatum F).overQuotient_classifyingMorphismOver_isEquivalent
@@ -315,14 +315,14 @@ theorem exists_overQuotientMap_splitClassifyingMorphism_comp (g : T ⟶ X)
 
 /-- The classifying morphism of `ρ_c` lands in the complement `U`. -/
 theorem range_splitClassifyingMorphism_subset (g : T ⟶ X)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     Set.range (S.splitClassifyingMorphism g c).base ⊆ splitQuotientComplement u := by
   obtain ⟨α, hα⟩ := S.exists_overQuotientMap_splitClassifyingMorphism_comp g c
   exact S.range_subset_of_overQuotientMap_comp_eq _ _ c α hα
 
 /-- **The classifying morphism of `ρ_c` has coordinates `c`.** -/
 theorem splitCoordMap_splitClassifyingMorphism (g : T ⟶ X)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     S.splitCoordMap (S.splitClassifyingMorphism g c) (S.splitClassifyingMorphism_comp g c)
       (S.range_splitClassifyingMorphism_subset g c) = c := by
   obtain ⟨α, hα⟩ := S.exists_overQuotientMap_splitClassifyingMorphism_comp g c
@@ -379,23 +379,23 @@ theorem overQuotientMap_comp (k : T' ⟶ T) (f : T ⟶ projectiveBundle X F)
 
 /-- The pullback along `k : T' ⟶ T` of a morphism `c : g^*G ⟶ 𝒪_T`, read as a morphism
 `(k ≫ g)^*G ⟶ 𝒪_{T'}`. -/
-def pullbackCoordMap (k : T' ⟶ T) (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
-    (Scheme.Modules.pullback (k ≫ g)).obj G ⟶ Scheme.unitModule T' :=
+def pullbackCoordMap (k : T' ⟶ T) (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
+    (Scheme.Modules.pullback (k ≫ g)).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T' :=
   (Scheme.Modules.pullbackComp k g).inv.app G ≫ (Scheme.Modules.pullback k).map c ≫
-    (Scheme.Modules.pullbackUnitIso k).hom
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).hom
 
 omit [F.IsQuasicoherent] [G.IsQuasicoherent] [Epi u] in
 /-- **`ρ` commutes with pullback.** -/
 theorem pullback_map_splitQuotientMap (k : T' ⟶ T)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) :
     (Scheme.Modules.pullbackComp k g).inv.app F ≫
         (Scheme.Modules.pullback k).map (S.splitQuotientMap c) ≫
-        (Scheme.Modules.pullbackUnitIso k).hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).hom =
       S.splitQuotientMap (pullbackCoordMap k c) := by
   have n₁ := (Scheme.Modules.pullbackComp k g).inv.naturality S.τ
   have n₂ := (Scheme.Modules.pullbackComp k g).inv.naturality u
   simp only [Functor.comp_map] at n₁ n₂
-  have hU := Scheme.Modules.pullbackUnitIso_comp k g
+  have hU := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp k g
   simp only [splitQuotientMap, pullbackCoordMap, Functor.map_add, Functor.map_comp,
     Preadditive.add_comp, Preadditive.comp_add, Category.assoc]
   rw [← reassoc_of% n₁, ← reassoc_of% n₂, hU]
@@ -410,8 +410,8 @@ theorem splitCoordMap_comp (k : T' ⟶ T) (f : T ⟶ projectiveBundle X F)
   refine S.splitCoordMap_eq_of_overQuotientMap_comp_eq _ _ _ _
     (((Scheme.Modules.pullbackComp k f).app (tautologicalDatum F).twist).symm ≪≫
       (Scheme.Modules.pullback k).mapIso
-        ((S.splitHyperplaneIso f hg hf).symm ≪≫ Scheme.Modules.pullbackUnitIso g) ≪≫
-      Scheme.Modules.pullbackUnitIso k) ?_
+        ((S.splitHyperplaneIso f hg hf).symm ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k) ?_
   rw [overQuotientMap_comp k f hg hg', ← S.pullback_map_splitQuotientMap k,
     ← S.overQuotientMap_comp_eq_splitQuotientMap f hg hf]
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom, Category.assoc,
@@ -427,13 +427,13 @@ variable {ι : Type u} (e : SheafOfModules.free (R := X.ringCatSheaf) ι ≅ G)
   {T T' : Scheme.{u}} {g : T ⟶ X}
 
 /-- **The `j`-th basis vector `k_j : 𝒪_X ⟶ G`** of a basis `e : 𝒪_X^{⊕ ι} ≅ G`. -/
-def basisMap (j : ι) : Scheme.unitModule X ⟶ G :=
+def basisMap (j : ι) : AlgebraicGeometry.Scheme.unitModule X ⟶ G :=
   SheafOfModules.ιFree j ≫ e.hom
 
 /-- An endomorphism of `𝒪_T` is multiplication by its value on `1`. -/
-theorem unitHomEquivTop_app_top_eq_self (φ : Scheme.unitModule T ⟶ Scheme.unitModule T) :
-    Scheme.Modules.unitHomEquivTop (Scheme.unitModule T) (φ.app ⊤ (1 : Γ(T, ⊤))) = φ :=
-  (Scheme.Modules.unitHomEquivTop (Scheme.unitModule T)).apply_symm_apply φ
+theorem unitHomEquivTop_app_top_eq_self (φ : AlgebraicGeometry.Scheme.unitModule T ⟶ AlgebraicGeometry.Scheme.unitModule T) :
+    AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (AlgebraicGeometry.Scheme.unitModule T) (φ.app ⊤ (1 : Γ(T, ⊤))) = φ :=
+  (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (AlgebraicGeometry.Scheme.unitModule T)).apply_symm_apply φ
 
 /-- The presheaf of a module sends every endomorphism of `⊤` to the identity. -/
 private theorem presheaf_map_top_apply (M : T.Modules) (a : op (⊤ : T.Opens) ⟶ op (⊤ : T.Opens))
@@ -442,53 +442,53 @@ private theorem presheaf_map_top_apply (M : T.Modules) (a : op (⊤ : T.Opens) �
 
 /-- The morphism out of `𝒪_T` of a global section `a` sends the unit section to `a`. -/
 theorem unitHomEquivTop_app_top_of_eq_one (M : T.Modules) (a : Γ(M, ⊤)) (r : Γ(T, ⊤))
-    (hr : r = 1) : (Scheme.Modules.unitHomEquivTop M a).app ⊤ r = a := by
+    (hr : r = 1) : (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M a).app ⊤ r = a := by
   subst hr
-  have h2 : (Scheme.Modules.unitHomEquivTop M a).app ⊤ (1 : Γ(T, ⊤)) =
-      (SheafOfModules.unitHomEquiv M (Scheme.Modules.unitHomEquivTop M a)).val (op ⊤) := rfl
-  rw [h2, Scheme.Modules.unitHomEquiv_unitHomEquivTop, Scheme.Modules.sectionsTopEquiv_val]
+  have h2 : (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M a).app ⊤ (1 : Γ(T, ⊤)) =
+      (SheafOfModules.unitHomEquiv M (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M a)).val (op ⊤) := rfl
+  rw [h2, AlgebraicGeometry.Scheme.Modules.unitHomEquiv_unitHomEquivTop, AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val]
   exact presheaf_map_top_apply M _ _
 
 /-- **Pulling back an endomorphism of the structure sheaf pulls back its function.** -/
 theorem pullback_map_unitModule_app_top_one (k : T' ⟶ T)
-    (φ : Scheme.unitModule T ⟶ Scheme.unitModule T) :
-    ((Scheme.Modules.pullbackUnitIso k).inv ≫ (Scheme.Modules.pullback k).map φ ≫
-        (Scheme.Modules.pullbackUnitIso k).hom).app ⊤ (1 : Γ(T', ⊤)) =
+    (φ : AlgebraicGeometry.Scheme.unitModule T ⟶ AlgebraicGeometry.Scheme.unitModule T) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).inv ≫ (Scheme.Modules.pullback k).map φ ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).hom).app ⊤ (1 : Γ(T', ⊤)) =
       k.appTop (φ.app ⊤ (1 : Γ(T, ⊤))) := by
-  have h := Scheme.Modules.pullbackUnitIso_sections_naturality k (Scheme.unitModule T)
-    (Scheme.unitModule T') (Scheme.Modules.pullbackUnitIso k).hom (φ.app ⊤ (1 : Γ(T, ⊤)))
-  rw [unitHomEquivTop_app_top_eq_self, Scheme.Modules.pullbackUnitIso_homEquiv] at h
+  have h := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_sections_naturality k (AlgebraicGeometry.Scheme.unitModule T)
+    (AlgebraicGeometry.Scheme.unitModule T') (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).hom (φ.app ⊤ (1 : Γ(T, ⊤)))
+  rw [unitHomEquivTop_app_top_eq_self, AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv] at h
   rw [← h, Iso.inv_hom_id_assoc, unitHomEquivTop_app_top_of_eq_one _ _ _ rfl]
   exact presheaf_map_top_apply _ _ _
 
 /-- **The coordinate vector of a morphism `c : g^*G ⟶ 𝒪_T`**: its values `c(g^*k_j)` on the
 pulled-back basis vectors `k_j` of `G`, as global functions on `T`. -/
-def coordVector (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) : ι → Γ(T, ⊤) :=
-  fun j => ((Scheme.Modules.pullbackUnitIso g).inv ≫
+def coordVector (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) : ι → Γ(T, ⊤) :=
+  fun j => ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫
     (Scheme.Modules.pullback g).map (basisMap e j) ≫ c).app ⊤ (1 : Γ(T, ⊤))
 
 /-- **The coordinate vector commutes with pullback.** -/
 theorem coordVector_pullbackCoordMap (k : T' ⟶ T)
-    (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) (j : ι) :
+    (c : (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T) (j : ι) :
     coordVector e (pullbackCoordMap k c) j = k.appTop (coordVector e c j) := by
-  have hU := Scheme.Modules.pullbackUnitIso_comp k g
-  have hU' : (Scheme.Modules.pullbackUnitIso (k ≫ g)).inv ≫
-      (Scheme.Modules.pullbackComp k g).inv.app (Scheme.unitModule X) =
-      (Scheme.Modules.pullbackUnitIso k).inv ≫
-        (Scheme.Modules.pullback k).map (Scheme.Modules.pullbackUnitIso g).inv := by
+  have hU := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp k g
+  have hU' : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (k ≫ g)).inv ≫
+      (Scheme.Modules.pullbackComp k g).inv.app (AlgebraicGeometry.Scheme.unitModule X) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).inv ≫
+        (Scheme.Modules.pullback k).map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv := by
     rw [Iso.inv_comp_eq, ← hU]
     simp only [Category.assoc, Iso.hom_inv_id_assoc, ← Functor.map_comp, Iso.hom_inv_id,
       CategoryTheory.Functor.map_id]
     exact (Category.comp_id _).symm
   have n := (Scheme.Modules.pullbackComp k g).inv.naturality (basisMap e j)
   simp only [Functor.comp_map] at n
-  have e' : (Scheme.Modules.pullbackUnitIso (k ≫ g)).inv ≫
+  have e' : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (k ≫ g)).inv ≫
       (Scheme.Modules.pullback (k ≫ g)).map (basisMap e j) ≫
         pullbackCoordMap k c =
-      (Scheme.Modules.pullbackUnitIso k).inv ≫
-        (Scheme.Modules.pullback k).map ((Scheme.Modules.pullbackUnitIso g).inv ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).inv ≫
+        (Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫
           (Scheme.Modules.pullback g).map (basisMap e j) ≫ c) ≫
-        (Scheme.Modules.pullbackUnitIso k).hom := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).hom := by
     rw [pullbackCoordMap, reassoc_of% n, reassoc_of% hU']
     simp only [Functor.map_comp, Category.assoc]
   exact (congrArg (fun φ => φ.app ⊤ (1 : Γ(T', ⊤))) e').trans
@@ -504,21 +504,21 @@ def isColimitPullbackBasis (g : T ⟶ X) :
 
 /-- **The morphism `g^*G ⟶ 𝒪_T` with prescribed coordinate vector `v`.** -/
 def ofCoordVector (g : T ⟶ X) (v : ι → Γ(T, ⊤)) :
-    (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T :=
+    (Scheme.Modules.pullback g).obj G ⟶ AlgebraicGeometry.Scheme.unitModule T :=
   Cofan.IsColimit.desc (isColimitPullbackBasis e g) fun j =>
-    (Scheme.Modules.pullbackUnitIso g).hom ≫
-      Scheme.Modules.unitHomEquivTop (Scheme.unitModule T) (v j)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫
+      AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (AlgebraicGeometry.Scheme.unitModule T) (v j)
 
 /-- The morphism with prescribed coordinate vector `v` has coordinate vector `v`. -/
 theorem coordVector_ofCoordVector (g : T ⟶ X) (v : ι → Γ(T, ⊤)) :
     coordVector e (ofCoordVector e g v) = v := by
   funext j
   have h : (Scheme.Modules.pullback g).map (basisMap e j) ≫
-      ofCoordVector e g v = (Scheme.Modules.pullbackUnitIso g).hom ≫
-        Scheme.Modules.unitHomEquivTop (Scheme.unitModule T) (v j) :=
+      ofCoordVector e g v = (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫
+        AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (AlgebraicGeometry.Scheme.unitModule T) (v j) :=
     Cofan.IsColimit.fac (isColimitPullbackBasis e g) (fun j =>
-      (Scheme.Modules.pullbackUnitIso g).hom ≫
-        Scheme.Modules.unitHomEquivTop (Scheme.unitModule T) (v j)) j
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫
+        AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (AlgebraicGeometry.Scheme.unitModule T) (v j)) j
   rw [coordVector, h, Iso.inv_hom_id_assoc]
   exact unitHomEquivTop_app_top_of_eq_one _ _ _ rfl
 
@@ -530,9 +530,9 @@ theorem coordVector_injective (g : T ⟶ X) :
   have hj := congrFun h j
   have key : (Scheme.Modules.pullback g).map (basisMap e j) ≫ c =
       (Scheme.Modules.pullback g).map (basisMap e j) ≫ c' := by
-    rw [← cancel_epi (Scheme.Modules.pullbackUnitIso g).inv,
+    rw [← cancel_epi (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv,
       ← unitHomEquivTop_app_top_eq_self (_ ≫ _ ≫ c),
-      ← unitHomEquivTop_app_top_eq_self ((Scheme.Modules.pullbackUnitIso g).inv ≫ _ ≫ c')]
+      ← unitHomEquivTop_app_top_eq_self ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫ _ ≫ c')]
     exact congrArg _ hj
   exact key
 

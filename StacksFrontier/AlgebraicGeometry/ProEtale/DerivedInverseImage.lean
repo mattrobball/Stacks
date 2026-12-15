@@ -66,23 +66,25 @@ over `Λ` descends to `Λ/I`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Sheaf.symmetricCategory Stacks.ModuleSheaf.derivedMonoidal Stacks.ModuleSheaf.derivedSymmetric
 
-variable {Z X : Scheme.{u}} (g : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
 
 /-- **Inverse image of a constant pro-étale sheaf of modules is constant**, with the same
 value. -/
 def constantSheafCompProetaleModuleInverseImageIso (Λ : Type (max (u + 1) w)) [CommRing Λ] :
-    constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) ⋙
+    constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) ⋙
         proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ ≅
-      constantSheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) w} Λ) :=
+      constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) w} Λ) :=
   Functor.isoWhiskerLeft _ (proetaleModuleInverseImageIsoSheafPullback.{u, max (u + 1) w, w} Λ g) ≪≫
     Stacks.ConstantSheaf.constantSheafCompSheafPullbackIso (Scheme.proetaleBaseChange g) _ _ _
       terminalIsTerminal terminalIsTerminal
@@ -95,8 +97,8 @@ variable {Λ : Type (max (u + 1) w)} [CommRing Λ]
 `g⁻¹Hⁱ(K ⊗_Λ^L N) ≅ Hⁱ(g⁻¹K ⊗_Λ^L g⁻¹N)` for an object `K` of the derived category of
 pro-étale sheaves of `Λ`-modules on `X` and a sheaf of `Λ`-modules `N`. -/
 theorem nonempty_homology_tensor_single_proetaleModuleInverseImage_iso
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
-    (N : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (i : ℤ) :
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (N : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (i : ℤ) :
     Nonempty ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).obj
         ((DerivedCategory.homologyFunctor _ i).obj
           (K ⊗ (DerivedCategory.singleFunctor _ 0).obj N)) ≅
@@ -106,12 +108,12 @@ theorem nonempty_homology_tensor_single_proetaleModuleInverseImage_iso
             ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).obj N))) := by
   have := isFiltered_costructuredArrow_proetaleBaseChange g
   let Φ := (Scheme.proetaleBaseChange g).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let e := proetaleModuleInverseImageIsoSheafPullback.{u, max (u + 1) w, w} Λ g
   have : PreservesFiniteLimits Φ := preservesFiniteLimits_of_natIso e
   have : PreservesFiniteColimits Φ := preservesFiniteColimits_of_natIso e
   obtain ⟨e₁⟩ := Stacks.ModuleSheaf.nonempty_homology_sheafPullback_tensor_iso
-    (Scheme.proetaleBaseChange g) Λ (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z) K
+    (Scheme.proetaleBaseChange g) Λ (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z) K
     ((DerivedCategory.singleFunctor _ 0).obj N) 0 i
   exact ⟨(e.app _) ≪≫ e₁ ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso
     ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso Φ _ e.symm).app K ⊗ᵢ
@@ -122,18 +124,18 @@ theorem nonempty_homology_tensor_single_proetaleModuleInverseImage_iso
 sheaf**: `g⁻¹Hⁱ(K ⊗_Λ^L \underline{N}) ≅ Hⁱ(g⁻¹K ⊗_Λ^L \underline{N})` for an object `K` of
 the derived category of pro-étale sheaves of `Λ`-modules on `X` and a `Λ`-module `N`. -/
 theorem nonempty_homology_tensor_constantSheaf_proetaleModuleInverseImage_iso
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (N : ModuleCat.{max (u + 1) w} Λ) (i : ℤ) :
     Nonempty ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).obj
         ((DerivedCategory.homologyFunctor _ i).obj
           (K ⊗ (DerivedCategory.singleFunctor _ 0).obj
-            ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj N))) ≅
+            ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj N))) ≅
       (DerivedCategory.homologyFunctor _ i).obj
         ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).mapDerivedCategory.obj K ⊗
           (DerivedCategory.singleFunctor _ 0).obj
-            ((constantSheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) w} Λ)).obj N))) := by
+            ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) w} Λ)).obj N))) := by
   obtain ⟨e⟩ := nonempty_homology_tensor_single_proetaleModuleInverseImage_iso g K
-    ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj N) i
+    ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj N) i
   exact ⟨e ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso (Iso.refl _ ⊗ᵢ
     (DerivedCategory.singleFunctor _ 0).mapIso
       ((constantSheafCompProetaleModuleInverseImageIso g Λ).app N))⟩
@@ -156,8 +158,8 @@ theorem nonempty_homology_derivedReduction_derivedInverseImage_iso (I : Ideal Λ
       (proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).obj
         ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) := by
   let f := Ideal.Quotient.mk I
-  let JX := Scheme.ProEt.topology X
-  let JZ := Scheme.ProEt.topology Z
+  let JX := AlgebraicGeometry.Scheme.ProEt.topology X
+  let JZ := AlgebraicGeometry.Scheme.ProEt.topology Z
   let RX := Stacks.ModuleSheaf.restrictScalars JX f
   let RZ := Stacks.ModuleSheaf.restrictScalars JZ f
   let gΛ := proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ
@@ -175,10 +177,10 @@ theorem nonempty_homology_derivedReduction_derivedInverseImage_iso (I : Ideal Λ
       RZ.obj ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).obj
         ((DerivedCategory.homologyFunctor _ i).obj
           ((Stacks.ModuleSheaf.derivedExtendScalars JX f).obj K'))) :=
-    ((RZ.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso RZ i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso (a ≪≫ β_ _ _) ≪≫ c.symm ≪≫
       gΛ.mapIso ((DerivedCategory.homologyFunctor _ i).mapIso (β_ _ _ ≪≫ b.symm) ≪≫
-        (RX.mapDerivedCategoryHomologyIso i).app _) ≪≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso RX i)).app _) ≪≫
       ((proetaleModuleInverseImageRestrictScalarsIso g f).app _).symm
   exact ⟨(DerivedCategory.homologyFunctor _ i).mapIso
       ((Stacks.ModuleSheaf.derivedExtendScalars JZ f).mapIso eL) ≪≫
@@ -187,7 +189,7 @@ theorem nonempty_homology_derivedReduction_derivedInverseImage_iso (I : Ideal Λ
 variable (Λ) in
 /-- **Inverse image is compatible with composition on `D(X_proét, Λ)`**: restricting to `Z` and
 then to `Y` is restricting along the composite. -/
-def derivedInverseImageCompIso {Y : Scheme.{u}} (a : Y ⟶ Z) :
+def derivedInverseImageCompIso {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) :
     derivedInverseImage.{u, max (u + 1) w, w} (a ≫ g) Λ ≅
       derivedInverseImage.{u, max (u + 1) w, w} g Λ ⋙
         derivedInverseImage.{u, max (u + 1) w, w} a Λ :=
@@ -215,22 +217,22 @@ when `Hⁱ(K ⊗_Λ^L F) = 0` for every `i ∉ S` and every sheaf of `Λ/I`-modu
 this is the projection formula
 `Stacks.ModuleSheaf.nonempty_restrictScalars_homology_tensor_derivedExtendScalars_iso`, and
 restriction of scalars along `Λ → Λ/I` reflects vanishing. -/
-theorem hasTorAmplitude_derivedReduction_iff {Y : Scheme.{u}} (I : Ideal Λ)
+theorem hasTorAmplitude_derivedReduction_iff {Y : AlgebraicGeometry.Scheme.{u}} (I : Ideal Λ)
     (K : DerivedSheaves.{u, max (u + 1) w, w} Y Λ) (S : Set ℤ) :
-    Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology Y)
+    Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology Y)
         ((derivedReduction.{u, w} Y Λ I).obj K) S ↔
-      ∀ (F : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ),
+      ∀ (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ),
         i ∉ S → IsZero ((DerivedCategory.homologyFunctor _ i).obj
           ((derivedModuleEquiv.{u, max (u + 1) w, w} Y Λ).inverse.obj K ⊗
             (DerivedCategory.singleFunctor _ 0).obj
-              ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology Y)
+              ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology Y)
                 (Ideal.Quotient.mk I)).obj F))) := by
   refine forall_congr' fun F => forall_congr' fun i => imp_congr_right fun _ => ?_
   let f := Ideal.Quotient.mk I
-  let R := Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology Y) f
+  let R := Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology Y) f
   let K' := (derivedModuleEquiv.{u, max (u + 1) w, w} Y Λ).inverse.obj K
   obtain ⟨p⟩ := Stacks.ModuleSheaf.nonempty_restrictScalars_homology_tensor_derivedExtendScalars_iso
-    (J := Scheme.ProEt.topology Y) f F K' i
+    (J := AlgebraicGeometry.Scheme.ProEt.topology Y) f F K' i
   exact ⟨fun h => ((R.map_isZero (h.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
       (β_ _ _)))).of_iso p.symm).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso (β_ _ _)),
     fun h => (Stacks.ModuleSheaf.isZero_of_isZero_restrictScalars_obj f
@@ -241,21 +243,21 @@ theorem hasTorAmplitude_derivedReduction_iff {Y : Scheme.{u}} (I : Ideal Λ)
 `Λ/I`-modules, read over `Λ`. -/
 private theorem nonempty_homology_tensor_single_restrictScalars_proetaleModuleInverseImage_iso
     (I : Ideal Λ)
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ) :
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ) :
     Nonempty ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).obj
         ((DerivedCategory.homologyFunctor _ i).obj
           (K ⊗ (DerivedCategory.singleFunctor _ 0).obj
-            ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X)
+            ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
               (Ideal.Quotient.mk I)).obj F))) ≅
       (DerivedCategory.homologyFunctor _ i).obj
         ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g Λ).mapDerivedCategory.obj K ⊗
           (DerivedCategory.singleFunctor _ 0).obj
-            ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology Z)
+            ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology Z)
               (Ideal.Quotient.mk I)).obj
               ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).obj F)))) := by
   obtain ⟨c⟩ := nonempty_homology_tensor_single_proetaleModuleInverseImage_iso g K
-    ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk I)).obj F) i
+    ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk I)).obj F) i
   exact ⟨c ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso (Iso.refl _ ⊗ᵢ
     (DerivedCategory.singleFunctor _ 0).mapIso
       ((proetaleModuleInverseImageRestrictScalarsIso g (Ideal.Quotient.mk I)).app F).symm)⟩
@@ -267,17 +269,17 @@ commutes with the cohomology of the derived tensor product with a sheaf and with
 scalars. -/
 theorem isZero_homology_tensor_single_restrictScalars_derivedInverseImage (I : Ideal Λ)
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
-    (F₀ : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ)
+    (F₀ : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K ⊗
         (DerivedCategory.singleFunctor _ 0).obj
-          ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X)
+          ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
             (Ideal.Quotient.mk I)).obj F₀)))) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedModuleEquiv.{u, max (u + 1) w, w} Z Λ).inverse.obj
           ((derivedInverseImage.{u, max (u + 1) w, w} g Λ).obj K) ⊗
         (DerivedCategory.singleFunctor _ 0).obj
-          ((Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology Z) (Ideal.Quotient.mk I)).obj
+          ((Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology Z) (Ideal.Quotient.mk I)).obj
             ((proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).obj F₀)))) := by
   let K' := (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K
   obtain ⟨c⟩ := nonempty_homology_tensor_single_restrictScalars_proetaleModuleInverseImage_iso g I
@@ -298,9 +300,9 @@ cohomology of `K|_Z ⊗_Λ^L g⁻¹F₀` is the inverse image of that of `K ⊗_
 theorem hasTorAmplitude_derivedReduction_derivedInverseImage (I : Ideal Λ)
     [(proetaleModuleInverseImage.{u, max (u + 1) w, w} g (Λ ⧸ I)).EssSurj]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ} {S : Set ℤ}
-    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedReduction.{u, w} X Λ I).obj K) S) :
-    Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology Z)
+    Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology Z)
       ((derivedReduction.{u, w} Z Λ I).obj ((derivedInverseImage.{u, max (u + 1) w, w} g Λ).obj K))
       S := by
   rw [hasTorAmplitude_derivedReduction_iff] at h ⊢
@@ -322,10 +324,10 @@ which every sheaf is an inverse image
 the cohomology sheaves to be shown zero restrict on such an open `W` to those of `K|_W`, and
 vanishing of sheaves is local on `Z`. -/
 theorem hasTorAmplitude_derivedReduction_derivedInverseImage_of_isImmersion (I : Ideal Λ)
-    [IsImmersion g] {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ} {S : Set ℤ}
-    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    [AlgebraicGeometry.IsImmersion g] {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ} {S : Set ℤ}
+    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedReduction.{u, w} X Λ I).obj K) S) :
-    Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology Z)
+    Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology Z)
       ((derivedReduction.{u, w} Z Λ I).obj ((derivedInverseImage.{u, max (u + 1) w, w} g Λ).obj K))
       S := by
   rw [hasTorAmplitude_derivedReduction_iff] at h ⊢
@@ -350,3 +352,4 @@ theorem hasTorAmplitude_derivedReduction_derivedInverseImage_of_isImmersion (I :
         ((Stacks.ModuleSheaf.restrictScalars _ _).mapIso (gI.objObjPreimageIso _).symm)))
 
 end AlgebraicGeometry.ProEtale
+end Stacks

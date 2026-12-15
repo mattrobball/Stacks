@@ -167,15 +167,15 @@ theorem exists_effacing_stage_of_zsmul_id_eq_zero
   let Λ := ULift.{u + 1} (ZMod ℓ)
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace i
   have : QuasiSeparatedSpace Z := quasiSeparatedSpace_of_quasiSeparated i
-  let B := BigEtaleSite.containing X
-  let XB : B.Scheme := B.obj X (BigEtaleSite.contains_containing X)
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let XB : B.Scheme := B.obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
   have : CompactSpace XB.obj := inferInstanceAs (CompactSpace X)
   have : QuasiSeparatedSpace XB.obj := inferInstanceAs (QuasiSeparatedSpace X)
-  let : HasSheafify (SmallEtale.topology B XB.obj XB.property) (ModuleCat.{u + 1} Λ) :=
-    SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B XB Λ
+  let : HasSheafify (AlgebraicGeometry.SmallEtale.topology B XB.obj XB.property) (ModuleCat.{u + 1} Λ) :=
+    AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B XB Λ
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ :=
-    SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible B XB ℓ F hF
-  let T := SmallEtale.moduleSheafToEtale B XB Λ
+    AlgebraicGeometry.SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible B XB ℓ F hF
+  let T := AlgebraicGeometry.SmallEtale.moduleSheafToEtale B XB Λ
   let Ti := etaleAbelianInverseImage.{u, 0} i
   have : PreservesColimitsOfSize.{u + 1, u + 1} Ti :=
     (etaleAbelianInverseImageDirectImageAdj.{u, 0} i).leftAdjoint_preservesColimits
@@ -195,15 +195,15 @@ theorem exists_effacing_stage_of_zsmul_id_eq_zero
     (etaleAbelianDirectImage.{u, 0} (fm j)).obj
       ((constantSheaf (Y j).obj.smallEtaleTopology AddCommGrpCat.{u + 1}).obj (N j))
   have : PreservesColimitsOfSize.{u + 1, u + 1} T :=
-    SmallEtale.moduleSheafToEtale_preservesColimits B XB Λ
+    AlgebraicGeometry.SmallEtale.moduleSheafToEtale_preservesColimits B XB Λ
   have : PreservesColimitsOfSize.{0, 0} T := preservesColimitsOfSize_shrink T
-  have : T.IsLeftAdjoint := SmallEtale.moduleSheafToEtale_isLeftAdjoint B XB Λ
+  have : T.IsLeftAdjoint := AlgebraicGeometry.SmallEtale.moduleSheafToEtale_isLeftAdjoint B XB Λ
   have : T.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint T
-  have : ∀ G' : Fin n → Sheaf (SmallEtale.topology B XB.obj XB.property)
+  have : ∀ G' : Fin n → Sheaf (AlgebraicGeometry.SmallEtale.topology B XB.obj XB.property)
       (ModuleCat.{u + 1} Λ), PreservesBiproduct G' T := fun G' =>
     preservesBiproduct_of_preservesCoproduct T
   let m : T.obj (D.obj k) ⟶ ⨁ P := T.map φ ≫ (T.mapBiproduct _).hom ≫
-    biproduct.map (fun j => (SmallEtale.moduleSheafToEtaleDirectImageConstantIso B Λ (f j)
+    biproduct.map (fun j => (AlgebraicGeometry.SmallEtale.moduleSheafToEtaleDirectImageConstantIso B Λ (f j)
       (M j)).hom)
   have : Mono (T.map φ) := mono_moduleSheafToEtale_map B XB Λ φ
   have : Mono m := mono_comp _ _

@@ -82,10 +82,10 @@ theorem isFlat_deRhamCochainComplex_X [Smooth f] (i : ℤ) :
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
     refine AlgebraicGeometry.SheafOfModules.IsFlat.of_iso _
       (HomologicalComplex.extendXIso
-        (show CochainComplex (Modules (inverseImageBase f)) ℕ from Scheme.Hom.deRhamComplex f)
+        (show CochainComplex (Modules (inverseImageBase f)) ℕ from AlgebraicGeometry.Scheme.Hom.deRhamComplex f)
         ComplexShape.embeddingUpNat (i := n) rfl).symm ?_
-    rw [Scheme.Hom.deRhamComplex_X]
-    exact Scheme.Hom.isFlat_scalarRestriction_of_isFlatOver f _
+    rw [AlgebraicGeometry.Scheme.Hom.deRhamComplex_X]
+    exact AlgebraicGeometry.Scheme.Hom.isFlat_scalarRestriction_of_isFlatOver f _
       (AlgebraicGeometry.ProperSmoothDeRham.isFlatOver_relativeDifferentialForms f n)
 
 end Stacks.DeRhamDirectImage

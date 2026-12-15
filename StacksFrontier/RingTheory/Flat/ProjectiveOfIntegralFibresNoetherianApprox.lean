@@ -55,14 +55,16 @@ inputs are each a single named theorem.
 * [Stacks Project, Tag 05A3](https://stacks.math.columbia.edu/tag/05A3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -87,13 +89,13 @@ projective `R`-module by Stacks 05A3. -/
 theorem projective_of_flat_of_geometricallyIntegral_of_finitePresentation
     (hNoeth : ∀ (R₀ S₀ : Type u) [CommRing R₀] [CommRing S₀] [Algebra R₀ S₀]
       [IsNoetherianRing R₀] [Algebra.FiniteType R₀ S₀] [Module.Flat R₀ S₀]
-      [GeometricallyIntegral (Spec.map (ofHom (algebraMap R₀ S₀)))], Module.Projective R₀ S₀)
+      [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R₀ S₀)))], Module.Projective R₀ S₀)
     (hOpen : ∀ (R₀ S₀ : Type u) [CommRing R₀] [CommRing S₀] [Algebra R₀ S₀]
       [IsNoetherianRing R₀] [Algebra.FiniteType R₀ S₀] [Module.Flat R₀ S₀],
       IsOpen (geometricallyIntegralFibreLocus R₀ S₀))
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
     [Algebra.FinitePresentation R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
     Module.Projective R S := by
   obtain ⟨R₀, S₀, -, _, _, _, _, -, -, -, -, -, hZ, hS₀, -, hpush, -⟩ :=
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := R) (S := S) S
@@ -101,14 +103,15 @@ theorem projective_of_flat_of_geometricallyIntegral_of_finitePresentation
   have hN (k) : IsNoetherianRing (Base R₀ k) := Algebra.FiniteType.isNoetherianRing ℤ _
   obtain ⟨j, hij, hj⟩ := exists_geometricallyIntegral_stage R₀ S₀ i (hOpen _ _) ‹_›
   have : Fact (i ≤ j) := ⟨hij⟩
-  have : Module.Flat (Base R₀ j) (Ring R₀ S₀ j) :=
-    Module.Flat.isBaseChange (Base R₀ i) (Base R₀ j) (Ring R₀ S₀ i) (Ring R₀ S₀ j)
+  have : Module.Flat (Base R₀ j) (FiniteTypeSystem.Ring R₀ S₀ j) :=
+    Module.Flat.isBaseChange (Base R₀ i) (Base R₀ j) (FiniteTypeSystem.Ring R₀ S₀ i) (FiniteTypeSystem.Ring R₀ S₀ j)
       (ringMap_isPushout R₀ S₀ (i := i) (j := j)).out
-  have := hNoeth (Base R₀ j) (Ring R₀ S₀ j)
-  have : Algebra.IsPushout (Base R₀ j) R (Ring R₀ S₀ j) S := ringToRing_isPushout R₀ S₀ j
+  have := hNoeth (Base R₀ j) (FiniteTypeSystem.Ring R₀ S₀ j)
+  have : Algebra.IsPushout (Base R₀ j) R (FiniteTypeSystem.Ring R₀ S₀ j) S := ringToRing_isPushout R₀ S₀ j
   exact Module.Projective.of_equiv'
-    (Algebra.IsPushout.equiv (Base R₀ j) R (Ring R₀ S₀ j) S).toLinearEquiv
+    (Algebra.IsPushout.equiv (Base R₀ j) R (FiniteTypeSystem.Ring R₀ S₀ j) S).toLinearEquiv
 
 end Algebra
 
 end
+end Stacks

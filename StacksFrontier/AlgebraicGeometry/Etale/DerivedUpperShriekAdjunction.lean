@@ -84,13 +84,15 @@ itself.
 * [Stacks Project, Tag 09T5](https://stacks.math.columbia.edu/tag/09T5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w r
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Abelian sheaves on the small étale site of an object of a big étale site, with coefficients
 in the universe at which the direct image with compact support is defined. -/
@@ -111,7 +113,7 @@ public instance isGrothendieckAbelian_abelianSheaf (B : BigEtaleSite.{u}) (S : B
 section Abelian
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The direct image with compact support of a locally quasi-finite morphism preserves finite
 limits, being exact by Stacks 0F5F. -/
@@ -344,7 +346,7 @@ public theorem preservesColimitsOfSize_forgetModuleSheaf :
   haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v r} B S.obj S.property
   have := preservesSheafification_forgetModuleCat.{u, v, r} B S Λ
   { preservesColimitsOfShape := fun {K} _ =>
-      preservesColimitsOfShape_sheafCompose _ _ K }
+      CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ K }
 
 section Shriek
 
@@ -353,7 +355,7 @@ variable {X Y : B.Scheme}
 /-- A `Λ`-linear lift of the direct image with compact support preserves finite limits: `f_!` is
 exact by Stacks 0F5F, and forgetting the module structure is left exact and conservative. -/
 public theorem preservesFiniteLimits_of_forgetModuleSheafIso (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f) :
@@ -372,7 +374,7 @@ public theorem preservesFiniteLimits_of_forgetModuleSheafIso (f : X ⟶ Y)
 /-- A `Λ`-linear lift of the direct image with compact support is additive, preserving binary
 products by left exactness. -/
 public theorem additive_of_forgetModuleSheafIso (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f) :
@@ -385,7 +387,7 @@ preserves all colimits, forgetting the module structure both preserving and refl
 `f_!` preserving them by Stacks 0F5F; étale sheaves of `Λ`-modules are cocomplete, locally
 small, well-copowered and have a separator, so the special adjoint functor theorem applies. -/
 public theorem isLeftAdjoint_of_forgetModuleSheafIso (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f) :
@@ -416,7 +418,7 @@ variable [HasDerivedCategory.{w} (ModuleSheaf.{u, v, r} B X Λ)]
 composed with the localization. This is the functor whose total right derived functor is
 `Rf^!`; it is the chosen right adjoint of the `Λ`-linear lift of `f_!`. -/
 public abbrev moduleUpperShriekQh (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f) :
@@ -431,7 +433,7 @@ public abbrev moduleUpperShriekQh (f : X ⟶ Y)
 the direct image with compact support is exact, so it needs no deriving and induces a functor
 `D(X_étale, Λ) ⥤ D(Y_étale, Λ)` directly. -/
 public def moduleFShriekDerivedFunctor (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f) :
@@ -450,7 +452,7 @@ morphism and let `fShriekMod` be a `Λ`-linear lift of the direct image with com
 to any total right derived functor `Rf^! : D(Y_étale, Λ) ⥤ D(X_étale, Λ)` of `f^!`. -/
 @[stacks 0F5N "general coefficient ring Λ, from a Λ-linear lift of f_!"]
 public def moduleFShriekDerivedAdjunction (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (fShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ)
     (hlift : fShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B f)
@@ -476,3 +478,4 @@ end Module
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

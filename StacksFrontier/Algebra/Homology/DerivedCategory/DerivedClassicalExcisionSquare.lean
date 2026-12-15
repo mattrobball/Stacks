@@ -370,7 +370,7 @@ theorem derivedExcisionSquare (n : ℕ) (M : A) :
               (Rw'.map ((F.mapDerivedCategorySingleFunctor 0).hom.app M)) ≫
             (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived w' Rw' α'
               hres' n).hom.app (F.obj M)) =
-      ((G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.app
             (Rw.obj ((DerivedCategory.singleFunctor A 0).obj M)) ≫
           G.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived w Rw α
             hres n).hom.app M)) ≫
@@ -411,7 +411,7 @@ theorem derivedExcisionSquare (n : ℕ) (M : A) :
   -- the classical comparison, split
   have hcl : (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso w G (F ⋙ w') δ n ≪≫
         Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso F w' n).hom.app M =
-      (w.rightDerivedCompIso G n).inv.app M ≫
+      ((CategoryTheory.Functor.rightDerivedCompIso w G n)).inv.app M ≫
         (NatTrans.rightDerived δ.hom n).app M ≫
           (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso F w' n).hom.app M := by
     have h : (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso w G (F ⋙ w') δ n ≪≫

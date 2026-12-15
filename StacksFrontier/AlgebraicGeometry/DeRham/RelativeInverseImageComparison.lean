@@ -70,14 +70,14 @@ variable {W X S : Scheme.{u}} (p : W ⟶ X) (a : X ⟶ S)
 /-- The canonical morphism of ringed spaces `(W, (p ∘ a)^{-1}𝒪_S) ⟶ (X, a^{-1}𝒪_S)` over `p`. -/
 abbrev relativeInverseImageProjection :
     inverseImageBase (p ≫ a) ⟶ inverseImageBase a :=
-  RingedSpace.inverseImageCompProjection S.toRingedSpace a.base p.base
+  AlgebraicGeometry.RingedSpace.inverseImageCompProjection S.toRingedSpace a.base p.base
 
 /-- **The triangle over `S`**: the canonical morphism followed by the projection of
 `(X, a^{-1}𝒪_S)` to `S` is the projection of `(W, (p ∘ a)^{-1}𝒪_S)` to `S`. -/
 theorem relativeInverseImageProjection_comp :
     relativeInverseImageProjection p a ≫ inverseImageBaseProjection a =
       inverseImageBaseProjection (p ≫ a) :=
-  RingedSpace.inverseImageCompProjection_comp S.toRingedSpace a.base p.base
+  AlgebraicGeometry.RingedSpace.inverseImageCompProjection_comp S.toRingedSpace a.base p.base
 
 /-- The structural map `(p ∘ a)^{-1}𝒪_S ⟶ 𝒪_W`, typed at the composite `p ∘ a` of the two
 underlying continuous maps. -/
@@ -89,7 +89,7 @@ def compInverseImageStructureMap :
 /-- The structural map `(p ∘ a)^{-1}𝒪_S ⟶ 𝒪_W` is the one attached to the composite morphism of
 schemes. -/
 theorem compInverseImageStructureMap_eq :
-    compInverseImageStructureMap p a = inverseImageStructureMap (p ≫ a) := rfl
+    compInverseImageStructureMap p a = AlgebraicGeometry.inverseImageStructureMap (p ≫ a) := rfl
 
 /-- `(p ∘ a)^♯` is recovered from the structural map `(p ∘ a)^{-1}𝒪_S ⟶ 𝒪_W` by adjunction. -/
 theorem homEquiv_compInverseImageStructureMap :
@@ -100,26 +100,26 @@ theorem homEquiv_compInverseImageStructureMap :
 /-- The structure map of the canonical morphism, followed by the structural map
 `(p ∘ a)^{-1}𝒪_S ⟶ 𝒪_W`, is the structural map `a^{-1}𝒪_S ⟶ 𝒪_X` followed by `p^♯`. -/
 theorem inverseImageCompHom_comp_compInverseImageStructureMap :
-    RingedSpace.inverseImageCompHom S.toRingedSpace a.base p.base ≫
+    AlgebraicGeometry.RingedSpace.inverseImageCompHom S.toRingedSpace a.base p.base ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} p.base).map
           (compInverseImageStructureMap p a) =
-      inverseImageStructureMap a ≫ (⟨p.c⟩ :
+      AlgebraicGeometry.inverseImageStructureMap a ≫ (⟨p.c⟩ :
         X.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} p.base).obj W.sheaf) := by
   refine ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} a.base).homEquiv
     S.sheaf ((TopCat.Sheaf.pushforward CommRingCat.{u} p.base).obj W.sheaf)).injective ?_
   refine Eq.trans
     ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} a.base).homEquiv_naturality_right
-      (RingedSpace.inverseImageCompHom S.toRingedSpace a.base p.base)
+      (AlgebraicGeometry.RingedSpace.inverseImageCompHom S.toRingedSpace a.base p.base)
       ((TopCat.Sheaf.pushforward CommRingCat.{u} p.base).map
         (compInverseImageStructureMap p a))) ?_
   refine Eq.trans ?_
     (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} a.base).homEquiv_naturality_right
-      (inverseImageStructureMap a) (⟨p.c⟩ :
+      (AlgebraicGeometry.inverseImageStructureMap a) (⟨p.c⟩ :
         X.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} p.base).obj W.sheaf)).symm)
   refine Eq.trans (congrArg
     (fun t => t ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} a.base).map
       ((TopCat.Sheaf.pushforward CommRingCat.{u} p.base).map (compInverseImageStructureMap p a)))
-    (RingedSpace.homEquiv_inverseImageCompHom S.toRingedSpace a.base p.base)) ?_
+    (AlgebraicGeometry.RingedSpace.homEquiv_inverseImageCompHom S.toRingedSpace a.base p.base)) ?_
   refine Eq.trans ((Adjunction.homEquiv_unit
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (p.base ≫ a.base))
     S.sheaf W.sheaf (compInverseImageStructureMap p a)).symm.trans

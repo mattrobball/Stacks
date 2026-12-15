@@ -64,11 +64,13 @@ object is itself representable.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D C' D' : Type*} [Category* C] [Category* D] [Category* C'] [Category* D']
 
@@ -79,7 +81,7 @@ theorem isEquivalence_of_compIso_of_isEquivalence (R : C ⥤ D) (R' : C' ⥤ D')
     (hT : T.FullyFaithful)
     (hess : ∀ d : D, ∃ c : C, Nonempty (R'.obj (y.obj c) ≅ T.obj d)) : R.IsEquivalence := by
   have hRT : (R ⋙ T).FullyFaithful :=
-    (hy.comp (FullyFaithful.ofFullyFaithful R')).ofIso e.symm
+    (hy.comp (Functor.FullyFaithful.ofFullyFaithful R')).ofIso e.symm
   have := hT.faithful
   have hR : R.FullyFaithful := hRT.ofCompFaithful
   have := hR.full
@@ -92,8 +94,9 @@ theorem isEquivalence_of_compIso_of_isEquivalence (R : C ⥤ D) (R' : C' ⥤ D')
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Coherence of the identifications on representable sheaves -/
 
@@ -130,7 +133,7 @@ variable {X Y Z E : AlgebraicSpaces B S hS} (f : Y ⟶ X) (i : Z ⟶ X) (j : E �
 commutative square, conjugate to the comparison of the composite direct images, is the
 composite of the composition comparisons of the inverse images along `j ≫ f = g ≫ i`. -/
 theorem inverseImageIso_spacesPushforwardCompSquareIso_hom :
-    (Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
+    (CategoryTheory.Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
         (spacesToposAdjunction B S hS i) (spacesToposAdjunction B S hS j)
         (spacesToposAdjunction B S hS g) (spacesPushforwardCompSquareIso B S hS j g f i w)).hom =
       (spacesEtaleInverseImage_comp B S hS j f).inv ≫
@@ -144,7 +147,7 @@ theorem inverseImageIso_spacesPushforwardCompSquareIso_hom :
       (conjugateEquiv ((spacesToposAdjunction B S hS i).comp (spacesToposAdjunction B S hS g))
         (spacesToposAdjunction B S hS (g ≫ i))).symm
           (spacesBaseChange_pushforward_comp B S hS g i).hom := rfl
-  have e₀ : (Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
+  have e₀ : (CategoryTheory.Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
         (spacesToposAdjunction B S hS i) (spacesToposAdjunction B S hS j)
         (spacesToposAdjunction B S hS g) (spacesPushforwardCompSquareIso B S hS j g f i w)).hom =
       (conjugateEquiv ((spacesToposAdjunction B S hS i).comp (spacesToposAdjunction B S hS g))
@@ -188,7 +191,7 @@ def spacesEtaleModificationSquareIso :
 identifications of Stacks 04D3 it is the sheaf represented by the identification
 `(V ×_X Y) ×_Y E ≅ (V ×_X Z) ×_Z E` of the iterated base changes. -/
 theorem inverseImageIso_hom_app_yoneda (V : SpacesEtale B S hS X) :
-    (Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
+    (CategoryTheory.Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
         (spacesToposAdjunction B S hS i) (spacesToposAdjunction B S hS j)
         (spacesToposAdjunction B S hS g)
         (spacesPushforwardCompSquareIso B S hS j g f i w)).hom.app
@@ -260,14 +263,14 @@ def baseChangeYonedaNatIso {T Z' : AlgebraicSpaces B S hS} (y : T ⟶ Z') :
     (SpacesEtale.topology B S hS Z').yoneda ⋙ spacesEtaleInverseImage B S hS y ≅
       (spacesBaseChange B S hS y).functor ⋙ (SpacesEtale.topology B S hS T).yoneda :=
   NatIso.ofComponents (fun V => baseChangeYonedaIso B S hS y V)
-    (fun a => Adjunction.map_yoneda_map_comp_yonedaIso_hom _ a)
+    (fun a => CategoryTheory.Adjunction.map_yoneda_map_comp_yonedaIso_hom _ a)
 
 /-- The functor induced by the Yoneda embeddings of the spaces-étale sites on the categorical
 pullbacks, `(V', W, α) ↦ (h_{V'}, h_W, j⁻¹ h_{V'} ≅ h_{V' ×_Y E} ≅ h_{W ×_Z E} ≅ g⁻¹ h_W)`. -/
 def spacesEtaleModificationYoneda :
     CategoricalPullback (spacesBaseChange B S hS j).functor (spacesBaseChange B S hS g).functor ⥤
       CategoricalPullback (spacesEtaleInverseImage B S hS j) (spacesEtaleInverseImage B S hS g) :=
-  CategoricalPullback.map _ _ (SpacesEtale.topology B S hS Y).yoneda
+  CategoryTheory.Limits.CategoricalPullback.map _ _ (SpacesEtale.topology B S hS Y).yoneda
     (SpacesEtale.topology B S hS Z).yoneda (SpacesEtale.topology B S hS E).yoneda _ _
     (baseChangeYonedaNatIso B S hS g) (baseChangeYonedaNatIso B S hS j).symm
 
@@ -280,7 +283,7 @@ def spacesEtaleModificationYonedaFullyFaithful :
   have := (SpacesEtale.topology B S hS Z).yonedaFullyFaithful.full
   have := (SpacesEtale.topology B S hS Z).yonedaFullyFaithful.faithful
   have := (SpacesEtale.topology B S hS E).yonedaFullyFaithful.faithful
-  obtain ⟨h₁, h₂⟩ := induced_fullyFaithful_of_fullyFaithful
+  obtain ⟨h₁, h₂⟩ := CategoryTheory.induced_fullyFaithful_of_fullyFaithful
     (H := (spacesBaseChange B S hS j).functor) (I := (spacesBaseChange B S hS g).functor)
     (F := spacesEtaleInverseImage B S hS j) (G := spacesEtaleInverseImage B S hS g)
     (SpacesEtale.topology B S hS Y).yoneda (SpacesEtale.topology B S hS Z).yoneda
@@ -301,7 +304,7 @@ def spacesEtaleModificationRestrictionYonedaIso :
       (baseChangeYonedaIso B S hS i V).symm (by
         have h := inverseImageIso_hom_app_yoneda B S hS f i j g w V
         change (spacesEtaleInverseImage B S hS j).map (baseChangeYonedaIso B S hS f V).inv ≫
-            (Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
+            (CategoryTheory.Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
               (spacesToposAdjunction B S hS i) (spacesToposAdjunction B S hS j)
               (spacesToposAdjunction B S hS g)
               (spacesPushforwardCompSquareIso B S hS j g f i w)).hom.app
@@ -344,7 +347,7 @@ theorem isEquivalence_spacesEtaleModificationRestriction_of_representable
         (spacesEtaleModificationYoneda B S hS j g).obj A) →
       ∃ V : SpacesEtale B S hS X, Nonempty (G ≅ (SpacesEtale.topology B S hS X).yoneda.obj V)) :
     (spacesEtaleModificationRestriction B S hS f i j g w).IsEquivalence := by
-  refine Functor.isEquivalence_of_compIso_of_isEquivalence _
+  refine CategoryTheory.Functor.isEquivalence_of_compIso_of_isEquivalence _
     (spacesModificationRestriction B S hS f i j g w) (SpacesEtale.topology B S hS X).yoneda
     (spacesEtaleModificationYoneda B S hS j g)
     (spacesEtaleModificationRestrictionYonedaIso B S hS f i j g w)
@@ -356,3 +359,4 @@ theorem isEquivalence_spacesEtaleModificationRestriction_of_representable
   exact ⟨V, ⟨R.mapIso e.symm ≪≫ R.objObjPreimageIso _⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

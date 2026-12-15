@@ -76,7 +76,7 @@ spellings the statements use.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v v' v'' u u' u''
 
@@ -109,9 +109,9 @@ vanishing higher derived functors of `H`, by
 theorem rightAcyclic_of_exact_comp [HasDerivedCategory A]
     (F : A ⥤ B) (G : B ⥤ D) (H : A ⥤ D) [F.Additive] [G.Additive] [H.Additive]
     [G.PreservesHomology] [PreservesFiniteLimits H] (e : F ⋙ G ≅ H) {M : A}
-    (hM : F.rightAcyclic M) : H.rightAcyclic M := by
-  have h := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M).1.mp hM).2
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus H M).2 inferInstance]
+    (hM : (CategoryTheory.Functor.rightAcyclic F M)) : (CategoryTheory.Functor.rightAcyclic H M) := by
+  have h := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M).1.mp hM).2
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus H M).2 inferInstance]
   intro i hi
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff H hn M]
@@ -145,7 +145,7 @@ forgetting the module structure, and that forgetful functor is exact, so
 `Stacks.LeraySections.rightAcyclic_of_exact_comp` applies; the left exactness of `secF R U`
 it needs is `Stacks.SectionsExact.preservesFiniteLimits_secF`. -/
 theorem rightAcyclic_secF_of_rightAcyclic_evaluation (U : Opens Z) {M : SheafOfModules.{u} R}
-    (hM : (SheafOfModules.evaluation R (op U)).rightAcyclic M) : (secF R U).rightAcyclic M :=
+    (hM : (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation R (op U)) M)) : (CategoryTheory.Functor.rightAcyclic (secF R U) M) :=
   rightAcyclic_of_exact_comp _ _ _
     (Stacks.Cohomology.ModuleComparison.evaluationCompForgetIso R U) hM
 
@@ -176,7 +176,7 @@ for `Γ(V, -) : Mod(𝒪_Y) ⥤ Ab` over every open `V` of the target.
 in abelian groups, which is the only common target the two sides of the comparison have. -/
 theorem rightAcyclic_secF_modulePushforward_obj {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (V : Opens Y.carrier) (I : SheafOfModules.{u} (structureSheafRing X)) (hI : Injective I) :
-    (secF (structureSheafRing Y) V).rightAcyclic ((modulePushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (secF (structureSheafRing Y) V) ((modulePushforward f).obj I)) :=
   rightAcyclic_secF_of_rightAcyclic_evaluation (structureSheafRing Y) V
     (Stacks.Cohomology.DerivedPushforwardSections.rightAcyclic_modulePushforward_obj f V I hI)
 
@@ -184,7 +184,7 @@ theorem rightAcyclic_secF_modulePushforward_obj {X Y : RingedSpace.{u, u}} (f : 
 `Stacks.SchemeCohomology.modulePushforward_hom`. -/
 theorem rightAcyclic_secF_schemePushforward_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
     (V : Opens Y.carrier) (I : X.Modules) (hI : Injective I) :
-    (secF Y.ringCatSheaf V).rightAcyclic ((Scheme.Modules.pushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (secF Y.ringCatSheaf V) ((Scheme.Modules.pushforward f).obj I)) :=
   rightAcyclic_secF_modulePushforward_obj (Stacks.SchemeCohomology.hom f) V I hI
 
 end Pushforward

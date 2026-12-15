@@ -60,9 +60,10 @@ that no truncated or extended subtraction occurs.
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -79,7 +80,7 @@ def subvarietyStructureSheaf {X : Scheme.{u}} (W : IrreducibleCloseds X) : X.Mod
 
 /-- The structure sheaf of a closed subvariety is coherent on a locally Noetherian scheme. -/
 instance isCoherent_subvarietyStructureSheaf {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (W : IrreducibleCloseds X) : SheafOfModules.IsCoherent (subvarietyStructureSheaf W) :=
+    (W : IrreducibleCloseds X) : Root.SheafOfModules.IsCoherent (subvarietyStructureSheaf W) :=
   Stacks.Chow.isCoherent_pushforwardStructureSheaf _
 
 /-- The support of `𝒪_W` is `W`. -/
@@ -165,3 +166,4 @@ theorem schemeDeltaDimension_torSheaf_subvariety_le (K : Type u) [Field K] {X : 
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

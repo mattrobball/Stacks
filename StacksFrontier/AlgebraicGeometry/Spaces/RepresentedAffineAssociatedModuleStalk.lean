@@ -62,15 +62,17 @@ off for the reason recorded in
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 section Watts
@@ -260,25 +262,25 @@ end PullbackUnit
 /-- The endomorphism of `𝒪_{Spec A} = Ã` induced by multiplication by `a` on `A` takes the
 global section `1` to the global function `a`. -/
 theorem tilde_map_toSpanSingleton_val_app_top_one (A : CommRingCat.{u}) (a : A) :
-    ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))).val.app
-      (Opposite.op ⊤) (1 : Γ(Spec A, ⊤)) = (Scheme.ΓSpecIso A).inv a := by
+    ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))).val.app
+      (Opposite.op ⊤) (1 : Γ(AlgebraicGeometry.Spec A, ⊤)) = (AlgebraicGeometry.Scheme.ΓSpecIso A).inv a := by
   have h := congrArg (fun f => f (1 : A)) (congrArg ModuleCat.Hom.hom
-    (tilde.toOpen_map_app (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)) ⊤))
+    (AlgebraicGeometry.tilde.toOpen_map_app (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)) ⊤))
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h
-  refine (congrArg (fun y : Γ(Spec A, ⊤) =>
-    ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))).val.app
-      (Opposite.op ⊤) y) (map_one (Scheme.ΓSpecIso A).inv.hom)).symm.trans (h.trans ?_)
+  refine (congrArg (fun y : Γ(AlgebraicGeometry.Spec A, ⊤) =>
+    ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))).val.app
+      (Opposite.op ⊤) y) (map_one (AlgebraicGeometry.Scheme.ΓSpecIso A).inv.hom)).symm.trans (h.trans ?_)
   rw [ModuleCat.hom_ofHom, LinearMap.toSpanSingleton_apply, one_smul]
   rfl
 
 /-- An endomorphism `t` of `𝒪_Y`, restricted along an open immersion `f : X ⟶ Y` and read on
 `𝒪_X` through `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`, takes the global section `1`
 to the pullback along `f` of the global section `t(1)`. -/
-theorem restrictUnitIso_conj_val_app_top {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem restrictUnitIso_conj_val_app_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [_root_.AlgebraicGeometry.IsOpenImmersion f]
     (t : SheafOfModules.unit Y.ringCatSheaf ⟶ SheafOfModules.unit Y.ringCatSheaf) :
-    ((Scheme.Modules.restrictUnitIso f).inv ≫ (Scheme.Modules.restrictFunctor f).map t ≫
-      (Scheme.Modules.restrictUnitIso f).hom).val.app (Opposite.op ⊤) (1 : Γ(X, ⊤)) =
+    ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).inv ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map t ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom).val.app (Opposite.op ⊤) (1 : Γ(X, ⊤)) =
       f.appTop (t.val.app (Opposite.op ⊤) (1 : Γ(Y, ⊤))) := by
   change (f.appIso ⊤).hom (t.val.app (Opposite.op (f ''ᵁ ⊤)) ((f.appIso ⊤).inv 1)) = _
   rw [map_one]
@@ -288,7 +290,7 @@ theorem restrictUnitIso_conj_val_app_top {X Y : Scheme.{u}} (f : X ⟶ Y)
       (1 : Γ(Y, ⊤)) = (1 : Γ(Y, f ''ᵁ ⊤)) :=
     map_one (Y.presheaf.map (homOfLE le_top : f ''ᵁ ⊤ ⟶ ⊤).op).hom
   have key : Y.presheaf.map (homOfLE le_top : f ''ᵁ ⊤ ⟶ ⊤).op ≫ (f.appIso ⊤).hom = f.appTop := by
-    rw [Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     rfl
   simp only [ModuleCat.hom_comp] at hnat
   conv_lhs => rw [← h1]
@@ -299,50 +301,50 @@ theorem restrictUnitIso_conj_val_app_top {X Y : Scheme.{u}} (f : X ⟶ Y)
 `U`, at the open `⊤`, followed by restriction to the object corresponding to the identity chart
 of `yoneda.obj U`, is the identity of `Γ(T, ⊤)`: that object is `T` itself, over `T` by the
 identity. -/
-theorem structureSheaf_map_structureMap_app_top (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
+theorem structureSheaf_map_structureMap_app_top (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS :
     B.Contains S) (U : BigFppfOver B S hS)
     (g : (representedSmallEtaleEquivalence B S hS U).functor.obj (selfChart B S hS U) ⟶
-      _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤)
     (z : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map g.op
-      ((_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      ((AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (Opposite.op ⊤) z) = z := by
-  simp only [_root_.AlgebraicGeometry.SmallEtale.structureSheaf_obj,
-    _root_.AlgebraicGeometry.SmallEtale.structureMap_hom_app]
-  have hw : ((_root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+  simp only [AlgebraicGeometry.SmallEtale.structureSheaf_obj,
+    AlgebraicGeometry.SmallEtale.structureMap_hom_app]
+  have hw : ((AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         Over.post (associatedBigEtaleSite B).inclusion).map g).left ≫
       (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι = 𝟙 _ :=
-    Over.w ((_root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+    Over.w ((AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         Over.post (associatedBigEtaleSite B).inclusion).map g)
-  change (((_root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+  change (((AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         Over.post (associatedBigEtaleSite B).inclusion).map g).left.appTop)
       ((⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι.appTop z) = z
-  have key := (Scheme.Hom.comp_appTop _ _).symm.trans (congrArg Scheme.Hom.appTop hw)
+  have key := (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).symm.trans (congrArg AlgebraicGeometry.Scheme.Hom.appTop hw)
   exact (ConcreteCategory.congr_hom key z).trans rfl
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
   (x : GeometricPoint B S hS (yoneda.obj U))
-  (A : CommRingCat.{u}) (i : (BigFppfOver.toScheme B S hS).obj U ≅ Spec A)
+  (A : CommRingCat.{u}) (i : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec A)
 
 /-- The associated module on `yoneda.obj U` of the restriction to `T` of `Ã = 𝒪_{Spec A}`
 is the structure sheaf: restriction along the isomorphism `i` carries `𝒪_{Spec A}` to `𝒪_T`, and
 `ε^*` carries `𝒪_T` to `𝒪`. -/
 def representedAffineUnitIso :
     (representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj
-      ((Scheme.Modules.restrictFunctor i.hom).obj ((tilde.functor A).obj (ModuleCat.of A A))) ≅
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).obj ((AlgebraicGeometry.tilde.functor A).obj (ModuleCat.of A A))) ≅
     SheafOfModules.unit (ringStructureSheaf B S hS (yoneda.obj U)) :=
   (representedModulePushforward B S hS U).mapIso
-    ((SheafOfModules.pullback (_root_.AlgebraicGeometry.SmallEtale.structureMap
+    ((SheafOfModules.pullback (AlgebraicGeometry.SmallEtale.structureMap
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).mapIso
-      (Scheme.Modules.restrictUnitIso i.hom) ≪≫
-    @asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom) ≪≫
+    @asIso _ _ _ _ _ (AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
 
 /-- **Multiplication by `a ∈ A`, carried to the structure sheaf of `yoneda.obj U`, is
@@ -352,68 +354,68 @@ of `A` takes the section `1` over the identity chart to `i^*(a)`. -/
 theorem representedAffineUnitIso_conj_val_app_one (a : A) :
     (representedAffineUnitIso B S hS U A i).hom.val.app (Opposite.op (selfChart B S hS U))
       (((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
-        ((Scheme.Modules.restrictFunctor i.hom).map
-          ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))))).val.app
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map
+          ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))))).val.app
             (Opposite.op (selfChart B S hS U))
         ((representedAffineUnitIso B S hS U A i).inv.val.app (Opposite.op (selfChart B S hS U))
           (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))) =
-      i.hom.appTop ((Scheme.ΓSpecIso A).inv a) := by
-  let φ := _root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      i.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso A).inv a) := by
+  let φ := AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
-  let t := (tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))
+  let t := (AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))
   let h : SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⟶
       SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf :=
     CategoryStruct.comp
       (obj := SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
-      (Scheme.Modules.restrictUnitIso i.hom).inv
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).inv
       (CategoryStruct.comp
         (obj := SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
-        ((Scheme.Modules.restrictFunctor i.hom).map t) (Scheme.Modules.restrictUnitIso i.hom).hom)
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map t) (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).hom)
   let Y := (representedSmallEtaleEquivalence B S hS U).functor.obj (selfChart B S hS U)
   have hc : ∀ z, (inv (SheafOfModules.pullbackObjUnitToUnit φ) ≫ (SheafOfModules.pullback φ).map h ≫
       SheafOfModules.pullbackObjUnitToUnit φ).val.app (Opposite.op Y) z =
       (SheafOfModules.pullbackObjUnitToUnit φ).val.app (Opposite.op Y)
-        (((SheafOfModules.pullback φ).map (Scheme.Modules.restrictUnitIso i.hom).hom).val.app
+        (((SheafOfModules.pullback φ).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).hom).val.app
           (Opposite.op Y)
-        (((SheafOfModules.pullback φ).map ((Scheme.Modules.restrictFunctor i.hom).map t)).val.app
+        (((SheafOfModules.pullback φ).map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map t)).val.app
           (Opposite.op Y)
-        (((SheafOfModules.pullback φ).map (Scheme.Modules.restrictUnitIso i.hom).inv).val.app
+        (((SheafOfModules.pullback φ).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).inv).val.app
           (Opposite.op Y)
         ((inv (SheafOfModules.pullbackObjUnitToUnit φ)).val.app (Opposite.op Y) z)))) := by
     intro z
     have e' : (SheafOfModules.pullback φ).map h =
-        (SheafOfModules.pullback φ).map (Scheme.Modules.restrictUnitIso i.hom).inv ≫
-          (SheafOfModules.pullback φ).map ((Scheme.Modules.restrictFunctor i.hom).map t) ≫
-            (SheafOfModules.pullback φ).map (Scheme.Modules.restrictUnitIso i.hom).hom :=
+        (SheafOfModules.pullback φ).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).inv ≫
+          (SheafOfModules.pullback φ).map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map t) ≫
+            (SheafOfModules.pullback φ).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).hom :=
       ((SheafOfModules.pullback φ).map_comp _ _).trans
         (congrArg (fun k => (SheafOfModules.pullback φ).map
-          (Scheme.Modules.restrictUnitIso i.hom).inv ≫ k)
+          (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i.hom).inv ≫ k)
           ((SheafOfModules.pullback φ).map_comp _ _))
     rw [e']
     rfl
   refine (hc (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))).symm.trans ?_
-  let g : Y ⟶ _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+  let g : Y ⟶ AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤ :=
-    _root_.AlgebraicGeometry.SmallEtale.homOfRangeLe _ _ _ ⊤ (by simp)
+    AlgebraicGeometry.SmallEtale.homOfRangeLe _ _ _ ⊤ (by simp)
   let c := inv (SheafOfModules.pullbackObjUnitToUnit φ) ≫ (SheafOfModules.pullback φ).map h ≫
       SheafOfModules.pullbackObjUnitToUnit φ
-  have hnat := congrArg (fun f => f (1 : (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  have hnat := congrArg (fun f => f (1 : (AlgebraicGeometry.SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.obj
-        (Opposite.op (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (Opposite.op (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤))))
     (congrArg ModuleCat.Hom.hom (c.val.naturality g.op))
   simp only [ModuleCat.hom_comp] at hnat
-  have h1 := map_one ((_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+  have h1 := map_one ((AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map g.op).hom
   have s3 := pullbackObjUnitToUnit_conj_val_app_one φ h (Opposite.op ⊤)
   have k2 := restrictUnitIso_conj_val_app_top i.hom t
   have k1 := tilde_map_toSpanSingleton_val_app_top_one A a
-  have hz := structureSheaf_map_structureMap_app_top B S hS U g (i.hom.appTop ((Scheme.ΓSpecIso
+  have hz := structureSheaf_map_structureMap_app_top B S hS U g (i.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso
       A).inv a))
   refine (congrArg (fun y => c.val.app (Opposite.op Y) y) h1).symm.trans ?_
   refine hnat.trans ?_
   refine Eq.trans ?_ hz
-  exact congrArg (fun y => ((_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  exact congrArg (fun y => ((AlgebraicGeometry.SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
         g.op) y)
     (s3.trans (congrArg (fun y => φ.hom.app (Opposite.op ⊤) y)
@@ -557,7 +559,7 @@ def representedAffineStalkRingHom :
       (selfChart B S hS U) (selfChartLift B S hS U x)
       (smallEtaleRingedTopos B S hS
         ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O.obj).hom.comp
-    (i.hom.appTop.hom.comp (Scheme.ΓSpecIso A).inv.hom)
+    (i.hom.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso A).inv.hom)
 
 /-- Read in the étale local ring `𝒪_{h_U, x̄}`, the image of `a ∈ A` under
 `AlgebraicGeometry.Space.representedAffineStalkRingHom` is the germ of `i^*(a)` on the canonical
@@ -566,7 +568,7 @@ theorem pointStalkRingEquiv_representedAffineStalkRingHom (a : A) :
     pointStalkRingEquiv B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ x
         (representedAffineStalkRingHom B S hS U x A i a) =
       etaleLocalRingGerm B S hS (yoneda.obj U) x (Opposite.op (selfNeighborhood B S hS U x))
-        (i.hom.appTop ((Scheme.ΓSpecIso A).inv a)) :=
+        (i.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso A).inv a)) :=
   pointStalkRingEquiv_germ_neighborhood B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ x
     (selfNeighborhood B S hS U x) _
 
@@ -574,7 +576,7 @@ theorem pointStalkRingEquiv_representedAffineStalkRingHom (a : A) :
 geometric point `x̄`, for `T ≅ Spec A`. -/
 abbrev representedAffineStalkFunctor : ModuleCat.{u} A ⥤ ModuleCat.{u}
     (geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x) :=
-  tilde.functor A ⋙ Scheme.Modules.restrictFunctor i.hom ⋙
+  AlgebraicGeometry.tilde.functor A ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom ⋙
     representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U) ⋙
     Stacks.sheafModuleFiberOfCommRing
       (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
@@ -628,7 +630,7 @@ theorem representedAffineStalkFunctor_map_generator (a : A) :
     (Θ.apply_symm_apply (representedUnitGerm B S hS U x))).symm
   have hK := representedAffineUnitIso_conj_val_app_one B S hS U A i a
   have hR := toPresheafFiber_smul_representedUnitGerm B S hS U x (selfChart B S hS U)
-    (selfChartLift B S hS U x) (i.hom.appTop ((Scheme.ΓSpecIso A).inv a))
+    (selfChartLift B S hS U x) (i.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso A).inv a))
   refine Eq.trans ?_ hR.symm
   have m1 := sheafModuleFiberOfCommRing_map_germ B S hS U x (representedAffineUnitIso B S hS U A
       i).inv
@@ -636,8 +638,8 @@ theorem representedAffineStalkFunctor_map_generator (a : A) :
     (1 : (ringStructureSheaf B S hS (yoneda.obj U)).obj.obj (Opposite.op (selfChart B S hS U)))
   have m2 := sheafModuleFiberOfCommRing_map_germ B S hS U x
     ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
-        ((Scheme.Modules.restrictFunctor i.hom).map
-          ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)))))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map
+          ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)))))
     (selfChart B S hS U) (selfChartLift B S hS U x)
     ((representedAffineUnitIso B S hS U A i).inv.val.app (Opposite.op (selfChart B S hS U))
       (1 : (ringStructureSheaf B S hS (yoneda.obj U)).obj.obj (Opposite.op (selfChart B S hS U))))
@@ -645,16 +647,16 @@ theorem representedAffineStalkFunctor_map_generator (a : A) :
       i).hom
     (selfChart B S hS U) (selfChartLift B S hS U x)
     (((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
-        ((Scheme.Modules.restrictFunctor i.hom).map
-          ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))))).val.app
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map
+          ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a))))).val.app
             (Opposite.op (selfChart B S hS U))
       ((representedAffineUnitIso B S hS U A i).inv.val.app (Opposite.op (selfChart B S hS U))
         (1 : (ringStructureSheaf B S hS (yoneda.obj U)).obj.obj
           (Opposite.op (selfChart B S hS U)))))
   exact (congrArg Θ ((congrArg (Fib.map
       ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
-        ((Scheme.Modules.restrictFunctor i.hom).map
-          ((tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)))))) m1).trans
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map
+          ((AlgebraicGeometry.tilde.functor A).map (ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)))))) m1).trans
               m2)).trans
     (m3.trans (congrArg (Stacks.toPresheafModuleFiber
         (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
@@ -669,9 +671,9 @@ theorem additive_representedAffineStalkFunctor :
         (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
         (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O).map
       ((congrArg (representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
-        ((congrArg (Scheme.Modules.restrictFunctor i.hom).map ((tilde.functor A).map_add (f := f)
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map ((AlgebraicGeometry.tilde.functor A).map_add (f := f)
             (g := g))).trans
-          (Scheme.Modules.restrictFunctor i.hom).map_add)).trans
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom).map_add)).trans
         (representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map_add)).trans
       (Stacks.sheafModuleFiberOfCommRing
         (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
@@ -759,7 +761,7 @@ instance preservesColimitsOfSize_representedAffineStalkFunctor :
           (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
           (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O) :=
     @comp_preservesColimits _ _ _ _ _ _ _ _ h2 (preservesColimitsOfSize_representedStalk B S hS U x)
-  have h4 : PreservesColimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor i.hom ⋙
+  have h4 : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom ⋙
       representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U) ⋙
         Stacks.sheafModuleFiberOfCommRing
           (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
@@ -772,7 +774,7 @@ underlying `U` with an isomorphism `i : T ≅ Spec A` and a geometric point `x̄
 the functor `M ↦ (ε^*(M̃|_T))_{x̄}` is extension of scalars along
 `AlgebraicGeometry.Space.representedAffineStalkRingHom`, naturally in the `A`-module `M`. -/
 def representedAffineAssociatedModuleStalkIso :
-    tilde.functor A ⋙ Scheme.Modules.restrictFunctor i.hom ⋙
+    AlgebraicGeometry.tilde.functor A ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor i.hom ⋙
         representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U) ⋙
         Stacks.sheafModuleFiberOfCommRing
           (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
@@ -786,3 +788,5 @@ def representedAffineAssociatedModuleStalkIso :
 end Represented
 
 end AlgebraicGeometry.Space
+end
+end Stacks

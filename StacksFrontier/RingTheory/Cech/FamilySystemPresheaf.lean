@@ -437,7 +437,7 @@ def sectionsCoconeNat (V : Cᵒᵖ) : Cocone (cechDiagram F V) where
 
 /-- **The leg of the sections cocone at one index.** -/
 def sectionsLegNat (V : Cᵒᵖ) (S : F.GenSet V) :
-    Cech.cechComplex (fam S) (R.obj V) ⟶ sectionsNat F V :=
+    Root.Cech.cechComplex (fam S) (R.obj V) ⟶ sectionsNat F V :=
   (sectionsCoconeNat F V).ι.app S
 
 /-- The degree-`n` component of the leg at `S` is the colimit inclusion at `S`. -/

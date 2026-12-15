@@ -37,6 +37,7 @@ Stacks 0A1P on `f`, `E` and `𝒢^•` pass to `f_V`. This is the step "the ques
 * `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_derivedTensor_of_chartBaseChange`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -46,15 +47,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **Perfectness is local on the affine étale charts.** If the derived pullback of `E` to every
 affine étale chart of `Y` is perfect, then `E` is perfect. -/
@@ -160,7 +162,7 @@ variable {X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : 
 
 /-- A module of finite presentation on an algebraic space is quasi-coherent. -/
 theorem isQuasicoherentOnSite_of_isFinitePresentation (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsFinitePresentation) : F.IsQuasicoherentOnSite :=
+    (hF : F.IsFinitePresentation) : (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   have := hF
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_quasicoherentData
     (SheafOfModules.IsFinitePresentation.exists_quasicoherentData F).choose
@@ -209,3 +211,4 @@ end ModulePullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

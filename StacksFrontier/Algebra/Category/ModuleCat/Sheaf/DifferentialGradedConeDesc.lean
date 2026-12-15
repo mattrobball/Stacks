@@ -58,6 +58,7 @@ shift already uses them.
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -65,6 +66,7 @@ open CategoryTheory CategoryTheory.Limits
 universe t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -325,3 +327,4 @@ end Desc
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

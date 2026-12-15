@@ -109,11 +109,11 @@ variable [IsProper (X ↘ Spec (.of k))]
 The bridge and that closure are nonempty closed subsets covering the connected space `X`, so they
 meet. -/
 theorem nonempty_intersection_bridge
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    Nonempty (intersectionWithComplementaryCurve C) := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    Nonempty (AlgebraicGeometry.intersectionWithComplementaryCurve C) := by
   have := hC.isIntegral
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have hcompl : ((C.support : Set X))ᶜ ⊆ ((complementaryCurveIdeal C).support : Set X) := by
+  have : ConnectedSpace X := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have hcompl : ((C.support : Set X))ᶜ ⊆ ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
     change ((C.support.compl : X.Opens) : Set X) ⊆ _
     rw [← Scheme.Opens.range_ι]
     exact Scheme.Hom.range_subset_ker_support _
@@ -121,11 +121,11 @@ theorem nonempty_intersection_bridge
     fun I ⟨z⟩ => ⟨I.subschemeι.base z, by
       rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨z, rfl⟩⟩
   obtain ⟨x, -, hx⟩ := isPreconnected_closed_iff.1 isPreconnected_univ _ _ C.support.isClosed
-    (complementaryCurveIdeal C).support.isClosed (fun x _ => (em _).imp id (hcompl ·))
+    (AlgebraicGeometry.complementaryCurveIdeal C).support.isClosed (fun x _ => (em _).imp id (hcompl ·))
     (by rw [Set.univ_inter]; exact hne _ inferInstance)
     (by rw [Set.univ_inter]; exact hne _ hC.complementaryCurve_nonempty)
-  have hxW : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X) := by
-    simpa only [intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
+  have hxW : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X) := by
+    simpa only [AlgebraicGeometry.intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
       TopologicalSpace.Closeds.coe_inf, Set.mem_inter_iff] using hx
   rw [← Scheme.IdealSheafData.range_subschemeι] at hxW
   obtain ⟨w, -⟩ := hxW
@@ -137,14 +137,14 @@ closed. -/
 theorem topologicalKrullDim_intersection_bridge_eq_zero
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    topologicalKrullDim (intersectionWithComplementaryCurve C) = 0 := by
-  have hne : Nonempty (intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
-  have : T1Space (intersectionWithComplementaryCurve C) := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    topologicalKrullDim (AlgebraicGeometry.intersectionWithComplementaryCurve C) = 0 := by
+  have hne : Nonempty (AlgebraicGeometry.intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
+  have : T1Space (AlgebraicGeometry.intersectionWithComplementaryCurve C) := by
     refine ⟨fun w => ?_⟩
     exact isClosed_singleton_of_injective_of_isClosed_singleton_apply
-      (intersectionWithComplementaryCurveIdeal C).subschemeι.continuous
-      (intersectionWithComplementaryCurveIdeal C).subschemeι.isClosedEmbedding.injective
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.continuous
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.isClosedEmbedding.injective
       (isNode_of_mem_intersection_bridge k X hdim hnodal C hC w).1
   refine le_antisymm
     Stacks.Topology.Dimension.topologicalKrullDim_le_zero_of_quasiSober_of_t1Space ?_
@@ -158,24 +158,24 @@ zero-dimensional scheme proper over `k`, hence finite over `k`, and `Spec k'` is
 theorem isFinite_intersection_toSpec_bridgeSections
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     IsFinite (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) := by
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) := by
   have hcomp : (Scheme.IdealSheafData.inclusion (I := C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) ≫
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) ≫
         Spec.map (bridgeSectionsStructureMap C) =
-      (intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)) := by
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)) := by
     rw [Category.assoc, toSpecΓ_comp_bridgeSectionsStructureMap, ← Category.assoc,
       Scheme.IdealSheafData.inclusion_subschemeι]
-  have : IsFinite ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+  have : IsFinite ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
       (X ↘ Spec (.of k))) :=
-    isFinite_of_finiteType_of_dimension_zero k _
+    AlgebraicGeometry.isFinite_of_finiteType_of_dimension_zero k _
       (topologicalKrullDim_intersection_bridge_eq_zero hdim hnodal hC)
   have : IsFinite ((Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) ≫
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) ≫
       Spec.map (bridgeSectionsStructureMap (k := k) C)) := by rw [hcomp]; infer_instance
   exact IsFinite.of_comp (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ)
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ)
     (Spec.map (bridgeSectionsStructureMap (k := k) C))
 
 /-- **The points at which a rational bridge meets the closure of its complement all lie in one
@@ -185,55 +185,55 @@ curve `X'` at its closed points are Noetherian of Krull dimension at most one. -
 theorem exists_isAffineOpen_containing_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    ∃ U : (complementaryCurve C).Opens, IsAffineOpen U ∧
-      ∀ w : intersectionWithComplementaryCurve C,
-        (Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-          (J := intersectionWithComplementaryCurveIdeal C) le_sup_right).base w ∈ U := by
-  have : Finite (intersectionWithComplementaryCurve C) :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    ∃ U : (AlgebraicGeometry.complementaryCurve C).Opens, IsAffineOpen U ∧
+      ∀ w : AlgebraicGeometry.intersectionWithComplementaryCurve C,
+        (Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+          (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right).base w ∈ U := by
+  have : Finite (AlgebraicGeometry.intersectionWithComplementaryCurve C) :=
     finite_intersectionWithComplementaryCurve_bridge hdim hnodal hC
-  have hproper : IsProper (complementaryCurveι C ≫ (X ↘ Spec (.of k))) := inferInstance
-  have : IsLocallyNoetherian (complementaryCurve C) :=
-    LocallyOfFiniteType.isLocallyNoetherian (complementaryCurveι C ≫ (X ↘ Spec (.of k)))
-  have : CompactSpace (complementaryCurve C) :=
-    QuasiCompact.compactSpace_of_compactSpace (complementaryCurveι C ≫ (X ↘ Spec (.of k)))
-  have : AlgebraicGeometry.IsNoetherian (complementaryCurve C) := ⟨⟩
-  have : NoetherianSpace (complementaryCurve C) := inferInstance
-  have : X.IsSeparated := Scheme.IsSeparated.of_isSeparated (X ↘ Spec (.of k))
-  have : (complementaryCurve C).IsSeparated :=
-    Scheme.IsSeparated.of_isSeparated (complementaryCurveι C)
-  have hdimX' : topologicalKrullDim (complementaryCurve C) = 1 :=
+  have hproper : IsProper (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) := inferInstance
+  have : IsLocallyNoetherian (AlgebraicGeometry.complementaryCurve C) :=
+    LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k)))
+  have : CompactSpace (AlgebraicGeometry.complementaryCurve C) :=
+    QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k)))
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.complementaryCurve C) := ⟨⟩
+  have : NoetherianSpace (AlgebraicGeometry.complementaryCurve C) := inferInstance
+  have : X.IsSeparated := AlgebraicGeometry.Scheme.IsSeparated.of_isSeparated (X ↘ Spec (.of k))
+  have : (AlgebraicGeometry.complementaryCurve C).IsSeparated :=
+    AlgebraicGeometry.Scheme.IsSeparated.of_isSeparated (AlgebraicGeometry.complementaryCurveι C)
+  have hdimX' : topologicalKrullDim (AlgebraicGeometry.complementaryCurve C) = 1 :=
     topologicalKrullDim_complementaryCurve_eq_one
-      (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim
+      (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim
       hnodal C hC.complementaryCurve_nonempty
   -- each intersection point is a closed point of `X'`
-  have himg : ∀ w : intersectionWithComplementaryCurve C,
-      (complementaryCurveι C).base ((Scheme.IdealSheafData.inclusion
-          (I := complementaryCurveIdeal C)
-          (J := intersectionWithComplementaryCurveIdeal C) le_sup_right).base w) =
-        (intersectionWithComplementaryCurveIdeal C).subschemeι.base w := by
+  have himg : ∀ w : AlgebraicGeometry.intersectionWithComplementaryCurve C,
+      (AlgebraicGeometry.complementaryCurveι C).base ((Scheme.IdealSheafData.inclusion
+          (I := AlgebraicGeometry.complementaryCurveIdeal C)
+          (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right).base w) =
+        (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w := by
     intro w
     conv_rhs => rw [← Scheme.IdealSheafData.inclusion_subschemeι
-      (le_sup_right : complementaryCurveIdeal C ≤ intersectionWithComplementaryCurveIdeal C)]
+      (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)]
     rfl
-  have hzclosed : ∀ w : intersectionWithComplementaryCurve C,
-      IsClosed ({(Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_right).base w} :
-          Set (complementaryCurve C)) := by
+  have hzclosed : ∀ w : AlgebraicGeometry.intersectionWithComplementaryCurve C,
+      IsClosed ({(Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right).base w} :
+          Set (AlgebraicGeometry.complementaryCurve C)) := by
     intro w
     refine isClosed_singleton_of_injective_of_isClosed_singleton_apply
-      (complementaryCurveι C).continuous (complementaryCurveι C).isClosedEmbedding.injective ?_
+      (AlgebraicGeometry.complementaryCurveι C).continuous (AlgebraicGeometry.complementaryCurveι C).isClosedEmbedding.injective ?_
     rw [himg w]
     exact (isNode_of_mem_intersection_bridge k X hdim hnodal C hC w).1
-  refine exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components
-    (complementaryCurve C)
-    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact (complementaryCurve C))
-    (fun w : intersectionWithComplementaryCurve C =>
-      (Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_right).base w)
+  refine AlgebraicGeometry.exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components
+    (AlgebraicGeometry.complementaryCurve C)
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact (AlgebraicGeometry.complementaryCurve C))
+    (fun w : AlgebraicGeometry.intersectionWithComplementaryCurve C =>
+      (Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right).base w)
     (fun _ => inferInstance) fun w => ?_
-  rw [Ring.krullDimLE_iff, ← topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point
-    (complementaryCurveι C ≫ (X ↘ Spec (.of k))) _ (hzclosed w), Nat.cast_one, ← hdimX']
+  rw [Ring.krullDimLE_iff, ← AlgebraicGeometry.topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point
+    (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) _ (hzclosed w), Nat.cast_one, ← hdimX']
   exact topologicalKrullDimAt_le_topologicalKrullDim _
 
 /-- **The pushout situation of [Stacks, Tag 0E25] attached to a rational bridge.**  The closed
@@ -243,22 +243,22 @@ fibre condition of [Stacks, Tag 0ECI] is
 def bridgePushoutSituation
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
   haveI : IsFinite (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
     isFinite_intersection_toSpec_bridgeSections hdim hnodal hC
   { S := Spec (.of k)
-    X := complementaryCurve C
+    X := AlgebraicGeometry.complementaryCurve C
     Y := Spec Γ(C.subscheme, ⊤)
-    Z := intersectionWithComplementaryCurve C
-    pX := complementaryCurveι C ≫ (X ↘ Spec (.of k))
+    Z := AlgebraicGeometry.intersectionWithComplementaryCurve C
+    pX := AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))
     pY := Spec.map (bridgeSectionsStructureMap (k := k) C)
-    pZ := (intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))
-    i := Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_right
+    pZ := (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))
+    i := Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right
     j := Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ
     i_over := by
       rw [← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
     j_over := by
@@ -277,36 +277,36 @@ form that names the pushout: it is the scheme `AlgebraicGeometry.pushoutScheme` 
 theorem exists_contraction_pushoutScheme_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    ∃ c : X ⟶ pushoutScheme (bridgePushoutSituation hdim hnodal hC),
-      IsContractionOfRationalBridge hC c := by
-  let s : PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    ∃ c : X ⟶ AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC),
+      AlgebraicGeometry.IsContractionOfRationalBridge hC c := by
+  let s : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
     bridgePushoutSituation hdim hnodal hC
-  set Y := pushoutScheme s with hYdef
-  set a : complementaryCurve C ⟶ Y := pushoutInl s with hadef
-  set b : Spec Γ(C.subscheme, ⊤) ⟶ Y := pushoutInr s with hbdef
-  have hpo : IsPushout s.i s.j a b := (pushoutAlongClosedImmersionAndIntegral s).isPushout
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
-  have hbot : C ⊓ complementaryCurveIdeal C = ⊥ := inf_complementaryCurveIdeal_eq_bot C
-  have : IsIso (C ⊓ complementaryCurveIdeal C).subschemeι := hbot ▸ inferInstance
-  set e : (C ⊓ complementaryCurveIdeal C).subscheme ≅ X :=
-    asIso (C ⊓ complementaryCurveIdeal C).subschemeι with hedef
-  set hpush := Scheme.IdealSheafData.isPushout_subscheme_inf C (complementaryCurveIdeal C)
+  set Y := AlgebraicGeometry.pushoutScheme s with hYdef
+  set a : AlgebraicGeometry.complementaryCurve C ⟶ Y := AlgebraicGeometry.pushoutInl s with hadef
+  set b : Spec Γ(C.subscheme, ⊤) ⟶ Y := AlgebraicGeometry.pushoutInr s with hbdef
+  have hpo : IsPushout s.i s.j a b := (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have hbot : C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥ := inf_complementaryCurveIdeal_eq_bot C
+  have : IsIso (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι := hbot ▸ inferInstance
+  set e : (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subscheme ≅ X :=
+    asIso (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι with hedef
+  set hpush := AlgebraicGeometry.Scheme.IdealSheafData.isPushout_subscheme_inf C (AlgebraicGeometry.complementaryCurveIdeal C)
     with hpushdef
   have hglue : Scheme.IdealSheafData.inclusion (I := C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
         (C.subscheme.toSpecΓ ≫ b) =
-      Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_right ≫ a := by
+      Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right ≫ a := by
     rw [← Category.assoc]; exact hpo.w.symm
-  set desc : (C ⊓ complementaryCurveIdeal C).subscheme ⟶ Y :=
+  set desc : (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subscheme ⟶ Y :=
     hpush.desc (C.subscheme.toSpecΓ ≫ b) a hglue with hdescdef
-  have he_inv : (C ⊓ complementaryCurveIdeal C).subschemeι ≫ e.inv =
-      𝟙 (C ⊓ complementaryCurveIdeal C).subscheme := e.hom_inv_id
-  have hres : ∀ (I : X.IdealSheafData) (hI : C ⊓ complementaryCurveIdeal C ≤ I),
+  have he_inv : (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ e.inv =
+      𝟙 (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subscheme := e.hom_inv_id
+  have hres : ∀ (I : X.IdealSheafData) (hI : C ⊓ AlgebraicGeometry.complementaryCurveIdeal C ≤ I),
       I.subschemeι ≫ e.inv ≫ desc = Scheme.IdealSheafData.inclusion hI ≫ desc := fun I hI => by
     rw [← Scheme.IdealSheafData.inclusion_subschemeι hI, Category.assoc,
-      ← Category.assoc ((C ⊓ complementaryCurveIdeal C).subschemeι), he_inv, Category.id_comp]
+      ← Category.assoc ((C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι), he_inv, Category.id_comp]
   refine ⟨e.inv ≫ desc, hbot, a, b, hpo, ?_, ?_⟩
   · rw [← Category.assoc]
     exact (hres _ inf_le_right).trans (hpush.inr_desc (C.subscheme.toSpecΓ ≫ b) a hglue)
@@ -326,8 +326,8 @@ the one produced by `Stacks.Curves.exists_contraction_pushoutScheme_bridge`. -/
 theorem exists_pushout_contraction_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    ∃ (Y : Scheme.{u}) (c : X ⟶ Y), IsContractionOfRationalBridge hC c := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    ∃ (Y : Scheme.{u}) (c : X ⟶ Y), AlgebraicGeometry.IsContractionOfRationalBridge hC c := by
   obtain ⟨c, hc⟩ := exists_contraction_pushoutScheme_bridge hdim hnodal hC
   exact ⟨_, c, hc⟩
 

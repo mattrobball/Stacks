@@ -36,8 +36,8 @@ condition, a sheaf being separated, so `a • s` vanishes outright.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules
+open CategoryTheory MonoidalCategory Opposite _root_.Stacks.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe v u w
 

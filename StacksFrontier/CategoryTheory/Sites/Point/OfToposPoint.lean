@@ -63,7 +63,8 @@ density theorem "every presheaf is a colimit of representables" is Mathlib's
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe w v u
 
@@ -277,7 +278,7 @@ at coefficients `Type u` — the universe the representable sheaves and the stru
 at — and not merely at `Type (u + 1)`. -/
 theorem initiallySmall_sitePointFiber_elements_of_essentiallySmall [EssentiallySmall.{w} C] :
     InitiallySmall.{w} p.sitePointFiber.Elements :=
-  CategoryOfElements.initiallySmall_elements_of_essentiallySmall _
+  CategoryTheory.CategoryOfElements.initiallySmall_elements_of_essentiallySmall _
 
 /-! ### The point of the site attached to a point of the topos -/
 
@@ -631,3 +632,4 @@ theorem exists_sitePoint :
 end Small
 
 end PointOfTopos
+end Stacks

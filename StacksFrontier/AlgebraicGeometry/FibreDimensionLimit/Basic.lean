@@ -54,10 +54,11 @@ then so does every fibre of some `f_i`. This is [Stacks, Tag 05M5].
 * [Stacks Project, Tag 01Z3](https://stacks.math.columbia.edu/tag/01Z3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall AlgebraicGeometry
-  TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.InitiallySmall _root_.AlgebraicGeometry
+  _root_.TopologicalSpace
 
 universe u uI v
 
@@ -410,11 +411,11 @@ theorem topologicalKrullDim_fiber_le_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y
     TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   constructor
   · intro h x hx
-    rw [key x hx, topologicalKrullDimAt_eq_localKrullDim]
-    exact le_trans (le_iSup (fun w : (f : X → Y) ⁻¹' {s} ↦ localKrullDim _ w) ⟨x, hx⟩) h
+    rw [key x hx, TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
+    exact le_trans (le_iSup (fun w : (f : X → Y) ⁻¹' {s} ↦ TopologicalSpace.localKrullDim _ w) ⟨x, hx⟩) h
   · intro h
     refine iSup_le fun w ↦ ?_
-    rw [← topologicalKrullDimAt_eq_localKrullDim, ← key w.val w.property]
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, ← key w.val w.property]
     exact h w.val w.property
 
 /-! ### Fibre dimension in the limit -/
@@ -486,7 +487,7 @@ public theorem exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_cofilter
   have hYjac : ∀ i : I, JacobsonSpace ((baseChangeSystem φ g).obj i) := fun i ↦
     LocallyOfFiniteType.jacobsonSpace (pullback.snd (φ.app i) (g ≫ cS.π.app i))
   have hYnoe : ∀ i : I, NoetherianSpace ((baseChangeSystem φ g).obj i) := fun i ↦
-    have : IsNoetherian ((baseChangeSystem φ g).obj i) := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian ((baseChangeSystem φ g).obj i) := ⟨⟩
     inferInstance
   have hπ : ∀ j : I, IsClosedImmersion ((baseChangeSystemCone φ hf g).π.app j) := fun j ↦
     MorphismProperty.of_isPullback
@@ -595,3 +596,4 @@ public theorem exists_forall_topologicalKrullDim_fiber_le_of_isLimit
 end AlgebraicGeometry
 
 end
+end Stacks

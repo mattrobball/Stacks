@@ -116,14 +116,14 @@ subsets of `γ` (`Stacks.SheafOfModules.exteriorPowerOverFreeIsoOfIsoFree`), and
 subsets once `n > #γ`, so `N = #γ` works.
 
 The bound genuinely depends on the point: the rank of `Ω_{X/Y}` need not be bounded on `X`. -/
-theorem exists_isZero_relativeDifferentialForms_over_of_smooth [Smooth f] (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isZero_relativeDifferentialForms_over_of_smooth [Smooth f] (x : X) :
     ∃ (U : X.Opens) (_ : x ∈ U) (N : ℕ), ∀ n : ℕ, N < n →
-      IsZero ((Scheme.Hom.relativeDifferentialForms f (n : ℤ)).over U) := by
+      IsZero ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)).over U) := by
   classical
-  have h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf)
-      (Scheme.Hom.relativeDifferentials f) :=
-    Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
+  have h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
   obtain ⟨q, hq, hfin⟩ := h.exists_isFiniteLocallyFreeData
   have hc := q.coversTop
   rw [_root_.Opens.coversTop_iff] at hc
@@ -133,9 +133,9 @@ theorem exists_isZero_relativeDifferentialForms_over_of_smooth [Smooth f] (x : X
   have : Finite ((q.generators i).I) := (hfin.isFiniteType i).finite
   let : LinearOrder ((q.generators i).I) := IsWellOrder.linearOrder WellOrderingRel
   refine ⟨q.X i, hi, Nat.card ((q.generators i).I), fun n hn => ?_⟩
-  have e : (Scheme.Hom.relativeDifferentials f).over (q.X i) ≅
+  have e : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).over (q.X i) ≅
       _root_.SheafOfModules.free
-        (R := (Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf).over (q.X i))
+        (R := (Stacks.CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf).over (q.X i))
         ((q.generators i).I) :=
     have := hq.isIso i
     (asIso (q.generators i).π).symm
@@ -144,10 +144,10 @@ theorem exists_isZero_relativeDifferentialForms_over_of_smooth [Smooth f] (x : X
       ((ENat.card_eq_coe_natCard _).trans_lt (ENat.natCast_lt_natCast.mpr hn)))
   exact IsZero.of_iso
     (Stacks.SheafOfModules.isZero_free_of_isEmpty
-      (R := (Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf).over (q.X i))
+      (R := (Stacks.CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf).over (q.X i))
       ↥(Set.powersetCard ((q.generators i).I) n))
     (Stacks.SheafOfModules.exteriorPowerOverFreeIsoOfIsoFree
-      (Scheme.Hom.deRhamAlgebras f) (q.X i) n ((q.generators i).I) e)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (q.X i) n ((q.generators i).I) e)
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -174,7 +174,7 @@ theorem isLocallyBounded_deRhamCochainComplex [Smooth f] :
   classical
   intro x
   obtain ⟨U, hxU, N, hN⟩ :=
-    Scheme.Hom.exists_isZero_relativeDifferentialForms_over_of_smooth f x
+    AlgebraicGeometry.Scheme.Hom.exists_isZero_relativeDifferentialForms_over_of_smooth f x
   refine ⟨U, hxU, (Finset.range (N + 1)).image (fun n : ℕ => (n : ℤ)), fun i hi => ?_⟩
   rcases lt_or_ge i 0 with hneg | hpos
   · exact Stacks.SheafOfModules.OnSpace.isZero_over_of_isZero (inverseImageBase f)
@@ -187,7 +187,7 @@ theorem isLocallyBounded_deRhamCochainComplex [Smooth f] :
     refine IsZero.of_iso ?_
       ((_root_.SheafOfModules.overFunctor (structureSheafRing (inverseImageBase f)) U).mapIso
         (HomologicalComplex.extendXIso
-          (show CochainComplex (Modules (inverseImageBase f)) ℕ from Scheme.Hom.deRhamComplex f)
+          (show CochainComplex (Modules (inverseImageBase f)) ℕ from AlgebraicGeometry.Scheme.Hom.deRhamComplex f)
           ComplexShape.embeddingUpNat (i := n) rfl))
     exact Stacks.SheafOfModules.isZero_restrictScalars_over_of_isZero_over _ _ U (hN n hn)
 

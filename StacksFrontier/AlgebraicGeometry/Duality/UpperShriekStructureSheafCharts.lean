@@ -52,8 +52,8 @@ the chart `U ⟶ V` by its closure in `Pⁿ_V`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -71,9 +71,9 @@ inverse image `Stacks.Duality.twistedInverseImage`. -/
 theorem nonempty_twistedInverseImage_specMap_derivedTilde_iso {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (M : DerivedCategory (ModuleCat.{u} R)) :
     Nonempty ((twistedInverseImage (Spec.map φ)
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj ((derivedTilde R).obj M) ≅
-      (derivedTilde S).obj ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj M)) :=
-  let ⟨e⟩ := derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom φ
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj ((AlgebraicGeometry.derivedTilde R).obj M) ≅
+      (AlgebraicGeometry.derivedTilde S).obj ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj M)) :=
+  let ⟨e⟩ := AlgebraicGeometry.derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom φ
     (twistedInverseImageAdjunction (Spec.map φ)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
   ⟨e.app M⟩
@@ -165,7 +165,7 @@ theorem nonempty_twistedInverseImage_chartImmersion_iso
     letI : IsAffine U.toScheme := hU
     Nonempty (((twistedInverseImage (chartImmersion U hU p)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-          (((derivedTilde (CommRingCat.of p.Poly)).obj
+          (((AlgebraicGeometry.derivedTilde (CommRingCat.of p.Poly)).obj
             ((Stacks.Injectives.grothendieckModelEquiv (ModuleCat.{u} p.Poly)).functor.obj N))⟦
             (p.variableCount : ℤ)⟧)).obj ≅
       (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard _) _ _ _ _
@@ -182,7 +182,7 @@ theorem nonempty_twistedInverseImage_chartImmersion_iso
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map ψ))).rightAdjointCommShift ℤ
   let N' := (Stacks.Injectives.grothendieckModelEquiv (ModuleCat.{u} p.Poly)).functor.obj N
   obtain ⟨e₁⟩ := nonempty_twistedInverseImage_specMap_derivedTilde_iso ψ N'
-  let O := (derivedTilde P).obj N'
+  let O := (AlgebraicGeometry.derivedTilde P).obj N'
   let ιQ := ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := (Spec Γ(X, U)).Modules)
     (SheafOfModules.isQuasicoherent (Spec Γ(X, U)).ringCatSheaf))
   let Rs := (Scheme.Modules.restrictFunctor e).mapDerivedCategory
@@ -269,8 +269,8 @@ def restrictedDerivedRestrictInvIsoDerivedTilde {Z : Scheme.{u}} {R : CommRingCa
     (e : K.obj ≅ (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard _) _ _ _ _
       (tilde.functor R ⋙ Scheme.Modules.restrictFunctor eZ.hom) _ _ _).obj ω) :
     (OpenImmersion.restrictedDerivedRestrict eZ.inv).obj K ≅
-      (derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω) :=
-  let T := (derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω)
+      (AlgebraicGeometry.derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω) :=
+  let T := (AlgebraicGeometry.derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω)
   let e' : K ≅ (OpenImmersion.restrictedDerivedRestrict eZ.hom).obj T :=
     ObjectProperty.isoMk _ (e ≪≫
       Stacks.Injectives.mapDerivedCategoryObjIso (ModuleCat.{u} R)
@@ -291,15 +291,15 @@ def quasiCoherentDerivedPullbackSpecMapDerivedTildeIso {R : CommRingCat.{u}} {A 
     (ω : @DerivedCategory (ModuleCat.{u} R) _ _ (HasDerivedCategory.standard _)) :
     (quasiCoherentDerivedPullback' (Spec.map (CommRingCat.ofHom
         (MvPolynomial.C : R →+* p.Poly)))).obj
-          ((derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω)) ≅
-      (derivedTilde (CommRingCat.of p.Poly)).obj
+          ((AlgebraicGeometry.derivedTilde R).obj ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj ω)) ≅
+      (AlgebraicGeometry.derivedTilde (CommRingCat.of p.Poly)).obj
         ((Stacks.Injectives.grothendieckModelEquiv _).functor.obj
           (p.derivedExtension.{u, u}.obj ω)) :=
   letI : Limits.PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (MvPolynomial.C : R →+* p.Poly)) :=
     extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ p.flat_C
   ObjectProperty.isoMk _
-    ((affinePullbackComparison R (CommRingCat.of p.Poly)
+    ((AlgebraicGeometry.affinePullbackComparison R (CommRingCat.of p.Poly)
         (CommRingCat.ofHom MvPolynomial.C)).app _ ≪≫
       (tilde.functor (CommRingCat.of p.Poly)).mapDerivedCategory.mapIso
         ((Dualizing.totalDerivedExtensionScalarsIsoExtendScalarsOfModels _).app _ ≪≫
@@ -316,7 +316,7 @@ end Stacks.Duality
 namespace Stacks.Duality.ChartCompactification
 
 open AlgebraicGeometry _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -650,7 +650,7 @@ Noetherian and `f : X ⟶ Y` a morphism of `FTS S`, with any compactification `j
 variables, the restriction of `f^!𝒪_Y` to `U` is the associated sheaf of
 `φ^!(Γ(Y, V)) = RHom_P(Γ(X, U), P)[n]`. -/
 theorem upperShriekStructureSheafCharts {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f.left)) :
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     UpperShriekStructureSheafCharts f j := by
   intro V hV U hU hUV p
   exact nonempty_restrict_upperShriek_iso_tildeModel_of_isBoundedBelow f hU hV hUV p inferInstance j
@@ -664,7 +664,7 @@ end Stacks.Duality
 namespace Stacks.Duality
 
 open ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -678,7 +678,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
   E|_V = K~, E in D^+_QCoh, every compactification"]
 theorem upperShriekCharts
     {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f.left))
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (E : quasiCoherentDerivedCategory Y.left) (hE : DerivedCategoryB.IsBoundedBelow E.obj) :
     UpperShriekCharts f j E := by
   intro V hV U hU hUV p ω hω

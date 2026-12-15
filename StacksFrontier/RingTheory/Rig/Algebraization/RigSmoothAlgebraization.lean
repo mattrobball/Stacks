@@ -58,6 +58,7 @@ This file states Lemma 0GAR in the source's own formulation as the property
 * [Stacks Project, Tag 07GC](https://stacks.math.columbia.edu/tag/07GC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -518,3 +519,4 @@ private theorem exists_approximated_presentation
 end Rig
 
 end
+end Stacks

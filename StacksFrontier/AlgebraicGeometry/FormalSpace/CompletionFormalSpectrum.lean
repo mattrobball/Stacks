@@ -85,9 +85,10 @@ formed for an arbitrary set of points.
 * [Stacks Project, Tag 0GBA](https://stacks.math.columbia.edu/tag/0GBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Filter
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 universe u
 
@@ -419,7 +420,7 @@ def quotientStageToCompletion
       Space.completionSheaf B S hS
         (yoneda.obj (affineOver B S hS hA f))
         (zeroLocusPoints B S hS hA f I) :=
-  (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+  (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
     (quotientStageSection B S hS hA f I D hD J)
 
 /-- Under Yoneda for sheaves, the morphism of a quotient stage into the completion corresponds
@@ -430,7 +431,7 @@ private theorem sectionEquiv_quotientStageToCompletion
     (J : { K : Ideal (AdicCompletion I A) //
       @TopologicalRing.IsWeakIdealOfDefinition _ _
         (I.adicModuleTopology (AdicCompletion I A)) K }) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (quotientStageToCompletion B S hS hA f I D hD J) =
       quotientStageSection B S hS hA f I D hD J :=
   Equiv.apply_symm_apply _ _
@@ -449,13 +450,13 @@ theorem quotientStageToCompletion_naturality
       quotientStageToCompletion B S hS hA f I D hD J.ofDual := by
   have hsec := quotientStageSection_transition B S hS hA f I D hD
     (J := J.ofDual) (K := K.ofDual) (leOfHom g)
-  have hmap := congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm hsec
-  rw [Sheaf.sectionEquiv_symm_map] at hmap
-  change (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hmap := congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm hsec
+  rw [CategoryTheory.Sheaf.sectionEquiv_symm_map] at hmap
+  change (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map (D.transition (leOfHom g))) ≫
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (quotientStageSection B S hS hA f I D hD K.ofDual) =
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
       (quotientStageSection B S hS hA f I D hD J.ofDual)
   exact hmap
 
@@ -509,7 +510,7 @@ theorem completionComparison_overAffine
     (J : { K : Ideal (AdicCompletion I A) //
       @TopologicalRing.IsWeakIdealOfDefinition _ _
         (I.adicModuleTopology (AdicCompletion I A)) K }) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (formalSpectrumInclusion D (OrderDual.toDual J) ≫
         completionComparison B S hS hA f I D hD ≫
         Space.completionSheafInclusion B S hS
@@ -529,8 +530,8 @@ theorem completionComparison_overAffine
         (zeroLocusPoints B S hS hA f I))
       (completionComparison_stage B S hS hA f I D hD J))
   have hsec := sectionEquiv_quotientStageToCompletion B S hS hA f I D hD J
-  refine Eq.trans ((congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hassoc).trans
-    ((Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+  refine Eq.trans ((congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hassoc).trans
+    ((CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
           (quotientStageToCompletion B S hS hA f I D hD J)
           (Space.completionSheafInclusion B S hS
             (yoneda.obj (affineOver B S hS hA f))
@@ -757,9 +758,9 @@ private theorem stageLift_eq (hI : I.FG)
     (k : U ⟶ (D.stage J).obj) (l : U ⟶ (D.stage K).obj)
     (h : k ≫ quotientStageToAffine B S hS hA f I D hD J =
       l ≫ quotientStageToAffine B S hS hA f I D hD K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
         formalSpectrumInclusion D (OrderDual.toDual J) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map l ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map l ≫
         formalSpectrumInclusion D (OrderDual.toDual K) := by
   let L : { L : Ideal (AdicCompletion I A) //
       @TopologicalRing.IsWeakIdealOfDefinition _ _
@@ -795,33 +796,33 @@ private theorem stageLift_eq (hI : I.FG)
         @TopologicalRing.IsWeakIdealOfDefinition _ _
           (I.adicModuleTopology (AdicCompletion I A)) L })
       (m : U ⟶ (D.stage M).obj) (jm : OrderDual.toDual M ⟶ OrderDual.toDual L),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
           formalSpectrumInclusion D (OrderDual.toDual M) =
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (m ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map jm)) ≫
           formalSpectrumInclusion D (OrderDual.toDual L) := by
     intro M m jm
-    calc (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
+    calc (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
             formalSpectrumInclusion D (OrderDual.toDual M)
-        = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
-            ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
                 ((BigAffineFppf.inclusion B S hS).map (D.diagram.map jm)) ≫
               formalSpectrumInclusion D (OrderDual.toDual L)) :=
             congrArg
-              (fun z => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ z)
+              (fun z => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ z)
               (colimit.w (formalSpectrumDiagram D) jm).symm
-      _ = ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      _ = ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
               ((BigAffineFppf.inclusion B S hS).map (D.diagram.map jm))) ≫
             formalSpectrumInclusion D (OrderDual.toDual L) := (Category.assoc _ _ _).symm
-      _ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      _ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (m ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map jm)) ≫
             formalSpectrumInclusion D (OrderDual.toDual L) :=
             congrArg (fun z => z ≫ formalSpectrumInclusion D (OrderDual.toDual L))
-              ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp m
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp m
                 ((BigAffineFppf.inclusion B S hS).map (D.diagram.map jm))).symm
   exact (key J k j).trans
-    ((congrArg (fun z => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫
+    ((congrArg (fun z => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫
         formalSpectrumInclusion D (OrderDual.toDual L)) he).trans (key K l k').symm)
 
 /-- The section of `Spf (A^∧)` over an affine object of the site attached to a section of the
@@ -835,8 +836,8 @@ private def supportedSectionLift (hI : I.FG)
       (zeroLocusPoints B S hS hA f I)).toFunctor.obj (Opposite.op U.obj)) :
     (formalSpectrum D).obj.obj (Opposite.op U.obj) :=
   let e := exists_quotientStage_factor B S hS hA f I hI D hD U x.val.down x.property
-  Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map e.choose_spec.choose ≫
+  CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map e.choose_spec.choose ≫
       formalSpectrumInclusion D e.choose)
 
 /-- The section of `Spf (A^∧)` attached to a supported section is computed by any
@@ -854,10 +855,10 @@ private theorem supportedSectionLift_eq (hI : I.FG)
     (k : U.obj ⟶ (D.stage J).obj)
     (hk : k ≫ quotientStageToAffine B S hS hA f I D hD J = x.val.down) :
     supportedSectionLift B S hS hA f I hI D hD U x =
-      Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+      CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
           formalSpectrumInclusion D (OrderDual.toDual J)) := by
-  apply congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+  apply congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
   apply stageLift_eq B S hS hA f I hI D hD
   have e := exists_quotientStage_factor B S hS hA f I hI D hD U x.val.down x.property
   exact e.choose_spec.choose_spec.trans hk.symm
@@ -882,12 +883,12 @@ private theorem supportedSectionLift_map (hI : I.FG)
     supportedSectionLift_eq B S hS hA f I hI D hD U _ J (g.hom ≫ k) (by
       change (g.hom ≫ k) ≫ _ = g.hom ≫ x.val.down
       rw [Category.assoc, hk])]
-  exact (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+  exact (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
       ((congrArg (fun z => z ≫ formalSpectrumInclusion D (OrderDual.toDual J))
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp g.hom k)).trans
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp g.hom k)).trans
         (Category.assoc _ _ _))).trans
-    (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) g.hom
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+    (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) g.hom
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
         formalSpectrumInclusion D (OrderDual.toDual J)))
 
 /-- The comparison morphism sends the section of `Spf (A^∧)` attached to a supported section
@@ -907,16 +908,16 @@ private theorem supportedSectionLift_comparison (hI : I.FG)
         (zeroLocusPoints B S hS hA f I)).toFunctor).app (Opposite.op U.obj) x := by
   obtain ⟨J, k, hk⟩ := exists_quotientStage_factor B S hS hA f I hI D hD U x.val.down x.property
   rw [supportedSectionLift_eq B S hS hA f I hI D hD U x J k hk]
-  refine Eq.trans (((Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+  refine Eq.trans (((CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
           formalSpectrumInclusion D (OrderDual.toDual J))
         (completionComparison B S hS hA f I D hD)).symm.trans
-      (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+      (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
         ((Category.assoc _ _ _).trans
           (congrArg
-            (fun z => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ z)
+            (fun z => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ z)
             (completionComparison_stage B S hS hA f I D hD J))))).trans
-    ((Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) k
+    ((CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) k
         (quotientStageToCompletion B S hS hA f I D hD J)).trans
       (congrArg (fun s => (Space.completionSheaf B S hS
             (yoneda.obj (affineOver B S hS hA f))
@@ -978,25 +979,25 @@ theorem isIso_completionComparison
       ⟨ULift.up (quotientStageToAffine B S hS hA f I D hD J.ofDual),
         quotientStage_hasImageIn B S hS hA f I D hD J.ofDual⟩
     have hsec := sectionEquiv_quotientStageToCompletion B S hS hA f I D hD J.ofDual
-    have hid : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    have hid : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (𝟙 (D.stage J.ofDual).obj) ≫
             formalSpectrumInclusion D (OrderDual.toDual J.ofDual) =
         formalSpectrumInclusion D J :=
       (congrArg (fun z => z ≫ formalSpectrumInclusion D (OrderDual.toDual J.ofDual))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id
           (D.stage J.ofDual).obj)).trans (Category.id_comp _)
     have hstage : quotientStageToCompletion B S hS hA f I D hD J.ofDual ≫ β =
         formalSpectrumInclusion D J :=
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
           (X := (BigAffineFppf.inclusion B S hS).obj (D.stage J.ofDual))
           (F := formalSpectrum D)).injective
-        ((Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
               (quotientStageToCompletion B S hS hA f I D hD J.ofDual) β).trans
           ((congrArg (fun s => β.hom.app (Opposite.op (D.stage J.ofDual).obj) s) hsec).trans
             (((hβ (D.stage J.ofDual) xJ).trans
                 (supportedSectionLift_eq B S hS hA f I hI D hD (D.stage J.ofDual) xJ
                   J.ofDual (𝟙 _) (Category.id_comp _))).trans
-              (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hid))))
+              (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hid))))
     exact h1.trans (hstage.trans (Category.comp_id (formalSpectrumInclusion D J)).symm)
   · apply Sheaf.hom_ext
     apply GrothendieckTopology.sheafify_hom_ext (BigFppfOver.topology B S hS) _ _
@@ -1012,3 +1013,4 @@ theorem isIso_completionComparison
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

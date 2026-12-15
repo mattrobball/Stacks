@@ -15,6 +15,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Strictly perfect complexes and the cone
@@ -326,3 +327,4 @@ theorem isStrictlyPerfect_mappingCone {K L : CochainComplex (OXMod.{u, w} X) ℤ
     exact isDirectSummandOfFiniteFree_biprod (hK.directSummand (i + 1)) (hL.directSummand i)
 
 end StrictlyPerfect
+end Stacks

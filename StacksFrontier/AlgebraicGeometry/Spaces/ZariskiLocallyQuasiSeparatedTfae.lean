@@ -72,13 +72,15 @@ is compatible with the covering sieves.
 * [Stacks Project, Tag 03W7](https://stacks.math.columbia.edu/tag/03W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- The restriction of a subfunctor of `F` along precomposition with a functor `H`: its
 sections over an object `U` are the sections of the subfunctor over `H.obj U`. -/
@@ -123,8 +125,9 @@ theorem mono_relocalizeAdjunction_unit_app {C : Type u} [Category* C] {X Y : C} 
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Images of open subspaces -/
 
@@ -191,36 +194,36 @@ theorem isZariskiCover_range_ι_comp {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 section Restrict
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Restriction of the base scheme preserves quasi-separatedness over the base.**
 Restriction preserves fibre products, so it carries the absolute diagonal of a presheaf over
 `S'` to the absolute diagonal of its restriction, up to the product comparison. -/
 theorem isQuasiSeparatedOver_relocalizeRestrict
     (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) (hF : IsQuasiSeparatedOver B S' hS' F) :
-    IsQuasiSeparatedOver B S hS ((OverShriek.relocalizeRestrict g).obj F) := by
+    IsQuasiSeparatedOver B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have hrestrict := OverShriek.relative_relocalizeRestrict_map g
+  have hrestrict := CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
     (inverseImage_restrictReindexSnd B S S' hS hS' g
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})) hF
-  have heq : (OverShriek.relocalizeRestrict g).map (diag F) ≫
-      prodComparison (OverShriek.relocalizeRestrict g) F F =
-        diag ((OverShriek.relocalizeRestrict g).obj F) := by
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) hF
+  have heq : (CategoryTheory.OverShriek.relocalizeRestrict g).map (diag F) ≫
+      prodComparison (CategoryTheory.OverShriek.relocalizeRestrict g) F F =
+        diag ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) := by
     refine prod.hom_ext ?_ ?_ <;>
       simp only [Category.assoc, prodComparison_fst, prodComparison_snd, ← Functor.map_comp,
         prod.lift_fst, prod.lift_snd] <;>
-      exact (OverShriek.relocalizeRestrict g).map_id F
+      exact (CategoryTheory.OverShriek.relocalizeRestrict g).map_id F
   have hdiag := MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
-    (prodComparison (OverShriek.relocalizeRestrict g) F F) _ hrestrict
+    (prodComparison (CategoryTheory.OverShriek.relocalizeRestrict g) F F) _ hrestrict
   rwa [heq] at hdiag
 
 /-- **Restriction of the base scheme preserves local surjectivity.** The image sieve of the
@@ -230,7 +233,7 @@ theorem isLocallySurjective_relocalizeRestrict_map
     {F G : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S' hS') f) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      ((OverShriek.relocalizeRestrict g).map f) := by
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   constructor
   intro A x
   change (Presheaf.imageSieve f x).functorPullback (Over.map g) ∈
@@ -248,13 +251,13 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 admits a quasi-compact surjective étale atlas by an affine scheme. -/
 abbrev HasAffineQuasiCompactEtaleAtlas (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ G),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
     IsQuasiCompact B S hS f ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f
 
 /-- **Stacks 03W7, the atlas data of condition (4).** A presheaf on the big fppf site of `S`
@@ -263,15 +266,15 @@ open of `S`. -/
 abbrev HasAffineQuasiCompactEtaleAtlasIntoAffineBase
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ G) (V : S.Opens),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-    IsAffineOpen V ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+    AlgebraicGeometry.IsAffineOpen V ∧
     (∀ t : (BigFppfOver.toScheme B S hS).obj U, (B.inclusion.map U.hom) t ∈ V) ∧
     IsQuasiCompact B S hS f ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f
 
 /-- **Stacks 03W7, condition (3).** There is a Zariski covering of `F` by open subspaces each
@@ -305,14 +308,14 @@ private theorem hasAffineQuasiCompactEtaleCoverIntoAffineBase_of_isQuasiCompact
     (hX : IsZariskiCover B S hS I X)
     (hqc : ∀ i (Y : Subfunctor (X i).toFunctor), IsAlgebraicSpace B S hS Y.toFunctor →
       ∀ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ Y.toFunctor) (V : S.Opens),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) f →
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) f →
-        IsAffineOpen V → (∀ t : (BigFppfOver.toScheme B S hS).obj U,
+        AlgebraicGeometry.IsAffineOpen V → (∀ t : (BigFppfOver.toScheme B S hS).obj U,
           (B.inclusion.map U.hom) t ∈ V) → IsQuasiCompact B S hS f) :
     HasAffineQuasiCompactEtaleCoverIntoAffineBase B S hS F := by
   classical
@@ -383,15 +386,15 @@ kernel-pair projection is quasi-compact because the atlas is. A quasi-separated 
 space is Zariski locally quasi-separated by Stacks 03JX, and Zariski local quasi-separatedness
 is inherited from a Zariski covering by Stacks 03KE. -/
 theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_hasAffineQuasiCompactEtaleCover
-    (hZ : B.Contains (⊤_ Scheme.{u})) (h : HasAffineQuasiCompactEtaleCover B S hS F) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (h : HasAffineQuasiCompactEtaleCover B S hS F) :
     IsAbsolutelyZariskiLocallyQuasiSeparated B S hS hZ F := by
   obtain ⟨I, X, hcover, hdata⟩ := h
   refine isAbsolutelyZariskiLocallyQuasiSeparated_of_isZariskiCover B S hS F hZ I X hcover
     fun i ↦ ?_
   obtain ⟨U, f, hU, hqc, hsurj, hetale⟩ := hdata i
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine isAbsolutelyZariskiLocallyQuasiSeparated_of_isAbsolutelyQuasiSeparated B S hS
@@ -411,59 +414,59 @@ member; it is quasi-separated over `S` because it is a subobject of that restric
 is quasi-separated over `S`; and the preimages still cover `F` because the covering sieves of
 the two slices correspond. -/
 theorem isZariskiLocallyQuasiSeparatedOver_of_isAbsolutelyZariskiLocallyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hF : IsAlgebraicSpace B S hS F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hF : IsAlgebraicSpace B S hS F)
     (h : IsAbsolutelyZariskiLocallyQuasiSeparated B S hS hZ F) :
     IsZariskiLocallyQuasiSeparatedOver B S hS F := by
   classical
   set b : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  set L := OverShriek.relocalizePresheafFunctor b
-  set R := OverShriek.relocalizeRestrict b
+  set L := CategoryTheory.OverShriek.relocalizePresheafFunctor b
+  set R := CategoryTheory.OverShriek.relocalizeRestrict b
   obtain ⟨I, U, hcover, hqs⟩ := h
-  set η := (OverShriek.relocalizeAdjunction b).unit.app F
-  have _ : Mono η := OverShriek.mono_relocalizeAdjunction_unit_app b F
+  set η := (CategoryTheory.OverShriek.relocalizeAdjunction b).unit.app F
+  have _ : Mono η := CategoryTheory.OverShriek.mono_relocalizeAdjunction_unit_app b F
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   -- the restrictions of the members of the covering, and their preimages in `F`
   set W : I → Subfunctor (R.obj (L.obj F)) := fun i ↦
-    Subfunctor.whiskerLeft (Over.map b).op (U i)
+    CategoryTheory.Subfunctor.whiskerLeft (Over.map b).op (U i)
   set V : I → Subfunctor F := fun i ↦ (W i).preimage η
-  have hLalg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (L.obj F) :=
-    isAlgebraicSpace_relocalize B ⟨S, hS⟩ ⟨⊤_ Scheme.{u}, hZ⟩ b F hF
+  have hLalg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (L.obj F) :=
+    isAlgebraicSpace_relocalize B ⟨S, hS⟩ ⟨⊤_ AlgebraicGeometry.Scheme.{u}, hZ⟩ b F hF
   have hRalg : IsAlgebraicSpace B S hS (R.obj (L.obj F)) :=
-    isAlgebraicSpace_relocalizeRestrict B S (⊤_ Scheme.{u}) hS hZ b (L.obj F) hLalg
+    isAlgebraicSpace_relocalizeRestrict B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ b (L.obj F) hLalg
   have hWalg : ∀ i, IsAlgebraicSpace B S hS (W i).toFunctor := fun i ↦
-    isAlgebraicSpace_relocalizeRestrict B S (⊤_ Scheme.{u}) hS hZ b (U i).toFunctor
+    isAlgebraicSpace_relocalizeRestrict B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ b (U i).toFunctor
       (hcover.1 i).1
   have hWopen : ∀ i, IsOpenImmersion B S hS (W i).ι := fun i ↦
-    OverShriek.relative_relocalizeRestrict_map b
-      (inverseImage_restrictReindexSnd B S (⊤_ Scheme.{u}) hS hZ b
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+    CategoryTheory.OverShriek.relative_relocalizeRestrict_map b
+      (inverseImage_restrictReindexSnd B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ b
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (hcover.1 i).2
   have hpb : ∀ i, IsPullback ((W i).fromPreimage η) (V i).ι (W i).ι η := fun i ↦
-    Subfunctor.isPullback_fromPreimage (W i) η
+    CategoryTheory.Subfunctor.isPullback_fromPreimage (W i) η
   have hVopen : ∀ i, IsOpenSubspace B S hS (V i) := fun i ↦
     ⟨(isAlgebraicSpace_pullback B S hS (W i).ι η (hWalg i) hF hRalg).of_iso
         (hpb i).isoPullback.symm,
       MorphismProperty.IsStableUnderBaseChange.of_isPullback (hpb i) (hWopen i)⟩
   refine ⟨I, V, ⟨hVopen, ?_⟩, fun i ↦ ?_⟩
   · -- the preimages still cover
-    have hd := isLocallySurjective_relocalizeRestrict_map B S hS (⊤_ Scheme.{u}) hZ b
-      (Sigma.desc fun i ↦ (U i).ι) hcover.2
+    have hd := isLocallySurjective_relocalizeRestrict_map B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ b
+      (Limits.Sigma.desc fun i ↦ (U i).ι) hcover.2
     refine ⟨fun {A} x => (BigFppfOver.topology B S hS).superset_covering ?_
       (hd.imageSieve_mem (η.app (Opposite.op A) x))⟩
     rintro T k ⟨y, hy⟩
     obtain ⟨⟨i⟩, z, rfl⟩ := Types.jointly_surjective_of_isColimit
       (isColimitOfPreserves
-        ((evaluation (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ (Type u)).obj
+        ((evaluation (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ (Type u)).obj
           (Opposite.op ((Over.map b).obj T)))
         (colimit.isColimit (Discrete.functor fun i ↦ (U i).toFunctor))) y
     have hnat : η.app (Opposite.op T) (F.map k.op x) =
@@ -484,7 +487,7 @@ theorem isZariskiLocallyQuasiSeparatedOver_of_isAbsolutelyZariskiLocallyQuasiSep
   · -- each preimage is quasi-separated over `S`
     have _ : Mono ((W i).fromPreimage η) := (hpb i).mono_fst_of_mono
     exact isQuasiSeparatedOver_of_mono B S hS ((W i).fromPreimage η)
-      (isQuasiSeparatedOver_relocalizeRestrict B S hS (⊤_ Scheme.{u}) hZ b
+      (isQuasiSeparatedOver_relocalizeRestrict B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ b
         (U i).toFunctor (hqs i))
 
 /-- **Stacks 03W7.** For an algebraic space over a scheme `S`, Zariski local
@@ -494,7 +497,7 @@ schemes — with or without the requirement that those affine schemes map into a
 `S` — are equivalent. -/
 @[stacks 03W7]
 theorem isZariskiLocallyQuasiSeparatedOver_tfae
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) :
     List.TFAE
       [IsZariskiLocallyQuasiSeparatedOver B S hS X,
@@ -520,3 +523,4 @@ theorem isZariskiLocallyQuasiSeparatedOver_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

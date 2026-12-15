@@ -168,19 +168,21 @@ so the split is necessary too.
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] modulePullback modulePullbackCompIso
   representedModuleObjPullbackIso representedAssociatedModulePullbackIso squarePullbackCompIso
   representedSmallEtaleModuleEquivalence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
 
 section Law
@@ -208,27 +210,27 @@ theorem representedAssociatedModulePullbackIso_comp_of_eq (p : T₁ ⟶ T₂) (q
     (hpq : yoneda.relativelyRepresentable (yoneda.map (p ≫ q)))
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T₃).Modules)
     (k : (representedSmallEtaleModuleEquivalence B S hS T₁).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₁) T₁.left.property).obj
-            ((Scheme.Modules.pullback (B.inclusion.map p.left)).obj
-              ((Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕))) ⟶
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map p.left)).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕))) ⟶
         (representedSmallEtaleModuleEquivalence B S hS T₁).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₁) T₁.left.property).obj
-            ((Scheme.Modules.pullback (B.inclusion.map (p ≫ q).left)).obj 𝓕)))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (p ≫ q).left)).obj 𝓕)))
     (hk : k = (representedSmallEtaleModuleEquivalence B S hS T₁).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T₁) T₁.left.property).map
-        ((Scheme.Modules.pullbackComp (B.inclusion.map p.left)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left)
           (B.inclusion.map q.left)).hom.app 𝓕))) :
     (modulePullback B S hS (representedSpaceMap B S hS p)).map
           (representedAssociatedModulePullbackIso B S hS q hq 𝓕).hom ≫
         (representedAssociatedModulePullbackIso B S hS p hp
-          ((Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕)).hom ≫ k =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕)).hom ≫ k =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
             (representedSpaceMap B S hS q)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T₃).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₃) T₃.left.property).obj 𝓕)) ≫
         (representedAssociatedModulePullbackIso B S hS (p ≫ q) hpq 𝓕).hom := by
   subst hk
@@ -254,7 +256,7 @@ theorem pullbackCompIso_hom_eq_pullbackComp (hsq : j ≫ a = b ≫ j') :
         (toShHom_square_of_comp_eq B S hS j j' b a hsq)
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom =
-      (Scheme.Modules.pullbackComp (B.inclusion.map b.left)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map b.left)
             (B.inclusion.map j'.left)).hom.app
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
@@ -265,7 +267,7 @@ theorem pullbackCompIso_hom_eq_pullbackComp (hsq : j ≫ a = b ≫ j') :
             (toShHom_square_of_comp_eq B S hS j j' b a hsq).symm)).app
             (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
-          (Scheme.Modules.pullbackComp (B.inclusion.map j.left)
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map j.left)
               (B.inclusion.map a.left)).inv.app
             (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) :=
@@ -279,10 +281,10 @@ The target transport is taken along an equality supplied as a hypothesis rather 
 the commutativity of the square of the site, so that no statement here mentions both spellings of
 the composite; see the implementation notes. -/
 theorem pullbackCompIso_eqToHom_app_eq (hsq : j ≫ a = b ≫ j')
-    (hA : (Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
+    (hA : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) =
-        (Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)) :
     (eqToHom (congrArg
@@ -311,31 +313,31 @@ directly, the objects would be fixed at the composite-of-schemes spelling instea
 reconciling the two under the associated-module functor and the identification of the sites costs
 about thirty seconds each — see the implementation notes. -/
 theorem pullbackComp_comp_eqToHom (hsq : j ≫ a = b ≫ j')
-    (hA : (Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
+    (hA : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) =
-        (Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))
-    (u : (Scheme.Modules.pullback (B.inclusion.map b.left)).obj
-          ((Scheme.Modules.pullback (B.inclusion.map j'.left)).obj
+    (u : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map b.left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map j'.left)).obj
             (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)) ⟶
-        (Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))
-    (hu : u = (Scheme.Modules.pullbackComp (B.inclusion.map b.left)
+    (hu : u = (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map b.left)
         (B.inclusion.map j'.left)).hom.app
       (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))
-    (v : (Scheme.Modules.pullback (B.inclusion.map j.left)).obj
-          ((Scheme.Modules.pullback (B.inclusion.map a.left)).obj
+    (v : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map j.left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map a.left)).obj
             (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)) ⟶
-        (Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))
-    (hv : v = (Scheme.Modules.pullbackComp (B.inclusion.map j.left)
+    (hv : v = (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map j.left)
         (B.inclusion.map a.left)).hom.app
       (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)) :
@@ -350,7 +352,7 @@ theorem pullbackComp_comp_eqToHom (hsq : j ≫ a = b ≫ j')
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫ v := by
   subst hu
   subst hv
-  refine ((Iso.eq_comp_inv (Iso.app (Scheme.Modules.pullbackComp
+  refine ((Iso.eq_comp_inv (Iso.app (AlgebraicGeometry.Scheme.Modules.pullbackComp
     (B.inclusion.map j.left) (B.inclusion.map a.left))
       (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))).mp ?_).symm
@@ -404,26 +406,26 @@ here, which is the failure those two lemmas exist for. -/
 theorem representedAssociatedModulePullbackIso_eqToHom {m m' : R ⟶ V'} (h : m = m')
     (hΦ : (modulePullback B S hS (representedSpaceMap B S hS m')).obj
           ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
         (modulePullback B S hS (representedSpaceMap B S hS m)).obj
           ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
           (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))))
     (hΨ : (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-            ((Scheme.Modules.pullback (B.inclusion.map m'.left)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map m'.left)).obj
               (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
         (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-            ((Scheme.Modules.pullback (B.inclusion.map m.left)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map m.left)).obj
               (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))) :
     (representedAssociatedModulePullbackIso B S hS m'
@@ -477,7 +479,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
               (representedSpaceMap B S hS a)
               (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)).hom.app
             ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
                 (Stacks.ClosedImmersion.idealSheaf
                   ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
@@ -486,7 +488,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
               (Stacks.ClosedImmersion.conormalSheaf
                 ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
                 (Stacks.ClosedImmersion.pullbackCompIso
                     (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
@@ -498,7 +500,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
                       ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom) ≫
             (representedAssociatedModulePullbackIso B S hS j
                 (relativelyRepresentable_yoneda_map B S hS j)
-                ((Scheme.Modules.pullback (B.inclusion.map a.left)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map a.left)).obj
                   (Stacks.ClosedImmersion.idealSheaf
                     ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))).inv ≫
               (modulePullback B S hS (representedSpaceMap B S hS j)).map
@@ -507,32 +509,32 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
                   (Stacks.ClosedImmersion.idealSheaf
                     ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).inv := by
   -- hA : the transport of the two pulled-back ideal sheaves, schemes side
-  have hA : (Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
+  have hA : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) =
-      (Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) :=
-    congrArg (fun m : R ⟶ V' => (Scheme.Modules.pullback (B.inclusion.map m.left)).obj
+    congrArg (fun m : R ⟶ V' => (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map m.left)).obj
       (Stacks.ClosedImmersion.idealSheaf
         ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)) hsq.symm
   -- hPsi : the same transport under the associated module and the identification of the sites
   have hΨ : (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-          ((Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (b ≫ j').left)).obj
             (Stacks.ClosedImmersion.idealSheaf
               ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
       (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-          ((Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (j ≫ a).left)).obj
             (Stacks.ClosedImmersion.idealSheaf
               ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) :=
     congrArg (fun m : R ⟶ V' => (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-        ((Scheme.Modules.pullback (B.inclusion.map m.left)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map m.left)).obj
           (Stacks.ClosedImmersion.idealSheaf
             ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))) hsq.symm
   -- hPhi : the transport along the commutativity of the square of represented spaces,
@@ -540,14 +542,14 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
   have hΦ : (modulePullback B S hS (representedSpaceMap B S hS b ≫
             representedSpaceMap B S hS j')).obj
           ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
               (Stacks.ClosedImmersion.idealSheaf
                 ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) =
       (modulePullback B S hS (representedSpaceMap B S hS j ≫
             representedSpaceMap B S hS a)).obj
           ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
               (Stacks.ClosedImmersion.idealSheaf
                 ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) :=
@@ -555,7 +557,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
           AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ =>
         (modulePullback B S hS h).obj
           ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
               (Stacks.ClosedImmersion.idealSheaf
                 ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))))
@@ -578,14 +580,14 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
   have hc := Iso.hom_inv_id_app (modulePullbackCompIso B S hS (representedSpaceMap B S hS j)
       (representedSpaceMap B S hS a))
     ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))
   have hc' := Iso.inv_hom_id_app (modulePullbackCompIso B S hS (representedSpaceMap B S hS j)
       (representedSpaceMap B S hS a))
     ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)))
@@ -600,7 +602,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
     (representedSpaceMap B S hS b) (representedSpaceMap B S hS a)
     (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq)
     ((representedSmallEtaleModuleEquivalence B S hS V').functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V') V'.left.property).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))) hΦ
@@ -608,7 +610,7 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
   have hmid := representedAssociatedModulePullbackIso_eqToHom B S hS j' hsq hΦ hΨ
   -- the ringed-space square comparison solved for the transport, pushed through two functors
   have hπ := Stacks.CategoryTheory.map_map_comp_eqToHom
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj R) R.left.property)
     (representedSmallEtaleModuleEquivalence B S hS R).functor
     (pullbackComp_comp_eqToHom B S hS j j' b a hsq hA _ rfl _ rfl) hΨ
@@ -639,13 +641,13 @@ theorem representedAssociatedModulePullbackIso_squarePullbackCompIso
   have hrot := Stacks.CategoryTheory.cancel_left_of_comp₃ hL2 hy
     (representedAssociatedModulePullbackIso B S hS j
       (relativelyRepresentable_yoneda_map B S hS j)
-      ((Scheme.Modules.pullback (B.inclusion.map a.left)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map a.left)).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))).hom rfl
   have hk := Stacks.CategoryTheory.eq_comp_of_cancel_left hrot
     (Iso.inv_hom_id (representedAssociatedModulePullbackIso B S hS j
       (relativelyRepresentable_yoneda_map B S hS j)
-      ((Scheme.Modules.pullback (B.inclusion.map a.left)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map a.left)).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom))))
   exact Stacks.CategoryTheory.eq_of_comp_cancel_right haux hk hc ht
@@ -678,7 +680,7 @@ theorem conormalSheafMap_representedConormalKernelIdealZPowIso_of_comp_eq
             (Stacks.ClosedImmersion.conormalSheaf
               ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               (Stacks.ClosedImmersion.conormalSheafMap
                 (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
@@ -693,3 +695,4 @@ theorem conormalSheafMap_representedConormalKernelIdealZPowIso_of_comp_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

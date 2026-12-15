@@ -16,9 +16,10 @@ matches their identifications of the residue field with `k` carries versality to
   does not depend on the affine-open presentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -337,7 +338,7 @@ noncomputable def formalObjectOfRebasedTruncations
     ((congrArg G.obj (ξ.level_eq n)).trans (hobj n))
   transition n := F.map (ξ.transition n)
   transition_lift n := by
-    have h := Functor.isHomLift_comp_functor G _ _ (ξ.transition_lift n)
+    have h := CategoryTheory.Functor.isHomLift_comp_functor G _ _ (ξ.transition_lift n)
     have h' := (F.isHomLift_iff _ _).mpr h
     change p'.IsHomLift (G.map (Deformation.AdicTruncation.transition ξ.base n))
       (F.map (ξ.transition n)) at h'
@@ -377,7 +378,7 @@ noncomputable def formalObjectRebaseFunctor
     base := H.map f.base
     app n := F.map (f.app n)
     app_lift n := by
-      have h := Functor.isHomLift_comp_functor G _ _ (f.app_lift n)
+      have h := CategoryTheory.Functor.isHomLift_comp_functor G _ _ (f.app_lift n)
       have h' := (F.isHomLift_iff _ _).mpr h
       change p'.IsHomLift (G.map (Deformation.AdicTruncation.map f.base n))
         (F.map (f.app n)) at h'
@@ -672,7 +673,7 @@ private theorem isVersal_of_formalRebase
     have h : (Deformation.FormalObject.projection (p := p')).IsHomLift
         (Deformation.artinianToComplete.map f) (F.map g₀) := by
       simpa only [g₀, Functor.map_preimage] using hg
-    have hh := Functor.isHomLift_comp_functor (p := Deformation.FormalObject.projection) J _ _ h
+    have hh := CategoryTheory.Functor.isHomLift_comp_functor (p := Deformation.FormalObject.projection) J _ _ h
     have hh' := isHomLift_precomp F (Deformation.FormalObject.projection ⋙ J) hh
     change (F ⋙ Deformation.FormalObject.projection ⋙ J).IsHomLift
       ((Deformation.artinianToComplete ⋙ J).map f) g₀ at hh'
@@ -838,3 +839,4 @@ public theorem isVersalRingAt_iff_of_affineOpenPresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

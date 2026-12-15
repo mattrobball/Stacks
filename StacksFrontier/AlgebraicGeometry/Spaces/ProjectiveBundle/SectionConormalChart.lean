@@ -22,17 +22,19 @@ with the conormal module of the morphism of schemes `k_x`.
 * `AlgebraicGeometry.Space.sectionConormalChartIso`: `x^*𝒞_σ ≅ k_x^*Ker(k_x^♯)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   (σ : X ⟶ relativeProjSymmetricAlgebra X E hE hb) (hσ : σ ≫ projectiveBundleπ X E hE hb = 𝟙 X)
 
 include hσ in
@@ -133,3 +135,4 @@ def sectionConormalChartIso (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

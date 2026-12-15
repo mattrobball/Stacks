@@ -57,8 +57,9 @@ colimits used by the Kan extension stay in the morphism universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated.Opposite
-  CategoryTheory.Pretriangulated ZeroObject
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated.Opposite
+  _root_.CategoryTheory.Pretriangulated ZeroObject
 open Opposite
 
 namespace CategoryTheory
@@ -705,7 +706,7 @@ private theorem triangEnvelope_eq_compactObjects_of_generators
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
     [HasCoproducts.{v} D] {ι : Type v} (E : ι → D) (hι : Nonempty ι)
     (hEc : ∀ i, IsCompactObject.{v} (E i))
-    (hGen : (ObjectProperty.ofObj E).IsWeakTriangulatedGenerator) :
+    (hGen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj E))) :
     (ObjectProperty.ofObj E).triangEnvelope = IsCompactObject.{v} (C := D) := by
   classical
   have : (ObjectProperty.ofObj E).Nonempty := by
@@ -729,7 +730,7 @@ private theorem triangEnvelope_eq_compactObjects_of_generators
   obtain ⟨p, q, hT⟩ := hcolim
   have := compact_preserves_discrete_nat X
   obtain ⟨e, he⟩ :=
-    exists_iso_colimit_preadditiveCoyoneda_of_isHomotopyColimit F X p q hT
+    CategoryTheory.Pretriangulated.exists_iso_colimit_preadditiveCoyoneda_of_isHomotopyColimit F X p q hT
   obtain ⟨n, a, ha⟩ := exists_stage_of_filtered_colimit
     (colimit.isColimit (F ⋙ preadditiveCoyoneda.obj (op X)))
     (ConcreteCategory.hom e.inv (𝟙 X))
@@ -744,7 +745,7 @@ private theorem triangEnvelope_eq_compactObjects_of_generators
     simp only [ConcreteCategory.comp_apply] at h1
     exact h1.symm.trans key
   obtain ⟨s, Z, hZ, α, b, hab⟩ :=
-    exists_fac_triangEnvelope_of_isCompactObject E hF₀
+    CategoryTheory.Pretriangulated.exists_fac_triangEnvelope_of_isCompactObject E hF₀
       (fun m ↦ by
         obtain ⟨Y, hY, f, g, hT⟩ := hFstep m
         exact ⟨Y, hY, f, F.map (homOfLE (Nat.le_succ m)), g, hT⟩) a
@@ -894,7 +895,7 @@ private lemma essentiallySmall_compactObjects
     cases i with
     | inl i => exact hEc i
     | inr i => exact compact_zero
-  have hGen' : (ObjectProperty.ofObj E').IsWeakTriangulatedGenerator := by
+  have hGen' : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj E')) := by
     intro X hX
     apply hGen X
     intro A f hA
@@ -1032,7 +1033,7 @@ private noncomputable def linearIsoOfForget₂Iso
                   L.map fr.unop ≫ g = r • g := by
                 intro g
                 rw [show fr.unop = r • 𝟙 (unop X) from rfl, Functor.map_smul,
-                  Functor.map_id, Linear.smul_comp, Category.id_comp]
+                  CategoryTheory.Functor.map_id, Linear.smul_comp, Category.id_comp]
               exact hsmul _
             calc
               _ = ConcreteCategory.hom
@@ -1244,3 +1245,4 @@ theorem exists_iso_comp_linearYoneda_of_finiteDimensional
     (ObjectProperty.ι (IsCompactObject.{v} (C := D))) (fun X => X.property) H hHlinear hH
 
 end CategoryTheory
+end Stacks

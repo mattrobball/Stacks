@@ -24,25 +24,27 @@ of morphisms of modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.Cohomology.Leray (sectionsFunctor)
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **A faithfully flat extension of scalars reflects vanishing of morphisms**: if `g ⊗ A'` is
 zero then the image of `g`, whose base change is the image of `g ⊗ A'`, is zero. -/
 theorem eq_zero_of_extendScalars_map_eq_zero {A A' : Type u} [CommRing A] [CommRing A']
     (φ : A →+* A') (hφ : φ.FaithfullyFlat) {M N : ModuleCat.{u} A} (g : M ⟶ N)
-    (h : (extendScalars.{u, u, u} φ).map g = 0) : g = 0 := by
+    (h : (_root_.ModuleCat.extendScalars.{u, u, u} φ).map g = 0) : g = 0 := by
   let M' := ModuleCat.of A (LinearMap.range g.hom)
   let π : M ⟶ M' := ModuleCat.ofHom g.hom.rangeRestrict
   let ι : M' ⟶ N := ModuleCat.ofHom (LinearMap.range g.hom).subtype
   have hfac : π ≫ ι = g := by ext; rfl
   have : Epi π := (ModuleCat.epi_iff_surjective _).2 (LinearMap.surjective_rangeRestrict _)
   have : Mono ι := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective
-  let F := extendScalars.{u, u, u} φ
+  let F := _root_.ModuleCat.extendScalars.{u, u, u} φ
   have : PreservesFiniteLimits F := extendScalars_preservesFiniteLimits_of_flat φ hφ.flat
   have : PreservesFiniteColimits F := extendScalars_preservesFiniteColimits φ
   have h2 : F.map ι = 0 := (cancel_epi (F.map π)).1 (by rwa [comp_zero, ← F.map_comp, hfac])
@@ -67,9 +69,9 @@ theorem rightDerived_map_deRham_d_eq_zero_of_faithfullyFlat {A A' : Type u} [Com
     (hsq : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ))) [IsSeparated f] [CompactSpace X]
     (e q : ℕ)
     (h : ((sectionsFunctor X'.carrier ⊤).rightDerived (q + 1)).map
-        ((SheafOfModules.toSheaf _).map (f'.deRhamComplex.d e (e + 1))) = 0) :
+        ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex f').d e (e + 1))) = 0) :
     ((sectionsFunctor X.carrier ⊤).rightDerived (q + 1)).map
-        ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d e (e + 1))) = 0 := by
+        ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex f).d e (e + 1))) = 0 := by
   classical
   obtain ⟨s, hs⟩ :=
     Stacks.AlgebraicGeometry.Tag01PFAffineExtend.exists_finset_affineOpens_iSup_eq_top (X := X)
@@ -89,10 +91,11 @@ theorem rightDerived_map_deRham_d_eq_zero_of_faithfullyFlat {A A' : Type u} [Com
   have : F.PreservesHomology := extendScalars_preservesHomology_of_flat.{u, u} φ hφ.flat
   let c := alternatingCechModulePush f U (Scheme.Hom.deRhamPresheafD f e)
     (Scheme.Hom.deRhamPresheafD_app_smul f e)
-  let E := Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℕ) (q + 1)
+  let E := CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℕ) (q + 1)
   have h3 : E.hom.app _ ≫ F.map (HomologicalComplex.homologyMap c (q + 1)) = 0 :=
     (E.hom.naturality c).symm.trans ((congrArg (· ≫ E.hom.app _) h2).trans zero_comp)
   exact ModuleCat.eq_zero_of_extendScalars_map_eq_zero φ hφ _
     ((Iso.cancel_iso_hom_left (E.app _) _ _).1 (h3.trans comp_zero.symm))
 
 end AlgebraicGeometry.TopDegreeDifferential
+end Stacks

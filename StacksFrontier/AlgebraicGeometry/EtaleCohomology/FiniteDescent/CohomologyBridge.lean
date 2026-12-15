@@ -61,8 +61,8 @@ isomorphism.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -93,7 +93,7 @@ public def sheafHAddEquivZExt {X : Scheme.{u}}
     [HasDerivedCategory.{w} (Sheaf (smallEtaleTopology X) Ab.{u + 1})]
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (q : ℕ) :
     Sheaf.H.{u + 1, u + 1} F q ≃+
-      Abelian.zExt ((constantSheaf (smallEtaleTopology X) Ab.{u + 1}).obj
+      CategoryTheory.Abelian.zExt ((constantSheaf (smallEtaleTopology X) Ab.{u + 1}).obj
         (AddCommGrpCat.of (ULift.{u + 1} ℤ))) F (q : ℤ) :=
   Abelian.Ext.homAddEquiv
 

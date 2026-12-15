@@ -130,14 +130,14 @@ private theorem baseChangeCycleCoeff_comp_eq (k L M : Type u) [Field k] [Field L
       (fieldChowSituation L).dimensionFunction t'.val.val =
         (fieldChowSituation M).dimensionFunction t + 0)
     {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f]
-    {r : (pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u}) ⟶
-      (pullback f (fieldExtensionBaseChangeSituation k M).g : Scheme.{u})}
+    {r : (Limits.pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u}) ⟶
+      (Limits.pullback f (fieldExtensionBaseChangeSituation k M).g : Scheme.{u})}
     (sq : IsPullback r (pullback.snd f (fieldExtensionBaseChangeSituation k L).g)
       (pullback.snd f (fieldExtensionBaseChangeSituation k M).g) h)
     (hr : r ≫ pullback.fst f (fieldExtensionBaseChangeSituation k M).g =
       pullback.fst f (fieldExtensionBaseChangeSituation k L).g)
     (j : ℤ) (z : CycleGroup (fieldChowSituation k) f j)
-    (y : (pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u})) :
+    (y : (Limits.pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u})) :
     (baseChangeCyclePullbackOfIsPullback (fieldExtensionBaseChangeSituation k M) rfl f
           (IsPullback.of_hasPullback f (fieldExtensionBaseChangeSituation k M).g) j z).val
         (r.base y) *
@@ -158,7 +158,7 @@ vanishes. -/
 private theorem baseChangeCyclePullbackOfIsPullback_hasPullback_apply
     (B : FlatBaseChangeSituation.{u}) (hc : B.c = 0) {X : Scheme.{u}} (f : X ⟶ B.base.S)
     [LocallyOfFiniteType f] (j : ℤ) (z : CycleGroup B.base f j)
-    (y : (pullback f B.g : Scheme.{u})) :
+    (y : (Limits.pullback f B.g : Scheme.{u})) :
     (baseChangeCyclePullbackOfIsPullback B hc f (IsPullback.of_hasPullback f B.g) j z).val y =
       (baseChangeCyclePullback B f j z).val y := by
   rw [baseChangeCyclePullbackOfIsPullback_apply' B hc f (IsPullback.of_hasPullback f B.g) j z y,
@@ -177,8 +177,8 @@ private theorem baseChangeChowPullbackOfIsPullback_comp_eq (k L M : Type u) [Fie
       (fieldChowSituation L).dimensionFunction t'.val.val =
         (fieldChowSituation M).dimensionFunction t + 0)
     {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f]
-    {r : (pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u}) ⟶
-      (pullback f (fieldExtensionBaseChangeSituation k M).g : Scheme.{u})}
+    {r : (Limits.pullback f (fieldExtensionBaseChangeSituation k L).g : Scheme.{u}) ⟶
+      (Limits.pullback f (fieldExtensionBaseChangeSituation k M).g : Scheme.{u})}
     (sq : IsPullback r (pullback.snd f (fieldExtensionBaseChangeSituation k L).g)
       (pullback.snd f (fieldExtensionBaseChangeSituation k M).g) h)
     (hr : r ≫ pullback.fst f (fieldExtensionBaseChangeSituation k M).g =

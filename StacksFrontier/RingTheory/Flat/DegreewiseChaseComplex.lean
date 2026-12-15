@@ -37,6 +37,7 @@ along `algebraMap R S` and makes `R → S → E^n` a tower.
 * [Stacks Project, Tag 0653](https://stacks.math.columbia.edu/tag/0653)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -114,3 +115,4 @@ end
 end StacksDraft.DegreewiseChase
 
 end
+end Stacks

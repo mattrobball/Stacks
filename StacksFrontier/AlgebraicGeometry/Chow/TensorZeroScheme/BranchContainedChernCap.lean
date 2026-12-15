@@ -105,13 +105,13 @@ sheaf by `AlgebraicGeometry.Scheme.IdealSheafData.comap_comp` and the square `i�
 but not the same term, and rewriting an ideal sheaf under the morphism whose type it determines
 would transport a cycle group along a concrete equality. -/
 theorem gysinRuleBranch₁_cycle_sub_firstChernComponentCycle_isRationallyEquivalentToZeroWithin
-    (hW₁int : IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₁int : AlgebraicGeometry.IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
     (hW₁dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₁ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
     (V : R.normalize.D₁.subscheme.IdealSheafData)
     (hV : (W.comap R.normalize.p).comap R.normalize.D₁.subschemeι = V)
-    (hW₁'int : IsIntegral V.subscheme)
+    (hW₁'int : AlgebraicGeometry.IsIntegral V.subscheme)
     (hW₁'dim : Stacks.Chow.schemeDeltaDimension C
       (V.subschemeι ≫ R.normalize.D₁.subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt)) :
@@ -175,7 +175,7 @@ theorem gysinRuleBranch₁_cycle_sub_firstChernComponentCycle_isRationallyEquiva
       ((Scheme.Modules.pullback R.normalize.p).obj L₁)
       ((W.comap R.normalize.p).comap R.normalize.D₁.subschemeι) hW₁'int hW₁'dim
       (R.normalize.D₁ ⊔ W.comap R.normalize.p)
-      (Scheme.IdealSheafData.map_comap_subschemeι R.normalize.D₁
+      (AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι R.normalize.D₁
         (W.comap R.normalize.p))
       (Scheme.IdealSheafData.inclusion le_sup_left)
       (Scheme.IdealSheafData.inclusion_subschemeι _) hW₁int hW₁dim).mono hsupW₁'

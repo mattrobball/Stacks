@@ -124,13 +124,15 @@ the content of [Stacks, Tag 0FMP] and it is proved here.
 * [Stacks Project, Tag 0FU7](https://stacks.math.columbia.edu/tag/0FU7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -179,7 +181,7 @@ end LocalRing
 
 section Fibrewise
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The degree-`i` cohomology of the derived fibre of `K` at a point `y` of `Y`: the derived
 stalk at `y`, over the local ring `𝒪_{Y,y}`, reduced modulo the maximal ideal. -/
@@ -211,19 +213,19 @@ end Fibrewise
 
 section Statement
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- `Rf_*Ω^•_{X/Y}` as an object of the unbounded derived category of `𝒪_Y`-modules. -/
 abbrev deRhamDirectImage : DerivedCategory Y.Modules :=
   DerivedCategory.Plus.ι.obj (Stacks.DeRhamDirectImage.derivedDeRhamDirectImage f)
 
 /-- The object `𝒪_Y[-m]` of `D(𝒪_Y)`: the structure sheaf in degree zero, shifted by `-m`. -/
-abbrev structureSheafShift (Y : Scheme.{u}) (m : ℤ) : DerivedCategory Y.Modules :=
+abbrev structureSheafShift (Y : AlgebraicGeometry.Scheme.{u}) (m : ℤ) : DerivedCategory Y.Modules :=
   ((DerivedCategory.singleFunctor Y.Modules 0).obj
     (_root_.SheafOfModules.unit Y.ringCatSheaf))⟦-m⟧
 
 /-- The object `⨁_{i=1}^N 𝒪_Y[-n_i]` of `D(𝒪_Y)`, the source of the Leray--Hirsch morphism. -/
-abbrev shiftedStructureSum (Y : Scheme.{u}) {N : ℕ} (n : Fin N → ℕ) :
+abbrev shiftedStructureSum (Y : AlgebraicGeometry.Scheme.{u}) {N : ℕ} (n : Fin N → ℕ) :
     DerivedCategory Y.Modules :=
   ⨁ fun i : Fin N => structureSheafShift Y (n i : ℤ)
 
@@ -235,7 +237,7 @@ abbrev fibreDeRhamCohomology (y : Y) (m : ℤ) : AddCommGrpCat.{u} :=
 /-- `H^m_{dR}(X_y/κ(y))` as a `κ(y)`-module: the module realization of the de Rham cohomology of
 the fibre, read over the residue field through the global sections of its spectrum. -/
 abbrev fibreDeRhamModule (y : Y) (m : ℤ) : ModuleCat.{u} (Y.residueField y) :=
-  (ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (Y.residueField y)).inv.hom).obj
+  (ModuleCat.restrictScalars.{u} (AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv.hom).obj
     (Scheme.Hom.deRhamCohomologyBaseModule (f.fiberToSpecResidueField y) m)
 
 /-- Restriction of a relative de Rham class to the fibre over `y`: the pullback map of de Rham
@@ -329,3 +331,4 @@ end Statement
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

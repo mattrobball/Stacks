@@ -72,6 +72,7 @@ subspace cut out by `U`, where `ℐ_d` agrees with the finite type `𝒜_d`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -80,15 +81,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A chart of `Y` read as a chart of `X` through an étale `j : Y ⟶ X` lies over any `U` which
 is the range of `j` on points. -/
@@ -161,14 +163,14 @@ so `𝒩|_U` is of finite type; Stacks 0829, in the form
 `AlgebraicGeometry.Space.exists_finiteType_le_etaleSubmoduleRestrict`, gives a quasi-coherent
 `𝒦₀ ⊆ 𝒩` of finite type whose restriction to `X_U` is everything, and `𝒦` is the image of `𝒦₀`
 in `ℳ`.  An étale chart lying over `U` is a chart of `X_U`. -/
-theorem exists_finiteType_le_forall_mem_of_isCompact (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteType_le_forall_mem_of_isCompact (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {M : Modules.{u, u} B S hS X.obj X.property} (hMf : M.IsFiniteType) {N : M.Submodule}
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (U : Set (points B S hS X.obj)) (hU : IsOpen U) (hUc : IsCompact U)
     (hNU : ∀ V : SmallEtale B S hS X.obj, Set.range (pointsMap B S hS _ V.obj.hom) ⊆ U →
       ∀ a : M.val.obj (op V), a ∈ N.obj (op V)) :
-    ∃ K : M.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : M.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ K ≤ N ∧
         ∀ V : SmallEtale B S hS X.obj, Set.range (pointsMap B S hS _ V.obj.hom) ⊆ U →
           ∀ a : M.val.obj (op V), a ∈ K.obj (op V) := by
@@ -342,7 +344,7 @@ chart `T` the finite type `ℱ' ⊆ ℐ_d|_T` of Stacks 0802 lies in the chart k
 in the larger chart kernel for `𝒜/ℱ𝒜`, and that kernel is contained in the ideal of Stacks 0801
 of `Z ×_X T` because `ℱ ⊆ ℐ_d`. -/
 theorem exists_finiteType_le_forall_iso_quotientProjHom_of_gradedIdeal
-    (hZ : s.site.Contains (⊤_ Scheme.{u}))
+    (hZ : s.site.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace s.site s.base s.containsBase s.space.obj)
     (hXqs : IsAbsolutelyQuasiSeparated s.site s.base s.containsBase hZ s.space.obj)
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
@@ -357,10 +359,10 @@ theorem exists_finiteType_le_forall_iso_quotientProjHom_of_gradedIdeal
           (chartClosedSubscheme i hi T f)).piece n).toSubmodule.obj (op W) ↔
         ((I.quotientHomPoints.hom T f).app n).app W a = 0) :
     ∃ d : ℕ, 0 < d ∧ ∃ F₁ : (s.algebra.piece (d : ℤ)).Submodule,
-      F₁.toSheafOfModules.IsQuasicoherentOnSite ∧ F₁.toSheafOfModules.IsFiniteType ∧
+      (SheafOfModules.IsQuasicoherentOnSite F₁.toSheafOfModules) ∧ F₁.toSheafOfModules.IsFiniteType ∧
         F₁ ≤ I.piece (d : ℤ) ∧
         ∀ (F : (s.algebra.piece (d : ℤ)).Submodule)
-          (hF : F.toSheafOfModules.IsQuasicoherentOnSite), F₁ ≤ F → F ≤ I.piece (d : ℤ) →
+          (hF : (SheafOfModules.IsQuasicoherentOnSite F.toSheafOfModules)), F₁ ≤ F → F ≤ I.piece (d : ℤ) →
             ∃ e : Z ≅ (GradedIdeal.ofDegree s F hF).quotientSituation.Proj,
               e.hom ≫ (GradedIdeal.ofDegree s F hF).quotientProjHom = i := by
   obtain ⟨T, f, hTaff, hfS, hf⟩ :=
@@ -420,7 +422,7 @@ quasi-coherent `ℱ₀ ⊆ ℐ_d` which is all of `𝒜_d` over `U`
 of `𝒜_d` lies in `ℐ_d` by `mem_gradedIdeal_of_range_subset`.  Enlarging `ℱ₁` keeps `Z` cut out,
 and `𝒜_d/ℱ` is a quotient of `𝒜_d/ℱ₀`, which vanishes over `U`. -/
 theorem exists_finiteType_iso_quotientProjHom_disjoint_support_of_gradedIdeal
-    (hZ : s.site.Contains (⊤_ Scheme.{u}))
+    (hZ : s.site.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace s.site s.base s.containsBase s.space.obj)
     (hXqs : IsAbsolutelyQuasiSeparated s.site s.base s.containsBase hZ s.space.obj)
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
@@ -441,7 +443,7 @@ theorem exists_finiteType_iso_quotientProjHom_disjoint_support_of_gradedIdeal
           (chartClosedSubscheme i hi T f)).piece n).toSubmodule.obj (op W) ↔
         ((I.quotientHomPoints.hom T f).app n).app W a = 0) :
     ∃ d : ℕ, 0 < d ∧ ∃ (F : (s.algebra.piece (d : ℤ)).Submodule)
-      (hF : F.toSheafOfModules.IsQuasicoherentOnSite), F.toSheafOfModules.IsFiniteType ∧
+      (hF : (SheafOfModules.IsQuasicoherentOnSite F.toSheafOfModules)), F.toSheafOfModules.IsFiniteType ∧
         (∃ e : Z ≅ (GradedIdeal.ofDegree s F hF).quotientSituation.Proj,
           e.hom ≫ (GradedIdeal.ofDegree s F hF).quotientProjHom = i) ∧
         Disjoint (supportOfSheaf s.site s.base s.containsBase s.space.obj
@@ -468,3 +470,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

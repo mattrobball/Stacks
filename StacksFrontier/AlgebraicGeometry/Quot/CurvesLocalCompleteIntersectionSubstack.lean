@@ -76,11 +76,13 @@ scheme-level properties of the proper morphism by Stacks 03KY.
 * [Stacks Project, Tag 03KY](https://stacks.math.columbia.edu/tag/03KY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -141,8 +143,8 @@ morphism. -/
 @[stacks 0DZV "part (2)"]
 theorem factorsThrough_curvesSubstack_lci_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
     (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map W.hom)
@@ -217,8 +219,8 @@ intersection open substack if and only if the source of `g` is a local complete 
 `k`, that is, `g` is a local complete intersection morphism. -/
 theorem factorsThrough_curvesLciOpenSubstack_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj)
     (hz : z ⋙ 𝒳.val.val.p = Over.map W.hom)
@@ -239,3 +241,4 @@ theorem factorsThrough_curvesLciOpenSubstack_over_field_iff
 end AlgebraicGeometry
 
 end
+end Stacks

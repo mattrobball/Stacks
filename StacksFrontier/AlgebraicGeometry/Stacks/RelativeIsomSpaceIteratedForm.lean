@@ -85,15 +85,17 @@ sides, apply to `H`, to `Δ^α` and to the structure 1-morphism.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -114,7 +116,7 @@ theorem isRepresentableByAlgebraicSpace_absoluteIsomorphismCategory
 
 /-- Stacks 02ZZ for a based functor between categories represented by algebraic spaces. -/
 private theorem isRepresentableByAlgebraicSpaces_of_basedFunctor
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)} (F : 𝒜.val ⥤ᵇ ℬ.val)
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)} (F : 𝒜.val ⥤ᵇ ℬ.val)
     (h𝒜 : IsRepresentableByAlgebraicSpace B S hS 𝒜)
     (hℬ : IsRepresentableByAlgebraicSpace B S hS ℬ) :
     IsRepresentableByAlgebraicSpaces B S hS F :=
@@ -161,7 +163,7 @@ the fibre of `𝒳` over `W` whose image under `f` is the component of `α` at `
 @[stacks 06PP "part (2): Isom^α_{X/Y}(x₁, x₂) as the iterated fibre product of the source"]
 noncomputable def relativeIsomorphismIteratedSpace (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS
     (absoluteIsomorphismCategory B S hS Z hZ 𝒴 (x₁ ≫ f) (x₂ ≫ f))
     (absoluteIsomorphismCategory B S hS Z hZ 𝒳 x₁ x₂)
@@ -224,3 +226,4 @@ theorem isRepresentableByAlgebraicSpaces_relativeIsomorphismIteratedSpaceProj (f
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

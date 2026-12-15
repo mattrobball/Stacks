@@ -24,9 +24,10 @@ algebra structure over the base of `X_A = (X, f⁻¹𝒪_Y)` that the obstructio
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -84,3 +85,4 @@ theorem baseSpecMap_comp_squareZeroStructureSpecMap {M N : FGModuleCat.{u} k} (g
 end Deformation.Examples
 
 end
+end Stacks

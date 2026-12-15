@@ -37,11 +37,13 @@ part (1), once `K` computes the derived pullbacks, which a K-flat complex with f
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
 
@@ -330,10 +332,11 @@ end Precomp
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The relative kernel functor on the test schemes over an algebraic space.**  For
 `φ : N ⟶ N'` and `M` three `𝒪_X`-modules it sends a test scheme `g : T ⟶ X` to the
@@ -350,7 +353,7 @@ algebraic spaces over `X`: it sends a member `g : T ⟶ X` to the homomorphisms
 sections of the degree-zero cohomology sheaf `H⁰(g^*K)` (the inverse image is right exact).
 On the test schemes over `X` the family is `AlgebraicGeometry.Space.schemesOverCone X`. -/
 abbrev degreeZeroSectionsFunctor {I : Type*} [Category* I] {π : I ⥤ AlgebraicSpaces B S hS}
-    (κ : PullbackData.ConeTo π X) (K : CochainComplex (toposModules B S hS X) ℤ) :
+    (κ : CategoryTheory.PullbackData.ConeTo π X) (K : CochainComplex (toposModules B S hS X) ℤ) :
     Iᵒᵖ ⥤ Type (u + 1) :=
   (toposModulePullbackData B S hS).relKerFunctor (toposModulePullbackData_isCoherent B S hS) κ
     (SheafOfModules.unit _) (K.fromOpcycles 0 1)
@@ -358,7 +361,7 @@ abbrev degreeZeroSectionsFunctor {I : Type*} [Category* I] {π : I ⥤ Algebraic
 /-- The test schemes over `Y'` as a cone over `Y'`, read through the test schemes over `X` along
 `k : Y' ⟶ X`. -/
 def schemesOverConeMap {Y' : AlgebraicSpaces B S hS} (k : Y' ⟶ X) :
-    PullbackData.ConeTo ((CostructuredArrow.map k) ⋙
+    CategoryTheory.PullbackData.ConeTo ((CostructuredArrow.map k) ⋙
       (CostructuredArrow.proj (schemeSpaceFunctor B S hS) X ⋙ schemeSpaceFunctor B S hS)) Y' where
   leg T := T.hom
   w g := CostructuredArrow.w g
@@ -388,13 +391,14 @@ theorem transportHom_mem {Y' : AlgebraicSpaces B S hS} (k : Y' ⟶ X) (M : topos
         (((toposModulePullbackData B S hS).pull k).obj N))
     (hα : α ≫ ((toposModulePullbackData B S hS).pull T.hom).map
       (((toposModulePullbackData B S hS).pull k).map φ) = 0) :
-    Functor.transportHom u α ≫ ((toposModulePullbackData B S hS).pull (T.hom ≫ k)).map φ = 0 := by
-  rw [← Functor.conjHom_comp_map]
-  change Functor.transportHom u (α ≫ ((toposModulePullbackData B S hS).pull T.hom).map
+    CategoryTheory.Functor.transportHom u α ≫ ((toposModulePullbackData B S hS).pull (T.hom ≫ k)).map φ = 0 := by
+  rw [← CategoryTheory.Functor.conjHom_comp_map]
+  change CategoryTheory.Functor.transportHom u (α ≫ ((toposModulePullbackData B S hS).pull T.hom).map
       (((toposModulePullbackData B S hS).pull k).map φ)) = 0
   rw [hα]
-  exact Functor.conjHom_zero_of_preservesZeroMorphisms _
+  exact CategoryTheory.Functor.conjHom_zero_of_preservesZeroMorphisms _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

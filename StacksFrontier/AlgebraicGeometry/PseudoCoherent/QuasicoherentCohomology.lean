@@ -41,11 +41,13 @@ of `D(𝒪_X)` has quasi-coherent cohomology in every degree, that is, lies in `
 * [The Stacks Project, Definition 20.46.1 (08C4)](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
@@ -65,7 +67,7 @@ private def retractIsoKernel {C : Type*} [Category C] [Preadditive C] [HasKernel
     simpa only [Category.assoc, kernel.lift_ι, Category.id_comp] using hk.symm
 
 /-- A finite free `𝒪_X`-module on a scheme is quasi-coherent. -/
-private lemma isQuasicoherent_finiteFree (X : Scheme.{u}) (n : ℕ) :
+private lemma isQuasicoherent_finiteFree (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     (StrictlyPerfect.finiteFree X.toRingedSpace n).IsQuasicoherent := by
   let e : StrictlyPerfect.finiteFree X.toRingedSpace n ≅
       SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin n)) :=
@@ -74,7 +76,7 @@ private lemma isQuasicoherent_finiteFree (X : Scheme.{u}) (n : ℕ) :
   exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso e.symm inferInstance
 
 /-- A direct summand of a finite free `𝒪_X`-module on a scheme is quasi-coherent. -/
-private lemma isQuasicoherent_of_isDirectSummandOfFiniteFree (X : Scheme.{u})
+private lemma isQuasicoherent_of_isDirectSummandOfFiniteFree (X : AlgebraicGeometry.Scheme.{u})
     {M : StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace}
     (hM : StrictlyPerfect.IsDirectSummandOfFiniteFree M) : M.IsQuasicoherent := by
   let P := SheafOfModules.isQuasicoherent X.ringCatSheaf
@@ -83,7 +85,7 @@ private lemma isQuasicoherent_of_isDirectSummandOfFiniteFree (X : Scheme.{u})
   exact P.prop_of_iso (retractIsoKernel r).symm (P.prop_kernel _ hF hF)
 
 /-- The cohomology of a strictly perfect complex on a scheme is quasi-coherent. -/
-public lemma isQuasicoherent_homology_of_isStrictlyPerfect (X : Scheme.{u})
+public lemma isQuasicoherent_homology_of_isStrictlyPerfect (X : AlgebraicGeometry.Scheme.{u})
     (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) ℤ)
     (hK : StrictlyPerfect.IsStrictlyPerfect K) (i : ℤ) : (K.homology i).IsQuasicoherent := by
   let P := SheafOfModules.isQuasicoherent X.ringCatSheaf
@@ -98,7 +100,7 @@ public lemma isQuasicoherent_homology_of_isStrictlyPerfect (X : Scheme.{u})
 
 /-- The `i`-th cohomology of the restriction of a complex to an open subspace is the restriction
 of its `i`-th cohomology. -/
-private def restrictComplexHomologyIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+private def restrictComplexHomologyIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
     (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X) ℤ) (i : ℤ)
     [HomologicalComplex.HasHomology K i]
     [HomologicalComplex.HasHomology (RingedSpace.restrictComplex K U) i] :
@@ -110,16 +112,16 @@ private def restrictComplexHomologyIso (X : RingedSpace.{u, u}) (U : Opens X.car
 
 /-- The `i`-th cohomology of the restriction of a complex to an open subscheme is the restriction
 of its `i`-th cohomology, as a module on the open subscheme. -/
-private def restrictComplexHomologyIsoRestrictFunctor (X : Scheme.{u}) (U : X.Opens)
+private def restrictComplexHomologyIsoRestrictFunctor (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) ℤ) (i : ℤ) :
     (RingedSpace.restrictComplex K U).homology i ≅
-      (Scheme.Modules.restrictFunctor U.ι).obj (K.homology i) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (K.homology i) :=
   restrictComplexHomologyIso X.toRingedSpace U K i ≪≫
     (RingedSpace.restrictModulesIsoRestrictFunctor X U).app (K.homology i)
 
 /-- The cohomology of a complex is the cohomology of the object of the derived category it
 represents. -/
-private def homologyIsoOfIso (X : Scheme.{u})
+private def homologyIsoOfIso (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)]
     (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) ℤ)
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace))
@@ -132,7 +134,7 @@ private def homologyIsoOfIso (X : Scheme.{u})
 
 /-- Let `X` be a scheme and let `E` be an `m`-pseudo-coherent object of `D(𝒪_X)`. Then the
 cohomology sheaf `H^i(E)` is a quasi-coherent `𝒪_X`-module for every `i > m`. -/
-public theorem isQuasicoherent_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
+public theorem isQuasicoherent_homology_of_isPseudoCoherentFrom (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)) (m i : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m) (hi : m < i) :
@@ -174,26 +176,26 @@ Gluing `Q|_U` to `Q|_V` along `a = g b` gives an `𝒪_X`-module `F` that is loc
 the valuation along `g = 0`; as `X` is affine, no quasi-coherent module surjects onto `F`.
 Quasi-compactness and quasi-separatedness would not have rescued the global form: `Spec k[x, y]`
 has both. -/
-public theorem exists_local_epi_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
+public theorem exists_local_epi_homology_of_isPseudoCoherentFrom (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ ∃ M : U.toScheme.Modules, M.IsQuasicoherent ∧
-      ∃ f : M ⟶ (Scheme.Modules.restrictFunctor U.ι).obj
+      ∃ f : M ⟶ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
         ((DerivedCategory.homologyFunctor
           (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) m).obj E), Epi f := by
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   obtain ⟨V, hxV, P, hP, α, _, hα⟩ := hK x
   let U : X.Opens := V
   let eU := restrictComplexHomologyIsoRestrictFunctor X U K m ≪≫
-    (Scheme.Modules.restrictFunctor U.ι).mapIso (homologyIsoOfIso X K E e m)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso (homologyIsoOfIso X K E e m)
   exact ⟨U, hxV, P.homology m, isQuasicoherent_homology_of_isStrictlyPerfect U.toScheme P hP m,
     HomologicalComplex.homologyMap α m ≫ eU.hom,
     epi_comp' hα (@IsIso.epi_of_iso _ _ _ _ eU.hom eU.isIso_hom)⟩
 
 /-- A pseudo-coherent object of `D(𝒪_X)` on a scheme has quasi-coherent cohomology in every
 degree, that is, it belongs to `D_QCoh(𝒪_X)`. -/
-public theorem isQuasicoherentDerived_of_isPseudoCoherent (X : Scheme.{u})
+public theorem isQuasicoherentDerived_of_isPseudoCoherent (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
@@ -220,14 +222,14 @@ of a quasi-coherent module on all of `X`; that is false (see the counterexample 
 of `exists_local_epi_homology_of_isPseudoCoherentFrom`), and the corrected clause is the local
 one stated here. -/
 @[stacks 08E5]
-public theorem isQuasicoherent_homology_of_isPseudoCoherent_scheme (X : Scheme.{u})
+public theorem isQuasicoherent_homology_of_isPseudoCoherent_scheme (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)] :
     (∀ (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace)) (m : ℤ),
       RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m →
         (∀ i : ℤ, m < i → ((DerivedCategory.homologyFunctor
           (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) i).obj E).IsQuasicoherent) ∧
         ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ M : U.toScheme.Modules, M.IsQuasicoherent ∧
-          ∃ f : M ⟶ (Scheme.Modules.restrictFunctor U.ι).obj
+          ∃ f : M ⟶ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
             ((DerivedCategory.homologyFunctor
               (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) m).obj E), Epi f) ∧
     ∀ E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace),
@@ -242,3 +244,4 @@ public theorem isQuasicoherent_homology_of_isPseudoCoherent_scheme (X : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

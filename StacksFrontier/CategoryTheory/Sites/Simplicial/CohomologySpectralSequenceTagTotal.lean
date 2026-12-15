@@ -64,9 +64,10 @@ The comparison of Stacks 0133 is taken in its data form, `comparisonMapP`, which
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe v u
@@ -300,8 +301,8 @@ def totalSectionsResolutionRightDerivedIso (n : ℕ) :
     (S.totalSectionsComplex (S.injectiveResolutionZ F)).homology (n : ℤ) ≅
       ((Sheaf.Γ S.totalTopology Ab.{u}).rightDerived n).obj F :=
   (HomologicalComplex.homologyFunctor Ab.{u} (ComplexShape.up ℤ) (n : ℤ)).mapIso
-      ((Sheaf.Γ S.totalTopology Ab.{u}).mapExtendIso (injectiveResolution F).cocomplex
-        ComplexShape.embeddingUpNat) ≪≫
+      ((Functor.mapExtendIso (Sheaf.Γ S.totalTopology Ab.{u}) (injectiveResolution F).cocomplex
+        ComplexShape.embeddingUpNat)) ≪≫
     HomologicalComplex.extendHomologyIso _ ComplexShape.embeddingUpNat
       (show ComplexShape.embeddingUpNat.f n = (n : ℤ) from rfl) ≪≫
     ((injectiveResolution F).isoRightDerivedObj (Sheaf.Γ S.totalTopology Ab.{u}) n).symm
@@ -321,3 +322,4 @@ end Sheaf
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

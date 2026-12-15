@@ -60,9 +60,10 @@ Stacks 0CQ7 as the hypothesis `hflat`.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -129,15 +130,16 @@ def fullSubcategorySndEquivalence (P : ObjectProperty 𝒴)
     (h : ∀ d : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G, P d.y) :
     TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G ≌
       TwoFibreProductOver p𝒳 (P.ι ⋙ p𝒴) p𝒮 F (P.ι ⋙ G) :=
-  Equivalence.mk (toFullSubcategorySnd P h) (ofFullSubcategorySnd P) (Iso.refl _) (Iso.refl _)
+  CategoryTheory.Equivalence.mk (toFullSubcategorySnd P h) (ofFullSubcategorySnd P) (Iso.refl _) (Iso.refl _)
 
 end CategoryTheory.TwoFibreProductOver
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A `V`-admissible blowup `b : Y' ⟶ Y` restricts to an isomorphism `b⁻¹V ≅ V`
 (Stacks 085T). -/
@@ -195,18 +197,18 @@ private theorem isGerbeOver_fullSubcategory_preimage
         (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).fst)).fst := by
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let V' : Subfunctor Y'.obj := V.preimage b.hom
   let c : V'.toFunctor ⟶ V.toFunctor := V.fromPreimage b.hom
   let GV := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f
-  have hGV : Bicategory.IsTwoFibreProduct GV := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hGV : CategoryTheory.Bicategory.IsTwoFibreProduct GV := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let W := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV'.1 hV.1 c) GV.fst
-  have hW : Bicategory.IsTwoFibreProduct W :=
+  have hW : CategoryTheory.Bicategory.IsTwoFibreProduct W :=
     isTwoFibreProduct_twoFibreProductSquare B S hS _ GV.fst
   let T :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι)
       Q.fst
-  have hT : Bicategory.IsTwoFibreProduct T :=
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
     isTwoFibreProduct_twoFibreProductSquare B S hS _ Q.fst
   have heq : algebraicSpaceStackMap.{u, w} B S hS hV'.1 hV.1 c ≫
         algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι =
@@ -216,10 +218,10 @@ private theorem isGerbeOver_fullSubcategory_preimage
       Subfunctor.fromPreimage_ι V b.hom]
   have hTg : IsGerbeOver B S hS T.fst :=
     isGerbeOver_snd_of_isGerbeOver_snd B S hS
-      (Bicategory.isTwoFibreProduct_reindexSnd (eqToIso heq)
-        (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_pasteFst GV hGV W hW)))
-      (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_pasteFst Q hQ T hT))
-      (isGerbeOver_of_isTwoFibreProduct B S hS W.swap (Bicategory.isTwoFibreProduct_swap hW) hG)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd (eqToIso heq)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst GV hGV W hW)))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ T hT))
+      (isGerbeOver_of_isTwoFibreProduct B S hS W.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hW) hG)
   have hTP : ∀ d : T.pt.val.val.obj, P (T.snd.hom.hom.obj d) := by
     rintro ⟨U, x, y, hx, hy, e, he⟩
     refine hPV _ ?_
@@ -228,7 +230,7 @@ private theorem isGerbeOver_fullSubcategory_preimage
     change (Q.fst.hom.hom.obj y).fiber.as ∈ V'.obj (op (Q.fst.hom.hom.obj y).base)
     rw [h]
     exact V'.map e.inv.base.op x.fiber.as.property
-  let E := TwoFibreProductOver.fullSubcategorySndEquivalence P hTP
+  let E := CategoryTheory.TwoFibreProductOver.fullSubcategorySndEquivalence P hTP
   exact isGerbeOver_of_isEquivalence_comp B S hS
     (Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom ⟨E.functor, rfl⟩))
     _ T.fst E.isEquivalence_functor (Iso.refl _) hTg
@@ -306,7 +308,7 @@ theorem hasProperCompactifiableCover_of_flat_case
     (isQuasiSeparated_of_isSeparated B S hS hsep) hVqc hGfl hGlfp
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let ι := fullSubcategoryInclusion Q.pt P hP
   let f' : fullSubcategoryAlgebraicStack Q.pt P hP ⟶
     algebraicSpaceStack.{u, w} B S hS Y'.obj Y'.property := ι ≫ Q.fst
@@ -315,12 +317,12 @@ theorem hasProperCompactifiableCover_of_flat_case
     isProper_comp B S hS ι Q.snd (isProper_of_isClosedImmersion B S hS ι hci)
       (isProper_baseChange B S hS
           (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
         ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS Y'.property hY b.hom).2 hbp))
   have hf'sep : IsSeparated B S hS f' :=
     isSeparated_comp B S hS ι Q.fst (isSeparated_of_isClosedImmersion B S hS ι hci)
       (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ) hsep)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hsep)
   obtain ⟨hf'fl, hf'fp⟩ := hPfl hP
   have hY'qc : Space.IsQuasiCompactSpace B S hS Y'.obj :=
     Space.isQuasiCompactSpace_of_isQuasiCompact B S hS hY hYqc b.hom hbp.2.1.2
@@ -344,3 +346,4 @@ theorem hasProperCompactifiableCover_of_flat_case
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

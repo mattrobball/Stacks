@@ -15,9 +15,10 @@ bounded fibres through chains of bounded length, directed systems of open envelo
 subsets, and the identification of a cocone over a filtered diagram of quotients as a colimit.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -39,7 +40,7 @@ local instance (priority := high) hasPullback_presheaf_QuotientStages
 
 namespace ReasonableApproximation
 
-open Cardinal in
+open _root_.Cardinal in
 /-- If a base-change-stable property of schemes holds relatively for the canonical projection
 `pullback.fst f f`, then it holds for the scheme morphism underlying a kernel pair projection
 `s : R ⟶ U` of `f`. -/
@@ -85,7 +86,7 @@ private theorem presheafProperty_of_kernelPair_projection
       (yoneda : AlgebraicGeometry.BigFppfOver B S hS ⥤
         (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := by infer_instance
   have : Q.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS) P
   exact (MorphismProperty.relative_map_iff (F := yoneda) (P := Q)).2 hs
 
@@ -121,7 +122,7 @@ private theorem quotientProjectionProperty_of_kernelPair
   have hs : Q.presheaf (yoneda.map s) :=
     presheafProperty_of_kernelPair_projection B S hS f s t hR P hP
   have : Q.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS) P
   have : Q.presheaf.RespectsIso := MorphismProperty.relative_respectsIso Q
   exact presheafProperty_fst_of_kernelPair (P := Q.presheaf) q s t hQ hs
@@ -213,7 +214,7 @@ theorem quotient_is_quasiCompact_quasiSeparated
         (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) := inferInstance
     let : (MorphismProperty.inverseImage
         (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) G).IsStableUnderBaseChange :=
-      MorphismProperty.inverseImage_isStableUnderBaseChange G _
+      CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange G _
     apply (MorphismProperty.relative_map_iff (F := yoneda) (P :=
       MorphismProperty.inverseImage (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) G)).2
     change QuasiCompact (G.map target)
@@ -224,7 +225,7 @@ theorem quotient_is_quasiCompact_quasiSeparated
     let Pqc := MorphismProperty.inverseImage
       (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) G
     let : Pqc.IsStableUnderBaseChange :=
-      MorphismProperty.inverseImage_isStableUnderBaseChange G _
+      CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange G _
     let : Pqc.presheaf.RespectsIso := MorphismProperty.relative_respectsIso Pqc
     exact presheafProperty_fst_of_kernelPair q target source hqKernel Pqc.presheaf htQC
   have hqEtale' : AlgebraicGeometry.Space.IsEtale B S hS q := by
@@ -385,7 +386,7 @@ theorem equivalence_bounded_chains
     (hf : ∀ ⦃a b⦄, r a b → f a = f b)
     [∀ x, Finite {a // f a = f x}] {N : ℕ}
     (hN : ∀ x, Nat.card {a // f a = f x} ≤ N) :
-    Equivalence (fun x y => ∃ a : Fin (N + 1) → α,
+    _root_.Equivalence (fun x y => ∃ a : Fin (N + 1) → α,
       a 0 = x ∧ a (Fin.last N) = y ∧
         ∀ i : Fin N, r (a i.castSucc) (a i.succ)) := by
   have heq : (fun x y => ∃ a : Fin (N + 1) → α,
@@ -529,3 +530,4 @@ end ReasonableApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

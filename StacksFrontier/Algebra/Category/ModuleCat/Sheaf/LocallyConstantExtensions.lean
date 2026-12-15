@@ -791,7 +791,7 @@ closure under extensions
 (`Stacks.ConstantSheaf.isClosedUnderExtensions_isFiniteTypeLocallyConstantModuleSheaf`). -/
 @[stacks 093U "finite_type_modules", sga "4 IX 2.1" "(ii) ker/coker, (iii)"]
 instance isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (IsFiniteTypeLocallyConstantModuleSheaf.{v, u, w} J Λ) :=
   isWeakSerreClass_of_isClosedUnderExtensions J Λ
 

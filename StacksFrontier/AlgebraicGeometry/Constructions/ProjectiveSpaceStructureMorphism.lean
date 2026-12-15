@@ -45,7 +45,8 @@ the one the library already carries.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -54,21 +55,23 @@ add_to_stacks 01NH "separated" Stacks.HProjective.isSeparated_over
 add_to_stacks 01NH "quasi-compact" AlgebraicGeometry.projectiveSpaceOver.quasiCompact
 
 namespace AlgebraicGeometry.projectiveSpaceOver
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 01NH (3), existence.** The structure morphism of projective `n`-space over a scheme
 `S` satisfies the existence part of the valuative criterion. -/
 @[stacks 01NH "existence part of the valuative criterion"]
-theorem valuativeCriterion_existence (n : ℕ) (S : Scheme.{u}) :
-    ValuativeCriterion.Existence (projectiveSpaceOver n S ↘ S) := by
-  have h : UniversallyClosed (projectiveSpaceOver n S ↘ S) := inferInstance
-  rw [UniversallyClosed.eq_valuativeCriterion] at h
+theorem valuativeCriterion_existence (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.ValuativeCriterion.Existence (projectiveSpaceOver n S ↘ S) := by
+  have h : AlgebraicGeometry.UniversallyClosed (projectiveSpaceOver n S ↘ S) := inferInstance
+  rw [AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion] at h
   exact h.1
 
 /-- **Stacks 01NH (3), uniqueness.** The structure morphism of projective `n`-space over a scheme
 `S` satisfies the uniqueness part of the valuative criterion. -/
 @[stacks 01NH "uniqueness part of the valuative criterion"]
-theorem valuativeCriterion_uniqueness (n : ℕ) (S : Scheme.{u}) :
-    ValuativeCriterion.Uniqueness (projectiveSpaceOver n S ↘ S) :=
-  IsSeparated.valuativeCriterion _
+theorem valuativeCriterion_uniqueness (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.ValuativeCriterion.Uniqueness (projectiveSpaceOver n S ↘ S) :=
+  AlgebraicGeometry.IsSeparated.valuativeCriterion _
 
 end AlgebraicGeometry.projectiveSpaceOver
+end Stacks

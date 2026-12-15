@@ -78,6 +78,7 @@ linear over the completed ring, by `Crystalline.completedFormsShapeEquiv_smul` o
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -87,7 +88,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v
 
@@ -269,7 +270,7 @@ public theorem isGradedExterior (b : ℕ) :
 in bidegree `(1, a)`.** -/
 public theorem wedge_eq_wedgeMul (b a : ℕ) (x : E.forms p a b) (y : E.forms p 1 b) :
     E.wedge p b a x y =
-      AdicCompletion.map (pAdicIdeal (A := E.carrier b) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := E.carrier b) p)
         (exteriorPower.degCongr (R := E.carrier b)
           (M := dividedPowerDifferentials (A := A) (E.dividedPowers b))
           (Nat.add_comm 1 a)).toLinearMap (E.wedgeMul p b 1 a y x) :=
@@ -280,3 +281,4 @@ end CosimplicialDPAlgebra
 end Crystalline
 
 end
+end Stacks

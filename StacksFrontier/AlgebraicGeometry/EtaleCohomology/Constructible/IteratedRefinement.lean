@@ -49,13 +49,15 @@ index.
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v wc w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConstructibleStratification
 
@@ -68,7 +70,7 @@ This is exactly what a stratum condition has to be transported along, and it is 
 `AlgebraicGeometry.ConstructibleStratification.exists_common_refinement` produces for a pair. -/
 public def Refines (r s : ConstructibleStratification B X U) : Prop :=
   ∀ k : Fin r.n, ∃ (i : Fin s.n) (a : r.piece k ⟶ s.piece i),
-    IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = r.inclusion k
+    AlgebraicGeometry.IsImmersion (B.inclusion.map a) ∧ a ≫ s.inclusion i = r.inclusion k
 
 /-- Every stratification refines itself, by the identity of each stratum. -/
 public theorem Refines.rfl (s : ConstructibleStratification B X U) : s.Refines s := fun k =>
@@ -125,7 +127,7 @@ public theorem prop_strata_of_refines {X : B.Scheme} {U : X.obj.Opens}
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -153,7 +155,7 @@ public theorem exists_stratification_isStratifiedSheaf_forall (X : B.Scheme)
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -213,3 +215,4 @@ end Stratification
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,6 +43,7 @@ to zero and sends every element of `R \ p` to a unit, hence factors through
 `R_p / p R_p = κ(p)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -675,3 +676,4 @@ theorem main_theorem_00q8 (R : Type*) [CommRing R] (I : Ideal (R[X]))
   exact ⟨g, hgq, locMap_bijective_of_good_g R (Ideal.Quotient.mk I X) q hgen g hgx⟩
 
 end
+end Stacks

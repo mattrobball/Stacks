@@ -47,8 +47,8 @@ of a distinguished triangle as soon as it contains the two others.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -79,9 +79,9 @@ public theorem isIso_etaleAbelianSheafDerivedBaseChange_of_shortExact
     (h : g' ≫ f = f' ≫ g)
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     (hS : S.ShortExact)
-    (h₁ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (h₁ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       IsIso (etaleAbelianSheafDerivedBaseChange.{u, v} f g g' f' h S.X₁))
-    (h₃ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (h₃ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       IsIso (etaleAbelianSheafDerivedBaseChange.{u, v} f g g' f' h S.X₃)) :
     IsIso (etaleAbelianSheafDerivedBaseChange.{u, v} f g g' f' h S.X₂) :=
   by

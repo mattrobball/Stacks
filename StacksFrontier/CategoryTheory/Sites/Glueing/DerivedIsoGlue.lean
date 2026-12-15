@@ -56,7 +56,7 @@ variable {C₁ C₂ : Type*} [Category C₁] [Category C₂] [Abelian C₁] [Abe
 homology and `F(φ)` is a quasi-isomorphism in degree `n`, then `F` carries the degree-`n`
 homology map of `φ` to an isomorphism: the comparison `CategoryTheory.ShortComplex.mapHomologyIso`
 identifies the two. -/
-theorem isIso_map_homologyMap_of_quasiIsoAt_map (F : C₁ ⥤ C₂) [F.Additive]
+theorem _root_.Stacks.HomologicalComplex.isIso_map_homologyMap_of_quasiIsoAt_map (F : C₁ ⥤ C₂) [F.Additive]
     [F.PreservesHomology] {K L : HomologicalComplex C₁ c} (φ : K ⟶ L) (n : ι)
     (hφ : QuasiIsoAt ((F.mapHomologicalComplex c).map φ) n) :
     IsIso (F.map (homologyMap φ n)) := by
@@ -76,7 +76,7 @@ theorem isIso_map_homologyMap_of_quasiIsoAt_map (F : C₁ ⥤ C₂) [F.Additive]
 isomorphisms.** Let `E i : C₁ ⥤ C₂ i` be additive functors preserving homology such that a
 morphism `ψ` of `C₁` is invertible as soon as every `E i ψ` is. A morphism of complexes whose
 images under all the `E i` are quasi-isomorphisms is a quasi-isomorphism. -/
-theorem quasiIso_of_forall_quasiIso_map {κ : Type*} {D : κ → Type*} [∀ i, Category (D i)]
+theorem _root_.Stacks.HomologicalComplex.quasiIso_of_forall_quasiIso_map {κ : Type*} {D : κ → Type*} [∀ i, Category (D i)]
     [∀ i, Abelian (D i)] (E : ∀ i, C₁ ⥤ D i) [∀ i, (E i).Additive] [∀ i, (E i).PreservesHomology]
     (hE : ∀ {X Y : C₁} (ψ : X ⟶ Y), (∀ i, IsIso ((E i).map ψ)) → IsIso ψ)
     {K L : HomologicalComplex C₁ c} (φ : K ⟶ L)
@@ -84,7 +84,7 @@ theorem quasiIso_of_forall_quasiIso_map {κ : Type*} {D : κ → Type*} [∀ i, 
   rw [quasiIso_iff]
   intro n
   rw [quasiIsoAt_iff_isIso_homologyMap]
-  exact hE _ fun i => isIso_map_homologyMap_of_quasiIsoAt_map (E i) φ n ((hφ i).quasiIsoAt n)
+  exact hE _ fun i => Stacks.HomologicalComplex.isIso_map_homologyMap_of_quasiIsoAt_map (E i) φ n ((hφ i).quasiIsoAt n)
 
 end HomologicalComplex
 
@@ -110,7 +110,7 @@ Each given isomorphism is induced by a quasi-isomorphism `g i : E i P ⟶ E i B`
 morphisms `P^k ⟶ B^k`, which commute with the differentials by joint faithfulness; and the
 resulting morphism of complexes is a quasi-isomorphism since its images `g i` are
 (`HomologicalComplex.quasiIso_of_forall_quasiIso_map`). -/
-theorem nonempty_Q_obj_iso_of_forall_iso_map (E : ∀ i, 𝒜 ⥤ ℬ i) [∀ i, (E i).Additive]
+theorem _root_.Stacks.DerivedCategory.nonempty_Q_obj_iso_of_forall_iso_map (E : ∀ i, 𝒜 ⥤ ℬ i) [∀ i, (E i).Additive]
     [∀ i, (E i).PreservesHomology]
     (hE : ∀ {X Y : 𝒜} (ψ : X ⟶ Y), (∀ i, IsIso ((E i).map ψ)) → IsIso ψ)
     (P B : CochainComplex 𝒜 ℤ)
@@ -124,7 +124,7 @@ theorem nonempty_Q_obj_iso_of_forall_iso_map (E : ∀ i, 𝒜 ⥤ ℬ i) [∀ i,
     (e : ∀ i, Q.obj (((E i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≅
       Q.obj (((E i).mapHomologicalComplex (ComplexShape.up ℤ)).obj B)) :
     Nonempty (Q.obj P ≅ Q.obj B) := by
-  choose g hg using fun i => CochainComplex.exists_quasiIso_of_derived_iso _ _ (d i) (e i)
+  choose g hg using fun i => Stacks.CochainComplex.exists_quasiIso_of_derived_iso _ _ (d i) (e i)
   choose ψ hψ using fun k => hglue k fun i => (g i).f k
   let Ψ : P ⟶ B :=
     { f := ψ
@@ -135,7 +135,7 @@ theorem nonempty_Q_obj_iso_of_forall_iso_map (E : ∀ i, 𝒜 ⥤ ℬ i) [∀ i,
     ext k
     exact hψ k i
   have : QuasiIso Ψ :=
-    HomologicalComplex.quasiIso_of_forall_quasiIso_map E hE Ψ fun i => by
+    Stacks.HomologicalComplex.quasiIso_of_forall_quasiIso_map E hE Ψ fun i => by
       rw [hΨ i]
       exact hg i
   exact ⟨asIso (Q.map Ψ)⟩
@@ -154,7 +154,7 @@ The objects `f i` of `C/U` cover its final object, so by
 `CategoryTheory.Sheaf.isIso_of_coversTop` it suffices that the restrictions to the iterated slices
 `(C/U)/f i` are invertible; their components are components of the given morphism at objects of
 `C/U` mapping to `f i`, each isomorphic to the image of an object of `C/V i`. -/
-theorem isIso_of_isIso_overMapPullback_map {U : C} {ι : Type*} {V : ι → C} (f : ∀ i, V i ⟶ U)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isIso_of_isIso_overMapPullback_map {U : C} {ι : Type*} {V : ι → C} (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ J U) {F G : Sheaf (J.over U) A} (φ : F ⟶ G)
     (h : ∀ i, IsIso ((J.overMapPullback A (f i)).map φ)) : IsIso φ := by
   refine Sheaf.isIso_of_coversTop (X := fun i => Over.mk (f i)) (fun Y => ?_) fun i => ?_

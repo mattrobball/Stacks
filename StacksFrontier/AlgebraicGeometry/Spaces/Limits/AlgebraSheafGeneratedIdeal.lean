@@ -48,13 +48,15 @@ presentation when `ℬ` is: `AlgebraicGeometry.Space.AlgebraSheaf.isQuasicoheren
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-! ### Spans of restrictions of an ideal are ideals -/
 
@@ -195,11 +197,11 @@ the range of the base change of `L ⟶ ℬ(zᵢ)`; and
 injectivity input being the cartesianness of `ℬ`. -/
 theorem mem_span_of_forall_restrict_mem_span_range (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hℬ : ℬ.IsQuasicoherent) {G : Modules.{u, u} B S hS X.obj X.property}
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (g : G ⟶ underlyingModule ℬ) {U : SmallEtale B S hS X.obj}
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     {n : ℕ} {z : Fin n → SmallEtale B S hS X.obj} (φ : ∀ i, z i ⟶ U)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := X.property) (φ i)).FaithfullyFlat)
     {s : ℬ.right.obj.obj (op U)}
@@ -304,9 +306,9 @@ theorem app_mem_generatedIdeal (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X.propert
 the image of `𝒢`**, for `ℬ` and `𝒢` quasi-coherent. -/
 theorem generatedIdeal_obj_of_isAffine (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hℬ : ℬ.IsQuasicoherent) {G : Modules.{u, u} B S hS X.obj X.property}
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (g : G ⟶ underlyingModule ℬ) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (generatedIdeal ℬ g).obj (op U) = Ideal.span (imageSet ℬ g (op U)) := by
   refine le_antisymm (fun s hs => ?_) (span_range_le_generatedIdeal ℬ g (op U))
   obtain ⟨n, z, φ, hzaff, hzT, hff⟩ :=
@@ -350,7 +352,7 @@ quasi-coherent.  Injectivity of the comparison is flatness together with the car
 the comparison. -/
 theorem isCartesianOnAffineCharts_idealModule_generatedIdeal
     (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hℬ : ℬ.IsQuasicoherent)
-    {G : Modules.{u, u} B S hS X.obj X.property} (hG : G.IsQuasicoherentOnSite)
+    {G : Modules.{u, u} B S hS X.obj X.property} (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (g : G ⟶ underlyingModule ℬ) :
     IsCartesianOnAffineCharts (idealModule ℬ (generatedIdeal ℬ g)) := by
   intro U V hU hV f
@@ -387,9 +389,9 @@ quasi-coherent. -/
 theorem isQuasicoherentOnSite_idealModule_generatedIdeal (ℬ : AlgebraSheaf.{u, u} B S hS X.obj
     X.property)
     (hℬ : ℬ.IsQuasicoherent) {G : Modules.{u, u} B S hS X.obj X.property}
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (g : G ⟶ underlyingModule ℬ) :
-    (idealModule ℬ (generatedIdeal ℬ g)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (idealModule ℬ (generatedIdeal ℬ g))) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_idealModule_generatedIdeal ℬ hℬ hG g)
 
@@ -398,10 +400,10 @@ generated** when `𝒢` is a quasi-coherent module of finite type: it is generat
 finitely many generators of the sections of `𝒢`. -/
 theorem fg_sectionIdeal_generatedIdeal (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hℬ : ℬ.IsQuasicoherent) {G : Modules.{u, u} B S hS X.obj X.property}
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hft : SheafOfModules.IsFiniteTypeOnSite G) (g : G ⟶ underlyingModule ℬ)
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     (Stacks.Sites.sectionIdeal (generatedIdeal ℬ g) (op W)).FG := by
   classical
   obtain ⟨t, ht⟩ := (module_finite_sections_of_isFiniteTypeOnSite G hG hft W hW).fg_top
@@ -433,3 +435,4 @@ theorem fg_sectionIdeal_generatedIdeal (ℬ : AlgebraSheaf.{u, u} B S hS X.obj X
         (Ideal.mul_mem_left _ (ℬ.algebraMap (op W) o) hx)
 
 end AlgebraicGeometry.Space.AlgebraSheaf
+end Stacks

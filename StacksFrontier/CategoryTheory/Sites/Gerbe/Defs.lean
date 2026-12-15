@@ -28,11 +28,13 @@ Stacks 06NZ.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒮 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒮]
 
@@ -78,6 +80,7 @@ def LocallyConnectedFamily (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) :
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Sieve
+open scoped _root_.CategoryTheory.Sieve
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
 
@@ -94,6 +97,7 @@ theorem ofArrows_sigma_arrows {U : 𝒞} (S : Sieve U) :
 end CategoryTheory.Sieve
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒮 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒮]
 
@@ -109,7 +113,7 @@ private theorem exists_covering_family_of_mem {U : 𝒞} {J : GrothendieckTopolo
 
 /-- For a category fibred in groupoids, local nonemptiness is equivalent to its covering-family
 form `CategoryTheory.Functor.LocallyNonemptyFamily`. -/
-theorem locallyNonempty_iff_family {p : 𝒮 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids)
+theorem locallyNonempty_iff_family {p : 𝒮 ⥤ 𝒞} (hp : (IsFiberedInGroupoids p))
     (J : GrothendieckTopology 𝒞) :
     LocallyNonempty p J ↔ LocallyNonemptyFamily.{max u₁ v₁} p J := by
   refine ⟨fun h U ↦ ?_, fun h U ↦ ?_⟩
@@ -124,7 +128,7 @@ theorem locallyNonempty_iff_family {p : 𝒮 ⥤ 𝒞} (hp : p.IsFiberedInGroupo
 
 /-- For a category fibred in groupoids, local connectedness is equivalent to its covering-family
 form `CategoryTheory.Functor.LocallyConnectedFamily`. -/
-theorem locallyConnected_iff_family {p : 𝒮 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids)
+theorem locallyConnected_iff_family {p : 𝒮 ⥤ 𝒞} (hp : (IsFiberedInGroupoids p))
     (J : GrothendieckTopology 𝒞) :
     LocallyConnected p J ↔ LocallyConnectedFamily.{max u₁ v₁} p J := by
   refine ⟨fun h U x y hx hy ↦ ?_, fun h U x y hx hy ↦ ?_⟩
@@ -139,10 +143,11 @@ theorem locallyConnected_iff_family {p : 𝒮 ⥤ 𝒞} (hp : p.IsFiberedInGroup
     have hβsc : p.IsStronglyCartesian a β := hp.isStronglyCartesian_homLift a β
     have hαe : p.IsHomLift (𝟙 W ≫ a) (α ≫ e.hom) := by
       simpa using (inferInstance : p.IsHomLift (a ≫ 𝟙 (V i)) (α ≫ e.hom))
-    set χ := IsStronglyCartesian.map p a β (g := 𝟙 W) rfl (α ≫ e.hom) with hχ
-    have hχlift : p.IsHomLift (𝟙 W) χ := IsStronglyCartesian.map_isHomLift p a β rfl (α ≫ e.hom)
+    set χ := Functor.IsStronglyCartesian.map p a β (g := 𝟙 W) rfl (α ≫ e.hom) with hχ
+    have hχlift : p.IsHomLift (𝟙 W) χ := Functor.IsStronglyCartesian.map_isHomLift p a β rfl (α ≫ e.hom)
     have hχsc : p.IsStronglyCartesian (𝟙 W) χ := hp.isStronglyCartesian_homLift (𝟙 W) χ
-    have : IsIso χ := IsStronglyCartesian.isIso_of_base_isIso (p := p) (f := 𝟙 W) χ
+    have : IsIso χ := Functor.IsStronglyCartesian.isIso_of_base_isIso (p := p) (f := 𝟙 W) χ
     exact ⟨x₂, y₂, α ≫ ξ, β ≫ υ, asIso χ, inferInstance, inferInstance, hχlift⟩
 
 end CategoryTheory.Functor
+end Stacks

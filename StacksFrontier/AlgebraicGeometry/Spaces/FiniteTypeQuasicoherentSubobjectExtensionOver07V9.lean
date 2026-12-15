@@ -26,19 +26,21 @@ Stacks 07V9 for `X` as an argument; the argument is not used, Stacks 07V9 being
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0853, with a redundant Stacks 07V9 argument.** Let `X` be a quasi-compact and
 quasi-separated algebraic space, `U ⊂ X` a quasi-compact open, `ℱ` a quasi-coherent
@@ -56,19 +58,19 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension_of_07V9
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.obj)
     (_h07V9 : IsQuasiCompactSpace B S hS X.obj → IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
-      ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
+      ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
           ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS X.obj X.property)
             (φ : D ⟶ (Functor.const I).obj M),
-            (∀ i, (D.obj i).IsFinitePresentationOnSite) ∧
+            (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.obj i))) ∧
               Nonempty (IsColimit (Cocone.mk M φ)))
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (G : Subobject ((etaleModulePullback.{u, u} B S hS j
       (isEtale_of_isOpenImmersion B S hS hj)).obj F))
-    [(G : Modules.{u, u} B S hS U.obj U.property).IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS U.obj U.property))]
     [(G : Modules.{u, u} B S hS U.obj U.property).IsFiniteType] :
-    ∃ G' : Subobject F, (G' : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite ∧
+    ∃ G' : Subobject F, (SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, u} B S hS X.obj X.property)) ∧
       (G' : Modules.{u, u} B S hS X.obj X.property).IsFiniteType ∧
       ∃ e : (etaleModulePullback.{u, u} B S hS j
             (isEtale_of_isOpenImmersion B S hS hj)).obj
@@ -81,3 +83,4 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension_of_07V9
 end AlgebraicGeometry.Space
 
 end
+end Stacks

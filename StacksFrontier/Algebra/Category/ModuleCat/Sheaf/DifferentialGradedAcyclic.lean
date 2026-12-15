@@ -64,13 +64,15 @@ structure on `K(Mod(A, d))`.
 * [Stacks Project, Tag 05RD](https://stacks.math.columbia.edu/tag/05RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -158,18 +160,19 @@ functor on a triangulated category. -/
 @[stacks 0FT3 "triangulated subcategory"]
 instance acyclic_isTriangulated : (acyclic.{u, v, w} A).IsTriangulated := by
   rw [← homologicalKernel_eq_acyclic.{u, v, w} A]
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (HomotopyCategory.zerothCohomologyFunctor.{u, v, w} A)).1
 
 /-- **Stacks Project, Tag 0FT3.** The triangulated subcategory of acyclic objects is saturated:
 the homological kernel of a homological functor is stable under retracts, and a direct summand is
 a retract. -/
 @[stacks 0FT3 "saturation"]
-instance acyclic_isSaturated : (acyclic.{u, v, w} A).IsSaturated := by
+instance acyclic_isSaturated : (CategoryTheory.ObjectProperty.IsSaturated (acyclic.{u, v, w} A)) := by
   rw [← homologicalKernel_eq_acyclic.{u, v, w} A]
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (HomotopyCategory.zerothCohomologyFunctor.{u, v, w} A)).2
 
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

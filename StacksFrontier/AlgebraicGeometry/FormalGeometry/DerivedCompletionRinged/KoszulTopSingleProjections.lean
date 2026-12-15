@@ -106,18 +106,20 @@ in both of those situations.
 * [Stacks Project, Tag 0913](https://stacks.math.columbia.edu/tag/0913)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.KoszulCoefficientProIso (rTensorFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section SiteChain
 
@@ -136,7 +138,7 @@ section Towers
 variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-! ### The hypothesis of [Stacks, Tag 0G3D], degree by degree -/
@@ -342,7 +344,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-! ### The pinned derived-limit presentation over the tower of top cohomology sheaves -/
@@ -518,10 +520,10 @@ open scoped IsMulCommutative
 attribute [local instance] HasDerivedCategory.standard hasFiniteBiproducts_sheafOfModules
   hasSheafCompose_forget₂_ringCat
 
-variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+variable (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian Y] {r : ℕ}
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent] (U : Y.affineOpens)
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] (U : Y.affineOpens)
 
 /-- **[Stacks, Tag 0G3D] on the slice over an affine open, with no compactness hypothesis on the
 ambient scheme.**
@@ -562,3 +564,4 @@ end Slice
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

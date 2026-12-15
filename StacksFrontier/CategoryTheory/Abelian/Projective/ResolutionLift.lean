@@ -67,6 +67,7 @@ the need for it.
   explicit rewrite chain that stays at the `((ChainComplex.single₀ C).map f).f 0` spelling.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -74,6 +75,7 @@ open CategoryTheory Category Limits
 universe v u v₂ u₂
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {Z : C} {Q : ChainComplex C ℕ}
 
@@ -126,6 +128,7 @@ lemma exact_succ_of_quasiIso (ε : Q ⟶ (ChainComplex.single₀ C).obj Z) [Quas
 end ChainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   {Z : C} {Q : ChainComplex C ℕ}
@@ -144,7 +147,7 @@ resolution whose terms are *not* projective arises in practice: apply an exact f
 projective resolution. -/
 instance quasiIso_mapAugmentation (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     (ε : Q ⟶ (ChainComplex.single₀ C).obj Z) [QuasiIso ε] :
-    QuasiIso (F.mapAugmentation ε) := by
+    QuasiIso ((Functor.mapAugmentation F ε)) := by
   dsimp only [mapAugmentation]
   infer_instance
 
@@ -153,12 +156,13 @@ component of the original augmentation. -/
 @[simp]
 lemma mapAugmentation_f_zero (F : C ⥤ D) [F.Additive]
     (ε : Q ⟶ (ChainComplex.single₀ C).obj Z) :
-    (F.mapAugmentation ε).f 0 = F.map (ε.f 0) := by
+    ((Functor.mapAugmentation F ε)).f 0 = F.map (ε.f 0) := by
   simp [mapAugmentation]
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {Z : C}
 
@@ -343,3 +347,4 @@ end Homotopy
 end CategoryTheory.ProjectiveResolution
 
 end
+end Stacks

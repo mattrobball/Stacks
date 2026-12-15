@@ -63,15 +63,17 @@ is the half of it which is, and it is what such a shrinking argument starts from
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -141,7 +143,7 @@ theorem finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism
     {V : BigFppfOver B S hS} (hV : CompactSpace ((BigFppfOver.toScheme B S hS).obj V))
     (φ : yoneda.obj V ⟶ Y)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ) :
     (pointsMap B S hS (yoneda.obj V) φ ⁻¹' {p.class B S hS Y}).Finite := by
   -- The base change of the chart along the field-valued point, as an object of the site.
@@ -149,7 +151,7 @@ theorem finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism
   have hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (hφ.rep.snd (fieldMorphism B S hS Y p))) := hφ.property_snd _
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   -- It is quasi-compact, because quasi-compactness of `Spec k ⟶ Y` is tested on `h_V`.
   have hqcs : IsQuasiCompactSpace B S hS (pullback φ (fieldMorphism B S hS Y p)) :=
     hp (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)
@@ -183,7 +185,7 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isDecentSpace (hY : IsDecentSpace B 
   intro x V hV φ hφ
   obtain ⟨p, hpx, -, hpqc⟩ := hY x
   have hcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
     infer_instance
   have := finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism B S hS p hpqc hcpt φ hφ
   rwa [hpx] at this
@@ -191,3 +193,4 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isDecentSpace (hY : IsDecentSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

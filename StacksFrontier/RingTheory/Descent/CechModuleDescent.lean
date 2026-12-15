@@ -35,11 +35,13 @@ module is exactly the set of invariant elements, and applies effectivity of flat
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable {A₀ B₀ : Type*} [CommRing A₀] [CommRing B₀] [Algebra A₀ B₀]
 variable {N : Type*} [AddCommGroup N] [Module A₀ N] [Module B₀ N] [IsScalarTower A₀ B₀ N]
@@ -247,3 +249,4 @@ theorem exists_fin_invariant_span_eq_top [Module.FaithfullyFlat A₀ B₀] [Modu
 end Module.Descent
 
 end
+end Stacks

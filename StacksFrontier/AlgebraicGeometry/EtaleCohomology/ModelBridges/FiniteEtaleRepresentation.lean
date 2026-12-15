@@ -32,17 +32,19 @@ the representation on finite étale covers is read off from the representation t
 * [Stacks Project, Tag 03RV](https://stacks.math.columbia.edu/tag/03RV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite locally constant sheaf of sets on Mathlib's small étale site is represented, on
 finite étale covers, by a finite étale cover.** -/
-theorem exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant {X : Scheme.{u}}
+theorem exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant {X : AlgebraicGeometry.Scheme.{u}}
     (P : Sheaf X.smallEtaleTopology (Type (u + 1)))
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant X.smallEtaleTopology P] :
     ∃ (Y : FiniteEtaleOver X) (ν : P.obj.obj (op ((finiteEtaleToEtale X).obj Y))),
@@ -59,7 +61,7 @@ theorem exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant {X : Scheme.
   obtain ⟨V, hVfin, ⟨φ⟩⟩ :=
     (Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable B ⟨X, hXB⟩
       QB).1 this
-  let ψ := φ ≪≫ ((Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B X hXB)).app V).symm
+  let ψ := φ ≪≫ ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B X hXB)).app V).symm
   let Y : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (G.obj V).hom ⟨hVfin, (G.obj V).prop⟩
   let eY : (finiteEtaleToEtale X).obj Y ≅ G.obj V :=
     MorphismProperty.Over.isoMk (Iso.refl _) (by simp; rfl)
@@ -105,3 +107,4 @@ theorem exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant {X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -88,7 +88,7 @@ with power-torsion cohomology; applied to `M` placed in degree zero this is
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -153,7 +153,7 @@ theorem cechSub_le_comap (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h
 `φ`-semilinear map: on the summand indexed by `s` it is the comparison `A_{f_s} → B_{g_s}` of
 localizations. -/
 def termMap (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : ∀ i, φ (f i) = g i) (p : ℕ) :
-    Cech.cechTerm f A p →ₛₗ[φ] Cech.cechTerm g B p where
+    Root.Cech.cechTerm f A p →ₛₗ[φ] Root.Cech.cechTerm g B p where
   __ := DirectSum.map fun (s : {s : Finset (Fin r) // s.card = p}) =>
     (locMap φ _ _ (cechSub_le_comap φ f g h s.val)).toAddMonoidHom
   map_smul' a x := by
@@ -164,7 +164,7 @@ def termMap (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : ∀ i, φ 
 `A_{f_s} → B_{g_s}` applied to the component at `s`. -/
 @[simp]
 theorem termMap_apply (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : ∀ i, φ (f i) = g i)
-    (p : ℕ) (x : Cech.cechTerm f A p) (s : {s : Finset (Fin r) // s.card = p}) :
+    (p : ℕ) (x : Root.Cech.cechTerm f A p) (s : {s : Finset (Fin r) // s.card = p}) :
     termMap φ f g h p x s = locMap φ _ _ (cechSub_le_comap φ f g h s.val) (x s) :=
   rfl
 
@@ -178,21 +178,21 @@ theorem termMap_lof (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : �
 
 /-- **The comparison depends on `φ` only through its value.** -/
 theorem termMap_congr {φ ψ : A →+* B} (e : φ = ψ) (f : Fin r → A) (g : Fin r → B)
-    (hφ : ∀ i, φ (f i) = g i) (hψ : ∀ i, ψ (f i) = g i) (p : ℕ) (x : Cech.cechTerm f A p) :
+    (hφ : ∀ i, φ (f i) = g i) (hψ : ∀ i, ψ (f i) = g i) (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     termMap φ f g hφ p x = termMap ψ f g hψ p x := by
   subst ψ
   rfl
 
 /-- **The comparison for the identity ring map is the identity.** -/
 theorem termMap_id (f : Fin r → A) (h : ∀ i, (RingHom.id A) (f i) = f i) (p : ℕ)
-    (x : Cech.cechTerm f A p) : termMap (RingHom.id A) f f h p x = x := by
+    (x : Root.Cech.cechTerm f A p) : termMap (RingHom.id A) f f h p x = x := by
   ext s
   exact locMap_id _ (cechSub_le_comap (RingHom.id A) f f h s.val) (x s)
 
 /-- **The comparisons compose.** -/
 theorem termMap_comp {D : Type w} [CommRing D] (φ : A →+* B) (ψ : B →+* D) (f : Fin r → A)
     (g : Fin r → B) (k : Fin r → D) (hφ : ∀ i, φ (f i) = g i) (hψ : ∀ i, ψ (g i) = k i)
-    (h : ∀ i, (ψ.comp φ) (f i) = k i) (p : ℕ) (x : Cech.cechTerm f A p) :
+    (h : ∀ i, (ψ.comp φ) (f i) = k i) (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     termMap ψ g k hψ p (termMap φ f g hφ p x) = termMap (ψ.comp φ) f k h p x := by
   ext s
   exact locMap_comp φ ψ _ _ _ (cechSub_le_comap φ f g hφ s.val)
@@ -221,7 +221,7 @@ theorem locMap_cechι (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : 
 
 /-- **Change of rings commutes with the Čech differentials.** -/
 theorem termMap_cechD (φ : A →+* B) (f : Fin r → A) (g : Fin r → B) (h : ∀ i, φ (f i) = g i)
-    (p : ℕ) (x : Cech.cechTerm f A p) :
+    (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     termMap φ f g h (p + 1) (Cech.cechD f A p x) =
       Cech.cechD g B p (termMap φ f g h p x) := by
   have he : (termMap φ f g h (p + 1)).comp (Cech.cechD f A p) =
@@ -248,7 +248,7 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] {r : ℕ}
 empty one, on whose summand the degree-zero identification is the identification of the
 localization at the empty product with the ring itself. -/
 theorem cechTermZeroEquiv_termMap (φ : A →+* B) (f : Fin r → A) (g : Fin r → B)
-    (h : ∀ i, φ (f i) = g i) (x : Cech.cechTerm f A 0) :
+    (h : ∀ i, φ (f i) = g i) (x : Root.Cech.cechTerm f A 0) :
     Stacks.LocalCohomology.cechTermZeroEquiv g (ModuleCat.of B B) (termMap φ f g h 0 x) =
       φ (Stacks.LocalCohomology.cechTermZeroEquiv f (ModuleCat.of A A) x) := by
   induction x using DirectSum.induction_on with
@@ -299,7 +299,7 @@ theorem locMap_reindexLoc (S : Finset (Fin r))
   | _ m t => simp only [Cech.reindexLoc_mk, locMap_mk]
 
 /-- **Change of rings commutes with restriction to a subfamily.** -/
-theorem termMap_cechTermRestrict (p : ℕ) (x : Cech.cechTerm g A p) :
+theorem termMap_cechTermRestrict (p : ℕ) (x : Root.Cech.cechTerm g A p) :
     termMap φ f f' hf p (Cech.cechTermRestrict f A g e he p x) =
       Cech.cechTermRestrict f' B g' e he' p (termMap φ g g' hg p x) := by
   refine DirectSum.ext_component B fun S => ?_

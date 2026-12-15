@@ -155,20 +155,20 @@ theorem isZero_over_of_isZero {M : SheafOfModules.{0} R} (hM : IsZero M) (U : Op
 [Stacks, Tag 01BV] transport: finite type by `isFiniteType_of_iso`, and the finite-type kernel
 condition because postcomposing a map out of a free sheaf with an isomorphism leaves its kernel
 unchanged. -/
-theorem isCoherent_of_iso {M N : SheafOfModules.{0} R} (e : M ≅ N) [N.IsCoherent] :
-    M.IsCoherent where
+theorem isCoherent_of_iso {M N : SheafOfModules.{0} R} (e : M ≅ N) [(Root.SheafOfModules.IsCoherent N)] :
+    (Root.SheafOfModules.IsCoherent M) where
   isFiniteType :=
-    have := SheafOfModules.IsCoherent.isFiniteType (M := N)
+    have := Root.SheafOfModules.IsCoherent.isFiniteType (M := N)
     isFiniteType_of_iso e
   kernel_isFiniteType U I hI φ := by
-    have := SheafOfModules.IsCoherent.kernel_isFiniteType (M := N) U I hI
+    have := Root.SheafOfModules.IsCoherent.kernel_isFiniteType (M := N) U I hI
       (φ ≫ ((overFunctor R U).mapIso e).hom)
     exact isFiniteType_of_iso (kernelCompMono φ ((overFunctor R U).mapIso e).hom).symm
 
 /-- **A zero sheaf of modules is coherent.** It is of finite type, being the free sheaf on the
 empty index type, and every map out of a free sheaf into it is zero, so the kernels occurring
 in the coherence condition are the free sheaves themselves, which are of finite type. -/
-theorem isCoherent_of_isZero {M : SheafOfModules.{0} R} (hM : IsZero M) : M.IsCoherent where
+theorem isCoherent_of_isZero {M : SheafOfModules.{0} R} (hM : IsZero M) : (Root.SheafOfModules.IsCoherent M) where
   isFiniteType := isFiniteType_of_iso (hM.iso HigherDirectImage.isZero_free_pempty)
   kernel_isFiniteType U I hI φ := by
     have : Finite I := hI
@@ -189,7 +189,7 @@ vanish: this needs no hypothesis on the morphism `f` nor on the module `F`.
 Stated for `Scheme.{0}` only, because `SheafOfModules.IsCoherent` is declared only there on
 this branch. -/
 theorem isCoherent_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) :=
   isCoherent_of_isZero (R := S.ringCatSheaf)
     (HigherDirectImage.isZero_higherDirectImage_of_neg f F p hp)
 
@@ -202,8 +202,8 @@ images, leaving the degrees `i > 0` as the genuinely cohomological content. No h
 `f` is used. Stated for `Scheme.{0}` only, because `SheafOfModules.IsCoherent` is declared only
 there on this branch. -/
 theorem isCoherent_higherDirectImage_zero_iff :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F).IsCoherent ↔
-      ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F)) ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   ⟨fun _ => isCoherent_of_iso (HigherDirectImage.higherDirectImageZeroIso f F).symm,
     fun _ => isCoherent_of_iso (HigherDirectImage.higherDirectImageZeroIso f F)⟩
 

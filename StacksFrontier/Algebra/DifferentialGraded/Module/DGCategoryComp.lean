@@ -47,6 +47,7 @@ weakening the definitional transparency of the differential graded category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -128,3 +129,4 @@ noncomputable def dgCategoryCompEquivalence :
   ⟨compModulesEquivalence A, fun _ => rfl, fun _ _ _ => HEq.rfl⟩
 
 end DifferentialGradedModule
+end Stacks

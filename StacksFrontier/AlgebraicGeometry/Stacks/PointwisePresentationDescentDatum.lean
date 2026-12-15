@@ -29,17 +29,19 @@ canonical 2-morphism between the two composite 1-morphisms.
 * [Stacks Project, Tag 0GQD](https://stacks.math.columbia.edu/tag/0GQD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.isEquivalence_spaceQuasicoherentRestriction
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Spaces
 
@@ -301,3 +303,4 @@ end Spaces
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

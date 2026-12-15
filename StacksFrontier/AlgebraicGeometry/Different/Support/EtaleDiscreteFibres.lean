@@ -29,18 +29,21 @@ fibre gives the statement.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Every scheme-theoretic fibre of an étale morphism is a discrete space. -/
 @[stacks 03II "etale_discrete_fibres"]
-theorem discreteTopology_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    [Etale f] (s : S) : DiscreteTopology (f.fiber s) :=
+theorem discreteTopology_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Etale f] (s : S) : DiscreteTopology (f.fiber s) :=
   (f.fiberHomeo s).discreteTopology_iff.mpr
-    (@Scheme.Hom.isDiscrete_preimage_singleton _ _ f
+    (@AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton _ _ f
       (locallyQuasiFinite_of_etale f).2 s).to_subtype
 
 end AlgebraicGeometry
+end Stacks

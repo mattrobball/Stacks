@@ -17,6 +17,7 @@ If `Bq` is the localization of `B` at a prime `𝔫`, and `𝔮` is a prime of `
 
 @[expose] public section
 
+namespace Stacks
 /-- The quotient of the localization at a prime `𝔫` is the localization of the quotient at a prime
 `𝔮` lying over `𝔫`. -/
 theorem isLocalization_atPrime_quotient {B : Type*} [CommRing B]
@@ -33,3 +34,4 @@ theorem isLocalization_atPrime_quotient {B : Type*} [CommRing B]
   have := IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap
     (M := 𝔫.primeCompl) (S := Bq) J
   rwa [hsub] at this
+end Stacks

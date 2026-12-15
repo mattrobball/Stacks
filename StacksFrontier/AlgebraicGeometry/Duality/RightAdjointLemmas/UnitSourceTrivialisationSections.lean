@@ -119,7 +119,7 @@ single factor to the counit, so this is the two formulas composed; it is stated 
 category because the adjunctions it is used for are written over three reducibly-equal spellings
 of one sheaf of rings, where a `rw` with the two formulas separately does not type-check its
 motive. -/
-theorem comp_ofNatIsoLeft_counit_app
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_ofNatIsoLeft_counit_app
     {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂] [Category C₃]
     {L₁ L₁' : C₁ ⥤ C₂} {R₁ : C₂ ⥤ C₁} {L₂ : C₂ ⥤ C₃} {R₂ : C₃ ⥤ C₂}
     (adj₁ : L₁ ⊣ R₁) (e : L₁ ≅ L₁') (adj₂ : L₂ ⊣ R₂) (X : C₃) :
@@ -138,8 +138,8 @@ variable {D : Type u} [Category.{u} D] (K : GrothendieckTopology D)
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (F A : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
   Stacks.SheafOfModules.Tensor.ringSheafPresheafMonoidalCategory
 
 /-- Restricting an adjunction along a fully faithful functor, with identity comparisons, leaves
@@ -195,7 +195,7 @@ theorem sheafTensorHomAdjunction_counit_app :
               A.val)) ≫
         internalHomEvaluation.{u, u} O F A :=
   ((sheafTensorHomAdjunction_counit_eq_comp K O F A).trans
-    (Adjunction.comp_ofNatIsoLeft_counit_app (presheafTensorHomAdjunction.{u, u, u} O.obj F.val)
+    (CategoryTheory.Adjunction.comp_ofNatIsoLeft_counit_app (presheafTensorHomAdjunction.{u, u, u} O.obj F.val)
       (tensoringRightIsoTensorLeft.{u, u, u} O.obj F.val)
       (sheafifyForgetAdjunction.{u, u} O) A)).trans
     (congrArg (fun t => (Stacks.SheafOfModules.Tensor.sheafification O).map
@@ -214,7 +214,7 @@ read forwards through `CategoryTheory.conjugateEquiv_adjunction_id`. -/
 theorem internalHomSecondFunctorUnitIso_hom_app_eq_leftUnitor_inv_comp_counit :
     (internalHomSecondFunctorUnitIso O).hom.app A =
       (@MonoidalCategoryStruct.leftUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor O).toMonoidalCategoryStruct
+        (monoidalCategorySheafTensor O).toMonoidalCategoryStruct
         ((internalHomSecondFunctor.{u, u, u, u} K O
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O))).obj A)).inv ≫
       (sheafTensorHomAdjunction O
@@ -273,7 +273,7 @@ theorem internalHomSecondFunctorUnitIso_hom_val_app_tensorSectionsAt (V : Dᵒ�
   refine (congrArg (ConcreteCategory.hom
       (((Stacks.SheafOfModules.Tensor.sheafification O).map _).val.app V))
     ((congrArg (fun (i : _ ≅ _) => (ConcreteCategory.hom (i.inv.val.app V)) s)
-        (_root_.SheafOfModules.leftUnitor_sheafTensor_eq_iso O _)).trans
+        (leftUnitor_sheafTensor_eq_iso O _)).trans
       (Stacks.SheafOfModules.tensorSheafUnitLeftIso_inv_app O.obj _ _ V s))).trans ?_
   exact (Stacks.SheafOfModules.Tensor.unit_naturality_apply _ V _).trans
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply O _ V _).symm

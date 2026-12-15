@@ -37,13 +37,14 @@ the cohomology `H^q(X ×_Y U, M)` of the base change over the single chart `U` v
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -52,8 +53,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sheaf of modules on the small étale site is zero if every section restricts to zero along
 every arrow of some covering sieve. -/
@@ -84,7 +86,7 @@ theorem isZero_of_isZero_sections_of_coversTop (Y : AlgebraicSpaces B S hS)
 /-- A quasi-coherent module on an affine algebraic space with no global sections is zero. -/
 theorem isZero_of_isAffineSpace_of_isZero_globalSections (Y : AlgebraicSpaces B S hS)
     (hY : IsAffineSpace B S hS Y.obj) (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : IsZero ((globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)).obj M)) :
     IsZero M := by
@@ -126,7 +128,7 @@ theorem isZero_rightDerived_modulePushforward_of_coveringChart {X Y : AlgebraicS
     (hpqc : IsQuasiCompact B S hS p.hom) (hpqs : IsQuasiSeparated B S hS p.hom)
     (U : SmallEtale B S hS Y.obj) (hUaff : IsAffineChart B S hS Y.obj U)
     (hU : (SmallEtale.topology B S hS Y.obj).CoversTop (fun _ : Unit => U))
-    (M : Modules.{u, u} B S hS X.obj X.property) [hM : M.IsQuasicoherentOnSite] (q : ℕ)
+    (M : Modules.{u, u} B S hS X.obj X.property) [hM : (SheafOfModules.IsQuasicoherentOnSite M)] (q : ℕ)
     (h :
       have := hasInjectiveResolutions_modules B S hS
           (chartSpace B S hS X ((smallBaseChange B S hS p hp).obj U)).obj
@@ -153,11 +155,11 @@ theorem isZero_rightDerived_modulePushforward_of_coveringChart {X Y : AlgebraicS
   have hYU : IsAffineSpace B S hS YU.obj :=
     isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.obj).obj U) hUaff
   have hqcK : ∀ j : ℕ,
-      (((modulePushforward B S hS p).rightDerived j).obj M).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS p).rightDerived j).obj M)) :=
     isQuasicoherentOnSite_rightDerived_modulePushforward' B S hS p hpqc hpqs M
-  have hqcKU : ∀ j : ℕ, ((etaleModulePullback B S hS (chartToSpace B S hS Y U)
+  have hqcKU : ∀ j : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (chartToSpace B S hS Y U)
       (isEtale_chartToSpace B S hS Y U)).obj
-        (((modulePushforward B S hS p).rightDerived j).obj M)).IsQuasicoherentOnSite :=
+        (((modulePushforward B S hS p).rightDerived j).obj M))) :=
     fun j ↦ isQuasicoherentOnSite_etaleModulePullback B S hS _ _ _ (hqcK j)
   have hcoh : AcyclicHigherDirectImages B S hS pU MU := by
     intro j n hn
@@ -204,3 +206,5 @@ theorem isZero_rightDerived_modulePushforward_of_coveringChart {X Y : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

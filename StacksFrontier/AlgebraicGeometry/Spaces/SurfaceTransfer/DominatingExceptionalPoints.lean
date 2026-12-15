@@ -26,17 +26,19 @@ set of closed points `T ⊆ |X|` such that `f` is an isomorphism over `X ∖ T`"
 * [Stacks Project, Tag 0BBQ](https://stacks.math.columbia.edu/tag/0BBQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A point of local dimension at least two on a space of dimension at most two is closed**: a
 proper specialization of it lifts to an étale chart (Stacks 03K2), where the point above it has
@@ -77,7 +79,7 @@ one is a finite set of closed points. -/
 theorem finite_and_isClosed_of_compl_range {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXdim : dimension B S hS X hX ≤ 2) (U : Subfunctor X) (hU : IsOpenSubspace B S hS U)
     (h1 : ∀ x : points B S hS X, localRingDimension B S hS x ≤ 1 →
       x ∈ Set.range (pointsMap B S hS U.toFunctor U.ι)) :
@@ -108,3 +110,4 @@ theorem isIso_pullback_snd_of_range_subset {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

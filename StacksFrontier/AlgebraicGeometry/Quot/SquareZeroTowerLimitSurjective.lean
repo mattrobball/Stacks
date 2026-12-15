@@ -39,40 +39,42 @@ sections over every affine étale chart `W`, and hence local surjectivity of the
 * [Stacks Project, Tag 0D3E](https://stacks.math.columbia.edu/tag/0D3E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
 
 /-- A morphism of sheaves of rings with a right inverse is locally surjective. -/
-theorem _root_.CategoryTheory.Sheaf.isLocallySurjective_of_comp_eq_id {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.isLocallySurjective_of_comp_eq_id {C : Type*} [Category C]
     {J : GrothendieckTopology C} {F G : Sheaf J CommRingCat.{u}} (f : F ⟶ G) (g : G ⟶ F)
     (h : g ≫ f = 𝟙 G) : Sheaf.IsLocallySurjective f :=
   Presheaf.isLocallySurjective_of_surjective J f.hom fun U x =>
     ⟨g.hom.app U x, congrArg (fun k : G ⟶ G => k.hom.app U x) h⟩
 
 /-- The inverse of an isomorphism of sheaves of rings undoes it on sections. -/
-theorem _root_.CategoryTheory.Sheaf.inv_hom_app_hom_app {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.inv_hom_app_hom_app {C : Type*} [Category C]
     {J : GrothendieckTopology C} {F G : Sheaf J CommRingCat.{u}} (g : F ≅ G) (U : Cᵒᵖ)
     (x : F.obj.obj U) : g.inv.hom.app U (g.hom.hom.app U x) = x :=
   congrArg (fun k : F ⟶ F => k.hom.app U x) g.hom_inv_id
 
 /-- Surjectivity on sections transports along isomorphisms of the source and the target. -/
-theorem _root_.CategoryTheory.Sheaf.surjective_hom_app_of_conj {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.surjective_hom_app_of_conj {C : Type*} [Category C]
     {J : GrothendieckTopology C} {F G F' G' : Sheaf J CommRingCat.{u}} (f : F ⟶ G)
     (eF : F ≅ F') (eG : G ≅ G') {U : Cᵒᵖ}
     (hf' : Function.Surjective ((eF.inv ≫ f ≫ eG.hom).hom.app U)) :
@@ -80,22 +82,22 @@ theorem _root_.CategoryTheory.Sheaf.surjective_hom_app_of_conj {C : Type*} [Cate
   intro y
   obtain ⟨x, hx⟩ := hf' (eG.hom.hom.app U y)
   refine ⟨eF.inv.hom.app U x, ?_⟩
-  exact (Sheaf.inv_hom_app_hom_app eG U _).symm.trans
-    ((congrArg (eG.inv.hom.app U) hx).trans (Sheaf.inv_hom_app_hom_app eG U y))
+  exact (CategoryTheory.Sheaf.inv_hom_app_hom_app eG U _).symm.trans
+    ((congrArg (eG.inv.hom.app U) hx).trans (CategoryTheory.Sheaf.inv_hom_app_hom_app eG U y))
 
 /-- A composite of morphisms of sheaves of rings surjective on the sections over `U` is surjective
 on the sections over `U`. -/
-theorem _root_.CategoryTheory.Sheaf.surjective_comp_hom_app {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.surjective_comp_hom_app {C : Type*} [Category C]
     {J : GrothendieckTopology C} {F G H : Sheaf J CommRingCat.{u}} (f : F ⟶ G) (g : G ⟶ H)
     {U : Cᵒᵖ} (hf : Function.Surjective (f.hom.app U)) (hg : Function.Surjective (g.hom.app U)) :
     Function.Surjective ((f ≫ g).hom.app U) :=
   hg.comp hf
 
 /-- An isomorphism of sheaves of rings is surjective on sections. -/
-theorem _root_.CategoryTheory.Sheaf.surjective_hom_app_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.surjective_hom_app_of_iso {C : Type*} [Category C]
     {J : GrothendieckTopology C} {F G : Sheaf J CommRingCat.{u}} (g : F ≅ G) (U : Cᵒᵖ) :
     Function.Surjective (g.hom.hom.app U) := fun x =>
-  ⟨g.inv.hom.app U x, Sheaf.inv_hom_app_hom_app g.symm U x⟩
+  ⟨g.inv.hom.app U x, CategoryTheory.Sheaf.inv_hom_app_hom_app g.symm U x⟩
 
 include hsurj hsq he in
 /-- **The transition morphisms `Xₘ ⟶ Xₙ` are closed immersions**, base changes of `Yₘ ⟶ Yₙ`. -/
@@ -113,7 +115,7 @@ theorem isClosedImmersion_towerTransition {m n : ℕ} (k : m ⟶ n) :
 include hsurj hsq he in
 /-- **The ideal `𝒪_{X₀} ⊗ Iₙ` of the extension `towerExtension` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_towerExtensionIdeal (n : ℕ) :
-    (towerExtensionIdeal ξ hsurj hsq e he n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (towerExtensionIdeal ξ hsurj hsq e he n)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (towerExtensionIdealIso ξ hsurj hsq e he n).symm
     (Space.isQuasicoherentOnSite_baseRingTensorModule B S hS _ _ _)
 
@@ -125,11 +127,11 @@ theorem isLocallySurjective_towerRingSystem_map_succ (n : ℕ) :
   rw [towerRingSystem_map_succ]
   unfold Space.inverseImageStructureSheafMapOfEq Space.inverseImageStructureSheafMap
   apply +allowSynthFailures Sheaf.isLocallySurjective_comp
-  · exact Sheaf.isLocallySurjective_of_comp_eq_id _ (eqToHom (congrArg
+  · exact CategoryTheory.Sheaf.isLocallySurjective_of_comp_eq_id _ (eqToHom (congrArg
       (Space.inverseImageStructureSheaf B S hS) (towerInclusion_comp_towerTransition ξ n)))
       ((eqToHom_trans _ _).trans (eqToHom_refl _ _))
   apply +allowSynthFailures Sheaf.isLocallySurjective_comp
-  · exact Sheaf.isLocallySurjective_of_comp_eq_id _ _ (Iso.hom_inv_id_app _ _)
+  · exact CategoryTheory.Sheaf.isLocallySurjective_of_comp_eq_id _ _ (Iso.hom_inv_id_app _ _)
   · exact Space.isLocallySurjective_inverseImage_structureSharpInverseImage B S hS
       (towerInclusion ξ n) (towerTransition ξ (homOfLE (Nat.le_succ n)))
       (isClosedImmersion_towerTransition ξ hsurj hsq e he _)
@@ -181,7 +183,7 @@ theorem surjective_towerRingSystem_map_app_of_conj (n : ℕ)
         (towerRingSystemExtensionIso ξ hsurj hsq e he n (𝟙 _)).hom).hom.app (op W))) :
     Function.Surjective
       (((towerRingSystem ξ).map (homOfLE (Nat.le_succ n)).op).hom.app (op W)) :=
-  Sheaf.surjective_hom_app_of_conj _ _ _ ht
+  CategoryTheory.Sheaf.surjective_hom_app_of_conj _ _ _ ht
 
 include hsurj hsq he in
 /-- **`A_{n+1}(W) ⟶ Aₙ(W)` is surjective over every affine étale chart `W` of `X₀`.** -/
@@ -204,7 +206,7 @@ theorem surjective_towerRingReduction_app (n : ℕ)
     (towerExtension ξ hsurj hsq e he n (𝟙 _))
     (isQuasicoherentOnSite_towerExtensionIdeal ξ hsurj hsq e he n) W hW
   rw [← towerRingSystemExtensionIso_hom_comp_reduction ξ hsurj hsq e he n (𝟙 _)]
-  exact Sheaf.surjective_comp_hom_app _ _ (Sheaf.surjective_hom_app_of_iso _ _) h
+  exact CategoryTheory.Sheaf.surjective_comp_hom_app _ _ (CategoryTheory.Sheaf.surjective_hom_app_of_iso _ _) h
 
 include hsurj hsq he in
 /-- **`𝒜(W) ⟶ A₀(W)` is surjective over every affine étale chart `W`**: sections of the limit
@@ -226,7 +228,7 @@ theorem surjective_towerRingLimitReduction_app
     (W : Space.SmallEtale B S hS (towerSpace ξ 0).obj)
     (hW : Space.IsAffineChart B S hS (towerSpace ξ 0).obj W) :
     Function.Surjective ((towerRingLimitReduction ξ).hom.app (op W)) :=
-  Sheaf.surjective_comp_hom_app _ _ (surjective_limit_π_towerRingSystem_app ξ hsurj hsq e he W hW)
+  CategoryTheory.Sheaf.surjective_comp_hom_app _ _ (surjective_limit_π_towerRingSystem_app ξ hsurj hsq e he W hW)
     (surjective_towerRingReduction_app ξ hsurj hsq e he 0 W hW)
 
 include hsurj hsq he in
@@ -240,3 +242,4 @@ theorem isLocallySurjective_towerRingLimitReduction :
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

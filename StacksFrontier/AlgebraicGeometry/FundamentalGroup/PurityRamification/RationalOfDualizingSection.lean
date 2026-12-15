@@ -27,12 +27,13 @@ over the punctured spectrum.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite IsLocalRing DerivedCategory Stacks.Duality
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.IsLocalRing _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory Stacks.Duality
 open Stacks.SheafOfModules (nonvanishingLocus)
 
 universe u
@@ -63,7 +64,7 @@ theorem definesRationalSingularity_of_relativeDualizingModule_section (A : Type 
     (s : L.sections) (hs : s.eval (op ⊤) ≠ 0)
     (hgen : ∀ x : X, f x ≠ closedPoint A → x ∈ nonvanishingLocus (X := X.toRingedSpace) L s) :
     DefinesRationalSingularity A := by
-  have : IsIntegral X := hf.1.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.1.source_isIntegral
   have hreg := isRegularSection_of_eval_top_ne_zero L s hs
   have : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme X L (s.eval (op ⊤))) :=
     (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).mpr hreg
@@ -79,3 +80,4 @@ theorem definesRationalSingularity_of_relativeDualizingModule_section (A : Type 
 end AlgebraicGeometry
 
 end
+end Stacks

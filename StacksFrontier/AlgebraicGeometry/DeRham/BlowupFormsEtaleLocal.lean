@@ -55,7 +55,7 @@ the blowing-up morphism. -/
 theorem blowupFormsDirectImage_eq {S X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (f : X ⟶ S) (a : ℤ) :
     blowupFormsDirectImage i f a =
-      Scheme.Hom.formsDirectImageComparison (Stacks.Blowup.blowUpToBase i.ker) f a := by
+      AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (Stacks.Blowup.blowUpToBase i.ker) f a := by
   rw [blowupFormsDirectImage, Adjunction.homEquiv_unit]
   rfl
 
@@ -64,7 +64,7 @@ the projection of the exceptional divisor onto the centre. -/
 theorem exceptionalFormsDirectImage_eq {S X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (f : X ⟶ S) (a : ℤ) :
     exceptionalFormsDirectImage i f a =
-      Scheme.Hom.formsDirectImageComparison (Stacks.Blowup.exceptionalToCentre i) (i ≫ f) a := by
+      AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (Stacks.Blowup.exceptionalToCentre i) (i ≫ f) a := by
   rw [exceptionalFormsDirectImage, Adjunction.homEquiv_unit]
   rfl
 
@@ -72,8 +72,8 @@ theorem exceptionalFormsDirectImage_eq {S X Z : Scheme.{u}} (i : Z ⟶ X) [IsClo
 morphism to the base is written. -/
 theorem isIso_formsDirectImageComparison_congr {S X Y : Scheme.{u}} (g : Y ⟶ X) {π π' : X ⟶ S}
     (h : π = π') (d : ℤ) :
-    IsIso (Scheme.Hom.formsDirectImageComparison g π d) ↔
-      IsIso (Scheme.Hom.formsDirectImageComparison g π' d) := by
+    IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π d) ↔
+      IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π' d) := by
   subst h
   rfl
 
@@ -106,7 +106,7 @@ theorem isIso_blowupFormsDirectImage_of_isPullback
     IsIso (blowupFormsDirectImage i₁ f₁ (a : ℤ)) := by
   obtain ⟨ε', hb⟩ := Stacks.Blowup.exists_isPullback_blowUpToBase_of_isPullback H
   rw [blowupFormsDirectImage_eq] at h ⊢
-  exact Scheme.Hom.isIso_formsDirectImageComparison_of_isPullback hb f f₁ e he a
+  exact AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isPullback hb f f₁ e he a
 
 include H he in
 /-- **Clause (1) of [Stacks, Tag 0FUU] is detected after an étale base change**: if the comparison
@@ -118,7 +118,7 @@ theorem isIso_pullback_map_blowupFormsDirectImage_of_isPullback
     IsIso ((Scheme.Modules.pullback ε).map (blowupFormsDirectImage i f (a : ℤ))) := by
   obtain ⟨ε', hb⟩ := Stacks.Blowup.exists_isPullback_blowUpToBase_of_isPullback H
   rw [blowupFormsDirectImage_eq] at h ⊢
-  exact Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback hb f f₁ e he a
+  exact AlgebraicGeometry.Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback hb f f₁ e he a
 
 /-- An étale base change of the centre induces a base change of the projection of the exceptional
 divisor onto the centre, along the étale morphism `δ`; this projection is quasi-compact. -/
@@ -141,7 +141,7 @@ theorem isIso_exceptionalFormsDirectImage_of_isPullback
     IsIso (exceptionalFormsDirectImage i₁ f₁ (a : ℤ)) := by
   obtain ⟨_, hE, _, _⟩ := exists_isPullback_exceptionalToCentre_of_isPullback H
   rw [exceptionalFormsDirectImage_eq] at h ⊢
-  exact Scheme.Hom.isIso_formsDirectImageComparison_of_isPullback hE (i ≫ f) (i₁ ≫ f₁) e
+  exact AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isPullback hE (i ≫ f) (i₁ ≫ f₁) e
     (by rw [reassoc_of% H.w, he, Category.assoc]) a
 
 include H he in
@@ -154,7 +154,7 @@ theorem isIso_pullback_map_exceptionalFormsDirectImage_of_isPullback
     IsIso ((Scheme.Modules.pullback δ).map (exceptionalFormsDirectImage i f (a : ℤ))) := by
   obtain ⟨_, hE, _, _⟩ := exists_isPullback_exceptionalToCentre_of_isPullback H
   rw [exceptionalFormsDirectImage_eq] at h ⊢
-  exact Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback hE (i ≫ f)
+  exact AlgebraicGeometry.Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback hE (i ≫ f)
     (i₁ ≫ f₁) e (by rw [reassoc_of% H.w, he, Category.assoc]) a
 
 end EtaleBaseChange

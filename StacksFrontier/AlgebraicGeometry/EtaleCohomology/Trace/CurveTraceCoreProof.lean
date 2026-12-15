@@ -26,7 +26,7 @@ of `k` (`Stacks.EtaleCohomology.lisseCurveTraceFormulaInput`,
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 open MonoidAlgebra
 
 universe u
@@ -54,13 +54,13 @@ theorem curveTraceCore (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] 
   have : NeZero (ℓ ^ n) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   exact ⟨isPerfect_compactSupportFrobeniusCohomology_regularDescentSheaf J G kbar ℓ n hn,
     isPerfect_compactSupportFrobeniusCohomology_etaleModuleHom_regularDescentSheaf J G kbar ℓ n
-      (dualRepModule (A := ZMod (ℓ ^ n)) ρ) (moduleFinite_dualRepModule (n := ℓ ^ n) ρ)
-      (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) (dualRepRightAction_algebraMap ρ)
-      (preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ) hn,
+      (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ) (MonoidAlgebra.moduleFinite_dualRepModule (n := ℓ ^ n) ρ)
+      (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) (MonoidAlgebra.dualRepRightAction_algebraMap ρ)
+      (MonoidAlgebra.preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ) hn,
     perfectDerivedTrace_canonicalCompactSupportFrobenius_etaleModuleHom_regularDescentSheaf J G
-      kbar ℓ n (dualRepModule (A := ZMod (ℓ ^ n)) ρ) (moduleFinite_dualRepModule (n := ℓ ^ n) ρ)
-      (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) (dualRepRightAction_algebraMap ρ)
-      (preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ) hn p q hcard⟩
+      kbar ℓ n (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ) (MonoidAlgebra.moduleFinite_dualRepModule (n := ℓ ^ n) ρ)
+      (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) (MonoidAlgebra.dualRepRightAction_algebraMap ρ)
+      (MonoidAlgebra.preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ) hn p q hcard⟩
 
 /-- **The trace formula for a lisse sheaf on a smooth curve over the extensions of `k`**
 (`Stacks.EtaleCohomology.LisseCurveTraceFormulaInput`, Tag 03V2 on curves over `k_N`). -/

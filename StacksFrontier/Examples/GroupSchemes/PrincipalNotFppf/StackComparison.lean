@@ -76,18 +76,18 @@ an existence statement over a big fppf site, which exists by
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.Space CategoryTheory CategoryTheory.Limits Opposite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space CategoryTheory CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 namespace Stacks.Examples.RadicalTower
 
-variable (𝒞 : BigFppfSite.{0})
+variable (𝒞 : AlgebraicGeometry.BigFppfSite.{0})
 
 /-- The spectrum of a countable ring belongs to every big fppf site. -/
 theorem contains_spec_of_countable (R : Type) [CommRing R] [Countable R] :
     𝒞.Contains (Spec (.of R)) := by
-  change (Spec (.of R)).size < 𝒞.cutoff
-  rw [Scheme.size_Spec]
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < 𝒞.cutoff
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact (max_le le_rfl Cardinal.mk_le_aleph0).trans_lt 𝒞.aleph0_lt_cutoff
 
 instance : Countable Alg :=
@@ -105,27 +105,27 @@ instance : Countable Coord :=
 theorem contains_base : 𝒞.Contains base := contains_spec_of_countable 𝒞 ℚ
 
 /-- The base `Spec ℚ`, as the terminal object of the big fppf site over itself. -/
-abbrev baseSite : BigFppfOver 𝒞 base (contains_base 𝒞) :=
-  BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_base 𝒞) (𝟙 base)
+abbrev baseSite : AlgebraicGeometry.BigFppfOver 𝒞 base (contains_base 𝒞) :=
+  AlgebraicGeometry.BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_base 𝒞) (𝟙 base)
 
 /-- The group scheme `G`, as an object of the big fppf site over `Spec ℚ`. -/
-abbrev groupSite : BigFppfOver 𝒞 base (contains_base 𝒞) :=
-  BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_spec_of_countable 𝒞 Coord) groupObj.hom
+abbrev groupSite : AlgebraicGeometry.BigFppfOver 𝒞 base (contains_base 𝒞) :=
+  AlgebraicGeometry.BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_spec_of_countable 𝒞 Coord) groupObj.hom
 
 /-- The scheme `P`, as an object of the big fppf site over `Spec ℚ`. -/
-abbrev torsorSite : BigFppfOver 𝒞 base (contains_base 𝒞) :=
-  BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_spec_of_countable 𝒞 Alg) torsorObj.hom
+abbrev torsorSite : AlgebraicGeometry.BigFppfOver 𝒞 base (contains_base 𝒞) :=
+  AlgebraicGeometry.BigFppfOver.mk 𝒞 base (contains_base 𝒞) (contains_spec_of_countable 𝒞 Alg) torsorObj.hom
 
 /-- The group-object structure on `groupSite`, read through the slice over `Spec ℚ`. -/
 abbrev grpObjGroupSite : GrpObj ((toSchemeOver 𝒞 base (contains_base 𝒞)).obj (groupSite 𝒞)) :=
   grpObjGroupObj
 
 /-- The base `Spec ℚ`, as an algebraic space. -/
-abbrev baseSpace : (BigFppfOver 𝒞 base (contains_base 𝒞))ᵒᵖ ⥤ Type :=
+abbrev baseSpace : (AlgebraicGeometry.BigFppfOver 𝒞 base (contains_base 𝒞))ᵒᵖ ⥤ Type :=
   yoneda.obj (baseSite 𝒞)
 
-theorem isAlgebraicSpace_baseSpace : IsAlgebraicSpace 𝒞 base (contains_base 𝒞) (baseSpace 𝒞) :=
-  isAlgebraicSpace_yoneda 𝒞 base (contains_base 𝒞) (baseSite 𝒞)
+theorem isAlgebraicSpace_baseSpace : AlgebraicGeometry.IsAlgebraicSpace 𝒞 base (contains_base 𝒞) (baseSpace 𝒞) :=
+  AlgebraicGeometry.isAlgebraicSpace_yoneda 𝒞 base (contains_base 𝒞) (baseSite 𝒞)
 
 /-- The group scheme `G = ∏ᵢ μ_{i+2}`, as a group algebraic space over `Spec ℚ`. -/
 abbrev groupSpace :
@@ -134,7 +134,7 @@ abbrev groupSpace :
     (isAlgebraicSpace_baseSpace 𝒞) (groupSite 𝒞) (grpObjGroupSite 𝒞)
 
 /-- The functor of points of `P` on the big fppf site over `Spec ℚ`. -/
-abbrev torsorPoints : (BigFppfOver 𝒞 base (contains_base 𝒞))ᵒᵖ ⥤ Type :=
+abbrev torsorPoints : (AlgebraicGeometry.BigFppfOver 𝒞 base (contains_base 𝒞))ᵒᵖ ⥤ Type :=
   (toSchemeOver 𝒞 base (contains_base 𝒞)).op ⋙ yoneda.obj torsorObj
 
 /-- The scheme `P`, as an algebraic space over `Spec ℚ` in the slice over the base. -/
@@ -162,42 +162,42 @@ instance modObjTorsorSpace : ModObj (groupSpace 𝒞).obj.X (torsorSpace 𝒞) :
 /-- The action of `G` on `P` on points over the site is a pseudo-torsor. -/
 theorem isPseudoTorsor_points :
     letI := modObjTorsorPoints 𝒞
-    IsPseudoTorsor (pointsOnSite 𝒞 base (contains_base 𝒞) (groupSite 𝒞) (grpObjGroupSite 𝒞) ⋙
+    AlgebraicGeometry.IsPseudoTorsor (pointsOnSite 𝒞 base (contains_base 𝒞) (groupSite 𝒞) (grpObjGroupSite 𝒞) ⋙
       forget GrpCat) (torsorPoints 𝒞) :=
   letI := grpObjGroupSite 𝒞
   letI := modObjTorsorSite 𝒞
-  isIso_leftSMul_opCompYoneda (toSchemeOver 𝒞 base (contains_base 𝒞))
+  CategoryTheory.isIso_leftSMul_opCompYoneda (toSchemeOver 𝒞 base (contains_base 𝒞))
     ((toSchemeOver 𝒞 base (contains_base 𝒞)).obj (groupSite 𝒞)) torsorObj isPseudoTorsor
 
 /-- The action of the group algebraic space `G` on `P` over `Spec ℚ` is a pseudo-torsor. -/
-theorem isPseudoTorsor_torsorSpace : IsPseudoTorsor (groupSpace 𝒞).obj.X (torsorSpace 𝒞) :=
-  @isIso_leftSMul_overProdFst _ _ _ _ (baseSpace 𝒞) _
+theorem isPseudoTorsor_torsorSpace : AlgebraicGeometry.IsPseudoTorsor (groupSpace 𝒞).obj.X (torsorSpace 𝒞) :=
+  @CategoryTheory.isIso_leftSMul_overProdFst _ _ _ _ (baseSpace 𝒞) _
     (pointsOnSite 𝒞 base (contains_base 𝒞) (groupSite 𝒞) (grpObjGroupSite 𝒞) ⋙ forget GrpCat)
-    (grpObjCompForget _) (torsorPoints 𝒞) (modObjTorsorPoints 𝒞) (isPseudoTorsor_points 𝒞)
+    (CategoryTheory.grpObjCompForget _) (torsorPoints 𝒞) (modObjTorsorPoints 𝒞) (isPseudoTorsor_points 𝒞)
 
 /-- `P` is an algebraic space over `Spec ℚ`. -/
 theorem isAlgebraicSpace_torsorSpace :
-    IsAlgebraicSpace 𝒞 base (contains_base 𝒞) (torsorSpace 𝒞).left :=
+    AlgebraicGeometry.IsAlgebraicSpace 𝒞 base (contains_base 𝒞) (torsorSpace 𝒞).left :=
   isAlgebraicSpace_prod_toSchemeOverYoneda 𝒞 base (contains_base 𝒞) (baseSpace 𝒞)
     (isAlgebraicSpace_baseSpace 𝒞) (torsorSite 𝒞)
 
 /-- The structure morphism `P → Spec ℚ`, as a morphism of the big fppf site. -/
 abbrev torsorProj : torsorSite 𝒞 ⟶ baseSite 𝒞 :=
-  BigFppfOver.homMk 𝒞 base (contains_base 𝒞) (contains_base 𝒞) (𝟙 base)
+  AlgebraicGeometry.BigFppfOver.homMk 𝒞 base (contains_base 𝒞) (contains_base 𝒞) (𝟙 base)
     (T := torsorSite 𝒞) proj ((Category.comp_id _).trans rfl)
 
 theorem toScheme_map_torsorProj :
-    (BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞) = proj :=
-  BigFppfOver.toScheme_map_homMk _ _ _ _ _ _ _
+    (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞) = proj :=
+  AlgebraicGeometry.BigFppfOver.toScheme_map_homMk _ _ _ _ _ _ _
 
 /-- The one-member family `{P → Spec ℚ}` is an fpqc covering of algebraic spaces. -/
 theorem isFpqcCovering_torsorProj :
     IsFpqcCovering 𝒞 base (contains_base 𝒞)
       (fun _ : PUnit.{2} => yoneda.map (torsorProj 𝒞)) := by
-  have hf : Flat ((BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞)) := by
+  have hf : Flat ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞)) := by
     rw [toScheme_map_torsorProj]
     exact inferInstanceAs (Flat proj)
-  have hs : Surjective ((BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞)) := by
+  have hs : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 base (contains_base 𝒞)).map (torsorProj 𝒞)) := by
     rw [toScheme_map_torsorProj]
     exact inferInstanceAs (Surjective proj)
   exact isFpqcCovering_yoneda_map_of_flat_of_surjective (torsorProj 𝒞)
@@ -223,7 +223,7 @@ def principalObj :
   base := baseSite 𝒞
   sec := 𝟙 _
   total := (Over.pullback (𝟙 (baseSpace 𝒞))).obj (torsorSpace 𝒞)
-  isAlgebraicSpace := isAlgebraicSpace_pullback 𝒞 base (contains_base 𝒞) _ _
+  isAlgebraicSpace := AlgebraicGeometry.isAlgebraicSpace_pullback 𝒞 base (contains_base 𝒞) _ _
     (isAlgebraicSpace_torsorSpace 𝒞) (isAlgebraicSpace_baseSpace 𝒞)
     (isAlgebraicSpace_baseSpace 𝒞)
   action := @restrictModObj _ _ _ _ _ (𝟙 (baseSpace 𝒞)) (groupSpace 𝒞).obj.X (torsorSpace 𝒞) _
@@ -231,7 +231,7 @@ def principalObj :
   isTorsor := ⟨@isPseudoTorsor_restrict _ _ _ _ _ (𝟙 (baseSpace 𝒞)) (groupSpace 𝒞).obj.X
       (torsorSpace 𝒞) _ (modObjTorsorSpace 𝒞) (isPseudoTorsor_torsorSpace 𝒞), PUnit,
     fun _ => yoneda.obj (torsorSite 𝒞), fun _ => yoneda.map (torsorProj 𝒞),
-    fun _ => isAlgebraicSpace_yoneda 𝒞 base (contains_base 𝒞) _,
+    fun _ => AlgebraicGeometry.isAlgebraicSpace_yoneda 𝒞 base (contains_base 𝒞) _,
     isFpqcCovering_torsorProj 𝒞, fun _ => nonempty_section_torsorProj 𝒞⟩
 
 /-- No fppf `G`-torsor is isomorphic, in `G-Principal`, to `P`: an fppf covering of the base of
@@ -242,7 +242,7 @@ theorem isEmpty_iso_principalObj
     IsEmpty ((FppfTorsors.toPrincipal _ _).obj T ≅ principalObj 𝒞) := by
   refine ⟨fun e => ?_⟩
   let hS := contains_base 𝒞
-  let Φ := BigFppfOver.toScheme 𝒞 base hS
+  let Φ := AlgebraicGeometry.BigFppfOver.toScheme 𝒞 base hS
   have hbase : IsIso (TorsorsFor.Hom.base e.hom) :=
     ⟨TorsorsFor.Hom.base e.inv, congrArg TorsorsFor.Hom.base e.hom_inv_id,
       congrArg TorsorsFor.Hom.base e.inv_hom_id⟩
@@ -268,7 +268,7 @@ theorem isEmpty_iso_principalObj
   let g : Φ.obj V ⟶ total := (yonedaEquiv k).left
   let fV : Φ.obj V ⟶ base := Φ.map h ≫ Φ.map (TorsorsFor.Hom.base e.hom)
   have : IsIso (Φ.map (TorsorsFor.Hom.base e.hom)) := Functor.map_isIso Φ _
-  have : IsOpenImmersion (Φ.map (TorsorsFor.Hom.base e.hom)) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (Φ.map (TorsorsFor.Hom.base e.hom)) := inferInstance
   have h₂ : LocallyOfFiniteType (Φ.map (TorsorsFor.Hom.base e.hom)) := inferInstance
   have h₁ : LocallyOfFiniteType (Φ.map h) := inferInstance
   have : LocallyOfFiniteType fV := MorphismProperty.comp_mem @LocallyOfFiniteType _ _ h₁ h₂
@@ -299,13 +299,13 @@ regarded as a group algebraic space over `S`, for which the canonical functor
 group scheme G = ∏ᵢ μ_{i+2} the canonical functor G-Torsors ⥤ G-Principal is not essentially \
 surjective, hence not an equivalence, over every big fppf site"]
 theorem exists_not_isEquivalence_fppfTorsors_toPrincipal :
-    ∃ (𝒞 : BigFppfSite.{0}) (S : Scheme.{0}) (hS : 𝒞.Contains S)
-      (G : BigFppfOver 𝒞 S hS) (hG : GrpObj ((toSchemeOver 𝒞 S hS).obj G)),
-      ¬ (FppfTorsors.toPrincipal (isAlgebraicSpace_yoneda 𝒞 S hS (BigFppfOver.mk 𝒞 S hS hS (𝟙 S)))
+    ∃ (𝒞 : AlgebraicGeometry.BigFppfSite.{0}) (S : Scheme.{0}) (hS : 𝒞.Contains S)
+      (G : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (hG : GrpObj ((toSchemeOver 𝒞 S hS).obj G)),
+      ¬ (FppfTorsors.toPrincipal (AlgebraicGeometry.isAlgebraicSpace_yoneda 𝒞 S hS (AlgebraicGeometry.BigFppfOver.mk 𝒞 S hS hS (𝟙 S)))
           (GroupAlgebraicSpace.ofGroupSchemeInSite 𝒞 S hS _ _ G hG)).EssSurj ∧
-      ¬ (FppfTorsors.toPrincipal (isAlgebraicSpace_yoneda 𝒞 S hS (BigFppfOver.mk 𝒞 S hS hS (𝟙 S)))
+      ¬ (FppfTorsors.toPrincipal (AlgebraicGeometry.isAlgebraicSpace_yoneda 𝒞 S hS (AlgebraicGeometry.BigFppfOver.mk 𝒞 S hS hS (𝟙 S)))
           (GroupAlgebraicSpace.ofGroupSchemeInSite 𝒞 S hS _ _ G hG)).IsEquivalence := by
-  obtain ⟨𝒞, -⟩ := BigFppfSite.exists_contains base
+  obtain ⟨𝒞, -⟩ := AlgebraicGeometry.BigFppfSite.exists_contains base
   exact ⟨𝒞, base, contains_base 𝒞, groupSite 𝒞, grpObjGroupSite 𝒞, not_essSurj_toPrincipal 𝒞,
     not_isEquivalence_toPrincipal 𝒞⟩
 

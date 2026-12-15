@@ -90,15 +90,17 @@ from `Γ` to `RΓ` by Leray's acyclicity lemma, which is
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The sheaf of rings `f⁻¹𝒪_S` on `X`: the sheaf of rings the relative de Rham complex of `f`
 is a complex of modules over. -/
@@ -129,11 +131,12 @@ This is the comparison that reads the terms of the relative de Rham complex of `
 `R`-modules, which is the form [Stacks Project, Tag 0FLW] compares with the de Rham complex
 `Ω^•_{A/R}` of the coordinate rings. -/
 def affineBaseRingMap :
-    R ⟶ (inverseImageRingSheaf (Spec.map φ)).obj.obj (op ⊤) :=
-  (Scheme.ΓSpecIso R).inv ≫ inverseImageSectionsMap (Spec.map φ)
+    R ⟶ (inverseImageRingSheaf (AlgebraicGeometry.Spec.map φ)).obj.obj (op ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ inverseImageSectionsMap (AlgebraicGeometry.Spec.map φ)
 
 end Affine
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

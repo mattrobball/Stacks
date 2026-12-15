@@ -105,16 +105,18 @@ holds by construction.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (W₀ : ClosedSubspaces B S hS W.obj) (c : X ⟶ W)
   (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -344,13 +346,13 @@ private theorem pushforward_map_app_val_app_comp_transpose (i : A ⟶ X') (c : X
     (ψ : P ⟶ (modulePushforward B S hS c).obj N)
     (ιP : P ⟶ SheafOfModules.unit (structureRingSheaf B S hS W'))
     (ιN : N ⟶ SheafOfModules.unit (structureRingSheaf B S hS X'))
-    (γ : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj
+    (γ : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj
       ((modulePullback B S hS i).obj N) ⟶
       (smallToposMorphismTypeU B S hS i).inverseImage.obj (structureSetSheaf B S hS X'))
-    (hγ : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+    (hγ : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS i).unit.app N) ≫
         (smallToposMorphismTypeU B S hS i).pushforward.map γ =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map ιN ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map ιN ≫
         (smallToposMorphismTypeU B S hS i).adj.unit.app (structureSetSheaf B S hS X'))
     (hψ : ∀ (V : (SmallEtale B S hS W'.obj)ᵒᵖ) (s : P.val.obj V),
       ((modulePushforward B S hS c).map ιN).val.app V (ψ.val.app V s) =
@@ -377,21 +379,21 @@ private theorem pushforward_map_app_val_app_comp_transpose (i : A ⟶ X') (c : X
   rw [← hψ]
   refine (congrArg (fun m => m.hom.app V (ψ.val.app V s))
     ((smallToposMorphismTypeU B S hS c).pushforward.map_comp
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS i).unit.app N))
       ((smallToposMorphismTypeU B S hS i).pushforward.map γ))).symm.trans ?_
   refine (congrArg (fun m => ((smallToposMorphismTypeU B S hS c).pushforward.map m).hom.app V
     (ψ.val.app V s)) hγ).trans ?_
   exact congrArg (fun m => m.hom.app V (ψ.val.app V s))
     ((smallToposMorphismTypeU B S hS c).pushforward.map_comp
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map ιN)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map ιN)
       ((smallToposMorphismTypeU B S hS i).adj.unit.app (structureSetSheaf B S hS X')))
 
 /-- A transport between direct images along equal morphisms commutes with the direct image of
 a morphism into `i^{-1}𝒪`, on sections; stated at variable spaces. -/
 private theorem eqToHom_app_pushforward_map_eq {A X' W' : AlgebraicSpaces B S hS} (i : A ⟶ X')
     {e₁ e₂ : A ⟶ W'} (p : e₁ = e₂) (M : Modules.{u, u} B S hS A.obj A.property)
-    (γ : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj M ⟶
+    (γ : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj M ⟶
       (smallToposMorphismTypeU B S hS i).inverseImage.obj (structureSetSheaf B S hS X'))
     (V : (SmallEtale B S hS W'.obj)ᵒᵖ) (x : ((modulePushforward B S hS e₁).obj M).val.obj V) :
     (eqToHom (congrArg (fun m => pullbackRingSheaf.{u, u, u, u + 1, u, u + 1}
@@ -423,7 +425,7 @@ subspace is fully faithful, and this is the preimage of the inclusion
 `𝒪_X ⟶ i_*i^{-1}𝒪_X`.  It is pinned by
 `AlgebraicGeometry.Space.pushforward_map_firstOrderConormalSetInclusion`. -/
 noncomputable def firstOrderConormalSetInclusion (hZ : IsFirstOrderThickening B S hS X Z.val) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
       (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).obj
         ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
           (definingIdealSheaf B S hS X Z).toSheafOfModules) ⟶
@@ -431,7 +433,7 @@ noncomputable def firstOrderConormalSetInclusion (hZ : IsFirstOrderThickening B 
         (structureSetSheaf B S hS X) :=
   (fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS
     (subspaceInclusion B S hS X Z) Z.property.2).preimage
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (firstOrderConormalModuleι B S hS Z hZ) ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).adj.unit.app
         (structureSetSheaf B S hS X))
@@ -441,7 +443,7 @@ theorem pushforward_map_firstOrderConormalSetInclusion (hZ : IsFirstOrderThicken
     X Z.val) :
     (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map
         (firstOrderConormalSetInclusion B S hS Z hZ) =
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (firstOrderConormalModuleι B S hS Z hZ) ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).adj.unit.app
         (structureSetSheaf B S hS X) :=
@@ -465,25 +467,25 @@ inclusion of the conormal module, through the inclusion of
 `AlgebraicGeometry.Space.firstOrderConormalModuleι`. -/
 private theorem unit_comp_pushforward_map_conormalSetInclusion_eq_comp
     (hZ : IsFirstOrderThickening B S hS X Z.val) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
           (definingIdealSheaf B S hS X Z).toSheafOfModules) ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map
         (firstOrderConormalSetInclusion B S hS Z hZ) =
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
           (definingIdealSheaf B S hS X Z).toSheafOfModules ≫
             firstOrderConormalModuleι B S hS Z hZ) ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).adj.unit.app
         (structureSetSheaf B S hS X) :=
-  (congrArg (fun t => (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  (congrArg (fun t => (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
           (definingIdealSheaf B S hS X Z).toSheafOfModules) ≫ t)
       (pushforward_map_firstOrderConormalSetInclusion B S hS Z hZ)).trans
     ((Category.assoc _ _ _).symm.trans
       (congrArg (fun t => t ≫ (smallToposMorphismTypeU B S hS
           (subspaceInclusion B S hS X Z)).adj.unit.app (structureSetSheaf B S hS X))
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm))
 
 /-- **The inclusion of the conormal module is the unit on the defining ideal.**  The unit
 `𝓘 ⟶ i_*𝒞_{Z/X}` followed by the direct image of
@@ -491,17 +493,17 @@ private theorem unit_comp_pushforward_map_conormalSetInclusion_eq_comp
 followed by the unit `𝒪_X ⟶ i_*i^{-1}𝒪_X`, on sheaves of sets. -/
 theorem unit_comp_pushforward_map_conormalSetInclusion (hZ : IsFirstOrderThickening B S hS
     X Z.val) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
           (definingIdealSheaf B S hS X Z).toSheafOfModules) ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map
         (firstOrderConormalSetInclusion B S hS Z hZ) =
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (definingIdealSheaf B S hS X Z).ι ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).adj.unit.app
         (structureSetSheaf B S hS X) :=
   (unit_comp_pushforward_map_conormalSetInclusion_eq_comp B S hS Z hZ).trans
-    (congrArg (fun m => (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m ≫
+    (congrArg (fun m => (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m ≫
       (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).adj.unit.app
         (structureSetSheaf B S hS X))
           (modulePullbackAdjunction_unit_comp_firstOrderConormalModuleι B S hS Z hZ))
@@ -814,3 +816,4 @@ theorem restrictedSharpThroughThickening_app_eq_of_conormalMap_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

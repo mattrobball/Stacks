@@ -64,15 +64,17 @@ does depend on the target, so it appears twice, once for `X` and once for `Z`.
 * [Stacks Project, Tag 04T9](https://stacks.math.columbia.edu/tag/04T9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05YF.** Let `S` be a scheme contained in a big fppf site, and let `x : X ⟶ Z` and
 `z : Z ⟶ Q` be morphisms of algebraic spaces over `S`. If `z` is finite locally free then the
@@ -122,3 +124,4 @@ theorem isAlgebraicSpace_restrictionOfScalars_of_isFiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

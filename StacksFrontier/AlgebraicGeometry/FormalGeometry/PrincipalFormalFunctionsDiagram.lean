@@ -113,7 +113,7 @@ assumed.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase (baseSmul derivedSectionsOver principalKoszulTower
   smulComplex
   principalKoszulComplexTower isDerivedLimit_map_derivedSectionsOver)
@@ -123,7 +123,7 @@ open Stacks.Cohomology.QuotientTowerFormalFunctions
   (nonempty_iso_isDerivedLimit_koszulTower_quotientTower
    exists_shortExact_homology_derivedSections_quotientTower)
 open Stacks.Algebraization.PrincipalQuotientTowerCompletion (isDerivedLimit_milnorTriangle_obj₁)
-open PrincipalTorsionTower (principalComplexSystem principalDerivedTensorSystem)
+open _root_.Stacks.PrincipalTorsionTower (principalComplexSystem principalDerivedTensorSystem)
 
 universe u
 
@@ -224,7 +224,7 @@ cohomology module is that of `RΓ(X, E)^∧` — the identification
 theorem nonempty_iso_derivedSections_koszulTower_derivedCompletion
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hEhat : IsDerivedLimit (principalKoszulTower X ρ f E) Ehat) :
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (principalKoszulTower X ρ f E) Ehat) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
       fun L ↦ IsDerivedComplete (Ideal.span {f}) L
     ∀ (completion : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory)
@@ -246,12 +246,12 @@ theorem nonempty_iso_derivedSections_koszulTower_derivedCompletion
     (principalKoszulTower X ρ f E) Ehat hEhat
   -- That tower is the `f`-power Koszul tower of `RΓ(X, E)` over `A`.
   obtain ⟨c⟩ := nonempty_iso_koszulTower_comp_derivedSections_object X ρ f E
-  have hRΓ' : IsDerivedLimit
+  have hRΓ' : CategoryTheory.Pretriangulated.IsDerivedLimit
       (principalDerivedTensorSystem A f ((derivedSectionsOver X ρ).obj E))
       ((derivedSectionsOver X ρ).obj Ehat) :=
-    IsDerivedLimit.of_natIso c hRΓ
+    CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso c hRΓ
   -- The mapping-cocone model of the Milnor limit is another derived limit of that same tower.
-  have hmil : IsDerivedLimit
+  have hmil : CategoryTheory.Pretriangulated.IsDerivedLimit
       (principalDerivedTensorSystem A f ((derivedSectionsOver X ρ).obj E))
       ((CompletionSequences.milnorTriangle A (principalComplexSystem A f
         (DerivedCategory.Q.objPreimage ((derivedSectionsOver X ρ).obj E)))).obj₁) :=
@@ -886,7 +886,7 @@ maps being those of [Stacks, Tag 0H32] for `RΓ(X, E)` read through `c` and `γ`
 theorem exists_formalFunctionsDiagram_principalKoszulTower
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hEhat : IsDerivedLimit (principalKoszulTower X ρ f E) Ehat)
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (principalKoszulTower X ρ f E) Ehat)
     (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
       fun L ↦ IsDerivedComplete (Ideal.span {f}) L
@@ -1136,17 +1136,17 @@ private theorem exists_isDerivedLimit_ksys_principalKoszulTower
     (ℱ : SheafOfModules.{u} (structureSheafRing X))
     (hstab : Stabilizes ((baseSmul X ρ f).asHom.app ℱ))
     (Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hFhat : IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
+    (hFhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
     ∃ (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-      (_ : IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat)
+      (_ : CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat)
       (_ : Ksys ((baseSmul X ρ f).asHom.app ℱ) ≅ principalKoszulTower X ρ f
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj ℱ)),
-      Nonempty (Ehat ≅ Fhat) ∧ IsDerivedLimit (principalKoszulTower X ρ f
+      Nonempty (Ehat ≅ Fhat) ∧ CategoryTheory.Pretriangulated.IsDerivedLimit (principalKoszulTower X ρ f
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj ℱ))
         Ehat := by
   have _ : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-  obtain ⟨Ehat, hEhat⟩ := exists_isDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ))
+  obtain ⟨Ehat, hEhat⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ))
   obtain ⟨eEF⟩ := nonempty_iso_isDerivedLimit_koszulTower_quotientTower X ρ f ℱ hstab
     Ehat Fhat hEhat hFhat
   obtain ⟨t⟩ := nonempty_iso_Ksys_principalKoszulTower X ρ f ℱ
@@ -1155,7 +1155,7 @@ private theorem exists_isDerivedLimit_ksys_principalKoszulTower
         ⟨n⟩ :=
     hasProduct_of_equiv_of_iso (fun n : ℕ ↦ (Ksys ((baseSmul X ρ f).asHom.app ℱ)).obj ⟨n⟩) _
       (Equiv.refl ℕ) fun n : ℕ ↦ (t.app ⟨n⟩).symm
-  exact ⟨Ehat, hEhat, t, ⟨eEF⟩, IsDerivedLimit.of_natIso t hEhat⟩
+  exact ⟨Ehat, hEhat, t, ⟨eEF⟩, CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso t hEhat⟩
 
 /-- **Clause (7) of [Stacks, Tag 0H3E]: `RΓ(X, ℱ^) = RΓ(X, ℱ)^∧` on a ringed space.** Let
 `(X, 𝒪_X)` be a ringed space, let `ρ : A ⟶ Γ(X, 𝒪_X)` be a homomorphism from a commutative ring
@@ -1180,7 +1180,7 @@ theorem nonempty_iso_derivedSections_quotientTower_derivedCompletion
     (ℱ : SheafOfModules.{u} (structureSheafRing X))
     (hstab : Stabilizes ((baseSmul X ρ f).asHom.app ℱ))
     (Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hFhat : IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
+    (hFhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
       fun L ↦ IsDerivedComplete (Ideal.span {f}) L
     ∀ (completion : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory)
@@ -1248,7 +1248,7 @@ theorem exists_formalFunctionsDiagram_quotientTower
     (ℱ : SheafOfModules.{u} (structureSheafRing X))
     (hstab : Stabilizes ((baseSmul X ρ f).asHom.app ℱ))
     (Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hFhat : IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat)
+    (hFhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat)
     (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
       fun L ↦ IsDerivedComplete (Ideal.span {f}) L

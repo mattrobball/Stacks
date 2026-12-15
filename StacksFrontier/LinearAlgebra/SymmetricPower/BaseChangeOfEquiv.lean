@@ -31,13 +31,15 @@ module cartesian on affine charts is again cartesian on affine charts.
 * [Stacks Project, Tag 01CF](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory TensorProduct
 
 universe w
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {M : Type*} [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N] [Module A N]
 
@@ -130,3 +132,4 @@ theorem bijective_of_symmetricPower_extendScalars {R A : Type w} [CommRing R] [C
 end SymmetricAlgebra
 
 end
+end Stacks

@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.MeromorphicConstant
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- Membership of the generic point in an open set is decidable, classically. -/
 noncomputable local instance decidableGenericPointMem (U : Opens X) :

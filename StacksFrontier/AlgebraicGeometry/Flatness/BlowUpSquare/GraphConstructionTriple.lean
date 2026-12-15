@@ -72,12 +72,12 @@ standard models.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect Stacks.Chow
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect Stacks.Chow
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u d
@@ -88,7 +88,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Base change along an open immersion `j` is an isomorphism exactly when the morphism is an
 isomorphism over the image of `j`. -/
-theorem isIso_pullback_snd_iff_isIso_resLE {X Y Z : Scheme.{u}} (b : X ⟶ Y) (j : Z ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_snd_iff_isIso_resLE {X Y Z : Scheme.{u}} (b : X ⟶ Y) (j : Z ⟶ Y)
     [IsOpenImmersion j] :
     IsIso (pullback.snd b j) ↔ IsIso (b.resLE j.opensRange (b ⁻¹ᵁ j.opensRange) le_rfl) := by
   rw [Scheme.Hom.resLE_eq_morphismRestrict]
@@ -97,7 +97,7 @@ theorem isIso_pullback_snd_iff_isIso_resLE {X Y Z : Scheme.{u}} (b : X ⟶ Y) (j
 
 /-- Base change along the inclusion of an open subscheme `U` is an isomorphism exactly when the
 morphism is an isomorphism over `U`. -/
-theorem isIso_pullback_snd_ι_iff_isIso_resLE {X Y : Scheme.{u}} (b : X ⟶ Y) (U : Y.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_snd_ι_iff_isIso_resLE {X Y : Scheme.{u}} (b : X ⟶ Y) (U : Y.Opens) :
     IsIso (pullback.snd b U.ι) ↔ IsIso (b.resLE U (b ⁻¹ᵁ U) le_rfl) := by
   rw [Scheme.Hom.resLE_eq_morphismRestrict, ← pullbackRestrictIsoRestrict_hom_morphismRestrict]
   exact isIso_comp_left_iff _ _
@@ -109,8 +109,8 @@ namespace ComplexAndDivisorSituation
 in `X ∖ D`, `Lg^*Q ≅ L(b ∘ g)^*M`: the morphism `g` factors through `b⁻¹(X ∖ D)`, over which
 this is clause (2) of Stacks tag 0F90 in the form
 `nonempty_etaDerivedPullbackRestrict_divisorComplement`. -/
-theorem nonempty_derivedPullback_etaDerivedPullbackObject_of_mem
-    (S : ComplexAndDivisorSituation.{u, d}) {X' T : Scheme.{u}} (b : X' ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.nonempty_derivedPullback_etaDerivedPullbackObject_of_mem
+    (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) {X' T : Scheme.{u}} (b : X' ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined b S.D) (g : T ⟶ X')
     (hg : ∀ t, (g ≫ b).base t ∈ S.divisorComplement) :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj (S.etaDerivedPullbackObject b hD) ≅
@@ -137,18 +137,18 @@ namespace Stacks.Chow
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (E : DerivedCategory X.Modules)
-  (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+  (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
 
 /-- **The triple `(𝐏¹_X, (𝐏¹_X)_∞, Lp^*E)` of Section 0F8Z**, for `f : X ⟶ S` and a perfect
 object `E` of `D(𝒪_X)`: the scheme is `𝐏¹_X = X ×_S 𝐏¹_S`, the divisor is the image of the
 infinity section and the object is the derived pullback of `E` along the projection `p`. -/
-def graphTriple : ComplexAndDivisorSituation.{u, u + 1} where
+def graphTriple : AlgebraicGeometry.ComplexAndDivisorSituation.{u, u + 1} where
   X := projectiveLineProduct f
   D := (infinitySection f).ker
   isEffectiveCartierDivisor := isEffectiveCartierDivisor_ker_infinitySection f
   hasDerivedCategory := HasDerivedCategory.standard _
   M := (derivedPullback (pullback.fst f (relativeProjectiveLine S ↘ S)).toLRSHom.toShHom).obj E
-  isPerfect := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE
+  isPerfect := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE
 
 /-- The scheme `W` of Section 0F8Z, the source of the morphism of Stacks tag 0GTY for
 `Stacks.Chow.graphTriple`. -/
@@ -168,7 +168,7 @@ theorem isGoodBlowup_graphBlowupToBase :
 
 /-- The morphism `b : W ⟶ 𝐏¹_X` is proper. -/
 instance isProper_graphBlowupToBase : IsProper (graphBlowupToBase f E hE) :=
-  ComplexAndDivisorSituation.isProper_goodBlowupToBase (graphTriple f E hE)
+  AlgebraicGeometry.ComplexAndDivisorSituation.isProper_goodBlowupToBase (graphTriple f E hE)
 
 /-- The perfect object `Q = Lη_ℐ Lb^*Lp^*E` of `D(𝒪_W)` of Section 0F8Z, where `ℐ` is the
 ideal sheaf of `W_∞ = b⁻¹(𝐏¹_X)_∞`. -/
@@ -196,7 +196,7 @@ theorem isIso_pullback_snd_graphBlowupToBase :
       (graphBlowupToBase f E hE ⁻¹ᵁ (graphTriple f E hE).divisorComplement) le_rfl) :=
     (graphTriple f E hE).isGoodBlowup_goodBlowupToBase.isIso_resLE_divisorComplement
   rw [divisorComplement_graphTriple] at h
-  exact (isIso_pullback_snd_iff_isIso_resLE _ _).2 h
+  exact (AlgebraicGeometry.isIso_pullback_snd_iff_isIso_resLE _ _).2 h
 
 /-- **Clause (1) of Stacks tag 0F90.** The morphism `b : W ⟶ 𝐏¹_X` is an isomorphism over
 `𝐏¹_U ∪ 𝐀¹_X = p⁻¹U ∪ 𝐀¹_X`, where `U ⊆ X` is the maximal open over which the cohomology
@@ -205,17 +205,17 @@ sheaves of `E` are locally free. -/
 theorem isIso_resLE_graphBlowupToBase :
     IsIso ((graphBlowupToBase f E hE).resLE
       (pullback.fst f (relativeProjectiveLine S ↘ S) ⁻¹ᵁ
-          ⟨RingedSpace.cohomologyFiniteFreeLocus E,
-            RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩ ⊔
+          ⟨AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E,
+            AlgebraicGeometry.RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩ ⊔
         (projectiveLineAffineChart f).opensRange)
       (graphBlowupToBase f E hE ⁻¹ᵁ
         (pullback.fst f (relativeProjectiveLine S ↘ S) ⁻¹ᵁ
-          ⟨RingedSpace.cohomologyFiniteFreeLocus E,
-            RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩ ⊔
+          ⟨AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E,
+            AlgebraicGeometry.RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩ ⊔
         (projectiveLineAffineChart f).opensRange)) le_rfl) := by
   let p := pullback.fst f (relativeProjectiveLine S ↘ S)
-  let U : X.Opens := ⟨RingedSpace.cohomologyFiniteFreeLocus E,
-    RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩
+  let U : X.Opens := ⟨AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E,
+    AlgebraicGeometry.RingedSpace.isOpen_cohomologyFiniteFreeLocus E hE⟩
   have hV : p ⁻¹ᵁ U ≤ (graphTriple f E hE).locallyFreeLocus := fun x hx => by
     have hfl : AlgebraicGeometry.IsFlat p.toLRSHom.toShHom := fun y =>
       AlgebraicGeometry.Flat.stalkMap p y
@@ -232,7 +232,7 @@ theorem isIso_resLE_graphBlowupToBase :
       (graphBlowupToBase f E hE ⁻¹ᵁ (p ⁻¹ᵁ U ⊔ (graphTriple f E hE).divisorComplement))
       le_rfl) :=
     (graphTriple f E hE).isGoodBlowup_goodBlowupToBase.isIso_resLE_sup_divisorComplement
-      ((isIso_pullback_snd_ι_iff_isIso_resLE _ _).1
+      ((AlgebraicGeometry.isIso_pullback_snd_ι_iff_isIso_resLE _ _).1
         (graphTriple f E hE).isIso_pullback_snd_goodBlowupToBase_locallyFreeLocus) hV
   rwa [divisorComplement_graphTriple] at h
 

@@ -49,15 +49,17 @@ the required object.
 * [Stacks Project, Tag 0D4T](https://stacks.math.columbia.edu/tag/0D4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Ample
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Ample
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (hT : IsTerminal (B.obj hS))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (hT : IsTerminal (B.obj hS))
 
 /-- **Towers of first-order thickenings in `𝒫olarized` are effective.** Let
 `x ⟶ x₁ ⟶ x₂ ⟶ ⋯` be a tower of polarized families over first-order thickenings `U ⟶ Uₙ` of an
@@ -75,16 +77,16 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
   intro x xs step fromX hfromS hxaff _ _ hthick hstep
   let q := polarizedSliceProjection B hS hT
   let VS := BigFppfOver.toScheme B S hS
-  have : IsAffine (VS.obj (q.obj x)) := hxaff
+  have : AlgebraicGeometry.IsAffine (VS.obj (q.obj x)) := hxaff
   -- the tower as a functor out of `ℕ`
   let Xs : ℕ ⥤ PolarizedFamily B := Functor.ofSequence (fun n => step (n + 1))
   let Tn := Xs ⋙ q
-  have hTaff : ∀ n, IsAffine (B.inclusion.obj (xs (n + 1)).base) := fun n =>
+  have hTaff : ∀ n, AlgebraicGeometry.IsAffine (B.inclusion.obj (xs (n + 1)).base) := fun n =>
     Stacks.Thickenings.isAffine_of_isThickening (hthick n).isThickening
   have := hTaff
-  have hTaffT : ∀ n, IsAffine (VS.obj (Tn.obj n)) := hTaff
-  have hTaffQ : ∀ n, IsAffine (VS.obj (q.obj (xs (n + 1)))) := hTaff
-  have hTaffX : ∀ n, IsAffine (VS.obj (q.obj (Xs.obj n))) := hTaff
+  have hTaffT : ∀ n, AlgebraicGeometry.IsAffine (VS.obj (Tn.obj n)) := hTaff
+  have hTaffQ : ∀ n, AlgebraicGeometry.IsAffine (VS.obj (q.obj (xs (n + 1)))) := hTaff
+  have hTaffX : ∀ n, AlgebraicGeometry.IsAffine (VS.obj (q.obj (Xs.obj n))) := hTaff
   have hXs : ∀ n, Xs.map (homOfLE (Nat.le_succ n)) = step (n + 1) := fun n =>
     Functor.ofSequence_map_homOfLE_succ _ n
   let g : ∀ n, x ⟶ Xs.obj n := fun n => fromX (n + 1)
@@ -93,36 +95,36 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
       change fromX (n + 1 + 1) = fromX (n + 1) ≫ Xs.map (homOfLE (Nat.le_succ n))
       rw [hXs]
       exact hfromS (n + 1)) f
-  have hclosed : ∀ {i j : ℕ} (f : i ⟶ j), IsClosedImmersion (VS.map (Tn.map f)) := fun f =>
+  have hclosed : ∀ {i j : ℕ} (f : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (VS.map (Tn.map f)) := fun f =>
     Deformation.Artin.isClosedImmersion_map_of_succ (q ⋙ VS) Xs (fun n => by
       rw [Functor.comp_map, hXs]
       exact hstep n) f
   -- the inverse system of rings and its limit
-  let F : ℕᵒᵖ ⥤ CommRingCat.{u} := Tn.op ⋙ VS.op ⋙ Scheme.Γ
+  let F : ℕᵒᵖ ⥤ CommRingCat.{u} := Tn.op ⋙ VS.op ⋙ AlgebraicGeometry.Scheme.Γ
   have hFmap : ∀ n, F.map (homOfLE (Nat.le_succ n)).op =
       (B.inclusion.map (step (n + 1)).baseMap).appTop := by
     intro n
     change (VS.map (q.map (Xs.map (homOfLE (Nat.le_succ n))))).appTop = _
     rw [hXs]
     rfl
-  have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
+  have hFc : ∀ n : ℕᵒᵖ, B.Contains (AlgebraicGeometry.Spec (F.obj n)) := by
     intro n
     have h : Scheme.size (B.inclusion.obj (xs (n.unop + 1)).base) < B.cutoff :=
       (xs (n.unop + 1)).base.property
     rw [Scheme.size_of_isAffine] at h
-    change Scheme.size (Spec (F.obj n)) < B.cutoff
+    change Scheme.size (AlgebraicGeometry.Spec (F.obj n)) < B.cutoff
     rwa [Scheme.size_Spec]
-  have hRc : B.Contains (Spec (limit F)) := Deformation.Artin.contains_spec_limit B F hFc
+  have hRc : B.Contains (AlgebraicGeometry.Spec (limit F)) := Deformation.Artin.contains_spec_limit B F hFc
   have hsurjΓ : ∀ {i j : ℕ} (f : i ⟶ j), Function.Surjective (VS.map (Tn.map f)).appTop := by
     intro i j f
     have := hclosed f
-    exact (IsClosedImmersion.isAffine_surjective_of_isAffine (VS.map (Tn.map f))).2
+    exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (VS.map (Tn.map f))).2
   have hqfac : ∀ {i j : ℕ} (f : i ⟶ j), (VS.map (q.map (g j))).appTop =
       (VS.map (Tn.map f)).appTop ≫ (VS.map (q.map (g i))).appTop := by
     intro i j f
     have e : q.map (g i) ≫ Tn.map f = q.map (g j) :=
       (q.map_comp _ _).symm.trans (congrArg q.map (hfromX f))
-    rw [← Scheme.Hom.comp_appTop, ← VS.map_comp, e]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← VS.map_comp, e]
   have hkerΓ : ∀ {i j : ℕ} (f : i ⟶ j),
       RingHom.ker (VS.map (Tn.map f)).appTop.hom ^ 2 = ⊥ := by
     intro i j f
@@ -143,21 +145,21 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
     rw [hkerΓ] at h2
     exact Ideal.mem_bot.mp h2
   -- the levels of the tower as data of Stacks 0D4T
-  let isoS : ∀ n, B.inclusion.obj (xs (n + 1)).base ≅ Spec (F.obj (op n)) := fun n =>
+  let isoS : ∀ n, B.inclusion.obj (xs (n + 1)).base ≅ AlgebraicGeometry.Spec (F.obj (op n)) := fun n =>
     (B.inclusion.obj (xs (n + 1)).base).isoSpec
   have hnat : ∀ n : ℕ, B.inclusion.map (step (n + 1)).baseMap ≫ (isoS (n + 1)).hom =
-      (isoS n).hom ≫ Spec.map (F.map (homOfLE (Nat.le_succ n)).op) := by
+      (isoS n).hom ≫ AlgebraicGeometry.Spec.map (F.map (homOfLE (Nat.le_succ n)).op) := by
     intro n
     rw [hFmap n]
-    exact (Scheme.isoSpec_hom_naturality _).symm
+    exact (AlgebraicGeometry.Scheme.isoSpec_hom_naturality _).symm
   have hpb : ∀ n : ℕ, IsPullback (step (n + 1)).totalMap
       ((xs (n + 1)).toBase ≫ (isoS n).hom) ((xs (n + 1 + 1)).toBase ≫ (isoS (n + 1)).hom)
-      (Spec.map (F.map (homOfLE (Nat.le_succ n)).op)) := by
+      (AlgebraicGeometry.Spec.map (F.map (homOfLE (Nat.le_succ n)).op)) := by
     intro n
     refine (step (n + 1)).cartesian.of_iso (Iso.refl _) (Iso.refl _) (isoS n) (isoS (n + 1))
       ?_ ?_ ?_ (hnat n) <;> simp
-  have hproper : ∀ n, IsProper (xs n).toBase := fun n => (xs n).proper
-  have hflat : ∀ n, Flat (xs n).toBase := fun n => (xs n).flat
+  have hproper : ∀ n, AlgebraicGeometry.IsProper (xs n).toBase := fun n => (xs n).proper
+  have hflat : ∀ n, AlgebraicGeometry.Flat (xs n).toBase := fun n => (xs n).flat
   have hfp : ∀ n : ℕ, FinitePresentation ((xs (n + 1)).toBase ≫ (isoS n).hom) := by
     intro n
     obtain ⟨_, _, _⟩ := (xs (n + 1)).finitePresentation
@@ -177,7 +179,7 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
   have := hproperY
   have := hflatY
   have := hℒ
-  have : IsAffine (B.inclusion.obj (B.obj hRc)) := inferInstanceAs (IsAffine (Spec (limit F)))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hRc)) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (limit F)))
   -- the algebraization as a polarized family over `Spec (lim Rₙ)`
   let ξ : PolarizedFamily B :=
     { base := B.obj hRc
@@ -190,8 +192,8 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
       invertible := hℒ
       relativelyAmple :=
         (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple _ _).mpr hampleY }
-  let legS : ∀ n, B.inclusion.obj (xs (n + 1)).base ⟶ Spec (limit F) := fun n =>
-    (isoS n).hom ≫ Spec.map (limit.π F (op n))
+  let legS : ∀ n, B.inclusion.obj (xs (n + 1)).base ⟶ AlgebraicGeometry.Spec (limit F) := fun n =>
+    (isoS n).hom ≫ AlgebraicGeometry.Spec.map (limit.π F (op n))
   let ι : ∀ n, xs (n + 1) ⟶ ξ := fun n =>
     ({ baseMap := ObjectProperty.homMk (X := (xs (n + 1)).base) (Y := B.obj hRc) (legS n)
        totalMap := j n
@@ -204,12 +206,12 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
   · refine PolarizedFamily.Hom.ext ?_ (hj n) ?_
     · apply B.inclusion.map_injective
       change B.inclusion.map (step (n + 1)).baseMap ≫ (isoS (n + 1)).hom ≫
-          Spec.map (limit.π F (op (n + 1))) = (isoS n).hom ≫ Spec.map (limit.π F (op n))
-      rw [← Category.assoc, hnat n, Category.assoc, ← Spec.map_comp, limit.w]
+          AlgebraicGeometry.Spec.map (limit.π F (op (n + 1))) = (isoS n).hom ≫ AlgebraicGeometry.Spec.map (limit.π F (op n))
+      rw [← Category.assoc, hnat n, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, limit.w]
     · refine PolarizedFormal.heq_of_pullbackCongr_hom_app_comp (hj n) _ _ ?_
-      change (Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e n =
-        (Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
-          (Scheme.Modules.pullback (step (n + 1)).totalMap).map (e (n + 1)) ≫
+      change (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e n =
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback (step (n + 1)).totalMap).map (e (n + 1)) ≫
             (step (n + 1)).lineBundleIso.hom
       rw [← hcompat n, ← Category.assoc, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app,
         Category.id_comp]
@@ -220,17 +222,17 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
       (B.inclusion.map ((fromX (0 + 1)).baseMap ≫ (ι 0).baseMap))
     rw [Functor.map_comp]
     change Stacks.Thickenings.IsFirstOrderThickening (a ≫ legS 0)
-    have : IsAffine (B.inclusion.obj x.base) := hxaff
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj x.base) := hxaff
     have ha : Stacks.Thickenings.IsFirstOrderThickening a := hthick 0
-    have : IsClosedImmersion a := ha.1
+    have : AlgebraicGeometry.IsClosedImmersion a := ha.1
     let πn : ∀ n, limit F ⟶ Γ(B.inclusion.obj (xs (n + 1)).base, ⊤) := fun n =>
       limit.π F (op n)
-    have hlegS0 : (legS 0).appTop = (Scheme.ΓSpecIso (limit F)).hom ≫ πn 0 :=
+    have hlegS0 : (legS 0).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso (limit F)).hom ≫ πn 0 :=
       Deformation.Artin.appTop_isoSpec_hom_comp_specMap (πn 0)
-    have happ : (a ≫ legS 0).appTop = (Scheme.ΓSpecIso (limit F)).hom ≫ πn 0 ≫ a.appTop := by
-      rw [Scheme.Hom.comp_appTop, hlegS0, Category.assoc]
+    have happ : (a ≫ legS 0).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso (limit F)).hom ≫ πn 0 ≫ a.appTop := by
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hlegS0, Category.assoc]
     have hq₀ : Function.Surjective a.appTop :=
-      (IsClosedImmersion.isAffine_surjective_of_isAffine _).2
+      (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine _).2
     have hπ₀ : Function.Surjective (πn 0) := by
       have hl := isLimitOfPreserves (forget CommRingCat) (limit.isLimit F)
       refine Types.surjective_π_app_zero_of_surjective_map hl (fun n => ?_)
@@ -254,8 +256,8 @@ versal at every finite type point of an open neighbourhood of `u₀`.
 This is Stacks 0CXU applied with Stacks 0D42 (the diagonal), 0D44 (condition (RS*)), 0D43 (limit
 preservation) and 0D4T (effectivity of towers,
 `AlgebraicGeometry.hasEffectiveThickeningTowers_polarizedSliceProjection`). -/
-theorem isOpenVersality_polarizedStackUnconditional [IsLocallyNoetherian S] :
-    ∀ (U : Over S), LocallyOfFiniteType U.hom →
+theorem isOpenVersality_polarizedStackUnconditional [AlgebraicGeometry.IsLocallyNoetherian S] :
+    ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : (polarizedStackUnconditional B hS hT).val.obj)
         (hx : ((polarizedStackUnconditional B hS hT).val.p ⋙ Over.post B.inclusion).obj x = U)
         (u₀ : U.left), IsFiniteTypePoint u₀ →
@@ -270,7 +272,7 @@ theorem isOpenVersality_polarizedStackUnconditional [IsLocallyNoetherian S] :
     (hasRepresentableDiagonal_polarizedStackUnconditional B hS hT)
     (satisfiesRSStar_polarizedSliceProjection B hS hT)
     (isLimitPreservingPolarizedUnconditional B hS hT)
-    (hasEffectiveThickeningTowers_polarizedSliceProjection hT IsAffineOpen)
+    (hasEffectiveThickeningTowers_polarizedSliceProjection hT AlgebraicGeometry.IsAffineOpen)
 
 variable (B) in
 /-- **Openness of versality for `𝒫olarized` over `Spec ℤ`.** The stack `𝒫olarized` over the big
@@ -278,8 +280,8 @@ fppf site of `Spec ℤ` satisfies openness of versality: if an object over a sch
 finite type is versal at a finite type point `u₀`, it is versal at every finite type point of an
 open neighbourhood of `u₀`. This is the first assertion of Stacks 0D4V. -/
 theorem isOpenVersality_polarizedStack_specULiftZ
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ)))) :
-    ∀ (U : Over (Spec (CommRingCat.of (ULift.{u} ℤ)))), LocallyOfFiniteType U.hom →
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) :
+    ∀ (U : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.obj)
         (hx : ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
           Over.post B.inclusion).obj x = U)
@@ -298,3 +300,4 @@ theorem isOpenVersality_polarizedStack_specULiftZ
 end AlgebraicGeometry
 
 end
+end Stacks

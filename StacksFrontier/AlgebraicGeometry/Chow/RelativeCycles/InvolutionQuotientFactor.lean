@@ -33,6 +33,7 @@ factorization.
 * [Stacks Project, Remark 0H5Y](https://stacks.math.columbia.edu/tag/0H5Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k R : Type u} [CommRing k] [CommRing R] [IsDomain R] [Algebra k R]
 
@@ -88,20 +90,20 @@ with invariant subalgebra `B`, let `Φ : Spec R ⟶ Y` satisfy `Φ ∘ Spec σ =
 of `Spec R` fixed by `σ`. Then there are an invariant `h ∈ B` with `h(x) ≠ 0` and a morphism
 `ψ : Spec B_h ⟶ Y` such that `ψ ∘ (Spec R_h ⟶ Spec B_h) = Φ ∘ (Spec R_h ⟶ Spec R)`. -/
 theorem exists_factor_specAway_of_comp_eq (B : Subalgebra k R) (σ : R ≃ₐ[k] R)
-    (hσσ : ∀ r, σ (σ r) = r) (hB : ∀ x : R, x ∈ B ↔ σ x = x) {Y : Scheme.{u}}
-    (Φ : Spec (.of R) ⟶ Y) (hΦ : Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Φ = Φ)
-    (x : Spec (.of R)) (hx : ∀ r, σ r ∈ x.asIdeal ↔ r ∈ x.asIdeal) :
-    ∃ h : B, (h : R) ∉ x.asIdeal ∧ ∃ ψ : Spec (.of (Localization.Away h)) ⟶ Y,
-      Spec.map (CommRingCat.ofHom (Localization.awayMap (algebraMap B R) h)) ≫ ψ =
-        Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (algebraMap B R h)))) ≫ Φ := by
+    (hσσ : ∀ r, σ (σ r) = r) (hB : ∀ x : R, x ∈ B ↔ σ x = x) {Y : AlgebraicGeometry.Scheme.{u}}
+    (Φ : AlgebraicGeometry.Spec (.of R) ⟶ Y) (hΦ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Φ = Φ)
+    (x : AlgebraicGeometry.Spec (.of R)) (hx : ∀ r, σ r ∈ x.asIdeal ↔ r ∈ x.asIdeal) :
+    ∃ h : B, (h : R) ∉ x.asIdeal ∧ ∃ ψ : AlgebraicGeometry.Spec (.of (Localization.Away h)) ⟶ Y,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Localization.awayMap (algebraMap B R) h)) ≫ ψ =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (algebraMap B R h)))) ≫ Φ := by
   classical
   -- an affine open around `Φ x` and a basic open around `x` inside its preimage
   obtain ⟨_, ⟨V, hV₀, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (Φ x)) isOpen_univ
-  have hV : IsAffineOpen V := hV₀
+  have hV : AlgebraicGeometry.IsAffineOpen V := hV₀
   obtain ⟨_, ⟨g, rfl⟩, hxg, hgV⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open
-      (show x ∈ (Φ ⁻¹ᵁ V : Set (Spec (.of R))) from hxV) (Φ ⁻¹ᵁ V).isOpen
+      (show x ∈ (Φ ⁻¹ᵁ V : Set (AlgebraicGeometry.Spec (.of R))) from hxV) (Φ ⁻¹ᵁ V).isOpen
   -- the invariant `h = g σ(g)`
   have hhB : g * σ g ∈ B := by
     rw [hB, map_mul, hσσ, mul_comm]
@@ -115,34 +117,34 @@ theorem exists_factor_specAway_of_comp_eq (B : Subalgebra k R) (σ : R ≃ₐ[k]
   set Rh := Localization.Away (algebraMap B R h)
   set loc : CommRingCat.of R ⟶ CommRingCat.of Rh := CommRingCat.ofHom (algebraMap R Rh)
   -- `Φ` restricted to `D(h)` lands in `V`
-  have hrange : Set.range (Spec.map loc ≫ Φ) ⊆ Set.range hV.fromSpec := by
+  have hrange : Set.range (AlgebraicGeometry.Spec.map loc ≫ Φ) ⊆ Set.range hV.fromSpec := by
     rw [hV.range_fromSpec]
     rintro _ ⟨y, rfl⟩
-    have hy : (Spec.map loc).base y ∈
+    have hy : (AlgebraicGeometry.Spec.map loc).base y ∈
         (PrimeSpectrum.basicOpen (algebraMap B R h) : Set (PrimeSpectrum R)) := by
       rw [← PrimeSpectrum.localization_away_comap_range Rh (algebraMap B R h)]
       exact ⟨y, rfl⟩
-    have hyg : (Spec.map loc).base y ∈ (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum R)) := by
+    have hyg : (AlgebraicGeometry.Spec.map loc).base y ∈ (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum R)) := by
       intro hm
       exact hy (Ideal.mul_mem_right _ _ hm)
     exact hgV hyg
-  set ℓ := IsOpenImmersion.lift hV.fromSpec (Spec.map loc ≫ Φ) hrange
-  have hℓ : ℓ ≫ hV.fromSpec = Spec.map loc ≫ Φ := IsOpenImmersion.lift_fac _ _ _
-  obtain ⟨θ, hθ⟩ := Spec.map_surjective ℓ
+  set ℓ := AlgebraicGeometry.IsOpenImmersion.lift hV.fromSpec (AlgebraicGeometry.Spec.map loc ≫ Φ) hrange
+  have hℓ : ℓ ≫ hV.fromSpec = AlgebraicGeometry.Spec.map loc ≫ Φ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  obtain ⟨θ, hθ⟩ := AlgebraicGeometry.Spec.map_surjective ℓ
   -- the ring map is invariant
   have hσh : σ (algebraMap B R h) = algebraMap B R h := (hB h).mp h.property
   set σh := awayInvolution σ (algebraMap B R h) hσh
   have hcomm : CommRingCat.ofHom σ.toRingHom ≫ loc = loc ≫ CommRingCat.ofHom σh := by
     ext r
     exact (awayInvolution_algebraMap σ (algebraMap B R h) hσh r).symm
-  have h1 : Spec.map (CommRingCat.ofHom σh) ≫ Spec.map loc ≫ Φ = Spec.map loc ≫ Φ := by
-    have h2 : Spec.map (CommRingCat.ofHom σh) ≫ Spec.map loc =
-        Spec.map loc ≫ Spec.map (CommRingCat.ofHom σ.toRingHom) := by
-      rw [← Spec.map_comp, ← Spec.map_comp, hcomm]
+  have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σh) ≫ AlgebraicGeometry.Spec.map loc ≫ Φ = AlgebraicGeometry.Spec.map loc ≫ Φ := by
+    have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σh) ≫ AlgebraicGeometry.Spec.map loc =
+        AlgebraicGeometry.Spec.map loc ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, hcomm]
     rw [← Category.assoc, h2, Category.assoc, hΦ]
   have hinv : θ ≫ CommRingCat.ofHom σh = θ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hθ, ← cancel_mono hV.fromSpec, Category.assoc, hℓ, h1]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hθ, ← cancel_mono hV.fromSpec, Category.assoc, hℓ, h1]
   -- so it factors through `B_h`
   have hmem : ∀ c, θ c ∈ (Localization.awayMap (algebraMap B R) h).range := by
     intro c
@@ -163,9 +165,10 @@ theorem exists_factor_specAway_of_comp_eq (B : Subalgebra k R) (σ : R ≃ₐ[k]
     change (Localization.awayMap (algebraMap B R) h) (e.symm ⟨θ c, hmem c⟩) = θ c
     exact congrArg Subtype.val (e.apply_symm_apply (⟨θ c, hmem c⟩ :
       (Localization.awayMap (algebraMap B R) h).range))
-  refine ⟨Spec.map θ' ≫ hV.fromSpec, ?_⟩
-  rw [← Category.assoc, ← Spec.map_comp, hθ', hθ, hℓ]
+  refine ⟨AlgebraicGeometry.Spec.map θ' ≫ hV.fromSpec, ?_⟩
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hθ', hθ, hℓ]
 
 end AlgebraicGeometry
 
 end
+end Stacks

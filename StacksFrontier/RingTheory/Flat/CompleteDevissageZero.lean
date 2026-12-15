@@ -54,6 +54,7 @@ base-changed source and target without either being named.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CommRingCat
@@ -76,6 +77,7 @@ public theorem AlgebraicGeometry.geometricallyIrreducible_specMap_algebraMap_sel
   exact geometricallyIrreducible_id _
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The complete dévissage of the zero module over a prime `r` of `R`** (Stacks 05HX): one
 stage, with the zero ring `A₁ = PUnit` as the algebra upstairs, the base ring itself as the
@@ -133,3 +135,4 @@ public theorem nonempty_completeDevissage_of_subsingleton {R : Type u} {S : Type
 end Module
 
 end
+end Stacks

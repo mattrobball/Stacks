@@ -80,7 +80,7 @@ and quasi-separated, so together with properness this is finite presentation.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -239,7 +239,7 @@ def relativeDualizingBaseChangeIso :
   haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_left f g)
+    (AlgebraicGeometry.torIndependent_of_flat_left f g)
   haveI := isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat sq
     (derivedStructureSheaf Y)
   asIso ((twistedInverseImageBaseChangeMap g' f' f g
@@ -268,7 +268,7 @@ theorem relativeDualizingBaseChangeIso_hom :
     haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
     haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-      (torIndependent_of_flat_left f g)
+      (AlgebraicGeometry.torIndependent_of_flat_left f g)
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g
         (isQuasicoherent_homology_derivedPushforward_of_qcqs g')
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -339,9 +339,9 @@ theorem map_trace_comp_eq_baseChange_comp_trace :
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
   refine ⟨isIso_quasiCoherentDerivedBaseChange_natTrans _ _ _ _ sq
-    (torIndependent_of_flat_left f g), ?_⟩
+    (AlgebraicGeometry.torIndependent_of_flat_left f g), ?_⟩
   have h := map_trace_eq_baseChange_comp_trace_of_torIndependent sq
-    (torIndependent_of_flat_left f g) (derivedStructureSheaf Y)
+    (AlgebraicGeometry.torIndependent_of_flat_left f g) (derivedStructureSheaf Y)
   have e := (twistedInverseImageAdjunction f'
     (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).counit_naturality
       (quasiCoherentDerivedPullbackDerivedStructureSheafIsoOfIsQuasicoherent g

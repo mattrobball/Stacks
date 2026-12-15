@@ -32,6 +32,7 @@ cohomology in negative degrees.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -42,16 +43,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### K-flat representatives -/
 
@@ -91,7 +93,7 @@ theorem exists_basicOpen_opcyclesIso (Φ : FreeTruncation G)
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map t).base ∧
         ∃ r : ℕ, Nonempty (((((toposModulePullbackData B S hS).pull
           ((schemeSpaceFunctor B S hS).map t)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-            G).opcycles 0 ≅ freeObj (unitT d) r) := by
+            G).opcycles 0 ≅ CategoryTheory.freeObj (unitT d) r) := by
   obtain ⟨f, hf, r, hB⟩ := Matrix.exists_away_split_of_fibre_exact _ Φ.D₂ Φ.D₁ Φ.D₂_mul_D₁
     (Φ.fibre_exact x hvan)
   obtain ⟨d, t, hoi, hrange, hunit⟩ := exists_basicOpen_test T f
@@ -99,7 +101,7 @@ theorem exists_basicOpen_opcyclesIso (Φ : FreeTruncation G)
   obtain ⟨q, s, t', h₁, h₂, h₃⟩ := hB (Gam d) hunit
   let Φ' := Φ.pull t
   refine ⟨d, t, hoi, ?_, r, ⟨opcyclesFreeIso _ Φ'.e₁ Φ'.e₀ Φ'.D₁ Φ'.hd₁ q s t' h₁ h₂ h₃⟩⟩
-  rw [hrange, SetLike.mem_coe, ← Scheme.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) _ x trivial]
+  rw [hrange, SetLike.mem_coe, ← AlgebraicGeometry.Scheme.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) _ x trivial]
   exact fun h => hf (RingHom.mem_ker.mpr h)
 
 end FreeTruncation
@@ -108,7 +110,7 @@ end FreeTruncation
 direct summands of free modules are free.** -/
 theorem exists_open_opcyclesIso {c : BigFppfOver B S hS}
     (F : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)) ℤ)
-    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ freeObj (unitT c) n) (r : freeObj (unitT c) n ⟶ F.X j),
+    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ CategoryTheory.freeObj (unitT c) n) (r : CategoryTheory.freeObj (unitT c) n ⟶ F.X j),
       i ≫ r = 𝟙 _)
     (hvan : ∀ (T' : BigFppfOver B S hS) (t : T' ⟶ c),
       IsZero (((((toposModulePullbackData B S hS).pull
@@ -120,7 +122,7 @@ theorem exists_open_opcyclesIso {c : BigFppfOver B S hS}
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map t).base ∧
         ∃ r : ℕ, Nonempty (((((toposModulePullbackData B S hS).pull
           ((schemeSpaceFunctor B S hS).map t)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-            F).opcycles 0 ≅ freeObj (unitT d) r) := by
+            F).opcycles 0 ≅ CategoryTheory.freeObj (unitT d) r) := by
   obtain ⟨d₁, t₁, hoi₁, ⟨y, hy⟩, ⟨Φ⟩⟩ := exists_basicOpen_freeTruncation F hF x
   have hvan' : ∀ (T' : BigFppfOver B S hS) (t : T' ⟶ d₁),
       IsZero (((((toposModulePullbackData B S hS).pull
@@ -134,17 +136,17 @@ theorem exists_open_opcyclesIso {c : BigFppfOver B S hS}
   refine ⟨d, t₂ ≫ t₁, ?_, ⟨z, ?_⟩, r,
     ⟨(HomologicalComplex.opcyclesFunctor _ _ 0).mapIso (pullCompComplexIso t₂ t₁ F) ≪≫ e⟩⟩
   · rw [Functor.map_comp]; infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app, hz, hy]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hz, hy]
 
 /-- A module isomorphic to a free module of finite rank is a direct summand of a finite free
 module. -/
 theorem isDirectSummandOfFiniteFree_of_iso_freeObj {c : BigFppfOver B S hS}
     {M : toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)} {r : ℕ}
-    (e : M ≅ freeObj (unitT c) r) :
+    (e : M ≅ CategoryTheory.freeObj (unitT c) r) :
     IsDirectSummandOfFiniteFree
       (ringedToposStructureRingSheaf B S hS ((schemeSpaceFunctor B S hS).obj c)) M := by
   let ι : SheafOfModules.free (R := ringedToposStructureRingSheaf B S hS
-      ((schemeSpaceFunctor B S hS).obj c)) (ULift.{u} (Fin r)) ≅ freeObj (unitT c) r :=
+      ((schemeSpaceFunctor B S hS).obj c)) (ULift.{u} (Fin r)) ≅ CategoryTheory.freeObj (unitT c) r :=
     Sigma.whiskerEquiv (f := fun _ : ULift.{u} (Fin r) => SheafOfModules.unit
         (ringedToposStructureRingSheaf B S hS ((schemeSpaceFunctor B S hS).obj c)))
       (g := fun _ : Fin r => unitT c) Equiv.ulift (fun _ => Iso.refl _) ≪≫
@@ -185,7 +187,7 @@ truncation `τ_{≥ 0}` of a strictly perfect approximation whose degree-zero op
 theorem exists_etale_strictlyPerfect_model (Z : SchemesOver X)
     (z : (BigFppfOver.toScheme B S hS).obj Z.left) :
     ∃ (d : BigFppfOver B S hS) (q : d ⟶ Z.left),
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map q).base ∧
         ∃ (P' M : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj d)) ℤ)
           (α : P' ⟶ M) (β : (((toposModulePullbackData B S hS).pull
@@ -205,7 +207,7 @@ theorem exists_etale_strictlyPerfect_model (Z : SchemesOver X)
     ((schemeSpaceFunctor B S hS).map (t ≫ a))).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
   let K' := (((toposModulePullbackData B S hS).pull ((schemeSpaceFunctor B S hS).map (t ≫ a) ≫
     chartMorphism V)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P₀
-  have eop' : F.opcycles 0 ≅ freeObj (unitT d) r :=
+  have eop' : F.opcycles 0 ≅ CategoryTheory.freeObj (unitT d) r :=
     (HomologicalComplex.opcyclesFunctor _ _ 0).mapIso (pullCompComplexIso t a P) ≪≫ eop
   have hK'ge : CochainComplex.IsGE K' 0 := by
     rw [CochainComplex.isGE_iff]
@@ -224,7 +226,7 @@ theorem exists_etale_strictlyPerfect_model (Z : SchemesOver X)
     (CochainComplex.truncGE F 0).isZero_of_isStrictlyGE 0 i hi
   refine ⟨d, t ≫ p, ?_, ⟨y, ?_⟩, ?_⟩
   · rw [Functor.map_comp]; infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app, hy, hx]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hy, hx]
   · rw [hmor]
     exact ⟨CochainComplex.truncGE F 0, CochainComplex.truncGE K' 0, CochainComplex.truncGEMap φ 0,
       CochainComplex.πTruncGE K' 0, SheafOfModules.isStrictlyPerfect_truncGE_general hPd' 0
@@ -456,7 +458,7 @@ theorem exists_covering_slice_models (U : (smallEtaleRingedSite B S hS X.obj X.p
     ObjectProperty.homMk (CostructuredArrow.homMk (q z) rfl)
   refine ⟨Presieve.ofArrows W a, ?_, ?_⟩
   · refine SmallEtale.ofArrows_mem_topology B S hS X.obj W a ?_
-    exact (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun z => ⟨z, hz z⟩, fun z => hq z⟩
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun z => ⟨z, hz z⟩, fun z => hq z⟩
   · rintro V f ⟨z⟩
     obtain ⟨P, hP, hPz, ⟨eP⟩⟩ := exists_slice_model_of_chart P₀ e (W z)
       ((schemeSpaceFunctor B S hS).map (q z) ≫ Z.hom) rfl HEq.rfl (P' z) (M z) (α z)
@@ -577,3 +579,4 @@ end TorAmplitude
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,7 +63,7 @@ product commutes with direct sums (`Stacks.HodgeWeil.bijective_of_tmul_of_of`).
 open CategoryTheory AlgebraicGeometry Opposite Stacks.WeilCohomology
 open Stacks.WeilDeRham
 open Stacks.WeilCohomology.SmoothProjectiveScheme hiding specStructure
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 open scoped TensorProduct DirectSum
 
 universe u

@@ -11,19 +11,22 @@ A monomorphism into an initial object is an isomorphism (it is split epi by
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits.IsInitial
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.IsInitial
 
 variable {C : Type*} [Category* C]
 
 /-- A monomorphism into an initial object is an isomorphism: it is split epi
 (`IsInitial.isSplitEpi_to`). -/
-lemma isIso_of_mono {Y Z : C} (hZ : IsInitial Z) (g : Y ⟶ Z) [Mono g] : IsIso g :=
+lemma isIso_of_mono {Y Z : C} (hZ : CategoryTheory.Limits.IsInitial Z) (g : Y ⟶ Z) [CategoryTheory.Mono g] : CategoryTheory.IsIso g :=
   have := hZ.isSplitEpi_to g
-  isIso_of_mono_of_isSplitEpi g
+  CategoryTheory.isIso_of_mono_of_isSplitEpi g
 
 /-- The source of a monomorphism into an initial object is initial. -/
-noncomputable def ofMono {Y Z : C} (hZ : IsInitial Z) (g : Y ⟶ Z) [Mono g] : IsInitial Y :=
-  have := hZ.isIso_of_mono g
-  hZ.ofIso (asIso g).symm
+noncomputable def ofMono {Y Z : C} (hZ : CategoryTheory.Limits.IsInitial Z) (g : Y ⟶ Z) [CategoryTheory.Mono g] : CategoryTheory.Limits.IsInitial Y :=
+  have := (Limits.IsInitial.isIso_of_mono hZ g)
+  hZ.ofIso (CategoryTheory.asIso g).symm
 
 end CategoryTheory.Limits.IsInitial
+end Stacks

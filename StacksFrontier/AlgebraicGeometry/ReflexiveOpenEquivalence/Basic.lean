@@ -69,30 +69,30 @@ reason. -/
 -- stacks attribute for 0EBJ withheld: the tag asserts the equivalence unconditionally, and Tag
 -- 0EBF clause (2) and the direct-image extension step are assumed here.
 public noncomputable def reflexiveCoherentEquivalenceOfPullbackPushforward (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (hpullback : ∀ F : X.Modules, F.IsCoherent → IsReflexive F →
+    (hpullback : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive F →
       IsReflexive ((Scheme.Modules.pullback U.ι).obj F))
-    (hpushforward : ∀ G : U.toScheme.Modules, G.IsCoherent → IsReflexive G →
-      ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (hpushforward : ∀ G : U.toScheme.Modules, (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
         IsReflexive ((Scheme.Modules.pushforward U.ι).obj G)) :
     Σ e : ReflexiveCoherentModules X ≌ ReflexiveCoherentModules U.toScheme,
       (e.functor ⋙ ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ≅
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ⋙
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pullback U.ι) ×
       (e.inverse ⋙ ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ≅
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ⋙
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pushforward U.ι) :=
   reflexiveCoherentEquivalenceOfCoherentDual X U hdepth hpullback hpushforward
-    (fun F hF => have : F.IsCoherent := hF; isFinitePresentation_dualSheaf F)
+    (fun F hF => have : (Root.SheafOfModules.IsCoherent F) := hF; isFinitePresentation_dualSheaf F)
 
 end Stacks.AlgebraicGeometry.ReflexiveModules
 

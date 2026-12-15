@@ -30,17 +30,18 @@ are equivalences paste to a rectangle whose comparison functor is an equivalence
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ u₃ v₁
 
 namespace Deformation.Artin
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
-attribute [local implicit_reducible] Functor.ChoiceOfPullbacks.pullbackFunctor
+attribute [local implicit_reducible] CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
   CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback
   CategoricalPullback.π₁ CategoricalPullback.π₂
 /-- The inclusion of a fibre sends a morphism to its underlying morphism. -/
@@ -54,7 +55,7 @@ lemma fiber_comp {C X : Type*} [Category C] [Category X]
 /-- The comparison isomorphism between the pullback functors along two equal morphisms is
 compatible with the two chosen cartesian lifts. -/
 private lemma pullback_eq_fac {C X : Type*} [Category C] [Category X]
-    {p : X ⥤ C} (c : p.ChoiceOfPullbacks) {V U : C}
+    {p : X ⥤ C} (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V U : C}
     (f g : V ⟶ U) (h : f = g) (x : p.Fiber U) :
     Functor.Fiber.fiberInclusion.map ((eqToIso (congrArg c.pullbackFunctor h)).app x).hom ≫
       c.map g x = c.map f x := by
@@ -64,7 +65,7 @@ private lemma pullback_eq_fac {C X : Type*} [Category C] [Category X]
 /-- The isomorphism carried by the value of the comparison functor identifies the two
 composite cartesian lifts of a commutative square in the base. -/
 private lemma square_fac {C X : Type*} [Category C] [Category X]
-    (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
     (h : f ≫ i = g ≫ j) (s : p.Fiber Z) :
     Functor.Fiber.fiberInclusion.map
@@ -83,7 +84,7 @@ private lemma square_fac {C X : Type*} [Category C] [Category X]
 /-- A morphism of a fibre commutes with the chosen cartesian lifts, read on underlying
 morphisms. -/
 @[reassoc] private lemma homMap_fac_val {C X : Type*} [Category C] [Category X]
-    {p : X ⥤ C} (c : p.ChoiceOfPullbacks) {V Z : C} (i : V ⟶ Z)
+    {p : X ⥤ C} (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V Z : C} (i : V ⟶ Z)
     {s t : p.Fiber Z} (a : s ⟶ t) :
     (c.homMap i a).val ≫ c.map i t = c.map i s ≫ a.val :=
   c.homMap_fac i a
@@ -91,7 +92,7 @@ morphisms. -/
 /-- The factorization of a commutative square through the comparison functor, read on
 underlying morphisms. -/
 @[reassoc] lemma square_fac_val {C X : Type*} [Category C] [Category X]
-    (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
     (h : f ≫ i = g ≫ j) (s : p.Fiber Z) :
     ((fiberSquareComparison p c f g i j h).obj s).iso.hom.val ≫
@@ -102,7 +103,7 @@ underlying morphisms. -/
 morphisms out of the two chosen pullbacks of an object of the fibre comes from a unique
 morphism out of that object. -/
 private lemma square_lift {C X : Type*} [Category C] [Category X]
-    (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z T : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
     (h : f ≫ i = g ≫ j)
     [(fiberSquareComparison p c f g i j h).Full]
@@ -131,7 +132,7 @@ private lemma square_lift {C X : Type*} [Category C] [Category X]
     fst := ai
     snd := bj
     w := by
-      apply Functor.fiber_hom_ext_of_cartesian (g ≫ j ≫ r)
+      apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ j ≫ r)
         (c.map g (c.obj j t') ≫ c.map j t' ≫ d) inferInstance
       simp only [fiber_map, fiber_comp, Category.assoc]
       change (c.homMap f ai).val ≫ (E.obj t').iso.hom.val ≫
@@ -160,10 +161,10 @@ private lemma square_lift {C X : Type*} [Category C] [Category X]
     let z : s ⟶ t' := ⟨Functor.IsCartesian.map p r d l, inferInstance⟩
     have hz : z.val ≫ d = l := Functor.IsCartesian.fac p r d l
     have hzi : c.homMap i z = ai := by
-      apply Functor.fiber_hom_ext_of_cartesian (i ≫ r) (c.map i t' ≫ d) inferInstance
+      apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (i ≫ r) (c.map i t' ≫ d) inferInstance
       simp only [fiber_map, homMap_fac_val_assoc, hz, hl.2.1, ha]
     have hzj : c.homMap j z = bj := by
-      apply Functor.fiber_hom_ext_of_cartesian (j ≫ r) (c.map j t' ≫ d) inferInstance
+      apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (j ≫ r) (c.map j t' ≫ d) inferInstance
       simp only [fiber_map, homMap_fac_val_assoc, hz, hl.2.2, hb]
     have hz0 : z = l₀ := by
       apply E.map_injective
@@ -174,7 +175,7 @@ private lemma square_lift {C X : Type*} [Category C] [Category X]
 /-- The compatibility condition on a pair of morphisms out of an object of the two-fibre
 product transports backwards along a morphism of two-fibre products. -/
 lemma pair_map_condition {C X : Type*} [Category C] [Category X]
-    {p : X ⥤ C} (c : p.ChoiceOfPullbacks)
+    {p : X ⥤ C} (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W : C} (f : U ⟶ V) (g : U ⟶ W)
     {s t : CategoricalPullback (c.pullbackFunctor f) (c.pullbackFunctor g)}
     (q : s ⟶ t) {z : X} (a : t.fst.val ⟶ z) (b : t.snd.val ⟶ z)
@@ -196,7 +197,7 @@ lemma pair_map_condition {C X : Type*} [Category C] [Category X]
 /-- The lifting property of the comparison functor, transported along an isomorphism from
 the value of that functor onto an arbitrary object of the two-fibre product. -/
 lemma pair_lift {C X : Type*} [Category C] [Category X]
-    (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z T : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
     (h : f ≫ i = g ≫ j)
     [(fiberSquareComparison p c f g i j h).Full]
@@ -384,10 +385,10 @@ universe v w
 
 section Paste
 
-open CategoryTheory.Functor CategoryTheory.Limits.CategoricalPullback
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {D : Type u} [Category.{v} D] {Y : Type w} [Category Y]
-  (q : Y ⥤ D) (c : q.ChoiceOfPullbacks)
+  (q : Y ⥤ D) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 
 /-- The filler of the square of pullback functors attached to a commutative square of the base:
 the natural isomorphism carried by `Deformation.Artin.fiberSquareComparison`. -/
@@ -402,7 +403,7 @@ to the square of pullback functors and its filler. -/
 private lemma fiberSquareComparison_eq {U V W Z : D} (f : U ⟶ V) (g : U ⟶ W)
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) :
     fiberSquareComparison q c f g i j h =
-      squareComparison (c.pullbackFunctor i) (c.pullbackFunctor j)
+      CategoryTheory.Limits.CategoricalPullback.squareComparison (c.pullbackFunctor i) (c.pullbackFunctor j)
         (c.pullbackFunctor f) (c.pullbackFunctor g) (squareFiller q c f g i j h) := rfl
 
 /-- The filler of a square identifies the two composite cartesian lifts of that square. -/
@@ -459,7 +460,7 @@ functor along the composite — which is
 bottom. -/
 theorem isEquivalence_fiberSquareComparison_paste
     {D : Type u} [Category.{v} D] {Y : Type w} [Category Y]
-    (q : Y ⥤ D) (c : q.ChoiceOfPullbacks)
+    (q : Y ⥤ D) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     {U V W W₁ Z Z₁ : D}
     (f : U ⟶ V) (g₁ : U ⟶ W₁) (g₂ : W₁ ⟶ W)
     (i₁ : V ⟶ Z₁) (i₂ : Z₁ ⟶ Z) (j₁ : W₁ ⟶ Z₁) (j₂ : W ⟶ Z)
@@ -468,29 +469,29 @@ theorem isEquivalence_fiberSquareComparison_paste
     (h₁ : (fiberSquareComparison q c f g₁ i₁ j₁ w₁).IsEquivalence)
     (h₂ : (fiberSquareComparison q c j₁ g₂ i₂ j₂ w₂).IsEquivalence) :
     (fiberSquareComparison q c f (g₁ ≫ g₂) (i₁ ≫ i₂) j₂ w).IsEquivalence := by
-  have hβ : (squareComparison (c.pullbackFunctor i₁) (c.pullbackFunctor j₁)
+  have hβ : (CategoryTheory.Limits.CategoricalPullback.squareComparison (c.pullbackFunctor i₁) (c.pullbackFunctor j₁)
       (c.pullbackFunctor f) (c.pullbackFunctor g₁)
       (squareFiller q c f g₁ i₁ j₁ w₁)).IsEquivalence := h₁
-  have step2 : (squareComparison
+  have step2 : (CategoryTheory.Limits.CategoricalPullback.squareComparison
       (c.pullbackFunctor i₂ ⋙ c.pullbackFunctor i₁) (c.pullbackFunctor j₂)
       (c.pullbackFunctor f) (c.pullbackFunctor g₂ ⋙ c.pullbackFunctor g₁)
-      (pasteFiller (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
+      (CategoryTheory.Limits.CategoricalPullback.pasteFiller (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
         (c.pullbackFunctor j₁) (c.pullbackFunctor g₂) (squareFiller q c j₁ g₂ i₂ j₂ w₂)
         (c.pullbackFunctor i₁) (c.pullbackFunctor f) (c.pullbackFunctor g₁)
         (squareFiller q c f g₁ i₁ j₁ w₁))).IsEquivalence :=
-    (isEquivalence_squareComparison_paste_iff (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
+    (CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_paste_iff (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
       (c.pullbackFunctor j₁) (c.pullbackFunctor g₂) (squareFiller q c j₁ g₂ i₂ j₂ w₂)
       (c.pullbackFunctor i₁) (c.pullbackFunctor f) (c.pullbackFunctor g₁)
       (squareFiller q c f g₁ i₁ j₁ w₁)).mpr h₂
-  have step3 := (isEquivalence_squareComparison_congr_top
+  have step3 := (CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_congr_top
       (c.pullbackFunctor i₂ ⋙ c.pullbackFunctor i₁) (c.pullbackFunctor j₂)
       (c.pullbackFunctor f) (c.pullbackFunctor g₂ ⋙ c.pullbackFunctor g₁)
-      (pasteFiller (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
+      (CategoryTheory.Limits.CategoricalPullback.pasteFiller (c.pullbackFunctor i₂) (c.pullbackFunctor j₂)
         (c.pullbackFunctor j₁) (c.pullbackFunctor g₂) (squareFiller q c j₁ g₂ i₂ j₂ w₂)
         (c.pullbackFunctor i₁) (c.pullbackFunctor f) (c.pullbackFunctor g₁)
         (squareFiller q c f g₁ i₁ j₁ w₁))
       (c.pullbackFunctor (i₁ ≫ i₂)) (c.pullbackFunctorCompIso i₁ i₂).symm).mp step2
-  refine (isEquivalence_squareComparison_iff_of_transfer
+  refine (CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_iff_of_transfer
     (c.pullbackFunctor (i₁ ≫ i₂)) (c.pullbackFunctor j₂) (c.pullbackFunctor f)
     (c.pullbackFunctor g₂ ⋙ c.pullbackFunctor g₁) _
     (c.pullbackFunctor j₂) (c.pullbackFunctor f) (c.pullbackFunctor (g₁ ≫ g₂))
@@ -505,7 +506,7 @@ theorem isEquivalence_fiberSquareComparison_paste
         (c.objCompIso g₁ g₂ (c.obj j₂ x)).inv ≫ c.homMap (g₁ ≫ g₂) (𝟙 (c.obj j₂ x))
   rw [Category.id_comp, c.homMap_id, Category.comp_id]
   simp only [Category.assoc]
-  refine Functor.fiber_hom_ext_of_cartesian ((g₁ ≫ g₂) ≫ j₂)
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian ((g₁ ≫ g₂) ≫ j₂)
     (c.map (g₁ ≫ g₂) (c.obj j₂ x) ≫ c.map j₂ x) inferInstance _ _ ?_
   rw [squareFiller_hom_app_fac]
   simp only [CategoryTheory.Functor.map_comp, Category.assoc]
@@ -515,3 +516,4 @@ theorem isEquivalence_fiberSquareComparison_paste
 end Paste
 
 end Deformation.Artin
+end Stacks

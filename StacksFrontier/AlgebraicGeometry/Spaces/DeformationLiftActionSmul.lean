@@ -28,13 +28,15 @@ lemma itself, so that no second spelling of it ever meets the first.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 attribute [local irreducible] modulePullback
 
@@ -154,3 +156,4 @@ theorem comp_derivationMove_smul_of_comp_derivationMove {X' Y' T W W₂ : Algebr
   simp only [Category.assoc, k']
 
 end AlgebraicGeometry.Space
+end Stacks

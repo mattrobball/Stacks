@@ -80,10 +80,10 @@ universe u
 /-- The codimension of the closure of a point of `Spec R` is the height of the corresponding
 prime ideal: zero loci of primes are the irreducible closed subsets of `Spec R`, and the
 correspondence reverses inclusions, so coheight on one side is height on the other. -/
-theorem PrimeSpectrum.codimension_closureSingleton {R : Type*} [CommRing R] (p : PrimeSpectrum R) :
-    codimension (IrreducibleCloseds.closureSingleton p) = p.asIdeal.height := by
-  rw [PrimeSpectrum.height_eq_orderHeight, codimension_eq_coheight, ← Order.height_toDual]
-  have key : OrderDual.toDual (IrreducibleCloseds.closureSingleton p)
+theorem _root_.Stacks.PrimeSpectrum.codimension_closureSingleton {R : Type*} [CommRing R] (p : PrimeSpectrum R) :
+    Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p) = p.asIdeal.height := by
+  rw [PrimeSpectrum.height_eq_orderHeight, Stacks.codimension_eq_coheight, ← Order.height_toDual]
+  have key : OrderDual.toDual (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p)
       = PrimeSpectrum.pointsEquivIrreducibleCloseds R p := rfl
   rw [key, Order.height_orderIso]
 
@@ -92,24 +92,24 @@ attribute [local instance] specializationOrder in
 space the irreducible closed subsets are the closures of points, and an open embedding is an
 isomorphism onto its image for the specialization order. -/
 @[ega "0 14.2.3" "special case"]
-theorem Topology.IsOpenEmbedding.codimension_closureSingleton {X Y : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.Topology.IsOpenEmbedding.codimension_closureSingleton {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [QuasiSober X] [T0Space X] [QuasiSober Y] [T0Space Y] {f : X → Y}
     (hf : Topology.IsOpenEmbedding f) (x : X) :
-    codimension (IrreducibleCloseds.closureSingleton (f x))
-      = codimension (IrreducibleCloseds.closureSingleton x) := by
-  have hY : IrreducibleCloseds.closureSingleton (f x)
+    Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (f x))
+      = Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
+  have hY : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (f x)
       = irreducibleSetEquivPoints.symm (f x) := rfl
-  have hX : IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x := rfl
-  rw [codimension_eq_coheight, codimension_eq_coheight, hX, hY, Order.coheight_orderIso,
+  have hX : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x := rfl
+  rw [Stacks.codimension_eq_coheight, Stacks.codimension_eq_coheight, hX, hY, Order.coheight_orderIso,
     Order.coheight_orderIso, hf.coheight_eq f]
 
 /-- The codimension of the closure of a point of a scheme, read off in an affine chart: for an
 open immersion `j : Spec R ⟶ X`, the closure of `j p` has codimension the height of `p`. -/
-theorem AlgebraicGeometry.codimension_closureSingleton_base {X : Scheme.{u}} {R : CommRingCat.{u}}
-    (j : Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (p : PrimeSpectrum R) :
-    codimension (IrreducibleCloseds.closureSingleton (j.base p)) = p.asIdeal.height := by
-  rw [j.isOpenEmbedding.codimension_closureSingleton p]
-  exact PrimeSpectrum.codimension_closureSingleton p
+theorem _root_.Stacks.AlgebraicGeometry.codimension_closureSingleton_base {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (j : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (p : PrimeSpectrum R) :
+    Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (j.base p)) = p.asIdeal.height := by
+  rw [(Stacks.Topology.IsOpenEmbedding.codimension_closureSingleton j.isOpenEmbedding p)]
+  exact Stacks.PrimeSpectrum.codimension_closureSingleton p
 
 namespace Stacks.RingTheory.PrincipalCodimOne
 
@@ -136,12 +136,12 @@ universe w
 
 /-- If the graded ring `S` is a Noetherian unique factorization domain, the ideal of a closed
 subscheme of `Proj S` is principal as soon as all of its associated primes have height one. -/
-theorem idealOfClosedSubscheme_isPrincipal_of_height_eq_one {S : Type u} {σ : Type w} [CommRing S]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme_isPrincipal_of_height_eq_one {S : Type u} {σ : Type w} [CommRing S]
     [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S] [SetLike σ S]
     [AddSubgroupClass σ S] (𝒮 : ℕ → σ) [GradedRing 𝒮] {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
     [IsClosedImmersion i]
-    (h : ∀ p ∈ Submodule.associatedPrimes (idealOfClosedSubscheme 𝒮 i), p.height = 1) :
-    (idealOfClosedSubscheme 𝒮 i).IsPrincipal :=
+    (h : ∀ p ∈ Submodule.associatedPrimes (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i), p.height = 1) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i).IsPrincipal :=
   Stacks.RingTheory.PrincipalCodimOne.isPrincipal_of_forall_associatedPrimes_height_eq_one h
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -153,15 +153,15 @@ homogeneous ideal of `Z` has height one, that ideal is principal.
 The hypotheses of the source — `Z` has no embedded points and every irreducible component of `Z`
 has codimension one in `P^n_R` — are exactly what produces the height-one condition, but that
 implication is not proved here; see the module docstring. -/
-theorem projectiveSpace_idealOfClosedSubscheme_isPrincipal (R : Type u) [CommRing R] [IsDomain R]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_idealOfClosedSubscheme_isPrincipal (R : Type u) [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [UniqueFactorizationMonoid R] (n : ℕ) {Z : Scheme.{u}}
     (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) [IsClosedImmersion i]
     (h : ∀ p ∈ Submodule.associatedPrimes
-        (idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i),
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i),
       p.height = 1) :
-    (idealOfClosedSubscheme
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i).IsPrincipal :=
-  idealOfClosedSubscheme_isPrincipal_of_height_eq_one _ i h
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme_isPrincipal_of_height_eq_one _ i h
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

@@ -89,7 +89,7 @@ re-declared here.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImagePresheaf
 open scoped ZeroObject
 
@@ -190,7 +190,7 @@ presheaf `V ↦ H ⁿ(f⁻¹(V), F)`, a presheaf vanishing on a basis has zero s
 theorem isZero_rightDerivedPlus_pushforward_of_isZero_hgroup_preimage (F : X.Modules) (n : ℕ)
     {B : Set S.Opens} (hB : Opens.IsBasis B)
     (hvan : ∀ V ∈ B, IsZero (Hgroup X.ringCatSheaf (f ⁻¹ᵁ V) n F)) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) := by
   set RS := structureSheafRing (Stacks.SchemeCohomology.ringedSpace S) with hRS
   set Q := ((cohFunctor.{u, u, u, u, u, u} (opensMap (Stacks.SchemeCohomology.hom f))
     (structureSheafRing (Stacks.SchemeCohomology.ringedSpace X)) RS
@@ -228,7 +228,7 @@ in positive degree; so
 `isZero_rightDerivedPlus_pushforward_of_isZero_hgroup_preimage` applies. -/
 theorem isZero_rightDerivedPlus_pushforward_nat [IsAffineHom f] (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) (hn : 0 < n) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) :=
   isZero_rightDerivedPlus_pushforward_of_isZero_hgroup_preimage f F n S.isBasis_affineOpens
     fun V hV ↦ Stacks.Cohomology.AffineOpen.isZero_hgroup_of_isAffineOpen X F (f ⁻¹ᵁ V)
       (hV.preimage f) n hn
@@ -238,7 +238,7 @@ quasi-coherent `𝒪_X`-module, then `R ⁱ f_* F = 0` for every `i > 0`. -/
 @[stacks 01XC]
 theorem isZero_rightDerivedPlus_pushforward [IsAffineHom f] (F : X.Modules)
     [F.IsQuasicoherent] (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩
   subst hn
   exact isZero_rightDerivedPlus_pushforward_nat f F n (by omega)
@@ -256,8 +256,8 @@ The pushforward is a right adjoint, hence left exact
 (`Stacks.SchemeCohomology.pushforward_preservesFiniteLimits`), so part (2) of
 [Stacks, Tag 015C] turns the vanishing of [Stacks, Tag 01XC] into right acyclicity. -/
 theorem rightAcyclic_pushforward [IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent] :
-    (Scheme.Modules.pushforward f).rightAcyclic F :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f) F) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
       (Scheme.Modules.pushforward f) F).2 inferInstance).2
     fun i hi ↦ isZero_rightDerivedPlus_pushforward f F i hi
 

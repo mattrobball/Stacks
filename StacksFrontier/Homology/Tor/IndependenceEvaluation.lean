@@ -41,6 +41,7 @@ is `RingHom.comap_ker` together with the equality of the two homomorphisms out o
 * [Stacks Project, Tag 08IQ](https://stacks.math.columbia.edu/tag/08IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -48,6 +49,7 @@ open scoped TensorProduct
 universe u
 
 namespace RingHom.Flat
+open scoped _root_.RingHom _root_.RingHom.Flat
 
 /-- **Changing the second factor of a tensor product along a ring equivalence.**  Let `e` be a
 ring equivalence `T ≃+* T'` of two `R₀`-algebras compatible with their structure maps and with
@@ -90,6 +92,7 @@ theorem tensorProduct_lift_congr_base {R₀ C₀ T T' C' : Type u}
 end RingHom.Flat
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- **The vanishing of Tor localized at the kernel of an evaluation in a field.**  Let `R₀ → R'`
 be flat, let `A₀`, `C₀` be `R₀`-algebras and `A'`, `C'` be `R'`-algebras receiving them over
@@ -158,3 +161,4 @@ theorem subsingleton_localizedModule_torObj_of_eval
 end RingTheory.TorIndependence
 
 end
+end Stacks

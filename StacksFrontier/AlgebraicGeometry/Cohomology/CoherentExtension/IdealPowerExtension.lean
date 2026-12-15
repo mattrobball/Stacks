@@ -50,9 +50,10 @@ opens of a cover of an arbitrary open.
 * [Stacks Project, Tag 0FD0](https://stacks.math.columbia.edu/tag/0FD0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Algebraization (mem_submodule_of_affine)
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerSmul
@@ -60,10 +61,11 @@ open Stacks.AlgebraicGeometry.IdealPowerSmul
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The ideal power of the complement changes nothing over the open -/
 
@@ -72,7 +74,7 @@ a module over `U`.** The ideal sheaf is the unit ideal on every affine open cont
 the sections of `ℐ ^ n ℱ` over an open contained in `U` are all of `ℱ`'s. -/
 theorem isIso_restrictFunctor_map_idealPowSmul_ι (U : X.Opens) (n : ℕ) (F : X.Modules)
     [F.IsQuasicoherent] :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (idealPowSmul (closedIdeal ⟨(U : Set X)ᶜ, isClosed_compl_iff.mpr U.is_open'⟩) n F).ι) :=
   isIso_restrictFunctor_map_submodule_ι _ U
     (idealPowSmul_obj_eq_top _ n F U (closedIdeal_compl_ideal_eq_top U))
@@ -107,32 +109,34 @@ let `ℐ` be the ideal sheaf of the reduced closed complement of `U`. Every morp
 `φ : ℱ|_U ⟶ 𝒢|_U` is the restriction of a morphism `ψ : ℐ ^ n ℱ ⟶ 𝒢` for some `n`, read through
 the inclusion `ℐ ^ n ℱ ⟶ ℱ` — which is invertible over `U` by
 `AlgebraicGeometry.isIso_restrictFunctor_map_idealPowSmul_ι`, so no information is lost. -/
-theorem exists_idealPowSmul_hom_restrict [IsNoetherian X] (F G : X.Modules)
-    [F.IsCoherent] [F.IsQuasicoherent] [G.IsQuasicoherent] (U : X.Opens)
+theorem exists_idealPowSmul_hom_restrict [AlgebraicGeometry.IsNoetherian X] (F G : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] [F.IsQuasicoherent] [G.IsQuasicoherent] (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
     ∃ (n : ℕ) (ψ : (idealPowSmul (closedIdeal ⟨(U : Set X)ᶜ,
         isClosed_compl_iff.mpr U.is_open'⟩) n F).toSheafOfModules ⟶ G),
-      (Scheme.Modules.restrictFunctor U.ι).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
           (idealPowSmul (closedIdeal ⟨(U : Set X)ᶜ,
             isClosed_compl_iff.mpr U.is_open'⟩) n F).ι ≫ φ =
-        (Scheme.Modules.restrictFunctor U.ι).map ψ := by
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ψ := by
   obtain ⟨F', hF'coh, i, hi, ψ', e, he₁, he₂⟩ :=
     exists_coherent_submodule_extension_of_isNoetherian F G U φ
   have := hF'coh
   have := hi
   set J : X.IdealSheafData := closedIdeal ⟨(U : Set X)ᶜ, isClosed_compl_iff.mpr U.is_open'⟩ with hJ
   -- the cokernel of `i` is coherent and supported in the complement of `U`
-  have hCcoh : (cokernel i).IsCoherent := CoherentAbelian.isCoherent_cokernel i
-  have hiso : IsIso ((Scheme.Modules.restrictFunctor U.ι).map i) := by
+  have hCcoh : Root.SheafOfModules.IsCoherent (cokernel i : X.Modules) :=
+    CoherentAbelian.isCoherent_cokernel i
+  have hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map i) := by
     rw [he₁]; infer_instance
   have hsupp : SheafOfModules.supp (cokernel i) ⊆ (J.support : Set X) := by
     intro x hx
-    rw [hJ, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [hJ, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     intro hxU
     exact Stacks.AlgebraicGeometry.ConfinedDevissage.notMem_supp_cokernel_of_isIso_restrict
       i U hiso x hxU hx
   -- so a power of the ideal sheaf annihilates it
-  obtain ⟨n, hn₀⟩ := (exists_idealPowerMultiple_eq_bot_iff_supp_subset (cokernel i) J).2 hsupp
+  obtain ⟨n, hn₀⟩ :=
+    (@exists_idealPowerMultiple_eq_bot_iff_supp_subset X inferInstance (cokernel i) hCcoh J).2 hsupp
   have hn := (idealPowerMultiple_eq_bot_iff J n (cokernel i)).1 hn₀
   -- hence the inclusion of `ℐ ^ n ℱ` dies in the cokernel and factors through `ℱ'`
   have hzero : (idealPowSmul J n F).ι ≫ (ShortComplex.cokernelSequence i).g = 0 :=
@@ -142,21 +146,22 @@ theorem exists_idealPowSmul_hom_restrict [IsNoetherian X] (F G : X.Modules)
   obtain ⟨γ, hγ⟩ := hex.lift' ((idealPowSmul J n F).ι) hzero
   have hγ' : γ ≫ i = (idealPowSmul J n F).ι := hγ
   refine ⟨n, γ ≫ ψ', ?_⟩
-  calc (Scheme.Modules.restrictFunctor U.ι).map (idealPowSmul J n F).ι ≫ φ
-      = (Scheme.Modules.restrictFunctor U.ι).map (γ ≫ i) ≫ φ := by rw [hγ']
-    _ = (Scheme.Modules.restrictFunctor U.ι).map γ ≫
-          ((Scheme.Modules.restrictFunctor U.ι).map i ≫ φ) :=
+  calc (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (idealPowSmul J n F).ι ≫ φ
+      = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (γ ≫ i) ≫ φ := by rw [hγ']
+    _ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map γ ≫
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map i ≫ φ) :=
         (congrArg (fun k => k ≫ φ)
-          (Functor.map_comp (Scheme.Modules.restrictFunctor U.ι) γ i)).trans
+          (Functor.map_comp (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) γ i)).trans
           (Category.assoc _ _ _)
-    _ = (Scheme.Modules.restrictFunctor U.ι).map γ ≫ (e.hom ≫ φ) :=
-        congrArg (fun k => (Scheme.Modules.restrictFunctor U.ι).map γ ≫ (k ≫ φ)) he₁
-    _ = (Scheme.Modules.restrictFunctor U.ι).map γ ≫
-          (Scheme.Modules.restrictFunctor U.ι).map ψ' :=
-        congrArg (fun k => (Scheme.Modules.restrictFunctor U.ι).map γ ≫ k) he₂
-    _ = (Scheme.Modules.restrictFunctor U.ι).map (γ ≫ ψ') :=
+    _ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map γ ≫ (e.hom ≫ φ) :=
+        congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map γ ≫ (k ≫ φ)) he₁
+    _ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map γ ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ψ' :=
+        congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map γ ≫ k) he₂
+    _ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (γ ≫ ψ') :=
         (Functor.map_comp _ _ _).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

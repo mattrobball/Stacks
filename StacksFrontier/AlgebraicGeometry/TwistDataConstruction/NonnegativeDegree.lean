@@ -138,7 +138,7 @@ public theorem trivializingFun_natCast (N : ℕ) {W : Opens (ProjectiveSpectrum.
       LocalizedModule.mk (f ^ N) (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
   LocalizedModule.mk_eq.mpr ⟨1, by simp⟩
 
-variable {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
+variable {α : ∀ n : ℤ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
 
 /-- **A family of twist endomorphisms fixing the global section of `f ^ N` is the identity on the
 sections of `𝒪(N)` over every open of `D₊(f)`**, for `f` homogeneous of degree one.
@@ -148,11 +148,11 @@ Tag 01MS trivializes `𝒪(N)` over `D₊(f)` by multiplication by the section w
 the family is `𝒪`-linear, being a family of morphisms of sheaves of modules. -/
 public theorem app_eq_self_of_le_basicOpen {m : ℤ} {N : ℕ}
     (hm : (N : ℤ) * ((1 : ℕ) : ℤ) = m) (hf : f ∈ 𝒜 1) (hfN : f ^ N ∈ 𝒜 N)
-    (hfix : (α (N : ℤ)).val.app (op ⊤) (degreeSection 𝒜 N ⟨f ^ N, hfN⟩) =
-      degreeSection 𝒜 N ⟨f ^ N, hfN⟩)
+    (hfix : (α (N : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨f ^ N, hfN⟩) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨f ^ N, hfN⟩)
     {W : Opens (ProjectiveSpectrum.top 𝒜)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
-    (t : (twistingSheaf 𝒜 m).val.obj (op W)) :
+    (t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op W)) :
     (α m).val.app (op W) t = t := by
   subst hm
   have hgen : (α ((N : ℤ) * ((1 : ℕ) : ℤ))).val.app (op W)
@@ -163,7 +163,7 @@ public theorem app_eq_self_of_le_basicOpen {m : ℤ} {N : ℕ}
   have hrs : r • trivializingSection 𝒜 hf (N : ℤ) hW = t := hr
   exact (congrArg ((α ((N : ℤ) * ((1 : ℕ) : ℤ))).val.app (op W)) hrs.symm).trans
     ((((α ((N : ℤ) * ((1 : ℕ) : ℤ))).val.app (op W)).hom.map_smul r _).trans
-      ((congrArg (fun z : (twistingSheaf 𝒜 ((N : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op W) => r • z)
+      ((congrArg (fun z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((N : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op W) => r • z)
         hgen).trans hrs))
 
 /-- **Rigidity in a nonnegative degree on sections, with no multiplicativity hypothesis.** If at
@@ -175,10 +175,10 @@ The element may be chosen anew at each point, which is what makes the hypothesis
 public theorem app_eq_self (N : ℕ)
     (hpt : ∀ x : ProjectiveSpectrum.top 𝒜, ∃ (g : R) (hg : g ∈ 𝒜 1),
       g ∉ x.asHomogeneousIdeal ∧
-      (α (N : ℤ)).val.app (op ⊤) (degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) =
-        degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩)
+      (α (N : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) =
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩)
     (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf 𝒜 (N : ℤ)).val.obj (op V)) :
+    (t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.obj (op V)) :
     (α (N : ℤ)).val.app (op V) t = t := by
   refine Subtype.ext (funext fun x => ?_)
   obtain ⟨g, hg, hnv, hfixg⟩ := hpt x.val
@@ -186,15 +186,15 @@ public theorem app_eq_self (N : ℕ)
   have hle : V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g ≤ V := inf_le_left
   have hlocal := app_eq_self_of_le_basicOpen (α := α) (by simp) hg (pow_mem_one 𝒜 hg N) hfixg
     (inf_le_right : V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 g)
-    ((twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t)
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t)
   calc ((α (N : ℤ)).val.app (op V) t).val x
-      = ((twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op
+      = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op
           ((α (N : ℤ)).val.app (op V) t)).val ⟨x.val, hmem⟩ := rfl
     _ = ((α (N : ℤ)).val.app (op (V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g))
-          ((twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t)).val ⟨x.val, hmem⟩ :=
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t)).val ⟨x.val, hmem⟩ :=
           TwistRigidity.twist_val_congr 𝒜
             (PresheafOfModules.naturality_apply (α (N : ℤ)).val (homOfLE hle).op t).symm _
-    _ = ((twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t).val ⟨x.val, hmem⟩ :=
+    _ = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE hle).op t).val ⟨x.val, hmem⟩ :=
           TwistRigidity.twist_val_congr 𝒜 hlocal _
     _ = t.val x := rfl
 
@@ -205,9 +205,9 @@ fixed. -/
 public theorem eq_id (N : ℕ)
     (hpt : ∀ x : ProjectiveSpectrum.top 𝒜, ∃ (g : R) (hg : g ∈ 𝒜 1),
       g ∉ x.asHomogeneousIdeal ∧
-      (α (N : ℤ)).val.app (op ⊤) (degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) =
-        degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) :
-    α (N : ℤ) = 𝟙 (twistingSheaf 𝒜 (N : ℤ)) :=
+      (α (N : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) =
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨g ^ N, pow_mem_one 𝒜 hg N⟩) :
+    α (N : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)) :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V =>
     ModuleCat.hom_ext (LinearMap.ext fun t => app_eq_self N hpt V.unop t))
 
@@ -228,7 +228,7 @@ public theorem eq_id_of_generates (N : ℕ) {ψ : ℬ →+*ᵍ 𝒜}
     (hdeg : ∀ x : ProjectiveSpectrum 𝒜, ∃ a : 𝒜 1, (a : R) ∉ x.asHomogeneousIdeal)
     (hgen : RelativeTwistRigidity.Generates ψ)
     (hfix : RelativeTwistRigidity.FixesResDegreeSections ψ α) :
-    α (N : ℤ) = 𝟙 (twistingSheaf 𝒜 (N : ℤ)) := by
+    α (N : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)) := by
   refine eq_id N fun x => ?_
   obtain ⟨a, ha⟩ := hdeg x
   obtain ⟨d, c, hnvd, heq⟩ := hgen 1 a x
@@ -254,11 +254,11 @@ fixes the global sections attached to the restrictions of the homogeneous elemen
 affine open is the identity in every degree coming from a natural number, provided the graded ring
 of sections over `U` has, at every point of its `Proj`, a nonvanishing element of degree one. -/
 public theorem eq_id_res (N : ℕ)
-    {α : ∀ n : ℤ, twistingSheaf (A.grading U) n ⟶ twistingSheaf (A.grading U) n}
+    {α : ∀ n : ℤ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n ⟶ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n}
     (hdeg : ∀ x : ProjectiveSpectrum (A.grading U),
       ∃ a : (A.grading U) 1, (a : A.sectionRing U) ∉ x.asHomogeneousIdeal)
     (hfix : RelativeTwistRigidity.FixesResDegreeSections (A.res h) α) :
-    α (N : ℤ) = 𝟙 (twistingSheaf (A.grading U) (N : ℤ)) :=
+    α (N : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (N : ℤ)) :=
   eq_id_of_generates N hdeg (RelativeTwistRigidity.generates_res A U V h hU hV) hfix
 
 end Nested
@@ -292,16 +292,16 @@ public theorem eq_id_res_legEndo (W U : S.Opens) (h : W ≤ U) (hW : IsAffineOpe
     [IsOpenImmersion p₁] [IsOpenImmersion p₂] [IsOpenImmersion p₃] (hp : p₁ ≫ p₂ = p₃)
     {M : ℤ → Y.Modules} {Q : ℤ → Z.Modules}
     (e₂ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₂).obj (M n) ≅ Q n)
-    (e₁ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₁).obj (Q n) ≅ twistingSheaf (A.grading W) n)
-    (e₃ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₃).obj (M n) ≅ twistingSheaf (A.grading W) n)
+    (e₁ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₁).obj (Q n) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
+    (e₃ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₃).obj (M n) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
     (hdeg : ∀ x : ProjectiveSpectrum (A.grading W),
       ∃ a : (A.grading W) 1, (a : A.sectionRing W) ∉ x.asHomogeneousIdeal)
     (hfix : ∀ (k : ℕ) (c : (A.grading U) k),
       (legEndo p₁ p₂ p₃ hp (e₂ (k : ℤ)) (e₁ (k : ℤ)) (e₃ (k : ℤ))).val.app (op ⊤)
-          (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) =
-        degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) =
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :
     legEndo p₁ p₂ p₃ hp (e₂ (N : ℤ)) (e₁ (N : ℤ)) (e₃ (N : ℤ)) =
-      𝟙 (twistingSheaf (A.grading W) (N : ℤ)) :=
+      𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (N : ℤ)) :=
   eq_id_res A W U h hW hU N
     (α := fun n => legEndo p₁ p₂ p₃ hp (e₂ n) (e₁ n) (e₃ n)) hdeg hfix
 
@@ -319,7 +319,7 @@ public theorem legEndoChart_eq_id (W W' U : S.Opens) (hWW' : W ≤ W') (hW'U : W
         (restrictTwistIso A W' U hW'U hW' hU (N : ℤ))
         (restrictTwistIso A W W' hWW' hW hW' (N : ℤ))
         (restrictTwistIso A W U hWU hW hU (N : ℤ)) =
-      𝟙 (twistingSheaf (A.grading W) (N : ℤ)) :=
+      𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (N : ℤ)) :=
   eq_id_res_legEndo A W U hWU hW hU N (projInclusionMap A W W' hWW' hW hW')
     (projInclusionMap A W' U hW'U hW' hU) (projInclusionMap A W U hWU hW hU)
     (RelativeProjTwistGlue.projInclusionMap_comp A W W' U hWW' hW'U hW hW' hU)
@@ -389,7 +389,7 @@ public def gluedTwistNatCast (N : ℕ) : (relativeProj A).scheme.Modules :=
 along the chart to the absolute twist `𝒪(N)` of `Proj Γ(U, A)`. -/
 public def gluedTwistNatCastChartIso (N : ℕ) (U : S.Opens) (hU : IsAffineOpen U) :
     Scheme.Modules.restrict (gluedTwistNatCast A hgen N) ((relativeProj A).chart U hU) ≅
-      twistingSheaf (A.grading U) (N : ℤ) :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (N : ℤ) :=
   gluedChartIso A (N : ℤ) (isNestedCocycle_natCast_of_adjoin A hgen N) U hU
 
 /-- **`𝒪(N)` is an invertible `𝒪`-module** for every natural number `N`: it is the absolute
@@ -406,7 +406,7 @@ relative projective spectrum which restricts on every affine chart to the absolu
 chart carries is quasi-coherent. -/
 public theorem isQuasicoherent_of_chartIso (M : (relativeProj A).scheme.Modules) (n : ℤ)
     (e : ∀ (U : S.Opens) (hU : IsAffineOpen U),
-      Scheme.Modules.restrict M ((relativeProj A).chart U hU) ≅ twistingSheaf (A.grading U) n) :
+      Scheme.Modules.restrict M ((relativeProj A).chart U hU) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :
     M.IsQuasicoherent := by
   refine Stacks.Modules.isQuasicoherent_of_restrict M
     (fun U : S.affineOpens => (relativeProj A).toBase ⁻¹ᵁ (U.val : S.Opens))
@@ -416,7 +416,7 @@ public theorem isQuasicoherent_of_chartIso (M : (relativeProj A).scheme.Modules)
     RelativeProjTwistGlue.isOpenImmersion_chart (relativeProj A) U hU
   have hqc := Stacks.Descent.isQuasicoherent_of_iso
     (X := AlgebraicGeometry.Proj (A.grading U)) (e U hU).symm
-    (inferInstance : (twistingSheaf (A.grading U) n).IsQuasicoherent)
+    (inferInstance : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).IsQuasicoherent)
   have hqc' : (Scheme.Modules.restrict (Scheme.Modules.restrict M
       ((relativeProj A).chart U hU)) (chartIsoPreimage (A := A) U hU).hom).IsQuasicoherent :=
     inferInstance

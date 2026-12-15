@@ -145,8 +145,8 @@ immediate specializations. This is the index set of
 `x`. -/
 def PointClosureIntermediatePoint (x : X) {y : X} (hy : y ∈ closure ({x} : Set X)) : Type u :=
   {z : (integralComponentAt x).subscheme //
-    IsImmediateSpecialization (genericPoint (integralComponentAt x).subscheme) z ∧
-    IsImmediateSpecialization z (pointClosurePoint x hy)}
+    TopologicalSpace.IsImmediateSpecialization (genericPoint (integralComponentAt x).subscheme) z ∧
+    TopologicalSpace.IsImmediateSpecialization z (pointClosurePoint x hy)}
 
 /-- An intermediate point of `closure {x}`, read as a point of `X`. -/
 def intermediatePointValue {x : X} {y : X} (hy : y ∈ closure ({x} : Set X))

@@ -113,7 +113,7 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small étale half of [Stacks Project, Tag 0GN7] in hom-set form.**  For an arbitrary
 `𝒪_S`-module `M` and a *quasi-coherent* `𝒪_S`-module `N`, the map `β ↦ βᵃ` from `M ⟶ N` to
@@ -122,17 +122,17 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 This is `CategoryTheory.Adjunction.bijective_map_of_isIso_unit_app` at the associated-module
 adjunction, whose hypothesis is invertibility of the unit at the target only; that is
 `AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent`, which carries nothing. -/
-theorem bijective_associatedModule_map_of_isQuasicoherent
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_associatedModule_map_of_isQuasicoherent
     (M N : S.Modules) [N.IsQuasicoherent] :
-    Function.Bijective (fun β : M ⟶ N => (associatedModule B S hS).map β) :=
-  (associatedModuleAdjunction B S hS).bijective_map_of_isIso_unit_app M
-    (unitIsoOnQuasicoherent B S hS ⟨N, inferInstance⟩)
+    Function.Bijective (fun β : M ⟶ N => (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).map β) :=
+  (Stacks.CategoryTheory.Adjunction.bijective_map_of_isIso_unit_app (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS) M
+    (Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B S hS ⟨N, inferInstance⟩))
 
 end AlgebraicGeometry.SmallEtale
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X : Scheme.{u}} [IsAffine X]
 
@@ -167,7 +167,7 @@ end Stacks.AlgebraicGeometry.ModuleLimits
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **`M ↦ Mᵃ` on the small étale site of a represented algebraic space is bijective on
 morphisms into a quasi-coherent module.**  For an object `U` of the big fppf site over `S`, an
@@ -182,28 +182,28 @@ on these hom-sets by
 `AlgebraicGeometry.SmallEtale.bijective_associatedModule_map_of_isQuasicoherent`, the small
 étale half of [Stacks Project, Tag 0GN7]; the second is the functor of an equivalence of module
 categories, hence fully faithful. -/
-theorem bijective_representedAssociatedModule_map (U : BigFppfOver B S hS)
-    (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M N : ((BigFppfOver.toScheme B S hS).obj U).Modules) [N.IsQuasicoherent] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj U))
+    (M N : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules) [N.IsQuasicoherent] :
     Function.Bijective (fun β : M ⟶ N =>
-      (representedAssociatedModule B S hS U hF).map β) := by
-  have : (representedModulePushforward B S hS U).Full :=
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).map β) := by
+  have : (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U).Full :=
     Equivalence.full_functor (Stacks.SheafOfModules.reindexEquivalence
-      (J' := SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
+      (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property))
   have h₂ : Function.Bijective
-      (fun γ : (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M ⟶
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N =>
-        (representedModulePushforward B S hS U).map γ) :=
-    ⟨fun _ _ h => (representedModulePushforward B S hS U).map_injective h,
-      fun k => ⟨(representedModulePushforward B S hS U).preimage k, Functor.map_preimage _ _⟩⟩
+      (fun γ : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M ⟶
+          (Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N =>
+        (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U).map γ) :=
+    ⟨fun _ _ h => (Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U).map_injective h,
+      fun k => ⟨(Stacks.AlgebraicGeometry.Space.representedModulePushforward B S hS U).preimage k, Functor.map_preimage _ _⟩⟩
   exact h₂.comp
-    (_root_.AlgebraicGeometry.SmallEtale.bijective_associatedModule_map_of_isQuasicoherent
-      (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M N)
+    (Stacks.AlgebraicGeometry.SmallEtale.bijective_associatedModule_map_of_isQuasicoherent
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property M N)
 
 /-- **The acting group of a chart presentation, as the morphisms of associated modules on the
 small étale site of the chart.**  For an object `U` of the big fppf site whose underlying scheme
@@ -215,18 +215,18 @@ This is the shape `AlgebraicGeometry.Space.ChartLiftPresentation.ActionSection` 
 the two bijections above composed: `β ↦ βᵃ` by
 `AlgebraicGeometry.Space.bijective_representedAssociatedModule_map` and `χ ↦ χ|_⊤` by
 `Stacks.AlgebraicGeometry.ModuleLimits.bijective_appTopₗ`, both with domain `M ⟶ N`. -/
-def representedAssociatedModuleHomEquivLinearMap (U : BigFppfOver B S hS)
-    (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    (M N : ((BigFppfOver.toScheme B S hS).obj U).Modules)
+def _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj U))
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    (M N : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    ((representedAssociatedModule B S hS U hF).obj M ⟶
-        (representedAssociatedModule B S hS U hF).obj N) ≃
-      (↑Γ(M, (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)) →ₗ[
-          Γ((BigFppfOver.toScheme B S hS).obj U,
-            (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens))]
-        ↑Γ(N, (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens))) :=
-  (Equiv.ofBijective _ (bijective_representedAssociatedModule_map B S hS U hF M N)).symm.trans
+    ((Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj M ⟶
+        (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj N) ≃
+      (↑Γ(M, (⊤ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens)) →ₗ[
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U,
+            (⊤ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens))]
+        ↑Γ(N, (⊤ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens))) :=
+  (Equiv.ofBijective _ (Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map B S hS U hF M N)).symm.trans
     (Equiv.ofBijective _ Stacks.AlgebraicGeometry.ModuleLimits.bijective_appTopₗ)
 
 end AlgebraicGeometry.Space

@@ -37,7 +37,7 @@ restriction `Pic(Ȳ) → Pic(Y)`.
 
 /-- **The fibre bound.** If any two elements of `E` with the same image under `h` differ by an
 element of `F`, then `#E ≤ #h(E) · #F`. -/
-theorem Set.encard_le_mul_of_sub_mem {A P : Type*} [AddGroup A] {E F : Set A} (h : A → P)
+theorem _root_.Stacks.Set.encard_le_mul_of_sub_mem {A P : Type*} [AddGroup A] {E F : Set A} (h : A → P)
     (hEF : ∀ a₁ ∈ E, ∀ a₂ ∈ E, h a₁ = h a₂ → a₁ - a₂ ∈ F) :
     E.encard ≤ (h '' E).encard * F.encard := by
   classical

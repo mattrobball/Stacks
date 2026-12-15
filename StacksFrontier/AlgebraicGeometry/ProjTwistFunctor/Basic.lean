@@ -114,19 +114,19 @@ with the identity of the `d`-th twisting sheaf. -/
 noncomputable def twistFunctor (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℤ) :
     SheafOfModules.{u} (projRingSheaf 𝒜) ⥤ SheafOfModules.{u} (projRingSheaf 𝒜) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).flip.obj (twistingSheaf 𝒜 d)
+    (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).flip.obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)
 
 /-- The twist functor does on objects exactly what the twist does. -/
 theorem twistFunctor_obj (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℤ)
     (F : SheafOfModules.{u} (projRingSheaf 𝒜)) :
-    (twistFunctor 𝒜 d).obj F = twistSheafOfModules 𝒜 F d := rfl
+    (twistFunctor 𝒜 d).obj F = ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d := rfl
 
 /-- The twist is an additive functor. -/
 instance additive_twistFunctor (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℤ) :
     (twistFunctor 𝒜 d).Additive :=
   Stacks.ProjTwistFunctor.additive_tensorRightFunctor
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj (projRingSheaf 𝒜).property
-    (twistingSheaf 𝒜 d)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)
 
 /-- The twist preserves zero morphisms. This is what makes
 `CategoryTheory.ShortComplex.map` applicable to the twist functor, and hence what makes the
@@ -140,7 +140,7 @@ theorem preservesFiniteColimits_twistFunctor (𝒜 : ℕ → σ) [GradedRing �
     PreservesFiniteColimits (twistFunctor 𝒜 d) :=
   Stacks.ProjTwistFunctor.preservesFiniteColimits_tensorRightFunctor
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜) (projRingSheaf 𝒜).property
-    (twistingSheaf 𝒜 d)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)
 
 /-- The twist of a short exact sequence is exact and its second map is an epimorphism, with no
 hypothesis on `𝒜` or `d`: all that short exactness additionally asks is that the first map stay
@@ -150,7 +150,7 @@ theorem exact_map_and_epi_of_shortExact (𝒜 : ℕ → σ) [GradedRing 𝒜] (d
     (T.map (twistFunctor 𝒜 d)).Exact ∧ Epi ((twistFunctor 𝒜 d).map T.g) :=
   Stacks.ProjTwistFunctor.exact_map_and_epi_of_shortExact
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜) (projRingSheaf 𝒜).property
-    (twistingSheaf 𝒜 d) hT
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) hT
 
 /-- **The twist by a flat twisting sheaf is exact.** Right exactness is unconditional, so the
 only hypothesis is that the twist preserves monomorphisms. -/
@@ -161,10 +161,10 @@ theorem shortExact_map_twistFunctor_of_preservesMonomorphisms
   let : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj, Presheaf.isSheaf_of_isSheaf_comp _ _
         (forget₂ CommRingCat RingCat) (projRingSheaf 𝒜).property⟩).flip.obj
-          (twistingSheaf 𝒜 d)).PreservesMonomorphisms := h
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)).PreservesMonomorphisms := h
   exact Stacks.ProjTwistFunctor.shortExact_map_tensorRightFunctor_of_preservesMonomorphisms
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜) (projRingSheaf 𝒜).property
-    (twistingSheaf 𝒜 d) hT
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) hT
 
 /-- **The twist by an invertible twisting sheaf is exact**, from the twist being an
 equivalence. -/
@@ -179,11 +179,11 @@ theorem shortExact_map_twistFunctor (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : �
 theorem isEquivalence_twistFunctor
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℤ)
     [Stacks.SheafOfModules.IsInvertible (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj
-      (projRingSheaf 𝒜).property (twistingSheaf 𝒜 d)] :
+      (projRingSheaf 𝒜).property (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)] :
     (twistFunctor 𝒜 d).IsEquivalence :=
   Stacks.ProjTwistFunctor.isEquivalence_tensorRightFunctor_of_isInvertible
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj (projRingSheaf 𝒜).property
-    (twistingSheaf 𝒜 d)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)
 
 end Stacks.AlgebraicGeometry.ProjTwistFunctor
 

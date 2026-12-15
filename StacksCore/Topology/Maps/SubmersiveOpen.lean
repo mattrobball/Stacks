@@ -27,6 +27,7 @@ topology, so closedness, openness and local closedness of a subset `T ⊆ Y` can
 
 @[expose] public section
 
+namespace Stacks
 open Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -47,3 +48,4 @@ theorem Topology.IsCoinducing.isLocallyClosed_iff_preimage
 
 add_to_stacks 02YB "submersive" IsOpenMap.isQuotientMap
 add_to_sga "1 IX 2.2" "a) surjective open case" IsOpenMap.isQuotientMap
+end Stacks

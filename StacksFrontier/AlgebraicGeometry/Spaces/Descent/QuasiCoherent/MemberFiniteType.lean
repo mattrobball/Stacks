@@ -30,15 +30,17 @@ chart of `X` across the slice equivalence
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SheafOfModules.FiniteTypeTransport
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SheafOfModules.FiniteTypeTransport
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Finitely many global generators pass from an étale pullback to the composite chart.** If
@@ -50,8 +52,8 @@ at `V`, along which finite global generation is transported by
 theorem hasFiniteGlobalGenerators_over_postcomp (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
-    (h : (((etaleModulePullback B S hS f hf).obj M).over V).HasFiniteGlobalGenerators) :
-    (M.over ((ringedSitePostcomp B S hS f hf).obj V)).HasFiniteGlobalGenerators := by
+    (h : (SheafOfModules.HasFiniteGlobalGenerators (((etaleModulePullback B S hS f hf).obj M).over V))) :
+    (SheafOfModules.HasFiniteGlobalGenerators (M.over ((ringedSitePostcomp B S hS f hf).obj V))) := by
   let E : Over V ≌ Over ((ringedSitePostcomp B S hS f hf).obj V) :=
     SmallEtale.postcompOverEquivalence B S hS f hf V
   have hc1 : E.functor.IsContinuous ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
@@ -96,7 +98,7 @@ theorem hasFiniteGlobalGenerators_over_postcomp (f : Y ⟶ X) (hf : IsEtale B S 
       ((etaleModulePullback B S hS f hf).obj M).over V :=
     (SheafOfModules.fullyFaithfulForget _).preimageIso
       (PresheafOfModules.isoMk (fun _ => Iso.refl _) (by intro A A' a; ext x; rfl))
-  have h₀ : (F₀.obj (M.over ((ringedSitePostcomp B S hS f hf).obj V))).HasFiniteGlobalGenerators :=
+  have h₀ : (SheafOfModules.HasFiniteGlobalGenerators (F₀.obj (M.over ((ringedSitePostcomp B S hS f hf).obj V)))) :=
     hasFiniteGlobalGenerators_of_iso key.symm h
   have h' := hasFiniteGlobalGenerators_of_functor (F₀ := G₀) (F := G) _
     (Stacks.SheafOfModules.pushforwardUliftIso.{u + 1, u, u, u, u + 1} ψ
@@ -121,11 +123,11 @@ which `AlgebraicGeometry.Space.hasFiniteGlobalGenerators_over_postcomp` carries 
 composite charts of `X`. -/
 theorem isFiniteTypeOnSite_of_forall_etaleModulePullback
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (h : ∀ i, ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M).IsFiniteTypeOnSite) :
-    M.IsFiniteTypeOnSite := by
+    (h : ∀ i, (SheafOfModules.IsFiniteTypeOnSite ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M))) :
+    (SheafOfModules.IsFiniteTypeOnSite M) := by
   have hT : ∀ W : (smallEtaleRingedSite B S hS X.obj X.property).C,
       Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-        (M.over Z).HasFiniteGlobalGenerators} => z.val) W ∈
+        (SheafOfModules.HasFiniteGlobalGenerators (M.over Z))} => z.val) W ∈
         (smallEtaleRingedSite B S hS X.obj X.property).J W := by
     intro W
     refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive
@@ -140,7 +142,7 @@ theorem isFiniteTypeOnSite_of_forall_etaleModulePullback
     have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS (f p.1) (hf p.1))
         (Sieve.ofArrows W₁ g₁) ≤
         Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-          (M.over Z).HasFiniteGlobalGenerators} => z.val)
+          (SheafOfModules.HasFiniteGlobalGenerators (M.over Z))} => z.val)
           ((ringedSitePostcomp B S hS (f p.1) (hf p.1)).obj
             ((SmallEtale.postcompOverInverse B S hS (f p.1) (hf p.1) p.2).obj
               (Over.mk a)).left) := by
@@ -155,7 +157,7 @@ theorem isFiniteTypeOnSite_of_forall_etaleModulePullback
           (Over.mk a))).inv hobj
     exact (smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering (fun _ _ hb => hb) hα
   refine ⟨fun W => ⟨{q : (Σ Z : (smallEtaleRingedSite B S hS X.obj X.property).C, Z ⟶ W) //
-      (M.over q.1).HasFiniteGlobalGenerators}, fun q => q.val.1, fun q => q.val.2, ?_,
+      (SheafOfModules.HasFiniteGlobalGenerators (M.over q.1))}, fun q => q.val.1, fun q => q.val.2, ?_,
       fun q => q.property⟩⟩
   refine (smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering ?_ (hT W)
   intro Z g hg
@@ -168,3 +170,4 @@ end QuasiCoherentDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

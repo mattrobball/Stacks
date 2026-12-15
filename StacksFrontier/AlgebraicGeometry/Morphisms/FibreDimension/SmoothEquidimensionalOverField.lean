@@ -24,36 +24,39 @@ dimension `d`, the dimension of the fibre through every point being `d`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme over a field, equidimensional of dimension `d`, is of relative dimension `d`.**
 The unique fibre of the structure morphism is homeomorphic to the scheme itself, so both clauses
 of `AlgebraicGeometry.RelativeDimension` transport from the scheme to the fibre. -/
-theorem relativeDimension_of_equidimensional (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hequi : Equidimensional X) (d : ℕ)
+theorem relativeDimension_of_equidimensional (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hequi : TopologicalSpace.Equidimensional X) (d : ℕ)
     (hdim : topologicalKrullDim X = d) : RelativeDimension f d := by
-  have : Subsingleton (Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+  have : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
   intro s _
   have hpre : f.base ⁻¹' {s} = (Set.univ : Set X) := by
     ext y
     simp [Subsingleton.elim (f.base y) s]
   let e : f.fiber s ≃ₜ X :=
     (f.fiberHomeo s).trans ((Homeomorph.setCongr hpre).trans (Homeomorph.Set.univ X))
-  exact ⟨Equidimensional.of_homeomorph e hequi,
+  exact ⟨TopologicalSpace.Equidimensional.of_homeomorph e hequi,
     (IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph).trans hdim⟩
 
 /-- **A smooth scheme over a field which is equidimensional of dimension `d` is smooth of
 relative dimension `d`.** -/
-theorem smoothOfRelativeDimension_of_equidimensional (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] (hequi : Equidimensional X) (d : ℕ)
-    (hdim : topologicalKrullDim X = d) : SmoothOfRelativeDimension d f :=
+theorem smoothOfRelativeDimension_of_equidimensional (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] (hequi : TopologicalSpace.Equidimensional X) (d : ℕ)
+    (hdim : topologicalKrullDim X = d) : AlgebraicGeometry.SmoothOfRelativeDimension d f :=
   Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f d fun x =>
     topologicalKrullDimAt_fiber_eq_of_relativeDimension f ⊤ d
       (RelativeDimension.comp_isOpenImmersion (⊤ : X.Opens).ι f
         (relativeDimension_of_equidimensional k f hequi d hdim)) x trivial
 
 end AlgebraicGeometry
+end Stacks

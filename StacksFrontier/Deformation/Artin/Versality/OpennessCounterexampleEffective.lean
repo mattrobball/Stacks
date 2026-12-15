@@ -31,9 +31,10 @@ rings to formal objects of `𝒳`, is an equivalence. This file proves it.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -41,22 +42,22 @@ universe u v w
 
 section Full
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- Two morphisms of formal objects agree as soon as the first is compatible, on every
 infinitesimal thickening, with the base map of the second. -/
 private theorem FormalObject.Hom.ext_of_baseMap [p.Faithful] {X Y : FormalObject B S hS p}
     {Ψ Φ : X ⟶ Y}
-    (h : ∀ n, (BigFppfOver.toScheme B S hS).map
+    (h : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (X.level_eq n).symm ≫ p.map (Ψ.app n) ≫ eqToHom (Y.level_eq n)) ≫
-        adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
-      adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫ Φ.baseMap) : Ψ = Φ := by
+        AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
+      AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫ Φ.baseMap) : Ψ = Φ := by
   refine FormalObject.Hom.ext fun n => p.map_injective ?_
   have hlevel : eqToHom (X.level_eq n).symm ≫ p.map (Ψ.app n) ≫ eqToHom (Y.level_eq n) =
       eqToHom (X.level_eq n).symm ≫ p.map (Φ.app n) ≫ eqToHom (Y.level_eq n) :=
-    (BigFppfOver.toScheme B S hS).map_injective <|
-      (cancel_mono (adicThickeningι Y.base.R (maximalIdeal Y.base.R) n)).mp
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective <|
+      (cancel_mono (AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n)).mp
         ((h n).trans (Φ.baseMap_spec.2 n).symm)
   simpa only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
     Category.id_comp, Category.comp_id] using
@@ -69,7 +70,7 @@ private theorem exists_baseOver_hom_toScheme_map_eq_baseMap {X Y : FormalObject 
     (hy : Y.base = chosenBase B S hS p y) :
     ∃ ab : baseOver B S hS (chosenBase B S hS p x) (chosenContains B S hS p x) ⟶
       baseOver B S hS (chosenBase B S hS p y) (chosenContains B S hS p y),
-      (BigFppfOver.toScheme B S hS).map ab =
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab =
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hx).symm ≫ Φ.baseMap ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hy) := by
   have hαS :
@@ -91,26 +92,26 @@ private theorem toScheme_map_app_comp_adicThickeningι
     (r : ∀ (x : CompleteLocalObjects B S hS p) (n : ℕ), (G.obj x).level n ⟶ x.obj.obj)
     (hb : ∀ x, (G.obj x).base = chosenBase B S hS p x.obj)
     (hι : ∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)))
     {x y : CompleteLocalObjects B S hS p} (Φ : G.obj x ⟶ G.obj y) (f : x ⟶ y)
     (ab : baseOver B S hS (chosenBase B S hS p x.obj) (chosenContains B S hS p x.obj) ⟶
       baseOver B S hS (chosenBase B S hS p y.obj) (chosenContains B S hS p y.obj))
-    (hab : (BigFppfOver.toScheme B S hS).map ab =
+    (hab : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab =
       eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)).symm ≫ Φ.baseMap ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb y)))
     (hf : p.map f.hom.hom = eqToHom (chosenBase_eq B S hS p x.obj) ≫ ab ≫
       eqToHom (chosenBase_eq B S hS p y.obj).symm)
     (n : ℕ) (hnat : (G.map f).app n ≫ r y n = r x n ≫ f.hom.hom) :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫ p.map ((G.map f).app n) ≫
           eqToHom ((G.obj y).level_eq n)) ≫
-        adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
-      adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap := by
+        AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
+      AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap := by
   have h := congrArg p.map hnat
   rw [Functor.map_comp, Functor.map_comp, hf] at h
   have hstep :
@@ -125,21 +126,21 @@ private theorem toScheme_map_app_comp_adicThickeningι
     simp only [eqToHom_trans, eqToHom_refl, Category.comp_id]
   refine (cancel_mono (eqToHom
     (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb y)))).mp ?_
-  have h' : (BigFppfOver.toScheme B S hS).map
+  have h' : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫ p.map ((G.map f).app n) ≫
           eqToHom ((G.obj y).level_eq n)) ≫
-        (BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj y).level_eq n).symm ≫ p.map (r y n) ≫
             eqToHom (chosenBase_eq B S hS p y.obj)) =
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) ≫
-        (BigFppfOver.toScheme B S hS).map ab := by
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab := by
     rw [← Functor.map_comp, ← Functor.map_comp, hstep]
   rw [hι x n, hι y n, hab] at h'
   refine (Category.assoc _ _ _).trans (h'.trans ?_)
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine Eq.trans (congrArg (fun z => adicThickeningι (G.obj x).base.R
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.adicThickeningι (G.obj x).base.R
     (maximalIdeal (G.obj x).base.R) n ≫ z)
     ((eqToIso (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x))).hom_inv_id_assoc _)) ?_
   exact (Category.assoc _ _ _).symm
@@ -155,17 +156,17 @@ public theorem full_of_isApproximationFunctor_of_full [p.Full] [p.Faithful]
   obtain ⟨ab, hab⟩ := exists_baseOver_hom_toScheme_map_eq_baseMap p Φ (hb x) (hb y)
   have hΦcp : Φ.baseMap (closedPoint (G.obj x).base.R) =
       closedPoint (G.obj y).base.R := by
-    have hpt : adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) 0
-          ((BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq 0).symm ≫
+    have hpt : AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) 0
+          ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq 0).symm ≫
             p.map (Φ.app 0) ≫ eqToHom ((G.obj y).level_eq 0))
             (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1)))) =
-        Φ.baseMap (adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) 0
+        Φ.baseMap (AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) 0
           (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1)))) :=
-      congrArg (fun e : adicThickening (G.obj x).base.R
+      congrArg (fun e : AlgebraicGeometry.adicThickening (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) 0 ⟶ Spec (.of (G.obj y).base.R) =>
         e (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1))))
         (Φ.baseMap_spec.2 0)
-    have hz : (BigFppfOver.toScheme B S hS).map
+    have hz : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq 0).symm ≫ p.map (Φ.app 0) ≫
           eqToHom ((G.obj y).level_eq 0))
         (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1))) =
@@ -177,8 +178,8 @@ public theorem full_of_isApproximationFunctor_of_full [p.Full] [p.Faithful]
       eqToHom (chosenBase_eq B S hS p x.obj) ≫ ab ≫
         eqToHom (chosenBase_eq B S hS p y.obj).symm :=
     ⟨ObjectProperty.homMk (p.preimage _), p.map_preimage _⟩
-  have hbm : baseMap B S hS p fm = (BigFppfOver.toScheme B S hS).map ab := by
-    change (BigFppfOver.toScheme B S hS).map
+  have hbm : baseMap B S hS p fm = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab := by
+    change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS p x.obj).symm ≫ p.map fm.hom ≫
         eqToHom (chosenBase_eq B S hS p y.obj)) = _
     rw [hfm]
@@ -216,13 +217,13 @@ private theorem eq_zero_of_forall_mem_pow {S : Scheme.{u}} (A : FormalBase S) {a
 
 /-- **The spectrum of a complete local base lies in the big fppf site as soon as all of its
 infinitesimal thickenings do.** -/
-public theorem contains_spec_of_contains_truncation (B : BigFppfSite.{u}) {S : Scheme.{u}}
+public theorem contains_spec_of_contains_truncation (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}}
     (A : FormalBase S) (h : ∀ n, B.Contains (A.truncation n)) :
     B.Contains (Spec (.of A.R)) := by
   let F : ULift.{u} ℕ → Scheme.{u} := fun i => A.truncation i.down
-  let c := ⨆ i, (F i).size
-  have hc : ∀ i, (F i).size ≤ c := fun i => le_ciSup (Cardinal.bddAbove_of_small) i
-  refine Scheme.size_lt_of_le_stacksBound_iSup B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  let c := ⨆ i, (AlgebraicGeometry.Scheme.size (F i))
+  have hc : ∀ i, (AlgebraicGeometry.Scheme.size (F i)) ≤ c := fun i => le_ciSup (Cardinal.bddAbove_of_small) i
+  refine AlgebraicGeometry.Scheme.size_lt_of_le_stacksBound_iSup B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     B.aleph0_lt_cutoff_cof (by simp) F (fun i => h i.down) ?_
   have hinj : Function.Injective
       (fun a : A.R => fun i : ULift.{u} ℕ =>
@@ -240,11 +241,11 @@ public theorem contains_spec_of_contains_truncation (B : BigFppfSite.{u}) {S : S
     refine Cardinal.prod_le_prod _ _ fun i => ?_
     refine le_trans ?_ (hc i)
     change Cardinal.mk (A.R ⧸ maximalIdeal A.R ^ (i.down + 1)) ≤
-      (Spec (.of (A.R ⧸ maximalIdeal A.R ^ (i.down + 1)))).size
-    rw [Scheme.size_Spec]
+      (AlgebraicGeometry.Scheme.size (Spec (.of (A.R ⧸ maximalIdeal A.R ^ (i.down + 1)))))
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact le_max_right _ _
-  have hc0 : Cardinal.aleph0 ≤ c := (Scheme.aleph0_le_size (F ⟨0⟩)).trans (hc ⟨0⟩)
-  rw [Scheme.size_Spec]
+  have hc0 : Cardinal.aleph0 ≤ c := (AlgebraicGeometry.Scheme.aleph0_le_size (F ⟨0⟩)).trans (hc ⟨0⟩)
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   refine le_trans ?_ (le_max_left _ _)
   exact max_le (hc0.trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0)) hR
 
@@ -252,7 +253,7 @@ public theorem contains_spec_of_contains_truncation (B : BigFppfSite.{u}) {S : S
 
 section Axiom4
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u})
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
 
 /-- The `k[s,t]`-algebra structure read off a composite with the spectrum of a ring map is
@@ -288,7 +289,7 @@ public theorem isArtinAxiomsObject_baseOver
   have hT : IsArtinAxiomsObject k B hS T := by
     have h : (ξ.level n).obj = T := ξ.level_eq n
     exact h ▸ (ξ.level n).property
-  have : IsAffine ((BigFppfOver.toScheme B _ hS).obj T) :=
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T) :=
     inferInstanceAs (IsAffine (Spec (.of (A.R ⧸ maximalIdeal A.R ^ (n + 1)))))
   have hΓ := isAdmissible_sections_of_isArtinAxiomsObject B hS T hT
   have hn : @IsAdmissible k _ (A.R ⧸ maximalIdeal A.R ^ (n + 1)) _
@@ -331,3 +332,4 @@ public theorem isEquivalence_approximationFunctor_artinAxiomsCategory :
 end Axiom4
 
 end Deformation.Artin
+end Stacks

@@ -25,9 +25,9 @@ composition laws of derived extensions of scalars and of derived pullbacks.
 * `AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_comp`: the general case.
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -96,92 +96,92 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Affine
 
-variable {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+variable {U U' U'' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
 
 /-- The composition law of the affine base change isomorphisms along a triangle, for their
 inverses. -/
-theorem representedAffineDerivedBaseChangeIso_inv_comp
-    (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :
-    (representedAffineDerivedAssociated B S hS U'').map
-        ((RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
-          (representedAffineCommRingCatHom B S hS g).hom
-          (representedAffineCommRingCatHom B S hS g₂).hom
-          (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
-          (representedAffineRingHom_comp B S hS g₂ g).symm).inv.app M) ≫
-      (representedAffineDerivedBaseChangeIso B S hS g₂).inv.app
-        ((representedAffineDerivedExtension B S hS g).functor.obj M) ≫
-      (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₂)).map
-        ((representedAffineDerivedBaseChangeIso B S hS g).inv.app M) ≫
-      (smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₂)
-        (representedSpaceMap B S hS g)).hom.app
-          ((representedAffineDerivedAssociated B S hS U).obj M) ≫
-      (eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ)
-        (representedSpaceMap_comp B S hS g₂ g).symm)).inv.app
-        ((representedAffineDerivedAssociated B S hS U).obj M) =
-    (representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g)).inv.app M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso_inv_comp
+    (M : DerivedCategory (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) :
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U'').map
+        ((Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS g₂ g).symm).inv.app M) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₂).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g).functor.obj M) ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g).inv.app M) ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj M) ≫
+      (eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm)).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj M) =
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g)).inv.app M :=
   Stacks.CategoryTheory.BaseChange.inv_comp₃_eq_of_comp₃_eq
-    ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₂)).mapIso
-      ((representedAffineDerivedBaseChangeIso B S hS g).app M))
-    ((representedAffineDerivedBaseChangeIso B S hS g₂).app
-      ((representedAffineDerivedExtension B S hS g).functor.obj M))
-    ((representedAffineDerivedAssociated B S hS U'').mapIso
-      ((RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
-          (representedAffineCommRingCatHom B S hS g).hom
-          (representedAffineCommRingCatHom B S hS g₂).hom
-          (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
-          (representedAffineRingHom_comp B S hS g₂ g).symm).app M))
-    ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₂)
-        (representedSpaceMap B S hS g)).app ((representedAffineDerivedAssociated B S hS U).obj M))
-    ((eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ)
-        (representedSpaceMap_comp B S hS g₂ g).symm)).app
-        ((representedAffineDerivedAssociated B S hS U).obj M)).symm
-    ((representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g)).app M)
-    (representedAffineToposDerivedBaseChange_comp B S hS g g₂ M)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)).mapIso
+      ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g).app M))
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₂).app
+      ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g).functor.obj M))
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U'').mapIso
+      ((Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS g₂ g).symm).app M))
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).app ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj M))
+    ((eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm)).app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj M)).symm
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g)).app M)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChange_comp B S hS g g₂ M)
 
 /-- **Transitivity of the affine base change map of `RΓ`**: `- ⊗ᴸ_{R'} R''` of the base change
 map along `g` followed by the one along `g₂` is the one along `g₂ ≫ g`, through the composition
 laws of derived extensions of scalars and of derived pullbacks. -/
-theorem representedAffineDerivedSectionsBaseChangeMap_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap_comp
     (F : DerivedCategory
-      (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))) :
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
-        (representedAffineCommRingCatHom B S hS g).hom
-        (representedAffineCommRingCatHom B S hS g₂).hom
-        (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
-        (representedAffineRingHom_comp B S hS g₂ g).symm).inv.app
-        ((representedAffineDerivedSections B S hS U).obj F) ≫
-      (representedAffineDerivedExtension B S hS g₂).functor.map
-        (representedAffineDerivedSectionsBaseChangeMap B S hS g F) ≫
-      representedAffineDerivedSectionsBaseChangeMap B S hS g₂
-        ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g)).obj F) ≫
-      (representedAffineDerivedSections B S hS U'').map
-        ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₂)
-            (representedSpaceMap B S hS g)).hom.app F ≫
-          (eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ)
-            (representedSpaceMap_comp B S hS g₂ g).symm)).inv.app F) =
-    representedAffineDerivedSectionsBaseChangeMap B S hS (g₂ ≫ g) F :=
+      (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) :
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS g₂ g).symm).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj F) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₂).functor.map
+        (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap B S hS g F) ≫
+      Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap B S hS g₂
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj F) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U'').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).hom.app F ≫
+          (eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm)).inv.app F) =
+    Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap B S hS (g₂ ≫ g) F :=
   Stacks.CategoryTheory.BaseChange.map_symm_refl_horizontal
-    (representedAffineDerivedAdjunction B S hS U) (representedAffineDerivedAdjunction B S hS U')
-    (representedAffineDerivedAdjunction B S hS U'')
-    (smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₂)
-        (representedSpaceMap B S hS g) ≪≫
-      (eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ)
-        (representedSpaceMap_comp B S hS g₂ g).symm)).symm)
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
-        (representedAffineCommRingCatHom B S hS g).hom
-        (representedAffineCommRingCatHom B S hS g₂).hom
-        (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
-        (representedAffineRingHom_comp B S hS g₂ g).symm)
-    (representedAffineDerivedBaseChangeIso B S hS g)
-    (representedAffineDerivedBaseChangeIso B S hS g₂)
-    (representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g))
-    (representedAffineDerivedBaseChangeIso_inv_comp B S hS g g₂) F
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAdjunction B S hS U) (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAdjunction B S hS U')
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAdjunction B S hS U'')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+      (eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm)).symm)
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS g₂ g).symm)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₂)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS (g₂ ≫ g))
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso_inv_comp B S hS g g₂) F
 
 end Affine
 
@@ -192,16 +192,16 @@ the categories of `𝒪`-modules below are spelled as in the files of the derive
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The base change map of Stacks 07A7 along equal morphisms `h = h'`, through the transport of
 derived pullbacks. -/
-theorem smallEtaleDerivedBaseChangeMap_congr (f : X ⟶ Y) {h h' : Y' ⟶ Y} (f' : X' ⟶ Y')
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_congr (f : X ⟶ Y) {h h' : Y' ⟶ Y} (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (e : h = h') (w : g' ≫ f = f' ≫ h) (w' : g' ≫ f = f' ≫ h')
-    (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    smallEtaleDerivedModuleBaseChangeMap B S hS f h' f' g' w' K =
-      (eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ) e)).inv.app _ ≫
-        smallEtaleDerivedModuleBaseChangeMap B S hS f h f' g' w K := by
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f h' f' g' w' K =
+      (eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ) e)).inv.app _ ≫
+        Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f h f' g' w K := by
   subst e
   simp
 
@@ -212,89 +212,89 @@ section General
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 
-variable {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
-  {X X' X'' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-  (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩)
-  (f'' : X'' ⟶ ⟨yoneda.obj U'', isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
-  (g₂' : X'' ⟶ X') (w : g' ≫ f = f' ≫ representedSpaceMap B S hS g)
-  (w₂ : g₂' ≫ f' = f'' ≫ representedSpaceMap B S hS g₂)
-  (w₃ : (g₂' ≫ g') ≫ f = f'' ≫ representedSpaceMap B S hS (g₂ ≫ g))
+variable {U U' U'' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+  {X X' X'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+  (f' : X' ⟶ ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩)
+  (f'' : X'' ⟶ ⟨yoneda.obj U'', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
+  (g₂' : X'' ⟶ X') (w : g' ≫ f = f' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)
+  (w₂ : g₂' ≫ f' = f'' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+  (w₃ : (g₂' ≫ g') ≫ f = f'' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (g₂ ≫ g))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'')] in
 /-- Stacks 07A7 for two stacked squares over affines, with the composite of the represented
 maps read as the represented map of the composite. -/
-theorem smallEtaleDerivedBaseChangeMap_comp_represented
-    (H : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₂)).map
-        (smallEtaleDerivedModuleBaseChangeMap B S hS f (representedSpaceMap B S hS g) f' g' w H) ≫
-      smallEtaleDerivedModuleBaseChangeMap B S hS f' (representedSpaceMap B S hS g₂) f'' g₂' w₂
-        ((smallEtaleDerivedModulePullback B S hS g').obj H) ≫
-      (derivedModulePushforward B S hS f'').map
-        ((smallEtaleDerivedModulePullbackCompIso B S hS g₂' g').hom.app H) =
-    (smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₂)
-        (representedSpaceMap B S hS g)).hom.app
-        ((derivedModulePushforward B S hS f).obj H) ≫
-      (eqToIso (congrArg (fun φ => smallEtaleDerivedModulePullback B S hS φ)
-        (representedSpaceMap_comp B S hS g₂ g).symm)).inv.app
-        ((derivedModulePushforward B S hS f).obj H) ≫
-      smallEtaleDerivedModuleBaseChangeMap B S hS f (representedSpaceMap B S hS (g₂ ≫ g)) f''
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_comp_represented
+    (H : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)).map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) f' g' w H) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f' (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂) f'' g₂' w₂
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj H) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f'').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g').hom.app H) =
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).hom.app
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H) ≫
+      (eqToIso (congrArg (fun φ => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm)).inv.app
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (g₂ ≫ g)) f''
         (g₂' ≫ g') w₃ H := by
-  refine (Iso.inv_comp_eq ((smallEtaleDerivedModulePullbackCompIso B S hS
-    (representedSpaceMap B S hS g₂) (representedSpaceMap B S hS g)).app
-      ((derivedModulePushforward B S hS f).obj H))).1 (Eq.trans ?_
-    (smallEtaleDerivedBaseChangeMap_congr B S hS f f'' (g₂' ≫ g')
-      (representedSpaceMap_comp B S hS g₂ g).symm w₃
-      (comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g₂'
-        (representedSpaceMap B S hS g) (representedSpaceMap B S hS g₂) w w₂) H))
-  exact smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g₂'
-    (representedSpaceMap B S hS g) (representedSpaceMap B S hS g₂) w w₂ H
+  refine (Iso.inv_comp_eq ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).app
+      ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H))).1 (Eq.trans ?_
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_congr B S hS f f'' (g₂' ≫ g')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS g₂ g).symm w₃
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g₂'
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂) w w₂) H))
+  exact Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g₂'
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂) w w₂ H
 
 /-- **Transitivity of the base change map of `RΓ` over an affine base**: for two stacked
 squares, `- ⊗ᴸ_{R'} R''` of the base change map of the right square followed by the one of the
 left square is the one of the outer rectangle, through the composition laws of derived extensions
 of scalars and of derived pullbacks. -/
-theorem affineBaseDerivedSectionsBaseChangeMap_comp
-    (H : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
-        (representedAffineCommRingCatHom B S hS g).hom
-        (representedAffineCommRingCatHom B S hS g₂).hom
-        (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
-        (representedAffineRingHom_comp B S hS g₂ g).symm).inv.app
-        ((representedAffineDerivedSections B S hS U).obj
-          ((derivedModulePushforward B S hS f).obj H)) ≫
-      (representedAffineDerivedExtension B S hS g₂).functor.map
-        (affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' w H) ≫
-      affineBaseDerivedSectionsBaseChangeMap B S hS g₂ f' f'' g₂' w₂
-        ((smallEtaleDerivedModulePullback B S hS g').obj H) ≫
-      (representedAffineDerivedSections B S hS U'').map ((derivedModulePushforward B S hS f'').map
-        ((smallEtaleDerivedModulePullbackCompIso B S hS g₂' g').hom.app H)) =
-    affineBaseDerivedSectionsBaseChangeMap B S hS (g₂ ≫ g) f f'' (g₂' ≫ g') w₃ H := by
-  have hn : (representedAffineDerivedExtension B S hS g₂).functor.map
-        ((representedAffineDerivedSections B S hS U').map
-          (smallEtaleDerivedModuleBaseChangeMap B S hS f
-            (representedSpaceMap B S hS g) f' g' w H)) ≫
-      representedAffineDerivedSectionsBaseChangeMap B S hS g₂
-        ((derivedModulePushforward B S hS f').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj H)) =
-      representedAffineDerivedSectionsBaseChangeMap B S hS g₂
-        ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g)).obj
-          ((derivedModulePushforward B S hS f).obj H)) ≫
-      (representedAffineDerivedSections B S hS U'').map
-        ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₂)).map
-          (smallEtaleDerivedModuleBaseChangeMap B S hS f
-            (representedSpaceMap B S hS g) f' g' w H)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_comp
+    (H : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineRingHom_comp B S hS g₂ g).symm).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj
+          ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₂).functor.map
+        (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' w H) ≫
+      Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g₂ f' f'' g₂' w₂
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj H) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U'').map ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f'').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g').hom.app H)) =
+    Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS (g₂ ≫ g) f f'' (g₂' ≫ g') w₃ H := by
+  have hn : (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₂).functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) f' g' w H)) ≫
+      Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap B S hS g₂
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj H)) =
+      Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap B S hS g₂
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj
+          ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U'').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) f' g' w H)) :=
     Stacks.CategoryTheory.BaseChange.map_naturality _ _ _ _ _
   exact Stacks.CategoryTheory.BaseChange.comp_assemble _ _ _
-    (affineBaseDerivedSectionsBaseChangeMap_eq B S hS g f f' g' w H)
-    (affineBaseDerivedSectionsBaseChangeMap_eq B S hS g₂ f' f'' g₂' w₂ _) _ hn
-    (smallEtaleDerivedBaseChangeMap_comp_represented B S hS g g₂ f f' f'' g' g₂' w w₂ w₃ H)
-    (representedAffineDerivedSectionsBaseChangeMap_comp B S hS g g₂
-      ((derivedModulePushforward B S hS f).obj H))
-    (affineBaseDerivedSectionsBaseChangeMap_eq B S hS (g₂ ≫ g) f f'' (g₂' ≫ g') w₃ H)
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_eq B S hS g f f' g' w H)
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_eq B S hS g₂ f' f'' g₂' w₂ _) _ hn
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_comp_represented B S hS g g₂ f f' f'' g' g₂' w w₂ w₃ H)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSectionsBaseChangeMap_comp B S hS g g₂
+      ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj H))
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_eq B S hS (g₂ ≫ g) f f'' (g₂' ≫ g') w₃ H)
 
 end General
 

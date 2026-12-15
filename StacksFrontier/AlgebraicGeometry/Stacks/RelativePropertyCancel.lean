@@ -28,12 +28,14 @@ morphisms of algebraic spaces, then `f` satisfies the condition for `P`.
 * [Stacks Project, Tag 050M](https://stacks.math.columbia.edu/tag/050M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -46,12 +48,12 @@ base change and `Q` respecting isomorphisms, and suppose that `P` cancels agains
 `f ≫ g` are representable by algebraic spaces, `f ≫ g` satisfies the condition of Stacks 04XB for
 `P` and `g` satisfies it for `Q`, then `f` satisfies it for `P`. -/
 theorem prop_of_comp_of_spaceCancel
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P Q : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange] [Q.RespectsIso]
     (hcancel : ∀ {X Y Z : AlgebraicSpaces B S hS} (a : X ⟶ Y) (b : Y ⟶ Z),
       P (a ≫ b) → Q b → P a)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     (hfg : IsRepresentableByAlgebraicSpaces B S hS (f ≫ g).hom)
@@ -61,9 +63,9 @@ theorem prop_of_comp_of_spaceCancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor (f ≫ g)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (hQg : ∀ (U : BigFppfOver B S hS)
@@ -72,9 +74,9 @@ theorem prop_of_comp_of_spaceCancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor g))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Q (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -83,25 +85,25 @@ theorem prop_of_comp_of_spaceCancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   intro U y hy Fq hFq hE
   obtain ⟨E⟩ := hE
-  have hz : (y ⋙ CatFiberedInGroupoids.homFunctor g) ⋙ 𝒵.val.p = Over.map U.hom := by
+  have hz : (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) ⋙ 𝒵.val.p = Over.map U.hom := by
     rw [Functor.assoc, g.hom.w]
     exact hy
-  obtain ⟨Gq, hGq, ⟨EG⟩⟩ := hg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz
-  obtain ⟨Fp, hFp, ⟨E'⟩⟩ := hfg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz
+  obtain ⟨Gq, hGq, ⟨EG⟩⟩ := hg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz
+  obtain ⟨Fp, hFp, ⟨E'⟩⟩ := hfg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz
   have hΛFp := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Fp hFp
   have hΛGq := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Gq hGq
   have hΛFq := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Fq hFq
   have hfac : (ObjectProperty.homMk (baseChangeNatTrans U.hom
-          (y ⋙ CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG) :
+          (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG) :
         (⟨(relocalizePresheafFunctor U.hom).obj Fp, hΛFp⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨(relocalizePresheafFunctor U.hom).obj Gq, hΛGq⟩) ≫
         (ObjectProperty.homMk (relocalizeToYoneda U.hom Gq) :
@@ -109,27 +111,27 @@ theorem prop_of_comp_of_spaceCancel
             ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩) =
       ObjectProperty.homMk (relocalizeToYoneda U.hom Fp) :=
     ObjectProperty.hom_ext _ (baseChangeNatTrans_comp_relocalizeToYoneda U.hom
-      (y ⋙ CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG)
+      (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG)
   have hPm := hcancel _ _
     (hfac ▸ (Space.prop_relocalizeToYoneda_iff B S hS P U Fp hFp).2
-      (hPfg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz Fp hFp ⟨E'⟩))
+      (hPfg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz Fp hFp ⟨E'⟩))
     ((Space.prop_relocalizeToYoneda_iff B S hS Q U Gq hGq).2
-      (hQg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz Gq hGq ⟨EG⟩))
-  have hw' := TwoFibreProductOver.pointOfFunctor_comp_structureFunctor (Over.map U.hom)
-    𝒴.val.p 𝒵.val.p (CatFiberedInGroupoids.homFunctor g) g.hom.w y hy
-  have hσ : ((TwoFibreProductOver.pointOfFunctor (Over.map U.hom) 𝒴.val.p 𝒵.val.p
-        (CatFiberedInGroupoids.homFunctor g) g.hom.w y hy) ⋙
+      (hQg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz Gq hGq ⟨EG⟩))
+  have hw' := CategoryTheory.TwoFibreProductOver.pointOfFunctor_comp_structureFunctor (Over.map U.hom)
+    𝒴.val.p 𝒵.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor g) g.hom.w y hy
+  have hσ : ((CategoryTheory.TwoFibreProductOver.pointOfFunctor (Over.map U.hom) 𝒴.val.p 𝒵.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g) g.hom.w y hy) ⋙
         (EG.hom.functor ⋙ relocalizeToElements U.hom Gq)) ⋙
       discreteProjection ((relocalizePresheafFunctor U.hom).obj Gq) = Over.map U.hom := by
     rw [Functor.assoc, comp_relocalizeToElements_comp_discreteProjection]
     exact hw'
   obtain ⟨β, hβ⟩ := exists_section_sectionOfBasedFunctor_eq U.hom _ hσ
   obtain ⟨fib, c, hpb, ⟨Efib⟩⟩ := exists_isPullback_baseChangeNatTrans_of_point U.hom
-    (y ⋙ CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG g.hom.w hz
+    (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG g.hom.w hz
     𝒳.property 𝒴.property 𝒵.property U.left U.hom _ hw' hσ β hβ
   have Efib' : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       (discreteProjection fib) := Efib
   have hfib : IsAlgebraicSpace B U.left.obj U.left.property fib :=
     isAlgebraicSpace_of_iso B U.left.obj U.left.property (isoOfEquivalenceOver Efib' E) hFq
@@ -142,7 +144,7 @@ theorem prop_of_comp_of_spaceCancel
         (⟨(relocalizePresheafFunctor U.hom).obj fib, hΛfib⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩)
       (ObjectProperty.homMk (baseChangeNatTrans U.hom
-          (y ⋙ CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG) :
+          (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) f.hom.w E' EG) :
         (⟨(relocalizePresheafFunctor U.hom).obj Fp, hΛFp⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨(relocalizePresheafFunctor U.hom).obj Gq, hΛGq⟩)
       (ObjectProperty.homMk β :
@@ -163,7 +165,7 @@ theorem prop_of_comp_of_spaceCancel
           ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩) =
       ObjectProperty.homMk (relocalizeToYoneda U.hom fib) :=
     ObjectProperty.hom_ext _
-      (OverShriek.relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom
+      (relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom
         (isoOfEquivalenceOver Efib' E).hom)
   exact (P.cancel_left_of_respectsIso e.hom _).1 (hcomp ▸ hPfib)
 
@@ -172,3 +174,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

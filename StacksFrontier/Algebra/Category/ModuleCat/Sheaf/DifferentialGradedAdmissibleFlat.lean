@@ -53,13 +53,15 @@ Tag 0FSC itself, with condition (3) of Tag 0FSA over morphisms of ringed topoi, 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
@@ -268,8 +270,8 @@ theorem isGradedFlat_left (S : GradedSplitting f g)
   obtain ⟨zL, hLn⟩ := hL P₁ P₂ P₃ u w huw hSE n
   obtain ⟨zM, _⟩ := hM P₁ P₂ P₃ u w huw hSE n
   exact ⟨S.tensorMap_comp_eq_zero_left n zL,
-    (S.tensorSplitting n (zK := S.tensorMap_comp_eq_zero_left n zL) (zL := zL)
-      (zM := zM)).shortExact_X₁ hLn⟩
+    (CategoryTheory.ShortComplex.Splitting.shortExact_X₁ (S.tensorSplitting n (zK := S.tensorMap_comp_eq_zero_left n zL) (zL := zL)
+      (zM := zM)) hLn)⟩
 
 /-- **Two out of three for flatness of the underlying right graded module**: if the first and
 the middle term of an admissible short exact sequence of right differential graded modules are
@@ -282,8 +284,8 @@ theorem isGradedFlat_right (S : GradedSplitting f g)
   obtain ⟨zK, _⟩ := hK P₁ P₂ P₃ u w huw hSE n
   obtain ⟨zL, hLn⟩ := hL P₁ P₂ P₃ u w huw hSE n
   exact ⟨S.tensorMap_comp_eq_zero_right n zL,
-    (S.tensorSplitting n (zK := zK) (zL := zL)
-      (zM := S.tensorMap_comp_eq_zero_right n zL)).shortExact_X₃ hLn⟩
+    (CategoryTheory.ShortComplex.Splitting.shortExact_X₃ (S.tensorSplitting n (zK := zK) (zL := zL)
+      (zM := S.tensorMap_comp_eq_zero_right n zL)) hLn)⟩
 
 /-- **Two out of three for flatness of the underlying right graded module**: if the two outer
 terms of an admissible short exact sequence of right differential graded modules are flat, so is
@@ -296,8 +298,8 @@ theorem isGradedFlat_middle (S : GradedSplitting f g)
   obtain ⟨zK, hKn⟩ := hK P₁ P₂ P₃ u w huw hSE n
   obtain ⟨zM, hMn⟩ := hM P₁ P₂ P₃ u w huw hSE n
   exact ⟨S.tensorMap_comp_eq_zero_middle n zK zM,
-    (S.tensorSplitting n (zK := zK) (zL := S.tensorMap_comp_eq_zero_middle n zK zM)
-      (zM := zM)).shortExact_X₂ hKn hMn⟩
+    (CategoryTheory.ShortComplex.Splitting.shortExact_X₂ (S.tensorSplitting n (zK := zK) (zL := S.tensorMap_comp_eq_zero_middle n zK zM)
+      (zM := zM)) hKn hMn)⟩
 
 end GradedSplitting
 
@@ -343,3 +345,4 @@ end IsAdmissibleShortExact
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

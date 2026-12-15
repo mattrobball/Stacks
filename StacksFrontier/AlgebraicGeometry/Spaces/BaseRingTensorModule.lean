@@ -42,15 +42,17 @@ module constructed there back to `X`.
 * [Stacks Project, Tag 01BH](https://stacks.math.columbia.edu/tag/01BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The ring of global functions of the model of the small étale site of `X`: the compatible
 families of sections of its structure sheaf.  A ring map into it is the base-ring datum of the
@@ -97,3 +99,4 @@ def baseRingTensorModuleAdjunction :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

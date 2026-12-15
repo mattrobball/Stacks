@@ -27,13 +27,15 @@ vanishing of that one differential, which is the hypothesis below.
   `CochainComplex.exists_cycle_of_addEquiv`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-! ### Cohomology in a degree with no incoming differential -/
 
@@ -45,12 +47,12 @@ variable {C : Type*} [Category* C] [HasZeroMorphisms C] [CategoryWithHomology C]
 /-- **In a degree with no incoming differential, cohomology is cycles**: if the map of cycles
 induced by a morphism of complexes is a monomorphism, so is the map of cohomology objects. -/
 theorem mono_homologyMap_of_mono_cyclesMap (φ : K ⟶ L) (i j : ι) (hi : c.prev j = i)
-    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : Mono (cyclesMap φ j)) :
-    Mono (homologyMap φ j) := by
+    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : Mono (HomologicalComplex.cyclesMap φ j)) :
+    Mono (HomologicalComplex.homologyMap φ j) := by
   have h₁ := K.isIso_homologyπ i j hi hK
   have h₂ := L.isIso_homologyπ i j hi hL
-  have e : homologyMap φ j = inv (K.homologyπ j) ≫ cyclesMap φ j ≫ L.homologyπ j := by
-    rw [← homologyπ_naturality, IsIso.inv_hom_id_assoc]
+  have e : HomologicalComplex.homologyMap φ j = inv (K.homologyπ j) ≫ HomologicalComplex.cyclesMap φ j ≫ L.homologyπ j := by
+    rw [← HomologicalComplex.homologyπ_naturality, IsIso.inv_hom_id_assoc]
   rw [e]
   infer_instance
 
@@ -68,7 +70,7 @@ as it is injective on cycles**, which is what the displayed elementwise conditio
 cycles in degree `j` are the elements killed by the differential out of `j`. -/
 theorem mono_cyclesMap_of_injective (φ : K ⟶ L) (j k : ι) (hk : c.next j = k)
     (hinj : ∀ x : K.X j, K.d j k x = 0 → φ.f j x = 0 → x = 0) :
-    Mono (cyclesMap φ j) := by
+    Mono (HomologicalComplex.cyclesMap φ j) := by
   subst hk
   have hi : Function.Injective (K.iCycles j) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
@@ -81,8 +83,8 @@ theorem mono_cyclesMap_of_injective (φ : K ⟶ L) (j k : ι) (hk : c.next j = k
         (K.iCycles_d j (c.next j))
     have hφ : φ.f j (K.iCycles j (ζ - ζ')) = 0 := by
       have hcomm := congrArg (fun m : K.cycles j ⟶ L.X j => m.hom (ζ - ζ'))
-        (cyclesMap_i φ j)
-      change (L.iCycles j) (cyclesMap φ j (ζ - ζ')) = φ.f j (K.iCycles j (ζ - ζ')) at hcomm
+        (HomologicalComplex.cyclesMap_i φ j)
+      change (L.iCycles j) (HomologicalComplex.cyclesMap φ j (ζ - ζ')) = φ.f j (K.iCycles j (ζ - ζ')) at hcomm
       rw [← hcomm, map_sub, hζ, sub_self, map_zero]
     exact hinj _ hd hφ
   rw [map_sub, sub_eq_zero] at hsub
@@ -93,6 +95,7 @@ end Modules
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-! ### Transport of the elementwise condition along additive equivalences -/
 
@@ -120,3 +123,4 @@ end Transport
 end CochainComplex
 
 end
+end Stacks

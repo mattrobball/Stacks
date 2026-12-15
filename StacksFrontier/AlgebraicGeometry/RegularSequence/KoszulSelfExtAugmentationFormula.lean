@@ -106,32 +106,32 @@ in degree zero with the module itself.
 Stated here rather than with the other evaluation lemmas because `homDegreeIsoSingle` is defined
 alongside the computation of the Ext sheaves of a Koszul-regular quotient, not with the general
 internal Hom complex. -/
-theorem homDegreeIsoSingle_app_apply (Y : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle_app_apply (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     [CategoryTheory.HasSheafify Y.J AddCommGrpCat.{u}]
     [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (n : ℤ) (U V : Y.C) (i : V ⟶ U)
-    (s : ((sheafHomComplex Y E
+    (s : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y E
       ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ) 0).obj N)).obj.X n).val.obj (op U))
     (y : ((E.X (-n)).over U).val.obj (op (Over.mk i))) :
-    ((homDegreeIsoSingle Y E N n).hom.val.app (op U) s).app (op (Over.mk i)) y =
+    ((Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle Y E N n).hom.val.app (op U) s).app (op (Over.mk i)) y =
       eqToHom (congrArg
           (fun Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) =>
             (Z.over U).val.obj (op (Over.mk i)))
           (show ((HomologicalComplex.single
               (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
               (ComplexShape.up ℤ) 0).obj N).X (n - n) = N from by rw [sub_self]; rfl))
-        (applyHomSectionOver Y (sheafHomComplex Y E
+        (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver Y (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y E
           ((HomologicalComplex.single
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
             (ComplexShape.up ℤ) 0).obj N))
           U V i n (-n) (n - n) (by omega) s y) := by
-  have := isIso_homDegreeProjection_single Y E N n
-  rw [homDegreeIsoSingle, Iso.trans_hom, asIso_hom, eqToIso.hom, SheafOfModules.comp_val,
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_homDegreeProjection_single Y E N n
+  rw [Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle, Iso.trans_hom, asIso_hom, eqToIso.hom, SheafOfModules.comp_val,
     PresheafOfModules.comp_app, ConcreteCategory.comp_apply,
-    internalHomSheaf_eqToHom_target_app, homDegreeProjection_app_eq_applyHomSectionOver]
+    Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf_eqToHom_target_app, Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection_app_eq_applyHomSectionOver]
   rw [sub_self]
   rfl
 
@@ -150,7 +150,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 
 /-- **The cochain-level identifications of the Ext sheaves are intertwined by pushforward along
@@ -169,7 +169,7 @@ theorem derivedSheafExtIsoHomologyCochain_augmentation (n : ℤ) :
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
             (quotient Rc (φ := φ))) n).hom =
       (derivedSheafExtIsoHomologyCochain Rc K (cochain Rc K) n).hom ≫
-        HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+        HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
           (augSingle Rc K)) n := by
   have hnat := Stacks.SheafOfModules.derivedSheafExtIsoHomologyOfResolution_naturality_target
     Rc (cochain Rc K) (cochain Rc K) n (finite_not_isZero_cochain_X Rc K)
@@ -196,7 +196,7 @@ theorem inv_comp_derivedSheafExtMap_augmentation (n : ℤ) :
           (derivedSheafExtIsoHomologyCochain Rc K
             ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
               (quotient Rc (φ := φ))) n).hom =
-      HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+      HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
         (augSingle Rc K)) n :=
   (congrArg ((derivedSheafExtIsoHomologyCochain Rc K (cochain Rc K) n).inv ≫ ·)
     (derivedSheafExtIsoHomologyCochain_augmentation Rc K n)).trans
@@ -220,12 +220,12 @@ the transport between them is pushforward along the augmentation by
 `inv_comp_derivedSheafExtMap_augmentation`. -/
 theorem homIso_hom (n : ℤ) :
     (homIso Rc K n).hom =
-      HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+      HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
             (augSingle Rc K)) n ≫
         (Stacks.CochainComplex.intHomologyIsoX _ (sheafHomComplex_d_eq_zero K) n).hom ≫
-          (RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
+          (AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
               (quotient Rc (φ := φ)) n).hom ≫
-            (eqToIso (congrArg (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M
+            (eqToIso (congrArg (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
               (quotient Rc (φ := φ))) (congrArg K.chain.X (neg_neg n)))).hom := by
   have haug : (asIso (DerivedCategory.Q.map (cochainAugmentation Rc K))).hom ≫
         (DerivedCategory.Q.mapIso (quotientSingleIso Rc (φ := φ))).hom =
@@ -256,21 +256,21 @@ commutes with the pushforward (`CategoryTheory.HomologicalComplex.cyclesMap_i`).
 theorem homologyπ_comp_homIso_hom (n : ℤ) :
     (endComplex Rc (cochain Rc K)).homologyπ n ≫ (homIso Rc K n).hom =
       (endComplex Rc (cochain Rc K)).iCycles n ≫
-        (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+        (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
             (augSingle Rc K)).f n ≫
-          (RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
+          (AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
               (quotient Rc (φ := φ)) n).hom ≫
-            (eqToIso (congrArg (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M
+            (eqToIso (congrArg (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
               (quotient Rc (φ := φ))) (congrArg K.chain.X (neg_neg n)))).hom := by
   rw [homIso_hom]
   refine (HomologicalComplex.homologyπ_naturality_assoc
-    (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n _).trans ?_
+    (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n _).trans ?_
   refine (congrArg (HomologicalComplex.cyclesMap
-    (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n ≫ ·)
+    (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n ≫ ·)
     (Stacks.CochainComplex.homologyπ_comp_intHomologyIsoX_hom_assoc
       _ (sheafHomComplex_d_eq_zero K) n _)).trans ?_
   exact HomologicalComplex.cyclesMap_i_assoc
-    (RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n _
+    (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K)) (augSingle Rc K)) n _
 
 /-- `Stacks.RegularSequence.KoszulChainData.homologyπ_comp_homIso_hom` read on local sections: the
 identification carries the class over `U` of a degree-`n` cocycle `z` to the degree-`n` component
@@ -279,11 +279,11 @@ theorem homIso_hom_val_app_homologyπ (n : ℤ) (U : (Opens ↥X)ᵒᵖ)
     (z : ((endComplex Rc (cochain Rc K)).cycles n).val.obj U) :
     (homIso Rc K n).hom.val.app U
         (((endComplex Rc (cochain Rc K)).homologyπ n).val.app U z) =
-      (eqToIso (congrArg (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M
+      (eqToIso (congrArg (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
             (quotient Rc (φ := φ))) (congrArg K.chain.X (neg_neg n)))).hom.val.app U
-        ((RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
+        ((AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
               (quotient Rc (φ := φ)) n).hom.val.app U
-          (((RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+          (((AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
                 (augSingle Rc K)).f n).val.app U
             (((endComplex Rc (cochain Rc K)).iCycles n).val.app U z))) :=
   congrFun (congrArg (fun g => ⇑(ConcreteCategory.hom
@@ -329,8 +329,8 @@ theorem homIso_app_apply (n : ℤ) (U V : Opens ↥X) (i : V ⟶ U)
               (quotient Rc (φ := φ))).X (n - n) = quotient Rc (φ := φ) from
             by rw [sub_self]; rfl))
         (((augSingle Rc K).f (n - n)).val.app (op V)
-          (RingedSite.applyHomSectionOver (ringedSite Rc)
-            (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K))
+          (AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K))
             U V i n (-n) (n - n) (by omega)
             (((endComplex Rc (cochain Rc K)).iCycles n).val.app (op U) z)
             (eqToHom (congrArg
@@ -343,7 +343,7 @@ theorem homIso_app_apply (n : ℤ) (U V : Opens ↥X) (i : V ⟶ U)
   refine Eq.trans (AlgebraicGeometry.RingedSite.homDegreeIsoSingle_app_apply
     (ringedSite Rc) (cochain Rc K) (quotient Rc (φ := φ)) n U V i _ _) ?_
   refine congrArg _ ?_
-  exact RingedSite.applyHomSectionOver_homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+  exact AlgebraicGeometry.RingedSite.applyHomSectionOver_homMap (ringedSite Rc) (𝟙 (cochain Rc K))
     (augSingle Rc K) U V i n (-n) (n - n) (by omega) _ _
 
 /-- **The self-Ext identification on the iterated-contraction class.** For a tuple
@@ -380,7 +380,7 @@ theorem homIso_app_apply_iteratedContractionClassOn (i : ℕ)
       (1 : (structureSheaf Rc).obj.obj (op U))) y) ?_
   refine congrArg _ (congrArg _ ?_)
   refine Eq.trans (congrArg
-    (fun w => RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g
+    (fun w => AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g
       ((i + 1 : ℕ) : ℤ) (-((i + 1 : ℕ) : ℤ))
       (((i + 1 : ℕ) : ℤ) - ((i + 1 : ℕ) : ℤ)) (by omega) w _)
     (iCycles_iteratedContractionCycle Rc K i f (op U))) ?_

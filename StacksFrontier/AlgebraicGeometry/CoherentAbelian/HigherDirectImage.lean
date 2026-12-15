@@ -65,10 +65,11 @@ this file and Tag 02O5 is those two declarations and the dévissage that joins t
 * [Stacks Project, Tag 01BV](https://stacks.math.columbia.edu/tag/01BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,9 +86,9 @@ This is the `Scheme.{u}` form of
 `Stacks.AlgebraicGeometry.HigherDirectImageCoherent.isCoherent_higherDirectImage_of_neg`, which
 is stated only for `Scheme.{0}`. -/
 theorem isCoherent_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) :=
   ObjectProperty.prop_of_isZero
-    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => M.IsCoherent)
+    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     (Stacks.AlgebraicGeometry.HigherDirectImage.isZero_higherDirectImage_of_neg f F p hp)
 
 /-- **Coherence of `R ⁰ f_* F` is coherence of `f_* F`.** The pushforward functor on sheaves of
@@ -102,12 +103,13 @@ This is the `Scheme.{u}` form of
 `Stacks.AlgebraicGeometry.HigherDirectImageCoherent.isCoherent_higherDirectImage_zero_iff`,
 which is stated only for `Scheme.{0}`. -/
 theorem isCoherent_higherDirectImage_zero_iff :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F).IsCoherent ↔
-      ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F)) ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   ObjectProperty.prop_iff_of_iso
-    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => M.IsCoherent)
+    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     (Stacks.AlgebraicGeometry.HigherDirectImage.higherDirectImageZeroIso f F)
 
 end AlgebraicGeometry.CoherentAbelian
 
 end
+end Stacks

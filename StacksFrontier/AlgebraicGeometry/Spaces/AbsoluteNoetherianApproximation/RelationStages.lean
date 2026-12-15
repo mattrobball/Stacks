@@ -13,6 +13,7 @@ in one of the two charts is the image of a point of `R_k` lying in the correspon
 every later `k`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -76,3 +77,4 @@ theorem comp_t_eq_comp_s_of_eq_comp_a {t : R ⟶ Vs} {k j : J} (e : k ⟶ j)
 end CategoryTheory
 
 end
+end Stacks

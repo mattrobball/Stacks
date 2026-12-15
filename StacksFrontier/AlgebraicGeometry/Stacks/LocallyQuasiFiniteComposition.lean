@@ -110,18 +110,20 @@ supplied explicitly throughout, exactly as in **Stacks 06UB**.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
   AlgebraicGeometry.Stack.reprPointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of representing presheaves of a 1-morphism of represented algebraic stacks.**
 A 1-morphism `c` between the algebraic stacks of two schemes `U`, `V` of the site induces, under
@@ -136,8 +138,8 @@ theorem representingMap_eq_yoneda_map_siteMap {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V) :
     representingMap B S hS (schemeFibredCategory B S hS U) (schemeFibredCategory B S hS V)
         (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom =
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom =
       yoneda.map (siteMap B S hS c) := by
   let e := schemeStackMapIso B S hS c
   let η : c.hom ≅ (schemeStackMap.{u, w} B S hS (siteMap B S hS c)).hom :=
@@ -146,15 +148,15 @@ theorem representingMap_eq_yoneda_map_siteMap {U V : BigFppfOver B S hS}
       hom_inv_id := congrArg Bicategory.InducedBicategory.Hom₂.hom e.hom_inv_id
       inv_hom_id := congrArg Bicategory.InducedBicategory.Hom₂.hom e.inv_hom_id }
   rw [representingMap_congr_twoIso B S hS (yoneda.obj U) (yoneda.obj V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) η]
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) η]
   exact representingMap_schemeFibredCategoryMap B S hS _
 
 /-- A property of 1-morphisms of represented algebraic stacks holding on some smooth diagram
 holds, for the morphism of schemes underlying the 1-morphism, on every étale chart. -/
 private theorem toScheme_map_siteMap_of_hasPropertyOnSomeSmoothDiagram
     {P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
-    (hP : Space.IsSmoothLocalOnSourceAndTarget B S hS P) {Q : MorphismProperty Scheme.{u}}
+    (hP : Space.IsSmoothLocalOnSourceAndTarget B S hS P) {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (hPQ : ∀ {V U : BigFppfOver B S hS} (k : V ⟶ U),
       P (yoneda.map k) → Space.HoldsOnEveryEtaleChart B S hS Q (yoneda.map k))
@@ -165,8 +167,8 @@ private theorem toScheme_map_siteMap_of_hasPropertyOnSomeSmoothDiagram
       (schemeStack.{u, w} B S hS U).property (schemeStack.{u, w} B S hS V).property
       (yoneda.obj U) (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hc
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hc
   rw [representingMap_eq_yoneda_map_siteMap] at h
   exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS hQ _).1 (hPQ _ h)
 
@@ -178,7 +180,7 @@ i.e. of that morphism of schemes. -/
 theorem flat_siteMap_of_isFlat {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V)
     (hc : AlgebraicStacks.IsFlat B S hS c) :
-    Flat ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) :=
   toScheme_map_siteMap_of_hasPropertyOnSomeSmoothDiagram B S hS
     (Space.isSmoothLocalOnSourceAndTarget_flat B S hS) Flat.isEtaleLocalOnSourceAndTarget
     (fun _ => id) c ((AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS c).1 hc)
@@ -191,7 +193,7 @@ underlying `c`, i.e. of that morphism of schemes. -/
 theorem locallyOfFiniteType_siteMap_of_isLocallyOfFiniteType {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V)
     (hc : AlgebraicStacks.IsLocallyOfFiniteType B S hS c) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) :=
   toScheme_map_siteMap_of_hasPropertyOnSomeSmoothDiagram B S hS
     (Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType B S hS)
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget (fun _ => id) c
@@ -239,7 +241,7 @@ theorem eq_of_specializes_of_subsingleton_of_isLocallyQuasiFinite
     p₁ = p₂ := by
   classical
   let P := Stack.twoFibreProductSquareAlgebraicStacks B S hS h e
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h e
   set Z := (BigFppfOver.toScheme B S hS).obj E with hZ
   let z₀ : Z := Stack.pointsHomeomorphScheme B S hS E (pointsMap B S hS P.snd p₂)
@@ -249,17 +251,17 @@ theorem eq_of_specializes_of_subsingleton_of_isLocallyQuasiFinite
     rw [hu]
     exact isClosed_univ
   have hι : AlgebraicGeometry.IsClosedImmersion (Z.fromSpecResidueField z₀) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hz₀
-  have hκ : B.Contains (Spec (.of (Z.residueField z₀))) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hz₀
+  have hκ : B.Contains (AlgebraicGeometry.Spec (.of (Z.residueField z₀))) :=
     BigFppfSite.residueField_spec_contains B E.left.property z₀
-  let ι : Spec (.of (Z.residueField z₀)) ⟶ Z := Z.fromSpecResidueField z₀
-  let toBaseκ : Spec (.of (Z.residueField z₀)) ⟶ S := ι ≫ B.inclusion.map E.hom
+  let ι : AlgebraicGeometry.Spec (.of (Z.residueField z₀)) ⟶ Z := Z.fromSpecResidueField z₀
+  let toBaseκ : AlgebraicGeometry.Spec (.of (Z.residueField z₀)) ⟶ S := ι ≫ B.inclusion.map E.hom
   let K : BigFppfOver B S hS := Over.mk (⟨toBaseκ⟩ : B.obj hκ ⟶ B.obj hS)
   let i : K ⟶ E := Over.homMk ⟨ι⟩ rfl
   let iS := Stack.schemeStackMap.{u, w} B S hS i
   have hiCI : IsClosedImmersion B S hS iS := isClosedImmersion_schemeStackMap.{u, w} B S hS i hι
   let P' := Stack.twoFibreProductSquareAlgebraicStacks B S hS P.snd iS
-  have hP' : Bicategory.IsTwoFibreProduct P' :=
+  have hP' : CategoryTheory.Bicategory.IsTwoFibreProduct P' :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.snd iS
   have hclosed : IsClosedMap (pointsMap B S hS P'.fst) :=
     universallyClosed_of_isClosedImmersion B S hS iS hiCI P.pt P.snd
@@ -272,14 +274,14 @@ theorem eq_of_specializes_of_subsingleton_of_isLocallyQuasiFinite
       (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h (iS ≫ e)))
       (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-        (Bicategory.isTwoFibreProduct_paste hP hP'))
+        (CategoryTheory.Bicategory.isTwoFibreProduct_paste hP hP'))
       hdisc0
   let _ := hdisc
   have hEsub : Subsingleton (points B S hS (Stack.schemeStack.{u, w} B S hS E)) :=
     (Stack.pointsHomeomorphScheme B S hS E).injective.subsingleton
   obtain ⟨r₁, hr₁, -⟩ := exists_point_of_isTwoFibreProduct B S hS P' hP' p₁
     ((Stack.pointsHomeomorphScheme B S hS K).symm
-      (IsLocalRing.closedPoint (Z.residueField z₀) : Spec (.of (Z.residueField z₀))))
+      (IsLocalRing.closedPoint (Z.residueField z₀) : AlgebraicGeometry.Spec (.of (Z.residueField z₀))))
     (Subsingleton.elim _ _)
   have hmem : p₂ ∈ pointsMap B S hS P'.fst '' closure {r₁} := by
     have hcl : _root_.IsClosed (pointsMap B S hS P'.fst '' closure {r₁}) :=
@@ -320,7 +322,7 @@ image in `|P|` is a specialization ending at `p`, hence trivial by
 `AlgebraicGeometry.Stack.AlgebraicStacks.eq_of_specializes_of_subsingleton_of_isLocallyQuasiFinite`;
 mapping to `|𝒲|` through `P` and through `U` gives the claim. -/
 theorem pointsMap_eq_of_specializes_of_isLocallyQuasiFinite
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {𝒲 𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS} (h : 𝒲 ⟶ 𝒴₀)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hh : IsLocallyQuasiFinite B S hS h) (hq : IsLocallyQuasiFinite B S hS q)
@@ -358,7 +360,7 @@ theorem pointsMap_eq_of_specializes_of_isLocallyQuasiFinite
     exact hsp.eq
   -- The spectrum of the local ring at the generic point.
   let ν := X.fromSpecStalk η
-  have hc : B.Contains (Spec (X.presheaf.stalk η)) :=
+  have hc : B.Contains (AlgebraicGeometry.Spec (X.presheaf.stalk η)) :=
     BigFppfSite.contains_of_mono B ν V.left.property
   let ν₀ : B.obj hc ⟶ V.left := B.inclusion.preimage ν
   have hν₀ : B.inclusion.map ν₀ = ν := B.inclusion.map_preimage (X := B.obj hc) (Y := V.left) ν
@@ -367,11 +369,11 @@ theorem pointsMap_eq_of_specializes_of_isLocallyQuasiFinite
   have hj : (BigFppfOver.toScheme B S hS).map j = ν := hν₀
   have hνη : ∀ z, ν z = η := fun z => hηmax _ (by
     have hz := Set.mem_range_self (f := ν) z
-    rw [Scheme.range_fromSpecStalk] at hz
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hz
     exact hz)
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj E) :=
     ⟨fun z₁ z₂ => ν.isEmbedding.injective ((hνη z₁).trans (hνη z₂).symm)⟩
-  have hjflat : Flat ((BigFppfOver.toScheme B S hS).map j) := by
+  have hjflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map j) := by
     rw [hj]
     exact flat_fromSpecStalk X η
   let e : Stack.schemeStack.{u, w} B S hS E ⟶ 𝒴₀ := Stack.schemeStackMap.{u, w} B S hS j ≫ b
@@ -390,26 +392,26 @@ theorem pointsMap_eq_of_specializes_of_isLocallyQuasiFinite
     rw [pointsMap_comp, Function.comp_apply, hjS, hbη]
   -- The base change `P = 𝒲 ×_{𝒴₀} E` and the point over `x` and `eS`.
   set P := Stack.twoFibreProductSquareAlgebraicStacks B S hS h e with hPdef
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h e
   have hPflat : IsFlat B S hS P.fst := isFlat_baseChange B S hS e h P hP he
   obtain ⟨p, hp1, -⟩ := exists_point_of_isTwoFibreProduct B S hS P hP x eS heS.symm
   -- The base change `Q = U ×_𝒲 P` and a scheme chart of it.
   set Q := Stack.twoFibreProductSquareAlgebraicStacks B S hS a P.fst with hQdef
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a P.fst
   have hQflat : IsFlat B S hS Q.fst := isFlat_baseChange B S hS P.fst a Q hQ hPflat
   obtain ⟨qq, hq1, hq2⟩ := exists_point_of_isTwoFibreProduct B S hS Q hQ uS p hp1.symm
   obtain ⟨U'', c, hcSm, hcSurj⟩ := Stack.exists_smooth_surjective_schemeStack.{u, w} B S hS Q.pt
   obtain ⟨wS, hwS⟩ := hcSurj qq
-  have hgflat : Flat ((BigFppfOver.toScheme B S hS).map (Stack.siteMap B S hS (c ≫ Q.fst))) :=
+  have hgflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (Stack.siteMap B S hS (c ≫ Q.fst))) :=
     Stack.flat_siteMap_of_isFlat B S hS _
       (isFlat_comp B S hS c Q.fst (isFlat_of_isSmooth B S hS c hcSm) hQflat)
   have hgw : (BigFppfOver.toScheme B S hS).map (Stack.siteMap B S hS (c ≫ Q.fst))
       (Stack.pointsHomeomorphScheme B S hS U'' wS) = u := by
     rw [← Stack.pointsHomeomorphScheme_pointsMap, pointsMap_comp, Function.comp_apply, hwS, hq1,
       huS, Homeomorph.apply_symm_apply]
-  obtain ⟨w', hw'w, hgw'⟩ := Flat.generalizingMap
+  obtain ⟨w', hw'w, hgw'⟩ := AlgebraicGeometry.Flat.generalizingMap
     ((BigFppfOver.toScheme B S hS).map (Stack.siteMap B S hS (c ≫ Q.fst))) (hgw ▸ hu)
   -- The image of the lifted specialization in `|P|` is trivial.
   set w'S := (Stack.pointsHomeomorphScheme B S hS U'').symm w' with hw'S
@@ -445,7 +447,7 @@ under specialization and generalization by
 hence open; and `|U| ⟶ |𝒲|` is open (**Stacks 06R7**) and surjective, so each point of `|𝒲|` is
 open. -/
 theorem discreteTopology_points_of_isLocallyQuasiFinite_over_field
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (𝒲 𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS) (h : 𝒲 ⟶ 𝒴₀)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hh : IsLocallyQuasiFinite B S hS h) (hq : IsLocallyQuasiFinite B S hS q) :
@@ -457,18 +459,18 @@ theorem discreteTopology_points_of_isLocallyQuasiFinite_over_field
     fun z => pointsMap B S hS a ((Stack.pointsHomeomorphScheme B S hS U).symm z)
   have hπ : ∀ {u' u}, u' ⤳ u → π u' = π u := fun hu =>
     pointsMap_eq_of_specializes_of_isLocallyQuasiFinite B S hS k hk toBase h q hh hq a hu
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (Stack.siteMap B S hS (a ≫ h ≫ q))) :=
     Stack.locallyOfFiniteType_siteMap_of_isLocallyOfFiniteType B S hS _
       (isLocallyOfFiniteType_comp B S hS a (h ≫ q)
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS
           (isLocallyOfFinitePresentation_of_isSmooth B S hS a haSm))
         (isLocallyOfFiniteType_comp B S hS h q hh.2.1 hq.2.1))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS))) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (.of k)))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).map (Stack.siteMap B S hS (a ≫ h ≫ q)))
   have hopen : IsOpenMap π :=
     (isOpenMap_pointsMap_of_isSmooth B S hS a haSm).comp
@@ -511,9 +513,9 @@ theorem isLocallyQuasiFinite_comp
   intro k _ hk toBase p
   set Q := Stack.twoFibreProductSquareAlgebraicStacks B S hS p g with hQdef
   set T := Stack.twoFibreProductSquareAlgebraicStacks B S hS Q.snd f with hTdef
-  have hQfp : Bicategory.IsTwoFibreProduct Q :=
+  have hQfp : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS p g
-  have hTfp : Bicategory.IsTwoFibreProduct T :=
+  have hTfp : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS Q.snd f
   have hTfst : IsLocallyQuasiFinite B S hS T.fst :=
     isLocallyQuasiFinite_baseChange B S hS f Q.snd T hTfp hf
@@ -525,7 +527,7 @@ theorem isLocallyQuasiFinite_comp
     (Q.paste T).swap.underlying
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) p).underlying
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-      (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_paste hQfp hTfp)))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_paste hQfp hTfp)))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) p))
     hdisc
@@ -535,3 +537,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -308,16 +308,16 @@ open Stacks.SheafOfModules
 
 /-- The ringed site obtained from `X` by reindexing along an equivalence of sites `e : C' ≌ X.C`:
 its underlying site is `(C', J')` and its structure sheaf is the direct image of that of `X`. -/
-abbrev reindex (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C']
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.reindex (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C']
     (J' : GrothendieckTopology C') (e : C' ≌ X.C) [e.functor.IsContinuous J' X.J] :
-    RingedSite.{u, v, w} where
+    Stacks.AlgebraicGeometry.RingedSite.{u, v, w} where
   C := C'
   J := J'
   O := (e.functor.sheafPushforwardContinuous CommRingCat.{w} J' X.J).obj X.O
 
 /-- The sheaf of rings in which the modules on a reindexed ringed site live is the direct image
 of the sheaf of rings of the original one. -/
-theorem ringSheaf_reindex (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C']
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ringSheaf_reindex (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C']
     (J' : GrothendieckTopology C') (e : C' ≌ X.C) [e.functor.IsContinuous J' X.J] :
     (Stacks.SheafOfModules.Tensor.ringSheaf (X.reindex J' e).O) =
       reindexRing J' e (Stacks.SheafOfModules.Tensor.ringSheaf X.O) := rfl
@@ -325,15 +325,15 @@ theorem ringSheaf_reindex (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v}
 /-- **The rank clause of Stacks 0409 is invariant under an equivalence of ringed sites.**  A
 sheaf of modules on a ringed site has rank `r` exactly when its reindexing along an equivalence
 of sites has rank `r` on the reindexed ringed site. -/
-theorem isFiniteLocallyFreeOfRank_reindex_iff (X : RingedSite.{u, v, w}) {C' : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_reindex_iff (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {C' : Type u}
     [Category.{v} C'] (J' : GrothendieckTopology C') (e : C' ≌ X.C)
     [e.functor.IsContinuous J' X.J] [e.inverse.IsContinuous X.J J']
     [e.inverse.IsDenseSubsite X.J J']
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (r : ℕ) :
-    IsFiniteLocallyFreeOfRank (X.reindex J' e)
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (X.reindex J' e)
         ((SheafOfModules.pushforward.{w}
           (𝟙 (reindexRing J' e (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj F) r ↔
-      IsFiniteLocallyFreeOfRank X F r :=
+      Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r :=
   forall_exists_cover_reindex_iff (J := X.J) e
     (P := fun W => ∃ ι : ∀ _ : Fin r,
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) ⟶ F.over W,
@@ -355,7 +355,7 @@ theorem isFiniteLocallyFreeOfRank_reindex_iff (X : RingedSite.{u, v, w}) {C' : T
 
 /-! ### The rank clause of Stacks 0409 and the rank condition of Stacks 01C6 -/
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -363,11 +363,11 @@ variable (X : RingedSite.{u, v, w})
 modules which, over a covering family of every object, is a coproduct of `r` copies of the
 structure sheaf has local generators indexed by a type equivalent to `Fin r` over a covering
 family of the terminal object. -/
-theorem isFiniteLocallyFreeOfRank_sheafOfModules
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_sheafOfModules
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) {r : ℕ}
-    (h : IsFiniteLocallyFreeOfRank X F r) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r := by
-  obtain ⟨I, U, hU, hfree⟩ := (isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit X F r).1 h
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r := by
+  obtain ⟨I, U, hU, hfree⟩ := (Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit X F r).1 h
   have _ : ∀ (W : X.C) (J : Type w), HasColimitsOfShape (Discrete J)
       (PresheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W).obj) :=
     fun _ _ => PresheafOfModules.hasColimitsOfShape _ _
@@ -388,15 +388,15 @@ theorem isFiniteLocallyFreeOfRank_sheafOfModules
 /-- **The rank condition of Stacks 01C6 (3) implies the rank clause of Stacks 0409.**  Local
 generators indexed by a type equivalent to `Fin r` present the module as a coproduct of `r`
 copies of the structure sheaf over the members of a covering family of the terminal object. -/
-theorem isFiniteLocallyFreeOfRank_of_sheafOfModules
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_of_sheafOfModules
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (r : ℕ)
-    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r) :
-    IsFiniteLocallyFreeOfRank X F r := by
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r) :
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r := by
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   have _ : ∀ (W : X.C) (J : Type w), HasColimitsOfShape (Discrete J)
       (PresheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W).obj) :=
     fun _ _ => PresheafOfModules.hasColimitsOfShape _ _
-  refine (isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit X F r).2
+  refine (Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit X F r).2
     ⟨ULift.{max u v} q.I, fun j => q.X j.down, ?_, fun j => ?_⟩
   · intro Z
     refine X.J.superset_covering ?_ (q.coversTop Z)
@@ -418,13 +418,13 @@ theorem isFiniteLocallyFreeOfRank_of_sheafOfModules
 sheafification, the rank clause of Stacks 0409 — a covering of every object over whose members
 the module is a coproduct of `r` copies of the structure sheaf — is equivalent to the rank
 condition of Stacks 01C6 (3), which asks for such a covering of the terminal object only. -/
-theorem isFiniteLocallyFreeOfRank_iff_sheafOfModules
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_sheafOfModules
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (r : ℕ) :
-    IsFiniteLocallyFreeOfRank X F r ↔
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r :=
-  ⟨isFiniteLocallyFreeOfRank_sheafOfModules X F,
-    isFiniteLocallyFreeOfRank_of_sheafOfModules X F r⟩
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r :=
+  ⟨Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_sheafOfModules X F,
+    Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_of_sheafOfModules X F r⟩
 
 end AlgebraicGeometry.RingedSite
 
@@ -432,20 +432,20 @@ end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space.SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The inverse of the slice comparison along an étale morphism of algebraic spaces is
 cocontinuous for the localized small étale topologies: it is the functor of an equivalence whose
 inverse, postcomposition itself, is cover preserving. -/
-theorem isCocontinuous_postcompOverInverse (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (V : SmallEtale B S hS X.obj) :
-    (postcompOverEquivalence B S hS f hf V).inverse.IsCocontinuous
-      ((topology B S hS Y.obj).over ((smallEtalePostcomp B S hS f hf).obj V))
-      ((topology B S hS X.obj).over V) :=
-  ((postcompOverEquivalence B S hS f hf V).symm.toAdjunction.isCocontinuous_iff_coverPreserving
-    ((topology B S hS Y.obj).over ((smallEtalePostcomp B S hS f hf).obj V))
-    ((topology B S hS X.obj).over V)).2 (coverPreserving_overPostcomp B S hS f hf V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isCocontinuous_postcompOverInverse (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.postcompOverEquivalence B S hS f hf V).inverse.IsCocontinuous
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj).over ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over V) :=
+  ((Stacks.AlgebraicGeometry.Space.SmallEtale.postcompOverEquivalence B S hS f hf V).symm.toAdjunction.isCocontinuous_iff_coverPreserving
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj).over ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over V)).2 (Stacks.AlgebraicGeometry.Space.SmallEtale.coverPreserving_overPostcomp B S hS f hf V)
 
 /-- **The slice comparison of Stacks 04M0 is an equivalence of sites.**  For an étale morphism
 `f : X ⟶ Y` of algebraic spaces and an étale chart `V` of `X`, a sieve on the slice of the small
@@ -455,17 +455,17 @@ of the small étale site of `X` at `V` is.
 This is the hypothesis under which the reindexing results of this file apply to the small étale
 site of an algebraic space; it follows from cocontinuity of the comparison in both directions,
 which in turn is cover preservation in both directions. -/
-instance isDenseSubsite_postcompOverInverse (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (V : SmallEtale B S hS X.obj) :
-    (postcompOverEquivalence B S hS f hf V).inverse.IsDenseSubsite
-      ((topology B S hS Y.obj).over ((smallEtalePostcomp B S hS f hf).obj V))
-      ((topology B S hS X.obj).over V) :=
-  have _ := isCocontinuous_overPostcomp B S hS f hf V
-  have _ := isCocontinuous_postcompOverInverse B S hS f hf V
+instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isDenseSubsite_postcompOverInverse (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.postcompOverEquivalence B S hS f hf V).inverse.IsDenseSubsite
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj).over ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over V) :=
+  have _ := Stacks.AlgebraicGeometry.Space.SmallEtale.isCocontinuous_overPostcomp B S hS f hf V
+  have _ := Stacks.AlgebraicGeometry.Space.SmallEtale.isCocontinuous_postcompOverInverse B S hS f hf V
   Equivalence.isDenseSubsite_inverse_of_isCocontinuous
-    ((topology B S hS X.obj).over V)
-    ((topology B S hS Y.obj).over ((smallEtalePostcomp B S hS f hf).obj V))
-    (postcompOverEquivalence B S hS f hf V)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over V)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj).over ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.postcompOverEquivalence B S hS f hf V)
 
 end AlgebraicGeometry.Space.SmallEtale
 

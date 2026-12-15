@@ -38,18 +38,20 @@ site, so exactness of a short complex and injectivity of a map may be read off t
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : AlgebraicSpaces B S hS}
 
 /-- **The homomorphism of structure-sheaf stalks of a flat morphism is flat.**  For a flat
@@ -222,3 +224,4 @@ theorem preservesKernel_modulePullback_of_isFlat (g : X' ⟶ X) (hg : IsFlat B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,9 +44,11 @@ product is the sheafification of the sectionwise tensor product,
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory TopologicalSpace Opposite AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -189,3 +191,4 @@ public noncomputable def twistSheafOfModules
     (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).obj F).obj (twistingSheaf 𝒜 n)
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
+end Stacks

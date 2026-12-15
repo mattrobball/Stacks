@@ -61,7 +61,7 @@ The proof is the source's:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Chow
-open Stacks.AlgebraicGeometry.ReflexiveModules RingedSpaceModuleAdjunction
+open Stacks.AlgebraicGeometry.ReflexiveModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -166,16 +166,16 @@ variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
 `k`: the dual of the sheaf of relative differentials. -/
 @[ega "IV 16.5.7" "special case", sga "1 III 5.2" "special case", sga "1 III 6.9" "special case"]
 def tangentSheaf : X.obj.left.Modules :=
-  dualSheaf (Scheme.Hom.relativeDifferentials X.obj.hom)
+  dualSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.obj.hom)
 
 /-- The sheaf of relative differentials `Ω_{X/k}` of a smooth projective scheme is finite locally
 free. -/
-instance : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-    (Scheme.Hom.relativeDifferentials X.obj.hom) :=
-  Scheme.Hom.isFiniteLocallyFree_relativeDifferentials X.obj.hom
+instance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.obj.hom) :=
+  AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials X.obj.hom
 
 /-- The tangent sheaf `𝒯_{X/k}` of a smooth projective scheme is finite locally free. -/
-instance : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (tangentSheaf X) :=
+instance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (tangentSheaf X) :=
   isFiniteLocallyFree_dualSheaf_of_schemeOpens _ inferInstance
 
 /-- The diagonal of a smooth projective scheme is a regular immersion. -/
@@ -191,7 +191,7 @@ variable {X} in
 /-- **`deg(Δ^![Δ]) = deg(c_d(𝒯_{X/k}) ∩ [X])`.** For `X` of dimension `d`, the Gysin map of the
 regular immersion `Δ : X ⟶ X × X` carries the class `[Δ] ∈ CH^d(X × X)` of the diagonal to a zero
 cycle class on `X` of the degree of `c_d(𝒯_{X/k}) ∩ [X]_d`. -/
-theorem zeroDegree_regularImmersionGysin_diag {d : ℕ} (hX : RelativeDimension X.obj.hom d) :
+theorem zeroDegree_regularImmersionGysin_diag {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     zeroDegree k ((diag X).hom.left ≫ (prod X X).obj.hom) (sub_self _)
         (regularImmersionGysin (prod X X).obj.hom (diag X).hom.left (isRegularImmersion_diag X) d d
           (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) =
@@ -199,19 +199,19 @@ theorem zeroDegree_regularImmersionGysin_diag {d : ℕ} (hX : RelativeDimension 
         (chowCohomologyCap (fieldChowSituation k) (gysinSystemOfInvertible _) X.obj.hom d
           (totalChernOfFiniteLocallyFree (fieldChowSituation k) X.obj.hom (tangentSheaf X) d) d
           (fundamentalChowClass (fieldChowSituation k) X.obj.hom d)) := by
-  have hP : RelativeDimension (prod X X).obj.hom (d + d) :=
+  have hP : AlgebraicGeometry.RelativeDimension (prod X X).obj.hom (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
-  have hY : RelativeDimension ((diag X).hom.left ≫ (prod X X).obj.hom) d :=
-    RelativeDimension.congr (diag_comp_hom X).symm hX
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (tangentSheaf X) d :=
+  have hY : AlgebraicGeometry.RelativeDimension ((diag X).hom.left ≫ (prod X X).obj.hom) d :=
+    AlgebraicGeometry.RelativeDimension.congr (diag_comp_hom X).symm hX
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (tangentSheaf X) d :=
     isFiniteLocallyFreeOfRank_dualSheaf _ d
-      (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hX)
+      (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hX)
   -- the normal sheaf of the diagonal is the tangent sheaf (Stacks 08S2)
   let eN : dualSheaf (conormalModule (diag X).hom.left) ≅ tangentSheaf X :=
     dualSheafIsoOfIso (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal X.obj.hom)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualSheaf (conormalModule (diag X).hom.left)) d :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eN.symm inferInstance
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eN.symm inferInstance
   -- the self-intersection formula `Δ^![Δ] = c_d(𝒩) ∩ [X]`
   rw [regularImmersionGysin_closedSubschemeClass_self (prod X X).obj.hom (diag X).hom.left
     (isRegularImmersion_diag X) d d (d + d) rfl hP hY]
@@ -241,7 +241,7 @@ variable {X} in
 /-- **`deg([Δ] · [Δ]) = deg(Δ^![Δ])`.** For `X` of dimension `d`, the intersection product of the
 class of the diagonal with itself in `CH^{2d}(X × X)` has the degree of `Δ^![Δ]`: by Stacks 0FFE,
 `[Δ] · [Δ] = Δ_*(Δ^![Δ])`, and proper pushforward preserves degrees. -/
-theorem codimensionDegree_diag_mul_diag {d : ℕ} (hX : RelativeDimension X.obj.hom d) :
+theorem codimensionDegree_diag_mul_diag {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     codimensionDegree (prod X X) (d + d)
         (codimensionIntersectionProduct k (prod X X).obj.hom d d
           (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
@@ -249,12 +249,12 @@ theorem codimensionDegree_diag_mul_diag {d : ℕ} (hX : RelativeDimension X.obj.
       zeroDegree k ((diag X).hom.left ≫ (prod X X).obj.hom) (sub_self _)
         (regularImmersionGysin (prod X X).obj.hom (diag X).hom.left (isRegularImmersion_diag X) d d
           (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) := by
-  have hP : RelativeDimension (prod X X).obj.hom (d + d) :=
+  have hP : AlgebraicGeometry.RelativeDimension (prod X X).obj.hom (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
   have := isIso_dimPart_self_ι _ hP
-  have hY : RelativeDimension ((diag X).hom.left ≫ (prod X X).obj.hom) d := by
+  have hY : AlgebraicGeometry.RelativeDimension ((diag X).hom.left ≫ (prod X X).obj.hom) d := by
     have key : ∀ (s : X.obj.left ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType s],
-        s = X.obj.hom → RelativeDimension s d := by
+        s = X.obj.hom → AlgebraicGeometry.RelativeDimension s d := by
       rintro s _ rfl
       exact hX
     exact key _ (diag_comp_hom X)

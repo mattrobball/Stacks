@@ -126,20 +126,22 @@ three-way equivalence, and these are inputs to it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u v₁ v₂ u₁ u₂
 
 /-! ### Transporting invertibility along bijections -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Invertibility of a map of modules transports along bijections of its source and its
 target.** Two maps of modules, over two possibly *different* rings, which agree up to a bijection
@@ -167,12 +169,13 @@ public theorem isIso_iff_isIso_of_bijective_comm {R₁ : Type u₁} {R₂ : Type
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The cohomology of a derived stalk over an affine open -/
 
 section AffineOpen
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X)
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X)
 
 /-- **The germ-localization of the cohomology of the derived sections is the cohomology of the
 derived stalk.** For `i : Spec A ⟶ X` whose germ comparison at `y` is inverted by `ε'` and for
@@ -187,10 +190,10 @@ scalars along it is exact and commutes with cohomology
 (`AlgebraicGeometry.flat_specGermRingHom` and
 `RingTheory.TorIndependence.flatDerivedHomologyIso`); and the derived localization of `RΓ(U, K)`
 is the derived stalk (`AlgebraicGeometry.derivedStalkAffineSectionsRestrictIso`). -/
-public def homologyDerivedStalkAffineSectionsRestrictIso (y : Spec A)
+public def homologyDerivedStalkAffineSectionsRestrictIso (y : AlgebraicGeometry.Spec A)
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (ε' : (Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
+    (ε' : (AlgebraicGeometry.Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
     (h₁ : ∀ x, ε' ((i.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (i.stalkMap y).hom (ε' z) = z) (n : ℤ) :
     (ModuleCat.extendScalars.{u, u, u} (specGermRingHom A y)).obj
@@ -202,9 +205,9 @@ public def homologyDerivedStalkAffineSectionsRestrictIso (y : Spec A)
   ((RingTheory.TorIndependence.flatDerivedHomologyIso.{u, u}
         (specGermRingHom A y) (flat_specGermRingHom A y) n).app
       ((affineDerivedSections i).obj K)).symm ≪≫
-    (DerivedCategory.homologyFunctor (ModuleCat.{u} ((Spec A).presheaf.stalk y)) n).mapIso
+    (DerivedCategory.homologyFunctor (ModuleCat.{u} ((AlgebraicGeometry.Spec A).presheaf.stalk y)) n).mapIso
       (derivedStalkAffineSectionsRestrictIso i y K hK ε' h₁ h₂) ≪≫
-    ((ModuleCat.restrictScalars.{u, u, u} ε').mapDerivedCategoryHomologyIso n).app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u, u, u} ε') n)).app
       ((derivedStalkFunctor (i y)).obj K)
 
 /-- **The two targets agree as sets.** The underlying function of
@@ -214,10 +217,10 @@ public def homologyDerivedStalkAffineSectionsRestrictIso (y : Spec A)
 `i : Spec 𝒪_{X'}(U') ⟶ X'`, the source of this bijection is the target of the germ-localized
 chart map of condition (2) of Stacks 0DJ8 and its target is the target of the pointwise map of
 condition (1). -/
-public theorem bijective_homologyDerivedStalkAffineSectionsRestrictIso (y : Spec A)
+public theorem bijective_homologyDerivedStalkAffineSectionsRestrictIso (y : AlgebraicGeometry.Spec A)
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (ε' : (Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
+    (ε' : (AlgebraicGeometry.Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
     (h₁ : ∀ x, ε' ((i.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (i.stalkMap y).hom (ε' z) = z) (n : ℤ) :
     Function.Bijective
@@ -228,15 +231,15 @@ public theorem bijective_homologyDerivedStalkAffineSectionsRestrictIso (y : Spec
 
 section OpenImmersion
 
-variable [IsOpenImmersion i]
+variable [AlgebraicGeometry.IsOpenImmersion i]
 
 /-- The inverse of the germ comparison of an open immersion inverts it, on elements. -/
-public theorem inv_stalkMap_stalkMap_apply (y : Spec A) (x : X.presheaf.stalk (i y)) :
+public theorem inv_stalkMap_stalkMap_apply (y : AlgebraicGeometry.Spec A) (x : X.presheaf.stalk (i y)) :
     (inv (i.stalkMap y)).hom ((i.stalkMap y).hom x) = x :=
   IsIso.hom_inv_id_apply (i.stalkMap y) x
 
 /-- The germ comparison of an open immersion inverts its inverse, on elements. -/
-public theorem stalkMap_inv_stalkMap_apply (y : Spec A) (z : (Spec A).presheaf.stalk y) :
+public theorem stalkMap_inv_stalkMap_apply (y : AlgebraicGeometry.Spec A) (z : (AlgebraicGeometry.Spec A).presheaf.stalk y) :
     (i.stalkMap y).hom ((inv (i.stalkMap y)).hom z) = z :=
   IsIso.inv_hom_id_apply (i.stalkMap y) z
 
@@ -244,7 +247,7 @@ public theorem stalkMap_inv_stalkMap_apply (y : Spec A) (z : (Spec A).presheaf.s
 stalk.** This is `AlgebraicGeometry.derivedStalkAffineSectionsRestrictIso` for `i` an open
 immersion, where the inverse of the germ comparison it asks for as data is the categorical
 inverse of the germ comparison. -/
-public def derivedStalkAffineSectionsInvIso (y : Spec A) (K : DerivedCategory X.Modules)
+public def derivedStalkAffineSectionsInvIso (y : AlgebraicGeometry.Spec A) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A y)).functor.obj
         ((affineDerivedSections i).obj K) ≅
@@ -259,7 +262,7 @@ derived stalk**, for `i` an open immersion. This is the form in which the compar
 conditions of Stacks 0DJ8 reads it at a chart: `i` is then `Spec 𝒪_{X'}(U') ⟶ X'`, the left-hand
 side is the target of the germ-localized chart map of condition (2) and the right-hand side is
 the target of the pointwise map of condition (1). -/
-public def homologyDerivedStalkAffineSectionsInvIso (y : Spec A)
+public def homologyDerivedStalkAffineSectionsInvIso (y : AlgebraicGeometry.Spec A)
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (n : ℤ) :
@@ -280,7 +283,7 @@ end AffineOpen
 
 section StalkSquare
 
-variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g) (x' : X')
 
 /-- **The pointwise map of Stacks 0DJ7, on the pure tensors of its source.** For a commutative
@@ -364,3 +367,4 @@ end StalkSquare
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,11 +83,11 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Topological
 open Stacks.Algebraization Stacks.Cohomology.FormalFunctions Stacks.ReesAlgebra
 open Stacks.AlgebraicGeometry.SubmoduleHomGlue
 open scoped AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 

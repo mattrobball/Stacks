@@ -112,171 +112,171 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
 
 /-- `AlgebraicGeometry.Space.siteInverseImageSquareComparison` is its own definition, as an
 equation of natural transformations, with its two outer factors written as the `Iso.symm` of
 the comparisons of Stacks 03LU. -/
-theorem siteInverseImageSquareComparison_def (comm : g' ≫ f = f' ≫ g) :
-    siteInverseImageSquareComparison f g f' g' comm =
-      (siteInverseImageComp f' g).symm.hom ≫
-        transportNatTrans (congrArg (fun k : X' ⟶ Y => siteInverseImage k) comm.symm) ≫
-        (siteInverseImageComp g' f).symm.inv := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_def (comm : g' ≫ f = f' ≫ g) :
+    Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison f g f' g' comm =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g).symm.hom ≫
+        transportNatTrans (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm.symm) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g' f).symm.inv := rfl
 
 /-- `AlgebraicGeometry.Space.siteBaseChangeMap` is its own definition, as an equation of
 natural transformations. -/
-theorem siteBaseChangeMap_def (comm : g' ≫ f = f' ≫ g) :
-    siteBaseChangeMap f g f' g' comm =
-      Stacks.Cohomology.BaseChange.mate (ringedAdjunction g) (ringedAdjunction g')
-        (ringedDirectImage f) (ringedDirectImage f')
-        (ringedDirectImageSquareIso f g f' g' comm) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteBaseChangeMap_def (comm : g' ≫ f = f' ≫ g) :
+    Stacks.AlgebraicGeometry.Space.siteBaseChangeMap f g f' g' comm =
+      Stacks.Cohomology.BaseChange.mate (Stacks.AlgebraicGeometry.Space.ringedAdjunction g) (Stacks.AlgebraicGeometry.Space.ringedAdjunction g')
+        (Stacks.AlgebraicGeometry.Space.ringedDirectImage f) (Stacks.AlgebraicGeometry.Space.ringedDirectImage f')
+        (Stacks.AlgebraicGeometry.Space.ringedDirectImageSquareIso f g f' g' comm) := rfl
 
 end Square
 
 section Horizontal
 
-variable {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
+variable {X X' X'' Y Y' Y'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y) (g' : X' ⟶ X) (h : Y'' ⟶ Y') (g'' : X'' ⟶ X')
 
 /-! ### The five hypotheses of the abstract pasting law, in its own idiom -/
 
 /-- The pentagon of Stacks 03LU for the composite `f'' ≫ h ≫ g` along the bottom of the
 rectangle. -/
-theorem sitePasting_pentagon_bottom (M : SiteModules B S hS Y) :
-    (siteInverseImageComp f'' h).symm.hom.app ((siteInverseImage g).obj M) ≫
-        (siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_bottom (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' h).symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g)
           (Category.assoc f'' h g).symm).symm.hom.app M =
-      (siteInverseImage f'').map ((siteInverseImageComp h g).symm.hom.app M) ≫
-        (siteInverseImageComp f'' (h ≫ g)).symm.hom.app M :=
-  siteInverseImageComp_assoc_right_app f'' h g M
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage f'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm.hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' (h ≫ g)).symm.hom.app M :=
+  Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_right_app f'' h g M
 
 /-- The pentagon of Stacks 03LU for the composite `(g'' ≫ g') ≫ f` along the top of the
 rectangle. -/
-theorem sitePasting_pentagon_top (M : SiteModules B S hS Y) :
-    (siteInverseImageComp g'' g').symm.hom.app ((siteInverseImage f).obj M) ≫
-        (siteInverseImageComp (g'' ≫ g') f).symm.hom.app M =
-      (siteInverseImage g'').map ((siteInverseImageComp g' f).symm.hom.app M) ≫
-        (siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_top (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage f).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (g'' ≫ g') f).symm.hom.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage g'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp g' f).symm.hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f)
           (Category.assoc g'' g' f)).symm.hom.app M :=
-  siteInverseImageComp_assoc_left_app g'' g' f M
+  Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_left_app g'' g' f M
 
 /-- The pentagon of Stacks 03LU for the diagonal composite `g'' ≫ f' ≫ g` of the rectangle. -/
-theorem sitePasting_pentagon_middle (M : SiteModules B S hS Y) :
-    (siteInverseImageComp g'' f').symm.hom.app ((siteInverseImage g).obj M) ≫
-        (siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_middle (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' f').symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g)
           (Category.assoc g'' f' g).symm).symm.hom.app M =
-      (siteInverseImage g'').map ((siteInverseImageComp f' g).symm.hom.app M) ≫
-        (siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm.hom.app M :=
-  siteInverseImageComp_assoc_named_app g'' f' g (g'' ≫ f' ≫ g)
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage g'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g).symm.hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm.hom.app M :=
+  Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named_app g'' f' g (g'' ≫ f' ≫ g)
     (Category.assoc g'' f' g).symm rfl M
 
 /-- The compatibility of the inverse-image comparison with the commutativity of the right-hand
 square. -/
-theorem sitePasting_congr_rightSquare (comm : g' ≫ f = f' ≫ g)
-    (hW : g'' ≫ f' ≫ g = (g'' ≫ g') ≫ f) (M : SiteModules B S hS Y) :
-    (siteInverseImage g'').map
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_congr_rightSquare (comm : g' ≫ f = f' ≫ g)
+    (hW : g'' ≫ f' ≫ g = (g'' ≫ g') ≫ f) (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImage g'').map
           ((transportNatTrans
-            (congrArg (fun k : X' ⟶ Y => siteInverseImage k) comm.symm)).app M) ≫
-        (siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f)
+            (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm.symm)).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f)
           (Category.assoc g'' g' f)).symm.hom.app M =
-      (siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm.hom.app M ≫
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm.hom.app M ≫
         (transportNatTrans
-          (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hW)).app M :=
-  siteInverseImageComp'_congr_right g'' comm.symm (g'' ≫ f' ≫ g) rfl
+          (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hW)).app M :=
+  Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_congr_right g'' comm.symm (g'' ≫ f' ≫ g) rfl
     ((g'' ≫ g') ≫ f) (Category.assoc g'' g' f) hW M
 
 /-- The compatibility of the inverse-image comparison with the commutativity of the left-hand
 square. -/
-theorem sitePasting_congr_leftSquare (comm' : g'' ≫ f' = f'' ≫ h)
-    (hR : f'' ≫ h ≫ g = g'' ≫ f' ≫ g) (M : SiteModules B S hS Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_congr_leftSquare (comm' : g'' ≫ f' = f'' ≫ h)
+    (hR : f'' ≫ h ≫ g = g'' ≫ f' ≫ g) (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
     (transportNatTrans
-            (congrArg (fun k : X'' ⟶ Y' => siteInverseImage k) comm'.symm)).app
-          ((siteInverseImage g).obj M) ≫
-        (siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g)
+            (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm'.symm)).app
+          ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g)
           (Category.assoc g'' f' g).symm).symm.hom.app M =
-      (siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g)
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g)
           (Category.assoc f'' h g).symm).symm.hom.app M ≫
         (transportNatTrans
-          (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hR)).app M :=
-  siteInverseImageComp'_congr_left comm'.symm g (f'' ≫ h ≫ g)
+          (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hR)).app M :=
+  Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_congr_left comm'.symm g (f'' ≫ h ≫ g)
     (Category.assoc f'' h g).symm (g'' ≫ f' ≫ g) (Category.assoc g'' f' g).symm hR M
 
 /-! ### The pasting -/
 
 /-- The horizontal pasting of the three square comparisons of a rectangle, with every
 comparison written out as its three factors. -/
-theorem sitePasting_factors (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sitePasting_factors (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
     (hW : g'' ≫ f' ≫ g = (g'' ≫ g') ≫ f) (hR : f'' ≫ h ≫ g = g'' ≫ f' ≫ g)
-    (M : SiteModules B S hS Y) :
-    (siteInverseImage f'').map ((siteInverseImageComp h g).symm.inv.app M) ≫
-        ((siteInverseImageComp f'' h).symm.hom.app ((siteInverseImage g).obj M) ≫
+    (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImage f'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm.inv.app M) ≫
+        ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' h).symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
           (transportNatTrans
-              (congrArg (fun k : X'' ⟶ Y' => siteInverseImage k) comm'.symm)).app
-            ((siteInverseImage g).obj M) ≫
-          (siteInverseImageComp g'' f').symm.inv.app ((siteInverseImage g).obj M)) ≫
-        (siteInverseImage g'').map
-          ((siteInverseImageComp f' g).symm.hom.app M ≫
+              (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm'.symm)).app
+            ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
+          (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' f').symm.inv.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImage g'').map
+          ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g).symm.hom.app M ≫
             (transportNatTrans
-              (congrArg (fun k : X' ⟶ Y => siteInverseImage k) comm.symm)).app M ≫
-            (siteInverseImageComp g' f).symm.inv.app M) ≫
-        (siteInverseImageComp g'' g').symm.hom.app ((siteInverseImage f).obj M) =
-      (siteInverseImageComp f'' (h ≫ g)).symm.hom.app M ≫
-        (transportNatTrans (congrArg (fun k : X'' ⟶ Y => siteInverseImage k)
-          (comp_rectangle f f' f'' g g' h g'' comm comm').symm)).app M ≫
-        (siteInverseImageComp (g'' ≫ g') f).symm.inv.app M :=
+              (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm.symm)).app M ≫
+            (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g' f).symm.inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage f).obj M) =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' (h ≫ g)).symm.hom.app M ≫
+        (transportNatTrans (congrArg (fun k : X'' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k)
+          (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm').symm)).app M ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (g'' ≫ g') f).symm.inv.app M :=
   squareComparison_horizontal
-    (siteInverseImageComp h g).symm (siteInverseImageComp g'' g').symm
-    (siteInverseImageComp f' g).symm (siteInverseImageComp g' f).symm
-    (siteInverseImageComp f'' h).symm (siteInverseImageComp g'' f').symm
-    (siteInverseImageComp f'' (h ≫ g)).symm (siteInverseImageComp (g'' ≫ g') f).symm
-    (siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g) (Category.assoc f'' h g).symm).symm
-    (siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f) (Category.assoc g'' g' f)).symm
-    (siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm
-    (siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g) (Category.assoc g'' f' g).symm).symm
-    (congrArg (fun k : X' ⟶ Y => siteInverseImage k) comm.symm)
-    (congrArg (fun k : X'' ⟶ Y' => siteInverseImage k) comm'.symm)
-    (congrArg (fun k : X'' ⟶ Y => siteInverseImage k)
-      (comp_rectangle f f' f'' g g' h g'' comm comm').symm)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hW)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hR)
-    (sitePasting_pentagon_bottom f'' g h) (sitePasting_pentagon_top f g' g'')
-    (sitePasting_pentagon_middle f' g g'')
-    (sitePasting_congr_rightSquare f f' g g' g'' comm hW)
-    (sitePasting_congr_leftSquare f' f'' g h g'' comm' hR) M
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g' f).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' f').symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' (h ≫ g)).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (g'' ≫ g') f).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f'' ≫ h) g (f'' ≫ h ≫ g) (Category.assoc f'' h g).symm).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (g' ≫ f) ((g'' ≫ g') ≫ f) (Category.assoc g'' g' f)).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g'' (f' ≫ g) (g'' ≫ f' ≫ g) rfl).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (g'' ≫ f') g (g'' ≫ f' ≫ g) (Category.assoc g'' f' g).symm).symm
+    (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm.symm)
+    (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm'.symm)
+    (congrArg (fun k : X'' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k)
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm').symm)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hW)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hR)
+    (Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_bottom f'' g h) (Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_top f g' g'')
+    (Stacks.AlgebraicGeometry.Space.sitePasting_pentagon_middle f' g g'')
+    (Stacks.AlgebraicGeometry.Space.sitePasting_congr_rightSquare f f' g g' g'' comm hW)
+    (Stacks.AlgebraicGeometry.Space.sitePasting_congr_leftSquare f' f'' g h g'' comm' hR) M
 
 /-- The comparison of the two composite inverse images around a rectangle is the horizontal
 pasting of the comparisons of its two squares, read through the comparisons of Stacks 03LU. -/
-theorem siteInverseImageSquareComparison_horizontal (comm : g' ≫ f = f' ≫ g)
-    (comm' : g'' ≫ f' = f'' ≫ h) (M : SiteModules B S hS Y) :
-    (siteInverseImage f'').map ((siteInverseImageComp h g).symm.inv.app M) ≫
-        (siteInverseImageSquareComparison f' h f'' g'' comm').app
-          ((siteInverseImage g).obj M) ≫
-        (siteInverseImage g'').map
-          ((siteInverseImageSquareComparison f g f' g' comm).app M) ≫
-        (siteInverseImageComp g'' g').symm.hom.app ((siteInverseImage f).obj M) =
-      (siteInverseImageSquareComparison f (h ≫ g) f'' (g'' ≫ g')
-        (comp_rectangle f f' f'' g g' h g'' comm comm')).app M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_horizontal (comm : g' ≫ f = f' ≫ g)
+    (comm' : g'' ≫ f' = f'' ≫ h) (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Y) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImage f'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm.inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison f' h f'' g'' comm').app
+          ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImage g'').map
+          ((Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison f g f' g' comm).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm.hom.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage f).obj M) =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison f (h ≫ g) f'' (g'' ≫ g')
+        (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm')).app M :=
   Stacks.CategoryTheory.squareComparison_app_of_eq
-    (siteInverseImageComp h g).symm (siteInverseImageComp g'' g').symm
-    (siteInverseImageComp f' g).symm (siteInverseImageComp g' f).symm
-    (siteInverseImageComp f'' h).symm (siteInverseImageComp g'' f').symm
-    (siteInverseImageComp f'' (h ≫ g)).symm (siteInverseImageComp (g'' ≫ g') f).symm
-    (congrArg (fun k : X' ⟶ Y => siteInverseImage k) comm.symm)
-    (congrArg (fun k : X'' ⟶ Y' => siteInverseImage k) comm'.symm)
-    (congrArg (fun k : X'' ⟶ Y => siteInverseImage k)
-      (comp_rectangle f f' f'' g g' h g'' comm comm').symm)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g' f).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' f').symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f'' (h ≫ g)).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (g'' ≫ g') f).symm
+    (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm.symm)
+    (congrArg (fun k : X'' ⟶ Y' => Stacks.AlgebraicGeometry.Space.siteInverseImage k) comm'.symm)
+    (congrArg (fun k : X'' ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k)
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm').symm)
     _ _ _
-    (siteInverseImageSquareComparison_def f g f' g' comm)
-    (siteInverseImageSquareComparison_def f' h f'' g'' comm')
-    (siteInverseImageSquareComparison_def f (h ≫ g) f'' (g'' ≫ g')
-      (comp_rectangle f f' f'' g g' h g'' comm comm'))
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_def f g f' g' comm)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_def f' h f'' g'' comm')
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_def f (h ≫ g) f'' (g'' ≫ g')
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm'))
     M
-    (sitePasting_factors f f' f'' g g' h g'' comm comm'
+    (Stacks.AlgebraicGeometry.Space.sitePasting_factors f f' f'' g g' h g'' comm comm'
       (by rw [Category.assoc, comm]) (by rw [← Category.assoc, ← comm', Category.assoc]) M)
 
 /-! ### Stacks 0E47 in degree zero -/
@@ -284,27 +284,27 @@ theorem siteInverseImageSquareComparison_horizontal (comm : g' ≫ f = f' ≫ g)
 /-- Stacks 0E47 in degree zero: for two commutative squares of algebraic spaces sharing a
 vertical edge, the degree-zero base change map of the pasted rectangle is the composite of the
 base change maps of the two squares, read through the comparisons of Stacks 03LU. -/
-theorem siteBaseChangeMap_horizontal (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
-    (K : SiteModules B S hS X) :
-    (siteInverseImageComp h g).symm.inv.app ((ringedDirectImage f).obj K) ≫
-        (siteInverseImage h).map ((siteBaseChangeMap f g f' g' comm).app K) ≫
-        (siteBaseChangeMap f' h f'' g'' comm').app ((siteInverseImage g').obj K) ≫
-        (ringedDirectImage f'').map ((siteInverseImageComp g'' g').symm.hom.app K) =
-      (siteBaseChangeMap f (h ≫ g) f'' (g'' ≫ g')
-        (comp_rectangle f f' f'' g g' h g'' comm comm')).app K := by
-  rw [siteBaseChangeMap_def f g f' g' comm, siteBaseChangeMap_def f' h f'' g'' comm',
-    siteBaseChangeMap_def f (h ≫ g) f'' (g'' ≫ g')
-      (comp_rectangle f f' f'' g g' h g'' comm comm')]
-  exact Stacks.Cohomology.BaseChange.mate_horizontal (ringedAdjunction f) (ringedAdjunction f')
-    (ringedAdjunction f'') (ringedAdjunction g) (ringedAdjunction g') (ringedAdjunction h)
-    (ringedAdjunction g'') (ringedAdjunction (h ≫ g)) (ringedAdjunction (g'' ≫ g'))
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteBaseChangeMap_horizontal (comm : g' ≫ f = f' ≫ g) (comm' : g'' ≫ f' = f'' ≫ h)
+    (K : Stacks.AlgebraicGeometry.Space.SiteModules B S hS X) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm.inv.app ((Stacks.AlgebraicGeometry.Space.ringedDirectImage f).obj K) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImage h).map ((Stacks.AlgebraicGeometry.Space.siteBaseChangeMap f g f' g' comm).app K) ≫
+        (Stacks.AlgebraicGeometry.Space.siteBaseChangeMap f' h f'' g'' comm').app ((Stacks.AlgebraicGeometry.Space.siteInverseImage g').obj K) ≫
+        (Stacks.AlgebraicGeometry.Space.ringedDirectImage f'').map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm.hom.app K) =
+      (Stacks.AlgebraicGeometry.Space.siteBaseChangeMap f (h ≫ g) f'' (g'' ≫ g')
+        (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm')).app K := by
+  rw [Stacks.AlgebraicGeometry.Space.siteBaseChangeMap_def f g f' g' comm, Stacks.AlgebraicGeometry.Space.siteBaseChangeMap_def f' h f'' g'' comm',
+    Stacks.AlgebraicGeometry.Space.siteBaseChangeMap_def f (h ≫ g) f'' (g'' ≫ g')
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm')]
+  exact Stacks.Cohomology.BaseChange.mate_horizontal (Stacks.AlgebraicGeometry.Space.ringedAdjunction f) (Stacks.AlgebraicGeometry.Space.ringedAdjunction f')
+    (Stacks.AlgebraicGeometry.Space.ringedAdjunction f'') (Stacks.AlgebraicGeometry.Space.ringedAdjunction g) (Stacks.AlgebraicGeometry.Space.ringedAdjunction g') (Stacks.AlgebraicGeometry.Space.ringedAdjunction h)
+    (Stacks.AlgebraicGeometry.Space.ringedAdjunction g'') (Stacks.AlgebraicGeometry.Space.ringedAdjunction (h ≫ g)) (Stacks.AlgebraicGeometry.Space.ringedAdjunction (g'' ≫ g'))
     _ _ _
-    (siteInverseImageComp h g).symm (siteInverseImageComp g'' g').symm _ _ _
-    (conjugateEquiv_siteInverseImageSquareComparison f g f' g' comm)
-    (conjugateEquiv_siteInverseImageSquareComparison f' h f'' g'' comm')
-    (conjugateEquiv_siteInverseImageSquareComparison f (h ≫ g) f'' (g'' ≫ g')
-      (comp_rectangle f f' f'' g g' h g'' comm comm'))
-    (siteInverseImageSquareComparison_horizontal f f' f'' g g' h g'' comm comm') K
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp h g).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g'' g').symm _ _ _
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_siteInverseImageSquareComparison f g f' g' comm)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_siteInverseImageSquareComparison f' h f'' g'' comm')
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_siteInverseImageSquareComparison f (h ≫ g) f'' (g'' ≫ g')
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle f f' f'' g g' h g'' comm comm'))
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageSquareComparison_horizontal f f' f'' g g' h g'' comm comm') K
 
 end Horizontal
 

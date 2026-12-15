@@ -35,7 +35,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites Stacks.WeakSites.ExtColimit Stacks.WeakSites.ColimitSiteCohomology
   Stacks.EtaleCohomology.TransitionBaseChange Stacks.Homology
 

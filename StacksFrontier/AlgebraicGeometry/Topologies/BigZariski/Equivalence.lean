@@ -32,7 +32,8 @@ surjectivity then follow from the identification of sections.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe u v
 
@@ -344,7 +345,7 @@ private theorem isSheafFor_bigCover
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hp'
   let e : j.obj O ≅ T := Over.isoMk (Iso.refl _) (by simp [O, j,
     SmallZariski.final, smallZariskiToBigZariskiFunctor])
-  have hp'' := (isSheafFor_postcomp_iso P (fun i => j.map (q i)) e).mp hp'
+  have hp'' := (CategoryTheory.isSheafFor_postcomp_iso P (fun i => j.map (q i)) e).mp hp'
   let eY (i : E.I₀) : j.obj (Y i) ≅ E.X i :=
     Over.isoMk (Iso.refl _) (by simp [Y, j])
   have heq (i : E.I₀) : j.map (q i) ≫ e.hom = (eY i).hom ≫ E.f i := by
@@ -684,3 +685,4 @@ public theorem characterizeSheafBigZariski_functor :
       bigZariskiSheafRestriction.{u, v} B S hS := rfl
 
 end AlgebraicGeometry
+end Stacks

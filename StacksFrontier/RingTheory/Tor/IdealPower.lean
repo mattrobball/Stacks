@@ -50,7 +50,7 @@ noncomputable section
 
 namespace Stacks.TorIdealPowerVanishing
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 

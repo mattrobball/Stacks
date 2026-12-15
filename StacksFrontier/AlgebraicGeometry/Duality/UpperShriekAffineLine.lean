@@ -62,8 +62,8 @@ compactification, and the comparison with `ℙ¹_Y` is the one built into [Stack
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -73,10 +73,10 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] (Y : FTS S)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (Y : AlgebraicGeometry.FTS S)
 
 /-- The affine line `𝔸¹_Y` over an object `Y` of `FTS S`, as an object of `FTS S`. -/
-abbrev affineLineFTS : FTS S := FTS.mk ((𝔸(PUnit.{u+1}; Y.left) ↘ Y.left) ≫ Y.hom)
+abbrev affineLineFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk ((𝔸(PUnit.{u+1}; Y.left) ↘ Y.left) ≫ Y.hom)
 
 /-- The projection `𝔸¹_Y ⟶ Y`, as a morphism of `FTS S`. -/
 abbrev affineLineProj : affineLineFTS Y ⟶ Y :=
@@ -85,7 +85,7 @@ abbrev affineLineProj : affineLineFTS Y ⟶ Y :=
 /-- The projection `𝔸¹_Y ⟶ Y` is smooth of relative dimension one. -/
 instance smoothOfRelativeDimension_affineLineProj_left :
     SmoothOfRelativeDimension 1 (affineLineProj Y).left :=
-  AffineSpace.smoothOfRelativeDimension_line Y.left
+  AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension_line Y.left
 
 /-- The projection `𝔸¹_Y ⟶ Y` is a smooth morphism. -/
 instance smooth_affineLineProj_left : Smooth (affineLineProj Y).left :=
@@ -96,20 +96,20 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 theorem topologicalKrullDimAt_fiber_affineLineProj (x : (affineLineFTS Y).left) :
     topologicalKrullDimAt ((affineLineProj Y).left.fiber ((affineLineProj Y).left x))
       ((affineLineProj Y).left.asFiber x) = ((1 : ℕ) : WithBot ℕ∞) :=
-  fiberDimensionAt_eq_of_smoothOfRelativeDimension _ 1 x
+  AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension _ 1 x
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- `𝔸¹_Y ⟶ Y` is a Cohen–Macaulay morphism: it is flat with smooth, hence Cohen–Macaulay,
 fibres. -/
 theorem isCohenMacaulay_affineLineProj :
-    (affineLineProj Y).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left _) :=
-  (isCohenMacaulay_iff_flat_and_fibers _ _).2
-    ⟨inferInstance, isCohenMacaulay_fiber_of_smooth _⟩
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (affineLineProj Y).left (isLocallyNoetherian_fiber_left _)) :=
+  (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers _ _).2
+    ⟨inferInstance, AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth _⟩
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- `𝔸¹_Y ⟶ Y` is a local complete intersection morphism, being smooth. -/
 theorem isLocalCompleteIntersectionMorphism_affineLineProj :
-    IsLocalCompleteIntersectionMorphism (affineLineProj Y).left := fun x =>
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (affineLineProj Y).left := fun x =>
   SmoothLocus.koszulAt_of_smoothAt (InfinitesimalLifting.smoothAt_of_smooth _ x)
 
 /-- The one coordinate of `ℙ¹` other than the zeroth. -/
@@ -124,19 +124,19 @@ def lineChartEquiv : PUnit.{u+1} ≃ {j : Fin (1 + 1) // j ≠ 0} where
     · rfl
 
 /-- The standard chart `𝔸¹_Y ⟶ ℙ¹_Y`, an open immersion over `Y`. -/
-def affineLineChart : (affineLineFTS Y).left ⟶ projectiveSpaceOver 1 Y.left :=
-  projectiveSpaceOver.affineChart 1 0 lineChartEquiv.{u} Y.left
+def affineLineChart : (affineLineFTS Y).left ⟶ AlgebraicGeometry.projectiveSpaceOver 1 Y.left :=
+  AlgebraicGeometry.projectiveSpaceOver.affineChart 1 0 lineChartEquiv.{u} Y.left
 
 /-- The standard chart `𝔸¹_Y ⟶ ℙ¹_Y` is an open immersion. -/
 instance isOpenImmersion_affineLineChart : IsOpenImmersion (affineLineChart Y) :=
-  inferInstanceAs (IsOpenImmersion (projectiveSpaceOver.affineChart 1 0 lineChartEquiv.{u} Y.left))
+  inferInstanceAs (IsOpenImmersion (AlgebraicGeometry.projectiveSpaceOver.affineChart 1 0 lineChartEquiv.{u} Y.left))
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The standard chart `𝔸¹_Y ⟶ ℙ¹_Y` composed with the structure morphism `ℙ¹_Y ⟶ Y` is the
 projection `𝔸¹_Y ⟶ Y`. -/
 theorem affineLineChart_over :
-    affineLineChart Y ≫ (projectiveSpaceOver 1 Y.left ↘ Y.left) = (affineLineProj Y).left :=
-  projectiveSpaceOver.affineChart_over 1 0 lineChartEquiv.{u} Y.left
+    affineLineChart Y ≫ (AlgebraicGeometry.projectiveSpaceOver 1 Y.left ↘ Y.left) = (affineLineProj Y).left :=
+  AlgebraicGeometry.projectiveSpaceOver.affineChart_over 1 0 lineChartEquiv.{u} Y.left
 
 /-- A sheaf of modules isomorphic to zero has trivial stalks. -/
 theorem not_nontrivial_stalk_of_isZero {Z : Scheme.{u}} {M : Z.Modules} (hM : IsZero M) (z : Z) :
@@ -152,7 +152,7 @@ section UpperShriek
 
 open ClosedOpenProperFactorization
 
-variable (j : CompactificationOf (Over.mk (affineLineProj Y).left))
+variable (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineProj Y).left))
 
 /-- The cohomology sheaves of `f^!𝒪_Y` for `f : 𝔸¹_Y ⟶ Y` vanish outside degree `-1`. -/
 theorem isZero_upperShriekHomology_affineLineProj (k : ℤ) (hk : k ≠ -1) :
@@ -166,18 +166,18 @@ identifies `Ω_{𝔸¹_Y/Y}` with `H^{-1}(f^!𝒪_Y)`, and `Ω_{𝔸¹_Y/Y}` is 
 theorem nonempty_upperShriekHomology_affineLineProj_iso :
     Nonempty (upperShriekHomology (affineLineProj Y) j (-1) ≅
       SheafOfModules.unit (affineLineFTS Y).left.ringCatSheaf) := by
-  have := isProper_projectiveSpaceOver 1 Y.left
+  have := AlgebraicGeometry.isProper_projectiveSpaceOver 1 Y.left
   obtain ⟨r, -, hr, A, V, n, -, hdisj, hcov, hn, hφ⟩ :=
     exists_fundamentalClass_of_isLocalCompleteIntersection (affineLineProj Y)
-      (affineLineChart Y) (projectiveSpaceOver 1 Y.left ↘ Y.left) (affineLineChart_over Y)
+      (affineLineChart Y) (AlgebraicGeometry.projectiveSpaceOver 1 Y.left ↘ Y.left) (affineLineChart_over Y)
       (isLocalCompleteIntersectionMorphism_affineLineProj Y) j
   have hr1 : ∀ x, r x = 1 := fun x => by
     by_contra h
     exact not_nontrivial_stalk_of_isZero
       (isZero_upperShriekHomology_affineLineProj Y j (-r x) (by omega)) x ((hr x (-r x)).2 rfl)
   have hψ : ∀ a : ULift.{u} A, ∃ ψ : (Scheme.Modules.restrictFunctor (V a.down).ι).obj
-          (Scheme.Modules.exteriorPower
-            (Scheme.Hom.relativeDifferentials (affineLineProj Y).left) (1 : ℤ)) ⟶
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (affineLineProj Y).left) (1 : ℤ)) ⟶
         (Scheme.Modules.restrictFunctor (V a.down).ι).obj
           (upperShriekHomology (affineLineProj Y) j (-1)),
         ∀ y : (V a.down).toScheme,
@@ -197,7 +197,7 @@ theorem nonempty_upperShriekHomology_affineLineProj_iso :
     rw [← hcov]
     exact le_antisymm (iSup_le fun a => le_iSup V a.down)
       (iSup_le fun a => le_iSup (fun b : ULift.{u} A => V b.down) ⟨a⟩)
-  have hdisj' : Pairwise (Function.onFun Disjoint fun a : ULift.{u} A => V a.down) :=
+  have hdisj' : _root_.Pairwise (Function.onFun Disjoint fun a : ULift.{u} A => V a.down) :=
     fun a b hab => hdisj (fun h => hab (ULift.ext h))
   obtain ⟨Φ, hΦ⟩ := SmoothLocus.exists_hom_restrict_eq_of_pairwise_disjoint _ hcov' hdisj' ψ
   have hΦs : ∀ x, IsIso ((Stacks.ConormalSequenceRight.stalkAb _ x).map Φ) := by
@@ -210,8 +210,8 @@ theorem nonempty_upperShriekHomology_affineLineProj_iso :
     rw [hΦ a]
     exact hψs a ⟨x, hxa⟩
   have : IsIso Φ := Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk Φ hΦs
-  exact ⟨(asIso Φ).symm ≪≫ Scheme.Modules.exteriorPowerOneIsoSelf _ ≪≫
-    AffineSpace.relativeDifferentialsIsoUnit Y.left⟩
+  exact ⟨(asIso Φ).symm ≪≫ AlgebraicGeometry.Scheme.Modules.exteriorPowerOneIsoSelf _ ≪≫
+    AlgebraicGeometry.AffineSpace.relativeDifferentialsIsoUnit Y.left⟩
 
 end UpperShriek
 
@@ -235,20 +235,20 @@ def quasiCoherentDerivedTensorFlipObjShiftIso (n : ℤ) :
   ((ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
     (quasiCoherentDerivedTensorFlipObjCompιIso Z (O⟦n⟧) ≪≫
       Functor.isoWhiskerLeft ι ((derivedTensor Z).flip.mapIso ((ι.commShiftIso n).app O)) ≪≫
-      Functor.whiskerLeftFlipObjShiftIsoOfUnitor (derivedTensor Z) ι O.obj ρ n ≪≫
+      CategoryTheory.Functor.whiskerLeftFlipObjShiftIsoOfUnitor (derivedTensor Z) ι O.obj ρ n ≪≫
       (ι.commShiftIso n).symm)
 
 end Shift
 
 section Main
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^! ≅ Lf^*(-) ⊗ᴸ f^!𝒪_Y` on `D⁺_QCoh(𝒪_Y)`, naturally,** for a perfect morphism `f` of
 `FTS S`: the maps `μ_{f,K}` of [Stacks, Tag 0B6T] are natural in `K` and invertible for `K`
 bounded below by [Stacks, Tag 0B6U] (e). -/
-def upperShriekPlusCompιIsoPullbackTensor [Perfect f.left] :
+def upperShriekPlusCompιIsoPullbackTensor [AlgebraicGeometry.Perfect f.left] :
     upperShriekPlus f j ⋙ ObjectProperty.ι _ ≅
       ObjectProperty.ι _ ⋙ quasiCoherentDerivedPullback' f.left ⋙
         (quasiCoherentDerivedTensor X.left).flip.obj
@@ -267,7 +267,7 @@ def upperShriekPlusCompιIsoPullbackTensor [Perfect f.left] :
 
 end Main
 
-variable (j : CompactificationOf (Over.mk (affineLineProj Y).left))
+variable (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineProj Y).left))
 
 /-- **`f^!𝒪_Y ≅ 𝒪_{𝔸¹_Y}[1]`** in `D_QCoh(𝒪_{𝔸¹_Y})` for the projection `f : 𝔸¹_Y ⟶ Y`. -/
 theorem nonempty_upperShriek_structureSheaf_affineLineProj_iso :

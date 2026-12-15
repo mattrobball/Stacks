@@ -30,9 +30,10 @@ the inverse of an equivalence of sites — `F` is an equivalence as soon as `F'`
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v₁ w₁ v₂ w₂
 
@@ -144,3 +145,4 @@ end Restriction
 end Deformation.AlgebraExtension
 
 end
+end Stacks

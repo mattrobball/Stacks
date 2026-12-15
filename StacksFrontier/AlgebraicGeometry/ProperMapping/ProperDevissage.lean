@@ -69,12 +69,12 @@ Let `f : X ⟶ S` be quasi-compact and quasi-separated with `S` locally Noetheri
 quasi-coherent. If `f_* T₁` and `f_* T₃` are coherent, so is `f_* T₂`. -/
 theorem isCoherent_pushforward_of_shortExact (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
     (T : ShortComplex X.Modules) (hT : T.ShortExact) [T.X₂.IsQuasicoherent]
-    (h₁ : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₁))
-    (h₃ : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₃)) :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₂) := by
+    (h₁ : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₁))
+    (h₃ : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₃)) :
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj T.X₂) := by
   have hqc₂ : ((Scheme.Modules.pushforward f).obj T.X₂).IsQuasicoherent := inferInstance
   have hqc₃ : ((Scheme.Modules.pushforward f).obj T.X₃).IsQuasicoherent :=
-    @_root_.isQuasicoherent_of_isCoherent _ _ _ _ h₃
+    @isQuasicoherent_of_isCoherent _ _ _ _ h₃
   obtain ⟨hexact, hmono⟩ :=
     (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
       (Scheme.Modules.pushforward f)).1 inferInstance T hT
@@ -90,7 +90,7 @@ theorem isCoherent_pushforward_of_shortExact (f : X ⟶ S) [QuasiCompact f] [Qua
   have hQqc : (Abelian.coimage ((Scheme.Modules.pushforward f).map T.g)).IsQuasicoherent :=
     QuasicoherentColimits.isQuasicoherent_cokernel
       (kernel.ι ((Scheme.Modules.pushforward f).map T.g))
-  have hQ : _root_.SheafOfModules.IsCoherent
+  have hQ : Root.SheafOfModules.IsCoherent
       (Abelian.coimage ((Scheme.Modules.pushforward f).map T.g)) :=
     @CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent S ‹_› _ _ hQqc h₃
       (Abelian.factorThruCoimage ((Scheme.Modules.pushforward f).map T.g))
@@ -108,21 +108,21 @@ Let `f : X ⟶ S` be quasi-compact and quasi-separated with `S` locally Noetheri
 Then `f_* F` is coherent for every coherent `F`. -/
 theorem isCoherent_pushforward_of_forall_hasIdealFiltration
     (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (hdev : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hdev : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       CoherentDevissage.HasIdealFiltration G)
     (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
       [AlgebraicGeometry.IsIntegral Z] (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
-      _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+      Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
         ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)))
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
   CoherentDevissage.property_of_forall_hasIdealFiltration
-    (fun G => _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G)) hdev
+    (fun G => Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G)) hdev
     (CoherentDevissage.isCoherent_of_isZero
       ((Scheme.Modules.pushforward f).map_isZero CoherentDevissage.isZero_terminal))
     (fun T hT _h₁ h₂ _h₃ hP₁ hP₃ =>
-      have : T.X₂.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ T.X₂ h₂
+      have : T.X₂.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ T.X₂ h₂
       isCoherent_pushforward_of_shortExact f T hT hP₁ hP₃)
     hideal F hF
 
@@ -130,9 +130,9 @@ theorem isCoherent_pushforward_of_forall_hasIdealFiltration
 quasi-coherent, the direct image `f_* F` is coherent exactly when it is of finite type. -/
 theorem isCoherent_pushforward_iff_isFiniteType (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) ↔
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) ↔
       _root_.SheafOfModules.IsFiniteType ((Scheme.Modules.pushforward f).obj F) := by
-  refine ⟨fun h => @_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ h, fun h => ?_⟩
+  refine ⟨fun h => @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ h, fun h => ?_⟩
   have := h
   exact CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
@@ -141,10 +141,10 @@ locally Noetherian, then `f_* i_* G` is coherent for every coherent quasi-cohere
 with no hypothesis on `f`. -/
 theorem isCoherent_pushforward_comp_of_isFinite {Z : Scheme.{u}} (i : Z ⟶ X) (f : X ⟶ S)
     [AlgebraicGeometry.IsFinite (i ≫ f)] (G : Z.Modules) [G.IsQuasicoherent]
-    (hG : _root_.SheafOfModules.IsCoherent G) :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+    (hG : Root.SheafOfModules.IsCoherent G) :
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
       ((Scheme.Modules.pushforward i).obj G)) :=
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward (i ≫ f)).obj G) :=
     PushforwardCoherent.pushforward_isCoherent_of_isFinite (i ≫ f) G (hF := hG)
   CoherentDevissage.isCoherent_of_iso (N := (Scheme.Modules.pushforward (i ≫ f)).obj G)

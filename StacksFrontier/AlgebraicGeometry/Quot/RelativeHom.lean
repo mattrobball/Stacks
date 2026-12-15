@@ -141,17 +141,19 @@ The module universe is the universe of the structure rings, as it is for
 * [Stacks Project, Tag 04U8](https://stacks.math.columbia.edu/tag/04U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u m
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The test schemes over an algebraic space: the schemes of the big fppf site of `S`,
@@ -346,11 +348,11 @@ one composed with a base change. -/
 def moduleHomOver (hc : ModulePushforwardCoherence B S hS)
     (F G : Modules.{u, u} B S hS X.obj X.property) : (Over X)ᵒᵖ ⥤ Type (u + 1) where
   obj Z := moduleHomOverObj F G Z.unop
-  map m := ↾Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop))
+  map m := ↾CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop))
   map_id _ := congrArg TypeCat.ofHom (funext fun α ↦
-    Functor.conjHom_id _ _ (hc.modulePullbackTriangle_id _) α)
+    CategoryTheory.Functor.conjHom_id _ _ (hc.modulePullbackTriangle_id _) α)
   map_comp m n := congrArg TypeCat.ofHom (funext fun α ↦
-    Functor.conjHom_comp _ _ _
+    CategoryTheory.Functor.conjHom_comp _ _ _
       (modulePullbackTriangle B S hS
         (rfl : n.unop.left ≫ m.unop.left = (m ≫ n).unop.left))
       (hc.modulePullbackTriangle_comp' rfl (Over.w m.unop) (Over.w n.unop)
@@ -364,11 +366,11 @@ theorem transportHom_modulePullbackTriangle (hc : ModulePushforwardCoherence B S
     {Z Z' : Over W} (m : Z' ⟶ Z)
     (α : (modulePullback B S hS Z.hom).obj ((modulePullback B S hS q).obj F) ⟶
       (modulePullback B S hS Z.hom).obj ((modulePullback B S hS q).obj G)) :
-    Functor.transportHom
+    CategoryTheory.Functor.transportHom
         (modulePullbackTriangle B S hS (rfl : Z'.hom ≫ q = Z'.hom ≫ q))
-        (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m)) α) =
-      Functor.conjHom (modulePullbackTriangle B S hS (Over.w ((Over.map q).map m)))
-        (Functor.transportHom
+        (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m)) α) =
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w ((Over.map q).map m)))
+        (CategoryTheory.Functor.transportHom
           (modulePullbackTriangle B S hS (rfl : Z.hom ≫ q = Z.hom ≫ q)) α) := by
   have h : modulePullbackTriangle B S hS (rfl : Z'.hom ≫ q = Z'.hom ≫ q) ≪≫
         (Functor.isoWhiskerLeft (modulePullback B S hS q)
@@ -383,9 +385,9 @@ theorem transportHom_modulePullbackTriangle (hc : ModulePushforwardCoherence B S
       (rfl : Z.hom ≫ q = Z.hom ≫ q) (Over.w ((Over.map q).map m))
       (rfl : Z'.hom ≫ q = Z'.hom ≫ q)]
     simp
-  rw [← Functor.conjHom_isoWhiskerLeft (modulePullback B S hS q)
+  rw [← CategoryTheory.Functor.conjHom_isoWhiskerLeft (modulePullback B S hS q)
     (modulePullbackTriangle B S hS (Over.w m)) α]
-  exact Functor.transportHom_conjHom _ _ _ _ h α
+  exact CategoryTheory.Functor.transportHom_conjHom _ _ _ _ h α
 
 /-- Applying a composite of two functions, read as a composite in the category of types. -/
 theorem ofHom_comp_apply {A A' A'' : Type (u + 1)} (f : A → A') (g : A' → A'') (a : A) :
@@ -407,15 +409,15 @@ def moduleHomOverTransport {V W : AlgebraicSpaces B S hS} (q : W ⟶ V)
     moduleHomOverObj ((modulePullback B S hS q).obj F)
         ((modulePullback B S hS q).obj G) Z ≅
       moduleHomOverObj F G ((Over.map q).obj Z) where
-  hom := ↾(Functor.transportHom
+  hom := ↾(CategoryTheory.Functor.transportHom
     (modulePullbackTriangle B S hS (rfl : Z.hom ≫ q = Z.hom ≫ q)))
-  inv := ↾(Functor.transportHom
+  inv := ↾(CategoryTheory.Functor.transportHom
     (modulePullbackTriangle B S hS (rfl : Z.hom ≫ q = Z.hom ≫ q)).symm)
   hom_inv_id := ConcreteCategory.hom_ext _ _ fun α ↦
-    (Functor.transportHomEquiv
+    (CategoryTheory.Functor.transportHomEquiv
       (modulePullbackTriangle B S hS (rfl : Z.hom ≫ q = Z.hom ≫ q)) F G).left_inv α
   inv_hom_id := ConcreteCategory.hom_ext _ _ fun α ↦
-    (Functor.transportHomEquiv
+    (CategoryTheory.Functor.transportHomEquiv
       (modulePullbackTriangle B S hS (rfl : Z.hom ≫ q = Z.hom ≫ q)) F G).right_inv α
 
 /-- **Pulling the two modules back along `q : W ⟶ V` commutes with the relative Hom functor
@@ -441,27 +443,27 @@ def moduleHomOverPullback (hc : ModulePushforwardCoherence B S hS)
 morphism: the two constructions are the same, and this identifies them. -/
 theorem ModuleMapSituation.baseChangeSpace_eq (D : ModuleMapSituation.{u, m} B S hS)
     (T : D.SchemesOver) :
-    D.baseChangeSpace T = _root_.AlgebraicGeometry.Space.baseChangeSpace D.f T := rfl
+    D.baseChangeSpace T = Space.baseChangeSpace D.f T := rfl
 
 /-- The projection to the source of the standing data of Stacks 083F is the projection of the
 base change of its morphism. -/
 theorem ModuleMapSituation.baseChangeProjection_eq (D : ModuleMapSituation.{u, m} B S hS)
     (T : D.SchemesOver) :
     D.baseChangeProjection T =
-      _root_.AlgebraicGeometry.Space.baseChangeProjection D.f T := rfl
+      Space.baseChangeProjection D.f T := rfl
 
 /-- The transition map of the standing data of Stacks 083F is the transition map of the base
 change of its morphism. -/
 theorem ModuleMapSituation.baseChangeMap_eq (D : ModuleMapSituation.{u, m} B S hS)
     {U T : D.SchemesOver} (g : U ⟶ T) :
-    D.baseChangeMap g = _root_.AlgebraicGeometry.Space.baseChangeMap D.f g := rfl
+    D.baseChangeMap g = Space.baseChangeMap D.f g := rfl
 
 end BaseChange
 
 /-- **Stacks 08JT.**  The standing data of the relative Hom functor: a morphism `f : X ⟶ base`
 of algebraic spaces over `S` and two quasi-coherent `𝒪_X`-modules. -/
 @[stacks 08JT "the standing data"]
-structure HomSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure HomSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The algebraic space carrying the two modules. -/
   X : AlgebraicSpaces B S hS
   /-- The algebraic space over which the test schemes live. -/
@@ -473,17 +475,17 @@ structure HomSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S
   /-- The target module. -/
   G : Modules.{u, u} B S hS X.obj X.property
   /-- The source module is quasi-coherent. -/
-  quasicoherent_F : F.IsQuasicoherentOnSite
+  quasicoherent_F : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- The target module is quasi-coherent. -/
-  quasicoherent_G : G.IsQuasicoherentOnSite
+  quasicoherent_G : (SheafOfModules.IsQuasicoherentOnSite G)
 
 namespace HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : HomSituation B S hS)
 
 /-- The test schemes over the base of the situation. -/
-abbrev SchemesOver := _root_.AlgebraicGeometry.Space.SchemesOver s.base
+abbrev SchemesOver := Space.SchemesOver s.base
 
 /-- The base change `X_T` of the source along a test scheme. -/
 abbrev baseChange (T : s.SchemesOver) : AlgebraicSpaces B S hS :=
@@ -524,11 +526,11 @@ theorem baseChangeComparison_eq {U T : s.SchemesOver} (g : U ⟶ T) :
 morphism `U ⟶ T` of test schemes: its inverse image along `X_U ⟶ X_T`, read through the
 comparison of the two base changes. -/
 def homMap {U T : s.SchemesOver} (g : U ⟶ T) (α : s.homAt T) : s.homAt U :=
-  Functor.conjHom (s.baseChangeComparison g) α
+  CategoryTheory.Functor.conjHom (s.baseChangeComparison g) α
 
 /-- Pullback of a homomorphism is conjugation by the comparison of the two base changes. -/
 theorem homMap_def {U T : s.SchemesOver} (g : U ⟶ T) :
-    s.homMap g = Functor.conjHom (s.baseChangeComparison g) :=
+    s.homMap g = CategoryTheory.Functor.conjHom (s.baseChangeComparison g) :=
   rfl
 
 /-- The comparison for the identity morphism of a test scheme is whiskering by the unit law
@@ -549,7 +551,7 @@ theorem baseChangeComparison_id (hc : ModulePushforwardCoherence B S hS) (T : s.
 /-- **Pullback of homomorphisms along the identity is the identity.** -/
 theorem homMap_id (hc : ModulePushforwardCoherence B S hS) (T : s.SchemesOver)
     (α : s.homAt T) : s.homMap (𝟙 T) α = α := by
-  exact Functor.conjHom_id _ _ (s.baseChangeComparison_id hc T) α
+  exact CategoryTheory.Functor.conjHom_id _ _ (s.baseChangeComparison_id hc T) α
 
 /-- The comparison for a composite of morphisms of test schemes, in terms of the comparisons
 for the two factors and the comparison of Stacks 03LU for the two base-change maps. -/
@@ -581,7 +583,7 @@ schemes.** -/
 theorem homMap_comp (hc : ModulePushforwardCoherence B S hS) {V U T : s.SchemesOver}
     (g : V ⟶ U) (h : U ⟶ T) (α : s.homAt T) :
     s.homMap (g ≫ h) α = s.homMap g (s.homMap h α) :=
-  Functor.conjHom_comp (s.baseChangeComparison h) (s.baseChangeComparison g)
+  CategoryTheory.Functor.conjHom_comp (s.baseChangeComparison h) (s.baseChangeComparison g)
     (s.baseChangeComparison (g ≫ h))
     (modulePullbackTriangle B S hS (baseChangeMap_comp s.f g h).symm)
     (s.baseChangeComparison_comp hc g h) α
@@ -634,14 +636,14 @@ def baseChangedMorphism : s.baseChangedSource p ⟶ base' :=
 /-- The pullback of the source module along the projection `X' ⟶ X` is quasi-coherent, because
 `F` is.  This is Stacks 03GA at that projection. -/
 theorem isQuasicoherentOnSite_baseChangedF :
-    ((modulePullback B S hS (s.baseChangedSourceProjection p)).obj s.F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (s.baseChangedSourceProjection p)).obj s.F)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (s.baseChangedSourceProjection p) s.F s.quasicoherent_F
 
 /-- The pullback of the target module along the projection `X' ⟶ X` is quasi-coherent, because
 `G` is.  This is Stacks 03GA at that projection. -/
 theorem isQuasicoherentOnSite_baseChangedG :
-    ((modulePullback B S hS (s.baseChangedSourceProjection p)).obj s.G).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (s.baseChangedSourceProjection p)).obj s.G)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (s.baseChangedSourceProjection p) s.G s.quasicoherent_G
 
@@ -740,3 +742,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

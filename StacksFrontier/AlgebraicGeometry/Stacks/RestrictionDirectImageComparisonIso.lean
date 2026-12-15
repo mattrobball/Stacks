@@ -20,25 +20,27 @@ the square of ringed topoi of Stacks 073N commutes at the morphism of algebraic 
 * [Stacks Project, Tag 06W6](https://stacks.math.columbia.edu/tag/06W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   (ha : schemeChartFunctor B S hS F p eF ⋙ f ≅
     CostructuredArrow.map fSpace.hom ⋙ schemeChartFunctor B S hS G q eG)
@@ -133,7 +135,7 @@ theorem injective_idFMap_app (fSp : X ⟶ Y)
       ((sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).map i.hom).app (op W) z)
         htt') (hc' t'))
   have h2 := injective_map_of_singleton_covering B S hS X H g hg h1
-  exact (Sheaf.sheafIsoSectionsEquiv (asIso A) (op V)).injective h2
+  exact (CategoryTheory.Sheaf.sheafIsoSectionsEquiv (asIso A) (op V)).injective h2
 
 end ChartCorrespondence
 
@@ -188,7 +190,7 @@ theorem chartRestrictionFMap_comparison (d : ChartDiagram B S hS F G fSpace.hom)
 
 /-! ### The section of the left-hand side a section of the right-hand side glues to -/
 
-variable (c : q.ChoiceOfPullbacks) (V : SmallEtale B S hS G)
+variable (c : (CategoryTheory.Functor.ChoiceOfPullbacks q)) (V : SmallEtale B S hS G)
 
 /-- The family of sections of `ℱ` attached to a section `t` of the right-hand side of
 equation 075M over a chart `V` of `G`: over the object of `𝒳` of each diagram of étale scheme
@@ -262,7 +264,7 @@ noncomputable def comparisonPreimage
     ((restrictionSheafFunctor B S hS G q hq eG).obj
       ((etaleDirectImage B S hS p q hp f hf).obj ℱ)).obj.obj (op V) :=
   (restrictedDirectImageChartEquiv B S hS G p q hp hq eG f hf c ℱ V).symm
-    ((Presheaf.globalSectionsEquivSections
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections
       ((twoFibreProductSnd B S hS G p q eG f c V).op ⋙ ℱ.obj)).symm
       (comparisonGlueSections B S hS F G p q hp hF hG eF eG f fSpace ha ℱ c V t))
 
@@ -271,7 +273,7 @@ include hp hq hF hG eF eG hf in
 theorem ranSection_comparisonPreimage
     (t : ((smallEtaleRingedToposHom B S hS fSpace).toToposHom.pushforward.obj
       ((restrictionSheafFunctor B S hS F p hp eF).obj ℱ)).obj.obj (op V))
-    (P : TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+    (P : CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
       (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f) :
     ranSection B S hS p f ℱ (twoFibreProductArrow B S hS G p q eG f c V P)
         (comparisonPreimage B S hS F G p q hp hq hF hG eF eG f hf fSpace ha ℱ c V t) =
@@ -279,13 +281,13 @@ theorem ranSection_comparisonPreimage
         (comparisonChartFamily B S hS F G p hp hF hG eF fSpace ℱ V t)
         (comparisonChartFamily_compatible B S hS F G p q hp hF hG eF eG f fSpace ha ℱ V t)
         P.y (twoFibreProductArrow B S hS G p q eG f c V P) := by
-  have h := Presheaf.pushforwardSectionsEquiv_apply p q f hq hf.comp_eq c
+  have h := CategoryTheory.Presheaf.pushforwardSectionsEquiv_apply p q f hq hf.comp_eq c
     (chartFiberObj B S hS G q eG V) ℱ.obj
     (comparisonPreimage B S hS F G p q hp hq hF hG eF eG f hf fSpace ha ℱ c V t) P
-  have h1 : Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
+  have h1 : CategoryTheory.Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
         (chartFiberObj B S hS G q eG V) ℱ.obj
         (comparisonPreimage B S hS F G p q hp hq hF hG eF eG f hf fSpace ha ℱ c V t) =
-      (Presheaf.globalSectionsEquivSections
+      (CategoryTheory.Presheaf.globalSectionsEquivSections
         ((twoFibreProductSnd B S hS G p q eG f c V).op ⋙ ℱ.obj)).symm
         (comparisonGlueSections B S hS F G p q hp hF hG eF eG f fSpace ha ℱ c V t) :=
     (restrictedDirectImageChartEquiv B S hS G p q hp hq eG f hf c ℱ V).apply_symm_apply _
@@ -357,8 +359,8 @@ theorem bijective_restrictedDirectImageComparisonHom_app :
     Function.Bijective
       ((restrictedDirectImageComparisonHom B S hS F G p q hp hq hF hG eF eG f hf fSpace
         ha ℱ).hom.app (op V)) := by
-  obtain ⟨c⟩ : Nonempty q.ChoiceOfPullbacks :=
-    (Functor.nonempty_choiceOfPullbacks_iff_isFibered q).mpr hq.isFibered
+  obtain ⟨c⟩ : Nonempty (CategoryTheory.Functor.ChoiceOfPullbacks q) :=
+    (CategoryTheory.Functor.nonempty_choiceOfPullbacks_iff_isFibered q).mpr hq.isFibered
   exact ⟨injective_restrictedDirectImageComparisonHom_app B S hS F G p q hp hq hF hG eF eG f hf
       fSpace ha c ℱ V,
     surjective_restrictedDirectImageComparisonHom_app B S hS F G p q hp hq hF hG eF eG f hf
@@ -420,3 +422,4 @@ noncomputable def restrictionRingedSquareOfInduced :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,15 +44,17 @@ class is `[T]` as soon as the top power holds in the Chow group on a nonempty op
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,14 +124,14 @@ theorem chowClassCanonical_closedBaseChangeTopPowerCycle_of_isPullback
     T.isClosedSubspace
   have w : (πU ≫ j) ≫ T.subspace.ι = θ ≫ π := (Category.assoc _ _ _).trans hθ.w.symm
   let j' : PU ⟶ (T.subspace.preimage π).toFunctor :=
-    (Subfunctor.isPullback_preimage π T.subspace).lift (πU ≫ j) θ w
+    (CategoryTheory.Subfunctor.isPullback_preimage π T.subspace).lift (πU ≫ j) θ w
   have hj'ι : j' ≫ (T.subspace.preimage π).ι = θ :=
-    (Subfunctor.isPullback_preimage π T.subspace).lift_snd _ _ w
+    (CategoryTheory.Subfunctor.isPullback_preimage π T.subspace).lift_snd _ _ w
   have hj'π : j' ≫ T.subspace.fromPreimage π = πU ≫ j :=
-    (Subfunctor.isPullback_preimage π T.subspace).lift_fst _ _ w
+    (CategoryTheory.Subfunctor.isPullback_preimage π T.subspace).lift_fst _ _ w
   have sq : IsPullback j' πU (T.subspace.fromPreimage π) j :=
     IsPullback.of_right (by rw [hj'ι]; exact hθ) hj'π
-      (Subfunctor.isPullback_preimage π T.subspace).flip
+      (CategoryTheory.Subfunctor.isPullback_preimage π T.subspace).flip
   have hj'B : j' ≫ (T.subspace.preimage π).ι ≫ sP = sPU := by
     calc j' ≫ (T.subspace.preimage π).ι ≫ sP = (θ ≫ π) ≫ sX := by
           rw [← Category.assoc, hj'ι, Category.assoc, hπB]
@@ -605,3 +607,4 @@ end FiberProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

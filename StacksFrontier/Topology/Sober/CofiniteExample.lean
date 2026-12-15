@@ -35,6 +35,7 @@ The covering statement itself does not depend on it and is recorded below.
 
 @[expose] public section
 
+namespace Stacks
 variable (Y : Type*)
 
 /-- **Stacks 0B33** (Kolmogorov).
@@ -68,3 +69,4 @@ theorem singleton_cover_cofiniteTopology :
         T0Space ({y} : Set (CofiniteTopology Y)) ∧ QuasiSober ({y} : Set (CofiniteTopology Y)) :=
   ⟨Set.iUnion_of_singleton _, fun _ => ⟨inferInstance, inferInstance, inferInstance⟩⟩
 
+end Stacks

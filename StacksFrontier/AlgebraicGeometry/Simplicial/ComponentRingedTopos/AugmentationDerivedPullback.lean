@@ -66,9 +66,10 @@ an augmentation site.
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u
@@ -161,3 +162,4 @@ theorem augmentationKFlat_pullback
 end CategoryTheory.SimplicialSiteSituation.RingedAugmentation
 
 end
+end Stacks

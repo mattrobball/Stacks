@@ -48,9 +48,10 @@ is `TwoIso.moduleSheafFunctor_map_pushforwardModulesCompIso_squarePushforwardIso
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- The unit of `adj.ofNatIsoRight t` is the unit of `adj` followed by `t`. -/
 private theorem unit_app_ofNatIsoRight {𝒜 : Type*} [Category 𝒜] {ℬ : Type*} [Category ℬ]
@@ -123,6 +124,7 @@ theorem CategoryTheory.Adjunction.unit_square_ofNatIsoRight
   simp only [NatTrans.comp_app, Category.assoc]
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -224,3 +226,4 @@ theorem unit_comp_map_squarePullbackIso_hom_app
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 end
+end Stacks

@@ -5,8 +5,8 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentAdicDirectImageCom
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleSourceModuleFMapCompDischarge
 public import StacksFrontier.AlgebraicGeometry.Spaces.ModulePullbackSpellingBridge
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace Stacks.TensorProduct.C1573
 end Stacks.TensorProduct.C1573
@@ -38,8 +38,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-- **Bijectivity of a map out of a tensor product is detected after a bijective change of the
 tensor product**: if `e ∘ Θ` and `Ψ ∘ τ` agree on pure tensors, with `τ`, `Ψ` and `e` bijective
@@ -62,134 +61,134 @@ theorem Stacks.TensorProduct.C1573.bijective_of_tmul_eq_of_bijective {R : Type*}
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
   (J : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
-  (F : Modules.{u, u} B S hS X.obj X.property)
-  (G : CoherentAdicSystems B S hS Y.obj Y.property J)
-  (β : G.obj ⋙ modulePullback B S hS f ≅
-    adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
+  (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+  (G : Stacks.AlgebraicGeometry.Space.CoherentAdicSystems B S hS Y.obj Y.property J)
+  (β : G.obj ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS f ≅
+    Stacks.AlgebraicGeometry.Space.adicQuotientSystem B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.C1573.inverseImageIdeal B S hS f hf J) F)
 
 /-- **The maps `γ_n : 𝒢_n ⟶ f_*f^*𝒢_n ⟶ f_*(𝓕/𝓘ⁿ⁺¹𝓕)` of Stacks 08BD**: the adjunction map
 followed by `f_*β_n`. -/
-def C1573.directImageUnitComparison :
-    G.obj ⟶ adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F ⋙
-      modulePushforward B S hS f :=
-  pullbackPushforwardUnitSystem B S hS f G.obj ≫
-    Functor.whiskerRight β.hom (modulePushforward B S hS f)
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison :
+    G.obj ⟶ Stacks.AlgebraicGeometry.Space.adicQuotientSystem B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.C1573.inverseImageIdeal B S hS f hf J) F ⋙
+      Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f :=
+  Stacks.AlgebraicGeometry.Space.pullbackPushforwardUnitSystem B S hS f G.obj ≫
+    Functor.whiskerRight β.hom (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
 
-variable (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)]
-  [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
-  (hF : IsCoherent B S hS X.obj X.property F)
-  (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
-  (hJfg : ∀ Q : SmallEtale B S hS Y.obj, IsAffine (chartScheme Q) →
-    (chartSectionsIdeal B S hS Y J Q).FG)
+variable (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)]
+  [IsLocallyNoetherian (Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))]
+  (hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F)
+  (hJ : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts J.toSheafOfModules)
+  (hJfg : ∀ Q : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme Q) →
+    (Stacks.AlgebraicGeometry.Space.chartSectionsIdeal B S hS Y J Q).FG)
 
 /-- The identification of the sections over `V` of `f_*(𝓕/𝓘ⁿ⁺¹𝓕)` with the global sections of
 `f_{V*}(𝓕|_U/ℐⁿ⁺¹)`, with target the evaluation at `⊤`. -/
-def C1573.chartDirectImageAdicQuotientEvalIso (n : ℕ) :
-    (chartSectionsTop B S hS V).obj ((modulePushforward B S hS f).obj
-        (smallEtaleAdicQuotient B S hS X.obj X.property (inverseImageIdeal B S hS f hf J)
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientEvalIso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).obj ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleAdicQuotient B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.C1573.inverseImageIdeal B S hS f hf J)
             (n + 1) F)) ≅
-      (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).obj
-        ((Scheme.Modules.pushforward (chartBaseChangeSchemeHom B S hS f hf V)).obj
-          (((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
-            (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n))) :=
-  chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n ≪≫
+      (SheafOfModules.evaluation (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf (op ⊤)).obj
+        ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeSchemeHom B S hS f hf V)).obj
+          (((Stacks.Algebraization.completionFunctor _ (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeIdeal B S hS f hf V J)).obj
+            (Stacks.AlgebraicGeometry.Space.C1573.chartCoherentModule B S hS f hf V F hF)).obj.obj (op n))) :=
+  Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n ≪≫
     ModuleCat.restrictScalarsId'App (RingHom.id _) rfl _
 
 /-- `γ_n` on the sections over `V`. -/
-def C1573.chartGammaSections (n : ℕ) :
-    (chartSectionsTop B S hS V).obj (G.obj.obj (op n)) ⟶
-      (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).obj
-        ((Scheme.Modules.pushforward (chartBaseChangeSchemeHom B S hS f hf V)).obj
-          (((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
-            (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n))) :=
-  (chartSectionsTop B S hS V).map ((directImageUnitComparison B S hS f hf J F G β).app (op n)) ≫
-    (chartDirectImageAdicQuotientEvalIso B S hS f hf J F V hF hJ hJfg n).hom
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).obj (G.obj.obj (op n)) ⟶
+      (SheafOfModules.evaluation (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf (op ⊤)).obj
+        ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeSchemeHom B S hS f hf V)).obj
+          (((Stacks.Algebraization.completionFunctor _ (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeIdeal B S hS f hf V J)).obj
+            (Stacks.AlgebraicGeometry.Space.C1573.chartCoherentModule B S hS f hf V F hF)).obj.obj (op n))) :=
+  (Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).map ((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).app (op n)) ≫
+    (Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientEvalIso B S hS f hf J F V hF hJ hJfg n).hom
 
 /-- The maps `chartGammaSections` commute with the transition maps of `𝒢` and of the scheme
 adic quotient system. -/
-theorem C1573.chartGammaSections_naturality (n : ℕ) :
-    (chartSectionsTop B S hS V).map (G.obj.map (homOfLE (Nat.le_add_right n 1)).op) ≫
-        chartGammaSections B S hS f hf J F G β V hF hJ hJfg n =
-      chartGammaSections B S hS f hf J F G β V hF hJ hJfg (n + 1) ≫
-        (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).map
-          ((Scheme.Modules.pushforward (chartBaseChangeSchemeHom B S hS f hf V)).map
-            (((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
-              (chartCoherentModule B S hS f hf V F hF)).obj.map
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections_naturality (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).map (G.obj.map (homOfLE (Nat.le_add_right n 1)).op) ≫
+        Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg n =
+      Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg (n + 1) ≫
+        (SheafOfModules.evaluation (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf (op ⊤)).map
+          ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeSchemeHom B S hS f hf V)).map
+            (((Stacks.Algebraization.completionFunctor _ (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeIdeal B S hS f hf V J)).obj
+              (Stacks.AlgebraicGeometry.Space.C1573.chartCoherentModule B S hS f hf V F hF)).obj.map
                 (homOfLE (Nat.le_add_right n 1)).op)) := by
   refine ModuleCat.hom_ext (DFunLike.ext _ _ fun m => ?_)
   have h1 := congrArg (fun k => k.val.app (op V) m)
-    ((directImageUnitComparison B S hS f hf J F G β).naturality (homOfLE (Nat.le_add_right n 1)).op)
-  have h2 := congrArg (fun k => ((modulePushforward B S hS f).map k).val.app (op V)
-      (((directImageUnitComparison B S hS f hf J F G β).app (op (n + 1))).val.app (op V) m))
-    (adicQuotientSystem_map_succ B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F n)
-  have h3 := chartDirectImageAdicQuotientIso_transition B S hS f hf V J F hF hJ hJfg n
-    (((directImageUnitComparison B S hS f hf J F G β).app (op (n + 1))).val.app (op V) m)
-  change (chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom
-      (((directImageUnitComparison B S hS f hf J F G β).app (op n)).val.app (op V)
+    ((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).naturality (homOfLE (Nat.le_add_right n 1)).op)
+  have h2 := congrArg (fun k => ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map k).val.app (op V)
+      (((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).app (op (n + 1))).val.app (op V) m))
+    (Stacks.AlgebraicGeometry.Space.C1573.adicQuotientSystem_map_succ B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.C1573.inverseImageIdeal B S hS f hf J) F n)
+  have h3 := Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientIso_transition B S hS f hf V J F hF hJ hJfg n
+    (((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).app (op (n + 1))).val.app (op V) m)
+  change (Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom
+      (((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).app (op n)).val.app (op V)
         ((G.obj.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V) m)) = _
-  exact (congrArg (chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom h1).trans
-    ((congrArg (chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom h2).trans h3)
+  exact (congrArg (Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom h1).trans
+    ((congrArg (Stacks.AlgebraicGeometry.Space.C1573.chartDirectImageAdicQuotientIso B S hS f hf V J F hF hJ hJfg n).hom h2).trans h3)
 
-omit [IsAffine (chartScheme V)]
-  [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))] in
+omit [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)]
+  [IsLocallyNoetherian (Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))] in
 /-- **The isomorphism `β_n` carries the chart section of the pullback to the image of `γ_n`**:
 `β_n(f^*s|_U) = γ_n(s)|_U` over a chart diagram `U ⟶ V`. -/
-theorem C1573.β_modulePullbackChartSection (n : ℕ) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.β_modulePullbackChartSection (n : ℕ) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
     (s : (G.obj.obj (op n)).val.obj (op d.V)) :
     (β.hom.app (op n)).val.app (op d.U)
-        (modulePullbackChartSection B S hS f (G.obj.obj (op n)) d s) =
-      modulePushforwardCounitApp B S hS f _ d
-        (((directImageUnitComparison B S hS f hf J F G β).app (op n)).val.app (op d.V) s) := by
-  rw [← modulePullbackUnitSection_eq_modulePullbackChartSection]
-  exact (modulePushforwardCounitApp_map B S hS f (β.hom.app (op n)) d _).symm
+        (Stacks.AlgebraicGeometry.Space.modulePullbackChartSection B S hS f (G.obj.obj (op n)) d s) =
+      Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS f _ d
+        (((Stacks.AlgebraicGeometry.Space.C1573.directImageUnitComparison B S hS f hf J F G β).app (op n)).val.app (op d.V) s) := by
+  rw [← Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection_eq_modulePullbackChartSection]
+  exact (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_map B S hS f (β.hom.app (op n)) d _).symm
 
-variable [IsNoetherianRing Γ(chartScheme V, ⊤)] (hJqc : J.toSheafOfModules.IsQuasicoherentOnSite)
+variable [IsNoetherianRing Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, ⊤)] (hJqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
 
 /-- **The scheme maps `γ'_n : 𝒢_n(V)~ ⟶ f_{V*}(𝓕|_U/ℐⁿ⁺¹)`** adjoint to `γ_n` on the sections over
 `V`. -/
-def C1573.chartGamma : (chartTildeSystem B S hS V J hJqc G).obj ⟶
-    ((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
-      (chartCoherentModule B S hS f hf V F hF)).obj ⋙
-      Scheme.Modules.pushforward (chartBaseChangeSchemeHom B S hS f hf V) :=
-  NatTrans.ofOpSequence (fun n => ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv
-      _ _).symm (chartGammaSections B S hS f hf J F G β V hF hJ hJfg n))
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartGamma : (Stacks.AlgebraicGeometry.Space.C1573.chartTildeSystem B S hS V J hJqc G).obj ⟶
+    ((Stacks.Algebraization.completionFunctor _ (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeIdeal B S hS f hf V J)).obj
+      (Stacks.AlgebraicGeometry.Space.C1573.chartCoherentModule B S hS f hf V F hF)).obj ⋙
+      Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.Space.C1573.chartBaseChangeSchemeHom B S hS f hf V) :=
+  NatTrans.ofOpSequence (fun n => ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv
+      _ _).symm (Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg n))
     (fun n => by
-      change (Stacks.Coherent.affineTilde (chartScheme V)).map ((chartSectionsTop B S hS V).map
+      change (Stacks.Coherent.affineTilde (Stacks.AlgebraicGeometry.Space.chartScheme V)).map ((Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).map
         (G.obj.map (homOfLE (Nat.le_add_right n 1)).op)) ≫ _ = _ ≫ _
-      exact ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv_naturality_left_symm
+      exact ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv_naturality_left_symm
         _ _).symm.trans ((congrArg (fun k => ((Stacks.Coherent.affineTildeAdjunction
-          (chartScheme V)).homEquiv _ _).symm k)
-            (chartGammaSections_naturality B S hS f hf J F G β V hF hJ hJfg n)).trans
-          ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv_naturality_right_symm
+          (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv _ _).symm k)
+            (Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections_naturality B S hS f hf J F G β V hF hJ hJfg n)).trans
+          ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv_naturality_right_symm
             _ _)))
 
 /-- The component of `chartGamma` at `n` is the adjoint of `chartGammaSections` at `n`. -/
-theorem C1573.chartGamma_app (n : ℕ) :
-    (chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n) =
-      ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv _ _).symm
-        (chartGammaSections B S hS f hf J F G β V hF hJ hJfg n) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.chartGamma_app (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.C1573.chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n) =
+      ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv _ _).symm
+        (Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg n) :=
   rfl
 
 /-- The global sections of `γ'_n` on the image of a section of `𝒢_n(V)` are `γ_n` on the sections
 over `V`. -/
-theorem C1573.chartGamma_app_top (n : ℕ) (m : (G.obj.obj (op n)).val.obj (op V)) :
-    Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
-        ((Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
-          ((chartSectionsTop B S hS V).obj (G.obj.obj (op n)))).hom.hom m) =
-      (chartGammaSections B S hS f hf J F G β V hF hJ hJfg n).hom m := by
-  have h1 : ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv _ _)
-      ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) =
-        chartGammaSections B S hS f hf J F G β V hF hJ hJfg n :=
-    ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv _ _).apply_symm_apply _
-  have h2 := (Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv_unit
-    ((chartSectionsTop B S hS V).obj (G.obj.obj (op n))) _
-    ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n))
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.chartGamma_app_top (n : ℕ) (m : (G.obj.obj (op n)).val.obj (op V)) :
+    Scheme.Modules.Hom.app ((Stacks.AlgebraicGeometry.Space.C1573.chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
+        ((Stacks.Coherent.affineTildeSectionsIso (Stacks.AlgebraicGeometry.Space.chartScheme V)
+          ((Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).obj (G.obj.obj (op n)))).hom.hom m) =
+      (Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg n).hom m := by
+  have h1 : ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv _ _)
+      ((Stacks.AlgebraicGeometry.Space.C1573.chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) =
+        Stacks.AlgebraicGeometry.Space.C1573.chartGammaSections B S hS f hf J F G β V hF hJ hJfg n :=
+    ((Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv _ _).apply_symm_apply _
+  have h2 := (Stacks.Coherent.affineTildeAdjunction (Stacks.AlgebraicGeometry.Space.chartScheme V)).homEquiv_unit
+    ((Stacks.AlgebraicGeometry.Space.C1573.chartSectionsTop B S hS V).obj (G.obj.obj (op n))) _
+    ((Stacks.AlgebraicGeometry.Space.C1573.chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n))
   exact (ConcreteCategory.congr_hom (h1.symm.trans h2) m).symm
 
 end AlgebraicGeometry.Space

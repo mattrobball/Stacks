@@ -36,15 +36,17 @@ and `θ` comes from a functor on the points of `T`.
   condition everywhere from the cocycle condition on `Y₃`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Yc Y₀ : AlgebraicSpaces B S hS} (g₁ g₂ : Yc ⟶
     Y₀) {M : Modules.{u, u} B S hS Y₀.obj Y₀.property}
   (θ : (modulePullback B S hS g₁).obj M ≅ (modulePullback B S hS g₂).obj M)
@@ -90,7 +92,7 @@ theorem readAlong_comp {T T' : AlgebraicSpaces B S hS} (v : T' ⟶ T) (w : T ⟶
     Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc]
   rw [pullbackComparison_rfl v (w ≫ g₁) M, pullbackComparison_rfl v (w ≫ g₂) M,
     Iso.symm_symm_eq, Iso.symm_self_id_assoc]
-  rw [Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS v w θ)]
+  rw [CategoryTheory.Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS v w θ)]
   simp only [Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.symm_self_id, Iso.trans_refl]
   rfl
 
@@ -156,7 +158,7 @@ theorem reading_eq_of_compat {X Yx : AlgebraicSpaces B S hS} {s₀ : Y₀ ⟶ X}
 /-- **The descent datum for the one-member family `{s₀}` whose pairwise isomorphism is `θ` read
 along `ρ : Y₀ ×_X Y₀ ⟶ Y_c`** (Stacks 04W3), given the cocycle condition for the readings of
 `θ` on every algebraic space. -/
-def unitDescentDatum {X : AlgebraicSpaces B S hS} (s₀ : Y₀ ⟶ X) (hM : M.IsQuasicoherentOnSite)
+def unitDescentDatum {X : AlgebraicSpaces B S hS} (s₀ : Y₀ ⟶ X) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (ρ : pair B S hS (fun _ : Unit => Y₀) (fun _ => s₀) () () ⟶ Yc)
     (hρ₁ : ρ ≫ g₁ = pairFst B S hS (fun _ : Unit => Y₀) (fun _ => s₀) () ())
     (hρ₂ : ρ ≫ g₂ = pairSnd B S hS (fun _ : Unit => Y₀) (fun _ => s₀) () ())
@@ -179,3 +181,4 @@ def unitDescentDatum {X : AlgebraicSpaces B S hS} (s₀ : Y₀ ⟶ X) (hM : M.Is
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

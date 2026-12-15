@@ -68,18 +68,20 @@ countable products are preserved because that functor is a right adjoint.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u v
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,7 +89,7 @@ section Descent
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] linearCatCenterRingSheaf
   isMulCommutative_ringSheaf_over linearCatCenterOver
@@ -331,3 +333,4 @@ end Iterated
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

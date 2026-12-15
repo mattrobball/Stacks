@@ -60,9 +60,10 @@ pullback--pushforward adjunction on global sections, so the two match by `rfl`.
 * [Stacks Project, Tag 0EKL](https://stacks.math.columbia.edu/tag/0EKL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings
 
 universe u v w
@@ -280,3 +281,4 @@ theorem bijective_sectionsCombination_specMap {R T : CommRingCat.{u}} (Ï† : R âŸ
 end AlgebraicGeometry.GmEquivariant
 
 end
+end Stacks

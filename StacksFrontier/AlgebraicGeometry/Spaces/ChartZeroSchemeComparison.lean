@@ -72,25 +72,27 @@ compatibility and not the bare isomorphism is what a comparison of closed subsch
 * [Stacks Project, Tag 06LI](https://stacks.math.columbia.edu/tag/06LI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed immersion with a prescribed kernel identifies its source with the closed
 subscheme that kernel cuts out.**  The identification is a morphism over the target. -/
-private theorem exists_iso_subscheme_of_ker_eq {W T : Scheme.{u}} (j : W ⟶ T)
-    [IsClosedImmersion j] (I : T.IdealSheafData) (hI : j.ker = I) :
+private theorem exists_iso_subscheme_of_ker_eq {W T : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion j] (I : T.IdealSheafData) (hI : j.ker = I) :
     ∃ e : W ≅ I.subscheme, e.hom ≫ I.subschemeι = j := by
   subst hI
   exact ⟨asIso j.toImage, j.toImage_imageι⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The base change of a closed subspace along an étale chart -/
 
@@ -118,12 +120,12 @@ global sections, and that ideal is the kernel of pullback of regular functions a
 immersion, which is `AlgebraicGeometry.Space.definingIdealAt`. -/
 theorem ker_chartBaseChangeHom (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (chartBaseChangeHom B S hS X Z U).ker =
-      Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U)) := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
     hU
-  rw [Scheme.ker_of_isAffine, definingIdealAt_eq_ker B S hS X Z U, Scheme.Γ_map_op]
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, definingIdealAt_eq_ker B S hS X Z U, AlgebraicGeometry.Scheme.Γ_map_op]
   rfl
 
 /-- **The base change of a closed subspace along an affine étale chart is the closed subscheme
@@ -131,11 +133,11 @@ cut out by the defining ideal of the subspace at that chart**, as a closed subsc
 chart. -/
 theorem exists_iso_subscheme_ofIdealTop_definingIdealAt (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     ∃ e : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback U.obj.hom) ≅
-        (Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U))).subscheme,
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U))).subscheme,
       e.hom ≫
-          (Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U))).subschemeι =
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U))).subschemeι =
         chartBaseChangeHom B S hS X Z U :=
   exists_iso_subscheme_of_ker_eq _ _ (ker_chartBaseChangeHom B S hS X Z U hU)
 
@@ -152,9 +154,9 @@ theorem exists_closedSubspace_ker_chartBaseChangeHom_eq (X : AlgebraicSpaces B S
     ∃ Z : ClosedSubspaces B S hS X.obj,
       vanishingSubfunctor B S hS X f = Z.val ∧
         ∀ (U : SmallEtale B S hS X.obj),
-          IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
           (chartBaseChangeHom B S hS X Z U).ker =
-            Scheme.IdealSheafData.ofIdealTop
+            AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
               (Ideal.span (Set.range fun i => (f i).eval (op U))) := by
   obtain ⟨Z, hZeq, hZid⟩ := exists_vanishingSubfunctor_eq B S hS X f
   refine ⟨Z, hZeq, fun U hU => ?_⟩
@@ -174,11 +176,11 @@ theorem exists_closedSubspace_iso_zeroScheme_chartBaseChange (X : AlgebraicSpace
     ∃ Z : ClosedSubspaces B S hS X.obj,
       vanishingSubfunctor B S hS X f = Z.val ∧
         ∀ (U : SmallEtale B S hS X.obj),
-          IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
           ∃ e : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback U.obj.hom) ≅
-              (Scheme.IdealSheafData.ofIdealTop
+              (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                 (Ideal.ofList (List.ofFn fun i => (f i).eval (op U)))).subscheme,
-            e.hom ≫ (Scheme.IdealSheafData.ofIdealTop
+            e.hom ≫ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn fun i => (f i).eval (op U)))).subschemeι =
               chartBaseChangeHom B S hS X Z U := by
   obtain ⟨Z, hZeq, hker⟩ := exists_closedSubspace_ker_chartBaseChangeHom_eq B S hS X f
@@ -192,3 +194,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

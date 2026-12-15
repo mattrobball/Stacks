@@ -105,20 +105,22 @@ matches spellings.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 attribute [local instance] Stacks.Picard.BaseSites.basePicardGroupAddCommGroup
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two tensor products, at the bifunctor spelling of Stacks 03EL -/
 
@@ -127,7 +129,7 @@ Stacks 03EL is stated with: the canonical tensor product
 `Stacks.SheafOfModules.Tensor.sheafTensor` read on pairs. -/
 public abbrev tensorSheafBifunctorZariski :=
   Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    S.zariskiRingedSite.toRingedTopos.O)
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)
 
 /-- The tensor product of `𝒪`-modules on the big `τ`-site of `S`, as the bifunctor Stacks 03EL
 is stated with. -/
@@ -225,8 +227,8 @@ public theorem isQuasicoherentOnSite_of_isInvertible (τ : SiteKind)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O))
     (hL : Stacks.SheafOfModules.IsInvertible (baseRingedSite B S hS τ).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property L) :
-    L.IsQuasicoherentOnSite :=
-  have : L.IsFinitePresentationOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite L) :=
+  have : (SheafOfModules.IsFinitePresentationOnSite L) :=
     SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
       (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS τ L hL).isFiniteLocallyFreeOnSite
   inferInstance
@@ -265,7 +267,7 @@ public theorem nonempty_iso_of_iso_baseAssociatedModule (τ : SiteKind) (M N : S
 as an existential statement rather than as a containment of essential images. -/
 public theorem exists_isQuasicoherent_iso_baseAssociatedModule (τ : SiteKind)
     (A : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))
-    (hA : A.IsQuasicoherentOnSite) :
+    (hA : (SheafOfModules.IsQuasicoherentOnSite A)) :
     ∃ M : S.Modules, SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) M ∧
       Nonempty ((baseAssociatedModule B S hS τ).obj M ≅ A) := by
   obtain ⟨Y, ⟨e⟩⟩ := baseQuasicoherentIsEssImageAssociatedModule B S hS τ A hA
@@ -286,7 +288,7 @@ public def basePicardAddEquiv (τ : SiteKind) :
   Stacks.SheafOfModules.Picard.mapAddEquivOfSubcategory _ _ _ _ _
     (baseAssociatedModulePicardUnitIso B S hS τ) (baseAssociatedModuleTensorIso' B S hS τ)
     (P₁ := fun M => SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) M)
-    (P₂ := fun A => A.IsQuasicoherentOnSite)
+    (P₂ := fun A => (SheafOfModules.IsQuasicoherentOnSite A))
     (AlgebraicGeometry.SmallEtale.zariskiIsQuasicoherent_of_isInvertible S)
     (isQuasicoherentOnSite_of_isInvertible B S hS τ)
     (AlgebraicGeometry.SmallEtale.zariskiIsQuasicoherent_of_isInvertible S _
@@ -313,3 +315,4 @@ public theorem basePicardAddEquiv_classOf (τ : SiteKind)
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

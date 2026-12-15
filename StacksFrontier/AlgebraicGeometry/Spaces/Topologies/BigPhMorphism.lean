@@ -64,13 +64,15 @@ the left adjoint needs.
 * [Stacks Project, Tag 0DFP](https://stacks.math.columbia.edu/tag/0DFP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DFN "postcomposition functor" CategoryTheory.Over.map
 add_to_stacks 0DFN "fibre-product right adjoint" CategoryTheory.Over.pullback
@@ -86,7 +88,7 @@ add_to_stacks 0DFN "inverse-image sections"
 add_to_stacks 0DFN "direct-image sections"
   StacksRelocalization.sheafPushforwardObjEquiv
 
-variable {S : Scheme.{u}} (T : BigPHSpaceSite S) {Y X : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigPHSpaceSite S) {Y X : T.Spaces} (f : Y ⟶ X)
 
 /-- **Stacks 0DFN.** The morphism of big ph topoi induced by a morphism of algebraic spaces:
 its direct image is the cocontinuous pushforward along composition with `f` and its inverse
@@ -121,7 +123,7 @@ noncomputable def bigPHMorphismPushforwardIso :
     (bigPHMorphism T f).pushforward ≅
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigPHSpaceOver.topology T X) (BigPHSpaceOver.topology T Y) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 /-- **Stacks 0DFN.** The left adjoint of the inverse image of
 `AlgebraicGeometry.BigPHSpaceSite.bigPHMorphism`. -/
@@ -143,14 +145,14 @@ noncomputable def bigPHMorphismLowerShriekAdjunction :
 @[stacks 0DFN "lower shriek preserves fibre products"]
 noncomputable instance bigPHMorphismLowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (bigPHMorphismLowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigPHSpaceOver.topology T Y) (BigPHSpaceOver.topology T X) WalkingCospan
 
 /-- **Stacks 0DFN.** Lower shriek preserves equalizers. -/
 @[stacks 0DFN "lower shriek preserves equalizers"]
 noncomputable instance bigPHMorphismLowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair (bigPHMorphismLowerShriek T f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigPHSpaceOver.topology T Y) (BigPHSpaceOver.topology T X) WalkingParallelPair
 
 section Comp
@@ -187,3 +189,4 @@ end Comp
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

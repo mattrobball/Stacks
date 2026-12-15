@@ -103,13 +103,15 @@ which one linear comparison could be stated.  This is why
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe y v w u t
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable (A Sa : Type*) [CommRing A] [CommRing Sa] [Algebra A Sa] [Module.FaithfullyFlat A Sa]
 
@@ -133,6 +135,7 @@ theorem mem_range_of_mem_range_of_baseChangeHom
 end Module.Descent
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable (A : Type*) [CommRing A] {ιi : Type*} [Finite ιi] (Bi : ιi → Type*)
   [∀ i, CommRing (Bi i)] [∀ i, Algebra A (Bi i)]
@@ -201,6 +204,7 @@ theorem mem_range_of_forall_mem_range_of_liftBaseChange
 end Module.BaseChange
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Generic
 
@@ -208,8 +212,8 @@ universe uC vC rr tt ww
 
 variable {C : Type uC} [Category.{vC} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{rr}}
   {T W : C} {K I : Type ww} {Q P N : SheafOfModules.{max tt rr} R}
-  (κ : ∀ _ : K, uliftForPresentation.{uC, vC, rr, rr, tt} (unit R) ⟶ Q)
-  (ι : ∀ _ : I, uliftForPresentation.{uC, vC, rr, rr, tt} (unit R) ⟶ P)
+  (κ : ∀ _ : K, uliftForPresentation.{uC, vC, rr, rr, tt} (_root_.SheafOfModules.unit R) ⟶ Q)
+  (ι : ∀ _ : I, uliftForPresentation.{uC, vC, rr, rr, tt} (_root_.SheafOfModules.unit R) ⟶ P)
   (h : W ⟶ T) (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
   [Module A (Q.val.obj (op T))] [Module A (P.val.obj (op T))] [Module A (N.val.obj (op T))]
   [Module A (Q.val.obj (op W))] [Module Bc (Q.val.obj (op W))]
@@ -286,9 +290,9 @@ The kernel is taken as a limit fork rather than as `CategoryTheory.Limits.kernel
 the form in which `SheafOfModules.HasGeneratedRelations` quantifies over it. -/
 theorem injective_val_app_of_isLimit_kernelFork (hZ : IsLimit (KernelFork.ofι k hk)) (X : Cᵒᵖ) :
     Function.Injective (k.val.app X) := by
-  have _ : (evaluation R X).PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
+  have _ : (_root_.SheafOfModules.evaluation R X).PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   exact (ModuleCat.mono_iff_injective _).1
-    (mono_of_isLimit_fork (KernelFork.mapIsLimit _ hZ (evaluation R X)))
+    (mono_of_isLimit_fork (KernelFork.mapIsLimit _ hZ (_root_.SheafOfModules.evaluation R X)))
 
 /-- **A section killed by a morphism of sheaves of modules is a value of its kernel inclusion.**
 The companion of `SheafOfModules.injective_val_app_of_isLimit_kernelFork`: evaluation at an
@@ -296,11 +300,11 @@ object carries the limit kernel fork to one of modules, where the kernel inclusi
 theorem mem_range_val_app_of_isLimit_kernelFork (hZ : IsLimit (KernelFork.ofι k hk)) (X : Cᵒᵖ)
     {q : P.val.obj X} (hq : b.val.app X q = 0) :
     q ∈ LinearMap.range (k.val.app X).hom := by
-  have _ : (evaluation R X).PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
-  have hz : (evaluation R X).map k ≫ (evaluation R X).map b = 0 := by
+  have _ : (_root_.SheafOfModules.evaluation R X).PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
+  have hz : (_root_.SheafOfModules.evaluation R X).map k ≫ (_root_.SheafOfModules.evaluation R X).map b = 0 := by
     rw [← Functor.map_comp, hk, Functor.map_zero]
   have hex := (ShortComplex.mk _ _ hz).exact_of_f_is_kernel
-    (KernelFork.mapIsLimit _ hZ (evaluation R X))
+    (KernelFork.mapIsLimit _ hZ (_root_.SheafOfModules.evaluation R X))
   rw [ShortComplex.moduleCat_exact_iff] at hex
   exact hex q hq
 
@@ -316,9 +320,10 @@ end Kernel
 end SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 section Presentation
@@ -403,7 +408,7 @@ theorem globalSectionSpan_eq_top_ker_of_isColimit_cokernelCofork (hab : a ≫ b 
     (hsurj₂ : Function.Surjective (b₂.val.app (op (Over.mk (𝟙 x)))))
     (k : Z ⟶ P₂) (hk : k ≫ b₂ = 0) (hZ : IsLimit (KernelFork.ofι k hk))
     (W : Over x) (hW : IsAffineOver B S hS (p.obj W.left)) :
-    Z.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (Stacks.SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   have hepi : Epi b := Cofork.IsColimit.epi hcok
   let mQT : Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤)
       (Q.val.obj (op (Over.mk (𝟙 x)))) := inferInstanceAs (Module
@@ -548,7 +553,7 @@ theorem globalSectionSpan_eq_top_ker_of_isColimit_cokernelCofork (hab : a ≫ b 
     hP₂bij.2 hNinj.1 hsurj₂ hzk
   have hspan : ∀ q ∈ Submodule.span Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
       (rP₂ '' (LinearMap.ker bT₂ : Set (P₂.val.obj (op (Over.mk (𝟙 x)))))),
-      ∃ ζ ∈ Z.globalSectionSpan (Over.mkIdTerminal (X := x)) W, k.val.app (op W) ζ = q := by
+      ∃ ζ ∈ (Stacks.SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := x)) W), k.val.app (op W) ζ = q := by
     intro q hq
     induction hq using Submodule.span_induction with
     | mem q hq =>
@@ -778,15 +783,15 @@ makes the statement more than a restatement of the presentation. -/
 theorem hasLocallySpannedRelations_of_hasGlobalPresentation
     (hx : IsAffineOver B S hS (p.obj x))
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation) :
-    M.HasLocallySpannedRelations (Over.mkIdTerminal (X := x)) := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := x))) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hM
   have hzero : ∀ {Y Z : SheafOfModules.{max v w u}
       ((ringStructureSheafCore B S hS p hp .fppf).over x)}, (0 : Y ⟶ Z).val = 0 := rfl
   have hab' : a.val ≫ b.val = 0 := by rw [← SheafOfModules.comp_val, hab, hzero]
   have _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
       AddCommGrpCat.{max v w u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
   have _ : ((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
       AddCommGrpCat.{max v w u} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
@@ -811,8 +816,8 @@ statement needs the relations of an arbitrary covering, while a presentation pro
 theorem hasGeneratedRelations_of_hasGlobalPresentation
     (hx : IsAffineOver B S hS (p.obj x))
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation) :
-    M.HasGeneratedRelations :=
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGeneratedRelations M) :=
   SheafOfModules.hasGeneratedRelations_of_isLocallySpannedBySections (Over.mkIdTerminal (X := x))
     M (hasLocallySpannedRelations_of_hasGlobalPresentation B S hS p hp hx M hM)
 
@@ -829,12 +834,13 @@ only after restriction to the members of a covering family, never over the objec
 theorem isLocallySpannedBySections_and_hasLocallySpannedRelations_of_hasGlobalPresentation
     (hx : IsAffineOver B S hS (p.obj x))
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation) :
-    M.IsLocallySpannedBySections (Over.mkIdTerminal (X := x)) ∧
-      M.HasLocallySpannedRelations (Over.mkIdTerminal (X := x)) :=
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := M) (Over.mkIdTerminal (X := x))) ∧
+      (Stacks.SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := x))) :=
   ⟨hM.isLocallySpannedBySections (Over.mkIdTerminal (X := x)),
     hasLocallySpannedRelations_of_hasGlobalPresentation B S hS p hp hx M hM⟩
 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

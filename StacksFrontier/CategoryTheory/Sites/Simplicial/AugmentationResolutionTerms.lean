@@ -77,9 +77,10 @@ Over an object of degree `n` the summands of the degree-`n` term are indexed by 
 * [Stacks Project, Tag 0D78](https://stacks.math.columbia.edu/tag/0D78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -956,3 +957,4 @@ end CategoryTheory.SimplicialSiteSituation
 
 
 end
+end Stacks

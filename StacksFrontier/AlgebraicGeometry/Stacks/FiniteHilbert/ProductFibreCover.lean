@@ -81,13 +81,15 @@ identity of the site and a vertical morphism of the site is an `eqToHom`.
 * [Stacks Project, Tag 05YH](https://stacks.math.columbia.edu/tag/05YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
@@ -95,8 +97,8 @@ attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTarg
   CategoryTheory.TwoFibreProductOver.structureFunctor
   absoluteHilbertProjection finiteHilbertProjection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
 
 /-- The object of the product `ℋ_d(𝒳) × 𝒴` attached to an object `P` of `ℋ_d(𝒳)` and an object
@@ -394,10 +396,10 @@ theorem productFamilyProductIso_map {T T' : Over P.U.left} (f : T ⟶ T') :
 section Sections
 
 variable (W : (BigFppfOver B (B.inclusion.obj P.Z.left) P.Z.left.property)ᵒᵖ ⥤ Type u)
-  (w : (OverShriek.relocalizePresheafFunctor P.q.left).obj W ⟶
+  (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W ⟶
     yoneda.obj (Over.mk P.q.left : BigFppfOver B (B.inclusion.obj P.U.left) P.U.left.property))
   (hw : ∀ (T : BigFppfOver B (B.inclusion.obj P.U.left) P.U.left.property)
-    (s : ((OverShriek.relocalizePresheafFunctor P.q.left).obj W).obj (op T)),
+    (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W).obj (op T)),
     (w.app (op T) s).left = s.val.fst)
 
 /-- **The sections over `T` of the relocalization of a presheaf on the big fppf site of `Z` are
@@ -406,10 +408,10 @@ its values at the members of the family of covers.** A section over `T` is a mor
 by `AlgebraicGeometry.Stack.productFamilyProduct_isPullback`. -/
 noncomputable def productFamilySectionEquiv (T : Over P.U.left) :
     (Space.sectionSpace B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left)
-      ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).obj (op T) ≃
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).obj (op T) ≃
       W.obj (op ((productFamilyCover P y hy).obj T)) :=
   (Space.sectionSpaceEquiv B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left) T
-    ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).trans
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).trans
     (relocalizeSectionsEquiv P.q.left W w hw T (productFamilyProduct P y hy T)
       (productFamilyProductSnd P y hy T) (productFamilyProductIso P y hy T)
       (productFamilyProductIso_snd P y hy T))
@@ -417,14 +419,14 @@ noncomputable def productFamilySectionEquiv (T : Over P.U.left) :
 /-- `AlgebraicGeometry.Stack.productFamilySectionEquiv` is natural in the test object. -/
 theorem productFamilySectionEquiv_map {T T' : Over P.U.left} (f : T ⟶ T')
     (s : (Space.sectionSpace B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left)
-      ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).obj (op T')) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).obj (op T')) :
     productFamilySectionEquiv P y hy W w hw T
       ((Space.sectionSpace B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left)
-        ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).map f.op s) =
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w).map f.op s) =
       W.map ((productFamilyCover P y hy).map f).op
         (productFamilySectionEquiv P y hy W w hw T' s) := by
   have hs := Space.sectionSpaceEquiv_map B (B.inclusion.obj P.U.left) P.U.left.property
-    (Over.mk P.q.left) T' T ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w f s
+    (Over.mk P.q.left) T' T ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w f s
   have hh := relocalizeSectionsEquiv_map P.q.left W w hw f (productFamilyProductMap P y hy f)
     (productFamilyProductSnd P y hy T') (productFamilyProductSnd P y hy T)
     (productFamilyProductMap_snd P y hy f)
@@ -432,7 +434,7 @@ theorem productFamilySectionEquiv_map {T T' : Over P.U.left} (f : T ⟶ T')
     (productFamilyProductIso_snd P y hy T') (productFamilyProductIso_snd P y hy T)
     (productFamilyProductIso_map P y hy f)
     (Space.sectionSpaceEquiv B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left) T'
-      ((OverShriek.relocalizePresheafFunctor P.q.left).obj W) w s)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj W) w s)
   change _ = W.map ((productFamilyCover P y hy).map f).op _ at hh
   refine Eq.trans ?_ hh
   exact congrArg (relocalizeSectionsEquiv P.q.left W w hw T (productFamilyProduct P y hy T)
@@ -444,3 +446,4 @@ end Sections
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

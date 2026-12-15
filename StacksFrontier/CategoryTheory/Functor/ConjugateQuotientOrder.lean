@@ -16,11 +16,13 @@ contained in `CategoryTheory.Functor.conjSubobject e K'` exactly when the compos
   `conjSubobject e K'` if and only if `L` kills `K ⟶ P₁ M ⟶ P₁ M / K'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
   [Abelian D₁] [Abelian D₂] {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂}
@@ -54,3 +56,4 @@ theorem conjSubobject_le_conjSubobject_iff (hL : PreservesFiniteColimits L)
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -42,15 +42,17 @@ presentation that the descent of morphisms through a limit of affine schemes pro
 * [Stacks Project, Tag 05LI](https://stacks.math.columbia.edu/tag/05LI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -63,7 +65,7 @@ variable {U T₀ : BigFppfOver B S hS}
 abbrev affineSituation (f₀ : U ⟶ T₀)
     (F G : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
       ((schemeSpaceFunctor B S hS).obj U).property)
-    (hFq : F.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite) : HomSituation B S hS :=
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) : HomSituation B S hS :=
   HomSituation.mk _ _ ((schemeSpaceFunctor B S hS).map f₀) F G hFq hGq
 
 /-- The structure morphism of a test scheme over the algebraic space of `T₀`, as a morphism of
@@ -92,7 +94,7 @@ variable (f₀ : U ⟶ T₀)
 /-- The morphism `T' ×_{T₀} U ⟶ T ×_{T₀} U` of fibre products in the site induced by a morphism
 `T' ⟶ T` of test schemes. -/
 def affineFiberMap {T' T : Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀)}
-    (g : T' ⟶ T) : pullback (affineTestHom T') f₀ ⟶ pullback (affineTestHom T) f₀ :=
+    (g : T' ⟶ T) : Limits.pullback (affineTestHom T') f₀ ⟶ Limits.pullback (affineTestHom T) f₀ :=
   pullback.lift (pullback.fst _ _ ≫ g.left) (pullback.snd _ _) (by
     rw [Category.assoc, affineTestHom_comp, pullback.condition])
 
@@ -125,7 +127,7 @@ theorem affineFiberMap_comp {T'' T' T : Space.SchemesOver ((schemeSpaceFunctor B
 /-- **The fibre product `T ×_{T₀} U` in the site**, functorially in the test scheme `T`. -/
 abbrev affineFiber :
     Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀) ⥤ BigFppfOver B S hS where
-  obj T := pullback (affineTestHom T) f₀
+  obj T := Limits.pullback (affineTestHom T) f₀
   map g := affineFiberMap f₀ g
   map_id T := affineFiberMap_id f₀ T
   map_comp g h := affineFiberMap_comp f₀ g h
@@ -156,7 +158,7 @@ theorem isPullback_affineFiber (T : Space.SchemesOver ((schemeSpaceFunctor B S h
 
 /-- The represented algebraic space of `T ×_{T₀} U` is the base change `X_T`. -/
 def affineFiberIso (T : Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀)) :
-    (schemeSpaceFunctor B S hS).obj (pullback (affineTestHom T) f₀) ≅
+    (schemeSpaceFunctor B S hS).obj (Limits.pullback (affineTestHom T) f₀) ≅
       baseChangeSpace ((schemeSpaceFunctor B S hS).map f₀) T :=
   ObjectProperty.isoMk _ (isPullback_affineFiber f₀ T).isoPullback
 
@@ -201,7 +203,7 @@ def affineFiberOverIso :
 def affineHomFunctorIso
     (F G : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
       ((schemeSpaceFunctor B S hS).obj U).property)
-    (hFq : F.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite) :
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) :
     (affineFiberOver f₀).op ⋙ moduleHomOver (modulePushforwardCoherence B S hS) F G ≅
       (affineSituation f₀ F G hFq hGq).homFunctor (modulePushforwardCoherence B S hS) :=
   Functor.isoWhiskerRight (NatIso.op (affineFiberOverIso f₀)).symm
@@ -337,7 +339,7 @@ theorem moduleHomOver_map_apply {X : AlgebraicSpaces B S hS}
     (F G : Modules.{u, u} B S hS X.obj X.property) {Z Z' : (Over X)ᵒᵖ} (m : Z ⟶ Z')
     (α : (moduleHomOver (modulePushforwardCoherence B S hS) F G).obj Z) :
     (moduleHomOver (modulePushforwardCoherence B S hS) F G).map m α =
-      Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) α := by
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) α := by
   rw [moduleHomOver_map]
   exact TypeCat.ofHom_apply _ _
 
@@ -349,7 +351,7 @@ theorem moduleHomOver_map_stageSpaceCone {j : I} (e : j ⟶ k)
       (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj N) :
     (moduleHomOver (modulePushforwardCoherence B S hS) M N).map
         ((stageSpaceCone V c k).π.app (Over.mk e)).op φ' =
-      Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
         φ' := by
   rw [moduleHomOver_map]
   exact TypeCat.ofHom_apply _ _
@@ -363,7 +365,7 @@ theorem moduleHomOver_map_stageTransition {j j' : I} (e : j ⟶ k) (e' : j' ⟶ 
     (moduleHomOver (modulePushforwardCoherence B S hS) M N).map
         ((Over.post V ⋙ Over.post (schemeSpaceFunctor B S hS)).map
           (Over.homMk e' rfl : Over.mk (e' ≫ e) ⟶ Over.mk e)).op α =
-      Functor.conjHom (modulePullbackTriangle B S hS
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS
         (show (schemeSpaceFunctor B S hS).map (V.map e') ≫
             (schemeSpaceFunctor B S hS).map (V.map e) =
           (schemeSpaceFunctor B S hS).map (V.map (e' ≫ e)) by
@@ -374,9 +376,9 @@ theorem moduleHomOver_map_stageTransition {j j' : I} (e : j ⟶ k) (e' : j' ⟶ 
 /-- Conjugation by an isomorphism of functors is injective on the morphisms it conjugates. -/
 theorem map_eq_of_conjHom_eq' {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P₂ ≅ P₁ ⋙ L) {M N : C}
-    {α β : P₁.obj M ⟶ P₁.obj N} (h : Functor.conjHom e α = Functor.conjHom e β) :
+    {α β : P₁.obj M ⟶ P₁.obj N} (h : CategoryTheory.Functor.conjHom e α = CategoryTheory.Functor.conjHom e β) :
     L.map α = L.map β := by
-  unfold Functor.conjHom at h
+  unfold CategoryTheory.Functor.conjHom at h
   rwa [cancel_epi, cancel_mono] at h
 
 /-- **The Hom sets of the inverse images along the stages over `k` have the Hom set of the
@@ -388,7 +390,7 @@ theorem nonempty_isColimit_moduleHomOver_conePost
       ∃ (j : I) (e : j ⟶ k)
         (φ' : (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj M ⟶
           (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj N),
-        Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
+        CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
           φ' = φ)
     (hfaith : ∀ (j : I) (e : j ⟶ k)
         (φ ψ : (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj M ⟶
@@ -410,7 +412,7 @@ theorem nonempty_isColimit_moduleHomOver_conePost
     refine ⟨Over.mk (e' ≫ A.hom), Over.homMk e' rfl, ?_⟩
     rw [moduleHomOver_map_stageTransition V k M N A.hom e' φ,
       moduleHomOver_map_stageTransition V k M N A.hom e' ψ]
-    unfold Functor.conjHom
+    unfold CategoryTheory.Functor.conjHom
     rw [he']
 
 end HomColimit
@@ -425,20 +427,20 @@ attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 algebraic spaces, into a quasi-coherent module**: the two clauses of Stacks 01ZR (2), (3) — read
 on the small étale sites of the algebraic spaces represented by an inverse system of affine
 schemes of the site — for a source module of finite presentation and a quasi-coherent target. -/
-def AffineSpaceHomDescent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def AffineSpaceHomDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {I : Type u} [Category.{u} I] [IsCofiltered I] (V : I ⥤ BigFppfOver B S hS) (c : Cone V),
     IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-    (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj i))) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj i))) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
     ∀ (k : I) (M N : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj (V.obj k)).obj
       ((schemeSpaceFunctor B S hS).obj (V.obj k)).property),
-      M.IsFinitePresentationOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       (∀ φ : (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (c.π.app k))).obj M ⟶
           (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (c.π.app k))).obj N,
         ∃ (j : I) (e : j ⟶ k)
           (φ' : (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj M ⟶
             (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj N),
-          Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
+          CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (schemeSpaceFunctor_map_cone_w V c k e))
             φ' = φ) ∧
       (∀ (j : I) (e : j ⟶ k)
           (φ ψ : (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (V.map e))).obj M ⟶
@@ -452,18 +454,18 @@ def AffineSpaceHomDescent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 variable {U T₀ : BigFppfOver B S hS} (f₀ : U ⟶ T₀)
   (F G : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
     ((schemeSpaceFunctor B S hS).obj U).property)
-  (hFq : F.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite)
+  (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hGq : (SheafOfModules.IsQuasicoherentOnSite G))
 
 /-- The fibre product of affine schemes over an affine scheme in the site is affine. -/
-theorem isAffine_affineFiber (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+theorem isAffine_affineFiber (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (T : Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((affineFiber f₀).obj T)) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((affineFiber f₀).obj T)) := by
   have := hU
   have := hT₀
   have := hT
-  exact @IsAffine.of_isIso _ _ (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
     (affineTestHom T) f₀).hom (Iso.isIso_hom _) inferInstance
 
 variable {f₀} in
@@ -471,7 +473,7 @@ variable {f₀} in
 the stage's projection are the represented fibre products themselves. -/
 def stageFiberIso {I : Type u} [Category.{u} I]
     (E : I ⥤ Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀)) (k : I)
-    (q : (schemeSpaceFunctor B S hS).obj (pullback (affineTestHom (E.obj k)) f₀) ⟶
+    (q : (schemeSpaceFunctor B S hS).obj (Limits.pullback (affineTestHom (E.obj k)) f₀) ⟶
       (schemeSpaceFunctor B S hS).obj U)
     (hq : q = (schemeSpaceFunctor B S hS).map (pullback.snd (affineTestHom (E.obj k)) f₀)) :
     (Over.post (E ⋙ affineFiber f₀) ⋙ Over.post (schemeSpaceFunctor B S hS)) ⋙ Over.map q ≅
@@ -493,7 +495,7 @@ variable {f₀} in
 the stage's projection is the represented fibre product of the vertex. -/
 def vertexFiberIso {I : Type u} [Category.{u} I] [IsCofiltered I]
     {E : I ⥤ Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀)} (c : Cone E) (k : I)
-    (q : (schemeSpaceFunctor B S hS).obj (pullback (affineTestHom (E.obj k)) f₀) ⟶
+    (q : (schemeSpaceFunctor B S hS).obj (Limits.pullback (affineTestHom (E.obj k)) f₀) ⟶
       (schemeSpaceFunctor B S hS).obj U)
     (hq : q = (schemeSpaceFunctor B S hS).map (pullback.snd (affineTestHom (E.obj k)) f₀)) :
     (Over.map q).obj (stageSpaceCone (E ⋙ affineFiber f₀) ((affineFiber f₀).mapCone c) k).pt ≅
@@ -510,7 +512,7 @@ variable {f₀} in
 isomorphisms `stageFiberIso` of the stages. -/
 theorem vertexFiberIso_compat {I : Type u} [Category.{u} I] [IsCofiltered I]
     {E : I ⥤ Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T₀)} (c : Cone E) (k : I)
-    (q : (schemeSpaceFunctor B S hS).obj (pullback (affineTestHom (E.obj k)) f₀) ⟶
+    (q : (schemeSpaceFunctor B S hS).obj (Limits.pullback (affineTestHom (E.obj k)) f₀) ⟶
       (schemeSpaceFunctor B S hS).obj U)
     (hq : q = (schemeSpaceFunctor B S hS).map (pullback.snd (affineTestHom (E.obj k)) f₀))
     (A : Over k) :
@@ -526,9 +528,9 @@ schemes.**  For affine `U` and `T₀` and a source module of finite presentation
 functor of the affine situation is limit preserving. -/
 theorem limitPreserving_affineSituation_of_affineSpaceHomDescent
     (hdesc : AffineSpaceHomDescent B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
-    (hF : F.IsFinitePresentationOnSite) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F)) :
     LimitPreserving.{u, u + 1, u, u} (affineSituation f₀ F G hFq hGq).testSchemeFunctor
       ((affineSituation f₀ F G hFq hGq).homFunctor (modulePushforwardCoherence B S hS)) := by
   refine limitPreserving_of_natIso (affineHomFunctorIso f₀ F G hFq hGq) ?_
@@ -553,3 +555,4 @@ end AffineCase
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

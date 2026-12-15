@@ -64,9 +64,10 @@ compatibilities, exceeds Lean's default elaboration budget.  Each leg is therefo
 private lemma, the identity blocks are their own, and the composite is assembled from them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v u v₁ u₁ v₂ u₂
@@ -604,3 +605,4 @@ theorem legFst12
 end CategoryTheory
 
 end
+end Stacks

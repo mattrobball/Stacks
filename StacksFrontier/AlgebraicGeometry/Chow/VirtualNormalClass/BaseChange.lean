@@ -51,7 +51,7 @@ Stacks 0FBJ being one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.Conormal (coborderIdeal)
 
 universe u
@@ -71,7 +71,7 @@ theorem isPullback_restrictionTest :
   (IsPullback.of_hasPullback i' t).paste_horiz sq.flip
 
 /-- The comparison `e₁ : T ×_{X'} Z' ≅ T ×_X Z` of the restriction. -/
-def restrictionTestIso : pullback i' t ≅ pullback i (t ≫ h) :=
+def restrictionTestIso : Limits.pullback i' t ≅ Limits.pullback i (t ≫ h) :=
   (isPullback_restrictionTest sq t).isoPullback
 
 /-- `e₁` followed by the projection to `Z` is the projection to `Z'` followed by `g`. -/
@@ -108,43 +108,43 @@ variable {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {i' : Z' �
 
 /-- `𝐕(𝒩'^∨) ⟶ 𝐕(g^*(𝒩^∨))` is an isomorphism, the comparison being one. -/
 instance Comparison.isIso_vectorBundleMap :
-    IsIso (Scheme.Modules.vectorBundleMap Z'
+    IsIso (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z'
       (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (G := dualSheaf 𝒩'.bundle) Φ.map).left := by
   let e := asIso Φ.map
-  refine ⟨⟨(Scheme.Modules.vectorBundleMap Z' (F := dualSheaf 𝒩'.bundle)
+  refine ⟨⟨(AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' (F := dualSheaf 𝒩'.bundle)
     (G := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle)) e.inv).left, ?_, ?_⟩⟩
   · refine (Over.comp_left _ _).symm.trans ?_
-    refine (congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_comp Z'
+    refine (congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z'
       (F := dualSheaf 𝒩'.bundle)
       (G := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (H := dualSheaf 𝒩'.bundle) e.inv e.hom).symm).trans ?_
-    refine (congrArg (fun φ => (Scheme.Modules.vectorBundleMap Z' φ).left)
+    refine (congrArg (fun φ => (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' φ).left)
       e.inv_hom_id).trans ?_
-    exact congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_id Z')
+    exact congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Z')
   · refine (Over.comp_left _ _).symm.trans ?_
-    refine (congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_comp Z'
+    refine (congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z'
       (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (G := dualSheaf 𝒩'.bundle)
       (H := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       e.hom e.inv).symm).trans ?_
-    refine (congrArg (fun φ => (Scheme.Modules.vectorBundleMap Z' φ).left)
+    refine (congrArg (fun φ => (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' φ).left)
       e.hom_inv_id).trans ?_
-    exact congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_id Z')
+    exact congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Z')
 
 /-- **`N' = N ×_Z Z'`**: the square of `Ψ : N' ⟶ N` over `g : Z' ⟶ Z` is cartesian. -/
 theorem Comparison.isPullback_bundleMap :
     IsPullback (Φ.bundleMap) 𝒩'.proj 𝒩.proj
       g := by
-  have h1 : IsPullback (Scheme.Modules.vectorBundleMap Z'
+  have h1 : IsPullback (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z'
       (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (G := dualSheaf 𝒩'.bundle) Φ.map).left 𝒩'.proj
-      (Scheme.Modules.vectorBundleToBase Z'
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z'
         ((Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))) (𝟙 _) :=
     IsPullback.of_horiz_isIso ⟨by
       rw [Category.comp_id]
-      exact Scheme.Modules.vectorBundleMap_left_comp _ _⟩
-  have h2 := h1.paste_horiz (Scheme.Modules.isPullback_vectorBundleBaseChangeMap
+      exact AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp _ _⟩
+  have h2 := h1.paste_horiz (AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleBaseChangeMap
     g (dualSheaf 𝒩.bundle))
   rw [Category.id_comp] at h2
   exact h2
@@ -159,7 +159,7 @@ variable {T : Scheme.{u}} (t : T ⟶ X')
 
 /-- **`T ×_{X'} N' ≅ T ×_X N`.** -/
 def Comparison.bundleTestIso :
-    pullback (𝒩'.proj ≫ i') t ≅ pullback (𝒩.proj ≫ i) (t ≫ h) :=
+    Limits.pullback (𝒩'.proj ≫ i') t ≅ Limits.pullback (𝒩.proj ≫ i) (t ≫ h) :=
   (((IsPullback.of_hasPullback (𝒩'.proj ≫ i') t).flip.paste_vert
     (Φ.isPullback_bundleMap_comp).flip).flip).isoPullback
 
@@ -179,8 +179,8 @@ theorem Comparison.bundleTestIso_hom_snd :
 
 /-- **`N' ×_{Z'} (Z' ×_{X'} T) ≅ N ×_Z (Z ×_X T)`.** -/
 def Comparison.fibreTestMap :
-    pullback 𝒩'.proj (pullback.fst i' t) ⟶
-      pullback 𝒩.proj (pullback.fst i (t ≫ h)) :=
+    Limits.pullback 𝒩'.proj (pullback.fst i' t) ⟶
+      Limits.pullback 𝒩.proj (pullback.fst i (t ≫ h)) :=
   pullback.map _ _ _ _ (Φ.bundleMap) (restrictionTestIso sq t).hom g
     (Φ.isPullback_bundleMap).w.symm (by simp)
 
@@ -215,7 +215,7 @@ theorem canonicalBivariantProperPushforward_copy_cap_heq (C : ChowSituation.{u})
     [LocallyOfFiniteType g] (q : X ⟶ Z) [LocallyOfFiniteType q] (hq : q = f ≫ g)
     (hf : f ≫ sY = sX) (hg : g ≫ sZ = sY) (hqs : q ≫ sZ = sX) {p p' : ℤ} (hpp : p = p')
     (c : CanonicalBivariantClass C sX sZ q hqs p) {T : Scheme.{u}} (t : T ⟶ Z)
-    [LocallyOfFiniteType t] (m : pullback q t ⟶ pullback g t) [IsProper m]
+    [LocallyOfFiniteType t] (m : Limits.pullback q t ⟶ Limits.pullback g t) [IsProper m]
     (hm₁ : m ≫ pullback.fst g t = pullback.fst q t ≫ f)
     (hm₂ : m ≫ pullback.snd g t = pullback.snd q t)
     (hms : m ≫ (pullback.fst g t ≫ sY) = pullback.fst q t ≫ sX) (k : ℤ)
@@ -234,7 +234,7 @@ section Uniqueness
 variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsImmersion i] (𝒩 : VirtualNormalBundle i)
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Uniqueness in Stacks 0FBK, in the form of the defining equation**: a class `c` with
 `p^*(c ∩ α) = ι_* j^*(C ∩ α)` on every test scheme is `c(Z ⟶ X, 𝒩)`. -/
@@ -260,8 +260,8 @@ theorem eq_virtualNormalClass_of_middleCap
 /-- **The cap of `ι_* ∘ j^* ∘ C`**: `(ι_* ∘ j^* ∘ C) ∩ α = ι_{T,*}(j^*(C ∩ α))`, along any
 morphism `T ×_X Z(t⁻¹) ⟶ T ×_X N` over `ι` and `T`. -/
 theorem pushforwardClass_cap_heq {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t]
-    [LocallyOfFiniteType 𝒩.proj] (m : pullback ((Stacks.Deformation.specialFibre i).subschemeι ≫
-      Stacks.Deformation.deformationProjection i) t ⟶ pullback (𝒩.proj ≫ i) t) [IsProper m]
+    [LocallyOfFiniteType 𝒩.proj] (m : Limits.pullback ((Stacks.Deformation.specialFibre i).subschemeι ≫
+      Stacks.Deformation.deformationProjection i) t ⟶ Limits.pullback (𝒩.proj ≫ i) t) [IsProper m]
     (hm₁ : m ≫ pullback.fst (𝒩.proj ≫ i) t = pullback.fst _ t ≫ 𝒩.specialFibreEmbedding)
     (hm₂ : m ≫ pullback.snd (𝒩.proj ≫ i) t = pullback.snd _ t)
     (hms : m ≫ (pullback.fst (𝒩.proj ≫ i) t ≫ (𝒩.proj ≫ sZ)) =
@@ -319,7 +319,7 @@ theorem chowPushforwardOfIso_heq_of_heq (u : A ⟶ B) [IsIso u] (hu : u ≫ sB =
 /-- The base change of a proper morphism `f` along a test scheme, read for a morphism `q` equal to
 `f ≫ g`, is proper. -/
 theorem isProper_of_pullback_map_eq {X Y Z T : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y ⟶ Z)
-    (q : X ⟶ Z) (hq : q = f ≫ g) (t : T ⟶ Z) (m : pullback q t ⟶ pullback g t)
+    (q : X ⟶ Z) (hq : q = f ≫ g) (t : T ⟶ Z) (m : Limits.pullback q t ⟶ Limits.pullback g t)
     (hm₁ : m ≫ pullback.fst g t = pullback.fst q t ≫ f)
     (hm₂ : m ≫ pullback.snd g t = pullback.snd q t) : IsProper m := by
   subst hq
@@ -340,9 +340,9 @@ variable {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {i' : Z' �
 theorem zeroScheme_pullback_paramGlobal :
     Stacks.Divisors.zeroScheme (Stacks.Deformation.deformationSpace (coborderIdeal i'))
         ((Scheme.Modules.pullback (Stacks.Deformation.deformationMapOver sq)).obj
-          (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i))))
+          (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i))))
         (AlgebraicGeometry.pullbackGlobalSections (Stacks.Deformation.deformationMapOver sq)
-          (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+          (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
           (Stacks.Deformation.paramGlobal (coborderIdeal i))) =
       Stacks.Deformation.specialFibre i' :=
   (Stacks.Divisors.zeroScheme_pullback _ _ _).trans
@@ -356,7 +356,7 @@ def specialFibreMap :
       (Stacks.Deformation.specialFibre i).subscheme :=
   eqToHom (congrArg Scheme.IdealSheafData.subscheme (zeroScheme_pullback_paramGlobal sq).symm) ≫
     zeroSchemePullbackHom (Stacks.Deformation.deformationMapOver sq)
-      (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+      (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
       (Stacks.Deformation.paramGlobal (coborderIdeal i))
 
 /-- `χ` commutes with the closed immersions of the special fibres into `D(Z' ⊆ X')` and
@@ -383,9 +383,9 @@ variable {T : Scheme.{u}} (t : T ⟶ X')
 
 /-- The base change `T ×_{X'} Z(t'⁻¹) ⟶ T ×_X Z(t⁻¹)` of `χ`. -/
 abbrev specialFibreTestMap :
-    pullback ((Stacks.Deformation.specialFibre i').subschemeι ≫
+    Limits.pullback ((Stacks.Deformation.specialFibre i').subschemeι ≫
         Stacks.Deformation.deformationProjection i') t ⟶
-      pullback ((Stacks.Deformation.specialFibre i).subschemeι ≫
+      Limits.pullback ((Stacks.Deformation.specialFibre i).subschemeι ≫
         Stacks.Deformation.deformationProjection i) (t ≫ h) :=
   pullback.map _ _ _ _ (specialFibreMap sq) (𝟙 T) h (specialFibreMap_comp_projection sq)
     (by simp)
@@ -452,7 +452,7 @@ theorem divisorChangeMap_comp_specialFibreTestMap [IsLocallyNoetherian X]
         (Stacks.Deformation.deformationProjection i')
         (Stacks.Deformation.deformationMapOver sq)
         (Stacks.Deformation.deformationMapOver_projection sq)
-        (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
         (Stacks.Deformation.paramGlobal (coborderIdeal i)) t := by
   refine pullback.hom_ext ?_ ?_
   · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, specialFibreMap,
@@ -470,7 +470,7 @@ instance isProper_specialFibreTestMap [IsLocallyNoetherian X] [IsLocallyNoetheri
         (Stacks.Deformation.deformationProjection i')
         (Stacks.Deformation.deformationMapOver sq)
         (Stacks.Deformation.deformationMapOver_projection sq)
-        (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
         (Stacks.Deformation.paramGlobal (coborderIdeal i)) t := by
     rw [← hc, IsIso.inv_hom_id_assoc]
   rw [e]
@@ -509,7 +509,7 @@ theorem properChowPushforward_specialFibreTestMap_normalConeClass [LocallyOfFini
   have := LocallyOfFiniteType.isLocallyNoetherian sX
   have := LocallyOfFiniteType.isLocallyNoetherian (h ≫ sX)
   have hcompl₁ : Set.range (pullbackZeroScheme (Stacks.Deformation.deformationMapOver sq)
-      (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+      (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
       (Stacks.Deformation.paramGlobal (coborderIdeal i))).subschemeι.base =
       (Set.range (Stacks.Deformation.complementOpen
         (coborderIdeal i')).ι.base)ᶜ :=
@@ -518,30 +518,30 @@ theorem properChowPushforward_specialFibreTestMap_normalConeClass [LocallyOfFini
       (Stacks.Deformation.range_zeroScheme_paramGlobal _)
   have htriv₁ : AlgebraicGeometry.SheafOfModules.IsTrivial
       (pullbackZeroScheme (Stacks.Deformation.deformationMapOver sq)
-        (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
         (Stacks.Deformation.paramGlobal (coborderIdeal i))).subscheme.sheaf.obj
       (pullbackZeroScheme (Stacks.Deformation.deformationMapOver sq)
-        (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
         (Stacks.Deformation.paramGlobal (coborderIdeal i))).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (pullbackZeroScheme (Stacks.Deformation.deformationMapOver sq)
-        (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
         (Stacks.Deformation.paramGlobal (coborderIdeal i))).subschemeι).obj
           ((Scheme.Modules.pullback (Stacks.Deformation.deformationMapOver sq)).obj
-            (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i))))) :=
-    ⟨(Scheme.Modules.pullback _).mapIso (Scheme.Modules.pullbackUnitIso _) ≪≫
-      Scheme.Modules.pullbackUnitIso _⟩
+            (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i))))) :=
+    ⟨(Scheme.Modules.pullback _).mapIso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _⟩
   have hchg := GysinAtInfinity.chowPushforwardOfIso_infinityCap_change (C := C) (f := h ≫ sX)
     (π := Stacks.Deformation.deformationProjection i')
     (j := (Stacks.Deformation.complementOpen (coborderIdeal i')).ι)
     (hU := Stacks.Deformation.relativeDimension_complementOpen_deformationProjection _)
     (s := AlgebraicGeometry.pullbackGlobalSections (Stacks.Deformation.deformationMapOver sq)
-      (Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+      (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
       (Stacks.Deformation.paramGlobal (coborderIdeal i)))
     (s₂ := Stacks.Deformation.paramGlobal (coborderIdeal i'))
     (hz := zeroScheme_pullback_paramGlobal sq) (hcompl := hcompl₁) (htriv := htriv₁)
     (hcompl₂ := Stacks.Deformation.range_zeroScheme_paramGlobal _)
     (htriv₂ := Stacks.Chow.isTrivial_pullback_unitModule _)
-    (e := Scheme.Modules.pullbackUnitIso _) (g := t) (k := k) (α := α)
+    (e := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _) (g := t) (k := k) (α := α)
   have hL1 := GysinAtInfinity.properChowPushforward_infinityCap (C := C) (f := sX) (h := h)
     (π := Stacks.Deformation.deformationProjection i)
     (j := (Stacks.Deformation.complementOpen (coborderIdeal i)).ι)
@@ -551,7 +551,7 @@ theorem properChowPushforward_specialFibreTestMap_normalConeClass [LocallyOfFini
     (hφ := Stacks.Deformation.deformationMapOver_projection sq)
     (e := Stacks.Deformation.complementMapOver sq)
     (he := Stacks.Deformation.complementMapOver_ι sq)
-    (L := Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
+    (L := AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (coborderIdeal i)))
     (s := Stacks.Deformation.paramGlobal (coborderIdeal i))
     (hU := Stacks.Deformation.relativeDimension_complementOpen_deformationProjection _)
     (hU' := Stacks.Deformation.relativeDimension_complementOpen_deformationProjection _)
@@ -576,8 +576,8 @@ section Test
 /-- The base change `T ×_X Z(t⁻¹) ⟶ T ×_X N` of `ι : Z(t⁻¹) ⟶ N`. -/
 abbrev specialFibreEmbeddingTest {Z₀ X₀ : Scheme.{u}} {i₀ : Z₀ ⟶ X₀} [IsImmersion i₀]
     (𝒩₀ : VirtualNormalBundle i₀) {T : Scheme.{u}} (t : T ⟶ X₀) :
-    pullback ((Stacks.Deformation.specialFibre i₀).subschemeι ≫
-      Stacks.Deformation.deformationProjection i₀) t ⟶ pullback (𝒩₀.proj ≫ i₀) t :=
+    Limits.pullback ((Stacks.Deformation.specialFibre i₀).subschemeι ≫
+      Stacks.Deformation.deformationProjection i₀) t ⟶ Limits.pullback (𝒩₀.proj ≫ i₀) t :=
   pullback.map _ _ _ _ 𝒩₀.specialFibreEmbedding (𝟙 T) (𝟙 X₀)
     (by rw [Category.comp_id, 𝒩₀.specialFibreEmbedding_projection_comp]) (by simp)
 
@@ -640,8 +640,8 @@ variable {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {i' : Z' �
   (Φ : Comparison sq 𝒩 𝒩')
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
 
 omit [LocallyOfFiniteType h] [LocallyOfFiniteType sZ] in
 /-- `T ×_{X'} N' ≅ T ×_X N` is an isomorphism over the base `C.S`. -/
@@ -820,7 +820,7 @@ variable {Z X X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (h : X' ⟶ X
   [LocallyOfFiniteType h] (𝒩 : VirtualNormalBundle i)
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 omit [IsClosedImmersion i] [LocallyOfFiniteType h] in
 /-- For the chosen fibre product `Z ×_X X'`, the inverse of `e₁` is the canonical isomorphism
@@ -837,7 +837,7 @@ theorem restrictionTestIso_eq {T : Scheme.{u}} (t : T ⟶ X') :
 /-- The base change `g^*𝒩` of a virtual normal bundle of constant rank `r` has constant rank
 `r`. -/
 instance isFiniteLocallyFreeOfRank_baseChange_bundle :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChangeAlong (IsPullback.of_hasPullback i h).flip).bundle r :=
   isFiniteLocallyFreeOfRank_modulePullback (pullback.fst i h) 𝒩.bundle r ‹_›
 

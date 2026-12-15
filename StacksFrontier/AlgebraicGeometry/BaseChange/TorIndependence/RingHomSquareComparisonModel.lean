@@ -31,16 +31,18 @@ functors involved: both are pinned on K-flat complexes by their counit equation.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' A' : Type u} [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
 
@@ -464,3 +466,5 @@ theorem isIso_ringHomSquareComparisonLS_comp_iff
 end Models
 
 end RingTheory.TorIndependence
+end
+end Stacks

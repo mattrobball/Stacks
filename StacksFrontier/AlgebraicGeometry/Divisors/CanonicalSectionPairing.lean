@@ -184,7 +184,7 @@ local instance stacksIsInvertible_negativeTwist' (D : X.IdealSheafData)
 to an equality after the sheafification unit; the reduction from an arbitrary element of the
 presheaf tensor product to a pure tensor is `TensorProduct.ext'`. -/
 private theorem hom_ext_tensorPt {A B E : X.Modules}
-    (f g : Scheme.Modules.tensorObj A B ⟶ E)
+    (f g : AlgebraicGeometry.Scheme.Modules.tensorObj A B ⟶ E)
     (h : ∀ (V : (Opens X)ᵒᵖ) (a : A.val.obj V) (b : B.val.obj V),
       (f.val.app V).hom (tensorPt X.sheaf.obj X.ringCatSheaf.property A B V a b) =
         (g.val.app V).hom (tensorPt X.sheaf.obj X.ringCatSheaf.property A B V a b)) :
@@ -200,8 +200,8 @@ the ideal inclusion gives. -/
 private theorem evaluation_canonicalSectionHom_tmul (D : X.IdealSheafData) (W : Opens X)
     (r : (structureSheafRing X.toRingedSpace).obj.obj (op W))
     (s : (negativeTwist' D).val.obj (op W)) :
-    ((evaluation X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D)).val.app (op W)).hom
-        (((Scheme.Modules.tensorRightMap (canonicalSectionHom D)
+    ((SheafOfModules.evaluation X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D)).val.app (op W)).hom
+        (((AlgebraicGeometry.Scheme.Modules.tensorRightMap (canonicalSectionHom D)
             (negativeTwist' D)).val.app (op W)).hom
           (tensorPt X.sheaf.obj X.ringCatSheaf.property (SheafOfModules.unit X.ringCatSheaf)
             (negativeTwist' D) (op W) r s)) =
@@ -210,7 +210,7 @@ private theorem evaluation_canonicalSectionHom_tmul (D : X.IdealSheafData) (W : 
             (negativeTwist' D)).hom.val.app (op W)).hom
           (tensorPt X.sheaf.obj X.ringCatSheaf.property (SheafOfModules.unit X.ringCatSheaf)
             (negativeTwist' D) (op W) r s)) := by
-  have hwhisker : ((Scheme.Modules.tensorRightMap (canonicalSectionHom D)
+  have hwhisker : ((AlgebraicGeometry.Scheme.Modules.tensorRightMap (canonicalSectionHom D)
         (negativeTwist' D)).val.app (op W)).hom
           (tensorPt X.sheaf.obj X.ringCatSheaf.property
             (SheafOfModules.unit X.ringCatSheaf) (negativeTwist' D) (op W) r s) =
@@ -228,7 +228,7 @@ private theorem evaluation_canonicalSectionHom_tmul (D : X.IdealSheafData) (W : 
         X.ringCatSheaf.property (negativeTwist' D))).symm.trans
     (Stacks.SheafOfModules.tensorSheafLeftUnitor_hom_val_app_tmul X.sheaf.obj
       X.ringCatSheaf.property (negativeTwist' D) (op W) r s)
-  have heval : ((evaluation X.sheaf.obj X.ringCatSheaf.property
+  have heval : ((SheafOfModules.evaluation X.sheaf.obj X.ringCatSheaf.property
         (negativeTwist' D)).val.app (op W)).hom
         (tensorPt X.sheaf.obj X.ringCatSheaf.property (invertibleSheaf' D)
           (negativeTwist' D) (op W) (r • canonicalSectionComponent D W) s) =
@@ -250,8 +250,8 @@ Nothing here uses that `D` is an effective Cartier divisor: both sides are compu
 pure tensors, where the pairing is `Stacks.SheafOfModules.evalSection` and the canonical section
 is the restriction of the ideal inclusion. -/
 theorem tensorRightMap_canonicalSectionHom_comp_evaluation (D : X.IdealSheafData) :
-    Scheme.Modules.tensorRightMap (canonicalSectionHom D) (negativeTwist' D) ≫
-        evaluation X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D) =
+    AlgebraicGeometry.Scheme.Modules.tensorRightMap (canonicalSectionHom D) (negativeTwist' D) ≫
+        SheafOfModules.evaluation X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D) =
       (tensorProductLeftUnitor X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D)).hom ≫
         idealSheafInclusion D :=
   hom_ext_tensorPt _ _ fun V r s => evaluation_canonicalSectionHom_tmul D V.unop r s
@@ -268,26 +268,26 @@ the self-braiding of an invertible sheaf is trivial
 identity fails. -/
 theorem tensorLeftMap_idealSheafInclusion_comp_tensorRightUnitor (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] :
-    Scheme.Modules.tensorLeftMap (invertibleSheaf' D) (idealSheafInclusion D) ≫
-        (Scheme.Modules.tensorRightUnitor (invertibleSheaf' D)).hom =
+    AlgebraicGeometry.Scheme.Modules.tensorLeftMap (invertibleSheaf' D) (idealSheafInclusion D) ≫
+        (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor (invertibleSheaf' D)).hom =
       (Stacks.SheafOfModules.Scheme.evaluationIso X (negativeTwist' D)).hom ≫
         canonicalSectionHom D := by
   have _ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (negativeTwist' D) := isInvertible_negativeTwist D
   -- the evaluation pairing with the factors in the order the cancellation lemma wants
-  have swapIso : Scheme.Modules.tensorObj (negativeTwist' D) (invertibleSheaf' D) ≅
+  have swapIso : AlgebraicGeometry.Scheme.Modules.tensorObj (negativeTwist' D) (invertibleSheaf' D) ≅
       𝟙_ X.Modules :=
     BraidedCategory.braiding (C := X.Modules) (negativeTwist' D) (invertibleSheaf' D) ≪≫
       (Stacks.SheafOfModules.Scheme.evaluationIso X (negativeTwist' D) :
-        Scheme.Modules.tensorObj (invertibleSheaf' D) (negativeTwist' D) ≅ 𝟙_ X.Modules)
-  have hcancel : ∀ {p q : Scheme.Modules.tensorObj (invertibleSheaf' D) (negativeTwist' D) ⟶
+        AlgebraicGeometry.Scheme.Modules.tensorObj (invertibleSheaf' D) (negativeTwist' D) ≅ 𝟙_ X.Modules)
+  have hcancel : ∀ {p q : AlgebraicGeometry.Scheme.Modules.tensorObj (invertibleSheaf' D) (negativeTwist' D) ⟶
         (invertibleSheaf' D : X.Modules)},
-      Scheme.Modules.tensorRightMap p (negativeTwist' D) =
-        Scheme.Modules.tensorRightMap q (negativeTwist' D) → p = q :=
+      AlgebraicGeometry.Scheme.Modules.tensorRightMap p (negativeTwist' D) =
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap q (negativeTwist' D) → p = q :=
     fun {_ _} h => Stacks.SheafOfModules.Invertible.cancel_tensor_right swapIso _ _ h
   have hbraiding : (BraidedCategory.braiding (C := X.Modules)
       (negativeTwist' D) (negativeTwist' D)).hom =
-      𝟙 (Scheme.Modules.tensorObj (negativeTwist' D) (negativeTwist' D)) :=
+      𝟙 (AlgebraicGeometry.Scheme.Modules.tensorObj (negativeTwist' D) (negativeTwist' D)) :=
     congrArg Iso.hom (Stacks.SheafOfModules.Invertible.tensorProductBraiding_self
       X.sheaf.obj X.ringCatSheaf.property (negativeTwist' D))
   let evIso : MonoidalCategory.tensorObj (C := X.Modules) (invertibleSheaf' D)

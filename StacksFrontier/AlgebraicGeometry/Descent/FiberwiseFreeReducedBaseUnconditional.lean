@@ -25,11 +25,13 @@ an isomorphism because `S` is reduced; this last step is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Tag 0EX7.** Let `f : X ⟶ S` be a flat, proper morphism of finite presentation such
 that `𝒪_S ⟶ f_*𝒪_X` is an isomorphism and remains so after arbitrary base change. Let `E` be a
@@ -39,9 +41,9 @@ and (2) `S` is reduced. Then `E ≅ f^*N` for a finite locally free `𝒪_S`-mod
 The descent locus of `E` exists by Stacks Tag 0BDP, `hasDescentLocus_of_flat_of_isProper`, which
 consumes the hypotheses on `f` and the finite local freeness of `E`. -/
 @[stacks 0EX7]
-theorem exists_finiteLocallyFree_iso_of_fiberwiseFree_of_isReduced {X S : Scheme.{u}}
-    (f : X ⟶ S) [Flat f] [IsProper f] (hfp : FinitePresentation f)
-    (hO : ∀ {T : Scheme.{u}} (g : T ⟶ S),
+theorem exists_finiteLocallyFree_iso_of_fiberwiseFree_of_isReduced {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f)
+    (hO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f g).toLRSHom.toShHom))
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
@@ -49,7 +51,7 @@ theorem exists_finiteLocallyFree_iso_of_fiberwiseFree_of_isReduced {X S : Scheme
       Nonempty ((modulePullback
           (pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj E ≅
         SheafOfModules.free (ULift.{u} (Fin r))))
-    [IsReduced S] :
+    [AlgebraicGeometry.IsReduced S] :
     ∃ N : SheafOfModules.{u} (structureSheafRing S.toRingedSpace),
       SheafOfModules.IsFiniteLocallyFree.{u, u, u} N ∧
         Nonempty ((modulePullback f.toLRSHom.toShHom).obj N ≅ E) :=
@@ -57,3 +59,4 @@ theorem exists_finiteLocallyFree_iso_of_fiberwiseFree_of_isReduced {X S : Scheme
     (hasDescentLocus_of_flat_of_isProper f hfp hO E) hfiber
 
 end AlgebraicGeometry
+end Stacks

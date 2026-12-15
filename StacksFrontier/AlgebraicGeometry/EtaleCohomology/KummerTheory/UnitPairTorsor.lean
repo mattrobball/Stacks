@@ -130,7 +130,7 @@ namespace Stacks.Cohomology.Torsors.Generators
 
 section Site
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
 
@@ -493,91 +493,91 @@ section Kummer
 
 variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
     (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
-    [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) (n : ℕ)
+    [(Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
     {T : C} (hT : IsTerminal T) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ)
 
 /-- The restriction of the global unit `a` to an object of the site. -/
-abbrev restrictUnit (U : Cᵒᵖ) : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ :=
+abbrev _root_.Stacks.AlgebraicGeometry.restrictUnit (U : Cᵒᵖ) : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ :=
   Units.map (Scheme.Γ.map (F.map (hT.from U.unop)).op).hom.toMonoidHom a
 
 /-- **The two descriptions of a local `n`-th root of `a⁻¹`**: as a unit whose `n`-th power is
 the restriction of `a⁻¹`, and as a unit which normalizes the unit pair at `a`. -/
-theorem pow_eq_restrictUnit_inv_iff (U : Cᵒᵖ) (x : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) :
-    x ^ n = restrictUnit F hT a⁻¹ U ↔ (restrictUnit F hT a U).val * x.val ^ n = 1 := by
-  have hmap : restrictUnit F hT a⁻¹ U = (restrictUnit F hT a U)⁻¹ :=
+theorem _root_.Stacks.AlgebraicGeometry.pow_eq_restrictUnit_inv_iff (U : Cᵒᵖ) (x : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) :
+    x ^ n = Stacks.AlgebraicGeometry.restrictUnit F hT a⁻¹ U ↔ (Stacks.AlgebraicGeometry.restrictUnit F hT a U).val * x.val ^ n = 1 := by
+  have hmap : Stacks.AlgebraicGeometry.restrictUnit F hT a⁻¹ U = (Stacks.AlgebraicGeometry.restrictUnit F hT a U)⁻¹ :=
     map_inv (Units.map (Scheme.Γ.map (F.map (hT.from U.unop)).op).hom.toMonoidHom) a
   rw [hmap, eq_inv_iff_mul_eq_one, mul_comm (x ^ n), Units.ext_iff, Units.val_mul,
     Units.val_pow_eq_pow_val, Units.val_one]
 
 /-- **Membership in the Kummer fibre torsor of `a⁻¹`**, for a unit of the sections over an
 object of the site. -/
-theorem kummerFiber_mem_iff (U : Cᵒᵖ) (x : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) :
-    (kummerSequence J F h n).g.hom.app U (unitsSection F U.unop x) =
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹)).app U ⟨1⟩ ↔
-      x ^ n = restrictUnit F hT a⁻¹ U := by
-  have hL : (kummerSequence J F h n).g.hom.app U (unitsSection F U.unop x) =
-      unitsSection F U.unop (x ^ n) := (ofMul_pow n x).symm
-  have hR : (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-        (unitsSection F T a⁻¹)).app U ⟨1⟩ = unitsSection F U.unop (restrictUnit F hT a⁻¹ U) :=
-    (terminalSectionMorphism_one _ hT _ U).trans (unitsSection_restrict F (hT.from U.unop) a⁻¹)
+theorem _root_.Stacks.AlgebraicGeometry.kummerFiber_mem_iff (U : Cᵒᵖ) (x : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) :
+    (Stacks.AlgebraicGeometry.kummerSequence J F h n).g.hom.app U (Stacks.AlgebraicGeometry.unitsSection F U.unop x) =
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹)).app U ⟨1⟩ ↔
+      x ^ n = Stacks.AlgebraicGeometry.restrictUnit F hT a⁻¹ U := by
+  have hL : (Stacks.AlgebraicGeometry.kummerSequence J F h n).g.hom.app U (Stacks.AlgebraicGeometry.unitsSection F U.unop x) =
+      Stacks.AlgebraicGeometry.unitsSection F U.unop (x ^ n) := (ofMul_pow n x).symm
+  have hR : (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+        (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹)).app U ⟨1⟩ = Stacks.AlgebraicGeometry.unitsSection F U.unop (Stacks.AlgebraicGeometry.restrictUnit F hT a⁻¹ U) :=
+    (Stacks.AlgebraicGeometry.terminalSectionMorphism_one _ hT _ U).trans (Stacks.AlgebraicGeometry.unitsSection_restrict F (hT.from U.unop) a⁻¹)
   rw [hL, hR]
   exact ⟨fun hx => Additive.ofMul.injective hx, congrArg Additive.ofMul⟩
 
 /-- The trivializations of the unit pair at `a` map to the Kummer fibre torsor of `a⁻¹`. -/
-def unitPairToFiber :
-    (normalizedSheaf (schemeFunctionsRingedSite J F hO)
+def _root_.Stacks.AlgebraicGeometry.unitPairToFiber :
+    (normalizedSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO)
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O)) n
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).obj ⟶
-      fiberPresheaf (kummerSequence J F h n)
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹)) where
-  app U := ↾(fun s : (normalizedSubfunctor (schemeFunctionsRingedSite J F hO)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O)) n
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)).obj ⟶
+      fiberPresheaf (Stacks.AlgebraicGeometry.kummerSequence J F h n)
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹)) where
+  app U := ↾(fun s : (normalizedSubfunctor (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO)
       (SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O)) n
-      (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).obj U =>
-    (⟨unitsSection F U.unop
-        (unitPairUnit (schemeFunctionsRingedSite J F hO) hT n a U s),
-      (kummerFiber_mem_iff J F h n hT a U _).2
-        ((pow_eq_restrictUnit_inv_iff F n hT a U _).2
-          (unitPairUnit_spec (schemeFunctionsRingedSite J F hO) hT n a U s))⟩ :
-      (fiberPresheaf (kummerSequence J F h n)
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹))).obj U))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O)) n
+      (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)).obj U =>
+    (⟨Stacks.AlgebraicGeometry.unitsSection F U.unop
+        (unitPairUnit (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U s),
+      (Stacks.AlgebraicGeometry.kummerFiber_mem_iff J F h n hT a U _).2
+        ((Stacks.AlgebraicGeometry.pow_eq_restrictUnit_inv_iff F n hT a U _).2
+          (unitPairUnit_spec (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U s))⟩ :
+      (fiberPresheaf (Stacks.AlgebraicGeometry.kummerSequence J F h n)
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))).obj U))
   naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ =>
     by exact Subtype.ext (congrArg Additive.ofMul (Units.ext rfl))
 
 /-- The Kummer fibre torsor of `a⁻¹` maps to the trivializations of the unit pair at `a`. -/
-def fiberToUnitPair :
-    fiberPresheaf (kummerSequence J F h n)
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹)) ⟶
-      (normalizedSheaf (schemeFunctionsRingedSite J F hO)
+def _root_.Stacks.AlgebraicGeometry.fiberToUnitPair :
+    fiberPresheaf (Stacks.AlgebraicGeometry.kummerSequence J F h n)
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹)) ⟶
+      (normalizedSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO)
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O)) n
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).obj where
-  app U := ↾(fun y : (fiberPresheaf (kummerSequence J F h n)
-      (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-        (unitsSection F T a⁻¹))).obj U =>
-    unitPairOfUnit (schemeFunctionsRingedSite J F hO) hT n a U (Additive.toMul y.val)
-      ((pow_eq_restrictUnit_inv_iff F n hT a U (Additive.toMul y.val)).1
-        ((kummerFiber_mem_iff J F h n hT a U (Additive.toMul y.val)).1 y.property)))
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O)) n
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)).obj where
+  app U := ↾(fun y : (fiberPresheaf (Stacks.AlgebraicGeometry.kummerSequence J F h n)
+      (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+        (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))).obj U =>
+    unitPairOfUnit (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U (Additive.toMul y.val)
+      ((Stacks.AlgebraicGeometry.pow_eq_restrictUnit_inv_iff F n hT a U (Additive.toMul y.val)).1
+        ((Stacks.AlgebraicGeometry.kummerFiber_mem_iff J F h n hT a U (Additive.toMul y.val)).1 y.property)))
   naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ => Subtype.ext rfl
 
 /-- **The trivializations of the unit pair at `a` are the `n`-th roots of `a⁻¹`.** -/
-def unitPairFiberIso :
-    (normalizedSheaf (schemeFunctionsRingedSite J F hO)
+def _root_.Stacks.AlgebraicGeometry.unitPairFiberIso :
+    (normalizedSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO)
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O)) n
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).obj ≅
-      fiberPresheaf (kummerSequence J F h n)
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹)) where
-  hom := unitPairToFiber J F hO h n hT a
-  inv := fiberToUnitPair J F hO h n hT a
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O)) n
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)).obj ≅
+      fiberPresheaf (Stacks.AlgebraicGeometry.kummerSequence J F h n)
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹)) where
+  hom := Stacks.AlgebraicGeometry.unitPairToFiber J F hO h n hT a
+  inv := Stacks.AlgebraicGeometry.fiberToUnitPair J F hO h n hT a
   hom_inv_id := NatTrans.ext <| funext fun _ => ConcreteCategory.hom_ext _ _ fun _ =>
     Subtype.ext rfl
   inv_hom_id := NatTrans.ext <| funext fun _ => ConcreteCategory.hom_ext _ _ fun _ =>
@@ -589,121 +589,121 @@ section Comparison
 
 variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
     (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
-    [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) (n : ℕ)
+    [(Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
     [HasSheafify J AddCommGrpCat.{u}] [HasExt.{t} (Sheaf J AddCommGrpCat.{u})]
-    (hX : RingedSite.IsLocallyRinged (schemeFunctionsRingedSite J F hO))
-    (hroot : LocalRoots (schemeFunctionsRingedSite J F hO) n)
-    (hS : (kummerSequence J F h n).ShortExact) {T : C} (hT : IsTerminal T)
+    (hX : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+    (hroot : LocalRoots (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) n)
+    (hS : (Stacks.AlgebraicGeometry.kummerSequence J F h n).ShortExact) {T : C} (hT : IsTerminal T)
     (a : (Scheme.Γ.obj (op (F.obj T)))ˣ)
 
 /-- **The comparison of the two torsors is equivariant**: both actions are multiplication by
 the unit underlying a section of the sheaf of `n`-th roots of unity. -/
-def trivializationTorsorHomFiber :
-    (trivializationTorsor J F hO h n hX hroot
+def _root_.Stacks.AlgebraicGeometry.trivializationTorsorHomFiber :
+    (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-        (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).val.Hom
-      (fiberPseudoTorsor (kummerSequence J F h n) hS
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹))) where
-  hom := (unitPairFiberIso J F hO h n hT a).hom
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+        (isInvertible_unit_ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)).val.Hom
+      (fiberPseudoTorsor (Stacks.AlgebraicGeometry.kummerSequence J F h n) hS
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))) where
+  hom := (Stacks.AlgebraicGeometry.unitPairFiberIso J F hO h n hT a).hom
   map_act := by
     intro U g s
     apply Subtype.ext
-    have hu : unitPairUnit (schemeFunctionsRingedSite J F hO) hT n a U
-          (rootAct J F hO h n (SheafOfModules.unit
-            (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-            (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a) U
+    have hu : unitPairUnit (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U
+          (Stacks.AlgebraicGeometry.rootAct J F hO h n (SheafOfModules.unit
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+            (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a) U
             (Multiplicative.toAdd g) s) =
-        rootUnit J F hO h n U (Multiplicative.toAdd g) *
-          unitPairUnit (schemeFunctionsRingedSite J F hO) hT n a U s := by
+        Stacks.AlgebraicGeometry.rootUnit J F hO h n U (Multiplicative.toAdd g) *
+          unitPairUnit (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U s := by
       apply Units.ext
       refine Eq.trans ?_ (Units.val_mul _ _).symm
-      refine (unitPairUnit_val (schemeFunctionsRingedSite J F hO) hT n a U _).trans ?_
-      refine (rootAct_val J F hO h n
+      refine (unitPairUnit_val (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U _).trans ?_
+      refine (Stacks.AlgebraicGeometry.rootAct_val J F hO h n
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a) U
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a) U
         (Multiplicative.toAdd g) s).trans ?_
-      refine (unitVal_smul (schemeFunctionsRingedSite J F hO) U.unop
-        (rootUnit J F hO h n U (Multiplicative.toAdd g)).val _).trans ?_
-      exact congrArg (fun z => (rootUnit J F hO h n U (Multiplicative.toAdd g)).val * z)
-        (unitPairUnit_val (schemeFunctionsRingedSite J F hO) hT n a U s).symm
+      refine (unitVal_smul (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) U.unop
+        (Stacks.AlgebraicGeometry.rootUnit J F hO h n U (Multiplicative.toAdd g)).val _).trans ?_
+      exact congrArg (fun z => (Stacks.AlgebraicGeometry.rootUnit J F hO h n U (Multiplicative.toAdd g)).val * z)
+        (unitPairUnit_val (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a U s).symm
     exact (congrArg Additive.ofMul hu).trans (ofMul_mul _ _)
 
 omit [HasExt (Sheaf J AddCommGrpCat)] in
 /-- **The torsor of trivializations of the unit pair at `a` is the Kummer fibre torsor of
 `a⁻¹`.** -/
-theorem trivializationTorsor_unitPair_isIsomorphic :
+theorem _root_.Stacks.AlgebraicGeometry.trivializationTorsor_unitPair_isIsomorphic :
     AbelianTorsor.IsIsomorphic
-      (trivializationTorsor J F hO h n hX hroot
+      (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-        (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a))
-      (fiberTorsor (kummerSequence J F h n) hS
-        (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-          (unitsSection F T a⁻¹))) :=
-  ⟨trivializationTorsorHomFiber J F hO h n hX hroot hS hT a,
-    inferInstanceAs (IsIso (unitPairFiberIso J F hO h n hT a).hom)⟩
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+        (isInvertible_unit_ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+        (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a))
+      (fiberTorsor (Stacks.AlgebraicGeometry.kummerSequence J F h n) hS
+        (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+          (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))) :=
+  ⟨Stacks.AlgebraicGeometry.trivializationTorsorHomFiber J F hO h n hX hroot hS hT a,
+    inferInstanceAs (IsIso (Stacks.AlgebraicGeometry.unitPairFiberIso J F hO h n hT a).hom)⟩
 
 omit [HasExt (Sheaf J AddCommGrpCat)] in
 /-- Hence the two torsors have the same isomorphism class. -/
-theorem trivializationTorsor_unitPair_class_eq :
-    Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-        (trivializationTorsor J F hO h n hX hroot
+theorem _root_.Stacks.AlgebraicGeometry.trivializationTorsor_unitPair_class_eq :
+    Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+        (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot
           (SheafOfModules.unit
-            (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-          (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-          (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)) =
-      Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-        (fiberTorsor (kummerSequence J F h n) hS
-          (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
-            (unitsSection F T a⁻¹))) :=
-  Quotient.sound (trivializationTorsor_unitPair_isIsomorphic J F hO h n hX hroot hS hT a)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+          (isInvertible_unit_ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+          (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a)) =
+      Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+        (fiberTorsor (Stacks.AlgebraicGeometry.kummerSequence J F h n) hS
+          (Stacks.AlgebraicGeometry.terminalSectionMorphism (Stacks.AlgebraicGeometry.kummerSequence J F h n).X₃.obj hT
+            (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))) :=
+  Quotient.sound (Stacks.AlgebraicGeometry.trivializationTorsor_unitPair_isIsomorphic J F hO h n hX hroot hS hT a)
 
 /-- **Stacks Project, Tag 040Q.** The first cohomology class of the torsor of trivializations of
 the unit pair at a global unit `a` is the Kummer boundary of `a⁻¹`. -/
-theorem torsorIsoClassesEquivH1_trivializationTorsor_unitPair :
-    torsorIsoClassesEquivH1 (rootsOfUnitySheaf J F h n)
-        (Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-          (trivializationTorsor J F hO h n hX hroot
+theorem _root_.Stacks.AlgebraicGeometry.torsorIsoClassesEquivH1_trivializationTorsor_unitPair :
+    torsorIsoClassesEquivH1 (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n)
+        (Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+          (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot
             (SheafOfModules.unit
-              (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-            (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-            (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a))) =
-      kummerBoundary J F h n hS hT a⁻¹ :=
-  (congrArg (torsorIsoClassesEquivH1 (rootsOfUnitySheaf J F h n))
-      (trivializationTorsor_unitPair_class_eq J F hO h n hX hroot hS hT a)).trans
-    (terminalBoundary_eq_fiberTorsorClass (kummerSequence J F h n) hS hT
-      (unitsSection F T a⁻¹))
+              (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+            (isInvertible_unit_ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+            (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a))) =
+      Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a⁻¹ :=
+  (congrArg (torsorIsoClassesEquivH1 (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+      (Stacks.AlgebraicGeometry.trivializationTorsor_unitPair_class_eq J F hO h n hX hroot hS hT a)).trans
+    (Stacks.AlgebraicGeometry.terminalBoundary_eq_fiberTorsorClass (Stacks.AlgebraicGeometry.kummerSequence J F h n) hS hT
+      (Stacks.AlgebraicGeometry.unitsSection F T a⁻¹))
 
 /-- The Kummer boundary of the inverse of a global unit is the negative of its boundary. -/
-theorem kummerBoundary_inv :
-    kummerBoundary J F h n hS hT a⁻¹ = -kummerBoundary J F h n hS hT a := by
-  have h0 : kummerBoundary J F h n hS hT a + kummerBoundary J F h n hS hT a⁻¹ = 0 :=
-    (kummerBoundary_mul J F h n hS hT a a⁻¹).symm.trans
-      ((congrArg (kummerBoundary J F h n hS hT) (mul_inv_cancel a)).trans
-        ((kummerBoundary_eq_zero_iff J F h n hS hT 1).2 ⟨1, (one_pow n).symm⟩))
+theorem _root_.Stacks.AlgebraicGeometry.kummerBoundary_inv :
+    Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a⁻¹ = -Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a := by
+  have h0 : Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a + Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a⁻¹ = 0 :=
+    (Stacks.AlgebraicGeometry.kummerBoundary_mul J F h n hS hT a a⁻¹).symm.trans
+      ((congrArg (Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT) (mul_inv_cancel a)).trans
+        ((Stacks.AlgebraicGeometry.kummerBoundary_eq_zero_iff J F h n hS hT 1).2 ⟨1, (one_pow n).symm⟩))
   rw [eq_neg_iff_add_eq_zero, add_comm]
   exact h0
 
 /-- **Stacks Project, Tag 040Q, in the additive form.** The same statement with the inverse
 read off as a negative in first cohomology. -/
-theorem torsorIsoClassesEquivH1_trivializationTorsor_unitPair_eq_neg :
-    torsorIsoClassesEquivH1 (rootsOfUnitySheaf J F h n)
-        (Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-          (trivializationTorsor J F hO h n hX hroot
+theorem _root_.Stacks.AlgebraicGeometry.torsorIsoClassesEquivH1_trivializationTorsor_unitPair_eq_neg :
+    torsorIsoClassesEquivH1 (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n)
+        (Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+          (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot
             (SheafOfModules.unit
-              (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-            (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-            (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a))) =
-      -kummerBoundary J F h n hS hT a :=
-  (torsorIsoClassesEquivH1_trivializationTorsor_unitPair J F hO h n hX hroot hS hT a).trans
-    (kummerBoundary_inv J F h n hS hT a)
+              (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+            (isInvertible_unit_ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+            (unitPairTrivialization (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) hT n a))) =
+      -Stacks.AlgebraicGeometry.kummerBoundary J F h n hS hT a :=
+  (Stacks.AlgebraicGeometry.torsorIsoClassesEquivH1_trivializationTorsor_unitPair J F hO h n hX hroot hS hT a).trans
+    (Stacks.AlgebraicGeometry.kummerBoundary_inv J F h n hS hT a)
 
 end Comparison
 

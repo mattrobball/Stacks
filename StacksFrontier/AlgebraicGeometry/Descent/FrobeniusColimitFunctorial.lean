@@ -125,9 +125,10 @@ an equality of morphisms, rather than new coherence data.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe v u
@@ -182,8 +183,9 @@ lemma eq_endoColimitDesc (g : ℕ → (R ⟶ T)) (hg : ∀ n, φ ≫ g (n + 1) =
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y Z W : Scheme.{u}} (p : ℕ) [Fact p.Prime]
+variable {X Y Z W : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime]
 
 /-- Pushforward of sheaves of rings along a morphism of schemes, read on the sites of opens. -/
 noncomputable abbrev Scheme.Hom.ringSheafPushforward (f : X ⟶ Y) :
@@ -196,21 +198,21 @@ noncomputable abbrev Scheme.Hom.ringSheafPushforward (f : X ⟶ Y) :
 instance resolution, which does not unfold `TopCat.Sheaf`, can see the sites and their
 topologies. -/
 noncomputable def Scheme.Hom.ringSheafOnOpensHom (f : X ⟶ Y) :
-    Y.ringSheafOnOpens ⟶ (f.ringSheafPushforward).obj X.ringSheafOnOpens :=
+    (ringSheafOnOpens Y) ⟶ ((Hom.ringSheafPushforward f)).obj (ringSheafOnOpens X) :=
   f.toRingCatSheafHom
 
 /-- The Frobenius endomorphism of the structure sheaf, read on the site of opens. This is
 `AlgebraicGeometry.frobeniusRingCatSheafHom`; only its type is spelled differently, for the same
 reason as `AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom`. -/
 @[sga "3 VIIA 4.3.3"]
-noncomputable def frobeniusRingSheafOnOpensHom (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
-    (hX : IsInCharacteristic X p) : X.ringSheafOnOpens ⟶ X.ringSheafOnOpens :=
+noncomputable def frobeniusRingSheafOnOpensHom (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (hX : IsInCharacteristic X p) : (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   frobeniusRingCatSheafHom X p hX
 
 /-- The stage-`n + 1` coprojection of `colim_F 𝒪_X` absorbs one copy of the Frobenius
 endomorphism of `𝒪_X` and becomes the stage-`n` coprojection, read on the site of opens. -/
 lemma frobeniusRingSheafOnOpensHom_comp_frobeniusColimitι
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (n : ℕ) :
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (n : ℕ) :
     frobeniusRingSheafOnOpensHom X p hX ≫ frobeniusColimitι X p hX (n + 1) =
       frobeniusColimitι X p hX n :=
   frobenius_comp_frobeniusStructureSheafι X p hX n
@@ -221,20 +223,20 @@ its image under the comorphism: the comorphism is a morphism of sheaves of rings
 Frobenius endomorphism is the `p`-th power map. -/
 lemma ringSheafOnOpensHom_comp_frobenius (f : X ⟶ Y) (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) :
-    f.ringSheafOnOpensHom ≫ (f.ringSheafPushforward).map (frobeniusRingSheafOnOpensHom X p hX) =
-      frobeniusRingSheafOnOpensHom Y p hY ≫ f.ringSheafOnOpensHom := by
+    (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusRingSheafOnOpensHom X p hX) =
+      frobeniusRingSheafOnOpensHom Y p hY ≫ (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) := by
   apply Sheaf.hom_ext
   ext U g
-  have h₁ : (RingCat.Hom.hom ((f.ringSheafOnOpensHom ≫
-        (f.ringSheafPushforward).map (frobeniusRingSheafOnOpensHom X p hX)).hom.app U)) g =
-      ((RingCat.Hom.hom (f.ringSheafOnOpensHom.hom.app U)) g) ^ p :=
+  have h₁ : (RingCat.Hom.hom (((AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusRingSheafOnOpensHom X p hX)).hom.app U)) g =
+      ((RingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f).hom.app U)) g) ^ p :=
     frobeniusPresheafHom_app_apply X p hX _ _
   have e : (RingCat.Hom.hom ((frobeniusRingSheafOnOpensHom Y p hY).hom.app U)) g = g ^ p :=
     frobeniusPresheafHom_app_apply Y p hY U.unop g
   have h₂ : (RingCat.Hom.hom ((frobeniusRingSheafOnOpensHom Y p hY ≫
-        f.ringSheafOnOpensHom).hom.app U)) g =
-      ((RingCat.Hom.hom (f.ringSheafOnOpensHom.hom.app U)) g) ^ p := by
-    change (RingCat.Hom.hom (f.ringSheafOnOpensHom.hom.app U))
+        (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).hom.app U)) g =
+      ((RingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f).hom.app U)) g) ^ p := by
+    change (RingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f).hom.app U))
         ((RingCat.Hom.hom ((frobeniusRingSheafOnOpensHom Y p hY).hom.app U)) g) = _
     rw [e, map_pow]
   exact h₁.trans h₂.symm
@@ -243,9 +245,9 @@ lemma ringSheafOnOpensHom_comp_frobenius (f : X ⟶ Y) (hX : IsInCharacteristic 
 of the Frobenius endomorphism of `𝒪_Y` on passing from stage `n + 1` to stage `n`. -/
 lemma frobenius_comp_pushforward_frobeniusColimitι (f : X ⟶ Y) (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) (n : ℕ) :
-    frobeniusRingSheafOnOpensHom Y p hY ≫ (f.ringSheafOnOpensHom ≫
-        (f.ringSheafPushforward).map (frobeniusColimitι X p hX (n + 1))) =
-      f.ringSheafOnOpensHom ≫ (f.ringSheafPushforward).map (frobeniusColimitι X p hX n) := by
+    frobeniusRingSheafOnOpensHom Y p hY ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusColimitι X p hX (n + 1))) =
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusColimitι X p hX n) := by
   rw [← Category.assoc, ← ringSheafOnOpensHom_comp_frobenius p f hX hY, Category.assoc,
     ← Functor.map_comp, frobeniusRingSheafOnOpensHom_comp_frobeniusColimitι]
 
@@ -255,10 +257,10 @@ is the comorphism of `f` followed by the stage-`n` coprojection of `colim_F 𝒪
 noncomputable def frobeniusColimitStructureSheafHom (f : X ⟶ Y) (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) :
     frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX) :=
-  endoColimitDesc (frobeniusRingSheafOnOpensHom Y p hY)
-    (fun n => f.ringSheafOnOpensHom ≫
-      (f.ringSheafPushforward).map (frobeniusColimitι X p hX n))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX) :=
+  CategoryTheory.Limits.endoColimitDesc (frobeniusRingSheafOnOpensHom Y p hY)
+    (fun n => (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusColimitι X p hX n))
     (frobenius_comp_pushforward_frobeniusColimitι p f hX hY)
 
 /-- **The stage formula for the canonical morphism of Frobenius colimits.** Composing the
@@ -268,25 +270,25 @@ determines it. -/
 lemma frobeniusColimitι_comp_frobeniusColimitStructureSheafHom (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) :
     frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY =
-      f.ringSheafOnOpensHom ≫
-        (f.ringSheafPushforward).map (frobeniusColimitι X p hX n) :=
-  endoColimitι_comp_endoColimitDesc _ _ _ n
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map (frobeniusColimitι X p hX n) :=
+  CategoryTheory.Limits.endoColimitι_comp_endoColimitDesc _ _ _ n
 
 /-- The comorphism of the identity of a scheme is the identity of its structure sheaf. -/
-lemma ringSheafOnOpensHom_id (X : Scheme.{u}) :
-    Scheme.Hom.ringSheafOnOpensHom (𝟙 X) = 𝟙 X.ringSheafOnOpens := rfl
+lemma ringSheafOnOpensHom_id (X : AlgebraicGeometry.Scheme.{u}) :
+    Scheme.Hom.ringSheafOnOpensHom (𝟙 X) = 𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X) := rfl
 
 /-- The comorphism of a composite is the comorphism of the second factor followed by the
 pushforward of the comorphism of the first. -/
 lemma ringSheafOnOpensHom_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (f ≫ g).ringSheafOnOpensHom =
-      g.ringSheafOnOpensHom ≫ (g.ringSheafPushforward).map f.ringSheafOnOpensHom := rfl
+    (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g)) =
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) := rfl
 
 /-- **The canonical morphism induced by an identity is an identity.** -/
-lemma frobeniusColimitStructureSheafHom_id (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+lemma frobeniusColimitStructureSheafHom_id (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) :
     frobeniusColimitStructureSheafHom p (𝟙 X) hX hX = 𝟙 _ :=
-  (eq_endoColimitDesc _ _ _ (𝟙 _) (fun n => by
+  (CategoryTheory.Limits.eq_endoColimitDesc _ _ _ (𝟙 _) (fun n => by
     change frobeniusColimitι X p hX n ≫ 𝟙 _ = 𝟙 _ ≫ frobeniusColimitι X p hX n
     rw [Category.comp_id, Category.id_comp])).symm
 
@@ -298,12 +300,12 @@ lemma frobeniusColimitStructureSheafHom_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     (hZ : IsInCharacteristic Z p) :
     frobeniusColimitStructureSheafHom p (f ≫ g) hX hZ =
       frobeniusColimitStructureSheafHom p g hY hZ ≫
-        (g.ringSheafPushforward).map (frobeniusColimitStructureSheafHom p f hX hY) :=
-  (eq_endoColimitDesc _ _ _ _ (fun n => by
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map (frobeniusColimitStructureSheafHom p f hX hY) :=
+  (CategoryTheory.Limits.eq_endoColimitDesc _ _ _ _ (fun n => by
     change frobeniusColimitι Z p hZ n ≫ (frobeniusColimitStructureSheafHom p g hY hZ ≫
-        (g.ringSheafPushforward).map (frobeniusColimitStructureSheafHom p f hX hY)) =
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map (frobeniusColimitStructureSheafHom p f hX hY)) =
       Scheme.Hom.ringSheafOnOpensHom (f ≫ g) ≫
-        ((f ≫ g).ringSheafPushforward).map (frobeniusColimitι X p hX n)
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g))).map (frobeniusColimitι X p hX n)
     rw [← Category.assoc, frobeniusColimitι_comp_frobeniusColimitStructureSheafHom,
       Category.assoc, ← Functor.map_comp,
       frobeniusColimitι_comp_frobeniusColimitStructureSheafHom,
@@ -340,10 +342,10 @@ identity functor. The morphism is a parameter and the equation is a hypothesis, 
 about this isomorphism may substitute the equation and be left with Mathlib's
 `CategoryTheory.SheafOfModules.pullbackId`; `AlgebraicGeometry.frobeniusColimitPullbackId` is the
 instance of it at the canonical morphism induced by `𝟙 X`. -/
-noncomputable def frobeniusColimitPullbackIdOfEq (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+noncomputable def frobeniusColimitPullbackIdOfEq (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p)
     (d : frobeniusColimitRingSheaf X p hX ⟶
-      ((𝟙 X : X ⟶ X).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (𝟙 X : X ⟶ X))).obj (frobeniusColimitRingSheaf X p hX))
     (hd : d = 𝟙 (frobeniusColimitRingSheaf X p hX)) :
     _root_.SheafOfModules.pullback.{u} d ≅
       𝟭 (_root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :=
@@ -352,7 +354,7 @@ noncomputable def frobeniusColimitPullbackIdOfEq (X : Scheme.{u}) (p : ℕ) [Fac
 
 /-- Extension of scalars along the canonical morphism induced by the identity of `X` is the
 identity functor, on all sheaves of modules over `colim_F 𝒪_X`. -/
-noncomputable def frobeniusColimitPullbackId (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+noncomputable def frobeniusColimitPullbackId (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) :
     _root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p (𝟙 X) hX hX) ≅
       𝟭 (_root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :=
@@ -369,12 +371,12 @@ noncomputable def frobeniusColimitPullbackCompOfEq (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p)
     (a : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf Y p hY))
     (b : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX))
     (c : frobeniusColimitRingSheaf Z p hZ ⟶
-      ((f ≫ g).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hc : c = a ≫ (g.ringSheafPushforward).map b) :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g))).obj (frobeniusColimitRingSheaf X p hX))
+    (hc : c = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map b) :
     _root_.SheafOfModules.pullback.{u} a ⋙ _root_.SheafOfModules.pullback.{u} b ≅
       _root_.SheafOfModules.pullback.{u} c :=
   _root_.SheafOfModules.pullbackComp.{u} a b ≪≫
@@ -386,9 +388,9 @@ lemma frobeniusColimitPullbackCompOfEq_self (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p)
     (a : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf Y p hY))
     (b : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX)) :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX)) :
     frobeniusColimitPullbackCompOfEq p f g hX hY hZ a b _ rfl =
       _root_.SheafOfModules.pullbackComp.{u} a b := by
   simp only [frobeniusColimitPullbackCompOfEq]
@@ -396,7 +398,7 @@ lemma frobeniusColimitPullbackCompOfEq_self (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- At the identity itself, `AlgebraicGeometry.frobeniusColimitPullbackIdOfEq` is Mathlib's
 `CategoryTheory.SheafOfModules.pullbackId`. -/
-lemma frobeniusColimitPullbackIdOfEq_self (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+lemma frobeniusColimitPullbackIdOfEq_self (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) :
     frobeniusColimitPullbackIdOfEq X p hX (𝟙 (frobeniusColimitRingSheaf X p hX)) rfl =
       _root_.SheafOfModules.pullbackId.{u} (frobeniusColimitRingSheaf X p hX) := by
@@ -425,20 +427,20 @@ lemma frobeniusColimitPullbackCompOfEq_assoc_rfl (f : X ⟶ Y) (g : Y ⟶ Z) (h 
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (hW : IsInCharacteristic W p)
     (a : frobeniusColimitRingSheaf W p hW ⟶
-      (h.ringSheafPushforward).obj (frobeniusColimitRingSheaf Z p hZ))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward h)).obj (frobeniusColimitRingSheaf Z p hZ))
     (b : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf Y p hY))
     (c : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX)) :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX)) :
     Functor.isoWhiskerLeft (_root_.SheafOfModules.pullback.{u} a)
           (frobeniusColimitPullbackCompOfEq p f g hX hY hZ b c _ rfl) ≪≫
         frobeniusColimitPullbackCompOfEq p (f ≫ g) h hX hZ hW a
-          (b ≫ (g.ringSheafPushforward).map c) _ rfl =
+          (b ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map c) _ rfl =
       (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (frobeniusColimitPullbackCompOfEq p g h hY hZ hW a b _ rfl)
             (_root_.SheafOfModules.pullback.{u} c) ≪≫
           frobeniusColimitPullbackCompOfEq p f (g ≫ h) hX hY hW
-            (a ≫ (h.ringSheafPushforward).map b) c _ rfl := by
+            (a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward h)).map b) c _ rfl := by
   simp only [frobeniusColimitPullbackCompOfEq_self]
   exact _root_.SheafOfModules.pullback_assoc.{u} a b c
 
@@ -454,21 +456,21 @@ lemma frobeniusColimitPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z 
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (hW : IsInCharacteristic W p)
     (a : frobeniusColimitRingSheaf W p hW ⟶
-      (h.ringSheafPushforward).obj (frobeniusColimitRingSheaf Z p hZ))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward h)).obj (frobeniusColimitRingSheaf Z p hZ))
     (b : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf Y p hY))
     (c : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX))
     (ab : frobeniusColimitRingSheaf W p hW ⟶
-      ((g ≫ h).ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
-    (hab : ab = a ≫ (h.ringSheafPushforward).map b)
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (g ≫ h))).obj (frobeniusColimitRingSheaf Y p hY))
+    (hab : ab = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward h)).map b)
     (bc : frobeniusColimitRingSheaf Z p hZ ⟶
-      ((f ≫ g).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hbc : bc = b ≫ (g.ringSheafPushforward).map c)
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g))).obj (frobeniusColimitRingSheaf X p hX))
+    (hbc : bc = b ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map c)
     (d : frobeniusColimitRingSheaf W p hW ⟶
-      ((f ≫ g ≫ h).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hd : d = a ≫ (h.ringSheafPushforward).map bc)
-    (hd' : d = ab ≫ ((g ≫ h).ringSheafPushforward).map c) :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g ≫ h))).obj (frobeniusColimitRingSheaf X p hX))
+    (hd : d = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward h)).map bc)
+    (hd' : d = ab ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (g ≫ h))).map c) :
     Functor.isoWhiskerLeft (_root_.SheafOfModules.pullback.{u} a)
           (frobeniusColimitPullbackCompOfEq p f g hX hY hZ b c bc hbc) ≪≫
         frobeniusColimitPullbackCompOfEq p (f ≫ g) h hX hZ hW a bc d hd =
@@ -492,13 +494,13 @@ arrow map is built from a sequential colimit — cannot afford to. -/
 lemma frobeniusColimitPullbackIdOfEq_comp (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (e : frobeniusColimitRingSheaf Y p hY ⟶
-      ((𝟙 Y : Y ⟶ Y).ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (𝟙 Y : Y ⟶ Y))).obj (frobeniusColimitRingSheaf Y p hY))
     (he : e = 𝟙 (frobeniusColimitRingSheaf Y p hY))
     (b : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX))
     (c : frobeniusColimitRingSheaf Y p hY ⟶
-      ((f ≫ 𝟙 Y).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hc : c = e ≫ ((𝟙 Y : Y ⟶ Y).ringSheafPushforward).map b)
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ 𝟙 Y))).obj (frobeniusColimitRingSheaf X p hX))
+    (hc : c = e ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (𝟙 Y : Y ⟶ Y))).map b)
     (hFE : _root_.SheafOfModules.pullback.{u} c = _root_.SheafOfModules.pullback.{u} b) :
     frobeniusColimitPullbackCompOfEq p f (𝟙 Y) hX hY hY e b c hc ≪≫ eqToIso hFE =
       Functor.isoWhiskerRight (frobeniusColimitPullbackIdOfEq Y p hY e he)
@@ -521,13 +523,13 @@ scalars along it with extension of scalars along `a` are parameters, for the rea
 lemma frobeniusColimitPullbackCompOfEq_id (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (e : frobeniusColimitRingSheaf X p hX ⟶
-      ((𝟙 X : X ⟶ X).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (𝟙 X : X ⟶ X))).obj (frobeniusColimitRingSheaf X p hX))
     (he : e = 𝟙 (frobeniusColimitRingSheaf X p hX))
     (a : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX))
     (c : frobeniusColimitRingSheaf Y p hY ⟶
-      ((𝟙 X ≫ f).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hc : c = a ≫ (f.ringSheafPushforward).map e)
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (𝟙 X ≫ f))).obj (frobeniusColimitRingSheaf X p hX))
+    (hc : c = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map e)
     (hFE : _root_.SheafOfModules.pullback.{u} c = _root_.SheafOfModules.pullback.{u} a) :
     frobeniusColimitPullbackCompOfEq p (𝟙 X) f hX hX hY a e c hc ≪≫ eqToIso hFE =
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pullback.{u} a)
@@ -542,7 +544,7 @@ lemma frobeniusColimitPullbackCompOfEq_id (f : X ⟶ Y)
 
 /-- The transition functor of the identity of `X` is the identity functor of the category of
 finite locally free `colim_F 𝒪_X`-modules. -/
-noncomputable def frobeniusColimitVectorBundlesPullbackId (X : Scheme.{u}) (p : ℕ)
+noncomputable def frobeniusColimitVectorBundlesPullbackId (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) :
     frobeniusColimitVectorBundlesPullback p (𝟙 X) hX hX ≅
       𝟭 (frobeniusColimitVectorBundles X p hX) :=
@@ -568,3 +570,4 @@ noncomputable def frobeniusColimitVectorBundlesPullbackComp (f : X ⟶ Y) (g : Y
 end AlgebraicGeometry
 
 end
+end Stacks

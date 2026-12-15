@@ -51,7 +51,8 @@ Tags covered: 0A34.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v u u'
 
@@ -106,7 +107,7 @@ structure InverseSystemOfSites where
   a real condition, and then `f_1^{-1}` is the left Kan extension along `u.op`,
   whose value at `V` is `P W₁ ⊔ P W₂` — two elements at the terminal sheaf, so not
   terminal, so the empty limit is not preserved. -/
-  isMorphismOfSites : ∀ {i j : I} (a : i ⟶ j), (u a).IsMorphismOfSites (J j) (J i)
+  isMorphismOfSites : ∀ {i j : I} (a : i ⟶ j), (CategoryTheory.Functor.IsMorphismOfSites (u a) (J j) (J i))
   /-- The coverings of `C i` that are finite admit pullbacks — Stacks 00VH (3), existence half.
   Logically independent of exactness above: the counterexample that forced
   `isMorphismOfSites` has no non-trivial coverings at all, so it says nothing about
@@ -216,7 +217,7 @@ structure InverseSystemOfFiniteSites where
   /-- **Stacks 0A34 (3)**: `f_a : C i ⟶ C j` is a morphism of sites (Stacks 00X1), not merely a
   continuous functor; see `InverseSystemOfSites.isMorphismOfSites` for the counterexample that
   shows the exactness of `f_a^{-1}` cannot be dropped. -/
-  isMorphismOfSites : ∀ {i j : I} (a : i ⟶ j), (u a).IsMorphismOfSites (J j) (J i)
+  isMorphismOfSites : ∀ {i j : I} (a : i ⟶ j), (CategoryTheory.Functor.IsMorphismOfSites (u a) (J j) (J i))
   /-- **Stacks 00VH (3)**, existence half: the finite coverings of `C i` admit pullbacks. These
   are the fibre products `preservesPullbacks` speaks about. -/
   hasPullbacks : ∀ i, ((J i).toPrecoverage ⊓ Precoverage.finite (C i)).HasPullbacks
@@ -272,3 +273,4 @@ def InverseSystemOfSites.toInverseSystemOfFiniteSites (D : InverseSystemOfSites.
   preservesPullbacks := D.preservesPullbacks
   comp := D.comp
   id_map := D.id_map
+end Stacks

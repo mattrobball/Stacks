@@ -5,6 +5,7 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalarsComp
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalarsTotalComp
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -84,11 +85,12 @@ not own; a repository-wide pass should generalize them there and delete these th
 * [The Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v wR wS
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -335,3 +337,4 @@ end
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

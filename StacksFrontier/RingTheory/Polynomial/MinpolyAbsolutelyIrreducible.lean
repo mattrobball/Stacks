@@ -38,7 +38,8 @@ Mathlib's `Polynomial.Bivariate.equivMvPolynomial`, with the inner variable goin
 
 @[expose] public section
 
-open Polynomial TensorProduct
+namespace Stacks
+open _root_.Polynomial _root_.TensorProduct
 
 namespace Polynomial
 
@@ -171,3 +172,4 @@ theorem isDomain_tensorProduct_algebraicClosure_of_separable_root
       (Algebra.TensorProduct.comm E L (AlgebraicClosure E)).injective⟩
 
 end Polynomial
+end Stacks

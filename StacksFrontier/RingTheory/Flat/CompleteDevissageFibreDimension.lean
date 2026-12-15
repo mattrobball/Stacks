@@ -40,11 +40,13 @@ has dimension `dim_{qᵢ}(Supp(Mᵢ ⊗_R κ(r)))`.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u u' v w
 
 namespace Module
+open scoped _root_.Module
 
 namespace DevissageStageData
 
@@ -186,3 +188,4 @@ end CompleteDevissageAt
 end Module
 
 end
+end Stacks

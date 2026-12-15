@@ -137,6 +137,7 @@ zero.
 * [Stacks Project, Tag 07M8](https://stacks.math.columbia.edu/tag/07M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -395,3 +396,4 @@ theorem exists_eq_add_obstructionVariation_eq_zero_of_fg {B : Type u} [CommRing 
 end Deformation.Examples.CoprimeCover
 
 end
+end Stacks

@@ -54,15 +54,17 @@ to (a) (`AlgebraicGeometry.Space.RelativeProjSituation.range_eq_range_quotientPr
 * [Stacks Project, Tag 085N](https://stacks.math.columbia.edu/tag/085N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two monomorphisms into one algebraic space with the same range are identified over it.**
 A monomorphism of presheaves identifies its source with its range subfunctor
@@ -71,7 +73,7 @@ closed subspaces cutting out the same subfunctor — differ by a unique isomorph
 over the common target.  Only monomorphy of the two maps is assumed, and the second subobject is
 an unbundled monomorphism of presheaves together with a witness that its source is an algebraic
 space. -/
-theorem exists_iso_comp_eq_of_range_eq_of_mono {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem exists_iso_comp_eq_of_range_eq_of_mono {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {P Z : AlgebraicSpaces B S hS} (i : Z ⟶ P) (hi : Mono i.hom)
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q) (q : Q ⟶ P.obj)
     (hq : Mono q) (h : Subfunctor.range i.hom = Subfunctor.range q) :
@@ -97,6 +99,7 @@ theorem exists_iso_comp_eq_of_range_eq_of_mono {B : BigFppfSite.{u}} {S : Scheme
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
 
@@ -111,15 +114,15 @@ theorem range_eq_range_quotientProjHom_of_chart
     (hi : IsClosedImmersion s.site s.base s.containsBase i)
     {T : BigFppfOver s.site s.base s.containsBase} {f : yoneda.obj T ⟶ s.space.obj}
     [_root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T)]
-    [QuasiCompact (relativeProj (s.shrink.pointAlgebra T f)).toBase]
+    [AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra T f)).toBase]
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hfs : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     {d : ℕ} (hd : 0 < d) (ℱ : (s.algebra.piece (d : ℤ)).Submodule)
-    (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite)
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules))
     {ℱ' : ((s.shrink.pointAlgebra T f).piece (d : ℤ)).Submodule}
     (hle₁ : ℱ' ≤ s.pointZariskiImageSubmodule f ℱ)
     (hcut : CutsOutOnCharts (s.shrink.pointAlgebra T f) ℱ'
@@ -145,7 +148,7 @@ theorem range_eq_range_quotientProjHom_of_chart
   have : Mono i := mono_of_isClosedImmersion s.site s.base s.containsBase i hi
   exact s.range_eq_range_quotientProjHom_of_fibre (s.degreeIdeal ℱ)
     (s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ) i Z.property.isSheaf f hf hfs
-    ((Subfunctor.preimage_range_of_isPullback (s.isPullback_fibreClosedSubspace hi T f)).trans
+    ((CategoryTheory.Subfunctor.preimage_range_of_isPullback (s.isPullback_fibreClosedSubspace hi T f)).trans
       hfib)
 
 attribute [local instance] pointTopology in
@@ -171,10 +174,10 @@ theorem exists_finiteType_degreeSubmodule_range_eq_quotientProj_of_chart
     (hWaff : _root_.AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W.obj.left))
     (hWs : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf W.obj.hom) :
     ∃ (d : ℕ) (_ : 0 < d) (ℱ : (s.algebra.piece (d : ℤ)).Submodule)
-      (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite),
+      (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)),
       SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
         Subfunctor.range i = Subfunctor.range (s.quotientProjHom (s.degreeIdeal ℱ)
           (s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ)) ∧
@@ -182,13 +185,13 @@ theorem exists_finiteType_degreeSubmodule_range_eq_quotientProj_of_chart
           ((SheafOfModules.toSheaf (structureRingSheaf s.site s.base s.containsBase
             s.space)).obj (cokernel ℱ.ι))) U := by
   have hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf W.obj.hom := W.property
   have hsurj := (surjective_iff_surjective_pointsMap s.site s.base s.containsBase s.space.obj
     s.space.property W.obj.left W.obj.hom).1 hWs
   have : _root_.AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W.obj.left) := hWaff
-  have hqT : QuasiCompact (relativeProj (s.shrink.pointAlgebra W.obj.left W.obj.hom)).toBase :=
+  have hqT : AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra W.obj.left W.obj.hom)).toBase :=
     s.quasiCompact_fibre_toBase W.obj.left W.obj.hom hπ hWaff
   have hiT : _root_.AlgebraicGeometry.IsClosedImmersion
       (s.fibreClosedImmersion hi W.obj.left W.obj.hom) :=
@@ -243,7 +246,7 @@ theorem exists_finiteType_degreeSubmodule_range_eq_quotientProj
     (hU : IsOpen U) (hUc : IsCompact U)
     (hA : ∀ n : ℤ, SheafOfModules.IsFiniteType (s.algebra.piece n)) :
     ∃ (d : ℕ) (_ : 0 < d) (ℱ : (s.algebra.piece (d : ℤ)).Submodule)
-      (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite),
+      (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)),
       SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
         Subfunctor.range i = Subfunctor.range (s.quotientProjHom (s.degreeIdeal ℱ)
           (s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ)) ∧
@@ -254,13 +257,13 @@ theorem exists_finiteType_degreeSubmodule_range_eq_quotientProj
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover s.site s.base s.containsBase
       s.space.obj s.space.property).1 hX
   have hid : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf (yoneda.map (𝟙 T)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff s.site s.base s.containsBase
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 T)).2
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 T)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
   have hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f := by
     simpa only [CategoryTheory.Functor.map_id, Category.id_comp] using
       hTetale T (yoneda.map (𝟙 T)) hid
@@ -289,11 +292,11 @@ theorem nonempty_closedSubspaceDegreeQuotientPresentation_of_range_eq
       AlgebraicSpaces s.site s.base s.containsBase))
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom)
     {d : ℕ} (hd : 0 < d) (ℱ : (s.algebra.piece (d : ℤ)).Submodule)
-    (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite)
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules))
     (hrange : Subfunctor.range i.hom = Subfunctor.range (s.quotientProjHom (s.degreeIdeal ℱ)
       (s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ))) :
     Nonempty (ClosedSubspaceDegreeQuotientPresentation i hd ℱ) := by
-  have hqc : ∀ n : ℤ, ((s.degreeIdeal ℱ).piece n).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hqc : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((s.degreeIdeal ℱ).piece n).toSheafOfModules) :=
     s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ
   have hker : ∀ e : ℤ, Stacks.SheafOfModules.kerSubmodule
       (s.quotientMkApp (s.degreeIdeal ℱ) ((d : ℤ) + e)) =
@@ -326,3 +329,4 @@ theorem nonempty_closedSubspaceDegreeQuotientPresentation_of_range_eq
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

@@ -42,17 +42,19 @@ property alone, as in `AlgebraicGeometry.Stack.QuotientAtlas.isRelativelySurject
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-variable {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Stacks 0302 for the base-changed atlas of a presentation.** The projection to `𝒵` of a
 2-fibre product of a 1-morphism `𝒵 ⟶ [U/R]` with the canonical atlas `π : 𝒮_U ⟶ [U/R]` is
@@ -60,8 +62,8 @@ representable by algebraic spaces. -/
 theorem isRepresentableByAlgebraicSpaces_baseChangedProjection
     (P : GroupoidPresentation B S hS 𝒳.val) (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (gt : 𝒵 ⟶ quotientStackCFG B S hS P.groupoid)
-    (Q : Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u} B S hS _ _ _
     (quotientStackProjectionHom P.groupoid) gt Q hQ
@@ -73,8 +75,8 @@ smooth. -/
 theorem isRelativelySmooth_baseChangedProjection
     (P : GroupoidPresentation B S hS 𝒳.val) (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (gt : 𝒵 ⟶ quotientStackCFG B S hS P.groupoid)
-    (Q : Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     IsRelativelySmooth B S hS Q.fst :=
   ⟨isRepresentableByAlgebraicSpaces_baseChangedProjection P h𝒳 gt Q hQ,
     hasRelativeProperty_baseChange.{u, u + 1, u, u} B S hS
@@ -89,8 +91,8 @@ surjective. -/
 theorem isRelativelySurjective_baseChangedProjection
     (P : GroupoidPresentation B S hS 𝒳.val) (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (gt : 𝒵 ⟶ quotientStackCFG B S hS P.groupoid)
-    (Q : Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq gt (quotientStackProjectionHom P.groupoid))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     HasRelativeProperty B S hS (Space.surjectiveMorphismProperty B S hS) Q.fst
       (isRepresentableByAlgebraicSpaces_baseChangedProjection P h𝒳 gt Q hQ) :=
   hasRelativeProperty_baseChange.{u, u + 1, u, u} B S hS
@@ -102,3 +104,4 @@ theorem isRelativelySurjective_baseChangedProjection
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

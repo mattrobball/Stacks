@@ -80,7 +80,7 @@ universe u
 
 /-- **On a reduced scheme every one-dimensional component has multiplicity one.** The local ring
 at a generic point of a reduced scheme is a field, so its length over itself is one. -/
-theorem componentMultiplicity_eq_one_of_isReduced {X : Scheme.{u}} [IsReduced X]
+theorem componentMultiplicity_eq_one_of_isReduced {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (ξ : genericPointsOne X) : componentMultiplicity X ξ = 1 := by
   have h : Module.length (X.presheaf.stalk ξ.val) (X.presheaf.stalk ξ.val) = 1 :=
     length_stalk_eq_one_of_isMax
@@ -88,7 +88,7 @@ theorem componentMultiplicity_eq_one_of_isReduced {X : Scheme.{u}} [IsReduced X]
   simp [componentMultiplicity, h]
 
 /-- On a reduced scheme the multiplicity weights in the sum of Stacks Tag 0AYW are all one. -/
-theorem finsum_componentMultiplicity_mul_of_isReduced {X : Scheme.{u}} [IsReduced X]
+theorem finsum_componentMultiplicity_mul_of_isReduced {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (g : genericPointsOne X → ℤ) :
     ∑ᶠ ξ : genericPointsOne X, (componentMultiplicity X ξ : ℤ) * g ξ =
       ∑ᶠ ξ : genericPointsOne X, g ξ :=
@@ -98,9 +98,9 @@ theorem finsum_componentMultiplicity_mul_of_isReduced {X : Scheme.{u}} [IsReduce
 with `Stacks.AlgebraicGeometry.ComponentDegrees.exists_curveDegree_eq_finsum_iff`, the whole
 conclusion of the tag is equivalent to `deg(ℰ) = ∑ᶠ ξ, deg(ℰ|_{C(ξ)})`. -/
 theorem curveDegree_eq_finsum_componentDegree_iff_of_isReduced (k : Type u) [Field k]
-    {X : Scheme.{u}} [IsReduced X] (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     (curveDegree k f hX E rank =
         ∑ᶠ ξ : genericPointsOne X,
           (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ) ↔
@@ -142,7 +142,7 @@ theorem eq_genericPoint_of_mem_genericPointsOne (X : Scheme.{u}) [IrreducibleSpa
 
 /-- **On an integral scheme the closed immersion of the component at the generic point is an
 isomorphism.** The scheme is its own reduced one-dimensional component. -/
-theorem isIso_reducedComponentι_of_isIntegral (X : Scheme.{u}) [IsIntegral X]
+theorem isIso_reducedComponentι_of_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (ξ : genericPointsOne X) (hξ : ξ.val = genericPoint (X : Type u)) :
     IsIso (reducedComponentι X ξ) := by
   obtain ⟨ψ, hψ, hfac⟩ :=
@@ -153,7 +153,7 @@ theorem isIso_reducedComponentι_of_isIntegral (X : Scheme.{u}) [IsIntegral X]
 
 /-- **For an integral scheme of dimension one the sum of Stacks Tag 0AYW has a single term, of
 weight one.** Its value is the degree on the component indexed by the generic point. -/
-theorem finsum_componentDegree_of_isIntegral (X : Scheme.{u}) [IsIntegral X]
+theorem finsum_componentDegree_of_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (hX : topologicalKrullDim (X : Type u) = 1) (g : genericPointsOne X → ℤ) :
     ∑ᶠ ξ : genericPointsOne X, (componentMultiplicity X ξ : ℤ) * g ξ =
       g ⟨genericPoint (X : Type u), genericPoint_self_mem_genericPointsOne X hX⟩ := by

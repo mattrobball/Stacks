@@ -91,15 +91,17 @@ not a new assertion of the tag.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Zs : AlgebraicSpaces B S hS}
 
 /-! ### The two ideal hypotheses at the scheme-theoretic image -/
@@ -298,3 +300,4 @@ theorem conormalSequenceKernel_exact_of_isClosedImmersion (j : Zs ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,20 +47,20 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- A morphism of the site out of the residue-field point of a scheme of the site, whose
 underlying morphism of schemes passes through a point `w` of the target, factors through the
 residue-field point of `w`. -/
-theorem exists_comp_residueFieldMap_eq {Q W : BigFppfOver B S hS} (q : Q.left.obj)
-    (g : residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q) ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_comp_residueFieldMap_eq {Q W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : Q.left.obj)
+    (g : Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q) ⟶ W)
     (w : W.left.obj) (hw : B.Contains (Spec (.of (W.left.obj.residueField w))))
     (hg : ∀ x, (𝒯).map g x = w) :
-    ∃ α : residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q) ⟶
-        residueFieldObject B S hS W w hw,
-      α ≫ residueFieldMap B S hS W w hw = g := by
+    ∃ α : Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q) ⟶
+        Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS W w hw,
+      α ≫ Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS W w hw = g := by
   set K := Q.left.obj.residueField q
   let g₀ : Spec (.of K) ⟶ W.left.obj := (𝒯).map g
   have hpt : g₀ (IsLocalRing.closedPoint K) = w := hg _
@@ -70,11 +70,11 @@ theorem exists_comp_residueFieldMap_eq {Q W : BigFppfOver B S hS} (q : Q.left.ob
   have hα₀ : α₀ ≫ W.left.obj.fromSpecResidueField w = g₀ := by
     simp only [α₀, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField]
     exact Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K W.left.obj g₀
-  obtain ⟨α, hα⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X :=
-      residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q))
-    (Y := residueFieldObject B S hS W w hw) α₀ (by
+  obtain ⟨α, hα⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_hom_of_comp_eq B S hS (X :=
+      Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS Q q (B.residueField_spec_contains Q.left.property q))
+    (Y := Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS W w hw) α₀ (by
       change α₀ ≫ (W.left.obj.fromSpecResidueField w ≫ W.hom.hom) =
-        B.inclusion.map (residueFieldObject B S hS Q q _).hom
+        B.inclusion.map (Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS Q q _).hom
       rw [← Category.assoc, hα₀]
       exact congrArg (fun k => k.hom) (Over.w g))
   refine ⟨α, (𝒯).map_injective ?_⟩
@@ -88,11 +88,11 @@ residue-field point is a monomorphism into `X`. Let `j : P ⟶ W ×_G T` be a mo
 `a` and `b` (as for a fibre product of `P` with itself over some `X'` mapping to `X` and to `T`),
 with a common section `δ`. If every point of `P` over `t ∈ T` maps to `w`, then every point of `Q`
 over `t` is in the range of `δ`. -/
-theorem mem_range_of_mono_residueFieldMap
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W T G P Q : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_range_of_mono_residueFieldMap
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W T G P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (e : yoneda.obj W ⟶
         X) (w : W.left.obj) (hw : B.Contains (Spec (.of (W.left.obj.residueField w))))
-    (hmono : Mono (yoneda.map (residueFieldMap B S hS W w hw) ≫ e))
+    (hmono : Mono (yoneda.map (Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS W w hw) ≫ e))
     (gW : W ⟶ G) (gT : T ⟶ G) (j : P ⟶ pullback gW gT) [Mono j]
     (t : (𝒯).obj T)
     (hP : ∀ v : (𝒯).obj P, (𝒯).map (j ≫ pullback.snd gW gT) v = t →
@@ -101,17 +101,17 @@ theorem mem_range_of_mono_residueFieldMap
     (habX : yoneda.map (a ≫ j ≫ pullback.fst gW gT) ≫ e =
       yoneda.map (b ≫ j ≫ pullback.fst gW gT) ≫ e)
     (habT : a ≫ j ≫ pullback.snd gW gT = b ≫ j ≫ pullback.snd gW gT)
-    (huniq : ∀ {Y : BigFppfOver B S hS} (u₁ u₂ : Y ⟶ Q), u₁ ≫ a = u₂ ≫ a → u₁ ≫ b = u₂ ≫ b →
+    (huniq : ∀ {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (u₁ u₂ : Y ⟶ Q), u₁ ≫ a = u₂ ≫ a → u₁ ≫ b = u₂ ≫ b →
       u₁ = u₂)
     (hδa : δ ≫ a = 𝟙 P) (hδb : δ ≫ b = 𝟙 P)
     (q : (𝒯).obj Q) (hq : (𝒯).map (a ≫ j ≫ pullback.snd gW gT) q = t) :
     q ∈ Set.range ((𝒯).map δ) := by
   set hK := B.residueField_spec_contains Q.left.property q
-  let φ := residueFieldMap B S hS Q q hK
+  let φ := Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS Q q hK
   have hφ : ∀ x, (𝒯).map φ x = q := fun x => Scheme.fromSpecResidueField_apply q x
   have key : ∀ c : Q ⟶ P, (𝒯).map (c ≫ j ≫ pullback.snd gW gT) q = t →
-      ∃ α, α ≫ residueFieldMap B S hS W w hw = φ ≫ c ≫ j ≫ pullback.fst gW gT := fun c hc =>
-    exists_comp_residueFieldMap_eq q _ w hw fun x => by
+      ∃ α, α ≫ Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS W w hw = φ ≫ c ≫ j ≫ pullback.fst gW gT := fun c hc =>
+    Stacks.AlgebraicGeometry.Space.exists_comp_residueFieldMap_eq q _ w hw fun x => by
       rw [Functor.map_comp, Scheme.Hom.comp_apply, hφ, Functor.map_comp, Scheme.Hom.comp_apply]
       apply hP
       rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp]
@@ -119,7 +119,7 @@ theorem mem_range_of_mono_residueFieldMap
   obtain ⟨β, hβ⟩ := key b (by rwa [← habT])
   have hαβ : α = β := by
     apply Yoneda.fullyFaithful.map_injective
-    rw [← cancel_mono (yoneda.map (residueFieldMap B S hS W w hw) ≫ e), ← Category.assoc,
+    rw [← cancel_mono (yoneda.map (Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS W w hw) ≫ e), ← Category.assoc,
       ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp, hα, hβ,
       Functor.map_comp yoneda φ (a ≫ j ≫ pullback.fst gW gT),
       Functor.map_comp yoneda φ (b ≫ j ≫ pullback.fst gW gT), Category.assoc, Category.assoc, habX]
@@ -132,7 +132,7 @@ theorem mem_range_of_mono_residueFieldMap
     · simp only [Category.assoc, habT]
   have hφδ : (φ ≫ a) ≫ δ = φ := by
     apply huniq <;> simp [hδa, hδb, hφab]
-  obtain ⟨x⟩ : Nonempty ((𝒯).obj (residueFieldObject B S hS Q q hK)) :=
+  obtain ⟨x⟩ : Nonempty ((𝒯).obj (Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS Q q hK)) :=
     inferInstanceAs (Nonempty (Spec (.of (Q.left.obj.residueField q))))
   refine ⟨(𝒯).map (φ ≫ a) x, ?_⟩
   rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hφδ, hφ]

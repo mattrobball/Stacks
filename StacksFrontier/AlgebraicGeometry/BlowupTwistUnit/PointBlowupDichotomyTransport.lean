@@ -118,43 +118,43 @@ differentials of `AlgebraicGeometry.blowUpToBase I` are the direct image, along 
 ([Stacks, Tag 0B4L]). -/
 theorem exists_forms_iso_pushforward_exceptionalIdeal {X : Scheme.{u}} (I : X.IdealSheafData)
     {Z : Scheme.{u}} (p : Z ⟶ X) [IsClosedImmersion p] (hp : p.ker = I) (s : ℕ)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s) :
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s) :
     ∃ G : (AlgebraicGeometry.exceptionalIdeal I).subscheme.Modules,
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s ∧
-      Nonempty (Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase I) ≅
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s ∧
+      Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase I) ≅
         (Scheme.Modules.pushforward
           (AlgebraicGeometry.exceptionalIdeal I).subschemeι).obj G) := by
   subst hp
   have := hE
   set e := Stacks.Blowup.blowUpIso p.ker with he
-  set ΩE := Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p) with hΩE
+  set ΩE := AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p) with hΩE
   refine ⟨(Scheme.Modules.pullback (inv (exceptionalDivisorComparison p.ker))).obj ΩE,
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ ΩE s, ?_⟩
   have hcomm : e.hom ≫ AlgebraicGeometry.blowUpToBase p.ker =
       Stacks.Blowup.blowUpToBase p.ker ≫ 𝟙 X := by
     rw [Category.comp_id, he]; exact Stacks.Blowup.blowUpIso_hom_comp p.ker
-  have := Scheme.Hom.isIso_relativeDifferentialsMap_of_isIso e.hom
+  have := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isIso e.hom
     (AlgebraicGeometry.blowUpToBase p.ker) (Stacks.Blowup.blowUpToBase p.ker) (𝟙 X) hcomm
   have i2 : (Scheme.Modules.pushforward e.hom).obj
-      (Scheme.Hom.relativeDifferentials (Stacks.Blowup.blowUpToBase p.ker)) ≅
-      Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase p.ker) :=
-    Scheme.Modules.pushforwardObjIsoOfPullbackIso e
-      (asIso (Scheme.Hom.relativeDifferentialsMap e.hom
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.blowUpToBase p.ker)) ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase p.ker) :=
+    AlgebraicGeometry.Scheme.Modules.pushforwardObjIsoOfPullbackIso e
+      (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap e.hom
         (AlgebraicGeometry.blowUpToBase p.ker) (Stacks.Blowup.blowUpToBase p.ker) (𝟙 X)
         hcomm)).symm
-  have i3 : Scheme.Hom.relativeDifferentials (Stacks.Blowup.blowUpToBase p.ker) ≅
+  have i3 : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.blowUpToBase p.ker) ≅
       (Scheme.Modules.pushforward
         (Stacks.Blowup.exceptionalIdeal p.ker).subschemeι).obj ΩE :=
     @asIso _ _ _ _ (Stacks.Blowup.relativeDifferentialsToPushforward p)
       (Stacks.Blowup.isIso_relativeDifferentialsToPushforward p)
   have i4 : ΩE ≅ (Scheme.Modules.pullback (exceptionalDivisorComparison p.ker)).obj
       ((Scheme.Modules.pullback (inv (exceptionalDivisorComparison p.ker))).obj ΩE) :=
-    ((Scheme.Modules.pullbackEquivOfIso
+    ((AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso
       (asIso (exceptionalDivisorComparison p.ker))).counitIso.app ΩE).symm
   have i5 : (Scheme.Modules.pushforward (exceptionalDivisorComparison p.ker)).obj ΩE ≅
       (Scheme.Modules.pullback (inv (exceptionalDivisorComparison p.ker))).obj ΩE :=
-    Scheme.Modules.pushforwardObjIsoOfPullbackIso
+    AlgebraicGeometry.Scheme.Modules.pushforwardObjIsoOfPullbackIso
       (asIso (exceptionalDivisorComparison p.ker)) i4
   refine ⟨i2.symm ≪≫ (Scheme.Modules.pushforward e.hom).mapIso i3 ≪≫ ?_⟩
   refine ((Scheme.Modules.pushforwardComp
@@ -179,20 +179,20 @@ theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp_ideal
     (hXdim : topologicalKrullDim (AlgebraicGeometry.blowUp I) ≤ 2)
     [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.exceptionalIdeal I).subscheme]
     (s : ℕ)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s)
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s)
     (r : ℕ)
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase I ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase I ≫ q)))]
     (U : (AlgebraicGeometry.blowUp I).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp I, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)).over U) r] :
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -202,10 +202,10 @@ theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp_ideal
                 (AlgebraicGeometry.blowUp I).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (AlgebraicGeometry.exceptionalIdeal I ^ k))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase I)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)) (r : ℤ))) := by
   obtain ⟨G, hGfree, ⟨hforms⟩⟩ :=
     exists_forms_iso_pushforward_exceptionalIdeal I p hp s hE
@@ -224,20 +224,20 @@ theorem exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower_blowUp_id
     (hX : AlgebraicGeometry.IsRegular (AlgebraicGeometry.blowUp I))
     (hXdim : topologicalKrullDim (AlgebraicGeometry.blowUp I) ≤ 2)
     [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.exceptionalIdeal I).subscheme]
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase I ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase I ≫ q)))]
     (U : (AlgebraicGeometry.blowUp I).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp I, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)).over U) r] :
     ∃ k : ℕ, (k = 0 ∨ k = 1) ∧ Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -247,10 +247,10 @@ theorem exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower_blowUp_id
                 (AlgebraicGeometry.blowUp I).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (AlgebraicGeometry.exceptionalIdeal I ^ k))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase I)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)) (r : ℤ))) := by
   obtain ⟨k, hk, hiso⟩ := exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp_ideal
     I p hp q hX hXdim 1 hE r U hU
@@ -264,20 +264,20 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_blowUp_id
     (hX : AlgebraicGeometry.IsRegular (AlgebraicGeometry.blowUp I))
     (hXdim : topologicalKrullDim (AlgebraicGeometry.blowUp I) ≤ 2)
     [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.exceptionalIdeal I).subscheme]
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase I ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase I ≫ q)))]
     (U : (AlgebraicGeometry.blowUp I).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp I, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -286,16 +286,16 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_blowUp_id
                 (forget₂ CommRingCat RingCat)
                 (AlgebraicGeometry.blowUp I).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal I))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase I)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)) (r : ℤ))) ∨
     Nonempty
-      (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase I)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase I ≫ q)) (r : ℤ))) := by
   obtain ⟨k, hk, ⟨e⟩⟩ :=
     exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower_blowUp_ideal
@@ -321,25 +321,25 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_blowUp_id
 Noetherian surface in a closed point `w` whose local ring has dimension two, when `Ω_{E/Z}` is
 invertible (`hE`). -/
 theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_vanishingIdeal_singleton
-    {W S₀ : Scheme.{u}} [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+    {W S₀ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W))
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (q : W ⟶ S₀)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.exceptionalToCentre (pointIdeal w hw).subschemeι)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ q)))]
     (U : (AlgebraicGeometry.blowUp (pointIdeal w hw)).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp (pointIdeal w hw), x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ q)).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -350,16 +350,16 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_vanishing
                 (AlgebraicGeometry.blowUp (pointIdeal w hw)).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw)))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ q)) (r : ℤ))) ∨
     Nonempty
-      (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ q)) (r : ℤ))) := by
   have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
     AlgebraicGeometry.isIntegral_blowUp _
@@ -369,7 +369,7 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_vanishing
       W hreg hdim w hw
   obtain ⟨ec, -⟩ :=
     Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal
-      w hw ((((isRegular_tfae W).out 1 2 rfl rfl).mp hreg).2 w) hstalkdim
+      w hw ((((AlgebraicGeometry.isRegular_tfae W).out 1 2 rfl rfl).mp hreg).2 w) hstalkdim
   have : AlgebraicGeometry.IsIntegral
       (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw)).subscheme :=
     AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj _ _ ec
@@ -383,10 +383,10 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_vanishing
 theorem hullForms_comp_eq_reflexiveHull_exteriorPower {S₀ S W V : Scheme.{u}} (p : S ⟶ S₀)
     (n : ℤ) (b : V ⟶ W) (h : W ⟶ S) :
     hullForms p n (b ≫ h) =
-      reflexiveHull (exteriorPower
-        (Scheme.Hom.relativeDifferentials (b ≫ (h ≫ p))) n) := by
-  change reflexiveHull (Scheme.Hom.relativeDifferentialForms ((b ≫ h) ≫ p) n) =
-    reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials (b ≫ (h ≫ p))) n)
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ (h ≫ p))) n) := by
+  change reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms ((b ≫ h) ≫ p) n) =
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ (h ≫ p))) n)
   rw [Category.assoc]
   rfl
 
@@ -395,25 +395,25 @@ surface `W` in a closed point, for `h : W ⟶ S` and `p : S ⟶ S₀`, in the fo
 `(⋀^r b^*Ω_{W/S₀})^{∨∨}(E) ≅ hullForms p r (b ≫ h)` or
 `(⋀^r b^*Ω_{W/S₀})^{∨∨} ≅ hullForms p r (b ≫ h)`. -/
 theorem nonempty_tensorIso_or_nonempty_iso_hullForms_vanishingIdeal_singleton
-    {S₀ S W : Scheme.{u}} [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+    {S₀ S W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W))
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.exceptionalToCentre (pointIdeal w hw).subschemeι)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))))]
     (U : (AlgebraicGeometry.blowUp (pointIdeal w hw)).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp (pointIdeal w hw), x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -424,14 +424,14 @@ theorem nonempty_tensorIso_or_nonempty_iso_hullForms_vanishingIdeal_singleton
                 (AlgebraicGeometry.blowUp (pointIdeal w hw)).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw)))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-            (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ))) ≅
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ))) ≅
       hullForms p (r : ℤ) (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h)) ∨
     Nonempty
-      (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-            (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
       hullForms p (r : ℤ) (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h)) := by
   rw [hullForms_comp_eq_reflexiveHull_exteriorPower]
   exact nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_vanishingIdeal_singleton

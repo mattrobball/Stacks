@@ -38,10 +38,10 @@ variable (k : Type u) [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- **The product `X × G(l, n)` over `k` is the Grassmannian of `X`**: the fibre product
 `X ×_{Spec k} G(l, n)_k` is `G(l, n)_X = X ×_{Spec ℤ} G(l, n)`. -/
 def productGrassmannianIso :
-    pullback X.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom ≅
-      Grassmannian.schemeOver.{u} l n ((SmoothProjectiveScheme.toScheme k).obj X) :=
+    Limits.pullback X.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom ≅
+      AlgebraicGeometry.Grassmannian.schemeOver.{u} l n ((SmoothProjectiveScheme.toScheme k).obj X) :=
   pullbackRightPullbackFstIso (terminal.from (Spec (.of k)))
-      (terminal.from (Grassmannian.scheme.{u} l n)) X.obj.hom ≪≫
+      (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} l n)) X.obj.hom ≪≫
     pullback.congrHom (terminal.hom_ext _ _) rfl
 
 /-- **The identification is over `X`.** -/
@@ -49,15 +49,15 @@ def productGrassmannianIso :
 theorem productGrassmannianIso_hom_fst :
     (productGrassmannianIso k X l n).hom ≫ pullback.fst _ _ = pullback.fst _ _ := by
   have h1 := pullbackRightPullbackFstIso_hom_fst (terminal.from (Spec (.of k)))
-    (terminal.from (Grassmannian.scheme.{u} l n)) X.obj.hom
+    (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} l n)) X.obj.hom
   have h2 : (pullback.congrHom (terminal.hom_ext (X.obj.hom ≫ terminal.from (Spec (.of k)))
-      (terminal.from X.obj.left)) (rfl : terminal.from (Grassmannian.scheme.{u} l n) = _)).hom ≫
-        pullback.fst (terminal.from X.obj.left) (terminal.from (Grassmannian.scheme.{u} l n)) =
+      (terminal.from X.obj.left)) (rfl : terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} l n) = _)).hom ≫
+        pullback.fst (terminal.from X.obj.left) (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} l n)) =
       pullback.fst _ _ := by
     simp [pullback.congrHom]
   exact (Category.assoc _ _ _).trans ((congrArg (fun t =>
     (pullbackRightPullbackFstIso (terminal.from (Spec (.of k)))
-      (terminal.from (Grassmannian.scheme.{u} l n)) X.obj.hom).hom ≫ t) h2).trans h1)
+      (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} l n)) X.obj.hom).hom ≫ t) h2).trans h1)
 
 end Stacks.FlagTower
 

@@ -82,14 +82,16 @@ equivalence, hence exact, so the derived pullback is degreewise pullback.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.TransportAlongIso (ringedSpaceIsoOfSchemeIso)
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -97,7 +99,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section Transport
 
-variable {X Y : RingedSpace.{u, u}} (g : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (g : X ⟶ Y)
   [PreservesFiniteLimits (modulePullback g)]
 
 /-- **The cohomology of a derived pullback along an exact pullback is the pullback of the
@@ -113,7 +115,7 @@ def homologyDerivedPullbackIsoOfExact
   letI := preservesFiniteColimits_modulePullback g
   (DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) i).mapIso
       ((AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso g).app E) ≪≫
-    ((modulePullback g).mapDerivedCategoryHomologyIso i).app E
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback g) i)).app E
 
 /-- **The support condition transports, degree by degree.** If the stalk of `H^i(E)` vanishes
 at `g x` then the stalk of `H^i(Lg^*E)` vanishes at `x`: the stalk of a pullback at `x` is the
@@ -157,7 +159,7 @@ theorem isIso_homology_map_derivedPullback
       ((derivedPullback g).map α)) := by
   let := preservesFiniteColimits_modulePullback g
   rw [map_derivedPullback_eq g α, Functor.map_comp, Functor.map_comp]
-  have := Functor.isIso_homologyFunctor_map_mapDerivedCategory_map (modulePullback g) α i h
+  have := CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map (modulePullback g) α i h
   infer_instance
 
 /-- **A cohomology epimorphism stays one after an exact derived pullback.** -/
@@ -169,18 +171,18 @@ theorem epi_homology_map_derivedPullback
       ((derivedPullback g).map α)) := by
   let := preservesFiniteColimits_modulePullback g
   rw [map_derivedPullback_eq g α, Functor.map_comp, Functor.map_comp]
-  have := Functor.epi_homologyFunctor_map_mapDerivedCategory_map (modulePullback g) α i h
+  have := CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map (modulePullback g) α i h
   infer_instance
 
 end Transport
 
 /-- Degreewise pullback along an isomorphism of schemes is exact: it is an equivalence. -/
-theorem preservesFiniteLimits_modulePullback_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem preservesFiniteLimits_modulePullback_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IsIso f] : PreservesFiniteLimits (modulePullback f.toLRSHom.toShHom) :=
-  inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.pullback f))
+  inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f))
 
 /-- Approximation for a triple only depends on the isomorphism class of the object. -/
-theorem ApproximationHolds.of_iso {X : Scheme.{u}} {T : Set X}
+theorem ApproximationHolds.of_iso {X : AlgebraicGeometry.Scheme.{u}} {T : Set X}
     {E E' : DerivedCategory.{u + 1} X.Modules} {m : ℤ}
     (h : ApproximationHolds X T E m) (θ : E ≅ E') : ApproximationHolds X T E' m := by
   obtain ⟨P, hP, hsupp, α, hiso, hepi⟩ := h
@@ -193,7 +195,7 @@ theorem ApproximationHolds.of_iso {X : Scheme.{u}} {T : Set X}
     infer_instance
 
 /-- **Approximation for a triple is carried along an isomorphism of schemes.** -/
-theorem approximationHolds_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+theorem approximationHolds_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (T : Set Y) (E : DerivedCategory.{u + 1} Y.Modules) (m : ℤ)
     (h : ApproximationHolds Y T E m) :
     ApproximationHolds X (f.base ⁻¹' T) ((derivedPullback f.toLRSHom.toShHom).obj E) m := by
@@ -210,7 +212,7 @@ theorem approximationHolds_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y) [IsI
 
 /-- Approximation on `Y` for the pullback along `e.inv` gives approximation on `X` for a set whose
 image under `e.hom` is the given one. -/
-private theorem approximationHolds_of_iso_derivedPullback {X Y : Scheme.{u}} (e : X ≅ Y)
+private theorem approximationHolds_of_iso_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     {T : Set X} {Z : Set Y} (hZ : e.hom.base ⁻¹' Z = T)
     {E : DerivedCategory.{u + 1} X.Modules} {m : ℤ}
     (h : ApproximationHolds Y Z ((derivedPullback e.inv.toLRSHom.toShHom).obj E) m) :
@@ -222,15 +224,15 @@ private theorem approximationHolds_of_iso_derivedPullback {X Y : Scheme.{u}} (e 
       (ringedSpaceIsoOfSchemeIso e)).app E)
 
 /-- **Approximation by perfect complexes is carried along an isomorphism of schemes.** -/
-theorem approximationByPerfectComplexes_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
+theorem approximationByPerfectComplexes_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (h : ApproximationByPerfectComplexes Y) : ApproximationByPerfectComplexes X := by
   intro T hT hTc
   have hclosed : IsClosed (e.inv.base ⁻¹' T) :=
-    hT.preimage (Scheme.homeoOfIso e).symm.continuous
+    hT.preimage (AlgebraicGeometry.Scheme.homeoOfIso e).symm.continuous
   have hretro : IsRetrocompact ((e.inv.base ⁻¹' T)ᶜ : Set Y) := by
     rw [← Set.preimage_compl]
     exact IsRetrocompact.preimage_of_isOpenEmbedding
-      (Scheme.homeoOfIso e).symm.isOpenEmbedding hTc
+      (AlgebraicGeometry.Scheme.homeoOfIso e).symm.isOpenEmbedding hTc
   obtain ⟨r, hr⟩ := h (e.inv.base ⁻¹' T) hclosed hretro
   let := preservesFiniteLimits_modulePullback_of_isIso e.inv
   refine ⟨r, fun E m hqc hpc hsupp => ?_⟩
@@ -253,7 +255,7 @@ assertion of [Stacks, Tag 08EQ]: the case of `Spec R`,
 `AlgebraicGeometry.PerfectApproximation.approximationByPerfectComplexes_spec`, transported
 along `AlgebraicGeometry.Scheme.isoSpec`. -/
 @[stacks 08EQ "second assertion: approximation by perfect complexes on an affine scheme"]
-theorem approximationByPerfectComplexes_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+theorem approximationByPerfectComplexes_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     ApproximationByPerfectComplexes X :=
   approximationByPerfectComplexes_of_iso X.isoSpec
     (approximationByPerfectComplexes_spec Γ(X, ⊤))
@@ -261,7 +263,7 @@ theorem approximationByPerfectComplexes_of_isAffine (X : Scheme.{u}) [IsAffine X
 /-- **Approximation by perfect complexes holds on an affine scheme**, in the encoding of
 `AlgebraicGeometry.HasApproximationByPerfectComplexes`. -/
 @[stacks 08EQ "second assertion: approximation by perfect complexes on an affine scheme"]
-theorem hasApproximationByPerfectComplexes_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+theorem hasApproximationByPerfectComplexes_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     HasApproximationByPerfectComplexes X :=
   (approximationByPerfectComplexes_iff X).1 (approximationByPerfectComplexes_of_isAffine X)
 
@@ -270,7 +272,7 @@ an affine scheme, let `f₁, …, f_r ∈ Γ(X, 𝒪_X)` and let `T` be their co
 `X ∖ T` is the union of the `r` basic opens they define. Approximation holds for every triple
 `(T, E, m)` with `E` of quasi-coherent cohomology such that `E` is `m`-pseudo-coherent and the
 cohomology of `E` is supported on `T` in all degrees `≥ m - r + 1`. -/
-theorem approximationHolds_of_zeroLocus_of_isAffine (X : Scheme.{u}) [IsAffine X] {r : ℕ}
+theorem approximationHolds_of_zeroLocus_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] {r : ℕ}
     (f : Fin r → Γ(X, ⊤)) (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (hpc : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m)
@@ -283,9 +285,9 @@ theorem approximationHolds_of_zeroLocus_of_isAffine (X : Scheme.{u}) [IsAffine X
   set e := X.isoSpec with he
   let := preservesFiniteLimits_modulePullback_of_isIso e.inv
   set E' := (derivedPullback e.inv.toLRSHom.toShHom).obj E with hE'
-  have hbase : ∀ y : Spec Γ(X, ⊤), e.hom.base (e.inv.base y) = y := fun y => by
+  have hbase : ∀ y : AlgebraicGeometry.Spec Γ(X, ⊤), e.hom.base (e.inv.base y) = y := fun y => by
     simp
-  have happ : ApproximationHolds (Spec Γ(X, ⊤))
+  have happ : ApproximationHolds (AlgebraicGeometry.Spec Γ(X, ⊤))
       (PrimeSpectrum.zeroLocus (Set.range f)) E' m := by
     refine approximationHolds_of_zeroLocus Γ(X, ⊤) f E' m (fun i => ?_) ?_ (fun i hi y hy => ?_)
     · exact Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel e.inv E hqc i
@@ -301,3 +303,4 @@ theorem approximationHolds_of_zeroLocus_of_isAffine (X : Scheme.{u}) [IsAffine X
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

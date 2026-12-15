@@ -53,6 +53,7 @@ no homomorphism between the two Grothendieck groups is formed.
 * [Stacks Project, Tag 0FCS](https://stacks.math.columbia.edu/tag/0FCS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,17 +65,18 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SupportedPerfectCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsNoetherian X] (hX : IsRegular X)
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X)
 
 /-- A coherent module supported on `Z`, viewed as an `𝒪_X`-module that is coherent and supported
 on `Z`. -/
@@ -94,22 +96,22 @@ coherent modules into all `𝒪_X`-modules are exact, so a short exact sequence 
 triangle of the three modules placed in degree `0`. -/
 theorem cls_singleSupportedPerfect_supportedCoherentToCoherentSupported_add
     (S : ShortComplex (SupportedCoherentModules i)) (hS : S.ShortExact) :
-    Pretriangulated.K0.cls
+    CategoryTheory.Pretriangulated.K0.cls
         (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₂)) =
-      Pretriangulated.K0.cls
+      CategoryTheory.Pretriangulated.K0.cls
           (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₁)) +
-        Pretriangulated.K0.cls
+        CategoryTheory.Pretriangulated.K0.cls
           (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₃)) := by
-  have := (supportedCoherentProperty i).preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := (supportedCoherentProperty i).preservesFiniteColimits_ι_of_isWeakSerreClass
-  have := (Stacks.SheafOfModules.coherentModules
-    X.ringCatSheaf).preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := (Stacks.SheafOfModules.coherentModules
-    X.ringCatSheaf).preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (supportedCoherentProperty i))
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (supportedCoherentProperty i))
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (Stacks.SheafOfModules.coherentModules
+    X.ringCatSheaf))
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (Stacks.SheafOfModules.coherentModules
+    X.ringCatSheaf))
   have h₁ := hS.map_of_exact (ObjectProperty.ι (supportedCoherentProperty i))
   have h₂ := h₁.map_of_exact
     (ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf))
-  exact Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) h₂
+  exact CategoryTheory.Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) h₂
     (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₁))
     (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₂))
     (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i S.X₃)) rfl rfl rfl
@@ -117,8 +119,8 @@ theorem cls_singleSupportedPerfect_supportedCoherentToCoherentSupported_add
 /-- **The homomorphism `K_0(Coh_Z(X)) → K_0(D_{Z, perf}(𝒪_X))`** sending the class of a coherent
 module supported on `Z` to the class of that module placed in degree `0`. -/
 def supportedCoherentToSupportedPerfectHom :
-    KZero (SupportedCoherentModules i) →+ Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
-  KZero.lift (fun G => Pretriangulated.K0.cls
+    KZero (SupportedCoherentModules i) →+ CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
+  KZero.lift (fun G => CategoryTheory.Pretriangulated.K0.cls
       (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i G)))
     (cls_singleSupportedPerfect_supportedCoherentToCoherentSupported_add i hX)
 
@@ -127,7 +129,7 @@ supported on `Z` to the class of that module placed in degree `0`. -/
 @[simp]
 theorem supportedCoherentToSupportedPerfectHom_mk (G : SupportedCoherentModules i) :
     supportedCoherentToSupportedPerfectHom i hX (KZero.mk _ G) =
-      Pretriangulated.K0.cls
+      CategoryTheory.Pretriangulated.K0.cls
         (singleSupportedPerfect i hX (supportedCoherentToCoherentSupported i G)) :=
   KZero.lift_mk _ _ _
 
@@ -143,10 +145,10 @@ theorem surjective_supportedCoherentToSupportedPerfectHom :
       AddMonoidHom.mem_range.2 ⟨KZero.mk _ (coherentSupportedToSupportedCoherent i G),
         (show supportedCoherentToSupportedPerfectHom i hX
             (KZero.mk _ (coherentSupportedToSupportedCoherent i G)) =
-              Pretriangulated.K0.cls (singleSupportedPerfect i hX G) from
+              CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX G) from
           supportedCoherentToSupportedPerfectHom_mk i hX _).trans
         (show supportedCoherentToPerfectHom i hX (KZero.mk _ G) =
-            Pretriangulated.K0.cls (singleSupportedPerfect i hX G) from
+            CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX G) from
           supportedCoherentToPerfectHom_mk i hX G).symm⟩
   exact AddMonoidHom.mem_range.1 (AddSubgroup.mem_comap.1
     ((QuotientAddGroup.eq_zero_iff _).1 (DFunLike.congr_fun h y)))
@@ -161,7 +163,7 @@ theorem isZero_oddHomologySupported_singlePushforwardSupportedPerfect
     (ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)) _ ?_
   refine (IsZero.iff_id_eq_zero _).2 (Sigma.hom_ext _ _ fun n => ?_)
   exact (DerivedCategory.isZero_homology_singleFunctor_obj (C := OXMod.{u, u} X.toRingedSpace)
-    ((Scheme.Modules.pushforward i).obj F.obj) (n := 2 * n + 1) (by omega)).eq_of_src _ _
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) (n := 2 * n + 1) (by omega)).eq_of_src _ _
 
 /-- The even cohomology sum `⊕_n H^{2n}((i_*ℱ)[0])` is `i_*ℱ`: its only nonzero summand is the
 cohomology sheaf in degree `0`, which is `i_*ℱ`. -/
@@ -172,14 +174,14 @@ def evenHomologySupportedSinglePushforwardIso
   refine (ObjectProperty.fullyFaithfulι (supportedCoherentProperty i)).preimageIso ?_
   refine (ObjectProperty.fullyFaithfulι
     (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)).preimageIso ?_
-  refine (sigmaIsoOfIsZero (fun n : ℤ =>
+  refine (CategoryTheory.Limits.sigmaIsoOfIsZero (fun n : ℤ =>
       (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) (2 * n)).obj
         ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-          ((Scheme.Modules.pushforward i).obj F.obj))) 0 fun n hn =>
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj))) 0 fun n hn =>
       DerivedCategory.isZero_homology_singleFunctor_obj (C := OXMod.{u, u} X.toRingedSpace)
-        ((Scheme.Modules.pushforward i).obj F.obj) (n := 2 * n) (by omega)).symm ≪≫ ?_
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) (n := 2 * n) (by omega)).symm ≪≫ ?_
   exact (DerivedCategory.singleFunctorCompHomologyFunctorIso
-    (OXMod.{u, u} X.toRingedSpace) 0).app ((Scheme.Modules.pushforward i).obj F.obj)
+    (OXMod.{u, u} X.toRingedSpace) 0).app ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj)
 
 /-- The homomorphism of [Stacks, Tag 0FEP] sends `[(i_*ℱ)[0]]` to the class of `i_*ℱ`. -/
 theorem supportedPerfectCohomologyHom_coherentToSupportedPerfectHom_mk
@@ -258,7 +260,7 @@ homomorphisms of [Stacks, Tag 0FEQ] and [Stacks, Tag 0FEP]. -/
 @[stacks 0FER "the resulting identification K'_0(Z) = K_0(D_{Z, perf}(O_X))"]
 def coherentKZeroEquivSupportedPerfectKZero :
     KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) ≃+
-      Pretriangulated.K0 (supportedPerfectDerivedCategory i) where
+      CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) where
   toFun := coherentToSupportedPerfectHom i hX
   invFun := supportedPerfectCohomologyHomToCoherent i
   left_inv x := DFunLike.congr_fun
@@ -279,7 +281,7 @@ theorem coherentKZeroEquivSupportedPerfectKZero_apply
 `K_0(D_{Z, perf}(𝒪_X))` to `supportedPerfectCohomologyHomToCoherent i x`. -/
 @[simp]
 theorem coherentKZeroEquivSupportedPerfectKZero_symm_apply
-    (x : Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
+    (x : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
     (coherentKZeroEquivSupportedPerfectKZero i hX).symm x =
       supportedPerfectCohomologyHomToCoherent i x :=
   rfl
@@ -287,3 +289,4 @@ theorem coherentKZeroEquivSupportedPerfectKZero_symm_apply
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,7 +43,7 @@ derived-completeness predicate of [Stacks, Tag 0999] consumes, through the linea
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.AlgebraicGeometry
 
 universe w v u
 

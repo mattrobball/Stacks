@@ -24,6 +24,7 @@ The only hypothesis on `u` is `u.IsContinuous J K`. No morphism of sites, termin
 of `u` or left exactness of its inverse image is assumed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -31,6 +32,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v u v₂ u₂
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {A : Type u} [Category.{v} A] {B : Type u} [Category.{v} B]
   (u : A ⥤ B) (J : GrothendieckTopology A) (K : GrothendieckTopology B)
@@ -44,7 +46,7 @@ image.** The restrictions of a global section of `H` to the objects `u V` form a
 underlying presheaf of `u_* H` — it is `CategoryTheory.Sheaf.coneΓ` of `H` whiskered by `u.op` —
 and global sections of `u_* H` are the limit of that presheaf. -/
 noncomputable def ΓPushforwardComparison (H : Sheaf K W) :
-    (Γ K W).obj H ⟶ (Γ J W).obj ((u.sheafPushforwardContinuous W J K).obj H) :=
+    (CategoryTheory.Sheaf.Γ K W).obj H ⟶ (CategoryTheory.Sheaf.Γ J W).obj ((u.sheafPushforwardContinuous W J K).obj H) :=
   ((u.sheafPushforwardContinuous W J K).obj H).isLimitConeΓ.lift (H.coneΓ.whisker u.op)
 
 /-- **The canonical map to the global sections of a direct image is compatible with
@@ -73,3 +75,4 @@ lemma rightAdjunct_hom_app {L : Sheaf J W ⥤ Sheaf K W}
 end CategoryTheory.Sheaf
 
 end
+end Stacks

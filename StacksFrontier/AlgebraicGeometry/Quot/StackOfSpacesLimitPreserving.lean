@@ -39,19 +39,21 @@ the scheme universe, which is the smallness the source's directed sets have.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stack `Spaces'_{fp, flat, proper}` of finitely presented, flat and proper families of
 algebraic spaces is limit preserving (Stacks 07XL), given Stacks 07SK, 08K0 and 08K1 in the form in
 which they hold under the convention of Section 70.2 (tag 07SD) with no bound on the index. -/
 theorem isLimitPreserving_cartesianProperFlatFiberedCategory_of_descent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hM : Space.ModelsDescendUnderConvention B S hS B.contains_terminal)
     (hF : Space.MorphismsDescendUnderConvention B S hS B.contains_terminal)
     (hE : Space.EqualitiesDescendUnderConvention B S hS B.contains_terminal)
@@ -75,3 +77,4 @@ theorem isLimitPreserving_cartesianProperFlatFiberedCategory_of_descent
 end AlgebraicGeometry
 
 end
+end Stacks

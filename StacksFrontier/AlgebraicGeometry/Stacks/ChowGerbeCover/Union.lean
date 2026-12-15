@@ -41,15 +41,17 @@ isomorphic, which gives the transition isomorphisms and their cocycle condition.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A section cover over `q₀` of a set of points `P` of `Y₀`**: a proper morphism
 `p : Y' ⟶ Y₀` of algebraic spaces and a 1-morphism `(p ≫ q₀)⁻¹(W) ⟶ 𝒳` over `Y`, such that every
@@ -100,7 +102,7 @@ noncomputable def disjointTransition (i j : ι) (a : (fibredCategory B S hS Z).v
       (x j).hom.hom.obj (fibredCategorySubfunctorObj (U j) a hj) :=
   if hij : i = j then eqToHom (by subst hij; rfl) else
     Functor.Fiber.fiberInclusion.map
-      ((Functor.IsStackInGroupoids.nonempty_iso_and_subsingleton_hom_of_bot_mem
+      ((CategoryTheory.Functor.IsStackInGroupoids.nonempty_iso_and_subsingleton_hom_of_bot_mem
         𝒳.property.choose_spec.1.2 (hdisj i j hij a.fiber.as hi hj)
         (Functor.Fiber.mk (p_obj_obj_fibredCategorySubfunctorObj U hU x i a hi))
         (Functor.Fiber.mk (p_obj_obj_fibredCategorySubfunctorObj U hU x j a hj))).1.some.hom)
@@ -164,7 +166,7 @@ theorem exists_algebraicSpaceStack_hom_of_disjoint (hZ : IsAlgebraicSpace B S hS
       have := hl j haj hbj
       have := hlift i j a hai haj
       have := hlift i j b hbi hbj
-      exact Functor.IsStackInGroupoids.eq_of_isHomLift_of_bot_mem h𝒳
+      exact CategoryTheory.Functor.IsStackInGroupoids.eq_of_isHomLift_of_bot_mem h𝒳
         (hdisj i j hij a.fiber.as hai haj) n.base _ _
   have hcoc : ∀ i j k a hi hj hk, φ i j a hi hj ≫ φ j k a hj hk = φ i k a hi hk := by
     intro i j k a hi hj hk
@@ -177,7 +179,7 @@ theorem exists_algebraicSpaceStack_hom_of_disjoint (hZ : IsAlgebraicSpace B S hS
     have := hlift i j a hi hj
     have := hlift j k a hj hk
     have := hlift i k a hi hk
-    exact Functor.IsStackInGroupoids.eq_of_isHomLift_of_bot_mem h𝒳
+    exact CategoryTheory.Functor.IsStackInGroupoids.eq_of_isHomLift_of_bot_mem h𝒳
       (hdisj i j hij a.fiber.as hi hj) (𝟙 a.base) _ _
   exact exists_algebraicSpaceStack_hom_of_cocycle hZ U hU x φ hlift hnat hcoc hcov
 
@@ -290,7 +292,7 @@ theorem HasSectionCoverOverPoints.iUnion_of_finite {I : Type u} [Finite I]
         R.arrows g → ∃ i, Z.toFunctor.map g.op z ∈ (U i).obj (op V) := by
     intro T z
     have hz : Z.ι.app (op T) z ∈ ((⨆ i, Subfunctor.range (ιs i).hom).sheafify J).obj (op T) := by
-      rw [Sheaf.sheafify_iSup_range_eq_top J ιs hP]
+      rw [CategoryTheory.Sheaf.sheafify_iSup_range_eq_top J ιs hP]
       trivial
     refine ⟨_, hz, fun V g hg => ?_⟩
     have hg' : (∐ Fs).obj.map g.op (Z.ι.app (op T) z) ∈
@@ -403,3 +405,4 @@ end
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

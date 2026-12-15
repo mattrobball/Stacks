@@ -71,95 +71,95 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universal first-order thickening of algebraic spaces with representable ambient space is
 a universal first-order thickening of schemes.**  Let `Z ⊆ h_T` be a closed subspace, with
 representing scheme `Z₀` and closed immersion `j : Z₀ ⟶ T`, which is a universal first-order
 thickening of `Z` over `h_U` for a morphism `r : T ⟶ U`.  Then `j` is a universal first-order
 thickening of `Z₀` over `U`. -/
-theorem isUniversalFirstOrderThickening_representedClosedHom {T U : BigFppfOver B S hS}
-    (Zc : ClosedSubspaces B S hS (yoneda.obj T)) (r : T ⟶ U)
-    (hU : IsUniversalFirstOrderThickening B S hS Zc.val (schemeSpaceMap r)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isUniversalFirstOrderThickening_representedClosedHom {T U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (Zc : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (yoneda.obj T)) (r : T ⟶ U)
+    (hU : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Zc.val (Stacks.AlgebraicGeometry.schemeSpaceMap r)) :
     Stacks.Thickenings.IsUniversalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (representedClosedHom B S hS T Zc ≫ r))
-      ((BigFppfOver.toScheme B S hS).map (representedClosedHom B S hS T Zc))
-      ((BigFppfOver.toScheme B S hS).map r) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r) := by
   -- `Z₀ ⟶ U` is formally unramified: a closed immersion followed by the formally unramified
   -- structure morphism of a universal first-order thickening (Stacks 0609)
-  have hmono : Mono (yoneda.map (representedClosedHom B S hS T Zc)) := by
-    rw [yoneda_map_representedClosedHom]
-    have : IsIso (Zc.property.2.rep.fst (idEtaleChart B S hS T).obj.hom) :=
-      isIso_representedClosedMap_hom B S hS T Zc
-    have : Mono (Zc.property.2.rep.fst (idEtaleChart B S hS T).obj.hom) := IsIso.mono_of_iso _
-    exact mono_comp (Zc.property.2.rep.fst (idEtaleChart B S hS T).obj.hom) Zc.val.ι
-  have hfu' : FormallyUnramified
-      ((schemeSpaceFunctor B S hS).map (representedClosedHom B S hS T Zc ≫ r)).hom := by
-    change FormallyUnramified (yoneda.map (representedClosedHom B S hS T Zc ≫ r))
+  have hmono : Mono (yoneda.map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc)) := by
+    rw [Stacks.AlgebraicGeometry.Space.yoneda_map_representedClosedHom]
+    have : IsIso (Zc.property.2.rep.fst (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS T).obj.hom) :=
+      Stacks.AlgebraicGeometry.Space.isIso_representedClosedMap_hom B S hS T Zc
+    have : Mono (Zc.property.2.rep.fst (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS T).obj.hom) := IsIso.mono_of_iso _
+    exact mono_comp (Zc.property.2.rep.fst (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS T).obj.hom) Zc.val.ι
+  have hfu' : Stacks.AlgebraicGeometry.Space.FormallyUnramified
+      ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)).hom := by
+    change Stacks.AlgebraicGeometry.Space.FormallyUnramified (yoneda.map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r))
     rw [yoneda.map_comp]
-    exact formallyUnramified_comp _ _
-      (formallyUnramified_of_mono (yoneda.map (representedClosedHom B S hS T Zc)))
-      (formallyUnramified_of_isUniversalFirstOrderThickening B S hS Zc.val (schemeSpaceMap r) hU)
+    exact Stacks.AlgebraicGeometry.Space.formallyUnramified_comp _ _
+      (Stacks.AlgebraicGeometry.Space.formallyUnramified_of_mono (yoneda.map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc)))
+      (Stacks.AlgebraicGeometry.Space.formallyUnramified_of_isUniversalFirstOrderThickening B S hS Zc.val (Stacks.AlgebraicGeometry.schemeSpaceMap r) hU)
   have : _root_.AlgebraicGeometry.FormallyUnramified
-      ((BigFppfOver.toScheme B S hS).map (representedClosedHom B S hS T Zc ≫ r)) :=
-    formallyUnramified_map_of_formallyUnramified B S hS _ hfu'
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)) :=
+    Stacks.AlgebraicGeometry.Space.formallyUnramified_map_of_formallyUnramified B S hS _ hfu'
   -- the space-level thickening in hand
-  let s : UniversalFirstOrderThickening B S hS
-      ((schemeSpaceFunctor B S hS).map (representedClosedHom B S hS T Zc ≫ r)) :=
+  let s : Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening B S hS
+      ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)) :=
     { formallyUnramified := hfu'
-      ambient := schemeSpace T
-      toBase := schemeSpaceMap r
+      ambient := Stacks.AlgebraicGeometry.schemeSpace T
+      toBase := Stacks.AlgebraicGeometry.schemeSpaceMap r
       sub := Zc.val
       isUniversal := hU
-      sourceIso := @asIso _ _ _ _ (representedClosedMap B S hS T Zc).hom
-        (isIso_representedClosedMap_hom B S hS T Zc)
+      sourceIso := @asIso _ _ _ _ (Stacks.AlgebraicGeometry.Space.representedClosedMap B S hS T Zc).hom
+        (Stacks.AlgebraicGeometry.Space.isIso_representedClosedMap_hom B S hS T Zc)
       sourceIso_ι_toBase := by
-        change (Zc.property.2.rep.fst (idEtaleChart B S hS T).obj.hom ≫ Zc.val.ι) ≫ yoneda.map r = _
-        rw [← yoneda_map_representedClosedHom]
+        change (Zc.property.2.rep.fst (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS T).obj.hom ≫ Zc.val.ι) ≫ yoneda.map r = _
+        rw [← Stacks.AlgebraicGeometry.Space.yoneda_map_representedClosedHom]
         exact (yoneda.map_comp _ _).symm }
-  have ht := isUniversal_siteThickening B S hS (representedClosedHom B S hS T Zc ≫ r)
-  have hres := UniversalFirstOrderThickening.representedAmbientIso_restrict s _ _ ht
-  have hover := UniversalFirstOrderThickening.representedAmbientIso_over s _ _ ht
+  have ht := Stacks.AlgebraicGeometry.Space.isUniversal_siteThickening B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)
+  have hres := Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.representedAmbientIso_restrict s _ _ ht
+  have hover := Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.representedAmbientIso_over s _ _ ht
   -- the isomorphism of ambient spaces is represented by an isomorphism of the site
-  let E : T ≅ siteThickeningObj B S hS (representedClosedHom B S hS T Zc ≫ r) :=
+  let E : T ≅ Stacks.AlgebraicGeometry.Space.siteThickeningObj B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r) :=
     Functor.FullyFaithful.preimageIso Yoneda.fullyFaithful
-      ((ObjectProperty.ι _).mapIso (UniversalFirstOrderThickening.representedAmbientIso s _ _ ht))
+      ((ObjectProperty.ι _).mapIso (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.representedAmbientIso s _ _ ht))
   have hE : yoneda.map E.hom =
-      (UniversalFirstOrderThickening.representedAmbientIso s _ _ ht).hom.hom :=
+      (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.representedAmbientIso s _ _ ht).hom.hom :=
     Yoneda.fullyFaithful.map_preimage _
-  have h₁ : representedClosedHom B S hS T Zc ≫ E.hom =
-      siteThickeningInclusion B S hS (representedClosedHom B S hS T Zc ≫ r) := by
-    have := isIso_representedClosedMap_hom B S hS T Zc
-    have key := congrArg (fun m => (representedClosedMap B S hS T Zc).hom ≫ m) hres
-    have l : (representedClosedMap B S hS T Zc).hom ≫ (s.sub.ι ≫
-        (UniversalFirstOrderThickening.representedAmbientIso s _ _ ht).hom.hom) =
-        yoneda.map (representedClosedHom B S hS T Zc ≫ E.hom) :=
+  have h₁ : Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ E.hom =
+      Stacks.AlgebraicGeometry.Space.siteThickeningInclusion B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r) := by
+    have := Stacks.AlgebraicGeometry.Space.isIso_representedClosedMap_hom B S hS T Zc
+    have key := congrArg (fun m => (Stacks.AlgebraicGeometry.Space.representedClosedMap B S hS T Zc).hom ≫ m) hres
+    have l : (Stacks.AlgebraicGeometry.Space.representedClosedMap B S hS T Zc).hom ≫ (s.sub.ι ≫
+        (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.representedAmbientIso s _ _ ht).hom.hom) =
+        yoneda.map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ E.hom) :=
       (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _)
-        (yoneda_map_representedClosedHom B S hS T Zc).symm).trans
-        ((congrArg (yoneda.map (representedClosedHom B S hS T Zc) ≫ ·) hE.symm).trans
+        (Stacks.AlgebraicGeometry.Space.yoneda_map_representedClosedHom B S hS T Zc).symm).trans
+        ((congrArg (yoneda.map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc) ≫ ·) hE.symm).trans
           (yoneda.map_comp _ _).symm))
-    have r : (representedClosedMap B S hS T Zc).hom ≫
-        (UniversalFirstOrderThickening.subComparison s
-          (UniversalFirstOrderThickening.ofSite s.formallyUnramified _ _ ht) ≫
-          (UniversalFirstOrderThickening.ofSite s.formallyUnramified _ _ ht).sub.ι) =
-        yoneda.map (siteThickeningInclusion B S hS (representedClosedHom B S hS T Zc ≫ r)) :=
-      (congrArg ((representedClosedMap B S hS T Zc).hom ≫ ·) (Category.assoc _ _ _)).trans
+    have r : (Stacks.AlgebraicGeometry.Space.representedClosedMap B S hS T Zc).hom ≫
+        (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.subComparison s
+          (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.ofSite s.formallyUnramified _ _ ht) ≫
+          (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.ofSite s.formallyUnramified _ _ ht).sub.ι) =
+        yoneda.map (Stacks.AlgebraicGeometry.Space.siteThickeningInclusion B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)) :=
+      (congrArg ((Stacks.AlgebraicGeometry.Space.representedClosedMap B S hS T Zc).hom ≫ ·) (Category.assoc _ _ _)).trans
         ((IsIso.hom_inv_id_assoc _ _).trans (Subfunctor.toRange_ι _))
     exact yoneda.map_injective (l.symm.trans (key.trans r))
-  have h₂ : E.hom ≫ siteThickeningToBase B S hS (representedClosedHom B S hS T Zc ≫ r) = r :=
+  have h₂ : E.hom ≫ Stacks.AlgebraicGeometry.Space.siteThickeningToBase B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r) = r :=
     yoneda.map_injective (by rw [yoneda.map_comp, hE]; exact congrArg (fun f => f.hom) hover)
   have hu := Stacks.Thickenings.IsUniversalFirstOrderThickening.comp_iso ht
-    ((BigFppfOver.toScheme B S hS).mapIso E).symm
-  have h₁' : (BigFppfOver.toScheme B S hS).map
-        (siteThickeningInclusion B S hS (representedClosedHom B S hS T Zc ≫ r)) ≫
-      ((BigFppfOver.toScheme B S hS).mapIso E).symm.hom =
-      (BigFppfOver.toScheme B S hS).map (representedClosedHom B S hS T Zc) := by
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso E).symm
+  have h₁' : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.siteThickeningInclusion B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)) ≫
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso E).symm.hom =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc) := by
     rw [Iso.symm_hom, Functor.mapIso_inv, ← Functor.map_comp, ← h₁, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
-  have h₂' : ((BigFppfOver.toScheme B S hS).mapIso E).symm.inv ≫
-      (BigFppfOver.toScheme B S hS).map
-        (siteThickeningToBase B S hS (representedClosedHom B S hS T Zc ≫ r)) =
-      (BigFppfOver.toScheme B S hS).map r := by
+  have h₂' : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso E).symm.inv ≫
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.siteThickeningToBase B S hS (Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS T Zc ≫ r)) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r := by
     rw [Iso.symm_inv, Functor.mapIso_hom, ← Functor.map_comp, h₂]
   rwa [h₁', h₂'] at hu
 

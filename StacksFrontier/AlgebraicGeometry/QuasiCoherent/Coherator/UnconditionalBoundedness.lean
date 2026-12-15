@@ -133,8 +133,8 @@ invertibility of the unit of `(ψ^*, Rψ_*)` for the isomorphism `ψ`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -189,7 +189,7 @@ That this is a right adjoint of `ι` is `Stacks.Duality.Coherator.specCoheratorA
 [Stacks, Tag 08D9] part (2) in the shape [Stacks, Tag 0CR0] states the coherator in. -/
 def specCoherator (R : CommRingCat.{u}) :
     DerivedCategory (Spec R).Modules ⥤ quasiCoherentDerivedCategory (Spec R) :=
-  derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ derivedTilde R
+  AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ AlgebraicGeometry.derivedTilde R
 
 /-- **The coherator of an affine scheme is a right adjoint of
 `Stacks.Duality.Coherator.quasiCoherentι`.** Derived sheafification `T : D(R) ⥤ D_QCoh(𝒪_{Spec R})`
@@ -199,10 +199,10 @@ the left-hand side with `ι`. -/
 def specCoheratorAdjunction (R : CommRingCat.{u}) :
     quasiCoherentι (Spec R) ⊣ specCoherator R :=
   Adjunction.ofNatIsoLeft
-    (((derivedTilde R).asEquivalence.symm.toAdjunction).comp
-      (derivedTildeGlobalSectionsAdjunction R).val)
+    (((AlgebraicGeometry.derivedTilde R).asEquivalence.symm.toAdjunction).comp
+      (AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val)
     ((Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (derivedTilde R).asEquivalence.counitIso
+      Functor.isoWhiskerRight (AlgebraicGeometry.derivedTilde R).asEquivalence.counitIso
         (quasiCoherentι (Spec R)) ≪≫ Functor.leftUnitor _)
 
 /-- The cohomology sheaves of `ι(DQ_{Spec R}(L))` are the sheafifications of the cohomology
@@ -214,12 +214,12 @@ with the cohomology functors of the derived categories. -/
 theorem isZero_homology_specCoherator (R : CommRingCat.{u})
     (L : DerivedCategory (Spec R).Modules) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj L))) :
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).obj L))) :
     IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
       ((quasiCoherentι (Spec R)).obj ((specCoherator R).obj L))) :=
   IsZero.of_iso ((tilde.functor R).map_isZero h)
     ((DerivedCategory.homologyFunctor (Spec R).Modules i).mapIso
-      ((derivedTildeCompι R).app ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj L)) ≪≫
+      ((AlgebraicGeometry.derivedTildeCompι R).app ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).obj L)) ≪≫
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (tilde.functor R) i).app _)
 
@@ -229,8 +229,8 @@ is the base case of [Stacks, Tag 0CSA] before the direct image is applied, and i
 degree, which is the source's `N = 0` on an affine. -/
 theorem isGE_isLE_specCoherator (R : CommRingCat.{u})
     (L : DerivedCategory (Spec R).Modules) (a b : ℤ)
-    (hge : ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj L).IsGE a)
-    (hle : ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj L).IsLE b) :
+    (hge : ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).obj L).IsGE a)
+    (hle : ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).obj L).IsLE b) :
     ((quasiCoherentι (Spec R)).obj ((specCoherator R).obj L)).IsGE a ∧
       ((quasiCoherentι (Spec R)).obj ((specCoherator R).obj L)).IsLE b := by
   constructor
@@ -258,7 +258,7 @@ factors into. The isomorphism is produced for a fixed object only; it is not cla
 in `K`. -/
 theorem nonempty_iso_derivedGlobalSectionsFromSpec {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (K : DerivedCategory X.Modules) :
-    Nonempty ((derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))).obj
+    Nonempty ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))).obj
         ((OpenImmersion.derivedRestrict hU.fromSpec).obj K) ≅
       (derivedSectionsLocallySmall X U).obj K) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_isoAnyModel K
@@ -266,24 +266,24 @@ theorem nonempty_iso_derivedGlobalSectionsFromSpec {X : Scheme.{u}} {U : X.Opens
       (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I) :=
-    Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_of_isIso
+    AlgebraicGeometry.Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_of_isIso
       hU.isoSpec.inv _
-      (Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_ι U I hI)
+      (AlgebraicGeometry.Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_ι U I hI)
   have hIS : CochainComplex.IsKInjective
       (((Scheme.Modules.restrictFunctor hU.fromSpec).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I) :=
     CochainComplex.isKInjective_of_iso
-      ((Functor.mapHomologicalComplexCompIso hU.restrictCompIso (ComplexShape.up ℤ)).app I)
-  have eΓ := rightDerivedObjIsoAnyModel (globalSectionsOver (𝟙 (Spec Γ(X, U)))) inferInstance
-    (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U))))
-    (derivedGlobalSectionsOverUnit (𝟙 (Spec Γ(X, U)))) inferInstance _ hIS
+      ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.IsAffineOpen.restrictCompIso hU) (ComplexShape.up ℤ)).app I)
+  have eΓ := rightDerivedObjIsoAnyModel (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec Γ(X, U)))) inferInstance
+    (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U))))
+    (AlgebraicGeometry.derivedGlobalSectionsOverUnit (𝟙 (Spec Γ(X, U)))) inferInstance _ hIS
   have eU := rightDerivedObjIsoAnyModel (Stacks.Cohomology.sectionsFunctor X U) inferInstance
     (derivedSectionsLocallySmall X U) (derivedSectionsLocallySmallUnit X U) inferInstance I hI
-  exact ⟨(derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))).mapIso
+  exact ⟨(AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))).mapIso
       ((OpenImmersion.derivedRestrict hU.fromSpec).mapIso e.symm ≪≫
         (Scheme.Modules.restrictFunctor hU.fromSpec).mapDerivedCategoryFactors.app I) ≪≫
     eΓ.symm ≪≫ DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso hU.restrictFromSpecGlobalSectionsIso
+      ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.IsAffineOpen.restrictFromSpecGlobalSectionsIso hU)
         (ComplexShape.up ℤ)).app I) ≪≫ eU ≪≫
     (derivedSectionsLocallySmall X U).mapIso e⟩
 
@@ -326,7 +326,7 @@ theorem nonempty_iso_restrictPushforwardFromSpec {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (K : DerivedCategory X.Modules) :
     Nonempty ((derivedPushforward hU.fromSpec).obj
         ((OpenImmersion.derivedRestrict hU.fromSpec).obj K) ≅ restrictPushforward U K) := by
-  have L := Functor.mapDerivedCategoryCompIsoOfCompIso hU.restrictCompIso
+  have L := CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.IsAffineOpen.restrictCompIso hU)
   have adjc := ((OpenImmersion.derivedRestrictPushforwardAdjunction U.ι).comp
     (OpenImmersion.derivedRestrictPushforwardAdjunction hU.isoSpec.inv)).ofNatIsoLeft L
   have eP := Adjunction.rightAdjointUniq

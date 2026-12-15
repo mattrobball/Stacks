@@ -34,10 +34,11 @@ precomposed with the direct image along `f` is the integral transform of the inv
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjectionFormula
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -295,12 +296,12 @@ the left by that morphism, after taking inverse images along the first projectio
 taking direct images along the second. -/
 theorem formulaFunctor_map (R : Type u) [CommRing R] (Z Y : Over (Spec (.of R)))
     [CompactSpace Z.left] [QuasiSeparatedSpace Z.left]
-    {K L : (pullback Z.hom Y.hom).Modules} (ψ : K ⟶ L) :
+    {K L : (Limits.pullback Z.hom Y.hom).Modules} (ψ : K ⟶ L) :
     (formulaFunctor R Z Y).map ψ =
       Functor.whiskerLeft ((SheafOfModules.isQuasicoherent Z.left.ringCatSheaf).ι ⋙
           Scheme.Modules.pullback (pullback.fst Z.hom Y.hom))
         (Functor.whiskerRight ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ((pullback Z.hom Y.hom)).toRingedSpace.sheaf).map ψ)
+            ((Limits.pullback Z.hom Y.hom)).toRingedSpace.sheaf).map ψ)
           (Scheme.Modules.pushforward (pullback.snd Z.hom Y.hom))) :=
   rfl
 
@@ -308,7 +309,7 @@ section SourceChange
 
 variable (R : Type u) [CommRing R] (X X' Y : Over (Spec (.of R))) [IsAffine X.left]
   (f : X' ⟶ X) [IsAffineHom f.left]
-  (K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) (φ : K ⟶ L)
+  (K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) (φ : K ⟶ L)
 
 omit [IsAffine X.left] in
 /-- Affine change of source for the pullback--tensor--pushforward formula of Tag 0FZB is
@@ -318,14 +319,14 @@ private theorem integralTransformFormulaSourceChangeIsoHom_naturality :
           Scheme.Modules.pushforward f.left ⋙
           Scheme.Modules.pullback (pullback.fst X.hom Y.hom))
         (Functor.whiskerRight ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ((pullback X.hom Y.hom)).toRingedSpace.sheaf).map φ.hom)
+            ((Limits.pullback X.hom Y.hom)).toRingedSpace.sheaf).map φ.hom)
           (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))) ≫
         (integralTransformFormulaSourceChangeIso R X X' Y f L).hom =
       (integralTransformFormulaSourceChangeIso R X X' Y f K).hom ≫
         Functor.whiskerLeft ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
             Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
           (Functor.whiskerRight ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-              ((pullback X'.hom Y.hom)).toRingedSpace.sheaf).map
+              ((Limits.pullback X'.hom Y.hom)).toRingedSpace.sheaf).map
               ((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).map φ.hom))
             (Scheme.Modules.pushforward (pullback.snd X'.hom Y.hom))) := by
   refine sq5 _
@@ -333,19 +334,19 @@ private theorem integralTransformFormulaSourceChangeIsoHom_naturality :
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom) ⋙
         Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
       (Functor.whiskerRight ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          ((pullback X.hom Y.hom)).toRingedSpace.sheaf).map φ.hom)
+          ((Limits.pullback X.hom Y.hom)).toRingedSpace.sheaf).map φ.hom)
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))))
     (Functor.whiskerLeft (((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
           Scheme.Modules.pullback (pullback.fst X'.hom Y.hom)) ⋙
         Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
       (Functor.whiskerRight ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          ((pullback X.hom Y.hom).toRingedSpace).sheaf).flip.map φ.hom)
+          ((Limits.pullback X.hom Y.hom).toRingedSpace).sheaf).flip.map φ.hom)
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))))
     (Functor.whiskerLeft ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
       (Functor.whiskerRight (Functor.whiskerRight
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-              ((pullback X'.hom Y.hom).toRingedSpace).sheaf).flip.map
+              ((Limits.pullback X'.hom Y.hom).toRingedSpace).sheaf).flip.map
             ((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).map φ.hom))
           (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f)))
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))))
@@ -353,18 +354,18 @@ private theorem integralTransformFormulaSourceChangeIsoHom_naturality :
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
       (Functor.whiskerRight (Functor.whiskerRight
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-              ((pullback X'.hom Y.hom)).toRingedSpace.sheaf).map
+              ((Limits.pullback X'.hom Y.hom)).toRingedSpace.sheaf).map
             ((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).map φ.hom))
           (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f)))
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))))
     _ ?_ ?_ ?_ ?_ ?_
   · exact whisker_exchange_iso_left _ _
   · refine whisker_iso_square _ _ _ _ _ _ ?_
-    exact tensorLeftIsoTensorRightScheme_naturality (pullback X.hom Y.hom) φ.hom
+    exact tensorLeftIsoTensorRightScheme_naturality (Limits.pullback X.hom Y.hom) φ.hom
   · exact projectionFormulaSourceIsoOfFunctor_whisker_square _ _ _ _ _ _ _
   · refine whisker_iso_square₂ _ _ _ _ _ _ _ ?_
     exact square_inv _ _ _ _
-      (tensorLeftIsoTensorRightScheme_naturality (pullback X'.hom Y.hom)
+      (tensorLeftIsoTensorRightScheme_naturality (Limits.pullback X'.hom Y.hom)
         ((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).map φ.hom))
   · exact whisker_exchange_iso_right _ _ _ _ _ _
 
@@ -387,7 +388,7 @@ theorem integralTransformFormulaSourceChangeIso_naturality
 morphism of kernels is the pullback--tensor--pushforward formula applied to that morphism. -/
 theorem whiskerRight_integralTransformQcohFunctor_map (Z : Over (Spec (.of R)))
     [CompactSpace Z.left] [QuasiSeparatedSpace Z.left]
-    (A B : Scheme.QuasicoherentModules (pullback Z.hom Y.hom)) (ψ : A ⟶ B) :
+    (A B : Scheme.QuasicoherentModules (Limits.pullback Z.hom Y.hom)) (ψ : A ⟶ B) :
     Functor.whiskerRight ((integralTransformQcohFunctor R Z Y).map ψ)
         (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι =
       (quasicoherentIntegralTransformData R Z Y A).comparison.hom ≫
@@ -402,7 +403,7 @@ theorem whiskerRight_integralTransformQcohFunctor_map (Z : Over (Spec (.of R)))
 modules, is natural in the kernel.  The section variables are rebound so as not to require `X`
 to be affine. -/
 private theorem preimageIso_sourceChange_naturality_aux (X : Over (Spec (.of R)))
-    (f : X' ⟶ X) [IsAffineHom f.left] (K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (f : X' ⟶ X) [IsAffineHom f.left] (K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (φ : K ⟶ L) [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     [CompactSpace X'.left] [QuasiSeparatedSpace X'.left] :
     Functor.whiskerLeft (quasicoherentPushforward f.left)
@@ -503,3 +504,4 @@ end SourceChange
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -74,12 +74,14 @@ along `i` commutes with restriction to `V` by
 * [Stacks Project, Tag 08CN](https://stacks.math.columbia.edu/tag/08CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace (restrictModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (restrictModules)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
@@ -95,7 +97,7 @@ derived tensor product, supplies a flat representative in a bounded range, and t
 are perfectness. -/
 private theorem exists_finite_projective_resolution_of_surjective_of_perfect
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : Function.Surjective f) (hP : f.Perfect) :
+    (hf : Function.Surjective f) (hP : (RingHom.Perfect f)) :
     letI : Algebra R S := f.toAlgebra
     ∃ (d : ℕ) (F : ModuleResolution R S),
       (∀ i, Module.Finite R (F.complex.X i) ∧ Module.Projective R (F.complex.X i)) ∧
@@ -150,13 +152,13 @@ private theorem exists_finite_projective_resolution_of_surjective_of_perfect
 source a perfect module over the sections of the target.** The preimage of an affine open under a
 closed immersion is affine, and the map on sections over that pair of affine opens is both
 surjective and a perfect ring map. -/
-theorem isPerfectModule_sections_of_perfect_isClosedImmersion {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Perfect i] (V : X.Opens) (hV : IsAffineOpen V) :
+theorem isPerfectModule_sections_of_perfect_isClosedImmersion {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [Perfect i] (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V) := (i.app V).hom.toAlgebra
     StacksDraft.Perfect.IsPerfectModule (R := Γ(X, V)) Γ(Z, i ⁻¹ᵁ V) := by
   have hperfect :=
-    HasRingHomProperty.appLE @Perfect i ‹_› ⟨V, hV⟩ ⟨i ⁻¹ᵁ V, hV.preimage i⟩ le_rfl
-  rw [Scheme.Hom.appLE_eq_app] at hperfect
+    AlgebraicGeometry.HasRingHomProperty.appLE @Perfect i ‹_› ⟨V, hV⟩ ⟨i ⁻¹ᵁ V, hV.preimage i⟩ le_rfl
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at hperfect
   let : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V) := (i.app V).hom.toAlgebra
   exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution _).mpr
     (exists_finite_projective_resolution_of_surjective_of_perfect (i.app V).hom
@@ -164,7 +166,7 @@ theorem isPerfectModule_sections_of_perfect_isClosedImmersion {Z X : Scheme.{u}}
 
 /-- A finite free module sheaf on a ringed space is the coproduct of copies of the structure
 sheaf indexed by a universe-lifted finite type. -/
-private def finiteFreeIsoFree (X : RingedSpace.{u, u}) (n : ℕ) :
+private def finiteFreeIsoFree (X : AlgebraicGeometry.RingedSpace.{u, u}) (n : ℕ) :
     StrictlyPerfect.finiteFree X n ≅
       SheafOfModules.free (R := StrictlyPerfect.structureSheafOfRings X)
         (ULift.{u} (Fin n)) := by
@@ -182,19 +184,19 @@ private def finiteFreeIsoFree (X : RingedSpace.{u, u}) (n : ℕ) :
 The inverse image is a left adjoint, hence preserves the finite coproducts and the retracts
 witnessing that a module is a direct summand of a finite free one. -/
 private theorem isStrictlyPerfect_pullback_of_iso
-    {A B : Scheme.{u}} (e : A ≅ B)
+    {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B)
     (P : CochainComplex (OXMod.{u, u} B.toRingedSpace) ℤ)
     (hP : IsStrictlyPerfect P) :
-    IsStrictlyPerfect (((Scheme.Modules.pullback e.hom).mapHomologicalComplex
+    IsStrictlyPerfect (((AlgebraicGeometry.Scheme.Modules.pullback e.hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P) := by
-  let F := Scheme.Modules.pullback e.hom
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction e.hom
+  let F := AlgebraicGeometry.Scheme.Modules.pullback e.hom
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction e.hom
   let : F.Additive := by infer_instance
   let : F.IsLeftAdjoint := adj.isLeftAdjoint
   let eUnit : F.obj (SheafOfModules.unit B.ringCatSheaf) ≅
       SheafOfModules.unit A.ringCatSheaf :=
-    (Scheme.Modules.restrictFunctorIsoPullback e.hom).symm.app _ ≪≫
-      Scheme.Modules.restrictUnitIso e.hom
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.hom).symm.app _ ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictUnitIso e.hom
   refine ⟨?_, ?_⟩
   · exact hP.bounded.subset fun i hi hzero => hi (F.map_isZero hzero)
   · intro i
@@ -229,15 +231,15 @@ perfect complex representing the module placed in degree zero. -/
 private theorem exists_isStrictlyPerfect_tilde_model
     {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     (hM : StacksDraft.Perfect.IsPerfectModule (R := R) M) :
-    ∃ P : CochainComplex (OXMod.{u, u} (Spec R).toRingedSpace) ℤ,
+    ∃ P : CochainComplex (OXMod.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace) ℤ,
       IsStrictlyPerfect P ∧ Nonempty (DerivedCategory.Q.obj P ≅
         (DerivedCategory.singleFunctor
-          (OXMod.{u, u} (Spec R).toRingedSpace) 0).obj
+          (OXMod.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace) 0).obj
             ((AlgebraicGeometry.tilde.functor R).obj M)) := by
   change StacksDraft.Perfect.IsPerfect
     ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) at hM
   obtain ⟨P, a, b, hGE, hLE, hfinite, hprojective, ⟨e⟩⟩ := hM
-  let F : ModuleCat.{u} R ⥤ OXMod.{u, u} ((Spec R).toRingedSpace) :=
+  let F : ModuleCat.{u} R ⥤ OXMod.{u, u} ((AlgebraicGeometry.Spec R).toRingedSpace) :=
     AlgebraicGeometry.tilde.functor R
   let : P.IsStrictlyGE a := hGE
   let : P.IsStrictlyLE b := hLE
@@ -269,30 +271,30 @@ private theorem exists_isStrictlyPerfect_tilde_model
 /-- **Restriction of modules along an open immersion preserves finite limits.** The underlying
 presheaf of the restriction is the restriction of the underlying presheaf, and restricting a
 presheaf along a functor on opens is computed sectionwise. -/
-private lemma preservesFiniteLimits_restrictFunctor {A B : Scheme.{u}}
-    (f : A ⟶ B) [IsOpenImmersion f] :
-    PreservesFiniteLimits (Scheme.Modules.restrictFunctor f) := by
-  have : PreservesLimitsOfSize.{0, 0} (Scheme.Modules.toPresheaf B) :=
+private lemma preservesFiniteLimits_restrictFunctor {A B : AlgebraicGeometry.Scheme.{u}}
+    (f : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion f] :
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) := by
+  have : PreservesLimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.toPresheaf B) :=
     preservesLimitsOfSize_shrink _
-  have : PreservesFiniteLimits (Scheme.Modules.toPresheaf B) := inferInstance
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.toPresheaf B) := inferInstance
   have : PreservesFiniteLimits
       ((Functor.whiskeringLeft _ _ Ab.{u}).obj f.opensFunctor.op) := inferInstance
-  have e : Scheme.Modules.restrictFunctor f ⋙ Scheme.Modules.toPresheaf A ≅
-      Scheme.Modules.toPresheaf B ⋙
+  have e : AlgebraicGeometry.Scheme.Modules.restrictFunctor f ⋙ AlgebraicGeometry.Scheme.Modules.toPresheaf A ≅
+      AlgebraicGeometry.Scheme.Modules.toPresheaf B ⋙
         (Functor.whiskeringLeft _ _ _).obj f.opensFunctor.op := Iso.refl _
   have : PreservesFiniteLimits
-      (Scheme.Modules.restrictFunctor f ⋙ Scheme.Modules.toPresheaf A) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor f ⋙ AlgebraicGeometry.Scheme.Modules.toPresheaf A) :=
     preservesFiniteLimits_of_natIso e.symm
-  exact preservesFiniteLimits_of_reflects_of_preserves _ (Scheme.Modules.toPresheaf A)
+  exact preservesFiniteLimits_of_reflects_of_preserves _ (AlgebraicGeometry.Scheme.Modules.toPresheaf A)
 
 /-- The direct image of the structure sheaf along an isomorphism of schemes is the structure
 sheaf: the canonical map is an isomorphism because it is one on sections. -/
 private def pushforwardUnitIsoOfIso
-    {A B : Scheme.{u}} (e : A ≅ B) :
-      (Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit A.ringCatSheaf) ≅
+    {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) :
+      (AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit A.ringCatSheaf) ≅
       SheafOfModules.unit B.ringCatSheaf := by
   let p := SheafOfModules.unitToPushforwardObjUnit e.hom.toRingCatSheafHom
-  have hp : IsIso p := Scheme.Modules.Hom.isIso_iff_isIso_app.2 fun U => by
+  have hp : IsIso p := AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.2 fun U => by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact (ConcreteCategory.isIso_iff_bijective (e.hom.app U)).mp inferInstance
   exact (asIso p).symm
@@ -302,98 +304,98 @@ Presenting both schemes as spectra compatibly with a ring map `φ`, the direct i
 becomes the inverse image along `B ≅ Spec R` of the module associated to the target ring viewed
 as a module over the source ring. -/
 private def pushforwardUnitIsoTilde
-    {A B : Scheme.{u}} {R S : CommRingCat.{u}} (f : A ⟶ B)
-    (eA : A ≅ Spec S) (eB : B ≅ Spec R) (φ : R ⟶ S)
-    (hc : eA.hom ≫ Spec.map φ = f ≫ eB.hom) :
+    {A B : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}} (f : A ⟶ B)
+    (eA : A ≅ AlgebraicGeometry.Spec S) (eB : B ≅ AlgebraicGeometry.Spec R) (φ : R ⟶ S)
+    (hc : eA.hom ≫ AlgebraicGeometry.Spec.map φ = f ≫ eB.hom) :
     letI : Algebra R S := φ.hom.toAlgebra
-    (Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf) ≅
-      (Scheme.Modules.pullback eB.hom).obj
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback eB.hom).obj
         ((AlgebraicGeometry.tilde.functor R).obj (ModuleCat.of R S)) := by
   letI : Algebra R S := φ.hom.toAlgebra
   let F := AlgebraicGeometry.tilde.functor R
   let eMod : (ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S) ≅
       ModuleCat.of R S := eqToIso rfl
-  let k := Spec.map φ
-  let ePush : (Scheme.Modules.pushforward eB.hom).obj
-      ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)) ≅
-      (Scheme.Modules.pushforward k).obj (SheafOfModules.unit (Spec S).ringCatSheaf) :=
-    (Scheme.Modules.pushforwardComp f eB.hom).app _ ≪≫
-      (Scheme.Modules.pushforwardCongr hc.symm).app _ ≪≫
-      (Scheme.Modules.pushforwardComp eA.hom k).app _ ≪≫
-      (Scheme.Modules.pushforward k).mapIso (pushforwardUnitIsoOfIso eA)
-  let eTilde : (Scheme.Modules.pushforward k).obj
-      (SheafOfModules.unit (Spec S).ringCatSheaf) ≅ F.obj (ModuleCat.of R S) :=
-    (Scheme.Modules.pushforward k).mapIso
+  let k := AlgebraicGeometry.Spec.map φ
+  let ePush : (AlgebraicGeometry.Scheme.Modules.pushforward eB.hom).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).obj (SheafOfModules.unit (AlgebraicGeometry.Spec S).ringCatSheaf) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp f eB.hom).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hc.symm).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp eA.hom k).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).mapIso (pushforwardUnitIsoOfIso eA)
+  let eTilde : (AlgebraicGeometry.Scheme.Modules.pushforward k).obj
+      (SheafOfModules.unit (AlgebraicGeometry.Spec S).ringCatSheaf) ≅ F.obj (ModuleCat.of R S) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward k).mapIso
         (AlgebraicGeometry.tildeSelf (R := S)).symm ≪≫
       (AlgebraicGeometry.pushforwardTildeIso R S φ).app (ModuleCat.of S S) ≪≫
       F.mapIso eMod
-  let Mloc := (Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)
-  let ePull : Mloc ≅ (Scheme.Modules.pullback eB.hom).obj
-      ((Scheme.Modules.pushforward eB.hom).obj Mloc) :=
-    ((Scheme.Modules.restrictFunctorAdjCounitIso eB.hom).app Mloc).symm ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback eB.hom).app
-        ((Scheme.Modules.pushforward eB.hom).obj Mloc)
-  exact ePull ≪≫ (Scheme.Modules.pullback eB.hom).mapIso (ePush ≪≫ eTilde)
+  let Mloc := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)
+  let ePull : Mloc ≅ (AlgebraicGeometry.Scheme.Modules.pullback eB.hom).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward eB.hom).obj Mloc) :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso eB.hom).app Mloc).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback eB.hom).app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward eB.hom).obj Mloc)
+  exact ePull ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback eB.hom).mapIso (ePush ≪≫ eTilde)
 
 /-- **The restriction of `i_*𝒪_Z` to an affine open is a tilde.** Restriction commutes with the
 direct image, the restriction of `𝒪_Z` is the structure sheaf of the open subscheme, and the
 morphism of open subschemes induced by `i` is a morphism of affine schemes presented by the map
 on sections. -/
-private def restrictPushforwardUnitIsoTilde {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (V : X.Opens) (hV : IsAffineOpen V) :
+private def restrictPushforwardUnitIsoTilde {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V) := (i.app V).hom.toAlgebra
     (restrictModules X.toRingedSpace V).obj
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) ≅
-      (Scheme.Modules.pullback hV.isoSpec.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback hV.isoSpec.hom).obj
         ((AlgebraicGeometry.tilde.functor Γ(X, V)).obj
           (ModuleCat.of Γ(X, V) Γ(Z, i ⁻¹ᵁ V))) := by
-  have hW : IsAffineOpen (i ⁻¹ᵁ V) := hV.preimage i
-  letI : IsAffine V.toScheme := hV
-  letI : IsAffine (i ⁻¹ᵁ V).toScheme := hW
+  have hW : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ V) := hV.preimage i
+  letI : AlgebraicGeometry.IsAffine V.toScheme := hV
+  letI : AlgebraicGeometry.IsAffine (i ⁻¹ᵁ V).toScheme := hW
   letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V) := (i.app V).hom.toAlgebra
   exact (Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X V).app _ ≪≫
     (Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i V).app _ ≪≫
-    (Scheme.Modules.pushforward (i ∣_ V)).mapIso
-      (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ V)).mapIso
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι) ≪≫
     pushforwardUnitIsoTilde (i ∣_ V) hW.isoSpec hV.isoSpec (i.app V)
-      (Scheme.Opens.toSpecΓ_naturality i V)
+      (AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality i V)
 
 /-! ### The theorem -/
 
 /-- **Stacks 0G2E.** If `i : Z ⟶ X` is a perfect closed immersion of schemes then `i_*𝒪_Z` is a
 perfect `𝒪_X`-module, that is, a perfect object of the derived category of `𝒪_X`-modules. -/
 @[stacks 0G2E]
-theorem isPerfect_pushforward_structureSheaf {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Perfect i]
+theorem isPerfect_pushforward_structureSheaf {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [Perfect i]
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
     RingedSpace.IsPerfect
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) := by
   classical
   let E : OXMod.{u, u} X.toRingedSpace :=
-    (Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)
   let K := (DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj E
   let F : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ :=
     (CochainComplex.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj E
   refine RingedSpace.isPerfect_of_strictlyPerfect_local_models X.toRingedSpace K
-    ⟨F, ⟨Iso.refl _⟩, X.affineOpens, (fun W => (W : X.Opens)), iSup_affineOpens_eq_top X, ?_⟩
+    ⟨F, ⟨Iso.refl _⟩, X.affineOpens, (fun W => (W : X.Opens)), AlgebraicGeometry.iSup_affineOpens_eq_top X, ?_⟩
   rintro ⟨V, hV⟩
-  let : IsAffine V.toScheme := hV
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
   let R := Γ(X, V)
   let : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V) := (i.app V).hom.toAlgebra
   let M : ModuleCat.{u} R := ModuleCat.of Γ(X, V) Γ(Z, i ⁻¹ᵁ V)
   obtain ⟨P₀, hP₀, ⟨e₀⟩⟩ := exists_isStrictlyPerfect_tilde_model M
     (isPerfectModule_sections_of_perfect_isClosedImmersion i V hV)
   let eV := hV.isoSpec
-  let H := Scheme.Modules.pullback eV.hom
+  let H := AlgebraicGeometry.Scheme.Modules.pullback eV.hom
   let : H.Additive := by infer_instance
-  let : H.IsLeftAdjoint := (Scheme.Modules.pullbackPushforwardAdjunction eV.hom).isLeftAdjoint
+  let : H.IsLeftAdjoint := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction eV.hom).isLeftAdjoint
   let : PreservesFiniteColimits H := ⟨fun _ _ _ => inferInstance⟩
-  let : PreservesFiniteLimits (Scheme.Modules.restrictFunctor eV.hom) :=
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor eV.hom) :=
     preservesFiniteLimits_restrictFunctor eV.hom
   let : PreservesFiniteLimits H := preservesFiniteLimits_of_natIso
-    (F := Scheme.Modules.restrictFunctor eV.hom) (G := H)
-    (Scheme.Modules.restrictFunctorIsoPullback eV.hom)
+    (F := AlgebraicGeometry.Scheme.Modules.restrictFunctor eV.hom) (G := H)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback eV.hom)
   let G := restrictModules X.toRingedSpace V
   let P : CochainComplex (OXMod.{u, u} (X.toRingedSpace.restrict V.isOpenEmbedding)) ℤ :=
     (H.mapHomologicalComplex (ComplexShape.up ℤ)).obj P₀
@@ -411,3 +413,4 @@ theorem isPerfect_pushforward_structureSheaf {Z X : Scheme.{u}} (i : Z ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

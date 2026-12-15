@@ -51,7 +51,7 @@ variable (A : Type u) [CommRing A] [IsNoetherianRing A] (f₁ f₂ : A)
 @[ega "II 2.7.1" "locally Noetherian"]
 theorem isLocallyNoetherian_proj_modificationGrading :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    IsLocallyNoetherian (Proj (modificationGrading A f₁ f₂)) :=
+    IsLocallyNoetherian (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)) :=
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion
     (Stacks.GradedRegrading.projIso (coe_modificationSubmoduleGrading A f₁ f₂)).inv
@@ -60,7 +60,7 @@ theorem isLocallyNoetherian_proj_modificationGrading :
 Noetherian. -/
 @[ega "II 2.7.1" "locally Noetherian"]
 theorem isLocallyNoetherian_proj_exceptionalGrading :
-    IsLocallyNoetherian (Proj (exceptionalGrading A f₁ f₂)) :=
+    IsLocallyNoetherian (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)) :=
   Stacks.AlgebraicGeometry.Proj.isLocallyNoetherian_proj (exceptionalGrading A f₁ f₂)
 
 /-- A morphism of finite locally free modules on the modification whose restriction to the

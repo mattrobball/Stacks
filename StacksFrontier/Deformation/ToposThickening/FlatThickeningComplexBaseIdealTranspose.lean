@@ -19,8 +19,9 @@ The transpose along `(f')^* ⊣ (f')_*` of the reduction `(f')^*𝒥 ⟶ i_*f^*�
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -339,3 +340,4 @@ theorem unit_comp_map_comp_basePullbackIdealIsoIdeal_comp_incl (hf' : f'.IsFlat)
 end IdealIdentification
 
 end Deformation.ToposThickening
+end Stacks

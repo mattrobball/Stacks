@@ -61,7 +61,7 @@ variable (k : Type u) [Field k] {X Y Z : Scheme.{u}}
 has delta-dimension `n`, read in any equal integer degree. -/
 theorem deltaDimension_irreducibleComponent_of_relativeDimension_eq {T : Scheme.{u}}
     (q : T ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType q] {n : ℕ}
-    (hq : RelativeDimension q n) {m : ℤ} (hm : (n : ℤ) = m) (V : irreducibleComponents T) :
+    (hq : AlgebraicGeometry.RelativeDimension q n) {m : ℤ} (hm : (n : ℤ) = m) (V : irreducibleComponents T) :
     deltaDimension (fieldChowSituation k) q
       ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = m :=
   hm ▸ deltaDimension_irreducibleComponent_of_relativeDimension k q n hq V
@@ -72,8 +72,8 @@ constant dimensions `e - r` and `f - s`. Let `F` be smooth over `k` of constant 
 `f - (r + s)`, let `j : F ⟶ X × Z` be a closed immersion and let `φ : A ×_Y B ≅ F` be an
 isomorphism carrying the map `A ×_Y B ⟶ X × Z` to `j`. Then, for the canonical family of diagonal
 classes, `[B] ∘ [A] = [F]` in `CH_{f-(r+s)}(X × Z)`. -/
-theorem compositionInt_smoothTransversal [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ) {A B F : Scheme.{u}}
+theorem compositionInt_smoothTransversal [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) {A B F : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a]
     (b : B ⟶ Limits.pullback sY sZ) [IsClosedImmersion b]
     (j : F ⟶ Limits.pullback sX sZ) [IsClosedImmersion j]
@@ -82,8 +82,8 @@ theorem compositionInt_smoothTransversal [IsProper sY] {d e f : ℕ} (hX : Relat
     {qF : F ⟶ (fieldChowSituation k).S} [Smooth qA] [Smooth qB] [Smooth qF]
     (hqA : a ≫ prodBase sX sY = qA) (hqB : b ≫ prodBase sY sZ = qB)
     (hqF : j ≫ prodBase sX sZ = qF)
-    {nA nB nF : ℕ} (hA : RelativeDimension qA nA) (hB : RelativeDimension qB nB)
-    (hF : RelativeDimension qF nF)
+    {nA nB nF : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA) (hB : AlgebraicGeometry.RelativeDimension qB nB)
+    (hF : AlgebraicGeometry.RelativeDimension qF nF)
     (hnA : (nA : ℤ) = e - r) (hnB : (nB : ℤ) = f - s) (hnF : (nF : ℤ) = f - (r + s)) :
     compositionInt k sX sY sZ (canonicalDiagonalClassFamily k) hX hY hZ r s
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -117,13 +117,13 @@ attribute [local instance] isClosedImmersion_graphMorphism
 and a smooth closed subscheme `b : B ⟶ Y × Z` of constant dimension `f - s`, if
 `(f × 1) ∘ b : B ⟶ X × Z` is a closed immersion then `[B] ∘ [Γ_f] = [(f × 1)(B)]`: the fibre
 product `Γ_f ×_Y B` is `B` itself, the graph being a section of the second projection. -/
-theorem compositionInt_graph_left [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (s : ℤ) (g : Y ⟶ X)
+theorem compositionInt_graph_left [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (s : ℤ) (g : Y ⟶ X)
     (hg : g ≫ sX = sY) {B : Scheme.{u}} (b : B ⟶ Limits.pullback sY sZ) [IsClosedImmersion b]
     [IsClosedImmersion (b ≫ pullback.map sY sZ sX sZ g (𝟙 Z) (𝟙 _) (by simpa using hg.symm)
       (by simp))]
     {qB : B ⟶ (fieldChowSituation k).S} [Smooth qB] (hqB : b ≫ prodBase sY sZ = qB) {nB : ℕ}
-    (hB : RelativeDimension qB nB) (hnB : (nB : ℤ) = f - s) :
+    (hB : AlgebraicGeometry.RelativeDimension qB nB) (hnB : (nB : ℤ) = f - s) :
     compositionInt k sX sY sZ (canonicalDiagonalClassFamily k) hX hY hZ 0 s
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
           (prodBase sX sY) (graphMorphism sX sY g hg) ((e : ℤ) - 0)))
@@ -159,10 +159,10 @@ theorem compositionInt_graph_left [IsProper sY] {d e f : ℕ} (hX : RelativeDime
 `[Γ_g] ∘ [A] = [(1 × g⁻¹)(A)]`: the fibre product `A ×_Y Γ_g` is `A`, because `Γ_g ⟶ Y` is the
 isomorphism `g`. -/
 theorem compositionInt_graph_right_of_isIso [IsProper sY] {d e f : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
     (r : ℤ) (g : Z ⟶ Y) [IsIso g] (hg : g ≫ sY = sZ) {A : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a] {qA : A ⟶ (fieldChowSituation k).S}
-    [Smooth qA] (hqA : a ≫ prodBase sX sY = qA) {nA : ℕ} (hA : RelativeDimension qA nA)
+    [Smooth qA] (hqA : a ≫ prodBase sX sY = qA) {nA : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA)
     (hnA : (nA : ℤ) = e - r)
     (hnA' : (nA : ℤ) = f - r) :
     compositionInt k sX sY sZ (canonicalDiagonalClassFamily k) hX hY hZ r 0

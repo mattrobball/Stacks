@@ -27,13 +27,15 @@ commutative-algebra statement that a regular local ring is Gorenstein.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0DWG.** Every regular scheme is Gorenstein. -/
 @[stacks 0DWG]
-public theorem isGorenstein_of_isRegular (X : Scheme.{u}) (hX : IsRegular X) :
+public theorem isGorenstein_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X) :
     IsGorenstein X := by
   obtain ⟨hN, hreg⟩ := ((isRegular_tfae X).out 1 2).mp hX
   refine { toIsLocallyNoetherian := hN, isGorensteinLocalRing := fun x => ?_ }
@@ -41,3 +43,4 @@ public theorem isGorenstein_of_isRegular (X : Scheme.{u}) (hX : IsRegular X) :
   exact Dualizing.IsRegularLocalRing.isGorensteinLocalRing _
 
 end AlgebraicGeometry
+end Stacks

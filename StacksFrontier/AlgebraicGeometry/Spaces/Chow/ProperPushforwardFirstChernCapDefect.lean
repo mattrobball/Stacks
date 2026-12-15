@@ -55,13 +55,15 @@ inside `|W'|`.
 * [Stacks Project, Tag 0EQT](https://stacks.math.columbia.edu/tag/0EQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -294,3 +296,4 @@ end Defect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

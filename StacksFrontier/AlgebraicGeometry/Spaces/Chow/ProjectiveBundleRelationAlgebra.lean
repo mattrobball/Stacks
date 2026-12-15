@@ -56,6 +56,7 @@ Chow groups of propositionally equal degrees is needed except at one place, `câ‚
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space.ProjectiveBundleRelation
@@ -331,3 +332,4 @@ theorem exists_relationSum_eq_zero (r : â„•)
 end AlgebraicGeometry.Space.ProjectiveBundleRelation
 
 end
+end Stacks

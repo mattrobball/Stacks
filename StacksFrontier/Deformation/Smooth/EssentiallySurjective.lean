@@ -47,12 +47,13 @@ morphisms, so the levelwise lift produced by smoothness is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Essential surjectivity of a smooth morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -94,7 +95,7 @@ public theorem essSurj_of_isSmooth_of_fiber_essSurj
   have hy₀ : 𝓖.p.obj y₀ = residueFieldObject Λ k :=
     congrArg Opposite.unop (IsHomLift.domain_eq (p := 𝓖.p.op) q.op pushop)
   let push : y ⟶ y₀ := Opposite.unop pushop
-  have hpush : 𝓖.p.IsHomLift q push := isHomLift_unop 𝓖.p q.op pushop (inst := hpushop)
+  have hpush : 𝓖.p.IsHomLift q push := CategoryTheory.isHomLift_unop 𝓖.p q.op pushop (inst := hpushop)
   let y₀K : Functor.Fiber 𝓖.p (residueFieldObject Λ k) := ⟨y₀, hy₀⟩
   obtain ⟨x₀, ⟨i⟩⟩ := h₀.mem_essImage y₀K
   obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ q hq_surjective y x₀.val
@@ -104,12 +105,12 @@ public theorem essSurj_of_isSmooth_of_fiber_essSurj
         (residueFieldObject Λ k) i.inv.val)
   have hx : 𝓕.p.obj x = A := IsHomLift.domain_eq (p := 𝓕.p) q h
   let : IsGroupoid (Functor.Fiber 𝓖.p.op (Opposite.op A)) :=
-    Functor.IsFiberedInGroupoids.fiber_isGroupoid h𝓖 (Opposite.op A)
+    CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid h𝓖 (Opposite.op A)
   let yAop : Functor.Fiber 𝓖.p.op (Opposite.op A) := ⟨Opposite.op y, rfl⟩
   let φxAop : Functor.Fiber 𝓖.p.op (Opposite.op A) :=
     ⟨Opposite.op (φ.obj x), congrArg Opposite.op (by rw [φ.w_obj, hx])⟩
   have haop : 𝓖.p.op.IsHomLift (𝟙 (Opposite.op A)) a.op := by
-    simpa using isHomLift_op 𝓖.p (𝟙 A) a (inst := ha)
+    simpa using CategoryTheory.isHomLift_op 𝓖.p (𝟙 A) a (inst := ha)
   let aAop : yAop ⟶ φxAop := ⟨a.op, haop⟩
   let : IsIso aAop := inferInstance
   let iop : Opposite.op y ≅ Opposite.op (φ.obj x) :=
@@ -121,7 +122,7 @@ end
 /-! ### Essential surjectivity after completion -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF uG vG
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -131,15 +132,15 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 of the groupoid fiber over `A`. -/
 noncomputable def iso_of_vertical
     {C D : Type*} [Category C] [Category D] (q : C ⥤ D)
-    (hq : q.op.IsFiberedInGroupoids) {A : D} {x y : C}
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q.op)) {A : D} {x y : C}
     (f : x ⟶ y) (hx : q.obj x = A) (hy : q.obj y = A)
     (hf : q.IsHomLift (𝟙 A) f) : x ≅ y := by
   letI : IsGroupoid (Functor.Fiber q.op (Opposite.op A)) :=
-    Functor.IsFiberedInGroupoids.fiber_isGroupoid hq (Opposite.op A)
+    CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid hq (Opposite.op A)
   let x' : Functor.Fiber q.op (Opposite.op A) := ⟨Opposite.op x, congrArg Opposite.op hx⟩
   let y' : Functor.Fiber q.op (Opposite.op A) := ⟨Opposite.op y, congrArg Opposite.op hy⟩
   have hf' : q.op.IsHomLift (𝟙 (Opposite.op A)) f.op := by
-    simpa using (isHomLift_op q (𝟙 A) f (inst := hf))
+    simpa using (CategoryTheory.isHomLift_op q (𝟙 A) f (inst := hf))
   let f' : y' ⟶ x' := ⟨f.op, hf'⟩
   let i : Opposite.op y ≅ Opposite.op x :=
     (Functor.Fiber.fiberInclusion (p := q.op) (S := Opposite.op A)).mapIso (asIso f')
@@ -256,7 +257,7 @@ private lemma completionLiftState_zero
   have hy₀ : q₀.obj y₀ = K :=
     congrArg Opposite.unop (IsHomLift.domain_eq (p := q₀.op) r.op pushop)
   let push : η.level 0 ⟶ y₀ := Opposite.unop pushop
-  have hpush : q₀.IsHomLift r push := isHomLift_unop q₀ r.op pushop (inst := hpushop')
+  have hpush : q₀.IsHomLift r push := CategoryTheory.isHomLift_unop q₀ r.op pushop (inst := hpushop')
   let y₀K : Functor.Fiber (BasedCategory.ofFunctor q).p K := ⟨y₀, hy₀⟩
   obtain ⟨x₀, ⟨i⟩⟩ := h₀.mem_essImage y₀K
   let g : η.level 0 ⟶ φ.obj x₀.val := push ≫ i.inv.val
@@ -357,3 +358,4 @@ public theorem completionMap_essSurj_of_isSmooth_of_fiber_essSurj
 end
 
 end Deformation
+end Stacks

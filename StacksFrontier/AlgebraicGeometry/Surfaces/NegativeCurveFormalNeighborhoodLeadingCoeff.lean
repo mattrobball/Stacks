@@ -35,15 +35,17 @@ domain, the associated graded ring of `A` has no zero divisors, and so neither h
   `A` is a domain.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens) (t : Γ(X, V.val))
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens) (t : Γ(X, V.val))
 
 /-! ### Restriction to a chart at different levels -/
 
@@ -163,7 +165,7 @@ public theorem chartLeadingCoeff_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X
 
 /-- **The leading coefficient detects the filtration**: when `C` is integral and meets `V`, an
 element of `Fₘ` has leading coefficient `0` in degree `m` exactly when it lies in `Fₘ₊₁`. -/
-public theorem chartLeadingCoeff_eq_zero_iff [IsEffectiveCartierDivisor D] [IsIntegral D.subscheme]
+public theorem chartLeadingCoeff_eq_zero_iff [IsEffectiveCartierDivisor D] [AlgebraicGeometry.IsIntegral D.subscheme]
     (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
     (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val)) {m : ℕ} {a : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) :
@@ -189,7 +191,7 @@ public theorem chartLeadingCoeff_eq_zero_iff [IsEffectiveCartierDivisor D] [IsIn
 
 /-- When `C` is integral and meets `V`, the ring `B / D(V) = Γ(C ∩ V, 𝒪)` of leading coefficients
 is a domain. -/
-public theorem isDomain_quotient_ideal [IsIntegral D.subscheme]
+public theorem isDomain_quotient_ideal [AlgebraicGeometry.IsIntegral D.subscheme]
     (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val)) : IsDomain (Γ(X, V.val) ⧸ D.ideal V) := by
   have e : Γ(X, V.val) ⧸ D.ideal V ≃+* Γ(D.subscheme, D.subschemeι ⁻¹ᵁ V.val) :=
     (Ideal.quotEquivOfEq (D.ker_subschemeι_app V).symm).trans
@@ -223,7 +225,7 @@ public theorem exists_mem_formalNeighborhoodFiltration_notMem_succ {a : formalNe
 divisors**: if `a ∈ Fₘ \ Fₘ₊₁` and `b ∈ Fₙ \ Fₙ₊₁` then `a b ∉ Fₘ₊ₙ₊₁`. The leading coefficient
 over a chart meeting `C` is multiplicative, with values in the domain `Γ(C ∩ V, 𝒪)`. -/
 public theorem mul_notMem_formalNeighborhoodFiltration [IsEffectiveCartierDivisor D]
-    [IsIntegral D.subscheme] {m n : ℕ} {a b : formalNeighborhoodRing D}
+    [AlgebraicGeometry.IsIntegral D.subscheme] {m n : ℕ} {a b : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) (ha' : a ∉ formalNeighborhoodFiltration D (m + 1))
     (hb : b ∈ formalNeighborhoodFiltration D n) (hb' : b ∉ formalNeighborhoodFiltration D (n + 1)) :
     a * b ∉ formalNeighborhoodFiltration D (m + n + 1) := by
@@ -244,7 +246,7 @@ public theorem mul_notMem_formalNeighborhoodFiltration [IsEffectiveCartierDiviso
 is a domain.** In particular this holds for the formal neighbourhood of a geometrically integral
 curve with negative normal bundle. -/
 public theorem isDomain_formalNeighborhoodRing [IsEffectiveCartierDivisor D]
-    [IsIntegral D.subscheme] : IsDomain (formalNeighborhoodRing D) := by
+    [AlgebraicGeometry.IsIntegral D.subscheme] : IsDomain (formalNeighborhoodRing D) := by
   have hF := isCompleteFiltration_formalNeighborhoodFiltration D
   have h1 : (1 : formalNeighborhoodRing D) ∉ formalNeighborhoodFiltration D (0 + 1) := by
     intro h
@@ -270,3 +272,4 @@ public theorem isDomain_formalNeighborhoodRing [IsEffectiveCartierDivisor D]
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

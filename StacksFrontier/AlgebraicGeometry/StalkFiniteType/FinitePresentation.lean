@@ -184,7 +184,7 @@ private theorem finitePresentation_stalk_spec {R : CommRingCat.{u}} (M : (Spec R
     exact q.isQuasicoherent
   have : IsIso M.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M
   let N : ModuleCat.{u} R := (modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
-  have : Module.FinitePresentation R N := (tilde_isFinitePresentation_iff N).mp
+  have : Module.FinitePresentation R N := (AlgebraicGeometry.tilde_isFinitePresentation_iff N).mp
     ((SheafOfModules.isFinitePresentation (Spec R).ringCatSheaf).prop_of_iso
       (asIso M.fromTildeΓ).symm hM)
   have h : Module.FinitePresentation (ToType ((Spec R).presheaf.stalk z))

@@ -44,11 +44,13 @@ off it through the zero endomorphism of the kernel.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
@@ -134,14 +136,14 @@ which is injective on one stalk is a monomorphism after restriction to a neighbo
 point. -/
 @[stacks 01C0]
 public theorem exists_isMono_over_of_stalk_injective {G F : SheafOfModules.{u} R}
-    (φ : G ⟶ F) [G.IsFiniteType] [_root_.SheafOfModules.IsCoherent F] (x : X)
+    (φ : G ⟶ F) [G.IsFiniteType] [Root.SheafOfModules.IsCoherent F] (x : X)
     (hx : Function.Injective
       (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val)))) :
     ∃ U : Opens X, x ∈ U ∧ Mono (φ.over U) := by
   have _hs : Stacks.SheafOfModules.IsCoherent F :=
     Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent
-      (inferInstance : _root_.SheafOfModules.IsCoherent F)
+      (inferInstance : Root.SheafOfModules.IsCoherent F)
   have hK : (kernel φ).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_kernel_of_isCoherent φ
   obtain ⟨W, hxW, hW⟩ :=
@@ -157,3 +159,4 @@ add_to_stacks 01Y3 "part (2)"
   AlgebraicGeometry.exists_isMono_over_of_stalk_injective
 
 end AlgebraicGeometry
+end Stacks

@@ -59,14 +59,14 @@ theorem nsmul_id_single_unitSheaf_eq_zero (ℓ : ℕ) (S : Scheme.{u}) :
     nsmul_id_etaleModules_zmod, CategoryTheory.Functor.map_zero]
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (ℓ : ℕ) [Fact ℓ.Prime] {U S : Scheme.{u}}
-  (f : U ⟶ S) (jf : CompactificationOf (Over.mk f))
+  (f : U ⟶ S) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ 1)
   (ν : etaleModuleInverseImage.{u, 0} (ZMod ℓ) f ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
     derivedLowerShriek.{u, 0} f jf (ZMod ℓ) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
       𝟭 (EtaleModules.{u, 0} (ZMod ℓ) S))
   (d : ℕ) (q : S ⟶ Spec (.of k)) [SmoothOfRelativeDimension d q]
   [TopologicalSpace.NoetherianSpace S] [IrreducibleSpace S] [LocallyOfFiniteType q] [IsSeparated q]
-  [CompactSpace S] (jS : CompactificationOf (Over.mk q))
+  [CompactSpace S] (jS : AlgebraicGeometry.CompactificationOf (Over.mk q))
 
 include hf ν in
 /-- **Duality on `S` for `Rf_! Λ`, for the trace induced by an injective trace on `H^{2d}_c(S)`.**
@@ -83,7 +83,7 @@ theorem isPerfect_lowerShriek_base_of_trace (hV : CohomologicalDimensionInput �
       ((DerivedCategory.Plus.homologyFunctor _ 1).obj
         ((derivedLowerShriek.{u, 0} f jf (ZMod ℓ)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ))))))
-    (t : Ext (unitSheaf (X := jS.space) ℓ)
+    (t : Abelian.Ext (unitSheaf (X := jS.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj (unitSheaf (X := S) ℓ))
         (2 * d) →+ ZMod ℓ) (ht : Function.Injective t) :
     IsPerfect (derivedLowerShriek.{u, 0} q jS (ZMod ℓ) ⋙ preadditiveCoyoneda.obj
@@ -97,12 +97,12 @@ theorem isPerfect_lowerShriek_base_of_trace (hV : CohomologicalDimensionInput �
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ)))
   have : Nonempty S := (‹IrreducibleSpace S›).toNonempty
   have hdim : topologicalKrullDim S ≤ (d : WithBot ℕ∞) :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d q).le
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d q).le
   have := isGE_one_lowerShriek_inverseImage_single ℓ f jf hR0
   have : (DerivedCategory.Plus.ι.obj K).IsLE (1 + 1) :=
     isLE_derivedLowerShriek_inverseImage_single f jf ℓ hf _
   have hO : ∀ F : EtaleModules.{u, 0} (ZMod ℓ) S, ∀ q' : ℕ, 2 * d < q' →
-      Subsingleton (Ext (unitSheaf (X := jS.space) ℓ)
+      Subsingleton (Abelian.Ext (unitSheaf (X := jS.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj F) q') :=
     fun F q' hq' => subsingleton_ext_unitSheaf_of_proper jS.toBase d hdimS _ q' hq'
   obtain ⟨hIH₁, hIH₂⟩ := hIH d le_rfl S q jS hdimS t ht

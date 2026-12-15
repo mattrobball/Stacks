@@ -87,6 +87,7 @@ and topological finite type is invoked.
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalRing
@@ -232,7 +233,7 @@ theorem canonicalMap_facts {B A : Type u} [CommRing B] [TopologicalSpace B]
     (f : B →+* A) (hB : TopologicalRing.IsAdic B)
     (hC : TopologicalRing.IsAdic (CompletionOver f)) (hf : f.Etale) :
     IsNoetherianRing A ∧ Continuous (CompletionOver.canonicalMap f) ∧
-      _root_.RingHom.IsAdic (CompletionOver.canonicalMap f) ∧
+      RingHom.IsAdic (CompletionOver.canonicalMap f) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (CompletionOver.canonicalMap f) ∧
       (CompletionOver.canonicalMap f).Flat := by
   let : Algebra B A := f.toAlgebra
@@ -378,7 +379,7 @@ theorem isNaivelyRigFlat_pi {R : Type*} [CommRing R] [TopologicalSpace R]
     {ι : Type*} [Finite ι] {S : ι → Type*}
     [∀ i, CommRing (S i)] [∀ i, TopologicalSpace (S i)]
     (f : ∀ i, R →+* S i)
-    (hfirst : _root_.RingHom.IsAdic (_root_.RingHom.pi f) ∧
+    (hfirst : RingHom.IsAdic (_root_.RingHom.pi f) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (_root_.RingHom.pi f))
     (hf : ∀ i, IsNaivelyRigFlat (f i)) :
     IsNaivelyRigFlat (_root_.RingHom.pi f) := by
@@ -394,7 +395,7 @@ theorem isNaivelyRigFlat_pi {R : Type*} [CommRing R] [TopologicalSpace R]
     exact localizationAwayPiEquiv_algebraMap S (fun i ↦ f i x) (fun i ↦ f i r) i
   apply (_root_.RingHom.Flat.comp_iff_of_bijective_left (g := e.toRingHom) e.bijective).mp
   rw [he]
-  exact _root_.RingHom.Flat.pi _ (fun i ↦ (hf i).2.2 x hx)
+  exact RingHom.Flat.pi _ (fun i ↦ (hf i).2.2 x hx)
 
 /-- Naive rig-flatness transports along an isomorphism of the targets. -/
 theorem isNaivelyRigFlat_of_ringEquiv {R S T : Type*}
@@ -402,7 +403,7 @@ theorem isNaivelyRigFlat_of_ringEquiv {R S T : Type*}
     [TopologicalSpace R] [TopologicalSpace S] [TopologicalSpace T]
     (f : R →+* S) (g : R →+* T) (e : S ≃+* T)
     (he : e.toRingHom.comp f = g)
-    (hfirst : _root_.RingHom.IsAdic f ∧ TopologicalRing.IsTopologicallyOfFiniteType f)
+    (hfirst : RingHom.IsAdic f ∧ TopologicalRing.IsTopologicallyOfFiniteType f)
     (hg : IsNaivelyRigFlat g) : IsNaivelyRigFlat f := by
   refine ⟨hfirst.1, hfirst.2, fun x hx ↦ ?_⟩
   have hex : e (f x) = g x := DFunLike.congr_fun he x
@@ -699,7 +700,7 @@ theorem rigFlat_finiteProductPreserves :
   refine ⟨hfirst.1, hfirst.2, ?_⟩
   intro I hI hImap r
   have hlocal := fun i ↦ (hflat i).2.2 I hI
-    (_root_.RingHom.isAdic_map_of_isAdic (f i) (hflat i).1 hI) r
+    (RingHom.isAdic_map_of_isAdic (f i) (hflat i).1 hI) r
   obtain ⟨e, he⟩ := exists_completedAway_pi_equiv A f I r
   let R := Localization.Away r
   let J := I.map (algebraMap B R)
@@ -736,7 +737,7 @@ theorem rigFlat_finiteProductPreserves :
     exact hmapi i
   have hcont : Continuous e.symm :=
     continuous_symm_pi_of_map_ideal e M Ki rfl (fun _ ↦ rfl) hge
-  have hg : _root_.RingHom.IsAdic g := ⟨K, rfl, by rw [hmap]; rfl⟩
+  have hg : RingHom.IsAdic g := ⟨K, rfl, by rw [hmap]; rfl⟩
   have hgft := isTopologicallyOfFiniteType_of_ringEquiv g (_root_.RingHom.pi gi) e he hcont
     hprod.2
   exact RingHom.isNaivelyRigFlat_of_ringEquiv g (_root_.RingHom.pi gi) e he ⟨hg, hgft⟩
@@ -760,3 +761,4 @@ end Local
 end Rig
 
 end
+end Stacks

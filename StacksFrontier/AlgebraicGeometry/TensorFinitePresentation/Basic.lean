@@ -77,33 +77,33 @@ open AlgebraicGeometry TopologicalSpace Stacks.SheafOfModules.TensorStalkRingedS
 open Stacks.SheafOfModules.TensorProduct
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
-  (F G : _root_.SheafOfModules.{u} (structureSheafRing
+  (F G : _root_.SheafOfModules.{u} (Stacks.structureSheafRing
     X))
   (U : Opens X.carrier)
 
 /-- The inverse of `AlgebraicGeometry.tensorRestrictionIso` is an isomorphism. -/
-instance isIso_tensorRestrictionIso_inv :
-    IsIso (AlgebraicGeometry.tensorRestrictionIso X F G U).inv :=
-  (AlgebraicGeometry.tensorRestrictionIso X F G U).isIso_inv
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_tensorRestrictionIso_inv :
+    IsIso (Stacks.AlgebraicGeometry.tensorRestrictionIso X F G U).inv :=
+  (Stacks.AlgebraicGeometry.tensorRestrictionIso X F G U).isIso_inv
 
 /-- A presentation of `(F ⊗_{𝒪_X} G)|_U` built from presentations of `F|_U` and of `G|_U`, by
 transporting their tensor presentation along `AlgebraicGeometry.tensorRestrictionIso`. -/
-noncomputable def tensorPresentationOver
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOver
     (P : (F.over U).Presentation) (Q : (G.over U).Presentation) :
     (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj (F)).obj
       (G))).over U).Presentation :=
   (tensorPresentation (Stacks.SheafOfModules.TensorOver.OU (X := X) U)
     (Stacks.SheafOfModules.TensorOver.hOU U) P Q).ofIsIso
-      (AlgebraicGeometry.tensorRestrictionIso X F G U).inv
+      (Stacks.AlgebraicGeometry.tensorRestrictionIso X F G U).inv
 
 /-- The presentation `tensorPresentationOver X F G U P Q` is finite when `P` and `Q` are. -/
-theorem tensorPresentationOver_isFinite
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOver_isFinite
     (P : (F.over U).Presentation) (Q : (G.over U).Presentation)
     [hP : P.IsFinite] [hQ : Q.IsFinite] :
-    (tensorPresentationOver X F G U P Q).IsFinite :=
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOver X F G U P Q).IsFinite :=
   @_root_.SheafOfModules.instIsFiniteOfIsIso _ _ _ _ _ _ _ _
-    (AlgebraicGeometry.tensorRestrictionIso X F G U).inv
-    ((AlgebraicGeometry.tensorRestrictionIso X F G U).isIso_inv)
+    (Stacks.AlgebraicGeometry.tensorRestrictionIso X F G U).inv
+    ((Stacks.AlgebraicGeometry.tensorRestrictionIso X F G U).isIso_inv)
     (tensorPresentation (Stacks.SheafOfModules.TensorOver.OU (X := X) U)
       (Stacks.SheafOfModules.TensorOver.hOU U) P Q)
     (tensorPresentation_isFinite (Stacks.SheafOfModules.TensorOver.OU (X := X) U)
@@ -111,27 +111,27 @@ theorem tensorPresentationOver_isFinite
 
 /-- A presentation of `(F ⊗_{𝒪_X} G)|_{U ⊓ V}` built from a presentation of `F|_U` and one of
 `G|_V`: restrict each to the intersection, then tensor. -/
-noncomputable def tensorPresentationOverInf (V : Opens X.carrier)
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOverInf (V : Opens X.carrier)
     (P : (F.over U).Presentation) (Q : (G.over V).Presentation) :
     (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj (F)).obj
       (G))).over (U ⊓ V)).Presentation :=
-  tensorPresentationOver X F G (U ⊓ V)
+  Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOver X F G (U ⊓ V)
     (Stacks.SheafOfModules.LocalKernel.presentationOver (M := F) (homOfLE inf_le_left) P)
     (Stacks.SheafOfModules.LocalKernel.presentationOver (M := G) (homOfLE inf_le_right) Q)
 
 /-- The presentation `tensorPresentationOverInf X F G U V P Q` is finite when `P` and `Q` are. -/
-theorem tensorPresentationOverInf_isFinite (V : Opens X.carrier)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOverInf_isFinite (V : Opens X.carrier)
     (P : (F.over U).Presentation) (Q : (G.over V).Presentation)
     [P.IsFinite] [Q.IsFinite] :
-    (tensorPresentationOverInf X F G U V P Q).IsFinite :=
-  tensorPresentationOver_isFinite X F G (U ⊓ V) _ _
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOverInf X F G U V P Q).IsFinite :=
+  Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOver_isFinite X F G (U ⊓ V) _ _
 
 /-- The tensor product of two finitely presented modules on a ringed space is of finite
 presentation. -/
 @[stacks 01CE "tensor_finite_presentation", instance]
-theorem tensorSheaf_isFinitePresentation (X : AlgebraicGeometry.RingedSpace.{u, u})
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isFinitePresentation (X : AlgebraicGeometry.RingedSpace.{u, u})
     (F G : _root_.SheafOfModules.{u}
-      (structureSheafRing X))
+      (Stacks.structureSheafRing X))
     [_root_.SheafOfModules.IsFinitePresentation.{u, u, u} F]
     [_root_.SheafOfModules.IsFinitePresentation.{u, u, u} G] :
     _root_.SheafOfModules.IsFinitePresentation.{u, u, u}
@@ -165,14 +165,14 @@ theorem tensorSheaf_isFinitePresentation (X : AlgebraicGeometry.RingedSpace.{u, 
       X ij := qF.X ij.1 ⊓ qG.X ij.2
       coversTop := hPair
       presentation := fun ij =>
-        tensorPresentationOverInf X F G (qF.X ij.1) (qG.X ij.2)
+        Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOverInf X F G (qF.X ij.1) (qG.X ij.2)
           (qF.presentation ij.1) (qG.presentation ij.2) }
   have hqT : qT.IsFinitePresentation := by
     constructor
     intro ij
     have := hqF.isFinite_presentation ij.1
     have := hqG.isFinite_presentation ij.2
-    exact tensorPresentationOverInf_isFinite X F G (qF.X ij.1) (qG.X ij.2)
+    exact Stacks.AlgebraicGeometry.SheafOfModules.tensorPresentationOverInf_isFinite X F G (qF.X ij.1) (qG.X ij.2)
       (qF.presentation ij.1) (qG.presentation ij.2)
   constructor
   exact ⟨qT, hqT⟩

@@ -230,7 +230,7 @@ By `Stacks.Algebraization.FormalSectionsII.closure_inter_zeroLocus_subset_of_not
 (3) bounds the depth of `F` below by `2` at every point of `U ∖ V`, which is the hypothesis of
 Hartogs extension for coherent modules, Stacks 0E9I, in the form
 `AlgebraicGeometry.restriction_bijective_of_depth_ge_two`. -/
-theorem isIso_sectionsNearVanishing_map_fromTop [IsNoetherianRing A] [F.IsCoherent]
+theorem isIso_sectionsNearVanishing_map_fromTop [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : DepthTwoOffFormalLocus A I a F) (V : OpensNearVanishing A I a) :
     IsIso ((sectionsNearVanishing A I a F).map (fromTopNearVanishing A I a V)) := by
   refine (ConcreteCategory.isIso_iff_bijective _).2 ?_
@@ -309,7 +309,7 @@ None of the three mentions the global sections `Γ(U, F)`, so none of them is th
 and since they are exactly the hypotheses the library's Stacks 0EG2 already carries, this
 statement adds no assumption of its own beyond conditions (1), (2) and (3). -/
 @[stacks 0EIG "H^0(U,F) = lim H^0(U,F/I^nF); 0EG2 applied, its 3 hypotheses passed through"]
-theorem isIso_globalToFormalSections [IsNoetherianRing A] [F.IsCoherent]
+theorem isIso_globalToFormalSections [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (hIa : I ≤ a) (hcomplete : IsAdicComplete I A)
     (hdualizing : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hdim : AssociatedPointsClosureDimensionBound A I a F)

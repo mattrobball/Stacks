@@ -29,7 +29,7 @@ the derived category can be shown injective without computing it: the comparison
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite DerivedCategory
   AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
 
 namespace Stacks.DeRham.CohomologicalGysin
 

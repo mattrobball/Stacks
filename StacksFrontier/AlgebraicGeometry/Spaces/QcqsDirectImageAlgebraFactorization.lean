@@ -48,15 +48,17 @@ Stacks 081X itself is delivered unconditionally by
 * [Stacks Project, Tag 081X](https://stacks.math.columbia.edu/tag/081X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (E : AffineAlgebraAntiEquivalence B S hS)
 
@@ -121,3 +123,4 @@ theorem qcqsDirectImageFactorizationMap_factorization_unconditional :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

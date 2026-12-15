@@ -48,15 +48,17 @@ with `f` a member of `R`. Then `F` is a sheaf for the fpqc topology.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace IsAlgebraicSpace
@@ -67,14 +69,14 @@ covering presieve of `X` satisfies the glueing condition for `w : W ⟶ X`: any 
 `W` which become equal after composing with `w` restrict `a` to the same section. -/
 theorem map_eq_map_of_compatible_section (hF : IsAlgebraicSpace B S hS F)
     {X W : BigFppfOver B S hS} {R : Presieve X}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
     {x : Presieve.FamilyOfElements F R} {w : W ⟶ X} {a : F.obj (op W)}
     (ha : ∀ ⦃Y Z : BigFppfOver B S hS⦄ (u : Y ⟶ W) (f : Z ⟶ X) (hf : R f) (v : Y ⟶ Z),
       u ≫ w = v ≫ f → F.map u.op a = F.map v.op (x f hf))
     {Z : BigFppfOver B S hS} (p₁ p₂ : Z ⟶ W) (hp : p₁ ≫ w = p₂ ≫ w) :
     F.map p₁.op a = F.map p₂.op a := by
   have hbc : R.pullbackArrows (p₁ ≫ w) ∈
-      Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Z :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Z :=
     Precoverage.pullbackArrows_mem _ hR
   refine (hF.isSeparatedFor_fpqc hbc).ext ?_
   rintro P g ⟨Zf, f, hf⟩
@@ -109,7 +111,7 @@ sections on `R` is, after restriction along a single morphism `w : W ⟶ X` gene
 sieve of the fppf topology, induced by a section over `W`. -/
 theorem isSheafFor_fpqc_of_exists_compatible_section (hF : IsAlgebraicSpace B S hS F)
     {X : BigFppfOver B S hS} {R : Presieve X}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
     (h : ∀ x : Presieve.FamilyOfElements F R, x.Compatible →
       ∃ (W : BigFppfOver B S hS) (w : W ⟶ X),
         Sieve.generate (Presieve.singleton w) ∈ BigFppfOver.topology B S hS X ∧
@@ -133,7 +135,7 @@ restriction along a single morphism generating a covering sieve of the fppf topo
 a section over its source. -/
 theorem isSheaf_fpqc_of_exists_compatible_section (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃X : BigFppfOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
       ∀ x : Presieve.FamilyOfElements F R, x.Compatible →
       ∃ (W : BigFppfOver B S hS) (w : W ⟶ X),
         Sieve.generate (Presieve.singleton w) ∈ BigFppfOver.topology B S hS X ∧
@@ -141,7 +143,7 @@ theorem isSheaf_fpqc_of_exists_compatible_section (hF : IsAlgebraicSpace B S hS 
           ∀ ⦃Y Z : BigFppfOver B S hS⦄ (u : Y ⟶ W) (f : Z ⟶ X) (hf : R f) (v : Y ⟶ Z),
             u ≫ w = v ≫ f → F.map u.op a = F.map v.op (x f hf)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
   isSheaf_fpqc_of_isSheafFor fun {_} R hR =>
     hF.isSheafFor_fpqc_of_exists_compatible_section hR (h R hR)
 
@@ -151,16 +153,16 @@ restriction along a single surjective étale morphism, induced by a section over
 theorem isSheaf_fpqc_of_exists_compatible_section_on_etale_cover
     (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃X : BigFppfOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
       ∀ x : Presieve.FamilyOfElements F R, x.Compatible →
       ∃ (W : BigFppfOver B S hS) (w : W ⟶ X),
-        Surjective ((BigFppfOver.toScheme B S hS).map w) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) ∧
         ∃ a : F.obj (op W),
           ∀ ⦃Y Z : BigFppfOver B S hS⦄ (u : Y ⟶ W) (f : Z ⟶ X) (hf : R f) (v : Y ⟶ Z),
             u ≫ w = v ≫ f → F.map u.op a = F.map v.op (x f hf)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine hF.isSheaf_fpqc_of_exists_compatible_section fun {X} R hR x hx => ?_
   obtain ⟨W, w, hws, hwe, a, ha⟩ := h R hR x hx
   exact ⟨W, w, Space.sieve_generate_singleton_mem_topology_over B S hS w hws hwe, a, ha⟩
@@ -170,12 +172,12 @@ theorem isSheaf_fpqc_of_exists_compatible_section_on_etale_cover
 is a sheaf. -/
 theorem isSheaf_fpqc_of_isSheafFor_refinement (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃X : BigFppfOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
       ∃ R' : Presieve X,
-        R' ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X ∧
+        R' ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X ∧
         Sieve.generate R' ≤ Sieve.generate R ∧ Presieve.IsSheafFor F R') :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine isSheaf_fpqc_of_isSheafFor fun {_} R hR => ?_
   obtain ⟨R', hR', hle, hsheaf⟩ := h R hR
   rw [Presieve.isSheafFor_iff_generate]
@@ -189,3 +191,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

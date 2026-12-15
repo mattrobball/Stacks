@@ -77,15 +77,17 @@ against the fibre of `t` needs the target on the second leg.
 * [Stacks Project, Tag 04T4](https://stacks.math.columbia.edu/tag/04T4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The representation of the algebraic stack of the chart as an algebraic space over `S`. -/
 noncomputable abbrev chartSpace (U : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
@@ -99,7 +101,7 @@ inverse of `AlgebraicGeometry.Stack.equivalenceOverInvMap` at
 `AlgebraicGeometry.Stack.representedChart`, on the nose. -/
 noncomputable def chartHom (V : BigFppfOver B S hS) :
     schemeFibredCategory B S hS V ⟶ fibredCategory B S hS (yoneda.obj V) :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
     ⟨(representedChart B S hS V).hom.functor, (representedChart B S hS V).hom.w⟩
 
 /-- `AlgebraicGeometry.Stack.SelfIntersection.chartHom` followed by the backward 1-morphism of the
@@ -137,13 +139,13 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U V : BigFppfOver B S hS}
   (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom).val.p
-    (presheafOfCategories ((chartSpace V).obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories ((chartSpace V).obj ⋙ typeToCat)).p)
 
 /-- The canonical 2-fibre product square of the cospan `(f, f)` with its two legs exchanged, so
 that the first leg induces the **source** and the second the **target** morphism of the groupoid
 of Stacks 04T4 (4). -/
-noncomputable abbrev relationSquareSwapped : Bicategory.TwoCommSq f.hom f.hom :=
-  (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom).swap
+noncomputable abbrev relationSquareSwapped : CategoryTheory.Bicategory.TwoCommSq f.hom f.hom :=
+  (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom).swap
 
 /-- **The comparison of the algebraic stack of the representing object of the self-intersection
 with the self-intersection itself.** The forward 1-morphism of the representing equivalence of
@@ -183,19 +185,19 @@ theorem isEquivalence_relationChart : (relationChart f eR).hom.toFunctor.IsEquiv
 The algebraic stack of the object `V` representing `ℛ = U ×_𝒳 U`, with the two legs obtained from
 the projections of the swapped canonical 2-fibre product square by precomposition with
 `AlgebraicGeometry.Stack.SelfIntersection.relationChart`. -/
-noncomputable abbrev relationSquareRepresented : Bicategory.TwoCommSq f.hom f.hom :=
+noncomputable abbrev relationSquareRepresented : CategoryTheory.Bicategory.TwoCommSq f.hom f.hom :=
   (relationSquareSwapped f).precompose (relationChart f eR)
 
 /-- **The relation square on the represented object is a 2-fibre product (Stacks 003Q).** The
 comparison with the canonical square is an equivalence of underlying categories, and terminality
 transports across it. -/
 noncomputable def isTwoFibreProduct_relationSquareRepresented :
-    Bicategory.IsTwoFibreProduct (relationSquareRepresented f eR) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relationSquareRepresented f eR) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom f.hom))
-    (Bicategory.TwoCommSq.PreHom.ofPrecompose (relationSquareSwapped f) (relationChart f eR))
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose (relationSquareSwapped f) (relationChart f eR))
     (isEquivalence_relationChart f eR)
 
 /-- Precomposing a 1-morphism out of `ℛ` with `relationChart` does not change the induced morphism
@@ -270,19 +272,19 @@ noncomputable def relationSquareLegIsoSnd :
 target of the groupoid of Stacks 04T4 (4).** The apex is the algebraic stack of the representing
 object `V` and the two legs are the 1-morphisms of represented algebraic stacks induced by `s` and
 `t` *on the nose*, which is what a pasting against a fibre product in the site requires. -/
-noncomputable abbrev relationSquarePinned : Bicategory.TwoCommSq f.hom f.hom :=
+noncomputable abbrev relationSquarePinned : CategoryTheory.Bicategory.TwoCommSq f.hom f.hom :=
   (relationSquareSwapped f).precomposeLegs (relationChart f eR)
     (schemeFibredCategoryMap B S hS s) (schemeFibredCategoryMap B S hS t)
     (relationSquareLegIsoFst f eR hs) (relationSquareLegIsoSnd f eR ht)
 
 /-- **The pinned relation square is a 2-fibre product (Stacks 003Q).** -/
 noncomputable def isTwoFibreProduct_relationSquarePinned :
-    Bicategory.IsTwoFibreProduct (relationSquarePinned f eR hs ht) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relationSquarePinned f eR hs ht) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom f.hom))
-    (Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs (relationSquareSwapped f) (relationChart f eR)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs (relationSquareSwapped f) (relationChart f eR)
       (schemeFibredCategoryMap B S hS s) (schemeFibredCategoryMap B S hS t)
       (relationSquareLegIsoFst f eR hs) (relationSquareLegIsoSnd f eR ht))
     (isEquivalence_relationChart f eR)
@@ -296,8 +298,9 @@ end AlgebraicGeometry.Stack.SelfIntersection
 /-! ### The residue field point of a point of a chart -/
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure.ChartGroupoid
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : ChartGroupoid B S hS 𝒳)
   (z : Space.points B S hS (yoneda.obj K.U))
 
@@ -339,7 +342,7 @@ theorem pointClass_residueFieldValuedPoint :
   refine (pointsHomeomorphScheme B S hS K.U).injective ?_
   rw [pointsHomeomorphScheme_pointClass, pointsHomeomorphScheme_representedChartPointMap,
     fieldValuedPointSchemeArrow_residueFieldValuedPoint]
-  exact Scheme.fromSpecResidueField_apply _ _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-- **The residue field point of a point of the object space determines the first leg of the
 chart fibre's inner square.** The 1-morphism of represented algebraic stacks induced by the
@@ -365,8 +368,9 @@ end AlgebraicGeometry.Stack.EtaleLocalStructure.ChartGroupoid
 /-! ### The quotient chart on points, at a given point of the object space -/
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The tautological point map of a represented algebraic stack, read through the forward
 1-morphism of its representing chart.** The point of the category of elements of `h_U` named by a
@@ -413,7 +417,7 @@ theorem pointsMap_chart_representedChartPointMap {𝒳 : AlgebraicStacks.{u, w} 
     {U V : BigFppfOver B S hS} (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom).val.p
-      (presheafOfCategories ((chartSpace V).obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories ((chartSpace V).obj ⋙ typeToCat)).p)
     {s t : V ⟶ U}
     {c' : Deformation.composableArrows (yoneda.obj U) (yoneda.obj V) (yoneda.map s) (yoneda.map t) ⟶
       yoneda.obj V}
@@ -481,8 +485,9 @@ end AlgebraicGeometry.Stack.SelfIntersection
 /-! ### The quotient chart of a surjective chart, with its relation square -/
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The quotient chart of a surjective chart, together with the presentation of its arrow
 scheme as a 2-fibre product.** This is
@@ -520,7 +525,7 @@ field-valued representative has to be compared at that same point. It is
 `AlgebraicGeometry.Stack.SelfIntersection.pointsMap_chart_representedChartPointMap`. -/
 theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicStacks.{u, w} B S hS}
     {U : BigFppfOver B S hS} (g : schemeStack.{u, w} B S hS U ⟶ 𝒴)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hsurj : IsSurjective B S hS g) (hflat : AlgebraicStacks.IsFlat B S hS g)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
     (hlqf : IsLocallyQuasiFinite B S hS g.hom) (hQ : IsQuasiDMOver B S hS 𝒴)
@@ -532,13 +537,13 @@ theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicSta
       (eR : StacksRepresentableCFG.EquivalenceOver
         (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS K.U).val 𝒴.val
           chart.hom.hom).val.p
-        (presheafOfCategories ((SelfIntersection.chartSpace K.V).obj ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories ((SelfIntersection.chartSpace K.V).obj ⋙ typeToCat)).p)
       (γ : schemeFibredCategoryMap B S hS K.s ≫ chart.hom ≅
         schemeFibredCategoryMap B S hS K.t ≫ chart.hom)
-      (_hsq : Bicategory.IsTwoFibreProduct
+      (_hsq : CategoryTheory.Bicategory.IsTwoFibreProduct
         (⟨schemeFibredCategory B S hS K.V, schemeFibredCategoryMap B S hS K.s,
             schemeFibredCategoryMap B S hS K.t, γ⟩ :
-          Bicategory.TwoCommSq chart.hom chart.hom)),
+          CategoryTheory.Bicategory.TwoCommSq chart.hom chart.hom)),
       IsSurjective B S hS chart ∧
       yoneda.map K.s = SelfIntersection.relationSourceMap
           (U := SelfIntersection.chartSpace K.U) (R := SelfIntersection.chartSpace K.V)
@@ -554,10 +559,10 @@ theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicSta
   let Uₛ : AlgebraicSpaces B S hS := SelfIntersection.chartSpace U
   let Rₛ : AlgebraicSpaces B S hS := SelfIntersection.chartSpace V
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p := representedChart B S hS U
+      (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p := representedChart B S hS U
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS U).val 𝒴.val g.hom.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR₀
   have hrep := isRepresentableByAlgebraicSpaces_schemeStack_hom B S hS g
   have hflatP := (hasPropertyOnSomeSmoothDiagram_iff_relative.{u, w, u} B S hS _
     (Space.isSmoothLocalOnSourceAndTarget_flat B S hS) (schemeStack.{u, w} B S hS U).property
@@ -613,16 +618,16 @@ theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicSta
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget t).1 htL
   obtain ⟨lft_s, lqf_s⟩ := (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
     isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite s).1 hsQ
-  have lft_t : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := by
+  have lft_t : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := by
     have := lfp_t
     infer_instance
   have sep_s := (Space.isSeparated_yoneda_map_iff B S hS s).1 hsSep
   have sep_t := (Space.isSeparated_yoneda_map_iff B S hS t).1 htSep
-  have : Flat (Space.representedGroupoidScheme s t c' hG').source.left := flat_s
-  have : Flat (Space.representedGroupoidScheme s t c' hG').target.left := flat_t
-  have : LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').source.left :=
+  have : AlgebraicGeometry.Flat (Space.representedGroupoidScheme s t c' hG').source.left := flat_s
+  have : AlgebraicGeometry.Flat (Space.representedGroupoidScheme s t c' hG').target.left := flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').source.left :=
     lfp_s
-  have : LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').target.left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').target.left :=
     lfp_t
   have alg : IsAlgebraicStack.{u, w} B S hS
       (quotientStack (Space.representedRealization s t c' hG')) :=
@@ -652,9 +657,9 @@ theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicSta
   have hcanEq := isEquivalence_smallQuotientStackLift.{u, w} P.groupoid algP P.canonicalMap
   obtain ⟨hFF⟩ := nonempty_fullyFaithful_smallQuotientStackMap.{u, w} φP alg algP
     (nonempty_fullyFaithful_quotientStackMap B S hS φP hφfull hφfaith)
-  have hFFmap : (CatFiberedInGroupoids.homFunctor
+  have hFFmap : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (smallQuotientStackMap.{u, w} φP alg algP ≫ can).hom).FullyFaithful :=
-    hFF.comp (Functor.FullyFaithful.ofFullyFaithful (CatFiberedInGroupoids.homFunctor can.hom))
+    hFF.comp (Functor.FullyFaithful.ofFullyFaithful (CategoryTheory.CatFiberedInGroupoids.homFunctor can.hom))
   exact ⟨{
       U := U
       V := V
@@ -684,3 +689,4 @@ theorem exists_chartGroupoid_relationSquare_of_isSurjective {𝒴 : AlgebraicSta
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

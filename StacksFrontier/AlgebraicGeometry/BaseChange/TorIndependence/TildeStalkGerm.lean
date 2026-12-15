@@ -79,9 +79,9 @@ Both functors are left adjoints of restriction of scalars along `e`, and the com
 `CategoryTheory.Adjunction.leftAdjointUniq`; the unit on the restriction side is the unit of an
 equivalence, which is the identity on carriers, so
 `CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app` is the statement. -/
-public theorem restrictScalarsIsoExtendScalarsOfRingEquiv_hom_app_apply {T O : Type u}
+public theorem _root_.Stacks.ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv_hom_app_apply {T O : Type u}
     [CommRing T] [CommRing O] (e : T ≃+* O) (N : ModuleCat.{u} T) (n : N) :
-    ((ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv.{u} e).hom.app N).hom n =
+    ((Stacks.ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv.{u} e).hom.app N).hom n =
       (1 : O) ⊗ₜ[T, e.toRingHom] n :=
   congr($(CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u} e.symm).toAdjunction
@@ -89,9 +89,9 @@ public theorem restrictScalarsIsoExtendScalarsOfRingEquiv_hom_app_apply {T O : T
 
 /-- **The transport along an equality of ring homomorphisms, on a unital tensor.** It fixes
 `1 ⊗ m`. -/
-public theorem extendScalarsFunctorCongr_hom_app_one_tmul {R S : Type u} [CommRing R]
+public theorem _root_.Stacks.ModuleCat.extendScalarsFunctorCongr_hom_app_one_tmul {R S : Type u} [CommRing R]
     [CommRing S] {f g : R →+* S} (h : f = g) (M : ModuleCat.{u} R) (m : M) :
-    ((ModuleCat.extendScalarsFunctorCongr.{u} h).hom.app M).hom ((1 : S) ⊗ₜ[R, f] m) =
+    ((Stacks.ModuleCat.extendScalarsFunctorCongr.{u} h).hom.app M).hom ((1 : S) ⊗ₜ[R, f] m) =
       (1 : S) ⊗ₜ[R, g] m := by
   subst h
   rfl
@@ -104,7 +104,7 @@ Every object and morphism is a variable. The concrete composite this is applied 
 spellings of the category of modules on `Spec A` and two spellings of the stalk ring, and a `rw`
 on it is rejected as producing a goal that is not type-correct at the implicit transparency; with
 variables there is nothing to unfold and the chase is five rewrites. -/
-public theorem comp5_id_apply_of_eq {O : Type u} [Ring O] {N₀ N₁ N₂ N₃ N₄ N₅ : ModuleCat.{u} O}
+public theorem _root_.Stacks.ModuleCat.comp5_id_apply_of_eq {O : Type u} [Ring O] {N₀ N₁ N₂ N₃ N₄ N₅ : ModuleCat.{u} O}
     (f₁ : N₀ ⟶ N₁) (f₂ : N₁ ⟶ N₂) (f₃ : N₂ ⟶ N₃) (f₄ : N₃ ⟶ N₄) (f₅ : N₄ ⟶ N₅)
     (z : N₀) (a₁ : N₁) (a₂ : N₂) (a₃ : N₃) (a₄ : N₄) (a₅ : N₅)
     (h₁ : f₁.hom z = a₁) (h₂ : f₂.hom a₁ = a₂) (h₃ : f₃.hom a₂ = a₃)
@@ -118,7 +118,7 @@ end ModuleCat
 
 namespace Stacks.TildeStalk
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (A : CommRingCat.{u}) (y : (Spec A).carrier) (M : ModuleCat.{u} A)
 
@@ -181,40 +181,40 @@ sends the germ at `y` of the global section of `M̃` attached to `m : M` to `1 �
 This is the computation the comparison of Stacks 01HV with the affine pullback isomorphism of
 Stacks 01I9 and the stalk formula of Stacks 0098 rests on: it says that the identification of
 Stacks 01HV is the one normalised against the unit of `AlgebraicGeometry.tilde.adjunction`. -/
-public theorem tildeModulesStalkIso_hom_app_germ_toOpen (m : M) :
-    ((tildeModulesStalkIso A y).hom.app M).hom
+public theorem _root_.Stacks.AlgebraicGeometry.tildeModulesStalkIso_hom_app_germ_toOpen (m : M) :
+    ((Stacks.AlgebraicGeometry.tildeModulesStalkIso A y).hom.app M).hom
         ((TopCat.Presheaf.germ ((tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
           ((tilde.toOpen M ⊤).hom m)) =
-      (1 : ToType ((Spec A).presheaf.stalk y)) ⊗ₜ[A, specGermRingHom A y] m := by
+      (1 : ToType ((Spec A).presheaf.stalk y)) ⊗ₜ[A, Stacks.AlgebraicGeometry.specGermRingHom A y] m := by
   let := Stacks.RingedSpace.structureStalkCommRing (Spec A).toRingedSpace y
-  have hsplit : (tildeModulesStalkIso A y).hom.app M =
-      (restrictScalarsStalkFunctorIso (X := Spec A) y).inv.app ((tilde.functor A).obj M) ≫
+  have hsplit : (Stacks.AlgebraicGeometry.tildeModulesStalkIso A y).hom.app M =
+      (Stacks.AlgebraicGeometry.restrictScalarsStalkFunctorIso (X := Spec A) y).inv.app ((tilde.functor A).obj M) ≫
       𝟙 _ ≫
-      ((ModuleCat.restrictScalars.{u, u, u} (ringCatStalkRingEquiv y).symm.toRingHom).map
+      ((ModuleCat.restrictScalars.{u, u, u} (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv y).symm.toRingHom).map
         ((Stacks.TildeStalk.tildeStalkFunctorIso A y).hom.app M) ≫
-      ((ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv.{u}
-          (ringCatStalkRingEquiv y)).hom.app
+      ((Stacks.ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv.{u}
+          (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv y)).hom.app
         ((Stacks.TildeStalk.tildeStalkBaseChange A y).obj M) ≫
       ((ModuleCat.extendScalarsComp.{u, u} (Stacks.TildeStalk.specStalkRingHom A y)
-        (ringCatStalkRingEquiv y).toRingHom).inv.app M ≫
-      (ModuleCat.extendScalarsFunctorCongr.{u}
-        (ringCatStalkRingEquiv_comp_specStalkRingHom A y)).hom.app M))) := rfl
+        (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv y).toRingHom).inv.app M ≫
+      (Stacks.ModuleCat.extendScalarsFunctorCongr.{u}
+        (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv_comp_specStalkRingHom A y)).hom.app M))) := rfl
   exact Eq.trans
     (congrArg
       (fun u : (tilde.functor A ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec A) y).obj M ⟶
-          (ModuleCat.extendScalars.{u, u, u} (specGermRingHom A y)).obj M =>
+          (ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.specGermRingHom A y)).obj M =>
         u.hom ((TopCat.Presheaf.germ ((tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
           ((tilde.toOpen M ⊤).hom m)))
       hsplit)
-    (ModuleCat.comp5_id_apply_of_eq _ _ _ _ _ _ _ _ _ _ _ rfl
+    (Stacks.ModuleCat.comp5_id_apply_of_eq _ _ _ _ _ _ _ _ _ _ _ rfl
       (Stacks.TildeStalk.tildeStalkFunctorIso_hom_app_germ_toOpen A y M m)
-      (ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv_hom_app_apply _ _ _)
+      (Stacks.ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv_hom_app_apply _ _ _)
       (by
-        have h := MilnorPatching.comp_inv_tmul (Stacks.TildeStalk.specStalkRingHom A y)
-          (ringCatStalkRingEquiv y).toRingHom M 1 1 m
+        have h := Stacks.MilnorPatching.comp_inv_tmul (Stacks.TildeStalk.specStalkRingHom A y)
+          (Stacks.AlgebraicGeometry.ringCatStalkRingEquiv y).toRingHom M 1 1 m
         simp only [map_one, one_mul] at h
         exact h)
-      (ModuleCat.extendScalarsFunctorCongr_hom_app_one_tmul _ _ _))
+      (Stacks.ModuleCat.extendScalarsFunctorCongr_hom_app_one_tmul _ _ _))
 
 end AlgebraicGeometry
 

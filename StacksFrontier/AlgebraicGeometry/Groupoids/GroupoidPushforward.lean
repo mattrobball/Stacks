@@ -227,7 +227,7 @@ namespace GroupoidScheme
 
 universe u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {Y S : Scheme.{u}} (g : Y ⟶ S) (G : GroupoidScheme Y)
 

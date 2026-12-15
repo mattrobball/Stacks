@@ -48,7 +48,7 @@ available at any other model, in particular at the locally small model where the
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -103,7 +103,7 @@ theorem nonempty_pushforward_homology_iso_extInto
       S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj (structureComplex i)) :=
     (S.derivedSheafHomExactSupportKInjectiveIso J).symm ≪≫
       S.derivedSheafHomExactSupport.mapIso (asIso (DerivedCategory.Q.map s)).symm
-  have e3 := ((modulePushforward S.i).mapDerivedCategoryHomologyIso n).app
+  have e3 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePushforward S.i) n)).app
     (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj (structureComplex i)))
   have e4 := (DerivedCategory.homologyFunctor _ n).mapIso
     (S.derivedSheafHomExactSupportPushforwardNatIso.app
@@ -111,7 +111,7 @@ theorem nonempty_pushforward_homology_iso_extInto
   have e5 : DerivedCategory.Q.obj ((single (StructureSheafModules Y.toRingedSpace.sheaf)
         (ComplexShape.up ℤ) 0).obj (cokernel (definingIdealOfHom i).ι)) ≅
       (modulePushforward S.i).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)) :=
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)) :=
     DerivedCategory.Q.mapIso ((single _ (ComplexShape.up ℤ) 0).mapIso
         (cokernelDefiningIdealIso i) ≪≫
       (HomologicalComplex.singleMapHomologicalComplex (modulePushforward S.i)

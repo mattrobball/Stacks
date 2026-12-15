@@ -40,11 +40,13 @@ the forgetful squares of Stacks 08PC and 07AC need alongside it.
 * [Stacks Project, Tag 0796](https://stacks.math.columbia.edu/tag/0796)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v u v' u'
 
@@ -79,3 +81,4 @@ theorem exactFunctor_sheafPushforwardContinuous_of_isCocontinuous
 end CategoryTheory.Functor
 
 end
+end Stacks

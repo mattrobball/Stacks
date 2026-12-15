@@ -37,6 +37,7 @@ on representatives.
 * [Stacks Project, Section 15.4](https://stacks.math.columbia.edu/tag/07VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -149,3 +150,4 @@ theorem associatedGraded_coker_algEquiv_isInducedByIdentity (I : Ideal A)
 end
 
 end
+end Stacks

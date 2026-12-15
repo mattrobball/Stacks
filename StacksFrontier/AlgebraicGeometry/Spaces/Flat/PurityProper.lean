@@ -110,15 +110,17 @@ is quasi-coherent by `SheafOfModules.isQuasicoherentOnSite_unit` and of finite t
 * [Stacks Project, Tag 07U1](https://stacks.math.columbia.edu/tag/07U1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The source of a pre-pure situation, as an object of the category of algebraic spaces. -/
 abbrev PrePureSituation.sourceSpace (P : PrePureSituation.{u, m} B S hS) :
@@ -192,7 +194,7 @@ theorem ClosedSubspaceModule.isUniversallyPureAbove_of_isProper
     (hZY : IsProper B S hS (c.i.hom ≫ P.f)) :
     IsUniversallyPureAbove P :=
   (c.isUniversallyPureAbove_situation_iff c.baseChangeInput).1
-    (_root_.AlgebraicGeometry.Space.isUniversallyPureAbove_of_isProper c.situation hZY)
+    (Space.isUniversallyPureAbove_of_isProper c.situation hZY)
 
 /-- **The closed-immersion presentation of the module of a situation at its scheme-theoretic
 support.** The closed subspace is the scheme-theoretic support of Stacks 07U1 and the module
@@ -206,7 +208,7 @@ noncomputable def ClosedSubspaceModule.ofSchemeTheoreticSupport
         ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).obj
       (closedSubspaceToSpace B S hS P.sourceSpace
         ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).property)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (e : (modulePushforward B S hS (closedSubspaceInclusion B S hS P.sourceSpace
       ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩)).obj G ≅ P.F) :
     ClosedSubspaceModule P where
@@ -273,7 +275,7 @@ noncomputable def structurePrePureSituation {X Y : (BigFppfOver B S hS)ᵒᵖ �
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O))
   moduleFiniteType := Stacks.SheafOfModules.isFiniteTypeOnSite_of_presheaf_isFiniteType _
     (PresheafOfModules.isFiniteType_unit _)
-  moduleQuasicoherent := SheafOfModules.isQuasicoherentOnSite_unit _
+  moduleQuasicoherent := Root.SheafOfModules.isQuasicoherentOnSite_unit _
   y := y
 
 /-- The situation obtained from a situation of Stacks 0CV6 by replacing its module with the
@@ -329,3 +331,4 @@ end Proper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

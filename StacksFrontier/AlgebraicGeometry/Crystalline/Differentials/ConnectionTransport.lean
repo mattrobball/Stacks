@@ -33,6 +33,7 @@ integrable connection is integrable (`Crystalline.Connection.IsIntegrable.transp
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
@@ -189,3 +190,4 @@ theorem IsIntegrable.transport (h : IsIntegrable S pi hpi hgen nabla) :
 end Connection
 
 end Crystalline
+end Stacks

@@ -107,15 +107,17 @@ morphism and an open immersion.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local surjectivity of a morphism onto a coproduct -/
 
@@ -182,19 +184,19 @@ theorem exists_atlas_of_isColimit_of_contains
     (jj : ∀ i, Fᵢ i ⟶ G) (hcoprod : IsColimit (Cofan.mk G jj))
     (Uᵢ : I → BigFppfOver B S hS) (aᵢ : ∀ i, yoneda.obj (Uᵢ i) ⟶ (Fᵢ i).obj)
     (hsurjᵢ : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (aᵢ i))
     (hetᵢ : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (aᵢ i))
     (hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (Uᵢ i)))
     (hdiag : yoneda.relativelyRepresentable (diag G.obj)) :
     ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ G.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f := by
   classical
   let _ : (BigFppfOver.topology B S hS).Subcanonical := BigFppfOver.subcanonical B S hS
@@ -233,8 +235,8 @@ theorem exists_atlas_of_isColimit_of_contains
         (fun i => yoneda.map (inj i)) hfac
     exact presheaf_surjective_of_isLocallySurjective B S hS hrep hls
   · -- étale, by locality at the source along the cover of `U` by the summands
-    have _ : IsZariskiLocalAtSource (@_root_.AlgebraicGeometry.Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@_root_.AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
         (P := @_root_.AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
     have _ := isStableUnderComposition_presheaf_inverseImage B S hS
       (@_root_.AlgebraicGeometry.Etale.{u})
@@ -333,3 +335,4 @@ theorem toScheme_obj_terminalOver :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

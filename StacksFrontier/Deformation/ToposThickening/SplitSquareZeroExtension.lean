@@ -23,9 +23,10 @@ Nothing here is registered.
 * [Stacks Project, Tag 08RR](https://stacks.math.columbia.edu/tag/08RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.PresheafOfModules
 
 universe u
 
@@ -113,27 +114,27 @@ private theorem map_add_eq_of_map_eq_zero {R S : Type*} [AddZeroClass R] [AddZer
 def splitSqZeroExtHomApp (U : Cᵒᵖ) :
     (sqZeroExtSheafAnySite O₀ (splitIdeal s r)).obj.obj U ⟶ A.obj.obj U :=
   CommRingCat.ofHom
-    { toFun := fun x => s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-        splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
+    { toFun := fun x => s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
+        splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
       map_one' := by
         change s.hom.app U 1 + splitIdealVal s r 0 = 1
         rw [map_one]
         exact add_zero 1
       map_mul' := fun x y => by
-        have hx := splitIdealVal_mem s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
-        have hy := splitIdealVal_mem s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) y)
-        change s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x *
-            sqZeroExtFstAnySite (M := (splitIdeal s r).val) y) +
-          splitIdealVal s r (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x •
-              sqZeroExtSndAnySite (M := (splitIdeal s r).val) y +
-            sqZeroExtFstAnySite (M := (splitIdeal s r).val) y •
-              sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) = _
+        have hx := splitIdealVal_mem s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
+        have hy := splitIdealVal_mem s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) y)
+        change s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x *
+            PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) y) +
+          splitIdealVal s r (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x •
+              PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) y +
+            PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) y •
+              PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) = _
         rw [splitIdealVal_add, splitIdealVal_smul, splitIdealVal_smul, map_mul]
         have h0 := hsq U _ _ hx hy
-        set a := s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)
-        set b := s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) y)
-        set m := splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
-        set n := splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) y)
+        set a := s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)
+        set b := s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) y)
+        set m := splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)
+        set n := splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) y)
         change a * b + (a * n + b * m) = (a + m) * (b + n)
         linear_combination (-1 : A.obj.obj U) * h0
       map_zero' := by
@@ -141,10 +142,10 @@ def splitSqZeroExtHomApp (U : Cᵒᵖ) :
         rw [map_zero]
         exact add_zero 0
       map_add' := fun x y => by
-        change s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x +
-            sqZeroExtFstAnySite (M := (splitIdeal s r).val) y) +
-          splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x +
-            sqZeroExtSndAnySite (M := (splitIdeal s r).val) y) = _
+        change s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x +
+            PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) y) +
+          splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x +
+            PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) y) = _
         rw [splitIdealVal_add, map_add]
         abel }
 
@@ -154,8 +155,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J 
 theorem splitSqZeroExtHomApp_apply (U : Cᵒᵖ)
     (x : (sqZeroExtSheafAnySite O₀ (splitIdeal s r)).obj.obj U) :
     (splitSqZeroExtHomApp s r hsq U).hom x =
-      s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-        splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) := rfl
+      s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
+        splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) := rfl
 
 /-- **The ring map `O₀[I] ⟶ A`, `(a, m) ↦ s(a) + m`.** -/
 def splitSqZeroExtHom : sqZeroExtSheafAnySite O₀ (splitIdeal s r) ⟶ A :=
@@ -164,22 +165,22 @@ def splitSqZeroExtHom : sqZeroExtSheafAnySite O₀ (splitIdeal s r) ⟶ A :=
       naturality {U V} i := by
         ext x
         change s.hom.app V ((O₀.obj.map i).hom
-              (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)) +
+              (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)) +
             splitIdealVal s r ((splitIdeal s r).val.map i
-              (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)) =
-          (A.obj.map i).hom (s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-            splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x))
+              (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)) =
+          (A.obj.map i).hom (s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
+            splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x))
         rw [map_add, splitIdealVal_restrict]
         congr 1
-        change (O₀.obj.map i ≫ s.hom.app V) (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) =
-          (s.hom.app U ≫ A.obj.map i) (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)
+        change (O₀.obj.map i ≫ s.hom.app V) (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) =
+          (s.hom.app U ≫ A.obj.map i) (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x)
         rw [s.hom.naturality] }
 
 include hsr in
 /-- The inverse ring map `A ⟶ O₀[I]`, `a ↦ (r(a), a - s(r(a)))`, over one object. -/
 def splitSqZeroExtInvApp (U : Cᵒᵖ) :
     A.obj.obj U → (sqZeroExtSheafAnySite O₀ (splitIdeal s r)).obj.obj U :=
-  fun a => sqZeroExtMkAnySite (M := (splitIdeal s r).val) (r.hom.app U a)
+  fun a => PresheafOfModules.sqZeroExtMkAnySite (M := (splitIdeal s r).val) (r.hom.app U a)
     (splitIdealMk s r (a - s.hom.app U (r.hom.app U a)) (by
       rw [map_sub, split_app_apply s r hsr, sub_self]))
 
@@ -191,7 +192,7 @@ theorem splitSqZeroExtHomApp_bijective (U : Cᵒᵖ) :
     Function.Bijective (splitSqZeroExtHomApp s r hsq U).hom := by
   refine Function.bijective_iff_has_inverse.2 ⟨splitSqZeroExtInvApp s r hsr U, ?_, ?_⟩
   · intro x
-    refine sqZeroExt_ext_anySite ?_ ?_
+    refine PresheafOfModules.sqZeroExt_ext_anySite ?_ ?_
     · exact map_add_eq_of_map_eq_zero _ (map_add _) (split_app_apply s r hsr _ _)
         (splitIdealVal_mem s r _)
     · apply splitIdealVal_injective s r
@@ -223,8 +224,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J 
 theorem splitSqZeroExtIso_hom_app_apply (U : Cᵒᵖ)
     (x : (sqZeroExtSheafAnySite O₀ (splitIdeal s r)).obj.obj U) :
     (splitSqZeroExtIso s r hsr hsq).hom.hom.app U x =
-      s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-        splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) := rfl
+      s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
+        splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x) := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -232,8 +233,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J 
 theorem splitSqZeroExtIso_hom_comp :
     (splitSqZeroExtIso s r hsr hsq).hom ≫ r = sqZeroExtSheafAnySiteProj (splitIdeal s r) := by
   ext U x
-  change r.hom.app U (s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-    splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)) = _
+  change r.hom.app U (s.hom.app U (PresheafOfModules.sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
+    splitIdealVal s r (PresheafOfModules.sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)) = _
   rw [map_add_eq_of_map_eq_zero _ (map_add _) (split_app_apply s r hsr _ _)
         (splitIdealVal_mem s r _)]
   rfl
@@ -241,3 +242,4 @@ theorem splitSqZeroExtIso_hom_comp :
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -56,15 +56,15 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
 
 /-! ### The stalks of a constructible flat sheaf -/
 
@@ -72,8 +72,8 @@ omit [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (Modu
 /-- A constructible flat sheaf is stratumwise locally constant with constant values that are finite
 projective `Λ`-modules. -/
 public theorem isStratifiedLocallyConstantWith_of_isConstructibleFlatModuleSheaf
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    IsStratifiedLocallyConstantWith B X Λ
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    AlgebraicGeometry.IsStratifiedLocallyConstantWith B X Λ
       (fun E => Module.Finite Λ E ∧ Module.Projective Λ E) F := by
   intro U
   obtain ⟨σ, hσ⟩ := hF U
@@ -87,10 +87,10 @@ omit [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)] in
 /-- **The stalks of a constructible flat sheaf are finite projective**: the stalk at a geometric
 point is a finite projective `Λ`-module. -/
 public theorem finite_and_projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (s : GeometricPoint X.obj) :
-    Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F) ∧
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F) :=
-  stalk_prop_of_isStratifiedLocallyConstantWith B X Λ _
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F) ∧
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F) :=
+  AlgebraicGeometry.stalk_prop_of_isStratifiedLocallyConstantWith B X Λ _
     (fun e ⟨_, _⟩ =>
       ⟨Module.Finite.equiv e.toLinearEquiv, Module.Projective.of_equiv e.toLinearEquiv⟩)
     (fun _ _ => ⟨inferInstance, inferInstance⟩)
@@ -99,21 +99,21 @@ public theorem finite_and_projective_etaleModuleStalk_of_isConstructibleFlatModu
 omit [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)] in
 /-- The stalk of a constructible flat sheaf at a geometric point is a finite `Λ`-module. -/
 public theorem finite_etaleModuleStalk_of_isConstructibleFlatModuleSheaf
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (s : GeometricPoint X.obj) :
-    Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F) :=
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F) :=
   (finite_and_projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ F hF s).1
 
 omit [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)] in
 /-- The stalk of a constructible flat sheaf at a geometric point is a projective `Λ`-module. -/
 public theorem projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (s : GeometricPoint X.obj) :
-    Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F) :=
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F) :=
   (finite_and_projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ F hF s).2
 
 /-! ### The L-function -/
 
 variable [IsLocalRing Λ] {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] (hF : IsConstructibleFlatModuleSheaf B X Λ F)
+  [LocallyOfFiniteType f] (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F)
 
 /-- The family of Frobenius matrices of a constructible flat sheaf: the rank and the matrix at a
 closed point are those of the geometric Frobenius on the stalk, which is finite projective. -/

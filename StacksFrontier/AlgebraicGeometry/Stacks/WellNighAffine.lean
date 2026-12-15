@@ -70,17 +70,19 @@ lisse-étale site is formed from.
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 03YK at Stacks 03ZP.** A 1-morphism of algebraic stacks over `S` *is finite* when it
@@ -95,9 +97,9 @@ abbrev IsFinite (f : 𝒳 ⟶ 𝒴) : Prop :=
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsFinite B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -119,9 +121,9 @@ abbrev IsRelativelyFinitePresentation (f : 𝒳 ⟶ 𝒴) : Prop :=
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsFinitePresentation B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -132,10 +134,10 @@ end AlgebraicStacks
 of the big fppf site of `S` with affine underlying scheme and a 1-morphism from the algebraic
 stack it represents to `𝒳` which is surjective, flat, finite and of finite presentation. -/
 @[stacks 0DUL]
-abbrev IsWellNighAffine (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsWellNighAffine (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
   ∃ U : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       ∃ f : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳,
         Stack.IsSurjective B S hS f ∧
           AlgebraicStacks.IsFlat B S hS f ∧
@@ -145,3 +147,4 @@ abbrev IsWellNighAffine (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

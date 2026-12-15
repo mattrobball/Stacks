@@ -39,8 +39,8 @@ invertible `W = Lq^*ω`, and `Rp_* ⊣ a_p`, and identifies `a_p ⋙ (- ⊗ W⁻
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,14 +54,14 @@ namespace CategoryTheory.MonoidalCategory
 variable {C D E : Type*} [Category C] [Category D] [Category E] [MonoidalCategory D]
   [BraidedCategory D]
   {F : C ⥤ D} {G : D ⥤ C} (adjFG : F ⊣ G) {L : E ⥤ D} {R : D ⥤ E} {a : E ⥤ D}
-  (adjRa : R ⊣ a) {W : D} (hW : HasInverse W) (e : a ≅ L ⋙ tensorRight W)
+  (adjRa : R ⊣ a) {W : D} (hW : Stacks.CategoryTheory.MonoidalCategory.HasInverse W) (e : a ≅ L ⋙ tensorRight W)
   (K Kd : D) [ExactPairing K Kd]
 
 /-- **The left adjoint of `L ⋙ (- ⊗ K) ⋙ G`, twisted by an invertible object.** Given
 adjunctions `F ⊣ G` and `R ⊣ a`, an invertible `W` with `a ≅ L ⋙ (- ⊗ W)`, and a dual pair
 `(K, Kd)` in a braided monoidal category, the functor `F ⋙ (- ⊗ (Kd ⊗ W)) ⋙ R` is left adjoint to
 `L ⋙ (- ⊗ K) ⋙ G`. -/
-def twistedDualAdjunction :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.twistedDualAdjunction :
     F ⋙ tensorRight (Kd ⊗ W) ⋙ R ⊣ L ⋙ tensorRight K ⋙ G :=
   letI : ExactPairing Kd K := BraidedCategory.exactPairing_swap K Kd
   (((adjFG.comp (tensorRightAdjunction Kd K)).comp
@@ -86,7 +86,7 @@ variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 /-- The Fourier-Mukai transform `M ↦ Rq_*(Lp^*M ⊗ᴸ K)` on `D_QCoh` at the locally small model,
 `p` and `q` being the two projections of `X ×_S Y`. -/
 abbrev fourierMukaiLocallySmall [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
-    (K : quasiCoherentDerivedCategory (pullback f g)) :
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g)) :
     quasiCoherentDerivedCategory X ⥤ quasiCoherentDerivedCategory Y :=
   quasiCoherentDerivedPullback' (pullback.fst f g) ⋙ MonoidalCategory.tensorRight K ⋙
     quasiCoherentDerivedPushforward (pullback.snd f g)
@@ -95,7 +95,7 @@ abbrev fourierMukaiLocallySmall [QuasiCompact f] [QuasiSeparated f] [CompactSpac
 /-- The transform `N ↦ Rp_*(Lq^*N ⊗ᴸ K')` on `D_QCoh` at the locally small model, computed on
 `X ×_S Y`. -/
 abbrev fourierMukaiDualLocallySmall [QuasiCompact g] [QuasiSeparated g] [CompactSpace X]
-    (K' : quasiCoherentDerivedCategory (pullback f g)) :
+    (K' : quasiCoherentDerivedCategory (Limits.pullback f g)) :
     quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory X :=
   quasiCoherentDerivedPullback' (pullback.snd f g) ⋙ MonoidalCategory.tensorRight K' ⋙
     quasiCoherentDerivedPushforward (pullback.fst f g)
@@ -108,12 +108,12 @@ section Core
 variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
   [CompactSpace S] [QuasiSeparatedSpace S] [CompactSpace X] [QuasiSeparatedSpace X]
   [CompactSpace Y] [QuasiSeparatedSpace Y]
-  [CompactSpace (pullback f g : Scheme.{u})] [QuasiSeparatedSpace (pullback f g : Scheme.{u})]
+  [CompactSpace (Limits.pullback f g : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f g : Scheme.{u})]
   [IsProper g] [Flat g] [LocallyOfFinitePresentation g] [QuasiCompact f] [QuasiSeparated f]
 
 /-- The relative dualizing complex `ω_{Y/S} = a_g(𝒪_S)` of [Stacks, Tag 0B6S], pulled back to
 `X ×_S Y` along the second projection. -/
-abbrev pulledBackDualizingComplex : quasiCoherentDerivedCategory (pullback f g) :=
+abbrev pulledBackDualizingComplex : quasiCoherentDerivedCategory (Limits.pullback f g) :=
   (quasiCoherentDerivedPullback' (pullback.snd f g)).obj
     ((twistedInverseImage g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).obj (𝟙_ _))
 
@@ -121,20 +121,20 @@ abbrev pulledBackDualizingComplex : quasiCoherentDerivedCategory (pullback f g) 
 invertible and `K` is perfect, then `N ↦ Rp_*(Lq^*N ⊗ᴸ (K^∨ ⊗ᴸ Lq^*ω))` is left adjoint to the
 Fourier-Mukai transform `M ↦ Rq_*(Lp^*M ⊗ᴸ K)` on `D_QCoh`. -/
 def fourierMukaiLeftAdjunctionLocallySmall
-    (hω : IsInvertible
+    (hω : CategoryTheory.MonoidalCategory.IsInvertible
       ((twistedInverseImage g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).obj (𝟙_ _)))
-    (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (pullback f g).toRingedSpace) K.obj) :
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Limits.pullback f g).toRingedSpace) K.obj) :
     fourierMukaiDualLocallySmall f g (perfectDual K hK ⊗ pulledBackDualizingComplex f g) ⊣
       fourierMukaiLocallySmall f g K :=
   letI := exactPairingPerfectDual K hK
-  twistedDualAdjunction
+  CategoryTheory.MonoidalCategory.twistedDualAdjunction
     (quasiCoherentDerivedAdjunction (pullback.snd f g)
       (isQuasicoherent_homology_derivedPullback' _)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
     (twistedInverseImageAdjunction (pullback.fst f g)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
-    (hasInverse_of_tensorComparison (quasiCoherentDerivedPullback' (pullback.snd f g))
+    (CategoryTheory.MonoidalCategory.hasInverse_of_tensorComparison (quasiCoherentDerivedPullback' (pullback.snd f g))
       (fun A B => (Functor.Monoidal.μIso _ A B).symm)
       (Functor.Monoidal.εIso _).symm hω.some)
     (twistedInverseImageFstIso f g) K (perfectDual K hK)
@@ -151,7 +151,7 @@ variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 Fourier-Mukai transform `D_QCoh(𝒪_Y) ⥤ D_QCoh(𝒪_X)` with kernel `σ^*A` on `Y ×_S X`, where
 `σ : Y ×_S X ≅ X ×_S Y` exchanges the factors, is `N ↦ Rp_*(Lq^*N ⊗ᴸ A)` computed on
 `X ×_S Y`. -/
-def fourierMukaiLocallySmallSymmetryIso (A : quasiCoherentDerivedCategory (pullback f g)) :
+def fourierMukaiLocallySmallSymmetryIso (A : quasiCoherentDerivedCategory (Limits.pullback f g)) :
     fourierMukaiLocallySmall g f
         ((quasiCoherentDerivedPullback' (pullbackSymmetry g f).hom).obj A) ≅
       fourierMukaiDualLocallySmall f g A := by
@@ -160,8 +160,8 @@ def fourierMukaiLocallySmallSymmetryIso (A : quasiCoherentDerivedCategory (pullb
   have hq : σ ≫ pullback.snd f g = pullback.fst g f := pullbackSymmetry_hom_comp_snd g f
   have hp : σ ≫ pullback.fst f g = pullback.snd g f := pullbackSymmetry_hom_comp_fst g f
   -- `Lσ^*` is an equivalence, so the unit of `Lσ^* ⊣ Rσ_*` is invertible
-  have hσ : ∀ (K : quasiCoherentDerivedCategory (pullback g f)) (i : ℤ),
-      ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj
+  have hσ : ∀ (K : quasiCoherentDerivedCategory (Limits.pullback g f)) (i : ℤ),
+      ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj
         ((derivedPushforward σ).obj K.obj)).IsQuasicoherent :=
     isQuasicoherent_homology_derivedPushforward_of_qcqs σ
   let adj := quasiCoherentDerivedAdjunction σ (isQuasicoherent_homology_derivedPullback' σ) hσ

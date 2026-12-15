@@ -88,22 +88,22 @@ private theorem rightAcyclic_of_injective
     {A B : Type*} [Category A] [Category B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] (I : A) [Injective I] :
-    F.rightAcyclic I :=
-  ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _).2
+    (CategoryTheory.Functor.rightAcyclic F I) :=
+  (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F _)).2
     (inferInstance : PreservesFiniteLimits F)).2
-      (fun j hj => F.isZero_rightDerivedPlus_obj_injective j (ne_of_gt hj) _)
+      (fun j hj => (CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F j (ne_of_gt hj) _))
 
 private theorem rightAcyclic_target_and_preservesCokernel
     {A B : Type*} [Category A] [Category B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
-    {M N : A} (f : M ⟶ N) (hk : F.rightAcyclic (kernel f))
-    (hM : F.rightAcyclic M) (hc : F.rightAcyclic (cokernel f)) :
-    F.rightAcyclic N ∧ PreservesColimit (parallelPair f 0) F := by
-  obtain ⟨hi, h₁⟩ := (F.rightAcyclic_and_shortExact_map_of_shortExact _
-    (kernelCoimageShortExact f)).2.1 hk hM
-  obtain ⟨hN, h₂⟩ := (F.rightAcyclic_and_shortExact_map_of_shortExact _
-    (coimageCokernelShortExact f)).1 hi hc
+    {M N : A} (f : M ⟶ N) (hk : (CategoryTheory.Functor.rightAcyclic F (kernel f)))
+    (hM : (CategoryTheory.Functor.rightAcyclic F M)) (hc : (CategoryTheory.Functor.rightAcyclic F (cokernel f))) :
+    (CategoryTheory.Functor.rightAcyclic F N) ∧ PreservesColimit (parallelPair f 0) F := by
+  obtain ⟨hi, h₁⟩ := ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F _
+    (kernelCoimageShortExact f))).2.1 hk hM
+  obtain ⟨hN, h₂⟩ := ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F _
+    (coimageCokernelShortExact f))).1 hi hc
   refine ⟨hN, ?_⟩
   have : Epi (F.map (Abelian.coimage.π f)) := h₁.epi_g
   have : Epi (F.map (cokernel.π f)) := h₂.epi_g
@@ -125,14 +125,14 @@ private theorem cycles_rightAcyclic_and_preservesCokernel
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     (K : CochainComplex A ℤ) (a : ℤ) [K.IsStrictlyGE a]
-    (hK : ∀ i, F.rightAcyclic (K.X i))
-    (hH : ∀ i, F.rightAcyclic (K.homology i)) (n : ℤ) :
-    F.rightAcyclic (K.cycles n) ∧
+    (hK : ∀ i, (CategoryTheory.Functor.rightAcyclic F (K.X i)))
+    (hH : ∀ i, (CategoryTheory.Functor.rightAcyclic F (K.homology i))) (n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F (K.cycles n)) ∧
       PreservesColimit (parallelPair (K.toCycles (n - 1) n) 0) F := by
-  have step (n : ℤ) (hn : F.rightAcyclic (K.cycles (n - 1))) :
-      F.rightAcyclic (K.cycles n) ∧
+  have step (n : ℤ) (hn : (CategoryTheory.Functor.rightAcyclic F (K.cycles (n - 1)))) :
+      (CategoryTheory.Functor.rightAcyclic F (K.cycles n)) ∧
         PreservesColimit (parallelPair (K.toCycles (n - 1) n) 0) F := by
-    have hk : F.rightAcyclic (kernel (K.toCycles (n - 1) n)) := by
+    have hk : (CategoryTheory.Functor.rightAcyclic F (kernel (K.toCycles (n - 1) n))) := by
       let T := ShortComplex.mk (K.iCycles (n - 1)) (K.toCycles (n - 1) n)
         (by simp [← cancel_mono (K.iCycles n)])
       have ht : T.Exact := by
@@ -144,14 +144,14 @@ private theorem cycles_rightAcyclic_and_preservesCokernel
             comm₂₃ := by simp [T, T'] }
         exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).2
           (T'.exact_of_f_is_kernel (K.cyclesIsKernel (n - 1) n (by simp)))
-      exact F.rightAcyclic.prop_of_iso
+      exact (CategoryTheory.Functor.rightAcyclic F).prop_of_iso
         (ht.fIsKernel.conePointUniqueUpToIso (limit.isLimit _)) hn
-    have hc : F.rightAcyclic (cokernel (K.toCycles (n - 1) n)) :=
-      F.rightAcyclic.prop_of_iso
+    have hc : (CategoryTheory.Functor.rightAcyclic F (cokernel (K.toCycles (n - 1) n))) :=
+      (CategoryTheory.Functor.rightAcyclic F).prop_of_iso
         ((K.homologyIsCokernel (n - 1) n (by simp)).coconePointUniqueUpToIso
           (colimit.isColimit _)) (hH n)
     exact rightAcyclic_target_and_preservesCokernel F _ hk (hK _) hc
-  have hz (i : ℤ) (hi : i < a) : F.rightAcyclic (K.cycles i) := by
+  have hz (i : ℤ) (hi : i < a) : (CategoryTheory.Functor.rightAcyclic F (K.cycles i)) := by
     have hzero : IsZero (K.cycles i) :=
       (CochainComplex.isStrictlyGE_iff K a).1 inferInstance i hi |>.of_mono (K.iCycles i)
     have : Injective (K.cycles i) := hzero.injective
@@ -168,8 +168,8 @@ private def mapHomologyIso_of_rightAcyclic
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     (K : CochainComplex A ℤ) (a : ℤ) [K.IsStrictlyGE a]
-    (hK : ∀ i, F.rightAcyclic (K.X i))
-    (hH : ∀ i, F.rightAcyclic (K.homology i)) (n : ℤ) :
+    (hK : ∀ i, (CategoryTheory.Functor.rightAcyclic F (K.X i)))
+    (hH : ∀ i, (CategoryTheory.Functor.rightAcyclic F (K.homology i))) (n : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology n ≅
       F.obj (K.homology n) := by
   let h := ShortComplex.LeftHomologyData.canonical (K.sc n)
@@ -189,7 +189,7 @@ private def rightDerivedFunctorPlus_homologyIso_of_rightAcyclic
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     (K : DerivedCategory.Plus A)
-    (hH : ∀ n, F.rightAcyclic ((DerivedCategory.Plus.homologyFunctor A n).obj K))
+    (hH : ∀ n, (CategoryTheory.Functor.rightAcyclic F ((DerivedCategory.Plus.homologyFunctor A n).obj K)))
     (n : ℤ) :
     (DerivedCategory.Plus.homologyFunctor B n).obj (F.rightDerivedFunctorPlus.obj K) ≅
       F.obj ((DerivedCategory.Plus.homologyFunctor A n).obj K) := by
@@ -214,12 +214,12 @@ private def rightDerivedFunctorPlus_homologyIso_of_rightAcyclic
         (DerivedCategory.Qh.mapIso
           ((F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).app M.obj) ≪≫
             (DerivedCategory.quotientCompQhIso B).app _)
-  have hm (i : ℤ) : F.rightAcyclic (M.obj.X i) := by
+  have hm (i : ℤ) : (CategoryTheory.Functor.rightAcyclic F (M.obj.X i)) := by
     have : Injective (M.obj.X i) :=
       inferInstanceAs (Injective (I.obj.X i).obj)
     exact rightAcyclic_of_injective F _
-  have hh (i : ℤ) : F.rightAcyclic (M.obj.homology i) :=
-    F.rightAcyclic.prop_of_iso
+  have hh (i : ℤ) : (CategoryTheory.Functor.rightAcyclic F (M.obj.homology i)) :=
+    (CategoryTheory.Functor.rightAcyclic F).prop_of_iso
       (((DerivedCategory.Plus.homologyFunctor A i).mapIso e).symm ≪≫
         (DerivedCategory.homologyFunctorFactors A i).app M.obj) (hH i)
   exact ⟨(DerivedCategory.Plus.homologyFunctor B n).mapIso eF ≪≫
@@ -250,11 +250,11 @@ theorem derivedFineWeakSerre_mapDerivedCategoryPlus_obj (S : CohomologyCompariso
     (K : DerivedCategory.Plus (AbelianSheaves S.coarseCoverage.toGrothendieck X))
     (hK : derivedWeakSerre S X K) :
     derivedFineWeakSerre S X
-      ((abelianComparisonPullback S.fineCoverage S.coarseCoverage
-        X).mapDerivedCategoryPlus.obj K) := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+        X)).obj K) := by
   intro i
   let L := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
-  exact (S.fineWeakSerre X).prop_of_iso ((L.mapDerivedCategoryHomologyIso i).app K.obj).symm
+  exact (S.fineWeakSerre X).prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L i)).app K.obj).symm
     ((S.weakSerre X).prop_map_obj L (hK i))
 
 /-- **The derived change-of-topology direct image carries `D⁺_{𝒜_X}` into `D⁺_{𝒜'_X}`**, granted
@@ -262,8 +262,8 @@ that every sheaf of `𝒜_X` is `ε_{X,*}`-acyclic. Acyclicity makes `H^n(Rε_{X
 `ε_{X,*}H^n(K)`, which lies in `𝒜'_X` by the membership criterion of Stacks 0EZ9. -/
 theorem derivedWeakSerre_rightDerivedFunctorPlus_obj (S : CohomologyComparison C) (X : C)
     (hac : ∀ F : Sheaf (S.fineCoverage.toGrothendieck.over X) Ab.{max u v}, S.fineWeakSerre X F →
-      (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
-        S.coarse_le_fine X).rightAcyclic F)
+      (CategoryTheory.Functor.rightAcyclic (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
+        S.coarse_le_fine X) F))
     (K : DerivedCategory.Plus (AbelianSheaves S.fineCoverage.toGrothendieck X))
     (hK : derivedFineWeakSerre S X K) :
     derivedWeakSerre S X
@@ -286,29 +286,29 @@ def derivedPlusAdjunction {A B : Type*} [Category A] [Category B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives B]
     {L : A ⥤ B} {R : B ⥤ A} [L.Additive] [R.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L] (adj : L ⊣ R) :
-    L.mapDerivedCategoryPlus ⊣ R.rightDerivedFunctorPlus := by
-  have : L.mapDerivedCategoryPlus.IsLeftDerivedFunctor
-      L.mapDerivedCategoryPlusFactorsh.hom (HomotopyCategory.Plus.quasiIso A) :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus L) ⊣ R.rightDerivedFunctorPlus := by
+  have : (CategoryTheory.Functor.mapDerivedCategoryPlus L).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
-      L.mapDerivedCategoryPlusFactorsh
-  have : (L.mapDerivedCategoryPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L)
+  have : ((CategoryTheory.Functor.mapDerivedCategoryPlus L) ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-        L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlus)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlus)
       (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-        L.mapDerivedCategoryPlusFactorsh R.rightDerivedFunctorPlus)
-  have : (R.rightDerivedFunctorPlus ⋙ L.mapDerivedCategoryPlus).IsRightDerivedFunctor
-      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith L.mapDerivedCategoryPlus ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L) R.rightDerivedFunctorPlus)
+  have : (R.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus L)).IsRightDerivedFunctor
+      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.mapDerivedCategoryPlus L) ≫
         (Functor.associator _ _ _).hom) (HomotopyCategory.Plus.quasiIso B) := by
     apply (HomotopyCategory.Plus.localizerMorphism_derives
       ((R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
-        L.mapDerivedCategoryPlus)).isRightDerivedFunctor_of_isIso
+        (CategoryTheory.Functor.mapDerivedCategoryPlus L))).isRightDerivedFunctor_of_isIso
     intro K
     dsimp
     infer_instance
-  exact adj.mapHomotopyCategoryPlus.derived (HomotopyCategory.Plus.quasiIso A)
-    (HomotopyCategory.Plus.quasiIso B) L.mapDerivedCategoryPlusFactorsh.hom
+  exact (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derived (HomotopyCategory.Plus.quasiIso A)
+    (HomotopyCategory.Plus.quasiIso B) (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom
     R.rightDerivedFunctorPlusUnith
 
 /-- **The counit of `derivedPlusAdjunction` is invertible when `R` is fully faithful.** Every
@@ -330,27 +330,27 @@ private theorem isIso_derivedPlusAdjunction_counit_app {A B : Type*} [Category A
   let N := (HomotopyCategory.Plus.quotient B).obj M
   have : ∀ i : ℤ, Injective (N.obj.as.X i) := fun _ => inferInstance
   have : IsIso (R.rightDerivedFunctorPlusUnith.app N) := inferInstance
-  have : (R.rightDerivedFunctorPlus ⋙ L.mapDerivedCategoryPlus).IsRightDerivedFunctor
-      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith L.mapDerivedCategoryPlus ≫
+  have : (R.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus L)).IsRightDerivedFunctor
+      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.mapDerivedCategoryPlus L) ≫
         (Functor.associator _ _ _).hom) (HomotopyCategory.Plus.quasiIso B) := by
     apply (HomotopyCategory.Plus.localizerMorphism_derives
       ((R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
-        L.mapDerivedCategoryPlus)).isRightDerivedFunctor_of_isIso
+        (CategoryTheory.Functor.mapDerivedCategoryPlus L))).isRightDerivedFunctor_of_isIso
     intro K
     dsimp
     infer_instance
-  have hfac := adj.mapHomotopyCategoryPlus.derivedε_fac_app
-    (HomotopyCategory.Plus.quasiIso B) L.mapDerivedCategoryPlusFactorsh.hom
+  have hfac := (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedε_fac_app
+    (HomotopyCategory.Plus.quasiIso B) (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom
     R.rightDerivedFunctorPlusUnith N
-  change L.mapDerivedCategoryPlus.map (R.rightDerivedFunctorPlusUnith.app N) ≫
+  change (CategoryTheory.Functor.mapDerivedCategoryPlus L).map (R.rightDerivedFunctorPlusUnith.app N) ≫
     (derivedPlusAdjunction adj).counit.app (DerivedCategory.Plus.Qh.obj N) = _ at hfac
   have : IsIso ((derivedPlusAdjunction adj).counit.app (DerivedCategory.Plus.Qh.obj N)) := by
-    have : IsIso (L.mapDerivedCategoryPlus.map (R.rightDerivedFunctorPlusUnith.app N) ≫
+    have : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus L).map (R.rightDerivedFunctorPlusUnith.app N) ≫
         (derivedPlusAdjunction adj).counit.app (DerivedCategory.Plus.Qh.obj N)) := by
       rw [hfac]
       infer_instance
     exact IsIso.of_isIso_comp_left
-      (L.mapDerivedCategoryPlus.map (R.rightDerivedFunctorPlusUnith.app N)) _
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus L).map (R.rightDerivedFunctorPlusUnith.app N)) _
   exact (NatTrans.isIso_app_iff_of_iso _ ((ObjectProperty.isoMk _
     ((DerivedCategory.quotientCompQhIso B).app M.obj) :
       DerivedCategory.Plus.Qh.obj N ≅ DerivedCategory.Plus.Q.obj M) ≪≫ eY)).1 inferInstance
@@ -372,7 +372,7 @@ private theorem isIso_unit_app_of_isIso_counit {A B : Type*} [Category A] [Categ
 /-- **The adjunction `ε_X^{-1} ⊣ Rε_{X,*}` on bounded below derived categories**, obtained from
 the change-of-topology adjunction on abelian sheaves. -/
 def derivedComparisonAdjunction (S : CohomologyComparison C) (X : C) :
-    (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⊣
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⊣
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine X).rightDerivedFunctorPlus :=
   derivedPlusAdjunction
@@ -383,9 +383,9 @@ is `Stacks.ComparingTopologies.abelianComparisonHomotopyUnit`, up to the two ide
 the functors induced by an identity and by a composite. -/
 private theorem mapHomotopyCategoryPlus_unit_app (S : CohomologyComparison C) (X : C)
     (K : HomotopyCategory.Plus (AbelianSheaves S.coarseCoverage.toGrothendieck X)) :
-    (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine
-        X).mapHomotopyCategoryPlus.unit.app K =
-      (Functor.mapHomotopyCategoryPlusIdComparison _).app K ≫
+    (CategoryTheory.Adjunction.mapHomotopyCategoryPlus (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine
+        X)).unit.app K =
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison _).app K ≫
         (abelianComparisonHomotopyUnit S X).app K ≫
         (Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl (abelianComparisonPullback S.fineCoverage S.coarseCoverage X ⋙
@@ -396,7 +396,7 @@ private theorem mapHomotopyCategoryPlus_unit_app (S : CohomologyComparison C) (X
   let εq := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
   let εp := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X
   let adj := abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine X
-  change (adj.mapHomotopyCategory (ComplexShape.up ℤ)).unit.app K.obj ≫ 𝟙 _ ≫ 𝟙 _ =
+  change ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).unit.app K.obj ≫ 𝟙 _ ≫ 𝟙 _ =
     (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((Functor.mapHomologicalComplexIdIso A (ComplexShape.up ℤ)).inv.app K.obj.as) ≫
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
@@ -404,7 +404,7 @@ private theorem mapHomotopyCategoryPlus_unit_app (S : CohomologyComparison C) (X
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((Functor.mapHomologicalComplexCompIso (Iso.refl (εq ⋙ εp))
           (ComplexShape.up ℤ)).inv.app K.obj.as)
-  simp only [Adjunction.mapHomotopyCategory_unit_app, Category.comp_id, ← Functor.map_comp]
+  simp only [CategoryTheory.Adjunction.mapHomotopyCategory_unit_app, Category.comp_id, ← Functor.map_comp]
   congr 1
 
 /-- **The unit of the derived change-of-topology adjunction is the canonical map**
@@ -420,28 +420,28 @@ theorem derivedComparisonAdjunction_unit (S : CohomologyComparison C) (X : C) :
   refine NatTrans.ext (funext fun K => ?_)
   let εq := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
   let εp := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X
-  have : (εq.mapDerivedCategoryPlus ⋙ εp.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+  have : ((CategoryTheory.Functor.mapDerivedCategoryPlus εq) ⋙ εp.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-        εq.mapDerivedCategoryPlusFactorsh.hom εp.rightDerivedFunctorPlus)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh εq).hom εp.rightDerivedFunctorPlus)
       (HomotopyCategory.Plus.quasiIso _) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso _) _
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-        εq.mapDerivedCategoryPlusFactorsh εp.rightDerivedFunctorPlus)
-  have hη := (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine
-    X).mapHomotopyCategoryPlus.derivedη_fac_app
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh εq) εp.rightDerivedFunctorPlus)
+  have hη := (CategoryTheory.Adjunction.mapHomotopyCategoryPlus (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine
+    X)).derivedη_fac_app
     (HomotopyCategory.Plus.quasiIso (AbelianSheaves S.coarseCoverage.toGrothendieck X))
-    εq.mapDerivedCategoryPlusFactorsh.hom εp.rightDerivedFunctorPlusUnith K
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh εq).hom εp.rightDerivedFunctorPlusUnith K
   have hu := NatTrans.congr_app (derivedComparisonUnit_fac S X) K
   change (derivedComparisonAdjunction S X).unit.app (DerivedCategory.Plus.Qh.obj K) =
     (derivedComparisonUnit S X).app (DerivedCategory.Plus.Qh.obj K)
-  rw [← cancel_mono (εp.rightDerivedFunctorPlus.map (εq.mapDerivedCategoryPlusFactorsh.hom.app K))]
+  rw [← cancel_mono (εp.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh εq).hom.app K))]
   refine hη.trans ?_
   have hu' : (derivedComparisonUnit S X).app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusIdComparison _).app K ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison _).app K ≫
           (abelianComparisonHomotopyUnit S X).app K ≫
           (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (εq ⋙ εp))).inv.app K) ≫
         εp.rightDerivedFunctorPlusUnith.app (εq.mapHomotopyCategoryPlus.obj K) ≫
-        εp.rightDerivedFunctorPlus.map (εq.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+        εp.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh εq).inv.app K) := by
     simpa [Functor.map_comp] using hu
   rw [hu', mapHomotopyCategoryPlus_unit_app S X K]
   simp [← Functor.map_comp]
@@ -474,7 +474,7 @@ of the change-of-topology inverse image. -/
 abbrev derivedComparisonPullbackLift (S : CohomologyComparison C) (X : C) :
     (derivedWeakSerre S X).FullSubcategory ⥤ (derivedFineWeakSerre S X).FullSubcategory :=
   (derivedFineWeakSerre S X).lift ((derivedWeakSerre S X).ι ⋙
-      (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus)
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)))
     fun K ↦ derivedFineWeakSerre_mapDerivedCategoryPlus_obj S X K.obj K.property
 
 end Stacks.ComparingTopologies

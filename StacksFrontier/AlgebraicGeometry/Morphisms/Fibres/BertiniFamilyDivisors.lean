@@ -106,7 +106,7 @@ structure FamilyDivisors where
   toBase : X ⟶ Spec (.of k)
   /-- The invertible `𝒪_X`-module `L`. -/
   L : X.Modules
-  [isInvertible : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+  [isInvertible : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
     X.ringCatSheaf.property L]
   /-- The `k`-linear map `ψ : V → Γ(X, L)` presenting `V` as a linear system of sections. -/
   ψ : V →ₗ[k] globalSections k toBase L
@@ -121,26 +121,26 @@ carries the coefficients `c` to the coefficients `r` and `f ≫ q = p`, then the
 `B` of `Σᵢ rᵢ p^* sᵢ` is the inverse image along `f` of the zero scheme on `A` of
 `Σᵢ cᵢ q^* sᵢ`. -/
 public theorem zeroScheme_sum_smul_comap {Y A B : Scheme.{u}} (L : Y.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     (q : A ⟶ Y) (f : B ⟶ A) (p : B ⟶ Y) (hp : f ≫ q = p) {ι : Type*} [Fintype ι]
     (c : ι → Γ(A, ⊤)) (r : ι → Γ(B, ⊤)) (hr : ∀ i, f.appTop (c i) = r i) (s : ι → Γ(L, ⊤)) :
-    zeroScheme B ((Scheme.Modules.pullback p).obj L)
-        (∑ i, r i • pullbackGlobalSections p L (s i)) =
-      (zeroScheme A ((Scheme.Modules.pullback q).obj L)
-        (∑ i, c i • pullbackGlobalSections q L (s i))).comap f := by
+    AlgebraicGeometry.zeroScheme B ((Scheme.Modules.pullback p).obj L)
+        (∑ i, r i • AlgebraicGeometry.pullbackGlobalSections p L (s i)) =
+      (AlgebraicGeometry.zeroScheme A ((Scheme.Modules.pullback q).obj L)
+        (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections q L (s i))).comap f := by
   subst hp
   have hi : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp f q).hom.app L) ⊤
-      (pullbackGlobalSections f ((Scheme.Modules.pullback q).obj L)
-        (∑ i, c i • pullbackGlobalSections q L (s i))) =
-      ∑ i, r i • pullbackGlobalSections (f ≫ q) L (s i) := by
+      (AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback q).obj L)
+        (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections q L (s i))) =
+      ∑ i, r i • AlgebraicGeometry.pullbackGlobalSections (f ≫ q) L (s i) := by
     simp only [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul,
       Scheme.Modules.Hom.app_smul, AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp,
       hr]
   rw [← Divisors.zeroScheme_pullback f ((Scheme.Modules.pullback q).obj L)
-    (∑ i, c i • pullbackGlobalSections q L (s i))]
-  exact (zeroScheme_eq_of_iso
+    (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections q L (s i))]
+  exact (AlgebraicGeometry.zeroScheme_eq_of_iso
     (L := (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback q).obj L))
     (M := (Scheme.Modules.pullback (f ≫ q)).obj L)
     ((Scheme.Modules.pullbackComp f q).app L) hi).symm
@@ -173,13 +173,13 @@ def universalSection :
     Γ((Scheme.Modules.pullback D.parameterProjection).obj D.L, ⊤) :=
   ∑ i : Fin (Module.finrank D.k D.V),
     AffineSpace.coord D.X (ULift.up i) •
-      pullbackGlobalSections D.parameterProjection D.L (D.sectionOf (D.basis i))
+      AlgebraicGeometry.pullbackGlobalSections D.parameterProjection D.L (D.sectionOf (D.basis i))
 
 /-- **The universal divisor** `H_univ = Z(s_univ) ⊂ 𝔸^r_k ×_k X`, the zero scheme of the
 universal section. -/
 @[stacks 0G47 "the universal divisor"]
 def universalDivisor : D.parameterSpace.IdealSheafData :=
-  zeroScheme D.parameterSpace ((Scheme.Modules.pullback D.parameterProjection).obj D.L)
+  AlgebraicGeometry.zeroScheme D.parameterSpace ((Scheme.Modules.pullback D.parameterProjection).obj D.L)
     D.universalSection
 
 section BaseChange
@@ -188,7 +188,7 @@ variable (K : Type u) [Field K] [Algebra D.k K]
 
 /-- The base change `X_{k'} = X ×_k k'` of `X` along a field extension `k'/k`. -/
 def baseChange : Scheme.{u} :=
-  pullback D.toBase (Spec.map (CommRingCat.ofHom (algebraMap D.k K)))
+  Limits.pullback D.toBase (Spec.map (CommRingCat.ofHom (algebraMap D.k K)))
 
 /-- The projection `X_{k'} → X` of the base change along a field extension. -/
 def baseChangeToX : D.baseChange K ⟶ D.X :=
@@ -207,14 +207,14 @@ def specializedSection (a : Fin (Module.finrank D.k D.V) → K) :
     Γ((Scheme.Modules.pullback (D.baseChangeToX K)).obj D.L, ⊤) :=
   ∑ i : Fin (Module.finrank D.k D.V),
     D.baseChangeScalar K (a i) •
-      pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (D.basis i))
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (D.basis i))
 
 /-- **The divisor `H_v = Z(ψ(v))`** on `X_{k'}` attached to the vector of `V ⊗_k k'` with
 coordinate tuple `a`, as the zero scheme of the section it determines. -/
 @[stacks 0G47 "the divisor attached to a vector over an extension field"]
 def specializedDivisor (a : Fin (Module.finrank D.k D.V) → K) :
     (D.baseChange K).IdealSheafData :=
-  zeroScheme (D.baseChange K) ((Scheme.Modules.pullback (D.baseChangeToX K)).obj D.L)
+  AlgebraicGeometry.zeroScheme (D.baseChange K) ((Scheme.Modules.pullback (D.baseChangeToX K)).obj D.L)
     (D.specializedSection K a)
 
 /-- The morphism `X_{k'} → 𝔸^r_k ×_k X` over `X` classifying the `k'`-point of `𝔸^r_k` with

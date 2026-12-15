@@ -90,10 +90,10 @@ attribute [local instance] HasDerivedCategory.standard
 compactifications (`Stacks.EtaleCohomology.derivedLowerShriekHomIsoUniv`). -/
 def derivedLowerShriekCompactificationIsoUniv {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j₁ j₂ : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     (isTorsionPlus.{u, r} Λ X).ι ⋙ derivedLowerShriek.{u, r} f j₁ Λ ≅
       (isTorsionPlus.{u, r} Λ X).ι ⋙ derivedLowerShriek.{u, r} f j₂ Λ :=
-  IsCofiltered.isoSystemComparison
+  CategoryTheory.IsCofiltered.isoSystemComparison
     (Φ := fun j => (isTorsionPlus.{u, r} Λ X).ι ⋙ derivedLowerShriek.{u, r} f j Λ)
     (fun g => derivedLowerShriekHomIsoUniv Λ g) j₁ j₂
 
@@ -102,20 +102,20 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y] [QuasiSeparatedSpace 
 
 /-- The comparisons of `Stacks.EtaleCohomology.derivedLowerShriekCompactificationIsoUniv`
 compose. -/
-theorem derivedLowerShriekCompactificationIsoUniv_trans (j k l : CompactificationOf (Over.mk f)) :
+theorem derivedLowerShriekCompactificationIsoUniv_trans (j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekCompactificationIsoUniv f j k Λ ≪≫
         derivedLowerShriekCompactificationIsoUniv f k l Λ =
       derivedLowerShriekCompactificationIsoUniv f j l Λ :=
-  IsCofiltered.isoSystemComparison_trans _ (fun g h => derivedLowerShriekHomIsoUniv_comp Λ g h)
+  CategoryTheory.IsCofiltered.isoSystemComparison_trans _ (fun g h => derivedLowerShriekHomIsoUniv_comp Λ g h)
     j k l
 
 /-- Along a morphism `g : j ⟶ k` of compactifications the comparison
 `Rf_!^k ≅ Rf_!^j` is the isomorphism `Stacks.EtaleCohomology.derivedLowerShriekHomIsoUniv` of `g`,
 built from the map of [Stacks, Tag 0F7G]. -/
-theorem derivedLowerShriekCompactificationIsoUniv_of_hom {j k : CompactificationOf (Over.mk f)}
+theorem derivedLowerShriekCompactificationIsoUniv_of_hom {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)}
     (g : j ⟶ k) :
     derivedLowerShriekCompactificationIsoUniv f k j Λ = derivedLowerShriekHomIsoUniv Λ g :=
-  IsCofiltered.isoSystemComparison_of_hom _ (fun g h => derivedLowerShriekHomIsoUniv_comp Λ g h) g
+  CategoryTheory.IsCofiltered.isoSystemComparison_of_hom _ (fun g h => derivedLowerShriekHomIsoUniv_comp Λ g h) g
 
 /-- **Stacks Project, Tag 0F7I**, for `Rf_! : D⁺_tors(X_étale, Λ) ⥤ D⁺_tors(Y_étale, Λ)` and an
 arbitrary ring `Λ`. Let `f : X ⟶ Y` be a finite type separated morphism of quasi-compact and
@@ -128,14 +128,14 @@ built from the map of [Stacks, Tag 0F7G] and the composition of derived direct i
   sga "4½ Arcata 4.5.3" "more general",
   sga "7 XIII 2.1.6" "more general"]
 theorem derivedLowerShriek_independent_of_compactification_univ :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      (∀ j k l : CompactificationOf (Over.mk f),
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      (∀ j k l : AlgebraicGeometry.CompactificationOf (Over.mk f),
         derivedLowerShriekCompactificationIsoUniv f j k Λ ≪≫
             derivedLowerShriekCompactificationIsoUniv f k l Λ =
           derivedLowerShriekCompactificationIsoUniv f j l Λ) ∧
-      ∀ {j k : CompactificationOf (Over.mk f)} (g : j ⟶ k),
+      ∀ {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k),
         derivedLowerShriekCompactificationIsoUniv f k j Λ = derivedLowerShriekHomIsoUniv Λ g :=
-  ⟨hasCompactification_of_compactSpace_quasiSeparatedSpace f,
+  ⟨AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f,
     derivedLowerShriekCompactificationIsoUniv_trans f Λ,
     fun g => derivedLowerShriekCompactificationIsoUniv_of_hom f Λ g⟩
 
@@ -145,10 +145,10 @@ theorem derivedLowerShriek_independent_of_compactification_univ :
 `D(X_étale, Λ)` for a torsion ring `Λ`. -/
 def derivedLowerShriekUnboundedCompactificationIsoUniv {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] (j₁ j₂ : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    [QuasiCompact f] (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     derivedLowerShriekUnbounded.{u, r} f j₁ Λ ≅ derivedLowerShriekUnbounded.{u, r} f j₂ Λ :=
-  IsCofiltered.isoSystemComparison
+  CategoryTheory.IsCofiltered.isoSystemComparison
     (Φ := fun j => derivedLowerShriekUnbounded.{u, r} f j Λ)
     (fun g => derivedLowerShriekUnboundedHomIsoUniv Λ g hΛ) j₁ j₂
 
@@ -157,20 +157,20 @@ variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
 /-- The comparisons of `derivedLowerShriekUnboundedCompactificationIsoUniv` compose. -/
 @[sga "4 XVII 3.3.2.1" "special case"]
 theorem derivedLowerShriekUnboundedCompactificationIsoUniv_trans
-    (j k l : CompactificationOf (Over.mk f)) :
+    (j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnboundedCompactificationIsoUniv f j k Λ hΛ ≪≫
         derivedLowerShriekUnboundedCompactificationIsoUniv f k l Λ hΛ =
       derivedLowerShriekUnboundedCompactificationIsoUniv f j l Λ hΛ :=
-  IsCofiltered.isoSystemComparison_trans _
+  CategoryTheory.IsCofiltered.isoSystemComparison_trans _
     (fun g h => derivedLowerShriekUnboundedHomIsoUniv_comp Λ g h hΛ) j k l
 
 /-- Along a morphism `g : j ⟶ k` of compactifications the comparison is the isomorphism
 `Stacks.EtaleCohomology.derivedLowerShriekUnboundedHomIsoUniv` of `g`. -/
 theorem derivedLowerShriekUnboundedCompactificationIsoUniv_of_hom
-    {j k : CompactificationOf (Over.mk f)} (g : j ⟶ k) :
+    {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k) :
     derivedLowerShriekUnboundedCompactificationIsoUniv f k j Λ hΛ =
       derivedLowerShriekUnboundedHomIsoUniv Λ g hΛ :=
-  IsCofiltered.isoSystemComparison_of_hom _
+  CategoryTheory.IsCofiltered.isoSystemComparison_of_hom _
     (fun g h => derivedLowerShriekUnboundedHomIsoUniv_comp Λ g h hΛ) g
 
 /-- **Stacks Project, Tag 0F7I**, for `Rf_! : D(X_étale, Λ) ⥤ D(Y_étale, Λ)` and a torsion ring
@@ -185,15 +185,15 @@ the map of [Stacks, Tag 0F7G] and the composition of derived direct images. -/
   sga "4½ Arcata 4.5.3" "more general",
   sga "7 XIII 2.1.6" "more general"]
 theorem derivedLowerShriekUnbounded_independent_of_compactification_univ :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      (∀ j k l : CompactificationOf (Over.mk f),
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      (∀ j k l : AlgebraicGeometry.CompactificationOf (Over.mk f),
         derivedLowerShriekUnboundedCompactificationIsoUniv f j k Λ hΛ ≪≫
             derivedLowerShriekUnboundedCompactificationIsoUniv f k l Λ hΛ =
           derivedLowerShriekUnboundedCompactificationIsoUniv f j l Λ hΛ) ∧
-      ∀ {j k : CompactificationOf (Over.mk f)} (g : j ⟶ k),
+      ∀ {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k),
         derivedLowerShriekUnboundedCompactificationIsoUniv f k j Λ hΛ =
           derivedLowerShriekUnboundedHomIsoUniv Λ g hΛ :=
-  ⟨hasCompactification_of_compactSpace_quasiSeparatedSpace f,
+  ⟨AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f,
     derivedLowerShriekUnboundedCompactificationIsoUniv_trans f Λ hΛ,
     fun g => derivedLowerShriekUnboundedCompactificationIsoUniv_of_hom f Λ hΛ g⟩
 

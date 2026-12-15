@@ -61,15 +61,17 @@ equivalence.
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A universally closed immersion through a separated map to a gerbe.** If `a : 𝒲 ⟶ 𝒩` lies
 over the open immersion `ι : 𝒲 ⟶ 𝒳` along a separated `q : 𝒩 ⟶ 𝒳` representable by algebraic
@@ -133,9 +135,9 @@ theorem isGerbeOver_fst_schemeTheoreticImage
       (fullSubcategoryInclusion 𝒢 P hP.isAlgebraicStack ≫ f₀)).fst := by
   set v := algebraicSpaceStackMap.{u, w} B S hS hV.1 hY' V.ι with hvdef
   let N := twoFibreProductSquareAlgebraicStacks B S hS v f₀
-  have hN : IsTwoFibreProduct N :=
+  have hN : CategoryTheory.Bicategory.IsTwoFibreProduct N :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS v f₀
-  let T₀ : TwoCommSq v f₀ := ⟨𝒲, gV, Γ, eΓ⟩
+  let T₀ : CategoryTheory.Bicategory.TwoCommSq v f₀ := ⟨𝒲, gV, Γ, eΓ⟩
   let ΓV : 𝒲 ⟶ N.pt := (canonicalPreHomAlgebraicStacks B S hS v f₀ T₀).hom
   -- `V ×_{Y'} 𝒢 ⟶ 𝒢` is an open immersion
   have hv : IsOpenImmersion B S hS v :=
@@ -152,7 +154,7 @@ theorem isGerbeOver_fst_schemeTheoreticImage
       hqsep
   -- `Γ_V` is universally closed, hence a closed immersion
   have hNfst : IsSeparated B S hS N.fst :=
-    isSeparated_baseChange_of_isTwoFibreProduct B S hS f₀ v N.swap (isTwoFibreProduct_swap hN)
+    isSeparated_baseChange_of_isTwoFibreProduct B S hS f₀ v N.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hN)
       hf₀
   have hΓVuc : UniversallyClosed B S hS ΓV :=
     universallyClosed_of_comp_of_isSeparated B S hS ΓV N.fst
@@ -166,13 +168,13 @@ theorem isGerbeOver_fst_schemeTheoreticImage
   have := hNff.1
   have := hNff.2
   have hQle : P.inverseImage N.snd.hom.hom.toFunctor ≤
-      (CatFiberedInGroupoids.homFunctor ΓV.hom).essImage := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor ΓV.hom).essImage := by
     have h0CMK := isSchemeTheoreticImage_inverseImage_of_isFlat Γ N.snd hΓqc
       (isFlat_of_isOpenImmersion B S hS _ hNsnd) hP
     refine h0CMK.2.2 _ (isClosedSubstack_essImage ΓV hΓVci) ?_
     refine (factorsThroughSubstack_iff_forall _).2 fun x => ?_
     exact ⟨x.y, ⟨(Functor.FullyFaithful.ofFullyFaithful
-      (CatFiberedInGroupoids.homFunctor N.snd.hom)).preimageIso x.iso.symm⟩⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor N.snd.hom)).preimageIso x.iso.symm⟩⟩
   -- `Γ_V` is an equivalence onto `Q`
   have hmem : ∀ W : 𝒲.val.val.obj,
       P.inverseImage N.snd.hom.hom.toFunctor (ΓV.hom.hom.toFunctor.obj W) :=
@@ -186,7 +188,7 @@ theorem isGerbeOver_fst_schemeTheoreticImage
   have hΓVff := full_and_faithful_homFunctor_of_isClosedImmersion B S hS ΓV hΓVci
   have := hΓVff.1
   have := hΓVff.2
-  have hφ : (CatFiberedInGroupoids.homFunctor φ.hom).IsEquivalence := by
+  have hφ : (CategoryTheory.CatFiberedInGroupoids.homFunctor φ.hom).IsEquivalence := by
     change (ObjectProperty.lift _ ΓV.hom.hom.toFunctor hmem).IsEquivalence
     have : (ObjectProperty.lift _ ΓV.hom.hom.toFunctor hmem).EssSurj := ⟨fun c => by
       obtain ⟨W, ⟨e⟩⟩ := hQle _ c.property
@@ -196,15 +198,16 @@ theorem isGerbeOver_fst_schemeTheoreticImage
   have hgQ : IsGerbeOver B S hS (N.paste T).fst :=
     isGerbeOver_of_isEquivalence_comp B S hS φ (N.paste T).fst gV hφ (Iso.refl _) hgV
   -- `Q` is `V ×_{Y'} 𝒳'` (Stacks 003Q)
-  have hpaste : IsTwoFibreProduct (N.paste T) :=
-    isTwoFibreProduct_paste hN (isTwoFibreProduct_inverseImageSquare N.snd P hP.isAlgebraicStack)
+  have hpaste : CategoryTheory.Bicategory.IsTwoFibreProduct (N.paste T) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hN (isTwoFibreProduct_inverseImageSquare N.snd P hP.isAlgebraicStack)
   let M := twoFibreProductSquareAlgebraicStacks B S hS v
     (fullSubcategoryInclusion 𝒢 P hP.isAlgebraicStack ≫ f₀)
-  have hM : IsTwoFibreProduct M := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
-  let d : TwoCommSq.PreHom (N.paste T) M := _root_.Quotient.out (hM.from (N.paste T))
+  have hM : CategoryTheory.Bicategory.IsTwoFibreProduct M := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom (N.paste T) M := _root_.Quotient.out (hM.from (N.paste T))
   exact isGerbeOver_of_isEquivalence_comp B S hS d.hom M.fst (N.paste T).fst
     (isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hpaste hM d) d.isoFst.symm hgQ
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -66,17 +66,19 @@ tail (Stacks 0E63) and degree `2g - 2 = -2` on an irreducible curve of genus zer
 * [Stacks Project, Tag 0C59](https://stacks.math.columbia.edu/tag/0C59)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-  {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-  (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+  {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-! ### Nodality -/
 
@@ -122,15 +124,15 @@ def selfPoint : Space.FieldValuedPoint B integerBase hZ
     (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj where
   carrier := k
   contained := hk
-  toBase := specULiftZIsTerminal.from _
+  toBase := AlgebraicGeometry.specULiftZIsTerminal.from _
   value := 𝟙 _
 
 /-- **The fibres of the family of curves of `X`.** Let `X` be at-worst-nodal of dimension one
 with `k = H⁰(X, 𝒪_X)`. Every fibre of its family of curves, presented by a scheme at a
 field-valued point, has genus at least one and no rational tail exactly when `X` does. -/
 theorem forall_hasPositiveGenusNoRationalTail_iff (hdim1 : topologicalKrullDim X.left = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)]
-    (hnodal : letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)]
+    (hnodal : letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left) :
     (∀ p : Space.FieldValuedPoint B integerBase hZ
         (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj,
@@ -141,8 +143,8 @@ theorem forall_hasPositiveGenusNoRationalTail_iff (hdim1 : topologicalKrullDim X
           HasPositiveGenusNoRationalTail p.carrier
             ((BigFppfOver.toScheme B integerBase hZ).map v)) ↔
       1 ≤ genus X.hom ∧ ∀ C : X.left.IdealSheafData, ¬ @IsRationalTail k _ X.left ⟨X.hom⟩ C := by
-  let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-  have : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+  let : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+  have : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
   constructor
   · intro h
     obtain ⟨V, v, q, hV, hg, htail⟩ := h (selfPoint X hk hdim)
@@ -150,10 +152,10 @@ theorem forall_hasPositiveGenusNoRationalTail_iff (hdim1 : topologicalKrullDim X
     let a : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ X.left :=
       (BigFppfOver.toScheme B integerBase hZ).map (Yoneda.fullyFaithful.preimage q)
     have : IsIso a :=
-      hS.isIso_fst_of_isIso (inferInstanceAs (IsIso (𝟙 (Spec (.of k)))))
+      hS.isIso_fst_of_isIso (inferInstanceAs (IsIso (𝟙 (AlgebraicGeometry.Spec (.of k)))))
     have hw : a ≫ X.hom = (BigFppfOver.toScheme B integerBase hZ).map v :=
       hS.w.trans (Category.comp_id _)
-    let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (Spec (.of k)) :=
+    let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map v⟩
     refine ⟨?_, (forall_not_isRationalTail_iff_of_isIso (k := k) (X := X.left)
       (Y := (BigFppfOver.toScheme B integerBase hZ).obj V) a hw).2 htail⟩
@@ -164,37 +166,37 @@ theorem forall_hasPositiveGenusNoRationalTail_iff (hdim1 : topologicalKrullDim X
     let g := integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk)
       hk X.hom
     let v := pullback.snd g p.value
-    let q : yoneda.obj (pullback g p.value) ⟶ (curveFamilyOfScheme X B hZ hk hdim).total.obj :=
+    let q : yoneda.obj (Limits.pullback g p.value) ⟶ (curveFamilyOfScheme X B hZ hk hdim).total.obj :=
       yoneda.map (pullback.fst g p.value)
     have hV : IsPullback q (yoneda.map v) (curveFamilyOfScheme X B hZ hk hdim).toBase.hom
         (yonedaEquiv.symm p.value) :=
       (IsPullback.of_hasPullback g p.value).map yoneda
     refine ⟨_, v, q, hV, ?_⟩
     have hS := isPullback_of_isPullback_curveFamilyOfScheme X hk hdim p v q hV
-    let pv : Spec (.of p.carrier) ⟶ Spec (.of k) :=
+    let pv : AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of k) :=
       (BigFppfOver.toScheme B integerBase hZ).map p.value
-    obtain ⟨φ, hφ⟩ : ∃ φ : k →+* p.carrier, Spec.map (CommRingCat.ofHom φ) = pv :=
-      ⟨(Spec.preimage pv).hom, by simp⟩
-    let a : (BigFppfOver.toScheme B integerBase hZ).obj (pullback g p.value) ⟶ X.left :=
+    obtain ⟨φ, hφ⟩ : ∃ φ : k →+* p.carrier, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = pv :=
+      ⟨(AlgebraicGeometry.Spec.preimage pv).hom, by simp⟩
+    let a : (BigFppfOver.toScheme B integerBase hZ).obj (Limits.pullback g p.value) ⟶ X.left :=
       (BigFppfOver.toScheme B integerBase hZ).map (Yoneda.fullyFaithful.preimage q)
-    let w : (BigFppfOver.toScheme B integerBase hZ).obj (pullback g p.value) ⟶
-        Spec (.of p.carrier) :=
+    let w : (BigFppfOver.toScheme B integerBase hZ).obj (Limits.pullback g p.value) ⟶
+        AlgebraicGeometry.Spec (.of p.carrier) :=
       (BigFppfOver.toScheme B integerBase hZ).map v
-    have hS0 : IsPullback a w X.hom (Spec.map (CommRingCat.ofHom φ)) := by rwa [hφ]
+    have hS0 : IsPullback a w X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by rwa [hφ]
     let : Algebra k p.carrier := φ.toAlgebra
-    have hS' : IsPullback a w X.hom (Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) := hS0
+    have hS' : IsPullback a w X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) := hS0
     refine ⟨?_, ?_⟩
     · change 1 ≤ genus w
       rwa [genus_eq_of_isPullback k p.carrier φ a w X.hom hS0]
     · have hK := forall_not_isRationalTail_baseChange k p.carrier X.hom hdim1 hnodal htail hg
-      let : ((BigFppfOver.toScheme B integerBase hZ).obj (pullback g p.value)).Over
-          (Spec (.of p.carrier)) := ⟨w⟩
-      let : (pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)))).Over
-          (Spec (.of p.carrier)) := ⟨pullback.snd _ _⟩
-      have : IsProper (pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) ↘
-          Spec (.of p.carrier)) :=
+      let : ((BigFppfOver.toScheme B integerBase hZ).obj (Limits.pullback g p.value)).Over
+          (AlgebraicGeometry.Spec (.of p.carrier)) := ⟨w⟩
+      let : (Limits.pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)))).Over
+          (AlgebraicGeometry.Spec (.of p.carrier)) := ⟨pullback.snd _ _⟩
+      have : AlgebraicGeometry.IsProper (Limits.pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) ↘
+          AlgebraicGeometry.Spec (.of p.carrier)) :=
         MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _) (inferInstanceAs
-          (IsProper X.hom))
+          (AlgebraicGeometry.IsProper X.hom))
       exact (forall_not_isRationalTail_iff_of_isIso (k := p.carrier) hS'.isoPullback.hom
         hS'.isoPullback_hom_snd).1 hK
 
@@ -206,11 +208,11 @@ scheme `X` of dimension at most one over a field `k`, its family of curves is se
 the genus of `X` is at least one, and `X` has no rational tail. -/
 theorem isSemistableCurveFamily_curveFamilyOfScheme_iff :
     IsSemistableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
           ∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C := by
-  let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+  let : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
   rw [isSemistableCurveFamily_iff]
   constructor
   · rintro ⟨⟨hnod, hU⟩, hfib⟩
@@ -258,9 +260,9 @@ theorem factors_curvesSemistable_over_field_iff (U : BigFppfOver B integerBase h
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsSemistableCurveFamily B hZ),
         z ⋙ ObjectProperty.ι (IsSemistableCurveFamily B hZ) = y) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ 1 ≤ genus X.hom ∧
           ∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C :=
   (factors_curvesSemistable_iff_isSemistableCurveFamily_curveFamilyOfScheme X hk hdim U y hy
     e).trans (isSemistableCurveFamily_curveFamilyOfScheme_iff X hk hdim)
@@ -281,21 +283,21 @@ least two (Stacks 0E3K). Conversely, `ω_Y^{⊗ 2}` globally generated gives `ω
 on every proper integral curve mapping to `Y`; it has negative degree on a rational tail
 (Stacks 0E63), so there is none, and in genus zero `Y` would be an irreducible conic
 (Stacks 0E3L, part (1)) on which `ω_Y` has degree `2g - 2 = -2` (Stacks 0C19). -/
-theorem hasPositiveGenusNoRationalTail_iff_isGeneratedByGlobalSections {Y : Scheme.{u}}
-    [Y.Over (Spec (.of k))] [IsProper (Y ↘ Spec (.of k))] (hdim : topologicalKrullDim Y = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop)]
+theorem hasPositiveGenusNoRationalTail_iff_isGeneratedByGlobalSections {Y : AlgebraicGeometry.Scheme.{u}}
+    [Y.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (Y ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim Y = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k Y) :
-    (1 ≤ genus (Y ↘ Spec (.of k)) ∧ ∀ C : Y.IdealSheafData, ¬ IsRationalTail k Y C) ↔
-      haveI := connectedSpace_of_isIso_globalSections k (Y ↘ Spec (.of k))
+    (1 ≤ genus (Y ↘ AlgebraicGeometry.Spec (.of k)) ∧ ∀ C : Y.IdealSheafData, ¬ IsRationalTail k Y C) ↔
+      haveI := connectedSpace_of_isIso_globalSections k (Y ↘ AlgebraicGeometry.Spec (.of k))
       letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdim hnodal
       ∀ m : ℕ, 2 ≤ m → SheafOfModules.IsGeneratedByGlobalSections
         (tensorPower Y.presheaf Y.ringCatSheaf.property
-          (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) m) := by
-  have := connectedSpace_of_isIso_globalSections k (Y ↘ Spec (.of k))
+          (Stacks.Duality.dualizingSheafOverField (Y ↘ AlgebraicGeometry.Spec (.of k))) m) := by
+  have := connectedSpace_of_isIso_globalSections k (Y ↘ AlgebraicGeometry.Spec (.of k))
   let hω := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdim hnodal
   constructor
   · rintro ⟨hg, htail⟩ m hm
-    by_cases h1 : genus (Y ↘ Spec (.of k)) = 1
+    by_cases h1 : genus (Y ↘ AlgebraicGeometry.Spec (.of k)) = 1
     · obtain ⟨φ⟩ := nonempty_dualizingSheafOverField_iso_unit_of_forall_not_isRationalTail hdim
         hnodal htail h1
       have := AlgebraicGeometry.SheafOfModules.isInvertible_unit Y.presheaf Y.ringCatSheaf.property
@@ -313,35 +315,35 @@ theorem hasPositiveGenusNoRationalTail_iff_isGeneratedByGlobalSections {Y : Sche
       intro C hC
       have hneg := invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
         hdim hnodal C hC
-      have : IsIntegral C.subscheme := hC.isIntegral
+      have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
       have hnn := invertibleCurveDegree_pullback_nonneg_of_isGeneratedByGlobalSections k
-        (C.subschemeι ≫ (Y ↘ Spec (.of k)))
+        (C.subschemeι ≫ (Y ↘ AlgebraicGeometry.Spec (.of k)))
         (Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k Y hdim C hC).le
         C.subschemeι _ 2 (by norm_num) h2
       exact not_lt.mpr hnn hneg
     refine ⟨?_, htail⟩
     by_contra hg
-    have hg0 : genus (Y ↘ Spec (.of k)) = 0 := by omega
+    have hg0 : genus (Y ↘ AlgebraicGeometry.Spec (.of k)) = 0 := by omega
     obtain ⟨Q, -, hirr, e, -⟩ :=
       (exists_planeCurveData_deg_two_of_forall_not_isRationalTail hdim hnodal htail hg0).1
     have := hirr
     have : IrreducibleSpace Y :=
-      (Scheme.homeoOfIso e.symm).surjective.irreducibleSpace (Scheme.homeoOfIso e.symm).continuous
-    have : IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y hnodal
-    have : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+      (AlgebraicGeometry.Scheme.homeoOfIso e.symm).surjective.irreducibleSpace (AlgebraicGeometry.Scheme.homeoOfIso e.symm).continuous
+    have : AlgebraicGeometry.IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y hnodal
+    have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
     have hnn := invertibleCurveDegree_pullback_nonneg_of_isGeneratedByGlobalSections k
-      (Y ↘ Spec (.of k)) hdim.le (𝟙 Y) _ 2 (by norm_num) h2
+      (Y ↘ AlgebraicGeometry.Spec (.of k)) hdim.le (𝟙 Y) _ 2 (by norm_num) h2
     let : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-        ((Scheme.Modules.pullback (𝟙 Y)).obj
-          (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k)))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 Y)).obj
+          (Stacks.Duality.dualizingSheafOverField (Y ↘ AlgebraicGeometry.Spec (.of k)))) :=
       Stacks.Modules.isInvertible_pullback _ _
     let : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-        ((𝟭 Y.Modules).obj (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k)))) := hω
-    rw [invertibleCurveDegree_eq_of_iso (k := k) (Y ↘ Spec (.of k)) hdim.le
-      ((Scheme.Modules.pullbackId Y).app _)] at hnn
-    change 0 ≤ invertibleCurveDegree k (Y ↘ Spec (.of k)) hdim.le
-      (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) at hnn
-    rw [invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (Y ↘ Spec (.of k)) hdim.le,
+        ((𝟭 Y.Modules).obj (Stacks.Duality.dualizingSheafOverField (Y ↘ AlgebraicGeometry.Spec (.of k)))) := hω
+    rw [invertibleCurveDegree_eq_of_iso (k := k) (Y ↘ AlgebraicGeometry.Spec (.of k)) hdim.le
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId Y).app _)] at hnn
+    change 0 ≤ invertibleCurveDegree k (Y ↘ AlgebraicGeometry.Spec (.of k)) hdim.le
+      (Stacks.Duality.dualizingSheafOverField (Y ↘ AlgebraicGeometry.Spec (.of k))) at hnn
+    rw [invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (Y ↘ AlgebraicGeometry.Spec (.of k)) hdim.le,
       hg0] at hnn
     norm_num at hnn
 
@@ -351,28 +353,28 @@ curves is semistable exactly when `X` has at-worst-nodal singularities, `dim X =
 `k = H⁰(X, 𝒪_X)`, and `ω_X^{⊗ m}` is globally generated for every `m ≥ 2`. -/
 theorem isSemistableCurveFamily_curveFamilyOfScheme_iff_globallyGenerated :
     IsSemistableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
         (hdim1 : topologicalKrullDim X.left = 1)
-        (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
-        haveI : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
-        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+        (hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
+        haveI : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
+        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
         letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
           hdim1 hnodal
         ∀ m : ℕ, 2 ≤ m → SheafOfModules.IsGeneratedByGlobalSections
           (tensorPower X.left.presheaf X.left.ringCatSheaf.property
-            (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k))) m) := by
-  let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-  have : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+            (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k))) m) := by
+  let : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+  have : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
   rw [isSemistableCurveFamily_curveFamilyOfScheme_iff]
   constructor
   · rintro ⟨hnodal, hdim1, hΓ, hg, htail⟩
-    have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
     exact ⟨hnodal, hdim1, hΓ,
       (hasPositiveGenusNoRationalTail_iff_isGeneratedByGlobalSections hdim1 hnodal).1 ⟨hg, htail⟩⟩
   · rintro ⟨hnodal, hdim1, hΓ, hgg⟩
-    have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
     exact ⟨hnodal, hdim1, hΓ,
       (hasPositiveGenusNoRationalTail_iff_isGeneratedByGlobalSections hdim1 hnodal).2 hgg⟩
 
@@ -390,18 +392,18 @@ theorem factors_curvesSemistable_over_field_iff_globallyGenerated
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsSemistableCurveFamily B hZ),
         z ⋙ ObjectProperty.ι (IsSemistableCurveFamily B hZ) = y) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
         (hdim1 : topologicalKrullDim X.left = 1)
-        (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
-        haveI : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
-        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+        (hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
+        haveI : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
+        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
         letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
           hdim1 hnodal
         ∀ m : ℕ, 2 ≤ m → SheafOfModules.IsGeneratedByGlobalSections
           (tensorPower X.left.presheaf X.left.ringCatSheaf.property
-            (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k))) m) :=
+            (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k))) m) :=
   (factors_curvesSemistable_iff_isSemistableCurveFamily_curveFamilyOfScheme X hk hdim U y hy
     e).trans
     (isSemistableCurveFamily_curveFamilyOfScheme_iff_globallyGenerated X hk hdim)
@@ -411,3 +413,4 @@ end GloballyGenerated
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

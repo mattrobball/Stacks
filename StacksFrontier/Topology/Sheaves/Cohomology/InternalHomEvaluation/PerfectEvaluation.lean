@@ -159,7 +159,7 @@ def HasStrictlyPerfectModelOver (K : DerivedCategory (StructureSheafModules Rc))
   ∃ E : CochainComplex (StructureSheafModules Rc) ℤ, Nonempty (DerivedCategory.Q.obj E ≅ K) ∧
     ∃ P : CochainComplex
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O).over V)) ℤ,
-      _root_.IsStrictlyPerfect
+      IsStrictlyPerfect
           ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O).over V) P ∧
         ∃ q : P ⟶ (ringedSite Rc).restrictComplex E V, QuasiIso q
 
@@ -211,7 +211,7 @@ theorem derivedSheafHomEvaluation_isIso_of_isPerfect
     (K L M : DerivedCategory (StructureSheafModules Rc))
     (hK : (ringedSite Rc).IsPerfect K) :
     IsIso (derivedSheafHomEvaluation Rc K L M) :=
-  RingedSite.isIso_derivedSheafHomEvaluation_of_isPerfect (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_isPerfect (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K L M hK
 
 end Stacks.SheafOfModules

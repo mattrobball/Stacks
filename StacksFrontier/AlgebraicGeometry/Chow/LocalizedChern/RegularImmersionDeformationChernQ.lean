@@ -93,7 +93,7 @@ def derivedPullbackExceptionalFibreZeroSectionIso :
       Category.assoc, Iso.hom_inv_id_assoc]
   derivedPullbackExceptionalFibreLineIso f i ≪≫
     (derivedPullbackSinglePushforwardUnitIsoOfTorIndependent sq
-      (torIndependent_of_flat_right _ _)).symm
+      (AlgebraicGeometry.torIndependent_of_flat_right _ _)).symm
 
 end Identification
 

@@ -349,7 +349,7 @@ theorem complementQuotientCompare_comm (n : ℕ)
 
 /-- **The comparison of the two towers is a bijection on compatible sequences**, when `H¹(U, M̃)`
 is killed by `f ^ c`. -/
-theorem bijective_towerSectionsMap_complementQuotientCompare [IsNoetherian A M] (c : ℕ)
+theorem bijective_towerSectionsMap_complementQuotientCompare [_root_.IsNoetherian A M] (c : ℕ)
     (hc : ∀ x : (complementCohomologyFunctor fam 1).obj M, f ^ c • x = 0) :
     Function.Bijective (towerSectionsMap
       (adicTowerTransition (Ideal.span {f}) ((complementCohomologyFunctor fam 0).obj M))

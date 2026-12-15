@@ -109,7 +109,7 @@ theorem isIso_derivedSheafHomothety_of_iso_tensorUnit
         𝟙_ (DerivedCategory (StructureSheafModules Rc))) :
     IsIso (derivedSheafHomothety Rc K) := by
   let := derivedMonoidalStructure Rc
-  exact MonoidalCategory.isIso_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
+  exact CategoryTheory.MonoidalCategory.isIso_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
     (derivedSheafHomCounit Rc K K) (tensorHomBijective_derivedSheafHomCounit Rc K K)
     (whiskerRight_derivedSheafHomothety_comp Rc K) ψ
 
@@ -163,7 +163,7 @@ identification of any comparison isomorphism with any evaluation morphism. -/
 theorem isIso_derivedSheafHomCounit_of_iso_tensorUnit
     (K M : DerivedCategory (StructureSheafModules Rc))
     {L : DerivedCategory (StructureSheafModules Rc)}
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L)
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := derivedMonoidalStructure Rc; K ⊗ L ≅ M)
     (ψ : letI := derivedMonoidalStructure Rc
       ((derivedSheafHom Rc).obj (op K)).obj K ≅

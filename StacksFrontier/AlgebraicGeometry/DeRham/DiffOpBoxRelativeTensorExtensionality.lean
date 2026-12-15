@@ -24,31 +24,33 @@ the images of pure tensors of pullback-unit local sections are equal.
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped _root_.TensorProduct
 open Stacks.DeRhamDirectImage
 open Stacks.PullbackUnitGenerators
 
 universe u
 
 namespace AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- Two morphisms out of the tensor product `φ^{-1}A ⊗_{𝒪_Z} ψ^{-1}B` of the pullbacks of
 `A` and `B` along `φ : Z ⟶ Z₁` and `ψ : Z ⟶ Z₂` which agree on pure tensors of pullback-unit
 sections are equal. -/
 private theorem tensor_hom_ext_of_unitSections_tensorSheaf
-    {Z Z₁ Z₂ : RingedSpace.{u}} (φ : Z ⟶ Z₁) (ψ : Z ⟶ Z₂)
+    {Z Z₁ Z₂ : AlgebraicGeometry.RingedSpace.{u}} (φ : Z ⟶ Z₁) (ψ : Z ⟶ Z₂)
     (A : Modules Z₁) (B : Modules Z₂) {C : Modules Z}
     {u v : ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z)).presheaf, ((Z)).IsSheaf⟩))).obj
-        ((_root_.pullback φ).obj A, (_root_.pullback ψ).obj B) ⟶ C}
+        ((pullback φ).obj A, (pullback ψ).obj B) ⟶ C}
     (h : ∀ (U : (Opens Z.carrier)ᵒᵖ)
-        (x : ((_root_.pullback φ).obj A).val.obj U)
-        (y : ((_root_.pullback ψ).obj B).val.obj U),
+        (x : ((pullback φ).obj A).val.obj U)
+        (y : ((pullback ψ).obj B).val.obj U),
         x ∈ unitSections φ A U → y ∈ unitSections ψ B U →
       tensorEvalMap u U (x ⊗ₜ[Z.presheaf.obj U] y) =
         tensorEvalMap v U (x ⊗ₜ[Z.presheaf.obj U] y)) :
@@ -83,3 +85,4 @@ theorem relativeInverseImageTensor_hom_ext (F : FiniteOrderDifferentialOperatorC
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

@@ -47,58 +47,60 @@ transcendence degree, namely the evaluation of global sections at the point.
 * [Stacks Project, Tag 0CCF](https://stacks.math.columbia.edu/tag/0CCF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue fields of a scheme over a field of characteristic `p` have characteristic `p`. -/
 theorem charP_residueField_of_over {k : Type u} [Field k] (p : ℕ) [CharP k p]
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     CharP (X.residueField x) p := by
   let ι : k →+* X.residueField x :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.evaluation ⊤ x trivial).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.evaluation ⊤ x trivial).hom
   exact (ι.charP_iff_charP p).mp inferInstance
 
 /-- The residue-field map of the absolute Frobenius is the `p`-th power map. -/
-theorem absoluteFrobenius_residueFieldMap_apply (X : Scheme.{u}) (p : ℕ)
+theorem absoluteFrobenius_residueFieldMap_apply (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) (x : X) (a : X.residueField x) :
     (absoluteFrobenius X p hX).residueFieldMap x a = a ^ p := by
   obtain ⟨s, rfl⟩ := X.residue_surjective x a
   rw [← map_pow]
   have h := congrArg (fun g => g s)
-    (Scheme.residue_residueFieldMap (absoluteFrobenius X p hX) x)
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap (absoluteFrobenius X p hX) x)
   change (absoluteFrobenius X p hX).residueFieldMap x (X.residue x s) =
     X.residue x ((absoluteFrobenius X p hX).stalkMap x s) at h
   rw [h]
   congr 1
   obtain ⟨U, hxU, g, rfl⟩ := X.presheaf.exists_germ_eq s
-  have hg := Scheme.Hom.germ_stalkMap_apply (absoluteFrobenius X p hX) U x hxU g
+  have hg := AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (absoluteFrobenius X p hX) U x hxU g
   rw [absoluteFrobenius_app_apply] at hg
   exact hg.trans (map_pow (X.presheaf.germ U x hxU).hom g p)
 
 /-- The image of the residue-field map of a composition is contained in the image of the
 residue-field map of its first factor. -/
-theorem fieldRange_residueFieldMap_le_of_comp {X Y Z : Scheme.{u}}
+theorem fieldRange_residueFieldMap_le_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (e : f ≫ g = h) (x : X) :
     (h.residueFieldMap x).hom.fieldRange ≤ (f.residueFieldMap x).hom.fieldRange := by
   subst h
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   rintro _ ⟨a, rfl⟩
   exact ⟨g.residueFieldMap (f x) a, rfl⟩
 
 /-- The residue degree of a morphism is the degree of the residue field at the point over the
 image of its residue-field map. -/
-theorem residueDegree_eq_finrank_fieldRange {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem residueDegree_eq_finrank_fieldRange {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     f.residueDegree x =
       Module.finrank (f.residueFieldMap x).hom.fieldRange (X.residueField x) := by
   let ι := (f.residueFieldMap x).hom
   let _ : Algebra (Y.residueField (f x)) (X.residueField x) := ι.toAlgebra
-  dsimp only [Scheme.Hom.residueDegree]
+  dsimp only [AlgebraicGeometry.Scheme.Hom.residueDegree]
   exact Algebra.finrank_eq_of_equiv_equiv ι.rangeRestrictFieldEquiv
     (RingEquiv.refl (X.residueField x)) rfl
 
@@ -124,16 +126,16 @@ The inclusion is in fact an equality, `fieldRange_residueFieldMap_relativeFroben
 `StacksFrontier.AlgebraicGeometry.Variety.Frobenius.GenericDegreeEquality`, whose proof supplies
 the reverse inclusion and takes this one as its other half. -/
 theorem compositumFrobenius_le_fieldRange_residueFieldMap_relativeFrobenius
-    {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (p : ℕ) [Fact p.Prime]
-    (hS : IsInCharacteristic (Spec (.of k)) p) (x : X) :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (p : ℕ) [Fact p.Prime]
+    (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
     compositumFrobenius k (X.residueField x) p ≤
-      ((relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left.residueFieldMap
+      ((relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left.residueFieldMap
         x).hom.fieldRange := by
   let _ : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let S := Spec (.of k)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let S := AlgebraicGeometry.Spec (.of k)
   let hX := isInCharacteristic_of_hom pX p hS
   let F := (relativeFrobenius S p hS (Over.mk pX)).left
   have hbase : (pX.residueFieldMap x).hom.fieldRange ≤ (F.residueFieldMap x).hom.fieldRange :=
@@ -147,33 +149,33 @@ theorem compositumFrobenius_le_fieldRange_residueFieldMap_relativeFrobenius
       (relativeFrobenius_fst S p hS (Over.mk pX)) x
   apply Subfield.closure_le.mpr
   rintro a (⟨b, rfl⟩ | ⟨b, rfl⟩)
-  · refine hbase ⟨((Scheme.ΓSpecIso (.of k)).inv ≫ S.Γevaluation (pX x)).hom b, ?_⟩
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫ S.Γevaluation (pX x) ≫
+  · refine hbase ⟨((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ S.Γevaluation (pX x)).hom b, ?_⟩
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ S.Γevaluation (pX x) ≫
         pX.residueFieldMap x).hom b =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom b
-    rw [Scheme.Γevaluation_naturality]
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation x).hom b
+    rw [AlgebraicGeometry.Scheme.Γevaluation_naturality]
   · exact hfrob ⟨b, absoluteFrobenius_residueFieldMap_apply X p hX x b⟩
 
 /-- **The degree of the relative Frobenius of a smooth variety.** For an integral scheme of
 finite type and smooth over a field of characteristic `p`, with dimension `d`, the residue
 degree of the relative Frobenius at the generic point divides `p ^ d`. -/
 theorem residueDegree_relativeFrobenius_genericPoint_dvd
-    {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    (p : ℕ) [Fact p.Prime] [CharP k p] [IsIntegral X] [LocallyOfFiniteType pX] [Smooth pX]
-    (hS : IsInCharacteristic (Spec (.of k)) p) (d : ℕ) (hd : topologicalKrullDim X = d) :
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left.residueDegree (genericPoint X) ∣
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (p : ℕ) [Fact p.Prime] [CharP k p] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.Smooth pX]
+    (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) (d : ℕ) (hd : topologicalKrullDim X = d) :
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left.residueDegree (genericPoint X) ∣
       p ^ d := by
   classical
   let η := genericPoint X
   let _ : Algebra k (X.residueField η) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
   have _ : CharP (X.residueField η) p := charP_residueField_of_over p pX η
   -- the algebra structure on the generic stalk, and its smoothness properties
   let _ : Algebra k (X.presheaf.stalk η) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.presheaf.germ ⊤ η trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.presheaf.germ ⊤ η trivial).hom.toAlgebra
   obtain ⟨_, _⟩ := smoothAt_field_stalk_properties pX η
     ((InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp pX η).mpr
-      ⟨⊤, trivial, MorphismProperty.comp_mem (W := @Smooth) _ _ inferInstance inferInstance⟩)
+      ⟨⊤, trivial, MorphismProperty.comp_mem (W := @AlgebraicGeometry.Smooth) _ _ inferInstance inferInstance⟩)
   let e : X.functionField ≃ₐ[k] X.residueField η :=
     AlgEquiv.ofCommutes (genericResidueEquiv X) (fun _ => rfl)
   have _ : Algebra.EssFiniteType k (X.residueField η) :=
@@ -195,3 +197,4 @@ theorem residueDegree_relativeFrobenius_genericPoint_dvd
 end AlgebraicGeometry
 
 end
+end Stacks

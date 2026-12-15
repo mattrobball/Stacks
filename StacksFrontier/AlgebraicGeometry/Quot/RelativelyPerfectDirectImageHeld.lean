@@ -39,6 +39,7 @@ of base `S ⟶ Spec ℤ` of Stacks 04SG:
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -49,11 +50,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -74,12 +76,12 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If properness descends to some stage of a directed limit of morphisms (Stacks 08K1), then
 perfectness of relatively perfect direct images reduces to Noetherian stages over `S`. -/
 theorem perfectnessReducesToNoetherianDescent_of_held
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -108,10 +110,10 @@ stage of a directed limit. Let `f : X ⟶ Y` be flat, proper and of finite prese
 `E` be `Y`-perfect. Then `Rf_*E` is perfect and its formation commutes with arbitrary base
 change. -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_held
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -134,10 +136,10 @@ theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_held
 `RelativelyPerfectPushforwardBaseChange` (the 0DKX input of the proof of Stacks 0DKY) holds
 over `S`. -/
 theorem relativelyPerfectPushforwardBaseChange_of_held
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -161,9 +163,9 @@ to a stage of a directed limit. Let `f : X ⟶ Y` be flat, proper and of finite 
 let `E` be `Y`-perfect. Then `Rf_*E` is perfect and its formation commutes with arbitrary base
 change. -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_flatDerivedBaseChange
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -184,9 +186,9 @@ derived base change and passage of relative perfectness to colimits over every b
 that properness descends to a stage of a directed limit. Then
 `RelativelyPerfectPushforwardBaseChange` holds over `S`. -/
 theorem relativelyPerfectPushforwardBaseChange_of_flatDerivedBaseChange
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -200,8 +202,8 @@ convention 07SD: assume flat derived base change and passage of relative perfect
 over every base scheme. Let `f : X ⟶ Y` be flat, proper and of finite presentation, and let `E`
 be `Y`-perfect. Then `Rf_*E` is perfect and its formation commutes with arbitrary base change. -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_flatDerivedBaseChange_properInSite
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (E : derivedModules B S hS X) (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) :
@@ -219,8 +221,8 @@ theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_flatDerivedBase
 derived base change and passage of relative perfectness to colimits over every base scheme. Then
 `RelativelyPerfectPushforwardBaseChange` holds over `S`. -/
 theorem relativelyPerfectPushforwardBaseChange_of_flatDerivedBaseChange_properInSite
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT) :
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT) :
     RelativelyPerfectPushforwardBaseChange B S hS :=
   relativelyPerfectPushforwardBaseChange_of_flatDerivedBaseChange B S hS h0A1K h0DKW
     (@fun _ _ _ _ _ _ D hconv hf hf₀ =>
@@ -239,7 +241,7 @@ colimits over every base scheme. Let `f : X ⟶ Y` be flat, proper and of finite
 let `E` be `Y`-perfect. Then `Rf_*E` is perfect and its formation commutes with arbitrary base
 change. -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_relativelyPerfectColimit
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (E : derivedModules B S hS X) (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) :
@@ -255,7 +257,7 @@ theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_relativelyPerfe
 perfectness passes to colimits over every base scheme. Then
 `RelativelyPerfectPushforwardBaseChange` holds over `S`. -/
 theorem relativelyPerfectPushforwardBaseChange_of_relativelyPerfectColimit
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT) :
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT) :
     RelativelyPerfectPushforwardBaseChange B S hS :=
   relativelyPerfectPushforwardBaseChange_of_flatDerivedBaseChange_properInSite B S hS
     (fun hT => flatDerivedBaseChange B _ hT) h0DKW
@@ -263,3 +265,4 @@ theorem relativelyPerfectPushforwardBaseChange_of_relativelyPerfectColimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

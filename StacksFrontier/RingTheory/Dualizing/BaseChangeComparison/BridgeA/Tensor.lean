@@ -70,9 +70,10 @@ identification of the lifted algebra are `private` in
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open scoped ChangeOfRings
 
 universe uR uA uS uT v w
@@ -144,7 +145,7 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app {S T : Type u
     (β : DerivedCategory.Q ⋙ G ⟶ CochainComplex.extendScalarsLarge g ⋙ DerivedCategory.Q)
     [G.IsLeftDerivedFunctor β
       (HomologicalComplex.quasiIso (ModuleCat.{uS} S) (ComplexShape.up ℤ))]
-    (K : CochainComplex (ModuleCat.{uS} S) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{uS} S) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (derivedExtendRestrictScalarsTensorIsoEqualUniverse g G β).hom.app
         (DerivedCategory.Q.obj K) =
       (ModuleCat.restrictScalars.{uS} g).mapDerivedCategory.map (β.app K) ≫
@@ -167,7 +168,7 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app_of_iso {S T :
     [G.IsLeftDerivedFunctor β
       (HomologicalComplex.quasiIso (ModuleCat.{uS} S) (ComplexShape.up ℤ))]
     (Y : DerivedCategory (ModuleCat.{uS} S))
-    (K : CochainComplex (ModuleCat.{uS} S) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{uS} S) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (ψ : Y ≅ DerivedCategory.Q.obj K) :
     (derivedExtendRestrictScalarsTensorIsoEqualUniverse g G β).hom.app Y =
       (G ⋙ (ModuleCat.restrictScalars.{uS} g).mapDerivedCategory).map ψ.hom ≫
@@ -272,11 +273,11 @@ noncomputable def derivedExtendRestrictScalarsTensorIso
       ((Functor.curry.mapIso
           (DerivedInternalHom.Model.adjunction
             (ULift.{max v uR uA} R)).toDerivedHomAdjunction.tensorSymmetry).app _ ≪≫
-        Functor.curryObjSwapFlip _ _ ≪≫
+        CategoryTheory.Functor.curryObjSwapFlip _ _ ≪≫
         ((Functor.curry.obj
           (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))).flip.mapIso i).symm)
       E.inverse) ≪≫
-    (Functor.flipObjConjugate
+    (CategoryTheory.Functor.flipObjConjugate
       (uliftDerivedEquivalence.{uR, max v uR uA, max v uR uA, max v uR uA + 1,
         max v uR uA + 1} R)
       (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))
@@ -334,12 +335,12 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app
                             ((ModuleCat.restrictScalars f').obj
                               (ModuleCat.of (ULift.{max v uR uA} A)
                                 (ULift.{max v uR uA} A)))) ≪≫
-                      Functor.curryObjSwapFlip _ _ ≪≫
+                      CategoryTheory.Functor.curryObjSwapFlip _ _ ≪≫
                       ((Functor.curry.obj
                         (DerivedInternalHom.Model.tensor
                           (ULift.{max v uR uA} R))).flip.mapIso i).symm).hom.app
                       (E.functor.obj X)) ≫
-                  (Functor.flipObjConjugate
+                  (CategoryTheory.Functor.flipObjConjugate
                     (uliftDerivedEquivalence.{uR, max v uR uA, max v uR uA, max v uR uA + 1,
                       max v uR uA + 1} R)
                     (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))
@@ -421,12 +422,12 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app_q_obj
                     (((Functor.curry.mapIso
                         (DerivedInternalHom.Model.adjunction
                           (ULift.{max v uR uA} R)).toDerivedHomAdjunction.tensorSymmetry).app Bd ≪≫
-                      Functor.curryObjSwapFlip _ _ ≪≫
+                      CategoryTheory.Functor.curryObjSwapFlip _ _ ≪≫
                       ((Functor.curry.obj
                         (DerivedInternalHom.Model.tensor
                           (ULift.{max v uR uA} R))).flip.mapIso i).symm).hom.app
                       (E.functor.obj (DerivedCategory.Q.obj K))) ≫
-                  (Functor.flipObjConjugate
+                  (CategoryTheory.Functor.flipObjConjugate
                     (uliftDerivedEquivalence.{uR, max v uR uA, max v uR uA, max v uR uA + 1,
                       max v uR uA + 1} R)
                     (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))
@@ -469,3 +470,4 @@ noncomputable def derivedHomRestrictScalarsInternalHomIsoCanonical :
 end Dualizing
 
 end
+end Stacks

@@ -225,60 +225,60 @@ namespace AlgebraicGeometry.SmallEtale
 
 /-- Abelian sheaves on the small Zariski site of a scheme form a Grothendieck abelian category,
 the site of opens being small. -/
-public instance isGrothendieckAbelian_opens_ab (X : Scheme.{u}) :
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_opens_ab (X : Scheme.{u}) :
     IsGrothendieckAbelian.{u} (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u}) :=
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
 /-- Abelian sheaves on the small étale site of a scheme form a Grothendieck abelian category,
 the site being essentially small in the universe of the schemes. -/
-public instance isGrothendieckAbelian_smallEtale_ab (B : BigEtaleSite.{u}) (X : Scheme.{u})
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_smallEtale_ab (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u})
     (hX : B.Contains X) :
-    IsGrothendieckAbelian.{u} (Sheaf (topology B X hX) AddCommGrpCat.{u}) :=
+    IsGrothendieckAbelian.{u} (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u}) :=
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
 /-- Abelian sheaves on the small Zariski site of a scheme have enough injectives, being a
 Grothendieck abelian category. -/
-public instance enoughInjectives_opens_ab (X : Scheme.{u}) :
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.enoughInjectives_opens_ab (X : Scheme.{u}) :
     EnoughInjectives (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u}) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
 
 /-- Abelian sheaves on the small étale site of a scheme have enough injectives, being a
 Grothendieck abelian category. -/
-public instance enoughInjectives_smallEtale_ab (B : BigEtaleSite.{u}) (X : Scheme.{u})
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.enoughInjectives_smallEtale_ab (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u})
     (hX : B.Contains X) :
-    EnoughInjectives (Sheaf (topology B X hX) AddCommGrpCat.{u}) :=
+    EnoughInjectives (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u}) :=
   IsGrothendieckAbelian.enoughInjectives.{u}
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
 
 /-! ### The direct image along the inclusion of the small Zariski site -/
 
 /-- The direct image `ε_*` of abelian sheaves along the inclusion of the small Zariski site of
 `X` into its small étale site: restriction of an étale abelian sheaf to the open subschemes. -/
-public abbrev zariskiRestrictionAb :
-    Sheaf (topology B X hX) AddCommGrpCat.{u} ⥤
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u} ⥤
       Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u} :=
-  (opensToSmallEtale B X hX).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (Opens.grothendieckTopology ↥X) (topology B X hX)
+  (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).sheafPushforwardContinuous AddCommGrpCat.{u}
+    (Opens.grothendieckTopology ↥X) (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX)
 
 /-- The direct image `ε_*` is additive: on sections it is the identity. -/
-public instance zariskiRestrictionAb_additive : (zariskiRestrictionAb B X hX).Additive where
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb_additive : (Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX).Additive where
   map_add := by intros; rfl
 
 /-- The inverse image `ε^{-1}` of abelian sheaves along the inclusion of the small Zariski site
 of `X` into its small étale site. -/
-public abbrev zariskiExtensionAb :
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb :
     Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u} ⥤
-      Sheaf (topology B X hX) AddCommGrpCat.{u} :=
-  (opensToSmallEtale B X hX).sheafPullback AddCommGrpCat.{u}
-    (Opens.grothendieckTopology ↥X) (topology B X hX)
+      Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u} :=
+  (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).sheafPullback AddCommGrpCat.{u}
+    (Opens.grothendieckTopology ↥X) (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX)
 
 /-- The inverse image is left adjoint to the direct image, the inclusion of the small Zariski
 site being continuous. -/
-public abbrev zariskiExtensionAdjunction :
-    zariskiExtensionAb B X hX ⊣ zariskiRestrictionAb B X hX :=
-  (opensToSmallEtale B X hX).sheafAdjunctionContinuous AddCommGrpCat.{u}
-    (Opens.grothendieckTopology ↥X) (topology B X hX)
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAdjunction :
+    Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb B X hX ⊣ Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX :=
+  (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).sheafAdjunctionContinuous AddCommGrpCat.{u}
+    (Opens.grothendieckTopology ↥X) (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX)
 
 /-- **The inverse image `ε^{-1}` is left exact.**  The presheaf inverse image is the left Kan
 extension along the inclusion of the small Zariski site, computed pointwise by a colimit over a
@@ -286,38 +286,38 @@ costructured-arrow category; representable flatness of the inclusion
 (`AlgebraicGeometry.SmallEtale.representablyFlat_opensToSmallEtale`) makes that category
 filtered, the forgetful functor of abelian groups preserves filtered colimits of that size, and
 sheafification is left exact. -/
-public instance zariskiExtensionAb_preservesFiniteLimits :
-    PreservesFiniteLimits (zariskiExtensionAb B X hX) := by
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb_preservesFiniteLimits :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb B X hX) := by
   have hfor : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u, u, u, u} _
   have hlan := Stacks.Topology.lan_preservesFiniteLimits_of_flat
-    (E := AddCommGrpCat.{u}) (F := opensToSmallEtale B X hX) (hPres := fun V => by
-      have hfilt : IsFiltered (CostructuredArrow (opensToSmallEtale B X hX).op V) :=
+    (E := AddCommGrpCat.{u}) (F := Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX) (hPres := fun V => by
+      have hfilt : IsFiltered (CostructuredArrow (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).op V) :=
         IsFiltered.of_equivalence
-          (structuredArrowOpEquivalence (opensToSmallEtale B X hX) V.unop)
+          (structuredArrowOpEquivalence (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX) V.unop)
       exact hfor.preserves_filtered_colimits
-        (CostructuredArrow (opensToSmallEtale B X hX).op V))
+        (CostructuredArrow (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).op V))
   exact Functor.sheafPullbackConstruction.preservesFiniteLimits _ _ _ _
 
 /-- The inverse image `ε^{-1}` preserves monomorphisms, being left exact. -/
-public instance zariskiExtensionAb_preservesMonomorphisms :
-    (zariskiExtensionAb B X hX).PreservesMonomorphisms := by
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb_preservesMonomorphisms :
+    (Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAb B X hX).PreservesMonomorphisms := by
   constructor
   intro A A' g _
   exact preserves_mono_of_preservesLimit _ g
 
 /-- **The direct image `ε_*` carries injective abelian sheaves to injective abelian sheaves**:
 it is right adjoint to the left exact inverse image. -/
-public instance zariskiRestrictionAb_preservesInjectiveObjects :
-    (zariskiRestrictionAb B X hX).PreservesInjectiveObjects :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb_preservesInjectiveObjects :
+    (Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX).PreservesInjectiveObjects :=
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
-    (zariskiExtensionAdjunction B X hX)
+    (Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAdjunction B X hX)
 
 /-- The direct image `ε_*` is left exact, being a right adjoint. -/
-public instance zariskiRestrictionAb_preservesFiniteLimits :
-    PreservesFiniteLimits (zariskiRestrictionAb B X hX) :=
-  haveI : (zariskiRestrictionAb B X hX).IsRightAdjoint :=
-    (zariskiExtensionAdjunction B X hX).isRightAdjoint
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb_preservesFiniteLimits :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX) :=
+  haveI : (Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX).IsRightAdjoint :=
+    (Stacks.AlgebraicGeometry.SmallEtale.zariskiExtensionAdjunction B X hX).isRightAdjoint
   inferInstance
 
 /-! ### The two functors of sections with support -/
@@ -325,37 +325,37 @@ public instance zariskiRestrictionAb_preservesFiniteLimits :
 variable (Z : Set ↥X) (hZ : IsClosed Z)
 
 /-- The open complement of a closed subset of a scheme. -/
-public abbrev openComplementOpens : X.Opens := ⟨Zᶜ, hZ.isOpen_compl⟩
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.openComplementOpens : X.Opens := ⟨Zᶜ, hZ.isOpen_compl⟩
 
 /-- The inclusion of the open complement of a closed subset into the whole scheme, as a
 morphism of the small Zariski site. -/
-public abbrev openComplementι : openComplementOpens X Z hZ ⟶ (⊤ : X.Opens) :=
-  homOfLE (le_top : openComplementOpens X Z hZ ≤ ⊤)
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.openComplementι : Stacks.AlgebraicGeometry.SmallEtale.openComplementOpens X Z hZ ⟶ (⊤ : X.Opens) :=
+  homOfLE (le_top : Stacks.AlgebraicGeometry.SmallEtale.openComplementOpens X Z hZ ≤ ⊤)
 
 /-- `Γ_Z` on the small Zariski site of `X`: global sections of an abelian sheaf whose
 restriction to the open complement of `Z` vanishes. -/
-public abbrev zariskiSectionsWithSupport :
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiSectionsWithSupport :
     Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   Stacks.Sites.SupportedSections.sectionsVanishingOutside.{u}
-    (Opens.grothendieckTopology ↥X) (openComplementι X Z hZ)
+    (Opens.grothendieckTopology ↥X) (Stacks.AlgebraicGeometry.SmallEtale.openComplementι X Z hZ)
 
 /-- `Γ_Z` on the small étale site of `X`: sections of an abelian sheaf over `X` whose
 restriction to the open complement of `Z`, read as an object of the small étale site,
 vanishes. -/
-public abbrev etaleSectionsWithSupport :
-    Sheaf (topology B X hX) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
-  Stacks.Sites.SupportedSections.sectionsVanishingOutside.{u} (topology B X hX)
-    ((opensToSmallEtale B X hX).map (openComplementι X Z hZ))
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleSectionsWithSupport :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+  Stacks.Sites.SupportedSections.sectionsVanishingOutside.{u} (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX)
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX).map (Stacks.AlgebraicGeometry.SmallEtale.openComplementι X Z hZ))
 
 /-- **The étale functor of sections supported on `Z` is the direct image followed by the Zariski
 one.**  Sections on the small étale site over the image of an open of `X` are the sections of
 the restriction over that open, and the restriction maps to the complement of `Z` agree. -/
-public def etaleSectionsWithSupportIso :
-    zariskiRestrictionAb B X hX ⋙ zariskiSectionsWithSupport X Z hZ ≅
-      etaleSectionsWithSupport B X hX Z hZ :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleSectionsWithSupportIso :
+    Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX ⋙ Stacks.AlgebraicGeometry.SmallEtale.zariskiSectionsWithSupport X Z hZ ≅
+      Stacks.AlgebraicGeometry.SmallEtale.etaleSectionsWithSupport B X hX Z hZ :=
   Stacks.Sites.SupportedSections.sectionsVanishingOutsidePushforward.{u}
-    (Opens.grothendieckTopology ↥X) (topology B X hX) (opensToSmallEtale B X hX)
-    (openComplementι X Z hZ)
+    (Opens.grothendieckTopology ↥X) (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B X hX)
+    (Stacks.AlgebraicGeometry.SmallEtale.openComplementι X Z hZ)
 
 /-! ### The associated module as an abelian sheaf, and its direct image -/
 
@@ -364,8 +364,8 @@ variable (F : X.Modules) [F.IsQuasicoherent]
 /-- The associated module `F^a` of Stacks 03DU (4) at `τ = étale`, read as an abelian sheaf on
 the small étale site of `X`.  This is the coefficient at which Stacks 0A46 states the
 comparison. -/
-public abbrev associatedAbelianSheaf : Sheaf (topology B X hX) AddCommGrpCat.{u} :=
-  (SheafOfModules.toSheaf (structureSheaf B X hX)).obj ((associatedModule B X hX).obj F)
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedAbelianSheaf : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u} :=
+  (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X hX)).obj ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X hX).obj F)
 
 /-- **The direct image of `F^a` is the abelian sheaf underlying `F`.**  The unit of the
 associated-module adjunction of the small étale site is an isomorphism at a quasi-coherent
@@ -373,11 +373,11 @@ module, which is `AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent`, the smal
 Stacks 070S (2); forgetting the module structure turns it into this isomorphism of abelian
 sheaves, direct image of abelian sheaves and restriction of modules along the inclusion of the
 small Zariski site having the same underlying presheaf. -/
-public def associatedAbelianSheafRestrictionIso :
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedAbelianSheafRestrictionIso :
     (SheafOfModules.toSheaf X.ringCatSheaf).obj F ≅
-      (zariskiRestrictionAb B X hX).obj (associatedAbelianSheaf B X hX F) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.zariskiRestrictionAb B X hX).obj (Stacks.AlgebraicGeometry.SmallEtale.associatedAbelianSheaf B X hX F) :=
   (SheafOfModules.toSheaf X.ringCatSheaf).mapIso
-    (@asIso _ _ _ _ _ (unitIsoOnQuasicoherent B X hX ⟨F, inferInstance⟩))
+    (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B X hX ⟨F, inferInstance⟩))
 
 end AlgebraicGeometry.SmallEtale
 

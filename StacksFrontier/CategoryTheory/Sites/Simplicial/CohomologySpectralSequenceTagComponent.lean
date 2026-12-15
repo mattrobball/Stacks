@@ -73,9 +73,10 @@ categories being small.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -172,3 +173,4 @@ def rightDerivedComponentSectionsNatIso (q : ℕ) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

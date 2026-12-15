@@ -71,18 +71,20 @@ used, so neither is assumed. `q` carries no finite-type hypothesis either.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ConstantFamily
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **The projection `p : X ×_S Y ⟶ S`** of [Stacks, Tag 0G0R], where `X = Y_s ×_k S` is the
 constant family with fibre `Y_s`: the second projection followed by `g`. -/
@@ -92,8 +94,8 @@ abbrev constantFamilyProductToBase : Limits.pullback (constantFamilyπ q g s) g 
 /-- **A `k`-rational point is a closed immersion.** A section `s : Spec k ⟶ S` of a morphism
 `q : S ⟶ Spec k` is a closed immersion, because `Spec k` is a one-point scheme for `k` a field
 and a section onto a subsingleton target is a closed immersion. -/
-theorem isClosedImmersion_of_isSection (hs : s ≫ q = 𝟙 _) : IsClosedImmersion s :=
-  isClosedImmersion_of_comp_eq_id q s hs
+theorem isClosedImmersion_of_isSection (hs : s ≫ q = 𝟙 _) : AlgebraicGeometry.IsClosedImmersion s :=
+  AlgebraicGeometry.isClosedImmersion_of_comp_eq_id q s hs
 
 /-- The composite `Y_s ⟶ Y ⟶ S ⟶ Spec k` is the structure morphism `π : Y_s ⟶ Spec k` of the
 fibre, because `s` is a section of `q`. -/
@@ -156,8 +158,8 @@ theorem isPullback_fibreSquareToProductComparison (hs : s ≫ q = 𝟙 _) :
 [Stacks, Tag 0G0R] says it is: it is the base change of the `k`-rational point
 `s : Spec k ⟶ S`, which is a closed immersion, along `X ×_S Y ⟶ S`. -/
 theorem isClosedImmersion_fibreSquareToProductComparison (hs : s ≫ q = 𝟙 _) :
-    IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
-  IsClosedImmersion.isStableUnderBaseChange.of_isPullback
+    AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
+  AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange.of_isPullback
     (isPullback_fibreSquareToProductComparison q g s hs).flip
     (isClosedImmersion_of_isSection q s hs)
 
@@ -166,3 +168,4 @@ end ConstantFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,9 +58,10 @@ about the composite with `PresheafOfModules.restrictScalars`.
 * [Stacks Project, Tag 03FB](https://stacks.math.columbia.edu/tag/03FB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v v' u u'
 
@@ -104,3 +105,4 @@ instance SheafOfModules.forget_preservesInjectiveObjects :
   injective_obj h := SheafOfModules.injective_val_of_injective h
 
 end
+end Stacks

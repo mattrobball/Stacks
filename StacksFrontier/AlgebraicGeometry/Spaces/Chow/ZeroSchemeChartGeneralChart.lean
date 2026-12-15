@@ -64,17 +64,19 @@ dimension function on the chart, and
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The kernel of the projection of the chart base change of a closed subspace is the ideal sheaf
 that its defining ideal sheaf induces on the chart. -/
@@ -149,7 +151,7 @@ theorem cycleCoeffOfClosedSubspace_eq_cycleAssociatedToClosedSubscheme_chart_ker
     (hYgood : D.IsGood (Y.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (k : ℤ)
     (γ : points D.site D.base D.base_mem Y.toFunctor →
@@ -179,7 +181,7 @@ theorem cycleCoeffOfClosedSubspace_eq_cycleAssociatedToClosedSubscheme_chart_ker
 private theorem surjective_chartSchemeToPoints_of_surjective_chart
     (hX : D.IsGood sX) (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom) :
     Function.Surjective (chartSchemeToPoints D.site D.base D.base_mem X V) :=
   surjective_chartSchemeToPoints D.site D.base D.base_mem X V
@@ -201,7 +203,7 @@ theorem cycleCoeffOfClosedSubspace_eq_componentZeroCycleSumCoeff_chart_of_affine
       D.IsGood ((componentVanishingLocus D sX hX L s W.val).val.ι ≫ W.val.subspace.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).image = x)
@@ -367,7 +369,7 @@ theorem cycleCoeffOfClosedSubspace_zeroScheme_eq_componentZeroCycleSumCoeff
               hs k γZ hγZ
           Z v hv]
         exact Stacks.Chow.cycleAssociatedToClosedSubscheme_apply_eq_zero_of_notMem_range _ _ _
-          k (by rwa [Scheme.IdealSheafData.range_subschemeι])
+          k (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι])
       have hRHS : componentZeroCycleSumCoeff D sX hX L s k γ γW Z = 0 := by
         choose wpt hwpt using fun Xi : ComponentsOfDeltaDimension D sX hX (k + 1) =>
           hsurjpt (Xi.val.ambientGenericPoint D.site D.base D.base_mem)
@@ -380,10 +382,10 @@ theorem cycleCoeffOfClosedSubspace_zeroScheme_eq_componentZeroCycleSumCoeff
         have h1 : v ∈ (componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support := by
           change v ∈ (((componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support :
             _) : Set (chartScheme V))
-          rw [Scheme.Hom.support_ker]
+          rw [AlgebraicGeometry.Scheme.Hom.support_ker]
           exact subset_closure hmem
         rw [ker_componentVanishingLocusChartImmersion_of_isInvertible D sX hX L s hL W.val V,
-          Scheme.IdealSheafData.support_sup] at h1
+          AlgebraicGeometry.Scheme.IdealSheafData.support_sup] at h1
         exact hvD h1.2
       rw [hLHS, hRHS]
   · rw [cycleCoeffOfClosedSubspace, ite_eq_right hZk,
@@ -392,3 +394,4 @@ theorem cycleCoeffOfClosedSubspace_zeroScheme_eq_componentZeroCycleSumCoeff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

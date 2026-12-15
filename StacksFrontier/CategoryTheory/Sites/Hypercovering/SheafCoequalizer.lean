@@ -70,7 +70,7 @@ namespace CategoryTheory.Limits
 
 /-- **A colimit cofork is a colimit cofork of any equal parallel pair.** The two coforks have the
 same projection, and their commutation proofs are proofs of the same proposition. -/
-def isColimitCofork_congr {D : Type*} [Category D] {A B Q : D} {f g f' g' : A ⟶ B}
+def _root_.Stacks.CategoryTheory.Limits.isColimitCofork_congr {D : Type*} [Category D] {A B Q : D} {f g f' g' : A ⟶ B}
     {h : B ⟶ Q} (hf : f = f') (hg : g = g') {w : f ≫ h = g ≫ h} {w' : f' ≫ h = g' ≫ h}
     (hc : IsColimit (Cofork.ofπ h w)) : IsColimit (Cofork.ofπ h w') := by
   subst hf
@@ -147,7 +147,7 @@ def isColimitCoforkTerminalOfHypercovering (P : Pretopology C)
           (H.augmentation.app (op (SimplexCategory.mk 0)))) =
       faceSheafification P.toGrothendieck H.toSimplicialObject 1 := by
     rw [hm, oneMatchingMap_snd]
-  exact isColimitCofork_congr h0 h1
+  exact Limits.isColimitCofork_congr h0 h1
     (CategoryTheory.Sheaf.isColimitCoforkOfLocallySurjective P.toGrothendieck
       (H.augmentation.app (op (SimplexCategory.mk 0))) hT m)
 

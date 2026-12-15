@@ -35,28 +35,30 @@ The system is read with the canonical comparisons of the coherent pseudofunctor
 isomorphisms, and for them the maps to the limit need not form a cocone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The stages `i ≥ 0` of Situation 09RH as a system of algebraic spaces over `X₀`**: the
 stages `X_i` with the morphisms `f_{i0}`, the transition morphisms `f_{ji}`, and the limit `X`
 with its projections. -/
 def limitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (D.stage D.base) D.Stages where
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (D.stage D.base) D.Stages where
   stage i := D.stage i.val
   toBase i := D.transition i.property
   transition h := D.transition (show _ ≤ _ from h)
@@ -73,3 +75,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

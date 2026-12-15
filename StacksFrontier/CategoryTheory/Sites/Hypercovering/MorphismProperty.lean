@@ -48,16 +48,18 @@ those are hypotheses of the subsequent properties of hypercoverings, not of the 
 * [Stacks Project, Tag 0DER](https://stacks.math.columbia.edu/tag/0DER)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open CategoryTheory.SimplicialObject.Truncated
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory
 
 namespace SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C]
 
@@ -118,9 +120,9 @@ noncomputable def matchingArrow (A : SimplicialObject.Augmented C) (n : ℕ) : A
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F := by
     intro F
     rcases n with _ | n
-    · exact (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    · exact (Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := Over A.right)).1 inferInstance F
-    · exact (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    · exact (Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := Over A.right)).2 (fun _ ↦ inferInstance) (n + 1) (by omega) F
   exact Arrow.mk ((Over.forget A.right).map
     (((SimplicialObject.coskAdj n).unit.app (over A)).app (op ⦋n + 1⦌)))
@@ -150,3 +152,4 @@ structure MorphismProperty.IsHypercovering {C : Type u} [Category.{v} C] [HasPul
 end CategoryTheory
 
 end
+end Stacks

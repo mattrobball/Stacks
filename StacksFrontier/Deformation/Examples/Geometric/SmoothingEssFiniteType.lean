@@ -74,14 +74,15 @@ extension.
 * [Stacks Project, Tag 0E7V](https://stacks.math.columbia.edu/tag/0E7V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Deformation.Examples.Smoothing
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 /-- An algebra essentially of finite type over `k` is essentially of finite type over `ULift k`. -/
 private theorem essFiniteType_ulift (k : Type u) [Field k] (A : Type w) [CommRing A] [Algebra k A]
@@ -155,7 +156,7 @@ has dimension the number of variables minus the number of relations. -/
 private theorem relative_gci_fiber_dimension
     {R C : Type u} [CommRing R] [CommRing C] [Algebra R C]
     {ι σ : Type*} [Finite ι] [Finite σ]
-    (P : Algebra.Presentation R C ι σ) [P.IsRelativeGlobalCompleteIntersection]
+    (P : Algebra.Presentation R C ι σ) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
     (s : Spec (.of R)) :
     TopologicalSpace.Equidimensional ((Spec.map (CommRingCat.ofHom (algebraMap R C))).fiber s) ∧
       (Nonempty ((Spec.map (CommRingCat.ofHom (algebraMap R C))).fiber s) →
@@ -177,17 +178,17 @@ private theorem relative_gci_fiber_dimension
   have hloc (z : Z) :
       topologicalKrullDimAt Z z = ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
     let x : Spec (.of C) := f.fiberι s z
-    have hfx : f x = s := f.apply_fiberι s z
-    have hx := asFiber_eq_of_fiberι_eq f s z x hfx rfl
+    have hfx : f x = s := (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s z)
+    have hx := AlgebraicGeometry.asFiber_eq_of_fiberι_eq f s z x hfx rfl
     have hdim := AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card P x
     have hdim' := fiber_local_dimension_cast f x hfx (by simpa [f] using hdim)
     rwa [hx] at hdim'
-  let : LocallyOfFiniteType q := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
+  let : LocallyOfFiniteType q := AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
   let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian q
   let κ : Type u := ↑((Spec (.of R)).residueField s)
   let : Field κ := inferInstance
   have he : TopologicalSpace.Equidimensional Z :=
-    equidimensional_of_constant_fiber_local_dimension κ Z q hloc
+    AlgebraicGeometry.equidimensional_of_constant_fiber_local_dimension κ Z q hloc
   have hdim (hne : Nonempty Z) : topologicalKrullDim Z =
       ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
     rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
@@ -251,7 +252,7 @@ Krull dimension the number of variables minus the number of relations. -/
 private theorem generic_fiber_ringKrullDim
     {R Q : Type u} [CommRing R] [CommRing Q] [Algebra R Q] [IsDomain R]
     [Algebra.FiniteType R Q] {ι σ : Type*} [Finite ι] [Finite σ]
-    (P : Algebra.Presentation R Q ι σ) [P.IsRelativeGlobalCompleteIntersection]
+    (P : Algebra.Presentation R Q ι σ) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
     (hT : Nontrivial (TensorProduct R ((⊥ : Ideal R).ResidueField) Q)) :
     ringKrullDim (TensorProduct R ((⊥ : Ideal R).ResidueField) Q) =
       ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
@@ -574,7 +575,7 @@ private theorem exists_pow_X_mem_fittingIdeal_of_smooth_genericFiber
     {K Q : Type u} [Field K] [CommRing Q] [Nontrivial Q] [Algebra (PowerSeries K) Q]
     [Module.Flat (PowerSeries K) Q] [Algebra.FiniteType (PowerSeries K) Q] {n c : ℕ}
     (pres : Algebra.Presentation (PowerSeries K) Q (Fin n) (Fin c))
-    [pres.IsRelativeGlobalCompleteIntersection]
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection pres)]
     (hgeneric : Algebra.Smooth (LaurentSeries K) ((LaurentSeries K) ⊗[PowerSeries K] Q))
     {d : ℕ} (hd : n - c ≤ d) :
     ∃ N : ℕ, algebraMap (PowerSeries K) Q PowerSeries.X ^ N ∈
@@ -764,3 +765,4 @@ public theorem exists_flat_essFiniteType_specialFiber_pow_mem_fittingIdeal
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

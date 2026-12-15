@@ -55,14 +55,16 @@ function fields to residue fields.
 * [Stacks Project, Tag 0CCF](https://stacks.math.columbia.edu/tag/0CCF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting the extension of function fields to the residue fields -/
 
@@ -90,8 +92,8 @@ theorem RingHom.isPurelyInseparable_of_ringEquiv {A B C D : Type*}
 inseparable exactly when the extension of residue fields at the generic point is: the two
 extensions are identified by the canonical isomorphisms of a function field with the residue
 field at the generic point. -/
-theorem isPurelyInseparable_functionFieldMap_iff_residueFieldMap {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem isPurelyInseparable_functionFieldMap_iff_residueFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     (functionFieldMap f).IsPurelyInseparable ↔
       (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable := by
   have hsquare := residueFieldMap_comp_genericResidueEquivOfDominant f
@@ -106,8 +108,8 @@ theorem isPurelyInseparable_functionFieldMap_iff_residueFieldMap {X Y : Scheme.{
 
 /-- For a dominant morphism of integral schemes, the extension of function fields is separable
 exactly when the extension of residue fields at the generic point is. -/
-theorem isSeparable_functionField_iff_residueField {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem isSeparable_functionField_iff_residueField {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     @Algebra.IsSeparable Y.functionField X.functionField _ _
         (functionFieldMap f).toAlgebra ↔
       @Algebra.IsSeparable (Y.residueField (f (genericPoint X)))
@@ -122,7 +124,7 @@ theorem isSeparable_functionField_iff_residueField {X Y : Scheme.{u}} (f : X ⟶
 
 /-- A curve over a field has more than one point: a space with at most one point has dimension at
 most zero. -/
-theorem nontrivial_of_isCurve {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
+theorem nontrivial_of_isCurve {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k pX] : Nontrivial X := by
   by_contra h
   have _ : Subsingleton X := not_nontrivial_iff_subsingleton.mp h
@@ -132,13 +134,13 @@ theorem nontrivial_of_isCurve {k : Type u} [Field k] {X : Scheme.{u}} (pX : X �
 
 /-- A dominant morphism from a proper curve over `k` to a curve over `k` is nonconstant: it is
 proper, hence closed, so its dense image is the whole target, which has more than one point. -/
-theorem nontrivial_range_of_isDominant_of_isCurve {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [IsProper pX]
-    (f : X ⟶ Y) (hf : f ≫ pY = pX) [IsDominant f] : (Set.range f).Nontrivial := by
+theorem nontrivial_range_of_isDominant_of_isCurve {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX]
+    (f : X ⟶ Y) (hf : f ≫ pY = pX) [AlgebraicGeometry.IsDominant f] : (Set.range f).Nontrivial := by
   have _ : Nontrivial Y := nontrivial_of_isCurve pY
-  have _ : IsProper (f ≫ pY) := hf ▸ (inferInstance : IsProper pX)
-  have _ : IsProper f := IsProper.of_comp f pY
-  rw [Set.range_eq_univ.mpr (inferInstance : Surjective f).surj]
+  have _ : AlgebraicGeometry.IsProper (f ≫ pY) := hf ▸ (inferInstance : AlgebraicGeometry.IsProper pX)
+  have _ : AlgebraicGeometry.IsProper f := AlgebraicGeometry.IsProper.of_comp f pY
+  rw [Set.range_eq_univ.mpr (inferInstance : AlgebraicGeometry.Surjective f).surj]
   exact Set.nontrivial_univ
 
 /-! ### The relative Frobenius of a smooth curve -/
@@ -146,10 +148,10 @@ theorem nontrivial_range_of_isDominant_of_isCurve {k : Type u} [Field k] {X Y : 
 /-- **[Stacks, Tag 0CCF] at a smooth curve.** The relative Frobenius of a smooth curve over a
 field of characteristic `p` has residue degree `p` at the generic point. -/
 theorem residueDegree_relativeFrobenius_isCurve {k : Type u} [Field k] (p : ℕ) [Fact p.Prime]
-    [CharP k p] (hS : IsInCharacteristic (Spec (.of k)) p) (Z : Over (Spec (.of k)))
-    [IsCurve k Z.hom] [Smooth Z.hom] :
-    (relativeFrobenius (Spec (.of k)) p hS Z).left.residueDegree (genericPoint Z.left) = p := by
-  have h : (relativeFrobenius (Spec (.of k)) p hS Z).left.residueDegree
+    [CharP k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) (Z : Over (AlgebraicGeometry.Spec (.of k)))
+    [IsCurve k Z.hom] [AlgebraicGeometry.Smooth Z.hom] :
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS Z).left.residueDegree (genericPoint Z.left) = p := by
+  have h : (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS Z).left.residueDegree
       (genericPoint Z.left) = p ^ 1 :=
     residueDegree_relativeFrobenius_genericPoint Z.hom p hS (geometricallyReduced_of_smooth Z.hom)
       1 (IsCurve.topologicalKrullDim_eq_one (k := k) (f := Z.hom))
@@ -163,7 +165,7 @@ open InseparableFrobeniusIteration
 
 /-- The composition along the first `n` edges of a chain, read off a family of morphisms to a
 common target satisfying the ladder identity. -/
-theorem chainComp_comp_ladder {S : Scheme.{u}} (C : ℕ → Over S) (g : ∀ i, C i ⟶ C (i + 1))
+theorem chainComp_comp_ladder {S : AlgebraicGeometry.Scheme.{u}} (C : ℕ → Over S) (g : ∀ i, C i ⟶ C (i + 1))
     {T : Over S} (w : ∀ i, C i ⟶ T) (n : ℕ)
     (hladder : ∀ i, i < n → g i ≫ w (i + 1) = w i) :
     chainComp C g n ≫ w n = w 0 := by
@@ -190,18 +192,18 @@ indexing the assembly uses, and the degree of the relative Frobenius of a smooth
 iterated Frobenius twist of X with Y carrying the iterated relative Frobenius to f"]
 theorem existsUnique_nat_existsUnique_iso_nFoldFrobeniusTwist
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hS : IsInCharacteristic (Spec (.of k)) p)
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY] [Smooth pX]
+    (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.Smooth pX]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     (hpure : (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable) :
-    ∃! m : ℕ, ∃! e : nFoldFrobeniusTwist (Spec (.of k)) p hS m (Over.mk pX) ≅ Over.mk pY,
-      nFoldRelativeFrobenius (Spec (.of k)) p hS m (Over.mk pX) ≫ e.hom = Over.homMk f hf := by
+    ∃! m : ℕ, ∃! e : nFoldFrobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS m (Over.mk pX) ≅ Over.mk pY,
+      nFoldRelativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS m (Over.mk pX) ≫ e.hom = Over.homMk f hf := by
   classical
-  have _ : IsDominant f := isDominant_of_nontrivial_range_of_isCurve pX pY f hnonconstant
+  have _ : AlgebraicGeometry.IsDominant f := isDominant_of_nontrivial_range_of_isCurve pX pY f hnonconstant
   let F : Over.mk pX ⟶ Over.mk pY := Over.homMk f hf
-  have _ : IsDominant F.left := inferInstanceAs (IsDominant f)
+  have _ : AlgebraicGeometry.IsDominant F.left := inferInstanceAs (AlgebraicGeometry.IsDominant f)
   have hpureff : (functionFieldMap f).IsPurelyInseparable :=
     (isPurelyInseparable_functionFieldMap_iff_residueFieldMap f).mpr hpure
   obtain ⟨n, Z, g, w, e, hiso, hlast, hstart, hladder, hedge⟩ :=
@@ -228,20 +230,20 @@ theorem existsUnique_nat_existsUnique_iso_nFoldFrobeniusTwist
     rw [hidxlt i hi, hidxsucc i hi]
     generalize (⟨i, hi⟩ : Fin n) = j
     obtain ⟨hdom, -, hns, hdeg⟩ := hedge j
-    have _ : IsDominant (g j).left := hdom
+    have _ : AlgebraicGeometry.IsDominant (g j).left := hdom
     have _ : IsCurve k (Z j.castSucc).obj.hom := (Z _).isCurve
     have _ : IsCurve k (Z j.succ).obj.hom := (Z _).isCurve
-    have _ : IsProper (Z j.castSucc).obj.hom := (Z _).isProper
+    have _ : AlgebraicGeometry.IsProper (Z j.castSucc).obj.hom := (Z _).isProper
     refine ⟨g j, hladder j, ?_, hdeg, ?_⟩
     · exact nontrivial_range_of_isDominant_of_isCurve (Z j.castSucc).obj.hom
         (Z j.succ).obj.hom (g j).left (Over.w (g j))
     · exact isPurelyInseparable_residueFieldMap_genericPoint p (Z j.castSucc).obj.hom
         (Z j.succ).obj.hom (g j).left hdeg
         fun hsep => hns ((isSeparable_functionField_iff_residueField _).mpr hsep)
-  let C : ℕ → Over (Spec (.of k)) := fun i => (Z (idx i)).obj
+  let C : ℕ → Over (AlgebraicGeometry.Spec (.of k)) := fun i => (Z (idx i)).obj
   let W : ∀ i, C i ⟶ Over.mk pY := fun i => w (idx i)
   have hcurve : ∀ i, IsCurve k (C i).hom := fun i => (Z (idx i)).isCurve
-  have hproper : ∀ i, IsProper (C i).hom := fun i => (Z (idx i)).isProper
+  have hproper : ∀ i, AlgebraicGeometry.IsProper (C i).hom := fun i => (Z (idx i)).isProper
   have hreg : ∀ i, IsRegular (C i).left := fun i => (Z (idx i)).isRegular
   let G : ∀ i, C i ⟶ C (i + 1) := fun i =>
     if hi : i < n then (key i hi).choose
@@ -267,13 +269,14 @@ theorem existsUnique_nat_existsUnique_iso_nFoldFrobeniusTwist
     hnonconstant hpure n C G hcurve hproper hreg
     (fun i hi => (hGspec i hi).2.1) (fun i hi => (hGspec i hi).2.2.1)
     (fun i hi => (hGspec i hi).2.2.2) iX iY ?_
-  have hchain : chainComp C G n ≫ W n = W 0 :=
-    chainComp_comp_ladder C G W n fun i hi => (hGspec i hi).1
-  calc iX.inv ≫ chainComp C G n ≫ iY.hom
-      = e' ≫ chainComp C G n ≫ W n := rfl
+  have hchain : InseparableFrobeniusIteration.chainComp C G n ≫ W n = W 0 :=
+    InseparableFrobeniusChainAssembly.chainComp_comp_ladder C G W n fun i hi => (hGspec i hi).1
+  calc iX.inv ≫ InseparableFrobeniusIteration.chainComp C G n ≫ iY.hom
+      = e' ≫ InseparableFrobeniusIteration.chainComp C G n ≫ W n := rfl
     _ = e' ≫ W 0 := by rw [hchain]
     _ = F := hstart'
 
 end AlgebraicGeometry
 
 end
+end Stacks

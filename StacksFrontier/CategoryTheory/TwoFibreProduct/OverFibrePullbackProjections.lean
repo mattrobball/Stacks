@@ -33,15 +33,18 @@ that `CategoryTheory.Functor.fiberIsoOfCartesian` is antisymmetric in its two li
 * [Stacks Project, Tag 0CMT](https://stacks.math.columbia.edu/tag/0CMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒮}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒮}
 
 /-- **Exchanging the two cartesian lifts inverts the comparison of
 `CategoryTheory.Functor.fiberIsoOfCartesian`.** Both the forward comparison of `(φ, φ')` and the
@@ -49,17 +52,17 @@ inverse of the comparison of `(φ', φ)` factor `φ` through `φ'`, which is car
 lemma fiberIsoOfCartesian_symm {Z W : 𝒮} (b : Z ⟶ W) {a : 𝒳} {z z' : p.Fiber Z}
     (φ : z.val ⟶ a) (φ' : z'.val ⟶ a) (hφ : p.IsCartesian b φ) (hφ' : p.IsCartesian b φ') :
     fiberIsoOfCartesian b φ φ' hφ hφ' = (fiberIsoOfCartesian b φ' φ hφ' hφ).symm := by
-  refine Iso.ext (fiber_hom_ext_of_cartesian b φ' hφ' _ _ ?_)
-  rw [Iso.symm_hom, fiberIsoOfCartesian_hom_fac, fiberIsoOfCartesian_inv_fac]
+  refine CategoryTheory.Iso.ext (fiber_hom_ext_of_cartesian b φ' hφ' _ _ ?_)
+  rw [CategoryTheory.Iso.symm_hom, fiberIsoOfCartesian_hom_fac, fiberIsoOfCartesian_inv_fac]
 
 end Functor
 
 namespace TwoFibreProductOver
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
 
 variable [p𝒳.IsFibered] [p𝒴.IsFibered]
@@ -73,7 +76,7 @@ omit [p𝒴.IsFibered] in
 product is the image under the projection of that lift, so the two comparisons are
 `CategoryTheory.Functor.fiberIsoOfCartesian` on the same pair of cartesian lifts in opposite
 orders. -/
-lemma mapPullbackFiberIso_fst_eq (h𝒳 : p𝒳.IsFiberedInGroupoids)
+lemma mapPullbackFiberIso_fst_eq (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
     (hfst : Functor.IsFibredOneMorphism (structureFunctor p𝒳 p𝒴 p𝒮 F G) p𝒳
       (fst p𝒳 p𝒴 p𝒮 F G)) :
     hfst.mapPullbackFiberIso P f =
@@ -84,7 +87,7 @@ omit [p𝒳.IsFibered] in
 /-- **The base-change comparison of the second projection is the inverse of the comparison of the
 `𝒴`-components of a chosen pullback**, by the argument of
 `CategoryTheory.TwoFibreProductOver.mapPullbackFiberIso_fst_eq` on the other side. -/
-lemma mapPullbackFiberIso_snd_eq (h𝒴 : p𝒴.IsFiberedInGroupoids)
+lemma mapPullbackFiberIso_snd_eq (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hsnd : Functor.IsFibredOneMorphism (structureFunctor p𝒳 p𝒴 p𝒮 F G) p𝒴
       (snd p𝒳 p𝒴 p𝒮 F G)) :
     hsnd.mapPullbackFiberIso P f =
@@ -106,13 +109,13 @@ The identity is stated here, where the fibred 1-morphism is a hypothesis of exac
 of use, where it arrives through the projection of a category fibred in groupoids and the two
 spellings agree only at default transparency -- so that no rewriting tactic has to find the
 pattern. -/
-lemma conj_mapPullbackFiberIso_fst (h𝒳 : p𝒳.IsFiberedInGroupoids)
+lemma conj_mapPullbackFiberIso_fst (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
     (hfst : Functor.IsFibredOneMorphism (structureFunctor p𝒳 p𝒴 p𝒮 F G) p𝒳
       (fst p𝒳 p𝒴 p𝒮 F G))
     (g : ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
-        ((structureFunctor p𝒳 p𝒴 p𝒮 F G).pullbackFiber P f)).fst ⟶
+        ((Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f))).fst ⟶
       ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
-        ((structureFunctor p𝒳 p𝒴 p𝒮 F G).pullbackFiber P' f')).fst) :
+        ((Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' f'))).fst) :
     (pullbackFiberFstIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P f h𝒳).inv ≫ g ≫
         (pullbackFiberFstIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P' f' h𝒳).hom =
       (hfst.mapPullbackFiberIso P f).hom ≫ g ≫ (hfst.mapPullbackFiberIso P' f').inv := by
@@ -123,13 +126,13 @@ lemma conj_mapPullbackFiberIso_fst (h𝒳 : p𝒳.IsFiberedInGroupoids)
 omit [p𝒳.IsFibered] in
 /-- **The two conjugations of a morphism of `𝒴`-components agree**, by the argument of
 `CategoryTheory.TwoFibreProductOver.conj_mapPullbackFiberIso_fst` on the other side. -/
-lemma conj_mapPullbackFiberIso_snd (h𝒴 : p𝒴.IsFiberedInGroupoids)
+lemma conj_mapPullbackFiberIso_snd (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hsnd : Functor.IsFibredOneMorphism (structureFunctor p𝒳 p𝒴 p𝒮 F G) p𝒴
       (snd p𝒳 p𝒴 p𝒮 F G))
     (g : ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
-        ((structureFunctor p𝒳 p𝒴 p𝒮 F G).pullbackFiber P f)).snd ⟶
+        ((Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P f))).snd ⟶
       ((toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG V).obj
-        ((structureFunctor p𝒳 p𝒴 p𝒮 F G).pullbackFiber P' f')).snd) :
+        ((Functor.pullbackFiber (structureFunctor p𝒳 p𝒴 p𝒮 F G) P' f'))).snd) :
     (pullbackFiberSndIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P f h𝒴).inv ≫ g ≫
         (pullbackFiberSndIsoOfFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G hF hG P' f' h𝒴).hom =
       (hsnd.mapPullbackFiberIso P f).hom ≫ g ≫ (hsnd.mapPullbackFiberIso P' f').inv := by
@@ -144,3 +147,4 @@ end TwoFibreProductOver
 end CategoryTheory
 
 end
+end Stacks

@@ -30,30 +30,32 @@ surjection of sheaves `X ⟶ Y` replaced by a jointly surjective family.
 * [Stacks Project, Tag 06NR](https://stacks.math.columbia.edu/tag/06NR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `P` be a property of morphisms of schemes which is Zariski local at the source and
 which descends from a composite `f ≫ g` to `g` whenever the singleton `{f}` is refined by an fppf
 covering. Let `g : Y ⟶ Z`, let `𝒰` be an fppf covering of `Y`, and suppose every member `𝒰.f i`
 factors as `k i ≫ f i` with `f i ≫ g` having `P`. Then `g` has `P`. -/
-theorem prop_of_comp_of_fppf_refinement_family (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtSource P]
-    (hdesc : ∀ {A B' C : Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
+theorem prop_of_comp_of_fppf_refinement_family (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    (hdesc : ∀ {A B' C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
       P (f ≫ g) →
-      (∃ 𝒰 : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage B',
+      (∃ 𝒰 : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage B',
         Nonempty (𝒰.toPreZeroHypercover.Hom
           (PreZeroHypercover.singleton.{u + 1, u, u + 1} f))) → P g)
-    {Y Z : Scheme.{u}} (g : Y ⟶ Z) (𝒰 : Scheme.Cover.{v, u} Scheme.fppfPrecoverage Y)
-    {X : 𝒰.I₀ → Scheme.{u}} (f : ∀ i, X i ⟶ Y) (k : ∀ i, 𝒰.X i ⟶ X i)
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) (𝒰 : AlgebraicGeometry.Scheme.Cover.{v, u} AlgebraicGeometry.Scheme.fppfPrecoverage Y)
+    {X : 𝒰.I₀ → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ Y) (k : ∀ i, 𝒰.X i ⟶ X i)
     (hk : ∀ i, k i ≫ f i = 𝒰.f i) (hfg : ∀ i, P (f i ≫ g)) : P g := by
   classical
-  have hmem := (Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).1 𝒰.mem₀
+  have hmem := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).1 𝒰.mem₀
   choose a ha using hmem.1
   let F : (∐ fun y : Y => X (a y)) ⟶ Y := Sigma.desc fun y => f (a y)
   have hF : P (F ≫ g) := by
@@ -61,9 +63,9 @@ theorem prop_of_comp_of_fppf_refinement_family (P : MorphismProperty Scheme.{u})
       ext y
       simp [F]
     rw [hFg]
-    exact IsZariskiLocalAtSource.sigmaDesc fun y => hfg (a y)
-  let 𝒱 : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage Y :=
-    Scheme.Cover.mkOfCovers (ULift.{u + 1} Y) (fun y => 𝒰.X (a y.down))
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun y => hfg (a y)
+  let 𝒱 : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage Y :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (ULift.{u + 1} Y) (fun y => 𝒰.X (a y.down))
       (fun y => 𝒰.f (a y.down))
       (fun x => by
         obtain ⟨z, hz⟩ := ha x
@@ -84,11 +86,11 @@ descends, in the chart sense of Stacks 03MJ, from the composites `f j ≫ g` to 
 family of morphisms of algebraic spaces `f j : X j ⟶ Y` is jointly surjective as a family of
 morphisms of fppf sheaves. -/
 theorem holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
-    (hdesc : ∀ {A B' C : Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    (hdesc : ∀ {A B' C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
       P (f ≫ g) →
-      (∃ 𝒰 : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage B',
+      (∃ 𝒰 : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage B',
         Nonempty (𝒰.toPreZeroHypercover.Hom
           (PreZeroHypercover.singleton.{u + 1, u, u + 1} f))) → P g)
     {J : Type v} {X : J → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -101,13 +103,13 @@ theorem holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective
       (⨆ j, Presheaf.imageSieve (f j) s) ∈ BigFppfOver.topology B S hS U) :
     HoldsOnEveryEtaleChart B S hS P g := by
   classical
-  let Tsch : BigFppfOver B S hS ⥤ Scheme.{u} := BigFppfOver.toScheme B S hS
+  let Tsch : BigFppfOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigFppfOver.toScheme B S hS
   let Et : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tsch
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch
   have : Et.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have : Et.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Et.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition Et
   have : Et.presheaf.IsStableUnderBaseChange :=
@@ -117,7 +119,7 @@ theorem holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective
   let aElem : Y.obj (Opposite.op U) := yonedaEquiv a
   obtain ⟨E, hE, hEimage⟩ :=
     BigFppfOver.exists_isCovering_of_mem_topology B S hS (hf U aElem)
-  let coverU : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage (Tsch.obj U) := by
+  let coverU : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage (Tsch.obj U) := by
     have hFppf : AlgebraicGeometry.IsFppfCovering
         ⟨(BigFppfOver.forget B S hS).obj U, E.map (BigFppfOver.forget B S hS)⟩ :=
       B.isFppfCovering_of_isCovering hE
@@ -154,18 +156,18 @@ theorem holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective
   have hAtlasPB (i : E.I₀) :
       IsPullback (li i) (yoneda.map (ri i)) (atlasT i) (mi i) := by
     simpa [li, ri] using (hqX i).rep.isPullback (mi i)
-  have hriEtale (i : E.I₀) : Etale (Tsch.map (ri i)) :=
+  have hriEtale (i : E.I₀) : AlgebraicGeometry.Etale (Tsch.map (ri i)) :=
     (hqX i).property (mi i) (li i) (ri i) (hAtlasPB i)
-  have hriSurj (i : E.I₀) : Surjective (Tsch.map (ri i)) :=
+  have hriSurj (i : E.I₀) : AlgebraicGeometry.Surjective (Tsch.map (ri i)) :=
     (hatlasTSurj i).property (mi i) (li i) (ri i) (hAtlasPB i)
   let localCover (i : E.I₀) :
-      Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage (Tsch.obj (E.X i)) := by
-    let : Etale (Tsch.map (ri i)) := hriEtale i
-    let : Surjective (Tsch.map (ri i)) := hriSurj i
+      AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage (Tsch.obj (E.X i)) := by
+    let : AlgebraicGeometry.Etale (Tsch.map (ri i)) := hriEtale i
+    let : AlgebraicGeometry.Surjective (Tsch.map (ri i)) := hriSurj i
     refine ⟨PreZeroHypercover.singleton (Tsch.map (ri i)), ?_⟩
     simpa only [PreZeroHypercover.presieve₀_singleton] using
-      Scheme.Hom.singleton_mem_fppfPrecoverage (Tsch.map (ri i))
-  let refinedCover : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage (Tsch.obj U) :=
+      AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage (Tsch.map (ri i))
+  let refinedCover : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage (Tsch.obj U) :=
     coverU.bind localCover
   have hfactor' (i : E.I₀) : yoneda.preimage (li i) ≫ qUsite i = ri i ≫ E.f i :=
     yoneda.map_injective (by
@@ -196,7 +198,7 @@ theorem holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective
 as a family of morphisms of fppf sheaves, and let `g : Y ⟶ Z`. If every composite `f j ≫ g` is
 flat, then `g` is flat. -/
 theorem isFlat_of_comp_of_jointlyLocallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type v} {X : J → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : ∀ j, IsAlgebraicSpace B S hS (X j))
@@ -206,17 +208,17 @@ theorem isFlat_of_comp_of_jointlyLocallySurjective
     (hf : ∀ (U : BigFppfOver B S hS) (s : Y.obj (Opposite.op U)),
       (⨆ j, Presheaf.imageSieve (f j) s) ∈ BigFppfOver.topology B S hS U) :
     IsFlat B S hS g := by
-  have : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat.{u})
   exact holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective B S hS
-    (@Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f' g' _ hcover => flat_of_comp_of_fppf_refinement f' g' hcover) hX hY f g hfg hf
 
 /-- Let `f j : X j ⟶ Y` be morphisms of algebraic spaces over `S` which are jointly surjective
 as a family of morphisms of fppf sheaves, and let `g : Y ⟶ Z`. If every composite `f j ≫ g` is
 locally of finite presentation, then so is `g`. -/
 theorem isLocallyOfFinitePresentation_of_comp_of_jointlyLocallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type v} {X : J → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : ∀ j, IsAlgebraicSpace B S hS (X j))
@@ -226,10 +228,10 @@ theorem isLocallyOfFinitePresentation_of_comp_of_jointlyLocallySurjective
     (hf : ∀ (U : BigFppfOver B S hS) (s : Y.obj (Opposite.op U)),
       (⨆ j, Presheaf.imageSieve (f j) s) ∈ BigFppfOver.topology B S hS U) :
     IsLocallyOfFinitePresentation B S hS g := by
-  have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
   exact holdsOnEveryEtaleChart_of_comp_of_jointlyLocallySurjective B S hS
-    (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f' g' _ hcover => locallyOfFinitePresentation_of_comp_of_fppf_refinement f' g' hcover)
     hX hY f g hfg hf
 
@@ -238,3 +240,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

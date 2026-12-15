@@ -58,15 +58,17 @@ algebra all happens on the cohomology side of that bijection.
 * [Stacks Project, Tag 0CCP](https://stacks.math.columbia.edu/tag/0CCP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.LinearSeries
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper f]
   {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ}
 
 /-- The two members `b i₀` and `b i₁` of a basis of the chosen space of sections of a linear
@@ -124,3 +126,4 @@ theorem exists_basis_seriesSections_pencil (E : LinearSeries k f hdim d r)
 end AlgebraicGeometry.LinearSeries
 
 end
+end Stacks

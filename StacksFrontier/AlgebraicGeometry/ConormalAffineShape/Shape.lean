@@ -172,7 +172,7 @@ below is phrased at `⊤` of `i ⁻¹ᵁ V` rather than at `V` of `X`; see the n
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

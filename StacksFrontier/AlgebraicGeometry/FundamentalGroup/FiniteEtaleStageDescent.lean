@@ -25,11 +25,13 @@ it satisfies.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `Φ : F.obj A ⟶ F.obj B` satisfies `F.map τA ≫ Φ = Φ ≫ F.map τB`, then its conjugate
 `α.inv.app A ≫ Φ ≫ α.hom.app B` by an isomorphism `α : F ≅ G` satisfies the same relation for `G`.
@@ -51,7 +53,7 @@ theorem comm_map {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {A B : C}
   rw [← F.map_comp, hΦ, F.map_comp]
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-  {Y : Scheme.{u}} (r : Y ⟶ Spec (.of k))
+  {Y : AlgebraicGeometry.Scheme.{u}} (r : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 omit [Algebra.IsAlgebraic k K] in
 /-- The transition maps `Y ×_k E_i ⟶ Y ×_k E_j` of `fextPullbackDiagram` commute with the
@@ -90,21 +92,21 @@ theorem exists_stage_hom_of_baseChange [CompactSpace Y] [QuasiSeparatedSpace Y] 
   let D := fextPullbackDiagram (k := k) (K := K) Y r
   let c := fextPullbackCone (k := k) (K := K) Y r
   have hc : IsLimit c := fextPullbackConeIsLimit (k := k) (K := K) Y r
-  have : ∀ {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g) :=
+  have : ∀ {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) :=
     fun g => fextPullbackTransition_isAffineHom Y r g
   have : ∀ i : (FExt k K)ᵒᵖ, CompactSpace (D.obj i) := fun i =>
-    inferInstanceAs (CompactSpace (pullback (spectrumMap k i.unop.val) r : Scheme.{u}))
-  have : ∀ i : (FExt k K)ᵒᵖ, IsAffineHom (pullback.snd (spectrumMap k i.unop.val) r) :=
+    inferInstanceAs (CompactSpace (Limits.pullback (spectrumMap k i.unop.val) r : AlgebraicGeometry.Scheme.{u}))
+  have : ∀ i : (FExt k K)ᵒᵖ, AlgebraicGeometry.IsAffineHom (pullback.snd (spectrumMap k i.unop.val) r) :=
     fun i =>
-      let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) r :=
-        ⟨fun sq H => isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
+      let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) r :=
+        ⟨fun sq H => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
       MorphismProperty.pullback_snd _ _ inferInstance
   have : ∀ i : (FExt k K)ᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i =>
-    have h1 : IsSeparated (pullback.snd (spectrumMap k i.unop.val)
-        r) := IsSeparated.of_isAffineHom _
-    have h2 : QuasiSeparated (pullback.snd (spectrumMap k i.unop.val) r) := inferInstance
-    @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd (spectrumMap k i.unop.val) r) _ h2
-  let eK : pullback r (spectrumMap k K) ≅ c.pt := pullbackSymmetry r (spectrumMap k K)
+    have h1 : AlgebraicGeometry.IsSeparated (pullback.snd (spectrumMap k i.unop.val)
+        r) := AlgebraicGeometry.IsSeparated.of_isAffineHom _
+    have h2 : AlgebraicGeometry.QuasiSeparated (pullback.snd (spectrumMap k i.unop.val) r) := inferInstance
+    @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd (spectrumMap k i.unop.val) r) _ h2
+  let eK : Limits.pullback r (spectrumMap k K) ≅ c.pt := pullbackSymmetry r (spectrumMap k K)
   let sK := pullback.snd (spectrumMap k K) r
   let sE : ∀ i : (FExt k K)ᵒᵖ, D.obj i ⟶ Y := fun i => pullback.snd (spectrumMap k i.unop.val) r
   -- step 1: transport to the apex of the limit cone
@@ -178,3 +180,4 @@ theorem exists_stage_hom_of_baseChange [CompactSpace Y] [QuasiSeparatedSpace Y] 
     (by simpa only [Functor.map_comp, Functor.comp_map] using hfS a)
 
 end AlgebraicGeometry
+end Stacks

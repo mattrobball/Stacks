@@ -106,17 +106,19 @@ essential-image clause rather than an assertion of the source, and that clause i
 * [Stacks Project, Tag 03D1](https://stacks.math.columbia.edu/tag/03D1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- The small étale direct image of a sheaf of sets at the universe of the schemes has at most
@@ -135,9 +137,9 @@ theorem subsingleton_smallEtaleDirectImage_sections_of_isEmpty (i : Z ⟶ X)
       ((smallBaseChange B S hS i hi).obj V) :=
     SmallEtale.bot_mem_topology B S hS Z.obj _ hV
   have e := (smallEtaleDirectImageIsoSheafPushforward B S hS i hi).app F
-  obtain ⟨t, ht⟩ := Presheaf.exists_eq_section_of_sheafTheoreticallyEmptySite
+  obtain ⟨t, ht⟩ := CategoryTheory.Presheaf.exists_eq_section_of_sheafTheoreticallyEmptySite
     (A := Type u) (SmallEtale.topology B S hS Z.obj) F.property hemp
-  have hbij : Function.Bijective ((Sheaf.sectionsFunctor _ (op V)).map e.hom) :=
+  have hbij : Function.Bijective ((CategoryTheory.Sheaf.sectionsFunctor _ (op V)).map e.hom) :=
     (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
   exact ⟨fun a b => hbij.1 ((ht _).trans (ht _).symm)⟩
 
@@ -200,3 +202,4 @@ theorem subsingleton_sections_of_chartPreimage_eq_empty (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,13 +18,13 @@ derived category of the open subscheme.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -46,20 +46,20 @@ invertible. The restrictions are carried to the slice sites by `overEquiv`, wher
 `Stacks.Cohomology.SliceDerivedSheafHom.isInvertible_of_isInvertible_restriction` applies. -/
 theorem isInvertible_of_isInvertible_restrictFunctor_standard {ι : Type*} (U : ι → X.Opens)
     (hU : iSup U = ⊤) (K : DerivedCategory X.Modules)
-    (hK : ∀ i, letI := Scheme.Modules.derivedMonoidal (U i).toScheme
-      MonoidalCategory.IsInvertible
+    (hK : ∀ i, letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal (U i).toScheme
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((Scheme.Modules.restrictFunctor (U i).ι).mapDerivedCategory.obj K)) :
-    letI := Scheme.Modules.derivedMonoidal X
-    MonoidalCategory.IsInvertible K := by
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+    CategoryTheory.MonoidalCategory.IsInvertible K := by
   have hY : (Stacks.SheafOfModules.ringedSite X.sheaf).J.CoversTop U :=
     (Opens.coversTop_iff _ _).2 (TopologicalSpace.IsOpenCover.mk hU)
   have h := Stacks.Cohomology.SliceDerivedSheafHom.isInvertible_of_isInvertible_restriction
     (Stacks.SheafOfModules.ringedSite X.sheaf) hY K fun i =>
       Stacks.SheafOfModules.OverEquivTensor.isInvertible_derivedTensorMonoidal_of_iso X (U i)
         _ (hK i) ((Stacks.SheafOfModules.derivedOverFunctorEquiv (U i)).app K)
-  exact @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
-      (RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _ _
-      (Scheme.Modules.derivedMonoidal X) (Scheme.Modules.derivedSymmetric X).toBraidedCategory
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _ _
+      (AlgebraicGeometry.Scheme.Modules.derivedMonoidal X) (AlgebraicGeometry.Scheme.Modules.derivedSymmetric X).toBraidedCategory
       (𝟭 _)
       (fun A B => (((Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.sheaf
         (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct.{u, u + 1}
@@ -75,12 +75,12 @@ If the restriction of `K ∈ D(𝒪_X)` to each open subscheme `U i` is an inver
 [Stacks, Tag 0FPT] on both sides. -/
 theorem isInvertible_of_isInvertible_restrictFunctor {ι : Type*} (U : ι → X.Opens)
     (hU : iSup U = ⊤) (K : DerivedCategory X.Modules)
-    (hK : ∀ i, letI := Scheme.Modules.derivedMonoidal (U i).toScheme
-      MonoidalCategory.IsInvertible
+    (hK : ∀ i, letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal (U i).toScheme
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((Scheme.Modules.restrictFunctor (U i).ι).mapDerivedCategory.obj K)) :
-    letI := Scheme.Modules.derivedMonoidal X
-    MonoidalCategory.IsInvertible K := by
-  refine (Scheme.Modules.isInvertible_standard_iff X K).1
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+    CategoryTheory.MonoidalCategory.IsInvertible K := by
+  refine (AlgebraicGeometry.Scheme.Modules.isInvertible_standard_iff X K).1
     (isInvertible_of_isInvertible_restrictFunctor_standard U hU K fun i => ?_)
   let W := U i
   let Φ := StacksDraft.DerivedModel.schemeModulesComparison W.toScheme
@@ -92,10 +92,10 @@ theorem isInvertible_of_isInvertible_restrictFunctor {ι : Type*} (U : ι → X.
         (hd₁ := HasDerivedCategory.standard _) (Scheme.Modules.restrictFunctor W.ι)).app K ≪≫
       Stacks.Injectives.mapDerivedCategoryObjIso X.Modules
         (Scheme.Modules.restrictFunctor W.ι) K
-  exact @MonoidalCategory.isInvertible_of_iso _ _
-    (@Scheme.Modules.derivedMonoidal W.toScheme (HasDerivedCategory.standard _)) _ _
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _
+    (@AlgebraicGeometry.Scheme.Modules.derivedMonoidal W.toScheme (HasDerivedCategory.standard _)) _ _
     (Φ.functor.preimageIso c).symm
-    ((Scheme.Modules.isInvertible_standard_iff W.toScheme _).2 (hK i))
+    ((AlgebraicGeometry.Scheme.Modules.isInvertible_standard_iff W.toScheme _).2 (hK i))
 
 end Stacks.Duality
 

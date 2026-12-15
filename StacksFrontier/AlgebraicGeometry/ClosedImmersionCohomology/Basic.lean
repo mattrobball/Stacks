@@ -85,8 +85,8 @@ acyclic on the pushforward of an injective sheaf of modules. No hypothesis on `i
 acyclicity that makes the Leray comparison of an arbitrary morphism available. -/
 theorem rightAcyclic_moduleGlobalSections_pushforward_injective
     (I : Z.Modules) (hI : Injective I) :
-    (moduleGlobalSections X).rightAcyclic
-      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections X)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I)) :=
   @Stacks.Cohomology.PushforwardAcyclic.pushforward_injective_rightAcyclic _ _
     (asRingedSpaceHom i) I hI ⊤
 

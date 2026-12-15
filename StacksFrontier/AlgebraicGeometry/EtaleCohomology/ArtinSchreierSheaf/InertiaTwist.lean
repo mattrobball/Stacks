@@ -119,12 +119,12 @@ fixes no nonzero vector, and every vector is `M v - v`. -/
 theorem exists_forall_invariants_eq_bot_and_subsingleton_coinvariants {π : A}
     (hπ : Irreducible π) {F E : Type} [Field F] [TopologicalSpace F] [IsTopologicalRing F]
     [T1Space F] [Field E] [Algebra F E] {d : ℕ} (b : Module.Basis (Fin d) F E) {m : ℕ}
-    (τ : EtaleFundamentalGroup (Spec (.of R)) ((algebraicClosureGeometricPoint
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of R)) ((AlgebraicGeometry.algebraicClosureGeometricPoint
       ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) Ω).map
         ((Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R))))) →* GL (Fin m) E)
     (hτ : Continuous (restrictScalarsRep b τ)) (ψ : AddChar k E) (hψ : ψ ≠ 1) :
     ∃ N : ℕ, ∀ (n : ℕ) (u : A), N < n → ¬ p ∣ n → IsUnit u → ∀ (g : R)
-      (p₀ : (finiteEtaleFiberFunctor ((algebraicClosureGeometricPoint
+      (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor ((AlgebraicGeometry.algebraicClosureGeometricPoint
         ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) Ω).map
           ((Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R)))))).obj
             (cover k R g)),
@@ -143,7 +143,7 @@ theorem exists_forall_invariants_eq_bot_and_subsingleton_coinvariants {π : A}
   classical
   let K := (Spec (.of R)).residueField (genericPoint (Spec (.of R)))
   let := IsIntegralClosure.MulSemiringAction A K L (integralClosure A L)
-  let φ := galoisToFundamentalGroup (Spec (.of R)) L Ω
+  let φ := AlgebraicGeometry.galoisToFundamentalGroup (Spec (.of R)) L Ω
   let ρ₀ : Gal(L/K) →* GL (Fin (m * d)) F := restrictScalarsRep b (τ.comp φ.toMonoidHom)
   let T : k → Matrix (Fin (m * d)) (Fin (m * d)) F :=
     fun c => restrictScalarsMatrix b (Matrix.scalar (Fin m) (ψ (-c)))

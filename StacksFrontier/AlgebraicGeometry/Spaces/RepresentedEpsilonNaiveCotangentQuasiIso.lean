@@ -18,19 +18,21 @@ two differentials (`CochainComplex.quasiIso_of_isZero_X_of_isIso_kernel_cokernel
 * `AlgebraicGeometry.Space.quasiIso_representedEpsilonNaiveCotangentMap_of_isIso`: the reduction.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 attribute [local instance]
   AlgebraicGeometry.Space.wEqualsLocallyBijective_representedSmallEtale_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- `ε^*NL_{X₀/Y₀}` has no terms outside degrees `-1` and `0`. -/
@@ -40,7 +42,7 @@ theorem isZero_representedEpsilonPullback_naiveCotangent_X (i : ℤ) (hneg : i �
       (ComplexShape.up ℤ)).obj (representedZariskiToposNaiveCotangentComplex B S hS φ)).X i) :=
   Functor.map_isZero _
     (Stacks.SheafOfModules.naiveCotangentComplex_isZero_X.{u, u, u, u + 1}
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J _ _ _ i hneg hzero)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J _ _ _ i hneg hzero)
 
 /-- `NL_{X/Y}` has no terms outside degrees `-1` and `0`. -/
 theorem isZero_representedSpaceNaiveCotangentComplex_X (i : ℤ) (hneg : i ≠ -1)
@@ -74,3 +76,4 @@ theorem quasiIso_representedEpsilonNaiveCotangentMap_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

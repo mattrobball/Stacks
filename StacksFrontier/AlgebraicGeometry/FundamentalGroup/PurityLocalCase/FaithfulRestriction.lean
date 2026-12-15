@@ -63,6 +63,7 @@ exactly when it does not contain `f`.
 * [Stacks Project, Tag 0BLN](https://stacks.math.columbia.edu/tag/0BLN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -70,6 +71,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.LocalLefschetzSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `R` be a Noetherian local ring, let `f` be in its maximal ideal and let `p` be a prime
 not containing `f` with `dim (R / p) ≥ 2`. Then there is a non-closed prime above `p` which
@@ -162,12 +164,12 @@ private theorem connectedComponents_eq_of_specializes {T : Type*} [TopologicalSp
 
 /-- The restriction `U₀ ⟶ U` is a closed immersion. -/
 private theorem isClosedImmersion_U₀ToU (S : LocalLefschetzSituation.{u}) :
-    IsClosedImmersion S.U₀ToU := by
-  have : IsClosedImmersion S.X₀ToX :=
-    IsClosedImmersion.spec_of_surjective
+    AlgebraicGeometry.IsClosedImmersion S.U₀ToU := by
+  have : AlgebraicGeometry.IsClosedImmersion S.X₀ToX :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (Ideal.Quotient.mk S.principalIdeal))
       Ideal.Quotient.mk_surjective
-  change IsClosedImmersion (S.X₀ToX ∣_ S.UOpen)
+  change AlgebraicGeometry.IsClosedImmersion (S.X₀ToX ∣_ S.UOpen)
   infer_instance
 
 /-- Given a non-closed point `x` of `Spec A` such that every minimal prime specializing to `x` and
@@ -273,7 +275,7 @@ noncomputable def homToOpen (S : LocalLefschetzSituation.{u}) {W : S.X.Opens}
 lemma homToOpen_comp_ι (S : LocalLefschetzSituation.{u}) {W : S.X.Opens}
     (h : S.U₀Open ≤ S.X₀ToX ⁻¹ᵁ W) :
     S.homToOpen h ≫ W.ι = S.U₀ToU ≫ S.UOpen.ι := by
-  rw [homToOpen, Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι,
+  rw [homToOpen, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι,
     S.U₀ToU_comp_immersion]
 
 /-- **Stacks Project, Tag 0BLN.** In the local Lefschetz situation let `U'` be an open of `X`
@@ -287,9 +289,9 @@ theorem faithful_finiteEtaleBaseChange_of_hasLargeMissingComponents
     (finiteEtaleBaseChange r).Faithful := by
   have := isClosedImmersion_U₀ToU S
   have hfactor : r ≫ S.X.homOfLE hW = S.U₀ToU :=
-    (cancel_mono S.UOpen.ι).1 (by rwa [Category.assoc, Scheme.homOfLE_ι])
-  have : IsClosedImmersion (r ≫ S.X.homOfLE hW) := hfactor ▸ inferInstance
-  have : IsClosedImmersion r := IsClosedImmersion.of_comp r (S.X.homOfLE hW)
+    (cancel_mono S.UOpen.ι).1 (by rwa [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι])
+  have : AlgebraicGeometry.IsClosedImmersion (r ≫ S.X.homOfLE hW) := hfactor ▸ inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion r := AlgebraicGeometry.IsClosedImmersion.of_comp r (S.X.homOfLE hW)
   apply Stacks.FundamentalGroup.faithful_finiteEtaleRestriction_of_components_meet r
   intro c
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
@@ -443,7 +445,7 @@ theorem exists_le_finiteEtaleBaseChange_map_eq (S : LocalLefschetzSituation.{u})
   refine ⟨W, hWU₀, hWV, ?_⟩
   have hfg : S.homToOpen hVU₀ = S.homToOpen hWU₀ ≫ S.X.homOfLE hWV := by
     apply (cancel_mono V.ι).1
-    rw [S.homToOpen_comp_ι, Category.assoc, Scheme.homOfLE_ι, S.homToOpen_comp_ι]
+    rw [S.homToOpen_comp_ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, S.homToOpen_comp_ι]
   let F := finiteEtaleBaseChange (S.homToOpen hWU₀)
   let G := finiteEtaleBaseChange (S.X.homOfLE hWV)
   let α : finiteEtaleBaseChange (S.homToOpen hVU₀) ≅ G ⋙ F :=
@@ -457,3 +459,4 @@ theorem exists_le_finiteEtaleBaseChange_map_eq (S : LocalLefschetzSituation.{u})
 end AlgebraicGeometry.LocalLefschetzSituation
 
 end
+end Stacks

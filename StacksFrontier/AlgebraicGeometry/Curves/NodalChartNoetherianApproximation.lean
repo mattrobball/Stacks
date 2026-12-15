@@ -91,7 +91,7 @@ public theorem nonempty_nodalChartNeighbourhood_of_resLE
 
 /-- At-worst-nodality of relative dimension one is invariant under isomorphism. -/
 private instance : MorphismProperty.RespectsIso
-    (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Nodality of a base change read through `CategoryTheory.Over.pullback`, which is the shape in
@@ -99,15 +99,15 @@ which [Stacks, Tag 0C5F] is stated, is nodality of the second projection of the 
 differ by the isomorphism `pullback (𝟙 S) h ≅ T`. -/
 public theorem isAtWorstNodal_overPullback_iff {S T : Scheme.{u}} (h : T ⟶ S) {Y : Scheme.{u}}
     (q : Y ⟶ S) :
-    IsAtWorstNodalOfRelativeDimensionOne
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
         ((Over.pullback h).map (Over.homMk q (by simp) :
           Over.mk q ⟶ Over.mk (𝟙 S))).left ↔
-      IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q h) := by
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q h) := by
   have hiso : IsIso (pullback.snd (𝟙 S) h) :=
     (MorphismProperty.isomorphisms Scheme.{u}).of_isPullback
       (IsPullback.of_hasPullback (𝟙 S) h) inferInstance
   rw [← MorphismProperty.cancel_right_of_respectsIso
-    (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) _
+    (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) _
     (pullback.snd (𝟙 S) h)]
   exact Iff.of_eq (congrArg _ (Over.w ((Over.pullback h).map (Over.homMk q (by simp) :
     Over.mk q ⟶ Over.mk (𝟙 S)))))
@@ -134,11 +134,11 @@ public theorem nonempty_nodalChartNeighbourhood_of_isLimit
     [∀ {i j : I} (a : i ⟶ j), IsAffineHom (D.map a)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, IsAffine (D.obj i)] [IsAffine c.pt]
     {X : Scheme.{u}} (f : X ⟶ c.pt)
-    (hfp : FinitePresentation f) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
-    {x : X} (hxsing : x ∈ Set.range (relativeSingularIdeal f).subschemeι.base)
+    (hfp : AlgebraicGeometry.FinitePresentation f) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
+    {x : X} (hxsing : x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base)
     (H : ∀ (i : I) (Z : Scheme.{u}) (r : Z ⟶ D.obj i) (z : Z),
-      IsAtWorstNodalOfRelativeDimensionOne r →
-      z ∈ Set.range (relativeSingularIdeal r).subschemeι.base →
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne r →
+      z ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal r).subschemeι.base →
       Nonempty (NodalChartNeighbourhood r z)) :
     Nonempty (NodalChartNeighbourhood f x) := by
   classical
@@ -151,12 +151,12 @@ public theorem nonempty_nodalChartNeighbourhood_of_isLimit
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace q
   have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated q
   -- the base change of the model to the limit is nodal, in the shape Tag 0C5F consumes
-  have hmodel : IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q (c.π.app i)) := by
+  have hmodel : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q (c.π.app i)) := by
     have hsnd : (hpb.isoIsPullback Y c.pt
           (IsPullback.of_hasPullback q (c.π.app i))).hom ≫ pullback.snd q (c.π.app i) = f :=
       hpb.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback q (c.π.app i))
     rw [← MorphismProperty.cancel_left_of_respectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u})
       (hpb.isoIsPullback Y c.pt (IsPullback.of_hasPullback q (c.π.app i))).hom
       (pullback.snd q (c.π.app i)), hsnd]
     exact hf
@@ -178,7 +178,7 @@ public theorem nonempty_nodalChartNeighbourhood_of_isLimit
   have hw : g ≫ q = (f ≫ c.π.app j) ≫ D.map a := by
     rw [Category.assoc, c.w a]
     exact hpb.w
-  set g' : X ⟶ (pullback q (D.map a) : Scheme.{u}) := hA.lift g (f ≫ c.π.app j) hw with hg'
+  set g' : X ⟶ (Limits.pullback q (D.map a) : Scheme.{u}) := hA.lift g (f ≫ c.π.app j) hw with hg'
   have hg'fst : g' ≫ pullback.fst q (D.map a) = g := hA.lift_fst _ _ _
   have hg'snd : g' ≫ pullback.snd q (D.map a) = f ≫ c.π.app j := hA.lift_snd _ _ _
   have hB : IsPullback g' f (pullback.snd q (D.map a)) (c.π.app j) := by
@@ -188,16 +188,16 @@ public theorem nonempty_nodalChartNeighbourhood_of_isLimit
   -- the point stays a point of the relative singular subscheme
   have : LocallyOfFinitePresentation (pullback.snd q (D.map a)) :=
     AlgebraicGeometry.locallyOfFinitePresentation hja.1.1
-  have hcomap : (relativeSingularIdeal (pullback.snd q (D.map a))).comap g' =
-      relativeSingularIdeal f :=
-    relativeSingularIdeal_comap_of_isPullback g' f (pullback.snd q (D.map a)) (c.π.app j) hB
-  have hrange : Set.range (relativeSingularIdeal f).subschemeι.base =
-      g'.base ⁻¹' Set.range (relativeSingularIdeal (pullback.snd q (D.map a))).subschemeι.base := by
+  have hcomap : (AlgebraicGeometry.relativeSingularIdeal (pullback.snd q (D.map a))).comap g' =
+      AlgebraicGeometry.relativeSingularIdeal f :=
+    AlgebraicGeometry.relativeSingularIdeal_comap_of_isPullback g' f (pullback.snd q (D.map a)) (c.π.app j) hB
+  have hrange : Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base =
+      g'.base ⁻¹' Set.range (AlgebraicGeometry.relativeSingularIdeal (pullback.snd q (D.map a))).subschemeι.base := by
     rw [← hcomap]
     simp
   rw [hrange] at hxsing
   -- the conclusion at the stage, base changed back to the limit
-  obtain ⟨d⟩ := H j (pullback q (D.map a)) (pullback.snd q (D.map a)) (g'.base x) hja hxsing
+  obtain ⟨d⟩ := H j (Limits.pullback q (D.map a)) (pullback.snd q (D.map a)) (g'.base x) hja hxsing
   exact nonempty_nodalChartNeighbourhood_of_isPullback_isAffine hB rfl d
 
 end Stacks.NodalEtaleLocalStructure

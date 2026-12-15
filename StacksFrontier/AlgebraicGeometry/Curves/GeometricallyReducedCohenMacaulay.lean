@@ -46,20 +46,22 @@ reducedness of that fibre.
 * [Stacks Project, Tag 0344](https://stacks.math.columbia.edu/tag/0344)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A reduced locally Noetherian scheme of dimension at most one is Cohen–Macaulay. Reducedness
 gives Serre's condition `(S₁)`, which in dimension at most one forces the depth of every local
 ring to equal its dimension. -/
 @[ega "IV 5.7.8" "more general", ega "IV 6.11.9" "partial"]
-theorem isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsReduced X] (hX : topologicalKrullDim X ≤ 1) :
+theorem isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsReduced X] (hX : topologicalKrullDim X ≤ 1) :
     IsCohenMacaulay X := by
   rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk] at hX
   refine (isCohenMacaulay_iff_forall_hasPropertySk X).2 fun k =>
@@ -74,20 +76,20 @@ theorem isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one (X : Scheme.{
 /-- A scheme which is geometrically reduced over a field is reduced: it is its own base change
 along the identity of the base. -/
 @[ega "IV 4.6.1" "(b) ⇒ (e)", ega "IV 7.3.9" "more general"]
-theorem isReduced_of_geometricallyReduced {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [GeometricallyReduced f] : IsReduced X :=
-  GeometricallyReduced.geometrically_isReduced (𝟙 (Spec (.of k))) (𝟙 X) f (.id_horiz f)
+theorem isReduced_of_geometricallyReduced {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyReduced f] : AlgebraicGeometry.IsReduced X :=
+  AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced (𝟙 (AlgebraicGeometry.Spec (.of k))) (𝟙 X) f (.id_horiz f)
 
 /-- **A geometrically reduced curve is Cohen–Macaulay.** A scheme of dimension at most one which
 is locally of finite type and geometrically reduced over a field is Cohen–Macaulay. -/
 @[stacks 0E1G "the inclusion read on a curve over a field, the curves being the objects of the \
   stack parametrized by a field-valued point", ega "IV 5.7.8" "special case"]
 theorem isCohenMacaulay_of_geometricallyReduced_of_topologicalKrullDim_le_one {k : Type u}
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [GeometricallyReduced f]
-    [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyReduced f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
     IsCohenMacaulay X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsReduced X := isReduced_of_geometricallyReduced f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_geometricallyReduced f
   isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one X hX
 
 /-- **A geometrically reduced fibre of dimension at most one is Cohen–Macaulay.** For a morphism
@@ -95,13 +97,14 @@ of schemes which is locally of finite type with geometrically reduced fibres, ev
 dimension at most one is Cohen–Macaulay. -/
 @[stacks 0E1G "the inclusion read fibrewise on a family of curves", ega "IV 5.7.8" "special case"]
 theorem isCohenMacaulay_fiber_of_geometricallyReduced_of_topologicalKrullDim_le_one
-    {X S : Scheme.{u}} (f : X ⟶ S) [GeometricallyReduced f] [LocallyOfFiniteType f] (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.LocallyOfFiniteType f] (s : S)
     (hX : topologicalKrullDim (f.fiber s) ≤ 1) :
     IsCohenMacaulay (f.fiber s) := by
-  have : IsLocallyNoetherian (f.fiber s) :=
-    inferInstanceAs (IsLocallyNoetherian (Limits.pullback f (S.fromSpecResidueField s)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f (S.fromSpecResidueField s)))
   exact isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one (f.fiber s) hX
 
 end AlgebraicGeometry
 
 end
+end Stacks

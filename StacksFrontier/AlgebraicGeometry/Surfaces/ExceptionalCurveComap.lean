@@ -34,27 +34,29 @@ the exceptional divisor of the blowup of the inverse-image centre — which is o
 *propositionally* the inverse image of the exceptional divisor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An exceptional curve of the first kind descends along an inverse image.** If the
 scheme-theoretic inverse image of an effective Cartier divisor `D ⊆ Y` along `q : X ⟶ Y` is again
 an effective Cartier divisor, the induced morphism of closed subschemes is an isomorphism, and
 that inverse image is an exceptional curve of the first kind over `k`, then `D` is an exceptional
 curve of the first kind over `k`. -/
-theorem exists_isExceptionalCurveOfFirstKind_of_comap {X Y : Scheme.{u}} (q : X ⟶ Y)
+theorem exists_isExceptionalCurveOfFirstKind_of_comap {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y)
     (D : Y.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     (hD : Stacks.Divisors.IsPullbackDefined q D)
     (hiso : IsIso (Stacks.Divisors.comapSubschemeMap' q D))
     (D' : X.IdealSheafData) (hD' : D' = D.comap q)
     (k : Type u) [Field k] (e : projectiveLineProj k ≅ D'.subscheme)
-    (hE : D'.IsExceptionalCurveOfFirstKind k e) :
-    ∃ e' : projectiveLineProj k ≅ D.subscheme, D.IsExceptionalCurveOfFirstKind k e' := by
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e)) :
+    ∃ e' : projectiveLineProj k ≅ D.subscheme, (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e') := by
   subst hD'
   have := hiso
   refine ⟨e ≪≫ asIso (Stacks.Divisors.comapSubschemeMap' q D), ‹_›, ⟨?_⟩⟩
@@ -66,3 +68,4 @@ theorem exists_isExceptionalCurveOfFirstKind_of_comap {X Y : Scheme.{u}} (q : X 
 end AlgebraicGeometry
 
 end
+end Stacks

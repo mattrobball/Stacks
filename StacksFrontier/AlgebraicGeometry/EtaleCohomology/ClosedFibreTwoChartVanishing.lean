@@ -131,35 +131,35 @@ variable (A : Type u) [CommRing A] [IsLocalRing A]
 the closed-fibre inclusion of the two standard charts of `P¹_A` cover the closed fibre, the
 standard charts covering `P¹_A`. -/
 public theorem sup_preimage_standardOpen_closedFibre_eq_top :
-    (closedFibreInclusion A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
-        ProjectiveSpace.standardOpen 1 (Spec (.of A)) 0) ⊔
-      (closedFibreInclusion A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
-        ProjectiveSpace.standardOpen 1 (Spec (.of A)) 1) = ⊤ := by
+    (closedFibreInclusion A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
+        AlgebraicGeometry.ProjectiveSpace.standardOpen 1 (Spec (.of A)) 0) ⊔
+      (closedFibreInclusion A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
+        AlgebraicGeometry.ProjectiveSpace.standardOpen 1 (Spec (.of A)) 1) = ⊤ := by
   have h := Scheme.Hom.iSup_preimage_eq_top
-    (closedFibreInclusion A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)))
-    (ProjectiveSpace.iSup_standardOpen_eq_top 1 (Spec (.of A)))
+    (closedFibreInclusion A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)))
+    (AlgebraicGeometry.ProjectiveSpace.iSup_standardOpen_eq_top 1 (Spec (.of A)))
   rwa [fin_two_iSup] at h
 
 /-- **The two charts of the closed fibre of the projective line are affine.**  The closed-fibre
 inclusion is a closed immersion, hence an affine morphism, so the preimage of an affine open is
 affine;  the standard charts of `P¹_A` are affine over an affine base. -/
 public theorem isAffineOpen_preimage_standardOpen_closedFibre (i : Fin 2) :
-    IsAffineOpen (closedFibreInclusion A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
-      ProjectiveSpace.standardOpen 1 (Spec (.of A)) i) :=
+    IsAffineOpen (closedFibreInclusion A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
+      AlgebraicGeometry.ProjectiveSpace.standardOpen 1 (Spec (.of A)) i) :=
   have : IsAffineHom (closedFibreInclusion A
-      ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))) :=
+      ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))) :=
     have : IsClosedImmersion (closedFibreInclusion A
-        ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))) :=
+        ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))) :=
       isClosedImmersion_closedFibreInclusion A _
     inferInstance
-  (ProjectiveSpace.isAffineOpen_standardOpen 1 (Spec (.of A)) i).preimage _
+  (AlgebraicGeometry.ProjectiveSpace.isAffineOpen_standardOpen 1 (Spec (.of A)) i).preimage _
 
 /-- The preimage along the closed-fibre inclusion of the `i`-th standard chart of `P¹_A`, as an
 open subscheme of the closed fibre. -/
 public abbrev closedFibreChart (i : Fin 2) :
-    (closedFibre A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))).Opens :=
-  closedFibreInclusion A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
-    ProjectiveSpace.standardOpen 1 (Spec (.of A)) i
+    (closedFibre A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))).Opens :=
+  closedFibreInclusion A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ
+    AlgebraicGeometry.ProjectiveSpace.standardOpen 1 (Spec (.of A)) i
 
 /-- **Higher étale cohomology on the closed fibre of the projective line, above degree one,
 granted acyclicity of the two charts.**  Let `A` be a local ring, let `X = P¹_A` and let `X₀` be
@@ -173,7 +173,7 @@ The two charts cover `X₀` by
 `hcharts` the output of Gabber's affine variant of the proper base change theorem. -/
 public theorem subsingleton_H_closedFibre_projectiveLine_of_charts_acyclic
     (F : Sheaf (MayerVietoris.topology
-      (closedFibre A ((projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))))
+      (closedFibre A ((AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)) ↘ Spec (.of A))))
       AddCommGrpCat.{u + 1})
     (hinter : ∀ n, 0 < n → Subsingleton (F.H' n ((MayerVietoris.opensToSite _).obj
       (closedFibreChart A 0 ⊓ closedFibreChart A 1))))

@@ -62,9 +62,10 @@ morphisms with the same target, rather than a heterogeneous one.
 * [Stacks Project, Tag 0DYW](https://stacks.math.columbia.edu/tag/0DYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -290,3 +291,4 @@ def openRestrictionFunctor (X : Over (Spec (.of k))) (U : X.left.Opens) :
 end Deformation.Examples
 
 end
+end Stacks

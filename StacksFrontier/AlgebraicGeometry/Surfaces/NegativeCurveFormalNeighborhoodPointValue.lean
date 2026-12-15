@@ -142,34 +142,34 @@ variable {X : Scheme.{u}} {D : X.IdealSheafData} {V : X.affineOpens} {t : Γ(X, 
 
 /-- `AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_mul` with the degree of the product
 a free variable. -/
-public theorem chartLeadingCoeff_mul_of_eq (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_mul_of_eq (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m n k : ℕ} (hk : m + n = k)
-    {a b : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m)
-    (hb : b ∈ formalNeighborhoodFiltration D n) :
-    chartLeadingCoeff D V t k (a * b) = chartLeadingCoeff D V t m a * chartLeadingCoeff D V t n b :=
-  hk ▸ chartLeadingCoeff_mul ht hVt ha hb
+    {a b : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D} (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m)
+    (hb : b ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t k (a * b) = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t m a * Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t n b :=
+  hk ▸ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_mul ht hVt ha hb
 
 /-- The leading coefficient of a finite sum of elements of `Fₘ`. -/
-public theorem chartLeadingCoeff_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {ι : Type*} (s : Finset ι) {m : ℕ}
-    (f : ι → formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ formalNeighborhoodFiltration D m) :
-    chartLeadingCoeff D V t m (∑ i ∈ s, f i) = ∑ i ∈ s, chartLeadingCoeff D V t m (f i) := by
+    (f : ι → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t m (∑ i ∈ s, f i) = ∑ i ∈ s, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t m (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    exact chartLeadingCoeff_eq_zero_of_mem ht hVt (zero_mem _)
+    exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_eq_zero_of_mem ht hVt (zero_mem _)
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi,
-      chartLeadingCoeff_add ht hVt (hf i (Finset.mem_insert_self i s))
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_add ht hVt (hf i (Finset.mem_insert_self i s))
         (Submodule.sum_mem _ fun j hj => hf j (Finset.mem_insert_of_mem hj)),
       ih fun j hj => hf j (Finset.mem_insert_of_mem hj)]
 
 /-- The leading coefficient of `1` in degree `0` is `1`. -/
-public theorem chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) :
-    chartLeadingCoeff D V t 0 (1 : formalNeighborhoodRing D) = 1 := by
-  rw [chartLeadingCoeff_eq ht hVt le_rfl (h := 1) (by rw [map_one, pow_zero, mul_one, map_one]),
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t 0 (1 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) = 1 := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_eq ht hVt le_rfl (h := 1) (by rw [map_one, pow_zero, mul_one, map_one]),
     map_one]
 
 /-! ### The value at a point -/
@@ -177,179 +177,179 @@ public theorem chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.val))
 variable (D V t) in
 /-- The *value at `p`* of an element of `Fₘ`: its leading coefficient in degree `m` over the
 chart `V` with local equation `t`, reduced modulo the prime `𝔭 ⊇ D(V)` of the point `p`. -/
-public def chartPointValue {P : Ideal Γ(X, V.val)} (hP : D.ideal V ≤ P) (m : ℕ)
-    (a : formalNeighborhoodRing D) : Γ(X, V.val) ⧸ P :=
-  Ideal.Quotient.factor hP (chartLeadingCoeff D V t m a)
+public def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue {P : Ideal Γ(X, V.val)} (hP : D.ideal V ≤ P) (m : ℕ)
+    (a : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) : Γ(X, V.val) ⧸ P :=
+  Ideal.Quotient.factor hP (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff D V t m a)
 
 variable {P : Ideal Γ(X, V.val)} (hP : D.ideal V ≤ P)
 
 /-- The value at a point is multiplicative. -/
-public theorem chartPointValue_mul (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m n k : ℕ} (hk : m + n = k)
-    {a b : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m)
-    (hb : b ∈ formalNeighborhoodFiltration D n) :
-    chartPointValue D V t hP k (a * b) =
-      chartPointValue D V t hP m a * chartPointValue D V t hP n b := by
-  rw [chartPointValue, chartLeadingCoeff_mul_of_eq ht hVt hk ha hb, map_mul]; rfl
+    {a b : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D} (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m)
+    (hb : b ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP k (a * b) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m a * Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP n b := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_mul_of_eq ht hVt hk ha hb, map_mul]; rfl
 
 /-- The value at a point is additive on `Fₘ`. -/
-public theorem chartPointValue_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {ι : Type*} (s : Finset ι) {m : ℕ}
-    (f : ι → formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ formalNeighborhoodFiltration D m) :
-    chartPointValue D V t hP m (∑ i ∈ s, f i) = ∑ i ∈ s, chartPointValue D V t hP m (f i) := by
-  rw [chartPointValue, chartLeadingCoeff_sum ht hVt s f hf, map_sum]; rfl
+    (f : ι → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m (∑ i ∈ s, f i) = ∑ i ∈ s, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m (f i) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_sum ht hVt s f hf, map_sum]; rfl
 
 /-- The value at a point is additive on `Fₘ`. -/
-public theorem chartPointValue_add (ht : t ∈ nonZeroDivisors Γ(X, V.val))
-    (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a b : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D m) (hb : b ∈ formalNeighborhoodFiltration D m) :
-    chartPointValue D V t hP m (a + b) =
-      chartPointValue D V t hP m a + chartPointValue D V t hP m b := by
-  rw [chartPointValue, chartLeadingCoeff_add ht hVt ha hb, map_add]; rfl
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_add (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+    (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a b : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m) (hb : b ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D m) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m (a + b) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m a + Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m b := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_add ht hVt ha hb, map_add]; rfl
 
 /-- The value at a point vanishes on the next step of the filtration. -/
-public theorem chartPointValue_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.val))
-    (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D (m + 1)) : chartPointValue D V t hP m a = 0 := by
-  rw [chartPointValue, chartLeadingCoeff_eq_zero_of_mem ht hVt ha, map_zero]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+    (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1)) : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP m a = 0 := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_eq_zero_of_mem ht hVt ha, map_zero]
 
 /-- The value of a power. -/
-public theorem chartPointValue_pow (ht : t ∈ nonZeroDivisors Γ(X, V.val))
-    (hVt : D.ideal V = Ideal.span {t}) {k : ℕ} {a : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D k) (i : ℕ) :
-    a ^ i ∈ formalNeighborhoodFiltration D (k * i) ∧
-      chartPointValue D V t hP (k * i) (a ^ i) = chartPointValue D V t hP k a ^ i := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+    (hVt : D.ideal V = Ideal.span {t}) {k : ℕ} {a : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D k) (i : ℕ) :
+    a ^ i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (k * i) ∧
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP (k * i) (a ^ i) = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP k a ^ i := by
   induction i with
   | zero =>
-    refine ⟨by simp [formalNeighborhoodFiltration_zero], ?_⟩
-    rw [pow_zero, pow_zero, mul_zero, chartPointValue, chartLeadingCoeff_one ht hVt, map_one]
+    refine ⟨by simp [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_zero], ?_⟩
+    rw [pow_zero, pow_zero, mul_zero, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_one ht hVt, map_one]
   | succ i ih =>
-    have hF := isCompleteFiltration_formalNeighborhoodFiltration D
+    have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
     refine ⟨?_, ?_⟩
     · rw [pow_succ, Nat.mul_succ]
       exact hF.mul_le _ _ (Ideal.mul_mem_mul ih.1 ha)
-    · rw [pow_succ, chartPointValue_mul hP ht hVt (Nat.mul_succ k i).symm ih.1 ha, ih.2, pow_succ]
+    · rw [pow_succ, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (Nat.mul_succ k i).symm ih.1 ha, ih.2, pow_succ]
 
 /-! ### Symbols of combinations -/
 
 /-- The symbol of `c a` is the residue of `c` times the symbol of `a`, in the form of
 `gradedSectionsHom`. -/
-public theorem gradedSectionsHom_residue_smul [IsEffectiveCartierDivisor D] (n : ℕ)
-    (c : formalNeighborhoodRing D) (x : conormalPowSections D n) :
-    gradedSectionsHom D n (formalNeighborhoodResidueMap D c • x) =
-      formalNeighborhoodProjection D (n + 1) c * gradedSectionsHom D n x := by
-  rw [← inclusion_appTop_formalNeighborhoodProjection D (n + 1) c, gradedSectionsHom_smul]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_residue_smul [IsEffectiveCartierDivisor D] (n : ℕ)
+    (c : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) (x : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodResidueMap D c • x) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) c * Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x := by
+  rw [← Stacks.AlgebraicGeometry.Scheme.IdealSheafData.inclusion_appTop_formalNeighborhoodProjection D (n + 1) c, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_smul]
 
 /-! ### The dimension count -/
 
 section Count
 
 variable [IsEffectiveCartierDivisor D] [IsIntegral D.subscheme]
-  (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m))
+  (hsurj : ∀ m, Function.Surjective (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction D m))
   (hfield : IsField Γ(D.subscheme, ⊤))
-  (hdim : ∀ n, Module.finrank Γ(D.subscheme, ⊤) (conormalPowSections D n) = n + 1)
+  (hdim : ∀ n, Module.finrank Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n) = n + 1)
   (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
   [P.IsPrime]
 
 omit [IsIntegral D.subscheme] in
 /-- Every element of `Fₙ₊₁` is the lift of its symbol. -/
-private theorem exists_section_eq (n : ℕ) {z : formalNeighborhoodRing D}
-    (hz : z ∈ formalNeighborhoodFiltration D (n + 1)) :
-    ∃ x : conormalPowSections D n,
-      gradedSectionsHom D n x = formalNeighborhoodProjection D (n + 1) z :=
-  (gradedSectionsHom_eq_iff D n _).1 (thickeningRestriction_projection_eq_zero D n hz)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_section_eq (n : ℕ) {z : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (hz : z ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1)) :
+    ∃ x : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n,
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) z :=
+  (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_eq_iff D n _).1 (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction_projection_eq_zero D n hz)
 
 omit [IsIntegral D.subscheme] in
 include hsurj in
 /-- Every section of `Lⁿ⁺¹` is the symbol of an element of `Fₙ₊₁`. -/
-private theorem exists_lift (n : ℕ) (x : conormalPowSections D n) :
-    ∃ z ∈ formalNeighborhoodFiltration D (n + 1),
-      formalNeighborhoodProjection D (n + 1) z = gradedSectionsHom D n x :=
-  exists_projection_eq_of_thickeningRestriction_eq_zero D n hsurj
-    ((gradedSectionsHom_eq_iff D n _).2 ⟨x, rfl⟩)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_lift (n : ℕ) (x : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n) :
+    ∃ z ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1),
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) z = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x :=
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_projection_eq_of_thickeningRestriction_eq_zero D n hsurj
+    ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_eq_iff D n _).2 ⟨x, rfl⟩)
 
 omit [IsIntegral D.subscheme] in
 /-- A symbol vanishes exactly when the element it comes from lies in the next step. -/
-private theorem eq_zero_iff_of_gradedSectionsHom_eq (n : ℕ) {x : conormalPowSections D n}
-    {z : formalNeighborhoodRing D}
-    (h : gradedSectionsHom D n x = formalNeighborhoodProjection D (n + 1) z) :
-    x = 0 ↔ z ∈ formalNeighborhoodFiltration D (n + 2) := by
-  change _ ↔ formalNeighborhoodProjection D (n + 1) z = 0
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_zero_iff_of_gradedSectionsHom_eq (n : ℕ) {x : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n}
+    {z : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (h : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n x = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) z) :
+    x = 0 ↔ z ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 2) := by
+  change _ ↔ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) z = 0
   rw [← h]
   exact ⟨fun hx => by rw [hx, map_zero], fun hx =>
-    gradedSectionsHom_injective D n (by rw [hx, map_zero])⟩
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_injective D n (by rw [hx, map_zero])⟩
 
 omit [IsIntegral D.subscheme] in
 /-- The symbol of a combination `∑ cᵢ zᵢ`. -/
-private theorem gradedSectionsHom_sum (n : ℕ) {ι : Type*} (s : Finset ι)
-    (c : ι → formalNeighborhoodRing D) (x : ι → conormalPowSections D n)
-    (z : ι → formalNeighborhoodRing D)
-    (hz : ∀ i, gradedSectionsHom D n (x i) = formalNeighborhoodProjection D (n + 1) (z i)) :
-    gradedSectionsHom D n (∑ i ∈ s, formalNeighborhoodResidueMap D (c i) • x i) =
-      formalNeighborhoodProjection D (n + 1) (∑ i ∈ s, c i * z i) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_sum (n : ℕ) {ι : Type*} (s : Finset ι)
+    (c : ι → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) (x : ι → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D n)
+    (z : ι → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D)
+    (hz : ∀ i, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n (x i) = Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) (z i)) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D n (∑ i ∈ s, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodResidueMap D (c i) • x i) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (n + 1) (∑ i ∈ s, c i * z i) := by
   rw [map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [gradedSectionsHom_residue_smul, hz, map_mul]
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_residue_smul, hz, map_mul]
 
 omit [IsEffectiveCartierDivisor D] [IsIntegral D.subscheme] in
 include hsurj hfield ht hVt in
 /-- An element of `A` whose value at `p` in degree `0` vanishes lies in `F₁`. -/
-private theorem mem_one_of_chartPointValue_zero_eq_zero {c : formalNeighborhoodRing D}
-    (hc : chartPointValue D V t hP 0 c = 0) : c ∈ formalNeighborhoodFiltration D 1 := by
-  have hA := isField_quotient_formalNeighborhoodFiltration_one_of_isField D
-    (surjective_formalNeighborhoodProjection D hsurj 0) hfield
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_one_of_chartPointValue_zero_eq_zero {c : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (hc : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 0 c = 0) : c ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 := by
+  have hA := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_quotient_formalNeighborhoodFiltration_one_of_isField D
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D hsurj 0) hfield
   by_contra hc1
-  have hne : Ideal.Quotient.mk (formalNeighborhoodFiltration D 1) c ≠ 0 := fun h =>
+  have hne : Ideal.Quotient.mk (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) c ≠ 0 := fun h =>
     hc1 (Ideal.Quotient.eq_zero_iff_mem.1 h)
   obtain ⟨d', hd'⟩ := hA.mul_inv_cancel hne
   obtain ⟨d, rfl⟩ := Ideal.Quotient.mk_surjective d'
   rw [← map_mul, ← map_one (Ideal.Quotient.mk _), Ideal.Quotient.eq] at hd'
-  have h0 := chartPointValue_eq_zero_of_mem hP ht hVt (m := 0) hd'
-  have htop : ∀ e : formalNeighborhoodRing D, e ∈ formalNeighborhoodFiltration D 0 := fun e => by
-    rw [formalNeighborhoodFiltration_zero]; exact Submodule.mem_top
-  rw [sub_eq_add_neg, chartPointValue_add hP ht hVt (htop _) (htop _),
-    chartPointValue_mul hP ht hVt (zero_add 0) (htop _) (htop _), hc, zero_mul, zero_add] at h0
-  have h1 : chartPointValue D V t hP 0 (1 + -1) = 0 := by
+  have h0 := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_eq_zero_of_mem hP ht hVt (m := 0) hd'
+  have htop : ∀ e : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D, e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 0 := fun e => by
+    rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_zero]; exact Submodule.mem_top
+  rw [sub_eq_add_neg, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_add hP ht hVt (htop _) (htop _),
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (zero_add 0) (htop _) (htop _), hc, zero_mul, zero_add] at h0
+  have h1 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 0 (1 + -1) = 0 := by
     rw [add_neg_cancel]
-    exact chartPointValue_eq_zero_of_mem hP ht hVt (zero_mem _)
-  rw [chartPointValue_add hP ht hVt (htop _) (htop _), h0, add_zero, chartPointValue,
-    chartLeadingCoeff_one ht hVt, map_one] at h1
+    exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_eq_zero_of_mem hP ht hVt (zero_mem _)
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_add hP ht hVt (htop _) (htop _), h0, add_zero, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue,
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_one ht hVt, map_one] at h1
   exact one_ne_zero h1
 
 include hsurj hfield hdim ht hVt in
 /-- **The count in degree `n + 1 ≥ 2`.** If `a ∈ F₁ \ F₂` has value `0` at `p` and `e ∈ Fₙ₊₁` has
 nonzero value at `p`, every element of `Fₙ₊₁` is `c e + a w` modulo `Fₙ₊₂`, with `w ∈ Fₙ`. -/
-private theorem exists_eq_mul_add_mul {n : ℕ} (hn : 1 ≤ n) {a e : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D 1) (ha' : a ∉ formalNeighborhoodFiltration D 2)
-    (ha0 : chartPointValue D V t hP 1 a = 0)
-    (he : e ∈ formalNeighborhoodFiltration D (n + 1))
-    (he0 : chartPointValue D V t hP (n + 1) e ≠ 0) {z : formalNeighborhoodRing D}
-    (hz : z ∈ formalNeighborhoodFiltration D (n + 1)) :
-    ∃ w ∈ formalNeighborhoodFiltration D n, ∃ c : formalNeighborhoodRing D,
-      z - (c * e + a * w) ∈ formalNeighborhoodFiltration D (n + 2) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_mul_add_mul {n : ℕ} (hn : 1 ≤ n) {a e : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) (ha' : a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (ha0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    (he : e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1))
+    (he0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP (n + 1) e ≠ 0) {z : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (hz : z ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1)) :
+    ∃ w ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n, ∃ c : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D,
+      z - (c * e + a * w) ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 2) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   let _ := hfield.toField
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  have hres := surjective_formalNeighborhoodResidueMap D
-    (surjective_formalNeighborhoodProjection D hsurj 0)
-  have : Module.Finite Γ(D.subscheme, ⊤) (conormalPowSections D m) :=
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
+  have hres := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodResidueMap D
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D hsurj 0)
+  have : Module.Finite Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D m) :=
     Module.finite_of_finrank_pos (by rw [hdim]; omega)
-  let b := Module.finBasisOfFinrankEq Γ(D.subscheme, ⊤) (conormalPowSections D m) (hdim m)
-  choose zz hzzF hzzP using fun i => exists_lift hsurj m (b i)
-  have hazz : ∀ i, a * zz i ∈ formalNeighborhoodFiltration D (m + 1 + 1) := fun i =>
+  let b := Module.finBasisOfFinrankEq Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D m) (hdim m)
+  choose zz hzzF hzzP using fun i => Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_lift hsurj m (b i)
+  have hazz : ∀ i, a * zz i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 1) := fun i =>
     (show 1 + (m + 1) = m + 1 + 1 by omega) ▸ hF.mul_le 1 (m + 1) (Ideal.mul_mem_mul ha (hzzF i))
-  choose f hf using fun i => exists_section_eq (m + 1) (hazz i)
-  obtain ⟨e', he'⟩ := exists_section_eq (m + 1) he
-  let v : Fin (m + 1 + 1) → conormalPowSections D (m + 1) := Fin.cons e' f
-  let zv : Fin (m + 1 + 1) → formalNeighborhoodRing D := Fin.cons e fun i => a * zz i
-  have hv : ∀ i, gradedSectionsHom D (m + 1) (v i) =
-      formalNeighborhoodProjection D (m + 1 + 1) (zv i) := by
+  choose f hf using fun i => Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_section_eq (m + 1) (hazz i)
+  obtain ⟨e', he'⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_section_eq (m + 1) he
+  let v : Fin (m + 1 + 1) → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D (m + 1) := Fin.cons e' f
+  let zv : Fin (m + 1 + 1) → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D := Fin.cons e fun i => a * zz i
+  have hv : ∀ i, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom D (m + 1) (v i) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (m + 1 + 1) (zv i) := by
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · exact he'
     · exact hf j
   -- The combination `∑ cᵢ zvᵢ` splits as `c₀ e + a ∑ c_{j+1} zz_j`.
-  have hsplit : ∀ c : Fin (m + 1 + 1) → formalNeighborhoodRing D,
+  have hsplit : ∀ c : Fin (m + 1 + 1) → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D,
       ∑ i, c i * zv i = c 0 * e + a * ∑ j, c j.succ * zz j := by
     intro c
     rw [Fin.sum_univ_succ, Finset.mul_sum]
@@ -359,47 +359,47 @@ private theorem exists_eq_mul_add_mul {n : ℕ} (hn : 1 ≤ n) {a e : formalNeig
     rw [Fintype.linearIndependent_iff]
     intro g hg
     choose cc hcc using fun i => hres (g i)
-    have hW : ∑ i, cc i * zv i ∈ formalNeighborhoodFiltration D (m + 1 + 2) := by
-      have h := gradedSectionsHom_sum (m + 1) Finset.univ cc v zv hv
+    have hW : ∑ i, cc i * zv i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 2) := by
+      have h := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_sum (m + 1) Finset.univ cc v zv hv
       simp only [hcc] at h
       rw [hg, map_zero] at h
       exact h.symm
     rw [hsplit] at hW
-    have hw : ∑ j, cc j.succ * zz j ∈ formalNeighborhoodFiltration D (m + 1) :=
+    have hw : ∑ j, cc j.succ * zz j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1) :=
       Submodule.sum_mem _ fun j _ => Ideal.mul_mem_left _ _ (hzzF j)
-    have htop : cc 0 ∈ formalNeighborhoodFiltration D 0 := by
-      rw [formalNeighborhoodFiltration_zero]; exact Submodule.mem_top
+    have htop : cc 0 ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 0 := by
+      rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_zero]; exact Submodule.mem_top
     -- The value at `p` of the combination kills the coefficient of `e`.
-    have hval := chartPointValue_eq_zero_of_mem hP ht hVt (m := m + 1 + 1) hW
-    have hm1 : cc 0 * e ∈ formalNeighborhoodFiltration D (m + 1 + 1) := by
+    have hval := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_eq_zero_of_mem hP ht hVt (m := m + 1 + 1) hW
+    have hm1 : cc 0 * e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 1) := by
       have := hF.mul_le 0 (m + 1 + 1) (Ideal.mul_mem_mul htop he)
       rwa [zero_add] at this
-    have hm2 : a * ∑ j, cc j.succ * zz j ∈ formalNeighborhoodFiltration D (m + 1 + 1) := by
+    have hm2 : a * ∑ j, cc j.succ * zz j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 1) := by
       have := hF.mul_le 1 (m + 1) (Ideal.mul_mem_mul ha hw)
       rwa [show 1 + (m + 1) = m + 1 + 1 by omega] at this
-    rw [chartPointValue_add hP ht hVt hm1 hm2,
-      chartPointValue_mul hP ht hVt (zero_add _) htop he,
-      chartPointValue_mul hP ht hVt (by omega : 1 + (m + 1) = m + 1 + 1) ha hw, ha0, zero_mul,
+    rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_add hP ht hVt hm1 hm2,
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (zero_add _) htop he,
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (by omega : 1 + (m + 1) = m + 1 + 1) ha hw, ha0, zero_mul,
       add_zero, mul_eq_zero] at hval
-    have hc0 : cc 0 ∈ formalNeighborhoodFiltration D 1 :=
-      mem_one_of_chartPointValue_zero_eq_zero hP hsurj hfield ht hVt
+    have hc0 : cc 0 ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 :=
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_one_of_chartPointValue_zero_eq_zero hP hsurj hfield ht hVt
         (hval.resolve_right he0)
     have hg0 : g 0 = 0 := by
-      rw [← hcc 0, ← RingHom.mem_ker, ker_formalNeighborhoodResidueMap]; exact hc0
+      rw [← hcc 0, ← RingHom.mem_ker, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ker_formalNeighborhoodResidueMap]; exact hc0
     -- Then `a ∑ c_{j+1} zz_j ∈ F_{m+3}`, so `∑ c_{j+1} zz_j ∈ F_{m+2}`.
-    have hce : cc 0 * e ∈ formalNeighborhoodFiltration D (m + 1 + 2) :=
+    have hce : cc 0 * e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 2) :=
       (show 1 + (m + 1 + 1) = m + 1 + 2 by omega) ▸ hF.mul_le 1 (m + 1 + 1)
         (Ideal.mul_mem_mul hc0 he)
-    have haw : a * ∑ j, cc j.succ * zz j ∈ formalNeighborhoodFiltration D (1 + (m + 1) + 1) := by
+    have haw : a * ∑ j, cc j.succ * zz j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (1 + (m + 1) + 1) := by
       have := sub_mem hW hce
       rw [add_sub_cancel_left] at this
       exact (show m + 1 + 2 = 1 + (m + 1) + 1 by omega) ▸ this
-    have hw2 : ∑ j, cc j.succ * zz j ∈ formalNeighborhoodFiltration D (m + 1 + 1) := by
+    have hw2 : ∑ j, cc j.succ * zz j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (m + 1 + 1) := by
       by_contra hw2
-      exact mul_notMem_formalNeighborhoodFiltration ha ha' hw hw2 haw
+      exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_notMem_formalNeighborhoodFiltration ha ha' hw hw2 haw
     have hb0 : ∑ j, g j.succ • b j = 0 := by
-      refine (eq_zero_iff_of_gradedSectionsHom_eq m ?_).2 hw2
-      have h := gradedSectionsHom_sum m Finset.univ (fun j => cc j.succ) b zz
+      refine (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_zero_iff_of_gradedSectionsHom_eq m ?_).2 hw2
+      have h := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_sum m Finset.univ (fun j => cc j.succ) b zz
         (fun j => (hzzP j).symm)
       simpa only [hcc] using h
     have hbj := (Fintype.linearIndependent_iff.1 b.linearIndependent) _ hb0
@@ -407,17 +407,17 @@ private theorem exists_eq_mul_add_mul {n : ℕ} (hn : 1 ≤ n) {a e : formalNeig
     refine Fin.cases hg0 (fun j => hbj j) i
   have hspan : Submodule.span Γ(D.subscheme, ⊤) (Set.range v) = ⊤ :=
     hlin.span_eq_top_of_card_eq_finrank (by rw [Fintype.card_fin, hdim])
-  obtain ⟨x, hx⟩ := exists_section_eq (m + 1) hz
+  obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_section_eq (m + 1) hz
   have hxm : x ∈ Submodule.span Γ(D.subscheme, ⊤) (Set.range v) := by
     rw [hspan]; exact Submodule.mem_top
   obtain ⟨g, hg⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hxm
   choose cc hcc using fun i => hres (g i)
   refine ⟨∑ j, cc j.succ * zz j, Submodule.sum_mem _ fun j _ => Ideal.mul_mem_left _ _ (hzzF j),
     cc 0, ?_⟩
-  have h := gradedSectionsHom_sum (m + 1) Finset.univ cc v zv hv
+  have h := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_sum (m + 1) Finset.univ cc v zv hv
   simp only [hcc] at h
   rw [hg, hx, hsplit] at h
-  change formalNeighborhoodProjection D (m + 1 + 1) _ = 0
+  change Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (m + 1 + 1) _ = 0
   rw [map_sub, h, sub_self]
 
 include hsurj hfield hdim ht hVt in
@@ -425,27 +425,27 @@ include hsurj hfield hdim ht hVt in
 every section of `L` vanishes, while `x ∈ F₂` and `y ∈ F₃` have nonzero values. If
 `dim H⁰(C, Lⁿ) = n` for `n ≥ 1`, then for some `a ∈ F₁`,
 `Fₙ ⊆ (a, x, y) · F_{n-3} + Fₙ₊₁` for every `n ≥ 1`. -/
-public theorem exists_le_mul_sup_three_of_chartPointValue
-    (h1 : ∀ a ∈ formalNeighborhoodFiltration D 1, chartPointValue D V t hP 1 a = 0)
-    {x y : formalNeighborhoodRing D} (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ formalNeighborhoodFiltration D 3)
-    (hy0 : chartPointValue D V t hP 3 y ≠ 0) :
-    ∃ g : Fin 3 → formalNeighborhoodRing D, (∀ i, g i ∈ formalNeighborhoodFiltration D 1) ∧
-      ∀ n, 1 ≤ n → formalNeighborhoodFiltration D n ≤
-        Ideal.span (Set.range g) * formalNeighborhoodFiltration D (n - 3) ⊔
-          formalNeighborhoodFiltration D (n + 1) := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_le_mul_sup_three_of_chartPointValue
+    (h1 : ∀ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    {x y : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D} (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 3)
+    (hy0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 3 y ≠ 0) :
+    ∃ g : Fin 3 → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D, (∀ i, g i ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) ∧
+      ∀ n, 1 ≤ n → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n ≤
+        Ideal.span (Set.range g) * Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n - 3) ⊔
+          Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1) := by
   let _ := hfield.toField
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  have hres := surjective_formalNeighborhoodResidueMap D
-    (surjective_formalNeighborhoodProjection D hsurj 0)
-  have : Module.Finite Γ(D.subscheme, ⊤) (conormalPowSections D 0) :=
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
+  have hres := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodResidueMap D
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D hsurj 0)
+  have : Module.Finite Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D 0) :=
     Module.finite_of_finrank_pos (by rw [hdim]; omega)
   obtain ⟨σ, hσ⟩ := Module.finrank_pos_iff_exists_ne_zero.1
-    (show 0 < Module.finrank Γ(D.subscheme, ⊤) (conormalPowSections D 0) by rw [hdim]; omega)
-  obtain ⟨a, ha, haσ⟩ := exists_lift hsurj 0 σ
-  have ha' : a ∉ formalNeighborhoodFiltration D 2 := fun h =>
-    hσ ((eq_zero_iff_of_gradedSectionsHom_eq 0 haσ.symm).2 h)
-  let g : Fin 3 → formalNeighborhoodRing D := ![a, x, y]
+    (show 0 < Module.finrank Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D 0) by rw [hdim]; omega)
+  obtain ⟨a, ha, haσ⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_lift hsurj 0 σ
+  have ha' : a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2 := fun h =>
+    hσ ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_zero_iff_of_gradedSectionsHom_eq 0 haσ.symm).2 h)
+  let g : Fin 3 → Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D := ![a, x, y]
   have hgJ : a ∈ Ideal.span (Set.range g) ∧ x ∈ Ideal.span (Set.range g) ∧
       y ∈ Ideal.span (Set.range g) :=
     ⟨Ideal.subset_span ⟨0, rfl⟩, Ideal.subset_span ⟨1, rfl⟩, Ideal.subset_span ⟨2, rfl⟩⟩
@@ -458,37 +458,37 @@ public theorem exists_le_mul_sup_three_of_chartPointValue
   rcases Nat.lt_or_ge n 2 with hn2 | hn2
   · -- Degree one: `H⁰(L)` is spanned by the symbol of `a`.
     obtain rfl : n = 1 := by omega
-    obtain ⟨x0, hx0'⟩ := exists_section_eq (n := 0) hz
+    obtain ⟨x0, hx0'⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_section_eq (n := 0) hz
     obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' σ hσ).1 (hdim 0) x0
     obtain ⟨c', rfl⟩ := hres c
     refine Submodule.mem_sup.2 ⟨c' * a, ?_, z - c' * a, ?_, by ring⟩
-    · rw [show (1 : ℕ) - 3 = 0 by rfl, formalNeighborhoodFiltration_zero, Ideal.mul_top]
+    · rw [show (1 : ℕ) - 3 = 0 by rfl, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_zero, Ideal.mul_top]
       exact Ideal.mul_mem_left _ _ hgJ.1
-    · change formalNeighborhoodProjection D (0 + 1) (z - c' * a) = 0
-      rw [map_sub, map_mul, haσ, ← gradedSectionsHom_residue_smul, hc, hx0', sub_self]
+    · change Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D (0 + 1) (z - c' * a) = 0
+      rw [map_sub, map_mul, haσ, ← Stacks.AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom_residue_smul, hc, hx0', sub_self]
   · -- Degree `n ≥ 2`: a monomial in `x, y` with nonzero value at `p`.
     have hdom : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
-    obtain ⟨e, he, he0, heJ⟩ : ∃ e ∈ formalNeighborhoodFiltration D n,
-        chartPointValue D V t hP n e ≠ 0 ∧
-          e ∈ Ideal.span (Set.range g) * formalNeighborhoodFiltration D (n - 3) := by
+    obtain ⟨e, he, he0, heJ⟩ : ∃ e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n,
+        Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP n e ≠ 0 ∧
+          e ∈ Ideal.span (Set.range g) * Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n - 3) := by
       rcases Nat.even_or_odd n with ⟨i, hi⟩ | ⟨i, hi⟩
       · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
-        have hp := chartPointValue_pow hP ht hVt hx (j + 1)
-        have hpj := chartPointValue_pow hP ht hVt hx j
+        have hp := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx (j + 1)
+        have hpj := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx j
         rw [show 2 * (j + 1) = n by omega] at hp
         refine ⟨x ^ (j + 1), hp.1, by rw [hp.2]; exact pow_ne_zero _ hx0, ?_⟩
         rw [pow_succ']
         exact Ideal.mul_mem_mul hgJ.2.1 (hF.antitone (by omega) hpj.1)
       · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
-        have hpj := chartPointValue_pow hP ht hVt hx j
-        have hyx : y * x ^ j ∈ formalNeighborhoodFiltration D n :=
+        have hpj := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx j
+        have hyx : y * x ^ j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n :=
           (show 3 + 2 * j = n by omega) ▸ hF.mul_le 3 (2 * j) (Ideal.mul_mem_mul hy hpj.1)
         refine ⟨y * x ^ j, hyx, ?_, ?_⟩
-        · rw [chartPointValue_mul hP ht hVt (show 3 + 2 * j = n by omega) hy hpj.1, hpj.2]
+        · rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (show 3 + 2 * j = n by omega) hy hpj.1, hpj.2]
           exact mul_ne_zero hy0 (pow_ne_zero _ hx0)
         · exact Ideal.mul_mem_mul hgJ.2.2 (by rw [show n - 3 = 2 * j by omega]; exact hpj.1)
     obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-    obtain ⟨w, hw, c, hc⟩ := exists_eq_mul_add_mul hP hsurj hfield hdim ht hVt (n := k)
+    obtain ⟨w, hw, c, hc⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_mul_add_mul hP hsurj hfield hdim ht hVt (n := k)
       (by omega) ha ha' (h1 a ha) he he0 hz
     refine Submodule.mem_sup.2 ⟨c * e + a * w, add_mem (Ideal.mul_mem_left _ _ heJ)
       (Ideal.mul_mem_mul hgJ.1 (hF.antitone (by omega) hw)), z - (c * e + a * w), hc, by ring⟩
@@ -498,68 +498,68 @@ include hsurj hfield hdim ht hVt in
 Noetherian local ring**, in the form: `C` integral, `Γ(C, 𝒪_C)` a field, surjective transition
 maps, `dim H⁰(C, Lⁿ) = n` for `n ≥ 1`, every section of `L` vanishing at the point `p` and
 elements of `F₂`, `F₃` with nonzero value at `p`. -/
-public theorem isNoetherianCompleteLocalRing_of_chartPointValue
-    (h1 : ∀ a ∈ formalNeighborhoodFiltration D 1, chartPointValue D V t hP 1 a = 0)
-    {x y : formalNeighborhoodRing D} (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ formalNeighborhoodFiltration D 3)
-    (hy0 : chartPointValue D V t hP 3 y ≠ 0) :
-    IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) := by
-  obtain ⟨g, hg, hstep⟩ := exists_le_mul_sup_three_of_chartPointValue hP hsurj hfield hdim ht
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isNoetherianCompleteLocalRing_of_chartPointValue
+    (h1 : ∀ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    {x y : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D} (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 3)
+    (hy0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 3 y ≠ 0) :
+    Stacks.IsNoetherianCompleteLocalRing (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) := by
+  obtain ⟨g, hg, hstep⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_le_mul_sup_three_of_chartPointValue hP hsurj hfield hdim ht
     hVt h1 hx hx0 hy hy0
-  exact (isCompleteFiltration_formalNeighborhoodFiltration D)
+  exact (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D)
     |>.isNoetherianCompleteLocalRing_of_le_mul_sup g 3 (by omega) hg hstep
-      (isField_quotient_formalNeighborhoodFiltration_one_of_isField D
-        (surjective_formalNeighborhoodProjection D hsurj 0) hfield)
+      (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_quotient_formalNeighborhoodFiltration_one_of_isField D
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D hsurj 0) hfield)
 
 omit [IsIntegral D.subscheme] in
 include hsurj hfield hdim in
 /-- An element of `F₁ \ F₂`, the lift of a nonzero section of `L`. -/
-private theorem exists_mem_one_notMem_two :
-    ∃ a ∈ formalNeighborhoodFiltration D 1, a ∉ formalNeighborhoodFiltration D 2 := by
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_mem_one_notMem_two :
+    ∃ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2 := by
   let _ := hfield.toField
-  have : Module.Finite Γ(D.subscheme, ⊤) (conormalPowSections D 0) :=
+  have : Module.Finite Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D 0) :=
     Module.finite_of_finrank_pos (by rw [hdim]; omega)
   obtain ⟨σ, hσ⟩ := Module.finrank_pos_iff_exists_ne_zero.1
-    (show 0 < Module.finrank Γ(D.subscheme, ⊤) (conormalPowSections D 0) by rw [hdim]; omega)
-  obtain ⟨a, ha, haσ⟩ := exists_lift hsurj 0 σ
-  exact ⟨a, ha, fun h => hσ ((eq_zero_iff_of_gradedSectionsHom_eq 0 haσ.symm).2 h)⟩
+    (show 0 < Module.finrank Γ(D.subscheme, ⊤) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.conormalPowSections D 0) by rw [hdim]; omega)
+  obtain ⟨a, ha, haσ⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_lift hsurj 0 σ
+  exact ⟨a, ha, fun h => hσ ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_zero_iff_of_gradedSectionsHom_eq 0 haσ.symm).2 h)⟩
 
 include hsurj hfield hdim ht hVt in
 /-- In degrees `n ≥ 4` the filtration is generated by `a` and `x` alone:
 `Fₙ ⊆ (a, x) + Fₙ₊₁`. -/
-private theorem le_span_pair_sup {n : ℕ} (hn : 4 ≤ n) {a x y : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D 1) (ha' : a ∉ formalNeighborhoodFiltration D 2)
-    (ha0 : chartPointValue D V t hP 1 a = 0) (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ formalNeighborhoodFiltration D 3)
-    (hy0 : chartPointValue D V t hP 3 y ≠ 0) :
-    formalNeighborhoodFiltration D n ≤
-      Ideal.span {a, x} ⊔ formalNeighborhoodFiltration D (n + 1) := by
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.le_span_pair_sup {n : ℕ} (hn : 4 ≤ n) {a x y : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) (ha' : a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (ha0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0) (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 3)
+    (hy0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 3 y ≠ 0) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n ≤
+      Ideal.span {a, x} ⊔ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (n + 1) := by
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
   have hdom : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
   have hxK : x ∈ Ideal.span {a, x} := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   have haK : a ∈ Ideal.span {a, x} := Ideal.subset_span (Set.mem_insert _ _)
-  obtain ⟨e, he, he0, heK⟩ : ∃ e ∈ formalNeighborhoodFiltration D n,
-      chartPointValue D V t hP n e ≠ 0 ∧ e ∈ Ideal.span {a, x} := by
+  obtain ⟨e, he, he0, heK⟩ : ∃ e ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n,
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP n e ≠ 0 ∧ e ∈ Ideal.span {a, x} := by
     rcases Nat.even_or_odd n with ⟨i, hi⟩ | ⟨i, hi⟩
-    · have hp := chartPointValue_pow hP ht hVt hx i
+    · have hp := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx i
       rw [show 2 * i = n by omega] at hp
       refine ⟨x ^ i, hp.1, by rw [hp.2]; exact pow_ne_zero _ hx0, ?_⟩
       obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       rw [pow_succ']
       exact Ideal.mul_mem_right _ _ hxK
     · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
-      have hpj := chartPointValue_pow hP ht hVt hx j
-      have hyx : y * x ^ j ∈ formalNeighborhoodFiltration D n :=
+      have hpj := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx j
+      have hyx : y * x ^ j ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D n :=
         (show 3 + 2 * j = n by omega) ▸ hF.mul_le 3 (2 * j) (Ideal.mul_mem_mul hy hpj.1)
       refine ⟨y * x ^ j, hyx, ?_, ?_⟩
-      · rw [chartPointValue_mul hP ht hVt (show 3 + 2 * j = n by omega) hy hpj.1, hpj.2]
+      · rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt (show 3 + 2 * j = n by omega) hy hpj.1, hpj.2]
         exact mul_ne_zero hy0 (pow_ne_zero _ hx0)
       · obtain ⟨l, rfl⟩ : ∃ l, j = l + 1 := ⟨j - 1, by omega⟩
         rw [pow_succ', mul_left_comm]
         exact Ideal.mul_mem_right _ _ hxK
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   intro z hz
-  obtain ⟨w, -, c, hc⟩ := exists_eq_mul_add_mul hP hsurj hfield hdim ht hVt (n := k)
+  obtain ⟨w, -, c, hc⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_mul_add_mul hP hsurj hfield hdim ht hVt (n := k)
     (by omega) ha ha' ha0 he he0 hz
   exact Submodule.mem_sup.2 ⟨c * e + a * w, add_mem (Ideal.mul_mem_left _ _ heK)
     (Ideal.mul_mem_right _ _ haK), z - (c * e + a * w), hc, by ring⟩
@@ -567,34 +567,34 @@ private theorem le_span_pair_sup {n : ℕ} (hn : 4 ≤ n) {a x y : formalNeighbo
 include hsurj hfield hdim ht hVt in
 /-- `F₄ ⊆ (a, x)`: in degrees `≥ 4` the filtration is generated by `a` and `x`, and `(a, x)` is
 closed (Krull's intersection theorem in the complete Noetherian local ring `A`). -/
-private theorem formalNeighborhoodFiltration_four_le_span_pair
-    (h1 : ∀ a ∈ formalNeighborhoodFiltration D 1, chartPointValue D V t hP 1 a = 0)
-    {a x y : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D 1) (ha' : a ∉ formalNeighborhoodFiltration D 2)
-    (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ formalNeighborhoodFiltration D 3)
-    (hy0 : chartPointValue D V t hP 3 y ≠ 0) :
-    formalNeighborhoodFiltration D 4 ≤ Ideal.span {a, x} := by
-  have hN := isNoetherianCompleteLocalRing_of_chartPointValue hP hsurj hfield hdim ht hVt h1 hx
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_four_le_span_pair
+    (h1 : ∀ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    {a x y : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) (ha' : a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 3)
+    (hy0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 3 y ≠ 0) :
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 4 ≤ Ideal.span {a, x} := by
+  have hN := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isNoetherianCompleteLocalRing_of_chartPointValue hP hsurj hfield hdim ht hVt h1 hx
     hx0 hy hy0
   have hNoeth := hN.isNoetherian
   have hLoc := hN.isLocal
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  obtain ⟨g, hg, hstep⟩ := exists_le_mul_sup_three_of_chartPointValue hP hsurj hfield hdim ht
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
+  obtain ⟨g, hg, hstep⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_le_mul_sup_three_of_chartPointValue hP hsurj hfield hdim ht
     hVt h1 hx hx0 hy hy0
-  have hgF : Ideal.span (Set.range g) ≤ formalNeighborhoodFiltration D 1 :=
+  have hgF : Ideal.span (Set.range g) ≤ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 :=
     Ideal.span_le.2 (Set.range_subset_iff.2 hg)
-  have hKN : ∀ N, formalNeighborhoodFiltration D 4 ≤
-      Ideal.span {a, x} ⊔ formalNeighborhoodFiltration D (4 + N) := by
+  have hKN : ∀ N, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 4 ≤
+      Ideal.span {a, x} ⊔ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (4 + N) := by
     intro N
     induction N with
     | zero => exact le_sup_right
     | succ N ih =>
       exact ih.trans (sup_le le_sup_left
-        (le_span_pair_sup hP hsurj hfield hdim ht hVt (by omega) ha ha' (h1 a ha) hx hx0 hy hy0))
-  have h1top : formalNeighborhoodFiltration D 1 ≠ ⊤ := by
+        (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.le_span_pair_sup hP hsurj hfield hdim ht hVt (by omega) ha ha' (h1 a ha) hx hx0 hy hy0))
+  have h1top : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 ≠ ⊤ := by
     intro h
-    have h11 : (1 : formalNeighborhoodRing D) ∈ formalNeighborhoodFiltration D 1 :=
+    have h11 : (1 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 :=
       h ▸ Submodule.mem_top
     have h2 := hF.mul_le 1 1 (Ideal.mul_mem_mul h11 h11)
     rw [mul_one] at h2
@@ -609,37 +609,37 @@ private theorem formalNeighborhoodFiltration_four_le_span_pair
 include ht hVt in
 /-- No power of `F₁` lies in `(a)`: otherwise `xᴺ = a w`, and comparing degrees with the
 filtration, the value at `p` of `xᴺ` would be that of `a w`, which is `0`. -/
-private theorem not_pow_le_span_singleton
-    (h1 : ∀ a ∈ formalNeighborhoodFiltration D 1, chartPointValue D V t hP 1 a = 0)
-    {a x : formalNeighborhoodRing D}
-    (ha : a ∈ formalNeighborhoodFiltration D 1) (ha' : a ∉ formalNeighborhoodFiltration D 2)
-    (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (N : ℕ) :
-    ¬ formalNeighborhoodFiltration D 1 ^ N ≤ Ideal.span {a} := by
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.not_pow_le_span_singleton
+    (h1 : ∀ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    {a x : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D}
+    (ha : a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) (ha' : a ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (N : ℕ) :
+    ¬ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 ^ N ≤ Ideal.span {a} := by
   intro hNle
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
   have hdomP : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.1
     (hNle (Ideal.pow_mem_pow (hF.antitone (show 1 ≤ 2 by omega) hx) N))
-  have hxN := chartPointValue_pow hP ht hVt hx N
-  have hxN0 : chartPointValue D V t hP (2 * N) (x ^ N) ≠ 0 := by
+  have hxN := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_pow hP ht hVt hx N
+  have hxN0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP (2 * N) (x ^ N) ≠ 0 := by
     rw [hxN.2]; exact pow_ne_zero _ hx0
-  have hxNnot : x ^ N ∉ formalNeighborhoodFiltration D (2 * N + 1) := fun h =>
-    hxN0 (chartPointValue_eq_zero_of_mem hP ht hVt h)
+  have hxNnot : x ^ N ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (2 * N + 1) := fun h =>
+    hxN0 (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_eq_zero_of_mem hP ht hVt h)
   have hw0 : w ≠ 0 := by
     rintro rfl
     rw [zero_mul] at hw
     exact hxNnot (hw ▸ zero_mem _)
-  obtain ⟨j, hwj, hwj'⟩ := exists_mem_formalNeighborhoodFiltration_notMem_succ hw0
-  have haw : a * w ∉ formalNeighborhoodFiltration D (1 + j + 1) :=
-    mul_notMem_formalNeighborhoodFiltration ha ha' hwj hwj'
-  have haw' : a * w ∈ formalNeighborhoodFiltration D (1 + j) :=
+  obtain ⟨j, hwj, hwj'⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_mem_formalNeighborhoodFiltration_notMem_succ hw0
+  have haw : a * w ∉ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (1 + j + 1) :=
+    Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_notMem_formalNeighborhoodFiltration ha ha' hwj hwj'
+  have haw' : a * w ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D (1 + j) :=
     hF.mul_le 1 j (Ideal.mul_mem_mul ha hwj)
   rw [mul_comm] at hw
   rcases lt_trichotomy (1 + j) (2 * N) with hlt | heq | hgt
   · exact haw (hw ▸ hF.antitone (by omega) hxN.1)
   · apply hxN0
-    rw [← hw, chartPointValue_mul hP ht hVt heq ha hwj, h1 a ha, zero_mul]
+    rw [← hw, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue_mul hP ht hVt heq ha hwj, h1 a ha, zero_mul]
   · exact hxNnot (hw ▸ hF.antitone (by omega) haw')
 
 include hsurj hfield hdim ht hVt in
@@ -651,39 +651,39 @@ dimension two**, under the hypotheses of
 `𝔪⁴ ⊆ F₄ ⊆ (a, x)` by Krull's intersection theorem, and Krull's height theorem bounds the height
 of `𝔪` by `2`. `dim A ≥ 2`: `A` is a domain, and a minimal prime over `(a)` is not `𝔪`, for
 otherwise `xᴺ ∈ (a)` for some `N`, which the value at `p` forbids. -/
-public theorem ringKrullDim_formalNeighborhoodRing_eq_two_of_chartPointValue
-    (h1 : ∀ a ∈ formalNeighborhoodFiltration D 1, chartPointValue D V t hP 1 a = 0)
-    {x y : formalNeighborhoodRing D} (hx : x ∈ formalNeighborhoodFiltration D 2)
-    (hx0 : chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ formalNeighborhoodFiltration D 3)
-    (hy0 : chartPointValue D V t hP 3 y ≠ 0) :
-    ringKrullDim (formalNeighborhoodRing D) = 2 := by
-  have hN := isNoetherianCompleteLocalRing_of_chartPointValue hP hsurj hfield hdim ht hVt h1 hx
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ringKrullDim_formalNeighborhoodRing_eq_two_of_chartPointValue
+    (h1 : ∀ a ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 1 a = 0)
+    {x y : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D} (hx : x ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 2)
+    (hx0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 2 x ≠ 0) (hy : y ∈ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 3)
+    (hy0 : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.chartPointValue D V t hP 3 y ≠ 0) :
+    ringKrullDim (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) = 2 := by
+  have hN := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isNoetherianCompleteLocalRing_of_chartPointValue hP hsurj hfield hdim ht hVt h1 hx
     hx0 hy hy0
   have hNoeth := hN.isNoetherian
   have hLoc := hN.isLocal
-  have hDom : IsDomain (formalNeighborhoodRing D) := isDomain_formalNeighborhoodRing
-  have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  have hA := isField_quotient_formalNeighborhoodFiltration_one_of_isField D
-    (surjective_formalNeighborhoodProjection D hsurj 0) hfield
-  have hm : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) =
-      formalNeighborhoodFiltration D 1 :=
+  have hDom : IsDomain (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isDomain_formalNeighborhoodRing
+  have hF := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration D
+  have hA := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_quotient_formalNeighborhoodFiltration_one_of_isField D
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D hsurj 0) hfield
+  have hm : IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) =
+      Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1 :=
     (IsLocalRing.eq_maximalIdeal (Ideal.Quotient.maximal_of_isField _ hA)).symm
-  obtain ⟨a, ha, ha'⟩ := exists_mem_one_notMem_two hsurj hfield hdim
+  obtain ⟨a, ha, ha'⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_mem_one_notMem_two hsurj hfield hdim
   rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim]
   refine le_antisymm ?_ ?_
-  · have h4 : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) ^ 4 ≤ Ideal.span {a, x} := by
+  · have h4 : IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) ^ 4 ≤ Ideal.span {a, x} := by
       rw [hm]
-      exact (hF.pow_le _ le_rfl 4).trans (formalNeighborhoodFiltration_four_le_span_pair hP hsurj
+      exact (hF.pow_le _ le_rfl 4).trans (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration_four_le_span_pair hP hsurj
         hfield hdim ht hVt h1 ha ha' hx hx0 hy hy0)
-    have hK : Ideal.span {a, x} ≤ IsLocalRing.maximalIdeal (formalNeighborhoodRing D) := by
+    have hK : Ideal.span {a, x} ≤ IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) := by
       rw [hm, Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
       exact ⟨ha, hF.antitone (show 1 ≤ 2 by omega) hx⟩
     have h := Stacks.height_maximalIdeal_le_two_of_pow_le_span_pair hK h4
     rw [show (2 : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) from rfl]
     exact WithBot.coe_le_coe.2 h
-  · have h2 := Stacks.two_le_height_maximalIdeal (R := formalNeighborhoodRing D) (a := a)
+  · have h2 := Stacks.two_le_height_maximalIdeal (R := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D) (a := a)
       (fun h => ha' (h ▸ zero_mem _)) (hm ▸ ha) fun N => by
-        rw [hm]; exact not_pow_le_span_singleton hP ht hVt h1 ha ha' hx hx0 N
+        rw [hm]; exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.not_pow_le_span_singleton hP ht hVt h1 ha ha' hx hx0 N
     rw [show (2 : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) from rfl]
     exact WithBot.coe_le_coe.2 h2
 

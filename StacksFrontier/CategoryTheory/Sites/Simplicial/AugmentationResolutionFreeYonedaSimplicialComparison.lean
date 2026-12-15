@@ -73,9 +73,10 @@ and what is added here is its naturality.
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
@@ -538,3 +539,4 @@ theorem resolutionLowerShriekFreeYonedaSimplicialIso_app (p : SimplexCategoryᵒ
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

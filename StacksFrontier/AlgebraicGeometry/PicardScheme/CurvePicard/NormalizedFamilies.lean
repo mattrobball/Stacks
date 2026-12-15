@@ -40,7 +40,7 @@ theorem eq_of_comap_eq_of_isOpenImmersion {Y : Scheme.{u}} {ι : Type*} {Z : ι 
     (hg : ⋃ i, Set.range (g i).base = Set.univ) {I J : Y.IdealSheafData}
     (h : ∀ i, I.comap (g i) = J.comap (g i)) : I = J := by
   have : ∀ p : Σ i, (Z i).affineOpens, IsAffine (p.2 : (Z p.1).Opens) := fun p => p.2.property
-  refine Scheme.IdealSheafData.eq_of_comap_eq_of_iUnion_range_eq_univ
+  refine AlgebraicGeometry.Scheme.IdealSheafData.eq_of_comap_eq_of_iUnion_range_eq_univ
     (Z := fun p : Σ i, (Z i).affineOpens => ((p.2 : (Z p.1).Opens) : Scheme.{u}))
     (fun p => (p.2 : (Z p.1).Opens).ι ≫ g p.1) ?_ fun p => ?_
   · refine Set.eq_univ_of_forall fun y => ?_
@@ -105,9 +105,9 @@ theorem ker_preimage_fromSpecResidueField_comp {R : Type u} [CommRing R] {Y : Sc
 first map of the pullback along the second. -/
 theorem pullbackGlobalSections_ne_zero_of_comp {Y₁ Y₂ Y₃ : Scheme.{u}} (f₁ : Y₁ ⟶ Y₂)
     (f₂ : Y₂ ⟶ Y₃) (F : Y₃.Modules) (s : Γ(F, ⊤))
-    (h : pullbackGlobalSections (f₁ ≫ f₂) F s ≠ 0) :
-    pullbackGlobalSections f₁ ((Scheme.Modules.pullback f₂).obj F)
-      (pullbackGlobalSections f₂ F s) ≠ 0 := by
+    (h : AlgebraicGeometry.pullbackGlobalSections (f₁ ≫ f₂) F s ≠ 0) :
+    AlgebraicGeometry.pullbackGlobalSections f₁ ((Scheme.Modules.pullback f₂).obj F)
+      (AlgebraicGeometry.pullbackGlobalSections f₂ F s) ≠ 0 := by
   intro h0
   apply h
   rw [← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp, h0, map_zero]
@@ -133,11 +133,11 @@ section Families
 attribute [local instance] AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve
 
 variable {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
-  [IsCurve k fX] [GeometricallyIrreducible fX] [Smooth fX] [IsProper fX]
+  [AlgebraicGeometry.IsCurve k fX] [AlgebraicGeometry.GeometricallyIrreducible fX] [Smooth fX] [IsProper fX]
   (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
   (hUaff : ∀ i, IsAffineOpen (U i))
 
-omit [GeometricallyIrreducible fX] in
+omit [AlgebraicGeometry.GeometricallyIrreducible fX] in
 include hU hUaff in
 /-- **Two degree-`d` families of divisors on `X_T` whose invertible sheaves differ by an
 invertible module on `T`, and whose sheaf has normalized fibres (`H¹ = 0`, `dim H⁰ = 1`), are
@@ -191,7 +191,7 @@ theorem eq_of_picardClass_eq_add {T : Scheme.{u}} (a : T ⟶ Spec (.of k)) {d : 
     have := E.isFiniteLocallyFreeOfRank
     have : Stacks.Morphisms.IsFiniteLocallyFree (E.ideal.subschemeι ≫ fR) :=
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
-    isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree fR E.ideal
+    AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree fR E.ideal
   have hE₁ := hE E₁
   have hE₂ := hE E₂
   have : IsEffectiveCartierDivisor E₁.ideal := hE₁.1
@@ -239,7 +239,7 @@ theorem exists_hilbertFamily_picardClass_eq {T : Scheme.{u}} (a : T ⟶ Spec (.o
     (h0 : ∀ t : T, classFibreRank ((Over.pullback (Over.mk a).hom).obj (Over.mk fX)).hom x t 0 = 1)
     (t₀ : T) :
     ∃ (O : T.Opens) (_ : t₀ ∈ O) (D : Stacks.Hilbert.HilbertFamily (Over.mk fX)
-        (Over.mk (O.ι ≫ a)) (genus fX)),
+        (Over.mk (O.ι ≫ a)) (AlgebraicGeometry.genus fX)),
       D.picardClass = Stacks.Picard.schemePullbackClass
         (Stacks.Hilbert.familyBaseChangeMap (Over.mk fX)
           (Over.homMk O.ι rfl : (Over.mk (O.ι ≫ a) : Over (Spec (.of k))) ⟶ Over.mk a)) x := by
@@ -280,7 +280,7 @@ theorem exists_hilbertFamily_picardClass_eq {T : Scheme.{u}} (a : T ⟶ Spec (.o
   set fO := ((Over.pullback (Over.mk (O.ι ≫ a)).hom).obj (Over.mk fX)).hom
   have hμ : IsPullback μ fO fR lam := Stacks.Hilbert.isPullback_familyBaseChangeMap (Over.mk fX) g₂
   let LO := (Scheme.Modules.pullback μ).obj LR
-  let sO := pullbackGlobalSections μ LR s
+  let sO := AlgebraicGeometry.pullbackGlobalSections μ LR s
   have hLR : Stacks.Ample.IsInvertibleModule _ LR :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback q (rep x)
   have hLO' : Stacks.Ample.IsInvertibleModule _ LO :=
@@ -289,7 +289,7 @@ theorem exists_hilbertFamily_picardClass_eq {T : Scheme.{u}} (a : T ⟶ Spec (.o
       ((Over.pullback (Over.mk (O.ι ≫ a)).hom).obj (Over.mk fX)).left.sheaf.obj
       ((Over.pullback (Over.mk (O.ι ≫ a)).hom).obj (Over.mk fX)).left.ringCatSheaf.property LO :=
     hLO'
-  have hsO : ∀ w : (O : Scheme.{u}), pullbackGlobalSections (fO.fiberι w) LO sO ≠ 0 := by
+  have hsO : ∀ w : (O : Scheme.{u}), AlgebraicGeometry.pullbackGlobalSections (fO.fiberι w) LO sO ≠ 0 := by
     intro w
     refine pullbackGlobalSections_ne_zero_of_comp _ μ LR s ?_
     set K := (O : Scheme.{u}).residueField w
@@ -316,19 +316,19 @@ theorem exists_hilbertFamily_picardClass_eq {T : Scheme.{u}} (a : T ⟶ Spec (.o
   have hχ : ∀ w : (O : Scheme.{u}),
       (Module.finrank ((O : Scheme.{u}).residueField w) (fibreCohomology fO LO w 0) : ℤ) -
         Module.finrank ((O : Scheme.{u}).residueField w) (fibreCohomology fO LO w 1) =
-          (genus fX : ℕ) + 1 - genus fX := fun w => by
+          (AlgebraicGeometry.genus fX : ℕ) + 1 - AlgebraicGeometry.genus fX := fun w => by
     rw [hfibO, hfibO, h0, h1]; push_cast; ring
   have hrank := isFiniteLocallyFreeOfRank_zeroScheme fX (O.ι ≫ a) _ fO hOsq LO sO hsO
-    (genus fX) hχ
-  refine ⟨O, ht₀, ⟨zeroScheme _ LO sO, hrank⟩, ?_⟩
+    (AlgebraicGeometry.genus fX) hχ
+  refine ⟨O, ht₀, ⟨AlgebraicGeometry.zeroScheme _ LO sO, hrank⟩, ?_⟩
   -- the class of the divisor
   have hD := (isRelativeEffectiveCartierDivisor_zeroScheme fX (O.ι ≫ a) _ fO hOsq LO sO hsO).1
-  have hreg : IsRegularSection _ _ (Stacks.Divisors.sectionsOfTop LO sO) := by
-    have h := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection _ LO
+  have hreg : AlgebraicGeometry.IsRegularSection _ _ (Stacks.Divisors.sectionsOfTop LO sO) := by
+    have h := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection _ LO
       (Stacks.Divisors.sectionsOfTop LO sO)).1
     rw [Stacks.Divisors.sectionsOfTop_eval_top] at h
     exact h hD
-  have eD := invertibleSheafIsoZeroSchemeOfIsRegularSection LO
+  have eD := AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection LO
     (Stacks.Divisors.sectionsOfTop LO sO) hreg
   rw [Stacks.Divisors.sectionsOfTop_eval_top] at eD
   have hcomp : μ ≫ q = Stacks.Hilbert.familyBaseChangeMap (Over.mk fX)
@@ -342,10 +342,10 @@ theorem exists_hilbertFamily_picardClass_eq {T : Scheme.{u}} (a : T ⟶ Spec (.o
     rfl
   set y := Stacks.Picard.schemePullbackClass (μ ≫ q) x
   obtain ⟨ey⟩ := nonempty_rep_schemePullbackClass_iso (μ ≫ q) x
-  have e : rep y ≅ invertibleSheaf' (zeroScheme _ LO sO) :=
+  have e : rep y ≅ invertibleSheaf' (AlgebraicGeometry.zeroScheme _ LO sO) :=
     ey ≪≫ (Scheme.Modules.pullbackComp μ q).symm.app (rep x) ≪≫ eD
   rw [← hcomp]
-  exact ((Stacks.SheafOfModules.picardClass_eq_iff _ _ (invertibleSheaf' (zeroScheme _ LO sO))
+  exact ((Stacks.SheafOfModules.picardClass_eq_iff _ _ (invertibleSheaf' (AlgebraicGeometry.zeroScheme _ LO sO))
     (rep y) _ (Stacks.Picard.picardRepresentative _ y).property).2 ⟨e.symm⟩).trans
     (Stacks.Picard.classOf_picardRepresentative _ y)
 

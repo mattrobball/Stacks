@@ -24,15 +24,17 @@ it fail to be an algebraic stack. This is the deduction in the proof of Stacks 0
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The stack `p'_{fp, flat, proper}` of Stacks 0D1D, as a category over the big fppf site
 of `S`. -/
@@ -55,3 +57,4 @@ theorem not_isAlgebraicStack_cartesianProperFlatProjection_of_not_isEffective
 end AlgebraicGeometry
 
 end
+end Stacks

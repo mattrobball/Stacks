@@ -44,8 +44,8 @@ scoped to each declaration, as for the level tower.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -62,11 +62,11 @@ universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
-variable (S : ExistenceSituation.{u})
+variable (S : Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.{u})
 
 /-- The structure morphism `fₙ : Xₙ ⟶ Spec Aₙ` is of finite presentation, being a base change of
 the structure morphism of `X`. -/
-theorem finitePresentation_levelStructure (n : ℕ) : FinitePresentation (S.levelStructure n) :=
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.finitePresentation_levelStructure (n : ℕ) : Stacks.AlgebraicGeometry.FinitePresentation (S.levelStructure n) :=
   have := S.finitePresentation.locallyOfFinitePresentation
   have := S.finitePresentation.quasiCompact
   have := S.finitePresentation.quasiSeparated
@@ -75,8 +75,8 @@ theorem finitePresentation_levelStructure (n : ℕ) : FinitePresentation (S.leve
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The commutativity constraint `M ⊗^𝐋 N ≅ N ⊗^𝐋 M` of the derived tensor product on a ringed
 space, as an isomorphism: its inverse is the constraint in the other order. -/
-def tensorBraidingIso (Z : RingedSpace.{u, u})
-    (M N : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z))) :
+def _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.tensorBraidingIso (Z : RingedSpace.{u, u})
+    (M N : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Z))) :
     ((derivedTensorProductFunctor Z.sheaf).obj M).obj N ≅
       ((derivedTensorProductFunctor Z.sheaf).obj N).obj M where
   hom := canonicalBraidingHom Z.sheaf M N
@@ -87,17 +87,17 @@ def tensorBraidingIso (Z : RingedSpace.{u, u})
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `ℱₙ₊₁ ⊗^𝐋 Eₙ₊₁ ≅ Eₙ₊₁ ⊗^𝐋 ℱₙ₊₁[0]`, with `ℱₙ₊₁[0]` read as the class of the single complex: the
 reordering under which the level objects match the statement of [Stacks, Tag 0A1H]. -/
-def levelTensorSheafSwapIso (n : ℕ) (E : DerivedCategory S.X.left.Modules) :
+def _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.levelTensorSheafSwapIso (n : ℕ) (E : DerivedCategory S.X.left.Modules) :
     S.levelTensorSheaf (n + 1) E ≅
-      ((derivedTensorProductFunctor (schemeAt S.system S.X (n + 1)).toRingedSpace.sheaf).obj
+      ((derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).toRingedSpace.sheaf).obj
         ((S.levelPullback (n + 1)).obj E)).obj
           (DerivedCategory.Q.obj
-            ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+            ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
               (S.F (n + 1)))) :=
-  tensorBraidingIso _ (S.levelSheafStandard (n + 1)) ((S.levelPullback (n + 1)).obj E) ≪≫
-    ((derivedTensorProductFunctor (schemeAt S.system S.X (n + 1)).toRingedSpace.sheaf).obj
+  Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.tensorBraidingIso _ (S.levelSheafStandard (n + 1)) ((S.levelPullback (n + 1)).obj E) ≪≫
+    ((derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).toRingedSpace.sheaf).obj
       ((S.levelPullback (n + 1)).obj E)).mapIso
-        ((DerivedCategory.singleFunctorIsoCompQ (schemeAt S.system S.X (n + 1)).Modules 0).app
+        ((DerivedCategory.singleFunctorIsoCompQ (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).app
           (S.F (n + 1)))
 
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
@@ -108,25 +108,25 @@ section Generic
 
 -- As in `Stacks.Cohomology.DerivedPullbackTensor`: the ring sheaf of the canonical derived tensor
 -- product and the structure sheaf of the derived pullback are the same only once these unfold.
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X' X : RingedSpace.{u, u}} (h : X' ⟶ X)
 
 local notation "DX" =>
-  DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)
+  DerivedCategory (Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)
 local notation "DX'" =>
-  DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X')
+  DerivedCategory (Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X')
 
 /-- Post-composing both sides of `f ≫ g = f' ≫ g'` with `k`, with the composites reassociated. -/
-private theorem comp_assoc_eq_of_comp_eq {C : Type*} [Category C] {P Q Q' R S : C}
+private theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.comp_assoc_eq_of_comp_eq {C : Type*} [Category C] {P Q Q' R S : C}
     {f : P ⟶ Q} {g : Q ⟶ R} {f' : P ⟶ Q'} {g' : Q' ⟶ R} (H : f ≫ g = f' ≫ g') (k : R ⟶ S) :
     f ≫ g ≫ k = f' ≫ g' ≫ k :=
   (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ k) H).trans (Category.assoc _ _ _))
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The commutativity constraint of the derived tensor product is natural in the right factor. -/
-theorem canonicalBraidingHom_naturality_right (M : DX') {C D : DX'} (b : C ⟶ D) :
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.canonicalBraidingHom_naturality_right (M : DX') {C D : DX'} (b : C ⟶ D) :
     ((derivedTensorProductFunctor X'.sheaf).obj M).map b ≫ canonicalBraidingHom X'.sheaf M D =
       canonicalBraidingHom X'.sheaf M C ≫
         ((derivedTensorProductFunctor X'.sheaf).map b).app M := by
@@ -140,7 +140,7 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 `Lh^*a ≫ ψ = φ`: reading `Lh^*(A ⊗ E)` through `E ⊗ B ⟶ E ⊗ A ≅ A ⊗ E`, the comparison
 `Lh^*(A ⊗ E) ⟶ Lh^*A ⊗ Lh^*E ⟶ K' ⊗ Lh^*E` is the base-change comparison
 `Lh^*(E ⊗ B) ⟶ Lh^*E ⊗ K'` followed by the commutativity constraint. -/
-theorem derivedPullback_map_braiding_comp_derivedPullbackTensorIso
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.derivedPullback_map_braiding_comp_derivedPullbackTensorIso
     (E A B : DX) (a : B ⟶ A) (K' : DX')
     (ψ : (derivedPullback h).obj A ⟶ K') (φ : (derivedPullback h).obj B ⟶ K')
     (hφ : (derivedPullback h).map a ≫ ψ = φ) :
@@ -180,13 +180,13 @@ theorem derivedPullback_map_braiding_comp_derivedPullbackTensorIso
     exact (congrArg (· ≫ p1 ≫ x) ((derivedPullback h).map_comp ((T.obj E).map a)
       (canonicalBraidingHom X.sheaf E A))).trans (Category.assoc _ _ _)
   have s2 : x2 ≫ p1 ≫ x = p2 ≫ c1 ≫ x :=
-    comp_assoc_eq_of_comp_eq
+    Stacks.AlgebraicGeometry.GrothendieckExistence.comp_assoc_eq_of_comp_eq
       (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso_braiding h E A) x
-  have s3 : x1 ≫ p2 ≫ c1 ≫ x = p3 ≫ y ≫ c1 ≫ x := comp_assoc_eq_of_comp_eq e1 (c1 ≫ x)
+  have s3 : x1 ≫ p2 ≫ c1 ≫ x = p3 ≫ y ≫ c1 ≫ x := Stacks.AlgebraicGeometry.GrothendieckExistence.comp_assoc_eq_of_comp_eq e1 (c1 ≫ x)
   have s4 : y ≫ c1 ≫ x = c2 ≫ z ≫ x :=
-    comp_assoc_eq_of_comp_eq
-      (canonicalBraidingHom_naturality_right LE ((derivedPullback h).map a)) x
-  have s5 : c2 ≫ w = v ≫ c3 := (canonicalBraidingHom_naturality_right LE φ).symm
+    Stacks.AlgebraicGeometry.GrothendieckExistence.comp_assoc_eq_of_comp_eq
+      (Stacks.AlgebraicGeometry.GrothendieckExistence.canonicalBraidingHom_naturality_right LE ((derivedPullback h).map a)) x
+  have s5 : c2 ≫ w = v ≫ c3 := (Stacks.AlgebraicGeometry.GrothendieckExistence.canonicalBraidingHom_naturality_right LE φ).symm
   exact s1.trans ((congrArg (x1 ≫ ·) s2).trans (s3.trans ((congrArg (p3 ≫ ·) s4).trans
     ((congrArg (fun m => p3 ≫ c2 ≫ m) e2).trans ((congrArg (p3 ≫ ·) s5).trans
       (Category.assoc _ _ _).symm)))))
@@ -198,61 +198,61 @@ end AlgebraicGeometry.GrothendieckExistence
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
-variable (S : ExistenceSituation.{u})
+variable (S : Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.{u})
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `Ltₙ^*Eₙ₊₁ ⊗^𝐋 tₙ^*ℱₙ₊₁ ≅ ℱₙ ⊗^𝐋 Eₙ`: the target of the base change comparison of
 [Stacks, Tag 0A1H] at level `n`, read as the level object `ℱₙ ⊗^𝐋 Eₙ`. -/
-def levelTensorSheafPullbackComparisonIso (n : ℕ) (E : DerivedCategory S.X.left.Modules) :
-    ((derivedTensorProductFunctor (schemeAt S.system S.X n).toRingedSpace.sheaf).obj
+def _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.levelTensorSheafPullbackComparisonIso (n : ℕ) (E : DerivedCategory S.X.left.Modules) :
+    ((derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X n).toRingedSpace.sheaf).obj
         ((derivedPullback (S.transitionScheme n).toLRSHom.toShHom).obj
           ((S.levelPullback (n + 1)).obj E))).obj
         (DerivedCategory.Q.obj ((pullbackComplex (S.transitionScheme n).toLRSHom.toShHom).obj
-          ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+          ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
             (S.F (n + 1))))) ≅
       S.levelTensorSheaf n E :=
-  ((derivedTensorProductFunctor (schemeAt S.system S.X n).toRingedSpace.sheaf).obj
+  ((derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X n).toRingedSpace.sheaf).obj
       ((derivedPullback (S.transitionScheme n).toLRSHom.toShHom).obj
         ((S.levelPullback (n + 1)).obj E))).mapIso (S.levelSheafPullbackComplexIso n) ≪≫
-    tensorBraidingIso _
+    Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.tensorBraidingIso _
         ((derivedPullback (S.transitionScheme n).toLRSHom.toShHom).obj
           ((S.levelPullback (n + 1)).obj E)) (S.levelSheafStandard n) ≪≫
-      ((derivedTensorProductFunctor (schemeAt S.system S.X n).toRingedSpace.sheaf).obj
+      ((derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X n).toRingedSpace.sheaf).obj
         (S.levelSheafStandard n)).mapIso (S.levelPullbackTransitionIso n E)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The comparison `Ltₙ^*(ℱₙ₊₁ ⊗^𝐋 Eₙ₊₁) ⟶ ℱₙ ⊗^𝐋 Eₙ` of the level tower, read through the swap
 of the two factors, is the base change comparison of [Stacks, Tag 0A1H] followed by
 `levelTensorSheafPullbackComparisonIso`. -/
-theorem levelTensorSheafSwapIso_inv_comp_levelTensorSheafPullbackMap (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.levelTensorSheafSwapIso_inv_comp_levelTensorSheafPullbackMap (n : ℕ)
     (E : DerivedCategory S.X.left.Modules) :
     (derivedPullback (S.transitionScheme n).toLRSHom.toShHom).map
           (S.levelTensorSheafSwapIso n E).inv ≫ S.levelTensorSheafPullbackMap n E =
       baseChangeTensorComparison (S.transitionScheme n).toLRSHom.toShHom
           ((S.levelPullback (n + 1)).obj E)
           (DerivedCategory.Q.obj
-            ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+            ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
               (S.F (n + 1))))
           (DerivedCategory.Q.obj ((pullbackComplex (S.transitionScheme n).toLRSHom.toShHom).obj
-            ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+            ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
               (S.F (n + 1)))))
           ((derivedPullbackNatTrans (S.transitionScheme n).toLRSHom.toShHom).app
-            ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+            ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
               (S.F (n + 1)))) ≫
         (S.levelTensorSheafPullbackComparisonIso n E).hom := by
   let t := (S.transitionScheme n).toLRSHom.toShHom
   let E' := (S.levelPullback (n + 1)).obj E
   let G :=
-    (CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj (S.F (n + 1))
-  let sIQ := (DerivedCategory.singleFunctorIsoCompQ (schemeAt S.system S.X (n + 1)).Modules 0).app
+    (CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj (S.F (n + 1))
+  let sIQ := (DerivedCategory.singleFunctorIsoCompQ (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).app
     (S.F (n + 1))
   let u := S.levelTensorSheafSwapIso n E
   let φ₀ := (derivedPullbackNatTrans t).app G
   let ψE := S.levelPullbackTransitionIso n E
-  let T₀ := derivedTensorProductFunctor (schemeAt S.system S.X n).toRingedSpace.sheaf
+  let T₀ := derivedTensorProductFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X n).toRingedSpace.sheaf
   let LE' := (derivedPullback t).obj E'
   let sFn := S.levelSheafStandard n
   let ι := S.levelSheafPullbackComplexIso n
@@ -263,8 +263,8 @@ theorem levelTensorSheafSwapIso_inv_comp_levelTensorSheafPullbackMap (n : ℕ)
   let PTI := (derivedPullbackTensorIso t).hom.app (S.levelSheafStandard (n + 1), E')
   let Tρ := (T₀.map (S.levelSheafTransition n)).app LE'
   let TψE := (T₀.obj sFn).map ψE.hom
-  let cB := canonicalBraidingHom (schemeAt S.system S.X n).toRingedSpace.sheaf LE' sFn
-  have hgen := derivedPullback_map_braiding_comp_derivedPullbackTensorIso
+  let cB := canonicalBraidingHom (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X n).toRingedSpace.sheaf LE' sFn
+  have hgen := Stacks.AlgebraicGeometry.GrothendieckExistence.derivedPullback_map_braiding_comp_derivedPullbackTensorIso
     t E' (S.levelSheafStandard (n + 1)) (DerivedCategory.Q.obj G) sIQ.inv (S.levelSheafStandard n)
     (S.levelSheafTransition n) (φ₀ ≫ (S.levelSheafPullbackComplexIso n).hom)
     (((derivedPullback t).mapIso sIQ).inv_hom_id_assoc _)
@@ -287,32 +287,32 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The derived base change map of the cartesian square at `ℱₙ₊₁ ⊗^𝐋 Eₙ₊₁` followed by `Rfₙ,*` of
 the comparison of the level tower is, up to the swap of the two factors, the base change map of
 [Stacks, Tag 0A1H] followed by `Rfₙ,*` of `levelTensorSheafPullbackComparisonIso`. -/
-theorem derivedBaseChangeMap_comp_levelTensorSheafPullbackMap_eq (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.derivedBaseChangeMap_comp_levelTensorSheafPullbackMap_eq (n : ℕ)
     (E : DerivedCategory S.X.left.Modules) :
-    (derivedPullback (baseTransition S.system n).toLRSHom.toShHom).map
+    (derivedPullback (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n).toLRSHom.toShHom).map
           ((derivedPushforward (S.levelStructure (n + 1)).toLRSHom.toShHom).map
             (S.levelTensorSheafSwapIso n E).inv) ≫
         (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
             (S.transitionScheme n).toLRSHom.toShHom (S.levelStructure n).toLRSHom.toShHom
             (S.levelStructure (n + 1)).toLRSHom.toShHom
-            (baseTransition S.system n).toLRSHom.toShHom
-            (comp_toShHom_of_comm (S.isPullback_transitionScheme n).w)
+            (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n).toLRSHom.toShHom
+            (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (S.isPullback_transitionScheme n).w)
             (S.levelTensorSheaf (n + 1) E) ≫
           (derivedPushforward (S.levelStructure n).toLRSHom.toShHom).map
             (S.levelTensorSheafPullbackMap n E)) =
-      tensorFlatBaseChangeMap (S.levelStructure (n + 1)) (baseTransition S.system n)
+      Stacks.AlgebraicGeometry.tensorFlatBaseChangeMap (S.levelStructure (n + 1)) (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n)
           (S.levelStructure n) (S.transitionScheme n)
-          (comp_toShHom_of_comm (S.isPullback_transitionScheme n).w)
+          (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (S.isPullback_transitionScheme n).w)
           ((S.levelPullback (n + 1)).obj E)
-          ((CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj
+          ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj
             (S.F (n + 1))) ≫
         (derivedPushforward (S.levelStructure n).toLRSHom.toShHom).map
           (S.levelTensorSheafPullbackComparisonIso n E).hom := by
   let t := (S.transitionScheme n).toLRSHom.toShHom
   let f' := (S.levelStructure n).toLRSHom.toShHom
   let f := (S.levelStructure (n + 1)).toLRSHom.toShHom
-  let g := (baseTransition S.system n).toLRSHom.toShHom
-  let sq := comp_toShHom_of_comm (S.isPullback_transitionScheme n).w
+  let g := (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n).toLRSHom.toShHom
+  let sq := Stacks.AlgebraicGeometry.comp_toShHom_of_comm (S.isPullback_transitionScheme n).w
   have key2 := Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap_naturality t f' f g sq
     (S.levelTensorSheafSwapIso n E).inv
   refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) key2).trans ?_)
@@ -328,41 +328,41 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 family `ℱₙ₊₁` over `Spec Aₙ₊₁`). For a perfect `E` on `X`, the derived base change map of the
 cartesian square `tₙ ≫ fₙ₊₁ = fₙ ≫ Spec (Aₙ₊₁ ⟶ Aₙ)` at `ℱₙ₊₁ ⊗^𝐋 Eₙ₊₁`, followed by `Rfₙ,*` of
 the comparison `Ltₙ^*(ℱₙ₊₁ ⊗^𝐋 Eₙ₊₁) ⟶ ℱₙ ⊗^𝐋 Eₙ` of the level tower, is an isomorphism. -/
-theorem isIso_derivedBaseChangeMap_comp_levelTensorSheafPullbackMap (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.GrothendieckExistence.ExistenceSituation.isIso_derivedBaseChangeMap_comp_levelTensorSheafPullbackMap (n : ℕ)
     (E : DerivedCategory S.X.left.Modules)
-    (hE : RingedSpace.IsPerfect (X := S.X.left.toRingedSpace) E) :
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := S.X.left.toRingedSpace) E) :
     IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
         (S.transitionScheme n).toLRSHom.toShHom (S.levelStructure n).toLRSHom.toShHom
-        (S.levelStructure (n + 1)).toLRSHom.toShHom (baseTransition S.system n).toLRSHom.toShHom
-        (comp_toShHom_of_comm (S.isPullback_transitionScheme n).w) (S.levelTensorSheaf (n + 1) E) ≫
+        (S.levelStructure (n + 1)).toLRSHom.toShHom (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n).toLRSHom.toShHom
+        (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (S.isPullback_transitionScheme n).w) (S.levelTensorSheaf (n + 1) E) ≫
       (derivedPushforward (S.levelStructure n).toLRSHom.toShHom).map
         (S.levelTensorSheafPullbackMap n E)) := by
   let t := (S.transitionScheme n).toLRSHom.toShHom
   let f' := (S.levelStructure n).toLRSHom.toShHom
   let f := (S.levelStructure (n + 1)).toLRSHom.toShHom
-  let g := (baseTransition S.system n).toLRSHom.toShHom
-  let sq := comp_toShHom_of_comm (S.isPullback_transitionScheme n).w
+  let g := (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n).toLRSHom.toShHom
+  let sq := Stacks.AlgebraicGeometry.comp_toShHom_of_comm (S.isPullback_transitionScheme n).w
   let E' := (S.levelPullback (n + 1)).obj E
   let G :=
-    (CochainComplex.singleFunctor (schemeAt S.system S.X (n + 1)).Modules 0).obj (S.F (n + 1))
+    (CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).Modules 0).obj (S.F (n + 1))
   let u := S.levelTensorSheafSwapIso n E
   let W := S.levelTensorSheafPullbackComparisonIso n E
-  have hE' : RingedSpace.IsPerfect (X := (schemeAt S.system S.X (n + 1)).toRingedSpace) E' :=
-    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE
+  have hE' : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := (Stacks.AlgebraicGeometry.GrothendieckExistence.schemeAt S.system S.X (n + 1)).toRingedSpace) E' :=
+    Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE
   have := S.finitelyPresented (n + 1)
   have hfp := S.finitePresentation_levelStructure (n + 1)
   have : LocallyOfFinitePresentation (S.levelStructure (n + 1)) := hfp.locallyOfFinitePresentation
-  have hG : FlatProperSupportFinitelyPresented (S.levelStructure (n + 1)) G :=
-    flatProperSupportFinitelyPresented_single_of_properSupport _ (S.F (n + 1)) (S.flat (n + 1))
+  have hG : Stacks.AlgebraicGeometry.FlatProperSupportFinitelyPresented (S.levelStructure (n + 1)) G :=
+    Stacks.AlgebraicGeometry.flatProperSupportFinitelyPresented_single_of_properSupport _ (S.F (n + 1)) (S.flat (n + 1))
       (S.properSupport (n + 1))
-  have h0 := (isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap
-    (S.levelStructure (n + 1)) hfp E' hE' G hG).2 (baseTransition S.system n) (S.levelStructure n)
+  have h0 := (Stacks.AlgebraicGeometry.isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap
+    (S.levelStructure (n + 1)) hfp E' hE' G hG).2 (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n) (S.levelStructure n)
     (S.transitionScheme n) (S.isPullback_transitionScheme n)
   have main : (derivedPullback g).map ((derivedPushforward f).map u.inv) ≫
       (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap t f' f g sq
         (S.levelTensorSheaf (n + 1) E) ≫
         (derivedPushforward f').map (S.levelTensorSheafPullbackMap n E)) =
-      tensorFlatBaseChangeMap (S.levelStructure (n + 1)) (baseTransition S.system n)
+      Stacks.AlgebraicGeometry.tensorFlatBaseChangeMap (S.levelStructure (n + 1)) (Stacks.AlgebraicGeometry.GrothendieckExistence.baseTransition S.system n)
         (S.levelStructure n) (S.transitionScheme n) sq E' G ≫
         (derivedPushforward f').map W.hom :=
     S.derivedBaseChangeMap_comp_levelTensorSheafPullbackMap_eq n E

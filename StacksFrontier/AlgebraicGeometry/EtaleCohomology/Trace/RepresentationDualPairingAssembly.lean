@@ -27,7 +27,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -43,16 +43,16 @@ local instance (Λ : Type) [CommRing Λ] (S : Scheme.{u}) :
     (S.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal :=
   isMonoidal_W_etaleModules (Λ := Λ) S
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The pairing of the levels of `ℱ_ρ` and `ℱ_{ρ₀^∨}`, perfect on the geometric fibres over
@@ -65,33 +65,33 @@ field. (On the site of Stacks 021B this pairing is
 `Stacks.EtaleCohomology.bijective_representationLevelStalkBilinear`.) -/
 def LAdicSheaf.RepresentationLevelPairingInput : Prop :=
   ∀ (k : Type u) [Field k] (kbar : Type u) [Field kbar] [Algebra k kbar] (X : B.Scheme)
-    [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k)) [IsProper f]
-    (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+    [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k)) [IsProper f]
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ),
     ∃ μ : ∀ n, (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-        (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
+        (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
           (LAdicSheaf.representationSheaf B X x ρ hρ) n) ⊗
       (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-        (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
+        (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
           (LAdicSheaf.representationDualSheaf B X x ρ hρ) n) ⟶
       Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
         X.obj.smallEtaleTopology,
       ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
         (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
         Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-          (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+          (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
             (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-              (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
+              (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
                 (LAdicSheaf.representationSheaf B X x ρ hρ) n)))
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-              (CompactificationOf.ofProper f).immersion).obj
+              (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj
                 (LAdicSheaf.etaleLevel B X ℓ (LAdicSheaf.representationDualSheaf B X x ρ hρ) n))) ≫
-          (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+          (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
             (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
             (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk f) kbar) (ℓ ^ (n + 1))
               (μ n))).hom)
@@ -110,22 +110,22 @@ theorem LAdicSheaf.representationDualPairingInput_of_levelPairingInput
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have : Algebra.IsAlgebraic k kbar := IsAlgClosure.isAlgebraic
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   refine ⟨LAdicSheaf.representationDualSheaf B X x ρ hρ, μ, fun n => ?_,
     LAdicSheaf.powExact_etaleLevel_representationDualSheaf B X x ρ hρ, fun n => ?_, fun n => ?_,
     fun n Ω _ _ s => ?_, hμ, LAdicSheaf.representationDualSheaf_isLisse B X x ρ hρ,
     fun ι => ⟨?_, ?_⟩⟩
   · exact isPerfect_compactSupportFrobeniusCohomology_levelComplex_representationLAdicSheaf B X ℓ
-      x (integralModel ρ hρ) (continuous_integralModel ρ hρ) f (CompactificationOf.ofProper f) kbar
+      x (integralModel ρ hρ) (continuous_integralModel ρ hρ) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       p q hcard hℓ n
   · exact isPerfect_compactSupportFrobeniusCohomology_levelComplex_representationLAdicSheaf B X ℓ
       x (contragredient (integralModel ρ hρ))
-      (continuous_contragredient (continuous_integralModel ρ hρ)) f (CompactificationOf.ofProper f)
+      (continuous_contragredient (continuous_integralModel ρ hρ)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
       kbar p q hcard hℓ n
   · exact isFiniteTypeLocallyConstant_inverseImage_extensionByZero_ofProper _ f kbar _
       (isFiniteTypeLocallyConstant_etaleLevel_representationLAdicSheaf B X x _ _ n)
   · exact flat_sheafFiber_inverseImage_extensionByZero_of_powExact
-      (CompactificationOf.ofProper f).immersion (fieldBaseChangeProj (Over.mk f) kbar) _
+      (AlgebraicGeometry.CompactificationOf.ofProper f).immersion (fieldBaseChangeProj (Over.mk f) kbar) _
       (LAdicSheaf.powExact_etaleLevel_representationDualSheaf B X x ρ hρ n) Ω s
   · exact LAdicSheaf.isPointwiseMixedOfWeightLE_representationDualSheaf B X x ρ hρ f (p ^ q) (hD ι)
   · exact LAdicSheaf.isIotaRealizable_representationDualSheaf B X x ρ hρ f (hD ι)

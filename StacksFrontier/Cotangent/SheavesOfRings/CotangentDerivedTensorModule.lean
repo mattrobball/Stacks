@@ -37,18 +37,20 @@ in degree zero: the cotangent complex is K-flat.
   a morphism of sheaves of rings.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct derivedTensorProductFunctor)
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -98,3 +100,4 @@ def cotangentComplexDerivedTensorIso
 end CategoryTheory.Sheaf
 
 end
+end Stacks

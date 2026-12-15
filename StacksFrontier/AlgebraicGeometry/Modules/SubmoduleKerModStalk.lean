@@ -80,27 +80,27 @@ variable {X : Scheme.{u}}
 instance for the inclusion of a submodule of a sheaf of modules, named here so that the goal it
 answers is stated at the spelling of the sheaves given by the binders of this file; at the
 `AlgebraicGeometry.Scheme.Modules` spelling instance search does not reach it. -/
-theorem mono_submoduleKer_ι : Mono (_root_.SheafOfModules.Submodule.ker P).ι := inferInstance
+theorem mono_submoduleKer_ι : Mono (Submodule.ker P).ι := inferInstance
 
 /-- The stalk at `x` of the inclusion `ker P ⟶ A` of the kernel submodule is injective, the
 inclusion of a submodule being a monomorphism. -/
 theorem injective_stalkHom_submoduleKer_ι :
-    Function.Injective (stalkHom (_root_.SheafOfModules.Submodule.ker P).ι x) :=
+    Function.Injective (stalkHom (Submodule.ker P).ι x) :=
   injective_stalkHom _ (mono_submoduleKer_ι P) x
 
 /-- **A germ of a section of `A` is the germ of a section annihilated by `P` exactly when the
 stalk map of `P` annihilates it.** The range of the stalk of the inclusion `ker P ⟶ A` is the
 kernel of the stalk map of `P`. -/
 theorem range_stalkHom_submoduleKer_ι :
-    LinearMap.range (stalkHom (_root_.SheafOfModules.Submodule.ker P).ι x)
+    LinearMap.range (stalkHom (Submodule.ker P).ι x)
       = LinearMap.ker (stalkHom P x) :=
-  range_stalkHom_eq_ker (_root_.SheafOfModules.Submodule.exact_ker_shortComplex P) x
+  range_stalkHom_eq_ker (Submodule.exact_ker_shortComplex P) x
 
 /-- **The stalk at `x` of the kernel submodule of `P` is the kernel of the stalk map of `P`**, as
 `𝒪_{X,x}`-modules. The underlying map is the stalk of the inclusion `ker P ⟶ A`, by
 `Stacks.SheafOfModules.coe_submoduleKerModStalkLinearEquiv_apply`. -/
 def submoduleKerModStalkLinearEquiv :
-    modStalk (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules x
+    modStalk (Submodule.ker P).toSheafOfModules x
       ≃ₗ[ringStalk X.sheaf x] LinearMap.ker (stalkHom P x) :=
   (LinearEquiv.ofInjective _ (injective_stalkHom_submoduleKer_ι P x)).trans
     (LinearEquiv.ofEq _ _ (range_stalkHom_submoduleKer_ι P x))
@@ -109,18 +109,18 @@ def submoduleKerModStalkLinearEquiv :
 stalk of `A`. -/
 @[simp]
 lemma coe_submoduleKerModStalkLinearEquiv_apply
-    (m : modStalk (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules x) :
+    (m : modStalk (Submodule.ker P).toSheafOfModules x) :
     ((submoduleKerModStalkLinearEquiv P x m : LinearMap.ker (stalkHom P x)) : modStalk A x)
-      = stalkHom (_root_.SheafOfModules.Submodule.ker P).ι x m := rfl
+      = stalkHom (Submodule.ker P).ι x m := rfl
 
 /-- Composing `submoduleKerModStalkLinearEquiv` with the inclusion of the kernel of the stalk map
 of `P` into the stalk of `A` recovers the stalk of `(ker P).ι`. -/
 lemma subtype_comp_submoduleKerModStalkLinearEquiv :
     (LinearMap.ker (stalkHom P x)).subtype ∘ₗ
         (submoduleKerModStalkLinearEquiv P x :
-          modStalk (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules x
+          modStalk (Submodule.ker P).toSheafOfModules x
             →ₗ[ringStalk X.sheaf x] _)
-      = stalkHom (_root_.SheafOfModules.Submodule.ker P).ι x :=
+      = stalkHom (Submodule.ker P).ι x :=
   LinearMap.ext fun _ => rfl
 
 end Stacks.SheafOfModules

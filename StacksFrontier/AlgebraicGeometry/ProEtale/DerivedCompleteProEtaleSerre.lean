@@ -31,9 +31,10 @@ ideals `ℐ`. This file proves three properties of derived completeness along `�
 * [Stacks Project, Tag 0990](https://stacks.math.columbia.edu/tag/0990)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
@@ -49,7 +50,7 @@ variable (X : Scheme.{u}) (O : Sheaf (Scheme.ProEt.topology X) CommRingCat.{u + 
 /-- The derived complete sheaves of modules on `X_proétale` form a weak Serre subcategory of all
 sheaves of modules, for any sheaf of rings `𝒪` and sheaf of ideals `ℐ ⊂ 𝒪`. -/
 theorem isWeakSerreClass_isDerivedComplete_proetale :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : SheafOfModules.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf (proetaleRingedSite X O).O) =>
         RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1} (proetaleRingedSite X O) I
@@ -88,3 +89,4 @@ theorem isDerivedComplete_iff_homology_proetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

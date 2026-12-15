@@ -46,9 +46,10 @@ base.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -56,7 +57,7 @@ namespace Deformation.Artin
 
 section UnderFiberObj
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
@@ -89,12 +90,12 @@ end UnderFiberObj
 
 section LiftSquarePullback
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X] (p : X ⥤ C)
-  (hp : p.IsFiberedInGroupoids) {U U' V V' : C} {aa : U ⟶ U'} {bb : V ⟶ U} {cc : V ⟶ V'}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U U' V V' : C} {aa : U ⟶ U'} {bb : V ⟶ U} {cc : V ⟶ V'}
   (D : V' ⟶ U') (hsq : bb ≫ aa = cc ≫ D)
   {x y : X} {hx : p.obj x = U} {hy : p.obj y = V} (φ : y ⟶ x) (hφ : p.IsHomLift bb φ)
 
@@ -117,16 +118,16 @@ public def underFiberPullback (u : (Under.post p).Fiber (Under.mk (eqToHom hx �
     exact isHomLift_comp p hφ hau
   have hfac : cc ≫ D = cc ≫ D := rfl
   let xu : p.Fiber U' := ⟨u.val.right, underFiber_right_obj p hx aa u⟩
-  let ρ := (Functor.chosenPullbacks p).map D xu
-  have hρ : p.IsStronglyCartesian D ρ := (Functor.chosenPullbacks p).isStronglyCartesian D xu
+  let ρ := (CategoryTheory.Functor.chosenPullbacks p).map D xu
+  have hρ : p.IsStronglyCartesian D ρ := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian D xu
   have hhomlift : p.IsHomLift cc
       (Functor.IsStronglyCartesian.map p D ρ hfac (φ ≫ u.val.hom)) :=
     Functor.IsStronglyCartesian.map_isHomLift p D ρ hfac _
   refine ⟨⟨Under.mk (Functor.IsStronglyCartesian.map p D ρ hfac (φ ≫ u.val.hom)),
-    StructuredArrow.obj_ext _ _ ((Functor.chosenPullbacks p).obj D xu).property ?_⟩,
+    StructuredArrow.obj_ext _ _ ((CategoryTheory.Functor.chosenPullbacks p).obj D xu).property ?_⟩,
     ρ, hρ, Functor.IsStronglyCartesian.fac p D ρ hfac _⟩
   change p.map (Functor.IsStronglyCartesian.map p D ρ hfac (φ ≫ u.val.hom)) ≫
-      eqToHom ((Functor.chosenPullbacks p).obj D xu).property = eqToHom hy ≫ cc
+      eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj D xu).property = eqToHom hy ≫ cc
   rw [IsHomLift.fac' p cc _, Category.assoc, Category.assoc, eqToHom_trans, eqToHom_refl,
     Category.comp_id]
 
@@ -135,8 +136,8 @@ include hp hsq hφ in
 classes of lifts of `x` under `aa` are carried to the isomorphism classes of lifts of `y`
 under `cc` by pullback over `D`. -/
 public def underFiberClassPullback
-    (a : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
-    Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc)))) :=
+    (a : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
+    _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc)))) :=
   Quotient.lift (fun u => Quotient.mk _ (underFiberPullback p hp D hsq φ hφ u).val)
     (fun u₁ u₂ hu => underFiberClass_eq_of_cartesian p D φ (Quotient.sound hu)
       (underFiberPullback p hp D hsq φ hφ u₁).property.choose
@@ -151,7 +152,7 @@ include hp hsq hφ in
 representative carrying a strongly cartesian arrow over `D` to a representative of the source
 class, compatibly with `y ⟶ x`. -/
 public theorem exists_cartesian_underFiberClassPullback
-    (a : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
+    (a : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
     ∃ (u : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa)))
       (v : (Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc))),
       Quotient.mk _ u = a ∧
@@ -170,8 +171,8 @@ include hp hsq hφ in
 with a representative carrying a strongly cartesian arrow over `D` to a representative of `a`,
 compatibly with `y ⟶ x`, is the pullback of `a`. -/
 public theorem eq_underFiberClassPullback_of_cartesian
-    {a : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))}
-    {b : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc))))}
+    {a : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))}
+    {b : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc))))}
     (u : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa)))
     (v : (Under.post p).Fiber (Under.mk (eqToHom hy ≫ cc)))
     (hu : Quotient.mk _ u = a) (hv : Quotient.mk _ v = b)
@@ -249,12 +250,12 @@ end LiftSquarePullback
 
 section PullbackComp
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X] (p : X ⥤ C)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {U U' V V' W W' : C} {aa : U ⟶ U'} {cc : V ⟶ V'} {dd : W ⟶ W'}
   {bb₁ : V ⟶ U} {bb₂ : W ⟶ V} (D₁ : V' ⟶ U') (D₂ : W' ⟶ V')
   (hsq₁ : bb₁ ≫ aa = cc ≫ D₁) (hsq₂ : bb₂ ≫ cc = dd ≫ D₂)
@@ -276,7 +277,7 @@ induced by cartesianness, and this is the law which identifies the two. -/
 public theorem underFiberClassPullback_comp
     (hsqc : (bb₂ ≫ bb₁) ≫ aa = dd ≫ D₂ ≫ D₁)
     (hφc : p.IsHomLift (bb₂ ≫ bb₁) (φ₂ ≫ φ₁))
-    (a : Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
+    (a : _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ aa))))) :
     underFiberClassPullback p hp (D₂ ≫ D₁) hsqc (φ₂ ≫ φ₁) hφc (hy := hz) a =
       underFiberClassPullback p hp D₂ hsq₂ φ₂ hφ₂ (hy := hz)
         (underFiberClassPullback p hp D₁ hsq₁ φ₁ hφ₁ (hy := hy) a) := by
@@ -297,12 +298,12 @@ end PullbackComp
 
 section ComparisonTransport
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X] (p : X ⥤ C)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {U V U₁ U₂ V₁ V₂ : C} {aa₁ : U ⟶ U₁} {aa₂ : U ⟶ U₂} {cc₁ : V ⟶ V₁} {cc₂ : V ⟶ V₂}
   {bb : V ⟶ U} (E₁ : V₁ ⟶ U₁) (E₂ : V₂ ⟶ U₂)
   (hsq₁ : bb ≫ aa₁ = cc₁ ≫ E₁) (hsq₂ : bb ≫ aa₂ = cc₂ ≫ E₂)
@@ -387,17 +388,17 @@ end ComparisonTransport
 
 section DeformationSituation
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u v w
 
-variable {A C : Type u} [CommRing A] [CommRing C] {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {A C : Type u} [CommRing A] [CommRing C] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
   {hS : B.Contains S} {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC}
-  {W W' : BigFppfOver B S hS}
+  {W W' : AlgebraicGeometry.BigFppfOver B S hS}
   (gA : algebraOver A B S hS toS hA ⟶ W) (gC : algebraOver C B S hS toSC hC ⟶ W')
   (bb : algebraOver C B S hS toSC hC ⟶ algebraOver A B S hS toS hA) (e : W' ⟶ W)
   (hdef : bb ≫ gA = gC ≫ e) (φ : y ⟶ x) (hφ : p.IsHomLift bb φ)
@@ -454,3 +455,4 @@ end DeformationSituation
 end Deformation.Artin
 
 end
+end Stacks

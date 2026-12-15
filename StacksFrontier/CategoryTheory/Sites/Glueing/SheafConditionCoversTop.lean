@@ -43,6 +43,7 @@ hypothesis is supplied by `U` again.
 * [Stacks Project, Tag 0GWK](https://stacks.math.columbia.edu/tag/0GWK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -54,6 +55,7 @@ namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C]
 
 namespace Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **The sheaf condition read on a slice site.**  For an object `b` of `C/W` and a sieve `S` of
 the underlying object `b.left`, a presheaf of sets is a sheaf for `S` as soon as its restriction
@@ -153,3 +155,4 @@ theorem Presheaf.isSheaf_of_isSheaf_comp_equivalence {D : Type u₂} [Category.{
 end CategoryTheory
 
 end
+end Stacks

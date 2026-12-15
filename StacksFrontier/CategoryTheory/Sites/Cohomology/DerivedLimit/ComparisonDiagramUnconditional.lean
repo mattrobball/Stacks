@@ -129,7 +129,7 @@ attribute [local instance]
 
 section LargeModules
 
-variable (X : RingedSite.{u, v, max u v w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, max u v w})
 
 /-- Sheafification of presheaves of modules on a ringed site whose module universe contains the
 site, with its instances supplied.  Sheafification of abelian presheaves and local bijectivity

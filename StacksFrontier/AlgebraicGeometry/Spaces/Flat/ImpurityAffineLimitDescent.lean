@@ -117,15 +117,17 @@ would exhibit a specialization of `ξ` lying over `t` — contradicting the impu
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -158,7 +160,7 @@ private theorem range_pointsMap_iso_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤
 exhibits the source as the base change of the target. -/
 theorem isPullback_of_comp_fst_snd {C : Type*} [Category C] [HasPullbacks C]
     {T₁ T₂ Y X P : C} {g₁ : T₁ ⟶ Y} {g₂ : T₂ ⟶ Y} {f : X ⟶ Y} {p : P ⟶ T₁} {q : P ⟶ X}
-    {u : T₁ ⟶ T₂} (h₁ : IsPullback p q g₁ f) (hu : u ≫ g₂ = g₁) (h : P ⟶ pullback g₂ f)
+    {u : T₁ ⟶ T₂} (h₁ : IsPullback p q g₁ f) (hu : u ≫ g₂ = g₁) (h : P ⟶ Limits.pullback g₂ f)
     (hfst : h ≫ pullback.fst g₂ f = p ≫ u) (hsnd : h ≫ pullback.snd g₂ f = q) :
     IsPullback p h u (pullback.fst g₂ f) := by
   refine IsPullback.of_bot (h₃₁ := f) ?_ hfst.symm (IsPullback.of_hasPullback g₂ f)
@@ -198,7 +200,7 @@ def SiteLimitBound {J : Type u} [Category.{u} J] (stage : J ⥤ BigFppfOver B S 
       ∀ {i j : J} (a : i ⟶ j), Mono (yoneda.map (stage.map a))) ∨
     (#J < B.cutoff ∧ ∃ ν : Cardinal.{u}, ν < B.cutoff ∧ (∀ i j : J, #(i ⟶ j) ≤ ν) ∧
       ∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-        ∀ i : J, ((BigFppfOver.toScheme B S hS).obj (stage.obj i)).size ≤ μ)
+        ∀ i : J, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (stage.obj i))) ≤ μ)
 
 /-- **The hypothesis of Stacks 0CV9, with a cardinality clause.** A presentation of the test
 scheme `T` of an impurity diagram as a directed limit `T = lim_{i} Tᵢ` of affine schemes over the
@@ -221,7 +223,7 @@ structure AffineLimitPresentation {P : PrePureSituation.{u, u} B S hS}
   argument forms; see `AlgebraicGeometry.Space.SiteLimitBound`. -/
   bound : SiteLimitBound stage
   /-- Every stage is an affine scheme. -/
-  isAffine : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (stage.obj i))
+  isAffine : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (stage.obj i))
   /-- The projection from the test scheme of the diagram to a stage. -/
   proj : ∀ i, D.T ⟶ stage.obj i
   /-- The projections are compatible with the transition morphisms. -/
@@ -248,7 +250,7 @@ variable {P : PrePureSituation.{u, u} B S hS} {D : ImpurityDiagram P}
 /-- A cofiltered index category is connected; this is what makes the forgetful functors from
 the categories of presheaves over the target and over the source preserve the limits used
 below. -/
-instance isConnected_index : IsConnected A.J := IsCofiltered.isConnected A.J
+instance isConnected_index : CategoryTheory.IsConnected A.J := IsCofiltered.isConnected A.J
 
 /-- The system of test schemes, read in the category of presheaves. -/
 noncomputable abbrev presheafDiagram : A.J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
@@ -295,7 +297,7 @@ theorem forget_mapCone_overCone :
 /-- The cone over the target is a limit cone, because the forgetful functor from the category
 of presheaves over the target creates limits of connected shape. -/
 noncomputable def isLimitOverCone : IsLimit A.overCone := by
-  have _ : IsConnected A.J := IsCofiltered.isConnected A.J
+  have _ : CategoryTheory.IsConnected A.J := IsCofiltered.isConnected A.J
   exact isLimitOfReflects (Over.forget P.Y)
     (A.forget_mapCone_overCone ▸ A.isLimitProjCone)
 
@@ -313,12 +315,12 @@ noncomputable abbrev baseChangeCone : Cone A.baseChangeDiagram :=
 limits, being a right adjoint, and the forgetful functor from presheaves over the source
 preserves connected limits. -/
 noncomputable def isLimitBaseChangeCone : IsLimit A.baseChangeCone := by
-  have _ : IsConnected A.J := IsCofiltered.isConnected A.J
+  have _ : CategoryTheory.IsConnected A.J := IsCofiltered.isConnected A.J
   exact isLimitOfPreserves (Over.forget P.X)
     (isLimitOfPreserves (Over.pullback P.f) A.isLimitOverCone)
 
 /-- The projection of `X_T` to the stage `X_{Tᵢ}`. -/
-noncomputable abbrev stageProj (i : A.J) : D.baseChange ⟶ pullback (A.base i) P.f :=
+noncomputable abbrev stageProj (i : A.J) : D.baseChange ⟶ Limits.pullback (A.base i) P.f :=
   A.baseChangeCone.π.app i
 
 /-- The projection `X_T ⟶ X_{Tᵢ}` followed by the first projection to `Tᵢ` is the composite
@@ -339,7 +341,7 @@ noncomputable abbrev stageProj (i : A.J) : D.baseChange ⟶ pullback (A.base i) 
 /-- The transition morphism of the system of base changes, read as a morphism between the
 fibre products `Limits.pullback (base i) f`. -/
 noncomputable abbrev trans {i j : A.J} (a : i ⟶ j) :
-    pullback (A.base i) P.f ⟶ pullback (A.base j) P.f :=
+    Limits.pullback (A.base i) P.f ⟶ Limits.pullback (A.base j) P.f :=
   A.baseChangeDiagram.map a
 
 /-- The transition morphism `X_{Tᵢ} ⟶ X_{Tⱼ}` lies over the transition morphism `Tᵢ ⟶ Tⱼ`. -/
@@ -439,7 +441,7 @@ noncomputable abbrev stagePoint (i : A.J) : points B S hS (yoneda.obj (A.stage.o
   pointsMap B S hS (yoneda.obj D.T) (yoneda.map (A.proj i)) D.t
 
 /-- The point of a stage base change below the distinguished point `ξ`. -/
-noncomputable abbrev stageXi (i : A.J) : points B S hS (pullback (A.base i) P.f) :=
+noncomputable abbrev stageXi (i : A.J) : points B S hS (Limits.pullback (A.base i) P.f) :=
   pointsMap B S hS D.baseChange (A.stageProj i) D.xi
 
 /-- The specialization `t' ⤳ t` pushes to a specialization at every stage, by continuity of the
@@ -461,7 +463,7 @@ theorem pointsMap_base_stagePoint (i : A.J) :
 /-- The pushed distinguished point of a stage base change lies over the pushed
 generalization. -/
 theorem pointsMap_fst_stageXi (i : A.J) :
-    pointsMap B S hS (pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) (A.stageXi i) =
+    pointsMap B S hS (Limits.pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) (A.stageXi i) =
       A.stagePoint' i := by
   rw [← pointsMap_comp_apply, A.stageProj_comp_fst i, pointsMap_comp_apply,
     D.pointsMap_toT_xi]
@@ -621,9 +623,9 @@ theorem isAlgebraicSpace_and_isReduced_limit_of_mono_natTrans
     (hE : ∀ i, IsAlgebraicSpace B S hS (E.obj i))
     (hEAffine : ∀ {i j : A.J} (f : i ⟶ j), IsAffineHom B S hS (E.map f))
     (hηMono : ∀ i, Mono (η.app i))
-    (hAred : ∀ i, HasEtaleLocalProperty B S hS (E.obj i) (fun Y : Scheme.{u} ↦ IsReduced Y)) :
+    (hAred : ∀ i, HasEtaleLocalProperty B S hS (E.obj i) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y)) :
     IsAlgebraicSpace B S hS (limit E) ∧
-      HasEtaleLocalProperty B S hS (limit E) (fun Y : Scheme.{u} ↦ IsReduced Y) := by
+      HasEtaleLocalProperty B S hS (limit E) (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) := by
   rcases A.bound_baseChangeDiagram with ⟨hsize, hhom⟩ | ⟨hsize, ν, hν, hhom, hB⟩
   · exact ⟨isAlgebraicSpace_limit B S hS E hsize hhom hE hEAffine,
       isReduced_limit B S hS E hsize hhom hE hEAffine hAred⟩
@@ -638,7 +640,7 @@ theorem isAlgebraicSpace_and_isReduced_limit_of_mono_natTrans
 /-- The component at a stage of a morphism of systems over the system of base changes, read
 with its target in the fibre-product spelling. -/
 noncomputable abbrev stageComp {E : A.J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (η : E ⟶ A.baseChangeDiagram) (i : A.J) : E.obj i ⟶ pullback (A.base i) P.f :=
+    (η : E ⟶ A.baseChangeDiagram) (i : A.J) : E.obj i ⟶ Limits.pullback (A.base i) P.f :=
   η.app i
 
 /-- Naturality of such a morphism of systems, in the fibre-product spelling. -/
@@ -664,7 +666,7 @@ quasi-compact space. -/
 noncomputable abbrev impurityFibre (P : PrePureSituation.{u, u} B S hS)
     (D : ImpurityDiagram P) (κ : FieldValuedPoint B S hS (yoneda.obj D.T)) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (impurityFieldMor D κ ≫ D.g) P.f
+  Limits.pullback (impurityFieldMor D κ ≫ D.g) P.f
 
 /-- The common fibre `X ×_Y Spec κ` is an algebraic space. -/
 theorem isAlgebraicSpace_impurityFibre (P : PrePureSituation.{u, u} B S hS)
@@ -678,8 +680,8 @@ hence quasi-compact, and the spectrum of a field is quasi-compact. -/
 theorem isQuasiCompactSpace_impurityFibre (P : PrePureSituation.{u, u} B S hS)
     (D : ImpurityDiagram P) (κ : FieldValuedPoint B S hS (yoneda.obj D.T)) :
     IsQuasiCompactSpace B S hS (impurityFibre P D κ) := by
-  have hspec : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of κ.carrier)))
+  have hspec : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of κ.carrier)))
   exact P.finiteType.2 (yoneda.obj κ.siteObject)
     (isAlgebraicSpace_yoneda B S hS κ.siteObject)
     (isQuasiCompactSpace_yoneda_of_isAffine B S hS κ.siteObject hspec)
@@ -693,7 +695,7 @@ variable {P : PrePureSituation.{u, u} B S hS} {D : ImpurityDiagram P}
 /-- The identification of the common fibre with the fibre of a stage: the morphism
 `X ×_Y Spec κ ⟶ X_{Tᵢ}`. -/
 noncomputable def fibreToStage (i : A.J) :
-    impurityFibre P D κ ⟶ pullback (A.base i) P.f :=
+    impurityFibre P D κ ⟶ Limits.pullback (A.base i) P.f :=
   pullback.lift
     (pullback.fst (impurityFieldMor D κ ≫ D.g) P.f ≫
       impurityFieldMor D κ ≫ yoneda.map (A.proj i))
@@ -742,7 +744,7 @@ variable {E : A.J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (η : E ⟶ A.baseC
 /-- **The system `Wᵢ = Zᵢ ×_{Tᵢ} Spec κ`**, presented as the base change of the closed subspace
 `Zᵢ ⟶ X_{Tᵢ}` along the identification of the common fibre with the fibre of the stage. -/
 noncomputable abbrev closureFibre (i : A.J) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (A.stageComp η i) (A.fibreToStage κ i)
+  Limits.pullback (A.stageComp η i) (A.fibreToStage κ i)
 
 /-- The projection of `Wᵢ` to the reduced closure `Zᵢ`. -/
 noncomputable abbrev closureFibreToClosure (i : A.J) : A.closureFibre κ η i ⟶ E.obj i :=
@@ -863,7 +865,7 @@ theorem nonempty_points_closureFibre
     (hrange : ∀ i, Set.range (pointsMap B S hS (E.obj i) (A.stageComp η i)) =
       closure {A.stageXi i})
     (hmem : ∀ i, A.stagePoint i ∈
-      pointsMap B S hS (pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) ''
+      pointsMap B S hS (Limits.pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) ''
         closure {A.stageXi i})
     (i : A.J) : Nonempty (points B S hS (A.closureFibre κ η i)) := by
   obtain ⟨θ, hθcl, hθT⟩ := hmem i
@@ -952,7 +954,7 @@ theorem limitToBaseChange_def : A.limitToBaseChange κ η =
 
 /-- The common value, at a stage, of the two composites out of the limit of the system `W`. -/
 noncomputable abbrev limitToStage (i : A.J) :
-    limit (A.closureFibreDiagram κ η) ⟶ pullback (A.base i) P.f :=
+    limit (A.closureFibreDiagram κ η) ⟶ Limits.pullback (A.base i) P.f :=
   A.limitProj κ η i ≫ A.closureFibreToClosure κ η i ≫ A.stageComp η i
 
 /-- The morphism from the limit of `W` to `X_T`, followed by the projection to `X_{Tᵢ}`, is
@@ -1029,7 +1031,7 @@ theorem exists_isImpurity_stageDiagram (hD : D.IsImpurity) :
   obtain ⟨hDass, hDcl⟩ := hD
   by_contra hcon
   have hmem : ∀ i : A.J, A.stagePoint i ∈
-      pointsMap B S hS (pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) ''
+      pointsMap B S hS (Limits.pullback (A.base i) P.f) (pullback.fst (A.base i) P.f) ''
         closure {A.stageXi i} := by
     intro i
     by_contra hni
@@ -1112,3 +1114,4 @@ end AffineLimitPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

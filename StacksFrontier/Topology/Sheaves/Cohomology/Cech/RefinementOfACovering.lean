@@ -46,9 +46,10 @@ inequality `inter V j ≤ inter U (r ∘ j)` is a packaged proof and two such ar
 * [Stacks Project, Tag 03F4](https://stacks.math.columbia.edu/tag/03F4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open CategoryTheory Opposite _root_.TopologicalSpace
 
 universe v w w' uX
 
@@ -148,3 +149,4 @@ theorem eq_iSup_inf_of_eq_iSup {I' : Type*} {W : Opens X} {U' : I' → Opens X}
 end CechCochains
 
 end
+end Stacks

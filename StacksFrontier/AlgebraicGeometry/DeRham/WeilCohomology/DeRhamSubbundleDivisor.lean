@@ -61,16 +61,16 @@ theorem deRhamFirstChernClassPicard_picardClassOf {X S : Scheme.{u}} (p : X ⟶ 
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     deRhamFirstChernClassPicard p (picardClassOf X L hL) =
       AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras p)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
         L hL := by
   exact congrArg
     (fun c => AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) 2
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) 2
       |>.hom.hom
-      (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) c))
+      (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) c))
     (Stacks.GluePicard.picardModelAddEquiv_classOf X.toRingedSpace L hL)
 
 end Stacks.DeRhamBaseChange
@@ -78,25 +78,25 @@ end Stacks.DeRhamBaseChange
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **A product with a class of `H^2_{dR}` vanishes once it vanishes componentwise**: if
 `c ∪ a_n = 0` for every component `a_n ∈ H^{2n}_{dR}` of `a`, then `a · c = 0` in the even-degree
 ring. -/
-theorem evenDeRham_mul_of_eq_zero (a : evenDeRhamRing B D) (c : evenDeRhamCohomology B D 1)
-    (h : ∀ n : ℕ, deRhamCohomologyCup B D ((2 * 1 : ℕ) : ℤ) ((2 * n : ℕ) : ℤ) c (a n) = 0) :
-    a * DirectSum.of (evenDeRhamCohomology B D) 1 c = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.evenDeRham_mul_of_eq_zero (a : Stacks.AlgebraicGeometry.SheafOfModules.evenDeRhamRing B D) (c : Stacks.AlgebraicGeometry.SheafOfModules.evenDeRhamCohomology B D 1)
+    (h : ∀ n : ℕ, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D ((2 * 1 : ℕ) : ℤ) ((2 * n : ℕ) : ℤ) c (a n) = 0) :
+    a * DirectSum.of (Stacks.AlgebraicGeometry.SheafOfModules.evenDeRhamCohomology B D) 1 c = 0 := by
   classical
   rw [← DirectSum.sum_support_of a, Finset.sum_mul]
   refine Finset.sum_eq_zero fun n _ => ?_
   rw [DirectSum.of_mul_of]
-  refine (congrArg (DirectSum.of (evenDeRhamCohomology B D) (n + 1)) ?_).trans (map_zero _)
-  change reindexDeRhamCohomology B D (two_mul_add_cast n 1)
-    (deRhamCohomologyCup B D _ _ (a n) c) = 0
-  rw [deRhamCohomologyCup_comm, h n]
-  simp only [reindexDeRhamCohomology_zero, smul_zero]
+  refine (congrArg (DirectSum.of (Stacks.AlgebraicGeometry.SheafOfModules.evenDeRhamCohomology B D) (n + 1)) ?_).trans (map_zero _)
+  change Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D (Stacks.AlgebraicGeometry.SheafOfModules.two_mul_add_cast n 1)
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D _ _ (a n) c) = 0
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_comm, h n]
+  simp only [Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology_zero, smul_zero]
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -111,7 +111,7 @@ theorem evenDeRham_mul_zeroScheme_eq_zero {P S : Scheme.{u}} (q : P ⟶ S) (L : 
     (s : L.sections)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor
       (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤))))
-    (hlog : q.HasLogPolesDeRhamComplex (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤))))
+    (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex q (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤)))))
     (a : evenDeRhamRing q)
     (ha : ∀ n : ℕ, deRhamPullbackSquare
       (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤))).subschemeι
@@ -120,27 +120,27 @@ theorem evenDeRham_mul_zeroScheme_eq_zero {P S : Scheme.{u}} (q : P ⟶ S) (L : 
     a * DirectSum.of _ 1 (deRhamFirstChernClassPicard q (picardClassOf P L hL)) = 0 := by
   have := hD
   have : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L := hL
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection P L s).mp hD
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection P L s).mp hD
   have hc : picardClassOf P L hL = picardClassOf P (Stacks.Divisors.invertibleSheaf'
       (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤)))) inferInstance :=
-    picardClassOf_eq_of_iso P _ _ hL _ (invertibleSheafIsoZeroSchemeOfIsRegularSection L s hreg)
+    picardClassOf_eq_of_iso P _ _ hL _ (AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection L s hreg)
   have hc' : deRhamFirstChernClassPicard q (picardClassOf P L hL) =
       AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := P.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras q)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras q))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras q)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras q))
         (Stacks.Divisors.invertibleSheaf'
           (@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤)))) inferInstance :=
     (congrArg (deRhamFirstChernClassPicard q) hc).trans
       (deRhamFirstChernClassPicard_picardClassOf q _ _)
   rw [hc']
   refine AlgebraicGeometry.SheafOfModules.evenDeRham_mul_of_eq_zero _ _ a _ fun n => ?_
-  refine Scheme.Hom.deRhamCohomologyCup_firstChernClass_eq_zero q _ hlog _ (a n) ?_
+  refine AlgebraicGeometry.Scheme.Hom.deRhamCohomologyCup_firstChernClass_eq_zero q _ hlog _ (a n) ?_
   have h := ha n
   rw [deRhamPullbackSquare_apply] at h
   have h' := congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-    (Scheme.Hom.deRhamAlgebras
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
       ((@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤))).subschemeι ≫ q))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
       ((@Stacks.Divisors.zeroScheme _ L hL (s.eval (.op ⊤))).subschemeι ≫ q))) _).inv.hom h
   simp only [AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, Function.comp_apply,
     Iso.hom_inv_id_apply, map_zero] at h'
@@ -180,7 +180,7 @@ theorem evenDeRham_mul_subbundleDivisor_eq_zero {X B : Scheme.{u}} (p : X ⟶ B)
       Stacks.Chow.bundleProj T.X₂) := by
     rw [hι, Category.assoc, Stacks.Chow.GenuineChern.bundleEmbedding_comp_bundleProj]
     infer_instance
-  have hlog := Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth (Stacks.Chow.bundleProj T.X₂) p
+  have hlog := AlgebraicGeometry.Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth (Stacks.Chow.bundleProj T.X₂) p
     (@Stacks.Divisors.zeroScheme _ L hLinv (s.eval (.op ⊤))) hD.1
   refine evenDeRham_mul_zeroScheme_eq_zero _ L hLinv s hD.1 hlog a fun n => ?_
   have hf' : f' = @Stacks.Chow.GenuineChern.bundleEmbedding X T.X₂ T.X₃ hE2 hE3 T.g hT.epi_g ≫

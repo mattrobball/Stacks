@@ -74,28 +74,28 @@ variable (X : RingedSpace.{u, u})
 /-- `j_{⊤!}O_⊤[0]` in the pullback spelling, the source object of clause (b) of Stacks 09JC. -/
 noncomputable abbrev derivedPullbackUnitTop :
     DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)) :=
   (DerivedCategory.singleFunctor
     (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)) 0).obj
-      ((SheafOfModules.pullback.{u} (F := Over.forget (⊤ : (RingedSpace.ringedSite X).C))
-        (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O).over
-          (⊤ : (RingedSpace.ringedSite X).C)))).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)) 0).obj
+      ((SheafOfModules.pullback.{u} (F := Over.forget (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C))
+        (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O).over
+          (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C)))).obj
             (SheafOfModules.unit
-              ((Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O).over
-                (⊤ : (RingedSpace.ringedSite X).C))))
+              ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O).over
+                (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C))))
 
 /-- `j_{⊤!}O_⊤[0]` in the `ULift`ed spelling, the source object of clause (a) of Stacks 09JC. -/
 noncomputable abbrev derivedExtensionByZeroUnitTop :
     DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)) :=
   (DerivedCategory.singleFunctor
     (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)) 0).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)) 0).obj
       (Stacks.Sites.OverModules.extensionByZeroUnit.{u, u, u, u}
-        (RingedSpace.ringedSite X).J
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)
-        (⊤ : (RingedSpace.ringedSite X).C))
+        (AlgebraicGeometry.RingedSpace.ringedSite X).J
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)
+        (⊤ : (AlgebraicGeometry.RingedSpace.ringedSite X).C))
 
 /-- **Stacks 09J7 (b) at `K = j_{⊤!}O_⊤[0]`, with the reduction discharged.** The hypothesis
 `hreduce` of `isCompactObject_of_isPerfect` is met by the identity functor and the identity
@@ -108,14 +108,14 @@ This is not the tag: it is the tag's clause (b) at one object. Its purpose is to
 theorem isCompactObject_derivedPullbackUnitTop [CompactSpace X.carrier]
     (hBasis : PrespectralSpace X.carrier)
     (hInter : QuasiSeparatedSpace X.carrier)
-    (hK : (RingedSpace.ringedSite X).IsPerfect (derivedPullbackUnitTop X))
+    (hK : (AlgebraicGeometry.RingedSpace.ringedSite X).IsPerfect (derivedPullbackUnitTop X))
     (hcd : ∃ d : ℤ, ∀ (p : ℕ)
       (F : SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)),
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)),
       d < (p : ℤ) →
         IsZero (Hgroup
-          (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O) ⊤ p F)) :
-    IsCompactObject.{u} (derivedPullbackUnitTop X) :=
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O) ⊤ p F)) :
+    CategoryTheory.IsCompactObject.{u} (derivedPullbackUnitTop X) :=
   Stacks.Cohomology.RingedSpaceCompact.isCompactObject_of_isPerfect X hBasis hInter _ hK hcd
     (fun _ => ⟨Functor.id _, fun _ => inferInstance, fun _ => AddEquiv.refl _, fun _ _ => rfl⟩)
 
@@ -129,14 +129,14 @@ This is not the tag: it is the tag's clause (a) at one object. -/
 theorem hom_coproduct_bijective_derivedExtensionByZeroUnitTop [CompactSpace X.carrier]
     (hBasis : PrespectralSpace X.carrier)
     (hInter : QuasiSeparatedSpace X.carrier)
-    (hK : (RingedSpace.ringedSite X).IsPerfect (derivedExtensionByZeroUnitTop X))
+    (hK : (AlgebraicGeometry.RingedSpace.ringedSite X).IsPerfect (derivedExtensionByZeroUnitTop X))
     {I : Type i} [DecidableEq I]
     (M : I → DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O)))
     [HasCoproduct M]
     (hplus : (DerivedCategory.TStructure.t
       (C := SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSpace.ringedSite X).O))).plus (∐ M)) :
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSpace.ringedSite X).O))).plus (∐ M)) :
     Function.Bijective
       (DirectSum.toAddMonoid fun j =>
         Preadditive.rightComp (derivedExtensionByZeroUnitTop X) (Limits.Sigma.ι M j)) :=

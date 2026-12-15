@@ -68,7 +68,7 @@ variable {X : Scheme.{u}}
 
 /-- A finite-type ideal sheaf has a finite generating family on every affine chart. -/
 public lemma exists_finite_generating_family (I : X.IdealSheafData) (U : X.affineOpens)
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     ∃ (ι : Type u) (_ : Finite ι) (a : ι → Γ(X, (U : X.Opens))),
       I.ideal U = Ideal.span (Set.range a) := by
   obtain ⟨t, ht⟩ := affineIdeal_fg I U

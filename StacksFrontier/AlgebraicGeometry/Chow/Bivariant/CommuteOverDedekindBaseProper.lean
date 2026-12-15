@@ -90,7 +90,7 @@ variable {Y Z T T' : Scheme.{u}} (w : Y ⟶ Z) (g : T ⟶ Z) (v : T' ⟶ T) (m :
 /-- The base change `Y ×_Z T' ⟶ Y ×_Z T` of a morphism `v : T' ⟶ T` of test schemes over `Z`,
 formed at a morphism `m : T' ⟶ Z` presented as equal to the composite `v ≫ g` rather than as that
 composite itself. -/
-def testBaseChangeMapOfEq (hm : v ≫ g = m) : pullback w m ⟶ pullback w g :=
+def testBaseChangeMapOfEq (hm : v ≫ g = m) : Limits.pullback w m ⟶ Limits.pullback w g :=
   pullback.lift (pullback.fst w m) (pullback.snd w m ≫ v)
     (by rw [pullback.condition (f := w) (g := m), Category.assoc, hm])
 
@@ -143,7 +143,7 @@ theorem BivariantClass.cap_properChowPushforward {C : ChowSituation.{u}} {G : Gy
     (c : BivariantClass C G sX sY f hf p) (hpp : ProperPushforwardDescends C)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
     (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : h ≫ g = m)
-    (h' : pullback f m ⟶ pullback f g) [IsProper h']
+    (h' : Limits.pullback f m ⟶ Limits.pullback f g) [IsProper h']
     (hfst : h' ≫ pullback.fst f g = pullback.fst f m)
     (hsnd : h' ≫ pullback.snd f g = pullback.snd f m ≫ h) (k : ℤ)
     (α : chowGroup C (m ≫ sY) k) :
@@ -190,8 +190,8 @@ variable {C : ChowSituation.{u}} {X X' Y Z : Scheme.{u}} (sX : X ⟶ C.S) (sZ : 
 /-- The base change `Y ×_Z (X' ×_S T) ⟶ Y ×_Z (X ×_S T)` along `Y ⟶ Z` of the base change
 `X' ×_S T ⟶ X ×_S T` of `π` along a test scheme `t : T ⟶ Z`. -/
 def mixedProperBaseChange {T : Scheme.{u}} (t : T ⟶ Z) :
-    pullback w (pullback.snd (π ≫ sX) (t ≫ sZ) ≫ t) ⟶
-      pullback w (pullback.snd sX (t ≫ sZ) ≫ t) :=
+    Limits.pullback w (pullback.snd (π ≫ sX) (t ≫ sZ) ≫ t) ⟶
+      Limits.pullback w (pullback.snd sX (t ≫ sZ) ≫ t) :=
   testBaseChangeMapOfEq w (pullback.snd sX (t ≫ sZ) ≫ t)
     (bivariantPushforwardBaseChange π sX (t ≫ sZ)) (pullback.snd (π ≫ sX) (t ≫ sZ) ≫ t)
     (by rw [← Category.assoc, bivariantPushforwardBaseChange_snd])

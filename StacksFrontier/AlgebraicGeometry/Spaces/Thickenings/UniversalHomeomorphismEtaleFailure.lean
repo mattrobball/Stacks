@@ -116,13 +116,15 @@ exhibited directly by `t ↦ t ^ 2` on affine spaces, *is* proved:
 * [Stacks Project, Tag 05ZI](https://stacks.math.columbia.edu/tag/05ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -155,7 +157,7 @@ at the level of points. NEITHER assertion of the remark is asserted -- not that 
 homeomorphism of algebraic spaces need be non-representable, and not that Tag 05ZH fails for
 universal homeomorphisms"]
 theorem whiskerLeft_punctured_comp_toQuotientSheaf {C : Type v} [Category.{w} C]
-    (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over (Spec (.of k))) :
+    (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over (AlgebraicGeometry.Spec (.of k))) :
     F.op.whiskerLeft (yoneda.map (puncturedAffineLineInclusion k)) ≫
         Stacks.Groupoids.toQuotientSheaf J F (involutionRelation k) =
       F.op.whiskerLeft (yoneda.map (puncturedAffineLineInclusion k ≫ affineLineNeg k)) ≫
@@ -169,7 +171,7 @@ theorem whiskerLeft_punctured_comp_toQuotientSheaf {C : Type v} [Category.{w} C]
 
 /-! ### The overlap identity on the chart of the quotient -/
 
-variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 include hk in
 /-- The punctured affine line satisfies the size cutoff of a big fppf site containing
@@ -179,7 +181,7 @@ theorem contains_puncturedAffineLine : B.Contains (puncturedAffineLine k).left :
     (affineLineChart k B hk).left.property
 
 /-- The punctured affine line, as an object of a big fppf site containing `Spec k`. -/
-noncomputable def puncturedAffineLineChart : BigFppfOver B (Spec (.of k)) hk :=
+noncomputable def puncturedAffineLineChart : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   Over.mk (ObjectProperty.homMk (puncturedAffineLine k).hom :
     B.obj (contains_puncturedAffineLine k B hk) ⟶ B.obj hk)
 
@@ -205,7 +207,7 @@ noncomputable def puncturedChartNeg :
     (X := puncturedAffineLineChart k B hk) (Y := affineLineChart k B hk)
     (puncturedAffineLineInclusion k ≫ affineLineNeg k)
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The restricted functor of points of the punctured affine line is the presheaf represented
 by its chart in the site. -/
@@ -246,24 +248,24 @@ theorem yoneda_puncturedChart_comp_quotientChart :
   calc yoneda.map (puncturedChartInclusion k B hk) ≫ quotientChart k B hk
       = (yoneda.map (puncturedChartInclusion k B hk) ≫
           (affineLinePointsIso k B hk).inv) ≫
-            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
               (Over.post B.inclusion) (involutionRelation k) := (Category.assoc _ _ _).symm
     _ = (puncturedPointsIso k B hk).inv ≫
           ((Over.post (X := B.obj hk) B.inclusion).op.whiskerLeft
               (yoneda.map (puncturedAffineLineInclusion k)) ≫
-            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
               (Over.post B.inclusion) (involutionRelation k)) := by
         rw [eI, Category.assoc]
     _ = (puncturedPointsIso k B hk).inv ≫
           ((Over.post (X := B.obj hk) B.inclusion).op.whiskerLeft
               (yoneda.map (puncturedAffineLineInclusion k ≫ affineLineNeg k)) ≫
-            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+            Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
               (Over.post B.inclusion) (involutionRelation k)) :=
         congrArg (fun z => (puncturedPointsIso k B hk).inv ≫ z)
           (whiskerLeft_punctured_comp_toQuotientSheaf k
-            (BigFppfOver.topology B (Spec (.of k)) hk) (Over.post (X := B.obj hk) B.inclusion))
+            (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Over.post (X := B.obj hk) B.inclusion))
     _ = (yoneda.map (puncturedChartNeg k B hk) ≫ (affineLinePointsIso k B hk).inv) ≫
-          Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+          Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
             (Over.post B.inclusion) (involutionRelation k) := by
         rw [eN, Category.assoc]
     _ = yoneda.map (puncturedChartNeg k B hk) ≫ quotientChart k B hk := Category.assoc _ _ _
@@ -271,6 +273,7 @@ theorem yoneda_puncturedChart_comp_quotientChart :
 end AlgebraicGeometry.AffineLineInvolution
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of affine `n`-space, the zero ideal of its coordinate ring. -/
 noncomputable def affineGenericPoint (k : Type u) [Field k] (n : ℕ) :
@@ -309,9 +312,9 @@ theorem connectedSpace_affineSpaceWithDoubledZero (k : Type u) [Field k] (n : �
     ⟨chartInclusion k n 0 ((puncturedAffineSpace k n).ι x), ⟨_, rfl⟩,
       ⟨_, (congrArg (fun g => g x) hcomm).symm⟩⟩
   have hc0 : _root_.IsConnected (Set.range (chartInclusion k n 0)) :=
-    isConnected_range (Scheme.Hom.continuous _)
+    isConnected_range (AlgebraicGeometry.Scheme.Hom.continuous _)
   have hc1 : _root_.IsConnected (Set.range (chartInclusion k n 1)) :=
-    isConnected_range (Scheme.Hom.continuous _)
+    isConnected_range (AlgebraicGeometry.Scheme.Hom.continuous _)
   have huniv : Set.range (chartInclusion k n 0) ∪ Set.range (chartInclusion k n 1) =
       Set.univ := by
     refine Set.eq_univ_of_forall fun z => ?_
@@ -352,19 +355,19 @@ theorem negCoordRingHom_comp_self (k : Type u) [Field k] (n : ℕ) :
 
 /-- Negation of the coordinates of affine `n`-space. -/
 noncomputable def negAffineSpace (k : Type u) [Field k] (n : ℕ) :
-    Spec (.of (MvPolynomial (Fin n) k)) ⟶ Spec (.of (MvPolynomial (Fin n) k)) :=
-  Spec.map (CommRingCat.ofHom (negCoordRingHom k n))
+    AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (negCoordRingHom k n))
 
 /-- Negating the coordinates of affine `n`-space is an involution. -/
 theorem negAffineSpace_comp_self (k : Type u) [Field k] (n : ℕ) :
     negAffineSpace k n ≫ negAffineSpace k n = 𝟙 _ := by
-  rw [negAffineSpace, ← Spec.map_comp, ← CommRingCat.ofHom_comp, negCoordRingHom_comp_self,
-    CommRingCat.ofHom_id, Spec.map_id]
+  rw [negAffineSpace, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, negCoordRingHom_comp_self,
+    CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
 
 /-- Negation of the coordinates preserves the complement of the origin: a coordinate lies in a
 prime exactly when its negative does. -/
 theorem negAffineSpace_mem_puncturedAffineSpace (k : Type u) [Field k] (n : ℕ)
-    {p : Spec (.of (MvPolynomial (Fin n) k))} (hp : p ∈ puncturedAffineSpace k n) :
+    {p : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))} (hp : p ∈ puncturedAffineSpace k n) :
     negAffineSpace k n p ∈ puncturedAffineSpace k n := by
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hp
   refine TopologicalSpace.Opens.mem_iSup.mpr
@@ -459,3 +462,4 @@ theorem chartSwapNegation_comp_self (k : Type u) [Field k] (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

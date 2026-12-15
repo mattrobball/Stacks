@@ -104,7 +104,7 @@ public theorem mapSection_res_chartPull (D : ChartData A algebra) (B : S.Opens)
     (hV : V ≤ (relativeProj A).chart B hB ⁻¹ᵁ U)
     (hVU : (relativeProj A).chart B hB ''ᵁ V ≤ U) :
     D.mapSection B hB n V
-        ((twistingSheaf (A.grading B) n).val.map (homOfLE hV).op (chartPull D B hB n U t)) =
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading B) n).val.map (homOfLE hV).op (chartPull D B hB n U t)) =
       (algebra.piece n).val.map (homOfLE hVU).op t := by
   rw [mapSection_res D B hB n hV, mapSection_chartPull,
     piece_map_map n (((relativeProj A).chart B hB).image_preimage_le U)
@@ -127,13 +127,13 @@ public theorem mapSection_degreeOneSection (D : TwistData A) (B : S.Opens) (hB :
     D.chartData.mapSection B hB 1 V
         (Stacks.AlgebraicGeometry.ProjDegreeOneTriv.degreeOneSection (A.grading B) hf hV) =
       (D.algebra.piece 1).val.map (homOfLE hVB).op ((D.ψ 1).val.app (op B) b) := by
-  have hψ : D.chartData.mapSection B hB 1 ⊤ (degreeSection (A.grading B) 1 ⟨f, hf⟩) =
+  have hψ : D.chartData.mapSection B hB 1 ⊤ (ProjectiveSpectrum.Proj.degreeSection (A.grading B) 1 ⟨f, hf⟩) =
       (D.chartData.chart_range B hB).symm ▸ ((D.ψ 1).val.app (op B) b) := by
     rw [show (⟨f, hf⟩ : { x // x ∈ A.grading B 1 }) =
         ⟨DirectSum.of (A.sectionPieces B) 1 b, A.of_mem_grading B b⟩ from Subtype.ext hbf.symm]
     exact D.ψ_chart B hB 1 b
   refine Eq.trans (mapSection_res D.chartData B hB 1 (le_top (a := V))
-    (degreeSection (A.grading B) 1 ⟨f, hf⟩)) ?_
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading B) 1 ⟨f, hf⟩)) ?_
   rw [hψ]
   exact piece_map_eqRec 1 (D.chartData.chart_range B hB).symm _ _
 

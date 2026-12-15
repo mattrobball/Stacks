@@ -30,17 +30,19 @@ over affine schemes then gives finite global presentations on the fppf slices.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS}
-  {hp : p.IsFiberedInGroupoids}
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 attribute [local instance] objModule
 
@@ -49,9 +51,9 @@ variable (B S hS p hp) in
 finite global presentation on the fppf slice at that object.** -/
 theorem hasFiniteGlobalPresentation_over_of_finitePresentation
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) {y : 𝒳} (hy : IsAffineOver B S hS (p.obj y))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {y : 𝒳} (hy : IsAffineOver B S hS (p.obj y))
     (hfp : Module.FinitePresentation (objRing B S hS p y) (F.val.obj (op y))) :
-    (F.over y).HasFiniteGlobalPresentation := by
+    (SheafOfModules.HasFiniteGlobalPresentation (F.over y)) := by
   let J := BigFppfOver.associatedTopology B S hS p .fppf
   have : ∀ X : 𝒳, HasSheafify (J.over X) AddCommGrpCat.{u} := fun X =>
     have := essentiallySmall_over B S hS p hp X
@@ -138,10 +140,10 @@ variable (B S hS p hp) in
 finite presentation** on the fppf site (Stacks 03DL (7)). -/
 theorem isFinitePresentationOnSite_of_finitePresentation_obj
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hfp : ∀ y, IsAffineOver B S hS (p.obj y) →
       Module.FinitePresentation (objRing B S hS p y) (F.val.obj (op y))) :
-    F.IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite F) := by
   constructor
   intro U
   obtain ⟨I, y, φ, haff, hcov⟩ := exists_affine_etale_ofArrows B S hS p hp U
@@ -152,10 +154,11 @@ theorem isFinitePresentationOnSite_of_finitePresentation_obj
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FibredSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
   {a : schemeStack.{u, w} B S hS U ⟶ 𝒳}
 
@@ -168,7 +171,7 @@ theorem finitePresentation_obj_of_chart (hsm : AlgebraicStacks.IsSmooth B S hS a
     (hsurj : IsSurjective B S hS a)
     (hu : IsAffineOver B S hS (𝒳.val.val.p.obj (chartObject a)))
     {M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hM : M.IsQuasicoherentOnSite)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfp : Module.FinitePresentation (objRing B S hS 𝒳.val.val.p (chartObject a))
       (M.val.obj (op (chartObject a)))) {y : 𝒳.val.val.obj}
     (hy : IsAffineOver B S hS (𝒳.val.val.p.obj y)) :
@@ -183,10 +186,10 @@ theorem finitePresentation_obj_of_chart (hsm : AlgebraicStacks.IsSmooth B S hS a
     Module.compHom _ (algebraMap (objRing B S hS p y) (objRing B S hS p (z i)))
   have : ∀ i, IsScalarTower (objRing B S hS p y) (objRing B S hS p (z i))
       (M.val.obj (op (z i))) := fun i => IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
-  have : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
+  have : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
   have : Module.FaithfullyFlat (objRing B S hS p y) (∀ i, objRing B S hS p (z i)) :=
-    _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
+    faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
       (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) hfppf fun _ => rfl
   have : ∀ i, Module.FinitePresentation (objRing B S hS p (z i)) (M.val.obj (op (z i))) := by
     intro i
@@ -208,11 +211,11 @@ theorem finitePresentation_obj_of_chart (hsm : AlgebraicStacks.IsSmooth B S hS a
 (Stacks 0GR6). -/
 theorem isCoherent_of_fg_chart (hsm : AlgebraicStacks.IsSmooth B S hS a)
     (hsurj : IsSurjective B S hS a)
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (hu : IsAffineOver B S hS (𝒳.val.val.p.obj (chartObject a)))
     [IsNoetherianRing (objRing B S hS 𝒳.val.val.p (chartObject a))]
     {M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hM : M.IsQuasicoherentOnSite)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfg : Module.Finite (objRing B S hS 𝒳.val.val.p (chartObject a))
       (M.val.obj (op (chartObject a)))) :
     IsCoherent B S hS 𝒳 M :=
@@ -223,3 +226,4 @@ theorem isCoherent_of_fg_chart (hsm : AlgebraicStacks.IsSmooth B S hS a)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -38,15 +38,17 @@ and ring-level facts that computation uses.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre at a point off the support -/
 
@@ -149,3 +151,4 @@ theorem extendScalars_map_directImageFiberMap_comp_counit {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

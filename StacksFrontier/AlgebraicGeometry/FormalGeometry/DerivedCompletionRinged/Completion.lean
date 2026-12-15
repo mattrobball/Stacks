@@ -301,25 +301,27 @@ there.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The term of the extended alternating Čech complex in degree `p` is zero when there is no
 subset of `Fin r` of cardinality `p`, being then an empty product. -/
 private theorem isZero_extendedAlternatingCech_X_of_isEmpty {p : ℤ}
-    (h : IsEmpty (AlternatingCech.Idx r p)) : IsZero ((extendedAlternatingCech X f).X p) := by
+    (h : IsEmpty (CategoryTheory.AlternatingCech.Idx r p)) : IsZero ((extendedAlternatingCech X f).X p) := by
   rw [IsZero.iff_id_eq_zero]
   exact Pi.hom_ext _ _ fun b ↦ h.elim b
 
@@ -327,13 +329,13 @@ private theorem isZero_extendedAlternatingCech_X_of_isEmpty {p : ℤ}
 of `Fin r` of negative cardinality, so the term there is an empty product. -/
 theorem isZero_extendedAlternatingCech_X_of_neg {p : ℤ} (hp : p < 0) :
     IsZero ((extendedAlternatingCech X f).X p) :=
-  isZero_extendedAlternatingCech_X_of_isEmpty X f (AlternatingCech.isEmpty_idx_of_neg hp)
+  isZero_extendedAlternatingCech_X_of_isEmpty X f (CategoryTheory.AlternatingCech.isEmpty_idx_of_neg hp)
 
 /-- **The extended alternating Čech complex vanishes above degree `r`**: there is no subset of
 `Fin r` of cardinality greater than `r`, so the term there is an empty product. -/
 theorem isZero_extendedAlternatingCech_X_of_lt {p : ℤ} (hp : (r : ℤ) < p) :
     IsZero ((extendedAlternatingCech X f).X p) :=
-  isZero_extendedAlternatingCech_X_of_isEmpty X f (AlternatingCech.isEmpty_idx_of_lt hp)
+  isZero_extendedAlternatingCech_X_of_isEmpty X f (CategoryTheory.AlternatingCech.isEmpty_idx_of_lt hp)
 
 /-- The identification of the degree-zero term of the extended alternating Čech complex with
 `𝒪`: the projection onto its unique factor `𝒪_{f_∅}`, followed by the inverse of the
@@ -341,7 +343,7 @@ isomorphism `𝒪 ≅ 𝒪_{f_∅}` which inverting `f_∅ = 1` gives. -/
 def cechAugmentationZero :
     (extendedAlternatingCech X f).X 0 ⟶
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  Pi.π (fun S : AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.val)) default ≫
+  Pi.π (fun S : CategoryTheory.AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.val)) default ≫
     (unitIsoAwayModuleEmpty X f).inv
 
 /-- **The augmentation of the extended alternating Čech complex**, as a map of complexes
@@ -431,7 +433,7 @@ theorem isZero_derivedSheafHom_extendedAlternatingCech_X_single
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i).obj
         ((extendedAlternatingCech X f).X i)))).obj K) := by
   refine isZero_derivedSheafHom_single_pi X K i
-    (fun S : AlternatingCech.Idx r i => awayModule X (prodGlobalSection f S.val)) fun S ↦ ?_
+    (fun S : CategoryTheory.AlternatingCech.Idx r i => awayModule X (prodGlobalSection f S.val)) fun S ↦ ?_
   refine (isZero_derivedSheafHom_single_iff_single_zero X K i _).mpr ?_
   refine hK S.val (Finset.card_pos.mp ?_)
   have hcard := S.property
@@ -486,3 +488,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

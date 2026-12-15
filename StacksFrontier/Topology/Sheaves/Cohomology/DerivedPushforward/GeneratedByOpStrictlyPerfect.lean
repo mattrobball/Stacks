@@ -107,7 +107,7 @@ Mathlib already proves, read at the other index; nothing is assumed and no insta
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace Opposite
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.DerivedCategory.BoundedInduction
 
 universe u

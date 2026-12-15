@@ -51,7 +51,7 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Topology
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -101,7 +101,7 @@ theorem cohomologicalTraceFormula_of_isZero_off_finite (W : Over (Spec (.of k)))
     exact hT.isClosed_biUnion hTc
   let TC : TopologicalSpace.Closeds W.left := ⟨T, hTcl⟩
   let ι0 := (Scheme.IdealSheafData.vanishingIdeal TC).subschemeι
-  have hrange : Set.range ι0 = T := Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC
+  have hrange : Set.range ι0 = T := AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC
   let Z0 : Over (Spec (.of k)) := Over.mk (ι0 ≫ W.hom)
   let i : Z0 ⟶ W := Over.homMk ι0 rfl
   have : IsClosedImmersion i.left := inferInstanceAs (IsClosedImmersion ι0)
@@ -151,11 +151,11 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_bounded
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f]
-    (J : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hFs : HasPerfectStalks Λ K) (a : ℤ) (N : ℕ) (hlo : ∀ n, n < a → IsZero (K.obj.X n))
     (hhi : ∀ n, a + N < n → IsZero (K.obj.X n)) {ι : Type*} [Finite ι] (Z : ι → X.Opens)
-    (hdisj : Pairwise fun i j => Disjoint (Z i) (Z j))
-    [∀ i, IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
+    (hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j))
+    [∀ i, AlgebraicGeometry.IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
     [∀ i, Smooth ((Z i).ι ≫ f)] (hrat : ∀ i, IsEmpty (rationalPoints ((Z i).ι ≫ f)))
     (hloc : ∀ i n, a ≤ n → n ≤ a + N → ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e],
       Set.range e.base ⊆ Z i → Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
@@ -213,7 +213,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_bounded
       ⟨(Set.range jU)ᶜ, jU.isOpenEmbedding.isOpen_range.isClosed_compl⟩
     let iW := (Scheme.IdealSheafData.vanishingIdeal WC).subschemeι
     have hiW : Set.range iW = (Set.range jU)ᶜ :=
-      Scheme.IdealSheafData.range_subschemeι_vanishingIdeal WC
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal WC
     let Wo : Over (Spec (.of k)) := Over.mk (iW ≫ J.toBase)
     have : IsProper Wo.hom := inferInstanceAs (IsProper (iW ≫ J.toBase))
     let iO : Wo ⟶ Y := Over.homMk iW rfl
@@ -233,7 +233,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_bounded
         obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hy
         rw [← Scheme.Opens.range_ι] at hi
         obtain ⟨z, hz⟩ := hi
-        obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion (Z i).ι (x.val ≫ U.ι) z hz
+        obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion (Z i).ι (x.val ≫ U.ι) z hz
         exact (hrat i).false ⟨g, by rw [← hJf, ← Category.assoc, hg, Category.assoc]; exact hx2⟩
       have hV : CompactSupportTraceVanishes Λ kbar p q hcard (U.ι ≫ f) (J.restrictOpen U.ι)
           ((etaleModuleRestriction.{u, 0} Λ U.ι).mapCochainComplexPlus.obj K) :=
@@ -281,11 +281,11 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f]
-    (J : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
     (hFs : HasPerfectStalks Λ
       ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩)
-    {ι : Type*} [Finite ι] (Z : ι → X.Opens) (hdisj : Pairwise fun i j => Disjoint (Z i) (Z j))
-    [∀ i, IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
+    {ι : Type*} [Finite ι] (Z : ι → X.Opens) (hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j))
+    [∀ i, AlgebraicGeometry.IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
     [∀ i, Smooth ((Z i).ι ≫ f)] (hrat : ∀ i, IsEmpty (rationalPoints ((Z i).ι ≫ f)))
     (hloc : ∀ i (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e], Set.range e.base ⊆ Z i →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ V.smallEtaleTopology
@@ -312,7 +312,7 @@ omit [Finite Λ] in
 `RΓ_c(X_k̄, K) = RΓ(X̄_k̄, (j_! K)|_{X̄_k̄})` by definition, and the rational points of `X̄` off
 `X` do not see `j_! K`. -/
 theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_cohomologicalTraceFormula
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (J : CompactificationOf (Over.mk f))
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     [Fintype (rationalPoints f)] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hK : HasPerfectStalks Λ K)
     (h : CohomologicalTraceFormula Λ kbar p q hcard (Over.mk J.toBase)
@@ -340,11 +340,11 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_curveTrac
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [Fintype (rationalPoints f)]
-    (J : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
     (hFs : HasPerfectStalks Λ
       ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩)
-    {ι : Type*} [Finite ι] (Z : ι → X.Opens) (hdisj : Pairwise fun i j => Disjoint (Z i) (Z j))
-    [∀ i, IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
+    {ι : Type*} [Finite ι] (Z : ι → X.Opens) (hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j))
+    [∀ i, AlgebraicGeometry.IsIntegral (Z i)] [∀ i, IsAffine (Z i)] (hdim : ∀ i, topologicalKrullDim (Z i) = 1)
     [∀ i, Smooth ((Z i).ι ≫ f)] (hrat : ∀ i, IsEmpty (rationalPoints ((Z i).ι ≫ f)))
     (hloc : ∀ i (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e], Set.range e.base ⊆ Z i →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ V.smallEtaleTopology

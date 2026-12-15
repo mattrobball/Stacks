@@ -21,7 +21,8 @@ costructured-arrow categories `CostructuredArrow H -` with cofilteredness of `I`
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.EssentiallyConstantPro
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.EssentiallyConstantPro
 
 -- Background and context.
 --
@@ -241,3 +242,4 @@ theorem essentiallyConstant_iff_comp_initial
     (H : I ⥤ J) [H.Initial] (M : J ⥤ C) :
     IsEssentiallyConstantPro M ↔ IsEssentiallyConstantPro (H ⋙ M) :=
   ⟨essentiallyConstant_comp_initial_of H M, essentiallyConstant_of_comp_initial H M⟩
+end Stacks

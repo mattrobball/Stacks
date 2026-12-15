@@ -48,9 +48,10 @@ constraint for the symmetric side.
 * [Stacks Project, Tag 0FLW](https://stacks.math.columbia.edu/tag/0FLW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite TopologicalSpace
 open Stacks.AssociatedSheaf
 open scoped TensorProduct
 
@@ -59,6 +60,7 @@ universe v u w a
 /-! ### The sectionwise exterior algebra -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Sectionwise
 
@@ -71,7 +73,7 @@ theorem exteriorAlgebraPieceVal_homogeneousProd_gen (X : Cᵒᵖ) (n : ℕ) :
     ∀ s : Fin n → F.obj X,
       exteriorAlgebraPieceVal (n : ℤ) F X
           ((exteriorAlgebraGradedAlgebra F).homogeneousProd X n
-            fun i => Hom.app (exteriorAlgebraGen F) X (s i)) =
+            fun i => PresheafOfModules.Hom.app (exteriorAlgebraGen F) X (s i)) =
         ExteriorAlgebra.ιMulti ((O ⋙ forget₂ _ RingCat).obj X) n s := by
   induction n with
   | zero =>
@@ -82,8 +84,8 @@ theorem exteriorAlgebraPieceVal_homogeneousProd_gen (X : Cᵒᵖ) (n : ℕ) :
       intro s
       refine Eq.trans (exteriorAlgebraPieceVal_mul F (n : ℤ) 1 X
         ((exteriorAlgebraGradedAlgebra F).homogeneousProd X n
-          fun i => Hom.app (exteriorAlgebraGen F) X (s i.castSucc))
-        (Hom.app (exteriorAlgebraGen F) X (s (Fin.last n)))) ?_
+          fun i => PresheafOfModules.Hom.app (exteriorAlgebraGen F) X (s i.castSucc))
+        (PresheafOfModules.Hom.app (exteriorAlgebraGen F) X (s (Fin.last n)))) ?_
       refine Eq.trans (congrArg₂ (· * ·) (ih fun i => s i.castSucc)
         (exteriorAlgebraPieceVal_gen F X (s (Fin.last n)))) ?_
       exact (ExteriorAlgebra.ιMulti_succ_last n s).symm
@@ -93,7 +95,7 @@ attached to local sections `s i` is the wedge `s₀ ∧ ⋯ ∧ s_{n-1}` of the 
 exterior power. -/
 theorem homogeneousProd_exteriorAlgebraGen (X : Cᵒᵖ) (n : ℕ) (s : Fin n → F.obj X) :
     (exteriorAlgebraGradedAlgebra F).homogeneousProd X n
-        (fun i => Hom.app (exteriorAlgebraGen F) X (s i)) =
+        (fun i => PresheafOfModules.Hom.app (exteriorAlgebraGen F) X (s i)) =
       exteriorPower.ιMulti ((O ⋙ forget₂ _ RingCat).obj X) n s :=
   exteriorAlgebraPieceVal_injective (n : ℤ) F X
     ((exteriorAlgebraPieceVal_homogeneousProd_gen F X n s).trans
@@ -106,8 +108,9 @@ end PresheafOfModules
 /-! ### The presheaf-model comparison -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open PresheafOfModules Stacks.GradedAlgebra
+open PresheafOfModules _root_.PresheafOfModules Stacks.GradedAlgebra
 
 /-- An isomorphism of sheaves of modules is sectionwise inverse on sections. -/
 private theorem iso_inv_hom_apply_val {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -119,31 +122,31 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
+  (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
 
 /-- **The sheafification unit on an ordered product of degree-one local sections** of the
 sectionwise exterior algebra of an arbitrary presheaf of modules. -/
 theorem sheafifyUnit_homogeneousProd_exteriorModel (n : ℕ) (X : Cᵒᵖ)
     (z : Fin n → (exteriorAlgebraPiece (1 : ℤ) P).obj X) :
-    Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+    PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (exteriorAlgebraPiece (n : ℤ) P)) X
         ((exteriorAlgebraGradedAlgebra P).homogeneousProd X n z) =
       ((exteriorAlgebraGradedAlgebra P).sheafify
-          (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd X n
-        (fun i => Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd X n
+        (fun i => PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (exteriorAlgebraPiece (1 : ℤ) P)) X (z i)) :=
   (exteriorAlgebraGradedAlgebra P).homogeneousProd_map
     ((exteriorAlgebraGradedAlgebra P).sheafify
-      (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra X
-    (fun m y => Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra X
+    (fun m y => PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (exteriorAlgebraPiece m P)) X y)
     ((exteriorAlgebraGradedAlgebra P).sheafify_one_eval
-      (𝟙 (toRingCat J Osharp).obj) X).symm
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) X).symm
     (fun i j x y => ((exteriorAlgebraGradedAlgebra P).sheafify_mul_unit
-      (𝟙 (toRingCat J Osharp).obj) i j X x y).symm)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) i j X x y).symm)
     n z
 
-variable {F : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F) (e : F ≅ sheafifyModulePresheaf J P)
 
 /-- **The degree-one presheaf-model comparison on a sectionwise generator.** It carries the
@@ -152,24 +155,24 @@ degree-one generator of the exterior algebra of `F` at the section of `F` that `
 represents. -/
 theorem presheafModelExteriorPowerIso_gen_unit (X : Cᵒᵖ) (p : P.obj X) :
     (presheafModelExteriorPowerIso J P A e 1).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (exteriorAlgebraPiece (1 : ℤ) P)) X (Hom.app (exteriorAlgebraGen P) X p)) =
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (exteriorAlgebraPiece (1 : ℤ) P)) X (PresheafOfModules.Hom.app (exteriorAlgebraGen P) X p)) =
       A.exteriorGenerator.val.app X
         (e.inv.val.app X
-          (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) X p)) := by
+          (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p)) := by
   set t : F.val.obj X :=
     e.inv.val.app X
-      (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) X p) with ht
+      (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p) with ht
   have hgen := congrArg
     (fun k : F ⟶ A.exterior.piece 1 => k.val.app X t)
     (presheafModelExteriorPowerIso_generator J P A e)
   refine Eq.trans ?_ hgen
   refine congrArg ((presheafModelExteriorPowerIso J P A e 1).hom.val.app X) ?_
   exact Eq.trans
-    (((exteriorAlgebraGradedAlgebra P).sheafifyGen_unit (𝟙 (toRingCat J Osharp).obj)
+    (((exteriorAlgebraGradedAlgebra P).sheafifyGen_unit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (exteriorAlgebraGen P) X p).symm)
     (congrArg (((exteriorAlgebraGradedAlgebra P).sheafifyGen
-      (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraGen P)).val.app X)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (exteriorAlgebraGen P)).val.app X)
       (iso_inv_hom_apply_val e X _).symm)
 
 /-- **The presheaf-model comparison on a wedge of local sections.** For local sections `s i` of a
@@ -178,23 +181,23 @@ ordered product, in the exterior algebra of `F`, of the degree-one generators at
 `F` that the `s i` represent. -/
 theorem presheafModelExteriorPowerIso_ιMulti (n : ℕ) (X : Cᵒᵖ) (s : Fin n → P.obj X) :
     (presheafModelExteriorPowerIso J P A e (n : ℤ)).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
             (exteriorAlgebraPiece (n : ℤ) P)) X
           (exteriorPower.ιMulti
             ((Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X) n s)) =
       A.exterior.toPresheafGradedAlgebra.homogeneousProd X n
         (fun i => A.exteriorGenerator.val.app X
-          (e.inv.val.app X (Hom.app (PresheafOfModules.sheafifyUnit
-            (𝟙 (toRingCat J Osharp).obj) P) X (s i)))) := by
+          (e.inv.val.app X (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
+            (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X (s i)))) := by
   refine Eq.trans (congrArg ((presheafModelExteriorPowerIso J P A e (n : ℤ)).hom.val.app X)
-    (Eq.trans (congrArg (Hom.app (PresheafOfModules.sheafifyUnit
-        (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraPiece (n : ℤ) P)) X)
+    (Eq.trans (congrArg (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (exteriorAlgebraPiece (n : ℤ) P)) X)
       (homogeneousProd_exteriorAlgebraGen P X n s).symm)
       (sheafifyUnit_homogeneousProd_exteriorModel J P n X
-        fun i => Hom.app (exteriorAlgebraGen P) X (s i)))) ?_
+        fun i => PresheafOfModules.Hom.app (exteriorAlgebraGen P) X (s i)))) ?_
   refine Eq.trans
     (((exteriorAlgebraGradedAlgebra P).sheafify
-        (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd_map
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd_map
       A.exterior.toPresheafGradedAlgebra X
       (fun m y => (presheafModelExteriorPowerIso J P A e m).hom.val.app X y)
       (presheafModelExteriorPowerIso_one J P A e X)
@@ -207,6 +210,7 @@ end SheafOfModules
 /-! ### The affine comparison -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasModuleSheafify moduleSheafifyWEqualsLocallyBijective
 
@@ -217,9 +221,9 @@ variable (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (p : ℕ)
 /-- The comparison of Tag 01I7 carries the canonical global section of `N~` attached to `y : N`
 to the unit-image of `1 ⊗ y`. -/
 private theorem tildeExtModel_toOpen (N : ModuleCat.{u} R) (y : N) :
-    (specTildeModel R N).hom.val.app (specGlobalOpen R) (tilde.toOpen N ⊤ y) =
+    (specTildeModel R N).hom.val.app (specGlobalOpen R) (AlgebraicGeometry.tilde.toOpen N ⊤ y) =
       PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
           (specTildePresheaf R N)) (specGlobalOpen R) (specTildePresheafUnit R N y) :=
   (tildeAssociatedSheafNatIso R).property N y
 
@@ -228,9 +232,9 @@ canonical global section of `N~`. -/
 private theorem tildeExtModel_inv_unit (N : ModuleCat.{u} R) (y : N) :
     (specTildeModel R N).inv.val.app (specGlobalOpen R)
         (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
           (specTildePresheaf R N)) (specGlobalOpen R) (specTildePresheafUnit R N y)) =
-      tilde.toOpen N ⊤ y :=
+      AlgebraicGeometry.tilde.toOpen N ⊤ y :=
   Eq.trans
     (congrArg ((specTildeModel R N).inv.val.app (specGlobalOpen R))
       (tildeExtModel_toOpen R N y).symm)
@@ -239,59 +243,59 @@ private theorem tildeExtModel_inv_unit (N : ModuleCat.{u} R) (y : N) :
 /-- The presheaf-level comparison on the global section `1 ⊗ (m₁ ∧ ⋯ ∧ mₚ)`: it is the wedge of
 the sectionwise global sections `1 ⊗ mᵢ`. -/
 private theorem specTildeExteriorPowerPresheafIso_unit_ιMulti (m : Fin p → ↥M) :
-    PresheafOfModules.Hom.app (specTildeExteriorPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
+    PresheafOfModules.Hom.app (specTildeExteriorPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
         (specTildePresheafUnit R (exteriorPowerSource R M p)
           (exteriorPower.ιMulti ↥R p m)) =
       exteriorPower.ιMulti
-        ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) p
+        ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) p
         (fun i => specTildePresheafUnit R M (m i)) := by
-  let : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-    ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+  let : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+    ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
       (specGlobalOpen R)).hom.toAlgebra
   refine Subtype.ext ?_
   refine Eq.trans (ExteriorAlgebra.intPieceBaseChange_tmul ↥R
-    ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p 1
+    ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p 1
     (exteriorPower.ιMulti ↥R p m)) ?_
   refine congrArg Subtype.val ?_
-  refine Eq.trans (one_smul ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+  refine Eq.trans (one_smul ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
     (ExteriorAlgebra.exteriorPowerBaseChangeMap ↥R
-      ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p
+      ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p
       (exteriorPower.ιMulti ↥R p m))) ?_
   exact ExteriorAlgebra.exteriorPowerBaseChangeMap_ιMulti ↥R
-    ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p m
+    ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M p m
 
 /-- The comparison on a global section of the algebraic exterior power: it is the presheaf-level
 comparison at `1 ⊗ x`, followed by the sheafification unit and the presheaf-model comparison. -/
 private theorem tildeExteriorPowerIso_hom_toOpen
     (x : ↥(⋀[↥R]^p ↥M)) :
     (tildeExteriorPowerIso R M p).hom.val.app (specGlobalOpen R)
-        (tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^p ↥M)) ⊤ x) =
-      (SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(Spec R))
+        (AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^p ↥M)) ⊤ x) =
+      (SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
           (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
           (p : ℤ)).hom.val.app (specGlobalOpen R)
         (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-            (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+            (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
             (PresheafOfModules.exteriorAlgebraPiece (p : ℤ) (specTildePresheaf R M)))
           (specGlobalOpen R)
           (PresheafOfModules.Hom.app (specTildeExteriorPowerPresheafIso R
-              (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
+              (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
             (specTildePresheafUnit R (exteriorPowerSource R M p) x))) :=
   congrArg
-    ((SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(Spec R))
+    ((SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
       (p : ℤ)).hom.val.app (specGlobalOpen R))
     (Eq.trans
       (congrArg (PresheafOfModules.Hom.app
         ((PresheafOfModules.sheafification
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)).map
-            (specTildeExteriorPowerPresheafIso R (Spec R).toRingedSpace
-              (Scheme.ΓSpecIso R).inv.hom M p).hom).val (specGlobalOpen R))
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)).map
+            (specTildeExteriorPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+              (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M p).hom).val (specGlobalOpen R))
         (tildeExtModel_toOpen R (exteriorPowerSource R M p) x))
       (PresheafOfModules.unit_naturality_apply
-        (α := 𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
-        (specTildeExteriorPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
+        (α := 𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
+        (specTildeExteriorPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M p).hom (specGlobalOpen R)
         (specTildePresheafUnit R (exteriorPowerSource R M p) x)))
 
 /-- **The affine exterior-power comparison on a wedge of global sections.** The comparison
@@ -300,22 +304,22 @@ ordered product, in the exterior algebra of `M~`, of the degree-one generators a
 sections attached to the `mᵢ`. -/
 theorem tildeExteriorPowerIso_hom_ιMulti (m : Fin p → ↥M) :
     (tildeExteriorPowerIso R M p).hom.val.app (op ⊤)
-        (tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^p ↥M)) ⊤ (exteriorPower.ιMulti ↥R p m)) =
+        (AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^p ↥M)) ⊤ (exteriorPower.ιMulti ↥R p m)) =
       (specTildeAlgebras R M).exterior.toPresheafGradedAlgebra.homogeneousProdLeft (op ⊤) p
         (fun i => (specTildeAlgebras R M).exteriorGenerator.val.app (op ⊤)
-          (tilde.toOpen M ⊤ (m i))) := by
+          (AlgebraicGeometry.tilde.toOpen M ⊤ (m i))) := by
   refine Eq.trans (tildeExteriorPowerIso_hom_toOpen R M p (exteriorPower.ιMulti ↥R p m)) ?_
   refine Eq.trans (congrArg (fun y =>
-    (SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(Spec R))
+    (SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
         (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
         (p : ℤ)).hom.val.app (specGlobalOpen R)
       (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
           (PresheafOfModules.exteriorAlgebraPiece (p : ℤ) (specTildePresheaf R M)))
         (specGlobalOpen R) y))
     (specTildeExteriorPowerPresheafIso_unit_ιMulti R M p m)) ?_
   refine Eq.trans (SheafOfModules.presheafModelExteriorPowerIso_ιMulti
-    (Opens.grothendieckTopology ↥(Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
+    (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
     (specTildeModel R M) p (specGlobalOpen R)
     (fun i => specTildePresheafUnit R M (m i))) ?_
   refine Eq.trans (congrArg
@@ -326,10 +330,11 @@ theorem tildeExteriorPowerIso_hom_ιMulti (m : Fin p → ↥M) :
   exact ((specTildeAlgebras R M).exterior.toPresheafGradedAlgebra
     |>.homogeneousProdLeft_eq_homogeneousProd (specGlobalOpen R) p
       (fun i => (specTildeAlgebras R M).exteriorGenerator.val.app (specGlobalOpen R)
-        (tilde.toOpen M ⊤ (m i)))).symm
+        (AlgebraicGeometry.tilde.toOpen M ⊤ (m i)))).symm
 
 end Affine
 
 end AlgebraicGeometry
 
 end
+end Stacks

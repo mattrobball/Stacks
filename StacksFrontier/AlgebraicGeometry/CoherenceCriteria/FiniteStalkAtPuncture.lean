@@ -137,7 +137,7 @@ theorem isFiniteType : M.IsFiniteType := by
 include hU hw hfin in
 /-- **A quasi-coherent module of finite type off a point, with a finite stalk at the point, is
 coherent** (the scheme being locally Noetherian). -/
-theorem isCoherent : M.IsCoherent :=
+theorem isCoherent : (Root.SheafOfModules.IsCoherent M) :=
   have := isFiniteType M U hU w hw hfin
   CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType M
 

@@ -31,17 +31,19 @@ associated sheaves.
 * [Stacks Project, Tag 03P2](https://stacks.math.columbia.edu/tag/03P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt
 
-variable (X : Scheme.{u}) (F : X.Modules) [F.IsQuasicoherent]
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) [F.IsQuasicoherent]
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology (X : Type u)) AddCommGrpCat.{u})]
 
 section Naturality
@@ -69,3 +71,4 @@ end Naturality
 end AlgebraicGeometry
 
 end
+end Stacks

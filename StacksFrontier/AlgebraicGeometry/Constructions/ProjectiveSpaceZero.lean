@@ -53,11 +53,13 @@ separate compatibility datum.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,7 +69,7 @@ the coefficient ring by `AlgebraicGeometry.ProjectiveSpace.oneVariableProjIsoSpe
 `Spec (ULift ℤ)` is terminal. -/
 public noncomputable def isTerminal_projectiveSpaceAtUniverse_zero :
     IsTerminal (projectiveSpaceAtUniverse.{u} 0) :=
-  specULiftZIsTerminal.{u}.ofIso
+  AlgebraicGeometry.specULiftZIsTerminal.{u}.ofIso
     (ProjectiveSpace.oneVariableProjIsoSpec (ULift.{u} ℤ)).symm
 
 /-- The morphism from the integral model of projective `0`-space to the terminal scheme is an
@@ -81,21 +83,21 @@ namespace projectiveSpaceOver
 /-- **The structure morphism `ℙ⁰_S ⟶ S` is an isomorphism.** Projective `0`-space over `S` is the
 base change of the integral model `ℙ⁰_ℤ` along the structure morphism of `S`, and `ℙ⁰_ℤ` is
 terminal, so the morphism being base changed is an isomorphism. -/
-public instance isIso_zero_over (S : Scheme.{u}) : IsIso (projectiveSpaceOver 0 S ↘ S) :=
+public instance isIso_zero_over (S : AlgebraicGeometry.Scheme.{u}) : IsIso (projectiveSpaceOver 0 S ↘ S) :=
   pullback_fst_iso_of_right_iso _ _
 
 /-- **`ℙ⁰_S ≅ S`**: projective `0`-space over a scheme is that scheme, by its own structure
 morphism. -/
-public noncomputable def zeroIsoBase (S : Scheme.{u}) : projectiveSpaceOver 0 S ≅ S :=
+public noncomputable def zeroIsoBase (S : AlgebraicGeometry.Scheme.{u}) : projectiveSpaceOver 0 S ≅ S :=
   asIso (projectiveSpaceOver 0 S ↘ S)
 
 /-- The isomorphism `ℙ⁰_S ≅ S` is the structure morphism, so it is an isomorphism over `S`. -/
-@[simp] public theorem zeroIsoBase_hom (S : Scheme.{u}) :
+@[simp] public theorem zeroIsoBase_hom (S : AlgebraicGeometry.Scheme.{u}) :
     (zeroIsoBase S).hom = projectiveSpaceOver 0 S ↘ S :=
   rfl
 
 /-- The inverse of `ℙ⁰_S ≅ S` is a section of the structure morphism. -/
-@[simp] public theorem zeroIsoBase_inv_comp_over (S : Scheme.{u}) :
+@[simp] public theorem zeroIsoBase_inv_comp_over (S : AlgebraicGeometry.Scheme.{u}) :
     (zeroIsoBase S).inv ≫ projectiveSpaceOver 0 S ↘ S = 𝟙 S := by
   rw [← zeroIsoBase_hom S, Iso.inv_hom_id]
 
@@ -104,3 +106,4 @@ end projectiveSpaceOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,9 +89,10 @@ the comparison maps
 * [Stacks Project, Tag 0CNW](https://stacks.math.columbia.edu/tag/0CNW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -124,13 +125,14 @@ theorem isPullback_pullback_map {B₁ B₀ C₁ C₀ T₁ T₀ : C}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace MorphismAt
 
-variable {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+variable {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -149,18 +151,18 @@ theorem isIso_fibreComparisonApp (hsq : IsPullback q p b a)
       ((GoodDiagram.imageCone G₄).π.app ((Over.map (homOfLE h₄).op).obj j)) (A.maps.app j))
     (hB : IsPullback b ((GoodDiagram.imageCone G₂).π.app ((Over.map (homOfLE h₂).op).obj j))
       ((GoodDiagram.imageCone G₄).π.app ((Over.map (homOfLE h₄).op).obj j)) (B.maps.app j))
-    [Flat (A.maps.app j)] [Flat (B.maps.app j)]
-    (hci : IsClosedImmersion (fibreComparisonApp P Q A B j hj)) :
+    [AlgebraicGeometry.Flat (A.maps.app j)] [AlgebraicGeometry.Flat (B.maps.app j)]
+    (hci : AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A B j hj)) :
     IsIso (fibreComparisonApp P Q A B j hj) := by
   have := hci
-  have hYsq := isPullback_pullback_map hB hA
-  have : Flat (pullback.fst (B.maps.app j) (A.maps.app j) ≫ B.maps.app j) := inferInstance
-  have : IsSchemeTheoreticallyDominant
+  have hYsq := CategoryTheory.Limits.isPullback_pullback_map hB hA
+  have : AlgebraicGeometry.Flat (pullback.fst (B.maps.app j) (A.maps.app j) ≫ B.maps.app j) := inferInstance
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant
       ((GoodDiagram.imageCone G₄).π.app ((Over.map (homOfLE h₄).op).obj j)) :=
     G₄.isSchemeTheoreticallyDominant_π _
-  have : IsSchemeTheoreticallyDominant
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant
       (pullback.map b a (B.maps.app j) (A.maps.app j) _ _ _ hB.w hA.w) :=
-    IsSchemeTheoreticallyDominant.of_isPullback hYsq
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback hYsq
   have : IsIso (pullback.lift q p hsq.w) := by
     have hiso : hsq.isoPullback.hom = pullback.lift q p hsq.w := by
       refine pullback.hom_ext ?_ ?_
@@ -179,17 +181,17 @@ theorem isIso_fibreComparisonApp (hsq : IsPullback q p b a)
     · rw [Category.assoc, fibreComparisonApp_snd, Category.assoc, pullback.lift_snd,
         ← Category.assoc, pullback.lift_snd]
       exact P.induces j
-  refine IsClosedImmersion.isIso_iff_ker_eq_bot.mpr (le_antisymm ?_ bot_le)
-  refine (Scheme.Hom.le_ker_comp (inv (pullback.lift q p hsq.w) ≫
+  refine AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr (le_antisymm ?_ bot_le)
+  refine (AlgebraicGeometry.Scheme.Hom.le_ker_comp (inv (pullback.lift q p hsq.w) ≫
     (GoodDiagram.imageCone G₁).π.app ((Over.map (homOfLE h₁).op).obj j)) _).trans ?_
   rw [Category.assoc, hcompat, IsIso.inv_hom_id_assoc]
-  exact (Scheme.Hom.ker_eq_bot _).le
+  exact (AlgebraicGeometry.Scheme.Hom.ker_eq_bot _).le
 
 end MorphismAt
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
 
 /-- Reading a restricted morphism of image systems at a stage of a later tail: restricting along
 `k₁.trans k₂` and reading at `j` is restricting along `k₁` and reading at `j` seen as a stage of
@@ -215,7 +217,7 @@ their projections, so they differ by that component and by the identification
 `CategoryTheory.Limits.pullback.congrHom` of the two spellings of the stage fibre product, and
 `CategoryTheory.IsIso` cancels on the right against an isomorphism. -/
 private theorem isIso_fibreComparisonApp_of_isIso_comparison
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     {G₁ G₁' : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -270,7 +272,7 @@ private theorem isIso_fibreComparisonApp_of_isIso_comparison
 
 end MorphismAt
 
-variable {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+variable {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   (G₄ : GoodDiagram D s₄) (M₂ : G₄.ModelOver b s₂) (M₃ : G₄.ModelOver a s₃)
@@ -291,10 +293,10 @@ the model `W² ×_{W⁴} W³` for the first corner of a cartesian square whose t
 the fourth corner are flat and of finite presentation, the comparison
 `(q_j, p_j) : X¹_j ⟶ X²_j ×_{X⁴_j} X³_j` is an isomorphism at every sufficiently late stage. -/
 theorem exists_eventually_isIso_fibreProductComparison
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
-    [Flat a] [Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
+    [AlgebraicGeometry.Flat a] [AlgebraicGeometry.Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
     ∃ (i₉ : I) (_ : i₀ ≤ i₉), ∀ j : Over (op i₀), i₉ ≤ unop j.left →
       IsIso (MorphismAt.fibreComparisonApp
         (fibreProductProjTrd G₄ M₂ M₃ hsq hq hb ha i₀ h)
@@ -313,9 +315,9 @@ theorem exists_eventually_isIso_fibreProductComparison
   obtain ⟨i₆, k36, k46⟩ := exists_ge_ge iAf iBf
   obtain ⟨i₉, k59, k69⟩ := exists_ge_ge i₅ i₆
   refine ⟨i₉, kA.trans (k15.trans k59), fun j hj => ?_⟩
-  have : Flat ((fibreProductBaseTrd G₄ M₃ ha i₀ h).maps.app j) :=
+  have : AlgebraicGeometry.Flat ((fibreProductBaseTrd G₄ M₃ ha i₀ h).maps.app j) :=
     hAf j ((k36.trans k69).trans hj)
-  have : Flat ((fibreProductBaseSnd G₄ M₂ hb i₀ h).maps.app j) :=
+  have : AlgebraicGeometry.Flat ((fibreProductBaseSnd G₄ M₂ hb i₀ h).maps.app j) :=
     hBf j ((k46.trans k69).trans hj)
   exact MorphismAt.isIso_fibreComparisonApp hsq
     (fibreProductProjTrd G₄ M₂ M₃ hsq hq hb ha i₀ h)
@@ -328,10 +330,10 @@ theorem exists_eventually_isIso_fibreProductComparison
 /-- The same statement read on the tail above the index it produces: there the comparison is an
 isomorphism at *every* stage. -/
 theorem exists_eventually_isIso_fibreProductComparison'
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
-    [Flat a] [Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
+    [AlgebraicGeometry.Flat a] [AlgebraicGeometry.Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
     ∃ (i₉ : I) (k : i₀ ≤ i₉), ∀ j : Over (op i₉),
       IsIso (MorphismAt.fibreComparisonApp
         ((fibreProductProjTrd G₄ M₂ M₃ hsq hq hb ha i₀ h).restrict' k)
@@ -349,10 +351,10 @@ of image systems realizing `p` and `q` from it, there is a sufficiently late sta
 the two composites of the square of systems agree and the induced comparison
 `(q_j, p_j) : X¹_j ⟶ X²_j ×_{X⁴_j} X³_j` is an isomorphism. -/
 theorem exists_eventually_isIso_fibreComparison
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
-    [Flat a] [Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b)
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
+    [AlgebraicGeometry.Flat a] [AlgebraicGeometry.Flat b] (hfa : FinitePresentation a) (hfb : FinitePresentation b)
     (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁)
     (G₁ : GoodDiagram D s₁) (h₁ : G₁.index ≤ i₀)
     (P : MorphismAt D p G₁ M₃.toGoodDiagram i₀ h₁ h)
@@ -414,3 +416,4 @@ theorem exists_eventually_isIso_fibreComparison
 end AlgebraicGeometry.LimitNoetherianSituation
 
 end
+end Stacks

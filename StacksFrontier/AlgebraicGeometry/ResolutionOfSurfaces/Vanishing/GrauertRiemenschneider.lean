@@ -113,15 +113,17 @@ it, is an instance hypothesis rather than an instance of the vanishing situation
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- A finite module over a local ring admitting no nonzero linear map to the residue field is
 zero.
@@ -132,36 +134,37 @@ therefore vanishes, and a finite module whose reduction vanishes is zero. -/
 @[ega "IV 2.5.5.4" "more general"]
 theorem subsingleton_of_forall_linearMap_residueField_eq_zero (A : Type u) [CommRing A]
     [IsLocalRing A] (M : Type v) [AddCommGroup M] [Module A M] [Module.Finite A M]
-    (h : ∀ φ : M →ₗ[A] ResidueField A, φ = 0) : Subsingleton M := by
+    (h : ∀ φ : M →ₗ[A] _root_.IsLocalRing.ResidueField A, φ = 0) : Subsingleton M := by
   rw [← IsLocalRing.subsingleton_tensorProduct (R := A) (M := M)]
   refine subsingleton_of_forall_eq 0 fun x => ?_
-  refine (Module.forall_dual_apply_eq_zero_iff (ResidueField A) x).mp fun φ => ?_
+  refine (Module.forall_dual_apply_eq_zero_iff (_root_.IsLocalRing.ResidueField A) x).mp fun φ => ?_
   induction x using TensorProduct.inductionOn with
   | tmul c m =>
-      have hsmul : (c ⊗ₜ[A] m : TensorProduct A (ResidueField A) M) = c • (1 ⊗ₜ[A] m) := by
+      have hsmul : (c ⊗ₜ[A] m : TensorProduct A (_root_.IsLocalRing.ResidueField A) M) = c • (1 ⊗ₜ[A] m) := by
         rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       have h0 : φ (1 ⊗ₜ[A] m) = 0 :=
         LinearMap.congr_fun
-          (h ((φ.restrictScalars A).comp (TensorProduct.mk A (ResidueField A) M 1))) m
+          (h ((φ.restrictScalars A).comp (TensorProduct.mk A (_root_.IsLocalRing.ResidueField A) M 1))) m
       rw [hsmul, map_smul, h0, smul_zero]
   | add x y hx hy => rw [map_add, hx, hy, add_zero]
 
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The first cohomology of a sheaf of modules on `X`, regarded as an `A`-module via the
 morphism `X ⟶ Spec A`. -/
-def firstCohomologySheafAsBaseModule {A : Type u} [CommRing A] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of A)) (ℱ : X.Modules) : ModuleCat.{u} A :=
+def firstCohomologySheafAsBaseModule {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (ℱ : X.Modules) : ModuleCat.{u} A :=
   letI : (SheafOfModules.evaluation X.ringCatSheaf (.op ⊤)).Additive := {}
-  (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
+  (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
     (((SheafOfModules.evaluation X.ringCatSheaf (.op ⊤)).rightDerived 1).obj ℱ)
 
 /-- At the structure sheaf the construction above is
 `AlgebraicGeometry.firstCohomologyAsBaseModule`. -/
-theorem firstCohomologySheafAsBaseModule_unit {A : Type u} [CommRing A] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of A)) :
+theorem firstCohomologySheafAsBaseModule_unit {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     firstCohomologySheafAsBaseModule X f (SheafOfModules.unit X.ringCatSheaf) =
       firstCohomologyAsBaseModule X f :=
   rfl
@@ -185,7 +188,7 @@ inside that step and is subsumed in `hvanish`.
 
 The unconditional statement, with both inputs discharged, is
 `AlgebraicGeometry.VanishingSituation.isZero_firstCohomology_of_properRightAdjoint_isoShiftTwo`. -/
-theorem isZero_firstCohomology_dualizingModule [IsNormal V.X] [IsLocallyNoetherian V.X]
+theorem isZero_firstCohomology_dualizingModule [IsNormal V.X] [AlgebraicGeometry.IsLocallyNoetherian V.X]
     (hnag : IsNagataRing V.A)
     (ωA : DerivedCategory (ModuleCat.{u} V.A)) (hωA : Dualizing.IsDualizingComplex ωA)
     (ω : V.X.Modules) (hω : Stacks.Duality.IsDualizingModule ω)
@@ -209,3 +212,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

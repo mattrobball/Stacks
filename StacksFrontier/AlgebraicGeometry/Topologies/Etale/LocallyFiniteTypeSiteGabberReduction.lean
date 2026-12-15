@@ -37,13 +37,15 @@ Lefschetz theorem (Travaux de Gabber, Exposé XV, 1.2.4).
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- An integer invertible on `S ≅ Spec A` is invertible in `A`. -/
 lemma isUnit_natCast_of_iso_spec {S : Scheme.{u}} {A : Type u} [CommRing A]
@@ -71,6 +73,7 @@ theorem residueFieldVanishingBound_of_fractionFieldVanishingBound {S : Scheme.{u
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The vanishing above `d_V` from Gabber's theorems.** For every base `S` of Stacks 0DC6 and
 every `n` invertible on `S`, Travaux de Gabber, Exposé XVIII-A, Lemma 2.2
@@ -98,3 +101,4 @@ theorem gabberVanishing_of_localToGlobal_of_fractionField {S : Scheme.{u}}
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

@@ -92,14 +92,14 @@ variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFin
 module `ℰ` of rank `r`, as a unit of the ring of total Chow cohomology classes; `⋀ⁿ ℰ` has rank
 `binom(r, n)`. -/
 def exteriorPowerChernUnit (n : ℕ) : (TotalChowClass C sY)ˣ :=
-  letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-  totalChernUnit C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
+  letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+  totalChernUnit C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)
 
 /-- The unit `c(⋀ⁿ ℰ)` is the total Chern class of `⋀ⁿ ℰ`. -/
 theorem val_exteriorPowerChernUnit (n : ℕ) :
     (exteriorPowerChernUnit C sY V r n : TotalChowClass C sY) =
-      letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-      totalChern C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n) :=
+      letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+      totalChern C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n) :=
   rfl
 
 /-- **The alternating product `∏_{n = 0}^{r} c(⋀ⁿ ℰ)^{(-1)ⁿ}`** of the total Chern classes of
@@ -122,8 +122,8 @@ theorem exteriorPowerChernAltProd_mul_altChernOdd :
   set u := exteriorPowerChernUnit C sY V r with hu
   have hcomm : ∀ x ∈ Set.range u, ∀ y ∈ Set.range u, x * y = y * x := by
     rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
-    let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r a
-    let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r b
+    let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r a
+    let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r b
     exact Units.ext (commute_totalChern C sY _ _ _ _).eq
   have := Subgroup.isMulCommutative_closure fun x hx y hy _ => hcomm x hx y hy
   set G := Subgroup.closure (Set.range u) with hG
@@ -146,8 +146,8 @@ theorem exteriorPowerChernAltProd_mul_altChernOdd :
       rw [Odd.neg_one_pow (Nat.not_even_iff_odd.1 (mem_filter.1 hm).2), zpow_neg_one]
   -- the products of total Chern classes over a set of exterior degrees
   have hsub : ∀ S : Finset ℕ,
-      ((∏ m ∈ S, (let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
-          chernTotal C sY (Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
+      ((∏ m ∈ S, (let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
+          chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
           chernTotalSubring C sY) : TotalChowClass C sY) =
         (((∏ m ∈ S, c' m : G) : (TotalChowClass C sY)ˣ) : TotalChowClass C sY) := by
     intro S

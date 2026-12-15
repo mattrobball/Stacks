@@ -36,6 +36,7 @@ the statement covers base change along any ring map `R → B`, a `B`-module bein
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct LinearMap
 
 universe u v w
@@ -208,3 +209,4 @@ theorem isBaseChange_of_left_exact_of_baseChange
 end IsBaseChange
 
 end StacksDraft.FlatComplex
+end Stacks

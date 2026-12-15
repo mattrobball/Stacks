@@ -83,9 +83,10 @@ the presentation, and `IsLocalization.lift` extends that lift to `Q' → C'`.
 * [Stacks Project, Tag 07M8](https://stacks.math.columbia.edu/tag/07M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -257,3 +258,4 @@ private theorem exists_algHom_localization_of_algebraLift
 end Deformation
 
 end
+end Stacks

@@ -57,7 +57,7 @@ universe t w w' w'' v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C]
 
@@ -79,7 +79,7 @@ variable {U V W : C}
 slice category over the target of the refined family. Its underlying morphism of `C` is
 `Stacks.CechSite.cechProductMap`. -/
 noncomputable def cechProductMapSlice (E : PreZeroHypercover.{w} U)
-    (G : PreZeroHypercover.{w'} V) {f : U ⟶ V} (φ : E.HomOver G f) (n : ℕ)
+    (G : PreZeroHypercover.{w'} V) {f : U ⟶ V} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ)
     (i : Fin (n + 1) → E.I₀)
     [∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [∀ j : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (j a)))] :
@@ -96,7 +96,7 @@ variable (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V)
   (H : PreZeroHypercover.{w''} W)
 
 /-- The underlying morphism of `cechProductMapSlice` is `cechProductMap`. -/
-theorem cechProductMapSlice_left {f : U ⟶ V} (φ : E.HomOver G f) (n : ℕ)
+theorem cechProductMapSlice_left {f : U ⟶ V} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ)
     (i : Fin (n + 1) → E.I₀)
     [∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [∀ j : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (j a)))] :
@@ -108,7 +108,7 @@ underlying morphism of a product projection, is the corresponding projection of 
 followed by the comparison morphism of the family. The two families may live in different
 universes; `Stacks.CechSite.cechProductMap_comp_π_left` is the form for families in a single
 universe. -/
-theorem cechProductMap_comp_π_left_heterogeneous {f : U ⟶ V} (φ : E.HomOver G f) (n : ℕ)
+theorem cechProductMap_comp_π_left_heterogeneous {f : U ⟶ V} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ)
     (i : Fin (n + 1) → E.I₀)
     [∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [∀ j : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (j a)))]
@@ -122,12 +122,12 @@ theorem cechProductMap_comp_π_left_heterogeneous {f : U ⟶ V} (φ : E.HomOver 
 identity. -/
 theorem cechProductMap_id (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))] :
-    cechProductMap E E (PreZeroHypercover.HomOver.id E) n i = 𝟙 _ := by
+    cechProductMap E E (CategoryTheory.PreZeroHypercover.HomOver.id E) n i = 𝟙 _ := by
   refine hom_ext_of_pi_left
-    (fun a ↦ Over.mk (E.f ((PreZeroHypercover.HomOver.id E).s₀ (i a)))) ?_ fun a ↦ ?_
-  · exact ((cechProductMap_comp_hom E E (PreZeroHypercover.HomOver.id E) n i).trans
+    (fun a ↦ Over.mk (E.f ((CategoryTheory.PreZeroHypercover.HomOver.id E).s₀ (i a)))) ?_ fun a ↦ ?_
+  · exact ((cechProductMap_comp_hom E E (CategoryTheory.PreZeroHypercover.HomOver.id E) n i).trans
       (Category.comp_id _)).trans (Category.id_comp _).symm
-  · exact ((cechProductMap_comp_π_left_heterogeneous E E (PreZeroHypercover.HomOver.id E) n i
+  · exact ((cechProductMap_comp_π_left_heterogeneous E E (CategoryTheory.PreZeroHypercover.HomOver.id E) n i
       a).trans (Category.comp_id _)).trans (Category.id_comp _).symm
 
 /-- Two squares `a ≫ q = r ≫ s` and `b ≫ p = q ≫ t` paste to `(a ≫ b) ≫ p = r ≫ s ≫ t`. -/
@@ -138,8 +138,8 @@ private theorem comp_comp_eq {X Y Z P Q R : C} (a : X ⟶ Y) (b : Y ⟶ Z) (p : 
 
 /-- The maps of iterated fibre products induced by two composable morphisms of families compose
 to the one induced by their composite. -/
-theorem cechProductMap_comp {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W} (φ : E.HomOver G g)
-    (ψ : G.HomOver H h) (hk : g ≫ h = k) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+theorem cechProductMap_comp {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G g))
+    (ψ : (CategoryTheory.PreZeroHypercover.HomOver G H h)) (hk : g ≫ h = k) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [∀ j : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (j a)))]
     [∀ j : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (j a)))]
     [∀ j : Fin (n + 1) → H.I₀, HasProduct (fun a ↦ Over.mk (H.f (j a)))] :
@@ -178,22 +178,22 @@ target induces the identity of its Čech complex. -/
 theorem cechComplexMap_id (E : PreZeroHypercover.{w} U) [HasProducts.{w} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     (F : Cᵒᵖ ⥤ A) :
-    cechComplexMap E E (PreZeroHypercover.HomOver.id E) F = 𝟙 (cechComplex E F) := by
+    cechComplexMap E E (CategoryTheory.PreZeroHypercover.HomOver.id E) F = 𝟙 (cechComplex E F) := by
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ?_
   apply Pi.hom_ext
   intro i
-  have hmap : F.map (cechProductMap E E (PreZeroHypercover.HomOver.id E) n i).op =
+  have hmap : F.map (cechProductMap E E (CategoryTheory.PreZeroHypercover.HomOver.id E) n i).op =
       𝟙 (F.obj (op ((∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left))) :=
     (congrArg F.map (congrArg Quiver.Hom.op (cechProductMap_id E n i))).trans
       (F.map_id (op ((∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left)))
-  refine (cechComplexMap_f_Pi_π E E (PreZeroHypercover.HomOver.id E) F n i).trans ?_
+  refine (cechComplexMap_f_Pi_π E E (CategoryTheory.PreZeroHypercover.HomOver.id E) F n i).trans ?_
   rw [hmap]
   exact (Category.comp_id (Pi.π (fun j : Fin (n + 1) → E.I₀ ↦
       F.obj (op ((∏ᶜ (fun a ↦ Over.mk (E.f (j a)))).left)))
-      ((PreZeroHypercover.HomOver.id E).s₀ ∘ i))).trans
+      ((CategoryTheory.PreZeroHypercover.HomOver.id E).s₀ ∘ i))).trans
     (Category.id_comp (Pi.π (fun j : Fin (n + 1) → E.I₀ ↦
       F.obj (op ((∏ᶜ (fun a ↦ Over.mk (E.f (j a)))).left)))
-      ((PreZeroHypercover.HomOver.id E).s₀ ∘ i))).symm
+      ((CategoryTheory.PreZeroHypercover.HomOver.id E).s₀ ∘ i))).symm
 
 attribute [local implicit_reducible] cechFormalCoproduct
   CategoryTheory.Limits.FormalCoproduct.evalOp
@@ -204,8 +204,8 @@ attribute [local implicit_reducible] cechFormalCoproduct
 /-- **Stacks 03F4**, functoriality: two composable morphisms of families of morphisms with fixed
 target induce, in the opposite order, the map of Čech complexes of their composite. -/
 theorem cechComplexMap_comp (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w'} V)
-    (H : PreZeroHypercover.{w''} W) {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W} (φ : E.HomOver G g)
-    (ψ : G.HomOver H h) (hk : g ≫ h = k)
+    (H : PreZeroHypercover.{w''} W) {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G g))
+    (ψ : (CategoryTheory.PreZeroHypercover.HomOver G H h)) (hk : g ≫ h = k)
     [HasProducts.{w} A] [HasProducts.{w'} A] [HasProducts.{w''} A]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [∀ (n : ℕ) (i : Fin (n + 1) → G.I₀), HasProduct (fun a ↦ Over.mk (G.f (i a)))]

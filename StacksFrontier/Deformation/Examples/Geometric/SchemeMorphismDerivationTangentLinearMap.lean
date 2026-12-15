@@ -39,7 +39,8 @@ translate `D ⬝ f'` of the trivial lift, and sends it to the class of `(f_ε : 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -323,7 +324,7 @@ This is `Deformation.Examples.liftActionTransport_crossScaling` at the trivial d
 theorem schemeMorphismTrivialTransport_smul (c : k)
     (θ : Stacks.Smooth.pullbackCotangentSheaf pY f ⟶ Stacks.Thickenings.conormalModules
       (schemeMorphismSourceTrivialAt f pX pY hf (rankOneCoordinate (k := k))).specialMap) :
-    letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+    letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     schemeMorphismTrivialTransport f pX pY hf (c • 𝟙 (rankOneCoordinate (k := k))) θ = c • θ :=
   liftActionTransport_crossScaling f pX pY hf (schemeMorphismSourcePushforwards f pX pY
       hf) (schemeMorphismTargetPushforwards f pX pY hf) c
@@ -336,7 +337,7 @@ theorem schemeMorphismTrivialTransport_zero
       (schemeMorphismSourceTrivialAt f pX pY hf (rankOneCoordinate (k := k))).specialMap) :
     schemeMorphismTrivialTransport f pX pY hf
       (0 : rankOneCoordinate (k := k) ⟶ rankOneCoordinate (k := k)) θ = 0 := by
-  let : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+  let : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
   rw [← zero_smul k (𝟙 (rankOneCoordinate (k := k))), schemeMorphismTrivialTransport_smul,
     zero_smul]
 
@@ -380,7 +381,7 @@ def schemeMorphismDerivationTangentLinearMap :
           (isDeformationCategory_schemeMorphismDeformationCategoryProjection f pX pY hf)
         (schemeMorphismTrivialTransport_zero f pX pY hf) _ _
     map_smul' := fun c D => by
-      let : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+      let : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
       change liftClass f pX pY hf _ _ _ (globalLiftsOverBaseVAdd f pX pY hf _ _
           (schemeMorphismDerivationsEquivHom f pY _ (firstOrderPushforwardCrossConormalIsoUnit
               (schemeMorphismSourcePushforwards f pX pY hf)) (c • D)) _) = _
@@ -408,3 +409,4 @@ theorem schemeMorphismDerivationTangentLinearMap_apply (D : schemeMorphismDeriva
 end LinearMap
 
 end Deformation.Examples
+end Stacks

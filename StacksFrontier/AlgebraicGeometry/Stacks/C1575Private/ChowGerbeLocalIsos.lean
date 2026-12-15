@@ -37,19 +37,21 @@ resulting section covers covers the image of `V'`.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
+open scoped _root_.AlgebraicGeometry
 
 open ChowGerbeMerge ChowGerbeSectionCover
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Open subspaces covered on points -/
 
@@ -313,3 +315,4 @@ theorem StageData.sectionCover_of_locallyIso (hf : IsSeparated B S hS f)
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
 
 end
+end Stacks

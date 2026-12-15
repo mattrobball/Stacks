@@ -33,9 +33,10 @@ the morphism, and that functor is again continuous.
 * [Stacks Project, Tag 00WW](https://stacks.math.columbia.edu/tag/00WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -120,7 +121,7 @@ component of the target. -/
 theorem ι_comp_totalFunctor (h : SimplicialSite.Morphism C C') (b : SimplexCategoryᵒᵖ) :
     CoGrothendieck.ι C'.totalPseudofunctor b ⋙ h.totalFunctor =
       (h.hom.app b.unop).toFunctor ⋙ CoGrothendieck.ι C.totalPseudofunctor b :=
-  Functor.ext (fun _ => rfl) fun X Y u => by
+  CategoryTheory.Functor.ext (fun _ => rfl) fun X Y u => by
     change h.totalFunctor.map ((CoGrothendieck.ι C'.totalPseudofunctor b).map u) =
       𝟙 _ ≫ (CoGrothendieck.ι C.totalPseudofunctor b).map
         ((h.hom.app b.unop).toFunctor.map u) ≫ 𝟙 _
@@ -205,3 +206,4 @@ end SimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

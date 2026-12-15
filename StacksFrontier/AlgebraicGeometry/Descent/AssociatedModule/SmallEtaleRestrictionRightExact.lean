@@ -79,16 +79,18 @@ attribute; the attributes sit on the discharged statements here.
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The Čech input: vanishing for a quasi-coherent module -/
 
@@ -103,7 +105,7 @@ an associated module are the quasi-coherent pullback presheaf on the nose, by
 `AlgebraicGeometry.SmallEtale.isZero_cechCohomology_succ_associatedPresheaf` transported along
 one isomorphism. -/
 public theorem isZero_cechCohomology_succ_of_isQuasicoherentOnSite
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     {T : SmallEtale B S hS} (E : PreZeroHypercover.{u} T)
     (hE : IsBoundedStandardCovering B S hS E) (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology E G.val.presheaf p) := by
@@ -138,9 +140,9 @@ uses and does not record. -/
 public theorem exists_mem_range_affineSubordinateCover (W : SmallEtale B S hS)
     (y : ↥((toScheme B S hS).obj W)) :
     ∃ j, y ∈ Set.range ⇑((toScheme B S hS).map ((affineSubordinateCover B S hS W).f j)) := by
-  obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hyU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := W.obj.hom.hom.base y) (U := (⊤ : S.Opens)) trivial
-  obtain ⟨V, hV, hyV, hVU⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hyV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := W.obj.left.obj) (x := y) (U := W.obj.hom.hom ⁻¹ᵁ U) hyU
   exact ⟨⟨⟨⟨V, hV⟩, ⟨U, hU⟩, hVU⟩⟩, ⟨⟨y, hyV⟩, rfl⟩⟩
 
@@ -177,13 +179,13 @@ public theorem standardCoveringsAreCofinal : StandardCoveringsAreCofinal B S hS 
     refine ⟨⟨i, j⟩, z, ?_⟩
     change ((toScheme B S hS).map
       ((affineSubordinateCover B S hS (E₁.X i)).f j ≫ E₁.f i)) z = x
-    rwa [Functor.map_comp, Scheme.Hom.comp_apply, hz]
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
   have hcs : CompactSpace ((toScheme B S hS).obj T) :=
     have : _root_.AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T) := hT
     inferInstance
   obtain ⟨T', hT'⟩ := (@isCompact_univ _ _ hcs).elim_finite_subcover
     (fun p : ι ↦ Set.range ⇑((toScheme B S hS).map (a p)))
-    (fun p ↦ (Scheme.Hom.isOpenMap ((toScheme B S hS).map (a p))).isOpen_range)
+    (fun p ↦ (AlgebraicGeometry.Scheme.Hom.isOpenMap ((toScheme B S hS).map (a p))).isOpen_range)
     (fun x _ ↦ Set.mem_iUnion.mpr (hsurj x))
   obtain ⟨n, ⟨eFin⟩⟩ := Finite.exists_equiv_fin (↥T' : Type (u + 1))
   let c : ULift.{u} (Fin n) → ι := fun i ↦ ((eFin.symm i.down : ↥T') : ι)
@@ -214,7 +216,7 @@ Descent, Lemma 03FJ on this site and is unconditional; its cofinality input is `
 public theorem surjective_val_app_of_shortExact_of_cofinal
     (hcof : StandardCoveringsAreCofinal B S hS)
     {C : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (T : SmallEtale B S hS)
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) (T : SmallEtale B S hS)
     (hT : _root_.AlgebraicGeometry.IsAffine ((toOver B S hS).obj T).left) :
     Function.Surjective (C.g.val.app (op T)) :=
   Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology.{u, u, u + 1, u}
@@ -242,7 +244,7 @@ site is an affine object of it, so the surjectivity of step 1 is local surjectiv
 public theorem epi_restrictModule_map_of_cofinal
     (hcof : StandardCoveringsAreCofinal B S hS)
     {C : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) :
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) :
     Epi ((restrictModule B S hS).map C.g) :=
   Stacks.Cohomology.ObjectSections.epi_of_surjective_on_presieve
     (Opens.grothendieckTopology ↥S) S.ringCatSheaf _
@@ -263,7 +265,7 @@ quasi-coherent kernel.**  This is the hypothesis `hepi` of
 discharged: it is the source's `H^1(U, 𝓕₁) = 0` step of Descent, Proposition 03DW at
 `τ = étale`. -/
 public theorem epi_restrictModule_map (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) :
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) :
     Epi ((restrictModule B S hS).map C.g) :=
   epi_restrictModule_map_of_cofinal B S hS (standardCoveringsAreCofinal B S hS) hC h₁
 
@@ -278,7 +280,7 @@ The source's three steps are
 they carried, right exactness of `ε_*`, is `epi_restrictModule_map` above. -/
 @[stacks 06VE "part (10), small site at τ = étale"]
 public theorem essImage_X₂_of_shortExact (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
     (associatedModuleQcoh B S hS).essImage C.X₂ :=
   essImage_X₂_of_shortExact_of_epi_restrictModule hC h₁ h₃ (epi_restrictModule_map hC h₁)
 
@@ -290,7 +292,7 @@ two are the same statement, by
 `AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_iff_essImage_associatedModuleQcoh`. -/
 @[stacks 0GNB "clause (4), third case: the middle term of a short exact sequence"]
 public theorem isQuasicoherentOnSite_shortExact_X₂ (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
     SheafOfModules.IsQuasicoherentOnSite
       (R := AlgebraicGeometry.SmallEtale.structureSheaf B S hS) C.X₂ :=
   isQuasicoherentOnSite_X₂_of_shortExact_of_epi_restrictModule hC h₁ h₃
@@ -301,3 +303,4 @@ end
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

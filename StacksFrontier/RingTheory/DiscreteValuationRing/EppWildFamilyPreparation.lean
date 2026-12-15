@@ -101,11 +101,13 @@ unconditional Tag 09F9.
 * [The Stacks Project, Tag 09F9](https://stacks.math.columbia.edu/tag/09F9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A function agreeing with `f` on a finset `J` and with `g` off it. -/
 private theorem exists_eq_on_of_mem_and_notMem {α : Sort*} (J : Finset ℕ) (f g : ℕ → α) :
@@ -482,3 +484,4 @@ theorem exists_finite_extension_isWeakSolution_or_constant_laurent_of_charP
 end IsDiscreteValuationRing
 
 end
+end Stacks

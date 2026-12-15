@@ -96,7 +96,7 @@ in `StacksFrontier/AlgebraicGeometry/TopDegreeBaseChange/DerivedPullbackTopDegre
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
   (derivedPreimageSections derivedPreimageSectionsUnit preimageSections sectionsOverOpen)
 

@@ -97,9 +97,10 @@ ascribed `have`.
 * [Stacks Project, Tag 09RS](https://stacks.math.columbia.edu/tag/09RS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -131,8 +132,9 @@ theorem eq_eqToHom_comp_comp_eqToHom_of_mono {C : Type*} [Category C] {D : Type*
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The degree-one power of the kernel ideal sheaf of a closed subspace -/
 
@@ -202,3 +204,4 @@ theorem kernelIdealSquareMap_one_eq_idealSheafMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

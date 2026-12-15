@@ -90,15 +90,17 @@ cutoff of a big fppf site is uncountable, which is
 * [Stacks Project, Tag 09YA](https://stacks.math.columbia.edu/tag/09YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presentation of a morphism `f : X ⟶ Y` of algebraic spaces over `S` as a directed
 inverse limit of finite morphisms of finite presentation over `Y`: a directed system of
@@ -142,7 +144,7 @@ private theorem target_isQuasiCompact_and_isAbsolutelyQuasiSeparated (f : X ⟶ 
     (haff : IsAffineSpace B S hS X) :
     IsQuasiCompactSpace B S hS Y ∧ IsAbsolutelySeparated B S hS B.contains_terminal Y ∧
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let Xs : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let V : SpacesEtale B S hS Xs := ⟨Over.mk (𝟙 Xs), fun U φ hφ ↦ hφ⟩
   have hXqcsep : IsQuasiCompactSeparated B S hS hZ X :=
@@ -176,7 +178,7 @@ private theorem isAffineSpace_of_integralFiniteSystem (f : X ⟶ Y)
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS X' →
       IsAffineSpace B S hS Y') :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let : Preorder p.indexType := p.indexPreorder
   let : Nonempty p.indexType := p.indexNonempty
   let : IsDirected p.indexType (· ≤ ·) := p.indexDirected
@@ -283,7 +285,7 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed (f : X ⟶ Y)
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS X' →
       IsAffineSpace B S hS Y') :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   obtain ⟨hYqc, hYsep, hYqs⟩ :=
     target_isQuasiCompact_and_isAbsolutelyQuasiSeparated B S hS f hX hY hsurj hclosed haff
   -- Stacks 08GB, part (4): a morphism from an affine space to a separated space is affine.
@@ -302,3 +304,4 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -165,7 +165,7 @@ The forward map is `Stacks.AlgebraicGeometry.ProjRepresentsF1.classifyingHom`; t
 `bijective_classifyingHom`, read fibre by fibre over the morphism to the base, which is legitimate
 because the classifying morphism lies over the class's own morphism to the base. -/
 public def quadrupleClassEquiv (hgen : IsGeneratedInDegreeOne A) {W : Scheme.{u}} (f : W ⟶ S) :
-    Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ)) ≃
+    _root_.Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ)) ≃
       {g : W ⟶ P.scheme // g ≫ P.toBase = f} :=
   Equiv.ofBijective
     (fun q => ⟨classifyingHom A P ⟨f, q⟩, classifyingHom_comp_toBase A P ⟨f, q⟩⟩)
@@ -186,14 +186,14 @@ public def quadrupleClassEquiv (hgen : IsGeneratedInDegreeOne A) {W : Scheme.{u}
 quadruple class. -/
 @[simp]
 public theorem quadrupleClassEquiv_apply (hgen : IsGeneratedInDegreeOne A) {W : Scheme.{u}}
-    (f : W ⟶ S) (q : Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ))) :
+    (f : W ⟶ S) (q : _root_.Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ))) :
     (quadrupleClassEquiv A P hgen f q).val = classifyingHom A P ⟨f, q⟩ :=
   rfl
 
 /-- **The relative universal property at degree one is natural in the test scheme.** -/
 public theorem quadrupleClassEquiv_naturality (hgen : IsGeneratedInDegreeOne A)
     {W W' : Scheme.{u}} (h : W' ⟶ W) (f : W ⟶ S)
-    (q : Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ))) :
+    (q : _root_.Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ))) :
     classifyingHom A P (Fd.pullback h (⟨f, q⟩ : Fd (situationAlgebra A) (1 : ℤ) W)) =
       h ≫ (quadrupleClassEquiv A P hgen f q).val :=
   classifyingHom_pullback A P h ⟨f, q⟩

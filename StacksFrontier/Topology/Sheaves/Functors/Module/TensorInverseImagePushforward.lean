@@ -49,7 +49,8 @@ is a sheaf of commutative rings here. Everything lives in a single universe `u`,
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite Stacks.Sheafify.ModuleStalkTensor
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace Opposite Stacks.Sheafify.ModuleStalkTensor
   Stacks.PresheafOfModules.Pullback InverseImageModules PullbackStalkTensor
 
 universe u
@@ -370,3 +371,4 @@ noncomputable def tensorFunctorIsoTensorPullbackModule :
   (adjunction f O).leftAdjointUniq (pullbackPushforwardAdjunction008Z f (ringSheaf O))
 
 end TensorInverseImagePushforward
+end Stacks

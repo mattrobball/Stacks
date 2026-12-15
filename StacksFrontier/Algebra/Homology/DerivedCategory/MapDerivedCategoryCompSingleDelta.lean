@@ -22,6 +22,7 @@ these identifications. This is `CategoryTheory.ShortComplex.ShortExact.mapShifte
 * `CategoryTheory.Functor.mapDerivedCategoryCompSingleIsoOfIso_singleδ`: the boundary morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -29,6 +30,7 @@ open CategoryTheory Category Limits
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -120,3 +122,4 @@ theorem mapDerivedCategoryCompSingleIsoOfIso_singleδ {S : ShortComplex C₁} (h
 end CategoryTheory.Functor
 
 end
+end Stacks

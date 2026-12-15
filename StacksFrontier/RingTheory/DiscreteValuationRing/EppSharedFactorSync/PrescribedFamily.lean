@@ -105,7 +105,7 @@ solvable. -/
 
 section PrescribedFamily
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- **A member of the prescribed family**: an extension of complete discrete valuation rings with
 *perfect* residue field downstairs, presented over a base field that maps into the one prescribed
@@ -154,7 +154,7 @@ structure EppMember (K₂ : Type u) [Field K₂] where
   [algebraKL : Algebra K L]
   [algebraKK₂ : Algebra K K₂]
   [algebraAK₂ : Algebra A K₂]
-  [isExtensionAB : IsExtension A B]
+  [isExtensionAB : IsDiscreteValuationRing.IsExtension A B]
   [isFractionRingAK : IsFractionRing A K]
   [isFractionRingBL : IsFractionRing B L]
   [towerABL : IsScalarTower A B L]
@@ -189,7 +189,7 @@ whole of the prescribed-extension discipline.  Packages exist unconditionally
 (`IsDiscreteValuationRing.canonicalBaseChange`), so this says nothing about existence and
 everything about ramification. -/
 def EppMember.Solves (d : EppMember K₂) : Prop :=
-  ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} d.A d.B d.K d.L K₂,
+  ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} d.A d.B d.K d.L K₂,
     D.IsWeakSolution
 
 /-- **One layer of the prescribed base change, at the package level.**
@@ -223,7 +223,7 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
   let : IsScalarTower d.A K₁ K₂ := IsScalarTower.of_algebraMap_eq fun a => by
     rw [IsScalarTower.algebraMap_apply d.A d.K K₂, IsScalarTower.algebraMap_apply d.A d.K K₁,
       ← IsScalarTower.algebraMap_apply d.K K₁ K₂]
-  let D₁ := canonicalBaseChange d.A d.B d.K d.L K₁
+  let D₁ := IsDiscreteValuationRing.canonicalBaseChange d.A d.B d.K d.L K₁
   let := D₁.commRingL₁
   let := D₁.algebraKL₁
   let := D₁.algebraLL₁
@@ -241,13 +241,13 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
   let := hfinE
   let R : Type u := integralClosure d.A K₁
   let S : Fin n → Type u := fun j => integralClosure d.B (E j)
-  obtain ⟨hR, hAR, hRfin, hRc, hRf⟩ := integralClosure_isCompleteDVR d.A d.K K₁
+  obtain ⟨hR, hAR, hRfin, hRc, hRf⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR d.A d.K K₁
   let := hR
   let := hAR
   let := hRfin
   let := hRc
   let := hRf
-  have hSall := fun j => integralClosure_isCompleteDVR d.B d.L (E j)
+  have hSall := fun j => IsDiscreteValuationRing.integralClosure_isCompleteDVR d.B d.L (E j)
   choose hS hBS hSfin hSc hSf using hSall
   let := hS
   let := hBS
@@ -255,7 +255,7 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
   let := hSc
   let := hSf
   let : ∀ j, Algebra R (S j) := fun j =>
-    (mapIntegralClosureOfTower d.A d.B K₁ (E j)).toRingHom.toAlgebra
+    (IsDiscreteValuationRing.mapIntegralClosureOfTower d.A d.B K₁ (E j)).toRingHom.toAlgebra
   let : ∀ j, Algebra R (E j) := fun j =>
     ((algebraMap K₁ (E j)).comp (algebraMap R K₁)).toAlgebra
   let : ∀ j, @IsScalarTower R K₁ (E j)
@@ -266,15 +266,15 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
       (inferInstance : Algebra R (S j)).toSMul (inferInstance : Algebra (S j) (E j)).toSMul
       (inferInstance : Algebra R (E j)).toSMul := fun j =>
     IsScalarTower.of_algebraMap_eq (R := R) (S := S j) (A := E j) fun r =>
-      (mapIntegralClosureOfTower_apply d.A d.B K₁ (E j) r).symm
+      (IsDiscreteValuationRing.mapIntegralClosureOfTower_apply d.A d.B K₁ (E j) r).symm
   let : Algebra R K₂ := ((algebraMap K₁ K₂).comp (algebraMap R K₁)).toAlgebra
   let : @IsScalarTower R K₁ K₂
       (inferInstance : Algebra R K₁).toSMul (inferInstance : Algebra K₁ K₂).toSMul
       (inferInstance : Algebra R K₂).toSMul :=
     IsScalarTower.of_algebraMap_eq' (R := R) (S := K₁) (A := K₂) rfl
-  let : ∀ j, IsExtension R (S j) := fun j =>
-    (integralClosure_factor_isExtension d.A d.B d.K d.L K₁ (E j)).choose_spec.choose_spec.1
-  let : PerfectField (IsLocalRing.ResidueField R) := perfectField_residueField_of_finite d.A R
+  let : ∀ j, IsDiscreteValuationRing.IsExtension R (S j) := fun j =>
+    (IsDiscreteValuationRing.integralClosure_factor_isExtension d.A d.B d.K d.L K₁ (E j)).choose_spec.choose_spec.1
+  let : PerfectField (IsLocalRing.ResidueField R) := IsDiscreteValuationRing.perfectField_residueField_of_finite d.A R
   let : ∀ j, Algebra d.K (E j) := fun j =>
     ((algebraMap K₁ (E j)).comp (algebraMap d.K K₁)).toAlgebra
   let : ∀ j, IsScalarTower d.K K₁ (E j) := fun _ => IsScalarTower.of_algebraMap_eq' rfl
@@ -283,14 +283,14 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
   -- Retyping through `have` is what makes the members' bundled instances usable: the packages
   -- `hsol` supplies are typed by the record's *projections*, which are only definitionally the
   -- instances instance search finds here, and `apply` does not see through that.
-  have hsol' : ∀ j, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R (S j) K₁ (E j) K₂,
+  have hsol' : ∀ j, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R (S j) K₁ (E j) K₂,
       D.IsWeakSolution := hsol
   choose D hD using hsol'
-  refine ⟨canonicalBaseChange d.A d.B d.K d.L K₂, ?_⟩
-  apply isWeakSolution_of_iterated_packages d.A d.B d.K d.L K₁ K₂ R
-    (canonicalBaseChange d.A d.B d.K d.L K₂) E S
-    ?_ ?_ ?_ D hD (reducedTensorFactorsEquiv d.K d.L K₁ D₁.L₁ E D₁.eL₁ e D₁.eL₁_right he)
-    (fun j x => reducedTensorFactorsEquiv_left d.K d.L K₁ D₁.L₁ E
+  refine ⟨IsDiscreteValuationRing.canonicalBaseChange d.A d.B d.K d.L K₂, ?_⟩
+  apply IsDiscreteValuationRing.isWeakSolution_of_iterated_packages d.A d.B d.K d.L K₁ K₂ R
+    (IsDiscreteValuationRing.canonicalBaseChange d.A d.B d.K d.L K₂) E S
+    ?_ ?_ ?_ D hD (IsDiscreteValuationRing.reducedTensorFactorsEquiv d.K d.L K₁ D₁.L₁ E D₁.eL₁ e D₁.eL₁_right he)
+    (fun j x => IsDiscreteValuationRing.reducedTensorFactorsEquiv_left d.K d.L K₁ D₁.L₁ E
       D₁.eL₁ e D₁.eL₁_right he D₁.eL₁_left x j)
   · intro a
     change algebraMap d.A K₂ a = algebraMap K₁ K₂ (algebraMap d.A K₁ a)
@@ -301,8 +301,8 @@ private theorem exists_factorMembers_of_layer (d : EppMember K₂)
   · intro j a
     apply Subtype.ext
     change algebraMap d.B (E j) (algebraMap d.A d.B a) =
-      ((mapIntegralClosureOfTower d.A d.B K₁ (E j)) (algebraMap d.A R a) : E j)
-    rw [mapIntegralClosureOfTower_apply]
+      ((IsDiscreteValuationRing.mapIntegralClosureOfTower d.A d.B K₁ (E j)) (algebraMap d.A R a) : E j)
+    rw [IsDiscreteValuationRing.mapIntegralClosureOfTower_apply]
     change algebraMap d.B (E j) (algebraMap d.A d.B a) =
       algebraMap K₁ (E j) (algebraMap d.A K₁ a)
     rw [← IsScalarTower.algebraMap_apply d.A d.B (E j),
@@ -319,7 +319,7 @@ private theorem exists_factorMembers (d : EppMember K₂) (h : 1 < d.deg) :
     ∃ (n : ℕ) (g : Fin n → EppMember K₂),
       (∀ j, (g j).deg < d.deg) ∧ ((∀ j, (g j).Solves) → d.Solves) := by
   obtain ⟨F, -, -, -, hdec, hgal, hsolv⟩ :=
-    exists_intermediateField_prime_finrank_of_isSolvable d.K K₂ h
+    IsDiscreteValuationRing.exists_intermediateField_prime_finrank_of_isSolvable d.K K₂ h
   let := hgal
   let := hsolv
   obtain ⟨n, g, hdeg, himp⟩ := exists_factorMembers_of_layer d F
@@ -415,7 +415,7 @@ the base, for every member at once. -/
 
 section TowerFamily
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- A DVR over a complete DVR, with finite fraction extension, is module-finite over it. -/
 private theorem module_finite_of_isAdicComplete_of_finite_fractionRing
@@ -427,9 +427,9 @@ private theorem module_finite_of_isAdicComplete_of_finite_fractionRing
     [IsFractionRing B L] [IsFractionRing C M] [IsDiscreteValuationRing.IsExtension B C]
     [Module.Finite L M] [IsAdicComplete (IsLocalRing.maximalIdeal B) B] :
     Module.Finite B C := by
-  let : IsIntegralClosure C B M := isIntegralClosure_of_isAdicComplete B C L M
+  let : IsIntegralClosure C B M := IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
   let : Module.Finite B (integralClosure B M) :=
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
   exact Module.Finite.equiv (IsIntegralClosure.equiv B (integralClosure B M) M C).toLinearEquiv
 
 /-- **At a member whose upper layer is trivial, the whole tower is weakly unramified.**
@@ -448,16 +448,16 @@ theorem isWeaklyUnramified_of_finrank_eq_one
     [Algebra A B] [Algebra B C] [Algebra A C]
     [Algebra B L] [Algebra C M] [Algebra L M] [Algebra B M]
     [IsScalarTower A B C] [IsScalarTower B C M] [IsScalarTower B L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing B L] [IsFractionRing C M]
     [Module.Finite L M] [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
-    (hweak : IsWeaklyUnramified A B) (h1 : Module.finrank L M = 1) :
-    IsWeaklyUnramified A C := by
+    (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B) (h1 : Module.finrank L M = 1) :
+    IsDiscreteValuationRing.IsWeaklyUnramified A C := by
   let : Module.Finite B C := module_finite_of_isAdicComplete_of_finite_fractionRing B C L M
-  refine isWeaklyUnramified_trans A B C hweak ?_
-  have hd := ramificationIdx_dvd_finrank_of_isLocalRing B C
+  refine IsDiscreteValuationRing.isWeaklyUnramified_trans A B C hweak ?_
+  have hd := IsDiscreteValuationRing.ramificationIdx_dvd_finrank_of_isLocalRing B C
   rw [← IsFractionRing.finrank_eq B L C M, h1] at hd
-  exact (isWeaklyUnramified_iff_ramificationIdx_eq_one B C).mpr (Nat.dvd_one.mp hd)
+  exact (IsDiscreteValuationRing.isWeaklyUnramified_iff_ramificationIdx_eq_one B C).mpr (Nat.dvd_one.mp hd)
 
 /-- **The base case of the layer recursion: a family whose upper layers are all trivial is solved
 by the base field itself.**
@@ -476,8 +476,8 @@ theorem familyTowerSolvable_one (p : ℕ) [Fact p.Prime] : FamilyTowerSolvable.{
   rename_i hweak _ _ _ hdegree
   refine ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
   intro i
-  refine ⟨canonicalBaseChange A (C i) K (M i) K, ?_⟩
-  refine isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K _ ?_
+  refine ⟨IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K, ?_⟩
+  refine IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K _ ?_
   exact isWeaklyUnramified_of_finrank_eq_one A (B i) (C i) K (L i) (M i) (hweak i)
     (le_antisymm (hdegree i) Module.finrank_pos)
 
@@ -517,13 +517,13 @@ abbrev FamilyPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] : Prop :=
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (_hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (_hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)]
     (_hepp : ∀ i, EppCondition A (B i) p)
     (_hterminal : ∀ i,
@@ -531,7 +531,7 @@ abbrev FamilyPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] : Prop :=
         IsGalois (L i) (M i) ∧ (Module.finrank (L i) (M i)).Prime),
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution
 
 /-- The one-member prime-degree obligation underlying `FamilyPrimeDegreeSolvable`.
@@ -553,20 +553,20 @@ abbrev PrimeDegreeSolvable (p : ℕ) [Fact p.Prime] : Prop :=
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing B L] [IsFractionRing C M] [IsFractionRing A K]
     [CharP (IsLocalRing.ResidueField A) p] [ExpChar (IsLocalRing.ResidueField B) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B],
-    IsWeaklyUnramified A B →
+    IsDiscreteValuationRing.IsWeaklyUnramified A B →
     ∀ [Module.Finite L M],
     EppCondition A B p →
     (IsPurelyInseparable L M ∧ Module.finrank L M = p ∨
       IsGalois L M ∧ (Module.finrank L M).Prime) →
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
         D.IsWeakSolution
 
 /-- The genuinely wild part of the one-member prime-degree obligation: a Galois layer whose
@@ -584,19 +584,19 @@ abbrev WildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] : Prop :=
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing B L] [IsFractionRing C M] [IsFractionRing A K]
     [CharP (IsLocalRing.ResidueField A) p] [ExpChar (IsLocalRing.ResidueField B) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B],
-    IsWeaklyUnramified A B →
+    IsDiscreteValuationRing.IsWeaklyUnramified A B →
     ∀ [Module.Finite L M] [IsGalois L M],
     EppCondition A B p →
     Module.finrank L M = p →
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
         D.IsWeakSolution
 
 /-- Purely inseparable layers and Galois layers of degree prime to the residue characteristic are
@@ -609,13 +609,13 @@ theorem primeDegreeSolvable_of_wildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime]
   rename_i hweak _ hepp hterminal
   rcases hterminal with ⟨hpure, hdegree⟩ | ⟨hgal, hdegreePrime⟩
   · let := hpure
-    exact exists_finite_extension_isWeakSolution_of_isPurelyInseparable
+    exact IsDiscreteValuationRing.exists_finite_extension_isWeakSolution_of_isPurelyInseparable
       A B C K L M p hdegree hweak
   · let := hgal
     by_cases hdegree : Module.finrank L M = p
     · exact hwild A B C K L M hweak hepp hdegree
     · let : Module.Finite B C := module_finite_of_isAdicComplete_of_finite_fractionRing B C L M
-      let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := isAdicComplete_of_finite B C
+      let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := IsDiscreteValuationRing.isAdicComplete_of_finite B C
       have htame : ringChar (IsLocalRing.ResidueField A) = 0 ∨
           Nat.Coprime (ringChar (IsLocalRing.ResidueField A))
               (IsDiscreteValuationRing.ramificationIndex A C) ∧
@@ -624,22 +624,22 @@ theorem primeDegreeSolvable_of_wildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime]
         refine Or.inr ⟨?_, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
         rw [ringChar.eq (IsLocalRing.ResidueField A) p]
         have hd : IsDiscreteValuationRing.ramificationIndex B C ∣ Module.finrank L M := by
-          rw [IsFractionRing.finrank_eq B L C M, ramificationIndex_eq_ramificationIdx B C]
-          exact ramificationIdx_dvd_finrank_of_isLocalRing B C
+          rw [IsFractionRing.finrank_eq B L C M, IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx B C]
+          exact IsDiscreteValuationRing.ramificationIdx_dvd_finrank_of_isLocalRing B C
         have he : IsDiscreteValuationRing.ramificationIndex A C =
             IsDiscreteValuationRing.ramificationIndex B C := by
           have h := Ideal.ramificationIdx_tower (R := A)
             (IsLocalRing.maximalIdeal B) (IsLocalRing.maximalIdeal C)
-          rw [← ramificationIndex_eq_ramificationIdx A C,
-            ← ramificationIndex_eq_ramificationIdx A B,
-            ← ramificationIndex_eq_ramificationIdx B C] at h
+          rw [← IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx A C,
+            ← IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx A B,
+            ← IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx B C] at h
           simpa only [show IsDiscreteValuationRing.ramificationIndex A B = 1 from hweak, one_mul]
             using h
         rw [he]
         exact ((Nat.coprime_primes (Fact.out : p.Prime) hdegreePrime).mpr
           (Ne.symm hdegree)).of_dvd_right hd
       obtain ⟨K₂, hK₂, hKK₂, hAK₂, htower, hfin, -, D, hD⟩ :=
-        exists_finite_extension_isWeakSolution_of_tame_or_charZero A C K M htame
+        IsDiscreteValuationRing.exists_finite_extension_isWeakSolution_of_tame_or_charZero A C K M htame
       exact ⟨K₂, hK₂, hKK₂, hAK₂, htower, hfin, D, hD⟩
 
 /-- A one-member prime-degree solver automatically gives the synchronized finite-family solver
@@ -657,7 +657,7 @@ theorem familyPrimeDegreeSolvable_of_primeDegreeSolvable (p : ℕ) [Fact p.Prime
   rename_i hweak _ hepp hterminal
   have hsol : ∀ i, ∃ (E : Type u) (_ : Field E) (_ : Algebra K E) (_ : Algebra A E)
       (_ : IsScalarTower A K E) (_ : Module.Finite K E),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
         A (C i) K (M i) E, D.IsWeakSolution := fun i =>
     hsingle A (B i) (C i) K (L i) (M i) (hweak i) (hepp i) (hterminal i)
   choose E hE hKE hAE htower hfin D hD using hsol
@@ -669,8 +669,8 @@ theorem familyPrimeDegreeSolvable_of_primeDegreeSolvable (p : ℕ) [Fact p.Prime
   let : ∀ i, Module.Finite (B i) (C i) := fun i =>
     module_finite_of_isAdicComplete_of_finite_fractionRing (B i) (C i) (L i) (M i)
   let : ∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (C i)) (C i) := fun i =>
-    isAdicComplete_of_finite (B i) (C i)
-  exact exists_finite_extension_forall_isWeakSolution_of_perfect_residueField
+    IsDiscreteValuationRing.isAdicComplete_of_finite (B i) (C i)
+  exact IsDiscreteValuationRing.exists_finite_extension_forall_isWeakSolution_of_perfect_residueField
     A K C M E D hD
 
 end TowerFamily

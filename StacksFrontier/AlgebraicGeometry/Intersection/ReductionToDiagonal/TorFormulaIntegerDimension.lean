@@ -48,7 +48,7 @@ is this bound.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -109,15 +109,15 @@ theorem eq_empty_of_topologicalKrullDim_add_le_of_lt {Y : Type*} [TopologicalSpa
 `torFormula_integerDimension` with the expected dimension `r + s - dX` named `n`, the form in
 which it is applied after a change of dimensions, e.g. after flat pullback. -/
 theorem torFormula_of_add_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
-    (F G : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (r s dX : ℕ) (n : ℤ)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
+    (F G : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
+    (hGc : Root.SheafOfModules.IsCoherent G) (r s dX : ℕ) (n : ℤ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (hrs : (r : ℤ) + s = dX + n)
     (hFr : topologicalKrullDim (SheafOfModules.supp F : Set X) ≤ (r : WithBot ℕ∞))
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set X) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set X) +
       (dX : WithBot ℕ∞) ≤ (r : WithBot ℕ∞) + (s : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     letI := hFc
     letI := hGc
     letI := isFiniteType_of_isCoherent F
@@ -129,7 +129,7 @@ theorem torFormula_of_add_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.
       fun _ hw => (relativeDimension_le_of_topologicalKrullDim_add_le k f
         ((SheafOfModules.isClosed_supp F).inter (SheafOfModules.isClosed_supp G)) hFG hw).trans
           (by omega)
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (coherentSheafCycle (fieldChowSituation k) f F (r : ℤ) hFr')
         (coherentSheafCycle (fieldChowSituation k) f G (s : ℤ) hGs') ∧
       torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
@@ -138,7 +138,7 @@ theorem torFormula_of_add_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.
         = intersectionProductCycle (fieldChowSituation k) f hX F G hFc hGc n
             (torSheafDeltaDimension_le_of_forall_mem_inter (fieldChowSituation k) f hX F G hFc
               hGc n hn) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have := hFc
   have := hGc
   have := isFiniteType_of_isCoherent F
@@ -178,15 +178,15 @@ as proper intersection is in Tag 0AZQ; both products are taken in the integer di
 `(r : ℤ) + s - dim X`. The left-hand side is the intersection product of Tag 0B08 and the \
 right-hand side the alternating sum of Tag 0AZR."]
 theorem torFormula_integerDimension (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
-    (F G : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (r s dX : ℕ)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
+    (F G : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
+    (hGc : Root.SheafOfModules.IsCoherent G) (r s dX : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hFr : topologicalKrullDim (SheafOfModules.supp F : Set X) ≤ (r : WithBot ℕ∞))
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set X) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set X) +
       (dX : WithBot ℕ∞) ≤ (r : WithBot ℕ∞) + (s : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     letI := hFc
     letI := hGc
     letI := isFiniteType_of_isCoherent F
@@ -197,7 +197,7 @@ theorem torFormula_integerDimension (k : Type u) [Field k] [IsAlgClosed k] {X : 
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ (r : ℤ) + s - dX :=
       fun _ hw => relativeDimension_le_of_topologicalKrullDim_add_le k f
         ((SheafOfModules.isClosed_supp F).inter (SheafOfModules.isClosed_supp G)) hFG hw
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (coherentSheafCycle (fieldChowSituation k) f F (r : ℤ) hFr')
         (coherentSheafCycle (fieldChowSituation k) f G (s : ℤ) hGs') ∧
       torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX ((r : ℤ) + s - dX)
@@ -213,14 +213,14 @@ theorem torFormula_integerDimension (k : Type u) [Field k] [IsAlgClosed k] {X : 
 both sides of the Tor formula are the zero cycle: there are no cycles of negative dimension on a
 scheme over a field. -/
 theorem torFormula_eq_zero_of_add_lt (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
-    (F G : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (r s dX : ℕ)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
+    (F G : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
+    (hGc : Root.SheafOfModules.IsCoherent G) (r s dX : ℕ)
     (hFr : topologicalKrullDim (SheafOfModules.supp F : Set X) ≤ (r : WithBot ℕ∞))
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set X) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set X) +
       (dX : WithBot ℕ∞) ≤ (r : WithBot ℕ∞) + (s : WithBot ℕ∞)) (hlt : r + s < dX) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     letI := hFc
     letI := hGc
     letI := isFiniteType_of_isCoherent F
@@ -238,7 +238,7 @@ theorem torFormula_eq_zero_of_add_lt (k : Type u) [Field k] [IsAlgClosed k] {X :
       intersectionProductCycle (fieldChowSituation k) f hX F G hFc hGc ((r : ℤ) + s - dX)
           (torSheafDeltaDimension_le_of_forall_mem_inter (fieldChowSituation k) f hX F G hFc
             hGc ((r : ℤ) + s - dX) hn) = 0 := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have := hFc
   have := hGc
   have := isFiniteType_of_isCoherent F

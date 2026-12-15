@@ -51,7 +51,7 @@ instance quasiSeparatedSpace_proj_polyGrading :
 /-- **`Hᵖ(ℙⁿ_A, 𝒪(e)) = 0` for `p > 0` and `e ≥ -n`** ([Stacks, Tag 01XT]). -/
 theorem isZero_rightDerived_twistingSheaf (e : ℤ) (he : -(n : ℤ) ≤ e) (p : ℕ) (hp : 0 < p) :
     IsZero (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading A n))
-      ⊤).rightDerived p).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e)) := by
+      ⊤).rightDerived p).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e)) := by
   have h : IsZero (twistCohomology A n e p) := by
     by_cases hpn : p = n ∧ e < 0
     · obtain ⟨rfl, he'⟩ := hpn
@@ -67,8 +67,8 @@ theorem isZero_rightDerived_twistingSheaf (e : ℤ) (he : -(n : ℤ) ≤ e) (p :
 /-- `Γ(ℙⁿ_A, 𝒪(e))` as an `A`-module through the structure morphism is `H⁰(ℙⁿ_A, 𝒪(e))` of
 [Stacks, Tag 01XT]. -/
 def globalSectionsOverTwistingSheafIso (e : ℤ) :
-    (globalSectionsOver (projToSpecCoeff A n)).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e) ≅
+    (AlgebraicGeometry.globalSectionsOver (projToSpecCoeff A n)).obj
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e) ≅
       twistCohomology A n e 0 :=
   (ModuleCat.restrictScalars.{u} (coeffScalar A n)).mapIso
     ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading A n))
@@ -77,11 +77,11 @@ def globalSectionsOverTwistingSheafIso (e : ℤ) :
 /-- **`RΓ(ℙⁿ_A, 𝒪(e)[0]) = Γ(ℙⁿ_A, 𝒪(e))[0]`** for `e ≥ -n`. -/
 @[ega "III 2.1.12" "(i), special case"]
 def derivedGlobalSectionsOverTwistingSheafIso (e : ℤ) (he : -(n : ℤ) ≤ e) :
-    (derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
+    (AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e)) ≅
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e)) ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (twistCohomology A n e 0) :=
-  derivedGlobalSectionsOverSingleIso (projToSpecCoeff A n) _
+  AlgebraicGeometry.derivedGlobalSectionsOverSingleIso (projToSpecCoeff A n) _
       (hqcF := Stacks.ProjectiveCohomology.isQuasicoherent_twistingSheaf A n e)
       (isZero_rightDerived_twistingSheaf A n e he) ≪≫
     (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).mapIso
@@ -90,9 +90,9 @@ def derivedGlobalSectionsOverTwistingSheafIso (e : ℤ) (he : -(n : ℤ) ≤ e) 
 /-- `RΓ(ℙⁿ_A, 𝒪(e)[0])` is concentrated in degrees `≤ 0` for `e ≥ -n`. -/
 @[ega "III 2.1.12" "(i), special case"]
 theorem isLE_derivedGlobalSectionsOver_twistingSheaf (e : ℤ) (he : -(n : ℤ) ≤ e) :
-    ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
+    ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e))).IsLE 0 :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e))).IsLE 0 :=
   DerivedCategory.TStructure.t.isLE_of_iso
     (derivedGlobalSectionsOverTwistingSheafIso A n e he).symm 0
 
@@ -100,9 +100,9 @@ theorem isLE_derivedGlobalSectionsOver_twistingSheaf (e : ℤ) (he : -(n : ℤ) 
 module in degree zero, the module of degree-`e` forms for `e ≥ 0` and zero for `e < 0`. -/
 theorem isPseudoCoherent_derivedGlobalSectionsOver_twistingSheaf (e : ℤ) (he : -(n : ℤ) ≤ e) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e))) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e))) := by
   refine StacksDraft.PseudoCoherence.IsPseudoCoherent.ofIso ?_
     (derivedGlobalSectionsOverTwistingSheafIso A n e he).symm
   rcases le_or_gt 0 e with h | h

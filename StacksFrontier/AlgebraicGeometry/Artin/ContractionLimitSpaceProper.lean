@@ -38,30 +38,32 @@ proper at a stage (Stacks 081F for schemes), and properness passes to the image 
 * [Stacks Project, Tag 081F](https://stacks.math.columbia.edu/tag/081F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Chow's lemma over an affine object of the site** (Stacks 089J): a separated algebraic space
 of finite type over an affine object `V` is the target of a proper surjection from a scheme of
 the site over `V` whose structure morphism is quasi-compact. -/
 theorem exists_chowSchemeCover_of_isAffine {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj V) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
     ∃ (X' : BigFppfOver B S hS) (ψ : X' ⟶ V) (p : yoneda.obj X' ⟶ X),
       IsProper B S hS p ∧ IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map ψ) := by
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ψ) := by
   let T := BigFppfOver.toScheme B S hS
   have := hV
   let A : CommRingCat.{u} := CommRingCat.of Γ(T.obj V, ⊤)
-  have hA : B.Contains (Spec A) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec A) :=
     contains_spec_of_isAffine B S hS (V := V) Γ(T.obj V, ⊤) (RingEquiv.refl _) Γ(T.obj V, ⊤)
   let e₀ : B.obj hA ≅ V.left := B.inclusion.preimageIso (T.obj V).isoSpec.symm
   let e : (Over.mk (e₀.hom ≫ V.hom) : BigFppfOver B S hS) ≅ V := Over.isoMk e₀ rfl
@@ -87,7 +89,7 @@ variable {X' W V : BigFppfOver B S hS} {Yk : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
   (φ : W ⟶ V)
 
 /-- The comparison `h_{X' ×_V W} ⟶ Y_k ×_V h_W` induced by `π : h_{X'} ⟶ Y_k` over `V`. -/
-noncomputable def chowBaseChangeMap : yoneda.obj (pullback ψ φ) ⟶ pullback pk (yoneda.map φ) :=
+noncomputable def chowBaseChangeMap : yoneda.obj (Limits.pullback ψ φ) ⟶ Limits.pullback pk (yoneda.map φ) :=
   pullback.lift (yoneda.map (pullback.fst ψ φ) ≫ π) (yoneda.map (pullback.snd ψ φ)) (by
     rw [Category.assoc, hπ, ← Functor.map_comp, pullback.condition, Functor.map_comp])
 
@@ -115,7 +117,7 @@ end BaseChange
 represented morphism is an algebraic space. -/
 private theorem isAlgebraicSpace_pullback_yoneda_map {Yk : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hYk : IsAlgebraicSpace B S hS Yk) {V W : BigFppfOver B S hS} (pk : Yk ⟶ yoneda.obj V)
-    (φ : W ⟶ V) : IsAlgebraicSpace B S hS (pullback pk (yoneda.map φ)) :=
+    (φ : W ⟶ V) : IsAlgebraicSpace B S hS (Limits.pullback pk (yoneda.map φ)) :=
   isAlgebraicSpace_pullback B S hS _ _ hYk (isAlgebraicSpace_yoneda B S hS _)
     (isAlgebraicSpace_yoneda B S hS _)
 
@@ -126,7 +128,7 @@ separated morphism of finite type from an algebraic space, and `p : Y ⟶ V` its
 theorem exists_stage_isProper_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     {k : I} {Yk : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hYk : IsAlgebraicSpace B S hS Yk)
     (pk : Yk ⟶ yoneda.obj (E.obj k)) (hsep : IsSeparated B S hS pk)
     (hft : IsFiniteType B S hS pk) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -138,10 +140,10 @@ theorem exists_stage_isProper_of_isLimit
   let D := E ⋙ T
   let c' := T.mapCone c
   have : EssentiallySmall.{u} I := essentiallySmallSelf.{u} I
-  have : ∀ i, IsAffine (D.obj i) := hE
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := hE
   have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) :=
-    fun f => isAffineHom_of_isAffine _
-  have : IsAffine (T.obj (E.obj k)) := hE k
+    fun f => AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffine (T.obj (E.obj k)) := hE k
   -- Chow's lemma over the affine stage
   obtain ⟨X', ψ, π, hπp, hπs, hπ, hψqc⟩ := exists_chowSchemeCover_of_isAffine (hE k) hYk pk hsep hft
   have hX' : IsAlgebraicSpace B S hS (yoneda.obj X') := isAlgebraicSpace_yoneda B S hS X'
@@ -149,7 +151,7 @@ theorem exists_stage_isProper_of_isLimit
   have hψsep : AlgebraicGeometry.IsSeparated (T.map ψ) := by
     rw [← isSeparated_yoneda_map_iff, ← hπ]
     exact isSeparated_comp B S hS π pk hπp.1 hsep
-  have hψlft : LocallyOfFiniteType (T.map ψ) := by
+  have hψlft : AlgebraicGeometry.LocallyOfFiniteType (T.map ψ) := by
     rw [← isLocallyOfFiniteType_yoneda_map_iff, ← hπ]
     exact (isFiniteType_comp B S hS hX' hYk hVk π pk hπp.2.1 hft).1
   -- the base change of a represented morphism along the cone is the pullback in the site
@@ -164,13 +166,13 @@ theorem exists_stage_isProper_of_isLimit
   let X₀ : Over (D.obj k) := Over.mk (T.map ψ)
   let Y₀ : Over (D.obj k) := Over.mk (𝟙 (D.obj k))
   let f₀ : X₀ ⟶ Y₀ := Over.homMk (T.map ψ) (Category.comp_id _)
-  have hf₀ : ∀ {Z : Scheme.{u}} (g : Z ⟶ D.obj k),
+  have hf₀ : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ D.obj k),
       ((Over.pullback g).map f₀).left ≫ pullback.snd (𝟙 (D.obj k)) g =
         pullback.snd (T.map ψ) g := fun g =>
     Over.w ((Over.pullback g).map f₀)
-  have hiso : ∀ {Z : Scheme.{u}} (g : Z ⟶ D.obj k), IsIso (pullback.snd (𝟙 (D.obj k)) g) :=
+  have hiso : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ D.obj k), IsIso (pullback.snd (𝟙 (D.obj k)) g) :=
     fun g => inferInstance
-  have hprop : ∀ {Z : Scheme.{u}} (g : Z ⟶ D.obj k),
+  have hprop : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ D.obj k),
       _root_.AlgebraicGeometry.IsProper ((Over.pullback g).map f₀).left ↔
         _root_.AlgebraicGeometry.IsProper (pullback.snd (T.map ψ) g) := by
     intro Z g
@@ -189,11 +191,11 @@ theorem exists_stage_isProper_of_isLimit
     exact isProper_comp B S hS hP hY (isAlgebraicSpace_yoneda B S hS _) _ _
       (isProper_of_isIso B S hS _) hp
   -- properness at a stage (Stacks 081F for schemes)
-  have : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace (T.map ψ)
-  have : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated (T.map ψ)
+  have : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T.map ψ)
+  have : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (T.map ψ)
   have : CompactSpace Y₀.left := inferInstanceAs (CompactSpace (D.obj k))
   have : QuasiSeparatedSpace Y₀.left := inferInstanceAs (QuasiSeparatedSpace (D.obj k))
-  have : LocallyOfFiniteType f₀.left := hψlft
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀.left := hψlft
   have := hlim
   obtain ⟨k', f, hk'⟩ := exists_isProper_baseChange_of_isLimit D c' k hc X₀ Y₀ f₀
   refine ⟨k', f, ?_⟩
@@ -221,8 +223,8 @@ proper algebraic space over a stage** (any `u`-small cofiltered index). -/
 theorem exists_stage_isProper_model
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (p : Y ⟶ yoneda.obj c.pt) (hp : IsProper B S hS p)
     (hqc : IsQuasiCompactSpace B S hS Y) (hlfp : IsLocallyOfFinitePresentation B S hS p) :
@@ -234,7 +236,7 @@ theorem exists_stage_isProper_model
   obtain ⟨k', f, hk'⟩ := exists_stage_isProper_of_isLimit hc hE hYk pk hsep hft hY p a hpb hp
   have hw : yoneda.map (c.π.app k') ≫ yoneda.map (E.map f) = yoneda.map (c.π.app k) := by
     rw [← Functor.map_comp, c.w]
-  let a' : Y ⟶ pullback pk (yoneda.map (E.map f)) :=
+  let a' : Y ⟶ Limits.pullback pk (yoneda.map (E.map f)) :=
     pullback.lift a (p ≫ yoneda.map (c.π.app k')) (by rw [Category.assoc, hw, hpb.w])
   refine ⟨k', _, isAlgebraicSpace_pullback_yoneda_map hYk pk (E.map f), _, a', ?_, hk'⟩
   have big : IsPullback p (a' ≫ pullback.fst pk (yoneda.map (E.map f)))
@@ -246,3 +248,4 @@ theorem exists_stage_isProper_model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

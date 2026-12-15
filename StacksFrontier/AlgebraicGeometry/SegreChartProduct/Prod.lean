@@ -69,7 +69,7 @@ universe u v
 
 section Generic
 
-variable (R : Type u) [CommRing R] (X Y : Type v) [GradedAlgebra (grading R X Y)]
+variable (R : Type u) [CommRing R] (X Y : Type v) [GradedAlgebra (RingTheory.SegreProduct.grading R X Y)]
   [GradedAlgebra (MvPolynomial.homogeneousSubmodule X R)]
   [GradedAlgebra (MvPolynomial.homogeneousSubmodule Y R)]
 
@@ -80,14 +80,14 @@ has the two glued Segre projections as its components, then the inverse image of
 public theorem preimage_pullbackOpens_of_lift {T : Scheme.{max u v}}
     (a : AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule X R) ⟶ T)
     (b : AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule Y R) ⟶ T)
-    (f : AlgebraicGeometry.Proj (grading R X Y) ⟶ pullback a b)
+    (f : AlgebraicGeometry.Proj (RingTheory.SegreProduct.grading R X Y) ⟶ pullback a b)
     (hfst : f ≫ pullback.fst a b = projLeftGlued R X Y)
     (hsnd : f ≫ pullback.snd a b = projRightGlued R X Y) (i : X) (j : Y) :
     f ⁻¹ᵁ ((pullback.fst a b ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
           (MvPolynomial.homogeneousSubmodule X R) (MvPolynomial.X i)) ⊓
         (pullback.snd a b ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
           (MvPolynomial.homogeneousSubmodule Y R) (MvPolynomial.X j))) =
-      AlgebraicGeometry.Proj.basicOpen (grading R X Y) (SegreCharts.genSub R X Y (i, j)) := by
+      AlgebraicGeometry.Proj.basicOpen (RingTheory.SegreProduct.grading R X Y) (SegreCharts.genSub R X Y (i, j)) := by
   rw [Scheme.Hom.preimage_inf, ← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, hfst,
     hsnd, preimage_inf_basicOpen_eq R X Y i j]
 
@@ -144,7 +144,7 @@ single standard chart `D₊(x_i y_j)` of the Segre product.  This is the cover-m
 `Stacks.AlgebraicGeometry.SegreChartProduct.segreChartTensorIso_symm_tmul`. -/
 public theorem segreProd_preimage_segreProdTargetOpen (p : Fin (n + 1) × Fin (m + 1)) :
     segreProd.{u} n m ⁻¹ᵁ segreProdTargetOpen.{u} n m p =
-      AlgebraicGeometry.Proj.basicOpen (grading (ULift.{u} ℤ) (Fin (n + 1)) (Fin (m + 1)))
+      AlgebraicGeometry.Proj.basicOpen (RingTheory.SegreProduct.grading (ULift.{u} ℤ) (Fin (n + 1)) (Fin (m + 1)))
         (SegreCharts.genSub (ULift.{u} ℤ) (Fin (n + 1)) (Fin (m + 1)) p) :=
   preimage_pullbackOpens_of_lift (ULift.{u} ℤ) (Fin (n + 1)) (Fin (m + 1)) _ _
     (segreProd.{u} n m) (segreProd_fst n m) (segreProd_snd n m) p.1 p.2

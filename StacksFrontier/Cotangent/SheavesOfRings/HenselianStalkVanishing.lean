@@ -85,26 +85,26 @@ namespace CategoryTheory.Sheaf
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The unique object of the one-point site `Stacks.Sheaves.RingedPoint.PointSite`. -/
-def pointSiteObj : PointSite.{v, u} := ULiftHom.objUp ⟨⟨PUnit.unit⟩⟩
+def _root_.Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u} := ULiftHom.objUp ⟨⟨PUnit.unit⟩⟩
 
 /-- The point of the one-point site with the trivial topology attached to its unique object
 (Mathlib's `CategoryTheory.GrothendieckTopology.pointBot`): its stalk functor is the evaluation
 at that object. -/
-abbrev pointSitePoint : (⊥ : GrothendieckTopology PointSite.{v, u}).Point.{max u v w} :=
-  GrothendieckTopology.pointBot (pointSiteObj)
+abbrev _root_.Stacks.CategoryTheory.Sheaf.pointSitePoint : (⊥ : GrothendieckTopology PointSite.{v, u}).Point.{max u v w} :=
+  GrothendieckTopology.pointBot (Stacks.CategoryTheory.Sheaf.pointSiteObj)
 
 /-- A point `Φ` of the site `(C, J)`, read as a morphism of topoi out of the topos of the
 one-point site: the point of the topos `Φ.pointOfTopos` (Stacks 00YA (1)) through
 `CategoryTheory.Sheaf.pointToposMorphism`. Its inverse image is the stalk functor of `Φ`. -/
 @[sga "4 IV 7.1" "more general"]
-abbrev sitePointToposMorphism (Φ : J.Point.{max u v w}) :=
-  pointToposMorphism.{u, v, w} J Φ.pointOfTopos
+abbrev _root_.Stacks.CategoryTheory.Sheaf.sitePointToposMorphism (Φ : J.Point.{max u v w}) :=
+  Stacks.CategoryTheory.Sheaf.pointToposMorphism.{u, v, w} J (Stacks.CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)
 
 /-- A set, read as a sheaf on the one-point site through `CategoryTheory.Sheaf.pointToposEquiv`,
 has the set itself as its sections over the unique object. -/
-def pointToposEquivInverseSectionsIso : (pointToposEquiv.{u, v, w}).inverse ⋙
+def _root_.Stacks.CategoryTheory.Sheaf.pointToposEquivInverseSectionsIso : (Stacks.CategoryTheory.Sheaf.pointToposEquiv.{u, v, w}).inverse ⋙
     sheafToPresheaf (⊥ : GrothendieckTopology PointSite.{v, u}) (Type (max u v w)) ⋙
-    (evaluation _ _).obj (op (pointSiteObj : PointSite.{v, u})) ≅ 𝟭 (Type (max u v w)) :=
+    (evaluation _ _).obj (op (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u})) ≅ 𝟭 (Type (max u v w)) :=
   Iso.refl _
 
 /-- The stalk functor of `Φ` on sheaves of sets is the inverse image along
@@ -112,15 +112,15 @@ def pointToposEquivInverseSectionsIso : (pointToposEquiv.{u, v, w}).inverse ⋙
 `CategoryTheory.Sheaf.pointSitePoint` of the one-point site. This is the hypothesis of
 module-level Stacks 05V1, `Stacks.Sheaves.StalkInverseImage.stalkNatIso`, for that morphism of
 topoi. -/
-def sitePointSheafFiberIso (Φ : J.Point.{max u v w}) :
+def _root_.Stacks.CategoryTheory.Sheaf.sitePointSheafFiberIso (Φ : J.Point.{max u v w}) :
     Φ.sheafFiber (A := Type (max u v w)) ≅
-      (sitePointToposMorphism J Φ).inverseImage ⋙
-        (pointSitePoint.{u, v, w}).sheafFiber (A := Type (max u v w)) :=
+      (Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImage ⋙
+        (Stacks.CategoryTheory.Sheaf.pointSitePoint.{u, v, w}).sheafFiber (A := Type (max u v w)) :=
   (Functor.rightUnitor _).symm ≪≫ Functor.isoWhiskerLeft (Φ.sheafFiber (A := Type (max u v w)))
-    (pointToposEquivInverseSectionsIso.{u, v, w}.symm ≪≫
-      Functor.isoWhiskerLeft ((pointToposEquiv.{u, v, w}).inverse ⋙
+    (Stacks.CategoryTheory.Sheaf.pointToposEquivInverseSectionsIso.{u, v, w}.symm ≪≫
+      Functor.isoWhiskerLeft ((Stacks.CategoryTheory.Sheaf.pointToposEquiv.{u, v, w}).inverse ⋙
       sheafToPresheaf (⊥ : GrothendieckTopology PointSite.{v, u}) (Type (max u v w)))
-      (GrothendieckTopology.pointBotPresheafFiberIso.{max u v w} (pointSiteObj : PointSite.{v, u})
+      (GrothendieckTopology.pointBotPresheafFiberIso.{max u v w} (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u})
         (Type (max u v w))).symm)
 
 end CategoryTheory.Sheaf
@@ -190,7 +190,7 @@ namespace CategoryTheory.GrothendieckTopology
 universe w₁ v₁ u₁ w₂ v₂
 
 /-- For the trivial topology, a morphism inverted by sheafification is an isomorphism. -/
-theorem isIso_of_W_bot {E : Type u₁} [Category.{v₁} E] {A : Type w₁} [Category.{w₂} A]
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isIso_of_W_bot {E : Type u₁} [Category.{v₁} E] {A : Type w₁} [Category.{w₂} A]
     {P Q : Eᵒᵖ ⥤ A} (g : P ⟶ Q) (hg : (⊥ : GrothendieckTopology E).W g) : IsIso g := by
   let g' : (⟨P, Presheaf.isSheaf_bot P⟩ : Sheaf (⊥ : GrothendieckTopology E) A) ⟶
       ⟨Q, Presheaf.isSheaf_bot Q⟩ := ⟨g⟩
@@ -209,17 +209,17 @@ on a category with the trivial topology, the canonical map `L_{B(U)/A(U)} ⟶ L_
 `CategoryTheory.Sheaf.sectionsCotangentComplexComparison` is an isomorphism of complexes of
 `B(U)`-modules: it is inverted by sheafification (the sheafification clause of Stacks 08SX), and
 for the trivial topology sheafification inverts only isomorphisms. -/
-theorem isIso_sectionsCotangentComplexComparison_bot (U : Eᵒᵖ) :
-    IsIso (sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E) f U) := by
-  have hc : ∀ j : ℤ, IsIso ((sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isIso_sectionsCotangentComplexComparison_bot (U : Eᵒᵖ) :
+    IsIso (Stacks.CategoryTheory.Sheaf.sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E) f U) := by
+  have hc : ∀ j : ℤ, IsIso ((Stacks.CategoryTheory.Sheaf.sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E)
       f U).f j) := by
     intro j
-    have h := GrothendieckTopology.isIso_of_W_bot _
-      (W_sectionwiseCotangentPresheafComplexComparison_f (⊥ : GrothendieckTopology E) f j)
-    have h' : IsIso (((sectionwiseCotangentPresheafComplexComparison
+    have h := Stacks.CategoryTheory.GrothendieckTopology.isIso_of_W_bot _
+      (Stacks.CategoryTheory.Sheaf.W_sectionwiseCotangentPresheafComplexComparison_f (⊥ : GrothendieckTopology E) f j)
+    have h' : IsIso (((Stacks.CategoryTheory.Sheaf.sectionwiseCotangentPresheafComplexComparison
         (⊥ : GrothendieckTopology E) f).f j).app U) := inferInstance
     have h'' : IsIso ((forget₂ (ModuleCat _) AddCommGrpCat.{max u v w}).map
-        ((sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E) f U).f j)) := h'
+        ((Stacks.CategoryTheory.Sheaf.sectionsCotangentComplexComparison (⊥ : GrothendieckTopology E) f U).f j)) := h'
     exact isIso_of_reflects_iso _ (forget₂ (ModuleCat _) AddCommGrpCat.{max u v w})
   exact HomologicalComplex.Hom.isIso_of_components _
 
@@ -262,11 +262,11 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The ring-level cotangent complex `L_{B(pt)/A(pt)}` of the ring map of sections at the unique
 object of the one-point site of the inverse images, along the point `Φ`, of `g : R₀ ⟶ R`. -/
-abbrev pointCotangentComplex :=
-  CommAlgCat.cotangentComplex.{max u v w, max u v w}
-    (((sitePointToposMorphism J Φ).inverseImageRing.obj R₀).obj.obj (op pointSiteObj))
-    (sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
-      ((sitePointToposMorphism J Φ).inverseImageRing.map g) (op pointSiteObj))
+abbrev _root_.Stacks.CategoryTheory.Sheaf.pointCotangentComplex :=
+  Stacks.CommAlgCat.cotangentComplex.{max u v w, max u v w}
+    (((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.obj R₀).obj.obj (op Stacks.CategoryTheory.Sheaf.pointSiteObj))
+    (Stacks.CategoryTheory.Sheaf.sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
+      ((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g) (op Stacks.CategoryTheory.Sheaf.pointSiteObj))
 
 /-- **The stalk of the cotangent complex at a point is the ring-level cotangent complex of the
 stalk rings.** For a point `Φ` of the site, the stalk at `Φ` of `L_{R/R₀}` is, up to restriction
@@ -276,49 +276,49 @@ Stacks 05V1 (`Stacks.Sheaves.StalkInverseImage.stalkNatIso`), Stacks 08T0
 (`CategoryTheory.Sheaf.stalkCotangentComplexIso`), the stalk at the point of the one-point site
 (`Stacks.sheafModuleFiberPointBotIso`) and Stacks 08SX for the trivial topology
 (`CategoryTheory.Sheaf.isIso_sectionsCotangentComplexComparison_bot`). -/
-def stalkCotangentComplexRingIso :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+def _root_.Stacks.CategoryTheory.Sheaf.stalkCotangentComplexRingIso :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ((Stacks.sheafModuleFiber Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
-        R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj (cotangentComplex.{u, v, w} J g) ≅
-      ((ModuleCat.restrictScalars (stalkRingEquiv (sitePointToposMorphism J Φ)
-          (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R) pointSitePoint Φ
-          (sitePointSheafFiberIso J Φ)).toRingHom).mapHomologicalComplex
+        R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g) ≅
+      ((ModuleCat.restrictScalars (stalkRingEquiv (Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ)
+          (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R) Stacks.CategoryTheory.Sheaf.pointSitePoint Φ
+          (Stacks.CategoryTheory.Sheaf.sitePointSheafFiberIso J Φ)).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (((ModuleCat.restrictScalars (Stacks.pointBotRingFiberIso (pointSiteObj : PointSite.{v, u})
-          (inverseImageRingSheaf (sitePointToposMorphism J Φ)
+        (((ModuleCat.restrictScalars (Stacks.pointBotRingFiberIso (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u})
+          (inverseImageRingSheaf (Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ)
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R)).obj).hom.hom
-          ).mapHomologicalComplex (ComplexShape.up ℤ)).obj (pointCotangentComplex J g Φ)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} (⊥ : GrothendieckTopology PointSite.{v, u})
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w}
+          ).mapHomologicalComplex (ComplexShape.up ℤ)).obj (Stacks.CategoryTheory.Sheaf.pointCotangentComplex J g Φ)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} (⊥ : GrothendieckTopology PointSite.{v, u})
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w}
     (⊥ : GrothendieckTopology PointSite.{v, u})
-  let q := sitePointToposMorphism J Φ
+  let q := Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ
   let O := Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R
-  let σ := (stalkRingEquiv q O pointSitePoint Φ (sitePointSheafFiberIso J Φ)).toRingHom
+  let σ := (stalkRingEquiv q O Stacks.CategoryTheory.Sheaf.pointSitePoint Φ (Stacks.CategoryTheory.Sheaf.sitePointSheafFiberIso J Φ)).toRingHom
   let Rσ := (ModuleCat.restrictScalars σ).mapHomologicalComplex (ComplexShape.up ℤ)
-  have := isIso_sectionsCotangentComplexComparison_bot.{u, v, w} (q.inverseImageRing.map g)
-    (op pointSiteObj)
+  have := Stacks.CategoryTheory.Sheaf.isIso_sectionsCotangentComplexComparison_bot.{u, v, w} (q.inverseImageRing.map g)
+    (op Stacks.CategoryTheory.Sheaf.pointSiteObj)
   -- `PreservesZeroMorphisms` through the terminal object, by name: the initial-object instance,
   -- which Mathlib's `to_dual` now tries first, exhausts the instance-search budget here
   have := Functor.preservesZeroMorphisms_of_preserves_terminal_object
-    (F := Stacks.sheafModuleFiber pointSitePoint (inverseImageRingSheaf q O))
-  (NatIso.mapHomologicalComplex (stalkNatIso q O pointSitePoint Φ (sitePointSheafFiberIso J Φ))
-      (ComplexShape.up ℤ)).app (cotangentComplex.{u, v, w} J g) ≪≫
-    Rσ.mapIso (((Stacks.sheafModuleFiber pointSitePoint
+    (F := Stacks.sheafModuleFiber Stacks.CategoryTheory.Sheaf.pointSitePoint (inverseImageRingSheaf q O))
+  (NatIso.mapHomologicalComplex (stalkNatIso q O Stacks.CategoryTheory.Sheaf.pointSitePoint Φ (Stacks.CategoryTheory.Sheaf.sitePointSheafFiberIso J Φ))
+      (ComplexShape.up ℤ)).app (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g) ≪≫
+    Rσ.mapIso (((Stacks.sheafModuleFiber Stacks.CategoryTheory.Sheaf.pointSitePoint
       (inverseImageRingSheaf q O)).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
-        (stalkCotangentComplexIso.{u, v, w} J Φ.pointOfTopos g)) ≪≫
+        (Stacks.CategoryTheory.Sheaf.stalkCotangentComplexIso.{u, v, w} J (Stacks.CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ) g)) ≪≫
     Rσ.mapIso ((NatIso.mapHomologicalComplex (Stacks.sheafModuleFiberPointBotIso
-      (pointSiteObj : PointSite.{v, u}) (inverseImageRingSheaf q O)) (ComplexShape.up ℤ)).symm.app
-        (cotangentComplex.{u, v, w} (⊥ : GrothendieckTopology PointSite.{v, u})
+      (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u}) (inverseImageRingSheaf q O)) (ComplexShape.up ℤ)).symm.app
+        (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} (⊥ : GrothendieckTopology PointSite.{v, u})
           (q.inverseImageRing.map g))) ≪≫
     Rσ.mapIso (((ModuleCat.restrictScalars (Stacks.pointBotRingFiberIso
-      (pointSiteObj : PointSite.{v, u}) (inverseImageRingSheaf q O).obj).hom.hom
+      (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u}) (inverseImageRingSheaf q O).obj).hom.hom
         ).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
-          (asIso (sectionsCotangentComplexComparison
+          (asIso (Stacks.CategoryTheory.Sheaf.sectionsCotangentComplexComparison
           (⊥ : GrothendieckTopology PointSite.{v, u}) (q.inverseImageRing.map g)
-            (op pointSiteObj))).symm)
+            (op Stacks.CategoryTheory.Sheaf.pointSiteObj))).symm)
 
 end CategoryTheory.Sheaf
 
@@ -330,14 +330,14 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (Φ : J.Poin
 
 /-- The ring of sections, over the unique object of the one-point site, of the inverse image of a
 sheaf of commutative rings along a point `Φ`. -/
-abbrev pointRing (X : Sheaf J CommRingCat.{max u v w}) : CommRingCat.{max u v w} :=
-  ((sitePointToposMorphism J Φ).inverseImageRing.obj X).obj.obj (op pointSiteObj)
+abbrev _root_.Stacks.CategoryTheory.Sheaf.pointRing (X : Sheaf J CommRingCat.{max u v w}) : CommRingCat.{max u v w} :=
+  ((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.obj X).obj.obj (op Stacks.CategoryTheory.Sheaf.pointSiteObj)
 
 /-- The ring of sections at the point of the inverse image of a sheaf of rings `X` along `Φ` is the
 `RingCat`-valued stalk of `X` at `Φ`: the transported ring structure on the stalk of the
 underlying sheaf of sets is the one of the stalk (`Stacks.Sheaves.StalkTransport`). -/
-def pointRingEquiv (X : Sheaf J CommRingCat.{max u v w}) :
-    pointRing J Φ X ≃+* (Φ.presheafFiber (A := RingCat.{max u v w})).obj
+def _root_.Stacks.CategoryTheory.Sheaf.pointRingEquiv (X : Sheaf J CommRingCat.{max u v w}) :
+    Stacks.CategoryTheory.Sheaf.pointRing J Φ X ≃+* (Φ.presheafFiber (A := RingCat.{max u v w})).obj
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} X).obj where
   toFun := ringStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} X)
   invFun := (Equiv.ofBijective _ (bijective_ringStalkComparison Φ
@@ -351,21 +351,21 @@ def pointRingEquiv (X : Sheaf J CommRingCat.{max u v w}) :
 
 /-- The ring of sections at the point of the inverse image of `X` along `Φ` is the
 `CommRingCat`-valued stalk of `X` at `Φ`. -/
-def pointRingEquivStalk (X : Sheaf J CommRingCat.{max u v w}) :
-    pointRing J Φ X ≃+* (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj X.obj :=
-  (pointRingEquiv J Φ X).trans (Stacks.commRingSheafFiberIso Φ X).ringCatIsoToRingEquiv
+def _root_.Stacks.CategoryTheory.Sheaf.pointRingEquivStalk (X : Sheaf J CommRingCat.{max u v w}) :
+    Stacks.CategoryTheory.Sheaf.pointRing J Φ X ≃+* (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj X.obj :=
+  (Stacks.CategoryTheory.Sheaf.pointRingEquiv J Φ X).trans (Stacks.commRingSheafFiberIso Φ X).ringCatIsoToRingEquiv
 
 variable {J} {R₀ R : Sheaf J CommRingCat.{max u v w}} (g : R₀ ⟶ R)
 
 /-- `CategoryTheory.Sheaf.pointRingEquivStalk` is natural: it intertwines the map of sections
 induced by `g` with the map of stalks induced by `g`. -/
-theorem pointRingEquivStalk_naturality (x : pointRing J Φ R₀) :
-    pointRingEquivStalk J Φ R (((sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app
-        (op pointSiteObj) x) =
+theorem _root_.Stacks.CategoryTheory.Sheaf.pointRingEquivStalk_naturality (x : Stacks.CategoryTheory.Sheaf.pointRing J Φ R₀) :
+    Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R (((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app
+        (op Stacks.CategoryTheory.Sheaf.pointSiteObj) x) =
       (Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom
-        (pointRingEquivStalk J Φ R₀ x) := by
-  have h0 := congrArg (fun f => f.hom.app (op (pointSiteObj : PointSite.{v, u})))
-    (MorphismOfTopoi.inverseImageRing_map_forget (sitePointToposMorphism J Φ) g)
+        (Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R₀ x) := by
+  have h0 := congrArg (fun f => f.hom.app (op (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u})))
+    (Stacks.MorphismOfTopoi.inverseImageRing_map_forget (Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ) g)
   have h1 := congrFun (congrArg (fun f => f.hom) (h0)) x
   have h2 := congrFun (congrArg (fun f => f.hom) (((Φ.presheafFiberCompIso
     (forget RingCat.{max u v w})).hom.naturality (Functor.whiskerRight g.hom
@@ -373,7 +373,7 @@ theorem pointRingEquivStalk_naturality (x : pointRing J Φ R₀) :
   have h3 := ConcreteCategory.congr_hom (((Φ.presheafFiberCompIso
     (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})).hom.naturality g.hom))
   have h4 : ringStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R)
-      ((((sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app (op pointSiteObj)) x) =
+      ((((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app (op Stacks.CategoryTheory.Sheaf.pointSiteObj)) x) =
       (Φ.presheafFiber (A := RingCat.{max u v w})).map
         (Functor.whiskerRight g.hom (forget₂ CommRingCat RingCat))
         (ringStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R₀) x) :=
@@ -386,10 +386,10 @@ theorem pointRingEquivStalk_naturality (x : pointRing J Φ R₀) :
 with the stalk map of `g`, with a local ring `A₀` and an `A₀`-algebra `A` which is a
 henselization of `A₀` with residue field some extension `L` of the residue field of `A₀`
 (`IsLocalRing.IsHenselization`, Stacks 04GQ); a strict henselization is the case `L = κ^sep`. -/
-def IsHenselizationAt (g : R₀ ⟶ R) (Φ : J.Point.{max u v w}) : Prop :=
+def _root_.Stacks.CategoryTheory.Sheaf.IsHenselizationAt (g : R₀ ⟶ R) (Φ : J.Point.{max u v w}) : Prop :=
   ∃ (A₀ A : Type (max u v w)) (_ : CommRing A₀) (_ : CommRing A) (_ : IsLocalRing A₀)
     (_ : IsLocalRing A) (_ : Algebra A₀ A) (L : Type (max u v w)) (_ : Field L)
-    (_ : Algebra (IsLocalRing.ResidueField A₀) L) (_ : IsLocalRing.IsHenselization A₀ L A)
+    (_ : Algebra (IsLocalRing.ResidueField A₀) L) (_ : Stacks.IsLocalRing.IsHenselization A₀ L A)
     (e₀ : (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj ≃+* A₀)
     (e : (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R.obj ≃+* A),
     ∀ x, e ((Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom x) =
@@ -399,20 +399,20 @@ def IsHenselizationAt (g : R₀ ⟶ R) (Φ : J.Point.{max u v w}) : Prop :=
 `(R₀)_Φ` and `R_Φ` are identified, compatibly with the stalk map of `g`, with a ring `A₀` and an
 `A₀`-algebra `A` whose cotangent complex `L_{A/A₀}` is acyclic. A henselization of a local ring,
 `CategoryTheory.Sheaf.IsHenselizationAt`, is an instance, by items (7) and (8) of Stacks 08R2. -/
-def IsCotangentAcyclicAt (g : R₀ ⟶ R) (Φ : J.Point.{max u v w}) : Prop :=
+def _root_.Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt (g : R₀ ⟶ R) (Φ : J.Point.{max u v w}) : Prop :=
   ∃ (A₀ A : Type (max u v w)) (_ : CommRing A₀) (_ : CommRing A) (_ : Algebra A₀ A)
     (e₀ : (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj ≃+* A₀)
     (e : (Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R.obj ≃+* A),
     (∀ x, e ((Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom x) =
       algebraMap A₀ A (e₀ x)) ∧
-    (CommAlgCat.cotangentComplex.{max u v w, max u v w} A₀ (CommAlgCat.of A₀ A)).Acyclic
+    (Stacks.CommAlgCat.cotangentComplex.{max u v w, max u v w} A₀ (CommAlgCat.of A₀ A)).Acyclic
 
 /-- The hypothesis `IsCotangentAcyclicAt` is invariant under precomposing the homomorphism with an
 isomorphism of sheaves of rings: the model of the stalk map is transported along the stalk of the
 isomorphism. -/
-theorem IsCotangentAcyclicAt.iso_hom_comp {R₁ : Sheaf J CommRingCat.{max u v w}} (i : R₁ ≅ R₀)
-    {g : R₀ ⟶ R} {Φ : J.Point.{max u v w}} (h : IsCotangentAcyclicAt g Φ) :
-    IsCotangentAcyclicAt (i.hom ≫ g) Φ := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt.iso_hom_comp {R₁ : Sheaf J CommRingCat.{max u v w}} (i : R₁ ≅ R₀)
+    {g : R₀ ⟶ R} {Φ : J.Point.{max u v w}} (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt (i.hom ≫ g) Φ := by
   obtain ⟨A₀, A, _, _, _, e₀, e, he, hac⟩ := h
   refine ⟨A₀, A, inferInstance, inferInstance, inferInstance,
     ((Φ.presheafFiber (A := CommRingCat.{max u v w})).mapIso
@@ -428,175 +428,175 @@ theorem IsCotangentAcyclicAt.iso_hom_comp {R₁ : Sheaf J CommRingCat.{max u v w
 attribute [local instance] HasDerivedCategory.standard in
 /-- A henselization at `Φ` has acyclic ring-level cotangent complex at `Φ`: items (7) and (8) of
 Stacks 08R2. -/
-theorem IsHenselizationAt.isCotangentAcyclicAt {g : R₀ ⟶ R} {Φ : J.Point.{max u v w}}
-    (h : IsHenselizationAt g Φ) : IsCotangentAcyclicAt g Φ := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.IsHenselizationAt.isCotangentAcyclicAt {g : R₀ ⟶ R} {Φ : J.Point.{max u v w}}
+    (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ := by
   obtain ⟨A₀, A, _, _, _, _, _, L, _, _, _, e₀, e, he⟩ := h
   exact ⟨A₀, A, inferInstance, inferInstance, inferInstance, e₀, e, he, fun n =>
-    CochainComplex.exactAt_of_isZero_Q _ n
-      (IsLocalRing.IsHenselization.isZero_cotangentComplexDerived_unconditional (R := A₀)
+    Stacks.CochainComplex.exactAt_of_isZero_Q _ n
+      (Stacks.IsLocalRing.IsHenselization.isZero_cotangentComplexDerived_unconditional (R := A₀)
         (Rh := A) L)⟩
 
 attribute [local instance] HasDerivedCategory.standard in
 /-- At a point where the ring-level cotangent complex of the stalk map is acyclic, the ring-level
 cotangent complex of the sections at the point vanishes, moved along the commutative square of
 ring isomorphisms `CategoryTheory.Sheaf.pointRingEquivStalk`. -/
-theorem isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt
-    (h : IsCotangentAcyclicAt g Φ) :
-    IsZero (CommAlgCat.cotangentComplexDerived.{max u v w, max u v w} (pointRing J Φ R₀)
-      (sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
-        ((sitePointToposMorphism J Φ).inverseImageRing.map g) (op pointSiteObj))) := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt
+    (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    IsZero (Stacks.CommAlgCat.cotangentComplexDerived.{max u v w, max u v w} (Stacks.CategoryTheory.Sheaf.pointRing J Φ R₀)
+      (Stacks.CategoryTheory.Sheaf.sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
+        ((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g) (op Stacks.CategoryTheory.Sheaf.pointSiteObj))) := by
   obtain ⟨A₀, A, _, _, _, e₀, e, he, hac⟩ := h
   have h0 := Stacks.Injectives.isZero_Q_obj_of_acyclic _ hac
-  refine CommAlgCat.isZero_cotangentComplexDerived_of_bijective_square
-    ⟨((pointRingEquivStalk J Φ R₀).symm.toRingHom).comp e₀.symm.toRingHom,
-      ((pointRingEquivStalk J Φ R).symm.toRingHom).comp e.symm.toRingHom, fun a => ?_⟩
-    ((pointRingEquivStalk J Φ R₀).symm.bijective.comp e₀.symm.bijective)
-    ((pointRingEquivStalk J Φ R).symm.bijective.comp e.symm.bijective) h0
-  apply (pointRingEquivStalk J Φ R).injective
+  refine Stacks.CommAlgCat.isZero_cotangentComplexDerived_of_bijective_square
+    ⟨((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R₀).symm.toRingHom).comp e₀.symm.toRingHom,
+      ((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R).symm.toRingHom).comp e.symm.toRingHom, fun a => ?_⟩
+    ((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R₀).symm.bijective.comp e₀.symm.bijective)
+    ((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R).symm.bijective.comp e.symm.bijective) h0
+  apply (Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R).injective
   have ha : e.symm (algebraMap A₀ A a) =
       (Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom (e₀.symm a) := by
     have := he (e₀.symm a)
     rw [RingEquiv.apply_symm_apply] at this
     rw [← this, RingEquiv.symm_apply_apply]
-  change (pointRingEquivStalk J Φ R)
-      ((pointRingEquivStalk J Φ R).symm (e.symm (algebraMap A₀ A a))) =
-    (pointRingEquivStalk J Φ R) ((((sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app
-      (op pointSiteObj)) ((pointRingEquivStalk J Φ R₀).symm (e₀.symm a)))
-  rw [RingEquiv.apply_symm_apply, pointRingEquivStalk_naturality, RingEquiv.apply_symm_apply, ha]
+  change (Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R)
+      ((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R).symm (e.symm (algebraMap A₀ A a))) =
+    (Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R) ((((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g).hom.app
+      (op Stacks.CategoryTheory.Sheaf.pointSiteObj)) ((Stacks.CategoryTheory.Sheaf.pointRingEquivStalk J Φ R₀).symm (e₀.symm a)))
+  rw [RingEquiv.apply_symm_apply, Stacks.CategoryTheory.Sheaf.pointRingEquivStalk_naturality, RingEquiv.apply_symm_apply, ha]
 
 attribute [local instance] HasDerivedCategory.standard in
 /-- At a point where the stalk map is a henselization, the ring-level cotangent complex of the
 sections at the point vanishes: items (7) and (8) of Stacks 08R2, moved along the commutative
 square of ring isomorphisms `CategoryTheory.Sheaf.pointRingEquivStalk`. -/
-theorem isZero_pointCotangentComplexDerived (h : IsHenselizationAt g Φ) :
-    IsZero (CommAlgCat.cotangentComplexDerived.{max u v w, max u v w} (pointRing J Φ R₀)
-      (sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
-        ((sitePointToposMorphism J Φ).inverseImageRing.map g) (op pointSiteObj))) :=
-  isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_pointCotangentComplexDerived (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    IsZero (Stacks.CommAlgCat.cotangentComplexDerived.{max u v w, max u v w} (Stacks.CategoryTheory.Sheaf.pointRing J Φ R₀)
+      (Stacks.CategoryTheory.Sheaf.sectionsAlgebra (⊥ : GrothendieckTopology PointSite.{v, u})
+        ((Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ).inverseImageRing.map g) (op Stacks.CategoryTheory.Sheaf.pointSiteObj))) :=
+  Stacks.CategoryTheory.Sheaf.isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
 
 /-- The ring-level cotangent complex of the sections at a point where the stalk map has acyclic
 ring-level cotangent complex is acyclic. -/
-theorem acyclic_pointCotangentComplex_of_isCotangentAcyclicAt (h : IsCotangentAcyclicAt g Φ) :
-    (pointCotangentComplex J g Φ).Acyclic := fun n =>
-  CochainComplex.exactAt_of_isZero_Q _ n
-    (isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt Φ g h)
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_pointCotangentComplex_of_isCotangentAcyclicAt (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    (Stacks.CategoryTheory.Sheaf.pointCotangentComplex J g Φ).Acyclic := fun n =>
+  Stacks.CochainComplex.exactAt_of_isZero_Q _ n
+    (Stacks.CategoryTheory.Sheaf.isZero_pointCotangentComplexDerived_of_isCotangentAcyclicAt Φ g h)
 
 /-- The ring-level cotangent complex of the sections at a point where the stalk map is a
 henselization is acyclic. -/
-theorem acyclic_pointCotangentComplex (h : IsHenselizationAt g Φ) :
-    (pointCotangentComplex J g Φ).Acyclic :=
-  acyclic_pointCotangentComplex_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_pointCotangentComplex (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    (Stacks.CategoryTheory.Sheaf.pointCotangentComplex J g Φ).Acyclic :=
+  Stacks.CategoryTheory.Sheaf.acyclic_pointCotangentComplex_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
 
 /-- At a point where the stalk map has acyclic ring-level cotangent complex, the stalk complex of
 `L_{R/R₀}` (over the `RingCat`-valued stalk ring) is acyclic. -/
-theorem acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt
-    (h : IsCotangentAcyclicAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt
+    (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiber Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
         R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (cotangentComplex.{u, v, w} J g)).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+          (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   fun n =>
-  ((restrictScalars_acyclic _ _ (restrictScalars_acyclic _ _
-    (acyclic_pointCotangentComplex_of_isCotangentAcyclicAt Φ g h))) n).of_iso
-      (stalkCotangentComplexRingIso J g Φ).symm
+  ((Stacks.restrictScalars_acyclic _ _ (Stacks.restrictScalars_acyclic _ _
+    (Stacks.CategoryTheory.Sheaf.acyclic_pointCotangentComplex_of_isCotangentAcyclicAt Φ g h))) n).of_iso
+      (Stacks.CategoryTheory.Sheaf.stalkCotangentComplexRingIso J g Φ).symm
 
 /-- At a point where the stalk map is a henselization, the stalk complex of `L_{R/R₀}` (over the
 `RingCat`-valued stalk ring) is acyclic. -/
-theorem acyclic_sheafModuleFiber_cotangentComplex (h : IsHenselizationAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiber_cotangentComplex (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiber Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
         R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (cotangentComplex.{u, v, w} J g)).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
+          (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt Φ g h.isCotangentAcyclicAt
 
 /-- Every term of the stalk complex of `L_{R/R₀}` at a point is a projective module over the stalk
 ring: it is, up to restriction of scalars along ring isomorphisms, a term of a ring-level
 cotangent complex. -/
-theorem projective_sheafModuleFiber_cotangentComplex_X (j : ℤ) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.projective_sheafModuleFiber_cotangentComplex_X (j : ℤ) :
     Projective ((Stacks.sheafModuleFiber Φ (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
-        R)).obj ((cotangentComplex.{u, v, w} J g).X j)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+        R)).obj ((Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g).X j)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   Projective.of_iso ((HomologicalComplex.eval _ _ j).mapIso
-      (stalkCotangentComplexRingIso J g Φ)).symm
+      (Stacks.CategoryTheory.Sheaf.stalkCotangentComplexRingIso J g Φ)).symm
     (Stacks.projective_restrictScalars_of_ringEquiv _
       (Stacks.projective_restrictScalars_of_ringEquiv
-      (Stacks.pointBotRingFiberIso (pointSiteObj : PointSite.{v, u})
-        (inverseImageRingSheaf (sitePointToposMorphism J Φ)
+      (Stacks.pointBotRingFiberIso (Stacks.CategoryTheory.Sheaf.pointSiteObj : PointSite.{v, u})
+        (inverseImageRingSheaf (Stacks.CategoryTheory.Sheaf.sitePointToposMorphism J Φ)
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R)).obj).ringCatIsoToRingEquiv
-      (CommAlgCat.projective_cotangentComplex_X _ _ j)))
+      (Stacks.CommAlgCat.projective_cotangentComplex_X _ _ j)))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 /-- At a point where the stalk map has acyclic ring-level cotangent complex, the stalk complex of
 `L_{R/R₀}` over the `CommRingCat`-valued stalk ring is acyclic. -/
-theorem acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt
-    (h : IsCotangentAcyclicAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt
+    (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiberOfCommRing Φ R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (cotangentComplex.{u, v, w} J g)).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  restrictScalars_acyclic _ _
-    (acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt Φ g h)
+      (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.restrictScalars_acyclic _ _
+    (Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiber_cotangentComplex_of_isCotangentAcyclicAt Φ g h)
 
 /-- At a point where the stalk map is a henselization, the stalk complex of `L_{R/R₀}` over the
 `CommRingCat`-valued stalk ring is acyclic. -/
-theorem acyclic_sheafModuleFiberOfCommRing_cotangentComplex (h : IsHenselizationAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_cotangentComplex (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiberOfCommRing Φ R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (cotangentComplex.{u, v, w} J g)).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ g
+      (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ g
     h.isCotangentAcyclicAt
 
 /-- The stalk functor `Stacks.Sheaves.StalkPullback.sheafStalk` of the base-change interchange is
 `Stacks.sheafModuleFiberOfCommRing`, by definition. -/
-def sheafStalkIsoSheafModuleFiberOfCommRing (X : Sheaf J CommRingCat.{max u v w}) :
+def _root_.Stacks.CategoryTheory.Sheaf.sheafStalkIsoSheafModuleFiberOfCommRing (X : Sheaf J CommRingCat.{max u v w}) :
     Stacks.Sheaves.StalkPullback.sheafStalk Φ X.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} X).property ≅
       Stacks.sheafModuleFiberOfCommRing Φ X :=
   Iso.refl _
 
 /-- The stalk of the degreewise base change, as a functor out of `targetModules J R`. -/
-def stalkOfTowerExtendScalars {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    targetModules.{u, v, w} J R ⥤
+def _root_.Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalars {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J R ⥤
       ModuleCat.{max u v w} ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj D.obj) :=
-  towerExtendScalars.{u, v, w} J k ⋙ Stacks.sheafModuleFiberOfCommRing Φ D
+  Stacks.CategoryTheory.Sheaf.towerExtendScalars.{u, v, w} J k ⋙ Stacks.sheafModuleFiberOfCommRing Φ D
 
 /-- The base change of the stalk, as a functor out of `targetModules J R`. -/
-def extendScalarsOfStalk {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    targetModules.{u, v, w} J R ⥤
+def _root_.Stacks.CategoryTheory.Sheaf.extendScalarsOfStalk {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J R ⥤
       ModuleCat.{max u v w} ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj D.obj) :=
   Stacks.sheafModuleFiberOfCommRing Φ R ⋙
     ModuleCat.extendScalars.{max u v w, max u v w, max u v w}
       (Stacks.SitePointBaseChange.stalkRingHom k.hom Φ)
 
 /-- `CategoryTheory.Sheaf.stalkOfTowerExtendScalars` preserves zero morphisms. -/
-instance stalkOfTowerExtendScalars_preservesZeroMorphisms {D : Sheaf J CommRingCat.{max u v w}}
-    (k : R ⟶ D) : (stalkOfTowerExtendScalars Φ k).PreservesZeroMorphisms :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+instance _root_.Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalars_preservesZeroMorphisms {D : Sheaf J CommRingCat.{max u v w}}
+    (k : R ⟶ D) : (Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalars Φ k).PreservesZeroMorphisms :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   ⟨fun X Y => by
     change (Stacks.sheafModuleFiberOfCommRing Φ D).map
-      ((towerExtendScalars.{u, v, w} J k).map 0) = 0
-    rw [(towerExtendScalars.{u, v, w} J k).map_zero]
+      ((Stacks.CategoryTheory.Sheaf.towerExtendScalars.{u, v, w} J k).map 0) = 0
+    rw [(Stacks.CategoryTheory.Sheaf.towerExtendScalars.{u, v, w} J k).map_zero]
     exact (Stacks.sheafModuleFiberOfCommRing Φ D).map_zero _ _⟩
 
 /-- `CategoryTheory.Sheaf.extendScalarsOfStalk` preserves zero morphisms. -/
-instance extendScalarsOfStalk_preservesZeroMorphisms {D : Sheaf J CommRingCat.{max u v w}}
-    (k : R ⟶ D) : (extendScalarsOfStalk Φ k).PreservesZeroMorphisms :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+instance _root_.Stacks.CategoryTheory.Sheaf.extendScalarsOfStalk_preservesZeroMorphisms {D : Sheaf J CommRingCat.{max u v w}}
+    (k : R ⟶ D) : (Stacks.CategoryTheory.Sheaf.extendScalarsOfStalk Φ k).PreservesZeroMorphisms :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   ⟨fun X Y => by
     change (ModuleCat.extendScalars.{max u v w, max u v w, max u v w}
       (Stacks.SitePointBaseChange.stalkRingHom k.hom Φ)).map
@@ -607,72 +607,72 @@ instance extendScalarsOfStalk_preservesZeroMorphisms {D : Sheaf J CommRingCat.{m
 
 /-- The stalk of the degreewise base change is the base change of the stalk: Stacks 05V5 for
 sheaves of modules, `Stacks.Sheaves.StalkPullback.extendScalarsSheafStalkNatIso`. -/
-def stalkOfTowerExtendScalarsIso {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    stalkOfTowerExtendScalars Φ k ≅ extendScalarsOfStalk Φ k :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  Functor.isoWhiskerLeft (towerExtendScalars.{u, v, w} J k)
-      (sheafStalkIsoSheafModuleFiberOfCommRing Φ D).symm ≪≫
+def _root_.Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalarsIso {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalars Φ k ≅ Stacks.CategoryTheory.Sheaf.extendScalarsOfStalk Φ k :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Functor.isoWhiskerLeft (Stacks.CategoryTheory.Sheaf.towerExtendScalars.{u, v, w} J k)
+      (Stacks.CategoryTheory.Sheaf.sheafStalkIsoSheafModuleFiberOfCommRing Φ D).symm ≪≫
     Stacks.Sheaves.StalkPullback.extendScalarsSheafStalkNatIso Φ k.hom
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} R).property
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} D).property ≪≫
-    Functor.isoWhiskerRight (sheafStalkIsoSheafModuleFiberOfCommRing Φ R) _
+    Functor.isoWhiskerRight (Stacks.CategoryTheory.Sheaf.sheafStalkIsoSheafModuleFiberOfCommRing Φ R) _
 
 /-- The stalk complex of `L_{R/R₀} ⊗_R D` at `Φ` is the base change along the stalk map of
 `k : R ⟶ D` of the stalk complex of `L_{R/R₀}`. -/
-def stalkBaseChangedCotangentComplexIso {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+def _root_.Stacks.CategoryTheory.Sheaf.stalkBaseChangedCotangentComplexIso {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ((Stacks.sheafModuleFiberOfCommRing Φ D).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (baseChangedCotangentComplex.{u, v, w} J g k) ≅
+        (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k) ≅
       ((ModuleCat.extendScalars.{max u v w, max u v w, max u v w}
         (Stacks.SitePointBaseChange.stalkRingHom k.hom Φ)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
         (((Stacks.sheafModuleFiberOfCommRing Φ R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (cotangentComplex.{u, v, w} J g)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+          (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   ((Stacks.sheafModuleFiberOfCommRing Φ D).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
-      (towerExtendScalarsCotangentComplexIso.{u, v, w} J g k).symm ≪≫
-    (NatIso.mapHomologicalComplex (stalkOfTowerExtendScalarsIso Φ k)
-      (ComplexShape.up ℤ)).app (cotangentComplex.{u, v, w} J g)
+      (Stacks.CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, v, w} J g k).symm ≪≫
+    (NatIso.mapHomologicalComplex (Stacks.CategoryTheory.Sheaf.stalkOfTowerExtendScalarsIso Φ k)
+      (ComplexShape.up ℤ)).app (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)
 
 /-- At a point where the stalk map has acyclic ring-level cotangent complex, the stalk complex of
 the degreewise base change `L_{R/R₀} ⊗_R D` is acyclic: the stalk complex of `L_{R/R₀}` is an
 acyclic bounded-above complex of projective modules, so its base change is acyclic. -/
-theorem acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt
-    (h : IsCotangentAcyclicAt g Φ) {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt
+    (h : Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiberOfCommRing Φ D).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (baseChangedCotangentComplex.{u, v, w} J g k)).Acyclic := by
-  have := hasSheafifyAddCommGrpCat.{u, v, w} J
-  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+      (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k)).Acyclic := by
+  have := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   let M := ((Stacks.sheafModuleFiberOfCommRing Φ R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (cotangentComplex.{u, v, w} J g)
+    (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)
   have : CochainComplex.IsStrictlyLE M 0 := (CochainComplex.isStrictlyLE_iff M 0).2 fun i hi =>
-    (Stacks.sheafModuleFiberOfCommRing Φ R).map_isZero (cotangentComplex_isZero_pos J g i hi)
+    (Stacks.sheafModuleFiberOfCommRing Φ R).map_isZero (Stacks.CategoryTheory.Sheaf.cotangentComplex_isZero_pos J g i hi)
   have : ∀ i, Projective (M.X i) := fun i =>
     Stacks.projective_restrictScalars_of_ringEquiv
       (Stacks.commRingSheafFiberIso Φ R).symm.ringCatIsoToRingEquiv
-      (projective_sheafModuleFiber_cotangentComplex_X Φ g i)
-  have hext := StacksDraft.PseudoCoherence.acyclic_extendScalars_of_projective
+      (Stacks.CategoryTheory.Sheaf.projective_sheafModuleFiber_cotangentComplex_X Φ g i)
+  have hext := Stacks.StacksDraft.PseudoCoherence.acyclic_extendScalars_of_projective
     (Stacks.SitePointBaseChange.stalkRingHom k.hom Φ) 0 M inferInstance inferInstance
-    (acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ g h)
-  exact fun n => (hext n).of_iso (stalkBaseChangedCotangentComplexIso Φ g k).symm
+    (Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ g h)
+  exact fun n => (hext n).of_iso (Stacks.CategoryTheory.Sheaf.stalkBaseChangedCotangentComplexIso Φ g k).symm
 
 /-- At a point where the stalk map is a henselization, the stalk complex of the degreewise base
 change `L_{R/R₀} ⊗_R D` is acyclic: the stalk complex of `L_{R/R₀}` is an acyclic bounded-above
 complex of projective modules, so its base change is acyclic. -/
-theorem acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex
-    (h : IsHenselizationAt g Φ) {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex
+    (h : Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (((Stacks.sheafModuleFiberOfCommRing Φ D).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (baseChangedCotangentComplex.{u, v, w} J g k)).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt Φ g
+      (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k)).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt Φ g
     h.isCotangentAcyclicAt k
 
 variable {P : ObjectProperty (J.Point.{max u v w})}
@@ -682,14 +682,14 @@ stalkwise.** If at every point `Φ` of a conservative family of points of the si
 `(R₀)_Φ → R_Φ` of `g` has acyclic ring-level cotangent complex, then `L_{R/R₀}` is acyclic: by
 Stacks 08T0 the stalk of `L_{R/R₀}` at `Φ` is the ring-level cotangent complex of the stalk
 map. -/
-theorem acyclic_cotangentComplex_of_isCotangentAcyclicAt (hP : P.IsConservativeFamilyOfPoints)
-    (hacyc : ∀ Φ, P Φ → IsCotangentAcyclicAt g Φ) :
-    (cotangentComplex.{u, v, w} J g).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isCotangentAcyclicAt (hP : P.IsConservativeFamilyOfPoints)
+    (hacyc : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   (Stacks.acyclic_iff_forall_acyclic_mapSheafModuleFiberOfCommRing R
-    (cotangentComplex.{u, v, w} J g) hP).2 fun Φ =>
-      acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ.obj g
+    (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g) hP).2 fun Φ =>
+      Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_cotangentComplex_of_isCotangentAcyclicAt Φ.obj g
       (hacyc Φ.obj Φ.property)
 
 /-- **The cotangent complex of a homomorphism of sheaves of rings which is a henselization at
@@ -697,117 +697,117 @@ every point of a conservative family vanishes.** If at every point `Φ` of a con
 of points of the site the stalk map `(R₀)_Φ → R_Φ` of `g` is a (strict) henselization of the
 local ring `(R₀)_Φ`, then `L_{R/R₀}` is acyclic. Stalkwise this is items (7) and (8) of Stacks
 08R2, through Stacks 08T0. -/
-theorem acyclic_cotangentComplex_of_isHenselizationAt (hP : P.IsConservativeFamilyOfPoints)
-    (hhens : ∀ Φ, P Φ → IsHenselizationAt g Φ) :
-    (cotangentComplex.{u, v, w} J g).Acyclic :=
-  acyclic_cotangentComplex_of_isCotangentAcyclicAt g hP fun Φ hΦ =>
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isHenselizationAt (hP : P.IsConservativeFamilyOfPoints)
+    (hhens : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g).Acyclic :=
+  Stacks.CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isCotangentAcyclicAt g hP fun Φ hΦ =>
     (hhens Φ hΦ).isCotangentAcyclicAt
 
 /-- Under the hypotheses of `acyclic_cotangentComplex_of_isCotangentAcyclicAt`, for every
 homomorphism `k : R ⟶ D` the degreewise base change `L_{R/R₀} ⊗_R D`
 (`CategoryTheory.Sheaf.baseChangedCotangentComplex`) is acyclic. -/
-theorem acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt
-    (hP : P.IsConservativeFamilyOfPoints) (hacyc : ∀ Φ, P Φ → IsCotangentAcyclicAt g Φ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt
+    (hP : P.IsConservativeFamilyOfPoints) (hacyc : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ)
     {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    (baseChangedCotangentComplex.{u, v, w} J g k).Acyclic :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k).Acyclic :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   (Stacks.acyclic_iff_forall_acyclic_mapSheafModuleFiberOfCommRing D
-    (baseChangedCotangentComplex.{u, v, w} J g k) hP).2 fun Φ =>
-      acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt Φ.obj g
+    (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k) hP).2 fun Φ =>
+      Stacks.CategoryTheory.Sheaf.acyclic_sheafModuleFiberOfCommRing_baseChangedCotangentComplex_of_isCotangentAcyclicAt Φ.obj g
       (hacyc Φ.obj Φ.property) k
 
 /-- Under the hypotheses of `CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isHenselizationAt`,
 for every homomorphism `k : R ⟶ D` the degreewise base change `L_{R/R₀} ⊗_R D`
 (`CategoryTheory.Sheaf.baseChangedCotangentComplex`) is acyclic. -/
-theorem acyclic_baseChangedCotangentComplex_of_isHenselizationAt
-    (hP : P.IsConservativeFamilyOfPoints) (hhens : ∀ Φ, P Φ → IsHenselizationAt g Φ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_baseChangedCotangentComplex_of_isHenselizationAt
+    (hP : P.IsConservativeFamilyOfPoints) (hhens : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ)
     {D : Sheaf J CommRingCat.{max u v w}} (k : R ⟶ D) :
-    (baseChangedCotangentComplex.{u, v, w} J g k).Acyclic :=
-  acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP
+    (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k).Acyclic :=
+  Stacks.CategoryTheory.Sheaf.acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP
     (fun Φ hΦ => (hhens Φ hΦ).isCotangentAcyclicAt) k
 
 universe t in
 /-- Under the hypotheses of `acyclic_cotangentComplex_of_isCotangentAcyclicAt`, `L_{R/R₀} = 0` in
 the derived category `D(R)`, for any choice of derived category. -/
-theorem isZero_Q_obj_cotangentComplex_of_isCotangentAcyclicAt
-    [haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-     haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-     HasDerivedCategory.{t} (targetModules.{u, v, w} J R)] (hP : P.IsConservativeFamilyOfPoints)
-    (hacyc : ∀ Φ, P Φ → IsCotangentAcyclicAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-    IsZero (DerivedCategory.Q.obj (cotangentComplex.{u, v, w} J g)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_Q_obj_cotangentComplex_of_isCotangentAcyclicAt
+    [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+     haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+     HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J R)] (hP : P.IsConservativeFamilyOfPoints)
+    (hacyc : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    IsZero (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   Stacks.Injectives.isZero_Q_obj_of_acyclic _
-    (acyclic_cotangentComplex_of_isCotangentAcyclicAt g hP hacyc)
+    (Stacks.CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isCotangentAcyclicAt g hP hacyc)
 
 universe t in
 /-- Under the hypotheses of `CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isHenselizationAt`,
 `L_{R/R₀} = 0` in the derived category `D(R)`, for any choice of derived category. -/
-theorem isZero_Q_obj_cotangentComplex_of_isHenselizationAt
-    [haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-     haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-     HasDerivedCategory.{t} (targetModules.{u, v, w} J R)] (hP : P.IsConservativeFamilyOfPoints)
-    (hhens : ∀ Φ, P Φ → IsHenselizationAt g Φ) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-    IsZero (DerivedCategory.Q.obj (cotangentComplex.{u, v, w} J g)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  isZero_Q_obj_cotangentComplex_of_isCotangentAcyclicAt g hP fun Φ hΦ =>
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_Q_obj_cotangentComplex_of_isHenselizationAt
+    [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+     haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+     HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J R)] (hP : P.IsConservativeFamilyOfPoints)
+    (hhens : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    IsZero (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, v, w} J g)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.CategoryTheory.Sheaf.isZero_Q_obj_cotangentComplex_of_isCotangentAcyclicAt g hP fun Φ hΦ =>
     (hhens Φ hΦ).isCotangentAcyclicAt
 
 universe t in
 /-- Under the hypotheses of `acyclic_cotangentComplex_of_isCotangentAcyclicAt`, the degreewise base
 change `L_{R/R₀} ⊗_R D` is zero in the derived category `D(D)`, for any choice of derived
 category. -/
-theorem isZero_Q_obj_baseChangedCotangentComplex_of_isCotangentAcyclicAt
-    {D : Sheaf J CommRingCat.{max u v w}} [haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-     haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-     HasDerivedCategory.{t} (targetModules.{u, v, w} J D)]
-    (hP : P.IsConservativeFamilyOfPoints) (hacyc : ∀ Φ, P Φ → IsCotangentAcyclicAt g Φ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_Q_obj_baseChangedCotangentComplex_of_isCotangentAcyclicAt
+    {D : Sheaf J CommRingCat.{max u v w}} [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+     haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+     HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J D)]
+    (hP : P.IsConservativeFamilyOfPoints) (hacyc : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsCotangentAcyclicAt g Φ)
     (k : R ⟶ D) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-    IsZero (DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, v, w} J g k)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    IsZero (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   Stacks.Injectives.isZero_Q_obj_of_acyclic _
-    (acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP hacyc k)
+    (Stacks.CategoryTheory.Sheaf.acyclic_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP hacyc k)
 
 universe t in
 /-- Under the hypotheses of `CategoryTheory.Sheaf.acyclic_cotangentComplex_of_isHenselizationAt`,
 the degreewise base change `L_{R/R₀} ⊗_R D` is zero in the derived category `D(D)`, for any
 choice of derived category. -/
-theorem isZero_Q_obj_baseChangedCotangentComplex_of_isHenselizationAt
-    {D : Sheaf J CommRingCat.{max u v w}} [haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-     haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-     HasDerivedCategory.{t} (targetModules.{u, v, w} J D)]
-    (hP : P.IsConservativeFamilyOfPoints) (hhens : ∀ Φ, P Φ → IsHenselizationAt g Φ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isZero_Q_obj_baseChangedCotangentComplex_of_isHenselizationAt
+    {D : Sheaf J CommRingCat.{max u v w}} [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+     haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+     HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J D)]
+    (hP : P.IsConservativeFamilyOfPoints) (hhens : ∀ Φ, P Φ → Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ)
     (k : R ⟶ D) :
-    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-    IsZero (DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, v, w} J g k)) :=
-  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
-  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
-  isZero_Q_obj_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+    IsZero (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} J g k)) :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  Stacks.CategoryTheory.Sheaf.isZero_Q_obj_baseChangedCotangentComplex_of_isCotangentAcyclicAt g hP
     (fun Φ hΦ => (hhens Φ hΦ).isCotangentAcyclicAt) k
 
 /-- The henselization hypothesis `CategoryTheory.Sheaf.IsHenselizationAt` from the stalk rings
 themselves: if the stalk rings are local and the stalk map makes `R_Φ` a henselization of
 `(R₀)_Φ` with some residue field `L`, the hypothesis holds with the identity models. -/
-theorem isHenselizationAt_of_isHenselization
+theorem _root_.Stacks.CategoryTheory.Sheaf.isHenselizationAt_of_isHenselization
     (h : ∃ (_ : IsLocalRing ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj))
       (_ : IsLocalRing ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R.obj))
       (L : Type (max u v w)) (_ : Field L)
       (_ : Algebra (IsLocalRing.ResidueField
         ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj)) L),
       letI := ((Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom).hom.toAlgebra
-      IsLocalRing.IsHenselization ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj) L
+      Stacks.IsLocalRing.IsHenselization ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R₀.obj) L
         ((Φ.presheafFiber (A := CommRingCat.{max u v w})).obj R.obj)) :
-    IsHenselizationAt g Φ := by
+    Stacks.CategoryTheory.Sheaf.IsHenselizationAt g Φ := by
   obtain ⟨_, _, L, _, _, h⟩ := h
   let := ((Φ.presheafFiber (A := CommRingCat.{max u v w})).map g.hom).hom.toAlgebra
   exact ⟨_, _, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, L,

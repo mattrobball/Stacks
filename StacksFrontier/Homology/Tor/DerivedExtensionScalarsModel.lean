@@ -28,15 +28,17 @@ functors of termwise extension of scalars.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- For `F : C₁ ⥤ C₂` and `e : G ⋙ H ≅ K`, the component at `X` of the associator of `F`, `G`, `H`
 followed by the left whiskering of `e` by `F` is the component of `e` at `F.obj X`. -/
@@ -108,3 +110,5 @@ theorem totalDerivedExtensionScalarsModelIso_hom_app_comparison
   exact congrArg (_ ≫ ·) (associator_trans_isoWhiskerLeft_hom_app _ _ P)
 
 end CochainComplex.DerivedExtensionScalars
+end
+end Stacks

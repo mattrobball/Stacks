@@ -69,6 +69,7 @@ trivial relations `Koszul.trivRel f i j`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 variable {A : Type*} [CommRing A] {n m : ℕ}
@@ -1083,3 +1084,4 @@ theorem isH1RegularOn_and_isKoszulRegularOn_snoc_mul
 end SnocMul
 
 end Koszul
+end Stacks

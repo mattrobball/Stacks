@@ -114,6 +114,7 @@ last two.
 * [Stacks Project, Tag 0G1Q](https://stacks.math.columbia.edu/tag/0G1Q)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -123,7 +124,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -283,9 +284,9 @@ theorem isPAdicallyComplete_sections (p : ℕ) (F : QuasiCoherentCrystal S) (N :
       ((p : (D : Type u)) ^ (N + e)) • x = 0) :
     IsPAdicallyComplete p (D : Type u) (L.sections F) :=
   Stacks.Examples.isAdicComplete_of_linearEquiv (L.sectionsInvLimitEquiv F)
-    (_root_.Crystalline.isPAdicallyComplete_invLimit_of_shift p (D : Type u)
+    (isPAdicallyComplete_invLimit_of_shift p (D : Type u)
       (L.levelSections F) (L.levelRestrict F) N fun e ↦
-        (_root_.Crystalline.pAdicIdeal_pow_smul_top_eq_bot_iff p (D : Type u)
+        (pAdicIdeal_pow_smul_top_eq_bot_iff p (D : Type u)
           (L.levelSections F) N (n := e)).2 (hann e))
 
 end LevelScalars07JG
@@ -305,16 +306,16 @@ exponent is `...SmallSite.wholeSpaceLevelExponent hp e`, the shift of
 theorem levelRingHom_pow_wholeSpaceLevelScalars_eq_zero (n e : ℕ) :
     (wholeSpaceLevelScalars hp n).levelRingHom e
         (((affineSituation S hp).p : ((wholeSpaceSystemEnvelope hp n).ring : Type u)) ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) = 0 := by
+          (uniformLevel (affineSituation S hp) + e)) = 0 := by
   have hmem : ((affineSituation S hp).p : ((wholeSpaceSystemEnvelope hp n).ring : Type u)) ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) ∈
+      (uniformLevel (affineSituation S hp) + e) ∈
       DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
           (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) :=
+        (uniformLevel (affineSituation S hp) + e) :=
     Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) _
   change (envelopeLevelRingLimitEquiv hp n
     (((affineSituation S hp).p : ((wholeSpaceSystemEnvelope hp n).ring : Type u)) ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))).val e = 0
+      (uniformLevel (affineSituation S hp) + e))).val e = 0
   rw [envelopeLevelRingLimitEquiv_apply_coe, Ideal.Quotient.eq_zero_iff_mem.2 hmem, map_zero]
 
 /-- **`p^{N + e}` annihilates the sections of every coefficient sheaf over the level `e` of
@@ -326,7 +327,7 @@ it needs nothing of the crystal: it is a property of the level alone. -/
 theorem pow_smul_eq_zero_wholeSpaceLevelSections (n e : ℕ) (F : QuasiCoherentCrystal S)
     (x : (wholeSpaceLevelScalars hp n).levelSections F e) :
     (((affineSituation S hp).p : ((wholeSpaceSystemEnvelope hp n).ring : Type u)) ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) • x = 0 := by
+      (uniformLevel (affineSituation S hp) + e)) • x = 0 := by
   rw [LevelScalars07JG.levelSections_smul_def,
     ← LevelScalars07JG.levelRingHom_apply (wholeSpaceLevelScalars hp n) e,
     levelRingHom_pow_wholeSpaceLevelScalars_eq_zero, zero_smul]
@@ -360,7 +361,7 @@ theorem isPAdicallyComplete_wholeSpaceLevelScalars_sections (n : ℕ)
     IsPAdicallyComplete S.p ((wholeSpaceSystemEnvelope hp n).ring : Type u)
       ((wholeSpaceLevelScalars hp n).sections F) :=
   (wholeSpaceLevelScalars hp n).isPAdicallyComplete_sections S.p F
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (pow_smul_eq_zero_wholeSpaceLevelSections hp n · F)
 
 /-! ### What a comparison datum over those scalars still needs -/
@@ -426,3 +427,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

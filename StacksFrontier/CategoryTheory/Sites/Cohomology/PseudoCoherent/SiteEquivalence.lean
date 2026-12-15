@@ -125,7 +125,7 @@ open Stacks.SheafOfModules
 
 section Representatives
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -139,7 +139,7 @@ variable (X : RingedSite.{u, v, w})
 
 /-- An object of `D(O)` is `m`-pseudo-coherent exactly when a complex representing it is
 (Stacks 08FU (2) for one direction, the definition for the other). -/
-theorem isPseudoCoherentFrom_iff_isPseudoCoherentComplexFrom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_iff_isPseudoCoherentComplexFrom
     {K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     {E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (e : DerivedCategory.Q.obj K ≅ E) (m : ℤ) :
@@ -150,7 +150,7 @@ end Representatives
 
 section Reindex
 
-variable (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : GrothendieckTopology C')
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : GrothendieckTopology C')
   (e : C' ≌ X.C) [e.functor.IsContinuous J' X.J] [e.inverse.IsContinuous X.J J']
   [e.inverse.IsDenseSubsite X.J J']
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -161,7 +161,7 @@ variable (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : Grothe
 /-- **A strictly perfect approximation over an object of the reindexed ringed site** is one over
 its image: the restriction of the reindexing to `V` is the reindexing, along the localized
 equivalence, of the restriction to `e.functor.obj V`. -/
-theorem hasStrictlyPerfectApproximation_reindex_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectApproximation_reindex_iff
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (m : ℤ) (V : C') :
     (X.reindex J' e).HasStrictlyPerfectApproximation
@@ -176,7 +176,7 @@ theorem hasStrictlyPerfectApproximation_reindex_iff
 /-- **`m`-pseudo-coherence of a complex is invariant under an equivalence of ringed sites.** A
 complex of `O`-modules on `X` is `m`-pseudo-coherent exactly when its reindexing along an
 equivalence of sites `e : C' ≌ X.C` is `m`-pseudo-coherent on the reindexed ringed site. -/
-theorem isPseudoCoherentComplexFrom_reindex_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_reindex_iff
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (m : ℤ) :
     (X.reindex J' e).IsPseudoCoherentComplexFrom
@@ -194,14 +194,14 @@ theorem isPseudoCoherentComplexFrom_reindex_iff
     · rintro W g ⟨W', a, f', hf', -⟩
       exact X.hasStrictlyPerfectApproximation_of_hom K m
         ((e.counitIso.app W).inv ≫ e.functor.map a)
-        ((hasStrictlyPerfectApproximation_reindex_iff X J' e K m W').1 (hdata' f' hf'))
+        ((Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectApproximation_reindex_iff X J' e K m W').1 (hdata' f' hf'))
   · intro h U'
     obtain ⟨S, hS, hdata⟩ := (X.isPseudoCoherentComplexFrom_iff K m).1 h (e.functor.obj U')
     refine ⟨((Sieve.generate S).functorPullback e.functor).arrows, ?_, ?_⟩
     · rw [Sieve.generate_sieve]
       exact e.functor.cover_lift J' X.J hS
     · rintro W' g ⟨W, a, f, hf, -⟩
-      exact (hasStrictlyPerfectApproximation_reindex_iff X J' e K m W').2
+      exact (Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectApproximation_reindex_iff X J' e K m W').2
         (X.hasStrictlyPerfectApproximation_of_hom K m a (hdata f hf))
 
 end Reindex

@@ -54,11 +54,13 @@ being that component.
 * [Stacks Project, Tag 0F32](https://stacks.math.columbia.edu/tag/0F32)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,7 +87,7 @@ private theorem eq_of_genericPoints_specializes
 
 /-- For a flat morphism, if a specialization of the generic point of an irreducible component lies
 over the generic point of a component of the target, so does that generic point. -/
-private theorem apply_genericPoint_eq_of_specializes {P Z : Scheme.{u}} (p : P ⟶ Z) [Flat p]
+private theorem apply_genericPoint_eq_of_specializes {P Z : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ Z) [AlgebraicGeometry.Flat p]
     (W : irreducibleComponents P) (D : irreducibleComponents Z) {z : P}
     (hz : (genericPoints.ofComponent W).val ⤳ z) (hD : p z = (genericPoints.ofComponent D).val) :
     p (genericPoints.ofComponent W).val = (genericPoints.ofComponent D).val := by
@@ -99,14 +101,14 @@ private theorem apply_genericPoint_eq_of_specializes {P Z : Scheme.{u}} (p : P �
 /-- Two morphisms out of a common source into a common target that agree as morphisms agree at
 every point. -/
 private lemma apply_eq_of_comp_eq
-    {P X Y Z : Scheme.{u}} (a : P ⟶ X) (b : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} (a : P ⟶ X) (b : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : a ≫ f = b ≫ g) (z : P) : f (a z) = g (b z) := by
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : P ⟶ Z => k z) h
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : P ⟶ Z => k z) h
 
 /-- Two morphisms forming a commutative square send the ranges of the two legs out of the common
 source to the same set. -/
 private lemma image_range_eq_of_comp_eq
-    {P X Y Z : Scheme.{u}} (a : P ⟶ X) (b : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} (a : P ⟶ X) (b : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : a ≫ f = b ≫ g) : f '' Set.range a = g '' Set.range b := by
   ext z
   constructor
@@ -117,10 +119,10 @@ private lemma image_range_eq_of_comp_eq
 
 /-- For a locally quasi-finite morphism, a specialization between two points of the same fibre is
 trivial. -/
-private theorem eq_of_specializes_of_apply_eq {V Y : Scheme.{u}} (p : V ⟶ Y) [LocallyOfFiniteType p]
-    [LocallyQuasiFinite p] {a b : V} (h : a ⤳ b) (hab : p a = p b) : a = b := by
+private theorem eq_of_specializes_of_apply_eq {V Y : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType p]
+    [AlgebraicGeometry.LocallyQuasiFinite p] {a b : V} (h : a ⤳ b) (hab : p a = p b) : a = b := by
   obtain ⟨O, hO, hOeq⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp
-    (locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance (p b)) b rfl
+    (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance (p b)) b rfl
   exact Set.mem_singleton_iff.mp (hOeq.le
     ⟨(specializes_iff_forall_open.mp h) O hO (hOeq.symm.le (Set.mem_singleton b)).1, hab⟩)
 
@@ -128,7 +130,7 @@ private theorem eq_of_specializes_of_apply_eq {V Y : Scheme.{u}} (p : V ⟶ Y) [
 exactly one irreducible component. -/
 @[ega "IV 15.3.3" "special case"]
 private theorem existsUnique_irreducibleComponent_of_etale
-    {X Y : Scheme.{u}} (p : X ⟶ Y) [Etale p] (hY : IsGeometricallyUnibranch Y) (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.Etale p] (hY : IsGeometricallyUnibranch Y) (x : X) :
     ∃! C : irreducibleComponents X, x ∈ (C : Set X) :=
   (isGeometricallyUnibranchAt_iff_existsUnique_irreducibleComponent Y (p x)).mp (hY (p x))
     (EtaleNeighborhood.ofEtale p x)
@@ -137,11 +139,11 @@ private theorem existsUnique_irreducibleComponent_of_etale
 source of an étale morphism are locally open. -/
 @[ega "IV 18.10.7" "partial", sga "3 X 5.14.0" "partial"]
 private theorem exists_isOpen_subset_irreducibleComponent_of_etale
-    {V Y : Scheme.{u}} (p : V ⟶ Y) [Etale p] (hY : IsGeometricallyUnibranch Y)
-    [IsLocallyNoetherian Y] (v : V) (W : irreducibleComponents V) (hv : v ∈ (W : Set V)) :
+    {V Y : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ Y) [AlgebraicGeometry.Etale p] (hY : IsGeometricallyUnibranch Y)
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (v : V) (W : irreducibleComponents V) (hv : v ∈ (W : Set V)) :
     ∃ O : Set V, IsOpen O ∧ v ∈ O ∧ O ⊆ (W : Set V) := by
-  have : LocallyOfFiniteType p := inferInstance
-  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.LocallyOfFiniteType p := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   obtain ⟨O, hO, hvO, hNoeth⟩ := isLocallyNoetherianSpace_of_isLocallyNoetherian V v
   let T : Type u := {z : V // z ∈ O}
   let j : T → V := Subtype.val
@@ -171,20 +173,20 @@ private theorem exists_isOpen_subset_irreducibleComponent_of_etale
 /-- Over a geometrically unibranch, locally Noetherian scheme, a generalization of the image of a
 point `v` under an étale morphism lifts to a generalization of `v` on any irreducible component
 through `v`. -/
-private theorem exists_specializes_mem_irreducibleComponent_of_etale {V Y : Scheme.{u}} (p : V ⟶ Y)
-    [Etale p] (hY : IsGeometricallyUnibranch Y) [IsLocallyNoetherian Y] {v : V}
+private theorem exists_specializes_mem_irreducibleComponent_of_etale {V Y : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ Y)
+    [AlgebraicGeometry.Etale p] (hY : IsGeometricallyUnibranch Y) [AlgebraicGeometry.IsLocallyNoetherian Y] {v : V}
     {W : irreducibleComponents V} (hv : v ∈ (W : Set V)) {y : Y} (hy : y ⤳ p v) :
     ∃ v' ∈ (W : Set V), v' ⤳ v ∧ p v' = y := by
   obtain ⟨O, hO, hvO, hOW⟩ := exists_isOpen_subset_irreducibleComponent_of_etale p hY v W hv
-  obtain ⟨v', hv'v, rfl⟩ := Flat.generalizingMap p (a := v) (b := y) hy
+  obtain ⟨v', hv'v, rfl⟩ := AlgebraicGeometry.Flat.generalizingMap p (a := v) (b := y) hy
   exact ⟨v', hOW ((specializes_iff_forall_open.mp hv'v) O hO hvO), hv'v, rfl⟩
 
 /-- Let `q : U ⟶ V` be universally closed and `p : V ⟶ Y` flat and locally quasi-finite. If the
 generic point of an irreducible component `E` of `U` lies over the generic point of an irreducible
 component of `Y`, then the image of `E` under `q` is an irreducible component of `V`. -/
-private theorem exists_image_eq_irreducibleComponent_of_universallyClosed {U V Y : Scheme.{u}}
-    (q : U ⟶ V) [UniversallyClosed q] (p : V ⟶ Y) [Flat p] [LocallyOfFiniteType p]
-    [LocallyQuasiFinite p] (E : irreducibleComponents U) (D : irreducibleComponents Y)
+private theorem exists_image_eq_irreducibleComponent_of_universallyClosed {U V Y : AlgebraicGeometry.Scheme.{u}}
+    (q : U ⟶ V) [AlgebraicGeometry.UniversallyClosed q] (p : V ⟶ Y) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFiniteType p]
+    [AlgebraicGeometry.LocallyQuasiFinite p] (E : irreducibleComponents U) (D : irreducibleComponents Y)
     (hE : p (q (genericPoints.ofComponent E).val) = (genericPoints.ofComponent D).val) :
     ∃ W : irreducibleComponents V, q '' (E : Set U) = (W : Set V) := by
   have hηE := genericPoints.isGenericPoint_ofComponent E
@@ -207,8 +209,8 @@ private theorem exists_image_eq_irreducibleComponent_of_universallyClosed {U V Y
 
 /-- For a flat morphism `q : U ⟶ X` and a point `u` over `x`, some irreducible component of `U`
 through `u` has its generic point over the generic point of the irreducible component of `x`. -/
-private theorem exists_mem_irreducibleComponent_genericPoint_eq_of_flat {U X : Scheme.{u}}
-    (q : U ⟶ X) [Flat q] {u : U} {x : X} (hu : q u = x) :
+private theorem exists_mem_irreducibleComponent_genericPoint_eq_of_flat {U X : AlgebraicGeometry.Scheme.{u}}
+    (q : U ⟶ X) [AlgebraicGeometry.Flat q] {u : U} {x : X} (hu : q u = x) :
     ∃ E : irreducibleComponents U, u ∈ (E : Set U) ∧
       q (genericPoints.ofComponent E).val = (genericPoints.ofComponent
         ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩).val := by
@@ -216,7 +218,7 @@ private theorem exists_mem_irreducibleComponent_genericPoint_eq_of_flat {U X : S
   let C : irreducibleComponents X :=
     ⟨irreducibleComponent (q u), irreducibleComponent_mem_irreducibleComponents (q u)⟩
   have hC : q u ∈ (C : Set X) := mem_irreducibleComponent
-  obtain ⟨uη, huηu, hqη⟩ := Flat.generalizingMap q (a := u) (b := (genericPoints.ofComponent C).val)
+  obtain ⟨uη, huηu, hqη⟩ := AlgebraicGeometry.Flat.generalizingMap q (a := u) (b := (genericPoints.ofComponent C).val)
     ((genericPoints.isGenericPoint_ofComponent C).specializes hC)
   let E : irreducibleComponents U :=
     ⟨irreducibleComponent uη, irreducibleComponent_mem_irreducibleComponents uη⟩
@@ -230,8 +232,8 @@ private theorem exists_mem_irreducibleComponent_genericPoint_eq_of_flat {U X : S
 locally Noetherian scheme whose source components dominate target components lifts
 generalizations. -/
 private theorem generalizingMap_of_locallyQuasiFinite_of_dominant_components
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y)
     (hcomponents : ∀ C : irreducibleComponents X,
       ∃ D : irreducibleComponents Y, closure (f '' (C : Set X)) = (D : Set Y)) :
     GeneralizingMap f.base := by
@@ -247,7 +249,7 @@ private theorem generalizingMap_of_locallyQuasiFinite_of_dominant_components
       (C : Set X) ξ hξC]
     exact hD
   obtain ⟨N⟩ := Stacks.Flatness.exists_etaleNeighborhood_finiteAt f x
-    (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (f.quasiFiniteAt x))
+    (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (f.quasiFiniteAt x))
   obtain ⟨hfinite, ⟨u, hu, huunique⟩, hspec⟩ := N.spec
   let U := N.openSubscheme
   let qX : U.toScheme ⟶ X := U.ι ≫ pullback.fst f N.neighborhood.toBase
@@ -257,17 +259,17 @@ private theorem generalizingMap_of_locallyQuasiFinite_of_dominant_components
     (apply_eq_of_comp_eq (pullback.fst f N.neighborhood.toBase)
       (pullback.snd f N.neighborhood.toBase) f N.neighborhood.toBase pullback.condition
       (U.ι w)).symm
-  have : Etale qX := by
+  have : AlgebraicGeometry.Etale qX := by
     dsimp [qX]
     infer_instance
-  have : Flat qX := inferInstance
+  have : AlgebraicGeometry.Flat qX := inferInstance
   obtain ⟨E, huE, hqXE⟩ := exists_mem_irreducibleComponent_genericPoint_eq_of_flat qX hqXu
   have hηED : N.neighborhood.toBase (qY (genericPoints.ofComponent E).val) =
       (genericPoints.ofComponent D).val := by
     rw [hcomm, hqXE]
     exact hfξD.eq (genericPoints.isGenericPoint_ofComponent D)
-  have : IsFinite qY := hfinite
-  have : LocallyQuasiFinite N.neighborhood.toBase :=
+  have : AlgebraicGeometry.IsFinite qY := hfinite
+  have : AlgebraicGeometry.LocallyQuasiFinite N.neighborhood.toBase :=
     (locallyQuasiFinite_of_etale N.neighborhood.toBase).2
   obtain ⟨W, hEW⟩ := exists_image_eq_irreducibleComponent_of_universallyClosed qY
     N.neighborhood.toBase E D hηED
@@ -285,9 +287,9 @@ private theorem generalizingMap_of_locallyQuasiFinite_of_dominant_components
 /-- Affine space over a geometrically unibranch scheme is geometrically unibranch. -/
 @[ega "IV 14.4.1.1" "special case", sga "7 VIII 5.2" "special case"]
 private theorem isGeometricallyUnibranch_affineSpace
-    {Y : Scheme.{u}} (n : Type u) [Finite n] (hY : IsGeometricallyUnibranch Y) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (n : Type u) [Finite n] (hY : IsGeometricallyUnibranch Y) :
     IsGeometricallyUnibranch 𝔸(n; Y) := by
-  have : Smooth (𝔸(n; Y) ↘ Y) := smooth_affineSpace_over n Y
+  have : AlgebraicGeometry.Smooth (𝔸(n; Y) ↘ Y) := smooth_affineSpace_over n Y
   intro z
   rw [← numberOfGeometricBranches_eq_one_iff _ z,
     numberOfGeometricBranches_eq_of_smooth (𝔸(n; Y) ↘ Y) z]
@@ -297,59 +299,59 @@ private theorem isGeometricallyUnibranch_affineSpace
 /-- A morphism from a reduced scheme factors through a closed subscheme whose support contains
 its image. -/
 @[sga "3 VIB 7.1" "partial"]
-private theorem exists_lift_subscheme_of_range_subset_support {X Y : Scheme.{u}} [IsReduced Y]
+private theorem exists_lift_subscheme_of_range_subset_support {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (I : X.IdealSheafData) (f : Y ⟶ X) (h : Set.range f ⊆ (I.support : Set X)) :
     ∃ g : Y ⟶ I.subscheme, g ≫ I.subschemeι = f := by
   have hker : I ≤ f.ker := by
-    refine (Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp
       (Closeds.closure_le.mpr h)).trans ?_
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top, Scheme.nilradical_eq_bot,
-      Scheme.IdealSheafData.map_bot, Closeds.coe_top, Set.image_univ] using
-      (Scheme.IdealSheafData.map_vanishingIdeal f (⊤ : Closeds Y)).symm.le
-  exact ⟨IsClosedImmersion.lift I.subschemeι f (by simpa [I.ker_subschemeι] using hker),
-    IsClosedImmersion.lift_fac I.subschemeι f _⟩
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top, AlgebraicGeometry.Scheme.nilradical_eq_bot,
+      AlgebraicGeometry.Scheme.IdealSheafData.map_bot, Closeds.coe_top, Set.image_univ] using
+      (AlgebraicGeometry.Scheme.IdealSheafData.map_vanishingIdeal f (⊤ : Closeds Y)).symm.le
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.lift I.subschemeι f (by simpa [I.ker_subschemeι] using hker),
+    AlgebraicGeometry.IsClosedImmersion.lift_fac I.subschemeι f _⟩
 
 /-- Affine space preserves dominance of a morphism. -/
-private theorem isDominant_affineSpace_map {X Y : Scheme.{u}} (n : Type u) (f : X ⟶ Y)
-    [IsDominant f] : IsDominant (AffineSpace.map n f) := by
-  have H := (AffineSpace.isPullback_map (n := n) f).flip
-  have : IsDominant (pullback.snd f (𝔸(n; Y) ↘ Y)) :=
-    isDominant_pullback_snd_of_isOpenMap f (𝔸(n; Y) ↘ Y) (AffineSpace.isOpenMap_over Y)
-  have hcomp : IsDominant (H.isoPullback.hom ≫ pullback.snd f (𝔸(n; Y) ↘ Y)) := inferInstance
+private theorem isDominant_affineSpace_map {X Y : AlgebraicGeometry.Scheme.{u}} (n : Type u) (f : X ⟶ Y)
+    [AlgebraicGeometry.IsDominant f] : AlgebraicGeometry.IsDominant (AlgebraicGeometry.AffineSpace.map n f) := by
+  have H := (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) f).flip
+  have : AlgebraicGeometry.IsDominant (pullback.snd f (𝔸(n; Y) ↘ Y)) :=
+    isDominant_pullback_snd_of_isOpenMap f (𝔸(n; Y) ↘ Y) (AlgebraicGeometry.AffineSpace.isOpenMap_over Y)
+  have hcomp : AlgebraicGeometry.IsDominant (H.isoPullback.hom ≫ pullback.snd f (𝔸(n; Y) ↘ Y)) := inferInstance
   rwa [H.isoPullback_hom_snd] at hcomp
 
 /-- The range of the map of affine spaces induced by a morphism is the preimage of its range. -/
-private theorem range_affineSpace_map {X Y : Scheme.{u}} (n : Type u) (i : X ⟶ Y) :
-    Set.range (AffineSpace.map n i) = (𝔸(n; Y) ↘ Y) ⁻¹' Set.range i := by
-  have H := AffineSpace.isPullback_map (n := n) i
+private theorem range_affineSpace_map {X Y : AlgebraicGeometry.Scheme.{u}} (n : Type u) (i : X ⟶ Y) :
+    Set.range (AlgebraicGeometry.AffineSpace.map n i) = (𝔸(n; Y) ↘ Y) ⁻¹' Set.range i := by
+  have H := AlgebraicGeometry.AffineSpace.isPullback_map (n := n) i
   calc
-    Set.range (AffineSpace.map n i) =
+    Set.range (AlgebraicGeometry.AffineSpace.map n i) =
         Set.range (H.isoPullback.hom ≫ pullback.fst (𝔸(n; Y) ↘ Y) i) :=
       congrArg (fun k : 𝔸(n; X) ⟶ 𝔸(n; Y) => Set.range k) H.isoPullback_hom_fst.symm
     _ = Set.range (pullback.fst (𝔸(n; Y) ↘ Y) i) := by
       change Set.range ((pullback.fst (𝔸(n; Y) ↘ Y) i) ∘ H.isoPullback.hom) = _
-      rw [Set.range_comp, Set.range_eq_univ.mpr (Scheme.Hom.surjective H.isoPullback.hom),
+      rw [Set.range_comp, Set.range_eq_univ.mpr (AlgebraicGeometry.Scheme.Hom.surjective H.isoPullback.hom),
         Set.image_univ]
-    _ = (𝔸(n; Y) ↘ Y) ⁻¹' Set.range i := Scheme.Pullback.range_fst (𝔸(n; Y) ↘ Y) i
+    _ = (𝔸(n; Y) ↘ Y) ⁻¹' Set.range i := AlgebraicGeometry.Scheme.Pullback.range_fst (𝔸(n; Y) ↘ Y) i
 
 /-- The range of the map of affine spaces induced by the closed subscheme of an irreducible
 component is the preimage of the component. -/
-private theorem range_affineSpace_map_subschemeι_vanishingIdeal {Z : Scheme.{u}} (n : Type u)
+private theorem range_affineSpace_map_subschemeι_vanishingIdeal {Z : AlgebraicGeometry.Scheme.{u}} (n : Type u)
     (C : irreducibleComponents Z) :
-    Set.range (AffineSpace.map n (Scheme.IdealSheafData.vanishingIdeal
+    Set.range (AlgebraicGeometry.AffineSpace.map n (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨(C : Set Z), isClosed_of_mem_irreducibleComponents _ C.property⟩).subschemeι) =
       (𝔸(n; Z) ↘ Z) ⁻¹' (C : Set Z) := by
-  rw [range_affineSpace_map, Scheme.IdealSheafData.range_subschemeι,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [range_affineSpace_map, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 /-- If the closure of the image under `f` of the support of `I` is the support of `J`, and the
 closed subscheme of `I` is reduced, then `f` restricts to a dominant morphism between the closed
 subschemes of `I` and `J`. -/
-private theorem exists_isDominant_comp_subschemeι_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (I : X.IdealSheafData) [IsReduced I.subscheme] (J : Y.IdealSheafData)
+private theorem exists_isDominant_comp_subschemeι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] (J : Y.IdealSheafData)
     (h : closure (f '' (I.support : Set X)) = J.support) :
-    ∃ g : I.subscheme ⟶ J.subscheme, IsDominant g ∧ g ≫ J.subschemeι = I.subschemeι ≫ f := by
+    ∃ g : I.subscheme ⟶ J.subscheme, AlgebraicGeometry.IsDominant g ∧ g ≫ J.subschemeι = I.subschemeι ≫ f := by
   obtain ⟨g, hg⟩ := exists_lift_subscheme_of_range_subset_support J (I.subschemeι ≫ f) (by
     rintro _ ⟨c, rfl⟩
     rw [← h]
@@ -361,47 +363,47 @@ private theorem exists_isDominant_comp_subschemeι_eq {X Y : Scheme.{u}} (f : X 
   simp
 
 /-- Componentwise dominance is inherited by affine space. -/
-private theorem affineSpace_dominant_components {X Y : Scheme.{u}} (n : Type u) (f : X ⟶ Y)
+private theorem affineSpace_dominant_components {X Y : AlgebraicGeometry.Scheme.{u}} (n : Type u) (f : X ⟶ Y)
     (hcomponents : ∀ C : irreducibleComponents X,
       ∃ D : irreducibleComponents Y, closure (f '' (C : Set X)) = (D : Set Y)) :
     ∀ E : irreducibleComponents 𝔸(n; X),
       ∃ F : irreducibleComponents 𝔸(n; Y),
-        closure (AffineSpace.map n f '' (E : Set 𝔸(n; X))) = (F : Set 𝔸(n; Y)) := by
+        closure (AlgebraicGeometry.AffineSpace.map n f '' (E : Set 𝔸(n; X))) = (F : Set 𝔸(n; Y)) := by
   intro E
-  let eX := (𝔸(n; X) ↘ X).irreducibleComponentsEquiv (AffineSpace.isOpenMap_over X)
-  let eY := (𝔸(n; Y) ↘ Y).irreducibleComponentsEquiv (AffineSpace.isOpenMap_over Y)
+  let eX := (𝔸(n; X) ↘ X).irreducibleComponentsEquiv (AlgebraicGeometry.AffineSpace.isOpenMap_over X)
+  let eY := (𝔸(n; Y) ↘ Y).irreducibleComponentsEquiv (AlgebraicGeometry.AffineSpace.isOpenMap_over Y)
   obtain ⟨C, rfl⟩ := eX.symm.surjective E
   obtain ⟨D, hCD⟩ := hcomponents C
   let F : irreducibleComponents 𝔸(n; Y) := eY.symm D
   let IC : X.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal ⟨(C : Set X),
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨(C : Set X),
         isClosed_of_mem_irreducibleComponents _ C.property⟩
   let ID : Y.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal ⟨(D : Set Y),
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨(D : Set Y),
         isClosed_of_mem_irreducibleComponents _ D.property⟩
   have hCsupport : (IC.support : Set X) = (C : Set X) :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
   have hDsupport : (ID.support : Set Y) = (D : Set Y) :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  have : IsReduced IC.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
+  have : AlgebraicGeometry.IsReduced IC.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   obtain ⟨g, _, hg⟩ := exists_isDominant_comp_subschemeι_eq f IC ID (by
     rwa [hCsupport, hDsupport])
-  let cA : 𝔸(n; IC.subscheme) ⟶ 𝔸(n; X) := AffineSpace.map n IC.subschemeι
-  let dA : 𝔸(n; ID.subscheme) ⟶ 𝔸(n; Y) := AffineSpace.map n ID.subschemeι
-  let gA : 𝔸(n; IC.subscheme) ⟶ 𝔸(n; ID.subscheme) := AffineSpace.map n g
+  let cA : 𝔸(n; IC.subscheme) ⟶ 𝔸(n; X) := AlgebraicGeometry.AffineSpace.map n IC.subschemeι
+  let dA : 𝔸(n; ID.subscheme) ⟶ 𝔸(n; Y) := AlgebraicGeometry.AffineSpace.map n ID.subschemeι
+  let gA : 𝔸(n; IC.subscheme) ⟶ 𝔸(n; ID.subscheme) := AlgebraicGeometry.AffineSpace.map n g
   have hcArange : Set.range cA = (eX.symm C : Set 𝔸(n; X)) :=
     (range_affineSpace_map_subschemeι_vanishingIdeal n C).trans
-      (Scheme.Hom.irreducibleComponentsEquiv_symm_apply_coe (𝔸(n; X) ↘ X)
-        (AffineSpace.isOpenMap_over X) C).symm
+      (AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv_symm_apply_coe (𝔸(n; X) ↘ X)
+        (AlgebraicGeometry.AffineSpace.isOpenMap_over X) C).symm
   have hdArange : Set.range dA = (F : Set 𝔸(n; Y)) :=
     (range_affineSpace_map_subschemeι_vanishingIdeal n D).trans
-      (Scheme.Hom.irreducibleComponentsEquiv_symm_apply_coe (𝔸(n; Y) ↘ Y)
-        (AffineSpace.isOpenMap_over Y) D).symm
-  have hgA : IsDominant gA := isDominant_affineSpace_map n g
-  have hcomp : cA ≫ AffineSpace.map n f = gA ≫ dA := by
-    simpa only [AffineSpace.map_comp] using congrArg (AffineSpace.map n) hg.symm
+      (AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv_symm_apply_coe (𝔸(n; Y) ↘ Y)
+        (AlgebraicGeometry.AffineSpace.isOpenMap_over Y) D).symm
+  have hgA : AlgebraicGeometry.IsDominant gA := isDominant_affineSpace_map n g
+  have hcomp : cA ≫ AlgebraicGeometry.AffineSpace.map n f = gA ≫ dA := by
+    simpa only [AlgebraicGeometry.AffineSpace.map_comp] using congrArg (AlgebraicGeometry.AffineSpace.map n) hg.symm
   refine ⟨F, ?_⟩
-  rw [← hcArange, image_range_eq_of_comp_eq cA gA (AffineSpace.map n f) dA hcomp, ← hdArange]
+  rw [← hcArange, image_range_eq_of_comp_eq cA gA (AlgebraicGeometry.AffineSpace.map n f) dA hcomp, ← hdArange]
   refine Set.Subset.antisymm (closure_minimal (Set.image_subset_range dA _)
     (hdArange ▸ isClosed_of_mem_irreducibleComponents _ F.property)) fun y hy => ?_
   obtain ⟨z, rfl⟩ := hy
@@ -419,27 +421,28 @@ source dominates an irreducible component of its target. -/
   ega "IV 14.5.9" "(d) ⇒ (a), special case",
   ega "IV 18.10.2" "special case", sga "3 VIB 5.6.0" "(i), (ii), special case"]
 theorem universallyOpen_of_locallyQuasiFinite_of_dominant_components
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y)
     (hcomponents : ∀ C : irreducibleComponents X,
       ∃ D : irreducibleComponents Y, closure (f '' (C : Set X)) = (D : Set Y)) :
-    UniversallyOpen f := by
+    AlgebraicGeometry.UniversallyOpen f := by
   rw [universallyOpen_iff_forall_isOpenMap_affineSpaceMap]
   intro n
-  have : LocallyOfFiniteType (AffineSpace.map (ULift.{u} (Fin n)) f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (AffineSpace.isPullback_map f).flip (show LocallyOfFiniteType f from inferInstance)
-  have : LocallyQuasiFinite (AffineSpace.map (ULift.{u} (Fin n)) f) :=
+      (AlgebraicGeometry.AffineSpace.isPullback_map f).flip (show AlgebraicGeometry.LocallyOfFiniteType f from inferInstance)
+  have : AlgebraicGeometry.LocallyQuasiFinite (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (AffineSpace.isPullback_map f).flip (show LocallyQuasiFinite f from inferInstance)
-  have : IsLocallyNoetherian 𝔸(ULift.{u} (Fin n); Y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (𝔸(ULift.{u} (Fin n); Y) ↘ Y)
-  exact isOpenMap_of_generalizingMap _
+      (AlgebraicGeometry.AffineSpace.isPullback_map f).flip (show AlgebraicGeometry.LocallyQuasiFinite f from inferInstance)
+  have : AlgebraicGeometry.IsLocallyNoetherian 𝔸(ULift.{u} (Fin n); Y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (𝔸(ULift.{u} (Fin n); Y) ↘ Y)
+  exact AlgebraicGeometry.isOpenMap_of_generalizingMap _
     (generalizingMap_of_locallyQuasiFinite_of_dominant_components
-      (f := AffineSpace.map (ULift.{u} (Fin n)) f)
+      (f := AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f)
       (isGeometricallyUnibranch_affineSpace _ hY)
       (affineSpace_dominant_components _ f hcomponents))
 
 end AlgebraicGeometry
 
 end
+end Stacks

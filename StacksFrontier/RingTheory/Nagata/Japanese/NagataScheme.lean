@@ -82,7 +82,8 @@ and 033R (Lemma 28.13.7).
 
 @[expose] public section
 
-open AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry
 open scoped nonZeroDivisors
 universe u v
 
@@ -386,7 +387,7 @@ KEY INPUTS: `IsJapaneseScheme` hypothesis `hZ`; basic opens form a basis
 quasi-compactness of the affine `W` (`PrimeSpectrum.compactSpace`); the dictionary
 `⋃ D(gᵢ) = Spec B ↔ Ideal.span {gᵢ} = ⊤`. -/
 lemma exists_japanese_localizationSpan_cover
-    (Z : Scheme.{u}) [IsIntegral Z] (hZ : IsJapaneseScheme Z)
+    (Z : Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] (hZ : IsJapaneseScheme Z)
     (W : Z.affineOpens) [Nonempty W.val] :
     haveI : IsDomain Γ(Z, W.val) := IsIntegral.component_integral W.val
     ∃ (t : Finset Γ(Z, W.val))
@@ -473,7 +474,7 @@ are away-localizations of Japanese charts (`exists_japanese_localizationSpan_cov
 Lemma 1 `isJapaneseRing_localizationAway`), then glue Japanese-ness up the cover
 (`isJapaneseRing_of_localizationSpan`, Lemma 2). This body is COMPLETE (no open goals);
 the remaining content lives in the three sub-lemmas above. -/
-lemma isJapaneseScheme_forall_affineOpens (Z : Scheme.{u}) [IsIntegral Z] (hZ : IsJapaneseScheme Z)
+lemma isJapaneseScheme_forall_affineOpens (Z : Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] (hZ : IsJapaneseScheme Z)
     (W : Z.affineOpens) [Nonempty W.val] :
     haveI : IsDomain Γ(Z, W.val) := IsIntegral.component_integral W.val
     IsJapaneseRing Γ(Z, W.val) := by
@@ -516,7 +517,7 @@ API (`Scheme.IdealSheafData`, `IdealSheafData.vanishingIdeal`, `IdealSheafData.s
 (Stacks 28.13.4 — assumable); `IsJapaneseRing.of_ringEquiv`. -/
 lemma nagata_backward_quotient_japanese (X : Scheme.{u}) [IsLocallyNoetherian X]
     (hZ :
-      ∀ (Z : Scheme.{u}) (f : Z ⟶ X), IsClosedImmersion f → [IsIntegral Z] → IsJapaneseScheme Z)
+      ∀ (Z : Scheme.{u}) (f : Z ⟶ X), IsClosedImmersion f → [AlgebraicGeometry.IsIntegral Z] → IsJapaneseScheme Z)
     (V : X.affineOpens) (p : Ideal Γ(X, V.val)) [hp : p.IsPrime] :
     IsJapaneseRing (Γ(X, V.val) ⧸ p) := by
   -- Claim A: the irreducible closed set `T = closure (fromSpec '' zeroLocus p)`.
@@ -546,12 +547,12 @@ lemma nagata_backward_quotient_japanese (X : Scheme.{u}) [IsLocallyNoetherian X]
   have hrange : Set.range I.subschemeι = Tset := by
     rw [I.range_subschemeι, hI]
     exact Scheme.IdealSheafData.coe_support_vanishingIdeal Tcl
-  have hred : IsReduced I.subscheme :=
+  have hred : AlgebraicGeometry.IsReduced I.subscheme :=
     AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Tcl
   have hirr : IrreducibleSpace I.subscheme :=
     AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I
       (by rwa [hrange])
-  have hZint : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have hZint : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   -- Claim C: `W := j ⁻¹ V` is a nonempty affine open of `Z`.
   set W : (I.subscheme).Opens := I.subschemeι ⁻¹ᵁ V.val with hW
   have hWaff : IsAffineOpen W := V.property.preimage I.subschemeι
@@ -616,7 +617,7 @@ prime is a domain / kernel of a surjection onto a domain is prime
 `IsJapaneseRing` is bundled with `FractionRing`/`integralClosure` data); affine opens are
 a basis (`AlgebraicGeometry.Scheme.affineOpens` / `Opens.isBasis`). -/
 theorem nagata_scheme_forward (X : Scheme.{u}) (hX : IsNagataScheme X) (Z : Scheme.{u}) (f : Z ⟶ X)
-    (hf : IsClosedImmersion f) [IsIntegral Z] : IsJapaneseScheme Z := by
+    (hf : IsClosedImmersion f) [AlgebraicGeometry.IsIntegral Z] : IsJapaneseScheme Z := by
   intro z
   -- The image point `x = f.base z` lies in a Nagata affine open `V` of `X`.
   obtain ⟨V, hxV, hNagata⟩ := hX (f.base z)
@@ -673,7 +674,7 @@ the Japanese-ring property to the specific affine open `Spec (R ⧸ p)`; transpo
 `IsJapaneseRing` across a ring isomorphism. -/
 theorem nagata_scheme_backward (X : Scheme.{u}) [IsLocallyNoetherian X]
     (hZ :
-      ∀ (Z : Scheme.{u}) (f : Z ⟶ X), IsClosedImmersion f → [IsIntegral Z] → IsJapaneseScheme Z) :
+      ∀ (Z : Scheme.{u}) (f : Z ⟶ X), IsClosedImmersion f → [AlgebraicGeometry.IsIntegral Z] → IsJapaneseScheme Z) :
     IsNagataScheme X := by
   intro x
   -- Pick an affine open neighbourhood `V ∋ x` (affine opens form a basis).
@@ -699,9 +700,10 @@ The two directions are isolated as `nagata_scheme_forward` and
 theorem nagata_iff_integral_closed_subschemes_japanese (X : Scheme.{u}) [IsLocallyNoetherian X] :
     IsNagataScheme X ↔
       ∀ (Z : Scheme.{u}) (f : Z ⟶ X),
-        IsClosedImmersion f → [IsIntegral Z] → IsJapaneseScheme Z := by
+        IsClosedImmersion f → [AlgebraicGeometry.IsIntegral Z] → IsJapaneseScheme Z := by
   constructor
   · intro hX Z f hf _
     exact nagata_scheme_forward X hX Z f hf
   · intro hZ
     exact nagata_scheme_backward X hZ
+end Stacks

@@ -23,19 +23,21 @@ commutes with base change: there is a morphism `g' : T_Y ⟶ T` making the squar
 * [Stacks Project, Tag 0EQG](https://stacks.math.columbia.edu/tag/0EQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A coherence for the comparison of pullbacks -/
 
 section Coherence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `AlgebraicGeometry.Space.modulePullbackTriangle_comp_app`, applied to a trivialization along
 `q_Y` followed by a morphism. -/
@@ -281,3 +283,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

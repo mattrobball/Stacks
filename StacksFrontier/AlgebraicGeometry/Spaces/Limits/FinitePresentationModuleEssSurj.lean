@@ -34,16 +34,18 @@ because both have the same twisted comparisons, so it descends to an isomorphism
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -105,7 +107,7 @@ theorem exists_stage_descentDatum (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S h
     (hπ : schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m) ≫ u = π)
     {P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj
       (limitSpace B S hS D hL).property}
-    {G : Modules.{u, u} B S hS V.obj V.property} (hG : G.IsFinitePresentationOnSite)
+    {G : Modules.{u, u} B S hS V.obj V.property} (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (η : (modulePullback B S hS (chartLimitMap B S hS D hL C L)).obj P ≅
       (modulePullback B S hS π).obj G)
     (ψ : (modulePullback B S hS (stageChartPairFst B S hS D hD C m ≫ u)).obj G ⟶
@@ -215,7 +217,7 @@ theorem exists_iso_of_isTwistedTransition
     (hπ : schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m) ≫ u = π)
     {P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj
       (limitSpace B S hS D hL).property}
-    {G : Modules.{u, u} B S hS V.obj V.property} (hG : G.IsFinitePresentationOnSite)
+    {G : Modules.{u, u} B S hS V.obj V.property} (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (η : (modulePullback B S hS (chartLimitMap B S hS D hL C L)).obj P ≅
       (modulePullback B S hS π).obj G)
     (ψ : (modulePullback B S hS (stageChartPairFst B S hS D hD C m ≫ u)).obj G ⟶
@@ -225,7 +227,7 @@ theorem exists_iso_of_isTwistedTransition
       (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m)) u hπ ψ) :
     ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
         (stageAlgebraicSpace B S hS D hD k).property),
-      Q.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite Q) ∧
         Nonempty (P ≅ (modulePullback B S hS
           (limitSpaceProjection B S hS D hL hD k)).obj Q) := by
   obtain ⟨k, huu, hcoc, hid⟩ := exists_stage_descentDatum B S hS hZ D hL hD C
@@ -312,8 +314,8 @@ omit [IsCofiltered I] in
 /-- The variables of the chart system are those of the system, so the essential surjectivity
 statement below carries no chart. -/
 theorem modulePullback_isFinitePresentationOnSite_aux {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
-    {P : Modules.{u, u} B S hS Y.obj Y.property} (hP : P.IsFinitePresentationOnSite) :
-    ((modulePullback B S hS g).obj P).IsFinitePresentationOnSite :=
+    {P : Modules.{u, u} B S hS Y.obj Y.property} (hP : (SheafOfModules.IsFinitePresentationOnSite P)) :
+    (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS g).obj P)) :=
   isFinitePresentationOnSite_modulePullback B S hS g P hP
 
 /-- **Stacks 07V7, the essential surjectivity clause.**  For a cofiltered system of quasi-compact
@@ -324,10 +326,10 @@ theorem exists_iso_modulePullback_limitProjection
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj
       (limitSpace B S hS D hL).property)
-    (hP : P.IsFinitePresentationOnSite) :
+    (hP : (SheafOfModules.IsFinitePresentationOnSite P)) :
     ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
         (stageAlgebraicSpace B S hS D hD k).property),
-      Q.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite Q) ∧
         Nonempty (P ≅ (modulePullback B S hS
           (limitSpaceProjection B S hS D hL hD k)).obj Q) := by
   classical
@@ -350,3 +352,4 @@ theorem exists_iso_modulePullback_limitProjection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

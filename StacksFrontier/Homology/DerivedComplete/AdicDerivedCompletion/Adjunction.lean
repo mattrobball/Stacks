@@ -30,9 +30,10 @@ of that sequence. This functor is left adjoint to the inclusion of derived-compl
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w x
 
@@ -45,7 +46,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -96,7 +97,7 @@ private theorem koszulPowerTransition_on_wedges_and_unit_on_degree_zero
         element • ⟨ExteriorAlgebra.ιMulti ring 0 (fun index => Fin.elim0 index),
           Koszul.ιMulti_mem 0 (fun index => Fin.elim0 index)⟩ := by
   have specification := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem family))))
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem family))))
   exact ⟨specification.2.2.2.2.1, specification.2.2.2.2.2.1⟩
 
 private theorem moduleSystem_colimit_isHomotopyColimit
@@ -104,7 +105,7 @@ private theorem moduleSystem_colimit_isHomotopyColimit
     [HasExactColimitsOfShape ℕ (ModuleCat.{v} ring)]
     (diagram : ℕ ⥤ CochainComplex (ModuleCat.{v} ring) ℤ)
     [HasCoproduct (diagram ⋙ DerivedCategory.Q).obj] :
-    IsHomotopyColimit (diagram ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (diagram ⋙ DerivedCategory.Q)
       (DerivedCategory.Q.obj (colimit diagram)) :=
   DerivedCategory.isHomotopyColimit_Q_obj_colimit diagram
 
@@ -174,15 +175,15 @@ private theorem koszulPowerDerivedLimit_reflection
       fun K ↦ IsDerivedComplete (Ideal.span (Set.range f)) K
     ∃ L : DerivedCategory (ModuleCat.{v} A) ⥤ P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧
-        ∀ K, IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
+        ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
           ((AdicKoszul.derivedUniverseLift A).obj ((L ⋙ P.ι).obj K)) := by
   intro P
   let completion := KoszulCompletion.completionData f T
   have complete : ∀ object, P (completion.functor.obj object) :=
-    _root_.koszulPowerCompletion_complete A f T completion
+    koszulPowerCompletion_complete A f T completion
   exact ⟨P.lift completion.functor complete,
     ⟨reflectionOfCompletion P completion.functor completion.unit complete
-      (fun object ↦ (_root_.canonicalCompletion_criterion f T object).1)
+      (fun object ↦ (canonicalCompletion_criterion f T object).1)
       (canonicalCompletion_map_unit_isIso f T)⟩,
     fun object ↦ completion.isDerivedLimit object⟩
 
@@ -201,7 +202,7 @@ public theorem koszulPowerDerivedLimitSolution
       fun K ↦ IsDerivedComplete (Ideal.span (Set.range f)) K
     ∃ L : DerivedCategory (ModuleCat.{v} A) ⥤ P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧
-        ∀ K, IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
+        ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
           ((AdicKoszul.derivedUniverseLift A).obj ((L ⋙ P.ι).obj K)) :=
   koszulPowerDerivedLimit_reflection A f T
 
@@ -211,7 +212,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w x
 
@@ -236,10 +237,11 @@ public theorem koszulPowerDerivedLimit_isLeftAdjoint
       fun K ↦ IsDerivedComplete (Ideal.span (Set.range f)) K
     ∃ L : DerivedCategory (ModuleCat.{v} A) ⥤ P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧
-        ∀ K, IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
+        ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
           ((AdicKoszul.derivedUniverseLift A).obj ((L ⋙ P.ι).obj K)) :=
   AdicKoszulAdjunction.koszulPowerDerivedLimitSolution A f T
 
 end AdicKoszulAdjunction
 
 end
+end Stacks

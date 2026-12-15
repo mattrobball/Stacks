@@ -41,13 +41,15 @@ is the degree-`n` component of the unique unital homomorphism of sheaves of grad
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v₁ u₁ v u w
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Site
 
@@ -158,11 +160,12 @@ end SheafOfModules.GradedAlgebra
 /-! ### The induced map for a package of tensor, exterior and symmetric algebras -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F F' F'' : SheafOfModules.{w} (Sheaf.toRingCat J Osharp)}
+  {F F' F'' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The map on degree-`n` symmetric powers induced by a morphism of sheaves of modules, for
 the symmetric algebras carried by two `TensorExteriorSymmetricAlgebras` packages. -/
@@ -203,3 +206,4 @@ theorem mono_symmetricSquareMap_of_retraction (A : TensorExteriorSymmetricAlgebr
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

@@ -42,6 +42,7 @@ categories through `Stacks.LeftDerivedComparisonComp.mapHomotopyCategoryComparis
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,13 +55,14 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {S : Scheme.{u}} {T : BigEtaleSpaceSite S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigEtaleSpaceSite S}
 
 open Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -114,11 +116,11 @@ theorem spacesEtalePullbackToSpacesEtaleModulesHom_underivedCompCompatible
       (Adjunction.leftAdjointCompIso (spacesEtalePullbackAdjunction g)
         (spacesEtalePullbackAdjunction f) (spacesEtalePullbackAdjunction (f ≫ g))
         (spacesEtalePushforwardModulesCompIso f g)).hom
-      (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
+      (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
         (spacesEtalePullbackAdjunction f) (spacesEtalePushforwardToSpacesEtaleModulesIso f))
-      (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem g)
+      (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem g)
         (spacesEtalePullbackAdjunction g) (spacesEtalePushforwardToSpacesEtaleModulesIso g))
-      (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem (f ≫ g))
+      (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem (f ≫ g))
         (spacesEtalePullbackAdjunction (f ≫ g))
         (spacesEtalePushforwardToSpacesEtaleModulesIso (f ≫ g)))
       (modulePullbackCompIso T.fppfSite S T.fppf_mem f g).hom :=
@@ -144,11 +146,11 @@ theorem spacesEtaleMapHomotopyPullbackIso_underivedCompCompatible
     (ComplexShape.up ℤ) (modulePullbackDataTopos_pull_eq_modulePullback f)
     (modulePullbackDataTopos_pull_eq_modulePullback g)
     (modulePullbackDataTopos_pull_eq_modulePullback (f ≫ g))
-    (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
+    (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
       (spacesEtalePullbackAdjunction f) (spacesEtalePushforwardToSpacesEtaleModulesIso f))
-    (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem g)
+    (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem g)
       (spacesEtalePullbackAdjunction g) (spacesEtalePushforwardToSpacesEtaleModulesIso g))
-    (Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem (f ≫ g))
+    (CategoryTheory.Adjunction.mateOfRightIso (modulePullbackAdjunction T.fppfSite S T.fppf_mem (f ≫ g))
       (spacesEtalePullbackAdjunction (f ≫ g))
       (spacesEtalePushforwardToSpacesEtaleModulesIso (f ≫ g)))
     (spacesEtalePullbackToSpacesEtaleModulesIso f) (spacesEtalePullbackToSpacesEtaleModulesIso g)
@@ -323,3 +325,4 @@ theorem smallEtaleSpacesEtaleDerivedPullIso_comp_hom_app {X Y Z : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

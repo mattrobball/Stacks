@@ -88,7 +88,7 @@ the discipline the implementation notes of
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule nonvanishingLocus)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.TensorPowerTrivialize (resTop)

@@ -51,7 +51,7 @@ Gysin classes of the diagonals, and `M_k` is `Stacks.WeilCohomology.ChowMotiveCa
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow
 
 universe u

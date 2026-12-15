@@ -51,10 +51,11 @@ cohomology over a Noetherian affine base, [Stacks, Tag 02O6].
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Ample
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.IsoOverOpen
@@ -71,7 +72,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The generic point of an integral scheme lies in every dense open. -/
 @[ega "I 7.1.10" "special case"]
-theorem genericPoint_mem_of_dense {Z : Scheme.{u}} [IsIntegral Z] {U : Z.Opens}
+theorem genericPoint_mem_of_dense {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] {U : Z.Opens}
     (hU : Dense (U : Set Z)) : genericPoint Z ∈ U := by
   refine ((genericPoint_spec Z).mem_open_set_iff U.isOpen).mpr ?_
   simpa using hU.nonempty
@@ -83,7 +84,7 @@ variable {X Y Z : Scheme.{u}}
 /-- A generic point of the range of a closed immersion from an integral scheme is the image of
 the generic point. -/
 private theorem eq_base_genericPoint_of_isGenericPoint {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] {ξ : X} (hξ : IsGenericPoint ξ (Set.range i.base)) :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] {ξ : X} (hξ : IsGenericPoint ξ (Set.range i.base)) :
     ξ = i.base (genericPoint Z) := by
   have h := (genericPoint_spec Z).image i.continuous
   rw [Set.image_univ, i.isClosedEmbedding.isClosed_range.closure_eq] at h
@@ -93,7 +94,7 @@ private theorem eq_base_genericPoint_of_isGenericPoint {X Z : Scheme.{u}} (i : Z
 integral, `π : Y ⟶ Z` an isomorphism above a dense open `U` of `Z`, `M` an invertible
 `𝒪_Y`-module and `ξ` the generic point of the range of `i`, the stalk of `(π ≫ i)_* M` at `ξ`
 has length one over `𝒪_{X,ξ}`. -/
-theorem length_stalk_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+theorem length_stalk_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (π : Y ⟶ Z) (U : Z.Opens) (hU : Dense (U : Set Z)) [IsIso (π ∣_ U)] (M : Y.Modules)
     [IsInvertibleModule Y M] {ξ : X} (hξ : IsGenericPoint ξ (Set.range i.base)) :
     Module.length (X.presheaf.stalk ξ)
@@ -120,7 +121,7 @@ theorem length_stalk_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [
 /-- **The support clause of the Chow twist.** In the situation of
 `AlgebraicGeometry.ProperCoherenceWitness.length_stalk_pushforward_chowTwist`, and with `π_* M`
 quasi-coherent, the support of `(π ≫ i)_* M` is exactly the range of `i`. -/
-theorem supp_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+theorem supp_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (π : Y ⟶ Z) (U : Z.Opens) (hU : Dense (U : Set Z)) [IsIso (π ∣_ U)] (M : Y.Modules)
     [IsInvertibleModule Y M] [((Scheme.Modules.pushforward π).obj M).IsQuasicoherent] {ξ : X}
     (hξ : IsGenericPoint ξ (Set.range i.base)) :
@@ -144,7 +145,7 @@ theorem supp_pushforward_chowTwist (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegr
 /-- **The support and length clauses of
 `AlgebraicGeometry.ProperCoherenceWitness.ChowTwistGenericStalk`**, for `π_* M` quasi-coherent. -/
 theorem chowTwistGenericStalk_of_isQuasicoherent (X Z Y : Scheme.{u}) (i : Z ⟶ X) (π : Y ⟶ Z)
-    (U : Z.Opens) (M : Y.Modules) (hi : IsClosedImmersion i) (hZ : IsIntegral Z)
+    (U : Z.Opens) (M : Y.Modules) (hi : IsClosedImmersion i) (hZ : AlgebraicGeometry.IsIntegral Z)
     (hU : Dense (U : Set Z)) (hiso : IsIso (π ∣_ U)) (hM : IsInvertibleModule Y M)
     (hqc : ((Scheme.Modules.pushforward π).obj M).IsQuasicoherent) (ξ : X)
     (hξ : IsGenericPoint ξ (Set.range i.base)) :
@@ -172,8 +173,8 @@ theorem hasGenericCoherentWitness : HasGenericCoherentWitness.{u} := by
   have : IsLocallyNoetherian S := hSnoeth
   have : IsProper f := hfproper
   have : IsClosedImmersion i := hi
-  have : IsIntegral Z := hZ
-  have hNX : IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
+  have : AlgebraicGeometry.IsIntegral Z := hZ
+  have hNX : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
   have hLNX : IsLocallyNoetherian X := inferInstance
   obtain ⟨Y, π, U, M, -, hdense, hisoU, hMinv, hMcoh, hπMcoh, hcoh⟩ :=
     exists_chowTwist_forall_isCoherent
@@ -211,8 +212,8 @@ theorem higherDirectImageIsCoherentOverAffineBase :
 `F` coherent, `f_* F` is coherent. -/
 @[stacks 02O5, ega "III 2.2.5" "partial"]
 theorem isCoherent_pushforward {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S]
-    [IsProper f] (F : X.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   (CoherentAbelian.isCoherent_higherDirectImage_zero_iff f F).mp
     (by simpa using higherDirectImageIsCoherent X S f ‹_› ‹_› F ‹_› 0)
 
@@ -221,7 +222,7 @@ and let `F` be a coherent `𝒪_X`-module. Then `Hⁱ(X, F)` is a finite `A`-mod
 Here the base is an affine locally Noetherian scheme and `A` is its ring of global sections. -/
 @[stacks 02O6, ega "III 3.2.3"]
 theorem moduleFinite_cohomology {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [IsAffine S]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
+    [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((moduleGlobalSections X).rightDerived i).obj F)) :=
   moduleFinite_cohomology_of_genericWitness hasGenericCoherentWitness f F i
@@ -229,3 +230,4 @@ theorem moduleFinite_cohomology {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [I
 end AlgebraicGeometry.ProperCoherenceWitness
 
 end
+end Stacks

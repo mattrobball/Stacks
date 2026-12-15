@@ -96,6 +96,7 @@ though not definitionally.
 * [StacksProject 031T](https://stacks.math.columbia.edu/tag/031T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Property `(Rₖ)`: every prime `𝔭` of `A` of height at most `k` has regular localization `A_𝔭`.
@@ -169,6 +170,7 @@ lemma moduleSupportDim_eq_Module_supportDim {R : Type*} [CommRing R] {M : Type*}
 /-! ### `(S₁)` and embedded associated primes -/
 
 namespace Module
+open scoped _root_.Module
 
 /-- Over a Noetherian local ring, a finite module has depth `0` along the maximal ideal exactly
 when the maximal ideal is one of its associated primes. -/
@@ -358,7 +360,7 @@ public theorem forall_minimal_mem_associatedPrimes_iff_min_one_supportDim_le_dep
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] :
     (∀ p ∈ associatedPrimes R M, Minimal (· ∈ associatedPrimes R M) p) ↔
       ∀ p : PrimeSpectrum R,
-        min 1 (supportDim (Localization.AtPrime p.asIdeal)
+        min 1 (_root_.Module.supportDim (Localization.AtPrime p.asIdeal)
             (LocalizedModule p.asIdeal.primeCompl M)) ≤
           (depth (Localization.AtPrime p.asIdeal)
             (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
@@ -590,3 +592,4 @@ public theorem associatedPrimes_minimal_and_height_eq_one_and_iInf_localization_
       (associatedPrimes.subset_of_injective hinj hq)⟩
 
 end
+end Stacks

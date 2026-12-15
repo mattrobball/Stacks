@@ -25,18 +25,20 @@ submodule of the module, then the same holds over `W`.
 * `AlgebraicGeometry.Space.dominationProperty_of_isElementaryDistinguishedSquare`: the step.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport of finiteness along the comparisons of restricted submodules -/
 
@@ -44,9 +46,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 finite type quasi-coherent submodule. -/
 theorem isQuasicoherentOnSite_isFiniteType_etaleSubmoduleRestrict {X Y : AlgebraicSpaces B S hS}
     (g : Y ⟶ X) (hg : IsEtale B S hS g.hom) {M : Modules.{u, u} B S hS X.obj X.property}
-    (K : M.Submodule) (hq : K.toSheafOfModules.IsQuasicoherentOnSite)
+    (K : M.Submodule) (hq : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules))
     (hf : K.toSheafOfModules.IsFiniteType) :
-    (etaleSubmoduleRestrict B S hS g hg K).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS g hg K).toSheafOfModules) ∧
       (etaleSubmoduleRestrict B S hS g hg K).toSheafOfModules.IsFiniteType :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
       (etaleSubmoduleRestrictIso B S hS g hg K).symm
@@ -98,11 +100,11 @@ theorem etaleSubmoduleIterToComp_le_iff {X Y Z : AlgebraicSpaces B S hS}
 quasi-coherent**: it is the least upper bound produced by
 `AlgebraicGeometry.Space.exists_submodule_sup_isQuasicoherentOnSite_isFiniteType`. -/
 theorem isQuasicoherentOnSite_isFiniteType_sup {X : AlgebraicSpaces B S hS}
-    {H : Modules.{u, u} B S hS X.obj X.property} (hH : H.IsQuasicoherentOnSite) (K₁
+    {H : Modules.{u, u} B S hS X.obj X.property} (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (K₁
         K₂ : H.Submodule)
-    (h₁ : K₁.toSheafOfModules.IsQuasicoherentOnSite ∧ K₁.toSheafOfModules.IsFiniteType)
-    (h₂ : K₂.toSheafOfModules.IsQuasicoherentOnSite ∧ K₂.toSheafOfModules.IsFiniteType) :
-    (K₁ ⊔ K₂).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite K₁.toSheafOfModules) ∧ K₁.toSheafOfModules.IsFiniteType)
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite K₂.toSheafOfModules) ∧ K₂.toSheafOfModules.IsFiniteType) :
+    (SheafOfModules.IsQuasicoherentOnSite (K₁ ⊔ K₂).toSheafOfModules) ∧
       (K₁ ⊔ K₂).toSheafOfModules.IsFiniteType := by
   obtain ⟨K, hK, hle₁, hle₂, hmin⟩ :=
     exists_submodule_sup_isQuasicoherentOnSite_isFiniteType B S hS hH K₁ K₂ h₁ h₂
@@ -114,12 +116,12 @@ theorem isQuasicoherentOnSite_isFiniteType_sup {X : AlgebraicSpaces B S hS}
 restriction of a quasi-coherent `𝒪_W`-module to a quasi-compact algebraic space étale over `W`
 is contained in the restriction of a finite type quasi-coherent submodule of the module. -/
 def DominationProperty (W : AlgebraicSpaces B S hS) : Prop :=
-  ∀ (F : Modules.{u, u} B S hS W.obj W.property), F.IsQuasicoherentOnSite →
+  ∀ (F : Modules.{u, u} B S hS W.obj W.property), (SheafOfModules.IsQuasicoherentOnSite F) →
     ∀ (Y : AlgebraicSpaces B S hS) (g : Y ⟶ W) (hg : IsEtale B S hS g.hom),
       IsQuasiCompactSpace B S hS Y.obj →
       ∀ G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule,
         G.toSheafOfModules.IsFiniteType →
-          ∃ K : F.Submodule, (K.toSheafOfModules.IsQuasicoherentOnSite ∧
+          ∃ K : F.Submodule, ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
             K.toSheafOfModules.IsFiniteType) ∧ G ≤ etaleSubmoduleRestrict B S hS g hg K
 
 /-- **The affine case of the domination property**, which is
@@ -146,7 +148,7 @@ in the base comes from a section of the fibre product. -/
 theorem exists_pullback_obj_of_app_eq {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H)
     (g : G ⟶ H) (O : BigFppfOver B S hS) (a : F.obj (op O)) (b : G.obj (op O))
     (hab : f.app (op O) a = g.app (op O) b) :
-    ∃ e : (pullback f g).obj (op O),
+    ∃ e : (Limits.pullback f g).obj (op O),
       (pullback.fst f g).app (op O) e = a ∧ (pullback.snd f g).app (op O) e = b := by
   have h : yonedaEquiv.symm a ≫ f = yonedaEquiv.symm b ≫ g := by
     apply yonedaEquiv.injective
@@ -184,7 +186,7 @@ finite type quasi-coherent submodule of `M|_Z`. -/
 private theorem exists_le_etaleSubmoduleRestrict_of_dominationProperty
     {X Y Z Y₁ : AlgebraicSpaces B S hS} {F : Modules.{u, u} B S hS X.obj X.property}
     {h : Z ⟶ X} {hh : IsEtale B S hS h.hom}
-    (hFZ : ((etaleModulePullback.{u, u} B S hS h hh).obj F).IsQuasicoherentOnSite)
+    (hFZ : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS h hh).obj F)))
     (hP : DominationProperty B S hS Z) (a : Y₁ ⟶ Y) (ha : IsEtale B S hS a.hom) (g : Y ⟶ X)
     (hg : IsEtale B S hS g.hom) (hag : IsEtale B S hS (a ≫ g).hom) (c : Y₁ ⟶ Z)
     (hc : IsEtale B S hS c.hom) (hch : IsEtale B S hS (c ≫ h).hom) (hcomm : a ≫ g = c ≫ h)
@@ -192,7 +194,7 @@ private theorem exists_le_etaleSubmoduleRestrict_of_dominationProperty
     (G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule)
     (hG : G.toSheafOfModules.IsFiniteType) :
     ∃ K : ((etaleModulePullback.{u, u} B S hS h hh).obj F).Submodule,
-      (K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) ∧
         etaleSubmoduleCompToIter B S hS c hc h hh hch
           (etaleSubmoduleCongr B S hS hcomm hag hch (etaleSubmoduleAlong B S hS a ha g hg hag G))
           ≤ etaleSubmoduleRestrict B S hS c hc K :=
@@ -204,7 +206,7 @@ private theorem exists_le_etaleSubmoduleRestrict_of_dominationProperty
 /-- **The induction step for the domination property.**  Let `(Uo ⊆ W, f : V ⟶ W)` be an
 elementary distinguished square with `W` quasi-compact and quasi-separated, `Uo` quasi-compact
 and `V` affine.  If `Uo` and `V` have the domination property, so does `W`. -/
-theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -226,9 +228,9 @@ theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ W.property hWqs hVqc fV
   have hgqc : IsQuasiCompact B S hS g.hom :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ W.property hWqs hYqc g.hom
-  have hFU : ((etaleModulePullback.{u, u} B S hS j hj).obj F).IsQuasicoherentOnSite :=
+  have hFU : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS j hj).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS j hj F hF
-  have hFV : ((etaleModulePullback.{u, u} B S hS f hf).obj F).IsQuasicoherentOnSite :=
+  have hFV : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS f hf).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS f hf F hF
   -- the quasi-compact open subspace `Y₀ = g⁻¹(Uo)` of `Y`, étale over `Uo`
   let Y₀ : Subfunctor Y.obj := Uo.preimage g.hom
@@ -266,15 +268,15 @@ theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (
   have hσ₁ : IsEtale B S hS σ₁.hom :=
     @isEtale_of_comp_mono B S hS _ _ _ σ₁.hom Uo.ι (Subfunctor.instMonoFunctorTypeι Uo) hσ₁j
   -- the fibre product `P = Y ×_W V`, étale over both factors
-  have hPalg : IsAlgebraicSpace B S hS (pullback fV g.hom) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback fV g.hom) :=
     isAlgebraicSpace_pullback B S hS fV g.hom hsq.isAlgebraicSpace Y.property W.property
-  have hPqc : IsQuasiCompactSpace B S hS (pullback fV g.hom) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback fV g.hom) :=
     isQuasiCompactSpace_pullback B S hS hZ fV g.hom hsq.isAlgebraicSpace W.property hVqc hYqc hWqs
-  let q : (⟨pullback fV g.hom, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ Y :=
+  let q : (⟨Limits.pullback fV g.hom, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ Y :=
     ObjectProperty.homMk (pullback.snd fV g.hom)
   have hq : IsEtale B S hS q.hom :=
     isEtale_pullback_snd B S hS Y.property W.property hsq.isAlgebraicSpace fV g.hom hsq.isEtale
-  let r : (⟨pullback fV g.hom, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ edsEtale B S hS hsq :=
+  let r : (⟨Limits.pullback fV g.hom, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ edsEtale B S hS hsq :=
     ObjectProperty.homMk (pullback.fst fV g.hom)
   have hr : IsEtale B S hS r.hom :=
     isEtale_pullback_fst B S hS hsq.isAlgebraicSpace W.property Y.property fV g.hom hg
@@ -290,7 +292,7 @@ theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (
   -- a finite type quasi-coherent submodule over `Uo` dominating `ℬ₀` over `V₀`
   obtain ⟨A₂, hA₂, hA₂le⟩ := exists_le_etaleSubmoduleRestrict_of_dominationProperty B S hS hFU
     hPU ι₁ hι₁ f hf hι₁f σ₁ hσ₁ hσ₁j e₁.symm hV₀qc B₀ hB₀.2
-  have hA : (A₁ ⊔ A₂).toSheafOfModules.IsQuasicoherentOnSite ∧
+  have hA : (SheafOfModules.IsQuasicoherentOnSite (A₁ ⊔ A₂).toSheafOfModules) ∧
       (A₁ ⊔ A₂).toSheafOfModules.IsFiniteType :=
     isQuasicoherentOnSite_isFiniteType_sup B S hS hFU A₁ A₂ hA₁ hA₂
   -- Stacks 0853: extend it to `W`
@@ -320,7 +322,7 @@ theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (
   have hBres : etaleSubmoduleRestrict B S hS ι₁ hι₁ (B₀ ⊔ etaleSubmoduleRestrict B S hS f hf A') =
       etaleSubmoduleRestrict B S hS ι₁ hι₁ (etaleSubmoduleRestrict B S hS f hf A') :=
     etaleSubmoduleRestrict_sup_eq_right B S hS ι₁ hι₁ B₀ _ hBA
-  have hBm : (B₀ ⊔ etaleSubmoduleRestrict B S hS f hf A').toSheafOfModules.IsQuasicoherentOnSite ∧
+  have hBm : (SheafOfModules.IsQuasicoherentOnSite (B₀ ⊔ etaleSubmoduleRestrict B S hS f hf A').toSheafOfModules) ∧
       (B₀ ⊔ etaleSubmoduleRestrict B S hS f hf A').toSheafOfModules.IsFiniteType :=
     isQuasicoherentOnSite_isFiniteType_sup B S hS hFV B₀ _ hB₀
       (isQuasicoherentOnSite_isFiniteType_etaleSubmoduleRestrict B S hS f hf A' hA'q hA'f)
@@ -440,3 +442,4 @@ theorem dominationProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

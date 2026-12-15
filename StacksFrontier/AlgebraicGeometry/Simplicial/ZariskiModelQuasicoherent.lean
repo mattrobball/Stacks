@@ -45,11 +45,13 @@ the universe of `AlgebraicGeometry.SimplicialScheme.Modules` and of the model's 
 * [Stacks Project, Tag 07TI](https://stacks.math.columbia.edu/tag/07TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,9 +66,9 @@ respectively, so this is an instance of
 `Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_transport_iff` and not of
 `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff`. -/
 public theorem isQuasicoherentOnSite_zariskiModulesEquivModelModules_iff
-    (X : SimplicialObject Scheme.{u}) (M : Modules X) :
-    ((zariskiModulesEquivModelModules X).functor.obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (M : Modules X) :
+    (SheafOfModules.IsQuasicoherentOnSite ((zariskiModulesEquivModelModules X).functor.obj M)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite M) :=
   @Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_transport_iff.{u, 0, u, u, u}
     (ZariskiOpen X) _ _ _ (zariskiTopology X) (zariskiModelRingedSite X).J
     (Stacks.SheafOfModules.SmallModelSite.equivalence.{u} (C := ZariskiOpen X))
@@ -78,3 +80,4 @@ public theorem isQuasicoherentOnSite_zariskiModulesEquivModelModules_iff
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

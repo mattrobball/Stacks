@@ -71,13 +71,15 @@ sheaf.
 * [Stacks Project, Tag 0AI1](https://stacks.math.columbia.edu/tag/0AI1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -130,14 +132,14 @@ variable (V : Opens X)
 /-- The preimage in `Spec (A/I)` of an open `𝔙` of `𝔛` under the chart point attached to a chart
 `𝔛|_𝔘 ≅ Spf_P A` taken along an arbitrary weak ideal system `P`. -/
 noncomputable def chartPointOnPreimage (I : SpfIndex A P) :
-    Opens ↥(schemeToLTRSObj (Spec (spfQuotientOn A I))) :=
+    Opens ↥(schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))) :=
   (Opens.map (formalChartPointOn U A e I).toHom.base).obj V
 
 /-- The chart point of a chart taken along an arbitrary weak ideal system, restricted to the
 preimage of `𝔙` and read as a morphism into `𝔛`. -/
 noncomputable def chartPointOnMap (I : SpfIndex A P) :
-    (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict (chartPointOnPreimage U A e V I) ⟶ X :=
-  (schemeToLTRSObj (Spec (spfQuotientOn A I))).ofRestrict (chartPointOnPreimage U A e V I)
+    (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict (chartPointOnPreimage U A e V I) ⟶ X :=
+  (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).ofRestrict (chartPointOnPreimage U A e V I)
     ≫ formalChartPointOn U A e I
 
 /-- The chart point restricted to the preimage of `𝔙` has image inside `𝔙`. -/
@@ -150,21 +152,21 @@ theorem range_chartPointOnMap (I : SpfIndex A P) :
 /-- **The chart point of `𝔛` over the preimage of an open `𝔙`, as a morphism into `𝔛|_𝔙`**, for a
 chart taken along an arbitrary weak ideal system. -/
 noncomputable def chartPointOnRestrict (I : SpfIndex A P) :
-    (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict (chartPointOnPreimage U A e V I)
+    (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict (chartPointOnPreimage U A e V I)
       ⟶ X.restrict V :=
-  { toHom := PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom
+  { toHom := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom
       (chartPointOnMap U A e V I).toHom (range_chartPointOnMap U A e V I)
     isLocalHom := by
       intro q
       set j := (X.ofRestrict V).toHom with hj
-      set l := PresheafedSpace.IsOpenImmersion.lift j (chartPointOnMap U A e V I).toHom
+      set l := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift j (chartPointOnMap U A e V I).toHom
         (range_chartPointOnMap U A e V I) with hl
       have hfac : l ≫ j = (chartPointOnMap U A e V I).toHom :=
-        PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
+        AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
       have h1 : IsLocalHom ((l ≫ j).stalkMap q).val := by
         rw [hfac]; exact (chartPointOnMap U A e V I).isLocalHom q
-      rw [PresheafedSpace.stalkMap.comp] at h1
-      have : IsIso (j.stalkMap (l.base q)) := PresheafedSpace.IsOpenImmersion.stalk_iso j _
+      rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at h1
+      have : IsIso (j.stalkMap (l.base q)) := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso j _
       have h2 : IsLocalHom (inv (j.stalkMap (l.base q))).val :=
         TopCommRingCat.isLocalHom_val_of_isIso _
       have h3 : l.stalkMap q
@@ -177,7 +179,7 @@ noncomputable def chartPointOnRestrict (I : SpfIndex A P) :
 theorem chartPointOnRestrict_comp_ofRestrict (I : SpfIndex A P) :
     chartPointOnRestrict U A e V I ≫ X.ofRestrict V = chartPointOnMap U A e V I :=
   LocallyTopologicallyRingedSpace.Hom.ext'
-    (PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom
       (chartPointOnMap U A e V I).toHom (range_chartPointOnMap U A e V I))
 
 /-- **The restricted chart points are jointly surjective onto `𝔙`**, for a chart taken along an
@@ -191,7 +193,7 @@ theorem exists_chartPointOnRestrict_base_eq (hVU : V ≤ U) (I : SpfIndex A P)
     change (formalChartPointOn U A e I).toHom.base y ∈ V
     rw [hy]; exact x.property
   refine ⟨⟨y, hyQ⟩, Subtype.ext ?_⟩
-  have hbase := congrArg (fun m : (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+  have hbase := congrArg (fun m : (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
       (chartPointOnPreimage U A e V I) ⟶ X => m.toHom.base)
     (chartPointOnRestrict_comp_ofRestrict U A e V I)
   exact (congrFun (congrArg (fun k => (ConcreteCategory.hom k : _ → _)) hbase) ⟨y, hyQ⟩).trans hy
@@ -228,7 +230,7 @@ theorem restrict_hom_ext_of_chartOn (I₀ : SpfIndex A P) (hVU : V ≤ U) {Y : L
   refine (cancel_mono (m1 ≫ inv ((X.ofRestrict V).toHom.c.app (op WX)))).1 ?_
   refine formalChartPointOn_hom_ext_of_le U A e (hWXV.trans hVU) fun I => ?_
   -- The two further comparison isomorphisms, over the preimage of `WX`.
-  set m3 := ((schemeToLTRSObj (Spec (spfQuotientOn A I))).ofRestrict
+  set m3 := ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).ofRestrict
       (chartPointOnPreimage U A e V I)).toHom.c.app
       (op ((Opens.map (formalChartPointOn U A e I).toHom.base).obj WX)) with hm3
   have : IsIso m3 := by
@@ -236,15 +238,15 @@ theorem restrict_hom_ext_of_chartOn (I₀ : SpfIndex A P) (hVU : V ≤ U) {Y : L
     exact isIso_ofRestrict_toHom_c_app (chartPointOnPreimage U A e V I) fun z hz => hWXV hz
   have hop : (Opens.map (chartPointOnMap U A e V I).toHom.base).obj WX
       = (Opens.map (chartPointOnRestrict U A e V I ≫ X.ofRestrict V).toHom.base).obj WX :=
-    congrArg (fun m : (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+    congrArg (fun m : (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
         (chartPointOnPreimage U A e V I) ⟶ X => (Opens.map m.toHom.base).obj WX)
       (chartPointOnRestrict_comp_ofRestrict U A e V I).symm
-  set mm := ((schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+  set mm := ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
       (chartPointOnPreimage U A e V I)).presheaf.map (eqToHom (congrArg op hop)) with hmm
   have : IsIso mm := by rw [hmm]; infer_instance
   have keyc : (chartPointOnRestrict U A e V I ≫ X.ofRestrict V).toHom.c.app (op WX)
       = (chartPointOnMap U A e V I).toHom.c.app (op WX) ≫ mm :=
-    PresheafedSpace.congr_app (congrArg LocallyTopologicallyRingedSpace.Hom.toHom
+    AlgebraicGeometry.PresheafedSpace.congr_app (congrArg LocallyTopologicallyRingedSpace.Hom.toHom
       (chartPointOnRestrict_comp_ofRestrict U A e V I)) (op WX)
   have hnat := (chartPointOnRestrict U A e V I).toHom.c.naturality
     (eqToHom (congrArg op hW.symm))
@@ -305,14 +307,14 @@ variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 /-- The point `Spec (A/I) → Spfw A` of McQuillan's formal spectrum, as a morphism of McQuillan
 formal schemes. -/
 noncomputable def spfwMcQuillanFormalSchemePoint (I : WeakIdealsOfDefinition A) :
-    schemeToMcQuillanFormalScheme.obj (Spec (spfQuotientOn A I)) ⟶ spfwMcQuillanFormalScheme A hA :=
+    schemeToMcQuillanFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotientOn A I)) ⟶ spfwMcQuillanFormalScheme A hA :=
   ObjectProperty.homMk (spfQuotientPointOn A (weaklyPreAdmissibleSpfIndex A hA.1) I)
 
 /-- The points of McQuillan's formal spectrum are compatible with the transition maps of the
 system of quotients. -/
 theorem schemeToMcQuillanFormalScheme_map_comp_spfwMcQuillanFormalSchemePoint
     {I J : WeakIdealsOfDefinition A} (h : I.val ≤ J.val) :
-    schemeToMcQuillanFormalScheme.map (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+    schemeToMcQuillanFormalScheme.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
           ≫ spfwMcQuillanFormalSchemePoint A hA I
       = spfwMcQuillanFormalSchemePoint A hA J :=
   InducedCategory.hom_ext (spfQuotientTransitionOn_comp_spfQuotientPointOn A
@@ -322,50 +324,50 @@ theorem schemeToMcQuillanFormalScheme_map_comp_spfwMcQuillanFormalSchemePoint
 condition in this setting as soon as all the schemes `Spec (A/I_λ)` do: it is its own weak affine
 formal chart. -/
 theorem isSizeBoundedMcQuillanFormalScheme_spfwLTRS {κ : Cardinal.{u}}
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ) :
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ) :
     IsSizeBoundedMcQuillanFormalScheme κ (spfwLTRS A hA.1) := fun _ =>
   ⟨⊤, trivial, TopCommRingCat.of A, inferInstance, hA, hsize,
-    ⟨PresheafedSpace.restrictTopIso _⟩⟩
+    ⟨AlgebraicGeometry.PresheafedSpace.restrictTopIso _⟩⟩
 
 variable {κ : Cardinal.{u}} {Y : McQuillanFormalScheme.{u}}
 
 /-- The quotient `Spec (A/I)` by a weak ideal of definition, as an object of the cutoff category
 `Sch_κ`. -/
 noncomputable def spfwCutoffQuotient
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ)
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ)
     (I : WeakIdealsOfDefinition A) : (schemeCutoff κ).FullSubcategory :=
-  ⟨Spec (spfQuotientOn A I), hsize I⟩
+  ⟨AlgebraicGeometry.Spec (spfQuotientOn A I), hsize I⟩
 
 /-- The morphism `Spec (A/I) → 𝔜` that a transformation of functors of points attaches to the
 point `Spec (A/I) → Spfw A`. -/
 noncomputable def spfwTransValue
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ)
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ)
     (φ : (mcQuillanFormalSchemeFunctorOfPoints κ).obj (spfwMcQuillanFormalScheme A hA) ⟶
       (mcQuillanFormalSchemeFunctorOfPoints κ).obj Y) (I : WeakIdealsOfDefinition A) :
-    schemeToMcQuillanFormalScheme.obj (Spec (spfQuotientOn A I)) ⟶ Y :=
+    schemeToMcQuillanFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotientOn A I)) ⟶ Y :=
   φ.app (op (spfwCutoffQuotient A hsize I)) (spfwMcQuillanFormalSchemePoint A hA I)
 
 /-- The morphisms a transformation of functors of points attaches to the points
 `Spec (A/I) → Spfw A` form a family compatible with the transition maps of the system of
 quotients: this is the naturality of the transformation at those transition maps. -/
 theorem spfQuotientTransition_comp_spfwTransValue
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ)
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ)
     (φ : (mcQuillanFormalSchemeFunctorOfPoints κ).obj (spfwMcQuillanFormalScheme A hA) ⟶
       (mcQuillanFormalSchemeFunctorOfPoints κ).obj Y)
     (I J : WeakIdealsOfDefinition A) (h : I.val ≤ J.val) :
     spfQuotientTransitionOn A h ≫ (spfwTransValue A hA hsize φ I).hom
       = (spfwTransValue A hA hsize φ J).hom := by
   have key : schemeToMcQuillanFormalScheme.map
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
         ≫ spfwTransValue A hA hsize φ I = spfwTransValue A hA hsize φ J := by
     change schemeToMcQuillanFormalScheme.map
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
         ≫ φ.app (op (spfwCutoffQuotient A hsize I)) (spfwMcQuillanFormalSchemePoint A hA I)
       = φ.app (op (spfwCutoffQuotient A hsize J)) (spfwMcQuillanFormalSchemePoint A hA J)
     rw [← schemeToMcQuillanFormalScheme_map_comp_spfwMcQuillanFormalSchemePoint A hA h]
     exact (app_comp_of_natTrans_mcQuillan φ (S := spfwCutoffQuotient A hsize J)
       (T := spfwCutoffQuotient A hsize I)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
       (spfwMcQuillanFormalSchemePoint A hA I)).symm
   exact congrArg InducedCategory.Hom.hom key
 
@@ -383,7 +385,7 @@ of `Spfw A` factors through one of the quotients by
 map `A → Γ(Spfw A, 𝒪)` being `AlgebraicGeometry.isIso_spfwGammaHom`; a general scheme is covered
 by affine opens, and the functor of points of `𝔜` is a Zariski sheaf. -/
 theorem exists_mcQuillanFormalSchemeFunctorOfPoints_map_eq_spfw
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ)
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ)
     (φ : (mcQuillanFormalSchemeFunctorOfPoints κ).obj (spfwMcQuillanFormalScheme A hA) ⟶
       (mcQuillanFormalSchemeFunctorOfPoints κ).obj Y) :
     ∃ f : spfwMcQuillanFormalScheme A hA ⟶ Y,
@@ -404,8 +406,8 @@ theorem exists_mcQuillanFormalSchemeFunctorOfPoints_map_eq_spfw
   set V : S.obj.affineCover.I₀ → S.obj.Opens := fun i => (S.obj.affineCover.f i).opensRange
     with hVdef
   have hV : iSup V = ⊤ := S.obj.affineCover.iSup_opensRange
-  have hVaff : ∀ i, IsAffine (V i).toScheme := fun i =>
-    isAffineOpen_opensRange (S.obj.affineCover.f i)
+  have hVaff : ∀ i, AlgebraicGeometry.IsAffine (V i).toScheme := fun i =>
+    AlgebraicGeometry.isAffineOpen_opensRange (S.obj.affineCover.f i)
   have hVsize : ∀ i, schemeCutoff κ (V i).toScheme := fun i =>
     Scheme.size_lt_of_isOpenImmersion (V i).ι S.property
   refine (isSheafFor_opensCover_mcQuillanFormalSchemePoints Y V hV).isSeparatedFor.ext ?_
@@ -450,7 +452,7 @@ theorem exists_hom_restrict_of_weakChart {κ : Cardinal.{u}}
     {X Y : McQuillanFormalScheme.{u}}
     (U : Opens X.obj) (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsLinearTopology A A] (hA : IsWeaklyAdmissible A)
-    (hsize : ∀ I : WeakIdealsOfDefinition A, (Spec (spfQuotientOn A I)).size < κ)
+    (hsize : ∀ I : WeakIdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A I))) < κ)
     (e : X.obj.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ Spfw A)
     (φ : (mcQuillanFormalSchemeFunctorOfPoints κ).obj X ⟶
       (mcQuillanFormalSchemeFunctorOfPoints κ).obj Y) :
@@ -524,11 +526,11 @@ theorem exists_mcQuillanFormalSchemeFunctorOfPoints_map_eq {κ : Cardinal.{u}}
     have := hlin x
     refine restrict_hom_ext_of_chartOn (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y)
       (weaklyPreAdmissibleSpfIndex (A x).α (hdata x).1.1) inf_le_left fun I => ?_
-    set O : (Spec (spfQuotientOn (A x).α I)).Opens :=
+    set O : (AlgebraicGeometry.Spec (spfQuotientOn (A x).α I)).Opens :=
       chartPointOnPreimage (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y) I with hO
     have hOsize : schemeCutoff κ O.toScheme :=
       Scheme.size_lt_of_isOpenImmersion O.ι ((hdata x).2.1 I)
-    set iso := schemeToLTRSRestrictIso (Spec (spfQuotientOn (A x).α I)) O with hiso
+    set iso := schemeToLTRSRestrictIso (AlgebraicGeometry.Spec (spfQuotientOn (A x).α I)) O with hiso
     set cpr := chartPointOnRestrict (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y) I with hcpr
     have side : ∀ (w : X.obj) (hle : U x ⊓ U y ≤ U w),
         (iso.hom ≫ cpr) ≫ (X.obj.resLE hle ≫ fU w)
@@ -602,3 +604,4 @@ theorem bijective_mcQuillanFormalSchemeFunctorOfPoints_map {κ : Cardinal.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,9 +36,10 @@ neighbourhood `N` of the closure of `f⁻¹ Z₁` into the hypothesis of
 * [Stacks Project, Tag 04NX](https://stacks.math.columbia.edu/tag/04NX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -72,8 +73,9 @@ theorem closure_image_inter_subset_of_closure_inter_subset {R P : Type*} [Topolo
   exact hι K hK ⟨hx, hxA⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -111,3 +113,4 @@ theorem isClosed_range_pointsMap_of_isProper {F G : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

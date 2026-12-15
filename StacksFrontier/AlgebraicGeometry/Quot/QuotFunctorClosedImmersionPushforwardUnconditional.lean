@@ -83,15 +83,17 @@ applied to these modules, so they are switched off in this file.
 * [Stacks Project, Tag 0CZG](https://stacks.math.columbia.edu/tag/0CZG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -100,7 +102,7 @@ variable {D₁ : Type u₁} {D₂ : Type u₂} [Category.{v₁} D₁] [Category.
 
 /-- The isomorphism of constant functors on the one-point category given by `b : A ≅ L M`. -/
 private def constIsoOfIso {A : D₂} {M : D₁} (b : A ≅ L.obj M) :
-    (const (Discrete PUnit.{1})).obj A ≅ (const (Discrete PUnit.{1})).obj M ⋙ L :=
+    (Functor.const (Discrete PUnit.{1})).obj A ≅ (Functor.const (Discrete PUnit.{1})).obj M ⋙ L :=
   NatIso.ofComponents (fun _ ↦ b) (by rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ ⟨⟨⟨⟩⟩⟩; simp)
 
 /-- **Applying a fully faithful functor to quotients, read through an isomorphism, is
@@ -127,12 +129,13 @@ theorem exists_kernelSubobject_comp_map_cokernel_π_eq (hff : L.FullyFaithful) {
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Being proper over the base is a property of the closed set of points and of the morphism
 alone, so it transports along equalities of both. -/
@@ -173,8 +176,8 @@ a quasi-coherent module. -/
 theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_modulePushforward
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
     (H : Modules.{u, u} B S hS Z.obj Z.property)
-    (h : ((modulePushforward B S hS i).obj H).IsQuasicoherentOnSite) :
-    H.IsQuasicoherentOnSite :=
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS i).obj H))) :
+    (SheafOfModules.IsQuasicoherentOnSite H) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso ((modulePullbackCounitIso B S hS i hi).app H)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS i _ h)
 
@@ -183,8 +186,8 @@ of finite presentation then so is `H`, which is `i^*i_*H` by Stacks 04CJ, part (
 theorem isFinitePresentationOnSite_of_isFinitePresentationOnSite_modulePushforward
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
     (H : Modules.{u, u} B S hS Z.obj Z.property)
-    (h : ((modulePushforward B S hS i).obj H).IsFinitePresentationOnSite) :
-    H.IsFinitePresentationOnSite :=
+    (h : (SheafOfModules.IsFinitePresentationOnSite ((modulePushforward B S hS i).obj H))) :
+    (SheafOfModules.IsFinitePresentationOnSite H) :=
   SheafOfModules.IsFinitePresentationOnSite.of_iso ((modulePullbackCounitIso B S hS i hi).app H)
     (isFinitePresentationOnSite_modulePullback B S hS i _ h)
 
@@ -229,7 +232,7 @@ quasi-coherent `𝒪_X`-module `F`.  A closed immersion is affine (Stacks 07U2) 
 def ofIsClosedImmersion (base X Y : AlgebraicSpaces B S hS) (π : X ⟶ Y)
     (hπ : IsClosedImmersion B S hS π.hom) (structureX : X ⟶ base) (structureY : Y ⟶ base)
     (comp : π ≫ structureY = structureX) (F : Modules.{u, u} B S hS X.obj X.property)
-    (quasicoherent : F.IsQuasicoherentOnSite) (separatedX : IsSeparated B S hS structureX.hom)
+    (quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)) (separatedX : IsSeparated B S hS structureX.hom)
     (separatedY : IsSeparated B S hS structureY.hom)
     (finitePresentationX : IsFinitePresentation B S hS structureX.hom)
     (finitePresentationY : IsFinitePresentation B S hS structureY.hom) :
@@ -287,9 +290,9 @@ theorem isQuotModule_of_isQuotModule_modulePushforward
   have hcomp : D.baseChangeOfMap T ≫ (D.targetSituation h).projection T =
       D.sourceSituation.projection T :=
     D.baseChangeOfMap_comp_inclusion T
-  have hQqc : Q.IsQuasicoherentOnSite :=
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite Q) :=
     isQuasicoherentOnSite_of_isQuasicoherentOnSite_modulePushforward B S hS _ hi Q hqc
-  have hQfp : Q.IsFinitePresentationOnSite :=
+  have hQfp : (SheafOfModules.IsFinitePresentationOnSite Q) :=
     isFinitePresentationOnSite_of_isFinitePresentationOnSite_modulePushforward B S hS _ hi Q hfp
   refine ⟨hQqc, ?_, hQfp, ?_⟩
   · exact hcomp ▸ @isFlatOver_of_isFlatOver_modulePushforward B S hS _ _ _ (D.baseChangeOfMap T)
@@ -317,7 +320,7 @@ theorem kernelSubobject_comp_map_quotientProjection_injective
         (D.sourceSituation.quotientProjection T K)) :=
   have := preservesEpimorphisms_modulePushforward_of_isClosedImmersion B S hS _
     (D.isClosedImmersion_baseChangeOfMap hπ T)
-  Functor.kernelSubobject_comp_map_cokernel_π_injective
+  CategoryTheory.Functor.kernelSubobject_comp_map_cokernel_π_injective
     (D.fullyFaithfulPushforwardBaseChangeOfMap hπ T) b
 
 /-- **Every member of `Quot_{G/Y/B}(T)` is the direct image of a member of `Quot_{F/X/B}(T)`**,
@@ -338,7 +341,7 @@ theorem exists_kernelSubobject_comp_map_quotientProjection_eq
     ∃ K ∈ D.sourceSituation.properlySupportedQuotients T, kernelSubobject
       (b.hom ≫ (modulePushforward B S hS (D.baseChangeOfMap T)).map
         (D.sourceSituation.quotientProjection T K)) = K' := by
-  obtain ⟨K, hK, ⟨ι⟩⟩ := Functor.exists_kernelSubobject_comp_map_cokernel_π_eq
+  obtain ⟨K, hK, ⟨ι⟩⟩ := CategoryTheory.Functor.exists_kernelSubobject_comp_map_cokernel_π_eq
     (D.fullyFaithfulPushforwardBaseChangeOfMap hπ T) b K'
     (essImage_modulePushforward_cokernel_arrow B S hS _
       (D.isClosedImmersion_baseChangeOfMap hπ T) ⟨_, ⟨b.symm⟩⟩ K')
@@ -400,3 +403,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

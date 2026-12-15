@@ -242,7 +242,7 @@ Noetherian domain `R = 𝒪_{X,x}`; by Tag 0AV3 the first of those is a reflexiv
 two stalks are abstractly isomorphic.  Composing `r` with such an isomorphism gives a surjective
 endomorphism of a Noetherian module, hence an injective one, so `r` is injective and `s` is
 bijective. -/
-public theorem isReflexive_dualSheaf_of_isFinitePresentation (X : Scheme.{u}) [IsIntegral X]
+public theorem isReflexive_dualSheaf_of_isFinitePresentation (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (F : X.Modules) [F.IsFiniteType] [F.IsFinitePresentation]
     [(dualSheaf F).IsFinitePresentation]
     [(dualSheaf (dualSheaf F)).IsFinitePresentation] :
@@ -278,7 +278,7 @@ public theorem isReflexive_dualSheaf_of_isFinitePresentation (X : Scheme.{u}) [I
   have hsplit : r.comp s = LinearMap.id := by
     rw [← stalkHom_comp, toDoubleDual_dualMap_comp F, stalkHom_id]
   have hrs : ∀ a, r (s a) = a := fun a => LinearMap.congr_fun hsplit a
-  have : IsNoetherian R (modStalk (dualSheaf F) x) :=
+  have : _root_.IsNoetherian R (modStalk (dualSheaf F) x) :=
     isNoetherian_of_linearEquiv e1.symm
   -- A surjective endomorphism of a Noetherian module is injective.
   have hrsurj : Function.Surjective r := fun a => ⟨s a, hrs a⟩
@@ -295,7 +295,7 @@ public theorem isReflexive_dualSheaf_of_isFinitePresentation (X : Scheme.{u}) [I
 granted that the dual of a coherent module is coherent.  That assumption is Tag 01Y2 at
 `𝒢 = 𝒪_X`; it is used only to supply the finite-presentation hypotheses of
 `isReflexive_dualSheaf_of_isFinitePresentation`, through Tag 01BW. -/
-public theorem isReflexive_dualSheaf_of_isCoherent (X : Scheme.{u}) [IsIntegral X]
+public theorem isReflexive_dualSheaf_of_isCoherent (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X]
     (hDualCoh : ∀ G : X.Modules, _root_.Stacks.SheafOfModules.IsCoherent G →
       _root_.Stacks.SheafOfModules.IsCoherent (dualSheaf G))
@@ -304,14 +304,14 @@ public theorem isReflexive_dualSheaf_of_isCoherent (X : Scheme.{u}) [IsIntegral 
   have key : ∀ G : X.Modules, _root_.Stacks.SheafOfModules.IsCoherent G →
       G.IsFinitePresentation := fun G hG => by
     have := _root_.Stacks.SheafOfModules.IsCoherent.sheafOfModules G hG
-    exact _root_.isFinitePresentation_of_isCoherent G
+    exact isFinitePresentation_of_isCoherent G
   have h1 := hDualCoh F hF
   have : F.IsFinitePresentation := key F hF
   have : (dualSheaf F).IsFinitePresentation := key _ h1
   have : (dualSheaf (dualSheaf F)).IsFinitePresentation := key _ (hDualCoh _ h1)
   have : F.IsFiniteType := by
     have := _root_.Stacks.SheafOfModules.IsCoherent.sheafOfModules F hF
-    exact _root_.SheafOfModules.IsCoherent.isFiniteType
+    exact Root.SheafOfModules.IsCoherent.isFiniteType
   exact isReflexive_dualSheaf_of_isFinitePresentation X F
 
 /-- **Stacks, Tag 0EBH, the adjunction**, on an integral locally Noetherian scheme, from the
@@ -321,7 +321,7 @@ single assumption that the dual of a coherent module is coherent — Tag 01Y2 at
 it is supplied by `isReflexive_dualSheaf_of_isCoherent`.  The tag is withheld for the same
 reason as there: the conclusion implies the hypothesis, so the statement is weaker than Tag
 0EBH. -/
-public noncomputable def reflexiveHullAdjunctionOfCoherentDual (X : Scheme.{u}) [IsIntegral X]
+public noncomputable def reflexiveHullAdjunctionOfCoherentDual (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X]
     (hDualCoh : ∀ F : X.Modules, _root_.Stacks.SheafOfModules.IsCoherent F →
       _root_.Stacks.SheafOfModules.IsCoherent (dualSheaf F)) :

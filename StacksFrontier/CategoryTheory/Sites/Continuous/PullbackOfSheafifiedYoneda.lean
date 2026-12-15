@@ -29,13 +29,15 @@ This is the analogue of `sheafPullback_sheafify_yoneda_natIso` for sheaves of se
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u₁
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v} C] {D : Type u₁} [Category.{v} D]
   (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -221,3 +223,4 @@ def sheafifiedYonedaCompSheafPullbackIso :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

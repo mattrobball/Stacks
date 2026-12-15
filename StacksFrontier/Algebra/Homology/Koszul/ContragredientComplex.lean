@@ -40,6 +40,7 @@ finite family `f` in `A`, it produces a direct system of cochain complexes index
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace Koszul
@@ -174,3 +175,4 @@ noncomputable def koszulHomColimitMap {r : ℕ} (f : Fin r → A)
   colim.map (koszulHomDiagramMap f g)
 
 end Koszul
+end Stacks

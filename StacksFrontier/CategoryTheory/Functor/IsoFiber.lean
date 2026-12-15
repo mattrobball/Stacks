@@ -54,17 +54,19 @@ same object `x`.
 
 @[expose] public section
 
+namespace Stacks
 universe v v₁ v₂ u u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open CategoryTheory.Limits
 
-variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
+variable {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D]
 
 /-- The objects of `CostructuredArrow F x` whose structure arrow is an isomorphism. -/
 public abbrev IsIsoCostructuredArrow (F : C ⥤ D) (x : D) :
-    ObjectProperty (CostructuredArrow F x) := fun t => IsIso t.hom
+    CategoryTheory.ObjectProperty (CategoryTheory.CostructuredArrow F x) := fun t => CategoryTheory.IsIso t.hom
 
 /-- The *iso-fibre* of `F` over `x`: objects of `C` together with an isomorphism from their
 image to `x`. -/
@@ -87,16 +89,16 @@ public theorem IsoFiber.ext {F : C ⥤ D} {x : D} {a b : IsoFiber F x}
 public instance IsIsoCostructuredArrow.isClosedUnderIsomorphisms (F : C ⥤ D) (x : D) :
     (IsIsoCostructuredArrow F x).IsClosedUnderIsomorphisms where
   of_iso {t t'} e ht := by
-    have : IsIso t.hom := ht
-    change IsIso t'.hom
-    rw [← CostructuredArrow.w e.inv]
+    have : CategoryTheory.IsIso t.hom := ht
+    change CategoryTheory.IsIso t'.hom
+    rw [← CategoryTheory.CostructuredArrow.w e.inv]
     infer_instance
 
 /-! ### The iso-fibre of a categorical pullback -/
 
 section Pullback
 
-variable {E : Type u} [Category.{v} E]
+variable {E : Type u} [CategoryTheory.Category.{v} E]
 
 /-- The functor taking a point of a categorical pullback to the image of its first
 component. -/
@@ -109,8 +111,8 @@ public def categoricalPullbackFst (F : C ⥤ E) (G : D ⥤ E) :
 /-- The property, on a pair of costructured arrows into one and the same object, that both
 structure arrows are isomorphisms. -/
 public abbrev IsIsoCostructuredArrowPair (F : C ⥤ E) (G : D ⥤ E) (x : E) :
-    ObjectProperty (CostructuredArrow F x × CostructuredArrow G x) :=
-  fun y => IsIso y.1.hom ∧ IsIso y.2.hom
+    CategoryTheory.ObjectProperty (CategoryTheory.CostructuredArrow F x × CategoryTheory.CostructuredArrow G x) :=
+  fun y => CategoryTheory.IsIso y.1.hom ∧ CategoryTheory.IsIso y.2.hom
 
 /-- Being a pair of isomorphisms is invariant under isomorphism of pairs of costructured
 arrows. -/
@@ -118,9 +120,9 @@ public instance IsIsoCostructuredArrowPair.isClosedUnderIsomorphisms
     (F : C ⥤ E) (G : D ⥤ E) (x : E) :
     (IsIsoCostructuredArrowPair F G x).IsClosedUnderIsomorphisms where
   of_iso e ht :=
-    ⟨ObjectProperty.prop_of_iso (IsIsoCostructuredArrow F x)
+    ⟨CategoryTheory.ObjectProperty.prop_of_iso (IsIsoCostructuredArrow F x)
         ((CategoryTheory.Prod.fst _ _).mapIso e) ht.1,
-      ObjectProperty.prop_of_iso (IsIsoCostructuredArrow G x)
+      CategoryTheory.ObjectProperty.prop_of_iso (IsIsoCostructuredArrow G x)
         ((CategoryTheory.Prod.snd _ _).mapIso e) ht.2⟩
 
 /-- The arrows into `x` above `categoricalPullbackFst F G` are the same as pairs of an arrow
@@ -130,42 +132,42 @@ isomorphism; recovering a point of the categorical pullback from a pair uses tha
 arrow of the target is invertible. -/
 @[implicit_reducible]
 public noncomputable def costructuredArrowCategoricalPullbackEquiv
-    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : IsGroupoid E) :
-    CostructuredArrow (categoricalPullbackFst F G) x ≌
-      (CostructuredArrow F x × CostructuredArrow G x) := by
+    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : CategoryTheory.IsGroupoid E) :
+    CategoryTheory.CostructuredArrow (categoricalPullbackFst F G) x ≌
+      (CategoryTheory.CostructuredArrow F x × CategoryTheory.CostructuredArrow G x) := by
   let := hE
   let P := categoricalPullbackFst F G
-  let Q : CostructuredArrow P x ⥤ (CostructuredArrow F x × CostructuredArrow G x) :=
+  let Q : CategoryTheory.CostructuredArrow P x ⥤ (CategoryTheory.CostructuredArrow F x × CategoryTheory.CostructuredArrow G x) :=
     { obj t :=
-        (CostructuredArrow.mk (S := F) (T := x) t.hom,
-          CostructuredArrow.mk (S := G) (T := x) (t.left.iso.inv ≫ t.hom))
+        (CategoryTheory.CostructuredArrow.mk (S := F) (T := x) t.hom,
+          CategoryTheory.CostructuredArrow.mk (S := G) (T := x) (t.left.iso.inv ≫ t.hom))
       map {X Y} m :=
-        (CostructuredArrow.homMk m.left.fst (CostructuredArrow.w m),
-          CostructuredArrow.homMk m.left.snd
+        (CategoryTheory.CostructuredArrow.homMk m.left.fst (CategoryTheory.CostructuredArrow.w m),
+          CategoryTheory.CostructuredArrow.homMk m.left.snd
             (((reassoc_of% (CategoricalPullback.Hom.w' m.left)) Y.hom).trans
-              (X.left.iso.inv ≫= CostructuredArrow.w m))) }
-  let : Q.Faithful := ⟨fun h => CostructuredArrow.ext _ _ (CategoricalPullback.hom_ext
+              (X.left.iso.inv ≫= CategoryTheory.CostructuredArrow.w m))) }
+  let : Q.Faithful := ⟨fun h => CategoryTheory.CostructuredArrow.ext _ _ (CategoricalPullback.hom_ext
     (congrArg (fun z => z.1.left) h) (congrArg (fun z => z.2.left) h))⟩
   let : Q.Full := by
     refine ⟨fun {a b} m => ?_⟩
-    have hm₁ : F.map m.1.left ≫ b.hom = a.hom := CostructuredArrow.w m.1
+    have hm₁ : F.map m.1.left ≫ b.hom = a.hom := CategoryTheory.CostructuredArrow.w m.1
     have hm₂ : G.map m.2.left ≫ b.left.iso.inv ≫ b.hom = a.left.iso.inv ≫ a.hom :=
-      CostructuredArrow.w m.2
+      CategoryTheory.CostructuredArrow.w m.2
     let pbm : a.left ⟶ b.left :=
       { fst := m.1.left
         snd := m.2.left
         w := by
           have haux : G.map m.2.left ≫ b.left.iso.inv = a.left.iso.inv ≫ F.map m.1.left :=
-            (cancel_mono b.hom).1 (by simp only [Category.assoc, hm₁, hm₂])
+            (CategoryTheory.cancel_mono b.hom).1 (by simp only [CategoryTheory.Category.assoc, hm₁, hm₂])
           simpa using (a.left.iso.hom ≫= haux =≫ b.left.iso.hom).symm }
-    exact ⟨CostructuredArrow.homMk pbm (by
+    exact ⟨CategoryTheory.CostructuredArrow.homMk pbm (by
       simpa [P, categoricalPullbackFst, pbm] using hm₁), by ext <;> rfl⟩
   let : Q.EssSurj := by
-    refine ⟨fun y => ⟨⟨⟨y.1.left, y.2.left, asIso y.1.hom ≪≫ (asIso y.2.hom).symm⟩, ⟨⟨⟩⟩,
+    refine ⟨fun y => ⟨⟨⟨y.1.left, y.2.left, CategoryTheory.asIso y.1.hom ≪≫ (CategoryTheory.asIso y.2.hom).symm⟩, ⟨⟨⟩⟩,
       y.1.hom⟩, ?_⟩⟩
-    refine ⟨eqToIso (Prod.ext (CostructuredArrow.obj_ext _ _ rfl ?_)
-      (CostructuredArrow.obj_ext _ _ rfl ?_))⟩ <;>
-      simp [Q, P, categoricalPullbackFst, CostructuredArrow.hom]
+    refine ⟨CategoryTheory.eqToIso (Prod.ext (CategoryTheory.CostructuredArrow.obj_ext _ _ rfl ?_)
+      (CategoryTheory.CostructuredArrow.obj_ext _ _ rfl ?_))⟩ <;>
+      simp [Q, P, categoricalPullbackFst, CategoryTheory.CostructuredArrow.hom]
   let : Q.IsEquivalence := { }
   exact Q.asEquivalence
 
@@ -173,8 +175,8 @@ public noncomputable def costructuredArrowCategoricalPullbackEquiv
 point itself. -/
 @[simp]
 public theorem costructuredArrowCategoricalPullbackEquiv_functor_obj_fst_hom
-    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : IsGroupoid E)
-    (t : CostructuredArrow (categoricalPullbackFst F G) x) :
+    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : CategoryTheory.IsGroupoid E)
+    (t : CategoryTheory.CostructuredArrow (categoricalPullbackFst F G) x) :
     ((costructuredArrowCategoricalPullbackEquiv F G x hE).functor.obj t).1.hom = t.hom :=
   rfl
 
@@ -182,8 +184,8 @@ public theorem costructuredArrowCategoricalPullbackEquiv_functor_obj_fst_hom
 through the comparison isomorphism carried by the point. -/
 @[simp]
 public theorem costructuredArrowCategoricalPullbackEquiv_functor_obj_snd_hom
-    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : IsGroupoid E)
-    (t : CostructuredArrow (categoricalPullbackFst F G) x) :
+    (F : C ⥤ E) (G : D ⥤ E) (x : E) (hE : CategoryTheory.IsGroupoid E)
+    (t : CategoryTheory.CostructuredArrow (categoricalPullbackFst F G) x) :
     ((costructuredArrowCategoricalPullbackEquiv F G x hE).functor.obj t).2.hom =
       t.left.iso.inv ≫ t.hom :=
   rfl
@@ -194,13 +196,14 @@ public def isoFiberProdEquivalence (F : C ⥤ E) (G : D ⥤ E) (x : E) :
       (IsoFiber F x × IsoFiber G x) where
   functor :=
     { obj y := (⟨y.obj.1, y.property.1⟩, ⟨y.obj.2, y.property.2⟩)
-      map m := (ObjectProperty.homMk m.hom.1, ObjectProperty.homMk m.hom.2) }
+      map m := (CategoryTheory.ObjectProperty.homMk m.hom.1, CategoryTheory.ObjectProperty.homMk m.hom.2) }
   inverse :=
     { obj y := ⟨(y.1.obj, y.2.obj), ⟨y.1.property, y.2.property⟩⟩
-      map m := ObjectProperty.homMk (m.1.hom, m.2.hom) }
-  unitIso := NatIso.ofComponents Iso.refl
-  counitIso := NatIso.ofComponents Iso.refl
+      map m := CategoryTheory.ObjectProperty.homMk (m.1.hom, m.2.hom) }
+  unitIso := CategoryTheory.NatIso.ofComponents CategoryTheory.Iso.refl
+  counitIso := CategoryTheory.NatIso.ofComponents CategoryTheory.Iso.refl
 
 end Pullback
 
 end CategoryTheory.Functor
+end Stacks

@@ -36,9 +36,10 @@ monomorphism.
   into a system that is injective at each stage.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 open AlgebraicGeometry
 
 universe u
@@ -46,6 +47,7 @@ universe u
 noncomputable section
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat.Presheaf
 
 variable {C : Type*} [Category C] {X : TopCat.{u}} (P : X.Presheaf C)
 
@@ -172,7 +174,7 @@ theorem coindPush_id (j : J) :
   refine Eq.trans (pi_π_congr ℐ (c.2 ≫ 𝟙 j) c.2 (Category.comp_id c.2) _
     (𝟙 (coindFam ℐ j c)) fun V e => ?_) (Category.comp_id _)
   rw [comp_hom_app, pushCompHom_hom_app, pushIdHom_pushFunctor_hom_app, id_hom_app]
-  exact (ℐ c.1).presheaf.map_comp₃_eq_id _ _ _
+  exact (Stacks.TopCat.Presheaf.map_comp₃_eq_id (ℐ c.1).presheaf _ _ _)
 
 /-- The cocycle law of the coinduced system. -/
 theorem coindPush_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i) :
@@ -189,7 +191,7 @@ theorem coindPush_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i) :
     fun V f => ?_
   rw [comp_hom_app, comp_hom_app, pushCompHom_hom_app, pushCompHom_pushFunctor_hom_app,
     pushCompHom_hom_app, pushFunctor_map_pushCompHom_hom_app]
-  exact (ℐ e.1).presheaf.map_comp₃_eq_map_comp _ _ _ _ _
+  exact (Stacks.TopCat.Presheaf.map_comp₃_eq_map_comp (ℐ e.1).presheaf _ _ _ _ _)
 
 /-- The coinduced system of abelian sheaves over `D`. -/
 def coindSystem : D.AbelianSystem :=
@@ -277,3 +279,4 @@ end SpectralDiagram
 end
 
 end
+end Stacks

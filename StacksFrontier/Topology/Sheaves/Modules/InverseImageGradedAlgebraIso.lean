@@ -39,7 +39,7 @@ identification under `f⁻¹ ⊣ f_*`.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory TopologicalSpace Topology AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensorCoherence
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensorCoherence
 
 universe u
 
@@ -90,7 +90,7 @@ theorem homEquiv_symm_map_mul
   have hθ (n : ℤ) (U : (Opens Y.carrier)ᵒᵖ) (z : (A.piece n).val.obj U) :
       (θ n).val.app ((opensMap f).op.obj U) (pullbackUnit f (A.piece n) U z) =
         (h n).val.app U z := by
-    refine (homEquiv_val_app f (A.piece n) (B.piece n) (θ n) U z).symm.trans ?_
+    refine (Stacks.RingedSpace.homEquiv_val_app f (A.piece n) (B.piece n) (θ n) U z).symm.trans ?_
     change (((pullbackAdjunction f).homEquiv _ _)
       (((pullbackAdjunction f).homEquiv _ _).symm (h n))).val.app U z = _
     rw [Equiv.apply_symm_apply]
@@ -119,73 +119,73 @@ end Stacks.PullbackGradedAlgebra
 
 namespace AlgebraicGeometry.SheafOfModules
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {X Y : TopCat.{u}} (f : Y ⟶ X) (O : TopCat.Sheaf CommRingCat.{u} X)
-  (A : _root_.SheafOfModules.GradedAlgebra.{u, u} (underlyingRingSheaf O))
+  (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O))
   (hf : IsInducing (ConcreteCategory.hom f))
   {R : CategoryTheory.Sheaf.{u, u, u, u + 1} (Opens.grothendieckTopology Y) RingCat.{u}}
-  (a : underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O) ⟶ R)
-  (B : _root_.SheafOfModules.GradedAlgebra.{u, u} R)
+  (a : Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O) ⟶ R)
+  (B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R)
   (e : ∀ n : ℤ, A.piece n ≅
-    (_root_.SheafOfModules.pushforward.{u} (inverseImageRingHom f O)).obj
+    (_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O)).obj
       ((_root_.SheafOfModules.restrictScalars.{u} a).obj (B.piece n)))
 
 /-- The degreewise comparison of
 `AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars` is the
 adjoint transpose of the given identification under `f⁻¹ ⊣ f_*`. -/
-theorem inverseImageGradedAlgebraPieceIsoRestrictScalars_hom (n : ℤ) :
-    (inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n).hom =
-      ((inverseImageAdjunction f O).homEquiv _ _).symm (e n).hom :=
-  ((inverseImageAdjunction f O).homEquiv_counit _ _ (e n).hom).symm
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars_hom (n : ℤ) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n).hom =
+      ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction f O).homEquiv _ _).symm (e n).hom :=
+  ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction f O).homEquiv_counit _ _ (e n).hom).symm
 
 /-- The degreewise comparison of `f⁻¹A` with `B` is multiplicative as soon as the given
 identification of `A` with the direct image of `B` is. -/
-theorem inverseImageGradedAlgebraPieceIsoRestrictScalars_map_mul
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars_map_mul
     (he : ∀ (i j : ℤ) (U : (Opens X)ᵒᵖ) (x : (A.piece i).val.obj U)
       (y : (A.piece j).val.obj U),
       (e (i + j)).hom.val.app U ((A.mul i j).app U x y) =
         (B.mul i j).app ((Opens.map f).op.obj U) ((e i).hom.val.app U x)
           ((e j).hom.val.app U y))
     (i j : ℤ) (V : (Opens Y)ᵒᵖ)
-    (x : ((inverseImageGradedAlgebra f O A).piece i).val.obj V)
-    (y : ((inverseImageGradedAlgebra f O A).piece j).val.obj V) :
-    (inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e (i + j)).hom.val.app V
-        (((inverseImageGradedAlgebra f O A).mul i j).app V x y) =
+    (x : ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebra f O A).piece i).val.obj V)
+    (y : ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebra f O A).piece j).val.obj V) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e (i + j)).hom.val.app V
+        (((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebra f O A).mul i j).app V x y) =
       ((scalarRestrict a B).mul i j).app V
-        ((inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e i).hom.val.app
+        ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e i).hom.val.app
           V x)
-        ((inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e j).hom.val.app
+        ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e j).hom.val.app
           V y) := by
-  simp only [inverseImageGradedAlgebraPieceIsoRestrictScalars_hom]
+  simp only [Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars_hom]
   exact Stacks.PullbackGradedAlgebra.homEquiv_symm_map_mul
-    (AlgebraicGeometry.RingedSpace.inverseImageProjection (ringedSpaceOfSheaf O) f) A
-    (underlyingRingSheaf O).property (scalarRestrict a B) (fun n => (e n).hom) he i j V x y
+    (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f) A
+    (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O).property (scalarRestrict a B) (fun n => (e n).hom) he i j V x y
 
 /-- For `f` inducing, the isomorphism of sheaves of graded `f⁻¹O`-algebras between `f⁻¹A` and
 `B`, read over `f⁻¹O` by restriction of scalars along `a`, induced by an identification of the
 homogeneous pieces of `A` with the direct images of those of `B` compatible with the
 multiplications. -/
-noncomputable def inverseImageGradedAlgebraIsoScalarRestrict
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraIsoScalarRestrict
     (he : ∀ (i j : ℤ) (U : (Opens X)ᵒᵖ) (x : (A.piece i).val.obj U)
       (y : (A.piece j).val.obj U),
       (e (i + j)).hom.val.app U ((A.mul i j).app U x y) =
         (B.mul i j).app ((Opens.map f).op.obj U) ((e i).hom.val.app U x)
           ((e j).hom.val.app U y)) :
-    inverseImageGradedAlgebra f O A ≅ scalarRestrict a B :=
-  isoOfPieceIso (fun n => inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n)
-    (inverseImageGradedAlgebraPieceIsoRestrictScalars_map_mul f O A hf a B e he)
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebra f O A ≅ scalarRestrict a B :=
+  isoOfPieceIso (fun n => Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n)
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars_map_mul f O A hf a B e he)
 
 /-- The component in degree `n` of `inverseImageGradedAlgebraIsoScalarRestrict` is the
 isomorphism `inverseImageGradedAlgebraPieceIsoRestrictScalars` of homogeneous pieces. -/
-@[simp] theorem inverseImageGradedAlgebraIsoScalarRestrict_hom_app
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraIsoScalarRestrict_hom_app
     (he : ∀ (i j : ℤ) (U : (Opens X)ᵒᵖ) (x : (A.piece i).val.obj U)
       (y : (A.piece j).val.obj U),
       (e (i + j)).hom.val.app U ((A.mul i j).app U x y) =
         (B.mul i j).app ((Opens.map f).op.obj U) ((e i).hom.val.app U x)
           ((e j).hom.val.app U y)) (n : ℤ) :
-    (inverseImageGradedAlgebraIsoScalarRestrict f O A hf a B e he).hom.app n =
-      (inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n).hom :=
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraIsoScalarRestrict f O A hf a B e he).hom.app n =
+      (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageGradedAlgebraPieceIsoRestrictScalars f O A hf a B.piece e n).hom :=
   rfl
 
 end AlgebraicGeometry.SheafOfModules

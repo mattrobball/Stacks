@@ -61,7 +61,7 @@ theorem SameRelativeDimension.schemeDeltaDimension_eq (h : SameRelativeDimension
 /-- With the same relative dimensions, the pushforward of a principal divisor along an integral
 closed subscheme is the same cycle. -/
 theorem SameRelativeDimension.principalDivisorPushforward_eq (h : SameRelativeDimension f f')
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) :
     principalDivisorPushforward D f' V hV g = principalDivisorPushforward C f V hV g := by
   simp only [principalDivisorPushforward, h _ V.subschemeι, h.apply]

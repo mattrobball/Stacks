@@ -59,13 +59,14 @@ injective objects on the essentially small étale site
 * [Stacks Project, Tag 073E](https://stacks.math.columbia.edu/tag/073E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
@@ -118,8 +119,9 @@ lemma sheafCompose_preservesInjectiveObjects
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 attribute [local instance 5000] SmallEtale.instHasSheafify
 
@@ -372,7 +374,7 @@ theorem ext_liftedConstantSheaf_moduleToAbelianSheaf_eq_zero
   have : L.Full := hL.full
   have : L.Faithful := hL.faithful
   have : L.Additive := ⟨fun {_ _ _ _} => rfl⟩
-  refine Functor.ext_eq_zero_of_forall_ext_eq_zero.{u + 1} L n (fun e' => ?_) e
+  refine CategoryTheory.Functor.ext_eq_zero_of_forall_ext_eq_zero.{u + 1} L n (fun e' => ?_) e
   exact @Stacks.Cohomology.ObjectSections.ext_eq_zero_of_isTorsionFree _ _
     (SmallEtale.topology B S hS X.obj) _ _ _ _
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) I
@@ -409,8 +411,8 @@ def moduleCohomologyForgetIso (n : ℕ) :
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS X.obj X.property
   letI : HasExt.{u + 1} (Modules.{u, u} B S hS X.obj X.property) := HasExt.standard _
-  (Functor.rightDerivedCompIso _ _ n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (globalSectionsForgetIsoModuleToAbelianSheaf B S hS X) n ≪≫
+  (CategoryTheory.Functor.rightDerivedCompIso _ _ n).symm ≪≫
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (globalSectionsForgetIsoModuleToAbelianSheaf B S hS X) n ≪≫
     ModuleSheafCohomology.comparisonIso (moduleToAbelianSheaf B S hS X)
       (Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})
       (liftedConstantSheaf B S hS X) (globalSectionsCorepresentation B S hS X)
@@ -450,7 +452,7 @@ filtered system of `𝒪_X`-modules, the cohomology being read in abelian groups
 By `moduleCohomologyForgetIso` the cohomology of an `𝒪_X`-module is that of its underlying
 abelian sheaf, which commutes with colimits, and the statement for abelian sheaves is
 `AlgebraicGeometry.Space.isIso_colimit_post_rightDerived_globalSections`. -/
-theorem isIso_colimit_post_moduleCohomology (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_colimit_post_moduleCohomology (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (p : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Modules.{u, u} B S hS X.obj X.property) [HasColimit F] :
@@ -473,3 +475,4 @@ theorem isIso_colimit_post_moduleCohomology (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

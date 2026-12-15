@@ -211,17 +211,17 @@ namespace AlgebraicGeometry
 /-- The structure sheaf `𝒪_X`, read in `AlgebraicGeometry.Scheme.Modules`. The ascription is
 what makes the projections of that category — its presheaf, and the stalk functor on it —
 available on the term. -/
-abbrev Scheme.Modules.unitModule (X : Scheme.{u}) : X.Modules :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.unitModule (X : Scheme.{u}) : X.Modules :=
   SheafOfModules.unit X.ringCatSheaf
 
 /-- The direct image `g_*𝒪_{X'}`, read in `AlgebraicGeometry.Scheme.Modules`. -/
-abbrev Scheme.Modules.pushforwardUnit {X' X : Scheme.{u}} (g : X' ⟶ X) : X.Modules :=
-  (Scheme.Modules.pushforward g).obj (Scheme.Modules.unitModule X')
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit {X' X : Scheme.{u}} (g : X' ⟶ X) : X.Modules :=
+  (Scheme.Modules.pushforward g).obj (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X')
 
 /-- The canonical map `𝒪_X ⟶ g_*𝒪_{X'}` attached to a morphism of schemes `g : X' ⟶ X`: on
 sections over an open `U` it is the comorphism `Γ(X, U) ⟶ Γ(X', g⁻¹U)` of `g`. -/
-def Scheme.Modules.pushforwardUnitHom {X' X : Scheme.{u}} (g : X' ⟶ X) :
-    Scheme.Modules.unitModule X ⟶ Scheme.Modules.pushforwardUnit g :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom {X' X : Scheme.{u}} (g : X' ⟶ X) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g :=
   SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom
 
 /-! ### Breaking a morphism of modules into two short exact sequences -/
@@ -233,14 +233,14 @@ variable {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
 /-- The map from the coimage of `φ` to its target is annihilated by the projection to the
 cokernel of `φ`: both become `φ ≫ coker.π φ = 0` after precomposing with the epimorphism
 `M ⟶ coim φ`. -/
-theorem Scheme.Modules.factorThruCoimage_comp_cokernel_π :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.factorThruCoimage_comp_cokernel_π :
     Abelian.factorThruCoimage φ ≫ cokernel.π φ = 0 := by
   rw [← cancel_epi (Abelian.coimage.π φ), comp_zero, ← Category.assoc, Abelian.coimage.fac,
     cokernel.condition]
 
 /-- **The left half of the four-term sequence of `φ`**: `0 ⟶ ker φ ⟶ M ⟶ coim φ ⟶ 0` is short
 exact, the coimage being by definition the cokernel of `ker φ ⟶ M`. -/
-theorem Scheme.Modules.shortExact_kernel_coimage :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_kernel_coimage :
     (ShortComplex.mk (kernel.ι φ) (Abelian.coimage.π φ) (by simp)).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel (kernel.ι φ))
   mono_f := inferInstance
@@ -249,11 +249,11 @@ theorem Scheme.Modules.shortExact_kernel_coimage :
 /-- **The right half of the four-term sequence of `φ`**: `0 ⟶ coim φ ⟶ N ⟶ coker φ ⟶ 0` is short
 exact. The projection `N ⟶ coker φ` is a cokernel of `coim φ ⟶ N` because it is a cokernel of
 `φ`, which factors through it by the epimorphism `M ⟶ coim φ`. -/
-theorem Scheme.Modules.shortExact_coimage_cokernel :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_coimage_cokernel :
     (ShortComplex.mk (Abelian.factorThruCoimage φ) (cokernel.π φ)
-      (Scheme.Modules.factorThruCoimage_comp_cokernel_π φ)).ShortExact where
+      (Stacks.AlgebraicGeometry.Scheme.Modules.factorThruCoimage_comp_cokernel_π φ)).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _
-    (CokernelCofork.IsColimit.ofπ' _ (Scheme.Modules.factorThruCoimage_comp_cokernel_π φ)
+    (CokernelCofork.IsColimit.ofπ' _ (Stacks.AlgebraicGeometry.Scheme.Modules.factorThruCoimage_comp_cokernel_π φ)
       fun k hk =>
         ⟨cokernel.desc φ k (by rw [← Abelian.coimage.fac φ, Category.assoc, hk, comp_zero]),
           cokernel.π_desc _ _ _⟩)
@@ -272,33 +272,33 @@ variable {X' X : Scheme.{u}} (g : X' ⟶ X)
 
 /-- The stalk map of `𝒪_X ⟶ g_*𝒪_{X'}` on the germ of a section `a` over `U` is the germ of the
 comorphism `g.app U a`. -/
-theorem Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ (x : X') (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ (x : X') (U : X.Opens)
     (hx : g.base x ∈ U) (a : Γ(X, U)) :
-    stalkLinearMap (Scheme.Modules.unitModule X)
+    Stacks.Root.AlgebraicGeometry.stalkLinearMap (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X)
         ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf))
-        (Scheme.Modules.pushforwardUnitHom g) (g.base x)
-        ((Scheme.Modules.unitModule X).presheaf.germ U (g.base x) hx a) =
-      (Scheme.Modules.pushforwardUnit g).presheaf.germ U (g.base x) hx (g.app U a) :=
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g) (g.base x)
+        ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.germ U (g.base x) hx a) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf.germ U (g.base x) hx (g.app U a) :=
   TopCat.Presheaf.stalkFunctor_map_germ_apply (C := Ab.{u}) U (g.base x) hx
-    (Scheme.Modules.Hom.mapPresheaf (Scheme.Modules.pushforwardUnitHom g)) a
+    (Scheme.Modules.Hom.mapPresheaf (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) a
 
 /-- **Injectivity of the stalk map of `𝒪_X ⟶ g_*𝒪_{X'}` at a point of the image.** A germ killed
 by the map has a representative whose comorphism dies on a smaller open, which makes the
 corresponding germ of `𝒪_{X'}` at `x` zero; injectivity of the local-ring map returns a smaller
 open on which the representative itself vanishes. No hypothesis on the fibre is needed. -/
-theorem Scheme.Modules.injective_stalkLinearMap_pushforwardUnitHom (x : X')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.injective_stalkLinearMap_pushforwardUnitHom (x : X')
     (hinj : Function.Injective (g.stalkMap x)) :
-    Function.Injective (stalkLinearMap (Scheme.Modules.unitModule X)
+    Function.Injective (Stacks.Root.AlgebraicGeometry.stalkLinearMap (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X)
       ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf))
-      (Scheme.Modules.pushforwardUnitHom g) (g.base x)) := by
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g) (g.base x)) := by
   rw [injective_iff_map_eq_zero]
   intro m hm
   obtain ⟨U, hU, a, rfl⟩ :=
-    (Scheme.Modules.unitModule X).presheaf.exists_germ_eq m
-  have hm' : (Scheme.Modules.pushforwardUnit g).presheaf.germ U (g.base x) hU (g.app U a) = 0 :=
-    (Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ g x U hU a).symm.trans hm
+    (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.exists_germ_eq m
+  have hm' : (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf.germ U (g.base x) hU (g.app U a) = 0 :=
+    (Stacks.AlgebraicGeometry.Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ g x U hU a).symm.trans hm
   obtain ⟨W, hW, iW1, iW2, heq⟩ :=
-    (Scheme.Modules.pushforwardUnit g).presheaf.germ_eq (g.base x) hU hU (g.app U a) 0
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf.germ_eq (g.base x) hU hU (g.app U a) 0
       (hm'.trans (map_zero _).symm)
   have hres : g.app W (X.presheaf.map iW1.op a) = 0 :=
     (ConcreteCategory.congr_hom (g.naturality iW1.op) a).trans (heq.trans (map_zero _))
@@ -307,19 +307,19 @@ theorem Scheme.Modules.injective_stalkLinearMap_pushforwardUnitHom (x : X')
       (by rw [hres, map_zero])).trans (map_zero _).symm)
   obtain ⟨V, hV, iV1, iV2, heq2⟩ := X.presheaf.germ_eq (g.base x) hW hW
     (X.presheaf.map iW1.op a) 0 (hz.trans (map_zero _).symm)
-  have key : (Scheme.Modules.unitModule X).presheaf.germ V (g.base x) hV
-      ((Scheme.Modules.unitModule X).presheaf.map iV1.op
-        ((Scheme.Modules.unitModule X).presheaf.map iW1.op a)) = 0 :=
+  have key : (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.germ V (g.base x) hV
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.map iV1.op
+        ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.map iW1.op a)) = 0 :=
     (congrArg (ConcreteCategory.hom
-      ((Scheme.Modules.unitModule X).presheaf.germ V (g.base x) hV))
-      (show (Scheme.Modules.unitModule X).presheaf.map iV1.op
-          ((Scheme.Modules.unitModule X).presheaf.map iW1.op a) = 0 from
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.germ V (g.base x) hV))
+      (show (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.map iV1.op
+          ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.map iW1.op a) = 0 from
         heq2.trans (map_zero _))).trans (map_zero _)
   exact (((TopCat.Presheaf.germ_res_apply
-    (Scheme.Modules.unitModule X).presheaf iV1 (g.base x) hV
-      ((Scheme.Modules.unitModule X).presheaf.map iW1.op a)).trans
+    (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf iV1 (g.base x) hV
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.map iW1.op a)).trans
         (TopCat.Presheaf.germ_res_apply
-          (Scheme.Modules.unitModule X).presheaf iW1 (g.base x)
+          (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf iW1 (g.base x)
             (iV1.le hV) a)).symm).trans key
 
 /-- **Surjectivity of the stalk map of `𝒪_X ⟶ g_*𝒪_{X'}` at a one-point fibre of a closed map.**
@@ -328,15 +328,15 @@ local-ring map produces a section of `𝒪_X` over some `W` whose comorphism has
 `x`, hence agrees with it on an open `T ∋ x`, and
 `Stacks.Topology.exists_mem_preimage_le_of_isClosedMap` shrinks `T` to the preimage of an open
 neighbourhood of `g x`, where the two sections agree outright. -/
-theorem Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom (x : X')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom (x : X')
     (hcl : IsClosedMap g.base) (hfib : g.base ⁻¹' {g.base x} ⊆ {x})
     (hsurj : Function.Surjective (g.stalkMap x)) :
-    Function.Surjective (stalkLinearMap (Scheme.Modules.unitModule X)
+    Function.Surjective (Stacks.Root.AlgebraicGeometry.stalkLinearMap (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X)
       ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf))
-      (Scheme.Modules.pushforwardUnitHom g) (g.base x)) := by
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g) (g.base x)) := by
   intro t
   obtain ⟨V, hV, a, rfl⟩ :=
-    (Scheme.Modules.pushforwardUnit g).presheaf.exists_germ_eq t
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf.exists_germ_eq t
   obtain ⟨s, hs⟩ := hsurj (X'.presheaf.germ (g ⁻¹ᵁ V) x hV a)
   obtain ⟨W, hW, r, rfl⟩ := X.presheaf.exists_germ_eq s
   rw [Scheme.Hom.germ_stalkMap_apply] at hs
@@ -355,50 +355,50 @@ theorem Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom (x : X')
       restrictOpen (show Γ(X', g ⁻¹ᵁ V) from a) (g ⁻¹ᵁ (U0 ⊓ W ⊓ V)) (hAT.trans iT2.le) := by
     rw [← restrict_restrict hAT iT1.le (g.app W r),
       ← restrict_restrict hAT iT2.le (show Γ(X', g ⁻¹ᵁ V) from a), heq']
-  refine ⟨(Scheme.Modules.unitModule X).presheaf.germ (U0 ⊓ W ⊓ V)
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.Modules.unitModule X).presheaf.germ (U0 ⊓ W ⊓ V)
     (g.base x) hUmem (restrictOpen r (U0 ⊓ W ⊓ V) hUW), ?_⟩
-  refine (Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ g x (U0 ⊓ W ⊓ V) hUmem
+  refine (Stacks.AlgebraicGeometry.Scheme.Modules.stalkLinearMap_pushforwardUnitHom_germ g x (U0 ⊓ W ⊓ V) hUmem
     (restrictOpen r (U0 ⊓ W ⊓ V) hUW)).trans ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-    ((Scheme.Modules.pushforwardUnit g).presheaf.germ (U0 ⊓ W ⊓ V) (g.base x) hUmem))
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf.germ (U0 ⊓ W ⊓ V) (g.base x) hUmem))
       ((map_restrict g.c hUW r).trans hsec)) ?_
-  exact germ_res_apply (Scheme.Modules.pushforwardUnit g).presheaf (homOfLE hUV)
+  exact germ_res_apply (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit g).presheaf (homOfLE hUV)
     (g.base x) hUmem a
 
 /-- A point where the stalk map of a morphism of modules is injective misses the support of its
 kernel: the stalk functor preserves monomorphisms, so the stalk of the inclusion of the kernel is
 a monomorphism, and it vanishes. -/
-theorem Scheme.Modules.notMem_supp_kernel_of_injective_stalkLinearMap {Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_kernel_of_injective_stalkLinearMap {Z : Scheme.{u}}
     {A B : Z.Modules} (f : A ⟶ B) (z : Z)
-    (h : Function.Injective (stalkLinearMap A B f z)) :
-    z ∉ _root_.SheafOfModules.supp (kernel f) := by
-  have hmono : Mono ((Scheme.Modules.stalkFunctor Z z).map f) :=
+    (h : Function.Injective (Stacks.Root.AlgebraicGeometry.stalkLinearMap A B f z)) :
+    z ∉ Stacks.SheafOfModules.supp (kernel f) := by
+  have hmono : Mono ((Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor Z z).map f) :=
     (ModuleCat.mono_iff_injective _).2 h
-  have hmono2 : Mono ((Scheme.Modules.stalkFunctor Z z).map (kernel.ι f)) :=
+  have hmono2 : Mono ((Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor Z z).map (kernel.ι f)) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.mono_stalkFunctor_map _ z
-  exact (Scheme.Modules.notMem_supp_iff_isZero_stalk _ z).2
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk _ z).2
     (@IsZero.of_mono_eq_zero _ _ _ _ _ _ hmono2
-      (Scheme.Modules.stalkFunctor_map_kernel_ι_eq_zero f z hmono))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor_map_kernel_ι_eq_zero f z hmono))
 
 /-- **The kernel of `𝒪_X ⟶ g_*𝒪_{X'}` is not supported at the image of a point where `g` induces
 an isomorphism of local rings.** -/
-theorem Scheme.Modules.notMem_supp_kernel_pushforwardUnitHom (x : X')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_kernel_pushforwardUnitHom (x : X')
     (hiso : IsIso (g.stalkMap x)) :
-    g.base x ∉ _root_.SheafOfModules.supp (kernel (Scheme.Modules.pushforwardUnitHom g)) :=
+    g.base x ∉ Stacks.SheafOfModules.supp (kernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) :=
   have _ := hiso
-  Scheme.Modules.notMem_supp_kernel_of_injective_stalkLinearMap _ _
-    (Scheme.Modules.injective_stalkLinearMap_pushforwardUnitHom g x
+  Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_kernel_of_injective_stalkLinearMap _ _
+    (Stacks.AlgebraicGeometry.Scheme.Modules.injective_stalkLinearMap_pushforwardUnitHom g x
       (ConcreteCategory.bijective_of_isIso (g.stalkMap x)).1)
 
 /-- **The cokernel of `𝒪_X ⟶ g_*𝒪_{X'}` is not supported at the image of a one-point fibre where
 `g` induces an isomorphism of local rings**, for `g` a closed map. -/
-theorem Scheme.Modules.notMem_supp_cokernel_pushforwardUnitHom (x : X')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_cokernel_pushforwardUnitHom (x : X')
     (hcl : IsClosedMap g.base) (hfib : g.base ⁻¹' {g.base x} ⊆ {x})
     (hiso : IsIso (g.stalkMap x)) :
-    g.base x ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom g)) :=
+    g.base x ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) :=
   have _ := hiso
-  (Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ _).1
-    (Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom g x hcl hfib
+  (Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ _).1
+    (Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom g x hcl hfib
       (ConcreteCategory.bijective_of_isIso (g.stalkMap x)).2)
 
 end Stalk
@@ -410,7 +410,7 @@ one-dimensional irreducible component has dimension at most zero.** Every one of
 closed in the scheme, hence in the subset, so the subset is a sober `T1` space and its
 irreducible closed subsets are its singletons. -/
 @[ega "IV 5.2.4" "special case"]
-theorem topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOne
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOne
     {X : Scheme.{u}} (hdim : topologicalKrullDim (X : Type u) ≤ 1)
     {s : Set X} (hs : IsClosed s) (hsgen : ∀ x ∈ s, x ∉ genericPointsOne X) :
     topologicalKrullDim s ≤ 0 := by
@@ -426,14 +426,14 @@ theorem topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOn
 /-- **The support of a coherent module on a scheme of dimension at most one has dimension at most
 zero as soon as it avoids the generic points of the one-dimensional components.** The support of a
 module of finite type is closed, by [Stacks, Tag 056J]. -/
-theorem topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne
     {X : Scheme.{u}} (hdim : topologicalKrullDim (X : Type u) ≤ 1) (F : X.Modules)
-    (hF : SheafOfModules.IsCoherent F)
-    (hFgen : ∀ x ∈ genericPointsOne X, x ∉ _root_.SheafOfModules.supp F) :
-    topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0 :=
+    (hF : Stacks.Root.SheafOfModules.IsCoherent F)
+    (hFgen : ∀ x ∈ genericPointsOne X, x ∉ Stacks.SheafOfModules.supp F) :
+    topologicalKrullDim (Stacks.SheafOfModules.supp F) ≤ 0 :=
   have : F.IsFiniteType := hF.isFiniteType
-  topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOne hdim
-    (_root_.SheafOfModules.isClosed_supp F) fun x hx hgen => hFgen x hgen hx
+  Stacks.AlgebraicGeometry.topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOne hdim
+    (Stacks.SheafOfModules.isClosed_supp F) fun x hx hgen => hFgen x hgen hx
 
 /-! ### Tag 0AYU at a morphism -/
 
@@ -449,15 +449,15 @@ a pointwise trivialisation `E|_V ≅ 𝒪_V^{⊕ n}` on a neighbourhood of every
 factor `𝒪_{X'}` on the right, landing on `g_*g^*ℰ ≅ g_*𝒪_{X'} ⊗_{𝒪_X} ℰ`, which is `hproj`'s
 statement with the two tensor factors as the source displays them. -/
 @[ega "0 5.4.10" "special case"]
-def projectionFormula_iso_of_isFiniteLocallyFreeOfRank {X' X : Scheme.{u}} (g : X' ⟶ X)
-    (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
+def _root_.Stacks.AlgebraicGeometry.projectionFormula_iso_of_isFiniteLocallyFreeOfRank {X' X : Scheme.{u}} (g : X' ⟶ X)
+    (E : X.Modules) (n : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
           (((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf)))).obj (E)) :
           X.Modules) ≅
       (Scheme.Modules.pushforward g).obj ((Scheme.Modules.pullback g).obj E) := by
-  have hpt : Scheme.Modules.IsFiniteLocallyFreeOfRank E n :=
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E n).mpr inferInstance
+  have hpt : Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E n :=
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff E n).mpr inferInstance
   have hH : ∀ x : X.carrier, ∃ (V : X.Opens) (_ : x ∈ V) (I : Type u) (_ : Finite I),
       Nonempty (Stacks.AffineProjectionFormula.openRestrictModule V E ≅
         SheafOfModules.free.{u} I) := by
@@ -494,87 +494,87 @@ hence give them zero-dimensional support, so clause (5) of [Stacks, Tag 0AYT] ap
 and the computation of `CurveDegreeInvariance/Basic.lean` collapses the difference of the two
 degrees to zero. -/
 @[stacks 0AYU, sga "6 X 4.4" "special case"]
-theorem curveDegree_pullback_eq_of_bijOn_genericPointsOne (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.curveDegree_pullback_eq_of_bijOn_genericPointsOne (k : Type u) [Field k]
     {X' X : Scheme.{u}} (p' : X' ⟶ Spec (.of k)) (p : X ⟶ Spec (.of k))
     [IsProper p'] [IsProper p]
     (hdimX' : topologicalKrullDim (X' : Type u) ≤ 1)
     (hdimX : topologicalKrullDim (X : Type u) ≤ 1)
     (g : X' ⟶ X) (hgOver : g ≫ p = p')
     (hbij : Set.BijOn g (genericPointsOne X') (genericPointsOne X))
-    (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
+    (E : X.Modules) (n : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (hstalk : ∀ z ∈ genericPointsOne X', IsIso (g.stalkMap z)) :
-    @curveDegree k _ X' p' _ hdimX' ((Scheme.Modules.pullback g).obj E) n
-        (isFiniteLocallyFreeOfRank_pullback g E n) =
-      curveDegree k p hdimX E n := by
+    @Stacks.AlgebraicGeometry.curveDegree k _ X' p' _ hdimX' ((Scheme.Modules.pullback g).obj E) n
+        (Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E n) =
+      Stacks.AlgebraicGeometry.curveDegree k p hdimX E n := by
   subst hgOver
   have hFin : IsFinite g :=
     isFinite_of_bijOn_genericPointsOne k (g ≫ p) p hdimX' hdimX g rfl hbij
   have hProperG : IsProper g := isProper_of_comp_eq (f := g) (p := p) rfl
   have hcl : IsClosedMap g.base := g.isClosedMap
   have hnot : ∀ y ∈ genericPointsOne X,
-      y ∉ _root_.SheafOfModules.supp (kernel (Scheme.Modules.pushforwardUnitHom g)) ∧
-        y ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom g)) := by
+      y ∉ Stacks.SheafOfModules.supp (kernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) ∧
+        y ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) := by
     intro y hy
     obtain ⟨z, hz, rfl⟩ := hbij.surjOn hy
-    exact ⟨Scheme.Modules.notMem_supp_kernel_pushforwardUnitHom g z (hstalk z hz),
-      Scheme.Modules.notMem_supp_cokernel_pushforwardUnitHom g z hcl (fun w hw =>
+    exact ⟨Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_kernel_pushforwardUnitHom g z (hstalk z hz),
+      Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_cokernel_pushforwardUnitHom g z hcl (fun w hw =>
         hbij.injOn (preimage_singleton_subset_genericPointsOne k (g ≫ p) p hdimX' g rfl hy hw) hz
           hw) (hstalk z hz)⟩
   have hNoe : IsNoetherian X := isNoetherian_of_isProper_over_field k p
-  have hOX' : (SheafOfModules.unit X'.ringCatSheaf).IsCoherent := isCoherent_unit k (g ≫ p)
-  have hOX : (SheafOfModules.unit X.ringCatSheaf).IsCoherent := isCoherent_unit k p
-  have hE : SheafOfModules.IsCoherent E := isCoherent_of_isFiniteLocallyFreeOfRank k p E n
-  have hgE : SheafOfModules.IsCoherent ((Scheme.Modules.pullback g).obj E) :=
+  have hOX' : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X'.ringCatSheaf)) := isCoherent_unit k (g ≫ p)
+  have hOX : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) := isCoherent_unit k p
+  have hE : Stacks.Root.SheafOfModules.IsCoherent E := isCoherent_of_isFiniteLocallyFreeOfRank k p E n
+  have hgE : Stacks.Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g).obj E) :=
     @isCoherent_of_isFiniteLocallyFreeOfRank k _ X' (g ≫ p) _ _ n
-      (isFiniteLocallyFreeOfRank_pullback g E n)
-  have hP : SheafOfModules.IsCoherent
+      (Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E n)
+  have hP : Stacks.Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite g _
-  have hPE : SheafOfModules.IsCoherent
+  have hPE : Stacks.Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward g).obj ((Scheme.Modules.pullback g).obj E)) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite g _
-  have hKc : SheafOfModules.IsCoherent (kernel (Scheme.Modules.pushforwardUnitHom g)) :=
-    @isCoherent_kernel X _ _ _ hOX hP (Scheme.Modules.pushforwardUnitHom g)
-  have hQc : SheafOfModules.IsCoherent (cokernel (Scheme.Modules.pushforwardUnitHom g)) :=
-    @isCoherent_cokernel X _ _ _ hOX hP (Scheme.Modules.pushforwardUnitHom g)
+  have hKc : Stacks.Root.SheafOfModules.IsCoherent (kernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) :=
+    @Stacks.AlgebraicGeometry.isCoherent_kernel X _ _ _ hOX hP (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)
+  have hQc : Stacks.Root.SheafOfModules.IsCoherent (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) :=
+    @Stacks.AlgebraicGeometry.isCoherent_cokernel X _ _ _ hOX hP (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)
   have hJc :
-      SheafOfModules.IsCoherent (Abelian.coimage (Scheme.Modules.pushforwardUnitHom g)) :=
-    @isCoherent_cokernel X _ _ _ hKc hOX (kernel.ι (Scheme.Modules.pushforwardUnitHom g))
-  obtain ⟨hTK, hKeq⟩ := @exists_eulerCharacteristic_tensorSheaf_eq_rank_mul X k _ p _
-    (kernel (Scheme.Modules.pushforwardUnitHom g)) hKc
-    (topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdimX _ hKc
+      Stacks.Root.SheafOfModules.IsCoherent (Abelian.coimage (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) :=
+    @Stacks.AlgebraicGeometry.isCoherent_cokernel X _ _ _ hKc hOX (kernel.ι (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g))
+  obtain ⟨hTK, hKeq⟩ := @Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_rank_mul X k _ p _
+    (kernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) hKc
+    (Stacks.AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdimX _ hKc
       fun y hy => (hnot y hy).1) E n _
-  obtain ⟨hTQ, hQeq⟩ := @exists_eulerCharacteristic_tensorSheaf_eq_rank_mul X k _ p _
-    (cokernel (Scheme.Modules.pushforwardUnitHom g)) hQc
-    (topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdimX _ hQc
+  obtain ⟨hTQ, hQeq⟩ := @Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_rank_mul X k _ p _
+    (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) hQc
+    (Stacks.AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdimX _ hQc
       fun y hy => (hnot y hy).2) E n _
-  have hmain := eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair k p hdimX
+  have hmain := Stacks.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair k p hdimX
     E n _ _ _ _ hKc hJc hQc hP hE hOX _ _ _
-    (Scheme.Modules.shortExact_kernel_coimage (Scheme.Modules.pushforwardUnitHom g)) _ _ _
-    (Scheme.Modules.shortExact_coimage_cokernel (Scheme.Modules.pushforwardUnitHom g))
-    (fun G hG m => cohomologyFiniteDimensionalOverField_of_isProper k X p inferInstance G hG m)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_kernel_coimage (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g)) _ _ _
+    (Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_coimage_cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom g))
+    (fun G hG m => Stacks.AlgebraicGeometry.cohomologyFiniteDimensionalOverField_of_isProper k X p inferInstance G hG m)
     hKeq hQeq
-  have hPEcoh : SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+  have hPEcoh : Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
       (((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf)))).obj (E))) :=
-    @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hP hE
-  have hbase : @eulerCharacteristic k _ X p _
+    @Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hP hE
+  have hbase : @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X p _
         ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf)) hP =
-      @eulerCharacteristic k _ X' (g ≫ p) _ (SheafOfModules.unit X'.ringCatSheaf) hOX' :=
-    eulerCharacteristic_pushforward_of_isAffineHom k g p _ hOX' hP
-  have htens : @eulerCharacteristic k _ X p _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X' (g ≫ p) _ (SheafOfModules.unit X'.ringCatSheaf) hOX' :=
+    Stacks.AlgebraicGeometry.eulerCharacteristic_pushforward_of_isAffineHom k g p _ hOX' hP
+  have htens : @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X p _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
         (((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X'.ringCatSheaf)))).obj (E)))
         hPEcoh =
-      @eulerCharacteristic k _ X' (g ≫ p) _ ((Scheme.Modules.pullback g).obj E) hgE := by
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X' (g ≫ p) _ ((Scheme.Modules.pullback g).obj E) hgE := by
     have hgEq :=
-      @_root_.isQuasicoherent_of_isCoherent _ _ _ ((Scheme.Modules.pullback g).obj E) hgE
-    rw [@eulerCharacteristic_eq_of_iso k _ X p _ _ _ hPEcoh hPE
-      (projectionFormula_iso_of_isFiniteLocallyFreeOfRank g E n)]
-    exact @eulerCharacteristic_pushforward_of_isAffineHom k _ X' X g _ p _ _
+      @Stacks.isQuasicoherent_of_isCoherent _ _ _ ((Scheme.Modules.pullback g).obj E) hgE
+    rw [@Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X p _ _ _ hPEcoh hPE
+      (Stacks.AlgebraicGeometry.projectionFormula_iso_of_isFiniteLocallyFreeOfRank g E n)]
+    exact @Stacks.AlgebraicGeometry.eulerCharacteristic_pushforward_of_isAffineHom k _ X' X g _ p _ _
       ((Scheme.Modules.pullback g).obj E) hgEq hgE hPE
-  have hdeg' := @curveDegree_eq_eulerCharacteristic_sub k _ X' (g ≫ p) _ hdimX'
-    ((Scheme.Modules.pullback g).obj E) n (isFiniteLocallyFreeOfRank_pullback g E n) hgE hOX'
+  have hdeg' := @Stacks.AlgebraicGeometry.curveDegree_eq_eulerCharacteristic_sub k _ X' (g ≫ p) _ hdimX'
+    ((Scheme.Modules.pullback g).obj E) n (Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E n) hgE hOX'
   rw [hdeg', ← htens, ← hbase]
   exact hmain
 

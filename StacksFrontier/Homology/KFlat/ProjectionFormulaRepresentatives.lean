@@ -67,7 +67,7 @@ universe w v₁ v₂ u₁ u₂
 section Bare
 
 /-- Cancelling a comparison against its inverse in the first factor of a bifunctor. -/
-theorem bifunctor_inv_comp_map_comp {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂]
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.bifunctor_inv_comp_map_comp {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂]
     [Category C₃] (P : C₁ ⥤ C₂ ⥤ C₃) {x x' x'' : C₁} {y y' : C₂} (u : x' ≅ x) (q : x ⟶ x'')
     (v : y ⟶ y') :
     (P.map u.inv).app y ≫ (P.obj x').map v ≫ (P.map (u.hom ≫ q)).app y' =
@@ -79,14 +79,14 @@ theorem bifunctor_inv_comp_map_comp {C₁ C₂ C₃ : Type*} [Category C₁] [Ca
     Category.id_comp, h₂]
 
 /-- An equation of two composites, transported by a functor. -/
-theorem map_comp₂_eq_map_comp₄ {C C' : Type*} [Category C] [Category C'] (H : C' ⥤ C)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.map_comp₂_eq_map_comp₄ {C C' : Type*} [Category C] [Category C'] (H : C' ⥤ C)
     {X₀ X₁ X₂ Y₁ Y₂ Y₃ : C'} (x : X₀ ⟶ X₁) (y : X₁ ⟶ X₂) (g₁ : X₀ ⟶ Y₁) (g₂ : Y₁ ⟶ Y₂)
     (g₃ : Y₂ ⟶ Y₃) (g₄ : Y₃ ⟶ X₂) (h : x ≫ y = g₁ ≫ g₂ ≫ g₃ ≫ g₄) :
     H.map x ≫ H.map y = H.map g₁ ≫ H.map g₂ ≫ H.map g₃ ≫ H.map g₄ := by
   simp only [← H.map_comp, h]
 
 /-- An equation of two composites of two morphisms, transported by a functor. -/
-theorem map_comp₂_eq_map_comp₂ {C C' : Type*} [Category C] [Category C'] (H : C' ⥤ C)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.map_comp₂_eq_map_comp₂ {C C' : Type*} [Category C] [Category C'] (H : C' ⥤ C)
     {X₀ X₁ X₂ Y₁ : C'} (x : X₀ ⟶ X₁) (y : X₁ ⟶ X₂) (g₁ : X₀ ⟶ Y₁) (g₂ : Y₁ ⟶ X₂)
     (h : x ≫ y = g₁ ≫ g₂) :
     H.map x ≫ H.map y = H.map g₁ ≫ H.map g₂ := by
@@ -94,20 +94,20 @@ theorem map_comp₂_eq_map_comp₂ {C C' : Type*} [Category C] [Category C'] (H 
 
 /-- The transpose of a morphism, followed by the counit after applying the left adjoint, is
 the morphism itself. -/
-theorem map_homEquiv_comp_counit {C D : Type*} [Category C] [Category D] {L : C ⥤ D}
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.map_homEquiv_comp_counit {C D : Type*} [Category C] [Category D] {L : C ⥤ D}
     {R : D ⥤ C} (adj : L ⊣ R) {X : C} {Y : D} (f : L.obj X ⟶ Y) :
     f = L.map (adj.homEquiv X Y f) ≫ adj.counit.app Y := by
   simp [Adjunction.homEquiv_unit]
 
 /-- Two naturality squares, chained. -/
-theorem comp_chain₂ {C : Type*} [Category C] {X₀ X₁ X₂ Y₀' Y₁ Y₂ : C}
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.comp_chain₂ {C : Type*} [Category C] {X₀ X₁ X₂ Y₀' Y₁ Y₂ : C}
     (a : X₀ ⟶ X₁) (e : X₁ ⟶ X₂) (f : X₂ ⟶ Y₂) (b : X₁ ⟶ Y₁) (c : X₀ ⟶ Y₀') (d : Y₀' ⟶ Y₁)
     (g : Y₁ ⟶ Y₂) (h₁ : a ≫ b = c ≫ d) (h₂ : e ≫ f = b ≫ g) :
     a ≫ e ≫ f = c ≫ d ≫ g := by
   rw [h₂, reassoc_of% h₁]
 
 /-- The homotopy-level arrow algebra behind `adjunctionTensorMap_derivedAdjunction_Qh`. -/
-theorem homotopy_projection_chain {C : Type*} [Category C] {X₀ X₁ X₂ X₃ X₄ X₅ Y₂ : C}
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.homotopy_projection_chain {C : Type*} [Category C] {X₀ X₁ X₂ X₃ X₄ X₅ Y₂ : C}
     (x : X₀ ⟶ X₃) (y : X₃ ⟶ X₅) (p : X₀ ⟶ X₁) (t : X₁ ⟶ X₂) (i : X₂ ⟶ X₃) (q : X₂ ⟶ X₄)
     (i' : X₄ ⟶ X₅) (u : X₁ ⟶ Y₂) (v : Y₂ ⟶ X₄)
     (hx : x = p ≫ t ≫ i) (hi : q ≫ i' = i ≫ y) (htq : t ≫ q = u ≫ v) :
@@ -115,7 +115,7 @@ theorem homotopy_projection_chain {C : Type*} [Category C] {X₀ X₁ X₂ X₃ 
   rw [hx, Category.assoc, Category.assoc, ← hi, reassoc_of% htq]
 
 /-- The derived-level arrow algebra behind `adjunctionTensorMap_derivedAdjunction_Qh`. -/
-theorem derived_projection_chain {Cc Dd : Type*} [Category Cc] [Category Dd] (L : Cc ⥤ Dd)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.derived_projection_chain {Cc Dd : Type*} [Category Cc] [Category Dd] (L : Cc ⥤ Dd)
     {Rr : Dd ⥤ Cc} (εc : Rr ⋙ L ⟶ 𝟭 Dd)
     {Y Z₁ Z₂ Z₃ Z₄ Z₅ Z₆ W₁ W₂ W₃ W₄ V₁ V₂ : Dd} {T₀ T₁ T₂ T₃ : Cc}
     (lx : L.obj T₀ ⟶ Z₁) (a : Z₁ ⟶ Z₂) (bcou : Z₂ ⟶ Y) (τ : L.obj T₀ ⟶ Z₃) (m : Z₃ ⟶ Z₂)
@@ -163,7 +163,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w}
     (Discrete ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) ⁻¹' {n})) G]
   [∀ (K L : CochainComplex B ℤ),
-    HomologicalComplex₂.HasTotal (HomologicalComplex₂.mapBicomplex G
+    HomologicalComplex₂.HasTotal (Stacks.HomologicalComplex₂.mapBicomplex G
       (((FB.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L))
       (ComplexShape.up ℤ)]
 
@@ -171,24 +171,24 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w}
 `B`, the map `Tot(F I ⊗ P) ⟶ F(Tot(I ⊗ G P))` adjoint to the transport
 `G(Tot(F I ⊗ P)) ≅ Tot(G F I ⊗ G P)` followed by the counit `G F I ⟶ I` in the first factor.
 Here `⊗` stands for the bifunctors `FB` and `FA`. -/
-def complexProjectionMap (I : CochainComplex A ℤ) (P : CochainComplex B ℤ) :
-    totalComplex FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P ⟶
+def _root_.Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap (I : CochainComplex A ℤ) (P : CochainComplex B ℤ) :
+    Stacks.CochainComplex.KFlatBifunctor.totalComplex FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P ⟶
       (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
-  ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).homEquiv _ _)
-    ((transportComplexIso FB FA G G G ε hε₁ hε₂ _ P).hom ≫
+        (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
+  ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).homEquiv _ _)
+    ((Stacks.CochainComplex.KFlatBifunctor.transportComplexIso FB FA G G G ε hε₁ hε₂ _ P).hom ≫
       HomologicalComplex.mapBifunctorMap
-        ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I)
+        ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I)
         (𝟙 _) FA (ComplexShape.up ℤ))
 
-variable [(kFlatQLeft FA).IsLocalization (kFlatQuasiIsoLeft FA)]
-  [(kFlatQ FA).IsLocalization (kFlatQuasiIso FA)]
-  [(kFlatQLeft FB).IsLocalization (kFlatQuasiIsoLeft FB)]
-  [(kFlatQ FB).IsLocalization (kFlatQuasiIso FB)]
-  (hKFlatLeft : ∀ K : CochainComplex B ℤ, KFlatLeft FB K →
-    KFlatLeft FA ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
-  (hKFlat : ∀ L : CochainComplex B ℤ, KFlat FB L →
-    KFlat FA ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
+variable [(Stacks.CochainComplex.KFlatBifunctor.kFlatQLeft FA).IsLocalization (Stacks.CochainComplex.KFlatBifunctor.kFlatQuasiIsoLeft FA)]
+  [(Stacks.CochainComplex.KFlatBifunctor.kFlatQ FA).IsLocalization (Stacks.CochainComplex.KFlatBifunctor.kFlatQuasiIso FA)]
+  [(Stacks.CochainComplex.KFlatBifunctor.kFlatQLeft FB).IsLocalization (Stacks.CochainComplex.KFlatBifunctor.kFlatQuasiIsoLeft FB)]
+  [(Stacks.CochainComplex.KFlatBifunctor.kFlatQ FB).IsLocalization (Stacks.CochainComplex.KFlatBifunctor.kFlatQuasiIso FB)]
+  (hKFlatLeft : ∀ K : CochainComplex B ℤ, Stacks.CochainComplex.KFlatBifunctor.KFlatLeft FB K →
+    Stacks.CochainComplex.KFlatBifunctor.KFlatLeft FA ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
+  (hKFlat : ∀ L : CochainComplex B ℤ, Stacks.CochainComplex.KFlatBifunctor.KFlat FB L →
+    Stacks.CochainComplex.KFlatBifunctor.KFlat FA ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
   (RF : DerivedCategory A ⥤ DerivedCategory B)
   (β : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
     DerivedCategory.Qh ⋙ RF)
@@ -197,123 +197,123 @@ variable [(kFlatQLeft FA).IsLocalization (kFlatQuasiIsoLeft FA)]
     I.IsKInjective ∧ QuasiIso q)
 
 /-- **The projection-formula map of a derived adjunction, on representatives.** -/
-theorem adjunctionTensorMap_derivedAdjunction_Qh (I : CochainComplex A ℤ)
-    (P : CochainComplex B ℤ) (hP : KFlat FB P) :
-    ((derivedBifunctor FB).map
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.adjunctionTensorMap_derivedAdjunction_Qh (I : CochainComplex A ℤ)
+    (P : CochainComplex B ℤ) (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat FB P) :
+    ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FB).map
         (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).app
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)) ≫
-      adjunctionTensorMap (Stacks.DerivedFunctor.derivedAdjunction adj RF β hA)
-        (Functor.uncurry.obj (derivedBifunctor FB)) (Functor.uncurry.obj (derivedBifunctor FA))
-        (derivedTransportProdIso FB FA G ε hε₁ hε₂ hKFlatLeft hKFlat).hom
+      Stacks.CategoryTheory.adjunctionTensorMap (Stacks.DerivedFunctor.derivedAdjunction adj RF β hA)
+        (Functor.uncurry.obj (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FB)) (Functor.uncurry.obj (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA))
+        (Stacks.CochainComplex.KFlatBifunctor.derivedTransportProdIso FB FA G ε hε₁ hε₂ hKFlatLeft hKFlat).hom
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)) =
-    (comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P hP).hom ≫
+    (Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P hP).hom ≫
       DerivedCategory.Qh.map ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-        (complexProjectionMap FA FB adj ε hε₁ hε₂ I P)) ≫
+        (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P)) ≫
       β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-        (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
-      RF.map ((comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+        (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
+      RF.map ((Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (hKFlat P hP)).inv ≫
-        ((derivedBifunctor FA).obj (DerivedCategory.Qh.obj
+        ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA).obj (DerivedCategory.Qh.obj
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).map
           (G.mapDerivedCategoryFactorsh.inv.app
             ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))) := by
-  have hpc : (transportComplexIso FB FA G G G ε hε₁ hε₂
+  have hpc : (Stacks.CochainComplex.KFlatBifunctor.transportComplexIso FB FA G G G ε hε₁ hε₂
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P).hom ≫
       HomologicalComplex.mapBifunctorMap
-        ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I)
+        ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I)
         (𝟙 _) FA (ComplexShape.up ℤ) =
       (G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (complexProjectionMap FA FB adj ε hε₁ hε₂ I P) ≫
-        (Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app
-          (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
-    map_homEquiv_comp_counit _ _
-  have hH := homotopy_projection_chain
-    (((homotopyTransportIso FB FA G G G ε hε₁ hε₂).hom.app
+          (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P) ≫
+        (Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app
+          (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
+    Stacks.CochainComplex.KFlatBifunctor.map_homEquiv_comp_counit _ _
+  have hH := Stacks.CochainComplex.KFlatBifunctor.homotopy_projection_chain
+    (((Stacks.CochainComplex.KFlatBifunctor.homotopyTransportIso FB FA G G G ε hε₁ hε₂).hom.app
       ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).app
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))
-    (((homotopyBifunctor FA).map
-      ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
+    (((Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctor FA).map
+      ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).app
       ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)))
     _ _ _ _ _
     ((G.mapHomotopyCategory (ComplexShape.up ℤ)).map
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-        (complexProjectionMap FA FB adj ε hε₁ hε₂ I P)))
-    ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
+        (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P)))
+    ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-        (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))
-    (homotopyTransportIso_hom_app_app_quotient' FB FA G G G ε hε₁ hε₂
+        (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))
+    (Stacks.CochainComplex.KFlatBifunctor.homotopyTransportIso_hom_app_app_quotient' FB FA G G G ε hε₁ hε₂
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) P)
-    (NatTrans.congr_app ((homotopyBifunctorLiftingIso FA).inv.naturality
-      ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I))
+    (NatTrans.congr_app ((Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctorLiftingIso FA).inv.naturality
+      ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app I))
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
-    (map_comp₂_eq_map_comp₂ (HomotopyCategory.quotient A (ComplexShape.up ℤ)) _ _ _ _ hpc)
-  have hhom := map_comp₂_eq_map_comp₄ DerivedCategory.Qh _ _ _ _ _ _ hH
+    (Stacks.CochainComplex.KFlatBifunctor.map_comp₂_eq_map_comp₂ (HomotopyCategory.quotient A (ComplexShape.up ℤ)) _ _ _ _ hpc)
+  have hhom := Stacks.CochainComplex.KFlatBifunctor.map_comp₂_eq_map_comp₄ DerivedCategory.Qh _ _ _ _ _ _ hH
   have hxa := NatTrans.congr_app
-    ((derivedTransportIso FB FA G G G ε hε₁ hε₂ hKFlatLeft hKFlat).hom.naturality
+    ((Stacks.CochainComplex.KFlatBifunctor.derivedTransportIso FB FA G G G ε hε₁ hε₂ hKFlatLeft hKFlat).hom.naturality
       (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))
   simp only [NatTrans.comp_app] at hxa
-  have hm : ((derivedBifunctor FA).map (G.mapDerivedCategory.map
+  have hm : ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA).map (G.mapDerivedCategory.map
         (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))).app
         (G.mapDerivedCategory.obj
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))) ≫
-      (Functor.uncurry.obj (derivedBifunctor FA)).map
+      (Functor.uncurry.obj (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA)).map
         ((Stacks.DerivedFunctor.derivedAdjunction adj RF β hA).counit.app
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) ×ₘ
           𝟙 (G.mapDerivedCategory.obj
             (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)))) =
-      ((derivedBifunctor FA).map
+      ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA).map
         (G.mapDerivedCategoryFactorsh.hom.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
             ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) ≫
           DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
+            ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
               ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))).app
         (G.mapDerivedCategory.obj
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))) := by
     rw [Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, Category.comp_id,
       ← NatTrans.comp_app, ← Functor.map_comp, Stacks.DerivedFunctor.derivedAdjunction_counit_app]
-  have hτ := (derivedTransportIso_hom_app_app_Qh FB FA G G G ε hε₁ hε₂ hKFlatLeft hKFlat
+  have hτ := (Stacks.CochainComplex.KFlatBifunctor.derivedTransportIso_hom_app_app_Qh FB FA G G G ε hε₁ hε₂ hKFlatLeft hKFlat
       ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))
       ⟨(HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P, hP⟩).trans
-    (homotopyTransportAtIso_hom_app FB FA G G G ε hε₁ hε₂ hKFlat
+    (Stacks.CochainComplex.KFlatBifunctor.homotopyTransportAtIso_hom_app FB FA G G G ε hε₁ hε₂ hKFlat
       ⟨(HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P, hP⟩
       ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
-  have hz := bifunctor_inv_comp_map_comp (derivedBifunctor FA)
+  have hz := Stacks.CochainComplex.KFlatBifunctor.bifunctor_inv_comp_map_comp (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA)
     (G.mapDerivedCategoryFactorsh.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (DerivedCategory.Qh.map
-      ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
+      ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (G.mapDerivedCategoryFactorsh.inv.app ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))
-  have hn₄ := NatTrans.congr_app ((homotopyComparisonRightIso FA).inv.naturality
-    ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
+  have hn₄ := NatTrans.congr_app ((Stacks.CochainComplex.KFlatBifunctor.homotopyComparisonRightIso FA).inv.naturality
+    ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
-    ((kFlatMapRight FB FA G hKFlat).obj
+    ((Stacks.CochainComplex.KFlatBifunctor.kFlatMapRight FB FA G hKFlat).obj
       ⟨(HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P, hP⟩)
   simp only [NatTrans.comp_app] at hn₄
-  have hfac := comp_chain₂ _ _ _ _ _ _ _
+  have hfac := Stacks.CochainComplex.KFlatBifunctor.comp_chain₂ _ _ _ _ _ _ _
     (G.mapDerivedCategoryFactorsh.hom.naturality
-      (((homotopyBifunctorIso FB).hom.app
+      (((Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctorIso FB).hom.app
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).app P))
     (G.mapDerivedCategoryFactorsh.hom.naturality
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-        (complexProjectionMap FA FB adj ε hε₁ hε₂ I P)))
+        (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P)))
   have hβ := Stacks.DerivedFunctor.derivedAdjunction_counit_app adj RF β hA
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-      (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
+      (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
   apply ((Stacks.DerivedFunctor.derivedAdjunction adj RF β hA).homEquiv _ _).symm.injective
   simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
-    map_adjunctionTensorMap_comp_counit]
-  refine (derived_projection_chain G.mapDerivedCategory
+    Stacks.CategoryTheory.map_adjunctionTensorMap_comp_counit]
+  refine (Stacks.CochainComplex.KFlatBifunctor.derived_projection_chain G.mapDerivedCategory
     (Stacks.DerivedFunctor.derivedAdjunction adj RF β hA).counit _ _ _ _ _ _ hxa hm
     _ _ _ _ _ _ hτ _ _ hz _ _ hn₄.symm _ _ _ _ hhom _ _ _ hfac _ hβ _ _ rfl rfl _ rfl).trans ?_
-  simp only [comparisonRightQhIso, Iso.trans_hom, Iso.trans_inv, Functor.mapIso_hom,
+  simp only [Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso, Iso.trans_hom, Iso.trans_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, Iso.app_hom, Iso.app_inv, Functor.map_comp, Category.assoc, Functor.id_obj]
   rfl
 
@@ -322,51 +322,51 @@ a K-injective complex `I` and a K-flat complex `P`, as soon as the projection-fo
 `Tot(F I ⊗ P) ⟶ F(Tot(I ⊗ G P))` on complexes is a quasi-isomorphism and the derived-functor
 comparison `β` of `F` is invertible at `Tot(I ⊗ G P)` (for instance because that complex is
 K-injective, or `F`-acyclic). -/
-theorem isIso_adjunctionTensorMap_derivedAdjunction_Qh (I : CochainComplex A ℤ)
-    (hI : I.IsKInjective) (P : CochainComplex B ℤ) (hP : KFlat FB P)
-    (hpf : QuasiIso (complexProjectionMap FA FB adj ε hε₁ hε₂ I P))
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_adjunctionTensorMap_derivedAdjunction_Qh (I : CochainComplex A ℤ)
+    (hI : I.IsKInjective) (P : CochainComplex B ℤ) (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat FB P)
+    (hpf : QuasiIso (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P))
     (hT : IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-      (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))) :
-    IsIso (adjunctionTensorMap (Stacks.DerivedFunctor.derivedAdjunction adj RF β hA)
-        (Functor.uncurry.obj (derivedBifunctor FB)) (Functor.uncurry.obj (derivedBifunctor FA))
-        (derivedTransportProdIso FB FA G ε hε₁ hε₂ hKFlatLeft hKFlat).hom
+      (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))) :
+    IsIso (Stacks.CategoryTheory.adjunctionTensorMap (Stacks.DerivedFunctor.derivedAdjunction adj RF β hA)
+        (Functor.uncurry.obj (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FB)) (Functor.uncurry.obj (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA))
+        (Stacks.CochainComplex.KFlatBifunctor.derivedTransportProdIso FB FA G ε hε₁ hε₂ hKFlatLeft hKFlat).hom
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))) := by
   have hβI : IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (Stacks.CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
         DerivedCategory.Qh RF β I hI
   have hq : IsIso (DerivedCategory.Qh.map ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-      (complexProjectionMap FA FB adj ε hε₁ hε₂ I P))) :=
+      (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P))) :=
     Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) _
       ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 hpf)
-  have h := adjunctionTensorMap_derivedAdjunction_Qh FA FB adj ε hε₁ hε₂ hKFlatLeft hKFlat RF β hA
+  have h := Stacks.CochainComplex.KFlatBifunctor.adjunctionTensorMap_derivedAdjunction_Qh FA FB adj ε hε₁ hε₂ hKFlatLeft hKFlat RF β hA
     I P hP
-  have hX : IsIso (((derivedBifunctor FB).map
+  have hX : IsIso (((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FB).map
       (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P))) :=
     inferInstance
-  have hR : IsIso ((comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+  have hR : IsIso ((Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
         P hP).hom ≫
       DerivedCategory.Qh.map ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-        (complexProjectionMap FA FB adj ε hε₁ hε₂ I P)) ≫
+        (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P)) ≫
       β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-        (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
-      RF.map ((comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+        (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
+      RF.map ((Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (hKFlat P hP)).inv ≫
-        ((derivedBifunctor FA).obj (DerivedCategory.Qh.obj
+        ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA).obj (DerivedCategory.Qh.obj
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).map
           (G.mapDerivedCategoryFactorsh.inv.app
             ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)))) :=
-    Iso.isIso_hom ((comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+    Iso.isIso_hom ((Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FB ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
         P hP) ≪≫
       asIso (DerivedCategory.Qh.map ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
-          (complexProjectionMap FA FB adj ε hε₁ hε₂ I P))) ≪≫
+          (Stacks.CochainComplex.KFlatBifunctor.complexProjectionMap FA FB adj ε hε₁ hε₂ I P))) ≪≫
       @asIso _ _ _ _ (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
-        (totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) hT ≪≫
-      RF.mapIso ((comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+        (Stacks.CochainComplex.KFlatBifunctor.totalComplex FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) hT ≪≫
+      RF.mapIso ((Stacks.CochainComplex.KFlatBifunctor.comparisonRightQhIso FA I ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (hKFlat P hP)).symm ≪≫
-        ((derivedBifunctor FA).obj (DerivedCategory.Qh.obj
+        ((Stacks.CochainComplex.KFlatBifunctor.derivedBifunctor FA).obj (DerivedCategory.Qh.obj
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))).mapIso
           (G.mapDerivedCategoryFactorsh.app
             ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj P)).symm))

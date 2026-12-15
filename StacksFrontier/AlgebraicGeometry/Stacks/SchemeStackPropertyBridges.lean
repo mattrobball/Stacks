@@ -55,19 +55,21 @@ when the local dimensions of `U` and of the fibres of `γ` are constant.
 * [Stacks Project, Tag 0DRL](https://stacks.math.columbia.edu/tag/0DRL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The algebraic stack of a locally Noetherian scheme is locally Noetherian. -/
 theorem isLocallyNoetherianStack_schemeStack (U : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     IsLocallyNoetherianStack.{u, w} B S hS (schemeStack.{u, w} B S hS U) :=
   hasPropertyOnSomeSchemeAtlas_schemeStack B S hS U _ inferInstance
 
@@ -80,7 +82,7 @@ theorem isJacobson_schemeStack (U : BigFppfOver B S hS)
 /-- The algebraic stack of a locally Noetherian universally catenary scheme is pseudo-catenary
 (Stacks 0DRU). -/
 theorem isPseudoCatenary_schemeStack (U : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (hU : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj U)) :
     AlgebraicStacks.IsPseudoCatenary.{u, w} B S hS (schemeStack.{u, w} B S hS U) :=
   hasPropertyOnSomeSchemeAtlas_schemeStack B S hS U _ ⟨inferInstance, hU⟩
@@ -88,7 +90,7 @@ theorem isPseudoCatenary_schemeStack (U : BigFppfOver B S hS)
 /-- **A morphism of the site locally of finite type induces a 1-morphism of algebraic stacks
 locally of finite type** (Stacks 06FM for represented source and target). -/
 theorem isLocallyOfFiniteType_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)] :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)] :
     AlgebraicStacks.IsLocallyOfFiniteType B S hS (schemeStackMap.{u, w} B S hS g) := by
   have h : Space.IsLocallyOfFiniteType B S hS (yoneda.map g) :=
     (Space.isLocallyOfFiniteType_yoneda_map_iff B S hS g).2 inferInstance
@@ -104,8 +106,8 @@ theorem isLocallyOfFiniteType_schemeStackMap {U V : BigFppfOver B S hS} (g : U �
       (isAlgebraicStack_schemeFibredCategory.{u, w} B S hS V)
       (yoneda.obj U) (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (schemeFibredCategoryMap B S hS g)).2 ?_
   rwa [representingMap_schemeFibredCategoryMap]
 
@@ -115,9 +117,9 @@ of Stacks 04YW. -/
 theorem isQuasiSeparated_of_representingMap_eq_yoneda_map {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (V W : BigFppfOver B S hS)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
     (k : V ⟶ W)
     (hk : representingMap B S hS 𝒳.val 𝒴.val (yoneda.obj V) (yoneda.obj W) eV eW f.hom =
       yoneda.map k)
@@ -141,26 +143,26 @@ theorem isQuasiSeparated_of_representingMap_eq_yoneda_map {𝒳 𝒴 : Algebraic
 
 /-- **The stack represented by an affine base `S` is quasi-separated** (Stacks 050D, part (8)):
 the diagonal of `S ⟶ Spec(ℤ)` is a morphism between affine schemes. -/
-theorem isQuasiSeparatedAbs_schemeStack_of_isAffine [IsAffine S] :
+theorem isQuasiSeparatedAbs_schemeStack_of_isAffine [AlgebraicGeometry.IsAffine S] :
     IsQuasiSeparatedAbs.{u, w, w} B S hS (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))) := by
   set k := Over.mkIdTerminal.from (Over.mk (toIntObject B S hS)) with hkdef
-  have hS' : IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj
-      (Over.mk (toIntObject B S hS))) := inferInstanceAs (IsAffine S)
-  have hZ' : IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj
+  have hS' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj
+      (Over.mk (toIntObject B S hS))) := inferInstanceAs (AlgebraicGeometry.IsAffine S)
+  have hZ' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj
       (Over.mk (𝟙 (B.obj (contains_specULiftZ B))))) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of (ULift.{u} ℤ))))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
   have _ : PreservesLimitsOfShape WalkingCospan
       (BigFppfOver.toScheme B _ (contains_specULiftZ B)) := by
     apply comp_preservesLimitsOfShape
   have hsq := (IsPullback.of_hasPullback k k).map (BigFppfOver.toScheme B _ (contains_specULiftZ B))
-  have hP : IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj (pullback k k)) :=
-    IsAffine.of_isIso hsq.isoPullback.hom
+  have hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ (contains_specULiftZ B)).obj (Limits.pullback k k)) :=
+    AlgebraicGeometry.IsAffine.of_isIso hsq.isoPullback.hom
   refine isQuasiSeparated_of_representingMap_eq_yoneda_map B _ (contains_specULiftZ B)
     (structureMorphism B _ (contains_specULiftZ B)
       (viewOverInt.{u, w, w} B S hS (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))))
     (Over.mk (toIntObject B S hS)) (Over.mk (𝟙 (B.obj (contains_specULiftZ B))))
     (viewOverIntSchemeStackEquivalenceOver.{u, w, w} B S hS)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _) k
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) k
     ((Over.mkIdTerminal.isTerminalObj yoneda _).hom_ext _ _) ?_ ?_
   · exact Space.isQuasiCompact_yoneda_map_of_compactSpace B _ _ _ inferInstance inferInstance
   · refine (Space.isQuasiSeparated_yoneda_map_iff B _ _ _).2 ?_
@@ -224,3 +226,4 @@ theorem relativeStackDimensionAt_schemeStackMap_of_forall {U V : BigFppfOver B S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

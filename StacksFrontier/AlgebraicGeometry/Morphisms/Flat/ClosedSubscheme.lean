@@ -55,6 +55,7 @@ a monomorphism.
 * [Stacks Project, Tag 04PX](https://stacks.math.columbia.edu/tag/04PX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -71,6 +72,7 @@ public theorem stableUnderGeneralization_connectedComponent {α : Type*} [Topolo
     (specializes_iff_mem_closure.mp hba) (subset_closure rfl)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a pure ideal in a localization of the ring is pure. -/
 private theorem pure_map_of_isLocalization {R S : Type*} [CommRing R] [CommRing S]
@@ -99,7 +101,7 @@ private theorem pure_map_of_isLocalization {R S : Type*} [CommRing R] [CommRing 
 
 /-- A pure ideal of the sections over an affine open whose vanishing locus is the preimage of a
 given generalization-stable closed subset. -/
-private noncomputable def affinePureIdeal {X : Scheme.{u}} (Z : Closeds X)
+private noncomputable def affinePureIdeal {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X)
     (hgen : StableUnderGeneralization (Z : Set X)) (U : X.affineOpens) :
     Ideal Γ(X, U) :=
   Classical.choose <|
@@ -108,7 +110,7 @@ private noncomputable def affinePureIdeal {X : Scheme.{u}} (Z : Closeds X)
       (Z.isClosed.preimage U.property.fromSpec.continuous)
       (hgen.preimage U.property.fromSpec.continuous)
 
-private lemma affinePureIdeal_spec {X : Scheme.{u}} (Z : Closeds X)
+private lemma affinePureIdeal_spec {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X)
     (hgen : StableUnderGeneralization (Z : Set X)) (U : X.affineOpens) :
     (affinePureIdeal Z hgen U).Pure ∧
       PrimeSpectrum.zeroLocus (affinePureIdeal Z hgen U : Set Γ(X, U)) =
@@ -120,7 +122,7 @@ private lemma affinePureIdeal_spec {X : Scheme.{u}} (Z : Closeds X)
 /-- The pure ideals cut out by a generalization-stable closed subset are compatible with
 restriction along a standard open: both sides have the same vanishing locus, and purity makes
 that enough. -/
-private lemma affinePureIdeal_map {X : Scheme.{u}} (Z : Closeds X)
+private lemma affinePureIdeal_map {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X)
     (hgen : StableUnderGeneralization (Z : Set X)) (U : X.affineOpens) (f : Γ(X, U)) :
     (affinePureIdeal Z hgen U).map
         (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom =
@@ -150,9 +152,9 @@ private lemma affinePureIdeal_map {X : Scheme.{u}} (Z : Closeds X)
       funext p
       calc
         U.property.fromSpec (PrimeSpectrum.comap F.hom p) =
-            U.property.fromSpec (Spec.map F p) := by rfl
-        _ = (Spec.map F ≫ U.property.fromSpec) p := (Scheme.Hom.comp_apply _ _ _).symm
-        _ = V.property.fromSpec p := congrArg (fun g : Spec Γ(X, V) ⟶ X => g p)
+            U.property.fromSpec (AlgebraicGeometry.Spec.map F p) := by rfl
+        _ = (AlgebraicGeometry.Spec.map F ≫ U.property.fromSpec) p := (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
+        _ = V.property.fromSpec p := congrArg (fun g : AlgebraicGeometry.Spec Γ(X, V) ⟶ X => g p)
           (U.property.map_fromSpec V.property (homOfLE (X.basicOpen_le f)).op)
     ext p
     exact Iff.of_eq (congrArg (fun x : X => x ∈ (Z : Set X)) (congrFun hmap p))
@@ -160,7 +162,7 @@ private lemma affinePureIdeal_map {X : Scheme.{u}} (Z : Closeds X)
     ((affinePureIdeal Z hgen U).map F.hom)
     (affinePureIdeal Z hgen V) hPureMap (affinePureIdeal_spec Z hgen V).1).mp hzeroEq
 
-private lemma affinePureIdeal_mem_support_iff {X : Scheme.{u}} (Z : Closeds X)
+private lemma affinePureIdeal_mem_support_iff {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X)
     (hgen : StableUnderGeneralization (Z : Set X)) (U : X.affineOpens) (x : X) (hxU : x ∈ U.val) :
     x ∈ (Z : Set X) ↔ x ∈ X.zeroLocus (U := U.val) (affinePureIdeal Z hgen U) := by
   have hzero : X.zeroLocus (U := U.val) (affinePureIdeal Z hgen U) ∩ U.val =
@@ -170,65 +172,65 @@ private lemma affinePureIdeal_mem_support_iff {X : Scheme.{u}} (Z : Closeds X)
   have hmem : x ∈ X.zeroLocus (U := U.val) (affinePureIdeal Z hgen U) ↔ x ∈ (Z : Set X) := by
     have h := congrArg (fun s : Set X => x ∈ s) hzero
     simpa [Set.mem_inter_iff, hxU] using h
-  simpa [Scheme.mem_zeroLocus_iff] using hmem.symm
+  simpa [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] using hmem.symm
 
 /-- The closed subscheme cut out by a generalization-stable closed subset, with pure ideals over
 every affine open. -/
-private noncomputable def idealSheafOfClosedGeneralizationStable {X : Scheme.{u}}
+private noncomputable def idealSheafOfClosedGeneralizationStable {X : AlgebraicGeometry.Scheme.{u}}
     (Z : Closeds X) (hgen : StableUnderGeneralization (Z : Set X)) : X.IdealSheafData :=
-  Scheme.IdealSheafData.mkOfMemSupportIff
+  AlgebraicGeometry.Scheme.IdealSheafData.mkOfMemSupportIff
     (affinePureIdeal Z hgen)
     (affinePureIdeal_map Z hgen)
     (Z : Set X)
     (affinePureIdeal_mem_support_iff Z hgen)
 
-private lemma pure_ideal_of_flat_subscheme {X : Scheme.{u}} (I : X.IdealSheafData)
-    [Flat I.subschemeι] (U : X.affineOpens) : (I.ideal U).Pure := by
+private lemma pure_ideal_of_flat_subscheme {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    [AlgebraicGeometry.Flat I.subschemeι] (U : X.affineOpens) : (I.ideal U).Pure := by
   have hflat : (I.subschemeι.app U.val).hom.Flat := by
-    simpa only [Scheme.Hom.appLE_eq_app] using
-      (Flat.flat_appLE I.subschemeι U.property (U.property.preimage I.subschemeι) le_rfl)
+    simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using
+      (AlgebraicGeometry.Flat.flat_appLE I.subschemeι U.property (U.property.preimage I.subschemeι) le_rfl)
   rw [I.subschemeι_app U] at hflat
   exact (RingHom.Flat.comp_iff_of_bijective_left
     (ConcreteCategory.bijective_of_isIso (I.subschemeObjIso U).inv)).mp hflat
 
-private lemma flat_subscheme_of_pure_ideals {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hI : ∀ U, (I.ideal U).Pure) : Flat I.subschemeι := by
-  rw [flat_iff]
+private lemma flat_subscheme_of_pure_ideals {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    (hI : ∀ U, (I.ideal U).Pure) : AlgebraicGeometry.Flat I.subschemeι := by
+  rw [AlgebraicGeometry.flat_iff]
   intro U hU V hV e
   let U₀ : X.affineOpens := ⟨U, hU⟩
-  have : IsAffine (U.toScheme) := hU
+  have : AlgebraicGeometry.IsAffine (U.toScheme) := hU
   let W : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U
-  have hW : IsAffineOpen W := hU.preimage I.subschemeι
+  have hW : AlgebraicGeometry.IsAffineOpen W := hU.preimage I.subschemeι
   let g : W.toScheme ⟶ U.toScheme := I.subschemeι.resLE U W le_rfl
-  have hg : Flat g := by
-    have : IsAffine (W.toScheme) := hW
-    rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
-    rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top,
-      Scheme.Hom.appLE_eq_app, I.subschemeι_app U₀]
+  have hg : AlgebraicGeometry.Flat g := by
+    have : AlgebraicGeometry.IsAffine (W.toScheme) := hW
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top,
+      AlgebraicGeometry.Scheme.Hom.appLE_eq_app, I.subschemeι_app U₀]
     have hquot' : (CommRingCat.ofHom (Ideal.Quotient.mk (I.ideal U₀))).hom.Flat := hI U₀
     have hiso {A B : CommRingCat.{u}} (e : A ⟶ B) [IsIso e] : e.hom.Flat :=
       RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
     simpa only [CommRingCat.hom_comp, RingHom.comp_assoc] using
       (((hiso U.topIso.hom).comp hquot').comp (hiso (I.subschemeObjIso U₀).inv)).comp
         (hiso W.topIso.inv)
-  have hr : Flat ((𝟙 I.subscheme : I.subscheme ⟶ I.subscheme).resLE W V e) := by
-    rw [Scheme.Hom.resLE_id]
+  have hr : AlgebraicGeometry.Flat ((𝟙 I.subscheme : I.subscheme ⟶ I.subscheme).resLE W V e) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_id]
     infer_instance
   have hcomp : (𝟙 I.subscheme : I.subscheme ⟶ I.subscheme).resLE W V e ≫ g =
       I.subschemeι.resLE U V e := by
     simp [g]
-  have hflat : Flat (I.subschemeι.resLE U V e) := hcomp ▸
-    (inferInstance : Flat ((𝟙 I.subscheme : I.subscheme ⟶ I.subscheme).resLE W V e ≫ g))
-  have : IsAffine (V.toScheme) := hV
+  have hflat : AlgebraicGeometry.Flat (I.subschemeι.resLE U V e) := hcomp ▸
+    (inferInstance : AlgebraicGeometry.Flat ((𝟙 I.subscheme : I.subscheme ⟶ I.subscheme).resLE W V e ≫ g))
+  have : AlgebraicGeometry.IsAffine (V.toScheme) := hV
   have htop : (CommRingCat.Hom.hom ((I.subschemeι.resLE U V e).appTop)).Flat :=
-    (HasRingHomProperty.iff_of_isAffine (P := @Flat)).mp hflat
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)).mp hflat
   exact (RingHom.Flat.respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso I.subschemeι U V e)).mp htop
+    (AlgebraicGeometry.arrowResLEAppIso I.subschemeι U V e)).mp htop
 
 /-- Two closed subschemes with flat closed immersions and the same support are equal. -/
-private theorem eq_of_flat_subschemeι_of_support_eq {X : Scheme.{u}} (I J : X.IdealSheafData)
-    [Flat I.subschemeι] [Flat J.subschemeι] (hsup : I.support = J.support) : I = J := by
-  apply Scheme.IdealSheafData.ext
+private theorem eq_of_flat_subschemeι_of_support_eq {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
+    [AlgebraicGeometry.Flat I.subschemeι] [AlgebraicGeometry.Flat J.subschemeι] (hsup : I.support = J.support) : I = J := by
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext
   funext U
   have hzeroX : X.zeroLocus (U := U.val) (I.ideal U) =
       X.zeroLocus (U := U.val) (J.ideal U) := by
@@ -236,7 +238,7 @@ private theorem eq_of_flat_subschemeι_of_support_eq {X : Scheme.{u}} (I J : X.I
     by_cases hx : x ∈ U.val
     · rw [← I.mem_support_iff_of_mem hx, hsup, J.mem_support_iff_of_mem hx]
     · have hK (K : X.IdealSheafData) : x ∈ X.zeroLocus (U := U.val) (K.ideal U) := by
-        rw [Scheme.mem_zeroLocus_iff]
+        rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
         exact fun f _ hbasic => hx (X.basicOpen_le f hbasic)
       exact iff_of_true (hK I) (hK J)
   have hzeroSpec : PrimeSpectrum.zeroLocus (I.ideal U : Set Γ(X, U)) =
@@ -251,17 +253,17 @@ private theorem eq_of_flat_subschemeι_of_support_eq {X : Scheme.{u}} (I J : X.I
 /-- Taking the support is a bijection from the flat closed subschemes of a scheme to the closed
 subsets stable under generalization. -/
 @[stacks 04PW "bijection"]
-public theorem support_bijOn_flat_closedImmersions (X : Scheme.{u}) :
+public theorem support_bijOn_flat_closedImmersions (X : AlgebraicGeometry.Scheme.{u}) :
     Set.BijOn (fun I : X.IdealSheafData => I.support)
-      {I : X.IdealSheafData | Flat I.subschemeι}
+      {I : X.IdealSheafData | AlgebraicGeometry.Flat I.subschemeι}
       {Z : Closeds X | StableUnderGeneralization (Z : Set X)} := by
   classical
   refine ⟨?_, ?_, ?_⟩
-  · intro I (hI : Flat I.subschemeι)
+  · intro I (hI : AlgebraicGeometry.Flat I.subschemeι)
     change StableUnderGeneralization (I.support : Set X)
     rw [← I.range_subschemeι]
-    exact (Flat.generalizingMap I.subschemeι).stableUnderGeneralization_range
-  · intro I (hI : Flat I.subschemeι) J (hJ : Flat J.subschemeι) hsup
+    exact (AlgebraicGeometry.Flat.generalizingMap I.subschemeι).stableUnderGeneralization_range
+  · intro I (hI : AlgebraicGeometry.Flat I.subschemeι) J (hJ : AlgebraicGeometry.Flat J.subschemeι) hsup
     exact eq_of_flat_subschemeι_of_support_eq I J hsup
   · exact fun Z hZ => ⟨idealSheafOfClosedGeneralizationStable Z hZ,
       flat_subscheme_of_pure_ideals _ fun U => (affinePureIdeal_spec Z hZ U).1, rfl⟩
@@ -269,17 +271,17 @@ public theorem support_bijOn_flat_closedImmersions (X : Scheme.{u}) :
 /-- A morphism whose set-theoretic image lies in a flat closed subscheme factors uniquely
 through it. -/
 @[stacks 04PW "factorization", ega "I 4.1.8" "special case"]
-public theorem existsUnique_lift_of_flat_closedImmersion {X Y : Scheme.{u}}
-    (I : X.IdealSheafData) [Flat I.subschemeι] (g : Y ⟶ X)
+public theorem existsUnique_lift_of_flat_closedImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (I : X.IdealSheafData) [AlgebraicGeometry.Flat I.subschemeι] (g : Y ⟶ X)
     (hg : Set.range g ⊆ (I.support : Set X)) :
     ∃! h : Y ⟶ I.subscheme, h ≫ I.subschemeι = g := by
-  have : Surjective (pullback.fst g I.subschemeι) := by
-    rw [surjective_iff, ← Set.range_eq_univ, Scheme.Pullback.range_fst,
+  have : AlgebraicGeometry.Surjective (pullback.fst g I.subschemeι) := by
+    rw [AlgebraicGeometry.surjective_iff, ← Set.range_eq_univ, AlgebraicGeometry.Scheme.Pullback.range_fst,
       Set.preimage_eq_univ_iff]
     rintro y ⟨x, rfl⟩
     rw [I.range_subschemeι]
     exact hg ⟨x, rfl⟩
-  have : IsIso (pullback.fst g I.subschemeι) := Flat.isIso_of_surjective_of_mono _
+  have : IsIso (pullback.fst g I.subschemeι) := AlgebraicGeometry.Flat.isIso_of_surjective_of_mono _
   refine ⟨inv (pullback.fst g I.subschemeι) ≫ pullback.snd g I.subschemeι, ?_, ?_⟩
   · simp [← pullback.condition]
   · exact fun h hh => (cancel_mono I.subschemeι).1 (hh.trans (by simp [← pullback.condition]))
@@ -289,14 +291,14 @@ scheme `X`: the closed subscheme cut out by `connectedComponent x`, which is clo
 under generalization. It is the unique closed subscheme structure on that component whose closed
 immersion into `X` is flat. -/
 @[stacks 04PX, no_expose]
-public noncomputable def connectedComponentIdealSheaf {X : Scheme.{u}} (x : X) :
+public noncomputable def connectedComponentIdealSheaf {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     X.IdealSheafData :=
   idealSheafOfClosedGeneralizationStable ⟨connectedComponent x, isClosed_connectedComponent⟩
     (stableUnderGeneralization_connectedComponent x)
 
 /-- The support of the canonical closed subscheme structure on a connected component is that
 connected component, by construction. -/
-private lemma support_connectedComponentIdealSheaf_aux {X : Scheme.{u}} (x : X) :
+private lemma support_connectedComponentIdealSheaf_aux {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     ((connectedComponentIdealSheaf x).support : Set X) = connectedComponent x :=
   rfl
 
@@ -306,23 +308,23 @@ public alias support_connectedComponentIdealSheaf := support_connectedComponentI
 
 /-- The closed immersion of the canonical closed subscheme structure on a connected component
 into the ambient scheme is flat. -/
-public instance flat_subschemeι_connectedComponentIdealSheaf {X : Scheme.{u}} (x : X) :
-    Flat (connectedComponentIdealSheaf x).subschemeι :=
+public instance flat_subschemeι_connectedComponentIdealSheaf {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    AlgebraicGeometry.Flat (connectedComponentIdealSheaf x).subschemeι :=
   flat_subscheme_of_pure_ideals _ fun U =>
     (affinePureIdeal_spec ⟨connectedComponent x, isClosed_connectedComponent⟩
       (stableUnderGeneralization_connectedComponent x) U).1
 
 /-- The closed immersion of the canonical closed subscheme structure on a connected component has
 that connected component as its set-theoretic image. -/
-public theorem range_subschemeι_connectedComponentIdealSheaf {X : Scheme.{u}} (x : X) :
+public theorem range_subschemeι_connectedComponentIdealSheaf {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     Set.range (connectedComponentIdealSheaf x).subschemeι = connectedComponent x :=
   (connectedComponentIdealSheaf x).range_subschemeι.trans
     (support_connectedComponentIdealSheaf x)
 
 /-- The canonical closed subscheme structure on a connected component is the only one supported on
 that component whose closed immersion is flat. -/
-public theorem eq_connectedComponentIdealSheaf_of_flat {X : Scheme.{u}} (x : X)
-    (I : X.IdealSheafData) [Flat I.subschemeι]
+public theorem eq_connectedComponentIdealSheaf_of_flat {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (I : X.IdealSheafData) [AlgebraicGeometry.Flat I.subschemeι]
     (hI : (I.support : Set X) = connectedComponent x) :
     I = connectedComponentIdealSheaf x :=
   eq_of_flat_subschemeι_of_support_eq _ _
@@ -331,3 +333,4 @@ public theorem eq_connectedComponentIdealSheaf_of_flat {X : Scheme.{u}} (x : X)
 end AlgebraicGeometry
 
 end
+end Stacks

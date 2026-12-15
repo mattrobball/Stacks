@@ -73,13 +73,15 @@ over the branches of `𝒪_{W, w}`.
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -118,8 +120,8 @@ theorem componentDivisorCycle_apply_eq_finsum_branch_on_component
       V.val.isClosedSubspace.1 (D.isDecentSpace_of_isGood sX hX) V.val.isClosedSubspace.2 Z' = Z)
     (hdimZ : deltaDimension D sX Z = n - 1)
     (W : SmallEtale D.site D.base D.base_mem X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
     (w : chartScheme W)
     (hw : chartSchemeToPoints D.site D.base D.base_mem X W w =
       Z.ambientGenericPoint D.site D.base D.base_mem)
@@ -133,13 +135,13 @@ theorem componentDivisorCycle_apply_eq_finsum_branch_on_component
             irreducibleComponents (points D.site D.base D.base_mem X)).val =
             subspacePointSet D.site D.base D.base_mem X V.val.subspace},
         Ring.minimalPrimeOrd p.val
-          ((chartScheme W).totalFractionRingToStalkFractionRing w
+          ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W) w
             (rationalFunctionsToTotalFractionRing D.site D.base D.base_mem hY.1 W.obj.left
               (W.obj.hom ≫ f)
               (isEtale_comp D.site D.base D.base_mem
                 ((isEtale_iff_presheaf_of_yoneda D.site D.base D.base_mem W.obj.hom).2
                   W.property) hetale)
-              (g : rationalFunctions D.site D.base D.base_mem hY.1)))
+              (g : rationalFunctions D.site D.base D.base_mem hY.1))))
           (IsUnit.map _ (IsUnit.map _ hg)) := by
   have hcod := data.codimension_eq_one_of_deltaDimension_pushforward_eq V Z' (hZ' ▸ hdimZ)
   rw [data.componentDivisorCycle_apply_eq_ord V Z' hcod]
@@ -153,16 +155,16 @@ theorem componentDivisorCycle_apply_eq_finsum_branch_on_component
   have := isClosedImmersion_closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
     V.val.subspace V.val.isClosedSubspace W
   have hgood := isGood_integralClosedSubspace D sX hX V.val
-  have : IsAffine (chartScheme W') :=
-    isAffine_of_isAffineHom (closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
+  have : AlgebraicGeometry.IsAffine (chartScheme W') :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
       V.val.subspace V.val.isClosedSubspace W)
-  have : IsAffine W'.obj.left.left.obj := ‹IsAffine (chartScheme W')›
-  have : IsReduced (chartScheme W') :=
+  have : AlgebraicGeometry.IsAffine W'.obj.left.left.obj := ‹AlgebraicGeometry.IsAffine (chartScheme W')›
+  have : AlgebraicGeometry.IsReduced (chartScheme W') :=
     isReduced_chartScheme_of_isIntegralSpace V.val.isClosedSubspace.1 V.val.isIntegralSpace _
-  have : IsReduced W'.obj.left.left.obj := ‹IsReduced (chartScheme W')›
-  have : IsLocallyNoetherian (chartScheme W') :=
+  have : AlgebraicGeometry.IsReduced W'.obj.left.left.obj := ‹AlgebraicGeometry.IsReduced (chartScheme W')›
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme W') :=
     isLocallyNoetherian_chartScheme_of_isGood D (V.val.subspace.ι ≫ sX) hgood _
-  have : IsLocallyNoetherian W'.obj.left.left.obj := ‹IsLocallyNoetherian (chartScheme W')›
+  have : AlgebraicGeometry.IsLocallyNoetherian W'.obj.left.left.obj := ‹AlgebraicGeometry.IsLocallyNoetherian (chartScheme W')›
   have : IsNoetherianRing ((chartScheme W').presheaf.stalk w') :=
     isNoetherianRing_stalk_chartScheme_of_isGood D (V.val.subspace.ι ≫ sX) hgood _ w'
   have : T0Space (points D.site D.base D.base_mem V.val.subspace.toFunctor) :=
@@ -201,8 +203,8 @@ theorem componentDivisorCycle_apply_eq_finsum_branch_on_component
 `x` of `|X|`, whose local ring has finitely many minimal primes. The sum over those minimal primes
 of a function `F` is the sum, over the irreducible components of `X` through `x`, of the subsums
 of `F` over the minimal primes whose component is that one. -/
-theorem _root_.AlgebraicGeometry.Space.finsum_minimalPrimes_eq_finsum_componentSubspace_of_eq
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem _root_.Stacks.AlgebraicGeometry.Space.finsum_minimalPrimes_eq_finsum_componentSubspace_of_eq
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) {M : Type*} [AddCommMonoid M]
     (W : SmallEtale B S hS X) (u : chartScheme W) (x : points B S hS X)
@@ -255,8 +257,8 @@ theorem componentPushforwardCoeff_eq_ord_of_chart
         V.val.isClosedSubspace.1 (D.isDecentSpace_of_isGood sX hX) V.val.isClosedSubspace.2
         (r V hV) = Z)
     (W : SmallEtale D.site D.base D.base_mem X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
     (w : chartScheme W)
     (hw : chartSchemeToPoints D.site D.base D.base_mem X W w =
       Z.ambientGenericPoint D.site D.base D.base_mem)
@@ -268,13 +270,13 @@ theorem componentPushforwardCoeff_eq_ord_of_chart
       Z'.genericPoint D.site D.base D.base_mem Y) :
     data.toEtaleComponentDivisorData.componentPushforwardCoeff Z =
       (integralSpaceFractionEmbedding D sY hY hintY).ord hg.unit Z' := by
-  have : IsAffine (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj :=
-    ‹IsAffine W.obj.left.left.obj›
-  have : IsReduced (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj :=
-    ‹IsReduced W.obj.left.left.obj›
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsAffine (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj :=
+    ‹AlgebraicGeometry.IsAffine W.obj.left.left.obj›
+  have : AlgebraicGeometry.IsReduced (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj :=
+    ‹AlgebraicGeometry.IsReduced W.obj.left.left.obj›
+  have : AlgebraicGeometry.IsLocallyNoetherian
       (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj :=
-    ‹IsLocallyNoetherian W.obj.left.left.obj›
+    ‹AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj›
   have hfin : Finite ↥(minimalPrimes ((chartScheme W).presheaf.stalk w)) :=
     (minimalPrimes.finite_of_isNoetherianRing _).to_subtype
   have hY' := PrimeDivisor.ord_eq_finsum_minimalPrimeOrd_etaleChartComp D.site D.base D.base_mem
@@ -284,13 +286,13 @@ theorem componentPushforwardCoeff_eq_ord_of_chart
     (D.isDecentSpace_of_isGood sX hX) W w _ hw hfin
     (fun p : ↥(minimalPrimes ((chartScheme W).presheaf.stalk w)) =>
       Ring.minimalPrimeOrd p
-        ((chartScheme W).totalFractionRingToStalkFractionRing w
+        ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W) w
           (rationalFunctionsToTotalFractionRing D.site D.base D.base_mem hY.1 W.obj.left
             (W.obj.hom ≫ f)
             (isEtale_comp D.site D.base D.base_mem
               ((isEtale_iff_presheaf_of_yoneda D.site D.base D.base_mem W.obj.hom).2
                 W.property) hetale)
-            (g : rationalFunctions D.site D.base D.base_mem hY.1)))
+            (g : rationalFunctions D.site D.base D.base_mem hY.1))))
         (IsUnit.map _ (IsUnit.map _ hg)))
   refine Eq.trans ?_ (Eq.trans hpart.symm hY'.symm)
   rw [data.componentPushforwardCoeff_eq_finsum_componentDivisorCycle Z r hr]
@@ -304,3 +306,4 @@ end EtaleComponentDivisorDataOfGood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

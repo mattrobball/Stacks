@@ -27,27 +27,29 @@ site, which the uniform bound `g (size T)` makes possible.
 * [Stacks Project, Tag 03XY](https://stacks.math.columbia.edu/tag/03XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The hypothesis of the criterion: over every affine point the base change is represented by
 an étale object of size at most `g` of the size of the point. -/
 abbrev EtaleAffinePullbackBounded {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z)
     (g : Cardinal.{u} → Cardinal.{u}) : Prop :=
-  ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ Z,
     ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
       (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
       IsPullback r ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p) Φ ξ ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size ≤ g ((BigFppfOver.toScheme B S hS).obj U).size
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ g (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))
 
 theorem exists_representable_etale_pullback_of_etale_over_affinePoints
     {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z)
@@ -55,10 +57,10 @@ theorem exists_representable_etale_pullback_of_etale_over_affinePoints
     (h : EtaleAffinePullbackBounded B S hS Φ g)
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Z.obj) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T) (Wt : BigFppfOver B S hS) (m : Wt ⟶ V)
-      (e : (uliftYoneda.{u + 1}).obj Wt ≅ pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+      (e : (uliftYoneda.{u + 1}).obj Wt ≅ Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
       e.hom ≫ pullback.fst ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom =
         (uliftYoneda.{u + 1}).map m := by
   classical
@@ -70,10 +72,10 @@ theorem exists_representable_etale_pullback_of_etale_over_affinePoints
   choose W p r hpb hopen hsz using fun i =>
     h (Xf i) (hXaff i) (J.uliftYoneda.{u + 1}.map (j i) ≫ ξV)
   -- the representing objects are bounded by `g` of the size of the point
-  set μ := max ((BigFppfOver.toScheme B S hS).obj T).size
-    (g ((BigFppfOver.toScheme B S hS).obj T).size) with hμ
+  set μ := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))
+    (g (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))) with hμ
   have hμc : μ < B.cutoff := max_lt T.left.property (hgc _ T.left.property)
-  have hWsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ :=
+  have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ :=
     fun i => ((hsz i).trans (hgm (hXsize i))).trans (le_max_right _ _)
   obtain ⟨Wt, jw, hjwopen, hjwcov, -, ⟨hWsite⟩, ⟨hWsheaf⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS W hμc
@@ -81,24 +83,24 @@ theorem exists_representable_etale_pullback_of_etale_over_affinePoints
   set m : Wt ⟶ V := Cofan.IsColimit.desc hWsite (fun i => p i ≫ j i) with hm
   have hmfac : ∀ i, jw i ≫ m = p i ≫ j i := fun i => Cofan.IsColimit.fac hWsite _ i
   -- `m` is étale, étaleness being Zariski local on the source
-  have hmet : Etale ((BigFppfOver.toScheme B S hS).map m) := by
+  have hmet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) := by
     let 𝒰 : ((BigFppfOver.toScheme B S hS).obj Wt).OpenCover.{u} :=
       { I₀ := ι
         X := fun i => (BigFppfOver.toScheme B S hS).obj (W i)
         f := fun i => (BigFppfOver.toScheme B S hS).map (jw i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjwcov, hjwopen⟩ }
-    have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     have hfac : 𝒰.f i ≫ (BigFppfOver.toScheme B S hS).map m =
         (BigFppfOver.toScheme B S hS).map (p i) ≫
           (BigFppfOver.toScheme B S hS).map (j i) := by
       change (BigFppfOver.toScheme B S hS).map (jw i) ≫ _ = _
       rw [← Functor.map_comp, ← Functor.map_comp, hmfac i]
     rw [hfac]
-    have _ : Etale ((BigFppfOver.toScheme B S hS).map (p i)) := hopen i
+    have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p i)) := hopen i
     have _ : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (j i)) := hjopen i
     infer_instance
@@ -106,7 +108,7 @@ theorem exists_representable_etale_pullback_of_etale_over_affinePoints
   have ht : IsPullback (pullback.snd ξV Φ) (pullback.fst ξV Φ) Φ ξV :=
     (IsPullback.of_hasPullback ξV Φ).flip
   have hleft := fun i => IsPullback.of_right' (hpb i) ht
-  obtain ⟨hPcol⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
+  obtain ⟨hPcol⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
     (fun i => J.uliftYoneda.{u + 1}.map (j i)) hsheaf (pullback.fst ξV Φ) _
     (fun i => J.uliftYoneda.{u + 1}.map (p i)) hleft
   set eW := IsColimit.coconePointUniqueUpToIso hWsheaf hPcol with heW
@@ -117,7 +119,7 @@ theorem exists_representable_etale_pullback_of_etale_over_affinePoints
         J.uliftYoneda.{u + 1}.map (p i) ≫ J.uliftYoneda.{u + 1}.map (j i) := by
       rw [← Category.assoc]
       rw [show J.uliftYoneda.{u + 1}.map (jw i) ≫ eW.hom =
-        (Cofan.mk (pullback ξV Φ)
+        (Cofan.mk (Limits.pullback ξV Φ)
           fun k ↦ ht.lift (r k) (J.uliftYoneda.{u + 1}.map (p k) ≫
             J.uliftYoneda.{u + 1}.map (j k))
             (by rw [(hpb k).w, Category.assoc])).ι.app ⟨i⟩ from h1]
@@ -183,3 +185,4 @@ theorem isRepresentableEtale_of_etale_over_affinePoints
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

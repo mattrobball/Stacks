@@ -42,7 +42,7 @@ Both in the namespace `Stacks.AlgebraicGeometry.DerivedVarieties.Orlov`:
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
@@ -59,7 +59,7 @@ attribute [local instance 100000] CoherentAbelian.coherentModulesAbelian
 /-- **Siblings agree object by object**: if `F` and `F'` are siblings as functors on `D_perf`,
 then `F(E) ≅ F'(E)` for every perfect `E`. -/
 theorem nonempty_iso_obj_of_areSiblingsPerfect {X : Scheme.{u}} {hX : IsRegular X}
-    [IsNoetherian X] (F F' : PerfectDerivedCategory X ⥤ PerfectDerivedCategory X)
+    [AlgebraicGeometry.IsNoetherian X] (F F' : PerfectDerivedCategory X ⥤ PerfectDerivedCategory X)
     [F.CommShift ℤ] [F.IsTriangulated] [F'.CommShift ℤ] [F'.IsTriangulated]
     (h : @AreSiblingsPerfect X X hX hX _ _ F F' ‹_› ‹_› ‹_› ‹_›) (E : PerfectDerivedCategory X) :
     Nonempty ((F.obj E).obj ≅ (F'.obj E).obj) := by
@@ -86,13 +86,13 @@ theorem exists_areSiblingsPerfect_of_fullyFaithful_of_essSurj (hX : IsRegular X.
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕))
     (hFF : Nonempty F.FullyFaithful) [F.EssSurj] :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     ∃ (f : X.left ≅ X.left) (L : X.left.Modules)
       (hL : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L),
       f.hom ≫ X.hom = X.hom ∧ (∀ x : X.left, f.hom x = x) ∧
@@ -103,7 +103,7 @@ theorem exists_areSiblingsPerfect_of_fullyFaithful_of_essSurj (hX : IsRegular X.
           (isPerfect_single_of_isInvertible hX L hL)).CommShift ℤ from inferInstance)
         (show (perfectPullbackDerivedTensor f.hom L
           (isPerfect_single_of_isInvertible hX L hL)).IsTriangulated from inferInstance) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   have := hFF.some.full
   have := hFF.some.faithful
   have : F.IsEquivalence := { }
@@ -144,7 +144,7 @@ theorem exists_twist_of_fullyFaithful_of_essSurj
     (H : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [H.CommShift ℤ]
     [H.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; H.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
@@ -157,12 +157,12 @@ theorem exists_twist_of_fullyFaithful_of_essSurj
             (SheafOfModules.unit X.left.ringCatSheaf)) ∧
         ∀ E : PerfectDerivedCategory X.left,
           Nonempty ((H.obj E).obj ≅ (dtenR X.left L).obj E.obj) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   have hX : IsRegular X.left := isRegular_of_smooth_over_field X.hom
   obtain ⟨f, L, hL, hf, hpts, hsib⟩ :=
     exists_areSiblingsPerfect_of_fullyFaithful_of_essSurj hX H hlin hfix hFF
   have hf1 : f.hom = 𝟙 X.left := by
-    have : IsReduced X.left := isReduced_of_isRegular hX
+    have : AlgebraicGeometry.IsReduced X.left := isReduced_of_isRegular hX
     have : LocallyOfFiniteType (f.hom ≫ X.hom) := by
       rw [hf]
       infer_instance

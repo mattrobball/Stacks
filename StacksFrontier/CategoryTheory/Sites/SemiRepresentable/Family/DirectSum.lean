@@ -98,17 +98,19 @@ mathematics, only the spelling of `f^*`.
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SemiRepresentable
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
 attribute [local instance] componentwiseTopology_hasSheafCompose_forget₂
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   familyLocalizationFunctor_isContinuous
   familyComponentIncl_isContinuous familyComponentIncl_comp_isContinuous
@@ -194,13 +196,13 @@ noncomputable abbrev familyDirectSumLowerShriek :
     SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.localization K).O)) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   (componentwiseModuleRestrictionEquivalence X K).functor ⋙
-    piCoproduct (familyComponentLowerShriek X K)
+    CategoryTheory.Limits.piCoproduct (familyComponentLowerShriek X K)
 
 /-- The direct sum of the componentwise extensions by zero is left adjoint to `j^*`. -/
 noncomputable def familyDirectSumLowerShriekAdjunction :
     familyDirectSumLowerShriek X K ⊣ familyRestr X K :=
   ((componentwiseModuleRestrictionEquivalence X K).toAdjunction.comp
-    (piCoproductAdjunction (familyComponentRestr X K) (familyComponentLowerShriek X K)
+    (CategoryTheory.Limits.piCoproductAdjunction (familyComponentRestr X K) (familyComponentLowerShriek X K)
       (familyComponentLowerShriekAdjunction X K))).ofNatIsoRight
     (Functor.isoWhiskerRight (familyRestrCompEquivalenceIso X K).symm
         (componentwiseModuleRestrictionEquivalence X K).inverse ≪≫
@@ -230,8 +232,8 @@ theorem preservesFiniteLimits_familyDirectSumLowerShriek :
     PreservesFiniteLimits (familyDirectSumLowerShriek X K) :=
   @comp_preservesFiniteLimits _ _ _ _ _ _
     (componentwiseModuleRestrictionEquivalence X K).functor
-    (piCoproduct (familyComponentLowerShriek X K)) inferInstance
-    (preservesFiniteLimits_piCoproduct _
+    (CategoryTheory.Limits.piCoproduct (familyComponentLowerShriek X K)) inferInstance
+    (CategoryTheory.Limits.preservesFiniteLimits_piCoproduct _
       (preservesFiniteLimits_familyComponentLowerShriek X K))
 
 /-- **Stacks 0D9U, part (3).** The lower shriek `j_!` is exact: it preserves finite colimits
@@ -427,7 +429,7 @@ open Classical in
 /-- Concentration at `j`, followed by the decomposition of part (2) read backwards, is left
 adjoint to restriction to the `j`-th component. -/
 noncomputable def componentInclLowerShriekAdjunction (j : K.I) :
-    concentrate
+    CategoryTheory.Limits.concentrate
           (B := fun k =>
             SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over (K.obj k)).O)))
           j ⋙
@@ -435,7 +437,7 @@ noncomputable def componentInclLowerShriekAdjunction (j : K.I) :
       restrictionModules (X.J.over (K.obj j)) (componentwiseTopology X.J K)
         (CategoryTheory.Sigma.incl (C := fun k : K.I => Over (K.obj k)) j)
         (familyLocalizationRingSheaf X K) :=
-  ((concentrateAdjunction j).comp
+  ((CategoryTheory.Limits.concentrateAdjunction j).comp
     (componentwiseModuleRestrictionEquivalence X K).symm.toAdjunction).ofNatIsoRight
       (componentRestrIsoEval X K j)
 
@@ -444,7 +446,7 @@ open Classical in
 concentration at `j` read through the decomposition of part (2). -/
 noncomputable def familyComponentInclLowerShriek_iso (j : K.I) :
     familyComponentInclLowerShriek X K j ≅
-      concentrate
+      CategoryTheory.Limits.concentrate
           (B := fun k =>
             SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over (K.obj k)).O)))
           j ⋙
@@ -459,17 +461,17 @@ theorem familyComponentInclLowerShriek_exact (j : K.I) :
     exactFunctor _ _ (familyComponentInclLowerShriek X K j) := by
   classical
   have hconc : PreservesFiniteLimits
-      (concentrate
+      (CategoryTheory.Limits.concentrate
         (B := fun k =>
           SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over (K.obj k)).O)))
           j) :=
-    preservesFiniteLimits_concentrate j
+    CategoryTheory.Limits.preservesFiniteLimits_concentrate j
   have hcolim : PreservesColimitsOfSize.{0, 0}
-      (concentrate
+      (CategoryTheory.Limits.concentrate
         (B := fun k =>
           SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over (K.obj k)).O)))
           j) :=
-    (concentrateAdjunction j).leftAdjoint_preservesColimits
+    (CategoryTheory.Limits.concentrateAdjunction j).leftAdjoint_preservesColimits
   have hinv : exactFunctor _ _ (componentwiseModuleRestrictionEquivalence X K).inverse :=
     (exactFunctor_iff _).2 ⟨inferInstance, inferInstance⟩
   exact exactFunctor_of_comp_iso (familyComponentInclLowerShriek_iso X K j).symm
@@ -716,9 +718,9 @@ theorem morphismComponentLowerShriek_exact (i : K.I) :
 /-- **The direct sum of the componentwise summands is left adjoint to `f^*`.** -/
 noncomputable def morphismDirectSumLowerShriekAdjunction :
     (componentwiseModuleRestrictionEquivalence X K).functor ⋙
-        piCoproduct (morphismComponentLowerShriek X f) ⊣ morphismRestr X f :=
+        CategoryTheory.Limits.piCoproduct (morphismComponentLowerShriek X f) ⊣ morphismRestr X f :=
   ((componentwiseModuleRestrictionEquivalence X K).toAdjunction.comp
-    (piCoproductAdjunction (morphismComponentRestr X f) (morphismComponentLowerShriek X f)
+    (CategoryTheory.Limits.piCoproductAdjunction (morphismComponentRestr X f) (morphismComponentLowerShriek X f)
       fun i => Adjunction.ofIsRightAdjoint (morphismComponentRestr X f i))).ofNatIsoRight
     (Functor.isoWhiskerRight (morphismRestrCompEquivalenceIso X f).symm
         (componentwiseModuleRestrictionEquivalence X K).inverse ≪≫
@@ -738,7 +740,7 @@ instance morphismRestr_isRightAdjoint : (morphismRestr X f).IsRightAdjoint :=
 noncomputable def morphismLowerShriek_iso_directSum :
     (morphismRestr X f).leftAdjoint ≅
       (componentwiseModuleRestrictionEquivalence X K).functor ⋙
-        piCoproduct (morphismComponentLowerShriek X f) :=
+        CategoryTheory.Limits.piCoproduct (morphismComponentLowerShriek X f) :=
   Adjunction.leftAdjointUniq (Adjunction.ofIsRightAdjoint (morphismRestr X f))
     (morphismDirectSumLowerShriekAdjunction X f)
 
@@ -747,15 +749,15 @@ is a left adjoint, and finite limits because it is the direct sum of the exact f
 `f_{i,!}`, coproducts of sheaves of modules being exact. -/
 @[stacks 0D9U "f_! is exact"]
 theorem morphismLowerShriek_exact : exactFunctor _ _ (morphismRestr X f).leftAdjoint := by
-  have hsum : PreservesFiniteLimits (piCoproduct (morphismComponentLowerShriek X f)) :=
-    preservesFiniteLimits_piCoproduct _ fun i =>
+  have hsum : PreservesFiniteLimits (CategoryTheory.Limits.piCoproduct (morphismComponentLowerShriek X f)) :=
+    CategoryTheory.Limits.preservesFiniteLimits_piCoproduct _ fun i =>
       ((exactFunctor_iff _).mp (morphismComponentLowerShriek_exact X f i)).1
   have hd : PreservesFiniteLimits
       ((componentwiseModuleRestrictionEquivalence X K).functor ⋙
-        piCoproduct (morphismComponentLowerShriek X f)) :=
+        CategoryTheory.Limits.piCoproduct (morphismComponentLowerShriek X f)) :=
     @comp_preservesFiniteLimits _ _ _ _ _ _
       (componentwiseModuleRestrictionEquivalence X K).functor
-      (piCoproduct (morphismComponentLowerShriek X f)) inferInstance hsum
+      (CategoryTheory.Limits.piCoproduct (morphismComponentLowerShriek X f)) inferInstance hsum
   rw [exactFunctor_iff]
   refine ⟨?_, ?_⟩
   · exact @preservesFiniteLimits_of_natIso _ _ _ _ _ _
@@ -769,3 +771,4 @@ end MorphismLowerShriek
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

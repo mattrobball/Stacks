@@ -103,9 +103,10 @@ ring of formal power series over a field is a domain.
 * [Stacks Project, Tag 0C3I](https://stacks.math.columbia.edu/tag/0C3I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -219,13 +220,13 @@ public theorem mem_of_isOpen_of_specialFibre_subset {R : Type u} [CommRing R] [I
 a Cohen–Macaulay scheme. -/
 public theorem isCohenMacaulayAt_of_isCohenMacaulay_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     [Flat f] [LocallyOfFinitePresentation f] (x : X)
-    (hCM : IsCohenMacaulay (f.fiber (f x))) :
-    Scheme.Hom.IsCohenMacaulayAt f
-      (fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) x := by
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (f.fiber (f x))) :
+    AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f
+      (fun y => AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) x := by
   refine ⟨Flat.stalkMap f x, ?_⟩
   let _ : IsLocallyNoetherian (f.fiber (f x)) :=
-    isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f (f x)
-  exact isCohenMacaulayLocalRing_stalk (f.fiber (f x)) hCM (f.asFiber x)
+    AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f (f x)
+  exact AlgebraicGeometry.isCohenMacaulayLocalRing_stalk (f.fiber (f x)) hCM (f.asFiber x)
 
 /-- **Step one of the smoothing criterion.** A proper flat morphism to the spectrum of a local
 ring whose fibre over the closed point is a Cohen–Macaulay scheme is a Cohen–Macaulay
@@ -234,12 +235,12 @@ it everything. -/
 public theorem isCohenMacaulay_of_isCohenMacaulay_specialFibre {R : Type u} [CommRing R]
     [IsLocalRing R] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of R)) [UniversallyClosed f] [Flat f]
     [LocallyOfFinitePresentation f]
-    (hCM : IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R))) :
-    Scheme.Hom.IsCohenMacaulay f
-      (fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) := by
-  have hopen : IsOpen {x : Y | Scheme.Hom.IsCohenMacaulayAt f
-      (fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) x} :=
-    isOpen_setOf_isCohenMacaulayAt f
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R))) :
+    AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f
+      (fun y => AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) := by
+  have hopen : IsOpen {x : Y | AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f
+      (fun y => AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y) x} :=
+    AlgebraicGeometry.isOpen_setOf_isCohenMacaulayAt f
   intro x
   exact mem_of_isOpen_of_specialFibre_subset f _ hopen
     (fun y hy => isCohenMacaulayAt_of_isCohenMacaulay_fiber f y (by rwa [hy])) x
@@ -248,9 +249,9 @@ public theorem isCohenMacaulay_of_isCohenMacaulay_specialFibre {R : Type u} [Com
 spectrum of a local ring whose special fibre is Cohen–Macaulay is a Cohen–Macaulay scheme. -/
 public theorem isCohenMacaulay_fibre {R : Type u} [CommRing R] [IsLocalRing R] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of R)) [UniversallyClosed f] [Flat f] [LocallyOfFinitePresentation f]
-    (hCM : IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R)))
-    (s : Spec (.of R)) : IsCohenMacaulay (f.fiber s) :=
-  ((isCohenMacaulay_iff_flat_and_fibers f _).mp
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R)))
+    (s : Spec (.of R)) : AlgebraicGeometry.IsCohenMacaulay (f.fiber s) :=
+  ((AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f _).mp
     (isCohenMacaulay_of_isCohenMacaulay_specialFibre f hCM)).2 s
 
 /-! ### Constant fibre dimension -/
@@ -265,7 +266,7 @@ private theorem equidimensional_of_topologicalKrullDimAt_eq (k : Type u) [Field 
   have hcomponent (W : Set Z) (hW : W ∈ irreducibleComponents Z) :
       topologicalKrullDim W = (d : WithBot ℕ∞) := by
     obtain ⟨E, hE, hzE, hEdim⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z q
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z q
         (genericPoints.ofComponent (⟨W, hW⟩ : irreducibleComponents Z)).val
     have hcl : closure ({(genericPoints.ofComponent (⟨W, hW⟩ : irreducibleComponents Z)).val} :
         Set Z) = W := genericPoints.isGenericPoint_ofComponent ⟨W, hW⟩
@@ -283,7 +284,7 @@ private theorem topologicalKrullDimAt_asFiber_eq {X S : Scheme.{u}} (f : X ⟶ S
     (he : TopologicalSpace.Equidimensional (f.fiber (f x)))
     (hd : topologicalKrullDim (f.fiber (f x)) = (d : WithBot ℕ∞)) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) :=
-  topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x)) (f.fiber (f x))
+  AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x)) (f.fiber (f x))
     (f.fiberToSpecResidueField (f x)) he hd (f.asFiber x)
 
 /-- Transport of a local-dimension computation from a point of the source to the corresponding
@@ -305,26 +306,26 @@ its value on the special fibre to the whole source. -/
 public theorem relativeDimension_of_specialFibre {R : Type u} [CommRing R] [IsLocalRing R]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of R)) [UniversallyClosed f] [Flat f]
     [LocallyOfFinitePresentation f] (d : ℕ)
-    (hCM : IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R)))
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint R)))
     (hequi : TopologicalSpace.Equidimensional (f.fiber (IsLocalRing.closedPoint R)))
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint R)) = (d : WithBot ℕ∞)) :
-    RelativeDimension f d := by
-  have hCMall : ∀ s : Spec (.of R), IsCohenMacaulay (f.fiber s) := isCohenMacaulay_fibre f hCM
-  have hopen : IsOpen {x : Y | relativeDimensionFunction f hCMall x = d} :=
-    (relativeDimensionFunction f hCMall).isLocallyConstant.isOpen_fiber d
+    AlgebraicGeometry.RelativeDimension f d := by
+  have hCMall : ∀ s : Spec (.of R), AlgebraicGeometry.IsCohenMacaulay (f.fiber s) := isCohenMacaulay_fibre f hCM
+  have hopen : IsOpen {x : Y | AlgebraicGeometry.relativeDimensionFunction f hCMall x = d} :=
+    (AlgebraicGeometry.relativeDimensionFunction f hCMall).isLocallyConstant.isOpen_fiber d
   have hspecial : ∀ x : Y, f x = IsLocalRing.closedPoint R →
-      x ∈ {x : Y | relativeDimensionFunction f hCMall x = d} := by
+      x ∈ {x : Y | AlgebraicGeometry.relativeDimensionFunction f hCMall x = d} := by
     intro x hx
-    have h : ((relativeDimensionFunction f hCMall x : ℕ) : WithBot ℕ∞) = (d : WithBot ℕ∞) :=
-      (relativeDimensionFunction_apply f hCMall x).symm.trans
+    have h : ((AlgebraicGeometry.relativeDimensionFunction f hCMall x : ℕ) : WithBot ℕ∞) = (d : WithBot ℕ∞) :=
+      (AlgebraicGeometry.relativeDimensionFunction_apply f hCMall x).symm.trans
         (topologicalKrullDimAt_asFiber_eq f (d := d) x (by rwa [hx]) (by rwa [hx]))
     exact_mod_cast h
   have hall : ∀ x : Y, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (d : WithBot ℕ∞) := by
     intro x
-    have hv : relativeDimensionFunction f hCMall x = d :=
+    have hv : AlgebraicGeometry.relativeDimensionFunction f hCMall x = d :=
       mem_of_isOpen_of_specialFibre_subset f _ hopen hspecial x
-    rw [relativeDimensionFunction_apply f hCMall x, hv]
+    rw [AlgebraicGeometry.relativeDimensionFunction_apply f hCMall x, hv]
   intro s hs
   have _ : Nonempty (f.fiber s) := hs
   have hlocal : ∀ z : f.fiber s, topologicalKrullDimAt (f.fiber s) z = (d : WithBot ℕ∞) :=
@@ -423,13 +424,13 @@ public theorem exists_mem_basicOpen_mul_pow_mem_fittingIdeal (k : Type u) [Field
     (hfit : ∀ U : Xₙ.affineOpens,
       (pr ≫ f).appLE ⊤ U.val (le_preimage_top (pr ≫ f) U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k))).inv (PowerSeries.X ^ (n - 1))) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U)
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U)
     (V : Y.affineOpens) {y : Y} (hyV : y ∈ V.val)
     (hy : f y = IsLocalRing.closedPoint (PowerSeries k)) :
     ∃ s : Γ(Y, V.val), y ∈ Y.basicOpen s ∧
       s * (f.appLE ⊤ V.val (le_preimage_top f V.val)
             ((Scheme.ΓSpecIso (.of (PowerSeries k))).inv PowerSeries.X)) ^ (n - 1) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials f) (d : ℤ)).ideal V := by
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (d : ℤ)).ideal V := by
   have _ : IsClosedImmersion pr :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcart.flip
       (IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective)
@@ -446,7 +447,7 @@ public theorem exists_mem_basicOpen_mul_pow_mem_fittingIdeal (k : Type u) [Field
     rw [hφdef, hαdef]
     exact (Scheme.Hom.appLE_comp_appLE pr f ⊤ V.val U.val (le_preimage_top f V.val) hVU).symm
   have hfitU := hfit U
-  rw [← fittingIdeal_relativeDifferentials_comap pr gₙ f _ hcart (d : ℤ),
+  rw [← AlgebraicGeometry.fittingIdeal_relativeDifferentials_comap pr gₙ f _ hcart (d : ℤ),
     Stacks.IdealSheaf.ideal_comap_appLE _ pr V U hVU, hcomp, CommRingCat.comp_apply] at hfitU
   have hαsurj : Function.Surjective α.hom := by
     rw [hαdef, show pr.appLE V.val U.val hVU = pr.app V.val from Scheme.Hom.appLE_eq_app pr]
@@ -466,7 +467,7 @@ public theorem exists_mem_basicOpen_mul_pow_mem_fittingIdeal (k : Type u) [Field
     rw [RingHom.mem_ker, map_sub, ← hpow]
     exact sub_eq_zero.mpr ha₀eq.symm
   have hrel : tV ^ (n - 1) ∈
-      (fittingIdeal (Scheme.Hom.relativeDifferentials f) (d : ℤ)).ideal V ⊔
+      (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (d : ℤ)).ideal V ⊔
         Ideal.span {tV ^ n} :=
     Submodule.mem_sup.mpr ⟨a₀, ha₀, tV ^ (n - 1) - a₀, hkerspan ▸ hsub, by ring⟩
   obtain ⟨s, hs, hsmem⟩ := exists_notMem_mul_pow_pred_mem (V.property.primeIdealOf ⟨y, hyV⟩) tV
@@ -495,7 +496,7 @@ the closure of a non-smooth point would meet the special fibre, where the Fittin
 a section invertible at the original point. -/
 private theorem smoothAt_of_pow_mem_fittingIdeal (k : Type u) [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of (PowerSeries k))) [UniversallyClosed f] [Flat f]
-    [LocallyOfFinitePresentation f] (d n : ℕ) (hn : 1 ≤ n) (hRD : RelativeDimension f d)
+    [LocallyOfFinitePresentation f] (d n : ℕ) (hn : 1 ≤ n) (hRD : AlgebraicGeometry.RelativeDimension f d)
     {Xₙ : Scheme.{u}} {pr : Xₙ ⟶ Y}
     {gₙ : Xₙ ⟶ Spec (.of (PowerSeries k ⧸ Ideal.span
       {(PowerSeries.X : PowerSeries k) ^ n}))}
@@ -504,13 +505,13 @@ private theorem smoothAt_of_pow_mem_fittingIdeal (k : Type u) [Field k]
     (hfit : ∀ U : Xₙ.affineOpens,
       (pr ≫ f).appLE ⊤ U.val (le_preimage_top (pr ≫ f) U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k))).inv (PowerSeries.X ^ (n - 1))) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U)
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U)
     (x : Y) (hfx : f x = (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) :
     InfinitesimalLifting.SmoothAt f x := by
-  set I : Y.IdealSheafData := fittingIdeal (Scheme.Hom.relativeDifferentials f) (d : ℤ)
+  set I : Y.IdealSheafData := AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (d : ℤ)
   by_contra hns
   have hxs : x ∈ Set.range I.subschemeι :=
-    (mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt f d hRD x).mpr hns
+    (AlgebraicGeometry.mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt f d hRD x).mpr hns
   obtain ⟨y, hxy, hyf⟩ := exists_specializes_closedPoint_of_universallyClosed f x
   obtain ⟨-, ⟨V₀, hV₀, rfl⟩, hyV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
@@ -541,7 +542,7 @@ of the generic point of `S`, is smooth. -/
 public theorem smooth_genericFibre_of_pow_mem_fittingIdeal (k : Type u) [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of (PowerSeries k))) [IsProper f] [Flat f]
     (d n : ℕ) (hn : 1 ≤ n)
-    (hCM : IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint (PowerSeries k))))
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (f.fiber (IsLocalRing.closedPoint (PowerSeries k))))
     (hequi : TopologicalSpace.Equidimensional
       (f.fiber (IsLocalRing.closedPoint (PowerSeries k))))
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint (PowerSeries k))) =
@@ -554,11 +555,11 @@ public theorem smooth_genericFibre_of_pow_mem_fittingIdeal (k : Type u) [Field k
     (hfit : ∀ U : Xₙ.affineOpens,
       (pr ≫ f).appLE ⊤ U.val (le_preimage_top (pr ≫ f) U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k))).inv (PowerSeries.X ^ (n - 1))) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U) :
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials gₙ) (d : ℤ)).ideal U) :
     Smooth (f.fiberToSpecResidueField
       (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) := by
   set η : PrimeSpectrum (PowerSeries k) := ⟨⊥, inferInstance⟩
-  have hRD : RelativeDimension f d := relativeDimension_of_specialFibre f d hCM hequi hdim
+  have hRD : AlgebraicGeometry.RelativeDimension f d := relativeDimension_of_specialFibre f d hCM hequi hdim
   refine InfinitesimalLifting.smooth_of_forall_smoothAt _ fun z => ?_
   have hfz : f (f.fiberι η z) = η := (f.range_fiberι η).le ⟨z, rfl⟩
   exact smoothAt_fiberToSpecResidueField_of_fiberι f η z _ rfl hfz
@@ -568,3 +569,4 @@ public theorem smooth_genericFibre_of_pow_mem_fittingIdeal (k : Type u) [Field k
 end Deformation.Examples.SmoothingCriterion
 
 end
+end Stacks

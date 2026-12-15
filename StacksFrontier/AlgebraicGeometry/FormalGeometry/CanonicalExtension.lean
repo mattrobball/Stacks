@@ -39,8 +39,8 @@ namespace Stacks.Coherent
 realization of the pro-category. -/
 @[implicit_reducible]
 public noncomputable def diagramToPro {X : Scheme.{u}}
-    (F : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X) :
-    (Ind (Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ :=
+    (F : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X) :
+    (Ind (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ :=
   let e : ℕᵒᵖᵒᵖ ≌ ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)) :=
     (Shrink.equivalence.{u} (ℕᵒᵖᵒᵖ)).trans
       (ShrinkHoms.equivalence.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))
@@ -64,7 +64,7 @@ coherent adic system on `U`. -/
 @[implicit_reducible]
 public noncomputable def tildeGlobalSectionsSystem (S : AlgebraizationSituation.{u})
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) :
-    ℕᵒᵖ ⥤ Scheme.QuasicoherentModules S.X :=
+    ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules S.X :=
   ObjectProperty.lift _ (globalSectionsSystem S F ⋙ tilde.functor (.of S.A)) (fun n => by
     change (tilde.{u} (R := CommRingCat.of S.A)
       ((globalSectionsSystem S F).obj n)).IsQuasicoherent

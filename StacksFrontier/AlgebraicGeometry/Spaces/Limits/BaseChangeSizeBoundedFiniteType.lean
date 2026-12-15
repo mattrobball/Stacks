@@ -37,16 +37,18 @@ what the forms of Stacks 07SF, 07SK and 0851 for an index set smaller than the c
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An inverse system of algebraic spaces of finite type over `Spec ℤ` with affine transition
 morphisms has uniformly bounded base changes.** A base change of a stage along a test scheme `Z`
@@ -54,11 +56,11 @@ is affine and locally of finite type over `Z`, so its size is at most that of `Z
 theorem baseChangeSizeBounded_of_isFiniteType_viewOverIntegers {I : Type u} [Category.{u} I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hft : ∀ i, IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hft : ∀ i, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ (D.obj i)))) :
     BaseChangeSizeBounded B S hS D := by
   intro i₀ Z g
-  refine ⟨((BigFppfOver.toScheme B S hS).obj Z).size, Z.left.property, fun k W p q hpq ↦ ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)), Z.left.property, fun k W p q hpq ↦ ?_⟩
   -- the terminal object of the site over `S`
   let T : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
   have hT : IsTerminal (yoneda.obj T) :=
@@ -73,7 +75,7 @@ theorem baseChangeSizeBounded_of_isFiniteType_viewOverIntegers {I : Type u} [Cat
   let q₀ : W ⟶ Z := yoneda.preimage q
   have hpq' : IsPullback p (yoneda.map q₀) (D.map k.hom) g := by
     rwa [show yoneda.map q₀ = q from Functor.map_preimage yoneda q]
-  have hqft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q₀) :=
+  have hqft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q₀) :=
     (isLocallyOfFiniteType_yoneda_map_iff B S hS q₀).mp
       (IsLocallyOfFiniteType.of_isPullback B S hS hpq'.flip (hD k.left) (hD i₀) hk)
   have hqaff : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q₀) :=
@@ -84,3 +86,4 @@ theorem baseChangeSizeBounded_of_isFiniteType_viewOverIntegers {I : Type u} [Cat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

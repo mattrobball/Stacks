@@ -76,15 +76,17 @@ Stacks 0845 or 0846, and no declaration below carries either tag.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An invertible `𝒪_X`-module is cartesian on affine charts.**  It is quasi-coherent by
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isInvertible`, and a quasi-coherent module is
@@ -115,7 +117,7 @@ theorem module_finitePresentation_sections_of_isInvertible (X : AlgebraicSpaces 
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine
+    (hW : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Module.FinitePresentation (chartRing B S hS X.obj X.property W) (L.val.obj (op W)) :=
   module_finitePresentation_sections_of_isCartesian_of_isFinitePresentationOnSite L
@@ -135,7 +137,7 @@ theorem sectionEvaluationSubmodule_obj_eq_of_isInvertible (X : AlgebraicSpaces B
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
     (sectionEvaluationSubmodule B S hS X L s).obj (op V) =
       sectionEvaluationIdealAt B S hS X L s V :=
   sectionEvaluationSubmodule_obj_eq_of_isCartesianOnAffineCharts B S hS X L s
@@ -161,9 +163,9 @@ theorem sectionEvaluationIdealAt_le_map_of_isInvertible (X : AlgebraicSpaces B S
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine
+    (hU : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine
+    (hV : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     sectionEvaluationIdealAt B S hS X L s V ≤
       Ideal.map (chartRestrict (hF := X.property) f) (sectionEvaluationIdealAt B S hS X L s U) := by
@@ -193,3 +195,4 @@ theorem sectionEvaluationIdealAt_le_map_of_isInvertible (X : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

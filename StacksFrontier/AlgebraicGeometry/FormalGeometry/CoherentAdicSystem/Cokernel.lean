@@ -113,7 +113,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -238,16 +238,16 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData) {F G : CoherentAdicSystems I} (
 /-- Each term of the levelwise cokernel of a morphism of coherent adic systems is coherent:
 coherent modules are closed under cokernels and the cokernel is computed levelwise. -/
 public theorem isCoherent_cokernel_obj (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((cokernel f.hom).obj (op n)) := by
-  have hF : _root_.SheafOfModules.IsCoherent.{u} (F.obj.obj (op n)) := F.property.isCoherent n
-  have hG : _root_.SheafOfModules.IsCoherent.{u} (G.obj.obj (op n)) := G.property.isCoherent n
-  have hser : ObjectProperty.IsWeakSerreClass
-      (fun M : X.Modules => _root_.SheafOfModules.IsCoherent.{u} M) :=
-    _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    Root.SheafOfModules.IsCoherent.{u} ((cokernel f.hom).obj (op n)) := by
+  have hF : Root.SheafOfModules.IsCoherent.{u} (F.obj.obj (op n)) := F.property.isCoherent n
+  have hG : Root.SheafOfModules.IsCoherent.{u} (G.obj.obj (op n)) := G.property.isCoherent n
+  have hser : CategoryTheory.ObjectProperty.IsWeakSerreClass
+      (fun M : X.Modules => Root.SheafOfModules.IsCoherent.{u} M) :=
+    Root.SheafOfModules.coherentModules_isWeakSerreClass
   exact (show ObjectProperty X.Modules from
-      fun M => _root_.SheafOfModules.IsCoherent.{u} M).prop_of_iso
+      fun M => Root.SheafOfModules.IsCoherent.{u} M).prop_of_iso
     (cokernelObjIso f.hom (op n)).symm
-    (_root_.SheafOfModules.cokernel_isCoherent (f.hom.app (op n)))
+    (SheafOfModules.cokernel_isCoherent (f.hom.app (op n)))
 
 /-- Each term of the levelwise cokernel of a morphism of coherent adic systems is quasi-coherent,
 being coherent. -/

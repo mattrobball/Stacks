@@ -53,17 +53,19 @@ is subterminal.
 * [Stacks Project, Tag 0EVF](https://stacks.math.columbia.edu/tag/0EVF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- **Stacks 0EVI, sufficiency.** A presheaf of sets on the big h category over `S` which is a
@@ -106,26 +108,26 @@ public theorem isPullback_of_subsingleton_of_nonempty {P X Y Z : Type v}
 public theorem isZariskiSheaf_of_nonempty
     (h : ∀ (X : BigHOver B S hS) (E : PreZeroHypercover.{u + 1} X),
       (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-        Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) →
+        AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) →
       (∀ i, Nonempty (F.obj (op (E.X i)))) → Nonempty (F.obj (op X))) :
     IsZariskiSheaf B S hS F := by
   intro X E hE
-  rw [Presieve.isSheafFor_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presieve.isSheafFor_iff_nonempty_of_subsingleton]
   intro hne
   exact h X E hE fun i ↦ hne (E.f i) (Presieve.ofArrows.mk i)
 
 /-- Condition (2) of Stacks 0EVI for a subterminal presheaf. -/
 public theorem isAffineFlatProperFinitePresentationSheaf_of_nonempty
     (h : ∀ (X Y : BigHOver B S hS) (f : Y ⟶ X),
-      IsAffine ((BigHOver.toScheme B S hS).obj X) →
-      Flat ((BigHOver.toScheme B S hS).map f) →
-      IsProper ((BigHOver.toScheme B S hS).map f) →
-      Surjective ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
       FinitePresentation ((BigHOver.toScheme B S hS).map f) →
       Nonempty (F.obj (op Y)) → Nonempty (F.obj (op X))) :
     IsAffineFlatProperFinitePresentationSheaf B S hS F := by
   intro X Y f hX hflat hproper hsurj hfp
-  rw [Presieve.isSheafFor_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presieve.isSheafFor_iff_nonempty_of_subsingleton]
   intro hne
   exact h X Y f hX hflat hproper hsurj hfp (hne f (Presieve.singleton_self f))
 
@@ -133,7 +135,7 @@ public theorem isAffineFlatProperFinitePresentationSheaf_of_nonempty
 public theorem isOneGeneratorAlmostBlowUpSheaf_of_nonempty
     (h : ∀ (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
         (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
-      IsAffine ((BigHOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b) →
       Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι) →
       IsPullback
@@ -149,7 +151,7 @@ public theorem isOneGeneratorAlmostBlowUpSheaf_of_nonempty
 public theorem isTwoGeneratorAlmostBlowUpSheaf_of_nonempty
     (h : ∀ (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
         (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
-      IsAffine ((BigHOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b) →
       Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι) →
       IsPullback
@@ -168,7 +170,7 @@ public theorem nonempty_of_isSheaf_of_covering
     {T : BigHOver B S hS} {I : Type*} {V : I → BigHOver B S hS} (f : ∀ i, V i ⟶ T)
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS T)
     (hV : ∀ i, Nonempty (F.obj (op (V i)))) : Nonempty (F.obj (op T)) := by
-  rw [Presheaf.isSheaf_iff_nonempty_of_subsingleton] at hF
+  rw [CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton] at hF
   refine hF T _ hf ?_
   rintro Y g ⟨W, a, b, ⟨i⟩, rfl⟩
   exact ⟨F.map a.op (hV i).some⟩
@@ -178,3 +180,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

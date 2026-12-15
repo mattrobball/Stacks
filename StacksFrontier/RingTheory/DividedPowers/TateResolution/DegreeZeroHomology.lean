@@ -56,6 +56,7 @@ surjectivity needs only the first.
 * [Stacks Project, Tag 0GZ6](https://stacks.math.columbia.edu/tag/0GZ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
@@ -282,3 +283,4 @@ public theorem surjective_degreeZeroHomology_oddVariableExtension
 end DividedPowers.TateResolution
 
 end
+end Stacks

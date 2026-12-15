@@ -31,19 +31,21 @@ quasi-compact over `X`, hence small enough to belong to the big site.
 * [Stacks Project, Tag 0DV5](https://stacks.math.columbia.edu/tag/0DV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
 /-- The objects of the small étale site of `X` whose structure morphism is finite. -/
 abbrev finiteSmallEtaleObjects : ObjectProperty (SmallEtale B X.obj X.property) :=
-  fun U ↦ IsFinite (B.inclusion.map U.obj.hom)
+  fun U ↦ AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom)
 
 /-- The canonical functor from the small étale site of `X` to schemes over `X`. -/
 abbrev smallEtaleToOver : SmallEtale B X.obj X.property ⥤ Over X.obj :=
@@ -64,20 +66,20 @@ variable {B X}
 
 /-- A scheme finite étale over `X` is small enough to be an object of the big étale site: the
 structure morphism is of finite type and quasi-compact. -/
-theorem finiteEtale_size_lt (Y : FiniteEtaleOver X.obj) : Y.left.size < B.cutoff := by
-  have : IsFinite Y.hom := Y.prop.1
+theorem finiteEtale_size_lt (Y : FiniteEtaleOver X.obj) : (Scheme.size Y.left) < B.cutoff := by
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact Y.hom X.property
 
 /-- A scheme finite étale over `X`, read as an object of the small étale site of `X`. -/
 def smallEtaleOfFiniteEtale (Y : FiniteEtaleOver X.obj) : SmallEtale B X.obj X.property := by
-  have : IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
   let U := B.obj Y.left (finiteEtale_size_lt Y)
   let hf : B.inclusion.obj U ⟶ B.inclusion.obj (B.obj X.obj X.property) := Y.hom
   let f : U ⟶ B.obj X.obj X.property := B.inclusion.preimage hf
   refine ⟨Over.mk f, ?_⟩
-  change Etale (B.inclusion.map f)
+  change AlgebraicGeometry.Etale (B.inclusion.map f)
   rw [B.inclusion.map_preimage hf]
-  change Etale Y.hom
+  change AlgebraicGeometry.Etale Y.hom
   exact Y.prop.2
 
 /-- The structure morphism of `AlgebraicGeometry.smallEtaleOfFiniteEtale` is the given finite
@@ -94,7 +96,7 @@ theorem smallEtaleOfFiniteEtale_hom (Y : FiniteEtaleOver X.obj) :
 def finiteEtaleSiteObject (Y : FiniteEtaleOver X.obj) :
     (finiteSmallEtaleObjects B X).FullSubcategory :=
   ⟨smallEtaleOfFiniteEtale Y, by
-    change IsFinite (B.inclusion.map (smallEtaleOfFiniteEtale (B := B) Y).obj.hom)
+    change AlgebraicGeometry.IsFinite (B.inclusion.map (smallEtaleOfFiniteEtale (B := B) Y).obj.hom)
     rw [smallEtaleOfFiniteEtale_hom]
     exact Y.prop.1⟩
 
@@ -151,3 +153,4 @@ def finiteEtaleSiteEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

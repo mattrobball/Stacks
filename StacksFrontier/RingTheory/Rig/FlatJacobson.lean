@@ -51,6 +51,7 @@ definition of `Rig.RingHom.IsRigFlat`.
 * [Stacks Project, Tag 0GGQ](https://stacks.math.columbia.edu/tag/0GGQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -115,7 +116,7 @@ public theorem isAdic_completedAwayMap
     let J_hat := J_f.map (algebraMap B_f (AdicCompletion J_f B_f))
     letI : TopologicalSpace (AdicCompletion I_f A_f) := I_hat.adicTopology
     letI : TopologicalSpace (AdicCompletion J_f B_f) := J_hat.adicTopology
-    _root_.RingHom.IsAdic (completedAwayMap φ I f) := by
+    RingHom.IsAdic (completedAwayMap φ I f) := by
   dsimp
   let A_f := Localization.Away f
   let B_f := Localization.Away (φ f)
@@ -255,7 +256,7 @@ public theorem isTopologicallyOfFiniteType_completedAwayMap
   have hnil : a ≤ Ideal.comap φ b := topologicalNilradical_le_comap_of_continuous φ hφ
   let φred : A ⧸ a →+* B ⧸ b := Ideal.quotientMap b φ hnil
   have hφred : φred.FiniteType := by
-    have htaut := _root_.RingHom.isTaut_of_isAdic φ ⟨I, hI, hIφ⟩
+    have htaut := RingHom.isTaut_of_isAdic φ ⟨I, hI, hIφ⟩
     change (Ideal.quotientMap b φ hnil).FiniteType
     exact isFiniteTypeOnReductions_of_isTaut_of_isTopologicallyOfFiniteType
       φ hφ ⟨I, TopologicalRing.isWeakIdealOfDefinition_of_isAdic hI⟩ htaut hφft
@@ -589,3 +590,4 @@ end RingHom
 end Rig
 
 end
+end Stacks

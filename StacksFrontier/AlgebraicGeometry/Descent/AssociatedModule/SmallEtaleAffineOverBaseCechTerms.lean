@@ -81,17 +81,19 @@ quasi-separated does not give separated.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An iterated fibre product of a covering family of the final object of `S_étale` whose
 members are affine over `S` is affine over `S`.**
@@ -106,27 +108,27 @@ throughout by "affine structure morphism", and in that form the hypothesis that 
 the family be affine disappears — which is what makes it usable at the final object. -/
 public theorem isAffineHom_structureHom_piObj
     (E : PreZeroHypercover.{u} (final B S hS))
-    (hX : ∀ j, IsAffineHom (B.inclusion.map (E.X j).obj.hom))
+    (hX : ∀ j, AlgebraicGeometry.IsAffineHom (B.inclusion.map (E.X j).obj.hom))
     (p : ℕ) (i : Fin (p + 1) → E.I₀) :
     letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
         HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
       Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-    IsAffineHom
+    AlgebraicGeometry.IsAffineHom
       (B.inclusion.map (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left.obj.hom) := by
   let : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
       HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
     Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-  let w : SmallEtale B S hS ⥤ Scheme.{u} := toScheme B S hS
+  let w : SmallEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} := toScheme B S hS
   let U := final B S hS
   let A : Fin (p + 1) → Over U := fun b ↦ Over.mk (E.f (i b))
   let _ : PreservesLimit (Discrete.functor A) (Over.post (X := U) w) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost w E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
-  have hF : ∀ b, IsAffineHom ((Over.post (X := U) w).obj (A b)).hom := fun b ↦ by
-    change IsAffineHom (w.map (E.f (i b)))
+  have hF : ∀ b, AlgebraicGeometry.IsAffineHom ((Over.post (X := U) w).obj (A b)).hom := fun b ↦ by
+    change AlgebraicGeometry.IsAffineHom (w.map (E.f (i b)))
     rw [toScheme_map_to_final B S hS (E.f (i b))]
     exact hX (i b)
-  have hprod : IsAffineHom (∏ᶜ (fun b ↦ (Over.post (X := U) w).obj (A b))).hom :=
+  have hprod : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun b ↦ (Over.post (X := U) w).obj (A b))).hom :=
     isAffineHom_over_finiteProduct _ hF
   have e := PreservesProduct.iso (Over.post (X := U) w) A
   have hw : ((Over.forget (w.obj U)).mapIso e).hom ≫
@@ -136,12 +138,12 @@ public theorem isAffineHom_structureHom_piObj
       ((Over.forget (w.obj U)).mapIso e).hom ≫
         (∏ᶜ (fun b ↦ (Over.post (X := U) w).obj (A b))).hom :=
     (toScheme_map_to_final B S hS (∏ᶜ A).hom).symm.trans hw.symm
-  have hiso : IsAffineHom ((Over.forget (w.obj U)).mapIso e).hom := inferInstance
-  have hmul : MorphismProperty.IsMultiplicative (C := Scheme.{u})
-      (fun _ _ f ↦ IsAffineHom f) := inferInstance
+  have hiso : AlgebraicGeometry.IsAffineHom ((Over.forget (w.obj U)).mapIso e).hom := inferInstance
+  have hmul : MorphismProperty.IsMultiplicative (C := AlgebraicGeometry.Scheme.{u})
+      (fun _ _ f ↦ AlgebraicGeometry.IsAffineHom f) := inferInstance
   have := hmul.toIsStableUnderComposition
-  exact hfac ▸ MorphismProperty.comp_mem (C := Scheme.{u})
-    (fun _ _ f ↦ IsAffineHom f) _ _ hiso hprod
+  exact hfac ▸ MorphismProperty.comp_mem (C := AlgebraicGeometry.Scheme.{u})
+    (fun _ _ f ↦ AlgebraicGeometry.IsAffineHom f) _ _ hiso hprod
 
 end Site
 
@@ -158,9 +160,9 @@ factor — the structure morphism of `U` to `X` — is affine.
 Separatedness of `a` is used and is not removable:  an affine open of a non-separated `X` need
 not be affine over `X`. -/
 public theorem isAffineHom_structureHom_of_isAffineHom_toBaseHom
-    [IsSeparated (schemeHom B a)] (U : SmallEtale B X.obj X.property)
-    (hU : IsAffineHom (toBaseHom B a U)) :
-    IsAffineHom (B.inclusion.map U.obj.hom) :=
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)] (U : SmallEtale B X.obj X.property)
+    (hU : AlgebraicGeometry.IsAffineHom (toBaseHom B a U)) :
+    AlgebraicGeometry.IsAffineHom (B.inclusion.map U.obj.hom) :=
   have := hU
   isAffineHom_of_isAffineHom_of_isSeparated (B.inclusion.map U.obj.hom) (schemeHom B a) rfl
 
@@ -178,27 +180,27 @@ is the term's morphism to `Y`.
 Separatedness of `a` is carried and is named;  nothing is assumed of `X`, of `Y` or of the
 degree. -/
 public theorem isAffineHom_toBaseHom_piObj_of_isSeparatedHom
-    [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (E : PreZeroHypercover.{u} (final B X.obj X.property))
-    (hE : ∀ j, IsAffineHom (toBaseHom B a (E.X j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j)))
     (p : ℕ) (i : Fin (p + 1) → E.I₀) :
     letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
         HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
       Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-    IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) := by
+    AlgebraicGeometry.IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) := by
   let : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
       HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
     Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-  let w : SmallEtale B X.obj X.property ⥤ Scheme.{u} := toScheme B X.obj X.property
+  let w : SmallEtale B X.obj X.property ⥤ AlgebraicGeometry.Scheme.{u} := toScheme B X.obj X.property
   let A : Fin (p + 1) → Over (final B X.obj X.property) := fun b ↦ Over.mk (E.f (i b))
-  have hstruct : ∀ j, IsAffineHom (B.inclusion.map (E.X j).obj.hom) := fun j ↦
+  have hstruct : ∀ j, AlgebraicGeometry.IsAffineHom (B.inclusion.map (E.X j).obj.hom) := fun j ↦
     isAffineHom_structureHom_of_isAffineHom_toBaseHom B a _ (hE j)
-  have hP : IsAffineHom (B.inclusion.map (∏ᶜ A).left.obj.hom) :=
+  have hP : AlgebraicGeometry.IsAffineHom (B.inclusion.map (∏ᶜ A).left.obj.hom) :=
     isAffineHom_structureHom_piObj B X.obj X.property E hstruct p i
-  have hproj : IsAffineHom (w.map (Pi.π A (0 : Fin (p + 1))).left) := by
+  have hproj : AlgebraicGeometry.IsAffineHom (w.map (Pi.π A (0 : Fin (p + 1))).left) := by
     have := hP
     have := hstruct (i 0)
-    have : IsSeparated (B.inclusion.map (E.X (i 0)).obj.hom) := IsSeparated.of_isAffineHom _
+    have : AlgebraicGeometry.IsSeparated (B.inclusion.map (E.X (i 0)).obj.hom) := AlgebraicGeometry.IsSeparated.of_isAffineHom _
     exact isAffineHom_of_isAffineHom_of_isSeparated
       (w.map (Pi.π A (0 : Fin (p + 1))).left) (B.inclusion.map (E.X (i 0)).obj.hom)
       (toScheme_map_comp B X.obj X.property (Pi.π A (0 : Fin (p + 1))).left)
@@ -228,16 +230,16 @@ and an affine open of `Y` being separated.  Separatedness of **`a`** is what mak
 affine over `Y`, and it does *not* come for free:  the hypothesis of [Stacks, Tag 071N] is that
 `a` be quasi-compact and quasi-separated. -/
 public theorem exists_coversTop_isAffineHom_piObj_of_isSeparated_of_isSeparatedHom
-    [Y.obj.IsSeparated] [IsSeparated (schemeHom B a)] :
+    [Y.obj.IsSeparated] [AlgebraicGeometry.IsSeparated (schemeHom B a)] :
     ∃ E : PreZeroHypercover.{u} (final B X.obj X.property),
       (topology B X.obj X.property).CoversTop E.X ∧
         (∀ j, AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj (E.X j))) ∧
-        (∀ j, IsAffineHom (toBaseHom B a (E.X j))) ∧
+        (∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j))) ∧
         ∀ (p : ℕ) (i : Fin (p + 1) → E.I₀),
           letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
               HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
             Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-          IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) :=
+          AlgebraicGeometry.IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) :=
   have hE := fun j ↦ isAffineHom_toBaseHom B a _
     (isAffine_toScheme_affineOpensHypercoverFinal B X.obj X.property j)
   ⟨affineOpensHypercoverFinal B X.obj X.property,
@@ -250,3 +252,4 @@ end Base
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

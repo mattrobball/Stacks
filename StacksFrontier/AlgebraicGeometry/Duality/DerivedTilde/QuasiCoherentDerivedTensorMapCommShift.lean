@@ -27,9 +27,9 @@ product of [Stacks, Tag 06YU], and it passes to `D_QCoh` along the faithful incl
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -71,7 +71,7 @@ structure `Stacks.Duality.quasiCoherentDerivedMonoidal X` on `D_QCoh(𝒪_X)`. -
 instance commShift_tensorRightMap_quasiCoherentDerivedMonoidal
     {M M' : quasiCoherentDerivedCategory X} (g : M ⟶ M') :
     NatTrans.CommShift
-      (@MonoidalProjectionFormula.tensorRightMap _ _ (quasiCoherentDerivedMonoidal X) M M' g)
+      (@CategoryTheory.MonoidalProjectionFormula.tensorRightMap _ _ (quasiCoherentDerivedMonoidal X) M M' g)
       ℤ :=
   commShift_quasiCoherentDerivedTensor_flip_map X g
 

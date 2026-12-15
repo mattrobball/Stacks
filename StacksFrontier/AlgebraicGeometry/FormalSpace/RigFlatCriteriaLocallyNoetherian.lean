@@ -60,15 +60,17 @@ isomorphisms `Rig.rigFlat_isomorphismInvariant`):
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart condition `IsRigFlatOnCharts` of conditions (3) and (4) of Stacks 0GGY is the
 chart condition of Stacks 0ANG for the class `WAdm^Noeth` of Noetherian adic topological rings
@@ -128,3 +130,4 @@ theorem isRigFlat_tfae_of_isLocallyNoetherian {X Y : FppfSheaf B S hS} (f : X ‚ü
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

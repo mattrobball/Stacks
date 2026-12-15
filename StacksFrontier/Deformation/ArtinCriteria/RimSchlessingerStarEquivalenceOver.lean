@@ -28,13 +28,14 @@ differs.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 universe u v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (RS*) transports along an equivalence over the site.** If `P` and `Q` are fibred
 in groupoids over the big fppf site of `S`, `P` satisfies (RS*) (Stacks 07Y8) and `e` is an
@@ -46,20 +47,20 @@ of fibres; it is an equivalence on each fibre
 one because that of `P` is. -/
 theorem satisfiesRSStar_of_equivalenceOver
     {X₁ : Type v₁} [Category.{w₁} X₁] {X₂ : Type v₂} [Category.{w₂} X₂]
-    {P : X₁ ⥤ BigFppfOver B S hS} {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids)
+    {P : X₁ ⥤ AlgebraicGeometry.BigFppfOver B S hS} {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
     (hRS : SatisfiesRSStar B S hS P hP)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q) :
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS) P Q) :
     SatisfiesRSStar B S hS Q hQ := by
   let : P.IsFibered := hP.isFibered
   let : Q.IsFibered := hQ.isFibered
   dsimp only [SatisfiesRSStar]
   intro U V W Z f g i j h hpb hsurj hsq
   have hx := hRS U V W Z f g i j h hpb hsurj hsq
-  let ι := BigAffineFppf.inclusion B S hS
+  let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   have hw : ι.map f ≫ ι.map i = ι.map g ≫ ι.map j := by
     simpa only [Functor.map_comp] using congrArg ι.map h
-  have hF : Functor.IsFibredOneMorphism P Q e.hom.functor :=
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism P Q e.hom.functor :=
     hQ.isFibredOneMorphism e.hom.w
   have := isEquivalence_fiberMap_of_equivalenceOver e (ι.obj U)
   have := isEquivalence_fiberMap_of_equivalenceOver e (ι.obj V)
@@ -68,12 +69,13 @@ theorem satisfiesRSStar_of_equivalenceOver
   have : (fiberSquareTargetMap hF (ι.map f) (ι.map g)).IsEquivalence := by
     unfold fiberSquareTargetMap
     exact CategoryTheory.induced_isEquivalence_of_isEquivalence _ _ _ _ _
-  have : (Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z) ⋙
-      fiberSquareComparison Q (Functor.chosenPullbacks Q) (ι.map f) (ι.map g) (ι.map i)
+  have : (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z) ⋙
+      fiberSquareComparison Q (CategoryTheory.Functor.chosenPullbacks Q) (ι.map f) (ι.map g) (ι.map i)
         (ι.map j) hw).IsEquivalence :=
     Functor.isEquivalence_of_iso
       (fiberSquareComparison_map hF (ι.map f) (ι.map g) (ι.map i) (ι.map j) hw)
   exact Functor.isEquivalence_of_comp_left
-    (Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z)) _
+    (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z)) _
 
 end Deformation.Artin
+end Stacks

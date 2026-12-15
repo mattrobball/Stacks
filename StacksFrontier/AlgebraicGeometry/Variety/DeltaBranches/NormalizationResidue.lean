@@ -37,11 +37,13 @@ ring and its target by the diagonal copy of the residue field.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- The normalization of a reduced Nagata local ring has finitely many maximal ideals. -/
 private theorem finite_maximalSpectrum_integralClosure
@@ -130,7 +132,7 @@ public theorem numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosu
   let : Finite (MaximalSpectrum (integralClosure A (FractionRing A))) :=
     finite_maximalSpectrum_integralClosure A hA
   let : Finite (MaximalSpectrum A') :=
-    Finite.of_equiv _ (_root_.MaximalSpectrum.congr eClosure.toRingEquiv).symm
+    Finite.of_equiv _ (Stacks.MaximalSpectrum.congr eClosure.toRingEquiv).symm
   let : Fintype (MaximalSpectrum A') := Fintype.ofFinite _
   let (m' : MaximalSpectrum A') : Field (A' ⧸ m'.asIdeal) := Ideal.Quotient.field m'.asIdeal
   let (m' : MaximalSpectrum A') : Algebra (ResidueField A) (A' ⧸ m'.asIdeal) :=
@@ -155,7 +157,7 @@ public theorem numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosu
       Set.encard (Set.univ : Set (MaximalSpectrum
         (integralClosure A (FractionRing A)))) := by
     rw [Set.encard_univ, Set.encard_univ]
-    exact ENat.card_congr (_root_.MaximalSpectrum.congr eClosure.toRingEquiv)
+    exact ENat.card_congr (Stacks.MaximalSpectrum.congr eClosure.toRingEquiv)
   exact hgeom.trans (hcard.trans hmaxcard)
 
 /-- The simultaneous residue map of the normalization induces a surjection after quotienting by
@@ -186,3 +188,4 @@ public theorem normalizationResidueQuotientMap_surjective
   rfl
 
 end Ring
+end Stacks

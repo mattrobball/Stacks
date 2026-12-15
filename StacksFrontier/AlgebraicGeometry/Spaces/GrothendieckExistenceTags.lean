@@ -31,8 +31,8 @@ registers two results proved in `GrothendieckExistence.EquivalencePort`:
 @[expose] public section
 
 add_to_stacks 08BC
-  AlgebraicGeometry.Space.C1573.essImage_completionFunctorProperOver_of_auxiliaryIdeal
+  Stacks.AlgebraicGeometry.Space.C1573.essImage_completionFunctorProperOver_of_auxiliaryIdeal
 
-add_to_stacks 08BE AlgebraicGeometry.Space.C1573.isEquivalence_completionFunctorProperOver
+add_to_stacks 08BE Stacks.AlgebraicGeometry.Space.C1573.isEquivalence_completionFunctorProperOver
 
 end

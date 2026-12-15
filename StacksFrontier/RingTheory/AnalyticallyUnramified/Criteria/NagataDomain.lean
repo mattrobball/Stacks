@@ -74,7 +74,7 @@ of Definition 032R(2), so it applies with no bridging.
 namespace Stacks.AnalyticallyUnramified.NagataDomain
 
 universe u
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing TensorProduct
 
 /-- A reduced local ring whose maximal ideal is `⊥` — a field, up to the reducedness already
 assumed — is its own completion, so its completion is reduced. -/
@@ -314,8 +314,8 @@ The source also assumes `R` Noetherian; that is the first conjunct of `IsNagataR
 @[stacks 0331 "Nagata is `IsNagataRing` of Definition 032R(2), whose first conjunct is \
   `IsNoetherianRing R`, so the source's Noetherian hypothesis is absorbed rather than restated; \
   analytically unramified is the predicate of Tag 032X, reducedness of the `𝔪`-adic completion."]
-public theorem IsAnalyticallyUnramified.of_isNagataRing {R : Type*} [CommRing R] [IsLocalRing R]
-    [IsDomain R] (hR : IsNagataRing R) : IsAnalyticallyUnramified R :=
+public theorem _root_.Stacks.IsAnalyticallyUnramified.of_isNagataRing {R : Type*} [CommRing R] [IsLocalRing R]
+    [IsDomain R] (hR : Stacks.IsNagataRing R) : Stacks.IsAnalyticallyUnramified R :=
   Stacks.AnalyticallyUnramified.NagataDomain.solution hR
 
 end

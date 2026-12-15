@@ -32,13 +32,15 @@ pullback of `𝒪(1)`), so is `Quot^{P, L}_{F/X/B}`.
 * [Stacks Project, Tag 0DPC](https://stacks.math.columbia.edu/tag/0DPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace
 
@@ -76,7 +78,7 @@ theorem isRepresentedProper_hilbertPolynomialQuot_of_closedImmersion
     {d : ℤ} (hd : d ≠ 0)
     (eL : (modulePullback B integerBase ℤS π).obj M ≅
       invertibleTensorPower B integerBase ℤS D.X.obj D.X.property L d)
-    (hG : ((modulePushforward B integerBase ℤS π).obj D.F).IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B integerBase ℤS π).obj D.F)))
     (h : (situation n D.Y ((modulePushforward B integerBase ℤS π).obj D.F) hG).IsRepresentedProper
       ((situation n D.Y ((modulePushforward B integerBase ℤS π).obj D.F) hG).hilbertPolynomialQuot M
         (hL := hM) (fun m => P (d * m)))) :
@@ -113,3 +115,4 @@ theorem isRepresentedProper_hilbertPolynomialQuot_of_closedImmersion
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

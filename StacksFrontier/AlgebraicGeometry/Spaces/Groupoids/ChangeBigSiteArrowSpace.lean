@@ -64,10 +64,11 @@ final, and is recorded here.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -112,12 +113,13 @@ theorem yonedaEquiv_sectionComp_assoc {C : Type u₁} [Category.{v₁} C] {V : C
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Small
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Composition of morphisms of algebraic spaces is composition of the underlying maps. -/
 theorem comp_hom {X Y Z : AlgebraicSpaces B S hS} (a : X ⟶ Y) (b : Y ⟶ Z) :
@@ -278,7 +280,7 @@ end Small
 
 section Change
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -380,8 +382,8 @@ theorem changeBigSite_pointPairSpace_comm :
           ((changeBigSite B B' h S hS).map (endpointPairSpace B S hS G)).hom) ≫
           ((changeBigSite B B' h S hS).map pr).hom := by
     intro z m pr hp he hm
-    refine Eq.trans (yoneda_map_comp_assoc _ _ _ _) ?_
-    refine Eq.trans ?_ (yonedaEquiv_sectionComp_assoc _ _ _).symm
+    refine Eq.trans (CategoryTheory.yoneda_map_comp_assoc _ _ _ _) ?_
+    refine Eq.trans ?_ (CategoryTheory.yonedaEquiv_sectionComp_assoc _ _ _).symm
     refine Eq.trans (congrArg
       (fun g => (yoneda.map ξ ≫ changeBigSiteYonedaHom B B' h S hS T) ≫ g)
       ((changeBigSite_map_comp_hom B B' h S hS _ pr).trans
@@ -394,8 +396,8 @@ theorem changeBigSite_pointPairSpace_comm :
           (changeBigSite B B' h S hS).obj G.objects => f.hom)
           (congrArg (changeBigSite B B' h S hS).map he)))).symm
     refine yonedaEquiv.injective ?_
-    refine Eq.trans (yonedaEquiv_restrict_comp ξ _ _) ?_
-    refine Eq.trans ?_ (yonedaEquiv_sectionComp r _).symm
+    refine Eq.trans (CategoryTheory.yonedaEquiv_restrict_comp ξ _ _) ?_
+    refine Eq.trans ?_ (CategoryTheory.yonedaEquiv_sectionComp r _).symm
     exact (changeBigSite_map_point_changeBigSiteYonedaHom B B' h S hS G.objects T z V ξ).trans
       hm.symm
   exact (isPullback_changeBigSite_objectsSquare B B' h S hS G).hom_ext
@@ -479,7 +481,7 @@ theorem exists_covering_arrow_restrict :
         (changeBigSiteYonedaHom B B' h S hS T).app (op V) ξ :=
       ((yonedaEquiv_comp _ _).symm.trans (congrArg yonedaEquiv
         (arrowSpaceSection_fst B B' h S hS G T x y V ξ r hy hx))).trans
-        (yonedaEquiv_restrict ξ (changeBigSiteYonedaHom B B' h S hS T))
+        (CategoryTheory.yonedaEquiv_restrict ξ (changeBigSiteYonedaHom B B' h S hS T))
     rw [e1] at h1
     have hinj : Function.Injective
         ((changeBigSiteYonedaHom B B' h S hS T).app (op V')) := by
@@ -488,13 +490,13 @@ theorem exists_covering_arrow_restrict :
         NatIso.isIso_app_of_isIso (changeBigSiteYonedaHom B B' h S hS T) (op V')
       exact (ConcreteCategory.bijective_of_isIso _).injective
     refine hinj ?_
-    refine Eq.trans (yoneda_naturality_restrict _ ((inclusionOver h S hS).map
+    refine Eq.trans (CategoryTheory.yoneda_naturality_restrict _ ((inclusionOver h S hS).map
       ((arrowSpaceFst B S hS G T x y).hom.app (op W) w)) φ) ?_
     refine Eq.trans (congrArg (fun z => (((changeBigSite B B' h S hS).obj
       ((schemeSpaceFunctor B S hS).obj T)).obj.map φ.op) z)
       (changeBigSiteYonedaHom_app_map B B' h S hS T W
         ((arrowSpaceFst B S hS G T x y).hom.app (op W) w))) ?_
-    exact h1.symm.trans (yoneda_naturality_restrict _ ξ β).symm
+    exact h1.symm.trans (CategoryTheory.yoneda_naturality_restrict _ ξ β).symm
   · have h4 := key (arrowSpaceSnd B S hS G T x y)
     have e1 : ((changeBigSite B B' h S hS).map
         (arrowSpaceSnd B S hS G T x y)).hom.app (op V)
@@ -509,3 +511,4 @@ end Change
 end AlgebraicGeometry.Space
 
 end
+end Stacks

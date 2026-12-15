@@ -73,16 +73,18 @@ and the Kan extension form is where the pointwise limit over the charts lives.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The kernel of the structure map on an étale chart -/
 
@@ -95,10 +97,10 @@ zero. -/
 theorem chartProjection_ringZeroObj (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op) :
     (chartProjection B S hS f V j).app (structureSetSheaf B S hS X)
-        (ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) = 0 :=
-  (ringZeroObj_naturality (structureRingSheaf B S hS X)
+        (CategoryTheory.Sheaf.ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) = 0 :=
+  (CategoryTheory.Sheaf.ringZeroObj_naturality (structureRingSheaf B S hS X)
     (chartProjection B S hS f V j)).trans
-      (sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) j.right default)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) j.right default)
 
 /-- The comparison of the direct image with its right Kan extension form is injective on
 sections: it is an isomorphism of sheaves of sets. -/
@@ -107,7 +109,7 @@ theorem injective_smallEtaleDirectImageRanIso_app (f : X ⟶ Y) (V : SmallEtale 
       (((pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
         (structureRingSheaf B S hS X)
         (smallEtaleDirectImageRanIso B S hS f).inv).hom.app (op V)).hom) :=
-  ((isIso_iff_bijective ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
+  ((isIso_iff_bijective ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
     ((smallEtaleDirectImageRanIso B S hS f).inv.app
       (structureSetSheaf B S hS X)))).1 inferInstance).1
 
@@ -117,7 +119,7 @@ image over `V` are the limit of the sections over the charts of `X` above `X ×_
 theorem structureMapApp_eq_zero_iff (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (a : ToType ((structureRingSheaf B S hS Y).obj.obj (op V))) :
     structureMapApp B S hS f V a =
-        ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) ↔
+        CategoryTheory.Sheaf.ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) ↔
       ∀ j, chartPullbackRingHom B S hS f V j a = 0 :=
   ⟨fun h j ↦ (chartProjection_structureMapApp B S hS f V j a).symm.trans
       (h ▸ chartProjection_ringZeroObj B S hS f V j),
@@ -170,8 +172,8 @@ projection, as a homomorphism of the rings of global sections of schemes. -/
 theorem chartPullbackRingHom_chartBaseChangeArrow (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     chartPullbackRingHom B S hS f V (chartBaseChangeArrow B S hS f hf V) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom :=
-  congrArg (fun m ↦ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom :=
+  congrArg (fun m ↦ (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom)
     (chartBaseChangeMap_chartBaseChangeArrow B S hS f hf V)
 
 end ChartKernel
@@ -186,7 +188,7 @@ along the closed immersion of schemes `Z ×_X U ⟶ U`. -/
 theorem definingIdealAt_eq_ker (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj) :
     definingIdealAt B S hS X Z (op U) =
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd U.obj.hom)).op).hom := by
   rw [show definingIdealAt B S hS X Z (op U) =
       RingHom.ker ((structureSharp B S hS (ObjectProperty.homMk Z.val.ι :
@@ -199,8 +201,8 @@ theorem definingIdealAt_eq_ker (X : AlgebraicSpaces B S hS)
 /-- For morphisms `m : T₁ ⟶ T₂` and `n : T₂ ⟶ T₃`, the kernel of pullback of global regular
 functions along `n` is contained in the kernel of pullback along `m ≫ n`. -/
 theorem ker_le_ker_comp {T₁ T₂ T₃ : BigFppfOver B S hS} (m : T₁ ⟶ T₂) (n : T₂ ⟶ T₃) :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom ≤
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom := by
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom ≤
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom := by
   intro a ha
   refine RingHom.mem_ker.mpr ?_
   rw [Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp,
@@ -223,7 +225,7 @@ theorem definingIdealAt_antitone (X : AlgebraicSpaces B S hS)
           (Z.property.2.rep.snd U.obj.hom) hcond)
       (W.property.2.rep.snd U.obj.hom))
     (congrArg (fun t ↦ RingHom.ker
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom)
       (W.property.2.rep.lift_snd _ _ hcond))
 
 end DefiningIdeal
@@ -231,3 +233,4 @@ end DefiningIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

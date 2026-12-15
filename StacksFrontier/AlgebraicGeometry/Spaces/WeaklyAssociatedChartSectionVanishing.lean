@@ -76,18 +76,20 @@ formed here, and the abelian structure that needs is the one of
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quasi-coherent submodule whose stalks vanish above the weakly associated points of the
 ambient module is zero.**
@@ -99,7 +101,7 @@ quasi-coherent module the stalk at *every* geometric point above it is nonzero (
 part (2)).  So the submodule has no weakly associated point and vanishes by Stacks 0CU0. -/
 theorem isZero_of_forall_exists_subsingleton_geometricModuleStalk
     (W : AlgebraicSpaces B S hS) {G Q : Modules.{u, u} B S hS W.obj W.property}
-    [Q.IsQuasicoherentOnSite] (ιQ : Q ⟶ G) [Mono ιQ] (T : Set (points B S hS W.obj))
+    [(SheafOfModules.IsQuasicoherentOnSite Q)] (ιQ : Q ⟶ G) [Mono ιQ] (T : Set (points B S hS W.obj))
     (hwa : weaklyAssociatedPoints B S hS W G ⊆ T)
     (hstalk : ∀ x ∈ T, ∃ xbar : GeometricPoint B S hS W.obj, xbar.LiesOver x ∧
       Subsingleton (geometricModuleStalk B S hS W xbar Q)) :
@@ -162,7 +164,7 @@ through it.  The weakly associated points of `F|_V` are the preimage of those of
 so does the stalk of `Q`.  Therefore `Q = 0`, the morphism out of the structure sheaf is zero,
 and the section, which is its value on the unit function, vanishes. -/
 theorem eq_zero_of_forall_exists_subsingleton_geometricModuleStalk
-    {K F : Modules.{u, u} B S hS X.obj X.property} [F.IsQuasicoherentOnSite] (ι : K ⟶ F) [Mono ι]
+    {K F : Modules.{u, u} B S hS X.obj X.property} [(SheafOfModules.IsQuasicoherentOnSite F)] (ι : K ⟶ F) [Mono ι]
     (T : Set (points B S hS X.obj)) (hwa : weaklyAssociatedPoints B S hS X F ⊆ T)
     (hstalk : ∀ x ∈ T, ∃ xbar : GeometricPoint B S hS X.obj, xbar.LiesOver x ∧
       Subsingleton (geometricModuleStalk B S hS X xbar K))
@@ -177,17 +179,17 @@ theorem eq_zero_of_forall_exists_subsingleton_geometricModuleStalk
     exact PresheafOfModules.injective_of_mono ((SheafOfModules.forget _).map ι)
       (op ((smallEtalePostcomp B S hS (chartToSpace B S hS X V)
         (isEtale_chartToSpace B S hS X V)).obj A.unop))
-  have hEFqc : ((etaleModulePullback.{u, u} B S hS (chartToSpace B S hS X V)
-      (isEtale_chartToSpace B S hS X V)).obj F).IsQuasicoherentOnSite :=
+  have hEFqc : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS (chartToSpace B S hS X V)
+      (isEtale_chartToSpace B S hS X V)).obj F)) :=
     ObjectProperty.prop_of_iso _ ((modulePullbackIsoEtaleModulePullback B S hS
         (chartToSpace B S hS X V) (isEtale_chartToSpace B S hS X V)).app F)
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
         (chartToSpace B S hS X V) F inferInstance)
-  have hQqc : (image (chartSectionHom B S hS V K a ≫
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite (image (chartSectionHom B S hS V K a ≫
       (etaleModulePullback.{u, u} B S hS (chartToSpace B S hS X V)
-        (isEtale_chartToSpace B S hS X V)).map ι)).IsQuasicoherentOnSite :=
+        (isEtale_chartToSpace B S hS X V)).map ι))) :=
     isQuasicoherentOnSite_image_unconditional B S hS (chartSpace B S hS X V).obj
-      (chartSpace B S hS X V).property _ (SheafOfModules.isQuasicoherentOnSite_unit _) hEFqc
+      (chartSpace B S hS X V).property _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hEFqc
   obtain ⟨g, hmono⟩ : ∃ g : image (chartSectionHom B S hS V K a ≫
       (etaleModulePullback.{u, u} B S hS (chartToSpace B S hS X V)
         (isEtale_chartToSpace B S hS X V)).map ι) ⟶
@@ -260,3 +262,4 @@ theorem eq_zero_of_forall_exists_subsingleton_geometricModuleStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,10 +82,10 @@ namespace CategoryTheory.SimplicialObject
 contravariant functor `G` carries a homotopy `h : E × Δ[1] ⟶ E'` from `a` to `b` to a homotopy of
 cosimplicial objects from `G(a)` to `G(b)`, in the component form of [Stacks, Tag 0FKJ]; the
 transported homotopy is pinned to the family of images of the components of `h`. -/
-theorem IsHomotopy.exists_cosimplicialHomotopy_rightOp {D : Type u} [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.IsHomotopy.exists_cosimplicialHomotopy_rightOp {D : Type u} [Category.{v} D]
     {A : Type*} [Category* A] {E E' : SimplicialObject D}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{t}).obj m => E.obj m]
-    {a b : E ⟶ E'} {h : E.copower (Δ[1] : SSet.{t}) ⟶ E'} (hh : IsHomotopy h a b)
+    {a b : E ⟶ E'} {h : (Stacks.CategoryTheory.Functor.copower E (Δ[1] : SSet.{t})) ⟶ E'} (hh : Stacks.CategoryTheory.SimplicialObject.IsHomotopy h a b)
     (G : Dᵒᵖ ⥤ A) :
     ∃ k : ∀ n : SimplexCategory, (Δ[1] : SSet.{0}).obj (op n) →
         ((E'.rightOp ⋙ G).obj n ⟶ (E.rightOp ⋙ G).obj n),
@@ -112,7 +112,7 @@ theorem IsHomotopy.exists_cosimplicialHomotopy_rightOp {D : Type u} [Category.{v
             (stdSimplex.objEquiv.symm (stdSimplex.objEquiv α)) := by
         rfl
       rw [hι, Category.assoc, ← h.naturality g.op, ← Category.assoc,
-        Functor.copower_map, Sigma.ι_comp_map']
+        Stacks.CategoryTheory.Functor.copower_map, Sigma.ι_comp_map']
       simp
     exact (G.map_comp _ _).symm.trans
       ((congrArg G.map (congrArg Quiver.Hom.op key)).trans (G.map_comp _ _))
@@ -139,7 +139,7 @@ contravariant functor `FormalCoproduct.evalOp` of the coefficient presheaf. -/
 theorem homotopic_cochainComplexFunctorMap_app_of_isHomotopy
     {E E' : SimplicialObject (FormalCoproduct.{w} D)}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{t}).obj m ↦ E.obj m]
-    {ψ ψ' : E ⟶ E'} {h : E.copower (Δ[1] : SSet.{t}) ⟶ E'}
+    {ψ ψ' : E ⟶ E'} {h : (Functor.copower E (Δ[1] : SSet.{t})) ⟶ E'}
     (hh : SimplicialObject.IsHomotopy h ψ ψ') (P : Dᵒᵖ ⥤ A) :
     homotopic A (ComplexShape.up ℕ)
       ((cochainComplexFunctorMap.{w} (A := A) ψ).app P)
@@ -153,7 +153,7 @@ the Čech complex**, their images being chain homotopic. -/
 theorem homologyMap_cochainComplexFunctorMap_app_eq_of_isHomotopy [CategoryWithHomology A]
     {E E' : SimplicialObject (FormalCoproduct.{w} D)}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{t}).obj m ↦ E.obj m]
-    {ψ ψ' : E ⟶ E'} {h : E.copower (Δ[1] : SSet.{t}) ⟶ E'}
+    {ψ ψ' : E ⟶ E'} {h : (Functor.copower E (Δ[1] : SSet.{t})) ⟶ E'}
     (hh : SimplicialObject.IsHomotopy h ψ ψ') (P : Dᵒᵖ ⥤ A) (p : ℕ) :
     HomologicalComplex.homologyMap ((cochainComplexFunctorMap.{w} (A := A) ψ).app P) p =
       HomologicalComplex.homologyMap ((cochainComplexFunctorMap.{w} (A := A) ψ').app P) p :=
@@ -174,7 +174,7 @@ complexes. -/
 theorem homologyMap_hypercoverCochainNatFunctorMap_app_eq_of_isHomotopy
     {K K' : SimplicialObject (FormalCoproduct.{w} (Over X))}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{t}).obj m ↦ K.obj m]
-    {ψ ψ' : K ⟶ K'} {h : K.copower (Δ[1] : SSet.{t}) ⟶ K'}
+    {ψ ψ' : K ⟶ K'} {h : (Functor.copower K (Δ[1] : SSet.{t})) ⟶ K'}
     (hh : SimplicialObject.IsHomotopy h ψ ψ')
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p : ℕ) :
     HomologicalComplex.homologyMap
@@ -190,7 +190,7 @@ of Čech cohomology functors induced by a map `K ⟶ K'` depends only on its hom
 theorem whiskerRight_hypercoverCochainNatFunctorMap_eq_of_isHomotopy
     {K K' : SimplicialObject (FormalCoproduct.{w} (Over X))}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{t}).obj m ↦ K.obj m]
-    {ψ ψ' : K ⟶ K'} {h : K.copower (Δ[1] : SSet.{t}) ⟶ K'}
+    {ψ ψ' : K ⟶ K'} {h : (Functor.copower K (Δ[1] : SSet.{t})) ⟶ K'}
     (hh : SimplicialObject.IsHomotopy h ψ ψ') (p : ℕ) :
     Functor.whiskerRight (hypercoverCochainNatFunctorMap.{w} J X ψ)
         (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u v w}

@@ -47,10 +47,12 @@ source.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -153,24 +155,24 @@ public theorem isSepClosure_of_intermediateField {k K : Type u} [Field k] [Field
 field extension `K` of `k`. -/
 private theorem isNoetherianRing_tensorProduct {k K A : Type u} [Field k] [Field K]
     [CommRing A] [Algebra k K] [Algebra k A]
-    [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k A)))] :
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))] :
     IsNoetherianRing (A ⊗[k] K) := by
-  have hK : IsLocallyNoetherian (Spec (.of K)) := by
-    rw [isLocallyNoetherian_Spec]
+  have hK : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of K)) := by
+    rw [AlgebraicGeometry.isLocallyNoetherian_Spec]
     infer_instance
-  have hpb : IsLocallyNoetherian (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have : IsLocallyNoetherian (Spec (.of (A ⊗[k] K))) :=
-    isLocallyNoetherian_of_isOpenImmersion (pullbackSpecIso k A K).inv
-  exact (isLocallyNoetherian_Spec (R := .of (A ⊗[k] K))).mp this
+  have hpb : AlgebraicGeometry.IsLocallyNoetherian (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (A ⊗[k] K))) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (AlgebraicGeometry.pullbackSpecIso k A K).inv
+  exact (AlgebraicGeometry.isLocallyNoetherian_Spec (R := .of (A ⊗[k] K))).mp this
 
 /-- A morphism of base changes to `K` lying over a morphism of `k`-schemes and over `Spec K`
 intertwines the Galois self-maps. -/
 private theorem galoisBaseChangeMap_comm_of_comp
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) (f' : X' ⟶ Spec (.of k)) (h : X' ⟶ X)
-    (m : pullback f' (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
-      pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of k)) (h : X' ⟶ X)
+    (m : pullback f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
+      pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (hfst : m ≫ pullback.fst _ _ = pullback.fst _ _ ≫ h)
     (hsnd : m ≫ pullback.snd _ _ = pullback.snd _ _) (σ : K ≃ₐ[k] K) :
     m ≫ galoisBaseChangeMap k K X f σ = galoisBaseChangeMap k K X' f' σ ≫ m := by
@@ -184,15 +186,15 @@ private theorem galoisBaseChangeMap_comm_of_comp
 maps the component onto itself. -/
 private theorem galoisBaseChangeMap_image_eq_of_genericPoint
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (σ : K ≃ₐ[k] K)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K)
     (Z : irreducibleComponents
-      (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     (hZ : (galoisBaseChangeMap k K X f σ).base Z.property.1.genericPoint =
         Z.property.1.genericPoint) :
     (galoisBaseChangeMap k K X f σ).base '' (Z : Set _) = Z := by
   have hcl := Z.property.1.closure_genericPoint (isClosed_of_mem_irreducibleComponents Z.val
       Z.property)
-  let a := Scheme.homeoOfIso
+  let a := AlgebraicGeometry.Scheme.homeoOfIso
     ((galoisActionOnBaseChange k K (Over.mk f)).ρAut (MulOpposite.op σ)).asIso
   have ha : ∀ x, (galoisBaseChangeMap k K X f σ).base x = a x := fun _ => rfl
   rw [← hcl, Set.image_congr fun x _ => ha x, a.image_closure, Set.image_singleton,
@@ -202,34 +204,34 @@ private theorem galoisBaseChangeMap_image_eq_of_genericPoint
 fixed by the automorphisms of `K` fixing a suitable finite intermediate extension. -/
 private theorem exists_finite_field_fixing_point_spec
     {k K R : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K] [CommRing R] [Algebra k R]
-    [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k R)))]
-    (y : pullback (C := Scheme.{u}) (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))]
+    (y : pullback (C := AlgebraicGeometry.Scheme.{u}) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     ∃ E : IntermediateField k K, FiniteDimensional k E ∧
       ∀ σ : K ≃ₐ[k] K, (∀ x : E, σ x = x) →
-        (galoisBaseChangeMap k K (Spec (.of R))
-          (Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base y = y := by
-  let e := pullbackSpecIso k R K
+        (galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base y = y := by
+  let e := AlgebraicGeometry.pullbackSpecIso k R K
   let p : PrimeSpectrum (R ⊗[k] K) := e.hom.base y
   obtain ⟨E, hE, hI⟩ := exists_finite_field_fixing_tensor_fg_ideal (k := k) (K := K) (A := R)
     p.asIdeal ((isNoetherianRing_iff_ideal_fg _).mp isNoetherianRing_tensorProduct p.asIdeal)
   refine ⟨E, hE, fun σ hσ => ?_⟩
   let τ := tensorGaloisAut k K R σ
-  let localAction := galoisBaseChangeMap k K (Spec (.of R))
-    (Spec.map (CommRingCat.ofHom (algebraMap k R))) σ
+  let localAction := galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) σ
   have hprime : PrimeSpectrum.comap τ.toRingEquiv.toRingHom p = p := by
     apply PrimeSpectrum.ext
     rw [PrimeSpectrum.comap_asIdeal]
     exact hI σ hσ
   have hcomp : localAction ≫ e.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom τ.toRingEquiv.toRingHom) := by
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingEquiv.toRingHom) := by
     rw [show localAction = _ from galoisBaseChangeMap_pullbackSpecIso k K R σ]
     simp [Category.assoc]
     rfl
   apply e.hom.isEmbedding.injective
   have hh := congrArg (fun v => v.base y) hcomp
   change e.hom.base (localAction.base y) =
-    (Spec.map (CommRingCat.ofHom τ.toRingEquiv.toRingHom)).base p at hh
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingEquiv.toRingHom)).base p at hh
   exact hh.trans hprime
 
 /-- Every irreducible component of the base change of a scheme locally of finite type along a
@@ -237,41 +239,41 @@ separable closure is carried onto itself by the automorphisms of the closure fix
 finite intermediate extension. -/
 private theorem exists_finite_field_stabilizing_component
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (Z : irreducibleComponents
-      (pullback (C := Scheme.{u}) f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     ∃ E : IntermediateField k K, FiniteDimensional k E ∧
       ∀ σ : K ≃ₐ[k] K, (∀ x : E, σ x = x) →
         (galoisBaseChangeMap k K X f σ).base '' (Z : Set _) = (Z : Set _) := by
   classical
-  let Y := pullback (C := Scheme.{u}) f
-    (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  let q := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let Y := pullback (C := AlgebraicGeometry.Scheme.{u}) f
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let q := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let η := Z.property.1.genericPoint
-  obtain ⟨R, i, hi, y, hy⟩ := Scheme.exists_Spec_apply_eq (q.base η)
-  let φ : CommRingCat.of k ⟶ R := Spec.preimage (i ≫ f)
-  have hφ : Spec.map φ = i ≫ f := Spec.map_preimage _
+  obtain ⟨R, i, hi, y, hy⟩ := AlgebraicGeometry.Scheme.exists_Spec_apply_eq (q.base η)
+  let φ : CommRingCat.of k ⟶ R := AlgebraicGeometry.Spec.preimage (i ≫ f)
+  have hφ : AlgebraicGeometry.Spec.map φ = i ≫ f := AlgebraicGeometry.Spec.map_preimage _
   let : Algebra k R := φ.hom.toAlgebra
   have hφ_alg : φ = CommRingCat.ofHom (algebraMap k R) := by
     apply CommRingCat.hom_ext
     ext r
     rfl
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := by
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := by
     rw [← hφ_alg]
     exact hφ
-  have : IsOpenImmersion i := hi
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k R))) := by
+  have : AlgebraicGeometry.IsOpenImmersion i := hi
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) := by
     rw [hbase]
     infer_instance
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let m : pullback (Spec.map (CommRingCat.ofHom (algebraMap k R))) g ⟶ Y := pullback.map
-    (Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _)
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let m : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g ⟶ Y := pullback.map
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _)
     (𝟙 _) (by rw [Category.comp_id, hbase]) (by simp)
   have hmrange : Set.range m.base = q.base ⁻¹' Set.range i.base := by
     change Set.range (pullback.map
-      (Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _) (𝟙 _) _ _).base = _
-    rw [Scheme.Pullback.range_map]
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _) (𝟙 _) _ _).base = _
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     simp [q, g]
   obtain ⟨yR, hyR⟩ : η ∈ Set.range m.base := by
     rw [hmrange]
@@ -279,12 +281,12 @@ private theorem exists_finite_field_stabilizing_component
   obtain ⟨E, hE, hfixR⟩ := exists_finite_field_fixing_point_spec (K := K) yR
   refine ⟨E, hE, fun σ hσ => galoisBaseChangeMap_image_eq_of_genericPoint X f σ Z ?_⟩
   have hcommute := galoisBaseChangeMap_comm_of_comp f
-    (Spec.map (CommRingCat.ofHom (algebraMap k R))) i m (pullback.lift_fst _ _ _)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) i m (pullback.lift_fst _ _ _)
     (by simp only [m, pullback.map, Category.comp_id]; exact pullback.lift_snd _ _ _) σ
   have hpoint : (galoisBaseChangeMap k K X f σ).base (m.base yR) =
-      m.base ((galoisBaseChangeMap k K (Spec (.of R))
-        (Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base yR) := by
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using
+      m.base ((galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base yR) := by
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using
       congrArg (fun h => h.base yR) hcommute
   rw [hfixR σ hσ] at hpoint
   simpa [hyR] using hpoint
@@ -294,13 +296,13 @@ private theorem exists_finite_field_stabilizing_component
 /-- The canonical isomorphism from the iterated base change along a tower to the base change
 along the composite, oriented so that the composite is given by an equation. -/
 private noncomputable def baseChangeTowerIso
-    {X S E K : Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
+    {X S E K : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
     (g' : K ⟶ S) (hcomp : g' = h ≫ g) :
     pullback (pullback.snd f g) h ≅ pullback f g' :=
   (pullbackLeftPullbackSndIso f g h).trans (pullback.congrHom rfl hcomp).symm
 
 private lemma baseChangeTowerIso_hom_fst
-    {X S E K : Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
+    {X S E K : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
     (g' : K ⟶ S) (hcomp : g' = h ≫ g) :
     (baseChangeTowerIso f g h g' hcomp).hom ≫ pullback.fst f g' =
       pullback.fst (pullback.snd f g) h ≫ pullback.fst f g := by
@@ -309,7 +311,7 @@ private lemma baseChangeTowerIso_hom_fst
     pullbackLeftPullbackSndIso_hom_fst]
 
 private lemma baseChangeTowerIso_hom_snd
-    {X S E K : Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
+    {X S E K : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
     (g' : K ⟶ S) (hcomp : g' = h ≫ g) :
     (baseChangeTowerIso f g h g' hcomp).hom ≫ pullback.snd f g' =
       pullback.snd (pullback.snd f g) h := by
@@ -318,7 +320,7 @@ private lemma baseChangeTowerIso_hom_snd
     pullbackLeftPullbackSndIso_hom_snd]
 
 private lemma baseChangeTowerIso_comp_of_projection
-    {X S E K : Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
+    {X S E K : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
     (g' : K ⟶ S) (hcomp : g' = h ≫ g)
     (p : pullback f g' ⟶ pullback f g)
     (hp₁ : p ≫ pullback.fst f g = pullback.fst f g')
@@ -334,11 +336,11 @@ private lemma baseChangeTowerIso_comp_of_projection
 `Spec E`. -/
 private theorem spec_map_algebraMap_eq_comp {k E K : Type u} [CommRing k] [CommRing E]
     [CommRing K] [Algebra k E] [Algebra E K] [Algebra k K] [IsScalarTower k E K] :
-    Spec.map (CommRingCat.ofHom (algebraMap k K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap E K)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k E)) := by
-  rw [← Spec.map_comp]
-  refine congrArg Spec.map (CommRingCat.hom_ext ?_)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  refine congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext ?_)
   ext x
   exact IsScalarTower.algebraMap_apply k E K x
 
@@ -347,10 +349,10 @@ morphism of schemes and over `Spec K`, intertwines the Galois self-maps of an `E
 of `K` and of its restriction to `k`. -/
 private theorem galoisBaseChangeMap_restrictScalars_comm_of_comp
     {k E K : Type u} [Field k] [Field E] [Field K] [Algebra k E] [Algebra E K] [Algebra k K]
-    [IsScalarTower k E K] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (fE : Y ⟶ Spec (.of E))
+    [IsScalarTower k E K] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (fE : Y ⟶ AlgebraicGeometry.Spec (.of E))
     (h : Y ⟶ X)
-    (m : pullback fE (Spec.map (CommRingCat.ofHom (algebraMap E K))) ⟶
-      pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (m : pullback fE (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K))) ⟶
+      pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (hfst : m ≫ pullback.fst _ _ = pullback.fst _ _ ≫ h)
     (hsnd : m ≫ pullback.snd _ _ = pullback.snd _ _) (σ : K ≃ₐ[E] K) :
     m ≫ galoisBaseChangeMap k K X f (σ.restrictScalars k) =
@@ -364,7 +366,7 @@ private theorem galoisBaseChangeMap_restrictScalars_comm_of_comp
 
 /-- The inverse image of an irreducible component under an isomorphism of schemes is an
 irreducible component. -/
-private theorem preimage_mem_irreducibleComponents_of_iso {A B : Scheme.{u}} (e : A ≅ B)
+private theorem preimage_mem_irreducibleComponents_of_iso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B)
     {Z : Set B} (hZ : Z ∈ irreducibleComponents B) :
     e.hom.base ⁻¹' Z ∈ irreducibleComponents A := by
   let h := e.schemeIsoToHomeo
@@ -380,20 +382,20 @@ to `k` of an `E`-automorphism of `K`, then its transport along a compatible isom
 base change over `E` is stable under the Galois self-map of that automorphism. -/
 private theorem galoisBaseChangeMap_image_preimage_of_iso
     {k E K : Type u} [Field k] [Field E] [Field K] [Algebra k E] [Algebra E K] [Algebra k K]
-    [IsScalarTower k E K] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (fE : Y ⟶ Spec (.of E))
+    [IsScalarTower k E K] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (fE : Y ⟶ AlgebraicGeometry.Spec (.of E))
     (h : Y ⟶ X)
-    (e : pullback fE (Spec.map (CommRingCat.ofHom (algebraMap E K))) ≅
-      pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (e : pullback fE (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K))) ≅
+      pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (hfst : e.hom ≫ pullback.fst _ _ = pullback.fst _ _ ≫ h)
     (hsnd : e.hom ≫ pullback.snd _ _ = pullback.snd _ _) (σ : K ≃ₐ[E] K)
-    {Z : Set (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k K))))}
+    {Z : Set (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))}
     (hZ : (galoisBaseChangeMap k K X f (σ.restrictScalars k)).base '' Z = Z) :
     (galoisBaseChangeMap E K Y fE σ).base '' (e.hom.base ⁻¹' Z) = e.hom.base ⁻¹' Z := by
   have hc := galoisBaseChangeMap_restrictScalars_comm_of_comp f fE h e.hom hfst hsnd σ
   have hsurj : Function.Surjective e.hom.base := e.schemeIsoToHomeo.surjective
   have hpt (x) : (galoisBaseChangeMap k K X f (σ.restrictScalars k)).base (e.hom.base x) =
       e.hom.base ((galoisBaseChangeMap E K Y fE σ).base x) := by
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using congrArg (fun r => r.base x) hc
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using congrArg (fun r => r.base x) hc
   apply e.schemeIsoToHomeo.injective.image_injective
   change e.hom.base '' _ = e.hom.base '' _
   rw [Set.image_preimage_eq Z hsurj]
@@ -409,26 +411,26 @@ closure is defined over a finite intermediate extension. -/
 @[stacks 04KZ "component_defined_over_finite_extension"]
 public theorem exists_finite_subextension_defining_component
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (Z : irreducibleComponents
-      (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E)
       (T : irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k E)))))
-      (p : pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
-        pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k E)))),
-      p ≫ pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k E))) =
-          pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
-        p ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k E))) =
-          pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
-            Spec.map (CommRingCat.ofHom E.val) ∧
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)))))
+      (p : pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
+        pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)))),
+      p ≫ pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))) =
+          pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
+        p ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))) =
+          pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val) ∧
         p.base ⁻¹' (T : Set _) = (Z : Set _) := by
   classical
   obtain ⟨E, hE, hfix⟩ := exists_finite_field_stabilizing_component X f Z
   have : IsSepClosure E K := isSepClosure_of_intermediateField E
-  let gE := Spec.map (CommRingCat.ofHom (algebraMap k E))
-  let gK := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let gEK := Spec.map (CommRingCat.ofHom (algebraMap E K))
+  let gE := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))
+  let gK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let gEK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E K))
   have hcomp : gK = gEK ≫ gE := spec_map_algebraMap_eq_comp (k := k) (E := E) (K := K)
   let YE := pullback f gE
   let Y := pullback f gK
@@ -455,8 +457,8 @@ public theorem exists_finite_subextension_defining_component
   let p := baseChangeComparison k E K X f
   have hp₁ : p ≫ qE = pullback.fst f gK := pullback.lift_fst _ _ _
   have hp₂ : p ≫ pullback.snd f gE = pullback.snd f gK ≫ gEK := pullback.lift_snd _ _ _
-  have hmapE : gEK = Spec.map (CommRingCat.ofHom E.val) := by
-    refine congrArg Spec.map ?_
+  have hmapE : gEK = AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val) := by
+    refine congrArg AlgebraicGeometry.Spec.map ?_
     apply CommRingCat.hom_ext
     ext x
     rfl
@@ -466,8 +468,8 @@ public theorem exists_finite_subextension_defining_component
     ext x
     change p.base (e.hom.base x) ∈ (T : Set YE) ↔ e.hom.base x ∈ (Z : Set Y)
     have hx : p.base (e.hom.base x) = qT.base x := by
-      simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using
-        congrArg (fun r : Scheme.Hom YEK YE => r.base x) hecomp
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using
+        congrArg (fun r : AlgebraicGeometry.Scheme.Hom YEK YE => r.base x) hecomp
     rw [hx]
     exact Set.ext_iff.mp hTpre x
   exact ⟨E, hE, T, p, hp₁, by rw [hp₂, hmapE],
@@ -477,22 +479,22 @@ public theorem exists_finite_subextension_defining_component
 over `X` and over `Spec E`, is invariant under the Galois action of automorphisms fixing `E`. -/
 private theorem galoisActionOnBaseChange_ρ_comp_eq_of_fixed
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (X : Over (Spec (.of k))) (E : IntermediateField k K)
-    (p : pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
-      pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k E))))
-    (hp1 : p ≫ pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k E))) =
-      pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    (hp2 : p ≫ pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k E))) =
-      pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
-        Spec.map (CommRingCat.ofHom E.val))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) (E : IntermediateField k K)
+    (p : pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
+      pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))))
+    (hp1 : p ≫ pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))) =
+      pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (hp2 : p ≫ pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))) =
+      pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val))
     (σ : K ≃ₐ[k] K) (hσ : ∀ x : E, σ x = x) :
     ((galoisActionOnBaseChange k K X).ρ (MulOpposite.op σ)).asHom ≫ p = p := by
   let q := ((galoisActionOnBaseChange k K X).ρ (MulOpposite.op σ)).asHom
-  have hqfst : q ≫ pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  have hqfst : q ≫ pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
     simp [q, galoisActionOnBaseChange, CategoryTheory.Limits.pullback.map]
-  have hqsnd : q ≫ pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
+  have hqsnd : q ≫ pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
         specMapAlgAut k K σ := by
     simp [q, galoisActionOnBaseChange, CategoryTheory.Limits.pullback.map]
   change q ≫ p = p
@@ -501,7 +503,7 @@ private theorem galoisActionOnBaseChange_ρ_comp_eq_of_fixed
   · rw [Category.assoc, hp2, ← Category.assoc, hqsnd, Category.assoc]
     congr 1
     unfold specMapAlgAut
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     exact hσ x
@@ -510,7 +512,7 @@ private theorem galoisActionOnBaseChange_ρ_comp_eq_of_fixed
 stabilized by the Galois group over some finite intermediate extension. -/
 public theorem exists_finite_subextension_stabilizing_irreducible_component
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (X : Over (Spec (.of k))) [LocallyOfFiniteType X.hom]
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFiniteType X.hom]
     (T : (galoisActionOnGeometricIrreducibleComponents k K X).V) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E),
       ∀ σ : K ≃ₐ[k] K, (∀ x : E, σ x = x) →
@@ -524,11 +526,12 @@ public theorem exists_finite_subextension_stabilizing_irreducible_component
   let q := ((galoisActionOnBaseChange k K X).ρ (MulOpposite.op σ)).asHom
   have hqp : q ≫ p = p := galoisActionOnBaseChange_ρ_comp_eq_of_fixed X E p hp1 hp2 σ hσ
   have hsurj : Function.Surjective q.base :=
-    (Scheme.homeoOfIso ((galoisActionOnBaseChange k K X).ρAut (MulOpposite.op σ)).asIso).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso ((galoisActionOnBaseChange k K X).ρAut (MulOpposite.op σ)).asIso).surjective
   rw [galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe, ← hpT]
   have hpre : q.base ⁻¹' (p.base ⁻¹' (T' : Set _)) = p.base ⁻¹' (T' : Set _) := by
-    rw [← Set.preimage_comp, ← TopCat.coe_comp, ← Scheme.Hom.comp_base, hqp]
+    rw [← Set.preimage_comp, ← TopCat.coe_comp, ← AlgebraicGeometry.Scheme.Hom.comp_base, hqp]
   exact (congrArg (q.base '' ·) hpre).symm.trans (Set.image_preimage_eq _ hsurj)
 
 
 end AlgebraicGeometry
+end Stacks

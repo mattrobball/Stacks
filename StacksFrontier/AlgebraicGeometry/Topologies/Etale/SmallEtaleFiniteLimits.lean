@@ -34,16 +34,18 @@ those two to the binary-product shape, which is Mathlib's and carries no tag of 
 * [Stacks Project, Tag 021I](https://stacks.math.columbia.edu/tag/021I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The small étale site has binary products. -/
-public instance hasBinaryProducts_smallEtale (B : BigEtaleSite.{u}) (X : Scheme.{u})
+public instance hasBinaryProducts_smallEtale (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
     (hX : B.Contains X) : HasBinaryProducts (SmallEtale B X hX) :=
   (hasFiniteLimits_smallEtale B X hX).out (Discrete WalkingPair)
 
@@ -56,3 +58,4 @@ public instance preservesBinaryProducts_smallEtaleBaseChange (B : BigEtaleSite.{
 end AlgebraicGeometry
 
 end
+end Stacks

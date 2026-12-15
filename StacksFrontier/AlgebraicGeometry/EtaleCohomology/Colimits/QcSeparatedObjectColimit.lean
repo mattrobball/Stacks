@@ -94,7 +94,7 @@ universe w₂ w₁ v u
 
 namespace Stacks.EtaleCohomology.QcSeparatedColimit
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open Stacks.EtaleCohomology.QcqsLimitCohomology
 open Stacks.EtaleCohomology.QcSeparatedSections

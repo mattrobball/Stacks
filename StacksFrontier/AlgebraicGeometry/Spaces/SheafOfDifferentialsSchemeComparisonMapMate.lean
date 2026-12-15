@@ -37,9 +37,10 @@ adjoints.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -55,8 +56,9 @@ theorem comp_hom_app_of_eq_comp_inv_app {C D : Type*} [Category C] [Category D]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {U V W : BigFppfOver B S hS}
 
 /-- The naturality square of Stacks 04CS for the mate comparison of Stacks 03LC (1). Write `ψ̃`,
@@ -100,13 +102,13 @@ theorem representedAssociatedModulePullbackMate_square_of_postcomp (ψ : U ⟶ V
   have key := Scheme.Hom.eq_of_postcomp_eq_universalRelativeDerivation
     ((BigFppfOver.toScheme B S hS).map χ) h
   refine ((representedAssociatedModuleSpacePullbackAdjunction B S hS ψ).homEquiv _ _).injective ?_
-  refine Eq.trans (homEquiv_comp_conjugateEquiv
+  refine Eq.trans (CategoryTheory.homEquiv_comp_conjugateEquiv
       (representedAssociatedModulePullbackAdjunction B S hS ψ)
       (representedAssociatedModuleSpacePullbackAdjunction B S hS ψ)
       (representedAssociatedModulePullbackMateIso B S hS ψ).hom _ _ _).symm ?_
   rw [conjugateEquiv_representedAssociatedModulePullbackMateIso_hom,
     homEquiv_representedAssociatedModuleSpacePullback]
-  exact comp_hom_app_of_eq_comp_inv_app _ _ key
+  exact CategoryTheory.comp_hom_app_of_eq_comp_inv_app _ _ key
 
 /-- Given the naturality square for the mate comparison of Stacks 03LC (1), the comparison map of
 Stacks 04CX of `ψ`, read between represented algebraic spaces over the represented algebraic
@@ -154,3 +156,4 @@ theorem mono_pullbackDifferentialsMap_of_mate_square (ψ : U ⟶ V) (χ : V ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

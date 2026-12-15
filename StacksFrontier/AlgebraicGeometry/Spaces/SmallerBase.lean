@@ -72,13 +72,15 @@ The forward functor is what every relative-property statement of Chapters 100 an
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Sheaves
 
@@ -93,7 +95,7 @@ the tautological section of `h_{S'}`, the coproduct presheaf is a sheaf on the w
 `F` is a sheaf and `h_S` is one, and the restriction of a sheaf to a slice is a sheaf. -/
 theorem isSheaf_relocalizePresheafFunctor (F : Sheaf (B.topology.over S) (Type u)) :
     Presheaf.IsSheaf (B.topology.over S')
-      ((OverShriek.relocalizePresheafFunctor g).obj F.obj) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj) := by
   have _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   have hy (X : B.Schemes) : Presieve.IsSheaf B.topology (yoneda.obj X) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
@@ -101,10 +103,10 @@ theorem isSheaf_relocalizePresheafFunctor (F : Sheaf (B.topology.over S) (Type u
     (isSheaf_iff_isSheaf_of_type _ _).1
       (Sheaf.over (⟨P, h⟩ : Sheaf B.topology (Type u)) S').property
   rw [isSheaf_iff_isSheaf_of_type]
-  refine OverShriek.isSheaf_fiber (𝟙 (yoneda.obj S'))
-    (OverShriek.presheafToYoneda F.obj ≫ yoneda.map g)
+  refine CategoryTheory.OverShriek.isSheaf_fiber (𝟙 (yoneda.obj S'))
+    (CategoryTheory.OverShriek.presheafToYoneda F.obj ≫ yoneda.map g)
     (hover ((isSheaf_iff_isSheaf_of_type _ _).2
-      (OverShriek.isSheaf_presheaf B.topology F.obj (hy S)
+      (CategoryTheory.OverShriek.isSheaf_presheaf B.topology F.obj (hy S)
         ((isSheaf_iff_isSheaf_of_type _ F.obj).1 F.property))))
     (hover ((isSheaf_iff_isSheaf_of_type _ _).2 (hy S'))).isSeparated
 
@@ -112,9 +114,9 @@ theorem isSheaf_relocalizePresheafFunctor (F : Sheaf (B.topology.over S) (Type u
 `AlgebraicGeometry.isSheaf_relocalizePresheafFunctor`. -/
 noncomputable def relocalizeSheafFunctor :
     Sheaf (B.topology.over S) (Type u) ⥤ Sheaf (B.topology.over S') (Type u) where
-  obj F := ⟨(OverShriek.relocalizePresheafFunctor g).obj F.obj,
+  obj F := ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj,
     isSheaf_relocalizePresheafFunctor B S S' g F⟩
-  map f := ObjectProperty.homMk ((OverShriek.relocalizePresheafFunctor g).map f.hom)
+  map f := ObjectProperty.homMk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)
   map_id F := by ext; rfl
   map_comp f h := by ext; rfl
 
@@ -127,18 +129,18 @@ noncomputable def relocalizeSheafAdjunction :
         (B.topology.over S) (B.topology.over S') := by
   refine Adjunction.mkOfHomEquiv
     { homEquiv := fun F G =>
-        { toFun := fun f => ObjectProperty.homMk (OverShriek.relocalizeToRestricted g f.hom)
-          invFun := fun f => ObjectProperty.homMk (OverShriek.relocalizeOfRestricted g f.hom)
+        { toFun := fun f => ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToRestricted g f.hom)
+          invFun := fun f => ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeOfRestricted g f.hom)
           left_inv := ?_
           right_inv := ?_ }
       homEquiv_naturality_left_symm := ?_
       homEquiv_naturality_right := ?_ }
   · intro f
     apply Sheaf.hom_ext
-    exact OverShriek.relocalizeOfRestricted_relocalizeToRestricted g f.hom
+    exact CategoryTheory.OverShriek.relocalizeOfRestricted_relocalizeToRestricted g f.hom
   · intro f
     apply Sheaf.hom_ext
-    exact OverShriek.relocalizeToRestricted_relocalizeOfRestricted g f.hom
+    exact CategoryTheory.OverShriek.relocalizeToRestricted_relocalizeOfRestricted g f.hom
   · intro F F' G f k
     rfl
   · intro F G G' f k
@@ -148,7 +150,7 @@ end Sheaves
 
 section Spaces
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Stacks 03I5, part (2), algebraicity.** An algebraic space over `S`, viewed over `S'` along
@@ -161,7 +163,7 @@ itself. -/
 @[stacks 03I5 "part (2), algebraicity"]
 theorem isAlgebraicSpace_viewOver
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    IsAlgebraicSpace B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+    IsAlgebraicSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
   isAlgebraicSpace_extend B (B.obj hS) (B.obj hS') g
     (relocalizeSheafAdjunction B (B.obj hS) (B.obj hS') g) F hF
 
@@ -174,7 +176,7 @@ noncomputable def smallerBasePresheafEquivalence :
     ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ≌
       Over (yoneda.obj (Over.mk g) : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) :=
   ((Over.iteratedSliceEquiv (Over.mk g)).op.congrLeft (E := Type u)).symm.trans
-    (OverShriek.presheafEquivalence (U := Over.mk g))
+    (CategoryTheory.OverShriek.presheafEquivalence (U := Over.mk g))
 
 /-- Forgetting the structural morphism to the representable presheaf of `S ⟶ S'` turns
 `AlgebraicGeometry.smallerBasePresheafEquivalence` into the lower-shriek extension: a section of
@@ -183,7 +185,7 @@ with a section over `(W, ψ)`, and the structural morphism reads off `ψ`. -/
 noncomputable def smallerBasePresheafForgetIso :
     (smallerBasePresheafEquivalence B S S' hS hS' g).functor ⋙
         Over.forget (yoneda.obj (Over.mk g)) ≅
-      OverShriek.relocalizePresheafFunctor g :=
+      CategoryTheory.OverShriek.relocalizePresheafFunctor g :=
   NatIso.ofComponents (fun F => NatIso.ofComponents (fun W =>
     (Equiv.toIso {
       toFun := fun ⟨φ, s⟩ => ⟨⟨φ.left, s⟩, Over.w φ⟩
@@ -226,7 +228,7 @@ noncomputable def spacesOverSmallerBaseFunctorForgetIso :
           (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) => IsAlgebraicSpace B S' hS' X.left) ⋙
         Over.forget (yoneda.obj (Over.mk g))) ≅
       (ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-          IsAlgebraicSpace B S hS F) ⋙ OverShriek.relocalizePresheafFunctor g) :=
+          IsAlgebraicSpace B S hS F) ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor g) :=
   Functor.isoWhiskerLeft
     (ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
     (smallerBasePresheafForgetIso B S S' hS hS' g)
@@ -237,7 +239,7 @@ structural morphism of the image of `F` sends the section of the lower-shriek ex
 a factorization `ψ : T ⟶ S` to `ψ`. -/
 theorem spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app
     (F : AlgebraicSpaces B S hS) (W : (BigFppfOver B S' hS')ᵒᵖ)
-    (s : ((OverShriek.relocalizePresheafFunctor g).obj F.obj).obj W) :
+    (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj).obj W) :
     (((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom.app W)
         (((spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).inv.app F).app W s) =
       Over.homMk s.val.1 s.property := by
@@ -264,3 +266,4 @@ end Spaces
 end AlgebraicGeometry
 
 end
+end Stacks

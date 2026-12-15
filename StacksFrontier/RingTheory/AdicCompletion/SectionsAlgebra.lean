@@ -22,7 +22,8 @@ of all of it.
 
 @[expose] public section
 
-open CategoryTheory FormalGlueing TensorProduct
+namespace Stacks
+open _root_.CategoryTheory FormalGlueing TensorProduct
 
 universe u v w
 
@@ -637,3 +638,4 @@ theorem finite_sectionsSubalgebra (hflat : Module.Flat R S)
 end
 
 end FormalGlueing
+end Stacks

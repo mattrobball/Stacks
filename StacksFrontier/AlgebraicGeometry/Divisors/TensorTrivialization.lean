@@ -180,10 +180,10 @@ theorem exists_smul_eq_of_isAffineOpen (L : X.Modules) [L.IsQuasicoherent]
     Module.compHom Γ(L, X.basicOpen g)
       (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom
   have hloc : IsLocalizedModule.Away g
-      (Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le g))) :=
-    isLocalizedModule_restriction_basicOpen_of_qcqs L hU.isCompact hU.isQuasiSeparated g
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le g))) :=
+    AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs L hU.isCompact hU.isQuasiSeparated g
   obtain ⟨⟨m, s⟩, hms⟩ := IsLocalizedModule.surj (Submonoid.powers g)
-    (Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le g))) y
+    (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le g))) y
   have hms' : X.presheaf.map (homOfLE (X.basicOpen_le g)).op (s : Γ(X, U)) • y =
       L.presheaf.map (homOfLE (X.basicOpen_le g)).op m := hms
   obtain ⟨n, hn⟩ := s.property
@@ -415,21 +415,21 @@ theorem exists_linearEquiv_pullbackSection_of_iso {X' : Scheme.{u}} (g : X' ⟶ 
         (ModuleCat.of Γ(X, U) Γ(M, U)) ≅
       ModuleCat.of Γ(X', U') Γ((Scheme.Modules.pullback g).obj M, U'))
     (hΦ : ∀ b : Γ(M, U), Φ.hom ((1 : Γ(X', U')) ⊗ₜ[Γ(X, U), (g.appLE U U' hU').hom] b) =
-      Scheme.Modules.pullbackSection g M U U' hU' b)
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' b)
     (e : Γ(M, U) ≃ₗ[Γ(X, U)] Γ(X, U)) :
     ∃ e' : Γ((Scheme.Modules.pullback g).obj M, U') ≃ₗ[Γ(X', U')] Γ(X', U'),
       ∀ b : Γ(M, U),
-        e' (Scheme.Modules.pullbackSection g M U U' hU' b) = g.appLE U U' hU' (e b) := by
+        e' (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' b) = g.appLE U U' hU' (e b) := by
   have hΦ' : ∀ b : Γ(M, U),
       Φ.toLinearEquiv ((1 : Γ(X', U')) ⊗ₜ[Γ(X, U), (g.appLE U U' hU').hom] b) =
-        Scheme.Modules.pullbackSection g M U U' hU' b :=
+        AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' b :=
     fun b => (Iso.toLinearEquiv_apply Φ _).trans (hΦ b)
   have hb : Function.Bijective (fun t : Γ(X', U') =>
       t ⊗ₜ[Γ(X, U), (g.appLE U U' hU').hom] e.symm 1) :=
     @bijective_tmul_symm_one Γ(X, U) Γ(X', U') Γ(M, U) _ _
       (Module.compHom _ (g.appLE U U' hU').hom) _ _ e
   set m₀ : Γ((Scheme.Modules.pullback g).obj M, U') :=
-    Scheme.Modules.pullbackSection g M U U' hU' (e.symm 1) with hm₀
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' (e.symm 1) with hm₀
   -- Stated and proved in term mode throughout: `Φ` applied to a pure tensor is type-correct
   -- only at default transparency, so a goal mentioning it is not available to `rw`.
   have hsmul : ∀ t : Γ(X', U'),
@@ -452,7 +452,7 @@ theorem exists_linearEquiv_pullbackSection_of_iso {X' : Scheme.{u}} (g : X' ⟶ 
     (LinearMap.toSpanSingleton Γ(X', U') Γ((Scheme.Modules.pullback g).obj M, U') m₀)
       hbij).symm, fun b => ?_⟩
   refine (LinearEquiv.symm_apply_eq _).mpr ?_
-  change Scheme.Modules.pullbackSection g M U U' hU' b = g.appLE U U' hU' (e b) • m₀
+  change AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' b = g.appLE U U' hU' (e b) • m₀
   exact ((hΦ' b).symm.trans (congrArg Φ.toLinearEquiv
       (@tmul_one_eq_tmul_symm_one Γ(X, U) Γ(X', U') Γ(M, U) _ _
         (Module.compHom _ (g.appLE U U' hU').hom) _ _ (g.appLE U U' hU').hom (fun _ _ => rfl)
@@ -466,24 +466,24 @@ theorem exists_linearEquiv_pullbackSection {X' : Scheme.{u}} (g : X' ⟶ X) (M :
     (hU'a : IsAffineOpen U') (hU' : U' ≤ g ⁻¹ᵁ U) (e : Γ(M, U) ≃ₗ[Γ(X, U)] Γ(X, U)) :
     ∃ e' : Γ((Scheme.Modules.pullback g).obj M, U') ≃ₗ[Γ(X', U')] Γ(X', U'),
       ∀ b : Γ(M, U),
-        e' (Scheme.Modules.pullbackSection g M U U' hU' b) = g.appLE U U' hU' (e b) :=
+        e' (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU' b) = g.appLE U U' hU' (e b) :=
   exists_linearEquiv_pullbackSection_of_iso g M hU'
-    (affinePullbackSectionsBaseChangeIso g M hU hU'a hU')
-    (affinePullbackSectionsBaseChangeIso_one_tmul g M hU hU'a hU') e
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g M hU hU'a hU')
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul g M hU hU'a hU') e
 
 /-- The restriction to `U'` of the pullback of a global section is the pullback of its
 restriction to `U`. -/
 theorem map_pullbackGlobalSections {X' : Scheme.{u}} (g : X' ⟶ X) (M : X.Modules)
     {U : X.Opens} {U' : X'.Opens} (hU' : U' ≤ g ⁻¹ᵁ U) (a : Γ(M, ⊤)) :
     ((Scheme.Modules.pullback g).obj M).presheaf.map (homOfLE (le_top : U' ≤ ⊤)).op
-        (pullbackGlobalSections g M a) =
-      Scheme.Modules.pullbackSection g M U U' hU'
+        (AlgebraicGeometry.pullbackGlobalSections g M a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g M U U' hU'
         (M.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op a) := by
   have htop : (⊤ : X'.Opens) ≤ g ⁻¹ᵁ (⊤ : X.Opens) := by simp
   have hU'top : U' ≤ g ⁻¹ᵁ (⊤ : X.Opens) := by simp
-  rw [pullbackGlobalSections_eq_pullbackSection g M htop a,
-    pullbackSection_res_target g M (le_top : U' ≤ ⊤) htop hU'top a,
-    pullbackSection_res_source g M (le_top : U ≤ ⊤) hU'top hU' a]
+  rw [AlgebraicGeometry.pullbackGlobalSections_eq_pullbackSection g M htop a,
+    AlgebraicGeometry.pullbackSection_res_target g M (le_top : U' ≤ ⊤) htop hU'top a,
+    AlgebraicGeometry.pullbackSection_res_source g M (le_top : U ≤ ⊤) hU'top hU' a]
 
 /-- **The local equation of the pullback of a global section is the image of its local
 equation.** -/
@@ -493,7 +493,7 @@ theorem exists_linearEquiv_pullbackGlobalSections {X' : Scheme.{u}} (g : X' ⟶ 
     (a : Γ(M, ⊤)) :
     ∃ e' : Γ((Scheme.Modules.pullback g).obj M, U') ≃ₗ[Γ(X', U')] Γ(X', U'),
       e' (((Scheme.Modules.pullback g).obj M).presheaf.map (homOfLE (le_top : U' ≤ ⊤)).op
-          (pullbackGlobalSections g M a)) =
+          (AlgebraicGeometry.pullbackGlobalSections g M a)) =
         g.appLE U U' hU' (e (M.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op a)) := by
   obtain ⟨e', he'⟩ := exists_linearEquiv_pullbackSection g M hU hU'a hU' e
   refine ⟨e', ?_⟩
@@ -507,14 +507,14 @@ theorem zeroScheme_ideal_pullbackGlobalSections {X' : Scheme.{u}} (g : X' ⟶ X)
     (U : X.affineOpens) (U' : X'.affineOpens) (hU' : U'.val ≤ g ⁻¹ᵁ U.val)
     (e : Γ(M, U.val) ≃ₗ[Γ(X, U.val)] Γ(X, U.val)) (a : Γ(M, ⊤)) :
     (zeroScheme X' ((Scheme.Modules.pullback g).obj M)
-        (pullbackGlobalSections g M a)).ideal U' =
+        (AlgebraicGeometry.pullbackGlobalSections g M a)).ideal U' =
       Ideal.span ({g.appLE U.val U'.val hU'
                     (e (M.presheaf.map (homOfLE (le_top : U.val ≤ ⊤)).op a))} : Set
                         Γ(X', U'.val)) := by
   have : M.IsQuasicoherent := isQuasicoherent_of_isInvertible M
   obtain ⟨e', he'⟩ := exists_linearEquiv_pullbackGlobalSections g M U.property U'.property hU' e a
   exact zeroScheme_ideal_of_trivialization X' ((Scheme.Modules.pullback g).obj M)
-    (pullbackGlobalSections g M a) U' e' _ he'
+    (AlgebraicGeometry.pullbackGlobalSections g M a) U' e' _ he'
 
 end Stacks.Divisors
 

@@ -78,9 +78,10 @@ as an existence statement.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -247,3 +248,4 @@ end Naturality
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

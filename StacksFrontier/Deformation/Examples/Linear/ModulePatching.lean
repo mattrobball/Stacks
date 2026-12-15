@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.MilnorPatching.ProjectiveModules
 public import StacksFrontier.RingTheory.Localization.Glueing.CategoricalPullback
 
+namespace Stacks
 open ModuleGlueing
 /-!
 # Reading a module over a ring fibre product as a compatible pair
@@ -61,7 +62,7 @@ maps is, and that is all the use sites need.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings
 
 namespace Deformation.Examples
@@ -473,3 +474,5 @@ public theorem exists_patch_universal
       rw [hl₂, LinearEquiv.apply_symm_apply]
 
 end Deformation.Examples
+end
+end Stacks

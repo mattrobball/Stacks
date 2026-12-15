@@ -49,19 +49,21 @@ isomorphism `yoneda.obj U ≅ X` such that the restriction `𝓛_U` of `𝓛` to
 * [Stacks Project, Tag 01PS](https://stacks.math.columbia.edu/tag/01PS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -70,8 +72,8 @@ is the tensor product of the restrictions**: the inverse image is monoidal (Stac
 `AlgebraicGeometry.Space.modulePullbackTensorIso`) and so is the identity-chart restriction on
 quasi-coherent modules (`AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartTensorIso`). -/
 noncomputable def baseChangeModuleTensorObjIso {X : AlgebraicSpaces B S hS}
-    (A L : Modules.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherentOnSite)
-    (hL : L.IsQuasicoherentOnSite) (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X.obj) :
+    (A L : Modules.{u, u} B S hS X.obj X.property) (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X.obj) :
     baseChangeModule B S hS (A ⊗ L) U p ≅
       Stacks.RelativeVeryAmple.tensorModules ((BigFppfOver.toScheme B S hS).obj U)
         (baseChangeModule B S hS A U p) (baseChangeModule B S hS L U p) :=
@@ -82,7 +84,7 @@ noncomputable def baseChangeModuleTensorObjIso {X : AlgebraicSpaces B S hS}
     restrictToChartSchemeIdEtaleChartTensorIso B S hS U _ _
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g A hA)
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g L hL) ≪≫
-    eqToIso (_root_.AlgebraicGeometry.SmallEtale.tensorSheafBifunctorZariski_obj
+    eqToIso (SmallEtale.tensorSheafBifunctorZariski_obj
       ((BigFppfOver.toScheme B S hS).obj U) _ _)
 
 /-- The isomorphism `L^{⊗ (n + 2)} ≅ L^{⊗ (n + 1)} ⊗ L` of `𝒪_X`-modules, with the monoidal
@@ -159,7 +161,7 @@ the scheme underlying `U` mapping into `W` form an affine open. -/
 theorem exists_isAffineOpen_of_isAffineSpace_openSubspaceOfPoints (U : BigFppfOver B S hS)
     {X : AlgebraicSpaces B S hS} (e : yoneda.obj U ≅ X.obj) (W : Set (points B S hS X.obj))
     (hW : IsOpen W) (haff : IsAffineSpace B S hS (openSubspaceOfPoints B S hS X.obj W).toFunctor) :
-    ∃ O : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen O ∧
+    ∃ O : ((BigFppfOver.toScheme B S hS).obj U).Opens, AlgebraicGeometry.IsAffineOpen O ∧
       ∀ t, t ∈ O ↔
         pointsMap B S hS (yoneda.obj U) e.hom ((pointsEquivScheme B S hS U).symm t) ∈ W := by
   obtain ⟨A, hA, ⟨e₁⟩⟩ := haff
@@ -174,8 +176,8 @@ theorem exists_isAffineOpen_of_isAffineSpace_openSubspaceOfPoints (U : BigFppfOv
         (isOpenImmersion_of_isIso B S hS _))
   have hφ : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map φ) :=
     (presheaf_yoneda_map_iff B S hS inferInstance φ).1 hopen
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
-  refine ⟨((BigFppfOver.toScheme B S hS).map φ).opensRange, isAffineOpen_opensRange _,
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
+  refine ⟨((BigFppfOver.toScheme B S hS).map φ).opensRange, AlgebraicGeometry.isAffineOpen_opensRange _,
     fun t => ?_⟩
   let πU := pointsEquivScheme B S hS U
   let πA := pointsEquivScheme B S hS A
@@ -211,7 +213,7 @@ of the site and an isomorphism `yoneda.obj U ≅ X` for which the restriction of
 underlying `U` is an invertible and ample module.  See the module docstring. -/
 @[stacks 0D2W]
 theorem exists_isAmple_of_forall_isCoherent_isZero_rightDerived_one_twistStep
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hN : IsNoetherian B S hS hZ X.obj) (L : Modules.{u, u} B S hS X.obj X.property)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -228,7 +230,7 @@ theorem exists_isAmple_of_forall_isCoherent_isZero_rightDerived_one_twistStep
       Stacks.Ample.IsAmple ((BigFppfOver.toScheme B S hS).obj U)
         (baseChangeModule B S hS L U eX.hom) := by
   have hXN : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   have hcl := exists_mem_sectionGeneratingLocus_of_isClosed hZ X hN L h
   have hpow : ∀ d : ℕ, Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -303,3 +305,4 @@ theorem exists_isAmple_of_forall_isCoherent_isZero_rightDerived_one_twistStep
 end AlgebraicGeometry.Space
 
 end
+end Stacks

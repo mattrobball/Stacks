@@ -48,12 +48,12 @@ cohomology `Hⁿ(X_ȳ, F_ȳ)` of the restriction of `F` to the geometric fibre `
 def etaleAbelianSheafFiberRightDerivedDirectImageIsoOfIsProper
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) (n : ℕ) :
-    letI := hasExt_sheaf_smallEtale_succ (pullback f y)
-    (((pointSmallEtale y).ulift.{u + 1}).sheafFiber (A := AddCommGrpCat.{u + 1})).obj
+    letI := hasExt_sheaf_smallEtale_succ (Limits.pullback f y)
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale y))).sheafFiber (A := AddCommGrpCat.{u + 1})).obj
       (((etaleAbelianDirectImage.{u, 0} f).rightDerived n).obj F) ≅
     AddCommGrpCat.of
       (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0} (pullback.fst f y)).obj F) n) :=
-  letI := hasExt_sheaf_smallEtale_succ (pullback f y)
+  letI := hasExt_sheaf_smallEtale_succ (Limits.pullback f y)
   etaleAbelianSheafFiberRightDerivedDirectImageIso.{u, 0} f y
     (cohomologyCommutesWithBaseChange_of_isProper f) F hF n
 
@@ -66,15 +66,15 @@ def etaleAbelianSheafFiberHomologyDerivedDirectImageIsoOfIsProper
     (E : DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})) (m : ℤ)
     (hE : E.IsGE m)
     (hT : Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.smallEtaleTopology E) (n : ℤ) :
-    letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (pullback f y)
-    (((pointSmallEtale y).ulift.{u + 1}).sheafFiber (A := AddCommGrpCat.{u + 1})).obj
+    letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (Limits.pullback f y)
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale y))).sheafFiber (A := AddCommGrpCat.{u + 1})).obj
       ((DerivedCategory.homologyFunctor (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
         n).obj ((etaleAbelianDerivedDirectImage.{u, 0} f).obj E)) ≅
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u + 1} n).obj
       ((Stacks.DerivedFunctor.totalRightDerived
-        (Sheaf.Γ (pullback f y).smallEtaleTopology AddCommGrpCat.{u + 1})).obj
+        (Sheaf.Γ (Limits.pullback f y).smallEtaleTopology AddCommGrpCat.{u + 1})).obj
         ((etaleAbelianDerivedInverseImage.{u, 0} (pullback.fst f y)).obj E)) :=
-  letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (pullback f y)
+  letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (Limits.pullback f y)
   etaleAbelianSheafFiberHomologyDerivedDirectImageIso.{u, 0} f y
     (cohomologyCommutesWithBaseChange_of_isProper f) E m hE hT n
 

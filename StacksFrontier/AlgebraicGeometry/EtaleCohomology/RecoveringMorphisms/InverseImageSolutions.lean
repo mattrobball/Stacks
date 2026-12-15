@@ -73,24 +73,26 @@ Nothing here carries a `@[stacks 04I6]` tag.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.EtaleCohomology AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (g : RingedToposHom
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX))
     (RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY)))
 
 section Coordinates
 
-variable [IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
-  (V : SmallEtale B Y hY) [IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
+variable [AlgebraicGeometry.IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
+  (V : SmallEtale B Y hY) [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y hY).obj V)
     (schemeStructureHom B Y hY V) P)
 
@@ -110,14 +112,14 @@ theorem isSolution_presCoord :
     (schemeStructureHom B Y hY V) P pres ⟨CategoryStruct.id _, Category.id_comp _⟩).property
   by
     refine (funext fun i => ?_ : _ = presCoord B hY V pres) ▸ h
-    rw [homOverEquivSolutions_apply_coe, presCoord, Scheme.Hom.id_appTop, Category.comp_id]
+    rw [homOverEquivSolutions_apply_coe, presCoord, AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id]
 
 end Coordinates
 
 section Comparison
 
-variable [IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
-  (V : SmallEtale B Y hY) [IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
+variable [AlgebraicGeometry.IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
+  (V : SmallEtale B Y hY) [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y hY).obj V)
     (schemeStructureHom B Y hY V) P)
 
@@ -133,9 +135,10 @@ and it is the identification which the closing paragraph of the proof of
 [Stacks Project, Tag 04I6] uses to read a section of `g_*𝒪_X` as a function on `g⁻¹h_V`. -/
 abbrev inverseImageHomRingEquiv :
     (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V) ⟶
-        ringSheaf (smallEtaleRingSheaf B hX)) ≃+*
-      (sectionsFunctor (SmallEtale.topology B Y hY) (op V)).obj
-        (ringSheaf (pullbackRingSheaf (SmallEtale.topology B Y hY)
+        CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hX)) ≃+*
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B Y hY) (op V)).obj
+        (CategoryTheory.Sheaf.ringSheaf (_root_.Stacks.Sheaves.ToposPullback.pullbackRingSheaf
+          (SmallEtale.topology B Y hY)
           g.toToposHom.pushforward (smallEtaleRingSheaf B hX))) :=
   MorphismOfTopoi.inverseImageYonedaRingEquiv g.toToposHom (smallEtaleRingSheaf B hX) V
 
@@ -149,7 +152,7 @@ equations of the presentation hold for them by
 `AlgebraicGeometry.isSolution_comparisonCoord`. -/
 def comparisonCoord (i : Fin n) :
     g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V) ⟶
-      ringSheaf (smallEtaleRingSheaf B hX) :=
+      CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hX) :=
   (inverseImageHomRingEquiv B hX hY g V).symm
     ((g.fSharp.hom.app (op V)).hom (presCoord B hY V pres i))
 
@@ -162,24 +165,24 @@ It is a *ring* homomorphism, and that is the whole content of step (3) of the pr
 [Stacks Project, Tag 04I6]: a relation holding among the coordinate functions in `Γ(V, ⊤)` holds
 among their images. -/
 def comparisonRingHom (U : (SmallEtale B X hX)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V))) :
     Γ((SmallEtale.toScheme B Y hY).obj V, ⊤) →+*
       Γ((SmallEtale.toScheme B X hX).obj U.unop, ⊤) :=
-  ((sectionsEvalRingHom U s).comp
+  ((CategoryTheory.Sheaf.sectionsEvalRingHom U s).comp
       (inverseImageHomRingEquiv B hX hY g V).symm.toRingHom).comp
     (g.fSharp.hom.app (op V)).hom
 
-omit [IsAffine Y] [IsAffine ((toScheme B Y hY).obj V)] in
+omit [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine ((toScheme B Y hY).obj V)] in
 /-- The value at `(U, s)` of the `i`-th coordinate of the comparison is the image of the `i`-th
 coordinate function of the presentation under
 `AlgebraicGeometry.comparisonRingHom`. -/
 theorem comparisonRingHom_presCoord (U : (SmallEtale B X hX)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V)))
     (i : Fin n) :
     comparisonRingHom B hX hY g V U s (presCoord B hY V pres i) =
-      (sectionsFunctor (SmallEtale.topology B X hX) U).map
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).map
         (comparisonCoord B hX hY g V pres i) s :=
   rfl
 
@@ -195,12 +198,12 @@ homomorphism, so `MvPolynomial.isSolution_comp` applies.  No left exactness of `
 identification of the sections of `g_*𝒪_X` over `V` with the maps `g⁻¹h_V ⟶ 𝒪_X` is one of
 rings. -/
 theorem isSolution_comparisonCoord (U : (SmallEtale B X hX)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V))) :
     MvPolynomial.IsSolution P
       ((comparisonRingHom B hX hY g V U s).comp
         (schemeStructureHom B Y hY V).appTop.hom)
-      (fun i => (sectionsFunctor (SmallEtale.topology B X hX) U).map
+      (fun i => (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).map
         (comparisonCoord B hX hY g V pres i) s) :=
   MvPolynomial.isSolution_comp (P := P) (schemeStructureHom B Y hY V).appTop.hom
     (comparisonRingHom B hX hY g V U s) (isSolution_presCoord B hY V pres)
@@ -210,3 +213,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

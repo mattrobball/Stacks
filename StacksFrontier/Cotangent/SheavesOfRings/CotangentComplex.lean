@@ -71,15 +71,17 @@ structure of `targetModules` supply them by `haveI`, as `hasSheafifyAddCommGrpCa
 * [Stacks Project, Tag 08SS](https://stacks.math.columbia.edu/tag/08SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor)
 open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjunction)
 
 universe u v w t
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -532,3 +534,4 @@ end Uniqueness
 end CategoryTheory.Sheaf
 
 end
+end Stacks

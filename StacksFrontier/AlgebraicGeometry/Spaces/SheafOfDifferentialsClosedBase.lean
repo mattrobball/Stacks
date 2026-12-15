@@ -38,15 +38,17 @@ the equality holds before them.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Y Z Z' : AlgebraicSpaces B S hS} (q : Y ⟶ Z) (i : Z ⟶ Z')
 
 /-- The universal `Z`-derivation `d_{Y/Z}` kills the image of the structure map of `q ≫ i`, on
@@ -88,41 +90,41 @@ private theorem sections_map_eq_zero_of_comp_eq {W V : AlgebraicSpaces B S hS} (
       structureSharpInverseImageSet B S hS r ≫
         zeroDerivationHom (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS p))
     (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
       ((smallEtaleRingedToposHom B S hS r).toToposHom.inverseImage.obj
         (structureSetSheaf B S hS W))) :
-    (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
         (structureSharpInverseImageSet B S hS r ≫ universalDerivationHom B S hS p) a =
-      moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS p)
-        (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
-  (congrArg (fun m ↦ (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map m a) h).trans
+      CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS p)
+        (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
+  (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map m a) h).trans
   (map_zeroDerivationHom (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS p)
-    (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U)
-    ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U)
+    ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
       (structureSharpInverseImageSet B S hS r) a))
 
 /-- `d_{Y/Z}` vanishes on the image of `(q ≫ i)^♯`, on local sections. -/
 theorem universalDerivationHom_app_eq_zero_of_comp (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
       ((smallEtaleRingedToposHom B S hS (q ≫ i)).toToposHom.inverseImage.obj
         (structureSetSheaf B S hS Z'))) :
-    (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
         (structureSharpInverseImageSet B S hS (q ≫ i) ≫ universalDerivationHom B S hS q) a =
-      moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS q)
-        (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
+      CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS q)
+        (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
   sections_map_eq_zero_of_comp_eq B S hS q (q ≫ i)
     (structureSharpInverseImageSet_comp_universalDerivationHom_of_comp B S hS q i) U a
 
 /-- `d_{Y/Z'}` vanishes on the image of `q^♯` for a closed immersion `i`, on local sections. -/
 theorem universalDerivationHom_app_eq_zero_of_isClosedImmersion
     (hi : IsClosedImmersion B S hS i.hom) (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
       ((smallEtaleRingedToposHom B S hS q).toToposHom.inverseImage.obj
         (structureSetSheaf B S hS Z))) :
-    (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
         (structureSharpInverseImageSet B S hS q ≫ universalDerivationHom B S hS (q ≫ i)) a =
-      moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS (q ≫ i))
-        (sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
+      CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS Y) (sheafOfDifferentials B S hS (q ≫ i))
+        (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U) :=
   sections_map_eq_zero_of_comp_eq B S hS (q ≫ i) q
     (structureSharpInverseImageSet_comp_universalDerivationHom_of_isClosedImmersion
       B S hS q i hi) U a
@@ -216,3 +218,4 @@ theorem sheafOfDifferentialsCompClosedImmersionIso_hom_d {U : (SmallEtale B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

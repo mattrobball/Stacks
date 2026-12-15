@@ -65,11 +65,13 @@ of the structure rings, as it must be for `AlgebraicGeometry.Space.IsFlatOver`.
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,9 +90,9 @@ Stacks 05VU; there the stalk of `f^*G` is `𝒪_{X, x̄} ⊗_{𝒪_{Y, ȳ}} G_ȳ
 morphism `f` is flat at every point, and surjectivity of `|X| → |Y|` puts a point of `|X|`
 above every point of `|Y|`. -/
 @[stacks 05VY]
-theorem relativeFlatnessPermanence_modulePullback (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem relativeFlatnessPermanence_modulePullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite] (x : points B S
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)] (x : points B S
         hS X.obj) :
     (IsFlatAt B S hS f.hom x →
         (IsFlatOverAtPoint B S hS Y.property g.hom G (pointsMap B S hS X.obj f.hom x) ↔
@@ -105,3 +107,4 @@ theorem relativeFlatnessPermanence_modulePullback (B : BigFppfSite.{u}) (S : Sch
 end AlgebraicGeometry.Space
 
 end
+end Stacks

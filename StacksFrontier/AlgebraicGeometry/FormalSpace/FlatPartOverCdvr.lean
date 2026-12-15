@@ -133,11 +133,13 @@ object from the factorizations of the members of its covering.
 * [Stacks Project, Tag 0GD8](https://stacks.math.columbia.edu/tag/0GD8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### The torsion ideal and the flat quotient -/
 
@@ -238,10 +240,11 @@ theorem exists_flat_quotient_of_isDiscreteValuationRing [IsDiscreteValuationRing
 end Algebra
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (D : QuotientSystem B S hS A)
 
@@ -450,3 +453,4 @@ theorem exists_flat_isClosedImmersion_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

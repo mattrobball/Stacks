@@ -95,7 +95,7 @@ theorem isPullback_mixedPointFibreMap :
 private theorem exists_isIso_comp_pullback_fst_eq_mixedPointFibre
     {gV : (dedekindPointFibre sX (t ≫ sZ) x).subscheme ⟶ Z}
     (hgV : (dedekindPointFibre sX (t ≫ sZ) x).subschemeι ≫ (pullback.snd sX (t ≫ sZ) ≫ t) = gV) :
-    ∃ ρ : (dedekindPointFibre sX (pullback.fst w t ≫ (w ≫ sZ)) x).subscheme ⟶ pullback w gV,
+    ∃ ρ : (dedekindPointFibre sX (pullback.fst w t ≫ (w ≫ sZ)) x).subscheme ⟶ Limits.pullback w gV,
       IsIso ρ ∧
       ρ ≫ pullback.fst w gV = (dedekindPointFibre sX (pullback.fst w t ≫ (w ≫ sZ)) x).subschemeι ≫
         pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.fst w t ∧
@@ -252,7 +252,7 @@ def SummandCapData (x : X) : Prop :=
       (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX)
       (dedekindPointFibre sX (pullback.fst w t ≫ (w ≫ sZ)) x).subschemeι rfl
         (n + (m - q) - 1) a').val z =
-        ∑ᶠ y : (pullback w t : Scheme.{u}), exteriorProductDedekindTerm C sX
+        ∑ᶠ y : (Limits.pullback w t : Scheme.{u}), exteriorProductDedekindTerm C sX
           (pullback.fst w t ≫ (w ≫ sZ)) n (m - q) a₀ γ₀ z (x, y)) ∧
     QuotientAddGroup.mk' (rationalEquivalences C (pullback.fst w gV ≫ (w ≫ sZ))
         (n + m - 1 - q)) b =
@@ -284,7 +284,7 @@ theorem finsum_exteriorProductDedekindTerm_eq_zero {X' Y' : Scheme.{u}} (f : X' 
     [Flat ((dedekindPointFibre f g x).subschemeι ≫ pullback.snd f g)] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension
       ((dedekindPointFibre f g x).subschemeι ≫ pullback.snd f g) r)
-    (hdeg : ¬ m + (r : ℤ) = n + m - 1) (z : (pullback f g : Scheme.{u})) :
+    (hdeg : ¬ m + (r : ℤ) = n + m - 1) (z : (Limits.pullback f g : Scheme.{u})) :
     ∑ᶠ y : Y', exteriorProductDedekindTerm C f g n m α β z (x, y) = 0 := by
   by_cases hz : z ∈ Set.range (dedekindPointFibre f g x).subschemeι.base
   · obtain ⟨w, rfl⟩ := hz
@@ -431,21 +431,21 @@ theorem cap_flatPullbackChow_gysinChowOfInvertible {C : ChowSituation.{u}} {Y Z 
     (wT : K ⟶ (Stacks.Divisors.zeroScheme T L σ).subscheme) [LocallyOfFiniteType wT] [Flat wT]
     (_hwT : wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ (t ≫ sZ)) = sK) (r : ℕ)
     (hrT : AlgebraicGeometry.RelativeDimension wT r)
-    (wV : K' ⟶ (Stacks.Divisors.zeroScheme (pullback w t)
+    (wV : K' ⟶ (Stacks.Divisors.zeroScheme (Limits.pullback w t)
       ((Scheme.Modules.pullback (pullback.snd w t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subscheme)
     [LocallyOfFiniteType wV] [Flat wV]
-    (hwV : wV ≫ ((Stacks.Divisors.zeroScheme (pullback w t)
+    (hwV : wV ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback w t)
       ((Scheme.Modules.pullback (pullback.snd w t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι ≫
         (pullback.fst w t ≫ (w ≫ sZ))) = sK')
     (hrV : AlgebraicGeometry.RelativeDimension wV r)
-    (ρ : K' ⟶ pullback w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t))) [IsIso ρ]
+    (ρ : K' ⟶ Limits.pullback w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t))) [IsIso ρ]
     (hρ : ρ ≫ (pullback.fst w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t)) ≫
       (w ≫ sZ)) = sK')
     (hρV : ρ ≫ bivariantBaseChangeMap w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) wT ≫
         bivariantBaseChangeMap w t (Stacks.Divisors.zeroScheme T L σ).subschemeι =
-      wV ≫ (Stacks.Divisors.zeroScheme (pullback w t)
+      wV ≫ (Stacks.Divisors.zeroScheme (Limits.pullback w t)
         ((Scheme.Modules.pullback (pullback.snd w t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι)
     (k : ℤ) (β : chowGroup C (t ≫ sZ) (k + 1)) :
@@ -462,17 +462,17 @@ theorem cap_flatPullbackChow_gysinChowOfInvertible {C : ChowSituation.{u}} {Y Z 
           (((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) ≫ sZ) wT
           (by simp [Category.assoc]) r hrT k (flatPullbackDescends C _ _ _ _ _ _ _)
           (gysinChowOfInvertible C (t ≫ sZ) k L σ β)) := by
-  obtain ⟨e, he⟩ : ∃ e : pullback w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) ≅
-      (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
+  obtain ⟨e, he⟩ : ∃ e : Limits.pullback w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
           L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subscheme,
-      e.hom ≫ (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+      e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
           t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι
               = bivariantBaseChangeMap w t (Stacks.Divisors.zeroScheme T L σ).subschemeι :=
     ⟨(isPullback_bivariantBaseChangeMap w t (Stacks.Divisors.zeroScheme T L
         σ).subschemeι).flip.isoIsPullback _ _
         (Stacks.Divisors.isPullback_zeroSchemePullbackMap (pullback.snd w t) _ _),
       IsPullback.isoIsPullback_hom_fst _ _ _ _⟩
-  have hebase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback
+  have hebase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback
       (pullback.snd w t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L
           σ)).subschemeι ≫ pullback.fst w t ≫ (w ≫ sZ)) =
       pullback.fst w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) ≫ (w ≫ sZ) := by
@@ -490,7 +490,7 @@ theorem cap_flatPullbackChow_gysinChowOfInvertible {C : ChowSituation.{u}} {Y Z 
   have hsq : bivariantBaseChangeMap w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) wT ≫
       e.hom = inv ρ ≫ wV := by
     rw [IsIso.eq_inv_comp]
-    refine (cancel_mono (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback
+    refine (cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback
         (pullback.snd w t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L
             σ)).subschemeι).1 ?_
     rw [Category.assoc, Category.assoc, he, hρV]
@@ -501,7 +501,7 @@ theorem cap_flatPullbackChow_gysinChowOfInvertible {C : ChowSituation.{u}} {Y Z 
   have h02RG := flatPullbackChow_chowPushforwardOfIso C
     (pullback.fst w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) ≫ (w ≫ sZ))
     (pullback.fst w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t)) ≫ (w ≫ sZ))
-    ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
+    ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
         L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι ≫
             pullback.fst w t ≫ (w ≫ sZ)) sK' e.hom hebase (inv ρ) hu₁
     (bivariantBaseChangeMap w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) wT)
@@ -552,13 +552,13 @@ theorem mk_eq_cap_of_flatPullback_gysinCycleMap {C : ChowSituation.{u}} {Y Z T K
         σ).subscheme.sheaf.obj
       (Stacks.Divisors.zeroScheme T L σ).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme T L σ).subschemeι).obj L))
-    (htrivV : AlgebraicGeometry.SheafOfModules.IsTrivial (Stacks.Divisors.zeroScheme (pullback w t)
+    (htrivV : AlgebraicGeometry.SheafOfModules.IsTrivial (Stacks.Divisors.zeroScheme (Limits.pullback w t)
         ((Scheme.Modules.pullback (pullback.snd w t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subscheme.sheaf.obj
-      (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
+      (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w t)).obj
           L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L
               σ)).subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (pullback w t)
+      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (Limits.pullback w t)
           ((Scheme.Modules.pullback (pullback.snd w t)).obj L)
               (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι).obj
                   ((Scheme.Modules.pullback (pullback.snd w t)).obj L)))
@@ -566,19 +566,19 @@ theorem mk_eq_cap_of_flatPullback_gysinCycleMap {C : ChowSituation.{u}} {Y Z T K
     (wT : K ⟶ (Stacks.Divisors.zeroScheme T L σ).subscheme) [LocallyOfFiniteType wT] [Flat wT]
     (hwT : wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ (t ≫ sZ)) = sK) (r : ℕ)
     (hrT : AlgebraicGeometry.RelativeDimension wT r)
-    (wV : K' ⟶ (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+    (wV : K' ⟶ (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
         t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subscheme)
             [LocallyOfFiniteType wV] [Flat wV]
-    (hwV : wV ≫ ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd
+    (hwV : wV ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd
         w t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L σ)).subschemeι
             ≫ (pullback.fst w t ≫ (w ≫ sZ))) = sK')
     (hrV : AlgebraicGeometry.RelativeDimension wV r)
-    (ρ : K' ⟶ pullback w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t))) [IsIso ρ]
+    (ρ : K' ⟶ Limits.pullback w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t))) [IsIso ρ]
     (hρ : ρ ≫ (pullback.fst w (wT ≫ ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t)) ≫ (w ≫
         sZ)) = sK')
     (hρV : ρ ≫ bivariantBaseChangeMap w ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ t) wT ≫
         bivariantBaseChangeMap w t (Stacks.Divisors.zeroScheme T L σ).subschemeι = wV ≫
-            (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+            (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
                 t)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) L
                     σ)).subschemeι)
     (n m : ℤ) (z : ℤ) (b₀ : CycleGroup C (t ≫ sZ) m) (b₀' : CycleGroup C (t ≫ sZ) (m - 1 + 1))
@@ -662,7 +662,7 @@ theorem summandCapData_of_not_dominates
     (t ≫ sZ) n hC x hnd L σ hσ a₀ hx _ hDT
   have htrivV := Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections
     (pullback.snd w t) _ _ htrivT
-  have hDV : Stacks.Divisors.zeroScheme (pullback w t)
+  have hDV : Stacks.Divisors.zeroScheme (Limits.pullback w t)
       ((Scheme.Modules.pullback (pullback.snd w t)).obj
         ((Scheme.Modules.pullback (t ≫ sZ)).obj L))
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) _
@@ -687,7 +687,7 @@ theorem summandCapData_of_not_dominates
       (t ≫ sZ)).obj L) (AlgebraicGeometry.pullbackGlobalSections (t ≫ sZ) L σ)).subschemeι ≫ t) wT ≫
       bivariantBaseChangeMap w t (Stacks.Divisors.zeroScheme T ((Scheme.Modules.pullback (t ≫
           sZ)).obj L) (AlgebraicGeometry.pullbackGlobalSections (t ≫ sZ) L σ)).subschemeι = wV ≫
-              (Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+              (Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
                   t)).obj ((Scheme.Modules.pullback (t ≫ sZ)).obj L))
                       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t)
                           ((Scheme.Modules.pullback (t ≫ sZ)).obj L)
@@ -705,7 +705,7 @@ theorem summandCapData_of_not_dominates
       (AlgebraicGeometry.pullbackGlobalSections (t ≫ sZ) L σ)).subschemeι ≫ (t ≫ sZ)) =
           ((dedekindPointFibre sX (t ≫ sZ) x).subschemeι ≫ (pullback.fst sX (t ≫ sZ) ≫ sX)) := by
     rw [reassoc_of% hwT, ← pullback.condition]
-  have hwVbase : wV ≫ ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback
+  have hwVbase : wV ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback
       (pullback.snd w t)).obj ((Scheme.Modules.pullback (t ≫ sZ)).obj L))
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t) ((Scheme.Modules.pullback (t
               ≫ sZ)).obj L) (AlgebraicGeometry.pullbackGlobalSections (t ≫ sZ) L σ))).subschemeι ≫
@@ -729,7 +729,7 @@ theorem summandCapData_of_not_dominates
         (cycleOfDegreeEq _ (Int.sub_add_cancel m 1).symm b₀))),
     cycleOfDegreeEq _ hdeg' (flatPullback C ((dedekindPointFibre sX (pullback.fst w t ≫ (w ≫ sZ))
         x).subschemeι ≫ (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX))
-            ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+            ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
                 t)).obj ((Scheme.Modules.pullback (t ≫ sZ)).obj L))
                     (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t)
                         ((Scheme.Modules.pullback (t ≫ sZ)).obj L)
@@ -748,7 +748,7 @@ theorem summandCapData_of_not_dominates
               ρ hρbase (n + (m - q) - 1)
       (cycleOfDegreeEq _ hdeg' (flatPullback C ((dedekindPointFibre sX (pullback.fst w t ≫ (w ≫
           sZ)) x).subschemeι ≫ (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX))
-        ((Stacks.Divisors.zeroScheme (pullback w t) ((Scheme.Modules.pullback (pullback.snd w
+        ((Stacks.Divisors.zeroScheme (Limits.pullback w t) ((Scheme.Modules.pullback (pullback.snd w
             t)).obj ((Scheme.Modules.pullback (t ≫ sZ)).obj L))
                 (AlgebraicGeometry.pullbackGlobalSections (pullback.snd w t)
                     ((Scheme.Modules.pullback (t ≫ sZ)).obj L)

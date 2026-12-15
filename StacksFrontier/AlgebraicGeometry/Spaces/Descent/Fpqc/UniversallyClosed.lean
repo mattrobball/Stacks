@@ -68,13 +68,15 @@ family of subsets of the space of points through its inverse.
 * [Stacks Project, Tag 041O](https://stacks.math.columbia.edu/tag/041O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- Let `g : V ⟶ Y` refine `b : U ⟶ T` over `h : T ⟶ Y`, in the sense that `a ≫ g = b ≫ h` for
 some `a : U ⟶ V`, and let `q : W ⟶ T` be a base change of `f : X ⟶ Y` along `h`. A property of
@@ -94,12 +96,13 @@ theorem pullback_snd_of_refines {C : Type*} [Category C] [HasPullbacks C]
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A subset of a scheme whose preimage along every member of an fpqc covering family is closed
 is itself closed: its complement has open preimages, so it is open by
 `AlgebraicGeometry.Space.isOpen_of_fpqc_preimages`. -/
-theorem isClosed_of_fpqc_preimages {Y : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
-    (f : ∀ i, X i ⟶ Y) (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage Y)
+theorem isClosed_of_fpqc_preimages {Y : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, X i ⟶ Y) (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y)
     (W : Set Y) (hW : ∀ i, IsClosed ((f i) ⁻¹' W)) : IsClosed W :=
   isOpen_compl_iff.mp
     (AlgebraicGeometry.Space.isOpen_of_fpqc_preimages f hf Wᶜ fun i ↦ (hW i).isOpen_compl)
@@ -107,10 +110,11 @@ theorem isClosed_of_fpqc_preimages {Y : Scheme.{u}} {I : Type v} {X : I → Sche
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -151,7 +155,7 @@ theorem isClosedMorphism_of_fpqc_schemeCover {X : AlgebraicSpaces B S hS}
     {I : Type v} (Tᵢ : I → BigFppfOver B S hS) (g : ∀ i, Tᵢ i ⟶ T)
     (hcover : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (Tᵢ i))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
     (hf : ∀ i, isClosedMorphismProperty B S hS
       (pullback.snd f (schemeSpaceMap (g i)))) :
     isClosedMorphismProperty B S hS f := by
@@ -246,7 +250,7 @@ instance universallyClosed_isLocalAtTarget_fpqc :
     exact hU
   · obtain ⟨i, a, ha⟩ := hfactor j
     apply MorphismProperty.universally_le
-    exact MorphismProperty.pullback_snd_of_refines
+    exact CategoryTheory.MorphismProperty.pullback_snd_of_refines
       ((isClosedMorphismProperty B S hS).universally) f (gi i) h'
       (schemeSpaceMap ((BigAffineFppf.inclusion B S hS).map (U.f j)))
       (ObjectProperty.homMk a) (ObjectProperty.hom_ext _ ha)
@@ -255,3 +259,4 @@ instance universallyClosed_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

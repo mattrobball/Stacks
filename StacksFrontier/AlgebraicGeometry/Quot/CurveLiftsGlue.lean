@@ -28,9 +28,11 @@ glued total space is the pushout of the two total spaces along the total space o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,8 +122,8 @@ namespace CurveLift
 
 open Deformation.Artin
 
-variable {k : Type u} [Field k] {toS : Spec (.of k) ⟶ integerBase}
-  {hk : B.Contains (Spec (.of k))} (x : CurveFamily B hZ)
+variable {k : Type u} [Field k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} (x : CurveFamily B hZ)
   (hx : (curvesProjectionOver B hZ).obj x = algebraOver k B integerBase hZ toS hk)
 
 omit [Field k] in
@@ -168,12 +170,12 @@ section Glue
 variable {M N : SiteModule k B} (b₁ : Lift x hx M) (b₂ : Lift x hx N)
 
 /-- The scheme representing the total space of `x`. -/
-abbrev totalScheme : Scheme.{u} :=
+abbrev totalScheme : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B integerBase hZ).obj
     (CurveFamily.totalSite (isRepresentable_total x hx))
 
 /-- The scheme representing the total space of a lift. -/
-abbrev liftTotalScheme {L : SiteModule k B} (b : Lift x hx L) : Scheme.{u} :=
+abbrev liftTotalScheme {L : SiteModule k B} (b : Lift x hx L) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B integerBase hZ).obj
     (CurveFamily.totalSite (isRepresentable_total_lift x hx b))
 
@@ -202,7 +204,7 @@ theorem isThickening_liftRestriction {L : SiteModule k B} (b : Lift x hx L) :
     (isThickening_lift_hom x hx b)
 
 /-- The morphism `liftRestriction` is a closed immersion. -/
-instance {L : SiteModule k B} (b : Lift x hx L) : IsClosedImmersion (liftRestriction x hx b) :=
+instance {L : SiteModule k B} (b : Lift x hx L) : AlgebraicGeometry.IsClosedImmersion (liftRestriction x hx b) :=
   (isThickening_liftRestriction x hx b).1
 
 /-- The total spaces of two lifts admit a pushout along the total space of `x`. -/
@@ -210,7 +212,7 @@ instance : HasPushout (liftRestriction x hx b₂) (liftRestriction x hx b₁) :=
   Stacks.Pushout.hasPushout_of_isThickening _ _ (isThickening_liftRestriction x hx b₂)
 
 /-- The scheme glued from the total spaces of two lifts along the total space of `x`. -/
-abbrev gluedScheme : Scheme.{u} := pushout (liftRestriction x hx b₂) (liftRestriction x hx b₁)
+abbrev gluedScheme : AlgebraicGeometry.Scheme.{u} := pushout (liftRestriction x hx b₂) (liftRestriction x hx b₁)
 
 /-- The morphism of bases underlying a lift is a finite-order thickening. -/
 theorem isFiniteOrderThickening_lift_hom {L : SiteModule k B} (b : Lift x hx L) :
@@ -222,7 +224,7 @@ theorem isFiniteOrderThickening_lift_hom {L : SiteModule k B} (b : Lift x hx L) 
 
 /-- The morphism of bases underlying a lift is a closed immersion of schemes. -/
 instance {L : SiteModule k B} (b : Lift x hx L) :
-    IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map b.val.hom.baseMap) :=
+    AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map b.val.hom.baseMap) :=
   (isThickening_lift_hom x hx b).1
 
 omit [Field k] in
@@ -286,7 +288,7 @@ theorem isPushout_glueBase :
 
 /-- Two maps out of the bases of the lifts that agree on the base of `x` give agreeing composites
 from the total space of `x`. -/
-private theorem liftRestriction_comp_comp_eq {T : Scheme.{u}}
+private theorem liftRestriction_comp_comp_eq {T : AlgebraicGeometry.Scheme.{u}}
     (e₂ : (BigFppfOver.toScheme B integerBase hZ).obj b₂.val.right.base ⟶ T)
     (e₁ : (BigFppfOver.toScheme B integerBase hZ).obj b₁.val.right.base ⟶ T)
     (h : (BigFppfOver.toScheme B integerBase hZ).map b₂.val.hom.baseMap ≫ e₂ =
@@ -319,7 +321,7 @@ abbrev gluedToBase : gluedScheme x hx b₁ b₂ ⟶ (BigFppfOver.toScheme B inte
       (BigFppfOver.toScheme B integerBase hZ).map (glueBaseFst x hx b₁ N)) (glue_w x hx b₁ b₂)
 
 /-- The glued scheme is flat over `Spec k[M × N]`. -/
-theorem flat_gluedToBase : Flat (gluedToBase x hx b₁ b₂) := by
+theorem flat_gluedToBase : AlgebraicGeometry.Flat (gluedToBase x hx b₁ b₂) := by
   have hpo := isPushout_glueBase x hx b₁ b₂
   have := hpo.hasPushout
   have hw := liftRestriction_comp_comp_eq x hx b₁ b₂ (pushout.inl _ _) (pushout.inr _ _)
@@ -420,13 +422,13 @@ def gluedDiagram : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagram.{u}
   X'_flat := flat_gluedToBase x hx b₁ b₂
 
 /-- The glued scheme is proper over `Spec k[M × N]`. -/
-theorem isProper_gluedToBase : IsProper (gluedToBase x hx b₁ b₂) :=
+theorem isProper_gluedToBase : AlgebraicGeometry.IsProper (gluedToBase x hx b₁ b₂) :=
   (gluedDiagram x hx b₁ b₂).isProper_iff.mp
     (CurveFamily.isProper_toScheme_map_totalSiteToBase (isRepresentable_total x hx))
 
 /-- The glued scheme is locally of finite presentation over `Spec k[M × N]`. -/
 theorem locallyOfFinitePresentation_gluedToBase :
-    LocallyOfFinitePresentation (gluedToBase x hx b₁ b₂) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation (gluedToBase x hx b₁ b₂) :=
   (gluedDiagram x hx b₁ b₂).locallyOfFinitePresentation_iff.mp
     (CurveFamily.locallyOfFinitePresentation_toScheme_map_totalSiteToBase
       (isRepresentable_total x hx))
@@ -455,7 +457,7 @@ abbrev gluedSiteToBase :
 
 /-- The family of curves of `curveFamilyOfSchemeMorphism` at the glued scheme. -/
 def gluedFamilyAux : CurveFamily B hZ :=
-  haveI hp : IsProper ((BigFppfOver.toScheme B integerBase hZ).map
+  haveI hp : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map
       (gluedSiteToBase x hx b₁ b₂)) :=
     isProper_gluedToBase x hx b₁ b₂
   curveFamilyOfSchemeMorphism B hZ (gluedSiteToBase x hx b₁ b₂) (flat_gluedToBase x hx b₁ b₂) hp
@@ -545,18 +547,18 @@ over `k[M]` and `k[N]`: the restrictions of a lift determine it up to isomorphis
 (`existsUnique_fiberHom`), and lifts over `k[M]` and `k[N]` glue along `x` to a lift over
 `k[M × N]` (Stacks 07RV and 07RX). This is the instance of (RS*) used by Stacks 07Y9 for the
 tangent functor. -/
-theorem liftClasses_product_bijective (hp : (curvesProjectionOver B hZ).IsFiberedInGroupoids)
+theorem liftClasses_product_bijective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)))
     (M N : SiteModule k B) :
     letI := underPost_isFibered (curvesProjectionOver B hZ) hp x
     Function.Bijective (fun a : squareZeroLiftClasses k B integerBase hZ toS hk
         (curvesProjectionOver B hZ) x hx (siteModuleProd k B hk M N) =>
-      ((Under.post (curvesProjectionOver B hZ)).isoClassPresheaf.map
+      ((CategoryTheory.Functor.isoClassPresheaf (Under.post (curvesProjectionOver B hZ))).map
           (Under.homMk (U := Under.mk (eqToHom hx ≫ squareZeroArrow k B integerBase hZ toS hk M))
             (V := Under.mk (eqToHom hx ≫
               squareZeroArrow k B integerBase hZ toS hk (siteModuleProd k B hk M N)))
             (squareZeroOverMap k B integerBase hZ toS (siteModuleFst k B hk M N))
             (by simp [squareZeroArrow_naturality])).op a,
-        (Under.post (curvesProjectionOver B hZ)).isoClassPresheaf.map
+        (CategoryTheory.Functor.isoClassPresheaf (Under.post (curvesProjectionOver B hZ))).map
           (Under.homMk (U := Under.mk (eqToHom hx ≫ squareZeroArrow k B integerBase hZ toS hk N))
             (V := Under.mk (eqToHom hx ≫
               squareZeroArrow k B integerBase hZ toS hk (siteModuleProd k B hk M N)))
@@ -569,8 +571,8 @@ theorem liftClasses_product_bijective (hp : (curvesProjectionOver B hZ).IsFibere
     | _ c =>
     induction a' using Quotient.ind with
     | _ c' =>
-    obtain ⟨θ₁⟩ := (Functor.isoClassMk_eq_iff _ _).1 (congrArg Prod.fst h)
-    obtain ⟨θ₂⟩ := (Functor.isoClassMk_eq_iff _ _).1 (congrArg Prod.snd h)
+    obtain ⟨θ₁⟩ := (CategoryTheory.Functor.isoClassMk_eq_iff _ _).1 (congrArg Prod.fst h)
+    obtain ⟨θ₂⟩ := (CategoryTheory.Functor.isoClassMk_eq_iff _ _).1 (congrArg Prod.snd h)
     have hφ : ∀ (d : (Under.post (curvesProjectionOver B hZ)).Fiber
         (Under.mk (arrow x hx (siteModuleProd k B hk M N)))) {U} (g : U ⟶ _),
         (Under.post (curvesProjectionOver B hZ)).IsHomLift g
@@ -578,7 +580,7 @@ theorem liftClasses_product_bijective (hp : (curvesProjectionOver B hZ).IsFibere
     obtain ⟨θ, -, -⟩ := existsUnique_fiberHom x hx (hφ c (baseFst x hx M N))
       (hφ c (baseSnd x hx M N)) (hφ c' (baseFst x hx M N)) (hφ c' (baseSnd x hx M N))
       θ₁.hom θ₂.hom
-    have := Functor.IsFiberedInGroupoids.fiber_isGroupoid hq
+    have := CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid hq
       (Under.mk (arrow x hx (siteModuleProd k B hk M N)))
     exact Quotient.sound ⟨asIso θ⟩
   · induction a₁ using Quotient.ind with
@@ -587,16 +589,17 @@ theorem liftClasses_product_bijective (hp : (curvesProjectionOver B hZ).IsFibere
     | _ b₂ =>
     refine ⟨Quotient.mk _ (gluedLift x hx b₁ b₂), Prod.ext ?_ ?_⟩
     · have hΦ := gluedFstHom_isHomLift x hx b₁ b₂
-      have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hq (baseFst x hx M N)
+      have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hq (baseFst x hx M N)
         (gluedFstHom x hx b₁ b₂)
-      exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian (baseFst x hx M N) _ b₁ _ hΦ
+      exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian (baseFst x hx M N) _ b₁ _ hΦ
         inferInstance).symm
     · have hΦ := gluedSndHom_isHomLift x hx b₁ b₂
-      have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hq (baseSnd x hx M N)
+      have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hq (baseSnd x hx M N)
         (gluedSndHom x hx b₁ b₂)
-      exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian (baseSnd x hx M N) _ b₂ _ hΦ
+      exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian (baseSnd x hx M N) _ b₂ _ hΦ
         inferInstance).symm
 
 end CurveLift
 
 end AlgebraicGeometry
+end Stacks

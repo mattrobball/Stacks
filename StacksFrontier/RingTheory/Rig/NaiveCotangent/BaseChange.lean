@@ -82,6 +82,7 @@ the assertions about `H⁰` and `H⁻¹`.
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Rig
@@ -824,3 +825,4 @@ end CompletedBaseChange
 end Rig
 
 end
+end Stacks

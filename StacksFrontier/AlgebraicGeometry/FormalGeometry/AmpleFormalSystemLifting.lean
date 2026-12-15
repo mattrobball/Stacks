@@ -87,7 +87,7 @@ public lemma generatesStalks_congr {X : Scheme.{u}} {M N : X.Modules}
 /-- The two spellings of the pullback of a global section agree. -/
 public lemma pullbackGlobalSections_eq_pullbackGlobalSection {X Y : Scheme.{u}} (h : Y ⟶ X)
     (M : X.Modules) (t : Γ(M, ⊤)) :
-    pullbackGlobalSections h M t = Stacks.NonvanishingPullback.pullbackGlobalSection h M t := by
+    AlgebraicGeometry.pullbackGlobalSections h M t = Stacks.NonvanishingPullback.pullbackGlobalSection h M t := by
   change ((Scheme.Modules.pullback h).obj M).presheaf.map
       (eqToHom (show h ⁻¹ᵁ (⊤ : X.Opens) = ⊤ from rfl)).op
       (Stacks.NonvanishingPullback.pullbackGlobalSection h M t) = _
@@ -101,7 +101,7 @@ preimages is. -/
 public lemma generatesStalks_of_surjective_base {X Y : Scheme.{u}} (h : Y ⟶ X)
     (hsurj : Function.Surjective h.base) (M : X.Modules) [IsInvertibleModule X M] {ι : Type v}
     (s : ι → Γ(M, ⊤))
-    (hs : GeneratesStalks fun k => pullbackGlobalSections h M (s k)) :
+    (hs : GeneratesStalks fun k => AlgebraicGeometry.pullbackGlobalSections h M (s k)) :
     GeneratesStalks s := by
   let : IsInvertibleModule Y ((Scheme.Modules.pullback h).obj M) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback h M
@@ -133,7 +133,7 @@ variable {Xn : ℕ → Scheme.{u}} (i : ∀ n, Xn n ⟶ Xn (n + 1)) (M : ∀ n, 
 /-- The transition map on global sections of the tower: pull back along `iₙ` and read the result
 through `θₙ`. -/
 public def transitionSections (n : ℕ) (σ : Γ(M (n + 1), ⊤)) : Γ(M n, ⊤) :=
-  Scheme.Modules.Hom.app (θ n).hom ⊤ (pullbackGlobalSections (i n) (M (n + 1)) σ)
+  Scheme.Modules.Hom.app (θ n).hom ⊤ (AlgebraicGeometry.pullbackGlobalSections (i n) (M (n + 1)) σ)
 
 /-- **The inductive lifting of a family of global sections through the tower.** If every
 transition map on global sections is surjective then a family at the bottom extends to a
@@ -181,7 +181,7 @@ public lemma exists_generatingTupleTower (hsurj : ∀ n, Function.Surjective (i 
       refine generatesStalks_of_surjective_base (i n) (hsurj n) (M (n + 1)) (s (n + 1)) ?_
       have h := generatesStalks_congr (θ n).symm (s n) ih
       have heq : (fun k => Scheme.Modules.Hom.app (θ n).symm.hom ⊤ (s n k)) =
-          fun k => pullbackGlobalSections (i n) (M (n + 1)) (s (n + 1) k) := by
+          fun k => AlgebraicGeometry.pullbackGlobalSections (i n) (M (n + 1)) (s (n + 1) k) := by
         funext k
         rw [← hstep n k]
         exact app_inv_app_hom (θ n) _

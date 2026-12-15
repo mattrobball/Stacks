@@ -30,6 +30,7 @@ restrictions to the `i`-th graph.
 * [Stacks Project, Tag 03S7](https://stacks.math.columbia.edu/tag/03S7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **The explicit preimage over a cover by finitely many graphs.** A section `s` of `G` over
 `R.obj Q` is the image under `θ` of the sum over `i` of the sections `η (W i)` of its
@@ -110,3 +112,4 @@ public theorem surjective_app_of_graphCover
 end CategoryTheory.Presheaf
 
 end
+end Stacks

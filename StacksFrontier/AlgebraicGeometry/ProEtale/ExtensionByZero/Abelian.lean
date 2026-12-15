@@ -52,51 +52,53 @@ canonical isomorphism with this construction.
 * [Stacks Project, Tag 09AE](https://stacks.math.columbia.edu/tag/09AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale.Abelian
+open scoped _root_.AlgebraicGeometry
 
 /-- Restriction of abelian sheaves on small pro-étale sites. -/
 @[implicit_reducible]
-def proetaleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} := by
+def proetaleRestriction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} := by
   letI := proetalePostcompose_isContinuous j
   exact (proetalePostcompose j).sheafPushforwardContinuous
     AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- Restriction of abelian pro-étale sheaves has a left adjoint. -/
 @[stacks 09AE "extension_by_zero_abelian", sga "4 IV 11.3.1" "pro-étale site, Ab"]
-theorem exists_extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Nonempty (Σ F : Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
+theorem exists_extensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Nonempty (Σ F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
         F ⊣ proetaleRestriction j) := by
   let : (proetalePostcompose j).IsContinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) :=
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
     proetalePostcompose_isContinuous j
-  let : HasSheafify (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+  let : HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
     hasSheafify_proetale.{u, v} X
   exact ⟨⟨Functor.sheafPullbackConstruction.sheafPullback
       (proetalePostcompose j) AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X),
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X),
     Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (proetalePostcompose j) AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)⟩⟩
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)⟩⟩
 
 /-- Extension by zero of abelian sheaves on the small pro-étale site. -/
 @[implicit_reducible]
-def extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+def extensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   (Classical.choice (exists_extensionByZero j)).1
 
 /-- Extension by zero is left adjoint to restriction. -/
-def extensionByZero_adjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def extensionByZero_adjunction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     extensionByZero j ⊣ proetaleRestriction j :=
   (Classical.choice (exists_extensionByZero j)).2
 
@@ -106,29 +108,29 @@ opposite of postcomposition by `j`, and sheafification. -/
 @[implicit_reducible, stacks 09AE "(2), the functor j_! : Ab(U_proetale) -> Ab(X_proetale) \
 called extension by zero, as explicit data: the sheafification of the left Kan extension \
 along the opposite of postcomposition by j"]
-def sheafifiedExtensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} := by
+def sheafifiedExtensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} := by
   haveI := proetalePostcompose_isContinuous j
   haveI := hasSheafify_proetale.{u, v} X
   exact Functor.sheafPullbackConstruction.sheafPullback
     (proetalePostcompose j) AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The explicit extension-by-zero functor is left adjoint to restriction. -/
 @[stacks 09AE "(2), the adjunction j_! ⊣ j^{-1} on abelian sheaves, witnessing that restriction \
 along a weakly étale morphism has extension by zero as a left adjoint"]
-def sheafifiedExtensionByZeroAdjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def sheafifiedExtensionByZeroAdjunction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     sheafifiedExtensionByZero.{u, v} j ⊣ proetaleRestriction.{u, v} j := by
   haveI := proetalePostcompose_isContinuous j
   haveI := hasSheafify_proetale.{u, v} X
   exact Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (proetalePostcompose j) AddCommGrpCat.{max (u + 1) v}
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The chosen extension-by-zero functor is canonically isomorphic to the explicit
 sheafified left Kan extension, by uniqueness of left adjoints. -/
-def extensionByZeroIsoSheafified {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def extensionByZeroIsoSheafified {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     extensionByZero.{u, v} j ≅ sheafifiedExtensionByZero.{u, v} j :=
   (extensionByZero_adjunction.{u, v} j).leftAdjointUniq
     (sheafifiedExtensionByZeroAdjunction.{u, v} j)
@@ -136,3 +138,4 @@ def extensionByZeroIsoSheafified {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j
 end AlgebraicGeometry.ProEtale.Abelian
 
 end
+end Stacks

@@ -45,13 +45,15 @@ automatically.
 * [Stacks Project, Tag 021V](https://stacks.math.columbia.edu/tag/021V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A code for a commutative ring of cardinality below `κ`: a subset of a fixed type of
 cardinality `κ` of size below `κ`, together with a ring structure on it. -/
@@ -130,12 +132,12 @@ private noncomputable def boundedSpec (B : BigFppfSite.{u}) :
     (boundedRingProperty B.cutoff).FullSubcategoryᵒᵖ ⥤ B.Schemes where
   obj R := by
     let A := (ObjectProperty.ι (boundedRingProperty B.cutoff)).obj R.unop
-    refine ⟨Spec A, ?_⟩
-    change (Spec A).size < B.cutoff
+    refine ⟨AlgebraicGeometry.Spec A, ?_⟩
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec A)) < B.cutoff
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff R.unop.property
   map f := ObjectProperty.homMk <|
-    Scheme.Spec.map ((ObjectProperty.ι (boundedRingProperty B.cutoff)).op.map f)
+    AlgebraicGeometry.Scheme.Spec.map ((ObjectProperty.ι (boundedRingProperty B.cutoff)).op.map f)
   map_id := by
     intro R
     apply ObjectProperty.hom_ext
@@ -148,41 +150,41 @@ private noncomputable def boundedSpec (B : BigFppfSite.{u}) :
 /-- The comma category of `boundedSpec` over `S`, an essentially small category mapping onto
 the affine objects of the site over `S`. -/
 private noncomputable abbrev boundedSpecSlice (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :=
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   CostructuredArrow (boundedSpec B) (B.obj hS)
 
 /-- The comparison functor from the comma category to the big fppf site over `S`. -/
 private noncomputable def boundedSpecSliceToOver (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     boundedSpecSlice B S hS ⥤ BigFppfOver B S hS :=
   CostructuredArrow.toOver (boundedSpec B) (B.obj hS)
 
 /-- Every affine object of the big fppf site over `S` is isomorphic to one in the image of the
 comparison functor. -/
 private theorem affineOver_le_boundedSpecSlice_essImage_isoClosure
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsAffineOver B S hS ≤ (boundedSpecSliceToOver B S hS).essImage.isoClosure := by
   intro V hV
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj V) at hV
-  let X : Scheme.{u} := B.inclusion.obj V.left
-  have : IsAffine X := hV
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) at hV
+  let X : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj V.left
+  have : AlgebraicGeometry.IsAffine X := hV
   let R : CommRingCat.{u} := Γ(X, ⊤)
-  have hSpec : (Spec R).size < B.cutoff := by
+  have hSpec : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff := by
     calc
-      (Spec R).size = X.size := (Scheme.size_congr X.isoSpec).symm
-      _ = (B.inclusion.obj V.left).size := rfl
+      (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) = (AlgebraicGeometry.Scheme.size X) := (Scheme.size_congr X.isoSpec).symm
+      _ = (AlgebraicGeometry.Scheme.size (B.inclusion.obj V.left)) := rfl
       _ < B.cutoff := V.left.property
   have hR : Cardinal.mk R.carrier < B.cutoff := by
     rw [Scheme.size_Spec] at hSpec
     exact (le_max_right _ _).trans_lt hSpec
   let A : (boundedRingProperty B.cutoff).FullSubcategory := ⟨R, hR⟩
-  let e : X ≅ Spec R := X.isoSpec
+  let e : X ≅ AlgebraicGeometry.Spec R := X.isoSpec
   let f : (boundedSpec B).obj (Opposite.op A) ⟶ B.obj hS :=
     ObjectProperty.homMk (e.inv ≫ B.inclusion.map V.hom)
   let Z : boundedSpecSlice B S hS := CostructuredArrow.mk f
   let eSite : (boundedSpec B).obj (Opposite.op A) ≅ V.left := {
-    hom := ObjectProperty.homMk (show Spec R ⟶ B.inclusion.obj V.left from e.inv)
-    inv := ObjectProperty.homMk (show B.inclusion.obj V.left ⟶ Spec R from e.hom)
+    hom := ObjectProperty.homMk (show AlgebraicGeometry.Spec R ⟶ B.inclusion.obj V.left from e.inv)
+    inv := ObjectProperty.homMk (show B.inclusion.obj V.left ⟶ AlgebraicGeometry.Spec R from e.hom)
     hom_inv_id := by
       apply ObjectProperty.hom_ext
       exact e.inv_hom_id
@@ -198,7 +200,7 @@ private theorem affineOver_le_boundedSpecSlice_essImage_isoClosure
 
 /-- The affine objects of the big fppf site over `S` form an essentially small category. -/
 theorem essentiallySmall_bigAffineFppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     EssentiallySmall.{u} (BigAffineFppf B S hS) := by
   have : ObjectProperty.EssentiallySmall.{u} (boundedRingProperty B.cutoff) :=
     boundedRingProperty_essentiallySmall B.cutoff
@@ -212,7 +214,7 @@ theorem essentiallySmall_bigAffineFppf
 
 /-- Presheaves of sets on the big affine fppf site over `S` can be sheafified. -/
 noncomputable instance hasSheafifyBigAffineFppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasSheafify (BigAffineFppf.topology B S hS) (Type u) := by
   have : EssentiallySmall.{u} (BigAffineFppf B S hS) := essentiallySmall_bigAffineFppf B S hS
   exact hasSheafifyEssentiallySmallSite.{_, _, _, _, u} _ _
@@ -220,7 +222,7 @@ noncomputable instance hasSheafifyBigAffineFppf
 /-- Presheaves of sets on the big fppf site over `S` can be sheafified, by transport along the
 dense inclusion of the affine objects. -/
 noncomputable instance hasSheafifyBigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasSheafify (BigFppfOver.topology B S hS) (Type u) := by
   let G := BigAffineFppf.inclusion B S hS
   let J := BigAffineFppf.topology B S hS
@@ -238,3 +240,4 @@ noncomputable instance hasSheafifyBigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

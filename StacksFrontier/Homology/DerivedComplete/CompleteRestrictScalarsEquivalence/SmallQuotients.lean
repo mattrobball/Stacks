@@ -15,9 +15,10 @@ relevant quotients are small, the degenerate cases, and the main result
 `restrictScalars_equivalence_derivedComplete` (Stacks Tag 0925).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -31,11 +32,11 @@ open scoped ZeroObject
 
 universe u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 open scoped ModuleCat.Algebra
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 open scoped ChangeOfRings
 
@@ -723,3 +724,4 @@ theorem restrictScalars_equivalence_derivedComplete
 end CompleteRestrictScalarsEquivalence
 
 end
+end Stacks

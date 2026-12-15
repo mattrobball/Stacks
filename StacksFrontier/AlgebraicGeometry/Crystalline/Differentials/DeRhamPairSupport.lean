@@ -36,6 +36,7 @@ a crystal ([Stacks, Tag 07LA]).
 * [Stacks Project, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,9 +46,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
 universe u w
@@ -103,7 +104,7 @@ theorem formsEndo_id (p : ℕ) :
     rw [formsEndo_eq_iff, exteriorPower.map_id, LinearMap.lTensor_id]; rfl
 
 /-- The `p`-th exterior power of the zero map vanishes in positive degree. -/
-theorem _root_.exteriorPower.map_zero_of_pos {R N N' : Type*} [CommRing R] [AddCommGroup N]
+theorem _root_.Stacks.exteriorPower.map_zero_of_pos {R N N' : Type*} [CommRing R] [AddCommGroup N]
     [Module R N] [AddCommGroup N'] [Module R N'] {p : ℕ} (hp : 0 < p) :
     exteriorPower.map p (0 : N →ₗ[R] N') = 0 := by
   refine exteriorPower.linearMap_ext (AlternatingMap.ext fun m ↦ ?_)
@@ -243,3 +244,5 @@ theorem deRhamMap_f_formsEndoHom (f : (B : Type u) →ₐ[A] C)
 end Complex
 
 end Crystalline.DeRhamPair
+end
+end Stacks

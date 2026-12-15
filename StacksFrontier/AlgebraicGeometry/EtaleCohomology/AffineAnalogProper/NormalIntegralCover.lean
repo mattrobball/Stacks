@@ -80,17 +80,19 @@ Part (2) of 09ZD is
 * [Stacks Project, Tag 03Q6](https://stacks.math.columbia.edu/tag/03Q6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
   AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The absolute integral closure of a domain -/
 
@@ -137,9 +139,9 @@ closure of its fraction field, and `X' = Spec(R) ×_{Spec P} X` along the closed
 `X ⟶ Spec P` given by the surjection `P ⟶ Γ(X, ⊤)`. The map `Spec(R) ⟶ Spec P` is integral, and
 it is surjective by lying over because `P ⟶ R` is injective. Both properties pass to the base
 change `π`, and `j` is the base change of a closed immersion. -/
-theorem exists_isIntegralHom_surjective_isClosedImmersion_isNormal (X : Scheme.{u}) [IsAffine X] :
-    ∃ (X' W : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ W), IsIntegralHom π ∧ Surjective π ∧
-      IsClosedImmersion j ∧ IsAffine X' ∧ IsAffine W ∧ ∃ (_ : IsIntegral W), IsNormal W ∧
+theorem exists_isIntegralHom_surjective_isClosedImmersion_isNormal (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
+    ∃ (X' W : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ W), AlgebraicGeometry.IsIntegralHom π ∧ AlgebraicGeometry.Surjective π ∧
+      AlgebraicGeometry.IsClosedImmersion j ∧ AlgebraicGeometry.IsAffine X' ∧ AlgebraicGeometry.IsAffine W ∧ ∃ (_ : AlgebraicGeometry.IsIntegral W), IsNormal W ∧
         IsSepClosed W.functionField := by
   let P := MvPolynomial Γ(X, ⊤) ℤ
   let L := AlgebraicClosure (FractionRing P)
@@ -147,26 +149,26 @@ theorem exists_isIntegralHom_surjective_isClosedImmersion_isNormal (X : Scheme.{
   have hfr : IsFractionRing R L := isFractionRing_integralClosure_algebraicClosure P
   have hic : IsIntegrallyClosed R := isIntegrallyClosed_integralClosure_algebraicClosure P
   let g : CommRingCat.of P ⟶ CommRingCat.of R := CommRingCat.ofHom (algebraMap P R)
-  let e : X ⟶ Spec (CommRingCat.of P) :=
-    X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (MvPolynomial.counit Γ(X, ⊤)))
-  have : IsClosedImmersion e := by
-    have := IsClosedImmersion.spec_of_surjective
+  let e : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of P) :=
+    X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.counit Γ(X, ⊤)))
+  have : AlgebraicGeometry.IsClosedImmersion e := by
+    have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (MvPolynomial.counit Γ(X, ⊤))) (MvPolynomial.counit_surjective _)
-    exact IsClosedImmersion.comp _ _
+    exact AlgebraicGeometry.IsClosedImmersion.comp _ _
   have hinj : Function.Injective (algebraMap P R) := fun a b h =>
     algebraMap_injective_algebraicClosure_fractionRing P (by
       rw [IsScalarTower.algebraMap_apply P R L a, h, ← IsScalarTower.algebraMap_apply])
   have hint : (algebraMap P R).IsIntegral := Algebra.IsIntegral.isIntegral
-  have : IsIntegralHom (Spec.map g) := IsIntegralHom.SpecMap_iff.mpr hint
-  have : Surjective (Spec.map g) := ⟨hint.comap_surjective hinj⟩
-  have hsep : IsSepClosed (Spec (CommRingCat.of R)).functionField := by
-    let : Algebra R (Spec (CommRingCat.of R)).functionField :=
-      instAlgebraCarrierFunctionFieldSpec (CommRingCat.of R)
-    have : IsFractionRing R (Spec (CommRingCat.of R)).functionField :=
-      functionField_isFractionRing_of_affine (CommRingCat.of R)
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map g) := AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr hint
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map g) := ⟨hint.comap_surjective hinj⟩
+  have hsep : IsSepClosed (AlgebraicGeometry.Spec (CommRingCat.of R)).functionField := by
+    let : Algebra R (AlgebraicGeometry.Spec (CommRingCat.of R)).functionField :=
+      AlgebraicGeometry.instAlgebraCarrierFunctionFieldSpec (CommRingCat.of R)
+    have : IsFractionRing R (AlgebraicGeometry.Spec (CommRingCat.of R)).functionField :=
+      AlgebraicGeometry.functionField_isFractionRing_of_affine (CommRingCat.of R)
     exact IsSepClosed.of_ringEquiv
       (IsLocalization.algEquiv (nonZeroDivisors R) _ L).toRingEquiv
-  exact ⟨pullback (Spec.map g) e, Spec (CommRingCat.of R), pullback.snd _ _, pullback.fst _ _,
+  exact ⟨Limits.pullback (AlgebraicGeometry.Spec.map g) e, AlgebraicGeometry.Spec (CommRingCat.of R), pullback.snd _ _, pullback.fst _ _,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed R), hsep⟩
 
@@ -176,13 +178,13 @@ attribute [local instance] IntegralLimitPresentation.indexPreorder
 
 /-- **Every stage of a limit presentation of a surjective morphism is surjective.** The morphism
 factors through the stage. -/
-theorem IntegralLimitPresentation.surjective_structureMap {X S : Scheme.{u}} {f : X ⟶ S}
-    (P : IntegralLimitPresentation f) [Surjective f] (i : P.indexTypeᵒᵖ) :
-    Surjective (P.structureMap.app i) := by
-  have : Surjective (P.limitCone.app i ≫ P.structureMap.app i) := by
+theorem IntegralLimitPresentation.surjective_structureMap {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (P : IntegralLimitPresentation f) [AlgebraicGeometry.Surjective f] (i : P.indexTypeᵒᵖ) :
+    AlgebraicGeometry.Surjective (P.structureMap.app i) := by
+  have : AlgebraicGeometry.Surjective (P.limitCone.app i ≫ P.structureMap.app i) := by
     rw [← P.compatible i]
     infer_instance
-  exact Surjective.of_comp (P.limitCone.app i) (P.structureMap.app i)
+  exact AlgebraicGeometry.Surjective.of_comp (P.limitCone.app i) (P.structureMap.app i)
 
 /-- **The cover of Stacks 09ZD as a limit of finite surjective covers of finite presentation.**
 The integral surjective `π : X' ⟶ X` of
@@ -190,12 +192,12 @@ The integral surjective `π : X' ⟶ X` of
 of a directed inverse system of schemes finite and of finite presentation over `X` (Stacks 09YZ,
 over an affine base), and every stage of it is surjective over `X`. These are the morphisms
 `X'_i ⟶ X` along which the proof of part (2) of 09ZD descends a vanishing class. -/
-theorem exists_integralLimitPresentation_isClosedImmersion_isNormal (X : Scheme.{u})
-    [IsAffine X] :
-    ∃ (X' W : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ W), IsIntegralHom π ∧ Surjective π ∧
-      IsClosedImmersion j ∧ IsAffine W ∧ ∃ (_ : IsIntegral W), IsNormal W ∧
+theorem exists_integralLimitPresentation_isClosedImmersion_isNormal (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine X] :
+    ∃ (X' W : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ W), AlgebraicGeometry.IsIntegralHom π ∧ AlgebraicGeometry.Surjective π ∧
+      AlgebraicGeometry.IsClosedImmersion j ∧ AlgebraicGeometry.IsAffine W ∧ ∃ (_ : AlgebraicGeometry.IsIntegral W), IsNormal W ∧
         IsSepClosed W.functionField ∧
-        ∃ P : IntegralLimitPresentation π, ∀ i, Surjective (P.structureMap.app i) := by
+        ∃ P : IntegralLimitPresentation π, ∀ i, AlgebraicGeometry.Surjective (P.structureMap.app i) := by
   obtain ⟨X', W, π, j, hπ, hs, hj, -, hW, hWi, hWn, hWs⟩ :=
     exists_isIntegralHom_surjective_isClosedImmersion_isNormal X
   obtain ⟨P⟩ := nonempty_integralLimitPresentation_of_isAffine π
@@ -219,8 +221,8 @@ applied to `ULift (Shrink M)`, a copy of `M` in that universe, and carried to `M
 theorem subsingleton_etaleH_constantSheaf_of_isClosedImmersion_of_isNormal
     (h0245 : ∀ B : BigEtaleSite.{u},
       Stacks.EtaleCohomology.EtaleDescentForFiniteEtaleRepresentability B)
-    {W Z : Scheme.{u}} [IsAffine W] [IsIntegral W] [IsNormal W] [IsSepClosed W.functionField]
-    (i : Z ⟶ W) [IsClosedImmersion i] (M : AddCommGrpCat.{max (u + 1) v}) [Finite M]
+    {W Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsIntegral W] [IsNormal W] [IsSepClosed W.functionField]
+    (i : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion i] (M : AddCommGrpCat.{max (u + 1) v}) [Finite M]
     [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
       HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] (q : ℕ)
     (hq : 0 < q) :
@@ -228,7 +230,7 @@ theorem subsingleton_etaleH_constantSheaf_of_isClosedImmersion_of_isNormal
     Subsingleton (Sheaf.H.{w}
       ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj M) q) := by
   have : IsGrothendieckAbelian.{u} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}) :=
-    Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology Z AddCommGrpCat.{u}
+    AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology Z AddCommGrpCat.{u}
   let : HasExt.{u} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.hasExt.{u} _
   let M₀ : AddCommGrpCat.{u} := AddCommGrpCat.of (Shrink.{u} M)
@@ -251,3 +253,4 @@ theorem subsingleton_etaleH_constantSheaf_of_isClosedImmersion_of_isNormal
 end AlgebraicGeometry
 
 end
+end Stacks

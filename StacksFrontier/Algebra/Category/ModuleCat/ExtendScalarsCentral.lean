@@ -24,6 +24,7 @@ automorphism of a base change functor, which is multiplication by a unit, and co
   commutes with every `B`-linear map between its values.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -31,6 +32,7 @@ open CategoryTheory
 universe u
 
 namespace ModuleCat.ExtendScalars
+open scoped _root_.ModuleCat _root_.ModuleCat.ExtendScalars
 
 open scoped ChangeOfRings
 
@@ -45,7 +47,7 @@ private def toSpanSingleton (M : ModuleCat.{u} A) (m : M) : ModuleCat.of A A ⟶
 private theorem smul_one_tmul_one (a : B) :
     a • (show (ModuleCat.extendScalars f).obj (ModuleCat.of A A) from (1 : B) ⊗ₜ[A,f] (1 : A)) =
       a ⊗ₜ[A,f] (1 : A) := by
-  exact (ExtendScalars.smul_tmul (f := f) (M := ModuleCat.of A A) a 1 (1 : A)).trans
+  exact (_root_.ModuleCat.ExtendScalars.smul_tmul (f := f) (M := ModuleCat.of A A) a 1 (1 : A)).trans
     (by rw [mul_one])
 
 /-- Extension of scalars of `a ↦ a • m` sends `1 ⊗ 1` to `1 ⊗ m`. -/
@@ -74,13 +76,13 @@ theorem natTrans_app_eq_smul (hA : P (ModuleCat.of A A))
     (δ : P.ι ⋙ ModuleCat.extendScalars f ⟶ P.ι ⋙ ModuleCat.extendScalars f) :
     ∃ u : B, ∀ M : P.FullSubcategory,
       δ.app M = u • 𝟙 ((ModuleCat.extendScalars f).obj M.obj) := by
-  let u : B := TensorProduct.rid A ((restrictScalars f).obj (of B B))
+  let u : B := TensorProduct.rid A ((_root_.ModuleCat.restrictScalars f).obj (_root_.ModuleCat.of B B))
     (δ.app ⟨ModuleCat.of A A, hA⟩ ((1 : B) ⊗ₜ[A,f] (1 : A)))
   let e₁ : (ModuleCat.extendScalars f).obj (ModuleCat.of A A) := (1 : B) ⊗ₜ[A,f] (1 : A)
   have hu : δ.app ⟨ModuleCat.of A A, hA⟩ e₁ = u • e₁ := by
     rw [smul_one_tmul_one]
-    exact ((TensorProduct.rid A ((restrictScalars f).obj (of B B))).symm_apply_apply _).symm
-  refine ⟨u, fun M => ExtendScalars.hom_ext fun m => ?_⟩
+    exact ((TensorProduct.rid A ((_root_.ModuleCat.restrictScalars f).obj (_root_.ModuleCat.of B B))).symm_apply_apply _).symm
+  refine ⟨u, fun M => _root_.ModuleCat.ExtendScalars.hom_ext fun m => ?_⟩
   have h1 := map_toSpanSingleton_one_tmul_one (f := f) M.obj m
   calc δ.app M ((1 : B) ⊗ₜ[A,f] m)
       = (ModuleCat.extendScalars f).map (toSpanSingleton M.obj m)
@@ -110,8 +112,9 @@ theorem eq_one_of_smul_id_eq_id (a : B)
   let e₁ : (ModuleCat.extendScalars f).obj (ModuleCat.of A A) := (1 : B) ⊗ₜ[A,f] (1 : A)
   have h₁ : a • e₁ = e₁ := congrArg (fun g => g.hom e₁) h
   rw [smul_one_tmul_one] at h₁
-  exact (TensorProduct.rid A ((restrictScalars f).obj (of B B))).symm.injective h₁
+  exact (TensorProduct.rid A ((_root_.ModuleCat.restrictScalars f).obj (_root_.ModuleCat.of B B))).symm.injective h₁
 
 end ModuleCat.ExtendScalars
 
 end
+end Stacks

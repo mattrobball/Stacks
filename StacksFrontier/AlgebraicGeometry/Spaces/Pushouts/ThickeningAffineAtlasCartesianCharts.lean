@@ -39,13 +39,15 @@ from those to the quotient sheaves.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
@@ -61,13 +63,13 @@ theorem exists_isPushout_isPullback_charts_of_isPullback
     {U U' V : BigFppfOver B S hS} (q : yoneda.obj V ⟶ Y.obj) (p : yoneda.obj U ⟶ X.obj)
     (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U') (g : U ⟶ V)
     (hqS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hp'E : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p')
     (hpbf : IsPullback p (yoneda.map g) f.hom q)
     (hpbi : IsPullback (yoneda.map k) p p' i.hom) :
@@ -75,10 +77,10 @@ theorem exists_isPushout_isPullback_charts_of_isPullback
       (b : Y ⟶ E), IsPushout i f a b ∧ ∃ qm : yoneda.obj A.P ⟶ E.obj,
         IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) qm ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) qm ∧
         IsPullback (yoneda.map A.a) A.p' qm a.hom ∧ IsPullback (yoneda.map A.b) A.q qm b.hom ∧
         ∃ (hU : A.U = U) (hU' : A.U' = U') (hV : A.V = V),
@@ -108,3 +110,4 @@ theorem exists_isPushout_isPullback_charts_of_isPullback
       A.bR_s A.bR_t hcB hb₀
 
 end AlgebraicGeometry.Space
+end Stacks

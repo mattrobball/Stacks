@@ -35,7 +35,7 @@ the colimit form of the right-hand end of the sequence.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
@@ -52,7 +52,7 @@ This is exactness at the middle term together with
 `Stacks.ConormalSequenceRight.epi_conormalShortComplex_g`. -/
 noncomputable def conormalShortComplexCokernelIso {Z X S : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (p : X ⟶ S) :
-    Limits.cokernel (conormalDifferential i p) ≅ Scheme.Hom.relativeDifferentials (i ≫ p) :=
+    Limits.cokernel (conormalDifferential i p) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) :=
   haveI : Epi (conormalShortComplex i p).g := epi_conormalShortComplex_g i p
   Limits.IsColimit.coconePointUniqueUpToIso (Limits.cokernelIsCokernel _)
     (conormalShortComplex_exact i p).gIsCokernel

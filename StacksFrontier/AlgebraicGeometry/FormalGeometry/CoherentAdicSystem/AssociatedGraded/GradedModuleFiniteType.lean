@@ -275,7 +275,7 @@ private def zeroBilinear {X : Scheme.{u}} (M N P : X.Modules) :
   map_smul_right _ _ _ _ := by simp
   naturality f _ _ := (P.val.map f).hom.map_zero
 
-private def natTransitionBilinear {X : Scheme.{u}} [IsNoetherian X]
+private def natTransitionBilinear {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n m : ℕ) :
     SheafOfModules.BilinearMap
       (transitionKernelPiece F n) ((conormalPushforward I).piece m)
@@ -285,7 +285,7 @@ private def natTransitionBilinear {X : Scheme.{u}} [IsNoetherian X]
     (fun U => affineOpenTransitionAction_smul_left I F U n m)
     (fun U => affineOpenTransitionAction_smul_right I F U n m)
 
-private lemma natTransitionBilinear_affine {X : Scheme.{u}} [IsNoetherian X]
+private lemma natTransitionBilinear_affine {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n m : ℕ)
     (U : X.affineOpens) (x) (a) :
     (natTransitionBilinear I F n m).app (op U.val) x a =
@@ -294,7 +294,7 @@ private lemma natTransitionBilinear_affine {X : Scheme.{u}} [IsNoetherian X]
 
 /-- On an affine open the action of the associated graded algebra on the transition kernels
 is associative. -/
-private lemma natTransitionBilinear_assoc {X : Scheme.{u}} [IsNoetherian X]
+private lemma natTransitionBilinear_assoc {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n i j : ℕ) (V : X.affineOpens)
     (x : (transitionKernelPiece F (n : ℤ)).val.obj (op V.val))
     (a : ((conormalPushforward I).piece (i : ℤ)).val.obj (op V.val))
@@ -309,14 +309,14 @@ private lemma natTransitionBilinear_assoc {X : Scheme.{u}} [IsNoetherian X]
 
 /-- On an affine open the unit of the associated graded algebra acts as the identity on the
 transition kernels. -/
-private lemma natTransitionBilinear_one {X : Scheme.{u}} [IsNoetherian X]
+private lemma natTransitionBilinear_one {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n : ℕ) (V : X.affineOpens)
     (x : (transitionKernelPiece F (n : ℤ)).val.obj (op V.val)) :
     HEq ((natTransitionBilinear I F n 0).app (op V.val) x
       ((conormalPushforward I).one.eval (op V.val))) x := by
   rw [natTransitionBilinear_affine, affineOpenTransitionAction_one]
 
-private def transitionBilinear {X : Scheme.{u}} [IsNoetherian X]
+private def transitionBilinear {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n m : ℤ) :
     SheafOfModules.BilinearMap
       (transitionKernelPiece F n) ((conormalPushforward I).piece m)
@@ -326,7 +326,7 @@ private def transitionBilinear {X : Scheme.{u}} [IsNoetherian X]
   | .negSucc _, _ => zeroBilinear _ _ _
   | .ofNat _, .negSucc _ => zeroBilinear _ _ _
 
-private abbrev transitionAction {X : Scheme.{u}} [IsNoetherian X]
+private abbrev transitionAction {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n m : ℤ)
     (U : X.Opensᵒᵖ) := (transitionBilinear I F n m).app U
 
@@ -350,7 +350,7 @@ private lemma sections_heq_affine {X : Scheme.{u}} (M : ℤ → X.Modules) {n m 
   subst m
   exact heq_of_eq (sections_ext_affine _ U s t fun V hVU => eq_of_heq (h V hVU))
 
-private lemma transitionAction_assoc {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionAction_assoc {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n i j : ℤ)
     (U : X.Opensᵒᵖ) (x : (transitionKernelPiece F n).val.obj U)
     (a : ((conormalPushforward I).piece i).val.obj U)
@@ -393,7 +393,7 @@ private lemma transitionAction_assoc {X : Scheme.{u}} [IsNoetherian X]
     exact natTransitionBilinear_assoc I F n i j V _ _ _
   exact hgoal
 
-private lemma transitionAction_one {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionAction_one {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n : ℤ)
     (U : X.Opensᵒᵖ) (x : (transitionKernelPiece F n).val.obj U) :
     HEq (transitionAction I F n 0 U x ((conormalPushforward I).one.eval U)) x := by
@@ -418,7 +418,7 @@ private lemma transitionAction_one {X : Scheme.{u}} [IsNoetherian X]
 
 /-- The transition kernels of a coherent adic system, as a graded module over the
 associated graded algebra of the ideal. -/
-private def transitionGradedModule {X : Scheme.{u}} [IsNoetherian X]
+private def transitionGradedModule {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) :
     SheafOfModules.GradedModule (conormalPushforward I) where
   piece n := transitionKernelPiece F n
@@ -429,7 +429,7 @@ private def transitionGradedModule {X : Scheme.{u}} [IsNoetherian X]
   smul_mul := transitionAction_assoc I F
   smul_one := transitionAction_one I F
 
-private lemma transitionGradedModule_affineAction {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionGradedModule_affineAction {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n m : ℕ)
     (U : X.affineOpens) (x) (a) :
     HEq (affineOpenTransitionSectionsEquiv I F U (n + m)
@@ -468,7 +468,7 @@ private lemma affine_limit_finite_generators {X : Scheme.{u}} [IsAffine X]
   exact finite_generators_transport (RingEquiv.refl Γ(X, ⊤)) J
     ((Scheme.IdealSheafData.ofIdealTop J).ideal ⟨⊤, isAffineOpen_top X⟩) (by simp) e h
 
-private lemma affineOpen_limit_finite_generators {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpen_limit_finite_generators {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (U : X.affineOpens) :
     ∃ G : Finset (sectionsLimit F U.val), ∀ n : ℕ,
       AddSubgroup.closure
@@ -613,7 +613,7 @@ public structure AssociatedGradedData {X : Scheme.{u}}
   /-- The module is of finite type. -/
   finiteType : IsFiniteTypeOnAffine module
 
-private lemma transitionGradedModule_finiteType {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionGradedModule_finiteType {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) :
     IsFiniteTypeOnAffine (transitionGradedModule I F) := by
   classical
@@ -668,7 +668,7 @@ private lemma transitionGradedModule_finiteType {X : Scheme.{u}} [IsNoetherian X
 ideals `ℐ`, the transition kernels of an object of `Coh(X, ℐ)` form a finite type, graded,
 quasi-coherent module over the associated graded algebra `⨁ ℐ ⁿ / ℐ ⁿ⁺¹`. -/
 @[stacks 087Z]
-public theorem finiteTypeAssociatedGradedData {X : Scheme.{u}} [IsNoetherian X]
+public theorem finiteTypeAssociatedGradedData {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) :
     Nonempty (AssociatedGradedData I F) :=
   ⟨{ algebra := conormalPushforward I

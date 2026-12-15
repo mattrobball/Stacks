@@ -48,15 +48,17 @@ identification of the two inverse images of `𝒪(1)`.
 * [Stacks Project, Tag 0DP5](https://stacks.math.columbia.edu/tag/0DP5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.QuotSituation.isInvertible_projectiveTwist
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace
 
@@ -68,7 +70,7 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBa
 
 /-- A property of morphisms of schemes stable under base change passes from the right side to the
 left side of a cartesian square of the site. -/
-theorem toScheme_map_of_isPullback {P : MorphismProperty Scheme.{u}}
+theorem toScheme_map_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P.IsStableUnderBaseChange) {Z Z' W W' : BigFppfOver B integerBase ℤS} {a : Z ⟶ Z'}
     {r : Z ⟶ W} {r' : Z' ⟶ W'} {w : W ⟶ W'} (sq : IsPullback a r r' w)
     (h : P ((𝒯).map r')) : P ((𝒯).map r) :=
@@ -85,7 +87,7 @@ theorem isRepresentedSeparatedFinitePresentation_baseChangeSubfunctor
     {U' W' W : BigFppfOver B integerBase ℤS} {q' : U' ⟶ W'}
     {hq' : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q').hom}
     {F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property}
-    {hF' : F'.IsQuasicoherentOnSite} (w : W ⟶ W')
+    {hF' : (SheafOfModules.IsQuasicoherentOnSite F')} (w : W ⟶ W')
     {Q : Subfunctor (schemeQuotSituation q' hq' F' hF').quotSitePresheaf}
     (hQ : (schemeQuotSituation q' hq' F' hF').IsRepresentedSeparatedFinitePresentation W' (𝟙 _)
       Q) :
@@ -110,10 +112,10 @@ theorem isRepresentedSeparatedFinitePresentation_baseChangeSubfunctor
       rfl
     · exact Category.comp_id _
   let e := sq''.isoIsPullback _ _ (D'.isPullback_baseChangeSubfunctor (schemeSpaceMap w) Q)
-  refine ⟨pullback r' w, pullback.snd r' w, e, ?_,
+  refine ⟨Limits.pullback r' w, pullback.snd r' w, e, ?_,
     toScheme_map_of_isPullback (P := @_root_.AlgebraicGeometry.IsSeparated) inferInstance sq hsep,
-    toScheme_map_of_isPullback (P := @LocallyOfFinitePresentation) inferInstance sq hlfp,
-    toScheme_map_of_isPullback (P := @QuasiCompact) inferInstance sq hqc⟩
+    toScheme_map_of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) inferInstance sq hlfp,
+    toScheme_map_of_isPullback (P := @AlgebraicGeometry.QuasiCompact) inferInstance sq hqc⟩
   have := IsPullback.isoIsPullback_hom_snd _ _ sq'' (D'.isPullback_baseChangeSubfunctor
     (schemeSpaceMap w) Q)
   refine this.trans ?_
@@ -162,11 +164,11 @@ theorem isRepresentedSeparatedFinitePresentation_of_isPullback
     {W U W' U' : BigFppfOver B integerBase ℤS} {n : ℕ}
     {q : U ⟶ W} (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     {F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property}
-    (hF : F.IsQuasicoherentOnSite) (i : U ⟶ projectiveSite B n W)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : U ⟶ projectiveSite B n W)
     {q' : U' ⟶ W'} (hq' : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q').hom)
     (hsep' : _root_.AlgebraicGeometry.IsSeparated ((𝒯).map q'))
     {F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property}
-    (hF' : F'.IsQuasicoherentOnSite) (i' : U' ⟶ projectiveSite B n W')
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (i' : U' ⟶ projectiveSite B n W')
     (w : W ⟶ W') (g : U ⟶ U') (hsq : IsPullback g q q' w)
     (hi : g ≫ i' = i ≫ projectiveSiteMap B n w)
     (e : F ≅ (modulePullback B integerBase ℤS (schemeSpaceMap g)).obj F') (P : ℤ → ℤ)
@@ -247,7 +249,7 @@ theorem isRepresentedSeparatedFinitePresentation_of_isPullback
   let eL := eL₁ ≪≫ eL₂ ≪≫ eL₃ ≪≫ eL₄ ≪≫ eL₅
   -- the module: `F ≅ ι_* F''`
   let G := (modulePushforward B integerBase ℤS ι.hom).obj D''.F
-  have hG : G.IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite G) :=
     isQuasicoherentOnSite_modulePushforward_of_isIso B integerBase ℤS ι.symm D''.F
       D''.quasicoherent
   have hgι : ι.inv ≫ D'.baseChangedSourceProjection ξ = schemeSpaceMap g := by
@@ -280,3 +282,4 @@ theorem isRepresentedSeparatedFinitePresentation_of_isPullback
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

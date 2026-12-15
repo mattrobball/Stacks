@@ -62,15 +62,17 @@ The two arrows of the sequence are the ones that file constructs,
   neighbourhood and the conormal sheaf `𝒞_{Z/X}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-! ### The second arrow of the sequence of Stacks 060F, as a composite -/
@@ -94,3 +96,4 @@ theorem thickeningConormalSecondMap_eq (hZ : IsUniversalFirstOrderThickening B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

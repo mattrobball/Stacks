@@ -60,6 +60,7 @@ lifting instance `CategoryTheory.Localization.Lifting.id`, which is why the comp
 involve only one comparison isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits Pretriangulated
@@ -67,6 +68,7 @@ open CategoryTheory Category Limits Pretriangulated
 universe w v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Degreewise
 
@@ -140,7 +142,7 @@ def mapDerivedCategoryTransFromId (β : 𝟭 C ⟶ F) :
 /-- The component of `CategoryTheory.Functor.mapDerivedCategoryTransToId` at the image of a
 cochain complex. -/
 theorem mapDerivedCategoryTransToId_app (α : F ⟶ 𝟭 C) (K : CochainComplex C ℤ) :
-    (F.mapDerivedCategoryTransToId α).app (DerivedCategory.Q.obj K) =
+    ((Functor.mapDerivedCategoryTransToId F α)).app (DerivedCategory.Q.obj K) =
       F.mapDerivedCategoryFactors.hom.app K ≫
         DerivedCategory.Q.map ((mapCochainComplexTransToId α).app K) := by
   rw [mapDerivedCategoryTransToId, Localization.liftNatTrans_app]
@@ -149,7 +151,7 @@ theorem mapDerivedCategoryTransToId_app (α : F ⟶ 𝟭 C) (K : CochainComplex 
 /-- The component of `CategoryTheory.Functor.mapDerivedCategoryTransFromId` at the image of a
 cochain complex. -/
 theorem mapDerivedCategoryTransFromId_app (β : 𝟭 C ⟶ F) (K : CochainComplex C ℤ) :
-    (F.mapDerivedCategoryTransFromId β).app (DerivedCategory.Q.obj K) =
+    ((Functor.mapDerivedCategoryTransFromId F β)).app (DerivedCategory.Q.obj K) =
       DerivedCategory.Q.map ((mapCochainComplexTransFromId β).app K) ≫
         F.mapDerivedCategoryFactors.inv.app K := by
   rw [mapDerivedCategoryTransFromId, Localization.liftNatTrans_app]
@@ -159,10 +161,10 @@ theorem mapDerivedCategoryTransFromId_app (β : 𝟭 C ⟶ F) (K : CochainComple
 derived category presented as the image of a cochain complex. -/
 theorem mapDerivedCategoryTransToId_app_of_iso (α : F ⟶ 𝟭 C) {K₀ : CochainComplex C ℤ}
     {K : DerivedCategory C} (e : DerivedCategory.Q.obj K₀ ≅ K) :
-    (F.mapDerivedCategoryTransToId α).app K =
+    ((Functor.mapDerivedCategoryTransToId F α)).app K =
       F.mapDerivedCategory.map e.inv ≫ F.mapDerivedCategoryFactors.hom.app K₀ ≫
         DerivedCategory.Q.map ((mapCochainComplexTransToId α).app K₀) ≫ e.hom := by
-  have hnat := (F.mapDerivedCategoryTransToId α).naturality e.hom
+  have hnat := ((Functor.mapDerivedCategoryTransToId F α)).naturality e.hom
   rw [mapDerivedCategoryTransToId_app] at hnat
   rw [← Functor.mapIso_inv, Iso.eq_inv_comp, Functor.mapIso_hom, hnat]
   simp
@@ -171,10 +173,10 @@ theorem mapDerivedCategoryTransToId_app_of_iso (α : F ⟶ 𝟭 C) {K₀ : Cocha
 derived category presented as the image of a cochain complex. -/
 theorem mapDerivedCategoryTransFromId_app_of_iso (β : 𝟭 C ⟶ F) {K₀ : CochainComplex C ℤ}
     {K : DerivedCategory C} (e : DerivedCategory.Q.obj K₀ ≅ K) :
-    (F.mapDerivedCategoryTransFromId β).app K =
+    ((Functor.mapDerivedCategoryTransFromId F β)).app K =
       e.inv ≫ DerivedCategory.Q.map ((mapCochainComplexTransFromId β).app K₀) ≫
         F.mapDerivedCategoryFactors.inv.app K₀ ≫ F.mapDerivedCategory.map e.hom := by
-  have hnat := (F.mapDerivedCategoryTransFromId β).naturality e.hom
+  have hnat := ((Functor.mapDerivedCategoryTransFromId F β)).naturality e.hom
   rw [mapDerivedCategoryTransFromId_app] at hnat
   rw [Iso.eq_inv_comp]
   simpa using hnat
@@ -195,6 +197,7 @@ theorem preservesEpimorphisms_of_epi_natTrans_app_from_id {C : Type u} [Category
 end CategoryTheory.Functor
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   (L R : C ⥤ C) [L.Additive] [R.Additive]
@@ -217,16 +220,16 @@ The connecting map is existential, as in the source: a distinguished triangle is
 by its first two arrows. -/
 theorem exists_distTriang_of_natTrans_shortExact (K : DerivedCategory C) :
     ∃ δ : R.mapDerivedCategory.obj K ⟶ (L.mapDerivedCategory.obj K)⟦(1 : ℤ)⟧,
-      Triangle.mk ((L.mapDerivedCategoryTransToId α).app K)
-        ((R.mapDerivedCategoryTransFromId β).app K) δ ∈ distTriang (DerivedCategory C) := by
+      Triangle.mk (((CategoryTheory.Functor.mapDerivedCategoryTransToId L α)).app K)
+        (((CategoryTheory.Functor.mapDerivedCategoryTransFromId R β)).app K) δ ∈ distTriang (DerivedCategory C) := by
   obtain ⟨K₀, ⟨e⟩⟩ : ∃ K₀ : CochainComplex C ℤ, Nonempty (DerivedCategory.Q.obj K₀ ≅ K) :=
-    ⟨_, ⟨Q.objObjPreimageIso K⟩⟩
-  have hzero : (Functor.mapCochainComplexTransToId α).app K₀ ≫
-      (Functor.mapCochainComplexTransFromId β).app K₀ = 0 := by
+    ⟨_, ⟨_root_.DerivedCategory.Q.objObjPreimageIso K⟩⟩
+  have hzero : (CategoryTheory.Functor.mapCochainComplexTransToId α).app K₀ ≫
+      (CategoryTheory.Functor.mapCochainComplexTransFromId β).app K₀ = 0 := by
     ext n
     simpa using hαβ (K₀.X n)
-  have hSexact : (ShortComplex.mk ((Functor.mapCochainComplexTransToId α).app K₀)
-      ((Functor.mapCochainComplexTransFromId β).app K₀) hzero).ShortExact := by
+  have hSexact : (ShortComplex.mk ((CategoryTheory.Functor.mapCochainComplexTransToId α).app K₀)
+      ((CategoryTheory.Functor.mapCochainComplexTransFromId β).app K₀) hzero).ShortExact := by
     refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦ ?_
     refine ShortComplex.shortExact_of_iso ?_ (hSES (K₀.X n))
     exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp)
@@ -236,19 +239,20 @@ theorem exists_distTriang_of_natTrans_shortExact (K : DerivedCategory C) :
   let εR : DerivedCategory.Q.obj ((R.mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀) ≅
       R.mapDerivedCategory.obj K :=
     (R.mapDerivedCategoryFactors.app K₀).symm ≪≫ R.mapDerivedCategory.mapIso e
-  refine ⟨εR.inv ≫ triangleOfSESδ hSexact ≫ (shiftFunctor (DerivedCategory C) (1 : ℤ)).map εL.hom,
-    isomorphic_distinguished _ (triangleOfSES_distinguished hSexact) _
+  refine ⟨εR.inv ≫ _root_.DerivedCategory.triangleOfSESδ hSexact ≫ (shiftFunctor (DerivedCategory C) (1 : ℤ)).map εL.hom,
+    isomorphic_distinguished _ (_root_.DerivedCategory.triangleOfSES_distinguished hSexact) _
       (Triangle.isoMk _ _ εL.symm e.symm εR.symm ?_ ?_ ?_)⟩
-  · dsimp [triangleOfSES, εL]
-    rw [Functor.mapDerivedCategoryTransToId_app_of_iso L α e]
+  · dsimp [_root_.DerivedCategory.triangleOfSES, εL]
+    rw [CategoryTheory.Functor.mapDerivedCategoryTransToId_app_of_iso L α e]
     simp
-  · dsimp [triangleOfSES, εR]
-    rw [Functor.mapDerivedCategoryTransFromId_app_of_iso R β e]
+  · dsimp [_root_.DerivedCategory.triangleOfSES, εR]
+    rw [CategoryTheory.Functor.mapDerivedCategoryTransFromId_app_of_iso R β e]
     simp
-  · dsimp [triangleOfSES]
+  · dsimp [_root_.DerivedCategory.triangleOfSES]
     simp only [assoc, ← Functor.map_comp, Iso.hom_inv_id]
     simp
 
 end DerivedCategory
 
 end
+end Stacks

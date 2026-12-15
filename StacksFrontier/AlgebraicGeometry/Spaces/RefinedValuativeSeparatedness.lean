@@ -57,13 +57,15 @@ big site, and the dotted arrows are `AlgebraicGeometry.Space.ValuativeSquare.Lif
 * [Stacks Project, Tag 0208](https://stacks.math.columbia.edu/tag/0208)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `Spec A ⟶ U` from the spectrum of a discrete valuation ring factors through a
 monomorphism `p : V ⟶ U` of schemes as soon as its composite with `Spec B ⟶ Spec A` does, for an
@@ -73,31 +75,32 @@ pulled back to `Spec A` is an isomorphism by flat descent. -/
 theorem exists_comp_eq_of_specMap_comp_eq {A B : Type u} [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsLocalRing B]
     (φ : A →+* B) (hφ : Function.Injective φ) [IsLocalHom φ]
-    {V U : Scheme.{u}} (p : V ⟶ U) [Mono p] (i : Spec (.of A) ⟶ U)
-    (l : Spec (.of B) ⟶ V) (hl : l ≫ p = Spec.map (CommRingCat.ofHom φ) ≫ i) :
-    ∃ m : Spec (.of A) ⟶ V, m ≫ p = i := by
+    {V U : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ U) [Mono p] (i : AlgebraicGeometry.Spec (.of A) ⟶ U)
+    (l : AlgebraicGeometry.Spec (.of B) ⟶ V) (hl : l ≫ p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ i) :
+    ∃ m : AlgebraicGeometry.Spec (.of A) ⟶ V, m ≫ p = i := by
   let _ : Algebra A B := φ.toAlgebra
   have : Module.IsTorsionFree A B := Module.isTorsionFree_iff_algebraMap_injective.2 hφ
   have hff : (CommRingCat.ofHom φ).hom.FaithfullyFlat := by
     change Module.FaithfullyFlat A B
     exact Module.FaithfullyFlat.of_flat_of_isLocalHom
-  obtain ⟨hflat, hsurj⟩ := (flat_and_surjective_SpecMap_iff (CommRingCat.ofHom φ)).2 hff
-  have hfst : IsIso (pullback.fst (Spec.map (CommRingCat.ofHom φ)) (pullback.snd p i)) := by
-    have : IsSplitEpi (pullback.fst (Spec.map (CommRingCat.ofHom φ)) (pullback.snd p i)) :=
-      ⟨⟨pullback.lift (𝟙 _) (pullback.lift l (Spec.map (CommRingCat.ofHom φ)) hl)
+  obtain ⟨hflat, hsurj⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom φ)).2 hff
+  have hfst : IsIso (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (pullback.snd p i)) := by
+    have : IsSplitEpi (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (pullback.snd p i)) :=
+      ⟨⟨pullback.lift (𝟙 _) (pullback.lift l (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) hl)
         (by rw [pullback.lift_snd, Category.id_comp]), pullback.lift_fst _ _ _⟩⟩
     exact isIso_of_mono_of_isSplitEpi _
   have hsnd : IsIso (pullback.snd p i) :=
     MorphismProperty.of_pullback_fst_of_descendsAlong (P := MorphismProperty.isomorphisms _)
-      (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ⟨⟨hsurj, hflat⟩, inferInstance⟩ hfst
+      (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) ⟨⟨hsurj, hflat⟩, inferInstance⟩ hfst
   exact ⟨inv (pullback.snd p i) ≫ pullback.fst p i, by
     rw [Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc]⟩
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -110,7 +113,7 @@ local instance (priority := high) hasPullback_presheaf_RefinedValuativeSeparated
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- The dotted arrows of the chart of the diagonal. Let `atlas` be a chart of `X ×_Y X`, let
 `s : W ⟶ C` be the base change of the relative diagonal of `f` along it, and let `τ : T ⟶ W` be
 a morphism of the site whose composite with `W ⟶ X` factors through `h : U ⟶ X`. If valuative
@@ -122,9 +125,9 @@ generic arrow factors through `h`, so the two agree. -/
 private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
     (hvaluative : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       ∀ g : yoneda.obj (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
         g ≫ h = q.generic → Subsingleton q.Lift)
-    {C W : BigFppfOver B S hS} (atlas : yoneda.obj C ⟶ pullback f f)
+    {C W : BigFppfOver B S hS} (atlas : yoneda.obj C ⟶ Limits.pullback f f)
     (c : yoneda.obj W ⟶ X) (s : W ⟶ C)
     (hdiagPB : IsPullback c (yoneda.map s) (pullback.diagonal f) atlas)
     {T : BigFppfOver B S hS} (τ : T ⟶ W) (a : yoneda.obj T ⟶ U)
@@ -133,21 +136,21 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
     (R : Subring (((BigFppfOver.toScheme B S hS).obj T).residueField x))
     [IsDiscreteValuationRing R]
     [IsFractionRing R (((BigFppfOver.toScheme B S hS).obj T).residueField x)]
-    (j : Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj C)
+    (j : AlgebraicGeometry.Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj C)
     (w : ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField x ≫
         (BigFppfOver.toScheme B S hS).map τ ≫ (BigFppfOver.toScheme B S hS).map s =
-      Spec.map (CommRingCat.ofHom R.subtype) ≫ j) :
-    ∃ l : Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj W,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom R.subtype) ≫ j) :
+    ∃ l : AlgebraicGeometry.Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj W,
       l ≫ (BigFppfOver.toScheme B S hS).map s = j := by
   classical
   have hKmem : B.Contains
-      (Spec (.of (((BigFppfOver.toScheme B S hS).obj T).residueField x : Type u))) :=
+      (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj T).residueField x : Type u))) :=
     B.residueField_spec_contains T.left.property x
-  have hAmem : B.Contains (Spec (.of (R : Type u))) :=
+  have hAmem : B.Contains (AlgebraicGeometry.Spec (.of (R : Type u))) :=
     Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R hKmem
   have hsubtype : R.subtype =
       algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x) := rfl
-  set baseA : Spec (.of (R : Type u)) ⟶ S := j ≫ B.inclusion.map C.hom with hbaseA
+  set baseA : AlgebraicGeometry.Spec (.of (R : Type u)) ⟶ S := j ≫ B.inclusion.map C.hom with hbaseA
   set iK := ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField x with hiKdef
   set uA : siteObject B S hS hAmem baseA ⟶ C :=
     Over.homMk (B.inclusion.preimage (X := B.obj hAmem) (Y := C.left) j) (by
@@ -161,13 +164,13 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
     rw [← B.inclusion.map_comp, ← B.inclusion.map_comp, ← Category.assoc, ← Over.comp_left,
       Over.w (τ ≫ s)]
   set uK₀ : siteObject B S hS hKmem
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x))) ≫ baseA) ⟶ T :=
     Over.homMk (B.inclusion.preimage (X := B.obj hKmem) (Y := T.left) iK) (by
       apply B.inclusion.map_injective
       rw [B.inclusion.map_comp, B.inclusion.map_preimage]
       change iK ≫ B.inclusion.map T.hom =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x))) ≫ baseA
       have w' := w
       rw [← hTbase, hiKdef]
@@ -175,10 +178,10 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
       rw [w', hbaseA, ← hsubtype, Category.assoc])
       with huK₀def
   set uFrac : siteObject B S hS hKmem
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x))) ≫ baseA) ⟶
       siteObject B S hS hAmem baseA :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x)))) :
       B.obj hKmem ⟶ B.obj hAmem) with huFracdef
   have huKs : (uK₀ ≫ τ) ≫ s = uFrac ≫ uA := by
@@ -188,14 +191,14 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
       B.inclusion.map_comp, B.inclusion.map_comp, huK₀def, huAdef, huFracdef]
     change B.inclusion.map (B.inclusion.preimage (X := B.obj hKmem) (Y := T.left) iK) ≫
         B.inclusion.map τ.left ≫ B.inclusion.map s.left =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (((BigFppfOver.toScheme B S hS).obj T).residueField x))) ≫
         B.inclusion.map (B.inclusion.preimage (X := B.obj hAmem) (Y := C.left) j)
     rw [B.inclusion.map_preimage, B.inclusion.map_preimage, ← hsubtype]
     exact w
   have hmap : yoneda.map (uK₀ ≫ τ) ≫ yoneda.map s = yoneda.map uFrac ≫ yoneda.map uA := by
     rw [← yoneda.map_comp, ← yoneda.map_comp, huKs]
-  have hcf : ∀ p : pullback f f ⟶ X, pullback.diagonal f ≫ p = 𝟙 X →
+  have hcf : ∀ p : Limits.pullback f f ⟶ X, pullback.diagonal f ≫ p = 𝟙 X →
       c = yoneda.map s ≫ atlas ≫ p := fun p hp => by
     rw [← Category.assoc, ← hdiagPB.w, Category.assoc, hp, Category.comp_id]
   set q : ValuativeSquare f :=
@@ -218,7 +221,7 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
   have : Subsingleton q.Lift :=
     hvaluative q (inferInstanceAs (IsDiscreteValuationRing (R : Type u)))
       (yoneda.map uK₀ ≫ a) ((Category.assoc _ _ _).trans hgen)
-  have hlift : ∀ p : pullback f f ⟶ X, pullback.diagonal f ≫ p = 𝟙 X →
+  have hlift : ∀ p : Limits.pullback f f ⟶ X, pullback.diagonal f ≫ p = 𝟙 X →
       p ≫ f = pullback.fst f f ≫ f → ∃ l : q.Lift, l.map = yoneda.map uA ≫ atlas ≫ p :=
     fun p hp hpf => ⟨
       { map := yoneda.map uA ≫ atlas ≫ p
@@ -246,7 +249,7 @@ private theorem exists_comp_eq_of_subsingleton_lift {f : X ⟶ Y} (h : U ⟶ X)
   change B.inclusion.map (B.inclusion.preimage (X := B.obj hAmem) (Y := C.left) j) = j
   rw [B.inclusion.map_preimage]
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- The existence half of condition (4) of Stacks 0208 for the chart `s : W ⟶ C` of the
 diagonal of `f`. A generic point `η` of `W` lies in an affine open `W₀`; the base change of the
 quasi-compact morphism `h` to `W₀` has a quasi-compact étale atlas `T`, and the induced morphism of
@@ -262,9 +265,9 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
     (hdense : @DenseRange _ (pointTopology B S hS X) _ (pointsMap B S hS U h))
     (hvaluative : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       ∀ g : yoneda.obj (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
         g ≫ h = q.generic → Subsingleton q.Lift)
-    {C W : BigFppfOver B S hS} (atlas : yoneda.obj C ⟶ pullback f f)
+    {C W : BigFppfOver B S hS} (atlas : yoneda.obj C ⟶ Limits.pullback f f)
     (c : yoneda.obj W ⟶ X) (s : W ⟶ C)
     (hdiagPB : IsPullback c (yoneda.map s) (pullback.diagonal f) atlas)
     (hcEtale : IsEtale B S hS c)
@@ -274,23 +277,23 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
     (A : Subring (((BigFppfOver.toScheme B S hS).obj W).residueField η))
     [IsDiscreteValuationRing A]
     [IsFractionRing A (((BigFppfOver.toScheme B S hS).obj W).residueField η)]
-    (i₂ : Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj C)
+    (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj C)
     (sq : CommSq (((BigFppfOver.toScheme B S hS).obj W).fromSpecResidueField η)
-      (Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map s) i₂) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map s) i₂) :
     Nonempty sq.LiftStruct := by
   classical
   let _ : TopologicalSpace (points B S hS X) := pointTopology B S hS X
   -- an affine open neighbourhood of `η`, as an object of the site
   obtain ⟨Wo, hWoaff, hηWo, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj W) (x := η)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj W) (x := η)
       (U := ⊤) trivial
-  have hWo : B.Contains (Wo : Scheme.{u}) :=
+  have hWo : B.Contains (Wo : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion Wo.ι W.left.property
   let oL : B.obj hWo ⟶ W.left := B.inclusion.preimage (X := B.obj hWo) (Y := W.left) Wo.ι
   let Wo' : BigFppfOver B S hS := Over.mk (oL ≫ W.hom)
   let o : Wo' ⟶ W := Over.homMk oL
   have ho : (BigFppfOver.toScheme B S hS).map o = Wo.ι := B.inclusion.map_preimage _
-  have hWoAff : IsAffine ((BigFppfOver.toScheme B S hS).obj Wo') := hWoaff
+  have hWoAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Wo') := hWoaff
   let g : yoneda.obj Wo' ⟶ X := yoneda.map o ≫ c
   have hoEt : IsEtale B S hS (yoneda.map o) :=
     (isEtale_iff_presheaf_of_yoneda B S hS _).2
@@ -300,7 +303,7 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
   -- a quasi-compact étale atlas of the base change of `h` to `W₀`
   obtain ⟨T, t, hTc, htSurj, htEt⟩ := hh.2 (yoneda.obj Wo') hWoAlg
     (isQuasiCompact_yoneda_of_compact B S hS Wo' inferInstance) g
-  have hPB : IsAlgebraicSpace B S hS (pullback g h) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback g h) :=
     isAlgebraicSpace_pullback B S hS g h hWoAlg hU hX
   have hsndEt : IsEtale B S hS (pullback.snd g h) :=
     isEtale_pullback_snd B S hS hU hX hWoAlg g h hgEt
@@ -313,12 +316,12 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
     rw [yoneda.map_comp, Category.assoc, hτ₀g]
   -- the morphism of schemes `T ⟶ W₀`
   set τ' := (BigFppfOver.toScheme B S hS).map τ₀
-  have hτ'LFT : LocallyOfFiniteType τ' :=
+  have hτ'LFT : AlgebraicGeometry.LocallyOfFiniteType τ' :=
     hh.1 T Wo' (t ≫ pullback.snd g h) g τ₀ ((isEtale_iff_presheaf_of_yoneda B S hS _).1 haEt)
       ((isEtale_iff_presheaf_of_yoneda B S hS _).1 hgEt) hτ₀g
-  have hτ'QC : QuasiCompact τ' :=
+  have hτ'QC : AlgebraicGeometry.QuasiCompact τ' :=
     have := hTc
-    quasiCompact_of_compactSpace τ'
+    AlgebraicGeometry.quasiCompact_of_compactSpace τ'
   have hτ'dense : DenseRange τ' := by
     let _ : TopologicalSpace (points B S hS (yoneda.obj Wo')) :=
       pointTopology B S hS (yoneda.obj Wo')
@@ -331,7 +334,7 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
     obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS (IsPullback.of_hasPullback g h) z y
       hy.symm
     obtain ⟨v, rfl⟩ :=
-      (surjective_iff_surjective_pointsMap B S hS (pullback g h) hPB T t).1 htSurj w
+      (surjective_iff_surjective_pointsMap B S hS (Limits.pullback g h) hPB T t).1 htSurj w
     refine ⟨pointsToScheme B S hS T v, ?_⟩
     rw [← hw, ← pointsMap_comp_apply, ← hτ₀, schemePointsHomeomorph_apply,
       pointsToScheme_pointsMap]
@@ -340,13 +343,13 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
       genericPoints ((BigFppfOver.toScheme B S hS).obj Wo') :=
     mem_genericPoints_source_of_isOpenImmersion Wo.ι hη
   obtain ⟨x, hx⟩ := (isDominant_iff_genericPoints_subset_range τ').1
-    ((isDominant_iff τ').2 hτ'dense) hηgen
+    ((AlgebraicGeometry.isDominant_iff τ').2 hτ'dense) hηgen
   have hτ'' : (BigFppfOver.toScheme B S hS).map (τ₀ ≫ o) = τ' ≫ Wo.ι := by
     rw [Functor.map_comp, ho]
   have hxη : (BigFppfOver.toScheme B S hS).map (τ₀ ≫ o) x = η := by
-    rw [hτ'', Scheme.Hom.comp_apply, hx]
+    rw [hτ'', AlgebraicGeometry.Scheme.Hom.comp_apply, hx]
     rfl
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (τ₀ ≫ o)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (τ₀ ≫ o)) := by
     rw [hτ'']
     infer_instance
   generalize hF : (BigFppfOver.toScheme B S hS).map (τ₀ ≫ o) = F at hxη this
@@ -357,7 +360,7 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
     (F.residueFieldMap x).hom.toAlgebra
   have _ : Algebra.EssFiniteType (((BigFppfOver.toScheme B S hS).obj W).residueField (F x))
       (((BigFppfOver.toScheme B S hS).obj T).residueField x) :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap (f := F) x)
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap (f := F) x)
   let _ : Algebra A (((BigFppfOver.toScheme B S hS).obj T).residueField x) :=
     ((algebraMap (((BigFppfOver.toScheme B S hS).obj W).residueField (F x))
       (((BigFppfOver.toScheme B S hS).obj T).residueField x)).comp
@@ -366,7 +369,7 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
       (((BigFppfOver.toScheme B S hS).obj T).residueField x) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   obtain ⟨Bs, hBdvr, hBfrac, hBloc⟩ :=
-    _root_.exists_isDiscreteValuationRing_isFractionRing_of_not_isField
+    exists_isDiscreteValuationRing_isFractionRing_of_not_isField
       (R := A) (((BigFppfOver.toScheme B S hS).obj W).residueField (F x))
       (L := ((BigFppfOver.toScheme B S hS).obj T).residueField x)
       (IsDiscreteValuationRing.not_isField A)
@@ -379,16 +382,16 @@ private theorem nonempty_liftStruct_of_denseRange (hX : IsAlgebraicSpace B S hS 
       CommRingCat.ofHom A.subtype ≫ F.residueFieldMap x :=
     CommRingCat.hom_ext <| RingHom.ext fun a ↦ (IsScalarTower.algebraMap_apply A Bs
       (((BigFppfOver.toScheme B S hS).obj T).residueField x) a).symm
-  have hspec := congrArg Spec.map hring
-  rw [Spec.map_comp, Spec.map_comp] at hspec
+  have hspec := congrArg AlgebraicGeometry.Spec.map hring
+  rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp] at hspec
   have w : ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField x ≫
       F ≫ (BigFppfOver.toScheme B S hS).map s =
-      Spec.map (CommRingCat.ofHom R.subtype) ≫ (Spec.map (CommRingCat.ofHom φ) ≫ i₂) := by
-    rw [← Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom R.subtype) ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ i₂) := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
       Category.assoc, sq.w, ← Category.assoc]
     exact (congrArg (· ≫ i₂) hspec).symm.trans (Category.assoc _ _ _)
   obtain ⟨l, hl⟩ := exists_comp_eq_of_subsingleton_lift h hvaluative atlas c s hdiagPB (τ₀ ≫ o)
-    (t ≫ pullback.snd g h) hτ x R (Spec.map (CommRingCat.ofHom φ) ≫ i₂) (by rwa [hF])
+    (t ≫ pullback.snd g h) hτ x R (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ i₂) (by rwa [hF])
   have hφinj : Function.Injective φ := fun a b hab ↦ Subtype.ext
     ((algebraMap (((BigFppfOver.toScheme B S hS).obj W).residueField (F x))
       (((BigFppfOver.toScheme B S hS).obj T).residueField x)).injective (congrArg Subtype.val hab))
@@ -415,17 +418,17 @@ immersion descends from the chart to the diagonal (Stacks 02L6, 02WZ). -/
 theorem isSeparated_of_denseRange_of_subsingleton_discreteLift
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hU : IsAlgebraicSpace B S hS U) (f : X ⟶ Y) (h : U ⟶ X)
-    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hlft : IsLocallyOfFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (hh : IsFiniteType B S hS h)
     (hdense : @DenseRange _ (pointTopology B S hS X) _ (pointsMap B S hS U h))
     (hvaluative : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       ∀ g : yoneda.obj (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U,
         g ≫ h = q.generic → Subsingleton q.Lift) :
     IsSeparated B S hS f := by
   classical
-  have hZ : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hZ : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX hX hY
   have hRep : yoneda.relativelyRepresentable (pullback.diagonal f) :=
     relativelyRepresentable_pullbackDiagonal B S hS f hX
@@ -448,7 +451,7 @@ theorem isSeparated_of_denseRange_of_subsingleton_discreteLift
     (presheaf_monomorphisms_pullbackDiagonal B S hS f hX).property atlas c s hdiagPB
   have hsQC : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s) :=
     (presheaf_quasiCompact_of_isQuasiCompact B S hS hRep hqs).property atlas c s hdiagPB
-  have hCnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj C) := hC
+  have hCnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj C) := hC
   have hcEtale : IsEtale B S hS c :=
     isEtale_of_isPullback_yoneda B S hS hdiagPB.flip
       ((isEtale_iff_presheaf_of_yoneda B S hS atlas).2 hatlasEtale)
@@ -463,9 +466,9 @@ theorem isSeparated_of_denseRange_of_subsingleton_discreteLift
   have hsCI : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map s) :=
     (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono _).2
       ⟨isProper_of_genericDiscreteValuativeCriterion _ hsCrit, hsMono⟩
-  have _ : (show MorphismProperty Scheme.{u} from
-      @AlgebraicGeometry.IsClosedImmersion).IsLocalAtTarget Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  have _ : (show MorphismProperty AlgebraicGeometry.Scheme.{u} from
+      @AlgebraicGeometry.IsClosedImmersion).IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (presheaf_inverseImage_iff_atlas_snd B S hS
     (@AlgebraicGeometry.IsClosedImmersion.{u}) (pullback.diagonal f) hRep C atlas
     hatlasSurj hatlasEtale).2 hsCI
@@ -473,3 +476,4 @@ theorem isSeparated_of_denseRange_of_subsingleton_discreteLift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

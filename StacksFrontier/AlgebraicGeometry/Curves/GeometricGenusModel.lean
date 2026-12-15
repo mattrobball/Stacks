@@ -69,15 +69,17 @@ of the normalization of `X_{k̄}` with a model, so it is not asserted.
   nonsingular projective model.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The genus `dim_K H¹(Y_K, 𝒪_{Y_K})` of a nonsingular projective model `M` of `(X_K)_red`, for a
 geometrically irreducible curve `X` over `k` and an extension field `K/k`.
@@ -92,15 +94,15 @@ model as in Tag 0BY4, with the model smooth over `K`, and is independent of both
 smooth model the two agree, by
 `AlgebraicGeometry.geometricGenusOfModel_eq_geometricGenusOfCurve`. Over a fixed `K` the value
 does not depend on the model, by `AlgebraicGeometry.NonsingularProjectiveModel.genus_eq`. -/
-def geometricGenusOfModel (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX]
+def geometricGenusOfModel (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX)) : ℕ :=
   genus M.structureMap
 
 /-- The geometric genus read off a model is the genus of that model. -/
-theorem geometricGenusOfModel_eq_genus (sX : X ⟶ Spec (.of k)) [IsCurve k sX]
-    [GeometricallyIrreducible sX] [IsCurve K (reducedBaseChangeStructureMap k K sX)]
+theorem geometricGenusOfModel_eq_genus (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX]
+    [AlgebraicGeometry.GeometricallyIrreducible sX] [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX)) :
     geometricGenusOfModel k K sX M = genus M.structureMap :=
@@ -109,3 +111,4 @@ theorem geometricGenusOfModel_eq_genus (sX : X ⟶ Spec (.of k)) [IsCurve k sX]
 end AlgebraicGeometry
 
 end
+end Stacks

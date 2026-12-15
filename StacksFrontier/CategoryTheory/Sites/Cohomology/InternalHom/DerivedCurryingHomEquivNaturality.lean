@@ -42,9 +42,10 @@ cohomology. The element `θ` is replaced at the start by its preimage under Stac
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -134,3 +135,4 @@ theorem derivedCurryHomEquiv_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

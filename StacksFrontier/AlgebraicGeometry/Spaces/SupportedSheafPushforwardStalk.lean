@@ -44,9 +44,10 @@ and of the integral universally injective `f'`, the trailing clause of Stacks 0A
 * [Stacks Project, Tag 0AEQ](https://stacks.math.columbia.edu/tag/0AEQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -61,8 +62,9 @@ private theorem isIso_app_of_isIso_hom {C : Type*} [Category* C] {D : Type*} [Ca
   infer_instance
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z W : AlgebraicSpaces B S hS}
 
@@ -160,3 +162,4 @@ theorem isIso_app_smallEtaleAbelianPushforwardStalkMap_of_support (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

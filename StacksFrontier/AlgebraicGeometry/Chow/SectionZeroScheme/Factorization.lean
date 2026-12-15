@@ -57,14 +57,14 @@ theorem id_eq_sum_frame {X : Scheme.{u}} {M : X.Modules} {r : ℕ}
 /-- Pulling back sections is natural in the module. -/
 theorem pullback_map_app_pullbackGlobalSections {X Y : Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules}
     (φ : M ⟶ N) (m : Γ(M, ⊤)) :
-    ((Scheme.Modules.pullback g).map φ).app ⊤ (pullbackGlobalSections g M m) =
-      pullbackGlobalSections g N (φ.app ⊤ m) :=
+    ((Scheme.Modules.pullback g).map φ).app ⊤ (AlgebraicGeometry.pullbackGlobalSections g M m) =
+      AlgebraicGeometry.pullbackGlobalSections g N (φ.app ⊤ m) :=
   (congrArg (fun z => ((Scheme.Modules.pullback g).map φ).app ⊤ z)
       (congrArg (fun ψ : Γ(M, ⊤) ⟶ Γ((Scheme.Modules.pullback g).obj M, ⊤) => ψ m)
-        (pullbackGlobalSections_eq_unit g M))).trans
+        (AlgebraicGeometry.pullbackGlobalSections_eq_unit g M))).trans
     ((pullbackGlobalSections_naturality g φ m).trans
       (congrArg (fun ψ : Γ(N, ⊤) ⟶ Γ((Scheme.Modules.pullback g).obj N, ⊤) =>
-          ψ (φ.app ⊤ m)) (pullbackGlobalSections_eq_unit g N)).symm)
+          ψ (φ.app ⊤ m)) (AlgebraicGeometry.pullbackGlobalSections_eq_unit g N)).symm)
 
 /-- Pulling back a composite acts on sections as the composite of the pullbacks. -/
 theorem pullback_map_comp_app_apply {X Y : Scheme.{u}} (g : Y ⟶ X) {M N P : X.Modules}
@@ -87,20 +87,20 @@ theorem pullbackGlobalSections_eq_zero_iff_frame {X Y : Scheme.{u}} (g : Y ⟶ X
     [(SheafOfModules.pushforward g.toRingCatSheafHom).IsRightAdjoint]
     [(TopologicalSpace.Opens.map g.base).Final]
     [IsIso (SheafOfModules.pullbackObjUnitToUnit g.toRingCatSheafHom)] :
-    pullbackGlobalSections g M m = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections g M m = 0 ↔
       ∀ i, g.app ⊤ ((e.hom ≫ freeProj i).app ⊤ m) = 0 := by
   have hunit : ∀ a : Γ(SheafOfModules.unit X.ringCatSheaf, ⊤),
-      pullbackGlobalSections g (SheafOfModules.unit X.ringCatSheaf) a = 0 ↔ g.app ⊤ a = 0 :=
+      AlgebraicGeometry.pullbackGlobalSections g (SheafOfModules.unit X.ringCatSheaf) a = 0 ↔ g.app ⊤ a = 0 :=
     fun a => pullbackGlobalSections_eq_zero_iff_frame_appTop g _ (Iso.refl _) a
   refine ⟨fun h i => ?_, fun h => ?_⟩
   · exact (hunit _).mp ((pullback_map_app_pullbackGlobalSections g _ m).symm.trans
       ((congrArg (fun z => ((Scheme.Modules.pullback g).map (e.hom ≫ freeProj i)).app ⊤ z) h).trans
         (map_zero _)))
   · have hi : ∀ i, ((Scheme.Modules.pullback g).map (e.hom ≫ freeProj i)).app ⊤
-        (pullbackGlobalSections g M m) = 0 := fun i =>
+        (AlgebraicGeometry.pullbackGlobalSections g M m) = 0 := fun i =>
       (pullback_map_app_pullbackGlobalSections g _ m).trans ((hunit _).mpr (h i))
-    have hid : pullbackGlobalSections g M m =
-        ((Scheme.Modules.pullback g).map (𝟙 M)).app ⊤ (pullbackGlobalSections g M m) := by
+    have hid : AlgebraicGeometry.pullbackGlobalSections g M m =
+        ((Scheme.Modules.pullback g).map (𝟙 M)).app ⊤ (AlgebraicGeometry.pullbackGlobalSections g M m) := by
       rw [CategoryTheory.Functor.map_id]
       rfl
     rw [hid, id_eq_sum_frame e, Functor.map_sum, sum_app_apply]
@@ -115,7 +115,7 @@ theorem pullbackGlobalSections_local_frame_iff {X Y : Scheme.{u}} (f : Y ⟶ X) 
     (e : F.restrict U.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) :
     ((Scheme.Modules.pullback f).obj F).presheaf.map
         (homOfLE (show (f ⁻¹ᵁ U).ι ''ᵁ ⊤ ≤ ⊤ from le_top)).op
-        (pullbackGlobalSections f F s) = 0 ↔
+        (AlgebraicGeometry.pullbackGlobalSections f F s) = 0 ↔
       ∀ i, f.app (U.ι ''ᵁ ⊤) (frameCoord F U e i (F.presheaf.map (homOfLE le_top).op s)) = 0 := by
   let g := f ∣_ U
   have hcomp : g ≫ U.ι = (f ⁻¹ᵁ U).ι ≫ f := morphismRestrict_ι f U
@@ -149,7 +149,7 @@ theorem pullbackGlobalSections_local_ideal_iff {X Y : Scheme.{u}} (f : Y ⟶ X) 
     (e : F.restrict U.val.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) :
     ((Scheme.Modules.pullback f).obj F).presheaf.map
         (homOfLE (show f ⁻¹ᵁ U.val ≤ ⊤ from le_top)).op
-        (pullbackGlobalSections f F s) = 0 ↔
+        (AlgebraicGeometry.pullbackGlobalSections f F s) = 0 ↔
       (zeroSchemeOfSection X F s).ideal U ≤ RingHom.ker (f.app U.val).hom := by
   let W : X.affineOpens := ⟨U.val.ι ''ᵁ ⊤, isAffineOpen_image_top U.property⟩
   have hW : W = U := Subtype.ext (by simp [W])
@@ -160,7 +160,7 @@ theorem pullbackGlobalSections_local_ideal_iff {X Y : Scheme.{u}} (f : Y ⟶ X) 
     simp only [SetLike.mem_coe, RingHom.mem_ker]
   rw [← hspan, hW] at h
   exact (restriction_eq_zero_congr ((Scheme.Modules.pullback f).obj F)
-    (Scheme.Opens.ι_image_top (f ⁻¹ᵁ U.val)).symm (pullbackGlobalSections f F s)).trans h
+    (Scheme.Opens.ι_image_top (f ⁻¹ᵁ U.val)).symm (AlgebraicGeometry.pullbackGlobalSections f F s)).trans h
 
 /-- **The universal property of the zero scheme, [Stacks, Tag 02OR] for a module of any rank.**
 A global section `s` of a finite locally free module `ℰ` on `X` vanishes after pullback along
@@ -168,13 +168,13 @@ A global section `s` of a finite locally free module `ℰ` on `X` vanishes after
 theorem pullbackGlobalSections_eq_zero_iff_factorsThrough {X : Scheme.{u}} (F : X.Modules)
     (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
     (s : Γ(F, ⊤)) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    pullbackGlobalSections f F s = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections f F s = 0 ↔
       ∃ g : Y ⟶ (zeroSchemeOfSection X F s).subscheme,
         g ≫ (zeroSchemeOfSection X F s).subschemeι = f := by
   classical
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F r
-  rw [_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker]
+  rw [AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker]
   refine ⟨fun hs => ?_, fun hI => ?_⟩
   · apply ideal_le_ker_of_locally f (zeroSchemeOfSection X F s)
     intro W x hx
@@ -197,7 +197,7 @@ theorem pullbackGlobalSections_eq_zero_iff_factorsThrough {X : Scheme.{u}} (F : 
 /-- The section `s` vanishes on its zero scheme. -/
 theorem pullbackGlobalSections_subschemeι_eq_zero {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (s : Γ(F, ⊤)) :
-    pullbackGlobalSections (zeroSchemeOfSection X F s).subschemeι F s = 0 :=
+    AlgebraicGeometry.pullbackGlobalSections (zeroSchemeOfSection X F s).subschemeι F s = 0 :=
   (pullbackGlobalSections_eq_zero_iff_factorsThrough F r s
     (zeroSchemeOfSection X F s).subschemeι).2 ⟨𝟙 _, by simp⟩
 
@@ -205,28 +205,28 @@ theorem pullbackGlobalSections_subschemeι_eq_zero {X : Scheme.{u}} (F : X.Modul
 is the scheme-theoretic inverse image of the zero scheme: `Z(f^* s) = f⁻¹(Z(s))`. -/
 theorem zeroSchemeOfSection_pullback {X X' : Scheme.{u}} (f : X' ⟶ X) (F : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (s : Γ(F, ⊤)) :
-    zeroSchemeOfSection X' ((Scheme.Modules.pullback f).obj F) (pullbackGlobalSections f F s) =
+    zeroSchemeOfSection X' ((Scheme.Modules.pullback f).obj F) (AlgebraicGeometry.pullbackGlobalSections f F s) =
       (zeroSchemeOfSection X F s).comap f := by
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback f F r
   let D' := zeroSchemeOfSection X' ((Scheme.Modules.pullback f).obj F)
-    (pullbackGlobalSections f F s)
+    (AlgebraicGeometry.pullbackGlobalSections f F s)
   let D := zeroSchemeOfSection X F s
   let i' := D'.subschemeι
   let i := D.subschemeι
   have hiff {T : Scheme.{u}} (t : T ⟶ X') :
-      pullbackGlobalSections t ((Scheme.Modules.pullback f).obj F) (pullbackGlobalSections f F s) =
-        0 ↔ pullbackGlobalSections (t ≫ f) F s = 0 := by
+      AlgebraicGeometry.pullbackGlobalSections t ((Scheme.Modules.pullback f).obj F) (AlgebraicGeometry.pullbackGlobalSections f F s) =
+        0 ↔ AlgebraicGeometry.pullbackGlobalSections (t ≫ f) F s = 0 := by
     rw [← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp t f F s]
-    exact (map_eq_zero_iff _ (pullbackGlobalSections_injective_pullbackComp t f F)).symm
+    exact (map_eq_zero_iff _ (AlgebraicGeometry.pullbackGlobalSections_injective_pullbackComp t f F)).symm
   obtain ⟨g, hg⟩ :=
     (pullbackGlobalSections_eq_zero_iff_factorsThrough F r s (i' ≫ f)).mp ((hiff i').mp
-      (pullbackGlobalSections_subschemeι_eq_zero _ r (pullbackGlobalSections f F s)))
+      (pullbackGlobalSections_subschemeι_eq_zero _ r (AlgebraicGeometry.pullbackGlobalSections f F s)))
   have hpb : IsPullback i' g f i := by
     refine IsPullback.of_isLimit (c := PullbackCone.mk i' g hg.symm) ?_
     choose lift lift_fst using fun c : PullbackCone f i =>
       show ∃ l : c.pt ⟶ D'.subscheme, l ≫ i' = c.fst from
         (pullbackGlobalSections_eq_zero_iff_factorsThrough ((Scheme.Modules.pullback f).obj F) r
-          (pullbackGlobalSections f F s) c.fst).mp <| (hiff c.fst).mpr <| by
+          (AlgebraicGeometry.pullbackGlobalSections f F s) c.fst).mp <| (hiff c.fst).mpr <| by
           rw [c.condition,
             ← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp c.snd i F s,
             pullbackGlobalSections_subschemeι_eq_zero F r s]

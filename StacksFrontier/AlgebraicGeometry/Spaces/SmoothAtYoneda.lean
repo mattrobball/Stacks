@@ -28,21 +28,23 @@ which for a morphism locally of finite presentation is membership of the smooth 
 * [Stacks Project, Tag 04NC](https://stacks.math.columbia.edu/tag/04NC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism of the site whose underlying morphism of schemes is locally of finite
 presentation, the induced morphism of algebraic spaces is smooth at a point exactly when the
 morphism of schemes is smooth at the corresponding scheme point. -/
 theorem isSmoothAt_yoneda_map_iff {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
     (x : points B S hS (yoneda.obj U)) :
     IsSmoothAt B S hS (yoneda.map g) x ↔
       pointsToScheme B S hS U x ∈ ((BigFppfOver.toScheme B S hS).map g).smoothLocus := by
@@ -58,3 +60,4 @@ theorem isSmoothAt_yoneda_map_iff {U V : BigFppfOver B S hS} (g : U ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

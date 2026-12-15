@@ -101,7 +101,7 @@ theorem chowPushforwardOfIso_cap_comp_structureFlatPullbackClass
           (𝟙 C.S) m (fundamentalChowClass C (𝟙 C.S ≫ 𝟙 C.S) m)) ≍
       chowCohomologyCapFundamentalClass C (gysinSystemOfInvertible C) sX n p c := by
   subst hn
-  set h : (pullback sX (𝟙 C.S) : Scheme.{u}) ⟶ X := pullback.fst sX (𝟙 C.S) with hh
+  set h : (Limits.pullback sX (𝟙 C.S) : Scheme.{u}) ⟶ X := pullback.fst sX (𝟙 C.S) with hh
   set k : ℤ := m - -(e : ℤ) with hk
   -- `g^* ∩ [S]_m = [X ×_S S]_k`
   have hstar :

@@ -63,6 +63,7 @@ moves the covering sieve of `Z` to one of its composite chart.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -74,13 +75,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The composite charts of a jointly surjective étale family cover -/
 
@@ -134,7 +136,7 @@ theorem SmallEtale.mem_topology_of_forall_postcomp {X : AlgebraicSpaces B S hS} 
   obtain ⟨V, h, hh, z', hz'⟩ :=
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS _ _).1 (hR i Z g) z
   refine ⟨V, h ≫ g, hh, z', ?_⟩
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hz', hz]
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz', hz]
   rfl
 
 /-- **The two morphisms of an elementary distinguished square are jointly surjective on
@@ -332,3 +334,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

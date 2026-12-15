@@ -79,13 +79,13 @@ public theorem isNeighbourhoodSectionsComplete_of_isInfinitesimalSectionsComplet
     IsNeighbourhoodSectionsComplete i F := by
   have htop : Set.range i.base ⊆ ((⊤ : X.Opens) : Set X) := fun _ _ => trivial
   have hglob : ∀ (n : ℕ) (t : Γ(F, ⊤)), neighbourhoodSections i F htop n t =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t := fun _ _ => rfl
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t := fun _ _ => rfl
   have hcompat : ∀ (t : Γ(F, ⊤)) (n m : ℕ) (h : n ≤ m),
-      pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h)
-        (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i m) F t) =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t := by
+      AlgebraicGeometry.pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h)
+        (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i m) F t) =
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t := by
     intro t n m h
-    exact pullbackSectionsAt_trans F (nthInfinitesimalNeighbourhoodTransition i h)
+    exact AlgebraicGeometry.pullbackSectionsAt_trans F (nthInfinitesimalNeighbourhoodTransition i h)
       (Opens.map_top _) (Opens.map_top _) t
   refine ⟨fun s hs => ?_, fun V W hV hW t u htu => ?_⟩
   · obtain ⟨t, ht, -⟩ := hinf s hs
@@ -94,11 +94,11 @@ public theorem isNeighbourhoodSectionsComplete_of_isInfinitesimalSectionsComplet
     obtain ⟨u', rfl⟩ := (hres W hW).2 u
     have hres' : ∀ {V : X.Opens} (hV : Set.range i.base ⊆ V) (n : ℕ) (x : Γ(F, ⊤)),
         neighbourhoodSections i F hV n (F.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op x) =
-          pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F x := fun hV n x =>
-      pullbackSectionsAt_restrict _ F le_top (Opens.map_top _) _ x
+          AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F x := fun hV n x =>
+      AlgebraicGeometry.pullbackSectionsAt_restrict _ F le_top (Opens.map_top _) _ x
     have heq : t' = u' := by
       obtain ⟨t₀, -, huniq⟩ := hinf
-        (fun n => pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t')
+        (fun n => AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t')
         (hcompat t')
       exact (huniq t' fun _ => rfl).trans (huniq u' fun n => ((hres' hW n u').symm.trans
         (htu n).symm).trans (hres' hV n t')).symm
@@ -195,7 +195,7 @@ public theorem isInfinitesimalSectionsComplete_of_isIso_comparison (F : X.Module
       (φ (k + 1)).hom.app ⊤ ((infinitesimalQuotientπ i F k).app ⊤ x) := fun k x =>
     hcomp (hφ (k + 1)) x
   have hB : ∀ x : Γ(F, ⊤), (∀ n : ℕ,
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F x = s n) ↔
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F x = s n) ↔
       ∀ n : ℕ, ((IdealTower.cone J hK F).π.app (op (n + 1))).app ⊤ x = ψ n (s n) := by
     intro x
     refine forall_congr' fun n => ?_

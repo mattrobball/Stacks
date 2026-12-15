@@ -83,8 +83,8 @@ are proved below.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -136,7 +136,7 @@ theorem isZero_derivedRestrict_of_derivedSupported {X : Scheme.{u}} (T : Set X) 
   have hpre := @Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestriction _ X.ringCatSheaf U T
     (Scheme.Modules.restrictFunctor U.ι)
     (Stacks.Duality.OpenImmersion.jStar_eq_restrictFunctor X U).symm
-    (Scheme.Modules.restrictFunctor_additive U.ι) hL hC _
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor_additive U.ι) hL hC _
     (cohomologySupportedOn_of_derivedSupported X.ringCatSheaf T E hE)
   exact Stacks.DerivedQCoh.isZero_of_cohomologySupportedOn_empty _ _
     fun i y _ => hpre i y fun h => hU y.property h
@@ -173,11 +173,11 @@ theorem derivedSupported_koszulObject {A : Type u} [CommRing A] {r : ℕ} (f : F
     (hfT : (openComplement f : Set (Spec (CommRingCat.of A))) = Tᶜ) :
     Stacks.Duality.derivedSupported (Spec (CommRingCat.of A)).ringCatSheaf T
       (koszulObject f) := by
-  have := RingedSpace.restrictModules_additive.{u, u} (Spec (CommRingCat.of A)).toRingedSpace
+  have := AlgebraicGeometry.RingedSpace.restrictModules_additive.{u, u} (Spec (CommRingCat.of A)).toRingedSpace
     (openComplement (A := A) f)
-  have := RingedSpace.restrictModules_preservesFiniteLimits.{u, u}
+  have := AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits.{u, u}
     (Spec (CommRingCat.of A)).toRingedSpace (openComplement (A := A) f)
-  have := RingedSpace.restrictModules_preservesFiniteColimits.{u}
+  have := AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits.{u}
     (Spec (CommRingCat.of A)).toRingedSpace (openComplement (A := A) f)
   have hz := (Stacks.Koszul.OpenComplement.isZero_derivedRestrict_koszulObject f).of_iso
     ((Stacks.DerivedQCoh.AnyModel.derivedJStarIsoRestrictFunctor
@@ -241,10 +241,10 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported_spec {A : Type u}
     (T : Set (Spec (CommRingCat.of A))) (hT : IsClosed T) (hTc : IsCompact Tᶜ) :
     ∃ G : Stacks.Duality.QuasiCoherentSupportedDerivedCategory (Spec (CommRingCat.of A)) T,
       IsPerfect (X := (Spec (CommRingCat.of A)).toRingedSpace) G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   obtain ⟨G, hGmem, hGperf, hGdet⟩ := exists_isPerfect_generator_supported_spec T hT hTc
   refine ⟨⟨G, hGmem⟩, hGperf, ?_⟩
-  refine (@ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
+  refine (@CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _ _ _
     (Stacks.Duality.quasiCoherentSupported (Spec (CommRingCat.of A)) T)
     (Stacks.Duality.Supported.quasiCoherentSupported_isTriangulated
       (Spec (CommRingCat.of A)) T).toIsStableUnderShift ⟨G, hGmem⟩).2 ?_

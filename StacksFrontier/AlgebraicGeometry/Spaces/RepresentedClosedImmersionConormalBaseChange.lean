@@ -41,32 +41,34 @@ and the compatibility of the identification of sections of a direct image with c
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The unit of the comparison of left adjoints: the composite of two units, read through an
 isomorphism of right adjoints and the comparison `c` of left adjoints, is the third unit. -/
 theorem unit_comp_unit_comp_map_eq_unit {C₀ C₁ C₂ : Type*} [Category C₀] [Category C₁]
     [Category C₂] {L₁ : C₀ ⥤ C₁} {L₂ : C₁ ⥤ C₂} {L₃ : C₀ ⥤ C₂} {R₁ : C₁ ⥤ C₀} {R₂ : C₂ ⥤ C₁}
     {R₃ : C₂ ⥤ C₀} (a₁ : L₁ ⊣ R₁) (a₂ : L₂ ⊣ R₂) (a₃ : L₃ ⊣ R₃) (e : R₂ ⋙ R₁ ≅ R₃)
-    (c : L₁ ⋙ L₂ ≅ L₃) (hc : c = leftAdjointUniq ((a₁.comp a₂).ofNatIsoRight e) a₃) (M : C₀) :
+    (c : L₁ ⋙ L₂ ≅ L₃) (hc : c = Adjunction.leftAdjointUniq ((a₁.comp a₂).ofNatIsoRight e) a₃) (M : C₀) :
     (a₁.unit.app M ≫ R₁.map (a₂.unit.app (L₁.obj M)) ≫ e.hom.app _) ≫ R₃.map (c.hom.app M) =
       a₃.unit.app M := by
   subst hc
-  rw [← unit_leftAdjointUniq_hom_app ((a₁.comp a₂).ofNatIsoRight e) a₃ M]
-  simp [ofNatIsoRight, comp_unit_app]
+  rw [← Adjunction.unit_leftAdjointUniq_hom_app ((a₁.comp a₂).ofNatIsoRight e) a₃ M]
+  simp [Adjunction.ofNatIsoRight, Adjunction.comp_unit_app]
 
 /-- `CategoryTheory.Adjunction.unit_comp_unit_comp_map_eq_unit`, with the comparison of left
 adjoints moved inside the isomorphism of right adjoints. -/
 theorem unit_comp_map_unit_comp_map_eq_unit {C₀ C₁ C₂ : Type*} [Category C₀] [Category C₁]
     [Category C₂] {L₁ : C₀ ⥤ C₁} {L₂ : C₁ ⥤ C₂} {L₃ : C₀ ⥤ C₂} {R₁ : C₁ ⥤ C₀} {R₂ : C₂ ⥤ C₁}
     {R₃ : C₂ ⥤ C₀} (a₁ : L₁ ⊣ R₁) (a₂ : L₂ ⊣ R₂) (a₃ : L₃ ⊣ R₃) (e : R₂ ⋙ R₁ ≅ R₃)
-    (c : L₁ ⋙ L₂ ≅ L₃) (hc : c = leftAdjointUniq ((a₁.comp a₂).ofNatIsoRight e) a₃) (M : C₀) :
+    (c : L₁ ⋙ L₂ ≅ L₃) (hc : c = Adjunction.leftAdjointUniq ((a₁.comp a₂).ofNatIsoRight e) a₃) (M : C₀) :
     a₁.unit.app M ≫ R₁.map (a₂.unit.app (L₁.obj M) ≫ R₂.map (c.hom.app M)) ≫
         e.hom.app (L₃.obj M) = a₃.unit.app M := by
   have h := unit_comp_unit_comp_map_eq_unit a₁ a₂ a₃ e c hc M
@@ -77,7 +79,7 @@ theorem unit_comp_map_unit_comp_map_eq_unit {C₀ C₁ C₂ : Type*} [Category C
 
 end CategoryTheory.Adjunction
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- `AlgebraicGeometry.Scheme.Modules.eq_pullbackComp_inv_comp_of_sections`, with the second
 morphism a composite whose last factor is read on sections directly. -/
 theorem AlgebraicGeometry.Scheme.Modules.eq_pullbackComp_inv_comp_comp_of_sections
@@ -98,8 +100,9 @@ theorem AlgebraicGeometry.Scheme.Modules.eq_pullbackComp_inv_comp_comp_of_sectio
   exact h O x
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The unit of the étale module adjunction of a composite is the composite of the units, read
 through the composition comparison of Stacks 03LU. -/
@@ -112,7 +115,7 @@ theorem etaleModuleAdjunction_unit_comp_modulePullbackCompIso {P' P X : Algebrai
               ((modulePullbackCompIso B S hS φ f).hom.app M)) ≫
         (pushforwardModulesCompAt B S hS φ f).hom.app ((modulePullback B S hS (φ ≫ f)).obj M) =
     (etaleModuleAdjunction (φ ≫ f)).unit.app M :=
-  Adjunction.unit_comp_map_unit_comp_map_eq_unit _ _ _ _ _
+  CategoryTheory.Adjunction.unit_comp_map_unit_comp_map_eq_unit _ _ _ _ _
     (modulePullbackCompIso_eq_leftAdjointUniq_etale φ f) M
 
 /-- `AlgebraicGeometry.Space.etaleModuleAdjunction_unit_comp_modulePullbackCompIso` on sections. -/
@@ -134,7 +137,7 @@ open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 /-- The transpose of the base-change map of the Zariski reading. -/
 theorem homEquiv_zariskiReadingPullbackHom_app {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ)).homEquiv
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ)).homEquiv
         _ _ ((zariskiReadingPullbackHom τ).app N) =
       (zariskiReadingFunctor T).map
           ((etaleModuleAdjunction (representedSpaceMap B S hS τ)).unit.app N) ≫
@@ -147,7 +150,7 @@ theorem homEquiv_zariskiReadingPullbackHom_app_val_app {T T' : BigFppfOver B S h
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
     (O : (chartScheme (idEtaleChart B S hS T)).Opens)
     (x : ((zariskiReadingFunctor T).obj N).val.obj (op O)) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ)).homEquiv
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ)).homEquiv
         _ _ ((zariskiReadingPullbackHom τ).app N)).val.app (op O) x =
       directImageSelfOpensModuleSection τ O
         ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj N)
@@ -155,7 +158,7 @@ theorem homEquiv_zariskiReadingPullbackHom_app_val_app {T T' : BigFppfOver B S h
           ((etaleModuleAdjunction (representedSpaceMap B S hS τ)).unit.app N)).val.app
             (op O) x) := by
   have h := congrArg (fun k => k.val.app (op O) x) (homEquiv_zariskiReadingPullbackHom_app τ N)
-  refine h.trans ((SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_)
+  refine h.trans ((Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_)
   exact zariskiDirectImageModuleHom_val_app_apply τ _ (op O) _
 
 /-- The identification of sections over a Zariski open of a direct image is natural in the
@@ -165,11 +168,11 @@ theorem directImageSelfOpensSection_pushforwardModules_map {T T' : BigFppfOver B
     {M M' : SheafOfModules.{u} (testRing T')} (g : M ⟶ M')
     (v : ((testToposHom τ).pushforwardModules.obj M).val.obj
       (op ((selfOpensFunctor B S hS T).obj O))) :
-    directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M')
+    directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M')
         (((testToposHom τ).pushforwardModules.map g).val.app _ v) =
-      g.val.app _ (directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M)
+      g.val.app _ (directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M)
         v) :=
-  directImageSelfOpensSection_map τ O ((Sheaf.moduleSheafFunctor (testRing T')).map g) v
+  directImageSelfOpensSection_map τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map g) v
 
 /-- The comparison of direct images of a composite of test objects, followed by the
 identification of sections over a Zariski open, is the identification along the two factors. -/
@@ -179,15 +182,15 @@ theorem directImageSelfOpensSection_pushforwardModulesCompAt {Z' Z T : BigFppfOv
     (v : ((testToposHom y).pushforwardModules.obj
       ((testToposHom x).pushforwardModules.obj M)).val.obj
       (op ((selfOpensFunctor B S hS T).obj O))) :
-    directImageSelfOpensSection (x ≫ y) O ((Sheaf.moduleSheafFunctor (testRing Z')).obj M)
+    directImageSelfOpensSection (x ≫ y) O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z')).obj M)
         (((pushforwardModulesCompAt B S hS (representedSpaceMap B S hS x)
           (representedSpaceMap B S hS y)).hom.app M).val.app _ v) =
       directImageSelfOpensSection x (preimageOpens y O)
-        ((Sheaf.moduleSheafFunctor (testRing Z')).obj M)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z')).obj M)
         (directImageSelfOpensSection y O
           ((testToposHom x).toToposHom.pushforward.obj
-            ((Sheaf.moduleSheafFunctor (testRing Z')).obj M)) v) :=
-  (congrArg (directImageSelfOpensSection (x ≫ y) O ((Sheaf.moduleSheafFunctor (testRing Z')).obj M))
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z')).obj M)) v) :=
+  (congrArg (directImageSelfOpensSection (x ≫ y) O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z')).obj M))
     (pushforwardModulesCompAt_hom_app_val_app _ _ M _ v)).trans
     (directImageSelfOpensSection_comp y x O _ v)
 
@@ -199,7 +202,7 @@ theorem directImageSelfOpensModuleSection_eq {T T' : BigFppfOver B S hS} (τ : T
     (v : ((testToposHom τ).pushforwardModules.obj M).val.obj
       (op ((selfOpensFunctor B S hS T).obj O))) :
     directImageSelfOpensModuleSection τ O M v =
-      directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M) v :=
+      directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M) v :=
   rfl
 
 /-- The Zariski reading of a morphism, on sections over a Zariski open. -/
@@ -224,9 +227,9 @@ theorem zariskiReading_map_directImageSelfOpensModuleSection_two {Z' Z T : BigFp
           (((zariskiReadingFunctor Z).map η).val.app (op (preimageOpens y O))
             (directImageSelfOpensModuleSection y O L'' v))) =
       m.val.app _ (directImageSelfOpensSection x (preimageOpens y O)
-        ((Sheaf.moduleSheafFunctor (testRing Z')).obj L')
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z')).obj L')
         (η.val.app _ (directImageSelfOpensSection y O
-          ((Sheaf.moduleSheafFunctor (testRing Z)).obj L'') v))) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing Z)).obj L'') v))) :=
   rfl
 
 /-- The identification of sections of a direct image, after a composite whose last factor is
@@ -236,9 +239,9 @@ theorem directImageSelfOpensSection_comp_pushforwardModules_map {T T' : BigFppfO
     {P : SheafOfModules.{u} (testRing T)} {M M' : SheafOfModules.{u} (testRing T')}
     (g : P ⟶ (testToposHom τ).pushforwardModules.obj M) (m : M ⟶ M')
     (v : P.val.obj (op ((selfOpensFunctor B S hS T).obj O))) :
-    directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M')
+    directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M')
         ((g ≫ (testToposHom τ).pushforwardModules.map m).val.app _ v) =
-      m.val.app _ (directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M)
+      m.val.app _ (directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M)
         (g.val.app _ v)) :=
   directImageSelfOpensSection_pushforwardModules_map τ O m (g.val.app _ v)
 
@@ -263,7 +266,7 @@ theorem pointComparison_app_congr {T T' : BigFppfOver B S hS} {τ₁ τ₂ : T' 
     (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (h₁ : yoneda.map τ₁ ≫ f = f')
     (h₂ : yoneda.map τ₂ ≫ f = f') :
     (pointComparison A τ₁ f f' h₁).app n =
-      (Scheme.Modules.pullbackCongr (congrArg (BigFppfOver.toScheme B S hS).map hτ)).hom.app _ ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (congrArg (BigFppfOver.toScheme B S hS).map hτ)).hom.app _ ≫
         (pointComparison A τ₂ f f' h₂).app n := by
   subst hτ
   exact (Category.id_comp _).symm
@@ -273,3 +276,4 @@ end PointComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

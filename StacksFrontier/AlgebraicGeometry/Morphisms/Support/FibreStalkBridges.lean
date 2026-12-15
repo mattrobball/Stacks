@@ -250,11 +250,11 @@ This is the shape in which `Stacks.ValuationRingFibre.maximalIdeal_mem_associate
 states its conclusion — associated primes of `N/𝔪_A N` over `B`, not over `B/𝔪_A B` — so this
 lemma is what converts that conclusion into the condition on the fibre. -/
 theorem mem_associatedPrimes_maximalIdeal_toFibreStalk_iff (x : X)
-    {M : Type*} [AddCommGroup M] [Module (X.presheaf.stalk x) M] [Module (f.fibreStalk x) M]
-    (hsmul : ∀ (b : X.presheaf.stalk x) (m : M), b • m = (f.toFibreStalk x).hom b • m) :
+    {M : Type*} [AddCommGroup M] [Module (X.presheaf.stalk x) M] [Module ((AlgebraicGeometry.Scheme.Hom.fibreStalk f x)) M]
+    (hsmul : ∀ (b : X.presheaf.stalk x) (m : M), b • m = ((AlgebraicGeometry.Scheme.Hom.toFibreStalk f x)).hom b • m) :
     maximalIdeal (X.presheaf.stalk x) ∈ associatedPrimes (X.presheaf.stalk x) M ↔
-      maximalIdeal (f.fibreStalk x) ∈ associatedPrimes (f.fibreStalk x) M :=
-  mem_associatedPrimes_maximalIdeal_iff (f.toFibreStalk x).hom
+      maximalIdeal ((AlgebraicGeometry.Scheme.Hom.fibreStalk f x)) ∈ associatedPrimes ((AlgebraicGeometry.Scheme.Hom.fibreStalk f x)) M :=
+  mem_associatedPrimes_maximalIdeal_iff ((AlgebraicGeometry.Scheme.Hom.toFibreStalk f x)).hom
     Ideal.Quotient.mk_surjective hsmul
 
 end Scheme
@@ -273,22 +273,22 @@ says `𝒪_{V(I),x} = 𝒪_{X,x}/I_x`.
 
 Mathlib's `Scheme.IdealSheafData` records an ideal `I.ideal U ⊆ Γ(X, U)` for each *affine* open
 `U`, so the supremum is taken over those; it is not the image of any single one. -/
-noncomputable def stalkIdeal (x : X) : Ideal (X.presheaf.stalk x) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (x : X) : Ideal (X.presheaf.stalk x) :=
   ⨆ U : {U : X.affineOpens // x ∈ U.val.carrier},
     Ideal.map (X.presheaf.germ U.val.val x U.property).hom (I.ideal U.val)
 
 /-- The germ at `x` of a section of `I` over an affine open containing `x` lies in `I_x`. -/
-theorem germ_mem_stalkIdeal {x : X} (U : X.affineOpens) (hx : x ∈ U.val)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.germ_mem_stalkIdeal {x : X} (U : X.affineOpens) (hx : x ∈ U.val)
     {a : Γ(X, U.val)} (ha : a ∈ I.ideal U) :
-    (X.presheaf.germ U.val x hx).hom a ∈ I.stalkIdeal x :=
+    (X.presheaf.germ U.val x hx).hom a ∈ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I x) :=
   le_iSup (fun U : {U : X.affineOpens // x ∈ U.val.carrier} ↦
     Ideal.map (X.presheaf.germ U.val.val x U.property).hom (I.ideal U.val)) ⟨U, hx⟩
       (Ideal.mem_map_of_mem _ ha)
 
 /-- The germs of sections of `I` die in the subscheme cut out by `I`. This is the easy half of
 `ker_stalkMap_subschemeι`, and it is `ker_subschemeι_app` one affine open at a time. -/
-theorem stalkIdeal_le_ker_stalkMap_subschemeι (z : I.subscheme) :
-    I.stalkIdeal (I.subschemeι z) ≤ RingHom.ker ((I.subschemeι).stalkMap z).hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_le_ker_stalkMap_subschemeι (z : I.subscheme) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι z)) ≤ RingHom.ker ((I.subschemeι).stalkMap z).hom := by
   refine iSup_le fun U ↦ Ideal.map_le_iff_le_comap.2 fun a ha ↦ ?_
   simp only [Ideal.mem_comap, RingHom.mem_ker]
   rw [Scheme.Hom.germ_stalkMap_apply,
@@ -298,9 +298,9 @@ theorem stalkIdeal_le_ker_stalkMap_subschemeι (z : I.subscheme) :
 `I.subscheme` with image `x = I.subschemeι z` in `X`, the stalk map `𝒪_{X,x} ⟶ 𝒪_{V(I),z}` has
 kernel exactly the stalk `I_x` of the ideal sheaf. Since that stalk map is surjective
 (`I.subschemeι` is a preimmersion), this says `𝒪_{V(I),z} = 𝒪_{X,x}/I_x`. -/
-theorem ker_stalkMap_subschemeι (z : I.subscheme) :
-    RingHom.ker ((I.subschemeι).stalkMap z).hom = I.stalkIdeal (I.subschemeι z) := by
-  refine le_antisymm (fun s hs ↦ ?_) (I.stalkIdeal_le_ker_stalkMap_subschemeι z)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ker_stalkMap_subschemeι (z : I.subscheme) :
+    RingHom.ker ((I.subschemeι).stalkMap z).hom = (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι z)) := by
+  refine le_antisymm (fun s hs ↦ ?_) ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_le_ker_stalkMap_subschemeι I z))
   rw [RingHom.mem_ker] at hs
   obtain ⟨U, hxU, hU, a, rfl⟩ :=
     TopCat.Presheaf.exists_mem_germ_eq_of_isBasis X.isBasis_affineOpens X.presheaf
@@ -339,30 +339,30 @@ theorem ker_stalkMap_subschemeι (z : I.subscheme) :
   have hmem : (X.presheaf.map (homOfLE hVU).op) a ∈ I.ideal ⟨V, hV⟩ := by
     rw [← I.ker_subschemeι_app ⟨V, hV⟩, RingHom.mem_ker, e2, key]
   rw [(X.presheaf.germ_res_apply' (homOfLE hVU).op (I.subschemeι z) hxV a).symm]
-  exact I.germ_mem_stalkIdeal ⟨V, hV⟩ hxV hmem
+  exact (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.germ_mem_stalkIdeal I ⟨V, hV⟩ hxV hmem)
 
 /-- The quotient `𝒪_{X,x}/I_x`. -/
-noncomputable def subschemeStalk (x : X) : CommRingCat.{u} :=
-  CommRingCat.of ((X.presheaf.stalk x) ⧸ I.stalkIdeal x)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalk (x : X) : CommRingCat.{u} :=
+  CommRingCat.of ((X.presheaf.stalk x) ⧸ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I x))
 
 /-- The projection `𝒪_{X,x} ⟶ 𝒪_{X,x}/I_x`. -/
-noncomputable def toSubschemeStalk (x : X) : X.presheaf.stalk x ⟶ I.subschemeStalk x :=
-  CommRingCat.ofHom (Ideal.Quotient.mk (I.stalkIdeal x))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.toSubschemeStalk (x : X) : X.presheaf.stalk x ⟶ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalk I x) :=
+  CommRingCat.ofHom (Ideal.Quotient.mk ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I x)))
 
 /-- **`𝒪_{V(I),z} = 𝒪_{X,x}/I_x`.** The canonical ring isomorphism, obtained from
 `ker_stalkMap_subschemeι` together with the surjectivity of the stalk map of the preimmersion
 `I.subschemeι`. -/
-noncomputable def subschemeStalkRingEquiv (z : I.subscheme) :
-    I.subschemeStalk (I.subschemeι z) ≃+* I.subscheme.presheaf.stalk z :=
-  (Ideal.quotEquivOfEq (I.ker_stalkMap_subschemeι z).symm).trans
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalkRingEquiv (z : I.subscheme) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalk I (I.subschemeι z)) ≃+* I.subscheme.presheaf.stalk z :=
+  (Ideal.quotEquivOfEq ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ker_stalkMap_subschemeι I z)).symm).trans
     (RingHom.quotientKerEquivOfSurjective ((I.subschemeι).stalkMap_surjective z))
 
 /-- The comparison isomorphism is the canonical one: it carries the projection
 `𝒪_{X,x} ⟶ 𝒪_{X,x}/I_x` to the stalk map of `I.subschemeι`. -/
 @[simp]
-theorem subschemeStalkRingEquiv_toSubschemeStalk (z : I.subscheme)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalkRingEquiv_toSubschemeStalk (z : I.subscheme)
     (a : X.presheaf.stalk (I.subschemeι z)) :
-    I.subschemeStalkRingEquiv z ((I.toSubschemeStalk (I.subschemeι z)).hom a)
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalkRingEquiv I z (((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.toSubschemeStalk I (I.subschemeι z))).hom a))
       = ((I.subschemeι).stalkMap z).hom a := rfl
 
 end AlgebraicGeometry.Scheme.IdealSheafData

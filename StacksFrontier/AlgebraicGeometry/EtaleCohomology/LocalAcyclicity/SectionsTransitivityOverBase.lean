@@ -218,18 +218,18 @@ section StalkCompBase
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
-  {T T' : Scheme.{u}} (q : T ⟶ strictHenselization B X hX x) (c : T' ⟶ T)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+  {T T' : Scheme.{u}} (q : T ⟶ Stacks.AlgebraicGeometry.strictHenselization B X hX x) (c : T' ⟶ T)
 
 /-- Inverse image along `c : T' ⟶ T` of the inverse image along the structure morphism
 `T ⟶ Spec 𝒪^{sh}_{X,x} ⟶ X` is inverse image along the structure morphism of `T'` over `X`: the
 composition isomorphism for inverse images, read through the associativity of the composite. -/
-public def etaleStalkSectionsRestrictionCompIso :
-    smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x) ⋙ smallEtalePullbackAb c ≅
-      smallEtalePullbackAb ((c ≫ q) ≫ strictHenselizationToBase B X hX x) :=
-  smallEtalePullbackAbCompIso c (q ≫ strictHenselizationToBase B X hX x) ≪≫
+public def _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsRestrictionCompIso :
+    smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙ smallEtalePullbackAb c ≅
+      smallEtalePullbackAb ((c ≫ q) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) :=
+  smallEtalePullbackAbCompIso c (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ≪≫
     eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m)
-      (Category.assoc c q (strictHenselizationToBase B X hX x)).symm)
+      (Category.assoc c q (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).symm)
 
 /-- On the germ at `x` of a section over an étale neighbourhood `W`, the germ-level map for
 `T' ⟶ T ⟶ Spec 𝒪^{sh}_{X,x}` is the one for `T` followed by restriction of global sections along
@@ -238,46 +238,46 @@ public def etaleStalkSectionsRestrictionCompIso :
 Both are restrictions of sections along a morphism into `W`, the one for `T'` being the one for `T`
 precomposed with `c`, so this is transitivity of restriction of sections in the scheme over the
 base. -/
-public theorem etaleStalkSectionsStage_comp (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
+public theorem _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsStage_comp (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (W : X.Etale) (v : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
-    etaleStalkSectionsStage B X hX x (c ≫ q) F W v =
-      etaleStalkSectionsStage B X hX x q F W v ≫
+    Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x (c ≫ q) F W v =
+      Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q F W v ≫
         (Functor.whiskerLeft
-              (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+              (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
               (smallEtaleGlobalSectionsRestrictionAb c) ≫
             (Functor.associator
-                (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+                (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
                 (smallEtalePullbackAb c)
                 (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).inv ≫
-              Functor.whiskerRight (etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
+              Functor.whiskerRight (Stacks.AlgebraicGeometry.etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
                 (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).app F := by
-  have hp : c ≫ q ≫ strictHenselizationToBase B X hX x =
-      (c ≫ q) ≫ strictHenselizationToBase B X hX x :=
-    (Category.assoc c q (strictHenselizationToBase B X hX x)).symm
-  have hlift : ∀ {S : Scheme.{u}} (q : S ⟶ strictHenselization B X hX x),
-      (q ≫ strictHenselizationNeighborhoodLift B X hX x W v) ≫ W.hom =
-        q ≫ strictHenselizationToBase B X hX x := fun q => by
-    rw [Category.assoc, strictHenselizationNeighborhoodLift_comp]
-  have h₃ : (c ≫ q ≫ strictHenselizationNeighborhoodLift B X hX x W v) ≫ W.hom =
-      c ≫ q ≫ strictHenselizationToBase B X hX x := by
+  have hp : c ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x =
+      (c ≫ q) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x :=
+    (Category.assoc c q (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).symm
+  have hlift : ∀ {S : Scheme.{u}} (q : S ⟶ Stacks.AlgebraicGeometry.strictHenselization B X hX x),
+      (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) ≫ W.hom =
+        q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x := fun q => by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp]
+  have h₃ : (c ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) ≫ W.hom =
+      c ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x := by
     rw [Category.assoc, hlift q]
   have hmerge : Functor.whiskerRight
-          (smallEtalePullbackAbCompIso c (q ≫ strictHenselizationToBase B X hX x)).hom
+          (smallEtalePullbackAbCompIso c (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).hom
           (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) ≫
         Functor.whiskerRight
           (eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m) hp)).hom
           (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) =
-      Functor.whiskerRight (etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
+      Functor.whiskerRight (Stacks.AlgebraicGeometry.etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
         (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) :=
     (Functor.whiskerRight_comp
-      (smallEtalePullbackAbCompIso c (q ≫ strictHenselizationToBase B X hX x)).hom
+      (smallEtalePullbackAbCompIso c (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).hom
       (eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m) hp)).hom
       (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).symm
   exact congrArg (fun σ => NatTrans.app σ F)
     (comp_transport_merge _ _ _ _ _ _ _ _
       (smallEtaleSectionsPullbackAb_congr_base W hp (Category.assoc _ _ _).symm h₃ (hlift (c ≫ q)))
-      (smallEtaleSectionsPullbackAb_comp_base (q ≫ strictHenselizationToBase B X hX x) c W
-        (q ≫ strictHenselizationNeighborhoodLift B X hX x W v) (hlift q) h₃)
+      (smallEtaleSectionsPullbackAb_comp_base (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) c W
+        (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) (hlift q) h₃)
       hmerge)
 
 /-- **Transitivity of restriction of sections in the scheme over the strict henselization.** For a
@@ -288,23 +288,23 @@ identifying the inverse image along the structure morphism of `T'` with the iter
 
 The stalk at `x` is the colimit of the sections over the étale neighbourhoods of `x`, so the
 identity is `AlgebraicGeometry.etaleStalkSectionsStage_comp` on each germ. -/
-public theorem etaleStalkToSectionsAb_comp :
-    etaleStalkToSectionsAb B X hX x (c ≫ q) =
-      etaleStalkToSectionsAb B X hX x q ≫
+public theorem _root_.Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_comp :
+    Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x (c ≫ q) =
+      Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x q ≫
         Functor.whiskerLeft
-            (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+            (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
             (smallEtaleGlobalSectionsRestrictionAb c) ≫
           (Functor.associator
-              (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+              (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
               (smallEtalePullbackAb c)
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).inv ≫
-            Functor.whiskerRight (etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
+            Functor.whiskerRight (Stacks.AlgebraicGeometry.etaleStalkSectionsRestrictionCompIso B X hX x q c).hom
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) := by
   refine NatTrans.ext (funext fun F => ?_)
   refine (Scheme.pointSmallEtale x.hom).presheafFiber_hom_ext fun W v => ?_
-  exact (etaleStalkToSectionsAb_toPresheafFiber B X hX x (c ≫ q) F W v).trans
-    ((etaleStalkSectionsStage_comp B X hX x q c F W v).trans
-      (comp_contract _ _ _ _ (etaleStalkToSectionsAb_toPresheafFiber B X hX x q F W v)))
+  exact (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B X hX x (c ≫ q) F W v).trans
+    ((Stacks.AlgebraicGeometry.etaleStalkSectionsStage_comp B X hX x q c F W v).trans
+      (comp_contract _ _ _ _ (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B X hX x q F W v)))
 
 end StalkCompBase
 

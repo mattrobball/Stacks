@@ -36,8 +36,8 @@ constructibility from `ℤ_ℓ` to `ℤ/ℓⁿ⁺¹ℤ` for the levels of a stri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u w r s v c
 
@@ -45,7 +45,7 @@ namespace CategoryTheory
 
 /-- Restriction of scalars along a surjective ring homomorphism is full: an `R`-linear map
 between `S`-modules is `S`-linear. -/
-theorem ModuleCat.restrictScalars_full_of_surjective {R : Type r} {S : Type s} [Ring R] [Ring S]
+theorem _root_.Stacks.CategoryTheory.ModuleCat.restrictScalars_full_of_surjective {R : Type r} {S : Type s} [Ring R] [Ring S]
     (f : R →+* S) (hf : Function.Surjective f) : (ModuleCat.restrictScalars.{v} f).Full where
   map_surjective {M N} g := ⟨ModuleCat.ofHom
     { toFun := g.hom
@@ -56,12 +56,12 @@ theorem ModuleCat.restrictScalars_full_of_surjective {R : Type r} {S : Type s} [
 
 /-- For `f : R →+* S` surjective, extending the scalars of a sheaf of `S`-modules read over `R`
 gives it back. -/
-def extendScalarsSheafRestrictScalarsSheafIso {C : Type c} [Category.{v} C]
+def _root_.Stacks.CategoryTheory.extendScalarsSheafRestrictScalarsSheafIso {C : Type c} [Category.{v} C]
     (J : GrothendieckTopology C) {R : Type r} {S : Type s} [CommRing R] [CommRing S]
     [HasWeakSheafify J (ModuleCat.{max r s w} S)] (f : R →+* S) (hf : Function.Surjective f)
     (F : Sheaf J (ModuleCat.{max r s w} S)) :
-    (extendScalarsSheaf.{w} J R S f).obj ((restrictScalarsSheaf.{w} J f).obj F) ≅ F :=
-  haveI := ModuleCat.restrictScalars_full_of_surjective.{r, s, max r s w} f hf
+    (Stacks.CategoryTheory.extendScalarsSheaf.{w} J R S f).obj ((Stacks.CategoryTheory.restrictScalarsSheaf.{w} J f).obj F) ≅ F :=
+  haveI := Stacks.CategoryTheory.ModuleCat.restrictScalars_full_of_surjective.{r, s, max r s w} f hf
   (presheafToSheaf J (ModuleCat.{max r s w} S)).mapIso
       (Functor.isoWhiskerLeft F.obj
           (asIso (ModuleCat.extendRestrictScalarsAdj.{max r s w} f).counit) ≪≫
@@ -75,63 +75,63 @@ namespace Stacks.EtaleCohomology
 /-- Restriction of scalars along a surjection of Noetherian rings reflects constructibility of
 sheaves of modules on the small étale site. -/
 theorem isConstructibleModuleSheaf_of_restrictScalars
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (R : Type r) (S : Type s) [CommRing R] [CommRing S]
     [IsNoetherianRing R] [IsNoetherianRing S] (f : R →+* S) (hf : Function.Surjective f)
-    [HasWeakSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max r s w} S)]
+    [HasWeakSheafify (topology B X.obj X.property) (ModuleCat.{max r s w} S)]
     [∀ (A T : B.Scheme) (g : T ⟶ A),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{max r s w} R)
-        (SmallEtale.topology B A.obj A.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B A.obj A.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{max r s w} R)]
     [∀ (A T : B.Scheme) (g : T ⟶ A),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{max r s w} S)
-        (SmallEtale.topology B A.obj A.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B A.obj A.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{max r s w} S)]
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max r s w} S))
-    (hF : IsConstructibleModuleSheaf B X R
-      ((restrictScalarsSheaf.{w} (SmallEtale.topology B X.obj X.property) f).obj F)) :
-    IsConstructibleModuleSheaf B X S F :=
+    (F : Sheaf (topology B X.obj X.property) (ModuleCat.{max r s w} S))
+    (hF : AlgebraicGeometry.IsConstructibleModuleSheaf B X R
+      ((CategoryTheory.restrictScalarsSheaf.{w} (topology B X.obj X.property) f).obj F)) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X S F :=
   AlgebraicGeometry.isConstructibleModuleSheaf_congr B S X
-    (extendScalarsSheafRestrictScalarsSheafIso.{w} _ f hf F)
+    (CategoryTheory.extendScalarsSheafRestrictScalarsSheafIso.{w} _ f hf F)
     (isConstructibleModuleSheaf_extendScalars.{u, w} B X R S f _ hF)
 
 section StrictTower
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The sections of level `n` of the ℓ-adic sheaf of a strict tower, read over `ℤ_ℓ`, are those of
 `Hₙ`: the two `ℤ_ℓ`-module structures on a group killed by `ℓⁿ⁺¹` agree. -/
 def strictTowerLevelRestrictScalarsHomApp (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
-    (hH : IsStrict H ℓ) (n : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
-    ((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+    (hH : IsStrict H ℓ) (n : ℕ) (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
+    ((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
         (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U ⟶
-      ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (towerObj H n)).obj.obj U :=
-  letI : Module ℤ_[ℓ] (((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+      ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (CategoryTheory.towerObj H n)).obj.obj U :=
+  letI : Module ℤ_[ℓ] (((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
       (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U) :=
     ModuleCat.isModule _
   ModuleCat.ofHom (R := ℤ_[ℓ])
-    (X := ((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+    (X := ((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
         (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U)
-    (Y := ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (towerObj H n)).obj.obj U)
+    (Y := ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (CategoryTheory.towerObj H n)).obj.obj U)
     { toFun := fun x => x
       map_add' := fun _ _ => rfl
       map_smul' := fun a x => by
@@ -139,20 +139,20 @@ def strictTowerLevelRestrictScalarsHomApp (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0}
           padicForget_nsmul_eq_zero B X ℓ (hH.annihilated n) U x
         rw [RingHom.id_apply, padicInt_smul_eq_val_nsmul (n + 1) a x hx]
         exact (padicInt_smul_eq_val_nsmul (M := ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj
-          (towerObj H n)).obj.obj U) (n + 1) a x hx).symm }
+          (CategoryTheory.towerObj H n)).obj.obj U) (n + 1) a x hx).symm }
 
 /-- The inverse of `Stacks.EtaleCohomology.strictTowerLevelRestrictScalarsHomApp`. -/
 def strictTowerLevelRestrictScalarsInvApp (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
-    (hH : IsStrict H ℓ) (n : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
-    ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (towerObj H n)).obj.obj U ⟶
-      ((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+    (hH : IsStrict H ℓ) (n : ℕ) (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
+    ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (CategoryTheory.towerObj H n)).obj.obj U ⟶
+      ((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
         (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U :=
-  letI : Module ℤ_[ℓ] (((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+  letI : Module ℤ_[ℓ] (((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
       (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U) :=
     ModuleCat.isModule _
   ModuleCat.ofHom (R := ℤ_[ℓ])
-    (X := ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (towerObj H n)).obj.obj U)
-    (Y := ((restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+    (X := ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (CategoryTheory.towerObj H n)).obj.obj U)
+    (Y := ((CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
         (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n)).obj.obj U)
     { toFun := fun x => x
       map_add' := fun _ _ => rfl
@@ -160,17 +160,17 @@ def strictTowerLevelRestrictScalarsInvApp (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0}
         have hx : ℓ ^ (n + 1) • x = 0 :=
           padicForget_nsmul_eq_zero B X ℓ (hH.annihilated n) U x
         rw [RingHom.id_apply, padicInt_smul_eq_val_nsmul (n + 1) a x hx]
-        exact (padicInt_smul_eq_val_nsmul (M := ((restrictScalarsSheaf.{u + 1}
-          (SmallEtale.topology B X.obj X.property) (PadicInt.toZModPow (p := ℓ) (n + 1))).obj
+        exact (padicInt_smul_eq_val_nsmul (M := ((CategoryTheory.restrictScalarsSheaf.{u + 1}
+          (topology B X.obj X.property) (PadicInt.toZModPow (p := ℓ) (n + 1))).obj
             (strictTowerLevel H hH n)).obj.obj U) (n + 1) a x hx).symm }
 
 /-- Level `n` of the ℓ-adic sheaf of a strict tower, read over `ℤ_ℓ`, is `Hₙ` on the small
 étale site. -/
 def strictTowerLevelRestrictScalarsIso (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
     (hH : IsStrict H ℓ) (n : ℕ) :
-    (restrictScalarsSheaf.{u + 1} (SmallEtale.topology B X.obj X.property)
+    (CategoryTheory.restrictScalarsSheaf.{u + 1} (topology B X.obj X.property)
         (PadicInt.toZModPow (p := ℓ) (n + 1))).obj (strictTowerLevel H hH n) ≅
-      (etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (towerObj H n) where
+      (etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj (CategoryTheory.towerObj H n) where
   hom := ⟨{ app U := strictTowerLevelRestrictScalarsHomApp H hH n U
             naturality _ _ _ := rfl }⟩
   inv := ⟨{ app U := strictTowerLevelRestrictScalarsInvApp H hH n U
@@ -178,8 +178,8 @@ def strictTowerLevelRestrictScalarsIso (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0} �
   hom_inv_id := rfl
   inv_hom_id := rfl
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] hasWeakSheafify_over_moduleCat_ring
+  isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 omit [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- Descent of constructibility from `ℤ_ℓ` to `ℤ/ℓⁿ⁺¹ℤ`: a level `Hₙ` of a strict ℓ-adic
@@ -187,9 +187,9 @@ tower which is constructible as a sheaf of `ℤ_ℓ`-modules is constructible as
 `ℤ/ℓⁿ⁺¹ℤ`-modules. -/
 theorem isConstructibleModuleSheaf_strictTowerLevel (H : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
     (hH : IsStrict H ℓ) (n : ℕ)
-    (hc : IsBigSiteConstructibleEtaleModule.{u, 0} B X ℤ_[ℓ] (towerObj H n)) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (strictTowerLevel H hH n) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ_[ℓ]
+    (hc : IsBigSiteConstructibleEtaleModule.{u, 0} B X ℤ_[ℓ] (CategoryTheory.towerObj H n)) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (strictTowerLevel H hH n) := by
+  let := hasSheafify_moduleCat.{u, 0, 0} B X ℤ_[ℓ]
   exact isConstructibleModuleSheaf_of_restrictScalars.{u, u + 1} B X ℤ_[ℓ] (ZMod (ℓ ^ (n + 1)))
     (PadicInt.toZModPow (n + 1)) (ZMod.ringHom_surjective _) _
     (AlgebraicGeometry.isConstructibleModuleSheaf_congr B ℤ_[ℓ] X

@@ -18,11 +18,13 @@ topology.
 
 @[expose] public section
 
-open Set Topology TopologicalSpace
+namespace Stacks
+open Set _root_.Topology TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X] {Y : Type*} [TopologicalSpace Y]
 
 namespace WithConstructibleTopology
+open scoped _root_.WithConstructibleTopology
 
 /-- **A constructible subset is closed in the constructible topology.** For `X` quasi-compact
 and quasi-separated and `Z ⊆ X` constructible, the preimage of `Z` in the type synonym
@@ -39,3 +41,4 @@ end WithConstructibleTopology
 namespace Topology
 
 end Topology
+end Stacks

@@ -251,14 +251,14 @@ intersection morphism.** It is a Koszul-regular immersion by
 `Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_of_stalk_isWeaklyRegular`,
 and a Koszul-regular immersion is a local complete intersection morphism by Stacks tag 069L. -/
 @[sga "5 III 6.8" "Direction"]
-theorem isLocalCompleteIntersectionMorphism_of_stalk_isWeaklyRegular {Z S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_stalk_isWeaklyRegular {Z S : Scheme.{u}}
     [IsLocallyNoetherian S] (i : Z ⟶ S) [IsClosedImmersion i] (r : ℕ)
     (h : ∀ z : Z, ∃ g : Fin r → S.presheaf.stalk (i.base z),
         RingTheory.Sequence.IsWeaklyRegular (S.presheaf.stalk (i.base z)) (List.ofFn g) ∧
         (∀ k, g k ∈ IsLocalRing.maximalIdeal (S.presheaf.stalk (i.base z))) ∧
         Ideal.span (Set.range g) = RingHom.ker (i.stalkMap z).hom) :
-    IsLocalCompleteIntersectionMorphism i :=
-  isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion i
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i :=
+  Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion i
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_of_stalk_isWeaklyRegular
       i r h)
 

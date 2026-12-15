@@ -36,9 +36,10 @@ conditions of Stacks 0ANG for that property, given its ascent and descent along 
   Stacks 0GC7 are equivalent, given the ascent and descent of the chart property.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -47,10 +48,11 @@ universe u
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being locally of finite type on reductions, condition (4) of Stacks 0GC7, is invariant under
 conjugating the morphism by isomorphisms of its source and of its target. -/
@@ -113,7 +115,7 @@ theorem isLocallyOfFiniteTypeOnReductions_formalSpectrumMap_iff_of_hasLargeSite
   have hle : (TopologicalRing.nilIdx hA.1).val ≤
       Ideal.comap g.toRingHom (TopologicalRing.nilIdx hC.1).val :=
     TopologicalRing.topologicalNilradical_le_comap g.toRingHom g.continuous
-  have hsq : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hsq : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map
           (g.stageMap (TopologicalRing.nilIdx hA.1) (TopologicalRing.nilIdx hC.1) hle)) ≫
         formalSpectrumInclusion D (OrderDual.toDual (TopologicalRing.nilIdx hA.1)) =
@@ -126,7 +128,7 @@ theorem isLocallyOfFiniteTypeOnReductions_formalSpectrumMap_iff_of_hasLargeSite
     ((isLocallyOfFiniteTypeULift_sheafifiedYoneda_map_iff B S hS
       ((BigAffineFppf.inclusion B S hS).map
         (g.stageMap (TopologicalRing.nilIdx hA.1) (TopologicalRing.nilIdx hC.1) hle))).trans ?_)
-  exact HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)
 
 end Affine
 
@@ -201,3 +203,4 @@ theorem isLocallyOfFiniteTypeOnReductions_tfae_of_chartAscentDescent {X Y : Fppf
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

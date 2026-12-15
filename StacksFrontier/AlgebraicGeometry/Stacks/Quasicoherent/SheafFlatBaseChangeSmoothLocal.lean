@@ -53,9 +53,10 @@ rule clauses of **Stacks 076Z** for `LQCoh^fbc`.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -84,7 +85,7 @@ private theorem isLocallyBijective_comp_iso {C : Type*} [Category C] {K : Grothe
 
 section Comparison
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
 
@@ -250,7 +251,7 @@ theorem hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hfbc : ∀ j, HasSheafFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) (etaleTopology B)
       (etaleTopology_le_topology B) ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F)) :
     HasSheafFlatBaseChangeProperty B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -258,33 +259,33 @@ theorem hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective
   classical
   intro x y φ hflat
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   obtain ⟨I, W, e, a, hetale, hcov, hlift⟩ :=
     exists_etaleCovering_family_fibre_lift B S hS f hsmooth hjs (p.obj y) (Functor.Fiber.mk rfl)
   choose zz αα hαα using hlift
   have hαe : ∀ i, Etale (B.inclusion.map (p.map (αα i)).left) := fun i =>
     etale_map_left_of_isHomLift B S hS p _ (hetale i) (αα i) (hαα i)
   have hlift' : ∀ i, ∃ (a₀ : (𝒵 (a i)).val.val.obj) (τ : a₀ ⟶ zz i),
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).IsHomLift
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).IsHomLift
         (pullback.snd (p.map φ) (p.map (αα i))) τ := fun i =>
     (isFiberedInGroupoids_homFunctor_comp B S hS (f (a i)).hom).exists_lift _ (zz i) rfl
   choose a₀ τ hτ using hlift'
-  let G := fun i => CatFiberedInGroupoids.homFunctor (f (a i)).hom
+  let G := fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom
   let γ : ∀ i, (G i).obj (a₀ i) ⟶ (G i).obj (zz i) := fun i => (G i).map (τ i)
   have hsq : ∀ i, IsPullback (B.inclusion.map (pullback.fst (p.map φ) (p.map (αα i))).left)
       (B.inclusion.map (pullback.snd (p.map φ) (p.map (αα i))).left)
       (B.inclusion.map (p.map φ).left) (B.inclusion.map (p.map (αα i)).left) := fun i =>
     (IsPullback.of_hasPullback (p.map φ) (p.map (αα i))).map (Over.forget _ ⋙ B.inclusion)
   have hβex : ∀ i, ∃ β : (G i).obj (a₀ i) ⟶ x,
-      p.map β = eqToHom (IsHomLift.domain_eq (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
+      p.map β = eqToHom (IsHomLift.domain_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
           (pullback.snd (p.map φ) (p.map (αα i))) (τ i)) ≫
         pullback.fst (p.map φ) (p.map (αα i)) ∧ β ≫ φ = (γ i ≫ αα i) ≫ 𝟙 y := by
     intro i
-    refine Functor.IsFiberedInGroupoids.exists_hom_of_commSq hp (𝟙 y) (γ i ≫ αα i) φ _ ?_
+    refine CategoryTheory.Functor.IsFiberedInGroupoids.exists_hom_of_commSq hp (𝟙 y) (γ i ≫ αα i) φ _ ?_
     have := hτ i
-    have hfacτ := IsHomLift.fac' (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
+    have hfacτ := IsHomLift.fac' (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
       (pullback.snd (p.map φ) (p.map (αα i))) (τ i)
-    have hγmap : p.map (γ i) = (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).map (τ i) :=
+    have hγmap : p.map (γ i) = (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).map (τ i) :=
       rfl
     rw [CategoryTheory.Functor.map_id, Category.comp_id]
     refine Eq.trans ?_ (p.map_comp _ _).symm
@@ -292,12 +293,12 @@ theorem hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective
     simp
   choose β hβmap hβfac using hβex
   have hiso : ∀ i, IsIso (B.inclusion.map (eqToHom (IsHomLift.domain_eq
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
       (pullback.snd (p.map φ) (p.map (αα i))) (τ i))).left) := fun i =>
     isIso_inclusion_map_eqToHom_left B S hS _
   have hβleft : ∀ i, B.inclusion.map (p.map (β i)).left =
       B.inclusion.map (eqToHom (IsHomLift.domain_eq
-        (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
         (pullback.snd (p.map φ) (p.map (αα i))) (τ i))).left ≫
       B.inclusion.map (pullback.fst (p.map φ) (p.map (αα i))).left := fun i => by
     rw [hβmap i, Over.comp_left, Functor.map_comp]
@@ -314,7 +315,7 @@ theorem hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective
     obtain ⟨s', hs'⟩ := range_map_left_of_isHomLift B S hS p (αα i) (hαα i) hi
     obtain ⟨q, hq, -⟩ := Scheme.exists_preimage_of_isPullback (hsq i) t s' hs'.symm
     refine ⟨i, inv (B.inclusion.map (eqToHom (IsHomLift.domain_eq
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p)
       (pullback.snd (p.map φ) (p.map (αα i))) (τ i))).left) q, ?_⟩
     rw [hβleft i, ← Scheme.Hom.comp_apply, ← Category.assoc, IsIso.inv_hom_id,
       Category.id_comp]
@@ -323,7 +324,7 @@ theorem hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective
     (fun i => (G i).obj (a₀ i)) (fun i => (G i).obj (zz i)) β γ αα hβe hαe hcov'
     (fun i => ((hβfac i).trans (Category.comp_id _)).symm) (fun i => ?_)
   have hflatτ : Flat (B.inclusion.map
-      ((CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).map (τ i)).left) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom ⋙ p).map (τ i)).left) :=
     flat_map_left_of_isHomLift B S hS _ _
       (MorphismProperty.of_isPullback (P := @Flat) (hsq i) hflat) (τ i) (hτ i)
   exact (isLocallyBijective_pullbackComparison_modulePresheafPullback_iff B E h S hS p hp (G i)
@@ -346,15 +347,16 @@ theorem hasSheafFlatBaseChangeProperty_iff_of_isSmooth_jointlySurjective
     HasSheafFlatBaseChangeProperty B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         (etaleTopology B) (etaleTopology_le_topology B) F ↔
       ∀ j, HasSheafFlatBaseChangeProperty B E h S hS
-        (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) (etaleTopology B)
         (etaleTopology_le_topology B)
         ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F) :=
   ⟨fun hfbc j => hasSheafFlatBaseChangeProperty_modulePresheafPullback B E h S hS
-      𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor (f j).hom)
+      𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) F hF hfbc,
     hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective B E h S hS f hsmooth hjs F hF⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

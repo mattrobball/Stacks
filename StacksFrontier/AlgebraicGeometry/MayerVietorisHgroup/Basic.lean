@@ -89,7 +89,7 @@ generalising the open and substituting the equality (`coverUnit_comp_eqToHom` an
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.RestrictionCover
 
 universe v₁ v₂ u₁ u₂ u
@@ -134,7 +134,7 @@ public theorem natTrans_rightDerived_neg {C : Type u₁} [Category.{v₁} C] {D 
     [F.Additive] [G.Additive] (α : F ⟶ G) (n : ℕ) :
     NatTrans.rightDerived (-α) n = -NatTrans.rightDerived α n := by
   have h : NatTrans.rightDerived (-α) n + NatTrans.rightDerived α n = 0 := by
-    rw [← NatTrans.rightDerived_add, neg_add_cancel, NatTrans.rightDerived_zero]
+    rw [← CategoryTheory.NatTrans.rightDerived_add, neg_add_cancel, CategoryTheory.NatTrans.rightDerived_zero]
   exact eq_neg_of_add_eq_zero_left h
 
 /-! ### The Mayer--Vietoris short complex of functors -/
@@ -204,7 +204,7 @@ any additive functor; so neither exactness nor preservation of injectives by `re
 required. -/
 public theorem shortExact_on_injectives (hUV : U ⊔ V = ⊤)
     (I : SheafOfModules.{u} O) (hI : Injective I) :
-    (NatTrans.appShortComplex (toCover O P U V) (toIntersection O P U V)
+    (CategoryTheory.NatTrans.appShortComplex (toCover O P U V) (toIntersection O P U V)
       (toCover_comp_toIntersection O P U V) I).ShortExact := by
   have hI' : Injective I := hI
   let S : ShortComplex (SheafOfModules.{u} O) :=
@@ -252,7 +252,7 @@ public theorem shortExact_on_injectives (hUV : U ⊔ V = ⊤)
     (Category.assoc mb.hom ev.inv _).trans
       ((congrArg (fun t => mb.hom ≫ t) h3).trans h4)
   have e : (S.map P) ≅
-      NatTrans.appShortComplex (toCover O P U V) (toIntersection O P U V)
+      CategoryTheory.NatTrans.appShortComplex (toCover O P U V) (toIntersection O P U V)
         (toCover_comp_toIntersection O P U V) I :=
     ShortComplex.isoMk (Iso.refl _) α (Iso.refl _)
       ((Category.id_comp _).trans hcomm₁₂.symm)
@@ -364,7 +364,7 @@ commutes with binary biproducts of functors. -/
 public def midIso (n : ℕ) :
     (restrictedSections O (secF O ⊤) U ⊞ restrictedSections O (secF O ⊤) V).rightDerived n ≅
       Hfunctor O U n ⊞ Hfunctor O V n :=
-  Functor.rightDerivedBiprodIso (restrictedSections O (secF O ⊤) U)
+  CategoryTheory.Functor.rightDerivedBiprodIso (restrictedSections O (secF O ⊤) U)
       (restrictedSections O (secF O ⊤) V) n ≪≫
     biprod.mapIso (termIso O U n) (termIso O V n)
 
@@ -388,7 +388,7 @@ private theorem midIso_hom_comp_fst (n : ℕ) :
         restrictedSections O (secF O ⊤) V ⟶ restrictedSections O (secF O ⊤) U) n ≫
         (termIso O U n).hom := by
   rw [midIso, Iso.trans_hom, Category.assoc, biprod.mapIso_hom, biprod.map_fst,
-    ← Category.assoc, Functor.rightDerivedBiprodIso_hom, biprod.lift_fst]
+    ← Category.assoc, CategoryTheory.Functor.rightDerivedBiprodIso_hom, biprod.lift_fst]
 
 /-- The second projection after `midIso` is the derived projection followed by `termIso`. -/
 private theorem midIso_hom_comp_snd (n : ℕ) :
@@ -397,7 +397,7 @@ private theorem midIso_hom_comp_snd (n : ℕ) :
         restrictedSections O (secF O ⊤) V ⟶ restrictedSections O (secF O ⊤) V) n ≫
         (termIso O V n).hom := by
   rw [midIso, Iso.trans_hom, Category.assoc, biprod.mapIso_hom, biprod.map_snd,
-    ← Category.assoc, Functor.rightDerivedBiprodIso_hom, biprod.lift_snd]
+    ← Category.assoc, CategoryTheory.Functor.rightDerivedBiprodIso_hom, biprod.lift_snd]
 
 /-- The first inclusion before `midIso.inv` is `termIso.inv` followed by the derived inclusion. -/
 private theorem inl_comp_midIso_inv (n : ℕ) :
@@ -406,7 +406,7 @@ private theorem inl_comp_midIso_inv (n : ℕ) :
         restrictedSections O (secF O ⊤) U ⟶ restrictedSections O (secF O ⊤) U ⊞
           restrictedSections O (secF O ⊤) V) n := by
   rw [midIso, Iso.trans_inv, biprod.mapIso_inv, ← Category.assoc, biprod.inl_map,
-    Category.assoc, Functor.rightDerivedBiprodIso_inv, biprod.inl_desc]
+    Category.assoc, CategoryTheory.Functor.rightDerivedBiprodIso_inv, biprod.inl_desc]
 
 /-- The second inclusion before `midIso.inv` is `termIso.inv` followed by the derived inclusion. -/
 private theorem inr_comp_midIso_inv (n : ℕ) :
@@ -415,7 +415,7 @@ private theorem inr_comp_midIso_inv (n : ℕ) :
         restrictedSections O (secF O ⊤) V ⟶ restrictedSections O (secF O ⊤) U ⊞
           restrictedSections O (secF O ⊤) V) n := by
   rw [midIso, Iso.trans_inv, biprod.mapIso_inv, ← Category.assoc, biprod.inr_map,
-    Category.assoc, Functor.rightDerivedBiprodIso_inv, biprod.inr_desc]
+    Category.assoc, CategoryTheory.Functor.rightDerivedBiprodIso_inv, biprod.inr_desc]
 
 /-- The first component of `mvFirst` is the restriction `H^n(X,-) ⟶ H^n(U,-)`. -/
 public theorem mvFirst_comp_fst (n : ℕ) :
@@ -487,7 +487,7 @@ omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
   [EnoughInjectives (SheafOfModules.{u} O)] in
 /-- Short exactness at injectives of the Mayer--Vietoris complex of sections functors. -/
 public theorem secF_shortExact_on_injectives (M : SheafOfModules.{u} O) (hM : Injective M) :
-    (NatTrans.appShortComplex (toCover O (secF O ⊤) U V) (toIntersection O (secF O ⊤) U V)
+    (CategoryTheory.NatTrans.appShortComplex (toCover O (secF O ⊤) U V) (toIntersection O (secF O ⊤) U V)
       (toCover_comp_toIntersection O (secF O ⊤) U V) M).ShortExact :=
   shortExact_on_injectives O (secF O ⊤) U V hUV M hM
 

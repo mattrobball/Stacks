@@ -54,18 +54,20 @@ the Zariski and the small étale module categories have their derived category i
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Representative
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
   [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
 
@@ -81,9 +83,9 @@ complex with flat terms, and `ε^*` is computed degreewise, being exact. -/
 theorem exists_kFlat_associatedModule_iso
     (E : (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory) :
     ∃ P : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ,
-      Stacks.SheafOfModules.IsKFlat S.zariskiRingedSite.O P ∧
+      Stacks.SheafOfModules.IsKFlat (AlgebraicGeometry.Scheme.zariskiRingedSite S).O P ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-        (O := S.zariskiRingedSite.O) (P.X i)) ∧
+        (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) (P.X i)) ∧
       (∀ n : ℤ, SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
         ((HomologicalComplex.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf)
           (ComplexShape.up ℤ) n).obj P)) ∧
@@ -98,7 +100,7 @@ theorem exists_kFlat_associatedModule_iso
   let G : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ :=
     DerivedCategory.Q.objPreimage A.obj
   obtain ⟨P, p, hK, hflat, hqis, -⟩ := Stacks.SheafOfModules.exists_kFlatResolution
-    S.zariskiRingedSite G
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S) G
   let P' : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ := P
   let p' : P' ⟶ G := p
   have hiso := (DerivedCategory.isIso_Q_map_iff_quasiIso
@@ -116,7 +118,7 @@ end Representative
 
 section Etale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ε^*` on complexes, at the spelling of the small étale ringed site -/
 
@@ -129,7 +131,7 @@ abbrev EtaleModules := RingedSite.Modules.{u + 1, u, u} (smallEtaleRingedSite B 
 
 /-- `ε` as a morphism of ringed topoi, the shape Stacks 0G7E is stated for. -/
 abbrev toZariskiHom :
-    RingedToposHom (smallEtaleRingedSite B S hS).toRingedTopos S.zariskiRingedSite.toRingedTopos :=
+    RingedToposHom (smallEtaleRingedSite B S hS).toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
   (toZariskiRingedSiteHom B S hS).toRingedToposHom
 
 /-- `ε^*` on sheaves of modules: the pullback along `ε`, read as a morphism of ringed topoi. -/
@@ -140,7 +142,7 @@ abbrev etalePullback :
 /-- `ε^*` is the associated-module functor of Stacks 03DU (4). -/
 def etalePullbackIso : etalePullback B S hS ≅ associatedModuleOfSheaf B S hS :=
   eqToIso (congrArg (fun g : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (smallEtaleRingedSite B S hS).toRingedTopos S.zariskiRingedSite.toRingedTopos =>
+      (smallEtaleRingedSite B S hS).toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos =>
         g.pullbackModules)
       (RingedToposHom.toModulesHom_eq_toRingedToposModulesHom (toZariskiHom B S hS))) ≪≫
     pullbackModulesToZariskiIso B S hS
@@ -180,8 +182,8 @@ theorem isQuasicoherentOnSite_homology_etalePullbackComplex
     (hC : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((HomologicalComplex.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf)
         (ComplexShape.up ℤ) n).obj C)) :
-    ((HomologicalComplex.homologyFunctor (EtaleModules B S hS) (ComplexShape.up ℤ) n).obj
-        ((etalePullbackComplex B S hS).obj C)).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor (EtaleModules B S hS) (ComplexShape.up ℤ) n).obj
+        ((etalePullbackComplex B S hS).obj C))) := by
   have e : (HomologicalComplex.homologyFunctor (EtaleModules B S hS) (ComplexShape.up ℤ) n).obj
         ((etalePullbackComplex B S hS).obj C) ≅
       (associatedModuleOfSheaf B S hS).obj
@@ -201,9 +203,9 @@ theorem isQuasicoherentOnSite_homology_etalePullbackComplex
 /-- **`ε^*` of a K-flat complex with flat terms is K-flat**: Stacks 0G7E at `ε`, which is stated
 for a morphism of ringed topoi at free universes. -/
 theorem isKFlat_etalePullbackComplex (C : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
-    (hC : Stacks.SheafOfModules.IsKFlat S.zariskiRingedSite.O C)
+    (hC : Stacks.SheafOfModules.IsKFlat (AlgebraicGeometry.Scheme.zariskiRingedSite S).O C)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := S.zariskiRingedSite.O) (C.X i)) :
+      (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) (C.X i)) :
     Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS).O
       ((etalePullbackComplex B S hS).obj C) :=
   Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.kFlat_pullbackComplex
@@ -216,12 +218,12 @@ The class of `C` lies in `D_QCoh(S_étale, 𝒪)`, so by Stacks 071Q it is `ε^*
 of `D_QCoh(𝒪_S)`; a K-flat resolution with flat terms of a representative of `A`, Stacks 06YS,
 is the complex sought, `ε^*` being computed degreewise because it is exact. -/
 theorem exists_etalePullbackComplex_iso (C : CochainComplex (EtaleModules B S hS) ℤ)
-    (hC : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
-      (ComplexShape.up ℤ) n).obj C).IsQuasicoherentOnSite) :
+    (hC : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
+      (ComplexShape.up ℤ) n).obj C))) :
     ∃ C₁ : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ,
-      Stacks.SheafOfModules.IsKFlat S.zariskiRingedSite.O C₁ ∧
+      Stacks.SheafOfModules.IsKFlat (AlgebraicGeometry.Scheme.zariskiRingedSite S).O C₁ ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-        (O := S.zariskiRingedSite.O) (C₁.X i)) ∧
+        (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) (C₁.X i)) ∧
       (∀ n : ℤ, SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
         ((HomologicalComplex.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf)
           (ComplexShape.up ℤ) n).obj C₁)) ∧
@@ -248,3 +250,4 @@ end Etale
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

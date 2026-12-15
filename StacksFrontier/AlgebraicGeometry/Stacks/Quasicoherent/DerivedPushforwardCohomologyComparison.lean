@@ -112,19 +112,21 @@ target of the right-hand side is `Rⁱf_QCoh`'s own category.
 * [Stacks Project, Tag 07BC](https://stacks.math.columbia.edu/tag/07BC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The cohomology functors at the seating of Stacks 07BC -/
 
@@ -243,3 +245,4 @@ end FinalAssertion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

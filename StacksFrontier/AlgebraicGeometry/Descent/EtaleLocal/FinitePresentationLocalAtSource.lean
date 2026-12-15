@@ -28,52 +28,54 @@ presentation.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being locally of finite presentation is local on the source for the étale topology. -/
 instance LocallyOfFinitePresentation.isLocalAtSource_etalePrecoverage :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) Scheme.etalePrecoverage :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.etalePrecoverage :=
   letI : MorphismProperty.RespectsLeft
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf => by
-        have : Etale i := hi
-        have : LocallyOfFinitePresentation f := hf
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-  letI : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
-  isLocalAtSource_etale_of_affine_descent (@LocallyOfFinitePresentation.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
+  isLocalAtSource_etale_of_affine_descent (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
     fun {_X' _X _Y} _ _ _ g f hg hg' hcomp => by
-      have : Surjective g := hg
-      have : Etale g := hg'
-      have : LocallyOfFinitePresentation (g ≫ f) := hcomp
-      rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Etale g := hg'
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (g ≫ f) := hcomp
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
       refine RingHom.finitePresentation_of_comp_of_faithfullyFlat
-        f.appTop.hom g.appTop.hom ?_ ?_ (Scheme.Hom.finitePresentation_appTop g)
-      · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-          Scheme.Hom.finitePresentation_appTop (g ≫ f)
-      · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        f.appTop.hom g.appTop.hom ?_ ?_ (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+      · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+          AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop (g ≫ f)
+      · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩
 
 /-- Postcomposition with an étale morphism preserves local finite presentation. -/
 @[ega "IV 1.4.3" "(ii)"]
 theorem LocallyOfFinitePresentation.respectsRight_etale :
     MorphismProperty.RespectsRight
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf := by
-    have : Etale i := hi
-    have : LocallyOfFinitePresentation f := hf
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
     exact inferInstance
 
 /-- Being a morphism of schemes locally of finite presentation is étale local on the source and
@@ -81,10 +83,11 @@ target. -/
 @[stacks 04R3 "locally_finite_presentation"]
 theorem LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget :
     IsEtaleLocalOnSourceAndTarget
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := LocallyOfFinitePresentation.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
 end AlgebraicGeometry
 
 end
+end Stacks

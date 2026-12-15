@@ -89,24 +89,26 @@ are crossed only where a short complex or a morphism is passed, which unificatio
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
 /-- Global sections of `𝒪_{Spec R}`-modules is left exact: it is right adjoint to `~`. -/
 instance moduleSpecΓFunctor_preservesFiniteLimits :
-    PreservesFiniteLimits (moduleSpecΓFunctor (R := R)) := by
-  have := (tilde.adjunction (R := R)).rightAdjoint_preservesLimits
+    PreservesFiniteLimits (AlgebraicGeometry.moduleSpecΓFunctor (R := R)) := by
+  have := (AlgebraicGeometry.tilde.adjunction (R := R)).rightAdjoint_preservesLimits
   infer_instance
 
 /-- **Serre vanishing in the form used below.** If `0 → A → E → B → 0` is a short exact sequence
@@ -114,18 +116,18 @@ of `𝒪_{Spec R}`-modules with `A` quasi-coherent, then `Γ(Spec R, E) → Γ(S
 as a map of abelian groups: the long exact cohomology sequence continues into
 `H¹(Spec R, A) = 0`. -/
 theorem epi_secF_map_g_of_shortExact
-    {S : ShortComplex (SheafOfModules.{u} (Spec R).ringCatSheaf)} (hS : S.ShortExact)
+    {S : ShortComplex (SheafOfModules.{u} (AlgebraicGeometry.Spec R).ringCatSheaf)} (hS : S.ShortExact)
     [S.X₁.IsQuasicoherent] :
-    Epi ((secF (Spec R).ringCatSheaf (⊤ : Opens (Spec R))).map S.g) := by
+    Epi ((secF (AlgebraicGeometry.Spec R).ringCatSheaf (⊤ : Opens (AlgebraicGeometry.Spec R))).map S.g) := by
   let _ : HasDerivedCategory.{u} AddCommGrpCat.{u} :=
     Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian _
-  let _ : PreservesFiniteLimits (secF (Spec R).ringCatSheaf (⊤ : Opens (Spec R))) :=
+  let _ : PreservesFiniteLimits (secF (AlgebraicGeometry.Spec R).ringCatSheaf (⊤ : Opens (AlgebraicGeometry.Spec R))) :=
     Stacks.SectionsExact.preservesFiniteLimits_secF _ _
-  set F := secF (Spec R).ringCatSheaf (⊤ : Opens (Spec R))
+  set F := secF (AlgebraicGeometry.Spec R).ringCatSheaf (⊤ : Opens (AlgebraicGeometry.Spec R))
   let D := Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives F
   have hz : IsZero ((D.functor 1).obj S.X₁) :=
     Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen
-      (Spec R) S.X₁ ⊤ (isAffineOpen_top _) 1 one_pos
+      (AlgebraicGeometry.Spec R) S.X₁ ⊤ (AlgebraicGeometry.isAffineOpen_top _) 1 one_pos
   have hepi : Epi ((F.rightDerived 0).map S.g) :=
     (ShortComplex.exact_iff_epi _ (hz.eq_of_tgt (D.δ hS 0) 0)).1 (D.exact_δ₁ hS 0)
   rw [← NatIso.naturality_1 (Functor.rightDerivedZeroIsoSelf F) S.g]
@@ -133,20 +135,20 @@ theorem epi_secF_map_g_of_shortExact
 
 /-- Surjectivity of a map on global sections is the same statement for abelian groups and for
 `R`-modules: the two functors agree on the underlying map of sections over `⊤`. -/
-theorem epi_moduleSpecΓFunctor_map_of_epi_secF_map {M N : (Spec R).Modules} (f : M ⟶ N)
-    (h : Epi ((secF (Spec R).ringCatSheaf (⊤ : Opens (Spec R))).map f)) :
-    Epi ((moduleSpecΓFunctor (R := R)).map f) := by
+theorem epi_moduleSpecΓFunctor_map_of_epi_secF_map {M N : (AlgebraicGeometry.Spec R).Modules} (f : M ⟶ N)
+    (h : Epi ((secF (AlgebraicGeometry.Spec R).ringCatSheaf (⊤ : Opens (AlgebraicGeometry.Spec R))).map f)) :
+    Epi ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map f) := by
   rw [ModuleCat.epi_iff_surjective]
   exact (AddCommGrpCat.epi_iff_surjective _).1 h
 
 /-- Global sections carry a short exact sequence of `𝒪_{Spec R}`-modules with quasi-coherent
 kernel to a short exact sequence of `R`-modules. -/
-theorem shortExact_map_moduleSpecΓFunctor {S : ShortComplex (Spec R).Modules}
+theorem shortExact_map_moduleSpecΓFunctor {S : ShortComplex (AlgebraicGeometry.Spec R).Modules}
     (hS : S.ShortExact) [S.X₁.IsQuasicoherent] :
-    (S.map (moduleSpecΓFunctor (R := R))).ShortExact :=
+    (S.map (AlgebraicGeometry.moduleSpecΓFunctor (R := R))).ShortExact :=
   have := hS.mono_f
   { exact := hS.exact.map_of_mono_of_preservesKernel _ ‹Mono S.f› inferInstance
-    mono_f := show Mono ((moduleSpecΓFunctor (R := R)).map S.f) from inferInstance
+    mono_f := show Mono ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map S.f) from inferInstance
     epi_g := epi_moduleSpecΓFunctor_map_of_epi_secF_map R S.g
       (epi_secF_map_g_of_shortExact R (S := S) hS) }
 
@@ -155,37 +157,37 @@ of a short exact sequence of `𝒪_{Spec R}`-modules whose outer terms are quasi
 quasi-coherent: global sections of the sequence are again short exact by Serre vanishing, and the
 counit `Γ(-)^~ ⟶ 𝟭` of the tilde–Gamma adjunction is then an isomorphism of short exact sequences
 on the outer terms, hence on the middle one by the short five lemma. -/
-theorem isQuasicoherent_X₂_of_shortExact {S : ShortComplex (Spec R).Modules} (hS : S.ShortExact)
+theorem isQuasicoherent_X₂_of_shortExact {S : ShortComplex (AlgebraicGeometry.Spec R).Modules} (hS : S.ShortExact)
     [S.X₁.IsQuasicoherent] [S.X₃.IsQuasicoherent] : S.X₂.IsQuasicoherent := by
-  let φ : S.map (moduleSpecΓFunctor (R := R) ⋙ tilde.functor R) ⟶ S.map (𝟭 ((Spec R).Modules)) :=
-    S.mapNatTrans Scheme.Modules.fromTildeΓNatTrans
-  have h₁ : IsIso φ.τ₁ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₁
-  have h₃ : IsIso φ.τ₃ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₃
-  exact (isQuasicoherent_iff_isIso_fromTildeΓ S.X₂).2
+  let φ : S.map (AlgebraicGeometry.moduleSpecΓFunctor (R := R) ⋙ AlgebraicGeometry.tilde.functor R) ⟶ S.map (𝟭 ((AlgebraicGeometry.Spec R).Modules)) :=
+    S.mapNatTrans AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans
+  have h₁ : IsIso φ.τ₁ := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₁
+  have h₃ : IsIso φ.τ₃ := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₃
+  exact (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ S.X₂).2
     (ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ φ
-      ((shortExact_map_moduleSpecΓFunctor R hS).map_of_exact (tilde.functor R)) hS)
+      ((shortExact_map_moduleSpecΓFunctor R hS).map_of_exact (AlgebraicGeometry.tilde.functor R)) hS)
 
 /-- The zero module is quasi-coherent, being `0̃`. -/
 instance isQuasicoherent_containsZero :
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).ContainsZero where
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).ContainsZero where
   exists_zero := by
     obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := ModuleCat.{u} R)
-    exact ⟨(tilde.functor R).obj Z, (tilde.functor R).map_isZero hZ, inferInstance⟩
+    exact ⟨(AlgebraicGeometry.tilde.functor R).obj Z, (AlgebraicGeometry.tilde.functor R).map_isZero hZ, inferInstance⟩
 
 /-- Quasi-coherent modules on `Spec R` are closed under cokernels. -/
 instance isQuasicoherent_isClosedUnderCokernels :
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).IsClosedUnderCokernels where
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).IsClosedUnderCokernels where
   cokernels_le := by
     rintro _ ⟨f, k, hk, h₁, h₂⟩
     have := h₁
     have := h₂
-    exact (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
+    exact (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk)
       (Scheme.Modules.isQuasicoherent_cokernel f)
 
 /-- Quasi-coherent modules on `Spec R` are closed under extensions. -/
 instance isQuasicoherent_isClosedUnderExtensions :
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).IsClosedUnderExtensions where
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).IsClosedUnderExtensions where
   prop_X₂_of_shortExact {S} hS h₁ h₃ := by
     have : S.X₁.IsQuasicoherent := h₁
     have : S.X₃.IsQuasicoherent := h₃
@@ -194,17 +196,17 @@ instance isQuasicoherent_isClosedUnderExtensions :
 /-- **Quasi-coherent modules on an affine scheme form a weak Serre subcategory**: they contain
 zero, are closed under isomorphisms, and are closed under kernels, cokernels and extensions. -/
 instance isQuasicoherent_isWeakSerreClass :
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)) where
 
 /-- The five-term formulation of `isQuasicoherent_isWeakSerreClass`: in an exact sequence
 `A₀ → A₁ → A₂ → A₃ → A₄` of `𝒪_{Spec R}`-modules with the four outer terms quasi-coherent, the
 middle term is quasi-coherent. -/
 theorem isQuasicoherent_isWeakSerre :
-    WeakSerre.IsWeakSerre (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) :=
+    WeakSerre.IsWeakSerre (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf) :=
   ⟨inferInstance,
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).exists_prop_of_isWeakSerreClass,
-    fun E h₀ h₁ h₃ h₄ ↦ ObjectProperty.prop_mid_of_exact₄
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_obj₂_of_exact
+    (CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)),
+    fun E h₀ h₁ h₃ h₄ ↦ CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+      (CategoryTheory.ObjectProperty.prop_obj₂_of_exact (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf))
       E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄⟩
 
 /-- `D_QCoh(𝒪_{Spec R})`, the complexes with quasi-coherent cohomology, is a strictly full
@@ -213,11 +215,12 @@ saturated triangulated subcategory of `D(𝒪_{Spec R})`.
 The derived category is taken at a free `[HasDerivedCategory.{w} (Spec R).Modules]` binder: the
 weak Serre property of quasi-coherence is a statement about `𝒪_{Spec R}`-modules and says nothing
 about any model of the derived category, so the conclusion holds at every one. -/
-instance derivedQuasicoherent_isTriangulated [HasDerivedCategory.{w} (Spec R).Modules] :
-    (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).IsTriangulated :=
+instance derivedQuasicoherent_isTriangulated [HasDerivedCategory.{w} (AlgebraicGeometry.Spec R).Modules] :
+    (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).IsTriangulated :=
   DerivedCategoryB.derivedCategoryB_isTriangulated _ (isQuasicoherent_isWeakSerre R)
 
 end AlgebraicGeometry
 
 end
+end Stacks

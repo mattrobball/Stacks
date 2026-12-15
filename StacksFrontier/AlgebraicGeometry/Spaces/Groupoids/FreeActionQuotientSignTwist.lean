@@ -55,15 +55,17 @@ site-level spelling of [Stacks, Tag 0727] is available for an actual quotient, w
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (V : BigFppfOver B S hS) (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsFreelyOnNonemptyPoints (underlyingOver B hS V) G a) (χ : G →* ℤˣ)
@@ -83,9 +85,9 @@ rank one half is freeActionChartTwistOverIso"]
 def freeActionChartSectionsEquiv
     (F : Sheaf (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))
       AddCommGrpCat.{u + 1}) :
-    characterSections (freeActionQuotientChart G B S hS V a ha)
+    CategoryTheory.characterSections (freeActionQuotientChart G B S hS V a ha)
         (freeActionChartAut G B S hS V a ha) χ F.obj ≃+
-      (characterTwistTensor F.obj (freeActionChartAut G B S hS V a ha) χ
+      (CategoryTheory.characterTwistTensor F.obj (freeActionChartAut G B S hS V a ha) χ
         (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))).obj.obj
         (op (SpacesEtale.final B S hS (actionQuotientSpace G B S hS V a ha))) :=
   (isTorsorObject_freeActionChartAut G B S hS V a ha).twistTensorSectionsEquiv χ
@@ -104,11 +106,12 @@ def freeActionChartTwistOverIso :
         (AddCommGrpCat.of (ULift.{u + 1} ℤ)) ≅
       ((SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha)).overPullback
           AddCommGrpCat.{u + 1} (freeActionQuotientChart G B S hS V a ha)).obj
-        (characterTwist (freeActionQuotientChart G B S hS V a ha)
+        (CategoryTheory.characterTwist (freeActionQuotientChart G B S hS V a ha)
           (freeActionChartAut G B S hS V a ha) χ
           (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))) :=
-  characterTwistOverIso (isTorsorObject_freeActionChartAut G B S hS V a ha) χ
+  CategoryTheory.characterTwistOverIso (isTorsorObject_freeActionChartAut G B S hS V a ha) χ
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,18 +34,20 @@ of the glued relations, and its two projections are the limits of the projection
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Open subsystems and limits -/
 
 section OpenSubsystem
 
-variable {J : Type w} [Category.{v} J] {D E : J ⥤ Scheme.{u}} (ν : E ⟶ D)
-  [∀ j, IsOpenImmersion (ν.app j)]
+variable {J : Type w} [Category.{v} J] {D E : J ⥤ AlgebraicGeometry.Scheme.{u}} (ν : E ⟶ D)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (ν.app j)]
   (hν : ∀ ⦃j k : J⦄ (u : j ⟶ k), D.map u ⁻¹ᵁ (ν.app k).opensRange = (ν.app j).opensRange)
 
 include hν in
@@ -56,7 +58,7 @@ lemma preimage_opensRange_eq_of_isCofiltered [IsCofiltered J] (c : Cone D) (j k 
   have h : ∀ ⦃i l : J⦄ (u : i ⟶ l),
       c.π.app i ⁻¹ᵁ (ν.app i).opensRange = c.π.app l ⁻¹ᵁ (ν.app l).opensRange := by
     intro i l u
-    rw [← hν u, ← Scheme.Hom.comp_preimage, c.w u]
+    rw [← hν u, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w u]
   rw [← h (IsCofiltered.minToLeft j k), h (IsCofiltered.minToRight j k)]
 
 variable [IsCofiltered J] {cD : Cone D} (hD : IsLimit cD) {cE : Cone E} (hE : IsLimit cE)
@@ -68,7 +70,7 @@ of limits induced by a natural transformation with open-immersion components who
 cut out by the transition morphisms is the inclusion of the inverse image of the image at any
 stage, up to isomorphism. -/
 lemma exists_eq_comp_ι_of_isLimit (j₀ : J) :
-    ∃ e : cE.pt ≅ (cD.π.app j₀ ⁻¹ᵁ (ν.app j₀).opensRange : Scheme.{u}),
+    ∃ e : cE.pt ≅ (cD.π.app j₀ ⁻¹ᵁ (ν.app j₀).opensRange : AlgebraicGeometry.Scheme.{u}),
       νL = e.hom ≫ (cD.π.app j₀ ⁻¹ᵁ (ν.app j₀).opensRange).ι := by
   set Q := cD.π.app j₀ ⁻¹ᵁ (ν.app j₀).opensRange
   have hU : ∀ j, cD.π.app j ⁻¹ᵁ (ν.app j).opensRange = Q := fun j ↦
@@ -84,14 +86,14 @@ lemma exists_eq_comp_ι_of_isLimit (j₀ : J) :
       ← NatTrans.comp_app, iso.inv_hom_id, NatTrans.id_app, Category.id_comp]
   have h1 : Q.ι ≫ cD.π.app j = c'.π.app j ≫ ν.app j := by
     change _ = ((cD.π.app j).resLE (V j) Q (hU j).ge ≫ iso.inv.app j) ≫ ν.app j
-    rw [Category.assoc, hinv, Scheme.Hom.resLE_comp_ι]
+    rw [Category.assoc, hinv, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   rw [hνL, Category.assoc, h1]
   exact (congrArg (· ≫ ν.app j) (IsLimit.conePointUniqueUpToIso_hom_comp hE hc' j)).symm.trans
     (Category.assoc _ _ _)
 
 include hν hD hE hνL in
 /-- **The limit of an open subsystem is an open subscheme of the limit.** -/
-theorem isOpenImmersion_of_isLimit : IsOpenImmersion νL := by
+theorem isOpenImmersion_of_isLimit : AlgebraicGeometry.IsOpenImmersion νL := by
   obtain ⟨e, he⟩ := exists_eq_comp_ι_of_isLimit ν hν hD hE νL hνL
     (IsCofiltered.nonempty (C := J)).some
   rw [he]
@@ -99,35 +101,35 @@ theorem isOpenImmersion_of_isLimit : IsOpenImmersion νL := by
 
 include hν hD hE hνL in
 /-- **The limit of an open subsystem is the inverse image of the open at any stage.** -/
-theorem preimage_opensRange_of_isLimit [IsOpenImmersion νL] (j : J) :
+theorem preimage_opensRange_of_isLimit [AlgebraicGeometry.IsOpenImmersion νL] (j : J) :
     cD.π.app j ⁻¹ᵁ (ν.app j).opensRange = νL.opensRange := by
   obtain ⟨e, he⟩ := exists_eq_comp_ι_of_isLimit ν hν hD hE νL hνL j
   refine TopologicalSpace.Opens.ext ?_
-  rw [Scheme.Hom.coe_opensRange, he, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, he, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     (ConcreteCategory.bijective_of_isIso e.hom.base).surjective.range_eq, Set.image_univ,
-    Scheme.Opens.range_ι]
+    AlgebraicGeometry.Scheme.Opens.range_ι]
 
 end OpenSubsystem
 
 /-- Two morphisms out of a scheme covered by the images of two open immersions agree as soon as
 they agree on both. -/
-lemma Scheme.hom_ext_of_sup_eq_top {A B K Y : Scheme.{u}} (a : A ⟶ K) (b : B ⟶ K)
-    [IsOpenImmersion a] [IsOpenImmersion b] (hcover : a.opensRange ⊔ b.opensRange = ⊤)
+lemma Scheme.hom_ext_of_sup_eq_top {A B K Y : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ K) (b : B ⟶ K)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] (hcover : a.opensRange ⊔ b.opensRange = ⊤)
     {f g : K ⟶ Y} (ha : a ≫ f = a ≫ g) (hb : b ≫ f = b ≫ g) : f = g := by
-  refine Scheme.hom_ext_of_forall _ _ fun x ↦ ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_forall _ _ fun x ↦ ?_
   have hx : x ∈ a.opensRange ⊔ b.opensRange := hcover ▸ trivial
   rcases TopologicalSpace.Opens.mem_sup.mp hx with hxa | hxb
   · refine ⟨a.opensRange, hxa, ?_⟩
-    rw [← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, Category.assoc, ha]
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, Category.assoc, ha]
   · refine ⟨b.opensRange, hxb, ?_⟩
-    rw [← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, Category.assoc, hb]
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, Category.assoc, hb]
 
 /-! ### The limit of the glued relations -/
 
 section Limit
 
-variable {J : Type w} [Category.{v} J] {Dw Dv Dp : J ⥤ Scheme.{u}} (ι : Dw ⟶ Dv) (d : Dw ⟶ Dp)
-  [∀ j, IsOpenImmersion (ι.app j)] [∀ j, IsOpenImmersion (d.app j)]
+variable {J : Type w} [Category.{v} J] {Dw Dv Dp : J ⥤ AlgebraicGeometry.Scheme.{u}} (ι : Dw ⟶ Dv) (d : Dw ⟶ Dp)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (ι.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (d.app j)]
   (hα : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dv.map u ⁻¹ᵁ (ι.app k).opensRange = (ι.app j).opensRange)
   (hβ : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dp.map u ⁻¹ᵁ (d.app k).opensRange = (d.app j).opensRange)
   {cV : Cone Dv} (hV : IsLimit cV) {cW : Cone Dw} (hW : IsLimit cW)
@@ -137,56 +139,56 @@ variable {J : Type w} [Category.{v} J] {Dw Dv Dp : J ⥤ Scheme.{u}} (ι : Dw �
 
 include hα hV hW hιL in
 /-- The limit of the open subsystem `W` of `V` is an open immersion. -/
-lemma isOpenImmersion_ιL [IsCofiltered J] : IsOpenImmersion ιL :=
+lemma isOpenImmersion_ιL [IsCofiltered J] : AlgebraicGeometry.IsOpenImmersion ιL :=
   isOpenImmersion_of_isLimit ι hα hV hW ιL hιL
 
 include hβ hP hW hdL in
 /-- The limit of the diagonals is an open immersion. -/
-lemma isOpenImmersion_dL [IsCofiltered J] : IsOpenImmersion dL :=
+lemma isOpenImmersion_dL [IsCofiltered J] : AlgebraicGeometry.IsOpenImmersion dL :=
   isOpenImmersion_of_isLimit d hβ hP hW dL hdL
 
 variable (p₂L : cP.pt ⟶ cW.pt)
-  {K : Scheme.{u}} (dK : cV.pt ⟶ K) (eK : cP.pt ⟶ K) [IsOpenImmersion dK] [IsOpenImmersion eK]
+  {K : AlgebraicGeometry.Scheme.{u}} (dK : cV.pt ⟶ K) (eK : cP.pt ⟶ K) [AlgebraicGeometry.IsOpenImmersion dK] [AlgebraicGeometry.IsOpenImmersion eK]
   (sK : K ⟶ cV.pt) (hdsK : dK ≫ sK = 𝟙 _) (hesK : eK ≫ sK = p₂L ≫ ιL)
   (hde : ιL ≫ dK = dL ≫ eK) (hcover : dK.opensRange ⊔ eK.opensRange = ⊤)
 
 include hdsK hesK hde in
-omit [IsOpenImmersion dK] [IsOpenImmersion eK] in
+omit [AlgebraicGeometry.IsOpenImmersion dK] [AlgebraicGeometry.IsOpenImmersion eK] in
 /-- A point of the first piece of `K` lies in the second piece exactly when it comes from `W`. -/
 lemma mem_range_ιL_iff (v : cV.pt) : v ∈ Set.range ιL ↔ dK v ∈ Set.range eK := by
   constructor
   · rintro ⟨w, rfl⟩
-    exact ⟨dL w, by rw [← Scheme.Hom.comp_apply, ← hde, Scheme.Hom.comp_apply]⟩
+    exact ⟨dL w, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hde, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   · rintro ⟨q, hq⟩
     refine ⟨p₂L q, ?_⟩
     have h1 : sK (dK v) = v := by
-      rw [← Scheme.Hom.comp_apply, hdsK]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hdsK]
       rfl
     have h2 : sK (eK q) = ιL (p₂L q) := by
-      rw [← Scheme.Hom.comp_apply, hesK, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hesK, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rw [← h1, ← hq, h2]
 
 include hdsK hesK hde in
-omit [IsOpenImmersion dK] in
+omit [AlgebraicGeometry.IsOpenImmersion dK] in
 /-- A point of the second piece of `K` lies in the first piece exactly when it comes from `W`. -/
 lemma mem_range_dL_iff (q : cP.pt) : q ∈ Set.range dL ↔ eK q ∈ Set.range dK := by
   constructor
   · rintro ⟨w, rfl⟩
-    exact ⟨ιL w, by rw [← Scheme.Hom.comp_apply, hde, Scheme.Hom.comp_apply]⟩
+    exact ⟨ιL w, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hde, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   · rintro ⟨v, hv⟩
     obtain ⟨w, rfl⟩ := (mem_range_ιL_iff ιL dL p₂L dK eK sK hdsK hesK hde v).mpr ⟨_, hv.symm⟩
     refine ⟨w, eK.isOpenEmbedding.injective ?_⟩
-    rw [← hv, ← Scheme.Hom.comp_apply, ← hde, Scheme.Hom.comp_apply]
+    rw [← hv, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hde, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
-variable [IsOpenImmersion ιL]
+variable [AlgebraicGeometry.IsOpenImmersion ιL]
 
 include hdsK hesK hde in
-omit [IsOpenImmersion ιL] in
+omit [AlgebraicGeometry.IsOpenImmersion ιL] in
 /-- The two pieces of `K` meet in the image of `W`. -/
 lemma range_inf_eq_range_comp :
     Set.range ((dK.opensRange ⊓ eK.opensRange).ι) = Set.range (ιL ≫ dK) := by
   refine Set.ext fun x ↦ ?_
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   constructor
   · rintro ⟨⟨v, rfl⟩, hx⟩
     obtain ⟨w, rfl⟩ := (mem_range_ιL_iff ιL dL p₂L dK eK sK hdsK hesK hde v).mpr hx
@@ -197,8 +199,8 @@ lemma range_inf_eq_range_comp :
 /-- The intersection of the two pieces of `K`, identified with the limit `W` of the open
 subsystem. -/
 noncomputable def gluedRelationInterIso :
-    ((dK.opensRange ⊓ eK.opensRange : K.Opens) : Scheme.{u}) ≅ cW.pt :=
-  IsOpenImmersion.isoOfRangeEq _ (ιL ≫ dK)
+    ((dK.opensRange ⊓ eK.opensRange : K.Opens) : AlgebraicGeometry.Scheme.{u}) ≅ cW.pt :=
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq _ (ιL ≫ dK)
     (range_inf_eq_range_comp ιL dL p₂L dK eK sK hdsK hesK hde)
 
 /-- The isomorphism `gluedRelationInterIso` followed by the open immersion `W ⟶ K` through the
@@ -206,26 +208,26 @@ first piece is the inclusion of the intersection of the two pieces of `K`. -/
 lemma gluedRelationInterIso_hom_fac :
     (gluedRelationInterIso ιL dL p₂L dK eK sK hdsK hesK hde).hom ≫ ιL ≫ dK =
       (dK.opensRange ⊓ eK.opensRange).ι :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The cone from the first piece of `K` to `V`. -/
 noncomputable abbrev gluedRelationConeLeft :
-    (Functor.const J).obj (dK.opensRange : Scheme.{u}) ⟶ Dv :=
+    (Functor.const J).obj (dK.opensRange : AlgebraicGeometry.Scheme.{u}) ⟶ Dv :=
   (Functor.const J).map dK.isoOpensRange.inv ≫ cV.π
 
 /-- The cone from the second piece of `K` to `P`. -/
 noncomputable abbrev gluedRelationConeRight :
-    (Functor.const J).obj (eK.opensRange : Scheme.{u}) ⟶ Dp :=
+    (Functor.const J).obj (eK.opensRange : AlgebraicGeometry.Scheme.{u}) ⟶ Dp :=
   (Functor.const J).map eK.isoOpensRange.inv ≫ cP.π
 
 /-- The cone from the intersection of the two pieces of `K` to `W`. -/
 noncomputable abbrev gluedRelationConeInter :
-    (Functor.const J).obj ((dK.opensRange ⊓ eK.opensRange : K.Opens) : Scheme.{u}) ⟶ Dw :=
+    (Functor.const J).obj ((dK.opensRange ⊓ eK.opensRange : K.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Dw :=
   (Functor.const J).map
     (gluedRelationInterIso ιL dL p₂L dK eK sK hdsK hesK hde).hom ≫ cW.π
 
 include hιL in
-omit [∀ j, IsOpenImmersion (ι.app j)] in
+omit [∀ j, AlgebraicGeometry.IsOpenImmersion (ι.app j)] in
 /-- On the intersection of the two pieces of `K`, the leg of `gluedRelationConeLeft` agrees with
 the leg of `gluedRelationConeInter` followed by `ι`. -/
 lemma gluedRelationCone_hXW (j : J) :
@@ -236,13 +238,13 @@ lemma gluedRelationCone_hXW (j : J) :
   have key : K.homOfLE (inf_le_left : dK.opensRange ⊓ eK.opensRange ≤ dK.opensRange) ≫
       dK.isoOpensRange.inv =
       (gluedRelationInterIso ιL dL p₂L dK eK sK hdsK hesK hde).hom ≫ ιL := by
-    rw [← cancel_mono dK, Category.assoc, Scheme.Hom.isoOpensRange_inv_comp, Scheme.homOfLE_ι,
+    rw [← cancel_mono dK, Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, AlgebraicGeometry.Scheme.homOfLE_ι,
       Category.assoc, gluedRelationInterIso_hom_fac]
   simp only [NatTrans.comp_app, Functor.const_map_app, Category.assoc]
   rw [← hιL, reassoc_of% key]
 
 include hdL hde in
-omit [∀ j, IsOpenImmersion (d.app j)] in
+omit [∀ j, AlgebraicGeometry.IsOpenImmersion (d.app j)] in
 /-- On the intersection of the two pieces of `K`, the leg of `gluedRelationConeRight` agrees with
 the leg of `gluedRelationConeInter` followed by `d`. -/
 lemma gluedRelationCone_hYW (j : J) :
@@ -253,7 +255,7 @@ lemma gluedRelationCone_hYW (j : J) :
   have key : K.homOfLE (inf_le_right : dK.opensRange ⊓ eK.opensRange ≤ eK.opensRange) ≫
       eK.isoOpensRange.inv =
       (gluedRelationInterIso ιL dL p₂L dK eK sK hdsK hesK hde).hom ≫ dL := by
-    rw [← cancel_mono eK, Category.assoc, Scheme.Hom.isoOpensRange_inv_comp, Scheme.homOfLE_ι,
+    rw [← cancel_mono eK, Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, AlgebraicGeometry.Scheme.homOfLE_ι,
       Category.assoc, ← hde, gluedRelationInterIso_hom_fac]
   simp only [NatTrans.comp_app, Functor.const_map_app, Category.assoc]
   rw [← hdL, reassoc_of% key]
@@ -278,10 +280,10 @@ lemma gluedRelationCone_π_app (j : J) :
 
 /-- A morphism out of `K` agrees with a morphism out of an open piece `a` of `K` as soon as it does
 on the open piece, viewed as a subscheme. -/
-private lemma comp_eq_of_opensRange_ι_comp_eq {A K Y Z : Scheme.{u}} (a : A ⟶ K)
-    [IsOpenImmersion a] (L : K ⟶ Y) (c : A ⟶ Z) (g : Z ⟶ Y)
+private lemma comp_eq_of_opensRange_ι_comp_eq {A K Y Z : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ K)
+    [AlgebraicGeometry.IsOpenImmersion a] (L : K ⟶ Y) (c : A ⟶ Z) (g : Z ⟶ Y)
     (h : a.opensRange.ι ≫ L = (a.isoOpensRange.inv ≫ c) ≫ g) : a ≫ L = c ≫ g := by
-  nth_rw 1 [← Scheme.Hom.isoOpensRange_hom_ι a]
+  nth_rw 1 [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι a]
   rw [Category.assoc, h, Category.assoc]
   exact Iso.hom_inv_id_assoc _ _
 
@@ -321,8 +323,8 @@ noncomputable def isLimitGluedRelationCone [IsCofiltered J] :
   · intro j
     ext x
     have hx : dK (dK.isoOpensRange.inv x) = (dK.opensRange).ι x := by
-      rw [← Scheme.Hom.comp_apply, Scheme.Hom.isoOpensRange_inv_comp]
-    simp only [NatTrans.comp_app, Functor.const_map_app, Scheme.Hom.comp_preimage,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
+    simp only [NatTrans.comp_app, Functor.const_map_app, AlgebraicGeometry.Scheme.Hom.comp_preimage,
       preimage_opensRange_of_isLimit ι hα hV hW ιL hιL j]
     change dK.isoOpensRange.inv x ∈ Set.range ιL ↔ (dK.opensRange).ι x ∈ Set.range eK
     rw [← hx]
@@ -330,8 +332,8 @@ noncomputable def isLimitGluedRelationCone [IsCofiltered J] :
   · intro j
     ext y
     have hy : eK (eK.isoOpensRange.inv y) = (eK.opensRange).ι y := by
-      rw [← Scheme.Hom.comp_apply, Scheme.Hom.isoOpensRange_inv_comp]
-    simp only [NatTrans.comp_app, Functor.const_map_app, Scheme.Hom.comp_preimage,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
+    simp only [NatTrans.comp_app, Functor.const_map_app, AlgebraicGeometry.Scheme.Hom.comp_preimage,
       preimage_opensRange_of_isLimit d hβ hP hW dL hdL j]
     change eK.isoOpensRange.inv y ∈ Set.range dL ↔ (eK.opensRange).ι y ∈ Set.range dK
     rw [← hy]
@@ -364,3 +366,4 @@ lemma gluedRelationLeg_proj (p : Dp ⟶ Dw) (hp : d ≫ p = 𝟙 Dw) (pL : cP.pt
 end Limit
 
 end AlgebraicGeometry
+end Stacks

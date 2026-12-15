@@ -165,10 +165,10 @@ theorem schemeBaseChangeGradedHom_of_one (W : X.AffineZariskiSite) (W' : X'.Affi
     schemeBaseChangeGradedHom g E E' hE W W' h
         (DirectSum.of ((schemeSheafGradedAlgebra E
           (isQuasicoherentPieces_of_isQuasicoherent E)).sectionPieces W.toOpens) 1
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op W.toOpens) x)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W.toOpens) x)) =
       DirectSum.of ((schemeSheafGradedAlgebra E'
           (isQuasicoherentPieces_of_isQuasicoherent E')).sectionPieces W'.toOpens) 1
-        ((Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op W'.toOpens)
           (E'.val.map (homOfLE h).op
             (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _ hE.inv).val.app
               (op W.toOpens) x))) :=
@@ -225,7 +225,7 @@ theorem sectionHom_comp_baseChangeGradedHom (W : X.AffineZariskiSite)
       Stacks.AlgebraicGeometry.ProjBundleSurjection.sectionHom_strHom,
       Stacks.ProjectiveBundle.schemeBaseChangeGradedHom_strHom]
   · have hm : Stacks.SymTwistChart.symOne F (isQuasicoherentPieces_of_isQuasicoherent F) m =
-        (Scheme.Modules.symmetricAlgebraGen X F).val.app (op W.toOpens) m :=
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op W.toOpens) m :=
       (Stacks.SymGraded.AffinePieces.symmetricAlgebraGen_app_eq F W.toOpens m).symm
     rw [hm, GradedRingHom.comp_apply, GradedRingHom.comp_apply]
     refine (congrArg _
@@ -239,7 +239,7 @@ theorem sectionHom_comp_baseChangeGradedHom (W : X.AffineZariskiSite)
         (Stacks.ProjectiveBundle.schemeBaseChangeGradedHom_of_one g G G' eG W W' h _)).symm
     refine congrArg (fun z => DirectSum.of ((schemeSheafGradedAlgebra G'
       (isQuasicoherentPieces_of_isQuasicoherent G')).sectionPieces W'.toOpens) 1
-        ((Scheme.Modules.symmetricAlgebraGen X' G').val.app (op W'.toOpens) z)) ?_
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' G').val.app (op W'.toOpens) z)) ?_
     exact (PresheafOfModules.naturality_apply u'.val (homOfLE h).op _).trans
       (congrArg (G'.val.map (homOfLE h).op) (homEquiv_inv_app_comp g u u' eF eG hu W.toOpens m))
 

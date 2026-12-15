@@ -98,6 +98,7 @@ together with `[IsScalarTower ℚ R S]`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- For `k` algebraically closed and `S` a finite-type `k`-algebra with maximal ideal `𝔪`, the
@@ -297,3 +298,5 @@ theorem nonzerodivisor_of_hasFreeSummandDifferential
     simpa only [Ideal.span_singleton_pow] using mem_span_pow_of_derivation_eq_one hθ ha n
   rwa [Ideal.iInf_pow_eq_bot_of_isLocalRing _ fun hc => hfu (Ideal.span_singleton_eq_top.mp hc),
     Ideal.mem_bot] at hain
+end
+end Stacks

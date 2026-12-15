@@ -120,7 +120,7 @@ theorem isRadical_X_zero_mul_X_one :
       ((dvd_mul_left _ _).trans hy))
 
 /-- **`k[x, y]/(xy)` is reduced.** -/
-theorem isReduced_nodalPlaneAlgebra : IsReduced (nodalPlaneAlgebra k) :=
+theorem isReduced_nodalPlaneAlgebra : _root_.IsReduced (nodalPlaneAlgebra k) :=
   (Ideal.isRadical_iff_quotient_reduced _).mp
     (isRadical_iff_span_singleton.mp (isRadical_X_zero_mul_X_one k))
 
@@ -362,7 +362,7 @@ sense of Tag 0C49, over any perfect base field. -/
 theorem isNodalAlgebra_nodalPlaneLocalRing (K : Type u) [Field K] [PerfectField K]
     [Algebra K (nodalPlaneLocalRing k)] :
     IsNodalAlgebra K (nodalPlaneLocalRing k) := by
-  have hred : IsReduced (nodalPlaneAlgebra k) := isReduced_nodalPlaneAlgebra k
+  have hred : _root_.IsReduced (nodalPlaneAlgebra k) := isReduced_nodalPlaneAlgebra k
   rw [isNodalAlgebra_iff_isReduced_and_hasNodalQuadraticRelation]
   exact ⟨inferInstance, hasNodalQuadraticRelation_nodalPlaneLocalRing k⟩
 
@@ -407,7 +407,7 @@ def nodalPlaneStalkRingEquiv :
 curve has Krull dimension one, so the point is a singular point of a curve and not a
 zero-dimensional degeneration. -/
 theorem ringKrullDim_nodalPlaneLocalRing : ringKrullDim (nodalPlaneLocalRing k) = 1 := by
-  have hred : IsReduced (nodalPlaneAlgebra k) := isReduced_nodalPlaneAlgebra k
+  have hred : _root_.IsReduced (nodalPlaneAlgebra k) := isReduced_nodalPlaneAlgebra k
   exact ringKrullDim_eq_one_of_isReduced_and_hasNodalQuadraticRelation
     (nodalPlaneLocalRing k) inferInstance (hasNodalQuadraticRelation_nodalPlaneLocalRing k)
 
@@ -483,7 +483,7 @@ abbrev doubleLinePlaneLocalRing : Type u := Localization.AtPrime (doubleLinePlan
 nonzero square-zero element: an element of `k[x, y]` annihilating `x` modulo `x²` is divisible
 by `x`, hence lies in the ideal of the origin. -/
 theorem not_isReduced_doubleLinePlaneLocalRing :
-    ¬ IsReduced (doubleLinePlaneLocalRing k) := by
+    ¬ _root_.IsReduced (doubleLinePlaneLocalRing k) := by
   intro hred
   have hsq : (algebraMap (doubleLinePlaneAlgebra k) (doubleLinePlaneLocalRing k)
       (Ideal.Quotient.mk _ (MvPolynomial.X 0))) ^ 2 = 0 := by
@@ -543,7 +543,7 @@ theorem not_isNode_doubleLinePlaneScheme [IsAlgClosed k] :
   intro hnode
   have hnodal := (isNode_iff_isNodalAlgebra_stalk_of_isAlgClosed k (doubleLinePlaneScheme k)
     (doubleLinePlaneOrigin k) hnode.isClosed).mp hnode
-  have hredStalk : IsReduced ↥((doubleLinePlaneScheme k).presheaf.stalk
+  have hredStalk : _root_.IsReduced ↥((doubleLinePlaneScheme k).presheaf.stalk
       (doubleLinePlaneOrigin k)) := hnodal.2.1
   exact not_isReduced_doubleLinePlaneLocalRing k
     (isReduced_of_injective (doubleLinePlaneStalkRingEquiv k).symm.toRingHom

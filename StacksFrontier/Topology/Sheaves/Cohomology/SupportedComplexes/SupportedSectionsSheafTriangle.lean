@@ -75,8 +75,8 @@ triangle, which is transported to the chosen derived functors.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.SheafOfModules.SupportedSections

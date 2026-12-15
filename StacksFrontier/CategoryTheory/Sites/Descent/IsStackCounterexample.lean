@@ -34,7 +34,9 @@ of `𝒮`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PlainIsoCounterexample
+open scoped _root_.CategoryTheory
 
 open Opposite
 
@@ -47,11 +49,11 @@ that nothing has to be glued. -/
 /-- A presheaf of subsingletons is a sheaf for any topology whose covering sieves all contain an
 identity: the section over the identity is the only candidate amalgamation, and every equation
 demanded of it holds in a subsingleton. -/
-lemma isSheaf_of_subsingleton {C : Type*} [Category C] (K : GrothendieckTopology C)
+lemma isSheaf_of_subsingleton {C : Type*} [CategoryTheory.Category C] (K : CategoryTheory.GrothendieckTopology C)
     (F : Cᵒᵖ ⥤ Type*) (hsub : ∀ X, Subsingleton (F.obj X))
-    (hid : ∀ (X : C) (S : Sieve X), S ∈ K X → S.arrows (𝟙 X)) :
-    Presheaf.IsSheaf K F := by
-  rw [isSheaf_iff_isSheaf_of_type]
+    (hid : ∀ (X : C) (S : CategoryTheory.Sieve X), S ∈ K X → S.arrows (𝟙 X)) :
+    CategoryTheory.Presheaf.IsSheaf K F := by
+  rw [CategoryTheory.isSheaf_iff_isSheaf_of_type]
   intro X S hS fam _
   refine ⟨fam (𝟙 X) (hid X S hS), fun Y f hf => (hsub _).elim _ _, fun t _ => (hsub _).elim _ _⟩
 
@@ -74,7 +76,7 @@ lemma xor_cocycle (a b c : Bool) : xor a c = xor (xor a b) (xor b c) := by rever
 lemma xor_cancel (a b : Bool) : xor (xor a b) b = a := by revert a b; decide
 
 /-- One object, `Bool` worth of endomorphisms composing by `xor`. -/
-instance categoryPt : Category.{0} Pt where
+instance categoryPt : CategoryTheory.Category.{0} Pt where
   Hom _ _ := Bool
   id _ := false
   comp f g := xor f g
@@ -83,7 +85,7 @@ instance categoryPt : Category.{0} Pt where
   assoc f g h := Bool.xor_assoc f g h
 
 /-- Two objects, exactly one morphism between any two of them. -/
-instance categoryOb : Category.{0} Ob where
+instance categoryOb : CategoryTheory.Category.{0} Ob where
   Hom _ _ := PUnit
   id _ := ⟨⟩
   comp _ _ := ⟨⟩
@@ -95,7 +97,7 @@ instance categoryOb : Category.{0} Ob where
 instance obHomSubsingleton (x y : Ob) : Subsingleton (x ⟶ y) := ⟨fun _ _ => rfl⟩
 
 /-- Every morphism of `Ob` is an isomorphism. -/
-instance obIsIso {x y : Ob} (φ : x ⟶ y) : IsIso φ := ⟨⟨⟩, rfl, rfl⟩
+instance obIsIso {x y : Ob} (φ : x ⟶ y) : CategoryTheory.IsIso φ := ⟨⟨⟩, rfl, rfl⟩
 
 /-- Any two objects of `Ob` are isomorphic. -/
 def obIso (x y : Ob) : x ≅ y where
@@ -122,7 +124,7 @@ lemma isHomLift_iff {x y : Ob} {R S : Pt} (f : R ⟶ S) (φ : x ⟶ y) :
     proj.IsHomLift f φ ↔ xor x.tag y.tag = f := by
   obtain ⟨⟩ := R; obtain ⟨⟩ := S
   refine ⟨fun _ => ?_, fun h => ?_⟩
-  · rw [IsHomLift.eq_of_isHomLift proj f φ, proj_map]
+  · rw [CategoryTheory.IsHomLift.eq_of_isHomLift proj f φ, proj_map]
   · rw [← h, ← proj_map φ]; infer_instance
 
 /-- Every morphism of `Ob` is strongly cartesian over the difference of the tags of its endpoints,
@@ -130,12 +132,12 @@ since it is an isomorphism. -/
 lemma isStronglyCartesian_of_tag {x y : Ob} {R S : Pt} (f : R ⟶ S) (φ : x ⟶ y)
     (h : xor x.tag y.tag = f) : proj.IsStronglyCartesian f φ :=
   have : proj.IsHomLift f φ := (isHomLift_iff f φ).2 h
-  Functor.IsStronglyCartesian.of_isIso proj f φ
+  CategoryTheory.Functor.IsStronglyCartesian.of_isIso proj f φ
 
 /-- `proj` is a fibred category: every morphism of the base is lifted, at either object of `Ob`, by
 the unique morphism with the right difference of tags. -/
 instance projIsFibered : proj.IsFibered :=
-  Functor.IsFibered.of_exists_isStronglyCartesian fun a _ f =>
+  CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian fun a _ f =>
     ⟨⟨xor f a.tag⟩, ⟨⟩, isStronglyCartesian_of_tag f ⟨⟩ (xor_cancel f a.tag)⟩
 
 /-- An object over the base admits a cartesian morphism to another exactly when the difference of
@@ -150,7 +152,7 @@ lemma tag_eq_of_isCartesian {x y : Ob} {R S : Pt} (f : R ⟶ S) (φ : x ⟶ y)
 /-- The subcategory containing just the object with tag `false`. It is not closed under
 isomorphism: the object with tag `true` is isomorphic to it, over the nontrivial automorphism of
 the base. -/
-def tagFalse : ObjectProperty Ob := fun x => x.tag = false
+def tagFalse : CategoryTheory.ObjectProperty Ob := fun x => x.tag = false
 
 /-- Condition (1) of Stacks 04TU in the plain reading holds, and vacuously so: every object of `Ob`
 is isomorphic to the object with tag `false`. -/
@@ -160,7 +162,7 @@ lemma closedUnderStronglyCartesianUpToIso :
   exact ⟨⟨false⟩, rfl, ⟨obIso y ⟨false⟩⟩⟩
 
 /-- Condition (3) of Stacks 04TU in the plain reading holds, for the same reason. -/
-lemma locallyClosedUpToIso (J : GrothendieckTopology Pt) :
+lemma locallyClosedUpToIso (J : CategoryTheory.GrothendieckTopology Pt) :
     Functor.LocallyClosedUpToIso proj tagFalse J := by
   intro _ _ _ _ _ x _
   exact ⟨⟨false⟩, rfl, ⟨obIso x.val ⟨false⟩⟩⟩
@@ -168,19 +170,19 @@ lemma locallyClosedUpToIso (J : GrothendieckTopology Pt) :
 /-! ### `proj` is a stack for the trivial topology -/
 
 /-- Every covering sieve of the trivial topology on `Over Pt.pt` is the maximal one. -/
-lemma arrows_id_of_mem_over {Y : Over Pt.pt} (S : Sieve Y)
-    (hS : S ∈ ((GrothendieckTopology.trivial Pt).over Pt.pt) Y) : S.arrows (𝟙 Y) := by
-  rw [GrothendieckTopology.mem_over_iff, GrothendieckTopology.trivial_covering] at hS
-  have : S = ⊤ := (Sieve.overEquiv Y).injective (by rw [hS, OrderIso.map_top])
+lemma arrows_id_of_mem_over {Y : CategoryTheory.Over Pt.pt} (S : CategoryTheory.Sieve Y)
+    (hS : S ∈ ((CategoryTheory.GrothendieckTopology.trivial Pt).over Pt.pt) Y) : S.arrows (𝟙 Y) := by
+  rw [CategoryTheory.GrothendieckTopology.mem_over_iff, CategoryTheory.GrothendieckTopology.trivial_covering] at hS
+  have : S = ⊤ := (CategoryTheory.Sieve.overEquiv Y).injective (by rw [hS, OrderIso.map_top])
   rw [this]
   trivial
 
 /-- Condition (2) of Stacks 026F: the morphism presheaves have at most one section over each object
 of `Pt/U`, so they are sheaves. -/
 lemma isMorSheaf_trivial (U : Pt) (x y : proj.Fiber U) :
-    Functor.IsMorSheaf proj (GrothendieckTopology.trivial Pt) U x y := by
+    Functor.IsMorSheaf proj (CategoryTheory.GrothendieckTopology.trivial Pt) U x y := by
   obtain ⟨⟩ := U
-  exact isSheaf_of_subsingleton _ _ (fun _ => ⟨fun _ _ => Functor.Fiber.hom_ext rfl⟩)
+  exact isSheaf_of_subsingleton _ _ (fun _ => ⟨fun _ _ => CategoryTheory.Functor.Fiber.hom_ext rfl⟩)
     fun _ S hS => arrows_id_of_mem_over S hS
 
 /-- The three tag equations that a gluing isomorphism of a descent datum produces, combined. -/
@@ -193,17 +195,17 @@ lemma bool_cancel_of_eq (a b f : Bool) (h : a = xor f b) : xor a b = f := by rev
 /-- The tag of a chosen pullback of `a` along `f` differs from the tag of `a` by `f`. -/
 private lemma tag_pullbackFiber {R S : Pt} (a : proj.Fiber S) (f : R ⟶ S) :
     xor (Functor.pullbackFiber proj a f).val.tag a.val.tag = f :=
-  tag_eq_of_isCartesian f (Functor.IsPreFibered.pullbackMap a.property f)
-    (Functor.IsPreFibered.pullbackMap.IsCartesian a.property f)
+  tag_eq_of_isCartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap a.property f)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian a.property f)
 
 /-- The tag of the object a descent datum attaches to an arrow `f` is determined by the tag of the
 object it attaches to the identity: the chosen pullbacks of the two along `f` and the identity are
 glued by a vertical isomorphism, and a vertical morphism of `Ob` forces the tags to agree. -/
-lemma tag_obj_eq {R : Sieve Pt.pt} (D : Functor.SieveDescentDatum proj R)
+lemma tag_obj_eq {R : CategoryTheory.Sieve Pt.pt} (D : Functor.SieveDescentDatum proj R)
     (hid : R.arrows (𝟙 Pt.pt)) {V : Pt} (f : V ⟶ Pt.pt) (hf : R.arrows f) :
     (D.obj f hf).val.tag = xor f (D.obj (𝟙 Pt.pt) hid).val.tag := by
   obtain ⟨⟩ := V
-  have heq : 𝟙 Pt.pt ≫ f = f ≫ 𝟙 Pt.pt := by rw [Category.id_comp, Category.comp_id]
+  have heq : 𝟙 Pt.pt ≫ f = f ≫ 𝟙 Pt.pt := by rw [CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
   refine bool_glue _ _ f
     (Functor.pullbackFiber proj (D.obj f hf) (𝟙 Pt.pt)).val.tag
     (Functor.pullbackFiber proj (D.obj (𝟙 Pt.pt) hid) f).val.tag ?_ ?_ ?_
@@ -215,12 +217,12 @@ lemma tag_obj_eq {R : Sieve Pt.pt} (D : Functor.SieveDescentDatum proj R)
 topology — that is, relative to the maximal sieve — is effective, the object it descends to
 being the one the datum attaches to the identity. -/
 lemma hasEffectiveDescent_trivial :
-    Functor.HasEffectiveDescent proj (GrothendieckTopology.trivial Pt) := by
+    Functor.HasEffectiveDescent proj (CategoryTheory.GrothendieckTopology.trivial Pt) := by
   intro U R hR D
   obtain ⟨⟩ := U
-  rw [GrothendieckTopology.trivial_covering] at hR
+  rw [CategoryTheory.GrothendieckTopology.trivial_covering] at hR
   subst hR
-  have hid : (⊤ : Sieve Pt.pt).arrows (𝟙 Pt.pt) := trivial
+  have hid : (⊤ : CategoryTheory.Sieve Pt.pt).arrows (𝟙 Pt.pt) := trivial
   refine ⟨D.obj (𝟙 Pt.pt) hid, fun _ _ _ => ⟨⟩, fun V f hf => ?_, fun V W Z f hf g hg ε ε' heq =>
     rfl⟩
   have : proj.IsStronglyCartesian f (⟨⟩ : (D.obj f hf).val ⟶ (D.obj (𝟙 Pt.pt) hid).val) :=
@@ -228,7 +230,7 @@ lemma hasEffectiveDescent_trivial :
   exact inferInstanceAs (proj.IsCartesian f (⟨⟩ : (D.obj f hf).val ⟶ (D.obj (𝟙 Pt.pt) hid).val))
 
 /-- `proj` is a stack for the trivial topology. -/
-theorem isStack : Functor.IsStack proj (GrothendieckTopology.trivial Pt) where
+theorem isStack : Functor.IsStack proj (CategoryTheory.GrothendieckTopology.trivial Pt) where
   isFibered := inferInstance
   isMorSheaf := isMorSheaf_trivial
   hasEffectiveDescent := hasEffectiveDescent_trivial
@@ -241,7 +243,7 @@ base with tag `false`. -/
 lemma not_isPreFibered_restrict : ¬ (Functor.restrict proj tagFalse).IsPreFibered := by
   intro h
   have := h
-  obtain ⟨b, φ, hφ⟩ := Functor.IsPreFibered.exists_isCartesian'
+  obtain ⟨b, φ, hφ⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian'
     (p := Functor.restrict proj tagFalse) (a := ⟨⟨false⟩, rfl⟩) (R := Pt.pt) (f := true)
   have h1 : (Functor.restrict proj tagFalse).IsHomLift (R := Pt.pt) (S := Pt.pt) true φ :=
     hφ.toIsHomLift
@@ -254,7 +256,7 @@ lemma not_isPreFibered_restrict : ¬ (Functor.restrict proj tagFalse).IsPreFiber
 /-- The restriction of `proj` to `tagFalse` is not a stack: a stack is in particular a fibred
 category, and this is not even prefibered. -/
 theorem not_isStack_restrict :
-    ¬ Functor.IsStack (Functor.restrict proj tagFalse) (GrothendieckTopology.trivial Pt) :=
+    ¬ Functor.IsStack (Functor.restrict proj tagFalse) (CategoryTheory.GrothendieckTopology.trivial Pt) :=
   fun h => not_isPreFibered_restrict h.isFibered.toIsPreFibered
 
 /-- **Stacks 04TU read with a plain "isomorphic" is false.** `proj` is a stack over the site
@@ -264,10 +266,11 @@ category, yet the full subcategory it cuts out is not a stack. So the fibrewise 
 `CategoryTheory.Functor.IsoOverId` used in `CategoryTheory.Functor.IsStack.fullSubcategory` is
 not a strengthening for convenience but a necessary reading of the source. -/
 theorem plainConditions_not_sufficient :
-    Functor.IsStack proj (GrothendieckTopology.trivial Pt) ∧
+    Functor.IsStack proj (CategoryTheory.GrothendieckTopology.trivial Pt) ∧
       Functor.ClosedUnderStronglyCartesianUpToIso proj tagFalse ∧
-      Functor.LocallyClosedUpToIso proj tagFalse (GrothendieckTopology.trivial Pt) ∧
-      ¬ Functor.IsStack (Functor.restrict proj tagFalse) (GrothendieckTopology.trivial Pt) :=
+      Functor.LocallyClosedUpToIso proj tagFalse (CategoryTheory.GrothendieckTopology.trivial Pt) ∧
+      ¬ Functor.IsStack (Functor.restrict proj tagFalse) (CategoryTheory.GrothendieckTopology.trivial Pt) :=
   ⟨isStack, closedUnderStronglyCartesianUpToIso, locallyClosedUpToIso _, not_isStack_restrict⟩
 
 end CategoryTheory.PlainIsoCounterexample
+end Stacks

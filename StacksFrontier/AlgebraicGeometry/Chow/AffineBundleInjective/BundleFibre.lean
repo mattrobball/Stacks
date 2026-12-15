@@ -213,11 +213,11 @@ only the generic point of the fibre has the right relative dimension. -/
 theorem bundleChainPullbackPi_mem {m m' : ℤ} (hm : m' = m + r) {n : ℕ}
     (a : MilnorChainGroup C sY m n) :
     bundleChainPullbackPi C sX sY f m m' n a.val ∈
-      locallyFiniteDirectSum X (pointsOfDimension C sX m')
+      AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C sX m')
         fun ξ ↦ MilnorKTheory (X.residueField ξ.val) n := by
   classical
   intro W hW
-  obtain ⟨V, hV, hWV⟩ := exists_isCompact_opens_superset (hW.image f.continuous)
+  obtain ⟨V, hV, hWV⟩ := AlgebraicGeometry.exists_isCompact_opens_superset (hW.image f.continuous)
   have hF := a.property V hV
   refine Set.Finite.of_finite_image (f := fun ξ : pointsOfDimension C sX m' ↦ f.base ξ.val)
     ((hF.image fun y : pointsOfDimension C sY m ↦ (y : Y)).subset ?_) ?_

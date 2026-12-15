@@ -54,7 +54,7 @@ statement.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -73,7 +73,7 @@ private theorem exists_ideal_iso_quotient_aux {X : Scheme.{u}} {Z : LocallyRinge
     (heX : eX.hom ≫ (closedSubspace X.toLocallyRingedSpace J k hJ).inclusion = i)
     (U : X.Opens)
     (eU : (U : Scheme).toLocallyRingedSpace ≅ (Spec Γ(X, U)).toLocallyRingedSpace) :
-    ∃ (I : Ideal Γ(X, U)) (e : pullback i U.ι.toLRSHom ≅
+    ∃ (I : Ideal Γ(X, U)) (e : Limits.pullback i U.ι.toLRSHom ≅
         (Spec (CommRingCat.of (Γ(X, U) ⧸ I))).toLocallyRingedSpace),
       pullback.snd i U.ι.toLRSHom ≫ eU.hom =
         e.hom ≫ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).toLRSHom := by
@@ -114,7 +114,7 @@ of a quotient of `Γ(X, U)`. -/
 theorem exists_ideal_iso_quotient_of_isAffineOpen (X : Scheme.{u}) (Z : LocallyRingedSpace.{u})
     (i : Z ⟶ X.toLocallyRingedSpace) [hi : IsClosedImmersion i.toShHom]
     (U : X.Opens) (hU : IsAffineOpen U) :
-    ∃ (I : Ideal Γ(X, U)) (e : pullback i U.ι.toLRSHom ≅
+    ∃ (I : Ideal Γ(X, U)) (e : Limits.pullback i U.ι.toLRSHom ≅
         (Spec (CommRingCat.of (Γ(X, U) ⧸ I))).toLocallyRingedSpace),
       pullback.snd i U.ι.toLRSHom ≫ hU.isoSpec.hom.toLRSHom =
         e.hom ≫ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).toLRSHom := by

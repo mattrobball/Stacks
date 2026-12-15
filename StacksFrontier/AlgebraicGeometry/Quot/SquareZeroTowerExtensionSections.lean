@@ -25,9 +25,10 @@ identification, in the body of the proof of [Stacks Project, Tag 0D3X], of the m
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -53,24 +54,25 @@ theorem comp_inv_eq_of_eq_symm_trans_mapIso_trans_app_trans_eqToIso {𝒜 𝒟 �
 end CategoryTheory
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
 
 /-- **The section `1 ⊗ m` of `𝒪_{X₀} ⊗_{Γ(Y₀)} Iₙ` is the restriction of the class of `g^♯m`**:
 through `AlgebraicGeometry.ProperFlatFibre.towerExtensionIdealIso` it is the restriction to `X₀`,
 along `X₀ ≅ g⁻¹(Y₀)`, of the pullback to `g⁻¹(Y₀)` of the section `g^♯m` of the ideal of
 `g⁻¹(Y₀) ⊆ Xₙ`, for `m ∈ Iₙ = Ker(Γ(Yₙ) → Γ(Y₀))`. -/
 theorem baseRingTensorSection_towerExtensionIdealIso_inv (n : ℕ)
-    (m : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (m : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((ξ ⋙ cartesianProperFlatProjection B S hS).map (homOfLE (Nat.zero_le n)))).op).hom) :
     Space.baseRingTensorSection B S hS (towerSpace ξ 0)
         (Space.baseRingHomOfMap (towerStructureMap ξ 0))
@@ -165,3 +167,4 @@ theorem baseRingTensorSection_towerExtensionIdealIso_inv (n : ℕ)
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

@@ -434,14 +434,14 @@ theorem finite_middle_of_shortExact
     (hM : Module.Finite S.A ((openSectionsFunctor S).obj M))
     (hP : Module.Finite S.A ((openSectionsFunctor S).obj P)) :
     Module.Finite S.A ((openSectionsFunctor S).obj N) := by
-  have hnP : IsNoetherian S.A ((openSectionsFunctor S).obj P) :=
+  have hnP : _root_.IsNoetherian S.A ((openSectionsFunctor S).obj P) :=
     isNoetherian_of_isNoetherianRing_of_finite _ _
   have hrangefg : (LinearMap.range ((openSectionsFunctor S).map i).hom).FG := by
     rw [← Submodule.map_top]
     exact (Module.finite_def.mp hM).map _
   have hrange : Module.Finite S.A (LinearMap.range ((openSectionsFunctor S).map i).hom) :=
     Module.Finite.iff_fg.mpr hrangefg
-  have hrnoeth : IsNoetherian S.A (LinearMap.range ((openSectionsFunctor S).map i).hom) :=
+  have hrnoeth : _root_.IsNoetherian S.A (LinearMap.range ((openSectionsFunctor S).map i).hom) :=
     isNoetherian_of_isNoetherianRing_of_finite _ _
   have hle : LinearMap.ker ((openSectionsFunctor S).map p).hom ≤
       LinearMap.range ((openSectionsFunctor S).map i).hom := by

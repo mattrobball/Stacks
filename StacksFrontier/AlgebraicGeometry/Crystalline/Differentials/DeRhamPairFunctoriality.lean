@@ -36,6 +36,7 @@ a crystal runs on: its cosimplicial structure maps are the maps induced by the p
 * [Stacks Project, Tag 07J5](https://stacks.math.columbia.edu/tag/07J5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,9 +46,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
 universe u w
@@ -279,3 +280,5 @@ theorem termMap_comp {D : DividedPowerRing.{u}} [Algebra A D] (g : (C : Type u) 
       C.dividedPowers D.dividedPowers f g hf hg hgf p ω
 
 end Crystalline.DeRhamPair
+end
+end Stacks

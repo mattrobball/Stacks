@@ -50,28 +50,30 @@ stalks of the closed fibres with the base changes the hypotheses provide.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X X' Y Y' S S' : Scheme.{u}}
+variable {X X' Y Y' S S' : AlgebraicGeometry.Scheme.{u}}
   {iX : X ⟶ X'} {iY : Y ⟶ Y'} {iS : S ⟶ S'}
   {f : X ⟶ Y} {f' : X' ⟶ Y'}
   {pX : X ⟶ S} {pX' : X' ⟶ S'}
   {pY : Y ⟶ S} {pY' : Y' ⟶ S'}
 
 private theorem stalkMap_ker_localized
-    {Z Z' : Scheme.{u}} (i : Z ⟶ Z') [IsClosedImmersion i] (z : Z)
-    (U : Z'.Opens) (hU : IsAffineOpen U) (V : Z.Opens) (hV : IsAffineOpen V)
+    {Z Z' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Z') [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
+    (U : Z'.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : Z.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ i ⁻¹ᵁ U) (hz : z ∈ V)
     (hgsurj : Function.Surjective (i.appLE U V hVU).hom) :
     let p := hU.primeIdealOf ⟨i z, hVU hz⟩
     let _q := hV.primeIdealOf ⟨z, hz⟩
     let g := (i.appLE U V hVU).hom
-    let e := (asIso (IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hz).hom.left)
+    let e := (asIso (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hz).hom.left)
       |>.commRingCatIsoToRingEquiv
     Ideal.map e.toRingHom (RingHom.ker (i.stalkMap z).hom) =
       Ideal.map (algebraMap Γ(Z', U) (Localization.AtPrime p.asIdeal))
@@ -83,9 +85,9 @@ private theorem stalkMap_ker_localized
   let q := hV.primeIdealOf ⟨z, hz⟩
   let g := (i.appLE U V hVU).hom
   have hcomap : p.asIdeal = Ideal.comap g q.asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hz).asIdeal).symm
+    congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hz).asIdeal).symm
   let loc := Localization.localRingHom p.asIdeal q.asIdeal g hcomap
-  let hArrow := IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hz
+  let hArrow := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hz
   let e₁ := (asIso hArrow.hom.left).commRingCatIsoToRingEquiv
   let e₂ := (asIso hArrow.hom.right).commRingCatIsoToRingEquiv
   have hcomm (a : Z'.presheaf.stalk (i z)) :
@@ -171,30 +173,30 @@ private theorem nilpotent_ker_precomp_equiv
     _ = ⊥ := by rw [hn, Ideal.zero_eq_bot, Ideal.comap_bot_of_injective e.toRingHom e.injective]
 
 private theorem stalkMap_ker_isNilpotent_of_finiteOrder
-    {Z Z' : Scheme.{u}} {i : Z ⟶ Z'}
+    {Z Z' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ Z'}
     (hi : IsFiniteOrderThickening i) (z : Z) :
     IsNilpotent (RingHom.ker (i.stalkMap z).hom) := by
-  have : IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
   obtain ⟨_, ⟨U, hU, rfl⟩, hiz, _⟩ :=
     Z'.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (i z)) isOpen_univ
   let V : Z.Opens := i ⁻¹ᵁ U
   let Ua : Z'.affineOpens := ⟨U, hU⟩
-  have hV : IsAffineOpen V := hU.preimage i
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage i
   have hzV : z ∈ V := hiz
   let hVU : V ≤ i ⁻¹ᵁ U := le_rfl
   let g : Γ(Z', U) →+* Γ(Z, V) := (i.appLE U V hVU).hom
   have hgsurj : Function.Surjective g := by
-    simpa [g, V, hVU, Scheme.Hom.appLE] using i.app_surjective U hU
+    simpa [g, V, hVU, AlgebraicGeometry.Scheme.Hom.appLE] using i.app_surjective U hU
   obtain ⟨n, hn⟩ := hi.2
   have hpow : (RingHom.ker g) ^ (n + 1) = ⊥ := by
     have happ : g = (i.app U).hom := by
-      simp [g, V, Scheme.Hom.appLE]
+      simp [g, V, AlgebraicGeometry.Scheme.Hom.appLE]
     have hker : i.ker.ideal Ua = RingHom.ker g := by
-      rw [Scheme.Hom.ker_apply, happ]
+      rw [AlgebraicGeometry.Scheme.Hom.ker_apply, happ]
     have h := congrArg (fun J : Z'.IdealSheafData => J.ideal Ua) hn
-    rw [Scheme.IdealSheafData.ideal_pow] at h
-    simpa [Scheme.IdealSheafData.ideal_bot, hker, happ] using h
-  let e₁ := (asIso (IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hzV).hom.left)
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow] at h
+    simpa [AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, hker, happ] using h
+  let e₁ := (asIso (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hzV).hom.left)
     |>.commRingCatIsoToRingEquiv
   have hkerTransport := stalkMap_ker_localized i z U hU V hV hVU hzV hgsurj
   have hmapPow : Ideal.map e₁.toRingHom
@@ -230,8 +232,8 @@ private theorem localization_isIso_of_local
   exact e.toRingEquiv.bijective
 
 private theorem pullback_stalk_quotient_equiv
-    {Z W W' : Scheme.{u}} (f : Z ⟶ W') (g : W ⟶ W')
-    [IsClosedImmersion g] (t : (pullback f g).carrier) :
+    {Z W W' : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ W') (g : W ⟶ W')
+    [AlgebraicGeometry.IsClosedImmersion g] (t : (pullback f g).carrier) :
     let pZ : pullback f g ⟶ Z := pullback.fst f g
     let pW : pullback f g ⟶ W := pullback.snd f g
     let h : (pZ ≫ f).base t = (pW ≫ g).base t :=
@@ -324,9 +326,9 @@ private theorem pullback_stalk_quotient_equiv
   rfl
 
 private theorem pullback_square_stalk_quotient_equiv
-    {A A' B B' : Scheme.{u}} {iA : A ⟶ A'} {f : A ⟶ B}
+    {A A' B B' : AlgebraicGeometry.Scheme.{u}} {iA : A ⟶ A'} {f : A ⟶ B}
     {g : A' ⟶ B'} {iB : B ⟶ B'}
-    (h : IsPullback iA f g iB) [IsClosedImmersion iB] (a : A) :
+    (h : IsPullback iA f g iB) [AlgebraicGeometry.IsClosedImmersion iB] (a : A) :
     let t := h.isoPullback.hom a
     let pA := pullback.fst g iB
     let pB := pullback.snd g iB
@@ -381,8 +383,8 @@ private theorem pullback_square_stalk_quotient_equiv
   have hu : u ≫ pA = iA := h.isoPullback_hom_fst
   have hpoint : (u ≫ pA).base a = iA a :=
     congrArg (fun k : A ⟶ A' => k.base a) hu
-  have hs := (Scheme.Hom.stalkMap_comp u pA a).symm.trans
-    (Scheme.Hom.stalkMap_congr_hom (u ≫ pA) iA hu a)
+  have hs := (AlgebraicGeometry.Scheme.Hom.stalkMap_comp u pA a).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (u ≫ pA) iA hu a)
   have hs' : pA.stalkMap t ≫ u.stalkMap a =
       eqToHom (congrArg A'.presheaf.stalk hpa) ≫ iA.stalkMap a := by
     rw [stalkCongr_eqToHom_of_eq A'.presheaf hpoint] at hs
@@ -405,7 +407,7 @@ private theorem eqToHom_comp_symm_equiv {X : TopCat} (F : X.Presheaf CommRingCat
   rfl
 
 /-- Stalk maps commute with the stalk identifications along an equality of points. -/
-private theorem stalkMap_eqToHom_square {P Q : Scheme.{u}} (g : P ⟶ Q) {a c : P} {r : Q}
+private theorem stalkMap_eqToHom_square {P Q : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ Q) {a c : P} {r : Q}
     (hac : a = c) (hr : g a = r) (h : r = g c) :
     (asIso (eqToHom (congrArg P.presheaf.stalk hac))).commRingCatIsoToRingEquiv.toRingHom.comp
         (g.stalkMap a).hom =
@@ -415,7 +417,7 @@ private theorem stalkMap_eqToHom_square {P Q : Scheme.{u}} (g : P ⟶ Q) {a c : 
   rfl
 
 /-- Stalk maps of a closed immersion commute with the stalk identifications along equal points. -/
-private theorem stalkMap_eqToHom_comp_square {S S' : Scheme.{u}} (i : S ⟶ S') {r₁ r₂ : S'}
+private theorem stalkMap_eqToHom_comp_square {S S' : AlgebraicGeometry.Scheme.{u}} (i : S ⟶ S') {r₁ r₂ : S'}
     {w s : S} (h₁ : r₁ = i w) (h₂ : r₂ = i s) (hw : w = s) (hr : r₁ = r₂) :
     (asIso (eqToHom (congrArg S.presheaf.stalk hw))).commRingCatIsoToRingEquiv.toRingHom.comp
         (eqToHom (congrArg S'.presheaf.stalk h₁) ≫ i.stalkMap w).hom =
@@ -443,20 +445,20 @@ private theorem quotientEquiv_symm_trans_mk {D D' E : Type*} [CommRing D] [CommR
   congr 1
 
 /-- The stalk map of a flat morphism, precomposed with a stalk identification, is flat. -/
-private theorem flat_eqToHom_stalkMap {X S : Scheme.{u}} (p : X ⟶ S) (hp : Flat p) (x : X)
+private theorem flat_eqToHom_stalkMap {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (hp : AlgebraicGeometry.Flat p) (x : X)
     {r : S} (h : r = p x) : (eqToHom (congrArg S.presheaf.stalk h) ≫ p.stalkMap x).hom.Flat := by
   have hflat : (p.stalkMap x).hom.Flat := by
-    let : Flat p := hp
-    exact Flat.stalkMap p x
+    let : AlgebraicGeometry.Flat p := hp
+    exact AlgebraicGeometry.Flat.stalkMap p x
   exact (RingHom.Flat.comp_iff_of_bijective_right
     (ConcreteCategory.bijective_of_isIso (eqToHom (congrArg S.presheaf.stalk h)))).2 hflat
 
 /-- Stalk maps of a composite, expressed through the stalk identification of the base. -/
-private theorem stalkMap_comp_eq_eqToHom_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+private theorem stalkMap_comp_eq_eqToHom_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     {k : X ⟶ S} (hk : f ≫ g = k) (x : X) (h : g (f x) = k x) :
     g.stalkMap (f x) ≫ f.stalkMap x = eqToHom (congrArg S.presheaf.stalk h) ≫ k.stalkMap x := by
   subst hk
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   exact (Category.id_comp _).symm
 
 private theorem flat_stalk_map_of_flat_reduction
@@ -468,11 +470,11 @@ private theorem flat_stalk_map_of_flat_reduction
     (hf : iX ≫ f' = f ≫ iY)
     (hfbase : f ≫ pY = pX)
     (hf'base : f' ≫ pY' = pX')
-    (hflatX' : Flat pX') (hflatf : Flat f)
+    (hflatX' : AlgebraicGeometry.Flat pX') (hflatf : AlgebraicGeometry.Flat f)
     (x' : X') : (f'.stalkMap x').hom.Flat := by
-  let : IsClosedImmersion iX := hiX.1
-  let : IsClosedImmersion iY := _hiY.1
-  let : IsClosedImmersion iS := hiS.1
+  let : AlgebraicGeometry.IsClosedImmersion iX := hiX.1
+  let : AlgebraicGeometry.IsClosedImmersion iY := _hiY.1
+  let : AlgebraicGeometry.IsClosedImmersion iS := hiS.1
   obtain ⟨x, hx⟩ := hiX.2 x'
   have hxy : iY (f x) = f' x' := by
     have h := congrArg (fun k : X ⟶ Y' => k.base x) hf
@@ -656,7 +658,7 @@ private theorem flat_stalk_map_of_flat_reduction
           iX.stalkMap x =
         eqToHom (congrArg Y'.presheaf.stalk hxy.symm) ≫
           iY.stalkMap (f x) ≫ f.stalkMap x := by
-    have hp := Scheme.Hom.stalkMap_congr_point f' x' (iX x) hx.symm
+    have hp := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point f' x' (iX x) hx.symm
     rw [stalkCongr_eqToHom_of_eq X'.presheaf hx.symm,
       stalkCongr_eqToHom_of_eq Y'.presheaf (congrArg f' hx.symm)] at hp
     have hfhx : congrArg f' hx.symm = (congrArg f' hx).symm :=
@@ -667,8 +669,8 @@ private theorem flat_stalk_map_of_flat_reduction
       simpa only [hfhx] using hp
     have hxy' : (iX ≫ f') x = (f ≫ iY) x :=
       congrArg (fun k : X ⟶ Y' => k.base x) hf
-    have hs := Scheme.Hom.stalkMap_congr_hom (iX ≫ f') (f ≫ iY) hf x
-    rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp,
+    have hs := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (iX ≫ f') (f ≫ iY) hf x
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp,
       stalkCongr_eqToHom_of_eq Y'.presheaf hxy'] at hs
     have hfpoint : (congrArg f' hx).symm.trans hxy' = hxy.symm :=
       Subsingleton.elim _ _
@@ -709,8 +711,8 @@ private theorem flat_stalk_map_of_flat_reduction
   have hflatQuot :
       Module.Flat (T ⧸ J_T) (M ⧸ (J_T • (⊤ : Submodule T M))) := by
     have hflatLower : (f.stalkMap x).hom.Flat := by
-      let : Flat f := hflatf
-      exact Flat.stalkMap f x
+      let : AlgebraicGeometry.Flat f := hflatf
+      exact AlgebraicGeometry.Flat.stalkMap f x
     have hflatq : qmap.Flat :=
       flat_ringHom_of_ringEquiv eYq eXq qmap (f.stalkMap x).hom hquotSquare hflatLower
     have hflatN : Module.Flat (T ⧸ J_T) (M ⧸ J_M) :=
@@ -756,8 +758,8 @@ public theorem flat_of_flat_reduction
     (hf : iX ≫ f' = f ≫ iY)
     (hfbase : f ≫ pY = pX)
     (hf'base : f' ≫ pY' = pX')
-    (hflatX' : Flat pX') (hflatf : Flat f) : Flat f' :=
-  Flat.of_stalkMap f' fun x' =>
+    (hflatX' : AlgebraicGeometry.Flat pX') (hflatf : AlgebraicGeometry.Flat f) : AlgebraicGeometry.Flat f' :=
+  AlgebraicGeometry.Flat.of_stalkMap f' fun x' =>
     flat_stalk_map_of_flat_reduction hiX hiY hiS hX hY hf hfbase hf'base hflatX' hflatf x'
 
 /-- The thickened target is flat over the thickened base at every point in
@@ -772,9 +774,9 @@ public theorem flatAt_target_of_flat_reduction
     (hf : iX ≫ f' = f ≫ iY)
     (hfbase : f ≫ pY = pX)
     (hf'base : f' ≫ pY' = pX')
-    (hflatX' : Flat pX') (hflatf : Flat f)
+    (hflatX' : AlgebraicGeometry.Flat pX') (hflatf : AlgebraicGeometry.Flat f)
     (x' : X') : IsFlatAt pY'.toLRSHom.toShHom (f' x') := by
-  have : Flat f' := flat_of_flat_reduction hiX hiY hiS hX hY hf hfbase hf'base
+  have : AlgebraicGeometry.Flat f' := flat_of_flat_reduction hiX hiY hiS hX hY hf hfbase hf'base
     hflatX' hflatf
   let R := S'.presheaf.stalk (pY' (f' x'))
   let T := Y'.presheaf.stalk (f' x')
@@ -803,3 +805,4 @@ public theorem flatAt_target_of_flat_reduction
   exact RingHom.flat_algebraMap_iff.mpr hflatT
 
 end AlgebraicGeometry
+end Stacks

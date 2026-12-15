@@ -66,17 +66,19 @@ faithfulness of `F` (Stacks 0BHB).
 * [Stacks Project, Tag 0BB1](https://stacks.math.columbia.edu/tag/0BB1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The points of an isomorphism of presheaves: the preimage of a point under the map of points
 of an isomorphism is the image of the point under the inverse. -/
@@ -299,3 +301,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

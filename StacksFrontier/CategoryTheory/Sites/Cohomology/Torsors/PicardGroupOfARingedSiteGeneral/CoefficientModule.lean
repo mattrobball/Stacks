@@ -26,7 +26,7 @@ namespace Stacks.Cohomology.Torsors.Generators
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def torsorUnitBetween' (X : RingedSite.{u, v, w})
+def torsorUnitBetween' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s t : F.val.presheaf.obj U) : (X.O.obj.obj U)ˣ :=
   Additive.toMul (Multiplicative.toAdd (F.val.simplyTransitive U ⟨s⟩ s t).choose)
@@ -35,7 +35,7 @@ def torsorUnitBetween' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_act`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_act' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_act' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s t : F.val.presheaf.obj U) :
     F.val.act U (Multiplicative.ofAdd (Additive.ofMul (torsorUnitBetween' X F U s t))) s = t :=
@@ -45,7 +45,7 @@ theorem torsorUnitBetween_act' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_eq`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_eq' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_eq' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s t : F.val.presheaf.obj U) (a : (X.O.obj.obj U)ˣ)
     (ha : F.val.act U (Multiplicative.ofAdd (Additive.ofMul a)) s = t) :
@@ -57,7 +57,7 @@ theorem torsorUnitBetween_eq' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_self`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_self' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_self' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s : F.val.presheaf.obj U) : torsorUnitBetween' X F U s s = 1 :=
   torsorUnitBetween_eq' X F U s s 1 (F.val.one_act U s)
@@ -66,7 +66,7 @@ theorem torsorUnitBetween_self' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_naturality`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_naturality' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_naturality' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X))
     {U V : X.Cᵒᵖ} (f : U ⟶ V) (s t : F.val.presheaf.obj U) :
     torsorUnitBetween' X F V (F.val.presheaf.map f s) (F.val.presheaf.map f t) =
@@ -79,7 +79,7 @@ theorem torsorUnitBetween_naturality' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_act_left`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_act_left' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_act_left' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s t : F.val.presheaf.obj U) (a : (X.O.obj.obj U)ˣ) :
     torsorUnitBetween' X F U (F.val.act U (Multiplicative.ofAdd (Additive.ofMul a)) s) t =
@@ -102,7 +102,7 @@ theorem torsorUnitBetween_act_left' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.torsorUnitBetween_act_right`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem torsorUnitBetween_act_right' (X : RingedSite.{u, v, w})
+theorem torsorUnitBetween_act_right' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.Cᵒᵖ)
     (s t : F.val.presheaf.obj U) (a : (X.O.obj.obj U)ˣ) :
     torsorUnitBetween' X F U s (F.val.act U (Multiplicative.ofAdd (Additive.ofMul a)) t) =
@@ -124,7 +124,7 @@ given section to the restriction of the chosen one.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.coefficientGenerator`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def coefficientGenerator' (X : RingedSite.{u, v, w})
+def coefficientGenerator' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.C)
     (s : F.val.presheaf.obj (op U)) : CoefficientSection' X F U := by
   refine ⟨fun V t => (torsorUnitBetween' X F (op V.left) t (F.val.presheaf.map V.hom.op s)).val,
@@ -150,7 +150,7 @@ def coefficientGenerator' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.coefficientGenerator_restrict`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem coefficientGenerator_restrict' (X : RingedSite.{u, v, w})
+theorem coefficientGenerator_restrict' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X))
     {U V : X.C} (f : V ⟶ U) (s : F.val.presheaf.obj (op U)) :
     coefficientSectionRestrict' X F f (coefficientGenerator' X F U s) =
@@ -165,7 +165,7 @@ theorem coefficientGenerator_restrict' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.coefficientSection_eq_smul_generator`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem coefficientSection_eq_smul_generator' (X : RingedSite.{u, v, w})
+theorem coefficientSection_eq_smul_generator' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.C)
     (s : F.val.presheaf.obj (op U)) (a : CoefficientSection' X F U) :
     a = a.val (Over.mk (𝟙 U)) s • coefficientGenerator' X F U s := by
@@ -189,7 +189,7 @@ bijective.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.coefficientGenerator_bijective`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem coefficientGenerator_bijective' (X : RingedSite.{u, v, w})
+theorem coefficientGenerator_bijective' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)) (U : X.C)
     (s : F.val.presheaf.obj (op U)) :
     Function.Bijective (fun r : X.O.obj.obj (op U) => r • coefficientGenerator' X F U s) := by
@@ -216,7 +216,7 @@ components on a `w`-small model of the slice. The attached module is therefore s
 
 section EssentiallySmall
 
-variable (X : RingedSite.{u, v, w}) [EssentiallySmall.{w} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w}) [EssentiallySmall.{w} X.C]
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X))
 
@@ -260,7 +260,7 @@ stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem coefficientSheaf_isInvertible' :
     Stacks.SheafOfModules.IsInvertible X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
       (coefficientSheaf' X F) := by
-  apply RingedSite.isInvertible_of_isFiniteLocallyFreeOfRank_one_of_essentiallySmall
+  apply AlgebraicGeometry.RingedSite.isInvertible_of_isFiniteLocallyFreeOfRank_one_of_essentiallySmall
   intro U
   obtain ⟨S, hS, hF⟩ := F.property U
   obtain ⟨I, V, f, rfl⟩ := S.exists_eq_ofArrows
@@ -336,7 +336,7 @@ end EssentiallySmall
 
 /-- The component of an isomorphism of sheaves of modules at an object is bijective. -/
 private theorem bijective_app_hom_of_iso
-    {X : RingedSite.{u, v, w}}
+    {X : AlgebraicGeometry.RingedSite.{u, v, w}}
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (U : X.C) : Function.Bijective (e.hom.val.app (op U)).hom :=
   (ConcreteCategory.isIso_iff_bijective _).mp
@@ -349,7 +349,7 @@ multiplication by the section is.
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorMap_bijective_iff`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorMap_bijective_iff'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (U : X.C) (s : L.val.obj (op U)) :
     Function.Bijective (fun r : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U) =>
@@ -370,7 +370,7 @@ theorem generatorMap_bijective_iff'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_mapIso`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_mapIso'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (U : X.C) (s : GeneratorSections' X L U) : GeneratorSections' X N U := by
   refine ⟨(e.hom.val.app (op U)).hom s.val, ?_⟩
@@ -389,7 +389,7 @@ def generatorSections_mapIso'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_mapIso_restrict`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorSections_mapIso_restrict'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     {U V : X.C} (f : V ⟶ U) (s : GeneratorSections' X L U) :
     generatorSections_mapIso' X e V (generatorSections_restrict' X L f s) =
@@ -404,7 +404,7 @@ theorem generatorSections_mapIso_restrict'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_mapIso_bijective`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorSections_mapIso_bijective'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (U : X.C) : Function.Bijective (generatorSections_mapIso' X e U) := by
   constructor
@@ -427,7 +427,7 @@ generator.
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsorMapOfIso`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorTorsorMapOfIso'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (F : GeneratorTorsor' X L) (G : GeneratorTorsor' X N) (U : X.Cᵒᵖ)
     (s : F.torsor.val.presheaf.obj U) : G.torsor.val.presheaf.obj U :=
@@ -438,7 +438,7 @@ def generatorTorsorMapOfIso'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsorMapOfIso_restrict`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorTorsorMapOfIso_restrict'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (F : GeneratorTorsor' X L) (G : GeneratorTorsor' X N) {U V : X.Cᵒᵖ} (f : U ⟶ V)
     (s : F.torsor.val.presheaf.obj U) :
@@ -465,7 +465,7 @@ theorem generatorTorsorMapOfIso_restrict'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsorMapOfIso_act`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorTorsorMapOfIso_act'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (F : GeneratorTorsor' X L) (G : GeneratorTorsor' X N) (U : X.Cᵒᵖ)
     (a : (Stacks.Cohomology.Torsors.abelianSheafAsGroupSheaf (unitsAddSheaf X)).presheaf.obj U)
@@ -509,7 +509,7 @@ theorem generatorTorsorMapOfIso_act'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsorHomOfIso`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorTorsorHomOfIso'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (F : GeneratorTorsor' X L) (G : GeneratorTorsor' X N) : F.torsor.val.Hom G.torsor.val where
   hom := {
@@ -525,7 +525,7 @@ def generatorTorsorHomOfIso'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsor_isIsomorphic_of_iso`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem generatorTorsor_isIsomorphic_of_iso'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     {L N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (e : L ≅ N)
     (F : GeneratorTorsor' X L) (G : GeneratorTorsor' X N) :
     Stacks.Cohomology.Torsors.AbelianTorsor.IsIsomorphic F.torsor G.torsor := by

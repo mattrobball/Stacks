@@ -35,15 +35,17 @@ converse. The forward implications are unconditional:
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -80,13 +82,13 @@ theorem formallySmooth_iff_surjectiveEtaleChart'
     FormallySmooth f ↔
       ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         yoneda.map ψ ≫ b = a ≫ f ∧
         Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ) := by
   constructor
@@ -119,3 +121,4 @@ theorem formallySmooth_iff_holdsOnSurjectiveEtaleChart'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

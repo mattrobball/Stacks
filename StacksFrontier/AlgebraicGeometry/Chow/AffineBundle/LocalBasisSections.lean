@@ -36,7 +36,7 @@ theorem exists_forall_isAffineOpen_basis_sections {X : Scheme.{u}} (E : X.Module
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ ∀ V : X.Opens, IsAffineOpen V → V ≤ U →
       Nonempty (Module.Basis (Fin r) Γ(X, V) Γ(E, V)) := by
-  obtain ⟨U, hxU, ⟨e⟩⟩ := Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf E r x
+  obtain ⟨U, hxU, ⟨e⟩⟩ := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf E r x
   refine ⟨U, hxU, fun V hV hVU => ?_⟩
   have hr : Set.range hV.fromSpec.base ⊆ Set.range U.ι.base := by
     rw [← Scheme.Hom.coe_opensRange, hV.opensRange_fromSpec, Scheme.Opens.range_ι]

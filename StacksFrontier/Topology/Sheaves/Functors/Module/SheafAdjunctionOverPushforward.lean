@@ -61,6 +61,7 @@ transpose of the counit `f^{-1}f_*𝒪 ⟶ 𝒪` under the `(f^{-1}, f_*)` adjun
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
@@ -68,7 +69,7 @@ universe u
 /-- The functor `V ↦ f^{-1}V` on opens induced by a continuous map `f : X ⟶ Y`. -/
 @[sga "4 III 1.9.1", sga "4 IV 4.1.1" "the functor f^{-1}"]
 abbrev opensMap {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    Functor (Opens Y) (Opens X) :=
+    CategoryTheory.Functor (Opens Y) (Opens X) :=
   Opens.map f
 
 /-- The pushforward functor `f_*` on sheaves of rings, `(f_*𝒪)(V) = 𝒪(f^{-1}V)`. -/
@@ -161,3 +162,4 @@ theorem mor_pullback_equiv_mor_pushforward {X Y : TopCat.{u}} (f : X ⟶ Y)
         (𝒢 ⟶ (pushforwardModule f 𝒪).obj ℱ)) :=
   ⟨morPullbackEquivMorPushforward f 𝒪 ℱ 𝒢⟩
 
+end Stacks

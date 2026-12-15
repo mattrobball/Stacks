@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.Pretriangulated
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {𝒟 : Type*} [Category* 𝒟] [Preadditive 𝒟] [HasZeroObject 𝒟] [HasShift 𝒟 ℤ]
   [∀ n : ℤ, (shiftFunctor 𝒟 n).Additive] [Pretriangulated 𝒟]
@@ -90,20 +90,20 @@ variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasDerivedCategory 𝒜
 objects.** Let `Y` in `D⁺(𝒜)` be `≥ b`. If every morphism `A[-b] ⟶ Y` vanishes, then every
 morphism `A ⟶ H^b(Y)` vanishes: `τ_{≤b}Y` is `H^b(Y)` placed in degree `b`, and the inclusion
 `τ_{≤b}Y ⟶ Y` is invertible on `H^b`. -/
-theorem eq_zero_of_forall_singleFunctor_hom_eq_zero {Y : Plus 𝒜} {b : ℤ} [Y.IsGE b] {A : 𝒜}
+theorem _root_.Stacks.DerivedCategory.Plus.eq_zero_of_forall_singleFunctor_hom_eq_zero {Y : Plus 𝒜} {b : ℤ} [Y.IsGE b] {A : 𝒜}
     (h : ∀ x : (singleFunctor 𝒜 b).obj A ⟶ Y, x = 0)
     (φ : A ⟶ (homologyFunctor 𝒜 b).obj Y) : φ = 0 := by
   let τ := (TStructure.t.truncLE b).obj Y
   let ιτ := (TStructure.t.truncLEι b).app Y
   have hιτ : ∀ i, i ≤ b → IsIso ((homologyFunctor 𝒜 i).map ιτ) :=
-    fun i hi ↦ isIso_homologyMap_truncLEι_app Y i b hi
+    fun i hi ↦ Stacks.DerivedCategory.Plus.isIso_homologyMap_truncLEι_app Y i b hi
   have : τ.IsGE b := by
-    rw [isGE_iff]
+    rw [Stacks.DerivedCategory.Plus.isGE_iff]
     intro i hi
     have := hιτ i hi.le
-    exact IsZero.of_iso (isZero_homology_of_isGE' Y b i hi)
+    exact IsZero.of_iso (Stacks.DerivedCategory.Plus.isZero_homology_of_isGE' Y b i hi)
       (asIso ((homologyFunctor 𝒜 i).map ιτ))
-  obtain ⟨A', ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE τ b
+  obtain ⟨A', ⟨e⟩⟩ := Stacks.DerivedCategory.Plus.exists_iso_singleFunctor_obj_of_isGE_of_isLE τ b
   let sCH : singleFunctor 𝒜 b ⋙ homologyFunctor 𝒜 b ≅ 𝟭 𝒜 :=
     _root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 b
   have := hιτ b le_rfl
@@ -140,7 +140,7 @@ def smallEtalePullbackAbIsoEtaleRestrictionAt {V : Scheme.{u}} (j : V ⟶ X) [Et
 
 /-- The terminal object of the small étale site of `U`, composed with `U ⟶ X`, is `U`. -/
 def smallEtaleComposeTerminalIso :
-    (Scheme.Etale.smallEtaleCompose U.hom).obj (Scheme.Etale.mk (𝟙 U.left)) ≅ U :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj (Scheme.Etale.mk (𝟙 U.left)) ≅ U :=
   MorphismProperty.Over.isoMk (Iso.refl _) (by simp)
 
 /-- **The global sections of the restriction of `G` to an étale `U` are the sections of `G` over
@@ -260,8 +260,8 @@ theorem isZero_of_forall_isAffine_hom_eq_zero {X : Scheme.{u}}
 
 section IsoDetection
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 open Pretriangulated in
 /-- **Isomorphisms of `D⁺(X_étale)` are detected on affine étale `U ⟶ X` by morphisms out of `ℤ`

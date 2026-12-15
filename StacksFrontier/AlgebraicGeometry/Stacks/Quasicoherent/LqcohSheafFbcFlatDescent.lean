@@ -59,14 +59,16 @@ smooth families, which is the fppf form of part (1).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m v' w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Membership in `LQCoh^fbc` of the inverse image `f^* G` of a sheaf of modules along a fibred
 1-morphism `f` is membership of its underlying presheaf inverse image: the two have the same
@@ -74,9 +76,9 @@ underlying presheaf of modules once the structure functor of the source is prese
 `f ⋙ q`. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePresheafPullback_of_modulePullback
     [UnivLE.{u, m}] {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
-    (hfq : (f ⋙ q).IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+    (hfq : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (G : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq τ hτ))
     (hG : IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS p hp
@@ -105,14 +107,14 @@ theorem lqcohSheafFbcEtaleModules_of_isSmooth_jointlySurjective
       ((stackModuleInverseImage B S hS .etale (f j)).obj F)) :
     lqcohSheafFbcEtaleModules.{u, w, u} B E h S hS 𝒳 F := by
   have hloc : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F.val) := fun j => by
     have hj := hF j
     dsimp only [stackModuleInverseImage, lqcohSheafFbcEtaleModules] at hj
     rw [moduleInverseImage_eq_modulePullback] at hj
     exact isLocallyQuasicoherentWithSheafFlatBaseChange_modulePresheafPullback_of_modulePullback
-      B E h S hS _ _ _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p (f j).hom) _ _ _ F hj
+      B E h S hS _ _ _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f j).hom) _ _ _ F hj
   exact ⟨isLocallyQuasicoherent_of_isSmooth_jointlySurjective B E h S hS f hsmooth hjs F.val
       F.isSheaf fun j => (hloc j).1,
     hasSheafFlatBaseChangeProperty_of_isSmooth_jointlySurjective B E h S hS f hsmooth hjs F.val
@@ -136,7 +138,7 @@ theorem lqcohSheafFbcFppfModules_of_isSmooth_jointlySurjective
     G.isSheaf.of_le (associatedTopology_mono B S hS 𝒳.val.val.p (etaleTopology_le_topology B))
   have hloc := fun j =>
     isLocallyQuasicoherentWithSheafFlatBaseChange_modulePresheafPullback_of_modulePullback
-      B E h S hS _ _ _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p (f j).hom)
+      B E h S hS _ _ _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f j).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) _ _ G (hG j)
   exact ⟨isLocallyQuasicoherent_of_isSmooth_jointlySurjective B E h S hS f hsmooth hjs G.val hsh
       fun j => (hloc j).1,
@@ -179,12 +181,12 @@ theorem lqcohSheafFbcFppfModules_fppfModulesPushforward_of_isAffineRepresentable
       (associatedTopology_mono B S hS 𝒴.val.val.p (etaleTopology_le_topology B))⟩
   have hlqc : IsLocallyQuasicoherent B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids G.val :=
     (isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange B E h S hS _ _ G').2
-      fun _ _ φ hy hy' hφ => isIso_restrictionBaseChange_stackModuleDirectImage B S hS @Etale
+      fun _ _ φ hy hy' hφ => isIso_restrictionBaseChange_stackModuleDirectImage B S hS @AlgebraicGeometry.Etale
         .fppf f h𝒳 h𝒴 F (fun _ _ ψ hx hx' hψ =>
           (isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange B E h S hS _ _ F').1
             hF.1 ψ hx hx' hψ) φ hy hy' hφ
   exact ⟨hlqc, hasSheafFlatBaseChangeProperty_of_isIso_restrictionBaseChange B E h S hS _ _ _
-    fun {_ _} φ hy hy' hφ => isIso_restrictionBaseChange_stackModuleDirectImage B S hS @Flat .fppf
+    fun {_ _} φ hy hy' hφ => isIso_restrictionBaseChange_stackModuleDirectImage B S hS @AlgebraicGeometry.Flat .fppf
       f h𝒳 h𝒴 F (fun _ _ ψ hx hx' hψ =>
         isIso_restrictionBaseChange_of_flat B E h S hS _ _ F.val hF ψ hψ hx hx') φ hy hy' hφ⟩
 
@@ -225,3 +227,4 @@ theorem lqcohSheafFbcFppfModules_of_isFlat_isLocallyOfFinitePresentation_jointly
     f hflat hlfp hjs F hF
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -480,9 +480,9 @@ theorem isUnit_det_of_mulVec_eq (r r' : Fin N → MvPolynomial (Fin N) S)
   classical
   set Q := MvPolynomial (Fin N) S ⧸ Ideal.span (Set.range r)
   let P : Algebra.Presentation S Q (Fin N) (Fin N) := Algebra.Presentation.naive (v := r)
-  have : P.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection_of_card_eq rfl
-  obtain ⟨b, hb⟩ := P.exists_basis_cotangent_relation
+  have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) :=
+    (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_card_eq P rfl)
+  obtain ⟨b, hb⟩ := (Stacks.Algebra.Presentation.exists_basis_cotangent_relation P)
   have hr : r = (M * M').mulVec r := by
     rw [← Matrix.mulVec_mulVec, ← hM', ← hM]
   have key : ∀ k l, Ideal.Quotient.mk (Ideal.span (Set.range r)) ((M * M' - 1) k l) = 0 := by

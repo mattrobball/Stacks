@@ -66,33 +66,33 @@ instance smooth_scalarExtensionToSpec [Smooth f] :
 /-- The scalar extension of a smooth curve over a separably closed field `k` to a field
 extension `k'` is a curve over `k'`. -/
 @[ega "IV 4.4.4" "special case"]
-theorem isCurve_scalarExtensionToSpec [IsSepClosed k] [IsCurve k f] [Smooth f] :
-    IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) := by
-  have : IsNormal (scalarExtension k k' f) :=
-    isNormal_of_isRegular _
-      (isRegular_of_smooth_over_field (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f))
+theorem isCurve_scalarExtensionToSpec [IsSepClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] :
+    AlgebraicGeometry.IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) := by
+  have : AlgebraicGeometry.IsNormal (scalarExtension k k' f) :=
+    AlgebraicGeometry.isNormal_of_isRegular _
+      (AlgebraicGeometry.isRegular_of_smooth_over_field (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f))
   have : GeometricallyIrreducible f :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
   have : IrreducibleSpace (scalarExtension k k' f) :=
     GeometricallyIrreducible.irreducibleSpace
       (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) (Scheme.Hom.isOpenMap _)
-  have : IsIntegral (scalarExtension k k' f) := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral (scalarExtension k k' f) := isIntegral_of_irreducibleSpace_of_isReduced _
   refine { topologicalKrullDim_eq_one := ?_ }
-  rw [topologicalKrullDim_baseChange k k' _ _ f
+  rw [AlgebraicGeometry.topologicalKrullDim_baseChange k k' _ _ f
     (isPullback_scalarExtensionFst_scalarExtensionToSpec k' f)]
-  exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
+  exact AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
 
 /-- The scalar extension of a projective variety over a separably closed field is projective. -/
-theorem isProjectiveVariety_scalarExtension [IsSepClosed k] [IsCurve k f] [Smooth f]
-    [IsProjectiveVariety k f] :
-    IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) :=
+theorem isProjectiveVariety_scalarExtension [IsSepClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f]
+    [AlgebraicGeometry.IsProjectiveVariety k f] :
+    AlgebraicGeometry.IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) :=
   have := isCurve_scalarExtensionToSpec k' f
-  { isProjective := IsProjectiveMorphism.baseChange IsProjectiveVariety.isProjective _ }
+  { isProjective := AlgebraicGeometry.IsProjectiveMorphism.baseChange AlgebraicGeometry.IsProjectiveVariety.isProjective _ }
 
 /-- The genus of a proper scheme over `k` is unchanged by extending scalars to `k'`. -/
 theorem genus_scalarExtension [IsProper f] :
-    genus (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) = genus f :=
-  genus_baseChange k k' _ _ f (isPullback_scalarExtensionFst_scalarExtensionToSpec k' f)
+    AlgebraicGeometry.genus (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') f) = AlgebraicGeometry.genus f :=
+  AlgebraicGeometry.genus_baseChange k k' _ _ f (isPullback_scalarExtensionFst_scalarExtensionToSpec k' f)
 
 /-! ### The punctures of an affine curve are unchanged -/
 
@@ -143,14 +143,14 @@ theorem existsUnique_scalarExtensionFst_eq_of_isAlgClosed [IsAlgClosed k]
   have : IsIso (σ ≫ fbar) := by
     rw [hσ]
     infer_instance
-  let e : pullback σ (scalarExtensionFst k k' fbar) ≅ Spec (.of k') :=
+  let e : Limits.pullback σ (scalarExtensionFst k k' fbar) ≅ Spec (.of k') :=
     pullbackRightPullbackFstIso fbar g σ ≪≫ asIso (pullback.snd (σ ≫ fbar) g)
   have : Subsingleton (Spec (.of k')) := inferInstanceAs (Subsingleton (PrimeSpectrum k'))
   have : Nonempty (Spec (.of k')) := inferInstanceAs (Nonempty (PrimeSpectrum k'))
   have : Subsingleton (Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
-  have : Subsingleton (pullback σ (scalarExtensionFst k k' fbar) : Scheme.{u}) :=
+  have : Subsingleton (Limits.pullback σ (scalarExtensionFst k k' fbar) : Scheme.{u}) :=
     e.hom.homeomorph.injective.subsingleton
-  have : Nonempty (pullback σ (scalarExtensionFst k k' fbar) : Scheme.{u}) :=
+  have : Nonempty (Limits.pullback σ (scalarExtensionFst k k' fbar) : Scheme.{u}) :=
     ⟨e.hom.homeomorph.symm (Classical.arbitrary _)⟩
   have hrange : Set.range σ.base = {x} := by
     ext y

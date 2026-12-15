@@ -40,8 +40,8 @@ it:
 * [Stacks Project, Tag 0CZW](https://stacks.math.columbia.edu/tag/0CZW)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ universe v u w
 an additive equivalence from an `S`-module to a finite `R`-module. If every scalar `r ∈ R` acts
 on `N` as some scalar `s ∈ S` acts on `M`, that is `e (s • m) = r • e m`, then `M` is a finite
 `S`-module. -/
-theorem Module.finite_of_addEquiv_of_forall_exists_smul {R S M N : Type*} [Semiring R]
+theorem _root_.Stacks.Module.finite_of_addEquiv_of_forall_exists_smul {R S M N : Type*} [Semiring R]
     [Semiring S] [AddCommMonoid M] [Module S M] [AddCommMonoid N] [Module R N]
     [Module.Finite R N] (e : M ≃+ N) (h : ∀ r : R, ∃ s : S, ∀ m : M, e (s • m) = r • e m) :
     Module.Finite S M := by
@@ -130,71 +130,71 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Cohomology.SiteModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **`𝒢 ⊗ f^*(-)` commutes with multiplication by pulled-back functions.** For `f : X ⟶ Y`,
 `h : Y ⟶ T` with `T` an object of the site, an `𝒪_X`-module `𝒢`, an `𝒪_Y`-module `M` and a
 function `x` on `T`, the map `𝒢 ⊗ f^*(h^♯ x)` is multiplication by `(f ≫ h)^♯ x` on
 `𝒢 ⊗ f^*M`. -/
-theorem tensorPullbackBifunctor_obj_map_globalSmul {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    {T : BigFppfOver B S hS} (h : Y ⟶ schemeSpace T)
-    (G : Modules.{u, u} B S hS X.obj X.property) (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (x : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
-    ((tensorPullbackBifunctor f).obj G).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorPullbackBifunctor_obj_map_globalSmul {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : Y ⟶ Stacks.AlgebraicGeometry.schemeSpace T)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (x : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T, ⊤)) :
+    ((Stacks.AlgebraicGeometry.Space.tensorPullbackBifunctor f).obj G).map
         (globalSmul
             ((Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B S hS Y.obj Y.property).O))
-          (objectRingHom T h x) M) =
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O))
+          (Stacks.AlgebraicGeometry.Space.objectRingHom T h x) M) =
       globalSmul ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O))
-        (objectRingHom T (f ≫ h) x)
-        (((tensorPullbackBifunctor f).obj G).obj M) := by
-  have hP : (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules =
-      modulePullback B S hS f :=
-    RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
-      (smallEtaleRingedToposHom B S hS f)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+        (Stacks.AlgebraicGeometry.Space.objectRingHom T (f ≫ h) x)
+        (((Stacks.AlgebraicGeometry.Space.tensorPullbackBifunctor f).obj G).obj M) := by
+  have hP : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules =
+      Stacks.AlgebraicGeometry.Space.modulePullback B S hS f :=
+    Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
   change ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS X).O).obj G).map
-        ((smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.map
-          (globalSmul _ (pullbackToGlobalFunctions B S hS Y T h x) M)) =
-    globalSmul _ (pullbackToGlobalFunctions B S hS X T (f ≫ h) x)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj G).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.map
+          (globalSmul _ (Stacks.AlgebraicGeometry.Space.pullbackToGlobalFunctions B S hS Y T h x) M)) =
+    globalSmul _ (Stacks.AlgebraicGeometry.Space.pullbackToGlobalFunctions B S hS X T (f ≫ h) x)
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedTopos B S hS X).O).obj G).obj
-          ((smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.obj M))
-  rw [hP, modulePullback_map_globalSmul_pullbackToGlobalFunctions]
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj G).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.obj M))
+  rw [hP, Stacks.AlgebraicGeometry.Space.modulePullback_map_globalSmul_pullbackToGlobalFunctions]
   have : ∀ U, IsMulCommutative ((Stacks.commRingSheafToRingSheaf
-      (smallEtaleRingedTopos B S hS X).O).obj.obj U) := fun U =>
-    ⟨⟨fun a b => mul_comm (G := ((smallEtaleRingedTopos B S hS X).O.obj.obj U : Type u)) a b⟩⟩
-  exact Stacks.sheafTensorObj_map_globalSectionToEnd (O := (smallEtaleRingedTopos B S hS X).O) G _ _
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj U) := fun U =>
+    ⟨⟨fun a b => mul_comm (G := ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj U : Type u)) a b⟩⟩
+  exact Stacks.sheafTensorObj_map_globalSectionToEnd (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O) G _ _
 
 /-- **On the free module of rank one, multiplication by a function of `U` is the associated map
 of a scalar.** Let `U` be an object of the site whose scheme is affine, with `R = Γ(U, 𝒪_U)`.
 For every `d ∈ R`, multiplication by the function `d` on `R^~` is `r^~` for some `r ∈ R`. -/
-theorem exists_representedAffineAssociated_map_smul_eq_globalSmul (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    (d : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    ∃ r : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤),
-      (representedAffineAssociated B S hS U).map
-          (r • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-            Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_representedAffineAssociated_map_smul_eq_globalSmul (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    (d : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    ∃ r : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤),
+      (Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).map
+          (r • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+            Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) =
         globalSmul ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS (schemeSpace U).obj (schemeSpace U).property).O))
-          (objectRingHom U (𝟙 (schemeSpace U)) d)
-          ((representedAffineAssociated B S hS U).obj
-            (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-              Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) := by
-  let hF := representedAffineAssociatedFullyFaithful B S hS U
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj (Stacks.AlgebraicGeometry.schemeSpace U).property).O))
+          (Stacks.AlgebraicGeometry.Space.objectRingHom U (𝟙 (Stacks.AlgebraicGeometry.schemeSpace U)) d)
+          ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).obj
+            (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+              Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) := by
+  let hF := Stacks.AlgebraicGeometry.Space.representedAffineAssociatedFullyFaithful B S hS U
   let e := hF.preimage (globalSmul ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS (schemeSpace U).obj (schemeSpace U).property).O))
-    (objectRingHom U (𝟙 (schemeSpace U)) d)
-    ((representedAffineAssociated B S hS U).obj
-      (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj (Stacks.AlgebraicGeometry.schemeSpace U).property).O))
+    (Stacks.AlgebraicGeometry.Space.objectRingHom U (𝟙 (Stacks.AlgebraicGeometry.schemeSpace U)) d)
+    ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).obj
+      (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))))
   refine ⟨e.hom 1, ?_⟩
-  have he : e.hom 1 • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-      Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) = e := by
+  have he : e.hom 1 • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+      Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) = e := by
     ext
-    change e.hom 1 • (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) = e.hom 1
+    change e.hom 1 • (1 : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) = e.hom 1
     rw [smul_eq_mul, mul_one]
   rw [he]
   exact hF.map_preimage _
@@ -202,17 +202,17 @@ theorem exists_representedAffineAssociated_map_smul_eq_globalSmul (U : BigFppfOv
 /-- **`𝒢 ⊗ f^*R^~ ≅ 𝒢`**: the associated module of the free module of rank one is the structure
 sheaf, its inverse image is the structure sheaf, and tensoring with the structure sheaf is the
 identity. -/
-def tensorPullbackRepresentedAffineUnitIso (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] {X : AlgebraicSpaces B S hS}
-    (f : X ⟶ schemeSpace U) (G : Modules.{u, u} B S hS X.obj X.property) :
-    ((tensorPullbackBifunctor f).obj G).obj ((representedAffineAssociated B S hS U).obj
-      (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) ≅ G :=
-  ((tensorPullbackBifunctor f).obj G).mapIso (representedAffineAssociatedObjUnitIso B S hS U) ≪≫
+def _root_.Stacks.AlgebraicGeometry.Space.tensorPullbackRepresentedAffineUnitIso (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (f : X ⟶ Stacks.AlgebraicGeometry.schemeSpace U) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    ((Stacks.AlgebraicGeometry.Space.tensorPullbackBifunctor f).obj G).obj ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).obj
+      (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) ≅ G :=
+  ((Stacks.AlgebraicGeometry.Space.tensorPullbackBifunctor f).obj G).mapIso (Stacks.AlgebraicGeometry.Space.representedAffineAssociatedObjUnitIso B S hS U) ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS X).O).obj G).mapIso
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj G).mapIso
         (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
-          (smallEtaleRingedToposHom B S hS f).toModulesHom).symm ≪≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom).symm ≪≫
     Stacks.SheafOfModules.Tensor.sheafTensorUnitIsoRight _ G
 
 end AlgebraicGeometry.Space

@@ -43,6 +43,7 @@ with the former while `AlgebraicGeometry.Syntomic` is defined by the latter.
 * [Stacks Project, Tag 02V3](https://stacks.math.columbia.edu/tag/02V3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,13 +51,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01UF.** A flat morphism of schemes which is locally of finite
 presentation and whose every fibre is a local complete intersection over the residue field of
 its base point is syntomic. -/
 @[stacks 01UF]
-theorem syntomic_of_lci_fibers {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f]
+theorem syntomic_of_lci_fibers {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hlci : ∀ s : S, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s)) :
     Syntomic f := by
   intro x
@@ -65,9 +67,10 @@ theorem syntomic_of_lci_fibers {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
   rw [syntomicLocus_eq_preimage (f.fiberι (f x)) (f.fiberToSpecResidueField (f x)) f
     (S.fromSpecResidueField (f x)) (IsPullback.of_hasPullback ..)] at hmem
   have hx : IsSyntomicAt f (f.fiberι (f x) (f.asFiber x)) := hmem
-  rw [Scheme.Hom.fiberι_asFiber] at hx
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] at hx
   exact hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

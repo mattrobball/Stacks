@@ -30,13 +30,14 @@ canonical functor depend directly on the chosen family of generators.
 
 /-! ### Exactness of the canonical module glueing functor -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits FormalGlueing Cech TensorProduct
+open CategoryTheory CategoryTheory.Limits FormalGlueing Cech _root_.Stacks.Root.Cech TensorProduct
 
 noncomputable section
 
@@ -755,3 +756,4 @@ end FormalGlueing
 
 
 end
+end Stacks

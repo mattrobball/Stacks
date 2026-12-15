@@ -25,13 +25,14 @@ Stacks 0D23.
 * [Stacks Project, Tag 0D23](https://stacks.math.columbia.edu/tag/0D23)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
@@ -67,8 +68,9 @@ theorem isIso_of_comp_eq_id_of_full_tensorLeft {L : C} [(tensorLeft L).Full]
 end CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -88,8 +90,9 @@ theorem isIso_of_comp_eq_id_of_isInvertibleModule (Z : AlgebraicSpaces B S hS)
     (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ L).mp hL
   have : (tensorLeft L).IsEquivalence :=
     (Stacks.SheafOfModules.isEquivalence_tensorLeft_iff _ _ L).mpr hK
-  exact isIso_of_comp_eq_id_of_full_tensorLeft σ ρ h
+  exact CategoryTheory.MonoidalCategory.isIso_of_comp_eq_id_of_full_tensorLeft σ ρ h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

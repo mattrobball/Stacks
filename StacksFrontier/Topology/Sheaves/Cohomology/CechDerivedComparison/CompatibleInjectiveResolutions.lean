@@ -76,7 +76,7 @@ is what survives the passage through an additive functor and so gives the last f
 theorem nonempty_resolutionShortComplex (S : ShortComplex (Modules.{u} O)) (hS : S.ShortExact) :
     Nonempty (ResolutionShortComplex.{u} O 𝒰 S) := by
   obtain ⟨J₁, J₂, J₃, f, g, w, hse, hcomm_f, hcomm_g, hsplit⟩ :=
-    hS.exists_injectiveResolution_shortExact
+    (CategoryTheory.ShortComplex.ShortExact.exists_injectiveResolution_shortExact hS)
   exact ⟨{ J₁ := J₁
            J₂ := J₂
            J₃ := J₃

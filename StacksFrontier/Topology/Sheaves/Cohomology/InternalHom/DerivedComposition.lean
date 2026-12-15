@@ -102,7 +102,7 @@ def derivedSheafHomComposition
     ((derivedTensor Rc).obj (((derivedSheafHom Rc).obj (op L)).obj M)).obj
         (((derivedSheafHom Rc).obj (op K)).obj L) ⟶
       ((derivedSheafHom Rc).obj (op K)).obj M :=
-  RingedSite.derivedSheafHomComposition (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomComposition (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K L M
 
 /-- Derived composition is contravariant in the source object. -/
@@ -115,7 +115,7 @@ theorem derivedSheafHomComposition_natural_source
       derivedTensorMap Rc (𝟙 (((derivedSheafHom Rc).obj (op L)).obj M))
           (derivedSheafHomMap Rc k (𝟙 L)) ≫
         derivedSheafHomComposition Rc K' L M :=
-  RingedSite.derivedSheafHomComposition_natural_source (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomComposition_natural_source (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) k L M
 
 /-- Derived composition is covariant in the target object. -/
@@ -128,7 +128,7 @@ theorem derivedSheafHomComposition_natural_target
       derivedTensorMap Rc (derivedSheafHomMap Rc (𝟙 L) m)
           (𝟙 (((derivedSheafHom Rc).obj (op K)).obj L)) ≫
         derivedSheafHomComposition Rc K L M' :=
-  RingedSite.derivedSheafHomComposition_natural_target (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomComposition_natural_target (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K L m
 
 /-- Derived composition is dinatural in the intermediate object: a morphism `L ⟶ L'` may be
@@ -146,7 +146,7 @@ theorem derivedSheafHomComposition_dinatural_middle
       derivedTensorMap Rc (derivedSheafHomMap Rc l (𝟙 M))
           (𝟙 (((derivedSheafHom Rc).obj (op K)).obj L)) ≫
         derivedSheafHomComposition Rc K L M :=
-  RingedSite.derivedSheafHomComposition_dinatural_middle (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomComposition_dinatural_middle (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K l M
 
 /-- On K-injective representatives `J` of `L` and `I` of `M` and any map `f` from a K-flat
@@ -162,16 +162,16 @@ theorem derivedSheafHomComposition_kFlatModel
             (((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj J))).obj
               (DerivedCategory.Q.obj I))).map
           (DerivedCategory.Q.map f ≫
-            (@RingedSite.derivedSheafHomComparison (ringedSite Rc) _ K J hJ).inv) ≫
+            (@AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) _ K J hJ).inv) ≫
         derivedSheafHomComposition Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj J)
           (DerivedCategory.Q.obj I) ≫
-        (@RingedSite.derivedSheafHomComparison (ringedSite Rc) _ K I hI).hom =
-      (RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
+        (@AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) _ K I hI).hom =
+      (AlgebraicGeometry.RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
             (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc)
             H J I hH).hom ≫
         DerivedCategory.Q.map (tensorTotalMap Rc (𝟙 (sheafHomComplex Rc J I).obj) f) ≫
-        DerivedCategory.Q.map (RingedSite.compositionMap (ringedSite Rc) K J I) :=
-  RingedSite.derivedSheafHomComposition_kFlatModel (ringedSite Rc)
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.compositionMap (ringedSite Rc) K J I) :=
+  AlgebraicGeometry.RingedSite.derivedSheafHomComposition_kFlatModel (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K J I H hH f
 
 end Stacks.SheafOfModules

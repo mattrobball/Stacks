@@ -79,9 +79,9 @@ theorem properPushforward_cycleGroupRestrict_apply (C : ChowSituation.{u}) {Z A 
 
 /-- The two projections of a fibre product have the same image in the base. -/
 private theorem base_fst_eq_base_snd_of_pullback {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (z : ↥(pullback f g)) :
+    (z : ↥(Limits.pullback f g)) :
     f.base ((pullback.fst f g).base z) = g.base ((pullback.snd f g).base z) := by
-  simpa using congrArg (fun φ : pullback f g ⟶ S ↦ φ.base z) (pullback.condition (f := f) (g := g))
+  simpa using congrArg (fun φ : Limits.pullback f g ⟶ S ↦ φ.base z) (pullback.condition (f := f) (g := g))
 
 /-! ### The part of `c ∩ [S]₁` over the points -/
 
@@ -223,7 +223,7 @@ over the base whose generic point maps outside `S₀`. -/
 theorem BivariantChowClass.cap_integral_eq_zero_of_not_mem_clopenPoints
     (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0) {T : Scheme.{u}} (g : T ⟶ C.S)
-    [LocallyOfFiniteType g] [IsIntegral T] (hT : g.base (genericPoint T) ∉ clopenPoints C)
+    [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (hT : g.base (genericPoint T) ∉ clopenPoints C)
     (k : ℤ) : c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 :=
   c.cap_integral_eq_zero_of_cap_baseFundamentalChowClass_of_dimensionFunction hC hc g
     (fun hdom ↦ hC.dimensionFunction_eq_one_of_not_mem_clopenPoints hdom hT) k
@@ -280,7 +280,7 @@ theorem BivariantChowClass.cap_integral_eq_zero_of_mem_clopenPoints
     (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (clopenPoints C).ι 0
       (fundamentalChowClass C ((clopenPoints C).ι ≫ 𝟙 C.S) 0) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T]
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hT : g.base (genericPoint T) ∈ clopenPoints C) (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
   classical

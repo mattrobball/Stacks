@@ -74,7 +74,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 an acyclic complex to the zero complex is a quasi-isomorphism — in every degree both sides have
 vanishing homology, so any morphism between them is invertible — hence `Q` sends it to an
 isomorphism, and `Q` of the zero complex is zero because `Q` is additive. -/
-theorem isZero_Q_obj_of_acyclic (K : CochainComplex C ℤ) (hK : K.Acyclic) :
+theorem _root_.Stacks.CategoryTheory.DerivedCategory.isZero_Q_obj_of_acyclic (K : CochainComplex C ℤ) (hK : K.Acyclic) :
     IsZero (DerivedCategory.Q.obj K) := by
   have hzero : ∀ i : ℤ, IsZero ((0 : CochainComplex C ℤ).homology i) := fun i =>
     (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).map_isZero (isZero_zero _)
@@ -98,10 +98,10 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCat
 `CategoryTheory.Functor.mapDerivedCategoryFactors` the object
 `F.mapDerivedCategory.obj (Q.obj K)` is isomorphic to `Q.obj ((F.mapHomologicalComplex _).obj K)`,
 so the hypothesis to check is acyclicity of the complex obtained by applying `F` degreewise. -/
-theorem isZero_mapDerivedCategory_obj_Q_obj_of_acyclic (K : CochainComplex C₁ ℤ)
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_mapDerivedCategory_obj_Q_obj_of_acyclic (K : CochainComplex C₁ ℤ)
     (hK : ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).Acyclic) :
     IsZero (F.mapDerivedCategory.obj (DerivedCategory.Q.obj K)) :=
-  (DerivedCategory.isZero_Q_obj_of_acyclic _ hK).of_iso (F.mapDerivedCategoryFactors.app K)
+  (Stacks.CategoryTheory.DerivedCategory.isZero_Q_obj_of_acyclic _ hK).of_iso (F.mapDerivedCategoryFactors.app K)
 
 end CategoryTheory.Functor
 
@@ -129,7 +129,7 @@ theorem isZero_derivedRestrict_Q_obj_of_acyclic (K : CochainComplex Y.Modules �
     (hK : (((Scheme.Modules.restrictFunctor j).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K).Acyclic) :
     IsZero ((derivedRestrict j).obj (DerivedCategory.Q.obj K)) :=
-  (Scheme.Modules.restrictFunctor j).isZero_mapDerivedCategory_obj_Q_obj_of_acyclic K hK
+  (CategoryTheory.Functor.isZero_mapDerivedCategory_obj_Q_obj_of_acyclic (Scheme.Modules.restrictFunctor j) K hK)
 
 end Stacks.Duality.OpenImmersion
 

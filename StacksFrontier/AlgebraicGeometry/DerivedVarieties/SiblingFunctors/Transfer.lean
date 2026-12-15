@@ -37,9 +37,10 @@ exact sequence and an extension of degree `n + 1`; the resulting induction is
 * [Stacks Project, Tag 0FZV](https://stacks.math.columbia.edu/tag/0FZV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v v' u u'
 
@@ -245,20 +246,20 @@ private lemma ext_operation_eq_id [HasExt.{w} 𝒜]
     (hcomp : ∀ {X Y Z : 𝒜} {n : ℕ} (α : Ext.{w} X Y n) (β : Ext.{w} Y Z 1),
       φ (α.comp β rfl) = (φ α).comp (φ β) rfl)
     {X Y : 𝒜} {n : ℕ} (α : Ext.{w} X Y (n + 1)) : φ α = α := by
-  have hmap : IsExtClassMap
-      (fun (_ _ : 𝒜) (m : ℕ) (E : YonedaExtension _ _ m) => φ (extClassMap.{w} m E)) := by
+  have hmap : CategoryTheory.Abelian.IsExtClassMap
+      (fun (_ _ : 𝒜) (m : ℕ) (E : CategoryTheory.Abelian.YonedaExtension _ _ m) => φ (CategoryTheory.Abelian.extClassMap.{w} m E)) := by
     refine ⟨fun B A E h hS => ?_, fun B A C m E E' p h hS ψ w₁ w₂ => ?_⟩
-    · have h0 : extClassMap.{w} 0 E = hS.extClass :=
-        isExtClassMap_extClassMap.1 B A E h hS
-      change φ (extClassMap.{w} 0 E) = hS.extClass
+    · have h0 : CategoryTheory.Abelian.extClassMap.{w} 0 E = hS.extClass :=
+        CategoryTheory.Abelian.isExtClassMap_extClassMap.1 B A E h hS
+      change φ (CategoryTheory.Abelian.extClassMap.{w} 0 E) = hS.extClass
       rw [h0, hδ]
-    · have h1 : extClassMap.{w} (m + 1) E = (extClassMap.{w} m E').comp hS.extClass rfl :=
-        isExtClassMap_extClassMap.2 B A C m E E' p h hS ψ w₁ w₂
-      change φ (extClassMap.{w} (m + 1) E) =
-        (φ (extClassMap.{w} m E')).comp hS.extClass rfl
+    · have h1 : CategoryTheory.Abelian.extClassMap.{w} (m + 1) E = (CategoryTheory.Abelian.extClassMap.{w} m E').comp hS.extClass rfl :=
+        CategoryTheory.Abelian.isExtClassMap_extClassMap.2 B A C m E E' p h hS ψ w₁ w₂
+      change φ (CategoryTheory.Abelian.extClassMap.{w} (m + 1) E) =
+        (φ (CategoryTheory.Abelian.extClassMap.{w} m E')).comp hS.extClass rfl
       rw [h1, hcomp, hδ]
-  have hφ := eq_extClassMap_of_isExtClassMap _ hmap
-  obtain ⟨E, rfl⟩ := surjective_extClassMap X Y n α
+  have hφ := CategoryTheory.Abelian.eq_extClassMap_of_isExtClassMap _ hmap
+  obtain ⟨E, rfl⟩ := CategoryTheory.Abelian.surjective_extClassMap X Y n α
   exact congrFun (congrFun (congrFun (congrFun hφ X) Y) n) E
 
 end YonedaComparison
@@ -758,3 +759,4 @@ public theorem fullyFaithful_of_areSiblings (h : AreSiblings F F')
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,22 +55,24 @@ combination of extended ones (`Module.FinitePresentation.liftBaseChange_mem_idea
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
@@ -151,13 +153,13 @@ theorem PrimeDivisor.genericStalkCoefficient_globalSectionMeromorphic (s : L.sec
 /-- The source chart `Spec(𝒪_{U, u})` of the chart diagram of `Spec(𝒪_{U, u})` over `U` is
 affine. -/
 theorem PrimeDivisor.isAffine_genericStalkChartDiagram_U :
-    IsAffine ((SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj ⋙
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj ⋙
       BigFppfOver.toScheme B S hS).obj (Z.genericStalkChartDiagram B S hS hX hdec).U) :=
   Z.isAffine_genericStalkChart B S hS hX hdec
 
 /-- The target chart `U` of the chart diagram of `Spec(𝒪_{U, u})` over `U` is affine. -/
 theorem PrimeDivisor.isAffine_genericStalkChartDiagram_V :
-    IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj
       (Z.genericStalkChartDiagram B S hS hX hdec).V) :=
   Z.isAffine_genericChart B S hS hX hdec
 
@@ -166,15 +168,15 @@ theorem PrimeDivisor.isAffine_genericStalkChartDiagram_V :
 theorem PrimeDivisor.flat_genericStalkChartDiagram :
     RingHom.Flat (chartDiagramRestrict B S hS (Z.genericStalkMorphism B S hS hX hdec)
       (Z.genericStalkChartDiagram B S hS hX hdec)) := by
-  have hfl : Flat ((BigFppfOver.toScheme B S hS).map
+  have hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       (Z.genericStalkSpecToChart B S hS hX hdec)) := by
     rw [Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec]
     exact flat_fromSpecStalk _ _
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.genericStalkSpec B S hS hX hdec)) :=
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.genericStalkSpec B S hS hX hdec)) :=
     Z.isAffine_genericStalkChart B S hS hX hdec
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
     Z.isAffine_genericChart B S hS hX hdec
-  exact HasRingHomProperty.appTop (P := @Flat)
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat)
     ((BigFppfOver.toScheme B S hS).map (Z.genericStalkSpecToChart B S hS hX hdec)) hfl
 
 include hL in
@@ -223,31 +225,31 @@ theorem PrimeDivisor.span_globalSectionStalkCoefficient_eq_map (s : L.sections) 
 def PrimeDivisor.globalSectionGerm (s : L.sections) :
     ↥((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) :=
-  (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+  (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
     (Z.globalSectionStalkCoefficient B S hS hX hdec L hL s)
 
 /-- **Pulling a regular function on `U` back to `Spec(𝒪_{U, u})` is taking its germ at `u`.** -/
 theorem PrimeDivisor.ΓSpecIso_chartDiagramRestrict
     (a : chartRing B S hS X hX (Z.genericEtaleChart B S hS hX hdec)) :
-    (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
         (chartDiagramRestrict B S hS (Z.genericStalkMorphism B S hS hX hdec)
           (Z.genericStalkChartDiagram B S hS hX hdec) a) =
       (((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.germ ⊤
         (Z.genericChart B S hS hX hdec).point trivial).hom a) := by
-  change (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.genericStalkSpecToChart B S hS hX hdec)).op).hom a) = _
-  rw [Scheme.Γ_map_op, Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec,
-    Scheme.fromSpecStalk_appTop]
-  change (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
-      (((Spec (Z.genericStalkRing B S hS hX hdec)).presheaf.map
+  rw [AlgebraicGeometry.Scheme.Γ_map_op, Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec,
+    AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+      (((AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec)).presheaf.map
           (homOfLE le_top).op).hom
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv.hom
           ((((BigFppfOver.toScheme B S hS).obj
             (Z.genericChart B S hS hX hdec).scheme).presheaf.germ ⊤
               (Z.genericChart B S hS hX hdec).point trivial).hom a))) = _
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.id_apply]
-  exact (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv_hom_id_apply _
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv_hom_id_apply _
 
 include hL in
 /-- **The principal ideal of the germ of a global section is the extension to `𝒪_{U, u}` of its
@@ -257,7 +259,7 @@ theorem PrimeDivisor.span_globalSectionGerm_eq_map (s : L.sections) :
       Ideal.map ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.germ ⊤
           (Z.genericChart B S hS hX hdec).point trivial).hom
         (sectionEvaluationIdealAt B S hS ⟨X, hX⟩ L s (Z.genericEtaleChart B S hS hX hdec)) := by
-  have h := congrArg (Ideal.map (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom)
+  have h := congrArg (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom)
     (Z.span_globalSectionStalkCoefficient_eq_map B S hS hX hdec L hL s)
   refine ((Ideal.map_span _ _).trans (congrArg Ideal.span Set.image_singleton)).symm.trans
     (h.trans ((Ideal.map_map _ _).trans ?_))
@@ -265,7 +267,7 @@ theorem PrimeDivisor.span_globalSectionGerm_eq_map (s : L.sections) :
   exact RingHom.ext fun a => Z.ΓSpecIso_chartDiagramRestrict B S hS hX hdec a
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **The canonical ratio of the meromorphic section of a global section is the image of its
@@ -324,3 +326,4 @@ theorem PrimeDivisor.orderOfVanishingSection_globalSectionMeromorphic {s : L.sec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

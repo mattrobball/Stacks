@@ -55,6 +55,7 @@ product of a monoidal structure.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.InternalHomTransfer
@@ -228,7 +229,7 @@ theorem exists_iso_and_isIso_iff_of_iso (T : C ⥤ C ⥤ C) {L L' M M' H H' : C}
     exact (bijective_comp_left _).comp
       ((Function.bijective_iff_has_inverse.2
         ⟨fun y => y ≫ b.hom, fun y => by simp, fun y => by simp⟩).comp (he' Z))
-  obtain ⟨h1, h2⟩ := exists_iso_and_isIso_iff_of_equivalence T T (Equivalence.refl)
+  obtain ⟨h1, h2⟩ := exists_iso_and_isIso_iff_of_equivalence T T (CategoryTheory.Equivalence.refl)
     (fun A B => Iso.refl _)
     (fun f B => by
       change (T.map f).app B ≫ 𝟙 _ = 𝟙 _ ≫ (T.map f).app B
@@ -238,3 +239,4 @@ theorem exists_iso_and_isIso_iff_of_iso (T : C ⥤ C ⥤ C) {L L' M M' H H' : C}
   rw [isIso_comp_left_iff, isIso_comp_right_iff]
 
 end CategoryTheory.InternalHomTransfer
+end Stacks

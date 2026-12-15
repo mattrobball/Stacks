@@ -92,7 +92,7 @@ abbrev pushforwardComplex :
 adjunction of Stacks 0096.  Its unit and counit are those of Stacks 0096 in each degree. -/
 def complexAdjunction :
     Stacks.Cohomology.DerivedPullbackTensor.pullbackComplex f ⊣ pushforwardComplex f :=
-  Adjunction.mapHomologicalComplexAdjunction
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f) (ComplexShape.up ℤ)
 
 /-- The counit of `f^* ⊣ f_*` on complexes is the counit of Stacks 0096 in each degree. -/

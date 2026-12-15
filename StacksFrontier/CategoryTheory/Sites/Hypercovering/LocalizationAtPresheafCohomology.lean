@@ -246,8 +246,8 @@ def sectionsOverPresheafIso :
           (localizationTopology J G) J ⋙
         Sheaf.Γ (localizationTopology J G) AddCommGrpCat.{u} :=
   preadditiveCoyoneda.mapIso (extensionByZeroUnitIso J G).op ≪≫
-    (extensionByZeroAdjunction J G).preadditiveCoyonedaObjIso
-      (integerSheaf (localizationTopology J G)) ≪≫
+    (Adjunction.preadditiveCoyonedaObjIso (extensionByZeroAdjunction J G)
+      (integerSheaf (localizationTopology J G))) ≪≫
     Functor.isoWhiskerLeft _ (integerHomIsoGlobalSections (localizationTopology J G))
 
 /-- `j⁻¹` carries K-injective complexes of abelian sheaves to K-injective complexes: it is the
@@ -259,7 +259,7 @@ theorem isKInjective_localizationInverseImage
       ((((CostructuredArrow.proj yoneda G).sheafPushforwardContinuous AddCommGrpCat.{u}
         (localizationTopology J G) J).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   (Stacks.Cohomology.isKInjectiveHomotopyCategory_iff_isKInjective _).mp
-    (_root_.rightAdjoint_preserves_isKInjective _ _ (extensionByZeroAdjunction J G) I
+    (rightAdjoint_preserves_isKInjective _ _ (extensionByZeroAdjunction J G) I
       ((Stacks.Cohomology.isKInjectiveHomotopyCategory_iff_isKInjective I).mpr hI))
 
 end Localization

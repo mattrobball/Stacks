@@ -68,20 +68,22 @@ same declaration.
 * [The Stacks Project, Lemma 36.61.8 (09UM)](https://stacks.math.columbia.edu/tag/09UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The structure sheaf map of a closed immersion -/
 
 /-- **The map on structure sheaves of a closed immersion of schemes is locally surjective.** It is
 surjective on sections over every affine open (`AlgebraicGeometry.Scheme.Hom.app_surjective`), and
 the affine opens form a basis of the target. -/
-public theorem isLocallySurjective_c {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] :
+public theorem isLocallySurjective_c {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
       (i.toLRSHom.toShHom).hom.c := by
   have h : TopCat.Presheaf.IsLocallySurjective i.toLRSHom.c := by
@@ -96,12 +98,12 @@ public theorem isLocallySurjective_c {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedI
 
 /-- **Finite type is inherited by restriction to an open subscheme**, restriction being
 isomorphic to pullback and pullback preserving finite type by Stacks 01B6. -/
-public theorem isFiniteType_restrict {X : Scheme.{u}} (F : X.Modules) (hF : F.IsFiniteType)
-    (U : X.Opens) : ((restrictFunctor U.ι).obj F).IsFiniteType := by
-  have h1 : ((pullback U.ι).obj F).IsFiniteType :=
+public theorem isFiniteType_restrict {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (hF : F.IsFiniteType)
+    (U : X.Opens) : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F).IsFiniteType := by
+  have h1 : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType U.ι.toLRSHom.toShHom F
   exact SheafOfModules.IsFiniteType.of_iso (R := U.toScheme.ringCatSheaf) h1
-    ((restrictFunctorIsoPullback U.ι).app F).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
 
 /-! ### Locality -/
 
@@ -110,10 +112,10 @@ public theorem isFiniteType_restrict {X : Scheme.{u}} (F : X.Modules) (hF : F.Is
 of `ℱ` over the image of `W`, and every open of `Y` contained in the image of `i` is the image of
 an open of `X'`, so the only thing to move is the scalars, along
 `AlgebraicGeometry.Scheme.Hom.appIso`. -/
-public theorem localSpan_of_restrict {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenImmersion i]
+public theorem localSpan_of_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion i]
     (F : Y.Modules) (x : X)
     (h : Stacks.RingedSpace.IsFiniteType
-      (⟨((restrictFunctor i).obj F).val, ((restrictFunctor i).obj F).isSheaf⟩ :
+      (⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj F).val, ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj F).isSheaf⟩ :
         AlgebraicGeometry.RingedSpace.ModuleSheaf X.toRingedSpace)) :
     ∃ (U : Y.Opens) (_ : i.base x ∈ U) (n : ℕ) (s : Fin n → F.val.obj (op U)),
       ∀ (V : Y.Opens) (hVU : V ≤ U) (t : F.val.obj (op V)) (y : Y), y ∈ V →
@@ -135,9 +137,9 @@ public theorem localSpan_of_restrict {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenImm
   refine ⟨i ''ᵁ W, i.image_mono hWV, (i.apply_mem_image_iff).mpr hzW, ?_⟩
   set P := Submodule.span (Y.ringCatSheaf.obj.obj (op (i ''ᵁ W)))
     (Set.range fun j => F.val.map (homOfLE ((i.image_mono hWV).trans hVU)).op (s j))
-  have hspan : ∀ a : ((restrictFunctor i).obj F).val.obj (op W),
+  have hspan : ∀ a : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj F).val.obj (op W),
       a ∈ Submodule.span (X.ringCatSheaf.obj.obj (op W))
-        (Set.range fun j => ((restrictFunctor i).obj F).val.map
+        (Set.range fun j => ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj F).val.map
           (homOfLE (hWV.trans hVU')).op (s j)) → a ∈ P := by
     intro a ha
     induction ha using Submodule.span_induction with
@@ -153,9 +155,9 @@ cover is of finite type, so is `ℱ`.
 Both sides are read in the section-and-local-span form through
 `Stacks.RingedSpace.isFiniteType_iff_localSpan`, where the statement is about sections and
 `AlgebraicGeometry.Scheme.Modules.localSpan_of_restrict` applies. -/
-public theorem isFiniteType_of_isFiniteType_restrict {X : Scheme.{u}} (F : X.Modules)
+public theorem isFiniteType_of_isFiniteType_restrict {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {ι : Type u} (U : ι → X.Opens) (hU : (⨆ j, U j) = ⊤)
-    (h : ∀ j, ((restrictFunctor (U j).ι).obj F).IsFiniteType) : F.IsFiniteType := by
+    (h : ∀ j, ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U j).ι).obj F).IsFiniteType) : F.IsFiniteType := by
   refine Stacks.RingedSpace.isFiniteType_of_localSpan F fun x => ?_
   obtain ⟨j, hxj⟩ := Opens.mem_iSup.mp (hU ▸ Opens.mem_top x)
   exact localSpan_of_restrict (U j).ι F ⟨x, hxj⟩
@@ -170,9 +172,9 @@ The `stacks` attribute sits on the ringed-space form
 `Stacks.RingedSpace.isFiniteType_modulePushforward_iff`, which is the tag's own generality; this
 is its specialization to schemes, where the surjectivity hypothesis on the structure-sheaf map is
 automatic. -/
-public theorem isFiniteType_pushforward_iff {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (F : Z.Modules) :
-    ((pushforward i).obj F).IsFiniteType ↔ F.IsFiniteType := by
+public theorem isFiniteType_pushforward_iff {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (F : Z.Modules) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F).IsFiniteType ↔ F.IsFiniteType := by
   have := isLocallySurjective_c i
   exact Stacks.RingedSpace.isFiniteType_modulePushforward_iff' i.toLRSHom.toShHom
     i.isClosedEmbedding F
@@ -190,20 +192,21 @@ Pushing forward along a closed immersion and restricting to an open subscheme ar
 both carry a module placed in degree zero to a module placed in degree zero; by Stacks 09V9(1)
 the condition is then finiteness of type of `i_*(ℱ|_U)`, and by Stacks 01C4 that is finiteness of
 type of `ℱ|_U`. -/
-public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_zero_iff {X Y : Scheme.{u}}
-    (U : X.Opens) (i : (U : Scheme.{u}) ⟶ Y) [IsClosedImmersion i] (F : X.Modules) :
+public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_zero_iff {X Y : AlgebraicGeometry.Scheme.{u}}
+    (U : X.Opens) (i : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (F : X.Modules) :
     IsPseudoCoherentFromAfterPushforward i
-        ((restrictFunctor U.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F)) 0 ↔
-      ((restrictFunctor U.ι).obj F).IsFiniteType := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F).IsFiniteType := by
   rw [isPseudoCoherentFromAfterPushforward_iff, ← isFiniteType_pushforward_iff i]
   refine Iff.trans ?_
     (RingedSpace.isPseudoCoherentFrom_singleFunctor_zero_iff_isFiniteType.{u, u + 1} _)
-  let e := (pushforward i).mapDerivedCategory.mapIso
-      ((Functor.mapDerivedCategorySingleFunctor (restrictFunctor U.ι) 0).app F) ≪≫
-    (Functor.mapDerivedCategorySingleFunctor (pushforward i) 0).app ((restrictFunctor U.ι).obj F)
+  let e := (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso
+      ((Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) 0).app F) ≪≫
+    (Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.pushforward i) 0).app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)
   exact ⟨fun h => h.of_iso e, fun h => h.of_iso e.symm⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -27,10 +27,11 @@ power inside the ideal it is the radical of.
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace TopologicalRing
 
@@ -73,3 +74,4 @@ public theorem isAdic_topologicalNilradical [IsTopologicalRing A] [IsLinearTopol
 end TopologicalRing
 
 end
+end Stacks

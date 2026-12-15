@@ -18,31 +18,33 @@ specializes `AlgebraicGeometry.Space.exists_baseChange_extAddEquiv_of_stages` to
 * `AlgebraicGeometry.Space.exists_baseChange_extAddEquiv_of_extPerfectDualTower`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0DKL for the tower of Stacks 08JR (B).** Let `L` receive maps `ιₙ` from the stages
 `Lₙ = (R(f|_V)_* RSheafHom(Pₙ, 𝒢^•|_V))^∨` of the tower, isomorphisms on `Hʲ` for `j > -(n + a)`.
 Then for every cartesian square `X' = X ×_Y Y'` there are isomorphisms
 `Ext^i_{Y'}(Lg^*L, ℱ') ≅ Ext^i_{X'}(L(g')^*E, (g')^*𝒢^• ⊗ (f')^*ℱ')` for `ℱ'` quasi-coherent on
 `Y'`, natural in `ℱ'`. -/
-theorem exists_baseChange_extAddEquiv_of_extPerfectDualTower (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem exists_baseChange_extAddEquiv_of_extPerfectDualTower (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hY : IsNoetherian B S hS hTop Y.obj)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (a₀ b₀ : ℤ) (hGb : ∀ q : ℤ, q < a₀ ∨ b₀ < q → IsZero (G.X q))
-    (hGq : ∀ q, (G.X q).IsQuasicoherentOnSite) (hGfl : ∀ q,
+    (hGq : ∀ q, (SheafOfModules.IsQuasicoherentOnSite (G.X q))) (hGfl : ∀ q,
         IsFlatOver B S hS X.property f.hom (G.X q))
     (Z : Set (points B S hS X.obj)) (hZ : IsClosed Z)
     (hGZ : ∀ q : ℤ, supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj (G.X q)) ⊆ Z)
@@ -69,15 +71,15 @@ theorem exists_baseChange_extAddEquiv_of_extPerfectDualTower (hTop : B.Contains 
       IsIso ((DerivedCategory.homologyFunctor _ j).map (ι n)))
     {X' Y' : AlgebraicSpaces B S hS} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (sq : IsPullback g' f' f g) :
-    ∃ Φ : ∀ (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (_ : F'.IsQuasicoherentOnSite) (i : ℤ),
+    ∃ Φ : ∀ (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F')) (i : ℤ),
         (asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj
               F')⟦i⟧) ≃+
         (asModulesObj X' ((smallEtaleDerivedModulePullback B S hS g').obj E) ⟶
           (tensorPullbackComplexDerived f' ((pullbackComplexSmallEtale g').obj G)
             ((CochainComplex.singleFunctor _ 0).obj F'))⟦i⟧),
-      ∀ {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : F'.IsQuasicoherentOnSite)
-        (hF'' : F''.IsQuasicoherentOnSite) (q : F' ⟶ F'') (i : ℤ)
+      ∀ {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : (SheafOfModules.IsQuasicoherentOnSite F'))
+        (hF'' : (SheafOfModules.IsQuasicoherentOnSite F'')) (q : F' ⟶ F'') (i : ℤ)
         (e : asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj F')⟦i⟧),
         Φ F'' hF'' i (e ≫ ((DerivedCategory.singleFunctor _ 0).map q)⟦i⟧') =
@@ -97,3 +99,4 @@ theorem exists_baseChange_extAddEquiv_of_extPerfectDualTower (hTop : B.Contains 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,13 +64,15 @@ its own.
   `f_*𝒪_X = 𝒪_S`, which is what makes the relative normalization trivial.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point which is open in its fibre is a quasi-finite point.** If `p` is a point of the
 scheme-theoretic fibre `f.fiber y` whose singleton is open there, then `f` is quasi-finite at the
@@ -80,11 +82,11 @@ The singleton `{p}` is cut out of the fibre by an open `W` of `X`, the fibre bei
 `X`; and then `W` cuts the fibre through `f (f.fiberι y p)` — the same subset of `X`, because
 `f` sends `f.fiberι y p` to `y` — in the single point `f.asFiber (f.fiberι y p)`. -/
 @[sga "3 V 7.3" "partial", sga "3 V 7.4" "partial"]
-theorem Scheme.Hom.quasiFiniteAt_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem Scheme.Hom.quasiFiniteAt_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (y : Y) (p : f.fiber y) (hp : IsOpen ({p} : Set (f.fiber y))) :
     f.QuasiFiniteAt (f.fiberι y p) := by
   obtain ⟨W, hWopen, hWp⟩ := (f.fiberι y).isEmbedding.isInducing.isOpen_iff.mp hp
-  rw [Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber]
+  rw [AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber]
   have hsingleton :
       ({f.asFiber (f.fiberι y p)} : Set (f.fiber (f (f.fiberι y p)))) =
         (f.fiberι (f (f.fiberι y p))) ⁻¹' W := by
@@ -92,7 +94,7 @@ theorem Scheme.Hom.quasiFiniteAt_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) [Local
     · rw [Set.mem_preimage, f.fiberι_asFiber]
       exact hWp.ge rfl
     · have hrange : f.fiberι (f (f.fiberι y p)) q ∈ f ⁻¹' {y} :=
-        (f.apply_fiberι _ q).trans (f.apply_fiberι y p)
+        ((apply_fiberι f _ q)).trans ((apply_fiberι f y p))
       obtain ⟨q', hq'⟩ := (f.range_fiberι y).ge hrange
       have hq'p : q' = p := hWp.le (show f.fiberι y q' ∈ W by rwa [hq'])
       rw [Set.mem_singleton_iff]
@@ -103,8 +105,8 @@ theorem Scheme.Hom.quasiFiniteAt_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) [Local
 
 namespace IsModification
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNormalDomain A] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of A)}
+variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNormalDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+  {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
 
 /-- **A modification of the spectrum of a normal local domain with an isolated point in the
 closed fibre is an isomorphism.** If some point of the fibre of a modification
@@ -120,42 +122,42 @@ theorem isIso_of_isOpen_singleton_fiber (hf : IsModification f)
     (p : f.fiber (IsLocalRing.closedPoint A))
     (hp : IsOpen ({p} : Set (f.fiber (IsLocalRing.closedPoint A)))) :
     IsIso f := by
-  have hX : IsIntegral X := hf.source_isIntegral
-  have hP : IsProper f := hf.isProper
-  have hN : IsNormal (Spec (.of A)) :=
+  have hX : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have hP : AlgebraicGeometry.IsProper f := hf.isProper
+  have hN : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
   -- the relative normalization of `Spec(A)` in `X` is `Spec(A)`, because `f_*𝒪_X = 𝒪_S`
   have hfrom : IsIso f.fromNormalization :=
     Stacks.SteinFactorization.isIso_fromNormalization_of_isIso_appTop f hf.isIso_appTop
   -- the quasi-finite locus contains a point of the closed fibre
   have hqf : f.QuasiFiniteAt (f.fiberι _ p) :=
-    f.quasiFiniteAt_fiberι (IsLocalRing.closedPoint A) p hp
+    (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_fiberι f (IsLocalRing.closedPoint A) p hp)
   -- Zariski's main theorem makes it an open subscheme of `Spec(A)`
   have hfactor : f.quasiFiniteLocus.ι ≫ f =
       (f.quasiFiniteLocus.ι ≫ f.toNormalization) ≫ f.fromNormalization := by
-    rw [Category.assoc, Scheme.Hom.toNormalization_fromNormalization]
-  have hoi : IsOpenImmersion (f.quasiFiniteLocus.ι ≫ f) := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
+  have hoi : AlgebraicGeometry.IsOpenImmersion (f.quasiFiniteLocus.ι ≫ f) := by
     rw [hfactor]
     infer_instance
   have hopen : IsOpen (Set.range (f.quasiFiniteLocus.ι ≫ f).base) :=
     (f.quasiFiniteLocus.ι ≫ f).isOpenEmbedding.isOpen_range
   have hmem : IsLocalRing.closedPoint A ∈ Set.range (f.quasiFiniteLocus.ι ≫ f).base :=
-    ⟨⟨f.fiberι (IsLocalRing.closedPoint A) p, hqf⟩, f.apply_fiberι _ p⟩
+    ⟨⟨f.fiberι (IsLocalRing.closedPoint A) p, hqf⟩, (AlgebraicGeometry.Scheme.Hom.apply_fiberι f _ p)⟩
   -- over a local base an open containing the closed point is everything
   have hsurj : Function.Surjective (f.quasiFiniteLocus.ι ≫ f).base := fun z ↦
     (IsLocalRing.specializes_closedPoint z).mem_open hopen hmem
   have hiso : IsIso (f.quasiFiniteLocus.ι ≫ f) :=
-    (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨hoi, ⟨hsurj⟩⟩
+    (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨hoi, ⟨hsurj⟩⟩
   -- so the quasi-finite locus is closed as well as open, hence all of `X`
-  have huc : UniversallyClosed f.quasiFiniteLocus.ι :=
-    UniversallyClosed.of_comp_of_isSeparated f.quasiFiniteLocus.ι f
+  have huc : AlgebraicGeometry.UniversallyClosed f.quasiFiniteLocus.ι :=
+    AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated f.quasiFiniteLocus.ι f
   have hclosed : IsClosed (f.quasiFiniteLocus : Set X) :=
-    Scheme.Opens.range_ι _ ▸ f.quasiFiniteLocus.ι.isClosedMap.isClosed_range
+    AlgebraicGeometry.Scheme.Opens.range_ι _ ▸ f.quasiFiniteLocus.ι.isClosedMap.isClosed_range
   have hQtop : f.quasiFiniteLocus = ⊤ :=
     SetLike.coe_injective (IsClopen.eq_univ ⟨hclosed, f.quasiFiniteLocus.isOpen⟩ ⟨_, hqf⟩)
   -- a proper morphism with everywhere quasi-finite fibres is finite, hence an isomorphism
-  have : LocallyQuasiFinite f := f.quasiFiniteLocus_eq_top_iff.mp hQtop
-  have : IsFinite f := IsFinite.of_isProper_of_locallyQuasiFinite f
+  have : AlgebraicGeometry.LocallyQuasiFinite f := f.quasiFiniteLocus_eq_top_iff.mp hQtop
+  have : AlgebraicGeometry.IsFinite f := AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite f
   exact isIso_of_isIntegralHom_of_isBirational_of_isNormal f hf.isBirational
 
 /-- **The fibre of a modification of the spectrum of a normal local domain over the closed point
@@ -167,7 +169,7 @@ theorem subsingleton_fiber_of_isOpen_singleton_fiber (hf : IsModification f)
     (hp : IsOpen ({p} : Set (f.fiber (IsLocalRing.closedPoint A)))) :
     Subsingleton (f.fiber (IsLocalRing.closedPoint A)) := by
   have := hf.isIso_of_isOpen_singleton_fiber p hp
-  have hinj : Function.Injective f.base := (Scheme.homeoOfIso (asIso f)).injective
+  have hinj : Function.Injective f.base := (AlgebraicGeometry.Scheme.homeoOfIso (asIso f)).injective
   have : Subsingleton (f ⁻¹' {IsLocalRing.closedPoint A} : Set X) :=
     (Set.subsingleton_singleton.preimage hinj).coe_sort
   exact (f.fiberHomeo (IsLocalRing.closedPoint A)).injective.subsingleton
@@ -177,3 +179,4 @@ end IsModification
 end AlgebraicGeometry
 
 end
+end Stacks

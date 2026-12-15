@@ -54,7 +54,7 @@ theorem isIso_epsilonPullback_map_of_exists_mem_sieve {M N : DMod.{w} R.obj} (c 
   rw [DerivedCategory.isIso_iff]
   intro n
   rw [← Functor.comp_map, NatIso.isIso_map_iff
-    ((epsilonPullback.{w} R).mapDerivedCategoryHomologyIso n) c]
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (epsilonPullback.{w} R) n)) c]
   dsimp only [Functor.comp_map]
   refine PresheafOfModules.isIso_sheafification_map_of_exists_mem_sieve (𝟙 R.obj) _
     fun V ↦ ?_
@@ -64,7 +64,7 @@ theorem isIso_epsilonPullback_map_of_exists_mem_sieve {M N : DMod.{w} R.obj} (c 
   have h2 : IsIso ((DerivedCategory.homologyFunctor _ n).map
       ((RGamma.{w} R.obj (op Y)).map c)) := inferInstance
   rw [← Functor.comp_map, NatIso.isIso_map_iff
-    ((PresheafOfModules.evaluation.{max u v r w} R.obj (op Y)).mapDerivedCategoryHomologyIso n)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (PresheafOfModules.evaluation.{max u v r w} R.obj (op Y)) n))
     c] at h2
   exact h2
 

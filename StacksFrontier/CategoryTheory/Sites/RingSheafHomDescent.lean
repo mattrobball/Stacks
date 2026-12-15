@@ -24,13 +24,15 @@ on the images of local sections of `P`.
 * `CategoryTheory.Sheaf.descendRingHom_unique`: it is the only such homomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {P Q R : Sheaf J CommRingCat.{max u v w}}
@@ -218,3 +220,4 @@ theorem descendRingHom_unique (h : Q ⟶ R) (hh : p ≫ h = ψ) : h = descendRin
 end CategoryTheory.Sheaf
 
 end
+end Stacks

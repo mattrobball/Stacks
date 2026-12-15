@@ -22,6 +22,7 @@ This file collects the formalizations of [Stacks, Tag 05SD], [Stacks, Tag 05T0].
 * [Stacks, Tag 05T0](https://stacks.math.columbia.edu/tag/05T0)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -143,10 +144,10 @@ the source's statement for every choice of values.
 
 namespace DerivedFunctorBiprod
 
-open CategoryTheory (coprj map_comp_coprj)
-open DerivedFunctorDerivable (exists_over_sq)
+open _root_.Stacks.CategoryTheory (coprj map_comp_coprj)
+open _root_.Stacks.DerivedFunctorDerivable (exists_over_sq)
 
-open CategoryTheory Limits Pretriangulated CategoryTheory.EssentiallyConstantInd
+open _root_.CategoryTheory Limits Pretriangulated CategoryTheory.EssentiallyConstantInd
 
 universe v₁ v₂ u₁ u₂
 
@@ -164,7 +165,7 @@ private abbrev indDiag (F : C ⥤ H) (W : MorphismProperty C) (X : C) : W.Under 
 determined by its composites with the coprojections. -/
 private lemma eq_of_coprj_comp_eq {X : C}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) {Z : H} {α β : c.pt ⟶ Z}
+    (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) {Z : H} {α β : c.pt ⟶ Z}
     (h : ∀ a : W.Under ⊤ X, coprj c a ≫ α = coprj c a ≫ β) : α = β := by
   obtain ⟨a₀, r, hr, -⟩ := hc
   have hr' : r ≫ coprj c a₀ = 𝟙 c.pt := hr
@@ -230,7 +231,7 @@ private lemma comp_eq_of_isDerivedMap [W.HasLeftCalculusOfFractions] {X Y Z : C}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
     {d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F)}
     {e : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) {p : c.pt ⟶ d.pt} {q : d.pt ⟶ e.pt} {m : c.pt ⟶ e.pt}
+    (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) {p : c.pt ⟶ d.pt} {q : d.pt ⟶ e.pt} {m : c.pt ⟶ e.pt}
     (hp : ∀ (a : W.Under ⊤ X) (b : W.Under ⊤ Y) (k : a.right ⟶ b.right),
       f ≫ b.hom = a.hom ≫ k → coprj c a ≫ p = F.map k ≫ coprj d b)
     (hq : ∀ (b : W.Under ⊤ Y) (b' : W.Under ⊤ Z) (k : b.right ⟶ b'.right),
@@ -275,7 +276,7 @@ the two are the same data, with the cocone packaged into `Cocone` on one side an
 vertex and its coprojections on the other. -/
 @[sga "4 XVII 1.2.1" "(ii), special case"]
 private lemma exists_isRightDerivedValueAt_iff (F : C ⥤ H) (W : MorphismProperty C) (X : C) :
-    (∃ c, F.IsRightDerivedValueAt W X c) ↔
+    (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) ↔
       IsEssentiallyConstantInd (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) := by
   constructor
   · rintro ⟨c, s₀, r, hr, hcof⟩
@@ -302,7 +303,7 @@ additive functor takes the biproduct identities of `X ⊞ Y` to identities in th
 `W.Q(s ⊞ s')` has the explicit inverse
 `Q(fst) ≫ Q(s)⁻¹ ≫ Q(inl) + Q(snd) ≫ Q(s')⁻¹ ≫ Q(inr)`. No biproducts in the localization are
 needed, only that `W.Q` preserves sums and identities. -/
-private lemma mem_biprod_map {W : MorphismProperty C} (hW : W.IsSaturated) {X X' Y Y' : C}
+private lemma mem_biprod_map {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {X X' Y Y' : C}
     [HasBinaryBiproduct X Y] [HasBinaryBiproduct X' Y'] {s : X ⟶ X'} (hs : W s) {s' : Y ⟶ Y'}
     (hs' : W s') : W (biprod.map s s') := by
   have := hW.hasLeftCalculusOfFractions
@@ -363,7 +364,7 @@ private lemma exists_biprod_map_comp_eq (W : MorphismProperty C)
   · simpa using he₂
 
 /-- The direct sum of two morphisms of `W`, as a functor `X/W × Y/W ⥤ (X ⊞ Y)/W`. -/
-private noncomputable def biprodUnder {W : MorphismProperty C} (hW : W.IsSaturated) (X Y : C) :
+private noncomputable def biprodUnder {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
     (W.Under ⊤ X) × (W.Under ⊤ Y) ⥤ W.Under ⊤ (X ⊞ Y) where
   obj p := MorphismProperty.Under.mk ⊤ (biprod.map p.1.hom p.2.hom)
     (mem_biprod_map hW p.1.prop p.2.prop)
@@ -382,14 +383,14 @@ private noncomputable def biprodUnder {W : MorphismProperty C} (hW : W.IsSaturat
 a direct sum `s ⊞ s'` (MS2 for `biprod.fst` and for `biprod.snd`, then `biprod.lift`), and two
 parallel morphisms into a direct sum are equalized after enlarging both summands (MS3 on the two
 components). This is Stacks 04E6 (1) and (2) for the displayed functor. -/
-private lemma final_biprodUnder {W : MorphismProperty C} (hW : W.IsSaturated) (X Y : C) :
+private lemma final_biprodUnder {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
     haveI := hW.hasLeftCalculusOfFractions
-    haveI := W.isFiltered_under_of_hasLeftCalculusOfFractions X
-    haveI := W.isFiltered_under_of_hasLeftCalculusOfFractions Y
+    haveI := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W X)
+    haveI := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W Y)
     (biprodUnder hW X Y).Final := by
   have := hW.hasLeftCalculusOfFractions
-  have := W.isFiltered_under_of_hasLeftCalculusOfFractions X
-  have := W.isFiltered_under_of_hasLeftCalculusOfFractions Y
+  have := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W X)
+  have := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W Y)
   refine Functor.final_of_exists_of_isFiltered _ (fun d => ?_) (fun {d p} u v => ?_)
   · obtain ⟨b₁, g₁, h₁⟩ :=
       DerivedFunctorValues.exists_leftSquare_under W (biprod.fst : X ⊞ Y ⟶ X) d
@@ -413,7 +414,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasBinaryBiproduct
 
 /-- The first coprojection into the ind-object at `X ⊞ Y` restricted along `biprodUnder`, given
 by `F(biprod.inl)`: it splits `mapFst`. -/
-private noncomputable def mapInl (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapInl (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     CategoryTheory.Prod.fst (W.Under ⊤ X) (W.Under ⊤ Y) ⋙ indDiag F W X ⟶
       biprodUnder hW X Y ⋙ indDiag F W (X ⊞ Y) where
@@ -426,7 +427,7 @@ private noncomputable def mapInl (F : C ⥤ H) {W : MorphismProperty C} (hW : W.
 
 /-- The first projection of the ind-object at `X ⊞ Y` restricted along `biprodUnder`, given by
 `F(biprod.fst)`. -/
-private noncomputable def mapFst (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapFst (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     biprodUnder hW X Y ⋙ indDiag F W (X ⊞ Y) ⟶
       CategoryTheory.Prod.fst (W.Under ⊤ X) (W.Under ⊤ Y) ⋙ indDiag F W X where
@@ -439,7 +440,7 @@ private noncomputable def mapFst (F : C ⥤ H) {W : MorphismProperty C} (hW : W.
 
 /-- The second coprojection into the ind-object at `X ⊞ Y` restricted along `biprodUnder`, given
 by `F(biprod.inr)`: it splits `mapSnd`. -/
-private noncomputable def mapInr (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapInr (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     CategoryTheory.Prod.snd (W.Under ⊤ X) (W.Under ⊤ Y) ⋙ indDiag F W Y ⟶
       biprodUnder hW X Y ⋙ indDiag F W (X ⊞ Y) where
@@ -452,7 +453,7 @@ private noncomputable def mapInr (F : C ⥤ H) {W : MorphismProperty C} (hW : W.
 
 /-- The second projection of the ind-object at `X ⊞ Y` restricted along `biprodUnder`, given by
 `F(biprod.snd)`. -/
-private noncomputable def mapSnd (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapSnd (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     biprodUnder hW X Y ⋙ indDiag F W (X ⊞ Y) ⟶
       CategoryTheory.Prod.snd (W.Under ⊤ X) (W.Under ⊤ Y) ⋙ indDiag F W Y where
@@ -463,14 +464,14 @@ private noncomputable def mapSnd (F : C ⥤ H) {W : MorphismProperty C} (hW : W.
       = F.map (biprod.snd : p.1.right ⊞ p.2.right ⟶ p.2.right) ≫ F.map f.2.right
     rw [← F.map_comp, ← F.map_comp, biprod.map_snd]
 
-private lemma mapInl_comp_mapFst (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private lemma mapInl_comp_mapFst (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) : mapInl F hW X Y ≫ mapFst F hW X Y = 𝟙 _ := by
   ext p
   change F.map (biprod.inl : p.1.right ⟶ p.1.right ⊞ p.2.right) ≫
       F.map (biprod.fst : p.1.right ⊞ p.2.right ⟶ p.1.right) = 𝟙 _
   rw [← F.map_comp, biprod.inl_fst, F.map_id]
 
-private lemma mapInr_comp_mapSnd (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private lemma mapInr_comp_mapSnd (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) : mapInr F hW X Y ≫ mapSnd F hW X Y = 𝟙 _ := by
   ext p
   change F.map (biprod.inr : p.2.right ⟶ p.1.right ⊞ p.2.right) ≫
@@ -490,14 +491,14 @@ The first projection `X/W × Y/W ⟶ X/W` is cofinal (`IsFiltered.final_fst`, St
 ind-object at `X` is itself essentially constant. Likewise for `Y`, with `biprod.inr`,
 `biprod.snd` and the second projection. -/
 private theorem exists_isRightDerivedValueAt_of_biprod (F : C ⥤ H) (W : MorphismProperty C)
-    (hW : W.IsSaturated) (X Y : C) :
-    IsIdempotentComplete H → (∃ c, F.IsRightDerivedValueAt W (X ⊞ Y) c) →
-      (∃ c, F.IsRightDerivedValueAt W X c) ∧ ∃ c, F.IsRightDerivedValueAt W Y c := by
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
+    IsIdempotentComplete H → (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W (X ⊞ Y) c)) →
+      (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) ∧ ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W Y c) := by
   intro hkar hXY
   have := hW.hasLeftCalculusOfFractions
-  have := W.isFiltered_under_of_hasLeftCalculusOfFractions X
-  have := W.isFiltered_under_of_hasLeftCalculusOfFractions Y
-  have := W.isFiltered_under_of_hasLeftCalculusOfFractions (X ⊞ Y)
+  have := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W X)
+  have := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W Y)
+  have := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W (X ⊞ Y))
   have := final_biprodUnder hW X Y
   have hEC := (exists_isRightDerivedValueAt_iff F W (X ⊞ Y)).mp hXY
   exact ⟨(exists_isRightDerivedValueAt_iff F W X).mpr
@@ -520,7 +521,7 @@ constancy of the *opposite* of the pro-object `W/X ⟶ H`, `(s : X' ⟶ X) ↦ F
 condition of Stacks 05PU(2) at `X` is the ind-object condition of Stacks 05PU(1) for the opposite
 diagram, a cone becoming a cocone under `Limits.Cone.op`. -/
 private lemma exists_isLeftDerivedValueAt_iff (F : C ⥤ H) (W : MorphismProperty C) (X : C) :
-    (∃ c, F.IsLeftDerivedValueAt W X c) ↔
+    (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) ↔
       IsEssentiallyConstantInd (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F).op := by
   constructor
   · rintro ⟨c, s₀, r, hr, hcof⟩
@@ -565,7 +566,7 @@ private lemma exists_comp_biprod_map_eq (W : MorphismProperty C)
 
 /-- The direct sum of two morphisms of `W`, as a functor `W/X × W/Y ⥤ W/(X ⊞ Y)`. This is the
 formal dual of `biprodUnder`. -/
-private noncomputable def biprodOver {W : MorphismProperty C} (hW : W.IsSaturated) (X Y : C) :
+private noncomputable def biprodOver {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
     (W.Over ⊤ X) × (W.Over ⊤ Y) ⥤ W.Over ⊤ (X ⊞ Y) where
   obj p := MorphismProperty.Over.mk ⊤ (biprod.map p.1.hom p.2.hom)
     (mem_biprod_map hW p.1.prop p.2.prop)
@@ -584,7 +585,7 @@ private noncomputable def biprodOver {W : MorphismProperty C} (hW : W.IsSaturate
 `t : Z ⟶ X ⊞ Y` in `W` receives a morphism from a direct sum `s ⊞ s'` (MS2 for `biprod.inl` and
 for `biprod.inr`, then `biprod.desc`), and two parallel morphisms out of a direct sum are
 equalized after shrinking both summands (MS3 on the two components). -/
-private lemma initial_biprodOver {W : MorphismProperty C} (hW : W.IsSaturated) (X Y : C) :
+private lemma initial_biprodOver {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
     haveI := hW.hasRightCalculusOfFractions
     haveI : IsCofiltered (W.Over ⊤ X) := inferInstance
     haveI : IsCofiltered (W.Over ⊤ Y) := inferInstance
@@ -617,7 +618,7 @@ private abbrev proDiagOp (F : C ⥤ H) (W : MorphismProperty C) (X : C) :
 /-- The first projection of the pro-object at `X ⊞ Y` restricted along `biprodOver`: the
 natural transformation from the pro-object at `X`, pulled back along the first projection of the
 index category, given by `F(biprod.fst)`. -/
-private noncomputable def mapFstOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapFstOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     (CategoryTheory.Prod.fst (W.Over ⊤ X) (W.Over ⊤ Y)).op ⋙ proDiagOp F W X ⟶
       (biprodOver hW X Y).op ⋙ proDiagOp F W (X ⊞ Y) where
@@ -631,7 +632,7 @@ private noncomputable def mapFstOp (F : C ⥤ H) {W : MorphismProperty C} (hW : 
 
 /-- The first coprojection into the pro-object at `X ⊞ Y` restricted along `biprodOver`, given by
 `F(biprod.inl)`: it splits `mapFstOp`. -/
-private noncomputable def mapInlOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapInlOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     (biprodOver hW X Y).op ⋙ proDiagOp F W (X ⊞ Y) ⟶
       (CategoryTheory.Prod.fst (W.Over ⊤ X) (W.Over ⊤ Y)).op ⋙ proDiagOp F W X where
@@ -645,7 +646,7 @@ private noncomputable def mapInlOp (F : C ⥤ H) {W : MorphismProperty C} (hW : 
 
 /-- The second projection of the pro-object at `X ⊞ Y` restricted along `biprodOver`, given by
 `F(biprod.snd)`. -/
-private noncomputable def mapSndOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapSndOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     (CategoryTheory.Prod.snd (W.Over ⊤ X) (W.Over ⊤ Y)).op ⋙ proDiagOp F W Y ⟶
       (biprodOver hW X Y).op ⋙ proDiagOp F W (X ⊞ Y) where
@@ -659,7 +660,7 @@ private noncomputable def mapSndOp (F : C ⥤ H) {W : MorphismProperty C} (hW : 
 
 /-- The second coprojection into the pro-object at `X ⊞ Y` restricted along `biprodOver`, given by
 `F(biprod.inr)`: it splits `mapSndOp`. -/
-private noncomputable def mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private noncomputable def mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) :
     (biprodOver hW X Y).op ⋙ proDiagOp F W (X ⊞ Y) ⟶
       (CategoryTheory.Prod.snd (W.Over ⊤ X) (W.Over ⊤ Y)).op ⋙ proDiagOp F W Y where
@@ -671,14 +672,14 @@ private noncomputable def mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW : 
         F.map (biprod.inr : p.unop.2.left ⟶ p.unop.1.left ⊞ p.unop.2.left)
     rw [← F.map_comp, ← F.map_comp, biprod.inr_map])
 
-private lemma mapFstOp_comp_mapInlOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private lemma mapFstOp_comp_mapInlOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) : mapFstOp F hW X Y ≫ mapInlOp F hW X Y = 𝟙 _ := by
   ext p
   change F.map (biprod.inl : p.unop.1.left ⟶ p.unop.1.left ⊞ p.unop.2.left) ≫
       F.map (biprod.fst : p.unop.1.left ⊞ p.unop.2.left ⟶ p.unop.1.left) = 𝟙 _
   rw [← F.map_comp, biprod.inl_fst, F.map_id]
 
-private lemma mapSndOp_comp_mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW : W.IsSaturated)
+private lemma mapSndOp_comp_mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     (X Y : C) : mapSndOp F hW X Y ≫ mapInrOp F hW X Y = 𝟙 _ := by
   ext p
   change F.map (biprod.inr : p.unop.2.left ⟶ p.unop.1.left ⊞ p.unop.2.left) ≫
@@ -690,9 +691,9 @@ private lemma mapSndOp_comp_mapInrOp (F : C ⥤ H) {W : MorphismProperty C} (hW 
 `biprodOver` has the pro-object at `X` pulled back along the first projection as a retract,
 through `F(biprod.inl)` and `F(biprod.fst)`, and a Karoubian `H` has Karoubian opposite. -/
 private theorem exists_isLeftDerivedValueAt_of_biprod (F : C ⥤ H) (W : MorphismProperty C)
-    (hW : W.IsSaturated) (X Y : C) :
-    IsIdempotentComplete H → (∃ c, F.IsLeftDerivedValueAt W (X ⊞ Y) c) →
-      (∃ c, F.IsLeftDerivedValueAt W X c) ∧ ∃ c, F.IsLeftDerivedValueAt W Y c := by
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
+    IsIdempotentComplete H → (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W (X ⊞ Y) c)) →
+      (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) ∧ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W Y c) := by
   intro hkar hXY
   have : IsIdempotentComplete Hᵒᵖ := Idempotents.isIdempotentComplete_iff_opposite.mpr hkar
   have := hW.hasRightCalculusOfFractions
@@ -740,7 +741,7 @@ private lemma proj_comp_map {X : C} (c : Cone (proDiag F W X)) {a a' : W.Over �
 /-- A value of `LF` at `X` is a retract of a term of the pro-object, so a morphism into it is
 determined by its composites with the projections. -/
 private lemma eq_of_comp_proj_eq {X : C} {c : Cone (proDiag F W X)}
-    (hc : F.IsLeftDerivedValueAt W X c) {Z : H} {α β : Z ⟶ c.pt}
+    (hc : (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) {Z : H} {α β : Z ⟶ c.pt}
     (h : ∀ a : W.Over ⊤ X, α ≫ proj c a = β ≫ proj c a) : α = β := by
   obtain ⟨a₀, r, hr, -⟩ := hc
   have hr' : proj c a₀ ≫ r = 𝟙 c.pt := hr
@@ -790,7 +791,7 @@ value being determined by its compatibility with the projections. -/
 private lemma comp_eq_of_isDerivedMapLeft [W.HasRightCalculusOfFractions] {Z Z' Z'' : C}
     {f : Z ⟶ Z'} {g : Z' ⟶ Z''} {fg : Z ⟶ Z''} (hfg : f ≫ g = fg)
     {c : Cone (proDiag F W Z)} {c' : Cone (proDiag F W Z')} {c'' : Cone (proDiag F W Z'')}
-    (hc'' : F.IsLeftDerivedValueAt W Z'' c'')
+    (hc'' : (CategoryTheory.Functor.IsLeftDerivedValueAt F W Z'' c''))
     {p : c.pt ⟶ c'.pt} {q : c'.pt ⟶ c''.pt} {m : c.pt ⟶ c''.pt}
     (hp : ∀ (a : W.Over ⊤ Z) (b : W.Over ⊤ Z') (k : a.left ⟶ b.left),
       k ≫ b.hom = a.hom ≫ f → p ≫ proj c' b = proj c a ≫ F.map k)
@@ -849,7 +850,7 @@ private lemma isIso_biprod_lift_of_distTriang {P P₁ P₂ : H} {u : P₁ ⟶ P}
     {p₁ : P ⟶ P₁} (e₁ : u ≫ p₁ = 𝟙 P₁) (e₂ : u ≫ p₂ = 0) (e₃ : u₂ ≫ p₁ = 0)
     (e₄ : u₂ ≫ p₂ = 𝟙 P₂) : IsIso (biprod.lift p₁ p₂) := by
   have hdesc : IsIso (biprod.desc u u₂) :=
-    isIso_biprod_desc_of_distTriang (Triangle.mk u p₂ w) hdist u₂ e₄
+    CategoryTheory.Pretriangulated.isIso_biprod_desc_of_distTriang (Triangle.mk u p₂ w) hdist u₂ e₄
   have key : biprod.desc u u₂ ≫ biprod.lift p₁ p₂ = 𝟙 (P₁ ⊞ P₂) := by
     refine biprod.hom_ext' _ _ ?_ ?_ <;> refine biprod.hom_ext _ _ ?_ ?_ <;>
       simp [e₁, e₂, e₃, e₄]
@@ -864,9 +865,10 @@ end Main
 end DerivedFunctorBiprod
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open DerivedFunctorBiprod
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ u₁ u₂
 
@@ -894,25 +896,25 @@ cones. -/
 @[stacks 05SD]
 public theorem exists_isDerivedValueAt_biprod_and_isIso_biprod_lift
     (F : C ⥤ H) [F.CommShift ℤ]
-    [F.IsTriangulated] (W : MorphismProperty C) (hW : W.IsSaturated)
+    [F.IsTriangulated] (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] (X Y : C) :
     -- (1) for `RF` and for `LF`
-    ((∃ c, F.IsRightDerivedValueAt W X c) → (∃ c, F.IsRightDerivedValueAt W Y c) →
-        ∃ c, F.IsRightDerivedValueAt W (X ⊞ Y) c) ∧
-      ((∃ c, F.IsLeftDerivedValueAt W X c) → (∃ c, F.IsLeftDerivedValueAt W Y c) →
-        ∃ c, F.IsLeftDerivedValueAt W (X ⊞ Y) c) ∧
+    ((∃ c, (IsRightDerivedValueAt F W X c)) → (∃ c, (IsRightDerivedValueAt F W Y c)) →
+        ∃ c, (IsRightDerivedValueAt F W (X ⊞ Y) c)) ∧
+      ((∃ c, (IsLeftDerivedValueAt F W X c)) → (∃ c, (IsLeftDerivedValueAt F W Y c)) →
+        ∃ c, (IsLeftDerivedValueAt F W (X ⊞ Y) c)) ∧
       -- (2) for `RF` and for `LF`, over a Karoubian target
-      (IsIdempotentComplete H → (∃ c, F.IsRightDerivedValueAt W (X ⊞ Y) c) →
-        (∃ c, F.IsRightDerivedValueAt W X c) ∧ ∃ c, F.IsRightDerivedValueAt W Y c) ∧
-      (IsIdempotentComplete H → (∃ c, F.IsLeftDerivedValueAt W (X ⊞ Y) c) →
-        (∃ c, F.IsLeftDerivedValueAt W X c) ∧ ∃ c, F.IsLeftDerivedValueAt W Y c) ∧
+      (IsIdempotentComplete H → (∃ c, (IsRightDerivedValueAt F W (X ⊞ Y) c)) →
+        (∃ c, (IsRightDerivedValueAt F W X c)) ∧ ∃ c, (IsRightDerivedValueAt F W Y c)) ∧
+      (IsIdempotentComplete H → (∃ c, (IsLeftDerivedValueAt F W (X ⊞ Y) c)) →
+        (∃ c, (IsLeftDerivedValueAt F W X c)) ∧ ∃ c, (IsLeftDerivedValueAt F W Y c)) ∧
       -- `RF(X ⊞ Y) = RF(X) ⊞ RF(Y)`
       (∀ (cX : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
-        (_ : F.IsRightDerivedValueAt W X cX)
+        (_ : (IsRightDerivedValueAt F W X cX))
         (cY : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F))
-        (_ : F.IsRightDerivedValueAt W Y cY)
+        (_ : (IsRightDerivedValueAt F W Y cY))
         (cXY : Cocone (MorphismProperty.Under.forget W ⊤ (X ⊞ Y) ⋙ Under.forget (X ⊞ Y) ⋙ F))
-        (_ : F.IsRightDerivedValueAt W (X ⊞ Y) cXY),
+        (_ : (IsRightDerivedValueAt F W (X ⊞ Y) cXY)),
         ∃ (p₁ : cXY.pt ⟶ cX.pt) (p₂ : cXY.pt ⟶ cY.pt),
           (∀ (a : W.Under ⊤ (X ⊞ Y)) (b : W.Under ⊤ X) (g : a.right ⟶ b.right),
             biprod.fst ≫ b.hom = a.hom ≫ g → cXY.ι.app a ≫ p₁ = F.map g ≫ cX.ι.app b) ∧
@@ -921,11 +923,11 @@ public theorem exists_isDerivedValueAt_biprod_and_isIso_biprod_lift
           IsIso (biprod.lift p₁ p₂)) ∧
       -- `LF(X ⊞ Y) = LF(X) ⊞ LF(Y)`
       ∀ (cX : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F))
-        (_ : F.IsLeftDerivedValueAt W X cX)
+        (_ : (IsLeftDerivedValueAt F W X cX))
         (cY : Cone (MorphismProperty.Over.forget W ⊤ Y ⋙ Over.forget Y ⋙ F))
-        (_ : F.IsLeftDerivedValueAt W Y cY)
+        (_ : (IsLeftDerivedValueAt F W Y cY))
         (cXY : Cone (MorphismProperty.Over.forget W ⊤ (X ⊞ Y) ⋙ Over.forget (X ⊞ Y) ⋙ F))
-        (_ : F.IsLeftDerivedValueAt W (X ⊞ Y) cXY),
+        (_ : (IsLeftDerivedValueAt F W (X ⊞ Y) cXY)),
         ∃ (p₁ : cXY.pt ⟶ cX.pt) (p₂ : cXY.pt ⟶ cY.pt),
           (∀ (a : W.Over ⊤ (X ⊞ Y)) (b : W.Over ⊤ X) (g : a.left ⟶ b.left),
             g ≫ b.hom = a.hom ≫ biprod.fst → p₁ ≫ cX.π.app b = cXY.π.app a ≫ F.map g) ∧
@@ -1116,10 +1118,10 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DerivedFunctorBiprodComputes
 
-open CochainComplex.FilteredInjective.Hom (biprod_map_id)
+open _root_.Stacks.CochainComplex.FilteredInjective.Hom (biprod_map_id)
 
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 open DerivedFunctorBiprod
 
 universe v₁ v₂ u₁ u₂
@@ -1130,7 +1132,7 @@ variable {C : Type u₁} [Category.{v₁} C] {W : MorphismProperty C}
 
 /-- An isomorphism belongs to a saturated multiplicative system: MS4 applied to
 `f⁻¹ ≫ f = 𝟙` and `f ≫ f⁻¹ = 𝟙`. -/
-public lemma mem_of_isIso (hW : W.IsSaturated) {X Y : C} (f : X ⟶ Y)
+public lemma mem_of_isIso (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {X Y : C} (f : X ⟶ Y)
     [IsIso f] : W f :=
   DerivedFunctorValues.isomorphisms_le_of_isSaturated hW f ‹IsIso f›
 
@@ -1238,7 +1240,7 @@ private lemma proj_comp_map_hom {Z : C}
 target, through the retraction `c.ι.app b ≫ ρ` of `F(b.hom)`. -/
 private lemma exists_map_right_eq_coprj_comp {Z : C}
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
-    (hc : F.IsRightDerivedValueAt W Z c) (ρ : c.pt ⟶ F.obj Z) (hρ : ρ ≫ canCoprj c = 𝟙 c.pt)
+    (hc : (Functor.IsRightDerivedValueAt F W Z c)) (ρ : c.pt ⟶ F.obj Z) (hρ : ρ ≫ canCoprj c = 𝟙 c.pt)
     (b : W.Under ⊤ Z) :
     ∃ (t : W.Under ⊤ Z) (p : b ⟶ t), F.map p.right = coprj c b ≫ ρ ≫ F.map t.hom := by
   obtain ⟨z₁, r₁, -, hcof⟩ := hc
@@ -1258,7 +1260,7 @@ private lemma exists_map_right_eq_coprj_comp {Z : C}
 `𝟙 Z`**, the formal dual of `exists_map_right_eq_coprj_comp`. -/
 private lemma exists_map_left_eq_comp_proj {Z : C}
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
-    (hc : F.IsLeftDerivedValueAt W Z c) (ρ : F.obj Z ⟶ c.pt) (hρ : canProj c ≫ ρ = 𝟙 c.pt)
+    (hc : (Functor.IsLeftDerivedValueAt F W Z c)) (ρ : F.obj Z ⟶ c.pt) (hρ : canProj c ≫ ρ = 𝟙 c.pt)
     (b : W.Over ⊤ Z) :
     ∃ (t : W.Over ⊤ Z) (p : t ⟶ b), F.map p.left = F.map t.hom ≫ ρ ≫ proj c b := by
   obtain ⟨z₁, r₁, -, hcof⟩ := hc
@@ -1285,45 +1287,45 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasBinaryBiproduct
 /-- The index `θ ≫ (a ⊞ 𝟙_B)` of `Z/W` attached to an index `a` of `A/W` by an isomorphism
 `θ : Z ≅ A ⊞ B`. It lies in `W` because `W` is closed under direct sums and contains the
 isomorphism `θ`. -/
-private noncomputable def twistUnder (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def twistUnder (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (a : W.Under ⊤ A) : W.Under ⊤ Z :=
   haveI := hW.isMultiplicative
   MorphismProperty.Under.mk ⊤ (θ.hom ≫ biprod.map a.hom (𝟙 B))
     (W.comp_mem _ _ (mem_of_isIso hW θ.hom) (mem_biprod_map hW a.prop (W.id_mem B)))
 
 @[local simp]
-private lemma twistUnder_right (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B) (a : W.Under ⊤ A) :
+private lemma twistUnder_right (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B) (a : W.Under ⊤ A) :
     (twistUnder hW θ a).right = (a.right ⊞ B) := rfl
 
 @[local simp]
-private lemma twistUnder_hom (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B) (a : W.Under ⊤ A) :
+private lemma twistUnder_hom (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B) (a : W.Under ⊤ A) :
     (twistUnder hW θ a).hom = θ.hom ≫ biprod.map a.hom (𝟙 B) := rfl
 
 /-- The index `(a ⊞ 𝟙_B) ≫ θ⁻¹` of `W/Z` attached to an index `a` of `W/A` by an isomorphism
 `θ : Z ≅ A ⊞ B`, the pro-side counterpart of `twistUnder`. -/
-private noncomputable def twistOver (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def twistOver (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (a : W.Over ⊤ A) : W.Over ⊤ Z :=
   haveI := hW.isMultiplicative
   MorphismProperty.Over.mk ⊤ (biprod.map a.hom (𝟙 B) ≫ θ.inv)
     (W.comp_mem _ _ (mem_biprod_map hW a.prop (W.id_mem B)) (mem_of_isIso hW θ.inv))
 
 @[local simp]
-private lemma twistOver_left (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B) (a : W.Over ⊤ A) :
+private lemma twistOver_left (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B) (a : W.Over ⊤ A) :
     (twistOver hW θ a).left = (a.left ⊞ B) := rfl
 
 @[local simp]
-private lemma twistOver_hom (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B) (a : W.Over ⊤ A) :
+private lemma twistOver_hom (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B) (a : W.Over ⊤ A) :
     (twistOver hW θ a).hom = biprod.map a.hom (𝟙 B) ≫ θ.inv := rfl
 
 /-- The candidate coprojection `F(A') ⟶ F(A)` of the value of `RF` at the summand `A`: the
 composite of `biprod.inl`, of the retraction `c.ι.app (θ ≫ (a ⊞ 𝟙_B)) ≫ ρ` of
 `F(θ ≫ (a ⊞ 𝟙_B))` and of `F(θ ≫ biprod.fst)`. -/
-private noncomputable def summandCoprj (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def summandCoprj (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) (a : W.Under ⊤ A) : F.obj a.right ⟶ F.obj A :=
   F.map biprod.inl ≫ coprj c (twistUnder hW θ a) ≫ ρ ≫ F.map (θ.hom ≫ biprod.fst)
 
-private lemma summandCoprj_def (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandCoprj_def (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) (a : W.Under ⊤ A) :
     summandCoprj hW θ c ρ a =
@@ -1331,12 +1333,12 @@ private lemma summandCoprj_def (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
 
 /-- The candidate projection `F(A) ⟶ F(A')` of the value of `LF` at the summand `A`, the pro-side
 counterpart of `summandCoprj`. -/
-private noncomputable def summandProj (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def summandProj (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) (a : W.Over ⊤ A) : F.obj A ⟶ F.obj a.left :=
   F.map (biprod.inl ≫ θ.inv) ≫ ρ ≫ proj c (twistOver hW θ a) ≫ F.map biprod.fst
 
-private lemma summandProj_def (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandProj_def (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) (a : W.Over ⊤ A) :
     summandProj hW θ c ρ a =
@@ -1345,7 +1347,7 @@ private lemma summandProj_def (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
 /-- **The retraction at the index `𝟙 A` is `F(θ⁻¹)`.** The twisted index of `𝟙 A` is `θ` itself,
 so the coprojection there composed with the inverse `ρ` of the canonical map is a retraction of
 `F(θ)`, hence its inverse. -/
-private lemma coprj_twistUnder_idUnder_comp (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma coprj_twistUnder_idUnder_comp (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) (hρ : canCoprj c ≫ ρ = 𝟙 (F.obj Z)) :
     coprj c (twistUnder hW θ (idUnder W A)) ≫ ρ = F.map θ.inv := by
@@ -1358,7 +1360,7 @@ private lemma coprj_twistUnder_idUnder_comp (hW : W.IsSaturated) (θ : Z ≅ A �
 
 /-- **The section at the index `𝟙 A` is `F(θ)`**, the pro-side counterpart of
 `coprj_twistUnder_idUnder_comp`. -/
-private lemma comp_proj_twistOver_idOver (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma comp_proj_twistOver_idOver (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) (hρ : ρ ≫ canProj c = 𝟙 (F.obj Z)) :
     ρ ≫ proj c (twistOver hW θ (idOver W A)) = F.map θ.hom := by
@@ -1371,7 +1373,7 @@ private lemma comp_proj_twistOver_idOver (hW : W.IsSaturated) (θ : Z ≅ A ⊞ 
 
 /-- The coprojection of the candidate value at the index `𝟙 A` is the identity of `F(A)`:
 `biprod.inl ≫ θ⁻¹ ≫ θ ≫ biprod.fst = 𝟙 A`. -/
-private lemma summandCoprj_idUnder (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandCoprj_idUnder (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) (hρ : canCoprj c ≫ ρ = 𝟙 (F.obj Z)) :
     summandCoprj hW θ c ρ (idUnder W A) = 𝟙 (F.obj A) := by
@@ -1381,7 +1383,7 @@ private lemma summandCoprj_idUnder (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
   exact (Functor.congr_map F hcomp).trans (F.map_id A)
 
 /-- The projection of the candidate value at the index `𝟙 A` is the identity of `F(A)`. -/
-private lemma summandProj_idOver (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandProj_idOver (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) (hρ : ρ ≫ canProj c = 𝟙 (F.obj Z)) :
     summandProj hW θ c ρ (idOver W A) = 𝟙 (F.obj A) := by
@@ -1392,7 +1394,7 @@ private lemma summandProj_idOver (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
 
 /-- The candidate coprojections form a cocone: a transition morphism `u` of `A/W` is carried to
 the transition morphism `u ⊞ 𝟙_B` of `Z/W`, and `biprod.inl` is natural in `u`. -/
-private lemma map_right_comp_summandCoprj (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma map_right_comp_summandCoprj (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) {a b : W.Under ⊤ A} (u : a ⟶ b) :
     F.map u.right ≫ summandCoprj hW θ c ρ b = summandCoprj hW θ c ρ a := by
@@ -1412,7 +1414,7 @@ private lemma map_right_comp_summandCoprj (hW : W.IsSaturated) (θ : Z ≅ A ⊞
 
 /-- The candidate projections form a cone, the pro-side counterpart of
 `map_right_comp_summandCoprj`. -/
-private lemma summandProj_comp_map_left (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandProj_comp_map_left (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) {a b : W.Over ⊤ A} (u : a ⟶ b) :
     summandProj hW θ c ρ a ≫ F.map u.left = summandProj hW θ c ρ b := by
@@ -1431,7 +1433,7 @@ private lemma summandProj_comp_map_left (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B
 
 /-- The candidate value of `RF` at the summand `A`: the cocone on the ind-object at `A` with
 vertex `F(A)` whose coprojections are the maps `summandCoprj`. -/
-private noncomputable def summandCocone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def summandCocone (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) :
     Cocone (MorphismProperty.Under.forget W ⊤ A ⋙ Under.forget A ⋙ F) where
@@ -1443,14 +1445,14 @@ private noncomputable def summandCocone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B
         exact map_right_comp_summandCoprj hW θ c ρ u }
 
 @[local simp]
-private lemma summandCocone_ι_app (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandCocone_ι_app (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
     (ρ : c.pt ⟶ F.obj Z) (a : W.Under ⊤ A) :
     (summandCocone hW θ c ρ).ι.app a = summandCoprj hW θ c ρ a := rfl
 
 /-- The candidate value of `LF` at the summand `A`: the cone on the pro-object at `A` with vertex
 `F(A)` whose projections are the maps `summandProj`. -/
-private noncomputable def summandCone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private noncomputable def summandCone (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) :
     Cone (MorphismProperty.Over.forget W ⊤ A ⋙ Over.forget A ⋙ F) where
@@ -1462,7 +1464,7 @@ private noncomputable def summandCone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
         exact (summandProj_comp_map_left hW θ c ρ u).symm }
 
 @[local simp]
-private lemma summandCone_π_app (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma summandCone_π_app (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
     (ρ : F.obj Z ⟶ c.pt) (a : W.Over ⊤ A) :
     (summandCone hW θ c ρ).π.app a = summandProj hW θ c ρ a := rfl
@@ -1475,11 +1477,11 @@ condition MS2 for `biprod.fst` applied to the index `θ⁻¹ ≫ w` of `(A ⊞ B
 `α : A ⟶ A''` of `A/W` and a `k` with `biprod.fst ≫ α = (θ⁻¹ ≫ w) ≫ k`. Then `α` enlarges `s`,
 by `biprod.inl ≫ p ≫ k`, and `F` of that morphism factors through the candidate coprojection at
 `s` as essential constancy at `A` demands. -/
-private lemma isRightDerivedValueAt_summandCocone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma isRightDerivedValueAt_summandCocone (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cocone (MorphismProperty.Under.forget W ⊤ Z ⋙ Under.forget Z ⋙ F))
-    (hc : F.IsRightDerivedValueAt W Z c) (ρ : c.pt ⟶ F.obj Z)
+    (hc : (Functor.IsRightDerivedValueAt F W Z c)) (ρ : c.pt ⟶ F.obj Z)
     (hρ₁ : canCoprj c ≫ ρ = 𝟙 (F.obj Z)) (hρ₂ : ρ ≫ canCoprj c = 𝟙 c.pt) :
-    F.IsRightDerivedValueAt W A (summandCocone hW θ c ρ) := by
+    (Functor.IsRightDerivedValueAt F W A (summandCocone hW θ c ρ)) := by
   have := hW.isMultiplicative
   have := hW.hasLeftCalculusOfFractions
   refine ⟨idUnder W A, 𝟙 (F.obj A), ?_, fun s => ?_⟩
@@ -1512,11 +1514,11 @@ private lemma isRightDerivedValueAt_summandCocone (hW : W.IsSaturated) (θ : Z �
 /-- **The candidate value of `LF` at the summand is essentially constant**, the pro-side
 counterpart of `exists_map_right_eq_summandCoprj_comp`: the right Ore condition MS2 for
 `biprod.inl` replaces the left one for `biprod.fst`. -/
-private lemma isLeftDerivedValueAt_summandCone (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
+private lemma isLeftDerivedValueAt_summandCone (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
     (c : Cone (MorphismProperty.Over.forget W ⊤ Z ⋙ Over.forget Z ⋙ F))
-    (hc : F.IsLeftDerivedValueAt W Z c) (ρ : F.obj Z ⟶ c.pt)
+    (hc : (Functor.IsLeftDerivedValueAt F W Z c)) (ρ : F.obj Z ⟶ c.pt)
     (hρ₁ : ρ ≫ canProj c = 𝟙 (F.obj Z)) (hρ₂ : canProj c ≫ ρ = 𝟙 c.pt) :
-    F.IsLeftDerivedValueAt W A (summandCone hW θ c ρ) := by
+    (Functor.IsLeftDerivedValueAt F W A (summandCone hW θ c ρ)) := by
   have := hW.isMultiplicative
   have := hW.hasRightCalculusOfFractions
   refine ⟨idOver W A, 𝟙 (F.obj A), ?_, fun s => ?_⟩
@@ -1552,8 +1554,8 @@ in `C` and let `Z` be an object isomorphic to a direct sum `A ⊞ B`. If `Z` com
 derived functor of `F` relative to `W`, then so does `A`, the value being `F(A)` with the
 identity as its canonical map. -/
 private theorem computesRightDerived_of_iso_biprod (F : C ⥤ H) (W : MorphismProperty C)
-    [W.ContainsIdentities] (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
-    (h : F.ComputesRightDerived W Z) : F.ComputesRightDerived W A := by
+    [W.ContainsIdentities] (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
+    (h : (Functor.ComputesRightDerived F W Z)) : (Functor.ComputesRightDerived F W A) := by
   obtain ⟨c, hc, hiso⟩ := h
   have : IsIso (canCoprj c) := hiso
   refine ⟨summandCocone hW θ c (inv (canCoprj c)),
@@ -1565,8 +1567,8 @@ private theorem computesRightDerived_of_iso_biprod (F : C ⥤ H) (W : MorphismPr
 /-- **Stacks 05T0 for `LF`, at the first summand**, the formal dual of
 `computesRightDerived_of_iso_biprod`. -/
 private theorem computesLeftDerived_of_iso_biprod (F : C ⥤ H) (W : MorphismProperty C)
-    [W.ContainsIdentities] (hW : W.IsSaturated) (θ : Z ≅ A ⊞ B)
-    (h : F.ComputesLeftDerived W Z) : F.ComputesLeftDerived W A := by
+    [W.ContainsIdentities] (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (θ : Z ≅ A ⊞ B)
+    (h : (Functor.ComputesLeftDerived F W Z)) : (Functor.ComputesLeftDerived F W A) := by
   obtain ⟨c, hc, hiso⟩ := h
   have : IsIso (canProj c) := hiso
   refine ⟨summandCone hW θ c (inv (canProj c)),
@@ -1579,9 +1581,10 @@ end Core
 end DerivedFunctorBiprodComputes
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open DerivedFunctorBiprodComputes
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
@@ -1598,11 +1601,11 @@ then `X` and `Y` compute `LF`.
 Situation 05S8's triangulated hypotheses are not needed; see the module docstring. -/
 @[stacks 05T0]
 public theorem computesRightDerived_and_computesLeftDerived_of_biprod (F : C ⥤ H) [F.Additive]
-    (W : MorphismProperty C) [W.ContainsIdentities] (hW : W.IsSaturated) (X Y : C) :
-    (F.ComputesRightDerived W (X ⊞ Y) →
-        F.ComputesRightDerived W X ∧ F.ComputesRightDerived W Y) ∧
-      (F.ComputesLeftDerived W (X ⊞ Y) →
-        F.ComputesLeftDerived W X ∧ F.ComputesLeftDerived W Y) :=
+    (W : MorphismProperty C) [W.ContainsIdentities] (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (X Y : C) :
+    ((ComputesRightDerived F W (X ⊞ Y)) →
+        (ComputesRightDerived F W X) ∧ (ComputesRightDerived F W Y)) ∧
+      ((ComputesLeftDerived F W (X ⊞ Y)) →
+        (ComputesLeftDerived F W X) ∧ (ComputesLeftDerived F W Y)) :=
   ⟨fun h => ⟨computesRightDerived_of_iso_biprod F W hW (Iso.refl (X ⊞ Y)) h,
       computesRightDerived_of_iso_biprod F W hW (biprod.braiding X Y) h⟩,
     fun h => ⟨computesLeftDerived_of_iso_biprod F W hW (Iso.refl (X ⊞ Y)) h,
@@ -1613,3 +1616,4 @@ end CategoryTheory.Functor
 end
 
 end
+end Stacks

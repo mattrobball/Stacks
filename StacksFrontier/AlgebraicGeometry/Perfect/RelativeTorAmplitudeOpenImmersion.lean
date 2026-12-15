@@ -62,9 +62,10 @@ then reports no instances at all.
 * [Stacks Project, Tag 064Q](https://stacks.math.columbia.edu/tag/064Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open StacksDraft.TorAmplitude
 
 universe u
@@ -72,6 +73,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Changing the base along an open immersion -/
 
@@ -79,8 +81,8 @@ namespace AlgebraicGeometry
 immersion.** The representing complex is the same on both sides; only the ring over which its
 germ complexes are read changes, by the germ isomorphism of the open immersion. This generalises
 `AlgebraicGeometry.hasTorAmplitudeOver_comp_iff`, which is the case of an isomorphism. -/
-public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    (d : Y ⟶ Z) [IsOpenImmersion d] (E : DerivedCategory X.Modules) (a b : ℤ) :
+public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (d : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion d] (E : DerivedCategory X.Modules) (a b : ℤ) :
     HasTorAmplitudeOver (f ≫ d) E a b ↔ HasTorAmplitudeOver f E a b := by
   have key : ∀ (K : CochainComplex X.Modules ℤ) (x : X),
       HasTorAmplitudeCanonicalLift.{u, u, u}
@@ -97,23 +99,24 @@ public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {X Y Z : Scheme.{
 /-! ### Tag 08E7 at an object of the derived category of a ring -/
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **Tag 08E7 at an object of `D(R)`.** An object of `D(R)` is pseudo-coherent exactly when its
 derived sheafification on `Spec R` is, for `R` a variable object of `CommRingCat`. The left-hand
 side is definitionally `AlgebraicGeometry.derivedTildeObj R L`. -/
 public theorem isPseudoCoherent_derivedTilde_iff (R : CommRingCat.{u})
     (L : DerivedCategory (ModuleCat.{u} R)) :
-    IsPseudoCoherent (X := (Spec R).toRingedSpace)
-        ((tilde.functor R).mapDerivedCategory.obj L) ↔
+    IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace)
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent L := by
   obtain ⟨M, eQ⟩ : Σ' M : CochainComplex (ModuleCat.{u} R) ℤ,
       DerivedCategory.Q.obj M ≅ L :=
     ⟨DerivedCategory.Q.objPreimage L, DerivedCategory.Q.objObjPreimageIso L⟩
-  have eT : (tilde.functor R).mapDerivedCategory.obj L ≅
+  have eT : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L ≅
       DerivedCategory.Q.obj
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) :=
-    (tilde.functor R).mapDerivedCategory.mapIso eQ.symm ≪≫
-      (tilde.functor R).mapDerivedCategoryFactors.app M
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) :=
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso eQ.symm ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app M
   refine Iff.trans ⟨fun h => h.of_iso eT, fun h => h.of_iso eT.symm⟩
     (Iff.trans (isPseudoCoherent_tilde_iff M) ?_)
   exact ⟨fun h => h.ofIso eQ, fun h => h.ofIso eQ.symm⟩
@@ -123,3 +126,4 @@ end RingedSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,9 +60,10 @@ which is where the étale clause of [Stacks, Tag 071N] is stated.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -74,6 +75,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -124,7 +126,7 @@ def rightDerivedPushforwardRestrictModuleNatIso (n : ℕ) :
         (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
           restrictModule B Y.obj Y.property).rightDerived n ≅
       Stacks.Cohomology.AffineBase.quasicoherentInclusion X.obj ⋙
-        (Scheme.Modules.pushforward (schemeHom B a)).rightDerived n :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived n :=
   Functor.isoWhiskerLeft (associatedModuleOnQuasicoherent B (X := X))
       (Stacks.RightDerivedSpelling.rightDerivedIsoOfNatIsoOfAdditive ⟨by intros; rfl⟩
         ⟨by intros; rfl⟩ (restrictModulePushforwardIso B a) n) ≪≫
@@ -132,21 +134,21 @@ def rightDerivedPushforwardRestrictModuleNatIso (n : ℕ) :
       (ObjectProperty.liftCompιIso _ (associatedModuleOnQuasicoherent B (X := X))
         (acyclic_restrictModule_associatedModuleOnQuasicoherent B)).symm
       ((restrictModule B X.obj X.property ⋙
-        Scheme.Modules.pushforward (schemeHom B a)).rightDerived n) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived n) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (associatedModuleOnQuasicoherentToAcyclic B (X := X))
       (Stacks.RightDerivedComp.natIso (restrictModule B X.obj X.property)
-        (Scheme.Modules.pushforward (schemeHom B a)) n) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)) n) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (unitQuasicoherentIso B (X := X))
-      ((Scheme.Modules.pushforward (schemeHom B a)).rightDerived n)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived n)
 
 section Comparison
 
 variable (hM : ∀ (𝓕 : (SheafOfModules.isQuasicoherent X.obj.ringCatSheaf).FullSubcategory)
-  (q : ℕ), (((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived
-    q).obj ((associatedModule B X.obj X.property).obj 𝓕.obj)).IsQuasicoherentOnSite)
+  (q : ℕ), (SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived
+    q).obj ((associatedModule B X.obj X.property).obj 𝓕.obj))))
 
 include hM
 
@@ -160,12 +162,12 @@ theorem restrictModule_preservesLeftHomologyOf_pushforward_injectiveResolution (
         (ComplexShape.up ℕ)).obj
           (injectiveResolution ((associatedModuleOnQuasicoherent B (X := X)).obj 𝓕)).cocomplex).sc
             n) := by
-  refine ((restrictModule B Y.obj Y.property).rightAcyclic_cycles_and_preservesLeftHomologyOf_sc
-    _ (fun i ↦ ?_) (fun i ↦ ?_) n).2
+  refine ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc (restrictModule B Y.obj Y.property)
+    _ (fun i ↦ ?_) (fun i ↦ ?_) n)).2
   · have := (injectiveResolution ((associatedModuleOnQuasicoherent B (X := X)).obj 𝓕)).injective i
     exact (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic _ _).2
       (acyclic_restrictModule_pushforward_of_injective B a _)
-  · exact (restrictModule B Y.obj Y.property).rightAcyclic.prop_of_iso
+  · exact (CategoryTheory.Functor.rightAcyclic (restrictModule B Y.obj Y.property)).prop_of_iso
       ((injectiveResolution ((associatedModuleOnQuasicoherent B (X := X)).obj 𝓕)).isoRightDerivedObj
         (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) i)
       ((Stacks.RightDerivedComp.rightAcyclic_iff_acyclic _ _).2
@@ -200,14 +202,14 @@ def higherDirectImageAssociatedModuleIsoOfIsQuasicoherentOnSite (n : ℕ) :
     associatedModuleOnQuasicoherent B (X := X) ⋙
         (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived n ≅
       Stacks.Cohomology.AffineBase.quasicoherentInclusion X.obj ⋙
-        (Scheme.Modules.pushforward (schemeHom B a)).rightDerived n ⋙
+        (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived n ⋙
           associatedModule B Y.obj Y.property :=
   (counitHigherDirectImageIso B a hM n).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       ((Functor.associator _ _ _) ≪≫
-        Functor.rightDerivedCompIsoOfPreservesLeftHomology
+        CategoryTheory.Functor.rightDerivedCompIsoOfPreservesLeftHomology
           (associatedModuleOnQuasicoherent B (X := X))
           (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
           (restrictModule B Y.obj Y.property) n
@@ -221,3 +223,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

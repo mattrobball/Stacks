@@ -29,9 +29,10 @@ On the represented algebraic space of `W`, this gives the chart map
 * [Stacks Project, Tag 01O9](https://stacks.math.columbia.edu/tag/01O9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -40,6 +41,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
@@ -78,8 +80,8 @@ def chartSchemeTheta (d : ℤ) :
         (s.twistPieceQcoh W (x ≫ f.hom) d) ⟶
       pointLaurentPieceQcoh L W x d :=
   ObjectProperty.homMk
-    ((Scheme.Modules.pullbackComp _ _).hom.app _ ≫
-      (Scheme.Modules.pullbackCongr (toScheme_map_chartSection_toRelativeProj s f L ψ x hx)).hom.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).hom.app _ ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (toScheme_map_chartSection_toRelativeProj s f L ψ x hx)).hom.app
         _ ≫ (ofUnitalHom s f L ψ).chartTheta x hx d)
 
 section Chart
@@ -121,7 +123,7 @@ def chartTargetIso (w : yoneda.obj W ⟶ (locusSpaceOfUnitalHom s f L ψ).obj) (
 
 /-- The comparisons of Stacks 03LU for two factorisations `a ≫ b = a' ≫ b'` of one morphism:
 `a^*(b^*M) ≅ (a ≫ b)^*M = (a' ≫ b')^*M ≅ a'^*(b'^*M)`. -/
-def modulePullbackCompTransportIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def modulePullbackCompTransportIso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {A Y Z P : AlgebraicSpaces B S hS} (a : A ⟶ Y) (b : Y ⟶ P) (a' : A ⟶ Z) (b' : Z ⟶ P)
     (h : a ≫ b = a' ≫ b') (M : Modules.{u, u} B S hS P.obj P.property) :
     (modulePullback B S hS a).obj ((modulePullback B S hS b).obj M) ≅
@@ -193,3 +195,4 @@ end Chart
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

@@ -57,19 +57,21 @@ conclusion of Stacks 09RI.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The composition comparison of
@@ -89,7 +91,7 @@ theorem canonicalPullbackData_triangle_eq_smallEtale {f : X ⟶ Y} {g : Y ⟶ Z}
     (canonicalPullbackData B S hS).triangle h =
       (smallEtaleDerivedPullbackData B S hS).triangle h := by
   subst h
-  rw [PullbackData.triangle_rfl, PullbackData.triangle_rfl,
+  rw [CategoryTheory.PullbackData.triangle_rfl, CategoryTheory.PullbackData.triangle_rfl,
     canonicalPullbackData_compIso_eq_smallEtale]
 
 /-- The map on homomorphism groups attached to a presented factorisation `f ≫ g = k` — the
@@ -100,7 +102,7 @@ theorem canonicalPullbackData_factorHom_eq_smallEtale {f : X ⟶ Y} {g : Y ⟶ Z
       ((canonicalPullbackData B S hS).pull g).obj C) :
     (canonicalPullbackData B S hS).factorHom h φ =
       (smallEtaleDerivedPullbackData B S hS).factorHom h φ := by
-  simp only [PullbackData.factorHom, canonicalPullbackData_triangle_eq_smallEtale]
+  simp only [CategoryTheory.PullbackData.factorHom, canonicalPullbackData_triangle_eq_smallEtale]
   rfl
 
 variable {B S hS}
@@ -108,7 +110,7 @@ variable {B S hS}
 /-- The transition maps of a system over a base are the same for the two data. -/
 theorem trans_canonicalPullbackData_eq_smallEtale {b : AlgebraicSpaces B S hS} {J : Type w}
     [Preorder J]
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (A C : derivedModules B S hS b) :
     Sys.trans (canonicalPullbackData B S hS) A C =
       Sys.trans (smallEtaleDerivedPullbackData B S hS) A C := by
@@ -118,7 +120,7 @@ theorem trans_canonicalPullbackData_eq_smallEtale {b : AlgebraicSpaces B S hS} {
 /-- The maps to the vertex of a system over a base are the same for the two data. -/
 theorem projHom_canonicalPullbackData_eq_smallEtale {b : AlgebraicSpaces B S hS} {J : Type w}
     [Preorder J]
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (A C : derivedModules B S hS b) :
     Sys.projHom (canonicalPullbackData B S hS) A C =
       Sys.projHom (smallEtaleDerivedPullbackData B S hS) A C := by
@@ -129,11 +131,11 @@ theorem projHom_canonicalPullbackData_eq_smallEtale {b : AlgebraicSpaces B S hS}
 transition maps and its maps to the vertex are conjugation by the comparison of a presented
 factorisation, and those agree. -/
 theorem isColim_canonicalPullbackData_iff {b : AlgebraicSpaces B S hS} {J : Type w} [Preorder J]
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (A C : derivedModules B S hS b) :
     Sys.IsColim (canonicalPullbackData B S hS) A C ↔
       Sys.IsColim (smallEtaleDerivedPullbackData B S hS) A C := by
-  unfold PullbackData.LimitSystem.IsColim
+  unfold CategoryTheory.PullbackData.LimitSystem.IsColim
   rw [trans_canonicalPullbackData_eq_smallEtale Sys A C,
     projHom_canonicalPullbackData_eq_smallEtale Sys A C]
   rfl
@@ -141,3 +143,4 @@ theorem isColim_canonicalPullbackData_iff {b : AlgebraicSpaces B S hS} {J : Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

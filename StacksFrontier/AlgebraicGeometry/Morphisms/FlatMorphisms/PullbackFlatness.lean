@@ -38,7 +38,8 @@ all modules, so quasi-coherence is not needed for either equivalence.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -108,3 +109,4 @@ public theorem isFlatOver_iff_modulePullback_isFlatOver
   exact (isFlatOverAt_iff_modulePullback_isFlatOverAt f q G x (Flat.stalkMap f x)).mpr (h x)
 
 end AlgebraicGeometry
+end Stacks

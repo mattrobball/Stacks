@@ -26,21 +26,23 @@ does. This is the second half of Stacks 0E5Y, reduced to Stacks 0E5V (2).
   to an affine `Y'`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -97,9 +99,9 @@ theorem isIso_smallEtaleDerivedHomothety_iff_of_iso {Z : AlgebraicSpaces B S hS}
   -- The equi-universe model is a ringed site at its diagonal universe, where Mathlib's plus
   -- construction applies: its two hypotheses are named here, so that the instance arguments of
   -- the homothety on the model are found in one step.
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
     (smallEtaleModelRingedSite B S hS Z.obj Z.property).J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
     (smallEtaleModelRingedSite B S hS Z.obj Z.property).J
   rw [isIso_smallEtaleDerivedHomothety_iff, isIso_smallEtaleDerivedHomothety_iff]
   exact RingedSite.isIso_derivedHomothety_iff_of_iso _
@@ -144,11 +146,11 @@ theorem isIso_smallEtaleDerivedHomothety_of_affine (ω : RelativeDualizingComple
   obtain ⟨e⟩ := nonempty_iso_pullback_chart ω V hVaff
   have hfac : chartToSpace B S hS X i.val ≫ f = chartSpaceMapOver B S hS q ≫ g :=
     (chartSpaceMapOver_comp_chartToSpace B S hS f q hq).symm
-  let ψ : chartSpace B S hS X i.val ⟶ pullback f g := pullback.lift _ _ hfac
+  let ψ : chartSpace B S hS X i.val ⟶ Limits.pullback f g := pullback.lift _ _ hfac
   have hψ : ψ ≫ pullback.fst f g = chartToSpace B S hS X i.val := pullback.lift_fst _ _ _
   have hg' : IsEtale B S hS (pullback.fst f g).hom :=
     isEtale_of_isPullback B S hS _ _ _ _ sq.flip (isEtale_chartToSpace B S hS Y V)
-  let A' : SmallEtale B S hS (pullback f g).obj :=
+  let A' : SmallEtale B S hS (Limits.pullback f g).obj :=
     ⟨CostructuredArrow.mk ψ.hom, isEtaleChart_of_comp_etale B S hS _ hg' ψ.hom (by
       have h1 : ψ.hom ≫ (pullback.fst f g).hom = i.val.obj.hom :=
         congrArg InducedCategory.Hom.hom hψ
@@ -162,3 +164,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

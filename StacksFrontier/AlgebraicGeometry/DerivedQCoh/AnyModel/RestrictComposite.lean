@@ -86,7 +86,7 @@ open immersions `a : Y ⟶ Z` and `b : Z ⟶ Y` with `a ≫ b = 𝟙 Y`, restric
 This is `AlgebraicGeometry.Scheme.Modules.restrictFunctorComp` followed by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr` at the equation and
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorId`. -/
-def restrictFunctorCompIsoId {Y Z : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorCompIsoId {Y Z : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ Y)
     [IsOpenImmersion a] [IsOpenImmersion b] (hab : a ≫ b = 𝟙 Y) :
     restrictFunctor b ⋙ restrictFunctor a ≅ 𝟭 Y.Modules :=
   (restrictFunctorComp a b).symm ≪≫ restrictFunctorCongr hab ≪≫ restrictFunctorId
@@ -110,7 +110,7 @@ def derivedRestrictCompObjIso (M : DerivedCategory X.Modules) :
     (Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
         ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj M) ≅
       (Scheme.Modules.restrictFunctor (g ≫ j)).mapDerivedCategory.obj M :=
-  (Functor.mapDerivedCategoryCompIsoOfCompIso (Scheme.Modules.restrictFunctorComp g j).symm).app M
+  (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Scheme.Modules.restrictFunctorComp g j).symm).app M
 
 /-- An object of `D(𝒪_X)` vanishing on `Y` vanishes on `Z`, for open immersions `Z ⟶ Y ⟶ X`. -/
 theorem isZero_derivedRestrict_comp {M : DerivedCategory X.Modules}
@@ -136,7 +136,7 @@ theorem isZero_derivedRestrict_congr {X Z : Scheme.{u}} {g g' : Z ⟶ X} (h : g 
     {M : DerivedCategory X.Modules}
     (hM : IsZero ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj M)) :
     IsZero ((Scheme.Modules.restrictFunctor g').mapDerivedCategory.obj M) :=
-  hM.of_iso ((Functor.mapDerivedCategoryCongr
+  hM.of_iso ((CategoryTheory.Functor.mapDerivedCategoryCongr
     (Scheme.Modules.restrictFunctorCongr h)).app M).symm
 
 /-- **An object vanishing on an open subscheme vanishes on anything inside it.** Let `U ⊆ X` be an
@@ -175,8 +175,8 @@ def derivedRestrictCompIsoId :
     (Scheme.Modules.restrictFunctor b).mapDerivedCategory ⋙
         (Scheme.Modules.restrictFunctor a).mapDerivedCategory ≅
       𝟭 (DerivedCategory Y.Modules) :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Scheme.Modules.restrictFunctorCompIsoId a b hab) ≪≫
-    Functor.mapDerivedCategoryId Y.Modules
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorCompIsoId a b hab) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryId Y.Modules
 
 /-- Restriction along a morphism admitting a section is faithful on derived categories: composing
 it with restriction along the section gives the identity, by
@@ -185,7 +185,7 @@ theorem faithful_derivedRestrict_of_compEqId :
     (Scheme.Modules.restrictFunctor b).mapDerivedCategory.Faithful :=
   Stacks.DerivedGlueing.faithful_mapDerivedCategory_of_comp
     (Scheme.Modules.restrictFunctor b) (Scheme.Modules.restrictFunctor a)
-    (Scheme.Modules.restrictFunctorCompIsoId a b hab)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorCompIsoId a b hab)
 
 /-- Restriction along a morphism admitting a section reflects the zero object of the derived
 category. -/

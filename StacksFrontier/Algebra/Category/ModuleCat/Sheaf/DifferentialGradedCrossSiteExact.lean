@@ -64,13 +64,15 @@ the one `SheafOfModules.DifferentialGradedModule.HomotopyCategory.instHasShift` 
 * [Stacks Project, Tag 09L6](https://stacks.math.columbia.edu/tag/09L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -179,3 +181,4 @@ theorem isTriangulated_onK
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

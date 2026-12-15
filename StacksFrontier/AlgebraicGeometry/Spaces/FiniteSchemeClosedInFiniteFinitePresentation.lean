@@ -46,15 +46,17 @@ presentation of `P` which is a scheme and satisfies that chart condition
   closed immersion into a scheme followed by a finite morphism of finite presentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -65,7 +67,7 @@ private theorem relativelyRepresentable_and_presheaf_isAffineHom
     (hY : IsAlgebraicSpace B S hS Y) (hf : IsAffineHom B S hS f) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   ((isAffineHom_tfae_of_isAlgebraicSpace B S hS f hX hY).out 2 1).mp hf
 
@@ -93,7 +95,7 @@ Let `X` be a quasi-compact and quasi-separated algebraic space, `p : h_V ⟶ X` 
 `T` of the big fppf site, a finite morphism of finite presentation `g : h_T ⟶ X` and a
 closed immersion `i : h_Y ⟶ h_T` with `i ≫ g = f`. -/
 theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariskiLocallyThrough
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (V : BigFppfOver B S hS)
@@ -116,20 +118,20 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
   let 𝒜 := pushforwardAlgebra B S hS Yo
   have h𝒜qc : 𝒜.IsQuasicoherent :=
     isQuasicoherent_pushforwardAlgebra_of_isAffineHom' B S hS Yo hfaff
-  have : (AlgebraSheaf.underlyingModule 𝒜).IsFiniteTypeOnSite :=
+  have : (SheafOfModules.IsFiniteTypeOnSite (AlgebraSheaf.underlyingModule 𝒜)) :=
     isFiniteTypeOnSite_underlyingModule_of_isFinite B S hS (Y := Xa) 𝒜 h𝒜qc
       (isFinite_pushforwardAlgebra_of_isFinite B S hS fa hf)
   -- A module `𝒢` of finite presentation onto it, and `φ : Sym 𝒢 ⟶ 𝒜`.
   obtain ⟨G, hGfp, γ, hγ⟩ := exists_epi_of_isFinitePresentationOnSite_of_isFiniteType B S hS hZ
     hX hXqc hXqs (AlgebraSheaf.underlyingModule 𝒜) h𝒜qc
-  have hGqc : G.IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) :=
     SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite G
   let 𝒞 : QuasicoherentAlgebra B S hS Xa :=
     ⟨symmetricAlgebraSheaf B S hS Xa G, isQuasicoherent_symmetricAlgebraSheaf B S hS Xa G hGqc⟩
   have h𝒞 := sectionsBelowCutoff_symmetricAlgebraSheaf B S hS Xa G hGqc hGfp
   have hCfp := isFinitePresentation_symmetricAlgebraSheaf B S hS Xa G hGqc hGfp
   let φ := SymAlgSheaf.algebraLift B S hS Xa _ G γ
-  have hφ : ∀ W : SmallEtale B S hS X, IsAffine (chartScheme W) →
+  have hφ : ∀ W : SmallEtale B S hS X, AlgebraicGeometry.IsAffine (chartScheme W) →
       Function.Surjective (φ.right.hom.app (op W)) := by
     intro W hW a
     obtain ⟨y, hy⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite γ hγ hGqc h𝒜qc W hW a
@@ -191,12 +193,12 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ P.obj.left.property hXqs hPfp.2.2
   -- Monic equations over an affine surjective étale chart `W` of `X`.
   obtain ⟨Ws, hWsaff, hWssurj⟩ := exists_smallEtale_isAffine_surjective B S hS (X := Xa) hXqc
-  have : IsAffine (Tsch.obj Ws.obj.left) := hWsaff
+  have : AlgebraicGeometry.IsAffine (Tsch.obj Ws.obj.left) := hWsaff
   have hWsurj : IsSurjective B S hS Ws.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X hX _ Ws.obj.hom).1 hWssurj
   have hWet : IsEtale B S hS Ws.obj.hom := isEtale_of_presheaf_etale B S hS Ws.property
-  have : IsAffine (Tsch.obj (hPrep.pullback Ws.obj.hom)) :=
-    @isAffine_of_isAffineHom _ _ (Tsch.map (hPrep.snd Ws.obj.hom))
+  have : AlgebraicGeometry.IsAffine (Tsch.obj (hPrep.pullback Ws.obj.hom)) :=
+    @AlgebraicGeometry.isAffine_of_isAffineHom _ _ (Tsch.map (hPrep.snd Ws.obj.hom))
       (hPaff.2.property Ws.obj.hom (hPrep.fst _) (hPrep.snd _) (hPrep.isPullback _)) hWsaff
   have hint : RingHom.IsIntegral (Tsch.map (hYrep.snd Ws.obj.hom)).appTop.hom := by
     have h := finite_smallBaseChangeChartRingHom B S hS fa hf hYrep Ws hWsaff
@@ -207,12 +209,12 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
   let m := smallBaseChangeOverMap B S hS g hYrep hPrep Ws
   have sqW : IsPullback (hYrep.fst Ws.obj.hom) (yoneda.map m) gY (hPrep.fst Ws.obj.hom) :=
     isPullback_fst_smallBaseChangeOverMap B S hS g hYrep hPrep Ws
-  have hle : Scheme.IdealSheafData.ofIdealTop I ≤ (Tsch.map m).ker := by
-    rw [Scheme.ker_of_isAffine]
-    exact (map_le_map_iff (Scheme.IdealSheafData.equivOfIsAffine
+  have hle : AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I ≤ (Tsch.map m).ker := by
+    rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
+    exact (map_le_map_iff (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine
       (X := Tsch.obj (hPrep.pullback Ws.obj.hom))).symm).2 hIker
-  have hJt : (Scheme.IdealSheafData.ofIdealTop I).IsFiniteType := fun W => by
-    rw [Scheme.IdealSheafData.ofIdealTop_ideal]
+  have hJt : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I)) := fun W => by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
     exact hIfg.map _
   have hPfst : IsEtale B S hS (hPrep.fst Ws.obj.hom) :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS (hPrep.isPullback _)
@@ -221,11 +223,11 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
   -- The closed subspace `C = g(Y)` of `P`.
   let C : ClosedSubspaces B S hS P.obj.left.obj :=
     ⟨Subfunctor.range gY, isClosedSubspace_range_of_isClosedImmersion B S hS gY Ya.property hgcl⟩
-  have hJtC : Scheme.IdealSheafData.ofIdealTop I ≤ chartKer B S hS P.obj.left C
+  have hJtC : AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I ≤ chartKer B S hS P.obj.left C
       (hPrep.fst Ws.obj.hom) := by
     rw [le_chartKer_iff]
     change (Subfunctor.range gY).preimage _ ≤ _
-    rw [← Subfunctor.range_eq_preimage_of_isPullback sqW.flip]
+    rw [← CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback sqW.flip]
     exact range_yoneda_map_le_idealPoints B S hS m _ hle
   let ε : yoneda.obj Y ≅ (Subfunctor.range gY).toFunctor := asIso (Subfunctor.toRange gY)
   have hCι : (Subfunctor.range gY).ι = ε.inv ≫ gY := (inv_toRange_comp gY).symm
@@ -249,7 +251,7 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
       P.obj.left hPqc hPqs qP p hp ⟨hPrep.pullback p, hPrep.snd p, hPrep.fst p, hPrep.isPullback p⟩
       C hCfac (U := fun _ : Fin 1 => hPrep.pullback Ws.obj.hom) (fun _ => hPrep.fst Ws.obj.hom)
       (fun _ => (isEtale_iff_presheaf_of_yoneda B S hS _).1 hPfst)
-      (fun _ => Scheme.IdealSheafData.ofIdealTop I) (fun _ => hJt) (fun _ => hJtC)
+      (fun _ => AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I) (fun _ => hJt) (fun _ => hJtC)
   have hTfin : IsFinite B S hS (Tc.val.ι ≫ qP) :=
     isFinite_ι_comp_of_ofIdealTop_le_chartKer B S hS hX P.obj.left qP Ws.obj.hom hWsurj hWet
       (hPrep.fst _) (hPrep.snd _) (hPrep.isPullback _) I hI Tc (hJT 0)
@@ -272,3 +274,4 @@ theorem exists_isClosedImmersion_isFinite_isFinitePresentation_of_factorsZariski
 end AlgebraicGeometry.Space
 
 end
+end Stacks

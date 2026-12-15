@@ -31,6 +31,7 @@ forbids.
 * [Stacks Project, Tag 07UJ](https://stacks.math.columbia.edu/tag/07UJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -38,13 +39,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The `𝒪_X`-modules on an algebraic space form a Grothendieck abelian category, the small étale
@@ -63,11 +65,11 @@ attribute [local instance] isGrothendieckAbelian_modules
 subobject of `K`, is quasi-coherent as soon as `K` and `T` are: it is a fibre product of
 quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_pullback_obj {N : Modules.{u, u} B S hS F hF}
-    (hN : N.IsQuasicoherentOnSite) (K T : Subobject N)
-    (hK : (K : Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite)
-    (hT : (T : Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite) :
-    (((Subobject.pullback K.arrow).obj T : Subobject (K : Modules.{u, u} B S hS F hF)) :
-      Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite := by
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (K T : Subobject N)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, u} B S hS F hF)))
+    (hT : (SheafOfModules.IsQuasicoherentOnSite (T : Modules.{u, u} B S hS F hF))) :
+    (SheafOfModules.IsQuasicoherentOnSite (((Subobject.pullback K.arrow).obj T : Subobject (K : Modules.{u, u} B S hS F hF)) :
+      Modules.{u, u} B S hS F hF)) := by
   rw [Subobject.pullback_obj]
   exact (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
     (Subobject.underlyingIso (pullback.snd T.arrow K.arrow)).symm
@@ -79,13 +81,13 @@ Let `X` be a Noetherian algebraic space, `N` a quasi-coherent `𝒪_X`-module, `
 quasi-coherent submodules of `N` indexed by a filtered category and monotone along its
 morphisms, and `K` a coherent submodule of `N` contained in the supremum of the `N_j`.  Then
 `K ≤ N_j` for some `j`. -/
-theorem exists_le_of_le_iSup_of_isCoherent (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_le_of_le_iSup_of_isCoherent (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsNoetherian B S hS hZ F) {N : Modules.{u, u} B S hS F hF}
-    (hN : N.IsQuasicoherentOnSite) (K : Subobject N)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (K : Subobject N)
     (hK : IsCoherent B S hS F hF (K : Modules.{u, u} B S hS F hF))
     {J : Type u} [SmallCategory J] [IsFiltered J] (s : J → Subobject N)
     (hs : ∀ {i j : J}, (i ⟶ j) → s i ≤ s j)
-    (hqc : ∀ j, (s j : Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite)
+    (hqc : ∀ j, (SheafOfModules.IsQuasicoherentOnSite (s j : Modules.{u, u} B S hS F hF)))
     (hle : K ≤ ⨆ j, s j) : ∃ j, K ≤ s j := by
   classical
   by_contra hcon
@@ -129,3 +131,4 @@ theorem exists_le_of_le_iSup_of_isCoherent (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

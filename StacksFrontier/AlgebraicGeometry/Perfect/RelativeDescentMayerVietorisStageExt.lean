@@ -52,7 +52,7 @@ with `Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso` on bo
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction ExtensionByZeroModules
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.ExtensionByZero (derivedExtensionRestriction derivedRestriction)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryCompIso)
@@ -77,9 +77,9 @@ end Stacks.ExtensionByZero
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
 section Sup
 
@@ -90,26 +90,26 @@ variable (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.l
 /-! ### The structure sheaves and the opens cut out at a stage -/
 
 /-- The structure sheaf of `U₀ ∪ V₀`, as a sheaf of rings. -/
-abbrev restrictSupRing :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupRing :
     Sheaf (Opens.grothendieckTopology
       (U₀ ⊔ V₀ : D.X₀.left.Opens).toScheme.toRingedSpace.carrier) RingCat.{u} :=
-  structureSheafRing (U₀ ⊔ V₀ : D.X₀.left.Opens).toScheme.toRingedSpace
+  Stacks.structureSheafRing (U₀ ⊔ V₀ : D.X₀.left.Opens).toScheme.toRingedSpace
 
 /-- The structure sheaf of the stage of the situation restricted to `U₀ ∪ V₀`. -/
-abbrev restrictSupStageRing (i : D.LaterIndex) :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageRing (i : D.LaterIndex) :
     Sheaf (Opens.grothendieckTopology
       ((D.restrict (U₀ ⊔ V₀) hsup).schemeAt i).toRingedSpace.carrier) RingCat.{u} :=
-  structureSheafRing ((D.restrict (U₀ ⊔ V₀) hsup).schemeAt i).toRingedSpace
+  Stacks.structureSheafRing ((D.restrict (U₀ ⊔ V₀) hsup).schemeAt i).toRingedSpace
 
 /-- The structure sheaf of the limit of the situation restricted to `U₀ ∪ V₀`. -/
-abbrev restrictSupLimitRing :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupLimitRing :
     Sheaf (Opens.grothendieckTopology
       (D.restrict (U₀ ⊔ V₀) hsup).limitScheme.toRingedSpace.carrier) RingCat.{u} :=
-  structureSheafRing (D.restrict (U₀ ⊔ V₀) hsup).limitScheme.toRingedSpace
+  Stacks.structureSheafRing (D.restrict (U₀ ⊔ V₀) hsup).limitScheme.toRingedSpace
 
 /-- The open cut out by `U₀` at a stage of the situation restricted to `U₀ ∪ V₀`: the preimage of
 `D.restrictSupOpenLeft U₀ V₀` under the map from the stage. -/
-abbrev restrictSupStageOpenLeft (i : D.LaterIndex) :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageOpenLeft (i : D.LaterIndex) :
     TopologicalSpace.Opens
       ((D.restrict (U₀ ⊔ V₀) hsup).schemeAt i).toRingedSpace.carrier :=
   (TopologicalSpace.Opens.map
@@ -118,7 +118,7 @@ abbrev restrictSupStageOpenLeft (i : D.LaterIndex) :
 
 /-- The open cut out by `V₀` at a stage of the situation restricted to `U₀ ∪ V₀`: the preimage of
 `D.restrictSupOpenRight U₀ V₀` under the map from the stage. -/
-abbrev restrictSupStageOpenRight (i : D.LaterIndex) :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageOpenRight (i : D.LaterIndex) :
     TopologicalSpace.Opens
       ((D.restrict (U₀ ⊔ V₀) hsup).schemeAt i).toRingedSpace.carrier :=
   (TopologicalSpace.Opens.map
@@ -127,14 +127,14 @@ abbrev restrictSupStageOpenRight (i : D.LaterIndex) :
 
 /-- **The open cut out by `U₀` at a stage is the open range of the inclusion of the stage of the
 situation restricted to `U₀`.** -/
-theorem restrictSupStageOpenLeft_eq_opensRange (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageOpenLeft_eq_opensRange (i : D.LaterIndex) :
     D.restrictSupStageOpenLeft U₀ V₀ hsup i =
       (D.restrictToLarger (U₀ ⊔ V₀) hsup U₀ hU₀ le_sup_left i).opensRange :=
   D.preimage_restrictSupOpenLeft U₀ V₀ hU₀ hsup i
 
 /-- **The open cut out by `V₀` at a stage is the open range of the inclusion of the stage of the
 situation restricted to `V₀`.** -/
-theorem restrictSupStageOpenRight_eq_opensRange (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageOpenRight_eq_opensRange (i : D.LaterIndex) :
     D.restrictSupStageOpenRight U₀ V₀ hsup i =
       (D.restrictToLarger (U₀ ⊔ V₀) hsup V₀ hV₀ le_sup_right i).opensRange :=
   D.preimage_restrictSupOpenRight U₀ V₀ hV₀ hsup i
@@ -143,7 +143,7 @@ theorem restrictSupStageOpenRight_eq_opensRange (i : D.LaterIndex) :
 
 /-- **Extension by zero of the restriction to the open cut out by `U₀` commutes with the derived
 pullback to a stage.** -/
-def restrictSupStageExtensionIsoLeft (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageExtensionIsoLeft (i : D.LaterIndex) :
     derivedExtensionRestriction (D.restrictSupRing U₀ V₀) (D.restrictSupOpenLeft U₀ V₀) ⋙
         derivedPullback ((D.restrict (U₀ ⊔ V₀) hsup).toFixedStage i).toLRSHom.toShHom ≅
       derivedPullback ((D.restrict (U₀ ⊔ V₀) hsup).toFixedStage i).toLRSHom.toShHom ⋙
@@ -162,7 +162,7 @@ def restrictSupStageExtensionIsoLeft (i : D.LaterIndex) :
 
 /-- **Extension by zero of the restriction to the open cut out by `V₀` commutes with the derived
 pullback to a stage.** -/
-def restrictSupStageExtensionIsoRight (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupStageExtensionIsoRight (i : D.LaterIndex) :
     derivedExtensionRestriction (D.restrictSupRing U₀ V₀) (D.restrictSupOpenRight U₀ V₀) ⋙
         derivedPullback ((D.restrict (U₀ ⊔ V₀) hsup).toFixedStage i).toLRSHom.toShHom ≅
       derivedPullback ((D.restrict (U₀ ⊔ V₀) hsup).toFixedStage i).toLRSHom.toShHom ⋙
@@ -181,7 +181,7 @@ def restrictSupStageExtensionIsoRight (i : D.LaterIndex) :
 
 /-- **Extension by zero of the restriction to the open cut out by `U₀` commutes with the derived
 pullback to the limit.** -/
-def restrictSupLimitExtensionIsoLeft :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupLimitExtensionIsoLeft :
     derivedExtensionRestriction (D.restrictSupRing U₀ V₀) (D.restrictSupOpenLeft U₀ V₀) ⋙
         derivedPullback (D.restrict (U₀ ⊔ V₀) hsup).limitToFixedStage.toLRSHom.toShHom ≅
       derivedPullback (D.restrict (U₀ ⊔ V₀) hsup).limitToFixedStage.toLRSHom.toShHom ⋙
@@ -202,7 +202,7 @@ def restrictSupLimitExtensionIsoLeft :
 
 /-- **Extension by zero of the restriction to the open cut out by `V₀` commutes with the derived
 pullback to the limit.** -/
-def restrictSupLimitExtensionIsoRight :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictSupLimitExtensionIsoRight :
     derivedExtensionRestriction (D.restrictSupRing U₀ V₀) (D.restrictSupOpenRight U₀ V₀) ⋙
         derivedPullback (D.restrict (U₀ ⊔ V₀) hsup).limitToFixedStage.toLRSHom.toShHom ≅
       derivedPullback (D.restrict (U₀ ⊔ V₀) hsup).limitToFixedStage.toLRSHom.toShHom ⋙

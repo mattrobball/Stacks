@@ -33,10 +33,11 @@ sections of `𝒪` and let `g_1, …, g_r` be global sections of `𝒪'` with `g
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -55,7 +56,7 @@ variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -110,8 +111,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -132,3 +133,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

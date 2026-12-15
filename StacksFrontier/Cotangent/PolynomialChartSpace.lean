@@ -51,55 +51,57 @@ the constants.
 * [Stacks Project, Tag 08VI](https://stacks.math.columbia.edu/tag/08VI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
 
 /-- The functor taking an object of the small étale site of a presheaf `X` on the big fppf site
 of `Spec Λ` to its underlying scheme. -/
-abbrev smallEtaleToScheme : SmallEtale B (Spec (CommRingCat.of Λ)) hS X ⥤ Scheme.{u} :=
-  SmallEtale.toOver B (Spec (CommRingCat.of Λ)) hS X ⋙
-    BigFppfOver.toScheme B (Spec (CommRingCat.of Λ)) hS
+abbrev smallEtaleToScheme : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X ⥤ AlgebraicGeometry.Scheme.{u} :=
+  SmallEtale.toOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X ⋙
+    BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
 
 /-- A commutative square `U ⟶ A ⟶ Spec Λ`, `U ⟶ X ⟶ Spec Λ`, in which `U ⟶ X` is an object of
 the small étale site of the algebraic space `X` and `A` is an affine space over `Spec Λ`. -/
 @[stacks 08VI "the objects of the category C_{X/Λ}"]
-structure PolynomialChart (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X) where
+structure PolynomialChart (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) where
   /-- The object `U ⟶ X` of the small étale site of `X`. -/
-  openPart : SmallEtale B (Spec (CommRingCat.of Λ)) hS X
+  openPart : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X
   /-- The set of variables of the polynomial algebra presenting `A`. -/
   variableIndex : Type u
   /-- The scheme `A` in the displayed diagram. -/
-  affineSpace : Scheme.{u}
+  affineSpace : AlgebraicGeometry.Scheme.{u}
   /-- A presentation of `A` as an affine space over `Spec Λ`. -/
-  affineEquiv : affineSpace ≅ Spec (CommRingCat.of (MvPolynomial variableIndex Λ))
+  affineEquiv : affineSpace ≅ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial variableIndex Λ))
   /-- The arrow `U ⟶ A`. -/
   toAffine : (smallEtaleToScheme Λ B hS X).obj openPart ⟶ affineSpace
   /-- Commutativity of the displayed square. -/
-  comm : toAffine ≫ affineEquiv.hom ≫ Scheme.Spec.map (CommRingCat.ofHom
+  comm : toAffine ≫ affineEquiv.hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       (MvPolynomial.C : Λ →+* MvPolynomial variableIndex Λ)).op =
     B.inclusion.map
-      ((SmallEtale.toOver B (Spec (CommRingCat.of Λ)) hS X).obj openPart).hom
+      ((SmallEtale.toOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).obj openPart).hom
 
 namespace PolynomialChart
 
-variable {Λ B hS X} {hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X}
+variable {Λ B hS X} {hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X}
 
 /-- The structural arrow from the affine space of a polynomial chart to `Spec Λ`, induced by
 the inclusion of the constants into the polynomial algebra. -/
 def toBase (P : PolynomialChart Λ B hS X hX) :
-    P.affineSpace ⟶ Spec (CommRingCat.of Λ) :=
-  P.affineEquiv.hom ≫ Scheme.Spec.map (CommRingCat.ofHom
+    P.affineSpace ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ) :=
+  P.affineEquiv.hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
     (MvPolynomial.C : Λ →+* MvPolynomial P.variableIndex Λ)).op
 
 /-- A morphism of polynomial charts is a commutative diagram over both the algebraic space `X`
@@ -145,7 +147,7 @@ instance : Category (PolynomialChart Λ B hS X hX) where
 site of `X`. -/
 @[stacks 08VI "the forgetful functor to the small étale site"]
 def openFunctor :
-    PolynomialChart Λ B hS X hX ⥤ SmallEtale B (Spec (CommRingCat.of Λ)) hS X where
+    PolynomialChart Λ B hS X hX ⥤ SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X where
   obj P := P.openPart
   map f := f.openMap
   map_id _ := rfl
@@ -158,3 +160,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

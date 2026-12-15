@@ -71,24 +71,24 @@ end Stacks.Thickenings
 
 namespace Crystalline
 
-attribute [local instance] monoidalCategorySchemeModules
+attribute [local instance] Stacks.Crystalline.monoidalCategorySchemeModules
 
-attribute [local instance] braidedCategorySchemeModules
+attribute [local instance] Stacks.Crystalline.braidedCategorySchemeModules
 
-variable (T : DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y)
+variable (T : Stacks.Crystalline.DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y)
 
 /-- The projection `p₀ : T' ⟶ T` from the first-order universal thickening is an affine
 morphism of schemes, for every divided power scheme `T`. -/
-instance isAffineHom_firstOrderThickeningProjHom :
-    IsAffineHom (firstOrderThickeningProjHom T Y f) :=
-  Stacks.Thickenings.isAffineHom_of_isThickening_section _ (firstOrderThickeningι T Y f)
-    (firstOrderThickeningι_isThickening T Y f) (firstOrderThickeningι_comp_projHom T Y f)
+instance _root_.Stacks.Crystalline.isAffineHom_firstOrderThickeningProjHom :
+    IsAffineHom (Stacks.Crystalline.firstOrderThickeningProjHom T Y f) :=
+  Stacks.Thickenings.isAffineHom_of_isThickening_section _ (Stacks.Crystalline.firstOrderThickeningι T Y f)
+    (Stacks.Crystalline.firstOrderThickeningι_isThickening T Y f) (Stacks.Crystalline.firstOrderThickeningι_comp_projHom T Y f)
 
 /-- The projection `p₀ : T' ⟶ T` is the identity on underlying topological spaces, hence a
 closed embedding. -/
-theorem isClosedEmbedding_firstOrderThickeningProjHom_base :
+theorem _root_.Stacks.Crystalline.isClosedEmbedding_firstOrderThickeningProjHom_base :
     Topology.IsClosedEmbedding
-      (ConcreteCategory.hom (firstOrderThickeningProjHom T Y f).toLRSHom.toShHom.hom.base) :=
+      (ConcreteCategory.hom (Stacks.Crystalline.firstOrderThickeningProjHom T Y f).toLRSHom.toShHom.hom.base) :=
   Topology.IsClosedEmbedding.id
 
 variable (M : T.scheme.Modules)
@@ -99,17 +99,17 @@ comparison morphism
 `Φ_M : M ⊗_{𝒪_T} p₀_* 𝒪_{T'} ⟶ p₀_* (p₀^* M)`
 
 of `Crystalline.firstOrderThickeningProjectionFormulaMap` is an isomorphism. -/
-theorem isIso_firstOrderThickeningProjectionFormulaMap :
-    IsIso (firstOrderThickeningProjectionFormulaMap T Y f M) := by
+theorem _root_.Stacks.Crystalline.isIso_firstOrderThickeningProjectionFormulaMap :
+    IsIso (Stacks.Crystalline.firstOrderThickeningProjectionFormulaMap T Y f M) := by
   have h₀ : IsIso (Stacks.AlgebraicGeometry.ProjectionFormula.projectionFormulaMap
-      (firstOrderThickeningProjHom T Y f)
-      (SheafOfModules.unit (firstOrderThickeningScheme T Y f).ringCatSheaf :
-        (firstOrderThickeningScheme T Y f).Modules) M) :=
+      (Stacks.Crystalline.firstOrderThickeningProjHom T Y f)
+      (SheafOfModules.unit (Stacks.Crystalline.firstOrderThickeningScheme T Y f).ringCatSheaf :
+        (Stacks.Crystalline.firstOrderThickeningScheme T Y f).Modules) M) :=
     Stacks.AlgebraicGeometry.ProjectionFormula.isIso_projectionFormulaMap_of_isClosedEmbedding
-      _ _ _ (isClosedEmbedding_firstOrderThickeningProjHom_base T Y f)
-  rw [firstOrderThickeningProjectionFormulaMap]
+      _ _ _ (Stacks.Crystalline.isClosedEmbedding_firstOrderThickeningProjHom_base T Y f)
+  rw [Stacks.Crystalline.firstOrderThickeningProjectionFormulaMap]
   exact IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' h₀ (Iso.isIso_hom
-    ((Scheme.Modules.pushforward (firstOrderThickeningProjHom T Y f)).mapIso (λ_ _))))
+    ((Scheme.Modules.pushforward (Stacks.Crystalline.firstOrderThickeningProjHom T Y f)).mapIso (λ_ _))))
 
 end Crystalline
 

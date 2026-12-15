@@ -28,7 +28,7 @@ def restrictScalarsPushforward₀Iso (M : PresheafOfModules.{v} R) {q₁ q₂ : 
     (hσ : ∀ (c : Cᵒᵖ) (r : S.obj c),
       (R.map (θ.hom.app c.unop).op).hom ((σ₂.app c).hom r) = (σ₁.app c).hom r) :
     (PresheafOfModules.pushforward σ₂).obj M ≅ (PresheafOfModules.pushforward σ₁).obj M :=
-  _root_.PresheafOfModules.isoOfForgetIso
+  isoOfForgetIso
     (Functor.isoWhiskerRight (NatIso.op θ) (M.presheaf ⋙ forget AddCommGrpCat))
     (fun c m => M.map (θ.hom.app c.unop).op m) (fun _ _ => rfl)
     (fun _ _ _ => map_add (M.map _).hom _ _)
@@ -152,121 +152,121 @@ end Stacks.CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The two inverses of the localization functor `𝒳/x ⥤ (Sch/U)` at an object `x`: the one
 `Functor.inv` chooses, which the restriction of Stacks 06WJ is built from, and the inverse of
 `AlgebraicGeometry.FibredSite.localizationEquivalence`, which the inverse image `x^*` of
 Stacks 06WI is built from.  The two equivalences have the same functor on the nose. -/
-def overPostInvIsoLocalizationInverse (x : 𝒳) :
-    letI := isEquivalence_overPost B S hS p hp x
+def _root_.Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse (x : 𝒳) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv ≅
-      (FibredSite.localizationEquivalence B S hS p hp x).inverse :=
-  letI := isEquivalence_overPost B S hS p hp x
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
   Stacks.CategoryTheory.Equivalence.inverseIsoOfFunctorIso
-    (FibredSite.localizationEquivalence B S hS p hp x)
+    (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence (Iso.refl _)
 
 /-- `AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse` lies over the two counits. -/
-theorem overPostInvIsoLocalizationInverse_hom_app_comp_counit (x : 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse_hom_app_comp_counit (x : 𝒳)
     (T : Over (p.obj x).left) :
-    letI := isEquivalence_overPost B S hS p hp x
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).map
-        ((overPostInvIsoLocalizationInverse B S hS p hp x).hom.app T) ≫
-      (FibredSite.localizationEquivalence B S hS p hp x).counit.app T =
+        ((Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app T) ≫
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app T =
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app T := by
-  let := isEquivalence_overPost B S hS p hp x
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
   refine (Stacks.CategoryTheory.Equivalence.functor_map_inverseIsoOfFunctorIso_hom_app_comp_counit
-    (FibredSite.localizationEquivalence B S hS p hp x)
+    (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence (Iso.refl _) T).trans ?_
   exact Category.id_comp _
 
 /-- `AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse` lies over the two counits, with
 the localization functor spelled as the functor of the localization equivalence. -/
-theorem localizationEquivalence_functor_map_overPostInvIso_comp_counit (x : 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.localizationEquivalence_functor_map_overPostInvIso_comp_counit (x : 𝒳)
     (T : Over (p.obj x).left) :
-    letI := isEquivalence_overPost B S hS p hp x
-    (FibredSite.localizationEquivalence B S hS p hp x).functor.map
-        ((overPostInvIsoLocalizationInverse B S hS p hp x).hom.app T) ≫
-      (FibredSite.localizationEquivalence B S hS p hp x).counit.app T =
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
+    (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map
+        ((Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app T) ≫
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app T =
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app T :=
-  overPostInvIsoLocalizationInverse_hom_app_comp_counit B S hS p hp x T
+  Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse_hom_app_comp_counit B S hS p hp x T
 
 /-- The ring map below the small étale restriction of the inverse image `x^*F` of Stacks 06WI:
 restriction of functions along the counit of the localization equivalence. -/
-def objectInverseImageRestrictSharp (x : 𝒳) :
-    (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj ⟶
-      (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).inverse ⋙ Over.forget x).op ⋙
-        (FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj :=
-  (𝟙 _ ≫ Functor.whiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-      (p.obj x).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).op
-    (Stacks.SheafOfModules.reindexBackSharp (J := BigFppfOver.baseOverTopology B
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp (x : 𝒳) :
+    (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj ⟶
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x) ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse ⋙ Over.forget x).op ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj :=
+  (𝟙 _ ≫ Functor.whiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+      (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).op
+    (Stacks.SheafOfModules.reindexBackSharp (J := Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B
         (p.obj x).left.obj (p.obj x).left.property .fppf)
-      (J' := FibredSite.localizedTopologyKind B S hS p .fppf x)
-      (FibredSite.localizationEquivalence B S hS p hp x)
-      (FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property .fppf)).hom) ≫
-    Functor.whiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).inverse).op
-      (𝟙 ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)
+      (J' := Stacks.AlgebraicGeometry.FibredSite.localizedTopologyKind B S hS p .fppf x)
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
+      (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property .fppf)).hom) ≫
+    Functor.whiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x) ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse).op
+      (𝟙 ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)
 
 /-- The inverse image `x^*F` of Stacks 06WI on underlying presheaves of modules: restriction of
 `F` to `𝒳/x`, then pushforward along the inverse of the localization equivalence. -/
-theorem objectInverseImageKind_val
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
-    (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageKind_val
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
+    (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val =
       (PresheafOfModules.pushforward
-        (F := (FibredSite.localizationEquivalence B S hS p hp x).inverse)
-        (Stacks.SheafOfModules.reindexBackSharp (J := BigFppfOver.baseOverTopology B
+        (F := (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse)
+        (Stacks.SheafOfModules.reindexBackSharp (J := Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B
             (p.obj x).left.obj (p.obj x).left.property .fppf)
-          (J' := FibredSite.localizedTopologyKind B S hS p .fppf x)
-          (FibredSite.localizationEquivalence B S hS p hp x)
-          (FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
+          (J' := Stacks.AlgebraicGeometry.FibredSite.localizedTopologyKind B S hS p .fppf x)
+          (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
+          (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
               .fppf)).hom).obj
         ((PresheafOfModules.pushforward (F := Over.forget x)
-          (𝟙 ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).obj F.val) :=
+          (𝟙 ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).obj F.val) :=
   rfl
 
 /-- The small étale restriction of the inverse image `x^*F` of Stacks 06WI, as a single
 pushforward of `F` along the composite functor. -/
-def objectInverseImageRestrictValIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictValIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
     (PresheafOfModules.pushforward
-        (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
-        (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val ≅
-      (PresheafOfModules.pushforward (objectInverseImageRestrictSharp B S hS p hp x)).obj F.val :=
+        (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
+        (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val ≅
+      (PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp B S hS p hp x)).obj F.val :=
   eqToIso (congrArg (PresheafOfModules.pushforward
-        (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
-      (objectInverseImageKind_val B S hS p hp F x)) ≪≫
+        (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
+      (Stacks.AlgebraicGeometry.Stack.objectInverseImageKind_val B S hS p hp F x)) ≪≫
     (PresheafOfModules.pushforwardComp
-      (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x))
-      (G := (FibredSite.localizationEquivalence B S hS p hp x).inverse)
-      (𝟙 _) (Stacks.SheafOfModules.reindexBackSharp (J := BigFppfOver.baseOverTopology B
+      (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))
+      (G := (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse)
+      (𝟙 _) (Stacks.SheafOfModules.reindexBackSharp (J := Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B
         (p.obj x).left.obj (p.obj x).left.property .fppf)
-      (J' := FibredSite.localizedTopologyKind B S hS p .fppf x)
-      (FibredSite.localizationEquivalence B S hS p hp x)
-      (FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
+      (J' := Stacks.AlgebraicGeometry.FibredSite.localizedTopologyKind B S hS p .fppf x)
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
+      (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
           .fppf)).hom).app
       ((PresheafOfModules.pushforward (F := Over.forget x)
-          (𝟙 ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).obj F.val) ≪≫
+          (𝟙 ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).obj F.val) ≪≫
     (PresheafOfModules.pushforwardComp
-      (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).inverse)
+      (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x) ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse)
       (G := Over.forget x) _
-      (𝟙 ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).app F.val
+      (𝟙 ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)).app F.val
 
 omit [Category.{u} 𝒳] in
 /-- Global functions pulled back along a composite in a slice of the schemes of `B`, as the
 composite of the two pullbacks. -/
-theorem Γ_map_inclusion_left_of_comp_eq {Y : B.Schemes} {T₁ T₂ T₃ : Over Y} (f : T₁ ⟶ T₂)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.Γ_map_inclusion_left_of_comp_eq {Y : B.Schemes} {T₁ T₂ T₃ : Over Y} (f : T₁ ⟶ T₂)
     (g : T₂ ⟶ T₃) {k : T₁ ⟶ T₃} (hk : f ≫ g = k) :
     Scheme.Γ.map (B.inclusion.map k.left).op =
       Scheme.Γ.map (B.inclusion.map g.left).op ≫ Scheme.Γ.map (B.inclusion.map f.left).op := by
@@ -274,72 +274,72 @@ theorem Γ_map_inclusion_left_of_comp_eq {Y : B.Schemes} {T₁ T₂ T₃ : Over 
 
 /-- The two ring maps below the two restrictions of `F` to the small étale site of `U` agree
 along the canonical isomorphism of lifts: both are restriction of functions along a counit. -/
-theorem objectInverseImageRestrictSharp_compat (x : 𝒳)
-    (V : (SmallEtale (associatedBigEtaleSite B) (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x))ᵒᵖ)
-    (r : (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj.obj V) :
-    letI := isEquivalence_overPost B S hS p hp x
-    ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map
-      ((Functor.isoWhiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-          (p.obj x).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p x))
-        (Functor.isoWhiskerRight (overPostInvIsoLocalizationInverse B S hS p hp x)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp_compat (x : 𝒳)
+    (V : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))ᵒᵖ)
+    (r : (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj.obj V) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
+    ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map
+      ((Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+          (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))
+        (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x)
           (Over.forget x))).hom.app V.unop).op).hom
-        (((objectInverseImageRestrictSharp B S hS p hp x).app V).hom r) =
-      ((localStructurePresheafIso B (associatedBigEtaleSite B) rfl S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B)).hom.app V).hom r := by
-  let := isEquivalence_overPost B S hS p hp x
+        (((Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp B S hS p hp x).app V).hom r) =
+      ((Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).hom.app V).hom r := by
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
   change (Scheme.Γ.map (B.inclusion.map ((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).map
-        ((overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V.unop))).left).op).hom
-      ((Scheme.Γ.map (B.inclusion.map ((FibredSite.localizationEquivalence B S hS p hp x).counit.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj
+        ((Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V.unop))).left).op).hom
+      ((Scheme.Γ.map (B.inclusion.map ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj
               V.unop)).left).op).hom r) =
     (Scheme.Γ.map (B.inclusion.map
       ((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left).op).hom r
-  exact (congrArg (fun φ => φ.hom r) (Γ_map_inclusion_left_of_comp_eq B _ _
-    (overPostInvIsoLocalizationInverse_hom_app_comp_counit B S hS p hp x
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)))).symm
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left).op).hom r
+  exact (congrArg (fun φ => φ.hom r) (Stacks.AlgebraicGeometry.Stack.Γ_map_inclusion_left_of_comp_eq B _ _
+    (Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse_hom_app_comp_counit B S hS p hp x
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)))).symm
 
 /-- **The restriction of Stacks 06WJ is the small étale restriction of the inverse image of
 Stacks 06WI.**  For a sheaf of modules `F` on the associated fppf site of `𝒳` and an object `x`
 over a scheme `U`, the restriction to the small étale site of `U` of `x^*F` on `(Sch/U)_fppf`
 is the restriction `F|_{U_ét}`.  On sections over `V` étale over `U` it is restriction of `F`
 along the canonical isomorphism between the two chosen lifts of `V ⟶ U` to `𝒳/x`. -/
-def objectInverseImageRestrictIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
     (PresheafOfModules.pushforward
-        (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
-        (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val ≅
-      restrictModuleToSmallEtale B (associatedBigEtaleSite B) rfl S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F.val :=
-  letI := isEquivalence_overPost B S hS p hp x
-  objectInverseImageRestrictValIso B S hS p hp F x ≪≫
+        (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)) (𝟙 _)).obj
+        (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val ≅
+      Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F.val :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
+  Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictValIso B S hS p hp F x ≪≫
     Stacks.PresheafOfModules.restrictScalarsPushforward₀Iso F.val
-      (Functor.isoWhiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-          (p.obj x).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p x))
-        (Functor.isoWhiskerRight (overPostInvIsoLocalizationInverse B S hS p hp x)
+      (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+          (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))
+        (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x)
           (Over.forget x)))
-      (localStructurePresheafIso B (associatedBigEtaleSite B) rfl S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B)).hom (objectInverseImageRestrictSharp B S hS p hp x)
-      (objectInverseImageRestrictSharp_compat B S hS p hp x)
+      (Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).hom (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp B S hS p hp x)
+      (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSharp_compat B S hS p hp x)
 
 /-- The lift of a scheme over `W` to `𝒳/z`, followed by `φ : z ⟶ x` and the localization
 functor at `x`, is the scheme regarded over `U` through `a : W ⟶ U`. -/
-def overPostInvMapCompIso {x z : 𝒳} (φ : z ⟶ x) :
-    letI := isEquivalence_overPost B S hS p hp z
+def _root_.Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso {x z : 𝒳} (φ : z ⟶ x) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
     ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.map φ) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).functor ≅
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor ≅
       Over.map (p.map φ).left :=
-  letI := isEquivalence_overPost B S hS p hp z
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
   Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (Over.mapCompPostIso (p ⋙ Over.forget (B.obj hS)) φ) ≪≫
+    Functor.isoWhiskerLeft _ (Stacks.CategoryTheory.Over.mapCompPostIso (p ⋙ Over.forget (B.obj hS)) φ) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counitIso
@@ -347,12 +347,12 @@ def overPostInvMapCompIso {x z : 𝒳} (φ : z ⟶ x) :
 
 /-- `AlgebraicGeometry.Stack.overPostInvMapCompIso` is the counit of the localization
 equivalence at `z` on the underlying schemes. -/
-theorem overPostInvMapCompIso_hom_app_left {x z : 𝒳} (φ : z ⟶ x) (T : Over (p.obj z).left) :
-    letI := isEquivalence_overPost B S hS p hp z
-    ((overPostInvMapCompIso B S hS p hp φ).hom.app T).left =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso_hom_app_left {x z : 𝒳} (φ : z ⟶ x) (T : Over (p.obj z).left) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+    ((Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ).hom.app T).left =
       ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app T).left := by
-  let := isEquivalence_overPost B S hS p hp z
-  simp only [overPostInvMapCompIso, Iso.trans_hom, NatTrans.comp_app]
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+  simp only [Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso, Iso.trans_hom, NatTrans.comp_app]
   change 𝟙 _ ≫ (𝟙 _ ≫ ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app
     T).left ≫ 𝟙 _) ≫ 𝟙 _ = _
   simp only [Category.id_comp, Category.comp_id]
@@ -360,110 +360,110 @@ theorem overPostInvMapCompIso_hom_app_left {x z : 𝒳} (φ : z ⟶ x) (T : Over
 over `W` has two lifts to `𝒳/x`: the lift of `T` to `𝒳/z` chosen by `Functor.inv`, followed by
 `φ`, and the lift of `T ⟶ W ⟶ U` chosen by the inverse of the localization equivalence at `x`.
 They are canonically isomorphic. -/
-def overPostInvMapIsoLocalizationInverse {x z : 𝒳} (φ : z ⟶ x) :
-    letI := isEquivalence_overPost B S hS p hp z
+def _root_.Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse {x z : 𝒳} (φ : z ⟶ x) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
     (Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.map φ ≅
-      Over.map (p.map φ).left ⋙ (FibredSite.localizationEquivalence B S hS p hp x).inverse :=
-  letI := isEquivalence_overPost B S hS p hp z
+      Over.map (p.map φ).left ⋙ (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
   Stacks.CategoryTheory.Equivalence.isoCompInverseOfIso
-    (FibredSite.localizationEquivalence B S hS p hp x) (overPostInvMapCompIso B S hS p hp φ)
+    (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x) (Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ)
 
 /-- The first stage of `AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp`: the
 identity of the structure sheaf of the small étale site of `W`, seen through `Over.map a`. -/
-def objectInverseImageRestrictAlongSharp₁ {x z : 𝒳} (φ : z ⟶ x) :
-    (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj z).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj ⟶
-      (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp₁ {x z : 𝒳} (φ : z ⟶ x) :
+    (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj ⟶
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙
           Over.map (p.map φ).left).op ⋙
-        (FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
+        (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property
             .fppf).obj :=
-  𝟙 _ ≫ Functor.whiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-      (p.obj z).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).op
-    (𝟙 (FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property .fppf).obj)
+  𝟙 _ ≫ Functor.whiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+      (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).op
+    (𝟙 (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property .fppf).obj)
 
 /-- The ring map below the restriction of the inverse image `x^*F` of Stacks 06WI to the small
 étale site of `W` along `a : W ⟶ U`: restriction of functions along the counit of the
 localization equivalence at `x`. -/
-def objectInverseImageRestrictAlongSharp {x z : 𝒳} (φ : z ⟶ x) :
-    (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj z).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj ⟶
-      (((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp {x z : 𝒳} (φ : z ⟶ x) :
+    (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj ⟶
+      (((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙
           Over.map (p.map φ).left) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).inverse) ⋙ Over.forget x).op ⋙
-        (FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj :=
-  (objectInverseImageRestrictAlongSharp₁ B S hS p φ ≫
-    Functor.whiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left).op
-    (Stacks.SheafOfModules.reindexBackSharp (J := BigFppfOver.baseOverTopology B
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse) ⋙ Over.forget x).op ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj :=
+  (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp₁ B S hS p φ ≫
+    Functor.whiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left).op
+    (Stacks.SheafOfModules.reindexBackSharp (J := Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B
         (p.obj x).left.obj (p.obj x).left.property .fppf)
-      (J' := FibredSite.localizedTopologyKind B S hS p .fppf x)
-      (FibredSite.localizationEquivalence B S hS p hp x)
-      (FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property .fppf)).hom) ≫
-    Functor.whiskerLeft ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left) ⋙
-        (FibredSite.localizationEquivalence B S hS p hp x).inverse).op
-      (𝟙 ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)
+      (J' := Stacks.AlgebraicGeometry.FibredSite.localizedTopologyKind B S hS p .fppf x)
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x)
+      (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj x).left.obj (p.obj x).left.property .fppf)).hom) ≫
+    Functor.whiskerLeft ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left) ⋙
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse).op
+      (𝟙 ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).over x).obj)
 
 /-- The restriction along `a : W ⟶ U` of the inverse image `x^*F` to the small étale site of
 `W`, as a single pushforward of `F` along the composite functor. -/
-def objectInverseImageRestrictAlongValIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongValIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
     (φ : z ⟶ x) :
     (PresheafOfModules.pushforward
-        (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z))
-        (𝟙 (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj)).obj
+        (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))
+        (𝟙 (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj)).obj
         ((PresheafOfModules.pushforward (F := Over.map (p.map φ).left)
-          (𝟙 (FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property
+          (𝟙 (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property
               .fppf).obj)).obj
-          (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val) ≅
-      (PresheafOfModules.pushforward (objectInverseImageRestrictAlongSharp B S hS p hp φ)).obj
+          (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val) ≅
+      (PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp B S hS p hp φ)).obj
         F.val := by
   refine (PresheafOfModules.pushforward
-      (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p z)) (𝟙 _)).mapIso
+      (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)) (𝟙 _)).mapIso
     ((PresheafOfModules.pushforward (F := Over.map (p.map φ).left) (𝟙 _)).mapIso
-      (eqToIso (objectInverseImageKind_val B S hS p hp F x))) ≪≫ ?_
+      (eqToIso (Stacks.AlgebraicGeometry.Stack.objectInverseImageKind_val B S hS p hp F x))) ≪≫ ?_
   refine (PresheafOfModules.pushforwardComp
-      (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z))
+      (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))
       (G := Over.map (p.map φ).left) _ _).app _ ≪≫ ?_
   refine (PresheafOfModules.pushforwardComp
-      (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left)
-      (G := (FibredSite.localizationEquivalence B S hS p hp x).inverse) _ _).app _ ≪≫ ?_
+      (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙ Over.map (p.map φ).left)
+      (G := (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse) _ _).app _ ≪≫ ?_
   exact (PresheafOfModules.pushforwardComp
-      (F := (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z) ⋙
-          Over.map (p.map φ).left) ⋙ (FibredSite.localizationEquivalence B S hS p hp x).inverse)
+      (F := (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z) ⋙
+          Over.map (p.map φ).left) ⋙ (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse)
       (G := Over.forget x) _ _).app F.val
 
 /-- The ring maps below the restriction `F|_{W_ét}` and below the restriction along
 `a : W ⟶ U` of the inverse image `x^*F` agree along the canonical isomorphism of lifts. -/
-theorem objectInverseImageRestrictAlongSharp_compat {x z : 𝒳} (φ : z ⟶ x)
-    (V : (SmallEtale (associatedBigEtaleSite B) (p.obj z).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p z))ᵒᵖ)
-    (r : (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj z).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj.obj V) :
-    letI := isEquivalence_overPost B S hS p hp z
-    ((FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map
-      ((Functor.isoWhiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-          (p.obj z).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p z))
-        (Functor.isoWhiskerRight (overPostInvMapIsoLocalizationInverse B S hS p hp φ)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp_compat {x z : 𝒳} (φ : z ⟶ x)
+    (V : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))ᵒᵖ)
+    (r : (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj.obj V) :
+    letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+    ((Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf).obj.map
+      ((Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+          (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))
+        (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ)
           (Over.forget x))).hom.app V.unop).op).hom
-        (((objectInverseImageRestrictAlongSharp B S hS p hp φ).app V).hom r) =
-      ((localStructurePresheafIso B (associatedBigEtaleSite B) rfl S hS p hp z (etaleTopology B)
-        (etaleTopology_le_topology B)).hom.app V).hom r := by
-  let := isEquivalence_overPost B S hS p hp z
-  have h := Γ_map_inclusion_left_of_comp_eq B _ _
+        (((Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp B S hS p hp φ).app V).hom r) =
+      ((Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp z (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).hom.app V).hom r := by
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+  have h := Stacks.AlgebraicGeometry.Stack.Γ_map_inclusion_left_of_comp_eq B _ _
     (Stacks.CategoryTheory.Equivalence.functor_map_isoCompInverseOfIso_hom_app_comp_counit
-      (FibredSite.localizationEquivalence B S hS p hp x) (overPostInvMapCompIso B S hS p hp φ)
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj V.unop))
-  rw [overPostInvMapCompIso_hom_app_left] at h
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x) (Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ)
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj V.unop))
+  rw [Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso_hom_app_left] at h
   exact (congrArg (fun φ => φ.hom r) h).symm
 
 /-- **The restriction of Stacks 06WJ at the source of an arrow, from the inverse image at its
@@ -472,44 +472,44 @@ restriction to the small étale site of `W`, along `a`, of the inverse image `x^
 Stacks 06WI on `(Sch/U)_fppf`.  On sections over `V` étale over `W` it is restriction of `F`
 along the canonical isomorphism between the lift of `V` to `𝒳/z` followed by `φ` and the lift
 of `V ⟶ W ⟶ U` to `𝒳/x`. -/
-def objectInverseImageRestrictAlongIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
     (φ : z ⟶ x) :
     (PresheafOfModules.pushforward
-        (F := smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z))
-        (𝟙 (SmallEtale.structureSheaf (associatedBigEtaleSite B) (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj)).obj
+        (F := Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))
+        (𝟙 (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj)).obj
         ((PresheafOfModules.pushforward (F := Over.map (p.map φ).left)
-          (𝟙 (FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property
+          (𝟙 (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (p.obj z).left.obj (p.obj z).left.property
               .fppf).obj)).obj
-          (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val) ≅
-      restrictModuleToSmallEtale B (associatedBigEtaleSite B) rfl S hS p hp z (etaleTopology B)
-        (etaleTopology_le_topology B) F.val :=
-  letI := isEquivalence_overPost B S hS p hp z
-  objectInverseImageRestrictAlongValIso B S hS p hp F φ ≪≫
+          (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val) ≅
+      Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp z (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F.val :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+  Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongValIso B S hS p hp F φ ≪≫
     Stacks.PresheafOfModules.restrictScalarsPushforward₀Iso F.val
-      (Functor.isoWhiskerLeft (smallEtaleInclusion B (associatedBigEtaleSite B) rfl
-          (p.obj z).left.obj (contains_base B (associatedBigEtaleSite B) rfl S hS p z))
-        (Functor.isoWhiskerRight (overPostInvMapIsoLocalizationInverse B S hS p hp φ)
+      (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl
+          (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))
+        (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ)
           (Over.forget x)))
-      (localStructurePresheafIso B (associatedBigEtaleSite B) rfl S hS p hp z (etaleTopology B)
-        (etaleTopology_le_topology B)).hom (objectInverseImageRestrictAlongSharp B S hS p hp φ)
-      (objectInverseImageRestrictAlongSharp_compat B S hS p hp φ)
+      (Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp z (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).hom (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp B S hS p hp φ)
+      (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongSharp_compat B S hS p hp φ)
 
 /-- `AlgebraicGeometry.Stack.objectInverseImageRestrictIso` on sections: restriction of `F`
 along the canonical isomorphism of lifts. -/
-theorem objectInverseImageRestrictIso_hom_app_apply
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳)
-    (V : (SmallEtale (associatedBigEtaleSite B) (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x))ᵒᵖ)
-    (m : F.val.obj (Opposite.op ((FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left)) :
-    (objectInverseImageRestrictIso B S hS p hp F x).hom.app V m =
-      F.val.map ((overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left.op m :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso_hom_app_apply
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳)
+    (V : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))ᵒᵖ)
+    (m : F.val.obj (Opposite.op ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left)) :
+    (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso B S hS p hp F x).hom.app V m =
+      F.val.map ((Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V.unop)).left.op m :=
   rfl
 
 /-- **The comparison arrow of Stacks 06W2, through the inverse image.**  For `φ : z ⟶ x` over
@@ -517,100 +517,100 @@ theorem objectInverseImageRestrictIso_hom_app_apply
 arrow `φ'` of `𝒳` computing the comparison of Stacks 06W2 at `V`, followed by the canonical
 isomorphism of lifts at `x`, is the canonical isomorphism of lifts at the base change followed by
 the lift to `𝒳/x` of the base-change projection `π : V ×_U W ⟶ V`. -/
-theorem comparisonLift_comp_overPostInvIso {x z : 𝒳} (φ : z ⟶ x)
-    (V : SmallEtale (associatedBigEtaleSite B) (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x))
-    (φ' : ((letI := isEquivalence_overPost B S hS p hp z;
+theorem _root_.Stacks.AlgebraicGeometry.Stack.comparisonLift_comp_overPostInvIso {x z : 𝒳} (φ : z ⟶ x)
+    (V : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))
+    (φ' : ((letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z;
         (Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-            ((smallEtaleBaseChange (associatedBigEtaleSite B)
-              (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V)))).left ⟶
-      ((letI := isEquivalence_overPost B S hS p hp x;
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+            ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V)))).left ⟶
+      ((letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x;
         (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv.obj
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V))).left)
-    (hsq : letI := isEquivalence_overPost B S hS p hp z
-      letI := isEquivalence_overPost B S hS p hp x
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V))).left)
+    (hsq : letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+      letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
       φ' ≫ ((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv.obj
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)).hom =
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)).hom =
         ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-            ((smallEtaleBaseChange (associatedBigEtaleSite B)
-              (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))).hom ≫ φ)
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+            ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))).hom ≫ φ)
     (π : (Over.map (p.map φ).left).obj
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V)) ⟶
-      (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)
-    (hproj : letI := isEquivalence_overPost B S hS p hp z
-      letI := isEquivalence_overPost B S hS p hp x
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V)) ⟶
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)
+    (hproj : letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+      letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
       (p.map φ').left ≫ ((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)).left =
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)).left =
         ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-            ((smallEtaleBaseChange (associatedBigEtaleSite B)
-              (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left ≫
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+            ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left ≫
           π.left) :
-    φ' ≫ ((overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)).left =
-      ((overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left ≫
-        ((FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left := by
-  let := isEquivalence_overPost B S hS p hp z
-  let := isEquivalence_overPost B S hS p hp x
+    φ' ≫ ((Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)).left =
+      ((Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left ≫
+        ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left := by
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+  let := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
   let lhs : (Over.map φ).obj ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ⟶
-      (FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V) :=
-    Over.homMk φ' hsq ≫ (overPostInvIsoLocalizationInverse B S hS p hp x).hom.app _
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ⟶
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V) :=
+    Over.homMk φ' hsq ≫ (Stacks.AlgebraicGeometry.Stack.overPostInvIsoLocalizationInverse B S hS p hp x).hom.app _
   let rhs : (Over.map φ).obj ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ⟶
-      (FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V) :=
-    (overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app _ ≫
-      (FibredSite.localizationEquivalence B S hS p hp x).inverse.map π
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ⟶
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V) :=
+    (Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app _ ≫
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.map π
   suffices hlr : lhs = rhs from congrArg CommaMorphism.left hlr
-  apply (FibredSite.localizationEquivalence B S hS p hp x).functor.map_injective
-  rw [← cancel_mono ((FibredSite.localizationEquivalence B S hS p hp x).counit.app _)]
-  have h1 : (FibredSite.localizationEquivalence B S hS p hp x).functor.map lhs ≫
-        (FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
-      (FibredSite.localizationEquivalence B S hS p hp x).functor.map (Over.homMk φ' hsq) ≫
+  apply (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map_injective
+  rw [← cancel_mono ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app _)]
+  have h1 : (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map lhs ≫
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
+      (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map (Over.homMk φ' hsq) ≫
         (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).asEquivalence.counit.app _ := by
     simp only [lhs, Functor.map_comp, Category.assoc]
-    rw [localizationEquivalence_functor_map_overPostInvIso_comp_counit]
-  have h2 : (FibredSite.localizationEquivalence B S hS p hp x).functor.map rhs ≫
-        (FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
-      (overPostInvMapCompIso B S hS p hp φ).hom.app _ ≫ π := by
-    have k : (FibredSite.localizationEquivalence B S hS p hp x).functor.map
-        ((overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
-          ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-            (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-            ((smallEtaleBaseChange (associatedBigEtaleSite B)
-              (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ≫
-          (FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
-        (overPostInvMapCompIso B S hS p hp φ).hom.app _ :=
+    rw [Stacks.AlgebraicGeometry.Stack.localizationEquivalence_functor_map_overPostInvIso_comp_counit]
+  have h2 : (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map rhs ≫
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
+      (Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ).hom.app _ ≫ π := by
+    have k : (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).functor.map
+        ((Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
+          ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+            ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))) ≫
+          (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit.app _ =
+        (Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ).hom.app _ :=
       Stacks.CategoryTheory.Equivalence.functor_map_isoCompInverseOfIso_hom_app_comp_counit
-        (FibredSite.localizationEquivalence B S hS p hp x) (overPostInvMapCompIso B S hS p hp φ) _
-    have k' := (FibredSite.localizationEquivalence B S hS p hp x).counit_naturality π
+        (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x) (Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso B S hS p hp φ) _
+    have k' := (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).counit_naturality π
     simp only [Functor.comp_obj] at k'
     simp only [rhs, Functor.map_comp, Category.assoc]
     rw [k', ← Category.assoc, k]
@@ -618,35 +618,35 @@ theorem comparisonLift_comp_overPostInvIso {x z : 𝒳} (φ : z ⟶ x)
   apply Over.OverMorphism.ext
   refine Eq.trans ?_ (hproj.trans ?_)
   · rfl
-  · rw [Over.comp_left, overPostInvMapCompIso_hom_app_left]
+  · rw [Over.comp_left, Stacks.AlgebraicGeometry.Stack.overPostInvMapCompIso_hom_app_left]
     rfl
 
 /-- `AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso` on sections: restriction of
 `F` along the canonical isomorphism of lifts. -/
-theorem objectInverseImageRestrictAlongIso_hom_app_apply
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso_hom_app_apply
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
     (φ : z ⟶ x)
-    (V : (SmallEtale (associatedBigEtaleSite B) (p.obj z).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p z))ᵒᵖ)
-    (m : F.val.obj (Opposite.op ((FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+    (V : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z))ᵒᵖ)
+    (m : F.val.obj (Opposite.op ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
       ((Over.map (p.map φ).left).obj
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj V.unop))).left)) :
-    (objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app V m =
-      F.val.map ((overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj V.unop)).left.op m :=
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj V.unop))).left)) :
+    (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app V m =
+      F.val.map ((Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj V.unop)).left.op m :=
   rfl
 
 /-- The restriction maps of the inverse image `x^*F` of Stacks 06WI are restriction maps of `F`
 along the lifts to `𝒳/x`. -/
-theorem objectInverseImageKind_val_map_apply
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageKind_val_map_apply
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳)
     {T T' : Over (p.obj x).left} (π : T ⟶ T')
-    (m : F.val.obj (Opposite.op ((FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+    (m : F.val.obj (Opposite.op ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
       T').left)) :
-    (FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m =
-      F.val.map ((FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left.op m :=
+    (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m =
+      F.val.map ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left.op m :=
   rfl
 
 /-- **The comparison of Stacks 06W2 through the inverse image.**  For `φ : z ⟶ x` over
@@ -656,50 +656,50 @@ Stacks 06W2 is, under the identifications of
 `AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso`, the restriction of the inverse
 image `x^*F` along any lift `π` to the schemes over `U` of the base-change projection
 `V ×_U W ⟶ V`. -/
-theorem restrictionPushforwardComparison_objectInverseImageRestrictIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_objectInverseImageRestrictIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) {x z : 𝒳}
     (φ : z ⟶ x)
-    (V : SmallEtale (associatedBigEtaleSite B) (p.obj x).left.obj
-      (contains_base B (associatedBigEtaleSite B) rfl S hS p x))
+    (V : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (p.obj x).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x))
     (π : (Over.map (p.map φ).left).obj
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V)) ⟶
-      (smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)
-    (hπ : B.inclusion.map π.left = (associatedBigEtaleSite B).inclusion.map
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V)) ⟶
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)
+    (hπ : B.inclusion.map π.left = (Stacks.AlgebraicGeometry.associatedBigEtaleSite B).inclusion.map
       (Limits.pullback.fst V.obj.hom
-        (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)))
-    (m : F.val.obj (Opposite.op ((FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
-      ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x)).obj V)).left)) :
-    (restrictionPushforwardComparison B (associatedBigEtaleSite B) rfl S hS p hp φ
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)))
+    (m : F.val.obj (Opposite.op ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.obj
+      ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x)).obj V)).left)) :
+    (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ
         F.val.presheaf).app (Opposite.op V)
-        ((objectInverseImageRestrictIso B S hS p hp F x).hom.app (Opposite.op V) m) =
-      (objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app
-        (Opposite.op ((smallEtaleBaseChange (associatedBigEtaleSite B)
-          (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))
-        ((FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m) := by
+        ((Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso B S hS p hp F x).hom.app (Opposite.op V) m) =
+      (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app
+        (Opposite.op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))
+        ((Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m) := by
   obtain ⟨φ', hsq, hproj⟩ :=
-    exists_restrictionComparisonLift B (associatedBigEtaleSite B) rfl S hS p hp φ V
-  have key := comparisonLift_comp_overPostInvIso B S hS p hp φ V φ' hsq π
+    Stacks.AlgebraicGeometry.Stack.exists_restrictionComparisonLift B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ V
+  have key := Stacks.AlgebraicGeometry.Stack.comparisonLift_comp_overPostInvIso B S hS p hp φ V φ' hsq π
     (B.inclusion.map_injective (by
       simp only [Functor.map_comp]
       exact hproj.trans (congrArg (fun g => _ ≫ g) hπ.symm)))
-  have hκ := restrictionPushforwardComparison_app B (associatedBigEtaleSite B) rfl S hS p hp φ
+  have hκ := Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_app B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ
     F.val.presheaf V φ' hsq hproj
-  rw [hκ, objectInverseImageRestrictIso_hom_app_apply]
-  have hR : (objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app
-      (Opposite.op ((smallEtaleBaseChange (associatedBigEtaleSite B)
-        (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))
-      ((FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m) =
-    F.val.map ((overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
-        ((smallEtaleInclusion B (associatedBigEtaleSite B) rfl (p.obj z).left.obj
-          (contains_base B (associatedBigEtaleSite B) rfl S hS p z)).obj
-          ((smallEtaleBaseChange (associatedBigEtaleSite B)
-            (smallEtaleBaseMorphism B (associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left.op
-      (F.val.map ((FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left.op m) :=
+  rw [hκ, Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso_hom_app_apply]
+  have hR : (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictAlongIso B S hS p hp F φ).hom.app
+      (Opposite.op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))
+      ((Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F).val.map π.op m) =
+    F.val.map ((Stacks.AlgebraicGeometry.Stack.overPostInvMapIsoLocalizationInverse B S hS p hp φ).hom.app
+        ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj z).left.obj
+          (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p z)).obj
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p φ)).obj V))).left.op
+      (F.val.map ((Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence B S hS p hp x).inverse.map π).left.op m) :=
     rfl
   rw [hR]
   change (F.val.presheaf.map _ ≫ F.val.presheaf.map φ'.op) m =
@@ -710,69 +710,69 @@ theorem restrictionPushforwardComparison_objectInverseImageRestrictIso
 quasi-coherent module `F` on `𝒳` (Stacks 06WG) and an object `x` over a scheme `U`, the inverse
 image `x^*F` on `(Sch/U)_fppf` is quasi-coherent (Stacks 06WI), hence of the form `𝓕^a` for a
 quasi-coherent `𝒪_U`-module `𝓕` (Stacks 03DX (1)). -/
-theorem exists_associatedModule_iso_objectInverseImage
-    (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp) (x : 𝒳) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_associatedModule_iso_objectInverseImage
+    (F : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp) (x : 𝒳) :
     ∃ 𝓕 : (SheafOfModules.isQuasicoherent ((p.obj x).left.obj).ringCatSheaf).FullSubcategory,
-      Nonempty ((BigFppfOver.baseAssociatedModule B (p.obj x).left.obj (p.obj x).left.property
+      Nonempty ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B (p.obj x).left.obj (p.obj x).left.property
           .fppf).obj
           𝓕.obj ≅
-        FibredSite.objectInverseImageKind B S hS p hp .fppf x F.obj) := by
-  obtain ⟨𝓕, ⟨g⟩⟩ := BigFppfOver.quasicoherentIsEssImageAssociatedModule' B
-    _ _ _ ((FibredSite.isQuasicoherentOnSite_iff_forall_objectInverseImageKind B S hS p hp .fppf
+        Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F.obj) := by
+  obtain ⟨𝓕, ⟨g⟩⟩ := Stacks.AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule' B
+    _ _ _ ((Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_iff_forall_objectInverseImageKind B S hS p hp .fppf
       F.obj).1 F.property x)
   exact ⟨𝓕, ⟨g⟩⟩
 
 /-- The étale topology on the schemes of `B` is coarser than the fppf topology, as base
 topologies of `AlgebraicGeometry.SiteKind`. -/
-theorem baseTopology_etale_le_fppf : B.baseTopology .etale ≤ B.baseTopology .fppf :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.baseTopology_etale_le_fppf : B.baseTopology .etale ≤ B.baseTopology .fppf :=
   B.baseTopology_le_topology .etale
 
 /-- **`AlgebraicGeometry.Stack.objectInverseImageRestrictIso` on sheaves of modules**: the
 restriction `F|_{U_ét}` of Stacks 06WJ is the restriction to the small étale site of `U` of the
 inverse image `x^*F` of Stacks 06WI. -/
-def objectInverseImageRestrictSheafIso
-    (F : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
-    (SmallEtale.bigRestrict B (associatedBigEtaleSite B) rfl (p.obj x).left.obj
-        (contains_base B (associatedBigEtaleSite B) rfl S hS p x) .fppf
-        (baseTopology_etale_le_fppf B)).obj
-        (FibredSite.objectInverseImageKind B S hS p hp .fppf x F) ≅
-      (restrictModuleToSmallEtaleSheafFunctor B (associatedBigEtaleSite B) rfl S hS p hp x).obj
-        ((fppfToEtaleSheafOfModules B S hS p hp).obj F) :=
+def _root_.Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictSheafIso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) (x : 𝒳) :
+    (Stacks.AlgebraicGeometry.SmallEtale.bigRestrict B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p x) .fppf
+        (Stacks.AlgebraicGeometry.Stack.baseTopology_etale_le_fppf B)).obj
+        (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind B S hS p hp .fppf x F) ≅
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleSheafFunctor B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp x).obj
+        ((Stacks.AlgebraicGeometry.Stack.fppfToEtaleSheafOfModules B S hS p hp).obj F) :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
-    (objectInverseImageRestrictIso B S hS p hp F x)
+    (Stacks.AlgebraicGeometry.Stack.objectInverseImageRestrictIso B S hS p hp F x)
 
 section Transpose
 
-attribute [local irreducible] AlgebraicGeometry.smallEtaleBaseChange CategoryTheory.Over.post
-  AlgebraicGeometry.Stack.baseStructureSheaf AlgebraicGeometry.Stack.baseRingStructureSheaf
+attribute [local irreducible] Stacks.AlgebraicGeometry.smallEtaleBaseChange CategoryTheory.Over.post
+  Stacks.AlgebraicGeometry.Stack.baseStructureSheaf Stacks.AlgebraicGeometry.Stack.baseRingStructureSheaf
 
 /-- **The transpose of the comparison map of Stacks 06WC on sheaves of modules** along the
 adjunction between the sheafified pullback and the pushforward along `ε_a`: on underlying
 presheaves it is the comparison of Stacks 06W2, read through the identification of the map
 `a_{small}^♯` with the structure map of `ε_a`. -/
-theorem sheafifiedPullbackComparisonAdjunction_homEquiv_sheafifiedRestrictComparisonApp_val
+theorem _root_.Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction_homEquiv_sheafifiedRestrictComparisonApp_val
     {x z : 𝒳} (φ : z ⟶ x)
-    (ℱ : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B))) :
-    ((sheafifiedPullbackComparisonAdjunction B (associatedBigEtaleSite B) rfl S hS p hp
-        (etaleTopology B) (etaleTopology_le_topology B) φ).homEquiv _ _
-        (sheafifiedRestrictComparisonApp B (associatedBigEtaleSite B) rfl S hS p hp φ ℱ)).val =
-      restrictModulePushforwardComparison B (associatedBigEtaleSite B) rfl S hS p hp φ
-          (etaleTopology B) (etaleTopology_le_topology B) ℱ.val ≫
+    (ℱ : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
+    ((Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp
+        (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ).homEquiv _ _
+        (Stacks.AlgebraicGeometry.Stack.sheafifiedRestrictComparisonApp B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ ℱ)).val =
+      Stacks.AlgebraicGeometry.Stack.restrictModulePushforwardComparison B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ
+          (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) ℱ.val ≫
         (eqToIso (congrArg (fun k => PresheafOfModules.pushforward.{u} k)
-          (smallEtaleStructureComparison_eq_smallEtaleStructureMapRing B
-            (associatedBigEtaleSite B) rfl S hS p hp (etaleTopology B)
-            (etaleTopology_le_topology B) φ))).hom.app
-          ((restrictModuleToSmallEtaleSheafFunctor B (associatedBigEtaleSite B) rfl S hS p hp
+          (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison_eq_smallEtaleStructureMapRing B
+            (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ))).hom.app
+          ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleSheafFunctor B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp
             z).obj ℱ).val := by
-  have key := sheafifiedPullbackComparisonAdjunction_homEquiv_symm_val B (associatedBigEtaleSite B)
-    rfl S hS p hp (etaleTopology B) (etaleTopology_le_topology B) φ
-    ((restrictModuleToSmallEtaleSheafFunctor B (associatedBigEtaleSite B) rfl S hS p hp x).obj ℱ)
-    ((restrictModuleToSmallEtaleSheafFunctor B (associatedBigEtaleSite B) rfl S hS p hp z).obj ℱ)
-    (restrictModulePullbackComparison B (associatedBigEtaleSite B) rfl S hS p hp φ
-      (etaleTopology B) (etaleTopology_le_topology B) ℱ.val)
-  have hadj := restrictModulePullbackComparison_adjunct B (associatedBigEtaleSite B) rfl S hS p
-    hp φ (etaleTopology B) (etaleTopology_le_topology B) ℱ.val
+  have key := Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction_homEquiv_symm_val B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    rfl S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ
+    ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleSheafFunctor B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp x).obj ℱ)
+    ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleSheafFunctor B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp z).obj ℱ)
+    (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p hp φ
+      (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) ℱ.val)
+  have hadj := Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison_adjunct B (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) rfl S hS p
+    hp φ (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) ℱ.val
   exact key.trans (congrArg (fun k => k ≫ _) hadj)
 
 end Transpose

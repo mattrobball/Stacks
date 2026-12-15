@@ -36,11 +36,13 @@ way, once right unitality at `𝟙` is deduced from left unitality at `𝟙`.
   Soc. 144 (2008).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.Functor.CoreMonoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.CoreMonoidal
 
 variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
   {F : C ⥤ D} (μIso : ∀ X Y : C, F.obj X ⊗ F.obj Y ≅ F.obj (X ⊗ Y))
@@ -57,7 +59,7 @@ variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalC
 /-- Whiskering on the right by `F (𝟙_ C)` is fully faithful, `F (𝟙_ C)` being isomorphic to the
 unit. -/
 def tensorRightFullyFaithfulOfIsoUnit : (tensorRight (F.obj (𝟙_ C))).FullyFaithful :=
-  (FullyFaithful.id D).ofIso ((rightUnitorNatIso D).symm ≪≫ (tensoringRight D).mapIso u)
+  (Functor.FullyFaithful.id D).ofIso ((rightUnitorNatIso D).symm ≪≫ (tensoringRight D).mapIso u)
 
 /-- The multiplication `F 𝟙 ⊗ F 𝟙 ≅ F (𝟙 ⊗ 𝟙) ≅ F 𝟙` of the unit object. -/
 def unitMulIso : F.obj (𝟙_ C) ⊗ F.obj (𝟙_ C) ≅ F.obj (𝟙_ C) :=
@@ -210,3 +212,4 @@ theorem associativity_of_oplax
 end CategoryTheory.Functor.CoreMonoidal
 
 end
+end Stacks

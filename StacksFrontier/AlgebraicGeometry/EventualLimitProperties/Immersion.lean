@@ -60,31 +60,33 @@ stage.
 * [Stacks Project, Tag 081B](https://stacks.math.columbia.edu/tag/081B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Filter Opposite TopologicalSpace
 open scoped Set.Notation
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventualLimit
 
 /-- A point of an open subscheme lies in an affine open contained in that subscheme. -/
-private lemma exists_isAffineOpen_mem_le {X : Scheme.{u}} {x : X} {O : X.Opens} (hx : x ∈ O) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := by
+private lemma exists_isAffineOpen_mem_le {X : AlgebraicGeometry.Scheme.{u}} {x : X} {O : X.Opens} (hx : x ∈ O) :
+    ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWO⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hx O.isOpen
   exact ⟨W, hW, hxW, hWO⟩
 
 /-- A quasi-compact subset of an open subscheme of a scheme lies in a quasi-compact open
 contained in that open subscheme: it is covered by finitely many affine opens contained in it. -/
-lemma exists_isCompact_le_of_subset (X : Scheme.{u}) {K : Set X} (hK : IsCompact K)
+lemma exists_isCompact_le_of_subset (X : AlgebraicGeometry.Scheme.{u}) {K : Set X} (hK : IsCompact K)
     (O : X.Opens) (hKO : K ⊆ O) :
     ∃ U : X.Opens, IsCompact (U : Set X) ∧ K ⊆ U ∧ U ≤ O := by
   classical
-  have hW : ∀ x ∈ K, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := fun _ hx =>
+  have hW : ∀ x ∈ K, ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W ∧ W ≤ O := fun _ hx =>
     exists_isAffineOpen_mem_le (hKO hx)
   choose! W hWa hxW hWO using hW
   obtain ⟨t, htK, hcov⟩ := hK.elim_nhds_subcover (fun x => (W x : Set X))
@@ -99,7 +101,7 @@ lemma exists_isCompact_le_of_subset (X : Scheme.{u}) {K : Set X} (hK : IsCompact
 section UniverseTiedIndex
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {S Y : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
+  {S Y : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
   (c : Cone D) (hc : IsLimit c) (s : c.pt ⟶ S) (f : Y ⟶ c.pt)
 
 include hc in
@@ -110,15 +112,15 @@ sufficiently large `i`.  This is Stacks 081B, part (2), with the quasi-separated
 stages dropped. -/
 theorem eventually_isImmersion_comp_π_app
     (hcomm : c.π ≫ t = (Functor.const Iᵒᵖ).map s)
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
-    [CompactSpace Y] [LocallyOfFiniteType (f ≫ s)] [IsImmersion f] :
-    ∀ᶠ i in atTop, IsImmersion (f ≫ c.π.app (op i)) := by
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
+    [CompactSpace Y] [AlgebraicGeometry.LocallyOfFiniteType (f ≫ s)] [AlgebraicGeometry.IsImmersion f] :
+    ∀ᶠ i in atTop, AlgebraicGeometry.IsImmersion (f ≫ c.π.app (op i)) := by
   classical
-  have : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+  have : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   -- A quasi-compact open of the limit in which `Y` is closed, and its descent to a stage.
   obtain ⟨U, hUc, hRU, hUO⟩ := exists_isCompact_le_of_subset c.pt
     (isCompact_range f.continuous) f.coborderRange subset_coborder
-  obtain ⟨⟨k⟩, V, hVc, hV⟩ := exists_preimage_eq D c hc U hUc
+  obtain ⟨⟨k⟩, V, hVc, hV⟩ := AlgebraicGeometry.exists_preimage_eq D c hc U hUc
   let W : c.pt.Opens := c.π.app (op k) ⁻¹ᵁ V
   have hRW : Set.range f ⊆ W := by
     change Set.range f ⊆ ((c.π.app (op k) ⁻¹ᵁ V : c.pt.Opens) : Set c.pt)
@@ -131,23 +133,23 @@ theorem eventually_isImmersion_comp_π_app
     (isLimitPreimageCone D c hc (op k) V).whiskerEquivalence E
   -- The open immersion of the cone point of `c'`, which is `W`, into the limit.
   let ιW : c'.pt ⟶ c.pt := W.ι
-  have : IsOpenImmersion ιW := inferInstanceAs (IsOpenImmersion W.ι)
-  let f' : Y ⟶ c'.pt := IsOpenImmersion.lift ιW f (by
-    rwa [show Set.range ιW = (W : Set c.pt) from Scheme.Opens.range_ι W])
-  have hf' : f' ≫ ιW = f := IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.IsOpenImmersion ιW := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι)
+  let f' : Y ⟶ c'.pt := AlgebraicGeometry.IsOpenImmersion.lift ιW f (by
+    rwa [show Set.range ιW = (W : Set c.pt) from AlgebraicGeometry.Scheme.Opens.range_ι W])
+  have hf' : f' ≫ ιW = f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hWO : W ≤ f.coborderRange := by
     change c.π.app (op k) ⁻¹ᵁ V ≤ f.coborderRange
     rwa [hV]
   let ιO : c'.pt ⟶ f.coborderRange := c.pt.homOfLE hWO
   have hcl : f' ≫ ιO = f.liftCoborder := by
     apply (cancel_mono f.coborderRange.ι).1
-    rw [Category.assoc, show ιO ≫ f.coborderRange.ι = ιW from Scheme.homOfLE_ι _ _, hf',
-      Scheme.Hom.liftCoborder_ι]
-  have : IsOpenImmersion ιO := inferInstanceAs (IsOpenImmersion (c.pt.homOfLE hWO))
-  have : IsClosedImmersion (f' ≫ ιO) := by
+    rw [Category.assoc, show ιO ≫ f.coborderRange.ι = ιW from AlgebraicGeometry.Scheme.homOfLE_ι _ _, hf',
+      AlgebraicGeometry.Scheme.Hom.liftCoborder_ι]
+  have : AlgebraicGeometry.IsOpenImmersion ιO := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (c.pt.homOfLE hWO))
+  have : AlgebraicGeometry.IsClosedImmersion (f' ≫ ιO) := by
     rw [hcl]
     infer_instance
-  have : IsClosedImmersion f' := IsClosedImmersion.of_comp f' ιO
+  have : AlgebraicGeometry.IsClosedImmersion f' := AlgebraicGeometry.IsClosedImmersion.of_comp f' ιO
   let t' : D' ⟶ (Functor.const (LimitTail I k)ᵒᵖ).obj S :=
     { app := fun j => (preimageDiagramι D (op k) V).app (E.functor.obj j) ≫
         t.app (E.functor.obj j).left
@@ -165,14 +167,14 @@ theorem eventually_isImmersion_comp_π_app
     have h : c.π.app (E.functor.obj j).left ≫ t.app (E.functor.obj j).left = s := by
       simpa using congrArg (fun η => η.app (E.functor.obj j).left) hcomm
     change (c.π.app (E.functor.obj j).left).resLE _ _ _ ≫
-        (Scheme.Opens.ι _ ≫ t.app (E.functor.obj j).left) = (W.ι ≫ s) ≫ 𝟙 S
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, h, Category.comp_id]
+        (AlgebraicGeometry.Scheme.Opens.ι _ ≫ t.app (E.functor.obj j).left) = (W.ι ≫ s) ≫ 𝟙 S
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, h, Category.comp_id]
   have : ∀ j : LimitTail I k, CompactSpace (D'.obj (op j)) := fun j =>
     isCompact_iff_compactSpace.mp
-      (QuasiCompact.isCompact_preimage (f := D.map (E.functor.obj (op j)).hom) _ V.is_open' hVc)
-  have : ∀ ⦃i j : LimitTail I k⦄ (h : i ≤ j), IsAffineHom (D'.map (homOfLE h).op) :=
+      (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map (E.functor.obj (op j)).hom) _ V.is_open' hVc)
+  have : ∀ ⦃i j : LimitTail I k⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D'.map (homOfLE h).op) :=
     fun _ _ h => inferInstanceAs
-      (IsAffineHom ((preimageDiagram D (op k) V).map (E.functor.map (homOfLE h).op)))
+      (AlgebraicGeometry.IsAffineHom ((preimageDiagram D (op k) V).map (E.functor.map (homOfLE h).op)))
   have : Nonempty (LimitTail I k) := ⟨⟨k, le_rfl⟩⟩
   have : IsDirected (LimitTail I k) (· ≤ ·) := by
     refine ⟨fun x y => ?_⟩
@@ -180,18 +182,18 @@ theorem eventually_isImmersion_comp_π_app
     exact ⟨⟨m, x.property.trans hxm⟩, hxm, hym⟩
   have hfs : f' ≫ s' = f ≫ s := by
     rw [← hf', Category.assoc]
-  have : LocallyOfFiniteType (f' ≫ s') := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (f' ≫ s') := by
     rw [hfs]
     infer_instance
   have hres := eventually_isClosedImmersion_comp_π_app D' t' c' hc' s' f' hcomm'
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 hres
   refine eventually_atTop.2 ⟨j₀.val, fun i hi => ?_⟩
   let j : LimitTail I k := ⟨i, j₀.property.trans hi⟩
-  have : IsClosedImmersion (f' ≫ c'.π.app (op j)) := hj₀ j hi
+  have : AlgebraicGeometry.IsClosedImmersion (f' ≫ c'.π.app (op j)) := hj₀ j hi
   let ιj : D'.obj (op j) ⟶ D.obj (op i) := (preimageDiagramι D (op k) V).app (E.functor.obj (op j))
-  have : IsOpenImmersion ιj := inferInstanceAs
-    (IsOpenImmersion ((preimageDiagramι D (op k) V).app (E.functor.obj (op j))))
-  have h3 : c'.π.app (op j) ≫ ιj = ιW ≫ c.π.app (op i) := Scheme.Hom.resLE_comp_ι _ _
+  have : AlgebraicGeometry.IsOpenImmersion ιj := inferInstanceAs
+    (AlgebraicGeometry.IsOpenImmersion ((preimageDiagramι D (op k) V).app (E.functor.obj (op j))))
+  have h3 : c'.π.app (op j) ≫ ιj = ιW ≫ c.π.app (op i) := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have heq : f ≫ c.π.app (op i) = (f' ≫ c'.π.app (op j)) ≫ ιj := by
     rw [Category.assoc, h3, ← Category.assoc, hf']
   rw [heq]
@@ -208,32 +210,32 @@ private lemma isClosed_preimage_val_of_subset_coborder {X : Type*} [TopologicalS
   rw [isClosed_preimage_val, Set.inter_eq_right.mpr hsU]
   exact (Set.inter_subset_inter_left _ hUc).trans coborder_inter_closure.subset
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The lift of a morphism along the inclusion of an open set containing its range. -/
 private noncomputable def liftTo (f : X ⟶ Y) {U : Y.Opens} (hfU : Set.range f ⊆ (U : Set Y)) :
     X ⟶ U.toScheme :=
-  IsOpenImmersion.lift U.ι f (by rwa [Scheme.Opens.range_ι])
+  AlgebraicGeometry.IsOpenImmersion.lift U.ι f (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])
 
 @[reassoc (attr := simp)]
 private lemma liftTo_ι (f : X ⟶ Y) {U : Y.Opens} (hfU : Set.range f ⊆ (U : Set Y)) :
     liftTo f hfU ≫ U.ι = f :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- An immersion restricted to an open set containing its range and contained in its
 `coborderRange` is a closed immersion.  This mirrors Mathlib's proof that `f.liftCoborder` is a
 closed immersion, with the maximal open `f.coborderRange` replaced by `U`. -/
-private lemma isClosedImmersion_liftTo (f : X ⟶ Y) [IsImmersion f] {U : Y.Opens}
+private lemma isClosedImmersion_liftTo (f : X ⟶ Y) [AlgebraicGeometry.IsImmersion f] {U : Y.Opens}
     (hfU : Set.range f ⊆ (U : Set Y)) (hUc : U ≤ f.coborderRange) :
-    IsClosedImmersion (liftTo f hfU) := by
-  have : IsPreimmersion (liftTo f hfU ≫ U.ι) := by
+    AlgebraicGeometry.IsClosedImmersion (liftTo f hfU) := by
+  have : AlgebraicGeometry.IsPreimmersion (liftTo f hfU ≫ U.ι) := by
     simp only [liftTo_ι]; infer_instance
-  have : IsPreimmersion (liftTo f hfU) := .of_comp (liftTo f hfU) U.ι
+  have : AlgebraicGeometry.IsPreimmersion (liftTo f hfU) := .of_comp (liftTo f hfU) U.ι
   refine .of_isPreimmersion _ ?_
   have hrange : Set.range (liftTo f hfU).base = (U : Set Y) ↓∩ Set.range f.base := by
     apply Set.image_injective.mpr U.ι.isEmbedding.injective
-    rw [← Set.range_comp, ← TopCat.coe_comp, ← Scheme.Hom.comp_base, liftTo_ι]
-    exact (Set.image_preimage_eq_of_subset (by rwa [Scheme.Opens.range_ι])).symm
+    rw [← Set.range_comp, ← TopCat.coe_comp, ← AlgebraicGeometry.Scheme.Hom.comp_base, liftTo_ι]
+    exact (Set.image_preimage_eq_of_subset (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])).symm
   rw [hrange]
   exact isClosed_preimage_val_of_subset_coborder hfU hUc
 
@@ -243,25 +245,25 @@ canonical isomorphism of the full source with `V`. -/
 private lemma resLE_top_eq_liftTo (f : X ⟶ Y) {U : Y.Opens} (hfU : Set.range f ⊆ (U : Set Y))
     (e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ U) :
     f.resLE U ⊤ e = X.topIso.hom ≫ liftTo f hfU := by
-  rw [← cancel_mono U.ι, Scheme.Hom.resLE_comp_ι, Category.assoc, liftTo_ι]
+  rw [← cancel_mono U.ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, liftTo_ι]
   rfl
 
 /-- A morphism restricted (via `morphismRestrict`) onto an open set containing its range is a
 closed immersion exactly when its lift onto that open set is. -/
 private lemma isClosedImmersion_morphismRestrict_iff_liftTo (f : X ⟶ Y) {U : Y.Opens}
     (hfU : Set.range f ⊆ (U : Set Y)) :
-    IsClosedImmersion (f ∣_ U) ↔ IsClosedImmersion (liftTo f hfU) := by
+    AlgebraicGeometry.IsClosedImmersion (f ∣_ U) ↔ AlgebraicGeometry.IsClosedImmersion (liftTo f hfU) := by
   have hfpre : f ⁻¹ᵁ U = ⊤ := top_le_iff.mp fun x _ => hfU ⟨x, rfl⟩
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict,
-    Scheme.Hom.resLE_congr f _ rfl hfpre (@IsClosedImmersion), resLE_top_eq_liftTo f hfU _]
-  exact MorphismProperty.cancel_left_of_respectsIso (@IsClosedImmersion) X.topIso.hom _
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+    AlgebraicGeometry.Scheme.Hom.resLE_congr f _ rfl hfpre (@AlgebraicGeometry.IsClosedImmersion), resLE_top_eq_liftTo f hfU _]
+  exact MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.IsClosedImmersion) X.topIso.hom _
 
 /-- An immersion restricted (via `morphismRestrict`) onto an open set containing its range and
 contained in its `coborderRange` is a closed immersion. -/
 private lemma isClosedImmersion_morphismRestrict_of_subset_coborderRange
-    (f : X ⟶ Y) [IsImmersion f] {U : Y.Opens}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsImmersion f] {U : Y.Opens}
     (hfU : Set.range f ⊆ (U : Set Y)) (hUc : U ≤ f.coborderRange) :
-    IsClosedImmersion (f ∣_ U) := by
+    AlgebraicGeometry.IsClosedImmersion (f ∣_ U) := by
   exact (isClosedImmersion_morphismRestrict_iff_liftTo f hfU).2 (isClosedImmersion_liftTo f hfU hUc)
 
 /-! ### Transporting closedness between nested restrictions -/
@@ -270,12 +272,12 @@ private lemma isClosedImmersion_morphismRestrict_of_subset_coborderRange
 immersion exactly when the direct restriction onto `W` is. -/
 private lemma isClosedImmersion_morphismRestrict_restrict_iff (f : X ⟶ Y) {U W : Y.Opens}
     (hWU : W ≤ U) :
-    IsClosedImmersion ((f ∣_ U) ∣_ (U.ι ⁻¹ᵁ W)) ↔ IsClosedImmersion (f ∣_ W) := by
+    AlgebraicGeometry.IsClosedImmersion ((f ∣_ U) ∣_ (U.ι ⁻¹ᵁ W)) ↔ AlgebraicGeometry.IsClosedImmersion (f ∣_ W) := by
   have himg : U.ι ''ᵁ (U.ι ⁻¹ᵁ W) = W := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hWU]
-  rw [MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion)
-    (morphismRestrictRestrict f U (U.ι ⁻¹ᵁ W)), himg]
+  rw [MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion)
+    (AlgebraicGeometry.morphismRestrictRestrict f U (U.ι ⁻¹ᵁ W)), himg]
 
 /-! ### From a closed immersion on an open containing the range to an immersion -/
 
@@ -283,13 +285,13 @@ private lemma isClosedImmersion_morphismRestrict_restrict_iff (f : X ⟶ Y) {U W
 pullbacks cover all of the subscheme `U` defines. -/
 private lemma iSup_preimage_ι_eq_top {U : Y.Opens} {ι : Type*} (Vfam : ι → Y.Opens)
     (hVU : (⨆ i, Vfam i) = U) : (⨆ i, U.ι ⁻¹ᵁ Vfam i) = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup, hVU]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVU]
   exact U.ι_preimage_self
 
 /-- If a morphism restricted (via `morphismRestrict`) onto an open `U` containing its range is a
 closed immersion, the morphism itself is an immersion. -/
 private lemma isImmersion_of_isClosedImmersion_morphismRestrict (g : X ⟶ Y) {U : Y.Opens}
-    (hgU : Set.range g ⊆ (U : Set Y)) (hg : IsClosedImmersion (g ∣_ U)) : IsImmersion g := by
+    (hgU : Set.range g ⊆ (U : Set Y)) (hg : AlgebraicGeometry.IsClosedImmersion (g ∣_ U)) : AlgebraicGeometry.IsImmersion g := by
   have := (isClosedImmersion_morphismRestrict_iff_liftTo g hgU).1 hg
   rw [← liftTo_ι g hgU]
   infer_instance
@@ -302,13 +304,13 @@ private lemma appLE_eq_topIso_inv_comp_resLE_appTop (f : X ⟶ Y) (U : Y.Opens) 
     (e : V ≤ f ⁻¹ᵁ U) :
     f.appLE U V e = U.topIso.inv ≫ (f.resLE U V e).appTop ≫ V.topIso.hom := by
   have hw : U.topIso.hom ≫ f.appLE U V e = (f.resLE U V e).appTop ≫ V.topIso.hom :=
-    (arrowResLEAppIso f U V e).hom.w
+    (AlgebraicGeometry.arrowResLEAppIso f U V e).hom.w
   rw [← hw, Iso.inv_hom_id_assoc]
 
 /-! ### The setting -/
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
+  {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
   (c : Cone D) (hc : IsLimit c) (s : c.pt ⟶ S) (f : Y ⟶ c.pt)
 
 include hc in
@@ -316,12 +318,12 @@ include hc in
 topology.  Used to locate a given quasi-compact open of the limit as the preimage of a
 quasi-compact open of some stage, below. -/
 private lemma isBasis_preimage_isAffineOpen
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)] :
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)] :
     TopologicalSpace.Opens.IsBasis
       { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) | (i : Iᵒᵖ) (V : (D.obj i).Opens)
-        (_ : IsAffineOpen V) } := by
+        (_ : AlgebraicGeometry.IsAffineOpen V) } := by
   classical
-  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   refine TopologicalSpace.Opens.isBasis_iff_nbhd.mpr fun {U x} hxU => ?_
   obtain ⟨i⟩ := IsCofiltered.nonempty (C := Iᵒᵖ)
   have : IsCofiltered (Over i) := inferInstance
@@ -329,12 +331,12 @@ private lemma isBasis_preimage_isAffineOpen
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     (D.obj i).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (c.π.app i x)) isOpen_univ
-  have hEaff : ∀ j, IsAffine ((preimageDiagram D i V).obj j) := isAffine_preimageDiagram_obj D i hV
-  have : ∀ j : (Over i)ᵒᵖ, IsAffine ((preimageDiagram D i V).op.obj j).unop := fun j => hEaff j.unop
-  have : PreservesColimit (preimageDiagram D i V).op Scheme.Γ :=
-    preservesColimit_Γ (D := (preimageDiagram D i V).op)
-  have hΓ : IsColimit (Scheme.Γ.mapCocone (preimageCone D c i V).op) :=
-    isColimitOfPreserves Scheme.Γ (isLimitPreimageCone D c hc i V).op
+  have hEaff : ∀ j, AlgebraicGeometry.IsAffine ((preimageDiagram D i V).obj j) := isAffine_preimageDiagram_obj D i hV
+  have : ∀ j : (Over i)ᵒᵖ, AlgebraicGeometry.IsAffine ((preimageDiagram D i V).op.obj j).unop := fun j => hEaff j.unop
+  have : PreservesColimit (preimageDiagram D i V).op AlgebraicGeometry.Scheme.Γ :=
+    AlgebraicGeometry.preservesColimit_Γ (D := (preimageDiagram D i V).op)
+  have hΓ : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone (preimageCone D c i V).op) :=
+    isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (isLimitPreimageCone D c hc i V).op
   obtain ⟨r, hrU, hxr⟩ := (isAffineOpen_preimage_π_app D c hc i hV).exists_basicOpen_le
     (V := U) ⟨x, hxU⟩ hxV
   obtain ⟨j, s, hs⟩ := exists_ι_app_eq hΓ ((c.π.app i ⁻¹ᵁ V).topIso.inv r)
@@ -350,9 +352,9 @@ private lemma isBasis_preimage_isAffineOpen
     simp only [preimageCone]
     exact appLE_eq_topIso_inv_comp_resLE_appTop _ _ _ _
   refine ⟨_, ⟨j.unop.left, _, (hV.preimage _).basicOpen s, rfl⟩, ?_⟩
-  simp only [Functor.const_obj_obj, Scheme.preimage_basicOpen] at hres ⊢
+  simp only [Functor.const_obj_obj, AlgebraicGeometry.Scheme.preimage_basicOpen] at hres ⊢
   rw [← c.pt.basicOpen_res_eq _ (eqToHom h.symm).op, ← CommRingCat.comp_apply,
-    Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map, ← hres]
+    AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_map, ← hres]
   exact ⟨hxr, hrU⟩
 
 include hc in
@@ -362,12 +364,12 @@ limit is the preimage of a quasi-compact open of some stage.  Mathlib's
 index *objects* to the universe of the schemes; the self-contained argument here, via
 `isBasis_preimage_isAffineOpen`, does not. -/
 private lemma exists_preimage_eq_free
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
     (U : c.pt.Opens) (hU : IsCompact (U : Set c.pt)) :
     ∃ (i : Iᵒᵖ) (V : (D.obj i).Opens), IsCompact (V : Set (D.obj i)) ∧
       c.π.app i ⁻¹ᵁ V = U := by
   classical
-  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   obtain ⟨s, hs, hsf, rfl⟩ := (isBasis_preimage_isAffineOpen D c hc).exists_finite_of_isCompact hU
   have : Finite s := hsf
   choose i V hV hVi using fun x : s => hs x.property
@@ -379,8 +381,8 @@ private lemma exists_preimage_eq_free
   · simp only [TopologicalSpace.Opens.iSup_mk, TopologicalSpace.Opens.carrier_eq_coe,
       TopologicalSpace.Opens.map_coe, TopologicalSpace.Opens.coe_mk]
     exact isCompact_iUnion fun i => ((hV i).preimage _).isCompact
-  · simp [-TopologicalSpace.Opens.iSup_mk, Scheme.Hom.preimage_iSup,
-      ← Scheme.Hom.comp_preimage, c.w, hVi, sSup_eq_iSup']
+  · simp [-TopologicalSpace.Opens.iSup_mk, AlgebraicGeometry.Scheme.Hom.preimage_iSup,
+      ← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w, hVi, sSup_eq_iSup']
 
 include hc in
 /-- The affine-local heart of Tag 081B (2): on an affine open `V` of a stage `i₀`, whose
@@ -388,65 +390,65 @@ preimage in the limit lies inside a fixed open `Ubig` on which `f` restricts to 
 immersion, the restriction of `Y ⟶ Xⱼ` onto the preimage of `V` is a closed immersion for all
 sufficiently late stages `j`. -/
 private lemma exists_isClosedImmersion_morphismRestrict_of_subset
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
     (hcomm : c.π ≫ t = (Functor.const Iᵒᵖ).map s)
-    [LocallyOfFiniteType (f ≫ s)]
-    {Ubig : c.pt.Opens} (hUbig : IsClosedImmersion (f ∣_ Ubig))
-    (i₀ : I) {V : (D.obj (op i₀)).Opens} (hV : IsAffineOpen V)
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ s)]
+    {Ubig : c.pt.Opens} (hUbig : AlgebraicGeometry.IsClosedImmersion (f ∣_ Ubig))
+    (i₀ : I) {V : (D.obj (op i₀)).Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : c.π.app (op i₀) ⁻¹ᵁ V ≤ Ubig) :
     ∃ k₁ : Over (op i₀), ∀ (k : Over (op i₀)) (_ : k ⟶ k₁),
-      IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ V)) := by
-  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+      AlgebraicGeometry.IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ V)) := by
+  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   have hd : IsLimit (preimageCone D c (op i₀) V) := isLimitPreimageCone D c hc (op i₀) V
-  have hEaff : ∀ k, IsAffine ((preimageDiagram D (op i₀) V).obj k) :=
+  have hEaff : ∀ k, AlgebraicGeometry.IsAffine ((preimageDiagram D (op i₀) V).obj k) :=
     isAffine_preimageDiagram_obj D (op i₀) hV
-  have hφ : IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+  have hφ : AlgebraicGeometry.IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     exact (isClosedImmersion_morphismRestrict_restrict_iff f hVU).1
-      (IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) hUbig _)
+      (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) hUbig _)
   have hpre : ∀ k : Over (op i₀),
       c.π.app k.left ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ V) = c.π.app (op i₀) ⁻¹ᵁ V := fun k => by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   have h1 : c.π.app (op i₀) ≫ t.app (op i₀) = s := NatTrans.congr_app hcomm (op i₀)
   have hid : D.map (𝟙 (op i₀)) ⁻¹ᵁ V = V := by simp
   have hle₀ : f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V) ≤
       (f ≫ c.π.app (op i₀)) ⁻¹ᵁ (D.map (𝟙 (op i₀)) ⁻¹ᵁ V) := by
-    rw [Scheme.Hom.comp_preimage, hid]
-  have hχ : LocallyOfFiniteType ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hid]
+  have hχ : AlgebraicGeometry.LocallyOfFiniteType ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) hle₀) := by
     have hfac : ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
         (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) hle₀) ≫
         ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀)) =
         (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)).ι ≫ (f ≫ s) := by
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       simp only [Category.assoc, h1]
-    have hsrc : LocallyOfFiniteType
+    have hsrc : AlgebraicGeometry.LocallyOfFiniteType
         ((f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)).ι ≫ (f ≫ s)) := inferInstance
     rw [← hfac] at hsrc
     have := hsrc
-    exact locallyOfFiniteType_of_comp _ ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀))
-  have hψ : LocallyOfFiniteType (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀))
+  have hψ : AlgebraicGeometry.LocallyOfFiniteType (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl ≫
       (c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V) (c.π.app (op i₀) ⁻¹ᵁ V)
         (le_of_eq (hpre (Over.mk (𝟙 (op i₀)))).symm)) := by
-    rw [Scheme.Hom.resLE_comp_resLE]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
     exact hχ
   obtain ⟨k₁, hk₁⟩ := exists_isClosedImmersion_comp_π_app_of_isAffine
     (preimageDiagram D (op i₀) V) (preimageCone D c (op i₀) V) hd
     (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V) (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl) hφ
     (Over.mk (𝟙 (op i₀))) hψ
   refine ⟨k₁, fun k hk => ?_⟩
-  have hcl : IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+  have hcl : AlgebraicGeometry.IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl ≫
       (c.π.app k.left).resLE (D.map k.hom ⁻¹ᵁ V) (c.π.app (op i₀) ⁻¹ᵁ V)
         (le_of_eq (hpre k).symm)) := hk₁ k hk
-  rw [Scheme.Hom.resLE_comp_resLE] at hcl
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE] at hcl
   have heq : (f ≫ c.π.app k.left) ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ V)
       = f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V) := by
-    rw [Scheme.Hom.comp_preimage, hpre k]
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict,
-    Scheme.Hom.resLE_congr (f ≫ c.π.app k.left) _ rfl heq (@IsClosedImmersion)]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpre k]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+    AlgebraicGeometry.Scheme.Hom.resLE_congr (f ≫ c.π.app k.left) _ rfl heq (@AlgebraicGeometry.IsClosedImmersion)]
   exact hcl
 
 /-! ### The eventual immersion -/
@@ -465,13 +467,13 @@ Mathlib's `AlgebraicGeometry.exists_preimage_eq` applies. -/
 theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
     (hcomm : c.π ≫ t = (Functor.const Iᵒᵖ).map s)
     [∀ i : I, QuasiSeparatedSpace (D.obj (op i))]
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
-    [LocallyOfFiniteType (f ≫ s)] [IsImmersion f] [CompactSpace Y] :
-    ∀ᶠ i in atTop, IsImmersion (f ≫ c.π.app (op i)) := by
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ s)] [AlgebraicGeometry.IsImmersion f] [CompactSpace Y] :
+    ∀ᶠ i in atTop, AlgebraicGeometry.IsImmersion (f ≫ c.π.app (op i)) := by
   classical
-  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   -- cover `Y` by finitely many affine opens of `c.pt`, each inside the coborder of `f`
-  have hcov : ∀ y : Y, ∃ V : c.pt.Opens, IsAffineOpen V ∧ y ∈ f ⁻¹ᵁ V ∧ V ≤ f.coborderRange :=
+  have hcov : ∀ y : Y, ∃ V : c.pt.Opens, AlgebraicGeometry.IsAffineOpen V ∧ y ∈ f ⁻¹ᵁ V ∧ V ≤ f.coborderRange :=
     fun y => exists_isAffineOpen_mem_le (O := f.coborderRange) (subset_coborder ⟨y, rfl⟩)
   choose V hV hyV hVc using hcov
   obtain ⟨σ, hσ⟩ := isCompact_univ.elim_finite_subcover
@@ -487,12 +489,12 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   have hUbigcompact : IsCompact (Ubig : Set c.pt) := by
     rw [hUbigdef, Opens.coe_iSup]
     exact isCompact_iUnion fun y => (hV y.val).isCompact
-  have hUbigcl : IsClosedImmersion (f ∣_ Ubig) :=
+  have hUbigcl : AlgebraicGeometry.IsClosedImmersion (f ∣_ Ubig) :=
     isClosedImmersion_morphismRestrict_of_subset_coborderRange f hUbigrange hUbigc
   -- `Ubig` is the preimage of a quasi-compact open of some stage
   obtain ⟨j₀, U₀, hU₀compact, hU₀eq⟩ := exists_preimage_eq_free D c hc Ubig hUbigcompact
   -- cover `U₀` by finitely many affine opens
-  have hcov₀ : ∀ x : (U₀ : Set (D.obj j₀)), ∃ W : (D.obj j₀).Opens, IsAffineOpen W ∧
+  have hcov₀ : ∀ x : (U₀ : Set (D.obj j₀)), ∃ W : (D.obj j₀).Opens, AlgebraicGeometry.IsAffineOpen W ∧
       (x : D.obj j₀) ∈ W ∧ W ≤ U₀ :=
     fun x => exists_isAffineOpen_mem_le (O := U₀) x.property
   choose W hW hxW hWU₀ using hcov₀
@@ -502,7 +504,7 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   -- the per-chart late indices, at the index `i₀ := j₀.unop` of `I`
   set i₀ : I := j₀.unop with hi₀def
   have hchart : ∀ x : (U₀ : Set (D.obj j₀)), ∃ k₁ : Over (op i₀), ∀ (k : Over (op i₀)) (_ : k ⟶ k₁),
-      IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ W x)) := by
+      AlgebraicGeometry.IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ W x)) := by
     intro x
     have hVU : c.π.app (op i₀) ⁻¹ᵁ W x ≤ Ubig := by
       have : c.π.app (op i₀) ⁻¹ᵁ W x = c.π.app j₀ ⁻¹ᵁ W x := rfl
@@ -527,8 +529,8 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   have hUicovertop : (⨆ x : {x // x ∈ σ₀}, Ui.ι ⁻¹ᵁ (D.map (homOfLE hi₀i).op ⁻¹ᵁ (W x.val))) = ⊤ :=
     iSup_preimage_ι_eq_top _ hUicover
   -- the restriction to the preimage of `U₀` at stage `i` is a closed immersion, by gluing
-  have hUicl : IsClosedImmersion ((f ≫ c.π.app (op i)) ∣_ Ui) := by
-    refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsClosedImmersion) _ hUicovertop
+  have hUicl : AlgebraicGeometry.IsClosedImmersion ((f ≫ c.π.app (op i)) ∣_ Ui) := by
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.IsClosedImmersion) _ hUicovertop
       fun x => ?_
     have hle : (k₁ x.val).left.unop ≤ i :=
       (hi₁ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ x.property))).trans hi
@@ -541,11 +543,11 @@ theorem eventually_isImmersion_comp_π_app_of_quasiSeparatedSpace
   -- the range of `f ≫ c.π.app (op i)` lies inside `Ui`
   have hcomprange : Set.range (f ≫ c.π.app (op i)) ⊆ (Ui : Set (D.obj (op i))) := by
     have hpreq : c.π.app (op i) ⁻¹ᵁ Ui = Ubig := by
-      rw [hUidef, ← Scheme.Hom.comp_preimage, c.w (homOfLE hi₀i).op]
+      rw [hUidef, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w (homOfLE hi₀i).op]
       exact hU₀eq
     rintro _ ⟨y, rfl⟩
     change y ∈ (f ≫ c.π.app (op i)) ⁻¹ᵁ Ui
-    rw [Scheme.Hom.comp_preimage, hpreq]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpreq]
     exact hUbigrange ⟨y, rfl⟩
   exact isImmersion_of_isClosedImmersion_morphismRestrict (f ≫ c.π.app (op i)) hcomprange hUicl
 
@@ -554,3 +556,4 @@ end EventualLimit
 end AlgebraicGeometry
 
 end
+end Stacks

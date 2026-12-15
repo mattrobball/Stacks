@@ -27,9 +27,10 @@ structural morphism of the extension.
   above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -49,3 +50,4 @@ lemma relocalizeToElements_comp_elementsMap :
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

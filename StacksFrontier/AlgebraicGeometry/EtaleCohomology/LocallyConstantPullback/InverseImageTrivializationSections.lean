@@ -67,15 +67,15 @@ variable {J K} {u : C ⥤ D} {v : D ⥤ C} [u.IsContinuous J K] [v.IsContinuous 
 restriction along the counit of `u ⊣ v`. -/
 public lemma sheafPushforwardAdjunction_unit_app_hom_app (adj : u ⊣ v) (F : Sheaf K A)
     (Z : Dᵒᵖ) :
-    ((adj.sheafPushforwardAdjunction (J := J) (K := K) A).unit.app F).hom.app Z =
+    (((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := adj) (J := J) (K := K) A)).unit.app F).hom.app Z =
       F.obj.map (adj.counit.app Z.unop).op := by
   have h := Adjunction.map_restrictFullyFaithful_unit_app
-    (Functor.whiskeringLeftAdjunctionOfAdjunction A adj)
+    (CategoryTheory.Functor.whiskeringLeftAdjunctionOfAdjunction A adj)
     (fullyFaithfulSheafToPresheaf K A) (fullyFaithfulSheafToPresheaf J A)
     (u.sheafPushforwardContinuousCompSheafToPresheafIso A J K).symm
     (v.sheafPushforwardContinuousCompSheafToPresheafIso A K J).symm F
   have h2 := congrArg (fun φ => φ.app Z) h
-  simp only [Functor.whiskeringLeftAdjunctionOfAdjunction] at h2
+  simp only [CategoryTheory.Functor.whiskeringLeftAdjunctionOfAdjunction] at h2
   simp at h2
   exact h2.trans ((congrArg _ (Category.id_comp _)).trans (Category.comp_id _))
 
@@ -186,11 +186,11 @@ public theorem overPullbackSheafPullbackIso_inv_app_top (X : C) (F : Sheaf J A) 
     rw [hdec, t1, t2]
     exact (Category.id_comp _).trans (Category.comp_id _)
   let P := Over.post (X := X) G
-  let adj2 := ((Over.forgetAdjStar X).sheafPushforwardAdjunction (J := J.over X) (K := J) A).comp
+  let adj2 := ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.forgetAdjStar X)) (J := J.over X) (K := J) A)).comp
       (P.sheafAdjunctionContinuous A (J.over X) (K.over (G.obj X)))
   let adj1 := ((G.sheafAdjunctionContinuous A J K).comp
-        ((Over.forgetAdjStar (G.obj X)).sheafPushforwardAdjunction
-          (J := K.over (G.obj X)) (K := K) A)).ofNatIsoRight ε
+        ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.forgetAdjStar (G.obj X)))
+          (J := K.over (G.obj X)) (K := K) A))).ofNatIsoRight ε
   have h := Adjunction.unit_leftAdjointUniq_hom_app adj2 adj1 F
   have hκ : (overPullbackSheafPullbackIso J K A G X).inv.app F =
       (adj2.leftAdjointUniq adj1).hom.app F := rfl

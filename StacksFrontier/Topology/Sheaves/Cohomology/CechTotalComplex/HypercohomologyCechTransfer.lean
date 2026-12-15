@@ -52,7 +52,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (abSections)
 open Stacks.Cohomology.CechOne (push push_cechD cechD_push push_refinementMap)
-open CechCochains (Cochain cechD refinementMap)
+open _root_.Stacks.CechCochains (Cochain cechD refinementMap)
 
 universe u
 

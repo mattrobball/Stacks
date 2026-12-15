@@ -33,6 +33,7 @@ registers the isomorphism for Stacks 0D2U.
 * [Stacks Project, Tag 072Z](https://stacks.math.columbia.edu/tag/072Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardGlobalSectionsAb
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,7 +41,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -48,14 +49,15 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The Leray collapse along an affine morphism is natural** in the quasi-coherent module. -/
 theorem cohomologyCollapseIsoOfIsAffineHom_hom_naturality (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) {F F' : Modules.{u, u} B S hS X.obj X.property} (e : F ⟶ F')
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     ((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
@@ -90,7 +92,7 @@ private theorem comp_four_eq {C : Type*} [Category C] {P₀ P₁ P₂ P₃ P₄ 
 /-- **Stacks 0D2U is natural** in the quasi-coherent module. -/
 theorem cohomologyIsoOfIsAffineHom_hom_naturality (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) {F F' : Modules.{u, u} B S hS X.obj X.property} (e : F ⟶ F')
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
     (forget₂ _ AddCommGrpCat.{u + 1}).map (((globalSectionsFunctor.{u + 1, u, u, u}
@@ -108,12 +110,12 @@ theorem cohomologyIsoOfIsAffineHom_hom_naturality (f : X ⟶ Y)
   have h4 := congrArg (forget₂ _ AddCommGrpCat.{u + 1}).map
     (cohomologyCollapseIsoOfIsAffineHom_hom_naturality B S hS f hf e hF hF' i)
   simp only [Functor.map_comp] at h4
-  have h1 := ((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+  have h1 := ((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)))
       (forget₂ _ AddCommGrpCat.{u + 1}) i).inv.naturality e)
-  have h2 := ((Functor.rightDerivedIsoOfNatIso
+  have h2 := ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (globalSectionsModulePushforwardIso B S hS f).symm i).hom.naturality e)
-  have h3 := ((Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙
+  have h3 := ((CategoryTheory.Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙
       globalSectionsFunctor.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
       (forget₂ _ AddCommGrpCat.{u + 1}) i).hom.naturality e)
@@ -129,3 +131,4 @@ add_to_stacks 0D2U AlgebraicGeometry.Space.cohomologyIsoOfIsAffineHom
 end
 
 end
+end Stacks

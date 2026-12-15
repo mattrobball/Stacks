@@ -34,20 +34,22 @@ quasi-separated.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback _root_.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 
 variable {X A B C X₁ A₁ B₁ C₁ : Type*}
   [Category X] [Category A] [Category B] [Category C]
   [Category X₁] [Category A₁] [Category B₁] [Category C₁]
-  {F : A ⥤ B} {G : C ⥤ B} (S : CatCommSqOver F G X)
-  {F₁ : A₁ ⥤ B₁} {G₁ : C₁ ⥤ B₁} (S₁ : CatCommSqOver F₁ G₁ X₁)
+  {F : A ⥤ B} {G : C ⥤ B} (S : CategoricalPullback.CatCommSqOver F G X)
+  {F₁ : A₁ ⥤ B₁} {G₁ : C₁ ⥤ B₁} (S₁ : CategoricalPullback.CatCommSqOver F₁ G₁ X₁)
   (ΦX : X ⥤ X₁) (ΦA : A ⥤ A₁) (ΦB : B ⥤ B₁) (ΦC : C ⥤ C₁)
   (θfst : S.fst ⋙ ΦA ≅ ΦX ⋙ S₁.fst) (θsnd : S.snd ⋙ ΦC ≅ ΦX ⋙ S₁.snd)
   (θF : F ⋙ ΦB ≅ ΦA ⋙ F₁) (θG : G ⋙ ΦB ≅ ΦC ⋙ G₁)
@@ -62,12 +64,12 @@ theorem isEquivalence_of_cube_of_isEquivalence
         G₁.map (θsnd.hom.app x) =
       θF.hom.app (S.fst.obj x) ≫ F₁.map (θfst.hom.app x) ≫ S₁.iso.hom.app (ΦX.obj x))
     [ΦX.IsEquivalence] [ΦA.IsEquivalence] [ΦC.IsEquivalence] [ΦB.Full] [ΦB.Faithful]
-    (hS₁ : ((toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence) :
-    ((toFunctorToCategoricalPullback F G X).obj S).IsEquivalence := by
+    (hS₁ : ((CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence) :
+    ((CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F G X).obj S).IsEquivalence := by
   have := hS₁
   have : (CategoricalPullback.map F G ΦA ΦC ΦB F₁ G₁ θG.symm θF).IsEquivalence :=
     induced_isEquivalence_of_isEquivalence _ _ _ _ _
-  have : ((toFunctorToCategoricalPullback F G X).obj S ⋙
+  have : ((CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F G X).obj S ⋙
       CategoricalPullback.map F G ΦA ΦC ΦB F₁ G₁ θG.symm θF).IsEquivalence :=
     Functor.isEquivalence_of_iso (comparisonCubeIso S S₁ ΦX ΦA ΦB ΦC θfst θsnd θF θG h).symm
   exact Functor.isEquivalence_of_comp_right _
@@ -76,12 +78,13 @@ theorem isEquivalence_of_cube_of_isEquivalence
 end CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
 
@@ -100,7 +103,7 @@ theorem isEquivalence_colimVectSquare_of_frobeniusColimitVectorBundlesComparison
   have := isEquivalence_frobeniusColimitVectComparison X' p hX'
   have := isEquivalence_frobeniusColimitVectComparison Z p hZ
   have := isEquivalence_frobeniusColimitVectComparison E p hE
-  exact CategoricalPullback.CatCommSqOver.isEquivalence_of_cube_of_isEquivalence
+  exact CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.isEquivalence_of_cube_of_isEquivalence
     (colimVectSquareCatCommSqOver p b z q e hX hX' hZ hE hw)
     (frobeniusColimitVectorBundlesCatCommSqOver p b z q e hX hX' hZ hE hw)
     (frobeniusColimitVectComparison X p hX) (frobeniusColimitVectComparison Z p hZ)
@@ -144,9 +147,9 @@ theorem isEquivalence_twoGeneratorColimVectComparison :
         (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
         (twoGenerator_isPullback A f₁ f₂).w)).IsEquivalence := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  have : CompactSpace (Proj (modificationGrading A f₁ f₂)) :=
+  have : CompactSpace (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)) :=
     compactSpace_proj_modificationGrading A f₁ f₂
-  have : CompactSpace (Proj (exceptionalGrading A f₁ f₂)) :=
+  have : CompactSpace (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)) :=
     Stacks.ProjAmple.compactSpace_proj_polyGrading (centerRing A f₁ f₂) 1
   exact isEquivalence_colimVectSquare_of_frobeniusColimitVectorBundlesComparison p _ _ _ _ _ _ _ _
     (twoGenerator_isPullback A f₁ f₂).w
@@ -155,3 +158,4 @@ theorem isEquivalence_twoGeneratorColimVectComparison :
 end AlgebraicGeometry
 
 end
+end Stacks

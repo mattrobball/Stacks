@@ -43,7 +43,7 @@ changes nothing, since every cohomological dimension is at least `-1`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

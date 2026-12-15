@@ -68,15 +68,17 @@ instance `AlgebraicGeometry.moduleShriekConstant` was elaborated with.
 * [Stacks Project, Tag 0937](https://stacks.math.columbia.edu/tag/0937)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u r w
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C]
 
@@ -153,6 +155,7 @@ public theorem exists_epi_sigma_of_coyonedaSections
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Presheaves of `Λ`-modules on the small étale site of `X` admit sheafification, at the
 coefficient universe `max (u + 1) r` at which the extensions by zero of constant module sheaves
@@ -199,7 +202,7 @@ public theorem exists_epi_sigma_moduleShriekConstant_qcqs (B : BigEtaleSite.{u})
     ∃ (A : Type max (u + 1) r) (U : A → SmallEtale B X.obj X.property),
       (∀ a, IsQCQSEtaleObject B X (U a)) ∧
         ∃ p : (∐ fun a => moduleShriekConstant.{u, r, r} B X Λ (U a)) ⟶ F, Epi p :=
-  Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r}
+  CategoryTheory.Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r}
     (SmallEtale.quasiCompactObjectsSituation B X)
     (SmallEtale.hasEnoughObjects_quasiCompactObjectsSituation B X) Λ
     (fun U => moduleShriekConstant.{u, r, r} B X Λ U)
@@ -208,3 +211,4 @@ public theorem exists_epi_sigma_moduleShriekConstant_qcqs (B : BigEtaleSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

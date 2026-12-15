@@ -70,40 +70,40 @@ proved first and then paired here with the refutation. -/
 separability fails in general (a model over F_2(t)[[pi]] with a component P^1_kappa, \
 kappa = k(sqrt t))."]
 theorem smooth_and_not_forall_isSeparable_of_genus_equality
-    (x : S.specialFiber) (hx : IsRationalPoint S.specialFiberToSpec x)
+    (x : S.specialFiber) (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (heq : (S.associatedNumericalType n e).topologicalGenus +
-        (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1)) :
+        (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1)) :
     ((∃! Z : irreducibleComponents S.specialFiber, x ∈ Z.val) ∧
     (∀ Z : irreducibleComponents S.specialFiber, x ∈ Z.val →
       Smooth (S.specialFiberComponentToSpec Z) ∧
         Stacks.HProjective.IsHProjective (S.specialFiberComponentToSpec Z) ∧
-        GeometricallyIrreducible (S.specialFiberComponentToSpec Z) ∧
-        IsCurve S.k (S.specialFiberComponentToSpec Z)) ∧
+        AlgebraicGeometry.GeometricallyIrreducible (S.specialFiberComponentToSpec Z) ∧
+        AlgebraicGeometry.IsCurve S.k (S.specialFiberComponentToSpec Z)) ∧
     (∀ Z : irreducibleComponents S.specialFiber, x ∉ Z.val →
       letI : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
         (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField
       letI : Algebra S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
         ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop).hom.toAlgebra
       FiniteDimensional S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) ∧
-        (genus (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ ≠ 0 →
+        (AlgebraicGeometry.genus (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ ≠ 0 →
           Algebra.IsSeparable S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)) ∧
         (∃ c : (S.specialFiberComponentIdeal Z).subscheme,
-          IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c) ∧
+          AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c) ∧
         Smooth (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ)) ∧
     ¬ ∀ (S' : RegularProperModelSituation.{0}) (x' : S'.specialFiber)
-      (_hx' : IsRationalPoint S'.specialFiberToSpec x')
+      (_hx' : AlgebraicGeometry.IsRationalPoint S'.specialFiberToSpec x')
       (_hsm' : InfinitesimalLifting.SmoothAt S'.specialFiberToSpec x')
       (n' : ℕ) (e' : Fin n' ≃ irreducibleComponents S'.specialFiber)
       (_heq' : (S'.associatedNumericalType n' e').topologicalGenus +
-          (geometricGenus S'.k S'.specialFiberToSpec : ℤ) =
-        Module.finrank S'.k (cohomologyOverField S'.k
-          (S'.specialFiber.reductionι ≫ S'.specialFiberToSpec)
-          (SheafOfModules.unit S'.specialFiber.reduction.ringCatSheaf) 1))
+          (AlgebraicGeometry.geometricGenus S'.k S'.specialFiberToSpec : ℤ) =
+        Module.finrank S'.k (AlgebraicGeometry.cohomologyOverField S'.k
+          ((AlgebraicGeometry.Scheme.reductionι S'.specialFiber) ≫ S'.specialFiberToSpec)
+          (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S'.specialFiber).ringCatSheaf) 1))
       (Z : irreducibleComponents S'.specialFiber), x' ∉ Z.val →
         letI : Field Γ((S'.specialFiberComponentIdeal Z).subscheme, ⊤) :=
           (S'.isField_and_finite_globalSections_specialFiberComponent Z).1.toField

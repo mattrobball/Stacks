@@ -51,20 +51,22 @@ law `transport_comp`. This keeps the argument inside the product in `Over S` use
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ZariskiRefinement
 
 
 section
 universe v
-variable {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 private def transport (D : DescentData f) {T : Over S} (i j : I)
     (x : T ⟶ (Over.map (f i)).obj (D.obj i)) (y : T ⟶ Over.mk (f j)) :=
   prod.lift x y ≫ (D.gluing i j).hom.left ≫ prod.snd
@@ -79,7 +81,7 @@ private lemma transport_comp (D : DescentData f) {T : Over S} (i j k : I)
     transport D j k (transport D i j x y) z = transport D i k x z := by
   have h := congrArg (fun m ↦ prod.lift (prod.lift x y) z ≫ m ≫ prod.snd)
     (D.cocycle i j k)
-  simpa [transport, prodMapLastTwo, prodMapFirstThird, prod.comp_lift, prod.comp_lift_assoc,
+  simpa [transport, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, prod.comp_lift, prod.comp_lift_assoc,
     ← prod.lift_fst_comp_snd_comp, Category.assoc] using h
 @[reassoc]
 private lemma transport_naturality (D : DescentData f) {T T' : Over S} (a : T' ⟶ T)
@@ -106,7 +108,7 @@ private lemma transport_inverse (D : DescentData f) {T : Over S} (i j : I)
     transport D j i (transport D i j x y) (x ≫ structureMap (f i) (D.obj i)) = x := by
   rw [transport_comp, transport_self]
 
-private lemma identity_gluing {S : Scheme.{u}}
+private lemma identity_gluing {S : AlgebraicGeometry.Scheme.{u}}
     (D : DescentData (S := S) (X := fun _ : PUnit.{v+1} ↦ S) (fun _ ↦ 𝟙 S)) :
     (D.gluing PUnit.unit PUnit.unit).hom.left = (prod.braiding _ _).hom := by
   apply prod.hom_ext
@@ -117,7 +119,7 @@ private lemma identity_gluing {S : Scheme.{u}}
       (prod.snd : _ ⨯ Over.mk (𝟙 S) ⟶ _) from Over.mkIdTerminal.hom_ext _ _] at h
     simpa [transport] using h
 
-private def identityDescentFunctor (S : Scheme.{u}) :
+private def identityDescentFunctor (S : AlgebraicGeometry.Scheme.{u}) :
     Over S ⥤ DescentData (S := S) (X := fun _ : PUnit.{v+1} ↦ S) (fun _ ↦ 𝟙 S) :=
 { obj := fun U ↦
     { obj := fun _ ↦ U
@@ -127,12 +129,12 @@ private def identityDescentFunctor (S : Scheme.{u}) :
         intros
         apply prod.hom_ext
         · apply prod.hom_ext <;> apply Over.mkIdTerminal.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird] }
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird] }
   map := fun g ↦ { hom := fun _ ↦ g, comm := by intros; simp }
   map_id _ := DescentData.hom_ext fun _ ↦ rfl
   map_comp _ _ := DescentData.hom_ext fun _ ↦ rfl }
 
-private def identityDescentEquivalence (S : Scheme.{u}) :
+private def identityDescentEquivalence (S : AlgebraicGeometry.Scheme.{u}) :
     Over S ≌ DescentData (S := S) (X := fun _ : PUnit.{v+1} ↦ S) (fun _ ↦ 𝟙 S) where
   functor := identityDescentFunctor S
   inverse := DescentData.evaluation PUnit.unit
@@ -170,7 +172,7 @@ private def identityDescentEquivalence (S : Scheme.{u}) :
 end
 
 section
-variable {I : Type u} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {I : Type u} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 private lemma base_hom_ext (i : I) [Mono (f i)] {T : Over S}
     (a b : T ⟶ Over.mk (f i)) : a = b := by
@@ -260,19 +262,19 @@ private def overGlueData (D : DescentData f) [∀ i, Mono (f i)] :
   t' := overlapRotation D
   t_fac := overlapRotation_snd D
   cocycle i j k := overlapRotation_cocycle D i j k
-private def schemeGlueData (D : DescentData f) [hopen : ∀ i, IsOpenImmersion (f i)] :
-    Scheme.GlueData.{u} where
+private def schemeGlueData (D : DescentData f) [hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] :
+    AlgebraicGeometry.Scheme.GlueData.{u} where
   toGlueData := (overGlueData D).mapGlueData (Over.forget S)
   f_open i j := by
-    change IsOpenImmersion (prod.fst : overlap D i j ⟶ _).left
+    change AlgebraicGeometry.IsOpenImmersion (prod.fst : overlap D i j ⟶ _).left
     rw [← Over.prodLeftIsoPullback_hom_fst]
-    change IsOpenImmersion (_ ≫ pullback.fst ((D.obj i).hom ≫ f i) (f j))
-    have : IsOpenImmersion (f j) := hopen j
-    have : IsOpenImmersion
+    change AlgebraicGeometry.IsOpenImmersion (_ ≫ pullback.fst ((D.obj i).hom ≫ f i) (f j))
+    have : AlgebraicGeometry.IsOpenImmersion (f j) := hopen j
+    have : AlgebraicGeometry.IsOpenImmersion
         (Over.prodLeftIsoPullback ((Over.map (f i)).obj (D.obj i)) (Over.mk (f j))).hom :=
-      IsOpenImmersion.of_isIso _
-    exact IsOpenImmersion.comp _ (pullback.fst ((D.obj i).hom ≫ f i) (f j))
-private def gluedToBase (D : DescentData f) [∀ i, IsOpenImmersion (f i)] :
+      AlgebraicGeometry.IsOpenImmersion.of_isIso _
+    exact AlgebraicGeometry.IsOpenImmersion.comp _ (pullback.fst ((D.obj i).hom ≫ f i) (f j))
+private def gluedToBase (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] :
     (schemeGlueData D).glued ⟶ S :=
   Multicoequalizer.desc (schemeGlueData D).diagram S
     (fun i ↦ (D.obj i).hom ≫ f i) (fun p ↦ by
@@ -283,58 +285,58 @@ private def gluedToBase (D : DescentData f) [∀ i, IsOpenImmersion (f i)] :
       exact (Over.w _).trans (Over.w _).symm)
 /-- The chart at `i` of the scheme glued from a descent datum, with its source named in the
 index type of the family rather than in that of the glue data. -/
-private def chartι (D : DescentData f) [∀ i, IsOpenImmersion (f i)] (i : I) :
+private def chartι (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] (i : I) :
     ((Over.map (f i)).obj (D.obj i)).left ⟶ (schemeGlueData D).glued :=
   (schemeGlueData D).ι i
 
-private lemma chartι_eq (D : DescentData f) [∀ i, IsOpenImmersion (f i)] (i : I) :
+private lemma chartι_eq (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] (i : I) :
     chartι D i = (schemeGlueData D).ι i := rfl
 
 private lemma chartι_jointly_surjective (D : DescentData f)
-    [∀ i, IsOpenImmersion (f i)] (x : (schemeGlueData D).glued) :
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] (x : (schemeGlueData D).glued) :
     ∃ (i : I) (y : ((Over.map (f i)).obj (D.obj i)).left), chartι D i y = x :=
   (schemeGlueData D).ι_jointly_surjective x
 
 @[reassoc]
-private lemma chart_gluedToBase (D : DescentData f) [∀ i, IsOpenImmersion (f i)]
+private lemma chart_gluedToBase (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)]
     (i : I) :
     chartι D i ≫ gluedToBase D = (D.obj i).hom ≫ f i := by
-  dsimp only [chartι, gluedToBase, Scheme.GlueData.ι, CategoryTheory.GlueData.ι]
+  dsimp only [chartι, gluedToBase, AlgebraicGeometry.Scheme.GlueData.ι, CategoryTheory.GlueData.ι]
   exact Multicoequalizer.π_desc (schemeGlueData D).diagram S
     (fun i ↦ (D.obj i).hom ≫ f i) _ i
 
 /-- The glue condition of the glue data of a descent datum, with its indices named in the
 index type of the family. -/
-private lemma chartι_transition (D : DescentData f) [∀ i, IsOpenImmersion (f i)] (i j : I) :
+private lemma chartι_transition (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] (i j : I) :
     (transition D j i).left ≫ (prod.fst : overlap D i j ⟶ _).left ≫ chartι D i =
       (prod.fst : overlap D j i ⟶ _).left ≫ chartι D j :=
   (schemeGlueData D).glue_condition j i
 
-private lemma chart_isPullback (D : DescentData f) [hopen : ∀ i, IsOpenImmersion (f i)]
+private lemma chart_isPullback (D : DescentData f) [hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i)]
     (i : I) :
     IsPullback (D.obj i).hom (chartι D i) (f i) (gluedToBase D) := by
-  have : IsOpenImmersion (f i) := hopen i
-  have : IsOpenImmersion (chartι D i) :=
-    Scheme.GlueData.ι_isOpenImmersion (schemeGlueData D) i
-  apply IsOpenImmersion.isPullback _ _ _ _ (chart_gluedToBase D i)
+  have : AlgebraicGeometry.IsOpenImmersion (f i) := hopen i
+  have : AlgebraicGeometry.IsOpenImmersion (chartι D i) :=
+    AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (schemeGlueData D) i
+  apply AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (chart_gluedToBase D i)
   ext y
   constructor
   · rintro ⟨ui, hui⟩
     obtain ⟨j, xj, rfl⟩ := chartι_jointly_surjective D y
     have hx : ((D.obj j).hom ≫ f j) xj = (f i) ui := by
-      rw [← chart_gluedToBase D j, Scheme.Hom.comp_apply]
+      rw [← chart_gluedToBase D j, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hui.symm
-    obtain ⟨z, hz, _⟩ := Scheme.Pullback.exists_preimage_pullback xj ui hx
+    obtain ⟨z, hz, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback xj ui hx
     let e := Over.prodLeftIsoPullback ((Over.map (f j)).obj (D.obj j)) (Over.mk (f i))
     let w := e.inv z
     have hw : (prod.fst : overlap D j i ⟶ _).left w = xj := by
-      rw [← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
       change (e.inv ≫ (prod.fst : overlap D j i ⟶ _).left) z = xj
       rw [← Over.prodLeftIsoPullback_hom_fst, Iso.inv_hom_id_assoc]
       exact hz
     refine ⟨(prod.fst : overlap D i j ⟶ _).left ((transition D j i).left w), ?_⟩
     have hc := congrArg (fun m : (overlap D j i).left ⟶ _ ↦ m w) (chartι_transition D i j)
-    simp only [Scheme.Hom.comp_apply] at hc
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hc
     rw [hc, hw]
   · rintro ⟨x, rfl⟩
     exact ⟨(D.obj i).hom x,
@@ -342,31 +344,31 @@ private lemma chart_isPullback (D : DescentData f) [hopen : ∀ i, IsOpenImmersi
 
 end
 
-private lemma zariskiCover_data {S : Scheme.{u}} {I : Type*}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hZar : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage S) :
-    (∀ x : S, ∃ i, x ∈ Set.range (f i).base) ∧ ∀ i, IsOpenImmersion (f i) :=
-  (Scheme.ofArrows_mem_precoverage_iff @IsOpenImmersion).mp hZar
+private lemma zariskiCover_data {S : AlgebraicGeometry.Scheme.{u}} {I : Type*}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hZar : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S) :
+    (∀ x : S, ∃ i, x ∈ Set.range (f i).base) ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (f i) :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.IsOpenImmersion).mp hZar
 
-private lemma refinement_maps_are_open_immersions {S : Scheme.{u}}
-    (U V : PreZeroHypercover.{u} S) (α : U.HomOver V (𝟙 S))
+private lemma refinement_maps_are_open_immersions {S : AlgebraicGeometry.Scheme.{u}}
+    (U V : PreZeroHypercover.{u} S) (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (hZar : ∀ j : V.I₀,
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.zariskiPrecoverage (V.X j)) :
-    ∀ i : U.I₀, IsOpenImmersion (α.h₀ i) := by
+          AlgebraicGeometry.Scheme.zariskiPrecoverage (V.X j)) :
+    ∀ i : U.I₀, AlgebraicGeometry.IsOpenImmersion (α.h₀ i) := by
   intro i
   simpa using (zariskiCover_data _ (hZar (α.s₀ i))).2 ⟨i, rfl⟩
 
-private abbrev fibreFamily {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S)) (j : V.I₀) : PreZeroHypercover.{u} (V.X j) where
+private abbrev fibreFamily {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (j : V.I₀) : PreZeroHypercover.{u} (V.X j) where
   I₀ := {i : U.I₀ // α.s₀ i = j}
   X i := U.X i
   f i := α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)
 
-private abbrev fibreMorphism {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S)) (j : V.I₀) : MorphismOfSchemeFamilies.{u} where
+private abbrev fibreMorphism {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (j : V.I₀) : MorphismOfSchemeFamilies.{u} where
   sourceBase := V.X j
   targetBase := S
   sourceFamily := fibreFamily U V α j
@@ -382,8 +384,8 @@ private abbrev fibreMorphism {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
         subst j
         simpa using (α.w₀ i).symm }
 
-private abbrev fibreComponentIso {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S)) (D : DescentData U.f) (j : V.I₀)
+private abbrev fibreComponentIso {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (D : DescentData U.f) (j : V.I₀)
     (i : {i : U.I₀ // α.s₀ i = j}) :
     (MorphismOfSchemeFamilies.pulledBackDatum (fibreMorphism U V α j) D).obj i ≅
       D.obj i.val :=
@@ -392,7 +394,7 @@ private abbrev fibreComponentIso {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S
 
 
 section
-variable {S : Scheme.{u}} {I : Type*} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type*} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 @[reassoc]
 private lemma comp_pullbackLift {C : Type*} [Category C] {T W A B Z : C}
@@ -455,10 +457,10 @@ private lemma pullback_transport_left (F : MorphismOfSchemeFamilies.{u})
 end
 
 section
-variable {I : Type u} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {I : Type u} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 @[reassoc]
-private lemma transport_chart (D : DescentData f) [∀ i, IsOpenImmersion (f i)]
+private lemma transport_chart (D : DescentData f) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)]
     {T : Over S} (i j : I)
     (x : T ⟶ (Over.map (f i)).obj (D.obj i)) (y : T ⟶ Over.mk (f j)) :
     (transport D i j x y).left ≫ chartι D j = x.left ≫ chartι D i := by
@@ -473,7 +475,7 @@ private lemma transport_chart (D : DescentData f) [∀ i, IsOpenImmersion (f i)]
     (prod.lift x y ≫ prod.fst).left ≫ chartι D i at h
   simpa only [transition, prod.lift_fst, transport_naturality, prod.lift_snd] using h
 
-private lemma pullbackId_hom_left {X : Scheme.{u}} (Z : Over X) :
+private lemma pullbackId_hom_left {X : AlgebraicGeometry.Scheme.{u}} (Z : Over X) :
     (Over.pullbackId.app Z).hom.left = pullback.fst Z.hom (𝟙 X) := by
   change ((conjugateEquiv (Over.mapPullbackAdj (𝟙 X)) Adjunction.id
     (Over.mapId X).inv).app Z).left = _
@@ -481,8 +483,8 @@ private lemma pullbackId_hom_left {X : Scheme.{u}} (Z : Over X) :
   simp [Over.mapId]
 
 @[reassoc]
-private lemma fibreComponentIso_hom_left {S : Scheme.{u}}
-    (U V : PreZeroHypercover.{u} S) (α : U.HomOver V (𝟙 S))
+private lemma fibreComponentIso_hom_left {S : AlgebraicGeometry.Scheme.{u}}
+    (U V : PreZeroHypercover.{u} S) (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (D : DescentData U.f) (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     (fibreComponentIso U V α D j i).hom.left =
       (MorphismOfSchemeFamilies.pulledBackDatumObjIso
@@ -493,7 +495,7 @@ private lemma fibreComponentIso_hom_left {S : Scheme.{u}}
 end
 
 section
-variable {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S) (α : U.HomOver V (𝟙 S))
+variable {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S) (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
 
 private abbrev fibreBaseMap (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     Over.mk (U.f i.val) ⟶ Over.mk (V.f j) :=
@@ -506,34 +508,34 @@ private abbrev fibreDatum (D : DescentData U.f) (j : V.I₀) :=
   MorphismOfSchemeFamilies.pulledBackDatum (fibreMorphism U V α j) D
 
 private def gluedFibre (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i)) (j : V.I₀) : Over (V.X j) :=
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i)) (j : V.I₀) : Over (V.X j) :=
   Over.mk (@gluedToBase _ _ _ _ (fibreDatum U V α D j) (H j))
 
 /-- The chart of the glued fibre over `V_j` indexed by `i`, with its target named as the
 glued fibre itself rather than as the glued scheme of the fibre's glue data. -/
 private def glueι (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     ((Over.map ((fibreFamily U V α j).f i)).obj ((fibreDatum U V α D j).obj i)).left ⟶
       (gluedFibre U V α D H j).left :=
   @chartι _ _ _ _ (fibreDatum U V α D j) (H j) i
 
 private lemma glueι_comp_hom (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     glueι U V α D H j i ≫ (gluedFibre U V α D H j).hom =
       ((fibreDatum U V α D j).obj i).hom ≫ (fibreFamily U V α j).f i :=
   @chart_gluedToBase _ _ _ _ (fibreDatum U V α D j) (H j) i
 
 private lemma glueι_isPullback (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     IsPullback ((fibreDatum U V α D j).obj i).hom (glueι U V α D H j i)
       ((fibreFamily U V α j).f i) (gluedFibre U V α D H j).hom :=
   @chart_isPullback _ _ _ _ (fibreDatum U V α D j) (H j) i
 
 private lemma glueι_jointly_surjective (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (x : (gluedFibre U V α D H j).left) :
     ∃ (i : {i : U.I₀ // α.s₀ i = j})
       (y : ((Over.map ((fibreFamily U V α j).f i)).obj ((fibreDatum U V α D j).obj i)).left),
@@ -541,7 +543,7 @@ private lemma glueι_jointly_surjective (D : DescentData U.f)
   @chartι_jointly_surjective _ _ _ _ (fibreDatum U V α D j) (H j) x
 
 private lemma transport_glueι (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) {T : Over (V.X j)} (i i' : {i : U.I₀ // α.s₀ i = j})
     (x : T ⟶ (Over.map ((fibreFamily U V α j).f i)).obj ((fibreDatum U V α D j).obj i))
     (y : T ⟶ Over.mk ((fibreFamily U V α j).f i')) :
@@ -552,13 +554,13 @@ private lemma transport_glueι (D : DescentData U.f)
 /-- The underlying map of a fibre chart, as the chart of the glued fibre precomposed with
 the comparison of the pulled-back component with the component of the original datum. -/
 private def fibreChartLeft (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     ((Over.map (U.f i.val)).obj (D.obj i.val)).left ⟶ (gluedFibre U V α D H j).left :=
   (fibreComponentIso U V α D j i).inv.left ≫ glueι U V α D H j i
 
 private lemma fibreChartLeft_comp_hom (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     fibreChartLeft U V α D H j i ≫ (gluedFibre U V α D H j).hom =
       (D.obj i.val).hom ≫ (fibreFamily U V α j).f i := by
@@ -566,7 +568,7 @@ private lemma fibreChartLeft_comp_hom (D : DescentData U.f)
   exact Over.w_assoc (fibreComponentIso U V α D j i).inv _
 
 private def fibreChart (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     (Over.map (U.f i.val)).obj (D.obj i.val) ⟶
       (Over.map (V.f j)).obj (gluedFibre U V α D H j) :=
@@ -579,14 +581,14 @@ private def fibreChart (D : DescentData U.f)
 
 /-- The underlying map of a fibre chart. -/
 private lemma fibreChart_left (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     (fibreChart U V α D H j i).left = fibreChartLeft U V α D H j i :=
   rfl
 
 @[reassoc]
 private lemma fibreChart_structure (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     fibreChart U V α D H j i ≫ structureMap (V.f j) (gluedFibre U V α D H j) =
       structureMap (U.f i.val) (D.obj i.val) ≫ fibreBaseMap U V α j i := by
@@ -596,7 +598,7 @@ private lemma fibreChart_structure (D : DescentData U.f)
   rw [fibreChart_left, fibreChartLeft_comp_hom]
 
 private lemma fibreChart_isPullback (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
     IsPullback (D.obj i.val).hom (fibreChart U V α D H j i).left
       ((fibreFamily U V α j).f i) (gluedFibre U V α D H j).hom :=
@@ -607,13 +609,13 @@ private lemma fibreChart_isPullback (D : DescentData U.f)
     (by simp [fibreChart_left, fibreChartLeft]) (by simp) (by rfl)
 
 private lemma fibreChart_open (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i : {i : U.I₀ // α.s₀ i = j}) :
-    IsOpenImmersion (fibreChart U V α D H j i).left :=
+    AlgebraicGeometry.IsOpenImmersion (fibreChart U V α D H j i).left :=
   MorphismProperty.of_isPullback (fibreChart_isPullback U V α D H j i) (H j i)
 
 private lemma fibreChart_surj (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (x : (gluedFibre U V α D H j).left) :
     ∃ i : {i : U.I₀ // α.s₀ i = j}, ∃ y : (D.obj i.val).left,
       (fibreChart U V α D H j i).left y = x := by
@@ -622,14 +624,14 @@ private lemma fibreChart_surj (D : DescentData U.f)
   rw [fibreChart_left, fibreChartLeft]
   have hh := congrArg (fun m => m y)
     (congrArg Over.Hom.left (fibreComponentIso U V α D j i).hom_inv_id)
-  simp only [Over.comp_left, Over.id_left, Scheme.Hom.comp_apply] at hh ⊢
+  simp only [Over.comp_left, Over.id_left, AlgebraicGeometry.Scheme.Hom.comp_apply] at hh ⊢
   rw [hh]
   exact hy
 
 end
 
-private lemma fibre_transport {S : Scheme.{u}}
-    (U V : PreZeroHypercover.{u} S) (α : U.HomOver V (𝟙 S))
+private lemma fibre_transport {S : AlgebraicGeometry.Scheme.{u}}
+    (U V : PreZeroHypercover.{u} S) (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (D : DescentData U.f) (j : V.I₀)
     (i i' : {i : U.I₀ // α.s₀ i = j}) {T : Over (V.X j)}
     (x : T ⟶ (Over.map ((fibreFamily U V α j).f i)).obj
@@ -653,10 +655,10 @@ private lemma fibre_transport {S : Scheme.{u}}
   · refine (pullback.lift_snd _ _ _).trans (Eq.trans ?_ (pullback.lift_snd _ _ _).symm)
     simpa using hy.symm
 
-private lemma fibreChart_compat {S : Scheme.{u}}
-    (U V : PreZeroHypercover.{u} S) (α : U.HomOver V (𝟙 S))
+private lemma fibreChart_compat {S : AlgebraicGeometry.Scheme.{u}}
+    (U V : PreZeroHypercover.{u} S) (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (D : DescentData U.f)
-    (H : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i))
+    (H : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i))
     (j : V.I₀) (i i' : {i : U.I₀ // α.s₀ i = j}) {T : Over S}
     (x : T ⟶ (Over.map (U.f i.val)).obj (D.obj i.val))
     (y : T ⟶ Over.mk (U.f i'.val))
@@ -664,7 +666,7 @@ private lemma fibreChart_compat {S : Scheme.{u}}
       y ≫ fibreBaseMap U V α j i') :
     transport D i.val i'.val x y ≫ fibreChart U V α D H j i' =
       x ≫ fibreChart U V α D H j i := by
-  let : ∀ i, IsOpenImmersion ((fibreMorphism U V α j).sourceFamily.f i) := H j
+  let : ∀ i, AlgebraicGeometry.IsOpenImmersion ((fibreMorphism U V α j).sourceFamily.f i) := H j
   let t := x ≫ structureMap (U.f i.val) (D.obj i.val) ≫ fibreBaseMap U V α j i
   let T' : Over (V.X j) := Over.mk t.left
   let e : (Over.map (V.f j)).obj T' ⟶ T :=
@@ -704,21 +706,21 @@ private lemma fibreChart_compat {S : Scheme.{u}}
     ← Category.assoc, ht, transport_glueι]
   exact Category.assoc x.left _ _
 
-private structure OpenCoverOver {S : Scheme.{u}} (B : Over S) where
+private structure OpenCoverOver {S : AlgebraicGeometry.Scheme.{u}} (B : Over S) where
   I : Type u
   obj : I → Over S
   map : ∀ i, obj i ⟶ B
-  isOpen : ∀ i, IsOpenImmersion (map i).left
+  isOpen : ∀ i, AlgebraicGeometry.IsOpenImmersion (map i).left
   surj : ∀ x : B.left, ∃ i, ∃ y : (obj i).left, (map i).left y = x
 
 namespace OpenCoverOver
-variable {S : Scheme.{u}} {B : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {B : Over S}
 
 private abbrev toCover (c : OpenCoverOver B) : B.left.OpenCover where
   I₀ := c.I
   X i := (c.obj i).left
   f i := (c.map i).left
-  mem₀ := (Scheme.ofArrows_mem_precoverage_iff @IsOpenImmersion).2
+  mem₀ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.IsOpenImmersion).2
     ⟨fun x ↦ by obtain ⟨i, y, h⟩ := c.surj x; exact ⟨i, y, h⟩, c.isOpen⟩
 
 private lemma hom_ext (c : OpenCoverOver B) {Z : Over S} (f g : B ⟶ Z)
@@ -771,7 +773,7 @@ private abbrev baseChange (c : OpenCoverOver B) {T : Over S} (h : T ⟶ B) {A : 
   isOpen i := MorphismProperty.of_isPullback ((hp i).map (Over.forget S)) (c.isOpen i)
   surj x := by
     obtain ⟨i, y, hy⟩ := c.surj (h.left x)
-    obtain ⟨z, _, hz⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨z, _, hz⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       ((hp i).map (Over.forget S)) y x hy
     exact ⟨i, z, hz⟩
 
@@ -810,28 +812,28 @@ private abbrev prod (c : OpenCoverOver B) {Z : Over S} (d : OpenCoverOver Z) :
     have hc := (c.prodLeft Z).isOpen i.1
     have hd := (d.prodRight (c.obj i.1)).isOpen i.2
     rw [prod_map_eq_comp, Over.comp_left]
-    exact IsOpenImmersion.comp _ _
+    exact AlgebraicGeometry.IsOpenImmersion.comp _ _
   surj x := by
     obtain ⟨i, y, hy⟩ := (c.prodLeft Z).surj x
     obtain ⟨j, z, hz⟩ := (d.prodRight (c.obj i)).surj y
     refine ⟨⟨i, j⟩, z, ?_⟩
-    rw [prod_map_eq_comp, Over.comp_left, Scheme.Hom.comp_apply, hz, hy]
+    rw [prod_map_eq_comp, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hy]
 
 end OpenCoverOver
 
-private structure RefinementGluing {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S)) (D : DescentData U.f) where
+private structure RefinementGluing {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (D : DescentData U.f) where
   obj : ∀ j, Over (V.X j)
   chart : ∀ j (i : {i : U.I₀ // α.s₀ i = j}),
     (Over.map (U.f i.val)).obj (D.obj i.val) ⟶ (Over.map (V.f j)).obj (obj j)
   chart_structure : ∀ j i, chart j i ≫ structureMap (V.f j) (obj j) =
     structureMap (U.f i.val) (D.obj i.val) ≫ fibreBaseMap U V α j i
-  chart_open : ∀ j i, IsOpenImmersion (chart j i).left
+  chart_open : ∀ j i, AlgebraicGeometry.IsOpenImmersion (chart j i).left
   chart_surj : ∀ j (x : (obj j).left), ∃ i : {i : U.I₀ // α.s₀ i = j},
     ∃ y : (D.obj i.val).left, (chart j i).left y = x
   cartesian : ∀ j i, IsPullback (D.obj i.val).hom (chart j i).left
     ((fibreFamily U V α j).f i) (obj j).hom
-  base_open : ∀ j i, IsOpenImmersion ((fibreFamily U V α j).f i)
+  base_open : ∀ j i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i)
   base_surj : ∀ j (x : V.X j), ∃ i : {i : U.I₀ // α.s₀ i = j},
     ∃ y : U.X i.val, ((fibreFamily U V α j).f i) y = x
   compat : ∀ j (i i' : {i : U.I₀ // α.s₀ i = j}) (T : Over S)
@@ -841,14 +843,14 @@ private structure RefinementGluing {S : Scheme.{u}} (U V : PreZeroHypercover.{u}
     transport D i.val i'.val x y ≫ chart j i' = x ≫ chart j i
 
 namespace RefinementGluing
-variable {S : Scheme.{u}} {U V : PreZeroHypercover.{u} S} {α : U.HomOver V (𝟙 S)}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U V : PreZeroHypercover.{u} S} {α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))}
     {D : DescentData U.f}
 
 private abbrev total (R : RefinementGluing U V α D) (j : V.I₀) :=
   (Over.map (V.f j)).obj (R.obj j)
 private abbrev base (j : V.I₀) := Over.mk (V.f j)
 private abbrev structureMap (R : RefinementGluing U V α D) (j : V.I₀) :
-    R.total j ⟶ base j := _root_.AlgebraicGeometry.structureMap (V.f j) (R.obj j)
+    R.total j ⟶ base j := AlgebraicGeometry.structureMap (V.f j) (R.obj j)
 
 private abbrev chartCover (R : RefinementGluing U V α D) (j : V.I₀) :
     OpenCoverOver (R.total j) where
@@ -877,7 +879,7 @@ private lemma chart_relation (R : RefinementGluing U V α D) (j : V.I₀)
     (x' : T ⟶ (Over.map (U.f i'.val)).obj (D.obj i'.val))
     (h : x ≫ R.chart j i = x' ≫ R.chart j i') :
     transport D i.val i'.val x
-      (x' ≫ _root_.AlgebraicGeometry.structureMap (U.f i'.val) (D.obj i'.val)) = x' := by
+      (x' ≫ AlgebraicGeometry.structureMap (U.f i'.val) (D.obj i'.val)) = x' := by
   have := R.chart_mono j i'
   apply (cancel_mono (R.chart j i')).mp
   rw [R.compat j i i' T x _]
@@ -910,7 +912,7 @@ private lemma localTransition_compatible (R : RefinementGluing U V α D) (j k : 
   simp only [transport_naturality_assoc]
   rw [← ht, transport_comp, ← transport_comp D p.1.val q.1.val q.2.val
     (a ≫ prod.fst) ((b ≫ prod.fst) ≫
-      _root_.AlgebraicGeometry.structureMap (U.f q.1.val) (D.obj q.1.val))
+      AlgebraicGeometry.structureMap (U.f q.1.val) (D.obj q.1.val))
     (b ≫ prod.snd), hs]
 
 private def transitionMap (R : RefinementGluing U V α D) (j k : V.I₀) :
@@ -940,10 +942,10 @@ private lemma transport_chart (R : RefinementGluing U V α D) {T : Over S} (j k 
     (x : T ⟶ (Over.map (U.f i.val)).obj (D.obj i.val))
     (y : T ⟶ Over.mk (U.f l.val)) :
     R.transport j k (x ≫ R.chart j i) (y ≫ fibreBaseMap U V α k l) =
-      _root_.AlgebraicGeometry.ZariskiRefinement.transport D i.val l.val x y ≫ R.chart k l := by
+      ZariskiRefinement.transport D i.val l.val x y ≫ R.chart k l := by
   have h := congrArg (fun m ↦ prod.lift x y ≫ m) (R.chart_transitionMap j k i l)
   simpa only [transport, Category.assoc, prod.lift_map_assoc, prod.lift_fst, prod.lift_snd,
-    _root_.AlgebraicGeometry.ZariskiRefinement.transport_naturality_assoc] using h
+    ZariskiRefinement.transport_naturality_assoc] using h
 
 @[reassoc]
 private lemma transitionMap_structure (R : RefinementGluing U V α D) (j k : V.I₀) :
@@ -952,7 +954,7 @@ private lemma transitionMap_structure (R : RefinementGluing U V α D) (j k : V.I
   rintro ⟨i, l⟩
   change prod.map (R.chart j i) (fibreBaseMap U V α k l) ≫ _ = _
   rw [R.chart_transitionMap_assoc, R.chart_structure]
-  simp only [_root_.AlgebraicGeometry.ZariskiRefinement.transport_structure_assoc, prod.map_snd]
+  simp only [transport_structure_assoc, prod.map_snd]
 
 @[reassoc]
 private lemma transport_structure (R : RefinementGluing U V α D) {T : Over S}
@@ -969,11 +971,11 @@ private lemma transport_self (R : RefinementGluing U V α D) {T : Over S}
     change R.chart j i ≫ _ = R.chart j i ≫ 𝟙 _
     rw [transport_naturality, Category.comp_id, R.chart_structure]
     have h := R.transport_chart j j i i (𝟙 _)
-      (_root_.AlgebraicGeometry.structureMap (U.f i.val) (D.obj i.val))
-    have hd : _root_.AlgebraicGeometry.ZariskiRefinement.transport D i.val i.val (𝟙 _)
-        (_root_.AlgebraicGeometry.structureMap (U.f i.val) (D.obj i.val)) = 𝟙 _ := by
+      (AlgebraicGeometry.structureMap (U.f i.val) (D.obj i.val))
+    have hd : ZariskiRefinement.transport D i.val i.val (𝟙 _)
+        (AlgebraicGeometry.structureMap (U.f i.val) (D.obj i.val)) = 𝟙 _ := by
       simpa only [Category.id_comp] using
-        _root_.AlgebraicGeometry.ZariskiRefinement.transport_self D i.val (𝟙 _)
+        ZariskiRefinement.transport_self D i.val (𝟙 _)
     simpa only [Category.id_comp, hd] using h
   have h := congrArg (fun m ↦ x ≫ m) hs
   simpa only [transport_naturality, Category.comp_id] using h
@@ -991,7 +993,7 @@ private lemma transport_comp (R : RefinementGluing U V α D) {T : Over S}
       (fibreBaseMap U V α l n) ≫ _ = _
     simp only [transport_naturality, prod.map_fst_assoc, prod.map_fst, prod.map_snd]
     simp only [← Category.assoc, transport_chart,
-      _root_.AlgebraicGeometry.ZariskiRefinement.transport_comp]
+      ZariskiRefinement.transport_comp]
   have h := congrArg (fun m ↦ prod.lift (prod.lift x y) z ≫ m) hs
   simpa only [transport_naturality, prod.lift_fst_assoc, prod.lift_fst, prod.lift_snd] using h
 
@@ -1021,14 +1023,14 @@ private abbrev datum (R : RefinementGluing U V α D) : DescentData V.f where
   cocycle j k l := by
     apply prod.hom_ext
     · apply prod.hom_ext
-      · simp [gluingIso, prodMapLastTwo, prodMapFirstThird]
-      · simp [gluingIso, prodMapLastTwo, prodMapFirstThird, transport_structure]
-    · simp [gluingIso, prodMapLastTwo, prodMapFirstThird, transport_naturality, transport_comp]
+      · simp [gluingIso, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+      · simp [gluingIso, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, transport_structure]
+    · simp [gluingIso, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, transport_naturality, transport_comp]
 
 private lemma datum_transport (R : RefinementGluing U V α D) {T : Over S}
     (j k : V.I₀) (x : T ⟶ R.total j) (y : T ⟶ base k) :
-    _root_.AlgebraicGeometry.ZariskiRefinement.transport R.datum j k x y = R.transport j k x y := by
-  simp [_root_.AlgebraicGeometry.ZariskiRefinement.transport, datum, gluingIso,
+    ZariskiRefinement.transport R.datum j k x y = R.transport j k x y := by
+  simp [ZariskiRefinement.transport, datum, gluingIso,
     transport_naturality]
 
 private abbrev familyMorphism : MorphismOfSchemeFamilies.{u} :=
@@ -1076,15 +1078,15 @@ private lemma componentIso_hom_chart (R : RefinementGluing U V α D) (i : U.I₀
 private lemma projection_transport (R : RefinementGluing U V α D) {T : Over S}
     (i l : U.I₀) (x : T ⟶ (Over.map (U.f i)).obj (R.pullbackDatum.obj i))
     (y : T ⟶ Over.mk (U.f l)) :
-    _root_.AlgebraicGeometry.ZariskiRefinement.transport R.pullbackDatum i l x y ≫ R.projection l =
+    ZariskiRefinement.transport R.pullbackDatum i l x y ≫ R.projection l =
       R.transport (α.s₀ i) (α.s₀ l) (x ≫ R.projection i)
         (y ≫ fibreBaseMap U V α (α.s₀ l) ⟨l, rfl⟩) := by
   rw [← datum_transport]
   apply Over.OverMorphism.ext
   have h := pullback_transport_left (familyMorphism (α := α)) R.datum i l x y
-  change (_root_.AlgebraicGeometry.ZariskiRefinement.transport
+  change (ZariskiRefinement.transport
     R.pullbackDatum i l x y).left ≫ _ ≫ _ = _
-  rw [_root_.AlgebraicGeometry.ZariskiRefinement.transport_left R.datum]
+  rw [ZariskiRefinement.transport_left R.datum]
   refine h.trans ?_
   apply congrArg (fun m ↦ m ≫ (R.datum.gluingPullbackIso (α.s₀ i) (α.s₀ l)).hom ≫
     pullback.snd _ _)
@@ -1115,7 +1117,7 @@ private def componentHom (R : RefinementGluing U V α D) : R.pullbackDatum ⟶ D
           (prod.snd : (Over.map (U.f i)).obj (R.pullbackDatum.obj i) ⨯ Over.mk (U.f l) ⟶ _) =
           prod.map ((Over.map (U.f i)).map (R.componentIso i).hom) (𝟙 (Over.mk (U.f l))) := by
         apply prod.hom_ext <;> simp
-      simpa only [_root_.AlgebraicGeometry.ZariskiRefinement.transport, Category.assoc, hm,
+      simpa only [ZariskiRefinement.transport, Category.assoc, hm,
         prod.map_snd,
         ← prod.comp_lift_assoc, prod.map_fst, prod.map_snd, Category.comp_id,
         prod.lift_fst_snd, Category.id_comp, componentIso_hom_chart] using ht.symm
@@ -1156,13 +1158,13 @@ open ZariskiRefinement
 /-- A fibrewise Zariski refinement induces an equivalence on descent data. -/
 @[stacks 02VY]
 public theorem pullbackFunctor_isEquivalence_of_zariskiRefinement
-    {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S))
+    {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (hZar : ∀ j : V.I₀,
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.zariskiPrecoverage (V.X j)) :
+          AlgebraicGeometry.Scheme.zariskiPrecoverage (V.X j)) :
     Nonempty ((MorphismOfSchemeFamilies.pullbackFunctor
       { sourceBase := S, targetBase := S,
         sourceFamily := U, targetFamily := V,
@@ -1175,8 +1177,8 @@ public theorem pullbackFunctor_isEquivalence_of_zariskiRefinement
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.fpqcPrecoverage (V.X j) :=
-    fun j ↦ Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ (hZar j)
+          AlgebraicGeometry.Scheme.fpqcPrecoverage (V.X j) :=
+    fun j ↦ AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ (hZar j)
   obtain ⟨hff⟩ :=
     pullbackFunctor_fullyFaithful_of_fpqcRefinement U V α hfpqc
   let G := MorphismOfSchemeFamilies.pullbackFunctor F
@@ -1185,7 +1187,7 @@ public theorem pullbackFunctor_isEquivalence_of_zariskiRefinement
   change Nonempty (G.functor.IsEquivalence)
   refine ⟨{ faithful := hff'.faithful, full := hff'.full, essSurj := ?_ }⟩
   refine ⟨fun D ↦ ?_⟩
-  let H (j : V.I₀) : ∀ i, IsOpenImmersion ((fibreFamily U V α j).f i) :=
+  let H (j : V.I₀) : ∀ i, AlgebraicGeometry.IsOpenImmersion ((fibreFamily U V α j).f i) :=
     (zariskiCover_data _ (hZar j)).2
   let W : RefinementGluing U V α D :=
     { obj := gluedFibre U V α D H
@@ -1202,12 +1204,12 @@ public theorem pullbackFunctor_isEquivalence_of_zariskiRefinement
 /-- Schemes over a base are equivalent to descent data for any Zariski cover. -/
 @[stacks 02VY]
 public theorem descentData_equivalence_of_zariskiCovering
-    {S : Scheme.{u}} (U : PreZeroHypercover.{u} S)
-    (hZar : Presieve.ofArrows U.X U.f ∈ Scheme.zariskiPrecoverage S) :
+    {S : AlgebraicGeometry.Scheme.{u}} (U : PreZeroHypercover.{u} S)
+    (hZar : Presieve.ofArrows U.X U.f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S) :
     Nonempty (Over S ≌ DescentData U.f) := by
   let V : PreZeroHypercover.{u} S :=
     { I₀ := PUnit.{u+1}, X := fun _ ↦ S, f := fun _ ↦ 𝟙 S }
-  let α : U.HomOver V (𝟙 S) :=
+  let α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)) :=
     { s₀ := fun _ ↦ PUnit.unit
       h₀ := U.f
       w₀ := fun _ ↦ by simp [V] }
@@ -1215,9 +1217,9 @@ public theorem descentData_equivalence_of_zariskiCovering
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.zariskiPrecoverage (V.X j) := by
+          AlgebraicGeometry.Scheme.zariskiPrecoverage (V.X j) := by
     rintro ⟨⟩
-    apply (Scheme.ofArrows_mem_precoverage_iff @IsOpenImmersion).2
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.IsOpenImmersion).2
     obtain ⟨hsurj, hopen⟩ := zariskiCover_data U.f hZar
     refine ⟨fun x ↦ ?_, fun i ↦ by simpa [α, V] using hopen i.val⟩
     obtain ⟨i, hi⟩ := hsurj x
@@ -1233,3 +1235,4 @@ public theorem descentData_equivalence_of_zariskiCovering
 end AlgebraicGeometry
 
 end
+end Stacks

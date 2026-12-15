@@ -85,10 +85,10 @@ theorem isPullback_of_comp_mono {U V : Scheme.{u}} (p : U ⟶ X) (ι : V ⟶ X) 
 
 /-- A universal homeomorphism is a homeomorphism onto a closed subset of its target: it is a
 homeomorphism, so an embedding with closed image. -/
-theorem isClosedEmbedding_of_universalHomeomorphism (f : X ⟶ Y) [UniversalHomeomorphism f] :
+theorem isClosedEmbedding_of_universalHomeomorphism (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     Topology.IsClosedEmbedding f.base :=
   have hf : IsHomeomorph f.base :=
-    UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
+    AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
   ⟨hf.isEmbedding, hf.isClosedMap.isClosed_range⟩
 
 /-- **A quasi-compact étale scheme is dominated by the base change of an affine one.** Let
@@ -97,13 +97,13 @@ There is an affine scheme `W` étale over `Y` and a surjection `W ×_Y X ⟶ U` 
 
 This is property (C) of Stacks Project, Tag 04DW with the dominating scheme taken affine, which
 is what the induction in the second proof of Stacks Project, Tag 04DZ consumes. -/
-theorem exists_isAffine_etale_dominating (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_isAffine_etale_dominating (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [CompactSpace U] :
     ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (h : pullback w f ⟶ U),
       Surjective h ∧ h ≫ p = pullback.snd w f := by
   classical
   obtain ⟨hint, -, -⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have : IsIntegralHom f := hint
   obtain ⟨V₁, v₁, hv₁, h₀, hh₀surj, hh₀⟩ :=
     EtaleCohomology.hasPropertyC_of_isIntegralHom_of_isClosedEmbedding f

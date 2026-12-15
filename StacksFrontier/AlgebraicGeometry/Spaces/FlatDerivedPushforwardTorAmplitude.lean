@@ -28,6 +28,7 @@ concludes.
 * `AlgebraicGeometry.Space.exists_hasTorAmplitude_derivedModulePushforward_structureSheaf`
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.instIsClosedUnderExtensionsQuasicoherentSheavesSchemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
@@ -41,23 +42,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*𝒪_X` has Tor amplitude in `[0, N]`** for a flat, quasi-compact and quasi-separated
 morphism `f : X ⟶ Y` to a quasi-compact and quasi-separated algebraic space `Y`. -/
 theorem exists_hasTorAmplitude_derivedModulePushforward_structureSheaf
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hfl : IsFlat B S hS f.hom)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hfl : IsFlat B S hS f.hom)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) :
     ∃ N : ℤ, Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude
@@ -109,3 +111,4 @@ theorem exists_hasTorAmplitude_derivedModulePushforward_structureSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

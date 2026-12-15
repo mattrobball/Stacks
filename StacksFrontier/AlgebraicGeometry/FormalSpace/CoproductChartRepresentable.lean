@@ -59,22 +59,24 @@ conclusion transports to the presheaf statement along
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The members of a cofan may be replaced by isomorphic objects without disturbing the
 colimit property. -/
 private def isColimitCofanCompIso {D : Type*} [Category* D] {ι : Type*}
     {F G : ι → D} {P : D} (f : ∀ i, F i ⟶ P) (hf : IsColimit (Cofan.mk P f))
     (e : ∀ i, G i ≅ F i) : IsColimit (Cofan.mk P fun i => (e i).hom ≫ f i) :=
-  Cofan.isColimitCompIso f hf e
+  CategoryTheory.Limits.Cofan.isColimitCompIso f hf e
 
 /-- **A morphism out of a coproduct of representables is representable by objects of the
 site.** Let `W` be an object of the big fppf site of `S` whose representable sheaf is the
@@ -98,7 +100,7 @@ theorem relativelyRepresentable_of_isColimitCofan_of_size_le
     (hbound : ∀ (T : BigFppfOver B S hS)
         (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ X),
       ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ #ι ≤ μ ∧
-        ∀ i, ((BigFppfOver.toScheme B S hS).obj ((hrep i).pullback ξ)).size ≤ μ) :
+        ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((hrep i).pullback ξ))) ≤ μ) :
     (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.relativelyRepresentable q := by
   intro T ξ
   obtain ⟨μ, hμ, hιμ, hZμ⟩ := hbound T ξ
@@ -124,10 +126,10 @@ theorem relativelyRepresentable_of_isColimitCofan_of_size_le
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS
       (fun i => (hrep i).pullback ξ) hμ hιμ hZμ
   have eA : pullback q ξ ≅ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V' :=
-    (Cofan.isColimitCompIso
+    (CategoryTheory.Limits.Cofan.isColimitCompIso
       (fun i => pullback.snd ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))
         (pullback.fst q ξ))
-      (Sheaf.isColimitCofanMkPullback (BigFppfOver.topology B S hS)
+      (CategoryTheory.Sheaf.isColimitCofanMkPullback (BigFppfOver.topology B S hS)
         (fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i)) hcofan
         (pullback.fst q ξ)) he).coconePointUniqueUpToIso hcofanV'
   refine ⟨V', (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.preimage
@@ -178,9 +180,9 @@ theorem size_pullback_le_of_relativelyRepresentable
     {T : BigFppfOver B S hS}
     (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ X)
     (k : U₀ ⟶ W) [Mono k] :
-    ((BigFppfOver.toScheme B S hS).obj (hrep.pullback ξ)).size ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (hrep.pullback ξ))) ≤
       max (2 ^ #((BigFppfOver.toScheme B S hS).obj (W ⨯ T)))
-        (((BigFppfOver.toScheme B S hS).obj (W ⨯ T)).size) := by
+        ((AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W ⨯ T)))) := by
   have := mono_prodLift_pullback_of_relativelyRepresentable B S hS hrep ξ k
   exact Scheme.size_le_of_mono ((BigFppfOver.toScheme B S hS).map
     (prod.lift (hrep.fst' ξ ≫ k) (hrep.snd ξ)))
@@ -204,13 +206,13 @@ theorem exists_size_bound_of_relativelyRepresentable
     (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ X)
     (k : ∀ i, V i ⟶ W) (hk : ∀ i, Mono (k i)) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ #ι ≤ μ ∧
-      ∀ i, ((BigFppfOver.toScheme B S hS).obj ((hrep i).pullback ξ)).size ≤ μ := by
-  have hWT : ((BigFppfOver.toScheme B S hS).obj (W ⨯ T)).size < B.cutoff :=
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((hrep i).pullback ξ))) ≤ μ := by
+  have hWT : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W ⨯ T))) < B.cutoff :=
     (W ⨯ T).left.property
   have hpts : #((BigFppfOver.toScheme B S hS).obj (W ⨯ T)) < B.cutoff :=
     (mk_scheme_le_two_power_size _).trans_lt (B.cutoff_isStrongPrelimit hWT)
   refine ⟨max (max (2 ^ #((BigFppfOver.toScheme B S hS).obj (W ⨯ T)))
-    (((BigFppfOver.toScheme B S hS).obj (W ⨯ T)).size)) #ι,
+    ((AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W ⨯ T))))) #ι,
     max_lt (max_lt (B.cutoff_isStrongPrelimit hpts) hWT) hι, le_max_right _ _, fun i => ?_⟩
   have := hk i
   exact (size_pullback_le_of_relativelyRepresentable B S hS (hrep i) ξ (k i)).trans
@@ -284,11 +286,11 @@ theorem exists_chart_of_size_le
     (g : ∀ i, uliftYoneda.{u + 1}.obj (V i) ⟶ X.obj)
     (hg : ∀ i, uliftYoneda.{u + 1}.relativelyRepresentable (g i))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hI : #I ≤ μ)
-    (hV : ∀ i, ((BigFppfOver.toScheme B S hS).obj (V i)).size ≤ μ) :
+    (hV : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V i))) ≤ μ) :
     ∃ (W : BigFppfOver B S hS) (k : ∀ i, V i ⟶ W)
       (q : uliftYoneda.{u + 1}.obj W ⟶ X.obj),
       (∀ i, uliftYoneda.{u + 1}.map (k i) ≫ q = g i) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))) ∧
       (∀ w : (BigFppfOver.toScheme B S hS).obj W,
         ∃ i, w ∈ Set.range ((BigFppfOver.toScheme B S hS).map (k i))) ∧
       uliftYoneda.{u + 1}.relativelyRepresentable q := by
@@ -334,3 +336,4 @@ theorem exists_chart_of_size_le
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

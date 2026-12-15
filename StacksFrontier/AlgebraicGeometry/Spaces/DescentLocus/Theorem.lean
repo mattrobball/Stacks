@@ -29,17 +29,19 @@ isomorphism for every base change `f' : X' = X ×_Y Y' ⟶ Y'`. Then there is an
 * [Stacks Project, Tag 0D23](https://stacks.math.columbia.edu/tag/0D23)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentStratum
 
@@ -48,7 +50,7 @@ open BottomRankLocus
 attribute [local instance] pointTopology
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### A closed étale-locally constructible locus on an immersed subscheme -/
 
@@ -57,14 +59,14 @@ in an affine object `W` is cut out by a finitely generated ideal of `Γ(W)`**: t
 that a morphism `h : T ⟶ Q` from an affine object misses the set exactly when `J` generates the
 unit ideal of `Γ(T)` along `h ≫ q`. -/
 theorem exists_fg_ideal_of_isEtaleLocallyConstructible {Q W : BigFppfOver B S hS} (q : Q ⟶ W)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map q)]
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj Q)]
     [QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj Q)]
     {C : Set (points B S hS (yoneda.obj Q))} (hC : IsClosed C)
     (hCc : IsEtaleLocallyConstructible B S hS (yoneda.obj Q) C) :
     ∃ J : Ideal Γ((BigFppfOver.toScheme B S hS).obj W, ⊤), J.FG ∧
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         ∀ h : T ⟶ Q, (Set.range (pointsMap B S hS (yoneda.obj T) (yoneda.map h)) ⊆ Cᶜ ↔
           J.map ((BigFppfOver.toScheme B S hS).map (h ≫ q)).appTop.hom = ⊤) := by
   let φ := schemePointsHomeomorph B S hS Q
@@ -74,7 +76,7 @@ theorem exists_fg_ideal_of_isEtaleLocallyConstructible {Q W : BigFppfOver B S hS
     have h := hCc Q (𝟙 _) (isEtale_id B S hS _)
     rwa [pointsMap_id, Set.preimage_id] at h
   have hCsc : IsConstructible Cs :=
-    ((φ.symm.isLocallyConstructible_preimage_iff C).mpr hloc).isConstructible
+    (((Homeomorph.isLocallyConstructible_preimage_iff φ.symm C)).mpr hloc).isConstructible
   have hcomp : IsCompact Csᶜ :=
     AlgebraicGeometry.ConnectedComponentSection.isCompact_of_isConstructible
       (isConstructible_compl.2 hCsc)
@@ -122,7 +124,7 @@ include hP hfp hfl hE hiso in
 /-- **On an affine chart over the rank `r` locus on which the bottom rank stratum is cut out by
 `I, J`, the descent locus is cut out by `I` and `J J₂` for a finitely generated `J₂`.** -/
 theorem exists_isCutOutBy_descentSubfunctor_of_isCutOutBy (W : SmallEtale B S hS Y.obj)
-    (haff : IsAffine (chartScheme W)) {r : ℕ}
+    (haff : AlgebraicGeometry.IsAffine (chartScheme W)) {r : ℕ}
     (hrange : Set.range (pointsMap B S hS (yoneda.obj W.obj.left) W.obj.hom) ⊆ rankFibreLocus f E r)
     {I J : Ideal Γ(chartScheme W, ⊤)} (hJ : J.FG)
     (hcut : IsCutOutBy (bottomRankSubfunctor (pushforwardComplex f E) 0 r) W.obj.hom I J) :
@@ -138,7 +140,7 @@ theorem exists_isCutOutBy_descentSubfunctor_of_isCutOutBy (W : SmallEtale B S hS
     toScheme_map_subschemeι B S hS _ _
   have harrow : (Subobject.underlyingIso L).hom ≫ L = (Subobject.mk L).arrow :=
     Subobject.underlyingIso_hom_comp_eq_mk L
-  have hfac : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+  have hfac : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ t : T ⟶ W.obj.left,
         (I.map ((BigFppfOver.toScheme B S hS).map t).appTop.hom = ⊥ ∧
           J.map ((BigFppfOver.toScheme B S hS).map t).appTop.hom = ⊤) ↔ ∃ h, h ≫ qs = t := by
@@ -188,20 +190,20 @@ theorem exists_isCutOutBy_descentSubfunctor_of_isCutOutBy (W : SmallEtale B S hS
       (fun h => isIso_moduleBaseChangeMap_of_isUniversallyFreeBottom f hP hfp hfl E hE qY hq h) h
   have hC := isClosed_stratumLocus f E qY hP hE hqr
   have hCc := isEtaleLocallyConstructible_stratumLocus f E qY hfp hE hqr hH
-  have hqcL : QuasiCompact (Subobject.mk L).arrow := by
+  have hqcL : AlgebraicGeometry.QuasiCompact (Subobject.mk L).arrow := by
     rw [← harrow]
-    exact @quasiCompact_comp _ _ _ _ _ (quasiCompact_of_isIso _)
+    exact @AlgebraicGeometry.quasiCompact_comp _ _ _ _ _ (AlgebraicGeometry.quasiCompact_of_isIso _)
       (Scheme.quasiCompact_cutOutι I J hJ)
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map qs) := hqcL
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map qs) := hqcL
   have : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map qs) := by
     rwa [hqs]
-  have : QuasiSeparated ((BigFppfOver.toScheme B S hS).map qs) :=
-    (inferInstance : QuasiSeparated (Subobject.mk L).arrow)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := haff
+  have : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map qs) :=
+    (inferInstance : AlgebraicGeometry.QuasiSeparated (Subobject.mk L).arrow)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := haff
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj Q) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map qs)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map qs)
   have : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj Q) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map qs)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map qs)
   obtain ⟨J₂, hJ₂, hJ₂iff⟩ := exists_fg_ideal_of_isEtaleLocallyConstructible qs hC hCc
   refine ⟨J₂, hJ₂, fun T hT t => ?_⟩
   change HasDescentAt f E (sectionMap T (Y.obj.map t.op (yonedaEquiv W.obj.hom))) ↔ _
@@ -235,7 +237,7 @@ point.** -/
 theorem exists_chart_isCutOutBy_descentSubfunctor (y : points B S hS Y.obj) :
     ∃ V : SmallEtale B S hS Y.obj,
       y ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
         IsCutOutBy (descentSubfunctor f E) V.obj.hom I J ∧ I.FG ∧ J.FG := by
   obtain ⟨r, hyr⟩ := exists_mem_rankFibreLocus f hiso hE y
   have hK := isPerfect_pushforwardComplex f hP hfp hfl E hE
@@ -283,7 +285,7 @@ end DescentStratum
 
 open DescentStratum
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ Y` be a flat, proper morphism of finite presentation of algebraic spaces over
 `S`, and `E` a finite locally free `𝒪_X`-module. Assume that for every `g : Y' ⟶ Y`, with base
@@ -315,3 +317,4 @@ theorem exists_isImmersion_isFinitePresentation_factorsThrough_iff_hasDescentAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

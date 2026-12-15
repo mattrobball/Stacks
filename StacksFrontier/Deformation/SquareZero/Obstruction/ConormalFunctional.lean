@@ -218,7 +218,7 @@ public noncomputable def extCokernelIso
     let P := Algebra.Generators.self A B
     let K := ((ModuleCat.uliftFunctor.{v₄} B).mapHomologicalComplex
       (ComplexShape.down ℕ)).obj (Algebra.naiveCotangentComplex A B)
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj
         (HomologicalComplex.double (K.d 1 0)
           (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))
@@ -298,7 +298,7 @@ public noncomputable def extCokernelLinearIso
     let P := Algebra.Generators.self A B
     let K := ((ModuleCat.uliftFunctor.{v₄} B).mapHomologicalComplex
       (ComplexShape.down ℕ)).obj (Algebra.naiveCotangentComplex A B)
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj
         (HomologicalComplex.double (K.d 1 0)
           (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))
@@ -374,7 +374,7 @@ public noncomputable def obstructionExtCokernelIso
     let P := Algebra.Generators.self D.S₁.A D.S₁.B
     let K := ((ModuleCat.uliftFunctor.{v₄} D.S₁.B).mapHomologicalComplex
       (ComplexShape.down ℕ)).obj (Algebra.naiveCotangentComplex D.S₁.A D.S₁.B)
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj
         (HomologicalComplex.double (K.d 1 0)
           (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))

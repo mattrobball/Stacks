@@ -56,7 +56,7 @@ attribute [local instance 2000]
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 attribute [local instance] adequate_isClosedUnderKernels adequate_isClosedUnderCokernels
   adequate_isClosedUnderFiniteProducts
@@ -82,7 +82,7 @@ public theorem rightAcyclic_affineAdequator
     [HasDerivedCategory.{w} (SheafOfModules.{u} B.structureSheaf)]
     [HasDerivedCategory.{w'} (adequate.{u, u} B).FullSubcategory]
     (F : (adequate.{u, u} B).FullSubcategory) :
-    (affineAdequator B).rightAcyclic ((adequate.{u, u} B).ι.obj F) := by
+    (CategoryTheory.Functor.rightAcyclic (affineAdequator B) ((adequate.{u, u} B).ι.obj F)) := by
   have : PreservesFiniteLimits (affineAdequator B) :=
     (affineAdequatorAdjunction B).rightAdjoint_preservesLimits.{0, 0}.preservesFiniteLimits
   exact (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat _ _).2

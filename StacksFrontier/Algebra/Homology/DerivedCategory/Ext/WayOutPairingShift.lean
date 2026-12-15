@@ -23,31 +23,33 @@ at `G` (in dimension `N' = 2 dim T`).
 
 @[expose] public section
 
+namespace Stacks
 universe w w' v v' u u'
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
-  {C' : Type u'} [Category.{v'} C'] [Abelian C'] [HasExt.{w'} C']
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [CategoryTheory.HasExt.{w} C]
+  {C' : Type u'} [CategoryTheory.Category.{v'} C'] [CategoryTheory.Abelian C'] [CategoryTheory.HasExt.{w'} C']
   {A : Type*} [AddCommGroup A]
 
 /-- **Duality is invariant under compatible identifications of the `Ext` groups, with a shift
 `c` on the dualizing side.** -/
-theorem isDualityPerfect_iff_of_addEquiv {O D F : C} {N : ℕ} (t : Ext.{w} O D N →+ A)
-    {O' D' F' : C'} {N' : ℕ} (t' : Ext.{w'} O' D' N' →+ A) (c : ℕ) (hN : N = N' + c)
-    (α : ∀ i, Ext.{w} O F i ≃+ Ext.{w'} O' F' i)
-    (β : ∀ j, Ext.{w'} F' D' j ≃+ Ext.{w} F D (j + c))
-    (hcomp : ∀ (i j : ℕ) (h : i + j = N') (x : Ext.{w} O F i) (y : Ext.{w'} F' D' j),
+theorem isDualityPerfect_iff_of_addEquiv {O D F : C} {N : ℕ} (t : CategoryTheory.Abelian.Ext.{w} O D N →+ A)
+    {O' D' F' : C'} {N' : ℕ} (t' : CategoryTheory.Abelian.Ext.{w'} O' D' N' →+ A) (c : ℕ) (hN : N = N' + c)
+    (α : ∀ i, CategoryTheory.Abelian.Ext.{w} O F i ≃+ CategoryTheory.Abelian.Ext.{w'} O' F' i)
+    (β : ∀ j, CategoryTheory.Abelian.Ext.{w'} F' D' j ≃+ CategoryTheory.Abelian.Ext.{w} F D (j + c))
+    (hcomp : ∀ (i j : ℕ) (h : i + j = N') (x : CategoryTheory.Abelian.Ext.{w} O F i) (y : CategoryTheory.Abelian.Ext.{w'} F' D' j),
       t' ((α i x).comp y h) = t (x.comp (β j y) (by omega)))
-    (hO : ∀ i, N' < i → Subsingleton (Ext.{w} O F i))
-    (hD : ∀ j, j < c → Subsingleton (Ext.{w} F D j)) :
+    (hO : ∀ i, N' < i → Subsingleton (CategoryTheory.Abelian.Ext.{w} O F i))
+    (hD : ∀ j, j < c → Subsingleton (CategoryTheory.Abelian.Ext.{w} F D j)) :
     IsDualityPerfect O D N t F ↔ IsDualityPerfect O' D' N' t' F' := by
   have key : ∀ (i j : ℕ) (h : i + j = N'), Function.Bijective
       (dualityPairing O D N t F (show i + (j + c) = N by omega)) ↔
       Function.Bijective (dualityPairing O' D' N' t' F' h) := by
     intro i j h
     have h' : i + (j + c) = N := by omega
-    let pre : (Ext.{w} F D (j + c) →+ A) ≃ (Ext.{w'} F' D' j →+ A) :=
+    let pre : (CategoryTheory.Abelian.Ext.{w} F D (j + c) →+ A) ≃ (CategoryTheory.Abelian.Ext.{w'} F' D' j →+ A) :=
       { toFun φ := φ.comp (β j).toAddMonoidHom
         invFun φ := φ.comp (β j).symm.toAddMonoidHom
         left_inv φ := by ext; simp
@@ -70,3 +72,4 @@ theorem isDualityPerfect_iff_of_addEquiv {O D F : C} {N : ℕ} (t : Ext.{w} O D 
     rw [Subsingleton.elim y 0, map_zero, map_zero]
 
 end CategoryTheory.Abelian.Ext
+end Stacks

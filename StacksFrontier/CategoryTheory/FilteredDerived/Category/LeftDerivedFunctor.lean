@@ -47,9 +47,10 @@ that equivalence.
 * [Stacks Project, Tag 03TD](https://stacks.math.columbia.edu/tag/03TD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject Opposite
 
 universe vA vB uA uB
 
@@ -67,16 +68,16 @@ noncomputable def mapFilteredObject (G : A ⥤ B)
     (fun p => imageSubobject (G.map (X.filtration.ι.app (op p)))) (by
       intro p q hpq
       have e : G.map (X.filtration.ι.app (op q)) =
-          G.map (X.filtration.step (opHomOfLE hpq)) ≫
+          G.map ((Filtration.step X.filtration (opHomOfLE hpq))) ≫
             G.map (X.filtration.ι.app (op p)) := by
-        rw [← G.map_comp, X.filtration.step_comp_ι_app (opHomOfLE hpq)]
+        rw [← G.map_comp, (Filtration.step_comp_ι_app X.filtration (opHomOfLE hpq))]
       dsimp only
       rw [e]
       exact imageSubobject_comp_le _ _)
 
 /-- The image filtration of a finite filtration is finite. -/
 lemma mapFilteredObject_finite (G : A ⥤ B) [G.Additive]
-    (X : FiniteFilteredObject A) : (mapFilteredObject G X.obj).filtration.IsFinite := by
+    (X : FiniteFilteredObject A) : (Filtration.IsFinite (mapFilteredObject G X.obj).filtration) := by
   obtain ⟨p, hp⟩ := X.property.exists_isIso_ι
   obtain ⟨q, hq⟩ := X.property.exists_isZero_obj
   apply Filtration.IsFinite.of_exists
@@ -183,3 +184,4 @@ noncomputable def filteredLeftDerivedFunctorComparison
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

@@ -133,14 +133,14 @@ namespace AlgebraicGeometry
 
 open Stacks.Kummer
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {n : ℕ} [NeZero n]
-  {V : Subgroup (EtaleFundamentalGroup X x)} {Y : FiniteEtaleOver X}
-  {eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V}
+variable {X : Scheme.{u}} [ConnectedSpace X] {x : Stacks.AlgebraicGeometry.GeometricPoint X} {n : ℕ} [NeZero n]
+  {V : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)} {Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X}
+  {eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V}
   {χ : V → ZMod n} {hadd : ∀ a b, χ (a * b) = χ a + χ b}
 
 namespace CharacterTorsorData
 
-variable (D : CharacterTorsorData x χ hadd Y eY) {K : Type u} [Field K] [DecidableEq K] {ζ : K}
+variable (D : Stacks.AlgebraicGeometry.CharacterTorsorData x χ hadd Y eY) {K : Type u} [Field K] [DecidableEq K] {ζ : K}
   (hζ : IsPrimitiveRoot ζ n) {S : Scheme.{u}} (fS : S ⟶ Spec (.of K)) (π : S ⟶ Y.left)
   [ConnectedSpace Y.left] (σ : S ⟶ S) (hσπ : σ ≫ π = π)
 
@@ -149,7 +149,7 @@ include hσπ in
 /-- For a section `s` of the torsor scheme over `U`, the composite
 `U ×_S S ⟶ U ⟶ T ×_Y S ⟶ T ⟶ Y` agrees with `U ×_S S ⟶ S ⟶ Y`, where the fibre product is
 taken along `σ`. -/
-theorem frobSection_condition (U : S.Etale) (s : U.left ⟶ pullback D.q.left π)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobSection_condition (U : S.Etale) (s : U.left ⟶ pullback D.q.left π)
     (hs : s ≫ pullback.snd D.q.left π = U.hom) :
     (pullback.fst U.hom σ ≫ s ≫ pullback.fst D.q.left π) ≫ D.q.left =
       pullback.snd U.hom σ ≫ π := by
@@ -158,7 +158,7 @@ theorem frobSection_condition (U : S.Etale) (s : U.left ⟶ pullback D.q.left π
 
 include hσπ in
 /-- The base change along `σ` of a section of the torsor scheme. -/
-def frobSection (U : S.Etale) (s : U ⟶ Scheme.Etale.mk (pullback.snd D.q.left π)) :
+def _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobSection (U : S.Etale) (s : U ⟶ Scheme.Etale.mk (pullback.snd D.q.left π)) :
     (Stacks.EtaleCohomology.smallEtaleBaseChange σ).obj U ⟶
       Scheme.Etale.mk (pullback.snd D.q.left π) :=
   MorphismProperty.Over.homMk
@@ -169,7 +169,7 @@ def frobSection (U : S.Etale) (s : U ⟶ Scheme.Etale.mk (pullback.snd D.q.left 
 omit [NeZero n] [ConnectedSpace Y.left] in
 /-- The base change along `σ` of sections of the torsor scheme commutes with restriction along
 a morphism `g : W ⟶ U`. -/
-theorem frobSection_comp {U W : S.Etale} (g : W ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobSection_comp {U W : S.Etale} (g : W ⟶ U)
     (s : U ⟶ Scheme.Etale.mk (pullback.snd D.q.left π)) :
     D.frobSection π σ hσπ W (g ≫ s) =
       (Stacks.EtaleCohomology.smallEtaleBaseChange σ).map g ≫ D.frobSection π σ hσπ U s := by
@@ -197,7 +197,7 @@ theorem frobSection_comp {U W : S.Etale} (g : W ⟶ U)
         (pullback.lift_snd _ _ _)).symm)
 
 /-- **The base change along `σ`, on sections of the torsor.** -/
-def frobAlpha : (D.baseTorsor hζ fS π).val.presheaf ⟶
+def _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobAlpha : (D.baseTorsor hζ fS π).val.presheaf ⟶
     (Stacks.EtaleCohomology.smallEtaleBaseChange σ).op ⋙ (D.baseTorsor hζ fS π).val.presheaf where
   app U := ↾ fun s => ULift.up (D.frobSection π σ hσπ U.unop s.down)
   naturality U W g := by
@@ -208,7 +208,7 @@ omit [ConnectedSpace Y.left] in
 include hζ hσπ in
 /-- **The base change of a translated section, on a piece where the root of unity is constant.**
 If `u = ζ ^ a` on the image of `h`, then `h ≫ σ^*(u • s) = h ≫ σ^*(s) ≫ τ_a`. -/
-theorem comp_frobSection_rootSMul (U : S.Etale) (xu : Γ(U.left, ⊤)) (hxu : xu ^ n = 1)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.comp_frobSection_rootSMul (U : S.Etale) (xu : Γ(U.left, ⊤)) (hxu : xu ^ n = 1)
     (s : U.left ⟶ pullback D.q.left π) (hs : s ≫ pullback.snd D.q.left π = U.hom)
     {Z : Scheme.{u}} (h : Z ⟶ pullback U.hom σ) (a : ZMod n)
     (ha : (h ≫ pullback.fst U.hom σ).appTop.hom xu =
@@ -229,7 +229,7 @@ theorem comp_frobSection_rootSMul (U : S.Etale) (xu : Γ(U.left, ⊤)) (hxu : xu
   · simp only [Category.assoc, pullback.lift_snd, baseChangeTranslation_snd]
 
 /-- Evaluating the global sections map of a composite is evaluating the two maps in turn. -/
-private theorem appTop_comp_hom_apply {Z W W' : Scheme.{u}} (h : Z ⟶ W) (g : W ⟶ W')
+private theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.appTop_comp_hom_apply {Z W W' : Scheme.{u}} (h : Z ⟶ W) (g : W ⟶ W')
     (y : Γ(W', ⊤)) : (h ≫ g).appTop.hom y = h.appTop.hom (g.appTop.hom y) := by
   rw [Scheme.Hom.comp_appTop]; rfl
 
@@ -237,7 +237,7 @@ omit [NeZero n] [DecidableEq K] [ConnectedSpace Y.left] in
 /-- **The transposed root of unity on a piece.** If `σ` pulls `ζ` back to `ζ ^ q` and
 `ζ ^ (q m) = ζ`, then on the piece where `u = ζ ^ a` the root `(pr₁^* u) ^ m` of the base change is
 `ζ ^ a` for the structure of the base change. -/
-theorem appTop_fst_pow_eq (U : S.Etale) (xu : Γ(U.left, ⊤)) {Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.appTop_fst_pow_eq (U : S.Etale) (xu : Γ(U.left, ⊤)) {Z : Scheme.{u}}
     (h : Z ⟶ pullback U.hom σ) (a : ZMod n)
     (ha : (h ≫ pullback.fst U.hom σ).appTop.hom xu =
       baseRingMap fS ((h ≫ pullback.fst U.hom σ) ≫ U.hom) (ζ ^ a.val)) (q m : ℕ)
@@ -249,7 +249,7 @@ theorem appTop_fst_pow_eq (U : S.Etale) (xu : Γ(U.left, ⊤)) {Z : Scheme.{u}}
     rw [Category.assoc, Category.assoc, pullback.condition]
   have e2 : baseRingMap fS σ ζ = baseRingMap fS (𝟙 S) ζ ^ q := by
     rw [← hσζ, baseRingMap_comp_apply, Category.comp_id]
-  rw [map_pow, ← appTop_comp_hom_apply, ha, e1,
+  rw [map_pow, ← Stacks.AlgebraicGeometry.CharacterTorsorData.appTop_comp_hom_apply, ha, e1,
     ← baseRingMap_comp_apply, map_pow, e2, ← pow_mul, map_pow, baseRingMap_comp_apply,
     Category.comp_id]
   simp only [← map_pow, ← pow_mul]
@@ -261,7 +261,7 @@ omit [ConnectedSpace Y.left] in
 include hσπ in
 /-- **The base change of a translated section.** If `σ` pulls `ζ` back to `ζ ^ q`,
 `ζ ^ (q m) = ζ` and `v = (pr₁^* u) ^ m`, then `σ^*(u • s) = v • σ^* s`. -/
-theorem frobSection_rootSMul_eq (q m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobSection_rootSMul_eq (q m : ℕ)
     (hσζ : σ.appTop.hom (baseRingMap fS (𝟙 S) ζ) = baseRingMap fS (𝟙 S) ζ ^ q)
     (hqm : ζ ^ (q * m) = ζ) (U : S.Etale) (xu : Γ(U.left, ⊤)) (hxu : xu ^ n = 1)
     (s : U.left ⟶ pullback D.q.left π) (hs : s ≫ pullback.snd D.q.left π = U.hom)
@@ -280,20 +280,20 @@ theorem frobSection_rootSMul_eq (q m : ℕ)
     ((pullback.fst U.hom σ).appTop.hom xu) _ _ fun a => ?_
   have h0 := appTop_ι_piece fS hζ (pullback.fst U.hom σ ≫ U.hom)
     ((pullback.fst U.hom σ).appTop.hom xu) hx' a
-  have ha := (appTop_comp_hom_apply _ (pullback.fst U.hom σ) xu).trans (h0.trans
+  have ha := (Stacks.AlgebraicGeometry.CharacterTorsorData.appTop_comp_hom_apply _ (pullback.fst U.hom σ) xu).trans (h0.trans
     (congrArg (fun t => baseRingMap fS t (ζ ^ a.val)) (Category.assoc _ _ _).symm))
   refine (D.comp_frobSection_rootSMul hζ fS π σ hσπ U xu hxu s hs _ a ha).trans ?_
   symm
   refine comp_rootSMul_of_eq fS hζ (D.τZ π) (pullback.snd U.hom σ) _ _ _ _ a ?_
   rw [hv]
-  exact appTop_fst_pow_eq fS σ U xu _ a ha q m hσζ hqm
+  exact Stacks.AlgebraicGeometry.CharacterTorsorData.appTop_fst_pow_eq fS σ U xu _ a ha q m hσζ hqm
 
 include hσπ in
 /-- **The base change along `σ` is equivariant along the twisted comparison.** If `σ` pulls `ζ`
 back to `ζ ^ q` and `ζ ^ (q m) = ζ`, the base change of `u • s` is `(σ^* u) ^ m • σ^* s`: the
 transpose of `π^{-1} μ_n ⟶ μ_n ⟶ μ_n` (comparison, then `m`-th power) is `u ↦ (pr₁^* u) ^ m`, and
 on the piece where `pr₁^* u = ζ ^ a` both sides are `σ^* s` translated by `a`. -/
-theorem frobAlpha_app_act (q m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.frobAlpha_app_act (q m : ℕ)
     (hσζ : σ.appTop.hom (baseRingMap fS (𝟙 S) ζ) = baseRingMap fS (𝟙 S) ζ ^ q)
     (hqm : ζ ^ (q * m) = ζ) (U : (S.Etale)ᵒᵖ) (h : (rootsOfUnitySheaf.{u, 0} S n).obj.obj U)
     (s : (D.baseTorsor hζ fS π).val.presheaf.obj U) :
@@ -315,7 +315,7 @@ theorem frobAlpha_app_act (q m : ℕ)
 include hσπ in
 /-- **The pullback along `σ` of the class of the torsor of a character is `q` times it**, where `σ`
 pulls `ζ` back to `ζ ^ q` and `q` is invertible mod `n`: `σ^*[P] = q • [P]` in `H¹(S, μ_n)`. -/
-theorem rootsOfUnityPullbackMap_baseTorsor
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.rootsOfUnityPullbackMap_baseTorsor
     [HasExt.{w} (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1})] (q m : ℕ)
     (hσζ : σ.appTop.hom (baseRingMap fS (𝟙 S) ζ) = baseRingMap fS (𝟙 S) ζ ^ q)
     (hqm : ((q * m : ℕ) : ZMod n) = 1) :

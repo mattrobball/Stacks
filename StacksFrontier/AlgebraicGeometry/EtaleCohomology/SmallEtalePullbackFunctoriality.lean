@@ -67,7 +67,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E]
 
 /-- Inverse image along the identity functor of a site is the identity functor on sheaves. -/
-public def sheafPullbackId (A : Type u) [Category.{t} A] (J : GrothendieckTopology C)
+public def _root_.Stacks.CategoryTheory.Functor.sheafPullbackId (A : Type u) [Category.{t} A] (J : GrothendieckTopology C)
     [((𝟭 C).sheafPushforwardContinuous A J J).IsRightAdjoint] :
     (𝟭 C).sheafPullback A J J ≅ 𝟭 (Sheaf J A) :=
   Adjunction.leftAdjointUniq
@@ -77,7 +77,7 @@ public def sheafPullbackId (A : Type u) [Category.{t} A] (J : GrothendieckTopolo
 
 /-- Inverse image along a continuous functor isomorphic to the identity is the identity
 functor on sheaves. -/
-public def sheafPullbackId' {F : C ⥤ C} (e : F ≅ 𝟭 C) (A : Type u) [Category.{t} A]
+public def _root_.Stacks.CategoryTheory.Functor.sheafPullbackId' {F : C ⥤ C} (e : F ≅ 𝟭 C) (A : Type u) [Category.{t} A]
     (J : GrothendieckTopology C) [F.IsContinuous J J]
     [(F.sheafPushforwardContinuous A J J).IsRightAdjoint] :
     F.sheafPullback A J J ≅ 𝟭 (Sheaf J A) :=
@@ -87,7 +87,7 @@ public def sheafPullbackId' {F : C ⥤ C} (e : F ≅ 𝟭 C) (A : Type u) [Categ
     Adjunction.id
 
 /-- Isomorphic continuous functors between sites have isomorphic inverse image functors. -/
-public def sheafPullbackIso {F F' : C ⥤ D} (e : F ≅ F') (A : Type u) [Category.{t} A]
+public def _root_.Stacks.CategoryTheory.Functor.sheafPullbackIso {F F' : C ⥤ D} (e : F ≅ F') (A : Type u) [Category.{t} A]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     [F.IsContinuous J K] [F'.IsContinuous J K]
     [(F.sheafPushforwardContinuous A J K).IsRightAdjoint]
@@ -100,7 +100,7 @@ public def sheafPullbackIso {F F' : C ⥤ D} (e : F ≅ F') (A : Type u) [Catego
 
 /-- When `F ⋙ G` is isomorphic to `FG`, inverse image along `FG` is the composite of the
 inverse images along `F` and along `G`. -/
-public def sheafPullbackComp' {F : C ⥤ D} {G : D ⥤ E} {FG : C ⥤ E} (eFG : F ⋙ G ≅ FG)
+public def _root_.Stacks.CategoryTheory.Functor.sheafPullbackComp' {F : C ⥤ D} {G : D ⥤ E} {FG : C ⥤ E} (eFG : F ⋙ G ≅ FG)
     (A : Type u) [Category.{t} A] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (L : GrothendieckTopology E)
     [F.IsContinuous J K] [G.IsContinuous K L] [FG.IsContinuous J L]
@@ -118,56 +118,56 @@ end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Stacks 021J.** Small étale base change along an identity morphism is the identity
 functor, since pullback along an identity is. -/
 @[stacks 021J "small étale site functor at the identity"]
-public def smallEtaleBaseChange_idIso (X : B.Scheme) :
-    smallEtaleBaseChange B (𝟙 X) ≅ 𝟭 (SmallEtale B X.obj X.property) :=
-  Functor.fullyFaithfulCancelRight (SmallEtale.inclusion B X.obj X.property)
-    (eqToIso (smallEtaleBaseChange_comp_inclusion B (𝟙 X)) ≪≫
-      Functor.isoWhiskerLeft (SmallEtale.inclusion B X.obj X.property) Over.pullbackId ≪≫
-      (SmallEtale.inclusion B X.obj X.property).rightUnitor ≪≫
-      (SmallEtale.inclusion B X.obj X.property).leftUnitor.symm)
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso (X : B.Scheme) :
+    Stacks.AlgebraicGeometry.smallEtaleBaseChange B (𝟙 X) ≅ 𝟭 (Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :=
+  Functor.fullyFaithfulCancelRight (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property)
+    (eqToIso (Stacks.AlgebraicGeometry.smallEtaleBaseChange_comp_inclusion B (𝟙 X)) ≪≫
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property) Over.pullbackId ≪≫
+      (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property).rightUnitor ≪≫
+      (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property).leftUnitor.symm)
 
 /-- **Stacks 021J.** Inverse image along the identity morphism of a scheme is the identity on
 sheaves on its small étale site, for any coefficient category. -/
 @[stacks 021J "small étale inverse image at the identity"]
-public def smallEtaleSheafPullbackIdIso (X : B.Scheme) (A : Type u₁) [Category.{v₁} A]
-    [((smallEtaleBaseChange B (𝟙 X)).sheafPushforwardContinuous A
-      (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B X.obj X.property)).IsRightAdjoint] :
-    (smallEtaleBaseChange B (𝟙 X)).sheafPullback A
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B X.obj X.property) ≅
-      𝟭 (Sheaf (SmallEtale.topology B X.obj X.property) A) :=
-  Functor.sheafPullbackId' (smallEtaleBaseChange_idIso B X) A _
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackIdIso (X : B.Scheme) (A : Type u₁) [Category.{v₁} A]
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (𝟙 X)).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).IsRightAdjoint] :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (𝟙 X)).sheafPullback A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≅
+      𝟭 (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) A) :=
+  Stacks.CategoryTheory.Functor.sheafPullbackId' (Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X) A _
 
 /-- **Stacks 021J.** Inverse image along a composite of morphisms of a big étale site is the
 composite of the inverse images, for any coefficient category. -/
 @[stacks 021J "small étale inverse images, general coefficients"]
-public def smallEtaleSheafPullbackCompIso (X Y Z : B.Scheme) (f : X ⟶ Y) (g : Y ⟶ Z)
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso (X Y Z : B.Scheme) (f : X ⟶ Y) (g : Y ⟶ Z)
     (A : Type u₁) [Category.{v₁} A]
-    [((smallEtaleBaseChange B g).sheafPushforwardContinuous A
-      (SmallEtale.topology B Z.obj Z.property)
-      (SmallEtale.topology B Y.obj Y.property)).IsRightAdjoint]
-    [((smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
-    [((smallEtaleBaseChange B (f ≫ g)).sheafPushforwardContinuous A
-      (SmallEtale.topology B Z.obj Z.property)
-      (SmallEtale.topology B X.obj X.property)).IsRightAdjoint] :
-    (smallEtaleBaseChange B g).sheafPullback A
-        (SmallEtale.topology B Z.obj Z.property)
-        (SmallEtale.topology B Y.obj Y.property) ⋙
-      (smallEtaleBaseChange B f).sheafPullback A
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property) ≅
-    (smallEtaleBaseChange B (f ≫ g)).sheafPullback A
-      (SmallEtale.topology B Z.obj Z.property)
-      (SmallEtale.topology B X.obj X.property) :=
-  Functor.sheafPullbackComp' (smallEtaleBaseChange_compIso B X Y Z f g).val A _ _ _
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)).IsRightAdjoint]
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (f ≫ g)).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).IsRightAdjoint] :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) ⋙
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≅
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (f ≫ g)).sheafPullback A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) :=
+  Stacks.CategoryTheory.Functor.sheafPullbackComp' (Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso B X Y Z f g).val A _ _ _
 
 end AlgebraicGeometry
 

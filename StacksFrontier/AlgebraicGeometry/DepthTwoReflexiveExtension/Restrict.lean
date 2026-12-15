@@ -220,20 +220,20 @@ variable [IsLocallyNoetherian X]
 packaged so the stalkwise criterion applies to it.  Coherence of the dual is Stacks 01Y2 at
 target the structure sheaf, proved as
 `Stacks.AlgebraicGeometry.InternalHomLocalKernel.isCoherent_dualSheaf`. -/
-theorem isFinitePresentation_dualSheaf (F : X.Modules) (hF : F.IsCoherent) :
+theorem isFinitePresentation_dualSheaf (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     (dualSheaf F).IsFinitePresentation :=
   let := InternalHomLocalKernel.isCoherent_dualSheaf F hF
   CoherentTFAE.isFinitePresentation_of_isCoherent' (dualSheaf F)
 
 /-- A coherent module and its dual are finitely presented. -/
-private theorem isFinitePresentation_and_dualSheaf (F : X.Modules) (hc : F.IsCoherent) :
+private theorem isFinitePresentation_and_dualSheaf (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F)) :
     F.IsFinitePresentation ∧ (dualSheaf F).IsFinitePresentation :=
   let := hc
   ⟨CoherentTFAE.isFinitePresentation_of_isCoherent' F, isFinitePresentation_dualSheaf F hc⟩
 
 /-- **Reflexivity of a coherent module restricts to an open subscheme.**  This is the
 open-immersion case of the reflexivity half of [Stacks, Tag 0EBF]. -/
-theorem isReflexive_restrict (U : X.Opens) (F : X.Modules) (hc : F.IsCoherent)
+theorem isReflexive_restrict (U : X.Opens) (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F))
     (hr : IsReflexive F) : IsReflexive (F.restrict U.ι) := by
   let : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   obtain ⟨_, _⟩ := isFinitePresentation_and_dualSheaf F hc
@@ -244,7 +244,7 @@ theorem isReflexive_restrict (U : X.Opens) (F : X.Modules) (hc : F.IsCoherent)
     (restrictStalkSemilinearEquiv U F y) (isReflexive_stalk_of_isReflexive F hr y.val)
 
 /-- **Reflexivity of a coherent module is local on an open cover.** -/
-theorem isReflexive_of_forall_isReflexive_restrict (F : X.Modules) (hc : F.IsCoherent)
+theorem isReflexive_of_forall_isReflexive_restrict (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F))
     {I : Type u} (V : I → X.Opens) (hV : iSup V = ⊤)
     (h : ∀ i, IsReflexive (F.restrict (V i).ι)) : IsReflexive F := by
   obtain ⟨_, _⟩ := isFinitePresentation_and_dualSheaf F hc

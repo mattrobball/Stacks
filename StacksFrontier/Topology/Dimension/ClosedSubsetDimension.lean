@@ -17,6 +17,7 @@ closure of the generic point of its largest member, and that generic point is a 
   quasi-sober space satisfies `dim(closure {x}) ≤ d`, then `dim(S) ≤ d`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Order Set TopologicalSpace
@@ -83,3 +84,4 @@ theorem topologicalKrullDim_le_of_forall_closure [QuasiSober X] {S : Set X} (hS 
   exact le_iSup_of_le (LTSeries.mk p.length F hFmono) le_rfl
 
 end
+end Stacks

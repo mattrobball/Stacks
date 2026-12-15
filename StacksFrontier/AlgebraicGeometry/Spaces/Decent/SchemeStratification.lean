@@ -47,17 +47,19 @@ of `X` whose strata have quasi-compact separated schemes as surjective étale ne
 * [Stacks Project, Tag 03I8](https://stacks.math.columbia.edu/tag/03I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed subspaces met isomorphically by a chart -/
 
@@ -98,7 +100,7 @@ structure SchemeStratification (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
   isClosedSubspace_stratum : ∀ p, IsClosedSubspace B S hS (stratum p)
   /-- Each stratum is reduced, étale locally. -/
   isReduced_stratum : ∀ p, HasEtaleLocalProperty B S hS (stratum p).toFunctor
-    (fun Y : Scheme.{u} => IsReduced Y)
+    (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
   /-- The `p`-th stratum is supported on the points of the `p`-th member of the chain which are not
   points of the next one. -/
   range_stratum : ∀ p, Set.range (pointsMap B S hS (stratum p).toFunctor
@@ -106,10 +108,10 @@ structure SchemeStratification (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
     Set.range (pointsMap B S hS (openPart p).toFunctor (openPart p).ι) \
       Set.range (pointsMap B S hS (openPart (p + 1)).toFunctor (openPart (p + 1)).ι)
   /-- Each chart is a separated scheme. -/
-  isSeparated_chart : ∀ p, Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (chart p))
+  isSeparated_chart : ∀ p, AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (chart p))
   /-- Each chart morphism is surjective. -/
   surjective_chartHom : ∀ p, (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (chartHom p)
   /-- Each chart morphism is étale. -/
   isEtale_chartHom : ∀ p, IsEtale B S hS (chartHom p)
@@ -165,7 +167,7 @@ empty open subspace. -/
 theorem exists_pos_eq_sheafify_bot_of_isReasonableSpace
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hr : IsReasonableSpace B S hS X)
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {a : yoneda.obj V ⟶ X} (ha : IsEtale B S hS a)
     (U : ℕ → Subfunctor X) (hUopen : ∀ p, IsOpenSubspace B S hS (U p))
     (hdeg : ∀ (p : ℕ) (x : points B S hS X),
@@ -203,11 +205,11 @@ theorem exists_finiteFiltration_of_compactSpace (strat : SchemeStratification B 
           (Set.range (pointsMap B S hS (T p).toFunctor ((T p).ι ≫ (U p.val).ι)) =
             Set.range (pointsMap B S hS (U p.val).toFunctor (U p.val).ι) \
               Set.range (pointsMap B S hS (U (p.val + 1)).toFunctor (U (p.val + 1)).ι)) ∧
-          HasEtaleLocalProperty B S hS (T p).toFunctor (fun Y : Scheme.{u} => IsReduced Y) ∧
+          HasEtaleLocalProperty B S hS (T p).toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
           CompactSpace ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
-          Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
+          AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
           (MorphismProperty.inverseImage
-            (@Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf (f p) ∧
           IsEtale B S hS (f p) ∧
           IsIso (pullback.fst (T p).ι (f p)) :=
@@ -224,3 +226,4 @@ end SchemeStratification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

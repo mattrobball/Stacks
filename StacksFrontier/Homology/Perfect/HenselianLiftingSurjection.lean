@@ -47,7 +47,8 @@ with `R ⧸ I ⊗_R -` by conjugating the composite of restrictions of scalars.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
   StacksDraft.DerivedModel StacksDraft.PseudoCoherence
 
 universe w w' w'' u
@@ -488,3 +489,4 @@ theorem exists_finiteProjective_lift_iso_of_surjective
 end Surjection
 
 end StacksDraft.Perfect
+end Stacks

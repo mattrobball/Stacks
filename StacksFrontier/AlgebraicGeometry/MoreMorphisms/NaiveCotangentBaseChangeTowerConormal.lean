@@ -102,9 +102,9 @@ noncomputable section
 
 section TwoStepUnit
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
@@ -340,7 +340,7 @@ end UnitSections
 
 section SitesComparison
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite
 
 namespace Stacks.Conormal.Sites
@@ -591,9 +591,9 @@ end TowerRings
 
 section TowerConormal
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.SheafifyStalk (unitApp)
@@ -787,9 +787,9 @@ end TowerConormal
 
 section ConormalBaseChange
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.SheafifyStalk (unitApp)
@@ -880,9 +880,9 @@ end ConormalBaseChange
 
 section Assembly
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 
 namespace Stacks.NaiveCotangentPulledImmersion
@@ -952,9 +952,9 @@ end Assembly
 
 section HomologyNegOne
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.NaiveCotangentFlatBaseChange
 

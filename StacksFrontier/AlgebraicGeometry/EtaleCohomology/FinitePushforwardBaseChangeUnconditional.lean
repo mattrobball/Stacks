@@ -44,9 +44,10 @@ composites and along the base-change comparison.
   finite, the base-change comparison `g⁻¹ f_* F ⟶ f'_* (g')⁻¹ F` is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u v
 
@@ -55,6 +56,7 @@ namespace CategoryTheory
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -81,7 +83,7 @@ end CartesianLifts
 
 section Conservativity
 
-variable (X : Scheme.{u}) (hX : B.Contains X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 variable {F G : Sheaf (SmallEtale.topology B X hX) (Type (max (u + 1) v))}
 
 /-- Local surjectivity of a morphism of sheaves of sets from surjectivity on all stalks at
@@ -214,7 +216,7 @@ lifts of `y` through `f'` correspond, by composition with `g'`, to the lifts of 
 public def finiteBaseChangeStalkEquivUniv
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y'.obj)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (y : GeometricPoint Y'.obj)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v))) :
     etaleStalk B Y'.obj Y'.property y
         (((B.smallPushforward f' (Type (max (u + 1) v))).obj
@@ -222,7 +224,7 @@ public def finiteBaseChangeStalkEquivUniv
       etaleStalk B Y'.obj Y'.property y
         (((B.smallInverseImage g (Type (max (u + 1) v))).obj
           ((B.smallPushforward f (Type (max (u + 1) v))).obj F)).obj) :=
-  haveI : IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
+  haveI : AlgebraicGeometry.IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
   (finitePushforwardStalkEquivUniv B f' y ((B.smallInverseImage g' (Type (max (u + 1) v))).obj
     F)).trans (((Equiv.piCongr (cartesianLiftEquiv B g' f' f g sq y) fun p =>
       ((smallEtalePullbackStalkIsoUniv B g'
@@ -238,7 +240,7 @@ point of `Y'` is the bijection `AlgebraicGeometry.finiteBaseChangeStalkEquivUniv
 public theorem isIso_smallEtaleBaseChangeNatTrans_of_stalkMap_eq_univ
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
     (h : g' ≫ f = f' ≫ g)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v)))
     (hstalk : ∀ (y : GeometricPoint Y'.obj)
@@ -477,7 +479,7 @@ theorem unit_comp_smallEtaleBaseChangeNatTrans_univ (h : g' ≫ f = f' ≫ g)
           (((mateEquiv (B.smallPullbackAdjunction g' (Type (max (u + 1) v)))
             (B.smallPullbackAdjunction g (Type (max (u + 1) v)))).symm
             (smallEtaleBaseChangeMateUniv B g' f' f g h)).app F) :=
-  unit_mateEquiv_symm' (B.smallPullbackAdjunction g' (Type (max (u + 1) v)))
+  CategoryTheory.unit_mateEquiv_symm' (B.smallPullbackAdjunction g' (Type (max (u + 1) v)))
     (B.smallPullbackAdjunction g (Type (max (u + 1) v))) (smallEtaleBaseChangeMateUniv B g' f' f g
         h) F
 
@@ -575,10 +577,10 @@ comparison `g⁻¹ f_* F ⟶ f'_* (g')⁻¹ F` is an isomorphism. -/
 theorem isIso_smallEtaleBaseChangeNatTrans_univ
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v))) :
     IsIso ((smallEtaleBaseChangeNatTransUniv B g' f' f g h).app F) := by
-  have hf' : IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
+  have hf' : AlgebraicGeometry.IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
   refine isIso_smallEtaleBaseChangeNatTrans_of_stalkMap_eq_univ.{u, v} B g' f' f g sq h F ?_
   intro y z
   refine (finitePushforwardStalkEquivUniv B f' y ((B.smallInverseImage g' (Type (max (u + 1)
@@ -615,3 +617,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,6 +46,7 @@ No tag attribute: [Stacks, Tag 0BD7] has no statement about one point of the bas
 * [Stacks Project, Tag 02AR](https://stacks.math.columbia.edu/tag/02AR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -55,21 +56,22 @@ open CategoryTheory TopologicalSpace Opposite
 open scoped nonZeroDivisors
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
+variable (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
 
 /-- On an integral scheme a section over an open with one nonzero germ is a nonzerodivisor. -/
 private theorem mem_nonZeroDivisors_of_germ_ne_zero {W : Y.Opens} {y : Y} (hyW : y ∈ W)
     (g : Γ(Y, W)) (hg : Y.presheaf.germ W y hyW g ≠ 0) : g ∈ (Γ(Y, W))⁰ := by
   have : Nonempty W := ⟨⟨y, hyW⟩⟩
-  have : IsDomain Γ(Y, W) := IsIntegral.component_integral W
+  have : IsDomain Γ(Y, W) := AlgebraicGeometry.IsIntegral.component_integral W
   exact mem_nonZeroDivisors_of_ne_zero fun h0 => hg (by rw [h0, map_zero])
 
 /-- **On an integral scheme a section of an affine open with one nonzero germ is a
 denominator.** The ring of sections is a domain, so the section is a nonzerodivisor, and on an
 affine open the denominator submonoid of the total quotient presheaf is exactly the
 nonzerodivisors. -/
-theorem mem_submonoidPresheafOfStalk_of_germ_ne_zero {W : Y.Opens} (hW : IsAffineOpen W) {y : Y}
+theorem mem_submonoidPresheafOfStalk_of_germ_ne_zero {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {y : Y}
     (hyW : y ∈ W) (g : Γ(Y, W)) (hg : Y.presheaf.germ W y hyW g ≠ 0) :
     g ∈ (Y.presheaf.submonoidPresheafOfStalk fun z => (Y.presheaf.stalk z)⁰).obj (op W) := by
   rw [submonoidPresheafOfStalk_obj_eq_nonZeroDivisors Y W hW]
@@ -81,15 +83,15 @@ neighbourhood of `y`, with `g'` a nonzerodivisor there whose image in `𝒦_Y` i
 section `q` is the quotient `r' / g'`. -/
 theorem exists_isAffineOpen_nhds_mul_toTotalQuotientSheaf_eq {y : Y}
     (g r : Y.presheaf.stalk y) (hg : g ≠ 0) :
-    ∃ (W : Y.Opens) (hyW : y ∈ W), IsAffineOpen W ∧
-      ∃ (g' r' : Γ(Y, W)) (q : Y.totalQuotientSheaf.presheaf.obj (op W)),
+    ∃ (W : Y.Opens) (hyW : y ∈ W), AlgebraicGeometry.IsAffineOpen W ∧
+      ∃ (g' r' : Γ(Y, W)) (q : (Scheme.totalQuotientSheaf Y).presheaf.obj (op W)),
         Y.presheaf.germ W y hyW g' = g ∧ Y.presheaf.germ W y hyW r' = r ∧
           g' ∈ (Γ(Y, W))⁰ ∧
-            q * Y.toTotalQuotientSheaf.hom.app (op W) g' =
-              Y.toTotalQuotientSheaf.hom.app (op W) r' := by
+            q * (Scheme.toTotalQuotientSheaf Y).hom.app (op W) g' =
+              (Scheme.toTotalQuotientSheaf Y).hom.app (op W) r' := by
   obtain ⟨W₁, hyW₁, g₁, hg₁⟩ := Y.presheaf.exists_germ_eq g
   obtain ⟨W₂, hW₂₁, hyW₂, r₂, hr₂⟩ := Y.presheaf.exists_le_germ_eq r hyW₁
-  obtain ⟨W, hWaff, hyW, hWW₂⟩ := exists_isAffineOpen_mem_and_subset hyW₂
+  obtain ⟨W, hWaff, hyW, hWW₂⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hyW₂
   obtain ⟨g', r', hgW, hrW⟩ : ∃ g' r' : Γ(Y, W),
       Y.presheaf.germ W y hyW g' = g ∧ Y.presheaf.germ W y hyW r' = r :=
     ⟨Y.presheaf.map (homOfLE ((hWW₂ : W ≤ W₂).trans hW₂₁)).op g₁,
@@ -97,18 +99,19 @@ theorem exists_isAffineOpen_nhds_mul_toTotalQuotientSheaf_eq {y : Y}
       (TopCat.Presheaf.germ_res_apply Y.presheaf _ y hyW g₁).trans hg₁,
       (TopCat.Presheaf.germ_res_apply Y.presheaf _ y hyW r₂).trans hr₂⟩
   have hnz : g' ∈ (Γ(Y, W))⁰ := mem_nonZeroDivisors_of_germ_ne_zero Y hyW g' (by rwa [hgW])
-  have hunit : IsUnit (Y.toTotalQuotientSheaf.hom.app (op W) g') := by
+  have hunit : IsUnit ((Scheme.toTotalQuotientSheaf Y).hom.app (op W) g') := by
     rw [Scheme.toTotalQuotientSheaf_app_apply]
     exact (isUnit_toTotalQuotientPresheaf_app Y.presheaf
       (by rwa [submonoidPresheafOfStalk_obj_eq_nonZeroDivisors Y W hWaff])).map
       ((toSheafify (Opens.grothendieckTopology Y)
         Y.presheaf.totalQuotientPresheaf).app (op W)).hom
   obtain ⟨u, hu⟩ := hunit
-  refine ⟨W, hyW, hWaff, g', r', (↑u⁻¹ : Y.totalQuotientSheaf.presheaf.obj (op W)) *
-      Y.toTotalQuotientSheaf.hom.app (op W) r', hgW, hrW, hnz, ?_⟩
-  rw [← hu, mul_comm (↑u⁻¹ : Y.totalQuotientSheaf.presheaf.obj (op W)), mul_assoc,
+  refine ⟨W, hyW, hWaff, g', r', (↑u⁻¹ : (Scheme.totalQuotientSheaf Y).presheaf.obj (op W)) *
+      (Scheme.toTotalQuotientSheaf Y).hom.app (op W) r', hgW, hrW, hnz, ?_⟩
+  rw [← hu, mul_comm (↑u⁻¹ : (Scheme.totalQuotientSheaf Y).presheaf.obj (op W)), mul_assoc,
     u.inv_mul, mul_one]
 
 end AlgebraicGeometry
 
 end
+end Stacks

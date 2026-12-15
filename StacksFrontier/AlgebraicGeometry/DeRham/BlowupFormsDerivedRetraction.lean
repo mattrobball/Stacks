@@ -195,13 +195,13 @@ variable {S X X' : Scheme.{u}} (f : X ⟶ S) (b : X' ⟶ X)
 `0` of the derived category of `𝒪_X`-modules. -/
 abbrev formsSingle (a : ℤ) : DerivedCategory X.Modules :=
   (DerivedCategory.singleFunctor X.Modules 0).obj
-    (Scheme.Hom.relativeDifferentialForms f a)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)
 
 /-- The derived direct image `Rb_*Ω^a_{X'/S}` along `b : X' ⟶ X` of the sheaf of relative
 differential `a`-forms of `X'` over `S`, as an object of `D(𝒪_X)`.  Here `X'` carries the
 structure morphism `b ≫ f` to the base. -/
 abbrev formsDerivedDirectImageObj (a : ℤ) : DerivedCategory X.Modules :=
-  (schemeDerivedPushforward b).obj (formsSingle (b ≫ f) a)
+  (AlgebraicGeometry.schemeDerivedPushforward b).obj (formsSingle (b ≫ f) a)
 
 /-- **The canonical map `Ω^a_{X/S} ⟶ Rb_*Ω^a_{X'/S}` in `D(𝒪_X)`**, for a morphism
 `b : X' ⟶ X` of schemes over `S`.
@@ -214,14 +214,14 @@ homotopy category are what transport the one into the source of the other. -/
 def formsDerivedDirectImage (a : ℤ) :
     formsSingle f a ⟶ formsDerivedDirectImageObj f b a :=
   let F := Scheme.Modules.pushforward b
-  let N := Scheme.Hom.relativeDifferentialForms (b ≫ f) a
+  let N := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (b ≫ f) a
   (DerivedCategory.singleFunctor X.Modules 0).map
-      (Scheme.Hom.formsDirectImageComparison b f a) ≫
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison b f a) ≫
     (DerivedCategory.singleFunctorIsoCompQh X.Modules 0).hom.app (F.obj N) ≫
-    DerivedCategory.Qh.map ((F.mapHomotopyCategorySingleFunctor 0).inv.app N) ≫
-    (schemeDerivedPushforwardUnit b).app
+    DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor F 0)).inv.app N) ≫
+    (AlgebraicGeometry.schemeDerivedPushforwardUnit b).app
       ((HomotopyCategory.singleFunctor X'.Modules 0).obj N) ≫
-    (schemeDerivedPushforward b).map
+    (AlgebraicGeometry.schemeDerivedPushforward b).map
       ((DerivedCategory.singleFunctorIsoCompQh X'.Modules 0).inv.app N)
 
 /-! ### The retraction along a blowup -/
@@ -231,13 +231,13 @@ variable (I : X.IdealSheafData)
 /-- The derived direct image `Rb_*Ω^a_{X'/S}` for `b : X' ⟶ X` the blowing up of `X` along the
 closed subscheme cut out by `I`. -/
 abbrev blowUpFormsObj (a : ℤ) : DerivedCategory X.Modules :=
-  formsDerivedDirectImageObj f (blowUpToBase I) a
+  formsDerivedDirectImageObj f (AlgebraicGeometry.blowUpToBase I) a
 
 /-- The canonical map `Ω^a_{X/S} ⟶ Rb_*Ω^a_{X'/S}` of `D(𝒪_X)` for `b : X' ⟶ X` the blowing up
 of `X` along the closed subscheme cut out by `I`.  This is the arrow whose retraction
 [Stacks, Tag 0G5J] is about. -/
 abbrev blowUpFormsDerivedDirectImage (a : ℤ) : formsSingle f a ⟶ blowUpFormsObj f I a :=
-  formsDerivedDirectImage f (blowUpToBase I) a
+  formsDerivedDirectImage f (AlgebraicGeometry.blowUpToBase I) a
 
 /-- **Stacks Project, Tag 0G5J**, granted its two inputs.  Let `f : X ⟶ S` be smooth, let
 `I` cut out a closed subscheme of `X` smooth over `S`, and let `b : X' ⟶ X` be the blowing up of

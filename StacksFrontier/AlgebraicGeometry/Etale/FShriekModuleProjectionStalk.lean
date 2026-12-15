@@ -52,16 +52,18 @@ reduction and the germ formula that proof consumes.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
-  (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 attribute [local instance] moduleSheafMonoidal
 attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
@@ -121,3 +123,4 @@ public theorem toPresheafFiber_modFiniteSupportTensorPresheafMap
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

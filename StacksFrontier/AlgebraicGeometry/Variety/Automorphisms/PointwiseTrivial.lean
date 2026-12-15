@@ -74,9 +74,10 @@ dimension of that component as a subspace of `X`.
 * [Stacks Project, Tag 0G05](https://stacks.math.columbia.edu/tag/0G05)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
@@ -505,97 +506,98 @@ theorem AlgHom.exists_comap_eq_ne_id_of_finite_field (p : ℕ) [hp : Fact p.Prim
     exact hp.out.one_lt.ne' (Nat.dvd_one.mp ⟨g.natDegree, hdeg.symm⟩)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An endomorphism of a scheme fixing every point preserves every open subset. -/
-lemma preimage_eq_of_apply_eq {X : Scheme.{u}} (f : X ⟶ X)
+lemma preimage_eq_of_apply_eq {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X)
     (hpoints : ∀ x : X, f x = x) (U : X.Opens) : f ⁻¹ᵁ U = U := by
   ext x
   change f x ∈ U ↔ x ∈ U
   rw [hpoints x]
 
 /-- The restriction of a point-fixing endomorphism to an open subset fixes every point. -/
-lemma resLE_apply_eq_of_apply_eq {X : Scheme.{u}} (f : X ⟶ X)
+lemma resLE_apply_eq_of_apply_eq {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X)
     (hpoints : ∀ x : X, f x = x) (U : X.Opens) (x : U) :
     f.resLE U U (by rw [preimage_eq_of_apply_eq f hpoints]) x = x := by
   apply Subtype.ext
-  rw [Scheme.Hom.coe_resLE_apply, hpoints]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply, hpoints]
 
 /-- An endomorphism fixing every point is the identity as soon as its restriction to every
 affine open subset is. -/
-lemma eq_id_of_resLE_eq_id {X : Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x)
+lemma eq_id_of_resLE_eq_id {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x)
     (hlocal : ∀ U : X.affineOpens,
       f.resLE U.val U.val (by rw [preimage_eq_of_apply_eq f hpoints]) = 𝟙 U.val.toScheme) :
     f = 𝟙 X := by
-  apply Scheme.hom_ext_of_forall
+  apply AlgebraicGeometry.Scheme.hom_ext_of_forall
   intro x
   obtain ⟨_, ⟨U, hU, rfl⟩, hx, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   refine ⟨U, hx, ?_⟩
-  rw [← Scheme.Hom.resLE_comp_ι f
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f
     (show U ≤ f ⁻¹ᵁ U by rw [preimage_eq_of_apply_eq f hpoints]), hlocal ⟨U, hU⟩]
   simp
 
 /-- On an affine scheme, an endomorphism fixing every point induces the identity on the prime
 spectrum of the ring of global sections. -/
-private lemma comap_appTop_eq_of_apply_eq {X : Scheme.{u}} [IsAffine X] (f : X ⟶ X)
+private lemma comap_appTop_eq_of_apply_eq {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ X)
     (hpoints : ∀ x : X, f x = x) (P : PrimeSpectrum Γ(X, ⊤)) :
     PrimeSpectrum.comap f.appTop.hom P = P := by
   obtain ⟨x, rfl⟩ := X.isoSpec.hom.homeomorph.surjective P
-  have heq := congrArg (fun g : X ⟶ Spec Γ(X, ⊤) ↦ g x) (Scheme.isoSpec_hom_naturality f)
-  simp only [Scheme.Hom.comp_apply, Spec.map_apply, hpoints] at heq
+  have heq := congrArg (fun g : X ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) ↦ g x) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f)
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Spec.map_apply, hpoints] at heq
   exact heq
 
 /-- The `k`-algebra structure on the global sections of a scheme over `Spec k`. -/
 @[instance_reducible]
-private noncomputable def algebraΓOfOver {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) : Algebra k Γ(X, ⊤) :=
-  (p.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
+private noncomputable def algebraΓOfOver {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) : Algebra k Γ(X, ⊤) :=
+  (p.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
 
 /-- Global sections of an affine scheme locally of finite type over a field form an algebra of
 finite type. -/
-private lemma finiteType_algebraΓ {k : Type u} [Field k] {X : Scheme.{u}} [IsAffine X]
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] :
+private lemma finiteType_algebraΓ {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] :
     letI := algebraΓOfOver p
     Algebra.FiniteType k Γ(X, ⊤) := by
   let := algebraΓOfOver p
   have hfinite : p.appTop.hom.FiniteType :=
-    HasRingHomProperty.appTop (@LocallyOfFiniteType) p ‹LocallyOfFiniteType p›
+    AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) p ‹AlgebraicGeometry.LocallyOfFiniteType p›
   exact RingHom.finiteType_algebraMap.mp (hfinite.comp (RingHom.FiniteType.of_surjective _
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective))
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective))
 
 /-- An endomorphism over `Spec k` of an affine scheme is a `k`-algebra endomorphism of its
 global sections. -/
-private noncomputable def algHomAppTopOfOver {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (f : X ⟶ X) (hf : f ≫ p = p) :
+private noncomputable def algHomAppTopOfOver {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (f : X ⟶ X) (hf : f ≫ p = p) :
     letI := algebraΓOfOver p
     Γ(X, ⊤) →ₐ[k] Γ(X, ⊤) :=
   letI := algebraΓOfOver p
   { f.appTop.hom with
     commutes' := fun c ↦ by
-      have h := congrArg (fun g : X ⟶ Spec (.of k) ↦ g.appTop) hf
-      exact congrArg (fun g : Γ(Spec (.of k), ⊤) ⟶ Γ(X, ⊤) ↦
-        g ((Scheme.ΓSpecIso (.of k)).inv c)) h }
+      have h := congrArg (fun g : X ⟶ AlgebraicGeometry.Spec (.of k) ↦ g.appTop) hf
+      exact congrArg (fun g : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ Γ(X, ⊤) ↦
+        g ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c)) h }
 
 /-- The `n`-fold composite of a point-fixing endomorphism fixes every point. -/
-private lemma iterate_apply_eq {X : Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x) (n : ℕ)
+private lemma iterate_apply_eq {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x) (n : ℕ)
     (x : X) : ((fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X)) x = x := by
   induction n with
   | zero => simp
-  | succ n ih => rw [Function.iterate_succ_apply', Scheme.Hom.comp_apply, ih, hpoints]
+  | succ n ih => rw [Function.iterate_succ_apply', AlgebraicGeometry.Scheme.Hom.comp_apply, ih, hpoints]
 
 /-- The `n`-fold composite of an endomorphism acts on global sections by the `n`-fold iterate. -/
-private lemma iterate_appTop {X : Scheme.{u}} (f : X ⟶ X) (n : ℕ) (a : Γ(X, ⊤)) :
+private lemma iterate_appTop {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) (n : ℕ) (a : Γ(X, ⊤)) :
     ((fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X)).appTop.hom a = (fun b ↦ f.appTop.hom b)^[n] a := by
   induction n generalizing a with
   | zero => simp
   | succ n ih =>
-    rw [Function.iterate_succ_apply', Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ih,
+    rw [Function.iterate_succ_apply', AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ih,
       Function.iterate_succ_apply]
 
 /-- Positive dimension of every irreducible component gives positive local dimension at every
 point. -/
-private lemma pos_topologicalKrullDimAt (k : Type u) [Field k] (X : Scheme.{u})
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+private lemma pos_topologicalKrullDimAt (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (hdim : ∀ Z ∈ irreducibleComponents X, 0 < topologicalKrullDim Z) (x : X) :
     0 < topologicalKrullDimAt X x := by
   obtain ⟨Z, hZ, -, hdimZ⟩ :=
@@ -604,8 +606,8 @@ private lemma pos_topologicalKrullDimAt (k : Type u) [Field k] (X : Scheme.{u})
 
 /-- On an affine scheme locally of finite type over a field whose local dimension is positive at
 every point, the quotient of the ring of global sections by a minimal prime is not a field. -/
-private lemma not_isField_quotient_of_mem_minimalPrimes {k : Type u} [Field k] {X : Scheme.{u}}
-    [IsAffine X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+private lemma not_isField_quotient_of_mem_minimalPrimes {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (hdim : ∀ x : X, 0 < topologicalKrullDimAt X x)
     {q : Ideal Γ(X, ⊤)} (hq : q ∈ minimalPrimes Γ(X, ⊤)) : ¬ IsField (Γ(X, ⊤) ⧸ q) := by
   intro hfield
@@ -614,7 +616,7 @@ private lemma not_isField_quotient_of_mem_minimalPrimes {k : Type u} [Field k] {
   have hqp : q.IsPrime := hq.1.1
   have hmax : q.IsMaximal := (Ideal.Quotient.maximal_ideal_iff_isField_quotient q).mpr hfield
   obtain ⟨x, hx⟩ := X.isoSpec.hom.homeomorph.surjective (⟨q, hqp⟩ : PrimeSpectrum Γ(X, ⊤))
-  have hzero : localKrullDim (PrimeSpectrum Γ(X, ⊤)) ⟨q, hqp⟩ = 0 := by
+  have hzero : TopologicalSpace.localKrullDim (PrimeSpectrum Γ(X, ⊤)) ⟨q, hqp⟩ = 0 := by
     rw [(PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k
       (⟨q, hqp⟩ : PrimeSpectrum Γ(X, ⊤))).2]
     have hset : {𝔪 : Ideal Γ(X, ⊤) |
@@ -628,14 +630,14 @@ private lemma not_isField_quotient_of_mem_minimalPrimes {k : Type u} [Field k] {
   have hposx : 0 < topologicalKrullDimAt (PrimeSpectrum Γ(X, ⊤)) ⟨q, hqp⟩ := by
     have h := hdim x
     rwa [topologicalKrullDimAt_eq_of_homeomorph X.isoSpec.hom.homeomorph x, hx] at h
-  rw [topologicalKrullDimAt_eq_localKrullDim, hzero] at hposx
+  rw [TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hzero] at hposx
   exact lt_irrefl _ hposx
 
 /-- An endomorphism over `k` of an affine reduced scheme locally of finite type over `k` which
 fixes every point is the identity, provided the local dimension is positive at every point and
 either `k` is infinite or the `n`-fold composite of the endomorphism is the identity. -/
-private lemma eq_id_of_isAffine_core {k : Type u} [Field k] {X : Scheme.{u}} [IsAffine X]
-    [IsReduced X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
+private lemma eq_id_of_isAffine_core {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsReduced X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
     (hpoints : ∀ x : X, f x = x) (hdim : ∀ x : X, 0 < topologicalKrullDimAt X x)
     (hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X) :
     f = 𝟙 X := by
@@ -650,19 +652,19 @@ private lemma eq_id_of_isAffine_core {k : Type u} [Field k] {X : Scheme.{u}} [Is
           = fun b ↦ f.appTop.hom b := rfl
       have h := iterate_appTop f n a
       rw [hfn] at h
-      simp only [Scheme.Hom.id_appTop] at h
+      simp only [AlgebraicGeometry.Scheme.Hom.id_appTop] at h
       rw [hcoe, ← h]
       rfl
   have hidentity := eq_id_of_comap_eq_of_forall_not_isField (algHomAppTopOfOver p f hf)
     (comap_appTop_eq_of_apply_eq f hpoints)
     (fun q hq ↦ not_isField_quotient_of_mem_minimalPrimes p hdim hq) hiter
-  exact ext_of_isAffine (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hidentity))
+  exact AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hidentity))
 
 /-- An endomorphism over `k` of an affine reduced scheme locally of finite type over `k` which
 fixes every point is the identity, provided every irreducible component has positive dimension
 and either `k` is infinite or the `n`-fold composite of the endomorphism is the identity. -/
-theorem eq_id_of_isAffine_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}} [IsAffine X]
-    [IsReduced X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
+theorem eq_id_of_isAffine_of_eq_on_points {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsReduced X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
     (hpoints : ∀ x : X, f x = x)
     (hdim : ∀ Z ∈ irreducibleComponents X, 0 < topologicalKrullDim Z)
     (hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X) :
@@ -670,20 +672,20 @@ theorem eq_id_of_isAffine_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}
   eq_id_of_isAffine_core p f hf hpoints (pos_topologicalKrullDimAt k X p hdim) hk
 
 /-- Restrictions of equal endomorphisms to a stable open subset agree. -/
-private lemma resLE_eq_resLE {X : Scheme.{u}} {U : X.Opens} {g h : X ⟶ X} (hgh : g = h)
+private lemma resLE_eq_resLE {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {g h : X ⟶ X} (hgh : g = h)
     (eg : U ≤ g ⁻¹ᵁ U) (eh : U ≤ h ⁻¹ᵁ U) : g.resLE U U eg = h.resLE U U eh := by
   subst hgh
   rfl
 
 /-- The restriction of the identity to an open subset is the identity. -/
-private lemma resLE_id_eq_id {X : Scheme.{u}} (U : X.Opens) (e : U ≤ (𝟙 X) ⁻¹ᵁ U) :
-    Scheme.Hom.resLE (𝟙 X) U U e = 𝟙 U.toScheme := by
-  rw [← cancel_mono U.ι, Scheme.Hom.resLE_comp_ι]
+private lemma resLE_id_eq_id {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (e : U ≤ (𝟙 X) ⁻¹ᵁ U) :
+    AlgebraicGeometry.Scheme.Hom.resLE (𝟙 X) U U e = 𝟙 U.toScheme := by
+  rw [← cancel_mono U.ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   simp
 
 /-- Restricting the `n`-fold composite of a point-fixing endomorphism to an open subset is the
 `n`-fold composite of the restriction. -/
-private lemma iterate_resLE {X : Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x)
+private lemma iterate_resLE {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x)
     (U : X.Opens) (n : ℕ) :
     ∀ (g : X ⟶ X) (_ : (fun h : X ⟶ X ↦ h ≫ f)^[n] (𝟙 X) = g) (eg : U ≤ g ⁻¹ᵁ U),
       (fun h : U.toScheme ⟶ U.toScheme ↦
@@ -698,7 +700,7 @@ private lemma iterate_resLE {X : Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X,
     have en : U ≤ ((fun h : X ⟶ X ↦ h ≫ f)^[n] (𝟙 X)) ⁻¹ᵁ U :=
       (preimage_eq_of_apply_eq _ (iterate_apply_eq f hpoints n) U).ge
     rw [Function.iterate_succ_apply', ih _ rfl en]
-    exact (Scheme.Hom.resLE_comp_resLE _ en f _).trans
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE _ en f _).trans
       (resLE_eq_resLE
         ((Function.iterate_succ_apply' (fun h : X ⟶ X ↦ h ≫ f) n (𝟙 X)).symm.trans hg) _ _)
 
@@ -710,19 +712,19 @@ a finite field the order of the endomorphism is carried as an explicit hypothesi
 -- own input, and eq_id_of_isIso_of_eq_on_points (PointwiseTrivialAut.lean) assumes nothing about
 -- the base field.
 -- A tag does not go on a declaration proved under hypotheses the source does not make.
-theorem eq_id_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}} [IsReduced X]
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
+theorem eq_id_of_eq_on_points {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
     (hpoints : ∀ x : X, f x = x)
     (hdim : ∀ Z ∈ irreducibleComponents X, 0 < topologicalKrullDim Z)
     (hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X) :
     f = 𝟙 X := by
   refine eq_id_of_resLE_eq_id f hpoints fun U ↦ ?_
-  have : IsAffine U.val.toScheme := U.property
-  have : IsReduced U.val.toScheme := isReduced_of_isOpenImmersion U.val.ι
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsReduced U.val.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion U.val.ι
   have hdimU : ∀ y : U.val.toScheme, 0 < topologicalKrullDimAt U.val.toScheme y := by
     intro y
     have h := pos_topologicalKrullDimAt k X p hdim y.val
-    rwa [U.val.isOpen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq y] at h
+    rwa [(Topology.IsOpenEmbedding.topologicalKrullDimAt_eq U.val.isOpen.isOpenEmbedding_subtypeVal y)] at h
   have hkU : Infinite k ∨ ∃ n, 0 < n ∧
       (fun g : U.val.toScheme ⟶ U.val.toScheme ↦
         g ≫ f.resLE U.val U.val (preimage_eq_of_apply_eq f hpoints U.val).ge)^[n] (𝟙 U.val.toScheme)
@@ -734,12 +736,12 @@ theorem eq_id_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}} [IsReduced
       exact resLE_id_eq_id U.val _
   refine eq_id_of_isAffine_core (U.val.ι ≫ p) _ ?_
     (resLE_apply_eq_of_apply_eq f hpoints U.val) hdimU hkU
-  rw [Scheme.Hom.resLE_comp_ι_assoc, hf]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, hf]
 
 /-- An endomorphism over `k` of an integral scheme of positive dimension, locally of finite type
 over `k`, which fixes every point of the underlying topological space is the identity. -/
-theorem eq_id_of_isIntegral_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}}
-    [IsIntegral X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
+theorem eq_id_of_isIntegral_of_eq_on_points {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (f : X ⟶ X) (hf : f ≫ p = p)
     (hpoints : ∀ x : X, f x = x) (hdim : 0 < topologicalKrullDim X)
     (hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X) :
     f = 𝟙 X := by
@@ -751,3 +753,4 @@ theorem eq_id_of_isIntegral_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

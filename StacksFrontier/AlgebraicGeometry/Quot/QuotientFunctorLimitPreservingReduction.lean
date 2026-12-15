@@ -47,15 +47,17 @@ over an affine base, in two steps.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -72,7 +74,7 @@ local instance (priority := high) hasPullback_presheaf_QuotientFunctorLimitPrese
 `a : U ⟶ X` which is locally of finite presentation. -/
 private theorem exists_affine_etale_surjective_lfp_of_isQuasiCompactSpace
     (X : AlgebraicSpaces B S hS) (hX : IsQuasiCompactSpace B S hS X.obj) :
-    ∃ (U : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    ∃ (U : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
       (a : (schemeSpaceFunctor B S hS).obj U ⟶ X), IsEtale B S hS a.hom ∧
         IsSurjective B S hS a.hom ∧ IsLocallyOfFinitePresentation B S hS a.hom := by
   obtain ⟨U, p, hU, hpsurj, hpet⟩ :=
@@ -87,17 +89,17 @@ scheme `T₀` of the site, and let `F` be a quasi-coherent module of finite pres
 every situation whose source is an affine scheme `U` over `T₀`, locally of finite presentation
 over it, and whose module is of finite presentation is. -/
 theorem limitPreserving_finitePresentationQuotientsFunctor_of_affineBase
-    {T₀ : BigFppfOver B S hS} (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    {T₀ : BigFppfOver B S hS} (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (X : AlgebraicSpaces B S hS) (f : X ⟶ (schemeSpaceFunctor B S hS).obj T₀)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : F.IsQuasicoherentOnSite)
-    (hF : F.IsFinitePresentationOnSite) (hlfp : IsLocallyOfFinitePresentation B S hS f.hom)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F)) (hlfp : IsLocallyOfFinitePresentation B S hS f.hom)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
-    (haff : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (haff : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀),
         IsLocallyOfFinitePresentation B S hS fU.hom →
       ∀ (F' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
           ((schemeSpaceFunctor B S hS).obj U).property)
-        (hF'q : F'.IsQuasicoherentOnSite), F'.IsFinitePresentationOnSite →
+        (hF'q : (SheafOfModules.IsQuasicoherentOnSite F')), (SheafOfModules.IsFinitePresentationOnSite F') →
         LimitPreserving.{u, u + 1, u, u} (QuotientSituation.mk _ _ fU F' hF'q).testScheme
           (QuotientSituation.mk _ _ fU F' hF'q).finitePresentationQuotientsFunctor) :
     LimitPreserving.{u, u + 1, u, u} (QuotientSituation.mk X _ f F hFq).testScheme
@@ -113,7 +115,7 @@ theorem limitPreserving_finitePresentationQuotientsFunctor_of_affineBase
     isQuasiCompactSpace_yoneda_of_isAffine B S hS U hU
   have hpf : IsQuasiCompact B S hS (a.hom ≫ f.hom) :=
     isQuasiCompact_yoneda_of_isAffine B S hS (a.hom ≫ f.hom) hU hT₀
-  have hRqc : IsQuasiCompactSpace B S hS (pullback a.hom a.hom) :=
+  have hRqc : IsQuasiCompactSpace B S hS (Limits.pullback a.hom a.hom) :=
     isQuasiCompactSpace_selfPullback B S hS a.hom f.hom (isAlgebraicSpace_yoneda B S hS U)
       (isAlgebraicSpace_yoneda B S hS T₀) hUqc hqs hpf
   let R := AlgebraicSpaces.fiberProduct B S hS a a
@@ -146,15 +148,15 @@ is limit preserving as soon as the functor of finitely presented quotients of ev
 whose source and base are affine schemes of the site, whose morphism is locally of finite
 presentation and whose module is of finite presentation is. -/
 theorem limitPreserving_finitePresentationQuotientsFunctor_of_affineCase
-    (D : QuotientSituation B S hS) (hF : D.F.IsFinitePresentationOnSite)
+    (D : QuotientSituation B S hS) (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (hfp : IsFinitePresentation B S hS D.f.hom)
-    (haff : ∀ (U T₀ : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) →
+    (haff : ∀ (U T₀ : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀),
         IsLocallyOfFinitePresentation B S hS fU.hom →
       ∀ (F' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
           ((schemeSpaceFunctor B S hS).obj U).property)
-        (hF'q : F'.IsQuasicoherentOnSite), F'.IsFinitePresentationOnSite →
+        (hF'q : (SheafOfModules.IsQuasicoherentOnSite F')), (SheafOfModules.IsFinitePresentationOnSite F') →
         LimitPreserving.{u, u + 1, u, u} (QuotientSituation.mk _ _ fU F' hF'q).testScheme
           (QuotientSituation.mk _ _ fU F' hF'q).finitePresentationQuotientsFunctor) :
     LimitPreserving.{u, u + 1, u, u} D.testScheme D.finitePresentationQuotientsFunctor :=
@@ -173,3 +175,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

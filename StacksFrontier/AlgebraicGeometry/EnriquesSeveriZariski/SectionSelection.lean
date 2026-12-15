@@ -185,7 +185,7 @@ restriction of `s` corresponds, under [Stacks, Tag 0098], to `1 ⊗ (germ of s a
 tensor vanishes because `𝔪_x` is the kernel of the stalk map at `z`
 (`AlgebraicGeometry.ker_stalkMap_genericPoint_eq_maximalIdeal`).  A section of an invertible
 module on an integral scheme with vanishing germ at the generic point is zero. -/
-theorem pullbackGlobalSection_eq_zero_of_mem_maximalSmul {X Z : Scheme.{u}} [IsIntegral Z]
+theorem pullbackGlobalSection_eq_zero_of_mem_maximalSmul {X Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian Z] (i : Z ⟶ X) [IsClosedImmersion i] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule Z ((Scheme.Modules.pullback i).obj A)] {x : X}
     (hx : i.base (genericPoint (Z : Type u)) = x) (s : Γ(A, ⊤))
@@ -198,7 +198,7 @@ theorem pullbackGlobalSection_eq_zero_of_mem_maximalSmul {X Z : Scheme.{u}} [IsI
       (Z.presheaf.stalk z) :=
     (i.stalkMap z).hom.toAlgebra
   have hker := AlgebraicGeometry.ker_stalkMap_genericPoint_eq_maximalIdeal i
-  have hgerm := Scheme.Modules.pullbackStalkEquiv_germ i A z ⊤
+  have hgerm := AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv_germ i A z ⊤
     (Set.mem_univ _) s
   have hzero : (1 : Z.presheaf.stalk z)
       ⊗ₜ[X.presheaf.stalk (x)]
@@ -221,7 +221,7 @@ theorem pullbackGlobalSection_eq_zero_of_mem_maximalSmul {X Z : Scheme.{u}} [IsI
   have hg0 : (((Scheme.Modules.pullback i).obj A).presheaf.Γgerm
       z).hom
       (Stacks.NonvanishingPullback.pullbackGlobalSection i A s) = 0 :=
-    (map_eq_zero_iff _ (Scheme.Modules.pullbackStalkEquiv i A
+    (map_eq_zero_iff _ (AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv i A
       z).injective).1 (hgerm.trans hzero)
   by_contra hne
   exact Stacks.AlgebraicGeometry.ReflexiveModules.Γgerm_genericPoint_ne_zero_of_ne_zero
@@ -240,7 +240,7 @@ degrees; a section vanishing at `x` restricts to zero on `Z`, so the vanishing s
 the kernel of the restriction, whose codimension is the dimension of `Γ(Z, (ℒ|_Z)^{⊗ d})`. -/
 theorem exists_forall_le_codim_vanishingSubmodule (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
-    [Stacks.Ample.IsInvertibleModule X L] (hL : Scheme.Modules.IsAmple X L)
+    [Stacks.Ample.IsInvertibleModule X L] (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L)
     (x : X) (hx : ¬ IsClosed ({x} : Set X)) (c : ℕ) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
       c + Module.finrank k (vanishingSubmodule k f L (d : ℤ) x) ≤
@@ -250,12 +250,12 @@ theorem exists_forall_le_codim_vanishingSubmodule (k : Type u) [Field k] {X : Sc
   set I : X.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
   have hrange : Set.range I.subschemeι.base = closure ({x} : Set X) := by
-    rw [hI, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; rfl
+    rw [hI, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; rfl
   have : IrreducibleSpace I.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
       rw [hrange]; exact (isIrreducible_singleton (x := x)).closure)
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : IsLocallyNoetherian I.subscheme := isLocallyNoetherian_of_isImmersion I.subschemeι
+  have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : IsLocallyNoetherian I.subscheme := AlgebraicGeometry.isLocallyNoetherian_of_isImmersion I.subschemeι
   have hgen : I.subschemeι.base (genericPoint (I.subscheme : Type u)) = x := by
     have h := (genericPoint_spec (I.subscheme : Type u)).image
       (f := I.subschemeι.base) I.subschemeι.base.hom.continuous
@@ -271,7 +271,7 @@ theorem exists_forall_le_codim_vanishingSubmodule (k : Type u) [Field k] {X : Sc
     Stacks.Algebraization.isInvertibleModule_tensorPowScheme X L (d : ℤ)
   have : Stacks.Ample.IsInvertibleModule I.subscheme ((Scheme.Modules.pullback I.subschemeι).obj
       (Stacks.Algebraization.tensorPowScheme X L (d : ℤ))) := inferInstance
-  have : (Stacks.Algebraization.tensorPowScheme X L (d : ℤ)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Algebraization.tensorPowScheme X L (d : ℤ))) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X _
   have hres : ∀ s, pullbackGlobalSectionsOverField k f I.subschemeι
       (Stacks.Algebraization.tensorPowScheme X L (d : ℤ)) s =

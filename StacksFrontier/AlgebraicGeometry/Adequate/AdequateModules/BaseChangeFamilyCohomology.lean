@@ -78,7 +78,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {T : Scheme.{u}} (C : BigSite τ T) {A : CommRingCat.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {T : Scheme.{u}} (C : BigSite τ T) {A : CommRingCat.{u}}
   {κ : Cardinal.{u}}
 
 /-- Sections over an object of the site are additive, `SheafOfModules.evaluation_additive` at
@@ -86,15 +86,15 @@ the structure sheaf of the site; recorded locally so that instance search sees i
 universe of the site's modules. -/
 local instance evaluation_additive_site (Y : C.categoryᵒᵖ) :
     (_root_.SheafOfModules.evaluation.{u} C.structureSheaf Y).Additive :=
-  SheafOfModules.evaluation_additive _ _
+  CategoryTheory.SheafOfModules.evaluation_additive _ _
 
 /-! ### Sections along a family of objects -/
 
 section SectionsAlong
 
-variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
+variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
   (φ : AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) ⟶
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) ⟶
     W.op ⋙ C.structureSheaf.obj)
 
 /-- **The sections of a sheaf of modules along a family of objects of the site**, as a
@@ -103,7 +103,7 @@ the ring map `φ`. -/
 public abbrev sectionsAlong :
     SheafOfModules.{u} C.structureSheaf ⥤
       AdequateFunctor.ModuleValuedFunctorOn.{u}
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) :=
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) :=
   SheafOfModules.forget C.structureSheaf ⋙ PresheafOfModules.pushforward.{u} φ
 
 /-- The sections along a family are additive: neither factor changes the underlying morphisms of
@@ -132,13 +132,13 @@ public theorem isZero_rightDerived_sectionsAlong (G : SheafOfModules.{u} C.struc
       (_root_.SheafOfModules.evaluation C.structureSheaf (op (W.obj X.unop)) :
         SheafOfModules.{u} C.structureSheaf ⥤ _) ⋙
         ModuleCat.restrictScalars (φ.app X).hom := Iso.refl _
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedCompIso (sectionsAlong C W φ)
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedCompIso (sectionsAlong C W φ)
     (PresheafOfModules.evaluation _ X) q).app G).symm
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedIsoOfNatIso e₂ q).app G)
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedIsoOfNatIso e₂ q).app G)
   let E : SheafOfModules.{u} C.structureSheaf ⥤ ModuleCat.{u} _ :=
     _root_.SheafOfModules.evaluation.{u} C.structureSheaf (op (W.obj X.unop))
   have : E.Additive := evaluation_additive_site C _
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedCompIso E
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedCompIso E
     (ModuleCat.restrictScalars (φ.app X).hom) q).app G)
   exact (ModuleCat.restrictScalars (φ.app X).hom).map_isZero (h X.unop)
 
@@ -181,9 +181,9 @@ public theorem isZero_rightDerived_evaluation_of_isAdequate
 section MayerVietorisDerived
 
 variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasInjectiveResolutions 𝒜]
-  {ℬ : Type*} [Category* ℬ] [Abelian ℬ] (P : ObjectProperty ℬ) [P.IsWeakSerreClass]
+  {ℬ : Type*} [Category* ℬ] [Abelian ℬ] (P : ObjectProperty ℬ) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
 
-omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [P.IsWeakSerreClass] in
+omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] in
 /-- The value at an object of a binary biproduct of functors is the binary biproduct of the
 values: the projections and inclusions of the biproduct of functors, evaluated at the object,
 form a bilimit bicone because `biprod.total` holds there. -/
@@ -202,14 +202,14 @@ public def biprodObjIso (G₁ G₂ : 𝒜 ⥤ ℬ) (X : 𝒜) : (G₁ ⊞ G₂).
       rw [← NatTrans.comp_app, ← NatTrans.comp_app, ← NatTrans.app_add, biprod.total]
       rfl))
 
-omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [P.IsWeakSerreClass] in
+omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] in
 /-- The forward map of `biprodObjIso` is the lift of the two projections evaluated at `X`. -/
 @[simp] public theorem biprodObjIso_hom (G₁ G₂ : 𝒜 ⥤ ℬ) (X : 𝒜) :
     (biprodObjIso G₁ G₂ X).hom =
       biprod.lift ((biprod.fst : G₁ ⊞ G₂ ⟶ G₁).app X) ((biprod.snd : G₁ ⊞ G₂ ⟶ G₂).app X) :=
   rfl
 
-omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [P.IsWeakSerreClass] in
+omit [Abelian 𝒜] [HasInjectiveResolutions 𝒜] [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] in
 /-- The inverse map of `biprodObjIso` is the descent of the two inclusions evaluated at `X`. -/
 @[simp] public theorem biprodObjIso_inv (G₁ G₂ : 𝒜 ⥤ ℬ) (X : 𝒜) :
     (biprodObjIso G₁ G₂ X).inv =
@@ -225,7 +225,7 @@ is short exact as soon as the square is a pullback at `I` and `G₁ ⟶ H` is an
 this is the kernel description of a pullback square in an additive category. -/
 public theorem shortExact_appShortComplex_of_isPullback (I : 𝒜)
     (hpb : IsPullback (r₁.app I) (r₂.app I) (s₁.app I) (s₂.app I)) (hepi : Epi (s₁.app I)) :
-    (NatTrans.appShortComplex (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂))
+    (CategoryTheory.NatTrans.appShortComplex (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂))
       (by simp [w]) I).ShortExact := by
   let e : (G₁ ⊞ G₂).obj I ≅ G₁.obj I ⊞ G₂.obj I := biprodObjIso G₁ G₂ I
   let sq : Square ℬ :=
@@ -276,28 +276,28 @@ public theorem prop_rightDerived_of_mayerVietoris (X : 𝒜)
     P ((F.rightDerived n).obj X) := by
   have hz : biprod.lift r₁ r₂ ≫ biprod.desc s₁ (-s₂) = 0 := by simp [w]
   have hse : ∀ I : 𝒜, Injective I →
-      (NatTrans.appShortComplex (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂)) hz I).ShortExact :=
+      (CategoryTheory.NatTrans.appShortComplex (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂)) hz I).ShortExact :=
     fun I hI => shortExact_appShortComplex_of_isPullback r₁ r₂ s₁ s₂ w I (hinj I hI).1
       (hinj I hI).2
   have hG : ∀ k, P (((G₁ ⊞ G₂).rightDerived k).obj X) := fun k =>
-    P.prop_of_iso (((Functor.rightDerivedBiprodIso G₁ G₂ k).app X) ≪≫
+    P.prop_of_iso (((CategoryTheory.Functor.rightDerivedBiprodIso G₁ G₂ k).app X) ≪≫
         biprodObjIso _ _ X).symm
       (P.prop_biprod (h₁ k) (h₂ k))
   cases n with
   | zero =>
-    have hmono := mono_rightDerived_zero_app (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂)) hz hse X
-    have hex := (exact_rightDerived_composableArrows₅ (biprod.lift r₁ r₂)
+    have hmono := CategoryTheory.mono_rightDerived_zero_app (biprod.lift r₁ r₂) (biprod.desc s₁ (-s₂)) hz hse X
+    have hex := (CategoryTheory.exact_rightDerived_composableArrows₅ (biprod.lift r₁ r₂)
       (biprod.desc s₁ (-s₂)) hz hse (injectiveResolution X) 0).exact 0
     have hz₀ : (NatTrans.rightDerived (biprod.lift r₁ r₂) 0).app X ≫
         (NatTrans.rightDerived (biprod.desc s₁ (-s₂)) 0).app X = 0 := by
-      rw [← NatTrans.comp_app, ← NatTrans.rightDerived_comp, hz, NatTrans.rightDerived_zero]
+      rw [← NatTrans.comp_app, ← NatTrans.rightDerived_comp, hz, CategoryTheory.NatTrans.rightDerived_zero]
       rfl
     have hex' : (ShortComplex.mk _ _ hz₀).Exact := hex
     exact P.prop_of_isLimit_kernelFork hex'.fIsKernel (hG 0) (h₃ 0)
   | succ n =>
-    have hex := (exact_rightDerived_composableArrows₅ (biprod.lift r₁ r₂)
+    have hex := (CategoryTheory.exact_rightDerived_composableArrows₅ (biprod.lift r₁ r₂)
       (biprod.desc s₁ (-s₂)) hz hse (injectiveResolution X) n).δ₀
-    exact P.prop_obj₂_of_exact _ hex (hG n) (h₃ n) (hG (n + 1)) (h₃ (n + 1))
+    exact (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P _ hex (hG n) (h₃ n) (hG (n + 1)) (h₃ (n + 1)))
 
 end MayerVietorisDerived
 
@@ -305,21 +305,21 @@ end MayerVietorisDerived
 
 section OpenFamily
 
-variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
+variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
   (X : C.category) (π : W ⟶ (Functor.const _).obj X)
   (φ : AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) ⟶
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) ⟶
     W.op ⋙ C.structureSheaf.obj)
 
 /-- The preimage in `W(B)` of an open `U` of `X`. -/
 public abbrev openFamilyOpen (U : X.left.obj.Opens)
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ) :
     (W.obj d).left.obj.Opens :=
   (π.app d).left.hom ⁻¹ᵁ U
 
 /-- The maps of the family to `X` are compatible with the transition maps of the family. -/
 public theorem openFamily_comp {d d' : (AdequateFunctor.AlgebrasInSite (A : Type u)
-    (schemeSizeBelow κ))ᵒᵖ} (g : d ⟶ d') :
+    (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ} (g : d ⟶ d') :
     (W.map g).left.hom ≫ (π.app d').left.hom = (π.app d).left.hom := by
   have h := congrArg (fun k => k.left.hom) (π.naturality g)
   simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at h
@@ -327,20 +327,20 @@ public theorem openFamily_comp {d d' : (AdequateFunctor.AlgebrasInSite (A : Type
 
 /-- The preimages of an open are compatible with the transition maps of the family. -/
 public theorem openFamilyOpen_eq {d d' : (AdequateFunctor.AlgebrasInSite (A : Type u)
-    (schemeSizeBelow κ))ᵒᵖ} (g : d ⟶ d') (U : X.left.obj.Opens) :
+    (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ} (g : d ⟶ d') (U : X.left.obj.Opens) :
     openFamilyOpen C W X π U d = (W.map g).left.hom ⁻¹ᵁ openFamilyOpen C W X π U d' := by
   rw [openFamilyOpen, openFamilyOpen, ← Scheme.Hom.comp_preimage, openFamily_comp]
 
 /-- Preimages are monotone. -/
 public theorem openFamilyOpen_mono {U V : X.left.obj.Opens} (h : U ≤ V)
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ) :
     openFamilyOpen C W X π U d ≤ openFamilyOpen C W X π V d :=
   Scheme.Hom.preimage_mono _ h
 
 /-- **The family of the preimages of an open `U` of `X`**: `B ↦ W(B) ×_X U`, as the open
 subschemes of the members of the family. -/
 public def openFamily (U : X.left.obj.Opens) :
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ ⥤ C.category where
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ ⥤ C.category where
   obj d := C.restrictOpen (W.obj d) (openFamilyOpen C W X π U d)
   map g := C.restrictOpenHom (W.map g) _ _ (le_of_eq (openFamilyOpen_eq C W X π g U))
   map_id d := by
@@ -388,7 +388,7 @@ public theorem openFamilyHomOfLE_comp {U V V' : X.left.obj.Opens} (h : U ≤ V) 
 restriction to the preimages. -/
 public abbrev openFamilyRingMap (U : X.left.obj.Opens) :
     AdequateFunctor.algebraRingDiagramOn
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) ⟶
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) ⟶
       (openFamily C W X π U).op ⋙ C.structureSheaf.obj :=
   φ ≫ Functor.whiskerRight (NatTrans.op (openFamilyι C W X π U)) C.structureSheaf.obj
 
@@ -396,7 +396,7 @@ public abbrev openFamilyRingMap (U : X.left.obj.Opens) :
 public abbrev openFamilySections (U : X.left.obj.Opens) :
     SheafOfModules.{u} C.structureSheaf ⥤
       AdequateFunctor.ModuleValuedFunctorOn.{u}
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) :=
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) :=
   sectionsAlong C (openFamily C W X π U) (openFamilyRingMap C W X π φ U)
 
 /-- The compatibility of the ring maps with the inclusion of the families of `U ⊆ V`. -/
@@ -478,14 +478,14 @@ end OpenFamily
 
 section Induction
 
-variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
+variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
   (X : C.category) (π : W ⟶ (Functor.const _).obj X)
   (φ : AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) ⟶
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) ⟶
     W.op ⋙ C.structureSheaf.obj)
   (P : ObjectProperty (AdequateFunctor.ModuleValuedFunctorOn.{u}
-    (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ))))
-  [P.IsWeakSerreClass]
+    (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))))
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
 
 /-- **The Mayer–Vietoris step**: if all derived functors of the sections over the preimages of
 `U`, of `V` and of `U ∩ V` take values in a weak Serre class `P` at `𝓖`, then so do those of
@@ -528,10 +528,10 @@ end Induction
 
 section Top
 
-variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
+variable (W : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ))ᵒᵖ ⥤ C.category)
   (X : C.category) (π : W ⟶ (Functor.const _).obj X)
   (φ : AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow κ)) ⟶
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow κ)) ⟶
     W.op ⋙ C.structureSheaf.obj)
 
 /-- The inclusion of the family of preimages of `⊤` is an isomorphism of families. -/

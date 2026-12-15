@@ -281,7 +281,7 @@ spelled out in the intrinsic form 059E (1): every map `f` from a finitely presen
 `M` dominates and is dominated by a map `g` into a finitely presented module, domination meaning
 containment of the kernels of the maps `· ⊗ id_N`. -/
 @[stacks 05CQ "Mittag-Leffler is spelled out inline as condition (1) of 059E."]
-public theorem Module.mittagLeffler_trans {R : Type u} {S : Type w} {M : Type v} [CommRing R]
+public theorem _root_.Stacks.Module.mittagLeffler_trans {R : Type u} {S : Type w} {M : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [Small.{v} R] [Module.FinitePresentation R S] [AddCommGroup M]
     [Module R M] [Module S M] [IsScalarTower R S M]
     (hM : ∀ (P : Type v) [AddCommGroup P] [Module S P] [Module.FinitePresentation S P]
@@ -501,7 +501,7 @@ map `g : P → Q` into a finitely presented module, domination meaning
 @[stacks 05CT "Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 059M, 059N,
 059P and 05CQ; flatness is `Module.Flat S M`. `S` and `M` share the universe of the test data,
 whence the single `Small.{v} R`. See the module docstring."]
-public theorem Module.mittagLeffler_trans_of_flat {R : Type u} {S M : Type v} [CommRing R]
+public theorem _root_.Stacks.Module.mittagLeffler_trans_of_flat {R : Type u} {S M : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [Small.{v} R] [AddCommGroup M] [Module R M] [Module S M]
     [IsScalarTower R S M] [Module.Flat S M]
     (hS : ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]

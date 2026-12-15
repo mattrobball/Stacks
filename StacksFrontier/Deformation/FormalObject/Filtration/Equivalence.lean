@@ -20,11 +20,12 @@ underlying complete local algebra agree with the original ones.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uF vF
 
 
@@ -663,3 +664,4 @@ theorem filteredFormalObjectsEquivalence {F : Type uF} [Category.{vF} F]
 end
 
 end Deformation
+end Stacks

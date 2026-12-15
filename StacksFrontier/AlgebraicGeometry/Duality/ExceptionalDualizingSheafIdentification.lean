@@ -73,15 +73,15 @@ functor `Stacks.Duality.AnyModel.derivedSheafHomExactSupport` of this tree.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Duality (singleQuasiCoherent)
-open StacksDraft.DerivedModel (modelEquiv modelHomologyFunctorIso rightDerivedModelIso)
+open _root_.Stacks.StacksDraft.DerivedModel (modelEquiv modelHomologyFunctorIso rightDerivedModelIso)
 
 universe w z u v
 
@@ -92,7 +92,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 /-- **The comparison equivalence identifies the two localizations of the homotopy category.** It
 is the comparison of the two localizations `Qh` themselves, so this is
 `CategoryTheory.Localization.compUniqFunctor`. -/
-def modelCompQhIso (h₁ : HasDerivedCategory.{w} A) (h₂ : HasDerivedCategory.{z} A) :
+def _root_.Stacks.StacksDraft.DerivedModel.modelCompQhIso (h₁ : HasDerivedCategory.{w} A) (h₂ : HasDerivedCategory.{z} A) :
     @DerivedCategory.Qh A _ _ h₁ ⋙ (modelEquiv h₁ h₂).functor ≅
       @DerivedCategory.Qh A _ _ h₂ :=
   Localization.compUniqFunctor _ _ _
@@ -100,13 +100,13 @@ def modelCompQhIso (h₁ : HasDerivedCategory.{w} A) (h₂ : HasDerivedCategory.
 /-- **The comparison equivalence identifies the two single-object functors.** An object of `A`
 placed in degree `n`, read in one model and carried over by the comparison, is the same object
 placed in degree `n` in the other model. -/
-def modelSingleFunctorIso (h₁ : HasDerivedCategory.{w} A) (h₂ : HasDerivedCategory.{z} A)
+def _root_.Stacks.StacksDraft.DerivedModel.modelSingleFunctorIso (h₁ : HasDerivedCategory.{w} A) (h₂ : HasDerivedCategory.{z} A)
     (n : ℤ) :
     @DerivedCategory.singleFunctor A _ _ h₁ n ⋙ (modelEquiv h₁ h₂).functor ≅
       @DerivedCategory.singleFunctor A _ _ h₂ n :=
   Functor.associator (CochainComplex.singleFunctor A n) (@DerivedCategory.Q A _ _ h₁)
       (modelEquiv h₁ h₂).functor ≪≫
-    Functor.isoWhiskerLeft (CochainComplex.singleFunctor A n) (modelCompQIso h₁ h₂)
+    Functor.isoWhiskerLeft (CochainComplex.singleFunctor A n) (Stacks.StacksDraft.DerivedModel.modelCompQIso h₁ h₂)
 
 end StacksDraft.DerivedModel
 
@@ -139,7 +139,7 @@ end Stacks.Duality.AnyModel
 
 namespace AlgebraicGeometry.BlowUpDualizing
 
-variable (S : RationalSingularitySituation.{u})
+variable (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
 
 /-- **`ecan`: `ω_E = H¹(a(ω_X))` is the dualizing sheaf of `E` over `κ`.** In Situation
 [Stacks, Tag 0B4W], for `ω_A` a dualizing module for `A` and `ω_X` a dualizing module on the
@@ -147,42 +147,42 @@ blowup normalized relative to `ω_A` in the sense of [Stacks, Remark 0B4R], the 
 `AlgebraicGeometry.BlowUpDualizing.exceptionalDualizingModule A ω_X` is the dualizing sheaf
 `Stacks.Duality.dualizingSheafOverField g` of the exceptional curve as a proper curve over the
 residue field. See the module documentation for the proof. -/
-theorem nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
-    (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-        isLocallyNoetherian_blowUpScheme S.A
-      (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
-    Nonempty (exceptionalDualizingModule S.A ωX ≅
+    (ωX : (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules)
+    (N : letI : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+        Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+      (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
+    Nonempty (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalDualizingModule S.A ωX ≅
       Stacks.Duality.dualizingSheafOverField
-        (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
-        (cohenMacaulayCurveSituationExceptionalDivisor S).f) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-    isLocallyNoetherian_blowUpScheme S.A
-  let := BlowUpDualizing.compactSpace_blowUpScheme S
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (exceptionalImmersion S.A)
-  let : ωX.IsCoherent := N.isDualizing.1
-  have hq : ωX.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent ωX
+        (X := (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).X)
+        (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).f) := by
+  let : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+    Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+  let := Stacks.AlgebraicGeometry.BlowUpDualizing.compactSpace_blowUpScheme S
+  let : IsLocallyNoetherian (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A) := Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+  let := Stacks.AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
+  let : (Stacks.Root.SheafOfModules.IsCoherent ωX) := N.isDualizing.1
+  have hq : ωX.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent ωX
   obtain ⟨n, hn⟩ := hωA.2
   obtain ⟨espl⟩ :=
     S.nonempty_homologyOne_twistedInverseImage_iso_dualizingSheaf_of_dualizingNormalization
       ωA n hn ωX hq N
-  have hpc : PseudoCoherent (exceptionalImmersion S.A) :=
-    (pseudoCoherent_iff_locallyOfFiniteType _).2 inferInstance
+  have hpc : Stacks.AlgebraicGeometry.PseudoCoherent (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A) :=
+    (Stacks.AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType _).2 inferInstance
   obtain ⟨e0A9X⟩ :=
     Stacks.Duality.LocallySmall.isDerivedSheafHomRightAdjoint_of_pseudoCoherent
-      (exceptionalImmersion S.A) hpc
+      (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A) hpc
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _) _
-      (Stacks.Duality.twistedInverseImageAdjunction (exceptionalImmersion S.A)
+      (Stacks.Duality.twistedInverseImageAdjunction (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _))
-  let Q := Stacks.Duality.closedQuotient (exceptionalImmersion S.A)
-  let hLSX : HasDerivedCategory.{u} (SheafOfModules.{u} (structureSheafRing Q.X)) :=
+  let Q := Stacks.Duality.closedQuotient (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
+  let hLSX : HasDerivedCategory.{u} (SheafOfModules.{u} (Stacks.structureSheafRing Q.X)) :=
     inferInstance
-  let hLSE : HasDerivedCategory.{u} (SheafOfModules.{u} (structureSheafRing Q.Z)) :=
+  let hLSE : HasDerivedCategory.{u} (SheafOfModules.{u} (Stacks.structureSheafRing Q.Z)) :=
     inferInstance
-  let hstdX := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing Q.X))
-  let hstdE := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing Q.Z))
+  let hstdX := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.structureSheafRing Q.X))
+  let hstdE := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.structureSheafRing Q.Z))
   let M := (@DerivedCategory.singleFunctor _ _ _ hLSX 0).obj ωX
   let HstdE := @DerivedCategory.homologyFunctor _ _ _ hstdE 1
   let HlsE := @DerivedCategory.homologyFunctor _ _ _ hLSE 1
@@ -190,7 +190,7 @@ theorem nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField
   let DlsE := @Stacks.Duality.AnyModel.derivedSheafHomExactSupport Q hLSX hLSE
   let eSingle : (modelEquiv hLSX hstdX).functor.obj M ≅
       (@DerivedCategory.singleFunctor _ _ _ hstdX 0).obj ωX :=
-    (StacksDraft.DerivedModel.modelSingleFunctorIso hLSX hstdX 0).app ωX
+    (Stacks.StacksDraft.DerivedModel.modelSingleFunctorIso hLSX hstdX 0).app ωX
   let eModel : (modelEquiv hLSE hstdE).functor.obj (DlsE.obj M) ≅
       DstdE.obj ((modelEquiv hLSX hstdX).functor.obj M) :=
     (Stacks.Duality.AnyModel.derivedSheafHomExactSupportModelIso Q hLSX hLSE hstdX hstdE).app M
@@ -198,8 +198,8 @@ theorem nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField
     (modelHomologyFunctorIso hLSE hstdE 1).app (DlsE.obj M)
   let eAdj := e0A9X.app
     ⟨singleQuasiCoherent ωX hq 0, ⟨0, fun m hm => by
-      change IsZero ((DerivedCategory.homologyFunctor (blowUpScheme S.A).Modules m).obj
-        ((DerivedCategory.singleFunctor (blowUpScheme S.A).Modules 0).obj ωX))
+      change IsZero ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules m).obj
+        ((DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules 0).obj ωX))
       exact DerivedCategory.isZero_of_isGE _ 0 m hm⟩⟩
   let e₁ : HstdE.obj (DstdE.obj ((@DerivedCategory.singleFunctor _ _ _ hstdX 0).obj ωX)) ≅
       HstdE.obj (DstdE.obj ((modelEquiv hLSX hstdX).functor.obj M)) :=
@@ -229,36 +229,36 @@ of the exceptional curve E as a proper curve over kappa. The source's route, Lem
 H^1(a(omega_X)) = omega_X|_E tensor O_E(-1), and the propagation of the normalization along \
 g ; j = i ; f identifies H^1(a(omega_X)) with dualizingSheafOverField g. The non-regularity of A \
 is not used and not assumed (a generalization). Nothing is carried"]
-theorem nonempty_dualizingSheafOverField_iso_curveTwist
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_dualizingSheafOverField_iso_curveTwist
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
-    (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-        isLocallyNoetherian_blowUpScheme S.A
-      (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
+    (ωX : (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules)
+    (N : letI : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+        Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+      (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
     Nonempty (Stacks.Duality.dualizingSheafOverField
-        (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
-        (cohenMacaulayCurveSituationExceptionalDivisor S).f ≅
-      curveTwist S.A ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-1)) := by
-  obtain ⟨e₁⟩ := nonempty_exceptionalDualizingModule_iso_curveTwist S.A ωX
-  obtain ⟨e₂⟩ := nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField S ωA hωA ωX N
+        (X := (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).X)
+        (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).f ≅
+      Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwist S.A ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)).obj ωX) (-1)) := by
+  obtain ⟨e₁⟩ := Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_exceptionalDualizingModule_iso_curveTwist S.A ωX
+  obtain ⟨e₂⟩ := Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField S ωA hωA ωX N
   exact ⟨e₂.symm ≪≫ e₁⟩
 
 /-- **`ω_X|_E ≅ ω_E ⊗ 𝒪_E(1)`**, with `ω_E` the dualizing sheaf of the exceptional curve over
 `κ`: clause (1) of [Stacks, Tag 0B64] twisted once, read through
 `nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField`. This is the form in which the
 source's proofs of clauses (2) and (3) of that tag use clause (1). -/
-theorem nonempty_pullback_iso_dualizingSheafOverField_twist
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_pullback_iso_dualizingSheafOverField_twist
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
-    (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-        isLocallyNoetherian_blowUpScheme S.A
-      (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
-    Nonempty ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX ≅
-      curveTwist S.A (Stacks.Duality.dualizingSheafOverField
-        (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
-        (cohenMacaulayCurveSituationExceptionalDivisor S).f) 1) := by
-  obtain ⟨e⟩ := nonempty_dualizingSheafOverField_iso_curveTwist S ωA hωA ωX N
-  exact nonempty_pullback_dualizing_iso_curveTwist e
+    (ωX : (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules)
+    (N : letI : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+        Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+      (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
+    Nonempty ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)).obj ωX ≅
+      Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwist S.A (Stacks.Duality.dualizingSheafOverField
+        (X := (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).X)
+        (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).f) 1) := by
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_dualizingSheafOverField_iso_curveTwist S ωA hωA ωX N
+  exact Stacks.AlgebraicGeometry.BlowUpDualizing.nonempty_pullback_dualizing_iso_curveTwist e
 
 end AlgebraicGeometry.BlowUpDualizing
 

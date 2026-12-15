@@ -35,6 +35,7 @@ ring. This predicate is an abbreviation so clients can use the morphism conditio
 * [Stacks Project, Tag 07HK](https://stacks.math.columbia.edu/tag/07HK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -44,7 +45,7 @@ namespace Crystalline
 /-- Compatibility of the divided power structures of `A` and `B` along `f`: both structures
 extend to one on the sum of the distinguished ideal of `B` and the extension of that of `A`. -/
 @[stacks 07HK] public abbrev DividedPowerRing.IsCompatible
-    (A : _root_.DividedPowerRing.{u}) (B : _root_.DividedPowerRing.{v})
+    (A : DividedPowerRing.{u}) (B : DividedPowerRing.{v})
     (f : A.carrier →+* B.carrier) : Prop :=
   ∃ ε : DividedPowers (B.ideal + A.ideal.map f), DividedPowers.IsDPMorphism A.dividedPowers ε f ∧
     DividedPowers.IsDPMorphism B.dividedPowers ε (RingHom.id B.carrier)
@@ -52,3 +53,4 @@ extend to one on the sum of the distinguished ideal of `B` and the extension of 
 end Crystalline
 
 end
+end Stacks

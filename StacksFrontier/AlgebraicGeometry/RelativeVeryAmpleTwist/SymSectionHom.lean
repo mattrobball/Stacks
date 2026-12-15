@@ -51,7 +51,7 @@ variable {X₁ X₂ : Scheme.{u}} (E₁ : X₁.Modules) [E₁.IsQuasicoherent] (
 abbrev genSection {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] (V : X.Opens)
     (x : Γ(E, V)) : (symAlgebra E).sectionRing V :=
   DirectSum.of ((symAlgebra E).sectionPieces V) 1
-    (((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) x)
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) x)
 
 /-- The degree-one element attached to a section of `E` lies in degree one of the grading. -/
 theorem genSection_mem {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] (V : X.Opens)

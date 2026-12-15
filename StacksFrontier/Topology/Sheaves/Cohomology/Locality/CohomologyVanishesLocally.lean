@@ -62,6 +62,7 @@ commutative unital rings `O_X`, and `Mod(O_X)` denotes the abelian category of s
 * [Stacks Project, Tag 01E3](https://stacks.math.columbia.edu/tag/01E3)
 -/
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
@@ -500,3 +501,4 @@ theorem locality_of_cohomology
   -- Close by congruence on the outer hom + `map_zero` (uses defeq rather than syntactic match).
   exact (congrArg (ConcreteCategory.hom (Ires.isoRightDerivedObj (secF R (cover i)) n).inv)
     (hzero i)).trans (map_zero _)
+end Stacks

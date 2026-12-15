@@ -309,7 +309,7 @@ lemma symmetricPowerDiagram_homology_isZero_of_koszul
 
 section TensorExtension
 
-open HomologicalComplex MonoidalCategory
+open _root_.HomologicalComplex MonoidalCategory
 
 variable {B : Type w} [CommRing B]
 /-- The monoidal structure on `ModuleCat.{max w v} B` given by the tensor product of modules. -/

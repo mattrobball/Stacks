@@ -55,7 +55,7 @@ generator of `I`. Everything else is uniqueness of adjoints.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

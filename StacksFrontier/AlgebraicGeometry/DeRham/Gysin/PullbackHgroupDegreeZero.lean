@@ -32,7 +32,7 @@ through the units of the derived functors, the Leray comparison and the degree-z
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 open scoped Stacks.StandardDerivedModel
@@ -145,7 +145,7 @@ theorem toRightDerivedZero_comp_pullbackHgroup_id {X X' : RingedSpace.{u, u}} (G
   have hsm : ((CohomologyPullbackComparison.canonical G).singleMap 0).app M' =
       (DerivedCategory.singleFunctorIsoCompQh (RModules X) 0).hom.app
           ((modulePushforward G).obj M') ≫
-        DerivedCategory.Qh.map (((modulePushforward G).mapHomotopyCategorySingleFunctor 0).inv.app
+        DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) 0)).inv.app
           M') ≫
         (derivedPushforwardUnit G).app ((HomotopyCategory.singleFunctor (RModules X') 0).obj M') ≫
         (derivedPushforward G).map ((DerivedCategory.singleFunctorIsoCompQh (RModules X') 0).inv.app
@@ -157,7 +157,7 @@ theorem toRightDerivedZero_comp_pullbackHgroup_id {X X' : RingedSpace.{u, u}} (G
   have hfac := (derivedGlobalSections X').rightDerived_fac (derivedGlobalSectionsUnit X')
     (HomotopyCategory.quasiIso (RModules X') (ComplexShape.up ℤ)) _ (lerayUnitAb G)
   set K' := (HomotopyCategory.singleFunctor (RModules X') 0).obj M'
-  set e := ((modulePushforward G).mapHomotopyCategorySingleFunctor 0).inv.app M'
+  set e := ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) 0)).inv.app M'
   set c := Functor.mapHomotopyCategoryCompIso (pushforwardSectionsIso G) (ComplexShape.up ℤ)
   refine degreeZero_chase _ _ _ _ _ _ _
     ((derivedGlobalSections X).map (DerivedCategory.Qh.map e))
@@ -201,7 +201,7 @@ theorem toRightDerivedZero_comp_pullbackHgroup_id {X X' : RingedSpace.{u, u}} (G
             𝟙 _ := rfl
       have h₃ : (HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules (structureSheafRing X')) 0).inv.app M' = 𝟙 _ := rfl
-      simp only [e, Functor.mapHomotopyCategorySingleFunctor, Iso.trans_inv, Iso.symm_inv,
+      simp only [e, CategoryTheory.Functor.mapHomotopyCategorySingleFunctor, Iso.trans_inv, Iso.symm_inv,
         Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, NatTrans.comp_app,
         Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.associator_inv_app,
         Functor.associator_hom_app, Category.comp_id, h₁, h₂, h₃]

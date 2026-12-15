@@ -20,9 +20,11 @@ weak form of Bézout's theorem at most `2 max(d, e)³` of them are zeros of `g`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **Points of an absolutely irreducible plane curve off a second curve.** For all `d, e` there
 is `N` such that over every finite field `F` with more than `N` elements, every `f, g ∈ F[x, y]` of
@@ -43,10 +45,10 @@ theorem exists_eval_eq_zero_and_eval_ne_zero_of_irreducible_map_algebraicClosure
   obtain ⟨hfin, hcard⟩ := finite_zeroSet_inter_of_not_dvd
     (irreducible_of_irreducible_map _ hirr) hfg (hf.trans (le_max_left d e))
     (hg.trans (le_max_right d e))
-  have hle : {p : Fin 2 → F | eval p f = 0}.ncard ≤
-      {p : Fin 2 → F | eval p f = 0 ∧ eval p g = 0}.ncard :=
-    Set.ncard_le_ncard (fun p (hp : eval p f = 0) => ⟨hp, h p hp⟩) hfin
-  have hupper : ({p : Fin 2 → F | eval p f = 0}.ncard : ℝ) ≤ 2 * D ^ 3 := by
+  have hle : {p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard ≤
+      {p : Fin 2 → F | MvPolynomial.eval p f = 0 ∧ MvPolynomial.eval p g = 0}.ncard :=
+    Set.ncard_le_ncard (fun p (hp : MvPolynomial.eval p f = 0) => ⟨hp, h p hp⟩) hfin
+  have hupper : ({p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard : ℝ) ≤ 2 * D ^ 3 := by
     exact_mod_cast hle.trans hcard
   -- But there are at least `q - c √q > 2 D³` zeros of `f`.
   have hlower := hc F f hf hirr
@@ -61,3 +63,4 @@ theorem exists_eval_eq_zero_and_eval_ne_zero_of_irreducible_map_algebraicClosure
   nlinarith [abs_nonneg c]
 
 end MvPolynomial
+end Stacks

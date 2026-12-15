@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 
+namespace Stacks
 @[expose] public section
 
 
@@ -111,3 +112,4 @@ condition; the genuine right-action form is this class at `Bᵐᵒᵖ`, the bimo
 `Mathlib/Algebra/Module/Bimodule.lean`." SMulCommClass
 
 end
+end Stacks

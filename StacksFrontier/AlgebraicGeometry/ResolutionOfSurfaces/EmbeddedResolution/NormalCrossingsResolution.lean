@@ -78,9 +78,9 @@ namespace Stacks.ResolutionOfSurfaces
 
 /-- An integral locally Noetherian scheme of dimension at most zero is regular: its only local ring
 is a field. -/
-public theorem isRegular_of_topologicalKrullDim_le_zero (Y : Scheme.{u}) [IsIntegral Y]
+public theorem isRegular_of_topologicalKrullDim_le_zero (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (h : topologicalKrullDim Y ≤ 0) : AlgebraicGeometry.IsRegular Y := by
-  refine (isRegular_iff_regular_stalks Y).mpr ⟨inferInstance, fun y => ?_⟩
+  refine (AlgebraicGeometry.isRegular_iff_regular_stalks Y).mpr ⟨inferInstance, fun y => ?_⟩
   have hle : ringKrullDim (Y.presheaf.stalk y) ≤ 0 :=
     (Stacks.AlgebraicGeometry.NormalizationQuotient.ringKrullDim_stalk_le_topologicalKrullDim
       Y y).trans h
@@ -93,10 +93,10 @@ public theorem isRegular_of_topologicalKrullDim_le_zero (Y : Scheme.{u}) [IsInte
 maximal ideal of the local ring there. -/
 public theorem sup_stalk_eq_maximalIdeal_of_localIntersectionColength_eq_one {X : Scheme.{u}}
     (I J : X.IdealSheafData) (x : X) (h : localIntersectionColength I J x = 1) :
-    IdealSheafData.stalk I x ⊔ IdealSheafData.stalk J x =
+    AlgebraicGeometry.IdealSheafData.stalk I x ⊔ AlgebraicGeometry.IdealSheafData.stalk J x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   have hlen : Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
-      (IdealSheafData.stalk I x ⊔ IdealSheafData.stalk J x)) = 1 := by
+      (AlgebraicGeometry.IdealSheafData.stalk I x ⊔ AlgebraicGeometry.IdealSheafData.stalk J x)) = 1 := by
     rw [localIntersectionColength] at h
     exact ENat.toNat_eq_iff one_ne_zero |>.mp h
   rw [Module.length_eq_one_iff, isSimpleModule_iff_isCoatom, ← Ideal.isMaximal_def] at hlen
@@ -105,14 +105,14 @@ public theorem sup_stalk_eq_maximalIdeal_of_localIntersectionColength_eq_one {X 
 /-- **The components of an effective Cartier divisor are configuration curves**, on a regular
 Noetherian surface along which the one-dimensional components of the divisor satisfy condition (3)
 of [Stacks, Tag 0BI4]. -/
-public theorem isConfigCurve_componentIdeal {W : Scheme.{u}} [IsNoetherian W]
+public theorem isConfigCurve_componentIdeal {W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (D : W.IdealSheafData) (hD : IsEffectiveCartierDivisor D)
     (hres : ∀ C : irreducibleComponents D.subscheme,
       topologicalKrullDim (componentIdeal D C).subscheme = 1 → IsResolvable (componentIdeal D C))
     (C : irreducibleComponents D.subscheme) : IsConfigCurve (componentIdeal D C) := by
   obtain ⟨-, hstalk⟩ : IsLocallyNoetherian W ∧ ∀ x : W, IsRegularLocalRing (W.presheaf.stalk x) :=
-    (isRegular_iff_regular_stalks W).mp hW
+    (AlgebraicGeometry.isRegular_iff_regular_stalks W).mp hW
   have hint := isIntegral_componentIdeal D C
   have hcart := isEffectiveCartierDivisor_componentIdeal hstalk D hD C
   refine ⟨hint, hcart, ?_⟩
@@ -154,7 +154,7 @@ sequence `Xₙ → … → X₁ → X` of blowups at closed points such that the
 divisor. -/
 @[stacks 0BIC]
 public theorem exists_pointBlowupChain_comap_support_eq_isStrictNormalCrossings
-    (X : Scheme.{u}) [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (Z : X.IdealSheafData)
     (hZ : IsNowhereDense (Z.support : Set X))
     (hres : ∀ C : irreducibleComponents Z.subscheme,
@@ -170,10 +170,10 @@ public theorem exists_pointBlowupChain_comap_support_eq_isStrictNormalCrossings
   classical
   obtain ⟨W₁, f₁, hc₁, hcart₁⟩ :=
     exists_surfacePointBlowupChain_comap_isEffectiveCartierDivisor X hX hdim Z hZ
-  have : IsNoetherian W₁ := hc₁.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian W₁ := hc₁.isNoetherian
   obtain ⟨hreg₁, hdim₁⟩ := hc₁.isRegular hX hdim
   set D₁ := Z.comap f₁ with hD₁
-  have : IsNoetherian D₁.subscheme := isNoetherian_subscheme D₁
+  have : AlgebraicGeometry.IsNoetherian D₁.subscheme := AlgebraicGeometry.isNoetherian_subscheme D₁
   have : Finite (irreducibleComponents D₁.subscheme) :=
     (NoetherianSpace.finite_irreducibleComponents (α := D₁.subscheme)).to_subtype
   set F₀ : Finset W₁.IdealSheafData := (Set.finite_range (componentIdeal D₁)).toFinset with hF₀
@@ -189,11 +189,11 @@ public theorem exists_pointBlowupChain_comap_support_eq_isStrictNormalCrossings
     simp [hF₀]
   obtain ⟨W₂, f₂, F₂, hc₂, hF₂, hreg₂, hU₂⟩ :=
     exists_pointBlowupChain_forall_isRegular _ W₁ hreg₁ hdim₁ F₀ hF₀c rfl
-  have : IsNoetherian W₂ := isNoetherian_of_pointBlowupChain hc₂
+  have : AlgebraicGeometry.IsNoetherian W₂ := isNoetherian_of_pointBlowupChain hc₂
   obtain ⟨hW₂reg, hW₂dim⟩ := hc₂.isRegular_and_topologicalKrullDim hreg₁ hdim₁
   obtain ⟨W₃, f₃, F₃, hc₃, hF₃, hreg₃, hU₃, hone₃, htr₃⟩ :=
     exists_pointBlowupChain_transverse _ W₂ hW₂reg hW₂dim F₂ hF₂ hreg₂ rfl
-  have : IsNoetherian W₃ := isNoetherian_of_pointBlowupChain hc₃
+  have : AlgebraicGeometry.IsNoetherian W₃ := isNoetherian_of_pointBlowupChain hc₃
   obtain ⟨-, hW₃dim⟩ := hc₃.isRegular_and_topologicalKrullDim hW₂reg hW₂dim
   have hLN : IsLocallyNoetherian W₃ := inferInstance
   have hchain : PointBlowupChain X Set.univ W₃ (f₃ ≫ f₂ ≫ f₁) :=
@@ -228,7 +228,7 @@ public theorem exists_pointBlowupChain_comap_support_eq_isStrictNormalCrossings
       have hd₂ := (hF₃ A₂ h₂).topologicalKrullDim_eq_one_of_ringKrullDim_eq_two hW₃dim hxdim hx₂
       have hxsup : x ∈ (A₁ ⊔ A₂).support := by
         rw [Scheme.IdealSheafData.support_sup]; exact ⟨hx₁, hx₂⟩
-      have hpos := intersectionLength_pos A₁ A₂ hd₁ hd₂ hne x hxsup
+      have hpos := AlgebraicGeometry.intersectionLength_pos A₁ A₂ hd₁ hd₂ hne x hxsup
       have hle := hone₃ A₁ h₁ A₂ h₂ hne x
       rw [localIntersectionColength_eq_intersectionLength _ _ x hxsup] at hle
       have hone : localIntersectionColength A₁ A₂ x = 1 := by

@@ -45,9 +45,10 @@ system.
 * [Stacks Project, Tag 0D9L](https://stacks.math.columbia.edu/tag/0D9L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
@@ -170,7 +171,7 @@ theorem derived_component_summand {n m : SimplexCategory} (φ : n ⟶ m) :
             (S.componentTopology n) S.totalTopology).mapDerivedCategoryFactors.inv.app X) :=
     mapDerivedCategoryAdjunction_unit_app_Q (S.componentLowerShriekAbAdjunction n) X
   dsimp only [Functor.comp_obj]
-  rw [natIso_mapHomologicalComplex_refl_hom_app, Functor.map_id]
+  rw [natIso_mapHomologicalComplex_refl_hom_app, map_id]
   simp only [Category.id_comp]
   rw [hunit]
   simp only [Functor.map_comp, Category.assoc]
@@ -198,7 +199,7 @@ theorem derived_component_summand {n m : SimplexCategory} (φ : n ⟶ m) :
           (((Functor.sheafPullbackConstruction.sheafPullback (S.componentFunctor n) Ab.{u}
             (S.componentTopology n) S.totalTopology).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj X)) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
+    rw [← Functor.map_comp, Iso.inv_hom_id_app, map_id]
   simp only [Category.assoc]
   rw [reassoc_of% hc]
   rw [reassoc_of% (abelianTransition_mapDerivedCategoryFactors_hom_naturality S φ
@@ -353,3 +354,4 @@ theorem nonempty_sequentialPostnikovSystem_realizationComplex (T : SimplicialDer
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -41,13 +41,15 @@ hold.
   (Brewer–Heinzer for the Jacobson property).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Extended integer arithmetic -/
 
@@ -108,7 +110,7 @@ theorem eq_top_of_add_one_eq_top {D : EInt} (h : D + (((1 : ℤ) : ℤ) : EInt) 
 
 section SchemeStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of the algebraic stack of a scheme of the site is the point named by a point of
 the scheme through the chart of Stacks 04SW. -/
@@ -155,7 +157,7 @@ theorem dimension_schemeStack_eq_top (U : BigFppfOver B S hS)
 /-- The algebraic stack of a scheme of the site has a property of schemes as soon as the scheme
 has it: the identity is a smooth surjective scheme atlas. -/
 theorem hasPropertyOnSomeSchemeAtlas_schemeStack (U : BigFppfOver B S hS)
-    (P : Scheme.{u} → Prop) (hP : P ((BigFppfOver.toScheme B S hS).obj U)) :
+    (P : AlgebraicGeometry.Scheme.{u} → Prop) (hP : P ((BigFppfOver.toScheme B S hS).obj U)) :
     HasPropertyOnSomeSchemeAtlas B S hS P (schemeStack.{u, w} B S hS U) :=
   ⟨U, 𝟙 _, isSurjective_id B S hS _, AlgebraicStacks.isSmooth_id B S hS _, hP⟩
 
@@ -177,91 +179,91 @@ end SchemeStack
 
 section AffineLine
 
-variable (R : Type u) [CommRing R] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of R)))
+variable (R : Type u) [CommRing R] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The affine line `𝔸¹_R` over `Spec R`. -/
 @[ega "IV 20.5.4" "special case"]
-abbrev affineLineScheme : Scheme.{u} := 𝔸(ULift.{u} (Fin 1); Spec (.of R))
+abbrev affineLineScheme : AlgebraicGeometry.Scheme.{u} := 𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R))
 
 include hS in
 /-- The affine line over a scheme of the site is in the site: it is the spectrum of a finitely
 generated `R`-algebra (Stacks 000R (9)(b)). -/
 theorem contains_affineLineScheme : B.Contains (affineLineScheme R) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact
-      (AffineSpace.SpecIso (ULift.{u} (Fin 1)) (.of R)).hom)
+      (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin 1)) (.of R)).hom)
     (Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R
       (MvPolynomial (ULift.{u} (Fin 1)) R) hS)
 
 /-- The affine line over `Spec R`, as an object of the big fppf site of `Spec R`. -/
-abbrev affineLineObj : BigFppfOver B (Spec (.of R)) hS :=
-  siteObject B (Spec (.of R)) hS (contains_affineLineScheme R B hS)
-    (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R))
+abbrev affineLineObj : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hS :=
+  siteObject B (AlgebraicGeometry.Spec (.of R)) hS (contains_affineLineScheme R B hS)
+    (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R))
 
 /-- The projection of the affine line to the base, as a morphism of the site to its final
 object. -/
 abbrev affineLineProj :
-    affineLineObj R B hS ⟶ (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of R)) hS) :=
+    affineLineObj R B hS ⟶ (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hS) :=
   Over.homMk (affineLineObj R B hS).hom (Category.comp_id _)
 
 /-- The morphism of schemes underlying the projection is the projection `𝔸¹_R ⟶ Spec R`. -/
 theorem toScheme_map_affineLineProj :
-    (BigFppfOver.toScheme B (Spec (.of R)) hS).map (affineLineProj R B hS) =
-      𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R) :=
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hS).map (affineLineProj R B hS) =
+      𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R) :=
   rfl
 
 /-- The projection `f : 𝔸¹_R ⟶ Spec R`, as a 1-morphism of algebraic stacks. -/
 abbrev affineLineStackMap :
-    schemeStack.{u, w} B (Spec (.of R)) hS (affineLineObj R B hS) ⟶
-      schemeStack.{u, w} B (Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS))) :=
-  schemeStackMap.{u, w} B (Spec (.of R)) hS (affineLineProj R B hS)
+    schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineObj R B hS) ⟶
+      schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS))) :=
+  schemeStackMap.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineProj R B hS)
 
 /-- The projection `𝔸¹_R ⟶ Spec R` is locally of finite type. -/
 theorem locallyOfFiniteType_affineLine :
-    LocallyOfFiniteType (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R)) :=
+    AlgebraicGeometry.LocallyOfFiniteType (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R)) :=
   inferInstance
 
 /-- The projection `𝔸¹_R ⟶ Spec R` is locally of finite type, as a 1-morphism of algebraic
 stacks (Stacks 06FS). -/
 theorem isLocallyOfFiniteType_affineLineStackMap :
-    AlgebraicStacks.IsLocallyOfFiniteType B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
-  isLocallyOfFiniteType_schemeFibredCategoryMap.{u, w} B (Spec (.of R)) hS
+    AlgebraicStacks.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
+  isLocallyOfFiniteType_schemeFibredCategoryMap.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS
     (affineLineProj R B hS) (locallyOfFiniteType_affineLine R)
 
 /-- The projection `𝔸¹_R ⟶ Spec R` is quasi-DM: its source is the algebraic stack of a scheme,
 which is quasi-DM. -/
 theorem isQuasiDM_affineLineStackMap :
-    AlgebraicStacks.IsQuasiDM B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
-  isQuasiDM_of_isQuasiDMOver B (Spec (.of R)) hS _
-    (isQuasiDMOver_of_isQuasiDMAbs B (Spec (.of R)) hS _
-      (isQuasiDMAbs_schemeStack B (Spec (.of R)) hS _))
+    AlgebraicStacks.IsQuasiDM B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
+  isQuasiDM_of_isQuasiDMOver B (AlgebraicGeometry.Spec (.of R)) hS _
+    (isQuasiDMOver_of_isQuasiDMAbs B (AlgebraicGeometry.Spec (.of R)) hS _
+      (isQuasiDMAbs_schemeStack B (AlgebraicGeometry.Spec (.of R)) hS _))
 
 /-- The projection `𝔸¹_R ⟶ Spec R` is quasi-compact: it is the structure morphism of the
 algebraic stack of the affine scheme `𝔸¹_R` over the affine, hence quasi-separated, base. -/
 theorem isQuasiCompactMorphism_affineLineStackMap :
-    IsQuasiCompactMorphism B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) := by
-  rw [eq_structureMorphism B (Spec (.of R)) hS _ (affineLineStackMap.{u, w} R B hS)]
-  exact isQuasiCompactMorphism_structureMorphism B (Spec (.of R)) hS inferInstance _
-    (isQuasiCompactStack_schemeStack_of_compactSpace B (Spec (.of R)) hS _
+    IsQuasiCompactMorphism B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) := by
+  rw [eq_structureMorphism B (AlgebraicGeometry.Spec (.of R)) hS _ (affineLineStackMap.{u, w} R B hS)]
+  exact isQuasiCompactMorphism_structureMorphism B (AlgebraicGeometry.Spec (.of R)) hS inferInstance _
+    (isQuasiCompactStack_schemeStack_of_compactSpace B (AlgebraicGeometry.Spec (.of R)) hS _
       (inferInstanceAs (CompactSpace (affineLineScheme R))))
 
 /-- The projection `𝔸¹_R ⟶ Spec R` is surjective on points. -/
 theorem isSurjective_affineLineStackMap :
-    IsSurjective B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
-  isSurjective_schemeStackMap.{u, w} B (Spec (.of R)) hS (affineLineProj R B hS)
-    (show Surjective (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R)) from inferInstance).surj
+    IsSurjective B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
+  isSurjective_schemeStackMap.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineProj R B hS)
+    (show AlgebraicGeometry.Surjective (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R)) from inferInstance).surj
 
 /-- **The scheme theoretic image of `𝔸¹_R ⟶ Spec R` is all of `Spec R`**, for `R` reduced. The
 whole of `Spec R` is a closed substack, the essential image of the identity, and a closed substack
 through which the projection factors is surjective on points, the projection being surjective,
 so it is everything by Stacks 050A, `Spec R` being reduced. -/
-theorem isSchemeTheoreticImage_affineLineStackMap [IsReduced (Spec (.of R))] :
+theorem isSchemeTheoreticImage_affineLineStackMap [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of R))] :
     IsSchemeTheoreticImage (affineLineStackMap.{u, w} R B hS) ⊤ := by
-  set 𝒳 := schemeStack.{u, w} B (Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))
+  set 𝒳 := schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))
   set f := affineLineStackMap.{u, w} R B hS
   have hclosed : IsClosedSubstack 𝒳 ⊤ := by
     have h := AlgebraicStacks.isClosedSubstack_essImage (𝟙 𝒳)
-      (isThickening_id_schemeStack.{u, w} B (Spec (.of R)) hS _).1
-    have hess : (CatFiberedInGroupoids.homFunctor (𝟙 𝒳 : 𝒳 ⟶ 𝒳).hom).essImage = ⊤ := by
+      (isThickening_id_schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS _).1
+    have hess : (CategoryTheory.CatFiberedInGroupoids.homFunctor (𝟙 𝒳 : 𝒳 ⟶ 𝒳).hom).essImage = ⊤ := by
       ext x
       exact iff_of_true ⟨x, ⟨Iso.refl _⟩⟩ trivial
     rwa [hess] at h
@@ -271,24 +273,24 @@ theorem isSchemeTheoreticImage_affineLineStackMap [IsReduced (Spec (.of R))] :
   have : Q.IsClosedUnderIsomorphisms := hQ.1
   have hA := hQ.2.choose
   have hall : ∀ X, Q (f.hom.hom.obj X) := (factorsThroughSubstack_iff_forall f).1 hfac
-  have hsurj : IsSurjective B (Spec (.of R)) hS
+  have hsurj : IsSurjective B (AlgebraicGeometry.Spec (.of R)) hS
       (fullSubcategoryInclusion 𝒳 Q hQ.2.choose) := by
     intro y
     obtain ⟨x, rfl⟩ := isSurjective_affineLineStackMap.{u, w} R B hS y
-    refine ⟨AlgebraicStacks.pointsMap B (Spec (.of R)) hS
-      (substackLift B (Spec (.of R)) hS f hQ.2.choose hall) x, ?_⟩
-    rw [← Function.comp_apply (f := AlgebraicStacks.pointsMap B (Spec (.of R)) hS _),
+    refine ⟨AlgebraicStacks.pointsMap B (AlgebraicGeometry.Spec (.of R)) hS
+      (substackLift B (AlgebraicGeometry.Spec (.of R)) hS f hQ.2.choose hall) x, ?_⟩
+    rw [← Function.comp_apply (f := AlgebraicStacks.pointsMap B (AlgebraicGeometry.Spec (.of R)) hS _),
       ← AlgebraicStacks.pointsMap_comp, substackLift_comp]
-  have hred : IsReducedStack B (Spec (.of R)) hS 𝒳 :=
-    hasPropertyOnSomeSchemeAtlas_schemeStack B (Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))
-      (fun X : Scheme.{u} => IsReduced X) (inferInstanceAs (IsReduced (Spec (.of R))))
-  rw [eq_top_of_isClosedSubstack_of_isReducedStack B (Spec (.of R)) hS Q hQ hsurj hred]
+  have hred : IsReducedStack B (AlgebraicGeometry.Spec (.of R)) hS 𝒳 :=
+    hasPropertyOnSomeSchemeAtlas_schemeStack B (AlgebraicGeometry.Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of R))))
+  rw [eq_top_of_isClosedSubstack_of_isReducedStack B (AlgebraicGeometry.Spec (.of R)) hS Q hQ hsurj hred]
 
 /-- The affine line over `Spec R` has the dimension of `R[x]`, which is at least that of `R`. -/
 theorem topologicalKrullDim_affineLineScheme_eq_top (hdim : ringKrullDim R = ⊤) :
     topologicalKrullDim (affineLineScheme R) = ⊤ := by
-  refine (IsHomeomorph.topologicalKrullDim_eq _ (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-    (AffineSpace.SpecIso (ULift.{u} (Fin 1)) (.of R)))).isHomeomorph).trans ?_
+  refine (IsHomeomorph.topologicalKrullDim_eq _ (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
+    (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin 1)) (.of R)))).isHomeomorph).trans ?_
   refine (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim
     (MvPolynomial (ULift.{u} (Fin 1)) R)).trans (top_unique ?_)
   rw [← hdim]
@@ -299,29 +301,29 @@ theorem topologicalKrullDim_affineLineScheme_eq_top (hdim : ringKrullDim R = ⊤
 of the projection is `1` at every point, the projection having relative dimension `1` in the
 sense of Stacks 02NJ. -/
 theorem relativeStackDimensionAt_affineLineStackMap
-    (h𝒯 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS
-      (schemeStack.{u, w} B (Spec (.of R)) hS (affineLineObj R B hS)))
-    (h𝒳 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS
-      (schemeStack.{u, w} B (Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))))
-    (t : points B (Spec (.of R)) hS
-      (schemeStack.{u, w} B (Spec (.of R)) hS (affineLineObj R B hS)).val.val
-      (schemeStack.{u, w} B (Spec (.of R)) hS (affineLineObj R B hS)).val.property) :
-    relativeStackDimensionAt.{u, w} B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS)
+    (h𝒯 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS
+      (schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineObj R B hS)))
+    (h𝒳 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS
+      (schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (Over.mk (𝟙 (B.obj hS)))))
+    (t : points B (AlgebraicGeometry.Spec (.of R)) hS
+      (schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineObj R B hS)).val.val
+      (schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineObj R B hS)).val.property) :
+    relativeStackDimensionAt.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS)
       (isLocallyOfFiniteType_affineLineStackMap.{u, w} R B hS) h𝒯 h𝒳 t =
         (((1 : ℤ) : ℤ) : EInt) := by
-  have : LocallyOfFiniteType
-      ((BigFppfOver.toScheme B (Spec (.of R)) hS).map (affineLineProj R B hS)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hS).map (affineLineProj R B hS)) :=
     locallyOfFiniteType_affineLine R
-  refine forall_points_schemeStack B (Spec (.of R)) hS (affineLineObj R B hS)
-    (Q := fun t => relativeStackDimensionAt.{u, w} B (Spec (.of R)) hS
+  refine forall_points_schemeStack B (AlgebraicGeometry.Spec (.of R)) hS (affineLineObj R B hS)
+    (Q := fun t => relativeStackDimensionAt.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS
       (affineLineStackMap.{u, w} R B hS)
       (isLocallyOfFiniteType_affineLineStackMap.{u, w} R B hS) h𝒯 h𝒳 t =
         (((1 : ℤ) : ℤ) : EInt)) (fun a => ?_) t
-  rw [relativeStackDimensionAt_schemeStackMap_eq_dimensionSubNat B (Spec (.of R)) hS
+  rw [relativeStackDimensionAt_schemeStackMap_eq_dimensionSubNat B (AlgebraicGeometry.Spec (.of R)) hS
       (affineLineProj R B hS) (isLocallyOfFiniteType_affineLineStackMap.{u, w} R B hS) h𝒯 h𝒳 a,
     RelativeDimension.topologicalKrullDimAt_fiber_eq
-      ((BigFppfOver.toScheme B (Spec (.of R)) hS).map (affineLineProj R B hS)) (d := 1)
-      (Stacks.Chow.relativeDimension_affineSpaceOver (Spec (.of R)) 1) _ _]
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hS).map (affineLineProj R B hS)) (d := 1)
+      (Stacks.Chow.relativeDimension_affineSpaceOver (AlgebraicGeometry.Spec (.of R)) 1) _ _]
   rfl
 
 end AffineLine
@@ -332,7 +334,7 @@ section Reduction
 
 variable (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsJacobsonRing R]
   (hUC : Ring.IsUniversallyCatenary R) (hdim : ringKrullDim R = ⊤)
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of R)))
+  (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 include hUC hdim in
 /-- **The exactly-one clause of Stacks 0DS6 fails for `𝔸¹_R ⟶ Spec R`** when `R` is a Noetherian,
@@ -346,81 +348,81 @@ of Stacks 0DS6 holds. But every fibre has dimension `1`, so alternative (1) hold
 `dim 𝔸¹_R = ∞`. The 0DS4 equality `dim 𝒯 = dim 𝒵 + dim_t(𝒯_{f(t)})` at a point of its locus then
 reads `∞ = dim 𝒵 + 1`, so `dim 𝒵 = ∞` and alternative (2) holds too. -/
 theorem exists_not_xor_relativeDimension_pos_of_ringKrullDim_eq_top :
-    ∃ (𝒯 𝒳 : AlgebraicStacks.{u, w} B (Spec (.of R)) hS) (f : 𝒯 ⟶ 𝒳)
-      (_hfQC : IsQuasiCompactMorphism B (Spec (.of R)) hS f)
-      (hf : AlgebraicStacks.IsLocallyOfFiniteType B (Spec (.of R)) hS f)
-      (_hDM : AlgebraicStacks.IsQuasiDM B (Spec (.of R)) hS f)
-      (h𝒯 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS 𝒯)
-      (h𝒳 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS 𝒳)
-      (_h𝒯Jacobson : AlgebraicStacks.IsJacobson B (Spec (.of R)) hS 𝒯)
-      (_h𝒳Jacobson : AlgebraicStacks.IsJacobson B (Spec (.of R)) hS 𝒳)
-      (_h𝒯Catenary : AlgebraicStacks.IsPseudoCatenary B (Spec (.of R)) hS 𝒯)
-      (_h𝒳Catenary : AlgebraicStacks.IsPseudoCatenary B (Spec (.of R)) hS 𝒳)
-      (_h𝒯Irreducible : @IrreducibleSpace _ (pointTopology B (Spec (.of R)) hS 𝒯.val))
-      (_h𝒳QuasiSeparated : IsQuasiSeparatedAbs.{u, w, w} B (Spec (.of R)) hS 𝒳)
+    ∃ (𝒯 𝒳 : AlgebraicStacks.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS) (f : 𝒯 ⟶ 𝒳)
+      (_hfQC : IsQuasiCompactMorphism B (AlgebraicGeometry.Spec (.of R)) hS f)
+      (hf : AlgebraicStacks.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of R)) hS f)
+      (_hDM : AlgebraicStacks.IsQuasiDM B (AlgebraicGeometry.Spec (.of R)) hS f)
+      (h𝒯 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS 𝒯)
+      (h𝒳 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS 𝒳)
+      (_h𝒯Jacobson : AlgebraicStacks.IsJacobson B (AlgebraicGeometry.Spec (.of R)) hS 𝒯)
+      (_h𝒳Jacobson : AlgebraicStacks.IsJacobson B (AlgebraicGeometry.Spec (.of R)) hS 𝒳)
+      (_h𝒯Catenary : AlgebraicStacks.IsPseudoCatenary B (AlgebraicGeometry.Spec (.of R)) hS 𝒯)
+      (_h𝒳Catenary : AlgebraicStacks.IsPseudoCatenary B (AlgebraicGeometry.Spec (.of R)) hS 𝒳)
+      (_h𝒯Irreducible : @IrreducibleSpace _ (pointTopology B (AlgebraicGeometry.Spec (.of R)) hS 𝒯.val))
+      (_h𝒳QuasiSeparated : IsQuasiSeparatedAbs.{u, w, w} B (AlgebraicGeometry.Spec (.of R)) hS 𝒳)
       (P : ObjectProperty 𝒳.val.val.obj) (hP : IsSchemeTheoreticImage f P),
-      ¬ (Xor (∀ t, IsFiniteTypePoint.{u, w} B (Spec (.of R)) hS 𝒯 t →
-            0 < relativeStackDimensionAt B (Spec (.of R)) hS f hf h𝒯 h𝒳 t)
-          (dimension B (Spec (.of R)) hS 𝒯 h𝒯 =
-            closedSubstackDimension B (Spec (.of R)) hS 𝒳 P hP.1 hP.isAlgebraicStack h𝒳) ∧
-        ((∀ t, IsFiniteTypePoint.{u, w} B (Spec (.of R)) hS 𝒯 t →
-            0 < relativeStackDimensionAt B (Spec (.of R)) hS f hf h𝒯 h𝒳 t) →
-          closedSubstackDimension B (Spec (.of R)) hS 𝒳 P hP.1 hP.isAlgebraicStack h𝒳 <
-            dimension B (Spec (.of R)) hS 𝒯 h𝒯)) := by
-  have : IsLocallyNoetherian (affineLineScheme R) :=
-    LocallyOfFiniteType.isLocallyNoetherian (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R))
+      ¬ (Xor (∀ t, IsFiniteTypePoint.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS 𝒯 t →
+            0 < relativeStackDimensionAt B (AlgebraicGeometry.Spec (.of R)) hS f hf h𝒯 h𝒳 t)
+          (dimension B (AlgebraicGeometry.Spec (.of R)) hS 𝒯 h𝒯 =
+            closedSubstackDimension B (AlgebraicGeometry.Spec (.of R)) hS 𝒳 P hP.1 hP.isAlgebraicStack h𝒳) ∧
+        ((∀ t, IsFiniteTypePoint.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS 𝒯 t →
+            0 < relativeStackDimensionAt B (AlgebraicGeometry.Spec (.of R)) hS f hf h𝒯 h𝒳 t) →
+          closedSubstackDimension B (AlgebraicGeometry.Spec (.of R)) hS 𝒳 P hP.1 hP.isAlgebraicStack h𝒳 <
+            dimension B (AlgebraicGeometry.Spec (.of R)) hS 𝒯 h𝒯)) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (affineLineScheme R) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R))
   have : JacobsonSpace (affineLineScheme R) :=
-    LocallyOfFiniteType.jacobsonSpace (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R))
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R))
   have : IrreducibleSpace (affineLineScheme R) := inferInstance
   set V := affineLineObj R B hS
-  set X₀ : BigFppfOver B (Spec (.of R)) hS := Over.mk (𝟙 (B.obj hS))
-  have h𝒯 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
+  set X₀ : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hS := Over.mk (𝟙 (B.obj hS))
+  have h𝒯 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
     hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS V _
-      (inferInstanceAs (IsLocallyNoetherian (affineLineScheme R)))
-  have h𝒳 : IsLocallyNoetherianStack.{u, w} B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
-    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS X₀ (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (inferInstanceAs (IsLocallyNoetherian (Spec (.of R))))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (affineLineScheme R)))
+  have h𝒳 : IsLocallyNoetherianStack.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
+    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS X₀ (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R))))
   have hP := isSchemeTheoreticImage_affineLineStackMap.{u, w} R B hS
   have hf := isLocallyOfFiniteType_affineLineStackMap.{u, w} R B hS
   have hfQC := isQuasiCompactMorphism_affineLineStackMap.{u, w} R B hS
-  have h𝒯J : AlgebraicStacks.IsJacobson B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
-    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS V (fun X : Scheme.{u} => JacobsonSpace X)
+  have h𝒯J : AlgebraicStacks.IsJacobson B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
+    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS V (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
       (inferInstanceAs (JacobsonSpace (affineLineScheme R)))
-  have h𝒳J : AlgebraicStacks.IsJacobson B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
-    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS X₀ (fun X : Scheme.{u} => JacobsonSpace X)
-      (inferInstanceAs (JacobsonSpace (Spec (.of R))))
-  have h𝒯C : AlgebraicStacks.IsPseudoCatenary B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
+  have h𝒳J : AlgebraicStacks.IsJacobson B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
+    hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS X₀ (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
+      (inferInstanceAs (JacobsonSpace (AlgebraicGeometry.Spec (.of R))))
+  have h𝒯C : AlgebraicStacks.IsPseudoCatenary B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) :=
     hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS V
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h)
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h)
       ⟨_, Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_spec R hUC
-        (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R))⟩
-  have h𝒳C : AlgebraicStacks.IsPseudoCatenary B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
+        (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.Spec (.of R)) ↘ AlgebraicGeometry.Spec (.of R))⟩
+  have h𝒳C : AlgebraicStacks.IsPseudoCatenary B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
     hasPropertyOnSomeSchemeAtlas_schemeStack B _ hS X₀
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h)
-      ⟨inferInstanceAs (IsLocallyNoetherian (Spec (.of R))),
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h)
+      ⟨inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R))),
         Scheme.isUniversallyCatenary_spec R hUC⟩
   have hIrr : @IrreducibleSpace _
-      (pointTopology B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V).val) :=
-    have : IrreducibleSpace ((BigFppfOver.toScheme B (Spec (.of R)) hS).obj V) :=
+      (pointTopology B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V).val) :=
+    have : IrreducibleSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hS).obj V) :=
       inferInstanceAs (IrreducibleSpace (affineLineScheme R))
     irreducibleSpace_points_schemeStack.{u, w} B _ hS V
-  have hQS : IsQuasiSeparatedAbs.{u, w, w} B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
-    isQuasiSeparatedAbs_schemeStack_base.{u, w, w} B (Spec (.of R)) hS
+  have hQS : IsQuasiSeparatedAbs.{u, w, w} B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) :=
+    isQuasiSeparatedAbs_schemeStack_base.{u, w, w} B (AlgebraicGeometry.Spec (.of R)) hS
   refine ⟨_, _, affineLineStackMap.{u, w} R B hS, hfQC, hf,
     isQuasiDM_affineLineStackMap.{u, w} R B hS, h𝒯, h𝒳, h𝒯J, h𝒳J, h𝒯C, h𝒳C, hIrr, hQS, ⊤, hP, ?_⟩
   have hrd := relativeStackDimensionAt_affineLineStackMap.{u, w} R B hS h𝒯 h𝒳
-  have hT : dimension B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) h𝒯 = ⊤ :=
+  have hT : dimension B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) h𝒯 = ⊤ :=
     dimension_schemeStack_eq_top B _ hS V h𝒯 (topologicalKrullDim_affineLineScheme_eq_top R hdim)
   obtain ⟨-, W, -, ⟨t, ht⟩, -, hWeq⟩ :=
   dimension_le_add_and_exists_isOpen_dense_eq_add_relativeStackDimensionAt_of_isQuasiCompactMorphism
-      B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) hf hfQC h𝒯 h𝒳 h𝒯J h𝒳J h𝒯C h𝒳C hIrr
+      B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) hf hfQC h𝒯 h𝒳 h𝒯J h𝒳J h𝒯C h𝒳C hIrr
       hQS hP
-  have hZ : closedSubstackDimension B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) ⊤ hP.1
+  have hZ : closedSubstackDimension B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS X₀) ⊤ hP.1
       hP.isAlgebraicStack h𝒳 = ⊤ := by
     refine eq_top_of_add_one_eq_top ?_
     rw [← hrd t, ← hWeq t ht, hT]
-  have hA : ∀ t, IsFiniteTypePoint.{u, w} B (Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) t →
-      0 < relativeStackDimensionAt B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) hf h𝒯
+  have hA : ∀ t, IsFiniteTypePoint.{u, w} B (AlgebraicGeometry.Spec (.of R)) hS (schemeStack.{u, w} B _ hS V) t →
+      0 < relativeStackDimensionAt B (AlgebraicGeometry.Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) hf h𝒯
         h𝒳 t := fun t _ => by
     rw [hrd t, show (0 : EInt) = ((0 : ℤ) : EInt) from rfl, WithBotTop.coe_lt_coe]
     omega
@@ -449,7 +451,7 @@ Heinzer, *R Noetherian implies R⟨X⟩ is a Hilbert ring*, J. Algebra 67 (1980)
 (`Polynomial.isJacobsonRing_monicLocalization`). The failure is
 `AlgebraicGeometry.Stack.exists_not_xor_relativeDimension_pos_of_ringKrullDim_eq_top`. -/
 theorem not_forall_xor_relativeDimension_pos :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS) (f : 𝒯 ⟶ 𝒳)
         (_hfQC : IsQuasiCompactMorphism B S hS f)
         (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
@@ -473,7 +475,7 @@ theorem not_forall_xor_relativeDimension_pos :
             dimension B S hS 𝒯 h𝒯) := by
   intro h
   let D := Polynomial.MonicLocalization (NagataRing (ULift.{u} ℚ))
-  obtain ⟨B, hS⟩ := BigFppfSite.exists_contains (Spec (.of D))
+  obtain ⟨B, hS⟩ := BigFppfSite.exists_contains (AlgebraicGeometry.Spec (.of D))
   obtain ⟨𝒯, 𝒳, f, hfQC, hf, hDM, h𝒯, h𝒳, h𝒯J, h𝒳J, h𝒯C, h𝒳C, hIrr, hQS, P, hP, hnot⟩ :=
     exists_not_xor_relativeDimension_pos_of_ringKrullDim_eq_top.{u, w} D
       (NagataRing.isUniversallyCatenary_monicLocalization (ULift.{u} ℚ))
@@ -483,3 +485,4 @@ theorem not_forall_xor_relativeDimension_pos :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

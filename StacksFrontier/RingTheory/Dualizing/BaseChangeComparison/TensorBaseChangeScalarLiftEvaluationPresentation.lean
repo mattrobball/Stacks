@@ -51,9 +51,10 @@ equation of `Dualizing.tensorBaseChangeMor_eq_iff_exists_scalarLiftEvaluation`.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.ExtendScalars
@@ -265,3 +266,4 @@ theorem tensorBaseChangeMor_eq_iff_exists_scalarLiftEvaluation
 end Dualizing
 
 end
+end Stacks

@@ -53,31 +53,33 @@ the statement is also
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable (d : ℕ) [NeZero d]
 
 /-- **The unit-fixing subgroup scheme `G_S` is smooth over `S`.** It is obtained from `G` by base
 change along `S ⟶ Spec(ℤ)`, and `G` is smooth over `Spec(ℤ)` by
 `AlgebraicGeometry.FiniteFreeAlgebra.smooth_unitFixingScheme`. -/
-theorem smooth_unitFixingBaseChange (S : Scheme.{u}) :
-    Smooth (unitFixingBaseChange.{u} d S).hom :=
+theorem smooth_unitFixingBaseChange (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Smooth (unitFixingBaseChange.{u} d S).hom :=
   MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth.{u})
-    (IsPullback.of_hasPullback (specULiftZIsTerminal.from (unitFixingScheme.{u} d))
-      (specULiftZIsTerminal.from S)) (smooth_unitFixingScheme.{u} d)
+    (IsPullback.of_hasPullback (AlgebraicGeometry.specULiftZIsTerminal.from (unitFixingScheme.{u} d))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)) (smooth_unitFixingScheme.{u} d)
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S)
 
 /-- The structure morphism of `G_S` read as a morphism of schemes through the object of the big
 fppf site it defines is smooth. -/
 theorem smooth_toScheme_map_unitFixingSiteObject :
-    Smooth ((BigFppfOver.toScheme 𝒞 S hS).map
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme 𝒞 S hS).map
       (Over.mkIdTerminal.from (Space.unitFixingSiteObject 𝒞 S hS d))) := by
   have h : Over.mkIdTerminal.from (Space.unitFixingSiteObject 𝒞 S hS d) =
       Over.homMk (Space.unitFixingSiteObject 𝒞 S hS d).hom :=
@@ -88,8 +90,9 @@ theorem smooth_toScheme_map_unitFixingSiteObject :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The product `F ⨯ h_a` of an algebraic space with an object of the site is an algebraic
 space. -/
@@ -111,7 +114,7 @@ smooth** as soon as the structure morphism of that object is a smooth morphism o
 (Stacks 03ZE). -/
 theorem isSmooth_prod_fst_yoneda_obj (a : BigFppfOver B S hS)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (ha : Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))) :
+    (ha : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))) :
     IsSmooth B S hS (prod.fst : F ⨯ yoneda.obj a ⟶ F) := by
   have hya : IsAlgebraicSpace B S hS (yoneda.obj a) := isAlgebraicSpace_yoneda B S hS a
   have hterm : IsAlgebraicSpace B S hS
@@ -144,7 +147,7 @@ theorem isSmooth_groupOverStar_of_smooth {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (hF : IsAlgebraicSpace B S hS F) (G : (BigFppfOver B S hS)ᵒᵖ ⥤ GrpCat.{u})
     {a : BigFppfOver B S hS}
     (r : (G ⋙ forget GrpCat).RepresentableBy a)
-    (ha : Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))) :
+    (ha : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))) :
     IsSmooth B S hS (groupOverStar B S hS F G).hom := by
   have hprod := isAlgebraicSpace_prod_yoneda_obj_right a hF
   let e : (F ⨯ (G ⋙ forget GrpCat)) ≅ (F ⨯ yoneda.obj a) :=
@@ -161,7 +164,7 @@ theorem isSmooth_groupOverStar_of_smooth {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
   rw [hhom, ← hcomp]
   exact isSmooth_hom_comp_of_isSmooth hsrc hprod hF e (isSmooth_prod_fst_yoneda_obj a hF ha)
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- **The unit-fixing group `G_B = B ×_S G_S` is smooth over `B`.** -/
 theorem isSmooth_groupOverStar_unitFixing (B : AlgebraicSpaces 𝒞 S hS) :
@@ -175,8 +178,9 @@ theorem isSmooth_groupOverStar_unitFixing (B : AlgebraicSpaces 𝒞 S hS) :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- **The second assertion of Stacks 05YQ for the quotient stack of the conjugation action.**
 The quotient stack `[X/G]` of the conjugation action of the unit-fixing subgroup `G ⊆ GL_d` on
@@ -198,3 +202,4 @@ theorem isAlgebraicStack_structureConstantsQuotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

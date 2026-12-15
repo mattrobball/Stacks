@@ -65,6 +65,7 @@ statement that `R` is N-1, purely inseparable extensions of `K` then being trivi
 * [Stacks Project, Tag 032N](https://stacks.math.columbia.edu/tag/032N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -524,3 +525,4 @@ theorem isJapaneseRing_of_quasiFinite {R S : Type u} [CommRing R] [IsDomain R] [
 end QuasiFinite
 
 end
+end Stacks

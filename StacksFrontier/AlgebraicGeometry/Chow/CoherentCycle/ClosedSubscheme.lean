@@ -233,7 +233,7 @@ theorem supp_pushforwardStructureSheaf (i : Z ⟶ X) [IsClosedImmersion i] :
 surjects onto it, so this is Stacks 01Y1. -/
 instance isCoherent_pushforwardStructureSheaf (i : Z ⟶ X) [IsClosedImmersion i]
     [IsLocallyNoetherian X] :
-    ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))) :=
   AlgebraicGeometry.ClosedImmersionCoherentImage.isCoherent_pushforward_unit i
 
 /-! ### The multiplicities agree -/

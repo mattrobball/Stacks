@@ -126,7 +126,7 @@ scheme.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal
 attribute [local instance] Stacks.Algebraization.isFiniteType_idealSheafSiteSubmodule
 attribute [local instance]
   Stacks.Algebraization.isRightAdjoint_ι_isDerivedComplete_idealSheafSiteSubmodule
@@ -137,14 +137,14 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretr
 open Opposite TopologicalSpace
 open scoped AlgebraicGeometry
 
-open AlgebraicGeometry.RingedSite (derivedCompletion derivedCompletionUnit overIdeal
+open _root_.Stacks.AlgebraicGeometry.RingedSite (derivedCompletion derivedCompletionUnit overIdeal
   derivedCompletionRestrictIso
   derivedCompletionUnit_app_comp_derivedCompletionRestrictIso_hom_app)
 open Stacks.SheafOfModules (opensRingedSite)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -156,7 +156,7 @@ attribute [local instance] Stacks.Cohomology.SiteModules.site_hasSheafify_addCom
 attribute [local instance] Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules)
-  [ℱ.IsCoherent] (V : X.Opens)
+  [(Root.SheafOfModules.IsCoherent ℱ)] (V : X.Opens)
 
 /-- **[Stacks, Tag 099F] for `𝓘|_V` on the slice over an open of a locally Noetherian scheme.**
 `AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal` is an instance and
@@ -332,7 +332,7 @@ theorem derivedCompletionUnit_comp_restrictComparisonLimitAdicQuotient :
   exact unit_comp_restrict_iso_comp_map I V
     (derivedCompletionUnit_comp_comparisonDerivedCompletionLimitAdicQuotient I ℱ)
 
-omit [ℱ.IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- **The restriction of the `n`-th canonical map `ℱ^∧ ⟶ (ℱ/𝓘ⁿℱ)[0]` is the slice's own.**
 Composing the completion unit of `ℱ|_V` with
 `Stacks.Algebraization.restrictCompletionToAdicQuotient` gives the restriction of the quotient

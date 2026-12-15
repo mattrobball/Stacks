@@ -70,15 +70,17 @@ perfect case, `isIso_derivedAssociatedModuleDerivedSheafHomComparison_isStrictly
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Stacks.Cohomology.DerivedInternalHomPullback
 open scoped CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -98,7 +100,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 
 section Zariski
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- **The bijection of Stacks 08DI on the Zariski site of `S` is natural in its source
 variable.** This is `tensorHomEquivNaturalLeft_ringedSpace` at the ringed space underlying `S`,
@@ -107,7 +109,7 @@ additive equivalences, since `Stacks.SheafOfModules.derivedSheafHomTensorEquiv` 
 `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv` at the site of opens. -/
 theorem tensorHomEquivNaturalLeft_zariski :
     Transpose.TensorHomEquivNaturalLeft (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
-      (internalHomTensorUncurried S.toRingedSpace) (tensorHomEquiv S.toRingedSpace) :=
+      (internalHomTensorUncurried S.toRingedSpace) (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) :=
   tensorHomEquivNaturalLeft_ringedSpace S.toRingedSpace
 
 /-- **The bijection of Stacks 08DI on the Zariski site of `S` is dinatural in its internal-Hom
@@ -116,12 +118,12 @@ variable.** This is
 space underlying `S`, read at the `tensorHomEquiv` spelling. -/
 theorem tensorHomEquivDinatural_zariski :
     Transpose.TensorHomEquivDinatural (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
-      (internalHomTensorUncurried S.toRingedSpace) (tensorHomEquiv S.toRingedSpace) :=
+      (internalHomTensorUncurried S.toRingedSpace) (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) :=
   tensorHomEquivDinatural_ringedSpace S.toRingedSpace
 
 end Zariski
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [PreservesFiniteLimits (associatedModuleOfSheaf B S hS)]
 
 /-- **The structure sheaf `𝒪_S` as an object of `D(𝒪_S)`**, placed in degree zero: the free sheaf
@@ -226,7 +228,7 @@ abbrev derivedSheafHomPullbackComparisonNatTrans
   MixedTranspose.homComparisonNatTrans (derivedAssociatedModuleFunctorStandardModel B S hS)
     (derivedModuleULift B S hS) (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
     (derivedSheafHomBifunctor B S hS) (internalHomTensorUncurried S.toRingedSpace) T₂
-    (tensorHomEquiv S.toRingedSpace) e₂ m
+    (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
     (tensorHomEquivNaturalLeft_zariski S) (tensorHomEquivDinatural_zariski S) hn₂ hd₂ F
 
 variable
@@ -268,7 +270,7 @@ theorem isIso_derivedSheafHomPullbackComparisonAtStandardModel_natTrans
     (hsh : MixedTranspose.ShiftCompatible
       (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
       (Stacks.SheafOfModules.derivedSheafHom S.sheaf) (derivedSheafHomBifunctor B S hS)
-      (internalHomTensorUncurried S.toRingedSpace) T₂ (tensorHomEquiv S.toRingedSpace) e₂ m
+      (internalHomTensorUncurried S.toRingedSpace) T₂ (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
       (commShift_derivedAssociatedModuleFunctorStandardModel B S hS)
       (commShift_derivedModuleULift B S hS)
       (tensorHomEquivNaturalLeft_zariski S) (tensorHomEquivDinatural_zariski S) hn₂ hd₂ F
@@ -279,7 +281,7 @@ theorem isIso_derivedSheafHomPullbackComparisonAtStandardModel_natTrans
   MixedTranspose.isIso_homComparison_of_generatedByOp_natTrans
     (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
     (Stacks.SheafOfModules.derivedSheafHom S.sheaf) (derivedSheafHomBifunctor B S hS)
-    (internalHomTensorUncurried S.toRingedSpace) T₂ (tensorHomEquiv S.toRingedSpace) e₂ m
+    (internalHomTensorUncurried S.toRingedSpace) T₂ (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
     (zariskiSingleUnit S) (rightUnitorAtUnit S.toRingedSpace) r₂
     (commShift_derivedAssociatedModuleFunctorStandardModel B S hS)
     (commShift_derivedModuleULift B S hS)
@@ -332,7 +334,7 @@ theorem isIso_derivedAssociatedModuleDerivedSheafHomComparison_natTrans
     (hsh : MixedTranspose.ShiftCompatible
       (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
       (Stacks.SheafOfModules.derivedSheafHom S.sheaf) (derivedSheafHomBifunctor B S hS)
-      (internalHomTensorUncurried S.toRingedSpace) T₂ (tensorHomEquiv S.toRingedSpace) e₂ m
+      (internalHomTensorUncurried S.toRingedSpace) T₂ (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
       (commShift_derivedAssociatedModuleFunctorStandardModel B S hS)
       (commShift_derivedModuleULift B S hS)
       (tensorHomEquivNaturalLeft_zariski S) (tensorHomEquivDinatural_zariski S) hn₂ hd₂ F
@@ -396,7 +398,7 @@ theorem isIso_derivedAssociatedModuleDerivedSheafHomComparison_isStrictlyPerfect
     (hsh : MixedTranspose.ShiftCompatible
       (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
       (Stacks.SheafOfModules.derivedSheafHom S.sheaf) (derivedSheafHomBifunctor B S hS)
-      (internalHomTensorUncurried S.toRingedSpace) T₂ (tensorHomEquiv S.toRingedSpace) e₂ m
+      (internalHomTensorUncurried S.toRingedSpace) T₂ (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
       (commShift_derivedAssociatedModuleFunctorStandardModel B S hS)
       (commShift_derivedModuleULift B S hS)
       (tensorHomEquivNaturalLeft_zariski S) (tensorHomEquivDinatural_zariski S) hn₂ hd₂ F
@@ -416,3 +418,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

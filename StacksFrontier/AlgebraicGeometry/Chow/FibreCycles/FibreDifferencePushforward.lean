@@ -177,13 +177,13 @@ theorem fibreBaseProjection_comp : fibreBaseProjection f W ≫ f = familyBase f 
   exact Category.assoc _ _ _
 
 /-- The zero divisor of a reduced `W`, included into `X`, is a closed subscheme of `X`. -/
-instance isClosedImmersion_zeroDivisor_subschemeι_comp [IsReduced W.subscheme] :
+instance isClosedImmersion_zeroDivisor_subschemeι_comp [AlgebraicGeometry.IsReduced W.subscheme] :
     IsClosedImmersion ((zeroDivisor f W).subschemeι ≫ fibreBaseProjection f W) := by
   rw [zeroDivisor_eq_comap_lineZeroDivisor f W, fibreLineProjection_def, fibreBaseProjection_def]
   exact isClosedImmersion_comap_lineConstantSection_ker_comp f integralZeroSection W.subschemeι
 
 /-- The infinity divisor of a reduced `W`, included into `X`, is a closed subscheme of `X`. -/
-instance isClosedImmersion_infinityDivisor_subschemeι_comp [IsReduced W.subscheme] :
+instance isClosedImmersion_infinityDivisor_subschemeι_comp [AlgebraicGeometry.IsReduced W.subscheme] :
     IsClosedImmersion ((infinityDivisor f W).subschemeι ≫ fibreBaseProjection f W) := by
   rw [infinityDivisor_eq_comap_lineInfinityDivisor f W, fibreLineProjection_def,
     fibreBaseProjection_def]
@@ -192,7 +192,7 @@ instance isClosedImmersion_infinityDivisor_subschemeι_comp [IsReduced W.subsche
 
 /-- The image in `X` of the pullback of the kernel of a section of the first projection to a
 reduced `W` is the pullback of `W` along the section. -/
-private theorem ker_comp_fibreBaseProjection_of_eq_comap_ker [IsReduced W.subscheme]
+private theorem ker_comp_fibreBaseProjection_of_eq_comap_ker [AlgebraicGeometry.IsReduced W.subscheme]
     (σ : X ⟶ projectiveLineProduct f) [IsClosedImmersion σ]
     (hσ : σ ≫ pullback.fst f (relativeProjectiveLine S ↘ S) = 𝟙 X)
     (D : W.subscheme.IdealSheafData) (hD : D = σ.ker.comap W.subschemeι) :
@@ -213,14 +213,14 @@ correspondence for the closed immersion `W ⟶ X ×_S ℙ¹_S`; that ideal sheaf
 pushforward along the zero section of `W.comap (zeroSection f)`, again by the ideal
 correspondence; and the zero section is a section of the first projection, so pushing forward
 along the first projection undoes it. -/
-theorem ker_zeroDivisor_subschemeι_comp [IsReduced W.subscheme] :
+theorem ker_zeroDivisor_subschemeι_comp [AlgebraicGeometry.IsReduced W.subscheme] :
     ((zeroDivisor f W).subschemeι ≫ fibreBaseProjection f W).ker = zeroFiber f W :=
   ker_comp_fibreBaseProjection_of_eq_comap_ker f W (zeroSection f) (zeroSection_comp_fst f) _
     (zeroDivisor_eq_comap_ker f W)
 
 /-- **The infinity divisor of `W` and the infinity fibre of `W` are the same closed subscheme of
 `X`.** -/
-theorem ker_infinityDivisor_subschemeι_comp [IsReduced W.subscheme] :
+theorem ker_infinityDivisor_subschemeι_comp [AlgebraicGeometry.IsReduced W.subscheme] :
     ((infinityDivisor f W).subschemeι ≫ fibreBaseProjection f W).ker = infinityFiber f W :=
   ker_comp_fibreBaseProjection_of_eq_comap_ker f W (infinitySection f)
     (infinitySection_comp_fst f) _ (infinityDivisor_eq_comap_ker f W)
@@ -252,7 +252,7 @@ private theorem properPushforward_cycleAssociatedToClosedSubscheme_fibreBaseProj
 fibre on `X`.** This is the closed-immersion case of Stacks 02R6 together with the identification
 of the two structures on the fibre. -/
 theorem properPushforward_cycleAssociatedToClosedSubscheme_zeroDivisor
-    [IsReduced W.subscheme] :
+    [AlgebraicGeometry.IsReduced W.subscheme] :
     properPushforward C (familyBase f W) f (fibreBaseProjection f W)
         (fibreBaseProjection_comp f W) k
         (cycleAssociatedToClosedSubscheme C (familyBase f W) (zeroDivisor f W).subschemeι k) =
@@ -263,7 +263,7 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme_zeroDivisor
 /-- **Proper pushforward carries the cycle of the infinity divisor on `W` to the cycle of the
 infinity fibre on `X`.** -/
 theorem properPushforward_cycleAssociatedToClosedSubscheme_infinityDivisor
-    [IsReduced W.subscheme] :
+    [AlgebraicGeometry.IsReduced W.subscheme] :
     properPushforward C (familyBase f W) f (fibreBaseProjection f W)
         (fibreBaseProjection_comp f W) k
         (cycleAssociatedToClosedSubscheme C (familyBase f W)
@@ -279,7 +279,7 @@ as a `k`-cycle on `W`.
 
 This is `Stacks.Chow.principalDivisorCycle`, whose index is `k + 1 - 1` rather than `k`; the
 index is transported through the membership predicate, where the arithmetic can be done. -/
-def fibrePrincipalDivisorCycle [IsIntegral W.subscheme]
+def fibrePrincipalDivisorCycle [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
     CycleGroup C (familyBase f W) k :=
@@ -294,7 +294,7 @@ def fibrePrincipalDivisorCycle [IsIntegral W.subscheme]
 coordinate, at index `k`.** This is
 `Stacks.Chow.principalDivisorCycle_eq_sub_fibreDivisorCycles` with the index moved from
 `k + 1 - 1` to `k`. -/
-theorem fibrePrincipalDivisorCycle_eq_sub [IsIntegral W.subscheme]
+theorem fibrePrincipalDivisorCycle_eq_sub [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
@@ -317,7 +317,7 @@ theorem fibrePrincipalDivisorCycle_eq_sub [IsIntegral W.subscheme]
 `W`.** This is the first two steps of the source's proof of part (2) of Stacks 02S4: the
 difference of the two fibre cycles on `W` is a principal divisor, and proper pushforward carries
 each fibre cycle on `W` to the corresponding one on `X`. -/
-theorem fibreDifference_eq_properPushforward [IsIntegral W.subscheme]
+theorem fibreDifference_eq_properPushforward [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
@@ -342,7 +342,7 @@ single integral closed subscheme `V` of delta-dimension `k + 1` is rationally eq
 within any set containing the support of `V`: the one-element family `{V}` is a witnessing
 family for Stacks 02RW. -/
 theorem isRationallyEquivalentToZeroWithin_of_eq_principalDivisorPushforward {k : ℤ}
-    (V : Y.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : Y.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) {T : Set Y} (hT : (V.support : Set Y) ⊆ T)
     (α : CycleGroup C sY k)
@@ -364,7 +364,7 @@ functoriality of proper pushforward; the rational function produced on the image
 the given one in the finite extension of function fields. No case of Stacks 02RU is used, which
 is why the hypothesis on the delta-dimension of the image is present. -/
 theorem isRationallyEquivalentToZeroWithin_properPushforward_principalCycle
-    {A : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [IsIntegral A]
+    {A : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [AlgebraicGeometry.IsIntegral A]
     [IsLocallyNoetherian A] {k : ℤ}
     (p : A ⟶ Y) [IsProper p] (hp : p ≫ sY = sA)
     (hdim : schemeDeltaDimension C sA = ((k + 1 : ℤ) : EInt))
@@ -373,7 +373,7 @@ theorem isRationallyEquivalentToZeroWithin_properPushforward_principalCycle
     (hα : (α : AlgebraicCycle A ℤ) = principalCycle A g) :
     IsRationallyEquivalentToZeroWithin C sY k (properPushforward C sA sY p hp k α)
       (closure (Set.range p.base)) := by
-  have hT : IsIntegral p.ker.subscheme := isIntegral_image p
+  have hT : AlgebraicGeometry.IsIntegral p.ker.subscheme := isIntegral_image p
   have _ : IsLocallyNoetherian p.ker.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (p.ker.subschemeι ≫ sY)
   -- the morphism onto the scheme-theoretic image
@@ -384,7 +384,7 @@ theorem isRationallyEquivalentToZeroWithin_properPushforward_principalCycle
   -- the norm of `g` along the extension of function fields
   let eT := (rationalFunctionsEquivFunctionField p.ker.subscheme).val
   let _ : Algebra p.ker.subscheme.functionField A.functionField :=
-    (dominantFunctionFieldMap p.toImage).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap p.toImage).toAlgebra
   set nm : p.ker.subscheme.functionField := Algebra.norm p.ker.subscheme.functionField g
   have hnmne : nm ≠ 0 :=
     ((isUnit_iff_ne_zero.mpr hg).map (Algebra.norm p.ker.subscheme.functionField)).ne_zero
@@ -446,7 +446,7 @@ neither distinguished section, whose scheme-theoretic image in `X` again has del
 The hypothesis on the image is what makes the Stacks 02RT branch of Stacks 02S2 apply; it holds
 exactly when `W ⟶ X` is generically finite. -/
 theorem fibreCyclesRationallyEquivalentWithin_of_schemeDeltaDimension_ker_eq
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ)
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (hker : schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
@@ -469,7 +469,7 @@ theorem fibreCyclesRationallyEquivalentWithin_of_schemeDeltaDimension_ker_eq
 two-cycle form the tag states: the cycles of the two fibres, viewed as closed subschemes of `X`,
 are rationally equivalent. -/
 theorem fibreCycles_rationallyEquivalent_of_schemeDeltaDimension_ker_eq
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ)
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hker : schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) =
@@ -497,7 +497,7 @@ the spectrum of a field with vanishing dimension function, so discharging the hy
 the generic fibre as a base change and not a rewording. -/
 theorem fibreCyclesRationallyEquivalentWithin_of_fibreDifference_eq_zero_of_dimension_drop
     (k : ℤ)
-    (hdrop : ∀ W : (projectiveLineProduct f).IdealSheafData, IsIntegral W.subscheme →
+    (hdrop : ∀ W : (projectiveLineProduct f).IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
       schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt) →
       schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) ≠
         ((k + 1 : ℤ) : EInt) →
@@ -520,10 +520,10 @@ omit [LocallyOfFiniteType f] in
 point of `W`: an integral `W` is reduced, so the kernel of the projection is the vanishing ideal
 of its own support, and that support is the closure of the image of the generic point. -/
 theorem ker_fibreBaseProjection_eq_integralComponentAt
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] :
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] :
     (fibreBaseProjection f W).ker =
       integralComponentAt ((fibreBaseProjection f W).base (genericPoint W.subscheme)) := by
-  have _ : IsReduced W.subscheme := isReduced_of_isIntegral W.subscheme
+  have _ : AlgebraicGeometry.IsReduced W.subscheme := isReduced_of_isIntegral W.subscheme
   have hsupp : ((fibreBaseProjection f W).ker.support : Set X) =
       closure {(fibreBaseProjection f W).base (genericPoint W.subscheme)} := by
     rw [Scheme.Hom.support_ker]
@@ -536,7 +536,7 @@ theorem ker_fibreBaseProjection_eq_integralComponentAt
 /-- **The delta-dimension of the image of `W` in `X` is a quantity at one point**: the relative
 dimension of `X` at the image of the generic point of `W`. -/
 theorem schemeDeltaDimension_ker_fibreBaseProjection
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] :
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] :
     schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) =
       ((relativeDimension C.dimensionFunction f
         ((fibreBaseProjection f W).base (genericPoint W.subscheme)) : ℤ) : EInt) := by
@@ -548,7 +548,7 @@ generic point**, in the carrier-refined form. This is
 `Stacks.Chow.fibreCyclesRationallyEquivalentWithin_of_schemeDeltaDimension_ker_eq` with its
 hypothesis on the scheme-theoretic image rewritten as a condition at one point. -/
 theorem fibreCyclesRationallyEquivalentWithin_of_relativeDimension_genericPoint
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ)
     (hdim : schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt))
     (hgen : relativeDimension C.dimensionFunction f
       ((fibreBaseProjection f W).base (genericPoint W.subscheme)) = k + 1)
@@ -562,7 +562,7 @@ theorem fibreCyclesRationallyEquivalentWithin_of_relativeDimension_genericPoint
 generic point**, in the two-cycle form the tag states. The statement is the tag's part (2)
 verbatim with one hypothesis added, namely `hgen`. -/
 theorem fibreCycles_rationallyEquivalent_of_relativeDimension_genericPoint
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ)
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hgen : relativeDimension C.dimensionFunction f
@@ -582,7 +582,7 @@ delta-dimension at the generic point.** This is
 with its hypothesis stated at one point. -/
 theorem fibreCyclesRationallyEquivalentWithin_of_fibreDifference_eq_zero_of_relativeDimension_ne
     (k : ℤ)
-    (hdrop : ∀ W : (projectiveLineProduct f).IdealSheafData, [IsIntegral W.subscheme] →
+    (hdrop : ∀ W : (projectiveLineProduct f).IdealSheafData, [AlgebraicGeometry.IsIntegral W.subscheme] →
       schemeDeltaDimension C (familyBase f W) = ((k + 1 : ℤ) : EInt) →
       relativeDimension C.dimensionFunction f
           ((fibreBaseProjection f W).base (genericPoint W.subscheme)) ≠ k + 1 →
@@ -606,7 +606,7 @@ graph construction of Stacks 02RQ produces exactly such a `W`: the closure of th
 rational function on an integral closed subscheme of `X`, whose projection is dominant by
 `Stacks.Chow.isDominant_graphProjection`. -/
 theorem relativeDimension_genericPoint_of_isDominant
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     [IrreducibleSpace X] (hdom : IsDominant (fibreBaseProjection f W)) {k : ℤ}
     (hX : schemeDeltaDimension C f = ((k + 1 : ℤ) : EInt)) :
     relativeDimension C.dimensionFunction f
@@ -627,7 +627,7 @@ theorem relativeDimension_genericPoint_of_isDominant
 with no hypothesis beyond those of the tag and the irreducibility and delta-dimension of `X`.
 This is the case the graph construction of part (4) of Stacks 02RQ produces. -/
 theorem fibreCycles_rationallyEquivalent_of_isDominant
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     [IrreducibleSpace X] (k : ℤ)
     (hX : schemeDeltaDimension C f = ((k + 1 : ℤ) : EInt))
     (hdom : IsDominant (fibreBaseProjection f W))

@@ -171,16 +171,18 @@ parameter; that hypothesis is supplied at every call site by
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section BaseChange
 
@@ -195,9 +197,9 @@ cospan exchanged (`CategoryTheory.Bicategory.isTwoFibreProduct_swap`); both are 
 that a base change of a thickening is a thickening. -/
 theorem isThickening_snd_of_isTwoFibreProduct {j : 𝒴 ⟶ 𝒴'} {g : 𝒳' ⟶ 𝒴'}
     (hj : IsThickening j)
-    (P : Bicategory.TwoCommSq j g) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq j g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsThickening P.snd :=
-  isThickening_fst_of_isTwoFibreProduct B S hS hj P.swap (Bicategory.isTwoFibreProduct_swap hP)
+  isThickening_fst_of_isTwoFibreProduct B S hS hj P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP)
 
 end BaseChange
 
@@ -214,14 +216,14 @@ pre-morphism descends to one of those squares
 (`CategoryTheory.Bicategory.TwoCommSq.PreHom.underlying`), and
 `CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct` applies there. -/
 theorem isEquivalence_homFunctor_preHom {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    {P Q : Bicategory.TwoCommSq g f}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (c : Bicategory.TwoCommSq.PreHom P Q) :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor c.hom.hom) :=
-  Bicategory.isEquivalence_of_isTwoFibreProduct
+    {P Q : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (c : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q) :
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom) :=
+  CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
     (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP)
     (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS Q hQ)
-    (Bicategory.TwoCommSq.PreHom.underlying c)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.underlying c)
 
 /-- The identity based functor of an algebraic stack is an equivalence of categories. -/
 private theorem isEquivalence_basedFunctor_id (𝒳 : AlgebraicStacks.{u, w} B S hS) :
@@ -251,7 +253,7 @@ Representability by algebraic spaces and the closed-immersion condition of Stack
 transfer along `u` by **Stacks 0457**, with the identity on the target; surjectivity on points
 transfers because `u` is bijective on points. -/
 theorem isThickening_comp_of_isEquivalence (u : 𝒳 ⟶ 𝒴) (ψ : 𝒴 ⟶ 𝒵)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor u.hom)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom)]
     (hψ : IsThickening ψ) : IsThickening (u ≫ ψ) := by
   have := isEquivalence_basedFunctor_id B S hS 𝒵
   refine isThickening_of_equivalences B S hS (u ≫ ψ) ψ u.hom.hom (BasedFunctor.id 𝒵.val.val)
@@ -284,7 +286,7 @@ theorem isThickening_congr_twoIso {p q : 𝒳 ⟶ 𝒴} (e : p ≅ q) (hp : IsTh
   have := isEquivalence_basedFunctor_id B S hS 𝒴
   refine isThickening_of_equivalences B S hS q p (BasedFunctor.id 𝒳.val.val)
     (BasedFunctor.id 𝒴.val.val)
-    (twoIsoHomIso B S hS (Bicategory.InducedBicategory.isoHom (f := p) (g := q) e)) hp ?_
+    (twoIsoHomIso B S hS (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := p) (g := q) e)) hp ?_
   rw [← AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS e.hom]
   exact hp.2
 
@@ -314,64 +316,64 @@ variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- The canonical 2-fibre product `𝒳' ×_{𝒴'} 𝒳'` of the ambient 1-morphism of a morphism of
 thickenings of algebraic stacks with itself. -/
-abbrev ambientSelfProduct : Bicategory.TwoCommSq m.outer m.outer :=
+abbrev ambientSelfProduct : CategoryTheory.Bicategory.TwoCommSq m.outer m.outer :=
   AlgebraicStacks.twoFibreProductSquare B S hS m.outer m.outer
 
 /-- The canonical 2-fibre product `𝒳' ×_{𝒴'} 𝒳` of the ambient 1-morphism with the thickening
 `i` of its source, i.e. the base change of `i` along the second projection of
 `𝒳' ×_{𝒴'} 𝒳'`. -/
 abbrev secondFactorRestriction :
-    Bicategory.TwoCommSq (ambientSelfProduct B S hS m).snd i :=
+    CategoryTheory.Bicategory.TwoCommSq (ambientSelfProduct B S hS m).snd i :=
   AlgebraicStacks.twoFibreProductSquare B S hS (ambientSelfProduct B S hS m).snd i
 
 /-- `𝒳' ×_{𝒴'} 𝒳`, presented as a 2-fibre product of the cospan `(f', i ≫ f')` by pasting the
 base change of `i` onto the second projection of `𝒳' ×_{𝒴'} 𝒳'`. -/
 abbrev secondFactorSquare :
-    Bicategory.TwoCommSq m.outer (i ≫ m.outer) :=
+    CategoryTheory.Bicategory.TwoCommSq m.outer (i ≫ m.outer) :=
   (ambientSelfProduct B S hS m).pasteSnd (secondFactorRestriction B S hS m)
 
 /-- The canonical 2-fibre product `𝒳 ×_{𝒳'} (𝒳' ×_{𝒴'} 𝒳)`, i.e. the base change of `i` along
 the first projection of `𝒳' ×_{𝒴'} 𝒳`. -/
 abbrev firstFactorRestriction :
-    Bicategory.TwoCommSq i (secondFactorSquare B S hS m).fst :=
+    CategoryTheory.Bicategory.TwoCommSq i (secondFactorSquare B S hS m).fst :=
   AlgebraicStacks.twoFibreProductSquare B S hS i (secondFactorSquare B S hS m).fst
 
 /-- `𝒳 ×_{𝒴'} 𝒳`, presented as a 2-fibre product of the cospan `(i ≫ f', i ≫ f')` by pasting
 the base change of `i` onto the first projection of `𝒳' ×_{𝒴'} 𝒳`. -/
 abbrev pastedSelfProduct :
-    Bicategory.TwoCommSq (i ≫ m.outer) (i ≫ m.outer) :=
+    CategoryTheory.Bicategory.TwoCommSq (i ≫ m.outer) (i ≫ m.outer) :=
   (secondFactorSquare B S hS m).pasteFst (firstFactorRestriction B S hS m)
 
 /-- `𝒳 ×_{𝒴'} 𝒳` as a 2-fibre product of the cospan `(f ≫ j, f ≫ j)`: the twice-pasted square
 reindexed along the restriction 2-isomorphism of the morphism of thickenings, in both legs. -/
 abbrev reindexedSelfProduct :
-    Bicategory.TwoCommSq (m.inner ≫ j) (m.inner ≫ j) :=
+    CategoryTheory.Bicategory.TwoCommSq (m.inner ≫ j) (m.inner ≫ j) :=
   ((pastedSelfProduct B S hS m).reindexFst m.comm.symm).reindexSnd m.comm.symm
 
 /-- The twice-pasted square is a 2-fibre product of the cospan `(i ≫ f', i ≫ f')`: both pasted
 pieces are canonical 2-fibre products, so `CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd`
 and `CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst` apply in turn. -/
 def isTwoFibreProduct_pastedSelfProduct :
-    Bicategory.IsTwoFibreProduct (pastedSelfProduct B S hS m) :=
-  Bicategory.isTwoFibreProduct_pasteFst _
-    (Bicategory.isTwoFibreProduct_pasteSnd _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (pastedSelfProduct B S hS m) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst _
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd _
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS m.outer m.outer) _
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS _ i)) _
     (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS i _)
 
 /-- The reindexed twice-pasted square is a 2-fibre product of the cospan `(f ≫ j, f ≫ j)`. -/
 def isTwoFibreProduct_reindexedSelfProduct :
-    Bicategory.IsTwoFibreProduct (reindexedSelfProduct B S hS m) :=
-  Bicategory.isTwoFibreProduct_reindexSnd _
-    (Bicategory.isTwoFibreProduct_reindexFst _ (isTwoFibreProduct_pastedSelfProduct B S hS m))
+    CategoryTheory.Bicategory.IsTwoFibreProduct (reindexedSelfProduct B S hS m) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd _
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _ (isTwoFibreProduct_pastedSelfProduct B S hS m))
 
 /-- The comparison pre-morphism from the canonical 2-fibre product of the cospan
 `(f ≫ j, f ≫ j)` to the reindexed twice-pasted model of it. -/
 def selfProductComparison :
-    Bicategory.TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       (AlgebraicStacks.twoFibreProductSquare B S hS (m.inner ≫ j) (m.inner ≫ j))
       (reindexedSelfProduct B S hS m) :=
-  Bicategory.twoFibreProductPreHom (isTwoFibreProduct_reindexedSelfProduct B S hS m) _
+  CategoryTheory.Bicategory.twoFibreProductPreHom (isTwoFibreProduct_reindexedSelfProduct B S hS m) _
 
 /-- **The comparison 1-morphism `c : 𝒳 ×_𝒴 𝒳 ⟶ 𝒳' ×_{𝒴'} 𝒳'` of a morphism of thickenings of
 algebraic stacks over `S`**, at the canonical 2-fibre products of Stacks 04T2.
@@ -462,12 +464,12 @@ theorem isThickening_diagonalComparison
   have hcmp := isEquivalence_homFunctor_preHom B S hS
     (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (m.inner ≫ j) (m.inner ≫ j))
     (isTwoFibreProduct_reindexedSelfProduct B S hS m) (selfProductComparison B S hS m)
-  have : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+  have : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (enlargeTargetComparison B S hS m.inner m.inner j ≫
         (selfProductComparison B S hS m).hom).hom) := by
     change Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (enlargeTargetComparison B S hS m.inner m.inner j).hom ⋙
-        CatFiberedInGroupoids.homFunctor (selfProductComparison B S hS m).hom.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (enlargeTargetComparison B S hS m.inner m.inner j).hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor (selfProductComparison B S hS m).hom.hom)
     infer_instance
   exact isThickening_comp_of_isEquivalence B S hS
     (enlargeTargetComparison B S hS m.inner m.inner j ≫ (selfProductComparison B S hS m).hom)
@@ -483,10 +485,10 @@ in the 2-category of categories fibred in groupoids
 This is the isomorphism `E` that `CategoryTheory.TwoFibreProductOver.selfProductMap` transports a
 comparison isomorphism along. -/
 def restrictionNatIso :
-    CatFiberedInGroupoids.homFunctor m.inner.hom ⋙ CatFiberedInGroupoids.homFunctor j.hom ≅
-      CatFiberedInGroupoids.homFunctor i.hom ⋙ CatFiberedInGroupoids.homFunctor m.outer.hom :=
-  CatFiberedInGroupoids.underlyingIso
-    (Bicategory.InducedBicategory.isoHom (f := m.inner ≫ j) (g := i ≫ m.outer) m.comm)
+    CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom ≅
+      CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom :=
+  CategoryTheory.CatFiberedInGroupoids.underlyingIso
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := m.inner ≫ j) (g := i ≫ m.outer) m.comm)
 
 /-- Every component of `AlgebraicGeometry.Stack.restrictionNatIso` lies over an identity of the
 big fppf site: it is a component of a 2-morphism of the 2-category of algebraic stacks, and
@@ -512,13 +514,13 @@ def selfProductDiagonalMap :
     (AlgebraicStacks.twoFibreProductSquare B S hS m.inner m.inner).pt ⟶
       (ambientSelfProduct B S hS m).pt :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.selfProductMap
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+    { toFunctor := CategoryTheory.TwoFibreProductOver.selfProductMap
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m)
-      w := TwoFibreProductOver.selfProductMap_comp_structureFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+      w := CategoryTheory.TwoFibreProductOver.selfProductMap_comp_structureFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m) })
 
 /-- **The comparison 1-morphism lies strictly over the first projection**: following it with the
@@ -545,7 +547,7 @@ theorem selfProductDiagonalMap_comp_snd :
 1-morphism, over the cospan `(i, Δ'-free first projection of 𝒳' ×_{𝒴'} 𝒳')`. It 2-commutes
 *strictly*, by `AlgebraicGeometry.Stack.selfProductDiagonalMap_comp_fst`. -/
 def selfProductFstSquare :
-    Bicategory.TwoCommSq i (ambientSelfProduct B S hS m).fst where
+    CategoryTheory.Bicategory.TwoCommSq i (ambientSelfProduct B S hS m).fst where
   pt := (AlgebraicStacks.twoFibreProductSquare B S hS m.inner m.inner).pt
   fst := (AlgebraicStacks.twoFibreProductSquare B S hS m.inner m.inner).fst
   snd := selfProductDiagonalMap B S hS m
@@ -554,7 +556,7 @@ def selfProductFstSquare :
 /-- The canonical 2-fibre product `𝒳 ×_{𝒳'} (𝒳' ×_{𝒴'} 𝒳')`, i.e. the base change of the
 thickening `i` along the first projection of `𝒳' ×_{𝒴'} 𝒳'`. -/
 abbrev ambientFstRestriction :
-    Bicategory.TwoCommSq i (ambientSelfProduct B S hS m).fst :=
+    CategoryTheory.Bicategory.TwoCommSq i (ambientSelfProduct B S hS m).fst :=
   twoFibreProductSquareAlgebraicStacks B S hS i (ambientSelfProduct B S hS m).fst
 
 /-- **The second of the two base changes of `i`** that the comparison 1-morphism is composed of:
@@ -592,7 +594,7 @@ projection of `𝒳 ×_𝒴 𝒳` and the lift, over the cospan
 `i` with the second projection of `𝒳' ×_{𝒴'} 𝒳'`. It 2-commutes strictly, by
 `AlgebraicGeometry.Stack.selfProductDiagonalMap_comp_snd`. -/
 def selfProductSndSquare :
-    Bicategory.TwoCommSq i
+    CategoryTheory.Bicategory.TwoCommSq i
       ((ambientFstRestriction B S hS m).snd ≫ (ambientSelfProduct B S hS m).snd) where
   pt := (AlgebraicStacks.twoFibreProductSquare B S hS m.inner m.inner).pt
   fst := (AlgebraicStacks.twoFibreProductSquare B S hS m.inner m.inner).snd
@@ -631,39 +633,39 @@ With `AlgebraicGeometry.Stack.isThickening_baseChange` this makes the lift a thi
 the step the first assertion of Stacks 0BPU needed for this comparison; see
 `AlgebraicGeometry.Stack.isThickening_selfProductDiagonalMap`. -/
 noncomputable def isTwoFibreProduct_selfProductSndSquare :
-    Bicategory.IsTwoFibreProduct (selfProductSndSquare B S hS m) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (selfProductSndSquare B S hS m) := by
   obtain ⟨hifull, hifaith⟩ :=
     AlgebraicStacks.full_and_faithful_homFunctor_of_isClosedImmersion B S hS i hi.1
   obtain ⟨hjfull, hjfaith⟩ :=
     AlgebraicStacks.full_and_faithful_homFunctor_of_isClosedImmersion B S hS j hj.1
   haveI hKf : (selfProductDiagonalMap B S hS m).hom.hom.toFunctor.Faithful :=
-    TwoFibreProductOver.faithful_selfProductMap
-      (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+    CategoryTheory.TwoFibreProductOver.faithful_selfProductMap
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
       (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m)
   haveI hKF : (selfProductDiagonalMap B S hS m).hom.hom.toFunctor.Full :=
-    TwoFibreProductOver.full_selfProductMap
-      (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+    CategoryTheory.TwoFibreProductOver.full_selfProductMap
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
       (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m)
   haveI hTf : (AlgebraicStacks.toCatFiberedInGroupoids B S hS
       (selfProductSndSquare B S hS m)).snd.hom.toFunctor.Faithful :=
-    TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _
+    CategoryTheory.TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _
       (selfProductDiagonalMap B S hS m).hom.hom.toFunctor
       (selfProductFstSquare B S hS m).underlying.fst.hom.w
       (selfProductFstSquare B S hS m).underlying.snd.hom.w _ _
   haveI hTF : (AlgebraicStacks.toCatFiberedInGroupoids B S hS
       (selfProductSndSquare B S hS m)).snd.hom.toFunctor.Full :=
-    TwoFibreProductOver.full_lift _ _ _ _ _ _ _
+    CategoryTheory.TwoFibreProductOver.full_lift _ _ _ _ _ _ _
       (selfProductDiagonalMap B S hS m).hom.hom.toFunctor
       (selfProductFstSquare B S hS m).underlying.fst.hom.w
       (selfProductFstSquare B S hS m).underlying.snd.hom.w _ _
   refine AlgebraicStacks.isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         i.hom ((ambientFstRestriction B S hS m).snd ≫ (ambientSelfProduct B S hS m).snd).hom)
-      (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} _ _ _)
-      (CatFiberedInGroupoids.isEquivalence_canonicalPreHom.{u, u, u + 1, u + 1} _ _ _ ?_))
+      (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} _ _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isEquivalence_canonicalPreHom.{u, u, u + 1, u + 1} _ _ _ ?_))
   intro P
   have hb0 : P.y.base = P.base := P.hy
   have hb1 : 𝒳.val.val.p.obj P.y.x = P.base := P.y.hx.trans hb0
@@ -680,18 +682,18 @@ noncomputable def isTwoFibreProduct_selfProductSndSquare :
     rw [← hb0]
     exact P.y.vertical
   have v2 : 𝒴'.val.val.p.IsHomLift (𝟙 P.base)
-      ((CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom) :=
-    Functor.isHomLift_map_of_comp_eq
-      (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom) (𝟙 P.base) P.y.iso.hom
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom) :=
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom) (𝟙 P.base) P.y.iso.hom
   have v3 : 𝒴'.val.val.p.IsHomLift (𝟙 P.base) P.y.y.iso.hom := by
     rw [← hb2]
     exact P.y.y.vertical
   have v4 : 𝒴'.val.val.p.IsHomLift (𝟙 P.base)
-      ((CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv) :=
     have := P.vertical
     have := IsHomLift.lift_id_inv 𝒳'.val.val.p P.base P.iso
-    Functor.isHomLift_map_of_comp_eq
-      (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom) (𝟙 P.base) P.iso.inv
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom) (𝟙 P.base) P.iso.inv
   have v5 : 𝒴'.val.val.p.IsHomLift (𝟙 P.base)
       ((restrictionNatIso B S hS m).inv.app P.x) :=
     have := v0
@@ -702,42 +704,42 @@ noncomputable def isTwoFibreProduct_selfProductSndSquare :
   have vid2 : 𝒳.val.val.p.IsHomLift (𝟙 P.base) (𝟙 P.x) := by
     rw [← P.hx]
     infer_instance
-  obtain ⟨φ, hφ⟩ : ∃ φ : (CatFiberedInGroupoids.homFunctor m.inner.hom).obj P.y.x ≅
-      (CatFiberedInGroupoids.homFunctor m.inner.hom).obj P.x,
-      (CatFiberedInGroupoids.homFunctor j.hom).map φ.hom =
+  obtain ⟨φ, hφ⟩ : ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom).obj P.y.x ≅
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom).obj P.x,
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).map φ.hom =
         (restrictionNatIso B S hS m).hom.app P.y.x ≫
-          (CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom ≫
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom ≫
             P.y.y.iso.hom ≫
-              (CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv ≫
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv ≫
                 (restrictionNatIso B S hS m).inv.app P.x :=
-    ⟨(CatFiberedInGroupoids.homFunctor j.hom).preimageIso
+    ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).preimageIso
       ((restrictionNatIso B S hS m).app P.y.x ≪≫
-        (CatFiberedInGroupoids.homFunctor m.outer.hom).mapIso P.y.iso ≪≫
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).mapIso P.y.iso ≪≫
           P.y.y.iso ≪≫
-            (CatFiberedInGroupoids.homFunctor m.outer.hom).mapIso P.iso.symm ≪≫
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).mapIso P.iso.symm ≪≫
               ((restrictionNatIso B S hS m).app P.x).symm),
-      (CatFiberedInGroupoids.homFunctor j.hom).map_preimage _⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).map_preimage _⟩
   have hφv : 𝒴.val.val.p.IsHomLift (𝟙 P.base) φ.hom := by
     have hmap : 𝒴'.val.val.p.IsHomLift (𝟙 P.base)
-        ((CatFiberedInGroupoids.homFunctor j.hom).map φ.hom) := by
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).map φ.hom) := by
       rw [hφ]
       exact @IsHomLift.comp_of_lift_id _ _ _ _ _ P.base _ _ _ _ _ v1
         (@IsHomLift.comp_of_lift_id _ _ _ _ _ P.base _ _ _ _ _ v2
           (@IsHomLift.comp_of_lift_id _ _ _ _ _ P.base _ _ _ _ _ v3
             (@IsHomLift.comp_of_lift_id _ _ _ _ _ P.base _ _ _ _ _ v4 v5)))
-    exact Functor.isHomLift_of_isHomLift_map (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+    exact CategoryTheory.Functor.isHomLift_of_isHomLift_map (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
       (𝟙 P.base) φ.hom
   refine ⟨{ base := P.base, x := P.y.x, y := P.x, hx := hb1, hy := P.hx, iso := φ
             vertical := hφv }, Iso.refl _,
-    TwoFibreProductOver.isoMkVertical (U := P.base) (Iso.refl _)
-      (TwoFibreProductOver.isoMkVertical (U := P.base) P.y.iso P.iso vx P.vertical ?_) vid1
-      (TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) vx) ?_, vid2,
-    TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) vid1, ?_⟩
-  · change (CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom ≫ P.y.y.iso.hom =
+    CategoryTheory.TwoFibreProductOver.isoMkVertical (U := P.base) (Iso.refl _)
+      (CategoryTheory.TwoFibreProductOver.isoMkVertical (U := P.base) P.y.iso P.iso vx P.vertical ?_) vid1
+      (CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) vx) ?_, vid2,
+    CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) vid1, ?_⟩
+  · change (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom ≫ P.y.y.iso.hom =
         ((restrictionNatIso B S hS m).inv.app P.y.x ≫
-          (CatFiberedInGroupoids.homFunctor j.hom).map φ.hom ≫
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).map φ.hom ≫
             (restrictionNatIso B S hS m).hom.app P.x) ≫
-          (CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.hom
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.hom
     -- `Iso.inv_hom_id_app_assoc` cancels the first pair of components of `E`, but no rewriting
     -- tactic can reach the second: the junction between `P.y.y.iso.hom` and the image of
     -- `P.iso.inv` is spelled through the projections of the 2-fibre product on one side and
@@ -756,16 +758,16 @@ noncomputable def isTwoFibreProduct_selfProductSndSquare :
     rw [hφ]
     exact (key ((restrictionNatIso B S hS m).inv.app P.y.x)
       ((restrictionNatIso B S hS m).hom.app P.y.x)
-      ((CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom) P.y.y.iso.hom
-      ((CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv)
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.y.iso.hom) P.y.y.iso.hom
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.inv)
       ((restrictionNatIso B S hS m).inv.app P.x)
       ((restrictionNatIso B S hS m).hom.app P.x)
-      ((CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.hom)
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom).map P.iso.hom)
       (Iso.inv_hom_id_app _ _) (Iso.inv_hom_id_app _ _) (Iso.inv_hom_id_map _ _)).symm
-  · change (CatFiberedInGroupoids.homFunctor i.hom).map (𝟙 P.y.x) ≫ P.y.iso.hom =
+  · change (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).map (𝟙 P.y.x) ≫ P.y.iso.hom =
         𝟙 _ ≫ P.y.iso.hom
     simp
-  · change (CatFiberedInGroupoids.homFunctor i.hom).map (𝟙 P.x) ≫ P.iso.hom = 𝟙 _ ≫ P.iso.hom
+  · change (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).map (𝟙 P.x) ≫ P.iso.hom = 𝟙 _ ≫ P.iso.hom
     simp
 
 /-- **Stacks 0BPU, the first assertion, for the comparison with an explicit body.** For a morphism
@@ -821,24 +823,24 @@ canonical 2-fibre products of Stacks 04T2. Its filler is
 `CategoryTheory.TwoFibreProductOver.selfProductDiagonalFiller`, both components of every
 component of which are identities, and every component of which is vertical. -/
 def selfProductDiagonalSquare :
-    Bicategory.TwoCommSq (selfProductDiagonalMap B S hS m)
+    CategoryTheory.Bicategory.TwoCommSq (selfProductDiagonalMap B S hS m)
       (AlgebraicStacks.relativeDiagonal B S hS m.outer) where
   pt := 𝒳
   fst := AlgebraicStacks.relativeDiagonal B S hS m.inner
   snd := i
   iso := Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     (BasedNatIso.mkNatIso
-      (TwoFibreProductOver.selfProductDiagonalFiller
-        (CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+      (CategoryTheory.TwoFibreProductOver.selfProductDiagonalFiller
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m))
-      (TwoFibreProductOver.isHomLift_selfProductDiagonalFiller
-        (CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+      (CategoryTheory.TwoFibreProductOver.isHomLift_selfProductDiagonalFiller
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m))))
 
 /-- The canonical pre-morphism of 2-commutative squares (**Stacks 003O**) from the square of
@@ -851,23 +853,23 @@ compatibility square of Stacks 003O then reduces to
 `CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq`, exactly as it does in
 `AlgebraicGeometry.Stack.diagonalBaseChangePreHom`. -/
 def selfProductDiagonalPreHom :
-    Bicategory.TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS (selfProductDiagonalSquare B S hS m))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (selfProductDiagonalMap B S hS m).hom
         (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom) where
   hom := Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.selfProductDiagonalComparison
-        (CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+    { toFunctor := CategoryTheory.TwoFibreProductOver.selfProductDiagonalComparison
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m)
-      w := TwoFibreProductOver.selfProductDiagonalComparison_comp_structureFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+      w := CategoryTheory.TwoFibreProductOver.selfProductDiagonalComparison_comp_structureFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m) }
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
@@ -881,7 +883,7 @@ def selfProductDiagonalPreHom :
       (selfProductDiagonalMap B S hS m).hom.hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ ≫
         (AlgebraicStacks.toCatFiberedInGroupoids B S hS
           (selfProductDiagonalSquare B S hS m)).iso.hom.hom.toNatTrans.app x
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
       (selfProductDiagonalMap B S hS m).hom.hom.toFunctor
       (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom.hom.toFunctor
       ((AlgebraicStacks.toCatFiberedInGroupoids B S hS
@@ -942,7 +944,7 @@ four stages — the enlargement of the target, the comparison of the two models 
 reindexings that the library does not currently assemble. -/
 @[stacks 0BPU "cartesian diagonal square"]
 def isTwoFibreProduct_selfProductDiagonalSquare :
-    Bicategory.IsTwoFibreProduct (selfProductDiagonalSquare B S hS m) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (selfProductDiagonalSquare B S hS m) := by
   obtain ⟨hifull, hifaith⟩ :=
     AlgebraicStacks.full_and_faithful_homFunctor_of_isClosedImmersion B S hS i hi.1
   obtain ⟨-, hjfaith⟩ :=
@@ -951,16 +953,16 @@ def isTwoFibreProduct_selfProductDiagonalSquare :
   have _ := hifaith
   have _ := hjfaith
   exact AlgebraicStacks.isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (selfProductDiagonalMap B S hS m).hom
         (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom)
       (selfProductDiagonalPreHom B S hS m)
-      (TwoFibreProductOver.isEquivalence_selfProductDiagonalComparison
-        (CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p i.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_selfProductDiagonalComparison
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.inner.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.outer.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
         (restrictionNatIso B S hS m) (isHomLift_restrictionNatIso B S hS m)))
 
 /-! ### The two diagonals as a morphism of thickenings (Stacks 0BPV) -/
@@ -1007,3 +1009,4 @@ end Diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

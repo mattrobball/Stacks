@@ -69,13 +69,15 @@ site form a Grothendieck abelian category, which is what supplies the injective 
 * [Stacks Project, Tag 098Y](https://stacks.math.columbia.edu/tag/098Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The functor sending an object of a small pro-étale site to the underlying object of the
 chosen big pro-étale category. -/
@@ -89,7 +91,7 @@ instance smallProetale_isGrothendieckAbelian (B : BigProetaleSite.{u})
     (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsGrothendieckAbelian.{u + 1}
       (Sheaf (SmallProetale.topology B S hS) AddCommGrpCat.{u + 1}) :=
-  Sheaf.isGrothendieckAbelian_of_small _ _
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_small _ _
 
 namespace BigProetaleSite.IsContainedIn
 
@@ -186,22 +188,22 @@ instance smallFunctor_isCocontinuous :
   set K' := smallToBig B' S (h.contains hS)
   constructor
   intro X R hR
-  obtain ⟨E', hE', hE'R⟩ := exists_covering_le_of_isSite
+  obtain ⟨E', hE', hE'R⟩ := CategoryTheory.exists_covering_le_of_isSite
     (SmallProetale.IsCovering B' S (h.contains hS))
     (SmallProetale.isSite B' S (h.contains hS))
     (SmallProetale.precoverage B' S (h.contains hS)) (fun _ _ ↦ Iff.rfl) R hR
   have hcov : Presieve.ofArrows (fun j ↦ (K'.obj (E'.X j)).obj)
       (fun j ↦ B'.inclusion.map (K'.map (E'.f j))) ∈
-        Scheme.proetalePrecoverage.coverings (K.obj X).obj :=
+        AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (K.obj X).obj :=
     (B'.isProetaleCovering_iff ⟨K'.obj ((h.smallFunctor S hS).obj X), E'.map K'⟩).mp hE'.1
   obtain ⟨E, hE, href⟩ := exists_covering_refining_proetaleCovering B (K.obj X)
     (fun j ↦ (K'.obj (E'.X j)).obj) (fun j ↦ B'.inclusion.map (K'.map (E'.f j))) hcov
   -- the members of the refining family are weakly étale over `S`
-  have hweS (j : E.I₀) : WeaklyEtale (B.inclusion.map (E.f j ≫ X.obj.hom)) := by
-    have : WeaklyEtale (B.inclusion.map (E.f j)) :=
-      Scheme.proetalePrecoverage_le_precoverage_weaklyEtale (K.obj X).obj
+  have hweS (j : E.I₀) : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f j ≫ X.obj.hom)) := by
+    have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f j)) :=
+      AlgebraicGeometry.Scheme.proetalePrecoverage_le_precoverage_weaklyEtale (K.obj X).obj
         ((B.isProetaleCovering_iff ⟨K.obj X, E⟩).mp hE.1) (Presieve.ofArrows.mk j)
-    have : WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+    have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
     rw [B.inclusion.map_comp]
     infer_instance
   -- the refining family, read in the smaller small site
@@ -240,7 +242,7 @@ private theorem smallFunctor_coverPreserving :
       (SmallProetale.topology B' S (h.contains hS)) (h.smallFunctor S hS) := by
   constructor
   intro X R hR
-  obtain ⟨E, hE, hER⟩ := exists_covering_le_of_isSite (SmallProetale.IsCovering B S hS)
+  obtain ⟨E, hE, hER⟩ := CategoryTheory.exists_covering_le_of_isSite (SmallProetale.IsCovering B S hS)
     (SmallProetale.isSite B S hS) (SmallProetale.precoverage B S hS) (fun _ _ ↦ Iff.rfl) R hR
   have hmap : SmallProetale.IsCovering B' S (h.contains hS)
       ⟨(h.smallFunctor S hS).obj X, E.map (h.smallFunctor S hS)⟩ :=
@@ -261,7 +263,7 @@ extension, which is left exact for the same reason. -/
   "hypothesis (b) of 00XU for the inclusion of the small sites: continuity, in the form of
   being a morphism of sites"]
 theorem smallFunctor_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (h.smallFunctor S hS)
+    IsMorphismOfSites.{u + 1} (h.smallFunctor S hS)
       (SmallProetale.topology B S hS) (SmallProetale.topology B' S (h.contains hS)) := by
   let : HasFiniteLimits (SmallProetale B S hS) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : PreservesFiniteLimits (h.smallFunctor S hS) := h.smallFunctor_preservesFiniteLimits S hS
@@ -345,7 +347,7 @@ noncomputable def smallToposRetraction :
   · letI : IsIso ((h.smallFunctor S hS).sheafAdjunctionCocontinuous (Type (u + 1))
         (SmallProetale.topology B S hS)
         (SmallProetale.topology B' S (h.contains hS))).counit :=
-      Functor.isIso_sheafAdjunctionCocontinuous_counit (h.smallFunctor S hS) (Type (u + 1))
+      CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit (h.smallFunctor S hS) (Type (u + 1))
         (SmallProetale.topology B S hS) (SmallProetale.topology B' S (h.contains hS))
     exact asIso ((h.smallFunctor S hS).sheafAdjunctionCocontinuous (Type (u + 1))
       (SmallProetale.topology B S hS)
@@ -449,7 +451,7 @@ noncomputable def smallCohomologyPushforwardIso (p : ℕ) :
   have : IsIso ((h.smallFunctor S hS).sheafAdjunctionCocontinuous AddCommGrpCat.{u + 1}
       (SmallProetale.topology B S hS)
       (SmallProetale.topology B' S (h.contains hS))).counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit (h.smallFunctor S hS) AddCommGrpCat.{u + 1}
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit (h.smallFunctor S hS) AddCommGrpCat.{u + 1}
       (SmallProetale.topology B S hS) (SmallProetale.topology B' S (h.contains hS))
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight (asIso ((h.smallFunctor S hS).sheafAdjunctionCocontinuous
@@ -472,7 +474,7 @@ noncomputable def smallCohomologyLowerShriekIso (p : ℕ) :
           (SmallProetale.topology B S hS) (SmallProetale.topology B' S (h.contains hS)) ⋙
         Sheaf.functorH.{u + 1, u + 1, u, u + 1}
           (SmallProetale.topology B' S (h.contains hS)) p :=
-  have hff := Functor.full_and_faithful_sheafPullback (h.smallFunctor S hS)
+  have hff := CategoryTheory.Functor.full_and_faithful_sheafPullback (h.smallFunctor S hS)
     AddCommGrpCat.{u + 1} (SmallProetale.topology B S hS)
     (SmallProetale.topology B' S (h.contains hS))
   have : ((h.smallFunctor S hS).sheafPullback AddCommGrpCat.{u + 1}
@@ -498,3 +500,4 @@ end BigProetaleSite.IsContainedIn
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

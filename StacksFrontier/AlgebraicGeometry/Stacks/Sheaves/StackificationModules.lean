@@ -70,9 +70,10 @@ the statement rather than a restriction on which fibred categories it is about.
 * [Stacks Project, Tag 06WE](https://stacks.math.columbia.edu/tag/06WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -111,8 +112,8 @@ private theorem isDenseSubsite_associatedTopology_of_isStackificationEquivalence
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (heq : letI : p.IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence (BigFppfOver.topology B S hS)) :
@@ -138,8 +139,8 @@ theorem isEquivalence_modulePullback_of_isStackificationEquivalence
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (heq : letI : p.IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence (BigFppfOver.topology B S hS)) :
@@ -170,15 +171,15 @@ inverse image is an `CategoryTheory.eqToHom` on a reflexive equation.
 private theorem isQuasicoherentOnSite_of_modulePullback_comp
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hF : (f ⋙ q).IsFibredOneMorphism q f)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hF : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
     (heq : letI : (f ⋙ q).IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence (BigFppfOver.topology B S hS))
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (hM : ((modulePullback.{u, u, u, u, u, u} B S hS (f ⋙ q) q hp hq f hF.comp_eq
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, u, u, u, u, u} B S hS (f ⋙ q) q hp hq f hF.comp_eq
+      B.topology le_rfl).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   let J := associatedTopology B S hS (f ⋙ q) B.topology
   let K := associatedTopology B S hS q B.topology
   have : f.IsDenseSubsite J K :=
@@ -232,23 +233,23 @@ theorem isQuasicoherentOnSite_of_modulePullback
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (heq : letI : p.IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence (BigFppfOver.topology B S hS))
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (hM : ((modulePullback.{u, u, u, u, u, u} B S hS p q hp hq f hF.comp_eq
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, u, u, u, u, u} B S hS p q hp hq f hF.comp_eq
+      B.topology le_rfl).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain rfl := hF.comp_eq
   exact isQuasicoherentOnSite_of_modulePullback_comp B S hS q hq f hp hF heq M hM
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 /-- `QCoh(𝒪_𝒳)` of Stacks 06WG, with its coefficient sheaf of rings written in the spelling the
 inverse image of Stacks 06WE uses. The fppf structure sheaf of a category fibred in groupoids
@@ -312,3 +313,4 @@ end Quasicoherent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

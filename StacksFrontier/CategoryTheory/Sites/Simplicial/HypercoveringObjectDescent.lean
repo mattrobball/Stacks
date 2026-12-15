@@ -126,9 +126,10 @@ companion.
 * [Stacks Project, Tag 04D9](https://stacks.math.columbia.edu/tag/04D9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -335,3 +336,4 @@ theorem isCartesianAbSheaf_of_mem_essImage_over (J : GrothendieckTopology C)
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

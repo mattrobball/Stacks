@@ -251,64 +251,64 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **The submodule `Iⁿ G` of a module of finite type is of finite type**, for a sheaf of ideals
 `I` of finite type. -/
-theorem isFiniteType_idealPowSubmodule
-    (I : IdealSheaves B S hS F hF) (n : ℕ) (G : Modules.{u, u} B S hS F hF)
-    (hI : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteType_idealPowSubmodule
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hI : Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
             I.toSheafOfModules.val)
-    (hG : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J G.val) :
-    PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J
-      (idealPowModule I n G).val :=
+    (hG : Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J G.val) :
+    Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
+      (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val :=
   Stacks.Sites.isFiniteType_idealPowSmul I hI n ⊤
     (Stacks.Sites.isFiniteType_top (M := G) hG)
 
 /-- **`Iⁿ G` is coherent when `G` is coherent and `I` is of finite type.** -/
-theorem isCoherent_idealPowModule
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (I : IdealSheaves B S hS F hF) (n : ℕ) (G : Modules.{u, u} B S hS F hF)
-    (hG : IsCoherent B S hS F hF G)
-    (hI : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_idealPowModule
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF G)
+    (hI : Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
             I.toSheafOfModules.val) :
-    IsCoherent B S hS F hF (idealPowModule I n G) := by
-  have : SheafOfModules.IsCoherentOnSite (idealPowModule I n G) :=
-    isCoherentOnSite_of_mono_of_isFiniteType B S hS F hF (idealPowModuleι I n G)
-      (isFiniteType_idealPowSubmodule B S hS F hF I n G hI
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) := by
+  have : Stacks.SheafOfModules.IsCoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) :=
+    Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_mono_of_isFiniteType B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowModuleι I n G)
+      (Stacks.AlgebraicGeometry.Space.isFiniteType_idealPowSubmodule B S hS F hF I n G hI
         hG.toIsCoherentOnSite.isFiniteType) hG.toIsCoherentOnSite
-  exact isCoherent_of_isCoherentOnSite B S hS F hF _
+  exact Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS F hF _
 
 /-- **On a locally Noetherian algebraic space a quasi-coherent sheaf of ideals is coherent.**
 It is a quasi-coherent submodule of the structure sheaf, which is coherent by the structure-sheaf
 assertion of Stacks 07UB, so the submodule assertion of Stacks 07UD applies. -/
-theorem isCoherent_idealSheaf
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (I : IdealSheaves B S hS F hF) (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
-    IsCoherent B S hS F hF I.toSheafOfModules :=
-  isCoherent_of_mono_of_isQuasicoherentOnSite B S hS F hF I.ι hI
-    (isCoherent_structureSheaf B S hS F hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_idealSheaf
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF I.toSheafOfModules :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_mono_of_isQuasicoherentOnSite B S hS F hF I.ι hI
+    (Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf B S hS F hF)
 
 /-- A quasi-coherent sheaf of ideals on a locally Noetherian algebraic space is of finite
 type. -/
-theorem isFiniteType_idealSheaf
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (I : IdealSheaves B S hS F hF) (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
-    PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteType_idealSheaf
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
+    Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
       I.toSheafOfModules.val :=
-  (isCoherent_idealSheaf B S hS F hF I hI).toIsCoherentOnSite.isFiniteType
+  (Stacks.AlgebraicGeometry.Space.isCoherent_idealSheaf B S hS F hF I hI).toIsCoherentOnSite.isFiniteType
 
 /-- **`Iⁿ G` is coherent when `G` is coherent and `I` is quasi-coherent.**  This is the shape a
 consumer wants: on a locally Noetherian space quasi-coherence of the sheaf of ideals already
 implies the finite type that `AlgebraicGeometry.Space.isCoherent_idealPowModule` asks for. -/
-theorem isCoherent_idealPowModule_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (I : IdealSheaves B S hS F hF) (n : ℕ) (G : Modules.{u, u} B S hS F hF)
-    (hG : IsCoherent B S hS F hF G) (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
-    IsCoherent B S hS F hF (idealPowModule I n G) :=
-  isCoherent_idealPowModule B S hS F hF I n G hG
-    (isFiniteType_idealSheaf B S hS F hF I hI)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_idealPowModule_of_isQuasicoherentOnSite
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF G) (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_idealPowModule B S hS F hF I n G hG
+    (Stacks.AlgebraicGeometry.Space.isFiniteType_idealSheaf B S hS F hF I hI)
 
 end AlgebraicGeometry.Space
 

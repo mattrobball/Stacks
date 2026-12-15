@@ -52,7 +52,7 @@ its uniqueness, and compatibility with restriction maps.
 @[expose] public section
 
 open CategoryTheory PresheafOfModules TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (underlyingRingSheaf SheafDerivation)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingSheaf SheafDerivation)
 
 universe u v w
 

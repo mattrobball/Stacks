@@ -39,12 +39,14 @@ Situation 09RD, not only for Noetherian stages, and the assembly of [Stacks, Tag
 * [Stacks Project, Tag 0G0Y](https://stacks.math.columbia.edu/tag/0G0Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -57,14 +59,14 @@ every stage Noetherian and the index set in the universe of the schemes, for `X�
 from `X₀ ×_{S₀} S_i` to `Y₀ ×_{S₀} S_i` over `S_i` for some `i ≥ 0`. -/
 theorem exists_isRelativeEquivalenceKernel_of_descentSituation_of_isNoetherian_stages
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation.{u, u} I)
-    (hN : ∀ i : I, IsNoetherian (D.stage i))
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    (hN : ∀ i : I, AlgebraicGeometry.IsNoetherian (D.stage i))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
     (hK : IsRelativeEquivalenceKernel (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base)) K) :
-    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (pullback
+    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi)) Ki :=
@@ -84,15 +86,15 @@ that for all smooth proper `A`, `B` over `K` with a `K`-linear exact equivalence
 theorem exists_countable_relativeEquivalenceKernels_of_derivedEquivalenceHasRelativeKernel
     (K : Type u) [Field K] (hkernel : DerivedEquivalenceHasRelativeKernel K) :
     ∃ (I : Type (u + 1)) (_ : Countable I)
-      (S : I → Over (Spec (.of K)))
+      (S : I → Over (AlgebraicGeometry.Spec (.of K)))
       (X Y : (i : I) → Over (S i).left)
-      (M : (i : I) → DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
-      (_ : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
-      (_ : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-      (_ : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
+      (M : (i : I) → DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
       (_ : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i)),
-      ∀ (A B : Over (Spec (.of K))),
-        Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+      ∀ (A B : Over (AlgebraicGeometry.Spec (.of K))),
+        AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
           (letI : Linear K A.left.Modules := modulesLinear K A
            letI : Linear K B.left.Modules := modulesLinear K B
            ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory A.left ≌
@@ -101,7 +103,7 @@ theorem exists_countable_relativeEquivalenceKernels_of_derivedEquivalenceHasRela
                ∃ h : e.functor.CommShift ℤ,
                  letI := h
                  e.functor.IsTriangulated) →
-            ∃ (i : I) (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S i),
+            ∃ (i : I) (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S i),
               Nonempty (A ≅ (Over.pullback s.left).obj (X i)) ∧
                 Nonempty (B ≅ (Over.pullback s.left).obj (Y i)) :=
   exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
@@ -110,3 +112,4 @@ theorem exists_countable_relativeEquivalenceKernels_of_derivedEquivalenceHasRela
 end AlgebraicGeometry
 
 end
+end Stacks

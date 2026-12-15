@@ -120,11 +120,11 @@ know finite presentation over the members of a family of affine opens covering `
 affine open is covered by its own basic opens, each inside a member of the family, and finite
 presentation descends to those by base change and then rises to the affine open by
 `finitePresentation_app_of_span`. -/
-theorem isOfFinitePresentation_of_iSup_eq_top (A : X.QuasicoherentAlgebra)
+theorem isOfFinitePresentation_of_iSup_eq_top (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
     [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A] {ι : Type*} (W : ι → X.Opens)
     (hW : ∀ i, IsAffineOpen (W i)) (hcov : ⨆ i, W i = ⊤)
     (hfp : ∀ i, RingHom.FinitePresentation (A.hom.hom.app (op (W i))).hom) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A := by
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A := by
   intro V hV
   -- The basic opens of `V` that lie inside some member of the cover.
   set s : Set Γ(X, V) := {f | ∃ i, X.basicOpen f ≤ W i} with hsdef

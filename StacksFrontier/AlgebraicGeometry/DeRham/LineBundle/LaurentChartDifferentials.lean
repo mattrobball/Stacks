@@ -254,7 +254,7 @@ theorem Situation.sections_cotangentFormsOneIso_universalD (D : Situation.{u})
       (fun φ => Scheme.Modules.Hom.app φ W
         (((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation D.laurentToBase).app
           (op W)).d b))
-      (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorGeneratorIso_hom
+      (SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorGeneratorIso_hom
         (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase)))
 
 namespace Situation.LaurentChart

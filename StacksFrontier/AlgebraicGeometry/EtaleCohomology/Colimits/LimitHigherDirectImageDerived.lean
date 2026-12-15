@@ -101,8 +101,8 @@ colimit assertions themselves are not proved, see the implementation notes).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -335,7 +335,7 @@ def complexPullbackComparison (i : Iᵒᵖ)
     (ι : complexPullbackObj cX i F ⟶ G) :
     (derivedPullbackAb (cX.π.app i)).obj (plusComplexObj a F) ⟶ plusComplexObj a G :=
   letI : IsIso (smallEtalePullbackAb (cX.π.app i)).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb (cX.π.app i)).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb (cX.π.app i)))
   letI : IsIso ((smallEtalePullbackAb (cX.π.app i)).rightDerivedFunctorPlusUnith.app
       (plusHomotopyObj a F)) :=
     NatIso.isIso_app_of_isIso _ _

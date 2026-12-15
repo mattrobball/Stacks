@@ -56,19 +56,21 @@ positive degrees (`AlgebraicGeometry.isZero_hgroup_top_of_support_dim_le_zero`).
 * [Stacks Project, Tag 0FZ9](https://stacks.math.columbia.edu/tag/0FZ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A coherent module with nonempty zero-dimensional support has a nonzero global section.**
 A point of the support has a nonzero germ, that germ is the germ of a section over some open
 neighbourhood, and flasqueness extends the section to `X` without altering the germ. -/
 theorem exists_ne_zero_section_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (hne : (SheafOfModules.supp F).Nonempty) :
     ∃ s : F.presheaf.obj (op (⊤ : X.Opens)), s ≠ 0 := by
@@ -83,10 +85,10 @@ theorem exists_ne_zero_section_of_support_dim_le_zero
 hence agree with their own zeroth right derived functor, so a zero `H⁰(X, ℱ)` would make the
 group of global sections a subsingleton. -/
 theorem not_isZero_hgroup_top_zero_of_ne_zero_section
-    {X : Scheme.{u}} (F : X.Modules) (s : F.presheaf.obj (op (⊤ : X.Opens))) (hs : s ≠ 0) :
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (s : F.presheaf.obj (op (⊤ : X.Opens))) (hs : s ≠ 0) :
     ¬ IsZero (Hgroup X.ringCatSheaf ⊤ 0 F) := by
   intro h
-  let RT : RingedSpace.{u} := X.toLocallyRingedSpace.toRingedSpace
+  let RT : AlgebraicGeometry.RingedSpace.{u} := X.toLocallyRingedSpace.toRingedSpace
   let E := SheafOfModules.evaluation (ringCatSheaf RT) (op (⊤ : X.Opens))
   let G := forget₂ (ModuleCat ((ringCatSheaf RT).obj.obj (op (⊤ : X.Opens)))) AddCommGrpCat
   have : PreservesFiniteLimits (secF X.ringCatSheaf ⊤) := by
@@ -100,7 +102,7 @@ theorem not_isZero_hgroup_top_zero_of_ne_zero_section
 and provided the support is nonempty, `H⁰(X, ℱ) ≠ 0`. The tag's vanishing in positive degrees is
 therefore not the vanishing of `ℱ`. -/
 theorem not_isZero_hgroup_top_zero_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (hne : (SheafOfModules.supp F).Nonempty) :
     ¬ IsZero (Hgroup X.ringCatSheaf ⊤ 0 F) :=
@@ -111,7 +113,7 @@ theorem not_isZero_hgroup_top_zero_of_support_dim_le_zero
 
 /-- **`𝒪_X/𝔪_x^t` is not the zero module** for `t ≠ 0` and `x` a closed point: its support is
 `{x}`, and a zero module has empty support. -/
-theorem not_isZero_pointTestModule {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
+theorem not_isZero_pointTestModule {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) :
     ¬ IsZero (pointTestModule x t) := fun h =>
   (Set.singleton_nonempty x).ne_empty <|
@@ -119,19 +121,19 @@ theorem not_isZero_pointTestModule {X : Scheme.{u}} [IsLocallyNoetherian X] (x :
 
 /-- **[Stacks, Tag 0B3J] applied to `𝒪_X/𝔪_x^t`.** That module is coherent with support `{x}`, so
 its cohomology vanishes in every positive degree, on a scheme `X` of any dimension. -/
-theorem isZero_hgroup_top_pointTestModule {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
+theorem isZero_hgroup_top_pointTestModule {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) (i : ℕ) (hi : 0 < i) :
     IsZero (Hgroup X.ringCatSheaf ⊤ i (pointTestModule x t)) :=
-  have : (pointTestModule x t).IsCoherent := isCoherent_pointTestModule x t
+  have : (Root.SheafOfModules.IsCoherent (pointTestModule x t)) := isCoherent_pointTestModule x t
   isZero_hgroup_top_of_support_dim_le_zero (pointTestModule x t)
     (topologicalKrullDim_supp_pointTestModule x hx ht).le i hi
 
 /-- **The cohomology of `𝒪_X/𝔪_x^t` does not vanish in degree zero.** Its support is the nonempty
 set `{x}`, so it has a nonzero global section. -/
-theorem not_isZero_hgroup_top_zero_pointTestModule {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem not_isZero_hgroup_top_zero_pointTestModule {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) :
     ¬ IsZero (Hgroup X.ringCatSheaf ⊤ 0 (pointTestModule x t)) :=
-  have : (pointTestModule x t).IsCoherent := isCoherent_pointTestModule x t
+  have : (Root.SheafOfModules.IsCoherent (pointTestModule x t)) := isCoherent_pointTestModule x t
   not_isZero_hgroup_top_zero_of_support_dim_le_zero (pointTestModule x t)
     (topologicalKrullDim_supp_pointTestModule x hx ht).le
     ((supp_pointTestModule x hx ht).symm ▸ Set.singleton_nonempty x)
@@ -139,3 +141,4 @@ theorem not_isZero_hgroup_top_zero_pointTestModule {X : Scheme.{u}} [IsLocallyNo
 end AlgebraicGeometry
 
 end
+end Stacks

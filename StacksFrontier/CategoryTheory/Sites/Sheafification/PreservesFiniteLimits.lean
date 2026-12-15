@@ -69,6 +69,7 @@ to `F ↦ F^#`. Those are exactly the hypotheses below.
 
 @[expose] public section
 
+namespace Stacks
 universe t w v u
 
 open CategoryTheory Limits
@@ -104,3 +105,4 @@ public theorem presheafToSheaf_preservesFiniteLimits
     preservesFiniteLimits_of_natIso (plusPlusFunctorIsoSheafification J A)
   -- Limits of sheaves are limits of presheaves (Stacks 00W2): `sheafToPresheaf` reflects limits.
   preservesFiniteLimits_of_reflects_of_preserves (presheafToSheaf J A) (sheafToPresheaf J A)
+end Stacks

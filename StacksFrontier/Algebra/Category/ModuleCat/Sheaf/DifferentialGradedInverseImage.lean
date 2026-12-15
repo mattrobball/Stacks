@@ -114,8 +114,8 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 /-- `α`, read as a morphism of sheaves of not necessarily commutative rings `O ⟶ F_* P`, at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the two ring sheaves. -/
 noncomputable abbrev inverseImageRingHom :
-    toRingCat J Osharp ⟶
-      (F.sheafPushforwardContinuous RingCat.{w} J K).obj (toRingCat K Psharp) :=
+    CategoryTheory.Sheaf.toRingCat J Osharp ⟶
+      (F.sheafPushforwardContinuous RingCat.{w} J K).obj (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   sheafRingHom α hO hP
 
 /-- The pushforward of sheaves of modules along `α` is a right adjoint, at the
@@ -127,7 +127,7 @@ instance isRightAdjointPushforward :
 /-- The inverse image of sheaves of modules along a continuous functor of sites, at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the two ring sheaves. -/
 noncomputable abbrev inverseImageModules :
-    SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp) :=
+    SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   SheafOfModules.pullback.{w} (inverseImageRingHom α hO hP)
 
 /-- **The inverse image of sheaves of modules is strong monoidal** for the monoidal structure of
@@ -142,14 +142,14 @@ attribute [local instance] inverseImageMonoidal
 of sites: its cochain complex is the inverse image of that of `A` degreewise, and its
 multiplication is the multiplication of `A` conjugated by the tensorator. -/
 noncomputable def inverseImageAlgebra
-    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) :=
+    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   SheafOfModules.DifferentialGradedAlgebra.transport (inverseImageModules α hO hP) hO hP A
 
 /-- The cochain complex of the inverse image of a sheaf of differential graded algebras is the
 inverse image of its cochain complex, degreewise. -/
 theorem inverseImageAlgebra_complex
-    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (inverseImageAlgebra α hO hP A).complex =
       ((inverseImageModules α hO hP).mapHomologicalComplex (ComplexShape.up ℤ)).obj A.complex :=
   rfl
@@ -158,8 +158,8 @@ theorem inverseImageAlgebra_complex
 of the functoriality of sheaves of differential graded algebras at a continuous functor of
 sites. -/
 noncomputable def inverseImageAlgebraFunctor :
-    SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp) ⥤
-      SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) :=
+    SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤
+      SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra
     (inverseImageModules α hO hP) hO hP
 
@@ -167,7 +167,7 @@ noncomputable def inverseImageAlgebraFunctor :
 `inverseImageAlgebra α hO hP A`. -/
 @[simp]
 theorem inverseImageAlgebraFunctor_obj
-    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (inverseImageAlgebraFunctor α hO hP).obj A = inverseImageAlgebra α hO hP A :=
   rfl
 
@@ -175,13 +175,13 @@ theorem inverseImageAlgebraFunctor_obj
 is the inverse image of its degree `n` component. -/
 @[simp]
 theorem inverseImageAlgebraFunctor_map_f
-    {A B : SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)} (φ : A ⟶ B)
+    {A B : SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : A ⟶ B)
     (n : ℤ) :
     ((inverseImageAlgebraFunctor α hO hP).map φ).toHomologicalComplex.f n =
       (inverseImageModules α hO hP).map (φ.toHomologicalComplex.f n) :=
   rfl
 
-variable {A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A : SheafOfModules.DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The inverse image of a right differential graded `A`-module**, a right differential graded
 module over the inverse image of `A`: its cochain complex is the inverse image of that of `M`

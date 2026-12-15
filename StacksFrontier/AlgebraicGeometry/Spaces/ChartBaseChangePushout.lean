@@ -33,15 +33,17 @@ base change of the functions on `W` along `Γ(W') ⟶ Γ(W' ×_T Q)`.
 * `AlgebraicGeometry.Space.isPushout_cartesianChartDiagram`: the square of rings is a pushout.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q R T : AlgebraicSpaces B S hS} {p : P ⟶ Q} {q : P ⟶ R} {r : Q ⟶ T} {s : R ⟶ T}
     (hsq : IsPullback p q r s) (hq : yoneda.relativelyRepresentable q.hom)
     (hr : yoneda.relativelyRepresentable r.hom) (d : ChartDiagram B S hS R.obj T.obj s.hom)
@@ -103,22 +105,23 @@ theorem isPullback_toScheme_cartesianChartDiagram :
 
 /-- **The rings of functions of a cartesian chart diagram over affine charts form a pushout**:
 `Γ(W ×_R P) = Γ(W) ⊗_{Γ(W')} Γ(W' ×_T Q)`. -/
-theorem isPushout_cartesianChartDiagram (hU : IsAffine (chartScheme d.U))
-    (hV : IsAffine (chartScheme d.V))
-    (hQV : IsAffine (chartScheme ((smallBaseChange B S hS r hr).obj d.V))) :
+theorem isPushout_cartesianChartDiagram (hU : AlgebraicGeometry.IsAffine (chartScheme d.U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
+    (hQV : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS r hr).obj d.V))) :
     IsPushout (CommRingCat.ofHom (chartDiagramRestrict B S hS s d))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS r hr d.V))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS q hq d.U))
       (CommRingCat.ofHom
         (chartDiagramRestrict B S hS p (cartesianChartDiagram B S hS hsq hq hr d))) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Q.obj).obj (cartesianChartDiagram B S hS hsq hq hr d).V)) := hQV
-  have h := isPushout_appTop_of_isPullback
+  have h := AlgebraicGeometry.isPushout_appTop_of_isPullback
     (isPullback_toScheme_cartesianChartDiagram B S hS hsq hq hr d)
   exact h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,15 +39,17 @@ recovers a section of `𝓙` over `φ ∘ V` from its pullback.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X W : AlgebraicSpaces B S hS} (φ : W ⟶ X) (hφ : IsEtale B S hS φ.hom)
 
 /-- **The restriction of a sheaf of ideals along an étale morphism.**  For an étale
@@ -136,3 +138,4 @@ theorem pullbackIdealSubsheaf_eq_etaleIdealRestrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

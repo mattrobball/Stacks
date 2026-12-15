@@ -83,18 +83,20 @@ the same sheaf of rings; it too is `rfl`-equal to `S.ringCatSheaf`, and unifies 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ε^*` reflects monomorphisms and isomorphisms of `𝒪_S`-modules -/
 
@@ -109,7 +111,7 @@ This is the left-exact companion of
 instance. -/
 theorem reflectsMonomorphisms_associatedModule :
     (associatedModuleOfSheaf B S hS).ReflectsMonomorphisms :=
-  Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects
+  CategoryTheory.Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects
     (associatedModuleOfSheaf B S hS) fun F ↦ isZero_of_isZero_associatedModule_general B S hS F
 
 /-- **`ε^*` reflects isomorphisms of `𝒪_S`-modules.**  A morphism of an abelian category that is
@@ -152,7 +154,7 @@ def associatedModuleDerivedHomologyIso (n : ℤ) :
         DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheaf B S hS)) n ≅
       DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) n ⋙
         associatedModuleOfSheaf B S hS :=
-  (associatedModuleOfSheaf B S hS).mapDerivedCategoryHomologyIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (associatedModuleOfSheaf B S hS) n)
 
 /-! ### Vanishing of a cohomology sheaf descends along `ε^*` -/
 
@@ -219,7 +221,7 @@ theorem reflectsIsomorphisms_associatedModuleDerived :
   refine ⟨fun {K L} φ hφ => ?_⟩
   rw [DerivedCategory.isIso_iff]
   intro n
-  have := ((associatedModuleOfSheaf B S hS).isIso_mapDerivedCategory_map_iff φ).mp hφ n
+  have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (associatedModuleOfSheaf B S hS) φ)).mp hφ n
   exact hiso.reflects _
 
 end Derived
@@ -227,3 +229,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

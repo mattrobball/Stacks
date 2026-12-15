@@ -15,6 +15,7 @@ public import StacksFrontier.RingTheory.AdicCompletion.Finiteness
 public import StacksFrontier.RingTheory.AdicCompletion.NoetherianRing
 public import StacksFrontier.RingTheory.AdicCompletion.QuotPow
 
+namespace Stacks
 section
 
 /-!
@@ -48,7 +49,7 @@ completeness.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -190,7 +191,7 @@ private theorem surjective_of_derivedComplete_of_surjective_mod
     (hq : Function.Surjective ((I • (⊤ : Submodule A M)).mkQ ∘ₗ q)) :
     Function.Surjective q := by
   let C : ObjectProperty (ModuleCat.{v} A) := fun X => IsDerivedCompleteModule I X
-  have : C.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) :=
     (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I).1
   have hQ : C (ModuleCat.of A (M ⧸ q.range)) :=
     C.prop_of_iso (ModuleCat.cokernelIsoRangeQuotient (ModuleCat.ofHom q))
@@ -299,7 +300,7 @@ private theorem hausdorff_of_derivedComplete_finite_quotient (A : Type u)
   have hNd := (isAdicComplete_iff_isDerivedCompleteModule_and_iInf_pow_smul_top_eq_bot
     A I I.fg_of_isNoetherianRing (N : Type u)).mp hN |>.1
   let C : ObjectProperty (ModuleCat.{u} A) := fun X => IsDerivedCompleteModule I X
-  have : C.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) :=
     (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I).1
   have hK : C (ModuleCat.of A q.ker) := C.prop_of_iso
     (ModuleCat.kernelIsoKer (ModuleCat.ofHom q)) (C.prop_kernel (ModuleCat.ofHom q) hNd hM)
@@ -383,3 +384,4 @@ end FiniteDerivedComplete
 end
 
 end
+end Stacks

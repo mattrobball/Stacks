@@ -55,7 +55,7 @@ lemma tuple_source_isHomLift {n : ℕ} {x y : Tuple q f n}
     have : q.IsHomLift β (g.target ≫ (y.comparison i).inv) :=
       IsHomLift.comp_lift_id_right' q β g.target (q.obj y.target) _
     exact IsHomLift.comp_lift_id_left' q (q.obj x.target) _ β _
-  exact (Functor.isHomLift_comp_iff f q β _).2 h
+  exact (CategoryTheory.Functor.isHomLift_comp_iff f q β _).2 h
 
 /-- A morphism of tuples is determined by its target component and its family of source
 components. -/
@@ -88,16 +88,16 @@ private lemma tuple_source_obj_eq {n : ℕ} (x : Tuple q f n) (i : Fin (n + 1)) 
 
 /-- A lift of `q.map δ` to a component of a tuple is cartesian after composing with the
 comparison isomorphism. -/
-private lemma tuple_isStronglyCartesian_of_isHomLift (hq : q.IsFiberedInGroupoids)
+private lemma tuple_isStronglyCartesian_of_isHomLift (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {n : ℕ} (x : Tuple q f n) {R : X} (δ : R ⟶ x.target) {i : Fin (n + 1)} {w : U}
     (φ : w ⟶ x.source i) (hφ : (f ⋙ q).IsHomLift (q.map δ) φ) :
     q.IsStronglyCartesian (q.map δ) (f.map φ ≫ (x.comparison i).hom) := by
-  have := (Functor.isHomLift_comp_iff f q _ φ).1 hφ
+  have := (CategoryTheory.Functor.isHomLift_comp_iff f q _ φ).1 hφ
   have := x.comparison_lift i
   exact hq.isStronglyCartesian_homLift (q.map δ) _
 
 /-- The tuple over `R` pulled back from `x` along `δ`, given lifts `φ i` of `q.map δ`. -/
-private def tuplePullback (hq : q.IsFiberedInGroupoids) {n : ℕ} (x : Tuple q f n) {R : X}
+private def tuplePullback (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {n : ℕ} (x : Tuple q f n) {R : X}
     (δ : R ⟶ x.target) {w : Fin (n + 1) → U} (φ : ∀ i, w i ⟶ x.source i)
     (hφ : ∀ i, (f ⋙ q).IsHomLift (q.map δ) (φ i)) : Tuple q f n where
   target := R
@@ -111,7 +111,7 @@ private def tuplePullback (hq : q.IsFiberedInGroupoids) {n : ℕ} (x : Tuple q f
     infer_instance
 
 /-- The canonical morphism from `tuplePullback` to `x`, with target `δ` and components `φ`. -/
-private def tuplePullbackHom (hq : q.IsFiberedInGroupoids) {n : ℕ} (x : Tuple q f n) {R : X}
+private def tuplePullbackHom (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {n : ℕ} (x : Tuple q f n) {R : X}
     (δ : R ⟶ x.target) {w : Fin (n + 1) → U} (φ : ∀ i, w i ⟶ x.source i)
     (hφ : ∀ i, (f ⋙ q).IsHomLift (q.map δ) (φ i)) : tuplePullback q f hq x δ φ hφ ⟶ x where
   target := δ
@@ -124,8 +124,8 @@ private def tuplePullbackHom (hq : q.IsFiberedInGroupoids) {n : ℕ} (x : Tuple 
 /-- The projection of the degree-`n` term of the relative Čech nerve of `f` to `X` is fibred in
 groupoids. -/
 lemma tuple_projection_isFiberedInGroupoids
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (n : ℕ) :
-    (Tuple.projection q f n).IsFiberedInGroupoids where
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Tuple.projection q f n)) where
   exists_lift := by
     intro R T β x hx
     change x.target = T at hx
@@ -156,7 +156,7 @@ lemma tuple_projection_isFiberedInGroupoids
     choose χ hχ huniq using hlift
     have hχf (i : Fin (n + 1)) : q.IsHomLift (q.map β) (f.map (χ i)) := by
       have := (hχ i).1
-      exact Functor.isHomLift_map_of_comp_eq rfl _ (χ i)
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ (χ i)
     have hn (i : Fin (n + 1)) :
         f.map (χ i) ≫ (y.comparison i).hom = (z.comparison i).hom ≫ β := by
       have := hχf i
@@ -200,8 +200,8 @@ private lemma tupleSource_faithful [f.Faithful] (n : ℕ) :
     rw [g.comparison_naturality i, h.comparison_naturality i, ht]
 
 private lemma tupleSource_isFiberedInGroupoids [f.Faithful]
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (n : ℕ) :
-    (tupleSource q f n).IsFiberedInGroupoids where
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (tupleSource q f n)) where
   exists_lift := by
     intro R T β x hx
     change x.source 0 = T at hx
@@ -213,7 +213,7 @@ private lemma tupleSource_isFiberedInGroupoids [f.Faithful]
         have he : f.map β = δ ≫ (x.comparison 0).inv := by simp [δ]
         rw [he]
         exact IsHomLift.comp_lift_id_right' q (q.map δ) δ (q.obj x.target) _
-      exact (Functor.isHomLift_comp_iff f q _ β).2 h
+      exact (CategoryTheory.Functor.isHomLift_comp_iff f q _ β).2 h
     choose w' φ' hφ' using fun i : Fin n =>
       hp.exists_lift (q.map δ) (x.source i.succ) (tuple_source_obj_eq q f x i.succ)
     let w : Fin (n + 1) → U := Fin.cases R w'
@@ -250,40 +250,40 @@ private lemma tupleSource_isFiberedInGroupoids [f.Faithful]
 /-- The structure functor of the degree-`n` term of the relative Čech nerve of `f` is fibred in
 groupoids over the base category. -/
 lemma tuple_isFiberedInGroupoids
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (n : ℕ) :
-    (Tuple.projection q f n ⋙ q).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp _ _
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Tuple.projection q f n ⋙ q)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _
     (tuple_projection_isFiberedInGroupoids q f hp hq n) hq
 
 private lemma tuple_hasEqualizers [f.Faithful] [HasEqualizers U]
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ) :
     HasEqualizers (Tuple q f n) := by
   have := tupleSource_faithful q f n
   exact hasEqualizers_of_faithful_isFiberedInGroupoids (tupleSource q f n)
     (tupleSource_isFiberedInGroupoids q f hp hq n)
 
 private lemma tuple_projection_isFibredOneMorphism
-    (hq : q.IsFiberedInGroupoids) (n : ℕ) :
-    (Tuple.projection q f n ⋙ q).IsFibredOneMorphism q
-      (Tuple.projection q f n) where
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (Tuple.projection q f n ⋙ q) q
+      (Tuple.projection q f n)) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro R T β x y g hg
     have := hg
-    have := Functor.isHomLift_map_of_comp_eq
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (q := q) (G := Tuple.projection q f n) rfl β g
     exact hq.isStronglyCartesian_homLift β _
 
 private lemma tuple_projection_continuous_cocontinuous [HasPullbacks C]
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (J : GrothendieckTopology C) (n : ℕ) :
     (Tuple.projection q f n).IsContinuous
-        ((Tuple.projection q f n ⋙ q).inheritedTopology J) (q.inheritedTopology J) ∧
+        ((CategoryTheory.Functor.inheritedTopology (Tuple.projection q f n ⋙ q) J)) ((CategoryTheory.Functor.inheritedTopology q J)) ∧
       (Tuple.projection q f n).IsCocontinuous
-        ((Tuple.projection q f n ⋙ q).inheritedTopology J) (q.inheritedTopology J) := by
+        ((CategoryTheory.Functor.inheritedTopology (Tuple.projection q f n ⋙ q) J)) ((CategoryTheory.Functor.inheritedTopology q J)) := by
   have := hq.isFibered
   have := (tuple_isFiberedInGroupoids q f hp hq n).isFibered
-  exact Functor.IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopology J
+  exact CategoryTheory.Functor.IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopology J
     (tuple_projection_isFibredOneMorphism q f hq n)
 
 end TupleGeometry
@@ -506,31 +506,31 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (p : U ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (q : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : U ⥤ X)
   (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (hcover : ∀ x : X, ∃ R : Presieve x,
-    Sieve.generate R ∈ BigFppfOver.associatedTopology B S hS q τ x ∧
+    Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
       ∀ ⦃y : X⦄ (g : y ⟶ x), R g → ∃ z : U, Nonempty (y ≅ f.obj z))
-  [HasSheafify (BigFppfOver.associatedTopology B S hS q τ)
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     AddCommGrpCat.{max uU uX vX w}]
-  (F : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+  (F : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     AddCommGrpCat.{max uU uX vX w})
 
 private def cechSheafComplexFunctor :
-    Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
         AddCommGrpCat.{max uU uX vX w} ⥤
-      CochainComplex (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+      CochainComplex (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
         AddCommGrpCat.{max uU uX vX w}) ℕ :=
-  sheafToPresheaf (BigFppfOver.associatedTopology B S hS q τ)
+  sheafToPresheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w} ⋙
     complexFunctor.{vU, vX, u, uU, uX, u + 1, w} q f ⋙
-    (presheafToSheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (presheafToSheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w}).mapHomologicalComplex (.up ℕ)
 
 private lemma cechSheafComplexFunctor_additive :
     (cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ).Additive := by
   have := complexFunctor_additive.{vU, vX, u, uU, uX, u + 1, w} q f
-  have := (sheafificationAdjunction (BigFppfOver.associatedTopology B S hS q τ)
+  have := (sheafificationAdjunction (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     AddCommGrpCat.{max uU uX vX w}).right_adjoint_additive
   dsimp [cechSheafComplexFunctor]
   infer_instance
@@ -555,12 +555,12 @@ private lemma augmentationResolution_quasiIso :
     (exactAt_sheafComplex_succ.{u, uU, uX, vU, vX, w} B S hS p q f τ hp hq hf hcover F)
 
 private lemma sheafAugmentation_naturality
-    {G : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    {G : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w}} (φ : F ⟶ G) :
     φ ≫ sheafAugmentation.{u, uU, uX, vU, vX, w} B S hS q f τ G =
       sheafAugmentation.{u, uU, uX, vU, vX, w} B S hS q f τ F ≫
         ((cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ).map φ).f 0 := by
-  let J := BigFppfOver.associatedTopology B S hS q τ
+  let J := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ
   let P := Tuple.projection q f 0
   have h₁ := (sheafificationNatIso J AddCommGrpCat.{max uU uX vX w}).hom.naturality φ
   have h₂ := (P.op.ranAdjunction AddCommGrpCat.{max uU uX vX w}).unit.naturality φ.hom
@@ -602,15 +602,15 @@ private lemma sheafComplex_injective [f.Faithful] [HasEqualizers U]
     [Injective F] (n : ℕ) :
     Injective ((sheafComplex.{u, uU, uX, vU, vX, w} B S hS q f τ F).X n) := by
   let fn := Tuple.projection q f n
-  let JX := BigFppfOver.associatedTopology B S hS q τ
-  let Jn := BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
-  have hp' : (f ⋙ q).IsFiberedInGroupoids := hf.comp_eq.symm ▸ hp
+  let JX := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ
+  let Jn := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
+  have hp' : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)) := hf.comp_eq.symm ▸ hp
   have hpn := tuple_isFiberedInGroupoids q f hp' hq n
   have hfn := tuple_projection_isFibredOneMorphism q f hq n
   have : q.IsFibered := hq.isFibered
   have : (fn ⋙ q).IsFibered := hpn.isFibered
   have htop := hfn.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS τ)
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
   have : fn.IsContinuous Jn JX := htop.1
   have : fn.IsCocontinuous Jn JX := htop.2
   have : fn.Faithful := tuple_projection_faithful q f n
@@ -631,7 +631,7 @@ include hp hq hf hcover in
 private lemma augmentationResolution_map_quasiIso
     [f.Faithful] [HasEqualizers U] [Injective F]
     {A : Type*} [Category A] [Abelian A]
-    (Γ : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (Γ : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w} ⥤ A) [Γ.Additive] :
     QuasiIso ((Γ.mapHomologicalComplex (.up ℕ)).map
       (augmentationResolution.{u, vU, vX, uU, uX, w} B S hS q f τ F)) := by
@@ -645,12 +645,12 @@ private lemma augmentationResolution_map_quasiIso
 include hp hq hf hcover in
 private lemma exists_cechSpectralSequence
     [f.Faithful] [HasEqualizers U]
-    [HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    [HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w})]
     (I : InjectiveResolution F) :
     letI := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
     let G := cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ ⋙
-      (Sheaf.functorH (BigFppfOver.associatedTopology B S hS q τ) 0).mapHomologicalComplex
+      (Sheaf.functorH (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) 0).mapHomologicalComplex
         (.up ℕ) ⋙ ComplexShape.embeddingUpNat.extendFunctor AddCommGrpCat.{b}
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{b} 1,
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅
@@ -659,9 +659,9 @@ private lemma exists_cechSpectralSequence
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
       Stacks.RelativeLeray.AbutsTo E
         (fun n : ℤ => if n < 0 then (⊥_ AddCommGrpCat.{b}) else
-          (Sheaf.functorH (BigFppfOver.associatedTopology B S hS q τ) n.toNat).obj F) := by
+          (Sheaf.functorH (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) n.toNat).obj F) := by
   let := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
-  let Γ := Sheaf.functorH (BigFppfOver.associatedTopology B S hS q τ) 0
+  let Γ := Sheaf.functorH (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) 0
   obtain ⟨E, hpage, hquad, habut⟩ := exists_spectralSequence_of_natFunctorResolution Γ
     (cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ)
     (augmentationResolutionNatTrans.{u, vU, vX, uU, uX, w} B S hS q f τ)
@@ -675,25 +675,25 @@ private lemma exists_cechSpectralSequence
         hn))).isZero_homology.isoIsInitial initialIsInitial
   · have hn' : (n.toNat : ℤ) = n := by omega
     simpa only [hn'] using (sheafCohomologyIso
-      (BigFppfOver.associatedTopology B S hS q τ) F I n.toNat).symm
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) F I n.toNat).symm
 
 include hp hq hf in
 private def cechColumnCohomologyIso
     [f.Faithful] [HasEqualizers U]
-    [HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    [HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max uU uX vX w})]
-    [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
+    [∀ n : ℕ, HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{max uU uX vX w}]
-    [∀ n : ℕ, HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS
+    [∀ n : ℕ, HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{max uU uX vX w})]
     (I : InjectiveResolution F) (n k : ℕ) :
     letI := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
     let fn := Tuple.projection q f n
-    let JX := BigFppfOver.associatedTopology B S hS q τ
-    let Jn := BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
+    let JX := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ
+    let Jn := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
     letI : fn.IsContinuous Jn JX :=
       (tuple_projection_continuous_cocontinuous q f (hf.comp_eq.symm ▸ hp) hq
-        (BigFppfOver.baseOverTopology B S hS τ) n).1
+        (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) n).1
     let G := cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ ⋙
       (Sheaf.functorH JX 0).mapHomologicalComplex (.up ℕ) ⋙
         ComplexShape.embeddingUpNat.extendFunctor AddCommGrpCat.{b}
@@ -703,10 +703,10 @@ private def cechColumnCohomologyIso
         ((fn.sheafPushforwardContinuous AddCommGrpCat.{max uU uX vX w} Jn JX).obj F) := by
   letI := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
   let fn := Tuple.projection q f n
-  let JX := BigFppfOver.associatedTopology B S hS q τ
-  let Jn := BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
+  let JX := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ
+  let Jn := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
   have htop := tuple_projection_continuous_cocontinuous q f
-    (hf.comp_eq.symm ▸ hp) hq (BigFppfOver.baseOverTopology B S hS τ) n
+    (hf.comp_eq.symm ▸ hp) hq (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) n
   letI : fn.IsContinuous Jn JX := htop.1
   letI : fn.IsCocontinuous Jn JX := htop.2
   let Γ := Sheaf.functorH JX 0
@@ -728,7 +728,7 @@ private def cechColumnCohomologyIso
       B S hS (fn ⋙ q) q fn (B.baseTopology τ) hpn hq rfl (I.cocomplex.X j)
   have : Q.PreservesHomology := by
     have := hfn.preservesFiniteLimits_inverseImage
-      (BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{max uU uX vX w}
+      (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{max uU uX vX w}
     infer_instance
   let In := mapInjectiveResolution Q I hI
   let e₁ : G ⋙ HomologicalComplex.eval AddCommGrpCat.{b} (.up ℤ) (n : ℤ) ≅

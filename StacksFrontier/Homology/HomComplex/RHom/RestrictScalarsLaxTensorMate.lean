@@ -70,14 +70,16 @@ the mate square does not need them.
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The mate square of a strong monoidal left adjoint and its lax monoidal right adjoint.**
 
@@ -140,6 +142,7 @@ theorem tensorHom_id_comp_id_tensorHom {C : Type*} [Category* C] [MonoidalCatego
 end CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -162,19 +165,19 @@ The adjunction is spelled as
 does not unfold the abbreviation. -/
 public theorem unit_tensorHom_comp_restrictScalarsLaxTensor
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app M) ≫
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ⊗ₘ
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app M) ≫
         restrictScalarsLaxTensor f ((mapCochainComplex f).obj K) ((mapCochainComplex f).obj M) ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
             (extendScalarsMonoidalIso f K M).hom =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app (K ⊗ M) := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).unit.app (K ⊗ M) := by
   set adj := extendRestrictScalarsComplexAdj f
   have h1 := restrictScalarsLaxTensor_comp_map f ((mapCochainComplex f).obj K)
     ((mapCochainComplex f).obj M) (extendScalarsMonoidalIso f K M).hom
-  have h2 := Adjunction.unit_tensorHom_comp_homEquiv adj (extendScalarsMonoidalIso f K M)
+  have h2 := CategoryTheory.Adjunction.unit_tensorHom_comp_homEquiv adj (extendScalarsMonoidalIso f K M)
     (extendScalarsMonoidalIso f
       ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj ((mapCochainComplex f).obj K))
       ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj ((mapCochainComplex f).obj M)))
@@ -186,13 +189,13 @@ public theorem unit_tensorHom_comp_restrictScalarsLaxTensor
 comparison moved to the other side. -/
 public theorem unit_tensorHom_comp_restrictScalarsLaxTensor_eq
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app M) ≫
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ⊗ₘ
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app M) ≫
         restrictScalarsLaxTensor f ((mapCochainComplex f).obj K) ((mapCochainComplex f).obj M) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app (K ⊗ M) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app (K ⊗ M) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           (extendScalarsMonoidalIso f K M).inv :=
   CategoryTheory.eq_comp_map_inv_of_comp_map_hom_eq (CochainComplex.restrictScalarsLarge f)
@@ -204,26 +207,27 @@ public theorem unit_tensorHom_comp_restrictScalarsLaxTensor_eq
 factor `η_K ⊗ η_M` split as `(η_K ⊗ 𝟙) ≫ (𝟙 ⊗ η_M)`. -/
 public theorem unit_tensorHom_id_comp_restrictScalarsLaxTensor
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ⊗ₘ 𝟙 M) ≫
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ⊗ₘ 𝟙 M) ≫
         (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj
               ((mapCochainComplex f).obj K)) ⊗ₘ
-            ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app M) ≫
+            ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).unit.app M) ≫
           restrictScalarsLaxTensor f ((mapCochainComplex f).obj K)
               ((mapCochainComplex f).obj M) ≫
             (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
               (extendScalarsMonoidalIso f K M).hom =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app (K ⊗ M) :=
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).unit.app (K ⊗ M) :=
   ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ restrictScalarsLaxTensor f ((mapCochainComplex f).obj K)
           ((mapCochainComplex f).obj M) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           (extendScalarsMonoidalIso f K M).hom)
-      (MonoidalCategory.tensorHom_id_comp_id_tensorHom _ _))).trans
+      (CategoryTheory.MonoidalCategory.tensorHom_id_comp_id_tensorHom _ _))).trans
     (unit_tensorHom_comp_restrictScalarsLaxTensor f K M)
 
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

@@ -92,8 +92,8 @@ theorem pullbackSquareIso_hom_app_free (w : g' ≫ f = f' ≫ g) (I : Type u) :
           (Stacks.Drinfeld.Shtuka.pullbackFreeIso g' I).hom =
       (Scheme.Modules.pullback f').map (Stacks.Drinfeld.Shtuka.pullbackFreeIso g I).hom ≫
         (Stacks.Drinfeld.Shtuka.pullbackFreeIso f' I).hom := by
-  erw [← Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom f' g I,
-    ← Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom g' f I,
+  erw [← AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom f' g I,
+    ← AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom g' f I,
     ← pullbackCongr_hom_app_free w.symm]
   simp [pullbackSquareIso]
   rfl

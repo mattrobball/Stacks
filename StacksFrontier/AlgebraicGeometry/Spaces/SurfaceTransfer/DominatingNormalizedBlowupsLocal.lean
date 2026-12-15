@@ -36,17 +36,19 @@ is applied to the proper birational morphism `Pᵢ ⟶ Uᵢ` of schemes.
 * [Stacks Project, Tag 087G](https://stacks.math.columbia.edu/tag/087G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ClosedPointNeighborhoods
 
@@ -60,7 +62,7 @@ private theorem dense_compl_singleton_neighborhood_point (i : Fin n)
   refine dense_compl_singleton_iff_not_open.mpr fun hopen => ?_
   have hgen : (D.neighborhood i).point ∈ genericPoints (D.neighborhoodScheme i) := by
     rw [mem_genericPoints_iff_isMax]
-    exact fun b hb => ((specializes_iff_forall_open.mp (Scheme.le_iff_specializes.mp hb)) _
+    exact fun b hb => ((specializes_iff_forall_open.mp (AlgebraicGeometry.Scheme.le_iff_specializes.mp hb)) _
       hopen rfl).le
   have hc := chartPoint_pointsToScheme B S hS (D.neighborhood i).scheme (D.neighborhood i).toSpace
     (presheafPoint B S hS (D.neighborhood i).scheme (D.neighborhood i).point
@@ -103,16 +105,16 @@ sequence of proper normalized blowups of `Uᵢ` at closed points over `uᵢ`. -/
 theorem exists_local_dominating (i : Fin n) {Y : AlgebraicSpaces B S hS} (l : Y ⟶ D.space)
     (hlp : IsProper B S hS l.hom) (hl : IsIso (pullback.snd l.hom D.openAwayFromPoints.ι))
     (hXn : HasEtaleLocalProperty B S hS D.space.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T))
-    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hXnag : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsNagataScheme T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T))
+    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hXnag : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hXdim : dimension B S hS D.space.obj D.space.property ≤ 2)
     (hpt : 1 < localRingDimension B S hS (D.point i)) :
     ∃ (U : (D.neighborhoodScheme i).Opens) (Z : Over (D.neighborhoodScheme i)),
       (∀ y, y ∉ U → y = (D.neighborhood i).point) ∧
         Relation.ReflTransGen (IsProperNormalizedBlowUpOutside U) (Over.mk (𝟙 _)) Z ∧
           ∃ (P : BigFppfOver B S hS) (qP : P ⟶ (D.neighborhood i).scheme)
-            (hP : yoneda.obj P ⟶ pullback l.hom (D.toSpaceHom i).hom)
+            (hP : yoneda.obj P ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom)
             (k : Z.left ⟶ (BigFppfOver.toScheme B S hS).obj P),
             hP ≫ pullback.snd l.hom (D.toSpaceHom i).hom = yoneda.map qP ∧
               k ≫ (BigFppfOver.toScheme B S hS).map qP = Z.hom := by
@@ -120,10 +122,10 @@ theorem exists_local_dominating (i : Fin n) {Y : AlgebraicSpaces B S hS} (l : Y 
   set V := (D.neighborhood i).scheme
   set u := (D.neighborhood i).point
   have hae := presheaf_etale_of_isEtale B S hS (D.neighborhood i).etale_toSpace
-  have : IsAffine (D.neighborhoodScheme i) := D.isAffine_neighborhood i
-  have : IsLocallyNoetherian (D.neighborhoodScheme i) :=
+  have : AlgebraicGeometry.IsAffine (D.neighborhoodScheme i) := D.isAffine_neighborhood i
+  have : AlgebraicGeometry.IsLocallyNoetherian (D.neighborhoodScheme i) :=
     (exists_atlas_iff_forall_etale B S hS _ _ D.space.property).mp hXln V _ hae
-  have : _root_.AlgebraicGeometry.IsNormal (D.neighborhoodScheme i) :=
+  have : AlgebraicGeometry.IsNormal (D.neighborhoodScheme i) :=
     (exists_atlas_iff_forall_etale B S hS _ _ D.space.property).mp hXn V _ hae
   have hNag : IsNagataScheme (D.neighborhoodScheme i) :=
     (exists_atlas_iff_forall_etale B S hS _ _ D.space.property).mp hXnag V _ hae
@@ -135,7 +137,7 @@ theorem exists_local_dominating (i : Fin n) {Y : AlgebraicSpaces B S hS} (l : Y 
     rw [D.neighborhoodPoint_eq_schemeSpacePoint] at h0
     exact isClosed_singleton_of_isClosed_schemeSpacePoint _ h0
   let W : (D.neighborhoodScheme i).Opens := ⟨{u}ᶜ, hu.isOpen_compl⟩
-  let Yi : AlgebraicSpaces B S hS := ⟨pullback l.hom (D.toSpaceHom i).hom,
+  let Yi : AlgebraicSpaces B S hS := ⟨Limits.pullback l.hom (D.toSpaceHom i).hom,
     isAlgebraicSpace_pullback B S hS _ _ Y.property (D.neighborhoodSpace i).property
       D.space.property⟩
   let fi : Yi ⟶ schemeSpace V := ObjectProperty.homMk (pullback.snd l.hom (D.toSpaceHom i).hom)
@@ -165,8 +167,8 @@ theorem exists_normalizedBlowUpChain_dominating_of_isProper {X₀ Y : AlgebraicS
     (hνnorm : ∃ (Dn : NormalizationData B S hS X₀.obj) (e : D.space.obj ≅ Dn.space),
       ν.hom = e.hom ≫ Dn.hom)
     (hXn : Space.IsNormal B S hS D.space.obj)
-    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hXnag : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hXnag : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hXdim : dimension B S hS D.space.obj D.space.property ≤ 2)
     (hpt : ∀ i, 1 < localRingDimension B S hS (D.point i))
     (l : Y ⟶ D.space) (hlp : IsProper B S hS l.hom)
@@ -182,3 +184,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

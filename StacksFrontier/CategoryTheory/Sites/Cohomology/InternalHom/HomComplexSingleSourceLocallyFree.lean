@@ -37,11 +37,13 @@ underived dual** `A^∨ = SheafHom(A, O)`, in degree zero.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 -- The two slice spellings of sheaves of modules over the site over `V`, indexed by
 -- `(X.over V).ringSheaf` and by `X.ringSheaf.over V`, agree; these attributes let the
@@ -91,6 +93,7 @@ def derivedSheafHomSingleIsoOfIsFiniteLocallyFree
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -112,3 +115,4 @@ def derivedDualSingleIsoOfIsFiniteLocallyFree
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 end AlgebraicGeometry.RingedSite
+end Stacks

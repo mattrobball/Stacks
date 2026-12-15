@@ -56,9 +56,10 @@ should be built on the same two ingredients, `AlgebraicGeometry.extensionByZeroO
 * [Stacks Project, Tag 0G4N](https://stacks.math.columbia.edu/tag/0G4N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u u'
 
@@ -255,8 +256,9 @@ end CategoryTheory.ProSeq
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The map `Rj_!(K|_U) ⟶ K` of [Stacks, Tag 0G4Y]** for an open `U` of a Noetherian scheme `X`,
 `j : U ⟶ X` its inclusion: the canonical map `Rj'_!(K|_{U'}) ⟶ Rj_! K` of
@@ -267,25 +269,25 @@ identification of `Rj_!` along `⊤ ⟶ X` with the identity, which is the morph
 [Stacks, Tag 0G4N]. -/
 public def extensionByZeroCounit (U : X.Opens) (K : BoundedCoherentDerived X) :
     (extensionByZeroOpenImmersion U.ι).obj ((restrictBoundedCoherentLift U.ι).obj K) ⟶
-      ProSeq.const.obj K :=
+      CategoryTheory.ProSeq.const.obj K :=
   (extensionByZeroOpenImmersion U.ι).map
       ((restrictBoundedCoherentLiftHomOfLEIso (le_top : U ≤ ⊤)).inv.app K) ≫
     (extensionByZeroOpenCovariance (le_top : U ≤ ⊤)).app
       ((restrictBoundedCoherentLift (⊤ : X.Opens).ι).obj K) ≫
-    (extensionByZeroHomEquiv _ (DeligneSystem.values (⊤ : X.Opens).ι).toAssignment _ K).symm
+    (CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values (⊤ : X.Opens).ι).toAssignment _ K).symm
       (𝟙 _)
 
 /-- **The map `Rj_!(K|_U) ⟶ K` corresponds to the identity of `K|_U`** under the adjointness
 `Hom_{Pro}(Rj_!(K|_U), K) = Hom_U(K|_U, K|_U)` of [Stacks, Tag 0G4N]. This determines it. -/
 public lemma extensionByZeroHomEquiv_extensionByZeroCounit (U : X.Opens)
     (K : BoundedCoherentDerived X) :
-    extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment _ K
+    CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment _ K
         (extensionByZeroCounit U K) = 𝟙 _ := by
-  refine (extensionByZeroHomEquiv_comp_map _ _ _ K _).trans ?_
+  refine (CategoryTheory.extensionByZeroHomEquiv_comp_map _ _ _ K _).trans ?_
   refine (congrArg (_ ≫ ·) (extensionByZeroOpenHomEquiv_covariance (le_top : U ≤ ⊤) _ K _)).trans ?_
   rw [Equiv.apply_symm_apply, CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_app]
 
-variable {Y : Scheme.{u}} [IsNoetherian Y] (p : X ⟶ Y) [IsProper p]
+variable {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (p : X ⟶ Y) [AlgebraicGeometry.IsProper p]
 
 /-- **The map `Rg_!(K|_U) ⟶ Rp_* K` of [Stacks, Tag 0G56]**, for a proper `p : X ⟶ Y` to a
 Noetherian scheme, an open `U ⊆ X` with inclusion `j`, `g = p ∘ j`, and `X` itself the
@@ -295,11 +297,12 @@ compactification of `U` over `Y` (so that `Rg_! = Rp_* ∘ Rj_!` is
 (`AlgebraicGeometry.extensionByZeroCounit`). This is the second construction of the source with
 `X̄ = X`, the target `Rp_* ∘ R(id)_! K` being identified with `Rp_* K`. -/
 public def lowerShriekToProperPushforward (U : X.Opens) (K : BoundedCoherentDerived X) :
-    (CompactificationData.ofOpenImmersion U.ι p).shriekImage.obj
+    (CategoryTheory.CompactificationData.ofOpenImmersion U.ι p).shriekImage.obj
         ((restrictBoundedCoherentLift U.ι).obj K) ⟶
-      ProSeq.const.obj ((properPushforwardBoundedCoherent p).obj K) :=
-  ProSeq.mapConst (properPushforwardBoundedCoherent p) (extensionByZeroCounit U K)
+      CategoryTheory.ProSeq.const.obj ((properPushforwardBoundedCoherent p).obj K) :=
+  CategoryTheory.ProSeq.mapConst (properPushforwardBoundedCoherent p) (extensionByZeroCounit U K)
 
 end AlgebraicGeometry
 
 end
+end Stacks

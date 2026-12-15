@@ -77,7 +77,7 @@ namespace MorphismOfTopoi
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
-  (g : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
+  (g : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
 
 /-- **The canonical morphism from the terminal sheaf to the direct image of the terminal
 sheaf**: the unit of the adjunction of topoi at the terminal sheaf of the target, followed by
@@ -89,9 +89,9 @@ The direct image of the terminal sheaf is terminal, a direct image being a right
 this is the unique such morphism; it is named because it is what the inverse of the
 global-sections bijection
 `MorphismOfTopoi.pushforwardTerminalHomEquiv` factors through. -/
-noncomputable def pushforwardTerminalSection :
+noncomputable def _root_.Stacks.MorphismOfTopoi.pushforwardTerminalSection :
     ⊤_ (Sheaf K (Type w')) ⟶ g.pushforward.obj (⊤_ (Sheaf J (Type w))) :=
-  g.adj.unit.app _ ≫ g.pushforward.map (inverseImageTerminalIso g).hom
+  g.adj.unit.app _ ≫ g.pushforward.map (Stacks.MorphismOfTopoi.inverseImageTerminalIso g).hom
 
 /-- **The inverse of the global-sections bijection of a direct image.**  A global section
 `t : 1 ⟶ E` of a sheaf on the source is carried to the direct image of `t` precomposed with
@@ -101,13 +101,13 @@ This is the *easy* direction of
 `MorphismOfTopoi.pushforwardTerminalHomEquiv`: transposing against the
 adjunction of topoi in this direction is composing the unit with a direct image, and the unit
 occurs only at the terminal sheaf. -/
-theorem pushforwardTerminalHomEquiv_symm_apply (E : Sheaf J (Type w))
+theorem _root_.Stacks.MorphismOfTopoi.pushforwardTerminalHomEquiv_symm_apply (E : Sheaf J (Type w))
     (t : ⊤_ (Sheaf J (Type w)) ⟶ E) :
-    (pushforwardTerminalHomEquiv g E).symm t
-      = pushforwardTerminalSection g ≫ g.pushforward.map t := by
-  have h : (pushforwardTerminalHomEquiv g E).symm t
-      = g.adj.homEquiv (⊤_ (Sheaf K (Type w'))) E ((inverseImageTerminalIso g).hom ≫ t) := rfl
-  rw [h, Adjunction.homEquiv_unit, pushforwardTerminalSection, g.pushforward.map_comp,
+    (Stacks.MorphismOfTopoi.pushforwardTerminalHomEquiv g E).symm t
+      = Stacks.MorphismOfTopoi.pushforwardTerminalSection g ≫ g.pushforward.map t := by
+  have h : (Stacks.MorphismOfTopoi.pushforwardTerminalHomEquiv g E).symm t
+      = g.adj.homEquiv (⊤_ (Sheaf K (Type w'))) E ((Stacks.MorphismOfTopoi.inverseImageTerminalIso g).hom ≫ t) := rfl
+  rw [h, Adjunction.homEquiv_unit, Stacks.MorphismOfTopoi.pushforwardTerminalSection, g.pushforward.map_comp,
     Category.assoc]
   rfl
 
@@ -119,7 +119,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- A morphism out of the free sheaf of modules of rank one takes the unit section to the
 corresponding global section.  This is `Mathlib.SheafOfModules.unitHomEquiv` read backwards. -/
-theorem unitHomEquiv_symm_val_app_one
+theorem _root_.Stacks.CategoryTheory.Sheaf.unitHomEquiv_symm_val_app_one
     [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} R) (s : M.sections) (W : Cᵒᵖ) :
     ((SheafOfModules.unitHomEquiv M).symm s).val.app W (1 : R.obj.obj W) = s.val W :=
@@ -132,18 +132,18 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 one**, read through `CategoryTheory.Sheaf.unitTerminalHomEquiv`: it is the value of the
 corresponding morphism out of the terminal sheaf on the unique section of the terminal
 sheaf. -/
-theorem unitTerminalHomEquiv_symm_val_app_one (R : Sheaf J RingCat.{w})
-    (M : SheafOfModules.{w} R) (b : ⊤_ (Sheaf J (Type w)) ⟶ moduleSheaf R M) (W : Cᵒᵖ) :
-    ((unitTerminalHomEquiv R M).symm b).val.app W (1 : R.obj.obj W)
-      = b.hom.app W (terminalSheafSection J W) :=
-  unitHomEquiv_symm_val_app_one M (terminalHomEquivSections (moduleSheaf R M) b) W
+theorem _root_.Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv_symm_val_app_one (R : Sheaf J RingCat.{w})
+    (M : SheafOfModules.{w} R) (b : ⊤_ (Sheaf J (Type w)) ⟶ Stacks.CategoryTheory.Sheaf.moduleSheaf R M) (W : Cᵒᵖ) :
+    ((Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv R M).symm b).val.app W (1 : R.obj.obj W)
+      = b.hom.app W (Stacks.CategoryTheory.Sheaf.terminalSheafSection J W) :=
+  Stacks.CategoryTheory.Sheaf.unitHomEquiv_symm_val_app_one M (Stacks.CategoryTheory.Sheaf.terminalHomEquivSections (Stacks.CategoryTheory.Sheaf.moduleSheaf R M) b) W
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The morphism out of the terminal sheaf corresponding to the identity of the free sheaf of
 modules of rank one is the constant unit section. -/
-theorem unitTerminalHomEquiv_id_app_apply (R : Sheaf J RingCat.{w}) (W : Cᵒᵖ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv_id_app_apply (R : Sheaf J RingCat.{w}) (W : Cᵒᵖ)
     (p : (⊤_ (Sheaf J (Type w))).obj.obj W) :
-    (unitTerminalHomEquiv R (SheafOfModules.unit R) (𝟙 _)).hom.app W p
+    (Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv R (SheafOfModules.unit R) (𝟙 _)).hom.app W p
       = (1 : R.obj.obj W) :=
   rfl
 
@@ -151,7 +151,7 @@ end CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -166,21 +166,21 @@ the global sections of the target: the direct image of the global section, evalu
 image of the unique section of the terminal sheaf. -/
 theorem pushforwardModulesUnitHomEquiv_symm_val_app_one (f : RingedToposHom X Y)
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (c : ⊤_ (Sheaf X.J (Type w)) ⟶ moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)
+    (c : ⊤_ (Sheaf X.J (Type w)) ⟶ CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)
     (W : Y.Cᵒᵖ) :
     ((pushforwardModulesUnitHomEquiv f N).symm c).val.app W
         (1 : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj W)
       = (f.toToposHom.pushforward.map c).hom.app W
           ((MorphismOfTopoi.pushforwardTerminalSection f.toToposHom).hom.app W
-            (terminalSheafSection Y.J W)) :=
-  (unitTerminalHomEquiv_symm_val_app_one (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+            (CategoryTheory.Sheaf.terminalSheafSection Y.J W)) :=
+  (CategoryTheory.Sheaf.unitTerminalHomEquiv_symm_val_app_one (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       ((pushforwardModules f).obj N)
       ((f.toToposHom.pushforwardTerminalHomEquiv
-        (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)).symm c) W).trans
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)).symm c) W).trans
     (congrArg (fun m : ⊤_ (Sheaf Y.J (Type w')) ⟶
           f.toToposHom.pushforward.obj
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ↦
-        m.hom.app W (terminalSheafSection Y.J W))
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ↦
+        m.hom.app W (CategoryTheory.Sheaf.terminalSheafSection Y.J W))
       (MorphismOfTopoi.pushforwardTerminalHomEquiv_symm_apply f.toToposHom _ c))
 
 /-- **The transpose of the comparison `f^*1_{O_D} ⟶ 1_{O_C}`, on the unit section.**  The
@@ -203,11 +203,11 @@ theorem pullbackModulesObjUnitIso_inv_adjunct_val_app_one (f : RingedToposHom X 
           (pullbackModulesObjUnitIso f).inv).val.app W
         (1 : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj W)
       = (f.toToposHom.pushforward.map
-            (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+            (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (𝟙 _))).hom.app W
           ((MorphismOfTopoi.pushforwardTerminalSection f.toToposHom).hom.app W
-            (terminalSheafSection Y.J W)) := by
-  have h1 : (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+            (CategoryTheory.Sheaf.terminalSheafSection Y.J W)) := by
+  have h1 : (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).symm
         ((pushforwardModulesUnitHomEquiv f
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))

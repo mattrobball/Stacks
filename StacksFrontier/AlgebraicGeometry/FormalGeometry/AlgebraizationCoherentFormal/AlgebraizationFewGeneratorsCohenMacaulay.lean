@@ -95,7 +95,7 @@ public theorem extendsToX_and_essImage_of_isCohenMacaulay_of_span_eq_range
     (S : AlgebraizationSituation.{u}) [HasDerivedCategory.{w} (ModuleCat.{u} S.A)]
     [IsLocalRing S.A] (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S))
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (hequi : Equidimensional (PrimeSpectrum S.A))
+    (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S.A))
     (hCM : ∀ q : PrimeSpectrum S.A, ¬ S.I ≤ q.asIdeal →
       IsCohenMacaulayLocalRing (Localization.AtPrime q.asIdeal))
     (d : ℕ) (f : Fin d → S.A) (hI : S.I = Ideal.span (Set.range f))

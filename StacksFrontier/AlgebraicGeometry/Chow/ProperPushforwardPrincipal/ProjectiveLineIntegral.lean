@@ -105,14 +105,14 @@ def specPolynomialIsoSpecMvPolynomial :
 
 /-- The comparison morphism from the affine line to the affine space on one variable. -/
 def toAffineSpace (S : Scheme.{u}) : affineLineOver S ⟶
-    pullback (terminal.from S)
+    Limits.pullback (terminal.from S)
       (terminal.from (Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))) :=
   pullback.lift (pullback.fst _ _)
     (pullback.snd _ _ ≫ specPolynomialIsoSpecMvPolynomial.hom) (terminal.hom_ext _ _)
 
 /-- The comparison morphism from the affine space on one variable to the affine line. -/
 def fromAffineSpace (S : Scheme.{u}) :
-    pullback (terminal.from S)
+    Limits.pullback (terminal.from S)
         (terminal.from (Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))) ⟶
       affineLineOver S :=
   pullback.lift (pullback.fst _ _)
@@ -145,7 +145,7 @@ the two projections of the defining pullbacks, in particular with the structure 
 to `S`. -/
 def affineLineOverIsoAffineSpace (S : Scheme.{u}) :
     affineLineOver S ≅
-      pullback (terminal.from S)
+      Limits.pullback (terminal.from S)
         (terminal.from (Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))) where
   hom := toAffineSpace S
   inv := fromAffineSpace S
@@ -161,9 +161,9 @@ def affineLineOverIsoAffineSpace (S : Scheme.{u}) :
         Category.assoc, Iso.inv_hom_id, Category.comp_id, Category.id_comp]
 
 /-- The affine line over an integral scheme is integral. -/
-instance isIntegral_affineLineOver (S : Scheme.{u}) [IsIntegral S] :
-    IsIntegral (affineLineOver S) :=
-  @IsIntegral.of_isIso _ _ (inferInstanceAs (IsIntegral 𝔸(PUnit.{u + 1}; S)))
+instance isIntegral_affineLineOver (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
+    AlgebraicGeometry.IsIntegral (affineLineOver S) :=
+  @IsIntegral.of_isIso _ _ (inferInstanceAs (AlgebraicGeometry.IsIntegral 𝔸(PUnit.{u + 1}; S)))
     (affineLineOverIsoAffineSpace S).inv inferInstance
 
 /-! ### The two affine charts cover the relative projective line -/
@@ -172,22 +172,22 @@ instance isIntegral_affineLineOver (S : Scheme.{u}) [IsIntegral S] :
 `ℙ¹_ℤ`, the companion of `Stacks.Chow.range_affineChart`. -/
 theorem range_affineYChart (S : Scheme.{u}) :
     Set.range (affineYChart S) =
-      pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) ⁻¹'
-        Set.range (projectiveLineYChart (ULift.{u} ℤ)) := by
+      pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) ⁻¹'
+        Set.range (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) := by
   have h := isPullback_affineYChart S
   rw [show affineYChart S = h.isoPullback.hom ≫
       pullback.fst (pullback.snd (terminal.from S)
-        (terminal.from (projectiveLine (ULift.{u} ℤ))))
-        (projectiveLineYChart (ULift.{u} ℤ)) from h.isoPullback_hom_fst.symm,
+        (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
+        (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) from h.isoPullback_hom_fst.symm,
     range_comp_scheme, (surjective_of_isIso h.isoPullback.hom).range_eq, Set.image_univ,
     Scheme.Pullback.range_fst]
 
 /-- The two charts of the two-chart gluing cover `ℙ¹_ℤ`. -/
 theorem range_projectiveLineXChart_union_range_projectiveLineYChart
     (k : Type u) [CommRing k] :
-    Set.range (projectiveLineXChart k) ∪ Set.range (projectiveLineYChart k) = Set.univ := by
+    Set.range (AlgebraicGeometry.projectiveLineXChart k) ∪ Set.range (AlgebraicGeometry.projectiveLineYChart k) = Set.univ := by
   refine Set.eq_univ_iff_forall.mpr fun x ↦ ?_
-  obtain ⟨i, y, hy⟩ := Scheme.GlueData.ι_jointly_surjective (projectiveLineGluingData k) x
+  obtain ⟨i, y, hy⟩ := Scheme.GlueData.ι_jointly_surjective (AlgebraicGeometry.projectiveLineGluingData k) x
   obtain ⟨b⟩ := i
   cases b
   · exact Set.mem_union_left _ ⟨y, hy⟩
@@ -210,7 +210,7 @@ theorem range_affineChart_eq_compl_support_lineInfinityDivisor (S : Scheme.{u}) 
   refine ⟨fun hP hinf => Set.disjoint_left.mp
     disjoint_range_integralInfinitySection_projectiveLineXChart hinf hP, fun hP => ?_⟩
   by_contra hX
-  obtain ⟨y, rfl⟩ : P ∈ Set.range (projectiveLineYChart (ULift.{u} ℤ)) :=
+  obtain ⟨y, rfl⟩ : P ∈ Set.range (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) :=
     (Set.eq_univ_iff_forall.mp
       (range_projectiveLineXChart_union_range_projectiveLineYChart (ULift.{u} ℤ)) P).resolve_left
       hX
@@ -252,14 +252,14 @@ def laurentEvalOne :
 /-- The point `T = 1` of `ℙ¹_ℤ`. Unlike `Stacks.Chow.integralZeroSection` and
 `Stacks.Chow.integralInfinitySection`, which are the origins of the two charts, this point lies
 on the punctured line and hence on both charts. -/
-def integralOneSection : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ) :=
+def integralOneSection : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) :=
   specULiftZIsTerminal.from (⊤_ Scheme.{u}) ≫ Spec.map laurentEvalOne ≫
-    projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ projectiveLineXChart (ULift.{u} ℤ)
+    AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)
 
 /-- The point `T = 1` lies on the first chart of `ℙ¹_ℤ`, being defined through it. -/
 theorem range_integralOneSection_subset_range_projectiveLineXChart :
     Set.range (integralOneSection.{u}) ⊆
-      Set.range (projectiveLineXChart (ULift.{u} ℤ)) := by
+      Set.range (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) := by
   rw [integralOneSection]
   rintro _ ⟨x, rfl⟩
   exact ⟨_, rfl⟩
@@ -269,22 +269,22 @@ punctured line, whose inclusion into the first chart is its inclusion into the s
 with inversion of the coordinate. -/
 theorem range_integralOneSection_subset_range_projectiveLineYChart :
     Set.range (integralOneSection.{u}) ⊆
-      Set.range (projectiveLineYChart (ULift.{u} ℤ)) := by
+      Set.range (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) := by
   rw [integralOneSection]
   rintro _ ⟨x, rfl⟩
   refine ⟨((Spec.map laurentEvalOne ≫
     Spec.map (CommRingCat.ofHom
-      (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) : _ ⟶ _)
+      (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) : _ ⟶ _)
       (specULiftZIsTerminal.from (⊤_ Scheme.{u}) x), ?_⟩
   have hfactor : specULiftZIsTerminal.from (⊤_ Scheme.{u}) ≫ Spec.map laurentEvalOne ≫
-      projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ projectiveLineXChart (ULift.{u} ℤ) =
+      AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ) =
     specULiftZIsTerminal.from (⊤_ Scheme.{u}) ≫ Spec.map laurentEvalOne ≫
       Spec.map (CommRingCat.ofHom
-        (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) ≫
-      projectiveLineYChart (ULift.{u} ℤ) := by
-    rw [(isPullback_projectiveLineCharts (ULift.{u} ℤ)).w]
+        (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) ≫
+      AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ) := by
+    rw [(AlgebraicGeometry.isPullback_projectiveLineCharts (ULift.{u} ℤ)).w]
   exact congrArg
-    (fun f : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ) => f.base x) hfactor.symm
+    (fun f : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) => f.base x) hfactor.symm
 
 /-- The section of `ℙ¹_S ⟶ S` through the point `T = 1`. -/
 abbrev lineOneSection (S : Scheme.{u}) : S ⟶ relativeProjectiveLine S :=
@@ -312,7 +312,7 @@ homeomorphic image of `𝔸¹_S`; it is open; and it meets the second chart, whi
 irreducibility of the second chart makes the second chart lie in the closure of the first. The
 two charts cover, so the first chart is dense, and a space with a dense irreducible subset is
 irreducible. -/
-theorem irreducibleSpace_relativeProjectiveLine (S : Scheme.{u}) [IsIntegral S] :
+theorem irreducibleSpace_relativeProjectiveLine (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
     IrreducibleSpace (relativeProjectiveLine S) := by
   have hirr : ∀ f : affineLineOver S ⟶ relativeProjectiveLine S, IsIrreducible (Set.range f) :=
     fun f ↦ by
@@ -335,10 +335,10 @@ theorem irreducibleSpace_relativeProjectiveLine (S : Scheme.{u}) [IsIntegral S] 
 
 /-- `ℙ¹_S` is reduced when `S` is integral: reducedness is local, and the two affine charts
 cover `ℙ¹_S` by copies of the integral, hence reduced, `𝔸¹_S`. -/
-theorem isReduced_relativeProjectiveLine (S : Scheme.{u}) [IsIntegral S] :
-    IsReduced (relativeProjectiveLine S) := by
-  have hred : ∀ i : (chartCover S).I₀, IsReduced ((chartCover S).X i) := fun _ ↦
-    inferInstanceAs (IsReduced (affineLineOver S))
+theorem isReduced_relativeProjectiveLine (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
+    AlgebraicGeometry.IsReduced (relativeProjectiveLine S) := by
+  have hred : ∀ i : (chartCover S).I₀, AlgebraicGeometry.IsReduced ((chartCover S).X i) := fun _ ↦
+    inferInstanceAs (AlgebraicGeometry.IsReduced (affineLineOver S))
   exact IsReduced.of_openCover _ (chartCover S)
 
 /-- **The relative projective line over an integral scheme is integral.** This is the first of
@@ -346,8 +346,8 @@ the four hypotheses that
 `Stacks.Chow.properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLine` adds to
 Tag 02RU. -/
 @[ega "II 7.4.14" "more general"]
-instance isIntegral_relativeProjectiveLine (S : Scheme.{u}) [IsIntegral S] :
-    IsIntegral (relativeProjectiveLine S) := by
+instance isIntegral_relativeProjectiveLine (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
+    AlgebraicGeometry.IsIntegral (relativeProjectiveLine S) := by
   have hirr := irreducibleSpace_relativeProjectiveLine S
   have hred := isReduced_relativeProjectiveLine S
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -369,10 +369,10 @@ a field being a domain. It is listed because `AlgebraicGeometry.Scheme.functionF
 an irreducible space, so without it the function field of `ℙ¹_S` cannot be written in the
 statement of `hP` at all. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLine'
-    (k : Type u) [Field k] (C : ChowSituation.{u}) [IsIntegral C.S]
+    (k : Type u) [Field k] (C : ChowSituation.{u}) [AlgebraicGeometry.IsIntegral C.S]
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (hPdim : schemeDeltaDimension C (relativeProjectiveLine C.S ↘ C.S) = (1 : EInt))
     (hP : ∀ h : (relativeProjectiveLine C.S).functionField, h ≠ 0 →

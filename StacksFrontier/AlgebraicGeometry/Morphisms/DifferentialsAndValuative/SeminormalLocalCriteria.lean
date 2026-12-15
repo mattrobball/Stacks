@@ -37,17 +37,19 @@ enumerated equivalence; the other two state the corresponding assertions about o
 * [Stacks Project, Tag 0EUP](https://stacks.math.columbia.edu/tag/0EUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is seminormal if and only if the section ring of every affine open is seminormal,
 if and only if this holds on an affine open covering, if and only if the scheme has an open
 covering by seminormal open subschemes. -/
 @[stacks 0EUP "seminormal equivalent conditions"]
-public theorem isSeminormal_tfae (X : Scheme.{u}) :
+public theorem isSeminormal_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsSeminormal X,
       ∀ U : X.affineOpens, IsSeminormalRing Γ(X, U.val),
@@ -62,7 +64,7 @@ public theorem isSeminormal_tfae (X : Scheme.{u}) :
 
 /-- Every open subscheme of a seminormal scheme is seminormal. -/
 @[stacks 0EUP "seminormal open subschemes"]
-public theorem isSeminormal_open {X : Scheme.{u}} (hX : IsSeminormal X)
+public theorem isSeminormal_open {X : AlgebraicGeometry.Scheme.{u}} (hX : IsSeminormal X)
     (U : X.Opens) : IsSeminormal U.toScheme :=
   isLocally_open isSeminormalRing_propertyIsLocal X hX U
 
@@ -70,7 +72,7 @@ public theorem isSeminormal_open {X : Scheme.{u}} (hX : IsSeminormal X)
 absolutely weakly normal, if and only if this holds on an affine open covering, if and only if
 the scheme has an open covering by absolutely weakly normal open subschemes. -/
 @[stacks 0EUP "absolutely weakly normal equivalent conditions"]
-public theorem isAbsolutelyWeaklyNormal_tfae (X : Scheme.{u}) :
+public theorem isAbsolutelyWeaklyNormal_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsAbsolutelyWeaklyNormal X,
       ∀ U : X.affineOpens, IsAbsolutelyWeaklyNormalRing Γ(X, U.val),
@@ -87,7 +89,7 @@ public theorem isAbsolutelyWeaklyNormal_tfae (X : Scheme.{u}) :
 
 /-- Every open subscheme of an absolutely weakly normal scheme is absolutely weakly normal. -/
 @[stacks 0EUP "absolutely weakly normal open subschemes"]
-public theorem isAbsolutelyWeaklyNormal_open {X : Scheme.{u}}
+public theorem isAbsolutelyWeaklyNormal_open {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IsAbsolutelyWeaklyNormal X) (U : X.Opens) :
     IsAbsolutelyWeaklyNormal U.toScheme :=
   isLocally_open isAbsolutelyWeaklyNormalRing_propertyIsLocal X hX U
@@ -95,3 +97,4 @@ public theorem isAbsolutelyWeaklyNormal_open {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

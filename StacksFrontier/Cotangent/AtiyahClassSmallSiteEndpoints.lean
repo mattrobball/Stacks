@@ -128,16 +128,18 @@ identification.
 * [Stacks Project, Tag 08QJ](https://stacks.math.columbia.edu/tag/08QJ)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (M : ModuleCat.{u} (B : Type u))
 
@@ -323,3 +325,4 @@ def smallAtiyahFirstVertexDiagramIso :
 end CommAlgCat
 
 end
+end Stacks

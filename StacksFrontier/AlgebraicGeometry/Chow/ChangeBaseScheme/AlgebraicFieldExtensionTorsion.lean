@@ -60,7 +60,7 @@ theorem nsmul_eq_zero_of_baseChangeChowPullback_eq_zero_of_finiteDimensional
   rw [baseChangeChowPullback_mk (fieldExtensionBaseChangeSituation k E) f i z] at hα
   have hmem := (QuotientAddGroup.eq_zero_iff _).1 hα
   have hdimall : ∀ (W : Scheme.{u})
-      (j : W ⟶ (pullback f (fieldExtensionBaseChangeSituation k E).g : Scheme.{u}))
+      (j : W ⟶ (Limits.pullback f (fieldExtensionBaseChangeSituation k E).g : Scheme.{u}))
       [IsClosedImmersion j],
       relativeDimension (fieldChowSituation E).dimensionFunction
           (j ≫ pullback.snd f (fieldExtensionBaseChangeSituation k E).g) =

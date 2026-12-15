@@ -54,21 +54,23 @@ cospan and `CategoryTheory.IsPullback.isoIsPullback` compares their corners.
 * [Stacks Project, Tag 0EVC](https://stacks.math.columbia.edu/tag/0EVC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X₀ Y₀ : Scheme.{u}}
+variable {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction `f₀ ∣_ V₀` of a morphism `f₀ : X₀ ⟶ Y₀` to an open `V₀ ⊆ Y₀`, read as a
 morphism in `CategoryTheory.Over Y₀` from the preimage `f₀ ⁻¹ᵁ V₀` to `V₀`. -/
 def morphismRestrictOver (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens) :
     (Over.mk ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) : Over Y₀) ⟶ Over.mk V₀.ι :=
-  Over.homMk (f₀ ∣_ V₀) (morphismRestrict_ι f₀ V₀)
+  Over.homMk (f₀ ∣_ V₀) (AlgebraicGeometry.morphismRestrict_ι f₀ V₀)
 
 /-- The morphism of schemes underlying `morphismRestrictOver f₀ V₀` is `f₀ ∣_ V₀`. -/
 @[simp]
@@ -80,14 +82,14 @@ lemma morphismRestrictOver_left (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens) :
 cartesian over `f₀ : X₀ ⟶ Y₀` along `p : Y ⟶ Y₀`, then the restriction of `fW` to the inverse
 image `p ⁻¹ᵁ V₀` of an open `V₀ ⊆ Y₀` is a base change of `f₀ ∣_ V₀` along the restricted
 morphism `p ∣_ V₀`. -/
-lemma exists_isPullback_morphismRestrict {Y XW : Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens)
+lemma exists_isPullback_morphismRestrict {Y XW : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens)
     {p : Y ⟶ Y₀} {fW : XW ⟶ Y} {q : XW ⟶ X₀} (sq : IsPullback fW q p f₀) :
     ∃ r : (fW ⁻¹ᵁ p ⁻¹ᵁ V₀).toScheme ⟶ (f₀ ⁻¹ᵁ V₀).toScheme,
       IsPullback r (fW ∣_ (p ⁻¹ᵁ V₀)) (f₀ ∣_ V₀) (p ∣_ V₀) := by
-  have t : IsPullback (f₀ ⁻¹ᵁ V₀).ι (f₀ ∣_ V₀) f₀ V₀.ι := (isPullback_morphismRestrict f₀ V₀).flip
+  have t : IsPullback (f₀ ⁻¹ᵁ V₀).ι (f₀ ∣_ V₀) f₀ V₀.ι := (AlgebraicGeometry.isPullback_morphismRestrict f₀ V₀).flip
   have big : IsPullback ((fW ⁻¹ᵁ p ⁻¹ᵁ V₀).ι ≫ q) (fW ∣_ (p ⁻¹ᵁ V₀)) f₀ ((p ∣_ V₀) ≫ V₀.ι) := by
-    rw [morphismRestrict_ι p V₀]
-    exact ((isPullback_morphismRestrict fW (p ⁻¹ᵁ V₀)).paste_vert sq).flip
+    rw [AlgebraicGeometry.morphismRestrict_ι p V₀]
+    exact ((AlgebraicGeometry.isPullback_morphismRestrict fW (p ⁻¹ᵁ V₀)).paste_vert sq).flip
   have hw : ((fW ⁻¹ᵁ p ⁻¹ᵁ V₀).ι ≫ q) ≫ f₀ =
       ((fW ∣_ (p ⁻¹ᵁ V₀)) ≫ (p ∣_ V₀)) ≫ V₀.ι := by
     rw [Category.assoc]; exact big.w
@@ -99,14 +101,14 @@ lemma exists_isPullback_morphismRestrict {Y XW : Scheme.{u}} (f₀ : X₀ ⟶ Y�
 produces.** A property of morphisms of schemes which respects isomorphisms holds for the
 restriction of a base change of `f₀` to the inverse image of `V₀` exactly when it holds for the
 base change of `f₀ ∣_ V₀` in the `CategoryTheory.Over` idiom. -/
-lemma prop_morphismRestrict_iff_overPullback (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {Y XW : Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens)
+lemma prop_morphismRestrict_iff_overPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {Y XW : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens)
     {p : Y ⟶ Y₀} {fW : XW ⟶ Y} {q : XW ⟶ X₀} (sq : IsPullback fW q p f₀) :
     P (fW ∣_ (p ⁻¹ᵁ V₀)) ↔ P ((Over.pullback p).map (morphismRestrictOver f₀ V₀)).left := by
   obtain ⟨r, hA⟩ := exists_isPullback_morphismRestrict f₀ V₀ sq
   obtain ⟨ε, hε⟩ : ∃ ε : pullback V₀.ι p ≅ (p ⁻¹ᵁ V₀).toScheme,
       ε.hom ≫ (p ∣_ V₀) = pullback.fst V₀.ι p :=
-    ⟨pullbackSymmetry V₀.ι p ≪≫ pullbackRestrictIsoRestrict p V₀, by simp⟩
+    ⟨pullbackSymmetry V₀.ι p ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict p V₀, by simp⟩
   have hB : IsPullback (pullback.fst ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) p)
       ((Over.pullback p).map (morphismRestrictOver f₀ V₀)).left (f₀ ∣_ V₀)
       (pullback.fst V₀.ι p) :=
@@ -131,17 +133,17 @@ the limit of a cofiltered inverse system of schemes with affine transition morph
 restriction `f ∣_ (c.π.app i₀ ⁻¹ᵁ V₀)` is flat, then there is a later stage at which the
 restriction of the base change of `f₀` to the inverse image of `V₀` is already flat. -/
 lemma exists_flat_morphismRestrict_of_limit {I : Type v} [Category.{w} I] [EssentiallySmall.{u} I]
-    [IsCofiltered I] (D : Functor I Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [IsCofiltered I] (D : CategoryTheory.Functor I AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
-    {X₀ : Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀) (V₀ : (D.obj i₀).Opens)
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀) (V₀ : (D.obj i₀).Opens)
     [CompactSpace (f₀ ⁻¹ᵁ V₀).toScheme] [QuasiSeparatedSpace (f₀ ⁻¹ᵁ V₀).toScheme]
     [CompactSpace V₀.toScheme] [QuasiSeparatedSpace V₀.toScheme]
-    [LocallyOfFinitePresentation (f₀ ∣_ V₀)]
-    {X : Scheme.{u}} {f : X ⟶ c.pt} {x : X ⟶ X₀} (sq : IsPullback f x (c.π.app i₀) f₀)
-    (hflat : Flat (f ∣_ (c.π.app i₀ ⁻¹ᵁ V₀))) :
-    ∃ (i : I) (g : i ⟶ i₀), Flat (pullback.fst (D.map g) f₀ ∣_ (D.map g ⁻¹ᵁ V₀)) := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+    [AlgebraicGeometry.LocallyOfFinitePresentation (f₀ ∣_ V₀)]
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ c.pt} {x : X ⟶ X₀} (sq : IsPullback f x (c.π.app i₀) f₀)
+    (hflat : AlgebraicGeometry.Flat (f ∣_ (c.π.app i₀ ⁻¹ᵁ V₀))) :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.Flat (pullback.fst (D.map g) f₀ ∣_ (D.map g ⁻¹ᵁ V₀)) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : CompactSpace (Over.mk ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) : Over (D.obj i₀)).left :=
     ‹CompactSpace (f₀ ⁻¹ᵁ V₀).toScheme›
@@ -150,15 +152,16 @@ lemma exists_flat_morphismRestrict_of_limit {I : Type v} [Category.{w} I] [Essen
   have : CompactSpace (Over.mk V₀.ι : Over (D.obj i₀)).left := ‹CompactSpace V₀.toScheme›
   have : QuasiSeparatedSpace (Over.mk V₀.ι : Over (D.obj i₀)).left :=
     ‹QuasiSeparatedSpace V₀.toScheme›
-  have : LocallyOfFinitePresentation (morphismRestrictOver f₀ V₀).left :=
-    ‹LocallyOfFinitePresentation (f₀ ∣_ V₀)›
-  have : Flat ((Over.pullback (c.π.app i₀)).map (morphismRestrictOver f₀ V₀)).left :=
-    (prop_morphismRestrict_iff_overPullback (@Flat) f₀ V₀ sq).1 hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (morphismRestrictOver f₀ V₀).left :=
+    ‹AlgebraicGeometry.LocallyOfFinitePresentation (f₀ ∣_ V₀)›
+  have : AlgebraicGeometry.Flat ((Over.pullback (c.π.app i₀)).map (morphismRestrictOver f₀ V₀)).left :=
+    (prop_morphismRestrict_iff_overPullback (@AlgebraicGeometry.Flat) f₀ V₀ sq).1 hflat
   obtain ⟨i, g, hg⟩ := exists_flat_baseChange_of_limitBaseChange D c i₀
     (Over.mk ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀)) (Over.mk V₀.ι) (morphismRestrictOver f₀ V₀) hc
-  exact ⟨i, g, (prop_morphismRestrict_iff_overPullback (@Flat) f₀ V₀
+  exact ⟨i, g, (prop_morphismRestrict_iff_overPullback (@AlgebraicGeometry.Flat) f₀ V₀
     (IsPullback.of_hasPullback (D.map g) f₀)).2 hg⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -253,7 +253,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategory
   Stacks.SheafOfModules.braidedCategory Stacks.SheafOfModules.symmetricCategory
   Stacks.SheafOfModules.monoidalPreadditive
 
-open Stacks.Monoidal AlgebraicGeometry
+open Stacks.Monoidal _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})

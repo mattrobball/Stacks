@@ -103,15 +103,17 @@ the source is Tag 03KC,
 * [Stacks Project, Tag 0463](https://stacks.math.columbia.edu/tag/0463)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism `g : A ⟶ yoneda.obj T'` of presheaves on the big fppf site of `S` with
 representable source has the relative form of a property `P` of morphisms of schemes as soon as
@@ -119,7 +121,7 @@ the morphism of schemes corresponding to it through a representation `e` of `A` 
 
 Only `AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff` and the fact that the
 relative property respects isomorphisms are used. -/
-theorem presheaf_inverseImage_of_isRepresentable (P : MorphismProperty Scheme.{u})
+theorem presheaf_inverseImage_of_isRepresentable (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] [P.IsStableUnderBaseChange]
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T' : BigFppfOver B S hS} {g : A ⟶ yoneda.obj T'}
     {a : BigFppfOver B S hS} (e : yoneda.obj a ≅ A)
@@ -146,14 +148,14 @@ injectivity of the open immersion, and its étaleness is cancellation of the ope
 of `t`. -/
 @[sga "1 V 3.5" "partial"]
 theorem exists_openImage_surjective_etale {T' T : BigFppfOver B S hS} (t : T' ⟶ T)
-    (ht : Etale ((BigFppfOver.toScheme B S hS).map t)) :
+    (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t)) :
     ∃ (W : BigFppfOver B S hS) (q : T' ⟶ W) (w : W ⟶ T),
       q ≫ w = t ∧
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map w) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map w) =
           Set.range ((BigFppfOver.toScheme B S hS).map t) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         ∀ {T'' : BigFppfOver B S hS} (g : T'' ⟶ T),
           Set.range ((BigFppfOver.toScheme B S hS).map g) ⊆
             Set.range ((BigFppfOver.toScheme B S hS).map t) →
@@ -170,12 +172,12 @@ theorem exists_openImage_surjective_etale {T' T : BigFppfOver B S hS} (t : T' �
   · intro z
     obtain ⟨x, hx⟩ := hwrange.subset (Set.mem_range_self z)
     refine ⟨x, hinj ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hq]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hq]
     exact hx
-  · have hcomp : Etale ((BigFppfOver.toScheme B S hS).map q ≫
+  · have hcomp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q ≫
         (BigFppfOver.toScheme B S hS).map w) := by
       rw [← Functor.map_comp, hq]; exact ht
-    exact MorphismProperty.HasOfPostcompProperty.of_postcomp (W' := @Etale)
+    exact MorphismProperty.HasOfPostcompProperty.of_postcomp (W' := @AlgebraicGeometry.Etale)
       ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map w)
       inferInstance hcomp
 
@@ -218,18 +220,18 @@ statement for an isomorphism. -/
 theorem isSeparated_of_mono {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (m : F ⟶ G) (hm : Mono m) :
     IsSeparated B S hS m := by
   have hid : MorphismProperty.ContainsIdentities
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have _hid : MorphismProperty.ContainsIdentities (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
   have _hri : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
   have : IsIso (pullback.diagonal m) := (pullback.isIso_diagonal_iff m).2 hm
-  exact MorphismProperty.presheaf_of_isIso _ (pullback.diagonal m)
+  exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ (pullback.diagonal m)
 
 /-- Separatedness of a morphism of algebraic spaces over `S` descends to a left factor whose
 complementary right factor is a monomorphism.
@@ -242,7 +244,7 @@ theorem isSeparated_of_comp_mono {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     IsSeparated B S hS g := by
   have _hm := hm
   set Q := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hQ
   have sq : IsPullback (pullback.fst g g) (pullback.snd g g) (g ≫ m) (g ≫ m) :=
     IsPullback.of_isLimit (pullbackIsPullbackOfCompMono g g m)
@@ -269,9 +271,9 @@ This is the converse direction of
 The name records that the cancelled right factor is étale; the cancellation
 `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_comp` asks nothing of the right factor and
 instead asks that the property be étale local on source and target and cancel on the left. -/
-theorem holdsOnEveryEtaleChart_of_comp_etale {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_of_comp_etale {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : F ⟶ G) (m : G ⟶ H)
-    (hm : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hm : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf m)
     (h : HoldsOnEveryEtaleChart B S hS P (g ≫ m)) :
     HoldsOnEveryEtaleChart B S hS P g := by
@@ -305,15 +307,15 @@ theorem isRepresentable_of_isRepresentable_pullback_of_surjectiveEtaleChart
     {W : BigFppfOver B S hS} (f : Z ⟶ yoneda.obj W)
     (hsep : IsSeparated B S hS f) (hlqf : IsLocallyQuasiFinite B S hS f)
     {T' : BigFppfOver B S hS} {q : T' ⟶ W}
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (hrep : (pullback f (yoneda.map q)).IsRepresentable) :
     Z.IsRepresentable := by
   have _hbcP :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
   have _hriP : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   set g := pullback.snd f (yoneda.map q) with hg
   -- the base change, as a morphism of algebraic spaces over `S`
@@ -330,19 +332,19 @@ theorem isRepresentable_of_isRepresentable_pullback_of_surjectiveEtaleChart
     refine (isSeparated_yoneda_map_iff B S hS k).1 ?_
     rw [hmap]
     exact isSeparated_comp B S hS e.hom g (isSeparated_of_isIso B S hS e.hom) hsep'
-  have hlqfk : ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+  have hlqfk : ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((BigFppfOver.toScheme B S hS).map k) :=
     hlqf' _ T' e.hom (𝟙 (yoneda.obj T')) k (presheaf_etale_of_iso B S hS e)
       (presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj T'))) (by rw [hmap]; simp)
   -- the descent
   have hbc : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g :=
     presheaf_inverseImage_of_isRepresentable _ e
       (by rw [← hk]; exact ⟨⟨hsepk, hlqfk.2⟩, hlqfk.1⟩)
-  exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (presheaf_of_surjectiveEtaleChart
     (isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_locallyQuasiFinite_inf_lft B S hS)
     hZ.isSheaf (isAlgebraicSpace_yoneda B S hS W).isSheaf
@@ -352,3 +354,4 @@ theorem isRepresentable_of_isRepresentable_pullback_of_surjectiveEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

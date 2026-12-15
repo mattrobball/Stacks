@@ -36,24 +36,24 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] (p : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (p : X ⟶ Spec (.of k))
 
 /-- The `k`-algebra structure of the function field given by the structure morphism. -/
 abbrev functionFieldAlgebra : Algebra k X.functionField :=
-  (fieldToStalk p (genericPoint X)).hom.toAlgebra
+  (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom.toAlgebra
 
 /-- The constants of `R(X)` are the images of the constants of the local ring at any point. -/
 theorem algebraMap_functionFieldAlgebra (x : X) (c : k) :
     @algebraMap k X.functionField _ _ (functionFieldAlgebra p) c =
-      algebraMap (X.presheaf.stalk x) X.functionField ((fieldToStalk p x).hom c) := by
+      algebraMap (X.presheaf.stalk x) X.functionField ((AlgebraicGeometry.fieldToStalk p x).hom c) := by
   rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra]
-  change (fieldToStalk p (genericPoint X)).hom c =
-    ((fieldToStalk p x) ≫ X.presheaf.stalkSpecializes _).hom c
+  change (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c =
+    ((AlgebraicGeometry.fieldToStalk p x) ≫ X.presheaf.stalkSpecializes _).hom c
   have h : X.presheaf.germ ⊤ x trivial ≫
       X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) =
       X.presheaf.germ ⊤ (genericPoint X) trivial :=
     X.presheaf.germ_stalkSpecializes _ _
-  rw [fieldToStalk, fieldToStalk, Category.assoc, Category.assoc, h]
+  rw [AlgebraicGeometry.fieldToStalk, AlgebraicGeometry.fieldToStalk, Category.assoc, Category.assoc, h]
 
 variable [IsLocallyNoetherian X] {x : X} (hx : coheight x = 1)
   [IsDiscreteValuationRing (X.presheaf.stalk x)]
@@ -64,7 +64,7 @@ functions of the same order at `x` differ by a unit `u`. A constant `c` has the 
 `u`, so `f - c g = (u - c) g` has larger order. -/
 theorem isResidueRational_schemeVal
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk x) ((fieldToStalk p x).hom c)) :
+      IsLocalRing.residue (X.presheaf.stalk x) ((AlgebraicGeometry.fieldToStalk p x).hom c)) :
     letI := functionFieldAlgebra p
     IsResidueRational (k := k) (schemeVal x) := by
   let := functionFieldAlgebra p
@@ -72,10 +72,10 @@ theorem isResidueRational_schemeVal
   rw [schemeVal_apply x hf, schemeVal_apply x hg] at hfg
   obtain ⟨u, hu⟩ := exists_unit_mul_eq_of_ord_eq hx hf hg (WithTop.coe_injective hfg)
   obtain ⟨c, hc⟩ := hsurj (IsLocalRing.residue _ (u : X.presheaf.stalk x))
-  have hc' : IsLocalRing.residue (X.presheaf.stalk x) ((fieldToStalk p x).hom c) =
+  have hc' : IsLocalRing.residue (X.presheaf.stalk x) ((AlgebraicGeometry.fieldToStalk p x).hom c) =
       IsLocalRing.residue _ (u : X.presheaf.stalk x) := hc
   refine ⟨c, ?_⟩
-  set d : X.presheaf.stalk x := (u : X.presheaf.stalk x) - (fieldToStalk p x).hom c with hd
+  set d : X.presheaf.stalk x := (u : X.presheaf.stalk x) - (AlgebraicGeometry.fieldToStalk p x).hom c with hd
   have hdm : d ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
     rw [← IsLocalRing.residue_eq_zero_iff, hd, map_sub, hc', sub_self]
   have heq : f - algebraMap k X.functionField c * g =

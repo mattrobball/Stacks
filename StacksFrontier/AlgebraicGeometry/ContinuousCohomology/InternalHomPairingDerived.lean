@@ -405,7 +405,7 @@ def derivedPairingTargetHomologyNatIso (m : ℤ) :
       ((DerivedCategory.homologyFunctor
         (ModuleCat.{max v w} (CompletedGroupAlgebra S Q)) 0).shiftIso (-d) m (m - d) (by omega)) ≪≫
     Functor.isoWhiskerLeft (derivedContragredient.{0, v, max v w} R Q)
-      ((pairingRestrict.{v, w} R φ).mapDerivedCategoryHomologyFunctorIso (m - d)) ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (pairingRestrict.{v, w} R φ) (m - d))) ≪≫
     Functor.isoWhiskerRight (derivedContragredientHomologyIso.{0, v, max v w} R Q (m - d) (d - m)
       (by omega)) (pairingRestrict.{v, w} R φ)
 

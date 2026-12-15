@@ -658,7 +658,7 @@ the classifying morphism of a quadruple, as a map on the set `F_d(T)` of strict 
 classes of Section 01NS. -/
 def Quadruple.classifyingHomOfClass [IsAffine S] (hk : 0 < k)
     (hqc : ∀ n : ℤ, ((situationAlgebra B).piece n).IsQuasicoherent) :
-    Quotient (Quadruple.setoid f (situationAlgebra B) (k : ℤ)) →
+    _root_.Quotient (Quadruple.setoid f (situationAlgebra B) (k : ℤ)) →
       (T ⟶ (AlgebraicGeometry.Proj.degreeOpen (B.grading (⊤ : S.Opens)) k).toScheme) :=
   Quotient.lift (Quadruple.classifyingHom hk hqc) fun P Q hPQ =>
     Quadruple.classifyingHom_eq_of_strictlyEquivalent hk P Q hPQ _ _

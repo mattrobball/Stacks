@@ -28,7 +28,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 section SystemGeneral
 
@@ -151,7 +151,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -177,7 +177,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -187,7 +187,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 
 /-- Abelian sheaves on the raised site admit sheafification. -/
 theorem hasSheafify_raisedAffineEtale :
@@ -202,7 +202,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -212,7 +212,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 
 /-- Abelian sheaves on the raised site are locally `(u + 1)`-small. -/
@@ -229,7 +229,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -239,7 +239,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 
@@ -257,7 +257,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -267,7 +267,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -285,7 +285,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -295,7 +295,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -320,7 +320,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -330,7 +330,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -350,7 +350,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -360,7 +360,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -395,7 +395,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -405,7 +405,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -427,7 +427,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -437,7 +437,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -461,7 +461,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -471,7 +471,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -505,7 +505,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -515,7 +515,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -538,7 +538,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -548,7 +548,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -572,7 +572,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -582,7 +582,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -608,7 +608,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -618,7 +618,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -646,7 +646,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -656,7 +656,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -682,7 +682,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -692,7 +692,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -720,7 +720,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -730,7 +730,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -761,7 +761,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -771,7 +771,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -792,7 +792,7 @@ def rightDerivedSectionsRaisedFinalIso (p : ℕ) :
     (((sheafSections (raisedAffineEtaleTopology B S hS) AddCommGrpCat.{u + 1}).obj
         (op (raisedFinal B S hS))).rightDerived p) ≅
       raisedAffineEtaleCohomologyFunctor B S hS p :=
-  (Functor.rightDerivedIsoOfNatIso (sheafΓIsoSectionsRaisedFinal B S hS) p).symm ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (sheafΓIsoSectionsRaisedFinal B S hS) p).symm ≪≫
     Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{u + 1, u + 1, u + 1}
       (raisedAffineEtaleTopology B S hS) p
 
@@ -805,7 +805,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion
@@ -815,7 +815,7 @@ attribute [local instance] locallySmall_smallAffineEtale locallySmall_smallEtale
 attribute [local instance] enoughInjectives_smallAffineEtale enoughInjectives_smallEtale
 attribute [local instance] hasExt_smallAffineEtale hasExt_smallEtale
 attribute [local instance] restrictToAffineEtale_isEquivalence
-attribute [local instance] AsSmall.isDenseSubsite_up
+attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 attribute [local instance] hasSheafify_raisedAffineEtale
 attribute [local instance] locallySmall_raisedAffineEtale
 attribute [local instance] enoughInjectives_raisedAffineEtale
@@ -861,7 +861,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (T : Scheme.{u}) (X : Over T) (Z : Iᵒᵖ ⥤ Over T)
@@ -877,7 +877,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
@@ -906,7 +906,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
@@ -936,7 +936,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
@@ -969,7 +969,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
@@ -1003,7 +1003,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
@@ -1044,7 +1044,7 @@ end
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
 universe u
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 section
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem

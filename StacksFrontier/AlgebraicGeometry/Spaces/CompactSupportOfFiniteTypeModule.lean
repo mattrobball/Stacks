@@ -41,17 +41,19 @@ scheme theoretic support of `ℱ` is quasi-compact"* — in the form
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The support of a quasi-coherent module of finite type with quasi-compact scheme theoretic
@@ -60,7 +62,7 @@ support is compact.**
 The support is the image on points of the closed immersion of the scheme theoretic support, which
 is continuous, and the source is compact by hypothesis. -/
 theorem isCompact_supportOfSheaf_of_compactSpace (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (hcpt : CompactSpace (points B S hS (schemeTheoreticSupport B S hS X F).toFunctor)) :
     IsCompact (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) := by
   rw [supportOfSheaf_eq_range_pointsMap_schemeTheoreticSupport B S hS X F hF hFft]
@@ -69,3 +71,4 @@ theorem isCompact_supportOfSheaf_of_compactSpace (F : Modules.{u, u} B S hS X.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

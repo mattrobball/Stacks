@@ -164,13 +164,13 @@ local instance flat_cplx (D : UniversalModelData f F) (n : ℤ) : Module.Flat A 
 
 /-- A coherent module is quasi-coherent; seated as an instance so that the Čech comparisons
 below elaborate without a local `have`. -/
-local instance isQuasicoherent_of_isCoherent' (F : X.Modules) [F.IsCoherent] :
+local instance isQuasicoherent_of_isCoherent' (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsQuasicoherent :=
   isQuasicoherent_of_isCoherent F
 
 section BaseChange
 
-variable (D : UniversalModelData f F) [IsProper f] [F.IsCoherent]
+variable (D : UniversalModelData f F) [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
   {A' : Type u} [CommRing A'] (φ : A →+* A') {X' : Scheme.{u}}
   {f' : X' ⟶ Spec (.of A')} {g : X' ⟶ X}
   (hsq : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
@@ -258,7 +258,7 @@ identifies it as the base change of the single isomorphism along `φ`.
 The complex and the isomorphism are [Stacks, Tag 07VK] (1); the cover is supplied by
 `exists_finiteAffineCover_of_isProper`, so the datum needs no cover as input. -/
 theorem nonempty_universalModelData (f : X ⟶ Spec (.of A)) (F : X.Modules)
-    [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+    [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     Nonempty (UniversalModelData f F) := by
   classical
@@ -283,7 +283,7 @@ theorem nonempty_universalModelData (f : X ⟶ Spec (.of A)) (F : X.Modules)
 namespace UniversalModelData
 
 variable {f : X ⟶ Spec (.of A)} {F : X.Modules} (D : UniversalModelData f F)
-  [IsProper f] [F.IsCoherent]
+  [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
 
 attribute [local instance] UniversalModelData.isStrictlyLE UniversalModelData.isStrictlyGE
 

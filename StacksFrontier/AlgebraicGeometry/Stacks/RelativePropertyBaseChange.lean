@@ -59,11 +59,13 @@ need only the inhabitation.
 * [Stacks Project, Tag 045C](https://stacks.math.columbia.edu/tag/045C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -74,56 +76,56 @@ fppf site of that scheme, to the base change of `f` along `z ⋙ g`.
 This identifies `U ×_𝒵 (𝒵 ×_𝒴 𝒳)` with `U ×_𝒴 𝒳`, after replacing the given apex by the canonical
 2-fibre product using terminality. -/
 theorem nonempty_baseChangeEquivalenceOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f)
-    (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (U : BigFppfOver B S hS)
     (z : BigFppfOver B U.left.obj U.left.property ⥤ 𝒵.val.obj)
     (hz : z ⋙ 𝒵.val.p = Over.map U.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z R.fst.hom.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (z ⋙ g.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z R.fst.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (z ⋙ g.hom.toFunctor)
         f.hom.toFunctor)) := by
-  let Q : Bicategory.TwoCommSq g f :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
-  let a : Bicategory.TwoCommSq.PreHom R Q := Quotient.out (hQ.from R)
-  let b : Bicategory.TwoCommSq.PreHom Q R := Quotient.out (hR.from Q)
+  let Q : CategoryTheory.Bicategory.TwoCommSq g f :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom R Q := Quotient.out (hQ.from R)
+  let b : CategoryTheory.Bicategory.TwoCommSq.PreHom Q R := Quotient.out (hR.from Q)
   obtain ⟨e₁, h11, -⟩ :=
     Quotient.exact (hR.hom_ext (Quotient.mk _ (a.comp b)) (𝟙 R))
   obtain ⟨e₂, h21, -⟩ :=
     Quotient.exact (hQ.hom_ext (Quotient.mk _ (b.comp a)) (𝟙 Q))
-  have hcomp₁ : ∀ x, ((CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app x ≫
-      (CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app (a.hom.hom.toFunctor.obj x)) ≫
+  have hcomp₁ : ∀ x, ((CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app x ≫
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app (a.hom.hom.toFunctor.obj x)) ≫
       R.fst.hom.toFunctor.map
-        ((CatFiberedInGroupoids.underlyingIso e₁).hom.app x) = 𝟙 _ := fun x =>
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁).hom.app x) = 𝟙 _ := fun x =>
     cancel_inner_id (a.isoFst.hom.hom.toNatTrans.app x)
       (b.isoFst.hom.hom.toNatTrans.app (a.hom.hom.toFunctor.obj x))
       (R.fst.hom.toFunctor.map (e₁.hom.hom.toNatTrans.app x))
       (congrArg (fun t => t.hom.toNatTrans.app x) h11)
-  have hcomp₂ : ∀ x, ((CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app x ≫
-      (CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app (b.hom.hom.toFunctor.obj x)) ≫
+  have hcomp₂ : ∀ x, ((CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app x ≫
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app (b.hom.hom.toFunctor.obj x)) ≫
       Q.fst.hom.toFunctor.map
-        ((CatFiberedInGroupoids.underlyingIso e₂).hom.app x) = 𝟙 _ := fun x =>
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂).hom.app x) = 𝟙 _ := fun x =>
     cancel_inner_id (b.isoFst.hom.hom.toNatTrans.app x)
       (a.isoFst.hom.hom.toNatTrans.app (b.hom.hom.toFunctor.obj x))
       (Q.fst.hom.toFunctor.map (e₂.hom.hom.toNatTrans.app x))
       (congrArg (fun t => t.hom.toNatTrans.app x) h21)
   have E1 : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z R.fst.hom.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor) :=
-    TwoFibreProductOver.mapSndEquivalenceOver (Over.map U.hom) R.pt.val.p Q.pt.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) R.pt.val.p 𝒵.val.p z R.fst.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor) :=
+    CategoryTheory.TwoFibreProductOver.mapSndEquivalenceOver (Over.map U.hom) R.pt.val.p Q.pt.val.p
       𝒵.val.p z R.fst.hom.toFunctor Q.fst.hom.toFunctor a.hom.hom.toFunctor a.hom.hom.w
-      (CatFiberedInGroupoids.underlyingIso a.isoFst) (fun x => a.isoFst.hom.hom.isHomLift' x)
-      b.hom.hom.toFunctor b.hom.hom.w (CatFiberedInGroupoids.underlyingIso b.isoFst)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst) (fun x => a.isoFst.hom.hom.isHomLift' x)
+      b.hom.hom.toFunctor b.hom.hom.w (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst)
       (fun x => b.isoFst.hom.hom.isHomLift' x)
-      (CatFiberedInGroupoids.underlyingIso e₁) (CatFiberedInGroupoids.underlyingIso e₂)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁) (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂)
       (fun x => e₁.hom.hom.isHomLift' x) (fun x => e₂.hom.hom.isHomLift' x) hcomp₁ hcomp₂
-  exact ⟨E1.trans <| TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p
+  exact ⟨E1.trans <| CategoryTheory.TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p
     𝒴.val.p 𝒵.val.p z f.hom.toFunctor g.hom.toFunctor hz g.hom.w⟩
 
 /-- **Stacks 045C.** Let `P` be a property of morphisms of algebraic spaces over `S` which is
@@ -133,15 +135,15 @@ fppf site of `S`, the projection to `𝒵` has the relative property `P` of Stac
 `f` does. -/
 @[stacks 045C]
 theorem hasRelativeProperty_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f)
-    (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hPf : HasRelativeProperty B S hS P f hf) :
     HasRelativeProperty B S hS P R.fst
@@ -155,3 +157,4 @@ theorem hasRelativeProperty_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

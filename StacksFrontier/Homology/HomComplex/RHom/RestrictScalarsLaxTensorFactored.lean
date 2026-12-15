@@ -50,8 +50,8 @@ chain-level mate square is available at the keystone's own chain map and not onl
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -100,13 +100,13 @@ public theorem exists_uncurry_unit_value
     ∃ t : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj K ⟶
         CochainComplex.HomComplexR A
           ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) J,
-      w = ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ≫
+      w = ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ∧
         DerivedInternalHom.Model.uncurry
             (w ≫ Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) =
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
             (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
               ((CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv ≫
                 DerivedInternalHom.Model.uncurry t) ≫ q := by

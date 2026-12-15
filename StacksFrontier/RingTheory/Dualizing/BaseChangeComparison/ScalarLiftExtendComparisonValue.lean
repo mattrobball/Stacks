@@ -55,7 +55,7 @@ the explicit isomorphism: the identification is supplied here, not propagated.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedTensor
+open CategoryTheory _root_.Stacks.CochainComplex.DerivedTensor
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -77,8 +77,8 @@ exist.
 Both sides are maps out of the scalar lift of `L`, so this is a degreewise element identity, and on
 an element `m` both sides are `1 ⊗ m`. -/
 public theorem scalarLiftExtendUnitChain_eq (L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-            (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+            (liftRingHom.{uR, uA, uM} f)) (ComplexShape.up ℤ))).unit.app
           (((scalarLiftFunctor.{uR, max uA uM} R).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj L) ≫
         ((ModuleCat.restrictScalars.{max uR uA uM}
@@ -104,17 +104,17 @@ public theorem eq_extendScalarsLiftChainIso (L : CochainComplex (ModuleCat.{max 
             (ComplexShape.up ℤ)).obj L) ⟶
         ((scalarLiftFunctor.{uA, max uR uM} A).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L))
-    (hc : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-              (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    (hc : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+              (liftRingHom.{uR, uA, uM} f)) (ComplexShape.up ℤ))).unit.app
             (((scalarLiftFunctor.{uR, max uA uM} R).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj L) ≫
           ((ModuleCat.restrictScalars.{max uR uA uM}
               (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex (ComplexShape.up ℤ)).map c₀ =
         scalarLiftExtendUnitChain.{uR, uA, uM} f L) :
     c₀ = (extendScalarsLiftChainIso.{uR, uA, uM} f L).hom := by
-  refine (((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-      (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _).injective ?_
+  refine (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+      (liftRingHom.{uR, uA, uM} f))
+    (ComplexShape.up ℤ))).homEquiv _ _).injective ?_
   refine (Adjunction.homEquiv_unit _ _ _ _).trans (hc.trans ?_)
   exact (scalarLiftExtendUnitChain_eq.{uR, uA, uM} f L).symm.trans
     (Adjunction.homEquiv_unit _ _ _ _).symm
@@ -127,9 +127,9 @@ extension--restriction adjunction along the lifted ring map; that transpose is
 `CochainComplex.DerivedTensor.extendScalarsLiftChainIso`. -/
 public theorem scalarLiftExtendComparison_eq_extendScalarsLiftChainIso
     (L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ) :
-    (((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-          (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv _ _).symm (scalarLiftExtendUnitChain.{uR, uA, uM} f L) =
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+          (liftRingHom.{uR, uA, uM} f))
+        (ComplexShape.up ℤ))).homEquiv _ _).symm (scalarLiftExtendUnitChain.{uR, uA, uM} f L) =
       (extendScalarsLiftChainIso.{uR, uA, uM} f L).hom :=
   eq_extendScalarsLiftChainIso.{uR, uA, uM} f L _
     ((Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _))
@@ -148,8 +148,8 @@ public theorem exists_isIso_scalarLiftExtendComparison
         ((scalarLiftFunctor.{uA, max uR uM} A).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L),
       IsIso c₀ ∧
-        ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-                (liftRingHom.{uR, uA, uM} f)).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+                (liftRingHom.{uR, uA, uM} f)) (ComplexShape.up ℤ))).unit.app
               (((scalarLiftFunctor.{uR, max uA uM} R).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj L) ≫
             ((ModuleCat.restrictScalars.{max uR uA uM}

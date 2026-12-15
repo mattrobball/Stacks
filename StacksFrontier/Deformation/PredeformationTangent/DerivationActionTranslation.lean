@@ -33,10 +33,11 @@ then exhibit the twisted class as the sum.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe uT
 
@@ -62,7 +63,7 @@ theorem cast_transitive {α β γ : Sort uT} (h : α = β) (h' : β = γ) (x : �
 end
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁
 
@@ -295,3 +296,4 @@ theorem action_eq_add_gamma
 end
 
 end Deformation
+end Stacks

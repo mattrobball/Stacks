@@ -77,7 +77,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 section Pullback
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -87,10 +87,10 @@ variable (X : RingedSite.{u, v, w})
 identity functor.** The direct image along it is the identity functor, by
 `Stacks.Sheaves.RingedToposModules.pushforwardModulesIdIso`, so both the pullback and the identity
 functor are left adjoint to the identity functor, and this is uniqueness of left adjoints. -/
-def pullbackModulesIdIso :
-    (RingedToposHom.id X).toModulesHom.pullbackModules ≅
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso :
+    (Stacks.AlgebraicGeometry.RingedToposHom.id X).toModulesHom.pullbackModules ≅
       𝟭 (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  pullbackModulesIsoId (RingedToposHom.id X) (Iso.refl _) (forgetRing_map_id_fSharp X)
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIsoId (Stacks.AlgebraicGeometry.RingedToposHom.id X) (Iso.refl _) (Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_id_fSharp X)
 
 end Pullback
 
@@ -98,7 +98,7 @@ section Ideal
 
 open Stacks.SheafOfModules.ImageSubsheaf
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
@@ -109,25 +109,25 @@ variable (X : RingedSite.{u, u, u})
 from `AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso` at the unit object. Both are
 invertible, so they differ by an automorphism, and
 `Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_comp_unitIso` does not see it. -/
-def idUnitDiscrepancy :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy :
     SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  ((pullbackModulesIdIso X).app
+  ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).symm ≪≫
-    @asIso _ _ _ _ _ (isIso_pullbackUnitStructureMap (RingedToposHom.id X))
+    @asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.RingedToposHom.isIso_pullbackUnitStructureMap (Stacks.AlgebraicGeometry.RingedToposHom.id X))
 
 /-- **The comparison `id^*𝒪 ⟶ 𝒪` of the identity morphism is
 `AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso` at the unit object**, up to the
 automorphism `AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy` of `𝒪`. This is the definition
 of that automorphism, rearranged. -/
-theorem pullbackUnitStructureMap_id :
-    pullbackUnitStructureMap (RingedToposHom.id X) =
-      (pullbackModulesIdIso X).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_id :
+    Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap (Stacks.AlgebraicGeometry.RingedToposHom.id X) =
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ≫
-        (idUnitDiscrepancy X).hom :=
-  (((pullbackModulesIdIso X).app
+        (Stacks.AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy X).hom :=
+  (((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).hom_inv_id_assoc
-    (pullbackUnitStructureMap (RingedToposHom.id X))).symm
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap (Stacks.AlgebraicGeometry.RingedToposHom.id X))).symm
 
 /-- **The canonical map `id^*ℐ ⟶ 𝒪` of the identity morphism is the inclusion `ℐ ↪ 𝒪`**, up to
 `AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso` on the source and an automorphism of `𝒪`
@@ -135,17 +135,17 @@ on the target.
 
 The comparison of pullbacks is used through its naturality at the inclusion `ℐ ↪ 𝒪`; what remains
 is `AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_id`. -/
-theorem inverseImageIdealMap_id :
-    inverseImageIdealMap.{u} (RingedToposHom.id X) I =
-      (pullbackModulesIdIso X).hom.app I.toSheafOfModules ≫ I.ι ≫ (idUnitDiscrepancy X).hom := by
-  change ((RingedToposHom.id X).toModulesHom.pullbackModules).map I.ι ≫
-      pullbackUnitStructureMap (RingedToposHom.id X) =
-    (pullbackModulesIdIso X).hom.app I.toSheafOfModules ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_id :
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap.{u} (Stacks.AlgebraicGeometry.RingedToposHom.id X) I =
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).hom.app I.toSheafOfModules ≫ I.ι ≫ (Stacks.AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy X).hom := by
+  change ((Stacks.AlgebraicGeometry.RingedToposHom.id X).toModulesHom.pullbackModules).map I.ι ≫
+      Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap (Stacks.AlgebraicGeometry.RingedToposHom.id X) =
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).hom.app I.toSheafOfModules ≫
       ((𝟭 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I.ι ≫
-        (idUnitDiscrepancy X).hom)
-  rw [pullbackUnitStructureMap_id X]
+        (Stacks.AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy X).hom)
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_id X]
   simp only [← Category.assoc]
-  rw [(pullbackModulesIdIso X).hom.naturality I.ι]
+  rw [(Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).hom.naturality I.ι]
 
 /-- **`id^{-1}ℐ · 𝒪 = ℐ`**: the construction of Section 52.7 is the identity at the identity
 morphism of a ringed topos, with no hypothesis on `ℐ`.
@@ -156,12 +156,12 @@ postcomposed with an automorphism of `𝒪`, by
 `Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_iso_hom_comp` and
 `.imageSubmodule_comp_unitIso`; and the image subsheaf of the inclusion of a submodule is that
 submodule, by `Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_ι`. -/
-theorem inverseImageIdealSheaf_id :
-    inverseImageIdealSheaf.{u} (RingedToposHom.id X) I = I := by
-  refine Eq.trans (congrArg (fun m ↦ imageSubmodule m) (inverseImageIdealMap_id X I)) ?_
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf_id :
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} (Stacks.AlgebraicGeometry.RingedToposHom.id X) I = I := by
+  refine Eq.trans (congrArg (fun m ↦ imageSubmodule m) (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_id X I)) ?_
   refine Eq.trans (imageSubmodule_iso_hom_comp
-    ((pullbackModulesIdIso X).app I.toSheafOfModules) _) ?_
-  exact (imageSubmodule_comp_unitIso I.ι (idUnitDiscrepancy X)).trans (imageSubmodule_ι I)
+    ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIdIso X).app I.toSheafOfModules) _) ?_
+  exact (imageSubmodule_comp_unitIso I.ι (Stacks.AlgebraicGeometry.RingedToposHom.idUnitDiscrepancy X)).trans (imageSubmodule_ι I)
 
 end Ideal
 

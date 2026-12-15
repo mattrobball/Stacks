@@ -38,47 +38,49 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0DIK](https://stacks.math.columbia.edu/tag/0DIK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (F : ℕᵒᵖ ⥤ CommRingCat.{u})
 
 /-- The inverse system `n ↦ Γ(Spec Aₙ, 𝒪)` of the rings of global functions of the affine
 bases, with the maps induced on global functions by the transitions `Spec Aₙ ⟶ Spec Aₙ₊₁`. -/
 abbrev baseSectionsSystem : ℕᵒᵖ ⥤ CommRingCat.{u} :=
-  F ⋙ Scheme.Spec.rightOp ⋙ Scheme.Γ
+  F ⋙ AlgebraicGeometry.Scheme.Spec.rightOp ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The cone `Γ(Spec A, 𝒪) ⟶ Γ(Spec Aₙ, 𝒪)` over `baseSectionsSystem F`, with the maps induced
 on global functions by the projections `Spec Aₙ ⟶ Spec A`. -/
 abbrev baseSectionsCone : Cone (baseSectionsSystem F) :=
-  (Scheme.Spec.rightOp ⋙ Scheme.Γ).mapCone (limit.cone F)
+  (AlgebraicGeometry.Scheme.Spec.rightOp ⋙ AlgebraicGeometry.Scheme.Γ).mapCone (limit.cone F)
 
 /-- The cone `baseSectionsCone F` is a limit cone: `Γ(Spec A, 𝒪) = lim Γ(Spec Aₙ, 𝒪)`. -/
 def isLimitBaseSectionsCone : IsLimit (baseSectionsCone F) :=
-  haveI : PreservesLimit F (Scheme.Spec.rightOp ⋙ Scheme.Γ) :=
-    preservesLimit_of_natIso F Scheme.SpecΓIdentity.symm
-  isLimitOfPreserves (Scheme.Spec.rightOp ⋙ Scheme.Γ) (limit.isLimit F)
+  haveI : PreservesLimit F (AlgebraicGeometry.Scheme.Spec.rightOp ⋙ AlgebraicGeometry.Scheme.Γ) :=
+    preservesLimit_of_natIso F AlgebraicGeometry.Scheme.SpecΓIdentity.symm
+  isLimitOfPreserves (AlgebraicGeometry.Scheme.Spec.rightOp ⋙ AlgebraicGeometry.Scheme.Γ) (limit.isLimit F)
 
 /-- A map of `baseSectionsSystem F` is the map of `F` conjugated by the isomorphisms
 `Γ(Spec R, 𝒪) ≅ R`. -/
 lemma baseSectionsSystem_map_hom {m n : ℕᵒᵖ} (f : m ⟶ n) :
     (baseSectionsSystem F).map f =
-      (Scheme.ΓSpecIso (F.obj m)).hom ≫ F.map f ≫ (Scheme.ΓSpecIso (F.obj n)).inv := by
-  rw [← Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom ≫ F.map f ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj n)).inv := by
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
   rfl
 
 /-- A map of `baseSectionsSystem F`, as a function, is the map of `F` conjugated by the
 isomorphisms `Γ(Spec R, 𝒪) ≅ R`. -/
 lemma coe_baseSectionsSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n) :
     ⇑((baseSectionsSystem F).map f).hom =
-      ⇑(Scheme.ΓSpecIso (F.obj n)).inv.hom ∘ ⇑(F.map f).hom ∘
-        ⇑(Scheme.ΓSpecIso (F.obj m)).hom := by
+      ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (F.obj n)).inv.hom ∘ ⇑(F.map f).hom ∘
+        ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom := by
   have h := congrArg (fun g : (baseSectionsSystem F).obj m ⟶ (baseSectionsSystem F).obj n =>
     ⇑g.hom) (baseSectionsSystem_map_hom F f)
   exact h
@@ -88,26 +90,26 @@ theorem surjective_baseSectionsSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n)
     (hf : Function.Surjective (F.map f).hom) :
     Function.Surjective ((baseSectionsSystem F).map f).hom := by
   rw [coe_baseSectionsSystem_map]
-  exact ((ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (F.obj n)).inv).2.comp hf).comp
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (F.obj m)).hom).2
+  exact ((ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj n)).inv).2.comp hf).comp
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom).2
 
 /-- The transition maps of `baseSectionsSystem F` have locally nilpotent kernels when those of
 `F` do. -/
 theorem isLocallyNilpotent_ker_baseSectionsSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n)
-    (hf : (RingHom.ker (F.map f).hom).IsLocallyNilpotent) :
-    (RingHom.ker ((baseSectionsSystem F).map f).hom).IsLocallyNilpotent := by
+    (hf : (Ideal.IsLocallyNilpotent (RingHom.ker (F.map f).hom))) :
+    (Ideal.IsLocallyNilpotent (RingHom.ker ((baseSectionsSystem F).map f).hom)) := by
   intro x hx
-  have hx₁ : (Scheme.ΓSpecIso (F.obj n)).inv.hom
-      ((F.map f).hom ((Scheme.ΓSpecIso (F.obj m)).hom.hom x)) = 0 := by
+  have hx₁ : (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj n)).inv.hom
+      ((F.map f).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom.hom x)) = 0 := by
     have h := congrFun (coe_baseSectionsSystem_map F f) x
     rw [RingHom.mem_ker] at hx
     exact h.symm.trans hx
-  have hx₂ : (F.map f).hom ((Scheme.ΓSpecIso (F.obj m)).hom.hom x) = 0 :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (F.obj n)).inv).1
+  have hx₂ : (F.map f).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom.hom x) = 0 :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj n)).inv).1
       (hx₁.trans (map_zero _).symm)
-  have hn := (hf _ (RingHom.mem_ker.2 hx₂)).map (Scheme.ΓSpecIso (F.obj m)).inv.hom
-  have e : (Scheme.ΓSpecIso (F.obj m)).inv.hom ((Scheme.ΓSpecIso (F.obj m)).hom.hom x) = x :=
-    Iso.hom_inv_id_apply (Scheme.ΓSpecIso (F.obj m)) x
+  have hn := (hf _ (RingHom.mem_ker.2 hx₂)).map (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).inv.hom
+  have e : (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)).hom.hom x) = x :=
+    Iso.hom_inv_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso (F.obj m)) x
   rw [e] at hn
   exact hn
 
@@ -125,7 +127,7 @@ lemma baseSectionsSystem_obj (n : ℕ) :
 induced on global functions by the transition `baseObjectTransition` of the affine bases. -/
 lemma baseSectionsSystem_map_succ (n : ℕ) :
     (baseSectionsSystem F).map (homOfLE (Nat.le_succ n)).op =
-      Scheme.Hom.appTop ((BigFppfOver.toScheme B (limitBase F) hS).map
+      AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B (limitBase F) hS).map
         (baseObjectTransition F B hS hSn n)) :=
   rfl
 
@@ -140,10 +142,11 @@ lemma baseSectionsCone_pt :
 projection `baseObjectProjection` of the affine base at level `n` to the inverse-limit base. -/
 lemma baseSectionsCone_π_app (n : ℕ) :
     (baseSectionsCone F).π.app (op n) =
-      Scheme.Hom.appTop ((BigFppfOver.toScheme B (limitBase F) hS).map
+      AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B (limitBase F) hS).map
         (baseObjectProjection F B hS hSn n)) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

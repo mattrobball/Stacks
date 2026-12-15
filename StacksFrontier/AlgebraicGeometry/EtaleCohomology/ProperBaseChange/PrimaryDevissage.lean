@@ -46,7 +46,7 @@ Being killed by an integer is the global condition `n • 𝟙 F = 0`, not the l
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -177,16 +177,16 @@ section Geometric
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- Let `f : X ⟶ Y` be a morphism of schemes. If restriction along `f` is bijective on étale
 cohomology, in every degree, for every abelian étale sheaf on `Y` killed by a prime, then it is
 bijective in every degree for every abelian étale sheaf killed by a positive integer. -/
 theorem etaleCohomologyRestrictionMap_bijective_of_nsmul_id_eq_zero
-    (h : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (h : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ p : ℕ, p.Prime →
         ∀ G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}, p • 𝟙 G = 0 →
           ∀ q, Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} f G q))

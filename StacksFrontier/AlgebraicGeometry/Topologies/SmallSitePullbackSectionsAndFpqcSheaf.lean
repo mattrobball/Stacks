@@ -34,13 +34,15 @@ of functors in the sheaf, chosen compatibly with restriction along morphisms of 
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 09XN.** Let `S` be a scheme, let `τ` be the Zariski or the étale topology and let
 `π_S : (Sch/S)_τ ⟶ S_τ` be the projection from the big `τ`-topos over `S` to the small
@@ -79,7 +81,7 @@ public noncomputable def smallSiteInverseImage_sections_and_isSheaf_fpqc :
                   (e Y).hom.app F) ∧
             ∀ F : Sheaf (SmallZariski.topology B S.obj S.property) (Type (u + 1)),
               Presheaf.IsSheaf
-                ((Scheme.fpqcPrecoverage.comap
+                ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
                   (BigZariskiOver.toScheme B S.obj S.property)).toGrothendieck)
                 ((smallZariskiProjection B S).inverseImage.obj F).obj }) ×'
     ∀ (B : BigEtaleSite.{u}) (S : B.Scheme),
@@ -101,7 +103,7 @@ public noncomputable def smallSiteInverseImage_sections_and_isSheaf_fpqc :
                 (e Y).hom.app F) ∧
           ∀ F : Sheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1)),
             Presheaf.IsSheaf
-              ((Scheme.fpqcPrecoverage.comap
+              ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
                 (BigEtaleOver.toScheme B S.obj S.property)).toGrothendieck)
               ((bigEtaleToSmallEtaleMorphism B S.obj S.property).inverseImage.obj F).obj } :=
   ⟨fun B S =>
@@ -116,3 +118,4 @@ public noncomputable def smallSiteInverseImage_sections_and_isSheaf_fpqc :
 end AlgebraicGeometry
 
 end
+end Stacks

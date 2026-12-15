@@ -290,7 +290,7 @@ theorem exists_isColimitPresentation [Small.{u + 1} I]
       (ι : ∀ i : Iᵒᵖ, (etaleAbelianInverseImage.{u, u + 1} (conePi c i)).obj (F.obj i) ⟶ 𝒢),
       IsColimitPresentation F 𝒢 ι := by
   let : HasColimitsOfShape I (Sheaf (smallEtaleTopology c.pt) AddCommGrpCat.{u + 1}) :=
-    hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} c.pt I
+    AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} c.pt I
   let : HasColimitsOfShape I
       (Karoubi (Sheaf (smallEtaleTopology c.pt) AddCommGrpCat.{u + 1})) :=
     Adjunction.hasColimitsOfShape_of_equivalence (toKaroubiEquivalence _).inverse
@@ -378,7 +378,7 @@ theorem mono_of_pointwise_mono [IsDirected I (· ≤ ·)] [Nonempty I] [UnivLE.{
   let := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse c.pt
   let : HasFilteredColimitsOfSize.{v, v}
       (Sheaf (smallEtaleTopology c.pt) AddCommGrpCat.{u + 1}) :=
-    ⟨fun J _ _ => hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} c.pt J⟩
+    ⟨fun J _ _ => AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} c.pt J⟩
   let : AB5OfSize.{v, v} (Sheaf (smallEtaleTopology c.pt) AddCommGrpCat.{u + 1}) :=
     AB5OfSize_of_univLE.{v, v, u + 1, u + 1} _
   let : HasFilteredColimitsOfSize.{v, v}

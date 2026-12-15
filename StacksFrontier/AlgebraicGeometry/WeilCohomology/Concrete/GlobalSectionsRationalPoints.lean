@@ -53,7 +53,7 @@ variable {k : Type u} [Field k]
 section OverExtension
 
 variable {L : Type u} [Field L] [Algebra k L] [FiniteDimensional k L] [Algebra.IsSeparable k L]
-  {Y : Scheme.{u}} (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] (hq : IsProjectiveMorphism q)
+  {Y : Scheme.{u}} (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] (hq : AlgebraicGeometry.IsProjectiveMorphism q)
 
 /-- **An `L`-rational point `y` of `Y`**, a section of `q : Y ⟶ Spec L`, as a morphism
 `Spec L ⟶ Y` of smooth projective `k`-schemes. -/
@@ -88,7 +88,7 @@ variable {L : Type u} [Field L] [Algebra k L] [FiniteDimensional k L] [Algebra.I
 
 /-- The pullback along a rational point followed by the pullback along `q` is the identity. -/
 private theorem pullHom_section_comp_pullHom_toSpec {Y : Scheme.{u}}
-    (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] (hq : IsProjectiveMorphism q)
+    (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] (hq : AlgebraicGeometry.IsProjectiveMorphism q)
     (z : (fieldChowSituation L).S ⟶ Y) (hz : z ≫ q = 𝟙 _) :
     (H0.pullHom W (ofOverFieldSection (k := k) q hq z hz)).comp
       (H0.pullHom W (ofOverFieldToSpec (k := k) q hq)) = AlgHom.id F _ :=
@@ -96,7 +96,7 @@ private theorem pullHom_section_comp_pullHom_toSpec {Y : Scheme.{u}}
 
 /-- The total space of a geometrically irreducible scheme over `Spec L` is irreducible. -/
 private theorem irreducibleSpace_of_geometricallyIrreducible {Y : Scheme.{u}}
-    (q : Y ⟶ (fieldChowSituation L).S) [GeometricallyIrreducible q] : IrreducibleSpace Y :=
+    (q : Y ⟶ (fieldChowSituation L).S) [AlgebraicGeometry.GeometricallyIrreducible q] : IrreducibleSpace Y :=
   haveI : Subsingleton (Spec (.of L)) := inferInstanceAs (Subsingleton (PrimeSpectrum L))
   GeometricallyIrreducible.irreducibleSpace_of_subsingleton q
 
@@ -104,7 +104,7 @@ private theorem irreducibleSpace_of_geometricallyIrreducible {Y : Scheme.{u}}
 smooth projective scheme `Y` over a finite separable extension `L/k`. -/
 theorem pullHom_ofOverFieldSection_eq [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)
     (hC : W.CycleClassAxiom hA.perfectPairing) {Y : Scheme.{u}} (q : Y ⟶ (fieldChowSituation L).S)
-    [Smooth q] [GeometricallyIrreducible q] (hq : IsProjectiveMorphism q)
+    [Smooth q] [AlgebraicGeometry.GeometricallyIrreducible q] (hq : AlgebraicGeometry.IsProjectiveMorphism q)
     (y y' : (fieldChowSituation L).S ⟶ Y) (hy : y ≫ q = 𝟙 _) (hy' : y' ≫ q = 𝟙 _) :
     H0.pullHom W (ofOverFieldSection (k := k) q hq y hy) =
       H0.pullHom W (ofOverFieldSection (k := k) q hq y' hy') := by
@@ -151,8 +151,8 @@ then `H^0(Spec L) → H^0(Y)` is an isomorphism**, for `Y` geometrically irreduc
 projective over `L`. -/
 theorem bijective_pullHom_toSpec_of_injective [CharZero F] (hA : W.PoincareDuality)
     (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing) {Y : Scheme.{u}}
-    (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] [GeometricallyIrreducible q]
-    (hq : IsProjectiveMorphism q) {ι : Type*} (y : ι → ((fieldChowSituation L).S ⟶ Y))
+    (q : Y ⟶ (fieldChowSituation L).S) [Smooth q] [AlgebraicGeometry.GeometricallyIrreducible q]
+    (hq : AlgebraicGeometry.IsProjectiveMorphism q) {ι : Type*} (y : ι → ((fieldChowSituation L).S ⟶ Y))
     (hy : ∀ i, y i ≫ q = 𝟙 _)
     (hinj : Function.Injective fun a : W.H0 (ofOverField (k := k) q hq) ↦
       fun i ↦ H0.pullHom W (ofOverFieldSection (k := k) q hq (y i) (hy i)) a) :

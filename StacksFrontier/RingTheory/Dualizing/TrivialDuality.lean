@@ -64,8 +64,9 @@ universe parameters for the source ring, the target ring and the module size.
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -103,18 +104,18 @@ noncomputable def homotopyAdjunction
     (adj : F ⊣ G) {ι : Type*} (c : ComplexShape ι) :
     F.mapHomotopyCategory c ⊣ G.mapHomotopyCategory c where
   unit := Quotient.natTransLift _
-    (whiskerRight (adj.mapHomologicalComplex c).unit (HomotopyCategory.quotient C c))
+    (whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).unit (HomotopyCategory.quotient C c))
   counit := Quotient.natTransLift _
-    (whiskerRight (adj.mapHomologicalComplex c).counit (HomotopyCategory.quotient D c))
+    (whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).counit (HomotopyCategory.quotient D c))
   left_triangle_components := by
     rintro ⟨X⟩
     exact ((HomotopyCategory.quotient D c).map_comp _ _).symm.trans
-      ((congrArg _ ((adj.mapHomologicalComplex c).left_triangle_components X)).trans
+      ((congrArg _ (((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).left_triangle_components X)).trans
         ((HomotopyCategory.quotient D c).map_id _))
   right_triangle_components := by
     rintro ⟨Y⟩
     exact ((HomotopyCategory.quotient C c).map_comp _ _).symm.trans
-      ((congrArg _ ((adj.mapHomologicalComplex c).right_triangle_components Y)).trans
+      ((congrArg _ (((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).right_triangle_components Y)).trans
         ((HomotopyCategory.quotient C c).map_id _))
 
 /-- For a functor `F` inverting a morphism property `W`, the cone over the category of
@@ -146,7 +147,7 @@ lemma coneOfInvertedMorphisms_isLeftDerivedValueAt
     {C : Type w} {D : Type x} [Category.{y} C] [Category.{z} D]
     (F : CategoryTheory.Functor C D)
     (W : MorphismProperty C) [W.ContainsIdentities] (hF : W.IsInvertedBy F) (X : C) :
-    F.IsLeftDerivedValueAt W X (coneOfInvertedMorphisms F W hF X) := by
+    (CategoryTheory.Functor.IsLeftDerivedValueAt F W X (coneOfInvertedMorphisms F W hF X)) := by
   let s₀ : W.Over ⊤ X := MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X)
   let v : ∀ s : W.Over ⊤ X, s ⟶ s₀ := fun s =>
     MorphismProperty.Over.homMk (A := s) (B := s₀) s.hom (by
@@ -162,10 +163,10 @@ lemma coneOfInvertedMorphisms_isLeftDerivedValueAt
     calc
       F.map (𝟙 s.left) = 𝟙 (F.obj s.left) := by simp
       _ =
-          F.map ((v s).left ≫ s₀.hom) ≫ inv (F.map s.hom) := by
+          F.map ((v s).left ≫ s₀.hom) ≫ CategoryTheory.inv (F.map s.hom) := by
             rw [MorphismProperty.Over.w (v s)]
             simp
-      _ = F.map (v s).left ≫ F.map s₀.hom ≫ inv (F.map s.hom) := by
+      _ = F.map (v s).left ≫ F.map s₀.hom ≫ CategoryTheory.inv (F.map s.hom) := by
             simp only [Functor.map_comp, Category.assoc]
 
 /-- If the category of `W`-morphisms out of `X` has a terminal object `t₀`, then the cocone on the
@@ -175,9 +176,9 @@ lemma coconeOfTerminalUnder_isRightDerivedValueAt
     {C : Type w} {D : Type x} [Category.{y} C] [Category.{z} D]
     (F : CategoryTheory.Functor C D) (W : MorphismProperty C)
     [W.ContainsIdentities] (X : C) (t₀ : W.Under ⊤ X) (ht : Limits.IsTerminal t₀) :
-    F.IsRightDerivedValueAt W X
+    (CategoryTheory.Functor.IsRightDerivedValueAt F W X
       (Limits.coconeOfDiagramTerminal ht
-        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) := by
+        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))) := by
   refine ⟨t₀, 𝟙 _, (Category.id_comp _).trans (by simp), fun s => ?_⟩
   refine ⟨t₀, ht.from s, ht.from t₀, ?_⟩
   change F.map (ht.from s).right =
@@ -209,7 +210,7 @@ theorem coextendScalars_hasPointwiseRightDerivedFunctor
       DerivedCategory.Qh).HasPointwiseRightDerivedFunctor
         (HomotopyCategory.quasiIso (ModuleCat.{max v u u'} A) (.up ℤ)) := by
   have : EnoughInjectives (ModuleCat.{max v u u'} A) := ModuleCat.enoughInjectives.{max v u', u} A
-  exact (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max v u u', max (u + 1) (v + 1) (u' + 1), max (u + 1) (v + 1) (u' + 1),
         max (u + 1) (v + 1) (u' + 1), max (u + 1) (v + 1) (u' + 1),
         max (u + 1) (v + 1) (u' + 1)}
@@ -249,7 +250,7 @@ theorem restrictScalarsDerived_adj_derivedHom
   let LG := G₀.mapDerivedCategory
   let α := G₀.mapDerivedCategoryFactorsh.hom
   have : EnoughInjectives AMod := ModuleCat.enoughInjectives.{max v u', u} A
-  let hPoint := hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  let hPoint := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       max v u u', max (u + 1) (v + 1) (u' + 1), max (u + 1) (v + 1) (u' + 1),
       max (u + 1) (v + 1) (u' + 1), max (u + 1) (v + 1) (u' + 1), max (u + 1) (v + 1) (u' + 1)}
     (F ⋙ Q') (fun K ↦ by
@@ -269,7 +270,7 @@ theorem restrictScalarsDerived_adj_derivedHom
   have hRF : ∀ K : HomotopyCategory AMod (ComplexShape.up ℤ),
       ∃ (c : Limits.Cocone (MorphismProperty.Under.forget W ⊤ K ⋙
         Under.forget K ⋙ F ⋙ Q')),
-        ∃ (_ : (F ⋙ Q').IsRightDerivedValueAt W K c),
+        ∃ (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (F ⋙ Q') W K c)),
           ∃ (e : c.pt ≅ RF.obj (Q.obj K)),
             ∀ s : W.Under ⊤ K,
               c.ι.app s ≫ e.hom ≫ RF.map (Q.map s.hom) = β.app s.right := by
@@ -304,7 +305,7 @@ theorem restrictScalarsDerived_adj_derivedHom
   have hLG : ∀ M : HomotopyCategory BMod (ComplexShape.up ℤ),
       ∃ (d : Limits.Cone (MorphismProperty.Over.forget W' ⊤ M ⋙
         Over.forget M ⋙ G ⋙ Q)),
-        ∃ (_ : (G ⋙ Q).IsLeftDerivedValueAt W' M d),
+        ∃ (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (G ⋙ Q) W' M d)),
           ∃ (e : LG.obj (Q'.obj M) ≅ d.pt),
             ∀ t : W'.Over ⊤ M,
               LG.map (Q'.map t.hom) ≫ e.hom ≫ d.π.app t = α.app t.left := by
@@ -315,7 +316,7 @@ theorem restrictScalarsDerived_adj_derivedHom
     have : IsIso ((G ⋙ Q).map t.hom) := hInv t.hom t.prop
     have hn : LG.map (Q'.map t.hom) ≫ α.app M = α.app t.left ≫ (G ⋙ Q).map t.hom :=
       α.naturality t.hom
-    change LG.map (Q'.map t.hom) ≫ α.app M ≫ inv ((G ⋙ Q).map t.hom) = _
+    change LG.map (Q'.map t.hom) ≫ α.app M ≫ CategoryTheory.inv ((G ⋙ Q).map t.hom) = _
     rw [reassoc_of% hn, ← Functor.comp_map, IsIso.hom_inv_id, Category.comp_id]
   change Nonempty (LG ⊣ RF)
   obtain ⟨adjDerived, _, _⟩ :=
@@ -370,3 +371,4 @@ theorem derivedHomCompIso (f : A →+* B) (g : B →+* C) :
 end Composition
 
 end Dualizing
+end Stacks

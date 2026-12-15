@@ -89,57 +89,57 @@ other modules are made here with `add_to_stacks`, so that those modules are not 
 
 add_to_stacks 0617 "Lemma 0618 of the section: two morphisms of first order thickenings over B \
   with a = b and the same map of conormal modules differ by an 𝒪_B-derivation D"
-  AlgebraicGeometry.Space.exists_derivation_of_conormalMap_eq
+  Stacks.AlgebraicGeometry.Space.exists_derivation_of_conormalMap_eq
 
 add_to_stacks 0617 "Equation 0619 of the section: the bijection θ ↔ D = d_{Y/B} ∘ θ between \
   maps a^*Ω_{Y/B} ⟶ C and 𝒪_B-derivations 𝒪_Y ⟶ a_*C"
-  AlgebraicGeometry.Space.derivationDirectImageEquiv
+  Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv
 
 add_to_stacks 0617 "Equation 0619 of the section: the derivation attached to θ is d_{Y/B} \
   followed by the transpose of θ"
-  AlgebraicGeometry.Space.derivationDirectImageEquiv_apply
+  Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_apply
 
 add_to_stacks 0617 "Lemma 04D0 of the section: θ moves (a, a') to a unique morphism of pairs \
   (a, b') with the same map of conormal modules and D = d_{Y/B} ∘ θ"
-  AlgebraicGeometry.Space.existsUnique_hom_conormalMap_eq_derivation_eq
+  Stacks.AlgebraicGeometry.Space.existsUnique_hom_conormalMap_eq_derivation_eq
 
 add_to_stacks 0617 "Remark 0CK6 of the section: the action θ · a', whose comorphism differs from \
   that of a' by the derivation related to θ by Equation 0619"
-  AlgebraicGeometry.Space.derivationMove_spec
+  Stacks.AlgebraicGeometry.Space.derivationMove_spec
 
 add_to_stacks 0617 "Equation 061B of the section: the rule U' ↦ {a' : U' → Y' such that (1), \
   (2), (3) hold} on (X')_{spaces, étale}, with restriction a' ↦ a'|_{V'}"
-  AlgebraicGeometry.Space.conormalLiftSubfunctor
+  Stacks.AlgebraicGeometry.Space.conormalLiftSubfunctor
 
 add_to_stacks 0617 "Lemma 061A of the section: the rule of Equation 061B is a sheaf of sets on \
   (X')_{spaces, étale}"
-  AlgebraicGeometry.Space.isSheaf_conormalLiftSubfunctor
+  Stacks.AlgebraicGeometry.Space.isSheaf_conormalLiftSubfunctor
 
 add_to_stacks 0617 "Lemma 061C of the section: the sheaf SheafHom_{O_X}(a^*Ω_{Y/B}, C_{X/X'}), \
   read on (X')_{spaces, étale} through 05ZL, which acts"
-  AlgebraicGeometry.Space.isSheaf_conormalLiftActingPresheaf
+  Stacks.AlgebraicGeometry.Space.isSheaf_conormalLiftActingPresheaf
 
 add_to_stacks 0617 "Lemma 061C of the section: the action on the sections of the sheaf 061B"
-  AlgebraicGeometry.Space.conormalLiftSheafAddAction
+  Stacks.AlgebraicGeometry.Space.conormalLiftSheafAddAction
 
 add_to_stacks 0617 "Lemma 061C of the section: the action commutes with restriction"
-  AlgebraicGeometry.Space.conormalLiftAction_map
+  Stacks.AlgebraicGeometry.Space.conormalLiftAction_map
 
 add_to_stacks 0617 "Lemma 061C of the section: the action is simply transitive over every U' over \
   which the sheaf 061B has a section"
-  AlgebraicGeometry.Space.conormalLiftSheafAddAction_bijective
+  Stacks.AlgebraicGeometry.Space.conormalLiftSheafAddAction_bijective
 
 add_to_stacks 0617 "Remark 061D of the section: for Y = Y' the map A is zero, the sheaf of 061A is \
   U' ↦ {a' : U' → Y over B with a'|_U = a|_U}, and SheafHom_{O_X}(a^*Ω_{Y/B}, C_{X/X'}) acts on it"
-  AlgebraicGeometry.Space.liftSubfunctor_remark_of_eq_top
+  Stacks.AlgebraicGeometry.Space.liftSubfunctor_remark_of_eq_top
 
 add_to_stacks 0617 "Remark 0CK7 of the section: for a base thickening Z ⊂ Z' and Y = Z ×_{Z'} Y' \
   the map A is determined by a, the sheaf of 061A is U' ↦ {a' : U' → Y' over Z' with \
   a'|_U = a|_U}, and SheafHom_{O_X}(a^*Ω_{Y/Z}, C_{X/X'}) acts on it"
-  AlgebraicGeometry.Space.liftSubfunctor_remark_of_cartesian
+  Stacks.AlgebraicGeometry.Space.liftSubfunctor_remark_of_cartesian
 
 add_to_stacks 0617 "Lemma 0CK8 of the section: for X₂ → X₁ and B₂ → B₁ étale the action is \
   compatible with étale localization, (θ₂ · a₂') ≫ f' = h' ≫ (θ₁ · a₁')"
-  AlgebraicGeometry.Space.derivationMove_comp_of_etale
+  Stacks.AlgebraicGeometry.Space.derivationMove_comp_of_etale
 
 end

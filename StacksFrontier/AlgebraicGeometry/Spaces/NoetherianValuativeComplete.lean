@@ -54,15 +54,17 @@ the chosen big site.
 * [Stacks Project, Tag 0ARK](https://stacks.math.columbia.edu/tag/0ARK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A class `P` of discrete valuation rings is cofinal for the big site `B` if every discrete
 valuation ring `A` whose spectrum lies in `B` has an extension `A ⊂ A'` of discrete valuation rings
@@ -70,10 +72,10 @@ with `A'` in the class, the spectrum of `A'` again lying in `B`. -/
 def IsCofinalDiscreteValuationRingClass (B : BigFppfSite.{u})
     (P : ∀ (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A], Prop) : Prop :=
   ∀ (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A],
-    B.Contains (Spec (.of A)) →
+    B.Contains (AlgebraicGeometry.Spec (.of A)) →
     ∃ (A' : Type u) (_ : CommRing A') (_ : IsDomain A') (_ : IsDiscreteValuationRing A')
       (_ : Algebra A A'), IsDiscreteValuationRing.IsExtension A A' ∧
-        B.Contains (Spec (.of A')) ∧ P A'
+        B.Contains (AlgebraicGeometry.Spec (.of A')) ∧ P A'
 
 /-- An extension of discrete valuation rings `q.R ⊂ C`, with the spectrum of `C` in the big site,
 gives a dominating extension of the valuative square `q`, with valuation ring `C` and a fraction
@@ -83,7 +85,7 @@ private theorem ValuativeSquare.exists_dominatingExtension_of_isExtension
     [IsDiscreteValuationRing q.R]
     (P : ∀ (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A], Prop)
     (C : Type u) [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra q.R C]
-    [IsDiscreteValuationRing.IsExtension q.R C] (hC : B.Contains (Spec (.of C))) (hPC : P C)
+    [IsDiscreteValuationRing.IsExtension q.R C] (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (hPC : P C)
     (L : Type u) [Field L] [Algebra C L] [IsFractionRing C L] :
     ∃ e : q.DominatingExtension, ∃ _ : IsDiscreteValuationRing e.square.R, P e.square.R := by
   let g : q.R →+* L := (algebraMap C L).comp (algebraMap q.R C)
@@ -109,9 +111,9 @@ theorem ValuativeSquare.exists_dominatingExtension_of_isCofinal
 /-- A ring `C` of cardinality at most `max ℵ₀ #A ^ ℵ₀` has its spectrum in the big site `B` as soon
 as the spectrum of `A` is. -/
 private theorem contains_spec_of_card_le {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) (C : Type u) [CommRing C]
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (C : Type u) [CommRing C]
     (h : Cardinal.mk C ≤ max Cardinal.aleph0 (Cardinal.mk A) ^ Cardinal.aleph0) :
-    B.Contains (Spec (.of C)) :=
+    B.Contains (AlgebraicGeometry.Spec (.of C)) :=
   Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hA (by
     rwa [Scheme.size_Spec])
 
@@ -179,7 +181,7 @@ theorem isSeparated_iff_discreteValuativeUniqueness_of_isCofinal
     (cofinal : IsCofinalDiscreteValuationRingClass B P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsLocallyOfFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsSeparated B S hS f ↔
       ∀ q : ValuativeSquare f, ∀ _ : IsDiscreteValuationRing q.R, P q.R → Subsingleton q.Lift := by
@@ -204,7 +206,7 @@ theorem isProper_iff_discreteValuativeCriterion_of_isCofinal
     (cofinal : IsCofinalDiscreteValuationRingClass B P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsProper B S hS f ↔ ∀ q : ValuativeSquare f, ∀ _ : IsDiscreteValuationRing q.R, P q.R →
       ∃ e : q.DominatingExtension, ∃ _ : IsDiscreteValuationRing e.square.R, P e.square.R ∧
@@ -235,7 +237,7 @@ separated; and conversely. -/
 theorem isSeparated_iff_completeDiscreteValuativeUniqueness
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsLocallyOfFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsSeparated B S hS f ↔ ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       IsAdicComplete (IsLocalRing.maximalIdeal q.R) q.R → Subsingleton q.Lift :=
@@ -252,7 +254,7 @@ conversely. -/
 theorem isProper_iff_completeDiscreteValuativeCriterion
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsProper B S hS f ↔ ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       IsAdicComplete (IsLocalRing.maximalIdeal q.R) q.R →
@@ -273,7 +275,7 @@ closed residue field"]
 theorem isSeparated_iff_completeAlgClosedDiscreteValuativeUniqueness
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsLocallyOfFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsSeparated B S hS f ↔ ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       IsAdicComplete (IsLocalRing.maximalIdeal q.R) q.R →
@@ -293,7 +295,7 @@ closed residue field"]
 theorem isProper_iff_completeAlgClosedDiscreteValuativeCriterion
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algX : IsAlgebraicSpace B S hS X)
     (algY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (noethY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (noethY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (finf : IsFiniteType B S hS f) (qsepf : IsQuasiSeparated B S hS f) :
     IsProper B S hS f ↔ ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       IsAdicComplete (IsLocalRing.maximalIdeal q.R) q.R →
@@ -314,3 +316,4 @@ theorem isProper_iff_completeAlgClosedDiscreteValuativeCriterion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

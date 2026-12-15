@@ -41,6 +41,7 @@ and for an inverse image it is the comap of the structure upstairs.
 * [Stacks Project, Tag 0CYQ](https://stacks.math.columbia.edu/tag/0CYQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -48,54 +49,55 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Images under a morphism to a separated scheme -/
 
 /-- The closed subscheme on a closed subset proper over the base is proper over a separated
 base `g` after composing with `f`. -/
-private lemma isProper_subschemeι_comp_comp {X Y S : Scheme.{u}}
+private lemma isProper_subschemeι_comp_comp {X Y S : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (g : Y ⟶ S) (f : X ⟶ Y) (hfg : f ≫ g = p)
-    [LocallyOfFiniteType p] [LocallyOfFiniteType g] [IsSeparated g]
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsSeparated g]
     (Z : Closeds X) (hZ : IsProperOver p Z) :
-    IsProper (((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) ≫ g) := by
+    AlgebraicGeometry.IsProper (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) ≫ g) := by
   simpa only [Category.assoc, hfg] using hZ
 
 /-- The range of the reduced closed subscheme on `Z` composed with `f` is the image of `Z`. -/
-private lemma range_vanishingIdeal_subschemeι_comp {X Y : Scheme.{u}} (f : X ⟶ Y) (Z : Closeds X) :
-    Set.range ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).base =
+private lemma range_vanishingIdeal_subschemeι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (Z : Closeds X) :
+    Set.range ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).base =
       f.base '' (Z : Set X) := by
-  change Set.range (f.base ∘ (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.base) = _
-  rw [Set.range_comp, Scheme.IdealSheafData.range_subschemeι,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  change Set.range (f.base ∘ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.base) = _
+  rw [Set.range_comp, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 /-- The image of a closed subset proper over the base is closed in a separated
 scheme locally of finite type over that base. -/
 @[stacks 0CYQ "image_separated", sga "4 XVII 6.1.1" "Clause (i)"]
-lemma isClosed_image_of_isProperOver {X Y S : Scheme.{u}}
+lemma isClosed_image_of_isProperOver {X Y S : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (g : Y ⟶ S) (f : X ⟶ Y) (hfg : f ≫ g = p)
-    [LocallyOfFiniteType p] [LocallyOfFiniteType g] [IsSeparated g]
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsSeparated g]
     (Z : Closeds X) (hZ : IsProperOver p Z) :
     IsClosed (f.base '' (Z : Set X)) := by
   have := isProper_subschemeι_comp_comp p g f hfg Z hZ
-  have := IsProper.of_comp ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) g
+  have := AlgebraicGeometry.IsProper.of_comp ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) g
   rw [← range_vanishingIdeal_subschemeι_comp]
-  exact ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).isClosedMap.isClosed_range
+  exact ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).isClosedMap.isClosed_range
 
 /-- The image of a closed subset proper over the base is itself proper over the
 base, when the target is separated and locally of finite type. -/
 @[stacks 0CYQ "image_separated", ega "II 5.4.10" "more general"]
-lemma isProperOver_image {X Y S : Scheme.{u}}
+lemma isProperOver_image {X Y S : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (g : Y ⟶ S) (f : X ⟶ Y) (hfg : f ≫ g = p)
-    [LocallyOfFiniteType p] [LocallyOfFiniteType g] [IsSeparated g]
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsSeparated g]
     (Z : Closeds X) (hZ : IsProperOver p Z) :
     IsProperOver g
       ⟨f.base '' (Z : Set X), isClosed_image_of_isProperOver p g f hfg Z hZ⟩ := by
   have := isProper_subschemeι_comp_comp p g f hfg Z hZ
-  have := IsProper.of_comp ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) g
+  have := AlgebraicGeometry.IsProper.of_comp ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) g
   refine (isProperOver_iff_exists_isProper g _).2
-    ⟨((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).ker, Closeds.ext ?_,
+    ⟨((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f).ker, Closeds.ext ?_,
       isProper_imageι_comp _ g⟩
-  rw [Scheme.Hom.support_ker, range_vanishingIdeal_subschemeι_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, range_vanishingIdeal_subschemeι_comp]
   exact (isClosed_image_of_isProperOver p g f hfg Z hZ).closure_eq
 
 /-! ### Inverse images under a proper morphism -/
@@ -103,29 +105,29 @@ lemma isProperOver_image {X Y S : Scheme.{u}}
 /-- The inverse image of a closed subset proper over the base along a proper
 morphism is proper over the base. -/
 @[stacks 0CYQ "preimage_proper"]
-theorem isProperOver_preimage {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [IsProper f] [LocallyOfFiniteType g] (Z : Closeds Y)
+theorem isProperOver_preimage {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFiniteType g] (Z : Closeds Y)
     (hZ : IsProperOver g Z) :
     IsProperOver (f ≫ g) (Z.preimage f.continuous) := by
-  let J : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Z
+  let J : Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   let i : J.subscheme ⟶ Y := J.subschemeι
   let K : X.IdealSheafData := J.comap f
   have hKsupport : K.support = Z.preimage f.continuous := by
     apply SetLike.coe_injective
     change ((J.comap f).support : Set X) = (Z.preimage f.continuous : Set X)
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     change f ⁻¹' (J.support : Set Y) = f ⁻¹' (Z : Set Y)
-    simp [J, Scheme.IdealSheafData.coe_support_vanishingIdeal]
-  have hKtoZ : IsProper ((J.comapIso f).hom ≫ pullback.snd f i) := by
-    apply (MorphismProperty.cancel_left_of_respectsIso (P := @IsProper)
+    simp [J, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  have hKtoZ : AlgebraicGeometry.IsProper ((J.comapIso f).hom ≫ pullback.snd f i) := by
+    apply (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper)
       (J.comapIso f).hom (pullback.snd f i)).2
     infer_instance
-  have : IsProper (i ≫ g) := hZ
-  have hKproper : IsProper (K.subschemeι ≫ f ≫ g) := by
+  have : AlgebraicGeometry.IsProper (i ≫ g) := hZ
+  have hKproper : AlgebraicGeometry.IsProper (K.subschemeι ≫ f ≫ g) := by
     have hEq : ((J.comapIso f).hom ≫ pullback.snd f i) ≫ (i ≫ g) =
         K.subschemeι ≫ f ≫ g := by
-      rw [← Category.assoc, Scheme.IdealSheafData.comapIso_hom_snd,
-        Scheme.IdealSheafData.subschemeMap_subschemeι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_snd,
+        AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι]
       rfl
     rw [← hEq]
     infer_instance
@@ -135,3 +137,4 @@ theorem isProperOver_preimage {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

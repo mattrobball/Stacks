@@ -55,6 +55,7 @@ deliberately excludes the fpqc case; it is the exact analogue of
 * [Stacks Project, Tag 022F](https://stacks.math.columbia.edu/tag/022F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,26 +63,27 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family `fᵢ : Uᵢ ⟶ T` is a **standard fpqc covering** if it is finite, its target and all
 its sources are affine, every `fᵢ` is flat, and the images of the `fᵢ` cover `T`. -/
 @[stacks 022F]
-public structure IsStandardFpqcCovering {T : Scheme.{u}} {I : Type v}
-    (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
+public structure IsStandardFpqcCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
   /-- The family has finitely many members. -/
   finite_index : Finite I
   /-- The target of the covering is affine. -/
-  affine_target : IsAffine T
+  affine_target : AlgebraicGeometry.IsAffine T
   /-- Every source scheme in the covering is affine. -/
-  affine_source : ∀ i, IsAffine (U i)
+  affine_source : ∀ i, AlgebraicGeometry.IsAffine (U i)
   /-- Every morphism in the covering is flat. -/
-  flat : ∀ i, Flat (f i)
+  flat : ∀ i, AlgebraicGeometry.Flat (f i)
   /-- The images of the morphisms cover the target. -/
   jointly_surjective : (⋃ i, Set.range (f i)) = Set.univ
 
 namespace IsStandardFpqcCovering
 
-variable {T : Scheme.{u}} {I : Type v} {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T}
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T}
 
 /-- Every point of the target of a standard fpqc covering lies in the image of one of its
 members. -/
@@ -99,14 +101,14 @@ public lemma exists_eq (h : IsStandardFpqcCovering U f) (x : T) :
 /-- A standard fpqc covering is a jointly surjective family, so the criterion for membership in
 a precoverage of schemes applies to it. -/
 public lemma cover_mem₀ (h : IsStandardFpqcCovering U f) :
-    Presieve.ofArrows U f ∈ Scheme.precoverage (@Flat.{u}) T :=
-  (Scheme.ofArrows_mem_precoverage_iff (@Flat.{u})).mpr ⟨h.exists_mem_range, h.flat⟩
+    Presieve.ofArrows U f ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Flat.{u})).mpr ⟨h.exists_mem_range, h.flat⟩
 
 /-- The `AlgebraicGeometry.Scheme.Cover` for flatness underlying a standard fpqc covering.  It is
 an `abbrev` so that its index type, sources and members reduce to those of the covering during
 typeclass resolution. -/
 public abbrev cover (h : IsStandardFpqcCovering U f) :
-    T.Cover.{v} (Scheme.precoverage (@Flat.{u})) :=
+    T.Cover.{v} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u})) :=
   ⟨⟨I, U, f⟩, h.cover_mem₀⟩
 
 /-- **Stacks 022F.** A standard fpqc covering is an fpqc covering: a finite jointly surjective
@@ -114,28 +116,28 @@ family of flat morphisms from affine schemes to an affine scheme is quasi-compac
 to the fpqc precoverage. -/
 @[sga "3 IV 6.3.2" "special case"]
 public theorem presieve₀_mem_fpqcPrecoverage (h : IsStandardFpqcCovering U f) :
-    Presieve.ofArrows U f ∈ Scheme.fpqcPrecoverage T := by
-  have hT : IsAffine T := h.affine_target
-  have hU : ∀ i, IsAffine (U i) := h.affine_source
+    Presieve.ofArrows U f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
+  have hT : AlgebraicGeometry.IsAffine T := h.affine_target
+  have hU : ∀ i, AlgebraicGeometry.IsAffine (U i) := h.affine_source
   have hI : Finite I := h.finite_index
-  have hflat (i : I) : Flat (f i) := h.flat i
-  have hjs : Scheme.JointlySurjective (Scheme.precoverage (@Flat.{u})) :=
-    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@Flat.{u})
+  have hflat (i : I) : AlgebraicGeometry.Flat (f i) := h.flat i
+  have hjs : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u})) :=
+    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@AlgebraicGeometry.Flat.{u})
   have hfin : Finite h.cover.I₀ := h.finite_index
   have hqcmap (i : h.cover.I₀) : AlgebraicGeometry.QuasiCompact (h.cover.f i) :=
     inferInstanceAs (AlgebraicGeometry.QuasiCompact (f i))
-  have hqc : QuasiCompactCover h.cover.toPreZeroHypercover := QuasiCompactCover.of_finite
-  change Presieve.ofArrows U f ∈ Scheme.qcPrecoverage T ∧
-    Presieve.ofArrows U f ∈ Scheme.precoverage (@Flat.{u}) T
-  exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc, h.cover_mem₀⟩
+  have hqc : AlgebraicGeometry.QuasiCompactCover h.cover.toPreZeroHypercover := AlgebraicGeometry.QuasiCompactCover.of_finite
+  change Presieve.ofArrows U f ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+    Presieve.ofArrows U f ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T
+  exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc, h.cover_mem₀⟩
 
 /-- An affine cover for flatness with finite index type over an affine base is a standard fpqc
 covering: its sources are spectra of rings, hence affine, its members are flat by `map_prop`, and
 its `covers` field is the joint surjectivity. -/
-public lemma of_finite_affineCover [IsAffine T] (𝒱 : T.AffineCover.{v} (@Flat.{u}))
-    [Finite 𝒱.I₀] : IsStandardFpqcCovering (fun i ↦ Spec (𝒱.X i)) 𝒱.f where
+public lemma of_finite_affineCover [AlgebraicGeometry.IsAffine T] (𝒱 : T.AffineCover.{v} (@AlgebraicGeometry.Flat.{u}))
+    [Finite 𝒱.I₀] : IsStandardFpqcCovering (fun i ↦ AlgebraicGeometry.Spec (𝒱.X i)) 𝒱.f where
   finite_index := ‹Finite 𝒱.I₀›
-  affine_target := ‹IsAffine T›
+  affine_target := ‹AlgebraicGeometry.IsAffine T›
   affine_source _ := inferInstance
   flat := 𝒱.map_prop
   jointly_surjective :=
@@ -146,8 +148,8 @@ members are those of the covering, each source being transported along the ident
 `AlgebraicGeometry.Scheme.isoSpec` of an affine scheme with the spectrum of its ring of global
 sections. -/
 public noncomputable def affineCover (h : IsStandardFpqcCovering U f) :
-    T.AffineCover.{v} (@Flat.{u}) :=
-  have hU : ∀ i, IsAffine (U i) := h.affine_source
+    T.AffineCover.{v} (@AlgebraicGeometry.Flat.{u}) :=
+  have hU : ∀ i, AlgebraicGeometry.IsAffine (U i) := h.affine_source
   { I₀ := I
     X i := Γ(U i, ⊤)
     f i := (U i).isoSpec.inv ≫ f i
@@ -155,9 +157,9 @@ public noncomputable def affineCover (h : IsStandardFpqcCovering U f) :
     covers x := by
       obtain ⟨y, hy⟩ := (h.exists_eq x).choose_spec
       obtain ⟨z, hz⟩ := (U (h.exists_eq x).choose).isoSpec.inv.surjective y
-      exact ⟨z, by rw [Scheme.Hom.comp_apply, hz, hy]⟩
+      exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hy]⟩
     map_prop i := by
-      have : Flat (f i) := h.flat i
+      have : AlgebraicGeometry.Flat (f i) := h.flat i
       infer_instance }
 
 /-- `AlgebraicGeometry.IsStandardFpqcCovering.affineCover` is indexed by the index type of the
@@ -182,7 +184,7 @@ public lemma affineCover_X (h : IsStandardFpqcCovering U f) (i : I) :
 covering, precomposed with the identification of the spectrum of the ring of global sections of
 the source with the source. -/
 @[simp]
-public lemma affineCover_f (h : IsStandardFpqcCovering U f) (i : I) [IsAffine (U i)] :
+public lemma affineCover_f (h : IsStandardFpqcCovering U f) (i : I) [AlgebraicGeometry.IsAffine (U i)] :
     h.affineCover.f i = (U i).isoSpec.inv ≫ f i :=
   rfl
 
@@ -191,3 +193,4 @@ end IsStandardFpqcCovering
 end AlgebraicGeometry
 
 end
+end Stacks

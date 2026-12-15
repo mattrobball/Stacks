@@ -44,15 +44,17 @@ morphism this direct image is `AlgebraicGeometry.Space.smallEtaleAbelianPushforw
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X Y Z : AlgebraicSpaces B S hS}
 
 /-- Left Kan extensions of abelian presheaves along the opposite of spaces-étale base change
@@ -117,7 +119,7 @@ with no hypothesis on either morphism.** For `f : Y ⟶ X` and `g : X ⟶ Z` the
 def smallEtaleAbelianDirectImageCompIso (f : Y ⟶ X) (g : X ⟶ Z) :
     smallEtaleAbelianDirectImage B S hS f ⋙ smallEtaleAbelianDirectImage B S hS g ≅
       smallEtaleAbelianDirectImage B S hS (f ≫ g) :=
-  Equivalence.conjugateCompIso (smallEtaleAbelianSheafComparisonEquiv B S hS Y)
+  CategoryTheory.Equivalence.conjugateCompIso (smallEtaleAbelianSheafComparisonEquiv B S hS Y)
       (smallEtaleAbelianSheafComparisonEquiv B S hS X)
       (smallEtaleAbelianSheafComparisonEquiv B S hS Z) _ _ ≪≫
     Functor.isoWhiskerLeft (smallEtaleAbelianSheafComparisonEquiv B S hS Y).inverse
@@ -219,7 +221,7 @@ def smallEtaleAbelianGeneralInverseImageStalkIso (f : Y ⟶ X)
   let efib : g ⋙ Psrc.fiber ≅ Ptgt.fiber := spacesBaseChangeFiberIso B S hS f y
   haveI : InitiallySmall.{u} (g ⋙ Psrc.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   let Pg := Psrc.comap g hcover
   haveI : HasColimitsOfShape (g ⋙ Psrc.fiber).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape Pg.fiber.Elementsᵒᵖ A)
@@ -230,7 +232,7 @@ def smallEtaleAbelianGeneralInverseImageStalkIso (f : Y ⟶ X)
     Psrc.sheafFiberComapIso g hcover A
   let eBase : Pg.sheafFiber (A := A) ≅ Ptgt.sheafFiber :=
     Functor.isoWhiskerLeft (sheafToPresheaf Ktgt A)
-      (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
+      (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
   let eQ : q.sheafFiber (A := A) ≅ esrc.inverse ⋙ Psrc.sheafFiber :=
     (Functor.leftUnitor _).symm ≪≫
       Functor.isoWhiskerRight esrc.counitIso.symm _ ≪≫ Functor.associator .. ≪≫
@@ -257,3 +259,4 @@ def smallEtaleAbelianGeneralInverseImageStalkIso (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

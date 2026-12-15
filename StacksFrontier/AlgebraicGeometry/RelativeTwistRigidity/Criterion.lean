@@ -144,20 +144,20 @@ public theorem eq_of_mul_mkOne_eq (P : Submonoid R) {c : R} (hc : c ∈ P)
     (h : u * LocalizedModule.mk c (1 : P) = v * LocalizedModule.mk c (1 : P)) : u = v :=
   (isUnit_mkOne P hc).mul_right_cancel h
 
-variable {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
+variable {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
 
 /-- A section whose value at every point is `a / 1` is fixed, provided only that the one global
 section `degreeSection 𝒜 N a` is. -/
 public theorem app_eq_self_of_values_mkOne' {m : ℤ} {N : ℕ} (hm : (N : ℤ) = m) {a : R}
     (ha : a ∈ 𝒜 N)
-    (hfix : (α (N : ℤ)).val.app (op ⊤) (degreeSection 𝒜 N ⟨a, ha⟩) = degreeSection 𝒜 N ⟨a, ha⟩)
-    (W : Opens (ProjectiveSpectrum.top 𝒜)) (s : (twistingSheaf 𝒜 m).val.obj (op W))
+    (hfix : (α (N : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩) = ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩)
+    (W : Opens (ProjectiveSpectrum.top 𝒜)) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op W))
     (hs : ∀ y : W,
       s.val y = LocalizedModule.mk a (1 : y.val.asHomogeneousIdeal.toIdeal.primeCompl)) :
     (α m).val.app (op W) s = s := by
   subst hm
-  have hres : (twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
-      (degreeSection 𝒜 N ⟨a, ha⟩) = s :=
+  have hres : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩) = s :=
     Subtype.ext (funext fun y =>
       (degreeSection_apply 𝒜 N ⟨a, ha⟩ ⟨y.val, trivial⟩).trans (hs y).symm)
   rw [← hres, PresheafOfModules.naturality_apply, hfix]
@@ -165,17 +165,17 @@ public theorem app_eq_self_of_values_mkOne' {m : ℤ} {N : ℕ} (hm : (N : ℤ) 
 /-- **The cancellation step of relative rigidity.** -/
 public theorem app_degreeSection_apply (hmul : IsMultiplicative α) (k : ℕ) (a : 𝒜 k)
     {g : R} (hg : g ∈ 𝒜 0)
-    (hfixg : (α ((0 : ℕ) : ℤ)).val.app (op ⊤) (degreeSection 𝒜 0 ⟨g, hg⟩)
-      = degreeSection 𝒜 0 ⟨g, hg⟩)
+    (hfixg : (α ((0 : ℕ) : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩)
+      = ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩)
     (hag : (a : R) * g ∈ 𝒜 k)
-    (hfixag : (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k ⟨(a : R) * g, hag⟩)
-      = degreeSection 𝒜 k ⟨(a : R) * g, hag⟩)
+    (hfixag : (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨(a : R) * g, hag⟩)
+      = ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨(a : R) * g, hag⟩)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒜)))
     (hx : g ∉ x.val.asHomogeneousIdeal) :
-    ((α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k a)).val x = (degreeSection 𝒜 k a).val x := by
+    ((α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)).val x = (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a).val x := by
   have hs : ∀ y : (⊤ : Opens (ProjectiveSpectrum.top 𝒜)),
-      (absoluteTwistProduct 𝒜 (k : ℤ) ((0 : ℕ) : ℤ) ⊤ (degreeSection 𝒜 k a)
-        (degreeSection 𝒜 0 ⟨g, hg⟩)).val y =
+      (absoluteTwistProduct 𝒜 (k : ℤ) ((0 : ℕ) : ℤ) ⊤ (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩)).val y =
       LocalizedModule.mk ((a : R) * g)
         (1 : y.val.asHomogeneousIdeal.toIdeal.primeCompl) := by
     intro y
@@ -185,14 +185,14 @@ public theorem app_degreeSection_apply (hmul : IsMultiplicative α) (k : ℕ) (a
     exact mkOne_mul_mkOne _ _ _
   have h1 := app_eq_self_of_values_mkOne' (α := α)
     (m := (k : ℤ) + ((0 : ℕ) : ℤ)) (N := k) (by simp) hag hfixag ⊤ _ hs
-  have h2 := hmul (k : ℤ) ((0 : ℕ) : ℤ) ⊤ (degreeSection 𝒜 k a) (degreeSection 𝒜 0 ⟨g, hg⟩)
-  have h4 : ((α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k a)).val x *
-        ((α ((0 : ℕ) : ℤ)).val.app (op ⊤) (degreeSection 𝒜 0 ⟨g, hg⟩)).val x =
-      (degreeSection 𝒜 k a).val x * (degreeSection 𝒜 0 ⟨g, hg⟩).val x :=
+  have h2 := hmul (k : ℤ) ((0 : ℕ) : ℤ) ⊤ (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a) (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩)
+  have h4 : ((α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)).val x *
+        ((α ((0 : ℕ) : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩)).val x =
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a).val x * (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩).val x :=
     (absoluteTwistProduct_apply 𝒜 (k : ℤ) ((0 : ℕ) : ℤ) ⊤ _ _ x).symm.trans
       ((twist_val_congr 𝒜 (h2.symm.trans h1) x).trans
         (absoluteTwistProduct_apply 𝒜 (k : ℤ) ((0 : ℕ) : ℤ) ⊤ _ _ x))
-  have hax : (degreeSection 𝒜 0 ⟨g, hg⟩).val x =
+  have hax : (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩).val x =
       LocalizedModule.mk g (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
     degreeSection_apply 𝒜 0 ⟨g, hg⟩ ⟨x.val, trivial⟩
   refine eq_of_mul_mkOne_eq _ hx ?_
@@ -202,7 +202,7 @@ public theorem app_degreeSection_apply (hmul : IsMultiplicative α) (k : ℕ) (a
 /-- Fixing the homogeneous global sections is a pointwise condition. -/
 public theorem fixesDegreeSections_of_apply
     (hpt : ∀ (k : ℕ) (a : 𝒜 k) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒜))),
-      ((α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k a)).val x = (degreeSection 𝒜 k a).val x) :
+      ((α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)).val x = (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a).val x) :
     FixesDegreeSections α :=
   fun k c => Subtype.ext (funext fun x => hpt k c x)
 
@@ -216,10 +216,10 @@ nonvanishing degree-zero factor, chosen anew at each point. -/
 public theorem fixesDegreeSections_of_forall_point (hmul : IsMultiplicative α)
     (hgen : ∀ (k : ℕ) (a : 𝒜 k) (x : ProjectiveSpectrum 𝒜),
       ∃ (g : R) (hg : g ∈ 𝒜 0) (hag : (a : R) * g ∈ 𝒜 k), g ∉ x.asHomogeneousIdeal ∧
-        (α ((0 : ℕ) : ℤ)).val.app (op ⊤) (degreeSection 𝒜 0 ⟨g, hg⟩) =
-          degreeSection 𝒜 0 ⟨g, hg⟩ ∧
-        (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k ⟨(a : R) * g, hag⟩) =
-          degreeSection 𝒜 k ⟨(a : R) * g, hag⟩) :
+        (α ((0 : ℕ) : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩) =
+          ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨g, hg⟩ ∧
+        (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨(a : R) * g, hag⟩) =
+          ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨(a : R) * g, hag⟩) :
     FixesDegreeSections α := by
   refine fixesDegreeSections_of_apply fun k a x => ?_
   obtain ⟨g, hg, hag, hnv, hfixg, hfixag⟩ := hgen k a x.val
@@ -233,10 +233,10 @@ variable {R' : Type u'} {σ' : Type w'} [CommRing R'] [SetLike σ' R'] [AddSubgr
 /-- **The relative fixing hypothesis.** The family fixes the global section of `𝒪(k)` on
 `Proj 𝒜` attached to the image under `ψ` of every homogeneous element of degree `k` of `ℬ`. -/
 public def FixesResDegreeSections (ψ : ℬ →+*ᵍ 𝒜)
-    (α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n) : Prop :=
+    (α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) : Prop :=
   ∀ (k : ℕ) (c : ℬ k),
-    (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k ⟨ψ c, ψ.map_mem c.property⟩) =
-      degreeSection 𝒜 k ⟨ψ c, ψ.map_mem c.property⟩
+    (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨ψ c, ψ.map_mem c.property⟩) =
+      ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨ψ c, ψ.map_mem c.property⟩
 
 /-- **Pointwise degreewise generation.** Every homogeneous element of `𝒜` becomes an image of
 `ψ` after multiplication by a degree-zero image of `ψ` which, at a prescribed point of
@@ -251,7 +251,7 @@ omit [AddSubgroupClass σ' R'] [GradedRing ℬ] in
 /-- The relative fixing hypothesis, read at an element presented as an image of `ψ`. -/
 public theorem fixes_of_eq_res {ψ : ℬ →+*ᵍ 𝒜} (hfix : FixesResDegreeSections ψ α) (k : ℕ)
     (c : ℬ k) (w : 𝒜 k) (hwc : (w : R) = ψ (c : R')) :
-    (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k w) = degreeSection 𝒜 k w := by
+    (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k w) = ProjectiveSpectrum.Proj.degreeSection 𝒜 k w := by
   obtain rfl : w = ⟨ψ c, ψ.map_mem c.property⟩ := Subtype.ext hwc
   exact hfix k c
 
@@ -273,7 +273,7 @@ homomorphism `ψ : ℬ →+*ᵍ 𝒜` is the identity in every integer degree, p
 generates `𝒜` pointwise in the sense of
 `Stacks.AlgebraicGeometry.RelativeTwistRigidity.Generates`. -/
 public theorem eq_id {ψ : ℬ →+*ᵍ 𝒜} (hmul : IsMultiplicative α) (hgen : Generates ψ)
-    (hfix : FixesResDegreeSections ψ α) (n : ℤ) : α n = 𝟙 (twistingSheaf 𝒜 n) :=
+    (hfix : FixesResDegreeSections ψ α) (n : ℤ) : α n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   _root_.Stacks.AlgebraicGeometry.TwistRigidity.eq_id hmul
     (fixesDegreeSections hmul hgen hfix) n
 

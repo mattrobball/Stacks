@@ -33,19 +33,21 @@ into a natural transformation to the underlying-scheme functor.
   uniquely to the normalizations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A scheme over a base scheme `S` every one of whose quasi-compact opens has finitely many
 irreducible components. -/
-structure NormalizableOver (S : Scheme.{u}) where
+structure NormalizableOver (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The underlying scheme. -/
-  scheme : Scheme.{u}
+  scheme : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the base. -/
   toBase : scheme ⟶ S
   /-- Every quasi-compact open has finitely many irreducible components. -/
@@ -54,7 +56,7 @@ structure NormalizableOver (S : Scheme.{u}) where
 
 namespace NormalizableOver
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism over the base which carries generic points of irreducible components to
 generic points of irreducible components. -/
@@ -68,7 +70,7 @@ structure Hom (U V : NormalizableOver S) where
 
 /-- The category of schemes over `S` with finitely many irreducible components locally, whose
 morphisms are the morphisms over `S` carrying generic points to generic points. -/
-instance instCategory (S : Scheme.{u}) : Category (NormalizableOver S) where
+instance instCategory (S : AlgebraicGeometry.Scheme.{u}) : Category (NormalizableOver S) where
   Hom := Hom
   id U :=
     { hom := 𝟙 U.scheme
@@ -83,23 +85,23 @@ instance instCategory (S : Scheme.{u}) : Category (NormalizableOver S) where
   assoc f g h := by cases f; cases g; cases h; simp
 
 /-- The functor forgetting the structure morphism and the finiteness condition. -/
-def forget (S : Scheme.{u}) : NormalizableOver S ⥤ Scheme.{u} where
+def forget (S : AlgebraicGeometry.Scheme.{u}) : NormalizableOver S ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := U.scheme
   map f := f.hom
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The normalization of an object. -/
-abbrev normalizationScheme (U : NormalizableOver S) : Scheme.{u} :=
-  U.scheme.normalizationScheme U.finite_irreducibleComponents
+abbrev normalizationScheme (U : NormalizableOver S) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.normalizationScheme U.scheme U.finite_irreducibleComponents)
 
 /-- The normalization morphism of an object. -/
 abbrev normalization (U : NormalizableOver S) : U.normalizationScheme ⟶ U.scheme :=
-  U.scheme.normalization U.finite_irreducibleComponents
+  (AlgebraicGeometry.Scheme.normalization U.scheme U.finite_irreducibleComponents)
 
 /-- The normalization of an object is normal. -/
 theorem isNormal_normalizationScheme (U : NormalizableOver S) : IsNormal U.normalizationScheme :=
-  U.scheme.isNormal_normalizationScheme U.finite_irreducibleComponents
+  (AlgebraicGeometry.Scheme.isNormal_normalizationScheme U.scheme U.finite_irreducibleComponents)
 
 /-- A morphism of the category lifts uniquely to the normalizations: there is exactly one
 morphism of normalizations lying over it. -/
@@ -109,8 +111,8 @@ theorem existsUnique_normalizationLift {U V : NormalizableOver S} (g : U ⟶ V) 
   have : IsNormal U.normalizationScheme := U.isNormal_normalizationScheme
   refine Scheme.existsUnique_lift_normalization V.finite_irreducibleComponents
     (U.normalization ≫ Hom.hom g) fun η ↦ ?_
-  simpa only [Scheme.Hom.comp_apply] using Hom.mapsTo_genericPoints g
-    (U.scheme.normalization_mem_genericPoints U.finite_irreducibleComponents η.property)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using Hom.mapsTo_genericPoints g
+    ((AlgebraicGeometry.Scheme.normalization_mem_genericPoints U.scheme U.finite_irreducibleComponents η.property))
 
 /-- The canonical lift of a morphism to the normalizations. -/
 def normalizationLift {U V : NormalizableOver S} (g : U ⟶ V) :
@@ -133,7 +135,7 @@ theorem normalizationLift_unique {U V : NormalizableOver S} (g : U ⟶ V)
 
 /-- Normalization as a functor on schemes over the base whose morphisms preserve generic
 points. -/
-def normalizationFunctor (S : Scheme.{u}) : NormalizableOver S ⥤ Scheme.{u} where
+def normalizationFunctor (S : AlgebraicGeometry.Scheme.{u}) : NormalizableOver S ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := U.normalizationScheme
   map g := normalizationLift g
   map_id U := (normalizationLift_unique (𝟙 U) (𝟙 U.normalizationScheme) (by
@@ -146,7 +148,7 @@ def normalizationFunctor (S : Scheme.{u}) : NormalizableOver S ⥤ Scheme.{u} wh
       rfl)).symm
 
 /-- The normalization morphisms form a natural transformation to the underlying schemes. -/
-def normalizationNatTrans (S : Scheme.{u}) : normalizationFunctor S ⟶ forget S where
+def normalizationNatTrans (S : AlgebraicGeometry.Scheme.{u}) : normalizationFunctor S ⟶ forget S where
   app U := U.normalization
   naturality _ _ g := normalizationLift_normalization g
 
@@ -155,3 +157,4 @@ end NormalizableOver
 end AlgebraicGeometry
 
 end
+end Stacks

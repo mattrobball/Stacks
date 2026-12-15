@@ -169,8 +169,8 @@ public theorem liftPt_mem (ψ : 𝒜 →+*ᵍ ℬ) {V : (mapDomain 𝒜 ℬ ψ).
 the fibre of `𝒜` at the image point maps to the fibre of `ℬ` at the point. Both fibres are
 ordinary localizations, because the underlying module of every twist is the ring itself. -/
 public def twistFibreMap (ψ : 𝒜 →+*ᵍ ℬ) (y : (mapDomain 𝒜 ℬ ψ).toScheme) :
-    ModuleFiber (M := A) 𝒜 (basePoint 𝒜 ℬ ψ y) →+*
-      ModuleFiber (M := B) ℬ (ambientPoint 𝒜 ℬ ψ y) :=
+    ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (basePoint 𝒜 ℬ ψ y) →+*
+      ProjectiveSpectrum.Proj.ModuleFiber (M := B) ℬ (ambientPoint 𝒜 ℬ ψ y) :=
   fibreMap 𝒜 ℬ ψ _ _ (basePoint_asHomogeneousIdeal 𝒜 ℬ ψ y)
 
 /-- The fibre comparison sends `a / s` to `ψ a / ψ s`. -/
@@ -191,9 +191,9 @@ public theorem val_fibreHom (ψ : 𝒜 →+*ᵍ ℬ) (y : (mapDomain 𝒜 ℬ ψ
 
 /-- The image family: the comparison on sections, before the local-fraction condition. -/
 public def twistFamily (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 n).val.obj (.op U))
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
-    ModuleFiber (M := B) ℬ (ambientPoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)) :=
+    ProjectiveSpectrum.Proj.ModuleFiber (M := B) ℬ (ambientPoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)) :=
   twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
     (a.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)
 
@@ -201,8 +201,8 @@ public def twistFamily (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeometr
 `(a_x)` over an open `U` of `Proj 𝒜` goes to the family `(ψ a / ψ s)` over the image of
 `mapHom ⁻¹ᵁ U`. -/
 public def twistSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 n).val.obj (.op U)) :
-    (twistingSheaf ℬ n).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U)) :
+    (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
       (.op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) := by
   refine ⟨twistFamily 𝒜 ℬ ψ n U a, ?_⟩
   intro z
@@ -223,7 +223,7 @@ public def twistSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeomet
 
 /-- The defining pointwise formula for the comparison on sections. -/
 public theorem twistSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 n).val.obj (.op U))
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     (twistSection 𝒜 ℬ ψ n U a).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
@@ -273,7 +273,7 @@ public theorem val_app_val (ψ : 𝒜 →+*ᵍ ℬ) (U : (AlgebraicGeometry.Proj
 
 /-- The comparison on sections is additive, pointwise. -/
 public theorem twistSection_add_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a b : (twistingSheaf 𝒜 n).val.obj (.op U))
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     (twistSection 𝒜 ℬ ψ n U (a + b)).val z =
       (twistSection 𝒜 ℬ ψ n U a).val z + (twistSection 𝒜 ℬ ψ n U b).val z := by
@@ -284,10 +284,10 @@ public theorem twistSection_add_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
 
 /-- The comparison on sections, as a morphism of the underlying presheaves of abelian groups. -/
 public def twistPresheafMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
-    (twistingSheaf 𝒜 n).val.presheaf ⟶
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.presheaf ⟶
       ((Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
         ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj
-          (twistingSheaf ℬ n))).val.presheaf where
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))).val.presheaf where
   app U := AddCommGrpCat.ofHom
     { toFun := twistSection 𝒜 ℬ ψ n U.unop
       map_zero' := Subtype.ext (funext fun z =>
@@ -302,8 +302,8 @@ public def twistPresheafMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
 /-- **The adjoint form of `θ`**: the comparison
 `𝒪_{Proj 𝒜}(n) ⟶ mapHom_* (𝒪_{Proj ℬ}(n)|_{U(ψ)})`. The linearity condition is `val_app`. -/
 public def twistPushforwardMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
-    twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) :=
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
   ⟨PresheafOfModules.homMk (twistPresheafMap 𝒜 ℬ ψ n) (fun U r m => by
     refine Subtype.ext (funext fun z => ?_)
     have hL : ((ConcreteCategory.hom ((twistPresheafMap 𝒜 ℬ ψ n).app U)) (r • m)).val z =
@@ -321,7 +321,7 @@ public def twistPushforwardMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
 /-- The pointwise formula, read off the adjoint morphism. -/
 public theorem twistPushforwardMap_app_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
     (U : (Opens ↑(AlgebraicGeometry.Proj 𝒜))ᵒᵖ)
-    (a : (twistingSheaf 𝒜 n).val.obj U)
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj U)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U.unop))) :
     (((twistPushforwardMap 𝒜 ℬ ψ n).val.app U).hom' a).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
@@ -330,12 +330,12 @@ public theorem twistPushforwardMap_app_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
 /-- **The comparison map on the `n`-th twist**, Tag 01MY's `θ n`:
 `mapHom* 𝒪_{Proj 𝒜}(n) ⟶ ι* 𝒪_{Proj ℬ}(n)`. -/
 public def twistMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
-    (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n) :=
+    (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv _ _).symm
       (twistPushforwardMap 𝒜 ℬ ψ n) ≫
     (Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ n)
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
 
 /-! ### The bundle -/
 
@@ -348,8 +348,8 @@ public structure ProjMapData (ψ : 𝒜 →+*ᵍ ℬ) where
   hom : (mapDomain 𝒜 ℬ ψ).toScheme ⟶ AlgebraicGeometry.Proj 𝒜
   /-- The comparison map on the `n`-th twist. -/
   twistMap : ∀ n : ℤ,
-    (Scheme.Modules.pullback hom).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)
+    (Scheme.Modules.pullback hom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
 
 /-- **The canonical bundle of Tag 01MY**: the glued morphism `mapHom` together with the
 comparison maps `θ` on all twists. -/

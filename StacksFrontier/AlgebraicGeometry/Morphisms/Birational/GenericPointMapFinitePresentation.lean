@@ -46,6 +46,7 @@ neither takes the unsuffixed name.
 * [Stacks Project, Lemma 29.49.9 (Tag 0BX8)](https://stacks.math.columbia.edu/tag/0BX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -53,12 +54,13 @@ universe u
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GenericPointMapContext
 
 variable (C : GenericPointMapContext.{u})
 
-private lemma heq_of_eqToHom_stalk {Y : Scheme.{u}} {x y : Y}
+private lemma heq_of_eqToHom_stalk {Y : AlgebraicGeometry.Scheme.{u}} {x y : Y}
     {R : CommRingCat} {f : Y.presheaf.stalk x ⟶ R} {g : Y.presheaf.stalk y ⟶ R}
     (h : x = y)
     (H : f = eqToHom (congrArg (fun z ↦ Y.presheaf.stalk z) h) ≫ g) : HEq f g := by
@@ -70,11 +72,11 @@ private lemma cancelPrecompOfLeftInverse {C : Type*} [Category C]
     (he : e ≫ es = 𝟙 A) (h : es ≫ t = g) : t = e ≫ g := by
   rw [← h, ← Category.assoc, he, Category.id_comp]
 
-private lemma stalkMap_comp_stalkIso_hom {X : Scheme.{u}} (U : X.Opens) (D : U.toScheme.Opens)
+private lemma stalkMap_comp_stalkIso_hom {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (D : U.toScheme.Opens)
     (x : D.toScheme) :
     (D.ι ≫ U.ι).stalkMap x ≫ (D.stalkIso x).hom ≫ (U.stalkIso (D.ι x)).hom = 𝟙 _ := by
-  rw [Scheme.Hom.stalkMap_comp, ← Scheme.Opens.stalkIso_inv U (D.ι x),
-    ← Scheme.Opens.stalkIso_inv D x]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, ← AlgebraicGeometry.Scheme.Opens.stalkIso_inv U (D.ι x),
+    ← AlgebraicGeometry.Scheme.Opens.stalkIso_inv D x]
   calc
     _ = ((U.stalkIso (D.ι x)).inv ≫ ((D.stalkIso x).inv ≫ (D.stalkIso x).hom)) ≫
           (U.stalkIso (D.ι x)).hom := by cat_disch
@@ -163,7 +165,7 @@ private lemma stalkMap_comp_baseTarget_eq (R : IrreducibleComponentReduction C)
       cases hx
       rw [Subsingleton.elim hsX rfl]
       dsimp [pX]
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       cat_disch
     exact (congrArg CommRingCat.Hom.hom hpxCat).trans (CommRingCat.hom_comp _ _)
   exact (DFunLike.congr_fun hpx a).symm
@@ -216,7 +218,7 @@ private lemma stalkMap_comp_stalkIso_eq (R : IrreducibleComponentReduction C)
 private theorem component_map_exists
     (R : IrreducibleComponentReduction C)
     (d : ∀ j, C.GenericPointLocalMap j)
-    (i : Fin C.numberOfComponents) [LocallyOfFinitePresentation C.toBaseTarget] :
+    (i : Fin C.numberOfComponents) [AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget] :
     ∃ r : ComponentRationalMapsOver C R.denseOpen (R.componentOpen i),
       R.componentGenericPointMap i r = d i := by
   classical
@@ -226,7 +228,7 @@ private theorem component_map_exists
   let q : D.toScheme ⟶ C.X := D.ι ≫ R.denseOpen.ι
   let pX : D.toScheme ⟶ C.S := q ≫ C.toBaseSource
   have : IsIso (q.stalkMap x) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion q)).2 x
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : AlgebraicGeometry.IsOpenImmersion q)).2 x
   have hsX : pX x = C.toBaseSource (C.genericPoint i) := rfl
   have hy : C.toBaseTarget di.point = C.toBaseSource (C.genericPoint i) := di.mapsTo
   let phi : C.Y.presheaf.stalk di.point →+* D.toScheme.presheaf.stalk x :=
@@ -237,14 +239,14 @@ private theorem component_map_exists
     exists_open_morphism_inducing_localHom_of_locallyOfFinitePresentation
       pX C.toBaseTarget (C.toBaseSource (C.genericPoint i)) x di.point hsX hy phi hphi
       (C.stalkMap_comp_baseTarget_eq R i di hsX)
-      (inferInstance : LocallyOfFinitePresentation C.toBaseTarget)
+      (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget)
   have hxgeneric := C.isGenericPoint_of_eq_genericPoint R i x rfl
   have hVdense : Dense (V : Set D.toScheme) := dense_iff_inter_open.mpr fun W hW ⟨z, hz⟩ ↦
     ⟨x, (hxgeneric.mem_open_set_iff hW).2 ⟨z, Set.mem_univ _, hz⟩, hxV⟩
   let m : D.toScheme.PartialMap C.Y := ⟨V, hVdense, f⟩
-  have : m.IsOver pX C.toBaseTarget := Scheme.PartialMap.isOver_iff.mpr hf
+  have : m.IsOver pX C.toBaseTarget := AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mpr hf
   have hrat : m.toRationalMap.compHom C.toBaseTarget = pX.toRationalMap :=
-    Scheme.RationalMap.isOver_iff.mp inferInstance
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp inferInstance
   let r : ComponentRationalMapsOver C R.denseOpen D := ⟨m.toRationalMap, hrat⟩
   refine ⟨r, ?_⟩
   let z : m.domain := ⟨x, hxV⟩
@@ -270,7 +272,7 @@ from a unique rational map over the base. -/
   ega "IV 20.3.7" "bijectivity (fin pres)",
   ega "I 7.1.11" "bijectivity"]
 public theorem bijective_genericPointMapForRationalMaps_of_locallyOfFinitePresentation
-    [LocallyOfFinitePresentation C.toBaseTarget] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget] :
     Function.Bijective C.genericPointMapForRationalMaps := by
   classical
   refine ⟨genericPointMapForRationalMaps_injective C, fun d ↦ ?_⟩
@@ -284,3 +286,4 @@ end GenericPointMapContext
 end AlgebraicGeometry
 
 end
+end Stacks

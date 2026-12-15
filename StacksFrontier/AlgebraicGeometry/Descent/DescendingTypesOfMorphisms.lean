@@ -69,6 +69,7 @@ faithfulness of Stacks 02W0, and the `X_V` are glued by Stacks 01LH.
 * [Stacks Project, Tag 03XA](https://stacks.math.columbia.edu/tag/03XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -76,14 +77,15 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
 /-- A descent datum relative to an empty family of morphisms with fixed target is effective. -/
-theorem isFamilyEffective_of_isEmpty {ι : Type v} [IsEmpty ι] {S : Scheme.{u}}
-    {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S} (D : DescentData f) : D.IsFamilyEffective :=
+theorem isFamilyEffective_of_isEmpty {ι : Type v} [IsEmpty ι] {S : AlgebraicGeometry.Scheme.{u}}
+    {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S} (D : DescentData f) : D.IsFamilyEffective :=
   ⟨Over.mk (𝟙 S), ⟨{ hom := { hom := fun i ↦ isEmptyElim i, comm := fun i ↦ isEmptyElim i }
                      inv := { hom := fun i ↦ isEmptyElim i, comm := fun i ↦ isEmptyElim i }
                      hom_inv_id := DescentData.hom_ext fun i ↦ isEmptyElim i
@@ -96,19 +98,19 @@ unions, and suppose every descent datum with `P` on its member, relative to a su
 relative to a finite family of affine schemes over an affine base whose disjoint union maps
 surjectively and with `Q` to the base, is effective. -/
 theorem isFamilyEffective_of_finiteAffine
-    {P Q : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    {P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → Q a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {S : Scheme.{u}} [IsAffine S] {𝒱 : PreZeroHypercover.{u} S} [Finite 𝒱.I₀]
-    (haff : ∀ k, IsAffine (𝒱.X k)) (hsurj : Surjective (Sigma.desc 𝒱.f))
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → Q a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] {𝒱 : PreZeroHypercover.{u} S} [Finite 𝒱.I₀]
+    (haff : ∀ k, AlgebraicGeometry.IsAffine (𝒱.X k)) (hsurj : AlgebraicGeometry.Surjective (Sigma.desc 𝒱.f))
     (hQ : Q (Sigma.desc 𝒱.f)) (E : DescentData 𝒱.f) (hP : ∀ k, P (E.obj k).hom) :
     E.IsFamilyEffective := by
   rcases isEmpty_or_nonempty 𝒱.I₀ with _ | _
   · exact isFamilyEffective_of_isEmpty E
-  have : ∀ k, IsAffine (𝒱.X k) := haff
-  have : IsAffine (∐ 𝒱.X) := inferInstance
+  have : ∀ k, AlgebraicGeometry.IsAffine (𝒱.X k) := haff
+  have : AlgebraicGeometry.IsAffine (∐ 𝒱.X) := inferInstance
   refine isFamilyEffective_of_coproduct 𝒱.f (isFamilyEffective_of_isEffective
     (haffine (Sigma.desc 𝒱.f) hsurj hQ _ ?_))
   have : IsIso ((familyCoproductEquivalence 𝒱.f).objIso E).hom.left :=
@@ -121,8 +123,8 @@ theorem isFamilyEffective_of_finiteAffine
 /-- The members of the descent datum pulled back along a refinement still have `P`, being base
 changes of the original ones. -/
 private theorem property_pullbackFunctor_ofRefinement
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange] {S : Scheme.{u}}
-    {𝒱 𝒰 : PreZeroHypercover.{u} S} (α : 𝒱.HomOver 𝒰 (𝟙 S)) (D : DescentData 𝒰.f)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange] {S : AlgebraicGeometry.Scheme.{u}}
+    {𝒱 𝒰 : PreZeroHypercover.{u} S} (α : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S))) (D : DescentData 𝒰.f)
     (hP : ∀ i, P (D.obj i).hom) (k : 𝒱.I₀) :
     P (((MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRefinement α)).functor.obj D).obj k).hom := by
@@ -140,25 +142,25 @@ Then every descent datum relative to a `τ`-covering of an affine scheme whose m
 is effective. -/
 @[stacks 02W3 "the case of an affine base, for τ = fppf, étale, smooth and syntomic"]
 theorem isFamilyEffective_affineBase_of_affineSingleton
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (τ : CoveringTopology) (hτ : τ ≠ .zariski)
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → coveringMorphismProperty τ a →
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → coveringMorphismProperty τ a →
       ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {S : Scheme.{u}} [IsAffine S] (𝒰 : PreZeroHypercover.{u} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.precoverage (coveringMorphismProperty τ) S)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (𝒰 : PreZeroHypercover.{u} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) S)
     (D : DescentData 𝒰.f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective := by
   obtain ⟨V, φ, hstd⟩ := exists_standardCovering_refinement τ 𝒰 h𝒰
   have : Finite V.I₀ := hstd.finite_index
   have hsingle := IsStandardCovering.singleton_sigmaDesc_mem_precoverage τ hτ V.X V.f hstd
-  rw [Scheme.singleton_mem_precoverage_iff] at hsingle
-  have hfpqc : Presieve.ofArrows V.X V.f ∈ Scheme.fpqcPrecoverage S :=
+  rw [AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff] at hsingle
+  have hfpqc : Presieve.ofArrows V.X V.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S :=
     (ofArrows_mem_fpqcPrecoverage_iff_singleton_sigmaDesc_mem V.X V.f).mpr
       (IsStandardCovering.singleton_sigmaDesc_mem_fpqcPrecoverage τ V.X V.f hstd)
-  let α : V.HomOver 𝒰 (𝟙 S) := (PreZeroHypercover.homOverIdEquivHom V 𝒰).symm φ
+  let α : (CategoryTheory.PreZeroHypercover.HomOver V 𝒰 (𝟙 S)) := (CategoryTheory.PreZeroHypercover.homOverIdEquivHom V 𝒰).symm φ
   refine isFamilyEffective_of_refinement_of_fpqcRefiningFamily α hfpqc
     (isFamilyEffective_of_finiteAffine hcoprod haffine hstd.affine_source
       ⟨hsingle.1⟩ hsingle.2 _ fun k ↦ ?_)
@@ -172,25 +174,25 @@ member has `P` is effective. Then every descent datum relative to an fpqc coveri
 scheme whose members have `P` is effective. -/
 @[stacks 02W3 "the case of an affine base, for τ = fpqc"]
 theorem isFamilyEffective_affineBase_fpqc_of_affineSingleton
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {S : Scheme.{u}} [IsAffine S] (𝒰 : PreZeroHypercover.{u} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S)
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → AlgebraicGeometry.Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (𝒰 : PreZeroHypercover.{u} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData 𝒰.f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective := by
   obtain ⟨𝒱, φ, hfin, hfpqc, -⟩ :=
     exists_finite_affineCover_flat_hom_of_mem_fpqcPrecoverage 𝒰 h𝒰
   let W : PreZeroHypercover.{u} S := 𝒱.cover.toPreZeroHypercover
   have : Finite W.I₀ := hfin
-  have : ∀ k, Flat (W.f k) := fun k ↦ 𝒱.map_prop k
-  let α : W.HomOver 𝒰 (𝟙 S) := (PreZeroHypercover.homOverIdEquivHom W 𝒰).symm φ
+  have : ∀ k, AlgebraicGeometry.Flat (W.f k) := fun k ↦ 𝒱.map_prop k
+  let α : (CategoryTheory.PreZeroHypercover.HomOver W 𝒰 (𝟙 S)) := (CategoryTheory.PreZeroHypercover.homOverIdEquivHom W 𝒰).symm φ
   refine isFamilyEffective_of_refinement_of_fpqcRefiningFamily α hfpqc
     (isFamilyEffective_of_finiteAffine (𝒱 := W) hcoprod haffine
-      (fun k ↦ show IsAffine (Spec (𝒱.X k)) from inferInstance)
-      (Surjective.sigmaDesc_of_union_range_eq_univ
+      (fun k ↦ show AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (𝒱.X k)) from inferInstance)
+      (AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ
         (Set.iUnion_eq_univ_iff.mpr fun x ↦ ⟨𝒱.idx x, 𝒱.covers x⟩))
       inferInstance _ fun k ↦ ?_)
   exact property_pullbackFunctor_ofRefinement α D hP k
@@ -202,3 +204,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

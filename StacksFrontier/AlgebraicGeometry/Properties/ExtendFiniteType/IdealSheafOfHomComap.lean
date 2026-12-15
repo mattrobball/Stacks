@@ -73,22 +73,24 @@ transparency.
 * [Stacks Project, Tag 080B](https://stacks.math.columbia.edu/tag/080B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The inverse image of a quasi-coherent module is quasi-coherent, at the
 `AlgebraicGeometry.Scheme.Modules` spelling, so that `AlgebraicGeometry.idealSheafDataOfHom`
 applies to it. -/
 instance isQuasicoherent_modulesPullbackObj (f : Y ⟶ X) (A : X.Modules) [A.IsQuasicoherent] :
-    ((Scheme.Modules.pullback f).obj A).IsQuasicoherent :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A).IsQuasicoherent :=
   @SheafOfModules.modulePullback_isQuasicoherent Y.toRingedSpace X.toRingedSpace
     f.toLRSHom.toShHom A ‹_›
 
@@ -113,13 +115,13 @@ theorem ideal_comap_idealSheafDataOfHom (A : X.Modules) [A.IsQuasicoherent]
 the pullback of `φ(x)` — the image of `ψ` is the inverse image of the image of `φ`. -/
 theorem comap_idealSheafDataOfHom (f : Y ⟶ X) (A : X.Modules) [A.IsQuasicoherent]
     (φ : A ⟶ structureModule X)
-    (ψ : (Scheme.Modules.pullback f).obj A ⟶ structureModule Y)
+    (ψ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ structureModule Y)
     (hψ : ∀ (U : X.Opens) (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (x : Γ(A, U)),
       structureAppₗ ψ V (pullbackSectionHom f A U V hVU x) =
         (f.appLE U V hVU).hom (structureAppₗ φ U x)) :
     (idealSheafDataOfHom A φ).comap f =
-      idealSheafDataOfHom ((Scheme.Modules.pullback f).obj A) ψ := by
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top
+      idealSheafDataOfHom ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A) ψ := by
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (ι := Σ U : X.affineOpens, {V : Y.affineOpens // (V : Y.Opens) ≤ f ⁻¹ᵁ (U : X.Opens)})
     (fun i ↦ i.2.val) (top_le_iff.mp fun y _ ↦ ?_) ?_
   · obtain ⟨-, ⟨U, hU, rfl⟩, hyU, -⟩ :=
@@ -152,7 +154,7 @@ theorem comap_idealSheafDataOfHom (f : Y ⟶ X) (A : X.Modules) [A.IsQuasicohere
 `𝒪_X`-modules: Mathlib's `SheafOfModules.unitToPushforwardObjUnit`, with its codomain declared
 at the `AlgebraicGeometry.Scheme.Modules` spelling. -/
 noncomputable def structureUnitToPushforward (f : Y ⟶ X) :
-    structureModule X ⟶ (Scheme.Modules.pushforward f).obj (structureModule Y) :=
+    structureModule X ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (structureModule Y) :=
   SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom
 
 /-- On sections over `U`, the comparison `𝒪_X ⟶ f_*𝒪_Y` is the ring map `f.app U`. -/
@@ -164,8 +166,8 @@ theorem structureUnitToPushforward_app (f : Y ⟶ X) (U : X.Opens) (r : Γ(X, U)
 `f^* ⊣ f_*`, of `φ` followed by the comparison `𝒪_X ⟶ f_*𝒪_Y`. -/
 noncomputable def pullbackStructureHom (f : Y ⟶ X) {A : X.Modules}
     (φ : A ⟶ structureModule X) :
-    (Scheme.Modules.pullback f).obj A ⟶ structureModule Y :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A (structureModule Y)).symm
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ structureModule Y :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A (structureModule Y)).symm
     (φ ≫ structureUnitToPushforward f)
 
 /-- **The pullback of `φ` pulls `φ` back.** On a section of `A` over `U`, the canonical
@@ -174,31 +176,31 @@ theorem structureAppₗ_pullbackStructureHom (f : Y ⟶ X) {A : X.Modules}
     (φ : A ⟶ structureModule X) (U : X.Opens) (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (x : Γ(A, U)) :
     structureAppₗ (pullbackStructureHom f φ) V (pullbackSectionHom f A U V hVU x) =
       (f.appLE U V hVU).hom (structureAppₗ φ U x) := by
-  set N := (Scheme.Modules.pullback f).obj A with hN
+  set N := (AlgebraicGeometry.Scheme.Modules.pullback f).obj A with hN
   set ψ := pullbackStructureHom f φ with hψ
   set y : Γ(N, f ⁻¹ᵁ U) :=
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A).app U x with hy
-  have hadj : (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
-      (Scheme.Modules.pushforward f).map ψ = φ ≫ structureUnitToPushforward f := by
-    have h1 : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A).app U x with hy
+  have hadj : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map ψ = φ ≫ structureUnitToPushforward f := by
+    have h1 : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A
         (structureModule Y) ψ =
-        (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
-          (Scheme.Modules.pushforward f).map ψ := Adjunction.homEquiv_unit _ _ _ _
-    have h2 : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward f).map ψ := Adjunction.homEquiv_unit _ _ _ _
+    have h2 : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A
         (structureModule Y) ψ = φ ≫ structureUnitToPushforward f := by
       rw [hψ, pullbackStructureHom]
       exact Equiv.apply_symm_apply _ _
     exact h1.symm.trans h2
-  have hL : (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
-        (Scheme.Modules.pushforward f).map ψ).app U x : Γ(Y, f ⁻¹ᵁ U)) =
+  have hL : (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward f).map ψ).app U x : Γ(Y, f ⁻¹ᵁ U)) =
       structureAppₗ ψ (f ⁻¹ᵁ U) y := rfl
   have hR : (((φ ≫ structureUnitToPushforward f).app U x : Γ(Y, f ⁻¹ᵁ U))) =
       f.app U (structureAppₗ φ U x) := rfl
   have hU : structureAppₗ ψ (f ⁻¹ᵁ U) y = f.app U (structureAppₗ φ U x) :=
-    hL.symm.trans ((congrArg (fun q : A ⟶ (Scheme.Modules.pushforward f).obj
+    hL.symm.trans ((congrArg (fun q : A ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
       (structureModule Y) ↦ (q.app U x : Γ(Y, f ⁻¹ᵁ U))) hadj).trans hR)
   have hres : pullbackSectionHom f A U V hVU x = N.presheaf.map (homOfLE hVU).op y := rfl
-  rw [hres, ← map_structureAppₗ ψ hVU, hU, Scheme.Hom.appLE]
+  rw [hres, ← map_structureAppₗ ψ hVU, hU, AlgebraicGeometry.Scheme.Hom.appLE]
   rfl
 
 /-- **The inverse image of an image ideal sheaf, unconditionally.** The inverse image of the
@@ -206,10 +208,11 @@ image of `φ : A ⟶ 𝒪_X` is the image of the canonical `f^*A ⟶ 𝒪_Y`. -/
 theorem comap_idealSheafDataOfHom_eq_idealSheafDataOfHom_pullback (f : Y ⟶ X) (A : X.Modules)
     [A.IsQuasicoherent] (φ : A ⟶ structureModule X) :
     (idealSheafDataOfHom A φ).comap f =
-      idealSheafDataOfHom ((Scheme.Modules.pullback f).obj A) (pullbackStructureHom f φ) :=
+      idealSheafDataOfHom ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A) (pullbackStructureHom f φ) :=
   comap_idealSheafDataOfHom f A φ _ fun U V hVU x ↦
     structureAppₗ_pullbackStructureHom f φ U V hVU x
 
 end AlgebraicGeometry
 
 end
+end Stacks

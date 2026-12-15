@@ -12,14 +12,15 @@ resolutions, its degree-zero normalization and uniqueness, the canonical system
 `R`-algebra `A`.
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped TensorProduct
 
 universe uR uA v w x
 
 noncomputable section
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
 namespace TorCrossProduct
@@ -601,6 +602,7 @@ public noncomputable def map (f : R →+* A) (n m : ℕ)
 end TorCrossProduct
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 variable (R : Type uR) (A : Type uA) [CommRing R] [CommRing A] [Algebra R A]
 
@@ -669,3 +671,4 @@ public theorem torProduct_unique (n m : ℕ)
 end RingTheory.TorProducts
 
 end
+end Stacks

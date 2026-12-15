@@ -28,6 +28,7 @@ A linear equivalence over `R` between modules on which the `R`-action factors th
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -39,7 +40,7 @@ attribute [local instance high]
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 /-! ### Bijectivity of a completed map from bijectivity of its deep levels -/
 
@@ -128,3 +129,4 @@ end Descend
 end Crystalline
 
 end
+end Stacks

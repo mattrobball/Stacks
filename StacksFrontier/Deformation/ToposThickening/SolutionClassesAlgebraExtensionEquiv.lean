@@ -39,10 +39,11 @@ and the resulting comparison of isomorphism classes.
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w' v₂ u₂ v₃ u₃
@@ -231,3 +232,4 @@ theorem addTorsorTransfer_vadd {G G' P P' : Type*} [AddGroup G] [AddGroup G']
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

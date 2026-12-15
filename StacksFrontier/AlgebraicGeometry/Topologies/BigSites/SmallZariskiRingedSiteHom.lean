@@ -71,13 +71,15 @@ no second ringed site is introduced and the two spellings agree by `rfl`.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigZariskiSite.{u}) {S T : B.Schemes} (f : T ⟶ S)
 
@@ -206,7 +208,7 @@ the base change of `V` with that fibre product. -/
 @[simp]
 public theorem smallZariskiStructureSharp_hom_app (V : SmallZariski B S.obj S.property) :
     (smallZariskiStructureSharp B f).hom.app (op V) =
-      Scheme.Γ.map (op (((smallZariskiBaseChangeIso B f).hom.app V).left ≫
+      AlgebraicGeometry.Scheme.Γ.map (op (((smallZariskiBaseChangeIso B f).hom.app V).left ≫
         pullback.fst ((smallSiteInSchemesOver B S).obj V).hom (B.inclusion.map f))) := rfl
 
 /-- **Stacks 070R, part (2), for the small Zariski site.**  A morphism of schemes `f : T ⟶ S` of
@@ -241,3 +243,4 @@ public theorem smallZariskiRingedSiteHom_fsharp :
 end AlgebraicGeometry
 
 end
+end Stacks

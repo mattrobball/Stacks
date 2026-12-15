@@ -50,6 +50,7 @@ No Stacks tag is attached: Step D is not itself a tag of the source.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,10 +58,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral scheme the local ring at the generic point is a field, so the residue map
 there is an isomorphism. -/
-theorem isIso_residue_genericPoint (Z : Scheme.{u}) [IsIntegral Z] :
+theorem isIso_residue_genericPoint (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] :
     IsIso (Z.residue (genericPoint Z)) := by
   have hinj : Function.Injective (Z.residue (genericPoint Z)).hom := by
     change Function.Injective (IsLocalRing.residue (Z.presheaf.stalk _))
@@ -73,44 +75,44 @@ theorem isIso_residue_genericPoint (Z : Scheme.{u}) [IsIntegral Z] :
 
 /-- The canonical algebra structure on the residue field of `Spec R` at a point, through the
 global sections of `Spec R`. -/
-noncomputable abbrev specResidueFieldAlgebra (R : CommRingCat.{u}) (x : Spec R) :
-    Algebra R ((Spec R).residueField x) :=
-  ((Scheme.ΓSpecIso R).inv ≫ (Spec R).Γevaluation x).hom.toAlgebra
+noncomputable abbrev specResidueFieldAlgebra (R : CommRingCat.{u}) (x : AlgebraicGeometry.Spec R) :
+    Algebra R ((AlgebraicGeometry.Spec R).residueField x) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).Γevaluation x).hom.toAlgebra
 
 /-- The canonical map of a ring into the residue field of its spectrum at a point factors
 through the local ring there. -/
 theorem specResidueFieldAlgebra_eq (R : CommRingCat.{u}) [IsDomain R] :
-    letI := specResidueFieldAlgebra R (genericPoint (Spec R))
-    CommRingCat.ofHom (algebraMap R ((Spec R).residueField (genericPoint (Spec R)))) =
-      CommRingCat.ofHom (algebraMap R (Spec R).functionField) ≫
-        (Spec R).residue (genericPoint (Spec R)) := by
-  change (Scheme.ΓSpecIso R).inv ≫ (Spec R).Γevaluation (genericPoint (Spec R)) = _
-  change (Scheme.ΓSpecIso R).inv ≫
-      (Spec R).presheaf.germ ⊤ (genericPoint (Spec R)) trivial ≫
-        (Spec R).residue (genericPoint (Spec R)) = _
+    letI := specResidueFieldAlgebra R (genericPoint (AlgebraicGeometry.Spec R))
+    CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))) =
+      CommRingCat.ofHom (algebraMap R (AlgebraicGeometry.Spec R).functionField) ≫
+        (AlgebraicGeometry.Spec R).residue (genericPoint (AlgebraicGeometry.Spec R)) := by
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).Γevaluation (genericPoint (AlgebraicGeometry.Spec R)) = _
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫
+      (AlgebraicGeometry.Spec R).presheaf.germ ⊤ (genericPoint (AlgebraicGeometry.Spec R)) trivial ≫
+        (AlgebraicGeometry.Spec R).residue (genericPoint (AlgebraicGeometry.Spec R)) = _
   rw [← Category.assoc]
   congr 1
 
 /-- **Part of Step D of Stacks Tag 0559.** For a domain `R`, the residue field of `Spec R` at
 the generic point is a field of fractions of `R`. -/
 theorem isFractionRing_specResidueField_genericPoint (R : CommRingCat.{u}) [IsDomain R] :
-    letI := specResidueFieldAlgebra R (genericPoint (Spec R))
-    IsFractionRing R ((Spec R).residueField (genericPoint (Spec R))) := by
-  let _ := specResidueFieldAlgebra R (genericPoint (Spec R))
-  have hiso := isIso_residue_genericPoint (Spec R)
-  let ε : (Spec R).functionField ≃+* (Spec R).residueField (genericPoint (Spec R)) :=
-    (asIso ((Spec R).residue (genericPoint (Spec R)))).commRingCatIsoToRingEquiv
-  have hcomm : ∀ r : R, ε (algebraMap R (Spec R).functionField r) =
-      algebraMap R ((Spec R).residueField (genericPoint (Spec R))) r := fun r =>
+    letI := specResidueFieldAlgebra R (genericPoint (AlgebraicGeometry.Spec R))
+    IsFractionRing R ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) := by
+  let _ := specResidueFieldAlgebra R (genericPoint (AlgebraicGeometry.Spec R))
+  have hiso := isIso_residue_genericPoint (AlgebraicGeometry.Spec R)
+  let ε : (AlgebraicGeometry.Spec R).functionField ≃+* (AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)) :=
+    (asIso ((AlgebraicGeometry.Spec R).residue (genericPoint (AlgebraicGeometry.Spec R)))).commRingCatIsoToRingEquiv
+  have hcomm : ∀ r : R, ε (algebraMap R (AlgebraicGeometry.Spec R).functionField r) =
+      algebraMap R ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) r := fun r =>
     (congrArg (fun φ : R ⟶ _ => φ.hom r) (specResidueFieldAlgebra_eq R)).symm
   exact IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofCommutes ε hcomm)
 
 /-- `AlgebraicGeometry.isFractionRing_specResidueField_genericPoint` at a point presented as the
 generic point, which is the form its consumers meet. -/
-theorem isFractionRing_specResidueField (R : CommRingCat.{u}) [IsDomain R] (s : Spec R)
-    (hs : s = genericPoint (Spec R)) :
+theorem isFractionRing_specResidueField (R : CommRingCat.{u}) [IsDomain R] (s : AlgebraicGeometry.Spec R)
+    (hs : s = genericPoint (AlgebraicGeometry.Spec R)) :
     letI := specResidueFieldAlgebra R s
-    IsFractionRing R ((Spec R).residueField s) := by
+    IsFractionRing R ((AlgebraicGeometry.Spec R).residueField s) := by
   subst hs
   exact isFractionRing_specResidueField_genericPoint R
 
@@ -118,11 +120,12 @@ theorem isFractionRing_specResidueField (R : CommRingCat.{u}) [IsDomain R] (s : 
 its target to the generic point of the spectrum of its source. -/
 theorem map_genericPoint_Spec_map {R S : CommRingCat.{u}} [IsDomain R] [IsDomain S] (φ : R ⟶ S)
     (hφ : Function.Injective φ.hom) :
-    (Spec.map φ) (genericPoint (Spec S)) = genericPoint (Spec R) := by
-  rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+    (AlgebraicGeometry.Spec.map φ) (genericPoint (AlgebraicGeometry.Spec S)) = genericPoint (AlgebraicGeometry.Spec R) := by
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   change PrimeSpectrum.comap φ.hom (⊥ : PrimeSpectrum S) = (⊥ : PrimeSpectrum R)
   exact PrimeSpectrum.ext (Ideal.comap_bot_of_injective φ.hom hφ)
 
 end AlgebraicGeometry
 
 end
+end Stacks

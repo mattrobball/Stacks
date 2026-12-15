@@ -170,8 +170,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 free**, on the degree-`n` monomials in the index set. -/
 noncomputable def sheafifiedSymmetricPieceFreeIso (I : Type w) (n : ℕ) :
     (SheafOfModules.sheafifiedSymmetricAlgebra J
-        (SheafOfModules.free (R := toRingCat J Osharp) I)).piece (n : ℤ) ≅
-      SheafOfModules.free (R := toRingCat J Osharp) {d : I →₀ ℕ | Finsupp.degree d = n} :=
+        (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I)).piece (n : ℤ) ≅
+      SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) {d : I →₀ ℕ | Finsupp.degree d = n} :=
   (SheafOfModules.symmetricPieceSheafifyIso J (freeObj ((Functor.const Cᵒᵖ).obj I))
       (SheafOfModules.free I) (sheafifyFreeObjIso I).symm (n : ℤ)).symm ≪≫
     ((freeObjSectionwiseBasis I).symPowInt n).sheafifyIso

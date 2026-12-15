@@ -54,7 +54,7 @@ variable {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} (f : X ⟶ Y)
 equipped with the canonical isomorphisms `f^* N ≅ f_σ^* f^* N`. -/
 def galoisDescentComparison :
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory ⥤ GaloisDescentData G f a :=
-  canonicalDescentFunctor (galoisFamily f) ⋙ galoisDescentFunctor G f a
+  AlgebraicGeometry.canonicalDescentFunctor (galoisFamily f) ⋙ galoisDescentFunctor G f a
 
 omit [Finite G] in
 /-- The module underlying the value of `Stacks.Descent.galoisDescentComparison f a` at `N` is the
@@ -76,7 +76,7 @@ def galoisModuleIso {A B : GaloisDescentData G f a} (e : A ≅ B) : A.module ≅
 instance galoisDescentComparison_isEquivalence [IsFinite f] [Etale f] [Surjective f]
     [IsIso (galoisCoverComparison f a)] : (galoisDescentComparison f a).IsEquivalence := by
   have := isEquivalence_canonicalDescentFunctor_galoisFamily f
-  exact inferInstanceAs ((canonicalDescentFunctor (galoisFamily f) ⋙
+  exact inferInstanceAs ((AlgebraicGeometry.canonicalDescentFunctor (galoisFamily f) ⋙
     galoisDescentFunctor G f a).IsEquivalence)
 
 /-- Every Galois descent datum for a surjective finite étale `f : X ⟶ Y` carrying an action of a
@@ -119,8 +119,8 @@ theorem exists_isInvertible_pullback_iso_of_galoisDescentData_baseChange (k K : 
     [Field K] [Algebra k K] [FiniteDimensional k K] [IsGalois k K] (Z : Over (Spec (.of k)))
     (A : GaloisDescentData (K ≃ₐ[k] K) (baseChangeProjection k K Z)
       (baseChangeOverAction k K Z))
-    (hA : Stacks.SheafOfModules.IsInvertible (SchemeOver.baseChange k K Z).presheaf
-      (SchemeOver.baseChange k K Z).ringCatSheaf.property A.module) :
+    (hA : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.SchemeOver.baseChange k K Z).presheaf
+      (AlgebraicGeometry.SchemeOver.baseChange k K Z).ringCatSheaf.property A.module) :
     ∃ N : Z.left.Modules, N.IsQuasicoherent ∧
       Stacks.SheafOfModules.IsInvertible Z.left.presheaf Z.left.ringCatSheaf.property N ∧
         Nonempty ((Scheme.Modules.pullback (baseChangeProjection k K Z)).obj N ≅ A.module) := by

@@ -37,8 +37,8 @@ theorem isPullback_fiber_bcProj (T : Over (Spec (.of k))) (t : T.left) :
 
 /-- **The fibres of a base change of a smooth geometrically irreducible scheme over a field are
 integral.** -/
-theorem isIntegral_curveFibre [Smooth f] [GeometricallyIrreducible f] (T : Over (Spec (.of k)))
-    (t : T.left) : IsIntegral ((pullback.snd f T.hom).fiber t) := by
+theorem isIntegral_curveFibre [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] (T : Over (Spec (.of k)))
+    (t : T.left) : AlgebraicGeometry.IsIntegral ((pullback.snd f T.hom).fiber t) := by
   have := geometricallyIntegral_of_smooth f
   exact GeometricallyIntegral.geometrically_isIntegral (f := f) _ _ _
     (isPullback_fiber_bcProj f T t)

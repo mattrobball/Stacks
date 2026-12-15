@@ -39,29 +39,31 @@ of arrows.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Openness of the Cohen–Macaulay locus for a morphism of spectra. -/
 @[ega "IV 12.1.7" "(iii), special case"]
 private theorem isOpen_affine_cm_locus
     {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
-    [Flat (Spec.map (CommRingCat.ofHom (algebraMap R T)))]
-    [LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap R T)))]
-    (hf : ∀ y : Spec (.of R), IsLocallyNoetherian
-      ((Spec.map (CommRingCat.ofHom (algebraMap R T))).fiber y)) :
+    [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)))]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)))]
+    (hf : ∀ y : AlgebraicGeometry.Spec (.of R), AlgebraicGeometry.IsLocallyNoetherian
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))).fiber y)) :
     IsOpen {q : PrimeSpectrum T | Scheme.Hom.IsCohenMacaulayAt
-      (Spec.map (CommRingCat.ofHom (algebraMap R T))) hf q} := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap R T))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) hf q} := by
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))
   have _ : Module.Flat R T :=
     RingHom.flat_algebraMap_iff.mp
-      ((Flat.SpecMap_iff (f := CommRingCat.ofHom (algebraMap R T))).mp inferInstance)
+      ((AlgebraicGeometry.Flat.SpecMap_iff (f := CommRingCat.ofHom (algebraMap R T))).mp inferInstance)
   have _ : Algebra.FinitePresentation R T :=
     RingHom.finitePresentation_algebraMap.mp
-      ((LocallyOfFinitePresentation.SpecMap_iff
+      ((AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff
         (CommRingCat.ofHom (algebraMap R T))).mp inferInstance)
   have hset : {q : PrimeSpectrum T | Scheme.Hom.IsCohenMacaulayAt f hf q} =
       {q : PrimeSpectrum T | Module.IsMaximalCohenMacaulay
@@ -74,46 +76,46 @@ private theorem isOpen_affine_cm_locus
     simp only [Scheme.Hom.IsCohenMacaulayAt]
     exact ⟨fun ⟨_, hcm⟩ => (affineFiberPoint_cm_iff_ring_locus hf q).mp
         ((affineFiber_cm_iff hf q).mp hcm),
-      fun hcm => ⟨Flat.stalkMap f q, (affineFiber_cm_iff hf q).mpr
+      fun hcm => ⟨AlgebraicGeometry.Flat.stalkMap f q, (affineFiber_cm_iff hf q).mpr
         ((affineFiberPoint_cm_iff_ring_locus hf q).mpr hcm)⟩⟩
   rw [hset]
   exact (Algebra.isOpen_setOf_isMaximalCohenMacaulay_fiber_and_dense_fiber R T).1
 
 /-- Openness of the Cohen–Macaulay locus for a morphism of affine schemes. -/
 @[ega "IV 12.1.7" "(iii), special case", ega "IV 6.11.3" "special case"]
-private theorem isOpen_affine_scheme_cm_locus {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] [Flat f] [LocallyOfFinitePresentation f]
-    (hf : ∀ y : S, IsLocallyNoetherian (f.fiber y)) :
+private theorem isOpen_affine_scheme_cm_locus {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) :
     IsOpen {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x} := by
-  let f' := Spec.map f.appTop
-  let e := arrowIsoSpecΓOfIsAffine f
-  have : Flat f' := Flat.SpecMap_iff.mpr f.flat_appTop
-  have : LocallyOfFinitePresentation f' :=
-    LocallyOfFinitePresentation.SpecMap_iff f.appTop |>.mpr f.finitePresentation_appTop
-  let hf' : ∀ y : Spec Γ(S, ⊤), IsLocallyNoetherian (f'.fiber y) :=
+  let f' := AlgebraicGeometry.Spec.map f.appTop
+  let e := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f
+  have : AlgebraicGeometry.Flat f' := AlgebraicGeometry.Flat.SpecMap_iff.mpr f.flat_appTop
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff f.appTop |>.mpr f.finitePresentation_appTop
+  let hf' : ∀ y : AlgebraicGeometry.Spec Γ(S, ⊤), AlgebraicGeometry.IsLocallyNoetherian (f'.fiber y) :=
     fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f' y
   have hAffine : IsOpen {q : PrimeSpectrum Γ(X, ⊤) |
       Scheme.Hom.IsCohenMacaulayAt f' hf' q} := by
     let _ : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
     have halg : algebraMap Γ(S, ⊤) Γ(X, ⊤) = f.appTop.hom := rfl
-    have _ : Flat (Spec.map (CommRingCat.ofHom
+    have _ : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) :=
-      Flat.SpecMap_iff.mpr (by rw [halg]; exact f.flat_appTop)
-    have _ : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Flat.SpecMap_iff.mpr (by rw [halg]; exact f.flat_appTop)
+    have _ : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) :=
-      LocallyOfFinitePresentation.SpecMap_iff _ |>.mpr (by
+      AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff _ |>.mpr (by
         rw [halg]
         exact f.finitePresentation_appTop)
     change IsOpen {q : PrimeSpectrum Γ(X, ⊤) |
       Scheme.Hom.IsCohenMacaulayAt
-        (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) hf' q}
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) hf' q}
     exact isOpen_affine_cm_locus (R := Γ(S, ⊤)) (T := Γ(X, ⊤)) hf'
   have hpoint (x : X) :
       Scheme.Hom.IsCohenMacaulayAt f hf x ↔
         Scheme.Hom.IsCohenMacaulayAt f' hf' (e.hom.left x) := by
-    have _ : IsLocallyNoetherian (f.fiber (f x)) := hf _
-    have _ : IsLocallyNoetherian (f'.fiber (f' (e.hom.left x))) := hf' _
-    have _ : IsLocallyNoetherian
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hf _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (f'.fiber (f' (e.hom.left x))) := hf' _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian
         ((f ≫ e.hom.right).fiber (e.hom.right (f x))) :=
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (f ≫ e.hom.right) _
     have _ : IsNoetherianRing
@@ -123,8 +125,8 @@ private theorem isOpen_affine_scheme_cm_locus {X S : Scheme.{u}} (f : X ⟶ S)
         (isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (f ≫ e.hom.right) _)
     have _ : IsLocalRing
         (((f ≫ e.hom.right).fiber (e.hom.right (f x))).presheaf.stalk
-          ((f ≫ e.hom.right).asFiber x)) := LocallyRingedSpace.isLocalRing _ _
-    have hcomp : IsLocallyNoetherian
+          ((f ≫ e.hom.right).asFiber x)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
+    have hcomp : AlgebraicGeometry.IsLocallyNoetherian
         ((e.hom.left ≫ f').fiber (f' (e.hom.left x))) :=
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (e.hom.left ≫ f') _
     have _ : IsNoetherianRing
@@ -133,11 +135,11 @@ private theorem isOpen_affine_scheme_cm_locus {X S : Scheme.{u}} (f : X ⟶ S)
       noetherianStalk_of_locallyNoetherian _ hcomp
     have _ : IsLocalRing
         (((e.hom.left ≫ f').fiber (f' (e.hom.left x))).presheaf.stalk
-          ((e.hom.left ≫ f').asFiber x)) := LocallyRingedSpace.isLocalRing _ _
+          ((e.hom.left ≫ f').asFiber x)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
     simp only [Scheme.Hom.IsCohenMacaulayAt]
-    exact ⟨fun ⟨_, hcm⟩ => ⟨Flat.stalkMap f' (e.hom.left x),
+    exact ⟨fun ⟨_, hcm⟩ => ⟨AlgebraicGeometry.Flat.stalkMap f' (e.hom.left x),
         (localFiberCM_iff_arrowIso f f' e hf hf' x hcomp).mp hcm⟩,
-      fun ⟨_, hcm⟩ => ⟨Flat.stalkMap f x,
+      fun ⟨_, hcm⟩ => ⟨AlgebraicGeometry.Flat.stalkMap f x,
         (localFiberCM_iff_arrowIso f f' e hf hf' x hcomp).mpr hcm⟩⟩
   have hset : {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x} =
       {x : X | Scheme.Hom.IsCohenMacaulayAt f' hf' (e.hom.left x)} :=
@@ -149,41 +151,41 @@ private theorem isOpen_affine_scheme_cm_locus {X S : Scheme.{u}} (f : X ⟶ S)
 presentation, the locus of points at which the morphism is Cohen–Macaulay is open. -/
 @[stacks 045U "cm_locus_open", ega "IV 12.1.7" "(iii), flat case", ega "IV 6.11.3" "special case"]
 public theorem isOpen_setOf_isCohenMacaulayAt
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f] :
-    let hf : ∀ y : S, IsLocallyNoetherian (f.fiber y) := fun y =>
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    let hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fun y =>
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y
     IsOpen {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x} := by
   intro hf
   refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
   obtain ⟨V, hV, hfxV, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f x)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f x)
       (by simp : f x ∈ (⊤ : S.Opens))
   obtain ⟨U, hU, hxU, hUsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
   have hle : U ≤ f ⁻¹ᵁ V := hUsub
-  have _ : IsAffine (U : Scheme) := hU
-  have _ : IsAffine (V : Scheme) := hV
+  have _ : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme) := hU
+  have _ : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme) := hV
   let g := f.resLE V U hle
-  let hg : ∀ y : V, IsLocallyNoetherian (g.fiber y) := fun y =>
+  let hg : ∀ y : V, AlgebraicGeometry.IsLocallyNoetherian (g.fiber y) := fun y =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation g y
   let c₁ := U.ι ≫ f
   let c₂ := g ≫ V.ι
   let e : Arrow.mk c₁ ≅ Arrow.mk c₂ :=
-    Arrow.isoMk (Iso.refl _) (Iso.refl _) (Scheme.Hom.resLE_comp_ι f hle)
+    Arrow.isoMk (Iso.refl _) (Iso.refl _) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hle)
   have hpoint (z : U) :
       Scheme.Hom.IsCohenMacaulayAt f hf (U.ι z) ↔
         Scheme.Hom.IsCohenMacaulayAt g hg z := by
-    have hc₁ : ∀ y : S, IsLocallyNoetherian (c₁.fiber y) := fun y =>
+    have hc₁ : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (c₁.fiber y) := fun y =>
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation c₁ y
-    have hc₂ : ∀ y : S, IsLocallyNoetherian (c₂.fiber y) := fun y =>
+    have hc₂ : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (c₂.fiber y) := fun y =>
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation c₂ y
     let hcompMap := e.hom.left ≫ c₂
-    have hcomp : IsLocallyNoetherian (hcompMap.fiber (c₂ (e.hom.left z))) :=
+    have hcomp : AlgebraicGeometry.IsLocallyNoetherian (hcompMap.fiber (c₂ (e.hom.left z))) :=
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation hcompMap _
-    have _ : IsLocallyNoetherian (f.fiber (f (U.ι z))) := hf _
-    have _ : IsLocallyNoetherian (g.fiber (g z)) := hg _
-    have _ : IsLocallyNoetherian (c₁.fiber (f (U.ι z))) := hc₁ _
-    have _ : IsLocallyNoetherian (c₂.fiber (V.ι (g z))) := hc₂ _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f (U.ι z))) := hf _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (g.fiber (g z)) := hg _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (c₁.fiber (f (U.ι z))) := hc₁ _
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (c₂.fiber (V.ι (g z))) := hc₂ _
     have _ : IsNoetherianRing
         ((c₁.fiber (f (U.ι z))).presheaf.stalk (c₁.asFiber z)) :=
       noetherianStalk_of_locallyNoetherian _ (hc₁ _)
@@ -191,17 +193,17 @@ public theorem isOpen_setOf_isCohenMacaulayAt
         ((c₂.fiber (V.ι (g z))).presheaf.stalk (c₂.asFiber z)) :=
       noetherianStalk_of_locallyNoetherian _ (hc₂ _)
     have _ : IsLocalRing
-        ((c₁.fiber (f (U.ι z))).presheaf.stalk (c₁.asFiber z)) := LocallyRingedSpace.isLocalRing _ _
+        ((c₁.fiber (f (U.ι z))).presheaf.stalk (c₁.asFiber z)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
     have _ : IsLocalRing
-        ((c₂.fiber (V.ι (g z))).presheaf.stalk (c₂.asFiber z)) := LocallyRingedSpace.isLocalRing _ _
+        ((c₂.fiber (V.ι (g z))).presheaf.stalk (c₂.asFiber z)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
     have _ : IsNoetherianRing
         ((hcompMap.fiber (c₂ (e.hom.left z))).presheaf.stalk (hcompMap.asFiber z)) :=
       noetherianStalk_of_locallyNoetherian _ hcomp
     have _ : IsLocalRing
         ((hcompMap.fiber (c₂ (e.hom.left z))).presheaf.stalk (hcompMap.asFiber z)) :=
-      LocallyRingedSpace.isLocalRing _ _
+      AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
     let targetComp := c₁ ≫ e.hom.right
-    have htargetComp : IsLocallyNoetherian
+    have htargetComp : AlgebraicGeometry.IsLocallyNoetherian
         (targetComp.fiber (e.hom.right (c₁ z))) :=
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation targetComp _
     have _ : IsNoetherianRing
@@ -209,16 +211,17 @@ public theorem isOpen_setOf_isCohenMacaulayAt
       noetherianStalk_of_locallyNoetherian _ htargetComp
     have _ : IsLocalRing
         ((targetComp.fiber (e.hom.right (c₁ z))).presheaf.stalk (targetComp.asFiber z)) :=
-      LocallyRingedSpace.isLocalRing _ _
+      AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
     have h := (localFiberCM_iff_sourceOpenImmersion U.ι f z (hf _) (hc₁ _)).trans
       ((localFiberCM_iff_arrowIso c₁ c₂ e hc₁ hc₂ z hcomp).trans
         (localFiberCM_iff_openTarget V.ι g (g z) z (hg _) (hc₂ _)).symm)
     simp only [Scheme.Hom.IsCohenMacaulayAt]
-    exact ⟨fun ⟨_, hcm⟩ => ⟨Flat.stalkMap g z, h.mp hcm⟩,
-      fun ⟨_, hcm⟩ => ⟨Flat.stalkMap f (U.ι z), h.mpr hcm⟩⟩
+    exact ⟨fun ⟨_, hcm⟩ => ⟨AlgebraicGeometry.Flat.stalkMap g z, h.mp hcm⟩,
+      fun ⟨_, hcm⟩ => ⟨AlgebraicGeometry.Flat.stalkMap f (U.ι z), h.mpr hcm⟩⟩
   exact ⟨U.ι.base '' {z | Scheme.Hom.IsCohenMacaulayAt g hg z},
     Set.image_subset_iff.mpr fun z hz => (hpoint z).mpr hz,
     U.ι.isOpenEmbedding.isOpenMap _ (isOpen_affine_scheme_cm_locus g hg),
     ⟨x, hxU⟩, (hpoint ⟨x, hxU⟩).mp hx, rfl⟩
 
 end AlgebraicGeometry
+end Stacks

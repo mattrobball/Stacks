@@ -29,7 +29,9 @@ The easy direction specialises at `WalkingParallelPair` (coequalizers) and
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -37,26 +39,27 @@ universe v u
 pushouts give colimits of every finite connected shape. Obtained from its dual
 `hasLimitsOfShape_of_isConnected` (Stacks 04AT) by passing to `Cᵒᵖ` and `Jᵒᵖ`. -/
 theorem hasColimitsOfShape_of_isConnected
-    (C : Type u) [Category.{v} C] [HasCoequalizers C] [HasPushouts C]
-    (J : Type) [SmallCategory J] [FinCategory J] [IsConnected J] :
-    HasColimitsOfShape J C := by
-  have : HasLimitsOfShape Jᵒᵖ Cᵒᵖ :=
+    (C : Type u) [CategoryTheory.Category.{v} C] [CategoryTheory.Limits.HasCoequalizers C] [CategoryTheory.Limits.HasPushouts C]
+    (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [CategoryTheory.IsConnected J] :
+    CategoryTheory.Limits.HasColimitsOfShape J C := by
+  have : CategoryTheory.Limits.HasLimitsOfShape Jᵒᵖ Cᵒᵖ :=
     (hasLimitsOfShape_isConnected_iff_hasEqualizers_and_hasPullbacks Cᵒᵖ).2
       ⟨inferInstance, inferInstance⟩ Jᵒᵖ
-  exact hasColimitsOfShape_of_hasLimitsOfShape_op
+  exact CategoryTheory.Limits.hasColimitsOfShape_of_hasLimitsOfShape_op
 
 /-- **Stacks 04AV.** A category `C` admits colimits over every finite connected shape
 if and only if it has coequalizers and pushouts. -/
 @[stacks 04AV]
 theorem hasColimitsOfShape_isConnected_iff_hasCoequalizers_and_hasPushouts
-    (C : Type u) [Category.{v} C] :
-    (∀ (J : Type) [SmallCategory J] [FinCategory J] [IsConnected J], HasColimitsOfShape J C) ↔
-      (HasCoequalizers C ∧ HasPushouts C) := by
+    (C : Type u) [CategoryTheory.Category.{v} C] :
+    (∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [CategoryTheory.IsConnected J], CategoryTheory.Limits.HasColimitsOfShape J C) ↔
+      (CategoryTheory.Limits.HasCoequalizers C ∧ CategoryTheory.Limits.HasPushouts C) := by
   constructor
   · -- `WalkingParallelPair` and `WalkingSpan` are both finite and connected.
     intro h
-    exact ⟨h WalkingParallelPair, h WalkingSpan⟩
+    exact ⟨h CategoryTheory.Limits.WalkingParallelPair, h CategoryTheory.Limits.WalkingSpan⟩
   · rintro ⟨_, _⟩ J _ _ _
     exact hasColimitsOfShape_of_isConnected C J
 
 end CategoryTheory.Limits
+end Stacks

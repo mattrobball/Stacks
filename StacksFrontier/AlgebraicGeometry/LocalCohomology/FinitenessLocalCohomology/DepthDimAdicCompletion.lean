@@ -69,19 +69,21 @@ The first display, the inequality `depth(M_𝔭) ≤ depth(M'_{𝔭'})`, is
 * [Stacks Project, Tag 0A80](https://stacks.math.columbia.edu/tag/0A80), universal catenarity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A Noetherian ring with a dualizing complex is universally catenary** (Stacks 0A80), with the
 dualizing complex read at an arbitrary module universe. -/
-public theorem _root_.Dualizing.isUniversallyCatenary_of_isDualizingComplex_univ {B : Type u}
+public theorem _root_.Stacks.Dualizing.isUniversallyCatenary_of_isDualizingComplex_univ {B : Type u}
     [CommRing B] [IsNoetherianRing B] {K : DerivedCategory (ModuleCat.{w} B)}
     (hK : Dualizing.IsDualizingComplex K) : Ring.IsUniversallyCatenary B := by
   let e : B ≃+* ULift.{w} B := ULift.ringEquiv.symm
@@ -262,3 +264,4 @@ public theorem depth_add_ringKrullDim_quotient_localization_adicCompletion_of_is
 end Module
 
 end
+end Stacks

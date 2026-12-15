@@ -45,15 +45,17 @@ needed.
 * [Stacks Project, Tag 01TV](https://stacks.math.columbia.edu/tag/01TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Finite generation of an ideal is preserved by the inverse image along an isomorphism of
 commutative rings, because that inverse image is the image under the inverse isomorphism. -/
@@ -66,7 +68,7 @@ private theorem fg_of_fg_map_iso {R S : CommRingCat.{u}} (e : R ≅ S) {K : Idea
 /-- The ideal of global sections of the inverse image of `I` along the inclusion of an affine
 open `V` is finitely generated exactly when the ideal of `I` on `V` is. -/
 private theorem fg_ideal_comap_ι_top_iff (I : X.IdealSheafData) {V : X.Opens}
-    (hV : IsAffineOpen V) (hT : IsAffineOpen (⊤ : V.toScheme.Opens)) :
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hT : AlgebraicGeometry.IsAffineOpen (⊤ : V.toScheme.Opens)) :
     ((I.comap V.ι).ideal ⟨⊤, hT⟩).FG ↔ (I.ideal ⟨V, hV⟩).FG := by
   rw [Stacks.IdealSheaf.ideal_comap_ι_top I hV hT]
   exact ⟨fun h ↦ fg_of_fg_map_iso V.topIso.symm h, fun h ↦ h.map _⟩
@@ -77,7 +79,7 @@ generated, then `I` is of finite type. -/
 theorem isFiniteType_of_forall_exists_basicOpen (I : X.IdealSheafData)
     (H : ∀ (U : X.affineOpens) (x : X), x ∈ U.val → ∃ g : Γ(X, U.val),
       x ∈ X.basicOpen g ∧ (I.ideal (X.affineBasicOpen g)).FG) :
-    I.IsFiniteType := by
+    (IsFiniteType I) := by
   intro U
   set s : Set Γ(X, U.val) := {g | (I.ideal (X.affineBasicOpen g)).FG}
   have hcover : U.val ≤ ⨆ g : s, X.basicOpen (g : Γ(X, U.val)) := by
@@ -108,30 +110,31 @@ theorem isFiniteType_of_forall_exists_basicOpen (I : X.IdealSheafData)
 /-- **The inverse image of an ideal sheaf of finite type is of finite type.** Equivalently, a
 closed subscheme defined by a finite type ideal sheaf stays defined by one after arbitrary base
 change (compare [Stacks, Tag 01TV]). -/
-theorem IsFiniteType.comap {I : Y.IdealSheafData} (hI : I.IsFiniteType) (f : X ⟶ Y) :
-    (I.comap f).IsFiniteType := by
+theorem IsFiniteType.comap {I : Y.IdealSheafData} (hI : (IsFiniteType I)) (f : X ⟶ Y) :
+    (IsFiniteType (I.comap f)) := by
   refine isFiniteType_of_forall_exists_basicOpen _ fun U x hx ↦ ?_
-  obtain ⟨V, hVaff, hfxV⟩ : ∃ V : Y.Opens, IsAffineOpen V ∧ f x ∈ V := by
+  obtain ⟨V, hVaff, hfxV⟩ : ∃ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V ∧ f x ∈ V := by
     obtain ⟨_, ⟨V, hVaff, rfl⟩, hmem, -⟩ :=
       Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
     exact ⟨V, hVaff, hmem⟩
   obtain ⟨g, hgle, hxg⟩ :=
     U.property.exists_basicOpen_le (V := U.val ⊓ f ⁻¹ᵁ V) ⟨x, hx, hfxV⟩ hx
   refine ⟨g, hxg, ?_⟩
-  have hW : IsAffineOpen (X.basicOpen g) := U.property.basicOpen g
-  have hWa : IsAffine (X.basicOpen g).toScheme := hW
-  have hVa : IsAffine V.toScheme := hVaff
+  have hW : AlgebraicGeometry.IsAffineOpen (X.basicOpen g) := U.property.basicOpen g
+  have hWa : AlgebraicGeometry.IsAffine (X.basicOpen g).toScheme := hW
+  have hVa : AlgebraicGeometry.IsAffine V.toScheme := hVaff
   have hcomap : (I.comap f).comap (X.basicOpen g).ι =
       (I.comap V.ι).comap (f.resLE V (X.basicOpen g) (hgle.trans inf_le_right)) := by
-    rw [← comap_comp, ← comap_comp, Scheme.Hom.resLE_comp_ι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have htop : (((I.comap f).comap (X.basicOpen g).ι).ideal
-      ⟨⊤, isAffineOpen_top (X.basicOpen g).toScheme⟩).FG := by
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (X.basicOpen g).toScheme⟩).FG := by
     rw [hcomap, Stacks.IdealSheaf.ideal_comap_top_of_isAffine]
-    exact ((fg_ideal_comap_ι_top_iff I hVaff (isAffineOpen_top V.toScheme)).mpr
+    exact ((fg_ideal_comap_ι_top_iff I hVaff (AlgebraicGeometry.isAffineOpen_top V.toScheme)).mpr
       (hI ⟨V, hVaff⟩)).map _
   exact (fg_ideal_comap_ι_top_iff (I.comap f) hW
-    (isAffineOpen_top (X.basicOpen g).toScheme)).mp htop
+    (AlgebraicGeometry.isAffineOpen_top (X.basicOpen g).toScheme)).mp htop
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

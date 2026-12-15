@@ -48,13 +48,13 @@ named argument; they are unregistered intermediates, discharged in
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,7 +67,7 @@ namespace Stacks.EtaleCohomology
 section Stalk
 
 variable (Λ : Type r) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f)) (y : GeometricPoint Y)
+  [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (y : AlgebraicGeometry.GeometricPoint Y)
 
 /-- **[Stacks, Tag 0GK0] for bounded below complexes with torsion cohomology.** Let `f : X ⟶ Y` be
 a separated morphism of finite type with a compactification `j`, let `Λ` be a ring and let
@@ -99,7 +99,7 @@ variable (Λ : Type) [Ring Λ]
 fibres of `f̄ : X̄ ⟶ Y`, for a compactification `j` of `f`. For `E` in `D⁺_{tors}(X_étale, Λ)`
 with `E ≤ b`, `Rf_! E ≤ b + 2d`. -/
 theorem isLE_derivedLowerShriekUnbounded_obj_of_fibre_le {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (d : ℕ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (d : ℕ)
     (hd : ∀ y : Y, topologicalKrullDim (j.toBase.fiber y) ≤ d)
     (E : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (hE : DerivedCategoryB.derivedCategoryBPlus (IsTorsionEtaleModule.{u, 0} Λ X) E) (b : ℤ)
@@ -187,7 +187,7 @@ theorem isTorsionConstructiblePlus_derivedLowerShriekUnbounded_of_isUnit_natCast
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (hK : IsTorsionConstructibleEtaleComplexPlus Λ K) :
     IsTorsionConstructibleEtaleComplexPlus Λ ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K) :=
   isTorsionConstructibleEtaleComplexPlus_derivedLowerShriekUnbounded_of_affineLine_of_isUnit.{u, 0}
@@ -219,7 +219,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_isUnit_natCas
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X))
     (hK : IsConstructibleEtaleComplex Λ K) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K) :=
   isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_affineLine_of_isUnit.{u, 0} Λ

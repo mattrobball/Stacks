@@ -26,16 +26,17 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe w' u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- A family of module maps `N ⟶ Mₙ` identifying `N` with `∏ Mₙ` carries injectivity of
 `O(∏ Mₙ) → ∏ O(Mₙ)` to injectivity of `O(N) → ∏ O(Mₙ)`. -/
@@ -131,3 +132,4 @@ theorem hasLiftOfCountableProductsOfFiniteType_of_obstruction
 end Deformation.Artin
 
 end
+end Stacks

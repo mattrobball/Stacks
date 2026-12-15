@@ -93,11 +93,11 @@ public def CoherentTriple.cokernelTriple {T S : CoherentTriple A f} (φ : T.Hom 
   coherent_F := by
     have := T.coherent_F
     have := S.coherent_F
-    exact _root_.SheafOfModules.cokernel_isCoherent φ.onPunctured
+    exact SheafOfModules.cokernel_isCoherent φ.onPunctured
   coherent_F₀ := by
     have := T.coherent_F₀
     have := S.coherent_F₀
-    exact _root_.SheafOfModules.cokernel_isCoherent φ.onClosedFibre
+    exact SheafOfModules.cokernel_isCoherent φ.onClosedFibre
   torsionFree := htf
   alpha := CoherentTriple.cokernelAlpha φ
 
@@ -133,10 +133,10 @@ public theorem CoherentTriple.shortExact_cokernelHom {T S : CoherentTriple A f} 
   zero_closedFibre := cokernel.condition φ.onClosedFibre
   punctured := by
     have := hmono
-    exact ShortComplex.shortExact_mk_cokernel_π φ.onPunctured
+    exact CategoryTheory.ShortComplex.shortExact_mk_cokernel_π φ.onPunctured
   closedFibre := by
     have := hmono₀
-    exact ShortComplex.shortExact_mk_cokernel_π φ.onClosedFibre
+    exact CategoryTheory.ShortComplex.shortExact_mk_cokernel_π φ.onClosedFibre
 
 /-- `Stacks.Algebraization.CoherentTriple.shortExact_cokernelHom` as an existence statement: a
 monomorphism of coherent triples with `f`-torsion-free quotient on the punctured spectrum has a

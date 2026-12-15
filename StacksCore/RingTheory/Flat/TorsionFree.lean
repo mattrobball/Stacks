@@ -18,6 +18,7 @@ Tensor product, Submodule, Flatness
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 variable {K : Type u} [Field K]
@@ -49,7 +50,7 @@ lemma TensorProduct.submodule_tensor_inf_tensor_submodule
     have he := rTensor_exact c (LinearMap.exact_subtype_mkQ b) (Submodule.mkQ_surjective _)
     have : (Submodule.mkQ b).rTensor C (c.subtype.lTensor B z) = 0 := by
       obtain ⟨x, hx⟩ := hz.1
-      simp [← hx, ← LinearMap.rTensor_comp_apply, b.subtype_mkQ]
+      simp [← hx, ← LinearMap.rTensor_comp_apply, (Stacks.Submodule.subtype_mkQ (p := b))]
     rw [← LinearMap.comp_apply, ← hsq2, LinearMap.comp_apply,
       (map_eq_zero_iff _ (Module.Flat.lTensor_preserves_injective_linearMap
       _ c.subtype_injective)), ← LinearMap.mem_ker, he.linearMap_ker_eq] at this
@@ -59,3 +60,4 @@ lemma TensorProduct.submodule_tensor_inf_tensor_submodule
   · rintro _ ⟨x, rfl⟩
     exact ⟨⟨c.subtype.lTensor _ x, by simp [← LinearMap.rTensor_comp_lTensor]⟩,
       ⟨b.subtype.rTensor _ x, by simp [← LinearMap.lTensor_comp_rTensor]⟩⟩
+end Stacks

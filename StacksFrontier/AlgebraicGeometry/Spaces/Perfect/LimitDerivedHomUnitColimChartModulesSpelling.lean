@@ -62,15 +62,17 @@ section.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z : AlgebraicSpaces B S hS}
 
@@ -86,16 +88,16 @@ theorem comp_eq_of_moduleSheafFunctor_map_comp_eq (W : AlgebraicSpaces B S hS)
     {M N P Q R : Modules.{u, u} B S hS W.obj W.property} (a : M ⟶ N) (b : N ⟶ P) (c : M ⟶
         Q) (d : Q ⟶ R)
     (e : R ⟶ P)
-    (h : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map a ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map b =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map d ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map e) :
+    (h : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map a ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map b =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map d ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map e) :
     a ≫ b = c ≫ d ≫ e :=
   Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor
     (R := structureRingSheaf B S hS W) (α := a ≫ b) (β := c ≫ d ≫ e)
     ((Functor.map_comp _ _ _).trans (h.trans
-      ((congrArg (fun t ↦ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫ t)
+      ((congrArg (fun t ↦ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map c ≫ t)
         (Functor.map_comp _ _ _).symm).trans (Functor.map_comp _ _ _).symm)))
 
 /-- **The composition law for the chart comparison of the direct images of `𝒪`-modules, on a
@@ -174,3 +176,4 @@ theorem spacesEtaleModelModulesPullbackHom_cocycle (f : X ⟶ Y) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

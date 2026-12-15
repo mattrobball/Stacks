@@ -40,6 +40,7 @@ index type must be finite but nothing else about it is used.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -47,6 +48,7 @@ open TensorProduct
 universe u v w
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- **A cocycle in `A ⊗[R] N` comes from `N`.**  If the two images of `x` in `A ⊗[R] (A ⊗[R] N)`
 agree then `x = 1 ⊗ₜ n` for some `n : N`. -/
@@ -176,3 +178,4 @@ theorem existsUnique_forall_tmul_one_eq
 end Module.Descent
 
 end
+end Stacks

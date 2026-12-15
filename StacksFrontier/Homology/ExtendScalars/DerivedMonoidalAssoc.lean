@@ -87,9 +87,10 @@ transparency, which makes `rw` fail to see patterns that are present.
 * [The Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -97,13 +98,14 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 variable {S : Type u} [CommRing S] (T : DerivedTensorProduct S)
 
 /-- Two objects of `D(S)` presented as classes of K-flat complexes: their derived tensor product
 is compared with the class of the total tensor product of the representatives. -/
 noncomputable def pairComparisonIso {A B : DObj S}
-    (X Y : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat)
+    (X Y : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y) :
     (T.tensor.obj A).obj B ≅ DerivedCategory.Q.obj (X ⊗ Y) :=
   (T.tensor.obj A).mapIso b ≪≫ (T.tensor.mapIso a).app (DerivedCategory.Q.obj Y) ≪≫
@@ -113,7 +115,7 @@ noncomputable def pairComparisonIso {A B : DObj S}
 derived triple product is compared with the class of the left-bracketed total triple product of
 the representatives. -/
 noncomputable def tripleComparisonIsoLeft {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (T.tensor.obj ((T.tensor.obj A).obj B)).obj C ≅ DerivedCategory.Q.obj ((X ⊗ Y) ⊗ Z) :=
@@ -125,7 +127,7 @@ noncomputable def tripleComparisonIsoLeft {A B C : DObj S}
 derived triple product is compared with the class of the right-bracketed total triple product of
 the representatives. -/
 noncomputable def tripleComparisonIsoRight {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (T.tensor.obj A).obj ((T.tensor.obj B).obj C) ≅ DerivedCategory.Q.obj (X ⊗ Y ⊗ Z) :=
@@ -136,7 +138,7 @@ noncomputable def tripleComparisonIsoRight {A B C : DObj S}
 /-- The pair comparison, unfolded.  Stated so that it can be rewritten in one occurrence at a
 time, which `dsimp only [pairComparisonIso]` cannot do. -/
 private lemma pairComparisonIso_hom {A B : DObj S}
-    (X Y : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat)
+    (X Y : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y) :
     (pairComparisonIso T X Y hX hY a b).hom =
       (T.tensor.obj A).map b.hom ≫ (T.tensor.map a.hom).app (DerivedCategory.Q.obj Y) ≫
@@ -145,7 +147,7 @@ private lemma pairComparisonIso_hom {A B : DObj S}
 /-- The left triple comparison, unfolded one step, with the pair comparison it is built from
 left folded. -/
 private lemma tripleComparisonIsoLeft_hom_pair {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (tripleComparisonIsoLeft T X Y Z hX hY hZ a b c).hom =
@@ -156,7 +158,7 @@ private lemma tripleComparisonIsoLeft_hom_pair {A B C : DObj S}
 /-- The right triple comparison, unfolded one step, with the pair comparison it is built from
 left folded. -/
 private lemma tripleComparisonIsoRight_hom_pair {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (tripleComparisonIsoRight T X Y Z hX hY hZ a b c).hom =
@@ -175,7 +177,7 @@ product and an arbitrary `g` with that property; it is naturality of the compari
 first variable together with naturality of `T.tensor` applied to `c`. -/
 theorem map_app_comp_pairComparisonIso {A B C D : DObj S}
     (X Y Z W : CochainComplex (ModuleCat.{u} S) ℤ)
-    (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat) (hW : W.KFlat)
+    (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z)) (hW : (KFlat W))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) (d : D ≅ DerivedCategory.Q.obj W)
     (g : (T.tensor.obj A).obj B ⟶ D) (w : X ⊗ Y ⟶ W)
@@ -207,7 +209,7 @@ This is the right-hand whiskering of a lax monoidal comparison; it is
 `CochainComplex.DerivedTensor.map_app_comp_pairComparisonIso` in the other variable. -/
 theorem obj_map_comp_pairComparisonIso {A B C D : DObj S}
     (X Y Z W : CochainComplex (ModuleCat.{u} S) ℤ)
-    (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat) (hW : W.KFlat)
+    (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z)) (hW : (KFlat W))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) (d : D ≅ DerivedCategory.Q.obj W)
     (g : (T.tensor.obj B).obj C ⟶ D) (w : Y ⊗ Z ⟶ W)
@@ -230,7 +232,7 @@ theorem obj_map_comp_pairComparisonIso {A B C D : DObj S}
 /-- The left triple comparison, split into the part that is naturality of the derived associator
 along `(a, b, c)` and the part that is the comparison of `T` at the representatives. -/
 private lemma tripleComparisonIsoLeft_hom {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (tripleComparisonIsoLeft T X Y Z hX hY hZ a b c).hom =
@@ -249,7 +251,7 @@ private lemma tripleComparisonIsoLeft_hom {A B C : DObj S}
 /-- The right triple comparison, split into the part that is naturality of the derived associator
 along `(a, b, c)` and the part that is the comparison of `T` at the representatives. -/
 private lemma tripleComparisonIsoRight_hom {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (tripleComparisonIsoRight T X Y Z hX hY hZ a b c).hom =
@@ -274,7 +276,7 @@ It is the only property of the derived associator that a coherence stated at K-f
 representatives needs, and the form in which it is needed: in such a coherence the three objects
 are not the classes `Q X` but, say, their images under a functor. -/
 theorem derivedAssociatorIso_comp_tripleComparisonIsoRight {A B C : DObj S}
-    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : X.KFlat) (hY : Y.KFlat) (hZ : Z.KFlat)
+    (X Y Z : CochainComplex (ModuleCat.{u} S) ℤ) (hX : (KFlat X)) (hY : (KFlat Y)) (hZ : (KFlat Z))
     (a : A ≅ DerivedCategory.Q.obj X) (b : B ≅ DerivedCategory.Q.obj Y)
     (c : C ≅ DerivedCategory.Q.obj Z) :
     (derivedAssociatorIso T A B C).hom ≫
@@ -290,6 +292,7 @@ theorem derivedAssociatorIso_comp_tripleComparisonIsoRight {A B C : DObj S}
 end CochainComplex.DerivedTensor
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -507,3 +510,4 @@ theorem derivedMonoidalIso_inv_associativity (P L M : CochainComplex (ModuleCat.
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

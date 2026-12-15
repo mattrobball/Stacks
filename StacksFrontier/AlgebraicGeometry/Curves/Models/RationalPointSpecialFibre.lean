@@ -80,7 +80,7 @@ universe u
 
 /-- If the ground field maps isomorphically onto the global functions, then these form a
 one-dimensional space over it. -/
-theorem AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Module.finrank k Γ(X, ⊤) = 1 := by
@@ -94,14 +94,14 @@ namespace Stacks.Models
 /-- At a `k`-rational point the canonical map from `k` to the residue field, read through the
 global functions, is an isomorphism. -/
 theorem isIso_Γevaluation_of_isRationalPoint {k : Type u} [Field k] {Y : Scheme.{u}}
-    (f : Y ⟶ Spec (.of k)) (y : Y) (hy : IsRationalPoint f y) :
+    (f : Y ⟶ Spec (.of k)) (y : Y) (hy : AlgebraicGeometry.IsRationalPoint f y) :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.Γevaluation y) := by
   have key : Spec.preimage (Y.fromSpecResidueField y ≫ f) =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (Y.fromSpecResidueField y ≫ f).appTop ≫
         (Scheme.ΓSpecIso _).hom := by
     conv_rhs => rw [← Spec.map_preimage (Y.fromSpecResidueField y ≫ f)]
     rw [Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
-  rw [Scheme.Hom.comp_appTop, Category.assoc, fromSpecResidueField_appTop] at key
+  rw [Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.fromSpecResidueField_appTop] at key
   rw [← key]
   exact hy
 
@@ -134,7 +134,7 @@ private theorem isField_stalk_spec_field (k : Type u) [Field k] (y : Spec (.of k
 
 /-- At a `k`-rational point the residue field is separable over `k`, being `k` itself. -/
 theorem isTranscendentalSeparable_residueField_of_isRationalPoint {k : Type u} [Field k]
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) (y : Y) (hy : IsRationalPoint f y) :
+    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) (y : Y) (hy : AlgebraicGeometry.IsRationalPoint f y) :
     letI : Algebra k (Y.residueField y) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.Γevaluation y).hom.toAlgebra
     Algebra.IsTranscendentalSeparable k (Y.residueField y) := by
@@ -150,9 +150,9 @@ theorem isTranscendentalSeparable_residueField_of_isRationalPoint {k : Type u} [
 /-- **At a smooth `k`-rational point the local ring is regular** (Tag 00TV). -/
 theorem isRegularLocalRing_stalk_of_smoothAt_of_isRationalPoint {k : Type u} [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] (y : Y)
-    (hy : IsRationalPoint f y) (hsm : InfinitesimalLifting.SmoothAt f y) :
+    (hy : AlgebraicGeometry.IsRationalPoint f y) (hsm : InfinitesimalLifting.SmoothAt f y) :
     IsRegularLocalRing (Y.presheaf.stalk y) :=
-  (smoothAt_iff_isRegularLocalRing_stalk f y
+  (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk f y
     (isTranscendentalSeparable_residueField_of_isRationalPoint f y hy)).mp hsm
 
 /-- **A scheme over `k` whose global functions form a field and which has a `k`-rational point
@@ -160,7 +160,7 @@ has `H⁰ = k`.** The global functions embed into the residue field at the ratio
 is `k`. -/
 theorem isIso_globalSections_of_isField_of_isRationalPoint {k : Type u} [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) (hF : IsField Γ(Y, ⊤)) (y : Y)
-    (hy : IsRationalPoint f y) : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    (hy : AlgebraicGeometry.IsRationalPoint f y) : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   let := hF.toField
   have hiso := isIso_Γevaluation_of_isRationalPoint f y hy
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -176,9 +176,9 @@ If `ι : Y ⟶ X` induces an isomorphism `κ(ι y) ≅ κ(y)` and `ι y` is a `k
 then `y` is a `k`-rational point of `Y`. -/
 theorem isRationalPoint_comp {k : Type u} [Field k] {X Y : Scheme.{u}} (ι : Y ⟶ X)
     (f : X ⟶ Spec (.of k)) (y : Y) [IsIso (ι.residueFieldMap y)]
-    (h : IsRationalPoint f (ι y)) : IsRationalPoint (ι ≫ f) y := by
+    (h : AlgebraicGeometry.IsRationalPoint f (ι y)) : AlgebraicGeometry.IsRationalPoint (ι ≫ f) y := by
   have : IsIso (Spec.preimage (X.fromSpecResidueField (ι y) ≫ f)) := h
-  unfold IsRationalPoint
+  unfold AlgebraicGeometry.IsRationalPoint
   rw [← Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
     Category.assoc, Spec.preimage_comp, Spec.preimage_map]
   infer_instance
@@ -275,9 +275,9 @@ theorem smoothAt_specialFiberSection (a : Spec (.of S.R) ⟶ S.X) (ha : a ≫ S.
     InfinitesimalLifting.SmoothAt S.specialFiberToSpec
       ((specialFiberSection a ha).base (closedPoint (CommRingCat.of S.k))) := by
   set z := (specialFiberSection a ha).base (closedPoint (CommRingCat.of S.k))
-  have hrat : IsRationalPoint S.specialFiberToSpec z :=
-    isRationalPoint_base_of_comp_eq_id _ (specialFiberSection_toSpec a ha) _
-  refine (smoothAt_iff_isRegularLocalRing_stalk S.specialFiberToSpec z
+  have hrat : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec z :=
+    AlgebraicGeometry.isRationalPoint_base_of_comp_eq_id _ (specialFiberSection_toSpec a ha) _
+  refine (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk S.specialFiberToSpec z
     (isTranscendentalSeparable_residueField_of_isRationalPoint _ z hrat)).mpr ?_
   -- the points of the model and of the base below `z`
   set q := (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))).base
@@ -296,22 +296,22 @@ theorem smoothAt_specialFiberSection (a : Spec (.of S.R) ⟶ S.X) (ha : a ≫ S.
   obtain ⟨ϖ, hϖ, hϖ2⟩ := exists_uniformizer_stalk S _ (hs.trans hqc)
   -- the section splits the stalk map of the model
   let φ := (S.X_to_R.stalkMap (S.specialFiberι z)).hom
-  let ψ := a.stalkMapAt (S.X_to_R (S.specialFiberι z)) (S.specialFiberι z) has
+  let ψ := (AlgebraicGeometry.Scheme.Hom.stalkMapAt a (S.X_to_R (S.specialFiberι z)) (S.specialFiberι z) has)
   have : IsLocalHom ψ := by
     change IsLocalHom (eqToHom _ ≫ a.stalkMap _).hom
     infer_instance
   have hψφ : ψ.comp φ = RingHom.id _ := by
-    change ψ.comp (S.X_to_R.stalkMapAt (S.specialFiberι z) _ rfl) = _
-    rw [Scheme.Hom.stalkMapAt_comp]
+    change ψ.comp ((AlgebraicGeometry.Scheme.Hom.stalkMapAt S.X_to_R (S.specialFiberι z) _ rfl)) = _
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp]
     have hid : (𝟙 (Spec (.of S.R)) : Spec (.of S.R) ⟶ _) (S.X_to_R (S.specialFiberι z)) =
         S.X_to_R (S.specialFiberι z) := rfl
-    exact (Scheme.Hom.stalkMapAt_congr _ _ ha _ _ _ hid).trans
-      (Scheme.Hom.stalkMapAt_id' _ _ hid)
+    exact (AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ ha _ _ _ hid).trans
+      (AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ hid)
   obtain ⟨h1, h2, h3⟩ := map_mem_maximalIdeal_and_notMem_sq_of_retraction φ ψ hψφ hϖ hϖ2
-  refine isRegularLocalRing_stalk_of_ker_stalkMap_eq_span_singleton S.specialFiberι z h1 h2 ?_
+  refine AlgebraicGeometry.isRegularLocalRing_stalk_of_ker_stalkMap_eq_span_singleton S.specialFiberι z h1 h2 ?_
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) :=
     IsClosedImmersion.spec_of_surjective _ S.surjective_algebraMap_residueField
-  have hk := ker_stalkMap_pullback_fst S.X_to_R
+  have hk := AlgebraicGeometry.ker_stalkMap_pullback_fst S.X_to_R
     (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) z
   dsimp only at hk
   let := (isField_stalk_spec_field S.k
@@ -337,7 +337,7 @@ of the special fibre contains a `k`-rational point of `X_k`, then `H⁰(Cᵢ, �
 field finite over `k` (Tag 0C6P) which embeds into the residue field at that point. -/
 theorem isIso_globalSections_specialFiberComponent_of_isRationalPoint
     (Z : irreducibleComponents S.specialFiber) (x : S.specialFiber)
-    (hx : IsRationalPoint S.specialFiberToSpec x) (hxZ : x ∈ Z.val) :
+    (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x) (hxZ : x ∈ Z.val) :
     IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop) := by
   obtain ⟨y, rfl⟩ : x ∈ Set.range (S.specialFiberComponentι Z).base := by
     rwa [range_specialFiberComponentι]
@@ -417,16 +417,16 @@ theorem specialFiberMultiplicity_eq_one_of_isField (Z : irreducibleComponents S.
   have hker : RingHom.ker (S.specialFiberIdeal.subschemeι.stalkMap (e.hom ξ')).hom =
       maximalIdeal _ :=
     IsLocalRing.ker_eq_maximalIdeal _ (S.specialFiberIdeal.subschemeι.stalkMap_surjective _)
-  rw [IdealSheafData.ker_stalkMap_subschemeι_eq_stalk] at hker
+  rw [AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk] at hker
   have hpt : S.specialFiberIdeal.subschemeι (e.hom ξ') =
       (S.specialFiberComponentPrimeDivisor Z).genericPoint := by
     rw [← specialFiberι_specialFiberComponentGenericPoint, ← he]
     rfl
   have hstalk : ∀ (p : S.X) (hp : S.specialFiberIdeal.subschemeι (e.hom ξ') = p),
-      IdealSheafData.stalk S.specialFiberIdeal p = maximalIdeal (S.X.presheaf.stalk p) := by
+      AlgebraicGeometry.IdealSheafData.stalk S.specialFiberIdeal p = maximalIdeal (S.X.presheaf.stalk p) := by
     rintro p rfl
     exact hker
-  rw [RegularModelSituation.specialFiberMultiplicity, effectiveCartierMultiplicity,
+  rw [RegularModelSituation.specialFiberMultiplicity, AlgebraicGeometry.effectiveCartierMultiplicity,
     hstalk _ hpt]
   have : IsSimpleModule (S.X.presheaf.stalk (S.specialFiberComponentPrimeDivisor Z).genericPoint)
       (S.X.presheaf.stalk (S.specialFiberComponentPrimeDivisor Z).genericPoint ⧸
@@ -441,7 +441,7 @@ component of `X_k` through `x`. Then `H⁰(Cᵢ, 𝒪_{Cᵢ}) = k` and the multi
 `X_k` is one. The local ring `𝒪_{X_k, x}` is regular, hence a domain, so its localization at the
 generic point of `Cᵢ` is a field, and `X_k` is reduced there. -/
 theorem isIso_globalSections_specialFiberComponent_and_specialFiberMultiplicity_eq_one
-    (x : S.specialFiber) (hx : IsRationalPoint S.specialFiberToSpec x)
+    (x : S.specialFiber) (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
     (Z : irreducibleComponents S.specialFiber) (hxZ : x ∈ Z.val) :
     IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop) ∧
@@ -459,22 +459,22 @@ irreducible component `Cᵢ` of `X_k` through `x` has `H⁰(Cᵢ, 𝒪_{Cᵢ}) =
 `mᵢ = 1`. -/
 theorem exists_isRationalPoint_smoothAt_specialFiber (p : Spec (.of S.K) ⟶ S.C)
     (hp : p ≫ S.C_to_K = 𝟙 _) :
-    ∃ x : S.specialFiber, IsRationalPoint S.specialFiberToSpec x ∧
+    ∃ x : S.specialFiber, AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x ∧
       InfinitesimalLifting.SmoothAt S.specialFiberToSpec x ∧
       ∀ Z : irreducibleComponents S.specialFiber, x ∈ Z.val →
         IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop) ∧
           S.specialFiberMultiplicity Z = 1 := by
   obtain ⟨a, ha⟩ := S.exists_section_of_rationalPoint p hp
-  have hx : IsRationalPoint S.specialFiberToSpec
+  have hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec
       ((specialFiberSection a ha).base (closedPoint (CommRingCat.of S.k))) :=
-    isRationalPoint_base_of_comp_eq_id _ (specialFiberSection_toSpec a ha) _
+    AlgebraicGeometry.isRationalPoint_base_of_comp_eq_id _ (specialFiberSection_toSpec a ha) _
   have hsm := smoothAt_specialFiberSection a ha
   exact ⟨_, hx, hsm, fun Z hxZ =>
     isIso_globalSections_specialFiberComponent_and_specialFiberMultiplicity_eq_one _ hx hsm Z hxZ⟩
 
 /-! ### Part (3): the global functions of the special fibre -/
 
-open Scheme.IdealSheafData (prod_pow_le_prod_pow_of_le prod_pow_succ_at) in
+open _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData (prod_pow_le_prod_pow_of_le prod_pow_succ_at) in
 /-- **Adding components of positive intersection keeps the global functions injective.** Let
 `Z₀` be a component of multiplicity one and suppose that for every coefficient family
 `a ≤ m` with `a_{Z₀} = 1` and `a ≠ m` some component `W` with `a_W < m_W` has
@@ -615,21 +615,21 @@ theorem isIso_globalSections_specialFiber_of_injective (Z : irreducibleComponent
 `χ(C, 𝒪_C) = χ(X_k, 𝒪_{X_k})`: both curves have `χ = 1 - g`. -/
 theorem genus_specialFiber_eq_of_eulerCharacteristic_eq
     [IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ S.specialFiberToSpec.appTop)]
-    (hχ : eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+    (hχ : AlgebraicGeometry.eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         (SheafOfModules.unit S.specialFiber.ringCatSheaf)) :
-    genus S.specialFiberToSpec = genus S.C_to_K := by
+    AlgebraicGeometry.genus S.specialFiberToSpec = AlgebraicGeometry.genus S.C_to_K := by
   have h1 := one_sub_genus_curve_eq_eulerCharacteristic S
-  have h2 := one_sub_genus_eq_eulerCharacteristic_unit S.k S.specialFiberToSpec
+  have h2 := AlgebraicGeometry.one_sub_genus_eq_eulerCharacteristic_unit S.k S.specialFiberToSpec
     (S.toRegularModelSituation.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le
-    (finrank_globalSections_eq_one_of_isIso S.k S.specialFiberToSpec)
+    (AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso S.k S.specialFiberToSpec)
   omega
 
 /-- **Part (3) of [Stacks, Tag 0CE8], the global functions.** At a smooth `k`-rational point `x`
 of `X_k`, `H⁰(X_k, 𝒪_{X_k}) = k`: the component `C₀` through `x` has `m₀ = 1` and
 `H⁰(C₀, 𝒪) = k`, and the global functions of `X_k` embed into those of `C₀`. -/
 theorem isIso_globalSections_specialFiber_of_smoothAt (x : S.specialFiber)
-    (hx : IsRationalPoint S.specialFiberToSpec x)
+    (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x) :
     IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ S.specialFiberToSpec.appTop) := by
   let Z₀ : irreducibleComponents S.specialFiber :=
@@ -655,13 +655,13 @@ the genus is `AlgebraicGeometry.genus`, `dim H¹(𝒪)` over the base field. -/
 through x, H⁰(X_k) = k and g(X_k) = g(C)"]
 theorem exists_isRationalPoint_smoothAt_specialFiber_and_genus_eq (p : Spec (.of S.K) ⟶ S.C)
     (hp : p ≫ S.C_to_K = 𝟙 _) :
-    (∃ x : S.specialFiber, IsRationalPoint S.specialFiberToSpec x ∧
+    (∃ x : S.specialFiber, AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x ∧
       InfinitesimalLifting.SmoothAt S.specialFiberToSpec x ∧
       ∀ Z : irreducibleComponents S.specialFiber, x ∈ Z.val →
         IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop) ∧
           S.specialFiberMultiplicity Z = 1) ∧
     IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ S.specialFiberToSpec.appTop) ∧
-      genus S.specialFiberToSpec = genus S.C_to_K := by
+      AlgebraicGeometry.genus S.specialFiberToSpec = AlgebraicGeometry.genus S.C_to_K := by
   obtain ⟨x, hx, hsm, h2⟩ := S.exists_isRationalPoint_smoothAt_specialFiber p hp
   have := isIso_globalSections_specialFiber_of_smoothAt x hx hsm
   exact ⟨⟨x, hx, hsm, h2⟩, this,

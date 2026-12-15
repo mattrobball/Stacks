@@ -30,9 +30,9 @@ neighbourhood, hence `𝒪_{X, x}`, is Gorenstein.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ private theorem isCohenMacaulayLocalRing_stalk_iff {X : Scheme.{u}} [IsLocallyNo
     (U : X.Opens) (y : U.toScheme) :
     IsCohenMacaulayLocalRing (U.toScheme.presheaf.stalk y) ↔
       IsCohenMacaulayLocalRing (X.presheaf.stalk y.val) :=
-  _root_.isCohenMacaulayLocalRing_iff_of_ringEquiv (U.stalkIso y).commRingCatIsoToRingEquiv
+  isCohenMacaulayLocalRing_iff_of_ringEquiv (U.stalkIso y).commRingCatIsoToRingEquiv
 
 /-- **An affine Cohen–Macaulay neighbourhood.** Let `A` be a regular local ring, `f : X ⟶ Spec A`
 locally of finite type and `x ∈ X` a point with Cohen–Macaulay local ring. Then `x` has an affine
@@ -66,7 +66,7 @@ theorem exists_isAffineOpen_isCohenMacaulay {A : Type u} [CommRing A] [IsRegular
   obtain ⟨U₀, hU₀, hxU₀, -⟩ := hbasis _ (Set.mem_univ x) isOpen_univ
   have : IsAffine U₀.toScheme := hU₀
   let h₀ : U₀.toScheme ⟶ Spec (.of A) := U₀.ι ≫ f
-  obtain ⟨j, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine h₀
+  obtain ⟨j, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine h₀
   have hK := isDualizingComplex_upperShriek_obj (ftsHomToBase h₀) j _
     (isDualizingComplex_derivedStructureSheaf_spec A)
   have hopen := isOpen_setOf_isCohenMacaulayLocalRing (X := U₀.toScheme) _ hK
@@ -89,8 +89,8 @@ dimension at most one: such a point is not a specialization of `x`, the dimensio
 ring being monotone along specialization. -/
 theorem etaleAt_of_ringKrullDim_le_one {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     (hx : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x))
-    (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) (z : X)
-    (hz : ringKrullDim (X.presheaf.stalk z) ≤ 1) : EtaleAt f z := by
+    (het : ∀ z : X, z ∉ closure ({x} : Set X) → AlgebraicGeometry.EtaleAt f z) (z : X)
+    (hz : ringKrullDim (X.presheaf.stalk z) ≤ 1) : AlgebraicGeometry.EtaleAt f z := by
   refine het z fun hzx => ?_
   have hle := AlgebraicGeometry.ringKrullDim_stalk_le_of_specializes
     (specializes_iff_mem_closure.mpr hzx)
@@ -106,7 +106,7 @@ theorem isGorensteinLocalRing_stalk_of_isCohenMacaulay {A : Type u} [CommRing A]
     [IsRegularLocalRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsAffine X]
     [LocallyOfFiniteType f] (hCM : AlgebraicGeometry.IsCohenMacaulay X) (x : X)
     (hx : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x))
-    (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) :
+    (het : ∀ z : X, z ∉ closure ({x} : Set X) → AlgebraicGeometry.EtaleAt f z) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f

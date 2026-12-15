@@ -67,17 +67,19 @@ proved; the clause-level registrations that use this file are on Stacks 0GZV, in
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigAffineFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The topology of the big affine `τ`-site of `S`, carried by the affine objects of the big
 fppf category over `S`.
@@ -156,3 +158,4 @@ end BigAffineFppf
 end AlgebraicGeometry
 
 end
+end Stacks

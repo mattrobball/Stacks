@@ -80,9 +80,10 @@ analogue of that lemma, through a private one mirroring it.
 * [Stacks Project, Tag 0444](https://stacks.math.columbia.edu/tag/0444)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u
@@ -90,13 +91,13 @@ universe u
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_actionGroupoidPointwisePoints
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
+    {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_actionGroupoidPointwisePoints
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-    {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {X Y Z : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_actionGroupoidPointwisePoints.has_limit _
 
@@ -164,8 +165,8 @@ of the arrow and object presheaves and of the source, target and composition map
 private theorem composableToPullback_comp_cast
     {O O' R R' : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
     (hO : O = O') (hR : R = R') {s t : R ⟶ O} {s' t' : R' ⟶ O'}
-    (hs : HEq s s') (ht : HEq t t') {c : pullback s t ⟶ R}
-    {c' : pullback s' t' ⟶ R'} (hc : HEq c c')
+    (hs : HEq s s') (ht : HEq t t') {c : Limits.pullback s t ⟶ R}
+    {c' : Limits.pullback s' t' ⟶ R'} (hc : HEq c c')
     (T : (BigFppfOver 𝒞 S hS)ᵒᵖ)
     (a b : R.obj T) (h : s.app T a = t.app T b)
     (a' b' : R'.obj T)
@@ -187,7 +188,7 @@ private theorem composableToPullback_comp_cast
 /-- The pointwise groupoid fibration of the action groupoid of an action of a group algebraic
 space. -/
 abbrev actionPointwiseCategory : BasedCategory (BigFppfOver 𝒞 S hS) :=
-  presheafOfGroupoids
+  CategoryTheory.presheafOfGroupoids
     (Stack.evaluationGroupoidFunctor
       (groupoidOfAction ⟨B, hB⟩ G.obj.X X G.property hX).groupoid.toGroupoidInFunctors)
 
@@ -380,11 +381,11 @@ theorem actionPointwiseArrow_comp
       (E.evaluationArrowEquiv (op A.base) A.fiber _ f.fiber).property.2.symm
   have hraw : (E.evaluationArrowEquiv (op A.base) A.fiber _ (f ≫ g).fiber).val =
       E.compose (op A.base) (E.arrows.map f.base.op q) r hst := by
-    have hz := PresheafOfCategories.pullback_comp_obj
+    have hz := CategoryTheory.PresheafOfCategories.pullback_comp_obj
       (Stack.evaluationGroupoidFunctor E ⋙ Grpd.forgetToCat) f.base g.base A''.fiber
     have hcf : ((f ≫ g) : A ⟶ A'').fiber =
         (f.fiber ≫ (Deformation.evaluationMap E f.base.op).map g.fiber) ≫ eqToHom hz :=
-      (PresheafOfCategories.comp_fiber _ f g).trans (Category.assoc _ _ _).symm
+      (CategoryTheory.PresheafOfCategories.comp_fiber _ f g).trans (Category.assoc _ _ _).symm
     -- `hcf` is applied by `congrArg` rather than by `rw`: the arrow it rewrites also fixes the
     -- target object of `evaluationArrowEquiv`, so the motive `rw` builds is dependent and deciding
     -- it type-correct is what exhausts the budget.  Both sides of `hcf` have the same type, so
@@ -410,7 +411,7 @@ theorem actionPointwiseArrow_comp
     change (pullback.snd G.obj.X.hom X.hom).app _
       ((G.obj.X ⊗ X).left.map _ _) = _
     change (pullback.snd G.obj.X.hom X.hom).app _
-      ((pullback G.obj.X.hom X.hom).map _ _) = _
+      ((Limits.pullback G.obj.X.hom X.hom).map _ _) = _
     rw [NatTrans.naturality_apply, actionPointwiseArrow_source hB G X hX g,
       actionPointwiseArrow_target hB G X hX f]
   have hcast := composableToPullback_comp_cast
@@ -529,3 +530,4 @@ theorem actionPointwiseMorphism_ext
 end AlgebraicGeometry.Space
 
 end
+end Stacks

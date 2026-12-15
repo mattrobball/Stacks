@@ -53,13 +53,15 @@ rational functions to `Multiplicative ℤ`.
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -67,7 +69,7 @@ attribute [local instance] pointTopology
 
 section OrdZpow
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hdec : IsDecentSpace B S hS Y) (Z : PrimeDivisor B S hS Y)
     [Nontrivial ↥(Z.genericHenselianLocalRing B S hS hY hdec)]
@@ -193,3 +195,4 @@ end Family
 end AlgebraicGeometry.Space
 
 end
+end Stacks

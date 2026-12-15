@@ -215,23 +215,23 @@ instance [Flat sA] [Flat sB] : Flat (tensorPr₂₄ sA sA' sB sB') :=
 
 omit [LocallyOfFiniteType sA] [LocallyOfFiniteType sB] in
 /-- `pr₁₃` has the relative dimension `e' + d'` of `A' × B'`. -/
-theorem relativeDimension_tensorPr₁₃ {d' e' : ℕ} (hA' : RelativeDimension sA' d')
-    (hB' : RelativeDimension sB' e') : RelativeDimension (tensorPr₁₃ sA sA' sB sB') (e' + d') :=
-  RelativeDimension.of_isPullback (isPullback_tensorPr₁₃_tensorPr₂₄ sA sA' sB sB').flip
+theorem relativeDimension_tensorPr₁₃ {d' e' : ℕ} (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') : AlgebraicGeometry.RelativeDimension (tensorPr₁₃ sA sA' sB sB') (e' + d') :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_tensorPr₁₃_tensorPr₂₄ sA sA' sB sB').flip
     (relativeDimension_prodBase k sA' sB' hA' hB')
 
 omit [LocallyOfFiniteType sA'] [LocallyOfFiniteType sB'] in
 /-- `pr₂₄` has the relative dimension `e + d` of `A × B`. -/
-theorem relativeDimension_tensorPr₂₄ {d e : ℕ} (hA : RelativeDimension sA d)
-    (hB : RelativeDimension sB e) : RelativeDimension (tensorPr₂₄ sA sA' sB sB') (e + d) :=
-  RelativeDimension.of_isPullback (isPullback_tensorPr₁₃_tensorPr₂₄ sA sA' sB sB')
+theorem relativeDimension_tensorPr₂₄ {d e : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d)
+    (hB : AlgebraicGeometry.RelativeDimension sB e) : AlgebraicGeometry.RelativeDimension (tensorPr₂₄ sA sA' sB sB') (e + d) :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_tensorPr₁₃_tensorPr₂₄ sA sA' sB sB')
     (relativeDimension_prodBase k sA sB hA hB)
 
 /-- `(A × A') × (B × B')` has dimension `(e' + e) + (d' + d)`. -/
-theorem relativeDimension_tensorBase {d d' e e' : ℕ} (hA : RelativeDimension sA d)
-    (hA' : RelativeDimension sA' d') (hB : RelativeDimension sB e)
-    (hB' : RelativeDimension sB' e') :
-    RelativeDimension (tensorBase sA sA' sB sB') ((e' + e) + (d' + d)) :=
+theorem relativeDimension_tensorBase {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d)
+    (hA' : AlgebraicGeometry.RelativeDimension sA' d') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') :
+    AlgebraicGeometry.RelativeDimension (tensorBase sA sA' sB sB') ((e' + e) + (d' + d)) :=
   relativeDimension_prodBase k (prodBase sA sA') (prodBase sB sB')
     (relativeDimension_prodBase k sA sA' hA hA') (relativeDimension_prodBase k sB sB' hB hB')
 
@@ -241,8 +241,8 @@ variable [Smooth sA] [Smooth sA'] [Smooth sB] [Smooth sB'] (Δ : DiagonalClassFa
 `B`, `B'` of dimensions `d`, `d'`, `e`, `e'` and `c ∈ A_{e-r}(A × B)`, `c' ∈ A_{e'-r'}(A' × B')`: a
 class in `A_{(e+e')-(r+r')}((A × A') × (B × B'))`, as a `ℤ`-bilinear map. The product is formed
 with the diagonal class `Δ` of `(A × A') × (B × B')`. -/
-def tensorInt {d d' e e' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e') (r r' : ℤ) :
+def tensorInt {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e') (r r' : ℤ) :
     chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r) →ₗ[ℤ]
       chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r') →ₗ[ℤ]
         chowGroup (fieldChowSituation k) (tensorBase sA sA' sB sB')
@@ -268,8 +268,8 @@ def tensorInt {d d' e e' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeDim
 `Corrʳ(A, B) × Corr^{r'}(A', B') ⟶ Corr^{r+r'}(A × A', B × B')`,
 `(c, c') ↦ pr₁₃^* c · pr₂₄^* c'`, as a `ℚ`-bilinear map, for `A`, `A'`, `B`, `B'` of dimensions
 `d`, `d'`, `e`, `e'`. -/
-def tensorBlock {d d' e e' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e') (r r' : ℤ) :
+def tensorBlock {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e') (r r' : ℤ) :
     Correspondence (fieldChowSituation k) sA sB e r →ₗ[ℚ]
       Correspondence (fieldChowSituation k) sA' sB' e' r' →ₗ[ℚ]
         Correspondence (fieldChowSituation k) (prodBase sA sA') (prodBase sB sB')
@@ -278,9 +278,9 @@ def tensorBlock {d d' e e' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeD
 
 /-- On pure tensors, `tensorBlock` is `tensorInt` with the rational coefficients multiplied. -/
 @[simp]
-theorem tensorBlock_tmul {d d' e e' : ℕ} (hA : RelativeDimension sA d)
-    (hA' : RelativeDimension sA' d') (hB : RelativeDimension sB e)
-    (hB' : RelativeDimension sB' e') (r r' : ℤ) (q q' : ℚ)
+theorem tensorBlock_tmul {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d)
+    (hA' : AlgebraicGeometry.RelativeDimension sA' d') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') (r r' : ℤ) (q q' : ℚ)
     (c : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r')) :
     tensorBlock k sA sA' sB sB' Δ hA hA' hB hB' r r' (q ⊗ₜ[ℤ] c) (q' ⊗ₜ[ℤ] c') =
@@ -297,21 +297,21 @@ variable {S X X' : Scheme.{u}} (sX : X ⟶ S) (sX' : X' ⟶ S) [Smooth sX] [Smoo
 
 /-- Relative dimension is a property of the morphism, whatever the proof of local finite type. -/
 theorem relativeDimension_of_eq {V : Scheme.{u}} {f g : V ⟶ S} [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] (h : f = g) {n : ℕ} (hf : RelativeDimension f n) :
-    RelativeDimension g n := by
+    [LocallyOfFiniteType g] (h : f = g) {n : ℕ} (hf : AlgebraicGeometry.RelativeDimension f n) :
+    AlgebraicGeometry.RelativeDimension g n := by
   subst h; exact hf
 
 /-- An open subscheme over which a smooth morphism has relative dimension `n` lies in the part of
 relative dimension `n`. -/
 theorem range_subset_dimPart {V : Scheme.{u}} (j : V ⟶ X) [IsOpenImmersion j] {n : ℕ}
-    (h : RelativeDimension (j ≫ sX) n) : Set.range j ⊆ (dimPart sX n : Set X) := by
+    (h : AlgebraicGeometry.RelativeDimension (j ≫ sX) n) : Set.range j ⊆ (dimPart sX n : Set X) := by
   rintro _ ⟨v, rfl⟩
   obtain ⟨m, hm⟩ := (isClopenDecomposition_dimPart sX).exists_mem (j v)
-  have h₁ := topologicalKrullDimAt_fiber_eq_of_relativeDimension sX (dimPart sX m) m
+  have h₁ := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension sX (dimPart sX m) m
     (relativeDimension_partBase sX m) (j v) hm
-  have h₂ := topologicalKrullDimAt_fiber_eq_of_relativeDimension (j ≫ sX) ⊤ n
-    (RelativeDimension.comp_isOpenImmersion (⊤ : V.Opens).ι (j ≫ sX) h) v trivial
-  rw [fiberDimensionAt_comp_openImmersion j sX v, h₁] at h₂
+  have h₂ := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension (j ≫ sX) ⊤ n
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (⊤ : V.Opens).ι (j ≫ sX) h) v trivial
+  rw [AlgebraicGeometry.fiberDimensionAt_comp_openImmersion j sX v, h₁] at h₂
   have hmn : m = n := by exact_mod_cast h₂
   exact hmn ▸ hm
 

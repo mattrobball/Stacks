@@ -42,6 +42,7 @@ back from a locally Noetherian scheme.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -53,24 +54,25 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
-  (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 section StageBaseChange
 
-variable (j : Finset (affineRing hZ T)) {Xj : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable (j : Finset (affineRing hZ T)) {Xj : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
   (hXj : IsAlgebraicSpace B _ hZ Xj) (fj : Xj ⟶ (stageSystem hZ T).obj (op j))
   (hfj : IsFinitePresentation B _ hZ fj)
 
 /-- The base changes `X_j ×_{Spec Λ_j} Spec Λ_i`, `i ≥ j`, of a morphism of finite
 presentation `X_j ⟶ Spec Λ_j`, as a `DescentSituation`, with limit `X_j ×_{Spec Λ_j} T`. -/
-abbrev subringStageBaseChange : DescentSituation B (⊤_ Scheme.{u}) hZ hZ
+abbrev subringStageBaseChange : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
     (subringStageSituation hZ T j).Stages :=
   (subringStageSituation hZ T j).stagesBaseChangeAlong hXj
     (isQuasiCompactSpace_of_isFinitePresentation B _ hZ fj
@@ -82,7 +84,7 @@ abbrev subringStageBaseChange : DescentSituation B (⊤_ Scheme.{u}) hZ hZ
 /-- The base changes `X_j ×_{Spec Λ_j} Spec Λ_i` satisfy `SiteContainsBaseChangeLimits`: their
 diagrams of base changes to affine objects are those of the stages `Spec Λ_i`. -/
 theorem siteContainsBaseChangeLimits_subringStageBaseChange :
-    SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ
+    SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (subringStageBaseChange hZ T j hXj fj hfj).system :=
   ((stageSystem_siteContainsBaseChangeLimits hZ T).comp_subtypeGe j).baseChangeOverSystem
     _ fj
@@ -107,7 +109,7 @@ variable {hZ T}
 perfect objects `E_1, …, E_r`, the numerical invariants of an object of `Coh_{X/Y}` are everywhere
 locally pulled back from a locally Noetherian scheme. -/
 theorem isLocallyNoetherianPullbackAt_of_isAffine
-    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+    (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (eY : D.Y.obj ≅ yoneda.obj ((BigAffineFppf.inclusion _ _ hZ).obj T))
     (hf : IsSeparated B _ hZ D.f.hom) {r : ℕ}
     (E : Fin r → @DerivedCategory (Modules.{u, u} B _ hZ D.X.obj D.X.property) _ _
@@ -130,7 +132,7 @@ theorem isLocallyNoetherianPullbackAt_of_isAffine
   obtain ⟨i, F, hF, hFiso⟩ := Xs.exists_stage_derivedPullback_iso_of_perfectObjectsDescend
     (perfectObjectsDescend_subringStageBaseChange hZ T j.unop hXj fj hfjfp) e₁ E hE
   let ti := (DescentSituation.stagesToBase Sub).app (op i.val)
-  let Di : CoherentSituation B (⊤_ Scheme.{u}) hZ :=
+  let Di : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     { X := Xs.stage i.val
       Y := Sub.stage i.val.val
       f := ObjectProperty.homMk (pullback.fst ti fj)
@@ -164,7 +166,7 @@ theorem isLocallyNoetherianPullbackAt_of_isAffine
   let eE : ∀ l, E l ≅ E' l := fun l =>
     (hFiso l).some.symm ≪≫ (smallEtaleDerivedModulePullbackCongr B _ hZ hek.symm).app _ ≪≫
       ((smallEtaleDerivedModulePullbackCompIso B _ hZ e.hom _).app (F l)).symm
-  let hst := modulePullbackStabilityOfFinitePresentation B (⊤_ Scheme.{u}) hZ
+  let hst := modulePullbackStabilityOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   let A₀ := Di.baseChangeObject' hst gi
     (isoObject (D := Di.baseChange gi) (f' := D.f) D.finitePresentation e he hst A)
   have hχ : ∀ n, (ofDerivedTensorPowerProducts hf E hE P).numericalEuler A n =
@@ -188,3 +190,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

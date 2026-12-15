@@ -37,6 +37,7 @@ for on the side of the source.
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -44,31 +45,32 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes with dense range sends a generic point of its source to a generic
 point of its target. -/
-theorem isGenericPoint_apply_of_denseRange {X Y : Scheme.{u}} (h : X ⟶ Y)
+theorem isGenericPoint_apply_of_denseRange {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
     (hd : Dense (Set.range h)) {x : X} (hx : IsGenericPoint x Set.univ) :
     IsGenericPoint (h x) Set.univ := by
   have him := hx.image h.continuous
   rwa [Set.image_univ, hd.closure_eq] at him
 
 /-- A generic point of a scheme lies in every nonempty open subset of it. -/
-theorem mem_of_isGenericPoint_univ {Y : Scheme.{u}} {η : Y} (hη : IsGenericPoint η Set.univ)
+theorem mem_of_isGenericPoint_univ {Y : AlgebraicGeometry.Scheme.{u}} {η : Y} (hη : IsGenericPoint η Set.univ)
     {U : Set Y} (hU : IsOpen U) (hUne : U.Nonempty) : η ∈ U := by
   rw [hη.mem_open_set_iff hU, Set.univ_inter]
   exact hUne
 
 /-- The set theoretic fibre of a morphism of schemes over a point whose closure is the whole
 target is irreducible as soon as the scheme theoretic fibre there is. -/
-theorem isIrreducible_preimage_singleton {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+theorem isIrreducible_preimage_singleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     [IrreducibleSpace (f.fiber η)] : IsIrreducible (f ⁻¹' {η}) := by
   rw [← f.range_fiberι η, ← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _ (f.fiberι η).continuous.continuousOn
 
 /-- An open map between irreducible schemes sends the generic point to the generic point: its
 range is a nonempty open subset of the target, hence dense. -/
-theorem apply_genericPoint_of_isOpenMap {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
+theorem apply_genericPoint_of_isOpenMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
     [IrreducibleSpace Y] (hf : IsOpenMap f) : f (genericPoint X) = genericPoint Y := by
   have hrange : Dense (Set.range f) := by
     rw [← Set.image_univ]
@@ -80,7 +82,7 @@ theorem apply_genericPoint_of_isOpenMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Irredu
 /-- A morphism of schemes which is an open map onto an irreducible target and whose fibre over
 the generic point of the target is irreducible has irreducible source. -/
 @[ega "IV 2.3.5" "(iii), special case"]
-theorem irreducibleSpace_of_isOpenMap_of_irreducibleSpace_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem irreducibleSpace_of_isOpenMap_of_irreducibleSpace_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IrreducibleSpace Y] (hf : IsOpenMap f) (η : Y) (hη : IsGenericPoint η Set.univ)
     [IrreducibleSpace (f.fiber η)] : IrreducibleSpace X := by
   refine irreducibleSpace_of_isOpenMap_of_dense_isIrreducible_fiber hf ?_
@@ -90,3 +92,4 @@ theorem irreducibleSpace_of_isOpenMap_of_irreducibleSpace_fiber {X Y : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,11 +49,13 @@ isomorphism after base change (`Algebra.Presentation.isIso_tensorBaseChangeCompl
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] HasDerivedCategory.standard
@@ -118,9 +120,9 @@ theorem isZero_homology_of_tensorProduct_rightColumn
     (i : ℤ) (hi : -1 ≤ i) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) i).obj E) :=
   isZero_homology_of_tensorBaseChangeComplexMap (P := selfPresentation R B)
-    ((selfPresentation R B).epi_tensorBaseChangeComplexMap_f A)
-    ((selfPresentation R B).mono_tensorBaseChangeComplexMap_f A)
-    ((selfPresentation R B).projective_lichtenbaumSchlessingerComplex_X) hE i hi
+    ((Stacks.Algebra.Presentation.epi_tensorBaseChangeComplexMap_f (selfPresentation R B) A))
+    ((Stacks.Algebra.Presentation.mono_tensorBaseChangeComplexMap_f (selfPresentation R B) A))
+    ((Stacks.Algebra.Presentation.projective_lichtenbaumSchlessingerComplex_X (selfPresentation R B))) hE i hi
 
 /-- **The degree `-2` clause of Stacks 09DB.** Every object `E` in a distinguished triangle on the
 canonical map of the right column of Equation 92.15.0.1 has `H^{-2}(E) ≅ Tor_1^R(A, B)` as
@@ -130,10 +132,10 @@ def homologyNegTwoIsoTorOneOfRightColumn
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) (-2)).obj E ≅
       torOneTensorProductModule R A B :=
   homologyNegTwoIsoCokernel (P := selfPresentation R B)
-      ((selfPresentation R B).epi_tensorBaseChangeComplexMap_f A)
-      ((selfPresentation R B).mono_tensorBaseChangeComplexMap_f A)
-      ((selfPresentation R B).projective_lichtenbaumSchlessingerComplex_X) hE ≪≫
-    (selfPresentation R B).cokernelNegTwoIsoTorOne A
+      ((Stacks.Algebra.Presentation.epi_tensorBaseChangeComplexMap_f (selfPresentation R B) A))
+      ((Stacks.Algebra.Presentation.mono_tensorBaseChangeComplexMap_f (selfPresentation R B) A))
+      ((Stacks.Algebra.Presentation.projective_lichtenbaumSchlessingerComplex_X (selfPresentation R B))) hE ≪≫
+    (Stacks.Algebra.Presentation.cokernelNegTwoIsoTorOne (P := (selfPresentation R B)) A)
 
 /-- **Stacks 09DB**, for every cone `E` of the canonical map
 `L_{B/R} ⊗^L_B (A ⊗_R B) ⟶ L_{A ⊗_R B/A}` of the right column of Equation 92.15.0.1:
@@ -198,3 +200,4 @@ theorem canonicalTensorProductNineDiagram_upperRight_homology :
     ⟨homologyNegTwoCanonicalUpperRightIsoTorOne R A B⟩⟩
 
 end CommAlgCat
+end Stacks

@@ -47,21 +47,23 @@ initial object of each fibre of the forgetful functor.
 * [Stacks Project, Tag 08VK](https://stacks.math.columbia.edu/tag/08VK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.AffineEmptyChart
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.AffineEmptyChart
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-! ### Presentation in the coefficient universe -/
 
@@ -107,8 +109,8 @@ functor, as a sheaf of rings on the category of polynomial charts. Its underlyin
 abbrev liftedEtaleSheaf : Sheaf (topology Λ B hS X hX) CommRingCat.{u + 1} :=
   ((openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX)).sheafPushforwardContinuous
     CommRingCat.{u + 1} (topology Λ B hS X hX)
-      (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)).obj
-    (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)).obj
+    (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
 
 /-- The presheaf `(U ⟶ A) ↦ 𝒪_X(U)` is a sheaf for the inherited topology: the forgetful functor
 to the small étale site is continuous, and `𝒪_X` is a sheaf there. -/
@@ -162,27 +164,27 @@ inverse image is restriction along `u.op` and its direct image is the right adjo
 restriction. -/
 def liftedProjection : MorphismOfTopoi
     (Sheaf (topology Λ B hS X hX) (Type (u + 1)))
-    (Sheaf (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X) (Type (u + 1))) where
+    (Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (Type (u + 1))) where
   pushforward := (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
     (hX := hX)).sheafPushforwardCocontinuous (Type (u + 1)) (topology Λ B hS X hX)
-      (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
   inverseImage := (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
     (hX := hX)).sheafPushforwardContinuous (Type (u + 1)) (topology Λ B hS X hX)
-      (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
   adj := (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
     (hX := hX)).sheafAdjunctionCocontinuous (Type (u + 1)) (topology Λ B hS X hX)
-      (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
   preservesFiniteLimits := by
     have hcomp : PreservesFiniteLimits
         ((openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
           (hX := hX)).sheafPushforwardContinuous (Type (u + 1)) (topology Λ B hS X hX)
-            (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X) ⋙
+            (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) ⋙
           sheafToPresheaf (topology Λ B hS X hX) (Type (u + 1))) :=
       preservesFiniteLimits_of_natIso
         ((openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
           (hX := hX)).sheafPushforwardContinuousCompSheafToPresheafIso (Type (u + 1))
             (topology Λ B hS X hX)
-            (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)).symm
+            (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)).symm
     exact preservesFiniteLimits_of_reflects_of_preserves _
       (sheafToPresheaf (topology Λ B hS X hX) (Type (u + 1)))
 
@@ -191,7 +193,7 @@ theorem liftedProjection_inverseImage :
     (liftedProjection Λ B hS X hX).inverseImage =
       (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
         (hX := hX)).sheafPushforwardContinuous (Type (u + 1)) (topology Λ B hS X hX)
-          (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X) := rfl
+          (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) := rfl
 
 /-- The identity morphism of the topos of sheaves on the category of polynomial charts, the
 underlying geometric morphism of `i`. -/
@@ -209,17 +211,17 @@ def liftedIdentityTopos : MorphismOfTopoi
 operations along restriction of sheaves of sets is restriction of sheaves of rings. -/
 def liftedRestrictionIso :
     (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-        (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) ≅
+        (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) ≅
       liftedEtaleSheaf Λ B hS X hX :=
   restrictionCommRingIso (topology Λ B hS X hX)
-    (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX))
-    (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
+    (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
 
 /-- `π⁻¹𝒪_X` is the sheafification of `(U ⟶ A) ↦ 𝒪_X(U)`. -/
 def liftedPullbackIso :
     (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-        (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) ≅
+        (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) ≅
       liftedEtalePullbackSheaf Λ B hS X hX :=
   liftedRestrictionIso Λ B hS X hX ≪≫ sheafificationIso (liftedEtaleSheaf Λ B hS X hX)
 
@@ -287,8 +289,8 @@ theorem liftedBaseSheafMap_canonical (P : PolynomialChart Λ B hS X hX) :
           ((Functor.const (PolynomialChart Λ B hS X hX)ᵒᵖ).obj
             (liftRing.obj (CommRingCat.of Λ)))).app (Opposite.op P) ≫
         (liftedBaseSheafMap Λ B hS X hX).hom.app (Opposite.op P) =
-      liftRing.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map P.toBase.op) ≫
+      liftRing.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map P.toBase.op) ≫
         (toSheafify (topology Λ B hS X hX) (liftedAffinePresheaf Λ B hS X hX)).app
           (Opposite.op P) :=
   toSheafify_app_comp_sheafifyMap_app Λ B hS X hX _ _
@@ -302,8 +304,8 @@ theorem liftedBaseSheafMap_horizontal (P : PolynomialChart Λ B hS X hX) :
         (liftedBaseSheafMap Λ B hS X hX).hom.app (Opposite.op P) ≫
         ((presheafToSheaf (topology Λ B hS X hX) CommRingCat.{u + 1}).map
           (liftedEvaluation Λ B hS X hX)).hom.app (Opposite.op P) =
-      liftRing.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map (openPartToBase Λ B hS X P.openPart).op) ≫
+      liftRing.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map (openPartToBase Λ B hS X P.openPart).op) ≫
         (toSheafify (topology Λ B hS X hX) (liftedEtalePresheaf Λ B hS X hX)).app
           (Opposite.op P) := by
   rw [← Category.assoc, liftedBaseSheafMap_canonical]
@@ -321,7 +323,7 @@ def liftedHorizontalMapInverse :
     (inverseImageCommRingFunctor (liftedIdentityTopos Λ B hS X hX)).obj
       (liftedAffineSheaf Λ B hS X hX) ⟶
       (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-        (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) :=
+        (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩) :=
   (liftedIdentityRingIso Λ B hS X hX).hom ≫
     (presheafToSheaf (topology Λ B hS X hX) CommRingCat.{u + 1}).map
         (liftedEvaluation Λ B hS X hX) ≫
@@ -342,7 +344,7 @@ def liftedHorizontalHom :
     RingedToposHom
       ⟨PolynomialChart Λ B hS X hX, topology Λ B hS X hX,
         (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-          (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)⟩
+          (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)⟩
       ⟨PolynomialChart Λ B hS X hX, topology Λ B hS X hX, liftedAffineSheaf Λ B hS X hX⟩ where
   toToposHom := liftedIdentityTopos Λ B hS X hX
   fSharp := (commRingImageAdjunction (liftedIdentityTopos Λ B hS X hX)).homEquiv _ _
@@ -361,16 +363,17 @@ def liftedVerticalHom :
     RingedToposHom
       ⟨PolynomialChart Λ B hS X hX, topology Λ B hS X hX,
         (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-          (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)⟩
-      ⟨SmallEtale B (Spec (CommRingCat.of Λ)) hS X,
-        SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X,
-        smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩⟩ where
+          (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)⟩
+      ⟨SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X,
+        SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X,
+        smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩⟩ where
   toToposHom := liftedProjection Λ B hS X hX
   fSharp := (commRingImageAdjunction (liftedProjection Λ B hS X hX)).unit.app
-    (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
+    (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
 
 end
 
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

@@ -42,7 +42,8 @@ projections of the ambient site's square really do present a fibre product there
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -101,7 +102,7 @@ public lemma BigAffineH.isSite (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Conta
         (B.inclusion.map (π₂ i)) (K.map (E.2.f i)) (K.map g) := by
       simpa [K, G] using (hpb i).map B.inclusion
     have hAff (i : E.2.I₀) : IsAffine (B.inclusion.obj (P i)) := by
-      have : IsAffine (pullback (K.map (E.2.f i)) (K.map g)) := inferInstance
+      have : IsAffine (Limits.pullback (K.map (E.2.f i)) (K.map g)) := inferInstance
       exact IsAffine.of_isIso (hpbScheme i).isoPullback.hom
     let U₀ := (BigAffineH.inclusion B S hS).obj E.1
     let V₀ := (BigAffineH.inclusion B S hS).obj V
@@ -129,3 +130,4 @@ public lemma BigAffineH.isSite (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Conta
         exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (hpbScheme i) ‹_›
 
 end AlgebraicGeometry
+end Stacks

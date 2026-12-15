@@ -29,7 +29,8 @@ principal.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -157,3 +158,4 @@ theorem IsGorensteinLocalRing.exists_maximalIdeal_eq_span_singleton
   exact hC.mem_span_singleton_of_mul_eq_zero hdim hx0 (hsoc x hx) (hsoc y hy)
 
 end Dualizing
+end Stacks

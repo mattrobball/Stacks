@@ -33,9 +33,10 @@ twists `𝒪_X(-k)`, `0 ≤ k ≤ n`. These are the hypotheses of the cell appro
   `Hʲ(X, M(d)) = 0`, every morphism `𝒪_X(-d) ⟶ M[j]` is zero.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor
 
@@ -45,27 +46,28 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherent
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (n : ℕ)
 
 /-- **The test functors** `K ↦ RΓ(ℙⁿ_A, K(d))`, `D(𝒪_X) ⥤ D(A)`. -/
 abbrev testFunctor (d : ℤ) :
-    DerivedCategory (Proj (polyGrading A n)).Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
+    DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
   (derivedTwist A n d).functor ⋙ derivedGlobalSectionsOver (projToSpecCoeff A n)
 
 /-- The structure sheaf of `ℙⁿ_A` in degree zero, as the image of a cochain complex. -/
-abbrev unitObject : DerivedCategory (Proj (polyGrading A n)).Modules :=
+abbrev unitObject : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
   DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj
-    (CorepresentedRightDerived.single₀ (SheafOfModules.unit (Proj (polyGrading A n)).ringCatSheaf)))
+    (CategoryTheory.CorepresentedRightDerived.single₀ (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading A n)).ringCatSheaf)))
 
 /-- **The test objects** `𝒪_X(-k)[0]`, as the inverse twists of the structure sheaf. -/
-abbrev testObject (k : ℤ) : DerivedCategory (Proj (polyGrading A n)).Modules :=
+abbrev testObject (k : ℤ) : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
   (derivedTwist A n k).inverse.obj (unitObject A n)
 
 /-- The structure sheaf in degree zero. -/
 def unitObjectIso :
     unitObject A n ≅ (DerivedCategory.singleFunctor _ 0).obj
-      (SheafOfModules.unit (Proj (polyGrading A n)).ringCatSheaf) :=
+      (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading A n)).ringCatSheaf) :=
   (DerivedCategory.quotientCompQhIso _).app _ ≪≫
     ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _).symm
 
@@ -99,7 +101,7 @@ theorem isPseudoCoherent_testFunctor_testObject (d k : ℤ) (h : -(n : ℤ) ≤ 
     (-k + d) h).ofIso (testFunctorTestObjectIso A n d k).symm
 
 /-- Every class in `H⁰(X, M)` is the image of the class of `1` under a morphism `𝒪_X[0] ⟶ M`. -/
-theorem exists_hom_unitObject (M : DerivedCategory (Proj (polyGrading A n)).Modules)
+theorem exists_hom_unitObject (M : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules)
     (y : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj
       ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj M)) :
     ∃ (x : unitObject A n ⟶ M)
@@ -109,18 +111,18 @@ theorem exists_hom_unitObject (M : DerivedCategory (Proj (polyGrading A n)).Modu
         ((derivedGlobalSectionsOver (projToSpecCoeff A n)).map x)).hom z = y := by
   obtain ⟨x, hx⟩ := (bijective_derivedGlobalSectionsOver_homToHomology (projToSpecCoeff A n) M).2
     (ModuleCat.homOfElement _ y)
-  refine ⟨x, (CorepresentedRightDerived.unitDerived (globalSectionsOver (projToSpecCoeff A n))
-    (SheafOfModules.unit (Proj (polyGrading A n)).ringCatSheaf)
+  refine ⟨x, (CategoryTheory.CorepresentedRightDerived.unitDerived (globalSectionsOver (projToSpecCoeff A n))
+    (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading A n)).ringCatSheaf)
     (globalSectionsOverOne (projToSpecCoeff A n)) (derivedGlobalSectionsOver (projToSpecCoeff A n))
     (derivedGlobalSectionsOverUnit (projToSpecCoeff A n))).hom 1, ?_⟩
   have := congrArg (fun g => g.hom (1 : A)) hx
-  simp only [CorepresentedRightDerived.homToHomology, ModuleCat.hom_comp,
+  simp only [CategoryTheory.CorepresentedRightDerived.homToHomology, ModuleCat.hom_comp,
     LinearMap.comp_apply] at this
   exact this.trans ((ModuleCat.homOfElement_apply _ y 1).trans (one_smul A y))
 
 /-- **Classes come from shifted test objects.** Every class in `Hʲ(X, M(d))` is the image of a
 class under a morphism `𝒪_X(-d)[-j] ⟶ M`. -/
-theorem exists_hom_testObject (d : ℤ) (M : DerivedCategory (Proj (polyGrading A n)).Modules)
+theorem exists_hom_testObject (d : ℤ) (M : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules)
     (j : ℤ) (y : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
       ((testFunctor A n d).obj M)) :
     ∃ (x : (testObject A n d)⟦-j⟧ ⟶ M)
@@ -141,7 +143,7 @@ theorem exists_hom_testObject (d : ℤ) (M : DerivedCategory (Proj (polyGrading 
 `Hʲ(X, M(d)) = 0`, then every morphism `𝒪_X(-d) ⟶ M[j]` is zero: through the twist equivalence
 it is a morphism `𝒪_X ⟶ M(d)[j]`, and those are the classes in `H⁰(X, M(d)[j]) = Hʲ(X, M(d))`. -/
 theorem eq_zero_of_isZero_homology_testFunctor (d : ℤ)
-    (M : DerivedCategory (Proj (polyGrading A n)).Modules) (j : ℤ)
+    (M : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) (j : ℤ)
     (hM : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
       ((testFunctor A n d).obj M)))
     (x : testObject A n d ⟶ (shiftFunctor _ j).obj M) : x = 0 := by
@@ -160,3 +162,4 @@ theorem eq_zero_of_isZero_homology_testFunctor (d : ℤ)
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherent
 
 end
+end Stacks

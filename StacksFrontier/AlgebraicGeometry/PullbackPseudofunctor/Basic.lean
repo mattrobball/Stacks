@@ -106,7 +106,7 @@ which by `Adjunction.comp_unit_app` is the composite of units that
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Functor
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -100,9 +100,10 @@ restriction: the source has them standing, `k` being of finite type over `S` and
 * [Stacks Project, Tag 0ET0](https://stacks.math.columbia.edu/tag/0ET0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -110,7 +111,7 @@ namespace Deformation.Artin
 
 section FiberSquare
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -120,7 +121,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
-variable (q : Y ⥤ C) (c : q.ChoiceOfPullbacks)
+variable (q : Y ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (w : f ≫ i = g ≫ j)
 
@@ -148,13 +149,13 @@ private theorem fiberSquareComparison_iso_fac (x : q.Fiber Z) :
 
 /-- When `q` is fibred in groupoids, two lifts of one arrow with domains in the same fibre differ
 by an isomorphism of that fibre. -/
-private theorem exists_fiberIso_fac (hq : q.IsFiberedInGroupoids) (b : U ⟶ V) {a : Y}
+private theorem exists_fiberIso_fac (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (b : U ⟶ V) {a : Y}
     {z z' : q.Fiber U} (φ : z.val ⟶ a) (φ' : z'.val ⟶ a) [q.IsHomLift b φ] [q.IsHomLift b φ'] :
     ∃ e : z ≅ z', Fiber.fiberInclusion.map e.hom ≫ φ' = φ ∧
       Fiber.fiberInclusion.map e.inv ≫ φ = φ' :=
   have hc := (hq.isStronglyCartesian_homLift b φ).isCartesian_of_isStronglyCartesian
   have hc' := (hq.isStronglyCartesian_homLift b φ').isCartesian_of_isStronglyCartesian
-  ⟨_, fiberIsoOfCartesian_hom_fac b φ φ' hc hc', fiberIsoOfCartesian_inv_fac b φ φ' hc hc'⟩
+  ⟨_, CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac b φ φ' hc hc', CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac b φ φ' hc hc'⟩
 
 /-- When the comparison of a square is faithful, a morphism of the fibre over the fourth
 corner is determined by its two chosen restrictions. -/
@@ -168,10 +169,10 @@ private theorem fiberSquareComparison_hom_ext
   apply (fiberSquareComparison q c f g i j w).map_injective
   apply CategoricalPullback.hom_ext
   · change c.homMap i α = c.homMap i β
-    apply fiber_hom_ext_of_cartesian i (c.map i t) inferInstance
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian i (c.map i t) inferInstance
     simpa only [c.homMap_fac] using hi
   · change c.homMap j α = c.homMap j β
-    apply fiber_hom_ext_of_cartesian j (c.map j t) inferInstance
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian j (c.map j t) inferInstance
     simpa only [c.homMap_fac] using hj
 
 /-- When the comparison of a square is full, a compatible pair of morphisms of the two chosen
@@ -203,7 +204,7 @@ surjective, a pair of arrows out of an object of the fibre over the first corner
 completed to a commutative square of arrows into an object of the fibre over the fourth
 corner. -/
 private theorem fiberSquareComparison_glue
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).EssSurj]
     (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
     (α : x.val ⟶ y.val) (β : x.val ⟶ z.val)
@@ -227,7 +228,7 @@ private theorem fiberSquareComparison_glue
     Fiber.fiberInclusion.map e.inv.snd ≫ c.map j t, hγ, hδ, ?_⟩
   have hw := congrArg (fun m : c.obj f y ⟶ c.obj g (c.obj j t) =>
       Fiber.fiberInclusion.map m ≫ c.map g (c.obj j t) ≫ c.map j t) e.inv.w
-  simp only [Functor.ChoiceOfPullbacks.pullbackFunctor_map, Functor.map_comp,
+  simp only [CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor_map, Functor.map_comp,
     Category.assoc, fiberSquareComparison_iso_fac] at hw
   have hi : Fiber.fiberInclusion.map (c.homMap f e.inv.fst) ≫
       c.map f (c.obj i t) ≫ c.map i t =
@@ -260,7 +261,7 @@ private theorem fiberSquareComparison_glue
 is determined by its composites with one arrow from the fibre over the second corner and one
 arrow from the fibre over the third corner. -/
 private theorem fiberSquareComparison_hom_ext_of_lifts
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).Faithful]
     {s t : q.Fiber Z} (y : q.Fiber V) (z : q.Fiber W)
     (r : y.val ⟶ s.val) (s₂ : z.val ⟶ s.val)
@@ -278,7 +279,7 @@ private theorem fiberSquareComparison_hom_ext_of_lifts
 restrictions of an object of the fibre over the fourth corner factors through a morphism of
 that fibre. -/
 private theorem fiberSquareComparison_desc
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).Full]
     {s t : q.Fiber Z} (r : (c.obj i s).val ⟶ t.val) (s₂ : (c.obj j s).val ⟶ t.val)
     [q.IsHomLift i r] [q.IsHomLift j s₂]
@@ -290,9 +291,9 @@ private theorem fiberSquareComparison_desc
   obtain ⟨eα, hα, -⟩ := exists_fiberIso_fac q hq i r (c.map i t)
   obtain ⟨eβ, hβ, -⟩ := exists_fiberIso_fac q hq j s₂ (c.map j t)
   obtain ⟨γ, hγi, hγj⟩ := fiberSquareComparison_hom_exists q c f g i j w eα.hom eβ.hom (by
-    apply fiber_hom_ext_of_cartesian (g ≫ j) (c.map g (c.obj j t) ≫ c.map j t)
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ j) (c.map g (c.obj j t) ≫ c.map j t)
       (hq.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian
-    simp only [Functor.ChoiceOfPullbacks.pullbackFunctor_map, Functor.map_comp,
+    simp only [CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor_map, Functor.map_comp,
       Category.assoc, fiberSquareComparison_iso_fac]
     calc
       Fiber.fiberInclusion.map (c.homMap f eα.hom) ≫
@@ -308,7 +309,7 @@ private theorem fiberSquareComparison_desc
 of arrows into an object of the fibre over the fourth corner compatible with a pair of arrows
 out of the fibre over the first corner extends along a second such compatible pair. -/
 private theorem fiberSquareComparison_pointed_hom_exists
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).Full]
     {s t : q.Fiber Z} (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
     (α : x.val ⟶ y.val) (β : x.val ⟶ z.val)
@@ -356,7 +357,7 @@ arrow out of an object of the fibre over the fourth corner is determined by its 
 one arrow from the fibre over the second corner and one arrow from the fibre over the third
 corner. -/
 private theorem fiberSquareComparison_arrow_ext
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).Faithful]
     {s : q.Fiber Z} {b : Y} (h : Z ⟶ q.obj b)
     (y : q.Fiber V) (z : q.Fiber W)
@@ -381,7 +382,7 @@ private theorem fiberSquareComparison_arrow_ext
 compatible pair of arrows out of the fibres over the second and third corners factors through an
 arrow out of an object of the fibre over the fourth corner. -/
 private theorem fiberSquareComparison_pointed_arrow_exists
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(fiberSquareComparison q c f g i j w).Full]
     {s : q.Fiber Z} {b : Y} (h : Z ⟶ q.obj b)
     (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
@@ -443,7 +444,7 @@ This is `Deformation.Artin.SatisfiesRS` (Tag 07WP) with the chosen big fppf site
 `Over S`, which is the ambient base category the change-of-field functor of Tag 07WX is built
 over. The condition is stated for a given choice of pullbacks, on which it does not depend. -/
 public abbrev SatisfiesRSOver {X : Type v} [Category.{w} X] (q : X ⥤ Over S)
-    (c : q.ChoiceOfPullbacks) : Prop :=
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks q)) : Prop :=
   ∀ {U U' V V' : Over S} (i : U ⟶ U') (j : U ⟶ V) (i' : U' ⟶ V') (j' : V ⟶ V')
       (hw : i ≫ i' = j ≫ j'),
     OverIsArtinianLocal U → OverIsArtinianLocal U' →
@@ -773,7 +774,7 @@ variable (hxₗ : q.obj xₗ = Over.mk
 variable {η : xₗ ⟶ x₀}
 variable (hη : eqToHom (congrArg Over.left hxₗ).symm ≫ (q.map η).left ≫
   eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)))
-variable (c : q.ChoiceOfPullbacks)
+variable (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 
 /-- Reading off an equality of morphisms from an equality of their conjugates. -/
 theorem eq_of_conj_eq {C : Type*} [Category C] {W W' Z Z' : C}
@@ -898,7 +899,7 @@ include hη in
 satisfies (RS): the reversed arrow of a morphism of the change-of-fields category is determined
 by its restrictions to `Spec C` and to `Spec k`. -/
 public theorem changeOfFieldFunctor_faithful
-    (hq : q.IsFiberedInGroupoids) (hRS : SatisfiesRSOver q c)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hRS : SatisfiesRSOver q c)
     (hfinK : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hqcK : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hfinL : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
@@ -988,7 +989,7 @@ include hη in
 satisfies (RS): a morphism of the restricted deformations is glued from its two restrictions to
 a reversed arrow over the comparison algebra. -/
 public theorem changeOfFieldFunctor_full
-    (hq : q.IsFiberedInGroupoids) (hRS : SatisfiesRSOver q c)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hRS : SatisfiesRSOver q c)
     (hfinK : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hqcK : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hfinL : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
@@ -1132,7 +1133,7 @@ include hη in
 deformation of `x₀` over the comparison algebra `C ×_l k`: condition (RS) glues it with `x₀`
 along `x_{l,0}`. -/
 theorem exists_deformation_glue
-    (hq : q.IsFiberedInGroupoids) (hRS : SatisfiesRSOver q c)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hRS : SatisfiesRSOver q c)
     (hfinK : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hqcK : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hfinL : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
@@ -1215,7 +1216,7 @@ of field, compatibly with the two distinguished arrows, is isomorphic to the res
 that deformation: the restricting arrow and the given arrow are two cartesian lifts of one and
 the same arrow of `Over S`. -/
 theorem exists_isIso_restrictionDeformation
-    (hq : q.IsFiberedInGroupoids) (d : DeformationObject iΛ q x₀ hx₀)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (d : DeformationObject iΛ q x₀ hx₀)
     (ee : DeformationObject iΛ q xₗ hxₗ)
     (e : d.algebra ⟶ (Deformation.comparisonFunctor T).functor.obj ee.algebra)
     (δ : ee.point ⟶ d.point) (hδ : q.IsHomLift (changeOfFieldRestrictionBaseMap T iΛ d e) δ)
@@ -1283,7 +1284,7 @@ include hη in
 /-- **Where (RS) enters, essential surjectivity.** The canonical functor of Tag 07WX is
 essentially surjective when `𝒳` satisfies (RS). -/
 public theorem changeOfFieldFunctor_essSurj
-    (hq : q.IsFiberedInGroupoids) (hRS : SatisfiesRSOver q c)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hRS : SatisfiesRSOver q c)
     (hfinK : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hqcK : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hfinL : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
@@ -1355,7 +1356,7 @@ Rim–Schlessinger condition (RS). -/
 category of all S-schemes rather than the big fppf site, and (RS) is taken in the matching \
 form over that category"]
 public theorem changeOfFieldFunctor_isEquivalence
-    (hq : q.IsFiberedInGroupoids) (hRS : SatisfiesRSOver q c)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hRS : SatisfiesRSOver q c)
     (hfinK : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hqcK : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
     (hfinL : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
@@ -1370,3 +1371,4 @@ end Equivalence
 end Deformation.Artin
 
 end
+end Stacks

@@ -95,15 +95,17 @@ source of the one-step comparison at `T'`; this is the same device by which the 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The composite of structure morphisms -/
 
@@ -180,15 +182,15 @@ public theorem associatedModuleObjRestrictNatIso_ext {T : BigFppfOver B S hS}
     {G : SheafOfModules.{u}
         (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)) ⥤
       SheafOfModules.{u} (structureSheaf B S hS)} (adj : objRestrict B S hS T ⊣ G)
-    {α β : Scheme.Modules.pullback (objHom B S hS T) ⋙
+    {α β : AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS T) ⋙
         associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T) ≅
       associatedModule B S hS ⋙ objRestrict B S hS T}
     (h : conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (associatedModuleAdjunction B (objScheme B S hS T)
               (contains_objScheme B S hS T))) α =
         conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (associatedModuleAdjunction B (objScheme B S hS T)
               (contains_objScheme B S hS T))) β) :
     α = β :=
@@ -225,15 +227,15 @@ public theorem associatedModuleObjRestrictNatIso_comp_of_conjugate
         (structureSheaf B (objScheme B S hS T') (contains_objScheme B S hS T')) ⥤
       SheafOfModules.{u} (structureSheaf B S hS)} (adj : objRestrict B S hS T' ⊣ G)
     (h : conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T')).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T')).comp
             (associatedModuleAdjunction B (objScheme B S hS T')
               (contains_objScheme B S hS T')))
           ((Functor.isoWhiskerRight
-                (Scheme.Modules.pullbackComp
+                (AlgebraicGeometry.Scheme.Modules.pullbackComp
                     (objHom B (objScheme B S hS T) (contains_objScheme B S hS T)
                       (Over.mk g.left))
                     (objHom B S hS T) ≪≫
-                  Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
+                  AlgebraicGeometry.Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
                 (associatedModule B (objScheme B S hS T')
                   (contains_objScheme B S hS T'))).symm ≪≫
             Functor.associator _ _ _ ≪≫
@@ -245,15 +247,15 @@ public theorem associatedModuleObjRestrictNatIso_comp_of_conjugate
                     Functor.associator _ _ _ ≪≫
                       Functor.isoWhiskerLeft _ (objRestrictComp B S hS g)) =
         conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T')).comp
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T')).comp
             (associatedModuleAdjunction B (objScheme B S hS T')
               (contains_objScheme B S hS T')))
           (associatedModuleObjRestrictNatIso B S hS T')) :
     (Functor.isoWhiskerRight
-          (Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp
               (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
               (objHom B S hS T) ≪≫
-            Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
+            AlgebraicGeometry.Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
           (associatedModule B (objScheme B S hS T') (contains_objScheme B S hS T'))).symm ≪≫
         Functor.associator _ _ _ ≪≫
           Functor.isoWhiskerLeft _
@@ -269,3 +271,4 @@ public theorem associatedModuleObjRestrictNatIso_comp_of_conjugate
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

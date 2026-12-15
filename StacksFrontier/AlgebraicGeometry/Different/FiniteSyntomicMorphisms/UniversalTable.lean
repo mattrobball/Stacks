@@ -51,17 +51,19 @@ sections of `X_d` rather than over the universal coefficient ring itself.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
   AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped BigOperators
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Two multiplication tables with the same coefficients are equal. -/
 theorem FiniteFreeAlgebra.ext_coeff {R : Type*} [CommRing R] {d : ℕ}
@@ -264,7 +266,7 @@ noncomputable def universalCarrierGammaLinearEquiv (d : ℕ) [NeZero d] :
     letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
       Algebra.compHom _ ULift.ringEquiv.toRingHom
-    let ρ := (Scheme.ΓSpecIso
+    let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
     letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -278,7 +280,7 @@ noncomputable def universalCarrierGammaLinearEquiv (d : ℕ) [NeZero d] :
   letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
     Algebra.compHom _ ULift.ringEquiv.toRingHom
-  let ρ := (Scheme.ΓSpecIso
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
   letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -315,7 +317,7 @@ noncomputable def universalCarrierGammaBasis (d : ℕ) [NeZero d] :
     letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
       Algebra.compHom _ ULift.ringEquiv.toRingHom
-    let ρ := (Scheme.ΓSpecIso
+    let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
     letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -328,7 +330,7 @@ noncomputable def universalCarrierGammaBasis (d : ℕ) [NeZero d] :
   letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
     Algebra.compHom _ ULift.ringEquiv.toRingHom
-  let ρ := (Scheme.ΓSpecIso
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
   letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -344,7 +346,7 @@ theorem universalCarrierGammaBasis_apply (d : ℕ) [NeZero d] (i : Fin d) :
     letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
       Algebra.compHom _ ULift.ringEquiv.toRingHom
-    let ρ := (Scheme.ΓSpecIso
+    let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
     letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -357,7 +359,7 @@ theorem universalCarrierGammaBasis_apply (d : ℕ) [NeZero d] (i : Fin d) :
   let : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
     Algebra.compHom _ ULift.ringEquiv.toRingHom
-  let ρ := (Scheme.ΓSpecIso
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
   let : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -372,45 +374,45 @@ theorem universalCarrierGammaBasis_apply (d : ℕ) [NeZero d] (i : Fin d) :
   exact universalCarrierULiftBasis_apply.{u} d i
 
 /-- The map on the universal coefficient ring induced by a point of the base `X_d`. -/
-noncomputable def pointRingHom (d : ℕ) [NeZero d] {T : Scheme.{u}}
+noncomputable def pointRingHom (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ scheme.{u} d) :
     universalRing d →+* Γ(T, ⊤) :=
-  f.appTop.hom.comp ((Scheme.ΓSpecIso
+  f.appTop.hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso
     (.of (ULift.{u} (universalRing d)))).inv.hom.comp
       ULift.ringEquiv.symm.toRingHom)
 
 /-- The multiplication table that the representability of Tag 05YM attaches to a point of `X_d`
 is read off from the universal structure constants by that point's map on global sections. -/
-theorem representation_equiv_coeff (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem representation_equiv_coeff (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ scheme.{u} d) (i j k : Fin d) :
     ((representation.{u} d).equiv T f).coeff i j k =
       pointRingHom d f (universalStructureConstant d i j k) := rfl
 
 /-- A syntomic morphism of affine schemes is a syntomic algebra on global sections. -/
-theorem algebraSyntomic_of_affineSyntomic {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y)
+theorem algebraSyntomic_of_affineSyntomic {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (hf : Syntomic f) :
     letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
     Algebra.Syntomic Γ(Y, ⊤) Γ(X, ⊤) := by
   have h12 : Syntomic f ↔
-      ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : Y.Opens)
-        (_ : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
+      ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : Y.Opens)
+        (_ : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
         let : Algebra Γ(Y, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
         Algebra.Syntomic Γ(Y, V) Γ(X, U) :=
     (syntomic_tfae f).out 1 2
   let e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : Y.Opens) := by simp
   have hmap : (f.appLE (⊤ : Y.Opens) (⊤ : X.Opens) e).hom = f.appTop.hom := by
     have htop : f.appLE ⊤ ⊤ (by simp) = f.appTop := by
-      simpa [Scheme.Hom.appLE, Scheme.Hom.appTop] using
+      simpa [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop] using
         (Category.comp_id (f.app ⊤))
     simpa [e] using congrArg CommRingCat.Hom.hom htop
   rw [← hmap]
   exact h12.mp hf
-    ⊤ (isAffineOpen_top X) ⊤ (isAffineOpen_top Y) e
+    ⊤ (AlgebraicGeometry.isAffineOpen_top X) ⊤ (AlgebraicGeometry.isAffineOpen_top Y) e
 
 /-- Global sections of a pullback of affine schemes are the tensor product of global sections. -/
 noncomputable def affinePullbackΓTensorEquiv
-    {X Y S : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine S]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (g : Y ⟶ S) :
     (letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
      letI : Algebra Γ(S, ⊤) Γ(Y, ⊤) := g.appTop.hom.toAlgebra
@@ -420,10 +422,10 @@ noncomputable def affinePullbackΓTensorEquiv
   let hspec : IsPullback
       (pullback.fst f g ≫ X.isoSpec.hom)
       (pullback.snd f g ≫ Y.isoSpec.hom)
-      (Spec.map f.appTop) (Spec.map g.appTop) :=
+      (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) :=
     (IsPullback.of_hasPullback f g).of_iso (Iso.refl _) X.isoSpec Y.isoSpec S.isoSpec
-      (by simp) (by simp) (Scheme.isoSpec_hom_naturality f).symm
-      (Scheme.isoSpec_hom_naturality g).symm
+      (by simp) (by simp) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f).symm
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality g).symm
   have hfmap : CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)) = f.appTop := by
     ext x
     rfl
@@ -433,21 +435,21 @@ noncomputable def affinePullbackΓTensorEquiv
   let TT := TensorProduct (Γ(S, ⊤) : CommRingCat).carrier
     (Γ(X, ⊤) : CommRingCat).carrier (Γ(Y, ⊤) : CommRingCat).carrier
   have hspecTensor :
-      pullback (Spec.map f.appTop) (Spec.map g.appTop) ≅ Spec (.of TT) :=
-    hfmap ▸ hgmap ▸ pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(Y, ⊤)
+      pullback (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) ≅ AlgebraicGeometry.Spec (.of TT) :=
+    hfmap ▸ hgmap ▸ AlgebraicGeometry.pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(Y, ⊤)
   let φ := hspec.isoIsPullback _ _
-      (IsPullback.of_hasPullback (Spec.map f.appTop) (Spec.map g.appTop)) ≪≫ hspecTensor
-  have hΓiso : IsIso (Scheme.Γ.map φ.hom.op) := by
+      (IsPullback.of_hasPullback (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop)) ≪≫ hspecTensor
+  have hΓiso : IsIso (AlgebraicGeometry.Scheme.Γ.map φ.hom.op) := by
     let : IsIso φ.hom := Iso.isIso_hom φ
     infer_instance
   let hΓ : Γ(pullback f g, ⊤) ≅ CommRingCat.of TT :=
-    (asIso (Scheme.Γ.map φ.hom.op)).symm ≪≫ Scheme.ΓSpecIso (.of TT)
+    (asIso (AlgebraicGeometry.Scheme.Γ.map φ.hom.op)).symm ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (.of TT)
   exact hΓ.commRingCatIsoToRingEquiv
 
 /-- The identification of global sections of an affine pullback with a tensor product sends a
 section pulled back along the second projection to its own right tensor factor. -/
 theorem affinePullbackΓTensorEquiv_snd
-    {X Y S : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine S]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (g : Y ⟶ S) (y : Γ(Y, ⊤)) :
     letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
     letI : Algebra Γ(S, ⊤) Γ(Y, ⊤) := g.appTop.hom.toAlgebra
@@ -463,10 +465,10 @@ theorem affinePullbackΓTensorEquiv_snd
   have hspec : IsPullback
       (pullback.fst f g ≫ X.isoSpec.hom)
       (pullback.snd f g ≫ Y.isoSpec.hom)
-      (Spec.map f.appTop) (Spec.map g.appTop) :=
+      (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) :=
     (IsPullback.of_hasPullback f g).of_iso (Iso.refl _) X.isoSpec Y.isoSpec S.isoSpec
-      (by simp) (by simp) (Scheme.isoSpec_hom_naturality f).symm
-      (Scheme.isoSpec_hom_naturality g).symm
+      (by simp) (by simp) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f).symm
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality g).symm
   have hfmap : CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)) = f.appTop := by
     ext x
     rfl
@@ -474,46 +476,46 @@ theorem affinePullbackΓTensorEquiv_snd
     ext x
     rfl
   have hspec' : IsPullback
-      (pullback.fst (Spec.map f.appTop) (Spec.map g.appTop))
-      (pullback.snd (Spec.map f.appTop) (Spec.map g.appTop))
-      (Spec.map f.appTop) (Spec.map g.appTop) :=
+      (pullback.fst (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop))
+      (pullback.snd (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop))
+      (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) :=
     IsPullback.of_hasPullback _ _
-  let hspecTensor : pullback (Spec.map f.appTop) (Spec.map g.appTop) ≅ Spec (.of TT) :=
-    hfmap ▸ hgmap ▸ pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(Y, ⊤)
+  let hspecTensor : pullback (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) ≅ AlgebraicGeometry.Spec (.of TT) :=
+    hfmap ▸ hgmap ▸ AlgebraicGeometry.pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(Y, ⊤)
   let α := hspec.isoIsPullback _ _ hspec'
   let φ := α ≪≫ hspecTensor
-  have htensor : hspecTensor.hom ≫ Spec.map (CommRingCat.ofHom q) =
-      pullback.snd (Spec.map f.appTop) (Spec.map g.appTop) := by
+  have htensor : hspecTensor.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) =
+      pullback.snd (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) := by
     have hh := AlgebraicGeometry.pullbackSpecIso_hom_snd
       Γ(S, ⊤) Γ(X, ⊤) Γ(Y, ⊤)
     convert hh using 1 <;> rfl
-  have hφ : φ.hom ≫ Spec.map (CommRingCat.ofHom q) =
+  have hφ : φ.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) =
       pullback.snd f g ≫ Y.isoSpec.hom := by
     dsimp [φ]
     calc
-      _ = α.hom ≫ pullback.snd (Spec.map f.appTop) (Spec.map g.appTop) := by
+      _ = α.hom ≫ pullback.snd (AlgebraicGeometry.Spec.map f.appTop) (AlgebraicGeometry.Spec.map g.appTop) := by
         simp only [Category.assoc]
         rw [htensor]
       _ = pullback.snd f g ≫ Y.isoSpec.hom :=
         IsPullback.isoIsPullback_hom_snd _ _ hspec hspec'
   let hΓ : Γ(pullback f g, ⊤) ≅ CommRingCat.of TT :=
-    (asIso (Scheme.Γ.map φ.hom.op)).symm ≪≫ Scheme.ΓSpecIso (.of TT)
+    (asIso (AlgebraicGeometry.Scheme.Γ.map φ.hom.op)).symm ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (.of TT)
   let e := hΓ.commRingCatIsoToRingEquiv
   change e ((pullback.snd f g).appTop.hom y) = _
   apply e.symm.injective
-  have hΓφ : Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom q)) ≫
-      Scheme.Hom.appTop φ.hom =
-      Scheme.Hom.appTop (Y.isoSpec.hom) ≫ (pullback.snd f g).appTop := by
-    have hh := congrArg (fun k => Scheme.Γ.map k.op) hφ
+  have hΓφ : AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)) ≫
+      AlgebraicGeometry.Scheme.Hom.appTop φ.hom =
+      AlgebraicGeometry.Scheme.Hom.appTop (Y.isoSpec.hom) ≫ (pullback.snd f g).appTop := by
+    have hh := congrArg (fun k => AlgebraicGeometry.Scheme.Γ.map k.op) hφ
     convert hh using 1 <;> rfl
   simp only [RingEquiv.symm_apply_apply]
   symm
-  change ((Scheme.ΓSpecIso (.of TT)).inv ≫ Scheme.Hom.appTop φ.hom)
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of TT)).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop φ.hom)
       ((CommRingCat.ofHom q).hom y) = (pullback.snd f g).appTop.hom y
   rw [← CommRingCat.comp_apply,
-    Scheme.ΓSpecIso_inv_naturality_assoc (CommRingCat.ofHom q) (Scheme.Hom.appTop φ.hom), hΓφ,
-    Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop,
-    ← (show Scheme.ΓSpecIso (.of Γ(Y, ⊤)) = Scheme.ΓSpecIso Γ(Y, ⊤) from rfl),
+    AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc (CommRingCat.ofHom q) (AlgebraicGeometry.Scheme.Hom.appTop φ.hom), hΓφ,
+    AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+    ← (show AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(Y, ⊤)) = AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y, ⊤) from rfl),
     Iso.inv_hom_id_assoc]
 
 /-- A basis of an algebra gives a basis of its base change, viewed as an algebra over the ring
@@ -552,7 +554,7 @@ noncomputable def universalTotalGammaBasis (d : ℕ) [NeZero d] :
     let s := universalAlgebraStructure d
     letI := s.ring
     letI := s.algebra
-    let Y : Scheme.{u} := universalTotalScheme.{u} d s
+    let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
     let F := universalFamily.{u} d s
     letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
       F.appTop.hom.toAlgebra
@@ -560,11 +562,11 @@ noncomputable def universalTotalGammaBasis (d : ℕ) [NeZero d] :
   let s := universalAlgebraStructure d
   letI := s.ring
   letI := s.algebra
-  let Y : Scheme.{u} := universalTotalScheme.{u} d s
+  let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
   let F := universalFamily.{u} d s
   letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
     F.appTop.hom.toAlgebra
-  let ρ := (Scheme.ΓSpecIso
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
   letI : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
@@ -572,14 +574,14 @@ noncomputable def universalTotalGammaBasis (d : ℕ) [NeZero d] :
   letI : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
     Algebra.compHom _ ρ.toRingHom
-  let eY := ((Scheme.ΓSpecIso (.of
+  let eY := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of
     (ULift.{u} (UniversalFiniteFreeModule d)))).commRingCatIsoToRingEquiv).trans ULift.ringEquiv
   let e : Γ(Y, ⊤) ≃ₐ[Γ(scheme.{u} d, ⊤)]
       UniversalFiniteFreeModule d :=
     AlgEquiv.ofCommutes eY (by
       intro a
       have hn := congrArg CommRingCat.Hom.hom
-        (Scheme.ΓSpecIso_naturality
+        (AlgebraicGeometry.Scheme.ΓSpecIso_naturality
           (CommRingCat.ofHom (RingHom.ulift
             (algebraMap (universalRing d)
               (UniversalFiniteFreeModule d)))))
@@ -592,7 +594,7 @@ theorem universalTotalGammaBasis_zero (d : ℕ) [NeZero d] :
     let s := universalAlgebraStructure d
     letI := s.ring
     letI := s.algebra
-    let Y : Scheme.{u} := universalTotalScheme.{u} d s
+    let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
     let F := universalFamily.{u} d s
     letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
       F.appTop.hom.toAlgebra
@@ -600,14 +602,14 @@ theorem universalTotalGammaBasis_zero (d : ℕ) [NeZero d] :
   let s := universalAlgebraStructure d
   let := s.ring
   let := s.algebra
-  let Y : Scheme.{u} := universalTotalScheme.{u} d s
+  let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
   let F := universalFamily.{u} d s
   let : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
     F.appTop.hom.toAlgebra
   let : Algebra (ULift.{u} (universalRing d))
       (UniversalFiniteFreeModule d) :=
     Algebra.compHom _ ULift.ringEquiv.toRingHom
-  let ρ := (Scheme.ΓSpecIso
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv
   let : Algebra Γ(scheme.{u} d, ⊤)
       (UniversalFiniteFreeModule d) :=
@@ -624,18 +626,18 @@ theorem universalTotalGammaBasis_apply (d : ℕ) [NeZero d] (i : Fin d) :
     let s := universalAlgebraStructure d
     letI := s.ring
     letI := s.algebra
-    let Y : Scheme.{u} := universalTotalScheme.{u} d s
+    let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
     let F := universalFamily.{u} d s
     letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
       F.appTop.hom.toAlgebra
     universalTotalGammaBasis.{u} d i =
-      (Scheme.ΓSpecIso (.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of
         (ULift.{u} (UniversalFiniteFreeModule d)))).inv
           (ULift.up (universalBasisVector d i)) := by
   let s := universalAlgebraStructure d
   let := s.ring
   let := s.algebra
-  change (Scheme.ΓSpecIso (.of
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (.of
     (ULift.{u} (UniversalFiniteFreeModule d)))).inv
       (ULift.up (universalCarrierGammaBasis.{u} d i)) = _
   rw [universalCarrierGammaBasis_apply.{u}]
@@ -646,13 +648,13 @@ theorem universalTotalGammaBasis_repr (d : ℕ) [NeZero d] :
     let s := universalAlgebraStructure d
     letI := s.ring
     letI := s.algebra
-    let Y : Scheme.{u} := universalTotalScheme.{u} d s
+    let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
     let F := universalFamily.{u} d s
     letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
       F.appTop.hom.toAlgebra
     ∀ (x : Γ(Y, ⊤)) (k : Fin d), (universalTotalGammaBasis.{u} d).repr x k =
-      (Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).inv
-        (ULift.up (((Scheme.ΓSpecIso (.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).inv
+        (ULift.up (((AlgebraicGeometry.Scheme.ΓSpecIso (.of
           (ULift.{u} (UniversalFiniteFreeModule d)))).hom x).down.coeff k)) := by
   intros
   rfl
@@ -663,7 +665,7 @@ theorem universalTotalGammaBasis_structure (d : ℕ) [NeZero d] :
     let s := universalAlgebraStructure d
     letI := s.ring
     letI := s.algebra
-    let Y : Scheme.{u} := universalTotalScheme.{u} d s
+    let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
     let F := universalFamily.{u} d s
     letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
       F.appTop.hom.toAlgebra
@@ -675,7 +677,7 @@ theorem universalTotalGammaBasis_structure (d : ℕ) [NeZero d] :
   let s := universalAlgebraStructure d
   let := s.ring
   let := s.algebra
-  let Y : Scheme.{u} := universalTotalScheme.{u} d s
+  let Y : AlgebraicGeometry.Scheme.{u} := universalTotalScheme.{u} d s
   let F := universalFamily.{u} d s
   let : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) :=
     F.appTop.hom.toAlgebra
@@ -688,9 +690,9 @@ theorem universalTotalGammaBasis_structure (d : ℕ) [NeZero d] :
         (universalStructureConstant d i j k)
   rw [universalTotalGammaBasis_repr, universalTotalGammaBasis_apply.{u},
     universalTotalGammaBasis_apply.{u}]
-  let e := ((Scheme.ΓSpecIso (.of
+  let e := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of
     (ULift.{u} (UniversalFiniteFreeModule d)))).commRingCatIsoToRingEquiv).trans ULift.ringEquiv
-  change (Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).inv
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).inv
     (ULift.up ((e (e.symm
       (universalBasisVector d i) * e.symm
       (universalBasisVector d j))).coeff k)) = _
@@ -702,7 +704,7 @@ theorem universalTotalGammaBasis_structure (d : ℕ) [NeZero d] :
 
 /-- The coordinate basis of an affine family transported to a base change of that family. -/
 noncomputable def affinePullbackGammaBasis
-    {X Y S : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine S]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (g : Y ⟶ S) (ι : Type*)
     (b : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
       Module.Basis ι Γ(S, ⊤) Γ(X, ⊤)) :
@@ -727,7 +729,7 @@ noncomputable def affinePullbackGammaBasis
 
 /-- The distinguished unit basis vector remains the unit after affine base change. -/
 theorem affinePullbackGammaBasis_zero
-    {X Y S : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine S]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (g : Y ⟶ S) (d : ℕ) [NeZero d]
     (b : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
       Module.Basis (Fin d) Γ(S, ⊤) Γ(X, ⊤)) (hb : b 0 = 1) :
@@ -748,7 +750,7 @@ theorem affinePullbackGammaBasis_zero
 the base `X_d` is the point of `X_d` along which the base change is taken, provided the table of
 the original basis is the identity point. -/
 theorem affinePullbackGammaBasis_structure_of_map
-    {d : ℕ} [NeZero d] {Y T : Scheme.{u}} [IsAffine Y] [IsAffine T]
+    {d : ℕ} [NeZero d] {Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine T]
     (F : Y ⟶ scheme.{u} d) (f : T ⟶ scheme.{u} d)
     (b : letI : Algebra Γ(scheme.{u} d, ⊤) Γ(Y, ⊤) := F.appTop.hom.toAlgebra
       Module.Basis (Fin d) Γ(scheme.{u} d, ⊤) Γ(Y, ⊤)) (hb : b 0 = 1)
@@ -812,3 +814,4 @@ theorem affinePullbackGammaBasis_structure_of_map
 end AlgebraicGeometry
 
 end
+end Stacks

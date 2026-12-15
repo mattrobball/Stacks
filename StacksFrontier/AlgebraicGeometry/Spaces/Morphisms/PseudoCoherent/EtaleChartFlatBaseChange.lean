@@ -23,17 +23,19 @@ property (Stacks 06C7); those three modules share it.
 algebraic space, etale chart, flat base change
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The flat-base-change form of Stacks 0AMM. Let `P` be a property of morphisms of schemes which
 is étale local on the source and target and stable under base change along a flat morphism. Then
@@ -41,9 +43,9 @@ the induced every-étale-chart property of morphisms of algebraic spaces over `S
 base change along a flat morphism of algebraic spaces: in a cartesian square with `g : Y ⟶ Z`
 carrying the property and `f : X ⟶ Z` flat, the base change `g' : Y' ⟶ X` of `g` carries it. -/
 public theorem holdsOnEveryEtaleChart_of_isPullback_of_isFlat
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hbc : ∀ {A A' C : Scheme.{u}} (a : A ⟶ C) (c : A' ⟶ C), Flat c → P a →
+    (hbc : ∀ {A A' C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ C) (c : A' ⟶ C), AlgebraicGeometry.Flat c → P a →
       P (Limits.pullback.snd a c))
     {X Y Y' Z : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {f' : Y' ⟶ Y} {g' : Y' ⟶ X}
     (sq : IsPullback f' g' g f) (hflat : IsFlat B S hS f.hom)
@@ -51,10 +53,10 @@ public theorem holdsOnEveryEtaleChart_of_isPullback_of_isFlat
     HoldsOnEveryEtaleChart B S hS P g'.hom := by
   let T := BigFppfOver.toScheme B S hS
   let QEtale : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let QSurjective : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let E := QEtale.presheaf
   let R := QSurjective.presheaf
   have : QEtale.IsStableUnderBaseChange :=
@@ -113,7 +115,7 @@ public theorem holdsOnEveryEtaleChart_of_isPullback_of_isFlat
   have hjD : j ≫ jD = yoneda.map (hR ≫ rD) := hpbJY.lift_snd _ _ _
   have hbEtale' : E (yoneda.map rD ≫ d) :=
     MorphismProperty.comp_mem E _ _ (MorphismProperty.relative_map (F := yoneda) hrD_etale) hdEtale
-  have hflatrV : Flat (T.map rV) :=
+  have hflatrV : AlgebraicGeometry.Flat (T.map rV) :=
     hflat rObj V (yoneda.map rD ≫ d) b rV hbEtale' hbEtale
       (by simpa only [Category.assoc] using hpbR.w)
   have hPbase : P (T.map hR) := by
@@ -149,3 +151,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

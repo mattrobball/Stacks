@@ -77,7 +77,7 @@ noncomputable def liftRingedSite (X : AlgebraicGeometry.RingedSite.{u, v, w}) :
           map_comp f g := by
             ext x; exact ConcreteCategory.congr_hom (X.O.obj.map_comp f g) x.down },
     (Presheaf.isSheaf_iff_isSheaf_comp X.J _ (forget CommRingCat.{max u v w})).mpr
-      (Presheaf.isSheaf_comp_of_isSheaf X.J (X.O.obj ⋙ forget CommRingCat.{w}) uliftFunctor
+      (Presheaf.isSheaf_comp_of_isSheaf X.J (X.O.obj ⋙ forget CommRingCat.{w}) CategoryTheory.uliftFunctor
         (Presheaf.isSheaf_comp_of_isSheaf X.J _ _ X.O.property))⟩
 
 /-- The sections of the lifted structure sheaf over an object are the `ULift` of the sections of

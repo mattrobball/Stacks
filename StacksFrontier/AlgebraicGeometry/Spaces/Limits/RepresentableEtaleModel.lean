@@ -43,75 +43,77 @@ base change of `W₀` affine over a scheme, hence a scheme.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- The terminal scheme is locally Noetherian, being isomorphic to `Spec ℤ`. -/
-private theorem isLocallyNoetherian_terminal_scheme : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
-  have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
+private theorem isLocallyNoetherian_terminal_scheme : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
+  have e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  exact LocallyOfFiniteType.isLocallyNoetherian e.hom
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
 
 /-- **A quasi-compact separated scheme of the big fppf site of `Spec ℤ` is the realised limit of
 a cofiltered system of separated schemes of finite type over `Spec ℤ` with affine transition
 morphisms** (Stacks 01ZA). -/
-theorem exists_isLimit_separated_siteSystem (Y : BigFppfOver B (⊤_ Scheme.{u}) hZ)
+theorem exists_isLimit_separated_siteSystem (Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     [CompactSpace ((BigFppfOver.toScheme B _ hZ).obj Y)]
-    [Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj Y)] :
+    [AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj Y)] :
     ∃ (M : Type u) (_ : Category.{u} M) (_ : IsCofiltered M)
-      (T : M ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ) (π : (Functor.const M).obj Y ⟶ T),
+      (T : M ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (π : (Functor.const M).obj Y ⟶ T),
       Nonempty (IsLimit ((BigFppfOver.toScheme B _ hZ).mapCone (Cone.mk Y π))) ∧
       (∀ {m m' : M} (e : m ⟶ m'), _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B _ hZ).map (T.map e))) ∧
       (∀ m, CompactSpace ((BigFppfOver.toScheme B _ hZ).obj (T.obj m))) ∧
-      (∀ m, Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj (T.obj m))) ∧
-      (∀ m, LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj (T.obj m)))) := by
+      (∀ m, AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj (T.obj m))) ∧
+      (∀ m, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj (T.obj m)))) := by
   classical
-  let G := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+  let G := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   obtain ⟨I, _, _, _, F, c, hFaff, hFlft, hFqc, ⟨hc⟩⟩ :=
     Scheme.exists_isLimit_affine_locallyOfFiniteType (G.obj Y)
   have : ∀ i, CompactSpace (F.obj i) := fun i =>
-    QuasiCompact.compactSpace_of_compactSpace (terminal.from (F.obj i))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (terminal.from (F.obj i))
   have : ∀ i, QuasiSeparatedSpace (F.obj i) := fun i => by
     have := hFlft i
     have := isLocallyNoetherian_terminal_scheme.{u}
-    have : IsLocallyNoetherian (F.obj i) :=
-      LocallyOfFiniteType.isLocallyNoetherian (terminal.from (F.obj i))
+    have : AlgebraicGeometry.IsLocallyNoetherian (F.obj i) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from (F.obj i))
     infer_instance
   let e : Iᵒᵖ ≌ Iᵒᵈ := (orderDualEquivalence I).symm
-  let F' : Iᵒᵖ ⥤ Scheme.{u} := e.functor ⋙ F
+  let F' : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := e.functor ⋙ F
   have : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom (F'.map g) :=
     fun g => hFaff _
   have : ∀ i, CompactSpace (F'.obj i) := fun i => inferInstanceAs (CompactSpace (F.obj _))
   have : ∀ i, QuasiSeparatedSpace (F'.obj i) := fun i =>
     inferInstanceAs (QuasiSeparatedSpace (F.obj _))
-  have : QuasiSeparatedSpace (⊤_ Scheme.{u}) := by
+  have : QuasiSeparatedSpace (⊤_ AlgebraicGeometry.Scheme.{u}) := by
     have := isLocallyNoetherian_terminal_scheme.{u}
     infer_instance
-  let t : F' ⟶ (Functor.const Iᵒᵖ).obj (⊤_ Scheme.{u}) :=
+  let t : F' ⟶ (Functor.const Iᵒᵖ).obj (⊤_ AlgebraicGeometry.Scheme.{u}) :=
     { app := fun i => terminal.from _, naturality := fun _ _ _ => terminal.hom_ext _ _ }
   let c' : Cone F' := (Cone.mk _ c).whisker e.functor
   have hc' : IsLimit c' := (IsLimit.whiskerEquivalenceEquiv e) hc
   have : _root_.AlgebraicGeometry.IsSeparated (terminal.from (G.obj Y)) :=
-    Scheme.IsSeparated.isSeparated_terminal_from
+    AlgebraicGeometry.Scheme.IsSeparated.isSeparated_terminal_from
   obtain ⟨i₀, hi₀⟩ := eventually_isSeparated_of_isLimit F' t c' hc' (terminal.from (G.obj Y))
     (by ext; exact terminal.hom_ext _ _)
   let M := Over (OrderDual.toDual i₀)
-  have hsep : ∀ m : M, Scheme.IsSeparated (F.obj m.left) := fun m =>
+  have hsep : ∀ m : M, AlgebraicGeometry.Scheme.IsSeparated (F.obj m.left) := fun m =>
     ⟨hi₀ (OrderDual.ofDual m.left) (leOfHom m.hom)⟩
-  let T₀ := BigFppfOver.terminalObj B (⊤_ Scheme.{u}) hZ
+  let T₀ := BigFppfOver.terminalObj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have hcY : ∀ m : M, CompactSpace (F.obj m.left) := fun m => inferInstance
-  let Tobj : M → BigFppfOver B (⊤_ Scheme.{u}) hZ := fun m =>
+  let Tobj : M → BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := fun m =>
     siteObjectOfLocallyOfFiniteType T₀ (terminal.from (F.obj m.left))
-  let T : M ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+  let T : M ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     { obj := Tobj
       map := fun {m m'} g => siteObjectOfLocallyOfFiniteType.lift T₀ _ (F.map g.left)
         (terminal.hom_ext _ _)
@@ -159,21 +161,21 @@ end Lift
 /-- An object of the site of `Spec ℤ` of finite type over `Spec ℤ` is locally of finite
 presentation over the terminal presheaf. -/
 theorem isLocallyOfFinitePresentation_terminal_from_yoneda_of_lft
-    (Y : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hY : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj Y))) :
+    (Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hY : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj Y))) :
     IsLocallyOfFinitePresentation B _ hZ (terminal.from (yoneda.obj Y)) := by
   refine isLocallyOfFinitePresentation_terminal_from_yoneda B _ hZ Y ?_
   have := isLocallyNoetherian_terminal_scheme.{u}
   have h : B.inclusion.map Y.hom = terminal.from ((BigFppfOver.toScheme B _ hZ).obj Y) :=
     terminal.hom_ext _ _
   rw [h]
-  exact (LocallyOfFinitePresentation.iff_locallyOfFiniteType (Y := ⊤_ Scheme.{u})).mpr hY
+  exact (AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType (Y := ⊤_ AlgebraicGeometry.Scheme.{u})).mpr hY
 
 namespace LimitPresentation
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-  {D : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {c : Cone D}
-  (P : LimitPresentation B (⊤_ Scheme.{u}) hZ D c)
+  {D : J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {c : Cone D}
+  (P : LimitPresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D c)
 
 include P in
 /-- **An étale morphism from a separated scheme to the limit of a presented system is the base
@@ -187,14 +189,14 @@ quasi-compact. -/
 theorem exists_representable_etale_system (hc : IsLimit c)
     (hD : ∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) (hU : IsAlgebraicSpace B _ hZ c.pt)
     (hDfp : ∀ j, IsLocallyOfFinitePresentation B _ hZ (terminal.from (D.obj j)))
-    {W : BigFppfOver B (⊤_ Scheme.{u}) hZ} [CompactSpace ((BigFppfOver.toScheme B _ hZ).obj W)]
-    [Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj W)] (w : yoneda.obj W ⟶ c.pt)
-    {W' : BigFppfOver B (⊤_ Scheme.{u}) hZ} (w' : W' ⟶ P.atlasCone.pt)
+    {W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} [CompactSpace ((BigFppfOver.toScheme B _ hZ).obj W)]
+    [AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B _ hZ).obj W)] (w : yoneda.obj W ⟶ c.pt)
+    {W' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (w' : W' ⟶ P.atlasCone.pt)
     (g : yoneda.obj W' ⟶ yoneda.obj W) (hg : IsPullback g (yoneda.map w') w P.limitAtlas)
-    (het : Etale ((BigFppfOver.toScheme B _ hZ).map w'))
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B _ hZ).map w'))
-    (hqs : QuasiSeparated ((BigFppfOver.toScheme B _ hZ).map w')) :
-    ∃ (j : J) (Y : Over j ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B _ hZ).map w'))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B _ hZ).map w'))
+    (hqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B _ hZ).map w')) :
+    ∃ (j : J) (Y : Over j ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (πY : (Functor.const (Over j)).obj W ⟶ Y) (y : Y ⋙ yoneda ⟶ Over.forget j ⋙ D),
       Nonempty (IsLimit ((BigFppfOver.toScheme B _ hZ).mapCone (Cone.mk W πY))) ∧
       (∀ l, IsEtale B _ hZ (y.app l)) ∧
@@ -210,7 +212,7 @@ theorem exists_representable_etale_system (hc : IsLimit c)
   let PW := E.presentation hD hWalg hg hg_surj hg_et
   let A := E.atlasFamily hD
   have hX : ∀ k, IsAlgebraicSpace B _ hZ (A.X k) := A.isAlgebraicSpace
-  have hTerm := isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ
+  have hTerm := isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have hfstet : ∀ k : Over j₀, IsEtale B _ hZ (pullback.fst (D.map k.hom) E.w₀) := fun k =>
     isEtale_pullback_fst B _ hZ (hD _) (hD _) E.isAlgebraicSpace _ _ E.isEtale_w₀
   have hXfp : ∀ k, IsLocallyOfFinitePresentation B _ hZ (terminal.from (A.diagram.obj k)) :=
@@ -234,7 +236,7 @@ theorem exists_representable_etale_system (hc : IsLimit c)
     (Iso.refl _)
   let ι : Over k.left ⥤ Over j₀ := Over.map k.hom
   let toK : ∀ l : Over k.left, ι.obj l ⟶ k := fun l => Over.homMk l.hom rfl
-  have hrep : ∀ l : Over k.left, ∃ Yl : BigFppfOver B (⊤_ Scheme.{u}) hZ,
+  have hrep : ∀ l : Over k.left, ∃ Yl : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ,
       Nonempty (yoneda.obj Yl ≅ A.diagram.obj (ι.obj l)) := fun l =>
     exists_iso_yoneda_of_isAffineHom (hX _) (A.diagram.map (toK l) ≫ eY.inv)
       (isAffineHom_comp B _ hZ _ _ (hXaff _) (isAffineHom_of_isIso _))
@@ -341,3 +343,4 @@ end LimitPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

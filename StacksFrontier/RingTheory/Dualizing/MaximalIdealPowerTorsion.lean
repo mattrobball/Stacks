@@ -80,9 +80,10 @@ normalization predicate `Dualizing.IsNormalizedDualizingComplex` is.
 * [Stacks Project, Lemma 0AW0](https://stacks.math.columbia.edu/tag/0AW0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -128,10 +129,10 @@ maximal-ideal-power torsion. -/
 def extComparison {A : Type u} [CommRing A] [IsLocalRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (ω : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (quotientMaximalIdealPowerTorsion (A := A) M))) ω i →+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) ω i where
   toFun x :=
     (ShiftedHom.mk₀ 0 rfl
@@ -145,10 +146,10 @@ def extComparison {A : Type u} [CommRing A] [IsLocalRing A]
 def extRestriction {A : Type u} [CommRing A] [IsLocalRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (ω : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) ω i →+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) ω i where
   toFun x :=
@@ -164,10 +165,10 @@ def extPrecomp {A : Type u} [CommRing A]
     {N N' : Type (max v u)} [AddCommGroup N] [Module A N]
     [AddCommGroup N'] [Module A N'] (f : N →ₗ[A] N')
     (ω : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A N')) ω i →+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A N)) ω i where
   toFun x :=
@@ -181,10 +182,10 @@ def extPrecomp {A : Type u} [CommRing A]
 def extBoundary {A : Type u} [CommRing A] [IsLocalRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (ω : DerivedCategory (ModuleCat.{max v u} A)) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) ω 0 →+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (quotientMaximalIdealPowerTorsion (A := A) M))) ω 1 where
   toFun x := ShiftedHom.comp
@@ -200,14 +201,14 @@ structure NaturalMatlisExtComparison (A : Type u) [CommRing A]
   /-- For each finite-length `N`, an isomorphism `Ext⁰(N, ω) ≃+ Hom_A(N, E)`. -/
   equiv : ∀ (N : Type (max v u)) [AddCommGroup N] [Module A N],
     IsFiniteLength A N →
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A N)) ω 0 ≃+ (N →ₗ[A] E))
   /-- The isomorphisms `equiv` commute with precomposition by `A`-linear maps `N → N'`. -/
   naturality : ∀ (N N' : Type (max v u)) [AddCommGroup N] [Module A N]
     [AddCommGroup N'] [Module A N'] (hN : IsFiniteLength A N)
     (hN' : IsFiniteLength A N') (f : N →ₗ[A] N')
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A N')) ω 0),
     equiv N hN (extPrecomp f ω 0 x) = (equiv N' hN' x).comp f
@@ -535,3 +536,4 @@ lemma exact_matlisRestriction_boundary
 end Dualizing
 
 end
+end Stacks

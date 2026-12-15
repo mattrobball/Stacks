@@ -72,6 +72,7 @@ root-level names of the same spelling, the two fibre abbreviations here are call
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open scoped Pointwise
@@ -432,3 +433,4 @@ theorem pi_canonicalQuotient_mkQ_sectionAt_surjective
   exact (congrArg (canonicalKernel M (x j)).mkQ hsum).trans (hfibers j)
 
 end SimultaneousValues
+end Stacks

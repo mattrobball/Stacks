@@ -49,15 +49,17 @@ composite.
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rational points of the restricted functor of points of a scheme `X` over `S` are the
 morphisms `Over.mk (𝟙 S) ⟶ X` of schemes over `S`.** A rational point is a morphism out of
@@ -106,3 +108,4 @@ theorem yoneda_map_comp_bigFppfOverRestrictedYonedaIso_inv {W W' : BigFppfOver B
 end AlgebraicGeometry
 
 end
+end Stacks

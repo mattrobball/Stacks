@@ -37,18 +37,19 @@ tag 07YM.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
   (baseMap : Spec (.of Λ) ⟶ S)
@@ -116,7 +117,7 @@ include B S hS toS hA p x hx hp hRS hΩ hkk baseMap baseFactorization in
 /-- The morphism `canonicalDualNumbersArrow` is the morphism of spectra determined by
 `canonicalDualNumbersMap`. -/
 public theorem canonicalDualNumbersArrow_spec (θ : Ω[A⁄Λ] →ₗ[A] k) :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
           baseFactorization θ) =
       Spec.map (CommRingCat.ofHom
@@ -135,3 +136,4 @@ public theorem canonicalDualNumbersArrow_spec (θ : Ω[A⁄Λ] →ₗ[A] k) :
       baseFactorization).sectionScheme_spec
 
 end Deformation.Artin
+end Stacks

@@ -42,11 +42,13 @@ that of `j_{p!}ℱ` by sheafifying (Mathlib's `PresheafOfModules.sheafify`).
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 open ExtensionByInitial
 
@@ -196,7 +198,7 @@ noncomputable def extendByZeroPresheafOfModules (F : PresheafOfModules.{v} ((imF
     PresheafOfModules.{v} O :=
   letI : ∀ V, Module (O.obj V) ((extendByInitial U F.presheaf).obj V) := fun V ↦ moduleObj F V
   PresheafOfModules.ofPresheaf (extendByInitial U F.presheaf)
-    (fun _ _ f r m ↦ map_smul F f r m)
+    (fun _ _ f r m ↦ ExtensionByZeroModules.map_smul F f r m)
 
 /-- The underlying abelian presheaf of `j_{p!}ℱ` is the extension by zero of the underlying
 abelian presheaf of `ℱ`. -/
@@ -258,3 +260,4 @@ lemma toPresheaf_map_toExtendByZeroSheafOfModules
 end Sheaf
 
 end TopCat.Presheaf
+end Stacks

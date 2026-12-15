@@ -154,7 +154,7 @@ theorem eq_of_rationallyEquivalent_fieldChowSituation
 /-- **The zero fibre of the image of the zero section is the whole base.** The support of the
 kernel of the zero section contains its image, so the preimage of that support along the zero
 section is everything; on a reduced base an ideal sheaf with full support is the zero ideal. -/
-theorem zeroFiber_ker_zeroSection_eq_bot {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced X] :
+theorem zeroFiber_ker_zeroSection_eq_bot {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced X] :
     zeroFiber f (zeroSection f).ker = ⊥ := by
   rw [← Scheme.IdealSheafData.support_eq_top_iff, zeroFiber,
     Scheme.IdealSheafData.support_comap]

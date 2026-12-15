@@ -74,17 +74,17 @@ model the conclusion is stated at.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PerfectComplexes (IsPerfect isClosedUnderIsomorphisms_isPerfect)
 open Stacks.Cohomology.PushforwardRestriction (cohomologySupportedOn_of_iso
   isIso_extensionByZeroToDerivedPushforward_app_of_supported)
-open StacksDraft.DerivedModel
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe u
 

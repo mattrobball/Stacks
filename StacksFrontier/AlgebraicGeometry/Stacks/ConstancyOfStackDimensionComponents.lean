@@ -58,15 +58,17 @@ points, which is smoothness.
 * [Stacks Project, Tag 0DRX](https://stacks.math.columbia.edu/tag/0DRX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Subtracting a fixed natural number from a dimension in `[-∞, ∞]` is injective: the three
 cases `⊥`, a natural number and `⊤` of the source land in the three disjoint cases `⊥`, an
@@ -143,3 +145,4 @@ theorem topologicalKrullDimAt_chart_eq_of_isPreconnected
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

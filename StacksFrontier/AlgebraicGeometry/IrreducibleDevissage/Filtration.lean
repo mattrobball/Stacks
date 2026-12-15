@@ -70,7 +70,7 @@ rewritten.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 
@@ -119,7 +119,7 @@ def cokernelIsoOfCompIso {A B A' B' : X.Modules} (u : A' ≅ A) (g : A ⟶ B) (v
 explicit argument: at an object as compound as `cokernel f` the instance is not found from a
 hypothesis in the context, because the `HasCokernel` argument the two spellings carry need not
 agree syntactically. -/
-theorem isCoherent_of_iso' {M N : X.Modules} (e : M ≅ N) (h : N.IsCoherent) : M.IsCoherent :=
+theorem isCoherent_of_iso' {M N : X.Modules} (e : M ≅ N) (h : (Root.SheafOfModules.IsCoherent N)) : (Root.SheafOfModules.IsCoherent M) :=
   have := h
   isCoherent_of_iso e
 
@@ -145,8 +145,8 @@ with quotients in `Q` and `ι : G ⟶ F` is a monomorphism whose cokernel is coh
 `Q`, then `F` carries one. -/
 theorem hasDevissageWith_snoc {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    {G F : X.Modules} (ι : G ⟶ F) [Mono ι] (hFc : F.IsCoherent)
-    (hck : (cokernel ι).IsCoherent) (hq : Q (cokernel ι))
+    {G F : X.Modules} (ι : G ⟶ F) [Mono ι] (hFc : (Root.SheafOfModules.IsCoherent F))
+    (hck : (Root.SheafOfModules.IsCoherent (cokernel ι))) (hq : Q (cokernel ι))
     (hG : HasDevissageWith Q G) : HasDevissageWith Q F := by
   obtain ⟨n, K, f, hmono, hzero, hcoh, hcoker, ⟨e⟩, hq'⟩ := hG
   have hle : ∀ i : ℕ, i ≤ n → (if i ≤ n then K i else F) = K i := fun i hi => ite_eq_left hi

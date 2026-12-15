@@ -290,20 +290,20 @@ asking for the resulting equation of morphisms by `rfl` exceeds the kernel's det
 timeout at this instance. -/
 public theorem pushNestedUnit_app_val (V : (relativeProj A).scheme.Opens)
     (s : (pushforwardVal ((relativeProj A).chart U hU)
-      (twistingSheaf (A.grading U) n)).obj (op V)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).obj (op V)) :
     (pushNestedUnit A W U h hW hU n).val.app (op V) s =
-      (twistingSheaf (A.grading U) n).val.map
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map
         (homOfLE ((projInclusionMap A W U h hW hU).image_preimage_le
           ((relativeProj A).chart U hU ⁻¹ᵁ V))).op s :=
   push_restrictUnit_val_app (projInclusionMap A W U h hW hU) ((relativeProj A).chart U hU)
-    (twistingSheaf (A.grading U) n) V s
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) V s
 
 /-- **The tail at the instance, with the module and the chart-level comparison still
 variables.** Instantiating this at the tail of the comparison is the one step not
 reachable from outside the defining file; see the module docstring. -/
 public theorem tailOf (V : (relativeProj A).scheme.Opens)
     {R : (AlgebraicGeometry.Proj (A.grading W)).Modules}
-    (e : R ≅ twistingSheaf (A.grading W) n)
+    (e : R ≅ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
     (i : (relativeProj A).chart W hW ⁻¹ᵁ V ⟶
       projInclusionMap A W U h hW hU ⁻¹ᵁ ((relativeProj A).chart U hU ⁻¹ᵁ V))
     (y : ((Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
@@ -344,11 +344,11 @@ public theorem pushNested_app_val_of (V : (relativeProj A).scheme.Opens)
             (op ((relativeProj A).chart W hW ⁻¹ᵁ V))
           ((restrictedTwist A W U h hW hU n).val.map i.op y))
     (s : (pushforwardVal ((relativeProj A).chart U hU)
-      (twistingSheaf (A.grading U) n)).obj (op V)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).obj (op V)) :
     (pushNested A W U h hW hU n).val.app (op V) s =
       (restrictTwistIso A W U h hW hU n).hom.val.app
           (op ((relativeProj A).chart W hW ⁻¹ᵁ V))
-        ((twistingSheaf (A.grading U) n).val.map
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map
           (homOfLE (image_preimage_le_preimage A W U h hW hU V)).op s) := by
   refine Eq.trans (comp_val_app_of _ _ (pushNested_eq A W U h hW hU n) V
     (pushNestedUnit_app_val A W U h hW hU n V s)) ?_
@@ -356,9 +356,9 @@ public theorem pushNested_app_val_of (V : (relativeProj A).scheme.Opens)
   refine congrArg ((restrictTwistIso A W U h hW hU n).hom.val.app
     (op ((relativeProj A).chart W hW ⁻¹ᵁ V))) ?_
   refine Eq.trans (restrict_val_map (projInclusionMap A W U h hW hU)
-    (twistingSheaf (A.grading U) n) _ _) ?_
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) _ _) ?_
   exact map_comp_val (X := AlgebraicGeometry.Proj (A.grading U))
-    (twistingSheaf (A.grading U) n) _ _ _ s
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) _ _ _ s
 
 end Stacks.AlgebraicGeometry.NestedCocycleReduction
 

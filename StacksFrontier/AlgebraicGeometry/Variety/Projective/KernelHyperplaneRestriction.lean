@@ -84,9 +84,10 @@ associated points of the three terms provides, by
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily
@@ -95,6 +96,7 @@ open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance]
   Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily.tensorMonoidal
@@ -112,61 +114,61 @@ right-hand column, so its cokernels form a short exact sequence; those cokernels
 images of the restrictions, compatibly with the maps because the comparison arrow is the unit of
 the adjunction; and the direct image along a closed immersion is faithful. -/
 theorem mono_pullback_hyperplaneι_map_f (k : Type u) [Field k] (n : ℕ)
-    (s : (twistOver n (Spec (CommRingCat.of k)) 1).sections)
+    (s : (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections)
     {S : ShortComplex (projectiveSpaceOverRing n (CommRingCat.of k)).Modules}
     (hS : S.ShortExact)
-    (h₁ : Mono (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s))
-    (h₂ : Mono (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₂ s))
-    (h₃ : Mono (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₃ s)) :
-    Mono ((Scheme.Modules.pullback
-      (hyperplaneι n (Spec (CommRingCat.of k)) s)).map S.f) := by
+    (h₁ : Mono (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s))
+    (h₂ : Mono (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s))
+    (h₃ : Mono (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₃ s)) :
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback
+      (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).map S.f) := by
   have := h₁
   have := h₂
   have hT : (S.map (twistFunctorModules k n (-1))).ShortExact :=
     hS.map_of_exact (twistFunctorModules k n (-1))
-  have comm₁ : twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s ≫ S.f
+  have comm₁ : twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s ≫ S.f
       = (twistFunctorModules k n (-1)).map S.f ≫
-        twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₂ s :=
-    (twistSectionMulNegOne_naturality n (Spec (CommRingCat.of k)) S.f s).symm
-  have comm₂ : twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₂ s ≫ S.g
+        twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s :=
+    (twistSectionMulNegOne_naturality n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.f s).symm
+  have comm₂ : twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s ≫ S.g
       = (twistFunctorModules k n (-1)).map S.g ≫
-        twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₃ s :=
-    (twistSectionMulNegOne_naturality n (Spec (CommRingCat.of k)) S.g s).symm
-  have hmono : Mono (S.cokernelShortComplex comm₁ comm₂).f :=
-    (@ShortComplex.shortExact_cokernelShortComplex _ _ _ S _ _ _ _ _ _ _ _
+        twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₃ s :=
+    (twistSectionMulNegOne_naturality n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.g s).symm
+  have hmono : Mono ((CategoryTheory.ShortComplex.cokernelShortComplex S comm₁ comm₂)).f :=
+    (@CategoryTheory.ShortComplex.shortExact_cokernelShortComplex _ _ _ S _ _ _ _ _ _ _ _
       comm₁ comm₂ _ hT hS h₃).mono_f
   have key := fun F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules =>
-    exists_cokernelIso_hyperplaneUnit n (Spec (CommRingCat.of k)) F s
-      (twistSectionMulNegOne_comp_hyperplaneUnit n (Spec (CommRingCat.of k)) F s)
-      (isIso_unit_app_cokernel_twistSectionMulNegOne n (Spec (CommRingCat.of k)) F s)
+    exists_cokernelIso_hyperplaneUnit n (AlgebraicGeometry.Spec (CommRingCat.of k)) F s
+      (twistSectionMulNegOne_comp_hyperplaneUnit n (AlgebraicGeometry.Spec (CommRingCat.of k)) F s)
+      (isIso_unit_app_cokernel_twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) F s)
   obtain ⟨e₁, he₁⟩ := key S.X₁
   obtain ⟨e₂, he₂⟩ := key S.X₂
-  have hπ : cokernel.π (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s) ≫
-        (S.cokernelShortComplex comm₁ comm₂).f
-      = S.f ≫ cokernel.π (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₂ s) :=
+  have hπ : cokernel.π (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s) ≫
+        ((CategoryTheory.ShortComplex.cokernelShortComplex S comm₁ comm₂)).f
+      = S.f ≫ cokernel.π (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s) :=
     cokernel.π_desc _ _ _
-  have h1 : cokernel.π (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s) ≫
-        ((S.cokernelShortComplex comm₁ comm₂).f ≫ e₂.hom)
-      = S.f ≫ hyperplaneUnit n (Spec (CommRingCat.of k)) S.X₂ s :=
+  have h1 : cokernel.π (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s) ≫
+        (((CategoryTheory.ShortComplex.cokernelShortComplex S comm₁ comm₂)).f ≫ e₂.hom)
+      = S.f ≫ hyperplaneUnit n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s :=
     (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ e₂.hom) hπ).trans <|
       (Category.assoc _ _ _).trans <| congrArg (S.f ≫ ·) he₂
-  have h2 : cokernel.π (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s) ≫
-        (e₁.hom ≫ (Scheme.Modules.pushforward
-          (hyperplaneι n (Spec (CommRingCat.of k)) s)).map
-          ((Scheme.Modules.pullback (hyperplaneι n (Spec (CommRingCat.of k)) s)).map S.f))
-      = S.f ≫ hyperplaneUnit n (Spec (CommRingCat.of k)) S.X₂ s :=
+  have h2 : cokernel.π (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s) ≫
+        (e₁.hom ≫ (AlgebraicGeometry.Scheme.Modules.pushforward
+          (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).map S.f))
+      = S.f ≫ hyperplaneUnit n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₂ s :=
     (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) he₁).trans <|
-      (Scheme.Modules.pullbackPushforwardAdjunction
-        (hyperplaneι n (Spec (CommRingCat.of k)) s)).unit_naturality S.f
-  have hsq : (S.cokernelShortComplex comm₁ comm₂).f ≫ e₂.hom
-      = e₁.hom ≫ (Scheme.Modules.pushforward (hyperplaneι n (Spec (CommRingCat.of k)) s)).map
-        ((Scheme.Modules.pullback (hyperplaneι n (Spec (CommRingCat.of k)) s)).map S.f) :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+        (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).unit_naturality S.f
+  have hsq : ((CategoryTheory.ShortComplex.cokernelShortComplex S comm₁ comm₂)).f ≫ e₂.hom
+      = e₁.hom ≫ (AlgebraicGeometry.Scheme.Modules.pushforward (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).map S.f) :=
     (cancel_epi (cokernel.π
-      (twistSectionMulNegOne n (Spec (CommRingCat.of k)) S.X₁ s))).mp (h1.trans h2.symm)
+      (twistSectionMulNegOne n (AlgebraicGeometry.Spec (CommRingCat.of k)) S.X₁ s))).mp (h1.trans h2.symm)
   have := Stacks.ClosedImmersion.faithful_pushforward
-    (hyperplaneι n (Spec (CommRingCat.of k)) s)
-  refine (Scheme.Modules.pushforward
-    (hyperplaneι n (Spec (CommRingCat.of k)) s)).mono_of_mono_map ?_
+    (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+  refine (AlgebraicGeometry.Scheme.Modules.pushforward
+    (hyperplaneι n (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).mono_of_mono_map ?_
   rw [(Iso.eq_inv_comp e₁).mpr hsq.symm]
   exact @mono_comp _ _ _ _ _ _ (IsIso.mono_of_iso e₁.inv) _
     (@mono_comp _ _ _ _ _ _ hmono _ (IsIso.mono_of_iso e₂.hom))
@@ -183,22 +185,22 @@ exact.
 This is the companion of `AlgebraicGeometry.pullback_eq_zero_of_isoComp` for monicity; on
 `ℙⁿ_k` the reparametrisation is the identification of the hyperplane with `ℙ^{n-1}_k` of
 [Stacks, Tag 089Z]. -/
-theorem mono_pullback_map_of_isoComp {Pm Hy Y : Scheme.{u}} (φ : Pm ≅ Hy) (i : Hy ⟶ Y)
-    {A B : Y.Modules} (a : A ⟶ B) (h : Mono ((Scheme.Modules.pullback i).map a)) :
-    Mono ((Scheme.Modules.pullback (φ.hom ≫ i)).map a) := by
+theorem mono_pullback_map_of_isoComp {Pm Hy Y : AlgebraicGeometry.Scheme.{u}} (φ : Pm ≅ Hy) (i : Hy ⟶ Y)
+    {A B : Y.Modules} (a : A ⟶ B) (h : Mono ((AlgebraicGeometry.Scheme.Modules.pullback i).map a)) :
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback (φ.hom ≫ i)).map a) := by
   have := h
-  have : Mono ((Scheme.Modules.pullback φ.hom).map ((Scheme.Modules.pullback i).map a)) :=
+  have : Mono ((AlgebraicGeometry.Scheme.Modules.pullback φ.hom).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map a)) :=
     preserves_mono_of_preservesLimit _ _
-  have heq : (Scheme.Modules.pullback (φ.hom ≫ i)).map a
-      = (Scheme.Modules.pullbackComp φ.hom i).inv.app A ≫
-        (Scheme.Modules.pullback φ.hom).map ((Scheme.Modules.pullback i).map a) ≫
-        (Scheme.Modules.pullbackComp φ.hom i).hom.app B :=
-    (NatIso.naturality_1 (Scheme.Modules.pullbackComp φ.hom i) a).symm
+  have heq : (AlgebraicGeometry.Scheme.Modules.pullback (φ.hom ≫ i)).map a
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom i).inv.app A ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback φ.hom).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map a) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom i).hom.app B :=
+    (NatIso.naturality_1 (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom i) a).symm
   rw [heq]
   exact @mono_comp _ _ _ _ _ _
-    (IsIso.mono_of_iso ((Scheme.Modules.pullbackComp φ.hom i).app A).inv) _
+    (IsIso.mono_of_iso ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom i).app A).inv) _
     (@mono_comp _ _ _ _ _ _ this _
-      (IsIso.mono_of_iso ((Scheme.Modules.pullbackComp φ.hom i).app B).hom))
+      (IsIso.mono_of_iso ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom i).app B).hom))
 
 /-- **A short exact sequence whose restriction has monic first map restricts to a short exact
 sequence.** Pullback of modules is a left adjoint, so it carries the presentation of the third
@@ -209,15 +211,15 @@ and monicity on the left is the hypothesis.
 This is `Stacks.ProjectiveBundleSplitting.shortExact_map_pullback_kernelSequence` with its
 geometric monicity input abstracted: there it comes from the quotient being invertible, here it is
 `AlgebraicGeometry.mono_pullback_hyperplaneι_map_f`. -/
-theorem shortExact_map_pullback_of_mono {X X' : Scheme.{u}} (g : X' ⟶ X)
+theorem shortExact_map_pullback_of_mono {X X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X)
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (hm : Mono ((Scheme.Modules.pullback g).map S.f)) :
-    (S.map (Scheme.Modules.pullback g)).ShortExact := by
-  have hc : IsColimit (CokernelCofork.ofπ (S.map (Scheme.Modules.pullback g)).g
-      (S.map (Scheme.Modules.pullback g)).zero) :=
-    CokernelCofork.mapIsColimit _ hS.gIsCokernel (Scheme.Modules.pullback g)
+    (hm : Mono ((AlgebraicGeometry.Scheme.Modules.pullback g).map S.f)) :
+    (S.map (AlgebraicGeometry.Scheme.Modules.pullback g)).ShortExact := by
+  have hc : IsColimit (CokernelCofork.ofπ (S.map (AlgebraicGeometry.Scheme.Modules.pullback g)).g
+      (S.map (AlgebraicGeometry.Scheme.Modules.pullback g)).zero) :=
+    CokernelCofork.mapIsColimit _ hS.gIsCokernel (AlgebraicGeometry.Scheme.Modules.pullback g)
   exact ShortComplex.ShortExact.mk'
-    ((S.map (Scheme.Modules.pullback g)).exact_of_g_is_cokernel hc) hm
+    ((S.map (AlgebraicGeometry.Scheme.Modules.pullback g)).exact_of_g_is_cokernel hc) hm
     (Limits.epi_of_isColimit_cofork hc)
 
 /-! ### The restriction of the kernel of a surjection from a free module -/
@@ -226,7 +228,7 @@ theorem shortExact_map_pullback_of_mono {X X' : Scheme.{u}} (g : X' ⟶ X)
 as the coproduct of `r` copies of the structure sheaf (`AlgebraicGeometry.freeModules`), indexed
 by `Fin r`; Mathlib's `SheafOfModules.free` asks for an index type in the universe of the sheaf.
 The two are the same coproduct read along `Equiv.ulift`. -/
-def freeModulesIsoFree (X : Scheme.{u}) (r : ℕ) :
+def freeModulesIsoFree (X : AlgebraicGeometry.Scheme.{u}) (r : ℕ) :
     (∐ fun _ : Fin r => Stacks.Ample.unitModule X) ≅
       SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin r)) :=
   Limits.Sigma.whiskerEquiv (g := fun _ : ULift.{u} (Fin r) => Stacks.Ample.unitModule X)
@@ -238,19 +240,19 @@ to the structure sheaf and preserves coproducts, being a left adjoint; this is
 `AlgebraicGeometry.freeModules`, which is the spelling in which a surjection onto a coherent
 sheaf is stated, and for an arbitrary morphism of schemes rather than only a hyperplane. -/
 @[sga "4 IV 13.4" "special case"]
-def pullbackFreeModulesIso {X Y : Scheme.{u}} (g : X ⟶ Y) (r : ℕ) :
-    (Scheme.Modules.pullback g).obj (∐ fun _ : Fin r => Stacks.Ample.unitModule Y) ≅
+def pullbackFreeModulesIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (r : ℕ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj (∐ fun _ : Fin r => Stacks.Ample.unitModule Y) ≅
       ∐ fun _ : Fin r => Stacks.Ample.unitModule X :=
-  (Scheme.Modules.pullback g).mapIso (freeModulesIsoFree Y r) ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso (freeModulesIsoFree Y r) ≪≫
     Grassmannian.pullbackFreeIso g r ≪≫ (freeModulesIsoFree X r).symm
 
 /-- **The restriction along `g` of the quotient map `𝒪^{⊕r} ⟶ 𝒬`, read as a map out of
 `𝒪^{⊕r}`**: the restriction of `q` precomposed with
 `AlgebraicGeometry.pullbackFreeModulesIso`. -/
-def pullbackFreeQuotientHom {X Y : Scheme.{u}} (g : X ⟶ Y) {r : ℕ} {Q : Y.Modules}
+def pullbackFreeQuotientHom {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {r : ℕ} {Q : Y.Modules}
     (q : (∐ fun _ : Fin r => Stacks.Ample.unitModule Y) ⟶ Q) :
-    (∐ fun _ : Fin r => Stacks.Ample.unitModule X) ⟶ (Scheme.Modules.pullback g).obj Q :=
-  (pullbackFreeModulesIso g r).inv ≫ (Scheme.Modules.pullback g).map q
+    (∐ fun _ : Fin r => Stacks.Ample.unitModule X) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback g).obj Q :=
+  (pullbackFreeModulesIso g r).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map q
 
 /-- **The restriction of a presentation `0 ⟶ 𝒦 ⟶ 𝒪^{⊕r} ⟶ 𝒬 ⟶ 0` is a presentation.** If the
 restriction along `g` of the kernel sequence of an epimorphism `q : 𝒪^{⊕r} ⟶ 𝒬` is short exact,
@@ -260,24 +262,24 @@ an epimorphism out of the free module of rank `r`.
 This is what the induction of [Stacks, Tag 08AG] applies its inductive hypothesis to: the
 restricted kernel is once more the kernel of a surjection of the rank-`r` free module onto a
 coherent sheaf. -/
-theorem epi_pullbackFreeQuotientHom_and_nonempty_iso {X Y : Scheme.{u}} (g : X ⟶ Y) {r : ℕ}
+theorem epi_pullbackFreeQuotientHom_and_nonempty_iso {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {r : ℕ}
     {Q : Y.Modules} (q : (∐ fun _ : Fin r => Stacks.Ample.unitModule Y) ⟶ Q)
     (hse : ((ShortComplex.mk (kernel.ι q) q (kernel.condition q)).map
-      (Scheme.Modules.pullback g)).ShortExact) :
+      (AlgebraicGeometry.Scheme.Modules.pullback g)).ShortExact) :
     Epi (pullbackFreeQuotientHom g q) ∧
-      Nonempty ((Scheme.Modules.pullback g).obj (kernel q) ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (kernel q) ≅
         kernel (pullbackFreeQuotientHom g q)) := by
-  have hzero : ((Scheme.Modules.pullback g).map (kernel.ι q) ≫
+  have hzero : ((AlgebraicGeometry.Scheme.Modules.pullback g).map (kernel.ι q) ≫
         (pullbackFreeModulesIso g r).hom) ≫ pullbackFreeQuotientHom g q = 0 := by
     rw [pullbackFreeQuotientHom, Category.assoc, Iso.hom_inv_id_assoc,
       ← CategoryTheory.Functor.map_comp, kernel.condition,
       CategoryTheory.Functor.map_zero]
-  have hT : (ShortComplex.mk ((Scheme.Modules.pullback g).map (kernel.ι q) ≫
+  have hT : (ShortComplex.mk ((AlgebraicGeometry.Scheme.Modules.pullback g).map (kernel.ι q) ≫
       (pullbackFreeModulesIso g r).hom) (pullbackFreeQuotientHom g q) hzero).ShortExact := by
     refine ShortComplex.shortExact_of_iso
       (ShortComplex.isoMk
         (S₁ := (ShortComplex.mk (kernel.ι q) q (kernel.condition q)).map
-          (Scheme.Modules.pullback g))
+          (AlgebraicGeometry.Scheme.Modules.pullback g))
         (Iso.refl _) (pullbackFreeModulesIso g r) (Iso.refl _) ?_ ?_) hse
     · simp
     · simp [pullbackFreeQuotientHom]
@@ -291,8 +293,8 @@ isomorphic sheaves are isomorphic, and cohomology is a functor. There is no such
 library: `AlgebraicGeometry.IsMRegular` is an `abbrev` for a conjunction of vanishing statements,
 and this unfolds it and moves each one across the induced isomorphism of cohomology groups. -/
 theorem isMRegular_of_iso (k : Type u) [Field k] (n : ℕ)
-    {F G : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules} (hFc : F.IsCoherent)
-    (hGc : G.IsCoherent) (e : F ≅ G) {m : ℤ} (hF : @IsMRegular k _ n F hFc m) :
+    {F G : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules} (hFc : (Root.SheafOfModules.IsCoherent F))
+    (hGc : (Root.SheafOfModules.IsCoherent G)) (e : F ≅ G) {m : ℤ} (hF : @IsMRegular k _ n F hFc m) :
     @IsMRegular k _ n G hGc m := fun i hi hin =>
   (hF i hi hin).of_iso
     ((Hfunctor (projectiveSpaceOverRing n (CommRingCat.of k)).ringCatSheaf ⊤ i).mapIso
@@ -315,38 +317,38 @@ with the hyperplane and the restriction chosen rather than given. -/
 @[sga "6 XIII 1.7" "partial"]
 theorem hilbertPolynomial_sub_eq_of_restrictionSequence (k : Type u) [Field k] (n : ℕ)
     {j : projectiveSpaceOverRing n (CommRingCat.of k) ⟶
-      projectiveSpaceOverRing (n + 1) (CommRingCat.of k)} [IsAffineHom j]
+      projectiveSpaceOverRing (n + 1) (CommRingCat.of k)} [AlgebraicGeometry.IsAffineHom j]
     (hj : j ≫ (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
-        Spec (CommRingCat.of k)) =
-      projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
-    (Q : (projectiveSpaceOverRing (n + 1) (CommRingCat.of k)).Modules) [Q.IsCoherent]
-    (G : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) (hG : G.IsCoherent) (d : ℤ)
+        AlgebraicGeometry.Spec (CommRingCat.of k)) =
+      projectiveSpaceOverRing n (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (Q : (projectiveSpaceOverRing (n + 1) (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
+    (G : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (d : ℤ)
     {S : ShortComplex (projectiveSpaceOverRing (n + 1) (CommRingCat.of k)).Modules}
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (e₁ : S.X₁ ≅ projectiveTwist (n + 1) Q (d - 1))
     (e₂ : S.X₂ ≅ projectiveTwist (n + 1) Q d)
-    (e₃ : S.X₃ ≅ (Scheme.Modules.pushforward j).obj (projectiveTwist n G d)) :
+    (e₃ : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist n G d)) :
     hilbertPolynomial k (n + 1) Q d - hilbertPolynomial k (n + 1) Q (d - 1)
       = @hilbertPolynomial k _ n G hG d := by
   have := hG
-  have hcomp : IsProper (j ≫ (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
-      Spec (CommRingCat.of k))) := by
+  have hcomp : AlgebraicGeometry.IsProper (j ≫ (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
+      AlgebraicGeometry.Spec (CommRingCat.of k))) := by
     rw [hj]
     infer_instance
-  have : IsProper j :=
-    IsProper.of_comp j (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
-      Spec (CommRingCat.of k))
-  have hpm : IsProper (projectiveSpaceOverRing n (CommRingCat.of k) ↘
-    Spec (CommRingCat.of k)) := inferInstance
-  have h3 : (projectiveTwist n G d).IsCoherent := isCoherent_projectiveTwist n G d
+  have : AlgebraicGeometry.IsProper j :=
+    AlgebraicGeometry.IsProper.of_comp j (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
+      AlgebraicGeometry.Spec (CommRingCat.of k))
+  have hpm : AlgebraicGeometry.IsProper (projectiveSpaceOverRing n (CommRingCat.of k) ↘
+    AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstance
+  have h3 : (Root.SheafOfModules.IsCoherent (projectiveTwist n G d)) := isCoherent_projectiveTwist n G d
   have : (projectiveTwist n G d).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have h4 : ((Scheme.Modules.pushforward j).obj (projectiveTwist n G d)).IsCoherent :=
+  have h4 : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist n G d))) :=
     ProperCoherenceWitness.isCoherent_pushforward j (projectiveTwist n G d)
   have heq : eulerCharacteristic k (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘
-        Spec (CommRingCat.of k)) ((Scheme.Modules.pushforward j).obj (projectiveTwist n G d))
+        AlgebraicGeometry.Spec (CommRingCat.of k)) ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist n G d))
       = @hilbertPolynomial k _ n G hG d := by
     rw [eulerCharacteristic_pushforward_of_isAffineHom k j
-      (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
+      (projectiveSpaceOverRing (n + 1) (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
       (projectiveTwist n G d) h3 h4]
     exact eulerCharacteristic_congr_structureMorphism k hj hcomp hpm
       (projectiveTwist n G d) h3
@@ -356,3 +358,4 @@ theorem hilbertPolynomial_sub_eq_of_restrictionSequence (k : Type u) [Field k] (
 end AlgebraicGeometry
 
 end
+end Stacks

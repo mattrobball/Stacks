@@ -66,7 +66,7 @@ private theorem isFiniteLocallyFree_precomp {X X' S : Scheme.{u}} (e : X' ≅ X)
   have hA : IsAffineHom f := h.toIsAffineHom
   have eu : (Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit X'.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf :=
-    Scheme.Modules.pushforwardIsoRestrict e _ ≪≫ Scheme.Modules.restrictUnitIso e.inv
+    AlgebraicGeometry.Scheme.Modules.pushforwardIsoRestrict e _ ≪≫ Scheme.Modules.restrictUnitIso e.inv
   have E : pushforwardStructureSheaf f ≅ pushforwardStructureSheaf (e.hom ≫ f) :=
     ((Scheme.Modules.pushforward f).mapIso eu).symm ≪≫
       (Scheme.Modules.pushforwardComp e.hom f).app (SheafOfModules.unit X'.ringCatSheaf)
@@ -109,7 +109,7 @@ private theorem isFiniteLocallyFree_of_iSup_eq_top {X S : Scheme.{u}} (f : X ⟶
   refine (isFiniteLocallyFree_iff_pointwise f).mpr ⟨?_, ?_⟩
   · exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsAffineHom) U hU
       fun i ↦ ((isFiniteLocallyFree_iff_pointwise _).mp (h i)).1
-  · refine Scheme.Modules.isFiniteLocallyFree_of_iSup_eq_top U hU fun i ↦ ?_
+  · refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_iSup_eq_top U hU fun i ↦ ?_
     exact (((isFiniteLocallyFree_iff_pointwise _).mp (h i)).2).of_iso
       (restrictPushforwardStructureSheafIso f (U i)).symm
 

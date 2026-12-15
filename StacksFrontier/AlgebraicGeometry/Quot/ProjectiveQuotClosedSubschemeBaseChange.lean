@@ -111,9 +111,9 @@ computation the annihilator argument of
 `Stacks.IdealSheaf.eq_of_pushforwardUnit_iso` needs. -/
 theorem smul_pushforwardUnit (I : X.IdealSheafData) (U : X.Opens) (x : Γ(X, U))
     (s : Γ((Scheme.Modules.pushforward I.subschemeι).obj
-      (Scheme.unitModule I.subscheme), U)) :
+      (AlgebraicGeometry.Scheme.unitModule I.subscheme), U)) :
     x • s = (show Γ((Scheme.Modules.pushforward I.subschemeι).obj
-        (Scheme.unitModule I.subscheme), U) from
+        (AlgebraicGeometry.Scheme.unitModule I.subscheme), U) from
       I.subschemeι.app U x * (show Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U) from s)) :=
   rfl
 
@@ -122,8 +122,8 @@ an affine open compares the two sheaves of ideals there.** A section of `I.ideal
 section of `i_* 𝒪_{Z}` over `U`, hence -- the morphism being `Gamma(X, U)`-linear and onto -- every
 section of `j_* 𝒪_{W}`, and in particular the unit section, whose annihilator is `J.ideal U`. -/
 theorem ideal_le_of_pushforwardUnit_hom {I J : X.IdealSheafData}
-    (φ : (Scheme.Modules.pushforward I.subschemeι).obj (Scheme.unitModule I.subscheme) ⟶
-      (Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme))
+    (φ : (Scheme.Modules.pushforward I.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule I.subscheme) ⟶
+      (Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme))
     (U : X.affineOpens) (hφ : Function.Surjective (φ.app U.val)) :
     I.ideal U ≤ J.ideal U := by
   intro x hx
@@ -131,22 +131,22 @@ theorem ideal_le_of_pushforwardUnit_hom {I J : X.IdealSheafData}
     rw [← RingHom.mem_ker, Scheme.IdealSheafData.ker_subschemeι_app]
     exact hx
   have hkill : ∀ s, x • s = (0 : Γ((Scheme.Modules.pushforward I.subschemeι).obj
-      (Scheme.unitModule I.subscheme), U.val)) := by
+      (AlgebraicGeometry.Scheme.unitModule I.subscheme), U.val)) := by
     intro s
     rw [smul_pushforwardUnit I U.val x s, hx0]
     show (show Γ((Scheme.Modules.pushforward I.subschemeι).obj
-        (Scheme.unitModule I.subscheme), U.val) from
+        (AlgebraicGeometry.Scheme.unitModule I.subscheme), U.val) from
       (0 : Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U.val)) *
         (show Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U.val) from s)) = 0
     rw [zero_mul]
     rfl
   obtain ⟨s₀, hs₀⟩ := hφ (show Γ((Scheme.Modules.pushforward J.subschemeι).obj
-    (Scheme.unitModule J.subscheme), U.val) from
+    (AlgebraicGeometry.Scheme.unitModule J.subscheme), U.val) from
       (1 : Γ(J.subscheme, J.subschemeι ⁻¹ᵁ U.val)))
   have hlin : φ.app U.val (x • s₀) = x • φ.app U.val s₀ :=
     (φ.val.app (op U.val)).hom.map_smul x s₀
   have hone : x • (show Γ((Scheme.Modules.pushforward J.subschemeι).obj
-      (Scheme.unitModule J.subscheme), U.val) from
+      (AlgebraicGeometry.Scheme.unitModule J.subscheme), U.val) from
         (1 : Γ(J.subscheme, J.subschemeι ⁻¹ᵁ U.val))) = 0 := by
     rw [← hs₀, ← hlin, hkill s₀, map_zero]
   rw [smul_pushforwardUnit J U.val x _] at hone
@@ -161,12 +161,12 @@ sections is `I.ideal U`; so an isomorphism of the two quotients, with no compati
 quotient maps assumed, gives both inclusions through
 `Stacks.IdealSheaf.ideal_le_of_pushforwardUnit_hom`. -/
 theorem eq_of_pushforwardUnit_iso {I J : X.IdealSheafData}
-    (e : (Scheme.Modules.pushforward I.subschemeι).obj (Scheme.unitModule I.subscheme) ≅
-      (Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme)) :
+    (e : (Scheme.Modules.pushforward I.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule I.subscheme) ≅
+      (Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme)) :
     I = J := by
   have key : ∀ {I J : X.IdealSheafData}
-      (e : (Scheme.Modules.pushforward I.subschemeι).obj (Scheme.unitModule I.subscheme) ≅
-        (Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme))
+      (e : (Scheme.Modules.pushforward I.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule I.subscheme) ≅
+        (Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme))
       (U : X.affineOpens), I.ideal U ≤ J.ideal U := by
     intro I J e U
     refine ideal_le_of_pushforwardUnit_hom e.hom U fun t => ⟨e.inv.app U.val t, ?_⟩
@@ -188,21 +188,21 @@ base change is the inverse image of the quotient
 (`AlgebraicGeometry.ProjectiveQuot.quotientBaseChangeIso`); the inverse image of the first
 identification; and affine base change for the direct image of the structure sheaf of a closed
 subscheme (Stacks 02KG, `Stacks.IdealSheaf.comapStructureSheafIso`). -/
-def pushforwardUnitIdealSheafDataOfFamilyBaseChangeIso (g : T' ⟶ T)
-    {K : Subobject (freeModule n 1 T)} (hK : (quotient K).IsFinitePresentation)
-    (hK' : (quotient (baseChange g K)).IsFinitePresentation) :
-    (Scheme.Modules.pushforward (idealSheafDataOfFamily (baseChange g K) hK').subschemeι).obj
-        (Scheme.unitModule (idealSheafDataOfFamily (baseChange g K) hK').subscheme) ≅
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitIdealSheafDataOfFamilyBaseChangeIso (g : T' ⟶ T)
+    {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)} (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation)
+    (hK' : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K)).IsFinitePresentation) :
+    (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK').subschemeι).obj
+        (Stacks.AlgebraicGeometry.Scheme.unitModule (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK').subscheme) ≅
       (Scheme.Modules.pushforward
-          (((idealSheafDataOfFamily K hK).comap (projectiveSpaceOverMap n g)).subschemeι)).obj
-        (Scheme.unitModule
-          ((idealSheafDataOfFamily K hK).comap (projectiveSpaceOverMap n g)).subscheme) :=
-  pushforwardUnitSubschemeOfFamilyIso (baseChange g K) hK' ≪≫
-    quotientBaseChangeIso g K ≪≫
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).mapIso
-          (pushforwardUnitSubschemeOfFamilyIso K hK).symm ≪≫
-        Stacks.IdealSheaf.comapStructureSheafIso (projectiveSpaceOverMap n g)
-          (idealSheafDataOfFamily K hK)
+          (((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).comap (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g)).subschemeι)).obj
+        (Stacks.AlgebraicGeometry.Scheme.unitModule
+          ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).comap (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g)).subscheme) :=
+  Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK' ≪≫
+    Stacks.AlgebraicGeometry.ProjectiveQuot.quotientBaseChangeIso g K ≪≫
+      (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g)).mapIso
+          (Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso K hK).symm ≪≫
+        Stacks.IdealSheaf.comapStructureSheafIso (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g)
+          (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK)
 
 /-- **`AlgebraicGeometry.ProjectiveQuot.idealOfFamily` commutes with inverse image**: the sheaf
 of ideals of `ℙⁿ_{T'}` cut out by `baseChange g K` is the inverse image along
@@ -211,13 +211,13 @@ structure sheaf are isomorphic
 (`AlgebraicGeometry.ProjectiveQuot.pushforwardUnitIdealSheafDataOfFamilyBaseChangeIso`) and a
 sheaf of ideals is determined by its quotient
 (`Stacks.IdealSheaf.eq_of_pushforwardUnit_iso`). -/
-theorem idealSheafDataOfFamily_baseChange (g : T' ⟶ T) {K : Subobject (freeModule n 1 T)}
-    (hK : (quotient K).IsFinitePresentation)
-    (hK' : (quotient (baseChange g K)).IsFinitePresentation) :
-    idealSheafDataOfFamily (baseChange g K) hK' =
-      (idealSheafDataOfFamily K hK).comap (projectiveSpaceOverMap n g) :=
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily_baseChange (g : T' ⟶ T) {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)}
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation)
+    (hK' : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K)).IsFinitePresentation) :
+    Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK' =
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).comap (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g) :=
   Stacks.IdealSheaf.eq_of_pushforwardUnit_iso
-    (pushforwardUnitIdealSheafDataOfFamilyBaseChangeIso g hK hK')
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitIdealSheafDataOfFamilyBaseChangeIso g hK hK')
 
 /-- **The closed subscheme cut out by the base change of a submodule of `𝒪^{⊕ 1}` is the fibre
 product of the one cut out by the submodule.** The sheaf of ideals of the base change is the
@@ -226,36 +226,36 @@ inverse image of the sheaf of ideals
 an inverse image of a sheaf of ideals is the fibre product of the closed subscheme
 (`Stacks.Bertini.isPullback_subschemeι_comap`), and projective space is stable under base change
 (`AlgebraicGeometry.isPullback_projectiveSpaceOverMap`); the two cartesian squares paste. -/
-theorem isPullback_subschemeOfFamily_baseChange (g : T' ⟶ T)
-    {K : Subobject (freeModule n 1 T)} (hK : (quotient K).IsFinitePresentation)
-    (hK' : (quotient (baseChange g K)).IsFinitePresentation) :
-    ∃ w : subschemeOfFamily (baseChange g K) hK' ⟶ subschemeOfFamily K hK,
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.isPullback_subschemeOfFamily_baseChange (g : T' ⟶ T)
+    {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)} (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation)
+    (hK' : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K)).IsFinitePresentation) :
+    ∃ w : Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK' ⟶ Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily K hK,
       IsPullback w
-        (subschemeOfFamilyι (baseChange g K) hK' ≫ (projectiveSpaceOver n T' ↘ T'))
-        (subschemeOfFamilyι K hK ≫ (projectiveSpaceOver n T ↘ T)) g := by
-  change ∃ w : (idealSheafDataOfFamily (baseChange g K) hK').subscheme ⟶
-      (idealSheafDataOfFamily K hK).subscheme,
+        (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK' ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T' ↘ T'))
+        (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) g := by
+  change ∃ w : (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK').subscheme ⟶
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).subscheme,
     IsPullback w
-      ((idealSheafDataOfFamily (baseChange g K) hK').subschemeι ≫
-        (projectiveSpaceOver n T' ↘ T'))
-      ((idealSheafDataOfFamily K hK).subschemeι ≫ (projectiveSpaceOver n T ↘ T)) g
-  rw [idealSheafDataOfFamily_baseChange g hK hK']
-  exact ⟨_, (Stacks.Bertini.isPullback_subschemeι_comap (idealSheafDataOfFamily K hK)
-    (projectiveSpaceOverMap n g)).flip.paste_vert (isPullback_projectiveSpaceOverMap n g)⟩
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK').subschemeι ≫
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n T' ↘ T'))
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).subschemeι ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) g
+  rw [Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily_baseChange g hK hK']
+  exact ⟨_, (Stacks.Bertini.isPullback_subschemeι_comap (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK)
+    (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n g)).flip.paste_vert (Stacks.AlgebraicGeometry.isPullback_projectiveSpaceOverMap n g)⟩
 
 /-- **The closed subscheme cut out by the base change of a member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` is the
 fibre product over `g` of the one cut out by the member.** This is
 `AlgebraicGeometry.ProjectiveQuot.isPullback_subschemeOfFamily_baseChange` at the finite
 presentation clause of membership; it is the shape
 `AlgebraicGeometry.PolarizedFamily.Hom.cartesian` consumes. -/
-theorem isPullback_subschemeOfFamily_baseChange_of_mem (g : T' ⟶ T)
-    {K : Subobject (freeModule n 1 T)} (hK : K ∈ families n 1 T)
-    (hK' : baseChange g K ∈ families n 1 T') :
-    ∃ w : subschemeOfFamily (baseChange g K) hK'.1 ⟶ subschemeOfFamily K hK.1,
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.isPullback_subschemeOfFamily_baseChange_of_mem (g : T' ⟶ T)
+    {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)} (hK : K ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.families n 1 T)
+    (hK' : Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.families n 1 T') :
+    ∃ w : Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK'.1 ⟶ Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily K hK.1,
       IsPullback w
-        (subschemeOfFamilyι (baseChange g K) hK'.1 ≫ (projectiveSpaceOver n T' ↘ T'))
-        (subschemeOfFamilyι K hK.1 ≫ (projectiveSpaceOver n T ↘ T)) g :=
-  isPullback_subschemeOfFamily_baseChange g hK.1 hK'.1
+        (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange g K) hK'.1 ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T' ↘ T'))
+        (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK.1 ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) g :=
+  Stacks.AlgebraicGeometry.ProjectiveQuot.isPullback_subschemeOfFamily_baseChange g hK.1 hK'.1
 
 end AlgebraicGeometry.ProjectiveQuot
 

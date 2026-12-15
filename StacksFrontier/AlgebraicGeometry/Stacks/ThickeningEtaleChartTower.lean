@@ -61,15 +61,17 @@ restricted 1-morphism.
 * [Stacks Project, Tag 0CJB](https://stacks.math.columbia.edu/tag/0CJB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -121,9 +123,9 @@ structure EtaleChartTower (pY' : 𝒴' ⟶ ℬ') (f' : 𝒳' ⟶ 𝒴') where
   /-- every comparison 1-morphism from the square of charts of the ambient 1-morphism to a
   2-fibre product of the cospan `(b', f')` is étale: the chart of the ambient source is an étale
   chart of that 2-fibre product -/
-  etaleSourceComparison : ∀ (Q : Bicategory.TwoCommSq b' f'.hom)
-    (_hQ : Bicategory.IsTwoFibreProduct Q)
-    (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f'.hom c' b' h' sourceComm) Q),
+  etaleSourceComparison : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b' f'.hom)
+    (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f'.hom c' b' h' sourceComm) Q),
       IsRelativelyEtale B S hS k.hom
   /-- the chart of the ambient target is locally of finite type over the chart of the base -/
   finiteType : Space.IsLocallyOfFiniteType B S hS g'
@@ -141,17 +143,17 @@ structure ThickenedEtaleChartTower (iB : ℬ ⟶ ℬ') (pY' : 𝒴' ⟶ ℬ') (f
   /-- the étale chart tower of the ambient stacks -/
   tower : EtaleChartTower B S hS pY' f'
   /-- the base change of the chart of the ambient base along the base thickening -/
-  AU : Bicategory.TwoCommSq tower.a' iB.hom
+  AU : CategoryTheory.Bicategory.TwoCommSq tower.a' iB.hom
   /-- that square is a 2-fibre product -/
-  cartAU : Bicategory.IsTwoFibreProduct AU
+  cartAU : CategoryTheory.Bicategory.IsTwoFibreProduct AU
   /-- the base change of the chart of the ambient target -/
-  Qv : Bicategory.TwoCommSq (associatedMap B S hS tower.g').val AU.fst
+  Qv : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS tower.g').val AU.fst
   /-- that square is a 2-fibre product -/
-  cartQv : Bicategory.IsTwoFibreProduct Qv
+  cartQv : CategoryTheory.Bicategory.IsTwoFibreProduct Qv
   /-- the base change of the chart of the ambient source -/
-  Qw : Bicategory.TwoCommSq (associatedMap B S hS tower.h').val Qv.fst
+  Qw : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS tower.h').val Qv.fst
   /-- that square is a 2-fibre product -/
-  cartQw : Bicategory.IsTwoFibreProduct Qw
+  cartQw : CategoryTheory.Bicategory.IsTwoFibreProduct Qw
   /-- the chart of the base of the thickening -/
   U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- the chart of the target of the thickening -/
@@ -166,18 +168,18 @@ structure ThickenedEtaleChartTower (iB : ℬ ⟶ ℬ') (pY' : 𝒴' ⟶ ℬ') (f
   algW : IsAlgebraicSpace B S hS W
   /-- `U` represents the apex of the first square -/
   eU : StacksRepresentableCFG.EquivalenceOver AU.pt.val.p
-    (presheafOfCategories (U ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p
   /-- `V` represents the apex of the second square -/
   eV : StacksRepresentableCFG.EquivalenceOver Qv.pt.val.p
-    (presheafOfCategories (V ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p
   /-- `W` represents the apex of the third square -/
   eW : StacksRepresentableCFG.EquivalenceOver Qw.pt.val.p
-    (presheafOfCategories (W ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p
 
 /-- The apex of the canonical 2-fibre product of a 1-morphism from a represented category with a
 1-morphism representable by algebraic spaces is represented by an algebraic space. -/
 private theorem isRepresentableByAlgebraicSpace_twoFibreProductSquare
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRepresentableByAlgebraicSpace B S hS
@@ -189,13 +191,13 @@ private theorem isRepresentableByAlgebraicSpace_twoFibreProductSquare
 representable by algebraic spaces gives a cartesian square of the representing morphisms. -/
 private theorem isPullback_representingMap_fibredCategory_of_isTwoFibreProduct
     {V' U' G T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (algV : IsAlgebraicSpace B S hS V')
-    {Y : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {Y : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {k : fibredCategory B S hS V' ⟶ fibredCategory B S hS U'}
     {g : Y ⟶ fibredCategory B S hS U'} (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
-    {P : Bicategory.TwoCommSq k g} (hP : Bicategory.IsTwoFibreProduct P)
-    (eG : StacksRepresentableCFG.EquivalenceOver Y.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    {P : CategoryTheory.Bicategory.TwoCommSq k g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (eG : StacksRepresentableCFG.EquivalenceOver Y.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver P.pt.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     IsPullback
       (representingMap B S hS P.pt (fibredCategory B S hS V') T V' eT
         (StacksRepresentableCFG.EquivalenceOver.refl _) P.fst)
@@ -284,7 +286,7 @@ theorem isPullback_sourceBaseSq (C : ThickenedEtaleChartTower B S hS iB pY' f')
     IsPullback C.iW (C.fWV ≫ C.gVU) (C.tower.h' ≫ C.tower.g') C.iU := by
   have h := isPullback_representingMap_fibredCategory_of_isTwoFibreProduct B S hS
     C.tower.algebraicW (C.isRelativeThickening_AUfst hiB).1
-    (Bicategory.isTwoFibreProduct_pasteFst C.Qv C.cartQv C.Qw C.cartQw) C.eU C.eW
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst C.Qv C.cartQv C.Qw C.cartQw) C.eU C.eW
   have h2 : IsPullback C.iW
       (representingMap B S hS C.Qw.pt C.AU.pt C.W C.U C.eW C.eU (C.Qw.snd ≫ C.Qv.snd))
       (representingMap B S hS (fibredCategory B S hS C.tower.W')
@@ -374,18 +376,18 @@ theorem exists_thickenedEtaleChartTower {iB : ℬ ⟶ ℬ'} (hiB : IsThickening 
     {pY' : 𝒴' ⟶ ℬ'} {f' : 𝒳' ⟶ 𝒴'} (T : EtaleChartTower B S hS pY' f') :
     ∃ C : ThickenedEtaleChartTower B S hS iB pY' f', C.tower = T := by
   classical
-  set AU : Bicategory.TwoCommSq T.a' iB.hom :=
+  set AU : CategoryTheory.Bicategory.TwoCommSq T.a' iB.hom :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} T.a' iB.hom with hAU
-  have cartAU : Bicategory.IsTwoFibreProduct AU :=
+  have cartAU : CategoryTheory.Bicategory.IsTwoFibreProduct AU :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} T.a' iB.hom
   obtain ⟨U, hU, ⟨eU⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProductSquare B S hS
     T.a' iB.hom hiB.1.1 (isRepresentableByAlgebraicSpace_fibredCategory B S hS T.U' T.algebraicU)
   have hAUfst : IsRelativeThickening B S hS AU.fst :=
     isRelativeThickening_baseChange B S hS iB.hom T.a'
       (isRelativeThickening_of_isThickening B S hS hiB) AU cartAU
-  set Qv : Bicategory.TwoCommSq (associatedMap B S hS T.g').val AU.fst :=
+  set Qv : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS T.g').val AU.fst :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} (associatedMap B S hS T.g').val AU.fst with hQv
-  have cartQv : Bicategory.IsTwoFibreProduct Qv :=
+  have cartQv : CategoryTheory.Bicategory.IsTwoFibreProduct Qv :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS T.g').val AU.fst
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProductSquare B S hS
@@ -393,9 +395,9 @@ theorem exists_thickenedEtaleChartTower {iB : ℬ ⟶ ℬ'} (hiB : IsThickening 
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS T.V' T.algebraicV)
   have hQvfst : IsRelativeThickening B S hS Qv.fst :=
     isRelativeThickening_baseChange B S hS AU.fst _ hAUfst Qv cartQv
-  set Qw : Bicategory.TwoCommSq (associatedMap B S hS T.h').val Qv.fst :=
+  set Qw : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS T.h').val Qv.fst :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} (associatedMap B S hS T.h').val Qv.fst with hQw
-  have cartQw : Bicategory.IsTwoFibreProduct Qw :=
+  have cartQw : CategoryTheory.Bicategory.IsTwoFibreProduct Qw :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS T.h').val Qv.fst
   obtain ⟨W, hW, ⟨eW⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProductSquare B S hS
@@ -414,12 +416,12 @@ attached to the induced morphism `W ⟶ U`, followed by the backward 1-morphism 
 representing `𝒬₂`, is 2-isomorphic to the backward 1-morphism of the equivalence representing
 `𝒬₁` followed by `g`. -/
 theorem nonempty_twoIso_associatedMap_comp_equivalenceOverInvMap
-    {𝒬₁ 𝒬₂ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒬₁ 𝒬₂ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {W U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e₁ : StacksRepresentableCFG.EquivalenceOver 𝒬₁.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (e₂ : StacksRepresentableCFG.EquivalenceOver 𝒬₂.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (g : 𝒬₁ ⟶ 𝒬₂) :
     Nonempty ((associatedMap B S hS
           (representingMap B S hS 𝒬₁ 𝒬₂ W U e₁ e₂ g)).val ≫ equivalenceOverInvMap B S hS U e₂ ≅
@@ -458,9 +460,9 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
     (h'₀ : U'₀ ⟶ V'₀)
     (η'₀ : (associatedMap B S hS h'₀).val ≫ b'₀ ≅ a'₀ ≫ f'.hom)
     (hb'₀ : IsRelativelySmooth B S hS b'₀)
-    (hcomp'₀ : ∀ (Q : Bicategory.TwoCommSq b'₀ f'.hom)
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f'.hom a'₀ b'₀ h'₀ η'₀) Q),
+    (hcomp'₀ : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b'₀ f'.hom)
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f'.hom a'₀ b'₀ h'₀ η'₀) Q),
         IsRelativelyEtale B S hS k.hom) :
     ∃ (T : EtaleChartTower B S hS pY' f') (β : T.V' ⟶ V'₀) (α : T.W' ⟶ U'₀)
       (hcomm : α ≫ h'₀ = T.h' ≫ β),
@@ -469,21 +471,21 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
   classical
   obtain ⟨U', hU', a', hasm, hasu⟩ :=
     exists_isAlgebraicSpace_smooth_surjectiveOnObjects_presentation.{u, w} B S hS ℬ'.property
-  set QY : Bicategory.TwoCommSq a' pY'.hom :=
+  set QY : CategoryTheory.Bicategory.TwoCommSq a' pY'.hom :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} a' pY'.hom with hQYdef
-  have hQY : Bicategory.IsTwoFibreProduct QY :=
+  have hQY : CategoryTheory.Bicategory.IsTwoFibreProduct QY :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} a' pY'.hom
   obtain ⟨hQYsndsm, hQYsndsu⟩ := isRelativelySmooth_isSurjectiveOnObjects_snd B S hS
     a' pY'.hom QY hQY hasm hasu
-  set Vsq : Bicategory.TwoCommSq b'₀ QY.snd :=
+  set Vsq : CategoryTheory.Bicategory.TwoCommSq b'₀ QY.snd :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} b'₀ QY.snd with hVsqdef
-  have hVsq : Bicategory.IsTwoFibreProduct Vsq :=
+  have hVsq : CategoryTheory.Bicategory.IsTwoFibreProduct Vsq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'₀ QY.snd
   obtain ⟨hVsqfstsm, hVsqfstsu⟩ := isRelativelySmooth_isSurjectiveOnObjects_snd B S hS
-    QY.snd b'₀ Vsq.swap (Bicategory.isTwoFibreProduct_swap hVsq) hQYsndsm hQYsndsu
+    QY.snd b'₀ Vsq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hVsq) hQYsndsm hQYsndsu
   have hVsqsndsm : IsRelativelySmooth B S hS Vsq.snd :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS V'₀) 𝒴'.val
-      QY.pt b'₀ QY.snd Vsq.swap (Bicategory.isTwoFibreProduct_swap hVsq) hb'₀
+      QY.pt b'₀ QY.snd Vsq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hVsq) hb'₀
   obtain ⟨V'₁, hV'₁, ⟨eV₁⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProductSquare B S hS
     b'₀ QY.snd hQYsndsm.1 (isRepresentableByAlgebraicSpace_fibredCategory B S hS V'₀ hV'₀)
   set κV := equivalenceOverInvMap B S hS V'₁ eV₁ with hκVdef
@@ -491,11 +493,11 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
     isRelativelyEtale_equivalenceOverInvMap B S hS V'₁ hV'₁ eV₁
   have hκVsm : IsRelativelySmooth B S hS κV :=
     isRelativelySmooth_of_isRelativelyEtale B S hS κV hκVet
-  have hκVeq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor κV) := by
+  have hκVeq : Functor.IsEquivalence (homFunctor κV) := by
     change Functor.IsEquivalence eV₁.inv.functor
     exact eV₁.toEquivalence.symm.isEquivalence_functor
   have hκVsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS V'₁).val.p Vsq.pt.val.p
-      (CatFiberedInGroupoids.homFunctor κV) :=
+      (homFunctor κV) :=
     isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := Vsq.pt) B S hS V'₁ eV₁
   set ccV := κV ≫ Vsq.snd with hccVdef
   have hccVsm : IsRelativelySmooth B S hS ccV :=
@@ -511,46 +513,46 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
   have hδsm : IsRelativelySmooth B S hS δ :=
     isRelativelySmooth_comp B S hS κV Vsq.fst hκVsm hVsqfstsm
   have hδsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS V'₁).val.p
-      (fibredCategory B S hS V'₀).val.p (CatFiberedInGroupoids.homFunctor δ) :=
+      (fibredCategory B S hS V'₀).val.p (homFunctor δ) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS V'₁).val.p Vsq.pt.val.p
-      (fibredCategory B S hS V'₀).val.p (CatFiberedInGroupoids.homFunctor κV)
-      (CatFiberedInGroupoids.homFunctor Vsq.fst)
-      (CatFiberedInGroupoids.homFunctor_comp_p Vsq.fst) hκVsu hVsqfstsu
-  set Dsq : Bicategory.TwoCommSq b'₀ f'.hom :=
+      (fibredCategory B S hS V'₀).val.p (homFunctor κV)
+      (homFunctor Vsq.fst)
+      (homFunctor_comp_p Vsq.fst) hκVsu hVsqfstsu
+  set Dsq : CategoryTheory.Bicategory.TwoCommSq b'₀ f'.hom :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} b'₀ f'.hom with hDsqdef
-  have hDsq : Bicategory.IsTwoFibreProduct Dsq :=
+  have hDsq : CategoryTheory.Bicategory.IsTwoFibreProduct Dsq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'₀ f'.hom
-  set cc₀ := Bicategory.twoFibreProductPreHom hDsq
+  set cc₀ := CategoryTheory.Bicategory.twoFibreProductPreHom hDsq
     (diagramCone B S hS f'.hom a'₀ b'₀ h'₀ η'₀) with hcc₀def
   have hcc₀et : IsRelativelyEtale B S hS cc₀.hom := hcomp'₀ Dsq hDsq cc₀
-  set Esq : Bicategory.TwoCommSq δ Dsq.fst :=
+  set Esq : CategoryTheory.Bicategory.TwoCommSq δ Dsq.fst :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} δ Dsq.fst with hEsqdef
-  have hEsq : Bicategory.IsTwoFibreProduct Esq :=
+  have hEsq : CategoryTheory.Bicategory.IsTwoFibreProduct Esq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} δ Dsq.fst
   obtain ⟨hEsqsndsm, hEsqsndsu⟩ := isRelativelySmooth_isSurjectiveOnObjects_snd B S hS
     δ Dsq.fst Esq hEsq hδsm hδsu
-  have hSX : Bicategory.IsTwoFibreProduct (Dsq.pasteFst Esq) :=
-    Bicategory.isTwoFibreProduct_pasteFst Dsq hDsq Esq hEsq
+  have hSX : CategoryTheory.Bicategory.IsTwoFibreProduct (Dsq.pasteFst Esq) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Dsq hDsq Esq hEsq
   set θV : δ ≫ b'₀ ≅ bT := Bicategory.whiskerLeftIso κV Vsq.iso with hθVdef
-  set R : Bicategory.TwoCommSq bT f'.hom := (Dsq.pasteFst Esq).reindexFst θV with hRdef
-  have hR : Bicategory.IsTwoFibreProduct R := Bicategory.isTwoFibreProduct_reindexFst θV hSX
-  set Psq : Bicategory.TwoCommSq cc₀.hom Esq.snd :=
+  set R : CategoryTheory.Bicategory.TwoCommSq bT f'.hom := (Dsq.pasteFst Esq).reindexFst θV with hRdef
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θV hSX
+  set Psq : CategoryTheory.Bicategory.TwoCommSq cc₀.hom Esq.snd :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} cc₀.hom Esq.snd with hPsqdef
-  have hPsq : Bicategory.IsTwoFibreProduct Psq :=
+  have hPsq : CategoryTheory.Bicategory.IsTwoFibreProduct Psq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cc₀.hom Esq.snd
   obtain ⟨W'₁, hW'₁, ⟨eW₁⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProductSquare B S hS
     cc₀.hom Esq.snd hEsqsndsm.1 (isRepresentableByAlgebraicSpace_fibredCategory B S hS U'₀ hU'₀)
   have hPsqsndet : IsRelativelyEtale B S hS Psq.snd :=
     isRelativelyEtale_baseChange B S hS (fibredCategory B S hS U'₀) Dsq.pt Esq.pt
-      cc₀.hom Esq.snd Psq.swap (Bicategory.isTwoFibreProduct_swap hPsq) hcc₀et
+      cc₀.hom Esq.snd Psq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hPsq) hcc₀et
   obtain ⟨hPsqfstsm, hPsqfstsu⟩ := isRelativelySmooth_isSurjectiveOnObjects_snd B S hS
-    Esq.snd cc₀.hom Psq.swap (Bicategory.isTwoFibreProduct_swap hPsq) hEsqsndsm hEsqsndsu
+    Esq.snd cc₀.hom Psq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hPsq) hEsqsndsm hEsqsndsu
   set κW := equivalenceOverInvMap B S hS W'₁ eW₁ with hκWdef
-  have hκWeq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor κW) := by
+  have hκWeq : Functor.IsEquivalence (homFunctor κW) := by
     change Functor.IsEquivalence eW₁.inv.functor
     exact eW₁.toEquivalence.symm.isEquivalence_functor
   have hκWsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS W'₁).val.p Psq.pt.val.p
-      (CatFiberedInGroupoids.homFunctor κW) :=
+      (homFunctor κW) :=
     isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := Psq.pt) B S hS W'₁ eW₁
   set ccW := κW ≫ Psq.snd with hccWdef
   have hccWet : IsRelativelyEtale B S hS ccW :=
@@ -559,31 +561,31 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
   set hT := representingMap B S hS (fibredCategory B S hS W'₁) (fibredCategory B S hS V'₁)
     W'₁ V'₁ (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) (ccW ≫ R.fst) with hhTdef
-  set TX : Bicategory.TwoCommSq QY.snd f'.hom :=
+  set TX : CategoryTheory.Bicategory.TwoCommSq QY.snd f'.hom :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} QY.snd f'.hom with hTXdef
-  have hTX : Bicategory.IsTwoFibreProduct TX :=
+  have hTX : CategoryTheory.Bicategory.IsTwoFibreProduct TX :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} QY.snd f'.hom
-  set Gq : Bicategory.TwoCommSq ccV TX.fst :=
+  set Gq : CategoryTheory.Bicategory.TwoCommSq ccV TX.fst :=
     twoFibreProductSquare.{u, u, u + 1, u + 1} ccV TX.fst with hGqdef
-  have hGq : Bicategory.IsTwoFibreProduct Gq :=
+  have hGq : CategoryTheory.Bicategory.IsTwoFibreProduct Gq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} ccV TX.fst
   have hGqsndsm : IsRelativelySmooth B S hS Gq.snd :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS V'₁) QY.pt
-      TX.pt ccV TX.fst Gq.swap (Bicategory.isTwoFibreProduct_swap hGq) hccVsm
-  set e₁ := Bicategory.twoFibreProductPreHom
-    (Bicategory.isTwoFibreProduct_pasteFst TX hTX Gq hGq) R with he₁def
-  have he₁eq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e₁.hom) :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct hR
-      (Bicategory.isTwoFibreProduct_pasteFst TX hTX Gq hGq) e₁
+      TX.pt ccV TX.fst Gq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hGq) hccVsm
+  set e₁ := CategoryTheory.Bicategory.twoFibreProductPreHom
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst TX hTX Gq hGq) R with he₁def
+  have he₁eq : Functor.IsEquivalence (homFunctor e₁.hom) :=
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hR
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst TX hTX Gq hGq) e₁
   set ccX := ccW ≫ e₁.hom ≫ Gq.snd with hccXdef
   have hccXsm : IsRelativelySmooth B S hS ccX :=
     isRelativelySmooth_comp B S hS ccW (e₁.hom ≫ Gq.snd)
       (isRelativelySmooth_of_isRelativelyEtale B S hS ccW hccWet)
       (isRelativelySmooth_of_isEquivalence_comp B S hS e₁.hom Gq.snd he₁eq hGqsndsm)
-  have hQX : Bicategory.IsTwoFibreProduct
+  have hQX : CategoryTheory.Bicategory.IsTwoFibreProduct
       ((QY.pasteSnd TX).reindexSnd (algebraicStacksTwoIsoHom B S hS houter)) :=
-    Bicategory.isTwoFibreProduct_reindexSnd _
-      (Bicategory.isTwoFibreProduct_pasteSnd QY hQY TX hTX)
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd _
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd QY hQY TX hTX)
   have hiso : ccX ≫ ((QY.pasteSnd TX).reindexSnd
       (algebraicStacksTwoIsoHom B S hS houter)).fst ≅ (ccW ≫ R.fst) ≫ (ccV ≫ QY.fst) :=
     (Bicategory.whiskerLeftIso ccW (Bicategory.whiskerLeftIso e₁.hom
@@ -608,11 +610,11 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
         (StacksRepresentableCFG.EquivalenceOver.refl _) hiso.symm]
     exact prop_representingMap_fst_of_smooth_comparison B S hS P pX'.hom hP U' W'₁ hU' hW'₁
       a' hasm _ hQX _ hccXsm
-  have hZsq : Bicategory.IsTwoFibreProduct
+  have hZsq : CategoryTheory.Bicategory.IsTwoFibreProduct
       ((Esq.swap.pasteFst Psq).reindexFst cc₀.isoFst.symm) :=
-    Bicategory.isTwoFibreProduct_reindexFst _
-      (Bicategory.isTwoFibreProduct_pasteFst Esq.swap
-        (Bicategory.isTwoFibreProduct_swap hEsq) Psq hPsq)
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Esq.swap
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hEsq) Psq hPsq)
   set β := representingMap B S hS (fibredCategory B S hS V'₁) (fibredCategory B S hS V'₀)
     V'₁ V'₀ (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) δ with hβdef
@@ -650,9 +652,9 @@ theorem exists_etaleChartTower_of_etaleSmoothDiagram
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS W'₁).val.p Psq.pt.val.p
-        (fibredCategory B S hS U'₀).val.p (CatFiberedInGroupoids.homFunctor κW)
-        (CatFiberedInGroupoids.homFunctor Psq.fst)
-        (CatFiberedInGroupoids.homFunctor_comp_p Psq.fst) hκWsu hPsqfstsu)
+        (fibredCategory B S hS U'₀).val.p (homFunctor κW)
+        (homFunctor Psq.fst)
+        (homFunctor_comp_p Psq.fst) hκWsu hPsqfstsu)
   have hliftiso : IsIso (pullback.lift α hT hcomm) := by
     have hle : pullback.lift α hT hcomm = hsq.isoPullback.hom := by
       refine pullback.hom_ext ?_ ?_
@@ -685,9 +687,9 @@ the cospan `(bq, f)`, and an étale 1-morphism `ν` from the apex of the third b
 the apex of `Q`, such that `C.Qw.snd` is 2-isomorphic to `ν ≫ Q.fst`. -/
 theorem exists_etaleChart_twoFibreProduct_of_thickenedEtaleChartTower
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -695,67 +697,67 @@ theorem exists_etaleChart_twoFibreProduct_of_thickenedEtaleChartTower
       Bicategory.whiskerRight hrestrict.hom pY' ≫
         Bicategory.whiskerLeft PX.fst houter.hom ≫ PX.iso.hom)
     (C : ThickenedEtaleChartTower B S hS iB pY' f') :
-    ∃ (bq : C.Qv.pt ⟶ PY.pt.val) (Q : Bicategory.TwoCommSq bq f.hom)
-      (_hQ : Bicategory.IsTwoFibreProduct Q) (ν : C.Qw.pt ⟶ Q.pt),
+    ∃ (bq : C.Qv.pt ⟶ PY.pt.val) (Q : CategoryTheory.Bicategory.TwoCommSq bq f.hom)
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (ν : C.Qw.pt ⟶ Q.pt),
       IsRelativelySmooth B S hS bq ∧ IsRelativelyEtale B S hS ν ∧
         Nonempty (C.Qw.snd ≅ ν ≫ Q.fst) := by
   classical
-  have hPYu : Bicategory.IsTwoFibreProduct PY.underlying :=
+  have hPYu : CategoryTheory.Bicategory.IsTwoFibreProduct PY.underlying :=
     isTwoFibreProduct_underlying_algebraicStacks B S hS PY hcartY
-  have hPXu : Bicategory.IsTwoFibreProduct PX.underlying :=
+  have hPXu : CategoryTheory.Bicategory.IsTwoFibreProduct PX.underlying :=
     isTwoFibreProduct_underlying_algebraicStacks B S hS PX hcartX
-  have hSx : Bicategory.IsTwoFibreProduct
+  have hSx : CategoryTheory.Bicategory.IsTwoFibreProduct
       (PX.underlying.reindexFst (algebraicStacksTwoIsoHom B S hS houter).symm) :=
-    Bicategory.isTwoFibreProduct_reindexFst _ hPXu
-  set XX := Bicategory.pasteInnerSq PY.underlying
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _ hPXu
+  set XX := CategoryTheory.Bicategory.pasteInnerSq PY.underlying
     (restrictionPreHom B S hS PX PY houter hrestrict hinner hcoh) with hXXdef
-  have hXX : Bicategory.IsTwoFibreProduct XX :=
+  have hXX : CategoryTheory.Bicategory.IsTwoFibreProduct XX :=
     isTwoFibreProduct_pasteInnerSq B S hS PY.underlying hPYu hSx _
-  have hGV : Bicategory.IsTwoFibreProduct
+  have hGV : CategoryTheory.Bicategory.IsTwoFibreProduct
       ((C.AU.pasteFst C.Qv).reindexFst C.tower.targetComm) :=
-    Bicategory.isTwoFibreProduct_reindexFst _
-      (Bicategory.isTwoFibreProduct_pasteFst C.AU C.cartAU C.Qv C.cartQv)
-  set cV := Bicategory.twoFibreProductPreHom hPYu
-    (Bicategory.pasteOuterSq C.tower.b' ((C.AU.pasteFst C.Qv).reindexFst C.tower.targetComm))
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst C.AU C.cartAU C.Qv C.cartQv)
+  set cV := CategoryTheory.Bicategory.twoFibreProductPreHom hPYu
+    (CategoryTheory.Bicategory.pasteOuterSq C.tower.b' ((C.AU.pasteFst C.Qv).reindexFst C.tower.targetComm))
     with hcVdef
-  have hMV : Bicategory.IsTwoFibreProduct (Bicategory.pasteInnerSq PY.underlying cV) :=
+  have hMV : CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.pasteInnerSq PY.underlying cV) :=
     isTwoFibreProduct_pasteInnerSq B S hS PY.underlying hPYu hGV cV
   have hcVsm : IsRelativelySmooth B S hS cV.hom :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS
       (fibredCategory B S hS C.tower.V') 𝒴'.val PY.pt.val C.tower.b' PY.underlying.fst
-      (Bicategory.pasteInnerSq PY.underlying cV).swap
-      (Bicategory.isTwoFibreProduct_swap hMV) C.tower.smoothB
+      (CategoryTheory.Bicategory.pasteInnerSq PY.underlying cV).swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hMV) C.tower.smoothB
   set Dsq := twoFibreProductSquare.{u, u, u + 1, u + 1} C.tower.b' f'.hom with hDsqdef
-  have hDsq : Bicategory.IsTwoFibreProduct Dsq :=
+  have hDsq : CategoryTheory.Bicategory.IsTwoFibreProduct Dsq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} C.tower.b' f'.hom
-  set cc := Bicategory.twoFibreProductPreHom hDsq
+  set cc := CategoryTheory.Bicategory.twoFibreProductPreHom hDsq
     (diagramCone B S hS f'.hom C.tower.c' C.tower.b' C.tower.h' C.tower.sourceComm) with hccdef
   have hccet : IsRelativelyEtale B S hS cc.hom := C.tower.etaleSourceComparison Dsq hDsq cc
   set Ev := twoFibreProductSquare.{u, u, u + 1, u + 1} C.Qv.fst Dsq.fst with hEvdef
-  have hEv : Bicategory.IsTwoFibreProduct Ev :=
+  have hEv : CategoryTheory.Bicategory.IsTwoFibreProduct Ev :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} C.Qv.fst Dsq.fst
   set Pc := twoFibreProductSquare.{u, u, u + 1, u + 1} Ev.snd cc.hom with hPcdef
-  have hPc : Bicategory.IsTwoFibreProduct Pc :=
+  have hPc : CategoryTheory.Bicategory.IsTwoFibreProduct Pc :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Ev.snd cc.hom
   have hPcfstet : IsRelativelyEtale B S hS Pc.fst :=
     isRelativelyEtale_baseChange B S hS (fibredCategory B S hS C.tower.W') Dsq.pt Ev.pt
       cc.hom Ev.snd Pc hPc hccet
-  have hRc : Bicategory.IsTwoFibreProduct (Ev.swap.pasteFst Pc.swap) :=
-    Bicategory.isTwoFibreProduct_pasteFst Ev.swap (Bicategory.isTwoFibreProduct_swap hEv)
-      Pc.swap (Bicategory.isTwoFibreProduct_swap hPc)
-  have hQwr : Bicategory.IsTwoFibreProduct (C.Qw.reindexFst cc.isoFst) :=
-    Bicategory.isTwoFibreProduct_reindexFst _ C.cartQw
-  set e₀ := Bicategory.twoFibreProductPreHom hRc (C.Qw.reindexFst cc.isoFst) with he₀def
-  have he₀eq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e₀.hom) :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct hQwr hRc e₀
-  have hGv : Bicategory.IsTwoFibreProduct ((Dsq.pasteFst Ev).reindexFst cV.isoFst) :=
-    Bicategory.isTwoFibreProduct_reindexFst _
-      (Bicategory.isTwoFibreProduct_pasteFst Dsq hDsq Ev hEv)
-  set pv := Bicategory.twoFibreProductPreHom (Bicategory.isTwoFibreProduct_swap hXX)
-    (Bicategory.pasteOuterSq cV.hom ((Dsq.pasteFst Ev).reindexFst cV.isoFst)) with hpvdef
-  set Q₁ := Bicategory.pasteInnerSq XX.swap pv with hQ₁def
-  have hQ₁ : Bicategory.IsTwoFibreProduct Q₁ :=
-    isTwoFibreProduct_pasteInnerSq B S hS XX.swap (Bicategory.isTwoFibreProduct_swap hXX) hGv pv
+  have hRc : CategoryTheory.Bicategory.IsTwoFibreProduct (Ev.swap.pasteFst Pc.swap) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Ev.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hEv)
+      Pc.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hPc)
+  have hQwr : CategoryTheory.Bicategory.IsTwoFibreProduct (C.Qw.reindexFst cc.isoFst) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _ C.cartQw
+  set e₀ := CategoryTheory.Bicategory.twoFibreProductPreHom hRc (C.Qw.reindexFst cc.isoFst) with he₀def
+  have he₀eq : Functor.IsEquivalence (homFunctor e₀.hom) :=
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQwr hRc e₀
+  have hGv : CategoryTheory.Bicategory.IsTwoFibreProduct ((Dsq.pasteFst Ev).reindexFst cV.isoFst) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Dsq hDsq Ev hEv)
+  set pv := CategoryTheory.Bicategory.twoFibreProductPreHom (CategoryTheory.Bicategory.isTwoFibreProduct_swap hXX)
+    (CategoryTheory.Bicategory.pasteOuterSq cV.hom ((Dsq.pasteFst Ev).reindexFst cV.isoFst)) with hpvdef
+  set Q₁ := CategoryTheory.Bicategory.pasteInnerSq XX.swap pv with hQ₁def
+  have hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁ :=
+    isTwoFibreProduct_pasteInnerSq B S hS XX.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hXX) hGv pv
   exact ⟨cV.hom, Q₁, hQ₁, e₀.hom ≫ Pc.fst, hcVsm,
     isRelativelyEtale_of_isEquivalence_comp B S hS e₀.hom Pc.fst he₀eq hPcfstet,
     ⟨e₀.isoSnd⟩⟩
@@ -767,9 +769,9 @@ square over `C.fWV` and `f` 2-commute, such that `b` is smooth and every compari
 from that square to a 2-fibre product of `(b, f)` is étale. -/
 theorem exists_etaleDiagram_fWV_of_thickenedEtaleChartTower
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -781,8 +783,8 @@ theorem exists_etaleDiagram_fWV_of_thickenedEtaleChartTower
       (a : algebraicSpaceStack.{u, w} B S hS C.W C.algW ⟶ PX.pt)
       (η : (associatedMap B S hS C.fWV).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsRelativelySmooth B S hS b.hom ∧
-        ∀ (Q : Bicategory.TwoCommSq b.hom f.hom) (_hQ : Bicategory.IsTwoFibreProduct Q)
-          (k : Bicategory.TwoCommSq.PreHom
+        ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+          (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
             (diagramCone B S hS f.hom a.hom b.hom C.fWV η) Q),
             IsRelativelyEtale B S hS k.hom := by
   classical
@@ -793,7 +795,7 @@ theorem exists_etaleDiagram_fWV_of_thickenedEtaleChartTower
   set κW := equivalenceOverInvMap B S hS C.W C.eW with hκWdef
   have hκVet : IsRelativelyEtale B S hS κV :=
     isRelativelyEtale_equivalenceOverInvMap B S hS C.V C.algV C.eV
-  have hκWeq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor κW) := by
+  have hκWeq : Functor.IsEquivalence (homFunctor κW) := by
     change Functor.IsEquivalence C.eW.inv.functor
     exact C.eW.toEquivalence.symm.isEquivalence_functor
   set bhom := κV ≫ bq with hbhomdef
@@ -804,23 +806,23 @@ theorem exists_etaleDiagram_fWV_of_thickenedEtaleChartTower
     isRelativelyEtale_of_isEquivalence_comp B S hS κW ν hκWeq hνet
   obtain ⟨θ⟩ :=
     nonempty_twoIso_associatedMap_comp_equivalenceOverInvMap B S hS C.eW C.eV C.Qw.snd
-  set Tsq : Bicategory.TwoCommSq κV Q₁.fst :=
+  set Tsq : CategoryTheory.Bicategory.TwoCommSq κV Q₁.fst :=
     { pt := fibredCategory B S hS C.W
       fst := (associatedMap B S hS C.fWV).val
       snd := κW ≫ ν
       iso := θ ≪≫ Bicategory.whiskerLeftIso κW ε } with hTsqdef
   set Lq := twoFibreProductSquare.{u, u, u + 1, u + 1} κV Q₁.fst with hLqdef
-  have hLq : Bicategory.IsTwoFibreProduct Lq :=
+  have hLq : CategoryTheory.Bicategory.IsTwoFibreProduct Lq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} κV Q₁.fst
   have hLqsndet : IsRelativelyEtale B S hS Lq.snd :=
     isRelativelyEtale_baseChange B S hS (fibredCategory B S hS C.V) C.Qv.pt Q₁.pt
-      κV Q₁.fst Lq.swap (Bicategory.isTwoFibreProduct_swap hLq) hκVet
-  set m := Bicategory.twoFibreProductPreHom hLq Tsq with hmdef
+      κV Q₁.fst Lq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hLq) hκVet
+  set m := CategoryTheory.Bicategory.twoFibreProductPreHom hLq Tsq with hmdef
   have hmet : IsRelativelyEtale B S hS m.hom :=
     isRelativelyEtale_of_comp B S hS m.hom Lq.snd
       (isRelativelyEtale_congr_twoIso B S hS m.isoSnd hωet) hLqsndet
-  have hQ₂ : Bicategory.IsTwoFibreProduct (Q₁.pasteFst Lq) :=
-    Bicategory.isTwoFibreProduct_pasteFst Q₁ hQ₁ Lq hLq
+  have hQ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct (Q₁.pasteFst Lq) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q₁ hQ₁ Lq hLq
   exact ⟨Bicategory.InducedBicategory.mkHom bhom,
     Bicategory.InducedBicategory.mkHom (m.hom ≫ (Q₁.pasteFst Lq).snd),
     Bicategory.whiskerRightIso m.isoFst bhom ≪≫
@@ -834,9 +836,9 @@ morphism of charts of a thickened étale chart tower. -/
 theorem prop_fWV_of_thickenedEtaleChartTower
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -854,3 +856,4 @@ theorem prop_fWV_of_thickenedEtaleChartTower
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -51,11 +51,13 @@ algebra of the structure ring map; `tensorProduct_leftAlgebra_eq` identifies the
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Standard étaleness is transported along a pair of ring isomorphisms, one of the base and one
 of the total ring, which commute with the two structure maps. -/
@@ -106,18 +108,18 @@ private lemma relativeGCI_transport_ringEquiv {R₀ R A₀ A : Type u} [CommRing
 
 /-- The two ring isomorphisms on global sections induced by an isomorphism of arrows of affine
 schemes, together with the square they make with the maps on global sections. -/
-private lemma arrowIso_appTop_comm {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ S')
+private lemma arrowIso_appTop_comm {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ S')
     (e : Arrow.mk f ≅ Arrow.mk g) :
     e.hom.left.appTop.hom.comp g.appTop.hom =
       f.appTop.hom.comp e.hom.right.appTop.hom := by
-  have h := congrArg Scheme.Hom.appTop (Arrow.w e.hom)
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h
+  have h := congrArg AlgebraicGeometry.Scheme.Hom.appTop (Arrow.w e.hom)
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
   exact congrArg (fun k : CommRingCat.Hom _ _ => k.hom) h
 
 /-- An isomorphism of arrows of affine schemes induces ring isomorphisms on global sections
 compatible with the maps on global sections. -/
-private lemma exists_ringEquiv_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S]
-    [IsAffine X'] [IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S') (e : Arrow.mk f ≅ Arrow.mk g) :
+private lemma exists_ringEquiv_of_arrow_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S') (e : Arrow.mk f ≅ Arrow.mk g) :
     ∃ (α : Γ(X', ⊤) ≃+* Γ(X, ⊤)) (β : Γ(S', ⊤) ≃+* Γ(S, ⊤)),
       α.toRingHom.comp g.appTop.hom = f.appTop.hom.comp β.toRingHom := by
   have : IsIso e.hom.left.appTop := by
@@ -134,8 +136,8 @@ private lemma exists_ringEquiv_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X
 
 /-- Standard étaleness of a morphism of affine schemes only depends on its isomorphism class in
 the arrow category. -/
-private lemma isStandardEtale_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S]
-    [IsAffine X'] [IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
+private lemma isStandardEtale_of_arrow_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
     (e : Arrow.mk f ≅ Arrow.mk g) (hg : IsStandardEtale g) :
     IsStandardEtale f := by
   obtain ⟨α, β, hcomp⟩ := exists_ringEquiv_of_arrow_iso f g e
@@ -147,8 +149,8 @@ private lemma isStandardEtale_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X]
 
 /-- Standard syntomicity of a morphism of affine schemes only depends on its isomorphism class
 in the arrow category. -/
-private lemma isStandardSyntomic_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S]
-    [IsAffine X'] [IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
+private lemma isStandardSyntomic_of_arrow_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
     (e : Arrow.mk f ≅ Arrow.mk g) (hg : IsStandardSyntomic g) :
     IsStandardSyntomic f := by
   obtain ⟨α, β, hcomp⟩ := exists_ringEquiv_of_arrow_iso f g e
@@ -160,16 +162,16 @@ private lemma isStandardSyntomic_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine
 
 /-- Standard étaleness of morphisms of affine schemes is invariant under isomorphism in the
 arrow category. -/
-lemma isStandardEtale_iff_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S]
-    [IsAffine X'] [IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
+lemma isStandardEtale_iff_of_arrow_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
     (e : Arrow.mk f ≅ Arrow.mk g) :
     IsStandardEtale f ↔ IsStandardEtale g :=
   ⟨isStandardEtale_of_arrow_iso g f e.symm, isStandardEtale_of_arrow_iso f g e⟩
 
 /-- Standard syntomicity of morphisms of affine schemes is invariant under isomorphism in the
 arrow category. -/
-lemma isStandardSyntomic_iff_of_arrow_iso {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S]
-    [IsAffine X'] [IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
+lemma isStandardSyntomic_iff_of_arrow_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : X' ⟶ S')
     (e : Arrow.mk f ≅ Arrow.mk g) :
     IsStandardSyntomic f ↔ IsStandardSyntomic g :=
   ⟨isStandardSyntomic_of_arrow_iso g f e.symm, isStandardSyntomic_of_arrow_iso f g e⟩
@@ -188,36 +190,36 @@ private lemma tensorProduct_leftAlgebra_eq (R B A : Type u)
 /-- The first projection of a fibre product of affine schemes, as an arrow, is isomorphic to the
 spectrum of the structure map of the corresponding tensor product. -/
 private noncomputable def pullbackFstArrowIsoSpecTensor
-    {X S W : Scheme.{u}} [IsAffine X] [IsAffine S] [IsAffine W]
+    {X S W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W]
     (g : X ⟶ S) (w : W ⟶ S) :
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := g.appTop.hom.toAlgebra
     let : Algebra Γ(S, ⊤) Γ(W, ⊤) := w.appTop.hom.toAlgebra
     Arrow.mk (pullback.fst w g) ≅ Arrow.mk
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ(W, ⊤) (TensorProduct Γ(S, ⊤) Γ(W, ⊤) Γ(X, ⊤))))) := by
   let R : Type u := Γ(S, ⊤)
   let A : Type u := Γ(X, ⊤)
   let B : Type u := Γ(W, ⊤)
   let : Algebra R A := g.appTop.hom.toAlgebra
   let : Algebra R B := w.appTop.hom.toAlgebra
-  let g' := Spec.map (CommRingCat.ofHom (algebraMap R A))
-  let w' := Spec.map (CommRingCat.ofHom (algebraMap R B))
-  have hmapg : Spec.map g.appTop = g' := by congr 1
-  have hmapw : Spec.map w.appTop = w' := by congr 1
+  let g' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
+  let w' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))
+  have hmapg : AlgebraicGeometry.Spec.map g.appTop = g' := by congr 1
+  have hmapw : AlgebraicGeometry.Spec.map w.appTop = w' := by congr 1
   have hg' : g ≫ S.isoSpec.hom = X.isoSpec.hom ≫ g' := by
-    rw [← Scheme.isoSpec_hom_naturality g, hmapg]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality g, hmapg]
   have hw' : w ≫ S.isoSpec.hom = W.isoSpec.hom ≫ w' := by
-    rw [← Scheme.isoSpec_hom_naturality w, hmapw]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality w, hmapw]
   let m := pullback.map w g w' g' W.isoSpec.hom X.isoSpec.hom S.isoSpec.hom hw' hg'
   let em : pullback w g ≅ pullback w' g' := asIso m
-  let e : pullback w g ≅ Spec (.of (TensorProduct R B A)) :=
-    em ≪≫ pullbackSpecIso R B A
-  let t := Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct R B A)))
+  let e : pullback w g ≅ AlgebraicGeometry.Spec (.of (TensorProduct R B A)) :=
+    em ≪≫ AlgebraicGeometry.pullbackSpecIso R B A
+  let t := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct R B A)))
   have he : e.hom ≫ t = pullback.fst w g ≫ W.isoSpec.hom := by
     calc
       e.hom ≫ t = em.hom ≫ pullback.fst w' g' := by
-        change (em ≪≫ pullbackSpecIso R B A).hom ≫ t = _
-        rw [Iso.trans_hom, Category.assoc, pullbackSpecIso_hom_fst']
+        change (em ≪≫ AlgebraicGeometry.pullbackSpecIso R B A).hom ≫ t = _
+        rw [Iso.trans_hom, Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_fst']
       _ = pullback.fst w g ≫ W.isoSpec.hom := by
         simp [em, m, pullback.map]
   exact Arrow.isoMk e W.isoSpec he
@@ -225,16 +227,16 @@ private noncomputable def pullbackFstArrowIsoSpecTensor
 /-- The isomorphisms `ΓSpecIso` intertwine a ring map with the map on global sections of its
 spectrum. -/
 private lemma ΓSpecIso_symm_comp_appTop {B C : Type u} [CommRing B] [CommRing C] (φ : B →+* C) :
-    (Scheme.ΓSpecIso (.of C)).commRingCatIsoToRingEquiv.symm.toRingHom.comp φ =
-      (Spec.map (CommRingCat.ofHom φ)).appTop.hom.comp
-        (Scheme.ΓSpecIso (.of B)).commRingCatIsoToRingEquiv.symm.toRingHom :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of C)).commRingCatIsoToRingEquiv.symm.toRingHom.comp φ =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop.hom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).commRingCatIsoToRingEquiv.symm.toRingHom :=
   congrArg (fun k : CommRingCat.Hom _ _ => k.hom)
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
 
 /-- A base change of a standard smooth morphism of affine schemes along a morphism of affine
 schemes is standard smooth. -/
-theorem isStandardSmooth_pullback_fst {X S W : Scheme.{u}}
-    [IsAffine X] [IsAffine S] [IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
+theorem isStandardSmooth_pullback_fst {X S W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
     (hg : IsStandardSmooth g) : IsStandardSmooth (pullback.fst w g) := by
   let R : Type u := Γ(S, ⊤)
   let A : Type u := Γ(X, ⊤)
@@ -243,7 +245,7 @@ theorem isStandardSmooth_pullback_fst {X S W : Scheme.{u}}
   let : Algebra R B := w.appTop.hom.toAlgebra
   let : Algebra.IsStandardSmooth R A := hg
   have hbase : Algebra.IsStandardSmooth B (TensorProduct R B A) := inferInstance
-  let t := Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct R B A)))
+  let t := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (TensorProduct R B A)))
   have htRing : (algebraMap B (TensorProduct R B A)).IsStandardSmooth := by
     rw [RingHom.IsStandardSmooth, ← tensorProduct_leftAlgebra_eq R B A]
     exact hbase
@@ -255,8 +257,8 @@ theorem isStandardSmooth_pullback_fst {X S W : Scheme.{u}}
 
 /-- A base change of a standard étale morphism of affine schemes along a morphism of affine
 schemes is standard étale. -/
-theorem isStandardEtale_pullback_fst {X S W : Scheme.{u}}
-    [IsAffine X] [IsAffine S] [IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
+theorem isStandardEtale_pullback_fst {X S W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
     (hg : IsStandardEtale g) : IsStandardEtale (pullback.fst w g) := by
   let R : Type u := Γ(S, ⊤)
   let A : Type u := Γ(X, ⊤)
@@ -267,14 +269,14 @@ theorem isStandardEtale_pullback_fst {X S W : Scheme.{u}}
   let C : Type u := TensorProduct R B A
   let : Algebra B C := Algebra.TensorProduct.leftAlgebra
   have hbase : Algebra.IsStandardEtale B C := inferInstance
-  let t := Spec.map (CommRingCat.ofHom (algebraMap B C))
+  let t := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B C))
   have hbaseRing : (let : Algebra B C := (algebraMap B C).toAlgebra
       Algebra.IsStandardEtale B C) := by
     rw [← tensorProduct_leftAlgebra_eq R B A]
     exact hbase
   have ht : IsStandardEtale t := by
-    change (let : Algebra Γ(Spec (.of B), ⊤) Γ(Spec (.of C), ⊤) := t.appTop.hom.toAlgebra
-      Algebra.IsStandardEtale Γ(Spec (.of B), ⊤) Γ(Spec (.of C), ⊤))
+    change (let : Algebra Γ(AlgebraicGeometry.Spec (.of B), ⊤) Γ(AlgebraicGeometry.Spec (.of C), ⊤) := t.appTop.hom.toAlgebra
+      Algebra.IsStandardEtale Γ(AlgebraicGeometry.Spec (.of B), ⊤) Γ(AlgebraicGeometry.Spec (.of C), ⊤))
     exact isStandardEtale_transport_ringEquiv _ _ (algebraMap B C) t.appTop.hom
       (ΓSpecIso_symm_comp_appTop (algebraMap B C)) hbaseRing
   exact (isStandardEtale_iff_of_arrow_iso (pullback.fst w g) t
@@ -282,8 +284,8 @@ theorem isStandardEtale_pullback_fst {X S W : Scheme.{u}}
 
 /-- A base change of a standard syntomic morphism of affine schemes along a morphism of affine
 schemes is standard syntomic. -/
-theorem isStandardSyntomic_pullback_fst {X S W : Scheme.{u}}
-    [IsAffine X] [IsAffine S] [IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
+theorem isStandardSyntomic_pullback_fst {X S W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W] (g : X ⟶ S) (w : W ⟶ S)
     (hg : IsStandardSyntomic g) : IsStandardSyntomic (pullback.fst w g) := by
   let R : Type u := Γ(S, ⊤)
   let A : Type u := Γ(X, ⊤)
@@ -298,17 +300,18 @@ theorem isStandardSyntomic_pullback_fst {X S W : Scheme.{u}}
     let : Algebra.IsPushout R B A C := TensorProduct.isPushout
     let : Algebra.IsPushout R A B C := Algebra.IsPushout.symm inferInstance
     exact Algebra.IsRelativeGlobalCompleteIntersection.baseChange R A B C
-  let t := Spec.map (CommRingCat.ofHom (algebraMap B C))
+  let t := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B C))
   have hbaseRing : (let : Algebra B C := (algebraMap B C).toAlgebra
       Algebra.IsRelativeGlobalCompleteIntersection B C) := by
     rw [← tensorProduct_leftAlgebra_eq R B A]
     exact hbase
   have ht : IsStandardSyntomic t := by
-    change (let : Algebra Γ(Spec (.of B), ⊤) Γ(Spec (.of C), ⊤) := t.appTop.hom.toAlgebra
-      Algebra.IsRelativeGlobalCompleteIntersection Γ(Spec (.of B), ⊤) Γ(Spec (.of C), ⊤))
+    change (let : Algebra Γ(AlgebraicGeometry.Spec (.of B), ⊤) Γ(AlgebraicGeometry.Spec (.of C), ⊤) := t.appTop.hom.toAlgebra
+      Algebra.IsRelativeGlobalCompleteIntersection Γ(AlgebraicGeometry.Spec (.of B), ⊤) Γ(AlgebraicGeometry.Spec (.of C), ⊤))
     exact relativeGCI_transport_ringEquiv _ _ (algebraMap B C) t.appTop.hom
       (ΓSpecIso_symm_comp_appTop (algebraMap B C)) hbaseRing
   exact (isStandardSyntomic_iff_of_arrow_iso (pullback.fst w g) t
     (pullbackFstArrowIsoSpecTensor g w)).mpr ht
 
 end AlgebraicGeometry
+end Stacks

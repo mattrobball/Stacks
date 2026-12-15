@@ -44,15 +44,17 @@ finite étale covers of `X` comes from a unique morphism over `X`.
 * [Stacks Project, Tag 0BQE](https://stacks.math.columbia.edu/tag/0BQE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.IsLocalRing
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GlueingNearPoint
 
@@ -60,7 +62,7 @@ open GlueingNearPoint
 
 /-- The comparison morphism between the base changes of `f : Y ⟶ S` to two nested opens of the
 base: it is the identity on the `Y`-coordinate and the inclusion on the base coordinate. -/
-noncomputable def openPullbackMap {S Y : Scheme.{u}} (f : Y ⟶ S)
+noncomputable def openPullbackMap {S Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
     {U V : S.Opens} (h : U ≤ V) : pullback f U.ι ⟶ pullback f V.ι :=
   pullback.lift (pullback.fst f U.ι)
     (pullback.snd f U.ι ≫ S.homOfLE h) (by
@@ -69,20 +71,20 @@ noncomputable def openPullbackMap {S Y : Scheme.{u}} (f : Y ⟶ S)
 
 /-- The comparison morphism between base changes to nested opens is the identity on the
 `Y`-coordinate. -/
-theorem openPullbackMap_fst {S Y : Scheme.{u}} (f : Y ⟶ S)
+theorem openPullbackMap_fst {S Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
     {U V : S.Opens} (h : U ≤ V) :
     openPullbackMap f h ≫ pullback.fst f V.ι = pullback.fst f U.ι :=
   pullback.lift_fst _ _ _
 
 /-- On the base coordinate the comparison morphism between base changes to nested opens is the
 inclusion of the opens. -/
-theorem openPullbackMap_snd {S Y : Scheme.{u}} (f : Y ⟶ S)
+theorem openPullbackMap_snd {S Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
     {U V : S.Opens} (h : U ≤ V) :
     openPullbackMap f h ≫ pullback.snd f V.ι = pullback.snd f U.ι ≫ S.homOfLE h :=
   pullback.lift_snd _ _ _
 
 /-- The comparison morphisms between base changes to nested opens compose. -/
-theorem openPullbackMap_comp {S Y : Scheme.{u}} (f : Y ⟶ S)
+theorem openPullbackMap_comp {S Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
     {U V W : S.Opens} (h : U ≤ V) (k : V ≤ W) :
     openPullbackMap f h ≫ openPullbackMap f k = openPullbackMap f (h.trans k) := by
   apply pullback.hom_ext
@@ -91,7 +93,7 @@ theorem openPullbackMap_comp {S Y : Scheme.{u}} (f : Y ⟶ S)
       Category.assoc, S.homOfLE_homOfLE, openPullbackMap_snd]
 
 /-- The comparison morphism for the inclusion of an open into itself is the identity. -/
-theorem openPullbackMap_refl {S Y : Scheme.{u}} (f : Y ⟶ S)
+theorem openPullbackMap_refl {S Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
     (U : S.Opens) : openPullbackMap f (le_refl U) = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [openPullbackMap_fst, Category.id_comp]
@@ -100,7 +102,7 @@ theorem openPullbackMap_refl {S Y : Scheme.{u}} (f : Y ⟶ S)
 /-- The morphism of `T`-schemes underlying a morphism between the base changes along `g : T ⟶ S`
 of two finite étale covers of `S`: the same map of schemes, with its target presented as an
 object of the slice category over `T` rather than as a finite étale cover. -/
-noncomputable def overHomOfFiniteEtaleBaseChange {S T : Scheme.{u}} (g : T ⟶ S)
+noncomputable def overHomOfFiniteEtaleBaseChange {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
     {Y Z : FiniteEtaleOver S}
     (φ : (finiteEtaleBaseChange g).obj Y ⟶ (finiteEtaleBaseChange g).obj Z) :
     (Over.pullback g).obj (Over.mk Y.hom) ⟶ (Over.pullback g).obj (Over.mk Z.hom) :=
@@ -141,33 +143,33 @@ theorem nonempty_fullyFaithful_puncturedSpectrum_of_connected
 restricting a scheme over `S` first to `U` and then to the punctured local scheme at `x` agrees
 with restricting it first to `Spec 𝒪_{S, x}` and then to the punctured local scheme. -/
 noncomputable def canonicalOverlapComparisonIso
-    (S : Scheme.{u}) (U : S.Opens) (x : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (x : S) :
     Over.pullback U.ι ⋙ Over.pullback (S.fromSpecStalk x ∣_ U) ≅
       Over.pullback (S.fromSpecStalk x) ⋙
         Over.pullback (((S.fromSpecStalk x) ⁻¹ᵁ U).ι) :=
   (Over.pullbackComp (S.fromSpecStalk x ∣_ U) U.ι).symm ≪≫
     eqToIso (congrArg (fun f ↦ Over.pullback f)
-      (morphismRestrict_ι (S.fromSpecStalk x) U)) ≪≫
+      (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk x) U)) ≪≫
     Over.pullbackComp (((S.fromSpecStalk x) ⁻¹ᵁ U).ι) (S.fromSpecStalk x)
 
 /-- A finite étale cover of `S`, viewed as a scheme of finite presentation over the open
 neighbourhood `⊤` of `U ∪ {x}`. -/
 noncomputable def neighborhoodModelOfFiniteEtale
-    {S : Scheme.{u}} (U : S.Opens) (x : S)
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (x : S)
     (Y : FiniteEtaleOver S) : FinitePresentationNeighborhoodModel S U x where
   neighborhood := ⟨⊤, le_top, by simp⟩
   source := Y.left
   hom := Y.hom ≫ S.topIso.inv
   finitePresentation := by
     have hfp := finitePresentation_of_finiteEtale Y
-    let : LocallyOfFinitePresentation Y.hom := hfp.1
-    let : QuasiCompact Y.hom := hfp.2.1
-    let : QuasiSeparated Y.hom := hfp.2.2
+    let : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hfp.1
+    let : AlgebraicGeometry.QuasiCompact Y.hom := hfp.2.1
+    let : AlgebraicGeometry.QuasiSeparated Y.hom := hfp.2.2
     exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The restriction of a neighbourhood model to a smaller neighbourhood, by base change. -/
 noncomputable abbrev restrictNeighborhoodModel
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) (V : S.Opens)
     (hUV : U ≤ V) (hsV : s ∈ V) (hVX : V ≤ X.neighborhood.V) :
     FinitePresentationNeighborhoodModel S U s where
@@ -175,14 +177,14 @@ noncomputable abbrev restrictNeighborhoodModel
   source := pullback X.hom (S.homOfLE hVX)
   hom := pullback.snd X.hom (S.homOfLE hVX)
   finitePresentation := by
-    let : LocallyOfFinitePresentation X.hom := X.finitePresentation.1
-    let : QuasiCompact X.hom := X.finitePresentation.2.1
-    let : QuasiSeparated X.hom := X.finitePresentation.2.2
+    let : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := X.finitePresentation.1
+    let : AlgebraicGeometry.QuasiCompact X.hom := X.finitePresentation.2.1
+    let : AlgebraicGeometry.QuasiSeparated X.hom := X.finitePresentation.2.2
     exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The structural morphism from the restriction of a neighbourhood model to the model. -/
 noncomputable abbrev restrictNeighborhoodModelι
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) (V : S.Opens)
     (hUV : U ≤ V) (hsV : s ∈ V) (hVX : V ≤ X.neighborhood.V) :
     FinitePresentationNeighborhoodModel.Hom
@@ -192,7 +194,7 @@ noncomputable abbrev restrictNeighborhoodModelι
 /-- The structural morphism out of a restricted neighbourhood model is a restriction
 morphism. -/
 theorem restrictNeighborhoodModelι_mem
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) (V : S.Opens)
     (hUV : U ≤ V) (hsV : s ∈ V) (hVX : V ≤ X.neighborhood.V) :
     FinitePresentationNeighborhoodModel.restrictionMorphisms
@@ -209,7 +211,7 @@ models can be restricted to the intersection of their neighbourhoods, and a morp
 restriction is determined by its composite with the restriction morphism, which is a
 monomorphism. -/
 theorem restrictionMorphisms_hasRightCalculusOfFractions
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     CategoryTheory.MorphismProperty.HasRightCalculusOfFractions
       (FinitePresentationNeighborhoodModel.restrictionMorphisms
         (S := S) (U := U) (s := s)) := by
@@ -289,7 +291,7 @@ theorem restrictionMorphisms_hasRightCalculusOfFractions
 /-- A morphism in the germ category is represented by an actual map after shrinking the
 neighbourhood of its source, the target being restricted to the same open. -/
 theorem localization_morphism_has_neighborhood_representative
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     {X Y : FinitePresentationNeighborhoodModel S U s}
     (g : (FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).Q.obj X ⟶
@@ -418,7 +420,7 @@ private lemma conjugate_eq_of_commutative_squares
 scheme at a point `x` come from a map defined over an open neighbourhood `V` of `U ∪ {x}`,
 out of a model that the morphism `w` exhibits as the base change of the first cover to `V`. -/
 lemma spread_finiteEtale_hom_from_gluingData
-    (S : Scheme.{u}) (U : S.Opens) (x : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (x : S)
     (hU : IsRetrocompact (U : Set S))
     (Y Z : FiniteEtaleOver S)
     (fU : (finiteEtaleBaseChange U.ι).obj Y ⟶ (finiteEtaleBaseChange U.ι).obj Z)
@@ -453,7 +455,7 @@ lemma spread_finiteEtale_hom_from_gluingData
         Over.mk D.hom := by
     refine Over.isoMk (Iso.refl D.left) ?_
     dsimp [neighborhoodModelOfFiniteEtale, neighborhoodModelToAmbient]
-    have htop : S.topIso.inv ≫ (⊤ : S.Opens).ι = 𝟙 S := Scheme.toIso_inv_ι S
+    have htop : S.topIso.inv ≫ (⊤ : S.Opens).ι = 𝟙 S := AlgebraicGeometry.Scheme.toIso_inv_ι S
     calc
       𝟙 D.left ≫ D.hom = D.hom := Category.id_comp _
       _ = (D.hom ≫ S.topIso.inv) ≫ (⊤ : S.Opens).ι := by
@@ -552,7 +554,7 @@ lemma spread_finiteEtale_hom_from_gluingData
 complement) at which the preimage of the open in the local scheme is exactly the punctured
 spectrum. -/
 lemma exists_point_with_punctured_local_open
-    (S : Scheme.{u}) (U : S.Opens) (hU : U ≠ ⊤) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (hU : U ≠ ⊤) :
     ∃ x : S, x ∉ U ∧ (S.fromSpecStalk x) ⁻¹ᵁ U = puncturedSpectrum (S.presheaf.stalk x) := by
   classical
   obtain ⟨z, hz⟩ : ((U : Set S)ᶜ).Nonempty := by
@@ -571,14 +573,14 @@ lemma exists_point_with_punctured_local_open
   · intro hy heq
     subst y
     change S.fromSpecStalk x'.val (IsLocalRing.closedPoint _) ∈ U at hy
-    rw [Scheme.fromSpecStalk_closedPoint] at hy
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at hy
     exact x'.property hy
   · intro hy
     by_contra hnot
     let y' : Z := ⟨S.fromSpecStalk x'.val y, hnot⟩
     have hspec : S.fromSpecStalk x'.val y ⤳ x'.val := by
       have hm : S.fromSpecStalk x'.val y ∈ Set.range (S.fromSpecStalk x'.val) := ⟨y, rfl⟩
-      rwa [Scheme.range_fromSpecStalk] at hm
+      rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hm
     have hmem : x' ∈ closure ({y'} : Set Z) := by
       rw [Topology.IsEmbedding.closure_eq_preimage_closure_image
         (f := (Subtype.val : Z → S)) Topology.IsEmbedding.subtypeVal]
@@ -592,7 +594,7 @@ lemma exists_point_with_punctured_local_open
     have hxy : y'.val = x'.val := congrArg Subtype.val (hygen.eq hg)
     apply hy
     apply (S.fromSpecStalk x'.val).isEmbedding.injective
-    simpa only [Scheme.fromSpecStalk_closedPoint] using hxy
+    simpa only [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] using hxy
 
 /-! ### The inductive step -/
 
@@ -600,7 +602,7 @@ lemma exists_point_with_punctured_local_open
 canonical comparison on the overlap, as soon as base change to the punctured local scheme at
 `x` is full and faithful. -/
 lemma compatible_local_extension
-    (S : Scheme.{u}) (U : S.Opens) (x : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (x : S)
     (hff : Nonempty (finiteEtaleBaseChange (((S.fromSpecStalk x) ⁻¹ᵁ U).ι)).FullyFaithful)
     (Y Z : FiniteEtaleOver S)
     (fU : (finiteEtaleBaseChange U.ι).obj Y ⟶ (finiteEtaleBaseChange U.ι).obj Z) :
@@ -632,7 +634,7 @@ lemma compatible_local_extension
 map it carries to the second cover is a map out of `Y ×_S V` extending the given morphism of
 covers over `U`. -/
 lemma extension_of_cartesian_model
-    {S : Scheme.{u}} {U V : S.Opens} (hUV : U ≤ V)
+    {S : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens} (hUV : U ≤ V)
     (Y Z : FiniteEtaleOver S)
     (fU : (finiteEtaleBaseChange U.ι).obj Y ⟶ (finiteEtaleBaseChange U.ι).obj Z)
     (T : Over S) (p : T.left ⟶ V.toScheme)
@@ -692,7 +694,7 @@ open `W` containing both `V` and `x`.
 The morphism over `V` is carried by its underlying map `Y ×_X V ⟶ Z`, and the extension
 restricts to it along `AlgebraicGeometry.openPullbackMap`. -/
 theorem exists_opens_extension_of_connected_puncturedSpectrum
-    {X : Scheme.{u}} (V : X.Opens) (hV : IsRetrocompact (V : Set X)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (hV : IsRetrocompact (V : Set X)) (x : X)
     (hpunct : (X.fromSpecStalk x) ⁻¹ᵁ V = puncturedSpectrum (X.presheaf.stalk x))
     (hconn : IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
     (Y Z : FiniteEtaleOver X)
@@ -717,13 +719,13 @@ every point `x` of `X` outside `U` the punctured spectrum of every strict hensel
 faithful. -/
 @[stacks 0BQF, sga "7 II 2.3.1" "partial"]
 theorem fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
-    (X : Scheme.{u}) (U : X.Opens) [NoetherianSpace X] (hU : Dense (U : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) [NoetherianSpace X] (hU : Dense (U : Set X))
     (hconn : ∀ x : X, x ∉ U →
       IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x)) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
   classical
   let F := finiteEtaleBaseChange U.ι
-  let : IsDominant U.ι := Opens.isDominant_ι hU
+  let : AlgebraicGeometry.IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι hU
   let : F.Faithful := faithful_finiteEtaleBaseChange_of_isDominant U.ι
   have hfull : F.Full := by
     constructor
@@ -787,3 +789,4 @@ theorem fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
 end AlgebraicGeometry
 
 end
+end Stacks

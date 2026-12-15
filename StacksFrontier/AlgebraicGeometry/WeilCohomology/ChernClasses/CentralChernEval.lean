@@ -44,7 +44,7 @@ the statements are about an arbitrary ring.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.WeilCohomology
 

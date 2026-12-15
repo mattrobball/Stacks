@@ -170,6 +170,7 @@ What is **not** proved, and what this file does not address:
 * [Stacks Project, Tag 07LM](https://stacks.math.columbia.edu/tag/07LM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -182,7 +183,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 noncomputable section
 
@@ -456,7 +457,7 @@ theorem derivedZariskiModuleDirectImage_comp_homologyFunctor (j : ℤ) :
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, u + 1} (opensTopology S)
     derivedZariskiModuleDirectImage S ⋙
         DerivedCategory.Plus.homologyFunctor (ZariskiModuleSheaf S) j =
-      (zariskiModuleDirectImage S).rightDerivedPlus j :=
+      (CategoryTheory.Functor.rightDerivedPlus (zariskiModuleDirectImage S) j) :=
   rfl
 
 /-- **`Ru_{X/S, *}I` is concentrated in degree zero for `I` an injective sheaf of
@@ -470,7 +471,7 @@ theorem isZero_homology_derivedZariskiModuleDirectImage_of_injective
       ((derivedZariskiModuleDirectImage S).obj F)) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
   haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, u + 1} (opensTopology S)
-  Functor.isZero_rightDerivedPlus_obj_injective (zariskiModuleDirectImage S) j hj F
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (zariskiModuleDirectImage S) j hj F
 
 /-- **`H^0(Ru_{X/S, *} -) ≅ u_{X/S, *}` on modules**, the derived-category form of
 `higherZariskiModuleDirectImageZeroIso`.  The comparison of the `ℤ`-indexed cohomology of
@@ -540,3 +541,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

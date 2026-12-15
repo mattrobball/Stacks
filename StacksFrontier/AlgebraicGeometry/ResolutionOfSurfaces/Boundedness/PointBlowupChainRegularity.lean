@@ -62,28 +62,28 @@ stage can only be formed once that stage is known to be a regular surface, and t
 [Stacks, Tag 0AGR] delivers exactly the pair of properties it consumes. Noetherianity of the
 stages is `Stacks.ResolutionOfSurfaces.isNoetherian_of_pointBlowupChain`. -/
 theorem isRegular_and_topologicalKrullDim_of_pointBlowupChain {X W : Scheme.{u}}
-    [IsNoetherian X] {T : Set X} {f : W ⟶ X} (hreg : IsRegular X)
+    [AlgebraicGeometry.IsNoetherian X] {T : Set X} {f : W ⟶ X} (hreg : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (h : PointBlowupChain X T W f) :
-    IsRegular W ∧ topologicalKrullDim W = 2 := by
+    AlgebraicGeometry.IsRegular W ∧ topologicalKrullDim W = 2 := by
   induction h with
   | refl => exact ⟨hreg, hdim⟩
   | step hh w hw hwT ih =>
       have := isNoetherian_of_pointBlowupChain hh
-      exact isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton _ ih.1 ih.2 w hw
+      exact AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton _ ih.1 ih.2 w hw
 
 /-- **Every stage of a chain of blowups at closed points of a regular Noetherian surface is
 regular**, the regularity half of
 `Stacks.ResolutionOfSurfaces.isRegular_and_topologicalKrullDim_of_pointBlowupChain`. -/
-theorem isRegular_of_pointBlowupChain {X W : Scheme.{u}} [IsNoetherian X] {T : Set X}
-    {f : W ⟶ X} (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2)
-    (h : PointBlowupChain X T W f) : IsRegular W :=
+theorem isRegular_of_pointBlowupChain {X W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T : Set X}
+    {f : W ⟶ X} (hreg : AlgebraicGeometry.IsRegular X) (hdim : topologicalKrullDim X = 2)
+    (h : PointBlowupChain X T W f) : AlgebraicGeometry.IsRegular W :=
   (isRegular_and_topologicalKrullDim_of_pointBlowupChain hreg hdim h).1
 
 /-- **Every stage of a chain of blowups at closed points of a regular Noetherian surface has
 dimension two**, the dimension half of
 `Stacks.ResolutionOfSurfaces.isRegular_and_topologicalKrullDim_of_pointBlowupChain`. -/
-theorem topologicalKrullDim_of_pointBlowupChain {X W : Scheme.{u}} [IsNoetherian X] {T : Set X}
-    {f : W ⟶ X} (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2)
+theorem topologicalKrullDim_of_pointBlowupChain {X W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T : Set X}
+    {f : W ⟶ X} (hreg : AlgebraicGeometry.IsRegular X) (hdim : topologicalKrullDim X = 2)
     (h : PointBlowupChain X T W f) : topologicalKrullDim W = 2 :=
   (isRegular_and_topologicalKrullDim_of_pointBlowupChain hreg hdim h).2
 
@@ -95,15 +95,15 @@ dimension two, hence nonzero
 (`Stacks.ResolutionOfSurfaces.vanishingIdeal_singleton_ne_bot`), and the blowup of an integral
 scheme in a nonzero ideal sheaf is integral ([Stacks, Tag 02ND]). The dimension of the stage is
 supplied by `Stacks.ResolutionOfSurfaces.topologicalKrullDim_of_pointBlowupChain`. -/
-theorem isIntegral_of_pointBlowupChain {X W : Scheme.{u}} [IsNoetherian X]
-    [AlgebraicGeometry.IsIntegral X] {T : Set X} {f : W ⟶ X} (hreg : IsRegular X)
+theorem isIntegral_of_pointBlowupChain {X W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] {T : Set X} {f : W ⟶ X} (hreg : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (h : PointBlowupChain X T W f) :
     AlgebraicGeometry.IsIntegral W := by
   induction h with
   | refl => infer_instance
   | step hh w hw hwT ih =>
       have := ih
-      exact isIntegral_blowUp _ (vanishingIdeal_singleton_ne_bot
+      exact AlgebraicGeometry.isIntegral_blowUp _ (vanishingIdeal_singleton_ne_bot
         (topologicalKrullDim_of_pointBlowupChain hreg hdim hh) w hw)
 
 end Stacks.ResolutionOfSurfaces

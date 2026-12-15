@@ -98,15 +98,17 @@ it is not used by any construction in this file.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -202,7 +204,7 @@ public lemma fibreMove_left_snd (f : ∀ i, X i ⟶ T) (F : Over T) {i j : ι} {
 /-- The move operation of the fibre products of a sheaf over `T` with the members of the
 family. Its gluing isomorphisms are the gluing isomorphisms of the descent datum. -/
 public def fibreTransport (f : ∀ i, X i ⟶ T) (F : Over T) :
-    FamilyTransport (fun i ↦ (Over.map (f i)).obj (fibreComponent f F i))
+    CategoryTheory.FamilyTransport (fun i ↦ (Over.map (f i)).obj (fibreComponent f F i))
       (fun i ↦ Over.mk (f i)) (fun i ↦ structureMap (f i) (fibreComponent f F i)) where
   move v y := fibreMove f F v y
   comp_move k v y := by
@@ -336,3 +338,4 @@ public def fppfFibreDescentFunctor (hcov : Space.IsFppfCovering B S hS X f) :
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

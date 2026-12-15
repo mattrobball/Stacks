@@ -80,7 +80,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X) (U : Opens X)
 what supplies the derived category used below. -/
 local instance isGrothendieckAbelian_structureSheafModules' :
     IsGrothendieckAbelian.{u} (StructureSheafModules Rc) :=
-  _root_.SheafOfModules.isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
+  isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
 
 /-- The Ext sheaves of the slice site of the opens contained in `U`: the degree-`n` cohomology
 sheaf of the derived internal Hom of that site. This is the same construction as
@@ -91,7 +91,7 @@ abbrev derivedSheafExtOver
     (K L : DerivedCategory (_root_.SheafOfModules.{u} ((structureSheaf Rc).over U))) (n : ℤ) :
     _root_.SheafOfModules.{u} ((structureSheaf Rc).over U) :=
   (DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} ((structureSheaf Rc).over U)) n).obj
-    (((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj (op K)).obj L)
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj (op K)).obj L)
 
 /-- **Ext sheaves commute with restriction to an open.** For objects `K`, `L` of `D(O_X)` and an
 integer `n`, restricting the Ext sheaf `SheafExt^n(K, L)` to the opens contained in `U` gives the
@@ -137,7 +137,7 @@ theorem derivedSheafExtRestrictionIso_natural_left
       (derivedSheafExtRestrictionIso Rc U K L n).hom ≫
         (DerivedCategory.homologyFunctor
             (_root_.SheafOfModules.{u} ((structureSheaf Rc).over U)) n).map
-          (((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).map
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).map
             ((derivedRestrict Rc U).map f).op).app ((derivedRestrict Rc U).obj L)) := by
   have hnat := (Stacks.Homology.derivedHomologyIso
     (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U) n).inv.naturality
@@ -168,7 +168,7 @@ theorem derivedSheafExtRestrictionIso_natural_right
       (derivedSheafExtRestrictionIso Rc U K L n).hom ≫
         (DerivedCategory.homologyFunctor
             (_root_.SheafOfModules.{u} ((structureSheaf Rc).over U)) n).map
-          (((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
             (op ((derivedRestrict Rc U).obj K))).map ((derivedRestrict Rc U).map g)) := by
   have hnat := (Stacks.Homology.derivedHomologyIso
     (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U) n).inv.naturality

@@ -69,11 +69,12 @@ rings to types preserves filtered colimits.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v w
 
 section FaithfullyFlatDescent
 
-open TensorProduct LinearMap
+open _root_.TensorProduct LinearMap
 open AlgebraTensorModule
 
 private theorem flat_of_flat_of_faithfullyFlat
@@ -84,8 +85,8 @@ private theorem flat_of_flat_of_faithfullyFlat
   intro X Y _ _ _ _ f hf
   rw [← coe_lTensor (A := S),
     ← Module.FaithfullyFlat.lTensor_injective_iff_injective
-      (R := S) (M := M) (f := lTensor S S f),
-    ← lTensor_baseChange_injective_iff]
+      (R := S) (M := M) (f := AlgebraTensorModule.lTensor S S f),
+    ← TensorProduct.AlgebraTensorModule.lTensor_baseChange_injective_iff]
   have : Module.Flat R (M ⊗[S] S) :=
     Module.Flat.of_linearEquiv ((TensorProduct.rid S M).restrictScalars R)
   exact Module.Flat.lTensor_preserves_injective_linearMap f hf
@@ -137,7 +138,7 @@ end FaithfullyFlatDescent
 
 section BetweenWeaklyEtale
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- If `A → B` and `A → C` are weakly étale, then a compatible algebra map `B → C`
 is weakly étale. -/
@@ -186,7 +187,7 @@ end BetweenWeaklyEtale
 section Sources
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private abbrev tensorMap {A : Type u} [CommRing A]
     {J : Type v} [SmallCategory J] [IsFiltered J]
@@ -427,3 +428,4 @@ theorem weaklyEtale_of_isLocalization_etale_filteredColimit
     exact weaklyEtale_of_isColimit_of_forget F c hc hcD hF
 
 end Sources
+end Stacks

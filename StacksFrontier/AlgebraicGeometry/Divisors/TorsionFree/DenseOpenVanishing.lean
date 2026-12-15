@@ -39,11 +39,11 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ReflexiveModules
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- On an integral scheme, a section of a quasi-coherent torsion free module which vanishes on a
 nonempty open subset of its domain is zero. -/
-theorem IsTorsionFree.eq_zero_of_map_eq_zero {X : Scheme.{u}} [IsIntegral X] {F : X.Modules}
+theorem IsTorsionFree.eq_zero_of_map_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {F : X.Modules}
     [F.IsQuasicoherent] (hF : IsTorsionFree F) {V W : X.Opens} (hVW : V ≤ W)
     (hV : (V : Set X).Nonempty) (s : Γ(F, W)) (hs : F.presheaf.map (homOfLE hVW).op s = 0) :
     s = 0 := by

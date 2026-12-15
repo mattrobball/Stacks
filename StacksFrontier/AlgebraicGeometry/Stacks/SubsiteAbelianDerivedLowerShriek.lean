@@ -34,17 +34,19 @@ The module-level parts (2) and (4) are stated the same way in
 * [Stacks Project, Tag 077I](https://stacks.math.columbia.edu/tag/077I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07AS (1)**, all three assertions, for every algebraic stack and with NO hypothesis.
@@ -86,8 +88,9 @@ theorem abelianLowerShriek_derived :
 end AlgebraicGeometry.Stack.LisseEtale
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07AS (3)**, all three assertions, for every algebraic stack and with NO hypothesis.
@@ -126,3 +129,4 @@ theorem abelianLowerShriek_derived :
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

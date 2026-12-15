@@ -76,7 +76,7 @@ def etaleModuleDerivedTensorRight {X : Scheme.{u}} (N : EtaleModules.{u, 0} Λ X
   haveI := hN.1
   haveI := hN.2.1
   haveI := hN.2.2
-  (MonoidalCategory.tensorRight N).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight N))
 
 /-- `- ⊗ (A ⊗ B)` is exact when `- ⊗ A` and `- ⊗ B` are: it is `(- ⊗ A) ⊗ B`. -/
 theorem IsExactTensorRight.tensor {X : Scheme.{u}} {A B : EtaleModules.{u, 0} Λ X}
@@ -138,12 +138,12 @@ def etaleModuleDerivedInverseImageTensorRightIso {X Y : Scheme.{u}} (a : X ⟶ Y
 
 section Transform
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (j : CompactificationOf (Over.mk f))
+variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The integral transform with kernel `𝓛`**, `Φ_𝓛(K) = R pr₂! (pr₁⁻¹ K ⊗ 𝓛)` from
 `D⁺(X_étale, Λ)` to `D⁺(Y_étale, Λ)`, for `𝓛` on `X ×_S Y` with `- ⊗ 𝓛` exact and `R pr₂!`
 computed through the base change of the compactification `j` of `X` over `S`. -/
-def integralTransform (𝓛 : EtaleModules.{u, 0} Λ (pullback f g)) (h𝓛 : IsExactTensorRight Λ 𝓛) :
+def integralTransform (𝓛 : EtaleModules.{u, 0} Λ (Limits.pullback f g)) (h𝓛 : IsExactTensorRight Λ 𝓛) :
     DerivedCategory.Plus (EtaleModules.{u, 0} Λ X) ⥤
       DerivedCategory.Plus (EtaleModules.{u, 0} Λ Y) :=
   etaleModuleDerivedInverseImagePlus.{u, 0} Λ (pullback.fst f g) ⋙
@@ -163,7 +163,7 @@ abbrev IsLocallyFreeEtaleModule {Y : Scheme.{u}} (N : EtaleModules.{u, 0} Λ Y) 
 free of finite rank on `Y`. This is form (1) of the projection formula; it is carried as a
 hypothesis by the consumers in this directory. -/
 def DerivedLowerShriekProjectionFormula : Prop :=
-  ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+  ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (N : EtaleModules.{u, 0} Λ Y), IsLocallyFreeEtaleModule Λ N →
     ∀ (hN : IsExactTensorRight Λ N)
       (hfN : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ f).obj N)),
@@ -195,20 +195,20 @@ section Composition
 variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- The triple product `X ×_S Y ×_S Z`, as `(X ×_S Y) ×_Y (Y ×_S Z)`. -/
-abbrev tripleProduct : Scheme.{u} := pullback (pullback.snd f g) (pullback.fst g h)
+abbrev tripleProduct : Scheme.{u} := Limits.pullback (pullback.snd f g) (pullback.fst g h)
 
 /-- The projection `X ×_S Y ×_S Z ⟶ X ×_S Y`. -/
-abbrev tripleProduct₁₂ : tripleProduct f g h ⟶ pullback f g := pullback.fst _ _
+abbrev tripleProduct₁₂ : tripleProduct f g h ⟶ Limits.pullback f g := pullback.fst _ _
 
 /-- The projection `X ×_S Y ×_S Z ⟶ Y ×_S Z`. -/
-abbrev tripleProduct₂₃ : tripleProduct f g h ⟶ pullback g h := pullback.snd _ _
+abbrev tripleProduct₂₃ : tripleProduct f g h ⟶ Limits.pullback g h := pullback.snd _ _
 
-variable (jX : CompactificationOf (Over.mk f)) (jY : CompactificationOf (Over.mk g))
-  (𝓛₁ : EtaleModules.{u, 0} Λ (pullback f g)) (h₁ : IsExactTensorRight Λ 𝓛₁)
-  (𝓛₂ : EtaleModules.{u, 0} Λ (pullback g h)) (h₂ : IsExactTensorRight Λ 𝓛₂)
+variable (jX : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jY : AlgebraicGeometry.CompactificationOf (Over.mk g))
+  (𝓛₁ : EtaleModules.{u, 0} Λ (Limits.pullback f g)) (h₁ : IsExactTensorRight Λ 𝓛₁)
+  (𝓛₂ : EtaleModules.{u, 0} Λ (Limits.pullback g h)) (h₂ : IsExactTensorRight Λ 𝓛₂)
   (h₁' : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ (tripleProduct₁₂ f g h)).obj 𝓛₁))
   (h₂' : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ (tripleProduct₂₃ f g h)).obj 𝓛₂))
-  (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ f g h ≫ pullback.snd g h)))
+  (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ f g h ≫ pullback.snd g h)))
 
 /-- **The composite of two integral transforms** is the transform from `X` to `Z` through the
 triple product with kernel `pr₁₂⁻¹ 𝓛₁ ⊗ pr₂₃⁻¹ 𝓛₂`:
@@ -222,7 +222,7 @@ inverse image and the composition of lower shriek functors ([Stacks, Tag 0F7J]).
 def integralTransformCompIso [Finite Λ] (hproj : DerivedLowerShriekProjectionFormula.{u} Λ)
     (h𝓛₂ : IsLocallyFreeEtaleModule Λ 𝓛₂)
     [CompactSpace ↥(tripleProduct f g h)] [QuasiSeparatedSpace ↥(tripleProduct f g h)]
-    [CompactSpace ↥(pullback g h)] [QuasiSeparatedSpace ↥(pullback g h)] [CompactSpace Z]
+    [CompactSpace ↥(Limits.pullback g h)] [QuasiSeparatedSpace ↥(Limits.pullback g h)] [CompactSpace Z]
     [QuasiSeparatedSpace Z] [IsSeparated f] [LocallyOfFiniteType f] [IsSeparated g]
     [LocallyOfFiniteType g] :
     integralTransform Λ f g jX 𝓛₁ h₁ ⋙ integralTransform Λ g h jY 𝓛₂ h₂ ≅

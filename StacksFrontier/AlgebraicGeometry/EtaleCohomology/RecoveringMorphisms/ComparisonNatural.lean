@@ -93,14 +93,16 @@ to all charts is the isomorphism of direct images.
 * [Stacks Project, Tag 01I1](https://stacks.math.columbia.edu/tag/01I1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.EtaleCohomology AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The restriction maps of the structure sheaf -/
 
@@ -108,17 +110,17 @@ namespace AlgebraicGeometry
 global functions of the underlying morphisms of schemes.**  This is the statement of which
 `AlgebraicGeometry.SmallEtale.commRingStructureSheaf_map_from_final` is the special case at the
 unique morphism to the terminal chart. -/
-theorem SmallEtale.commRingStructureSheaf_map (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem SmallEtale.commRingStructureSheaf_map (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U U' : SmallEtale B S hS} (k : U ⟶ U') :
     (SmallEtale.commRingStructureSheaf B S hS).obj.map k.op =
       ((SmallEtale.toScheme B S hS).map k).appTop :=
-  Scheme.Γ_map_op ((SmallEtale.toScheme B S hS).map k)
+  AlgebraicGeometry.Scheme.Γ_map_op ((SmallEtale.toScheme B S hS).map k)
 
 /-! ### Naturality of the induced ring homomorphism -/
 
 section RingHom
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (g : RingedToposHom
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX))
     (RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY)))
@@ -132,14 +134,14 @@ This is the single map out of which the whole comparison is built: at a standard
 at a section of `g⁻¹h_V` over a chart `U` of `X` is `AlgebraicGeometry.comparisonRingHom`. -/
 def comparisonElt (V : SmallEtale B Y hY) (t : Γ((SmallEtale.toScheme B Y hY).obj V, ⊤)) :
     g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V) ⟶
-      ringSheaf (smallEtaleRingSheaf B hX) :=
+      CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hX) :=
   (inverseImageHomRingEquiv B hX hY g V).symm ((g.fSharp.hom.app (op V)).hom t)
 
 /-- The `i`-th coordinate of the comparison is the generalized element of the `i`-th coordinate
 function of the presentation. -/
-theorem comparisonCoord_eq_comparisonElt [IsAffine Y] {n : ℕ}
+theorem comparisonCoord_eq_comparisonElt [AlgebraicGeometry.IsAffine Y] {n : ℕ}
     {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)} (V : SmallEtale B Y hY)
-    [IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
     (pres : StandardPresentationOver ((SmallEtale.toScheme B Y hY).obj V)
       (schemeStructureHom B Y hY V) P) (i : Fin n) :
     comparisonCoord B hX hY g V pres i =
@@ -149,11 +151,11 @@ theorem comparisonCoord_eq_comparisonElt [IsAffine Y] {n : ℕ}
 /-- The ring homomorphism induced by the comparison is the evaluation of
 `AlgebraicGeometry.comparisonElt` at the section. -/
 theorem comparisonRingHom_apply (V : SmallEtale B Y hY) (U : (SmallEtale B X hX)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V)))
     (t : Γ((SmallEtale.toScheme B Y hY).obj V, ⊤)) :
     comparisonRingHom B hX hY g V U s t =
-      (sectionsFunctor (SmallEtale.topology B X hX) U).map
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).map
         (comparisonElt B hX hY g V t) s :=
   rfl
 
@@ -186,11 +188,11 @@ Nothing about `g` is used: the only `U`-dependent ingredient of
 `g⁻¹h_V ⟶ 𝒪_X` at a section, and this is that morphism's naturality. -/
 theorem comparisonRingHom_naturality_section (V : SmallEtale B Y hY)
     {U U' : (SmallEtale B X hX)ᵒᵖ} (k : U ⟶ U')
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V)))
     (t : Γ((SmallEtale.toScheme B Y hY).obj V, ⊤)) :
     comparisonRingHom B hX hY g V U'
-        ((sectionsRestrict k).app
+        ((CategoryTheory.Sheaf.sectionsRestrict k).app
           (g.toToposHom.inverseImage.obj
             ((SmallEtale.topology B Y hY).yoneda.obj V)) s) t =
       ((SmallEtale.toScheme B X hX).map k.unop).appTop.hom
@@ -210,11 +212,11 @@ morphism of sheaves of rings on the small étale site of `Y`, and that of the Yo
 identification, `MorphismOfTopoi.inverseImageYonedaRingEquiv_symm_naturality`. -/
 theorem comparisonRingHom_naturality_chart {V V' : SmallEtale B Y hY} (k : V ⟶ V')
     (U : (SmallEtale B X hX)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
       (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V)))
     (t : Γ((SmallEtale.toScheme B Y hY).obj V', ⊤)) :
     comparisonRingHom B hX hY g V' U
-        ((sectionsFunctor (SmallEtale.topology B X hX) U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).map
           (g.toToposHom.inverseImage.map ((SmallEtale.topology B Y hY).yoneda.map k)) s) t =
       comparisonRingHom B hX hY g V U s
         (((SmallEtale.toScheme B Y hY).map k).appTop.hom t) := by
@@ -237,9 +239,9 @@ affine, the ring homomorphism `Γ(V, ⊤) ⟶ Γ(U, ⊤)` of `AlgebraicGeometry.
 morphism of schemes, by the affine-target form of [Stacks Project, Tag 01I1]
 (`Stacks.EtaleCohomology.schemeHomOfAppTop`). -/
 def comparisonSchemeHom (V : SmallEtale B Y.obj Y.property)
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
     (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     (SmallEtale.toScheme B X.obj X.property).obj U.unop ⟶
@@ -248,13 +250,13 @@ def comparisonSchemeHom (V : SmallEtale B Y.obj Y.property)
     (CommRingCat.ofHom (comparisonRingHom B X.property Y.property g V U s))
 
 variable (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
 
 /-- On global functions, the morphism of schemes named by the comparison induces the comparison's
 ring homomorphism. -/
 @[simp]
 theorem appTop_comparisonSchemeHom (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     (comparisonSchemeHom B g V U s).appTop =
@@ -264,17 +266,17 @@ theorem appTop_comparisonSchemeHom (U : (SmallEtale B X.obj X.property)ᵒᵖ)
 /-- **Naturality of the comparison in the chart `U` of `X`, as morphisms of schemes.** -/
 theorem comparisonSchemeHom_naturality_section
     {U U' : (SmallEtale B X.obj X.property)ᵒᵖ} (k : U ⟶ U')
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     comparisonSchemeHom B g V U'
-        ((sectionsRestrict k).app
+        ((CategoryTheory.Sheaf.sectionsRestrict k).app
           (g.toToposHom.inverseImage.obj
             ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V)) s) =
       (SmallEtale.toScheme B X.obj X.property).map k.unop ≫
         comparisonSchemeHom B g V U s := by
   refine (schemeHomEquivAppTop _ ((SmallEtale.toScheme B Y.obj Y.property).obj V)).injective ?_
-  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, Scheme.Hom.comp_appTop,
+  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     appTop_comparisonSchemeHom, appTop_comparisonSchemeHom]
   refine CommRingCat.hom_ext (RingHom.ext fun t => ?_)
   rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
@@ -283,18 +285,18 @@ theorem comparisonSchemeHom_naturality_section
 /-- **Naturality of the comparison in the affine chart `V` of `Y`, as morphisms of schemes.** -/
 theorem comparisonSchemeHom_naturality_chart
     {V' : SmallEtale B Y.obj Y.property}
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V')
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V')
     (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     comparisonSchemeHom B g V' U
-        ((sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
           (g.toToposHom.inverseImage.map
             ((SmallEtale.topology B Y.obj Y.property).yoneda.map k)) s) =
       comparisonSchemeHom B g V U s ≫ (SmallEtale.toScheme B Y.obj Y.property).map k := by
   refine (schemeHomEquivAppTop _ ((SmallEtale.toScheme B Y.obj Y.property).obj V')).injective ?_
-  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, Scheme.Hom.comp_appTop,
+  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     appTop_comparisonSchemeHom, appTop_comparisonSchemeHom]
   refine CommRingCat.hom_ext (RingHom.ext fun t => ?_)
   rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
@@ -309,7 +311,7 @@ the big étale site into schemes is full.
 This is the morphism chosen in the first paragraph of the proof of [Stacks Project, Tag 04I6],
 where `Y = Spec B`, `X = Spec A` and `f = Spec φ` for `φ : B ⟶ A` the ring map of `g^♯` on global
 sections.  It is recorded so that the hypothesis `hf` below is visibly not vacuous. -/
-theorem exists_schemeHom_appTop_eq_globalSectionsMap [IsAffine Y.obj] :
+theorem exists_schemeHom_appTop_eq_globalSectionsMap [AlgebraicGeometry.IsAffine Y.obj] :
     ∃ f : X ⟶ Y, (B.inclusion.map f).appTop =
       g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
         (SmallEtale.finalIsTerminal B Y.obj Y.property) := by
@@ -332,16 +334,16 @@ its ring map on global functions, so the equality of ring maps *is* the commutin
 
 The hypothesis `hf` is the choice of `f` made in the first paragraph of the proof of
 [Stacks Project, Tag 04I6]: its ring map on global functions is the one `(g, g^♯)` induces. -/
-theorem comparisonSchemeHom_comp_schemeStructureHom [IsAffine Y.obj]
+theorem comparisonSchemeHom_comp_schemeStructureHom [AlgebraicGeometry.IsAffine Y.obj]
     (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     comparisonSchemeHom B g V U s ≫ schemeStructureHom B Y.obj Y.property V =
       schemeStructureHom B X.obj X.property U.unop ≫ B.inclusion.map f := by
   refine (schemeHomEquivAppTop _ Y.obj).injective ?_
-  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, Scheme.Hom.comp_appTop,
-    Scheme.Hom.comp_appTop, appTop_comparisonSchemeHom]
+  rw [schemeHomEquivAppTop_apply, schemeHomEquivAppTop_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_comparisonSchemeHom]
   refine CommRingCat.hom_ext ?_
   rw [CommRingCat.hom_comp, CommRingCat.hom_comp, CommRingCat.hom_ofHom,
     comparisonRingHom_comp_appTop_schemeStructureHom]
@@ -387,8 +389,8 @@ theorem toScheme_map_smallEtaleBaseChange_comp_baseChangeProj
 variable (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj] (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine Y.obj] (V : SmallEtale B Y.obj Y.property)
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
 
 include hf in
 /-- **The comparison at a chart and a section, as a morphism of the small étale site of `X`.**
@@ -396,7 +398,7 @@ The morphism of schemes `U ⟶ V` named by the comparison commutes over `Y`, so 
 property of the base-changed chart (`AlgebraicGeometry.SmallEtale.baseChangeHomEquiv`) it names a
 morphism `U ⟶ X ×_Y V` of the site. -/
 def comparisonChartHom (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     U.unop ⟶ (smallEtaleBaseChange B f).obj V :=
@@ -410,7 +412,7 @@ projection of the base-changed chart, is `AlgebraicGeometry.comparisonSchemeHom`
 @[simp]
 theorem toScheme_map_comparisonChartHom_comp_baseChangeProj
     (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     (SmallEtale.toScheme B X.obj X.property).map (comparisonChartHom B g f hf V U s) ≫
@@ -425,11 +427,11 @@ include hf in
 morphism of *sheaves* `g⁻¹h_V ⟶ h_{X ×_Y V}` rather than a family of maps on sections. -/
 theorem comparisonChartHom_naturality_section
     {U U' : (SmallEtale B X.obj X.property)ᵒᵖ} (k : U ⟶ U')
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     comparisonChartHom B g f hf V U'
-        ((sectionsRestrict k).app
+        ((CategoryTheory.Sheaf.sectionsRestrict k).app
           (g.toToposHom.inverseImage.obj
             ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V)) s) =
       k.unop ≫ comparisonChartHom B g f hf V U s := by
@@ -445,13 +447,13 @@ include hf in
 morphisms of sheaves assemble into a natural transformation. -/
 theorem comparisonChartHom_naturality_chart
     {V' : SmallEtale B Y.obj Y.property}
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V')
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V')
     (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
     comparisonChartHom B g f hf V' U
-        ((sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
           (g.toToposHom.inverseImage.map
             ((SmallEtale.topology B Y.obj Y.property).yoneda.map k)) s) =
       comparisonChartHom B g f hf V U s ≫ (smallEtaleBaseChange B f).map k := by
@@ -493,10 +495,10 @@ include hf in
 `AlgebraicGeometry.comparisonChartHom` applied to `s`. -/
 @[simp]
 theorem comparisonSheafHom_app_apply (U : (SmallEtale B X.obj X.property)ᵒᵖ)
-    (s : (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).obj
       (g.toToposHom.inverseImage.obj
         ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V))) :
-    (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map
         (comparisonSheafHom B g f hf V) s =
       comparisonChartHom B g f hf V U s :=
   rfl
@@ -508,16 +510,16 @@ is the second half of the assembly: together with
 from `V ↦ g⁻¹h_V` to `V ↦ h_{X ×_Y V}` on the affine étale charts of `Y`. -/
 theorem comparisonSheafHom_naturality_chart
     {V' : SmallEtale B Y.obj Y.property}
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V') :
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] (k : V ⟶ V') :
     g.toToposHom.inverseImage.map
           ((SmallEtale.topology B Y.obj Y.property).yoneda.map k) ≫
         comparisonSheafHom B g f hf V' =
       comparisonSheafHom B g f hf V ≫
         (SmallEtale.topology B X.obj X.property).yoneda.map
           ((smallEtaleBaseChange B f).map k) :=
-  Sheaf.hom_ext_sections fun U s => by
-    rw [(sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
-      (sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
+  CategoryTheory.Sheaf.hom_ext_sections fun U s => by
+    rw [(CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
       comparisonSheafHom_app_apply, comparisonSheafHom_app_apply]
     exact comparisonChartHom_naturality_chart B g f hf V k U s
 
@@ -526,3 +528,4 @@ end SheafHom
 end AlgebraicGeometry
 
 end
+end Stacks

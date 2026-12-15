@@ -135,22 +135,22 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 
 /-- **The action of the termwise complex `p ↦ F(K^p, M)` on a morphism of `M`**: in each degree
 the image of that morphism under `F(K^p, -)`. -/
-def rowComplexMapSecond (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M') :
-    rowComplex F K M ⟶ rowComplex F K M' where
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M') :
+    Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M ⟶ Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M' where
   f p := (F.obj (K.X p)).map g
   comm' p p' _ := (F.map (K.d p p')).naturality g
 
 /-- **The single-row identification of the double complex is natural in the object placed in
 the degree `q`.** In each first degree it is the naturality of
 `HomologicalComplex.singleMapHomologicalComplex` for the functor `F(K^p, -)` in its object. -/
-lemma mapBifunctorSingleIso_naturality_second (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M')
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso_naturality_second (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M')
     (q : ℤ) :
     ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).map
           ((HomologicalComplex.single B (ComplexShape.up ℤ) q).map g) ≫
-        (mapBifunctorSingleIso F K M' q).hom =
-      (mapBifunctorSingleIso F K M q).hom ≫
+        (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M' q).hom =
+      (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M q).hom ≫
         ((HomologicalComplex.single D (ComplexShape.up ℤ) q).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map (rowComplexMapSecond F K g) := by
+          (ComplexShape.up ℤ)).map (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g) := by
   refine HomologicalComplex.hom_ext _ _ (fun p => ?_)
   exact (HomologicalComplex.singleMapHomologicalComplex (F.obj (K.X p))
     (ComplexShape.up ℤ) q).hom.naturality g
@@ -163,33 +163,33 @@ variable [∀ (K₁ : HomologicalComplex A (ComplexShape.up ℤ))
 degree zero.** The proof is that of
 `CochainComplex.KFlatBifunctor.totalSingleIso_hom_naturality` with the single-row
 identification's naturality taken in the other variable. -/
-lemma totalSingleIso_hom_naturality_second (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M') :
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.totalSingleIso_hom_naturality_second (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M') :
     HomologicalComplex.mapBifunctorMap (𝟙 K)
           ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).map g) F (ComplexShape.up ℤ) ≫
-        (totalSingleIso F K M').hom =
-      (totalSingleIso F K M).hom ≫ rowComplexMapSecond F K g := by
-  let _hT : (StacksDraft.TotalSingleRow.singleRow (rowComplex F K M) 0).HasTotal
+        (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M').hom =
+      (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M).hom ≫ Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g := by
+  let _hT : (Stacks.StacksDraft.TotalSingleRow.singleRow (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) 0).HasTotal
       (ComplexShape.up ℤ) :=
-    HomologicalComplex₂.hasTotal_of_iso (mapBifunctorSingleIso F K M 0) _
-  let _hT' : (StacksDraft.TotalSingleRow.singleRow (rowComplex F K M') 0).HasTotal
+    HomologicalComplex₂.hasTotal_of_iso (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0) _
+  let _hT' : (Stacks.StacksDraft.TotalSingleRow.singleRow (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M') 0).HasTotal
       (ComplexShape.up ℤ) :=
-    HomologicalComplex₂.hasTotal_of_iso (mapBifunctorSingleIso F K M' 0) _
-  have : IsIso (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M) 0) :=
-    StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
-  have : IsIso (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M') 0) :=
-    StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
-  have hM : (totalSingleIso F K M).hom =
-      HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M 0).hom (ComplexShape.up ℤ) ≫
+    HomologicalComplex₂.hasTotal_of_iso (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M' 0) _
+  have : IsIso (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) 0) :=
+    Stacks.StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
+  have : IsIso (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M') 0) :=
+    Stacks.StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
+  have hM : (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M).hom =
+      HomologicalComplex₂.total.map (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0).hom (ComplexShape.up ℤ) ≫
         CategoryTheory.inv
-            (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M) 0) ≫
+            (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) 0) ≫
           (CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ) neg_zero).hom.app
-            (rowComplex F K M) := rfl
-  have hM' : (totalSingleIso F K M').hom =
-      HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M' 0).hom (ComplexShape.up ℤ) ≫
+            (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) := rfl
+  have hM' : (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M').hom =
+      HomologicalComplex₂.total.map (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M' 0).hom (ComplexShape.up ℤ) ≫
         CategoryTheory.inv
-            (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M') 0) ≫
+            (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M') 0) ≫
           (CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ) neg_zero).hom.app
-            (rowComplex F K M') := rfl
+            (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M') := rfl
   have hid : ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ)
             (ComplexShape.up ℤ)).map (𝟙 K)).app
           ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj M) ≫
@@ -209,20 +209,20 @@ lemma totalSingleIso_hom_naturality_second (K : CochainComplex A ℤ) {M M' : B}
     congrArg (fun m ↦ HomologicalComplex₂.total.map m (ComplexShape.up ℤ)) hid
   have h1 : HomologicalComplex₂.total.map
           (((HomologicalComplex.single D (ComplexShape.up ℤ) 0).mapHomologicalComplex
-            (ComplexShape.up ℤ)).map (rowComplexMapSecond F K g)) (ComplexShape.up ℤ) ≫
+            (ComplexShape.up ℤ)).map (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g)) (ComplexShape.up ℤ) ≫
         CategoryTheory.inv
-          (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M') 0) =
+          (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M') 0) =
       CategoryTheory.inv
-          (StacksDraft.TotalSingleRow.totalSingleRowUnit (rowComplex F K M) 0) ≫
+          (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) 0) ≫
         (CategoryTheory.shiftFunctor (CochainComplex D ℤ) (-0 : ℤ)).map
-          (rowComplexMapSecond F K g) := by
+          (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g) := by
     rw [IsIso.comp_inv_eq, Category.assoc,
-      StacksDraft.TotalSingleRow.totalSingleRowUnit_naturality (rowComplexMapSecond F K g) 0,
+      Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit_naturality (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g) 0,
       IsIso.inv_hom_id_assoc]
   have h2 := (CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ)
-    neg_zero).hom.naturality (rowComplexMapSecond F K g)
+    neg_zero).hom.naturality (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapSecond F K g)
   rw [h0, hM, hM', ← Category.assoc, ← HomologicalComplex₂.total.map_comp,
-    mapBifunctorSingleIso_naturality_second F K g 0, HomologicalComplex₂.total.map_comp,
+    Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso_naturality_second F K g 0, HomologicalComplex₂.total.map_comp,
     Category.assoc, reassoc_of% h1, h2, Category.assoc, Category.assoc]
   exact rfl
 

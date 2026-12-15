@@ -35,8 +35,8 @@ namespace AlgebraicGeometry
 /-- A smooth morphism has, at a point whose fibre has dimension `n`, an affine chart which is
 standard smooth of relative dimension `n`: an alias of
 `AlgebraicGeometry.exists_affine_chart_isStandardSmoothOfRelativeDimension`. -/
-public alias exists_isStandardSmoothOfRelativeDimension_appLE :=
-  exists_affine_chart_isStandardSmoothOfRelativeDimension
+public alias _root_.Stacks.AlgebraicGeometry.exists_isStandardSmoothOfRelativeDimension_appLE :=
+  Stacks.AlgebraicGeometry.exists_affine_chart_isStandardSmoothOfRelativeDimension
 
 end AlgebraicGeometry
 

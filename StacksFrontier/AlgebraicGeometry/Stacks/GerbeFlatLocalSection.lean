@@ -128,15 +128,17 @@ representability statement is applied to is the underlying one and nothing is tr
 * [Stacks Project, Tag 06QI](https://stacks.math.columbia.edu/tag/06QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (3) of Stacks 045G for an algebraic stack**: every 1-morphism into an algebraic
 stack over `S` from the algebraic stack of an object of the site is representable by algebraic
@@ -161,8 +163,8 @@ private theorem isRepresentableByAlgebraicSpace_pt
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x).pt.val :=
   Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     𝒰.val 𝒳.val (Stack.schemeStack.{u, w} B S hS V).val x.hom q.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       q.hom x.hom)
     hx (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V)
 
@@ -244,3 +246,4 @@ theorem exists_flatLfpSection_of_isGerbeOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

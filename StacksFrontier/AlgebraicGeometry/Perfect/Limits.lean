@@ -27,6 +27,7 @@ chosen limiting scheme, projections, and their naturality are bundled as a limit
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 open CategoryTheory CategoryTheory.Limits in
@@ -54,3 +55,4 @@ structure AlgebraicGeometry.DescentSituation (I : Type v) [Preorder I]
   isLimit : IsLimit limitCone
   /-- The fixed index of the system. -/
   base : I
+end Stacks

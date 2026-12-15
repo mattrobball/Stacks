@@ -28,22 +28,24 @@ Stacks 0E5X). Over an affine `Y'` the map `L(g')^* ω ⟶ a'(𝒪_{Y'})` adjoint
   affine case.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -171,7 +173,7 @@ theorem coversTop_hasAffineChartDiagramWith_of_isEtaleCovering (f' : X' ⟶ Y') 
     obtain ⟨i, w, hw⟩ := Set.mem_iUnion.1 hx
     obtain ⟨p, hp₁, hp₂⟩ := exists_point_of_isPullback B S hS
       (IsPullback.of_hasPullback (gi i) g) w x hw
-    obtain ⟨E, t, ht⟩ := SmallEtale.exists_mem_range_of_coversTop B S hS (pullback (gi i)
+    obtain ⟨E, t, ht⟩ := SmallEtale.exists_mem_range_of_coversTop B S hS (Limits.pullback (gi i)
         g).property
       (SmallEtale.coversTop_affineCharts B S hS _) p
     have hsnd : IsEtale B S hS (pullback.snd (gi i) g).hom :=
@@ -332,3 +334,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

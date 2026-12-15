@@ -63,13 +63,15 @@ property of finitely generated modules over the polynomial ring, over the object
 * [Stacks Project, Tag 09BX](https://stacks.math.columbia.edu/tag/09BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable {Λ : Type v} [CommRing Λ]
 
@@ -77,14 +79,14 @@ attribute [local instance] hasSheafify_proEt_moduleCat hasSheafify_proEt_over_mo
   hasSheafify_etale_moduleCat hasSheafify_etale_over_moduleCat
 
 /-- The empty sieve does not cover an étale scheme with a point. -/
-theorem _root_.AlgebraicGeometry.Scheme.bot_notMem_smallEtaleTopology {Y : Scheme.{u}} {T : Y.Etale}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.bot_notMem_smallEtaleTopology {Y : AlgebraicGeometry.Scheme.{u}} {T : Y.Etale}
     (x : T.left) :
     (⊥ : Sieve T) ∉ Y.smallEtaleTopology T := fun h => by
   obtain ⟨_, _, hg, -⟩ := Stacks.EtaleCohomology.exists_mem_range_of_mem_smallEtaleTopology ⊥ h x
   exact hg
 
 /-- If every member of a covering family is covered by the empty sieve, so is its target. -/
-theorem _root_.CategoryTheory.GrothendieckTopology.bot_mem_of_ofArrows_mem {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.bot_mem_of_ofArrows_mem {C : Type*} [Category C]
     {J : GrothendieckTopology C} {X : C}
     {ι : Type*} {V : ι → C} {f : ∀ i, V i ⟶ X} (hf : Sieve.ofArrows V f ∈ J X)
     (h : ∀ i, (⊥ : Sieve (V i)) ∈ J (V i)) : (⊥ : Sieve X) ∈ J X := by
@@ -94,8 +96,8 @@ theorem _root_.CategoryTheory.GrothendieckTopology.bot_mem_of_ofArrows_mem {C : 
   simpa using J.pullback_stable a (h i)
 
 /-- The counit of the étale inverse image adjunction is invertible on its essential image. -/
-private theorem isIso_etaleCounit_app {Y : Scheme.{u}}
-    {B : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)}
+private theorem isIso_etaleCounit_app {Y : AlgebraicGeometry.Scheme.{u}}
+    {B : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)}
     (hB : (Scheme.etaleInverseImage.{u, w, v} Y Λ).essImage B) :
     IsIso ((Scheme.etaleInverseImageAdjunction.{w} Y Λ).counit.app B) := by
   have hff := (Scheme.etaleInverseImageAdjunction.{w} Y Λ).fullyFaithfulLOfIsIsoUnit
@@ -108,15 +110,15 @@ sheaves on `Y_proet` coming from `Y_et`, with commuting maps `ψ j : B n ⟶ B (
 each `B n` from `B 0`. If `B 0` is locally constant of finite type, there is an étale `Y`-scheme
 with a point over which the direct images to `Y_et` of all the `B n` are constant with finitely
 generated values. -/
-theorem exists_etale_constantSheaf_iso_of_graded [IsNoetherianRing Λ] {Y : Scheme.{u}} (y : Y)
-    (B : ℕ → Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
+theorem exists_etale_constantSheaf_iso_of_graded [IsNoetherianRing Λ] {Y : AlgebraicGeometry.Scheme.{u}} (y : Y)
+    (B : ℕ → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
     (ψ : Fin k → ∀ n, B n ⟶ B (n + 1))
     (hψ : ∀ i j n, ψ i n ≫ ψ j (n + 1) = ψ j n ≫ ψ i (n + 1))
-    (hgen : ∀ (n : ℕ) {Z : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)}
+    (hgen : ∀ (n : ℕ) {Z : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ)}
       (h : B n ⟶ Z), (∀ w : Fin n → Fin k, pathHom ψ w ≫ h = 0) → h = 0)
     (hB : ∀ n, (Scheme.etaleInverseImage.{u, w, v} Y Λ).essImage (B n))
     (h0 : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology Y) Λ (B 0)) :
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) Λ (B 0)) :
     ∃ U₀ : Y.Etale, Nonempty U₀.left ∧ ∀ n, ∃ E : ModuleCat.{max (u + 1) v w} Λ,
       Module.Finite Λ E ∧
       Nonempty ((constantSheaf (Y.smallEtaleTopology.over U₀)
@@ -154,7 +156,7 @@ theorem exists_etale_constantSheaf_iso_of_graded [IsNoetherianRing Λ] {Y : Sche
     by_contra hcon
     push Not at hcon
     exact Scheme.bot_notMem_smallEtaleTopology (T := etaleFinal Y) y
-      (GrothendieckTopology.bot_mem_of_ofArrows_mem hcov hcon)
+      (CategoryTheory.GrothendieckTopology.bot_mem_of_ofArrows_mem hcov hcon)
   obtain ⟨E0, hE0, ⟨c⟩⟩ := hV i
   have : Module.Finite Λ E0 := (ModuleCat.isFG_iff E0).mp hE0
   let U := V i
@@ -186,9 +188,9 @@ sheaves `B n` are all constant with finitely generated values. Then on some none
 neighbourhood of the image of the point inside the image of an affine open of `U₀`, which is
 open because étale morphisms are open; the base change of that affine open to `O` is affine and
 maps onto `O`, so it covers `O` in the pro-étale topology. -/
-theorem exists_opens_isFiniteTypeLocallyConstant_of_etale [IsNoetherianRing Λ] {Y : Scheme.{u}}
-    [IsAffine Y] (U₀ : Y.Etale) (x : U₀.left)
-    (B : ℕ → Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ))
+theorem exists_opens_isFiniteTypeLocallyConstant_of_etale [IsNoetherianRing Λ] {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] (U₀ : Y.Etale) (x : U₀.left)
+    (B : ℕ → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ))
     (hB : ∀ n, (Scheme.etaleInverseImage.{u, w, v} Y Λ).essImage (B n))
     (hU : ∀ n, ∃ E : ModuleCat.{max (u + 1) v w} Λ, Module.Finite Λ E ∧
       Nonempty ((constantSheaf (Y.smallEtaleTopology.over U₀)
@@ -197,63 +199,63 @@ theorem exists_opens_isFiniteTypeLocallyConstant_of_etale [IsNoetherianRing Λ] 
           ((Scheme.etaleDirectImage.{u, w, v} Y Λ).obj (B n)))) :
     ∃ O : Y.Opens, (O : Set Y).Nonempty ∧ ∀ n,
       IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-        (Scheme.ProEt.topology O) Λ
-        ((proetaleModuleInverseImage.{u, v, w} (Scheme.Opens.ι O) Λ).obj (B n)) := by
+        (AlgebraicGeometry.Scheme.ProEt.topology O) Λ
+        ((proetaleModuleInverseImage.{u, v, w} (AlgebraicGeometry.Scheme.Opens.ι O) Λ).obj (B n)) := by
   classical
   let J := Y.smallEtaleTopology
-  let K := Scheme.ProEt.topology Y
+  let K := AlgebraicGeometry.Scheme.ProEt.topology Y
   let A := ModuleCat.{max (u + 1) v w} Λ
   let adj := Scheme.etaleInverseImageAdjunction.{w} Y Λ
   have hc (n : ℕ) : IsIso (adj.counit.app (B n)) := isIso_etaleCounit_app (hB n)
   -- an affine open neighbourhood `W` of `x`, as an étale `Y`-scheme
-  obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : U₀.left.Opens)) trivial
-  have : IsAffine W := hW
-  let Uₐ : Y.Etale := Scheme.Etale.mk ((Scheme.Opens.ι W) ≫ U₀.hom)
-  let gₐ : Uₐ ⟶ U₀ := MorphismProperty.Over.homMk (Scheme.Opens.ι W) rfl
+  obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : U₀.left.Opens)) trivial
+  have : AlgebraicGeometry.IsAffine W := hW
+  let Uₐ : Y.Etale := AlgebraicGeometry.Scheme.Etale.mk ((AlgebraicGeometry.Scheme.Opens.ι W) ≫ U₀.hom)
+  let gₐ : Uₐ ⟶ U₀ := MorphismProperty.Over.homMk (AlgebraicGeometry.Scheme.Opens.ι W) rfl
   -- its image is open; an affine open `O` inside it through the image of `x`
   let O' : Y.Opens := ⟨Set.range Uₐ.hom, Uₐ.hom.isOpenMap.isOpen_range⟩
   have hpO' : U₀.hom x ∈ O' := ⟨⟨x, hxW⟩, rfl⟩
-  obtain ⟨O, hO, hpO, hOO'⟩ := exists_isAffineOpen_mem_and_subset hpO'
-  have : IsAffine O := hO
+  obtain ⟨O, hO, hpO, hOO'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hpO'
+  have : AlgebraicGeometry.IsAffine O := hO
   refine ⟨O, ⟨_, hpO⟩, fun n => ?_⟩
   obtain ⟨E, hE, ⟨e⟩⟩ := hU n
   -- constancy over `Uₐ`, on the étale and then on the pro-étale site
   let e₁ := constantIsoOverPullbackOfMap J A gₐ _ E e
-  let G := Y.etaleToProetale
+  let G := (AlgebraicGeometry.Scheme.etaleToProetale Y)
   let e₂ : (constantSheaf (K.over (G.obj Uₐ)) A).obj E ≅ (K.overPullback A (G.obj Uₐ)).obj (B n) :=
     constantIsoOverPullbackSheafPullback J K A G Uₐ _ E e₁ ≪≫
       (K.overPullback A (G.obj Uₐ)).mapIso
         ((Functor.sheafPullbackConstruction.sheafPullbackIso G A J K).app _) ≪≫
       (K.overPullback A (G.obj Uₐ)).mapIso (asIso (adj.counit.app (B n)))
   -- base change to `O`
-  let bc := Scheme.proetaleBaseChange (Scheme.Opens.ι O)
-  let K' := Scheme.ProEt.topology (Scheme.Opens.toScheme O)
+  let bc := Scheme.proetaleBaseChange (AlgebraicGeometry.Scheme.Opens.ι O)
+  let K' := AlgebraicGeometry.Scheme.ProEt.topology (AlgebraicGeometry.Scheme.Opens.toScheme O)
   let e₃ : (constantSheaf (K'.over (bc.obj (G.obj Uₐ))) A).obj E ≅
       (K'.overPullback A (bc.obj (G.obj Uₐ))).obj
-        ((proetaleModuleInverseImage.{u, v, w} (Scheme.Opens.ι O) Λ).obj (B n)) :=
+        ((proetaleModuleInverseImage.{u, v, w} (AlgebraicGeometry.Scheme.Opens.ι O) Λ).obj (B n)) :=
     constantIsoOverPullbackSheafPullback K K' A bc (G.obj Uₐ) (B n) E e₂ ≪≫
       (K'.overPullback A (bc.obj (G.obj Uₐ))).mapIso
-        ((proetaleModuleInverseImageIsoSheafPullback.{u, v, w} Λ (Scheme.Opens.ι O)).app (B n)).symm
+        ((proetaleModuleInverseImageIsoSheafPullback.{u, v, w} Λ (AlgebraicGeometry.Scheme.Opens.ι O)).app (B n)).symm
   -- the base change covers `O`
-  let T := Scheme.ProEt.mk (𝟙 (Scheme.Opens.toScheme O))
-  have hT := isTerminalProEtId (Scheme.Opens.toScheme O)
-  have : IsAffine (bc.obj (G.obj Uₐ)).left := by
-    have key : ∀ {X' Y' Z' : Scheme.{u}} (_ : IsAffine X') (_ : IsAffine Y') (_ : IsAffine Z')
-        (f : X' ⟶ Z') (g : Y' ⟶ Z'), IsAffine (pullback f g) := fun _ _ _ _ _ => inferInstance
-    exact key (show IsAffine W from hW) (show IsAffine O from hO)
-      (show IsAffine Y from inferInstance)
-      (Scheme.Opens.ι W ≫ U₀.hom) (Scheme.Opens.ι O)
-  have : IsAffine T.left := ‹IsAffine O›
+  let T := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 (AlgebraicGeometry.Scheme.Opens.toScheme O))
+  have hT := isTerminalProEtId (AlgebraicGeometry.Scheme.Opens.toScheme O)
+  have : AlgebraicGeometry.IsAffine (bc.obj (G.obj Uₐ)).left := by
+    have key : ∀ {X' Y' Z' : AlgebraicGeometry.Scheme.{u}} (_ : AlgebraicGeometry.IsAffine X') (_ : AlgebraicGeometry.IsAffine Y') (_ : AlgebraicGeometry.IsAffine Z')
+        (f : X' ⟶ Z') (g : Y' ⟶ Z'), AlgebraicGeometry.IsAffine (pullback f g) := fun _ _ _ _ _ => inferInstance
+    exact key (show AlgebraicGeometry.IsAffine W from hW) (show AlgebraicGeometry.IsAffine O from hO)
+      (show AlgebraicGeometry.IsAffine Y from inferInstance)
+      (AlgebraicGeometry.Scheme.Opens.ι W ≫ U₀.hom) (AlgebraicGeometry.Scheme.Opens.ι O)
+  have : AlgebraicGeometry.IsAffine T.left := ‹AlgebraicGeometry.IsAffine O›
   have hcov : Sieve.ofArrows (fun _ : PUnit.{1} => bc.obj (G.obj Uₐ)) (fun _ => hT.from _) ∈
       K' T := by
     refine Scheme.ProEt.ofArrows_mem_topology_of_isAffine _ _ 1 (fun _ => PUnit.unit)
       (fun _ => ⊤) (fun _ => isCompact_univ) ?_
     refine Set.eq_univ_of_forall fun o => Set.mem_iUnion.mpr ⟨0, ?_⟩
     obtain ⟨z, hz⟩ := hOO' o.property
-    obtain ⟨t, -, ht⟩ := Scheme.Pullback.exists_preimage_pullback (f := Uₐ.hom)
-      (g := Scheme.Opens.ι O) z o hz
+    obtain ⟨t, -, ht⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := Uₐ.hom)
+      (g := AlgebraicGeometry.Scheme.Opens.ι O) z o hz
     refine ⟨t, trivial, ?_⟩
-    have hw : (hT.from (bc.obj (G.obj Uₐ))).left = pullback.snd Uₐ.hom (Scheme.Opens.ι O) :=
+    have hw : (hT.from (bc.obj (G.obj Uₐ))).left = pullback.snd Uₐ.hom (AlgebraicGeometry.Scheme.Opens.ι O) :=
       (Category.comp_id _).symm.trans (MorphismProperty.Over.w (hT.from (bc.obj (G.obj Uₐ))))
     rwa [hw]
   exact isFiniteTypeLocallyConstant_of_cover K' Λ hT _ hcov fun _ =>
@@ -265,24 +267,24 @@ affine scheme, and `B n` sheaves on `X_proet` coming from `X_et`, with commuting
 locally constant of finite type, then on a nonempty open of `Y` the inverse images of all the
 `B n` are. -/
 theorem exists_opens_isFiniteTypeLocallyConstant_of_graded [IsNoetherianRing Λ]
-    {X Y : Scheme.{u}} [IsAffine Y] (y : Y) (g : Y ⟶ X)
-    (B : ℕ → Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (y : Y) (g : Y ⟶ X)
+    (B : ℕ → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
     (ψ : Fin k → ∀ n, B n ⟶ B (n + 1))
     (hψ : ∀ i j n, ψ i n ≫ ψ j (n + 1) = ψ j n ≫ ψ i (n + 1))
-    (hgen : ∀ (n : ℕ) {Z : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    (hgen : ∀ (n : ℕ) {Z : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
       (h : B n ⟶ Z), (∀ w : Fin n → Fin k, pathHom ψ w ≫ h = 0) → h = 0)
     (hB : ∀ n, (Scheme.etaleInverseImage.{u, w, v} X Λ).essImage (B n))
     (h0 : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology Y) Λ ((proetaleModuleInverseImage.{u, v, w} g Λ).obj (B 0))) :
+      (AlgebraicGeometry.Scheme.ProEt.topology Y) Λ ((proetaleModuleInverseImage.{u, v, w} g Λ).obj (B 0))) :
     ∃ O : Y.Opens, (O : Set Y).Nonempty ∧ ∀ n,
-      IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} (Scheme.ProEt.topology O) Λ
+      IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} (AlgebraicGeometry.Scheme.ProEt.topology O) Λ
         ((proetaleModuleInverseImage.{u, v, w} (O.ι ≫ g) Λ).obj (B n)) := by
   let L := proetaleModuleInverseImage.{u, v, w} g Λ
   let adjg := proetaleModuleInverseImageAdjunction.{u, v, w} Λ g
   have : ((Scheme.proetaleBaseChange g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Y)).IsRightAdjoint := adjg.isRightAdjoint
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Y)).IsRightAdjoint := adjg.isRightAdjoint
   have : ((Scheme.proetaleBaseChange g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Y)).PreservesZeroMorphisms :=
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Y)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_isRightAdjoint _
   have hBY (n : ℕ) : (Scheme.etaleInverseImage.{u, w, v} Y Λ).essImage (L.obj (B n)) := by
     obtain ⟨G, ⟨e⟩⟩ := hB n
@@ -342,6 +344,7 @@ theorem exists_isOpen_inter_subset_of_isLocallyClosed {α ι : Type*} [Topologic
 
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSheaf
 
@@ -354,27 +357,27 @@ coming from `X_et` with commuting maps `ψ j : B n ⟶ B (n + 1)` generating eac
 constructible `B 0` are all locally constant of finite type on the strata of one constructible
 stratification. -/
 theorem exists_constructibleStratification_forall_of_graded [IsNoetherianRing Λ]
-    {X : Scheme.{u}} [IsNoetherian X]
-    (B : ℕ → Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (B : ℕ → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) {k : ℕ}
     (ψ : Fin k → ∀ n, B n ⟶ B (n + 1))
     (hψ : ∀ i j n, ψ i n ≫ ψ j (n + 1) = ψ j n ≫ ψ i (n + 1))
-    (hgen : ∀ (n : ℕ) {Z : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    (hgen : ∀ (n : ℕ) {Z : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
       (h : B n ⟶ Z), (∀ w : Fin n → Fin k, pathHom ψ w ≫ h = 0) → h = 0)
     (hB : ∀ n, (Scheme.etaleInverseImage.{u, w, v} X Λ).essImage (B n))
     (hB0 : IsConstructibleModuleSheaf'.{u, v, w} X Λ (B 0)) :
     ∃ s : Scheme.ConstructibleStratification X ⊤, ∀ i n,
       IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-        (Scheme.ProEt.topology (s.piece i)) Λ
+        (AlgebraicGeometry.Scheme.ProEt.topology (s.piece i)) Λ
         ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj (B n)) := by
   classical
-  let P : Set X → Prop := fun S => ∃ (Z : Scheme.{u}) (ι : Z ⟶ X), IsImmersion ι ∧
+  let P : Set X → Prop := fun S => ∃ (Z : AlgebraicGeometry.Scheme.{u}) (ι : Z ⟶ X), AlgebraicGeometry.IsImmersion ι ∧
     Set.range ι = S ∧ ∀ n, IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology Z) Λ ((proetaleModuleInverseImage.{u, v, w} ι Λ).obj (B n))
+      (AlgebraicGeometry.Scheme.ProEt.topology Z) Λ ((proetaleModuleInverseImage.{u, v, w} ι Λ).obj (B n))
   have hstep : ∀ Z : Set X, IsClosed Z → (Set.univ ∩ Z).Nonempty →
       ∃ V : Set X, IsOpen V ∧ (V ∩ Set.univ ∩ Z).Nonempty ∧ P (V ∩ Set.univ ∩ Z) := by
     intro Z hZ hne
     obtain ⟨z, -, hz⟩ := hne
-    obtain ⟨V₁, hV₁, hzV₁, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) trivial
+    obtain ⟨V₁, hV₁, hzV₁, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) trivial
     obtain ⟨s, hs⟩ := hB0 ⟨V₁, hV₁⟩
     obtain ⟨k₀, -, V, hV, hVne, hVsub⟩ := exists_isOpen_inter_subset_of_isLocallyClosed
       (fun i => Set.range (s.inclusion i))
@@ -389,7 +392,7 @@ theorem exists_constructibleStratification_forall_of_graded [IsNoetherianRing Λ
       (hV.isLocallyClosed.inter (V₁.is_open'.isLocallyClosed.inter hZ.isLocallyClosed)).preimage
         ιk.continuous
     let ιT := Scheme.locallyClosedSubschemeι hT
-    have : IsImmersion ιT := inferInstance
+    have : AlgebraicGeometry.IsImmersion ιT := inferInstance
     obtain ⟨p, hpV, hpV₁Z⟩ := hVne
     obtain ⟨q, hq⟩ := hVsub ⟨hpV, hpV₁Z⟩
     have hqT : q ∈ Set.range ιT := by
@@ -398,33 +401,33 @@ theorem exists_constructibleStratification_forall_of_graded [IsNoetherianRing Λ
       rw [hq]
       exact ⟨hpV, hpV₁Z⟩
     obtain ⟨y₁, -⟩ := hqT
-    obtain ⟨Yo, hYo, hy₁, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨Yo, hYo, hy₁, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (U := (⊤ : (Scheme.locallyClosedSubscheme hT).Opens)) (x := y₁) trivial
-    have : IsAffine Yo := hYo
-    let gY := (Scheme.Opens.ι Yo ≫ ιT) ≫ ιk
+    have : AlgebraicGeometry.IsAffine Yo := hYo
+    let gY := (AlgebraicGeometry.Scheme.Opens.ι Yo ≫ ιT) ≫ ιk
     have h0 : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-        (Scheme.ProEt.topology Yo) Λ ((proetaleModuleInverseImage.{u, v, w} gY Λ).obj (B 0)) :=
+        (AlgebraicGeometry.Scheme.ProEt.topology Yo) Λ ((proetaleModuleInverseImage.{u, v, w} gY Λ).obj (B 0)) :=
       ObjectProperty.prop_of_iso _
-        ((proetaleModuleInverseImageCompIso.{u, v, w} Λ (Scheme.Opens.ι Yo ≫ ιT) ιk).app (B 0))
+        ((proetaleModuleInverseImageCompIso.{u, v, w} Λ (AlgebraicGeometry.Scheme.Opens.ι Yo ≫ ιT) ιk).app (B 0))
         (isFiniteTypeLocallyConstantModuleSheaf_proetaleModuleInverseImage _ _ (hs k₀))
     obtain ⟨O, hOne, hO⟩ := exists_opens_isFiniteTypeLocallyConstant_of_graded
-      (Y := Scheme.Opens.toScheme Yo) ⟨y₁, hy₁⟩ gY B ψ hψ hgen hB h0
+      (Y := AlgebraicGeometry.Scheme.Opens.toScheme Yo) ⟨y₁, hy₁⟩ gY B ψ hψ hgen hB h0
     -- the image of `O` is relatively open in `V ∩ V₁ ∩ Z`
     let e := ιT ≫ ιk
-    have he : IsImmersion e := inferInstance
+    have he : AlgebraicGeometry.IsImmersion e := inferInstance
     have hre : Set.range e = V ∩ ((V₁ : Set X) ∩ Z) := by
-      rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+      rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
         Scheme.range_locallyClosedSubschemeι,
         Set.image_preimage_eq_inter_range, Set.inter_eq_left]
       rintro x ⟨hxV, hxV₁Z⟩
       exact hVsub ⟨hxV, hxV₁Z⟩
-    let O₁ : Set (Scheme.locallyClosedSubscheme hT) := Scheme.Opens.ι Yo '' O
-    have hO₁ : IsOpen O₁ := (Scheme.Opens.ι Yo).isOpenEmbedding.isOpenMap _ O.is_open'
+    let O₁ : Set (Scheme.locallyClosedSubscheme hT) := AlgebraicGeometry.Scheme.Opens.ι Yo '' O
+    have hO₁ : IsOpen O₁ := (AlgebraicGeometry.Scheme.Opens.ι Yo).isOpenEmbedding.isOpenMap _ O.is_open'
     obtain ⟨V₃, hV₃, hpre⟩ := e.isEmbedding.isInducing.isOpen_iff.mp hO₁
     have hrange : Set.range (O.ι ≫ gY) = V₃ ∩ V ∩ (V₁ : Set X) ∩ Set.univ ∩ Z := by
       have : Set.range (O.ι ≫ gY) = e '' O₁ := by
-        rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι]
-        change (fun y => e ((Scheme.Opens.ι Yo) y)) '' O = _
+        rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
+        change (fun y => e ((AlgebraicGeometry.Scheme.Opens.ι Yo) y)) '' O = _
         rw [← Set.image_image]
       rw [this, ← hpre, Set.image_preimage_eq_inter_range, hre]
       ext x
@@ -450,6 +453,7 @@ theorem exists_constructibleStratification_forall_of_graded [IsNoetherianRing Λ
 end AlgebraicGeometry.ProEtale
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSheaf
 
@@ -458,12 +462,12 @@ attribute [local instance] hasSheafify_proEt_moduleCat hasSheafify_proEt_over_mo
 variable {Λ : Type v} [CommRing Λ]
 
 /-- **Restriction of coefficients along `Λ → Λ ⧸ I` preserves constructibility.** -/
-theorem isConstructibleModuleSheaf'_restrictQuotientScalars [IsNoetherianRing Λ] {X : Scheme.{u}}
-    (I : Ideal Λ) (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I)))
+theorem isConstructibleModuleSheaf'_restrictQuotientScalars [IsNoetherianRing Λ] {X : AlgebraicGeometry.Scheme.{u}}
+    (I : Ideal Λ) (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I)))
     (hG : IsConstructibleModuleSheaf'.{u, v, w} X (Λ ⧸ I) G) :
     IsConstructibleModuleSheaf'.{u, v, w} X Λ
       ((Stacks.ModuleSheaf.restrictQuotientScalars.{u + 1, u, max (u + 1) v w}
-        (Scheme.ProEt.topology X) Λ I).obj G) :=
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I).obj G) :=
   fun U => by
     obtain ⟨s, hs⟩ := hG U
     exact ⟨s, fun i => ObjectProperty.prop_of_iso _
@@ -480,24 +484,24 @@ extensions of locally constant sheaves of finite type, hence so (Stacks 093U), i
 along an immersion preserves the limit and the quotients, and a locally constant sheaf of finite
 type is constructible and locally constant. -/
 theorem isLisseAdicModuleSheaf_proetaleModuleInverseImage_of_forall [IsNoetherianRing Λ]
-    {X Z : Scheme.{u}} (I : Ideal Λ) (ι : Z ⟶ X) [IsImmersion ι]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
-    {Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {X Z : AlgebraicGeometry.Scheme.{u}} (I : Ideal Λ) (ι : Z ⟶ X) [AlgebraicGeometry.IsImmersion ι]
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     {q : (Functor.const ℕᵒᵖ).obj F ⟶ Q} (hlim : IsLimit (Cone.mk F q))
     (hq : ∀ n : ℕ, Stacks.ModuleSheaf.IsQuotientBy.{u + 1, u, max (u + 1) v w}
-      (Scheme.ProEt.topology X) Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
-    (G : ∀ n : ℕ, Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)))
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
+    (G : ∀ n : ℕ, Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)))
     (eG : ∀ n : ℕ, Q.obj (op n) ≅
       (Stacks.ModuleSheaf.restrictQuotientScalars.{u + 1, u, max (u + 1) v w}
-        (Scheme.ProEt.topology X) Λ (I ^ n)).obj (G n))
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ (I ^ n)).obj (G n))
     (hgr : ∀ n : ℕ, IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology Z) Λ
+      (AlgebraicGeometry.Scheme.ProEt.topology Z) Λ
         ((proetaleModuleInverseImage.{u, v, w} ι Λ).obj (gradedPiece Q n))) :
     IsLisseAdicModuleSheaf.{w} Z Λ I ((proetaleModuleInverseImage.{u, v, w} ι Λ).obj F) := by
   let L := proetaleModuleInverseImage.{u, v, w} ι Λ
-  let P : ObjectProperty (Sheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) :=
-    IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} (Scheme.ProEt.topology Z) Λ
-  have : P.IsWeakSerreClass := isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf _ _
+  let P : ObjectProperty (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) :=
+    IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} (AlgebraicGeometry.Scheme.ProEt.topology Z) Λ
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf _ _
   have : L.IsLeftAdjoint := (proetaleModuleInverseImageAdjunction.{u, v, w} Λ ι).isLeftAdjoint
   -- the inverse images of the quotients are locally constant of finite type
   have hQ (n : ℕ) : P (L.obj (Q.obj (op n))) := by
@@ -518,17 +522,17 @@ theorem isLisseAdicModuleSheaf_proetaleModuleInverseImage_of_forall [IsNoetheria
     have := preservesLimitsOfShape_proetaleModuleInverseImage_of_isImmersion.{w} Λ ι ℕᵒᵖ
     exact isLimitOfPreserves L hlim
   have : ((Scheme.proetaleBaseChange ι).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)).Linear Λ := ⟨fun _ _ => rfl⟩
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)).Linear Λ := ⟨fun _ _ => rfl⟩
   refine ⟨Q ⋙ L, (L.mapCone (Cone.mk F q)).π, ⟨hlimL⟩, fun n => ⟨?_, ?_⟩⟩
   · exact (hq n).map' (proetaleModuleInverseImageAdjunction.{u, v, w} Λ ι)
   let G' := (proetaleModuleInverseImage.{u, v, w} ι (Λ ⧸ I ^ n)).obj (G n)
   let e : (Q ⋙ L).obj (op n) ≅
       (Stacks.ModuleSheaf.restrictQuotientScalars.{u + 1, u, max (u + 1) v w}
-        (Scheme.ProEt.topology Z) Λ (I ^ n)).obj G' :=
+        (AlgebraicGeometry.Scheme.ProEt.topology Z) Λ (I ^ n)).obj G' :=
     L.mapIso (eG n) ≪≫
       (restrictQuotientScalarsProetaleModuleInverseImageIso.{w} Λ (I ^ n) ι (G n)).symm
   have hG' : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology Z) (Λ ⧸ I ^ n) G' :=
+      (AlgebraicGeometry.Scheme.ProEt.topology Z) (Λ ⧸ I ^ n) G' :=
     isFiniteTypeLocallyConstantModuleSheaf_of_restrictQuotientScalars.{w, u, u + 1, v} _ Λ (I ^ n)
       G' (ObjectProperty.prop_of_iso _ e (hQ n))
   exact ⟨G', ⟨e⟩, isConstructibleModuleSheaf'_of_isFiniteTypeLocallyConstant G' hG',
@@ -538,9 +542,9 @@ theorem isLisseAdicModuleSheaf_proetaleModuleInverseImage_of_forall [IsNoetheria
 A constructible `Λ`-sheaf on `X_proet` is lisse on the strata of a finite partition of `X` into
 constructible locally closed subschemes. -/
 @[stacks 09BU, sga "4½ Rapport 2.5" "more general"]
-theorem exists_isLisseAdicModuleSheaf_stratification [IsNoetherianRing Λ] {X : Scheme.{u}}
-    [IsNoetherian X]
-    (I : Ideal Λ) {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+theorem exists_isLisseAdicModuleSheaf_stratification [IsNoetherianRing Λ] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X]
+    (I : Ideal Λ) {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : IsConstructibleAdicModuleSheaf.{w} X Λ I F) :
     ∃ s : Scheme.ConstructibleStratification X ⊤, ∀ i, IsLisseAdicModuleSheaf.{w} (s.piece i) Λ I
       ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj F) := by
@@ -551,7 +555,7 @@ theorem exists_isLisseAdicModuleSheaf_stratification [IsNoetherianRing Λ] {X : 
   obtain ⟨k, μ, hμI⟩ := (Submodule.fg_iff_exists_fin_generating_family).mp
     (IsNoetherian.noetherian I)
   have hμ (j : Fin k) : μ j ∈ I := hμI ▸ Submodule.subset_span ⟨j, rfl⟩
-  have : ObjectProperty.IsWeakSerreClass (IsConstructibleModuleSheaf'.{u, v, w} X Λ) :=
+  have : CategoryTheory.ObjectProperty.IsWeakSerreClass (IsConstructibleModuleSheaf'.{u, v, w} X Λ) :=
     isWeakSerreClass_isConstructibleModuleSheaf' X Λ
   have hQc (n : ℕ) : IsConstructibleModuleSheaf'.{u, v, w} X Λ (Q.obj (op n)) :=
     ObjectProperty.prop_of_iso _ (hG n).1.some.symm
@@ -571,3 +575,4 @@ theorem exists_isLisseAdicModuleSheaf_stratification [IsNoetherianRing Λ] {X : 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -74,13 +74,15 @@ equal but not interchangeable by `rw`, so every step crossing between them is in
 * [Stacks Project, Tag 0B3L](https://stacks.math.columbia.edu/tag/0B3L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a Noetherian ring, the annihilator of a nonzero element of a module is contained in an
 associated prime of that module.
@@ -113,7 +115,7 @@ theorem exists_mem_associatedPrimes_annihilator_le {R M : Type*} [CommRing R]
 corresponding to another point specializes to that point: the inclusion of primes is a
 specialization in the spectrum, and `IsAffineOpen.fromSpec` is continuous. -/
 @[ega "I 1.1.7" "partial"]
-theorem specializes_of_primeIdealOf_le {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem specializes_of_primeIdealOf_le {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x y : X} (hx : x ∈ U) (hy : y ∈ U)
     (h : hU.primeIdealOf ⟨x, hx⟩ ≤ hU.primeIdealOf ⟨y, hy⟩) :
     x ⤳ y := by
@@ -121,12 +123,12 @@ theorem specializes_of_primeIdealOf_le {X : Scheme.{u}} {U : X.Opens} (hU : IsAf
   rwa [hU.fromSpec_primeIdealOf, hU.fromSpec_primeIdealOf] at hsp
 
 /-- The point of an affine open corresponding to a prime of its ring of functions. -/
-private noncomputable def pointOfPrime {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+private noncomputable def pointOfPrime {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (p : PrimeSpectrum Γ(X, U)) : U :=
   hU.isoSpec.inv p
 
 /-- The prime corresponding to the point attached to a prime is that prime again. -/
-private theorem primeIdealOf_pointOfPrime {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+private theorem primeIdealOf_pointOfPrime {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (p : PrimeSpectrum Γ(X, U)) :
     hU.primeIdealOf (pointOfPrime hU p) = p := by
   change (hU.isoSpec.inv ≫ hU.isoSpec.hom) p = p
@@ -135,9 +137,9 @@ private theorem primeIdealOf_pointOfPrime {X : Scheme.{u}} {U : X.Opens} (hU : I
 
 /-- An associated prime of the module of sections over an affine open is the prime of an
 associated point of the sheaf lying in that open. -/
-private theorem exists_isAssociatedPoint_of_mem_associatedPrimes {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) [IsNoetherianRing Γ(X, U)] {q : Ideal Γ(X, U)}
+private theorem exists_isAssociatedPoint_of_mem_associatedPrimes {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) [IsNoetherianRing Γ(X, U)] {q : Ideal Γ(X, U)}
     (hq : q ∈ associatedPrimes Γ(X, U) Γ(F, U)) :
     ∃ (z : X) (hz : z ∈ U), z ∈ Stacks.Divisors.associatedPoints F ∧
       (hU.primeIdealOf ⟨z, hz⟩).asIdeal = q := by
@@ -162,15 +164,15 @@ annihilator of a finite module is an associated prime. The point of `W` correspo
 therefore an associated point of `F` (Stacks tag 05AH read through tag 02OK) specializing to
 `x`. -/
 @[sga "2 III 1.2" "more general"]
-theorem supp_eq_closure_associatedPoints {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem supp_eq_closure_associatedPoints {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     SheafOfModules.supp F = closure (Stacks.Divisors.associatedPoints F) := by
   refine Set.Subset.antisymm (fun x hx => ?_)
     (closure_minimal (associatedPoints_subset_support F)
       (SheafOfModules.isClosed_supp (show SheafOfModules X.ringCatSheaf from F)))
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) trivial
-  have _ : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) trivial
+  have _ : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have _ : Module.Finite Γ(X, W) Γ(F, W) := moduleFinite_sections_on_affine F W hW
   have hp : hW.primeIdealOf ⟨x, hxW⟩ ∈ Module.support Γ(X, W) Γ(F, W) :=
     (Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨W, hW⟩ x hxW).2 hx
@@ -190,7 +192,7 @@ germ at `x` vanishes too.
 The specialization gives a map `F_y ⟶ F_x` carrying the germ at `y` to the germ at `x`
 (`TopCat.Presheaf.germ_stalkSpecializes`), and an additive map sends `0` to `0`. In particular
 the finer fact that `F_x` is a localization of `F_y` is not needed. -/
-theorem germ_eq_zero_of_specializes {X : Scheme.{u}} (F : X.Modules) (U : X.Opens) {x y : X}
+theorem germ_eq_zero_of_specializes {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (U : X.Opens) {x y : X}
     (hy : y ∈ U) (hx : x ∈ U) (h : x ⤳ y) (s : Γ(F, U))
     (hs : F.presheaf.germ U y hy s = 0) :
     F.presheaf.germ U x hx s = 0 := by
@@ -201,7 +203,7 @@ theorem germ_eq_zero_of_specializes {X : Scheme.{u}} (F : X.Modules) (U : X.Open
 
 /-- A section whose restriction to a smaller open containing the point vanishes has vanishing
 germ at that point. -/
-private theorem germ_eq_zero_of_res_eq_zero {X : Scheme.{u}} (F : X.Modules) {V W : X.Opens}
+private theorem germ_eq_zero_of_res_eq_zero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {V W : X.Opens}
     (hWV : W ≤ V) {z : X} (hzW : z ∈ W) (hzV : z ∈ V) (s : Γ(F, V))
     (h : F.presheaf.map (homOfLE hWV).op s = 0) :
     F.presheaf.germ V z hzV s = 0 :=
@@ -217,14 +219,14 @@ Were it nonzero, its annihilator would sit inside an associated prime of the mod
 which is the prime of an associated point `z` of `F` in the open. The germ at `z` vanishes by
 hypothesis, so some function outside the prime of `z` kills the section — contradicting that the
 annihilator lies in that prime. -/
-private theorem eq_zero_of_forall_germ_associatedPoints_eq_zero_affine {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {W : X.Opens}
-    (hW : IsAffineOpen W) (t : Γ(F, W))
+private theorem eq_zero_of_forall_germ_associatedPoints_eq_zero_affine {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {W : X.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) (t : Γ(F, W))
     (h : ∀ (x : X) (hx : x ∈ W), x ∈ Stacks.Divisors.associatedPoints F →
       F.presheaf.germ W x hx t = 0) :
     t = 0 := by
   by_contra hne
-  have _ : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  have _ : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   obtain ⟨q, hqass, hqle⟩ :=
     exists_mem_associatedPrimes_annihilator_le (R := Γ(X, W)) (M := Γ(F, W)) hne
   obtain ⟨z, hzW, hzass, hzq⟩ :=
@@ -240,8 +242,8 @@ vanishes at every associated point of the module lying in that open is zero.
 This is the form in which Stacks tag 05AG — a quasi-coherent module with no associated point
 vanishes — is used: the section is zero because it is zero on each affine open of a basis, by
 the affine case, and a section with vanishing germs everywhere vanishes. -/
-theorem eq_zero_of_forall_germ_associatedPoints_eq_zero {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (V : X.Opens) (s : Γ(F, V))
+theorem eq_zero_of_forall_germ_associatedPoints_eq_zero {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (V : X.Opens) (s : Γ(F, V))
     (h : ∀ (x : X) (hx : x ∈ V), x ∈ Stacks.Divisors.associatedPoints F →
       F.presheaf.germ V x hx s = 0) :
     s = 0 := by
@@ -263,8 +265,8 @@ The maximal-open case `AlgebraicGeometry.restriction_injective_of_associatedPoin
 this statement for `V = ⊤`. The difference of two sections with the same restriction has
 vanishing germ at each associated point of `V`, since each of those points lies in `O` where the
 difference is zero. -/
-theorem restriction_injective_of_associatedPoints_inter_subset {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {O V : X.Opens} (hOV : O ≤ V)
+theorem restriction_injective_of_associatedPoints_inter_subset {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] {O V : X.Opens} (hOV : O ≤ V)
     (hAss : Stacks.Divisors.associatedPoints F ∩ (V : Set X) ⊆ (O : Set X)) :
     Function.Injective (F.presheaf.map (homOfLE hOV).op) := by
   intro s t hst
@@ -276,3 +278,4 @@ theorem restriction_injective_of_associatedPoints_inter_subset {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

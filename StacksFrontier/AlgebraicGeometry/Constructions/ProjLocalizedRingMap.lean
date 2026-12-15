@@ -56,7 +56,9 @@ because the construction of `degreeZeroRingMap` is reducible and so names them.
 
 @[expose] public section
 
+namespace Stacks
 namespace HomogeneousLocalization
+open scoped _root_.HomogeneousLocalization
 
 variable {S σ : Type*} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -90,6 +92,7 @@ public lemma val_mapIdₐ {x y : S} (h : Submonoid.powers x ≤ Submonoid.powers
 end HomogeneousLocalization
 
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 section AddSubmonoidClass
 
@@ -440,3 +443,4 @@ public theorem isLocalizationAway_degreeZeroRingMap (f g : S) (d e : ℕ) (hd : 
 end AddSubgroupClass
 
 end ProjectiveSpectrum
+end Stacks

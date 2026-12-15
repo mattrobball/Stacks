@@ -153,15 +153,15 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 `(H')^*((X × Y)_{k'})` is the pullback along `(X × Y)_{k'} ≅ X_{k'} × Y_{k'}` of
 `p'^*a' ∪ q'^*b'`, for the images `a'`, `b'` of `a`, `b`. -/
 theorem iso_kunnethMap (X Y : (SmoothProjectiveScheme k).FullSubcategory) (a : 𝔇.H X) (b : 𝔇.H Y) :
-    Φ.ρ (prod X Y) (𝔇.kunnethMap X Y (a ⊗ₜ b)) =
+    Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X Y) (𝔇.kunnethMap X Y (a ⊗ₜ b)) =
       𝔇'.pull (baseChangeProdIso X Y).hom
-        (𝔇'.kunnethMap ((baseChange k k').obj X) ((baseChange k k').obj Y)
+        (𝔇'.kunnethMap ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y)
           (Φ.ρ X a ⊗ₜ Φ.ρ Y b)) := by
   have h1 : ∀ x, 𝔇'.pull (baseChangeProdIso X Y).hom (𝔇'.pull (fst _ _) x) =
-      𝔇'.pull ((baseChange k k').map (fst X Y)) x := fun x => by
+      𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map (fst X Y)) x := fun x => by
     rw [← baseChangeProdIso_hom_fst, 𝔇'.pull_comp]; rfl
   have h2 : ∀ x, 𝔇'.pull (baseChangeProdIso X Y).hom (𝔇'.pull (snd _ _) x) =
-      𝔇'.pull ((baseChange k k').map (snd X Y)) x := fun x => by
+      𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map (snd X Y)) x := fun x => by
     rw [← baseChangeProdIso_hom_snd, 𝔇'.pull_comp]; rfl
   rw [FirstChernClassData.kunnethMap_tmul, FirstChernClassData.kunnethMap_tmul, map_mul, map_mul,
     h1, h2, ρ_apply, ρ_apply, ρ_apply, ρ_apply, Φ.iso_natural, Φ.iso_natural]
@@ -200,12 +200,12 @@ theorem kunnethAxiom (h : 𝔇'.KunnethAxiom) : 𝔇.KunnethAxiom := by
     exact (𝔇'.bijective_pull_of_iso _).comp
       (h.1.comp (TensorProduct.AlgebraTensorModule.rid F F' F').bijective)
   · -- the Künneth map
-    set X' := (baseChange k k').obj X
-    set Y' := (baseChange k k').obj Y
+    set X' := (WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X
+    set Y' := (WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y
     let e : F' ⊗[F] (𝔇.H X ⊗[F] 𝔇.H Y) ≃ₗ[F'] 𝔇'.H X' ⊗[F'] 𝔇'.H Y' :=
       (TensorProduct.AlgebraTensorModule.distribBaseChange F F' (𝔇.H X) (𝔇.H Y)).trans
         (TensorProduct.congr (Φ.iso X).toLinearEquiv (Φ.iso Y).toLinearEquiv)
-    have key : (Φ.iso (prod X Y)).toLinearMap ∘ₗ (𝔇.kunnethMap X Y).baseChange F' =
+    have key : (Φ.iso (WeilCohomology.SmoothProjectiveScheme.prod X Y)).toLinearMap ∘ₗ (𝔇.kunnethMap X Y).baseChange F' =
         (𝔇'.pull (baseChangeProdIso X Y).hom).toLinearMap ∘ₗ 𝔇'.kunnethMap X' Y' ∘ₗ
           e.toLinearMap := by
       refine LinearMap.ext fun x => x.inductionOn (fun c t => ?_)
@@ -219,7 +219,7 @@ theorem kunnethAxiom (h : 𝔇'.KunnethAxiom) : 𝔇.KunnethAxiom := by
           AlgEquiv.toLinearEquiv_apply, AlgHom.toLinearMap_apply]
         rw [iso_tmul, ← ρ_apply, iso_tmul, ← ρ_apply, ← ρ_apply, Φ.iso_kunnethMap,
           ← TensorProduct.smul_tmul', map_smul, map_smul]
-    refine bijective_of_bijective_comp_baseChange _ (Φ.iso (prod X Y)).toLinearEquiv ?_
+    refine bijective_of_bijective_comp_baseChange _ (Φ.iso (WeilCohomology.SmoothProjectiveScheme.prod X Y)).toLinearEquiv ?_
     rw [key]
     exact (𝔇'.bijective_pull_of_iso _).comp ((h.2 X' Y').comp e.bijective)
 

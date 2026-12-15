@@ -109,7 +109,7 @@ def etaleModuleBiproductToExtensionByZeroISup (F : EtaleModules.{u, r} Λ X) :
 by zero from the pieces**: the canonical map `⨁_a j_{a!}(ℱ|_{W_a}) ⟶ j_!(ℱ|_W)` is an
 isomorphism when the opens `W_a` are pairwise disjoint. -/
 theorem isIso_etaleModuleBiproductToExtensionByZeroISup
-    (hW : Pairwise fun a b => Disjoint (W a) (W b)) (F : EtaleModules.{u, r} Λ X) :
+    (hW : _root_.Pairwise fun a b => Disjoint (W a) (W b)) (F : EtaleModules.{u, r} Λ X) :
     IsIso (etaleModuleBiproductToExtensionByZeroISup Λ W F) := by
   classical
   have := Fintype.ofFinite ι
@@ -163,7 +163,7 @@ theorem isIso_etaleModuleBiproductToExtensionByZeroISup
 /-- **`j_!` over a finite disjoint union of opens is the direct sum.** For pairwise disjoint opens
 `W_a` of `X` with union `W`, `j_!(ℱ|_W) ≅ ⨁_a j_{a!}(ℱ|_{W_a})`, the inverse of the canonical
 map `Stacks.EtaleCohomology.etaleModuleBiproductToExtensionByZeroISup`. -/
-def etaleModuleExtensionByZeroISupIso (hW : Pairwise fun a b => Disjoint (W a) (W b))
+def etaleModuleExtensionByZeroISupIso (hW : _root_.Pairwise fun a b => Disjoint (W a) (W b))
     (F : EtaleModules.{u, r} Λ X) :
     (etaleModuleExtensionByZero.{u, r} Λ (⨆ a, W a).ι).obj
         ((etaleModuleRestriction.{u, r} Λ (⨆ a, W a).ι).obj F) ≅

@@ -77,7 +77,7 @@ The kernel and cokernel steps of the library's proof of [Stacks, Tag 0EKM]
 
 open CategoryTheory DirectSum Stacks.LocalCohomology
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 universe u w t
 
@@ -104,7 +104,7 @@ omit [AddSubgroupClass σ S] [GradedRing 𝒜] in
 /-- Membership in the degree-`e` Čech sections is homogeneity of the underlying cochain. -/
 theorem mem_kerDegree {P : ModuleCat.{u} S} {τ' : Type*} [SetLike τ' P] {𝒢 : ℤ → τ'}
     {e : ℤ} {x : LinearMap.ker (Cech.cechD fam (P : Type u) 1)} :
-    x ∈ kerDegree 𝒜 fam P 𝒢 e ↔ (x : Cech.cechTerm fam (P : Type u) 1) ∈
+    x ∈ kerDegree 𝒜 fam P 𝒢 e ↔ (x : Root.Cech.cechTerm fam (P : Type u) 1) ∈
       Cech.gradedCechTerm 𝒜 𝒢 fam e 1 :=
   Iff.rfl
 
@@ -119,7 +119,7 @@ theorem eq_zero_of_sum_mem_kerDegree_eq_zero (t : Finset ℤ)
     (hy : ∀ e ∈ t, y e ∈ kerDegree 𝒜 fam P 𝒢 e) (hsum : (∑ e ∈ t, y e) = 0) {e₀ : ℤ}
     (he₀ : e₀ ∈ t) : y e₀ = 0 := by
   refine Subtype.ext (Cech.eq_zero_of_sum_mem_gradedCechTerm_eq_zero 𝒜 𝒢 fam hc 1 t
-    (fun e => (y e : Cech.cechTerm fam (P : Type u) 1)) (fun e he => hy e he) ?_ he₀)
+    (fun e => (y e : Root.Cech.cechTerm fam (P : Type u) 1)) (fun e he => hy e he) ?_ he₀)
   rw [← Submodule.coe_sum, hsum]
   rfl
 
@@ -132,7 +132,7 @@ theorem exists_sum_mem_kerDegree (x : LinearMap.ker (Cech.cechD fam (P : Type u)
       (∀ e, y e ∈ kerDegree 𝒜 fam P 𝒢 e) ∧ (∀ e ∉ t, y e = 0) ∧ (∑ e ∈ t, y e) = x := by
   classical
   obtain ⟨t, w, hw, hwzero, hwsum⟩ :=
-    Cech.exists_sum_mem_gradedCechTerm 𝒜 𝒢 fam hc 1 (x : Cech.cechTerm fam (P : Type u) 1)
+    Cech.exists_sum_mem_gradedCechTerm 𝒜 𝒢 fam hc 1 (x : Root.Cech.cechTerm fam (P : Type u) 1)
   have hker : ∀ e, w e ∈ LinearMap.ker (Cech.cechD fam (P : Type u) 1) := by
     intro e
     by_cases he : e ∈ t
@@ -222,7 +222,7 @@ include hc in
 /-- A module map preserving degrees preserves the degrees of the Čech terms. -/
 theorem cechTermMap_mem_gradedCechTerm (g : P ⟶ P')
     (hg : ∀ (j : ℤ) (x : P), x ∈ 𝒢 j → g x ∈ 𝒢' j) (p : ℕ) {e : ℤ}
-    {z : Cech.cechTerm fam (P : Type u) p} (hz : z ∈ Cech.gradedCechTerm 𝒜 𝒢 fam e p) :
+    {z : Root.Cech.cechTerm fam (P : Type u) p} (hz : z ∈ Cech.gradedCechTerm 𝒜 𝒢 fam e p) :
     cechTermMap fam g p z ∈ Cech.gradedCechTerm 𝒜 𝒢' fam e p := by
   classical
   rw [← DirectSum.sum_support_of z, map_sum]
@@ -252,7 +252,7 @@ def cechRes (P : ModuleCat.{u} S) :
 
 /-- The underlying cochain of a restriction. -/
 theorem coe_cechRes (P : ModuleCat.{u} S) (m : P) :
-    (cechRes fam P m : Cech.cechTerm fam (P : Type u) 1) =
+    (cechRes fam P m : Root.Cech.cechTerm fam (P : Type u) 1) =
       Cech.cechD fam (P : Type u) 0 ((cechTermZeroEquiv fam P).symm m) :=
   rfl
 

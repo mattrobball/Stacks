@@ -26,8 +26,8 @@ the étale derived tensor product is defined.
 attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -72,8 +72,8 @@ theorem isEquivalence_etaleTensorRightOf (H : DerivedCategory (EtaleModules.{u, 
       (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
         (etaleRingedSite.{u, r} Λ X).O))
       ((etaleDerivedEquivalence.{u, r} Λ X).functor.obj H)).IsEquivalence :=
-    Functor.isEquivalence_tensorRightOf_of_iso _ i
-      (Functor.isEquivalence_tensorRightOf_shiftedUnit _ _
+    CategoryTheory.Functor.isEquivalence_tensorRightOf_of_iso _ i
+      (CategoryTheory.Functor.isEquivalence_tensorRightOf_shiftedUnit _ _
         (Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.rightUnitorNatIso
           (etaleRingedSite.{u, r} Λ X)
           (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct

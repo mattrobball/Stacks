@@ -30,13 +30,15 @@ injective.**
 * [Stacks Project, Tag 0EP8](https://stacks.math.columbia.edu/tag/0EP8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -162,3 +164,4 @@ theorem torsorOfInvertible_clause_four (k : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,7 +68,7 @@ theorem finiteType_structMapLE {k : Type u} [Field k] {X : Scheme.{u}} (f : X �
 
 /-- A scheme of finite type over a field whose underlying space is integral is Japanese. -/
 theorem isJapaneseScheme_of_locallyOfFiniteType (k : Type u) [Field k] {X : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] : IsJapaneseScheme X := by
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] : IsJapaneseScheme X := by
   intro x
   obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (x := x) (U := ⊤) trivial

@@ -28,6 +28,7 @@ cover are both equalities of preimages of quasi-compact opens, which hold at a l
   on a stage which agree on the limit agree on a later stage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -35,20 +36,21 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
 
 /-- A quasi-compact open of a stage whose preimage in a cofiltered limit is empty has empty
 preimage at some later stage. -/
 private theorem exists_forall_notMem_preimage_of_preimage_eq_bot [IsCofiltered I]
-    [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
+    [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
     (hc : IsLimit c) {i : I} {U : (D.obj i).Opens} (hU : IsCompact (U : Set (D.obj i)))
     (h : c.π.app i ⁻¹ᵁ U = ⊥) : ∃ (j : I) (f : j ⟶ i), ∀ y, y ∉ D.map f ⁻¹ᵁ U := by
-  obtain ⟨j, f, hj⟩ := exists_map_preimage_eq_map_preimage D c hc hU
+  obtain ⟨j, f, hj⟩ := AlgebraicGeometry.exists_map_preimage_eq_map_preimage D c hc hU
     (isCompact_empty.of_isClosed_subset isClosed_empty (by simp))
-    (h.trans (Scheme.Hom.preimage_bot _).symm)
+    (h.trans (AlgebraicGeometry.Scheme.Hom.preimage_bot _).symm)
   refine ⟨j, f, fun y hy => ?_⟩
-  rw [hj, Scheme.Hom.preimage_bot] at hy
+  rw [hj, AlgebraicGeometry.Scheme.Hom.preimage_bot] at hy
   exact hy
 
 include hc in
@@ -56,7 +58,7 @@ include hc in
 affine transition morphisms which agree after pulling back to the limit agree after pulling back
 to a later stage. -/
 theorem exists_locallyConstant_comap_map_eq_of_isLimit [IsCofiltered I]
-    [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
+    [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
     {M : Type w} {i : I} (t t' : LocallyConstant (D.obj i) M)
     (h : t.comap (c.π.app i).base.hom = t'.comap (c.π.app i).base.hom) :
     ∃ (j : I) (f : j ⟶ i), t.comap (D.map f).base.hom = t'.comap (D.map f).base.hom := by
@@ -77,24 +79,24 @@ include hc in
 /-- Every locally constant map on a cofiltered limit of quasi-compact quasi-separated schemes with
 affine transition morphisms is pulled back from a locally constant map on some stage. -/
 theorem exists_locallyConstant_comap_eq_of_isLimit [IsCofiltered I]
-    [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
+    [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)] {M : Type w} (s : LocallyConstant c.pt M) :
     ∃ (i : I) (t : LocallyConstant (D.obj i) M), t.comap (c.π.app i).base.hom = s := by
   classical
-  have : CompactSpace c.pt := Scheme.compactSpace_of_isLimit D c hc
+  have : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit D c hc
   let R := s.range_finite.toFinset
   have hR : ∀ x, s x ∈ R := by simp [R]
   -- the fibres of `s`, as quasi-compact opens of the limit
   let C : M → c.pt.Opens := fun m => ⟨{x | s x = m}, s.isLocallyConstant.isOpen_fiber m⟩
   have hC : ∀ m, IsCompact (C m : Set c.pt) := fun m =>
     (s.isLocallyConstant.isClosed_fiber m).isCompact
-  choose i V hV hVi using fun m => exists_preimage_eq D c hc (C m) (hC m)
+  choose i V hV hVi using fun m => AlgebraicGeometry.exists_preimage_eq D c hc (C m) (hC m)
   obtain ⟨i₀, hi₀⟩ := IsCofiltered.inf_objs_exists (R.image i)
   have hf : ∀ m : R, Nonempty (i₀ ⟶ i m) := fun m => hi₀ (Finset.mem_image_of_mem i m.property)
   let f : ∀ m : R, i₀ ⟶ i m := fun m => (hf m).some
   let V₀ : R → (D.obj i₀).Opens := fun m => D.map (f m) ⁻¹ᵁ V m
   have hV₀c : ∀ m, IsCompact (V₀ m : Set (D.obj i₀)) := fun m =>
-    QuasiCompact.isCompact_preimage (f := D.map (f m)) _ (V m).is_open' (hV m)
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map (f m)) _ (V m).is_open' (hV m)
   have hV₀ : ∀ m, c.π.app i₀ ⁻¹ᵁ V₀ m = C m := fun m => by
     rw [← hVi m, ← c.w (f m)]
     rfl
@@ -107,20 +109,20 @@ theorem exists_locallyConstant_comap_eq_of_isLimit [IsCofiltered I]
       QuasiSeparatedSpace.inter_isCompact _ _ (V₀ p.val.1).is_open' (hV₀c _) (V₀
           p.val.2).is_open' (hV₀c _)
   have hUA : c.π.app i₀ ⁻¹ᵁ UA = ⊥ := by
-    rw [Scheme.Hom.preimage_iSup]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     refine eq_bot_iff.2 (iSup_le fun p => ?_)
-    rw [Scheme.Hom.preimage_inf, hV₀, hV₀]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, hV₀, hV₀]
     intro x ⟨hx₁, hx₂⟩
     exact p.property (Subtype.ext ((hx₁ : s x = _).symm.trans hx₂))
   have hUB : c.π.app i₀ ⁻¹ᵁ UB = c.π.app i₀ ⁻¹ᵁ ⊤ := by
-    rw [Scheme.Hom.preimage_top, Scheme.Hom.preimage_iSup]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_top, AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     refine eq_top_iff.2 fun x _ => ?_
     rw [TopologicalSpace.Opens.mem_iSup]
     refine ⟨⟨s x, hR x⟩, ?_⟩
     rw [hV₀]
     rfl
   obtain ⟨j₁, f₁, hj₁⟩ := exists_forall_notMem_preimage_of_preimage_eq_bot D c hc hUAc hUA
-  obtain ⟨j₂, f₂, hj₂⟩ := exists_map_preimage_eq_map_preimage D c hc
+  obtain ⟨j₂, f₂, hj₂⟩ := AlgebraicGeometry.exists_map_preimage_eq_map_preimage D c hc
     (by simp only [UB, TopologicalSpace.Opens.coe_iSup]; exact isCompact_iUnion hV₀c)
     isCompact_univ hUB
   obtain ⟨k, g₁, g₂, hg⟩ := IsCofiltered.cospan f₁ f₂
@@ -135,14 +137,14 @@ theorem exists_locallyConstant_comap_eq_of_isLimit [IsCofiltered I]
     intro m m' y hm hm'
     by_contra hne
     refine hj₁ (D.map g₁ y) ?_
-    rw [Scheme.Hom.preimage_iSup, TopologicalSpace.Opens.mem_iSup]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup, TopologicalSpace.Opens.mem_iSup]
     exact ⟨⟨(m, m'), hne⟩, (hW g₁ f₁ rfl _ _).1 hm, (hW g₁ f₁ rfl _ _).1 hm'⟩
   have hcov : ∀ y : D.obj k, ∃ m : R, y ∈ W m := by
     intro y
     have hy : D.map g₂ y ∈ D.map f₂ ⁻¹ᵁ UB := by
       rw [hj₂]
       trivial
-    rw [Scheme.Hom.preimage_iSup, TopologicalSpace.Opens.mem_iSup] at hy
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup, TopologicalSpace.Opens.mem_iSup] at hy
     obtain ⟨m, hm⟩ := hy
     exact ⟨m, (hW g₂ f₂ hg.symm _ _).2 hm⟩
   choose μ hμ using hcov
@@ -162,11 +164,11 @@ theorem exists_locallyConstant_comap_eq_of_isLimit [IsCofiltered I]
 
 section BaseChange
 
-variable {S W : Scheme.{u}} (w : W ⟶ S) (t : ∀ i, D.obj i ⟶ S)
+variable {S W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ S) (t : ∀ i, D.obj i ⟶ S)
   (ht : ∀ {i j : I} (φ : i ⟶ j), D.map φ ≫ t j = t i)
 
 /-- The base change `i ↦ W ×_S D i` of a diagram over `S` along `w : W ⟶ S`. -/
-abbrev overBaseChangeDiagram : I ⥤ Scheme.{u} where
+abbrev overBaseChangeDiagram : I ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := pullback w (t i)
   map {i j} φ := pullback.lift (f := w) (g := t j) (pullback.fst w (t i))
     (pullback.snd w (t i) ≫ D.map φ) (by rw [Category.assoc, ht φ, pullback.condition])
@@ -249,14 +251,14 @@ theorem isPullback_overBaseChangeCone (i : I) :
 include hc in
 /-- **The base change of a limit along a morphism to the base is a limit.** -/
 def isLimitOverBaseChangeCone [IsCofiltered I] : IsLimit (overBaseChangeCone c w t ht f hf) :=
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   isLimitOfIsPullbackOfIsConnected (overBaseChangeDiagramSnd D w t ht) _ c
     (overBaseChangeConeHom c w t ht f hf) (isPullback_overBaseChangeCone c w t ht f hf) hc
 
 /-- The transition morphisms of the base changed diagram are affine when those of the diagram
 are. -/
-instance overBaseChangeDiagram_isAffineHom [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] {i j : I}
-    (φ : i ⟶ j) : IsAffineHom ((overBaseChangeDiagram D w t ht).map φ) := by
+instance overBaseChangeDiagram_isAffineHom [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] {i j : I}
+    (φ : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((overBaseChangeDiagram D w t ht).map φ) := by
   have h : IsPullback ((overBaseChangeDiagram D w t ht).map φ) (pullback.snd w (t i))
       (pullback.snd w (t j)) (D.map φ) := by
     refine IsPullback.of_right ?_ (overBaseChangeDiagram_map_snd D w t ht φ)
@@ -270,3 +272,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

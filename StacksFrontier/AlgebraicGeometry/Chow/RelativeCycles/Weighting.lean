@@ -151,7 +151,7 @@ open scoped Classical in
 `α` weighted by the full residue-field degrees. -/
 theorem separableDegreeWeightedFiberSum_relativeCycleWeight {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (α : FamilyOfCycles f 0) (s : S) :
-    separableDegreeWeightedFiberSum f (relativeCycleWeight f α) s =
+    AlgebraicGeometry.separableDegreeWeightedFiberSum f (relativeCycleWeight f α) s =
       ∑ᶠ x : X, if f x = s then
         letI := (f.residueFieldMap x).hom.toAlgebra
         (α (f x) : AlgebraicCycle (f.fiber (f x)) ℤ) (f.asFiber x) *

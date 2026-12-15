@@ -45,11 +45,12 @@ of `AlgebraicGeometry.Scheme.naiveCotangentExt`, both `k`-linearly. The bijectio
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -120,7 +121,7 @@ theorem fiberExtClassAt_naturality {V W : FGModuleCat.{u} k} (g : V ⟶ W)
       ((DerivedCategory.singleFunctor _ 0).map (coordPulledIdealIso (Λ := Λ) W X).hom)⟦(1 : ℤ)⟧' =
       ((DerivedCategory.singleFunctor _ 0).map (coordPulledIdealIso (Λ := Λ) V X).hom)⟦(1 : ℤ)⟧' ≫
       ((DerivedCategory.singleFunctor _ 0).map
-        ((coefficientSheafFunctor X.hom).map g))⟦(1 : ℤ)⟧' := by
+        ((AlgebraicGeometry.coefficientSheafFunctor X.hom).map g))⟦(1 : ℤ)⟧' := by
     rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp,
       baseChangeIdealMap_coordPulledIdealIso (Λ := Λ) X g]
   rw [schemeTangentExtFunctor_map_apply]
@@ -173,7 +174,7 @@ theorem schlessingerConditionS2_schemeDeformation :
 `k^~` is the structure sheaf of `Spec k` and the pullback of a structure sheaf is the structure
 sheaf. -/
 noncomputable def coefficientSheafRankOneIso :
-    (coefficientSheafFunctor X.hom).obj (FGModuleCat.of k k) ≅ structureSheafModules X.left :=
+    (AlgebraicGeometry.coefficientSheafFunctor X.hom).obj (FGModuleCat.of k k) ≅ structureSheafModules X.left :=
   (Scheme.Modules.pullback X.hom).mapIso tildeSelf ≪≫
     Stacks.AlgebraicGeometry.ProjTwistMono.pullbackObjUnitIso X.hom
 
@@ -205,7 +206,7 @@ noncomputable def schemeTangentExtRankOneLinearEquiv :
     (schemeTangentExtFunctor X).obj (FGModuleCat.of k k) ≃ₗ[k]
       extOneNaiveCotangent X.hom.toLRSHom.toShHom (structureSheafModules X.left) :=
   letI : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-    modulesLinear k (Over.mk X.hom)
+    AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
   Linear.homCongr k (Iso.refl _)
     ((shiftFunctor _ (1 : ℤ)).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso
       (coefficientSheafRankOneIso X)))
@@ -217,10 +218,10 @@ noncomputable def schemeExtOneNaiveCotangentLinearEquiv :
     letI := schemeTangentExtStdModule X (structureSheafModules X.left)
     letI := schemeTangentExtModule X (structureSheafModules X.left)
     extOneNaiveCotangent X.hom.toLRSHom.toShHom (structureSheafModules X.left) ≃ₗ[k]
-      Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 1 :=
+      AlgebraicGeometry.Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 1 :=
   letI := schemeTangentExtStdModule X (structureSheafModules X.left)
   letI := schemeTangentExtModule X (structureSheafModules X.left)
-  { Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left) with
+  { AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left) with
     map_smul' := extOneNaiveCotangentAddEquiv_smul X (structureSheafModules X.left) }
 
 /-- **Stacks Project, Tag 0DY9, second display.** For a scheme `X` over the field `k`,
@@ -261,7 +262,7 @@ noncomputable def schemeTangentSpaceLinearEquivExt :
       ⟨schlessingerConditionS2_schemeDeformation X⟩
     letI := schemeTangentExtModule X (structureSheafModules X.left)
     schemeTangentSpace (Λ := Λ) (k := k) X ≃ₗ[k]
-      Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 1 :=
+      AlgebraicGeometry.Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 1 :=
   letI : Fact (IsPredeformationCategory (schemeDeformationBased (Λ := Λ) X).p) :=
     ⟨(isDeformationCategory_schemeDeformationCategoryProjection (Λ := Λ) X).predeformation⟩
   letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
@@ -291,16 +292,16 @@ theorem schemeTangentSpaceLinearEquivExt_classOf
     letI := schemeTangentExtModule X (structureSheafModules X.left)
     schemeTangentSpaceLinearEquivExt X
         (classOf (schemeDeformationBased (Λ := Λ) X) (schemeDeformation_cofibered X) x) =
-      Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)
+      AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)
         (schemeTangentExtRankOneLinearEquiv X (coordExtCoefficientsAddEquiv X _
           (AlgebraicGeometry.RingedSpaceThickening.differenceClass
             (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two _) x)
             (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two _)
               (trivialFiberAt X (FGModuleCat.of k k)))))) := by
-  change Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)
+  change AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)
     (schemeTangentExtRankOneLinearEquiv X (schemeTangentSpaceLinearEquivExtRankOne X
       (classOf (schemeDeformationBased (Λ := Λ) X) (schemeDeformation_cofibered X) x))) = _
-  refine congrArg (Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)) ?_
+  refine congrArg (AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom (structureSheafModules X.left)) ?_
   exact congrArg (schemeTangentExtRankOneLinearEquiv X)
     ((tangentSpaceLinearEquivOfNaturalBijection_apply (schemeDeformationBased (Λ := Λ) X)
       (isDeformationCategory_schemeDeformationCategoryProjection (Λ := Λ) X).predeformation
@@ -341,3 +342,4 @@ end Std
 end Deformation.Examples
 
 end
+end Stacks

@@ -39,17 +39,19 @@ slice at `A` into Zariski finite local freeness of the chart module of Descent, 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
+  (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj)
 
 /-- **Finite local freeness on the slice at a chart gives Zariski finite local freeness of the
 chart module.** -/
@@ -58,7 +60,7 @@ theorem isFiniteLocallyFree_chartSchemeModule_of_isFiniteLocallyFreeOnSite
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (chartSchemeModule B S hS X M hM A) := by
   have := isQuasicoherent_chartSchemeModule B S hS X M hM A
-  refine (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
+  refine (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
     (associatedBigEtaleSite B) (chartScheme A)
     ((SmallEtale.toOver B S hS X.obj).obj A).left.property _).1 ?_
   refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
@@ -72,13 +74,13 @@ include hM in
 /-- **A trivialization of the chart module over a Zariski open makes the module finite free on
 the slice at the open chart.** -/
 theorem isFiniteFree_over_openChart_of_iso_free (O : (chartScheme A).Opens) (I : Type u)
-    [Finite I] (e : Scheme.Modules.restrict (X := O) (Y := chartScheme A)
+    [Finite I] (e : AlgebraicGeometry.Scheme.Modules.restrict (X := O) (Y := chartScheme A)
       (restrictToChart B S hS X.property M A) O.ι ≅ SheafOfModules.free I) :
     SheafOfModules.IsFiniteFree _ (M.over (openChart B S hS X.obj A O)) := by
   let iso : restrictToChart B S hS X.property M ((chartOpens B S hS A).obj O) ≅
       SheafOfModules.free I :=
     (nonempty_over_restrictToChart_chartOpens B S hS X M hM A O).some.symm ≪≫
-      (Scheme.Modules.overFunctorEquiv O).app (restrictToChart B S hS X.property M A) ≪≫ e
+      (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv O).app (restrictToChart B S hS X.property M A) ≪≫ e
   rw [chartOpens_obj_eq_openChart] at iso
   set T := openChart B S hS X.obj A O
   have hff : SheafOfModules.IsFiniteFree (chartScheme T).ringCatSheaf
@@ -86,7 +88,7 @@ theorem isFiniteFree_over_openChart_of_iso_free (O : (chartScheme A).Opens) (I :
     Stacks.SheafOfModules.isFiniteFree_of_iso
       (restrictToChartIsoChartSchemeModule B S hS X M hM T) (isFiniteFree_of_iso_free iso)
   have := isQuasicoherent_chartSchemeModule B S hS X M hM T
-  have h3 := (_root_.AlgebraicGeometry.SmallEtale.isFiniteFree_associatedModule_iff
+  have h3 := (SmallEtale.isFiniteFree_associatedModule_iff
     (associatedBigEtaleSite B) (chartScheme T)
     ((SmallEtale.toOver B S hS X.obj).obj T).left.property
     (chartSchemeModule B S hS X M hM T)).2 hff
@@ -126,3 +128,4 @@ theorem exists_mem_isFiniteFree_over_openChart (h : SheafOfModules.IsFiniteLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

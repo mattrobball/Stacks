@@ -52,17 +52,19 @@ rather than of the hom universe of the site.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The completions of a covering family cover the completion -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If `b ≫ g = c` and `c` has all its points in `ZY`, then `b` has all its points in the
 inverse image `ZX` of `ZY` under `g`. -/
@@ -206,3 +208,4 @@ theorem hom_ext_completionSubfunctor {V : BigFppfOver B S hS} {I : Type*}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

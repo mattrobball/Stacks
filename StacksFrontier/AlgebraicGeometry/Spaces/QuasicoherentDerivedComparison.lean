@@ -119,20 +119,22 @@ are abelian.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -192,7 +194,7 @@ theorem derivedCategoryB_mapDerivedCategory_obj
   set P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) with hP
   intro n
-  exact P.prop_of_iso ((P.ι.mapDerivedCategoryHomologyIso n).app K).symm
+  exact P.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P.ι n)).app K).symm
     (P.prop_ι_obj ((DerivedCategory.homologyFunctor _ n).obj K))
 
 /-- The canonical functor from the derived category of the quasi-coherent `𝒪_F`-modules to the
@@ -244,9 +246,9 @@ cokernels and extensions.
 This is strictly more than the comparison functor of Stacks 08F1 needs; see "What each form of
 the comparison assumes" in the module documentation. -/
 instance quasicoherentSheaves_isWeakSerreClass :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O))).IsWeakSerreClass where
+        (smallEtaleRingedSite B S hS F hF).O)))) where
 
 end WeakSerre
 
@@ -257,12 +259,13 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_ι_qu
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_ι_quasicoherentSheaves
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The extension clause of Stacks 03M1 at the universe of the schemes, on the uniform form of
@@ -277,14 +280,14 @@ quasi-coherence to a weak Serre class, through
 theorem isClosedUnderExtensions_quasicoherentSheaves_of_h03DW
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderExtensions where
   prop_X₂_of_shortExact {T} hT h₁ h₃ := by
-    have : T.X₁.IsQuasicoherentOnSite := h₁
-    have : T.X₃.IsQuasicoherentOnSite := h₃
+    have : (SheafOfModules.IsQuasicoherentOnSite T.X₁) := h₁
+    have : (SheafOfModules.IsQuasicoherentOnSite T.X₃) := h₃
     exact isQuasicoherent_middle_of_shortExact T hT
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
       (fun U hU => surjective_g_val_app_of_shortExact_of_h03DW T hT h03DW
@@ -314,3 +317,4 @@ noncomputable def quasicoherentDerivedComparisonSchemeUniverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,17 +72,19 @@ Stacks 0GV5 given the cover of steps 1 and 2 of its proof.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`g` is finite locally free over the open subspace `U`**: the base change of `g` along the
 open immersion of `U` is finite locally free in the sense of Stacks 03ZV. -/
@@ -374,7 +376,7 @@ finitely many irreducible components exactly when the scheme representing `W` do
 theorem finite_irreducibleComponents_points_yoneda_iff (W : BigFppfOver B S hS) :
     (irreducibleComponents (points B S hS (yoneda.obj W))).Finite ↔
       (irreducibleComponents ((BigFppfOver.toScheme B S hS).obj W)).Finite := by
-  rw [← (schemePointsHomeomorph B S hS W).image_irreducibleComponents]
+  rw [← (Homeomorph.image_irreducibleComponents (schemePointsHomeomorph B S hS W))]
   exact ⟨fun h => h.image _, fun h => h.of_finite_image
     (Set.image_injective.mpr (schemePointsHomeomorph B S hS W).injective).injOn⟩
 
@@ -398,7 +400,7 @@ theorem exists_isQuasiCompact_dense_isAdmissibleBlowup_hasResolutionProperty_of_
         IsQuasiCompactSpace B S hS (representedAlgebraicSpace B S hS T).obj ∧
         IsAbsolutelyQuasiSeparated B S hS B.contains_terminal
           (representedAlgebraicSpace B S hS T).obj ∧
-        _root_.AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
         IsFiniteLocallyFreeOverOpenSubspace B S hS g U) :
     ∃ U : OpenSubspaces B S hS X.obj, IsQuasiCompactSpace B S hS U.val.toFunctor ∧
       Dense (subspacePointSet B S hS X.obj U.val) ∧
@@ -428,7 +430,7 @@ theorem
         IsQuasiCompactSpace B S hS (representedAlgebraicSpace B S hS T).obj ∧
         IsAbsolutelyQuasiSeparated B S hS B.contains_terminal
           (representedAlgebraicSpace B S hS T).obj ∧
-        _root_.AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
         IsFiniteLocallyFreeOverOpenSubspace B S hS g U) :
     ∀ X : AlgebraicSpaces B S hS, IsQuasiCompactSpace B S hS X.obj →
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj →
@@ -444,3 +446,4 @@ theorem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

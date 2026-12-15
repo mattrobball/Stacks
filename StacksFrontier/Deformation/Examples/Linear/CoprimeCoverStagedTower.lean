@@ -131,6 +131,7 @@ being precisely what `WeakLink` would need, and precisely what the counterexampl
 * [Stacks Project, Tag 08S7](https://stacks.math.columbia.edu/tag/08S7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -359,3 +360,4 @@ end CoverLiftTower
 end Deformation.Examples.CoprimeCover
 
 end
+end Stacks

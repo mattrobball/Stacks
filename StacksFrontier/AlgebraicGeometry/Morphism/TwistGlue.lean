@@ -271,7 +271,7 @@ variable {R₁ R₂ : Type u} {σ : Type w} {τ : Type w'}
 transported morphism the absolute `n`-th twist, and with a further morphism prefixed. -/
 public theorem pullback_three_leg_of_comp_proj (n : ℤ) {W' W X : Scheme.{u}}
     (w : W' ⟶ W) (q : W ⟶ AlgebraicGeometry.Proj 𝒜) (a : AlgebraicGeometry.Proj 𝒜 ⟶ X)
-    {M : X.Modules} (t : (Scheme.Modules.pullback a).obj M ⟶ twistingSheaf 𝒜 n)
+    {M : X.Modules} (t : (Scheme.Modules.pullback a).obj M ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
     {P : W'.Modules} {c : W' ⟶ X} (e : P ⟶ (Scheme.Modules.pullback c).obj M)
     (hc : (w ≫ q) ≫ a = c) (hwc : c = w ≫ q ≫ a) :
     e ≫ (Scheme.Modules.pullbackCongr hwc).hom.app M ≫
@@ -281,7 +281,7 @@ public theorem pullback_three_leg_of_comp_proj (n : ℤ) {W' W X : Scheme.{u}}
       (e ≫ (Scheme.Modules.pullbackCongr hc).inv.app M ≫
           (Scheme.Modules.pullbackComp (w ≫ q) a).inv.app M ≫
           (Scheme.Modules.pullback (w ≫ q)).map t) ≫
-        (Scheme.Modules.pullbackComp w q).inv.app (twistingSheaf 𝒜 n) :=
+        (Scheme.Modules.pullbackComp w q).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   (congrArg (fun z => e ≫ z) (pullback_three_leg_of_comp w q a t hc hwc)).trans
     (Category.assoc _ _ _).symm
 
@@ -290,20 +290,20 @@ that do not name the legs, the two congruence isomorphisms having become identit
 public theorem twistMapAt_refl (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W : Scheme.{u}}
     (q : W ⟶ (mapDomain 𝒜 ℬ φ).toScheme) :
     twistMapAt 𝒜 ℬ φ n q rfl rfl =
-      (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback q).map (twistMap 𝒜 ℬ φ n) ≫
-        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) :=
+        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   rfl
 
 /-- Cancelling the pseudofunctoriality identification of a pair of legs into a projective spectrum
 against itself, after an arbitrary morphism. -/
 public theorem comp_pullbackComp_inv_hom_app (n : ℤ) {W V : Scheme.{u}} (q : W ⟶ V)
     (b : V ⟶ AlgebraicGeometry.Proj 𝒜) {P : W.Modules}
-    (z : P ⟶ (Scheme.Modules.pullback (q ≫ b)).obj (twistingSheaf 𝒜 n)) :
-    z ≫ (Scheme.Modules.pullbackComp q b).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp q b).hom.app (twistingSheaf 𝒜 n) = z :=
+    (z : P ⟶ (Scheme.Modules.pullback (q ≫ b)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) :
+    z ≫ (Scheme.Modules.pullbackComp q b).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp q b).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) = z :=
   (congrArg (fun y => z ≫ y)
-      (Iso.inv_hom_id_app (Scheme.Modules.pullbackComp q b) (twistingSheaf 𝒜 n))).trans
+      (Iso.inv_hom_id_app (Scheme.Modules.pullbackComp q b) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))).trans
     (Category.comp_id z)
 
 /-- Cancelling the pseudofunctoriality identification of a pair of legs into a projective spectrum
@@ -311,23 +311,23 @@ against itself, in the other order. -/
 public theorem comp_pullbackComp_hom_inv_app (n : ℤ) {W V : Scheme.{u}} (q : W ⟶ V)
     (b : V ⟶ AlgebraicGeometry.Proj 𝒜) {P : W.Modules}
     (z : P ⟶ (Scheme.Modules.pullback b ⋙ Scheme.Modules.pullback q).obj
-      (twistingSheaf 𝒜 n)) :
-    z ≫ (Scheme.Modules.pullbackComp q b).hom.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp q b).inv.app (twistingSheaf 𝒜 n) = z :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) :
+    z ≫ (Scheme.Modules.pullbackComp q b).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp q b).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) = z :=
   (congrArg (fun y => z ≫ y)
-      (Iso.hom_inv_id_app (Scheme.Modules.pullbackComp q b) (twistingSheaf 𝒜 n))).trans
+      (Iso.hom_inv_id_app (Scheme.Modules.pullbackComp q b) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))).trans
     (Category.comp_id z)
 
 /-- Cancelling the pseudofunctoriality identification of a pair of legs into a projective spectrum
 against itself, with an arbitrary morphism following. -/
 public theorem pullbackComp_hom_inv_app_comp (n : ℤ) {W V : Scheme.{u}} (q : W ⟶ V)
     (b : V ⟶ AlgebraicGeometry.Proj 𝒜) {P : W.Modules}
-    (z : (Scheme.Modules.pullback b ⋙ Scheme.Modules.pullback q).obj (twistingSheaf 𝒜 n) ⟶ P) :
-    (Scheme.Modules.pullbackComp q b).hom.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp q b).inv.app (twistingSheaf 𝒜 n) ≫ z = z :=
+    (z : (Scheme.Modules.pullback b ⋙ Scheme.Modules.pullback q).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶ P) :
+    (Scheme.Modules.pullbackComp q b).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp q b).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫ z = z :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (fun y => y ≫ z)
-        (Iso.hom_inv_id_app (Scheme.Modules.pullbackComp q b) (twistingSheaf 𝒜 n))).trans
+        (Iso.hom_inv_id_app (Scheme.Modules.pullbackComp q b) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))).trans
       (Category.id_comp z))
 
 /-- **Tag 01MY's comparison map at a leg precomposed with a further morphism, with both composed
@@ -340,25 +340,25 @@ This is stated at the level of variables: at a concrete pair of affine opens of 
 does not reach the component of an identity natural transformation at the absolute twist. -/
 public theorem twistMapAt_comp_leg_refl (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W' W : Scheme.{u}} (w : W' ⟶ W)
     (q : W ⟶ (mapDomain 𝒜 ℬ φ).toScheme) :
-    (Scheme.Modules.pullbackComp w (q ≫ mapHom 𝒜 ℬ φ)).hom.app (twistingSheaf 𝒜 n) ≫
+    (Scheme.Modules.pullbackComp w (q ≫ mapHom 𝒜 ℬ φ)).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         twistMapAt 𝒜 ℬ φ n (w ≫ q) (Category.assoc _ _ _) (Category.assoc _ _ _) =
       (Scheme.Modules.pullback w).map (twistMapAt 𝒜 ℬ φ n q rfl rfl) ≫
         (Scheme.Modules.pullbackComp w (q ≫ (mapDomain 𝒜 ℬ φ).ι)).hom.app
-          (twistingSheaf ℬ n) := by
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) := by
   rw [twistMapAt_comp_leg 𝒜 ℬ φ n w q rfl rfl (Category.assoc _ _ _) rfl
       (Category.assoc _ _ _) rfl,
-    congr_refl_inv_app_comp (f := w ≫ q ≫ mapHom 𝒜 ℬ φ) (twistingSheaf 𝒜 n),
-    congr_refl_hom_app_eq (f := w ≫ q ≫ (mapDomain 𝒜 ℬ φ).ι) (twistingSheaf ℬ n),
+    congr_refl_inv_app_comp (f := w ≫ q ≫ mapHom 𝒜 ℬ φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n),
+    congr_refl_hom_app_eq (f := w ≫ q ≫ (mapDomain 𝒜 ℬ φ).ι) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n),
     Category.comp_id, pullbackComp_hom_inv_app_comp 𝒜 n w (q ≫ mapHom 𝒜 ℬ φ)]
 
 /-- The pseudofunctoriality identification of a pair of legs into a projective spectrum cancels
 against itself. -/
 public theorem pullbackComp_inv_hom_id_app (n : ℤ) {W V : Scheme.{u}} (q : W ⟶ V)
     (b : V ⟶ AlgebraicGeometry.Proj 𝒜) :
-    (Scheme.Modules.pullbackComp q b).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp q b).hom.app (twistingSheaf 𝒜 n) =
-      𝟙 ((Scheme.Modules.pullback (q ≫ b)).obj (twistingSheaf 𝒜 n)) :=
-  Iso.inv_hom_id_app (Scheme.Modules.pullbackComp q b) (twistingSheaf 𝒜 n)
+    (Scheme.Modules.pullbackComp q b).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp q b).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) =
+      𝟙 ((Scheme.Modules.pullback (q ≫ b)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) :=
+  Iso.inv_hom_id_app (Scheme.Modules.pullbackComp q b) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
 
 end Legs
 
@@ -421,7 +421,7 @@ public theorem chartSourceIso_hom_eq (n : ℤ) (U : S.affineOpens)
             (chartTwistIso A n U).hom) ≫
         (Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
             (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))).inv.app
-          (twistingSheaf (A.grading U.val) n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n) :=
   (chartSourceIso_hom_eq0 ψ n U).trans
     (pullback_three_leg_of_comp_proj (A.grading U.val) n (chartDomainIso ψ U).inv
       (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
@@ -483,7 +483,7 @@ public theorem chartTargetIso_hom_eq (n : ℤ) (U : S.affineOpens)
             (chartTwistIso B n U).hom) ≫
         (Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
             (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι).inv.app
-          (twistingSheaf (B.grading U.val) n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n) :=
   (chartTargetIso_hom_eq0 ψ n U).trans
     (pullback_three_leg_of_comp_proj (B.grading U.val) n (chartDomainIso ψ U).inv
       (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
@@ -542,10 +542,10 @@ public theorem relativeTwistChart_comp_target (n : ℤ) (U : S.affineOpens)
   have hcancel := inv_comp_eq_of_hom_eq (chartTargetIso ψ n U) _
     ((Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
         (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι).inv.app
-      (twistingSheaf (B.grading U.val) n))
+      (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n))
     ((Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
         (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι).hom.app
-      (twistingSheaf (B.grading U.val) n))
+      (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n))
     (chartTargetIso_hom_eq ψ n U hc')
     (pullbackComp_inv_hom_id_app (B.grading U.val) n (chartDomainIso ψ U).inv
       (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι)

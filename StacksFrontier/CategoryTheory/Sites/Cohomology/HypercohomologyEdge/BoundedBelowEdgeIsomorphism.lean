@@ -200,8 +200,8 @@ variable {B : Type*} [Category* B] [Abelian B]
 
 /-- An injective object is right acyclic for any left exact additive functor: its higher
 classical right derived functors vanish, and those compute `Functor.rightDerivedPlus`. -/
-public lemma rightAcyclic_of_injective (X : A) [Injective X] : F.rightAcyclic X :=
-  ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus X).2 ‹_›).2 fun i hi => by
+public lemma rightAcyclic_of_injective (X : A) [Injective X] : (CategoryTheory.Functor.rightAcyclic F X) :=
+  (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F X)).2 ‹_›).2 fun i hi => by
     obtain ⟨m, rfl⟩ : ∃ m : ℕ, i = ((m + 1 : ℕ) : ℤ) := ⟨(i - 1).toNat, by omega⟩
     exact IsZero.of_iso (F.isZero_rightDerived_obj_injective_succ m X)
       ((Stacks.DerivedIndexing.rightDerivedIso F (m + 1)).app X).symm
@@ -210,30 +210,30 @@ public lemma rightAcyclic_of_injective (X : A) [Injective X] : F.rightAcyclic X 
 acyclic, the cycles `Z^q` are right acyclic, and the `F`-image of each of the two short exact
 sequences around the boundaries is again short exact. -/
 public lemma rightAcyclic_cycles_and_shortExact_map (q : ℤ)
-    (hinj : ∀ j, Injective (I.X j)) (hH : F.rightAcyclic (I.homology q))
-    (hprev : F.rightAcyclic (I.cycles (q - 1))) :
-    F.rightAcyclic (I.cycles q) ∧ ((cyclesSC I q).map F).ShortExact ∧
+    (hinj : ∀ j, Injective (I.X j)) (hH : (CategoryTheory.Functor.rightAcyclic F (I.homology q)))
+    (hprev : (CategoryTheory.Functor.rightAcyclic F (I.cycles (q - 1)))) :
+    (CategoryTheory.Functor.rightAcyclic F (I.cycles q)) ∧ ((cyclesSC I q).map F).ShortExact ∧
       ((homologySC I q).map F).ShortExact := by
   have := hinj (q - 1)
   obtain ⟨hB, hSE1⟩ :=
-    (F.rightAcyclic_and_shortExact_map_of_shortExact (cyclesSC I q)
-      (shortExact_cyclesSC I q)).2.1 hprev (rightAcyclic_of_injective F (I.X (q - 1)))
+    ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F (cyclesSC I q)
+      (shortExact_cyclesSC I q))).2.1 hprev (rightAcyclic_of_injective F (I.X (q - 1)))
   obtain ⟨hZ, hSE2⟩ :=
-    (F.rightAcyclic_and_shortExact_map_of_shortExact (homologySC I q)
-      (shortExact_homologySC I q)).1 hB hH
+    ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F (homologySC I q)
+      (shortExact_homologySC I q))).1 hB hH
   exact ⟨hZ, hSE1, hSE2⟩
 
 /-- The cycles of a cochain complex of injectives concentrated in degrees `≥ n` whose
 cohomology objects are right acyclic are themselves right acyclic, in every degree. -/
 public lemma rightAcyclic_cycles (n : ℤ) [I.IsStrictlyGE n]
-    (hinj : ∀ j, Injective (I.X j)) (hH : ∀ j, F.rightAcyclic (I.homology j)) (j : ℤ) :
-    F.rightAcyclic (I.cycles j) := by
-  have hbase : F.rightAcyclic (I.cycles n) := by
+    (hinj : ∀ j, Injective (I.X j)) (hH : ∀ j, (CategoryTheory.Functor.rightAcyclic F (I.homology j))) (j : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F (I.cycles j)) := by
+  have hbase : (CategoryTheory.Functor.rightAcyclic F (I.cycles n)) := by
     have hd : I.d (n - 1) n = 0 :=
       (I.isZero_of_isStrictlyGE n (n - 1) (by omega)).eq_of_src _ _
     have := I.isIso_homologyπ (n - 1) n (by simp) hd
-    exact F.rightAcyclic.prop_of_iso (asIso (I.homologyπ n)).symm (hH n)
-  have hstep : ∀ k : ℕ, F.rightAcyclic (I.cycles (n + (k : ℤ))) := by
+    exact (CategoryTheory.Functor.rightAcyclic F).prop_of_iso (asIso (I.homologyπ n)).symm (hH n)
+  have hstep : ∀ k : ℕ, (CategoryTheory.Functor.rightAcyclic F (I.cycles (n + (k : ℤ)))) := by
     intro k
     induction k with
     | zero => simpa using hbase
@@ -244,7 +244,7 @@ public lemma rightAcyclic_cycles (n : ℤ) [I.IsStrictlyGE n]
   rcases lt_or_ge j n with hj | hj
   · have hzX : IsZero (I.X j) := I.isZero_of_isStrictlyGE n j hj
     have := hinj j
-    exact F.rightAcyclic.prop_of_iso (hzX.iso (IsZero.of_mono (I.iCycles j) hzX))
+    exact (CategoryTheory.Functor.rightAcyclic F).prop_of_iso (hzX.iso (IsZero.of_mono (I.iCycles j) hzX))
       (rightAcyclic_of_injective F (I.X j))
   · obtain ⟨k, rfl⟩ : ∃ k : ℕ, j = n + (k : ℤ) := ⟨(j - n).toNat, by omega⟩
     exact hstep k
@@ -265,7 +265,7 @@ public lemma toCycles_comp_cyclesComparison (q : ℤ) :
 `I` of injective objects concentrated in degrees `≥ n` whose cohomology objects are right
 acyclic for `F`. -/
 public theorem isIso_homologyComparison_of_isStrictlyGE (n : ℤ) [I.IsStrictlyGE n]
-    (hinj : ∀ j, Injective (I.X j)) (hH : ∀ j, F.rightAcyclic (I.homology j)) (q : ℤ) :
+    (hinj : ∀ j, Injective (I.X j)) (hH : ∀ j, (CategoryTheory.Functor.rightAcyclic F (I.homology j))) (q : ℤ) :
     IsIso (homologyComparison F I q) := by
   obtain ⟨-, hSE1, hSE2⟩ := rightAcyclic_cycles_and_shortExact_map F I q hinj (hH q)
     (rightAcyclic_cycles F I n hinj hH (q - 1))
@@ -306,7 +306,7 @@ public theorem isIso_derivedHomologyComparison_app_of_isGE
     (hA : ∀ K : CochainComplex A ℤ, ∃ (J : CochainComplex A ℤ) (f : K ⟶ J),
       J.IsKInjective ∧ QuasiIso f)
     (q : ℤ) (E : DerivedCategory A) (n : ℤ) [E.IsGE n]
-    (hH : ∀ j, F.rightAcyclic ((DerivedCategory.homologyFunctor A j).obj E)) :
+    (hH : ∀ j, (CategoryTheory.Functor.rightAcyclic F ((DerivedCategory.homologyFunctor A j).obj E))) :
     IsIso ((derivedHomologyComparison F R α hA q).app E) := by
   obtain ⟨K, _, ⟨e⟩⟩ := E.exists_iso_Q_obj_of_isGE n
   obtain ⟨L, i, hqi, hLinj, hLGE⟩ :=
@@ -318,8 +318,8 @@ public theorem isIso_derivedHomologyComparison_app_of_isGE
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   have eE : E ≅ DerivedCategory.Q.obj L := e ≪≫ asIso (DerivedCategory.Q.map i)
-  have hH' : ∀ j, F.rightAcyclic (L.homology j) := fun j =>
-    F.rightAcyclic.prop_of_iso ((DerivedCategory.homologyFunctor A j).mapIso eE ≪≫
+  have hH' : ∀ j, (CategoryTheory.Functor.rightAcyclic F (L.homology j)) := fun j =>
+    (CategoryTheory.Functor.rightAcyclic F).prop_of_iso ((DerivedCategory.homologyFunctor A j).mapIso eE ≪≫
       (DerivedCategory.homologyFunctorFactors A j).app L) (hH j)
   have := isIso_homologyComparison_of_isStrictlyGE F L n hLinj hH' q
   have eE' : E ≅ DerivedCategory.Qh.obj

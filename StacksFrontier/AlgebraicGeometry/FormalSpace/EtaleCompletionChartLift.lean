@@ -37,15 +37,17 @@ the tower of quotient stages of `C^∧` at the powers `Iᵐ⁺ⁿ⁺¹`, which i
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Tower
 
@@ -77,30 +79,30 @@ theorem exists_lift_formalSpectrum_of_formallyEtale_of_tower {X Y : FppfSheaf B 
     fun n => homOfLE (hmono n)
   have hι : ∀ n, (formalSpectrumDiagram D).map (g n) ≫ ι (n + 1) = ι n := fun n =>
     colimit.w (formalSpectrumDiagram D) (g n)
-  let y : ∀ n, Y.obj.obj (op (T n)) := fun n => Sheaf.sectionEquiv Jt (ι n ≫ q)
+  let y : ∀ n, Y.obj.obj (op (T n)) := fun n => CategoryTheory.Sheaf.sectionEquiv Jt (ι n ≫ q)
   have hy : ∀ n, Y.obj.map (i n).op (y (n + 1)) = y n := fun n =>
-    (Sheaf.sectionEquiv_map_comp Jt (i n) (ι (n + 1) ≫ q)).symm.trans
-      (congrArg (Sheaf.sectionEquiv Jt)
+    (CategoryTheory.Sheaf.sectionEquiv_map_comp Jt (i n) (ι (n + 1) ≫ q)).symm.trans
+      (congrArg (CategoryTheory.Sheaf.sectionEquiv Jt)
         ((Category.assoc _ _ _).symm.trans (congrArg (fun c => c ≫ q) (hι n))))
   obtain ⟨z, hz0, hz, hzy⟩ := Space.exists_compatible_lifts_of_formallyEtale f.hom hf T i
     (fun n => isAffine_stageObj D (K n))
     (fun n => isSquareZeroClosedImmersion_transition D (hmono n) (hsq n)) y hy
-    (Sheaf.sectionEquiv Jt z₀)
-    ((Sheaf.sectionEquiv_comp Jt z₀ f).symm.trans (congrArg (Sheaf.sectionEquiv Jt) hz₀))
+    (CategoryTheory.Sheaf.sectionEquiv Jt z₀)
+    ((CategoryTheory.Sheaf.sectionEquiv_comp Jt z₀ f).symm.trans (congrArg (CategoryTheory.Sheaf.sectionEquiv Jt) hz₀))
   let zm : ∀ n, (formalSpectrumDiagram D).obj (OrderDual.toDual (K n)) ⟶ X :=
-    fun n => (Sheaf.sectionEquiv Jt).symm (z n)
-  have hzms : ∀ n, Sheaf.sectionEquiv Jt (zm n) = z n := fun n => Equiv.apply_symm_apply _ _
+    fun n => (CategoryTheory.Sheaf.sectionEquiv Jt).symm (z n)
+  have hzms : ∀ n, CategoryTheory.Sheaf.sectionEquiv Jt (zm n) = z n := fun n => Equiv.apply_symm_apply _ _
   have hzm : ∀ n, (formalSpectrumDiagram D).map (g n) ≫ zm (n + 1) = zm n := fun n =>
-    (Sheaf.sectionEquiv Jt).injective <|
-      (Sheaf.sectionEquiv_map_comp Jt (i n) (zm (n + 1))).trans
+    (CategoryTheory.Sheaf.sectionEquiv Jt).injective <|
+      (CategoryTheory.Sheaf.sectionEquiv_map_comp Jt (i n) (zm (n + 1))).trans
         ((congrArg _ (hzms (n + 1))).trans ((hz n).trans (hzms n).symm))
   have hzmf : ∀ n, zm n ≫ f = ι n ≫ q := fun n =>
-    (Sheaf.sectionEquiv Jt).injective <|
-      (Sheaf.sectionEquiv_comp Jt (zm n) f).trans ((congrArg _ (hzms n)).trans (hzy n))
+    (CategoryTheory.Sheaf.sectionEquiv Jt).injective <|
+      (CategoryTheory.Sheaf.sectionEquiv_comp Jt (zm n) f).trans ((congrArg _ (hzms n)).trans (hzy n))
   obtain ⟨x, hx⟩ := exists_formalSpectrum_hom_of_cofinal D K hmono hcofinal zm hzm
   refine ⟨x, formalSpectrum_hom_ext_of_cofinal D K hcofinal fun n => ?_, ?_⟩
   · exact (Category.assoc _ _ _).symm.trans ((congrArg (fun c => c ≫ f) (hx n)).trans (hzmf n))
-  · exact (hx 0).trans ((Sheaf.sectionEquiv Jt).injective ((hzms 0).trans hz0))
+  · exact (hx 0).trans ((CategoryTheory.Sheaf.sectionEquiv Jt).injective ((hzms 0).trans hz0))
 
 end Tower
 
@@ -164,29 +166,29 @@ theorem exists_completion_lift_of_etale_chart
     {E : FppfSheaf B S hS} (φ : E ⟶ formalSpectrum D) (hφ : Space.FormallyEtale φ.hom)
     (m : ℕ) (V : BigFppfOver B S hS)
     (p : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage (adicStage hIadic m)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hp : Etale ((BigFppfOver.toScheme B S hS).map p))
-    (e : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ E)
-    (he : e ≫ φ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
+    (e : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ E)
+    (he : e ≫ φ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
       formalSpectrumInclusion D (OrderDual.toDual (adicStage hIadic m))) :
     ∃ (C : Type u) (_ : CommRing C) (f : A →+* C) (_ : f.Etale)
       (Q : QuotientSystem B S hS (TopologicalRing.CompletionOver f))
       (g : ContinuousHom D Q) (_ : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
       (w : formalSpectrum Q ⟶ E)
-      (σ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum Q),
+      (σ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum Q),
       w ≫ φ = formalSpectrumMap hA g ∧ σ ≫ w = e := by
   classical
   let Jt := BigFppfOver.topology B S hS
   let G := BigFppfOver.toScheme B S hS
   let J := adicStage hIadic m
   let X := G.obj V
-  let p₀ : X ⟶ Spec (.of (A ⧸ J.val)) := G.map p
+  let p₀ : X ⟶ AlgebraicGeometry.Spec (.of (A ⧸ J.val)) := G.map p
   -- the étale coordinate ring of the chart
   let h : A ⧸ J.val →+* Γ(X, ⊤) :=
-    p₀.appTop.hom.comp (Scheme.ΓSpecIso (.of (A ⧸ J.val))).inv.hom
+    p₀.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ J.val))).inv.hom
   have hh : h.Etale := RingHom.Etale.stableUnderComposition _ _
     (RingHom.Etale.of_bijective (ConcreteCategory.bijective_of_isIso
-      (Scheme.ΓSpecIso (.of (A ⧸ J.val))).inv)) (HasRingHomProperty.appTop @Etale p₀ hp)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ J.val))).inv)) (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale p₀ hp)
   -- Stacks 04D1: an étale `A`-algebra lifting it
   let : Algebra (A ⧸ J.val) Γ(X, ⊤) := h.toAlgebra
   let : Algebra A Γ(X, ⊤) := (h.comp (Ideal.Quotient.mk J.val)).toAlgebra
@@ -240,7 +242,7 @@ theorem exists_completion_lift_of_etale_chart
   let st : T₀ ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J) :=
     (BigAffineFppf.inclusion B S hS).map (g.stageMap J (K 0) hle)
   let θs : X ≅ G.obj T₀ :=
-    X.isoSpec.trans (Scheme.Spec.mapIso e₀.toCommRingCatIso.op)
+    X.isoSpec.trans (AlgebraicGeometry.Scheme.Spec.mapIso e₀.toCommRingCatIso.op)
   have htri : θs.hom ≫ G.map st = G.map p := Scheme.toSpecΓ_comp_Spec_map p₀ e₀.toRingHom _ he₀
   have htri' : θs.inv ≫ G.map p = G.map st := by
     rw [← htri, Iso.inv_hom_id_assoc]
@@ -257,26 +259,27 @@ theorem exists_completion_lift_of_etale_chart
           CategoryTheory.Functor.map_id]) }
   have hθinv : θ.inv ≫ p = st := BigFppfOver.homOfTriangle_comp B S hS st p θs.inv htri'
   -- the section transported to the stage, and its lift
-  let z₀ : (Sheaf.sheafifiedYoneda Jt).obj T₀ ⟶ E := (Sheaf.sheafifiedYoneda Jt).map θ.inv ≫ e
+  let z₀ : (CategoryTheory.Sheaf.sheafifiedYoneda Jt).obj T₀ ⟶ E := (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map θ.inv ≫ e
   have hz₀ : z₀ ≫ φ = formalSpectrumInclusion Q (OrderDual.toDual (K 0)) ≫
       formalSpectrumMap hA g := by
     rw [formalSpectrumMap_spec hA g J (K 0) hle]
-    change ((Sheaf.sheafifiedYoneda Jt).map θ.inv ≫ e) ≫ φ = _
+    change ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).map θ.inv ≫ e) ≫ φ = _
     rw [Category.assoc, he]
     refine (Category.assoc _ _ _).symm.trans ?_
     exact congrArg (fun c => c ≫ formalSpectrumInclusion D (OrderDual.toDual J))
-      (((Sheaf.sheafifiedYoneda Jt).map_comp θ.inv p).symm.trans
-        (congrArg (Sheaf.sheafifiedYoneda Jt).map hθinv))
+      (((CategoryTheory.Sheaf.sheafifiedYoneda Jt).map_comp θ.inv p).symm.trans
+        (congrArg (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map hθinv))
   obtain ⟨w, hw, hw₀⟩ := exists_lift_formalSpectrum_of_formallyEtale_of_tower Q K hmono hsq
     hcofinal φ hφ (formalSpectrumMap hA g) z₀ hz₀
   refine ⟨C, inferInstance, f, hf, Q, g, hg, w,
-    (Sheaf.sheafifiedYoneda Jt).map θ.hom ≫ formalSpectrumInclusion Q (OrderDual.toDual (K 0)),
+    (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map θ.hom ≫ formalSpectrumInclusion Q (OrderDual.toDual (K 0)),
     hw, ?_⟩
   refine (Category.assoc _ _ _).trans ((congrArg (fun c => _ ≫ c) hw₀).trans ?_)
-  exact ((Sheaf.sheafifiedYoneda Jt).mapIso θ).hom_inv_id_assoc e
+  exact ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).mapIso θ).hom_inv_id_assoc e
 
 end Chart
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

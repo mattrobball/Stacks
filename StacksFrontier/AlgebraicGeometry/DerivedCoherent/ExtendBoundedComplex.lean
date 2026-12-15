@@ -186,9 +186,9 @@ theorem isQuasicoherent_pushforward_obj {X : Scheme.{u}} [IsLocallyNoetherian X]
 `M` is the restriction of a coherent subobject of `j_*M`, where `j : U ⟶ X` is the inclusion of
 an open subscheme of a Noetherian scheme; the identification of the restriction with `M` is
 induced by the inclusion itself. -/
-theorem exists_isCoherent_subobject {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens)
-    (M : U.toScheme.Modules) (hM : M.IsCoherent) :
-    ∃ (A : X.Modules) (α : A ⟶ (Scheme.Modules.pushforward U.ι).obj M), Mono α ∧ A.IsCoherent ∧
+theorem exists_isCoherent_subobject {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (U : X.Opens)
+    (M : U.toScheme.Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
+    ∃ (A : X.Modules) (α : A ⟶ (Scheme.Modules.pushforward U.ι).obj M), Mono α ∧ (Root.SheafOfModules.IsCoherent A) ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map α ≫ counitHom U M) := by
   have := hM
   have hMqc : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
@@ -222,10 +222,10 @@ theorem exists_isCoherent_subobject {X : Scheme.{u}} [IsNoetherian X] (U : X.Ope
 to the whole scheme.** Given a complex `ℱ` of coherent `𝒪_U`-modules which is strictly supported
 in degrees `[a, b]`, there is a complex `𝒢` of coherent `𝒪_X`-modules, strictly supported in the
 same degrees, whose restriction to `U` is isomorphic to `ℱ`. -/
-theorem exists_bounded_isCoherent_complex_restrict_iso {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_bounded_isCoherent_complex_restrict_iso {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (U : X.Opens) (a b : ℤ) (ℱ : CochainComplex U.toScheme.Modules ℤ)
-    (hcoh : ∀ i, (ℱ.X i).IsCoherent) (hGE : ℱ.IsStrictlyGE a) (hLE : ℱ.IsStrictlyLE b) :
-    ∃ 𝒢 : CochainComplex X.Modules ℤ, (∀ i, (𝒢.X i).IsCoherent) ∧ 𝒢.IsStrictlyGE a ∧
+    (hcoh : ∀ i, (Root.SheafOfModules.IsCoherent (ℱ.X i))) (hGE : ℱ.IsStrictlyGE a) (hLE : ℱ.IsStrictlyLE b) :
+    ∃ 𝒢 : CochainComplex X.Modules ℤ, (∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) ∧ 𝒢.IsStrictlyGE a ∧
       𝒢.IsStrictlyLE b ∧
       Nonempty (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj 𝒢 ≅ ℱ) := by
@@ -251,7 +251,7 @@ theorem exists_bounded_isCoherent_complex_restrict_iso {X : Scheme.{u}} [IsNoeth
     rw [← Functor.map_comp, ℱ.d_comp_d, Functor.map_zero]
   obtain ⟨A, α, hmonoα, hAcoh, hAiso⟩ :
       ∃ (A : ℤ → X.Modules) (α : ∀ i, A i ⟶ Pobj i),
-        (∀ i, Mono (α i)) ∧ (∀ i, (A i).IsCoherent) ∧
+        (∀ i, Mono (α i)) ∧ (∀ i, (Root.SheafOfModules.IsCoherent (A i))) ∧
           ∀ i, IsIso ((Scheme.Modules.restrictFunctor U.ι).map (α i) ≫
             counitHom U (ℱ.X i)) := by
     choose A α h₁ h₂ h₃ using fun i : ℤ => exists_isCoherent_subobject U (ℱ.X i) (hcoh i)
@@ -263,7 +263,7 @@ theorem exists_bounded_isCoherent_complex_restrict_iso {X : Scheme.{u}} [IsNoeth
   · -- every term is the image of a coherent module in a quasi-coherent one, hence coherent
     intro i
     have : (Pobj i).IsQuasicoherent := hPqc i
-    have : (A i ⊞ A (i - 1)).IsCoherent :=
+    have : Root.SheafOfModules.IsCoherent (biprod (C := X.Modules) (A i) (A (i - 1))) :=
       AlgebraicGeometry.SheafOfModules.isCoherent_biprod _ _ (hAcoh i) (hAcoh (i - 1))
     rw [subComplex_X Pobj Pdif hshape hdd A α i]
     exact CoherenceCriteria.isCoherent_image_of_isCoherent_of_isQuasicoherent

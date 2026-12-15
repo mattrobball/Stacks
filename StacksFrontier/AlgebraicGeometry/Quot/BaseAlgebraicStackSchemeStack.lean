@@ -52,15 +52,17 @@ No tag is registered: nothing here is a statement of the source.
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (T : BigFppfOver B S hS)
 
 /-- **The 1-morphism of algebraic stacks `𝒮_T ⟶ (Sch/T)`** for a scheme `T` of the site: the
@@ -74,7 +76,7 @@ def baseAlgebraicStackToSchemeStack :
 /-- **The 1-morphism `𝒮_T ⟶ (Sch/T)` is an equivalence**: `AlgebraicGeometry.Space.baseToSlice`
 is one, and the comparison out of a small model is one. -/
 theorem isEquivalence_baseAlgebraicStackToSchemeStack :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (baseAlgebraicStackToSchemeStack.{u, w} B S hS T).hom) :=
   Stack.AlgebraicStacks.isEquivalence_fromSmallModel B S hS
     (isAlgebraicStack_baseCFG.{u, w} (schemeSpace T)) (Stack.schemeStack.{u, w} B S hS T)
@@ -107,3 +109,4 @@ theorem isSmooth_of_isSmooth_comp_baseAlgebraicStackToSchemeStack
 end AlgebraicGeometry.Space
 
 end
+end Stacks

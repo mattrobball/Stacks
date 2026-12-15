@@ -86,15 +86,15 @@ theorem topologicalKrullDimAt_fiber_of_field {T : Scheme.{u}} (q : T ⟶ Spec (.
 /-- **Over a field, relative dimension `d` is local dimension `d` everywhere.** -/
 theorem relativeDimension_iff_forall_topologicalKrullDimAt_of_field {T : Scheme.{u}}
     (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] (d : ℕ) :
-    RelativeDimension q d ↔ ∀ t : T, topologicalKrullDimAt T t = (d : WithBot ℕ∞) := by
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+    AlgebraicGeometry.RelativeDimension q d ↔ ∀ t : T, topologicalKrullDimAt T t = (d : WithBot ℕ∞) := by
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   exact forall_congr' fun t ↦ by rw [topologicalKrullDimAt_fiber_of_field q t]
 
 /-- A smooth morphism has relative dimension `d` exactly when its part of dimension `d` is
 everything. -/
 theorem relativeDimension_iff_forall_mem_dimPart {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX]
-    (d : ℕ) : RelativeDimension sX d ↔ ∀ x : X, x ∈ dimPart sX d := by
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+    (d : ℕ) : AlgebraicGeometry.RelativeDimension sX d ↔ ∀ x : X, x ∈ dimPart sX d := by
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   exact forall_congr' fun x ↦ (mem_dimPart_iff_topologicalKrullDimAt sX d x).symm
 
 /-! ### Closed subschemes of pure codimension -/
@@ -109,14 +109,14 @@ dimension formula of Tag 0A21 on `P` at the image of the generic point `η` of `
 `n = dim j(W) + dim 𝒪_{P, j η} = dim W + c`. -/
 theorem relativeDimension_of_ringKrullDim_stalk_eq {T P : Scheme.{u}} (q : T ⟶ Spec (.of k))
     (sP : P ⟶ Spec (.of k)) [LocallyOfFiniteType q] [LocallyOfFiniteType sP] (j : T ⟶ P)
-    [IsClosedImmersion j] (hj : j ≫ sP = q) {n c : ℕ} (hP : RelativeDimension sP n)
+    [IsClosedImmersion j] (hj : j ≫ sP = q) {n c : ℕ} (hP : AlgebraicGeometry.RelativeDimension sP n)
     (hc : ∀ η : T, closure ({η} : Set T) ∈ irreducibleComponents T →
       ringKrullDim (P.presheaf.stalk (j η)) = c) :
-    RelativeDimension q (n - c) := by
+    AlgebraicGeometry.RelativeDimension q (n - c) := by
   rw [relativeDimension_iff_forall_topologicalKrullDimAt_of_field]
   intro t
   obtain ⟨W, hW, -, hWdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q t
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q t
   have hη : closure ({hW.1.genericPoint} : Set T) = W :=
     (hW.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents W hW)).def
   set η := hW.1.genericPoint
@@ -125,7 +125,7 @@ theorem relativeDimension_of_ringKrullDim_stalk_eq {T P : Scheme.{u}} (q : T ⟶
         sP (j η) := by
     subst hj
     exact Stacks.Chow.relativeDimension_comp_closedImmersion _ j sP η
-  have h3 := topologicalKrullDimAt_eq_add_ringKrullDim_stalk k sP (j η)
+  have h3 := AlgebraicGeometry.topologicalKrullDimAt_eq_add_ringKrullDim_stalk k sP (j η)
   rw [Stacks.Chow.topologicalKrullDim_closure_singleton_eq k sP, hc η (hη ▸ hW),
     (relativeDimension_iff_forall_topologicalKrullDimAt_of_field sP n).1 hP, ← hδ] at h3
   have h4 : n = (Stacks.Chow.relativeDimension
@@ -141,13 +141,13 @@ dimension formula of Tag 0AFF, `dim_t T = dim_{g t} Y + dim_t T_{g t}`, gives fi
 `a - b` at every point. -/
 theorem relativeDimension_of_smooth_of_relativeDimension {T Y : Scheme.{u}}
     (q : T ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [LocallyOfFiniteType q]
-    [LocallyOfFiniteType sY] (g : T ⟶ Y) [Smooth g] {a b : ℕ} (hT : RelativeDimension q a)
-    (hY : RelativeDimension sY b) : RelativeDimension g (a - b) := by
+    [LocallyOfFiniteType sY] (g : T ⟶ Y) [Smooth g] {a b : ℕ} (hT : AlgebraicGeometry.RelativeDimension q a)
+    (hY : AlgebraicGeometry.RelativeDimension sY b) : AlgebraicGeometry.RelativeDimension g (a - b) := by
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian q
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   intro t
-  have h := topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth g t
+  have h := AlgebraicGeometry.topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth g t
   rw [(relativeDimension_iff_forall_topologicalKrullDimAt_of_field q a).1 hT t,
     (relativeDimension_iff_forall_topologicalKrullDimAt_of_field sY b).1 hY (g t)] at h
   obtain ⟨m, hm⟩ : ∃ m : ℕ, topologicalKrullDimAt (g.fiber (g t)) (g.asFiber t) = m := by
@@ -191,7 +191,7 @@ divisor, Tag 02OS (2)), so its complement, the inverse image of `X \ Z`, is dens
 theorem dense_preimage_compl_support :
     Dense ((Stacks.Blowup.blowUpToBase i.hom.left.ker).base ⁻¹'
       ((i.hom.left.ker.support : Set X.obj.left)ᶜ)) := by
-  have hnd := isNowhereDense_supportSet_of_isEffectiveCartierDivisor _
+  have hnd := AlgebraicGeometry.isNowhereDense_supportSet_of_isEffectiveCartierDivisor _
     (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal_reesData i.hom.left.ker)
   have hsupp : (Stacks.Blowup.exceptionalIdeal i.hom.left.ker).supportSet =
       (Stacks.Blowup.blowUpToBase i.hom.left.ker).base ⁻¹'
@@ -209,8 +209,8 @@ constant dimension is open, so it meets the dense open `b⁻¹(X \ Z)`, over whi
 isomorphism onto an open subscheme of `X` (Tag 02OS (1)); open immersions preserve the parts of
 constant dimension. No hypothesis on `Z` is needed: over a component of `X` contained in `Z` the
 blowup is empty. -/
-theorem relativeDimension_blowupObj {n : ℕ} (hX : RelativeDimension X.obj.hom n) :
-    RelativeDimension (blowupObj i).obj.hom n := by
+theorem relativeDimension_blowupObj {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) :
+    AlgebraicGeometry.RelativeDimension (blowupObj i).obj.hom n := by
   set b := (blowupHom i).hom.left
   rw [relativeDimension_iff_forall_mem_dimPart]
   intro x
@@ -304,7 +304,7 @@ theorem ringKrullDim_stalk_exceptionalHom (η : (exceptionalObj i).obj.left)
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor
       (i.hom.left.ker.comap (Stacks.Blowup.blowUpToBase i.hom.left.ker)) :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal_reesData i.hom.left.ker
-  have := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor _ hD (h η') ⟨⟨_, hW⟩, hgen⟩
+  have := AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor _ hD (h η') ⟨⟨_, hW⟩, hgen⟩
   have hpt : (i.hom.left.ker.comap (Stacks.Blowup.blowUpToBase i.hom.left.ker)).subschemeι (h η') =
       pullback.fst (Stacks.Blowup.blowUpToBase i.hom.left.ker) i.hom.left η' := by
     rw [← exceptionalToSubscheme_subschemeι i, Scheme.Hom.comp_apply]
@@ -315,8 +315,8 @@ theorem ringKrullDim_stalk_exceptionalHom (η : (exceptionalObj i).obj.left)
 by `relativeDimension_blowupObj` `X'` has dimension `n`, and every component of the effective
 Cartier divisor `E` has codimension one in it (Tags 02OS, 0BCN, 0A21). (For `n = 0`, `E` is
 empty.) -/
-theorem relativeDimension_exceptionalObj {n : ℕ} (hX : RelativeDimension X.obj.hom n) :
-    RelativeDimension (exceptionalObj i).obj.hom (n - 1) :=
+theorem relativeDimension_exceptionalObj {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) :
+    AlgebraicGeometry.RelativeDimension (exceptionalObj i).obj.hom (n - 1) :=
   relativeDimension_of_ringKrullDim_stalk_eq (exceptionalObj i).obj.hom (blowupObj i).obj.hom
     (exceptionalHom i).hom.left (Over.w (exceptionalHom i).hom) (relativeDimension_blowupObj i hX)
     fun η hη ↦ by rw [ringKrullDim_stalk_exceptionalHom i η hη]; rfl
@@ -324,7 +324,7 @@ theorem relativeDimension_exceptionalObj {n : ℕ} (hX : RelativeDimension X.obj
 /-- **`E` is nonempty and equidimensional of dimension `n - 1`** when `X` is nonempty and
 equidimensional of dimension `n` and `Z` is nonempty and nowhere dense in `X`: the blowup is then
 surjective, so `E = b⁻¹(Z)` is nonempty. -/
-theorem isNonemptyEquidimensional_exceptionalObj {n : ℕ} (hX : RelativeDimension X.obj.hom n)
+theorem isNonemptyEquidimensional_exceptionalObj {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
     (hZ : IsNowhereDense (Set.range i.hom.left.base)) [Nonempty Z.obj.left] :
     IsNonemptyEquidimensional (exceptionalObj i) (n - 1) where
   nonempty := by
@@ -346,9 +346,9 @@ theorem isNonemptyEquidimensional_exceptionalObj {n : ℕ} (hX : RelativeDimensi
 /-- **`π : E ⟶ Z` has relative dimension `n - 1 - e`** when `X` and `Z` are equidimensional of
 dimensions `n` and `e`: `π` is smooth, and the dimension formula of Tag 0AFF reads off its fibre
 dimension. -/
-theorem relativeDimension_exceptionalProj {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) :
-    RelativeDimension (exceptionalProj i).hom.left (n - 1 - e) :=
+theorem relativeDimension_exceptionalProj {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) :
+    AlgebraicGeometry.RelativeDimension (exceptionalProj i).hom.left (n - 1 - e) :=
   relativeDimension_of_smooth_of_relativeDimension (exceptionalObj i).obj.hom Z.obj.hom
     (exceptionalProj i).hom.left (relativeDimension_exceptionalObj i hX) hZ
 
@@ -357,10 +357,10 @@ is equidimensional of dimension `n - r`** when `X` is equidimensional of dimensi
 The codimension of the component `W = closure {z}` of `Z` in `X` is the coheight of the image of
 its generic point `z`, i.e. the dimension of the local ring of `X` there (Tag 02IZ); this is the
 hypothesis of Lemma 0FIH. -/
-theorem relativeDimension_of_codimension {n r : ℕ} (hX : RelativeDimension X.obj.hom n)
+theorem relativeDimension_of_codimension {n r : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r) :
-    RelativeDimension Z.obj.hom (n - r) :=
+    AlgebraicGeometry.RelativeDimension Z.obj.hom (n - r) :=
   relativeDimension_of_ringKrullDim_stalk_eq Z.obj.hom X.obj.hom i.hom.left (Over.w i.hom) hX
     fun z hz ↦ by rw [ringKrullDim_stalk_eq_coheight, hr z hz]; rfl
 

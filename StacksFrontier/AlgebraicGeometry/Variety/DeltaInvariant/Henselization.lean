@@ -36,8 +36,9 @@ one-dimensional and Nagata.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w U
 
@@ -476,3 +477,4 @@ public lemma strictHenselization_ringKrullDim
   exact ringKrullDim_le_of_ind_etale A' Ash' hind
 
 end IsLocalRing
+end Stacks

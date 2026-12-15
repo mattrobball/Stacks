@@ -84,15 +84,17 @@ the inverse image being `CategoryTheory.Subfunctor.preimage` of **Stacks 083Q**.
 * [Stacks Project, Tag 06R2](https://stacks.math.columbia.edu/tag/06R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -549,7 +551,7 @@ theorem largestOpenSubspace_baseChange (τ : Topology) (hτ : τ ≠ .fpqc)
   have hpullCat : IsPullback r (openInclusion B S hS V) (openInclusion B S hS L.val) g :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage g.hom L.val.val)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage g.hom L.val.val)
   have hr : τ.IsMember B S hS r.hom :=
     isMember_of_isPullback B S hS τ (openInclusion B S hS V) r g
       (openInclusion B S hS L.val) hpullCat.flip hg
@@ -587,3 +589,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

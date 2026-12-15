@@ -24,17 +24,19 @@ Tag 0BVB.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct ChangeOfRings
 open Stacks.Discriminant Stacks.TateMap
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
-  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [IsLocallyNoetherian X]
-  [IsLocallyNoetherian X']
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
+  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [AlgebraicGeometry.IsLocallyNoetherian X]
+  [AlgebraicGeometry.IsLocallyNoetherian X']
 
 /-- The relative dualizing module `ω_{Y/X}` of a quasi-finite syntomic morphism `f : Y → X` with
 `X` locally Noetherian is quasi-coherent. -/
@@ -63,15 +65,15 @@ def omegaChartPullbackEquiv :
     letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
     letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-    haveI : Flat f := AlgebraicGeometry.flat hf.2
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+    haveI : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
     haveI : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
       RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
     ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val) →
       FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val) →
       FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val) →
-      Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val) ≃ₗ[Γ(Y', V'.val)]
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val) ≃ₗ[Γ(Y', V'.val)]
         Γ(omega f' hf', V'.val) := fun D F G ↦
   letI := isLocallyNoetherian_source f hf
   letI := isLocallyNoetherian_source f' hf'
@@ -81,9 +83,9 @@ def omegaChartPullbackEquiv :
   letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
   letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
   letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-  haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-  haveI : Flat f := AlgebraicGeometry.flat hf.2
+  haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+  haveI : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   haveI : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
   (pullbackSectionsTensorEquiv sq.cover (omega f hf) V V' hV'V).symm
@@ -102,9 +104,9 @@ theorem omegaChartPullbackEquiv_pullbackSection :
     letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
     letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-    haveI : Flat f := AlgebraicGeometry.flat hf.2
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+    haveI : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
     haveI : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
       RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
@@ -124,9 +126,9 @@ theorem omegaChartPullbackEquiv_pullbackSection :
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
   let : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
   let : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-  have : Flat f := AlgebraicGeometry.flat hf.2
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   have : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
   change (omegaData f' hf').localEquiv U' V' hV'U' G (((omegaData f' hf').localEquiv U' V' hV'U'
@@ -144,3 +146,4 @@ theorem omegaChartPullbackEquiv_pullbackSection :
 end Chart
 
 end AlgebraicGeometry.TateMap
+end Stacks

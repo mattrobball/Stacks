@@ -71,6 +71,7 @@ the restatement is `TopologicalSpace.Opens.ext` applied to the set-level form.
 * [Stacks Project, Tag 0FZ0](https://stacks.math.columbia.edu/tag/0FZ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -78,8 +79,9 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The complement of an open subset of a scheme, as a closed subset. -/
 def complAsCloseds (U : X.Opens) : Closeds X :=
@@ -94,7 +96,7 @@ closed set `X \ U`, i.e. the ideal sheaf of the reduced induced closed subscheme
 on `X \ U`. -/
 @[ega "III 2.6.2.5"]
 noncomputable def complementIdeal (U : X.Opens) : X.IdealSheafData :=
-  vanishingIdeal (complAsCloseds U)
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (complAsCloseds U)
 
 /-- The vanishing locus of the ideal sheaf of the complement of `U` is exactly `X \ U`. -/
 @[simp]
@@ -139,11 +141,11 @@ theorem coe_support_externalProduct_pow_eq_compl (f : X ⟶ S) (g : Y ⟶ S)
     (((externalProduct f g I I') ^ n).support : Set ↥(pullback f g)) =
       ((pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V :
         (pullback f g).Opens) : Set ↥(pullback f g))ᶜ := by
-  rw [support_pow _ _ hn]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_pow _ _ hn]
   exact coe_support_externalProduct_eq_compl f g hI hI'
 
 /-- The open complement of a closed set whose underlying set is `Wᶜ` is `W`. -/
-private theorem compl_eq_of_coe_eq_compl {T : Scheme.{u}} {Z : Closeds T} {W : T.Opens}
+private theorem compl_eq_of_coe_eq_compl {T : AlgebraicGeometry.Scheme.{u}} {Z : Closeds T} {W : T.Opens}
     (h : (Z : Set T) = (W : Set T)ᶜ) : Z.compl = W :=
   Opens.ext <| by rw [show (Z.compl : Set T) = (Z : Set T)ᶜ from rfl, h, compl_compl]
 
@@ -170,3 +172,4 @@ theorem support_externalProduct_pow_compl (f : X ⟶ S) (g : Y ⟶ S)
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

@@ -26,14 +26,16 @@ built from the strict composition of étale restrictions.
   compatibility on derived categories.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -42,7 +44,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The composition laws of the two pullbacks of modules agree**: the comparison of the
 pullbacks of modules of the small étale ringed topoi with the pullbacks of Stacks 03LU carries the
@@ -154,3 +156,4 @@ theorem smallEtaleDerivedModulePullbackCompIso_hom_comp_isoEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

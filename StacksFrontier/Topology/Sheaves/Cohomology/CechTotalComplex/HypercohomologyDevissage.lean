@@ -455,7 +455,7 @@ theorem isZero_hypercohomology (K : CochainComplex.Plus (SheafOfModules.{u} (rin
   have : (DerivedCategory.Plus.Q.obj K).IsGE p := by
     rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
     exact (inferInstance : (DerivedCategory.Q.obj K.obj).IsGE p)
-  have := Functor.isGE_rightDerivedFunctorPlus_obj
+  have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj
     (SheafOfModules.evaluation.{u} (ringSheaf O) (op ⊤)) (DerivedCategory.Plus.Q.obj K) p
   exact DerivedCategory.Plus.isZero_homology_of_isGE _ p k hk
 

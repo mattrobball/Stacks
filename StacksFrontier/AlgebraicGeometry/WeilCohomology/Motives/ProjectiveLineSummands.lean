@@ -137,7 +137,7 @@ variable {C : Type u} [Category.{v} C]
 /-- The endomorphism attached to a retraction is idempotent: if `α ≫ β = 𝟙 P` then `β ≫ α` is an
 idempotent endomorphism of `Q`, the projector onto `P` viewed as a retract of `Q`. -/
 @[sga "4 VI 1.24.2" "partial"]
-theorem idem_of_comp_eq_id {P Q : C} (α : P ⟶ Q) (β : Q ⟶ P) (hαβ : α ≫ β = 𝟙 P) :
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.idem_of_comp_eq_id {P Q : C} (α : P ⟶ Q) (β : Q ⟶ P) (hαβ : α ≫ β = 𝟙 P) :
     (β ≫ α) ≫ (β ≫ α) = β ≫ α := by
   rw [Category.assoc, ← Category.assoc α, hαβ, Category.id_comp]
 
@@ -146,7 +146,7 @@ is isomorphic to that object. Given `α : P ⟶ M.X` and `β : M.X ⟶ P` with `
 `β ≫ α = M.p`, the two underlying morphisms are already morphisms of the Karoubi envelope — each
 is absorbed by the idempotents on either side — and they are mutually inverse there, the identity
 of `M` being `M.p`. -/
-def isoToKaroubi {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P) (hαβ : α ≫ β = 𝟙 P)
+def _root_.Stacks.CategoryTheory.Idempotents.Karoubi.isoToKaroubi {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P) (hαβ : α ≫ β = 𝟙 P)
     (hβα : β ≫ α = M.p) : M ≅ (toKaroubi C).obj P where
   hom := ⟨β, by
     change M.p ≫ β ≫ 𝟙 P = β
@@ -158,20 +158,20 @@ def isoToKaroubi {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P) (hα�
   inv_hom_id := by ext; exact hαβ
 
 @[simp]
-theorem isoToKaroubi_hom_f {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P)
-    (hαβ : α ≫ β = 𝟙 P) (hβα : β ≫ α = M.p) : (isoToKaroubi α β hαβ hβα).hom.f = β :=
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.isoToKaroubi_hom_f {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P)
+    (hαβ : α ≫ β = 𝟙 P) (hβα : β ≫ α = M.p) : (Stacks.CategoryTheory.Idempotents.Karoubi.isoToKaroubi α β hαβ hβα).hom.f = β :=
   rfl
 
 @[simp]
-theorem isoToKaroubi_inv_f {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P)
-    (hαβ : α ≫ β = 𝟙 P) (hβα : β ≫ α = M.p) : (isoToKaroubi α β hαβ hβα).inv.f = α :=
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.isoToKaroubi_inv_f {P : C} {M : Karoubi C} (α : P ⟶ M.X) (β : M.X ⟶ P)
+    (hαβ : α ≫ β = 𝟙 P) (hβα : β ≫ α = M.p) : (Stacks.CategoryTheory.Idempotents.Karoubi.isoToKaroubi α β hαβ hβα).inv.f = α :=
   rfl
 
 /-- Conversely an isomorphism between a formal direct factor `M` and an object `P` of the
 underlying category splits the idempotent of `M` through `P`: the two underlying morphisms of the
 isomorphism are a retraction pair for it. So the hypotheses of
 `CategoryTheory.Idempotents.Karoubi.isoToKaroubi` are recoverable from its conclusion. -/
-theorem exists_split_of_iso {P : C} {M : Karoubi C} (e : M ≅ (toKaroubi C).obj P) :
+theorem _root_.Stacks.CategoryTheory.Idempotents.Karoubi.exists_split_of_iso {P : C} {M : Karoubi C} (e : M ≅ (toKaroubi C).obj P) :
     ∃ (α : P ⟶ M.X) (β : M.X ⟶ P), α ≫ β = 𝟙 P ∧ β ≫ α = M.p := by
   exact ⟨e.inv.f, e.hom.f, hom_ext_iff.mp e.inv_hom_id,
     hom_ext_iff.mp e.hom_inv_id⟩
@@ -206,7 +206,7 @@ graphs. -/
 theorem constantGraphProjector_idem {P Q : D} (α : P ⟶ Q) (β : Q ⟶ P) (hαβ : α ≫ β = 𝟙 P) :
     S.constantGraphProjector α β ≫ S.constantGraphProjector α β =
       S.constantGraphProjector α β := by
-  rw [constantGraphProjector, comp_eq, ← S.graph_comp, Karoubi.idem_of_comp_eq_id α β hαβ]
+  rw [constantGraphProjector, comp_eq, ← S.graph_comp, CategoryTheory.Idempotents.Karoubi.idem_of_comp_eq_id α β hαβ]
 
 /-- The motive `(X, c₀, 0)` of Stacks 0FGD (1): the summand of `h(X)` cut out by the projector
 `c₀ = [x × X]`, as an object of the Karoubi envelope of the category of correspondences. -/
@@ -223,7 +223,7 @@ so `c₀` splits through `Spec k` and `a`, `b` are mutually inverse morphisms of
 @[stacks 0FGD "part (1): the motive (X, c_0, 0) is isomorphic to 1 = (Spec k, 1, 0)"]
 def constantGraphMotiveIso {P Q : D} (α : P ⟶ Q) (β : Q ⟶ P) (hαβ : α ≫ β = 𝟙 P) :
     S.constantGraphMotive α β hαβ ≅ S.motiveFunctor.obj P :=
-  Karoubi.isoToKaroubi (P := Obj.mk P) (S.graph α) (S.graph β)
+  CategoryTheory.Idempotents.Karoubi.isoToKaroubi (P := Obj.mk P) (S.graph α) (S.graph β)
     (by rw [comp_eq, ← S.graph_comp, hαβ, S.graph_id]; exact (id_eq _).symm)
     (by rw [comp_eq, ← S.graph_comp]; rfl)
 
@@ -252,7 +252,7 @@ theorem exists_tateSplitting_of_iso
     (e : (⟨Obj.mk Q, c₂, hc₂⟩ : S.Motive) ≅ S.motiveFunctor.obj T) :
     ∃ (a : (Obj.mk T : S.Obj) ⟶ Obj.mk Q) (b : (Obj.mk Q : S.Obj) ⟶ Obj.mk T),
       a ≫ b = 𝟙 (Obj.mk T) ∧ b ≫ a = c₂ :=
-  Karoubi.exists_split_of_iso (P := Obj.mk T) e
+  CategoryTheory.Idempotents.Karoubi.exists_split_of_iso (P := Obj.mk T) e
 
 end CorrespondenceStructure
 

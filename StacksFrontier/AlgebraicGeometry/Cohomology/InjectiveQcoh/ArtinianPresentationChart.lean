@@ -33,9 +33,10 @@ colimit of Artinian direct images over `U`, in the sense of
 * [Stacks Project, Tag 08HD](https://stacks.math.columbia.edu/tag/08HD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -49,11 +50,11 @@ morphism of schemes, of the module that a quasi-coherent Zariski module becomes 
 noncomputable def modulePushforwardRepresentedQuasicoherentIso {Z U : BigFppfOver B S hS}
     (g : Z ⟶ U)
     [_root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
     (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj Z).ringCatSheaf).FullSubcategory)
     (hM : SheafOfModules.IsQuasicoherent ((Scheme.Modules.pushforward
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
         M.obj)) :
     (modulePushforward B S hS (schemeSpaceMap g)).obj
         ((representedQuasicoherentSheavesEquivalence B S hS Z).functor.obj M).obj ≅
@@ -61,7 +62,7 @@ noncomputable def modulePushforwardRepresentedQuasicoherentIso {Z U : BigFppfOve
         ⟨_, hM⟩).obj :=
   (representedModulePushforwardObjIso B S hS g _).symm ≪≫
     (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
-      (_root_.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso
+      (SmallEtale.pushforwardAssociatedModuleIso
         (associatedBigEtaleSite B) g.left M.obj M.property)
 
 /-- The spectrum of a ring of cardinality at most `max ℵ₀ #Γ(T, ⊤)`, for an affine scheme `T`
@@ -111,7 +112,7 @@ theorem exists_filtered_colimit_artinian_pushforwards_of_isAffine (U : BigFppfOv
     rfl)
   have : IsAffine (Over.left Z).obj := inferInstanceAs (IsAffine (Spec R))
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) gZ.left) :=
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) gZ.left) :=
     isAffineHom_of_isAffine _
   have hΓ : IsArtinianRing Γ(Spec R, ⊤) :=
     (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.symm.isArtinianRing
@@ -119,7 +120,7 @@ theorem exists_filtered_colimit_artinian_pushforwards_of_isAffine (U : BigFppfOv
       ((BigFppfOver.toScheme B S hS).obj Z).ringCatSheaf).FullSubcategory :=
     ⟨tilde N, inferInstanceAs (tilde N).IsQuasicoherent⟩
   have hM : SheafOfModules.IsQuasicoherent ((Scheme.Modules.pushforward
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) gZ.left)).obj
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) gZ.left)).obj
         M.obj) :=
     (SheafOfModules.isQuasicoherent _).prop_of_iso eN (D0.obj i).property
   let eZ := representedQuasicoherentSheavesEquivalence B S hS Z
@@ -141,3 +142,4 @@ theorem exists_filtered_colimit_artinian_pushforwards_of_isAffine (U : BigFppfOv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

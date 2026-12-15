@@ -25,6 +25,7 @@ and that each graded piece `𝓜 d` is a finite `R`-module, flat when `M` is fla
 free when moreover `R` is local.
 -/
 
+namespace Stacks
 open MvPolynomial
 
 /-- For positive integer weights `w`, the natural-number weight of `a` with respect to
@@ -216,7 +217,7 @@ lemma gradedPiece_finite_of_finite
     exact Finset.sum_congr rfl fun i _ =>
       (gradedPiece_decompose_smul_of_mem R w M 𝓜 (hm i) (c i) d).symm
   have : ∀ i : Fin r, Module.Finite R (weightedHomogeneousSubmodule R w (d - deg i)) :=
-    fun i => weightedHomogeneousSubmodule_finite_of_pos R w hw (d - deg i)
+    fun i => Stacks.MvPolynomial.weightedHomogeneousSubmodule_finite_of_pos R w hw (d - deg i)
   have : Module.Finite R (Π i : Fin r, weightedHomogeneousSubmodule R w (d - deg i)) :=
     Module.Finite.pi
   exact Module.Finite.of_surjective F' hsurj
@@ -240,3 +241,4 @@ lemma gradedPiece_free_of_finite
   have : Module.Finite R (𝓜 d) := gradedPiece_finite_of_finite R w hw M 𝓜 d
   have : Module.Flat R (𝓜 d) := gradedPiece_flat_of_flat R M 𝓜 d
   exact Module.free_of_flat_of_isLocalRing
+end Stacks

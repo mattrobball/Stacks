@@ -162,7 +162,7 @@ the adjunction `f⁻¹ ⊣ f_*`, the three-variable mirror of
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w w' v u v' u'
 
@@ -170,7 +170,7 @@ attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSh
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -196,8 +196,8 @@ isomorphism-shaped. The forgetful functor to sheaves of sets is
 `CategoryTheory.Sheaf.moduleSheafFunctor`; this library has no declaration named `toSetSheaf`. -/
 @[sga "4 IV 13.2.3" "partial"]
 def moduleSheafPushforwardIso :
-    Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O) ⋙ f.toToposHom.pushforward ≅
-      pushforwardModules f ⋙ Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O) :=
+    CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O) ⋙ f.toToposHom.pushforward ≅
+      pushforwardModules f ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ (Category.comp_id _).trans
     (Category.id_comp _).symm)
 

@@ -112,9 +112,10 @@ equality of objects is involved.
 * [Stacks Project, Tag 0GZJ](https://stacks.math.columbia.edu/tag/0GZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
 
 universe u
 
@@ -627,3 +628,4 @@ theorem powMulBaseHom_comp_powComparisonArrow (i : ℕ) :
 end Koszul
 
 end
+end Stacks

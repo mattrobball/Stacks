@@ -81,74 +81,76 @@ below.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SchemeLevel
 
-variable (S : Scheme.{u}) [IsAffine S]
+variable (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
 
 /-- **The closed subscheme of the affine base cut out by an ideal of its global functions.**
 `\Spec(Γ(S, ⊤)/I) ⟶ S`, the closed immersion of `AlgebraicGeometry.specQuotientMk` carried over
 to `S` along `AlgebraicGeometry.Scheme.isoSpec`. -/
-abbrev specQuotientToBase (I : Ideal Γ(S, ⊤)) : Spec (.of (Γ(S, ⊤) ⧸ I)) ⟶ S :=
+abbrev specQuotientToBase (I : Ideal Γ(S, ⊤)) : AlgebraicGeometry.Spec (.of (Γ(S, ⊤) ⧸ I)) ⟶ S :=
   specQuotientMk I ≫ S.isoSpec.inv
 
 /-- The morphism `AlgebraicGeometry.specQuotientToBase S I` is a closed immersion. -/
 instance isClosedImmersion_specQuotientToBase (I : Ideal Γ(S, ⊤)) :
-    IsClosedImmersion (specQuotientToBase S I) :=
+    AlgebraicGeometry.IsClosedImmersion (specQuotientToBase S I) :=
   inferInstance
 
 /-- The morphism `AlgebraicGeometry.specQuotientToBase S I` is affine. -/
 instance isAffineHom_specQuotientToBase (I : Ideal Γ(S, ⊤)) :
-    IsAffineHom (specQuotientToBase S I) :=
+    AlgebraicGeometry.IsAffineHom (specQuotientToBase S I) :=
   inferInstance
 
 /-- The morphism `AlgebraicGeometry.specQuotientToBase S I` is quasi-compact. -/
 instance quasiCompact_specQuotientToBase (I : Ideal Γ(S, ⊤)) :
-    QuasiCompact (specQuotientToBase S I) :=
+    AlgebraicGeometry.QuasiCompact (specQuotientToBase S I) :=
   inferInstance
 
 /-- Pulling global functions back along the inverse of `AlgebraicGeometry.Scheme.isoSpec` is the
 inverse of `AlgebraicGeometry.Scheme.ΓSpecIso`: the two morphisms of schemes compose to the
 identity, so the two maps on global functions do too, and `ΓSpecIso` is an isomorphism. -/
 theorem isoSpec_inv_appTop :
-    S.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(S, ⊤)).inv := by
-  rw [← cancel_mono (Scheme.ΓSpecIso Γ(S, ⊤)).hom, Iso.inv_hom_id, ← Scheme.toSpecΓ_appTop,
-    ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop, S.isoSpec.hom_inv_id, Scheme.Hom.id_appTop]
+    S.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, ⊤)).inv := by
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, ⊤)).hom, Iso.inv_hom_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+    ← AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, S.isoSpec.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
 
 /-- **The kernel of the structure morphism of the closed subscheme cut out by `I` is `I`.** -/
 theorem ker_appTop_specQuotientToBase (I : Ideal Γ(S, ⊤)) :
     RingHom.ker (specQuotientToBase S I).appTop.hom = I := by
   have happ : (specQuotientToBase S I).appTop =
       CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
-        (Scheme.ΓSpecIso (.of (Γ(S, ⊤) ⧸ I))).inv := by
-    rw [Scheme.Hom.comp_appTop, isoSpec_inv_appTop]
-    exact (Scheme.ΓSpecIso_inv_naturality
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ(S, ⊤) ⧸ I))).inv := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, isoSpec_inv_appTop]
+    exact (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (Ideal.Quotient.mk I) : Γ(S, ⊤) ⟶ .of (Γ(S, ⊤) ⧸ I))).symm
   rw [happ, CommRingCat.hom_comp]
   exact (RingHom.ker_comp_of_injective _ fun x y hxy => by
-    simpa using congrArg (Scheme.ΓSpecIso (.of (Γ(S, ⊤) ⧸ I))).hom.hom hxy).trans Ideal.mk_ker
+    simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ(S, ⊤) ⧸ I))).hom.hom hxy).trans Ideal.mk_ker
 
 /-- **The closed immersion cut out by a finitely generated ideal of functions on the affine base
 is locally of finite presentation.**  The closed immersion is affine, hence quasi-compact and
 quasi-separated, so this is the full "of finite presentation" the conclusion of Stacks 083K
 asks of `Z ⟶ S`. -/
 theorem locallyOfFinitePresentation_specQuotientToBase {I : Ideal Γ(S, ⊤)} (hI : I.FG) :
-    LocallyOfFinitePresentation (specQuotientToBase S I) :=
-  MorphismProperty.comp_mem @LocallyOfFinitePresentation (specQuotientMk I) S.isoSpec.inv
+    AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientToBase S I) :=
+  MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientMk I) S.isoSpec.inv
     (locallyOfFinitePresentation_specQuotientMk hI) inferInstance
 
 end SchemeLevel
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an object of the big fppf category over `S`, read as a morphism
 to the final object of that category.  Taken this way rather than as the unique morphism out of
@@ -169,12 +171,12 @@ theorem toScheme_map_toBaseTerminal (T : BigFppfOver B S hS) :
 
 section Affine
 
-variable [IsAffine S]
+variable [AlgebraicGeometry.IsAffine S]
 
 include hS in
 /-- `\Spec Γ(S, ⊤)` lies in the site, because it is isomorphic to `S`: a quasi-compact
 monomorphism does not increase the size of a scheme. -/
-theorem contains_specGammaTop : B.Contains (Spec Γ(S, ⊤)) :=
+theorem contains_specGammaTop : B.Contains (AlgebraicGeometry.Spec Γ(S, ⊤)) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact S.isoSpec.inv) hS
 
 /-- The closed subscheme of the affine base cut out by an ideal of its global functions, as an
@@ -188,7 +190,7 @@ def specQuotientOver (I : Ideal Γ(S, ⊤)) : BigFppfOver B S hS :=
 @[simp]
 theorem toScheme_obj_specQuotientOver (I : Ideal Γ(S, ⊤)) :
     (BigFppfOver.toScheme B S hS).obj (specQuotientOver B S hS I) =
-      Spec (.of (Γ(S, ⊤) ⧸ I)) := rfl
+      AlgebraicGeometry.Spec (.of (Γ(S, ⊤) ⧸ I)) := rfl
 
 /-- The structure morphism of `AlgebraicGeometry.Space.specQuotientOver`, read as a morphism of
 schemes, is the closed immersion cut out by the ideal. -/
@@ -206,9 +208,9 @@ of `T ⟶ S` through `Z` of the conclusion of Stacks 083K. -/
 theorem exists_hom_specQuotientOver (I : Ideal Γ(S, ⊤)) (T : BigFppfOver B S hS)
     (hle : I ≤ RingHom.ker (B.inclusion.map T.hom).appTop.hom) :
     Nonempty (T ⟶ specQuotientOver B S hS I) := by
-  have : IsAffine
+  have : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (Over.mk (CategoryStruct.id (B.obj hS)))) :=
-    ‹IsAffine S›
+    ‹AlgebraicGeometry.IsAffine S›
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map
         (toBaseTerminal B S hS (specQuotientOver B S hS I))) :=
@@ -241,7 +243,7 @@ reason, recorded in the implementation notes of
 
 section AffineSiteObject
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- `\Spec Γ(V, ⊤)` lies in the site for an affine object `V` of the category, because it is
 isomorphic to the scheme of `V`, which lies in the site: a quasi-compact monomorphism does not
@@ -251,7 +253,7 @@ This is `AlgebraicGeometry.Space.contains_specGammaTop` with the base replaced b
 an affine object of the category, whose membership of the site is what being an object of the
 size-bounded category of schemes says. -/
 theorem contains_specGammaTop_obj :
-    B.Contains (Spec Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :=
+    B.Contains (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :=
   lt_of_le_of_lt
     (Scheme.size_le_of_mono_quasiCompact ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv)
     (show B.Contains ((BigFppfOver.toScheme B S hS).obj V) from V.left.property)
@@ -275,7 +277,7 @@ def specQuotientOverSite (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
 theorem toScheme_obj_specQuotientOverSite
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     (BigFppfOver.toScheme B S hS).obj (specQuotientOverSite B S hS V I) =
-      Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ I)) := rfl
+      AlgebraicGeometry.Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ I)) := rfl
 
 /-- **The closed immersion of the closed subscheme cut out by `I` into `V`, as a morphism of the
 big fppf category over `S`.**  It is a morphism of the category because the structure morphism
@@ -337,7 +339,7 @@ theorem le_ker_appTop_of_comp_eq_specQuotientSiteHom
     (ψ : T ⟶ specQuotientOverSite B S hS V I)
     (hψ : ψ ≫ specQuotientSiteHom B S hS V I = k) :
     I ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map k).appTop.hom := by
-  rw [← hψ, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker]
+  rw [← hψ, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker]
   exact (ker_appTop_specQuotientSiteHom B S hS V I).ge.trans (Ideal.ker_le_comap _)
 
 /-- **The closed immersion cut out by a finitely generated ideal of functions on an affine object
@@ -345,7 +347,7 @@ of the category is locally of finite presentation.**  This is
 `AlgebraicGeometry.locallyOfFinitePresentation_specQuotientToBase` at the scheme of `V`. -/
 theorem locallyOfFinitePresentation_specQuotientSiteHom
     {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)} (hI : I.FG) :
-    LocallyOfFinitePresentation
+    AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (specQuotientSiteHom B S hS V I)) :=
   locallyOfFinitePresentation_specQuotientToBase ((BigFppfOver.toScheme B S hS).obj V) hI
 
@@ -354,9 +356,9 @@ end AffineSiteObject
 /-- The scheme of the final object of the big fppf category over `S` is the base, so it is
 affine as soon as the base is.  Not found by instance search, which does not unfold the
 underlying scheme of the final object. -/
-instance isAffine_toScheme_obj_baseTerminal [IsAffine S] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (baseTerminal B S hS)) :=
-  ‹IsAffine S›
+instance isAffine_toScheme_obj_baseTerminal [AlgebraicGeometry.IsAffine S] :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (baseTerminal B S hS)) :=
+  ‹AlgebraicGeometry.IsAffine S›
 
 /-- **The relative construction at the final object of the category has the same underlying
 closed immersion as the construction over the base.**  The scheme of
@@ -367,7 +369,7 @@ closed immersion as the construction over the base.**  The scheme of
 `AlgebraicGeometry.Space.specQuotientOver`.  Both sides hold by definition, so the relative
 construction is a genuine generalisation of the one over the base and not a differently shaped
 object. -/
-theorem toScheme_map_specQuotientSiteHom_baseTerminal [IsAffine S] (I : Ideal Γ(S, ⊤)) :
+theorem toScheme_map_specQuotientSiteHom_baseTerminal [AlgebraicGeometry.IsAffine S] (I : Ideal Γ(S, ⊤)) :
     (BigFppfOver.toScheme B S hS).map
         (specQuotientSiteHom B S hS (baseTerminal B S hS) I) =
       specQuotientToBase S I := rfl
@@ -375,7 +377,7 @@ theorem toScheme_map_specQuotientSiteHom_baseTerminal [IsAffine S] (I : Ideal Γ
 /-- The closed subscheme of the affine base cut out by an ideal of its global functions, read as
 a test scheme over the final algebraic space over `S`: that target is terminal, so the structure
 morphism is the unique one. -/
-def ModuleMapFlatTargetSituation.specQuotientTest [IsAffine S]
+def ModuleMapFlatTargetSituation.specQuotientTest [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS) (I : Ideal Γ(S, ⊤)) :
     (D.toModuleMapSituation B S hS).SchemesOver :=
   CostructuredArrow.mk
@@ -385,3 +387,4 @@ def ModuleMapFlatTargetSituation.specQuotientTest [IsAffine S]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

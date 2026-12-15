@@ -40,9 +40,11 @@ gives a filtered complex attached to a short exact sequence of cochain complexes
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -128,7 +130,7 @@ lemma isZero_gr_twoStep_of_neg {p : ℤ} (h : p < 0) : IsZero ((gr p).obj (twoSt
 
 /-- The inclusion `F^2 ⟶ F^1` of the two-step filtration is zero. -/
 lemma twoStep_step_one_eq_zero :
-    (twoStep S).filtration.step (succHom 1) = 0 :=
+    (Filtration.step (twoStep S).filtration (succHom 1)) = 0 :=
   (isZero_twoStep_obj_of_two_le S (le_refl 2)).eq_of_src _ _
 
 /-- **`gr^1` of the two-step filtration is `S.X₁`.** -/
@@ -167,7 +169,7 @@ lemma twoStepSubobject_factors (q : ℤ) :
 /-- **Functoriality of the two-step filtration** in morphisms of short complexes: the
 underlying morphism is `φ.τ₂`. -/
 def twoStepMap : twoStep S ⟶ twoStep S' :=
-  homMk φ.τ₂ (fun q => (twoStepSubobject S' q.unop).factorThru _
+  FilteredObject.homMk φ.τ₂ (fun q => (twoStepSubobject S' q.unop).factorThru _
     (twoStepSubobject_factors φ q.unop))
     (fun q => Subobject.factorThru_arrow _ _ (twoStepSubobject_factors φ q.unop))
 
@@ -185,12 +187,12 @@ lemma twoStepMap_natTrans_app_arrow (q : ℤ) :
 
 /-- `twoStepMap` sends the identity to the identity. -/
 @[simp]
-lemma twoStepMap_id : twoStepMap (𝟙 S) = 𝟙 (twoStep S) := hom_ext rfl
+lemma twoStepMap_id : twoStepMap (𝟙 S) = 𝟙 (twoStep S) := FilteredObject.hom_ext rfl
 
 /-- `twoStepMap` sends a composite to the composite. -/
 @[simp]
 lemma twoStepMap_comp {S'' : ShortComplex C} [Mono S''.f] (ψ : S' ⟶ S'') :
-    twoStepMap (φ ≫ ψ) = twoStepMap φ ≫ twoStepMap ψ := hom_ext rfl
+    twoStepMap (φ ≫ ψ) = twoStepMap φ ≫ twoStepMap ψ := FilteredObject.hom_ext rfl
 
 /-- Under `F^1 ≅ S.X₁`, the component of `twoStepMap φ` on `F^1` is `φ.τ₁`. -/
 @[reassoc]
@@ -219,7 +221,7 @@ variable (S : ShortComplex C) [Mono S.f] (hS : S.ShortExact)
 /-- The inclusion `F^1 ⟶ F^0` followed by the inclusion of `F^0` into `S.X₂` is the inclusion
 of `F^1`. -/
 lemma twoStep_step_zero_comp_arrow :
-    ((twoStep S).filtration.step (succHom 0) : (twoStepSubobject S 1 : C) ⟶
+    ((Filtration.step (twoStep S).filtration (succHom 0)) : (twoStepSubobject S 1 : C) ⟶
         (twoStepSubobject S 0 : C)) ≫ (twoStepSubobject S 0).arrow =
       (twoStepSubobject S 1).arrow :=
   Filtration.step_comp_ι_app _ _
@@ -235,7 +237,7 @@ lemma twoStepObjZeroIso_hom : (twoStepObjZeroIso S).hom = (twoStepSubobject S 0)
 
 /-- **`gr^0` of the two-step filtration of a short exact sequence is `S.X₃`.** -/
 def twoStepGrZeroIso : (gr 0).obj (twoStep S) ≅ S.X₃ :=
-  cokernel.mapIso ((twoStep S).filtration.step (succHom 0)) S.f (twoStepObjOneIso S)
+  cokernel.mapIso ((Filtration.step (twoStep S).filtration (succHom 0))) S.f (twoStepObjOneIso S)
       (twoStepObjZeroIso S)
       (by rw [twoStepObjZeroIso_hom, twoStep_step_zero_comp_arrow,
         twoStepObjOneIso_hom_comp_f]) ≪≫
@@ -302,19 +304,20 @@ def twoStepUnmap : S ⟶ S' where
 lemma twoStepUnmap_τ₂ : (twoStepUnmap hS m).τ₂ = m.hom := rfl
 
 /-- **Every morphism of two-step filtered objects comes from a morphism of short complexes.** -/
-lemma twoStepMap_twoStepUnmap : twoStepMap (twoStepUnmap hS m) = m := hom_ext rfl
+lemma twoStepMap_twoStepUnmap : twoStepMap (twoStepUnmap hS m) = m := FilteredObject.hom_ext rfl
 
 end Lift
 
 /-- The two-step filtration is finite. -/
-lemma twoStep_isFinite (S : ShortComplex C) [Mono S.f] : (twoStep S).filtration.IsFinite :=
+lemma twoStep_isFinite (S : ShortComplex C) [Mono S.f] : (Filtration.IsFinite (twoStep S).filtration) :=
   .of_exists ⟨0, inferInstance⟩ ⟨2, isZero_twoStep_obj_of_two_le S le_rfl⟩
 
 end CategoryTheory.FilteredObject
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CategoryTheory.FilteredObject
+open CategoryTheory.FilteredObject _root_.CategoryTheory.FilteredObject
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -351,12 +354,12 @@ def degreeShortComplexMap {S' : ShortComplex (CochainComplex C ℤ)} (φ : S ⟶
   comm₂₃ := HomologicalComplex.congr_hom φ.comm₂₃ n
 
 /-- The degree `n` finite filtered object of the two-step filtration. -/
-def twoStepX (n : ℤ) : FiniteFilteredObject C :=
+def twoStepX (n : ℤ) : CategoryTheory.FiniteFilteredObject C :=
   ⟨twoStep (degreeShortComplex S n), twoStep_isFinite _⟩
 
 /-- **The two-step filtered complex** of a short complex of cochain complexes whose first map is
 degreewise a monomorphism: in each degree the filtration `F^0 = X₂ ⊇ F^1 = X₁ ⊇ F^2 = 0`. -/
-def twoStepComplex : CochainComplex (FiniteFilteredObject C) ℤ where
+def twoStepComplex : CochainComplex (CategoryTheory.FiniteFilteredObject C) ℤ where
   X n := twoStepX S n
   d n m := ObjectProperty.homMk (twoStepMap (degreeShortComplexD S n m))
   shape n m h := by
@@ -388,7 +391,7 @@ lemma twoStepComplexMap_comp {S' S'' : ShortComplex (CochainComplex C ℤ)} [∀
 
 /-- The underlying complex of the two-step filtered complex is `S.X₂`. -/
 def twoStepComplexForgetIso :
-    (FiniteFilteredObject.forget.mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₂ :=
+    (CategoryTheory.FiniteFilteredObject.forget.mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₂ :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (fun n m _ =>
     (Category.id_comp _).trans ((twoStepMap_hom (degreeShortComplexD S n m)).symm.trans
       (Category.comp_id _).symm))
@@ -397,21 +400,21 @@ def twoStepComplexForgetIso :
 with `S.X₂`. -/
 lemma twoStepComplexForgetIso_hom_naturality {S' : ShortComplex (CochainComplex C ℤ)}
     [∀ n, Mono (S'.f.f n)] (φ : S ⟶ S') :
-    (FiniteFilteredObject.forget.mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
+    (CategoryTheory.FiniteFilteredObject.forget.mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
         (twoStepComplexForgetIso S').hom = (twoStepComplexForgetIso S).hom ≫ φ.τ₂ := by
   ext n
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- `gr^1` of the two-step filtered complex is `S.X₁`. -/
 def twoStepComplexGrOneIso :
-    ((FiniteFilteredObject.grP 1).mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₁ :=
+    ((CategoryTheory.FiniteFilteredObject.grP 1).mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₁ :=
   HomologicalComplex.Hom.isoOfComponents (fun n => twoStepGrOneIso (degreeShortComplex S n))
     (fun n m _ => (gr_one_map_twoStepMap (degreeShortComplexD S n m)).symm)
 
 /-- Naturality of `gr^1 ≅ S.X₁` for two-step filtered complexes. -/
 lemma twoStepComplexGrOneIso_hom_naturality {S' : ShortComplex (CochainComplex C ℤ)}
     [∀ n, Mono (S'.f.f n)] (φ : S ⟶ S') :
-    ((FiniteFilteredObject.grP 1).mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
+    ((CategoryTheory.FiniteFilteredObject.grP 1).mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
         (twoStepComplexGrOneIso S').hom = (twoStepComplexGrOneIso S).hom ≫ φ.τ₁ := by
   ext n
   exact gr_one_map_twoStepMap (degreeShortComplexMap φ n)
@@ -427,7 +430,7 @@ lemma degreeShortComplex_shortExact (n : ℤ) : (degreeShortComplex S n).ShortEx
 
 /-- `gr^0` of the two-step filtered complex of a short exact sequence is `S.X₃`. -/
 def twoStepComplexGrZeroIso :
-    ((FiniteFilteredObject.grP 0).mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₃ :=
+    ((CategoryTheory.FiniteFilteredObject.grP 0).mapHomologicalComplex _).obj (twoStepComplex S) ≅ S.X₃ :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => twoStepGrZeroIso (degreeShortComplex S n) (degreeShortComplex_shortExact S hS n))
     (fun n m _ => (gr_zero_map_twoStepMap _ (degreeShortComplex_shortExact S hS n)
@@ -436,7 +439,7 @@ def twoStepComplexGrZeroIso :
 /-- Naturality of `gr^0 ≅ S.X₃` for two-step filtered complexes of short exact sequences. -/
 lemma twoStepComplexGrZeroIso_hom_naturality {S' : ShortComplex (CochainComplex C ℤ)}
     [∀ n, Mono (S'.f.f n)] (hS' : S'.ShortExact) (φ : S ⟶ S') :
-    ((FiniteFilteredObject.grP 0).mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
+    ((CategoryTheory.FiniteFilteredObject.grP 0).mapHomologicalComplex _).map (twoStepComplexMap φ) ≫
         (twoStepComplexGrZeroIso S' hS').hom = (twoStepComplexGrZeroIso S hS).hom ≫ φ.τ₃ := by
   ext n
   exact gr_zero_map_twoStepMap _ (degreeShortComplex_shortExact S hS n)
@@ -444,7 +447,7 @@ lemma twoStepComplexGrZeroIso_hom_naturality {S' : ShortComplex (CochainComplex 
 
 /-- `gr^p` of the two-step filtered complex vanishes for `p ∉ {0, 1}`. -/
 lemma isZero_twoStepComplex_grP {p : ℤ} (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
-    IsZero (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj (twoStepComplex S)) := by
+    IsZero (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj (twoStepComplex S)) := by
   rw [IsZero.iff_id_eq_zero]
   ext n
   refine IsZero.eq_of_src ?_ _ _
@@ -515,3 +518,4 @@ end Unmap
 end TwoStepComplex
 
 end CochainComplex
+end Stacks

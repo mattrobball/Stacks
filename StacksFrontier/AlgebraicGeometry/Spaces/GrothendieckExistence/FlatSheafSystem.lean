@@ -55,14 +55,16 @@ Support proper over `Aₙ` is `AlgebraicGeometry.Space.HasProperSupport` for the
 * [Stacks Project, Tag 0DIK](https://stacks.math.columbia.edu/tag/0DIK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism `Xₙ → Spec Aₙ` of an infinitesimal base change of an algebraic space of
 finite presentation over the inverse-limit base is locally of finite type. -/
@@ -90,7 +92,7 @@ structure FlatSheafExistenceSituation where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of its transition maps are locally nilpotent. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The big fppf site in which the algebraic spaces are taken. -/
   B : BigFppfSite.{u}
   /-- The inverse-limit base `Spec A` belongs to the site. -/
@@ -108,7 +110,7 @@ structure FlatSheafExistenceSituation where
     (spaceAt system B containsLimitBase containsBaseAt X n).obj
     (spaceAt system B containsLimitBase containsBaseAt X n).property
   /-- `Fₙ` is a finitely presented `𝒪_{Xₙ}`-module. -/
-  finitelyPresented (n : ℕ) : (F n).IsFinitePresentationOnSite
+  finitelyPresented (n : ℕ) : (SheafOfModules.IsFinitePresentationOnSite (F n))
   /-- `Fₙ` is flat over `Aₙ`. -/
   flat (n : ℕ) : IsFlatOver B (limitBase system) containsLimitBase
     (spaceAt system B containsLimitBase containsBaseAt X n).property
@@ -127,7 +129,7 @@ structure FlatSheafExistenceSituation where
 
 /-- The direct image along a closed immersion of algebraic spaces preserves epimorphisms: it is
 right exact. -/
-theorem epi_modulePushforward_map_of_isClosedImmersion {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem epi_modulePushforward_map_of_isClosedImmersion {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) {M N : Modules.{u, u} B S hS Z.obj Z.property} (f : M ⟶ N)
     [Epi f] : Epi ((modulePushforward B S hS i).map f) := by
@@ -139,7 +141,7 @@ namespace FlatSheafExistenceSituation
 variable (D : FlatSheafExistenceSituation.{u})
 
 /-- The base scheme `Spec A` of the situation. -/
-abbrev S : Scheme.{u} := limitBase D.system
+abbrev S : AlgebraicGeometry.Scheme.{u} := limitBase D.system
 
 /-- The algebraic space `Xₙ = X ×_{Spec A} Spec Aₙ` (index `n` standing for level `n + 1`). -/
 abbrev stage (n : ℕ) : AlgebraicSpaces D.B D.S D.containsLimitBase :=
@@ -227,14 +229,14 @@ lemma pushforwardSystem_map_succ (n : ℕ) :
   Functor.ofOpSequence_map_homOfLE_succ _ _
 
 /-- `Fₙ` is quasi-coherent, being of finite presentation. -/
-theorem isQuasicoherentOnSite_F (n : ℕ) : (D.F n).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_F (n : ℕ) : (SheafOfModules.IsQuasicoherentOnSite (D.F n)) :=
   have := D.finitelyPresented n
   inferInstance
 
 /-- **The terms of the system are quasi-coherent**: `Fₙ` is, and `iₙ` is a closed immersion, hence
 affine, so `iₙ,* Fₙ` is ([Stacks, Tag 07U8]). -/
 theorem isQuasicoherentOnSite_pushforwardModule (n : ℕ) :
-    (D.pushforwardModule n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.pushforwardModule n)) :=
   isQuasicoherentOnSite_modulePushforward_isAffineHom _ _ _ _ (D.isAffineHom_closedImmersion n)
     _ (D.isQuasicoherentOnSite_F n)
 
@@ -265,3 +267,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

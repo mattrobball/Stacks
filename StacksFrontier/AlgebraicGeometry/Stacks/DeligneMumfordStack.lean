@@ -58,11 +58,13 @@ in its own right rather than through a small model of it.
 * [Stacks Project, Tag 03YK](https://stacks.math.columbia.edu/tag/03YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03YO.** An algebraic stack over `S` is a *Deligne-Mumford stack* when it admits a
 presentation by a scheme which is surjective and étale: a 1-morphism from the category
@@ -71,11 +73,11 @@ algebraic space representing its base change along a scheme-valued point of the 
 surjective and étale structural morphism. -/
 @[stacks 03YO]
 abbrev IsDeligneMumfordStack.{u, w}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)) : Prop :=
   IsAlgebraicStack.{u, w} B S hS 𝒳 ∧
-    ∃ (h𝒳 : 𝒳.p.IsFiberedInGroupoids),
-      let 𝒳' := CatFiberedInGroupoids.mk 𝒳 h𝒳
+    ∃ (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)),
+      let 𝒳' := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳
       ∃ (U : BigFppfOver B S hS)
         (f : schemeFibredCategory B S hS U ⟶ 𝒳'),
         IsRepresentableByAlgebraicSpaces B S hS f.hom ∧
@@ -85,10 +87,10 @@ abbrev IsDeligneMumfordStack.{u, w}
             (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
             (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (TwoFibreProductOver.fst (Over.map V.hom)
+              (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
                 (schemeFibredCategory B S hS U).val.p 𝒳.p y
-                (CatFiberedInGroupoids.homFunctor f))
-              (presheafOfCategories (F ⋙ typeToCat)).p) →
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+              (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
               (let g := (algebraicSpaceMap B S hS V
                 ((spacesOverSmallerBaseFunctor
                   B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
@@ -104,11 +106,11 @@ base change along a scheme-valued point of `𝒳` has surjective and étale stru
 At the universes of `IsDeligneMumfordStack` the two agree,
 `AlgebraicGeometry.Stack.isDeligneMumfordStackUniv_iff_isDeligneMumfordStack`. -/
 abbrev IsDeligneMumfordStackUniv.{u, w, v, t}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) : Prop :=
   IsAlgebraicStack.{u, w} B S hS 𝒳 ∧
-    ∃ (h𝒳 : 𝒳.p.IsFiberedInGroupoids),
-      let 𝒳' := CatFiberedInGroupoids.mk 𝒳 h𝒳
+    ∃ (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)),
+      let 𝒳' := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳
       ∃ (U : BigFppfOver B S hS)
         (f : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳'.val),
         IsRepresentableByAlgebraicSpaces B S hS f ∧
@@ -118,9 +120,9 @@ abbrev IsDeligneMumfordStackUniv.{u, w, v, t}
             (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
             (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (TwoFibreProductOver.fst (Over.map V.hom)
+              (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
                 (schemeFibredCategory B S hS U).val.p 𝒳.p y f.toFunctor)
-              (presheafOfCategories (F ⋙ typeToCat)).p) →
+              (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
               (let g := (algebraicSpaceMap B S hS V
                 ((spacesOverSmallerBaseFunctor
                   B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
@@ -130,7 +132,7 @@ abbrev IsDeligneMumfordStackUniv.{u, w, v, t}
 is a 1-morphism of `CategoryTheory.CatFiberedInGroupoids`, the universe-general definition
 `AlgebraicGeometry.Stack.IsDeligneMumfordStackUniv` is the same condition. -/
 theorem isDeligneMumfordStackUniv_iff_isDeligneMumfordStack.{u, w}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)) :
     IsDeligneMumfordStackUniv.{u, w} B S hS 𝒳 ↔ IsDeligneMumfordStack.{u, w} B S hS 𝒳 := by
   constructor
@@ -142,3 +144,4 @@ theorem isDeligneMumfordStackUniv_iff_isDeligneMumfordStack.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

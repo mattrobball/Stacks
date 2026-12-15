@@ -75,7 +75,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 /-- **`Γ_*(X, L, ℱ) = ⨁_{m ≥ 0} Γ(X, ℱ ⊗ L ^⊗ m)` as a graded `Γ_*(X, L)`-module**, in the
 bundled category of graded modules whose associated sheaf on `Proj Γ_*(X, L)` is formed. -/
 def gradedTwistedSections (F : X.Modules) :
-    GradedModuleCat.{u, u, u} (grading L) where
+    GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) where
   carrier := Stacks.TwistedSections.twistModule F L
   grade := Stacks.TwistedSections.moduleGrading F L
 
@@ -93,7 +93,7 @@ theorem gradedModuleCat_hom_ext {𝒮 : ℕ → AddSubgroup (sectionRing L)} [Gr
 /-- **The graded module of twisted sections, as a functor in the module.** -/
 @[ega "0 5.4.6" "partial"]
 def gradedTwistedSectionsFunctor :
-    X.Modules ⥤ GradedModuleCat.{u, u, u} (grading L) where
+    X.Modules ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) where
   obj F := gradedTwistedSections L F
   map φ := ⟨Stacks.TwistedSections.twistModuleLinearMap φ,
     Stacks.TwistedSections.twistModuleHom_mem_moduleGrading φ⟩
@@ -118,13 +118,13 @@ def gradedTwistedSectionsFunctor :
 of modules on the scheme `Proj Γ_*(X, L)`.** The two sheaves of rings are the same by
 definition. -/
 def associatedSchemeFunctor :
-    GradedModuleCat.{u, u, u} (grading L) ⥤
-      (AlgebraicGeometry.Proj (grading L)).Modules :=
-  associatedModuleSheafFunctor (grading L)
+    GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) ⥤
+      (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules :=
+  associatedModuleSheafFunctor (AmpleFiniteAvoidance.grading L)
 
 /-- **`ℱ ↦ (Γ_*(X, L, ℱ))~`**, the sheaf on `Proj Γ_*(X, L)` associated to the graded module of
 twisted sections, as a functor in `ℱ`. -/
-def tildeFunctor : X.Modules ⥤ (AlgebraicGeometry.Proj (grading L)).Modules :=
+def tildeFunctor : X.Modules ⥤ (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules :=
   gradedTwistedSectionsFunctor L ⋙ associatedSchemeFunctor L
 
 /-- **`ℱ ↦ f^* (Γ_*(X, L, ℱ))~`, the left-hand side of Stacks Tag 01QJ**, for `f` the canonical

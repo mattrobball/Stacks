@@ -52,7 +52,7 @@ theorem isInvertible_projectiveTwistingSheaf (n : ℕ) (d : ℤ) :
   have hinv : Stacks.SheafOfModules.IsInvertible
       (projectiveSpaceAtUniverse.{u} n).presheaf
       (projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d) :=
     isInvertible_twistingSheaf_of_adjoin_degree_one _
       (adjoin_degree_one_homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d
   exact @Stacks.InvertiblePullback.isInvertible_pullback_ringCatSheaf _ _

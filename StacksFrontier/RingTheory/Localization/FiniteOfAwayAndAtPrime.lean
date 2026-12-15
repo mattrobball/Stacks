@@ -24,7 +24,9 @@ The proof: numerators of finitely many generators of each `M_r` and of `M_𝔭` 
 
 @[expose] public section
 
+namespace Stacks
 namespace Module.Finite
+open scoped _root_.Module _root_.Module.Finite
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -89,3 +91,4 @@ theorem of_isLocalizedModule_away_of_isLocalizedModule_atPrime (p : Ideal R) [p.
         Finset.subset_union_right) _ hn))
 
 end Module.Finite
+end Stacks

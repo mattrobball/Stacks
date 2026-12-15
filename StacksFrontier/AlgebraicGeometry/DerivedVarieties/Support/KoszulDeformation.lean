@@ -32,9 +32,10 @@ embedding `ComplexShape.embeddingDownNat`.
 * [Stacks Project, Tag 0G0N](https://stacks.math.columbia.edu/tag/0G0N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -97,3 +98,4 @@ attribute [instance]
 end AlgebraicGeometry
 
 end
+end Stacks

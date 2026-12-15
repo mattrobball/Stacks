@@ -30,15 +30,17 @@ site.
 * [Stacks Project, Tag 05EX](https://stacks.math.columbia.edu/tag/05EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CU2 for a target represented by an affine scheme of the site**, as a proposition:
 for every affine morphism `g : X ⟶ V` of algebraic spaces whose target is the algebraic space
@@ -46,8 +48,8 @@ of an affine scheme `V` of the big fppf site, and every quasi-coherent `𝒪_X`-
 weakly associated point of `g_*H` is the image of a weakly associated point of `H`. -/
 def SchemeTargetAffinePushforwardWeaklyAssociatedImage : Prop :=
   ∀ (V : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS} (g : X ⟶ schemeSpace V),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) → IsAffineHom B S hS g.hom →
-      ∀ H : Modules.{u, u} B S hS X.obj X.property, H.IsQuasicoherentOnSite →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) → IsAffineHom B S hS g.hom →
+      ∀ H : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite H) →
         weaklyAssociatedPoints B S hS (schemeSpace V)
             ((modulePushforward B S hS g).obj H) ⊆
           pointsMap B S hS X.obj g.hom '' weaklyAssociatedPoints B S hS X H
@@ -98,3 +100,4 @@ theorem schemeTargetAffinePushforwardWeaklyAssociatedImage_of_affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

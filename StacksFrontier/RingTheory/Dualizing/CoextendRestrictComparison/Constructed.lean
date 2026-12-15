@@ -55,9 +55,10 @@ of the parameterised statements being instantiated; nothing else is specialised.
 * [Stacks Project, Tag 0A71](https://stacks.math.columbia.edu/tag/0A71)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v wA wB
 
@@ -137,3 +138,4 @@ end
 end Dualizing
 
 end
+end Stacks

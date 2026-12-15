@@ -74,6 +74,7 @@ the statement does not choose a separate identification of `N` with `signedDual 
 * [The Stacks Project, Tag 0FNL](https://stacks.math.columbia.edu/tag/0FNL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -85,6 +86,7 @@ open HomologicalComplex
 universe u v
 
 namespace CochainComplex.LeftDual
+open scoped _root_.CochainComplex
 
 /-- An exact pairing of complexes is the termwise linear-dual pairing when its coevaluation and
 evaluation are finite sums of exact homogeneous pairings, the chosen identifications with linear
@@ -1143,7 +1145,7 @@ section TensorLeftDual
 
 variable {R : Type u} [CommRing R]
 
-open CochainComplex CochainComplex.HomComplex
+open CochainComplex _root_.CochainComplex CochainComplex.HomComplex
 
 /-- The currying isomorphism of Stacks 0A5Y on a homogeneous summand, with the degrees supplied
 as equalities rather than as sums. -/
@@ -1289,3 +1291,4 @@ end TensorLeftDual
 end CochainComplex.LeftDual
 
 end
+end Stacks

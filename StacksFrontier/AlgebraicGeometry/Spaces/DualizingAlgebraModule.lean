@@ -110,15 +110,17 @@ about `dualizingPushforward`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **Restriction of scalars along the structure map `π♯ : 𝒪_X ⟶ π_*𝒪_Y` of Stacks 03G8 has a
@@ -202,3 +204,4 @@ def homEquiv_dualizingAlgebraModule (π : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

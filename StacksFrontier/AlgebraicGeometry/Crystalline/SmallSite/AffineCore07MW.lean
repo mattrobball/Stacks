@@ -66,6 +66,7 @@ This is a step towards part (3) of [Stacks, Tag 07MW]; no tag attribute is place
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -78,7 +79,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -87,6 +88,7 @@ noncomputable section
 /-! ### Quasi-isomorphisms and the extension of complexes by zero -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroObject C]
   [Preadditive D] [HasZeroObject D] [CategoryWithHomology D] {ι ι' : Type*}
@@ -99,24 +101,25 @@ theorem quasiIso_natTrans_app_extend_iff {G H : C ⥤ D} [G.PreservesZeroMorphis
     QuasiIso ((NatTrans.mapHomologicalComplex α c').app (K.extend e)) ↔
       QuasiIso ((NatTrans.mapHomologicalComplex α c).app K) :=
   (quasiIso_iff_of_arrow_mk_iso _ _ (Arrow.isoMk
-    (G.mapHomologicalComplexExtendIso K e) (H.mapHomologicalComplexExtendIso K e)
-    (Functor.mapHomologicalComplexExtendIso_hom_naturality K α e).symm)).trans
-    (quasiIso_extendMap_iff _ _)
+    ((CategoryTheory.Functor.mapHomologicalComplexExtendIso G K e)) ((CategoryTheory.Functor.mapHomologicalComplexExtendIso H K e))
+    (CategoryTheory.Functor.mapHomologicalComplexExtendIso_hom_naturality K α e).symm)).trans
+    (_root_.HomologicalComplex.quasiIso_extendMap_iff _ _)
 
 /-- **A functor applied to the extension of a morphism is a quasi-isomorphism exactly when it is
 one on the morphism.** -/
 theorem quasiIso_map_extendMap_iff (G : C ⥤ D) [G.PreservesZeroMorphisms]
     {K L : HomologicalComplex C c} (f : K ⟶ L) :
-    QuasiIso ((G.mapHomologicalComplex c').map (extendMap f e)) ↔
+    QuasiIso ((G.mapHomologicalComplex c').map (_root_.HomologicalComplex.extendMap f e)) ↔
       QuasiIso ((G.mapHomologicalComplex c).map f) :=
   (quasiIso_iff_of_arrow_mk_iso _ _ (Arrow.isoMk
     (mapHomologicalComplexExtendIso G K e).symm (mapHomologicalComplexExtendIso G L e).symm
     (mapHomologicalComplexExtendIso_inv_naturality G K f e).symm)).trans
-    (quasiIso_extendMap_iff _ _)
+    (_root_.HomologicalComplex.quasiIso_extendMap_iff _ _)
 
 end HomologicalComplex
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}}
 
@@ -180,7 +183,7 @@ theorem injective_extend_X
 namespace Situation07MW
 
 variable [IsAffine S.X] [IsAffine S.S.scheme] (T : Situation07MW S) [IsAffine T.Y]
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The object `A|_Y` of `Cris(X/S)`: the restriction of `A = (X, Y, γ)` to the preimage `h⁻¹(X)`
 of the whole of `X`, which is the whole of `Y`. -/
@@ -202,7 +205,7 @@ abbrev ambientLevelHom (e : ℕ) (he : T.levelBound ≤ e) :
 /-- **A level at which everything works**: past the bound of `ψ`, with `p^{N + e} = 0` in the
 envelope, and past the level at which the tower of [Stacks, Tag 07JN] is constant. -/
 theorem exists_good_level : ∃ e, T.levelBound ≤ e ∧
-    ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) : ℕ) :
+    ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) : ℕ) :
       wsEnvelope T.primeNilpotentX 0) = 0 ∧
     wholeSpaceStableLevel T.prime_nilpotent ≤ e := by
   obtain ⟨e₀, h⟩ := T.exists_levelBound_pow_eq_zero
@@ -213,7 +216,7 @@ theorem exists_good_level : ∃ e, T.levelBound ≤ e ∧
 along `A|_Y ⟶ A ⟶ T(0)_e` is a quasi-isomorphism, for the `ℕ`-indexed de Rham complex `K` of a
 crystal in quasi-coherent modules. -/
 theorem quasiIso_cechRowLevelProjection_comp_restrict_natComplex (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0)
     (hs : wholeSpaceStableLevel T.prime_nilpotent ≤ e) :
     QuasiIso (cechRowLevelProjection (wholeSpaceSystem S T.primeNilpotentX)
@@ -238,7 +241,7 @@ theorem quasiIso_cechRowLevelProjection_comp_restrict
     {Jn : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℕ}
     (φn : (crystalDeRhamSheafData hF).natComplex ⟶ Jn) [QuasiIso φn] [∀ a, Injective (Jn.X a)]
     (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0)
     (hs : wholeSpaceStableLevel T.prime_nilpotent ≤ e) :
     QuasiIso (cechRowLevelProjection (wholeSpaceSystem S T.primeNilpotentX) Jn 0 e ≫
@@ -333,7 +336,7 @@ theorem quasiIso_sections_zariskiDirectImageToAmbient_top
   let α := Functor.whiskerRight
     (CrystallineThickening.zariskiDirectImageToAmbient T.crystallineThickening) Γ
   let Jn := J.restriction ComplexShape.embeddingUpNat
-  let ε := J.extendRestrictionUpNatIso
+  let ε := (Stacks.CochainComplex.extendRestrictionUpNatIso J)
   obtain ⟨φn, hφn⟩ := (ComplexShape.embeddingUpNat.extendFunctor _).map_surjective (φ ≫ ε.hom)
   have : QuasiIso (HomologicalComplex.extendMap φn ComplexShape.embeddingUpNat) := by
     change QuasiIso ((ComplexShape.embeddingUpNat.extendFunctor _).map φn)
@@ -359,3 +362,5 @@ end Situation07MW
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

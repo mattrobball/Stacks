@@ -54,16 +54,18 @@ Stacks 04S6 part (3).
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **An algebraic stack receives a representable surjective smooth 1-morphism from an algebraic
 stack**: its own scheme atlas, read as a 1-morphism out of the category fibred in groupoids of
@@ -77,7 +79,7 @@ clause is the relative-property condition of **Stacks 03YK** at the meet of
 `AlgebraicGeometry.Space.smoothMorphismProperty`. -/
 theorem exists_smoothSurjectiveAlgebraicCover_of_isAlgebraicStack
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) :
-    ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (q : 𝒲 ⟶ 𝒴) (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom),
       IsAlgebraicStack.{u, w} B S hS 𝒲.val ∧
         HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -103,10 +105,10 @@ In particular the hypothesis `hcover` of
 06DC**) is equivalent,
 under the remaining hypotheses of that theorem, to its conclusion. -/
 theorem isAlgebraicStack_iff_exists_smoothSurjectiveAlgebraicCover
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiagonal : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴)) :
     IsAlgebraicStack.{u, w} B S hS 𝒴.val ↔
-      ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
         (q : 𝒲 ⟶ 𝒴) (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom),
         IsAlgebraicStack.{u, w} B S hS 𝒲.val ∧
           HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -120,3 +122,4 @@ theorem isAlgebraicStack_iff_exists_smoothSurjectiveAlgebraicCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

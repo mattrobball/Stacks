@@ -89,20 +89,22 @@ isomorphism `L` are arguments, with the equations identifying them, for that rea
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Etale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Pullback of modules along an étale morphism of algebraic spaces preserves
 monomorphisms.**  It is étale restriction
@@ -123,7 +125,7 @@ end Etale
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-- The transition morphism of a transported quasi-coherent module is the transition morphism of
@@ -298,7 +300,7 @@ section SchemeTransport
 
 /-- **The map to `𝒪` attached to an isomorphism with an ideal sheaf**: for `g : W ⟶ T` and
 `h : ℰ ≅ 𝓘(g)`, the isomorphism `h` followed by the inclusion `𝓘(g) ⟶ 𝒪_T`. -/
-def isoIdealSheafToUnit {W T : Scheme.{u}} (g : W ⟶ T) {E : T.Modules}
+def isoIdealSheafToUnit {W T : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ T) {E : T.Modules}
     (h : E ≅ Stacks.ClosedImmersion.idealSheaf g.toLRSHom.toShHom) :
     E ⟶ SheafOfModules.unit (structureSheafRing T.toSheafedSpace) :=
   h.hom ≫ kernel.ι (C := T.Modules) (SheafOfModules.unitToPushforwardObjUnit
@@ -311,7 +313,7 @@ For a square `f ≫ β = ε ≫ k` with `ε` and `β` isomorphisms of schemes an
 inclusion `𝓘(f) ⟶ 𝒪_T`, is `β^*` of `c` followed by the inclusion `𝓘(k) ⟶ 𝒪_{T'}`, read
 through the identification `β^*𝒪_{T'} ≅ 𝒪_T`. -/
 theorem isoIdealSheafToUnit_mapIso_trans_idealSheafIsoPullbackOfSquare_symm
-    {S S' T T' : Scheme.{u}} (f : S ⟶ T) (ε : S ≅ S') (k : S' ⟶ T') (β : T ≅ T')
+    {S S' T T' : AlgebraicGeometry.Scheme.{u}} (f : S ⟶ T) (ε : S ≅ S') (k : S' ⟶ T') (β : T ≅ T')
     (hsq : f ≫ β.hom = ε.hom ≫ k) {M : T'.Modules}
     (c : M ≅ Stacks.ClosedImmersion.idealSheaf k.toLRSHom.toShHom) :
     isoIdealSheafToUnit f
@@ -335,7 +337,7 @@ end SchemeTransport
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (A : SmallEtale B S hS X.obj)
 
 /-- The first factor of `AlgebraicGeometry.Space.representedAssociatedChartSchemeModuleIso` is
@@ -446,9 +448,9 @@ def modulePullbackChartToSpaceUnitIso :
       (representedAssociatedModuleFunctor B S hS (chartFppfObject B S hS X A)).obj
         (SheafOfModules.unit (chartScheme A).ringCatSheaf) :=
   (representedAssociatedChartSchemeModuleIso B S hS X A _
-      (SheafOfModules.isQuasicoherentOnSite_unit _)).symm ≪≫
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)).symm ≪≫
     (representedAssociatedModuleFunctor B S hS (chartFppfObject B S hS X A)).mapIso
-      (chartSchemeModuleIsoChartPush B S hS X _ (SheafOfModules.isQuasicoherentOnSite_unit _) A ≪≫
+      (chartSchemeModuleIsoChartPush B S hS X _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) A ≪≫
         (chartPushUnitIso B S hS X A).symm)
 
 variable (Z : ClosedSubspaces B S hS X.obj)
@@ -484,11 +486,11 @@ theorem modulePullbackChartToSpaceDefiningIdealIso_hom_comp :
   iso_chain_comp_map _ _ _ _ _ _ _ _ _ _ _
     (representedAssociatedChartSchemeModuleIso_naturality B S hS X A
       (M := ⟨_, isQuasicoherentOnSite_definingIdealSheaf B S hS X Z⟩)
-      (N := ⟨_, SheafOfModules.isQuasicoherentOnSite_unit _⟩)
+      (N := ⟨_, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩)
       (ObjectProperty.homMk (definingIdealSheaf B S hS X Z).ι))
     (chartSchemeModuleIsoChartPush_naturality B S hS X A
       (M' := ⟨_, isQuasicoherentOnSite_definingIdealSheaf B S hS X Z⟩)
-      (L' := ⟨_, SheafOfModules.isQuasicoherentOnSite_unit _⟩)
+      (L' := ⟨_, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩)
       (ObjectProperty.homMk (definingIdealSheaf B S hS X Z).ι))
     (chartPushDefiningIdealIso_hom_comp_kernelι B S hS X A Z)
 
@@ -496,7 +498,7 @@ end Chart
 
 section Presentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Compatibility of a transition morphism with a map to a pulled-back module.**  Let
 `φ : U ⟶ X` with `t ≫ φ = s ≫ φ`, `𝒩` an `𝒪_X`-module and `c : ℰ ⟶ φ^*𝒩`.  A morphism
@@ -656,7 +658,7 @@ end Presentation
 
 section Blowup
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
   (hcU : B.Contains (reesChartSituation (centreIdeal Z)
@@ -674,7 +676,7 @@ abbrev blowUpStructureQcoh :
     QuasicoherentSheaves.{u, u} B S hS (blowUpAlong Z P hcU hcR heq).obj
       (blowUpAlong Z P hcU hcR heq).property :=
   ⟨SheafOfModules.unit (structureRingSheaf B S hS (blowUpAlong Z P hcU hcR heq)),
-    SheafOfModules.isQuasicoherentOnSite_unit _⟩
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 /-- The inclusion `𝓘_E ⟶ 𝒪_{X'}`, as a morphism of quasi-coherent `𝒪_{X'}`-modules. -/
 abbrev exceptionalIdealQcohι :
@@ -834,7 +836,7 @@ end Blowup
 
 section Canonical
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- **Stacks 085T, part (3): the canonical isomorphism `𝒪_{X'}(-1) ≅ 𝒪_{X'}(E)`.**  Let
@@ -897,3 +899,4 @@ end Canonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

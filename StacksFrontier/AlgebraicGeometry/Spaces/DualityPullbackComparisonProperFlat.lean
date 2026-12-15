@@ -24,6 +24,7 @@ direct sums (Stacks 0E5T), the map is invertible on perfect objects (Stacks 0E5Q
 * [Stacks Project, Tag 0E5U](https://stacks.math.columbia.edu/tag/0E5U)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -33,14 +34,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Let `Y` be a quasi-compact and quasi-separated algebraic space and `f : X ⟶ Y` a proper,
 flat morphism of finite presentation, with right adjoint `a` of
@@ -66,3 +68,4 @@ theorem isIso_quasicoherentDerivedCompareWithPullback_app_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

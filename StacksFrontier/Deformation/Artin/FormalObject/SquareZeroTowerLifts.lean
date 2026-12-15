@@ -35,17 +35,18 @@ along `R̃ ×_A A[M] → R̃`, `(r, (a, m)) ↦ r + m`, gives the corrected lift
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
 namespace Deformation.Artin.AugmentedSiteRing
 
 variable {A : Type u} [CommRing A]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
-  {hx : p.obj x = algebraOver A B S hS toS hA} {hp : p.IsFiberedInGroupoids}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
+  {hx : p.obj x = algebraOver A B S hS toS hA} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- Two lift classes over `P` with equal restrictions along `f₁` and `f₂` are equal, if the pair of
 restrictions is injective. -/
@@ -138,3 +139,4 @@ public theorem classes_map_difference_eq
   rw [← map_comp, ← map_comp, hδ, hinl, map_comp, hgη, ← map_comp, hδΔ, map_comp, hc]
 
 end Deformation.Artin.AugmentedSiteRing
+end Stacks

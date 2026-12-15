@@ -43,6 +43,7 @@ criterion of Stacks 08G7 over the punctual ringed topos, the pseudo-coherence be
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,11 +58,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- An exact functor carries a morphism of `D(A)` which is invertible on cohomology above `m` and
 surjective in degree `m` to one with the same properties, also after composing with isomorphisms. -/
@@ -145,6 +147,7 @@ end GlobalApproximation
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
@@ -196,7 +199,7 @@ end Point
 
 section DirectImage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {T : BigFppfOver B S hS}
 
 /-- **`Rf_*E` is perfect over the point once it is pseudo-coherent over `R`.** Let `T` be affine,
@@ -207,10 +210,10 @@ ringed topos: it has Tor amplitude in some `[a, b]`
 (`AlgebraicGeometry.Space.exists_hasTorAmplitude_derivedPushforward_spacesEtaleModelToBaseRing`)
 and is `(a - 1)`-pseudo-coherent, so Stacks 08G7 applies. -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_isPseudoCoherent
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
     (hE : (spacesEtaleModelRingedTopos B S hS X).IsPerfect E)
     (hpc : StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -233,7 +236,7 @@ quasi-separated space: `E` lies in `D_QCoh`
 and is bounded above, having finite Tor amplitude, and `Rf_*` is uniformly bounded above on
 `D_QCoh`. -/
 theorem exists_isLE_derivedPushforward_spacesEtaleModelToBaseRing_of_isPerfect
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) {R : Type u} [CommRing R]
     (φ : R →+* modelGlobalFunctions B S hS X)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -257,10 +260,10 @@ Over a Noetherian ring a bounded-above object with finite cohomology modules is 
 (Stacks 066E), and `Rf_*E` is bounded above
 (`exists_isLE_derivedPushforward_spacesEtaleModelToBaseRing_of_isPerfect`). -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_moduleFinite_homology
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)]
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)]
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
     (hE : (spacesEtaleModelRingedTopos B S hS X).IsPerfect E)
     (hfin : ∀ i : ℤ, Module.Finite (baseRing B S hS T)
@@ -286,3 +289,4 @@ end DirectImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,15 +82,17 @@ identifying it with the ideal of the family is an extra step at every use.
 * [Stacks Project, Section 06LV](https://stacks.math.columbia.edu/tag/06LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### A jointly faithfully flat finite affine family inside a covering sieve -/
@@ -111,7 +113,7 @@ intersection of coverings. -/
 theorem mem_span_eval_of_mem_topology (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {κ : Type*} [Finite κ] (g : κ → G.sections)
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {T : Sieve U} (hT : T ∈ SmallEtale.topology B S hS F U) {x : G.val.obj (op U)}
     (hx : ∀ ⦃V : SmallEtale B S hS F⦄ (h : V ⟶ U), T h →
       G.val.map h.op x ∈ Submodule.span (chartRing B S hS F hF V)
@@ -202,7 +204,7 @@ appears. -/
 theorem mem_vanishingIdealAt_of_mem_topology (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     {U : SmallEtale B S hS X.obj}
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     {T : Sieve U} (hT : T ∈ SmallEtale.topology B S hS X.obj U)
     {s : ToType ((structureRingSheaf B S hS X).obj.obj (op U))}
     (hs : ∀ ⦃V : SmallEtale B S hS X.obj⦄ (h : V ⟶ U), T h →
@@ -222,7 +224,7 @@ product of the rings of regular functions is faithfully flat. -/
 theorem vanishingIdealSheaf_obj_of_isAffine (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (vanishingIdealSheaf B S hS X f).obj (op U) = vanishingIdealAt B S hS X f U :=
   le_antisymm (fun _ hs => mem_vanishingIdealAt_of_mem_topology B S hS X f hU hs fun _ _ => id)
     (vanishingIdealAt_le_vanishingIdealSheaf_obj B S hS X f U)
@@ -241,7 +243,7 @@ sections over the smaller one that have to be computed. -/
 theorem surjective_sectionsBaseChange_vanishingIdealSheaf (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     {U V : SmallEtale B S hS X.obj}
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ U) :
     Function.Surjective
       (sectionsBaseChange (vanishingIdealSheaf B S hS X f).toSheafOfModules φ) := by
@@ -287,7 +289,7 @@ theorem isCartesianOnAffineCharts_vanishingIdealSheaf (X : AlgebraicSpaces B S h
 space is quasi-coherent on its small étale site**, unconditionally. -/
 theorem isQuasicoherentOnSite_vanishingIdealSheaf (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections) :
-    (vanishingIdealSheaf B S hS X f).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (vanishingIdealSheaf B S hS X f).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_vanishingIdealSheaf B S hS X f)
 
@@ -310,3 +312,4 @@ theorem exists_vanishingSubfunctor_eq (X : AlgebraicSpaces B S hS) {r : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

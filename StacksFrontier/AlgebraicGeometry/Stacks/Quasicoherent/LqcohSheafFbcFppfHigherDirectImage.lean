@@ -43,14 +43,16 @@ The total direct image `Rf_*` of part (a), on bounded below derived categories, 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A module of `LQCoh^fbc` on the étale site of an algebraic stack is `ε_*` of a module of
 `LQCoh^fbc(𝒪_𝒳)` on the fppf site: its underlying presheaf is an fppf sheaf (**Stacks 0771**
@@ -149,3 +151,4 @@ theorem nonempty_etaleComparison_fppfModulesHigherDirectImage_iso
           ((stackModulesEtaleComparison B S hS 𝒳).obj F)))).symm⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

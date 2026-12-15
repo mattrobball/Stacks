@@ -35,13 +35,15 @@ ideal sheaves, the scheme-theoretic image is identified with `Spec (A ⧸ I)` ov
 * [Stacks Project, Tag 056A](https://stacks.math.columbia.edu/tag/056A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B : CommRingCat.{u}} (φ : A ⟶ B)
 
@@ -49,40 +51,41 @@ variable {A B : CommRingCat.{u}} (φ : A ⟶ B)
 `Spec (A ⧸ ker φ)` of `Spec A` are cut out by the same ideal sheaf. -/
 @[stacks 056A "equal closed subschemes"]
 theorem ker_SpecMap_eq_ker_SpecMap_quotientMk :
-    (Spec.map φ).ker =
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))).ker := by
+    (AlgebraicGeometry.Spec.map φ).ker =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))).ker := by
   rw [Scheme.ker_SpecMap, Scheme.ker_SpecMap, CommRingCat.hom_ofHom, Ideal.mk_ker]
   rfl
 
 /-- The scheme-theoretic image of `Spec B ⟶ Spec A` is `Spec (A ⧸ ker φ)`. -/
 @[stacks 056A]
 noncomputable def imageSpecMapIso :
-    (Spec.map φ).image ≅ Spec (.of (A ⧸ RingHom.ker φ.hom)) :=
-  have h : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))).ker =
-      (Spec.map φ).imageι.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι]
+    (AlgebraicGeometry.Spec.map φ).image ≅ AlgebraicGeometry.Spec (.of (A ⧸ RingHom.ker φ.hom)) :=
+  have h : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))).ker =
+      (AlgebraicGeometry.Spec.map φ).imageι.ker := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     exact (ker_SpecMap_eq_ker_SpecMap_quotientMk φ).symm
-  have := IsClosedImmersion.isIso_lift _ _ h
-  asIso (IsClosedImmersion.lift _ _ h.le)
+  have := AlgebraicGeometry.IsClosedImmersion.isIso_lift _ _ h
+  asIso (AlgebraicGeometry.IsClosedImmersion.lift _ _ h.le)
 
 /-- The isomorphism `imageSpecMapIso` lies over `Spec A`. -/
 @[stacks 056A "over Spec A", reassoc (attr := simp)]
 theorem imageSpecMapIso_hom_comp :
     (imageSpecMapIso φ).hom ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom))) =
-      (Spec.map φ).imageι :=
-  IsClosedImmersion.lift_fac _ _ _
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom))) =
+      (AlgebraicGeometry.Spec.map φ).imageι :=
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- Under `imageSpecMapIso`, the factorization of `Spec B ⟶ Spec A` through its image becomes
 `Spec` of the induced map `A ⧸ ker φ ⟶ B`. -/
 @[reassoc (attr := simp)]
 theorem toImage_comp_imageSpecMapIso_hom :
-    (Spec.map φ).toImage ≫ (imageSpecMapIso φ).hom =
-      Spec.map (CommRingCat.ofHom (RingHom.kerLift φ.hom)) := by
-  rw [← cancel_mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))),
-    Category.assoc, imageSpecMapIso_hom_comp, Scheme.Hom.toImage_imageι, ← Spec.map_comp]
+    (AlgebraicGeometry.Spec.map φ).toImage ≫ (imageSpecMapIso φ).hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.kerLift φ.hom)) := by
+  rw [← cancel_mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ.hom)))),
+    Category.assoc, imageSpecMapIso_hom_comp, AlgebraicGeometry.Scheme.Hom.toImage_imageι, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 end AlgebraicGeometry
 
 end
+end Stacks

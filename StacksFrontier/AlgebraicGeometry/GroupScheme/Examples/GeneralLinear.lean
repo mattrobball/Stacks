@@ -73,12 +73,14 @@ All statements include `n = 0`, where the same constructions give the trivial gr
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
   MonObj Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The determinant of the generic `n` by `n` matrix over the integers. -/
 @[sga "3 I 4.5" "partial"]
@@ -94,8 +96,8 @@ noncomputable abbrev generalLinearCoordinateRing (n : ℕ) : Type u :=
 
 /-- The general linear scheme `GL_n` over the integers. -/
 @[stacks 022W "general_linear_scheme"]
-noncomputable abbrev generalLinearScheme (n : ℕ) : Scheme.{u} :=
-  Spec (CommRingCat.of (generalLinearCoordinateRing.{u} n))
+noncomputable abbrev generalLinearScheme (n : ℕ) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (CommRingCat.of (generalLinearCoordinateRing.{u} n))
 
 /-- Evaluating the generic determinant at a matrix of values gives the determinant of that
 matrix. -/
@@ -222,25 +224,25 @@ lemma localizedPolynomialHomEquiv_mul_entry (n : ℕ) (A : Type u) [CommRing A]
 /-- Morphisms from a scheme to the general linear scheme are exactly homomorphisms from its
 coordinate ring to the ring of global sections.  This is
 `AlgebraicGeometry.specRingHomEquiv` at the coordinate ring of `GL_n`. -/
-noncomputable def schemeHomRingHomEquiv (n : ℕ) {X : Scheme.{u}} :
+noncomputable def schemeHomRingHomEquiv (n : ℕ) {X : AlgebraicGeometry.Scheme.{u}} :
     (X ⟶ generalLinearScheme.{u} n) ≃
-      (generalLinearCoordinateRing.{u} n →+* Scheme.Γ.obj (op X)) :=
+      (generalLinearCoordinateRing.{u} n →+* AlgebraicGeometry.Scheme.Γ.obj (op X)) :=
   specRingHomEquiv (generalLinearCoordinateRing.{u} n) X
 
 /-- The homomorphism attached to a composite `f ≫ g` is the homomorphism attached to `g`
 followed by the map on global sections induced by `f`. -/
-lemma schemeHomRingHomEquiv_comp (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma schemeHomRingHomEquiv_comp (n : ℕ) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ generalLinearScheme.{u} n) :
     schemeHomRingHomEquiv n (f ≫ g) =
-      (Scheme.Γ.map f.op).hom.comp (schemeHomRingHomEquiv n g) :=
+      (AlgebraicGeometry.Scheme.Γ.map f.op).hom.comp (schemeHomRingHomEquiv n g) :=
   specRingHomEquiv_comp (generalLinearCoordinateRing.{u} n) f g
 
 /-- The homomorphism attached to a morphism of affine schemes is the given coordinate-ring map
 followed by the global-sections isomorphism. -/
 lemma schemeHomRingHomEquiv_specMap (n : ℕ) {B : Type u} [CommRing B]
     (φ : generalLinearCoordinateRing.{u} n →+* B) :
-    schemeHomRingHomEquiv n (Spec.map (CommRingCat.ofHom φ)) =
-      (Scheme.ΓSpecIso (.of B)).inv.hom.comp φ :=
+    schemeHomRingHomEquiv n (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv.hom.comp φ :=
   specRingHomEquiv_specMap (generalLinearCoordinateRing.{u} n) φ
 
 /-- The invertible matrix attached to `ρ.comp φ` is the image under `ρ` of the invertible matrix
@@ -256,9 +258,9 @@ lemma localizedPolynomialHomEquiv_comp (n : ℕ) {A B : Type u} [CommRing A] [Co
 
 /-- The functor assigning to a scheme the group of invertible `n` by `n` matrices over its
 ring of global sections. -/
-def generalLinearGroupFunctor (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ GrpCat.{u} where
-  obj X := GrpCat.of (Matrix.GeneralLinearGroup (Fin n) (Scheme.Γ.obj X))
-  map f := GrpCat.ofHom (Matrix.GeneralLinearGroup.map (Scheme.Γ.map f).hom)
+def generalLinearGroupFunctor (n : ℕ) : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ GrpCat.{u} where
+  obj X := GrpCat.of (Matrix.GeneralLinearGroup (Fin n) (AlgebraicGeometry.Scheme.Γ.obj X))
+  map f := GrpCat.ofHom (Matrix.GeneralLinearGroup.map (AlgebraicGeometry.Scheme.Γ.map f).hom)
   map_id X := by
     ext A i j
     rfl
@@ -272,12 +274,12 @@ noncomputable def generalLinearRepresentableBy (n : ℕ) :
     Functor.RepresentableBy (generalLinearGroupFunctor.{u} n ⋙ forget GrpCat)
       (generalLinearScheme.{u} n) where
   homEquiv {X} := (schemeHomRingHomEquiv n).trans
-    (localizedPolynomialHomEquiv n (Scheme.Γ.obj (op X)))
+    (localizedPolynomialHomEquiv n (AlgebraicGeometry.Scheme.Γ.obj (op X)))
   homEquiv_comp {X Y} f g := by
-    change localizedPolynomialHomEquiv n (Scheme.Γ.obj (op X))
+    change localizedPolynomialHomEquiv n (AlgebraicGeometry.Scheme.Γ.obj (op X))
       (schemeHomRingHomEquiv n (f ≫ g)) =
-      Matrix.GeneralLinearGroup.map (Scheme.Γ.map f.op).hom
-        (localizedPolynomialHomEquiv n (Scheme.Γ.obj (op Y)) (schemeHomRingHomEquiv n g))
+      Matrix.GeneralLinearGroup.map (AlgebraicGeometry.Scheme.Γ.map f.op).hom
+        (localizedPolynomialHomEquiv n (AlgebraicGeometry.Scheme.Γ.obj (op Y)) (schemeHomRingHomEquiv n g))
     rw [schemeHomRingHomEquiv_comp]
     exact localizedPolynomialHomEquiv_comp n _ _
 
@@ -292,8 +294,8 @@ theorem generalLinearGroup_representableBy_generalLinearScheme (n : ℕ) :
 /-- The canonical structure morphism from the general linear scheme to the spectrum of the
 integers. -/
 noncomputable def generalLinearStructureMorphism (n : ℕ) :
-    generalLinearScheme.{u} n ⟶ Spec (.of (ULift.{u} ℤ)) :=
-  Spec.map (CommRingCat.ofHom
+    generalLinearScheme.{u} n ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)))
 
 /-- The tensor square of the coordinate ring, using its algebra structure over the integers. -/
@@ -306,7 +308,7 @@ noncomputable abbrev generalLinearTensorSquare (n : ℕ) : Type u :=
 /-- The general linear scheme over `Spec ℤ`, as a representing object for the general linear
 group functor on schemes over `Spec ℤ`. -/
 noncomputable def generalLinearOverRepresentableBy (n : ℕ) :
-    (((Over.forget (Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor.{u} n) ⋙
+    (((Over.forget (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor.{u} n) ⋙
         forget GrpCat).RepresentableBy
       (Over.mk (generalLinearStructureMorphism.{u} n)) := by
   let h := generalLinearRepresentableBy n
@@ -314,8 +316,8 @@ noncomputable def generalLinearOverRepresentableBy (n : ℕ) :
   · intro X
     let e : (X ⟶ Over.mk (generalLinearStructureMorphism.{u} n)) ≃
         (X.left ⟶ generalLinearScheme.{u} n) :=
-      { toFun f := (Over.forget (Spec (.of (ULift.{u} ℤ)))).map f
-        invFun f := Over.homMk f (specULiftZIsTerminal.hom_ext _ _)
+      { toFun f := (Over.forget (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).map f
+        invFun f := Over.homMk f (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
         left_inv f := by ext; rfl
         right_inv f := rfl }
     exact e.trans h.homEquiv
@@ -331,7 +333,7 @@ scheme. -/
 noncomputable instance generalLinearSchemeGrpObj (n : ℕ) :
     GrpObj (Over.mk (generalLinearStructureMorphism.{u} n)) :=
   GrpObj.ofRepresentableBy (Over.mk (generalLinearStructureMorphism.{u} n))
-    ((Over.forget (Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor.{u} n)
+    ((Over.forget (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor.{u} n)
     (generalLinearOverRepresentableBy n)
 
 /-- The multiplication of the general linear group object, read off through the representing
@@ -351,11 +353,11 @@ private lemma generalLinearMul_homEquiv (n : ℕ) :
 the coordinate ring. -/
 private lemma schemeHomRingHomEquiv_pullbackSpecIso_inv_fst (n : ℕ) :
     schemeHomRingHomEquiv n
-        ((pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
+        ((AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
           (generalLinearCoordinateRing.{u} n)).inv ≫ pullback.fst _ _) =
-      (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
         Algebra.TensorProduct.includeLeftRingHom := by
-  rw [pullbackSpecIso_inv_fst]
+  rw [AlgebraicGeometry.pullbackSpecIso_inv_fst]
   exact schemeHomRingHomEquiv_specMap (n := n) (B := generalLinearTensorSquare.{u} n)
     Algebra.TensorProduct.includeLeftRingHom
 
@@ -363,30 +365,30 @@ private lemma schemeHomRingHomEquiv_pullbackSpecIso_inv_fst (n : ℕ) :
 of the coordinate ring. -/
 private lemma schemeHomRingHomEquiv_pullbackSpecIso_inv_snd (n : ℕ) :
     schemeHomRingHomEquiv n
-        ((pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
+        ((AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
           (generalLinearCoordinateRing.{u} n)).inv ≫ pullback.snd _ _) =
-      (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
         Algebra.TensorProduct.includeRight.toRingHom := by
-  rw [pullbackSpecIso_inv_snd]
+  rw [AlgebraicGeometry.pullbackSpecIso_inv_snd]
   exact schemeHomRingHomEquiv_specMap (n := n) (B := generalLinearTensorSquare.{u} n)
     Algebra.TensorProduct.includeRight.toRingHom
 
 /-- The product of the matrices attached to the two inclusions into the tensor square has
 `(i, j)` entry `∑ k, xᵢₖ ⊗ xₖⱼ`. -/
 private lemma generalLinearTensorSquare_mul_entry (n : ℕ) (i j : Fin n) :
-    (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
       (((localizedPolynomialHomEquiv n
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))
-          ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
             Algebra.TensorProduct.includeLeftRingHom) *
         localizedPolynomialHomEquiv n
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))
-          ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
             Algebra.TensorProduct.includeRight.toRingHom) :
         Matrix.GeneralLinearGroup (Fin n)
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))) :
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))) :
         Matrix (Fin n) (Fin n)
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))) i j) =
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))) i j) =
       ∑ k : Fin n,
         @TensorProduct.tmul (ULift.{u} ℤ) CommRing.toCommSemiring
           (generalLinearCoordinateRing.{u} n) (generalLinearCoordinateRing.{u} n)
@@ -398,18 +400,18 @@ private lemma generalLinearTensorSquare_mul_entry (n : ℕ) (i j : Fin n) :
           (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
             (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (k, j))) := by
   have hc (x : generalLinearTensorSquare.{u} n) :
-      (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
-        ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom x) = x :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom x) = x :=
     by simp
   rw [localizedPolynomialHomEquiv_mul_entry n
-    (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))
-    ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+    (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
       Algebra.TensorProduct.includeLeftRingHom)
-    ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
       Algebra.TensorProduct.includeRight.toRingHom) i j]
-  refine (map_sum (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom _
+  refine (map_sum (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom _
     Finset.univ).trans (Finset.sum_congr rfl fun k _ => ?_)
-  refine (map_mul (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom _ _).trans
+  refine (map_mul (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom _ _).trans
     ((congrArg₂ (· * ·) (hc _) (hc _)).trans ?_)
   simp [Algebra.TensorProduct.includeLeftRingHom_apply,
     Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul]
@@ -419,10 +421,10 @@ the coordinate-ring homomorphism sending `xᵢⱼ` to `∑ k, xᵢₖ ⊗ xₖ�
 @[stacks 022W "multiplication"]
 theorem exists_multiplicationRingHom (n : ℕ) :
     ∃ f : generalLinearCoordinateRing.{u} n →+* generalLinearTensorSquare.{u} n,
-      ((pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
+      ((AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
           (generalLinearCoordinateRing.{u} n)).inv ≫
           μ[Over.mk (generalLinearStructureMorphism.{u} n)].left =
-            Spec.map (CommRingCat.ofHom f)) ∧
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) ∧
         ∀ i j : Fin n,
           f (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
               (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (i, j))) =
@@ -436,18 +438,18 @@ theorem exists_multiplicationRingHom (n : ℕ) :
                   (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (i, k)))
                 (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
                   (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (k, j))) := by
-  let h := (pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
+  let h := (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
       (generalLinearCoordinateRing.{u} n)).inv ≫
     μ[Over.mk (generalLinearStructureMorphism.{u} n)].left
   let g := schemeHomRingHomEquiv n h
   let f : generalLinearCoordinateRing.{u} n →+* generalLinearTensorSquare.{u} n :=
-    (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom.comp g
-  let X : Over (Spec (.of (ULift.{u} ℤ))) := Over.mk
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom.comp g
+  let X : Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := Over.mk
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (ULift.{u} ℤ) (generalLinearTensorSquare.{u} n))))
   let k : X ⟶ Over.mk (generalLinearStructureMorphism.{u} n) ⊗
       Over.mk (generalLinearStructureMorphism.{u} n) :=
-    Over.homMk (pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
+    Over.homMk (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (generalLinearCoordinateRing.{u} n)
       (generalLinearCoordinateRing.{u} n)).inv (by
         rw [Over.tensorObj_hom]
         exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
@@ -456,16 +458,16 @@ theorem exists_multiplicationRingHom (n : ℕ) :
   · apply (schemeHomRingHomEquiv n).injective
     rw [schemeHomRingHomEquiv_specMap]
     exact RingHom.ext fun x => (congrArg (fun q => q.hom (g x))
-      (Iso.hom_inv_id (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))))).symm
+      (Iso.hom_inv_id (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))))).symm
   have hpoint : localizedPolynomialHomEquiv n
-        (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n))))) g =
+        (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n))))) g =
       localizedPolynomialHomEquiv n
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))
-          ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
             Algebra.TensorProduct.includeLeftRingHom) *
         localizedPolynomialHomEquiv n
-          (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))
-          ((Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
+          (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).inv.hom.comp
             Algebra.TensorProduct.includeRight.toRingHom) := by
     rw [← schemeHomRingHomEquiv_pullbackSpecIso_inv_fst,
       ← schemeHomRingHomEquiv_pullbackSpecIso_inv_snd]
@@ -477,43 +479,43 @@ theorem exists_multiplicationRingHom (n : ℕ) :
     rw [α.homEquiv'_comp, α.homEquiv'_comp, α.homEquiv'_comp, generalLinearMul_homEquiv]
     exact map_mul _ _ _
   exact (congrArg (fun z : Matrix.GeneralLinearGroup (Fin n)
-      (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n))))) =>
-    (Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
+      (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n))))) =>
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (generalLinearTensorSquare.{u} n))).hom.hom
       ((z : Matrix (Fin n) (Fin n)
-        (Scheme.Γ.obj (op (Spec (.of (generalLinearTensorSquare.{u} n)))))) i j)) hpoint).trans
+        (AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (.of (generalLinearTensorSquare.{u} n)))))) i j)) hpoint).trans
     (generalLinearTensorSquare_mul_entry n i j)
 
 /-- The general linear group scheme over `S`, obtained by base change from `Spec ℤ`. -/
 @[stacks 022W "base_change"]
-noncomputable abbrev generalLinearBaseChange (n : ℕ) (S : Scheme.{u}) : Over S :=
-  (Over.pullback (specULiftZIsTerminal.from S)).obj
+noncomputable abbrev generalLinearBaseChange (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) : Over S :=
+  (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).obj
     (Over.mk (generalLinearStructureMorphism.{u} n))
 
 /-- The group of invertible matrices in global sections, functorially on schemes over `S`. -/
-noncomputable abbrev generalLinearGroupOverFunctor (n : ℕ) (S : Scheme.{u}) :
+noncomputable abbrev generalLinearGroupOverFunctor (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     (Over S)ᵒᵖ ⥤ GrpCat.{u} :=
   (Over.forget S).op ⋙ generalLinearGroupFunctor n
 
 /-- The generic `(i, j)` matrix entry as a global section of the integral general linear
 scheme. -/
 noncomputable def generalLinearCoordinateSection (n : ℕ) (i j : Fin n) :
-    Scheme.Γ.obj (Opposite.op (generalLinearScheme.{u} n)) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (generalLinearCoordinateRing.{u} n))).inv
+    AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (generalLinearScheme.{u} n)) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (generalLinearCoordinateRing.{u} n))).inv
       (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
         (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (i, j)))
 
 private lemma schemeHomRingHomEquiv_id (n : ℕ) :
     schemeHomRingHomEquiv n (𝟙 (generalLinearScheme.{u} n)) =
-      (Scheme.ΓSpecIso (CommRingCat.of (generalLinearCoordinateRing.{u} n))).inv.hom :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (generalLinearCoordinateRing.{u} n))).inv.hom :=
   specRingHomEquiv_id (generalLinearCoordinateRing.{u} n)
 
-private lemma schemeHomRingHomEquiv_coordinate (n : ℕ) {X : Scheme.{u}}
+private lemma schemeHomRingHomEquiv_coordinate (n : ℕ) {X : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ generalLinearScheme.{u} n) (i j : Fin n) :
     schemeHomRingHomEquiv n f
         (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
           (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (i, j))) =
-      (Scheme.Γ.map f.op).hom (generalLinearCoordinateSection n i j) := by
-  have hval := congrArg (fun φ : _ →+* Scheme.Γ.obj (Opposite.op X) =>
+      (AlgebraicGeometry.Scheme.Γ.map f.op).hom (generalLinearCoordinateSection n i j) := by
+  have hval := congrArg (fun φ : _ →+* AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X) =>
     φ (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
       (generalLinearCoordinateRing.{u} n) (MvPolynomial.X (i, j))))
     (schemeHomRingHomEquiv_comp n f (𝟙 _))
@@ -521,16 +523,16 @@ private lemma schemeHomRingHomEquiv_coordinate (n : ℕ) {X : Scheme.{u}}
 
 /-- Points of the base change are naturally points of the integral general linear scheme. -/
 @[stacks 022W "base_change"]
-noncomputable def baseChangePointsIsoGeneralLinearPoints (n : ℕ) (S : Scheme.{u}) :
+noncomputable def baseChangePointsIsoGeneralLinearPoints (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     yoneda.obj (generalLinearBaseChange n S) ≅
       (Over.forget S).op ⋙ yoneda.obj (generalLinearScheme n) :=
   NatIso.ofComponents (fun T =>
     Equiv.toIso
       { toFun := fun f => f.left ≫ pullback.fst (generalLinearStructureMorphism.{u} n)
-          (specULiftZIsTerminal.from S)
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)
         invFun := fun f =>
           Over.homMk
-            (pullback.lift f T.unop.hom (IsTerminal.hom_ext specULiftZIsTerminal _ _))
+            (pullback.lift f T.unop.hom (IsTerminal.hom_ext AlgebraicGeometry.specULiftZIsTerminal _ _))
             (pullback.lift_snd _ _ _)
         left_inv f := Over.OverMorphism.ext <| pullback.hom_ext
           (pullback.lift_fst _ _ _) ((pullback.lift_snd _ _ _).trans f.w.symm)
@@ -542,26 +544,27 @@ noncomputable def baseChangePointsIsoGeneralLinearPoints (n : ℕ) (S : Scheme.{
 
 /-- The pointwise map of the base-change comparison is composition with the first projection. -/
 @[stacks 022W "base_change"]
-theorem baseChangePointsIsoGeneralLinearPoints_hom_app (n : ℕ) (S : Scheme.{u})
+theorem baseChangePointsIsoGeneralLinearPoints_hom_app (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
     (T : (Over S)ᵒᵖ) (f : T.unop ⟶ generalLinearBaseChange n S) :
     (baseChangePointsIsoGeneralLinearPoints n S).hom.app T f =
       f.left ≫ pullback.fst (generalLinearStructureMorphism.{u} n)
-        (specULiftZIsTerminal.from S) := by
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) := by
   simp [baseChangePointsIsoGeneralLinearPoints]
 
 /-- Base change preserves the group-scheme structure of the general linear group. -/
 @[stacks 022W "base_change"]
-noncomputable instance generalLinearBaseChangeGrpObj (n : ℕ) (S : Scheme.{u}) :
+noncomputable instance generalLinearBaseChangeGrpObj (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     GrpObj (generalLinearBaseChange n S) := by
   unfold generalLinearBaseChange
   letI : GrpObj (Over.mk (generalLinearStructureMorphism.{u} n)) :=
     generalLinearSchemeGrpObj.{u} n
   exact Over.grpObjMkPullbackSnd (f := generalLinearStructureMorphism.{u} n)
-    (g := specULiftZIsTerminal.from S)
+    (g := AlgebraicGeometry.specULiftZIsTerminal.from S)
 
 end AlgebraicGeometry
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 open scoped CategoryTheory.MonObj
 
@@ -634,60 +637,62 @@ noncomputable def pullbackPointsMulEquiv (T : Over S₀) :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The group-valued points of the base change are the points of the integral general linear
 group over the base-changed scheme. -/
-noncomputable def pullbackYonedaGrpIso (n : ℕ) (S : Scheme.{u}) :
+noncomputable def pullbackYonedaGrpIso (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     yonedaGrpObj (generalLinearBaseChange n S) ≅
-      (Over.map (specULiftZIsTerminal.from S)).op ⋙
+      (Over.map (AlgebraicGeometry.specULiftZIsTerminal.from S)).op ⋙
         yonedaGrpObj (Over.mk (generalLinearStructureMorphism.{u} n)) := by
   refine NatIso.ofComponents (fun T =>
       (CategoryTheory.Over.pullbackPointsMulEquiv (T := T.unop)
-        (b := specULiftZIsTerminal.from S)
+        (b := AlgebraicGeometry.specULiftZIsTerminal.from S)
         (h := generalLinearStructureMorphism.{u} n)).toGrpIso) ?_
   intro X Y f
   ext g
   apply Over.OverMorphism.ext
   dsimp [CategoryTheory.Over.pullbackPointsMulEquiv, MulEquiv.toGrpIso, GrpCat.ofHom]
   exact Category.assoc f.unop.left g.left
-    (pullback.fst (generalLinearStructureMorphism.{u} n) (specULiftZIsTerminal.from S))
+    (pullback.fst (generalLinearStructureMorphism.{u} n) (AlgebraicGeometry.specULiftZIsTerminal.from S))
 
 /-- The group-valued points of the base-changed scheme are invertible matrices over global
 sections, naturally in the scheme over `S`. -/
 @[stacks 022W "base_change", sga "3 I 4.5" "GL_n representability"]
-noncomputable def baseChangeGroupPointsIso (n : ℕ) (S : Scheme.{u}) :
+noncomputable def baseChangeGroupPointsIso (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     yonedaGrpObj (generalLinearBaseChange n S) ≅ generalLinearGroupOverFunctor n S := by
   letI : GrpObj (Over.mk (generalLinearStructureMorphism.{u} n)) :=
     generalLinearSchemeGrpObj n
   exact (pullbackYonedaGrpIso n S) ≪≫ Functor.isoWhiskerLeft
-    (Over.map (specULiftZIsTerminal.from S)).op
+    (Over.map (AlgebraicGeometry.specULiftZIsTerminal.from S)).op
     (yonedaGrpObjIsoOfRepresentableBy
       (Over.mk (generalLinearStructureMorphism.{u} n))
-      ((Over.forget (Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor n)
+      ((Over.forget (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor n)
       (generalLinearOverRepresentableBy n))
 
 /-- The canonical comparison sends an `S`-point to the invertible matrix obtained by pulling
 back the generic coordinates from the integral general linear scheme. -/
 @[stacks 022W "base_change"]
-theorem baseChangeGroupPointsIso_hom_app (n : ℕ) (S : Scheme.{u})
+theorem baseChangeGroupPointsIso_hom_app (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
     (T : (Over S)ᵒᵖ) (f : T.unop ⟶ generalLinearBaseChange n S) (i j : Fin n) :
     ((baseChangeGroupPointsIso n S).hom.app T f).val i j =
-      (Scheme.Γ.map
+      (AlgebraicGeometry.Scheme.Γ.map
         (f.left ≫ pullback.fst (generalLinearStructureMorphism.{u} n)
-          (specULiftZIsTerminal.from S)).op).hom (generalLinearCoordinateSection n i j) := by
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)).op).hom (generalLinearCoordinateSection n i j) := by
   let e := yonedaGrpObjIsoOfRepresentableBy
     (Over.mk (generalLinearStructureMorphism.{u} n))
-    ((Over.forget (Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor n)
+    ((Over.forget (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).op ⋙ generalLinearGroupFunctor n)
     (generalLinearOverRepresentableBy n)
   let q := CategoryTheory.Over.pullbackPointsMulEquiv (T := T.unop)
-    (b := specULiftZIsTerminal.from S) (h := generalLinearStructureMorphism.{u} n) f
+    (b := AlgebraicGeometry.specULiftZIsTerminal.from S) (h := generalLinearStructureMorphism.{u} n) f
   change ((e.hom.app (Opposite.op ((Over.map
-      (specULiftZIsTerminal.from S)).obj T.unop)) q).val i j) = _
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)).obj T.unop)) q).val i j) = _
   dsimp [e, yonedaGrpObjIsoOfRepresentableBy, generalLinearOverRepresentableBy,
     generalLinearRepresentableBy, generalLinearGroupFunctor]
   exact (generalLinearOfLocalizedPolynomialHom_entry n _ _ i j).trans
     (schemeHomRingHomEquiv_coordinate n
       (f.left ≫ pullback.fst (generalLinearStructureMorphism.{u} n)
-        (specULiftZIsTerminal.from S)) i j)
+        (AlgebraicGeometry.specULiftZIsTerminal.from S)) i j)
 
 end AlgebraicGeometry
+end Stacks

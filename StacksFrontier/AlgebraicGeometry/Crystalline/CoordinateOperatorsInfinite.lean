@@ -84,6 +84,7 @@ says nothing about which elements of `Ω` are convergent sums of the `d x_i`.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -93,7 +94,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v uI w
 
@@ -265,3 +266,4 @@ end Exists
 end Crystalline
 
 end
+end Stacks

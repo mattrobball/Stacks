@@ -36,10 +36,11 @@ the derived category.
 * [Stacks Project, Tag 0E1U](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars StacksDraft.DegreewiseChase
 
 attribute [local instance] HasDerivedCategory.standard
@@ -191,3 +192,4 @@ end
 end Dualizing
 
 end
+end Stacks

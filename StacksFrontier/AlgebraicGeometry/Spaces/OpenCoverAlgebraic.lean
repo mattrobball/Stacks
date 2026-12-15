@@ -68,15 +68,17 @@ neither `AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact` nor
 * [Stacks Project, Tag 04VA](https://stacks.math.columbia.edu/tag/04VA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of an object of the site are fewer than the cutoff -/
 
@@ -104,7 +106,7 @@ private theorem mem_range_snd_of_lift
     refine yonedaEquiv.injective ?_
     simpa only [yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_naturality] using hw
   refine ⟨(BigFppfOver.toScheme B S hS).map (hrep.lift (yonedaEquiv.symm w) a hb) z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hrep.lift_snd]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hrep.lift_snd]
   exact hz
 
 /-- A relatively representable morphism of presheaves on the big fppf site over `S` which is
@@ -118,10 +120,10 @@ theorem Space.presheafSurjective_of_relativelyRepresentable
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hrep : yoneda.relativelyRepresentable f)
     (hloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have _ := hloc
-  have _ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hrep fun T g => ⟨fun x => ?_⟩
@@ -137,9 +139,9 @@ surjective étale morphism of the site, hence generates a covering sieve by
 `AlgebraicGeometry.singleton_mem_bigFppf_topology`, and the section lifts over it. -/
 theorem Space.isLocallySurjective_of_presheafSurjective_etale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f := by
   refine ⟨fun {T} y => ?_⟩
@@ -244,7 +246,7 @@ theorem isPullback_yoneda_clopen_piece {I : Type v}
     {Fᵢ : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, Fᵢ i ⟶ G)
     (hG : IsColimit (Cofan.mk G ι)) {U W : BigFppfOver B S hS} {i : I} (q : W ⟶ U)
-    (hq : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q))
+    (hq : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q))
     (x : G.obj.obj (op U)) (z : (Fᵢ i).obj.obj (op W))
     (hz : (ι i).hom.app (op W) z = G.obj.map q.op x)
     (huniv : ∀ (T : BigFppfOver B S hS) (t : T ⟶ U),
@@ -253,7 +255,7 @@ theorem isPullback_yoneda_clopen_piece {I : Type v}
     IsPullback (yoneda.map q) (yonedaEquiv.symm z) (yonedaEquiv.symm x) (ι i).hom := by
   have hqmono : Mono q := by
     have _ := hq
-    exact Functor.mono_of_mono_map (BigFppfOver.toScheme B S hS) (f := q) (IsOpenImmersion.mono _)
+    exact Functor.mono_of_mono_map (BigFppfOver.toScheme B S hS) (f := q) (AlgebraicGeometry.IsOpenImmersion.mono _)
   have hιmono : Mono (ι i) := Sheaf.mono_cofan_inj_bigFppfOver ι hG i
   have hinj : ∀ T : BigFppfOver B S hS, Function.Injective ((ι i).hom.app (op T)) :=
     fun T => CategoryTheory.Sheaf.injective_app_of_mono (ι i) T
@@ -313,7 +315,7 @@ maps `ι i ≫ g` to `F` rather than subfunctors of `F`; these maps are open imm
 monomorphisms, so this covers the source's subfunctors. -/
 @[stacks 02WR]
 theorem isAlgebraicSpace_of_open_cover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (I : Type v)
@@ -324,7 +326,7 @@ theorem isAlgebraicSpace_of_open_cover
     (hcoprod : IsColimit (Cofan.mk G ι))
     (g : G.obj ⟶ F)
     (hopen : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g))
     (hsurj : Presheaf.IsLocallySurjective
       (BigFppfOver.topology B S hS) g)
@@ -348,33 +350,33 @@ theorem isAlgebraicSpace_of_open_cover
         (hqUniv i)
   -- the pieces of the atlas are surjective étale charts of the members
   have hfiEtale : ∀ i, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf (fᵢ i) := fun i => by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf (fᵢ i) := fun i => by
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf.IsStableUnderBaseChange :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (hUi i) hfEtale
   -- and the composite with the inclusion of the member is étale over `F`
   have hlocalEtale : ∀ i, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf
       (yoneda.map (q i) ≫ f ≫ g) := fun i => by
     have hcomp : fᵢ i ≫ (ι i).hom ≫ g = yoneda.map (q i) ≫ f ≫ g := by
       simpa only [Category.assoc] using congrArg (fun k => k ≫ g) (hUi i).w.symm
     rw [← hcomp]
     have ho : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf ((ι i).hom ≫ g) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf ((ι i).hom ≫ g) :=
       MorphismProperty.relative_monotone (fun _ _ k hk => by
-        have _ : IsOpenImmersion (Tfun.map k) := hk
-        exact (inferInstance : Etale (Tfun.map k))) _ (hopen i)
+        have _ : AlgebraicGeometry.IsOpenImmersion (Tfun.map k) := hk
+        exact (inferInstance : AlgebraicGeometry.Etale (Tfun.map k))) _ (hopen i)
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).IsStableUnderComposition := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).IsStableUnderComposition := by
       refine ⟨fun {_ _ _} a b ha hb => ?_⟩
-      change Etale (Tfun.map (a ≫ b))
+      change AlgebraicGeometry.Etale (Tfun.map (a ≫ b))
       rw [Functor.map_comp]
-      have _ : Etale (Tfun.map a) := ha
-      have _ : Etale (Tfun.map b) := hb
+      have _ : AlgebraicGeometry.Etale (Tfun.map a) := ha
+      have _ : AlgebraicGeometry.Etale (Tfun.map b) := hb
       infer_instance
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         Tfun).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ _ _ (hfiEtale i) ho
@@ -387,13 +389,13 @@ theorem isAlgebraicSpace_of_open_cover
   have hdiag : yoneda.relativelyRepresentable (diag F) := by
     rw [Functor.relativelyRepresentable.diag_iff]
     intro T t
-    rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+    rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
     intro T' ξ
     set t' : yoneda.obj T' ⟶ F := yonedaEquiv.symm ξ with ht'def
     have hp : IsPullback (pullback.snd t' t) (pullback.fst t' t) t t' :=
       (IsPullback.of_hasPullback t' t).flip
     let HH : Sheaf J (Type u) := ⟨pullback t' t,
-      Presheaf.isSheaf_pullback J t' t
+      CategoryTheory.Presheaf.isSheaf_pullback J t' t
         (BigFppfOver.isSheaf_yoneda_obj B S hS T') (BigFppfOver.isSheaf_yoneda_obj B S hS T) hF⟩
     obtain ⟨idx, hidx⟩ := exists_chart_index_of_openCover ι g hcoprod hsurj
       (fun i => (hopen i).rep) T t
@@ -408,12 +410,12 @@ theorem isAlgebraicSpace_of_open_cover
         (by simpa only [Category.assoc] using ((hvRep x).isPullback t').w.symm)
     have hw : ∀ x, IsPullback ((hvRep x).fst t') (w x) (yoneda.map (k x))
         (pullback.snd t' t) := fun x =>
-      isPullback_chart_into_pullback ((hvRep x).isPullback t') hp
+      CategoryTheory.Limits.isPullback_chart_into_pullback ((hvRep x).isPullback t') hp
     -- the charts of the fibre product are open subobjects
     have _ : (openImmersionOver B S hS).IsStableUnderBaseChange := by
       refine ⟨fun {_ _ _ _} a b a' b' hs ha => ?_⟩
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @IsOpenImmersion.{u}) (hs.map Tfun) ha
+        (P := @AlgebraicGeometry.IsOpenImmersion.{u}) (hs.map Tfun) ha
     have _ : (openImmersionOver B S hS).presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hwOpen : ∀ x, (openImmersionOver B S hS).presheaf (w x) := fun x =>
@@ -424,8 +426,8 @@ theorem isAlgebraicSpace_of_open_cover
       prod.lift (yoneda.preimage ((hvRep x).fst t') ≫ k x) ((hvRep x).snd t')
     have hmMono : ∀ x, Mono (m x) := fun x => by
       have hkMono : Mono (k x) := by
-        have _ : IsOpenImmersion (Tfun.map (k x)) := (hopen (idx x)).property_snd t
-        exact Tfun.mono_of_mono_map (IsOpenImmersion.mono _)
+        have _ : AlgebraicGeometry.IsOpenImmersion (Tfun.map (k x)) := (hopen (idx x)).property_snd t
+        exact Tfun.mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
       refine ⟨fun {Z} a b hab => ?_⟩
       have hfst : a ≫ yoneda.preimage ((hvRep x).fst t') =
           b ≫ yoneda.preimage ((hvRep x).fst t') := by
@@ -439,11 +441,11 @@ theorem isAlgebraicSpace_of_open_cover
       · simpa only [Functor.map_comp, Functor.map_preimage] using
           congrArg (fun y => yoneda.map y) hfst
       · simpa only [Functor.map_comp] using congrArg (fun y => yoneda.map y) hsnd
-    have hμ : max (2 ^ #(Tfun.obj (T ⨯ T') : Type u)) (Tfun.obj (T ⨯ T')).size < B.cutoff :=
+    have hμ : max (2 ^ #(Tfun.obj (T ⨯ T') : Type u)) (AlgebraicGeometry.Scheme.size (Tfun.obj (T ⨯ T'))) < B.cutoff :=
       Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit
         (T ⨯ T').left.property
-    have hWSize : ∀ x, (Tfun.obj (Wc x)).size ≤
-        max (2 ^ #(Tfun.obj (T ⨯ T') : Type u)) (Tfun.obj (T ⨯ T')).size := fun x => by
+    have hWSize : ∀ x, (AlgebraicGeometry.Scheme.size (Tfun.obj (Wc x))) ≤
+        max (2 ^ #(Tfun.obj (T ⨯ T') : Type u)) (AlgebraicGeometry.Scheme.size (Tfun.obj (T ⨯ T'))) := fun x => by
       have _ : Mono (m x) := hmMono x
       have _ : Mono (Tfun.map (m x)) := inferInstance
       exact Scheme.size_le_of_mono (Tfun.map (m x))
@@ -484,10 +486,10 @@ theorem isAlgebraicSpace_of_open_cover
     Functor.relativelyRepresentable.of_diag hdiag _
   refine ⟨hF, hdiag, U, f ≫ g, ?_, ?_⟩
   · exact Space.presheafSurjective_of_relativelyRepresentable (f ≫ g) hfgRep hfgLoc
-  · have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  · have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).RespectsIso :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).RespectsIso :=
       MorphismProperty.RespectsIso.inverseImage _ _
     refine MorphismProperty.relative_of_snd hfgRep fun T t => ?_
     set V := hfgRep.pullback t with hV
@@ -498,10 +500,10 @@ theorem isAlgebraicSpace_of_open_cover
     have hsq : ∀ i, IsPullback (Tfun.map (pullback.fst (q i) r))
         (Tfun.map (pullback.snd (q i) r)) (Tfun.map (q i)) (Tfun.map r) := fun i =>
       (IsPullback.of_hasPullback (q i) r).map Tfun
-    have hbOpen : ∀ i, IsOpenImmersion (Tfun.map (pullback.snd (q i) r)) := fun i =>
+    have hbOpen : ∀ i, AlgebraicGeometry.IsOpenImmersion (Tfun.map (pullback.snd (q i) r)) := fun i =>
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @IsOpenImmersion.{u}) (hsq i) (hqOpen i)
-    have hbEtale : ∀ i, Etale (Tfun.map (pullback.snd (q i) r ≫ p)) := fun i => by
+        (P := @AlgebraicGeometry.IsOpenImmersion.{u}) (hsq i) (hqOpen i)
+    have hbEtale : ∀ i, AlgebraicGeometry.Etale (Tfun.map (pullback.snd (q i) r ≫ p)) := fun i => by
       have hpb : IsPullback (yoneda.map (pullback.fst (q i) r))
           (yoneda.map (pullback.snd (q i) r) ≫ yoneda.map p)
           (yoneda.map (q i) ≫ (f ≫ g)) t :=
@@ -514,30 +516,30 @@ theorem isAlgebraicSpace_of_open_cover
       rw [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion]
       obtain ⟨i, y, hy⟩ := hqCov (Tfun.map r x)
       obtain ⟨c, hc⟩ : x ∈ Set.range (pullback.snd (Tfun.map (q i)) (Tfun.map r)) :=
-        (IsOpenImmersion.range_pullbackSnd (Tfun.map (q i)) (Tfun.map r)).ge ⟨y, hy⟩
+        (AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd (Tfun.map (q i)) (Tfun.map r)).ge ⟨y, hy⟩
       refine ⟨i, (hsq i).isoPullback.inv c, ?_⟩
       calc (Tfun.map (pullback.snd (q i) r)) ((hsq i).isoPullback.inv c)
           = (pullback.snd (Tfun.map (q i)) (Tfun.map r))
             ((hsq i).isoPullback.hom ((hsq i).isoPullback.inv c)) := by
-            simpa only [← Scheme.Hom.comp_apply, Category.assoc] using
+            simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc] using
               congrArg (fun φ : Tfun.obj (pullback (q i) r) ⟶ Tfun.obj V =>
                 φ ((hsq i).isoPullback.inv c)) (hsq i).isoPullback_hom_snd.symm
         _ = (pullback.snd (Tfun.map (q i)) (Tfun.map r)) c := by simp
         _ = x := hc
-    have _ : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
-    refine IsZariskiLocalAtSource.of_iSup_eq_top
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top
       (fun i : I => (Tfun.map (pullback.snd (q i) r)).opensRange) hbCover fun i => ?_
     set e : ((Tfun.map (pullback.snd (q i) r)).opensRange).toScheme ≅
         Tfun.obj (pullback (q i) r) :=
-      IsOpenImmersion.isoOfRangeEq ((Tfun.map (pullback.snd (q i) r)).opensRange).ι
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((Tfun.map (pullback.snd (q i) r)).opensRange).ι
         (Tfun.map (pullback.snd (q i) r)) (by simp) with he
     have hfac : e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p) =
         ((Tfun.map (pullback.snd (q i) r)).opensRange).ι ≫ Tfun.map p := by
       rw [Functor.map_comp, ← Category.assoc]
       exact congrArg (fun y => y ≫ Tfun.map p)
-        (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
-    have hcomp : Etale (e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p)) := by
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
+    have hcomp : AlgebraicGeometry.Etale (e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p)) := by
       have _ := hbEtale i
       infer_instance
     rw [hfac] at hcomp
@@ -546,3 +548,4 @@ theorem isAlgebraicSpace_of_open_cover
 end AlgebraicGeometry
 
 end
+end Stacks

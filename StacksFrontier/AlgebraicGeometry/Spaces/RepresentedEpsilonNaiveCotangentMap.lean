@@ -66,6 +66,7 @@ adjunct is the square `AlgebraicGeometry.Space.representedEpsilonNaiveCotangentS
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
 attribute [local instance]
@@ -73,22 +74,23 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- `ε_*` on sheaves of commutative rings, in its site form: restriction along
 `AlgebraicGeometry.Space.representedEpsilonFunctor`. -/
 abbrev representedEpsilonCommRingPushforward (U : BigFppfOver B S hS) :
     Sheaf (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J CommRingCat.{u} ⥤
-      Sheaf ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J CommRingCat.{u} :=
+      Sheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J CommRingCat.{u} :=
   @Functor.sheafPushforwardContinuous _ _ _ _ (representedEpsilonFunctor B S hS U) CommRingCat.{u}
     _ _ _ (isContinuous_representedEpsilonFunctor B S hS U)
 
@@ -97,14 +99,14 @@ abbrev representedEpsilonCommRingPushforward (U : BigFppfOver B S hS) :
 `AlgebraicGeometry.Space.representedEpsilonBaseRingMap`, read in the site form of `ε_*`. -/
 def representedEpsilonBaseRingAdjunct :
     (inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ⟶
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ⟶
       (representedEpsilonCommRingPushforward B S hS U).obj
         ((inverseImageCommRingFunctor
             (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O) :=
   ((commRingImageAdjunction (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).homEquiv
       _ _ (representedEpsilonBaseRingMap B S hS φ)) ≫
-    (@restrictionCommRingIso _ _ _ _ ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    (@restrictionCommRingIso _ _ _ _ (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J _
       (representedEpsilonFunctor B S hS U) (isContinuous_representedEpsilonFunctor B S hS U)
       ((inverseImageCommRingFunctor
@@ -147,7 +149,7 @@ theorem representedEpsilonPushforwardSquare_commutes :
     ((representedEpsilonCommRingPushforward B S hS U).map
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).fSharpInverseImage)
     (@restrictionCommRingIso_naturality _ _ _ _
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J _ _ _
       (representedEpsilonFunctor B S hS U) (isContinuous_representedEpsilonFunctor B S hS U) _ _
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).fSharpInverseImage).symm
@@ -158,12 +160,12 @@ of `X₀`, for `f_0^{-1}𝒪_{Y₀}` the inverse image of sheaves of commutative
 morphism of Zariski topoi of `f₀` and `f_0^♯` the structure map of `f₀` in inverse-image form. -/
 def representedZariskiToposNaiveCotangentComplex :
     CochainComplex (_root_.SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)) ℤ :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)) ℤ :=
   Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u + 1}
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
     ((inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O
     (representedZariskiSchemeHom B S hS φ).fSharpInverseImage
 
 /-- `NL_{𝒪_{X₀}/f_0^{-1}𝒪_{Y₀}}` with module sections in `Type (u + 1)` is the topos model
@@ -178,9 +180,9 @@ theorem representedZariskiNaiveCotangentComplex_eq :
 `AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexULiftIso` for `f₀`. -/
 def representedZariskiNaiveCotangentComplexIso :
     representedZariskiToposNaiveCotangentComplex B S hS φ ≅
-      ((_root_.SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}
+      ((SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}
         (R := Stacks.SheafOfModules.Tensor.ringSheaf
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)).mapHomologicalComplex
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
         (Scheme.naiveCotangentComplex ((BigFppfOver.toScheme B S hS).map φ)) :=
   Scheme.Hom.toposNaiveCotangentComplexULiftIso ((BigFppfOver.toScheme B S hS).map φ)
@@ -211,7 +213,7 @@ def representedEpsilonNaiveCotangentPushforwardMap :
         (ComplexShape.up ℤ)).obj (representedSpaceNaiveCotangentComplex B S hS φ) :=
   @Stacks.SheafOfModules.naiveCotangentComplexPushforwardSquareMap.{u, u, u, u + 1, u, u}
     _ _ _ _
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
     (representedEpsilonFunctor B S hS U) (isContinuous_representedEpsilonFunctor B S hS U)
     _ _ _
@@ -221,8 +223,8 @@ def representedEpsilonNaiveCotangentPushforwardMap :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O
     (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).fSharpInverseImage
     ((inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O
     (representedZariskiSchemeHom B S hS φ).fSharpInverseImage
     (representedEpsilonBaseRingAdjunct B S hS φ)
     (representedToZariskiRingedToposSiteHom B S hS U).fSharp
@@ -231,16 +233,16 @@ def representedEpsilonNaiveCotangentPushforwardMap :
 /-- Sheafification of abelian presheaves with sections in `Type (u + 1)` on the Zariski site of
 `X₀`. -/
 theorem hasSheafify_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
-    HasSheafify ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    HasSheafify (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
 
 /-- Weak equivalences of abelian presheaves with sections in `Type (u + 1)` on the Zariski site
 of `X₀` are the locally bijective morphisms. -/
 theorem wEqualsLocallyBijective_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J.WEqualsLocallyBijective
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J.WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
 
@@ -255,9 +257,9 @@ def representedEpsilonNaiveCotangentMap :
     ((representedEpsilonModulePullback B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (representedZariskiToposNaiveCotangentComplex B S hS φ) ⟶
       representedSpaceNaiveCotangentComplex B S hS φ :=
-  ((@Adjunction.mapHomologicalComplex _ _ _
+  ((@CategoryTheory.Adjunction.mapHomologicalComplex _ _ _
       (SheafOfModules.instAbelian.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)) _
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)) _
       (SheafOfModules.instAbelian.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O))
       _ _ _ _ (representedEpsilonModuleAdjunction B S hS U) _
@@ -268,3 +270,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

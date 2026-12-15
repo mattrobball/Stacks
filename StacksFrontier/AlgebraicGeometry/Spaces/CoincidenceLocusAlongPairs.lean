@@ -47,9 +47,10 @@ coincidence locus.
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -74,13 +75,14 @@ theorem exists_mem_specializes_of_mem_closure_of_isOpen {X : Type*} [Topological
   exact ⟨y, (hy.mem_open_set_iff hO).2 hne, hy.specializes hxt⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A specialization of points of a scheme is dominated by a valuation ring.** For a
 specialization `x ⤳ y` in a scheme `G` there are a valuation ring `A` and a ring map
 `φ : Γ(G) ⟶ A` such that `φ r ≠ 0` when `x ∈ D(r)`, and `y ∈ D(r)` when `φ r` is a unit: the
 generic point of `Spec A` goes to `x` and the closed point to `y`. The valuation ring is a
 valuation subring of the residue field of `x` dominating the stalk at `y`. -/
-theorem Scheme.exists_valuationRing_of_specializes (G : Scheme.{u}) {x y : G} (h : x ⤳ y) :
+theorem Scheme.exists_valuationRing_of_specializes (G : AlgebraicGeometry.Scheme.{u}) {x y : G} (h : x ⤳ y) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : ValuationRing A)
       (φ : Γ(G, ⊤) →+* A),
       (∀ r, x ∈ G.basicOpen r → φ r ≠ 0) ∧ (∀ r, IsUnit (φ r) → y ∈ G.basicOpen r) := by
@@ -107,13 +109,13 @@ theorem Scheme.exists_valuationRing_of_specializes (G : Scheme.{u}) {x y : G} (h
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- On an affine étale chart, the global sections of the chart ideal sheaf of a closed subspace
 are its defining ideal. -/
 theorem chartKer_ideal_top_eq_definingIdealAt (Z : ClosedSubspaces B S hS X.obj)
-    (V : SmallEtale B S hS X.obj) [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
-    (chartKer B S hS X Z V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩ =
+    (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    (chartKer B S hS X Z V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
       definingIdealAt B S hS X Z (op V) := by
   rw [chartKer_eq, ker_rep_snd_eq_ofIdealTop_definingIdealAt]
   exact Stacks.Divisors.ideal_ofIdealTop_top _ _
@@ -121,15 +123,15 @@ theorem chartKer_ideal_top_eq_definingIdealAt (Z : ClosedSubspaces B S hS X.obj)
 /-- On an affine étale chart, the global sections of the chart ideal sheaf of an intersection of
 two closed subspaces are the sum of those of the two. -/
 theorem chartKer_ideal_top_schemeTheoreticIntersection (C L : ClosedSubspaces B S hS X.obj)
-    (V : SmallEtale B S hS X.obj) [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     (chartKer B S hS X (schemeTheoreticIntersection B S hS X.obj X.property C L) V.obj.hom).ideal
-        ⟨⊤, isAffineOpen_top _⟩ =
-      (chartKer B S hS X C V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩ ⊔
-        (chartKer B S hS X L V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩ := by
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
+      (chartKer B S hS X C V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⊔
+        (chartKer B S hS X L V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
   rw [chartKer_ideal_top_eq_definingIdealAt, chartKer_ideal_top_eq_definingIdealAt,
     chartKer_ideal_top_eq_definingIdealAt]
   exact definingIdealAt_inf_of_isAffine B S hS X C L (A := V)
-    (show IsAffine (chartScheme V) from ‹IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)›)
+    (show AlgebraicGeometry.IsAffine (chartScheme V) from ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)›)
 
 /-- **The coincidence criterion along a pair of arcs.** Let `C` and `L` be closed subspaces of
 `X` with intersection `E = C ∩ L`, and let `V_a`, `V_b` be affine étale charts of `X` on which
@@ -142,22 +144,22 @@ Over a valuation ring dominating the specialization, the ideals of `C` and of `E
 the two arcs agree, because the ideals of a valuation ring are totally ordered; the arc criterion
 `AlgebraicGeometry.Space.mem_coincidenceLocus_of_mem_map` concludes. -/
 theorem mem_coincidenceLocus_or_of_specializes (C L : ClosedSubspaces B S hS X.obj)
-    (Va Vb : SmallEtale B S hS X.obj) [IsAffine ((BigFppfOver.toScheme B S hS).obj Va.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Vb.obj.left)] {ta tb}
+    (Va Vb : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Va.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vb.obj.left)] {ta tb}
     (hta : (chartKer B S hS X (schemeTheoreticIntersection B S hS X.obj X.property C L)
         Va.obj.hom).ideal
-      ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {ta})
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {ta})
     (htb : (chartKer B S hS X (schemeTheoreticIntersection B S hS X.obj X.property C L)
         Vb.obj.hom).ideal
-      ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {tb})
-    {G : Scheme.{u}} (ma : G ⟶ (BigFppfOver.toScheme B S hS).obj Va.obj.left)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {tb})
+    {G : AlgebraicGeometry.Scheme.{u}} (ma : G ⟶ (BigFppfOver.toScheme B S hS).obj Va.obj.left)
     (mb : G ⟶ (BigFppfOver.toScheme B S hS).obj Vb.obj.left)
-    (hLa : ((chartKer B S hS X L Va.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map ma.appTop.hom ≤
-      ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map ma.appTop.hom ⊔
-        ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map mb.appTop.hom)
-    (hLb : ((chartKer B S hS X L Vb.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map mb.appTop.hom ≤
-      ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map ma.appTop.hom ⊔
-        ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map mb.appTop.hom)
+    (hLa : ((chartKer B S hS X L Va.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map ma.appTop.hom ≤
+      ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map ma.appTop.hom ⊔
+        ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map mb.appTop.hom)
+    (hLb : ((chartKer B S hS X L Vb.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map mb.appTop.hom ≤
+      ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map ma.appTop.hom ⊔
+        ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map mb.appTop.hom)
     {x y : G} (hxy : x ⤳ y)
     (hxa : ma x ∈ ((BigFppfOver.toScheme B S hS).obj Va.obj.left).basicOpen ta)
     (hxb : mb x ∈ ((BigFppfOver.toScheme B S hS).obj Vb.obj.left).basicOpen tb)
@@ -167,20 +169,20 @@ theorem mem_coincidenceLocus_or_of_specializes (C L : ClosedSubspaces B S hS X.o
         coincidenceLocus B S hS X C (schemeTheoreticIntersection B S hS X.obj X.property C L) ∨
       pointsMap B S hS _ Vb.obj.hom wb ∈
         coincidenceLocus B S hS X C (schemeTheoreticIntersection B S hS X.obj X.property C L) := by
-  obtain ⟨A, _, _, _, φ, hφ0, hφu⟩ := G.exists_valuationRing_of_specializes hxy
-  have key : ∀ (V : SmallEtale B S hS X.obj) [IsAffine
+  obtain ⟨A, _, _, _, φ, hφ0, hφu⟩ := (AlgebraicGeometry.Scheme.exists_valuationRing_of_specializes G hxy)
+  have key : ∀ (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
       (t : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
       (_ : (chartKer B S hS X (schemeTheoreticIntersection B S hS X.obj X.property C L)
           V.obj.hom).ideal
-        ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t})
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t})
       (m : G ⟶ (BigFppfOver.toScheme B S hS).obj V.obj.left)
       (_ : m x ∈ ((BigFppfOver.toScheme B S hS).obj V.obj.left).basicOpen t)
       (w : points B S hS (yoneda.obj V.obj.left)) (_ : pointsToScheme B S hS _ w = m y)
-      (_ : (((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map
+      (_ : (((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map
           m.appTop.hom).map φ ⊔
-          (((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map m.appTop.hom).map φ =
-        (((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map m.appTop.hom).map φ),
+          (((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map m.appTop.hom).map φ =
+        (((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map m.appTop.hom).map φ),
       pointsMap B S hS _ V.obj.hom w ∈
         coincidenceLocus B S hS X C (schemeTheoreticIntersection B S hS X.obj X.property C L) := by
     intro V _ t ht m hm w hw hsup
@@ -190,20 +192,20 @@ theorem mem_coincidenceLocus_or_of_specializes (C L : ClosedSubspaces B S hS X.o
       exact le_sup_left
     · refine IsLeftCancelMulZero.mul_left_cancel_of_ne_zero (hφ0 _ ?_)
       change x ∈ G.basicOpen (m.app ⊤ t)
-      rw [← Scheme.preimage_basicOpen]
+      rw [← AlgebraicGeometry.Scheme.preimage_basicOpen]
       exact hm
     · have e : Ideal.map (φ.comp m.appTop.hom)
-            ((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩) =
+            ((chartKer B S hS X C V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) =
           Ideal.map (φ.comp m.appTop.hom) ((chartKer B S hS X
             (schemeTheoreticIntersection B S hS X.obj X.property C L) V.obj.hom).ideal
-              ⟨⊤, isAffineOpen_top _⟩) := by
+              ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) := by
         rw [chartKer_ideal_top_schemeTheoreticIntersection, Ideal.map_sup,
           ← Ideal.map_map, ← Ideal.map_map, hsup]
       rw [e, ht]
       exact Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self t)
     · intro r hr
       have : y ∈ G.basicOpen (m.app ⊤ r) := hφu _ hr
-      rw [← Scheme.preimage_basicOpen] at this
+      rw [← AlgebraicGeometry.Scheme.preimage_basicOpen] at this
       rwa [hw]
   have hNa := Ideal.map_mono (f := φ) hLa
   have hNb := Ideal.map_mono (f := φ) hLb
@@ -226,7 +228,7 @@ coincidence locus of `C` and `E`.
 The proof reads the situation on an affine étale chart of `W` lying over affine étale charts of
 `X` at `c₁ w` and `c₂ w` on which `E` is principal; there `w` is a specialization of a point of
 `O`, and `AlgebraicGeometry.Space.mem_coincidenceLocus_or_of_specializes` applies. -/
-theorem mem_coincidenceLocus_or_of_mem_closure (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem mem_coincidenceLocus_or_of_mem_closure (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} (hN : IsNoetherian B S hS hZ W.obj) (c₁ c₂ : W ⟶ X)
     (C L : ClosedSubspaces B S hS X.obj)
     (hE : IsEffectiveCartierDivisor B S hS X
@@ -275,17 +277,17 @@ theorem mem_coincidenceLocus_or_of_mem_closure (hZ : B.Contains (⊤_ Scheme.{u}
   let Q := hVb.rep.pullback τb
   let k : Q ⟶ U₀ := hVb.rep.snd τb ≫ hVa.rep.snd τa
   have hk : k = hVb.rep.snd τb ≫ hVa.rep.snd τa := rfl
-  have hket : Etale (T.map k) := by
+  have hket : AlgebraicGeometry.Etale (T.map k) := by
     rw [hk, Functor.map_comp]
-    have h1 : Etale (T.map (hVb.rep.snd τb)) := hVb.property_snd τb
-    have h2 : Etale (T.map (hVa.rep.snd τa)) := hVa.property_snd τa
+    have h1 : AlgebraicGeometry.Etale (T.map (hVb.rep.snd τb)) := hVb.property_snd τb
+    have h2 : AlgebraicGeometry.Etale (T.map (hVa.rep.snd τa)) := hVa.property_snd τa
     infer_instance
   let Gc : SmallEtale B S hS W.obj :=
     ⟨CostructuredArrow.mk (yoneda.map k ≫ σ₀), etale_comp_of_scheme B S hS k σ₀ hket hσe⟩
-  obtain ⟨A, hA, hyA, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨A, hA, hyA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show pointsToScheme B S hS Q qab ∈ (⊤ : (T.obj Q).Opens) from trivial)
   let G₀ : SmallEtale B S hS W.obj := (chartOpens B S hS Gc).obj A
-  have haff : IsAffine (T.obj G₀.obj.left) := hA
+  have haff : AlgebraicGeometry.IsAffine (T.obj G₀.obj.left) := hA
   let ι : G₀.obj.left ⟶ Q := chartOpenOverι B S hS Gc A
   have hG₀ : G₀.obj.hom = yoneda.map ι ≫ yoneda.map k ≫ σ₀ := rfl
   let ma : G₀.obj.left ⟶ Va.obj.left := ι ≫ hVb.rep.snd τb ≫ hVa.rep.fst' τa
@@ -325,26 +327,26 @@ theorem mem_coincidenceLocus_or_of_mem_closure (hZ : B.Contains (⊤_ Scheme.{u}
     have h2 := (e.symm.preimage_closure (pointsMap B S hS _ G₀.obj.hom ⁻¹' O)).symm ▸
       (show g ∈ e.symm ⁻¹' closure (pointsMap B S hS _ G₀.obj.hom ⁻¹' O) from h1)
     exact h2
-  have : IsLocallyNoetherian (T.obj G₀.obj.left) :=
-    (exists_atlas_iff_forall_etale B S hS W.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj G₀.obj.left) :=
+    (exists_atlas_iff_forall_etale B S hS W.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)
       W.property).mp hN.2.2 G₀.obj.left G₀.obj.hom G₀.property
   have : AlgebraicGeometry.IsNoetherian (T.obj G₀.obj.left) := {}
   obtain ⟨x, hxO, hxg⟩ := exists_mem_specializes_of_mem_closure_of_isOpen hO''open hgcl
   -- the generic point avoids `E` on both charts
-  have hoff : ∀ (V : SmallEtale B S hS X.obj) [IsAffine (T.obj V.obj.left)] (t)
-      (_ : (chartKer B S hS X E V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t})
+  have hoff : ∀ (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (T.obj V.obj.left)] (t)
+      (_ : (chartKer B S hS X E V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t})
       (m : G₀.obj.left ⟶ V.obj.left),
       pointsMap B S hS _ V.obj.hom (pointsMap B S hS _ (yoneda.map m) (e.symm x)) ∉
         subspacePointSet B S hS X.obj E.val →
       T.map m x ∈ (T.obj V.obj.left).basicOpen t := by
     intro V _ t ht m hx
     rw [mem_subspacePointSet_iff_mem_support_chartKer, pointsToScheme_pointsMap_yoneda, he,
-      Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, isAffineOpen_top _⟩) trivial, ht]
+      AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) trivial, ht]
       at hx
     by_contra hnot
-    refine hx ((Scheme.mem_zeroLocus_iff _ _ _).2 fun f hf hfx => hnot ?_)
+    refine hx ((AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).2 fun f hf hfx => hnot ?_)
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 hf
-    rw [Scheme.basicOpen_mul] at hfx
+    rw [AlgebraicGeometry.Scheme.basicOpen_mul] at hfx
     exact hfx.2
   have hxa := hoff Va ta hta' ma (by rw [← hcomp c₁ Va ma hpa]; exact hO₁ _ hxO)
   have hxb := hoff Vb tb htb' mb (by rw [← hcomp c₂ Vb mb hpb]; exact hO₂ _ hxO)
@@ -353,26 +355,26 @@ theorem mem_coincidenceLocus_or_of_mem_closure (hZ : B.Contains (⊤_ Scheme.{u}
     (preimageClosedSubspace c₂ C) (A := G₀) haff
   have eC₁ := definingIdealAt_preimage_eq_map B S hS c₁ C Va G₀ ma hpa
   have eC₂ := definingIdealAt_preimage_eq_map B S hS c₂ C Vb G₀ mb hpb
-  have key : ∀ (c : W ⟶ X) (V : SmallEtale B S hS X.obj) [IsAffine (T.obj V.obj.left)]
+  have key : ∀ (c : W ⟶ X) (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (T.obj V.obj.left)]
       (m : G₀.obj.left ⟶ V.obj.left) (hm : yoneda.map m ≫ V.obj.hom = G₀.obj.hom ≫ c.hom)
       (_ : (preimageClosedSubspace c₁ C).val ⊓ (preimageClosedSubspace c₂ C).val ≤
         (preimageClosedSubspace c L).val),
-      ((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map (T.map m).appTop.hom ≤
-        ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map (T.map ma).appTop.hom ⊔
-          ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map
+      ((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map (T.map m).appTop.hom ≤
+        ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map (T.map ma).appTop.hom ⊔
+          ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map
             (T.map mb).appTop.hom := by
     intro c V _ m hm hle
     have eL := definingIdealAt_preimage_eq_map B S hS c L V G₀ m hm
     have hanti := definingIdealAt_antitone B S hS W
       (schemeTheoreticIntersection B S hS W.obj W.property (preimageClosedSubspace c₁ C)
         (preimageClosedSubspace c₂ C)) (preimageClosedSubspace c L) hle G₀
-    have s1 : ((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map
+    have s1 : ((chartKer B S hS X L V.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map
         (T.map m).appTop.hom = definingIdealAt B S hS W (preimageClosedSubspace c L) (op G₀) :=
       (congrArg _ (chartKer_ideal_top_eq_definingIdealAt B S hS X L V)).trans eL.symm
     have s2 : definingIdealAt B S hS W (schemeTheoreticIntersection B S hS W.obj W.property
         (preimageClosedSubspace c₁ C) (preimageClosedSubspace c₂ C)) (op G₀) =
-        ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map (T.map ma).appTop.hom ⊔
-          ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, isAffineOpen_top _⟩).map
+        ((chartKer B S hS X C Va.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map (T.map ma).appTop.hom ⊔
+          ((chartKer B S hS X C Vb.obj.hom).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map
             (T.map mb).appTop.hom := by
       rw [hinf]
       exact congrArg₂ (· ⊔ ·)
@@ -396,3 +398,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

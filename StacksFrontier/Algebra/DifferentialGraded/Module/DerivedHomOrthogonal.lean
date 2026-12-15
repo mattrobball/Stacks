@@ -48,9 +48,10 @@ the pointwise right derived functor is supplied by the resolutions, whose existe
   [Tag 09KU](https://stacks.math.columbia.edu/tag/09KU).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -59,6 +60,7 @@ attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHom
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {H : Type u₃} [Category.{v₃} H]
@@ -70,7 +72,7 @@ theorem isIso_app_of_bijective_of_isRightDerivedFunctor (F : C ⥤ H) (L : C ⥤
     {RF : D ⥤ H} (α : F ⟶ L ⋙ RF) [RF.IsRightDerivedFunctor α W] (I : C)
     (h : ∀ Y : C, Function.Bijective (L.map : (Y ⟶ I) → (L.obj Y ⟶ L.obj I))) :
     IsIso (α.app I) := by
-  simpa using (isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor RF α W
+  simpa using (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor RF α W
     (L.obj I)).isIso_ι_app_of_isTerminal _ (costructuredArrowMkIdIsTerminal L I h)
 
 end CategoryTheory.Functor
@@ -91,8 +93,8 @@ theorem hasPointwiseRightDerivedFunctor_of_exists_quasiIso_rightOrthogonal
         (acyclic' A).rightOrthogonal ((toHomotopyCategory A).obj I)) :
     F.HasPointwiseRightDerivedFunctor (quasiIsomorphisms' A) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms']
-  exact (acyclic' A).hasPointwiseRightDerivedFunctor_of_rightOrthogonal_resolutions F
-    (exists_trW_rightOrthogonal_of_exists_quasiIso_rightOrthogonal A hres)
+  exact (CategoryTheory.ObjectProperty.hasPointwiseRightDerivedFunctor_of_rightOrthogonal_resolutions (acyclic' A) F
+    (exists_trW_rightOrthogonal_of_exists_quasiIso_rightOrthogonal A hres))
 
 /-- The localization functor of `K(A, d)` at the quasi-isomorphisms is a localization functor
 for the multiplicative system attached to the acyclic modules. -/
@@ -123,7 +125,7 @@ theorem isIso_app_of_rightOrthogonal (F : HomotopyCategory A ⥤ H)
     {I : HomotopyCategory A} (hI : (acyclic' A).rightOrthogonal I) :
     IsIso (α.app I) :=
   have := hasPointwiseRightDerivedFunctor_of_exists_quasiIso_rightOrthogonal A F hres
-  Functor.isIso_app_of_bijective_of_isRightDerivedFunctor F (quasiIsomorphisms' A).Q
+  CategoryTheory.Functor.isIso_app_of_bijective_of_isRightDerivedFunctor F (quasiIsomorphisms' A).Q
     (quasiIsomorphisms' A) α I (quasiIsomorphismsQ_map_bijective_of_rightOrthogonal A hI)
 
 namespace DerivedHomData
@@ -162,3 +164,4 @@ end DerivedHomData
 end DifferentialGradedModule
 
 end
+end Stacks

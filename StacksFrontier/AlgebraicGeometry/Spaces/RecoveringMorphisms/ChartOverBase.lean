@@ -62,13 +62,15 @@ The proof has three steps.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
@@ -77,7 +79,7 @@ attribute [local instance] smallEtaleTopology_subcanonical
 /-- **Morphisms of schemes out of an étale chart are determined on a covering sieve** of the
 small étale site. -/
 theorem SmallEtale.eq_of_mem_topology {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {U : SmallEtale B S hS F} {Z : Scheme.{u}} {a b : chartSch U ⟶ Z} {R : Sieve U}
+    {U : SmallEtale B S hS F} {Z : AlgebraicGeometry.Scheme.{u}} {a b : chartSch U ⟶ Z} {R : Sieve U}
     (hR : R ∈ SmallEtale.topology B S hS F U)
     (h : ∀ ⦃V : SmallEtale B S hS F⦄ (i : V ⟶ U), R i →
       (BigFppfOver.toScheme B S hS).map i.hom.left ≫ a =
@@ -87,7 +89,7 @@ theorem SmallEtale.eq_of_mem_topology {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   have hsh :=
     (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op_comp_isSheaf_of_isSheaf_type
     (SmallEtale.topology B S hS F)
-    (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (J := Scheme.fpqcTopology)
+    (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (J := AlgebraicGeometry.Scheme.fpqcTopology)
       (yoneda.obj Z))
   exact (hsh R hR).isSeparatedFor.ext fun V i hi ↦ h i hi
 
@@ -218,7 +220,7 @@ theorem chartRingHom_chartFiberSection (V : SmallEtale B S hS Y.obj) (U : SmallE
     (c : (chartFiber B S hS f V).toFunctor.obj (op U)) :
     chartRingHom (smallEtaleRingedToposHom B S hS f) V U
         ((chartFiberSection f V).app (op U) c) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.val).op := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.val).op := by
   ext b
   refine (chartRingHom_apply _ V U _ b).trans ?_
   have key : ∀ b' : (setO Y).obj.obj (op V),
@@ -254,8 +256,8 @@ theorem chartSchemeHom_comp_inclusion_map_of_section
         (Y := smallEtaleRingedTopos B S hS Q) (Z := smallEtaleRingedTopos B S hS A)
         (smallEtaleRingedToposHom B S hS pQ) ψ)
       (smallEtaleRingedToposHom B S hS pP))
-    (V : SmallEtale B S hS Q.obj) [IsAffine (chartSch V)] (W : SmallEtale B S hS A.obj)
-    [IsAffine (chartSch W)] (σ : (invRep (smallEtaleRingedToposHom B S hS pQ) W).obj.obj (op V))
+    (V : SmallEtale B S hS Q.obj) [AlgebraicGeometry.IsAffine (chartSch V)] (W : SmallEtale B S hS A.obj)
+    [AlgebraicGeometry.IsAffine (chartSch W)] (σ : (invRep (smallEtaleRingedToposHom B S hS pQ) W).obj.obj (op V))
     (U : SmallEtale B S hS P.obj) (s : (invRep ψ V).obj.obj (op U)) :
     chartSchemeHom ψ V U s ≫ B.inclusion.map V.obj.left.hom = B.inclusion.map U.obj.left.hom := by
   let τ := (ψ.toToposHom.inverseImage.map
@@ -263,8 +265,8 @@ theorem chartSchemeHom_comp_inclusion_map_of_section
   have hcomp : chartSchemeHom ψ V U s ≫ chartSchemeHom (smallEtaleRingedToposHom B S hS pQ) W V σ =
       chartSchemeHom (smallEtaleRingedToposHom B S hS pP) W U
         ((t.symm.inverseImageIso.hom.app _).hom.app (op U) τ) := by
-    apply ext_of_isAffine
-    rw [Scheme.Hom.comp_appTop, chartSchemeHom_appTop, chartSchemeHom_appTop,
+    apply AlgebraicGeometry.ext_of_isAffine
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop, chartSchemeHom_appTop,
       chartSchemeHom_appTop, ← chartRingHom_eq_of_twoIso t, chartRingHom_comp]
   rw [← isChartOverBase_smallEtaleRingedToposHom pQ W V σ, ← Category.assoc, hcomp]
   exact isChartOverBase_smallEtaleRingedToposHom pP W U _
@@ -281,8 +283,8 @@ theorem isChartOverBase_of_twoCompatible
     IsChartOverBase ψ := by
   intro V _ U s
   let pQs := smallEtaleRingedToposHom B S hS pQ
-  let good : SmallEtale B S hS Q.obj → Prop := fun V₀ ↦ IsAffine (chartSch V₀) ∧
-    ∃ (W : SmallEtale B S hS A.obj) (_ : IsAffine (chartSch W)),
+  let good : SmallEtale B S hS Q.obj → Prop := fun V₀ ↦ AlgebraicGeometry.IsAffine (chartSch V₀) ∧
+    ∃ (W : SmallEtale B S hS A.obj) (_ : AlgebraicGeometry.IsAffine (chartSch W)),
       Nonempty ((invRep pQs W).obj.obj (op V₀))
   let R : Sieve V :=
     { arrows := fun V'' j ↦ ∃ (V₀ : SmallEtale B S hS Q.obj) (k : V'' ⟶ V₀) (j₀ : V₀ ⟶ V),
@@ -293,20 +295,20 @@ theorem isChartOverBase_of_twoCompatible
   have hsub : ∀ W : SmallEtale B S hS A.obj,
       Subsingleton ((⊤_ Sheaf (SmallEtale.topology B S hS A.obj) (Type u)).obj.obj (op W)) :=
     fun W ↦ @Unique.instSubsingleton _
-      (Functor.uniqueTerminalObj (P := Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS A.obj)
+      (CategoryTheory.Functor.uniqueTerminalObj (P := CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS A.obj)
         (op W)))
   have hRmem : R ∈ SmallEtale.topology B S hS Q.obj V := by
-    obtain ⟨T, hT, hTs⟩ := Sheaf.exists_locally_lift_of_adjunction pQs.toToposHom.adj
+    obtain ⟨T, hT, hTs⟩ := CategoryTheory.Sheaf.exists_locally_lift_of_adjunction pQs.toToposHom.adj
       (Z := ⊤_ Sheaf (SmallEtale.topology B S hS A.obj) (Type u))
-      (ι := {W : SmallEtale B S hS A.obj // IsAffine (chartSch W)}) (fun W ↦ W.val)
-      (fun W ↦ (Functor.uniqueTerminalObj (P := Sheaf.sectionsFunctor.{u}
+      (ι := {W : SmallEtale B S hS A.obj // AlgebraicGeometry.IsAffine (chartSch W)}) (fun W ↦ W.val)
+      (fun W ↦ (CategoryTheory.Functor.uniqueTerminalObj (P := CategoryTheory.Sheaf.sectionsFunctor.{u}
           (SmallEtale.topology B S hS A.obj) (op W.val))).default)
       (fun W' z ↦ by
         refine ⟨_, generate_ofArrows_affineOpens_mem_topology W', fun W'' i hi ↦ ?_⟩
         obtain ⟨_, φ, _, ⟨O⟩, rfl⟩ := hi
         exact ⟨⟨chartOpenRestriction B S hS A.obj W' O.val, O.property⟩, φ, (hsub W'').elim _ _⟩)
-      (Functor.uniqueTerminalObj (P := pQs.toToposHom.inverseImage ⋙
-        Sheaf.sectionsFunctor (SmallEtale.topology B S hS Q.obj) (op V))).default
+      (CategoryTheory.Functor.uniqueTerminalObj (P := pQs.toToposHom.inverseImage ⋙
+        CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Q.obj) (op V))).default
     refine GrothendieckTopology.transitive _ hT R fun V' i hi ↦ ?_
     obtain ⟨⟨W, hW⟩, σ, -⟩ := hTs i hi
     refine GrothendieckTopology.superset_covering _ ?_
@@ -317,7 +319,7 @@ theorem isChartOverBase_of_twoCompatible
       ⟨O.property, W, hW,
           ⟨(invRep pQs W).obj.map (chartOpenRestrictionHom B S hS Q.obj V' O.val).op σ⟩⟩,
       (Category.assoc _ _ _).symm⟩
-  obtain ⟨T, hT, hTs⟩ := Sheaf.exists_covering_lift_of_adjunction ψ.toToposHom.adj hRmem s
+  obtain ⟨T, hT, hTs⟩ := CategoryTheory.Sheaf.exists_covering_lift_of_adjunction ψ.toToposHom.adj hRmem s
   refine SmallEtale.eq_of_mem_topology hT fun U' i hi ↦ ?_
   obtain ⟨V'', _, ⟨V₀, k, j₀, ⟨hV₀, W, hW, ⟨σ⟩⟩, rfl⟩, s', hs'⟩ := hTs i hi
   let s'' := (ψ.toToposHom.inverseImage.map
@@ -334,3 +336,4 @@ theorem isChartOverBase_of_twoCompatible
 end TwoCompatible
 
 end AlgebraicGeometry.Space
+end Stacks

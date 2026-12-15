@@ -118,8 +118,8 @@ declaration below states it.  Four inputs are missing, each verified absent:
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -129,7 +129,7 @@ universe u v w d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 section Underived
 
@@ -160,9 +160,9 @@ unfolding to `Sheaf.toRingCat` at reducible transparency. -/
 @[ega "I 9.1.1" "more general", ega "IV 8.2.7" "case A = O_S"]
 theorem isQuasicoherentOnSite_sheafTensor
     (M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).obj
-      N).IsQuasicoherentOnSite :=
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N)) :
+    (IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).obj
+      N)) :=
   @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite
     _ _ X.J (AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat X) _ _
     X.O M N hM hN
@@ -181,15 +181,15 @@ module is: in degree zero it *is* the module, and in every other degree it is a 
 which is quasi-coherent with no weak Serre hypothesis. -/
 theorem isQuasicoherentOnSite_homology_single
     (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
-    (hM : M.IsQuasicoherentOnSite) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
+    (hM : (IsQuasicoherentOnSite M)) (n : ℤ) :
+    (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
       ((DerivedCategory.singleFunctor
-        (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M)).IsQuasicoherentOnSite := by
+        (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M))) := by
   rcases eq_or_ne n 0 with rfl | hn
-  · exact _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+  · exact IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso
         (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).app M).symm hM
-  · refine _root_.SheafOfModules.IsQuasicoherentOnSite.of_isZero ?_
+  · refine IsQuasicoherentOnSite.of_isZero ?_
     rcases lt_or_gt_of_ne hn with h | h
     · exact DerivedCategory.isZero_of_isGE _ 0 n h
     · exact DerivedCategory.isZero_of_isLE _ 0 n h
@@ -198,15 +198,15 @@ theorem isQuasicoherentOnSite_homology_single
 are quasi-coherent. -/
 private theorem homology_isQuasicoherentOnSite_of_iso_single
     (M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
-    (hMq : M.IsQuasicoherentOnSite) (hNq : N.IsQuasicoherentOnSite)
+    (hMq : (IsQuasicoherentOnSite M)) (hNq : (IsQuasicoherentOnSite N))
     {K : DerivedCategory (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)}
     (e : K ≅ (DerivedCategory.singleFunctor
       (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).obj N))
     (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
-      K).IsQuasicoherentOnSite :=
-  _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+    (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
+      K)) :=
+  IsQuasicoherentOnSite.of_iso
     ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).mapIso
       e).symm
     (isQuasicoherentOnSite_homology_single
@@ -262,13 +262,13 @@ theorem isQuasicoherentOnSite_homology_tensor_single (T : DerivedTensorProduct.{
     (M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (hM : IsKFlat X.O
       ((CochainComplex.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M))
-    (hMq : M.IsQuasicoherentOnSite) (hNq : N.IsQuasicoherentOnSite) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
+    (hMq : (IsQuasicoherentOnSite M)) (hNq : (IsQuasicoherentOnSite N)) (n : ℤ) :
+    (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
         ((T.tensor.obj
             ((DerivedCategory.singleFunctor
               (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M)).obj
           ((DerivedCategory.singleFunctor
-            (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj N))).IsQuasicoherentOnSite :=
+            (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj N)))) :=
   homology_isQuasicoherentOnSite_of_iso_single M N hMq hNq (T.tensorSingleIso M N hM) n
 
 /-- **Stacks 08F5 for two modules placed in degree zero, the right one K-flat, on a ringed
@@ -279,13 +279,13 @@ theorem isQuasicoherentOnSite_homology_tensor_single' (T : DerivedTensorProduct.
     (M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (hN : IsKFlat X.O
       ((CochainComplex.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj N))
-    (hMq : M.IsQuasicoherentOnSite) (hNq : N.IsQuasicoherentOnSite) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
+    (hMq : (IsQuasicoherentOnSite M)) (hNq : (IsQuasicoherentOnSite N)) (n : ℤ) :
+    (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) n).obj
         ((T.tensor.obj
             ((DerivedCategory.singleFunctor
               (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj M)).obj
           ((DerivedCategory.singleFunctor
-            (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj N))).IsQuasicoherentOnSite :=
+            (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj N)))) :=
   homology_isQuasicoherentOnSite_of_iso_single M N hMq hNq (T.tensorSingleIso' M N hN) n
 
 end Tensor
@@ -296,17 +296,17 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-  [HasDerivedCategory.{d} (Modules.{u, u} B S hS F hF)]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+  [HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-    (smallEtaleRingedSite B S hS F hF).O).Additive]
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-    (smallEtaleRingedSite B S hS F hF).O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u, u} B S hS F hF) ℤ),
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj M).Additive]
+  [∀ (K L : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS F hF).O)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)
       (ComplexShape.up ℤ)]
 
 /-- **Stacks 08F5 for two quasi-coherent modules placed in degree zero, the left one K-flat.**
@@ -321,36 +321,36 @@ the full subcategory on, so no new predicate appears.  The content is
 small étale ringed site of `X`; the general case of Stacks 08F5 is not proved, and the module
 docstring records the four missing inputs. -/
 @[stacks 08F5 "the case of two quasi-coherent modules placed in degree zero, the left one K-flat"]
-theorem derivedQuasicoherent_derivedTensor_single
-    (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
-    (M N : Modules.{u, u} B S hS F hF)
-    (hM : Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS F hF).O
-      ((CochainComplex.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj M))
-    (hMq : M.IsQuasicoherentOnSite) (hNq : N.IsQuasicoherentOnSite) :
-    DerivedCategoryB.derivedCategoryB
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_derivedTensor_single
+    (T : DerivedTensorProduct.{u + 1, u, u, d} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF))
+    (M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hM : Stacks.SheafOfModules.IsKFlat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O
+      ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj M))
+    (hMq : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hNq : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    Stacks.DerivedCategoryB.derivedCategoryB
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))
       ((T.tensor.obj
-          ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj M)).obj
-        ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj N)) :=
+          ((DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj M)).obj
+        ((DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj N)) :=
   fun n => T.isQuasicoherentOnSite_homology_tensor_single M N hM hMq hNq n
 
 /-- **Stacks 08F5 for two quasi-coherent modules placed in degree zero, the right one K-flat.**
 The mirror of `AlgebraicGeometry.Space.derivedQuasicoherent_derivedTensor_single`, read through
 `Stacks.SheafOfModules.DerivedTensorProduct.isQuasicoherentOnSite_homology_tensor_single'`. -/
 @[stacks 08F5 "the case of two quasi-coherent modules placed in degree zero, the right one K-flat"]
-theorem derivedQuasicoherent_derivedTensor_single'
-    (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
-    (M N : Modules.{u, u} B S hS F hF)
-    (hN : Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS F hF).O
-      ((CochainComplex.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj N))
-    (hMq : M.IsQuasicoherentOnSite) (hNq : N.IsQuasicoherentOnSite) :
-    DerivedCategoryB.derivedCategoryB
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_derivedTensor_single'
+    (T : DerivedTensorProduct.{u + 1, u, u, d} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF))
+    (M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hN : Stacks.SheafOfModules.IsKFlat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O
+      ((CochainComplex.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj N))
+    (hMq : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hNq : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    Stacks.DerivedCategoryB.derivedCategoryB
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))
       ((T.tensor.obj
-          ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj M)).obj
-        ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj N)) :=
+          ((DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj M)).obj
+        ((DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) 0).obj N)) :=
   fun n => T.isQuasicoherentOnSite_homology_tensor_single' M N hN hMq hNq n
 
 end AlgebraicGeometry.Space

@@ -90,15 +90,17 @@ would otherwise be read at the second.  This is the same device as
   of a chain of immersions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inclusion of defining ideal sheaves of a chain of closed subspaces -/
 
@@ -114,7 +116,7 @@ factors through `𝓘_Z`. -/
 def definingIdealSheafHomOfLe (hZY : Z.val ≤ Y.val) :
     (definingIdealSheaf B S hS X Y).toSheafOfModules ⟶
       (definingIdealSheaf B S hS X Z).toSheafOfModules :=
-  (definingIdealSheaf B S hS X Z).factorThru (definingIdealSheaf B S hS X Y).ι
+  (SheafOfModules.Submodule.factorThru (definingIdealSheaf B S hS X Z) (definingIdealSheaf B S hS X Y).ι)
     fun U x ↦ definingIdealSheaf_antitone B S hS X Z Y hZY U x.property
 
 /-- The inclusion of defining ideal sheaves is compatible with their inclusions into `𝒪_X`. -/
@@ -122,7 +124,7 @@ def definingIdealSheafHomOfLe (hZY : Z.val ≤ Y.val) :
 theorem definingIdealSheafHomOfLe_comp_ι (hZY : Z.val ≤ Y.val) :
     definingIdealSheafHomOfLe B S hS Y Z hZY ≫ (definingIdealSheaf B S hS X Z).ι =
       (definingIdealSheaf B S hS X Y).ι :=
-  (definingIdealSheaf B S hS X Z).factorThru_ι _ _
+  (SheafOfModules.Submodule.factorThru_ι (definingIdealSheaf B S hS X Z) _ _)
 
 /-- The inclusion of defining ideal sheaves is a monomorphism, its composite with the
 monomorphism `𝓘_Z ⊆ 𝒪_X` being the monomorphism `𝓘_Y ⊆ 𝒪_X`. -/
@@ -251,3 +253,4 @@ end Kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,15 +23,17 @@ spelling of that criterion.
 * [Stacks Project, Tag 04U3](https://stacks.math.columbia.edu/tag/04U3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {A C : QCohObject B S hS} (m : A ⟶ C)
 
 /-- An arrow of quasi-coherent modules is strongly cartesian if and only if its canonical
@@ -45,3 +47,4 @@ theorem qcohHom_isStronglyCartesian_iff :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -100,7 +100,7 @@ theorem module_finite_stalk_pushforward {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFi
       (TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx f.c s).symm
   have : IsLocalizedModule (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
       (IsScalarTower.toAlgHom Γ(X, U) Γ(X', f ⁻¹ᵁ U) _).toLinearMap :=
-    isLocalizedModule_iff_isLocalization.mpr (hU.isLocalization_pushforwardStalk f hx)
+    isLocalizedModule_iff_isLocalization.mpr ((AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk (hU := hU) f hx))
   exact Module.Finite.of_isLocalizedModule (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
     (IsScalarTower.toAlgHom Γ(X, U) Γ(X', f ⁻¹ᵁ U) _).toLinearMap
 

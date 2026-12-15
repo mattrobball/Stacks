@@ -28,7 +28,7 @@ This is the local step of the proof of the second sentence of [Stacks, Tag 0EA2]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
@@ -72,14 +72,14 @@ theorem isIso_of_epi_of_isDualizingModule {X : Scheme.{u}} [IsLocallyNoetherian 
       have : @Epi (SheafOfModules X.ringCatSheaf) _ _ _ ψ :=
         ⟨fun g₁ g₂ h => (inferInstance : Epi ψ).left_cancellation g₁ g₂ h⟩
       have hs : Function.Surjective
-          (stalkLinearMap (SheafOfModules.unit X.ringCatSheaf) ω ψ x) :=
+          (Root.AlgebraicGeometry.stalkLinearMap (SheafOfModules.unit X.ringCatSheaf) ω ψ x) :=
         Stacks.SheafOfModules.StalkEpiMono.stalk_surjective_of_epi (O := X.ringCatSheaf) ψ x
       obtain ⟨z, hz⟩ := exists_ne (0 : ω.presheaf.stalk x)
       obtain ⟨y, rfl⟩ := hs z
       obtain ⟨U, hxU, r, rfl⟩ := TopCat.Presheaf.exists_germ_eq
         (Scheme.Modules.presheaf (SheafOfModules.unit X.ringCatSheaf)) y
       apply hz
-      refine (stalkLinearMap_germ (SheafOfModules.unit X.ringCatSheaf) ω ψ U x hxU r).trans ?_
+      refine (AlgebraicGeometry.stalkLinearMap_germ (SheafOfModules.unit X.ringCatSheaf) ω ψ U x hxU r).trans ?_
       change ω.presheaf.germ U x hxU (Scheme.Modules.Hom.app ψ U r) = 0
       rw [hgerm x U hxU r, h0, smul_zero]
     refine Stacks.RegularSequence.mono_of_injective_app ψ fun U => ?_
@@ -113,28 +113,28 @@ normalized relative to `ω_A = A` (`DualizingNormalization`: `f^!(A) ≅ ω_X` i
 canonical map `𝒪_X = f^*Ã ⟶ ω_X` is surjective by [Stacks, Tag 0B64] (3), hence an
 isomorphism (`Stacks.Duality.isIso_of_epi_of_isDualizingModule`, the blowup being normal), so
 `f^!(A) ≅ 𝒪_X` in degree zero. -/
-theorem nonempty_relativeDualizingComplex_blowUp_iso_unit (S : RationalSingularitySituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.nonempty_relativeDualizingComplex_blowUp_iso_unit (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
     (hgor : letI : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-      Dualizing.IsGorensteinLocalRing S.A)
-    (hnot : ¬ IsRegularLocalRing S.A) (ωX : (BlowUpDualizing.blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-        BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+      Stacks.Dualizing.IsGorensteinLocalRing S.A)
+    (hnot : ¬ IsRegularLocalRing S.A) (ωX : (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A).Modules)
+    (N : letI : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+        Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
       letI : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-      (rationalSingularitySituationBlowUp S).DualizingNormalization (ModuleCat.of S.A S.A) ωX) :
+      (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).DualizingNormalization (ModuleCat.of S.A S.A) ωX) :
     letI : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-    Nonempty (((rationalSingularitySituationBlowUp S).relativeDualizingComplex
+    Nonempty (((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).relativeDualizingComplex
         (ModuleCat.of S.A S.A)).obj ≅
-      (DerivedCategory.singleFunctor (rationalSingularitySituationBlowUp S).X.Modules 0).obj
-        (SheafOfModules.unit (rationalSingularitySituationBlowUp S).X.ringCatSheaf)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
-    BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
+      (DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X.Modules 0).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X.ringCatSheaf)) := by
+  let : IsLocallyNoetherian (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X :=
+    Stacks.AlgebraicGeometry.BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
   let : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-  let T := rationalSingularitySituationBlowUp S
+  let T := Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S
   have hωA := Stacks.Duality.isDualizingRingModule_self_of_isGorensteinLocalRing S.A hgor
-  have hepi := BlowUpDualizing.epi_normalizedPullbackMap S hnot _ hωA ωX N
+  have hepi := Stacks.AlgebraicGeometry.BlowUpDualizing.epi_normalizedPullbackMap S hnot _ hωA ωX N
   let e : @Iso T.X.Modules _ (SheafOfModules.unit T.X.ringCatSheaf)
       ((Scheme.Modules.pullback T.f).obj (tilde (ModuleCat.of S.A S.A))) :=
-    (Scheme.Modules.pullbackUnitIso T.f).symm ≪≫
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso T.f).symm ≪≫
       (Scheme.Modules.pullback T.f).mapIso (tildeSelf (R := CommRingCat.of S.A)).symm
   let ψ : SheafOfModules.unit T.X.ringCatSheaf ⟶ ωX :=
     e.hom ≫ T.normalizedPullbackMap hωA N.normalizedIso
@@ -148,19 +148,19 @@ theorem nonempty_relativeDualizingComplex_blowUp_iso_unit (S : RationalSingulari
 unconditionally: `f^!(A) ≅ 𝒪_X` in degree zero for the blowup `f` of `Spec(A)` in the maximal
 ideal, `A` Gorenstein and not regular in Situation [Stacks, Tag 0B4W]. The normalized dualizing
 module exists by [Stacks, Tag 0AA3] for the blowup (`dualizingNormalizationBlowUp`). -/
-theorem nonempty_relativeDualizingComplex_blowUp_iso_unit_of_isGorenstein
-    (S : RationalSingularitySituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.nonempty_relativeDualizingComplex_blowUp_iso_unit_of_isGorenstein
+    (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
     (hgor : letI : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-      Dualizing.IsGorensteinLocalRing S.A)
+      Stacks.Dualizing.IsGorensteinLocalRing S.A)
     (hnot : ¬ IsRegularLocalRing S.A) :
     letI : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-    Nonempty (((rationalSingularitySituationBlowUp S).relativeDualizingComplex
+    Nonempty (((Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).relativeDualizingComplex
         (ModuleCat.of S.A S.A)).obj ≅
-      (DerivedCategory.singleFunctor (rationalSingularitySituationBlowUp S).X.Modules 0).obj
-        (SheafOfModules.unit (rationalSingularitySituationBlowUp S).X.ringCatSheaf)) :=
+      (DerivedCategory.singleFunctor (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X.Modules 0).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.rationalSingularitySituationBlowUp S).X.ringCatSheaf)) :=
   let : IsNoetherianRing S.A := S.nagata.isNoetherianRing
-  nonempty_relativeDualizingComplex_blowUp_iso_unit S hgor hnot _
-    (dualizingNormalizationBlowUp S
+  Stacks.AlgebraicGeometry.RationalSingularitySituation.nonempty_relativeDualizingComplex_blowUp_iso_unit S hgor hnot _
+    (Stacks.AlgebraicGeometry.RationalSingularitySituation.dualizingNormalizationBlowUp S
       (Stacks.Duality.isDualizingRingModule_self_of_isGorensteinLocalRing S.A hgor))
 
 end AlgebraicGeometry.RationalSingularitySituation

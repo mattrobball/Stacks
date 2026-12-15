@@ -31,9 +31,11 @@ right derived functors by
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -51,10 +53,11 @@ theorem quasiIso_mapHomologicalComplex_of_isZero_rightDerived (G : A ⥤ B) [G.A
     QuasiIso ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
   let := HasDerivedCategory.standard A
   let := HasDerivedCategory.standard B
-  exact G.quasiIso_mapHomologicalComplex_of_rightAcyclic φ hK hL
+  exact (quasiIso_mapHomologicalComplex_of_rightAcyclic G φ hK hL
     (fun n ↦ (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived G _).2
       (hKac n))
     (fun n ↦ (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived G _).2
-      (hLac n))
+      (hLac n)))
 
 end CategoryTheory.Functor
+end Stacks

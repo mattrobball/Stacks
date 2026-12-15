@@ -153,7 +153,7 @@ public theorem isCoherent_gluedModules_ofModules [IsLocallyNoetherian S] (hU : i
       t j k hj hk (t i j hi hj s) = t i k hi hk s)
     (hq : ∀ i, ((N i).restrict (U i).ι).IsQuasicoherent)
     (hf : ∀ i, ((N i).restrict (U i).ι).IsFiniteType) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       (OModuleGlueData.ofModules (U := U) N t tm tt).gluedModules := by
   have := isQuasicoherent_gluedModules_ofModules hU N t tm tt hq
   have := isFiniteType_gluedModules_ofModules hU N t tm tt hf

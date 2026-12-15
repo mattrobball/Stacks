@@ -47,13 +47,15 @@ equivalence to zero within `T`.
 * [Stacks Project, Tag 0EQ8](https://stacks.math.columbia.edu/tag/0EQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -265,3 +267,4 @@ theorem isRationallyEquivalentToZero_finsum_max {I : Type w}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

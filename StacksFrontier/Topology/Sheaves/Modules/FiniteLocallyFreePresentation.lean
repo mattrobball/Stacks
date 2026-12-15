@@ -28,6 +28,7 @@ has an associated quasi-coherent datum whose relations are indexed by the empty 
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -35,6 +36,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v u₁
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
@@ -69,3 +71,4 @@ theorem IsFiniteLocallyFreeOfRank.isFinitePresentation (M : _root_.SheafOfModule
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

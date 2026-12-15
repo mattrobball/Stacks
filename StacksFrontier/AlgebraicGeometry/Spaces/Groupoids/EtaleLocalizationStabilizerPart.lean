@@ -75,15 +75,17 @@ share it unchanged.
 * [Stacks Project, Tag 0DTB](https://stacks.math.columbia.edu/tag/0DTB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A homeomorphism carries open and closed subsets to open and closed subsets. -/
 private theorem isClopen_image_homeomorph {α β : Type*} [TopologicalSpace α]
@@ -93,7 +95,7 @@ private theorem isClopen_image_homeomorph {α β : Type*} [TopologicalSpace α]
 
 /-- A point of the fibre of `f` over `y` at which `f` is quasi-finite is an open and closed
 point of that fibre. -/
-theorem isClopen_singleton_fiber_of_quasiFiniteAt (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
+theorem isClopen_singleton_fiber_of_quasiFiniteAt (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y)
     (x : f.fiber y) (hx : f.QuasiFiniteAt (f.fiberι y x)) :
     IsClopen ({x} : Set (f.fiber y)) := by
   have hfx : f (f.fiberι y x) = y := (f.fiberHomeo y x).property
@@ -104,7 +106,7 @@ theorem isClopen_singleton_fiber_of_quasiFiniteAt (f : X ⟶ Y) [LocallyOfFinite
       rw [Set.image_singleton]
       exact congrArg _ (Subtype.ext (by simp))
     exact himage ▸ (isClopen_image_homeomorph (f.fiberHomeo (f (f.fiberι y x)))).mpr
-      (Scheme.Hom.QuasiFiniteAt.isClopen_singleton_asFiber f hx)
+      (AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.isClopen_singleton_asFiber f hx)
   let e : (f ⁻¹' {y} : Set X) ≃ₜ (f ⁻¹' {f (f.fiberι y x)} : Set X) :=
     Homeomorph.setCongr (by rw [hfx])
   have h₂ : IsClopen ({f.fiberHomeo y x} : Set (f ⁻¹' {y})) := by
@@ -123,11 +125,11 @@ residue field of `y`.
 This is the decomposition `F_u = Z_u ⨿ (F_u ∖ Z_u)` which starts the étale localization of a
 groupoid at a point: `Z_u` is the finite set in question, and it is a summand because it is open
 and closed. -/
-theorem exists_fiberOpens_of_finite_of_quasiFiniteAt (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem exists_fiberOpens_of_finite_of_quasiFiniteAt (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (y : Y) (A : Set (f.fiber y)) (hA : A.Finite)
     (hqf : ∀ x ∈ A, f.QuasiFiniteAt (f.fiberι y x)) :
     ∃ W : (f.fiber y).Opens, (W : Set (f.fiber y)) = A ∧ IsClosed A ∧
-      IsFinite (W.ι ≫ f.fiberToSpecResidueField y) := by
+      AlgebraicGeometry.IsFinite (W.ι ≫ f.fiberToSpecResidueField y) := by
   classical
   have hsingle : ∀ x ∈ A, IsClopen ({x} : Set (f.fiber y)) := fun x hx =>
     isClopen_singleton_fiber_of_quasiFiniteAt f y x (hqf x hx)
@@ -140,10 +142,10 @@ theorem exists_fiberOpens_of_finite_of_quasiFiniteAt (f : X ⟶ Y) [LocallyOfFin
   let W : (f.fiber y).Opens := ⟨A, hAopen⟩
   refine ⟨W, rfl, hAclosed, ?_⟩
   have : Finite W.toScheme := hA.to_subtype
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
-    change LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField y))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField y))
     infer_instance
-  have : QuasiCompact (W.ι ≫ f.fiberToSpecResidueField y) :=
+  have : AlgebraicGeometry.QuasiCompact (W.ι ≫ f.fiberToSpecResidueField y) :=
     ⟨fun _ _ _ => (Set.toFinite _).isCompact⟩
   have : DiscreteTopology W.toScheme := by
     refine discreteTopology_iff_isOpen_singleton.2 fun z => ?_
@@ -153,12 +155,12 @@ theorem exists_fiberOpens_of_finite_of_quasiFiniteAt (f : X ⟶ Y) [LocallyOfFin
         (Subtype.val : W.toScheme → f.fiber y) ⁻¹' {z.val} :=
       Set.ext fun _ => Subtype.ext_iff
     exact heq ▸ hz
-  have : LocallyQuasiFinite (W.ι ≫ f.fiberToSpecResidueField y) :=
-    locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr fun _ =>
+  have : AlgebraicGeometry.LocallyQuasiFinite (W.ι ≫ f.fiberToSpecResidueField y) :=
+    AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr fun _ =>
       _root_.isDiscrete_iff_discreteTopology.mpr inferInstance
-  exact IsFinite.of_locallyQuasiFinite (W.ι ≫ f.fiberToSpecResidueField y)
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite (W.ι ≫ f.fiberToSpecResidueField y)
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The arrow underlying a point of the stabilizer scheme has source the point of the object
 scheme it lies over. -/
@@ -179,20 +181,20 @@ object scheme it lies over. -/
 theorem stabilizerArrow_source_apply (G : Stacks.Groupoids.GroupoidScheme S)
     (g : (stabilizer G).left) :
     G.source.left (stabilizerArrow G g) = (stabilizer G).hom g := by
-  rw [← stabilizerArrow_comp_source_etaleLocal G, Scheme.Hom.comp_apply]
+  rw [← stabilizerArrow_comp_source_etaleLocal G, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- On points: the arrow underlying a point of the stabilizer scheme has target the point of the
 object scheme it lies over. -/
 theorem stabilizerArrow_target_apply (G : Stacks.Groupoids.GroupoidScheme S)
     (g : (stabilizer G).left) :
     G.target.left (stabilizerArrow G g) = (stabilizer G).hom g := by
-  rw [← stabilizerArrow_comp_target_etaleLocal G, Scheme.Hom.comp_apply]
+  rw [← stabilizerArrow_comp_target_etaleLocal G, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The stabilizer scheme is a subscheme of the arrow scheme, so distinct points of it carry
 distinct arrows. -/
 theorem stabilizerArrow_injective (G : Stacks.Groupoids.GroupoidScheme S) :
     Function.Injective fun g : (stabilizer G).left => stabilizerArrow G g := by
-  have : IsImmersion (stabilizerArrow G) := stabilizerArrow_isImmersion G
+  have : AlgebraicGeometry.IsImmersion (stabilizerArrow G) := stabilizerArrow_isImmersion G
   exact (stabilizerArrow G).isEmbedding.injective
 
 namespace Space
@@ -289,7 +291,7 @@ theorem SplittingSituation.exists_fiberOpens_stabilizer (D : SplittingSituation.
   have hWA : ∀ x : D.groupoid.source.left.fiber D.u, (x ∈ W) = (x ∈ A) := fun x =>
     congrArg (x ∈ ·) hW
   refine ⟨W, fun x => (hWA x) ▸ Iff.rfl, fun g hg => ?_, hW ▸ hclosed, hfin⟩
-  have hx := Scheme.Hom.fiberι_fiberHomeo_symm D.groupoid.source.left D.u
+  have hx := AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm D.groupoid.source.left D.u
     ⟨stabilizerArrow D.groupoid g, (stabilizerArrow_source_apply D.groupoid g).trans hg⟩
   refine ⟨_, ?_, hx⟩
   rw [hWA]
@@ -323,3 +325,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

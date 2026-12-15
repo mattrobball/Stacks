@@ -45,8 +45,8 @@ theorem exists_hasSemistableReduction_of_hasSemistableReductionAtMaximalIdeals
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
     [IsFractionRing R K] (K' : Type u) [Field K'] [Algebra K K'] [Algebra R K']
     [IsScalarTower R K K'] [FiniteDimensional K K'] [Algebra.IsSeparable K K']
-    {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K')) [IsCurve K' c'] [Smooth c']
-    (hproj : IsProjective c') [IsIso ((Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
+    {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K')) [AlgebraicGeometry.IsCurve K' c'] [Smooth c']
+    (hproj : AlgebraicGeometry.IsProjective c') [IsIso ((Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
     (h : HasSemistableReductionAtMaximalIdeals R K' c' hproj) :
     ∃ (R'' : Type u) (_ : CommRing R'') (_ : IsDomain R'') (_ : IsDiscreteValuationRing R'')
       (_ : Algebra R'' K') (_ : IsFractionRing R'' K') (_ : Algebra R R'')

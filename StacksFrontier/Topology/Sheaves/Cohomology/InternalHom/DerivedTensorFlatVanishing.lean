@@ -138,7 +138,7 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The derived tensor product of two flat modules with vanishing tensor product vanishes**, on
 a ringed space, for the derived tensor product of Stacks 0FPB.
@@ -148,15 +148,15 @@ the structure sheaf to its derived form, which is one of the three obligations o
 `(2) ⟹ (1)` of Stacks 0FPG; it is a step of that proof and not a clause of the tag, so it
 carries no `@[stacks]` attribute. -/
 public theorem isZero_derivedTensor_of_isZero_tensor_of_isFlat (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M N : Mod X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M N : SheafOfModules.DerivedMonoidal.Mod X.sheaf)
     (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) M)
     (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) N)
     (h : letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
-      IsZero (MonoidalCategory.tensorObj (C := Mod X.sheaf) M N)) :
+      IsZero (MonoidalCategory.tensorObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) M N)) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj M)
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj N)) :=
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj M)
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj N)) :=
   isZero_derivedTensorSingle_of_isZero_tensorObj X.sheaf
     (symmetricMonoidalDerivedCategory.{u, d} X).monoidal
     (symmetricMonoidalDerivedCategory.{u, d} X).comparison M N hM hN h

@@ -40,26 +40,28 @@ computes ring maps.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The `I`-adic topology on the completion `A^∧`, as a module over `A`. -/
 local instance instTopologicalSpaceAdicCompletion''' {A : Type u} [CommRing A] (I : Ideal A) :
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
@@ -93,9 +95,9 @@ theorem exists_adicCompletionQuotientObj_toPowStage (n : ℕ) :
           (FormalSpace.chartRing (affineModelHomInv V) a) :=
       FormalSpace.chartRing_comp _ _ a
     have e2 : FormalSpace.chartRing (affineModelHomInv V) a = a := by
-      change ((Scheme.ΓSpecIso _).inv ≫
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫
         (((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom).appTop).hom a = a
-      rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
+      rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
       rfl
     rw [e1, e2]
     exact RingHom.mem_ker.1 (by rwa [Space.ker_appTop_adicCompletionQuotientObjHom])
@@ -213,7 +215,7 @@ variable {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt
 
 /-- **The ring map `B ⟶ Γ(X ×_V Spec (A / I^{n+1}), 𝒪)` of a morphism
 `X_{/g⁻¹ V(I)} ⟶ Spf B`.** -/
-def fibreRingHom (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+def fibreRingHom (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
     (F : completionSheaf B S hS X.obj (pointsMap B S hS X.obj g ⁻¹' Z) ⟶ formalSpectrum DB)
     (n : ℕ) :
     Bt →+* ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
@@ -240,7 +242,7 @@ private theorem pointsMap_mem_of_eq {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 
 /-- **The ring maps of the fibres are compatible.** -/
 theorem fibreRingHom_transition
-    (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+    (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
     (F : completionSheaf B S hS X.obj (pointsMap B S hS X.obj g ⁻¹' Z) ⟶ formalSpectrum DB)
     (n : ℕ) :
     (globalSectionsRingHomSite B S hS
@@ -286,7 +288,7 @@ theorem completionSheaf_hom_ext_fibre
   have hgx : HasImageIn B S hS (yoneda.obj V) Z _ (g.app _ x') :=
     ((completionMap B S hS g Z).app (op ((BigAffineFppf.inclusion B S hS).obj V'))
       ⟨ULift.up x', hx'⟩).property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V')) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V')) :=
     V'.property
   obtain ⟨N, hN⟩ := Scheme.exists_pow_le_ker_appTop ((BigFppfOver.toScheme B S hS).map (g.app _ x'))
     I I.fg_of_isNoetherianRing (toScheme_map_mem_zeroLocus_of_hasImageIn hZI hgx)
@@ -313,7 +315,7 @@ theorem completionSheaf_hom_ext_fibre
 omit [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- **A morphism `X_{/g⁻¹ V(I)} ⟶ Spf B` is determined by its ring maps on the fibres.** -/
 theorem eq_of_fibreRingHom_eq [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
-    (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+    (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
     {F₁ F₂ : completionSheaf B S hS X.obj (pointsMap B S hS X.obj g ⁻¹' Z) ⟶ formalSpectrum DB}
     (h : ∀ n, fibreRingHom g hZI hB hqc F₁ n = fibreRingHom g hZI hB hqc F₂ n) : F₁ = F₂ :=
   completionSheaf_hom_ext_fibre g hZI fun n => formalRingHom_injective hB _ (hqc (n + 1)) (h n)
@@ -324,7 +326,7 @@ include hZI in
 /-- **The ring maps of `X_{/g⁻¹ V(I)} ⟶ V_{/V(I)} ⟶ Spf B` on the fibres**, for a continuous
 `φ : B ⟶ A^∧`: `B ⟶ A^∧ ⟶ A^∧ ⧸ I^{n+1} A^∧ ⟶ Γ(X ×_V Spec (A / I^{n+1}), 𝒪)`. -/
 theorem fibreRingHom_completionSheafRestrict_comp_continuousHomEquiv
-    (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+    (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
     (φ : ContinuousHom DB (completionQuotientSystem V I)) (n : ℕ) :
     fibreRingHom g hZI hB hqc (completionSheafRestrict B S hS g (pointsMap B S hS X.obj g ⁻¹' Z) Z
         (fun _ hx => hx) ≫ continuousHomEquiv hZI hB φ) n =
@@ -349,3 +351,4 @@ end Fibre
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

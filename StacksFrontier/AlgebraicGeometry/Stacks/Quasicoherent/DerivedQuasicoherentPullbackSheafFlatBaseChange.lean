@@ -69,17 +69,19 @@ through `DerivedCategoryB.serreQuotientPlusToSerreQuotient`, and `Rf_{QCoh,*}` i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t₁ t₂
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- The inverse image `f^* : Mod(𝒪_𝒴) ⥤ Mod(𝒪_𝒳)` of **Stacks 06WE** at module universe `u + 1`,
 on the ambient spelling of the module categories. -/
@@ -201,9 +203,9 @@ derivable with respect to D_LQCoh^fbc(𝒪_𝒴) ⥤ D_QCoh(𝒪_𝒴) (Stacks 0
 u + 1, for the class of Stacks 0762 read with the pullback of sheaves, at the standard models of \
 the derived categories"]
 theorem isLeftDerivable_derivedSheafFlatBaseChangePullbackSucc :
-    (derivedSheafFlatBaseChangePullbackSucc B E h S hS f ⋙
+    (CategoryTheory.Functor.IsLeftDerivable (derivedSheafFlatBaseChangePullbackSucc B E h S hS f ⋙
         (DerivedCategoryB.serreQuotientW (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)
-          (parasiticSheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).Q).IsLeftDerivable
+          (parasiticSheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).Q))
       (DerivedCategoryB.serreQuotientW (sheafFlatBaseChangeModulesSucc B E h S hS 𝒴)
         (parasiticSheafFlatBaseChangeModulesSucc B E h S hS 𝒴)) :=
   DerivedCategoryB.isLeftDerivable_of_hasColocalizations _
@@ -270,9 +272,9 @@ theorem enoughInjectives_ambientModulesSucc (𝒵 : AlgebraicStacks.{u, w} B S h
 `Mod(𝒪_𝒵)`, for the abelian structure found there. -/
 theorem isWeakSerreClass_sheafFlatBaseChangeFppfModulesUnivLE
     (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-      𝒵).IsWeakSerreClass :=
-  ObjectProperty.isWeakSerreClass_of_abelian _ _ _
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+      𝒵)) :=
+  CategoryTheory.ObjectProperty.isWeakSerreClass_of_abelian _ _ _
     (isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc B E h S hS 𝒵)
 
 variable (hqc : IsQuasiCompactMorphism B S hS f) (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
@@ -287,7 +289,7 @@ theorem sheafFlatBaseChange_moduleSheafHigherDirectImage
     lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒴
       ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) p).obj M) :=
   AlgebraicStacks.sheafFlatBaseChange_higherDirectImage B E h S hS f hqc hqs p M hM
 
@@ -415,3 +417,4 @@ end Adjunction
 end Standard
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

@@ -40,6 +40,7 @@ bounds per complex would have to be merged again at every such step.
   fraction between cochain complexes which are all strictly bounded by one pair of integers.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
@@ -47,6 +48,7 @@ universe w v u
 open CategoryTheory Category Limits
 
 namespace DerivedCategory.Bounded
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Bounded
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -100,3 +102,4 @@ theorem exists_roof (A B : DerivedCategory.Bounded C) (f : A.obj ⟶ B.obj) :
 end DerivedCategory.Bounded
 
 end
+end Stacks

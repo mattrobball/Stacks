@@ -535,7 +535,7 @@ resolution lands, degreewise, in the zeroth column. -/
 public theorem cechToTotal_f (U : OpenCoverSet X) (J : InjectiveResolution G) (p : ℤ) :
     (CechSite.cechToTotal.{v} (Opens.grothendieckTopology X) (hypercover U) G J).f p =
       ((CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
-        (hypercover U)).map J.inclusionZero).f p ≫
+        (hypercover U)).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
         (resolutionBicomplex U J).ιTotal (ComplexShape.up ℤ) 0 p p (by simp) := rfl
 
 omit [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
@@ -764,7 +764,7 @@ theorem exists_cechCohomologyToCohomology_preimage_of_nonneg
     (op (⊤ : Opens X)) with hΓdef
   let J := InjectiveResolution.of G
   let R := (Γ.mapHomologicalComplex (ComplexShape.up ℤ)).obj J.cochainComplex
-  let ρ := J.toRightDerived Γ
+  let ρ := (CategoryTheory.InjectiveResolution.toRightDerived (J := J) Γ)
   have hΦ : IsIso (qf.inv.app R ≫ H.map ρ) := by
     have h1 : IsIso (qf.inv.app R) := Iso.isIso_inv (qf.app R)
     have h2 : IsIso (H.map ρ) := inferInstance
@@ -803,7 +803,7 @@ theorem exists_cechCohomologyToCohomology_preimage_of_nonneg
   have hC1 := preservesFiniteLimits_cechIntEval.{v} V (n + 1)
   have hmono := mono_inclusionZero J
   have hfmono : Mono (((CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
-      (hypercover V)).map J.inclusionZero).f (n + 1)) :=
+      (hypercover V)).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f (n + 1)) :=
     (CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X) (hypercover V) ⋙
       HomologicalComplex.eval AddCommGrpCat.{max u v} (ComplexShape.up ℤ) (n + 1)).map_mono _
   have hιmono : Mono ((resolutionBicomplex V J).ιTotal (ComplexShape.up ℤ) 0 (n + 1) (n + 1)

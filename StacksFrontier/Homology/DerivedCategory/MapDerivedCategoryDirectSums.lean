@@ -69,7 +69,7 @@ theorem preservesColimitsOfShape_discrete_mapDerivedCategory
   have : PreservesColimitsOfShape (Discrete J)
       (DerivedCategory.Q (C := A) ⋙ F.mapDerivedCategory) :=
     preservesColimitsOfShape_of_natIso F.mapDerivedCategoryFactors.symm
-  exact _root_.preservesColimitsOfShape_discrete_of_essSurj_comp
+  exact preservesColimitsOfShape_discrete_of_essSurj_comp
     (DerivedCategory.Q (C := A)) F.mapDerivedCategory J
 
 end Stacks.SmallDerivedCategory

@@ -88,7 +88,7 @@ A consumer passes the universes explicitly, the unifier not inverting `max`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.SiteModules
@@ -111,7 +111,7 @@ section Unit
 
 universe v₀ u₀ w₀
 
-variable (Y : RingedSite.{u₀, v₀, w₀})
+variable (Y : AlgebraicGeometry.RingedSite.{u₀, v₀, w₀})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₀} RingCat.{w₀})]
   [HasSheafify Y.J AddCommGrpCat.{w₀}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w₀}]
 
@@ -152,7 +152,7 @@ end Unit
 
 section Leray
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -165,7 +165,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
       (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{w'}
       (SheafOfModules.{w'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The comparison `f_* K ⟶ Rf_* K` from degreewise direct image to the derived direct image. -/
 abbrev derivedPushforwardUnit :
@@ -380,7 +380,7 @@ theorem isIso_homologyMap_globalSections_forget_map
       (coyonedaUnitGlobalSectionsIso (J := Y.J)
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) (ComplexShape.up ℤ))
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u' w'} (ComplexShape.up ℤ) n)) s).1 ?_
-  exact isIso_homologyMap_coyonedaComplexMap _ s n
+  exact Stacks.CochainComplex.HomComplex.isIso_homologyMap_coyonedaComplexMap _ s n
 
 omit [IsGrothendieckAbelian.{w'}
     (SheafOfModules.{w'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))] in
@@ -460,7 +460,7 @@ end Leray
 
 section LerayIso
 
-variable {X : RingedSite.{max u t, v, max w t s}} {Y : RingedSite.{max u s, v', max w t s}}
+variable {X : AlgebraicGeometry.RingedSite.{max u t, v, max w t s}} {Y : AlgebraicGeometry.RingedSite.{max u s, v', max w t s}}
   [X.J.HasSheafCompose (forget RingCat.{max w t s})]
   [Y.J.HasSheafCompose (forget RingCat.{max w t s})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max w t s} RingCat.{max w t s})]
@@ -476,7 +476,7 @@ variable {X : RingedSite.{max u t, v, max w t s}} {Y : RingedSite.{max u s, v', 
       (SheafOfModules.{max w t s} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{max w t s}
       (SheafOfModules.{max w t s} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 -- `checkUnivs` is a false positive here: `u`, `t`, `s`, `w` occur only inside `max`, but in the
 -- three combinations `max u t`, `max u s` and `max w t s` (the object universes of `X` and `Y`

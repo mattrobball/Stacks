@@ -29,6 +29,7 @@ property of the universe lift of a tensor-product square.
   `ULift (A ⊗[R] B)` whose structure map is the lift of `A → A ⊗[R] B`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -122,3 +123,4 @@ def Algebra.uliftTensorProductEquiv' (R : Type u) [CommRing R] (A : Type u) [Com
       rfl
 
 end
+end Stacks

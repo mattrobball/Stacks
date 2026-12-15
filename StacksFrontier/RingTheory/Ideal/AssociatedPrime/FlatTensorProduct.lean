@@ -422,7 +422,7 @@ assertion is the set of Tag 00LA, and that of the second Mathlib's `associatedPr
 agrees with it over the Noetherian `R`. Tag 05C2 itself, with the annihilator `Ass` of Tag 00LA on
 every side, is `assStacks_tensorProduct_of_flat_fiberRing`. -/
 @[ega "IV 3.3.1" "affine case", ega "IV 3.3.6" "affine case, X = S"]
-public theorem associatedPrimes.tensorProduct_of_flat_fiberRing {R S M N : Type*} [CommRing R]
+public theorem _root_.Stacks.associatedPrimes.tensorProduct_of_flat_fiberRing {R S M N : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N]
     [Module R N] [IsScalarTower R S N] [Module.Flat R N] :
     (⋃ p ∈ {p : PrimeSpectrum R | ∃ m : M, (⊥ : Submodule R M).colon {m} = p.asIdeal},

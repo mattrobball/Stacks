@@ -18,15 +18,17 @@ topoi* of Stacks 03G8, a map of sheaves of commutative rings.
   defining ideal of `Z`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 /-- Vanishing of a section under a map of sheaves of commutative rings is vanishing under the
 map of sheaves of rings underlying it. -/
@@ -58,3 +60,4 @@ theorem fSharp_app_eq_zero_iff (U : (SmallEtale B S hS X.obj)ᵒᵖ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

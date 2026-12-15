@@ -38,8 +38,8 @@ universe u
 
 namespace Stacks.Hilbert
 
-variable (B : BigFppfSite.{u}) {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
+  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include hk in
 /-- **A big fppf site containing `Spec k` contains the Hilbert scheme of points of a smooth
@@ -47,19 +47,19 @@ proper curve over `k`**: `Hilb^d_{X/k}` is proper over `k`, so it is quasi-compa
 type over `Spec k`. -/
 theorem contains_hilbOver_left (d : ℕ) : B.Contains (hilbOver (Over.mk f) d).left := by
   have := (hilbOver_isProper_smooth_irreducible_dim f d).1
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (hilbOver (Over.mk f) d).hom hk
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (hilbOver (Over.mk f) d).hom hk
 
 /-- **The Hilbert scheme of points `Hilb^d_{X/k}` of a smooth proper curve, as an object of the
 big fppf site over `Spec k`.** Its underlying scheme over `Spec k` is `hilbOver (Over.mk f) d`. -/
-def hilbSiteObject (d : ℕ) : BigFppfOver B (Spec (.of k)) hk :=
-  siteObject B (Spec (.of k)) hk (contains_hilbOver_left B hk f d) (hilbOver (Over.mk f) d).hom
+def hilbSiteObject (d : ℕ) : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
+  AlgebraicGeometry.siteObject B (Spec (.of k)) hk (contains_hilbOver_left B hk f d) (hilbOver (Over.mk f) d).hom
 
 /-- **The site object `hilbSiteObject` represents the Hilbert functor of points of degree `d`.**
 Its image in the `k`-schemes is `hilbOver (Over.mk f) d`, which represents it by
 `Stacks.Hilbert.representsHilbOver`. -/
 def representsHilbSiteObject (d : ℕ) :
     RepresentsHilbertFunctorOfRank (Over.mk f)
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj (hilbSiteObject B hk f d)) d :=
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (hilbSiteObject B hk f d)) d :=
   representsHilbOver (Over.mk f) d
 
 end Stacks.Hilbert

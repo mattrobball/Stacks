@@ -28,13 +28,15 @@ monomorphism followed by a separated morphism is separated (Stacks 03KQ).
 * [Stacks Project, Tag 0DPP](https://stacks.math.columbia.edu/tag/0DPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -65,3 +67,4 @@ theorem isQuasiSeparated_isomFunctorProjection (F G : CurveFamily B hZ)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

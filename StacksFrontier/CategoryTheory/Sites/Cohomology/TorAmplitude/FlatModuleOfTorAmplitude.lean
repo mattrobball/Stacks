@@ -68,22 +68,22 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).obj
     M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).obj
     M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)] in
 /-- The cycles in degree `i` of a complex of flat `O`-modules concentrated in `[n, b]` whose
@@ -93,7 +93,7 @@ The induction runs downwards from `b + 1`, where the cycles vanish, through the 
 sequences `0 ⟶ Z^i ⟶ K^i ⟶ Z^{i + 1} ⟶ 0`. -/
 @[sga "4 XVII 4.1.1" "(i), special case"]
 private theorem isFlat_cycles_of_isZero_homology
-    (K : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) (K.X i))
     (hLE : ∀ i : ℤ, b < i → IsZero (K.X i))
@@ -135,19 +135,19 @@ its cohomology vanishes above `n`, so `Z^n(K) ≅ H^n(K) ≅ H^n(E)` is flat by 
 induction through the short exact sequences `0 ⟶ Z^i ⟶ K^i ⟶ Z^{i + 1} ⟶ 0`. -/
 theorem isFlat_homology_of_hasTorAmplitude_of_isLE
     (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} Y) (n b : ℤ) [E.IsLE n]
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} Y) (n b : ℤ) [E.IsLE n]
     (hamp : HasTorAmplitude T E n b) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O)
-      ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, max u v} Y) n).obj E) := by
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) n).obj E) := by
   have hamp' : HasTorAmplitude T E n (max b n) := fun F i hi =>
     hamp F i (by simp only [Set.mem_Icc, not_and_or, not_le, le_max_iff] at hi ⊢; omega)
   obtain ⟨K, hflat, hzero, ⟨e⟩⟩ :=
     exists_flatRepresentative_of_hasTorAmplitude T E n (max b n) (le_max_right b n) hamp'
   have eH (i : ℤ) : K.homology i ≅
-      (DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, max u v} Y) i).obj E :=
+      (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) i).obj E :=
     ((DerivedCategory.homologyFunctorFactors
-        (RingedSite.Modules.{u, v, max u v} Y) i).app K).symm ≪≫
-      (DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, max u v} Y) i).mapIso e
+        (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) i).app K).symm ≪≫
+      (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) i).mapIso e
   have hGE : K.IsStrictlyGE n := by
     rw [CochainComplex.isStrictlyGE_iff]
     exact fun i hi => hzero i (Set.notMem_Icc_of_lt hi)
@@ -167,13 +167,13 @@ This is `isFlat_homology_of_hasTorAmplitude_of_isLE` read through
 `DerivedCategory.singleFunctorCompHomologyFunctorIso`, which identifies the degree-`n`
 cohomology of `N[-n]` with `N`. -/
 theorem isFlat_of_hasTorAmplitude_single (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-    (N : RingedSite.Modules.{u, v, max u v} Y) (n b : ℤ)
+    (N : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) (n b : ℤ)
     (hamp : HasTorAmplitude T
-      ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, max u v} Y) n).obj N) n b) :
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) n).obj N) n b) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) N :=
   FlatRetract.isFlat_of_iso Y.O
     ((DerivedCategory.singleFunctorCompHomologyFunctorIso
-      (RingedSite.Modules.{u, v, max u v} Y) n).app N)
+      (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) n).app N)
     (isFlat_homology_of_hasTorAmplitude_of_isLE T _ n b hamp)
 
 /-- The bottom cycles of a bounded complex of flat `O`-modules are flat as soon as the
@@ -191,7 +191,7 @@ amplitude of `P` — in `[n, b + 1]`, by the easy direction of Stacks 08G1 — a
 with `H^n` the cycles `Z^n(P)`, so `isFlat_homology_of_hasTorAmplitude_of_isLE` applies. -/
 theorem isFlat_cycles_of_hasTorAmplitude_truncGE
     (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-    (P : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
     [P.IsStrictlyGE n] [P.IsStrictlyLE b]
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) (P.X i))
@@ -213,7 +213,7 @@ theorem isFlat_cycles_of_hasTorAmplitude_truncGE
     let φ := P.shortComplexTruncLEX₃ToTruncGE n (n + 1) (by omega)
     have : IsIso (DerivedCategory.Q.map φ) :=
       (DerivedCategory.isIso_Q_map_iff_quasiIso
-        (C := RingedSite.Modules.{u, v, max u v} Y) φ).2 inferInstance
+        (C := AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) φ).2 inferInstance
     exact (asIso (DerivedCategory.Q.map φ)).symm
   have h₁ : HasTorAmplitude T (DerivedCategory.Q.obj (P.truncLE n)) n (b + 1) := by
     have h := hasTorAmplitude_obj₁ T (DerivedCategory.triangleOfSES hSE)
@@ -226,7 +226,7 @@ theorem isFlat_cycles_of_hasTorAmplitude_truncGE
       ((P.isZero_of_isStrictlyGE n (n - 1) (by omega)).of_iso (P.truncLEXIso n (n - 1))) _ _
   exact FlatRetract.isFlat_of_iso Y.O
     (((DerivedCategory.homologyFunctorFactors
-        (RingedSite.Modules.{u, v, max u v} Y) n).app (P.truncLE n)) ≪≫
+        (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) n).app (P.truncLE n)) ≪≫
       (P.truncLE n).isoHomologyι n (n + 1) (by simp) hdnext ≪≫
       ((P.truncLE n).pOpcyclesIso (n - 1) n (by simp) hdprev).symm ≪≫
       P.truncLEXIsoCycles n)

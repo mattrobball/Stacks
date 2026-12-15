@@ -36,23 +36,25 @@ the integral transform (`AlgebraicGeometry.boxTransformMap`) is stated for.
 * [Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **The derived pullback along a flat morphism of a module in degree zero is the pullback in
 degree zero**: `L p^*(ℱ[0]) ≅ (p^*ℱ)[0]`, naturally in `ℱ`. -/
-def dpullSingleIsoOfIsFlat {V W : Scheme.{u}} (p : V ⟶ W)
+def dpullSingleIsoOfIsFlat {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W)
     (hp : AlgebraicGeometry.IsFlat p.toLRSHom.toShHom) :
     DerivedCategory.singleFunctor W.Modules 0 ⋙ dpull p ≅
-      Scheme.Modules.pullback p ⋙ DerivedCategory.singleFunctor V.Modules 0 :=
+      AlgebraicGeometry.Scheme.Modules.pullback p ⋙ DerivedCategory.singleFunctor V.Modules 0 :=
   Functor.isoWhiskerRight (DerivedCategory.singleFunctorIsoCompQh _ 0) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (HomotopyCategory.singleFunctor _ 0)
@@ -62,7 +64,7 @@ def dpullSingleIsoOfIsFlat {V W : Scheme.{u}} (p : V ⟶ W)
 /-- **The twist of a complex by a flat module is computed termwise**: `Q(P) ⊗^𝐋 L[0] ≅ Q(P ⊗ L)`
 for a flat `L`, since `L[0]` is K-flat ([Stacks, Tag 06YQ]). This is `Stacks.Chow.derivedTwistQIso`
 with the invertibility of `L` weakened to flatness, which is all its proof uses. -/
-def derivedTwistQIsoOfIsFlat {W : Scheme.{u}} (P : CochainComplex W.Modules ℤ) (L : W.Modules)
+def derivedTwistQIsoOfIsFlat {W : AlgebraicGeometry.Scheme.{u}} (P : CochainComplex W.Modules ℤ) (L : W.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := W.sheaf) L) :
     Stacks.Chow.derivedTwist (DerivedCategory.Q.obj P) L ≅
       DerivedCategory.Q.obj (Stacks.Chow.twistComplex P L) :=
@@ -73,7 +75,7 @@ def derivedTwistQIsoOfIsFlat {W : Scheme.{u}} (P : CochainComplex W.Modules ℤ)
 
 /-- **The derived tensor product with a flat module in degree zero is the tensor product in
 degree zero**: `A[0] ⊗^𝐋 L[0] ≅ (A ⊗ L)[0]` for a flat `L`. -/
-def dtenSingleIsoOfIsFlat {W : Scheme.{u}} (A L : W.Modules)
+def dtenSingleIsoOfIsFlat {W : AlgebraicGeometry.Scheme.{u}} (A L : W.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := W.sheaf) L) :
     ((derivedTensorProductFunctor W.sheaf).obj
         ((DerivedCategory.singleFunctor W.Modules 0).obj A)).obj
@@ -88,7 +90,7 @@ def dtenSingleIsoOfIsFlat {W : Scheme.{u}} (A L : W.Modules)
         (Stacks.Chow.twistFunctor L) (ComplexShape.up ℤ) 0).app A) ≪≫
     ((DerivedCategory.singleFunctorIsoCompQ W.Modules 0).app _).symm
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The derived external product of two modules in degree zero is their external tensor
 product in degree zero**, when the two projections are flat and the second module is finite
@@ -99,11 +101,11 @@ def derivedBoxSingleIso (hfst : AlgebraicGeometry.IsFlat (pullback.fst f g).toLR
     (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G) :
     derivedBox f g ((DerivedCategory.singleFunctor X.Modules 0).obj E)
         ((DerivedCategory.singleFunctor Y.Modules 0).obj G) ≅
-      (DerivedCategory.singleFunctor (pullback f g).Modules 0).obj
+      (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
         (externalTensorProduct f g E G) :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).mapIso
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).mapIso
       ((dpullSingleIsoOfIsFlat (pullback.fst f g) hfst).app E)).app _ ≪≫
-    ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj _).mapIso
+    ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj _).mapIso
       ((dpullSingleIsoOfIsFlat (pullback.snd f g) hsnd).app G) ≪≫
     dtenSingleIsoOfIsFlat _ _ (AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _
       (Stacks.Chow.isFiniteLocallyFree_pullback (pullback.snd f g) G hG))
@@ -111,3 +113,4 @@ def derivedBoxSingleIso (hfst : AlgebraicGeometry.IsFlat (pullback.fst f g).toLR
 end AlgebraicGeometry
 
 end
+end Stacks

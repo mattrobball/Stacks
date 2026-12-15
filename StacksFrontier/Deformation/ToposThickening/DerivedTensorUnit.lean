@@ -42,9 +42,10 @@ natural isomorphism of functors, so a triangle built with it is.
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d v' u u'
 
@@ -143,3 +144,4 @@ theorem derivedTensorRightUnitIso_fac :
 end Deformation.ComplexLift
 
 end
+end Stacks

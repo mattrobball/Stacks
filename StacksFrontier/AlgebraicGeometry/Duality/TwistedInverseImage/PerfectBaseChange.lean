@@ -45,7 +45,7 @@ morphism `V' ⟶ V`, which is invertible by [Stacks, Tag 0AA8] (2).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -58,14 +58,14 @@ namespace AlgebraicGeometry
 /-- **Tor independence survives restricting the second morphism to an open**: if `f : X ⟶ S` and
 `g : Y ⟶ S` are Tor independent and `j : W ⟶ Y` is an open immersion, then `f` and `j ≫ g` are
 Tor independent, the local rings of `W` being those of `Y`. -/
-theorem torIndependent_comp_of_isOpenImmersion {S X Y W : Scheme.{u}} {f : X ⟶ S}
-    {g : Y ⟶ S} (h : TorIndependent f g) (j : W ⟶ Y) [IsOpenImmersion j] :
-    TorIndependent f (j ≫ g) := by
-  rw [torIndependent_iff_forall_torIndependentAt] at h ⊢
+theorem _root_.Stacks.AlgebraicGeometry.torIndependent_comp_of_isOpenImmersion {S X Y W : Scheme.{u}} {f : X ⟶ S}
+    {g : Y ⟶ S} (h : Stacks.AlgebraicGeometry.TorIndependent f g) (j : W ⟶ Y) [IsOpenImmersion j] :
+    Stacks.AlgebraicGeometry.TorIndependent f (j ≫ g) := by
+  rw [Stacks.AlgebraicGeometry.torIndependent_iff_forall_torIndependentAt] at h ⊢
   intro x w hxw
   have h₁ : f.base ((𝟙 X : X ⟶ X).base x) = g.base (j.base w) := by
     simpa using hxw
-  exact (torIndependentAt_iff_of_isIso_stalkMap (𝟙 X) j (𝟙 S) (by simp) (by simp) hxw h₁).1
+  exact (Stacks.AlgebraicGeometry.torIndependentAt_iff_of_isIso_stalkMap (𝟙 X) j (𝟙 S) (by simp) (by simp) hxw h₁).1
     (h _ _ h₁)
 
 end AlgebraicGeometry
@@ -74,15 +74,15 @@ namespace Stacks.Duality
 
 section Chart
 
-variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [IsNoetherian X]
-  [IsNoetherian Y'] [IsNoetherian Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
+variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [AlgebraicGeometry.IsNoetherian X]
+  [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsNoetherian Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
   [IsProper f] [AlgebraicGeometry.Perfect f]
 
 /-- **The base change map of [Stacks, Tag 0AA6] for a perfect proper `f` is invertible over an
 affine chart**: over affine opens `V' ⊆ g⁻¹V`, the restriction of `L(g')^* a(K) ⟶ a'(Lg^*K)` to
 `f'⁻¹V'` is invertible. -/
 theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_perfect
-    (sq : IsPullback g' f' f g) (hTor : TorIndependent f g)
+    (sq : IsPullback g' f' f g) (hTor : AlgebraicGeometry.TorIndependent f g)
     (V : Y.Opens) (hV : IsAffineOpen V) (V' : Y'.Opens) (hV' : IsAffineOpen V')
     (hVV' : V' ≤ g ⁻¹ᵁ V) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_rightAdjointSquare_of_torIndependent sq hTor
@@ -104,16 +104,16 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_perfect
   have : IsAffine V.toScheme := hV
   have : IsAffine V'.toScheme := hV'
   have : IsProper f' := MorphismProperty.of_isPullback sq inferInstance
-  have : PseudoCoherent f' := (pseudoCoherent_iff_locallyOfFiniteType f').2 inferInstance
-  have : AlgebraicGeometry.Perfect f' := perfect_of_isPullback_of_torIndependent sq hTor
-  have : IsNoetherian X' := isNoetherian_of_isProper f'
+  have : AlgebraicGeometry.PseudoCoherent f' := (AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType f').2 inferInstance
+  have : AlgebraicGeometry.Perfect f' := AlgebraicGeometry.perfect_of_isPullback_of_torIndependent sq hTor
+  have : AlgebraicGeometry.IsNoetherian X' := isNoetherian_of_isProper f'
   have sq₂ := (isPullback_morphismRestrict f' V').flip
   have sqC := (isPullback_morphismRestrict f V).flip
-  have : IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
-  have : IsNoetherian (f ⁻¹ᵁ V).toScheme := isNoetherian_of_isOpenImmersion (f ⁻¹ᵁ V).ι
-  have : IsNoetherian (f' ⁻¹ᵁ V').toScheme := isNoetherian_of_isOpenImmersion (f' ⁻¹ᵁ V').ι
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsNoetherian (f ⁻¹ᵁ V).toScheme := isNoetherian_of_isOpenImmersion (f ⁻¹ᵁ V).ι
+  have : AlgebraicGeometry.IsNoetherian (f' ⁻¹ᵁ V').toScheme := isNoetherian_of_isOpenImmersion (f' ⁻¹ᵁ V').ι
   have : IsProper (f ∣_ V) := MorphismProperty.of_isPullback sqC inferInstance
-  have : AlgebraicGeometry.Perfect (f ∣_ V) := perfect_of_isPullback_of_flat sqC
+  have : AlgebraicGeometry.Perfect (f ∣_ V) := AlgebraicGeometry.perfect_of_isPullback_of_flat sqC
   have sqO := sq₂.paste_horiz sq
   have hk : f' ⁻¹ᵁ V' ≤ g' ⁻¹ᵁ (f ⁻¹ᵁ V) := by
     intro x hx
@@ -129,9 +129,9 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_perfect
     rw [← cancel_mono V.ι, Category.assoc, Category.assoc, morphismRestrict_ι, hq,
       ← Category.assoc, hp, Category.assoc, sq.w, ← Category.assoc, ← Category.assoc,
       morphismRestrict_ι]
-  have hTorD : TorIndependent (f ∣_ V) (g.resLE V V' hVV') :=
-    torIndependent_morphismRestrict_resLE f g hTor hVV'
-  have hTorO : TorIndependent f (V'.ι ≫ g) := torIndependent_comp_of_isOpenImmersion hTor V'.ι
+  have hTorD : AlgebraicGeometry.TorIndependent (f ∣_ V) (g.resLE V V' hVV') :=
+    AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV'
+  have hTorO : AlgebraicGeometry.TorIndependent f (V'.ι ≫ g) := AlgebraicGeometry.torIndependent_comp_of_isOpenImmersion hTor V'.ι
   have hD := isIso_twistedInverseImageBaseChangeMap_app_of_perfect sqD hTorD
     ((quasiCoherentDerivedPullback' V.ι).obj K)
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sqD hTorD
@@ -139,9 +139,9 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_perfect
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange] at hD
   have hC := isIso_rightAdjointBaseChange_app_of_isOpenImmersion_of_perfect _ _ _ _ sqC K
   have hO := (isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent sqC sqD sqO hp hq
-    (torIndependent_of_flat_right f V.ι) hTorD hTorO K hD).2 (Functor.map_isIso _ _)
+    (AlgebraicGeometry.torIndependent_of_flat_right f V.ι) hTorD hTorO K hD).2 (Functor.map_isIso _ _)
   exact (isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent sq sq₂ sqO rfl rfl
-    hTor (torIndependent_of_flat_right f' V'.ι) hTorO K
+    hTor (AlgebraicGeometry.torIndependent_of_flat_right f' V'.ι) hTorO K
     (isIso_rightAdjointBaseChange_app_of_isOpenImmersion_of_perfect _ _ _ _ sq₂
       ((quasiCoherentDerivedPullback' g).obj K))).1 hO
 
@@ -155,9 +155,9 @@ change map `L(g')^* a(K) ⟶ a'(Lg^*K)` of [Stacks, Tag 0AA6] is an isomorphism 
 ([Stacks, Tag 0A9E]). -/
 @[stacks 0BZG]
 theorem isIso_torIndependentTwistedInverseImageBaseChange_app_of_perfect {X' X Y' Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] [IsNoetherian Y'] {g' : X' ⟶ X} {f' : X' ⟶ Y'}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y'] {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) [IsProper f]
-    [AlgebraicGeometry.Perfect f] (hTor : TorIndependent f g)
+    [AlgebraicGeometry.Perfect f] (hTor : AlgebraicGeometry.TorIndependent f g)
     (K : quasiCoherentDerivedCategory Y) :
     haveI : QuasiCompact f' := MorphismProperty.of_isPullback sq inferInstance
     haveI : QuasiSeparated f' := MorphismProperty.of_isPullback sq inferInstance

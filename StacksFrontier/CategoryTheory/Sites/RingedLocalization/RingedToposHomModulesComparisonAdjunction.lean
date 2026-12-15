@@ -38,14 +38,14 @@ open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback Stacks.Sheav
 universe w w' v u v' u'
 
 /-- `eqToHom` of sheaves of modules is the identity on local sections. -/
-private theorem eqToHom_val_app_heq {Y : RingedSite.{u', v', w'}}
+private theorem _root_.Stacks.eqToHom_val_app_heq {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
     {M N : _root_.SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
     (p : M = N) {V : Y.Cᵒᵖ} (y : M.val.obj V) : HEq ((eqToHom p).val.app V y) y := by
   subst p; rfl
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -53,21 +53,21 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget CommRingCat.{w'})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 omit [Y.J.HasSheafCompose (forget CommRingCat)] in
 /-- `AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso` is the identity on local
 sections. -/
-theorem toModulesPushforwardIso_inv_app_val_app_heq
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso_inv_app_val_app_heq
     (F : _root_.SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (V : Y.Cᵒᵖ)
-    (x : ((pushforwardModules f).obj F).val.obj V) :
+    (x : ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F).val.obj V) :
     HEq ((f.toModulesPushforwardIso.inv.app F).val.app V x) x :=
   HEq.rfl
 
 omit [Y.J.HasSheafCompose (forget CommRingCat)] in
 /-- `AlgebraicGeometry.RingedToposHom.pushforwardModulesIso` is the identity on local
 sections. -/
-theorem pushforwardModulesIso_hom_app_val_app_heq
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_val_app_heq
     (F : _root_.SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (V : Y.Cᵒᵖ)
     (x : ((Stacks.Sheaves.RingedToposModules.pushforwardModules
       f.toRingedToposModulesHom).obj F).val.obj V) :
@@ -78,30 +78,30 @@ theorem pushforwardModulesIso_hom_app_val_app_heq
       ((pullbackRestrictScalarsIso f.toToposHom.pushforward f.ringFsharpInverseImage).hom.app
         F)).val.app V x))
     (eqToHom_app f.pushforwardModules_eq F))).trans
-    (eqToHom_val_app_heq _ _)
+    (Stacks.eqToHom_val_app_heq _ _)
 
 omit [Y.J.HasSheafCompose (forget CommRingCat)] in
 /-- **The two identifications of the direct image of sheaves of modules agree**, up to the
 equation `f.toModulesHom = f.toRingedToposModulesHom`. -/
-theorem pushforwardModulesIso_hom_app_comp_eqToHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_comp_eqToHom
     (F : _root_.SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     f.pushforwardModulesIso.hom.app F ≫ f.toModulesPushforwardIso.inv.app F ≫
       eqToHom (congrArg (fun g : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y ↦
         (Stacks.Sheaves.RingedToposModules.pushforwardModules g).obj F)
-        (toModulesHom_eq_toRingedToposModulesHom f)) = 𝟙 _ := by
+        (Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_eq_toRingedToposModulesHom f)) = 𝟙 _ := by
   refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
   refine ((Stacks.SheafOfModules.comp_val_app_apply _ _ V x).trans
     (Stacks.SheafOfModules.comp_val_app_apply _ _ V _)).trans (eq_of_heq ?_)
-  exact (eqToHom_val_app_heq _ _).trans
-    ((toModulesPushforwardIso_inv_app_val_app_heq f F V _).trans
-      (pushforwardModulesIso_hom_app_val_app_heq f F V x))
+  exact (Stacks.eqToHom_val_app_heq _ _).trans
+    ((Stacks.AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso_inv_app_val_app_heq f F V _).trans
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_val_app_heq f F V x))
 
 end AlgebraicGeometry.RingedToposHom
 
 namespace Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

@@ -89,9 +89,10 @@ rings is fully faithful, Stacks Tag 0930 — `restrictScalars_fullyFaithful_of_e
 * [Stacks Project, Tag 0996](https://stacks.math.columbia.edu/tag/0996)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.CoextendScalars Stacks.PresheafOfModules.CoextendScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -99,6 +100,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) (O' : Sheaf X.J CommRingCat.{u}) (φ₀ : X.O ⟶ O')
 
@@ -121,7 +123,7 @@ abbrev coeffRestrict :
 abbrev coeffCoextend :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O') :=
-  coextendScalars.{u} (coeffHom X O' φ₀)
+  Stacks.SheafOfModules.CoextendScalars.coextendScalars.{u} (coeffHom X O' φ₀)
 
 /-- Restriction of scalars along `φ₀`, applied degreewise to cochain complexes. -/
 abbrev coeffRestrictComplex :=
@@ -139,7 +141,7 @@ morphism of the restriction of `I`, degreewise by
 `Stacks.SheafOfModules.CoextendScalars.sheafCoextOverIso`. -/
 def coextOverComplexIso (U : X.C) :
     restrictComplex (coeffSite X O') ((coeffCoextendComplex X O' φ₀).obj I) U ≅
-      ((coextendScalars.{u} (sliceHom (coeffHom X O' φ₀) U)).mapHomologicalComplex
+      ((Stacks.SheafOfModules.CoextendScalars.coextendScalars.{u} (sliceHom (coeffHom X O' φ₀) U)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (restrictComplex X I U) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => sheafCoextOverIso (coeffHom X O' φ₀) U (I.X n))
@@ -167,10 +169,10 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {O O'' : She
 `β' ↦ (y ↦ β'(y)(1))`. -/
 theorem adjHomEquiv_symm_val_app_apply (ψ : O ⟶ O'')
     (G : SheafOfModules.{u} O'') (F : SheafOfModules.{u} O)
-    (β : G ⟶ (coextendScalars ψ).obj F) (Y : Cᵒᵖ) (y : G.val.obj Y) :
-    (((((restrictScalars_coextendScalars_adjunction ψ).homEquiv G F).symm) β).val.app Y).hom y =
+    (β : G ⟶ (Stacks.SheafOfModules.CoextendScalars.coextendScalars ψ).obj F) (Y : Cᵒᵖ) (y : G.val.obj Y) :
+    (((((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction ψ).homEquiv G F).symm) β).val.app Y).hom y =
       invSecVal ψ.hom F.val Y ((β.val.app Y).hom y) := by
-  rw [show ((restrictScalars_coextendScalars_adjunction ψ).homEquiv G F) =
+  rw [show ((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction ψ).homEquiv G F) =
       coextendScalarsSheafHomEquiv ψ G F from by
     simp only [Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction,
       Adjunction.mkOfHomEquiv_homEquiv]]
@@ -182,10 +184,10 @@ theorem homComplexRestrictCoextend_inv_v (ψ : O ⟶ O'')
     (A : CochainComplex (SheafOfModules.{u} O'') ℤ)
     (B : CochainComplex (SheafOfModules.{u} O) ℤ) (n : ℤ)
     (z : CochainComplex.HomComplex.Cochain A
-      (((coextendScalars ψ).mapHomologicalComplex (ComplexShape.up ℤ)).obj B) n)
+      (((Stacks.SheafOfModules.CoextendScalars.coextendScalars ψ).mapHomologicalComplex (ComplexShape.up ℤ)).obj B) n)
     (p q : ℤ) (hpq : p + n = q) :
     (AddCommGrpCat.Hom.hom ((homComplexRestrictCoextendIso ψ A B).inv.f n) z).v p q hpq =
-      ((restrictScalars_coextendScalars_adjunction ψ).homEquiv (A.X p) (B.X q)).symm
+      ((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction ψ).homEquiv (A.X p) (B.X q)).symm
         (z.v p q hpq) :=
   rfl
 
@@ -238,7 +240,7 @@ theorem coextSectionIso_apply (U : X.C) (n p q : ℤ) (hpq : p + n = q)
     (op (Over.mk g)) x) ?_
   refine Eq.trans (congrArg
     (fun m : (restrictComplex (coeffSite X O') L U).X p ⟶
-        (coextendScalars (sliceHom (coeffHom X O' φ₀) U)).obj
+        (Stacks.SheafOfModules.CoextendScalars.coextendScalars (sliceHom (coeffHom X O' φ₀) U)).obj
           ((restrictComplex X I U).X q) =>
       invSecVal (sliceHom (coeffHom X O' φ₀) U).hom ((restrictComplex X I U).X q).val
         (op (Over.mk g)) ((m.val.app (op (Over.mk g))).hom x))
@@ -514,10 +516,10 @@ The criterion is Stacks Tag 08BJ — `CochainComplex.isKInjective_mapHomological
 instance isKInjective_coeffCoextendComplex [I.IsKInjective] :
     CochainComplex.IsKInjective ((coeffCoextendComplex X O' φ₀).obj I) :=
   letI : (coeffCoextend X O' φ₀).Additive :=
-    (restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).right_adjoint_additive
+    (Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).right_adjoint_additive
   CochainComplex.isKInjective_mapHomologicalComplex_of_exact
     (coeffCoextend X O' φ₀) (coeffRestrict X O' φ₀)
-    (restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)) I
+    (Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)) I
 
 /-- For an epimorphism of sheaves of commutative rings, restriction of scalars is fully
 faithful — Stacks Tag 0930, in the form
@@ -529,7 +531,7 @@ commutative rings, which is the category Tag 0996 localizes in, and is weaker th
 `coeffHom X O' φ₀` in sheaves of not necessarily commutative rings. -/
 theorem isIso_coextUnit [Epi φ₀]
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O')) :
-    IsIso ((restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.app G) := by
+    IsIso ((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.app G) := by
   obtain ⟨hff⟩ : Nonempty
       (SheafOfModules.restrictScalars.{u} (coeffHom X O' φ₀)).FullyFaithful :=
     restrictScalars_fullyFaithful_of_epi φ₀
@@ -549,9 +551,9 @@ def coextIdempotentComplexIso [Epi φ₀] :
         ((coeffCoextendComplex X O' φ₀).obj I)) :=
   have _h := isIso_coextUnit X O' φ₀
   HomologicalComplex.Hom.isoOfComponents
-    (fun n => asIso ((restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.app
+    (fun n => asIso ((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.app
       ((coeffCoextend X O' φ₀).obj (I.X n))))
-    (fun n m _ => ((restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.naturality
+    (fun n m _ => ((Stacks.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction (coeffHom X O' φ₀)).unit.naturality
       ((coeffCoextend X O' φ₀).map (I.d n m))).symm)
 
 /-- `R SheafHom_𝒪(𝒪', R SheafHom_𝒪(𝒪', K)) = R SheafHom_𝒪(𝒪', K)` for an epimorphism
@@ -572,3 +574,4 @@ def derivedSheafHom_coextendScalars_idempotent [Epi φ₀] [I.IsKInjective] :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

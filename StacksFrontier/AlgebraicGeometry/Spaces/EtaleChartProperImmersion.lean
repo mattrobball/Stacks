@@ -37,24 +37,26 @@ factors as an immersion `V ⟶ Q` followed by a representable proper morphism `Q
 * [Stacks Project, Tag 0AHS](https://stacks.math.columbia.edu/tag/0AHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finitely many functions on one factor generate a fibre product over the other.** Let
 `p : P ⟶ U` and `q : P ⟶ V` be morphisms of schemes such that `Γ(V) ⟶ Γ(P)` is of finite type and
 the canonical map `Γ(U) ⊗_ℤ Γ(V) ⟶ Γ(P)` is surjective. Then there are finitely many global
 sections `c₁, …, cₘ` of `U` whose pullbacks generate `Γ(P)` as a `Γ(V)`-algebra, that is, such that
 evaluation `Γ(V)[t₁, …, tₘ] ⟶ Γ(P)` at their pullbacks is surjective. -/
-theorem exists_surjective_eval₂Hom_of_surjective_globalSectionsTensorLift {P U V : Scheme.{u}}
+theorem exists_surjective_eval₂Hom_of_surjective_globalSectionsTensorLift {P U V : AlgebraicGeometry.Scheme.{u}}
     (p : P ⟶ U) (q : P ⟶ V) (hq : RingHom.FiniteType q.appTop.hom)
     (hsurj : Function.Surjective (globalSectionsTensorLift p q)) :
     ∃ (m : ℕ) (c : ULift.{u} (Fin m) → Γ(U, ⊤)),
@@ -109,7 +111,7 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hqc : IsQuasiCompactSpace B S hS Z)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-    (V : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (v : yoneda.obj V ⟶ Z) (_ : IsEtale B S hS v) :
     ∃ (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS Q)
       (q : Q ⟶ Z) (i : yoneda.obj V ⟶ Q),
@@ -128,16 +130,16 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
   have hpb : IsPullback (yoneda.map pV) (yoneda.map pD) v f := hrep.isPullback' f
   obtain ⟨hPaff, hsurj⟩ := (isAbsolutelySeparated_iff_hasAffineIntersections B S hS
     B.contains_terminal Z hZ).1 hsep V D P v f pV pD hVaff hDaff hpb
-  have hpDet : Etale ((BigFppfOver.toScheme B S hS).map pD) :=
+  have hpDet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pD) :=
     hve'.property f (yoneda.map pV) pD hpb
   have hft : RingHom.FiniteType ((BigFppfOver.toScheme B S hS).map pD).appTop.hom :=
-    HasRingHomProperty.appTop @LocallyOfFiniteType _ inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFiniteType _ inferInstance
   obtain ⟨m, c, hc⟩ := exists_surjective_eval₂Hom_of_surjective_globalSectionsTensorLift
     ((BigFppfOver.toScheme B S hS).map pV) ((BigFppfOver.toScheme B S hS).map pD) hft hsurj
   let Dsch := (BigFppfOver.toScheme B S hS).obj D
   let Dhom : Dsch ⟶ S := B.inclusion.map D.hom
-  have hAlft : LocallyOfFiniteType (𝔸(ULift.{u} (Fin m); S) ↘ S) := inferInstance
-  have hAqc : QuasiCompact (𝔸(ULift.{u} (Fin m); S) ↘ S) := inferInstance
+  have hAlft : AlgebraicGeometry.LocallyOfFiniteType (𝔸(ULift.{u} (Fin m); S) ↘ S) := inferInstance
+  have hAqc : AlgebraicGeometry.QuasiCompact (𝔸(ULift.{u} (Fin m); S) ↘ S) := inferInstance
   have hA : B.Contains 𝔸(ULift.{u} (Fin m); S) :=
     @contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Over.mk (𝟙 (B.obj hS))) _
       (𝔸(ULift.{u} (Fin m); S) ↘ S) hAlft hAqc
@@ -153,38 +155,38 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
   let Eₛ : BigFppfOver B S hS := BigFppfOver.mk B S hS hE (𝔸(ULift.{u} (Fin m); Dsch) ↘ Dsch ≫ Dhom)
   let πD : Eₛ ⟶ D := Over.homMk (ObjectProperty.homMk (𝔸(ULift.{u} (Fin m); Dsch) ↘ Dsch))
     (by apply ObjectProperty.hom_ext; rfl)
-  let μ : Eₛ ⟶ Aₛ := BigFppfOver.homMk B S hS hA _ (AffineSpace.map (ULift.{u} (Fin m)) Dhom)
-    (AffineSpace.map_over Dhom)
+  let μ : Eₛ ⟶ Aₛ := BigFppfOver.homMk B S hS hA _ (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin m)) Dhom)
+    (AlgebraicGeometry.AffineSpace.map_over Dhom)
   let cV : V ⟶ Aₛ := BigFppfOver.homMk B S hS hA _
-    (AffineSpace.homOfVector (B.inclusion.map V.hom) c) (AffineSpace.homOfVector_over _ _)
+    (AlgebraicGeometry.AffineSpace.homOfVector (B.inclusion.map V.hom) c) (AlgebraicGeometry.AffineSpace.homOfVector_over _ _)
   let r : P ⟶ Eₛ := BigFppfOver.homMk B S hS hE _
-    (AffineSpace.homOfVector ((BigFppfOver.toScheme B S hS).map pD)
+    (AlgebraicGeometry.AffineSpace.homOfVector ((BigFppfOver.toScheme B S hS).map pD)
       fun k ↦ ((BigFppfOver.toScheme B S hS).map pV).appTop (c k))
     (by
-      rw [← Category.assoc, AffineSpace.homOfVector_over]
+      rw [← Category.assoc, AlgebraicGeometry.AffineSpace.homOfVector_over]
       exact BigFppfOver.toScheme_map_comp_structureHom B S hS pD)
   let e := Equiv.ulift.{u}.trans (finSuccAboveEquiv (0 : Fin (m + 1)))
   let α : Aₛ ⟶ Pₛ := BigFppfOver.homMk B S hS hPn _ (projectiveSpaceOver.affineChart m 0 e S)
     (projectiveSpaceOver.affineChart_over m 0 e S)
-  have hcomp : ∀ {Y X X' : Scheme.{u}} (g₁ : Y ⟶ X) (g₂ : X ⟶ X') (w : ULift.{u} (Fin m) → Γ(Y, ⊤)),
-      AffineSpace.homOfVector g₁ w ≫ AffineSpace.map (ULift.{u} (Fin m)) g₂ =
-        AffineSpace.homOfVector (g₁ ≫ g₂) w :=
+  have hcomp : ∀ {Y X X' : AlgebraicGeometry.Scheme.{u}} (g₁ : Y ⟶ X) (g₂ : X ⟶ X') (w : ULift.{u} (Fin m) → Γ(Y, ⊤)),
+      AlgebraicGeometry.AffineSpace.homOfVector g₁ w ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin m)) g₂ =
+        AlgebraicGeometry.AffineSpace.homOfVector (g₁ ≫ g₂) w :=
     fun g₁ g₂ w ↦ by
       ext1
       · simp
       · rename_i k
-        rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.map_appTop_coord,
-          AffineSpace.homOfVector_appTop_coord, AffineSpace.homOfVector_appTop_coord]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.map_appTop_coord,
+          AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
   have hrπ : r ≫ πD = pD := by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp]
-    exact AffineSpace.homOfVector_over _ _
+    exact AlgebraicGeometry.AffineSpace.homOfVector_over _ _
   have hrμ : r ≫ μ = pV ≫ cV := by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, Functor.map_comp]
-    change AffineSpace.homOfVector _ _ ≫ AffineSpace.map (ULift.{u} (Fin m)) Dhom =
-      (BigFppfOver.toScheme B S hS).map pV ≫ AffineSpace.homOfVector _ c
-    rw [hcomp, AffineSpace.comp_homOfVector, BigFppfOver.toScheme_map_comp_structureHom,
+    change AlgebraicGeometry.AffineSpace.homOfVector _ _ ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin m)) Dhom =
+      (BigFppfOver.toScheme B S hS).map pV ≫ AlgebraicGeometry.AffineSpace.homOfVector _ c
+    rw [hcomp, AlgebraicGeometry.AffineSpace.comp_homOfVector, BigFppfOver.toScheme_map_comp_structureHom,
       BigFppfOver.toScheme_map_comp_structureHom]
     rfl
   have hterm : ∀ T : BigFppfOver B S hS,
@@ -197,7 +199,7 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
       reflectsLimit_of_reflectsIsomorphisms _ _
     refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) ?_
     rw [hterm, hterm]
-    exact AffineSpace.isPullback_map (n := ULift.{u} (Fin m)) Dhom
+    exact AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin m)) Dhom
   let tZ := isTerminal_yoneda_obj_base B S hS
   let g : yoneda.obj Eₛ ⟶ yoneda.obj Aₛ ⨯ Z := prod.lift (yoneda.map μ) (yoneda.map πD ≫ f)
   have hL : IsPullback g (yoneda.map πD) prod.snd f := by
@@ -214,7 +216,7 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
       · simp only [Category.assoc, prod.lift_fst, j, g, ← Functor.map_comp, hrμ]
       · simp only [Category.assoc, prod.lift_snd, j, g, ← Functor.map_comp_assoc, hrπ]
         exact hpb.w
-  have hbc := fun (Q : MorphismProperty Scheme.{u}) ↦
+  have hbc := fun (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) ↦
     MorphismProperty.relative_isStableUnderBaseChange
     (F := yoneda) (Q.inverseImage (BigFppfOver.toScheme B S hS))
   have _ := Stacks.Descent.isClosedImmersion_descendsAlong_fppf.{u}
@@ -242,3 +244,4 @@ theorem exists_isImmersion_isProper_of_isEtale_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

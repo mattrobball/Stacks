@@ -47,9 +47,10 @@ declaration here carries a `stacks` attribute.
   [Tag 09LS](https://stacks.math.columbia.edu/tag/09LS) for the derived tensor product.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -256,3 +257,4 @@ noncomputable def derivedTensorShiftRegularIso (N : Bimodule A B) (k : ℤ) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

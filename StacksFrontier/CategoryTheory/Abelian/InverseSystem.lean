@@ -16,6 +16,7 @@ Mittag-Leffler condition for an inverse system in an abelian category (02N0).
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -250,3 +251,4 @@ theorem IsMittagLefflerCategorical.of_forall_iso_of_le_of_le {C : Type*} [Catego
   exact transitionImage_eq_of_comm hic _ ei ec ek wic wik (hstab k hck)
 
 end
+end Stacks

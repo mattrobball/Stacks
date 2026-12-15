@@ -60,16 +60,18 @@ spaces by `AlgebraicGeometry.Space.isIso_of_isIso_smallEtaleRingedToposHom`.
 * [Stacks Project, Tag 08M6](https://stacks.math.columbia.edu/tag/08M6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The direct image of sheaves of rings along an equivalence of topoi -/
 
@@ -195,9 +197,9 @@ theorem spaceReductionMap_comp {Z Z' : AlgebraicSpaces B S hS} (i : Z ⟶ Z') :
 
 /-- The étale charts of the reduction are reduced schemes. -/
 theorem isReduced_chartSch_spaceReduction (X : AlgebraicSpaces B S hS)
-    (W : SmallEtale B S hS (spaceReduction X).obj) : IsReduced (chartSch W) :=
+    (W : SmallEtale B S hS (spaceReduction X).obj) : AlgebraicGeometry.IsReduced (chartSch W) :=
   (exists_atlas_iff_forall_etale B S hS (spaceReduction X).obj
-    (fun T : Scheme.{u} => IsReduced T) (spaceReduction X).property).1
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) (spaceReduction X).property).1
       (hasEtaleLocalProperty_isReduced_reduction B S hS X.obj X.property)
     W.obj.left W.obj.hom W.property
 
@@ -322,7 +324,7 @@ theorem isEquivalence_and_isIso_of_comp_eq {Z Z' Zr Zr' : AlgebraicSpaces B S hS
       (smallEtaleRingedToposHom B S hS r))
     (hr' : Deformation.ToposThickening.IsThickening.{u, u + 1, u, u, u + 1, u}
       (smallEtaleRingedToposHom B S hS r'))
-    (hred : ∀ W : SmallEtale B S hS Zr'.obj, IsReduced (chartSch W)) :
+    (hred : ∀ W : SmallEtale B S hS Zr'.obj, AlgebraicGeometry.IsReduced (chartSch W)) :
     (smallEtaleRingedToposHom B S hS c).toToposHom.pushforward.IsEquivalence ∧
       IsIso (smallEtaleRingedToposHom B S hS c).fSharp := by
   refine ⟨isEquivalence_pushforward_of_comp_eq hc hi hr hr', ?_⟩
@@ -336,7 +338,7 @@ theorem isEquivalence_and_isIso_of_comp_eq {Z Z' Zr Zr' : AlgebraicSpaces B S hS
     refine pushforwardEval_ext (smallEtaleRingedToposHom B S hS r') fun U s => ?_
     have hR : _root_.IsReduced (ToType
         ((smallEtaleRingedTopos B S hS Zr').O.obj.obj (op U))) :=
-      @IsReduced.component_reduced (chartSch U) (hred U) ⊤
+      @AlgebraicGeometry.IsReduced.component_reduced (chartSch U) (hred U) ⊤
     exact (hR.eq_zero _ (hx.map _)).trans (map_zero _).symm
   have hinj : ∀ V, Function.Injective
       (((pushforwardCommRingFunctor (smallEtaleRingedToposHom B S hS r').toToposHom).map
@@ -375,3 +377,4 @@ theorem isIso_spaceReductionMap_of_isThickening {Z Z' : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

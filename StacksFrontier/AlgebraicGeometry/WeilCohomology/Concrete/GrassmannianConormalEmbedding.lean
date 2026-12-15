@@ -43,7 +43,7 @@ All names below are in the namespace `Stacks.WeilCohomology.SmoothProjectiveSche
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 
 universe u
 
@@ -56,8 +56,8 @@ codimension.** For `i : Z ⟶ X` a closed immersion of smooth projective schemes
 relative dimensions `e` and `d`, `𝒞_{Z/X}` is finite locally free of rank `d - e`. -/
 theorem isFiniteLocallyFreeOfRank_conormalSheaf
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X)
-    [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : RelativeDimension Z.obj.hom e)
-    (hX : RelativeDimension X.obj.hom d) :
+    [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (R := Z.obj.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf i.hom.left : Z.obj.left.Modules)
       (d - e) := by
@@ -65,7 +65,7 @@ theorem isFiniteLocallyFreeOfRank_conormalSheaf
     rw [Over.w i.hom]
     infer_instance
   have key : ∀ (q : Z.obj.left ⟶ Spec (.of k)) [LocallyOfFiniteType q], q = Z.obj.hom →
-      RelativeDimension Z.obj.hom e → RelativeDimension q e := by
+      AlgebraicGeometry.RelativeDimension Z.obj.hom e → AlgebraicGeometry.RelativeDimension q e := by
     rintro q _ rfl hq
     exact hq
   exact Stacks.Conormal.isFiniteLocallyFreeOfRank_conormalSheaf_of_relativeDimension i.hom.left
@@ -77,15 +77,15 @@ locally free of rank `d - e = 0`, hence zero, so its class in `K₀(Z)` is the p
 `0 ∈ K₀(X)`. -/
 theorem exists_pullbackRingHom_eq_classOf_conormalSheaf_of_le
     {Z X : (SmoothProjectiveScheme k).FullSubcategory}
-    (i : Z ⟶ X) [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : RelativeDimension Z.obj.hom e)
-    (hX : RelativeDimension X.obj.hom d) (hde : d ≤ e) :
-    ∃ β : VectorBundleKZero X.obj.left,
+    (i : Z ⟶ X) [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hde : d ≤ e) :
+    ∃ β : AlgebraicGeometry.VectorBundleKZero X.obj.left,
       pullbackRingHom i.hom.left β =
         classOf Z.obj.left (Stacks.Conormal.conormalSheaf i.hom.left) := by
   have h0 := isFiniteLocallyFreeOfRank_conormalSheaf i hZ hX
   rw [Nat.sub_eq_zero_of_le hde] at h0
   refine ⟨0, ?_⟩
-  rw [map_zero, VectorBundleKZero.classOf_eq_zero_of_isZero
+  rw [map_zero, classOf_eq_zero_of_isZero
     (@Stacks.Chow.isZero_of_isFiniteLocallyFreeOfRank_zero _ _ h0)]
 
 /-- **The embedding `(i, g) : Z ⟶ X × G(n - r, n)` of the proof of Stacks 0FIR.** Let
@@ -94,13 +94,13 @@ theorem exists_pullbackRingHom_eq_classOf_conormalSheaf_of_le
 `h ≫ pr₁ = i` such that the class of `𝒞_{Z/X × G(l, n)}` in `K₀(Z)` is the pullback along `h` of
 a class of `K₀(X × G(l, n))`. (Here `l = n - (d - e)`.) -/
 theorem exists_grassmannian_embedding {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X)
-    [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : RelativeDimension Z.obj.hom e)
-    (hX : RelativeDimension X.obj.hom d) (hed : e < d) :
+    [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hed : e < d) :
     ∃ l n : ℕ, 0 < l ∧ l < n ∧
       ∃ h : Z ⟶ prod X (SmoothProjectiveScheme.grassmannian k l n),
         ∃ _ : IsClosedImmersion h.hom.left,
           h ≫ fst X (SmoothProjectiveScheme.grassmannian k l n) = i ∧
-        ∃ β : VectorBundleKZero (prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.left,
+        ∃ β : AlgebraicGeometry.VectorBundleKZero (prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.left,
           pullbackRingHom h.hom.left β =
             classOf Z.obj.left (Stacks.Conormal.conormalSheaf h.hom.left) := by
   obtain ⟨L, hLinv, -, hL⟩ :=
@@ -113,12 +113,12 @@ theorem exists_grassmannian_embedding {Z X : (SmoothProjectiveScheme k).FullSubc
   set G := SmoothProjectiveScheme.grassmannian k (m - (d - e)) m
   let g' : Z.obj.left ⟶ G.obj.left :=
     pullback.lift (f := terminal.from (Spec (.of k)))
-      (g := terminal.from (Grassmannian.scheme.{u} (m - (d - e)) m)) Z.obj.hom g
+      (g := terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} (m - (d - e)) m)) Z.obj.hom g
       (terminal.hom_ext _ _)
   have hg'G : g' ≫ G.obj.hom = Z.obj.hom := pullback.lift_fst _ _ _
-  let τ : G.obj.left ⟶ Grassmannian.scheme.{u} (m - (d - e)) m :=
+  let τ : G.obj.left ⟶ AlgebraicGeometry.Grassmannian.scheme.{u} (m - (d - e)) m :=
     pullback.snd (terminal.from (Spec (.of k)))
-      (terminal.from (Grassmannian.scheme.{u} (m - (d - e)) m))
+      (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} (m - (d - e)) m))
   have hg'q : g' ≫ τ = g := pullback.lift_snd _ _ _
   let hl : Z.obj.left ⟶ Limits.pullback X.obj.hom G.obj.hom :=
     pullback.lift i.hom.left g' (by rw [Over.w i.hom, hg'G])

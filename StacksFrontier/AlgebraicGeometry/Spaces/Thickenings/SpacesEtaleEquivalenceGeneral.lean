@@ -75,20 +75,20 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Morphism
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 add_to_stacks 05ZH "the equivalence, for the inclusion of a thickening of arbitrary order"
-  AlgebraicGeometry.Space.C1573.isEquivalence_spacesBaseChange_of_isThickeningHom
+  Stacks.AlgebraicGeometry.Space.C1573.isEquivalence_spacesBaseChange_of_isThickeningHom
 
 end Morphism
 
 section Subspace
 
-variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 end Subspace
 

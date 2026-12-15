@@ -111,7 +111,7 @@ public theorem quadraticAlgebraSpecIsoNormalizationFiber
       let : CompactSpace U := isCompact_iff_compactSpace.mp hU
       let : NoetherianSpace U :=
         noetherianSpace_of_isLocallyNoetherianSpace U
-          ((isLocallyNoetherianSpace_of_isLocallyNoetherian X).subtype U)
+          ((AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X).subtype U)
       exact NoetherianSpace.finite_irreducibleComponents
     letI : Algebra (X.residueField x)
         (quadraticAlgebra (X.presheaf.stalk x)) := by
@@ -137,7 +137,7 @@ public theorem quadraticAlgebraSpecIsoNormalizationFiber
           map_zero' := g.map_zero
           map_add' := g.map_add }
         CommRingCat.ofHom g')) ≅
-        Over.mk (pullback.snd (Scheme.normalization X hX)
+        Over.mk (pullback.snd (AlgebraicGeometry.Scheme.normalization X hX)
           (X.fromSpecResidueField x))) := by
   intro hX
   let A := X.presheaf.stalk x
@@ -146,23 +146,23 @@ public theorem quadraticAlgebraSpecIsoNormalizationFiber
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom
   let : Algebra k A := kToStalk.toAlgebra
   have hA : IsNodalAlgebra k A := hnode
-  let : IsReduced A := hA.2.1
+  let : _root_.IsReduced A := hA.2.1
   let : Algebra A κ := inferInstance
   let Dprod := minimalPrimes.residueFieldProduct A
   let : Algebra A Dprod := (minimalPrimes.residueFieldProductHom A).toAlgebra
   let N := integralClosure A Dprod
   let : Algebra A N := Subalgebra.algebra N
-  obtain ⟨eNorm, heNorm⟩ := Scheme.exists_iso_pullback_normalization_fromSpecStalk X hX x
-  obtain ⟨eBase⟩ := @pullback_baseChange_spec (X.presheaf.stalk x) κ N
+  obtain ⟨eNorm, heNorm⟩ := AlgebraicGeometry.Scheme.exists_iso_pullback_normalization_fromSpecStalk X hX x
+  obtain ⟨eBase⟩ := @AlgebraicGeometry.pullback_baseChange_spec (X.presheaf.stalk x) κ N
     inferInstance inferInstance inferInstance (inferInstance : Algebra (X.presheaf.stalk x) κ)
-    (inferInstance : Algebra (X.presheaf.stalk x) N) X (Scheme.normalizationScheme X hX)
-    (Scheme.normalization X hX) (X.fromSpecStalk x) eNorm heNorm
+    (inferInstance : Algebra (X.presheaf.stalk x) N) X (AlgebraicGeometry.Scheme.normalizationScheme X hX)
+    (AlgebraicGeometry.Scheme.normalization X hX) (X.fromSpecStalk x) eNorm heNorm
   let S := κ ⊗[A] N
   let C := integralClosure A (FractionRing A)
   let D := C ⧸ (IsLocalRing.maximalIdeal A).map (algebraMap A C)
   let : Algebra A C := Subalgebra.algebra C
-  let : Algebra A (Scheme.normalizationPushforwardStalk X hX x) :=
-    Scheme.normalizationPushforwardStalkAlgebra X hX x
+  let : Algebra A (AlgebraicGeometry.Scheme.normalizationPushforwardStalk X hX x) :=
+    AlgebraicGeometry.Scheme.normalizationPushforwardStalkAlgebra X hX x
   let eFrac₀ := Stacks.NormalizationStalkAmbient.fractionRingReductionAlgEquiv A hA.2.1
   -- `eFrac₀` commutes with the algebra map of the local instance below, stated with that map so
   -- that `AlgEquiv.ofCommutes` rebuilds `eFrac₀` over the local instance.
@@ -177,9 +177,9 @@ public theorem quadraticAlgebraSpecIsoNormalizationFiber
   let eFrac := AlgEquiv.ofCommutes
     (eFrac₀ : FractionRing (A ⧸ nilradical A) ≃+* FractionRing A) hFrac
   let eN : N ≃ₐ[A] C :=
-    (Scheme.normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields
+    (AlgebraicGeometry.Scheme.normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields
       X hX x).symm.trans
-      ((Scheme.normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing X hX x).trans
+      ((AlgebraicGeometry.Scheme.normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing X hX x).trans
         eFrac.mapIntegralClosure)
   let : CommRing S := Algebra.TensorProduct.instCommRing
   let : Algebra A S := Algebra.TensorProduct.instAlgebra

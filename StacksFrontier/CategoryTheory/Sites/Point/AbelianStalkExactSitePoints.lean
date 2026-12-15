@@ -71,7 +71,7 @@ along that isomorphism to a point with fibre `u` itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafPushforwardStalkAdjunction
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.PresheafPushforwardStalkAdjunction
 
 universe t w
 
@@ -121,10 +121,10 @@ def HasEnoughSitePoints : Prop :=
 the colimit over the opposite of the category of elements of `u` taken in abelian groups. -/
 abbrev abelianStalk (u : C ⥤ Type w) :
     Sheaf K.toGrothendieck AddCommGrpCat.{w} ⥤ AddCommGrpCat.{w} :=
-  sheafToPresheaf K.toGrothendieck AddCommGrpCat.{w} ⋙ elementColimit u AddCommGrpCat.{w}
+  sheafToPresheaf K.toGrothendieck AddCommGrpCat.{w} ⋙ CategoryTheory.elementColimit u AddCommGrpCat.{w}
 
 instance (u : C ⥤ Type w) : (abelianStalk K u).Additive := by
-  dsimp only [abelianStalk, elementColimit]
+  dsimp only [abelianStalk, CategoryTheory.elementColimit]
   infer_instance
 
 /-- **Stacks 00Y6**, as an isomorphism of functors: `u(U) ≅ (h_U)_p`, naturally in `U`. -/

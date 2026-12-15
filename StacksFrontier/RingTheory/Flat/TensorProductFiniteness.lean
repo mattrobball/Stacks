@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
 /-!
@@ -19,6 +20,7 @@ the base-change cancellation `M ⊗[A] (A ⊗[R] N) ≃ M ⊗[R] N`.
 open scoped TensorProduct
 
 namespace Module.Finite
+open scoped _root_.Module _root_.Module.Finite
 
 /-- A tensor product `M ⊗[R] N` of a finite `A`-module with a finite `R`-module is finite
 over `A`, for `A` an `R`-algebra acting on `M` compatibly with `R`. -/
@@ -29,3 +31,4 @@ public theorem tensorProduct_right (R : Type u) [CommRing R] (A : Type v) [CommR
   Module.Finite.equiv (TensorProduct.AlgebraTensorModule.cancelBaseChange R A A M N)
 
 end Module.Finite
+end Stacks

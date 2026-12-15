@@ -28,13 +28,15 @@ The four conditions of the source are equivalent:
 * [Stacks Project, Tag 0CVB](https://stacks.math.columbia.edu/tag/0CVB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CVB.** In Situation 0CV6, for a geometric point `ȳ` of `Y` lying over `y`, the four
 conditions of the source are equivalent: an impurity of `ℱ` above `y` over `Y^{sh}` with
@@ -61,3 +63,4 @@ theorem tfae_hasImpurityOverStrictHenselization (P : PrePureSituation.{u, u} B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

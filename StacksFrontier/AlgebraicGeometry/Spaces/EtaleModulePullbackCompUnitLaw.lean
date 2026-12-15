@@ -49,11 +49,13 @@ sections, together with the chart-level comparisons used to read it for étale r
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe vv vv₁ vv₂ vv₃ vvt uut uu₁ uu₂ uu₃ uu
 
@@ -73,8 +75,8 @@ theorem pushforwardComp_hom_app_eq_id
     (φ : Sp ⟶ (F.sheafPushforwardContinuous RingCat.{uu} J K).obj R)
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{uu} K K').obj R')
     (M : SheafOfModules.{vv} R') :
-    (pushforwardComp.{vv} φ ψ).hom.app M =
-      CategoryStruct.id ((pushforward.{vv} ψ ⋙ pushforward.{vv} φ).obj M) :=
+    (_root_.SheafOfModules.pushforwardComp.{vv} φ ψ).hom.app M =
+      CategoryStruct.id ((_root_.SheafOfModules.pushforward.{vv} ψ ⋙ _root_.SheafOfModules.pushforward.{vv} φ).obj M) :=
   rfl
 
 /-- **The composition law for the units of two pushforward adjunctions.**  Let `pushforward ψ`
@@ -94,29 +96,29 @@ theorem unit_ofNatIsoLeft_pushforwardComp
     {Gg : SheafOfModules.{vv} R ⥤ SheafOfModules.{vv} R'}
     {Gh : SheafOfModules.{vv} Sp ⥤ SheafOfModules.{vv} R}
     {GG : SheafOfModules.{vv} Sp ⥤ SheafOfModules.{vv} R'}
-    (adjg : pushforward.{vv} ψ ⊣ Gg) (adjh : pushforward.{vv} φ ⊣ Gh)
+    (adjg : _root_.SheafOfModules.pushforward.{vv} ψ ⊣ Gg) (adjh : _root_.SheafOfModules.pushforward.{vv} φ ⊣ Gh)
     (iso : Gh ⋙ Gg ≅ GG)
-    (adj2 : pushforward.{vv} (F := F ⋙ G)
+    (adj2 : _root_.SheafOfModules.pushforward.{vv} (F := F ⋙ G)
       (φ ≫ (F.sheafPushforwardContinuous RingCat.{uu} J K).map ψ) ⊣ GG)
     (hyp : ∀ M : SheafOfModules.{vv} R',
-      @CategoryStruct.comp _ _ M (Gg.obj ((pushforward.{vv} ψ).obj M))
-          ((Gh ⋙ Gg).obj ((pushforward.{vv} (F := F ⋙ G)
+      @CategoryStruct.comp _ _ M (Gg.obj ((_root_.SheafOfModules.pushforward.{vv} ψ).obj M))
+          ((Gh ⋙ Gg).obj ((_root_.SheafOfModules.pushforward.{vv} (F := F ⋙ G)
             (φ ≫ (F.sheafPushforwardContinuous RingCat.{uu} J K).map ψ)).obj M))
-          (adjg.unit.app M) (Gg.map (adjh.unit.app ((pushforward.{vv} ψ).obj M))) ≫
-        iso.hom.app ((pushforward.{vv} (F := F ⋙ G)
+          (adjg.unit.app M) (Gg.map (adjh.unit.app ((_root_.SheafOfModules.pushforward.{vv} ψ).obj M))) ≫
+        iso.hom.app ((_root_.SheafOfModules.pushforward.{vv} (F := F ⋙ G)
           (φ ≫ (F.sheafPushforwardContinuous RingCat.{uu} J K).map ψ)).obj M) =
       adj2.unit.app M) :
-    (((adjg.comp adjh).ofNatIsoRight iso).ofNatIsoLeft (pushforwardComp.{vv} φ ψ)).unit =
+    (((adjg.comp adjh).ofNatIsoRight iso).ofNatIsoLeft (_root_.SheafOfModules.pushforwardComp.{vv} φ ψ)).unit =
       adj2.unit := by
   refine NatTrans.ext (funext fun M ↦ ?_)
   refine Eq.trans (NatTrans.congr_app
     (Adjunction.ofNatIsoLeft_unit ((adjg.comp adjh).ofNatIsoRight iso)
-      (pushforwardComp.{vv} φ ψ)) M) ?_
+      (_root_.SheafOfModules.pushforwardComp.{vv} φ ψ)) M) ?_
   refine Eq.trans (NatTrans.comp_app _ _ M) ?_
   refine Eq.trans (congrArg (fun m ↦ ((adjg.comp adjh).ofNatIsoRight iso).unit.app M ≫ m)
     ((congrArg GG.map (pushforwardComp_hom_app_eq_id φ ψ M)).trans (GG.map_id _))) ?_
   refine Eq.trans (Category.comp_id _) ?_
-  refine Eq.trans (Adjunction.comp_ofNatIsoRight_unit_app adjg adjh iso M) ?_
+  refine Eq.trans (CategoryTheory.Adjunction.comp_ofNatIsoRight_unit_app adjg adjh iso M) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact hyp M
 
@@ -130,32 +132,33 @@ theorem unit_ofNatIsoLeft_pushforwardComp_sections
     {Gg : SheafOfModules.{vv} R ⥤ SheafOfModules.{vv} R'}
     {Gh : SheafOfModules.{vv} Sp ⥤ SheafOfModules.{vv} R}
     {GG : SheafOfModules.{vv} Sp ⥤ SheafOfModules.{vv} R'}
-    (adjg : pushforward.{vv} ψ ⊣ Gg) (adjh : pushforward.{vv} φ ⊣ Gh)
+    (adjg : _root_.SheafOfModules.pushforward.{vv} ψ ⊣ Gg) (adjh : _root_.SheafOfModules.pushforward.{vv} φ ⊣ Gh)
     (iso : Gh ⋙ Gg ≅ GG)
-    (adj2 : pushforward.{vv} (F := F ⋙ G)
+    (adj2 : _root_.SheafOfModules.pushforward.{vv} (F := F ⋙ G)
       (φ ≫ (F.sheafPushforwardContinuous RingCat.{uu} J K).map ψ) ⊣ GG)
     (hyp : ∀ (M : SheafOfModules.{vv} R') (U : DD'ᵒᵖ) (t : M.val.obj U),
-      (iso.hom.app ((pushforward.{vv} (F := F ⋙ G)
+      (iso.hom.app ((_root_.SheafOfModules.pushforward.{vv} (F := F ⋙ G)
             (φ ≫ (F.sheafPushforwardContinuous RingCat.{uu} J K).map ψ)).obj M)).val.app U
-          ((Gg.map (adjh.unit.app ((pushforward.{vv} ψ).obj M))).val.app U
+          ((Gg.map (adjh.unit.app ((_root_.SheafOfModules.pushforward.{vv} ψ).obj M))).val.app U
             ((adjg.unit.app M).val.app U t)) =
         (adj2.unit.app M).val.app U t) :
-    (((adjg.comp adjh).ofNatIsoRight iso).ofNatIsoLeft (pushforwardComp.{vv} φ ψ)).unit =
+    (((adjg.comp adjh).ofNatIsoRight iso).ofNatIsoLeft (_root_.SheafOfModules.pushforwardComp.{vv} φ ψ)).unit =
       adj2.unit := by
   refine unit_ofNatIsoLeft_pushforwardComp φ ψ adjg adjh iso adj2 fun M ↦ ?_
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
     ModuleCat.hom_ext (LinearMap.ext fun t ↦ ?_))
-  refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ U t) ?_
-  refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ U t) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ U t) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ U t) ?_
   exact hyp M U t
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A C D X Y Z : AlgebraicSpaces B S hS}
 variable (h : D ⟶ A) (g : A ⟶ C) (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom)
@@ -188,7 +191,7 @@ theorem modulePushforward_map_val_app_geometric (f : X ⟶ Y)
     (y : ((modulePushforward B S hS f).obj M₁).val.obj V) :
     ((modulePushforward B S hS f).map φ).val.app V y =
       ((smallToposMorphismTypeU B S hS f).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ)).hom.app V y :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ)).hom.app V y :=
   (moduleSheafFunctor_map_hom_app_apply B S hS ((modulePushforward B S hS f).map φ) V y).symm.trans
     (congrArg (fun m ↦ m.hom.app V y)
       (moduleSheafFunctor_map_modulePushforward_map B S hS f φ))
@@ -248,3 +251,4 @@ noncomputable def etaleUnitAtCompositeChart (M : Modules.{u, u} B S hS C.obj C.p
 end AlgebraicGeometry.Space
 
 end
+end Stacks

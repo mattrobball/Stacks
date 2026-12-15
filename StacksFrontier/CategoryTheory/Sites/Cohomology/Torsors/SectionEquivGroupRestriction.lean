@@ -29,6 +29,7 @@ restriction and compose, and packages the restriction maps of `𝒢` as group ho
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe t w v u
@@ -77,3 +78,4 @@ theorem sectionEquivGroup_symm_mul (F : PseudoTorsor.{t} 𝒢) (V : Cᵒᵖ)
     ((F.sectionEquivGroup V b).apply_symm_apply c)
 
 end PseudoTorsor
+end Stacks

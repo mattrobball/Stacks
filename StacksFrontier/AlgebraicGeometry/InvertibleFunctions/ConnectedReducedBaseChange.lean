@@ -77,73 +77,75 @@ image names.
 * [Stacks Project, Tag 04MI](https://stacks.math.columbia.edu/tag/04MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reduced induced closed subscheme structure on an irreducible component. -/
-private noncomputable def reducedComponent {X : Scheme.{u}} (C : Set X)
-    (hC : C ∈ irreducibleComponents (X : Type u)) : Scheme.{u} :=
-  (Scheme.IdealSheafData.vanishingIdeal
+private noncomputable def reducedComponent {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
+    (hC : C ∈ irreducibleComponents (X : Type u)) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subscheme
 
 /-- The closed immersion of an irreducible component with its reduced induced structure. -/
-private noncomputable def reducedComponentι {X : Scheme.{u}} (C : Set X)
+private noncomputable def reducedComponentι {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
     (hC : C ∈ irreducibleComponents (X : Type u)) : reducedComponent C hC ⟶ X :=
-  (Scheme.IdealSheafData.vanishingIdeal
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι
 
-private instance isClosedImmersion_reducedComponentι {X : Scheme.{u}} (C : Set X)
+private instance isClosedImmersion_reducedComponentι {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
     (hC : C ∈ irreducibleComponents (X : Type u)) :
-    IsClosedImmersion (reducedComponentι C hC) :=
-  inferInstanceAs (IsClosedImmersion (Scheme.IdealSheafData.vanishingIdeal _).subschemeι)
+    AlgebraicGeometry.IsClosedImmersion (reducedComponentι C hC) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι)
 
-private instance isReduced_reducedComponent {X : Scheme.{u}} (C : Set X)
-    (hC : C ∈ irreducibleComponents (X : Type u)) : IsReduced (reducedComponent C hC) :=
-  inferInstanceAs (IsReduced (Scheme.IdealSheafData.vanishingIdeal _).subscheme)
+private instance isReduced_reducedComponent {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
+    (hC : C ∈ irreducibleComponents (X : Type u)) : AlgebraicGeometry.IsReduced (reducedComponent C hC) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subscheme)
 
-private theorem range_reducedComponentι {X : Scheme.{u}} (C : Set X)
+private theorem range_reducedComponentι {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
     (hC : C ∈ irreducibleComponents (X : Type u)) :
     Set.range (reducedComponentι C hC) = C :=
   Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
 
-private theorem isIntegral_reducedComponent {X : Scheme.{u}} (C : Set X)
-    (hC : C ∈ irreducibleComponents (X : Type u)) : IsIntegral (reducedComponent C hC) :=
+private theorem isIntegral_reducedComponent {X : AlgebraicGeometry.Scheme.{u}} (C : Set X)
+    (hC : C ∈ irreducibleComponents (X : Type u)) : AlgebraicGeometry.IsIntegral (reducedComponent C hC) :=
   have : IrreducibleSpace (reducedComponent C hC) :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
       rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; exact hC.1)
-  isIntegral_of_irreducibleSpace_of_isReduced _
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- **Stacks Tag 04L5 for an irreducible component with its reduced induced structure.** -/
 private theorem fg_units_quotient_reducedComponent (K : Type u) [Field K] [IsAlgClosed K]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [LocallyOfFiniteType g] (C : Set Z)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType g] (C : Set Z)
     (hC : C ∈ irreducibleComponents (Z : Type u)) :
     Group.FG (Γ(reducedComponent C hC, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of K)).inv ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
         (reducedComponentι C hC ≫ g).appTop).hom).toMonoidHom).range) := by
-  have : IsIntegral (reducedComponent C hC) := isIntegral_reducedComponent C hC
-  have : LocallyOfFiniteType (reducedComponentι C hC) :=
-    IsImmersion.instLocallyOfFiniteType (reducedComponentι C hC)
-  have : LocallyOfFiniteType (reducedComponentι C hC ≫ g) := locallyOfFiniteType_comp _ _
+  have : AlgebraicGeometry.IsIntegral (reducedComponent C hC) := isIntegral_reducedComponent C hC
+  have : AlgebraicGeometry.LocallyOfFiniteType (reducedComponentι C hC) :=
+    AlgebraicGeometry.IsImmersion.instLocallyOfFiniteType (reducedComponentι C hC)
+  have : AlgebraicGeometry.LocallyOfFiniteType (reducedComponentι C hC ≫ g) := AlgebraicGeometry.locallyOfFiniteType_comp _ _
   exact fg_units_quotient_of_locallyOfFiniteType K (reducedComponentι C hC ≫ g)
 
 /-- A global section of a reduced scheme which pulls back to zero along every member of a jointly
 surjective family of morphisms is zero. -/
-private theorem eq_zero_of_appTop_eq_zero_of_jointly_surjective {X : Scheme.{u}} [IsReduced X]
-    {ι : Type*} {Y : ι → Scheme.{u}} (r : ∀ i, Y i ⟶ X)
+private theorem eq_zero_of_appTop_eq_zero_of_jointly_surjective {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
+    {ι : Type*} {Y : ι → AlgebraicGeometry.Scheme.{u}} (r : ∀ i, Y i ⟶ X)
     (hcover : ∀ x : X, ∃ i y, (r i) y = x) (s : Γ(X, ⊤))
     (hs : ∀ i, (r i).appTop.hom s = 0) : s = 0 := by
-  refine (basicOpen_eq_bot_iff s).mp (le_antisymm ?_ bot_le)
+  refine (AlgebraicGeometry.basicOpen_eq_bot_iff s).mp (le_antisymm ?_ bot_le)
   intro x hx
   obtain ⟨i, y, rfl⟩ := hcover x
   have hy : y ∈ (Y i).basicOpen ((r i).appTop s) := by
-    rw [← Scheme.Hom.preimage_basicOpen_top]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_basicOpen_top]
     exact hx
-  rw [hs i, Scheme.basicOpen_zero] at hy
+  rw [hs i, AlgebraicGeometry.Scheme.basicOpen_zero] at hy
   exact hy.elim
 
 /-- The base change of a scheme locally of finite type over a field to an algebraic closure, taken
@@ -155,22 +157,22 @@ the orbit decomposition of Tag 04KZ; from the separable closure to the algebraic
 components correspond bijectively, by Tag 038H. -/
 @[ega "IV 4.4.1" "special case"]
 private theorem finite_irreducibleComponents_baseChange_algebraicClosure
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (hX : (irreducibleComponents (X : Type u)).Finite) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : (irreducibleComponents (X : Type u)).Finite) :
     let Kₛ := SeparableClosure k
-    let gₛ := Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
+    let gₛ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
     let K := AlgebraicClosure k
-    let gₛK := Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
+    let gₛK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
     (irreducibleComponents
-      (pullback (C := Scheme.{u}) (pullback.snd f gₛ) gₛK)).Finite := by
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) (pullback.snd f gₛ) gₛK)).Finite := by
   classical
   let Kₛ := SeparableClosure k
-  let gₛ := Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
-  let Xₛ := pullback (C := Scheme.{u}) f gₛ
+  let gₛ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
+  let Xₛ := pullback (C := AlgebraicGeometry.Scheme.{u}) f gₛ
   let p := pullback.fst f gₛ
-  let Xover : Over (Spec (.of k)) := Over.mk f
+  let Xover : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk f
   let imageComponent : Set Xₛ → Set X := fun Z => p.base '' Z
-  have : LocallyOfFiniteType Xover.hom := inferInstanceAs (LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFiniteType Xover.hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType f)
   have hfiniteₛ : (irreducibleComponents Xₛ).Finite :=
     Set.Finite.of_finite_fibers imageComponent (s := irreducibleComponents Xₛ)
       (hX.subset (by
@@ -210,7 +212,7 @@ private theorem finite_irreducibleComponents_baseChange_algebraicClosure
           Z hZcomp (sSet : Set (Set Xₛ)) hsSet hsSetComp hZsUnion)
   let K := AlgebraicClosure k
   let fₛ := pullback.snd f gₛ
-  let gₛK := Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
+  let gₛK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
   have hbij :=
     AlgebraicGeometry.bijOn_irreducibleComponents_baseChange_of_isSepClosed Kₛ K Xₛ fₛ
   exact hfiniteₛ.of_injOn hbij.mapsTo hbij.injOn
@@ -231,42 +233,42 @@ Connectedness of `X` is one of the source's hypotheses and is kept here, but thi
 use it: in the source connectedness is what forces the constants on the components to agree,
 whereas here condition (1) does that work. -/
 @[stacks 04L7 "integral_closure_of_ground_field_is_ground_field"]
-theorem fg_units_quotient_of_integrallyClosed (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] [LocallyOfFiniteType f]
+theorem fg_units_quotient_of_integrallyClosed (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hX : (irreducibleComponents (X : Type u)).Finite)
-    (h1 : ∀ a : Γ(X, ⊤), (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a →
-      a ∈ Set.range ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom) :
+    (h1 : ∀ a : Γ(X, ⊤), (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a →
+      a ∈ Set.range ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom) :
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
   classical
   let Kₛ := SeparableClosure k
-  let gₛ := Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
+  let gₛ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Kₛ))
   let fₛ := pullback.snd f gₛ
   let K := AlgebraicClosure k
-  let gₛK := Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
-  let Xbar := pullback (C := Scheme.{u}) fₛ gₛK
+  let gₛK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Kₛ K))
+  let Xbar := pullback (C := AlgebraicGeometry.Scheme.{u}) fₛ gₛK
   let fbar := pullback.snd fₛ gₛK
   let q : Xbar ⟶ X := pullback.fst fₛ gₛK ≫ pullback.fst f gₛ
-  have : LocallyOfFiniteType fₛ := inferInstance
-  have : LocallyOfFiniteType fbar := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType fₛ := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType fbar := inferInstance
   have hXbar : (irreducibleComponents Xbar).Finite :=
     finite_irreducibleComponents_baseChange_algebraicClosure k X f hX
   let ι := {C : Set Xbar // C ∈ irreducibleComponents Xbar}
   let _ : Fintype ι := hXbar.fintype
-  let Y : ι → Scheme.{u} := fun i => reducedComponent i.val i.property
+  let Y : ι → AlgebraicGeometry.Scheme.{u} := fun i => reducedComponent i.val i.property
   let g : ∀ i : ι, Y i ⟶ Xbar := fun i => reducedComponentι i.val i.property
   let r : ∀ i : ι, Y i ⟶ X := fun i => g i ≫ q
   let ρ : ∀ i : ι, Γ(X, ⊤) →+* Γ(Y i, ⊤) := fun i => (r i).appTop.hom
-  let φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let φ : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
   let φᵢ : ∀ i : ι, K →+* Γ(Y i, ⊤) := fun i =>
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (g i ≫ fbar).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (g i ≫ fbar).appTop).hom
   let Hᵢ : ∀ i : ι, Subgroup (Γ(Y i, ⊤)ˣ) := fun i => (Units.map (φᵢ i).toMonoidHom).range
   let Q : ι → Type u := fun i => Γ(Y i, ⊤)ˣ ⧸ Hᵢ i
   let F : Γ(X, ⊤)ˣ →* ∀ i : ι, Q i :=
     MonoidHom.pi fun i => (QuotientGroup.mk' (Hᵢ i)).comp (Units.map (ρ i).toMonoidHom)
   let H₀ : Subgroup (Γ(X, ⊤)ˣ) := (Units.map φ.toMonoidHom).range
   have hcomm (i : ι) : (ρ i).comp φ = (φᵢ i).comp (algebraMap k K) := by
-    let α : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
+    let α : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
     have hbase : (r i) ≫ f = (g i ≫ fbar) ≫ α := by
       dsimp only [r, q]
       calc
@@ -276,24 +278,24 @@ theorem fg_units_quotient_of_integrallyClosed (k : Type u) [Field k] (X : Scheme
         _ = g i ≫ (fbar ≫ gₛK) ≫ gₛ := by rw [pullback.condition]
         _ = (g i ≫ fbar) ≫ α := by
           simp only [Category.assoc]
-          rw [← Spec.map_comp]
+          rw [← AlgebraicGeometry.Spec.map_comp]
           rfl
-    have htop := congrArg (fun h : Scheme.Hom _ _ => h.appTop.hom) hbase
+    have htop := congrArg (fun h : AlgebraicGeometry.Scheme.Hom _ _ => h.appTop.hom) hbase
     have htop' : (r i).appTop.hom.comp f.appTop.hom =
         (g i ≫ fbar).appTop.hom.comp α.appTop.hom := by
-      simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using htop
-    have hnatCat : CommRingCat.ofHom (algebraMap k K) ≫ (Scheme.ΓSpecIso (.of K)).inv =
-        (Scheme.ΓSpecIso (.of k)).inv ≫ α.appTop := by
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using htop
+    have hnatCat : CommRingCat.ofHom (algebraMap k K) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ α.appTop := by
       simp [α]
-    have hnat : α.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom =
-        (Scheme.ΓSpecIso (.of K)).inv.hom.comp (algebraMap k K) :=
+    have hnat : α.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom.comp (algebraMap k K) :=
       (congrArg CommRingCat.Hom.hom hnatCat).symm
     calc
-      _ = ((r i).appTop.hom.comp f.appTop.hom).comp (Scheme.ΓSpecIso (.of k)).inv.hom := rfl
+      _ = ((r i).appTop.hom.comp f.appTop.hom).comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom := rfl
       _ = ((g i ≫ fbar).appTop.hom.comp α.appTop.hom).comp
-          (Scheme.ΓSpecIso (.of k)).inv.hom := by rw [htop']
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom := by rw [htop']
       _ = (g i ≫ fbar).appTop.hom.comp
-          ((Scheme.ΓSpecIso (.of K)).inv.hom.comp (algebraMap k K)) := by
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom.comp (algebraMap k K)) := by
         rw [RingHom.comp_assoc, hnat]
   have hfgᵢ (i : ι) : Group.FG (Q i) :=
     fg_units_quotient_reducedComponent K fbar i.val i.property
@@ -303,7 +305,7 @@ theorem fg_units_quotient_of_integrallyClosed (k : Type u) [Field k] (X : Scheme
   have hcover : ∀ x : X, ∃ i y, (r i) y = x := by
     intro x
     have hq : Function.Surjective q.base :=
-      (surjective_iff q).mp inferInstance
+      (AlgebraicGeometry.surjective_iff q).mp inferInstance
     obtain ⟨z, hz⟩ := hq x
     have hzcover : z ∈ ⋃₀ irreducibleComponents Xbar := by
       rw [sUnion_irreducibleComponents]
@@ -396,17 +398,17 @@ integral over `k` is a constant, i.e. the integral closure of `k` in `Γ(X, 𝒪
 A `k`-rational point gives a retraction of `k → Γ(X, 𝒪_X)` on global sections.  By Tag 04MI the
 integral closure of `k` in `Γ(X, 𝒪_X)` is a field, so the retraction is injective on it, and a
 section integral over `k` is forced to equal the constant named by its image. -/
-theorem mem_range_of_isIntegralElem_of_rationalPoint (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] (e : Spec (.of k) ⟶ X)
-    (he : e ≫ f = 𝟙 (Spec (.of k))) (a : Γ(X, ⊤))
-    (ha : (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
-    a ∈ Set.range ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  let _ : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  have hmor : (Scheme.ΓSpecIso (.of k)).inv ≫ ((f.appTop ≫ e.appTop) ≫
-      (Scheme.ΓSpecIso (.of k)).hom) = 𝟙 (CommRingCat.of k) := by
-    rw [← Scheme.Hom.comp_appTop, he, Scheme.Hom.id_appTop, Category.id_comp, Iso.inv_hom_id]
+theorem mem_range_of_isIntegralElem_of_rationalPoint (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] (e : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (he : e ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k))) (a : Γ(X, ⊤))
+    (ha : (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
+    a ∈ Set.range ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  let _ : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have hmor : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ((f.appTop ≫ e.appTop) ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom) = 𝟙 (CommRingCat.of k) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, he, AlgebraicGeometry.Scheme.Hom.id_appTop, Category.id_comp, Iso.inv_hom_id]
   exact mem_range_algebraMap_of_isIntegral_of_retraction
-    (e.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
+    (e.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom
     (fun c => congrArg (fun m : CommRingCat.of k ⟶ CommRingCat.of k => m.hom c) hmor)
     (integralClosure_globalSections_isField k X f) ha
 
@@ -417,10 +419,10 @@ integral over `k` is a constant.
 By Tag 04MI the integral closure of `k` in the global sections is a field, hence a domain, and a
 domain integral over an algebraically closed field is that field. -/
 theorem mem_range_of_isIntegralElem_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] (a : Γ(X, ⊤))
-    (ha : (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
-    a ∈ Set.range ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  let _ : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] (a : Γ(X, ⊤))
+    (ha : (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a) :
+    a ∈ Set.range ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  let _ : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have : IsDomain (integralClosure k Γ(X, ⊤)) :=
     (integralClosure_globalSections_isField k X f).isDomain
   obtain ⟨c, hc⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral
@@ -435,15 +437,16 @@ functions on `X` modulo the constants coming from `k` is a finitely generated ab
 Condition (2) implies condition (1) by `mem_range_of_isIntegralElem_of_rationalPoint`, which is
 the source's own argument. -/
 @[stacks 04L7 "rational_point"]
-theorem fg_units_quotient_of_rationalPoint (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] [LocallyOfFiniteType f]
-    (hX : (irreducibleComponents (X : Type u)).Finite) (e : Spec (.of k) ⟶ X)
-    (he : e ≫ f = 𝟙 (Spec (.of k))) :
+theorem fg_units_quotient_of_rationalPoint (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hX : (irreducibleComponents (X : Type u)).Finite) (e : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (he : e ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k))) :
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) :=
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) :=
   fg_units_quotient_of_integrallyClosed k X f hX
     (mem_range_of_isIntegralElem_of_rationalPoint k X f e he)
 
 end AlgebraicGeometry
 
 end
+end Stacks

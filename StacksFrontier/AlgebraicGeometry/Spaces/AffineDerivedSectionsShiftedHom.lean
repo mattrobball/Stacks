@@ -39,6 +39,7 @@ induced by the fully faithful functor `Φ : D(R) ⥤ D(𝒪)` and the counit `Φ
   Noetherian ring `R`, the derived sections of a pseudo-coherent object are pseudo-coherent.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -52,19 +53,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 variable (L : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
   (isAlgebraicSpace_yoneda B S hS U)))
@@ -94,7 +96,7 @@ def representedAffineShiftedHomEquiv
         ((DerivedCategory.singleFunctor _ 0).obj N) i ≃+
       ShiftedHom L ((DerivedCategory.singleFunctor _ 0).obj
         ((representedAffineAssociated B S hS U).obj N)) i :=
-  ShiftedHom.conjMapAddEquiv (representedAffineDerivedAssociated B S hS U)
+  CategoryTheory.ShiftedHom.conjMapAddEquiv (representedAffineDerivedAssociated B S hS U)
     (representedAffineDerivedAssociatedFullyFaithful B S hS U)
     (representedAffineCounitIso B S hS U L hL) (representedAffineSingleIso B S hS U N) i
 
@@ -121,7 +123,7 @@ theorem representedAffineShiftedHomEquiv_comp_mk₀
       (representedAffineShiftedHomEquiv B S hS U L hL N i f).comp
         (ShiftedHom.mk₀ (0 : ℤ) rfl ((DerivedCategory.singleFunctor _ 0).map
           ((representedAffineAssociated B S hS U).map g))) (zero_add i) :=
-  ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
+  CategoryTheory.ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
     (((representedAffineAssociated B S hS U).mapDerivedCategorySingleFunctor 0).hom.naturality g)
     i f
 
@@ -158,7 +160,7 @@ theorem representedAffineShiftedHomEquiv_comp_singleδ
       (representedAffineShiftedHomEquiv B S hS U L hL Sq.X₃ i f).comp
         (representedAffineShortComplex_shortExact B S hS U hSq).singleδ hij := by
   rw [representedAffineShiftedHomEquiv_apply, representedAffineShiftedHomEquiv_apply]
-  exact ShiftedHom.conj_map_comp (representedAffineDerivedAssociated B S hS U)
+  exact CategoryTheory.ShiftedHom.conj_map_comp (representedAffineDerivedAssociated B S hS U)
     (representedAffineCounitIso B S hS U L hL) (representedAffineSingleIso B S hS U Sq.X₃)
     (representedAffineSingleIso B S hS U Sq.X₁) f hSq.singleδ _
     (hSq.mapShiftedHom_singleδ (representedAffineAssociated B S hS U)) hij
@@ -189,7 +191,7 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections
   · let N := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) i).obj L
     have hTa : IsAffineChart B S hS (yoneda.obj U) (idEtaleChart B S hS U) :=
-      (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+      (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     have hNT := moduleFinite_sections_of_isCoherent B S hS _ _ N (hcoh i)
       (V := idEtaleChart B S hS U) hTa
     have := moduleFinite_representedAffineSections B S hS U N (hQ i) _
@@ -209,20 +211,20 @@ theorem exists_representedAffineShiftedHomEquiv_trans
     (W : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) → ℤ → Type*)
     [∀ F i, AddCommGroup (W F i)]
     (Φ : ∀ (F : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-      (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+      (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       ShiftedHom L ((DerivedCategory.singleFunctor _ 0).obj F) i ≃+ W F i)
     (Wmap : ∀ {F F' : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
       (_ : F ⟶ F') (i : ℤ), W F i → W F' i)
     (Wδ : ∀ (T : ShortComplex (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))) (_ : T.ShortExact) (i : ℤ), W T.X₃ i → W T.X₁ (i + 1))
     (hnat : ∀ {F F' : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
-      (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+      (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
       (e : ShiftedHom L ((DerivedCategory.singleFunctor _ 0).obj F) i),
       Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor _ 0).map q)⟦i⟧') = Wmap q i (Φ F hF i e))
     (hδ : ∀ (T : ShortComplex (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))) (hT : T.ShortExact)
-      (h₁ : T.X₁.IsQuasicoherentOnSite), T.X₂.IsQuasicoherentOnSite →
-      ∀ (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+      (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)), (SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+      ∀ (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
       (e : ShiftedHom L ((DerivedCategory.singleFunctor _ 0).obj T.X₃) i),
       Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) = Wδ T hT i (Φ T.X₃ h₃ i e)) :
     ∃ Ξ : ∀ (N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) (i : ℤ),
@@ -258,3 +260,4 @@ theorem exists_representedAffineShiftedHomEquiv_trans
 end AlgebraicGeometry.Space
 
 end
+end Stacks

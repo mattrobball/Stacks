@@ -45,13 +45,15 @@ again would be redundant.
 * [Stacks Project, Tag 04AL](https://stacks.math.columbia.edu/tag/04AL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04AL.**  Let `S` be a scheme, let `F` and `G` be set-valued functors on the big
 fppf site over `S`, and let `a : F ⟶ G` be a representable transformation of functors.  Then
@@ -68,13 +70,13 @@ morphisms of schemes applies; see
 `AlgebraicGeometry.Space.formallyUnramified_of_unramified`, which this statement assembles. -/
 @[stacks 04AL, ega "0 19.0.1" "partial", sga "3 XI 1.6" "necessity direction"]
 public theorem formallySmooth_formallyEtale_formallyUnramified_of_representable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
-    ((MorphismProperty.inverseImage (@Smooth.{u} : MorphismProperty Scheme.{u})
+    ((MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a → FormallySmooth a) ∧
-      ((MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a → FormallyEtale a) ∧
-      ((MorphismProperty.inverseImage (@Unramified.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a → FormallyUnramified a) :=
   ⟨formallySmooth_of_smooth B S hS a, formallyEtale_of_etale B S hS a,
     formallyUnramified_of_unramified B S hS a⟩
@@ -82,3 +84,4 @@ public theorem formallySmooth_formallyEtale_formallyUnramified_of_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

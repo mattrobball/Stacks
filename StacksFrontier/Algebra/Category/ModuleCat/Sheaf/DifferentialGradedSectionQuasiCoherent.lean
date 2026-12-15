@@ -84,13 +84,15 @@ needs are found by instance search rather than transported.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -168,3 +170,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -24,10 +24,11 @@ This is the first-order uniqueness step, one degree below the second-order step
   of the descent arrow are conjugate by an infinitesimal automorphism at the vertex.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
-open CategoryTheory
+open _root_.CategoryTheory
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
@@ -40,7 +41,7 @@ variable {A' : Type u} [CommRing A'] {C' : Type u} [CommRing C'] [Algebra A' C']
 
 /-- In a groupoid, a quotient of two exact cocycles is a cocycle: the word identity behind
 `AlgebraicGeometry.Stack.GroupoidLift.NerveDatum.diff_one_quot`. -/
-theorem _root_.CategoryTheory.Groupoid.quot_cocycle_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
+theorem _root_.Stacks.CategoryTheory.Groupoid.quot_cocycle_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
     {Y₀ Y₁ Y₂ : 𝒞} {a a' : Y₀ ⟶ Y₁} {b b' : Y₁ ⟶ Y₂} {c c' : Y₀ ⟶ Y₂}
     (h : (CategoryTheory.Groupoid.inv c ≫ a) ≫ b = 𝟙 Y₂)
     (h' : (CategoryTheory.Groupoid.inv c' ≫ a') ≫ b' = 𝟙 Y₂) :
@@ -57,7 +58,7 @@ theorem _root_.CategoryTheory.Groupoid.quot_cocycle_word {𝒞 : Type*} [Categor
   simp
 
 /-- In a groupoid, `η₁ = ((r⁻¹ η₀) r) (r⁻¹ r')` says `r' = η₀⁻¹ r η₁`. -/
-theorem _root_.CategoryTheory.Groupoid.eq_conj_of_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
+theorem _root_.Stacks.CategoryTheory.Groupoid.eq_conj_of_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
     {Y₀ Y₁ : 𝒞} {r r' : Y₀ ⟶ Y₁} {η₀ : Y₀ ⟶ Y₀} {η₁ : Y₁ ⟶ Y₁}
     (h : η₁ = ((CategoryTheory.Groupoid.inv r ≫ η₀) ≫ r) ≫ (CategoryTheory.Groupoid.inv r ≫ r')) :
     r' = CategoryTheory.Groupoid.inv η₀ ≫ r ≫ η₁ := by
@@ -349,3 +350,4 @@ end NerveDatum
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

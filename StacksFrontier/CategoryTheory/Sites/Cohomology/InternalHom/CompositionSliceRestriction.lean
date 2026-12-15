@@ -35,11 +35,13 @@ morphism of Stacks 0A91, to the composition of their restrictions: for local sec
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -149,3 +151,4 @@ theorem compositionSection_sheafHomRestrictionComplexIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -66,6 +66,7 @@ is read with the same instances.
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -78,12 +79,13 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_represe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A A' A'' E E' E'' : Type*} [Category* A] [Category* A'] [Category* A''] [Category* E]
   [Category* E'] [Category* E''] {εT : A ⥤ E} {εT' : A' ⥤ E'} {εT'' : A'' ⥤ E''}
@@ -108,8 +110,8 @@ theorem homCongr_map_conj_of_coherence (αg : εT ⋙ Mg ≅ Lg ⋙ εT')
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Iso.inv_hom_id_app]
   rw [coh L, reassoc_of% (coh K)]
   congr 1
-  rw [← Mf.map_comp_assoc (αg.inv.app L), Iso.inv_hom_id_app, Functor.map_id, Category.id_comp,
-    reassoc_of% nat, ← εT''.map_comp_assoc (s.hom.app K), Iso.hom_inv_id_app, Functor.map_id,
+  rw [← Mf.map_comp_assoc (αg.inv.app L), Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
+    reassoc_of% nat, ← εT''.map_comp_assoc (s.hom.app K), Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
     Category.id_comp]
   simp only [Functor.comp_obj, Category.comp_id]
 
@@ -132,6 +134,7 @@ theorem homCongr_map_conj_of_iso {C₁ C₂ C₃ : Type*} [Category* C₁] [Cate
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -139,10 +142,10 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 /-- `ε^* : D(𝒪_T) ⥤ D(𝒪_{h_T})` for an object `T` of the big fppf site, the functor induced on
 derived categories by the exact associated-module functor; it is
@@ -195,7 +198,7 @@ structure RepresentedDerivedPullbackComparison (P : DerivedPullbackComposition B
 
 /-- `Stacks.DerivedPullback.schemeFactorHom f g k h K L φ` is `Lf^* φ` conjugated by the
 composition isomorphism `Stacks.DerivedPullback.schemeFactorIso f g k h`. -/
-theorem schemeFactorHom_eq_homCongr {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z)
+theorem schemeFactorHom_eq_homCongr {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z)
     (h : f ≫ g = k)
     (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)))
     (φ : (derivedPullback g.toLRSHom.toShHom).obj K ⟶ (derivedPullback g.toLRSHom.toShHom).obj L) :
@@ -300,7 +303,7 @@ end DerivedPullbackComposition
 
 namespace RelativeDescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
   [IsDirected I (· ≤ ·)] {D : RelativeDescentSituation B S hS hZ I} {Z' : BigAffineFppf B S hS}
   {z : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z') ⟶ D.Y.obj (op D.i₀)}
   (R : D.AffineBaseChangeRepresentation Z' z)
@@ -446,3 +449,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

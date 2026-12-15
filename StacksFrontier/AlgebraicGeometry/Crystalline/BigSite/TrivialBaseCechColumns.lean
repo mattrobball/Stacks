@@ -82,6 +82,7 @@ localizes, vanishes on `V` above `max_j d_j`.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -94,8 +95,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -370,3 +371,5 @@ theorem isLocalization_ringMap {V : T.X.Opens} (hV : IsAffineOpen V) (g : Γ(T.X
 end TrivialColumn
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

@@ -48,15 +48,17 @@ The theorem takes the algebraicity of `𝒫olarized` as its hypothesis.
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.PolarizedFamilyOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 variable (B S hS A) in
@@ -100,7 +102,7 @@ def ofLiftHom (X : PolarizedFamilyOver B S hS A) {y : PolarizedFamily B}
 `S`: a morphism of base schemes lifts by base change of the polarized family and pullback of the
 point, and fill-ins are those of the polarized families, the compatibility with the points being
 automatic. -/
-theorem projection_isFiberedInGroupoids : (projection B S hS A).IsFiberedInGroupoids where
+theorem projection_isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (projection B S hS A)) where
   exists_lift {V U} f X hX := by
     subst hX
     obtain ⟨Vl, ⟨⟩, Vh⟩ := V
@@ -191,12 +193,12 @@ abbrev polarizedBased : BasedCategory (BigFppfOver B S hS) :=
 variable (B hS A) in
 /-- The stack `𝒮_A` of the presheaf `A`, as a category over the big fppf site of `S`. -/
 abbrev spaceBased : BasedCategory (BigFppfOver B S hS) :=
-  presheafOfGroupoids (A ⋙ typeToGrpd)
+  CategoryTheory.presheafOfGroupoids (A ⋙ CategoryTheory.typeToGrpd)
 
 variable (B hS A) in
 /-- The objects of the stack `𝒮_A`: the elements of `A`. -/
 abbrev SpaceObj :=
-  Pseudofunctor.CoGrothendieck ((A ⋙ typeToGrpd) ⋙ Grpd.forgetToCat).toPseudofunctor'
+  Pseudofunctor.CoGrothendieck ((A ⋙ CategoryTheory.typeToGrpd) ⋙ Grpd.forgetToCat).toPseudofunctor'
 
 variable (B hS A) in
 /-- The structure functor of the stack `𝒮_A`. -/
@@ -207,7 +209,7 @@ abbrev spaceForget : SpaceObj B hS A ⥤ BigFppfOver B S hS :=
 the slice over the terminal base. -/
 theorem sliceProjection_obj_polarized (X : PolarizedFamilyOver B S hS A) :
     (polarizedSliceProjection B hS hT).obj X.polarized = Over.mk X.toBase :=
-  Functor.sliceAtTerminal_obj_eq _ hT rfl
+  CategoryTheory.Functor.sliceAtTerminal_obj_eq _ hT rfl
 
 /-- The base map of a morphism of polarized families, read in the slice over the terminal base, is
 its base map. -/
@@ -258,7 +260,7 @@ variable (B hS A) in
 /-- The 2-fibre product, over the stack of the terminal object of the site, of `𝒫olarized` with
 the stack `𝒮_A` of the presheaf `A`. -/
 abbrev TwoFibreProductPt :=
-  TwoFibreProductOver (polarizedSliceProjection B hS hT) (spaceForget B hS A)
+  CategoryTheory.TwoFibreProductOver (polarizedSliceProjection B hS hT) (spaceForget B hS A)
     (Over.forget (terminalObj B S hS))
     (polarizedSliceProjection B hS hT ⋙ toTerminalSlice B S hS)
     ((spaceForget B hS A) ⋙ toTerminalSlice B S hS)
@@ -278,7 +280,7 @@ abbrev toTwoFibreProductObj (X : PolarizedFamilyOver B S hS A) : TwoFibreProduct
 `A`. -/
 def toTwoFibreProductMap {X Y : PolarizedFamilyOver B S hS A} (f : X ⟶ Y) :
     toTwoFibreProductObj hT X ⟶ toTwoFibreProductObj hT Y :=
-  TwoFibreProductOver.Hom.mk' f.polarizedHom (toElementHom hT f)
+  CategoryTheory.TwoFibreProductOver.Hom.mk' f.polarizedHom (toElementHom hT f)
     (by simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
     (by simp only [Iso.refl_hom]; rfl)
 
@@ -297,24 +299,24 @@ abbrev toTwoFibreProduct : PolarizedFamilyOver B S hS A ⥤ TwoFibreProductPt B 
   obj X := toTwoFibreProductObj hT X
   map f := toTwoFibreProductMap hT f
   map_id X := by
-    refine TwoFibreProductOver.Hom.ext' ?_ (PresheafOfCategories.elements_hom_ext (G := A) _ _ ?_)
-    · rw [toTwoFibreProductMap_a, TwoFibreProductOver.id_a]
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ (CategoryTheory.PresheafOfCategories.elements_hom_ext (G := A) _ _ ?_)
+    · rw [toTwoFibreProductMap_a, CategoryTheory.TwoFibreProductOver.id_a]
       rfl
-    · rw [toTwoFibreProductMap_b, TwoFibreProductOver.id_b]
+    · rw [toTwoFibreProductMap_b, CategoryTheory.TwoFibreProductOver.id_b]
       exact (polarizedSliceProjection B hS hT).map_id X.polarized
   map_comp {X Y Z} f g := by
-    refine TwoFibreProductOver.Hom.ext' ?_ (PresheafOfCategories.elements_hom_ext (G := A) _ _ ?_)
-    · rw [TwoFibreProductOver.comp_a, toTwoFibreProductMap_a, toTwoFibreProductMap_a,
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ (CategoryTheory.PresheafOfCategories.elements_hom_ext (G := A) _ _ ?_)
+    · rw [CategoryTheory.TwoFibreProductOver.comp_a, toTwoFibreProductMap_a, toTwoFibreProductMap_a,
         toTwoFibreProductMap_a]
       exact comp_polarizedHom f g
-    · rw [TwoFibreProductOver.comp_b, toTwoFibreProductMap_b, toTwoFibreProductMap_b,
+    · rw [CategoryTheory.TwoFibreProductOver.comp_b, toTwoFibreProductMap_b, toTwoFibreProductMap_b,
         toTwoFibreProductMap_b]
       exact (polarizedSliceProjection B hS hT).map_comp f.polarizedHom g.polarizedHom
 
 /-- Over a terminal base the comparison functor lies over the big fppf site: its composite with
 the projection of the 2-fibre product is the projection of the polarized families over `A`. -/
 theorem toTwoFibreProduct_comp_structureFunctor :
-    toTwoFibreProduct hT ⋙ TwoFibreProductOver.structureFunctor _ _ _ _ _ =
+    toTwoFibreProduct hT ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _ =
       projection B S hS A := by
   refine CategoryTheory.Functor.ext (fun X => sliceProjection_obj_polarized hT X)
     (fun {X Y} f => ?_)
@@ -330,7 +332,7 @@ theorem toTwoFibreProduct_comp_structureFunctor :
 by its morphism of polarized families. -/
 instance : (toTwoFibreProduct (A := A) hT).Faithful where
   map_injective h :=
-    Hom.ext (congrArg TwoFibreProductOver.Hom.a h)
+    Hom.ext (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h)
 
 /-- In the 2-fibre product, the base map of the morphism of polarized families of a morphism
 between two objects coming from polarized families over `A` is that of its morphism of elements of
@@ -392,8 +394,8 @@ instance : (toTwoFibreProduct (A := A) hT).Full where
         point_comm :=
           ((A.mapIso (eqToIso (sliceProjection_obj_polarized hT X)).op).toEquiv.injective
             hpt).symm }
-    exact ⟨u, TwoFibreProductOver.Hom.ext' rfl
-      (PresheafOfCategories.elements_hom_ext (G := A) _ _ (sliceProjection_map_a_eq_base hT h))⟩
+    exact ⟨u, CategoryTheory.TwoFibreProductOver.Hom.ext' rfl
+      (CategoryTheory.PresheafOfCategories.elements_hom_ext (G := A) _ _ (sliceProjection_map_a_eq_base hT h))⟩
 
 /-- The base of the polarized family of an object of the 2-fibre product, read in the slice over
 the terminal base, is the base of its element of `A`. -/
@@ -419,7 +421,7 @@ abbrev ofTwoFibreProduct (P : TwoFibreProductPt B hS A hT) : PolarizedFamilyOver
 /-- The isomorphism of elements of `A` from the point of `ofTwoFibreProduct P` to that of `P`. -/
 def ofTwoFibreProductElementIso (P : TwoFibreProductPt B hS A hT) :
     toElement hT (ofTwoFibreProduct hT P) ≅ P.y :=
-  PresheafOfCategories.elementsIsoOfBaseIso (G := A) (eqToIso (ofTwoFibreProduct_base_eq hT P))
+  CategoryTheory.PresheafOfCategories.elementsIsoOfBaseIso (G := A) (eqToIso (ofTwoFibreProduct_base_eq hT P))
     (by
       change A.map (eqToHom (sliceProjection_obj_polarized hT (ofTwoFibreProduct hT P))).op
           (A.map (eqToHom (ofTwoFibreProduct_base_eq' hT P)).op P.y.fiber.as) =
@@ -464,7 +466,7 @@ instance (P : TwoFibreProductPt B hS A hT) : IsIso (ofTwoFibreProductHom hT P) :
   have : IsIso (ofTwoFibreProductHom hT P).hbase := by
     change IsIso (eqToHom P.hx)
     infer_instance
-  exact TwoFibreProductOver.isIso_of_components _
+  exact CategoryTheory.TwoFibreProductOver.isIso_of_components _
 
 /-- The comparison functor is essentially surjective. -/
 instance : (toTwoFibreProduct (A := A) hT).EssSurj where
@@ -490,12 +492,12 @@ theorem isAlgebraicStack_of_isAlgebraicStack (hA : IsAlgebraicSpace B S hS A)
   have happ := Stack.isAlgebraicStack_twoFibreProduct.{u, w} B S hS (polarizedBased B hS hT)
     (spaceBased B hS A) (terminalStack B S hS) (toTerminalStack _) (toTerminalStack _) h𝒵st
     h𝒵diag h (Stack.isAlgebraicStack_fibredCategory.{u, w} B S hS A hA)
-  have h₂ : (TwoFibreProductOver.structureFunctor (polarizedSliceProjection B hS hT)
+  have h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (polarizedSliceProjection B hS hT)
       (spaceForget B hS A) (Over.forget (terminalObj B S hS))
       (polarizedSliceProjection B hS hT ⋙ toTerminalSlice B S hS)
-      (spaceForget B hS A ⋙ toTerminalSlice B S hS)).IsFiberedInGroupoids := happ.1
-  have h₁ : (toTwoFibreProduct (A := A) hT ⋙ TwoFibreProductOver.structureFunctor _ _ _ _ _
-      ).IsFiberedInGroupoids := by
+      (spaceForget B hS A ⋙ toTerminalSlice B S hS))) := happ.1
+  have h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids (toTwoFibreProduct (A := A) hT ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _
+      )) := by
     rw [toTwoFibreProduct_comp_structureFunctor]
     exact projection_isFiberedInGroupoids
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h₁ h₂
@@ -509,3 +511,4 @@ end TwoFibreProduct
 end AlgebraicGeometry.PolarizedFamilyOver
 
 end
+end Stacks

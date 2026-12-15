@@ -23,13 +23,15 @@ of `S ⊗[R] Ω_{R/Λ}` by the span of `da` plus a free summand spanned by `dx`,
 top-degree component of the exterior powers.
 -/
 
+namespace Stacks
 public noncomputable section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 open Polynomial
 open scoped TensorProduct
-open scoped KaehlerDifferential
+open scoped KaehlerDifferential _root_.KaehlerDifferential
 
 variable {p t : ℕ} {Λ R S : Type*} [CommRing Λ] [CommRing R] [CommRing S]
   [Algebra Λ R] [Algebra Λ S] [Algebra R S] [IsScalarTower Λ R S]
@@ -707,3 +709,4 @@ theorem rootExteriorComponent_apply_baseForm
 end KaehlerDifferential
 
 end
+end Stacks

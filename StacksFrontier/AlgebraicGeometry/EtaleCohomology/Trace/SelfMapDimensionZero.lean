@@ -359,7 +359,7 @@ omit [IsSepClosed Ω] [Etale f] in
 the twisted endomorphism of the sections over `pullbackTop`. -/
 lemma twistChainEndo_f_comp_selfMapSectionsIso_hom
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ (Spec (.of Ω)))) (n : ℤ) :
-    (Functor.twistChainEndo (etaleModuleDirectImage.{u, r} Λ φ)
+    (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, r} Λ φ)
         (etaleModuleDirectImage.{u, r} Λ f) (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)))
         (selfMapDirectImageComp.{u, r} Λ f φ w)
         ((etaleModuleInverseImage.{u, r} Λ f).mapCochainComplexPlus.obj C)
@@ -405,11 +405,11 @@ theorem perfectDerivedTrace_selfMapCohomologyEndo_eq_sum_of_etale
       ∑ y : SelfMapFixedSections f φ, perfectDerivedTrace Λ ⟨_, hP y.val⟩
         (DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
           (selfMapPointTwist Λ f φ (selfMapTwist.{u, r} Λ f φ w) y.property) _).app C.obj)) := by
-  have hM := (Functor.isPerfect_twist_iff_of_exact (etaleModuleDirectImage.{u, r} Λ f)
+  have hM := (CategoryTheory.Functor.isPerfect_twist_iff_of_exact (etaleModuleDirectImage.{u, r} Λ f)
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)))
     ((etaleModuleInverseImage.{u, r} Λ f).mapCochainComplexPlus.obj C)).1 hperf
   have hC := StacksDraft.Perfect.isPerfect_of_iso (selfMapSectionsComplexIso Λ f C).symm hM
-  rw [selfMapCohomologyEndo, Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_exact _ _ _ _ _ _
+  rw [selfMapCohomologyEndo, CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_exact _ _ _ _ _ _
     hperf, ← perfectDerivedTrace_selfMapSectionsTwistEndo_eq_sum Λ f φ w _ C.obj hC hP]
   refine perfectDerivedTrace_congr Λ _ _ (selfMapSectionsComplexIso Λ f C) _ _ ?_
   refine (DerivedCategory.Q.map_comp _ _).symm.trans

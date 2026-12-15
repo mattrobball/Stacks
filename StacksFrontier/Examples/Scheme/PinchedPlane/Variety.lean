@@ -64,7 +64,7 @@ section Structure
 /-- The structure morphism of the punctured plane over `k`. -/
 def puncturedPlaneStructure : puncturedPlane k ⟶ Spec (.of k) :=
   (puncturedPlaneOpen k).ι ≫
-    Spec.map (CommRingCat.ofHom (algebraMap k (affinePlaneRing k)))
+    Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicGeometry.affinePlaneRing k)))
 
 /-- The structure morphism of the punctured axis over `k`. -/
 def axisStructure : Spec (.of (LaurentPolynomial k)) ⟶ Spec (.of k) :=
@@ -92,7 +92,7 @@ theorem axesToAxis_structure : axesToAxis k ≫ axisStructure k = axesStructure 
 instance puncturedPlaneStructure_locallyOfFiniteType :
     LocallyOfFiniteType (puncturedPlaneStructure k) := by
   have : LocallyOfFiniteType
-      (Spec.map (CommRingCat.ofHom (algebraMap k (affinePlaneRing k)))) :=
+      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicGeometry.affinePlaneRing k)))) :=
     HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
   unfold puncturedPlaneStructure
   infer_instance
@@ -112,7 +112,7 @@ section Situation
 /-- **The pinching datum.** The punctured plane, the two punctured axes inside it as a closed
 subscheme, and the morphism folding those axes onto a single copy of `Spec k[t, 1/t]`: a
 situation of [Stacks Project, Tag 0ECI], because both axes lie in one affine chart. -/
-abbrev pinchingSituation : PushoutAlongClosedImmersionAndIntegralSituation.{u} where
+abbrev pinchingSituation : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} where
   S := Spec (.of k)
   X := puncturedPlane k
   Y := Spec (.of (LaurentPolynomial k))
@@ -135,14 +135,14 @@ instance axesToAxis_isSchemeTheoreticallyDominant :
   IsSchemeTheoreticallyDominant.of_isDominant _
 
 /-- The plane pinched along the identification of its two punctured axes. -/
-abbrev pinchedPlane : Scheme.{u} := pushoutScheme (pinchingSituation k)
+abbrev pinchedPlane : Scheme.{u} := AlgebraicGeometry.pushoutScheme (pinchingSituation k)
 
 /-- The structure morphism of the pinched plane over `k`. -/
 abbrev pinchedPlaneToBase : pinchedPlane k ⟶ Spec (.of k) :=
-  pushoutToBase (pinchingSituation k)
+  AlgebraicGeometry.pushoutToBase (pinchingSituation k)
 
 /-- The pinched plane is integral. -/
-instance pinchedPlane_isIntegral : IsIntegral (pinchedPlane k) :=
+instance pinchedPlane_isIntegral : AlgebraicGeometry.IsIntegral (pinchedPlane k) :=
   isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- The pinched plane is quasi-compact over `k`. -/
@@ -150,17 +150,17 @@ instance pinchedPlaneToBase_quasiCompact : QuasiCompact (pinchedPlaneToBase k) :
   quasiCompact_of_compactSpace _
 
 /-- **The pinched plane is a variety.** -/
-theorem pinchedPlane_isVariety : IsVariety k (pinchedPlaneToBase k) := IsVariety.mk
+theorem pinchedPlane_isVariety : AlgebraicGeometry.IsVariety k (pinchedPlaneToBase k) := AlgebraicGeometry.IsVariety.mk
 
 /-- The pinched plane is Noetherian, being quasi-compact and of
 finite type over a field. -/
-instance pinchedPlane_isNoetherian : IsNoetherian (pinchedPlane k) := by
+instance pinchedPlane_isNoetherian : AlgebraicGeometry.IsNoetherian (pinchedPlane k) := by
   have := LocallyOfFiniteType.isLocallyNoetherian (pinchedPlaneToBase k)
   exact ⟨⟩
 
 /-- The punctured plane is Noetherian, being quasi-compact and of
 finite type over a field. -/
-instance puncturedPlane_isNoetherian : IsNoetherian (puncturedPlane k) := by
+instance puncturedPlane_isNoetherian : AlgebraicGeometry.IsNoetherian (puncturedPlane k) := by
   have := LocallyOfFiniteType.isLocallyNoetherian (puncturedPlaneStructure k)
   exact ⟨⟩
 
@@ -177,79 +177,79 @@ section Birational
 
 /-- The locus of the pinched plane away from the glued axis. -/
 abbrev offAxis : (pinchedPlane k).Opens :=
-  ⟨(Set.range (pushoutInr (pinchingSituation k)))ᶜ,
-    (pushoutInr (pinchingSituation k)).isClosedEmbedding.isClosed_range.isOpen_compl⟩
+  ⟨(Set.range (AlgebraicGeometry.pushoutInr (pinchingSituation k)))ᶜ,
+    (AlgebraicGeometry.pushoutInr (pinchingSituation k)).isClosedEmbedding.isClosed_range.isOpen_compl⟩
 
 /-- The glued axis is disjoint from the locus away from it. -/
 theorem pushoutInr_preimage_offAxis :
-    pushoutInr (pinchingSituation k) ⁻¹ᵁ offAxis k = ⊥ := by
+    AlgebraicGeometry.pushoutInr (pinchingSituation k) ⁻¹ᵁ offAxis k = ⊥ := by
   ext y
   simp [offAxis]
 
 /-- The generic point of the punctured plane does not lie on the glued axis: the axes are
 contained in the zero locus of `xy`, which misses the generic point. -/
 theorem genericPoint_mem_offAxis :
-    pushoutInl (pinchingSituation k) (genericPoint (puncturedPlane k)) ∈ offAxis k := by
+    AlgebraicGeometry.pushoutInl (pinchingSituation k) (genericPoint (puncturedPlane k)) ∈ offAxis k := by
   rintro ⟨y, hy⟩
   obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback
     (genericPoint (puncturedPlane k)) y hy.symm
   have hzero := axesToPuncturedPlane_mem_zeroLocus k
-    ((pushoutSquare_isPullback (pinchingSituation k)).isoPullback.inv z)
+    ((AlgebraicGeometry.pushoutSquare_isPullback (pinchingSituation k)).isoPullback.inv z)
   have hz' : axesToPuncturedPlane k
-      ((pushoutSquare_isPullback (pinchingSituation k)).isoPullback.inv z) =
+      ((AlgebraicGeometry.pushoutSquare_isPullback (pinchingSituation k)).isoPullback.inv z) =
       genericPoint (puncturedPlane k) := by
     rw [← Scheme.Hom.comp_apply]
     exact (congrArg (fun f => f z)
-      (pushoutSquare_isPullback (pinchingSituation k)).isoPullback_inv_fst).trans hz
+      (AlgebraicGeometry.pushoutSquare_isPullback (pinchingSituation k)).isoPullback_inv_fst).trans hz
   rw [hz', genericPoint_eq_of_isOpenImmersion (puncturedPlaneOpen k).ι,
     genericPoint_eq_bot_of_affine] at hzero
-  change (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) = 0 at hzero
+  change (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) = 0 at hzero
   exact mul_ne_zero (MvPolynomial.X_ne_zero 0) (MvPolynomial.X_ne_zero 1) hzero
 
 /-- The map from the punctured plane to the pinched plane is an isomorphism on the local ring
 at the generic point: it is already an isomorphism over the whole locus away from the glued
 axis, which contains the generic point. -/
 theorem isIso_stalkMap_genericPoint :
-    IsIso ((pushoutInl (pinchingSituation k)).stalkMap
+    IsIso ((AlgebraicGeometry.pushoutInl (pinchingSituation k)).stalkMap
       (genericPoint (puncturedPlane k))) := by
-  have hiso : IsIso (pushoutInl (pinchingSituation k) ∣_ offAxis k) :=
-    pushoutInl_isIso_morphismRestrict (pinchingSituation k) (offAxis k)
+  have hiso : IsIso (AlgebraicGeometry.pushoutInl (pinchingSituation k) ∣_ offAxis k) :=
+    AlgebraicGeometry.pushoutInl_isIso_morphismRestrict (pinchingSituation k) (offAxis k)
       (pushoutInr_preimage_offAxis k)
-  have hoi : IsOpenImmersion (pushoutInl (pinchingSituation k) ∣_ offAxis k) := by
+  have hoi : IsOpenImmersion (AlgebraicGeometry.pushoutInl (pinchingSituation k) ∣_ offAxis k) := by
     have := hiso
     infer_instance
-  have hstalk : IsIso ((pushoutInl (pinchingSituation k) ∣_ offAxis k).stalkMap
+  have hstalk : IsIso ((AlgebraicGeometry.pushoutInl (pinchingSituation k) ∣_ offAxis k).stalkMap
       ⟨genericPoint (puncturedPlane k), genericPoint_mem_offAxis k⟩) :=
     @IsOpenImmersion.instIsIsoCommRingCatStalkMap _ _ _ hoi _
-  have harr := (pushoutInl (pinchingSituation k)).resLEStalkMap
-    (U := offAxis k) (V := pushoutInl (pinchingSituation k) ⁻¹ᵁ offAxis k) (e := le_rfl)
+  have harr := (AlgebraicGeometry.pushoutInl (pinchingSituation k)).resLEStalkMap
+    (U := offAxis k) (V := AlgebraicGeometry.pushoutInl (pinchingSituation k) ⁻¹ᵁ offAxis k) (e := le_rfl)
     ⟨genericPoint (puncturedPlane k), genericPoint_mem_offAxis k⟩
   refine (Arrow.isIso_iff_isIso_of_isIso harr.hom).mp ?_
-  rw [(pushoutInl (pinchingSituation k)).resLE_eq_morphismRestrict]
+  rw [(AlgebraicGeometry.pushoutInl (pinchingSituation k)).resLE_eq_morphismRestrict]
   exact hstalk
 
 /-- **The pinched plane is dominated birationally by the punctured plane.** -/
-theorem pushoutInl_isBirational : IsBirational (pushoutInl (pinchingSituation k)) := by
+theorem pushoutInl_isBirational : AlgebraicGeometry.IsBirational (AlgebraicGeometry.pushoutInl (pinchingSituation k)) := by
   have := isIso_stalkMap_genericPoint k
-  exact isBirational_of_isIso_stalkMap_genericPoint _
+  exact AlgebraicGeometry.isBirational_of_isIso_stalkMap_genericPoint _
 
 /-- **The normalization of the pinched plane is quasi-affine.** The normalization of the
 pinched plane is also a normalization of the punctured plane, and the latter is quasi-affine, so
 the normalization is affine over a quasi-affine scheme. -/
 theorem normalization_isQuasiAffine :
-    Scheme.IsQuasiAffine (Scheme.normalizationScheme (pinchedPlane k)
+    Scheme.IsQuasiAffine (AlgebraicGeometry.Scheme.normalizationScheme (pinchedPlane k)
       (pinchedPlane_finite_irreducibleComponents k)) := by
   obtain ⟨-, g, -, hg, -⟩ :=
-    exists_normalizationFactorization_of_isIntegralHom_of_isBirational
-      (pinchedPlane_finite_irreducibleComponents k) (pushoutInl (pinchingSituation k))
+    AlgebraicGeometry.exists_normalizationFactorization_of_isIntegralHom_of_isBirational
+      (pinchedPlane_finite_irreducibleComponents k) (AlgebraicGeometry.pushoutInl (pinchingSituation k))
       (fun U _ => @NoetherianSpace.finite_irreducibleComponents
-        (pushoutInl (pinchingSituation k) ⁻¹ᵁ U : Set (puncturedPlane k)) _ inferInstance)
+        (AlgebraicGeometry.pushoutInl (pinchingSituation k) ⁻¹ᵁ U : Set (puncturedPlane k)) _ inferInstance)
       (pushoutInl_isBirational k)
-  have hcomp : IsIntegralHom (g ≫ pushoutInl (pinchingSituation k)) := by
+  have hcomp : IsIntegralHom (g ≫ AlgebraicGeometry.pushoutInl (pinchingSituation k)) := by
     rw [hg]
-    dsimp [Scheme.normalization]
+    dsimp [AlgebraicGeometry.Scheme.normalization]
     infer_instance
-  have : IsIntegralHom g := IsIntegralHom.of_comp g (pushoutInl (pinchingSituation k))
+  have : IsIntegralHom g := IsIntegralHom.of_comp g (AlgebraicGeometry.pushoutInl (pinchingSituation k))
   exact Scheme.IsQuasiAffine.of_isAffineHom g
 
 end Birational
@@ -259,24 +259,24 @@ section GlobalSections
 /-- The coordinate ring of the plane, as the ring of global functions on the punctured plane.
 This is Tag 01IL. -/
 def planeToGlobalSections :
-    CommRingCat.of (affinePlaneRing k) ⟶ Γ(puncturedPlane k, ⊤) :=
-  (Scheme.ΓSpecIso (.of (affinePlaneRing k))).inv ≫ (puncturedPlaneOpen k).ι.appTop
+    CommRingCat.of (AlgebraicGeometry.affinePlaneRing k) ⟶ Γ(puncturedPlane k, ⊤) :=
+  (Scheme.ΓSpecIso (.of (AlgebraicGeometry.affinePlaneRing k))).inv ≫ (puncturedPlaneOpen k).ι.appTop
 
 /-- The global functions on the punctured plane are the polynomials
 on the plane. -/
 instance planeToGlobalSections_isIso : IsIso (planeToGlobalSections k) :=
-  isIso_coordinateRingToGlobalSections (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.isIso_coordinateRingToGlobalSections (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- A morphism from an affine scheme into the punctured plane acts on global functions by the
 ring map it comes from. -/
 theorem planeToGlobalSections_comp
     (j : Spec (.of (LaurentPolynomial k)) ⟶ puncturedPlane k)
-    (r : affinePlaneRing k →+* LaurentPolynomial k)
+    (r : AlgebraicGeometry.affinePlaneRing k →+* LaurentPolynomial k)
     (hj : j ≫ (puncturedPlaneOpen k).ι = Spec.map (CommRingCat.ofHom r)) :
     planeToGlobalSections k ≫ j.appTop ≫
         (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom = CommRingCat.ofHom r := by
   calc
-    _ = (Scheme.ΓSpecIso (.of (affinePlaneRing k))).inv ≫
+    _ = (Scheme.ΓSpecIso (.of (AlgebraicGeometry.affinePlaneRing k))).inv ≫
         (j ≫ (puncturedPlaneOpen k).ι).appTop ≫
           (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom := by
       rw [planeToGlobalSections, Scheme.Hom.comp_appTop]
@@ -287,39 +287,39 @@ theorem planeToGlobalSections_comp
 private theorem section_comp_pushoutInl (s : Spec (.of (LaurentPolynomial k)) ⟶
       Spec (.of (LaurentPolynomial k × LaurentPolynomial k)))
     (hs : s ≫ axesToAxis k = 𝟙 _) :
-    (s ≫ axesToPuncturedPlane k) ≫ pushoutInl (pinchingSituation k) =
-      pushoutInr (pinchingSituation k) := by
-  rw [Category.assoc, (pushoutAlongClosedImmersionAndIntegral (pinchingSituation k)).isPushout.w,
+    (s ≫ axesToPuncturedPlane k) ≫ AlgebraicGeometry.pushoutInl (pinchingSituation k) =
+      AlgebraicGeometry.pushoutInr (pinchingSituation k) := by
+  rw [Category.assoc, (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral (pinchingSituation k)).isPushout.w,
     ← Category.assoc, hs, Category.id_comp]
 
 /-- The first axis and the glued axis agree in the pinched plane. -/
 theorem firstAxisToPuncturedPlane_pushoutInl :
-    firstAxisToPuncturedPlane k ≫ pushoutInl (pinchingSituation k) =
-      pushoutInr (pinchingSituation k) :=
+    firstAxisToPuncturedPlane k ≫ AlgebraicGeometry.pushoutInl (pinchingSituation k) =
+      AlgebraicGeometry.pushoutInr (pinchingSituation k) :=
   section_comp_pushoutInl k _ (firstAxisToAxes_axesToAxis k)
 
 /-- The second axis and the glued axis agree in the pinched plane. -/
 theorem secondAxisToPuncturedPlane_pushoutInl :
-    secondAxisToPuncturedPlane k ≫ pushoutInl (pinchingSituation k) =
-      pushoutInr (pinchingSituation k) :=
+    secondAxisToPuncturedPlane k ≫ AlgebraicGeometry.pushoutInl (pinchingSituation k) =
+      AlgebraicGeometry.pushoutInr (pinchingSituation k) :=
   section_comp_pushoutInl k _ (secondAxisToAxes_axesToAxis k)
 
 /-- If a polynomial on the plane gives the same global function as `t` on the punctured plane,
 then restricting `t` to the glued axis agrees with restricting the polynomial to an axis. -/
 private theorem appTop_pushoutInr_eq_of_axis
     (a : Spec (.of (LaurentPolynomial k)) ⟶ puncturedPlane k)
-    (r : affinePlaneRing k →+* LaurentPolynomial k)
+    (r : AlgebraicGeometry.affinePlaneRing k →+* LaurentPolynomial k)
     (hr : a ≫ (puncturedPlaneOpen k).ι = Spec.map (CommRingCat.ofHom r))
-    (ha : a ≫ pushoutInl (pinchingSituation k) = pushoutInr (pinchingSituation k))
-    (p : affinePlaneRing k) (t : Γ(pinchedPlane k, ⊤))
-    (hp : planeToGlobalSections k p = (pushoutInl (pinchingSituation k)).appTop t) :
-    ((pushoutInr (pinchingSituation k)).appTop ≫
+    (ha : a ≫ AlgebraicGeometry.pushoutInl (pinchingSituation k) = AlgebraicGeometry.pushoutInr (pinchingSituation k))
+    (p : AlgebraicGeometry.affinePlaneRing k) (t : Γ(pinchedPlane k, ⊤))
+    (hp : planeToGlobalSections k p = (AlgebraicGeometry.pushoutInl (pinchingSituation k)).appTop t) :
+    ((AlgebraicGeometry.pushoutInr (pinchingSituation k)).appTop ≫
       (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom) t = r p := by
   have h := congrArg (fun v => (a.appTop ≫ (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom).hom v)
     hp
   change (planeToGlobalSections k ≫ a.appTop ≫
       (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom) p =
-    ((pushoutInl (pinchingSituation k)).appTop ≫ a.appTop ≫
+    ((AlgebraicGeometry.pushoutInl (pinchingSituation k)).appTop ≫ a.appTop ≫
       (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom) t at h
   rw [planeToGlobalSections_comp k a r hr, ← Category.assoc, ← Scheme.Hom.comp_appTop, ha] at h
   exact h.symm
@@ -328,11 +328,11 @@ private theorem appTop_pushoutInr_eq_of_axis
 function on the pinched plane comes from a polynomial on the plane whose restrictions to the two
 axes agree, and such a polynomial restricts to a constant. -/
 theorem exists_algebraMap_eq_appTop (t : Γ(pinchedPlane k, ⊤)) :
-    ∃ c : k, ((pushoutInr (pinchingSituation k)).appTop ≫
+    ∃ c : k, ((AlgebraicGeometry.pushoutInr (pinchingSituation k)).appTop ≫
         (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom) t =
       algebraMap k (LaurentPolynomial k) c := by
   obtain ⟨p, hp⟩ := (ConcreteCategory.bijective_of_isIso (planeToGlobalSections k)).2
-    ((pushoutInl (pinchingSituation k)).appTop t)
+    ((AlgebraicGeometry.pushoutInl (pinchingSituation k)).appTop t)
   have hfirst := appTop_pushoutInr_eq_of_axis k _ _ (firstAxisToPuncturedPlane_ι k)
     (firstAxisToPuncturedPlane_pushoutInl k) p t hp
   have hsecond := appTop_pushoutInr_eq_of_axis k _ _ (secondAxisToPuncturedPlane_ι k)
@@ -408,14 +408,14 @@ for a quasi-affine scheme that map is an open immersion, hence injective. -/
 theorem not_isQuasiAffine : ¬ Scheme.IsQuasiAffine (pinchedPlane k) := by
   intro h
   refine not_injective_specMap_of_range_constants k
-    ((pushoutInr (pinchingSituation k)).appTop ≫
+    ((AlgebraicGeometry.pushoutInr (pinchingSituation k)).appTop ≫
       (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom).hom
     (exists_algebraMap_eq_appTop k) ?_
-  change Function.Injective (Spec.map ((pushoutInr (pinchingSituation k)).appTop ≫
+  change Function.Injective (Spec.map ((AlgebraicGeometry.pushoutInr (pinchingSituation k)).appTop ≫
     (Scheme.ΓSpecIso (.of (LaurentPolynomial k))).hom))
   rw [Spec.map_comp, SpecMap_ΓSpecIso_hom, ← Scheme.toSpecΓ_naturality]
   exact (pinchedPlane k).toSpecΓ.isOpenEmbedding.injective.comp
-    (pushoutInr (pinchingSituation k)).isClosedEmbedding.injective
+    (AlgebraicGeometry.pushoutInr (pinchingSituation k)).isClosedEmbedding.injective
 
 end NotQuasiAffine
 
@@ -432,7 +432,7 @@ theorem exists_isVariety_normalization_isQuasiAffine_not_isQuasiAffine
     ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
       (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite),
       AlgebraicGeometry.IsVariety k f ∧
-        Scheme.IsQuasiAffine (Scheme.normalizationScheme X hX) ∧
+        Scheme.IsQuasiAffine (AlgebraicGeometry.Scheme.normalizationScheme X hX) ∧
         ¬ Scheme.IsQuasiAffine X :=
   ⟨PinchedPlane.pinchedPlane k, PinchedPlane.pinchedPlaneToBase k,
     PinchedPlane.pinchedPlane_finite_irreducibleComponents k,

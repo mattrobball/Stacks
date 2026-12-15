@@ -13,6 +13,7 @@ public import StacksFrontier.RingTheory.GRing.EssFiniteType
 public import StacksFrontier.RingTheory.GeometricallyRegular.Defs
 public import StacksFrontier.RingTheory.RegularRing.Defs
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -56,8 +57,8 @@ section
 
 section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x
 
@@ -302,3 +303,4 @@ end
 end
 
 end
+end Stacks

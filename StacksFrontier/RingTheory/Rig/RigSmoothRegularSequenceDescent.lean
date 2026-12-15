@@ -48,9 +48,10 @@ over `A`, at every such prime `𝔮` — the second and third paragraphs of the 
 * [Stacks Project, Tag 00LM](https://stacks.math.columbia.edu/tag/00LM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open RingTheory.Sequence TensorProduct RestrictedPowerSeries
+open _root_.RingTheory.Sequence _root_.TensorProduct RestrictedPowerSeries
 
 universe u v
 
@@ -71,11 +72,11 @@ public theorem isRegular_and_flat_of_flat_localRingHom
     (Θ : R →+* R') (hsq : Θ.comp (algebraMap A R) = (algebraMap A' R').comp (algebraMap A A'))
     (hΘ : Θ.Flat) (q : Ideal R) [q.IsPrime] (Q : Ideal R') [Q.IsPrime] (hQ : q = Q.comap Θ)
     (rs : List R)
-    (hreg : IsRegular (Localization.AtPrime Q)
+    (hreg : RingTheory.Sequence.IsRegular (Localization.AtPrime Q)
       (rs.map ((algebraMap R' (Localization.AtPrime Q)).comp Θ)))
     (hflat : Module.Flat A' (Localization.AtPrime Q ⧸
       Ideal.ofList (rs.map ((algebraMap R' (Localization.AtPrime Q)).comp Θ)))) :
-    IsRegular (Localization.AtPrime q) (rs.map (algebraMap R (Localization.AtPrime q))) ∧
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q) (rs.map (algebraMap R (Localization.AtPrime q))) ∧
       Module.Flat A (Localization.AtPrime q ⧸
         Ideal.ofList (rs.map (algebraMap R (Localization.AtPrime q)))) := by
   let C := Localization.AtPrime q
@@ -89,7 +90,7 @@ public theorem isRegular_and_flat_of_flat_localRingHom
       rs.map ((algebraMap R' D).comp Θ) := by
     rw [List.map_map]
     exact List.map_congr_left fun x _ ↦ Localization.localRingHom_to_map q Q Θ hQ x
-  refine ⟨(isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
+  refine ⟨(RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
     (IsBaseChange.linearMap C D) (rs.map (algebraMap R C))).mp (hmap ▸ hreg), ?_⟩
   let J : Ideal C := Ideal.ofList (rs.map (algebraMap R C))
   let K : Ideal D := J.map (algebraMap C D)
@@ -279,7 +280,7 @@ public theorem isRegular_and_flat_of_isUnit_det_of_flat_restrictedPowerSeriesHom
     {m : ℕ} (T : Fin m ↪ Fin n) (y : Fin m → RestrictedPowerSeries I (Fin n))
     (hy : ∀ j, y j ∈ q)
     (hdet : Matrix.det (fun i j : Fin m ↦ restrictedPartialDeriv I (T i) (y j)) ∉ q) :
-    IsRegular (Localization.AtPrime q)
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q)
         (List.ofFn fun j ↦ algebraMap (RestrictedPowerSeries I (Fin n))
           (Localization.AtPrime q) (y j)) ∧
       Module.Flat A (Localization.AtPrime q ⧸ Ideal.ofList (List.ofFn fun j ↦
@@ -317,7 +318,7 @@ public theorem isRegular_and_flat_of_isUnit_det_of_isClosedPointAwayFrom
     {m : ℕ} (T : Fin m ↪ Fin n) (y : Fin m → RestrictedPowerSeries I (Fin n))
     (hy : ∀ j, y j ∈ q)
     (hdet : Matrix.det (fun i j : Fin m ↦ restrictedPartialDeriv I (T i) (y j)) ∉ q) :
-    IsRegular (Localization.AtPrime q)
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q)
         (List.ofFn fun j ↦ algebraMap (RestrictedPowerSeries I (Fin n))
           (Localization.AtPrime q) (y j)) ∧
       Module.Flat A (Localization.AtPrime q ⧸ Ideal.ofList (List.ofFn fun j ↦
@@ -363,7 +364,7 @@ public theorem isRegular_and_flat_of_flat_of_isWeaklyRegular {A S S' : Type*} [C
     [Module.Flat S S'] [IsLocalRing S'] (rs : List S) (hreg : IsWeaklyRegular S rs)
     (hflat : Module.Flat A (S ⧸ Ideal.ofList rs))
     (hmem : ∀ r ∈ rs, algebraMap S S' r ∈ IsLocalRing.maximalIdeal S') :
-    IsRegular S' (rs.map (algebraMap S S')) ∧
+    RingTheory.Sequence.IsRegular S' (rs.map (algebraMap S S')) ∧
       Module.Flat A (S' ⧸ Ideal.ofList (rs.map (algebraMap S S'))) := by
   refine ⟨IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal S' (fun r hr ↦ ?_) hreg.of_flat, ?_⟩
   · obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
@@ -381,12 +382,12 @@ over `A`, and `𝔮 ⊆ 𝔮₀`, then they do so in `R_𝔮`, a localization of
 public theorem isRegular_and_flat_atPrime_of_le {A R : Type*} [CommRing A] [CommRing R]
     [Algebra A R] (q q₀ : Ideal R) [q.IsPrime] [q₀.IsPrime] (hle : q ≤ q₀) (rs : List R)
     (hmem : ∀ r ∈ rs, r ∈ q)
-    (hreg : IsRegular (Localization.AtPrime q₀) (rs.map (algebraMap R (Localization.AtPrime q₀))))
+    (hreg : RingTheory.Sequence.IsRegular (Localization.AtPrime q₀) (rs.map (algebraMap R (Localization.AtPrime q₀))))
     (hflat : Module.Flat A (Localization.AtPrime q₀ ⧸
       Ideal.ofList (rs.map (algebraMap R (Localization.AtPrime q₀)))))
     (J : Ideal R) (hJ : J.map (algebraMap R (Localization.AtPrime q₀)) =
       Ideal.ofList (rs.map (algebraMap R (Localization.AtPrime q₀)))) :
-    IsRegular (Localization.AtPrime q) (rs.map (algebraMap R (Localization.AtPrime q))) ∧
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q) (rs.map (algebraMap R (Localization.AtPrime q))) ∧
       Module.Flat A (Localization.AtPrime q ⧸
         Ideal.ofList (rs.map (algebraMap R (Localization.AtPrime q)))) ∧
       J.map (algebraMap R (Localization.AtPrime q)) =
@@ -442,7 +443,7 @@ public theorem exists_isRegular_and_flat_of_forall_jacobianChart
             algebraMap (RestrictedPowerSeries I (Fin n)) (Localization.AtPrime q) (y j)))
     (q : Ideal (RestrictedPowerSeries I (Fin n))) [q.IsPrime] (hJq : J ≤ q)
     (hq : ¬ coefficientIdeal I (Fin n) ≤ q) :
-    ∃ fs : List (Localization.AtPrime q), IsRegular (Localization.AtPrime q) fs ∧
+    ∃ fs : List (Localization.AtPrime q), RingTheory.Sequence.IsRegular (Localization.AtPrime q) fs ∧
       Ideal.ofList fs =
         J.map (algebraMap (RestrictedPowerSeries I (Fin n)) (Localization.AtPrime q)) ∧
       Module.Flat A (Localization.AtPrime q ⧸
@@ -471,3 +472,4 @@ public theorem exists_isRegular_and_flat_of_forall_jacobianChart
 end Rig
 
 end
+end Stacks

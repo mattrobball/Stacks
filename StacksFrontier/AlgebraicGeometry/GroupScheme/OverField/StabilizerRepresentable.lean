@@ -22,16 +22,18 @@ right-stabilises a function `f` on an open `U`, then so does `φ ≫ h` for ever
 * `AlgebraicGeometry.RightStabilises.comp`: right stabilisers are stable under base change.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {k : Type u} [Field k] {G T T' : Over (Spec (.of k))} [GrpObj G]
+variable {k : Type u} [Field k] {G T T' : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G]
 
 /-- The base change `G ×_k T' ⟶ G ×_k T` along `φ : T' ⟶ T`. -/
 noncomputable def stabilizerBaseChange (φ : T' ⟶ T) : G ⊗ T' ⟶ G ⊗ T :=
@@ -69,7 +71,7 @@ theorem RightStabilises.comp {h : T ⟶ G} {U : G.left.Opens} {f : Γ(G.left, U)
     (hst : RightStabilises h U f) (φ : T' ⟶ T) : RightStabilises (φ ≫ h) U f := by
   have e := congrArg ((stabilizerBaseChange φ).left.appLE (rightStabilizerLocus h U)
     (rightStabilizerLocus (φ ≫ h) U) (rightStabilizerLocus_le_preimage φ h U)).hom hst
-  simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE] at e
+  simp only [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE] at e
   unfold RightStabilises
   refine Eq.trans ?_ (e.trans ?_)
   · exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
@@ -82,3 +84,4 @@ theorem RightStabilises.comp {h : T ⟶ G} {U : G.left.Opens} {f : Γ(G.left, U)
 end AlgebraicGeometry
 
 end
+end Stacks

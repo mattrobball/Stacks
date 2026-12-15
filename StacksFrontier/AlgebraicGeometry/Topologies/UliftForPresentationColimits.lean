@@ -54,13 +54,15 @@ small site at every universe, they are all available.
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' t m r v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -68,8 +70,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 of its underlying abelian sheaf with the universe lift of abelian groups. -/
 public noncomputable def uliftForPresentationFunctorCompToSheafIso (R : Sheaf J RingCat.{r}) :
     (uliftForPresentationFunctor : SheafOfModules.{m} R ⥤ SheafOfModules.{max t m} R) ⋙
-        toSheaf.{max t m} R ≅
-      toSheaf.{m} R ⋙ sheafCompose J AddCommGrpCat.uliftFunctor.{t, m} :=
+        SheafOfModules.toSheaf.{max t m} R ≅
+      SheafOfModules.toSheaf.{m} R ⋙ sheafCompose J AddCommGrpCat.uliftFunctor.{t, m} :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by cat_disch)
 
 section Colimits
@@ -86,25 +88,26 @@ public theorem preservesColimitsOfShape_uliftForPresentationFunctor (K : Type w)
     [Category.{w'} K] [HasColimitsOfShape K (Cᵒᵖ ⥤ AddCommGrpCat.{m})]
     [HasColimitsOfShape K AddCommGrpCat.{m}] [HasColimitsOfShape K AddCommGrpCat.{max t m}]
     [HasColimitsOfShape K (SheafOfModules.{max t m} R)]
-    [PreservesColimitsOfShape K (toSheaf.{m} R)]
-    [PreservesColimitsOfShape K (toSheaf.{max t m} R)] :
+    [PreservesColimitsOfShape K (SheafOfModules.toSheaf.{m} R)]
+    [PreservesColimitsOfShape K (SheafOfModules.toSheaf.{max t m} R)] :
     PreservesColimitsOfShape K
       (uliftForPresentationFunctor : SheafOfModules.{m} R ⥤ SheafOfModules.{max t m} R) := by
   have h₁ : PreservesColimitsOfShape K (sheafCompose J AddCommGrpCat.uliftFunctor.{t, m}) :=
-    preservesColimitsOfShape_sheafCompose J AddCommGrpCat.uliftFunctor.{t, m} K
+    CategoryTheory.preservesColimitsOfShape_sheafCompose J AddCommGrpCat.uliftFunctor.{t, m} K
   have h₂ : PreservesColimitsOfShape K
       ((uliftForPresentationFunctor : SheafOfModules.{m} R ⥤ SheafOfModules.{max t m} R) ⋙
-        toSheaf.{max t m} R) :=
+        SheafOfModules.toSheaf.{max t m} R) :=
     preservesColimitsOfShape_of_natIso
       (uliftForPresentationFunctorCompToSheafIso R :
         (uliftForPresentationFunctor : SheafOfModules.{m} R ⥤ SheafOfModules.{max t m} R) ⋙
-          toSheaf.{max t m} R ≅ _).symm
-  have : ReflectsColimitsOfShape K (toSheaf.{max t m} R) :=
+          SheafOfModules.toSheaf.{max t m} R ≅ _).symm
+  have : ReflectsColimitsOfShape K (SheafOfModules.toSheaf.{max t m} R) :=
     reflectsColimitsOfShape_of_reflectsIsomorphisms
-  exact preservesColimitsOfShape_of_reflects_of_preserves _ (toSheaf.{max t m} R)
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ (SheafOfModules.toSheaf.{max t m} R)
 
 end Colimits
 
 end SheafOfModules
 
 end
+end Stacks

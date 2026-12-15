@@ -28,37 +28,40 @@ and the target.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Universal openness of morphisms of schemes is local on the source for the étale topology. -/
 instance UniversallyOpen.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@UniversallyOpen : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   MorphismProperty.IsLocalAtSource.of_le Scheme.etalePrecoverage_le_fppfPrecoverage
 
 /-- Postcomposition with an étale morphism preserves universal openness. -/
 theorem UniversallyOpen.respectsRight_etale :
-    MorphismProperty.RespectsRight (@UniversallyOpen : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf := by
-    let : Etale i := hi
-    let : UniversallyOpen f := hf
-    let : UniversallyOpen i := UniversallyOpen.of_flat i
+    let : AlgebraicGeometry.Etale i := hi
+    let : AlgebraicGeometry.UniversallyOpen f := hf
+    let : AlgebraicGeometry.UniversallyOpen i := AlgebraicGeometry.UniversallyOpen.of_flat i
     exact inferInstance
 
 /-- Being a universally open morphism of schemes is étale local on the source and target. -/
 @[stacks 04R3 "universally open", sga "4 IV 8.5.5" "special case"]
 theorem UniversallyOpen.isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@UniversallyOpen : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := UniversallyOpen.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
 end AlgebraicGeometry
 
 end
+end Stacks

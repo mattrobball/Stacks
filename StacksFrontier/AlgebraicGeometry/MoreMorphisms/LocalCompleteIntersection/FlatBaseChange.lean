@@ -40,17 +40,19 @@ Finite type at `y` is read off an affine open neighbourhood inside `U'`, on whic
 * [The Stacks Project, Lemma 31.21.4 (067P)](https://stacks.math.columbia.edu/tag/067P)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    (∃ (V : X.affineOpens) (_hxV : x ∈ V.val), LocallyOfFiniteType (V.val.ι ≫ f)) →
+private lemma finiteTypeAt_iff_exists_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    (∃ (V : X.affineOpens) (_hxV : x ∈ V.val), AlgebraicGeometry.LocallyOfFiniteType (V.val.ι ≫ f)) →
       finiteTypeAt f x := by
   rintro ⟨V, hxV, hft⟩
   obtain ⟨_, ⟨U, hU, rfl⟩, hfxU, -⟩ :=
@@ -59,7 +61,7 @@ private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) 
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
     V.val.toScheme.isBasis_affineOpens.exists_subset_of_mem_open
       (a := xV) (show f x ∈ U from hfxU) ((V.val.ι ≫ f) ⁻¹ᵁ U).isOpen
-  change IsAffineOpen W at hW
+  change AlgebraicGeometry.IsAffineOpen W at hW
   let W' : X.affineOpens := ⟨V.val.ι ''ᵁ W, hW.image_of_isOpenImmersion V.val.ι⟩
   have hW'U : W'.val ≤ f ⁻¹ᵁ U := by
     rintro _ ⟨z, hz, rfl⟩
@@ -71,16 +73,16 @@ private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) 
   have : IsIso (V.val.ι.appLE W'.val W eW) :=
     inferInstanceAs (IsIso (V.val.ι.app W'.val ≫ V.val.toScheme.presheaf.map
       (eqToHom (V.val.ι.preimage_image_eq W).symm).op))
-  rwa [← Scheme.Hom.appLE_comp_appLE V.val.ι f U W'.val W hW'U eW, CommRingCat.hom_comp,
+  rwa [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE V.val.ι f U W'.val W hW'U eW, CommRingCat.hom_comp,
     RingHom.finiteType_respectsIso.cancel_right_isIso] at ht
 
-@[reassoc (attr := simp)] private lemma pullback_congrHom_hom_fst {X Y S : Scheme.{u}}
+@[reassoc (attr := simp)] private lemma pullback_congrHom_hom_fst {X Y S : AlgebraicGeometry.Scheme.{u}}
     {f₁ f₂ : X ⟶ S} (g : Y ⟶ S) (h : f₁ = f₂) :
     (pullback.congrHom h rfl).hom ≫ pullback.fst f₂ g = pullback.fst f₁ g := by
   dsimp [pullback.congrHom]
   simp only [pullback.map, pullback.lift_fst, Category.comp_id]
 
-@[reassoc (attr := simp)] private lemma pullback_congrHom_hom_snd {X Y S : Scheme.{u}}
+@[reassoc (attr := simp)] private lemma pullback_congrHom_hom_snd {X Y S : AlgebraicGeometry.Scheme.{u}}
     {f₁ f₂ : X ⟶ S} (g : Y ⟶ S) (h : f₁ = f₂) :
     (pullback.congrHom h rfl).hom ≫ pullback.snd f₂ g = pullback.snd f₁ g := by
   dsimp [pullback.congrHom]
@@ -90,7 +92,7 @@ private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) 
 complete intersection morphism. -/
 @[stacks 069I, sga "6 VIII 1.6" "flat base change stable"]
 public theorem isLocalCompleteIntersectionMorphism_pullback_snd
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [Flat g]
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.Flat g]
     (hf : IsLocalCompleteIntersectionMorphism f) :
     IsLocalCompleteIntersectionMorphism (pullback.snd f g) := by
   intro y
@@ -109,7 +111,7 @@ public theorem isLocalCompleteIntersectionMorphism_pullback_snd
   let e₂ : pullback (pullback.fst f g) U.ι ≅ pullback (i ≫ π) g :=
     e₂₀.trans (pullback.congrHom hcomp rfl)
   let e₃ : pullback (pullback.fst f g) U.ι ≅ U'.toScheme :=
-    pullbackRestrictIsoRestrict (pullback.fst f g) U
+    AlgebraicGeometry.pullbackRestrictIsoRestrict (pullback.fst f g) U
   let a : U'.toScheme ≅ pullback i r :=
     (e₁.trans (e₂.symm.trans e₃)).symm
   let u : U'.toScheme ⟶ U.toScheme := a.hom ≫ pullback.fst i r
@@ -127,33 +129,33 @@ public theorem isLocalCompleteIntersectionMorphism_pullback_snd
       he₂snd]
     rw [← Category.assoc e₃.inv]
     congr 1
-    exact pullbackRestrictIsoRestrict_inv_fst (pullback.fst f g) U
-  let : IsImmersion i := hi
-  let : MorphismProperty.IsStableUnderBaseChangeAlong @Flat π :=
-    ⟨fun pb hp => (Flat.isStableUnderBaseChange).of_isPullback pb hp⟩
-  let : Flat r := by
-    exact MorphismProperty.pullback_fst π g (inferInstance : Flat g)
+    exact AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst (pullback.fst f g) U
+  let : AlgebraicGeometry.IsImmersion i := hi
+  let : MorphismProperty.IsStableUnderBaseChangeAlong @AlgebraicGeometry.Flat π :=
+    ⟨fun pb hp => (AlgebraicGeometry.Flat.isStableUnderBaseChange).of_isPullback pb hp⟩
+  let : AlgebraicGeometry.Flat r := by
+    exact MorphismProperty.pullback_fst π g (inferInstance : AlgebraicGeometry.Flat g)
   have hsq : IsPullback u q₀ i r :=
     IsPullback.of_iso_pullback ⟨by simp [u, q₀, pullback.condition]⟩ a rfl rfl
   have hqkos : IsKoszulRegularImmersion q₀ :=
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isPullback_of_flat hsq.flip hkos
-  let : MorphismProperty.IsStableUnderBaseChangeAlong @Smooth g :=
-    ⟨fun pb hp => smooth_isStableUnderBaseChange.of_isPullback pb hp⟩
-  let : Smooth π' := MorphismProperty.pullback_snd π g hsmooth
-  let : LocallyOfFiniteType q₀ := by infer_instance
-  let : LocallyOfFiniteType π' := by infer_instance
+  let : MorphismProperty.IsStableUnderBaseChangeAlong @AlgebraicGeometry.Smooth g :=
+    ⟨fun pb hp => AlgebraicGeometry.smooth_isStableUnderBaseChange.of_isPullback pb hp⟩
+  let : AlgebraicGeometry.Smooth π' := MorphismProperty.pullback_snd π g hsmooth
+  let : AlgebraicGeometry.LocallyOfFiniteType q₀ := by infer_instance
+  let : AlgebraicGeometry.LocallyOfFiniteType π' := by infer_instance
   obtain ⟨_, ⟨W, hW, rfl⟩, hyW, hWU'⟩ :=
     X'.isBasis_affineOpens.exists_subset_of_mem_open hyU' U'.is_open'
-  change IsAffineOpen W at hW
+  change AlgebraicGeometry.IsAffineOpen W at hW
   let W' : X'.affineOpens := ⟨W, hW⟩
   let m : W'.val.toScheme ⟶ U'.toScheme :=
-    Scheme.Hom.resLE (𝟙 X') U' W'.val (by simpa using hWU')
+    AlgebraicGeometry.Scheme.Hom.resLE (𝟙 X') U' W'.val (by simpa using hWU')
   have hm : m ≫ U'.ι = W'.val.ι := by
     dsimp [m]
     simp
-  let : LocallyOfFiniteType m := by infer_instance
-  have hLft : LocallyOfFiniteType (W'.val.ι ≫ pullback.snd f g) := by
-    let : LocallyOfFiniteType (m ≫ q₀ ≫ π') := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType m := by infer_instance
+  have hLft : AlgebraicGeometry.LocallyOfFiniteType (W'.val.ι ≫ pullback.snd f g) := by
+    let : AlgebraicGeometry.LocallyOfFiniteType (m ≫ q₀ ≫ π') := inferInstance
     have hcomp' : m ≫ q₀ ≫ π' = W'.val.ι ≫ pullback.snd f g := by
       rw [hqπ, ← Category.assoc, hm]
     rw [← hcomp']
@@ -166,3 +168,4 @@ public theorem isLocalCompleteIntersectionMorphism_pullback_snd
 end AlgebraicGeometry
 
 end
+end Stacks

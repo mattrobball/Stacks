@@ -101,18 +101,20 @@ dedup target.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- Canonical Tor amplitude depends only on the isomorphism class of an object of `D(R)`. -/
 private theorem hasTorAmplitudeCanonical_iff_of_iso' {R : Type u} [CommRing R]
@@ -259,7 +261,7 @@ local ring at the point.** Both are the same filtered colimit, computed in `AddC
 `CommRingCat`; the comparison is `Stacks.IdealTorsion.unitStalkAddEquiv`, and its semilinearity
 over `SemilinearStalk.commStalkRingEquiv` is checked on germs, where the scalar action is
 multiplication of sections. -/
-def structureModuleStalkIso (Y : RingedSpace.{u, u}) (y : Y.carrier) :=
+def structureModuleStalkIso (Y : AlgebraicGeometry.RingedSpace.{u, u}) (y : Y.carrier) :=
   stalkObjRingIso (structureSheafOfRings.{u} Y) y
     (SemilinearStalk.commStalkRingEquiv Y.presheaf y) (structureModule Y)
     (Stacks.IdealTorsion.unitStalkAddEquiv Y y) (by
@@ -458,3 +460,4 @@ end AlgebraicGeometry.Scheme.Hom
 
 end
 
+end Stacks

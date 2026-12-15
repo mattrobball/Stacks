@@ -132,7 +132,7 @@ variable {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClas
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
-variable {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
+variable {α : ∀ n : ℤ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
 
 /-- **The local step.** Let `g` be homogeneous of degree one and suppose the family fixes the
 global section of `𝒪(1)` that `g` determines. Then on every open contained in the standard open
@@ -144,9 +144,9 @@ is `r • degreeSection 𝒜 1 g` for a unique section `r` of the structure shea
 `𝒪`-linear, being a morphism of sheaves of modules, so it fixes the multiple as soon as it fixes
 the generator. No multiplicativity enters. -/
 public theorem app_eq_self_of_le_basicOpen {g : R} (hg : g ∈ 𝒜 1)
-    (hfix : (α (1 : ℤ)).val.app (op ⊤) (degreeSection 𝒜 1 ⟨g, hg⟩) = degreeSection 𝒜 1 ⟨g, hg⟩)
+    (hfix : (α (1 : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩) = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩)
     {W : Opens (ProjectiveSpectrum.top 𝒜)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒜 g)
-    (t : (twistingSheaf 𝒜 (1 : ℤ)).val.obj (op W)) :
+    (t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.obj (op W)) :
     (α (1 : ℤ)).val.app (op W) t = t := by
   have hgen : (α (1 : ℤ)).val.app (op W) (ProjDegreeOneTriv.degreeOneSection 𝒜 hg hW) =
       ProjDegreeOneTriv.degreeOneSection 𝒜 hg hW :=
@@ -156,7 +156,7 @@ public theorem app_eq_self_of_le_basicOpen {g : R} (hg : g ∈ 𝒜 1)
   obtain ⟨r, hr⟩ := (ProjDegreeOneTriv.bijective_smul_degreeOneSection 𝒜 hg hW).surjective t
   refine Eq.trans (congrArg ((α (1 : ℤ)).val.app (op W)) hr.symm) (Eq.trans ?_ hr)
   exact Eq.trans (((α (1 : ℤ)).val.app (op W)).hom.map_smul r _)
-    (congrArg (fun z : (twistingSheaf 𝒜 (1 : ℤ)).val.obj (op W) => r • z) hgen)
+    (congrArg (fun z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.obj (op W) => r • z) hgen)
 
 /-- **Rigidity in degree one on sections, with no multiplicativity hypothesis.** If at every point
 of `Proj 𝒜` there is a homogeneous element of degree one which does not vanish there and whose
@@ -169,8 +169,8 @@ which `Proj 𝒜` need not have. -/
 public theorem app_eq_self
     (hpt : ∀ x : ProjectiveSpectrum.top 𝒜, ∃ (g : R) (hg : g ∈ 𝒜 1),
       g ∉ x.asHomogeneousIdeal ∧
-      (α (1 : ℤ)).val.app (op ⊤) (degreeSection 𝒜 1 ⟨g, hg⟩) = degreeSection 𝒜 1 ⟨g, hg⟩)
-    (V : Opens (ProjectiveSpectrum.top 𝒜)) (t : (twistingSheaf 𝒜 (1 : ℤ)).val.obj (op V)) :
+      (α (1 : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩) = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩)
+    (V : Opens (ProjectiveSpectrum.top 𝒜)) (t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.obj (op V)) :
     (α (1 : ℤ)).val.app (op V) t = t := by
   refine Subtype.ext (funext fun x => ?_)
   obtain ⟨g, hg, hnv, hfixg⟩ := hpt x.val
@@ -178,15 +178,15 @@ public theorem app_eq_self
   have hle : V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g ≤ V := inf_le_left
   have hlocal := app_eq_self_of_le_basicOpen hg hfixg (inf_le_right :
       V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 g)
-    ((twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t)
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t)
   calc ((α (1 : ℤ)).val.app (op V) t).val x
-      = ((twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op
+      = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op
           ((α (1 : ℤ)).val.app (op V) t)).val ⟨x.val, hmem⟩ := rfl
     _ = ((α (1 : ℤ)).val.app (op (V ⊓ ProjectiveSpectrum.basicOpen 𝒜 g))
-          ((twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t)).val ⟨x.val, hmem⟩ :=
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t)).val ⟨x.val, hmem⟩ :=
           TwistRigidity.twist_val_congr 𝒜
             (PresheafOfModules.naturality_apply (α (1 : ℤ)).val (homOfLE hle).op t).symm _
-    _ = ((twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t).val ⟨x.val, hmem⟩ :=
+    _ = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)).val.map (homOfLE hle).op t).val ⟨x.val, hmem⟩ :=
           TwistRigidity.twist_val_congr 𝒜 hlocal _
     _ = t.val x := rfl
 
@@ -196,8 +196,8 @@ degree-one element nonvanishing there has its global section fixed. -/
 public theorem eq_id
     (hpt : ∀ x : ProjectiveSpectrum.top 𝒜, ∃ (g : R) (hg : g ∈ 𝒜 1),
       g ∉ x.asHomogeneousIdeal ∧
-      (α (1 : ℤ)).val.app (op ⊤) (degreeSection 𝒜 1 ⟨g, hg⟩) = degreeSection 𝒜 1 ⟨g, hg⟩) :
-    α (1 : ℤ) = 𝟙 (twistingSheaf 𝒜 (1 : ℤ)) :=
+      (α (1 : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩) = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 ⟨g, hg⟩) :
+    α (1 : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)) :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V =>
     ModuleCat.hom_ext (LinearMap.ext fun t => app_eq_self hpt V.unop t))
 
@@ -218,8 +218,8 @@ public theorem exists_degreeOne_notMem_of_adjoin_eq_top
 `Stacks.AlgebraicGeometry.TwistRigidityDegreeOne.eq_id` is then reduced to the fixing condition
 alone: the family need only fix the global section of every degree-one element. -/
 public theorem eq_id_of_adjoin_eq_top (hadj : Algebra.adjoin (𝒜 0) (𝒜 1 : Set R) = ⊤)
-    (hfix : ∀ a : 𝒜 1, (α (1 : ℤ)).val.app (op ⊤) (degreeSection 𝒜 1 a) = degreeSection 𝒜 1 a) :
-    α (1 : ℤ) = 𝟙 (twistingSheaf 𝒜 (1 : ℤ)) := by
+    (hfix : ∀ a : 𝒜 1, (α (1 : ℤ)).val.app (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 a) = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 a) :
+    α (1 : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)) := by
   refine eq_id fun x => ?_
   obtain ⟨a, ha⟩ := exists_degreeOne_notMem_of_adjoin_eq_top hadj x
   exact ⟨(a : R), a.property, ha, hfix a⟩
@@ -247,7 +247,7 @@ public theorem eq_id_of_generates {ψ : ℬ →+*ᵍ 𝒜}
     (hdeg : ∀ x : ProjectiveSpectrum 𝒜, ∃ a : 𝒜 1, (a : R) ∉ x.asHomogeneousIdeal)
     (hgen : RelativeTwistRigidity.Generates ψ)
     (hfix : RelativeTwistRigidity.FixesResDegreeSections ψ α) :
-    α (1 : ℤ) = 𝟙 (twistingSheaf 𝒜 (1 : ℤ)) := by
+    α (1 : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)) := by
   refine eq_id fun x => ?_
   obtain ⟨a, ha⟩ := hdeg x
   obtain ⟨d, c, hnvd, heq⟩ := hgen 1 a x
@@ -282,11 +282,11 @@ relative Proj is the projective bundle — since a symmetric algebra is generate
 `Stacks.AlgebraicGeometry.ProjDegreeOneTriv.exists_mem_basicOpen_degreeOne`, which derives it from
 generation in degree one for any graded ring. -/
 public theorem eq_id_res
-    {α : ∀ n : ℤ, twistingSheaf (A.grading U) n ⟶ twistingSheaf (A.grading U) n}
+    {α : ∀ n : ℤ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n ⟶ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n}
     (hdeg : ∀ x : ProjectiveSpectrum (A.grading U),
       ∃ a : (A.grading U) 1, (a : A.sectionRing U) ∉ x.asHomogeneousIdeal)
     (hfix : RelativeTwistRigidity.FixesResDegreeSections (A.res h) α) :
-    α (1 : ℤ) = 𝟙 (twistingSheaf (A.grading U) (1 : ℤ)) :=
+    α (1 : ℤ) = 𝟙 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (1 : ℤ)) :=
   eq_id_of_generates hdeg (RelativeTwistRigidity.generates_res A U V h hU hV) hfix
 
 end Nested

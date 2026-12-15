@@ -9,6 +9,7 @@ import StacksCore.Tactic.StacksAttribute
 # Krull dimension and height of a ring
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- The former @[stacks 00KE] declaration is now the Mathlib definition.
@@ -52,3 +53,4 @@ add_to_stacks 0GIE "chains of prime ideals" LTSeries.mk
 add_to_stacks 0GIE "the length of a chain of prime ideals" RelSeries.length
 
 end
+end Stacks

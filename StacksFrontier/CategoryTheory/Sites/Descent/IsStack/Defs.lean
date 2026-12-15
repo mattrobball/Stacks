@@ -24,15 +24,18 @@ provides.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- The three conditions of Stacks 026F for a functor `p : 𝒳 ⥤ 𝒮`: `p` is a fibred category, the
 presheaves `Mor(x, y)` of Stacks 02ZB are sheaves, and descent along a covering sieve is
@@ -41,7 +44,7 @@ effective.
 Condition (2) refers to the chosen pullbacks that condition (1) provides, which is why its field
 reintroduces `isFibered` as an instance. -/
 @[stacks_fixed 026F "for a functor, the three conditions being the three fields"]
-structure IsStack (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : Prop where
+structure IsStack (p : 𝒳 ⥤ 𝒮) (J : CategoryTheory.GrothendieckTopology 𝒮) : Prop where
   /-- Stacks 026F (1). -/
   isFibered : p.IsFibered
   /-- Stacks 026F (2). -/
@@ -54,3 +57,4 @@ structure IsStack (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : Prop whe
 end Functor
 
 end CategoryTheory
+end Stacks

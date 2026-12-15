@@ -46,12 +46,12 @@ arrows (`Stacks.DeRham.BlowupTriangle.shortExact_shortComplex_congr`).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
 
 universe u
 
@@ -83,7 +83,7 @@ lemma pushforward_deRhamCochainComplex_X_eq (g : Y' ⟶ Y) (s : Y ⟶ S) (k : �
     (((modulePushforward (relativeBase g s)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (deRhamCochainComplex (g ≫ s))).X k =
       (modulePushforward (toInverseImageBase s)).obj
-        ((Scheme.Modules.pushforward g).obj (Scheme.Hom.relativeDifferentialForms (g ≫ s) k)) :=
+        ((Scheme.Modules.pushforward g).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ s) k)) :=
   (congrArg (modulePushforward (relativeBase g s)).obj
     (deRhamCochainComplex_X_eq (g ≫ s) k)).trans (modulePushforward_relativeBase_obj g s _)
 
@@ -93,9 +93,9 @@ lemma pushforward_pushforward_relativeDifferentialForms_eq {E W W' X : Scheme.{u
     {g₁ : E ⟶ W} {h₁ : W ⟶ X} {g₂ : E ⟶ W'} {h₂ : W' ⟶ X} (hw : g₁ ≫ h₁ = g₂ ≫ h₂)
     {π₁ π₂ : E ⟶ S} (hπ : π₁ = π₂) (k : ℤ) :
     (Scheme.Modules.pushforward h₁).obj ((Scheme.Modules.pushforward g₁).obj
-        (Scheme.Hom.relativeDifferentialForms π₁ k)) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π₁ k)) =
       (Scheme.Modules.pushforward h₂).obj ((Scheme.Modules.pushforward g₂).obj
-        (Scheme.Hom.relativeDifferentialForms π₂ k)) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π₂ k)) := by
   subst hπ
   change (Scheme.Modules.pushforward (g₁ ≫ h₁)).obj _ =
     (Scheme.Modules.pushforward (g₂ ≫ h₂)).obj _
@@ -159,10 +159,10 @@ divisor agree. -/
 lemma blowupExceptionalForms_eq (k : ℤ) :
     (Scheme.Modules.pushforward (blowupMap i)).obj
         ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k)) =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k)) =
       (Scheme.Modules.pushforward i).obj
         ((Scheme.Modules.pushforward (exceptionalProjection i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k)) :=
   pushforward_pushforward_relativeDifferentialForms_eq (exceptionalInclusion_comp_blowupMap i)
     (exceptionalInclusion_comp f i) k
 
@@ -170,11 +170,11 @@ lemma blowupExceptionalForms_eq (k : ℤ) :
 the direct image along `b` of the comparison map on direct images of forms along `j`. -/
 def blowupFormsSquareRight (k : ℤ) :
     (Scheme.Modules.pushforward (blowupMap i)).obj
-        (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) k) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) k) ⟶
       (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pushforward (exceptionalProjection i)).obj
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k)) :=
   (Scheme.Modules.pushforward (blowupMap i)).map
-      (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) k) ≫
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) k) ≫
     eqToHom (blowupExceptionalForms_eq f i k)
 
 /-- The term of `j_*Ω^•_{E/S}` in degree `k ≥ 0` is the restriction to the base of
@@ -184,18 +184,18 @@ lemma inclusionPushforward_X_eq (k : ℕ) :
         (ComplexShape.up ℤ)).obj (deRhamCochainComplex (exceptionalStructure f i))).X k =
       (modulePushforward (toInverseImageBase (blowupMap i ≫ f))).obj
         ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k)) :=
   (congrArg (modulePushforward (coefficientInclusion f i)).obj
     (deRhamCochainComplex_X_eq (exceptionalStructure f i) k)).trans
     ((modulePushforward_comp_obj _ _ _).trans
       ((congrArg (fun g => (modulePushforward g).obj
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k))
         (toInverseImageBase_comp_coefficientInclusion f i)).trans
         ((modulePushforward_comp_obj _ _ _).symm.trans
           (congrArg (fun π => (RingedSpaceModuleAdjunction.modulePushforward
             (toInverseImageBase (blowupMap i ≫ f))).obj
               ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-                (Scheme.Hom.relativeDifferentialForms π k)))
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k)))
             (exceptionalInclusion_comp f i).symm))))
 
 /-- The term of `b_*j_*Ω^•_{E/S}` in degree `k ≥ 0` is the restriction to the base of
@@ -208,7 +208,7 @@ lemma exceptionalPushforward_X_eq (k : ℕ) :
       (modulePushforward (toInverseImageBase f)).obj
         ((Scheme.Modules.pushforward i).obj
           ((Scheme.Modules.pushforward (exceptionalProjection i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k))) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) k))) :=
   (congrArg (modulePushforward (coefficientBlowup f i)).obj
     (inclusionPushforward_X_eq f i k)).trans
     ((modulePushforward_relativeBase_obj (blowupMap i) f _).trans
@@ -218,11 +218,11 @@ lemma exceptionalPushforward_X_eq (k : ℕ) :
 /-- Comparing a value with the comparison map on direct images of forms, on sections, reduces to
 comparing it with the corresponding component of the graded homomorphism of Section 07HX. -/
 private lemma heq_val_app_formsDirectImageComparison {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    (s : Y ⟶ S) (k : ℕ) (U : (Y.Opens)ᵒᵖ) (x' : ((Scheme.Hom.deRhamComplex s).X k).val.obj U)
+    (s : Y ⟶ S) (k : ℕ) (U : (Y.Opens)ᵒᵖ) (x' : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex s).X k).val.obj U)
     {α : Type u} {a : α}
-    (h : HEq a (((Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
+    (h : HEq a (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
       (Category.comp_id _).symm).app k).val.app U x')) :
-    HEq a ((Scheme.Hom.formsDirectImageComparison g s k).val.app U x') :=
+    HEq a ((AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g s k).val.app U x') :=
   h.trans (heq_of_eq
     (congrArg (fun φ => φ.val.app U x') (formsDirectImageComparison_eq g s k)).symm)
 
@@ -233,11 +233,11 @@ lemma arrow_mk_chain_f {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S) (k : ℕ
         (((modulePushforward (relativeBase g s)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (deRhamCochainComplex (g ≫ s))).X k from (chain g s).f k) =
       Arrow.mk ((modulePushforward (toInverseImageBase s)).map
-        (Scheme.Hom.formsDirectImageComparison g s k)) := by
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g s k)) := by
   refine arrow_mk_eq_of_val_app_heq (deRhamCochainComplex_X_eq s k)
     (pushforward_deRhamCochainComplex_X_eq g s k) ((chain g s).f k)
     ((modulePushforward (toInverseImageBase s)).map
-      (Scheme.Hom.formsDirectImageComparison g s k)) (fun U x x' hx => ?_)
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g s k)) (fun U x x' hx => ?_)
   exact heq_val_app_formsDirectImageComparison g s k U x' (chain_f_apply_heq g s k U x x' hx)
 
 /-- The inverse of `exceptionalSquareIso` is the identity on sections, up to the transport. -/
@@ -263,7 +263,7 @@ lemma exceptionalPushforward_X_eq' (k : ℕ) :
       (modulePushforward (toInverseImageBase f)).obj
         ((Scheme.Modules.pushforward (blowupMap i)).obj
           ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-            (Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k))) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) k))) :=
   (congrArg (modulePushforward (coefficientBlowup f i)).obj
     (inclusionPushforward_X_eq f i k)).trans (modulePushforward_relativeBase_obj (blowupMap i) f _)
 
@@ -281,13 +281,13 @@ lemma arrow_mk_pushforward_inclusionChain_f' (k : ℕ) :
           (ComplexShape.up ℤ)).map (inclusionChain f i)).f k) =
       Arrow.mk ((modulePushforward (toInverseImageBase f)).map
         ((Scheme.Modules.pushforward (blowupMap i)).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f)
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f)
             k))) := by
   refine arrow_mk_eq_of_val_app_heq (pushforward_deRhamCochainComplex_X_eq (blowupMap i) f k)
     (exceptionalPushforward_X_eq' f i k) _
     ((modulePushforward (toInverseImageBase f)).map
       ((Scheme.Modules.pushforward (blowupMap i)).map
-        (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) k)))
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) k)))
     (fun U x x' hx => ?_)
   exact heq_val_app_formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) k _ x'
     (inclusionChain_f_apply_heq f i k _ x x' hx)
@@ -324,12 +324,12 @@ lemma arrow_mk_centreToExceptionalChain_f (k : ℕ) :
         (centreToExceptionalChain f i).f k) =
       Arrow.mk ((modulePushforward (toInverseImageBase f)).map
         ((Scheme.Modules.pushforward i).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k))) := by
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k))) := by
   refine arrow_mk_eq_of_val_app_heq (pushforward_deRhamCochainComplex_X_eq i f k)
     (exceptionalPushforward_X_eq f i k) _
     ((modulePushforward (toInverseImageBase f)).map
       ((Scheme.Modules.pushforward i).map
-        (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k)))
+        (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k)))
     (fun U x x' hx => ?_)
   unfold centreToExceptionalChain
   refine HEq.trans (heq_of_eq (comp_f_val_app _ _ _ _ _)) ?_
@@ -361,7 +361,7 @@ theorem shortExact_blowupShortComplex [Smooth f] [Smooth (i ≫ f)] :
     (blowupShortComplex f i).ShortExact := by
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n => ?_
   refine ShortComplex.shortExact_of_iso
-    (CommSq.mapShortComplexIso (HomologicalComplex.eval _ (ComplexShape.up ℤ) n)
+    (CategoryTheory.CommSq.mapShortComplexIso (HomologicalComplex.eval _ (ComplexShape.up ℤ) n)
       (CommSq.mk (C := CochainComplex (ModuleSheaves (inverseImageBase f)) ℤ)
         (chain_comp_inclusionChain f i))).symm ?_
   obtain ⟨k, rfl⟩ | ⟨k, rfl⟩ : (∃ k : ℕ, n = k) ∨ ∃ k : ℕ, n = Int.negSucc k := by
@@ -379,16 +379,16 @@ theorem shortExact_blowupShortComplex [Smooth f] [Smooth (i ≫ f)] :
     have hr := arrow_mk_pushforward_inclusionChain_f f i k
     have hb := arrow_mk_centreToExceptionalChain_f f i k
     have hw := HomologicalComplex.congr_hom (chain_comp_inclusionChain f i) k
-    have w₀ : Scheme.Hom.formsDirectImageComparison (blowupMap i) f k ≫
-        blowupFormsSquareRight f i k = Scheme.Hom.formsDirectImageComparison i f k ≫
+    have w₀ : AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (blowupMap i) f k ≫
+        blowupFormsSquareRight f i k = AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison i f k ≫
           (Scheme.Modules.pushforward i).map
-            (Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k) := by
+            (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalProjection i) (i ≫ f) k) := by
       refine modulePushforward_toInverseImageBase_map_injective f ?_
       refine (Functor.map_comp _ _ _).trans (Eq.trans ?_ (Functor.map_comp _ _ _).symm)
       exact comm_congr ht hl hr hb hw
     exact shortExact_shortComplex_congr ht hl hr hb hw
       ((CommSq.mk w₀).map (modulePushforward (toInverseImageBase f))).w
-      (CommSq.shortExact_shortComplex_map
+      (CategoryTheory.CommSq.shortExact_shortComplex_map
         (modulePushforward (toInverseImageBase f)) (CommSq.mk w₀)
         (Stacks.DeRham.shortExact_blowupFormsSquare f i k w₀))
   · have hz {Y : Scheme.{u}} (s : Y ⟶ S) :
@@ -398,7 +398,7 @@ theorem shortExact_blowupShortComplex [Smooth f] [Smooth (i ≫ f)] :
     have hD := (modulePushforward (coefficientCentre f i)).map_isZero (hz (i ≫ f))
     have hE := (modulePushforward (coefficientBlowup f i)).map_isZero
       ((modulePushforward (coefficientInclusion f i)).map_isZero (hz (exceptionalStructure f i)))
-    exact @CommSq.shortExact_shortComplex_of_horiz_isIso _ _ _ _ _ _ _ _ _ _ _ _
+    exact @CategoryTheory.CommSq.shortExact_shortComplex_of_horiz_isIso _ _ _ _ _ _ _ _ _ _ _ _
       (isIso_of_source_target_iso_zero _ (hz f).isoZero hB.isoZero)
       (isIso_of_source_target_iso_zero _ hD.isoZero hE.isoZero)
 

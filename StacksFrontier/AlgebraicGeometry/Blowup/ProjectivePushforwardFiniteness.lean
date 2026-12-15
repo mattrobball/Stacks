@@ -66,13 +66,13 @@ theorem moduleFinite_truncation_pushforward_of_span {A : Type u} [CommRing A]
           ((Scheme.Modules.pushforward (blowUpSpecToProjSpace I x hx hspan)).obj
             (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))) k) := by
   have : IsLocallyNoetherian (blowUpSpec I) :=
-    isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (blowUpSpec I)
   exact Stacks.ProjectiveSpace.Cohomology.moduleFinite_truncation_twistedGlobalSectionsModule A n
     ((Scheme.Modules.pushforward (blowUpSpecToProjSpace I x hx hspan)).obj
       (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
-    (isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+    (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
       (SheafOfModules.unit (blowUpSpec I).ringCatSheaf)) k
 
 end Stacks.Blowup

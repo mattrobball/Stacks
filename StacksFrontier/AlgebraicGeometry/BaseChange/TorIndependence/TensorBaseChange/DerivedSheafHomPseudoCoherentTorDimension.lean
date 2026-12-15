@@ -74,17 +74,19 @@ base change along `𝒪_{S, s} ⟶ 𝒪_{S', s'}` of an object bounded below by 
 * [Stacks Project, Tag 0DJJ](https://stacks.math.columbia.edu/tag/0DJJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -92,7 +94,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Stacks 0DJA (3), corrected: `g` of finite Tor dimension.** For a cartesian square of
 schemes with `g` of finite Tor dimension (every `𝒪_{S', s'}` of Tor amplitude in a fixed
@@ -140,19 +142,19 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_hasTorAmpl
   have hT₂' : o₂ = (derivedPullback U.ι.toLRSHom.toShHom).obj E := hT₂
   subst hT₂'
   let y : (g' ⁻¹ᵁ U).toScheme := ⟨x', hU⟩
-  have hpbU := (isPullback_morphismRestrict g' U).paste_vert hpb
+  have hpbU := (AlgebraicGeometry.isPullback_morphismRestrict g' U).paste_vert hpb
   let φU := Stacks.Cohomology.BaseChangeCover.pullDatum (g' ∣_ U).toLRSHom.toShHom
     (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom
-    (comp_toShHom_of_comm (morphismRestrict_ι g' U)) K K' φ
+    (comp_toShHom_of_comm (AlgebraicGeometry.morphismRestrict_ι g' U)) K K' φ
   have hU' : ∀ (z : (g' ⁻¹ᵁ U).toScheme) (j : ℤ), IsIso (baseChangeCohomologyMap (U.ι ≫ f) g
       ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w ((derivedPullback U.ι.toLRSHom.toShHom).obj K)
       ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K') φU z j) := fun z j =>
     isIso_baseChangeCohomologyMap_pullDatum hpb hpbU U.ι (g' ⁻¹ᵁ U).ι (𝟙 S) (𝟙 S')
-      (morphismRestrict_ι g' U) (Category.comp_id _) (Category.comp_id _)
+      (AlgebraicGeometry.morphismRestrict_ι g' U) (Category.comp_id _) (Category.comp_id _)
       (by rw [Category.comp_id, Category.id_comp]) K K' φ z j (h _ j)
   have hKU : ((derivedPullback U.ι.toLRSHom.toShHom).obj K).IsGE a :=
     Stacks.Cohomology.DerivedInternalHomPullback.isGE_derivedPullback_obj_of_isFlat _
-      (fun z => Flat.stalkMap U.ι z) K a hKa
+      (fun z => AlgebraicGeometry.Flat.stalkMap U.ι z) K a hKa
   have hK'U : ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K').IsGE (a + a₀) :=
     isGE_of_isIso_baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w
       a₀ b₀ hg _ _ φU hU' a hKU
@@ -171,3 +173,5 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_hasTorAmpl
       n).2 hEy)
 
 end AlgebraicGeometry
+end
+end Stacks

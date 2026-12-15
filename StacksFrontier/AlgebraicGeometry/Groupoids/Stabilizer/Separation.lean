@@ -30,9 +30,10 @@ is a closed immersion; and likewise with "separated" and "closed immersion" repl
 * [Stacks Project, Tag 02YI](https://stacks.math.columbia.edu/tag/02YI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -219,3 +220,4 @@ theorem stabilizer_isSeparated_iff_identity_isClosedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

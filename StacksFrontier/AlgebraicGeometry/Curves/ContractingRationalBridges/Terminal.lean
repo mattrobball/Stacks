@@ -64,26 +64,26 @@ contradicts `deg(ω_X|_C) ≥ dim H¹(C, 𝒪_C) ≥ 0` (Tag 0E3J; `deg(ω_X) = 
 theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
     (hdimX : topologicalKrullDim X = 1) (hnodalX : HasAtWorstNodalSingularities k X)
     (hdimY : topologicalKrullDim Y = 1) (hnodalY : HasAtWorstNodalSingularities k Y)
-    (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hg : 2 ≤ genus (X ↘ Spec (.of k)))
+    (htail : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail k X C)
+    (hg : 2 ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)))
     (f : X ⟶ Y) (hf : f ≫ (Y ↘ Spec (.of k)) = X ↘ Spec (.of k))
     (hsurj : Function.Surjective f.base)
     (e : (Scheme.Modules.pullback f).obj
         (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) ≅
       Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))
-    (D : Y.IdealSheafData) : ¬ IsRationalTail k Y D := by
+    (D : Y.IdealSheafData) : ¬ AlgebraicGeometry.IsRationalTail k Y D := by
   intro hD
-  have : IsIntegral D.subscheme := hD.isIntegral
+  have : AlgebraicGeometry.IsIntegral D.subscheme := hD.isIntegral
   have hDdim := topologicalKrullDim_subscheme_eq_one_of_isRationalTail k Y hdimY D hD
-  have hneg := invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
+  have hneg := AlgebraicGeometry.invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
     hdimY hnodalY D hD
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have : ConnectedSpace Y := connectedSpace_of_isIso_globalSections k (Y ↘ Spec (.of k))
-  have hωX := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdimX
+  have : ConnectedSpace X := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have : ConnectedSpace Y := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k (Y ↘ Spec (.of k))
+  have hωX := AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdimX
     hnodalX
-  have hωY := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdimY
+  have hωY := AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdimY
     hnodalY
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodalX
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodalX
   have : IsProper f := by
     have : IsProper (f ≫ (Y ↘ Spec (.of k))) := by rw [hf]; infer_instance
     exact IsProper.of_comp f (Y ↘ Spec (.of k))
@@ -110,10 +110,10 @@ theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
   let Z : TopologicalSpace.Closeds X := ⟨closure ({ζ} : Set X), isClosed_closure⟩
   let C := Scheme.IdealSheafData.vanishingIdeal Z
   have hCrange : Set.range C.subschemeι = closure ({ζ} : Set X) :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal Z
-  have : IrreducibleSpace C.subscheme := Scheme.IdealSheafData.irreducibleSpace_subscheme X C
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal Z
+  have : IrreducibleSpace C.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X C
     (by rw [hCrange]; exact isIrreducible_singleton.closure)
-  have : IsIntegral C.subscheme := isIntegral_of_irreducibleSpace_of_isReduced C.subscheme
+  have : AlgebraicGeometry.IsIntegral C.subscheme := isIntegral_of_irreducibleSpace_of_isReduced C.subscheme
   have hfC : f.base '' closure ({ζ} : Set X) = D.support := by
     refine subset_antisymm ?_ ?_
     · refine (image_closure_subset_closure_image f.continuous).trans ?_
@@ -151,7 +151,7 @@ theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
     · exact h
   -- the morphism `h : C ⟶ D` induced by `f`
   have hker : D.subschemeι.ker ≤ (C.subschemeι ≫ f).ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
       ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
     change closure (Set.range (C.subschemeι ≫ f).base) ⊆ (D.support : Set Y)
     rw [hrange]
@@ -163,15 +163,15 @@ theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
     apply hηnc
     refine hcollapse ⟨D.subschemeι y, fun a => ?_⟩
     rw [← hh, Scheme.Hom.comp_base, TopCat.comp_app, hy a]
-  have : IsCurve k (C.subschemeι ≫ (X ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hCdim }
-  have : IsCurve k (D.subschemeι ≫ (Y ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hDdim }
+  have : AlgebraicGeometry.IsCurve k (C.subschemeι ≫ (X ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hCdim }
+  have : AlgebraicGeometry.IsCurve k (D.subschemeι ≫ (Y ↘ Spec (.of k))) := { topologicalKrullDim_eq_one := hDdim }
   have hcomp : h ≫ D.subschemeι ≫ (Y ↘ Spec (.of k)) = C.subschemeι ≫ (X ↘ Spec (.of k)) := by
     rw [← Category.assoc, hh, Category.assoc, hf]
   let hL := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback D.subschemeι
     (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) hωY
   let hLC := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι
     (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) hωX
-  have key := (invertibleCurveDegree_neg_iff_of_not_constant k _ _ h hcomp hnc
+  have key := (AlgebraicGeometry.invertibleCurveDegree_neg_iff_of_not_constant k _ _ h hcomp hnc
     ((Scheme.Modules.pullback D.subschemeι).obj
       (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))))).2 hneg
   let φ : (Scheme.Modules.pullback h).obj ((Scheme.Modules.pullback D.subschemeι).obj
@@ -182,18 +182,18 @@ theorem forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
       (Scheme.Modules.pullbackCongr hh).app _ ≪≫
       ((Scheme.Modules.pullbackComp C.subschemeι f).app _).symm ≪≫
       (Scheme.Modules.pullback C.subschemeι).mapIso e
-  rw [invertibleCurveDegree_eq_of_iso k _ _ φ] at key
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k _ _ φ] at key
   -- but `deg(ω_X|_C) ≥ 0`
   by_cases hCbot : C = ⊥
   · have hZ : (Z : Set X) = Set.univ := by
       have h1 : (C.support : Set X) = Z := Scheme.IdealSheafData.coe_support_vanishingIdeal Z
       rw [← h1, hCbot, Scheme.IdealSheafData.support_bot]
       rfl
-    have hpos := invertibleCurveDegree_pullback_dualizingSheafOverField_pos_of_eq_univ k
+    have hpos := AlgebraicGeometry.invertibleCurveDegree_pullback_dualizingSheafOverField_pos_of_eq_univ k
       (X ↘ Spec (.of k)) hdimX.le hg Z hZ hCdim.le
     exact absurd key (not_lt.2 hpos.le)
   · have hJ :=
-      finrank_cohomologyOverField_one_le_invertibleCurveDegree_of_forall_not_isRationalTail
+      AlgebraicGeometry.finrank_cohomologyOverField_one_le_invertibleCurveDegree_of_forall_not_isRationalTail
         hdimX hnodalX htail C hCdim hCbot
     exact absurd key (not_lt.2 ((Nat.cast_nonneg _).trans hJ))
 
@@ -204,9 +204,9 @@ namespace AlgebraicGeometry.IsIteratedContractionOfRationalBridges
 variable {k : Type u} [Field k]
 
 /-- Tag 0E3N along a chain, with the standing hypotheses as explicit arguments. -/
-private theorem nonempty_pullback_dualizingSheafOverField_iso_aux {X Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.nonempty_pullback_dualizingSheafOverField_iso_aux {X Y : Scheme.{u}}
     {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
-    (hseq : IsIteratedContractionOfRationalBridges k fX fY c)
+    (hseq : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c)
     (hproper : IsProper fX) (hdim : topologicalKrullDim X = 1)
     (hglobal : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop))
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨fX⟩
@@ -239,7 +239,7 @@ private theorem nonempty_pullback_dualizingSheafOverField_iso_aux {X Y : Scheme.
       (Scheme.Modules.pullback c).mapIso ed ≪≫ ec⟩
 
 variable {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
-  (hseq : IsIteratedContractionOfRationalBridges k fX fY c) [IsProper fX]
+  (hseq : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c) [IsProper fX]
   (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop)]
   (hnodal : letI : X.Over (Spec (.of k)) := ⟨fX⟩
     Stacks.Curves.HasAtWorstNodalSingularities k X)
@@ -250,11 +250,11 @@ include hseq hdim hnodal
 `c : X ⟶ Y` of the chain satisfies `c^* ω_Y ≅ ω_X`. Each contraction does
 (`Stacks.Curves.nonempty_pullback_dualizingSheafOverField_iso_contraction_bridge`), and the
 hypotheses of Tag 0E3M pass along the chain (`standing_target`). -/
-theorem nonempty_pullback_dualizingSheafOverField_iso :
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.nonempty_pullback_dualizingSheafOverField_iso :
     haveI := (hseq.standing_target inferInstance hdim inferInstance hnodal).1
     Nonempty ((Scheme.Modules.pullback c).obj (Stacks.Duality.dualizingSheafOverField fY) ≅
       Stacks.Duality.dualizingSheafOverField fX) :=
-  nonempty_pullback_dualizingSheafOverField_iso_aux hseq inferInstance hdim inferInstance hnodal
+  Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.nonempty_pullback_dualizingSheafOverField_iso_aux hseq inferInstance hdim inferInstance hnodal
 
 /-- **Stacks Project, Tag 0E3Q: `ω_{X'}` is ample.** Let `X` be a proper scheme over a field `k`
 of dimension one with `H⁰(X, 𝒪_X) = k`, genus `g ≥ 2`, at-worst-nodal singularities and no
@@ -267,13 +267,13 @@ The target has no rational tails
 (`Stacks.Curves.forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso`, from
 `c^* ω_{X'} ≅ ω_X`), so Tag 0E3P applies to it. -/
 @[stacks 0E3Q "ω_{X'} is ample"]
-theorem isStableContraction
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.isStableContraction
     (htail : letI : X.Over (Spec (.of k)) := ⟨fX⟩
-      ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hg : 2 ≤ genus fX)
+      ∀ C : X.IdealSheafData, ¬ Stacks.AlgebraicGeometry.IsRationalTail k X C)
+    (hg : 2 ≤ Stacks.AlgebraicGeometry.genus fX)
     (hterminal : ∀ C : Y.IdealSheafData,
       letI : Y.Over (Spec (.of k)) := ⟨fY⟩
-      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C) :
+      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y C) :
     Stacks.Curves.StableModel.IsStableContraction fX fY c := by
   obtain ⟨hYp, hYdim, hYglob, hYnodal, hYgenus, hO, hR⟩ :=
     hseq.standing_target inferInstance hdim inferInstance hnodal
@@ -290,12 +290,12 @@ theorem isStableContraction
     have : IsProper (c ≫ fY) := by rw [hcomp]; infer_instance
     exact IsProper.of_comp c fY
   have hsurj : Function.Surjective c.base :=
-    (c.surjective_of_isIso_app fun U =>
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c) fun U =>
       Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c hO U).surj
   have hYtail := Stacks.Curves.forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
     hdim hnodal hYdim hYnodal htail hg c hcomp hsurj e
   refine ⟨hcomp, hYp, hYdim, hYnodal, hO, hR 1 one_pos, ?_⟩
-  exact isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hYdim hYnodal hYtail
+  exact Stacks.AlgebraicGeometry.isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hYdim hYnodal hYtail
     (fun C => hterminal C hYp) (hYgenus ▸ hg)
 
 /-- **Stacks Project, Tag 0E3Q: the morphism `X ⟶ X'` is independent of choices.** Under the
@@ -306,18 +306,18 @@ hypotheses of `AlgebraicGeometry.IsIteratedContractionOfRationalBridges.isStable
 `ω_X` (Tag 0E3N along each chain), so
 `Stacks.Curves.StableModel.existsUnique_iso_of_pullback_dualizingSheafOverField_iso` applies. -/
 @[stacks 0E3Q "the morphism X ⟶ X' is independent of choices"]
-theorem existsUnique_iso
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.existsUnique_iso
     (htail : letI : X.Over (Spec (.of k)) := ⟨fX⟩
-      ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hg : 2 ≤ genus fX)
+      ∀ C : X.IdealSheafData, ¬ Stacks.AlgebraicGeometry.IsRationalTail k X C)
+    (hg : 2 ≤ Stacks.AlgebraicGeometry.genus fX)
     (hterminal : ∀ C : Y.IdealSheafData,
       letI : Y.Over (Spec (.of k)) := ⟨fY⟩
-      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C)
+      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y C)
     {Y₂ : Scheme.{u}} {fY₂ : Y₂ ⟶ Spec (.of k)} {c₂ : X ⟶ Y₂}
-    (hseq₂ : IsIteratedContractionOfRationalBridges k fX fY₂ c₂)
+    (hseq₂ : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY₂ c₂)
     (hterminal₂ : ∀ C : Y₂.IdealSheafData,
       letI : Y₂.Over (Spec (.of k)) := ⟨fY₂⟩
-      ∀ _ : IsProper (Y₂ ↘ Spec (.of k)), ¬ IsRationalBridge k Y₂ C) :
+      ∀ _ : IsProper (Y₂ ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y₂ C) :
     ∃! e : Y ≅ Y₂, c ≫ e.hom = c₂ := by
   have h₁ := hseq.isStableContraction hdim hnodal htail hg hterminal
   have h₂ := hseq₂.isStableContraction hdim hnodal htail hg hterminal₂

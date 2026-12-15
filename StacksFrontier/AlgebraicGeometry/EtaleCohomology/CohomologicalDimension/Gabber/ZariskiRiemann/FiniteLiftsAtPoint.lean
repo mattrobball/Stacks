@@ -34,8 +34,9 @@ Gabber's germ-killing argument.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -118,3 +119,4 @@ theorem finiteLiftsAtPoint : FiniteLiftsAtPoint.{u} := by
   exact ⟨{ ι.hom with commutes' := fun a ↦ congrArg (fun k ↦ k.hom a) hc }, rfl⟩
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
+end Stacks

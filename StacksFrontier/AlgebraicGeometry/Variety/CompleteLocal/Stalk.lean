@@ -42,27 +42,29 @@ result says that the map on residue fields induced by the completion map is bije
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
 /-- The completion of the local ring of `X` at `x`. -/
-abbrev completedLocalRing (X : Scheme.{u}) (x : X) : Type u :=
+abbrev completedLocalRing (X : AlgebraicGeometry.Scheme.{u}) (x : X) : Type u :=
   AdicCompletion (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
     (X.presheaf.stalk x)
 
 /-- The canonical algebra structure on the completed local ring of a scheme over a field. -/
 @[instance_reducible]
-def completedLocalRingAlgebra {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : Algebra k (completedLocalRing X x) :=
+def completedLocalRingAlgebra {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Algebra k (completedLocalRing X x) :=
   ((algebraMap (X.presheaf.stalk x) (completedLocalRing X x)).comp
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.app ⊤ ≫ X.presheaf.Γgerm x).hom)).toAlgebra
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.app ⊤ ≫ X.presheaf.Γgerm x).hom)).toAlgebra
 
 /-- The four properties of the completed local ring of a locally Noetherian scheme, proved
 together and exposed separately below. -/
-private theorem completedLocalRing_properties (X : Scheme.{u}) [IsLocallyNoetherian X]
+private theorem completedLocalRing_properties (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) :
     IsNoetherianRing (completedLocalRing X x) ∧
       IsLocalRing (completedLocalRing X x) ∧
@@ -75,18 +77,18 @@ private theorem completedLocalRing_properties (X : Scheme.{u}) [IsLocallyNoether
     AdicCompletion.residueField_map_bijective (X.presheaf.stalk x)⟩
 
 /-- The completed local ring of a locally Noetherian scheme is Noetherian. -/
-theorem completedLocalRing_isNoetherian (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem completedLocalRing_isNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) : IsNoetherianRing (completedLocalRing X x) :=
   (completedLocalRing_properties X x).1
 
 /-- The completed local ring of a locally Noetherian scheme is local. -/
-theorem completedLocalRing_isLocal (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem completedLocalRing_isLocal (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) : IsLocalRing (completedLocalRing X x) :=
   (completedLocalRing_properties X x).2.1
 
 /-- The completed local ring of a locally Noetherian scheme is complete for its
 maximal-ideal-adic topology. -/
-theorem completedLocalRing_isAdicComplete (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem completedLocalRing_isAdicComplete (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) :
     IsAdicComplete (IsLocalRing.maximalIdeal (completedLocalRing X x))
       (completedLocalRing X x) :=
@@ -94,10 +96,11 @@ theorem completedLocalRing_isAdicComplete (X : Scheme.{u}) [IsLocallyNoetherian 
 
 /-- The completion map of a local ring induces an isomorphism on residue fields. -/
 theorem completedLocalRing_residueFieldMap_bijective
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     Function.Bijective
       (IsLocalRing.ResidueField.map
         (algebraMap (X.presheaf.stalk x) (completedLocalRing X x))) :=
   (completedLocalRing_properties X x).2.2.2
 
 end AlgebraicGeometry.Scheme
+end Stacks

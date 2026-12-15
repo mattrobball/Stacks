@@ -61,6 +61,7 @@ against the fibre product and never rewritten inside the semireducible fibre not
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -68,8 +69,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {W X Y Z : Scheme.{u}} (f : X ⟶ Y) (t : X ⟶ W) (gL : Z ⟶ W) (y : Y)
+variable {W X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (t : X ⟶ W) (gL : Z ⟶ W) (y : Y)
 
 /-- The comparison morphism from the base change of `gL` along the fibre of `f` over `y` to the
 base change of `gL` along `t`: it is the identity on the `Z`-coordinate and the embedding of the
@@ -149,3 +151,4 @@ public lemma fiberBaseChangeIso_hom_fiberι :
 end AlgebraicGeometry
 
 end
+end Stacks

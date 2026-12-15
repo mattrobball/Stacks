@@ -18,6 +18,7 @@ The formalization of Stacks 03CH is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v u v' u' w'
@@ -80,3 +81,4 @@ noncomputable def sheafEquivOfIsDenseSubsite
     [∀ X : Dᵒᵖ, Limits.HasLimitsOfShape (StructuredArrow X u.op) A] :
     Sheaf J A ≌ Sheaf K A :=
   Functor.IsDenseSubsite.sheafEquiv J K u A
+end Stacks

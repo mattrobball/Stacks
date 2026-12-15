@@ -85,7 +85,7 @@ def boundaryD (S : ShortComplex (CochainComplex.Plus (SheafOfModules.{u} (ringSh
     (hS : (toSC S).ShortExact) :
     (Stacks.Cech.Linear.derivedSectionsFunctor X (ringSheaf O) ⊤).obj S.X₃ ⟶
       ((Stacks.Cech.Linear.derivedSectionsFunctor X (ringSheaf O) ⊤).obj S.X₁)⟦(1 : ℤ)⟧ :=
-  Functor.mapδ ((SheafOfModules.evaluation.{u} (ringSheaf O) (op ⊤)).rightDerivedFunctorPlus ⋙
+  CategoryTheory.Functor.mapδ ((SheafOfModules.evaluation.{u} (ringSheaf O) (op ⊤)).rightDerivedFunctorPlus ⋙
     DerivedCategory.Plus.ι) (plusδ S hS)
 
 /-- **The boundary map `∂ : Hⁿ(X, K₃) ⟶ Hⁿ⁺¹(X, K₁)`** of a short exact sequence
@@ -109,7 +109,7 @@ theorem plusδ_naturality {A : Type*} [Category* A] [Abelian A] [HasDerivedCateg
     (hS' : (toSC S').ShortExact) (φ : S ⟶ S') :
     plusδ S hS ≫ (DerivedCategory.Plus.Q.map φ.τ₁)⟦(1 : ℤ)⟧' =
       DerivedCategory.Plus.Q.map φ.τ₃ ≫ plusδ S' hS' := by
-  refine Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
+  refine CategoryTheory.Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
   rw [mapδ_ι_plusδ, mapδ_ι_plusδ]
   exact DerivedCategory.triangleOfSESδ_naturality hS hS'
     ((CochainComplex.Plus.ι A).mapShortComplex.map φ)
@@ -122,7 +122,7 @@ theorem boundaryD_naturality
         ((Stacks.Cech.Linear.derivedSectionsFunctor X (ringSheaf O) ⊤).map φ.τ₁)⟦(1 : ℤ)⟧' =
       (Stacks.Cech.Linear.derivedSectionsFunctor X (ringSheaf O) ⊤).map φ.τ₃ ≫
         boundaryD O S' hS' :=
-  Functor.mapδ_naturality _ _ _ _ _ (plusδ_naturality hS hS' φ)
+  CategoryTheory.Functor.mapδ_naturality _ _ _ _ _ (plusδ_naturality hS hS' φ)
 
 /-- **The boundary maps are natural in the short exact sequence.** -/
 theorem boundary_naturality
@@ -388,7 +388,7 @@ theorem exists_shortExact_injective_hom
   obtain ⟨b, hb⟩ := (CochainComplex.plus_iff _ S.X₁.obj).mp S.X₁.property
   have : (toSC S).X₁.IsStrictlyGE b := hb
   obtain ⟨R₁, -, -⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE b (toSC S).X₁
-  obtain ⟨R₂, R₃, f, g, w, hR, -, h₁, h₂⟩ := hS.exists_shortExact_injectiveResolution a R₁
+  obtain ⟨R₂, R₃, f, g, w, hR, -, h₁, h₂⟩ := (CategoryTheory.ShortComplex.ShortExact.exists_shortExact_injectiveResolution (hS := hS) a R₁)
   exact ⟨ShortComplex.mk (X₁ := ⟨R₁.cocomplex, R₁.boundedBelow⟩)
       (X₂ := ⟨R₂.cocomplex, R₂.boundedBelow⟩) (X₃ := ⟨R₃.cocomplex, R₃.boundedBelow⟩)
       (ObjectProperty.homMk f) (ObjectProperty.homMk g) (ObjectProperty.hom_ext _ w),

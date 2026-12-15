@@ -63,14 +63,16 @@ slice `(C/V)/V_i`, which is the spaces-étale site of the affine algebraic space
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.CohomologicalDescent
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Condition (2) of Stacks 0DC1 for the family of Stacks 0DC5**: a module on the slice of the
 spaces-étale site at `U` is quasi-coherent if and only if its restrictions to the members of a
@@ -115,7 +117,7 @@ every `V_i` affine, that is, for such a covering, every `p > 0` and every `F` in
 `H^p(V_i, F) = 0`. -/
 @[stacks 0DC5]
 theorem spacesEtaleQuasicoherent_localSerre :
-    (∀ U, (spacesEtaleQuasicoherentSlices B S hS X U).IsWeakSerreClass) ∧
+    (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (spacesEtaleQuasicoherentSlices B S hS X U))) ∧
       IsStableUnderRestriction (spacesEtaleRingedSite B S hS X)
         (spacesEtaleQuasicoherentSlices B S hS X) ∧
       IsLocalOnCoverings (spacesEtaleRingedSite B S hS X)
@@ -132,3 +134,4 @@ theorem spacesEtaleQuasicoherent_localSerre :
     spacesEtaleQuasicoherentBound B S hS X, rfl, fun _ _ ↦ rfl, fun _ _ _ ↦ Iff.rfl⟩
 
 end AlgebraicGeometry.Space
+end Stacks

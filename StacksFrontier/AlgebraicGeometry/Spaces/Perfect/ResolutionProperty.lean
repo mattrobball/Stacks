@@ -41,18 +41,20 @@ propositionally as well, while the class projection supplies the quotient direct
 * [Stacks Project, Tag 0GUS](https://stacks.math.columbia.edu/tag/0GUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0GUS.** An algebraic space has the *resolution property* when every
 quasi-coherent module of finite type on it is a quotient of a finite locally free module. -/
 @[stacks 0GUS]
-class HasResolutionProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+class HasResolutionProperty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) : Prop where
   /-- Every quasi-coherent module of finite type is the target of an epimorphism from a
   finite locally free module. -/
@@ -64,7 +66,7 @@ class HasResolutionProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
 /-- An algebraic space has the resolution property exactly when every quasi-coherent module of
 finite type on it is an epimorphic image of a finite locally free module. -/
 @[simp]
-theorem hasResolutionProperty_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem hasResolutionProperty_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasResolutionProperty.{u, m} B S hS F hF ↔
       ∀ (M : QuasicoherentSheaves.{u, m} B S hS F hF) [SheafOfModules.IsFiniteTypeOnSite M.obj],
@@ -75,3 +77,4 @@ theorem hasResolutionProperty_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

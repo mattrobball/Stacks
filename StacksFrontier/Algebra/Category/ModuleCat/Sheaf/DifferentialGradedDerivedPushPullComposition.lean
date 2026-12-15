@@ -109,20 +109,22 @@ for `J''` and `J` is an instance argument alongside continuity of `u` and of `v`
 * [Stacks Project, Tag 05S9](https://stacks.math.columbia.edu/tag/05S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' a'' m v u v' u' v'' u''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 /-! ### The composition -/
 
 section Composition
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -192,7 +194,7 @@ end Composition
 
 section PushforwardComposition
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -405,3 +407,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

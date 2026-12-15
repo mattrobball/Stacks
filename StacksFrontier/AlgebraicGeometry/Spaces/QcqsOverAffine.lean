@@ -41,15 +41,17 @@ morphism between affine algebraic spaces is affine.
   quasi-compactness of `V ×_Y X` is `AlgebraicGeometry.Space.isQuasiCompactSpace_chartBaseChange`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The source of a quasi-compact morphism of algebraic spaces with affine target is
 quasi-compact. -/
@@ -58,7 +60,7 @@ theorem isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace {X Y : Algebr
     IsQuasiCompactSpace B S hS X.obj :=
   isQuasiCompactSpace_of_isQuasiCompact B S hS Y.property hY.isQuasiCompactSpace f.hom hf
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The source of a quasi-separated morphism of algebraic spaces with affine target is
 quasi-separated. -/
@@ -89,3 +91,4 @@ theorem isAbsolutelyQuasiSeparated_chartBaseChangeSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

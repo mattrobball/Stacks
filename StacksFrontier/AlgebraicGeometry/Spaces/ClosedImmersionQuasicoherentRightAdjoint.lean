@@ -92,15 +92,17 @@ the largest annihilated quasi-coherent submodule of `𝓖`.
 * [Stacks Project, Lemma 17.6.3 (Tag 01AZ)](https://stacks.math.columbia.edu/tag/01AZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sections of the structure sheaf of an algebraic space commute.  The sheaf of rings
 `AlgebraicGeometry.Space.structureRingSheaf` in which the `𝒪`-modules are indexed is the
@@ -127,11 +129,11 @@ which exists by Stacks 04CK (`existsUnique_largestQuasicoherentSubobject`).  The
 `Stacks.SheafOfModules.annihilatorLift` followed by the bijection of Stacks 04CK, and `𝓟` is
 annihilated because it injects into the annihilator subsheaf. -/
 theorem exists_largest_annihilated_quasicoherentSubobject (f : X ⟶ Y)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite] :
-    ∃ (P : Modules.{u, u} B S hS Y.obj Y.property) (_ : P.IsQuasicoherentOnSite) (j : P ⟶
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)] :
+    ∃ (P : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite P)) (j : P ⟶
         G) (_ : Mono j),
       AnnihilatedByKerIdeal B S hS f P ∧
-        ∀ (H : Modules.{u, u} B S hS Y.obj Y.property), H.IsQuasicoherentOnSite →
+        ∀ (H : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsQuasicoherentOnSite H) →
           AnnihilatedByKerIdeal B S hS f H → ∀ φ : H ⟶ G, ∃ ψ : H ⟶ P, ψ ≫ j = φ := by
   classical
   set I := SheafOfModules.kerIdeal (structureSharp B S hS f) with hI
@@ -169,12 +171,12 @@ structure QuasicoherentDirectImageEquivalence (f : X ⟶ Y) : Prop where
   /-- The direct image of a quasi-coherent `𝒪_X`-module is quasi-coherent.  This is Stacks 03M9
   for the closed immersion `f`. -/
   pushforward_isQuasicoherentOnSite : ∀ F : Modules.{u, u} B S hS X.obj X.property,
-    F.IsQuasicoherentOnSite → ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))
   /-- A quasi-coherent `𝒪_Y`-module annihilated by `𝓘` is the direct image of a quasi-coherent
   `𝒪_X`-module.  This is the essential-image assertion of Stacks 04CJ, part (3). -/
-  exists_pushforward_iso : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, G.IsQuasicoherentOnSite →
+  exists_pushforward_iso : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite G) →
     AnnihilatedByKerIdeal B S hS f G → ∃ F : Modules.{u, u} B S hS X.obj X.property,
-      F.IsQuasicoherentOnSite ∧ Nonempty ((modulePushforward B S hS f).obj F ≅ G)
+      (SheafOfModules.IsQuasicoherentOnSite F) ∧ Nonempty ((modulePushforward B S hS f).obj F ≅ G)
 
 /-! ### Direct image on quasi-coherent modules, and its right adjoint -/
 
@@ -290,3 +292,4 @@ def quasicoherentPushforwardAdjunction (f : X ⟶ Y) (hf : IsClosedImmersion B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

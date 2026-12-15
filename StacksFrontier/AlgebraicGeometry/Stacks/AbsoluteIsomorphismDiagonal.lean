@@ -41,15 +41,17 @@ proved here.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -58,7 +60,7 @@ objects are the triples `(z₁, z₂, φ)` with `φ : x₁(z₁) ≅ x₂(z₂)`
 `𝒯`; imposing `z₁ = z₂` cuts out the isomorphisms between the two points. -/
 def absoluteIsomorphismCategory (𝒯 : AlgebraicStacks.{u, w} B S hS)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒯) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS 𝒯.val
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val
@@ -84,8 +86,8 @@ in groupoids over the big fppf site; it is
 nothing of `𝒳` beyond its being fibred in groupoids. -/
 theorem isFiberedInGroupoids_absoluteIsomorphismDiagonal
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
-    (absoluteIsomorphismDiagonalProjection B S hS Z hZ x₁ x₂).IsFiberedInGroupoids :=
-  isFiberedInGroupoids_restrict_diag
+    (CategoryTheory.Functor.IsFiberedInGroupoids (absoluteIsomorphismDiagonalProjection B S hS Z hZ x₁ x₂)) :=
+  CategoryTheory.isFiberedInGroupoids_restrict_diag
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p 𝒳.val.val.p
     x₁.hom.hom.toFunctor x₂.hom.hom.toFunctor
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val.isFiberedInGroupoids
@@ -94,3 +96,4 @@ theorem isFiberedInGroupoids_absoluteIsomorphismDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

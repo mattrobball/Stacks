@@ -31,13 +31,15 @@ the hypothesis `hEt`, as in
   relative dualizing sheaf.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -48,9 +50,9 @@ charts on the chart squares of the morphism of total spaces. -/
 def relativeDualizingSheafPullbackIso {F' F : CurveFamily B hZ} (φ : F' ⟶ F)
     (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom)
     (hF' : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F'.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     (Space.modulePullback B integerBase hZ φ.totalMap).obj (F.gluedRelativeDualizingSheaf hF hEt) ≅
       F'.gluedRelativeDualizingSheaf hF' hEt :=
   (F.dualizingSystem hF hEt).modulePullbackGlueIso φ.totalMap (F'.dualizingSystem hF' hEt)
@@ -65,9 +67,9 @@ the family; the pullback of `ω_{X/S}` to it is the relative dualizing sheaf of 
 of the fibre is its dualizing sheaf. -/
 theorem isRelativeDualizingSheaf_relativeDualizingSheaf (X : CurveFamily B hZ)
     (hX : IsPrestableCurveFamily B hZ X)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     X.IsRelativeDualizingSheaf B hZ (X.gluedRelativeDualizingSheaf hX.1 hEt) := by
   refine ⟨X.isInvertible_relativeDualizingSheaf hX.1 hEt, fun p V v q hsq => ?_⟩
   have hproper := X.isProper_fibre hsq
@@ -79,9 +81,9 @@ theorem isRelativeDualizingSheaf_relativeDualizingSheaf (X : CurveFamily B hZ)
 /-- **Every prestable family of curves has a relative dualizing sheaf** (Stacks 0E6R), given the
 transitions of chart squares whose gap map is étale over the identity of the base. -/
 theorem exists_isRelativeDualizingSheaf
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     ∀ X : CurveFamily B hZ, IsPrestableCurveFamily B hZ X →
       ∃ ω, X.IsRelativeDualizingSheaf B hZ ω :=
   fun X hX => ⟨_, X.isRelativeDualizingSheaf_relativeDualizingSheaf hX hEt⟩
@@ -89,3 +91,4 @@ theorem exists_isRelativeDualizingSheaf
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

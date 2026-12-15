@@ -43,13 +43,15 @@ should be merged into one provider.
 * [Stacks Project, Tag 0D48](https://stacks.math.columbia.edu/tag/0D48)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 attribute [local instance] Module.free_of_flat_of_isLocalRing
 
@@ -222,3 +224,5 @@ theorem projective_of_projective_quotient_of_le_jacobson (I : Ideal R)
   exact hfp.2
 
 end Module
+end
+end Stacks

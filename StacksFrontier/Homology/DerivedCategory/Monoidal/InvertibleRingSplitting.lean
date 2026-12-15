@@ -20,13 +20,15 @@ with `H^k(P)` in degree `k` and zero differentials.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace DerivedCategory.Invertible
+open scoped _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -118,7 +120,7 @@ degrees and orthogonal idempotents `f_n` of `R`, zero outside `S` and summing to
 projective. -/
 public theorem exists_idempotents_of_isInvertible (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (hP : letI := (derivedCategory_symmetricMonoidalCategory R).choose
-      MonoidalCategory.IsInvertible (DerivedCategory.Q.obj P)) :
+      CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory.Q.obj P)) :
     ∃ (S : Finset ℤ) (f : ℤ → R), (∀ n, IsIdempotentElem (f n)) ∧
       (∀ n m, n ≠ m → f n * f m = 0) ∧ (∀ n ∉ S, f n = 0) ∧ ∑ n ∈ S, f n = 1 ∧
       Stacks.Cohomology.InvertibleDerived.ActsOnHomology (fun n => scalarNatTrans (f n)) P ∧
@@ -178,7 +180,7 @@ public theorem nonempty_homotopyEquiv_zeroDifferential (P : CochainComplex (Modu
       (DerivedCategory.Q (C := ModuleCat.{u} R)) :=
     Stacks.Injectives.derivedCategoryQ_preservesCoproducts _ _
   let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := ModuleCat.{u} R)) :=
-    preservesColimitsOfShape_discrete_shrink.{u} _ _
+    CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
   obtain ⟨e⟩ := Stacks.Cohomology.InvertibleDerived.nonempty_Q_obj_iso_sigma_single hα hact
   have hKP : P.IsKProjective := CochainComplex.isKProjective_of_projective P a
   let Z := CochainComplex.zeroDifferentialComplex fun k => P.homology k
@@ -193,3 +195,4 @@ public theorem nonempty_homotopyEquiv_zeroDifferential (P : CochainComplex (Modu
 end DerivedCategory.Invertible
 
 end
+end Stacks

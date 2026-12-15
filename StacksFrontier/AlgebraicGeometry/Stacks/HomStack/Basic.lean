@@ -34,13 +34,15 @@ fppf site: an object over `T` is an object of `𝒵` over `X ×_S T`, and a morp
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Opposite BasedCategory Functor Deformation.Artin
+open _root_.CategoryTheory CategoryTheory.Limits Opposite BasedCategory Functor Deformation.Artin
 
 universe u v t w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The base change functor `T ↦ X ×_S T` of the big fppf site of `S`. -/
 abbrev baseChangeFunctor (X : BigFppfOver B S hS) : BigFppfOver B S hS ⥤ BigFppfOver B S hS :=
@@ -53,14 +55,14 @@ over `X ×_S g`: by the 2-Yoneda lemma, the groupoid of 1-morphisms `X ×_S T �
 is the source's `Mor_T(X ×_S T, 𝒵 ×_S T)`. -/
 abbrev homStack (X : BigFppfOver B S hS) (𝒵 : BasedCategory.{v, t} (BigFppfOver B S hS)) :
     BasedCategory.{max u v, max (u + 1) t} (BigFppfOver B S hS) :=
-  basePullback (baseChangeFunctor X) 𝒵
+  CategoryTheory.BasedCategory.basePullback (baseChangeFunctor X) 𝒵
 
 variable (X : BigFppfOver B S hS) (𝒵 : BasedCategory.{v, t} (BigFppfOver B S hS))
 
 /-- **`Mor_S(X, 𝒵)` is fibred in groupoids** when `𝒵` is. -/
-theorem isFiberedInGroupoids_homStack (h𝒵 : 𝒵.p.IsFiberedInGroupoids) :
-    (homStack X 𝒵).p.IsFiberedInGroupoids :=
-  isFiberedInGroupoids_basePullback _ 𝒵 h𝒵
+theorem isFiberedInGroupoids_homStack (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (homStack X 𝒵).p) :=
+  CategoryTheory.BasedCategory.isFiberedInGroupoids_basePullback _ 𝒵 h𝒵
 
 /-! ### Classifying invariants of the Hom-stack -/
 
@@ -70,35 +72,35 @@ variable {X 𝒵}
 underlying object of `𝒵`, read on `F T`. -/
 def basePullbackClass (F : BigFppfOver B S hS ⥤ BigFppfOver B S hS)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w} (cl : ∀ z : 𝒵.obj, P.obj (op (𝒵.p.obj z)))
-    (x : BasePullbackObj F 𝒵) : (F.op ⋙ P).obj (op x.base) :=
+    (x : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵) : (F.op ⋙ P).obj (op x.base) :=
   P.map (eqToHom x.over.symm).op (cl x.obj)
 
 /-- A classifying invariant of a category fibred in groupoids `𝒵` with values in `P` induces a
 classifying invariant of `F^* 𝒵` with values in `F^* P`. -/
 theorem isClassifyingInvariant_basePullbackClass (F : BigFppfOver B S hS ⥤ BigFppfOver B S hS)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w} {cl : ∀ z : 𝒵.obj, P.obj (op (𝒵.p.obj z))}
     (hcl : IsClassifyingInvariant P cl) :
-    IsClassifyingInvariant (p := (basePullback F 𝒵).p) (F.op ⋙ P)
+    IsClassifyingInvariant (p := (CategoryTheory.BasedCategory.basePullback F 𝒵).p) (F.op ⋙ P)
       (basePullbackClass F cl) where
   naturality := by
-    intro (x' : BasePullbackObj F 𝒵) (x : BasePullbackObj F 𝒵) φ
-    change P.map _ (cl x'.obj) = P.map (F.map (BasePullbackObj.Hom.base φ)).op
+    intro (x' : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵) (x : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵) φ
+    change P.map _ (cl x'.obj) = P.map (F.map (CategoryTheory.BasedCategory.BasePullbackObj.Hom.base φ)).op
       (P.map _ (cl x.obj))
-    rw [hcl.naturality (BasePullbackObj.Hom.hom φ),
-      IsHomLift.fac' 𝒵.p (F.map (BasePullbackObj.Hom.base φ)) (BasePullbackObj.Hom.hom φ)]
+    rw [hcl.naturality (CategoryTheory.BasedCategory.BasePullbackObj.Hom.hom φ),
+      IsHomLift.fac' 𝒵.p (F.map (CategoryTheory.BasedCategory.BasePullbackObj.Hom.base φ)) (CategoryTheory.BasedCategory.BasePullbackObj.Hom.hom φ)]
     simp only [← Functor.map_comp_apply, ← op_comp, eqToHom_trans_assoc,
       eqToHom_refl, Category.id_comp]
   surjective := by
     intro U c
     obtain ⟨z, hz, hzc⟩ := hcl.surjective_strict h𝒵 (F.obj U) c
-    refine ⟨(⟨U, z, hz⟩ : BasePullbackObj F 𝒵), Iso.refl _, ?_⟩
+    refine ⟨(⟨U, z, hz⟩ : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵), Iso.refl _, ?_⟩
     change P.map (eqToHom hz.symm).op (cl z) = P.map (F.map (𝟙 U)).op c
     rw [hzc, F.map_id]
     simp only [← Functor.map_comp_apply, ← op_comp, eqToHom_trans, eqToHom_refl, op_id,
       Functor.map_id_apply]
   injective := by
-    intro (x₁ : BasePullbackObj F 𝒵) (x₂ : BasePullbackObj F 𝒵) (e : x₁.base ≅ x₂.base) he
+    intro (x₁ : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵) (x₂ : CategoryTheory.BasedCategory.BasePullbackObj F 𝒵) (e : x₁.base ≅ x₂.base) he
     change P.map _ (cl x₁.obj) = P.map (F.map e.hom).op (P.map _ (cl x₂.obj)) at he
     let e' : 𝒵.p.obj x₁.obj ≅ 𝒵.p.obj x₂.obj :=
       eqToIso x₁.over ≪≫ F.mapIso e ≪≫ eqToIso x₂.over.symm
@@ -110,7 +112,7 @@ theorem isClassifyingInvariant_basePullbackClass (F : BigFppfOver B S hS ⥤ Big
         Functor.map_id_apply])
     have hl : 𝒵.p.IsHomLift (F.map e.hom) φ :=
       IsHomLift.of_fac' 𝒵.p _ _ x₁.over x₂.over (by rw [hφ]; rfl)
-    exact ⟨(⟨e.hom, φ, hl⟩ : BasePullbackObj.Hom x₁ x₂), rfl⟩
+    exact ⟨(⟨e.hom, φ, hl⟩ : CategoryTheory.BasedCategory.BasePullbackObj.Hom x₁ x₂), rfl⟩
 
 /-- The invariant of an object of `Mor_S(X, 𝒵)` induced by an invariant of `𝒵`. -/
 abbrev homStackClass {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
@@ -120,7 +122,7 @@ abbrev homStackClass {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
 
 /-- A classifying invariant of `𝒵` with values in `P` induces a classifying invariant of
 `Mor_S(X, 𝒵)` with values in `T ↦ P(X ×_S T)`. -/
-theorem isClassifyingInvariant_homStackClass (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+theorem isClassifyingInvariant_homStackClass (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w} {cl : ∀ z : 𝒵.obj, P.obj (op (𝒵.p.obj z))}
     (hcl : IsClassifyingInvariant P cl) :
     IsClassifyingInvariant (p := (homStack X 𝒵).p) ((baseChangeFunctor X).op ⋙ P)
@@ -128,3 +130,4 @@ theorem isClassifyingInvariant_homStackClass (h𝒵 : 𝒵.p.IsFiberedInGroupoid
   isClassifyingInvariant_basePullbackClass _ h𝒵 hcl
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -178,11 +178,11 @@ public def killChainι (M : X.Modules) : (l : List Γ(X, ⊤)) → killChain M l
   | b :: l => kernel.ι (sectionSmul b (killChain M l)) ≫ killChainι M l
 
 /-- The iterated kernel of multiplications on a coherent module is coherent. -/
-public theorem isCoherent_killChain [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent] :
-    ∀ l : List Γ(X, ⊤), (killChain M l).IsCoherent
-  | [] => ‹M.IsCoherent›
+public theorem isCoherent_killChain [IsLocallyNoetherian X] (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
+    ∀ l : List Γ(X, ⊤), (Root.SheafOfModules.IsCoherent (killChain M l))
+  | [] => ‹(Root.SheafOfModules.IsCoherent M)›
   | b :: l =>
-    have : (killChain M l).IsCoherent := isCoherent_killChain M l
+    have : (Root.SheafOfModules.IsCoherent (killChain M l)) := isCoherent_killChain M l
     AlgebraicGeometry.isCoherent_kernel (sectionSmul b (killChain M l))
 
 /-- **The universal property of the iterated kernel.** A map into `M` from a module on which
@@ -203,7 +203,7 @@ public theorem exists_lift_killChain (M : X.Modules) :
 
 /-- The stalks of the iterated kernel have depth at least `min(depth(M_y), 2)`. -/
 public theorem min_depth_two_le_depth_stalk_killChain [IsLocallyNoetherian X] (M : X.Modules)
-    [M.IsCoherent] (y : X) :
+    [(Root.SheafOfModules.IsCoherent M)] (y : X) :
     ∀ l : List Γ(X, ⊤),
       min (Module.depth (X.presheaf.stalk y) (maximalIdeal (X.presheaf.stalk y))
           (M.presheaf.stalk y)) 2 ≤
@@ -211,8 +211,8 @@ public theorem min_depth_two_le_depth_stalk_killChain [IsLocallyNoetherian X] (M
           ((killChain M l).presheaf.stalk y)
   | [] => min_le_left _ _
   | b :: l => by
-    have : (killChain M l).IsCoherent := isCoherent_killChain M l
-    have : (killChain M l).IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+    have : (Root.SheafOfModules.IsCoherent (killChain M l)) := isCoherent_killChain M l
+    have : (killChain M l).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
     have ih := min_depth_two_le_depth_stalk_killChain M y l
     exact (le_min ih (min_le_right _ _)).trans
       (min_depth_two_le_depth_stalk_kernel_sectionSmul b (killChain M l) y)
@@ -271,7 +271,7 @@ complex and let `𝒢` be a coherent `𝒪_U`-module with `depth(𝒢_y) + δ^Y_
 an `𝒪_U`-module killed by `Iᵏ` factors, and `H⁰(U, 𝒦)` and `H¹(U, 𝒦)` are finite `A`-modules. -/
 public theorem exists_torsionSubsheaf_finite
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hdepth : ∀ (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
       3 ≤ depthOfStalkOnOpen S G y + S.distanceToZ z)
     (k : ℕ) :
@@ -281,7 +281,7 @@ public theorem exists_torsionSubsheaf_finite
       ∀ p : ℕ, p ≤ 1 → Module.Finite S.A ((openCohomologyFunctor S p).obj K) := by
   obtain ⟨t, ht⟩ := Ideal.fg_of_isNoetherianRing (S.I ^ k)
   let l : List Γ(S.U.toScheme, ⊤) := t.toList.map (scalarMap S)
-  have : (killChain G l).IsCoherent := isCoherent_killChain G l
+  have : (Root.SheafOfModules.IsCoherent (killChain G l)) := isCoherent_killChain G l
   refine ⟨killChain G l, killChainι G l, fun φ hφ => ?_, fun p hp => ?_⟩
   · refine exists_lift_killChain G l φ fun b hb => ?_
     obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hb

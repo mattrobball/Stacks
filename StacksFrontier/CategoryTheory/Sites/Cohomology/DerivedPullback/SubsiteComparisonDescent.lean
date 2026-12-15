@@ -61,7 +61,7 @@ attribute [local instance]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -116,9 +116,9 @@ theorem isUniversalArrow_homology_of_isIso_comparison
     (hK : ∀ ⦃A B : C⦄ (b : A ⟶ B) (_ : B ⟶ U),
       IsIso (comparison.{w} bc b.op ((derivedEpsilonPushforward.{w} R).obj K)))
     (n : ℤ) ⦃A B : C⦄ (b : A ⟶ B) (s : B ⟶ U) :
-    (ModuleCat.restrictScalars.{max u v r w} (R.obj.map b.op).hom).IsUniversalArrow
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max u v r w} (R.obj.map b.op).hom)
       (((DerivedCategory.homologyFunctor (SheafOfModules.{max u v r w} R) n).obj K).val.map
-        b.op) := by
+        b.op)) := by
   have hO : ∀ (V : Cᵒᵖ) (x y : R.obj.obj V), x * y = y * x := CommSections.mul_comm
   let : CommSections (overRingSheaf R U).obj :=
     Stacks.ModulesOnACategory.TerminalMorphismOfSites.commSections_of_comm
@@ -141,7 +141,7 @@ theorem isUniversalArrow_homology_of_isIso_comparison
   have hcart' : IsCartesianPresheaf ((sheafRestriction.{w} R U).obj
       ((DerivedCategory.homologyFunctor (SheafOfModules.{max u v r w} R) n).obj K)).val :=
     hcart.of_iso ((SheafOfModules.forget _).mapIso
-      (((sheafRestriction.{w} R U).mapDerivedCategoryHomologyIso n).app K))
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (sheafRestriction.{w} R U) n)).app K))
   exact hcart' (Over.homMk (U := Over.mk (b ≫ s)) (V := Over.mk s) b rfl).op
 
 end Slice
@@ -212,11 +212,11 @@ end Cover
 section Descent
 
 /-- Sections of the ring sheaf of a ringed site, as a presheaf of rings, commute. -/
-private theorem ringSheaf_obj_mul_comm {S : RingedSite.{u, v, r}} (V : S.Cᵒᵖ)
+private theorem ringSheaf_obj_mul_comm {S : AlgebraicGeometry.RingedSite.{u, v, r}} (V : S.Cᵒᵖ)
     (x y : (Stacks.SheafOfModules.Tensor.ringSheaf S.O).obj.obj V) : x * y = y * x :=
   mul_comm (show S.O.obj.obj V from x) (show S.O.obj.obj V from y)
 
-variable (Sm : RingedSite.{u, v, r})
+variable (Sm : AlgebraicGeometry.RingedSite.{u, v, r})
   [HasSheafify Sm.J AddCommGrpCat.{max u v r w}]
   [Sm.J.WEqualsLocallyBijective AddCommGrpCat.{max u v r w}]
   [∀ U : Sm.C, HasSheafify (Sm.J.over U) AddCommGrpCat.{max u v r w}]
@@ -273,7 +273,7 @@ theorem isCartesianPushforward_of_isIso_comparison_of_cover [HasPullbacks Sm.C]
         F.isSheaf
     exact isCartesianPresheaf_of_cover.{max u v w} (R := Sm.O.obj) F.val hM ht ts p hcov hflat hpo
       fun i A B b s =>
-        (Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj _) _).1
+        (CategoryTheory.Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj _) _).1
         (isUniversalArrow_homology_of_isIso_comparison.{w}
           (Stacks.SheafOfModules.Tensor.ringSheaf Sm.O) (ts i) hflat' bc (hsheaf i) K (hK i) n b s)
   exact fun _ _ a => isCartesianPushforward_of_isCartesianPresheaf_homology.{w}
@@ -285,7 +285,7 @@ end Descent
 
 section DirectImage
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [f.u.IsCocontinuous Y.J X.J] [IsIso f.fsharp]
@@ -299,7 +299,7 @@ theorem isIso_fSharpPresheaf :
     IsIso (f.toRingedToposSiteHom.fSharpPresheaf :
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj ⟶
         f.u.op ⋙ (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) := by
-  unfold RingedToposSiteHom.fSharpPresheaf
+  unfold AlgebraicGeometry.RingedToposSiteHom.fSharpPresheaf
   have : IsIso f.toRingedToposSiteHom.fSharp := ‹IsIso f.fsharp›
   have : IsIso f.toRingedToposSiteHom.fSharp.hom :=
     (inferInstance : IsIso ((sheafToPresheaf _ _).map f.toRingedToposSiteHom.fSharp))
@@ -339,7 +339,7 @@ end DirectImage
 
 section Subsite
 
-variable {X Sm : RingedSite.{u, u, u}} (g : RingedSite.Hom X Sm)
+variable {X Sm : AlgebraicGeometry.RingedSite.{u, u, u}} (g : AlgebraicGeometry.RingedSite.Hom X Sm)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Sm.J AddCommGrpCat.{u}] [Sm.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Sm.C, HasSheafify (Sm.J.over U) AddCommGrpCat.{u}]

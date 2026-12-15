@@ -34,16 +34,18 @@ trace across it.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 attribute [local instance] moduleSheafMonoidal
 attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
@@ -98,7 +100,7 @@ public theorem forget₂_map_moduleFShriekStalkIso_inv (s : GeometricPoint Y.obj
     (moduleFShriekStalkIso_forget₂.{u, v, max (u + 1) v} B
       (AddCommGrpCat.ULiftInt.{max (u + 1) v}) f s F)
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **The identification of the two `ULift ℤ`-module structures on the direct sum of the stalks
 over the geometric fibre, on the summand indexed by a point of that fibre.** On underlying
 abelian groups the comparison
@@ -199,7 +201,7 @@ private theorem hasProducts_moduleCatUliftInt :
 
 attribute [local instance] hasProducts_moduleCatUliftInt
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **The two identifications of the stalk of an inverse image agree.** On one side stands the
 comparison `AlgebraicGeometry.etaleStalkSmallEtalePullObjIso` of Stacks 03Q1 for abelian sheaves;
 on the other the chain which reads the stalk of `f^{-1}F` through the dictionary
@@ -398,7 +400,7 @@ private theorem forget₂_map_apply {R : Type w} [Ring R] {M N : ModuleCat.{w} R
     (forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}).map φ y = φ y :=
   rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **Moving a stalk across an equality of geometric points commutes with the comparison of the
 two `ULift ℤ`-module structures on it.** Both sides are the transport of the comparison along the
 equality, read on underlying abelian groups. -/
@@ -436,7 +438,7 @@ public theorem forget₂_map_eqToHom_comp_moduleEtaleStalkIso_inv_app (S : B.Sch
         ((moduleEtaleStalkIso.{u, v, max (u + 1) v} B
           (AddCommGrpCat.ULiftInt.{max (u + 1) v}) S r).inv.app G)) h)
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **Stacks 03Q1 above a point of the geometric fibre: the module-world and abelian-world
 identifications agree.** This is
 `AlgebraicGeometry.SmallEtale.etaleStalkSmallEtalePullObjIso_hom_eq_modPullbackStalk` at the
@@ -792,3 +794,4 @@ end Transport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

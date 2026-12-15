@@ -43,13 +43,15 @@ complements, and it is what makes the openness of `V` a case of the openness of 
 * [Stacks Project, Tag 0AEV](https://stacks.math.columbia.edu/tag/0AEV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AEV.** The standing situation for formal glueing of quasi-coherent modules: a
 quasi-compact, quasi-separated morphism `f : Y ⟶ X` of algebraic spaces over `S`, a finitely
@@ -57,7 +59,7 @@ presented closed subspace `Z` of `X` over which `f` is an isomorphism, with `f` 
 point of the inverse image of `Z`. -/
 @[stacks 0AEV "standing data and hypotheses"]
 structure FormalGlueingSituation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The ambient algebraic space. -/
   X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- The algebraic space mapping to `X`. -/
@@ -89,7 +91,7 @@ structure FormalGlueingSituation
 
 namespace FormalGlueingSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The open complement of `Z` in `X`. -/
 abbrev U (D : FormalGlueingSituation B S hS) : Subfunctor D.X :=
@@ -130,3 +132,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

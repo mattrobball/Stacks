@@ -120,7 +120,7 @@ theorem cap_eq_of_isBivariantRestriction_of_eq_comp
 
 /-- **Uniqueness in Stacks 0GUC.** A bivariant class of degree `p` for `f : X ⟶ Y` is
 determined by its restriction along an envelope `g : Y' ⟶ Y`. -/
-theorem eq_of_isBivariantRestriction_of_isEnvelope' (hgE : IsEnvelope g)
+theorem eq_of_isBivariantRestriction_of_isEnvelope' (hgE : AlgebraicGeometry.IsEnvelope g)
     {c d : BivariantClass C G sX sY f hf p}
     {c' : BivariantClass C G (pullback.fst f g ≫ sX) (g ≫ sY) (pullback.snd f g)
       (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) p}
@@ -131,12 +131,12 @@ theorem eq_of_isBivariantRestriction_of_isEnvelope' (hgE : IsEnvelope g)
   refine BivariantClass.ext C G sX sY f hf p ?_
   intro T t _ k β
   have hprop : IsProper g := hgE.isProper
-  have henv : IsEnvelope (pullback.snd g t) :=
+  have henv : AlgebraicGeometry.IsEnvelope (pullback.snd g t) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ IsEnvelope q)
+      (P := fun {A B : Scheme.{u}} (q : A ⟶ B) ↦ AlgebraicGeometry.IsEnvelope q)
       (IsPullback.of_hasPullback g t) hgE
   have hprop₁ : IsProper (pullback.snd g t) := henv.isProper
-  set g₁ : pullback g t ⟶ T := pullback.snd g t
+  set g₁ : Limits.pullback g t ⟶ T := pullback.snd g t
   have hAB : g₁ ≫ (t ≫ sY) = (g₁ ≫ t) ≫ sY := (Category.assoc g₁ t sY).symm
   obtain ⟨β', hβ'⟩ :=
     envelope_chow_surjective C (t ≫ sY) g₁ henv k (hpp (g₁ ≫ (t ≫ sY)) (t ≫ sY) g₁ rfl k) β
@@ -163,7 +163,7 @@ theorem eq_of_isBivariantRestriction_of_isEnvelope' (hgE : IsEnvelope g)
 /-- **Uniqueness in Stacks 0GUC**, read with the bundled Stacks 02S2 statement as an argument:
 two classes whose restrictions to `A^p(X' ⟶ Y')` along an envelope are both `c'` agree. -/
 theorem eq_of_isBivariantRestriction_of_isEnvelope
-    (_hpp : ProperPushforwardDescends C) (hgE : IsEnvelope g)
+    (_hpp : ProperPushforwardDescends C) (hgE : AlgebraicGeometry.IsEnvelope g)
     {c d : BivariantClass C G sX sY f hf p}
     {c' : BivariantClass C G (pullback.fst f g ≫ sX) (g ≫ sY) (pullback.snd f g)
       (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g) p}
@@ -175,7 +175,7 @@ theorem eq_of_isBivariantRestriction_of_isEnvelope
 /-- Restriction of bivariant classes along an envelope is injective: the uniqueness in Stacks
 0GUC, read on the restriction map of Stacks 0F9Z. -/
 theorem bivariantRestrictionAddHom_injective_of_isEnvelope'
-    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : IsEnvelope g) :
+    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : AlgebraicGeometry.IsEnvelope g) :
     Function.Injective (bivariantRestrictionAddHom C G sX sY f hf g p hgys) := by
   intro c d hcd
   have hcd' : bivariantRestriction C G sX sY f hf g p hgys c =
@@ -190,7 +190,7 @@ theorem bivariantRestrictionAddHom_injective_of_isEnvelope'
 Stacks 02S2 statement as an argument. -/
 theorem bivariantRestrictionAddHom_injective_of_isEnvelope
     (hgys : G.IsNaturalUnderBaseChangeIso) (_hpp : ProperPushforwardDescends C)
-    (hgE : IsEnvelope g) :
+    (hgE : AlgebraicGeometry.IsEnvelope g) :
     Function.Injective (bivariantRestrictionAddHom C G sX sY f hf g p hgys) :=
   bivariantRestrictionAddHom_injective_of_isEnvelope' C G sX sY f hf g p hgys hgE
 

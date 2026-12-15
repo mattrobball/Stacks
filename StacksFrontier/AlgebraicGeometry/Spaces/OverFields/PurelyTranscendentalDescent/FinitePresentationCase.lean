@@ -71,9 +71,10 @@ space of finite presentation.
 This is part of `StacksFrontier.AlgebraicGeometry.Spaces.OverFields.PurelyTranscendentalDescent`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -262,7 +263,7 @@ private theorem preservesLimitsOfShape_prod_of_isDirected
     (X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (I : Type u) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] :
     PreservesLimitsOfShape Iᵒᵖ (prod.functor.obj X) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   have : CategoryTheory.IsConnected (AsSmall.{u + 1} Iᵒᵖ) :=
     isConnected_of_equivalent AsSmall.equiv
   have := prod_preservesConnectedLimits (J := AsSmall.{u + 1} Iᵒᵖ) X
@@ -280,7 +281,7 @@ theorem exists_finitePresentation_model_of_isRepresentable_baseChange
     (hF : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hk F)
     (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hT : IsAffineHom (B.inclusion.map T.hom))
-    (hbase : ((OverShriek.relocalizeRestrict T.hom).obj F).IsRepresentable)
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict T.hom).obj F).IsRepresentable)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (hI : Cardinal.mk I < B.cutoff.ord.cof)
     (D : Iᵒᵖ ⥤ ((AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u))
@@ -295,7 +296,7 @@ theorem exists_finitePresentation_model_of_isRepresentable_baseChange
       ∃ (f : G ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (g : F ⟶ G),
       AlgebraicGeometry.Space.IsFinitePresentation B (Spec (.of k)) hk f ∧
       AlgebraicGeometry.Space.IsAffineHom B (Spec (.of k)) hk g ∧
-      ((OverShriek.relocalizeRestrict T.hom).obj G).IsRepresentable := by
+      ((CategoryTheory.OverShriek.relocalizeRestrict T.hom).obj G).IsRepresentable := by
   classical
   let hZ := B.contains_terminal
   let Z : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := Over.mk (𝟙 (B.obj hk))
@@ -668,7 +669,7 @@ theorem isRepresentable_of_fg_baseChange_of_finitePresentation
     (hF : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hk F)
     (f : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
     (hfp : AlgebraicGeometry.Space.IsFinitePresentation B (Spec (.of k)) hk f)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable) : F.IsRepresentable := by
   classical
@@ -715,3 +716,4 @@ end PurelyTranscendentalDescent
 end AlgebraicGeometry
 
 end
+end Stacks

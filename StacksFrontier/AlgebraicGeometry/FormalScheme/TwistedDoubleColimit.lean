@@ -45,9 +45,11 @@ along `W = ⨆ D(y n)` by the substitutions `X ↦ X - ε n` with `ε n` nilpote
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open LocallyTopologicallyRingedSpace
 
@@ -105,3 +107,4 @@ theorem McQuillanFormalScheme.not_forall_isFppfColimitOfThickenings_of_exists :
 end AlgebraicGeometry
 
 end
+end Stacks

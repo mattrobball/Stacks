@@ -25,13 +25,15 @@ on `Y`, and consequently each of its level sets is locally constructible.
 * [Stacks Project, Tag 0F39](https://stacks.math.columbia.edu/tag/0F39)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open CategoryTheory CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A level set of a locally constant function is locally constructible. -/
 private theorem isLocallyConstructible_levelSet_of_isLocallyConstant
@@ -47,9 +49,9 @@ private theorem isLocallyConstructible_levelSet_of_isLocallyConstant
 
 /-- The weighted fibre sum of a **finite** morphism carrying a weighting is locally constant. -/
 theorem IsWeighting.isLocallyConstant_separableDegreeWeightedFiberSum
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [IsFinite f] {w : X → ℤ} (hw : IsWeighting f w) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.IsFinite f] {w : X → ℤ} (hw : IsWeighting f w) :
     IsLocallyConstant (separableDegreeWeightedFiberSum f w) := by
-  have : LocallyQuasiFinite f := inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite f := inferInstance
   set h : pullback f (𝟙 Y) ⟶ X := pullback.fst f (𝟙 Y) with hh
   set π : pullback f (𝟙 Y) ⟶ Y := pullback.snd f (𝟙 Y) with hπ
   have hsquare : IsPullback h π f (𝟙 Y) := IsPullback.of_hasPullback f (𝟙 Y)
@@ -74,7 +76,7 @@ theorem IsWeighting.isLocallyConstant_separableDegreeWeightedFiberSum
 /-- The level sets of the weighted fibre sum `∫_f w` of a weighting `w` of a **finite** morphism
 `f : X ⟶ Y` are locally constructible in `Y`. -/
 theorem isLocallyConstructible_separableDegreeWeightedFiberSum_levelSet_of_isFinite
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [IsFinite f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.IsFinite f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
     IsLocallyConstructible {y : Y | separableDegreeWeightedFiberSum f w y = n} :=
   isLocallyConstructible_levelSet_of_isLocallyConstant
     hw.isLocallyConstant_separableDegreeWeightedFiberSum n
@@ -82,3 +84,4 @@ theorem isLocallyConstructible_separableDegreeWeightedFiberSum_levelSet_of_isFin
 end AlgebraicGeometry
 
 end
+end Stacks

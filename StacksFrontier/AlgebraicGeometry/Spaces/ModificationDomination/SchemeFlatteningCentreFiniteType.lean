@@ -19,26 +19,28 @@ only required to be of finite type rather than of finite presentation.
 * `AlgebraicGeometry.exists_supportSet_eq_compl_flat_strictTransformToBlowUp_of_finiteType`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flattening centre cutting out exactly `S ∖ U`, for a finite type morphism.** Let `S` be
 quasi-compact and quasi-separated, let `f : X ⟶ S` be of finite type and quasi-separated and let
 `U ⊆ S` be a quasi-compact open over which `f` is flat and locally of finite presentation. There
 is a finitely presented centre `K` on `S` with support `S ∖ U` such that the strict transform of
 `X` along the blowup of `S` in `K` is flat over that blowup. -/
-theorem exists_supportSet_eq_compl_flat_strictTransformToBlowUp_of_finiteType {X S : Scheme.{u}}
-    [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [LocallyOfFiniteType f]
-    [QuasiCompact f] [QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
-    (hflat : Flat (f ∣_ U)) (hfp : LocallyOfFinitePresentation (f ∣_ U)) :
+theorem exists_supportSet_eq_compl_flat_strictTransformToBlowUp_of_finiteType {X S : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
+    (hflat : AlgebraicGeometry.Flat (f ∣_ U)) (hfp : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)) :
     ∃ K : S.IdealSheafData, FinitePresentation K.subschemeι ∧
-      K.supportSet = (U : Set S)ᶜ ∧ Flat (strictTransformToBlowUp f K) := by
-  have _ : LocallyOfFinitePresentation (f ∣_ U) := hfp
+      K.supportSet = (U : Set S)ᶜ ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f K) := by
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U) := hfp
   obtain ⟨K, hKfp, hKsupp, -, hKflat, -⟩ :=
     exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_flatteningCentre f U hU
       (let ⟨I, hIfp, hIdisj, _, hIflat⟩ := exists_isAdmissibleBlowup_flat_strictTransform f U hU
@@ -49,3 +51,4 @@ theorem exists_supportSet_eq_compl_flat_strictTransformToBlowUp_of_finiteType {X
 end AlgebraicGeometry
 
 end
+end Stacks

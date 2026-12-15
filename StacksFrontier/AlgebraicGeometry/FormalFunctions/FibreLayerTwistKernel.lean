@@ -109,7 +109,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -141,7 +141,7 @@ include hle in
 /-- A section of `A` is, read inside `A'`, a section of the preimage of `A`. -/
 theorem top_le_sheafSubmoduleComap_homOfLE :
     (⊤ : (A.toSheafOfModules : X.Modules).Submodule) ≤
-      AlgebraicGeometry.sheafSubmoduleComap (SheafOfModules.Submodule.homOfLE hle)
+      AlgebraicGeometry.sheafSubmoduleComap (Root.SheafOfModules.Submodule.homOfLE hle)
         (subComap A A') := by
   refine SheafOfModules.Submodule.le_iff.mpr ?_
   intro U x _
@@ -151,7 +151,7 @@ theorem top_le_sheafSubmoduleComap_homOfLE :
 def subComapInv :
     (A.toSheafOfModules : X.Modules) ⟶ ((subComap A A').toSheafOfModules : X.Modules) :=
   (AlgebraicGeometry.sheafTopIso (A.toSheafOfModules : X.Modules)).inv ≫
-    AlgebraicGeometry.sheafSubmoduleMap (SheafOfModules.Submodule.homOfLE hle) ⊤
+    AlgebraicGeometry.sheafSubmoduleMap (Root.SheafOfModules.Submodule.homOfLE hle) ⊤
       (subComap A A') (top_le_sheafSubmoduleComap_homOfLE hle)
 
 /-- Reassociation for `X.Modules`: `g ≫ k = m` gives `(f ≫ g) ≫ k = f ≫ m`. -/
@@ -162,9 +162,9 @@ private theorem assoc_eq_of_comp_eq {Y Z W T : X.Modules} {f : Y ⟶ Z} {g : Z �
 /-- `subComapInv` is the inclusion `A ⟶ A'`, read into the preimage. -/
 @[reassoc]
 theorem subComapInv_comp_ι :
-    subComapInv hle ≫ (subComap A A').ι = SheafOfModules.Submodule.homOfLE hle := by
+    subComapInv hle ≫ (subComap A A').ι = Root.SheafOfModules.Submodule.homOfLE hle := by
   exact (assoc_eq_of_comp_eq (AlgebraicGeometry.sheafSubmoduleMap_comp_ι
-    (SheafOfModules.Submodule.homOfLE hle) ⊤ (subComap A A')
+    (Root.SheafOfModules.Submodule.homOfLE hle) ⊤ (subComap A A')
     (top_le_sheafSubmoduleComap_homOfLE hle))).trans
     ((AlgebraicGeometry.sheafTopIso (A.toSheafOfModules : X.Modules)).inv_hom_id_assoc _)
 
@@ -178,7 +178,7 @@ include hle in
 /-- `subComapHom` is the inclusion of the preimage, read into `A'`. -/
 @[reassoc]
 theorem subComapHom_comp_homOfLE :
-    subComapHom A A' ≫ SheafOfModules.Submodule.homOfLE hle = (subComap A A').ι := by
+    subComapHom A A' ≫ Root.SheafOfModules.Submodule.homOfLE hle = (subComap A A').ι := by
   have := mono_subIota A'
   refine (cancel_mono (subIota A')).1 ?_
   exact (assoc_eq_of_comp_eq (SheafOfModules.Submodule.homOfLE_ι hle)).trans
@@ -231,7 +231,7 @@ variable {X : Scheme.{u}} (J : X.IdealSheafData) (M : X.Modules) (n : ℕ)
 /-- The inclusion `ℐ ⁿ⁺¹M ⟶ ℐ ⁿM`, at the `X.Modules` presentation. -/
 abbrev layerIncl : ((idealPowerMultiple J (n + 1) M).toSheafOfModules : X.Modules) ⟶
     ((idealPowerMultiple J n M).toSheafOfModules : X.Modules) :=
-  SheafOfModules.Submodule.homOfLE
+  Root.SheafOfModules.Submodule.homOfLE
     (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple_antitone J M (Nat.le_succ n))
 
 /-- The inclusion `ℐ ⁿ⁺¹M ⟶ ℐ ⁿM ⟶ M` is the inclusion `ℐ ⁿ⁺¹M ⟶ M`. -/

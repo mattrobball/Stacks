@@ -46,17 +46,19 @@ every relation among finitely many of its sections admits, locally, a finite fre
 * [Stacks Project, Tag 05NE](https://stacks.math.columbia.edu/tag/05NE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The germ of a finite sum `∑ bₖ • tₖ` of sections of a presheaf of modules is the sum of the
 products of the germs. -/
-private theorem germ_sum_smul {X : Scheme.{u}}
+private theorem germ_sum_smul {X : AlgebraicGeometry.Scheme.{u}}
     (M : PresheafOfModules.{u} (X.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
     (U : X.Opens) (hx : x ∈ U) {k : ℕ} (b : Fin k → ToType (X.presheaf.obj (op U)))
     (t : Fin k → ToType (M.obj (op U))) :
@@ -77,15 +79,15 @@ relation among sections over an open `U ∋ x`; the stalk of `g^*𝓗` at `y` is
 the stalk of `𝓗` at `x` along the faithfully flat local homomorphism `𝒪_{S,x} → 𝒪_{T,y}`
 (Stacks 0098), where the factorization makes the relation vanish trivially; and vanishing
 trivially descends along a faithfully flat base change. -/
-theorem isFlat_of_forall_relation {S : Scheme.{u}} (𝓗 : S.Modules)
+theorem isFlat_of_forall_relation {S : AlgebraicGeometry.Scheme.{u}} (𝓗 : S.Modules)
     (H : ∀ (x : ↥S) (U : S.Opens) (_ : x ∈ U) (l : ℕ) (a : Fin l → Γ(S, U))
       (s : Fin l → Γ(𝓗, U)), ∑ i, a i • s i = 0 →
-      ∃ (T : Scheme.{u}) (g : T ⟶ S) (_ : Flat g) (y : ↥T) (_ : g.base y = x)
+      ∃ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ S) (_ : AlgebraicGeometry.Flat g) (y : ↥T) (_ : g.base y = x)
         (hgle : (⊤ : T.Opens) ≤ g ⁻¹ᵁ U) (k : ℕ)
-        (t : Fin k → Γ((Scheme.Modules.pullback g).obj 𝓗, ⊤)) (Bm : Fin k → Fin l → Γ(T, ⊤)),
+        (t : Fin k → Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗, ⊤)) (Bm : Fin k → Fin l → Γ(T, ⊤)),
         (∀ i, pullbackSectionHom g 𝓗 U ⊤ hgle (s i) = ∑ κ, Bm κ i • t κ) ∧
-        (∀ κ, ∑ i, Bm κ i * Scheme.Hom.appLE g U ⊤ hgle (a i) = 0)) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗 := by
+        (∀ κ, ∑ i, Bm κ i * AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i) = 0)) :
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗 := by
   classical
   suffices key : ∀ (x : ↥S) {l : ℕ} (φ : Fin l → ToType (S.presheaf.stalk x))
       (σ : Fin l → ToType (TopCat.Presheaf.stalk 𝓗.val.presheaf x)), ∑ i, φ i • σ i = 0 →
@@ -136,18 +138,18 @@ theorem isFlat_of_forall_relation {S : Scheme.{u}} (𝓗 : S.Modules)
     (g.stalkMap y).hom.toAlgebra
   have : IsLocalHom (algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y)) :=
     inferInstanceAs (IsLocalHom (g.stalkMap y).hom)
-  have : Module.Flat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) := Flat.stalkMap g y
+  have : Module.Flat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) := AlgebraicGeometry.Flat.stalkMap g y
   have : Module.FaithfullyFlat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   obtain ⟨e₀, he₀⟩ := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     g.toLRSHom.toShHom 𝓗 y
-  let e : ToType (TopCat.Presheaf.stalk ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf y)
+  let e : ToType (TopCat.Presheaf.stalk ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf y)
       ≃ₗ[T.presheaf.stalk y]
       TensorProduct (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y)
         (ToType (TopCat.Presheaf.stalk 𝓗.val.presheaf (g.base y))) := e₀
   have he' : ∀ (V : S.Opens) (hv : g.base y ∈ V) (hvle : (⊤ : T.Opens) ≤ g ⁻¹ᵁ V)
       (tt : Γ(𝓗, V)),
-      e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+      e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
           (pullbackSectionHom g 𝓗 V ⊤ hvle tt))
         = (1 : T.presheaf.stalk y) ⊗ₜ
             TopCat.Presheaf.germ 𝓗.val.presheaf V (g.base y) hv tt := fun V hv hvle tt ↦
@@ -156,33 +158,33 @@ theorem isFlat_of_forall_relation {S : Scheme.{u}} (𝓗 : S.Modules)
   refine Stacks.FlatDescent.vanishesTrivially_of_baseChange (B := T.presheaf.stalk y) ?_
   refine TensorProduct.VanishesTrivially.of_fintype
     (fun i κ ↦ T.presheaf.germ ⊤ y trivial (Bm κ i))
-    (fun κ ↦ e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf
+    (fun κ ↦ e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf
       ⊤ y trivial (t κ))) ?_ ?_
   · intro i
     calc (1 : T.presheaf.stalk y) ⊗ₜ σ i
-        = e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+        = e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
             (pullbackSectionHom g 𝓗 U ⊤ hgle (s i))) := by
           rw [← hgs' i, he' U hxU hgle (s i)]
-      _ = e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+      _ = e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
             (∑ κ, Bm κ i • t κ)) :=
           congrArg (fun z ↦ e (TopCat.Presheaf.germ
-            ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial z)) (h1 i)
+            ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial z)) (h1 i)
       _ = ∑ κ, T.presheaf.germ ⊤ y trivial (Bm κ i) •
-            e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf
+            e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf
               ⊤ y trivial (t κ)) := by
-          refine (congrArg e (germ_sum_smul (((Scheme.Modules.pullback g).obj 𝓗).val :
+          refine (congrArg e (germ_sum_smul (((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val :
             PresheafOfModules.{u} (T.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
               y ⊤ trivial (fun κ ↦ Bm κ i) t)).trans ((map_sum e _ _).trans ?_)
           exact Finset.sum_congr rfl fun κ _ ↦ e.map_smul _ _
   · intro κ
-    have hgr : ∀ i, T.presheaf.germ ⊤ y trivial (Scheme.Hom.appLE g U ⊤ hgle (a i))
+    have hgr : ∀ i, T.presheaf.germ ⊤ y trivial (AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i))
         = algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) (φ i) := fun i ↦ by
       rw [RingHom.algebraMap_toAlgebra, ← hga' i]
       exact (TopCat.Presheaf.germ_res_apply T.presheaf (homOfLE hgle) y trivial _).trans
-        (Scheme.Hom.germ_stalkMap_apply g U y hxU (a i)).symm
+        (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply g U y hxU (a i)).symm
     calc ∑ i, T.presheaf.germ ⊤ y trivial (Bm κ i) •
             algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) (φ i)
-        = T.presheaf.germ ⊤ y trivial (∑ i, Bm κ i * Scheme.Hom.appLE g U ⊤ hgle (a i)) := by
+        = T.presheaf.germ ⊤ y trivial (∑ i, Bm κ i * AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i)) := by
           rw [map_sum]
           exact Finset.sum_congr rfl fun i _ ↦ by rw [map_mul, hgr i, smul_eq_mul]
       _ = 0 := by rw [h2 κ, map_zero]
@@ -190,19 +192,19 @@ theorem isFlat_of_forall_relation {S : Scheme.{u}} (𝓗 : S.Modules)
 /-- **Global functions through a morphism into an open.**  If `g : T ⟶ S` factors as `h` followed
 by the inclusion of an open `U`, the image under `g` of a function on `U` is the image under `h` of
 its restriction to the open subscheme `U`. -/
-theorem appLE_comp_ι_eq {S T : Scheme.{u}} {U : S.Opens} (h : T ⟶ U.toScheme)
+theorem appLE_comp_ι_eq {S T : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} (h : T ⟶ U.toScheme)
     (hle : (⊤ : T.Opens) ≤ (h ≫ U.ι) ⁻¹ᵁ U) (hU : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U)
     (r : Γ(S, U)) :
-    Scheme.Hom.appLE (h ≫ U.ι) U ⊤ hle r = h.app ⊤ (Scheme.Hom.appLE U.ι U ⊤ hU r) := by
-  have hb : Scheme.Hom.appLE h (⊤ : U.toScheme.Opens) (⊤ : T.Opens) le_rfl = h.app ⊤ :=
+    AlgebraicGeometry.Scheme.Hom.appLE (h ≫ U.ι) U ⊤ hle r = h.app ⊤ (AlgebraicGeometry.Scheme.Hom.appLE U.ι U ⊤ hU r) := by
+  have hb : AlgebraicGeometry.Scheme.Hom.appLE h (⊤ : U.toScheme.Opens) (⊤ : T.Opens) le_rfl = h.app ⊤ :=
     Scheme.Hom.appLE_preimage_self h ⊤
   rw [← hb]
   exact (congrArg (fun k : Γ(S, U) ⟶ Γ(T, ⊤) ↦ ConcreteCategory.hom k r)
-    (Scheme.Hom.appLE_comp_appLE h U.ι U ⊤ ⊤ hU le_rfl)).symm
+    (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE h U.ι U ⊤ ⊤ hU le_rfl)).symm
 
 namespace SmallFlatSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- Presheaves of types in the universe of the sections sheafify on the small `τ`-site, which is
 essentially small. -/
@@ -243,7 +245,7 @@ noncomputable def associatedModuleIsoRestrictionSectionsSheaf :
 small `τ`-site.**  If `𝓗` is flat, so is `𝓗ᵃ` on `S_τ`: it is flat on the big site, and
 restriction to the small site keeps the criterion of Stacks 08FC. -/
 theorem isFlat_associatedModule_of_isFlat
-    (h𝓗 : Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗) :
+    (h𝓗 : Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗) :
     Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (ringedSite B S hS κ).O)
       ((associatedModule B S hS κ).obj 𝓗) := by
   have hbig := (BigFppfOver.isFlat_baseAssociatedModule_iff B S hS κ.toSiteKind 𝓗).1 h𝓗
@@ -273,7 +275,7 @@ member `W → U` of the given sieve; and `W → S` is flat by the definition of 
 theorem isFlat_of_isFlat_associatedModule
     (hflat : Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (ringedSite B S hS κ).O)
       ((associatedModule B S hS κ).obj 𝓗)) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗 := by
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗 := by
   classical
   have hflat' : Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (ringedSite B S hS κ).O)
       ((restriction B S hS κ).obj (BigFppfOver.sectionsSheafOfModules B S hS κ.toSiteKind 𝓗)) :=
@@ -282,29 +284,29 @@ theorem isFlat_of_isFlat_associatedModule
   have H := (Stacks.SheafOfModules.isFlat_iff_hasLocalSingleRelationFactorizations_freeUniverse
     (ringedSite B S hS κ).O _).1 hflat'
   refine isFlat_of_forall_relation 𝓗 fun x U hxU l a s hrelU ↦ ?_
-  have hUle : (⊤ : (Scheme.Opens.toScheme U).Opens) ≤ Scheme.Opens.ι U ⁻¹ᵁ U :=
+  have hUle : (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) ≤ AlgebraicGeometry.Scheme.Opens.ι U ⁻¹ᵁ U :=
     Scheme.Opens.top_le_ι_preimage (le_refl U)
-  have hrel' : ∑ i, (Scheme.Hom.appLE (Scheme.Opens.ι U) U ⊤ hUle (a i) :
-        ToType (Γ(Scheme.Opens.toScheme U, ⊤))) •
-      (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i) :
-        ToType (Γ((Scheme.Modules.pullback (Scheme.Opens.ι U)).obj 𝓗, ⊤))) = 0 := by
+  have hrel' : ∑ i, (AlgebraicGeometry.Scheme.Hom.appLE (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ hUle (a i) :
+        ToType (Γ(AlgebraicGeometry.Scheme.Opens.toScheme U, ⊤))) •
+      (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i) :
+        ToType (Γ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Scheme.Opens.ι U)).obj 𝓗, ⊤))) = 0 := by
     refine Eq.trans (Eq.symm (Eq.trans
-      (map_sum (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
+      (map_sum (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
         (fun i ↦ a i • s i) Finset.univ)
       (Finset.sum_congr rfl fun i _ ↦
-        pullbackSectionHom_smul (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (a i) (s i)))) ?_
+        pullbackSectionHom_smul (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (a i) (s i)))) ?_
     rw [hrelU]
-    exact map_zero (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
+    exact map_zero (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
   obtain ⟨Rv, hRv, hfac⟩ := H ((opensToSmall B S hS κ).obj U) l
-    (fun i ↦ Scheme.Hom.appLE (Scheme.Opens.ι U) U ⊤ hUle (a i))
-    (fun i ↦ pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i)) hrel'
+    (fun i ↦ AlgebraicGeometry.Scheme.Hom.appLE (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ hUle (a i))
+    (fun i ↦ pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i)) hrel'
   obtain ⟨c, q', hq', -, -, y, hy⟩ := BigFppfOver.exists_mem_of_mem_topology B S hS
     (BigFppfOver.baseOverTopology_le_fppf B S hS κ.toSiteKind _
-      ((mem_topology_iff B S hS κ _).1 hRv)) (⟨x, hxU⟩ : ↥(Scheme.Opens.toScheme U))
+      ((mem_topology_iff B S hS κ _).1 hRv)) (⟨x, hxU⟩ : ↥(AlgebraicGeometry.Scheme.Opens.toScheme U))
   obtain ⟨W, q, h, hq, rfl⟩ := hq'
   obtain ⟨k, t, Bm, hfac1, hfac2⟩ := hfac q hq
   have hcq : W.obj.hom.hom =
-      (BigFppfOver.toScheme B S hS).map ((inclusion B S hS κ).map q) ≫ Scheme.Opens.ι U :=
+      (BigFppfOver.toScheme B S hS).map ((inclusion B S hS κ).map q) ≫ AlgebraicGeometry.Scheme.Opens.ι U :=
     BigFppfOver.hom_hom_eq B S hS ((inclusion B S hS κ).map q)
   have hgle : (⊤ : ((BigFppfOver.toScheme B S hS).obj W.obj).Opens) ≤ W.obj.hom.hom ⁻¹ᵁ U := by
     rw [hcq]
@@ -312,7 +314,7 @@ theorem isFlat_of_isFlat_associatedModule
   refine ⟨_, W.obj.hom.hom, κ.flat_of_morphismProperty W.property,
     ((BigFppfOver.toScheme B S hS).map h).base y, ?_, hgle, k, t, Bm, fun i ↦ ?_, fun κ' ↦ ?_⟩
   · rw [hcq]
-    exact congrArg (fun z ↦ (Scheme.Opens.ι U).base z) hy
+    exact congrArg (fun z ↦ (AlgebraicGeometry.Scheme.Opens.ι U).base z) hy
   · exact (pullbackSectionsMap_pullbackSectionHom 𝓗
       ((Over.post (X := B.obj hS) B.inclusion).map ((inclusion B S hS κ).map q)) U hUle hgle
       (s i)).symm.trans (hfac1 i)
@@ -334,7 +336,7 @@ The `only if` half is `AlgebraicGeometry.SmallFlatSite.isFlat_associatedModule_o
 @[stacks 05VG "flat (03ER (3)): 𝓕 ↔ 𝓕^a, small site S_τ at every τ ∈ {smooth, syntomic, fppf} \
 (the small sites extending the source's)"]
 theorem isFlat_associatedModule_iff :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (ringedSite B S hS κ).O)
         ((associatedModule B S hS κ).obj 𝓗) :=
   ⟨isFlat_associatedModule_of_isFlat B S hS κ 𝓗, isFlat_of_isFlat_associatedModule B S hS κ 𝓗⟩
@@ -344,3 +346,4 @@ end SmallFlatSite
 end AlgebraicGeometry
 
 end
+end Stacks

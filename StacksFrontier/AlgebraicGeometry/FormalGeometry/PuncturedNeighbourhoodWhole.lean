@@ -104,7 +104,7 @@ attribute here as a pointer there, not as a gap.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Opposite
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -127,7 +127,7 @@ theorem zeroLocus_maximalIdeal_subset_zeroLocus {I J : Ideal A}
       {closedPoint A}) :
     PrimeSpectrum.zeroLocus ((maximalIdeal A : Ideal A) : Set A) ⊆
       PrimeSpectrum.zeroLocus (J : Set A) := by
-  rw [zeroLocus_maximalIdeal_eq_singleton, ← hV]
+  rw [AlgebraicGeometry.zeroLocus_maximalIdeal_eq_singleton, ← hV]
   exact Set.inter_subset_left
 
 omit [IsNoetherianRing A] in
@@ -138,7 +138,7 @@ theorem zeroLocus_inter_eq_zeroLocus_maximalIdeal {I J : Ideal A}
       {closedPoint A}) :
     PrimeSpectrum.zeroLocus (J : Set A) ∩ PrimeSpectrum.zeroLocus (I : Set A) =
       PrimeSpectrum.zeroLocus ((maximalIdeal A : Ideal A) : Set A) :=
-  hV.trans (zeroLocus_maximalIdeal_eq_singleton A).symm
+  hV.trans (AlgebraicGeometry.zeroLocus_maximalIdeal_eq_singleton A).symm
 
 omit [IsNoetherianRing A] in
 /-- **`V(J) ∩ V(I) = {𝔪}` forces `J ⊆ 𝔪`**, that is: the open `V = Spec A ∖ V(J)` is an open of

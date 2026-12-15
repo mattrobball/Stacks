@@ -49,204 +49,207 @@ defined.
 -- declaration below that needs this carries
 -- `set_option backward.isDefEq.respectTransparency false in`.
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v₁ u₁
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {U : 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {U : 𝒞}
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 /-- A morphism `φ` of `𝒞/U` lies over `f : V ⟶ W` through the forgetful functor exactly when its
 underlying morphism of `𝒞` is `f`, transported along the identifications of the sources and
 targets. -/
-lemma isHomLift_forget_iff {A B : Over U} (φ : A ⟶ B) {V W : 𝒞} (f : V ⟶ W)
+lemma isHomLift_forget_iff {A B : CategoryTheory.Over U} (φ : A ⟶ B) {V W : 𝒞} (f : V ⟶ W)
     (hA : A.left = V) (hB : B.left = W) :
-    (Over.forget U).IsHomLift f φ ↔ φ.left = eqToHom hA ≫ f ≫ eqToHom hB.symm := by
-  refine ⟨fun h ↦ ?_, fun h ↦ IsHomLift.of_fac' _ f φ hA hB h⟩
+    (CategoryTheory.Over.forget U).IsHomLift f φ ↔ φ.left = CategoryTheory.eqToHom hA ≫ f ≫ CategoryTheory.eqToHom hB.symm := by
+  refine ⟨fun h ↦ ?_, fun h ↦ CategoryTheory.IsHomLift.of_fac' _ f φ hA hB h⟩
   have := h
-  exact IsHomLift.fac' (Over.forget U) f φ
+  exact CategoryTheory.IsHomLift.fac' (CategoryTheory.Over.forget U) f φ
 
 /-- A morphism of `𝒞/U` lying over `f` has underlying morphism `f`, up to the identifications of
 its source and target. -/
-private lemma left_eq_of_isHomLift {A B : Over U} {V W : 𝒞} (f : V ⟶ W) (φ : A ⟶ B)
-    (h : (Over.forget U).IsHomLift f φ) :
-    φ.left = eqToHom (IsHomLift.domain_eq (Over.forget U) f φ) ≫ f ≫
-      eqToHom (IsHomLift.codomain_eq (Over.forget U) f φ).symm := by
+private lemma left_eq_of_isHomLift {A B : CategoryTheory.Over U} {V W : 𝒞} (f : V ⟶ W) (φ : A ⟶ B)
+    (h : (CategoryTheory.Over.forget U).IsHomLift f φ) :
+    φ.left = CategoryTheory.eqToHom (CategoryTheory.IsHomLift.domain_eq (CategoryTheory.Over.forget U) f φ) ≫ f ≫
+      CategoryTheory.eqToHom (CategoryTheory.IsHomLift.codomain_eq (CategoryTheory.Over.forget U) f φ).symm := by
   have := h
-  exact IsHomLift.fac' (Over.forget U) f φ
+  exact CategoryTheory.IsHomLift.fac' (CategoryTheory.Over.forget U) f φ
 
 /-- Every morphism of `𝒞/U` is strongly cartesian over the morphism of `𝒞` it lies over. -/
-lemma isStronglyCartesian_forget {A B : Over U} {V W : 𝒞} (f : V ⟶ W) (φ : A ⟶ B)
-    [(Over.forget U).IsHomLift f φ] : (Over.forget U).IsStronglyCartesian f φ where
+lemma isStronglyCartesian_forget {A B : CategoryTheory.Over U} {V W : 𝒞} (f : V ⟶ W) (φ : A ⟶ B)
+    [(CategoryTheory.Over.forget U).IsHomLift f φ] : (CategoryTheory.Over.forget U).IsStronglyCartesian f φ where
   universal_property' := by
     intro C g φ' hlift
     have := hlift
-    have hA : A.left = V := IsHomLift.domain_eq (Over.forget U) f φ
-    have hB : B.left = W := IsHomLift.codomain_eq (Over.forget U) f φ
-    have hφ : φ.left = eqToHom hA ≫ f ≫ eqToHom hB.symm := left_eq_of_isHomLift f φ inferInstance
-    have hφ' : φ'.left = (g ≫ f) ≫ eqToHom hB.symm :=
+    have hA : A.left = V := CategoryTheory.IsHomLift.domain_eq (CategoryTheory.Over.forget U) f φ
+    have hB : B.left = W := CategoryTheory.IsHomLift.codomain_eq (CategoryTheory.Over.forget U) f φ
+    have hφ : φ.left = CategoryTheory.eqToHom hA ≫ f ≫ CategoryTheory.eqToHom hB.symm := left_eq_of_isHomLift f φ inferInstance
+    have hφ' : φ'.left = (g ≫ f) ≫ CategoryTheory.eqToHom hB.symm :=
       (left_eq_of_isHomLift (g ≫ f) φ' hlift).trans (by simp)
-    have hAw : A.hom = φ.left ≫ B.hom := (Over.w φ).symm
-    have hCw : C.hom = φ'.left ≫ B.hom := (Over.w φ').symm
-    have hleft : (g ≫ eqToHom hA.symm) ≫ A.hom = C.hom := by
+    have hAw : A.hom = φ.left ≫ B.hom := (CategoryTheory.Over.w φ).symm
+    have hCw : C.hom = φ'.left ≫ B.hom := (CategoryTheory.Over.w φ').symm
+    have hleft : (g ≫ CategoryTheory.eqToHom hA.symm) ≫ A.hom = C.hom := by
       rw [hAw, hCw, hφ, hφ']; simp
-    refine ⟨Over.homMk (g ≫ eqToHom hA.symm) hleft, ⟨?_, ?_⟩, ?_⟩
+    refine ⟨CategoryTheory.Over.homMk (g ≫ CategoryTheory.eqToHom hA.symm) hleft, ⟨?_, ?_⟩, ?_⟩
     · exact (isHomLift_forget_iff _ g rfl hA).2 (by simp)
-    · exact (Over.forget U).map_injective (by simp [hφ, hφ'])
+    · exact (CategoryTheory.Over.forget U).map_injective (by simp [hφ, hφ'])
     · rintro χ ⟨hχ, -⟩
-      exact (Over.forget U).map_injective
+      exact (CategoryTheory.Over.forget U).map_injective
         (((isHomLift_forget_iff χ g rfl hA).1 hχ).trans (by simp))
 
 /-- `𝒞/U` is a fibred category over `𝒞`: the pullback of `A : 𝒞/U` along `f : V ⟶ A.left` is
 `f ≫ A.hom`, and every morphism of `𝒞/U` is strongly cartesian. -/
-instance isFibered_forget : (Over.forget U).IsFibered :=
+instance isFibered_forget : (CategoryTheory.Over.forget U).IsFibered :=
   .of_exists_isStronglyCartesian fun A V f ↦ by
-    have : (Over.forget U).IsHomLift f (Over.homMk f rfl : Over.mk (f ≫ A.hom) ⟶ A) :=
+    have : (CategoryTheory.Over.forget U).IsHomLift f (CategoryTheory.Over.homMk f rfl : CategoryTheory.Over.mk (f ≫ A.hom) ⟶ A) :=
       (isHomLift_forget_iff _ f rfl rfl).2 (by simp)
-    exact ⟨Over.mk (f ≫ A.hom), Over.homMk f rfl, isStronglyCartesian_forget _ _⟩
+    exact ⟨CategoryTheory.Over.mk (f ≫ A.hom), CategoryTheory.Over.homMk f rfl, isStronglyCartesian_forget _ _⟩
 
 /-! ### The fibres of `𝒞/U ⥤ 𝒞` and the presheaf `h_U` -/
 
 /-- The structure morphism of an object of the fibre of `𝒞/U ⥤ 𝒞` over `V`, read as an element
 `V ⟶ U` of the representable presheaf `h_U`. -/
-def fiberSec {V : 𝒞} (x : (Over.forget U).Fiber V) : V ⟶ U := eqToHom x.property.symm ≫ x.val.hom
+def fiberSec {V : 𝒞} (x : (CategoryTheory.Over.forget U).Fiber V) : V ⟶ U := CategoryTheory.eqToHom x.property.symm ≫ x.val.hom
 
 /-- A morphism of `𝒞/U` between objects of the fibres over `V` and `W` lying over `f : V ⟶ W`
 witnesses that the section of `h_U` attached to its source is the restriction along `f` of the one
 attached to its target. -/
-lemma fiberSec_eq_of_isHomLift {V W : 𝒞} {x : (Over.forget U).Fiber V}
-    {y : (Over.forget U).Fiber W} (f : V ⟶ W) (φ : x.val ⟶ y.val)
-    (hlift : (Over.forget U).IsHomLift f φ) : fiberSec x = f ≫ fiberSec y := by
-  have hφ : φ.left = eqToHom x.property ≫ f ≫ eqToHom y.property.symm :=
+lemma fiberSec_eq_of_isHomLift {V W : 𝒞} {x : (CategoryTheory.Over.forget U).Fiber V}
+    {y : (CategoryTheory.Over.forget U).Fiber W} (f : V ⟶ W) (φ : x.val ⟶ y.val)
+    (hlift : (CategoryTheory.Over.forget U).IsHomLift f φ) : fiberSec x = f ≫ fiberSec y := by
+  have hφ : φ.left = CategoryTheory.eqToHom x.property ≫ f ≫ CategoryTheory.eqToHom y.property.symm :=
     left_eq_of_isHomLift f φ hlift
-  simp only [fiberSec, ← Over.w φ, hφ]
+  simp only [fiberSec, ← CategoryTheory.Over.w φ, hφ]
   simp
 
 /-- Conversely, an equality of sections of `h_U` produces a morphism of `𝒞/U` over `f`. -/
-def homOfFiberSec {V W : 𝒞} {x : (Over.forget U).Fiber V} {y : (Over.forget U).Fiber W}
+def homOfFiberSec {V W : 𝒞} {x : (CategoryTheory.Over.forget U).Fiber V} {y : (CategoryTheory.Over.forget U).Fiber W}
     (f : V ⟶ W) (h : fiberSec x = f ≫ fiberSec y) : x.val ⟶ y.val :=
-  Over.homMk (eqToHom x.property ≫ f ≫ eqToHom y.property.symm) (by
+  CategoryTheory.Over.homMk (CategoryTheory.eqToHom x.property ≫ f ≫ CategoryTheory.eqToHom y.property.symm) (by
     simp only [fiberSec] at h
-    have hassoc : (eqToHom x.property ≫ f ≫ eqToHom y.property.symm) ≫ y.val.hom
-        = eqToHom x.property ≫ f ≫ eqToHom y.property.symm ≫ y.val.hom := by simp
+    have hassoc : (CategoryTheory.eqToHom x.property ≫ f ≫ CategoryTheory.eqToHom y.property.symm) ≫ y.val.hom
+        = CategoryTheory.eqToHom x.property ≫ f ≫ CategoryTheory.eqToHom y.property.symm ≫ y.val.hom := by simp
     rw [hassoc, ← h]
     simp)
 
 /-- The morphism produced by `CategoryTheory.Over.homOfFiberSec` lies over the morphism of `𝒞`
 along which the two sections of `h_U` were compared. -/
-instance isHomLift_homOfFiberSec {V W : 𝒞} {x : (Over.forget U).Fiber V}
-    {y : (Over.forget U).Fiber W} (f : V ⟶ W) (h : fiberSec x = f ≫ fiberSec y) :
-    (Over.forget U).IsHomLift f (homOfFiberSec f h) :=
+instance isHomLift_homOfFiberSec {V W : 𝒞} {x : (CategoryTheory.Over.forget U).Fiber V}
+    {y : (CategoryTheory.Over.forget U).Fiber W} (f : V ⟶ W) (h : fiberSec x = f ≫ fiberSec y) :
+    (CategoryTheory.Over.forget U).IsHomLift f (homOfFiberSec f h) :=
   (isHomLift_forget_iff _ f x.property y.property).2 (by simp [homOfFiberSec])
 
 /-- There is at most one morphism of `𝒞/U` over a given morphism of `𝒞` between two given
 objects. -/
-lemma hom_ext_of_isHomLift {A B : Over U} {V W : 𝒞} (f : V ⟶ W) {φ ψ : A ⟶ B}
-    (hφ : (Over.forget U).IsHomLift f φ) (hψ : (Over.forget U).IsHomLift f ψ) : φ = ψ := by
+lemma hom_ext_of_isHomLift {A B : CategoryTheory.Over U} {V W : 𝒞} (f : V ⟶ W) {φ ψ : A ⟶ B}
+    (hφ : (CategoryTheory.Over.forget U).IsHomLift f φ) (hψ : (CategoryTheory.Over.forget U).IsHomLift f ψ) : φ = ψ := by
   have := hφ
-  exact (Over.forget U).map_injective
+  exact (CategoryTheory.Over.forget U).map_injective
     ((left_eq_of_isHomLift f φ hφ).trans (left_eq_of_isHomLift f ψ hψ).symm)
 
 /-- The fibre of `𝒞/U ⥤ 𝒞` over `V` is thin: its objects are the elements of `h_U(V)` and its
 morphisms are the (unique) witnesses that two of them are equal. -/
-instance fiber_hom_subsingleton {V : 𝒞} (x y : (Over.forget U).Fiber V) :
+instance fiber_hom_subsingleton {V : 𝒞} (x y : (CategoryTheory.Over.forget U).Fiber V) :
     Subsingleton (x ⟶ y) :=
-  ⟨fun φ ψ ↦ Functor.Fiber.hom_ext (hom_ext_of_isHomLift (𝟙 V) φ.property ψ.property)⟩
+  ⟨fun φ ψ ↦ CategoryTheory.Functor.Fiber.hom_ext (hom_ext_of_isHomLift (𝟙 V) φ.property ψ.property)⟩
 
 /-- Two objects of the fibre over `V` are connected by a morphism exactly when they are the same
 element of `h_U(V)`. -/
-lemma fiber_nonempty_hom_iff {V : 𝒞} (x y : (Over.forget U).Fiber V) :
+lemma fiber_nonempty_hom_iff {V : 𝒞} (x y : (CategoryTheory.Over.forget U).Fiber V) :
     Nonempty (x ⟶ y) ↔ fiberSec x = fiberSec y := by
   refine ⟨fun ⟨φ⟩ ↦ ?_, fun h ↦ ⟨⟨homOfFiberSec (𝟙 V) (by simpa using h), inferInstance⟩⟩⟩
   simpa using fiberSec_eq_of_isHomLift (𝟙 V) φ.val φ.property
 
 /-- The object of the fibre of `𝒞/U ⥤ 𝒞` over `V` attached to a section `a : V ⟶ U` of `h_U`. -/
-def fiberOfSec {V : 𝒞} (a : V ⟶ U) : (Over.forget U).Fiber V := ⟨Over.mk a, rfl⟩
+def fiberOfSec {V : 𝒞} (a : V ⟶ U) : (CategoryTheory.Over.forget U).Fiber V := ⟨CategoryTheory.Over.mk a, rfl⟩
 
 /-- `CategoryTheory.Over.fiberOfSec` is a section of `CategoryTheory.Over.fiberSec`. -/
 @[simp]
 lemma fiberSec_fiberOfSec {V : 𝒞} (a : V ⟶ U) : fiberSec (fiberOfSec a) = a :=
-  Category.id_comp a
+  CategoryTheory.Category.id_comp a
 
 /-- The chosen pullback of an object of a fibre of `𝒞/U ⥤ 𝒞` restricts its section of `h_U`. -/
-lemma fiberSec_pullbackFiber {V W : 𝒞} (x : (Over.forget U).Fiber V) (f : W ⟶ V) :
-    fiberSec (Functor.pullbackFiber (Over.forget U) x f) = f ≫ fiberSec x := by
-  exact fiberSec_eq_of_isHomLift f (Functor.IsPreFibered.pullbackMap x.property f) inferInstance
+lemma fiberSec_pullbackFiber {V W : 𝒞} (x : (CategoryTheory.Over.forget U).Fiber V) (f : W ⟶ V) :
+    fiberSec (Functor.pullbackFiber (CategoryTheory.Over.forget U) x f) = f ≫ fiberSec x := by
+  exact fiberSec_eq_of_isHomLift f (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f) inferInstance
 
 /-! ### The morphism presheaves of `𝒞/U ⥤ 𝒞` -/
 
 /-- The presheaf `Mor(x, y)` of `𝒞/U ⥤ 𝒞` takes subsingleton values: the fibres of `𝒞/U ⥤ 𝒞`
 are thin. -/
-instance morPresheaf_subsingleton {V : 𝒞} (x y : (Over.forget U).Fiber V) (g : (Over V)ᵒᵖ) :
-    Subsingleton ((Functor.morPresheaf (Over.forget U) x y).obj g) :=
+instance morPresheaf_subsingleton {V : 𝒞} (x y : (CategoryTheory.Over.forget U).Fiber V) (g : (CategoryTheory.Over V)ᵒᵖ) :
+    Subsingleton ((Functor.morPresheaf (CategoryTheory.Over.forget U) x y).obj g) :=
   fiber_hom_subsingleton _ _
 
 /-- `Mor(x, y)` has a section over `g : W ⟶ V` exactly when the elements of `h_U(V)` attached to
 `x` and to `y` agree after restriction along `g`. -/
-lemma morPresheaf_nonempty_iff {V : 𝒞} (x y : (Over.forget U).Fiber V) (g : Over V) :
-    Nonempty ((Functor.morPresheaf (Over.forget U) x y).obj (op g)) ↔
+lemma morPresheaf_nonempty_iff {V : 𝒞} (x y : (CategoryTheory.Over.forget U).Fiber V) (g : CategoryTheory.Over V) :
+    Nonempty ((Functor.morPresheaf (CategoryTheory.Over.forget U) x y).obj (op g)) ↔
       g.hom ≫ fiberSec x = g.hom ≫ fiberSec y := by
   rw [Functor.morPresheaf_obj, fiber_nonempty_hom_iff, fiberSec_pullbackFiber,
     fiberSec_pullbackFiber]
 
 /-- When `h_U` is a sheaf, sections of `h_U` over `X.left` that agree on the members of a covering
 sieve of `X : 𝒞/V` agree. -/
-lemma comp_eq_of_locally_eq {J : GrothendieckTopology 𝒞}
-    (hJ : Presieve.IsSheaf J (yoneda.obj U)) {V : 𝒞} {X : Over V} (S : Sieve X)
+lemma comp_eq_of_locally_eq {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hJ : CategoryTheory.Presieve.IsSheaf J (CategoryTheory.yoneda.obj U)) {V : 𝒞} {X : CategoryTheory.Over V} (S : CategoryTheory.Sieve X)
     (hS : S ∈ (J.over V) X) {a b : V ⟶ U}
-    (h : ∀ ⦃Z : Over V⦄ ⦃k : Z ⟶ X⦄, S k → Z.hom ≫ a = Z.hom ≫ b) :
+    (h : ∀ ⦃Z : CategoryTheory.Over V⦄ ⦃k : Z ⟶ X⦄, S k → Z.hom ≫ a = Z.hom ≫ b) :
     X.hom ≫ a = X.hom ≫ b := by
   refine (hJ _ ((J.mem_over_iff S).1 hS)).isSeparatedFor.ext ?_
   intro Y k hk
-  simpa using h ((Sieve.overEquiv_iff S k).1 hk)
+  simpa using h ((CategoryTheory.Sieve.overEquiv_iff S k).1 hk)
 
 /-- Condition (2) of Stacks 026F for `𝒞/U ⥤ 𝒞`: when `h_U` is a sheaf, each `Mor(x, y)` is a
 sheaf. -/
-lemma isMorSheaf_forget {J : GrothendieckTopology 𝒞} (hJ : Presieve.IsSheaf J (yoneda.obj U))
-    (V : 𝒞) (x y : (Over.forget U).Fiber V) :
-    Functor.IsMorSheaf (Over.forget U) J V x y := by
-  refine (isSheaf_iff_isSheaf_of_type _ _).2 fun {X} S hS fam _ ↦ ?_
-  obtain ⟨t⟩ : Nonempty ((Functor.morPresheaf (Over.forget U) x y).obj (op X)) :=
+lemma isMorSheaf_forget {J : CategoryTheory.GrothendieckTopology 𝒞} (hJ : CategoryTheory.Presieve.IsSheaf J (CategoryTheory.yoneda.obj U))
+    (V : 𝒞) (x y : (CategoryTheory.Over.forget U).Fiber V) :
+    Functor.IsMorSheaf (CategoryTheory.Over.forget U) J V x y := by
+  refine (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 fun {X} S hS fam _ ↦ ?_
+  obtain ⟨t⟩ : Nonempty ((Functor.morPresheaf (CategoryTheory.Over.forget U) x y).obj (op X)) :=
     (morPresheaf_nonempty_iff x y X).2
       (comp_eq_of_locally_eq hJ S hS fun {Z} {k} hk ↦
         (morPresheaf_nonempty_iff x y Z).1 ⟨fam k hk⟩)
   exact ⟨t, fun _ _ _ ↦ Subsingleton.elim _ _, fun _ _ ↦ Subsingleton.elim _ _⟩
 
 /-- Conversely, if the morphism presheaves of `𝒞/U ⥤ 𝒞` are sheaves then `h_U` is separated. -/
-lemma isSeparatedFor_of_isMorSheaf {J : GrothendieckTopology 𝒞}
-    (hmor : ∀ (V : 𝒞) (x y : (Over.forget U).Fiber V),
-      Functor.IsMorSheaf (Over.forget U) J V x y)
-    {V : 𝒞} (S : Sieve V) (hS : S ∈ J V) :
-    Presieve.IsSeparatedFor (yoneda.obj U) (S : Presieve V) := by
+lemma isSeparatedFor_of_isMorSheaf {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hmor : ∀ (V : 𝒞) (x y : (CategoryTheory.Over.forget U).Fiber V),
+      Functor.IsMorSheaf (CategoryTheory.Over.forget U) J V x y)
+    {V : 𝒞} (S : CategoryTheory.Sieve V) (hS : S ∈ J V) :
+    CategoryTheory.Presieve.IsSeparatedFor (CategoryTheory.yoneda.obj U) (S : CategoryTheory.Presieve V) := by
   intro fam a b ha hb
   have hlocal : ∀ ⦃Y : 𝒞⦄ (k : Y ⟶ V), S k → k ≫ a = k ≫ b := fun {_} k hk ↦ by
     simpa using (ha k hk).trans (hb k hk).symm
-  have hfam : ∀ ⦃Z : Over V⦄ ⦃k : Z ⟶ Over.mk (𝟙 V)⦄,
-      ((Sieve.overEquiv (Over.mk (𝟙 V))).symm S) k →
+  have hfam : ∀ ⦃Z : CategoryTheory.Over V⦄ ⦃k : Z ⟶ CategoryTheory.Over.mk (𝟙 V)⦄,
+      ((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 V))).symm S) k →
         Z.hom ≫ fiberSec (fiberOfSec a) = Z.hom ≫ fiberSec (fiberOfSec b) := by
     intro Z k hk
-    have hZ : Z.hom = k.left := by simpa using (Over.w k).symm
+    have hZ : Z.hom = k.left := by simpa using (CategoryTheory.Over.w k).symm
     simp only [fiberSec_fiberOfSec, hZ]
     exact hlocal k.left hk
-  have famMor : Presieve.FamilyOfElements
-      (Functor.morPresheaf (Over.forget U) (fiberOfSec a) (fiberOfSec b))
-      (((Sieve.overEquiv (Over.mk (𝟙 V))).symm S : Sieve (Over.mk (𝟙 V))) :
-        Presieve (Over.mk (𝟙 V))) :=
+  have famMor : CategoryTheory.Presieve.FamilyOfElements
+      (Functor.morPresheaf (CategoryTheory.Over.forget U) (fiberOfSec a) (fiberOfSec b))
+      (((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 V))).symm S : CategoryTheory.Sieve (CategoryTheory.Over.mk (𝟙 V))) :
+        CategoryTheory.Presieve (CategoryTheory.Over.mk (𝟙 V))) :=
     fun {Z} k hk ↦ ((morPresheaf_nonempty_iff _ _ Z).2 (hfam hk)).some
   have hcompMor : famMor.Compatible := fun _ _ _ _ _ _ _ _ _ _ ↦ Subsingleton.elim _ _
-  obtain ⟨t, -⟩ := (isSheaf_iff_isSheaf_of_type _ _).1
+  obtain ⟨t, -⟩ := (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).1
     (hmor V (fiberOfSec a) (fiberOfSec b)) _
-    (J.overEquiv_symm_mem_over (Over.mk (𝟙 V)) S hS) famMor hcompMor
-  simpa using (morPresheaf_nonempty_iff (fiberOfSec a) (fiberOfSec b) (Over.mk (𝟙 V))).1 ⟨t⟩
+    (J.overEquiv_symm_mem_over (CategoryTheory.Over.mk (𝟙 V)) S hS) famMor hcompMor
+  simpa using (morPresheaf_nonempty_iff (fiberOfSec a) (fiberOfSec b) (CategoryTheory.Over.mk (𝟙 V))).1 ⟨t⟩
 
 /-! ### Descent data for `𝒞/U ⥤ 𝒞` -/
 
 /-- Two objects of a fibre of `𝒞/U ⥤ 𝒞` carrying the same section of `h_U` are isomorphic in the
 fibre. -/
-def fiberIsoOfSecEq {V : 𝒞} {x y : (Over.forget U).Fiber V} (h : fiberSec x = fiberSec y) :
+def fiberIsoOfSecEq {V : 𝒞} {x y : (CategoryTheory.Over.forget U).Fiber V} (h : fiberSec x = fiberSec y) :
     x ≅ y where
   hom := ⟨homOfFiberSec (𝟙 V) (by simpa using h), inferInstance⟩
   inv := ⟨homOfFiberSec (𝟙 V) (by simpa using h.symm), inferInstance⟩
@@ -256,9 +259,9 @@ def fiberIsoOfSecEq {V : 𝒞} {x y : (Over.forget U).Fiber V} (h : fiberSec x =
 /-- The descent datum for `𝒞/U ⥤ 𝒞` on a sieve `R` given by a compatible family of sections of
 `h_U`, whose gluing isomorphisms are the unique witnesses that the restrictions of two members
 agree. -/
-noncomputable def sieveDescentDatumOfFamily {V : 𝒞} (R : Sieve V)
-    (fam : Presieve.FamilyOfElements (yoneda.obj U) (R : Presieve V)) (hfam : fam.Compatible) :
-    Functor.SieveDescentDatum (Over.forget U) R where
+noncomputable def sieveDescentDatumOfFamily {V : 𝒞} (R : CategoryTheory.Sieve V)
+    (fam : CategoryTheory.Presieve.FamilyOfElements (CategoryTheory.yoneda.obj U) (R : CategoryTheory.Presieve V)) (hfam : fam.Compatible) :
+    Functor.SieveDescentDatum (CategoryTheory.Over.forget U) R where
   obj {_} f hf := fiberOfSec (fam f hf)
   iso := by
     intro W₁ W₂ Z f hf g hg ε ε' heq
@@ -269,14 +272,14 @@ noncomputable def sieveDescentDatumOfFamily {V : 𝒞} (R : Sieve V)
   iso_pullback := by intros; exact Subsingleton.elim _ _
 
 /-- The family of sections of `h_U` underlying a descent datum for `𝒞/U ⥤ 𝒞`. -/
-def famOfSieveDescentDatum {V : 𝒞} {R : Sieve V}
-    (D : Functor.SieveDescentDatum (Over.forget U) R) :
-    Presieve.FamilyOfElements (yoneda.obj U) (R : Presieve V) :=
+def famOfSieveDescentDatum {V : 𝒞} {R : CategoryTheory.Sieve V}
+    (D : Functor.SieveDescentDatum (CategoryTheory.Over.forget U) R) :
+    CategoryTheory.Presieve.FamilyOfElements (CategoryTheory.yoneda.obj U) (R : CategoryTheory.Presieve V) :=
   fun _ f hf ↦ fiberSec (D.obj f hf)
 
 /-- The family of sections of `h_U` underlying a descent datum is compatible. -/
-lemma famOfSieveDescentDatum_compatible {V : 𝒞} {R : Sieve V}
-    (D : Functor.SieveDescentDatum (Over.forget U) R) :
+lemma famOfSieveDescentDatum_compatible {V : 𝒞} {R : CategoryTheory.Sieve V}
+    (D : Functor.SieveDescentDatum (CategoryTheory.Over.forget U) R) :
     (famOfSieveDescentDatum D).Compatible := by
   intro Y₁ Y₂ Z g₁ g₂ f₁ f₂ h₁ h₂ hcomm
   have h := (fiber_nonempty_hom_iff _ _).1 ⟨(D.iso h₁ h₂ g₁ g₂ hcomm).hom⟩
@@ -286,9 +289,9 @@ lemma famOfSieveDescentDatum_compatible {V : 𝒞} {R : Sieve V}
 set_option backward.isDefEq.respectTransparency false in
 /-- Condition (3) of Stacks 026F for `𝒞/U ⥤ 𝒞`: when `h_U` is a sheaf, every descent datum for
 `𝒞/U ⥤ 𝒞` is effective. -/
-lemma hasEffectiveDescent_forget {J : GrothendieckTopology 𝒞}
-    (hJ : Presieve.IsSheaf J (yoneda.obj U)) :
-    Functor.HasEffectiveDescent (Over.forget U) J := by
+lemma hasEffectiveDescent_forget {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hJ : CategoryTheory.Presieve.IsSheaf J (CategoryTheory.yoneda.obj U)) :
+    Functor.HasEffectiveDescent (CategoryTheory.Over.forget U) J := by
   intro V R hR D
   obtain ⟨a, ha, -⟩ := hJ R hR _ (famOfSieveDescentDatum_compatible D)
   have hsec : ∀ ⦃W : 𝒞⦄ (f : W ⟶ V) (hf : R f),
@@ -299,22 +302,22 @@ lemma hasEffectiveDescent_forget {J : GrothendieckTopology 𝒞}
     infer_instance
   · intro W₁ W₂ Z f hf g hg ε ε' heq
     refine hom_ext_of_isHomLift (ε' ≫ g) ?_ ?_
-    · have hL : (Over.forget U).IsHomLift (𝟙 Z ≫ ε' ≫ g)
-          (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-            Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫
+    · have hL : (CategoryTheory.Over.forget U).IsHomLift (𝟙 Z ≫ ε' ≫ g)
+          (CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+            CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫
               homOfFiberSec g (hsec g hg)) := inferInstance
       simpa using hL
-    · have hR' : (Over.forget U).IsHomLift (ε ≫ f)
-          (Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε ≫
+    · have hR' : (CategoryTheory.Over.forget U).IsHomLift (ε ≫ f)
+          (CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε ≫
             homOfFiberSec f (hsec f hf)) := inferInstance
       rwa [heq] at hR'
 
 /-- Let `(𝒞, J)` be a site and let `U` be an object of `𝒞`. The localization `j_U : 𝒞/U ⥤ 𝒞` is a
 stack over `𝒞` if and only if the representable presheaf `h_U` is a sheaf. -/
 @[stacks 04WU]
-theorem isStack_forget_iff_isSheaf (J : GrothendieckTopology 𝒞) :
-    (Over.forget U).IsStack J ↔ Presheaf.IsSheaf J (yoneda.obj U) := by
-  rw [isSheaf_iff_isSheaf_of_type]
+theorem isStack_forget_iff_isSheaf (J : CategoryTheory.GrothendieckTopology 𝒞) :
+    (Functor.IsStack (CategoryTheory.Over.forget U) J) ↔ CategoryTheory.Presheaf.IsSheaf J (CategoryTheory.yoneda.obj U) := by
+  rw [CategoryTheory.isSheaf_iff_isSheaf_of_type]
   refine ⟨fun h {V} S hS fam hfam ↦ ?_,
     fun hJ ↦ ⟨isFibered_forget, isMorSheaf_forget hJ, hasEffectiveDescent_forget hJ⟩⟩
   obtain ⟨x, ζ, hcart, -⟩ := h.hasEffectiveDescent S hS (sieveDescentDatumOfFamily S fam hfam)
@@ -327,3 +330,4 @@ theorem isStack_forget_iff_isSheaf (J : GrothendieckTopology 𝒞) :
 end Over
 
 end CategoryTheory
+end Stacks

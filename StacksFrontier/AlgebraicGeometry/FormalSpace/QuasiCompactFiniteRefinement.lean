@@ -63,15 +63,17 @@ universe of the site does not need.
 * [Stacks Project, Tag 0AJ9](https://stacks.math.columbia.edu/tag/0AJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Relative surjectivity and surjectivity on points, in a larger value universe -/
 
@@ -88,13 +90,13 @@ theorem surjective_pointsMapULift_of_relative_surjective
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (hF : IsAlgebraicSpaceULift.{w} B S hS F)
     {T : BigFppfOver B S hS} (a : (uliftYoneda.{w}).obj T ⟶ F)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a) :
     Function.Surjective (pointsMapULift.{w} B S hS ((uliftYoneda.{w}).obj T) a) := by
   obtain ⟨F', -, ⟨e⟩⟩ := exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hF
   obtain ⟨a', ha'⟩ := exists_whiskerRight_eq B S hS (F := yoneda.obj T) (a ≫ e.inv)
   have hrel : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         (Functor.whiskerRight a' uliftFunctor.{w}) := by
     rw [ha']
@@ -119,7 +121,7 @@ what is added is that relative surjectivity of it gives surjectivity on points. 
 theorem exists_etale_chart_surjective_pointsULift
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (hF : IsAlgebraicSpaceULift.{w} B S hS F) :
     ∃ (V : BigFppfOver B S hS) (β : (uliftYoneda.{w}).obj V ⟶ F),
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) β ∧
       Function.Surjective (pointsMapULift.{w} B S hS ((uliftYoneda.{w}).obj V) β) := by
   obtain ⟨V, β, hsurj, hetale⟩ := hF.exists_atlas
@@ -128,10 +130,11 @@ theorem exists_etale_chart_surjective_pointsULift
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopologyULift
 
@@ -158,7 +161,7 @@ theorem exists_finite_jointly_surjective_of_isQuasiCompactSpaceULift
     (hetale : ∀ j, IsRepresentableEtale B S hS (f j))
     (hsurjective : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     ∃ t : Finset I, ∀ p : Space.pointsULift.{u + 1} B S hS X.obj,
       ∃ j ∈ t, ∃ z : Space.pointsULift.{u + 1} B S hS (Xi j).obj,
         Space.pointsMapULift.{u + 1} B S hS (Xi j).obj (f j).hom z = p := by
@@ -188,7 +191,7 @@ theorem exists_finite_jointly_surjective_of_isQuasiCompactSpaceULift
     refine Set.mem_iUnion.2 ⟨j, w, ?_⟩
     rw [Space.pointsMapULift_comp_apply, hw, hv]
   -- the point space of an affine chart is quasi-compact
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
   have _ : CompactSpace (Space.pointsULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj U)) :=
     Space.compactSpace_pointsULift_uliftYoneda B S hS U inferInstance
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover C hCopen fun q _ ↦ hCcover q
@@ -200,18 +203,19 @@ theorem exists_finite_jointly_surjective_of_isQuasiCompactSpaceULift
   have hqp : Space.pointsMapULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj U) ξ q = p := by
     rw [hξ, Space.pointsMapULift_comp_apply, hq, hpred]
   obtain ⟨j, hjt, v, hv⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ q))
-  set r : Space.pointsULift.{u + 1} B S hS (pullback ξ (f j).hom) :=
+  set r : Space.pointsULift.{u + 1} B S hS (Limits.pullback ξ (f j).hom) :=
     Space.pointsMapULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj (V j)) (β j) v
-  have hrq : Space.pointsMapULift.{u + 1} B S hS (pullback ξ (f j).hom)
+  have hrq : Space.pointsMapULift.{u + 1} B S hS (Limits.pullback ξ (f j).hom)
       (pullback.fst ξ (f j).hom) r = q :=
     (Space.pointsMapULift_comp_apply B S hS (β j) (pullback.fst ξ (f j).hom) v).symm.trans hv
-  refine ⟨j, hjt, Space.pointsMapULift.{u + 1} B S hS (pullback ξ (f j).hom)
+  refine ⟨j, hjt, Space.pointsMapULift.{u + 1} B S hS (Limits.pullback ξ (f j).hom)
     (pullback.snd ξ (f j).hom) r, ?_⟩
   have hfin : Space.pointsMapULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj U) ξ
-      (Space.pointsMapULift.{u + 1} B S hS (pullback ξ (f j).hom)
+      (Space.pointsMapULift.{u + 1} B S hS (Limits.pullback ξ (f j).hom)
         (pullback.fst ξ (f j).hom) r) = p := by rw [hrq]; exact hqp
   exact (Space.pointsMapULift_apply_comm B S hS pullback.condition r).symm.trans hfin
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

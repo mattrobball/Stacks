@@ -46,13 +46,15 @@ images in `𝒳`, up to universe lifts.
 * [Stacks Project, Tag 02ZB](https://stacks.math.columbia.edu/tag/02ZB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section FullyFaithful
 
@@ -68,27 +70,27 @@ abbrev fiberImageOfComp (x : p'.Fiber U) : p.Fiber U :=
 /-- **The images of the chosen cartesian lifts.** For a functor `F` with `F ⋙ p = p'` into a
 category fibred in groupoids, the images under `F` of the chosen cartesian lifts of `x` form a
 system of cartesian lifts of the image of `x`. -/
-def imageLiftSystem [p'.IsFibered] (hp : p.IsFiberedInGroupoids) (x : p'.Fiber U) :
-    Functor.CartesianLiftSystem p (fiberImageOfComp F hF x) where
-  obj f := F.obj (Functor.pullbackFiber p' x f.hom).val
+def imageLiftSystem [p'.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : p'.Fiber U) :
+    CategoryTheory.Functor.CartesianLiftSystem p (fiberImageOfComp F hF x) where
+  obj f := F.obj (CategoryTheory.Functor.pullbackFiber p' x f.hom).val
   hom f := F.map (Functor.IsPreFibered.pullbackMap x.property f.hom)
   isStronglyCartesian f :=
     haveI := (isHomLift_map_iff_of_comp_eq hF f.hom
       (Functor.IsPreFibered.pullbackMap x.property f.hom)).2 inferInstance
     hp.isStronglyCartesian_homLift _ _
-  trans h := F.map (Functor.pullbackFiberMap p' x h)
+  trans h := F.map (CategoryTheory.Functor.pullbackFiberMap p' x h)
   trans_isHomLift h := (isHomLift_map_iff_of_comp_eq hF _ _).2 inferInstance
-  trans_hom h := by rw [← F.map_comp, Functor.pullbackFiberMap_fac]
+  trans_hom h := by rw [← F.map_comp, CategoryTheory.Functor.pullbackFiberMap_fac]
 
-variable [F.Full] [F.Faithful] [p'.IsFibered] [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+variable [F.Full] [F.Faithful] [p'.IsFibered] [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The sections of `Mor(x, y)` are those of `Mor(F x, F y)`**, for a fully faithful functor `F`
 with `F ⋙ p = p'` into a category fibred in groupoids: both are the morphisms out of the chosen
 lift of `x` along `f` into `y` lying over `f`, read in `𝒳'` and through `F` in `𝒳`. -/
 def morPresheafEquivOfFullyFaithful (x y : p'.Fiber U) (f : Over U) :
-    (Functor.pullbackFiber p' x f.hom ⟶ Functor.pullbackFiber p' y f.hom) ≃
-      (Functor.pullbackFiber p (fiberImageOfComp F hF x) f.hom ⟶
-        Functor.pullbackFiber p (fiberImageOfComp F hF y) f.hom) :=
+    (CategoryTheory.Functor.pullbackFiber p' x f.hom ⟶ CategoryTheory.Functor.pullbackFiber p' y f.hom) ≃
+      (CategoryTheory.Functor.pullbackFiber p (fiberImageOfComp F hF x) f.hom ⟶
+        CategoryTheory.Functor.pullbackFiber p (fiberImageOfComp F hF y) f.hom) :=
   ((C1590Private.chosenLiftSystem p' x).morPresheafEquiv y f).trans
     ((Equiv.subtypeEquiv (Functor.FullyFaithful.ofFullyFaithful F).homEquiv
       (fun φ => (isHomLift_map_iff_of_comp_eq hF f.hom φ).symm)).trans
@@ -97,7 +99,7 @@ def morPresheafEquivOfFullyFaithful (x y : p'.Fiber U) (f : Over U) :
 /-- The morphism out of the image of the chosen lift attached to the image of a section is the
 image of the morphism attached to the section. -/
 theorem morPresheafEquiv_morPresheafEquivOfFullyFaithful (x y : p'.Fiber U) (f : Over U)
-    (m : Functor.pullbackFiber p' x f.hom ⟶ Functor.pullbackFiber p' y f.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber p' x f.hom ⟶ CategoryTheory.Functor.pullbackFiber p' y f.hom) :
     ((imageLiftSystem F hF hp x).morPresheafEquiv (fiberImageOfComp F hF y) f
         (morPresheafEquivOfFullyFaithful F hF hp x y f m)).val =
       F.map ((C1590Private.chosenLiftSystem p' x).morPresheafEquiv y f m).val :=
@@ -107,22 +109,22 @@ theorem morPresheafEquiv_morPresheafEquivOfFullyFaithful (x y : p'.Fiber U) (f :
 of `Mor(x, y)` and `Mor(F x, F y)`. -/
 theorem morPresheafEquivOfFullyFaithful_morRestrict (x y : p'.Fiber U) {f₁ f₂ : Over U}
     (h : f₁ ⟶ f₂)
-    (m : Functor.pullbackFiber p' x f₂.hom ⟶ Functor.pullbackFiber p' y f₂.hom) :
-    morPresheafEquivOfFullyFaithful F hF hp x y f₁ (Functor.morRestrict p' x y h m) =
-      Functor.morRestrict p _ _ h (morPresheafEquivOfFullyFaithful F hF hp x y f₂ m) := by
+    (m : CategoryTheory.Functor.pullbackFiber p' x f₂.hom ⟶ CategoryTheory.Functor.pullbackFiber p' y f₂.hom) :
+    morPresheafEquivOfFullyFaithful F hF hp x y f₁ (CategoryTheory.Functor.morRestrict p' x y h m) =
+      CategoryTheory.Functor.morRestrict p _ _ h (morPresheafEquivOfFullyFaithful F hF hp x y f₂ m) := by
   apply ((imageLiftSystem F hF hp x).morPresheafEquiv (fiberImageOfComp F hF y) f₁).injective
   apply Subtype.ext
-  rw [Functor.CartesianLiftSystem.morPresheafEquiv_morRestrict,
+  rw [CategoryTheory.Functor.CartesianLiftSystem.morPresheafEquiv_morRestrict,
     morPresheafEquiv_morPresheafEquivOfFullyFaithful,
     morPresheafEquiv_morPresheafEquivOfFullyFaithful,
-    Functor.CartesianLiftSystem.morPresheafEquiv_morRestrict, F.map_comp]
+    CategoryTheory.Functor.CartesianLiftSystem.morPresheafEquiv_morRestrict, F.map_comp]
   rfl
 
 /-- **`Mor(x, y)` is preserved by a fully faithful functor strictly over the base** into a
 category fibred in groupoids, up to universe lifts. -/
 def morPresheafULiftIsoOfFullyFaithful (x y : p'.Fiber U) :
-    Functor.morPresheaf p' x y ⋙ uliftFunctor.{v₂} ≅
-      Functor.morPresheaf p (fiberImageOfComp F hF x) (fiberImageOfComp F hF y) ⋙
+    CategoryTheory.Functor.morPresheaf p' x y ⋙ uliftFunctor.{v₂} ≅
+      CategoryTheory.Functor.morPresheaf p (fiberImageOfComp F hF x) (fiberImageOfComp F hF y) ⋙
         uliftFunctor.{v₃} :=
   NatIso.ofComponents
     (fun f => Equiv.toIso (Equiv.ulift.trans
@@ -134,9 +136,9 @@ def morPresheafULiftIsoOfFullyFaithful (x y : p'.Fiber U) :
 /-- **`Isom(x, y)` is preserved by a fully faithful functor strictly over the base** between
 categories fibred in groupoids, up to universe lifts: the isomorphism presheaf of `x` and `y`
 is that of their images. -/
-def isomPresheafULiftIsoOfFullyFaithful (hp' : p'.IsFiberedInGroupoids) (x y : p'.Fiber U) :
-    p'.isomPresheaf x y ⋙ uliftFunctor.{v₂} ≅
-      p.isomPresheaf (fiberImageOfComp F hF x) (fiberImageOfComp F hF y) ⋙ uliftFunctor.{v₃} :=
+def isomPresheafULiftIsoOfFullyFaithful (hp' : (CategoryTheory.Functor.IsFiberedInGroupoids p')) (x y : p'.Fiber U) :
+    (CategoryTheory.Functor.isomPresheaf p' x y) ⋙ uliftFunctor.{v₂} ≅
+      (CategoryTheory.Functor.isomPresheaf p (fiberImageOfComp F hF x) (fiberImageOfComp F hF y)) ⋙ uliftFunctor.{v₃} :=
   Functor.isoWhiskerRight (isomPresheafIsoMorPresheaf p' hp' x y) _ ≪≫
     morPresheafULiftIsoOfFullyFaithful F hF hp x y ≪≫
     Functor.isoWhiskerRight (isomPresheafIsoMorPresheaf p hp _ _).symm _
@@ -146,8 +148,9 @@ end FullyFaithful
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] complexesCategory
 
@@ -172,7 +175,7 @@ theorem exists_isomPresheaf_qcqs_smallModel_of_isom (D : ComplexesSituation B S 
         (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (G ⋙ uliftFunctor.{u, u} ≅
           ((Over.iteratedSliceBackward U).op ⋙
-            (complexesAlgebraicStack D h).val.val.p.isomPresheaf x x') ⋙ uliftFunctor.{u, u}) ∧
+            (CategoryTheory.Functor.isomPresheaf (complexesAlgebraicStack D h).val.val.p x x')) ⋙ uliftFunctor.{u, u}) ∧
         quasiCompactQuasiSeparated B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨G, hG⟩)) := by
@@ -199,7 +202,7 @@ theorem exists_isomPresheaf_qcqs_smallModel_of_isom (D : ComplexesSituation B S 
     (complexesCFG D).isFiberedInGroupoids (complexesAlgebraicStack D h).val.isFiberedInGroupoids
     x x'
   let e' : G ⋙ uliftFunctor.{u + 1, u} ≅ ((Over.iteratedSliceBackward U).op ⋙
-      (complexesAlgebraicStack D h).val.val.p.isomPresheaf x x') ⋙ uliftFunctor.{u + 1, u} :=
+      (CategoryTheory.Functor.isomPresheaf (complexesAlgebraicStack D h).val.val.p x x')) ⋙ uliftFunctor.{u + 1, u} :=
     e ≪≫ Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ t.symm ≪≫
       (Functor.associator _ _ _).symm
   let e'' := ((Functor.FullyFaithful.ofFullyFaithful uliftFunctor.{u + 1, u}).whiskeringRight
@@ -227,3 +230,4 @@ theorem isQuasiSeparated_complexesStructureMorphism_of_isom (D : ComplexesSituat
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

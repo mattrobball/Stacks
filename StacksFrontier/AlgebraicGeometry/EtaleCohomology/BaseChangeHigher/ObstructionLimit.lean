@@ -362,7 +362,7 @@ private theorem obstructionLift_eq_comp {Y' W' : Scheme.{u}} {h' : Y' ⟶ X_V} {
       Category.comp_id])
     (by rw [obstructionLift_snd, Category.assoc, hy', hae])
 
-variable (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : GeometricPoint X_V)
+variable (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : AlgebraicGeometry.GeometricPoint X_V)
   (ξ : obstructionStalk h₀ e₀ F₀ r x)
 
 /-- **The property `P(W)` of [Stacks, Tag 0F07] can be tested on any cartesian square**
@@ -391,8 +391,8 @@ theorem obstructionSurvives_iff_of_isPullback :
   have hy : obstructionLift sq₀ π sq = ψ.hom ≫ y' :=
     obstructionLift_eq_comp sq₀ π sq π ψ.hom y' hψh hyh'
       (by rw [← Category.assoc, hψe, Category.comp_id]) hy'
-  have : UniversalHomeomorphism ψ.hom := universalHomeomorphism_of_isIso _
-  have : UniversalHomeomorphism (𝟙 W) := universalHomeomorphism_of_isIso _
+  have : AlgebraicGeometry.UniversalHomeomorphism ψ.hom := AlgebraicGeometry.universalHomeomorphism_of_isIso _
+  have : AlgebraicGeometry.UniversalHomeomorphism (𝟙 W) := AlgebraicGeometry.universalHomeomorphism_of_isIso _
   exact (forall_stalk_ne_iff_of_universalHomeomorphism h e π (π ≫ g₀) h' e' π (π ≫ g₀) (𝟙 W)
     (Category.id_comp π).symm ψ.hom hψh hψe (obstructionLift sq₀ π sq) y'
     (obstructionLift_snd sq₀ π sq) hy' (obstructionLift_fst sq₀ π sq) hyh' hy sq.w sq'.w
@@ -458,7 +458,7 @@ section Limit
 attribute [local instance] HasDerivedCategory.standard
 
 variable {V X_V T₀ : Scheme.{u}} (fV : X_V ⟶ V) (g₀ : T₀ ⟶ V)
-  (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : GeometricPoint X_V)
+  (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : AlgebraicGeometry.GeometricPoint X_V)
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I] {D : Iᵒᵖ ⥤ Scheme.{u}}
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)] {c : Cone D} (hc : IsLimit c)
   (π : c.pt ⟶ T₀) (πi : ∀ i, D.obj i ⟶ T₀)
@@ -595,7 +595,7 @@ theorem FixedBaseHigherDirectImage.exists_stalk_transitionMap_eq_zero {I : Type 
     (ι : ∀ i, (smallEtalePullbackAb (cE.π.app i)).obj (F.obj i) ⟶ 𝓕)
     (hι : LimitHigherDirectImage.IsPullbackCocone cE F ι)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation cE 𝓕 F ι)
-    (x : GeometricPoint X) {i : Iᵒᵖ}
+    (x : AlgebraicGeometry.GeometricPoint X) {i : Iᵒᵖ}
     (z : (smallEtaleStalkAb x.hom).obj (FixedBaseHigherDirectImage.stage hX r F i))
     (hz : (smallEtaleStalkAb x.hom).map
       (FixedBaseHigherDirectImage.projectionMap hX r cE hXW 𝓕 F ι i (hXw i)) z = 0) :
@@ -625,7 +625,7 @@ theorem map_apply_eq_of_eq_comp {𝒞 : Type*} [Category* 𝒞] (S : 𝒞 ⥤ Ab
   rw [h, Functor.map_comp, ConcreteCategory.comp_apply]
 
 variable {X_V T₀ : Scheme.{u}} (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ)
-  (x : GeometricPoint X_V) {I : Type u} [Preorder I] {D : Iᵒᵖ ⥤ Scheme.{u}} {c : Cone D}
+  (x : AlgebraicGeometry.GeometricPoint X_V) {I : Type u} [Preorder I] {D : Iᵒᵖ ⥤ Scheme.{u}} {c : Cone D}
   (π : c.pt ⟶ T₀) (πi : ∀ i, D.obj i ⟶ T₀)
   (hπi : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), D.map a ≫ πi j = πi i) (hπ : ∀ i, c.π.app i ≫ πi i = π)
   {E : Iᵒᵖ ⥤ Scheme.{u}} {cE : Cone E} (e : E ⟶ D) (eW : cE.pt ⟶ c.pt)
@@ -877,7 +877,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {V X_V T₀ Y₀ : Scheme.{u}} {fV : X_V ⟶ V} {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V}
   {e₀ : Y₀ ⟶ T₀} (sq₀ : IsPullback h₀ e₀ fV g₀) (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1})
-  (r : ℕ) (x : GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x)
+  (r : ℕ) (x : AlgebraicGeometry.GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x)
 
 section Transfer
 

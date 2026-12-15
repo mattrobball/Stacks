@@ -40,15 +40,17 @@ file proves it at the source's hypotheses, by the source's proof: the equivalenc
 * [Stacks Project, Tag 0GC0](https://stacks.math.columbia.edu/tag/0GC0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **The ring-level chart-type input, from Stacks 0AKX for the adic\* property.** Every
@@ -119,3 +121,4 @@ theorem isLocallyOfFiniteType_tfae_of_isLocallyAdicStar {X Y : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

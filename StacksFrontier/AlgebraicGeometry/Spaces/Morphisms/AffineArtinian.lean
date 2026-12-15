@@ -54,9 +54,10 @@ discrete source.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -172,3 +173,4 @@ theorem isAffineHom_of_isArtinianRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

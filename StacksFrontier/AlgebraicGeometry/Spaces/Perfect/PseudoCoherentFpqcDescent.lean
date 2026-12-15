@@ -47,6 +47,7 @@ of scheme sources (`AlgebraicGeometry.Space.isPseudoCoherentFrom_of_isFpqcCoveri
 * [Stacks Project, Lemma 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -56,15 +57,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The three steps of the reduction -/
 
@@ -106,8 +108,8 @@ def FpqcDescentOfPseudoCoherenceOnSchemes
     (∀ i, ∃ Z : BigFppfOver B S hS, Nonempty ((T i).obj ≅ yoneda.obj Z)) →
       IsFpqcCovering B S hS (fun i => (g i).hom) →
       ∀ (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (m : ℤ),
-        (∀ n : ℤ, ((DerivedCategory.homologyFunctor
-          (Modules.{u, u} B S hS X.obj X.property) n).obj E).IsQuasicoherentOnSite) →
+        (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+          (Modules.{u, u} B S hS X.obj X.property) n).obj E))) →
         (∀ i, haveI := hL (g i)
           (smallEtaleRingedSite B S hS (T i).obj (T i).property).IsPseudoCoherentFrom
             ((smallEtaleDerivedModulePullback B S hS (g i)).obj E) m) →
@@ -146,8 +148,8 @@ theorem isPseudoCoherentFrom_iff_forall_fpqcCovering
     {I : Type v} {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i => (f i).hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) n).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) n).obj E)))
     (m : ℤ) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E m ↔
       ∀ i, haveI := hL (f i)
@@ -168,3 +170,4 @@ theorem isPseudoCoherentFrom_iff_forall_fpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

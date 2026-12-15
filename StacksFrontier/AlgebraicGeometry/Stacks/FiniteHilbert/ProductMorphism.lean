@@ -120,30 +120,32 @@ one universe higher than `𝒴`. The two constructions agree whenever the univer
 * [Stacks Project, Tag 05YH](https://stacks.math.columbia.edu/tag/05YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertCategory
   finiteHilbertCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- The structure functor of the product `ℋ_d(𝒳) × 𝒴` over the big fppf site. -/
 def absoluteHilbertTargetProductProjection :
-    TwoFibreProductOver
+    CategoryTheory.TwoFibreProductOver
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       𝒴.toBasedCategory.p (𝟭 (BigFppfOver B S hS))
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       𝒴.toBasedCategory.p ⥤ BigFppfOver B S hS :=
-  TwoFibreProductOver.structureFunctor _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _
 
 /-- The product `ℋ_d(𝒳) × 𝒴` as a category over the big fppf site. -/
 def absoluteHilbertTargetProduct : BasedCategory (BigFppfOver B S hS) :=
@@ -153,11 +155,11 @@ def absoluteHilbertTargetProduct : BasedCategory (BigFppfOver B S hS) :=
 
 /-- **The product `ℋ_d(𝒳) × 𝒴` is fibred in groupoids** over the big fppf site. -/
 theorem isFiberedInGroupoids_absoluteHilbertTargetProductProjection :
-    (absoluteHilbertTargetProductProjection
-      (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (absoluteHilbertTargetProductProjection
+      (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴))) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     isFiberedInGroupoids_absoluteHilbertProjection
-    𝒴.isStackInGroupoids.isFiberedInGroupoids Functor.isFiberedInGroupoids_id
+    𝒴.isStackInGroupoids.isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id
     (Functor.comp_id _) (Functor.comp_id _)
 
 /-- The comparison equality of the two legs of Equation 05WD: both are 1-morphisms over the
@@ -190,7 +192,7 @@ noncomputable def forgetToProduct :
       absoluteHilbertTargetProduct
         (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) where
   toFunctor :=
-    TwoFibreProductOver.lift
+    CategoryTheory.TwoFibreProductOver.lift
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       𝒴.toBasedCategory.p (𝟭 (BigFppfOver B S hS))
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
@@ -203,7 +205,7 @@ noncomputable def forgetToProduct :
       (eqToIso (forgetRelativeStructure_w_trans_forgetTarget_w_symm
         (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)))
       isHomLift_forgetProductComparison
-  w := TwoFibreProductOver.lift_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..
 
 /-- **The first component of the 1-morphism of Equation 05WD is the first leg**: the pairing
 followed by the projection to `ℋ_d(𝒳)` is
@@ -211,7 +213,7 @@ followed by the projection to `ℋ_d(𝒳)` is
 theorem forgetToProduct_comp_fst :
     (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)).toFunctor ⋙
-      TwoFibreProductOver.fst
+      CategoryTheory.TwoFibreProductOver.fst
         (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
         𝒴.toBasedCategory.p (𝟭 (BigFppfOver B S hS))
         (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
@@ -225,7 +227,7 @@ followed by the projection to `𝒴` is `AlgebraicGeometry.Stack.forgetTarget`, 
 theorem forgetToProduct_comp_snd :
     (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)).toFunctor ⋙
-      TwoFibreProductOver.snd
+      CategoryTheory.TwoFibreProductOver.snd
         (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
         𝒴.toBasedCategory.p (𝟭 (BigFppfOver B S hS))
         (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
@@ -243,8 +245,8 @@ theorem AbsoluteHilbert.Object.obj_map_over (P : AbsoluteHilbert.Object B S hS d
 
 /-- The target stack `𝒴`, viewed as an object of the 2-category of categories fibred in
 groupoids over the big fppf site of `S`. -/
-abbrev targetCFG : CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids
+abbrev targetCFG : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids
 
 /-- **The Isom space of the proof of Stacks 05YH is an algebraic space over the cover.** Let
 `P = (Z ⟶ U, x)` be an object of `ℋ_d(𝒳)` and let `yZ` be an object of `𝒴` over the cover `Z`
@@ -263,9 +265,9 @@ theorem exists_isAlgebraicSpace_isomPresheaf_cover [𝒴.toBasedCategory.p.IsFib
     ∃ A : (BigFppfOver B P.Z.left.obj P.Z.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B P.Z.left.obj P.Z.left.property A ∧
         Nonempty (A ⋙ uliftFunctor.{v₂, u} ≅
-          ((Over.iteratedSliceBackward P.Z).op ⋙ 𝒴.toBasedCategory.p.isomPresheaf
+          ((Over.iteratedSliceBackward P.Z).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.toBasedCategory.p
               (Functor.Fiber.mk hyZ)
-              (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) ⋙
+              (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)))) ⋙
             uliftFunctor.{u, v₂}) :=
   (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS _).1 hΔ P.Z _ _
 
@@ -287,3 +289,4 @@ abbrev IsRepresentableByAlgebraicSpacesForgetToProduct : Prop :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

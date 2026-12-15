@@ -62,6 +62,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,7 +73,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe v u
 
@@ -85,7 +86,7 @@ variable (S : GlobalCrystallineSituation.{u})
 /-- The structure sheaf `𝒪_{X/S}` of `Cris(X/S)` as a sheaf of rings, over which the sheaves of
 `𝒪_{X/S}`-modules below are taken. -/
 abbrev crisStructureRingSheaf : Sheaf (smallTopology S) RingCat.{u} :=
-  _root_.Crystalline.ringSheaf.{u, u, u + 1} (J := smallTopology S) (commStructureSheaf S)
+  ringSheaf.{u, u, u + 1} (J := smallTopology S) (commStructureSheaf S)
 
 /-- The ring of sections of `𝒪_{X/S}` over an object of `Cris(X/S)` is the ring of global sections
 of its ambient scheme. -/
@@ -231,3 +232,5 @@ theorem existsUnique_crisDesc (F : SheafOfModules.{u + 1} (crisStructureRingShea
   existsUnique_siteDPDesc.{u + 1, u + 1, u, u} (crisBaseMap S) (crisDividedPowers S) F D hD
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

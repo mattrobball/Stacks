@@ -35,13 +35,15 @@ henselianity of the stalks and the locality of `g♯` are used, through Stacks 0
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -70,32 +72,32 @@ variable (x : GeometricPoint B S hS X.obj)
 ring map `Γ(U, 𝒪_U) ⟶ 𝒪_{X,x̄}`. -/
 def germRingHom (U : SmallEtale B S hS X.obj) (ū : (sitePt x).fiber.obj U) :
     Γ(chartSch U, ⊤) →+* structureStalk x where
-  toFun b := (sitePt x).toPresheafFiber U ū (ringSheaf (ringO X)).obj b
+  toFun b := (sitePt x).toPresheafFiber U ū (CategoryTheory.Sheaf.ringSheaf (ringO X)).obj b
   map_one' := by
-    have h := ringOneObj_naturality (ringO X) (Functor.whiskerLeft
+    have h := CategoryTheory.Sheaf.ringOneObj_naturality (ringO X) (Functor.whiskerLeft
       (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := sectionsFunctor _ (op U))
-    exact (congrArg _ (sectionsFunctor_map_ringOneHom (ringO X) (op U) default).symm).trans h
+      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := CategoryTheory.Sheaf.sectionsFunctor _ (op U))
+    exact (congrArg _ (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (ringO X) (op U) default).symm).trans h
   map_mul' a b := by
-    have h := ringMulObj_naturality (ringO X) (Functor.whiskerLeft
+    have h := CategoryTheory.Sheaf.ringMulObj_naturality (ringO X) (Functor.whiskerLeft
       (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := sectionsFunctor _ (op U)) a b
-    exact (congrArg _ (sectionsFunctor_map_ringMulHom (ringO X) (op U) a b).symm).trans h
+      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := CategoryTheory.Sheaf.sectionsFunctor _ (op U)) a b
+    exact (congrArg _ (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (ringO X) (op U) a b).symm).trans h
   map_zero' := by
-    have h := ringZeroObj_naturality (ringO X) (Functor.whiskerLeft
+    have h := CategoryTheory.Sheaf.ringZeroObj_naturality (ringO X) (Functor.whiskerLeft
       (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := sectionsFunctor _ (op U))
-    exact (congrArg _ (sectionsFunctor_map_ringZeroHom (ringO X) (op U) default).symm).trans h
+      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := CategoryTheory.Sheaf.sectionsFunctor _ (op U))
+    exact (congrArg _ (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (ringO X) (op U) default).symm).trans h
   map_add' a b := by
-    have h := ringAddObj_naturality (ringO X) (Functor.whiskerLeft
+    have h := CategoryTheory.Sheaf.ringAddObj_naturality (ringO X) (Functor.whiskerLeft
       (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := sectionsFunctor _ (op U)) a b
-    exact (congrArg _ (sectionsFunctor_map_ringAddHom (ringO X) (op U) a b).symm).trans h
+      ((sitePt x).toPresheafFiberNatTrans U ū)) (P := CategoryTheory.Sheaf.sectionsFunctor _ (op U)) a b
+    exact (congrArg _ (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (ringO X) (op U) a b).symm).trans h
 
 /-- `germRingHom` is the germ of the section. -/
 theorem germRingHom_apply (U : SmallEtale B S hS X.obj) (ū : (sitePt x).fiber.obj U)
     (b : Γ(chartSch U, ⊤)) :
-    germRingHom x U ū b = (sitePt x).toPresheafFiber U ū (ringSheaf (ringO X)).obj b :=
+    germRingHom x U ū b = (sitePt x).toPresheafFiber U ū (CategoryTheory.Sheaf.ringSheaf (ringO X)).obj b :=
   rfl
 
 end Germ
@@ -110,7 +112,7 @@ variable {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedT
 `g♯`.** For `σ` in the stalk of `g⁻¹h_V` and `b ∈ Γ(V, 𝒪_V)`, the germ of the pullback of `b`
 along the chart map attached to `σ` is the image under `R ⟶ 𝒪_{X,x̄}` of `(g⁻¹b)(σ)`. -/
 theorem stalk_chartFiberCoordinate_invRepComparison' (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] (σ : (invStalk g x).obj
+    [AlgebraicGeometry.IsAffine (chartSch V)] (σ : (invStalk g x).obj
         ((SmallEtale.topology B S hS Y.obj).yoneda.obj V))
     (b : Γ(chartSch V, ⊤)) :
     (sitePt x).presheafFiber.map (chartFiberCoordinate B S hS f V b)
@@ -145,7 +147,7 @@ variable {hS₀ : IsTerminal S}
 `g♯`.** For `σ` in the stalk of `g⁻¹h_V` and `b ∈ Γ(V, 𝒪_V)`, the germ of the pullback of `b`
 along the chart map attached to `σ` is the image under `R ⟶ 𝒪_{X,x̄}` of `(g⁻¹b)(σ)`. -/
 theorem stalk_chartFiberCoordinate_invRepComparison (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] (σ : (invStalk g x).obj
+    [AlgebraicGeometry.IsAffine (chartSch V)] (σ : (invStalk g x).obj
         ((SmallEtale.topology B S hS Y.obj).yoneda.obj V))
     (b : Γ(chartSch V, ⊤)) :
     (sitePt x).presheafFiber.map (chartFiberCoordinate B S hS f V b)
@@ -216,7 +218,7 @@ theorem chartHomOver_comp {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     change (BigFppfOver.toScheme B S hS).map ((chartHomOver c t v hv).hom.left ≫ c.hom.left) = _
     rw [Functor.map_comp, toScheme_map_chartHomOver, hv])
 
-variable {V₀ V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V₀)] [IsAffine (chartSch V')]
+variable {V₀ V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')]
   (c : V' ⟶ V₀) {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(chartSch V₀, ⊤)}
   (pres : Stacks.EtaleCohomology.StandardPresentationOver (chartSch V')
     ((BigFppfOver.toScheme B S hS).map c.hom.left) P)
@@ -236,12 +238,12 @@ theorem isSolution_presCoord :
   have he : (e ⟨𝟙 _, Category.id_comp _⟩).val = presCoord c pres := by
     funext i
     exact (Stacks.EtaleCohomology.homOverEquivSolutions_apply_coe _ _ _ _ P pres _ i).trans
-      (by rw [Scheme.Hom.id_appTop, Category.comp_id]; rfl)
+      (by rw [AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id]; rfl)
   exact he ▸ (e ⟨𝟙 _, Category.id_comp _⟩).property
 
 /-- The coordinate of the solution attached to a morphism over `V₀` is the pullback of the
 coordinate function. -/
-theorem homOverEquivSolutions_coe_eq {U : Scheme.{u}} {pU : U ⟶ chartSch V₀}
+theorem homOverEquivSolutions_coe_eq {U : AlgebraicGeometry.Scheme.{u}} {pU : U ⟶ chartSch V₀}
     (w : {w : U ⟶ chartSch V' // w ≫ (BigFppfOver.toScheme B S hS).map c.hom.left = pU})
     (i : Fin n) :
     (Stacks.EtaleCohomology.homOverEquivSolutions U (chartSch V')
@@ -250,7 +252,7 @@ theorem homOverEquivSolutions_coe_eq {U : Scheme.{u}} {pU : U ⟶ chartSch V₀}
   Stacks.EtaleCohomology.homOverEquivSolutions_apply_coe _ _ _ _ P pres w i
 
 /-- **Morphisms into `V'` over `V₀` are determined by the pullbacks of the coordinates.** -/
-theorem eq_of_presCoord {U : Scheme.{u}} (w₁ w₂ : U ⟶ chartSch V')
+theorem eq_of_presCoord {U : AlgebraicGeometry.Scheme.{u}} (w₁ w₂ : U ⟶ chartSch V')
     (h : w₁ ≫ (BigFppfOver.toScheme B S hS).map c.hom.left =
       w₂ ≫ (BigFppfOver.toScheme B S hS).map c.hom.left)
     (hc : ∀ i, w₁.appTop.hom (presCoord c pres i) = w₂.appTop.hom (presCoord c pres i)) :
@@ -264,17 +266,17 @@ theorem eq_of_presCoord {U : Scheme.{u}} (w₁ w₂ : U ⟶ chartSch V')
 
 /-- The sheaf `h_{V₀} × 𝒪_Yⁿ` on the small étale site of `Y`. -/
 abbrev presSource : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u) :=
-  (SmallEtale.topology B S hS Y.obj).yoneda.obj V₀ ⨯ ∏ᶜ (fun _ : Fin n => ringSheaf (ringO Y))
+  (SmallEtale.topology B S hS Y.obj).yoneda.obj V₀ ⨯ ∏ᶜ (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y))
 
 /-- The sheaf `𝒪_Yⁿ` on the small étale site of `Y`. -/
 abbrev presTarget : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u) :=
-  ∏ᶜ (fun _ : Fin n => ringSheaf (ringO Y))
+  ∏ᶜ (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y))
 
 variable (P) in
 /-- The map `h_{V₀} × 𝒪_Yⁿ ⟶ 𝒪_Yⁿ`, `(v, a) ↦ (Pⱼ(a))ⱼ` with the coefficients of `Pⱼ` pulled back
 along `v`. -/
 def presEval : presSource (V₀ := V₀) (n := n) ⟶ presTarget (Y := Y) (n := n) :=
-  Pi.lift fun j => evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j)
+  Pi.lift fun j => CategoryTheory.Sheaf.evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j)
 
 /-- The zero map `h_{V₀} × 𝒪_Yⁿ ⟶ 𝒪_Yⁿ`. -/
 def presZero : presSource (V₀ := V₀) (n := n) ⟶ presTarget (Y := Y) (n := n) :=
@@ -285,72 +287,72 @@ def presι : (SmallEtale.topology B S hS Y.obj).yoneda.obj V' ⟶ presSource (V�
   prod.lift ((SmallEtale.topology B S hS Y.obj).yoneda.map c)
     (Pi.lift fun i => secToHom V' (presCoord c pres i))
 
-omit [IsAffine (chartSch V₀)] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] in
 /-- Evaluating the sections of the coordinate-pullback ring map gives the pullback of regular
 functions. -/
 theorem sectionsEvalRingHom_comp_yonedaRingHom (U : SmallEtale B S hS Y.obj)
-    (v : (sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V₀)) :
-    (sectionsEvalRingHom (op U) v).comp (yonedaRingHom V₀) =
+    (v : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V₀)) :
+    (CategoryTheory.Sheaf.sectionsEvalRingHom (op U) v).comp (yonedaRingHom V₀) =
       ((BigFppfOver.toScheme B S hS).map (show U ⟶ V₀ from v).hom.left).appTop.hom := by
   ext b
   exact sectionsFunctor_map_secToHom V₀ b U v
 
-omit [IsAffine (chartSch V₀)] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] in
 /-- On sections, the `j`-th component of `presEval` is the evaluation of `Pⱼ`. -/
 theorem sectionsFunctor_map_presEval (U : SmallEtale B S hS Y.obj)
-    (z : (sectionsFunctor _ (op U)).obj (presSource (V₀ := V₀) (n := n))) (j : Fin n) :
-    (sectionsFunctor _ (op U)).map (presEval P ≫ Pi.π _ j) z =
-      MvPolynomial.eval (fun i => (show Γ(chartSch U, ⊤) from (sectionsFunctor _ (op U)).map
-          (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i) z))
+    (z : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).obj (presSource (V₀ := V₀) (n := n))) (j : Fin n) :
+    (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presEval P ≫ Pi.π _ j) z =
+      MvPolynomial.eval (fun i => (show Γ(chartSch U, ⊤) from (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map
+          (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i) z))
         (MvPolynomial.map ((BigFppfOver.toScheme B S hS).map
-          (show U ⟶ V₀ from (sectionsFunctor _ (op U)).map prod.fst z).hom.left).appTop.hom
+          (show U ⟶ V₀ from (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map prod.fst z).hom.left).appTop.hom
           (P j)) := by
   rw [presEval, Pi.lift_comp_π]
-  refine (sectionsFunctor_map_evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j) (op U) z).trans
+  refine (CategoryTheory.Sheaf.sectionsFunctor_map_evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j) (op U) z).trans
     ?_
   rw [sectionsEvalRingHom_comp_yonedaRingHom]
   rfl
 
-omit [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] in
 /-- On sections, the first component of `presι` is postcomposition with `c`. -/
 theorem sectionsFunctor_map_presι_fst (U : SmallEtale B S hS Y.obj)
-    (s' : (sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V')) :
-    (show U ⟶ V₀ from (sectionsFunctor _ (op U)).map prod.fst
-      ((sectionsFunctor _ (op U)).map (presι c pres) s')) = (show U ⟶ V' from s') ≫ c := by
-  change (sectionsFunctor _ (op U)).map (presι c pres ≫ prod.fst) s' = _
+    (s' : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V')) :
+    (show U ⟶ V₀ from (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map prod.fst
+      ((CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres) s')) = (show U ⟶ V' from s') ≫ c := by
+  change (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres ≫ prod.fst) s' = _
   rw [presι, prod.lift_fst]
   rfl
 
-omit [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] in
 /-- On sections, the coordinate components of `presι` are the pullbacks of the coordinate
 functions. -/
 theorem sectionsFunctor_map_presι_snd (U : SmallEtale B S hS Y.obj)
-    (s' : (sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V'))
+    (s' : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V'))
     (i : Fin n) :
-    (show Γ(chartSch U, ⊤) from (sectionsFunctor _ (op U)).map
-        (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i)
-        ((sectionsFunctor _ (op U)).map (presι c pres) s')) =
+    (show Γ(chartSch U, ⊤) from (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map
+        (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i)
+        ((CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres) s')) =
       ((BigFppfOver.toScheme B S hS).map (show U ⟶ V' from s').hom.left).appTop.hom
         (presCoord c pres i) := by
-  change (sectionsFunctor _ (op U)).map (presι c pres ≫ prod.snd ≫ Pi.π _ i) s' = _
+  change (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres ≫ prod.snd ≫ Pi.π _ i) s' = _
   rw [presι, prod.lift_snd_assoc, Pi.lift_comp_π, sectionsFunctor_map_secToHom]
   rfl
 
 /-- **`presι` equalizes the polynomial map and zero.** -/
 theorem presι_comp_presEval :
     presι c pres ≫ presEval P = presι c pres ≫ presZero (V₀ := V₀) (n := n) := by
-  refine hom_ext_sections fun U s' ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s' ↦ ?_
   obtain ⟨U⟩ := U
-  refine Functor.piObjMk_ext fun j ↦ ?_
+  refine CategoryTheory.Functor.piObjMk_ext fun j ↦ ?_
   rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, Category.assoc, Category.assoc,
     Functor.map_comp_apply, sectionsFunctor_map_presEval, presZero, Pi.lift_comp_π,
-    Functor.map_comp_apply, sectionsFunctor_map_hom_ringZero]
+    Functor.map_comp_apply, CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero]
   simp only [sectionsFunctor_map_presι_snd, sectionsFunctor_map_presι_fst]
   have hcomp : (BigFppfOver.toScheme B S hS).map ((show U ⟶ V' from s') ≫ c).hom.left =
       (BigFppfOver.toScheme B S hS).map (show U ⟶ V' from s').hom.left ≫
         (BigFppfOver.toScheme B S hS).map c.hom.left :=
     (BigFppfOver.toScheme B S hS).map_comp _ _
-  rw [hcomp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
   exact MvPolynomial.isSolution_comp (A' := Γ(chartSch U, ⊤)) _
     ((BigFppfOver.toScheme B S hS).map (show U ⟶ V' from s').hom.left).appTop.hom
     (isSolution_presCoord c pres) j
@@ -359,20 +361,20 @@ theorem presι_comp_presEval :
 presentation of Stacks 04I6 step (2), a chart map `U ⟶ V'` over `V₀` is the same thing as a
 solution over `Γ(U)` of the presented system. -/
 theorem existsUnique_sectionsFunctor_presι (U : SmallEtale B S hS Y.obj)
-    (z : (sectionsFunctor _ (op U)).obj (presSource (V₀ := V₀) (n := n)))
-    (hz : (sectionsFunctor _ (op U)).map (presEval P) z =
-      (sectionsFunctor _ (op U)).map (presZero (V₀ := V₀) (n := n)) z) :
-    ∃! s', (sectionsFunctor _ (op U)).map (presι c pres) s' = z := by
-  let t : U ⟶ V₀ := (sectionsFunctor _ (op U)).map prod.fst z
-  let b : Fin n → Γ(chartSch U, ⊤) := fun i ↦ (sectionsFunctor _ (op U)).map
-    (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i) z
+    (z : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).obj (presSource (V₀ := V₀) (n := n)))
+    (hz : (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presEval P) z =
+      (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presZero (V₀ := V₀) (n := n)) z) :
+    ∃! s', (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres) s' = z := by
+  let t : U ⟶ V₀ := (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map prod.fst z
+  let b : Fin n → Γ(chartSch U, ⊤) := fun i ↦ (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map
+    (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i) z
   have hsol : MvPolynomial.IsSolution P ((BigFppfOver.toScheme B S hS).map t.hom.left).appTop.hom
       b := by
     intro j
-    have h := congrArg ((sectionsFunctor _ (op U)).map
-      (Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) j)) hz
+    have h := congrArg ((CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map
+      (Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) j)) hz
     rwa [← Functor.map_comp_apply, ← Functor.map_comp_apply,
-      sectionsFunctor_map_presEval, presZero, Pi.lift_comp_π, sectionsFunctor_map_hom_ringZero] at h
+      sectionsFunctor_map_presEval, presZero, Pi.lift_comp_π, CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero] at h
   let e := Stacks.EtaleCohomology.homOverEquivSolutions (chartSch U) (chartSch V')
     ((BigFppfOver.toScheme B S hS).map c.hom.left)
     ((BigFppfOver.toScheme B S hS).map t.hom.left) P pres
@@ -380,7 +382,7 @@ theorem existsUnique_sectionsFunctor_presι (U : SmallEtale B S hS Y.obj)
   have hw : ∀ i, w.val.appTop.hom (presCoord c pres i) = b i := fun i ↦ by
     rw [← homOverEquivSolutions_coe_eq c pres w i]
     exact congrFun (congrArg Subtype.val (e.apply_symm_apply ⟨b, hsol⟩)) i
-  have key : ∀ s' : U ⟶ V', (sectionsFunctor _ (op U)).map (presι c pres) s' = z ↔
+  have key : ∀ s' : U ⟶ V', (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (presι c pres) s' = z ↔
       ((BigFppfOver.toScheme B S hS).map s'.hom.left = w.val) := by
     refine fun s' ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩
     · refine eq_of_presCoord c pres _ _ ?_ fun i ↦ ?_
@@ -390,15 +392,15 @@ theorem existsUnique_sectionsFunctor_presι (U : SmallEtale B S hS Y.obj)
         rw [h] at this
         exact congrArg (fun q : U ⟶ V₀ ↦ q.hom.left) this.symm
       · rw [hw i, ← sectionsFunctor_map_presι_snd c pres U s', h]
-    · refine Functor.prodObjMk_ext ?_ (Functor.piObjMk_ext fun i ↦ ?_)
+    · refine CategoryTheory.Functor.prodObjMk_ext ?_ (CategoryTheory.Functor.piObjMk_ext fun i ↦ ?_)
       · refine (sectionsFunctor_map_presι_fst c pres U s').trans ?_
         exact smallEtale_hom_ext (((BigFppfOver.toScheme B S hS).map_comp s'.hom.left
           c.hom.left).trans (by rw [h, w.property]))
       · rw [← Functor.map_comp_apply]
         refine (sectionsFunctor_map_presι_snd c pres U s' i).trans ?_
         rw [h, hw i]
-        change _ = ((sectionsFunctor _ (op U)).map prod.snd ≫
-          (sectionsFunctor _ (op U)).map (Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i)) z
+        change _ = ((CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map prod.snd ≫
+          (CategoryTheory.Sheaf.sectionsFunctor _ (op U)).map (Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i)) z
         rw [← Functor.map_comp]
   refine ⟨chartHomOver c t w.val w.property, (key _).2 (toScheme_map_chartHomOver _ _ _ _), ?_⟩
   intro s' hs'
@@ -467,7 +469,7 @@ theorem chartCoordRingHom_apply {V : SmallEtale B S hS Y.obj}
   rw [chartCoord_toPresheafFiber]
   rfl
 
-variable {V₀ V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V₀)] [IsAffine (chartSch V')]
+variable {V₀ V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')]
   (c : V' ⟶ V₀) {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(chartSch V₀, ⊤)}
   (pres : Stacks.EtaleCohomology.StandardPresentationOver (chartSch V')
     ((BigFppfOver.toScheme B S hS).map c.hom.left) P)
@@ -510,12 +512,12 @@ section Lift
 variable {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
   {hover : IsChartOverBase g}
   {f : X ⟶ Y} (hf : OverBase.IsChartCompatible hover f) (x : GeometricPoint B S hS X.obj)
-  {V₀ V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V₀)] [IsAffine (chartSch V')]
+  {V₀ V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')]
   (c : V' ⟶ V₀) {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(chartSch V₀, ⊤)}
   (pres : Stacks.EtaleCohomology.StandardPresentationOver (chartSch V')
     ((BigFppfOver.toScheme B S hS).map c.hom.left) P)
 
-omit [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] in
 variable (g) in
 /-- The coordinate ring map of an element of the stalk of `g⁻¹h_{V'}`, composed with
 `Γ(V₀) ⟶ Γ(V')`, is the coordinate ring map of its image in the stalk of `g⁻¹h_{V₀}`. -/
@@ -529,28 +531,28 @@ theorem stalkCoordRingHom_map
   rw [stalkCoordRingHom_apply, stalkCoordRingHom_apply, ← Functor.map_comp_apply]
   congr 2
 
-omit [IsAffine (chartSch V₀)] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] in
 variable (g) in
 /-- On the stalk, the polynomial map and zero agree exactly on the solutions. -/
 theorem invStalk_map_presEval_eq_iff
     (z : (invStalk g x).obj (presSource (V₀ := V₀) (n := n))) :
     (invStalk g x).map (presEval P) z = (invStalk g x).map (presZero (V₀ := V₀) (n := n)) z ↔
       MvPolynomial.IsSolution P (stalkCoordRingHom g x V₀ ((invStalk g x).map prod.fst z))
-        (fun i ↦ (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i)
+        (fun i ↦ (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i)
           z) := by
   have key : ∀ j, (invStalk g x).map (presEval P ≫ Pi.π _ j) z =
       MvPolynomial.eval (fun i ↦ (invStalk g x).map
-          (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i) z)
+          (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i) z)
         (MvPolynomial.map (stalkCoordRingHom g x V₀ ((invStalk g x).map prod.fst z)) (P j)) :=
     fun j ↦ by
       rw [presEval, Pi.lift_comp_π]
-      exact map_evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j) (invStalk g x) z
+      exact CategoryTheory.Sheaf.map_evalHom (ringO_mul_comm Y) (yonedaRingHom V₀) (P j) (invStalk g x) z
   have key0 : ∀ j, (invStalk g x).map (presZero (V₀ := V₀) (n := n) ≫ Pi.π _ j) z = 0 :=
     fun j ↦ by
       rw [presZero, Pi.lift_comp_π]
-      exact map_hom_ringZero (invStalk g x) z
-  refine ⟨fun h j ↦ ?_, fun h ↦ Functor.piObjMk_ext fun j ↦ ?_⟩
-  · have := congrArg ((invStalk g x).map (Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) j)) h
+      exact CategoryTheory.Sheaf.map_hom_ringZero (invStalk g x) z
+  refine ⟨fun h j ↦ ?_, fun h ↦ CategoryTheory.Functor.piObjMk_ext fun j ↦ ?_⟩
+  · have := congrArg ((invStalk g x).map (Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) j)) h
     rwa [← Functor.map_comp_apply, ← Functor.map_comp_apply, key, key0] at this
   · rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, key, key0]
     exact h j
@@ -566,7 +568,7 @@ theorem stalk_chartFiber_ext
     t₁ = t₂ := by
   have hm : Mono ((sitePt x).presheafFiber.map (presChartTheta f c pres)) := inferInstance
   refine (mono_iff_injective _).1 hm ?_
-  refine Functor.prodObjMk_ext ?_ (Functor.piObjMk_ext fun i ↦ ?_)
+  refine CategoryTheory.Functor.prodObjMk_ext ?_ (CategoryTheory.Functor.piObjMk_ext fun i ↦ ?_)
   · rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, presChartTheta, prod.lift_fst]
     exact h₁
   · have e : presChartTheta f c pres ≫ prod.snd ≫ Pi.π _ i =
@@ -576,7 +578,7 @@ theorem stalk_chartFiber_ext
       ← Functor.map_comp_apply, e]
     exact h₂ i
 
-omit [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] in
 variable (g) in
 /-- On the stalk, the first component of `presι` is the image along `c`. -/
 theorem invStalk_map_presι_fst
@@ -585,12 +587,12 @@ theorem invStalk_map_presι_fst
       (invStalk g x).map ((SmallEtale.topology B S hS Y.obj).yoneda.map c) σ' := by
   rw [← Functor.map_comp_apply, presι, prod.lift_fst]
 
-omit [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] in
+omit [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] in
 variable (g) in
 /-- On the stalk, the coordinate components of `presι` are the coordinate ring maps. -/
 theorem invStalk_map_presι_snd
     (σ' : (invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V')) (i : Fin n) :
-    (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i)
+    (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i)
         ((invStalk g x).map (presι c pres) σ') =
       stalkCoordRingHom g x V' σ' (presCoord c pres i) := by
   rw [← Functor.map_comp_apply, presι, prod.lift_snd_assoc, Pi.lift_comp_π]
@@ -634,19 +636,19 @@ theorem exists_stalk_lift' (hφ : IsLocalHom (invStalkRingHom g x))
       rw [MvPolynomial.map_map]
       exact hsolX i)
   let z : (invStalk g x).obj (presSource (V₀ := V₀) (n := n)) :=
-    Functor.prodObjMk σ₀ (Functor.piObjMk r)
-  have hzr : ∀ i, (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => ringSheaf (ringO Y)) i) z =
+    CategoryTheory.Functor.prodObjMk σ₀ (CategoryTheory.Functor.piObjMk r)
+  have hzr : ∀ i, (invStalk g x).map (prod.snd ≫ Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf (ringO Y)) i) z =
       r i := fun i ↦ by
-    rw [Functor.map_comp_apply, Functor.map_snd_prodObjMk, Functor.map_piπ_piObjMk]
+    rw [Functor.map_comp_apply, CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_piπ_piObjMk]
   have hz : (invStalk g x).map (presEval P) z =
       (invStalk g x).map (presZero (V₀ := V₀) (n := n)) z := by
     refine (invStalk_map_presEval_eq_iff g x z).2 ?_
-    have h1 : (invStalk g x).map prod.fst z = σ₀ := Functor.map_fst_prodObjMk _ _
+    have h1 : (invStalk g x).map prod.fst z = σ₀ := CategoryTheory.Functor.map_fst_prodObjMk _ _
     rwa [h1, funext hzr]
   obtain ⟨σ', hσ', -⟩ := existsUnique_map_presι c pres (invStalk g x) z hz
   have hσ₀ : (invStalk g x).map ((SmallEtale.topology B S hS Y.obj).yoneda.map c) σ' = σ₀ := by
     rw [← invStalk_map_presι_fst g x c pres, hσ']
-    exact Functor.map_fst_prodObjMk _ _
+    exact CategoryTheory.Functor.map_fst_prodObjMk _ _
   refine ⟨σ', hσ₀, stalk_chartFiber_ext x c pres _ _ ?_ fun i ↦ ?_⟩
   · change _ = chartStalkMap f x c t'
     rw [ht, ← hσ₀]
@@ -695,7 +697,7 @@ theorem stalk_lift_unique' (hφ : IsLocalHom (invStalkRingHom g x))
         rw [← stalk_chartFiberCoordinate_invRepComparison' hf,
           ← stalk_chartFiberCoordinate_invRepComparison' hf, hc])
   have hzz : (invStalk g x).map (presι c pres) σ'' = (invStalk g x).map (presι c pres) σ' := by
-    refine Functor.prodObjMk_ext ?_ (Functor.piObjMk_ext fun i ↦ ?_)
+    refine CategoryTheory.Functor.prodObjMk_ext ?_ (CategoryTheory.Functor.piObjMk_ext fun i ↦ ?_)
     · rw [invStalk_map_presι_fst, invStalk_map_presι_fst, h₀]
     · rw [← Functor.map_comp_apply _ prod.snd, ← Functor.map_comp_apply _ prod.snd,
         invStalk_map_presι_snd, invStalk_map_presι_snd]
@@ -716,7 +718,7 @@ section LiftBaseForm
 variable {hS₀ : IsTerminal S}
   {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
   {f : X ⟶ Y} (hf : IsChartCompatible hS₀ g f) (x : GeometricPoint B S hS X.obj)
-  {V₀ V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V₀)] [IsAffine (chartSch V')]
+  {V₀ V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')]
   (c : V' ⟶ V₀) {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(chartSch V₀, ⊤)}
   (pres : Stacks.EtaleCohomology.StandardPresentationOver (chartSch V')
     ((BigFppfOver.toScheme B S hS).map c.hom.left) P)
@@ -760,3 +762,4 @@ theorem stalk_lift_unique (hφ : IsLocalHom (invStalkRingHom g x))
 end LiftBaseForm
 
 end AlgebraicGeometry.Space
+end Stacks

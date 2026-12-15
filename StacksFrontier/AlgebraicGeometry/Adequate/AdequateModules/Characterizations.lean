@@ -110,7 +110,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### Condition (4): adequacy after pullback along a covering -/
 
@@ -119,7 +119,7 @@ schemes of the site such that every pullback `gᵢ^*𝓕` is an adequate `𝒪`-
 `τ`-site over `Tᵢ`. -/
 public abbrev HasAdequatePullbackCover (F : SheafOfModules.{u} B.structureSheaf) : Prop :=
   ∃ (I : Type (u + 1)) (T : I → Scheme.{u}) (g : ∀ i, T i ⟶ S),
-    (∀ i, coveringMorphismProperty τ (g i)) ∧
+    (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (g i)) ∧
     ((⋃ i, Set.range (g i)) = Set.univ) ∧
     ∀ i, IsAdequateOnPullback B F (g i)
 
@@ -184,7 +184,7 @@ schemes of the site and, for each `i`, a presentation of `𝓕|_(Sch/Sᵢ)_τ` a
 `𝓖ᵢᵃ ⟶ 𝓗ᵢᵃ` of associated modules of quasi-coherent `𝒪_{Sᵢ}`-modules. -/
 public abbrev HasCoveringAssociatedKernel (F : SheafOfModules.{u} B.structureSheaf) : Prop :=
   ∃ (I : Type (u + 1)) (T : I → Scheme.{u}) (g : ∀ i, T i ⟶ S),
-    (∀ i, coveringMorphismProperty τ (g i)) ∧
+    (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (g i)) ∧
     ((⋃ i, Set.range (g i)) = Set.univ) ∧
     ∀ i, IsAssociatedKernelOnPullback B F (g i)
 
@@ -210,7 +210,7 @@ read on `(Sch/S)_τ`: the site's cardinal cutoff makes it explicit which affine 
 are objects of the site. -/
 public abbrev HasAssociatedKernelOnEveryAffine
     (F : SheafOfModules.{u} B.structureSheaf) : Prop :=
-  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     IsAssociatedKernelOnPullback B F f
 
 /-! ### Passing between covering families
@@ -231,7 +231,7 @@ does not raise the size of a scheme, so an affine open of `S` is below the cutof
 is. -/
 private theorem exists_affineOpenCover_forall (P : ∀ T : Scheme.{u}, (T ⟶ S) → Prop)
     (hP : ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S),
-      schemeSizeBelow B.cutoff (Spec A) → P (Spec A) f) :
+      AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) → P (Spec A) f) :
     ∃ (I : Type (u + 1)) (A : I → CommRingCat.{u}) (f : ∀ i, Spec (A i) ⟶ S),
       (∀ i, IsOpenImmersion (f i)) ∧
       ((⋃ i, Set.range (f i)) = Set.univ) ∧
@@ -244,7 +244,7 @@ private theorem exists_affineOpenCover_forall (P : ∀ T : Scheme.{u}, (T ⟶ S)
     obtain ⟨i, y, hy⟩ := S.affineOpenCover.openCover.exists_eq x
     exact Set.mem_iUnion.mpr ⟨⟨i⟩, y, hy⟩
   · intro i
-    exact hP _ _ (Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f i.down) B.base_mem)
+    exact hP _ _ (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f i.down) B.base_mem)
 
 /-- An affine open covering of `S` all of whose members have the property `P` is in particular a
 `τ`-covering of `S` all of whose members have it, because an open immersion has the covering
@@ -255,7 +255,7 @@ private theorem exists_covering_of_exists_affineOpenCover (P : ∀ T : Scheme.{u
       ((⋃ i, Set.range (f i)) = Set.univ) ∧
       ∀ i, P (Spec (A i)) (f i)) :
     ∃ (I : Type (u + 1)) (T : I → Scheme.{u}) (g : ∀ i, T i ⟶ S),
-      (∀ i, coveringMorphismProperty τ (g i)) ∧
+      (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (g i)) ∧
       ((⋃ i, Set.range (g i)) = Set.univ) ∧
       ∀ i, P (T i) (g i) := by
   obtain ⟨I, A, f, hopen, hsurj, hP⟩ := h

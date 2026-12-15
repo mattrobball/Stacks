@@ -80,7 +80,7 @@ one morphism, and an input of the induction of [Stacks, Tag 0B4T].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -97,7 +97,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsNoetherian W]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W]
 
 /-- **`R^1b_*ℱ = 0`** for the blowing up `b : W' ⟶ W` of a scheme in the reduced closed point
 `{w}`, as a predicate on `ℱ`.
@@ -107,8 +107,8 @@ so a statement can ask for the predicate without naming a model. -/
 abbrev IsZeroFirstDirectImageBlowUp (w : W) (hw : IsClosed ({w} : Set W))
     (F : (AlgebraicGeometry.blowUp
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).Modules) : Prop :=
-  IsZero (((Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).rightDerivedPlus 1).obj F)
+  IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
+    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) 1)).obj F)
 
 omit [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] in
 /-- **The vanishing of `R^1b_*` is invariant under isomorphism of the module.** Stated here, with
@@ -119,8 +119,8 @@ theorem isZeroFirstDirectImageBlowUp_of_iso (w : W) (hw : IsClosed ({w} : Set W)
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).Modules}
     (hF : IsZeroFirstDirectImageBlowUp w hw F) (e : F' ≅ F) :
     IsZeroFirstDirectImageBlowUp w hw F' :=
-  hF.of_iso (((Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).rightDerivedPlus 1).mapIso e)
+  hF.of_iso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
+    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) 1)).mapIso e)
 
 /-- **A quasi-coherent module with vanishing `R^1b_*` is right acyclic for `b_*`**, for the
 blowing up `b : W' ⟶ W` of an integral Noetherian scheme of dimension two in a closed point.
@@ -136,14 +136,14 @@ theorem rightAcyclic_pushforward_blowUpToBase_vanishingIdeal_singleton
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).Modules)
     [F.IsQuasicoherent]
     (h1 : IsZeroFirstDirectImageBlowUp w hw F) :
-    (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).rightAcyclic F := by
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ F).2 inferInstance).2 ?_
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
+      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) F) := by
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ F).2 inferInstance).2 ?_
   intro i hi
   by_cases hone : i = 1
   · subst hone
     exact h1
-  · exact isZero_rightDerivedPlus_pushforward_blowUp_vanishingIdeal_singleton_of_one_lt
+  · exact AlgebraicGeometry.isZero_rightDerivedPlus_pushforward_blowUp_vanishingIdeal_singleton_of_one_lt
       hdim w hw F i (by omega)
 
 /-- **`Rb_*(ℱ[0]) ≅ (b_*ℱ)[0]` in `D(𝒪_W)`** for the blowing up `b : W' ⟶ W` of an integral
@@ -205,7 +205,7 @@ end Standard
 
 /-! ### The isomorphism in `D_QCoh` at the locally small model -/
 
-variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsNoetherian W]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W]
 
 /-- **`Rb_*(ℱ[0]) ≅ (b_*ℱ)[0]` in `D_QCoh(𝒪_W)`** at the locally small model, for the blowing up
 `b : W' ⟶ W` of an integral Noetherian scheme of dimension two in a closed point and a

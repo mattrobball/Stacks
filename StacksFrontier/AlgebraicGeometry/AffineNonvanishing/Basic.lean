@@ -317,14 +317,14 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-open Stacks.SheafOfModules RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-- For an invertible module `L` on a scheme `X` and a global section `s` of `L`, every affine
 open `U ⊆ X` meets the nonvanishing locus `X_s` in an affine open. -/
 @[stacks 01PV, ega "II 5.5.8", sga "6 II 2.2.3.1"]
-public theorem isAffineOpen_inf_nonvanishingOpen {X : Scheme.{u}} (L : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen {X : Scheme.{u}} (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
     (s : L.sections) (U : X.Opens) (hU : IsAffineOpen U) :
     IsAffineOpen (U ⊓ nonvanishingOpen (X := X.toRingedSpace) L s) := by
   have : IsAffine U.toScheme := hU

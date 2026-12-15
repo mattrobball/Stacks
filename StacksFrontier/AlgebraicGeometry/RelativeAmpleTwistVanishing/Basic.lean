@@ -107,7 +107,7 @@ which takes its models as binders, so no instance priority is adjusted anywhere.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Ample Stacks.RelativeVeryAmple RingedSpaceModuleAdjunction
+open Stacks.Ample Stacks.RelativeVeryAmple _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -159,9 +159,9 @@ predicate of [Stacks, Tag 01PS]: over an affine base it is equivalent to relativ
 def VanishingOverAffineBase : Prop :=
   ∀ (T W : Scheme.{u}) (g : T ⟶ W), IsAffine W → IsLocallyNoetherian W → IsProper g →
     ∀ (M : T.Modules) [IsInvertibleModule T M], IsAmple T M →
-      ∀ (G : T.Modules), G.IsCoherent → ∀ p : ℕ, 0 < p →
+      ∀ (G : T.Modules), (Root.SheafOfModules.IsCoherent G) → ∀ p : ℕ, 0 < p →
         ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-          IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus (p : ℤ)).obj
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (p : ℤ))).obj
             (tensorModules T G (tensorPowModule T M (n : ℤ))))
 
 /-! ### Quasi-coherence of a twist -/
@@ -169,11 +169,11 @@ def VanishingOverAffineBase : Prop :=
 /-- A twist of a coherent module by a power of an invertible module is quasi-coherent: the
 module is quasi-coherent by [Stacks, Tag 01BW], the power is by [Stacks, Tag 0B8M], and the
 tensor product of two quasi-coherent modules is by [Stacks, Tag 01CE]. -/
-theorem isQuasicoherent_tensorPowTwist {X : Scheme.{u}} (F L : X.Modules) [F.IsCoherent]
+theorem isQuasicoherent_tensorPowTwist {X : Scheme.{u}} (F L : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [IsInvertibleModule X L] (n : ℤ) :
     (tensorModules X F (tensorPowModule X L n)).IsQuasicoherent :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace _ _
-    (_root_.isQuasicoherent_of_isCoherent F)
+    (isQuasicoherent_of_isCoherent F)
     (Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule L n)
 
 /-! ### [Stacks, Tag 02O1] -/
@@ -210,10 +210,10 @@ Finiteness of the cover and finiteness of the degree range are both essential: t
 the maximum of the bounds over the product of the two finite index sets. -/
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     (haffine : VanishingOverAffineBase.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [F.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
     ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
         (tensorModules X F (tensorPowModule X L (n : ℤ)))) := by
   classical
   obtain ⟨N, hN⟩ :=
@@ -223,8 +223,8 @@ theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
   -- Over each member of the cover, and in each of the finitely many degrees below `N`, the
   -- hypothesis supplies a bound.
   have key : ∀ (j : Fin m) (i : Fin N.toNat), ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-      IsZero (((Scheme.Modules.pushforward (f ∣_ B j)).rightDerivedPlus
-          (((i : ℕ) + 1 : ℕ) : ℤ)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ B j))
+          (((i : ℕ) + 1 : ℕ) : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ B j).ι).obj
           (tensorModules X F (tensorPowModule X L (n : ℤ))))) := by
     intro j i
@@ -235,7 +235,7 @@ theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
       (Modules.isCoherent_restrict F (f ⁻¹ᵁ B j)) ((i : ℕ) + 1) (Nat.succ_pos _)
     refine ⟨n₀, fun n hn => ?_⟩
     exact IsZero.of_iso (hn₀ n hn)
-      (((Scheme.Modules.pushforward (f ∣_ B j)).rightDerivedPlus (((i : ℕ) + 1 : ℕ) : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ B j)) (((i : ℕ) + 1 : ℕ) : ℤ))).mapIso
         (restrictTensorPowTwistIso (f ⁻¹ᵁ B j) F L n))
   choose k hk using key
   refine ⟨Finset.univ.sup fun jp : Fin m × Fin N.toNat => k jp.1 jp.2, fun n p hn hp => ?_⟩
@@ -278,7 +278,7 @@ it. -/
 def AbsoluteVanishingOverAffineBase : Prop :=
   ∀ (T W : Scheme.{u}) (g : T ⟶ W), IsAffine W → IsLocallyNoetherian W → IsProper g →
     ∀ (M : T.Modules) [IsInvertibleModule T M], IsAmple T M →
-      ∀ (G : T.Modules), G.IsCoherent → ∀ p : ℕ, 0 < p →
+      ∀ (G : T.Modules), (Root.SheafOfModules.IsCoherent G) → ∀ p : ℕ, 0 < p →
         ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
           IsZero (Hgroup T.ringCatSheaf ⊤ p
             (tensorModules T G (tensorPowModule T M (n : ℤ))))
@@ -316,13 +316,13 @@ theorem vanishingOverAffineBase_of_absolute
       (tensorModules T G (tensorPowModule T M (n : ℤ)))) :=
     (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
       T.ringCatSheaf ⊤ p _).mpr (hn₀ n hn)
-  have hplus : IsZero (((Stacks.Cohomology.sectionsFunctor T ⊤).rightDerivedPlus (p : ℤ)).obj
+  have hplus : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor T ⊤) (p : ℤ))).obj
       (tensorModules T G (tensorPowModule T M (n : ℤ)))) :=
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
       (Stacks.Cohomology.sectionsFunctor T ⊤) p _).mp hmod
   have hres : IsZero ((ModuleCat.restrictScalars
       (CommRingCat.Hom.hom (Scheme.Hom.appTop g))).obj
-      (((Stacks.Cohomology.sectionsFunctor T ⊤).rightDerivedPlus (p : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor T ⊤) (p : ℤ))).obj
         (tensorModules T G (tensorPowModule T M (n : ℤ))))) :=
     Functor.map_isZero _ hplus
   -- [Stacks, Tag 01XK] carries it to the global sections of the higher direct image.
@@ -331,9 +331,9 @@ theorem vanishingOverAffineBase_of_absolute
       (⟨tensorModules T G (tensorPowModule T M (n : ℤ)), hHq⟩ :
         (SheafOfModules.isQuasicoherent T.ringCatSheaf).FullSubcategory)
   have hsec : IsZero ((Stacks.Cohomology.sectionsFunctor W ⊤).obj
-      (((Scheme.Modules.pushforward g).rightDerivedPlus (p : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (p : ℤ))).obj
         (tensorModules T G (tensorPowModule T M (n : ℤ))))) := hres.of_iso hiso.symm
-  have : (((Scheme.Modules.pushforward g).rightDerivedPlus (p : ℤ)).obj
+  have : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (p : ℤ))).obj
       (tensorModules T G (tensorPowModule T M (n : ℤ)))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.Tag01XJQcohInduction.higherDirectImage_isQuasicoherent g _ (p : ℤ)
   exact Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_of_isZero_sections_of_isAffine _ hsec
@@ -346,10 +346,10 @@ theorem vanishingOverAffineBase_of_absolute
 is the weakest hypothesis under which this file proves the tag. -/
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_absolute
     (habs : AbsoluteVanishingOverAffineBase.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [F.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
     ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
         (tensorModules X F (tensorPowModule X L (n : ℤ)))) :=
   exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     (vanishingOverAffineBase_of_absolute habs) f F L hL

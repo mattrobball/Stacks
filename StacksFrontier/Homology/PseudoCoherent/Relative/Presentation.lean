@@ -34,7 +34,8 @@ Tags 064U, 064Z and 065G are cited from their providers -- the first two are clu
 * [The Stacks Project, Lemma 15.82.3 (065H)](https://stacks.math.columbia.edu/tag/065H)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -427,3 +428,4 @@ end
 end PrincipalResolution
 
 end PseudoCoherence
+end Stacks

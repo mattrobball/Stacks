@@ -36,24 +36,26 @@ of `u`.
 * [Stacks Project, Tag 0CVY](https://stacks.math.columbia.edu/tag/0CVY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapFlatTargetSituation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- The étale charts `V` of `X` admitting a morphism to an affine étale chart `Z₀` of `X` over
 which `J` absorbs the image of `u`: `u(ℱ(Z₀)) ⊆ J · 𝒢(Z₀)`. -/
 def AbsorbedChart (J : Ideal Γ(S, ⊤)) (V : SmallEtale B S hS D.X.obj) : Prop :=
   ∃ Z₀ : SmallEtale B S hS D.X.obj,
-    IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) ∧
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) ∧
       Nonempty (V ⟶ Z₀) ∧
       letI : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X Z₀)
@@ -113,7 +115,7 @@ from the points of `T` to `s`: if `u(ℱ(Z₀)) ⊆ 𝔭_t · 𝒢(Z₀)` for al
 `u(ℱ(Z₀)) ⊆ 𝔭_s · 𝒢(Z₀)`.  Then `u_s = 0`. -/
 theorem fibreMapEqZero_of_mem_closure_of_forall_point (T : Set S) (s : S)
     (hpoint : ∀ x : points B S hS D.X.obj, ∃ Z₀ : SmallEtale B S hS D.X.obj,
-      IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) ∧
         x ∈ Set.range (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS D.X.obj).obj Z₀)) Z₀.obj.hom) ∧
         letI : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
@@ -136,3 +138,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

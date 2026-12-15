@@ -107,13 +107,15 @@ discrete valuation rings of [Stacks, Tag 0BXW] are converted at the point of use
 * [Stacks Project, Tag 0A23](https://stacks.math.columbia.edu/tag/0A23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Iterating the extension of Tag 0BX7 -/
 
@@ -127,13 +129,13 @@ This is `AlgebraicGeometry.exists_open_extension_of_valuationRing_stalk`, the li
 [Stacks, Tag 0BX7], applied once for each point of the finite set; density of the open subscheme
 persists along the way because it only grows. -/
 theorem exists_open_extension_of_finset_valuationRing_stalk
-    {S Z Y : Scheme.{u}} (pZ : Z ⟶ S) (pY : Y ⟶ S)
-    [AlgebraicGeometry.IsNoetherian Z] [IsProper pY]
+    {S Z Y : AlgebraicGeometry.Scheme.{u}} (pZ : Z ⟶ S) (pY : Y ⟶ S)
+    [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsProper pY]
     (U : Z.Opens) (hU : Dense (U : Set Z))
     (hstalk : ∀ z : Z, z ∉ (U : Set Z) →
       ∃ _ : IsDomain (Z.presheaf.stalk z), ValuationRing (Z.presheaf.stalk z))
-    (f : (U : Scheme.{u}) ⟶ Y) (hf : f ≫ pY = U.ι ≫ pZ) (s : Finset Z) :
-    ∃ (V : Z.Opens) (hUV : U ≤ V) (g : (V : Scheme.{u}) ⟶ Y),
+    (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) (hf : f ≫ pY = U.ι ≫ pZ) (s : Finset Z) :
+    ∃ (V : Z.Opens) (hUV : U ≤ V) (g : (V : AlgebraicGeometry.Scheme.{u}) ⟶ Y),
       g ≫ pY = V.ι ≫ pZ ∧ Z.homOfLE hUV ≫ g = f ∧ ∀ z ∈ s, z ∈ (V : Set Z) := by
   classical
   induction s using Finset.induction_on with
@@ -163,12 +165,12 @@ valuation local rings along that complement extends to the whole scheme.** The i
 `AlgebraicGeometry.exists_open_extension_of_finset_valuationRing_stalk` over the complement
 leaves nothing out, so the open subscheme it produces is everything. -/
 theorem exists_extension_of_finite_compl_valuationRing_stalk
-    {S Z Y : Scheme.{u}} (pZ : Z ⟶ S) (pY : Y ⟶ S)
-    [AlgebraicGeometry.IsNoetherian Z] [IsProper pY]
+    {S Z Y : AlgebraicGeometry.Scheme.{u}} (pZ : Z ⟶ S) (pY : Y ⟶ S)
+    [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsProper pY]
     (U : Z.Opens) (hU : Dense (U : Set Z)) (hfin : ((U : Set Z)ᶜ).Finite)
     (hstalk : ∀ z : Z, z ∉ (U : Set Z) →
       ∃ _ : IsDomain (Z.presheaf.stalk z), ValuationRing (Z.presheaf.stalk z))
-    (f : (U : Scheme.{u}) ⟶ Y) (hf : f ≫ pY = U.ι ≫ pZ) :
+    (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) (hf : f ≫ pY = U.ι ≫ pZ) :
     ∃ F : Z ⟶ Y, F ≫ pY = pZ ∧ U.ι ≫ F = f := by
   classical
   obtain ⟨V, hUV, g, hg, hgf, hcover⟩ :=
@@ -182,13 +184,13 @@ theorem exists_extension_of_finite_compl_valuationRing_stalk
     · exact hcover z (hfin.mem_toFinset.mpr hz)
   subst hVtop
   refine ⟨Z.topIso.inv ≫ g, ?_, ?_⟩
-  · rw [Category.assoc, hg, ← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
+  · rw [Category.assoc, hg, ← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp]
   · calc U.ι ≫ Z.topIso.inv ≫ g
         = (Z.homOfLE hUV ≫ (⊤ : Z.Opens).ι) ≫ Z.topIso.inv ≫ g := by
-          rw [Scheme.homOfLE_ι]
+          rw [AlgebraicGeometry.Scheme.homOfLE_ι]
       _ = Z.homOfLE hUV ≫ ((⊤ : Z.Opens).ι ≫ Z.topIso.inv) ≫ g := by
           simp only [Category.assoc]
-      _ = Z.homOfLE hUV ≫ g := by rw [Scheme.ι_toIso_inv, Category.id_comp]
+      _ = Z.homOfLE hUV ≫ g := by rw [AlgebraicGeometry.Scheme.ι_toIso_inv, Category.id_comp]
       _ = f := hgf
 
 /-! ### The factorization of Tag 0BY0, given an ample sheaf -/
@@ -208,11 +210,11 @@ See the module documentation.
 The variety structure of `Y` is not used, only properness of `pY`. -/
 theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization
     (h09NZ : Stacks.HQuasiProjectiveDimensionOne.AmpleOfNoetherianSeparatedDimLEOne.{u})
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     [IsCurve k pX] [IsProperVariety k pY] (g : X ⟶ Y) (hg : g ≫ pY = pX) :
-    ∃ (Xbar : Scheme.{u}) (q : Xbar ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Xbar) (G : Xbar ⟶ Y),
-      IsOpenImmersion j ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧
+    ∃ (Xbar : AlgebraicGeometry.Scheme.{u}) (q : Xbar ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (j : X ⟶ Xbar) (G : Xbar ⟶ Y),
+      AlgebraicGeometry.IsOpenImmersion j ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧
         j ≫ q = pX ∧ G ≫ pY = q ∧ j ≫ G = g := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     (inferInstance : IsCurve k pX).topologicalKrullDim_eq_one
@@ -220,45 +222,45 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization
   obtain ⟨Xbar, q, j, hj, hjq, hproj, hdom, hsdense, hfin, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation
       h09NZ k pX hdimX.le
-  have : IsOpenImmersion j := hj
-  have : IsDominant j := hdom
-  have : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian q
-  have : CompactSpace Xbar := QuasiCompact.compactSpace_of_compactSpace q
+  have : AlgebraicGeometry.IsOpenImmersion j := hj
+  have : AlgebraicGeometry.IsDominant j := hdom
+  have : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have : AlgebraicGeometry.IsLocallyNoetherian Xbar := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have : CompactSpace Xbar := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
   have : AlgebraicGeometry.IsNoetherian Xbar := AlgebraicGeometry.IsNoetherian.mk
   -- Step 2: the data of the dense open `j(X)` which the extension step consumes.
   have hUdense : Dense ((j.opensRange : Xbar.Opens) : Set Xbar) := by
-    rw [Scheme.Hom.coe_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     exact hdom.denseRange
   have hUfin : (((j.opensRange : Xbar.Opens) : Set Xbar)ᶜ).Finite := by
-    simpa only [Scheme.Hom.coe_opensRange] using hfin
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hfin
   have hUstalk : ∀ z : Xbar, z ∉ ((j.opensRange : Xbar.Opens) : Set Xbar) →
       ∃ _ : IsDomain (Xbar.presheaf.stalk z), ValuationRing (Xbar.presheaf.stalk z) := by
     intro z hz
-    obtain ⟨-, hzdom, hzdvr⟩ := hbdry z (by simpa only [Scheme.Hom.coe_opensRange] using hz)
+    obtain ⟨-, hzdom, hzdvr⟩ := hbdry z (by simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hz)
     refine ⟨hzdom, ?_⟩
     have : IsDomain (Xbar.presheaf.stalk z) := hzdom
     have : IsDiscreteValuationRing (Xbar.presheaf.stalk z) := hzdvr
     infer_instance
   have hfV : (j.isoOpensRange.inv ≫ g) ≫ pY = j.opensRange.ι ≫ q := by
-    rw [Category.assoc, hg, ← hjq, ← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+    rw [Category.assoc, hg, ← hjq, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
   -- Step 3: the extension across the boundary, finitely many applications of Tag 0BX7.
   obtain ⟨G, hGq, hGU⟩ :=
     exists_extension_of_finite_compl_valuationRing_stalk q pY j.opensRange hUdense hUfin
       hUstalk (j.isoOpensRange.inv ≫ g) hfV
   have hjG : j ≫ G = g := by
     calc j ≫ G = (j.isoOpensRange.hom ≫ j.opensRange.ι) ≫ G := by
-          rw [Scheme.Hom.isoOpensRange_hom_ι]
+          rw [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
       _ = j.isoOpensRange.hom ≫ j.opensRange.ι ≫ G := by rw [Category.assoc]
       _ = j.isoOpensRange.hom ≫ j.isoOpensRange.inv ≫ g := by rw [hGU]
       _ = g := by rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   -- Step 4: `Xbar` is reduced, because the reduced dense open is scheme-theoretically dense.
-  have : IsReduced (j.opensRange : Scheme.{u}) :=
-    isReduced_of_isOpenImmersion j.isoOpensRange.inv
-  have : IsSchemeTheoreticallyDominant j.opensRange.ι :=
+  have : AlgebraicGeometry.IsReduced (j.opensRange : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion j.isoOpensRange.inv
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant j.opensRange.ι :=
     (Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant
       j.opensRange).mp hsdense
-  have : IsReduced Xbar := IsSchemeTheoreticallyDominant.isReduced j.opensRange.ι
+  have : AlgebraicGeometry.IsReduced Xbar := AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced j.opensRange.ι
   -- Step 5: `Xbar` is irreducible, being the closure of the irreducible dense range of `j`.
   have : IrreducibleSpace Xbar := by
     rw [irreducibleSpace_def]
@@ -269,11 +271,11 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization
     have hclo := hirr.closure
     rw [hdom.denseRange.closure_range] at hclo
     simpa using hclo
-  have : IsIntegral Xbar := isIntegral_of_irreducibleSpace_of_isReduced Xbar
+  have : AlgebraicGeometry.IsIntegral Xbar := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Xbar
   -- Step 6: `dim Xbar = 1`, by comparison in both directions along the dense open immersion.
   have hdimle : topologicalKrullDim (Xbar : Type u) ≤ topologicalKrullDim (X : Type u) :=
     Stacks.CurveProjectiveCompletion.topologicalKrullDim_le_of_dense_isOpenImmersion
-      k j pX q hjq (by simpa only [Scheme.Hom.coe_opensRange] using hUdense)
+      k j pX q hjq (by simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hUdense)
   have hdimge : topologicalKrullDim (X : Type u) ≤ topologicalKrullDim (Xbar : Type u) :=
     j.isOpenEmbedding.isInducing.topologicalKrullDim_le
   rw [hdimX] at hdimle hdimge
@@ -285,3 +287,4 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization
 end AlgebraicGeometry
 
 end
+end Stacks

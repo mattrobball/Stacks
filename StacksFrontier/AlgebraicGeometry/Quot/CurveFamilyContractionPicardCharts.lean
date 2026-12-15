@@ -29,11 +29,13 @@ base change.
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,14 +52,14 @@ and `c : X ⟶ Y` a morphism over `S` of families of curves. If `c_{s,*}𝒪_{X_
 and `R¹c'_*𝒪_{X_T} = 0`. -/
 theorem exists_isOpen_isStructureContraction_of_picardCharts
     (hchart : ∀ (X : CurveFamily B hZ) (K : Type u) (_ : Field K)
-      (hK : B.Contains (Spec (.of K)))
+      (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
       (x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base)
       (A₀ : Space.PicardObject X.picardSituation), A₀.T = X.picardTestScheme x →
         A₀.IsInAmpleLocus →
         ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-          Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
           ∃ (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-            (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+            (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
             (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T')
             (e : (schemeOverIntegers B).obj (B.obj hK') ⟶ (schemeOverIntegers B).obj (B.obj hK)),
             y ≫ π = e ≫ x ∧
@@ -91,3 +93,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,11 +48,13 @@ a *morphism* into the image of `u`, not that `X` be covered by objects of that i
 * [Stacks Project, Tag 073N](https://stacks.math.columbia.edu/tag/073N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -79,6 +81,7 @@ theorem mem_structuredArrowSieve (u : C ⥤ D) {X Y : D} (g : Y ⟶ X) {V : C} (
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v₃ u₃
 
@@ -88,12 +91,12 @@ morphism is locally injective for free, hence locally bijective. -/
 theorem isIso_presheafToSheaf_map_of_subsingleton {C : Type u₃} [Category.{v₃} C]
     (J : GrothendieckTopology C) [HasWeakSheafify J (Type w)]
     [J.WEqualsLocallyBijective (Type w)] {P Q : Cᵒᵖ ⥤ Type w} (τ : P ⟶ Q)
-    (hP : ∀ X : Cᵒᵖ, Subsingleton (P.obj X)) (hτ : IsLocallySurjective J τ) :
+    (hP : ∀ X : Cᵒᵖ, Subsingleton (P.obj X)) (hτ : CategoryTheory.Presheaf.IsLocallySurjective J τ) :
     IsIso ((presheafToSheaf J (Type w)).map τ) := by
   rw [← J.W_iff]
-  have : IsLocallyInjective J τ :=
+  have : CategoryTheory.Presheaf.IsLocallyInjective J τ :=
     ⟨fun {X} x y _ ↦ by
-      rw [(hP X).allEq x y, equalizerSieve_self_eq_top]
+      rw [(hP X).allEq x y, CategoryTheory.Presheaf.equalizerSieve_self_eq_top]
       exact J.top_mem _⟩
   have := hτ
   exact J.W_of_isLocallyBijective τ
@@ -101,16 +104,17 @@ theorem isIso_presheafToSheaf_map_of_subsingleton {C : Type u₃} [Category.{v�
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A property of morphisms of schemes stable under composition and under isomorphism holds for
 a morphism of the big fppf category of `S` composed with isomorphisms on either side as soon as
 it holds for the morphism itself. -/
-private theorem prop_map_isos_comp {P : MorphismProperty Scheme.{u}}
+private theorem prop_map_isos_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsMultiplicative] [P.RespectsIso] {X Y Z W : BigFppfOver B S hS}
     (i : X ⟶ Y) [IsIso i] (f : Y ⟶ Z) (j : Z ⟶ W) [IsIso j]
     (hf : P ((BigFppfOver.toScheme B S hS).map f)) :
@@ -126,8 +130,8 @@ theorem exists_hom_to_etaleChart (hF : IsAlgebraicSpace B S hS F)
     (Z : CostructuredArrow yoneda F) :
     ∃ (V : SmallEtale B S hS F) (Z' : CostructuredArrow yoneda F) (β : Z' ⟶ Z),
       Nonempty (Z' ⟶ (SmallEtale.inclusion B S hS F).obj V) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map β.left) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map β.left) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map β.left) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map β.left) := by
   obtain ⟨U, φ, hsurj, het⟩ := hF.exists_atlas
   exact ⟨⟨CostructuredArrow.mk φ, het⟩,
     CostructuredArrow.mk (yoneda.map (het.rep.snd Z.hom) ≫ Z.hom),
@@ -146,8 +150,8 @@ private theorem exists_hom_to_image_of_essSurj (hF : IsAlgebraicSpace B S hS F)
     (hGp : G ⋙ p = CostructuredArrow.proj yoneda F) (X : 𝒳) :
     ∃ (V : SmallEtale B S hS F) (Y : 𝒳) (α : Y ⟶ X),
       Nonempty (Y ⟶ G.obj ((SmallEtale.inclusion B S hS F).obj V)) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (p.map α)) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map (p.map α)) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p.map α)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p.map α)) := by
   have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.respectsIso
   obtain ⟨V, Z', β, ⟨γ⟩, het, hsurj⟩ := exists_hom_to_etaleChart B S hS F hF (G.objPreimage X)
@@ -167,7 +171,7 @@ private theorem exists_hom_to_image_of_essSurj (hF : IsAlgebraicSpace B S hS F)
 /-- The functor `F_étale ⥤ 𝒳` is the restriction of the functor on all scheme charts. -/
 theorem inclusion_comp_schemeChartFunctor
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     SmallEtale.inclusion B S hS F ⋙ schemeChartFunctor B S hS F p e =
       restrictionFunctor B S hS F p e :=
   rfl
@@ -178,11 +182,11 @@ theorem inclusion_comp_schemeChartFunctor
 theorem exists_etale_surjective_hom_to_restrictionFunctor_obj
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) (X : 𝒳) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (X : 𝒳) :
     ∃ (V : SmallEtale B S hS F) (Y : 𝒳) (α : Y ⟶ X),
       Nonempty (Y ⟶ (restrictionFunctor B S hS F p e).obj V) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (p.map α)) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map (p.map α)) :=
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p.map α)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p.map α)) :=
   exists_hom_to_image_of_essSurj B S hS F p hF (schemeChartFunctor B S hS F p e)
     (schemeChartFunctor_comp B S hS F p e) X
 
@@ -190,10 +194,10 @@ theorem exists_etale_surjective_hom_to_restrictionFunctor_obj
 `𝒳` the morphisms into `X` whose source admits a morphism to the image of an étale chart of `F`
 form a covering sieve for the étale topology inherited along the structure functor. -/
 theorem structuredArrowSieve_restrictionFunctor_mem
-    (hp : p.IsFiberedInGroupoids) (hF : IsAlgebraicSpace B S hS F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) (X : 𝒳) :
-    (restrictionFunctor B S hS F p e).structuredArrowSieve X ∈
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (X : 𝒳) :
+    (CategoryTheory.Functor.structuredArrowSieve (restrictionFunctor B S hS F p e) X) ∈
       BigFppfOver.associatedTopology B S hS p .etale X := by
   obtain ⟨V, Y, α, ⟨δ⟩, het, hsurj⟩ :=
     exists_etale_surjective_hom_to_restrictionFunctor_obj B S hS F p hF e X
@@ -207,7 +211,7 @@ theorem structuredArrowSieve_restrictionFunctor_mem
         AlgebraicGeometry.etalePrecoverage B ((p.obj X).left) := by
       rw [AlgebraicGeometry.etalePrecoverage_eq_comap, Precoverage.mem_comap_iff,
         Presieve.map_singleton]
-      exact (Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.Etale.{u}) _).2
+      exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.Etale.{u}) _).2
         ⟨hsurj.surj, het⟩
     exact Precoverage.generate_mem_toGrothendieck hmem
   refine (BigFppfOver.associatedTopology B S hS p .etale).superset_covering
@@ -220,3 +224,4 @@ theorem structuredArrowSieve_restrictionFunctor_mem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

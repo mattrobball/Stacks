@@ -55,15 +55,17 @@ is a closed immersion at every stage.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
-  {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+  {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   (G₄ : GoodDiagram D s₄) (M₂ : G₄.ModelOver b s₂) (M₃ : G₄.ModelOver a s₃)
@@ -126,7 +128,7 @@ theorem isPullback_fibreProduct_stageTargetHom (j : Over (op i₀)) :
         ((Over.map (homOfLE h).op).obj j))
       (M₂.stageTargetHom ((Over.map (homOfLE h).op).obj j))
       (M₃.stageTargetHom ((Over.map (homOfLE h).op).obj j)) :=
-  isPullback_fibreProduct_baseChange (IsPullback.of_hasPullback _ _)
+  CategoryTheory.Limits.isPullback_fibreProduct_baseChange (IsPullback.of_hasPullback _ _)
     (IsPullback.of_hasPullback _ _) (IsPullback.of_hasPullback _ _)
     (IsPullback.of_hasPullback _ _) (IsPullback.of_hasPullback M₂.toBase M₃.toBase)
     M₂.modelMap_eq M₃.modelMap_eq (GoodDiagram.fibreProductModelMap_eq G₄ M₂ M₃)
@@ -198,7 +200,7 @@ lemma fibreProductStageImmersion_snd (j : Over (op i₀)) :
 /-- The embedding of the stage fibre product `X²_j ×_{X⁴_j} X³_j` into the base change of the
 fibre-product model of the first corner is a closed immersion. -/
 lemma isClosedImmersion_fibreProductStageImmersion (j : Over (op i₀)) :
-    IsClosedImmersion (fibreProductStageImmersion G₄ M₂ M₃ hsq hq hb ha i₀ h j) :=
+    AlgebraicGeometry.IsClosedImmersion (fibreProductStageImmersion G₄ M₂ M₃ hsq hq hb ha i₀ h j) :=
   isClosedImmersion_fibreProduct_baseChange
     (c₂ := (M₂.toGoodDiagram.stageMap ((Over.map (homOfLE h).op).obj j)).imageι)
     (c₃ := (M₃.toGoodDiagram.stageMap ((Over.map (homOfLE h).op).obj j)).imageι)
@@ -214,7 +216,7 @@ lemma isClosedImmersion_fibreProductStageImmersion (j : Over (op i₀)) :
 @[stacks 0CNW
   "closed immersion of the comparison, for the model `W² ×_{W⁴} W³` of the first corner"]
 theorem isClosedImmersion_fibreProductComparison (j : Over (op i₀)) :
-    IsClosedImmersion (MorphismAt.fibreComparisonApp
+    AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp
       (fibreProductProjTrd G₄ M₂ M₃ hsq hq hb ha i₀ h)
       (fibreProductProjSnd G₄ M₂ M₃ hsq hq hb ha i₀ h)
       (fibreProductBaseTrd G₄ M₃ ha i₀ h) (fibreProductBaseSnd G₄ M₂ hb i₀ h) j
@@ -232,7 +234,7 @@ theorem isClosedImmersion_fibreProductComparison (j : Over (op i₀)) :
 
 /-- Restricting along `k₁.trans k₂` and reading at `j` is restricting along `k₁` and reading at `j`
 seen as a stage of the tail above the middle index. -/
-private theorem restrict_trans_maps_app {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme}
+private theorem restrict_trans_maps_app {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme}
     {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y} {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
     {i₀ i₁ i₂ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀} (k₁ : i₀ ≤ i₁) (k₂ : i₁ ≤ i₂)
     (F : MorphismAt D f GX GY i₀ hX hY) (j : Over (op i₂)) :
@@ -258,7 +260,7 @@ theorem exists_eventually_isClosedImmersion_fibreComparison
           (Q.restrict' k).maps.app j ≫
             ((fibreProductBaseSnd G₄ M₂ hb i₀ h).restrict' k).maps.app j),
       ∀ j : Over (op i₉),
-        IsClosedImmersion (MorphismAt.fibreComparisonApp (P.restrict' k) (Q.restrict' k)
+        AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp (P.restrict' k) (Q.restrict' k)
           ((fibreProductBaseTrd G₄ M₃ ha i₀ h).restrict' k)
           ((fibreProductBaseSnd G₄ M₂ hb i₀ h).restrict' k) j (hcomm j)) := by
   obtain ⟨i₆, k06, hComm⟩ :=
@@ -317,7 +319,7 @@ theorem exists_eventually_isClosedImmersion_fibreComparison
     have hw := hFF ((Over.map (homOfLE k12).op).obj j2)
     simp only [MorphismAt.restrict_maps_app']
     exact ⟨Finv.maps.app ((Over.map (homOfLE k12).op).obj j2), hw.1, hw.2⟩
-  have hclosed : IsClosedImmersion
+  have hclosed : AlgebraicGeometry.IsClosedImmersion
       (MorphismAt.fibreComparisonApp
         ((fibreProductProjTrd G₄ M₂ M₃ hsq hq hb ha i₀ h).restrict' k02)
         ((fibreProductProjSnd G₄ M₂ M₃ hsq hq hb ha i₀ h).restrict' k02)
@@ -325,7 +327,7 @@ theorem exists_eventually_isClosedImmersion_fibreComparison
         ((fibreProductBaseSnd G₄ M₂ hb i₀ h).restrict' k02) j2 hcomm2) :=
     isClosedImmersion_fibreProductComparison G₄ M₂ M₃ hsq hq hb ha i₀ h
       ((Over.map (homOfLE k02).op).obj j2)
-  have hIsoCI : IsClosedImmersion ((F.restrict' k12).maps.app j2) := inferInstance
+  have hIsoCI : AlgebraicGeometry.IsClosedImmersion ((F.restrict' k12).maps.app j2) := inferInstance
   set e := pullback.congrHom hBj hAj with he_def
   have hcompEq :
       MorphismAt.fibreComparisonApp (P.restrict' k) (Q.restrict' k)
@@ -344,23 +346,23 @@ theorem exists_eventually_isClosedImmersion_fibreComparison
     · simp only [Category.assoc, he_def, pullback.congrHom_hom, pullback.lift_snd,
         Category.comp_id, MorphismAt.fibreComparisonApp_snd]
       exact hPj
-  have hCIe : IsClosedImmersion
+  have hCIe : AlgebraicGeometry.IsClosedImmersion
       (MorphismAt.fibreComparisonApp (P.restrict' k) (Q.restrict' k)
         ((fibreProductBaseTrd G₄ M₃ ha i₀ h).restrict' k)
         ((fibreProductBaseSnd G₄ M₂ hb i₀ h).restrict' k) j (hcomm j) ≫ e.hom) := by
     rw [hcompEq]
-    exact IsClosedImmersion.comp _ _
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @IsClosedImmersion) _ e.hom).mp hCIe
+    exact AlgebraicGeometry.IsClosedImmersion.comp _ _
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion) _ e.hom).mp hCIe
 
 /-! ### Flatness and finite presentation of the projections -/
 
 /-- If `b` is flat, so is its base change `p` along the cartesian square `hsq`. -/
-theorem flat_p_of_flat_b (hsq : IsPullback q p b a) [Flat b] : Flat p :=
-  MorphismProperty.of_isPullback hsq ‹Flat b›
+theorem flat_p_of_flat_b (hsq : IsPullback q p b a) [AlgebraicGeometry.Flat b] : AlgebraicGeometry.Flat p :=
+  MorphismProperty.of_isPullback hsq ‹AlgebraicGeometry.Flat b›
 
 /-- If `a` is flat, so is its base change `q` along the cartesian square `hsq`. -/
-theorem flat_q_of_flat_a (hsq : IsPullback q p b a) [Flat a] : Flat q :=
-  MorphismProperty.of_isPullback hsq.flip ‹Flat a›
+theorem flat_q_of_flat_a (hsq : IsPullback q p b a) [AlgebraicGeometry.Flat a] : AlgebraicGeometry.Flat q :=
+  MorphismProperty.of_isPullback hsq.flip ‹AlgebraicGeometry.Flat a›
 
 /-- If `b` is of finite presentation, so is its base change `p` along the cartesian square `hsq`.
 -/
@@ -381,3 +383,4 @@ theorem finitePresentation_q_of_finitePresentation_a (hsq : IsPullback q p b a)
     (MorphismProperty.of_isPullback hsq.flip hfp_a.quasiSeparated)
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

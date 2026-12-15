@@ -51,7 +51,7 @@ of them.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle ZeroObject
 
 universe u
@@ -67,8 +67,8 @@ quasi-coherent `Ω^a_{X'/S}` and the direct image along the affine `j` of the qu
 `Ω^a_{E/S}`. -/
 instance isQuasicoherent_blowupFormsKernel (a : ℕ) :
     (blowupFormsKernel f i (a : ℤ)).IsQuasicoherent := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (blowupMap i ≫ f) a
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (exceptionalStructure f i) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (blowupMap i ≫ f) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (exceptionalStructure f i) a
   infer_instance
 
 /-- **`R^q b_*𝒦^a`**, the `q`-th higher direct image along the blowing-up morphism of the kernel
@@ -76,7 +76,7 @@ of the restriction of forms, computed with injective resolutions in the standard
 bounded below derived categories. Whether it vanishes does not depend on the model
 (`Stacks.DeRham.isZero_homology_derivedPushforward_blowupFormsKernel_iff`). -/
 abbrev blowupFormsKernelHigherDirectImage (a q : ℤ) : X.Modules :=
-  (@Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
+  (@CategoryTheory.Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
     (HasDerivedCategory.standard _) (modulePushforward (blowupMap i).toLRSHom.toShHom) _ _ q).obj
     (blowupFormsKernel f i a)
 
@@ -95,7 +95,7 @@ theorem isZero_homology_derivedPushforward_blowupFormsKernel_iff
 restriction of forms is that map followed by an isomorphism. -/
 def blowupFormsKernelIso (a : ℤ) :
     blowupFormsKernel f i a ≅
-      kernel (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a) :=
+      kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a) :=
   kernelIsoOfEq (blowupFormsRestriction.eq_1 f i a) ≪≫ kernelCompMono _ _
 
 /-- The inverse image of a kernel along a flat morphism is the kernel of the inverse image. -/
@@ -128,24 +128,24 @@ def pullbackBlowupFormsKernelIso {ε' : Stacks.Blowup.blowUp i₁.ker ⟶ Stacks
   haveI : Etale ε' := MorphismProperty.of_isPullback hb.flip inferInstance
   have he' : ε' ≫ (blowupMap i ≫ f) = (blowupMap i₁ ≫ f₁) ≫ e := by
     rw [reassoc_of% hb.w, he, Category.assoc]
-  haveI hα := Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε' (blowupMap i ≫ f)
+  haveI hα := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε' (blowupMap i ≫ f)
     (blowupMap i₁ ≫ f₁) e he' (a : ℤ)
-  haveI hβ := Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap hj
+  haveI hβ := AlgebraicGeometry.Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap hj
     (blowupMap i ≫ f) (blowupMap i₁ ≫ f₁) e he' a
   exact (Scheme.Modules.pullback ε').mapIso (blowupFormsKernelIso f i (a : ℤ)) ≪≫
     pullbackKernelIsoOfFlat ε' _ ≪≫
     kernel.mapIso _ _
-      (asIso (Scheme.Hom.relativeDifferentialFormsMap ε' (blowupMap i ≫ f)
+      (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (blowupMap i ≫ f)
         (blowupMap i₁ ≫ f₁) e he' (a : ℤ)))
       (asIso ((AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hj.w).app
-          (Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f)
             (a : ℤ)) ≫
         (Scheme.Modules.pushforward (exceptionalInclusion i₁)).map
-          (Scheme.Hom.relativeDifferentialFormsMap ε'' (exceptionalInclusion i ≫ blowupMap i ≫ f)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε'' (exceptionalInclusion i ≫ blowupMap i ≫ f)
             (exceptionalInclusion i₁ ≫ blowupMap i₁ ≫ f₁) e
             (by rw [← Category.assoc, hj.w, Category.assoc, he']; simp only [Category.assoc])
             (a : ℤ))))
-      (Scheme.Hom.pullback_map_formsDirectImageComparison_comp hj.w (blowupMap i ≫ f)
+      (AlgebraicGeometry.Scheme.Hom.pullback_map_formsDirectImageComparison_comp hj.w (blowupMap i ≫ f)
         (blowupMap i₁ ≫ f₁) e he' (a : ℤ)) ≪≫
     (blowupFormsKernelIso f₁ i₁ (a : ℤ)).symm
 
@@ -161,7 +161,7 @@ private def pullbackBlowupFormsKernelHigherDirectImageIso (H : IsPullback δ i�
   (Stacks.ProjectiveBundleQuotients.pullbackIso ε).app _ ≪≫
     Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso hb
       (blowupFormsKernel f i (a : ℤ)) q ≪≫
-    (@Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
+    (@CategoryTheory.Functor.rightDerivedPlus _ _ _ _ _ _ (HasDerivedCategory.standard _)
       (HasDerivedCategory.standard _) (modulePushforward (blowupMap i₁).toLRSHom.toShHom) _ _
         q).mapIso
       (((Stacks.ProjectiveBundleQuotients.pullbackIso _).app _).symm ≪≫
@@ -191,7 +191,7 @@ theorem isZero_of_isZero_pullback_ι {Y : Scheme.{u}} {M : Y.Modules} {ι : Type
     (U : ι → Y.Opens) (hU : iSup U = ⊤)
     (h : ∀ k, IsZero ((Scheme.Modules.pullback (U k).ι).obj M)) : IsZero M := by
   have hiso : IsIso (0 : M ⟶ 0) :=
-    Scheme.Modules.isIso_of_isIso_pullback_ι U hU (0 : M ⟶ 0) fun k =>
+    AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι U hU (0 : M ⟶ 0) fun k =>
       isIso_of_source_target_iso_zero _ (h k).isoZero
         ((Scheme.Modules.pullback (U k).ι).map_isZero (isZero_zero _)).isoZero
   exact (isZero_zero _).of_iso (asIso (0 : M ⟶ 0))

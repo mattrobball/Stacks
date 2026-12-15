@@ -166,15 +166,17 @@ leg exchange of Stacks 003Q, exactly as inside the proof of Stacks 06Q8 itself.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The Stacks 06NR step for a triangle of algebraic stacks -/
 
@@ -184,11 +186,11 @@ variable {𝒲 𝒴 𝒱 : Stack.AlgebraicStacks.{u, w} B S hS}
   (p : 𝒲 ⟶ 𝒱) (r : 𝒴 ⟶ 𝒱) (k : 𝒲 ⟶ 𝒴) (hk : p ≅ k ≫ r)
   (A Y G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eA : StacksRepresentableCFG.EquivalenceOver
-    𝒲.val.val.p (presheafOfCategories (A ⋙ typeToCat)).p)
+    𝒲.val.val.p (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
   (eY : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.val.p (presheafOfCategories (Y ⋙ typeToCat)).p)
+    𝒴.val.val.p (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒱.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒱.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
 
 include hk in
 /-- **A 2-commutative triangle of 1-morphisms between algebraic stacks representable by algebraic
@@ -204,7 +206,7 @@ theorem representingMap_eq_comp_of_twoIso :
       representingMap B S hS 𝒲.val 𝒴.val A Y eA eY k.hom ≫
         representingMap B S hS 𝒴.val 𝒱.val Y G eY eG r.hom := by
   rw [← representingMap_comp B S hS A Y G eA eY eG k.hom r.hom]
-  exact representingMap_congr_twoIso B S hS A G eA eG (Bicategory.InducedBicategory.isoHom hk)
+  exact representingMap_congr_twoIso B S hS A G eA eG (CategoryTheory.Bicategory.InducedBicategory.isoHom hk)
 
 variable (hA : IsAlgebraicSpace B S hS A) (hY : IsAlgebraicSpace B S hS Y)
   (hG : IsAlgebraicSpace B S hS G)
@@ -287,8 +289,8 @@ section Factorisation
 
 variable {𝒳 𝒰 𝒱 : Stack.AlgebraicStacks.{u, w} B S hS}
   {x : 𝒰 ⟶ 𝒳} {q : 𝒱 ⟶ 𝒳} (γ : 𝒱 ⟶ 𝒰) (hγ : γ ≫ x ≅ q)
-  {Q₁ : Bicategory.TwoCommSq q x} (hQ₁ : Bicategory.IsTwoFibreProduct Q₁)
-  (Q₂ : Bicategory.TwoCommSq q q)
+  {Q₁ : CategoryTheory.Bicategory.TwoCommSq q x} (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁)
+  (Q₂ : CategoryTheory.Bicategory.TwoCommSq q q)
 
 /-- **The 1-morphism from `𝒱 ×_𝒳 𝒱` to `𝒱 ×_𝒳 𝒰` induced by a factorisation of `q` through `x`.**
 A 2-isomorphism `γ ≫ x ≅ q` reads a 2-commutative square `Q₂` over the cospan `(q, q)` as one over
@@ -296,7 +298,7 @@ the cospan `(q, x)` with the same apex and the same first leg
 (`CategoryTheory.Bicategory.TwoCommSq.postcomposeSnd`), and the universal property of the 2-fibre
 product `Q₁` of that cospan then supplies a 1-morphism of the apexes. -/
 noncomputable def baseChangeFactorisationMap : Q₂.pt ⟶ Q₁.pt :=
-  (Bicategory.twoFibreProductPreHom hQ₁ (Q₂.postcomposeSnd γ hγ)).hom
+  (CategoryTheory.Bicategory.twoFibreProductPreHom hQ₁ (Q₂.postcomposeSnd γ hγ)).hom
 
 /-- **The mediating 1-morphism of a factorisation is compatible with the first projections.**
 The comparison 2-cell of Stacks 003O on the first leg, read through the identification of the
@@ -304,7 +306,7 @@ apex and the first leg of `CategoryTheory.Bicategory.TwoCommSq.postcomposeSnd` w
 given square. -/
 noncomputable def baseChangeFactorisationMapFstIso :
     Q₂.fst ≅ baseChangeFactorisationMap B S hS γ hγ hQ₁ Q₂ ≫ Q₁.fst :=
-  (Bicategory.twoFibreProductPreHom hQ₁ (Q₂.postcomposeSnd γ hγ)).isoFst
+  (CategoryTheory.Bicategory.twoFibreProductPreHom hQ₁ (Q₂.postcomposeSnd γ hγ)).isoFst
 
 end Factorisation
 
@@ -321,8 +323,8 @@ variable {𝒳 𝒰 𝒱 : Stack.AlgebraicStacks.{u, w} B S hS}
 /-- The natural isomorphism of underlying functors of a factorisation `γ ≫ x ≅ q`. -/
 noncomputable def factorisationUnderlyingIso :
     (γ ≫ x).hom.hom.toFunctor ≅ q.hom.hom.toFunctor :=
-  CatFiberedInGroupoids.underlyingIso
-    (Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ)
+  CategoryTheory.CatFiberedInGroupoids.underlyingIso
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ)
 
 /-- **The mediating pre-morphism of Stacks 003O from `𝒱 ×_𝒳 𝒱` to `𝒱 ×_𝒳 𝒰`, chosen
 explicitly.** The square of the cospan `(q, q)` is read over the cospan `(q, x)` by the
@@ -339,11 +341,11 @@ by a formula, so its action on objects of the fibres can be computed —
 2-cell equivalent, both being pre-morphisms into a 2-fibre product
 (`CategoryTheory.Bicategory.twoFibreProductPreHom_rel`). -/
 noncomputable def factorisationMediatingPreHom :
-    Bicategory.TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       ((Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).postcomposeSnd γ hγ)
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x) :=
-  Bicategory.TwoCommSq.PreHom.ofUnderlying
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom _)
+  CategoryTheory.Bicategory.TwoCommSq.PreHom.ofUnderlying
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom _)
 
 /-- **The explicit 1-morphism `𝒱 ×_𝒳 𝒱 ⟶ 𝒱 ×_𝒳 𝒰` of a factorisation of `q` through `x`**: the
 1-morphism of `AlgebraicGeometry.Stack.AlgebraicStacks.factorisationMediatingPreHom`. -/
@@ -391,11 +393,11 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
     (T : BigFppfOver B S hS)
     (P : (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x).pt.val.val.p.Fiber T) :
     ∃ W : (Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).pt.val.val.p.Fiber T,
-      Nonempty ((Functor.Fiber.mapOfComp
+      Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp
           (Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).pt.val.val.p
           (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x).pt.val.val.p
-          (CatFiberedInGroupoids.homFunctor (factorisationMediatingMap B S hS γ hγ).hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (factorisationMediatingMap B S hS γ hγ).hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (factorisationMediatingMap B S hS γ hγ).hom) T).obj W ≅ P) := by
   obtain ⟨P, rfl⟩ := P
   -- the objects of the fibres over `P.base` that the argument uses
@@ -411,13 +413,13 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
   -- the factorisation, read as an isomorphism of the fibre of `𝒳` over `P.base`
   have h1 : 𝒳.val.val.p.IsHomLift (𝟙 P.base)
       ((factorisationUnderlyingIso B S hS γ hγ).hom.app P.x) := by
-    have h := CatFiberedInGroupoids.isHomLift_app
-      (Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ).hom P.x
+    have h := CategoryTheory.CatFiberedInGroupoids.isHomLift_app
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ).hom P.x
     rwa [P.hx] at h
   have h1' : 𝒳.val.val.p.IsHomLift (𝟙 P.base)
       ((factorisationUnderlyingIso B S hS γ hγ).inv.app P.x) := by
-    have h := CatFiberedInGroupoids.isHomLift_app
-      (Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ).inv P.x
+    have h := CategoryTheory.CatFiberedInGroupoids.isHomLift_app
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := γ ≫ x) (g := q) hγ).inv P.x
     rwa [P.hx] at h
   let δ : (Functor.Fiber.mk hxg : 𝒳.val.val.p.Fiber P.base) ≅ Functor.Fiber.mk hxq :=
     { hom := ⟨(factorisationUnderlyingIso B S hS γ hγ).hom.app P.x, h1⟩
@@ -432,18 +434,18 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
         simp) }
   -- the comparison isomorphism of the given object, read in the same fibre (Stacks 0040 (1))
   let φ : (Functor.Fiber.mk hxq : 𝒳.val.val.p.Fiber P.base) ≅ Functor.Fiber.mk hxu :=
-    TwoFibreProductOver.fibreIso 𝒱.val.val.p 𝒰.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor q.hom) (CatFiberedInGroupoids.homFunctor x.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p q.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p x.hom) P
+    CategoryTheory.TwoFibreProductOver.fibreIso 𝒱.val.val.p 𝒰.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x.hom) P
   -- the section separates the objects of the fibre of `𝒰`
   obtain ⟨β⟩ := Stack.nonempty_iso_fiber_of_iso_section_image π.hom x.hom
-    (Bicategory.InducedBicategory.isoHom (f := x ≫ π) (g := 𝟙 𝒰) hx)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π) (g := 𝟙 𝒰) hx)
     (Functor.Fiber.mk hgT) (Functor.Fiber.mk huT) (δ ≪≫ φ)
   let βX : (Functor.Fiber.mk hxg : 𝒳.val.val.p.Fiber P.base) ≅ Functor.Fiber.mk hxu :=
-    (Functor.Fiber.mapOfComp 𝒰.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor x.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p x.hom) P.base).mapIso β
+    (CategoryTheory.Functor.Fiber.mapOfComp 𝒰.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x.hom) P.base).mapIso β
   let βU : γ.hom.hom.toFunctor.obj P.x ≅ P.y := Functor.Fiber.fiberInclusion.mapIso β
   -- the object of `𝒱 ×_𝒳 𝒱` whose image is the given one
   let W : (Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).pt.val.val.obj :=
@@ -481,18 +483,18 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
       hb := β.inv.property
       w := hw2 }
   refine ⟨⟨W, rfl⟩, ⟨{
-    hom := ⟨m, TwoFibreProductOver.structureFunctor_isHomLift m (𝟙 P.base)
+    hom := ⟨m, CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift m (𝟙 P.base)
       (CategoryTheory.IsHomLift.id P.hx)⟩
-    inv := ⟨mi, TwoFibreProductOver.structureFunctor_isHomLift mi (𝟙 P.base)
+    inv := ⟨mi, CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift mi (𝟙 P.base)
       (CategoryTheory.IsHomLift.id P.hx)⟩
     hom_inv_id := ?_
     inv_hom_id := ?_ }⟩⟩
-  · refine Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext' ?_ ?_)
+  · refine Functor.Fiber.hom_ext (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_)
     · change 𝟙 P.x ≫ 𝟙 P.x = 𝟙 P.x
       simp
     · change βU.hom ≫ βU.inv = 𝟙 _
       simp
-  · refine Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext' ?_ ?_)
+  · refine Functor.Fiber.hom_ext (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_)
     · change 𝟙 P.x ≫ 𝟙 P.x = 𝟙 P.x
       simp
     · change βU.inv ≫ βU.hom = 𝟙 _
@@ -514,10 +516,10 @@ theorem isLocallySurjective_representingMap_factorisationMediatingMap
     (A Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eA : StacksRepresentableCFG.EquivalenceOver
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).pt.val.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x).pt.val.val.p
-      (presheafOfCategories (Y ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
     (J : GrothendieckTopology (BigFppfOver B S hS)) :
     Presheaf.IsLocallySurjective J
       (representingMap B S hS
@@ -534,8 +536,8 @@ theorem isLocallySurjective_representingMap_factorisationMediatingMap
   induction c using _root_.Quotient.ind with
   | _ P =>
     obtain ⟨W, ⟨e⟩⟩ := exists_fiber_iso_factorisationMediatingMap B S hS γ hγ π hx U.unop P
-    exact ⟨Functor.isoClassMk _ W, (Functor.isoClassMap_app_isoClassMk _ W).trans
-      (Functor.isoClassMk_eq_of_iso e)⟩
+    exact ⟨CategoryTheory.Functor.isoClassMk _ W, (CategoryTheory.Functor.isoClassMap_app_isoClassMk _ W).trans
+      (CategoryTheory.Functor.isoClassMk_eq_of_iso e)⟩
 
 end Mediating
 
@@ -580,12 +582,12 @@ theorem isFlat_and_isLocallyOfFinitePresentation_of_factorisation
     (hG : IsAlgebraicSpace B S hS G)
     (eA : StacksRepresentableCFG.EquivalenceOver
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q q).pt.val.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS q x).pt.val.val.p
-      (presheafOfCategories (Y ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒱.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒱.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     IsFlat B S hS x ∧ IsLocallyOfFinitePresentation B S hS x := by
   -- the explicit mediating 1-morphism of the factorisation, and its surjectivity
   let k := factorisationMediatingMap B S hS γ hγ
@@ -629,12 +631,12 @@ theorem isFlat_and_isLocallyOfFinitePresentation_of_factorisation
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS x q).snd.hom).2 ?_
   refine Stack.hasPropertyOnSomeSmoothDiagram_fst_of_isTwoFibreProduct B S hS
     (fun _ _ m => Space.IsLocallyOfFinitePresentation B S hS m)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom q.hom).swap
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} q.hom x.hom)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom q.hom).swap
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       q.hom x.hom)
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         x.hom q.hom)) ?_
   exact (Stack.hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
     (fun _ _ m => Space.IsLocallyOfFinitePresentation B S hS m)
@@ -647,3 +649,4 @@ end Route
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

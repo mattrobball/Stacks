@@ -31,15 +31,17 @@ affine schemes.
   represented space is identified with `V` is a terminal affine scheme over `V`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The inclusion of schemes into algebraic spaces is full. -/
 instance schemeSpaceFunctor_full :
@@ -59,7 +61,7 @@ variable {X : T.Spaces} (V : BigFppfSpaceOver T X)
 /-- The property of a scheme over the algebraic space underlying `V` that it is affine. -/
 def IsAffineSchemeOverSpace :
     ObjectProperty (CostructuredArrow (schemeSpaceFunctor T.schemeSite S T.scheme_mem) V.left) :=
-  fun A ↦ IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.left)
+  fun A ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.left)
 
 /-- **The affine schemes over an object `V` of the big fppf site of `X`**: affine schemes of the
 chosen big fppf site of schemes with a morphism from the represented algebraic space to the
@@ -154,14 +156,14 @@ abbrev topology : GrothendieckTopology (AffineSchemesOver T V) :=
 /-- An affine scheme together with an identification of the space it represents with the space
 underlying `V`, as an affine scheme over `V`. -/
 def ofIso (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ V.left) :
     AffineSchemesOver T V :=
   ⟨CostructuredArrow.mk e.hom, hV₀⟩
 
 /-- **An affine scheme identified with `V` is a terminal affine scheme over `V`.** -/
 noncomputable def isTerminalOfIso (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ V.left) :
     IsTerminal (ofIso V₀ hV₀ e) :=
   IsTerminal.ofUniqueHom
@@ -186,7 +188,7 @@ noncomputable def isTerminalOfIso (V₀ : T.Schemes)
 /-- The morphism of affine schemes over `V` given by a morphism of schemes into an affine scheme
 over `V`. -/
 abbrev homOfScheme (W : AffineSchemesOver T V) {Z : T.Schemes}
-    (hZ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
     (φ : Z ⟶ W.obj.left) :
     (⟨CostructuredArrow.mk ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).map φ ≫ W.obj.hom),
       hZ⟩ : AffineSchemesOver T V) ⟶ W :=
@@ -198,13 +200,13 @@ sieve of `W`. -/
 theorem exists_finite_fppf_ofArrows_le (W : AffineSchemesOver T V) (R : Sieve W)
     (hR : R ∈ topology W) :
     ∃ (n : ℕ) (Z : Fin n → T.Schemes)
-      (hZ : ∀ i, IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
+      (hZ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
       (φ : ∀ i, Z i ⟶ W.obj.left),
       (∀ i, R (homOfScheme W (hZ i) (φ i))) ∧
         Sieve.ofArrows _ (fun i => homOfScheme W (hZ i) (φ i)) ∈ topology W ∧
         Presieve.ofArrows (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i))
             (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (φ i)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left) := by
   let F := schemeSpaceFunctor T.schemeSite S T.scheme_mem
   have hsc := fppfSchemeToSpace_isSpecialCocontinuous T
@@ -220,11 +222,11 @@ theorem exists_finite_fppf_ofArrows_le (W : AffineSchemesOver T V) (R : Sieve W)
         (K := T.topology) hR₀
   obtain ⟨n, Z, φ, haff, hmem, hcov, hfppf⟩ :=
     FibredSite.exists_finite_affine_fppf_ofArrows_le T.schemeSite S T.scheme_mem
-      (𝟭 (BigFppfOver T.schemeSite S T.scheme_mem)) Functor.isFiberedInGroupoids_id W.property
+      (𝟭 (BigFppfOver T.schemeSite S T.scheme_mem)) CategoryTheory.Functor.isFiberedInGroupoids_id W.property
       (Sv := R₀.functorPullback F) (by
-        rw [BigFppfOver.associatedTopology, Functor.inheritedTopology_id]
+        rw [BigFppfOver.associatedTopology, CategoryTheory.Functor.inheritedTopology_id]
         exact hpull)
-  rw [BigFppfOver.associatedTopology, Functor.inheritedTopology_id] at hcov
+  rw [BigFppfOver.associatedTopology, CategoryTheory.Functor.inheritedTopology_id] at hcov
   have himage : ∀ (Q : Sieve W) (i : Fin n), Q (homOfScheme W (haff i) (φ i)) →
       Sieve.overEquiv _ (Sieve.overEquiv _ (Q.functorPushforward (toSlice T V))) (F.map (φ i)) :=
     fun Q i hQ => (Sieve.overEquiv_iff _ _).2 ((Sieve.overEquiv_iff _ _).2
@@ -250,3 +252,4 @@ end BigFppfSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

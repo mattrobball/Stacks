@@ -42,15 +42,17 @@ tautologically equivalent to it generates a covering sieve contained in it.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The property of an étale chart `V` of `Y'`, relative to a morphism `g : Y' ⟶ Y` of
 algebraic spaces, that `V` is affine and that the composite `V ⟶ Y' ⟶ Y` factors through an étale
@@ -68,8 +70,8 @@ members are affine charts `V` of `Y'` for which `V ⟶ Y' ⟶ Y` factors through
 chart of `Y`. -/
 theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : AlgebraicSpaces B S hS}
     (g : Y' ⟶ Y) :
-    (SmallEtale.topology B S hS Y'.obj).HasEnoughObjects
-      (IsAffineChartFactorsThroughAffineChart B S hS g) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y'.obj)
+      (IsAffineChartFactorsThroughAffineChart B S hS g)) := by
   classical
   intro X
   let T : BigFppfOver B S hS := X.obj.left
@@ -80,9 +82,9 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
   set a : P ⟶ U := hfE.rep.fst' g₀
   set b : P ⟶ T := hfE.rep.snd g₀
   have hsq : yoneda.map a ≫ f = yoneda.map b ≫ g₀ := (hfE.rep.isPullback' g₀).w
-  have hbs : Surjective ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b) :=
     hfS.property g₀ (hfE.rep.fst g₀) (hfE.rep.snd g₀) (hfE.rep.isPullback g₀)
-  have hbe : Etale ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) :=
     hfE.property g₀ (hfE.rep.fst g₀) (hfE.rep.snd g₀) (hfE.rep.isPullback g₀)
   set α : (BigFppfOver.toScheme B S hS).obj P ⟶ (BigFppfOver.toScheme B S hS).obj U :=
     (BigFppfOver.toScheme B S hS).map a
@@ -90,13 +92,13 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
   have hchoice : ∀ x : (BigFppfOver.toScheme B S hS).obj P,
       ∃ (A : ((BigFppfOver.toScheme B S hS).obj U).Opens)
         (C : ((BigFppfOver.toScheme B S hS).obj P).Opens),
-        IsAffineOpen A ∧ IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
+        AlgebraicGeometry.IsAffineOpen A ∧ AlgebraicGeometry.IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
     intro x
     obtain ⟨A, hA, hAx, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
         (x := α.base x) (U := ⊤) trivial
     obtain ⟨C, hC, hCx, hCsub⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
         (x := x) (U := α ⁻¹ᵁ A) hAx
     exact ⟨A, C, hA, hC, hCx, hCsub⟩
   choose A C hA hC hCx hCle using hchoice
@@ -122,14 +124,14 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
   let κ : ∀ x, W' x ⟶ U := fun x => Over.homMk (ObjectProperty.homMk (A x).ι) rfl
   have hκmap : ∀ x, (BigFppfOver.toScheme B S hS).map (κ x) = (A x).ι := fun _ => rfl
   have hκetale : ∀ x, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (κ x)) := by
     intro x
     refine (presheaf_yoneda_map_etale_iff B S hS (κ x)).2 ?_
     rw [hκmap]
     infer_instance
   have hcomp : MorphismProperty.IsStableUnderComposition
-      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) :=
     (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
   let Wc : (BigFppfOver.toScheme B S hS).obj P → SmallEtale B S hS Y.obj := fun x =>
@@ -161,7 +163,7 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
       refine BigFppfOver.exists_hom_of_comp_eq B S hS _ ?_
       change α.resLE (A x) (C x) (hCle x) ≫ (A x).ι ≫ B.inclusion.map U.hom =
         ((C x).ι ≫ (BigFppfOver.toScheme B S hS).map b) ≫ B.inclusion.map T.hom
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hPover, Category.assoc,
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hPover, Category.assoc,
         hPoverT]
     obtain ⟨m, hmmap⟩ := hm
     refine ⟨m, ?_, ?_⟩
@@ -170,7 +172,7 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
       refine (BigFppfOver.toScheme B S hS).map_injective ?_
       rw [(BigFppfOver.toScheme B S hS).map_comp m (κ x),
         (BigFppfOver.toScheme B S hS).map_comp ρ a, hmmap, hρmap]
-      exact Scheme.Hom.resLE_comp_ι α (hCle x)
+      exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι α (hCle x)
     have hρb : (Over.homMk (fa x) (by rfl) :
         (Over.mk (fa x ≫ X.obj.left.hom) : BigFppfOver B S hS) ⟶ X.obj.left) = ρ ≫ b := by
       refine (BigFppfOver.toScheme B S hS).map_injective ?_
@@ -191,11 +193,11 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
     { I₀ := ULift.{u + 1, u} ((BigFppfOver.toScheme B S hS).obj P)
       X i := (C i.down).toScheme
       f i := (C i.down).ι ≫ (BigFppfOver.toScheme B S hS).map b }
-  have hUl : Ul.presieve₀ ∈ Scheme.etalePrecoverage
+  have hUl : Ul.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage
       (B.inclusion.obj ((SmallEtale.toSchemes B S hS Y'.obj).obj X)) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff Ul).2 ⟨fun y => ?_, fun i => ?_⟩
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff Ul).2 ⟨fun y => ?_, fun i => ?_⟩
     · have := hbs
-      obtain ⟨p, hp⟩ := Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) y
+      obtain ⟨p, hp⟩ := AlgebraicGeometry.Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) y
       exact ⟨ULift.up p, ⟨p, hCx p⟩, hp⟩
     · have := hbe
       change AlgebraicGeometry.Etale ((C i.down).ι ≫ (BigFppfOver.toScheme B S hS).map b)
@@ -204,7 +206,7 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
     exists_etaleCovering_tautologicallyEquivalent B ((SmallEtale.toSchemes B S hS Y'.obj).obj X)
       Ul hUl (fun i => hCcont i.down)
   have hetaleV : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (V.f i)) := fun i =>
-    ((Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).mp hV.2).2 i
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).mp hV.2).2 i
   let Ev := chartFamily B S hS Y'.obj (fun i => V.X i) (fun i => V.f i) hetaleV
   have hgenEv : Ev.sieve₀ ∈ SmallEtale.topology B S hS Y'.obj X := .of X Ev.presieve₀ ⟨Ev, rfl, hV⟩
   -- every member of the chosen family factors through a member of `Ea`
@@ -231,3 +233,4 @@ theorem hasEnoughObjects_isAffineChartFactorsThroughAffineChart {Y' Y : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

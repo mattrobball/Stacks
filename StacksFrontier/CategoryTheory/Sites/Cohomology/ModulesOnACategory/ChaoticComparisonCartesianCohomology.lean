@@ -117,7 +117,7 @@ restriction map `P(V) ⟶ P(U)` is a universal arrow for restriction of scalars 
 `O(V) ⟶ O(U)`; equivalently, its adjoint transpose `P(V) ⊗_{O(V)} O(U) ⟶ P(U)` is bijective. -/
 def IsCartesianPresheaf (P : PresheafOfModules.{m} O) : Prop :=
   ∀ ⦃U V : Cᵒᵖ⦄ (a : V ⟶ U),
-    (ModuleCat.restrictScalars.{m} (O.map a).hom).IsUniversalArrow (P.map a)
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{m} (O.map a).hom) (P.map a))
 
 /-- Being cartesian is invariant under isomorphism of presheaves of modules. -/
 theorem IsCartesianPresheaf.of_iso {P Q : PresheafOfModules.{m} O} (e : P ≅ Q)
@@ -139,9 +139,9 @@ theorem isCartesianPresheaf_iff_isIso_restrictionBaseChange {R : Cᵒᵖ ⥤ Com
     (M : PresheafOfModules.{max m r} (R ⋙ forget₂ CommRingCat RingCat)) :
     IsCartesianPresheaf M ↔ ∀ ⦃X Y : Cᵒᵖ⦄ (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange M f) :=
-  ⟨fun h _X _Y f => (Functor.isUniversalArrow_iff_isIso
+  ⟨fun h _X _Y f => (CategoryTheory.Functor.isUniversalArrow_iff_isIso
       (ModuleCat.extendRestrictScalarsAdj (R.map f).hom) (M.map f)).1 (h f),
-    fun h _U _V a => (Functor.isUniversalArrow_iff_isIso
+    fun h _U _V a => (CategoryTheory.Functor.isUniversalArrow_iff_isIso
       (ModuleCat.extendRestrictScalarsAdj (R.map a).hom) (M.map a)).2 (h a)⟩
 
 end Cartesian
@@ -460,7 +460,7 @@ theorem nonempty_iso_homology_derivedEpsilonPushforward_obj
     infer_instance
   obtain ⟨M, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE T₂.obj₃ j
   have i₁ : IsIso ((HS j).map T₂.mor₂) :=
-    DerivedCategory.isIso_homologyMap_truncGEπ_app j j le_rfl K'
+    Root.DerivedCategory.isIso_homologyMap_truncGEπ_app j j le_rfl K'
   have i₂ : IsIso ((HS j).map T₁.mor₁) :=
     DerivedCategory.isIso_homologyMap_truncLTι_app (j + 1) j (by omega) K
   let eM : M ≅ (HS j).obj K :=
@@ -513,7 +513,7 @@ theorem isCartesianPresheaf_homology_of_isCartesianPushforward
       ⟨⟨X, hsheaf X hX⟩, ⟨Iso.refl _⟩⟩
   let e : (epsilonPullback.{w} R).obj X ≅
       (DerivedCategory.homologyFunctor (SheafOfModules.{max u v r w} R) n).obj K :=
-    (((epsilonPullback.{w} R).mapDerivedCategoryHomologyIso n).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (epsilonPullback.{w} R) n)).app
         ((derivedEpsilonPushforward.{w} R).obj K)).symm ≪≫
       (DerivedCategory.homologyFunctor (SheafOfModules.{max u v r w} R) n).mapIso
         ((derivedPushforwardPullbackIso.{w} R).app K)
@@ -597,7 +597,7 @@ theorem isIso_baseChangeAdj_counit_app (P : PresheafOfModules.{max t r} O)
     (hP : Stacks.ModulesOnACategory.ChaoticComparison.IsCartesianPresheaf P) :
     IsIso ((baseChangeAdj.{t} O hX).counit.app P) := by
   refine Stacks.ModulesOnACategory.ChaoticComparison.isIso_of_forall_isIso_app _ fun V => ?_
-  have h := (Functor.isUniversalArrow_iff_isIso
+  have h := (CategoryTheory.Functor.isUniversalArrow_iff_isIso
     (ModuleCat.extendRestrictScalarsAdj.{max t r, r, r} (rho O hX V)) (P.map (iota hX V))).1
       (hP (iota hX V))
   rwa [← homEquiv_baseChangeCounitApp, Equiv.symm_apply_apply] at h
@@ -665,8 +665,8 @@ theorem isZero_rightDerived_evaluation_of_sheafRestriction (F : SheafOfModules.{
   have h₃ : IsZero ((PresheafOfModules.pushforward₀.{max u v r w} (Over.forget U) R.obj).obj
       (H.obj ((derivedEpsilonPushforward.{w} R).obj
         ((DerivedCategory.singleFunctor S 0).obj F)))) :=
-    h₂.of_iso ((((PresheafOfModules.pushforward₀.{max u v r w} (Over.forget U)
-      R.obj).mapDerivedCategoryHomologyIso p).app _).symm)
+    h₂.of_iso ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (PresheafOfModules.pushforward₀.{max u v r w} (Over.forget U)
+      R.obj) p)).app _).symm)
   -- sections over `id_U`, that is over `U`
   have h₄ : IsZero ((H.obj ((derivedEpsilonPushforward.{w} R).obj
       ((DerivedCategory.singleFunctor S 0).obj F))).obj (op U)) :=

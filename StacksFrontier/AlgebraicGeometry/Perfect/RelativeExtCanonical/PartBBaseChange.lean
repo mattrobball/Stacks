@@ -71,7 +71,7 @@ include hG in
 identifies `Hom(L(g_S)^*L, N)` with `Hom(L(h)^*E, Φ' N)` for every `N` in `D^+_{QCoh}(𝒪_{S'})`. -/
 theorem exists_baseChange_partBHocolimUnit (hbc : bc.IsNatural) (b : ℤ)
     (hb : G.IsStrictlyGE b) (hb' : G'.IsStrictlyGE b)
-    (hL : IsHomotopyColimitWith (partBSystem D) L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (partBSystem D) L d)
     [∀ i : ℤ, HasColimit (partBSystem D ⋙ @DerivedCategory.homologyFunctor (SheafOfModules.{u}
       (structureSheafRing S.toRingedSpace)) _ _ (HasDerivedCategory.standard _) i)]
     (hcolim : PartBHomologyColimit D L d)

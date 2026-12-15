@@ -123,7 +123,7 @@ open OpCochain
 /-- The Hom-complex differential `δ n m` is `Rᵐᵒᵖ`-linear, because every `ρ r` is a morphism of
 complexes. -/
 def δOpLinear (n m : ℤ) : OpCochain ρ G n →ₗ[Rᵐᵒᵖ] OpCochain ρ G m where
-  toFun z := of (δ n m (toCochain z))
+  toFun z := HomComplex.OpCochain.of (δ n m (toCochain z))
   map_add' z w := δ_add n m (toCochain z) (toCochain w)
   map_smul' r z := δ_ofHom_comp (ρ r.unop).asHom (toCochain z) m
 
@@ -152,7 +152,7 @@ lemma opModuleHomComplex_d_apply (n m : ℤ) (z : OpCochain ρ G n) :
 def opModuleHomComplexPostcomp {G G' : CochainComplex 𝒜 ℤ} (h : G ⟶ G') :
     opModuleHomComplex ρ G ⟶ opModuleHomComplex ρ G' where
   f n := ModuleCat.ofHom
-    { toFun z := of ((toCochain z).comp (Cochain.ofHom h) (add_zero n))
+    { toFun z := HomComplex.OpCochain.of ((toCochain z).comp (Cochain.ofHom h) (add_zero n))
       map_add' z w := Cochain.add_comp (toCochain z) (toCochain w) (Cochain.ofHom h) (add_zero n)
       map_smul' r z := Cochain.comp_assoc (Cochain.ofHom (ρ r.unop).asHom) (toCochain z)
         (Cochain.ofHom h) (zero_add n) (add_zero n) (by omega) }
@@ -191,7 +191,7 @@ def opModuleHomComplexPrecomp {F' : CochainComplex 𝒜 ℤ} (ρ' : R →+* End 
     (hg : ∀ r : R, (ρ' r).asHom ≫ g = g ≫ (ρ r).asHom) :
     opModuleHomComplex ρ G ⟶ opModuleHomComplex ρ' G where
   f n := ModuleCat.ofHom
-    { toFun z := of ((Cochain.ofHom g).comp (toCochain z) (zero_add n))
+    { toFun z := HomComplex.OpCochain.of ((Cochain.ofHom g).comp (toCochain z) (zero_add n))
       map_add' z w := Cochain.comp_add (Cochain.ofHom g) (toCochain z) (toCochain w) (zero_add n)
       map_smul' r z := by
         change (Cochain.ofHom g).comp ((Cochain.ofHom (ρ r.unop).asHom).comp (toCochain z)
@@ -252,7 +252,7 @@ between two morphisms `G ⟶ G'`. -/
 def postcompHomotopyCochain (H : Homotopy φ₁ φ₂) :
     Cochain (opModuleHomComplex ρ G) (opModuleHomComplex ρ G') (-1) :=
   Cochain.mk (fun p q hpq => ModuleCat.ofHom
-    { toFun z := of ((toCochain z).comp (Cochain.ofHomotopy H) hpq)
+    { toFun z := HomComplex.OpCochain.of ((toCochain z).comp (Cochain.ofHomotopy H) hpq)
       map_add' z w := Cochain.add_comp (toCochain z) (toCochain w) _ hpq
       map_smul' r z := Cochain.comp_assoc (Cochain.ofHom (ρ r.unop).asHom) (toCochain z)
         (Cochain.ofHomotopy H) (zero_add p) hpq (by omega) })
@@ -334,7 +334,7 @@ def precompHomotopyCochain (H : Homotopy g₁ g₂)
         (Cochain.ofHomotopy H).v p q hpq ≫ (ρ r).asHom.f q) :
     Cochain (opModuleHomComplex ρ G) (opModuleHomComplex ρ' G) (-1) :=
   Cochain.mk (fun p q hpq => ModuleCat.ofHom
-    { toFun z := of (p.negOnePow • (Cochain.ofHomotopy H).comp (toCochain z) (by omega))
+    { toFun z := HomComplex.OpCochain.of (p.negOnePow • (Cochain.ofHomotopy H).comp (toCochain z) (by omega))
       map_add' z w := by
         apply OpCochain.ext (ρ := ρ') (G := G)
         change p.negOnePow • (Cochain.ofHomotopy H).comp (toCochain z + toCochain w) _ = _
@@ -408,7 +408,7 @@ def opModuleHomComplexMap :
     opModuleHomComplex ρ G ⟶
       opModuleHomComplex (mapAction ρ Φ) ((Φ.mapHomologicalComplex _).obj G) where
   f n := ModuleCat.ofHom
-    { toFun z := of ((toCochain z).map Φ)
+    { toFun z := HomComplex.OpCochain.of ((toCochain z).map Φ)
       map_add' z w := Cochain.map_add (toCochain z) (toCochain w) Φ
       map_smul' r z := by
         change ((Cochain.ofHom (ρ r.unop).asHom).comp (toCochain z) (zero_add n)).map Φ =

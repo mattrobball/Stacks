@@ -81,7 +81,7 @@ and `SheafOfModules.unitHomEquiv` identifies the two.
 
 open CategoryTheory MonoidalCategory
 open scoped DirectSum
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

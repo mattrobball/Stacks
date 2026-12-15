@@ -38,13 +38,14 @@ the constant-diagram functor a right adjoint.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DividedPowerRing
 
 section SmallColimits
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- Divided powers restricted from an ideal `I` of `R` to a subring `S` closed under the divided
 power operations, as divided powers on `I.comap S.subtype`. -/
@@ -518,3 +519,4 @@ public instance instHasColimits : HasColimits (DividedPowerRing.{u}) := by
 end SmallColimits
 
 end DividedPowerRing
+end Stacks

@@ -44,15 +44,17 @@ composition law of Stacks 075D (1), the unit law, and the 2-cell law.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' v'' w'' v''' w'''
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms into an iterated direct image of modules -/
 
@@ -93,9 +95,9 @@ underlying sheaves of sets. -/
 theorem modulePushforwardHomFMap_app_chartDiagram_comp
     (ι : modulePushforward B S hS f ⋙ modulePushforward B S hS g ≅
       modulePushforward B S hS (f ≫ g))
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
     (φ : H ⟶ (modulePushforward B S hS (f ≫ g)).obj F)
     {U : SmallEtale B S hS X.obj} {V : SmallEtale B S hS Y.obj} {W : SmallEtale B S hS Z.obj}
     (a : (SmallEtale.toOver B S hS X.obj).obj U ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
@@ -206,11 +208,11 @@ variable {U V W : AlgebraicSpaces B S hS}
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (t : 𝒲 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (eW : StacksRepresentableCFG.EquivalenceOver t
-    (presheafOfCategories (W.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (W.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (b : 𝒱 ⥤ 𝒲) (aSpace : U ⟶ V) (bSpace : V ⟶ W)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
@@ -241,7 +243,7 @@ theorem comparisonChartFunctorIsoComp_hom_app (Z : CostructuredArrow yoneda U.ob
 
 /-- **The presentation of a composite lies over identities**, when `b` is a 1-morphism of fibred
 categories and the components of `ha` and `hb` lie over identities. -/
-theorem isHomLift_comparisonChartFunctorIsoComp_hom_app (hb₁ : q.IsFibredOneMorphism t b)
+theorem isHomLift_comparisonChartFunctorIsoComp_hom_app (hb₁ : (CategoryTheory.Functor.IsFibredOneMorphism q t b))
     (haL : ∀ Z : CostructuredArrow yoneda U.obj,
       q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj Z))))
         (ha.hom.app Z))
@@ -265,7 +267,7 @@ theorem isHomLift_comparisonChartFunctorIsoComp_hom_app (hb₁ : q.IsFibredOneMo
       ((costructuredArrowMapComp yoneda aSpace.hom bSpace.hom).inv.app Z))
   have h₃ : t.IsHomLift (𝟙 Z.left) ((schemeChartFunctor B S hS W.obj t eW).map
       ((costructuredArrowMapComp yoneda aSpace.hom bSpace.hom).inv.app Z)) :=
-    Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS W.obj t eW) _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS W.obj t eW) _ _
   exact isHomLift_id_domain t (isHomLift_id_comp t h₁ (isHomLift_id_comp t h₂ h₃))
 
 /-- **The comparison morphism of charts of a composite is the composite of the comparison
@@ -326,18 +328,18 @@ variable {U V W : AlgebraicSpaces B S hS}
   {𝒲 : Type v''} [Category.{w''} 𝒲] {𝒳 : Type v'''} [Category.{w'''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (t : 𝒲 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (ht : t.IsFiberedInGroupoids)
-  (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (ht : (CategoryTheory.Functor.IsFiberedInGroupoids t))
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (eW : StacksRepresentableCFG.EquivalenceOver t
-    (presheafOfCategories (W.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (W.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (b : 𝒱 ⥤ 𝒲) (f : 𝒰 ⥤ 𝒳) (f' : 𝒱 ⥤ 𝒳) (g : 𝒲 ⥤ 𝒳)
-  (hb₁ : q.IsFibredOneMorphism t b)
-  (hf : p.IsFibredOneMorphism r f) (hf' : q.IsFibredOneMorphism r f')
-  (hg : t.IsFibredOneMorphism r g)
+  (hb₁ : (CategoryTheory.Functor.IsFibredOneMorphism q t b))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hf' : (CategoryTheory.Functor.IsFibredOneMorphism q r f'))
+  (hg : (CategoryTheory.Functor.IsFibredOneMorphism t r g))
   (φ : a ⋙ f' ≅ f) (ψ : b ⋙ g ≅ f') (aSpace : U ⟶ V) (bSpace : V ⟶ W)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
@@ -531,10 +533,10 @@ section UnitLaw
 variable {U : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒳 : Type v'''} [Category.{w'''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (g : 𝒰 ⥤ 𝒳) (hg : p.IsFibredOneMorphism r g)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (g : 𝒰 ⥤ 𝒳) (hg : (CategoryTheory.Functor.IsFibredOneMorphism p r g))
 
 /-- **The presentation of the identity 1-morphism by the identity morphism of algebraic
 spaces.** Postcomposition of scheme charts with `𝟙 U` is the identity functor. -/
@@ -563,7 +565,7 @@ theorem isHomLift_comparisonChartFunctorIsoId_hom_app (Z : CostructuredArrow yon
       ((costructuredArrowMapId yoneda U.obj).inv.app Z))
   have h : p.IsHomLift (𝟙 Z.left) ((schemeChartFunctor B S hS U.obj p eU).map
       ((costructuredArrowMapId yoneda U.obj).inv.app Z)) :=
-    Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS U.obj p eU) _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS U.obj p eU) _ _
   exact isHomLift_id_domain p h
 
 /-- **The comparison morphism of charts of the identity triangle is the morphism of charts the
@@ -657,12 +659,12 @@ variable {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v'''} [Category.{w'''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
-  (f f' : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (hf' : p.IsFibredOneMorphism r f')
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
+  (f f' : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hf' : (CategoryTheory.Functor.IsFibredOneMorphism p r f'))
   (t : f' ⟶ f) (ht : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f'.obj X))) (t.app X))
 
 include ht in
@@ -719,7 +721,7 @@ theorem etaleRestrictedModuleInverseImageTwoMorphism_val_app
       ℱ.val.map (t.app ((restrictionFunctor B S hS U.obj p eU).obj W)).op s :=
   rfl
 
-variable (a : 𝒰 ⥤ 𝒱) (g : 𝒱 ⥤ 𝒳) (hg : q.IsFibredOneMorphism r g)
+variable (a : 𝒰 ⥤ 𝒱) (g : 𝒱 ⥤ 𝒳) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (φ : a ⋙ g ≅ f) (φ' : a ⋙ g ≅ f') (aSpace : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
@@ -784,3 +786,4 @@ end TwoCellLaw
 end AlgebraicGeometry.Space
 
 end
+end Stacks

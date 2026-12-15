@@ -35,6 +35,7 @@ sections, which is a monomorphism.
 * [Stacks Project, Tag 0H3N](https://stacks.math.columbia.edu/tag/0H3N)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,13 +43,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem universalHomeomorphism_comp_isIso_left
-    {A B C : Scheme.{u}} (f : A ⟶ C) (q : B ⟶ A)
+    {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C) (q : B ⟶ A)
     (hf : UniversalHomeomorphism f) (hq : IsIso q) :
     UniversalHomeomorphism (q ≫ f) := by
-  have hres : (topologically @IsHomeomorph).universally.RespectsLeft
-      (MorphismProperty.isomorphisms Scheme) :=
+  have hres : (AlgebraicGeometry.topologically @IsHomeomorph).universally.RespectsLeft
+      (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme) :=
     (MorphismProperty.universally_respectsIso _).toRespectsLeft
   exact (universalHomeomorphism_iff _).mpr
     (hres.precomp q hq f ((universalHomeomorphism_iff f).mp hf))
@@ -58,22 +60,22 @@ private theorem mapped_relativeWeakNormalization_isUniversalHomeomorphism
     [Algebra A B] [Algebra A B'] (e : B ≃ₐ[A] B')
     (N : Subalgebra A B)
     (hN : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (N.map e.toAlgHom))).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (N.map e.toAlgHom))).op) := by
   let M : Subalgebra A B' := N.map e.toAlgHom
   let eN : N ≃ₐ[A] M := N.equivMapOfInjective e.toAlgHom e.injective
-  let q := Scheme.Spec.map (CommRingCat.ofHom eN.toRingHom).op
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom eN.toRingHom).op
   have : IsIso (CommRingCat.ofHom eN.toRingHom) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr eN.bijective
   have hq : IsIso q := by
     dsimp [q]
-    exact (Scheme.Spec.mapIso (asIso (CommRingCat.ofHom eN.toRingHom)).op).isIso_hom
-  let fN := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op
-  have hcomp : q ≫ fN = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A M)).op := by
-    change Scheme.Spec.map (CommRingCat.ofHom eN.toRingHom).op ≫
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op = _
-    rw [← Scheme.Spec.map_comp]
+    exact (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (CommRingCat.ofHom eN.toRingHom)).op).isIso_hom
+  let fN := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op
+  have hcomp : q ≫ fN = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A M)).op := by
+    change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom eN.toRingHom).op ≫
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op = _
+    rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
     congr 1
     apply Quiver.Hom.unop_inj
     ext a
@@ -86,35 +88,35 @@ private noncomputable def commRingIsoToRingEquiv {R S : CommRingCat.{u}} (e : R 
   RingEquiv.ofRingHom e.hom.hom e.inv.hom (by ext x; simp) (by ext x; simp)
 
 private theorem specSectionsMap_dominant
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    (V : X.Opens) (hV : IsAffineOpen V) :
-    IsDominant (Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op) := by
-  let : IsDominant (f ∣_ V) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› V
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op) := by
+  let : AlgebraicGeometry.IsDominant (f ∣_ V) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› V
   have hfac : (f ⁻¹ᵁ V).toSpecΓ ≫
-      Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv = f ∣_ V := by
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv = f ∣_ V := by
     calc
-      (f ⁻¹ᵁ V).toSpecΓ ≫ Spec.map (f.app V) ≫ hV.isoSpec.inv =
-          ((f ⁻¹ᵁ V).toSpecΓ ≫ Spec.map (f.app V)) ≫ hV.isoSpec.inv := by
+      (f ⁻¹ᵁ V).toSpecΓ ≫ AlgebraicGeometry.Spec.map (f.app V) ≫ hV.isoSpec.inv =
+          ((f ⁻¹ᵁ V).toSpecΓ ≫ AlgebraicGeometry.Spec.map (f.app V)) ≫ hV.isoSpec.inv := by
             simp [Category.assoc]
       _ = (f ∣_ V ≫ V.toSpecΓ) ≫ hV.isoSpec.inv := by
-        rw [Scheme.Opens.toSpecΓ_naturality f V]
-      _ = f ∣_ V := by simp [Category.assoc, IsAffineOpen.toSpecΓ_isoSpec_inv]
-  have hcomp : IsDominant ((f ⁻¹ᵁ V).toSpecΓ ≫
-      Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv) := by
+        rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality f V]
+      _ = f ∣_ V := by simp [Category.assoc, AlgebraicGeometry.IsAffineOpen.toSpecΓ_isoSpec_inv]
+  have hcomp : AlgebraicGeometry.IsDominant ((f ⁻¹ᵁ V).toSpecΓ ≫
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv) := by
     rw [hfac]
     infer_instance
-  have htail : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv) :=
-    IsDominant.of_comp ((f ⁻¹ᵁ V).toSpecΓ)
-      (Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv)
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @IsDominant)
-    (Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op) hV.isoSpec.inv).mp htail
+  have htail : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv) :=
+    AlgebraicGeometry.IsDominant.of_comp ((f ⁻¹ᵁ V).toSpecΓ)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op ≫ hV.isoSpec.inv)
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsDominant)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (f.app V).hom).op) hV.isoSpec.inv).mp htail
 
 private noncomputable def relativeWeakNormalizationAlgEquiv
     {A B B' : Type u} [CommRing A] [CommRing B] [CommRing B']
     [Algebra A B] [Algebra A B'] (e : B ≃ₐ[A] B')
-    (hB : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hB' : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)) :
+    (hB : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hB' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)) :
     relativeWeakNormalization A B ≃ₐ[A]
       relativeWeakNormalization A B' := by
   let N := relativeWeakNormalization A B
@@ -122,19 +124,19 @@ private noncomputable def relativeWeakNormalizationAlgEquiv
   let M : Subalgebra A B' := N.map e.toAlgHom
   let eN : N ≃ₐ[A] M := N.equivMapOfInjective e.toAlgHom e.injective
   have hN : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op) :=
     relativeWeakNormalization_isUniversalHomeomorphism A B hB
   have hM : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A M)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A M)).op) := by
     simpa [M] using mapped_relativeWeakNormalization_isUniversalHomeomorphism e N hN
   have hle : M ≤ N' := by
     simpa only [Subalgebra.range_val] using
       range_le_relativeWeakNormalization A B' M M.val hB' hM
   have hN' : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N')).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N')).op) :=
     relativeWeakNormalization_isUniversalHomeomorphism A B' hB'
   have hM' : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap A (N'.map e.symm.toAlgHom))).op) := by
     simpa using mapped_relativeWeakNormalization_isUniversalHomeomorphism e.symm N' hN'
   have hle' : N'.map e.symm.toAlgHom ≤ N := by
@@ -147,8 +149,8 @@ private noncomputable def relativeWeakNormalizationAlgEquiv
 private theorem relativeWeakNormalizationAlgEquiv_apply_val
     {A B B' : Type u} [CommRing A] [CommRing B] [CommRing B']
     [Algebra A B] [Algebra A B'] (e : B ≃ₐ[A] B')
-    (hB : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hB' : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op))
+    (hB : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hB' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op))
     (x : relativeWeakNormalization A B) :
     ((relativeWeakNormalizationAlgEquiv e hB hB' x :
       relativeWeakNormalization A B') : B') = e (x : B) := by
@@ -159,22 +161,22 @@ private theorem relativeWeakNormalizationAlgEquiv_apply_val
 
 /-- The identification of the sections of `Y` over the preimage of the image of `V` with the
 sections of `f ⁻¹ᵁ U` over the preimage of `V`. -/
-private noncomputable def restrictedSectionsIso {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
+private noncomputable def restrictedSectionsIso {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
     (V : U.toScheme.Opens) :
     Γ(Y, f ⁻¹ᵁ (U.ι ''ᵁ V)) ≅ Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V) :=
-  asIso (Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V)).op) ≪≫
-    eqToIso (Scheme.Opens.toScheme_presheaf_obj (f ⁻¹ᵁ U) ((f ∣_ U) ⁻¹ᵁ V)).symm
+  asIso (Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U V)).op) ≪≫
+    eqToIso (AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_obj (f ⁻¹ᵁ U) ((f ∣_ U) ⁻¹ᵁ V)).symm
 
 /-- The identification of sections is compatible with the maps from the base sections. -/
-private theorem restrictedSectionsIso_hom_apply {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
+private theorem restrictedSectionsIso_hom_apply {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
     (V : U.toScheme.Opens) (a : Γ(X, U.ι ''ᵁ V)) :
     (restrictedSectionsIso f U V).hom.hom ((f.app (U.ι ''ᵁ V)).hom a) =
       ((f ∣_ U).app V).hom a := by
-  exact congrArg (fun k : Γ(X, U.ι ''ᵁ V) ⟶ _ => k.hom a) (morphismRestrict_app f U V).symm
+  exact congrArg (fun k : Γ(X, U.ι ''ᵁ V) ⟶ _ => k.hom a) (AlgebraicGeometry.morphismRestrict_app f U V).symm
 
 private noncomputable def restrictedChartAlgEquiv
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] (U : X.Opens)
-    (V : U.toScheme.Opens) (hV : IsAffineOpen V) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] (U : X.Opens)
+    (V : U.toScheme.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     let Vx : X.Opens := U.ι ''ᵁ V
     let Wx : Y.Opens := f ⁻¹ᵁ Vx
     let Wu : (f ⁻¹ᵁ U).toScheme.Opens := (f ∣_ U) ⁻¹ᵁ V
@@ -200,17 +202,17 @@ private noncomputable def restrictedChartAlgEquiv
   let eAlg : Bx ≃ₐ[A] Bu := AlgEquiv.ofCommutes
     (commRingIsoToRingEquiv (restrictedSectionsIso f U V))
     (restrictedSectionsIso_hom_apply f U V)
-  letI : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
-  have hVx : IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
+  letI : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
   exact relativeWeakNormalizationAlgEquiv eAlg
     (specSectionsMap_dominant f Vx hVx)
     (specSectionsMap_dominant (f ∣_ U) V hV)
 
 private noncomputable def restrictedAffineWeakNormalizationChartIso
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] (U : X.Opens)
-    (V : U.toScheme.Opens) (hV : IsAffineOpen V) :
-    Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ≅
-      Spec (affineWeakNormalizationAlgebra f (U.ι ''ᵁ V)) := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] (U : X.Opens)
+    (V : U.toScheme.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ≅
+      AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f (U.ι ''ᵁ V)) := by
   let Vx : X.Opens := U.ι ''ᵁ V
   let Wx : Y.Opens := f ⁻¹ᵁ Vx
   let Wu : (f ⁻¹ᵁ U).toScheme.Opens := (f ∣_ U) ⁻¹ᵁ V
@@ -226,19 +228,19 @@ private noncomputable def restrictedAffineWeakNormalizationChartIso
   letI : CommRing (relativeWeakNormalization A Bu) := inferInstance
   let e := restrictedChartAlgEquiv f U V hV
   dsimp [affineWeakNormalizationAlgebra]
-  simp only [Scheme.Opens.toScheme_presheaf_obj]
-  change Spec (CommRingCat.of (relativeWeakNormalization A Bu)) ≅
-    Spec (CommRingCat.of (relativeWeakNormalization A Bx))
+  simp only [AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_obj]
+  change AlgebraicGeometry.Spec (CommRingCat.of (relativeWeakNormalization A Bu)) ≅
+    AlgebraicGeometry.Spec (CommRingCat.of (relativeWeakNormalization A Bx))
   letI : Algebra A (relativeWeakNormalization A Bu) := inferInstance
   letI : Algebra A (relativeWeakNormalization A Bx) := inferInstance
   let eR := e.toRingEquiv
   haveI : IsIso (CommRingCat.ofHom eR.toRingHom) := by
     apply (ConcreteCategory.isIso_iff_bijective _).mpr
     exact eR.bijective
-  exact Scheme.Spec.mapIso (asIso (CommRingCat.ofHom eR.toRingHom)).op
+  exact AlgebraicGeometry.Scheme.Spec.mapIso (asIso (CommRingCat.ofHom eR.toRingHom)).op
 
 private lemma isoImage_topIso_appTop
-    {Z Y : Scheme.{u}} (g : Z ⟶ Y) [IsOpenImmersion g] (U : Z.Opens) :
+    {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] (U : Z.Opens) :
     (g ''ᵁ U).topIso.inv ≫ (g.isoImage U).hom.appTop =
       (g.appIso U).hom ≫ U.topIso.inv := by
   let V := g ''ᵁ U
@@ -246,7 +248,7 @@ private lemma isoImage_topIso_appTop
   let q₁ := e.hom ≫ V.ι
   let q₂ := U.ι ≫ g
   have hcomp : (g.isoImage U).hom ≫ V.ι = U.ι ≫ g :=
-    Scheme.Hom.isoImage_hom_ι g U
+    AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι g U
   have hq₁ : ⊤ ≤ q₁ ⁻¹ᵁ V := (show q₁ ⁻¹ᵁ V = ⊤ by simp [q₁, V]).ge
   have hq₂ : ⊤ ≤ q₂ ⁻¹ᵁ V := (show q₂ ⁻¹ᵁ V = ⊤ by simp [q₂, V]).ge
   let p₁ : {q : U.toScheme ⟶ Y // ⊤ ≤ q ⁻¹ᵁ V} := ⟨q₁, hq₁⟩
@@ -257,23 +259,23 @@ private lemma isoImage_topIso_appTop
       V.ι.appLE V ⊤ V.ι_preimage_self.ge ≫
           e.hom.appLE ⊤ ⊤ (by simp) = q₁.appLE V ⊤ hq₁ := by
     dsimp [q₁]
-    simpa using (Scheme.Hom.appLE_comp_appLE e.hom V.ι V ⊤ ⊤
+    simpa using (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE e.hom V.ι V ⊤ ⊤
       V.ι_preimage_self.ge (by simp))
   have hVinc : V.ι.appLE V ⊤ V.ι_preimage_self.ge = V.topIso.inv := by
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso]
+    simp only [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso]
     congr 1
   have heTop : e.hom.appLE ⊤ ⊤ (by simp) = e.hom.appTop := by
-    simpa using (Scheme.Hom.appLE_eq_app (f := e.hom) (U := (⊤ : V.toScheme.Opens)))
+    simpa using (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (f := e.hom) (U := (⊤ : V.toScheme.Opens)))
   have hUle : U ≤ g ⁻¹ᵁ V := by simp [V]
   have hsecondComp :
       g.appLE V U hUle ≫ U.ι.appLE U ⊤ (by simp) =
         q₂.appLE V ⊤ hq₂ := by
     dsimp [q₂]
-    simpa using (Scheme.Hom.appLE_comp_appLE U.ι g V U ⊤ hUle (by simp))
+    simpa using (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE U.ι g V U ⊤ hUle (by simp))
   have hgIso : g.appLE V U hUle = (g.appIso U).hom := by
-    simpa [V] using (Scheme.Hom.appIso_hom' g U).symm
+    simpa [V] using (AlgebraicGeometry.Scheme.Hom.appIso_hom' g U).symm
   have hUinc : U.ι.appLE U ⊤ (by simp) = U.topIso.inv := by
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso]
+    simp only [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso]
     congr 1
   calc
     V.topIso.inv ≫ e.hom.appTop = q₁.appLE V ⊤ hq₁ := by
@@ -283,7 +285,7 @@ private lemma isoImage_topIso_appTop
       rw [← hsecondComp, hgIso, hUinc]
 
 private noncomputable def restrictedSourceOpenIso
-    {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
     (V : U.toScheme.Opens) :
     let Wu : (f ⁻¹ᵁ U).toScheme.Opens := (f ∣_ U) ⁻¹ᵁ V
     let Wx : Y.Opens := f ⁻¹ᵁ (U.ι ''ᵁ V)
@@ -291,16 +293,16 @@ private noncomputable def restrictedSourceOpenIso
   let Wu : (f ⁻¹ᵁ U).toScheme.Opens := (f ∣_ U) ⁻¹ᵁ V
   let Wx : Y.Opens := f ⁻¹ᵁ (U.ι ''ᵁ V)
   let Wimg : Y.Opens := (f ⁻¹ᵁ U).ι ''ᵁ Wu
-  have heq : Wx = Wimg := (image_morphismRestrict_preimage f U V).symm
+  have heq : Wx = Wimg := (AlgebraicGeometry.image_morphismRestrict_preimage f U V).symm
   exact ((f ⁻¹ᵁ U).ι.isoImage Wu) ≪≫
     Y.isoOfEq heq.symm
 
 private noncomputable def restrictFactorization
-    {Y X : Scheme.{u}} {f : Y ⟶ X}
-    [QuasiCompact f] [QuasiSeparated f] [IsDominant f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsDominant f]
     (F : UniversalHomeomorphismFactorization f) (U : X.Opens) :
     UniversalHomeomorphismFactorization (f ∣_ U) := by
-  letI : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict (‹IsDominant f›) U
+  letI : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (‹AlgebraicGeometry.IsDominant f›) U
   refine ⟨F.toBase ⁻¹ᵁ U,
     F.toMiddle.resLE (F.toBase ⁻¹ᵁ U) (f ⁻¹ᵁ U) ?_, F.toBase ∣_ U, ?_, ?_⟩
   · change f ⁻¹ᵁ U ≤ (F.toMiddle ≫ F.toBase) ⁻¹ᵁ U
@@ -311,19 +313,19 @@ private noncomputable def restrictFactorization
     intro Z W i₁ i₂ g H
     exact F.universalHomeomorphism.universally_isHomeomorph
       (i₁ ≫ (F.toBase ⁻¹ᵁ U).ι) (i₂ ≫ U.ι) g
-      (H.paste_vert (isPullback_morphismRestrict F.toBase U))
+      (H.paste_vert (AlgebraicGeometry.isPullback_morphismRestrict F.toBase U))
 
 /-- The chart isomorphism identifying the restricted relative weak normalization
 chart over an affine open `V` of `U` with the chart of `f` over its image is
 compatible with the two maps to the base. -/
 private theorem restrictedChartIso_comp_toBase
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] (U : X.Opens)
-    (V : U.toScheme.Opens) (hV : IsAffineOpen V) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] (U : X.Opens)
+    (V : U.toScheme.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     (restrictedAffineWeakNormalizationChartIso f U V hV).hom ≫
         affineWeakNormalizationToBase f (hV.image_of_isOpenImmersion U.ι) =
       affineWeakNormalizationToBase (f ∣_ U) hV ≫ (U.ι.isoImage V).hom := by
-  let : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
-  have hVx : IsAffineOpen (U.ι ''ᵁ V) := hV.image_of_isOpenImmersion U.ι
+  let : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
+  have hVx : AlgebraicGeometry.IsAffineOpen (U.ι ''ᵁ V) := hV.image_of_isOpenImmersion U.ι
   let A := X.presheaf.obj (Opposite.op (U.ι ''ᵁ V))
   let Bx := Y.presheaf.obj (Opposite.op (f ⁻¹ᵁ (U.ι ''ᵁ V)))
   let Bu := (f ⁻¹ᵁ U).toScheme.presheaf.obj (Opposite.op ((f ∣_ U) ⁻¹ᵁ V))
@@ -348,9 +350,9 @@ private theorem restrictedChartIso_comp_toBase
     exact congrArg Subtype.val (eAlg.commutes a)
   have hVU : V ≤ U.ι ⁻¹ᵁ (U.ι ''ᵁ V) := fun x hx => ⟨x, hx, rfl⟩
   have hImg : (U.ι.isoImage V).hom ≫ (U.ι ''ᵁ V).ι = V.ι ≫ U.ι :=
-    Scheme.Hom.isoImage_hom_ι U.ι V
+    AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι U.ι V
   have hAppLE : U.ι.appLE (U.ι ''ᵁ V) V hVU = 𝟙 A := by
-    rw [Scheme.Opens.ι_appLE]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_appLE]
     change X.presheaf.map
       (homOfLE (le_rfl : U.ι ''ᵁ V ≤ U.ι ''ᵁ V)).op = 𝟙 _
     simp
@@ -359,44 +361,44 @@ private theorem restrictedChartIso_comp_toBase
   have hVspec : hVx.fromSpec = hV.fromSpec ≫ U.ι := by
     have h0 := hVx.SpecMap_appLE_fromSpec U.ι hV hVU
     rw [hAppLE] at h0
-    have h1 : Spec.map (𝟙 A) ≫ hVx.fromSpec = hVx.fromSpec := by
-      rw [Spec.map_id, Category.id_comp]
+    have h1 : AlgebraicGeometry.Spec.map (𝟙 A) ≫ hVx.fromSpec = hVx.fromSpec := by
+      rw [AlgebraicGeometry.Spec.map_id, Category.id_comp]
     exact h1.symm.trans h0
   have hSpecRaw :
-      Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A Nx)) =
-      (Spec.map (CommRingCat.ofHom (algebraMap A Nu)) :
-        Spec (CommRingCat.of Nu) ⟶ Spec (CommRingCat.of A)) := by
-    rw [← Spec.map_comp, hAlgMaps]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx)) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nu)) :
+        AlgebraicGeometry.Spec (CommRingCat.of Nu) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, hAlgMaps]
   have hSpecAlg : e.hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A Nx)) =
-      Spec.map (CommRingCat.ofHom (algebraMap A Nu)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nu)) := by
     dsimp [e, restrictedAffineWeakNormalizationChartIso,
       affineWeakNormalizationAlgebra]
-    simp only [Scheme.Opens.toScheme_presheaf_obj]
+    simp only [AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_obj]
     simp only [id_eq]
     change
-      Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A Nx)) = _
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx)) = _
     exact hSpecRaw
   -- The two affine identifications differ exactly by the inclusion of `V`.
   have hIso : hVx.isoSpec.inv = hV.isoSpec.inv ≫ (U.ι.isoImage V).hom := by
     refine (cancel_mono (U.ι ''ᵁ V).ι).1 ?_
     have h1 : hVx.isoSpec.inv ≫ (U.ι ''ᵁ V).ι = hV.fromSpec ≫ U.ι :=
-      (IsAffineOpen.isoSpec_inv_ι hVx).trans hVspec
+      (AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι hVx).trans hVspec
     have h2 : hV.fromSpec ≫ U.ι =
         hV.isoSpec.inv ≫ (U.ι.isoImage V).hom ≫ (U.ι ''ᵁ V).ι := by
-      rw [hImg, IsAffineOpen.isoSpec_inv_ι_assoc]
+      rw [hImg, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι_assoc]
     exact h1.trans (h2.trans (Category.assoc _ _ _).symm)
-  have hstep1 : e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A Nx)) ≫
+  have hstep1 : e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx)) ≫
         hVx.isoSpec.inv =
-      (e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A Nx))) ≫
+      (e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx))) ≫
         (hV.isoSpec.inv ≫ (U.ι.isoImage V).hom) :=
-    (congrArg (fun q => e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A Nx)) ≫ q)
+    (congrArg (fun q => e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx)) ≫ q)
       hIso).trans (Category.assoc _ _ _).symm
-  have hstep2 : (e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A Nx))) ≫
+  have hstep2 : (e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nx))) ≫
         (hV.isoSpec.inv ≫ (U.ι.isoImage V).hom) =
-      (Spec.map (CommRingCat.ofHom (algebraMap A Nu)) ≫ hV.isoSpec.inv) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Nu)) ≫ hV.isoSpec.inv) ≫
         (U.ι.isoImage V).hom :=
     (congrArg (fun q => q ≫ (hV.isoSpec.inv ≫ (U.ι.isoImage V).hom)) hSpecAlg).trans
       (Category.assoc _ _ _).symm
@@ -404,15 +406,15 @@ private theorem restrictedChartIso_comp_toBase
 
 /-- The chart isomorphism is compatible with the two maps from the source. -/
 private theorem restrictedChartIso_fromSource
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] (U : X.Opens)
-    (V : U.toScheme.Opens) (hV : IsAffineOpen V) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] (U : X.Opens)
+    (V : U.toScheme.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     affineWeakNormalizationFromSource (f ∣_ U) V ≫
         (restrictedAffineWeakNormalizationChartIso f U V hV).hom =
       (restrictedSourceOpenIso f U V).hom ≫
         affineWeakNormalizationFromSource f (U.ι ''ᵁ V) := by
-  let : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
+  let : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
   let Vx : X.Opens := U.ι ''ᵁ V
-  have hVx : IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
   let A := X.presheaf.obj (Opposite.op Vx)
   let Bx := Y.presheaf.obj (Opposite.op (f ⁻¹ᵁ Vx))
   let Bu := (f ⁻¹ᵁ U).toScheme.presheaf.obj (Opposite.op ((f ∣_ U) ⁻¹ᵁ V))
@@ -434,7 +436,7 @@ private theorem restrictedChartIso_fromSource
   let Wimg : Y.Opens := (f ⁻¹ᵁ U).ι ''ᵁ Wu
   have heq : Wx = Wimg := by
     dsimp [Wx, Wimg, Vx]
-    exact (image_morphismRestrict_preimage f U V).symm
+    exact (AlgebraicGeometry.image_morphismRestrict_preimage f U V).symm
   -- The chart ring maps must be compared through the section-ring
   -- identifications induced by the two open immersions.
   let hRing : Y.presheaf.obj (Opposite.op Wimg) = Bu := rfl
@@ -447,7 +449,7 @@ private theorem restrictedChartIso_fromSource
   have hEqTop :
       Wx.topIso.inv ≫ (Y.isoOfEq heq.symm).hom.appTop =
         Y.presheaf.map (homOfLE heq.symm.le).op ≫ Wimg.topIso.inv := by
-    rw [Scheme.isoOfEq_hom]
+    rw [AlgebraicGeometry.Scheme.isoOfEq_hom]
     have hnat := AlgebraicGeometry.opens_topIso_naturality (X := Y) (U := Wimg) (V := Wx)
       heq.symm.le
     calc
@@ -468,43 +470,43 @@ private theorem restrictedChartIso_fromSource
     rw [harr]
     refine congrArg (fun q => Y.presheaf.map (eqToHom heq.symm).op ≫ q) ?_
     rw [hRingRfl]
-    exact (Scheme.Opens.ι_appIso (f ⁻¹ᵁ U) Wu) ▸ rfl
+    exact (AlgebraicGeometry.Scheme.Opens.ι_appIso (f ⁻¹ᵁ U) Wu) ▸ rfl
   have hJComp : Wx.topIso.inv ≫ (restrictedSourceOpenIso f U V).hom.appTop =
       CommRingCat.ofHom eB.toRingHom ≫ Wu.topIso.inv := by
     delta restrictedSourceOpenIso
     have heB : CommRingCat.ofHom eB.toRingHom = eBComm.hom := by
       ext x
       rfl
-    rw [Iso.trans_hom, Scheme.Hom.comp_appTop, ← Category.assoc, hEqTop, Category.assoc, hImgTop,
+    rw [Iso.trans_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, hEqTop, Category.assoc, hImgTop,
       ← Category.assoc, hE, ← heBComm, heB]
   have hJGeom : (restrictedSourceOpenIso f U V).hom ≫ Wx.toSpecΓ =
-      Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom eB.toRingHom) := by
+      Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) := by
     calc
       (restrictedSourceOpenIso f U V).hom ≫ Wx.toSpecΓ =
           (restrictedSourceOpenIso f U V).hom ≫ AlgebraicGeometry.Scheme.toSpecΓ Wx.toScheme ≫
-            Spec.map Wx.topIso.inv := by
-              simp only [Scheme.Opens.toSpecΓ]
-      _ = Wu.toScheme.toSpecΓ ≫ Spec.map (restrictedSourceOpenIso f U V).hom.appTop ≫
-            Spec.map Wx.topIso.inv :=
-        congrArg (fun k => k ≫ Spec.map Wx.topIso.inv)
+            AlgebraicGeometry.Spec.map Wx.topIso.inv := by
+              simp only [AlgebraicGeometry.Scheme.Opens.toSpecΓ]
+      _ = Wu.toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (restrictedSourceOpenIso f U V).hom.appTop ≫
+            AlgebraicGeometry.Spec.map Wx.topIso.inv :=
+        congrArg (fun k => k ≫ AlgebraicGeometry.Spec.map Wx.topIso.inv)
           (AlgebraicGeometry.Scheme.toSpecΓ_naturality (restrictedSourceOpenIso f U V).hom)
-      _ = Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom eB.toRingHom) := by
-              have h1 : Spec.map (restrictedSourceOpenIso f U V).hom.appTop ≫
-                    Spec.map Wx.topIso.inv =
-                  Spec.map (Wx.topIso.inv ≫
+      _ = Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) := by
+              have h1 : AlgebraicGeometry.Spec.map (restrictedSourceOpenIso f U V).hom.appTop ≫
+                    AlgebraicGeometry.Spec.map Wx.topIso.inv =
+                  AlgebraicGeometry.Spec.map (Wx.topIso.inv ≫
                     (restrictedSourceOpenIso f U V).hom.appTop) :=
-                (Spec.map_comp _ _).symm
-              have h2 : Spec.map (CommRingCat.ofHom eB.toRingHom ≫
+                (AlgebraicGeometry.Spec.map_comp _ _).symm
+              have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom ≫
                     Wu.topIso.inv) =
-                  Spec.map Wu.topIso.inv ≫
-                    Spec.map (CommRingCat.ofHom eB.toRingHom) := Spec.map_comp _ _
-              have h3 : Wu.toScheme.toSpecΓ ≫ Spec.map Wu.topIso.inv ≫
-                    Spec.map (CommRingCat.ofHom eB.toRingHom) =
-                  Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom eB.toRingHom) := by
-                simp only [Scheme.Opens.toSpecΓ, Category.assoc]
+                  AlgebraicGeometry.Spec.map Wu.topIso.inv ≫
+                    AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) := AlgebraicGeometry.Spec.map_comp _ _
+              have h3 : Wu.toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map Wu.topIso.inv ≫
+                    AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) =
+                  Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) := by
+                simp only [AlgebraicGeometry.Scheme.Opens.toSpecΓ, Category.assoc]
               refine Eq.trans ?_ h3
               refine congrArg (fun q => Wu.toScheme.toSpecΓ ≫ q) ?_
-              exact h1.trans ((congrArg Spec.map hJComp).trans h2)
+              exact h1.trans ((congrArg AlgebraicGeometry.Spec.map hJComp).trans h2)
   have hdomx := specSectionsMap_dominant f Vx hVx
   have hdomu := specSectionsMap_dominant (f ∣_ U) V hV
   let eBase : Bx ≃ₐ[A] Bu :=
@@ -519,28 +521,28 @@ private theorem restrictedChartIso_fromSource
           CommRingCat.ofHom eB.toRingHom := by
     ext x
     exact hWNVal x
-  change (Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nu.val.toRingHom))) ≫ e.hom =
+  change (Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nu.val.toRingHom))) ≫ e.hom =
     (restrictedSourceOpenIso f U V).hom ≫
-      (Wx.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nx.val.toRingHom)))
+      (Wx.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nx.val.toRingHom)))
   dsimp [e, restrictedAffineWeakNormalizationChartIso]
-  have c1 : (Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nu.val.toRingHom))) ≫
-        Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) =
-      Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom ≫
+  have c1 : (Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nu.val.toRingHom))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom) =
+      Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom ≫
         CommRingCat.ofHom (Nu.val.toRingHom)) :=
     (Category.assoc _ _ _).trans
-      (congrArg (fun q => Wu.toSpecΓ ≫ q) (Spec.map_comp _ _).symm)
-  have c2 : Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom ≫
+      (congrArg (fun q => Wu.toSpecΓ ≫ q) (AlgebraicGeometry.Spec.map_comp _ _).symm)
+  have c2 : Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAlg.toRingEquiv.toRingHom ≫
         CommRingCat.ofHom (Nu.val.toRingHom)) =
-      Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nx.val.toRingHom) ≫
+      Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nx.val.toRingHom) ≫
         CommRingCat.ofHom eB.toRingHom) :=
-    congrArg (fun q => Wu.toSpecΓ ≫ Spec.map q) hWNComp
-  have c3 : Wu.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nx.val.toRingHom) ≫
+    congrArg (fun q => Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map q) hWNComp
+  have c3 : Wu.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nx.val.toRingHom) ≫
         CommRingCat.ofHom eB.toRingHom) =
       (restrictedSourceOpenIso f U V).hom ≫
-        (Wx.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Nx.val.toRingHom))) :=
-    (congrArg (fun q => Wu.toSpecΓ ≫ q) (Spec.map_comp _ _)).trans
+        (Wx.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nx.val.toRingHom))) :=
+    (congrArg (fun q => Wu.toSpecΓ ≫ q) (AlgebraicGeometry.Spec.map_comp _ _)).trans
       (((Category.assoc _ _ _).symm).trans
-        ((congrArg (fun q => q ≫ Spec.map (CommRingCat.ofHom (Nx.val.toRingHom)))
+        ((congrArg (fun q => q ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Nx.val.toRingHom)))
             hJGeom.symm).trans (Category.assoc _ _ _)))
   exact c1.trans (c2.trans c3)
 
@@ -548,9 +550,9 @@ private theorem restrictedChartIso_fromSource
 scheme is determined by its composite with the map from the source, because that
 map is the subalgebra inclusion on sections. -/
 private theorem eq_of_fromSource_comp_eq
-    {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) (V : U.toScheme.Opens)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) (V : U.toScheme.Opens)
     {T : CommRingCat.{u}}
-    (k₁ k₂ : Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ Spec T)
+    (k₁ k₂ : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ AlgebraicGeometry.Spec T)
     (hk : affineWeakNormalizationFromSource (f ∣_ U) V ≫ k₁ =
       affineWeakNormalizationFromSource (f ∣_ U) V ≫ k₂) :
     k₁ = k₂ := by
@@ -558,7 +560,7 @@ private theorem eq_of_fromSource_comp_eq
     ((f ∣_ U).app V).hom.toAlgebra
   have hSections : Γ((f ∣_ U) ⁻¹ᵁ V, ⊤) =
       Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V) := by
-    simpa using Scheme.Opens.toScheme_presheaf_obj ((f ∣_ U) ⁻¹ᵁ V) ⊤
+    simpa using AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_obj ((f ∣_ U) ⁻¹ᵁ V) ⊤
   have htopSections : ((f ∣_ U) ⁻¹ᵁ V).topIso.inv = eqToHom hSections.symm := by
     change (f ⁻¹ᵁ U).toScheme.presheaf.map
       (eqToHom ((f ∣_ U) ⁻¹ᵁ V).ι_image_top).op = _
@@ -569,12 +571,12 @@ private theorem eq_of_fromSource_comp_eq
         Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom) ≫
     eqToHom hSections.symm
   have hsrcMap :
-      (Scheme.ΓSpecIso (affineWeakNormalizationAlgebra (f ∣_ U) V)).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (affineWeakNormalizationAlgebra (f ∣_ U) V)).inv ≫
         (affineWeakNormalizationFromSource (f ∣_ U) V).appTop = inc := by
-    change (Scheme.ΓSpecIso (CommRingCat.of
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
         (relativeWeakNormalization Γ(U.toScheme, V)
           Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)))).inv ≫
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((relativeWeakNormalization Γ(U.toScheme, V)
           Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom))).appTop ≫
         ((f ∣_ U) ⁻¹ᵁ V).toSpecΓ.appTop = inc
@@ -582,39 +584,39 @@ private theorem eq_of_fromSource_comp_eq
       _ = (CommRingCat.ofHom
             ((relativeWeakNormalization Γ(U.toScheme, V)
               Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom) ≫
-            (Scheme.ΓSpecIso (Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V))).inv) ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso (Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V))).inv) ≫
               ((f ∣_ U) ⁻¹ᵁ V).toSpecΓ.appTop :=
         congrArg (fun q => q ≫ ((f ∣_ U) ⁻¹ᵁ V).toSpecΓ.appTop)
-          (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom
+          (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom
             ((relativeWeakNormalization Γ(U.toScheme, V)
               Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom))).symm
       _ = CommRingCat.ofHom
             ((relativeWeakNormalization Γ(U.toScheme, V)
               Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom) ≫
-            ((Scheme.ΓSpecIso (Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V))).inv ≫
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V))).inv ≫
               ((f ∣_ U) ⁻¹ᵁ V).toSpecΓ.appTop) := Category.assoc _ _ _
       _ = inc := by
         dsimp [inc]
-        rw [Scheme.Opens.toSpecΓ_appTop]
+        rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_appTop]
         simp only [Iso.inv_hom_id_assoc]
         rw [htopSections]
-  have hmap (q : Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ Spec T) :
-      (Scheme.ΓSpecIso T).inv ≫ q.appTop = Spec.homEquiv q ≫
-        (Scheme.ΓSpecIso (affineWeakNormalizationAlgebra (f ∣_ U) V)).inv := by
-    have hq : Spec.map (Spec.homEquiv q) = q := Spec.homEquiv.symm_apply_apply q
-    rw [← hq, Scheme.ΓSpecIso_inv_naturality]
+  have hmap (q : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ AlgebraicGeometry.Spec T) :
+      (AlgebraicGeometry.Scheme.ΓSpecIso T).inv ≫ q.appTop = AlgebraicGeometry.Spec.homEquiv q ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (affineWeakNormalizationAlgebra (f ∣_ U) V)).inv := by
+    have hq : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.homEquiv q) = q := AlgebraicGeometry.Spec.homEquiv.symm_apply_apply q
+    rw [← hq, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
     simp
-  have hkey (q : Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ Spec T) :
-      Spec.homEquiv q ≫ inc = (Scheme.ΓSpecIso T).inv ≫
+  have hkey (q : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶ AlgebraicGeometry.Spec T) :
+      AlgebraicGeometry.Spec.homEquiv q ≫ inc = (AlgebraicGeometry.Scheme.ΓSpecIso T).inv ≫
         (affineWeakNormalizationFromSource (f ∣_ U) V ≫ q).appTop := by
-    rw [Scheme.Hom.comp_appTop, ← hsrcMap, ← Category.assoc, ← hmap q,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← hsrcMap, ← Category.assoc, ← hmap q,
       Category.assoc]
-  have hring : Spec.homEquiv k₁ ≫ inc = Spec.homEquiv k₂ ≫ inc := by
+  have hring : AlgebraicGeometry.Spec.homEquiv k₁ ≫ inc = AlgebraicGeometry.Spec.homEquiv k₂ ≫ inc := by
     rw [hkey k₁, hkey k₂, hk]
-  have hringVal : Spec.homEquiv k₁ ≫ CommRingCat.ofHom
+  have hringVal : AlgebraicGeometry.Spec.homEquiv k₁ ≫ CommRingCat.ofHom
         ((relativeWeakNormalization Γ(U.toScheme, V)
           Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom) =
-      Spec.homEquiv k₂ ≫ CommRingCat.ofHom
+      AlgebraicGeometry.Spec.homEquiv k₂ ≫ CommRingCat.ofHom
         ((relativeWeakNormalization Γ(U.toScheme, V)
           Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom) := by
     apply (cancel_mono (eqToHom hSections.symm)).1
@@ -623,11 +625,11 @@ private theorem eq_of_fromSource_comp_eq
       ((relativeWeakNormalization Γ(U.toScheme, V)
         Γ((f ⁻¹ᵁ U).toScheme, (f ∣_ U) ⁻¹ᵁ V)).val.toRingHom)) :=
     ConcreteCategory.mono_of_injective _ Subtype.val_injective
-  exact Spec.homEquiv.injective ((cancel_mono _).1 hringVal)
+  exact AlgebraicGeometry.Spec.homEquiv.injective ((cancel_mono _).1 hringVal)
 
 private theorem comparison_isPullback_of_affineCharts
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens)
     (F : UniversalHomeomorphismFactorization f)
     (F_U : UniversalHomeomorphismFactorization (f ∣_ U))
     (D : F.AffineGluingData) (D_U : F_U.AffineGluingData)
@@ -635,21 +637,21 @@ private theorem comparison_isPullback_of_affineCharts
     (hhBase : h ≫ F.toBase = F_U.toBase ≫ U.ι)
     (hhSource : F_U.toMiddle ≫ h = (f ⁻¹ᵁ U).ι ≫ F.toMiddle) :
     IsPullback h F_U.toBase F.toBase U.ι := by
-  let : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
+  let : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
   have hp : IsPullback F_U.toBase h U.ι F.toBase := by
     let 𝒰 := U.toScheme.affineOpenCover.openCover
     let 𝒱 := 𝒰.copy 𝒰.I₀ (fun i => (𝒰.f i).opensRange)
       (fun i => ((𝒰.f i).opensRange).ι) (Equiv.refl 𝒰.I₀)
       (fun i => (𝒰.f i).isoOpensRange.symm) (by simp)
-    apply Scheme.isPullback_of_openCover F_U.toBase h U.ι F.toBase 𝒱
+    apply AlgebraicGeometry.Scheme.isPullback_of_openCover F_U.toBase h U.ι F.toBase 𝒱
     intro i
-    have : IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
-    have : IsAffine (𝒰.X i) :=
-      Scheme.isAffine_affineOpenCover U.toScheme U.toScheme.affineOpenCover i
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
+    have : AlgebraicGeometry.IsAffine (𝒰.X i) :=
+      AlgebraicGeometry.Scheme.isAffine_affineOpenCover U.toScheme U.toScheme.affineOpenCover i
     let V : U.toScheme.Opens := (𝒰.f i).opensRange
-    have hV : IsAffineOpen V := isAffineOpen_opensRange (𝒰.f i)
+    have hV : AlgebraicGeometry.IsAffineOpen V := AlgebraicGeometry.isAffineOpen_opensRange (𝒰.f i)
     let Vx : X.Opens := U.ι ''ᵁ V
-    have hVx : IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
+    have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.image_of_isOpenImmersion U.ι
     let e := restrictedAffineWeakNormalizationChartIso f U V hV
     have hBaseChart : e.hom ≫ affineWeakNormalizationToBase f hVx =
         affineWeakNormalizationToBase (f ∣_ U) hV ≫ (U.ι.isoImage V).hom :=
@@ -671,9 +673,9 @@ private theorem comparison_isPullback_of_affineCharts
     have hbaseU : chartU ≫ h ≫ F.toBase =
         affineWeakNormalizationToBase (f ∣_ U) hV ≫
           (U.ι.isoImage V).hom ≫ Vx.ι := by
-      rw [hhBase, reassoc_of% (D_U.isPullback V hV).w, Scheme.Hom.isoImage_hom_ι]
-    let k : Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶
-        Spec (affineWeakNormalizationAlgebra f Vx) :=
+      rw [hhBase, reassoc_of% (D_U.isPullback V hV).w, AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι]
+    let k : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra (f ∣_ U) V) ⟶
+        AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f Vx) :=
       (D.isPullback Vx hVx).lift (chartU ≫ h)
         (affineWeakNormalizationToBase (f ∣_ U) hV ≫ (U.ι.isoImage V).hom) hbaseU
     have hkChart : k ≫ chartX = chartU ≫ h :=
@@ -683,14 +685,14 @@ private theorem comparison_isPullback_of_affineCharts
       dsimp [restrictedSourceOpenIso, Wx, Wu, Wimg]
       calc
         _ = ((f ⁻¹ᵁ U).ι.isoImage ((f ∣_ U) ⁻¹ᵁ V)).hom ≫
-              ((Y.isoOfEq (image_morphismRestrict_preimage f U V)).hom ≫
+              ((Y.isoOfEq (AlgebraicGeometry.image_morphismRestrict_preimage f U V)).hom ≫
                 (f ⁻¹ᵁ Vx).ι) := by
               rw [Category.assoc]
         _ = ((f ⁻¹ᵁ U).ι.isoImage ((f ∣_ U) ⁻¹ᵁ V)).hom ≫
               (((f ⁻¹ᵁ U).ι ''ᵁ ((f ∣_ U) ⁻¹ᵁ V)).ι) := by
-              rw [Scheme.isoOfEq_hom_ι]
+              rw [AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
         _ = ((f ∣_ U) ⁻¹ᵁ V).ι ≫ (f ⁻¹ᵁ U).ι := by
-              simp [Scheme.Hom.isoImage_hom_ι]
+              simp [AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι]
     have hsrcChart : srcU ≫ chartU ≫ h = srcU ≫ e.hom ≫ chartX := by
       calc
         srcU ≫ chartU ≫ h = Wu.ι ≫ (f ⁻¹ᵁ U).ι ≫ F.toMiddle := by
@@ -710,7 +712,7 @@ private theorem comparison_isPullback_of_affineCharts
           (affineWeakNormalizationToBase (f ∣_ U) hV)
           (affineWeakNormalizationToBase f hVx) (U.ι.isoImage V).hom :=
         IsPullback.of_horiz_isIso ⟨hBaseChart⟩
-      simpa only [htop, Scheme.Hom.isoImage_hom_ι] using he.paste_horiz (D.isPullback Vx hVx)
+      simpa only [htop, AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι] using he.paste_horiz (D.isPullback Vx hVx)
     let iP := (D_U.isPullback V hV).isoPullback
     exact hchart.flip.of_iso iP (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (by
@@ -722,7 +724,7 @@ private theorem comparison_isPullback_of_affineCharts
           (D_U.isPullback V hV).isoPullback.hom ≫
             pullback.fst F_U.toBase V.ι ≫ h
         rw [← Category.assoc, (D_U.isPullback V hV).isoPullback_hom_fst])
-      (Scheme.Hom.isoImage_hom_ι U.ι V)
+      (AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι U.ι V)
       (by simp)
   exact hp.flip
 
@@ -730,9 +732,9 @@ private theorem comparison_isPullback_of_affineCharts
 of the target, as a factorization of the restricted morphism. -/
 @[stacks 0H3N "weak_open"]
 public theorem weakNormalization_isPullback_open
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens) :
-    letI : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict (‹IsDominant f›) U
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens) :
+    letI : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (‹AlgebraicGeometry.IsDominant f›) U
     let F := weakNormalizationFactorization f
     let F_U := weakNormalizationFactorization (f ∣_ U)
     ∃! h : F_U.middle ⟶ F.middle,
@@ -740,7 +742,7 @@ public theorem weakNormalization_isPullback_open
       F_U.toMiddle ≫ h = (f ⁻¹ᵁ U).ι ≫ F.toMiddle :=
   by
     classical
-    let : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict (‹IsDominant f›) U
+    let : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (‹AlgebraicGeometry.IsDominant f›) U
     let F := weakNormalizationFactorization f
     let F_U := weakNormalizationFactorization (f ∣_ U)
     let R := restrictFactorization F U
@@ -768,7 +770,7 @@ public theorem weakNormalization_isPullback_open
       (weakNormalizationAffineGluingData f)
       (weakNormalizationAffineGluingData (f ∣_ U)) h hbase hsource, hsource⟩, ?_⟩
     · intro g hg
-      let p := isPullback_morphismRestrict F.toBase U
+      let p := AlgebraicGeometry.isPullback_morphismRestrict F.toBase U
       let β : F_U.middle ⟶ R.middle := p.lift F_U.toBase g hg.1.w.symm
       have hβi : β ≫ i = g := by
         change β ≫ (F.toBase ⁻¹ᵁ U).ι = g
@@ -790,3 +792,4 @@ public theorem weakNormalization_isPullback_open
 end AlgebraicGeometry
 
 end
+end Stacks

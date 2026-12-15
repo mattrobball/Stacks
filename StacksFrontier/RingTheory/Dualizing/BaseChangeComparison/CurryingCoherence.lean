@@ -217,9 +217,10 @@ No `@[stacks]` attribute is placed here.  The currying law is a characterization
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 
 namespace Dualizing
 
@@ -972,7 +973,7 @@ two residues of the second input of [stacks 0E2H]; what it leaves is the pentago
 K-flat representatives, where every factor has a chain-level value. -/
 theorem derivedTensorBaseChangeAssoc_of_kFlat
     (hpent : ∀ K L M : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ,
-      K.KFlat → L.KFlat → M.KFlat →
+      (CochainComplex.KFlat K) → (CochainComplex.KFlat L) → (CochainComplex.KFlat M) →
         DerivedTensorBaseChangeAssoc.{uR, uA, uM} f F comparison
           (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M))
     (X Y Z : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
@@ -987,7 +988,7 @@ representatives.**  `Dualizing.derivedTensorBaseChangeAssoc_of_kFlat` followed b
 `Dualizing.derivedTensorBaseChangeAssoc_iff_curryCompat`. -/
 theorem derivedHomBaseChangeCurryCompat_of_kFlat
     (hpent : ∀ K L M : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ,
-      K.KFlat → L.KFlat → M.KFlat →
+      (CochainComplex.KFlat K) → (CochainComplex.KFlat L) → (CochainComplex.KFlat M) →
         DerivedTensorBaseChangeAssoc.{uR, uA, uM} f F comparison
           (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M))
     (Y Z N : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
@@ -1000,3 +1001,4 @@ end
 end Dualizing
 
 end
+end Stacks

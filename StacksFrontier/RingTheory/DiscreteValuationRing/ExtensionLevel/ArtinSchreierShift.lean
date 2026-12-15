@@ -556,7 +556,7 @@ theorem isIntegral_of_isDiscreteValuationRing_integralClosure
     have hdiv : ϖ ∣ x := by
       rw [← Ideal.mem_span_singleton, ← hϖ.maximalIdeal_eq]
       exact hnot
-    exact hϖT (isUnit_of_dvd_unit (map_dvd φ hdiv) hx)⟩
+    exact hϖT (isUnit_of_dvd_unit (_root_.map_dvd φ hdiv) hx)⟩
   have hsurj : Function.Surjective φ :=
     surjective_algebraMap_of_isLocalHom_of_valuationRing
       (R := R) (S := T) (E := E) Subtype.val_injective

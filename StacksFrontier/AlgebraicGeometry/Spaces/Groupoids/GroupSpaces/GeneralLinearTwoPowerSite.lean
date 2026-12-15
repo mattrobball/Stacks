@@ -33,25 +33,27 @@ linear group scheme over the integers in
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 include hk in
 /-- **The coordinate ring of `(GL₂)^m` has a small spectrum.** It is a localization of the
 polynomial ring on the `4m` entries of the `m` generic matrices, which is of finite type over
 `k`, so the spectrum belongs to every big fppf site that contains `Spec k`. -/
 theorem contains_generalLinearTwoPowerCoordinateRing :
-    B.Contains (Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) := by
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m))) := by
   have hpoly :
-      (Spec (CommRingCat.of (MvPolynomial (Fin m × Fin 2 × Fin 2) k))).size < B.cutoff :=
+      (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin m × Fin 2 × Fin 2) k)))) < B.cutoff :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       k (MvPolynomial (Fin m × Fin 2 × Fin 2) k) hk
   exact Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
@@ -60,25 +62,26 @@ theorem contains_generalLinearTwoPowerCoordinateRing :
 
 /-- **`(GL₂)^m` over `Spec k`, as an object of the big fppf site over `Spec k`**: the spectrum of
 its coordinate ring, with the structure morphism of that ring as the morphism to the base. -/
-def generalLinearTwoPowerSiteObject : BigFppfOver B (Spec (CommRingCat.of k)) hk :=
-  siteObject B (Spec (CommRingCat.of k)) hk
+def generalLinearTwoPowerSiteObject : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk :=
+  siteObject B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (contains_generalLinearTwoPowerCoordinateRing k B hk m)
-    (Spec.map (generalLinearTwoPowerStructureMap k m))
+    (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
 
 /-- The underlying scheme of the site object of `(GL₂)^m` is the spectrum of its coordinate
 ring. -/
 theorem generalLinearTwoPowerSiteObject_left :
-    (BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).obj
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj
         (generalLinearTwoPowerSiteObject k B hk m) =
-      Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of (generalLinearTwoPowerCoordinateRing k m)) :=
   rfl
 
 /-- The structure morphism of the site object of `(GL₂)^m` is the one of its coordinate ring. -/
 theorem generalLinearTwoPowerSiteObject_hom :
     B.inclusion.map (generalLinearTwoPowerSiteObject k B hk m).hom =
-      Spec.map (generalLinearTwoPowerStructureMap k m) :=
+      AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

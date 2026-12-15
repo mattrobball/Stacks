@@ -52,17 +52,18 @@ to the rings they were built from.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ u₃ v₁
 
 namespace Deformation.Artin
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
-attribute [local implicit_reducible] Functor.ChoiceOfPullbacks.pullbackFunctor
+attribute [local implicit_reducible] CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
   CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback
   CategoricalPullback.π₁ CategoricalPullback.π₂
 
@@ -197,45 +198,45 @@ end Transport
 
 section Surj
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- An affine object of the big fppf site over `S` has its ring of global functions
 contained in the site. -/
-private theorem contains_spec_gamma (W : BigAffineFppf B S hS) :
-    B.Contains (Spec Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤)) :=
+private theorem contains_spec_gamma (W : AlgebraicGeometry.BigAffineFppf B S hS) :
+    B.Contains (Spec Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤)) :=
   lt_of_eq_of_lt
-    (Scheme.size_congr ((BigAffineFppf.toScheme B S hS).obj W).isoSpec).symm
+    (AlgebraicGeometry.Scheme.size_congr ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec).symm
     W.obj.left.property
 
-private theorem contains_spec_of_iso (W : BigAffineFppf B S hS) {R : CommRingCat.{u}}
-    (e : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) : B.Contains (Spec R) :=
-  lt_of_eq_of_lt (Scheme.size_congr (asIso (Spec.map e.hom)))
+private theorem contains_spec_of_iso (W : AlgebraicGeometry.BigAffineFppf B S hS) {R : CommRingCat.{u}}
+    (e : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) : B.Contains (Spec R) :=
+  lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr (asIso (Spec.map e.hom)))
     (contains_spec_gamma W)
 
-private theorem contains_spec_of_surjective (W : BigAffineFppf B S hS) {R R' : CommRingCat.{u}}
-    (e : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) (t : R ⟶ R')
+private theorem contains_spec_of_surjective (W : AlgebraicGeometry.BigAffineFppf B S hS) {R R' : CommRingCat.{u}}
+    (e : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) (t : R ⟶ R')
     (ht : Function.Surjective t.hom) : B.Contains (Spec R') :=
   have : IsClosedImmersion (Spec.map t) := IsClosedImmersion.spec_of_surjective t ht
-  Scheme.size_lt_of_isClosedImmersion (Spec.map t) (contains_spec_of_iso W e)
+  AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion (Spec.map t) (contains_spec_of_iso W e)
 
-variable (W : BigAffineFppf B S hS) {R R' : CommRingCat.{u}}
-  (e : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) (t : R ⟶ R')
+variable (W : AlgebraicGeometry.BigAffineFppf B S hS) {R R' : CommRingCat.{u}}
+  (e : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R) (t : R ⟶ R')
 
 /-- The morphism of schemes `Spec R' ⟶ W` attached to a map `t : R ⟶ R'` and an
 identification of `R` with the ring of global functions of `W`. -/
-private abbrev surjSchemeHom : Spec R' ⟶ (BigAffineFppf.toScheme B S hS).obj W :=
-  Spec.map t ≫ Spec.map e.hom ≫ ((BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv
+private abbrev surjSchemeHom : Spec R' ⟶ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W :=
+  Spec.map t ≫ Spec.map e.hom ≫ ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv
 
 variable (ht : Function.Surjective t.hom)
 
 /-- `Spec R'` as an object of the big affine fppf site over `S`. -/
-private def surjObj : BigAffineFppf B S hS :=
-  ⟨siteObject B S hS (contains_spec_of_surjective W e t ht)
+private def surjObj : AlgebraicGeometry.BigAffineFppf B S hS :=
+  ⟨AlgebraicGeometry.siteObject B S hS (contains_spec_of_surjective W e t ht)
       (surjSchemeHom W e t ≫ B.inclusion.map W.obj.hom),
     inferInstanceAs (IsAffine (Spec _))⟩
 
 private theorem toScheme_obj_surjObj :
-    (BigAffineFppf.toScheme B S hS).obj (surjObj W e t ht) = Spec R' := rfl
+    (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (surjObj W e t ht) = Spec R' := rfl
 
 /-- The closed immersion of the cut-out object into `W`. -/
 private def surjHom : surjObj W e t ht ⟶ W :=
@@ -243,28 +244,28 @@ private def surjHom : surjObj W e t ht ⟶ W :=
     (Over.homMk (ObjectProperty.homMk (surjSchemeHom W e t))
       (ObjectProperty.hom_ext _
         (Category.assoc (Spec.map t)
-          (Spec.map e.hom ≫ ((BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv)
+          (Spec.map e.hom ≫ ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv)
           (B.inclusion.map W.obj.hom))))
 
 private theorem toScheme_map_surjHom :
-    (BigAffineFppf.toScheme B S hS).map (surjHom W e t ht) = surjSchemeHom W e t := rfl
+    (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (surjHom W e t ht) = surjSchemeHom W e t := rfl
 
 /-- The ring of global functions of the cut-out object, identified with `R'`. -/
 private def surjIso :
-    Γ((BigAffineFppf.toScheme B S hS).obj (surjObj W e t ht), ⊤) ≅ R' :=
+    Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (surjObj W e t ht), ⊤) ≅ R' :=
   Scheme.ΓSpecIso R'
 
 /-- The canonical identification of the global functions of an affine object with the
 sections of its spectrum cancels against the structural isomorphism. -/
-private theorem isoSpec_inv_appTop_gamma (W : BigAffineFppf B S hS) :
-    (((BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv).appTop ≫
-      (Scheme.ΓSpecIso Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤)).hom = 𝟙 _ := by
+private theorem isoSpec_inv_appTop_gamma (W : AlgebraicGeometry.BigAffineFppf B S hS) :
+    (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv).appTop ≫
+      (Scheme.ΓSpecIso Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤)).hom = 𝟙 _ := by
   rw [← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop]
   simp [Scheme.isoSpec]
 
 /-- The closed immersion of the cut-out object into `W` induces `t` on global functions. -/
 private theorem appTop_surjHom :
-    ((BigAffineFppf.toScheme B S hS).map (surjHom W e t ht)).appTop ≫
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (surjHom W e t ht)).appTop ≫
         (surjIso W e t ht).hom = e.hom ≫ t := by
   change (surjSchemeHom W e t).appTop ≫ (Scheme.ΓSpecIso R').hom = _
   rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Category.assoc, Category.assoc,
@@ -278,40 +279,40 @@ end Surj
 
 section Apply
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type u₁} [Category.{v₁} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} [p.IsFibered]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type u₁} [Category.{v₁} 𝒳] {p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS} [p.IsFibered]
 
 /-- Abbreviation for the comparison functor of a square of the big affine site. -/
-private abbrev affineSquareComparison {U V W Z : BigAffineFppf B S hS}
-    (p : 𝒳 ⥤ BigFppfOver B S hS) [p.IsFibered]
+private abbrev affineSquareComparison {U V W Z : AlgebraicGeometry.BigAffineFppf B S hS}
+    (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) [p.IsFibered]
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) :
-    p.Fiber ((BigAffineFppf.inclusion B S hS).obj Z) ⥤
+    p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj Z) ⥤
       CategoricalPullback
-        ((Functor.chosenPullbacks p).pullbackFunctor
-          ((BigAffineFppf.inclusion B S hS).map f))
-        ((Functor.chosenPullbacks p).pullbackFunctor
-          ((BigAffineFppf.inclusion B S hS).map g)) :=
-  fiberSquareComparison p p.chosenPullbacks
-    ((BigAffineFppf.inclusion B S hS).map f) ((BigAffineFppf.inclusion B S hS).map g)
-    ((BigAffineFppf.inclusion B S hS).map i) ((BigAffineFppf.inclusion B S hS).map j)
+        ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
+          ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f))
+        ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
+          ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g)) :=
+  fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g)
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j)
     (by simpa only [Functor.map_comp] using
-      congrArg (BigAffineFppf.inclusion B S hS).map h)
+      congrArg (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map h)
 
 /-- **Condition (RS\*) read through isomorphisms of the four rings of global functions.** -/
 private theorem affineSquareComparison_isEquivalence_of_sq_zero
-    {hp : p.IsFiberedInGroupoids} (hRS : SatisfiesRSStar B S hS p hp)
-    {U V W Z : BigAffineFppf B S hS}
+    {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} (hRS : SatisfiesRSStar B S hS p hp)
+    {U V W Z : AlgebraicGeometry.BigAffineFppf B S hS}
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     {RU RV RW RZ : CommRingCat.{u}}
-    (eU : Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤) ≅ RU)
-    (eV : Γ((BigAffineFppf.toScheme B S hS).obj V, ⊤) ≅ RV)
-    (eW : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ RW)
-    (eZ : Γ((BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
+    (eU : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤) ≅ RU)
+    (eV : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V, ⊤) ≅ RV)
+    (eW : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ RW)
+    (eZ : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
     {φ : RV ⟶ RU} {γ : RW ⟶ RU} {ψ : RZ ⟶ RV} {χ : RZ ⟶ RW}
-    (hf : ((BigAffineFppf.toScheme B S hS).map f).appTop ≫ eU.hom = eV.hom ≫ φ)
-    (hg : ((BigAffineFppf.toScheme B S hS).map g).appTop ≫ eU.hom = eW.hom ≫ γ)
-    (hi : ((BigAffineFppf.toScheme B S hS).map i).appTop ≫ eV.hom = eZ.hom ≫ ψ)
-    (hj : ((BigAffineFppf.toScheme B S hS).map j).appTop ≫ eW.hom = eZ.hom ≫ χ)
+    (hf : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop ≫ eU.hom = eV.hom ≫ φ)
+    (hg : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop ≫ eU.hom = eW.hom ≫ γ)
+    (hi : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop ≫ eV.hom = eZ.hom ≫ ψ)
+    (hj : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop ≫ eW.hom = eZ.hom ≫ χ)
     (hpb : IsPullback ψ χ φ γ) (hsurj : Function.Surjective γ.hom)
     (hker : RingHom.ker γ.hom ^ 2 = ⊥) :
     (affineSquareComparison p f g i j h).IsEquivalence :=
@@ -322,7 +323,7 @@ private theorem affineSquareComparison_isEquivalence_of_sq_zero
 
 end Apply
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A surjection whose kernel lies in the kernel of a second map factors that map.** -/
 private theorem exists_factor_of_surjective {R R' T : CommRingCat.{u}} (t : R ⟶ R')
@@ -344,29 +345,29 @@ private theorem exists_factor_of_surjective {R R' T : CommRingCat.{u}} (t : R �
 
 /-- **A morphism of the site into `W` whose kernel on global functions swallows the kernel of
 `t` factors through the object cut out by `t`.** -/
-private theorem exists_hom_surjObj {V W : BigAffineFppf B S hS} (m : V ⟶ W)
-    {R R' : CommRingCat.{u}} (e : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R)
+private theorem exists_hom_surjObj {V W : AlgebraicGeometry.BigAffineFppf B S hS} (m : V ⟶ W)
+    {R R' : CommRingCat.{u}} (e : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ R)
     (t : R ⟶ R') (ht : Function.Surjective t.hom)
     (hle : RingHom.ker t.hom ≤
-      RingHom.ker (e.inv ≫ ((BigAffineFppf.toScheme B S hS).map m).appTop).hom) :
+      RingHom.ker (e.inv ≫ ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m).appTop).hom) :
     ∃ m' : V ⟶ surjObj W e t ht, m' ≫ surjHom W e t ht = m := by
   obtain ⟨ρ', hρ'⟩ := exists_factor_of_surjective t ht
-    (e.inv ≫ ((BigAffineFppf.toScheme B S hS).map m).appTop) hle
-  set g : (BigAffineFppf.toScheme B S hS).obj V ⟶ Spec R' :=
-    ((BigAffineFppf.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ρ' with hg
-  have hring : e.hom ≫ t ≫ ρ' = ((BigAffineFppf.toScheme B S hS).map m).appTop := by
+    (e.inv ≫ ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m).appTop) hle
+  set g : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V ⟶ Spec R' :=
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ρ' with hg
+  have hring : e.hom ≫ t ≫ ρ' = ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m).appTop := by
     rw [hρ', ← Category.assoc, e.hom_inv_id, Category.id_comp]
-  have hiso : ((BigAffineFppf.toScheme B S hS).obj W).toSpecΓ ≫
-      ((BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv = 𝟙 _ := by
-    change ((BigAffineFppf.toScheme B S hS).obj W).isoSpec.hom ≫ _ = _
+  have hiso : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).toSpecΓ ≫
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec.inv = 𝟙 _ := by
+    change ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W).isoSpec.hom ≫ _ = _
     rw [Iso.hom_inv_id]
-  have hg2 : g ≫ surjSchemeHom W e t = (BigAffineFppf.toScheme B S hS).map m := by
+  have hg2 : g ≫ surjSchemeHom W e t = (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m := by
     rw [hg]
     change _ ≫ Spec.map t ≫ Spec.map e.hom ≫ _ = _
     rw [Category.assoc, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, hring,
       ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc, hiso,
       Category.comp_id]
-  have hw : (BigAffineFppf.toScheme B S hS).map m ≫ B.inclusion.map W.obj.hom =
+  have hw : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m ≫ B.inclusion.map W.obj.hom =
       B.inclusion.map V.obj.hom := by
     change B.inclusion.map m.hom.left ≫ B.inclusion.map W.obj.hom = _
     rw [← Functor.map_comp, Over.w]
@@ -413,9 +414,9 @@ private theorem cancel_surjective {R R' T : CommRingCat.{u}} {t : R ⟶ R'}
   simpa only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hy] using this
 
 /-- `AlgebraicGeometry.BigAffineFppf.toScheme` is faithful. -/
-private theorem toScheme_map_injective {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {U V : BigAffineFppf B S hS} {a b : U ⟶ V}
-    (h : (BigAffineFppf.toScheme B S hS).map a = (BigAffineFppf.toScheme B S hS).map b) :
+private theorem toScheme_map_injective {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {U V : AlgebraicGeometry.BigAffineFppf B S hS} {a b : U ⟶ V}
+    (h : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map a = (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map b) :
     a = b := by
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
@@ -423,12 +424,12 @@ private theorem toScheme_map_injective {B : BigFppfSite.{u}} {S : Scheme.{u}} {h
 
 /-- A morphism of the big affine site whose underlying morphism of schemes is a
 monomorphism can be cancelled. -/
-private theorem cancel_mono_site {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {U V W : BigAffineFppf B S hS} {m : V ⟶ W}
-    (hm : Mono ((BigAffineFppf.toScheme B S hS).map m)) {a b : U ⟶ V}
+private theorem cancel_mono_site {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {U V W : AlgebraicGeometry.BigAffineFppf B S hS} {m : V ⟶ W}
+    (hm : Mono ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map m)) {a b : U ⟶ V}
     (h : a ≫ m = b ≫ m) : a = b := by
   refine toScheme_map_injective (hm.right_cancellation _ _ ?_)
-  simpa only [Functor.map_comp] using congrArg (BigAffineFppf.toScheme B S hS).map h
+  simpa only [Functor.map_comp] using congrArg (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map h
 
 
 /-- A map whose composite with another is `c` has kernel inside the kernel of `c`. -/
@@ -454,22 +455,22 @@ private theorem ker_comp_iso {A B B' : CommRingCat.{u}} (a : A ⟶ B) (e : B ≅
 
 /-- A map induced on global functions by `a` is determined by cancelling the surjective
 map induced by `b` in the composite `a ≫ b`. -/
-private theorem appTop_eq_of_comp_surjective {X Y Z : BigAffineFppf B S hS} (a : X ⟶ Y)
+private theorem appTop_eq_of_comp_surjective {X Y Z : AlgebraicGeometry.BigAffineFppf B S hS} (a : X ⟶ Y)
     (b : Y ⟶ Z) {RX RY RZ : CommRingCat.{u}} {s : RZ ⟶ RY} {r : RY ⟶ RX}
-    (eX : Γ((BigAffineFppf.toScheme B S hS).obj X, ⊤) ≅ RX)
-    (eY : Γ((BigAffineFppf.toScheme B S hS).obj Y, ⊤) ≅ RY)
-    (eZ : Γ((BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
-    (hb : ((BigAffineFppf.toScheme B S hS).map b).appTop ≫ eY.hom = eZ.hom ≫ s)
-    (hbs : Function.Surjective ((BigAffineFppf.toScheme B S hS).map b).appTop.hom)
-    (hab : ((BigAffineFppf.toScheme B S hS).map (a ≫ b)).appTop ≫ eX.hom = eZ.hom ≫ s ≫ r) :
-    ((BigAffineFppf.toScheme B S hS).map a).appTop ≫ eX.hom = eY.hom ≫ r := by
+    (eX : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj X, ⊤) ≅ RX)
+    (eY : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Y, ⊤) ≅ RY)
+    (eZ : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
+    (hb : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map b).appTop ≫ eY.hom = eZ.hom ≫ s)
+    (hbs : Function.Surjective ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map b).appTop.hom)
+    (hab : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (a ≫ b)).appTop ≫ eX.hom = eZ.hom ≫ s ≫ r) :
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map a).appTop ≫ eX.hom = eY.hom ≫ r := by
   refine cancel_surjective hbs ?_
-  calc ((BigAffineFppf.toScheme B S hS).map b).appTop ≫
-        ((BigAffineFppf.toScheme B S hS).map a).appTop ≫ eX.hom
-      = ((BigAffineFppf.toScheme B S hS).map (a ≫ b)).appTop ≫ eX.hom := by
+  calc ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map b).appTop ≫
+        ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map a).appTop ≫ eX.hom
+      = ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (a ≫ b)).appTop ≫ eX.hom := by
         rw [Functor.map_comp, Scheme.Hom.comp_appTop, Category.assoc]
     _ = eZ.hom ≫ s ≫ r := hab
-    _ = ((BigAffineFppf.toScheme B S hS).map b).appTop ≫ eY.hom ≫ r := by
+    _ = ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map b).appTop ≫ eY.hom ≫ r := by
         rw [← Category.assoc, ← hb, Category.assoc]
 
 /-- The kernel of a surjection, whose composite with `q` is `ρ`, lies in the kernel of the
@@ -487,7 +488,7 @@ section Pushout
 
 open Stacks.Pushout
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 private theorem isoSpec_hom_appTop_gamma (X : Scheme.{u}) [IsAffine X] :
     X.isoSpec.hom.appTop = (Scheme.ΓSpecIso Γ(X, ⊤)).hom := by
@@ -496,31 +497,31 @@ private theorem isoSpec_hom_appTop_gamma (X : Scheme.{u}) [IsAffine X] :
 
 /-- **The ring of global functions of the fourth corner of an affine pushout square is the
 fibre product of the rings of the other three**, compatibly with both inclusions. -/
-private theorem exists_pushoutCornerIso {U V W Z : BigAffineFppf B S hS}
+private theorem exists_pushoutCornerIso {U V W Z : AlgebraicGeometry.BigAffineFppf B S hS}
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
-    [IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map g)]
-    (hpo : IsPushout ((BigAffineFppf.toScheme B S hS).map g)
-      ((BigAffineFppf.toScheme B S hS).map f)
-      ((BigAffineFppf.toScheme B S hS).map j)
-      ((BigAffineFppf.toScheme B S hS).map i)) :
-    ∃ e : Γ((BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅
-        affinePushoutRing ((BigAffineFppf.toScheme B S hS).map g)
-          ((BigAffineFppf.toScheme B S hS).map f),
-      ((BigAffineFppf.toScheme B S hS).map i).appTop = e.hom ≫
-          affinePushoutRingToTarget ((BigAffineFppf.toScheme B S hS).map g)
-            ((BigAffineFppf.toScheme B S hS).map f) ∧
-        ((BigAffineFppf.toScheme B S hS).map j).appTop = e.hom ≫
-          affinePushoutRingToAmbient ((BigAffineFppf.toScheme B S hS).map g)
-            ((BigAffineFppf.toScheme B S hS).map f) := by
-  set P := affinePushoutRing ((BigAffineFppf.toScheme B S hS).map g)
-    ((BigAffineFppf.toScheme B S hS).map f) with hP
+    [IsClosedImmersion ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)]
+    (hpo : IsPushout ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i)) :
+    ∃ e : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅
+        affinePushoutRing ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+          ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f),
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop = e.hom ≫
+          affinePushoutRingToTarget ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+            ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f) ∧
+        ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop = e.hom ≫
+          affinePushoutRingToAmbient ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+            ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f) := by
+  set P := affinePushoutRing ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f) with hP
   set ε := hpo.isoIsPushout _ _ (isPushout_of_isClosedImmersion_of_isAffine
-    ((BigAffineFppf.toScheme B S hS).map g) ((BigAffineFppf.toScheme B S hS).map f)) with hε
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g) ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f)) with hε
   have hc : ε.inv.appTop ≫ ε.hom.appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, ε.hom_inv_id, Scheme.Hom.id_appTop]
   have hc' : ε.hom.appTop ≫ ε.inv.appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, ε.inv_hom_id, Scheme.Hom.id_appTop]
-  have key : ∀ {T : CommRingCat.{u}} (X : Γ((BigAffineFppf.toScheme B S hS).obj Z, ⊤) ⟶ T)
+  have key : ∀ {T : CommRingCat.{u}} (X : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z, ⊤) ⟶ T)
       (R : P ⟶ T), ε.hom.appTop ≫ X = (Scheme.ΓSpecIso P).hom ≫ R →
       X = (ε.inv.appTop ≫ (Scheme.ΓSpecIso P).hom) ≫ R := fun X R h => by
     rw [Category.assoc, ← h, ← Category.assoc, hc, Category.id_comp]
@@ -534,13 +535,13 @@ private theorem exists_pushoutCornerIso {U V W Z : BigAffineFppf B S hS}
                 Iso.inv_hom_id] }, ?_, ?_⟩
   · have h := congrArg Scheme.Hom.appTop (IsPushout.inr_isoIsPushout_hom _ _ hpo
       (isPushout_of_isClosedImmersion_of_isAffine
-        ((BigAffineFppf.toScheme B S hS).map g) ((BigAffineFppf.toScheme B S hS).map f)))
+        ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g) ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f)))
     rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop,
       isoSpec_hom_appTop_gamma, Scheme.ΓSpecIso_naturality] at h
     exact key _ _ h
   · have h := congrArg Scheme.Hom.appTop (IsPushout.inl_isoIsPushout_hom _ _ hpo
       (isPushout_of_isClosedImmersion_of_isAffine
-        ((BigAffineFppf.toScheme B S hS).map g) ((BigAffineFppf.toScheme B S hS).map f)))
+        ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g) ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f)))
     rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop,
       isoSpec_hom_appTop_gamma, Scheme.ΓSpecIso_naturality] at h
     exact key _ _ h
@@ -550,7 +551,7 @@ end Pushout
 /-- **Pasting two squares of fibres, with the two composites named.** -/
 private theorem isEquivalence_fiberSquareComparison_paste'
     {D : Type*} [Category D] {Y : Type*} [Category Y]
-    (q : Y ⥤ D) (c : q.ChoiceOfPullbacks)
+    (q : Y ⥤ D) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     {U V W W₁ Z Z₁ : D}
     (f : U ⟶ V) (g₁ : U ⟶ W₁) (g₂ : W₁ ⟶ W)
     (i₁ : V ⟶ Z₁) (i₂ : Z₁ ⟶ Z) (j₁ : W₁ ⟶ Z₁) (j₂ : W ⟶ Z)
@@ -565,26 +566,26 @@ private theorem isEquivalence_fiberSquareComparison_paste'
 
 section Induct
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type u₁} [Category.{v₁} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} [p.IsFibered]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type u₁} [Category.{v₁} 𝒳] {p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS} [p.IsFibered]
 
 /-- **(RS\*) implies the conclusion of (RS) for a nilpotent surjection.** The surjection is
 factored through a tower of square-zero steps and the resulting squares of fibres are
 pasted. -/
 private theorem affineSquareComparison_isEquivalence_of_pow_eq_bot
-    {hp : p.IsFiberedInGroupoids} (hRS : SatisfiesRSStar B S hS p hp) (n : ℕ) :
-    ∀ (U V W Z : BigAffineFppf B S hS)
+    {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} (hRS : SatisfiesRSStar B S hS p hp) (n : ℕ) :
+    ∀ (U V W Z : AlgebraicGeometry.BigAffineFppf B S hS)
       (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
       (RU RV RW RZ : CommRingCat.{u})
-      (eU : Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤) ≅ RU)
-      (eV : Γ((BigAffineFppf.toScheme B S hS).obj V, ⊤) ≅ RV)
-      (eW : Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ RW)
-      (eZ : Γ((BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
+      (eU : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤) ≅ RU)
+      (eV : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V, ⊤) ≅ RV)
+      (eW : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) ≅ RW)
+      (eZ : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z, ⊤) ≅ RZ)
       (φ : RV ⟶ RU) (γ : RW ⟶ RU) (ψ : RZ ⟶ RV) (χ : RZ ⟶ RW),
-      ((BigAffineFppf.toScheme B S hS).map f).appTop ≫ eU.hom = eV.hom ≫ φ →
-      ((BigAffineFppf.toScheme B S hS).map g).appTop ≫ eU.hom = eW.hom ≫ γ →
-      ((BigAffineFppf.toScheme B S hS).map i).appTop ≫ eV.hom = eZ.hom ≫ ψ →
-      ((BigAffineFppf.toScheme B S hS).map j).appTop ≫ eW.hom = eZ.hom ≫ χ →
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop ≫ eU.hom = eV.hom ≫ φ →
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop ≫ eU.hom = eW.hom ≫ γ →
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop ≫ eV.hom = eZ.hom ≫ ψ →
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop ≫ eW.hom = eZ.hom ≫ χ →
       IsPullback ψ χ φ γ → Function.Surjective γ.hom →
       RingHom.ker γ.hom ^ n = ⊥ →
       (affineSquareComparison p f g i j h).IsEquivalence := by
@@ -611,15 +612,15 @@ private theorem affineSquareComparison_isEquivalence_of_pow_eq_bot
     set i₂ : Z₁ ⟶ Z := surjHom Z eZ τ hτsurj with hi₂
     set eW₁ := surjIso W eW π hπsurj with heW₁
     set eZ₁ := surjIso Z eZ τ hτsurj with heZ₁
-    have hg₂app : ((BigAffineFppf.toScheme B S hS).map g₂).appTop ≫ eW₁.hom = eW.hom ≫ π :=
+    have hg₂app : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g₂).appTop ≫ eW₁.hom = eW.hom ≫ π :=
       appTop_surjHom W eW π hπsurj
-    have hi₂app : ((BigAffineFppf.toScheme B S hS).map i₂).appTop ≫ eZ₁.hom = eZ.hom ≫ τ :=
+    have hi₂app : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i₂).appTop ≫ eZ₁.hom = eZ.hom ≫ τ :=
       appTop_surjHom Z eZ τ hτsurj
     -- the three factorisations through the intermediate objects
-    have hjc : ((BigAffineFppf.toScheme B S hS).map (g₂ ≫ j)).appTop ≫ eW₁.hom =
+    have hjc : ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (g₂ ≫ j)).appTop ≫ eW₁.hom =
         eZ.hom ≫ τ ≫ χ₁ := by
       rw [hτχ, Functor.map_comp, Scheme.Hom.comp_appTop, Category.assoc, hg₂app,
-        ← Category.assoc ((BigAffineFppf.toScheme B S hS).map j).appTop, hj, Category.assoc]
+        ← Category.assoc ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop, hj, Category.assoc]
     obtain ⟨g₁, hg₁⟩ := exists_hom_surjObj g eW π hπsurj
       (ker_le_ker_inv_comp hπγ eW _ eU hg)
     obtain ⟨i₁, hi₁⟩ := exists_hom_surjObj i eZ τ hτsurj
@@ -628,10 +629,10 @@ private theorem affineSquareComparison_isEquivalence_of_pow_eq_bot
       (ker_le_ker_inv_comp rfl eZ _ eW₁ hjc)
     -- the induced maps on global functions
     have hg₂surj : Function.Surjective
-        (((BigAffineFppf.toScheme B S hS).map g₂).appTop.hom) :=
+        (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g₂).appTop.hom) :=
       surjective_of_sq _ π eW eW₁ hg₂app hπsurj
     have hi₂surj : Function.Surjective
-        (((BigAffineFppf.toScheme B S hS).map i₂).appTop.hom) :=
+        (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i₂).appTop.hom) :=
       surjective_of_sq _ τ eZ eZ₁ hi₂app hτsurj
     have hg₁app := appTop_eq_of_comp_surjective g₁ g₂ eU eW₁ eW hg₂app hg₂surj
       (by rw [hg₁, hπγ]; exact hg)
@@ -640,11 +641,11 @@ private theorem affineSquareComparison_isEquivalence_of_pow_eq_bot
     have hj₁app := appTop_eq_of_comp_surjective j₁ i₂ eW₁ eZ₁ eZ hi₂app hi₂surj
       (by rw [hj₁]; exact hjc)
     -- the two sub-squares commute
-    have hmono : Mono ((BigAffineFppf.toScheme B S hS).map i₂) := by
+    have hmono : Mono ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i₂) := by
       have : IsClosedImmersion (Spec.map τ) := IsClosedImmersion.spec_of_surjective τ hτsurj
       rw [hi₂, toScheme_map_surjHom]
       change Mono (Spec.map τ ≫ Spec.map eZ.hom ≫
-        ((BigAffineFppf.toScheme B S hS).obj Z).isoSpec.inv)
+        ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z).isoSpec.inv)
       infer_instance
     have w₁ : f ≫ i₁ = g₁ ≫ j₁ := by
       refine cancel_mono_site hmono ?_
@@ -656,19 +657,19 @@ private theorem affineSquareComparison_isEquivalence_of_pow_eq_bot
     -- the comparison of the upper square, by (RS*)
     have h₂ := affineSquareComparison_isEquivalence_of_sq_zero hRS j₁ g₂ i₂ j hj₁
       eW₁ eZ₁ eW eZ hj₁app hg₂app hi₂app hj hpb₂ hπsurj hπsq
-    exact isEquivalence_fiberSquareComparison_paste' p p.chosenPullbacks
-      ((BigAffineFppf.inclusion B S hS).map f) ((BigAffineFppf.inclusion B S hS).map g₁)
-      ((BigAffineFppf.inclusion B S hS).map g₂) ((BigAffineFppf.inclusion B S hS).map i₁)
-      ((BigAffineFppf.inclusion B S hS).map i₂) ((BigAffineFppf.inclusion B S hS).map j₁)
-      ((BigAffineFppf.inclusion B S hS).map j)
-      ((BigAffineFppf.inclusion B S hS).map g) ((BigAffineFppf.inclusion B S hS).map i)
+    exact isEquivalence_fiberSquareComparison_paste' p (CategoryTheory.Functor.chosenPullbacks p)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g₁)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g₂) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i₁)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i₂) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j₁)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i)
       (by rw [← Functor.map_comp, hg₁]) (by rw [← Functor.map_comp, hi₁])
       (by simpa only [Functor.map_comp] using
-        congrArg (BigAffineFppf.inclusion B S hS).map w₁)
+        congrArg (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map w₁)
       (by simpa only [Functor.map_comp] using
-        congrArg (BigAffineFppf.inclusion B S hS).map hj₁)
+        congrArg (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map hj₁)
       (by simpa only [Functor.map_comp] using
-        congrArg (BigAffineFppf.inclusion B S hS).map h)
+        congrArg (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map h)
       h₁ h₂
 
 
@@ -683,56 +684,56 @@ which (RS\*) covers, and the resulting squares of fibres paste to the given one.
 @[stacks 0CXN "observation (4): if 𝒳 satisfies (RS*), then 𝒳 satisfies (RS); the base need \
 not be locally Noetherian"]
 public theorem satisfiesRS_of_satisfiesRSStar
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒵 : Type u₁} [Category.{v₁} 𝒵] (p : 𝒵 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒵 : Type u₁} [Category.{v₁} 𝒵] (p : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp) :
     SatisfiesRS B S hS p hp := by
   let : p.IsFibered := hp.isFibered
   intro X X' Y Y' i j i' j' w hX hX' hY hY' _ _ _ _ hci hpo
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj X) := hX.1
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj X') := hX'.1
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj Y) := hY.1
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj Y') := hY'.1
-  let : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj X, ⊤) := hX.2.1
-  let : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj X', ⊤) := hX'.2.1
-  let : IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj X', ⊤) := hX'.2.2
-  set U : BigAffineFppf B S hS := ⟨X, hX.1⟩ with hU
-  set V : BigAffineFppf B S hS := ⟨Y, hY.1⟩ with hV
-  set W : BigAffineFppf B S hS := ⟨X', hX'.1⟩ with hW
-  set Z : BigAffineFppf B S hS := ⟨Y', hY'.1⟩ with hZ
+  let : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X) := hX.1
+  let : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X') := hX'.1
+  let : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y) := hY.1
+  let : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') := hY'.1
+  let : IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X, ⊤) := hX.2.1
+  let : IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X', ⊤) := hX'.2.1
+  let : IsArtinianRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X', ⊤) := hX'.2.2
+  set U : AlgebraicGeometry.BigAffineFppf B S hS := ⟨X, hX.1⟩ with hU
+  set V : AlgebraicGeometry.BigAffineFppf B S hS := ⟨Y, hY.1⟩ with hV
+  set W : AlgebraicGeometry.BigAffineFppf B S hS := ⟨X', hX'.1⟩ with hW
+  set Z : AlgebraicGeometry.BigAffineFppf B S hS := ⟨Y', hY'.1⟩ with hZ
   set f : U ⟶ V := ObjectProperty.homMk j with hf₀
   set g : U ⟶ W := ObjectProperty.homMk i with hg₀
   set ia : V ⟶ Z := ObjectProperty.homMk j' with hia
   set ja : W ⟶ Z := ObjectProperty.homMk i' with hja
-  let : IsLocalRing Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤) := hX.2.1
-  let : IsLocalRing Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) := hX'.2.1
-  let : IsArtinianRing Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤) := hX'.2.2
+  let : IsLocalRing Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤) := hX.2.1
+  let : IsLocalRing Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) := hX'.2.1
+  let : IsArtinianRing Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤) := hX'.2.2
   have hcomm : f ≫ ia = g ≫ ja := ObjectProperty.hom_ext _ w.symm
-  have : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map g) := hci
-  have hpo' : IsPushout ((BigAffineFppf.toScheme B S hS).map g)
-      ((BigAffineFppf.toScheme B S hS).map f)
-      ((BigAffineFppf.toScheme B S hS).map ja)
-      ((BigAffineFppf.toScheme B S hS).map ia) := hpo
+  have : IsClosedImmersion ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g) := hci
+  have hpo' : IsPushout ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ja)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ia) := hpo
   have hsurj : Function.Surjective
-      (((BigAffineFppf.toScheme B S hS).map g).appTop.hom) :=
+      (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom) :=
     (IsClosedImmersion.isAffine_surjective_of_isAffine
-      ((BigAffineFppf.toScheme B S hS).map g)).2
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)).2
   obtain ⟨n, -, hker⟩ := exists_ker_pow_eq_bot
-    ((BigAffineFppf.toScheme B S hS).map g).appTop hsurj
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop hsurj
   obtain ⟨eZ, hiZ, hjZ⟩ := exists_pushoutCornerIso f g ia ja hpo'
   exact affineSquareComparison_isEquivalence_of_pow_eq_bot hRS n U V W Z f g ia ja hcomm
-    Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤)
-    Γ((BigAffineFppf.toScheme B S hS).obj V, ⊤)
-    Γ((BigAffineFppf.toScheme B S hS).obj W, ⊤)
-    (Stacks.Pushout.affinePushoutRing ((BigAffineFppf.toScheme B S hS).map g)
-      ((BigAffineFppf.toScheme B S hS).map f))
+    Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤)
+    Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V, ⊤)
+    Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W, ⊤)
+    (Stacks.Pushout.affinePushoutRing ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f))
     (Iso.refl _) (Iso.refl _) (Iso.refl _) eZ
-    ((BigAffineFppf.toScheme B S hS).map f).appTop
-    ((BigAffineFppf.toScheme B S hS).map g).appTop
-    (Stacks.Pushout.affinePushoutRingToTarget ((BigAffineFppf.toScheme B S hS).map g)
-      ((BigAffineFppf.toScheme B S hS).map f))
-    (Stacks.Pushout.affinePushoutRingToAmbient ((BigAffineFppf.toScheme B S hS).map g)
-      ((BigAffineFppf.toScheme B S hS).map f))
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+    ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop
+    (Stacks.Pushout.affinePushoutRingToTarget ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f))
+    (Stacks.Pushout.affinePushoutRingToAmbient ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f))
     (by rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp])
     (by rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp])
     (by rwa [Iso.refl_hom, Category.comp_id])
@@ -742,3 +743,4 @@ public theorem satisfiesRS_of_satisfiesRSStar
 end Induct
 
 end Deformation.Artin
+end Stacks

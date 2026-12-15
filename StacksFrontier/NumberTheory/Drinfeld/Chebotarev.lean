@@ -51,9 +51,10 @@ Frobenius element at `x ∉ S` in `g U` (`Stacks.Drinfeld.exists_frobeniusData_e
   equal traces.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Filter Topology AlgebraicGeometry.WeilBound Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter _root_.Topology AlgebraicGeometry.WeilBound Stacks.EtaleCohomology
   Stacks.Drinfeld
 
 open scoped Pointwise
@@ -61,6 +62,7 @@ open scoped Pointwise
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Arithmetic
 
@@ -95,13 +97,13 @@ theorem mem_Icc_one_div_two_of_dvd_of_ne {d D : ℕ} (hD : D ≠ 0) (hdvd : d �
 
 end Arithmetic
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [ConnectedSpace X]
+variable {k : Type u} [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
 
 /-- The lifts of a geometric point of `X` to a finite étale cover are in bijection with the fibre
 at the base point. -/
 private theorem nonempty_equiv_lifts (base : GeometricPoint X) (Z : FiniteEtaleOver X)
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (t : Spec (.of Ω) ⟶ X) :
-    Nonempty ({w : Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = t} ≃
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (t : AlgebraicGeometry.Spec (.of Ω) ⟶ X) :
+    Nonempty ({w : AlgebraicGeometry.Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = t} ≃
       (finiteEtaleFiberFunctor base).obj Z) := by
   obtain ⟨i⟩ := nonempty_finiteEtaleFiberFunctorIso (x := (⟨Ω, t⟩ : GeometricPoint X))
     (x' := base)
@@ -110,8 +112,8 @@ private theorem nonempty_equiv_lifts (base : GeometricPoint X) (Z : FiniteEtaleO
 /-- The points of a finite étale cover over a geometric point are as many as those of the fibre
 at the base point. -/
 theorem natCard_lifts_eq (base : GeometricPoint X) (Z : FiniteEtaleOver X) {Ω : Type u}
-    [Field Ω] [IsAlgClosed Ω] (t : Spec (.of Ω) ⟶ X) :
-    Nat.card {w : Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = t} =
+    [Field Ω] [IsAlgClosed Ω] (t : AlgebraicGeometry.Spec (.of Ω) ⟶ X) :
+    Nat.card {w : AlgebraicGeometry.Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = t} =
       Nat.card ((finiteEtaleFiberFunctor base).obj Z) :=
   Nat.card_congr (nonempty_equiv_lifts base Z t).some
 
@@ -130,8 +132,8 @@ theorem compPow_left_eq_pow_left (Z : FiniteEtaleOver X) (σ : Aut Z) (m : ℕ) 
 curve over a finite field, `S` a finite set of closed points, `U` an open normal subgroup of
 `π₁(X, base)` and `g ∈ π₁(X, base)`. Some Frobenius element at a closed point outside `S` lies in
 `g U`. -/
-theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k)) [IsCurve k f]
-    [Smooth f] [IsProper f] [GeometricallyIrreducible f] (base : GeometricPoint X)
+theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (base : GeometricPoint X)
     {S : Set (closedPoints X)} (hS : S.Finite) (U : Subgroup (EtaleFundamentalGroup X base))
     (hUn : U.Normal) (hUo : IsOpen (U : Set (EtaleFundamentalGroup X base)))
     (g : EtaleFundamentalGroup X base) :
@@ -174,13 +176,13 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
   have : Finite κ := Module.finite_of_finite k
   let : Fintype κ := Fintype.ofFinite κ
   have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
-  have : IsFinite Z.hom := Z.prop.1
-  have : IsIntegral Z.left := hC.toIsIntegral
-  have : IsProper (r ≫ Spec.map (CommRingCat.ofHom (algebraMap k κ))) := by
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
+  have : AlgebraicGeometry.IsIntegral Z.left := hC.toIsIntegral
+  have : AlgebraicGeometry.IsProper (r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ))) := by
     rw [hr]
     infer_instance
-  have hσr0 : σs.hom ≫ r ≫ Spec.map (CommRingCat.ofHom (algebraMap k κ)) =
-      r ≫ Spec.map (CommRingCat.ofHom (algebraMap k κ)) := by
+  have hσr0 : σs.hom ≫ r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ)) =
+      r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ)) := by
     rw [hr, ← Category.assoc]
     change σ.asIso.hom.left ≫ Z.hom ≫ f = _
     rw [← Category.assoc, MorphismProperty.Over.w σ.asIso.hom]
@@ -191,7 +193,7 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
     rintro h0
     rw [h0, pow_zero] at hq
     omega)) hc
-  have hσθ : σs.hom ≫ r = r ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius κ p E)) := by
+  have hσθ : σs.hom ≫ r = r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius κ p E)) := by
     rw [hθ, hθc]
   -- the algebraic closure
   set Ω := AlgebraicClosure κ
@@ -231,7 +233,7 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
   have hDM : M < D := by omega
   -- the twisted points
   set T := {z : fieldValuedPoints r Ω // z.val ≫ compPow σs.hom m =
-    Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (E * m))) ≫ z.val}
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (E * m))) ≫ z.val}
   have hEm : E * m = e * D := by
     change e * c * m = e * (c * m)
     ring
@@ -268,21 +270,21 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
   -- every twisted point lies over `X(Ω)` and is fixed there by the Frobenius of degree `D`
   have hzX : ∀ z : T, z.val.val ≫ Z.hom ≫ f = baseMap k Ω := fun z => by
     rw [← hr, ← Category.assoc, z.val.property]
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   have htw : ∀ z : T, z.val.val ≫ σ.asIso.hom.left =
-      Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ z.val.val := fun z =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ z.val.val := fun z =>
     (congrArg (fun φ => z.val.val ≫ φ) hcompm.symm).trans (z.property.trans
-      (congrArg (fun N => Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p N)) ≫ z.val.val) hEm))
+      (congrArg (fun N => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p N)) ≫ z.val.val) hEm))
   set tX : T → fieldValuedPoints f Ω := fun z => ⟨z.val.val ≫ Z.hom, by
     rw [Category.assoc]; exact hzX z⟩
-  have hfixX : ∀ z : T, Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ (tX z).val =
+  have hfixX : ∀ z : T, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ (tX z).val =
       (tX z).val := fun z => by
     change _ ≫ z.val.val ≫ Z.hom = z.val.val ≫ Z.hom
     rw [← Category.assoc, ← htw z, Category.assoc, MorphismProperty.Over.w σ.asIso.hom]
   -- a good point exists
-  by_cases hgood : ∃ z : T, residueDegree f (Scheme.SpecToEquivOfField Ω X (tX z).val).1 = D
+  by_cases hgood : ∃ z : T, residueDegree f (AlgebraicGeometry.Scheme.SpecToEquivOfField Ω X (tX z).val).1 = D
   · obtain ⟨z, hz⟩ := hgood
     obtain ⟨hcl, cd, w, hw⟩ := exists_frobeniusData_element_smul_eq f Ω p e hq base Z σ.asIso.hom
       z.val.val (hzX z) hD (htw z) hz
@@ -290,17 +292,17 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
       cd w hw
     refine ⟨_, fun hxS => ?_, c', hc'⟩
     have := hM _ hxS
-    change residueDegree f (Scheme.SpecToEquivOfField Ω X (tX z).val).1 ≤ M at this
+    change residueDegree f (AlgebraicGeometry.Scheme.SpecToEquivOfField Ω X (tX z).val).1 ≤ M at this
     omega
   · exfalso
     simp only [not_exists] at hgood
     -- the bad points inject into the lifts of the points of degree at most `D / 2`
     set I := {d : ℕ // d ∈ Finset.Icc 1 (D / 2)}
     set Fx : ℕ → Type u := fun d => {t : fieldValuedPoints f Ω //
-      t.val = Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * d))) ≫ t.val}
+      t.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * d))) ≫ t.val}
     set L : (Σ d : I, Fx d.val) → Type u := fun b =>
-      {w : Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = b.2.val.val}
-    have hdeg : ∀ z : T, residueDegree f (Scheme.SpecToEquivOfField Ω X (tX z).val).1 ∈
+      {w : AlgebraicGeometry.Spec (.of Ω) ⟶ Z.left // w ≫ Z.hom = b.2.val.val}
+    have hdeg : ∀ z : T, residueDegree f (AlgebraicGeometry.Scheme.SpecToEquivOfField Ω X (tX z).val).1 ∈
         Finset.Icc 1 (D / 2) := fun z =>
       mem_Icc_one_div_two_of_dvd_of_ne hD
         (isClosed_and_dvd_of_fixed f Ω p e hq (tX z) hD (hfixX z)).2 (hgood z)
@@ -370,8 +372,8 @@ theorem exists_frobeniusData_element_mem_smul_of_finite (f : X ⟶ Spec (.of k))
 smooth, proper, geometrically irreducible curve over a finite field and `S` a finite set of
 closed points of `X`. The Frobenius elements of `π₁(X, base)` at the closed points outside `S`
 are dense. -/
-theorem dense_frobeniusElements_compl (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-    [IsProper f] [GeometricallyIrreducible f] (base : GeometricPoint X)
+theorem dense_frobeniusElements_compl (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (base : GeometricPoint X)
     {S : Set (closedPoints X)} (hS : S.Finite) : Dense (frobeniusElements base Sᶜ) := by
   have := compactSpace_etaleFundamentalGroup X base
   have := totallyDisconnectedSpace_etaleFundamentalGroup X base
@@ -393,8 +395,8 @@ theorem dense_frobeniusElements_compl (f : X ⟶ Spec (.of k)) [IsCurve k f] [Sm
 `ρ, ρ' : π₁(X, base) → GL_n(E)`, `E` a Hausdorff topological ring, whose traces agree at all
 Frobenius elements at the closed points outside a finite set `S` have the same trace at every
 element of `π₁(X, base)`. -/
-theorem trace_eq_of_forall_frobeniusElements (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-    [IsProper f] [GeometricallyIrreducible f] (base : GeometricPoint X)
+theorem trace_eq_of_forall_frobeniusElements (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (base : GeometricPoint X)
     {S : Set (closedPoints X)} (hS : S.Finite) {n : Type*} [Fintype n] [DecidableEq n]
     {E : Type*} [CommRing E] [TopologicalSpace E] [IsTopologicalRing E] [T2Space E]
     (ρ ρ' : EtaleFundamentalGroup X base →* Matrix.GeneralLinearGroup n E)
@@ -410,3 +412,4 @@ theorem trace_eq_of_forall_frobeniusElements (f : X ⟶ Spec (.of k)) [IsCurve k
 end AlgebraicGeometry
 
 end
+end Stacks

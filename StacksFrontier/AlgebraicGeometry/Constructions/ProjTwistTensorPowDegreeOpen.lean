@@ -90,7 +90,7 @@ isomorphisms are composed across them directly.
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.CommonDegreeTwist
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -155,7 +155,7 @@ def twistMulIso (n m : ℤ) :
         (twist 𝒮 d ((d : ℤ) * m)) ≅
       twist 𝒮 d ((d : ℤ) * (n + m)) :=
   (pullbackTensorModulesIso (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).ι
-      (twistingSheaf 𝒮 ((d : ℤ) * n)) (twistingSheaf 𝒮 ((d : ℤ) * m))).symm ≪≫
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * m))).symm ≪≫
     @asIso _ _ _ _ _ (isIso_twistMul 𝒮 d n m) ≪≫
     eqToIso (congrArg (restrictedTwist 𝒮 (AlgebraicGeometry.Proj.degreeOpen 𝒮 d))
       (show (d : ℤ) * n + (d : ℤ) * m = (d : ℤ) * (n + m) from by ring))

@@ -50,15 +50,17 @@ square does.
 * [Stacks Project, Tag 0BBP](https://stacks.math.columbia.edu/tag/0BBP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -90,11 +92,11 @@ private theorem exists_pullback_neighborhood_aux
   classical
   have hEy : IsAlgebraicSpace B S hS (yoneda.obj E.scheme) :=
     isAlgebraicSpace_yoneda B S hS E.scheme
-  have hV : IsAlgebraicSpace B S hS (pullback E.toSpace f) :=
+  have hV : IsAlgebraicSpace B S hS (Limits.pullback E.toSpace f) :=
     isAlgebraicSpace_pullback B S hS E.toSpace f hEy hY hX
   have hsnd : IsEtale B S hS (pullback.snd E.toSpace f) :=
     isEtale_pullback_snd B S hS hY hX hEy E.toSpace f E.etale_toSpace
-  have hVd : IsDecentSpace B S hS (pullback E.toSpace f) :=
+  have hVd : IsDecentSpace B S hS (Limits.pullback E.toSpace f) :=
     isDecentSpace_of_isEtale B S hS (pullback.snd E.toSpace f) hV hY hsnd hYd
   -- The monomorphic field-valued representative of `q`.
   let pRep : FieldValuedPoint B S hS Y := (residueFieldRepresentative B S hS Y hYd q).val
@@ -135,7 +137,7 @@ private theorem exists_pullback_neighborhood_aux
         (residueFieldMap B S hS E.scheme E.point E.residueField_contained))).trans
       ((Category.assoc _ _ _).trans (congrArg (fun k ↦ yoneda.map e ≫ k) hq0Xmor.symm)) |>.trans
         (heArrow.trans hpXmor)
-  let l : yoneda.obj (pRep.siteObject B S hS Y) ⟶ pullback E.toSpace f :=
+  let l : yoneda.obj (pRep.siteObject B S hS Y) ⟶ Limits.pullback E.toSpace f :=
     pullback.lift
       (yoneda.map (e ≫ residueFieldMap B S hS E.scheme E.point E.residueField_contained))
       (fieldMorphism B S hS Y pRep) hcompat
@@ -147,25 +149,25 @@ private theorem exists_pullback_neighborhood_aux
   have hlmono : Mono l := by
     have : Mono (l ≫ pullback.snd E.toSpace f) := hlsnd ▸ hpMono
     exact mono_of_mono l (pullback.snd E.toSpace f)
-  let tV : FieldValuedPoint B S hS (pullback E.toSpace f) :=
+  let tV : FieldValuedPoint B S hS (Limits.pullback E.toSpace f) :=
     { carrier := pRep.carrier
       field := pRep.field
       contained := pRep.contained
       toBase := pRep.toBase
       value := yonedaEquiv l }
-  have htVmor : fieldMorphism B S hS (pullback E.toSpace f) tV = l :=
+  have htVmor : fieldMorphism B S hS (Limits.pullback E.toSpace f) tV = l :=
     Equiv.symm_apply_apply yonedaEquiv l
-  have htVmono : Mono (fieldMorphism B S hS (pullback E.toSpace f) tV) := by
+  have htVmono : Mono (fieldMorphism B S hS (Limits.pullback E.toSpace f) tV) := by
     rw [htVmor]; exact hlmono
   -- The point of the fibre product it represents, and its image in `Y`.
-  have hvq : pointsMap B S hS (pullback E.toSpace f) (pullback.snd E.toSpace f)
-      (tV.class B S hS (pullback E.toSpace f)) = q := by
+  have hvq : pointsMap B S hS (Limits.pullback E.toSpace f) (pullback.snd E.toSpace f)
+      (tV.class B S hS (Limits.pullback E.toSpace f)) = q := by
     rw [pointsMap_class]
     refine Eq.trans ?_ hpClass
     refine FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS Y
       ⟨pRep, ⟨𝟙 (pRep.siteObject B S hS Y), ?_⟩,
         FieldValuedPoint.dominates_refl B S hS Y pRep⟩
-    have hval : (FieldValuedPoint.map B S hS (pullback E.toSpace f)
+    have hval : (FieldValuedPoint.map B S hS (Limits.pullback E.toSpace f)
         (pullback.snd E.toSpace f) tV).value = pRep.value := by
       change (pullback.snd E.toSpace f).app (Opposite.op (pRep.siteObject B S hS Y))
         (yonedaEquiv l) = pRep.value
@@ -175,30 +177,30 @@ private theorem exists_pullback_neighborhood_aux
     exact Functor.map_id_apply Y (Opposite.op (pRep.siteObject B S hS Y)) pRep.value
   -- An elementary étale neighborhood of that point in the fibre product.
   obtain ⟨G, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hV hVd
-    (tV.class B S hS (pullback E.toSpace f))
+    (tV.class B S hS (Limits.pullback E.toSpace f))
   let g0 : FieldValuedPoint B S hS (yoneda.obj G.scheme) :=
     { carrier := G.scheme.left.obj.residueField G.point
       contained := G.residueField_contained
       toBase := G.scheme.left.obj.fromSpecResidueField G.point ≫ G.scheme.hom.hom
       value := residueFieldMap B S hS G.scheme G.point G.residueField_contained }
-  let uV : FieldValuedPoint B S hS (pullback E.toSpace f) :=
+  let uV : FieldValuedPoint B S hS (Limits.pullback E.toSpace f) :=
     FieldValuedPoint.map B S hS (yoneda.obj G.scheme) G.toSpace g0
-  have huVmor : fieldMorphism B S hS (pullback E.toSpace f) uV =
+  have huVmor : fieldMorphism B S hS (Limits.pullback E.toSpace f) uV =
       yoneda.map (residueFieldMap B S hS G.scheme G.point G.residueField_contained) ≫
         G.toSpace :=
-    fieldMorphism_map_yoneda B S hS (pullback E.toSpace f) G.toSpace g0
-  have huVmono : Mono (fieldMorphism B S hS (pullback E.toSpace f) uV) := by
+    fieldMorphism_map_yoneda B S hS (Limits.pullback E.toSpace f) G.toSpace g0
+  have huVmono : Mono (fieldMorphism B S hS (Limits.pullback E.toSpace f) uV) := by
     rw [huVmor]; exact G.mono_residueField
-  have huVclass : uV.class B S hS (pullback E.toSpace f) =
-    tV.class B S hS (pullback E.toSpace f) := G.map_point
+  have huVclass : uV.class B S hS (Limits.pullback E.toSpace f) =
+    tV.class B S hS (Limits.pullback E.toSpace f) := G.map_point
   -- The two monomorphic representatives differ by an isomorphism of field spectra.
   have huVmono' : Mono (yonedaEquiv.symm uV.value) := huVmono
   have htVmono' : Mono (yonedaEquiv.symm tV.value) := htVmono
-  obtain ⟨ε, hε⟩ := iso_of_mono_of_point_eq B S hS (pullback E.toSpace f) hV uV tV huVclass
-  have hεArrow : yoneda.map ε.hom ≫ fieldMorphism B S hS (pullback E.toSpace f) tV =
-      fieldMorphism B S hS (pullback E.toSpace f) uV :=
+  obtain ⟨ε, hε⟩ := iso_of_mono_of_point_eq B S hS (Limits.pullback E.toSpace f) hV uV tV huVclass
+  have hεArrow : yoneda.map ε.hom ≫ fieldMorphism B S hS (Limits.pullback E.toSpace f) tV =
+      fieldMorphism B S hS (Limits.pullback E.toSpace f) uV :=
     yoneda_map_comp_fieldMorphism B S hS hε
-  have hfac : fieldMorphism B S hS (pullback E.toSpace f) uV ≫ pullback.snd E.toSpace f =
+  have hfac : fieldMorphism B S hS (Limits.pullback E.toSpace f) uV ≫ pullback.snd E.toSpace f =
       yoneda.map ε.hom ≫ fieldMorphism B S hS Y pRep := by
     rw [← hεArrow, Category.assoc, htVmor, hlsnd]
   have key : Mono (yoneda.map ε.hom ≫ fieldMorphism B S hS Y pRep) := by
@@ -253,7 +255,7 @@ private theorem exists_pullback_neighborhood_aux
           (BigFppfOver.toScheme B S hS).map b ((BigFppfOver.toScheme B S hS).map a z) := by
       intro U V W a b z
       rw [Functor.map_comp]
-      exact Scheme.Hom.comp_apply _ _ z
+      exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z
     have h := congrArg (fun k : residueFieldObject B S hS G.scheme G.point
         G.residueField_contained ⟶ E.scheme ↦ (BigFppfOver.toScheme B S hS).map k
           (IsLocalRing.closedPoint (G.scheme.left.obj.residueField G.point))) hsite
@@ -305,3 +307,4 @@ theorem exists_elementaryEtaleNeighborhood_pullback_isLocalHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

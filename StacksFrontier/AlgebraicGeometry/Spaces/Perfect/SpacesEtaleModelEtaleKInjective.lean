@@ -26,19 +26,21 @@ complexes to K-injective complexes.
   K-injective complexes on the models.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsEtale B S hS j.hom)
 
 /-- Restriction along an étale morphism on the spaces-étale models, read through the equivalences
@@ -108,3 +110,4 @@ theorem isKInjective_spacesEtaleModelHom_pullbackTopos
 end AlgebraicGeometry.Space
 
 end
+end Stacks

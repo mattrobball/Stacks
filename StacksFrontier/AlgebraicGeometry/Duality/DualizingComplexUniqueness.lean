@@ -57,8 +57,8 @@ ringed space, which that file's ringed-space statements rely on.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -98,7 +98,7 @@ isomorphism is local (`Stacks.Cohomology.isIso_of_isIso_mapDerivedCategory_overF
 theorem isIso_derivedSheafHomCounit_of_isDualizingComplex [IsLocallyNoetherian X]
     (K K' : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (hK' : IsDualizingComplex K') :
-    IsIso (RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite X.sheaf) K K') := by
+    IsIso (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite X.sheaf) K K') := by
   refine Stacks.Cohomology.isIso_of_isIso_mapDerivedCategory_overFunctor
     (coversTop_affineOpens X) _ fun V => ?_
   exact (Stacks.Cohomology.SliceDerivedSheafHom.isIso_map_derivedSheafHomCounit_iff
@@ -116,14 +116,14 @@ is local (`Stacks.Cohomology.SliceDerivedSheafHom.isInvertible_of_isInvertible_r
 theorem isInvertible_derivedSheafHom_of_isDualizingComplex [IsLocallyNoetherian X]
     (K K' : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (hK' : IsDualizingComplex K') :
-    letI := RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)
-    MonoidalCategory.IsInvertible
-      (((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).obj
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)
+    CategoryTheory.MonoidalCategory.IsInvertible
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).obj
         (op K)).obj K') := by
   refine Stacks.Cohomology.SliceDerivedSheafHom.isInvertible_of_isInvertible_restriction
     (Stacks.SheafOfModules.ringedSite X.sheaf) (coversTop_affineOpens X) _ fun V => ?_
-  exact @MonoidalCategory.isInvertible_of_iso _ _
-    (RingedSite.derivedTensorMonoidal
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _
+    (AlgebraicGeometry.RingedSite.derivedTensorMonoidal
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over (V : X.Opens))) _ _
     (Stacks.Cohomology.SliceDerivedSheafHom.derivedSheafHomRestrictionTransposeIso
       (Stacks.SheafOfModules.ringedSite X.sheaf) (V : X.Opens) K K').symm
@@ -144,30 +144,30 @@ affine locally. -/
 theorem exists_isInvertible_tensor_iso_of_isDualizingComplex [IsLocallyNoetherian X]
     (K K' : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (hK' : IsDualizingComplex K') :
-    letI := Scheme.Modules.derivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
     ∃ L : DerivedCategory X.Modules,
-      MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
+      CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
   have hev := isIso_derivedSheafHomCounit_of_isDualizingComplex K K' hK hK'
   have hinv := isInvertible_derivedSheafHom_of_isDualizingComplex K K' hK hK'
-  let := Scheme.Modules.derivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
   let e := Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.sheaf
     (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct.{u, u + 1}
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct
         (Stacks.SheafOfModules.ringedSite X.sheaf)))
-  refine ⟨((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).obj
+  refine ⟨((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).obj
       (op K)).obj K', ?_, ⟨?_⟩⟩
-  · exact @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
-      (RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _ _
-      (Scheme.Modules.derivedMonoidal X) (Scheme.Modules.derivedSymmetric X).toBraidedCategory
+  · exact @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _ _
+      (AlgebraicGeometry.Scheme.Modules.derivedMonoidal X) (AlgebraicGeometry.Scheme.Modules.derivedSymmetric X).toBraidedCategory
       (𝟭 _)
       (fun A B => ((e.app A).app B).symm)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.sheaf).symm _ hinv
   · exact (((e.app K).app _) ≪≫
       @BraidedCategory.braiding _ _
-        (RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf))
-        (RingedSite.derivedTensorSymmetric
+        (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf))
+        (AlgebraicGeometry.RingedSite.derivedTensorSymmetric
           (Stacks.SheafOfModules.ringedSite X.sheaf)).toBraidedCategory K _ ≪≫
-      @asIso _ _ _ _ (RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite X.sheaf)
+      @asIso _ _ _ _ (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite X.sheaf)
         K K') hev).symm
 
 end Scheme

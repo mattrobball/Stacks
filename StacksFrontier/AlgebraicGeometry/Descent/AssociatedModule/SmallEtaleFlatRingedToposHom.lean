@@ -81,16 +81,18 @@ one assertion at another spelling of the same morphism and proves no new clause 
 * [Stacks Project, Tag 0GNA](https://stacks.math.columbia.edu/tag/0GNA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sheaves of sets valued in the universe of the sections -/
 
@@ -117,8 +119,8 @@ because the family is indexed by the points of the underlying space of `S`, henc
 public theorem isConservativeFamilyOfPoints_uliftGeometricPointSitePoint :
     ObjectProperty.IsConservativeFamilyOfPoints
       (ObjectProperty.ofObj (fun x : ↥S =>
-        (geometricPointSitePoint B S hS (.ofPoint S x)).ulift.{u + 1})) :=
-  (isConservativeFamilyOfPoints_geometricSitePoints B S hS).ofObj_ulift.{u + 1}
+        (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (geometricPointSitePoint B S hS (.ofPoint S x))))) :=
+  (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_ulift.{u + 1} (isConservativeFamilyOfPoints_geometricSitePoints B S hS))
 
 /-! ### The two models of `ε⁻¹` on sheaves of commutative rings -/
 
@@ -189,7 +191,7 @@ The structure map of that morphism of ringed topoi is `commRingStructureMap` fol
 is, by `CategoryTheory.Adjunction.homEquiv_ofNatIsoRight_symm_apply`, the same as transposing
 `commRingStructureMap` itself in the adjunction obtained by transporting along that comparison. -/
 private theorem homEquiv_symm_commRingStructureMap :
-    ((inverseImageCommRingToposAdjunction B S hS).homEquiv S.zariskiCommRingSheaf
+    ((inverseImageCommRingToposAdjunction B S hS).homEquiv (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)
         (commRingStructureSheaf B S hS)).symm (commRingStructureMap B S hS)
       = (toZariskiRingedSiteHom B S hS).toRingedToposHom.fSharpInverseImage :=
   Adjunction.homEquiv_ofNatIsoRight_symm_apply _ _ _
@@ -200,7 +202,7 @@ structure map of the morphism of ringed topoi attached to `ε` are both the tran
 `AlgebraicGeometry.SmallEtale.commRingStructureMap`, in the two adjunctions whose left adjoints
 `AlgebraicGeometry.SmallEtale.inverseImageCommRingToposIso` compares. -/
 public theorem inverseImageCommRingToposIso_hom_app_comp_inverseImageStructureMap :
-    ((inverseImageCommRingToposIso B S hS).app S.zariskiCommRingSheaf).hom ≫
+    ((inverseImageCommRingToposIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).hom ≫
         inverseImageStructureMap B S hS
       = (toZariskiRingedSiteHom B S hS).toRingedToposHom.fSharpInverseImage :=
   (leftAdjointUniq_hom_app_comp_homEquiv_symm (inverseImageCommRingToposAdjunction B S hS)
@@ -250,3 +252,4 @@ public theorem isFlatMapULift_fSharpInverseImage_toZariskiRingedSiteHom :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -70,14 +70,16 @@ evaluated at a concrete simplex.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicTopology
+open _root_.CategoryTheory Opposite _root_.AlgebraicTopology
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The `A`-algebra structure on a term of the standard resolution of a `B`-algebra over `B`,
 given by the composite `A → B → Pₙ`. This is the `local instance` of
@@ -250,3 +252,4 @@ end
 end CommAlgCat
 
 end
+end Stacks

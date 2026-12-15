@@ -97,15 +97,17 @@ anyway.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- Two short exact sequences with the same ends have the same class in `Ext¹` exactly when their
 middle terms are isomorphic compatibly with the maps. -/
@@ -160,13 +162,13 @@ theorem exists_shortExact_comparison_mapExactFunctor_extClass_eq {A B : C} {H : 
 
 /-- **A fully faithful exact functor is injective on `Ext¹`.** -/
 theorem mapExactFunctor_injective_one (A B : C) :
-    Function.Injective fun ξ : Ext.{w} B A 1 => ξ.mapExactFunctor P := by
+    Function.Injective fun ξ : Abelian.Ext.{w} B A 1 => ξ.mapExactFunctor P := by
   intro ξ ζ h
   obtain ⟨E, a, b, w₁, hE, rfl⟩ :=
     (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum C B A).1 ξ
   obtain ⟨E', a', b', w₂, hE', rfl⟩ :=
     (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum C B A).1 ζ
-  simp only [Ext.mapExactFunctor_extClass] at h
+  simp only [Abelian.Ext.mapExactFunctor_extClass] at h
   obtain ⟨φ, hφ₁, hφ₂⟩ :=
     (extClass_eq_iff_exists_iso (hE.map_of_exact P) (hE'.map_of_exact P)).1 h
   let ψ : E ≅ E' := P.preimageIso φ
@@ -180,23 +182,23 @@ omit [P.Full] [P.Faithful] in
 of a class in `Ext¹` under an exact functor is the class of an extension whose middle term is in
 the essential image of the functor. -/
 theorem exists_yonedaExtension_essImage_extClass_eq_mapExactFunctor {A B : C}
-    (ξ : Ext.{w} B A 1) :
+    (ξ : Abelian.Ext.{w} B A 1) :
     ∃ E : YonedaExtension (P.obj B) (P.obj A) 0,
       (YonedaExtension.shortExact E).extClass = ξ.mapExactFunctor P ∧ P.essImage E.Z.left := by
   obtain ⟨M, a, b, w₁, hE, rfl⟩ :=
     (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum C B A).1 ξ
   refine ⟨shortExactYonedaExtension (hE.map_of_exact P), ?_,
     Functor.obj_mem_essImage P M⟩
-  rw [extClass_shortExactYonedaExtension, Ext.mapExactFunctor_extClass]
+  rw [extClass_shortExactYonedaExtension, Abelian.Ext.mapExactFunctor_extClass]
 
 /-- **The classes with descended middle term are exactly the image of `Ext¹` of the source.**
 A class whose extension has middle term in the essential image of a fully faithful exact
 functor is the image of exactly one class. -/
 theorem existsUnique_mapExactFunctor_eq_of_essImage {A B : C}
-    (ξ' : Ext.{w} (P.obj B) (P.obj A) 1)
+    (ξ' : Abelian.Ext.{w} (P.obj B) (P.obj A) 1)
     (h : ∃ E : YonedaExtension (P.obj B) (P.obj A) 0,
       (YonedaExtension.shortExact E).extClass = ξ' ∧ P.essImage E.Z.left) :
-    ∃! ξ : Ext.{w} B A 1, ξ.mapExactFunctor P = ξ' := by
+    ∃! ξ : Abelian.Ext.{w} B A 1, ξ.mapExactFunctor P = ξ' := by
   obtain ⟨E, hEcl, hEess⟩ := h
   obtain ⟨M, f, g, w₀, h₀, c, hcl, hcr, hmap⟩ :=
     exists_shortExact_comparison_mapExactFunctor_extClass_eq P
@@ -539,7 +541,7 @@ def flatLiftSetoid (D : MorphismOfThickenings.{u})
 /-- The isomorphism classes of flat lifts of `ℱ` across the upper thickening of `D`. -/
 abbrev FlatLiftClass (D : MorphismOfThickenings.{u})
     (F : SheafOfModules.{u} (structureSheafRing D.X)) : Type _ :=
-  Quotient (flatLiftSetoid D F)
+  _root_.Quotient (flatLiftSetoid D F)
 
 /-- The canonical surjection `ℱ' ⟶ i_* ℱ` of a flat lift: the unit of `i^* ⊣ i_*` followed by
 the direct image of the chosen identification. -/
@@ -1146,3 +1148,4 @@ end Difference
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

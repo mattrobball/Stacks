@@ -86,17 +86,19 @@ heartbeat timeout.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
   (hU₀ : Space.IsFirstOrderThickening C S hS G.objects U₀.val)
@@ -117,7 +119,7 @@ theorem restrictedSharpThroughThickening_eq_infinitesimalSectionLiftData_g
     (δ : InfinitesimalSections G U₀) (θ : InfinitesimalSectionsHom G U₀)
     (ε : InfinitesimalSections G U₀)
     (hchart : ∀ (V : Space.SmallEtale C S hS G.arrows.obj)
-      [IsAffine ((BigFppfOver.toScheme C S hS).obj
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
         ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V))]
       (j : StructuredArrow (op (chartBaseChange C S hS δ.val.val V))
         (comparisonFunctor C S hS G.objects).op)
@@ -250,3 +252,4 @@ noncomputable def unitVAddEquiv :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

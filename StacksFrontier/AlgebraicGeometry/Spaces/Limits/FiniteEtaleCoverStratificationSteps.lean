@@ -51,15 +51,17 @@ its difference with the next.
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A cover of a subfunctor `Z` of `X` over a set `D` of points of `X`**: a finite morphism of
@@ -237,7 +239,7 @@ theorem IsEtaleAt.of_isPullback {P V Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   obtain ⟨p', hp'⟩ := hp
   refine ⟨U.preimage a, hU', p', hp', ?_⟩
   have hsq : IsPullback (U.fromPreimage a) ((U.preimage a).ι ≫ b) (U.ι ≫ f) g :=
-    (Subfunctor.isPullback_preimage a U).paste_vert sq
+    (CategoryTheory.Subfunctor.isPullback_preimage a U).paste_vert sq
   exact isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsq.flip hU'.1 hY hU.1 hZ he
 
 /-- **The base change of a cover to the intersection with a closed subspace.** If `f` is a cover
@@ -487,8 +489,8 @@ theorem le_sumClosedSubspaces_left (D₁ D₂ : ClosedSubspaces B S hS Xs.obj) :
   refine le_of_chartKer_le Xs _ _ (atlasHom_surjective B S hS Xs)
     (atlasHom_etale B S hS Xs) ?_
   rw [chartKer_sumClosedSubspaces]
-  exact Scheme.IdealSheafData.le_def.2 fun U => by
-    rw [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]; exact Ideal.mul_le_inf.trans inf_le_left
+  exact AlgebraicGeometry.Scheme.IdealSheafData.le_def.2 fun U => by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]; exact Ideal.mul_le_inf.trans inf_le_left
 
 /-- The second summand of a sum of closed subspaces is contained in the sum. -/
 theorem le_sumClosedSubspaces_right (D₁ D₂ : ClosedSubspaces B S hS Xs.obj) :
@@ -496,8 +498,8 @@ theorem le_sumClosedSubspaces_right (D₁ D₂ : ClosedSubspaces B S hS Xs.obj) 
   refine le_of_chartKer_le Xs _ _ (atlasHom_surjective B S hS Xs)
     (atlasHom_etale B S hS Xs) ?_
   rw [chartKer_sumClosedSubspaces]
-  exact Scheme.IdealSheafData.le_def.2 fun U => by
-    rw [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]; exact Ideal.mul_le_inf.trans inf_le_right
+  exact AlgebraicGeometry.Scheme.IdealSheafData.le_def.2 fun U => by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]; exact Ideal.mul_le_inf.trans inf_le_right
 
 /-- Adding a closed subspace without points changes nothing: its ideal is the unit ideal. -/
 theorem sumClosedSubspaces_eq_left_of_subspacePointSet_eq_empty
@@ -506,7 +508,7 @@ theorem sumClosedSubspaces_eq_left_of_subspacePointSet_eq_empty
   have h : chartKer B S hS Xs (sumClosedSubspaces B S hS Xs D E) (atlasHom B S hS Xs) =
       chartKer B S hS Xs D (atlasHom B S hS Xs) := by
     rw [chartKer_sumClosedSubspaces, chartKer_eq_top_of_subspacePointSet_eq_empty Xs E hE,
-      Scheme.IdealSheafData.mul_top]
+      AlgebraicGeometry.Scheme.IdealSheafData.mul_top]
   refine Subtype.ext (le_antisymm ?_ (le_sumClosedSubspaces_left Xs D E))
   exact le_of_chartKer_le Xs _ _ (atlasHom_surjective B S hS Xs)
     (atlasHom_etale B S hS Xs) h.ge
@@ -673,3 +675,4 @@ end Induction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

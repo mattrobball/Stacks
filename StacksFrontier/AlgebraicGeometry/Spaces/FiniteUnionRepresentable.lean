@@ -50,13 +50,15 @@ what `AlgebraicGeometry.Space.isRepresentable_sheafify_iSup` requires of its ind
 * [Stacks Project, Tag 03XW](https://stacks.math.columbia.edu/tag/03XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite index type is below the cofinality of the cutoff of a big fppf site, that
 cofinality being uncountable. -/
@@ -64,7 +66,7 @@ theorem mk_lt_cutoff_ord_cof_of_finite (B : BigFppfSite.{u}) (ι : Type u) [Fini
     Cardinal.mk ι < B.cutoff.ord.cof :=
   (Cardinal.lt_aleph0_of_finite ι).trans B.aleph0_lt_cutoff_cof
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The sheafified union of a finite nonempty family of representable open subspaces of a sheaf
@@ -135,3 +137,4 @@ theorem isOpenSubspace_sheafify_sup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

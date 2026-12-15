@@ -23,13 +23,15 @@ morphism `f : Y ⟶ X` with `Y` Noetherian is an improvement along `f⁻¹ T' �
 * [Stacks Project, Tag 0EI4](https://stacks.math.columbia.edu/tag/0EI4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EI4.** Let `X` be a Noetherian scheme which locally has a dualizing
 complex, let `T' ⊆ T ⊆ X` be stable under specialization and such that every immediate
@@ -53,18 +55,18 @@ with conditions (1), (2), (3), together with the assertion that its pullback alo
 Cohen-Macaulay morphism with Noetherian source satisfies (1), (2), (3) with respect to the \
 inverse images of T' and T; at the hypotheses of the source"]
 public theorem existsUnique_isNestedImprovement_and_pullback_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
     (T T' : Set X) (hTT' : T' ⊆ T)
     (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
-    (F : X.Modules) [F.IsCoherent] :
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsNestedImprovement T T' φ ∧
       (∀ (H : X.Modules) (ψ : F ⟶ H), IsNestedImprovement T T' ψ →
         ∃! e : G ≅ H, φ ≫ e.hom = ψ) ∧
-      ∀ (Y : Scheme.{u}) [IsNoetherian Y] (f : Y ⟶ X)
-        (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)), f.IsCohenMacaulay hfib →
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X)
+        (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)), (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib) →
         IsNestedImprovement (f.base ⁻¹' T) (f.base ⁻¹' T')
-          ((Scheme.Modules.pullback f).map φ) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) := by
   obtain ⟨G, φ, hφ, huniq⟩ :=
     existsUnique_isNestedImprovement_of_hasDualizingComplex X hdual T T' hTT' hT hT' himm F
   exact ⟨G, φ, hφ, huniq, fun Y _ f hfib hcm => isNestedImprovement_pullback φ hφ f hfib hcm⟩
@@ -72,3 +74,4 @@ public theorem existsUnique_isNestedImprovement_and_pullback_of_hasDualizingComp
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -288,10 +288,10 @@ scalars along `g⁻¹𝒪_S ⟶ 𝒪_T` of the module underlying `g⁻¹A` to th
 clause of [Stacks, Tag 01SA] needs the identification; the other input is the identification of
 the module underlying `g⁻¹A` with the inverse image of the module underlying `A`. -/
 public noncomputable def algebraPullbackComparison (A : Stacks.RelativeSpec.AlgebraSheaf S) :
-    (extendScalars (inverseImageStructureMap g)).obj
+    (extendScalars (AlgebraicGeometry.inverseImageStructureMap g)).obj
         (underlyingModule ((Under.post (TopCat.Sheaf.pullback CommRingCat g.base)).obj A)) ⟶
       underlyingModule ((algebraPullback g).obj A) :=
-  extendScalarsComparison (inverseImageStructureMap g)
+  extendScalarsComparison (AlgebraicGeometry.inverseImageStructureMap g)
     ((Under.post (TopCat.Sheaf.pullback CommRingCat g.base)).obj A)
 
 end Scheme

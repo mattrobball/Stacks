@@ -145,8 +145,8 @@ open Stacks.Algebraization Stacks.AlgebraicGeometry.AffinePushforward
 
 section RestrictBeta
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) (V : X.Opens)
-  [IsNoetherian V.toScheme] [IsNoetherian (π ⁻¹ᵁ V).toScheme] (J : X.IdealSheafData)
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) (V : X.Opens)
+  [AlgebraicGeometry.IsNoetherian V.toScheme] [AlgebraicGeometry.IsNoetherian (π ⁻¹ᵁ V).toScheme] (J : X.IdealSheafData)
   (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
@@ -419,8 +419,8 @@ end RestrictBeta
 
 section Transport
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
-  (V : X.Opens) [IsNoetherian V.toScheme] [IsNoetherian (π ⁻¹ᵁ V).toScheme]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+  (V : X.Opens) [AlgebraicGeometry.IsNoetherian V.toScheme] [AlgebraicGeometry.IsNoetherian (π ⁻¹ᵁ V).toScheme]
   (J : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -580,9 +580,9 @@ public theorem restrictedCharacterization_of_isDirectImageCharacterized
       (Scheme.Modules.restrictFunctor V.ι).map
         ((directImageComparison π J G 𝓕 β).app (op n) ≫
           eqToHom (pushforward_completion_obj π J 𝓕 n)) := by
-  have : 𝓕.obj.IsCoherent := 𝓕.property
+  have : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   have : 𝓕.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent 𝓕.obj
-  have : ((Scheme.Modules.pushforward π).obj 𝓕.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj 𝓕.obj)) :=
     (properPushforwardCoherent π 𝓕).property
   have : ((Scheme.Modules.pushforward π).obj 𝓕.obj).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent ((Scheme.Modules.pushforward π).obj 𝓕.obj)
@@ -643,7 +643,7 @@ and no quasi-compactness has to be supplied by hand.
 No `stacks` attribute is attached: this is a reduction of a hypothesis, not a statement of the
 source. -/
 public theorem hasAffineLocalDirectImageSolution_of_morphismRestrict
-    (h : ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+    (h : ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
       (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
       (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
       (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕),

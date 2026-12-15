@@ -29,9 +29,10 @@ of the injectivity over `k[ε]` of the classes of the proof of Stacks 0D1K.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u
 
@@ -60,14 +61,15 @@ theorem extensionRingIso_hom_comp_reduction (e : P ≅ Q) :
 end Deformation.AlgebraExtension
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Thickening
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
@@ -100,12 +102,12 @@ end Thickening
 
 section Iso
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-  {iΛ : Spec (.of Λ) ⟶ Spec (CommRingCat.of (ULift.{u} ℤ))}
+  {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))}
   {y₀ : CartesianProperFlatSpaces B _ hZ}
   {hy₀ : (cartesianProperFlatProjection B _ hZ ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (V : FGModuleCat.{u} k)
 
 /-- The category of extensions of `f₀⁻¹𝒪_{Spec k}`-algebras of `𝒪_{X₀}` by `𝒪_{X₀} ⊗_k V`, with its
@@ -189,3 +191,4 @@ end Iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -26,9 +26,11 @@ Stacks 09DS, see Section 08WB).
 * [Stacks Project, Tag 09DS](https://stacks.math.columbia.edu/tag/09DS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,7 +40,7 @@ standing datum `D` of Situation 08KB), separated and flat. Then `Coh_{X/B}` is a
 over `S`. As the source's footnote says, flatness is not needed, so the flatness hypothesis is
 omitted. -/
 @[stacks 08WC]
-theorem isAlgebraicStack_coherentCFG_of_isFlat.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isAlgebraicStack_coherentCFG_of_isFlat.{w} {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (D : CoherentSituation B S hS) (hsep : IsSeparated B S hS D.f.hom) :
     Stack.IsAlgebraicStack.{u, w} B S hS D.coherentCFG.val :=
   D.isAlgebraicStack_coherentCFG hsep
@@ -46,3 +48,4 @@ theorem isAlgebraicStack_coherentCFG_of_isFlat.{w} {B : BigFppfSite.{u}} {S : Sc
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

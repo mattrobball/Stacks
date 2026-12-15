@@ -68,13 +68,13 @@ scheme is quasi-compact and quasi-separated. -/
 theorem chowModificationOverAffine : ChowModificationOverAffine.{u} := fun f hY hf => by
   have := hY
   have := hf
-  exact hasChowModification_of_compactSpace_quasiSeparatedSpace f
+  exact AlgebraicGeometry.hasChowModification_of_compactSpace_quasiSeparatedSpace f
 
 /-- **[Stacks, Tag 0A4F].** To prove that cohomology commutes with base change for every proper
 morphism of schemes it suffices to prove it for the morphism `ℙ¹_S ⟶ S` for every scheme `S`. -/
 public theorem cohomologyCommutesWithBaseChange_of_isProper_of_projectiveLine
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, 0} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, 0} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsProper f) :
     CohomologyCommutesWithBaseChange.{u, 0} f :=
   cohomologyCommutesWithBaseChange_of_projectiveLine baseChangeForFinite baseChangeForComp

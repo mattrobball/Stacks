@@ -41,15 +41,17 @@ they form a weak Serre subcategory of all `𝒪`-modules.
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Kernels and cokernels -/
 
@@ -69,15 +71,15 @@ quasi-coherent. -/
 private theorem isQuasicoherentOnSite_of_iso_associatedModule
     {Z : SheafOfModules.{u} (structureSheaf B S hS)} {𝓜 : S.Modules}
     (h𝓜 : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓜)
-    (e : (associatedModule B S hS).obj 𝓜 ≅ Z) : Z.IsQuasicoherentOnSite :=
+    (e : (associatedModule B S hS).obj 𝓜 ≅ Z) : (Stacks.SheafOfModules.IsQuasicoherentOnSite Z) :=
   (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (structureSheaf B S hS)).prop_of_iso e
     (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS 𝓜 h𝓜)
 
 /-- The kernel of a morphism of quasi-coherent `𝒪`-modules on `S_étale` is quasi-coherent. -/
 public theorem isQuasicoherentOnSite_kernel
     {X Y : SheafOfModules.{u} (structureSheaf B S hS)} (f : X ⟶ Y)
-    (hX : X.IsQuasicoherentOnSite) (hY : Y.IsQuasicoherentOnSite) :
-    (kernel f).IsQuasicoherentOnSite := by
+    (hX : (Stacks.SheafOfModules.IsQuasicoherentOnSite X)) (hY : (Stacks.SheafOfModules.IsQuasicoherentOnSite Y)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel f)) := by
   have hX' := isQuasicoherent_restrictModule B S hS X hX
   have hY' := isQuasicoherent_restrictModule B S hS Y hY
   have := isIso_counit B S hS X hX hX'
@@ -94,8 +96,8 @@ public theorem isQuasicoherentOnSite_kernel
 /-- The cokernel of a morphism of quasi-coherent `𝒪`-modules on `S_étale` is quasi-coherent. -/
 public theorem isQuasicoherentOnSite_cokernel
     {X Y : SheafOfModules.{u} (structureSheaf B S hS)} (f : X ⟶ Y)
-    (hX : X.IsQuasicoherentOnSite) (hY : Y.IsQuasicoherentOnSite) :
-    (cokernel f).IsQuasicoherentOnSite := by
+    (hX : (Stacks.SheafOfModules.IsQuasicoherentOnSite X)) (hY : (Stacks.SheafOfModules.IsQuasicoherentOnSite Y)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) := by
   have hX' := isQuasicoherent_restrictModule B S hS X hX
   have hY' := isQuasicoherent_restrictModule B S hS Y hY
   have := isIso_counit B S hS X hX hX'
@@ -139,19 +141,19 @@ variable {B S hS}
 exact on the right when `H¹(U_étale, 𝓗₁)` vanishes for every affine open `U` of `S`. -/
 public theorem epi_restrictModule_map_g_of_isZero_rightDerived
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h : ∀ U : S.Opens, IsAffineOpen U →
-      IsZero (((SheafOfModules.evaluation (structureSheaf B S hS)
+    (h : ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U →
+      IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B S hS)
         (op ((opensToSmallEtale B S hS).obj U))).rightDerived 1).obj T.X₁)) :
     Epi ((restrictModule B S hS).map T.g) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheaf B S hS))
-  have hsurj : ∀ U : S.Opens, IsAffineOpen U →
+  have hsurj : ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U →
       Function.Surjective (T.g.val.app (op ((opensToSmallEtale B S hS).obj U))) := by
     intro U hU
     let := HasDerivedCategory.standard
       (ModuleCat.{u} ((structureSheaf B S hS).obj.obj (op ((opensToSmallEtale B S hS).obj U))))
     exact (ModuleCat.epi_iff_surjective _).1 <|
       Stacks.Cohomology.SectionsEpi.epi_map_g_of_isZero_rightDerived_one
-        (SheafOfModules.evaluation (structureSheaf B S hS) (op ((opensToSmallEtale B S hS).obj U)))
+        (_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op ((opensToSmallEtale B S hS).obj U)))
         hT (h U hU)
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {U} s => ?_⟩
   intro x hx
@@ -163,11 +165,11 @@ public theorem epi_restrictModule_map_g_of_isZero_rightDerived
 vanishes for every affine open `U` of `S`. -/
 public theorem isQuasicoherentOnSite_X₂_of_shortExact_of_isZero_rightDerived
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
-    (h : ∀ U : S.Opens, IsAffineOpen U →
-      IsZero (((SheafOfModules.evaluation (structureSheaf B S hS)
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
+    (h : ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U →
+      IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B S hS)
         (op ((opensToSmallEtale B S hS).obj U))).rightDerived 1).obj T.X₁)) :
-    T.X₂.IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂) := by
   have := hT.mono_f
   have : PreservesFiniteLimits (restrictModule B S hS) :=
     (associatedModuleAdjunction B S hS).rightAdjoint_preservesLimits.{0, 0}.preservesFiniteLimits
@@ -207,3 +209,4 @@ end Extensions
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

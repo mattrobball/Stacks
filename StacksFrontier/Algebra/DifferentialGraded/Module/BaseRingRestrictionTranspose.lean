@@ -29,9 +29,10 @@ homomorphism of modules.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -104,7 +105,7 @@ theorem isIso_derivedTranspose_iff_restrictBase (τ : A.Hom B)
           restrictScalars (τ.restrictBase S) (restrictBaseObj S N₀) from
             restrictBaseHom S g))) := by
   rw [isIso_homEquiv_symm_iff_restrictBase S τ (derivedTrans τ g)]
-  refine Adjunction.isIso_homEquiv_symm_iff_of_fullyFaithful _ _ (𝟭 _) (𝟭 _)
+  refine CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_fullyFaithful _ _ (𝟭 _) (𝟭 _)
     (Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm) _ _
     ((derivedRestrictBaseFactorization S A).app ((toHomotopyCategory A).obj N₁))
     ((derivedRestrictBaseFactorization S B).app ((toHomotopyCategory B).obj N₀)) ?_
@@ -168,3 +169,4 @@ end Square
 end DifferentialGradedModule
 
 end
+end Stacks

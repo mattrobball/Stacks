@@ -30,11 +30,13 @@ This is the affine case of **Stacks 0AR2**: "By Lemma 0ALQ we see that `(A')^∧
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] adicCompletionModuleTopology
   isTopologicalRing_adicCompletionModuleTopology isLinearTopology_adicCompletionModuleTopology
@@ -118,3 +120,4 @@ theorem isRigEtaleHom_adicCompletionMap_of_isEtaleOutside (φ : A →+* A') (I :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

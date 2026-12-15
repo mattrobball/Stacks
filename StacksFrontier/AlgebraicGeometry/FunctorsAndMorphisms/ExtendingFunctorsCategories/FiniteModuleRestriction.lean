@@ -36,11 +36,13 @@ of finite submodules, `Module.fgSystem`, whose colimit is the whole module.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x z
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The forward direction of the comparison isomorphism for a preserved coproduct, read off on
 the summand inclusions: the image of `Sigma.ι f j` followed by `PreservesCoproduct.iso G f`
@@ -185,15 +187,15 @@ theorem preservesCoproducts_of_finiteModuleRestriction
     let cD : Cocone D' := (Cocone.precompose α.inv).obj cE
     have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cE).invFun hcE
     have : HasColimit D' := ⟨⟨cD, hcD⟩⟩
-    let ctgt := Limits.finiteSubsetCoproductCocone K'
+    let ctgt := CategoryTheory.Limits.finiteSubsetCoproductCocone K'
     have hctgt : IsColimit ctgt.cocone := ctgt.isColimit
     let cCoprod : Cocone K := Cofan.mk (∐ f) (Sigma.ι f)
     have hmap : IsColimit (E.mapCocone cCoprod) := by
       let e := hcD.coconePointUniqueUpToIso (colimit.isColimit D')
       apply IsColimit.ofIsoColimit hctgt
       refine Cocone.ext (show ctgt.cocone.pt ≅ (E.mapCocone cCoprod).pt from ?_) ?_
-      · simpa [ctgt, Limits.finiteSubsetCoproductCocone,
-          Limits.finiteSubsetCoconeOfColimit, D', cCoprod, cD, cE, csrc,
+      · simpa [ctgt, CategoryTheory.Limits.finiteSubsetCoproductCocone,
+          CategoryTheory.Limits.finiteSubsetCoconeOfColimit, D', cCoprod, cD, cE, csrc,
           CoproductsFromFiniteFiltered.finiteSubcoproductsCocone] using e.symm
       intro j
       have hleg : colimit.ι D' {j} ≫ e.inv = cD.ι.app {j} := by
@@ -222,3 +224,4 @@ theorem preservesCoproducts_of_finiteModuleRestriction
   exact Limits.preservesColimitsOfShape_of_discrete E
 
 end ModuleCat
+end Stacks

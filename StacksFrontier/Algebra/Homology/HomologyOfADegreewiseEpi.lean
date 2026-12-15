@@ -26,11 +26,13 @@ The hypotheses are explicit arguments rather than instances: they are indexed by
 `c.next i`, which no instance for a morphism indexed by `i - 1` or `i + 1` will match.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -42,7 +44,7 @@ epimorphism in degree `i` and a monomorphism in degree `c.next i`, then the indu
 `K.cycles i ⟶ L.cycles i` is an epimorphism. -/
 theorem epi_cyclesMap_of_epi_f (φ : K ⟶ L) (i : ι)
     (h₂ : Epi (φ.f i)) (h₃ : Mono (φ.f (c.next i))) :
-    Epi (cyclesMap φ i) := by
+    Epi (HomologicalComplex.cyclesMap φ i) := by
   have := h₂
   have := h₃
   have hfst : pullback.fst (φ.f i) (L.iCycles i) ≫ K.d i (c.next i) = 0 := by
@@ -50,13 +52,13 @@ theorem epi_cyclesMap_of_epi_f (φ : K ⟶ L) (i : ι)
       ← Category.assoc, pullback.condition, Category.assoc, L.iCycles_d, comp_zero]
   set h : pullback (φ.f i) (L.iCycles i) ⟶ K.cycles i :=
     K.liftCycles (pullback.fst (φ.f i) (L.iCycles i)) (c.next i) rfl hfst with hh
-  have key : h ≫ cyclesMap φ i = pullback.snd (φ.f i) (L.iCycles i) := by
-    rw [← cancel_mono (L.iCycles i), Category.assoc, cyclesMap_i, hh, ← Category.assoc,
-      liftCycles_i, pullback.condition]
-  have : Epi (h ≫ cyclesMap φ i) := by
+  have key : h ≫ HomologicalComplex.cyclesMap φ i = pullback.snd (φ.f i) (L.iCycles i) := by
+    rw [← cancel_mono (L.iCycles i), Category.assoc, HomologicalComplex.cyclesMap_i, hh, ← Category.assoc,
+      HomologicalComplex.liftCycles_i, pullback.condition]
+  have : Epi (h ≫ HomologicalComplex.cyclesMap φ i) := by
     rw [key]
     exact Abelian.epi_pullback_of_epi_f _ _
-  exact epi_of_epi h (cyclesMap φ i)
+  exact epi_of_epi h (HomologicalComplex.cyclesMap φ i)
 
 /-- **The cohomology of a morphism which is surjective in one degree is surjective there.** The
 degree-`i` cohomology of a morphism of homological complexes is an epimorphism as soon as the
@@ -64,8 +66,8 @@ morphism is an epimorphism in degree `i` and a monomorphism in degree `c.next i`
 `c.prev i` plays no part. -/
 theorem epi_homologyMap_of_epi_f (φ : K ⟶ L) (i : ι)
     (h₂ : Epi (φ.f i)) (h₃ : Mono (φ.f (c.next i))) :
-    Epi (homologyMap φ i) :=
-  ShortComplex.epi_homologyMap_of_epi_cyclesMap' ((shortComplexFunctor C c i).map φ)
+    Epi (HomologicalComplex.homologyMap φ i) :=
+  ShortComplex.epi_homologyMap_of_epi_cyclesMap' ((HomologicalComplex.shortComplexFunctor C c i).map φ)
     (epi_cyclesMap_of_epi_f φ i h₂ h₃)
 
 /-- **Cohomology of a morphism which is invertible in one degree and only surjective in the
@@ -74,13 +76,14 @@ isomorphism as soon as the morphism is an epimorphism in degree `c.prev i`, an i
 degree `i` and a monomorphism in degree `c.next i`. -/
 theorem isIso_homologyMap_of_epi_f (φ : K ⟶ L) (i : ι)
     (h₁ : Epi (φ.f (c.prev i))) (h₂ : IsIso (φ.f i)) (h₃ : Mono (φ.f (c.next i))) :
-    IsIso (homologyMap φ i) := by
-  have : IsIso ((shortComplexFunctor C c i).map φ).τ₂ := h₂
-  have : Mono ((shortComplexFunctor C c i).map φ).τ₃ := h₃
+    IsIso (HomologicalComplex.homologyMap φ i) := by
+  have : IsIso ((HomologicalComplex.shortComplexFunctor C c i).map φ).τ₂ := h₂
+  have : Mono ((HomologicalComplex.shortComplexFunctor C c i).map φ).τ₃ := h₃
   exact ShortComplex.isIso_homologyMap_of_isIso_cyclesMap_of_epi
-    (φ := (shortComplexFunctor C c i).map φ)
+    (φ := (HomologicalComplex.shortComplexFunctor C c i).map φ)
     (ShortComplex.isIso_cyclesMap_of_isIso_of_mono _) h₁
 
 end HomologicalComplex
 
 end
+end Stacks

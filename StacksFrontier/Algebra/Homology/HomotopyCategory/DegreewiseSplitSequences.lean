@@ -51,11 +51,13 @@ is compatible with the splittings.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
 
 /-! ### Compatibility of a morphism with splittings -/
 
 namespace CategoryTheory.ShortComplex.Splitting
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.Splitting
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   (F : C ⥤ D) [F.Additive] {S : ShortComplex C} {S' : ShortComplex D} (σ : S.Splitting)
@@ -92,6 +94,7 @@ theorem map_r_comp_of_isZero (h₁₂ : F.map S.f ≫ τ₂ = τ₁ ≫ S'.f)
 end CategoryTheory.ShortComplex.Splitting
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D] (F : C ⥤ D)
   [F.Additive] {S : ShortComplex (CochainComplex C ℤ)} {S' : ShortComplex (CochainComplex D ℤ)}
@@ -104,7 +107,7 @@ include σ σ' in
 degree in which the last term of the source or the first term of the target vanishes. -/
 theorem splitting_map_s_comp_of_isZero (n : ℤ) (h : IsZero (S.X₃.X n) ∨ IsZero (S'.X₁.X n)) :
     F.map (σ n).s ≫ ψ.τ₂.f n = ψ.τ₃.f n ≫ (σ' n).s :=
-  ShortComplex.Splitting.map_s_comp_of_isZero F (σ n) (σ' n)
+  CategoryTheory.ShortComplex.Splitting.map_s_comp_of_isZero F (σ n) (σ' n)
     ((congrArg (fun φ => φ.f n) ψ.comm₂₃).symm) h
 
 include σ σ' in
@@ -112,7 +115,7 @@ include σ σ' in
 every degree in which the last term of the source or the first term of the target vanishes. -/
 theorem splitting_map_r_comp_of_isZero (n : ℤ) (h : IsZero (S.X₃.X n) ∨ IsZero (S'.X₁.X n)) :
     F.map (σ n).r ≫ ψ.τ₁.f n = ψ.τ₂.f n ≫ (σ' n).r :=
-  ShortComplex.Splitting.map_r_comp_of_isZero F (σ n) (σ' n)
+  CategoryTheory.ShortComplex.Splitting.map_r_comp_of_isZero F (σ n) (σ' n)
     ((congrArg (fun φ => φ.f n) ψ.comm₁₂).symm) h
 
 end CochainComplex
@@ -122,7 +125,7 @@ end CochainComplex
 
 namespace StacksDraft.StupidTruncation
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 section StupidTrunc
 
@@ -176,8 +179,9 @@ end StupidTrunc
 end StacksDraft.StupidTruncation
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-! ### The sequence `single i₁ ⟶ double 𝟙 ⟶ single i₀` -/
 
@@ -274,9 +278,9 @@ category. -/
 lemma isZero_quotient_obj_double_id :
     IsZero ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (double (𝟙 X) hi)) := by
   have h : IsZero ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
-      (mappingCone ((single C (ComplexShape.up ℤ) i₁).map (𝟙 X)))) := by
+      (_root_.CochainComplex.mappingCone ((single C (ComplexShape.up ℤ) i₁).map (𝟙 X)))) := by
     rw [CategoryTheory.Functor.map_id]
-    exact (HomotopyCategory.isZero_quotient_obj_iff _).2 ⟨mappingCone.homotopyToZeroOfId _⟩
+    exact (HomotopyCategory.isZero_quotient_obj_iff _).2 ⟨_root_.CochainComplex.mappingCone.homotopyToZeroOfId _⟩
   exact h.of_iso ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso
     (doubleIsoMappingCone (𝟙 X) hi))
 
@@ -297,7 +301,7 @@ identification `HomologicalComplex.doubleMapFunctorIso` of `F(double (𝟙 X))` 
 `double (F.map (𝟙 X))`, it is `φ` in both degrees. -/
 def doubleIdMap :
     (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj (double (𝟙 X) hi) ⟶ double (𝟙 Y) hi :=
-  (doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv ≫
+  (HomologicalComplex.doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv ≫
     mkHomFromDouble hi (ne_of_rel_up hi) (φ ≫ (doubleXIso₀ (𝟙 Y) hi).inv)
       (φ ≫ (doubleXIso₁ (𝟙 Y) hi (ne_of_rel_up hi)).inv)
       (by simp [double_d _ hi (ne_of_rel_up hi)])
@@ -307,22 +311,22 @@ def doubleIdMap :
 identification of `(double (𝟙 X)).X i₀` with `X`, followed by the identification of `F X` with
 `(double (F.map (𝟙 X))).X i₀`. -/
 lemma doubleMapFunctorIso_inv_f₀ :
-    (doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv.f i₀ =
+    (HomologicalComplex.doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv.f i₀ =
       F.map (doubleXIso₀ (𝟙 X) hi).hom ≫ (doubleXIso₀ (F.map (𝟙 X)) hi).inv := by
-  rw [← cancel_epi ((doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).hom.f i₀),
+  rw [← cancel_epi ((HomologicalComplex.doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).hom.f i₀),
     ← HomologicalComplex.comp_f, Iso.hom_inv_id, HomologicalComplex.id_f]
-  simp [doubleMapFunctorIso, doubleMapFunctorHom]
+  simp [HomologicalComplex.doubleMapFunctorIso, HomologicalComplex.doubleMapFunctorHom]
 
 /-- In degree `i₁`, the inverse of `doubleMapFunctorIso F (𝟙 X)` is `F` applied to the
 identification of `(double (𝟙 X)).X i₁` with `X`, followed by the identification of `F X` with
 `(double (F.map (𝟙 X))).X i₁`. -/
 lemma doubleMapFunctorIso_inv_f₁ :
-    (doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv.f i₁ =
+    (HomologicalComplex.doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).inv.f i₁ =
       F.map (doubleXIso₁ (𝟙 X) hi (ne_of_rel_up hi)).hom ≫
         (doubleXIso₁ (F.map (𝟙 X)) hi (ne_of_rel_up hi)).inv := by
-  rw [← cancel_epi ((doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).hom.f i₁),
+  rw [← cancel_epi ((HomologicalComplex.doubleMapFunctorIso F (𝟙 X) hi (ne_of_rel_up hi)).hom.f i₁),
     ← HomologicalComplex.comp_f, Iso.hom_inv_id, HomologicalComplex.id_f]
-  simp [doubleMapFunctorIso, doubleMapFunctorHom]
+  simp [HomologicalComplex.doubleMapFunctorIso, HomologicalComplex.doubleMapFunctorHom]
 
 /-- In degree `i₀`, `doubleIdMap hi F φ` is `φ` up to the identifications of both terms with
 `F X` and `Y`. -/
@@ -375,3 +379,4 @@ lemma doubleShortComplexMap_τ₂ : (doubleShortComplexMap hi F φ).τ₂ = doub
 end Double
 
 end CochainComplex
+end Stacks

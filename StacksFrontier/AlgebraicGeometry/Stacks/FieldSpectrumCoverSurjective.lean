@@ -47,15 +47,17 @@ objects of the site over `U`, so the identity of `U` is such an object, lying ov
 * [Stacks Project, Tag 06MM](https://stacks.math.columbia.edu/tag/06MM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The tautological field-valued point of the spectrum of a field.** The objects of the
 algebraic stack represented by an object `U` of the big fppf site of `S` are the objects of the
@@ -102,3 +104,4 @@ theorem isSurjective_of_fieldSpectrum_cover (𝒵 : AlgebraicStacks.{u, w} B S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

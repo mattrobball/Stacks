@@ -123,7 +123,7 @@ the support of `β`, integral closed subschemes with generic point `i`, and `γ`
 the only nonzero ones, and the pushforward weights are one. -/
 private theorem properChowPushforward_mk_sigma_fundamentalCycle {X : Scheme.{u}} (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (k : ℤ) (β : CycleGroup C sX k)
-    (Z : ↥(Function.support (β.val : X → ℤ)) → Scheme.{u}) [∀ i, IsIntegral (Z i)]
+    (Z : ↥(Function.support (β.val : X → ℤ)) → Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (Z i)]
     (v : ∀ i, Z i ⟶ X) [∀ i, IsClosedImmersion (v i)]
     (hv : ∀ i, (v i).base (genericPoint (Z i)) = (i : X))
     (P : (∐ Z : Scheme.{u}) ⟶ X) [IsProper P]
@@ -218,10 +218,10 @@ private theorem exists_proper_sigmaDesc_of_locallyFinite {X : Scheme.{u}} {I : T
     [∀ i, SurjectiveOnStalks (v i)] (hlf : LocallyFinite fun i ↦ Set.range (v i)) :
     ∃ P : (∐ Z : Scheme.{u}) ⟶ X, IsProper P ∧ (∀ i, Sigma.ι Z i ≫ P = v i) ∧
       ∀ x : (∐ Z : Scheme.{u}), Function.Bijective ((P.residueFieldMap x).hom) := by
-  have hsurj : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
-  exact ⟨Sigma.desc v, isProper_sigmaDesc_of_locallyFinite Z v hlf, fun i ↦ Sigma.ι_comp_desc v i,
-    fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap (Sigma.desc v) x
-      ((Sigma.desc v).stalkMap_surjective x)⟩
+  have hsurj : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
+  exact ⟨Limits.Sigma.desc v, isProper_sigmaDesc_of_locallyFinite Z v hlf, fun i ↦ Sigma.ι_comp_desc v i,
+    fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap (Limits.Sigma.desc v) x
+      ((Limits.Sigma.desc v).stalkMap_surjective x)⟩
 
 /-- **The fibre of `P` over a point of `X`, reindexed by the sigma type.** For `δ` restricting to
 `n_i (rep i)` on the `i`-th piece, the indicator of the fibre `P⁻¹(y)` at the point labelled
@@ -332,7 +332,7 @@ theorem chernCap_mk_eq_chernCapOnCycles (k : ℤ) (j : Fin (r + 1)) (β : CycleG
   let I : Type u := ↥(Function.support (β.val : X → ℤ))
   let Z : I → Scheme.{u} := fun i ↦ (integralComponentAt (i : X)).subscheme
   let v : ∀ i, Z i ⟶ X := fun i ↦ (integralComponentAt (i : X)).subschemeι
-  have : ∀ i, IsIntegral (Z i) := fun i ↦ isIntegral_integralComponentAt (i : X)
+  have : ∀ i, AlgebraicGeometry.IsIntegral (Z i) := fun i ↦ isIntegral_integralComponentAt (i : X)
   have hv : ∀ i, (v i).base (genericPoint (Z i)) = (i : X) := fun i ↦
     genericPointOf_integralComponentAt (i : X)
   have hlf : LocallyFinite fun i ↦ Set.range (v i) :=

@@ -30,7 +30,7 @@ open CategoryTheory CategoryTheory.Limits Category
 
 namespace Stacks.TruncGESingleHomology
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -45,17 +45,17 @@ private theorem map_single_map_comp_iso (q : ℤ) {Y₁ Y₂ : C} (g : Y₁ ⟶ 
 `H^q`.** -/
 theorem homologyMap_truncGELTIso_hom_app (q : ℤ) (X : DerivedCategory C) :
     (homologyFunctor C q).map
-          ((truncGELTIsoHomologyFunctorCompSingleFunctor q).hom.app X) ≫
+          ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor q).hom.app X) ≫
         (singleFunctorCompHomologyFunctorIso C q).hom.app
           ((homologyFunctor C q).obj X) =
-      (truncGELTCompHomologyFunctorIso q).hom.app X := by
+      (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso q).hom.app X := by
   have keya : ∀ {Y₁ Y₂ Z : C} (g : Y₁ ⟶ Y₂) (h : Y₂ ⟶ Z),
       (homologyFunctor C q).map ((singleFunctor C q).map g) ≫
           (singleFunctorCompHomologyFunctorIso C q).hom.app Y₂ ≫ h =
         (singleFunctorCompHomologyFunctorIso C q).hom.app Y₁ ≫ g ≫ h := by
     intro Y₁ Y₂ Z g h
     rw [← assoc, map_single_map_comp_iso, assoc]
-  simp only [truncGELTIsoHomologyFunctorCompSingleFunctor, Iso.trans_hom, Iso.symm_hom,
+  simp only [Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.associator_inv_app,
     Functor.rightUnitor_inv_app, Functor.map_comp, assoc, id_comp]
@@ -65,24 +65,24 @@ theorem homologyMap_truncGELTIso_hom_app (q : ℤ) (X : DerivedCategory C) :
 
 /-- `truncLTCompHomologyFunctorIso` is the map induced by the truncation inclusion. -/
 theorem truncLTCompHomologyFunctorIso_hom_app (c i : ℤ) (hi : i < c) (X : DerivedCategory C) :
-    (truncLTCompHomologyFunctorIso c i hi).hom.app X =
+    (Stacks.DerivedCategory.truncLTCompHomologyFunctorIso c i hi).hom.app X =
       (homologyFunctor C i).map ((TStructure.t.truncLTι c).app X) := by
-  simp [truncLTCompHomologyFunctorIso]
+  simp [Stacks.DerivedCategory.truncLTCompHomologyFunctorIso]
 
 /-- `truncGECompHomologyFunctorIso` is the map induced by the truncation projection. -/
 theorem truncGECompHomologyFunctorIso_hom_app (c i : ℤ) (hi : c ≤ i) (X : DerivedCategory C) :
-    (truncGECompHomologyFunctorIso c i hi).hom.app X =
+    (Stacks.DerivedCategory.truncGECompHomologyFunctorIso c i hi).hom.app X =
       (homologyFunctor C i).map ((TStructure.t.truncGEπ c).app X) := by
-  simp [truncGECompHomologyFunctorIso]
+  simp [Stacks.DerivedCategory.truncGECompHomologyFunctorIso]
 
 /-- **`truncGELTCompHomologyFunctorIso` is the truncation projection inverted and then the
 truncation inclusion.** -/
 theorem truncGELTCompHomologyFunctorIso_hom_app (q : ℤ) (X : DerivedCategory C) :
-    (truncGELTCompHomologyFunctorIso q).hom.app X =
-      (truncGECompHomologyFunctorIso q q le_rfl).inv.app
+    (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso q).hom.app X =
+      (Stacks.DerivedCategory.truncGECompHomologyFunctorIso q q le_rfl).inv.app
           ((TStructure.t.truncLT (q + 1)).obj X) ≫
         (homologyFunctor C q).map ((TStructure.t.truncLTι (q + 1)).app X) := by
-  simp [truncGELTCompHomologyFunctorIso, truncLTCompHomologyFunctorIso_hom_app]
+  simp [Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso, truncLTCompHomologyFunctorIso_hom_app]
 
 /-- **The canonical map `κ : K ⟶ H^d(K)[-d]` induces the identity on `H^d`.**
 
@@ -97,7 +97,7 @@ theorem homologyMap_truncGEπ_truncGELTIso (K : DerivedCategory C) (d : ℤ)
           ((TStructure.t.truncGEπ d).app K ≫
             (TStructure.t.truncGE d).map
                 (asIso ((TStructure.t.truncLTι (d + 1)).app K)).inv ≫
-              (truncGELTIsoHomologyFunctorCompSingleFunctor d).hom.app K) ≫
+              (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor d).hom.app K) ≫
         (singleFunctorCompHomologyFunctorIso C d).hom.app
           ((homologyFunctor C d).obj K) =
       𝟙 ((homologyFunctor C d).obj K) := by

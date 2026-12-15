@@ -105,6 +105,7 @@ isomorphism appears anywhere in the proof.
 * [Stacks Project, Tag 0ALM](https://stacks.math.columbia.edu/tag/0ALM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TopologicalRing Rig.CompletedPolynomialPresentation
@@ -894,3 +895,4 @@ public theorem rigSmooth_isStableUnderCompositionNoetherian
 end Rig
 
 end
+end Stacks

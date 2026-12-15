@@ -93,7 +93,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeo
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.Cohomology.LerayLowDegree (abelianPushforward abelianEdgeMap abelianCohomology)
 open Stacks.DeRhamBaseChange Stacks.DeRhamDirectImage
-open AlgebraicGeometry.SheafOfModules (moduleComplexPlus)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleComplexPlus)
 
 universe u
 
@@ -112,7 +112,7 @@ private theorem map_map_map_comp {C D E F : Type*} [Category* C] [Category* D] [
 
 section Realization
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
@@ -122,19 +122,19 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
 
 variable {Y : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} Y.carrier}
   {φ : A ⟶ Y.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology Y.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology Y.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **`Ω^p` placed in degree `0` in abelian sheaves is the underlying complex of abelian sheaves
 of `Ω^p[0]`**, the `ℕ`-indexed complex of `A`-modules extended to `ℤ`. -/
 abbrev hodgeSingleUnderlyingIso (p : ℕ) :
     (Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf Y.carrier) 0).obj
-        ((deRhamAbelianComplex B D).X p) ≅
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X p) ≅
       (_root_.SheafOfModules.toSheaf
-        (structureSheafRing (baseRingedSpace A))).mapCochainComplexPlus.obj
-          (moduleComplexPlus (X := Y) (A := A) (hodgeSingle B D p)) :=
-  hodgeSinglePlusIso B D p ≪≫ modulePlusIso (X := Y) (A := A) (hodgeSingle B D p)
+        (structureSheafRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).mapCochainComplexPlus.obj
+          (moduleComplexPlus (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)) :=
+  AlgebraicGeometry.SheafOfModules.hodgeSinglePlusIso B D p ≪≫ AlgebraicGeometry.SheafOfModules.modulePlusIso (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)
 
 /-- **The comparison `R^iΓ(X, Ω^p) ≅ H^i(X, Ω^p)` of the two realizations, written out**: the
 comparison of the two indexings of right derived functors, the identification
@@ -142,20 +142,20 @@ comparison of the two indexings of right derived functors, the identification
 `Stacks.Cech.Hypercohomology.realizationUnbounded` of Tag 01F1 and the identification of the
 extended complex with `Ω^p` placed in degree `0`. -/
 theorem hodgeComponentAbelianIso_hom_apply (p i : ℕ)
-    (y : ((sectionsFunctor Y.carrier ⊤).rightDerived i).obj ((deRhamAbelianComplex B D).X p)) :
-    (hodgeComponentAbelianIso B D p i i rfl).hom.hom y =
-      (hodgeComponentIso B p i).hom.hom
-        ((Stacks.Cech.Hypercohomology.realizationUnbounded (baseRingedSpace A)
-          (moduleComplexPlus (X := Y) (A := A) (hodgeSingle B D p)) i).hom.hom
+    (y : ((sectionsFunctor Y.carrier ⊤).rightDerived i).obj ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X p)) :
+    (AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso B D p i i rfl).hom.hom y =
+      (AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p i).hom.hom
+        ((Stacks.Cech.Hypercohomology.realizationUnbounded (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+          (moduleComplexPlus (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)) i).hom.hom
           (((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
             ((sectionsFunctor Y.carrier ⊤).rightDerivedFunctorPlus.map
               (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso B D p).hom))).hom
             ((Stacks.DerivedIndexing.rightDerivedIso (sectionsFunctor Y.carrier ⊤) i).hom.app _
               y))) := by
-  have hρ : (Stacks.Cech.Hypercohomology.realizationUnbounded (baseRingedSpace A)
-      (moduleComplexPlus (X := Y) (A := A) (hodgeSingle B D p)) i).hom =
-      (Stacks.Cohomology.RealizationShift.realizationIsoAt (baseRingedSpace A)
-        (moduleComplexPlus (X := Y) (A := A) (hodgeSingle B D p)) i).hom :=
+  have hρ : (Stacks.Cech.Hypercohomology.realizationUnbounded (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+      (moduleComplexPlus (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)) i).hom =
+      (Stacks.Cohomology.RealizationShift.realizationIsoAt (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+        (moduleComplexPlus (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)) i).hom :=
     Stacks.Cohomology.RealizationAgreement.realizationIso_hom_comp_derivedSectionsFunctorIso
       _ _ _
   have hE : (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
@@ -163,13 +163,13 @@ theorem hodgeComponentAbelianIso_hom_apply (p i : ℕ)
         (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso B D p).hom)) =
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
         ((sectionsFunctor Y.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (hodgeSinglePlusIso B D p).hom)) ≫
+          (DerivedCategory.Plus.Q.map (AlgebraicGeometry.SheafOfModules.hodgeSinglePlusIso B D p).hom)) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
         ((sectionsFunctor Y.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
-            (modulePlusIso (X := Y) (A := A) (hodgeSingle B D p)).hom)) :=
+            (AlgebraicGeometry.SheafOfModules.modulePlusIso (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)).hom)) :=
     map_map_map_comp _ _
-  exact (congrArg₂ (fun a b => (hodgeComponentIso B p i).hom.hom (AddCommGrpCat.Hom.hom b
+  exact (congrArg₂ (fun a b => (AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p i).hom.hom (AddCommGrpCat.Hom.hom b
     (AddCommGrpCat.Hom.hom a ((Stacks.DerivedIndexing.rightDerivedIso
       (sectionsFunctor Y.carrier ⊤) i).hom.app _ y)))) hE hρ).symm
 
@@ -178,21 +178,21 @@ identifications of the terms of the complexes concentrated in degree `0`. -/
 theorem hodgeSingleUnderlyingIso_hom_f_zero (p : ℕ) :
     (hodgeSingleUnderlyingIso B D p).hom.hom.f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((deRhamAbelianComplex B D).X p)).hom ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X p)).hom ≫
         (_root_.SheafOfModules.toSheaf.{u, u, u, u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).map
           ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-              ((deRhamComplex B D).X p)).inv ≫
-            ((hodgeSingle B D p).extendXIso ComplexShape.embeddingUpNat
+              ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p)).inv ≫
+            ((AlgebraicGeometry.SheafOfModules.hodgeSingle B D p).extendXIso ComplexShape.embeddingUpNat
               (i := 0) (i' := 0) rfl).inv) := by
   change (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat _ 0 0 rfl).inv.f 0 ≫
     (HomologicalComplex.extendMap ((HomologicalComplex.singleMapHomologicalComplex
         (_root_.SheafOfModules.toSheaf.{u, u, u, u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) (ComplexShape.up ℕ) 0).inv.app
-          ((deRhamComplex B D).X p)) ComplexShape.embeddingUpNat ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p)) ComplexShape.embeddingUpNat ≫
       (HomologicalComplex.mapHomologicalComplexExtendIso
         (_root_.SheafOfModules.toSheaf.{u, u, u, u}
-          (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) (hodgeSingle B D p)
+          (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p)
         ComplexShape.embeddingUpNat).hom).f 0 = _
   refine (congrArg₂ (· ≫ ·) (HomologicalComplex.extendSingleIso_inv_f ..)
     (HomologicalComplex.extendMap_mapHomologicalComplexExtendIso_f _ _ _ _ rfl)).trans ?_
@@ -220,23 +220,23 @@ map `Ω_{X/S} ⟶ g_*Ω_{X'/S'}` followed by the generator `Ω_{X'/S'} ⟶ ⋀¹
 generator `Ω_{X/S} ⟶ ⋀¹Ω_{X/S}` followed by the canonical map of forms of degree one. Both are
 `𝒪_X`-linear and agree on the universal differentials `d t`. -/
 theorem relativeDifferentialsPushforwardMap_exteriorGenerator :
-    Scheme.Hom.relativeDifferentialsPushforwardMap g f f' h w ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap g f f' h w ≫
         (Scheme.Modules.pushforward g).map
-          (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f')) =
-      Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f) ≫
+          (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) =
+      AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≫
         formsAdjoint g f' f h w 1 := by
   refine Stacks.ConormalSequenceRight.relativeDifferentials_hom_ext f _ _ fun V t => ?_
-  exact (congrArg _ (Scheme.Hom.relativeDifferentialsPushforwardMap_d g f f' h w V t)).trans
-    (Scheme.Hom.relativeDifferentialFormsPullback_exteriorGenerator_d g f f' h w V t).symm
+  exact (congrArg _ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap_d g f f' h w V t)).trans
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_exteriorGenerator_d g f f' h w V t).symm
 
 /-- **The canonical map `Ω^p_{X/S} ⟶ g_*Ω^p_{X'/S'}` of underlying sheaves of abelian groups**
 of a commutative square, the canonical map of forms of Tag 07HX. -/
 abbrev formsAbelianPushforward (p : ℕ) :
-    (SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))).X p ⟶
+    (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).X p ⟶
       (abelianPushforward.{u, u} g.base).obj
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p) :=
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p) :=
   (_root_.SheafOfModules.toSheaf X.ringCatSheaf).map (formsAdjoint g f' f h w p)
 
 /-- The identification of `Ω^p_{X/S}[0]`, extended from `ℕ` to `ℤ`, with `Ω^p_{X/S}` placed in
@@ -244,32 +244,32 @@ degree `0` as a complex indexed by `ℤ`. -/
 abbrev formsSingleExtendIso (p : ℕ) :
     (moduleComplexPlus (X := X.toRingedSpace)
       (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-      (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p)).obj ≅
+      (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p)).obj ≅
       formsSingle f p :=
   HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat _ 0 0 rfl
 
 /-- `formsSingleExtendIso` in degree `0`. -/
 theorem formsSingleExtendIso_hom_f_zero (p : ℕ) :
     (formsSingleExtendIso f p).hom.f 0 =
-      ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).extendXIso
+      ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).extendXIso
           ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-          ((Scheme.Hom.deRhamComplex f).X p)).hom ≫
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f).X p)).inv :=
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).inv :=
   HomologicalComplex.extendSingleIso_hom_f _ _ _ _ rfl
 
 /-- The inverse of `formsSingleExtendIso` in degree `0`. -/
 theorem formsSingleExtendIso_inv_f_zero (p : ℕ) :
     (formsSingleExtendIso f p).inv.f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f).X p)).hom ≫
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-          ((Scheme.Hom.deRhamComplex f).X p)).inv ≫
-        ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).extendXIso
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).inv ≫
+        ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).extendXIso
           ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).inv :=
   HomologicalComplex.extendSingleIso_inv_f _ _ _ _ rfl
 
@@ -279,14 +279,14 @@ commutative square: `Stacks.HodgeWeil.formsSinglePushforward` read through the i
 def formsExtendPushforward (p : ℕ) :
     moduleComplexPlus (X := X.toRingedSpace)
         (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-        (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p) ⟶
+        (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p) ⟶
       (StacksDraft.KFlat.modulePushforward
           (inverseImageBaseMap g f' f h w)).mapCochainComplexPlus.obj
         (moduleComplexPlus (X := X'.toRingedSpace)
           (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-          (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p)) :=
+          (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p)) :=
   ObjectProperty.homMk ((formsSingleExtendIso f p).hom ≫ formsSinglePushforward g f' f h w p ≫
     (Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
       (inverseImageBaseMap g f' f h w)).map (formsSingleExtendIso f' p).inv)
@@ -298,15 +298,15 @@ def formsExtendPushforwardUnderlying (p : ℕ) :
         (structureSheafRing (inverseImageBase f))).mapCochainComplexPlus.obj
         (moduleComplexPlus (X := X.toRingedSpace)
           (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-          (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p)) ⟶
+          (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p)) ⟶
       (abelianPushforward.{u, u} g.base).mapCochainComplexPlus.obj
         ((_root_.SheafOfModules.toSheaf
           (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
           (moduleComplexPlus (X := X'.toRingedSpace)
             (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-            (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-              (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p))) :=
+            (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p))) :=
   (_root_.SheafOfModules.toSheaf
     (structureSheafRing (inverseImageBase f))).mapCochainComplexPlus.map
     (formsExtendPushforward g f' f h w p)
@@ -320,64 +320,64 @@ theorem formsExtendPushforward_square (p : ℕ) :
         (formsAbelianPushforward g f' f h w p) ≫
       (Stacks.DerivedIndexing.mapSinglePlus (abelianPushforward.{u, u} g.base) 0).app _) ≫
       (abelianPushforward.{u, u} g.base).mapCochainComplexPlus.map
-        (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom =
-    (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom ≫
+        (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom =
+    (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom ≫
       formsExtendPushforwardUnderlying g f' f h w p := by
   refine ObjectProperty.hom_ext _ (HomologicalComplex.from_single_hom_ext ?_)
   have hL : (((Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf X.carrier) 0).map
         (formsAbelianPushforward g f' f h w p) ≫
       (Stacks.DerivedIndexing.mapSinglePlus (abelianPushforward.{u, u} g.base) 0).app _) ≫
       (abelianPushforward.{u, u} g.base).mapCochainComplexPlus.map
-        (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom).hom.f 0 =
+        (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom).hom.f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))).X p)).hom ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).X p)).hom ≫
         formsAbelianPushforward g f' f h w p ≫
         (abelianPushforward.{u, u} g.base).map
           ((_root_.SheafOfModules.toSheaf.{u, u, u, u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
               ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf))).map
             ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-                ((Scheme.Hom.deRhamComplex f').X p)).inv ≫
-              ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).extendXIso
+                ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv ≫
+              ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).extendXIso
                 ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).inv)) := by
     change (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
         (formsAbelianPushforward g f' f h w p)).f 0 ≫
       ((HomologicalComplex.singleMapHomologicalComplex (abelianPushforward.{u, u} g.base)
         (ComplexShape.up ℤ) 0).inv.app
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p)).f 0) ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p)).f 0) ≫
       (abelianPushforward.{u, u} g.base).map
-        ((hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom.hom.f 0) = _
+        ((hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom.hom.f 0) = _
     rw [HomologicalComplex.single_map_f_self,
       HomologicalComplex.singleMapHomologicalComplex_inv_app_self,
       hodgeSingleUnderlyingIso_hom_f_zero]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
     exact congrArg (_ ≫ _ ≫ ·) (((abelianPushforward.{u, u} g.base).map_comp _ _).symm.trans
       (congrArg (abelianPushforward.{u, u} g.base).map (Iso.inv_hom_id_assoc _ _)))
-  have hR : ((hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom ≫
+  have hR : ((hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom ≫
         formsExtendPushforwardUnderlying g f' f h w p).hom.f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))).X p)).hom ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).X p)).hom ≫
         (_root_.SheafOfModules.toSheaf.{u, u, u, u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
             ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).map
           (formsPushforward g f' f h w p ≫
             (StacksDraft.KFlat.modulePushforward (inverseImageBaseMap g f' f h w)).map
               ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-                  ((Scheme.Hom.deRhamComplex f').X p)).inv ≫
-                ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-                  (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).extendXIso
+                  ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv ≫
+                ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                  (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).extendXIso
                   ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).inv)) := by
-    change (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom.hom.f 0 ≫
+    change (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom.hom.f 0 ≫
       (_root_.SheafOfModules.toSheaf.{u, u, u, u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).map
@@ -401,9 +401,9 @@ theorem formsExtendPushforward_square (p : ℕ) :
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
             ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf))).map
           ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-              ((Scheme.Hom.deRhamComplex f').X p)).inv ≫
-            ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-              (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).extendXIso
+              ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv ≫
+            ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).extendXIso
               ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).inv)) =
       (_root_.SheafOfModules.toSheaf.{u, u, u, u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
@@ -411,9 +411,9 @@ theorem formsExtendPushforward_square (p : ℕ) :
         (formsPushforward g f' f h w p ≫
           (StacksDraft.KFlat.modulePushforward (inverseImageBaseMap g f' f h w)).map
             ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-                ((Scheme.Hom.deRhamComplex f').X p)).inv ≫
-              ((SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).extendXIso
+                ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv ≫
+              ((AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).extendXIso
                 ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).inv)) :=
     Sheaf.hom_ext (NatTrans.ext (funext fun _ => rfl))
   exact hL.trans ((congrArg (_ ≫ ·) hcore).trans hR.symm)
@@ -428,12 +428,12 @@ image `AlgebraicGeometry.Scheme.Hom.pushforwardPullback`. -/
 theorem abelianEdgeMap_formsAbelianPushforward_rightDerivedIso (p i : ℕ) :
     (abelianCohomology.{u, u} _ ⊤ i).map (formsAbelianPushforward g f' f h w p) ≫
       (abelianEdgeMap.{u, u} g.base i).app
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p) ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p) ≫
       (Stacks.DerivedIndexing.rightDerivedIso
         (sectionsFunctor X'.toRingedSpace.carrier ⊤) i).hom.app
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p) =
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p) =
     (Stacks.DerivedIndexing.rightDerivedIso
         (sectionsFunctor X.toRingedSpace.carrier ⊤) i).hom.app _ ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
@@ -442,23 +442,23 @@ theorem abelianEdgeMap_formsAbelianPushforward_rightDerivedIso (p i : ℕ) :
             ((Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf X.carrier) 0).map
               (formsAbelianPushforward g f' f h w p) ≫
             (Stacks.DerivedIndexing.mapSinglePlus (abelianPushforward.{u, u} g.base) 0).app
-              ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p)))) ≫
+              ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p)))) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
-        (Scheme.Hom.pushforwardPullback g
+        (AlgebraicGeometry.Scheme.Hom.pushforwardPullback g
           ((Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf X'.carrier) 0).obj
-            ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-              (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p))) := by
+            ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p))) := by
   refine (Stacks.DerivedIndexing.map_comp_edge_comp_rightDerivedIso
     (abelianPushforward.{u, u} g.base) (sectionsFunctor X.toRingedSpace.carrier ⊤) i
     (formsAbelianPushforward g f' f h w p)).trans (congrArg (_ ≫ ·) ?_)
   have hedge := (Stacks.DerivedIndexing.rightDerivedPlusEdge_app_eq
     (abelianPushforward.{u, u} g.base) (sectionsFunctor X.carrier ⊤) (i : ℤ)
-      ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p)).trans
+      ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p)).trans
     (congrArg (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
-      ((Scheme.Hom.derivedSectionsPullback_mapSinglePlus g 0 _).symm.trans
-        (Scheme.Hom.derivedSectionsPullback_eq_comp g _)))
+      ((AlgebraicGeometry.Scheme.Hom.derivedSectionsPullback_mapSinglePlus g 0 _).symm.trans
+        (AlgebraicGeometry.Scheme.Hom.derivedSectionsPullback_eq_comp g _)))
   refine (congrArg (_ ≫ ·) (hedge.trans
     ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map_comp _ _))).trans ?_
   refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) ?_)
@@ -471,37 +471,37 @@ direct image. -/
 theorem abelianEdgeMap_formsAbelianPushforward_hodgeSingleUnderlyingIso (p i : ℕ) :
     (abelianCohomology.{u, u} _ ⊤ i).map (formsAbelianPushforward g f' f h w p) ≫
       (abelianEdgeMap.{u, u} g.base i).app
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p) ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p) ≫
       (Stacks.DerivedIndexing.rightDerivedIso
         (sectionsFunctor X'.toRingedSpace.carrier ⊤) i).hom.app
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p) ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X'.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom)) =
+          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom)) =
     (Stacks.DerivedIndexing.rightDerivedIso
         (sectionsFunctor X.toRingedSpace.carrier ⊤) i).hom.app _ ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom)) ≫
+          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom)) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (formsExtendPushforwardUnderlying g f' f h w p))) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
-        (Scheme.Hom.pushforwardPullback g
+        (AlgebraicGeometry.Scheme.Hom.pushforwardPullback g
           ((_root_.SheafOfModules.toSheaf
             (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
             (moduleComplexPlus (X := X'.toRingedSpace)
               (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-              (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p)))) := by
+              (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p)))) := by
   have hnat := congrArg (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
-    (Scheme.Hom.pushforwardPullback_naturality g
-      (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom)
+    (AlgebraicGeometry.Scheme.Hom.pushforwardPullback_naturality g
+      (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom)
   rw [Functor.map_comp, Functor.map_comp] at hnat
   have hsq : (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
       ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
@@ -509,18 +509,18 @@ theorem abelianEdgeMap_formsAbelianPushforward_hodgeSingleUnderlyingIso (p i : �
           ((Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf X.carrier) 0).map
               (formsAbelianPushforward g f' f h w p) ≫
             (Stacks.DerivedIndexing.mapSinglePlus (abelianPushforward.{u, u} g.base) 0).app
-              ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).X p)))) ≫
+              ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).X p)))) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
             ((abelianPushforward.{u, u} g.base).mapCochainComplexPlus.map
-              (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f')
-                (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p).hom))) =
+              (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p).hom))) =
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom)) ≫
+          (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom)) ≫
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (formsExtendPushforwardUnderlying g f' f h w p))) := by
@@ -544,17 +544,17 @@ carried by `AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso` on `X` an
 pullback `Stacks.HodgeWeil.hodgePullback` on the module realization. -/
 theorem hodgeComponentAbelianIso_hodgePullback (p i : ℕ)
     (y : ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerived i).obj
-      ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))).X p)) :
-    (SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras f')
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p i i rfl).hom.hom
+      ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).X p)) :
+    (AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p i i rfl).hom.hom
       ((abelianEdgeMap.{u, u} g.base i).app _
         ((abelianCohomology.{u, u} _ ⊤ i).map (formsAbelianPushforward g f' f h w p) y)) =
     hodgePullback g f' f h w p i
-      ((SheafOfModules.hodgeComponentAbelianIso (X := X.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p i i rfl).hom.hom
+      ((AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (X := X.toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p i i rfl).hom.hom
         y) := by
   have T := ConcreteCategory.congr_hom
     (abelianEdgeMap_formsAbelianPushforward_hodgeSingleUnderlyingIso g f' f h w p i) y
@@ -572,48 +572,48 @@ theorem hodgeComponentAbelianIso_hodgePullback (p i : ℕ)
         (Category.comp_id _))))
   refine (hodgeComponentAbelianIso_hom_apply (Y := X'.toRingedSpace) _ _ p i _).trans ?_
   refine (congrArg (fun t =>
-    (SheafOfModules.hodgeComponentIso (Scheme.Hom.deRhamAlgebras f') p i).hom.hom
+    (AlgebraicGeometry.SheafOfModules.hodgeComponentIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p i).hom.hom
       ((Stacks.Cech.Hypercohomology.realizationUnbounded
-        (SheafOfModules.baseRingedSpace
+        (AlgebraicGeometry.SheafOfModules.baseRingedSpace
           ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf))
         (moduleComplexPlus (X := X'.toRingedSpace)
           (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-          (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p)) i).hom.hom t))
+          (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p)) i).hom.hom t))
       T).trans ?_
-  refine (congrArg (SheafOfModules.hodgeComponentIso (Scheme.Hom.deRhamAlgebras f') p i).hom.hom
+  refine (congrArg (AlgebraicGeometry.SheafOfModules.hodgeComponentIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p i).hom.hom
     (realizationUnbounded_pushforwardPullback g f' f h w _ i _)).trans ?_
   have hN := ConcreteCategory.congr_hom
     (Stacks.Cech.Hypercohomology.realizationUnbounded_naturality (inverseImageBase f)
       (formsExtendPushforward g f' f h w p) i)
     (((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)).map
       ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-        (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) p).hom))).hom
+        (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p).hom))).hom
       ((Stacks.DerivedIndexing.rightDerivedIso
         (sectionsFunctor X.toRingedSpace.carrier ⊤) i).hom.app _ y))
   refine (congrArg (fun t =>
-    (SheafOfModules.hodgeComponentIso (Scheme.Hom.deRhamAlgebras f') p i).hom.hom
+    (AlgebraicGeometry.SheafOfModules.hodgeComponentIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p i).hom.hom
       ((Stacks.Cohomology.LerayCupPairing.lerayCohomologyIso (inverseImageBaseMap g f' f h w)
         (DerivedCategory.Q.obj (moduleComplexPlus (X := X'.toRingedSpace)
           (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-          (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) p)).obj) i).hom
+          (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p)).obj) i).hom
         (((DerivedCategory.homologyFunctor _ (i : ℤ)).map
           ((Stacks.Cohomology.GlobalKunneth.baseSections (inverseImageBase f)).map
             (Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ
               (inverseImageBaseMap g f' f h w) (moduleComplexPlus (X := X'.toRingedSpace)
                 (A := (TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf)
-                (SheafOfModules.hodgeSingle (Scheme.Hom.deRhamAlgebras f')
-                  (SheafOfModules.deRhamDifferential
-                    (Scheme.Hom.deRhamAlgebras f')) p)).obj))).hom t))) hN).trans ?_
+                (AlgebraicGeometry.SheafOfModules.hodgeSingle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+                  (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+                    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) p)).obj))).hom t))) hN).trans ?_
   refine Eq.trans ?_ (congrArg (hodgePullback g f' f h w p i)
     (hodgeComponentAbelianIso_hom_apply (Y := X.toRingedSpace) _ _ p i y).symm)
   refine Eq.trans ?_ (cohomologyPullback_naturality (inverseImageBaseMap g f' f h w)
     (formsExtendPushforward g f' f h w p).hom (formsSinglePushforward g f' f h w p)
     (formsSingleExtendIso f p).hom (formsSingleExtendIso f' p).hom hχ i _).symm
   exact congrArg (fun t =>
-    (SheafOfModules.hodgeComponentIso (Scheme.Hom.deRhamAlgebras f') p i).hom.hom
+    (AlgebraicGeometry.SheafOfModules.hodgeComponentIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p i).hom.hom
       ((Stacks.Cohomology.LerayCupPairing.lerayCohomologyIso
         (inverseImageBaseMap g f' f h w) _ i).hom t))
     (Stacks.Cohomology.HomologyPullback.map_map_comp_apply
@@ -629,32 +629,32 @@ module pullback**: `hodgeCohomologyOneIsoComponent` on `X'` after the pullback
 pullback `Stacks.HodgeWeil.hodgePullback` in bidegree `(1, 1)` after
 `hodgeCohomologyOneIsoComponent` on `X`. -/
 theorem hodgeCohomologyOneIsoComponent_hodgeCohomologyOnePullback
-    (x : Scheme.Hom.hodgeCohomologyOne f) :
+    (x : AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne f) :
     (hodgeCohomologyOneIsoComponent f').hom.hom
-        ((Scheme.Hom.hodgeCohomologyOnePullback g f f' h w).hom x) =
+        ((AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback g f f' h w).hom x) =
       hodgePullback g f' f h w 1 1 ((hodgeCohomologyOneIsoComponent f).hom.hom x) := by
   let genX := (_root_.SheafOfModules.toSheaf X.ringCatSheaf).map
-    (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
   let genX' := (_root_.SheafOfModules.toSheaf X'.ringCatSheaf).map
-    (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f'))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f'))
   have e1 : ∀ z, (hodgeCohomologyOneIsoComponent f').hom.hom z =
-      (SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras f')
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) 1 1 1 rfl).hom.hom
+      (AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) 1 1 1 rfl).hom.hom
         ((abelianCohomology.{u, u} _ ⊤ 1).map genX' z) := fun _ => rfl
   have e2 : (hodgeCohomologyOneIsoComponent f).hom.hom x =
-      (SheafOfModules.hodgeComponentAbelianIso (X := X.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras f)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) 1 1 1 rfl).hom.hom
+      (AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (X := X.toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) 1 1 1 rfl).hom.hom
         ((abelianCohomology.{u, u} _ ⊤ 1).map genX x) := rfl
-  have e3 : (Scheme.Hom.hodgeCohomologyOnePullback g f f' h w).hom x =
+  have e3 : (AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback g f f' h w).hom x =
       (abelianEdgeMap.{u, u} g.base 1).app _ ((abelianCohomology.{u, u} _ ⊤ 1).map
-        (Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w) x) := rfl
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w) x) := rfl
   have hnat := ConcreteCategory.congr_hom
     ((abelianEdgeMap.{u, u} g.base 1).naturality genX')
     (((abelianCohomology.{u, u} _ ⊤ 1).map
-      (Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w)) x)
-  have hsq : Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w)) x)
+  have hsq : AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom g f f' h w ≫
       (abelianPushforward.{u, u} g.base).map genX' =
       genX ≫ formsAbelianPushforward g f' f h w 1 :=
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).map_comp _ _).symm.trans
@@ -669,7 +669,7 @@ theorem hodgeCohomologyOneIsoComponent_hodgeCohomologyOnePullback
     ((abelianCohomology.{u, u} _ ⊤ 1).map genX x)
   simp only [ConcreteCategory.comp_apply] at hnat hH
   refine (e1 _).trans (Eq.trans ?_ (core.trans (congrArg _ e2.symm)))
-  refine congrArg (SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
+  refine congrArg (AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (X := X'.toRingedSpace)
     _ _ 1 1 1 rfl).hom.hom ?_
   rw [e3]
   exact hnat.symm.trans (congrArg ((abelianEdgeMap.{u, u} g.base 1).app _).hom hH)

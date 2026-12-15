@@ -38,16 +38,18 @@ computations the base change map is the degreewise one
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -90,7 +92,7 @@ theorem isIso_extensionByZeroBaseChange_canonical_app_of_isPullback
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 section Restrict
@@ -186,3 +188,4 @@ theorem shiftedHomDescent_canonical_of_restrict_affine (K₀ L₀ : D.InitialDer
 end RelativeDescentSituation
 
 end AlgebraicGeometry.Space
+end Stacks

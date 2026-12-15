@@ -79,69 +79,71 @@ with it the transport is by `cases` on the equality.
 * [Stacks Project, Tag 054X](https://stacks.math.columbia.edu/tag/054X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The point of a fibre determined by a point of the source -/
 
 /-- `asFiberAt` depends only on the point of the source, not on the proof. -/
-lemma Scheme.Hom.fiberPt_congr {X Y : Scheme.{u}} (f : X ⟶ Y) {x x' : X} (hxx : x = x') (y : Y)
-    (h : f x = y) (h' : f x' = y) : f.asFiberAt x y h = f.asFiberAt x' y h' := by
+lemma Scheme.Hom.fiberPt_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x x' : X} (hxx : x = x') (y : Y)
+    (h : f x = y) (h' : f x' = y) : (asFiberAt f x y h) = (asFiberAt f x' y h') := by
   cases hxx
   simp [Scheme.Hom.asFiberAt]
 
 /-- `asFiberAt` is a section of the fibre inclusion. -/
-lemma Scheme.Hom.fiberι_fiberPt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
-    f.fiberι y (f.asFiberAt x y h) = x := by
+lemma Scheme.Hom.fiberι_fiberPt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
+    f.fiberι y ((asFiberAt f x y h)) = x := by
   cases h
   exact f.fiberι_asFiber x
 
 /-- Genericity of `f.asFiber x` in the fibre over `f x` transports to `asFiberAt`. -/
-lemma Scheme.Hom.mem_genericPoints_fiberPt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+lemma Scheme.Hom.mem_genericPoints_fiberPt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (h : f x = y) (hx : f.asFiber x ∈ genericPoints (f.fiber (f x))) :
-    f.asFiberAt x y h ∈ genericPoints (f.fiber y) := by
+    (asFiberAt f x y h) ∈ genericPoints (f.fiber y) := by
   cases h
   exact hx
 
 /-- The local dimension of a fibre at `asFiberAt` is the local dimension at `asFiber`. -/
-lemma Scheme.Hom.topologicalKrullDimAt_fiberPt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+lemma Scheme.Hom.topologicalKrullDimAt_fiberPt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (h : f x = y) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
-      topologicalKrullDimAt (f.fiber y) (f.asFiberAt x y h) := by
+      topologicalKrullDimAt (f.fiber y) ((asFiberAt f x y h)) := by
   cases h
   rfl
 
 /-- The comparison morphism of fibres sends `asFiberAt` of the source to `asFiberAt` of the
 target. -/
-lemma Scheme.Hom.fiberMap_fiberPt {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (t : T) (s : S)
+lemma Scheme.Hom.fiberMap_fiberPt {T X S : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (t : T) (s : S)
     (h : (i ≫ f) t = s) :
-    f.fiberMap i s (Scheme.Hom.asFiberAt (i ≫ f) t s h) =
-      f.asFiberAt (i t) s ((Scheme.Hom.comp_apply i f t).symm.trans h) := by
+    (fiberMap f i s (Scheme.Hom.asFiberAt (i ≫ f) t s h)) =
+      (asFiberAt f (i t) s ((AlgebraicGeometry.Scheme.Hom.comp_apply i f t).symm.trans h)) := by
   apply (f.fiberι s).isEmbedding.injective
   calc
-    f.fiberι s (f.fiberMap i s (Scheme.Hom.asFiberAt (i ≫ f) t s h)) =
-        i ((i ≫ f).fiberι s (Scheme.Hom.asFiberAt (i ≫ f) t s h)) := f.fiberι_fiberMap i s _
-    _ = i t := congrArg i ((i ≫ f).fiberι_fiberPt t s h)
-    _ = f.fiberι s (f.asFiberAt (i t) s ((Scheme.Hom.comp_apply i f t).symm.trans h)) :=
-      (f.fiberι_fiberPt (i t) s ((Scheme.Hom.comp_apply i f t).symm.trans h)).symm
+    f.fiberι s ((fiberMap f i s (Scheme.Hom.asFiberAt (i ≫ f) t s h))) =
+        i ((i ≫ f).fiberι s (Scheme.Hom.asFiberAt (i ≫ f) t s h)) := (fiberι_fiberMap f i s _)
+    _ = i t := congrArg i ((fiberι_fiberPt (i ≫ f) t s h))
+    _ = f.fiberι s ((asFiberAt f (i t) s ((AlgebraicGeometry.Scheme.Hom.comp_apply i f t).symm.trans h))) :=
+      ((fiberι_fiberPt f (i t) s ((AlgebraicGeometry.Scheme.Hom.comp_apply i f t).symm.trans h))).symm
 
 /-- `fiberMap` sends `asFiberAt` of a point of `T` to `asFiberAt` of its image `x`. -/
-private theorem fiberMap_asFiberAt_of_eq {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (t : T)
+private theorem fiberMap_asFiberAt_of_eq {T X S : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (t : T)
     (x : X) (s : S) (hx : i t = x) (h : (i ≫ f) t = s) (h' : f x = s) :
-    f.fiberMap i s ((i ≫ f).asFiberAt t s h) = f.asFiberAt x s h' := by
+    (AlgebraicGeometry.Scheme.Hom.fiberMap f i s ((AlgebraicGeometry.Scheme.Hom.asFiberAt (i ≫ f) t s h))) = (AlgebraicGeometry.Scheme.Hom.asFiberAt f x s h') := by
   subst hx
   exact Scheme.Hom.fiberMap_fiberPt i f t s h
 
 /-- Fibres of a quasi-compact morphism locally of finite type are Noetherian spaces. -/
-private theorem noetherianSpace_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [QuasiCompact f] (y : Y) : NoetherianSpace (f.fiber y) :=
+private theorem noetherianSpace_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] (y : Y) : NoetherianSpace (f.fiber y) :=
   have := isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
-  have : IsNoetherian (f.fiber y) := {}
+  have : AlgebraicGeometry.IsNoetherian (f.fiber y) := {}
   inferInstance
 
 /-! ### The dimension count over a reduced base -/
@@ -154,42 +156,42 @@ Irreducibility of `Y` is not assumed separately: the hypothesis that `η` is a g
 the whole of `Y` already supplies everything the argument uses of it, so this is stated without
 an `IrreducibleSpace` instance and is correspondingly more general than
 `AlgebraicGeometry.exists_open_isNowhereDense_fiber`. -/
-theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsReduced Y] [LocallyOfFiniteType f] [QuasiCompact f] (Z : Set X)
+theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (Z : Set X)
     (hZ : IsClosed Z) (η : Y) (hη : IsGenericPoint η Set.univ)
     (hηZ : IsNowhereDense ((f.fiberι η) ⁻¹' Z)) :
     ∃ W : Set Y, IsOpen W ∧ W.Nonempty ∧ ∀ y ∈ W, IsNowhereDense ((f.fiberι y) ⁻¹' Z) := by
   obtain ⟨U, V, hU, hV, hflatF, hfpF, hflatG, hfpG⟩ :=
     exists_dense_opens_flat_source_and_closed f Z hZ
-  have hηU : η ∈ U := hη.mem_of_isOpen_of_dense U.is_open' hU
-  have hηV : η ∈ V := hη.mem_of_isOpen_of_dense V.is_open' hV
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
+  have hηU : η ∈ U := (Stacks.IsGenericPoint.mem_of_isOpen_of_dense hη U.is_open' hU)
+  have hηV : η ∈ V := (Stacks.IsGenericPoint.mem_of_isOpen_of_dense hη V.is_open' hV)
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   let i : I.subscheme ⟶ X := I.subschemeι
   let g : I.subscheme ⟶ Y := i ≫ f
-  have : LocallyOfFiniteType g := inferInstance
-  have : QuasiCompact g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.QuasiCompact g := inferInstance
   let UX : X.Opens := f ⁻¹ᵁ U
   let jX : UX.toScheme ⟶ X := UX.ι
   let fU : UX.toScheme ⟶ Y := jX ≫ f
   have hfacF : fU = f.resLE U UX le_rfl ≫ U.ι := by
     dsimp [fU, jX]
-    exact (Scheme.Hom.resLE_comp_ι f le_rfl).symm
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f le_rfl).symm
   let TV : I.subscheme.Opens := g ⁻¹ᵁ V
   let jT : TV.toScheme ⟶ I.subscheme := TV.ι
   let gV : TV.toScheme ⟶ Y := jT ≫ g
   have hfacG : gV = g.resLE V TV le_rfl ≫ V.ι := by
     dsimp [gV, jT]
-    exact (Scheme.Hom.resLE_comp_ι g le_rfl).symm
-  have : Flat (f.resLE U UX le_rfl) := hflatF
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g le_rfl).symm
+  have : AlgebraicGeometry.Flat (f.resLE U UX le_rfl) := hflatF
   have : FinitePresentation (f.resLE U UX le_rfl) := hfpF
-  have : Flat (g.resLE V TV le_rfl) := hflatG
+  have : AlgebraicGeometry.Flat (g.resLE V TV le_rfl) := hflatG
   have : FinitePresentation (g.resLE V TV le_rfl) := hfpG
-  have : LocallyOfFinitePresentation (f.resLE U UX le_rfl) := hfpF.locallyOfFinitePresentation
-  have : LocallyOfFinitePresentation (g.resLE V TV le_rfl) := hfpG.locallyOfFinitePresentation
-  have : Flat fU := by rw [hfacF]; infer_instance
-  have : LocallyOfFinitePresentation fU := by rw [hfacF]; infer_instance
-  have : Flat gV := by rw [hfacG]; infer_instance
-  have : LocallyOfFinitePresentation gV := by rw [hfacG]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f.resLE U UX le_rfl) := hfpF.locallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (g.resLE V TV le_rfl) := hfpG.locallyOfFinitePresentation
+  have : AlgebraicGeometry.Flat fU := by rw [hfacF]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fU := by rw [hfacF]; infer_instance
+  have : AlgebraicGeometry.Flat gV := by rw [hfacG]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation gV := by rw [hfacG]; infer_instance
   refine ⟨(U : Set Y) ∩ (V : Set Y), U.is_open'.inter V.is_open', ⟨η, Set.mem_inter hηU hηV⟩, ?_⟩
   intro y hy
   obtain ⟨hyU, hyV⟩ := hy
@@ -206,12 +208,12 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
     have hval := congrArg (fun q : f ⁻¹' {y} => (q : X)) hpt
     calc
       x = (f.fiberHomeo y p : f ⁻¹' {y}) := hval.symm
-      _ = f.fiberι y p := Scheme.Hom.fiberHomeo_apply f y p
+      _ = f.fiberι y p := AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply f y p
   cases hfy
   let y : Y := f x
   have hpAsFiber : f.asFiber x = p := by
     apply (f.fiberι (f x)).isEmbedding.injective
-    rw [Scheme.Hom.fiberι_asFiber]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     simp [hxEq]
   have hpgenX : f.asFiber x ∈ genericPoints (f.fiber y) := by simpa [hpAsFiber] using hpgen
   have hxU : x ∈ UX := hyU
@@ -219,30 +221,30 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
   have hxUval : jX xU = x := rfl
   have hbaseX : fU xU = y := by
     change (jX ≫ f) xU = f x
-    rw [Scheme.Hom.comp_apply, hxUval]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hxUval]
   have hbasePX : f x = fU xU := by simpa [y] using hbaseX.symm
-  have hmapX : f.fiberMap jX (fU xU) (fU.asFiber xU) = f.asFiberAt x (fU xU) hbasePX := by
+  have hmapX : (AlgebraicGeometry.Scheme.Hom.fiberMap f jX (fU xU) (fU.asFiber xU)) = (AlgebraicGeometry.Scheme.Hom.asFiberAt f x (fU xU) hbasePX) := by
     exact fiberMap_asFiberAt_of_eq jX f xU x (fU xU) rfl rfl hbasePX
   have hgenU : fU.asFiber xU ∈ genericPoints (fU.fiber (fU xU)) := by
-    refine genericPoints_preimage_of_isOpenImmersion (f.fiberMap jX (fU xU)) ?_
+    refine genericPoints_preimage_of_isOpenImmersion ((AlgebraicGeometry.Scheme.Hom.fiberMap f jX (fU xU))) ?_
     rw [hmapX]
-    exact f.mem_genericPoints_fiberPt x (fU xU) hbasePX hpgenX
+    exact (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt f x (fU xU) hbasePX hpgenX)
   obtain ⟨t, htZ⟩ : ∃ t : I.subscheme, i t = x := by
     have hxSupport : x ∈ (I.support : Set X) := by
       have hsupport : (I.support : Set X) = Z :=
-        Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Z, hZ⟩
+        AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Z, hZ⟩
       rw [hsupport]
       simpa [A, hxEq] using hpA
     have hxRange : x ∈ Set.range i := by rw [I.range_subschemeι]; exact hxSupport
     exact hxRange
   have hgt : g t = f x := by simp [g, i, htZ]
   have hxfBase : f x = g t := hgt.symm
-  have hmapT : f.fiberMap i (g t) (g.asFiber t) = f.asFiberAt x (g t) hxfBase := by
+  have hmapT : (AlgebraicGeometry.Scheme.Hom.fiberMap f i (g t) (g.asFiber t)) = (AlgebraicGeometry.Scheme.Hom.asFiberAt f x (g t) hxfBase) := by
     exact fiberMap_asFiberAt_of_eq i f t x (g t) htZ rfl hxfBase
   have hgenT : g.asFiber t ∈ genericPoints (g.fiber (g t)) := by
-    refine genericPoints_preimage_of_isClosedImmersion (f.fiberMap i (g t)) ?_
+    refine genericPoints_preimage_of_isClosedImmersion ((AlgebraicGeometry.Scheme.Hom.fiberMap f i (g t))) ?_
     rw [hmapT]
-    exact f.mem_genericPoints_fiberPt x (g t) hxfBase hpgenX
+    exact (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt f x (g t) hxfBase hpgenX)
   have htV : t ∈ TV := by
     change g t ∈ V
     rw [hgt]
@@ -250,22 +252,22 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
   let tV : (↑TV) := ⟨t, htV⟩
   have hbaseT : gV tV = y := by
     change (jT ≫ g) tV = f x
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hgt
   have htVval : jT tV = t := rfl
   have hgtV : g t = gV tV := hgt.trans hbaseT.symm
-  have hmapV : g.fiberMap jT (gV tV) (gV.asFiber tV) = g.asFiberAt t (gV tV) hgtV := by
+  have hmapV : (AlgebraicGeometry.Scheme.Hom.fiberMap g jT (gV tV) (gV.asFiber tV)) = (AlgebraicGeometry.Scheme.Hom.asFiberAt g t (gV tV) hgtV) := by
     exact fiberMap_asFiberAt_of_eq jT g tV t (gV tV) rfl rfl hgtV
   have hgenV : gV.asFiber tV ∈ genericPoints (gV.fiber (gV tV)) := by
-    refine genericPoints_preimage_of_isOpenImmersion (g.fiberMap jT (gV tV)) ?_
+    refine genericPoints_preimage_of_isOpenImmersion ((AlgebraicGeometry.Scheme.Hom.fiberMap g jT (gV tV))) ?_
     rw [hmapV]
-    exact g.mem_genericPoints_fiberPt t (gV tV) hgtV hgenT
+    exact (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt g t (gV tV) hgtV hgenT)
   have hηy : η ⤳ f x := by
     refine specializes_iff_mem_closure.mpr ?_
     rw [hη.def]
     exact Set.mem_univ (f x)
   obtain ⟨tηV, htSpec, htBase⟩ :=
-    (Flat.generalizingMap gV) (show η ⤳ gV tV from by simpa [hbaseT] using hηy)
+    (AlgebraicGeometry.Flat.generalizingMap gV) (show η ⤳ gV tV from by simpa [hbaseT] using hηy)
   let tη : I.subscheme := jT tηV
   have htηbase : g tη = η := by simpa [gV, jT, tη] using htBase
   have htSpecializes : tη ⤳ t := htSpec.map jT.continuous
@@ -329,23 +331,23 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
       simpa [gV, jT] using hspecDimG
     exact hOpenGη.trans (hspecDimG'.trans hopenDimGy)
   have hgtTV : g (jT tV) = y := by rw [htVval]; exact hgt
-  have hgenTV : g.asFiberAt (jT tV) y hgtTV ∈ genericPoints (g.fiber y) := by
-    refine g.mem_genericPoints_fiberPt (jT tV) y hgtTV ?_
+  have hgenTV : (AlgebraicGeometry.Scheme.Hom.asFiberAt g (jT tV) y hgtTV) ∈ genericPoints (g.fiber y) := by
+    refine (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt g (jT tV) y hgtTV) ?_
     have hb : g t = g (jT tV) := congrArg g htVval.symm
-    have hc := g.mem_genericPoints_fiberPt t (g (jT tV)) hb hgenT
-    have hp' : g.asFiberAt t (g (jT tV)) hb = g.asFiber (jT tV) := by
-      simpa [Scheme.Hom.asFiberAt] using g.fiberPt_congr htVval.symm (g (jT tV)) hb rfl
+    have hc := (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt g t (g (jT tV)) hb hgenT)
+    have hp' : (AlgebraicGeometry.Scheme.Hom.asFiberAt g t (g (jT tV)) hb) = g.asFiber (jT tV) := by
+      simpa [Scheme.Hom.asFiberAt] using (AlgebraicGeometry.Scheme.Hom.fiberPt_congr g htVval.symm (g (jT tV)) hb rfl)
     rw [← hp']
     exact hc
   have hxfy : f x = y := rfl
-  have hpgenXY : f.asFiberAt x y hxfy ∈ genericPoints (f.fiber y) :=
-    f.mem_genericPoints_fiberPt x y hxfy hpgenX
+  have hpgenXY : (AlgebraicGeometry.Scheme.Hom.asFiberAt f x y hxfy) ∈ genericPoints (f.fiber y) :=
+    (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_fiberPt f x y hxfy hpgenX)
   have hix : i (jT tV) = x := by rw [htVval]; exact htZ
-  have hmapY : f.fiberMap i y (g.asFiberAt (jT tV) y hgtTV) = f.asFiberAt x y hxfy := by
-    exact fiberMap_asFiberAt_of_eq i f (jT tV) x y hix (by rw [Scheme.Hom.comp_apply, hix]) hxfy
-  have hdimAtY : topologicalKrullDimAt (g.fiber y) (g.asFiberAt (jT tV) y hgtTV) =
-      topologicalKrullDimAt (f.fiber y) (f.asFiberAt x y hxfy) := by
-    have hraw := topologicalKrullDimAt_eq_of_isClosedImmersion_genericPoints (f.fiberMap i y)
+  have hmapY : (AlgebraicGeometry.Scheme.Hom.fiberMap f i y ((AlgebraicGeometry.Scheme.Hom.asFiberAt g (jT tV) y hgtTV))) = (AlgebraicGeometry.Scheme.Hom.asFiberAt f x y hxfy) := by
+    exact fiberMap_asFiberAt_of_eq i f (jT tV) x y hix (by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hix]) hxfy
+  have hdimAtY : topologicalKrullDimAt (g.fiber y) ((AlgebraicGeometry.Scheme.Hom.asFiberAt g (jT tV) y hgtTV)) =
+      topologicalKrullDimAt (f.fiber y) ((AlgebraicGeometry.Scheme.Hom.asFiberAt f x y hxfy)) := by
+    have hraw := topologicalKrullDimAt_eq_of_isClosedImmersion_genericPoints ((AlgebraicGeometry.Scheme.Hom.fiberMap f i y))
       (Y.residueField y) (g.fiberToSpecResidueField y) (f.fiberToSpecResidueField y)
       hgenTV (by rw [hmapY]; exact hpgenXY)
     simpa [g, hmapY] using hraw
@@ -353,11 +355,11 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
       topologicalKrullDimAt (f.fiber (f xη)) (f.asFiber xη) := by
     calc
       _ = topologicalKrullDimAt (g.fiber (g (jT tV))) (g.asFiber (jT tV)) := hdimGη
-      _ = topologicalKrullDimAt (g.fiber y) (g.asFiberAt (jT tV) y hgtTV) :=
-        g.topologicalKrullDimAt_fiberPt (jT tV) y hgtTV
-      _ = topologicalKrullDimAt (f.fiber y) (f.asFiberAt x y hxfy) := hdimAtY
+      _ = topologicalKrullDimAt (g.fiber y) ((AlgebraicGeometry.Scheme.Hom.asFiberAt g (jT tV) y hgtTV)) :=
+        (AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiberPt g (jT tV) y hgtTV)
+      _ = topologicalKrullDimAt (f.fiber y) ((AlgebraicGeometry.Scheme.Hom.asFiberAt f x y hxfy)) := hdimAtY
       _ = topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) :=
-        (f.topologicalKrullDimAt_fiberPt x y hxfy).symm
+        ((AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiberPt f x y hxfy)).symm
       _ = topologicalKrullDimAt (f.fiber (f xη)) (f.asFiber xη) := hdimFη.symm
   have hdGspecial : topologicalKrullDimAt (g.fiber (g (jT tV))) (g.asFiber (jT tV)) =
       (dG : WithBot ℕ∞) := hopenDimGy.symm.trans hdG
@@ -367,25 +369,25 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
   obtain ⟨B, hB, htηB, hBdim⟩ :=
     exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
       (Y.residueField (f xη)) (g.fiber (f xη)) (g.fiberToSpecResidueField (f xη))
-      (g.asFiberAt tη (f xη) (htηbase.trans hxηbase.symm))
-  let φ : g.fiber (f xη) ⟶ f.fiber (f xη) := f.fiberMap i (f xη)
+      ((AlgebraicGeometry.Scheme.Hom.asFiberAt g tη (f xη) (htηbase.trans hxηbase.symm)))
+  let φ : g.fiber (f xη) ⟶ f.fiber (f xη) := (AlgebraicGeometry.Scheme.Hom.fiberMap f i (f xη))
   let D : Set (f.fiber (f xη)) := φ '' B
   have hBclosed : IsClosed B := isClosed_of_mem_irreducibleComponents B hB
   have hDclosed : IsClosed D := φ.isClosedEmbedding.isClosedMap B hBclosed
   have hDirr : IsIrreducible D := hB.1.image φ φ.continuous.continuousOn
   have hηbaseG : g tη = f xη := htηbase.trans hxηbase.symm
-  have hpoint : φ (g.asFiberAt tη (f xη) hηbaseG) = f.asFiber xη := by
+  have hpoint : φ ((AlgebraicGeometry.Scheme.Hom.asFiberAt g tη (f xη) hηbaseG)) = f.asFiber xη := by
     exact fiberMap_asFiberAt_of_eq i f tη xη (f xη) rfl hηbaseG rfl
   have hDdim : topologicalKrullDim D =
       topologicalKrullDimAt (f.fiber (f xη)) (f.asFiber xη) := by
     calc
       topologicalKrullDim D = topologicalKrullDim B :=
         ((φ.isEmbedding.homeomorphImage B).isHomeomorph.topologicalKrullDim_eq _).symm
-      _ = topologicalKrullDimAt (g.fiber (f xη)) (g.asFiberAt tη (f xη) hηbaseG) := hBdim
+      _ = topologicalKrullDimAt (g.fiber (f xη)) ((AlgebraicGeometry.Scheme.Hom.asFiberAt g tη (f xη) hηbaseG)) := hBdim
       _ = topologicalKrullDimAt (g.fiber (g tη)) (g.asFiber tη) :=
-        (g.topologicalKrullDimAt_fiberPt tη (f xη) hηbaseG).symm
+        ((AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiberPt g tη (f xη) hηbaseG)).symm
       _ = topologicalKrullDimAt (f.fiber (f xη)) (f.asFiber xη) := hdimη
-  have hxηD : f.asFiber xη ∈ D := ⟨g.asFiberAt tη (f xη) hηbaseG, htηB, hpoint⟩
+  have hxηD : f.asFiber xη ∈ D := ⟨(AlgebraicGeometry.Scheme.Hom.asFiberAt g tη (f xη) hηbaseG), htηB, hpoint⟩
   obtain ⟨C, hC, hDC⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible D hDirr
   have hxηC : f.asFiber xη ∈ C := hDC hxηD
   have := noetherianSpace_fiber f (f xη)
@@ -410,9 +412,9 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
     rintro z ⟨z', hz', rfl⟩
     change f.fiberι (f xη) (φ z') ∈ Z
     rw [show f.fiberι (f xη) (φ z') = i ((i ≫ f).fiberι (f xη) z') from
-      f.fiberι_fiberMap i (f xη) z']
+      (AlgebraicGeometry.Scheme.Hom.fiberι_fiberMap f i (f xη) z')]
     have hrange : i ((i ≫ f).fiberι (f xη) z') ∈ Set.range i := ⟨_, rfl⟩
-    rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal] at hrange
+    rw [I.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hrange
     exact hrange
   have hCsubsetZ : C ⊆ (f.fiberι (f xη)) ⁻¹' Z := by simpa [hsetEq] using hDsubsetZ
   let c : genericPoints (f.fiber (f xη)) := genericPoints.ofComponent ⟨C, hC⟩
@@ -441,19 +443,19 @@ so the base change of `f` is a homeomorphism onto `X`; nowhere density in fibres
 under that, and the reduced base is handled by
 `AlgebraicGeometry.exists_open_isNowhereDense_fiber_of_isReduced`. -/
 @[stacks 054X]
-theorem exists_open_isNowhereDense_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (Z : Set X) (hZ : IsClosed Z) (η : Y)
+theorem exists_open_isNowhereDense_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (Z : Set X) (hZ : IsClosed Z) (η : Y)
     (hη : IsGenericPoint η Set.univ) (hηZ : IsNowhereDense ((f.fiberι η) ⁻¹' Z)) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
       ∀ y ∈ V, IsNowhereDense ((f.fiberι y) ⁻¹' Z) := by
   let r : Y.nilradical.subscheme ⟶ Y := Y.nilradical.subschemeι
-  let P : Scheme.{u} := pullback f r
+  let P : AlgebraicGeometry.Scheme.{u} := Limits.pullback f r
   let a : P ⟶ X := pullback.fst f r
   let g : P ⟶ Y.nilradical.subscheme := pullback.snd f r
   have hr : UniversalHomeomorphism r := inferInstance
   have hbase : UniversalHomeomorphism a :=
     ⟨(MorphismProperty.universally_isStableUnderBaseChange
-      (topologically @IsHomeomorph)).of_isPullback
+      (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback
         (IsPullback.of_hasPullback f r).flip hr.universally_isHomeomorph⟩
   have ha : IsHomeomorph a := hbase.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hb : IsHomeomorph r := hr.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
@@ -465,13 +467,13 @@ theorem exists_open_isNowhereDense_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) [Irred
         rw [eY.symm.image_closure]
         simp
       _ = Set.univ := by rw [hη.def]; simp
-  have : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
   have : IrreducibleSpace Y.nilradical.subscheme := eY.irreducibleSpace_iff.mpr inferInstance
-  have : LocallyOfFiniteType g := by
-    change LocallyOfFiniteType (pullback.snd f r)
+  have : AlgebraicGeometry.LocallyOfFiniteType g := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f r)
     infer_instance
-  have : QuasiCompact g := by
-    change QuasiCompact (pullback.snd f r)
+  have : AlgebraicGeometry.QuasiCompact g := by
+    change AlgebraicGeometry.QuasiCompact (pullback.snd f r)
     infer_instance
   have hcomm (z : P) : f (a z) = r (g z) := congrArg (fun k : P ⟶ Y => k z) pullback.condition
   have hηZ' : IsNowhereDense ((g.fiberι (eY.symm η)) ⁻¹' (a ⁻¹' Z)) := by
@@ -496,13 +498,13 @@ empty — so the locus is not constantly true, the conclusion is not free, and t
 -/
 
 /-- One extreme: the empty closed subset is nowhere dense in every fibre. -/
-theorem isNowhereDense_fiberι_preimage_empty {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+theorem isNowhereDense_fiberι_preimage_empty {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) :
     IsNowhereDense ((f.fiberι y) ⁻¹' (∅ : Set X)) := by
   simp [IsNowhereDense]
 
 /-- The other extreme: the whole source is **not** nowhere dense in any nonempty fibre. The
 fibre over `f x` is nonempty, being inhabited by `f.asFiber x`. -/
-theorem not_isNowhereDense_fiberι_preimage_univ {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem not_isNowhereDense_fiberι_preimage_univ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     ¬ IsNowhereDense ((f.fiberι (f x)) ⁻¹' (Set.univ : Set X)) := by
   rw [Set.preimage_univ, IsNowhereDense, closure_univ, interior_univ]
   exact fun h => (h ▸ Set.mem_univ (f.asFiber x) : (f.asFiber x) ∈ (∅ : Set (f.fiber (f x))))
@@ -512,18 +514,18 @@ nonempty base the conclusion is false: every fibre over a point of the base is n
 nonempty open of the base has nowhere dense fibres. Hence `hηZ` is doing work, and
 `AlgebraicGeometry.exists_open_isNowhereDense_fiber` is not an instance of a statement true for
 every closed subset. -/
-theorem not_exists_open_isNowhereDense_fiber_univ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Surjective f] :
+theorem not_exists_open_isNowhereDense_fiber_univ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Surjective f] :
     ¬ ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
       ∀ y ∈ V, IsNowhereDense ((f.fiberι y) ⁻¹' (Set.univ : Set X)) := by
   rintro ⟨V, -, ⟨y, hy⟩, hV⟩
-  obtain ⟨x, rfl⟩ := (surjective_iff f).mp inferInstance y
+  obtain ⟨x, rfl⟩ := (AlgebraicGeometry.surjective_iff f).mp inferInstance y
   exact not_isNowhereDense_fiberι_preimage_univ f x (hV _ hy)
 
 /-! ### The form Stacks 0559 consumes -/
 
 /-- For an open subset, nowhere density of the complement in a fibre is density in that fibre. -/
-theorem dense_fiberι_preimage_iff_isNowhereDense_compl {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+theorem dense_fiberι_preimage_iff_isNowhereDense_compl {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
     {U : Set X} (hU : IsOpen U) :
     Dense ((f.fiberι y) ⁻¹' U) ↔ IsNowhereDense ((f.fiberι y) ⁻¹' Uᶜ) := by
   rw [Set.preimage_compl, IsNowhereDense,
@@ -538,8 +540,8 @@ the base. Applied to a common affine open of two schemes over `Y`, this is the s
 This declaration deliberately carries no tag attribute: it is a restatement of the tagged
 theorem through `AlgebraicGeometry.dense_fiberι_preimage_iff_isNowhereDense_compl`, so the
 covering set of tag 054X is the tagged theorem alone and a second placement would over-claim. -/
-theorem exists_open_dense_fiber_of_isOpen {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (U : Set X) (hU : IsOpen U) (η : Y)
+theorem exists_open_dense_fiber_of_isOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (U : Set X) (hU : IsOpen U) (η : Y)
     (hη : IsGenericPoint η Set.univ) (hηU : Dense ((f.fiberι η) ⁻¹' U)) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, Dense ((f.fiberι y) ⁻¹' U) := by
   obtain ⟨V, hVopen, hVne, hVfib⟩ := exists_open_isNowhereDense_fiber f Uᶜ hU.isClosed_compl η hη
@@ -550,3 +552,4 @@ theorem exists_open_dense_fiber_of_isOpen {X Y : Scheme.{u}} (f : X ⟶ Y) [Irre
 end AlgebraicGeometry
 
 end
+end Stacks

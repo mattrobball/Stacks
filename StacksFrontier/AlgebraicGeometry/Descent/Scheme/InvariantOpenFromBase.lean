@@ -34,6 +34,7 @@ pulls back to a covering of `V` by invariant opens. Restricting the datum to suc
 * [Stacks Project, Tag 0BTM](https://stacks.math.columbia.edu/tag/0BTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -41,12 +42,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {Y : ι → Scheme.{u}} {g : ∀ i, Y i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Y : ι → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, Y i ⟶ S}
 
 /-- The preimages of an open of the base form an invariant family of opens. -/
 lemma isInvariantOpens_preimage_base (D : DescentData g) (T : S.Opens) :
@@ -57,14 +59,14 @@ lemma isInvariantOpens_preimage_base (D : DescentData g) (T : S.Opens) :
       pullback.fst ((D.obj i).hom ≫ g i) (g j) ≫ (D.obj i).hom ≫ g i := by
     rw [← Category.assoc (pullback.snd (g i) ((D.obj j).hom ≫ g j)), ← Category.assoc,
       D.gluingPullbackIso_hom_snd i j, pullback.condition]
-  simpa only [Scheme.Hom.comp_preimage] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using
     congrArg (fun k : pullback ((D.obj i).hom ≫ g i) (g j) ⟶ S => k ⁻¹ᵁ T) key
 
 end DescentData
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- The preimage in `V` of an open of `S` is an invariant open. -/
 theorem isTransitionInvariant_preimage_base (T : S.Opens) :
@@ -74,22 +76,22 @@ theorem isTransitionInvariant_preimage_base (T : S.Opens) :
     rw [pullback.condition, ← Category.assoc,
       D.transitionPullbackIso_inv_comp_pullbackSnd, Category.assoc]
   have h := congrArg (fun k : pullback f (D.over.hom ≫ f) ⟶ S => k ⁻¹ᵁ T) key
-  simp only [Scheme.Hom.comp_preimage, Scheme.Hom.inv_preimage] at h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.inv_preimage] at h
   change D.transitionPullbackIso.hom ''ᵁ
       (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ ((D.over.hom ≫ f) ⁻¹ᵁ T)) =
     pullback.snd f (D.over.hom ≫ f) ⁻¹ᵁ ((D.over.hom ≫ f) ⁻¹ᵁ T)
-  simpa only [Scheme.Hom.comp_preimage] using h
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using h
 
 /-- An open covering of `S` pulls back to a covering of `V` by invariant opens. -/
 lemma iSup_preimage_base {κ : Type*} (T : κ → S.Opens) (hT : ⨆ i, T i = ⊤) :
     ⨆ i, (D.over.hom ≫ f) ⁻¹ᵁ T i = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup, hT, Scheme.Hom.preimage_top]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hT, AlgebraicGeometry.Scheme.Hom.preimage_top]
 
 /-- The restriction of a descent datum whose scheme is étale over `X` to an invariant open
 again has a scheme étale over `X`. -/
 instance etale_restrictOpen {W : D.over.left.Opens} (hW : D.IsTransitionInvariant W)
-    [Etale D.over.hom] : Etale (D.restrictOpen W hW).over.hom :=
-  inferInstanceAs (Etale (W.ι ≫ D.over.hom))
+    [AlgebraicGeometry.Etale D.over.hom] : AlgebraicGeometry.Etale (D.restrictOpen W hW).over.hom :=
+  inferInstanceAs (AlgebraicGeometry.Etale (W.ι ≫ D.over.hom))
 
 end DescentDatum
 
@@ -98,3 +100,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

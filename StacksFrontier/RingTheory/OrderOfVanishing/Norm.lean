@@ -21,6 +21,7 @@ the semi-local ring `B`,
 @[expose] public section
 
 
+namespace Stacks
 open Ring
 
 /-! ## The order of vanishing (Stacks 02MD)
@@ -2847,3 +2848,4 @@ theorem ord_norm_eq_sum_inertiaDeg_mul_ord
     omega
   have hxF : ordInt A x hx0 = F y hy := by simp only [hF]; subst hx; rfl
   rw [hxF, hFG_y]
+end Stacks

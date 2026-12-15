@@ -37,16 +37,18 @@ universal openness follows because a weighting pulls back along any base change.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a locally quasi-finite morphism with an everywhere positive weighting is
 open. -/
-private theorem isOpen_range_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {w : X → ℤ}
+private theorem isOpen_range_of_positive_weighting {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] {w : X → ℤ}
     (hw : IsWeighting f w) (hpositive : ∀ x, 0 < w x) :
     IsOpen (Set.range f) := by
   rw [isOpen_iff_forall_mem_open]
@@ -67,10 +69,10 @@ private theorem isOpen_range_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶
     apply pullback.hom_ext
     · simp [h]
     · simp [π]
-  have hopen : IsOpenImmersion (pullback.lift h π hcomm) := by
+  have hopen : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π hcomm) := by
     rw [hlift]
     infer_instance
-  have hfinite : IsFinite π := Nbh.spec.1
+  have hfinite : AlgebraicGeometry.IsFinite π := Nbh.spec.1
   obtain ⟨v, hv, -⟩ := Nbh.spec.2.1
   have hsumpos : 0 < separableDegreeWeightedFiberSum π (w ∘ h) U.point :=
     separableDegreeWeightedFiberSum_pos π (fun t ↦ π.finite_preimage_singleton t) (w ∘ h)
@@ -98,13 +100,13 @@ private theorem isOpen_range_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶
     obtain ⟨a, ha⟩ := hNrange hzN
     refine ⟨h a, ?_⟩
     have hcompapp : f (h a) = U.toBase (π a) := by
-      simpa only [Scheme.Hom.comp_apply] using congrArg (fun q : ↑V ⟶ Y => q a) hcomm
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : ↑V ⟶ Y => q a) hcomm
     rwa [hcompapp, ha]
   exact ⟨U.toBase '' N, himage, U.toBase.isOpenMap N hNopen, ⟨U.point, rfl, U.map_point⟩⟩
 
 /-- A locally quasi-finite morphism with an everywhere positive weighting is an open map. -/
-private theorem isOpenMap_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {w : X → ℤ}
+private theorem isOpenMap_of_positive_weighting {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] {w : X → ℤ}
     (hw : IsWeighting f w) (hpositive : ∀ x, 0 < w x) : IsOpenMap f := by
   intro s hs
   let O : X.Opens := ⟨s, hs⟩
@@ -123,11 +125,11 @@ private theorem isOpenMap_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- **Stacks Project, Tag 0F3C.** A locally quasi-finite morphism carrying an everywhere
 positive weighting is universally open. -/
 @[stacks 0F3C]
-theorem universallyOpen_of_positive_weighting {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+theorem universallyOpen_of_positive_weighting {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     {w : X → ℤ} (hw : IsWeighting f w) (hpositive : ∀ x : X, 0 < w x) :
-    UniversallyOpen f := by
-  rw [universallyOpen_iff]
+    AlgebraicGeometry.UniversallyOpen f := by
+  rw [AlgebraicGeometry.universallyOpen_iff]
   refine MorphismProperty.universally_mk' _ f ?_
   intro T g _
   have hw' : IsWeighting (pullback.fst g f) (w ∘ pullback.snd g f) :=
@@ -136,3 +138,4 @@ theorem universallyOpen_of_positive_weighting {X Y : Scheme.{u}}
     fun x ↦ hpositive (pullback.snd g f x)
 
 end AlgebraicGeometry
+end Stacks

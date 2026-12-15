@@ -45,15 +45,17 @@ fibre products with varying `k` are the base change of `{Wⱼₖ ⟶ Vⱼ ×_Y Z
 * [Stacks Project, Tag 0GBD](https://stacks.math.columbia.edu/tag/0GBD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart cover of the fibre product -/
 
@@ -64,11 +66,11 @@ fibre product `U ×_V W` is the base change of the chart `b : W ⟶ V ×_Y Z`, b
 `U ×_V W`. -/
 private theorem exists_comparison_isPullback_chartPullbackMap
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y) {V U : FppfSheaf B S hS}
-    (v : V ⟶ Y) (a : U ⟶ pullback v f) :
-    ∃ cmp : pullback (a ≫ pullback.snd v f) (pullback.fst f g) ⟶ pullback v g,
-      ∀ {W : FppfSheaf B S hS} (b : W ⟶ pullback v g),
-        ∃ lift : pullback (a ≫ pullback.fst v f) (b ≫ pullback.fst v g) ⟶
-            pullback (a ≫ pullback.snd v f) (pullback.fst f g),
+    (v : V ⟶ Y) (a : U ⟶ Limits.pullback v f) :
+    ∃ cmp : Limits.pullback (a ≫ pullback.snd v f) (pullback.fst f g) ⟶ Limits.pullback v g,
+      ∀ {W : FppfSheaf B S hS} (b : W ⟶ Limits.pullback v g),
+        ∃ lift : Limits.pullback (a ≫ pullback.fst v f) (b ≫ pullback.fst v g) ⟶
+            Limits.pullback (a ≫ pullback.snd v f) (pullback.fst f g),
           IsPullback (pullback.snd (a ≫ pullback.fst v f) (b ≫ pullback.fst v g)) lift b cmp ∧
             lift ≫ pullback.snd (a ≫ pullback.snd v f) (pullback.fst f g) =
               chartPullbackMap B S hS f g v a b := by
@@ -116,12 +118,12 @@ private theorem isLocallySurjective_sigmaDesc_reindex
     [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
     {Λ Λ' : Type (u + 1)} (e : Λ' → Λ) {A : Λ → FppfSheaf B S hS} {F : FppfSheaf B S hS}
     (c : ∀ l, A l ⟶ F)
-    (h : Sheaf.IsLocallySurjective (Sigma.desc fun l' ↦ c (e l'))) :
-    Sheaf.IsLocallySurjective (Sigma.desc c) := by
+    (h : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun l' ↦ c (e l'))) :
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) := by
   rw [Sheaf.isLocallySurjective_iff_epi] at h ⊢
   constructor
   intro T α β hab
-  refine (cancel_epi (Sigma.desc fun l' ↦ c (e l'))).1 (Sigma.hom_ext _ _ fun l' ↦ ?_)
+  refine (cancel_epi (Limits.Sigma.desc fun l' ↦ c (e l'))).1 (Sigma.hom_ext _ _ fun l' ↦ ?_)
   simpa only [← Category.assoc, Sigma.ι_comp_desc] using Sigma.ι A (e l') ≫= hab
 
 /-- **The surjectivity assertion of Definition 0AIM for the chart cover of `X ×_Y Z`.** Let
@@ -138,29 +140,29 @@ theorem isLocallySurjective_sigmaDesc_chartPullbackMap
     [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y)
     {J : Type (u + 1)} {V : J → FppfSheaf B S hS} (v : ∀ j, V j ⟶ Y)
-    (hv : Sheaf.IsLocallySurjective (Sigma.desc v))
+    (hv : Sheaf.IsLocallySurjective (Limits.Sigma.desc v))
     {I : J → Type (u + 1)} {U : ∀ j, I j → FppfSheaf B S hS}
-    (a : ∀ j i, U j i ⟶ pullback (v j) f)
-    (ha : ∀ j, Sheaf.IsLocallySurjective (Sigma.desc (a j)))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f)
+    (ha : ∀ j, Sheaf.IsLocallySurjective (Limits.Sigma.desc (a j)))
     {K : J → Type (u + 1)} {W : ∀ j, K j → FppfSheaf B S hS}
-    (b : ∀ j k, W j k ⟶ pullback (v j) g)
-    (hb : ∀ j, Sheaf.IsLocallySurjective (Sigma.desc (b j))) :
-    Sheaf.IsLocallySurjective (Sigma.desc fun p : Σ j, I j × K j ↦
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g)
+    (hb : ∀ j, Sheaf.IsLocallySurjective (Limits.Sigma.desc (b j))) :
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun p : Σ j, I j × K j ↦
       chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2)) := by
-  have hX : Sheaf.IsLocallySurjective (Sigma.desc fun q : Σ j, I j ↦
+  have hX : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun q : Σ j, I j ↦
       a q.1 q.2 ≫ pullback.snd (v q.1) f) :=
-    Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (v j) f) a
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hv) ha
-  have hm : Sheaf.IsLocallySurjective (Sigma.desc fun q : Σ j, I j ↦
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (v j) f) a
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hv) ha
+  have hm : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun q : Σ j, I j ↦
       pullback.snd (a q.1 q.2 ≫ pullback.snd (v q.1) f) (pullback.fst f g)) :=
-    Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f g) _ hX
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f g) _ hX
   choose cmp hcmp using fun q : Σ j, I j ↦
     exists_comparison_isPullback_chartPullbackMap B S hS f g (v q.1) (a q.1 q.2)
   choose lift hlift hliftsnd using fun (q : Σ j, I j) (k : K q.1) ↦ hcmp q (b q.1 k)
-  have hk : ∀ q : Σ j, I j, Sheaf.IsLocallySurjective (Sigma.desc fun k : K q.1 ↦
+  have hk : ∀ q : Σ j, I j, Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k : K q.1 ↦
       lift q k) := fun q ↦
     isLocallySurjective_sigmaDesc_of_isPullback B S hS (cmp q) (hlift q) (hb q.1)
-  have hcomp := Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
+  have hcomp := CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
     (fun q : Σ j, I j ↦
       pullback.snd (a q.1 q.2 ≫ pullback.snd (v q.1) f) (pullback.fst f g))
     lift hm hk
@@ -185,16 +187,16 @@ theorem exists_affineEtaleCover_chartFactorization_pullback_snd
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j)) :
-    ∃ (Λ : Type (u + 1)) (T N : Λ → FppfSheaf B S hS) (c : ∀ l, T l ⟶ pullback f g)
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j)) :
+    ∃ (Λ : Type (u + 1)) (T N : Λ → FppfSheaf B S hS) (c : ∀ l, T l ⟶ Limits.pullback f g)
       (t : ∀ l, T l ⟶ N l) (w : ∀ l, N l ⟶ Z),
       IsAffineEtaleCover B S hS T c ∧ (∀ l, IsAffineFormalAlgebraicSpace B S hS (N l)) ∧
         (∀ l, IsRepresentableEtale B S hS (w l)) ∧
           ∀ l, c l ≫ pullback.snd f g = t l ≫ w l := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  refine ⟨Σ j, I j × K j, fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+  refine ⟨Σ j, I j × K j, fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ W p.1 p.2.2,
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
@@ -218,3 +220,4 @@ theorem exists_affineEtaleCover_chartFactorization_pullback_snd
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -49,14 +49,16 @@ of the cotangent complex of `B'` is that of `B` tensored up to `B'`.
 * [Stacks Project, Tag 08R2](https://stacks.math.columbia.edu/tag/08R2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ChangeOfRings
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -169,3 +171,4 @@ theorem isIso_squareHomologyExtendScalarsMap_of_etale (hB : sq.map.Etale)
 end CommAlgCat
 
 end
+end Stacks

@@ -51,10 +51,11 @@ of the target local ring is the residue field of its unique minimal prime.
 
 public section
 
-open AlgebraicGeometry
-open IsLocalRing
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry
+open _root_.IsLocalRing
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -359,7 +360,7 @@ private theorem isHenselization_residueField_of_strictHenselization
     (Rsh : Type u) [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     [IsLocalHom (algebraMap R Rsh)]
     (hsh : Stacks.StrictHenselization.IsStrictHenselization R κ Rsh) :
-    IsHenselization R (ResidueField Rsh) Rsh :=
+    Stacks.IsLocalRing.IsHenselization R (ResidueField Rsh) Rsh :=
   ⟨hsh.henselian, hsh.isFilteredColimitEtale, RingEquiv.refl _, fun _ => rfl⟩
 
 private theorem isSepClosure_idealResidueField_of_isSepClosure
@@ -645,3 +646,4 @@ private theorem exists_localAlgHom_of_strictHenselization
   exact ⟨hom, hlocal⟩
 
 end AlgebraicGeometry
+end Stacks

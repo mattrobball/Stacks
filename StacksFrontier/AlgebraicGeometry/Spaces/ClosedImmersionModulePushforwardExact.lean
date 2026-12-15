@@ -49,19 +49,21 @@ in the assertion that `i_*` preserves epimorphisms.
 * [Stacks Project, Tag 0A4K](https://stacks.math.columbia.edu/tag/0A4K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS}
 
 /-- A surjection of `𝒪_Z`-modules has surjective direct image along a closed immersion
@@ -110,3 +112,4 @@ theorem shortExact_map_modulePushforward_of_isClosedImmersion (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

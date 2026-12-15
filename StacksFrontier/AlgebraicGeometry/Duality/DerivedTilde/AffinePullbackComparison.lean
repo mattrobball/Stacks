@@ -139,15 +139,15 @@ ringed-space spelling happens once, inside `tildeDerivedPullbackComparison`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 universe w₁ w₂ u
 
@@ -206,34 +206,34 @@ variable (R S : CommRingCat.{u}) (f : R ⟶ S)
 -- `StacksFrontier/AlgebraicGeometry/Scheme/QuasiCoherent/AffineTildeComplexes.lean`, so without it
 -- the many other `(ModuleCat.extendScalars _).Additive` instances in this file's import closure,
 -- all declared later, outrank it and are chosen instead.
-attribute [local instance 10000] extendScalarsSpec_additive
+attribute [local instance 10000] Stacks.AlgebraicGeometry.extendScalarsSpec_additive
 
 /-- `M^• ↦ f^*(M̃^•)`, degreewise, followed by localisation. -/
-abbrev tildePullbackComplex :
+abbrev _root_.Stacks.AlgebraicGeometry.tildePullbackComplex :
     CochainComplex (ModuleCat.{u} R) ℤ ⥤ DerivedCategory (Spec S).Modules :=
   (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
     (Scheme.Modules.pullback (Spec.map f)).mapHomologicalComplex
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Q
 
 /-- `M^• ↦ (S ⊗_R M^•)~`, degreewise, followed by localisation. -/
-abbrev extendScalarsTildeComplex :
+abbrev _root_.Stacks.AlgebraicGeometry.extendScalarsTildeComplex :
     CochainComplex (ModuleCat.{u} R) ℤ ⥤ DerivedCategory (Spec S).Modules :=
   (ModuleCat.extendScalars.{u, u, u} f.hom).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
     (tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q
 
 /-- `tildePullbackComplexIso` after localisation: the two degreewise functors into
 `D(𝒪_{Spec S})` agree. -/
-def tildePullbackComplexCompQIso :
-    tildePullbackComplex R S f ≅ extendScalarsTildeComplex R S f :=
+def _root_.Stacks.AlgebraicGeometry.tildePullbackComplexCompQIso :
+    Stacks.AlgebraicGeometry.tildePullbackComplex R S f ≅ Stacks.AlgebraicGeometry.extendScalarsTildeComplex R S f :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (tildePullbackComplexIso R S f) DerivedCategory.Q ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.tildePullbackComplexIso R S f) DerivedCategory.Q ≪≫
     Functor.associator _ _ _
 
 /-! ### The two comparisons out of the localisation -/
 
 /-- Derived sheafification followed by derived pullback, read as degreewise sheafification
 followed by `Q ⋙ Lf^*`. -/
-def tildeDerivedPullbackFactor :
+def _root_.Stacks.AlgebraicGeometry.tildeDerivedPullbackFactor :
     DerivedCategory.Q ⋙ ((tilde.functor R).mapDerivedCategory ⋙
         Stacks.Duality.derivedPullback (Spec.map f)) ≅
       (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -244,48 +244,48 @@ def tildeDerivedPullbackFactor :
     Functor.associator _ _ _
 
 /-- The comparison from `Lf^* ∘ L~` to the degreewise `M^• ↦ f^*(M̃^•)`. -/
-def tildeDerivedPullbackComparison :
+def _root_.Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison :
     DerivedCategory.Q ⋙ ((tilde.functor R).mapDerivedCategory ⋙
-        Stacks.Duality.derivedPullback (Spec.map f)) ⟶ tildePullbackComplex R S f :=
-  (tildeDerivedPullbackFactor R S f).hom ≫
+        Stacks.Duality.derivedPullback (Spec.map f)) ⟶ Stacks.AlgebraicGeometry.tildePullbackComplex R S f :=
+  (Stacks.AlgebraicGeometry.tildeDerivedPullbackFactor R S f).hom ≫
     Functor.whiskerLeft ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ))
       (derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom)
 
 /-- Degreewise extension of scalars followed by derived sheafification is the degreewise
 `M^• ↦ (S ⊗_R M^•)~`. -/
-def extendScalarsTildeFactor :
+def _root_.Stacks.AlgebraicGeometry.extendScalarsTildeFactor :
     extensionOfScalarsComplexGeneral.{u, u, u} f.hom ⋙
-        (tilde.functor S).mapDerivedCategory ≅ extendScalarsTildeComplex R S f :=
+        (tilde.functor S).mapDerivedCategory ≅ Stacks.AlgebraicGeometry.extendScalarsTildeComplex R S f :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft ((ModuleCat.extendScalars.{u, u, u} f.hom).mapHomologicalComplex
       (ComplexShape.up ℤ)) (tilde.functor S).mapDerivedCategoryFactors
 
 /-- The comparison from `L~ ∘ L(S ⊗_R -)` to the degreewise `M^• ↦ (S ⊗_R M^•)~`. -/
-def extendScalarsTildeComparison :
+def _root_.Stacks.AlgebraicGeometry.extendScalarsTildeComparison :
     DerivedCategory.Q ⋙ ((totalDerivedExtensionScalars.{u, u, u} f.hom).functor ⋙
-        (tilde.functor S).mapDerivedCategory) ⟶ extendScalarsTildeComplex R S f :=
+        (tilde.functor S).mapDerivedCategory) ⟶ Stacks.AlgebraicGeometry.extendScalarsTildeComplex R S f :=
   (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight (totalDerivedExtensionScalars.{u, u, u} f.hom).comparison
       (tilde.functor S).mapDerivedCategory ≫
-    (extendScalarsTildeFactor R S f).hom
+    (Stacks.AlgebraicGeometry.extendScalarsTildeFactor R S f).hom
 
 /-! ### Both sides are total left derived functors -/
 
 /-- **Degreewise sheafification carries K-flat complexes to K-flat complexes.** This is the one
 input of the affine comparison below beyond the derived-functor formalism; it is proved as
 `Stacks.TildeStalk.kFlatTilde`, see the discussion at the head of this file. -/
-abbrev KFlatTilde (R : CommRingCat.{u}) : Prop :=
-  ∀ K : CochainComplex (ModuleCat.{u} R) ℤ, CochainComplex.KFlat.{u, u} K →
+abbrev _root_.Stacks.AlgebraicGeometry.KFlatTilde (R : CommRingCat.{u}) : Prop :=
+  ∀ K : CochainComplex (ModuleCat.{u} R) ℤ, Stacks.CochainComplex.KFlat.{u, u} K →
     Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex (Spec R).toRingedSpace
       (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
 
 /-- **`L~ ∘ L(S ⊗_R -)` is the total left derived functor of `M^• ↦ (S ⊗_R M^•)~`.** A K-flat
 complex computes derived extension of scalars, and derived sheafification preserves
 isomorphisms. -/
-theorem isLeftDerivedFunctor_extendScalarsTilde :
+theorem _root_.Stacks.AlgebraicGeometry.isLeftDerivedFunctor_extendScalarsTilde :
     ((totalDerivedExtensionScalars.{u, u, u} f.hom).functor ⋙
         (tilde.functor S).mapDerivedCategory).IsLeftDerivedFunctor
-      (extendScalarsTildeComparison R S f)
+      (Stacks.AlgebraicGeometry.extendScalarsTildeComparison R S f)
       (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)) := by
   refine isLeftDerivedFunctor_of_isIso_on_kFlat _
     ((ModuleCat.extendScalars.{u, u, u} f.hom).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -294,7 +294,7 @@ theorem isLeftDerivedFunctor_extendScalarsTilde :
       (mapHomologicalComplexCompFactors _ _ _
         (DerivedCategory.quotientCompQhIso (Spec S).Modules))) _ _ (fun K hK => ?_)
   have := (totalDerivedExtensionScalars.{u, u, u} f.hom).comparison_isIso_of_kFlat K hK
-  dsimp only [extendScalarsTildeComparison]
+  dsimp only [Stacks.AlgebraicGeometry.extendScalarsTildeComparison]
   simp only [NatTrans.comp_app, Functor.whiskerRight_app]
   infer_instance
 
@@ -302,10 +302,10 @@ theorem isLeftDerivedFunctor_extendScalarsTilde :
 sheafification preserves K-flatness (`Stacks.TildeStalk.kFlatTilde`), so on `M̃^•` with `M^•`
 K-flat the derived-pullback comparison is invertible, by
 `Stacks.Cohomology.KFlatDerivedPullback.isIso_derivedPullbackComparison_app_of_kFlat`. -/
-theorem isLeftDerivedFunctor_tildeDerivedPullback :
+theorem _root_.Stacks.AlgebraicGeometry.isLeftDerivedFunctor_tildeDerivedPullback :
     ((tilde.functor R).mapDerivedCategory ⋙
         Stacks.Duality.derivedPullback (Spec.map f)).IsLeftDerivedFunctor
-      (tildeDerivedPullbackComparison R S f)
+      (Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison R S f)
       (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)) := by
   refine isLeftDerivedFunctor_of_isIso_on_kFlat _
     ((tilde.functor R).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -314,9 +314,9 @@ theorem isLeftDerivedFunctor_tildeDerivedPullback :
     (mapHomologicalComplexCompFactors _ _ _
       (mapHomologicalComplexCompFactors _ _ _
         (DerivedCategory.quotientCompQhIso (Spec S).Modules))) _ _ (fun K hK => ?_)
-  have h1 : IsIso ((tildeDerivedPullbackFactor R S f).hom.app K) :=
-    ((tildeDerivedPullbackFactor R S f).app K).isIso_hom
-  dsimp only [tildeDerivedPullbackComparison]
+  have h1 : IsIso ((Stacks.AlgebraicGeometry.tildeDerivedPullbackFactor R S f).hom.app K) :=
+    ((Stacks.AlgebraicGeometry.tildeDerivedPullbackFactor R S f).app K).isIso_hom
+  dsimp only [Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison]
   rw [NatTrans.comp_app]
   refine @IsIso.comp_isIso _ _ _ _ _ _ _ h1 ?_
   exact isIso_derivedPullbackComplexComparison_app_of_kFlat
@@ -332,33 +332,33 @@ naturally isomorphic to derived extension of scalars followed by derived sheafif
 
 Both sides are total left derived functors of degreewise constructions which agree by
 Stacks 01I9, so this is the uniqueness of the total left derived functor. -/
-def affinePullbackComparison :
+def _root_.Stacks.AlgebraicGeometry.affinePullbackComparison :
     (tilde.functor R).mapDerivedCategory ⋙ Stacks.Duality.derivedPullback (Spec.map f) ≅
       (totalDerivedExtensionScalars.{u, u, u} f.hom).functor ⋙
         (tilde.functor S).mapDerivedCategory :=
-  have := isLeftDerivedFunctor_extendScalarsTilde R S f
-  have := isLeftDerivedFunctor_tildeDerivedPullback R S f
-  Functor.leftDerivedNatIso _ _ (tildeDerivedPullbackComparison R S f)
-    (extendScalarsTildeComparison R S f)
+  have := Stacks.AlgebraicGeometry.isLeftDerivedFunctor_extendScalarsTilde R S f
+  have := Stacks.AlgebraicGeometry.isLeftDerivedFunctor_tildeDerivedPullback R S f
+  Functor.leftDerivedNatIso _ _ (Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison R S f)
+    (Stacks.AlgebraicGeometry.extendScalarsTildeComparison R S f)
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ))
-    (tildePullbackComplexCompQIso R S f)
+    (Stacks.AlgebraicGeometry.tildePullbackComplexCompQIso R S f)
 
 /-- **Stacks 08DW, part (2): the canonical normalisation.** On every complex of `R`-modules the
 affine comparison is pinned by the two derived-functor comparisons and the ordinary
 affine-pullback isomorphism of Stacks 01I9. The type of `affinePullbackComparison` alone would
 not distinguish it from its negative, so this equation is part of the statement. -/
-theorem affinePullbackComparison_fac
+theorem _root_.Stacks.AlgebraicGeometry.affinePullbackComparison_fac
     (M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (affinePullbackComparison R S f).hom.app (DerivedCategory.Q.obj M) ≫
-        (extendScalarsTildeComparison R S f).app M =
-      (tildeDerivedPullbackComparison R S f).app M ≫
-        (tildePullbackComplexCompQIso R S f).hom.app M := by
-  have := isLeftDerivedFunctor_extendScalarsTilde R S f
-  have := isLeftDerivedFunctor_tildeDerivedPullback R S f
-  exact Functor.leftDerivedNatTrans_app _ _ (tildeDerivedPullbackComparison R S f)
-    (extendScalarsTildeComparison R S f)
+    (Stacks.AlgebraicGeometry.affinePullbackComparison R S f).hom.app (DerivedCategory.Q.obj M) ≫
+        (Stacks.AlgebraicGeometry.extendScalarsTildeComparison R S f).app M =
+      (Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison R S f).app M ≫
+        (Stacks.AlgebraicGeometry.tildePullbackComplexCompQIso R S f).hom.app M := by
+  have := Stacks.AlgebraicGeometry.isLeftDerivedFunctor_extendScalarsTilde R S f
+  have := Stacks.AlgebraicGeometry.isLeftDerivedFunctor_tildeDerivedPullback R S f
+  exact Functor.leftDerivedNatTrans_app _ _ (Stacks.AlgebraicGeometry.tildeDerivedPullbackComparison R S f)
+    (Stacks.AlgebraicGeometry.extendScalarsTildeComparison R S f)
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ))
-    (tildePullbackComplexCompQIso R S f).hom M
+    (Stacks.AlgebraicGeometry.tildePullbackComplexCompQIso R S f).hom M
 
 end AlgebraicGeometry
 

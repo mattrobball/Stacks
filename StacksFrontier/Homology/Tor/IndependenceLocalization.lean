@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.Tor.Independence
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -28,11 +29,12 @@ is regarded as an `A ⊗[R] B`-module along the canonical ring map
 * [The Stacks Project, Tag 08HX](https://stacks.math.columbia.edu/tag/08HX)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe u
 
@@ -259,3 +261,4 @@ theorem localizedModuleTorEquiv_mk_one
 end RingTheory.TorIndependence
 
 end
+end Stacks

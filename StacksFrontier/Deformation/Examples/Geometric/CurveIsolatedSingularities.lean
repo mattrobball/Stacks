@@ -59,7 +59,8 @@ first map would land in a product with two copies of one factor and could not be
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -202,3 +203,4 @@ theorem isSmooth_localRingFunctors_and_chain [IsSeparated X.hom] [LocallyOfFinit
 end Curve
 
 end Deformation.Examples
+end Stacks

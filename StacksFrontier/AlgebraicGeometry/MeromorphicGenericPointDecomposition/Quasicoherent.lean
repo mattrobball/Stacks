@@ -25,34 +25,36 @@ when it contains `η` and empty otherwise.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical morphism from the spectrum of the local ring at a generic point of an
 irreducible component is an affine morphism: the preimage of an open set is everything if the
 generic point lies in it, and empty otherwise. -/
 instance isAffineHom_fromSpecStalk_of_mem_genericPoints (η : genericPoints X) :
-    IsAffineHom (X.fromSpecStalk η.val) :=
+    AlgebraicGeometry.IsAffineHom (X.fromSpecStalk η.val) :=
   Stacks.AlgebraicGeometry.MeromorphicQuasicoherent.isAffineHom_fromSpecStalk η.property
 
 /-! ### Restriction to an open commutes with products -/
 
 /-- The comparison map from the restriction of a product to the product of the restrictions. -/
-noncomputable def restrictPiComparison {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+noncomputable def restrictPiComparison {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
     {ι : Type u} (N : ι → X.Modules) :
     (∏ᶜ N).restrict f ⟶ ∏ᶜ fun i ↦ (N i).restrict f :=
-  Pi.lift fun i ↦ (Scheme.Modules.restrictFunctor f).map (Pi.π N i)
+  Pi.lift fun i ↦ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (Pi.π N i)
 
 /-- On sections over `U`, the `i`-th component of the image of a section `x` of the restricted
 product under `restrictPiComparison` is the `i`-th component of `x`, viewed as a section of the
 product over the image open `f ''ᵁ U`. -/
-lemma modulesSectionsPiEquiv_restrictPiComparison {Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsOpenImmersion f] {ι : Type u} (N : ι → X.Modules) (U : Y.Opens)
+lemma modulesSectionsPiEquiv_restrictPiComparison {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion f] {ι : Type u} (N : ι → X.Modules) (U : Y.Opens)
     (x : ToType ((modulesSectionsFunctor Y U).obj ((∏ᶜ N).restrict f))) (i : ι) :
     modulesSectionsPiEquiv (fun i ↦ (N i).restrict f) U
         (((restrictPiComparison f N).app U) x) i =
@@ -62,18 +64,18 @@ lemma modulesSectionsPiEquiv_restrictPiComparison {Y : Scheme.{u}} (f : Y ⟶ X)
   have h : (modulesSectionsFunctor Y U).map (restrictPiComparison f N) ≫
       (modulesSectionsFunctor Y U).map (Pi.π (fun i ↦ (N i).restrict f) i) =
       (modulesSectionsFunctor Y U).map
-        ((Scheme.Modules.restrictFunctor f).map (Pi.π N i)) := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (Pi.π N i)) := by
     rw [← Functor.map_comp]
     exact congrArg (modulesSectionsFunctor Y U).map
-      (Pi.lift_comp_π (fun i ↦ (Scheme.Modules.restrictFunctor f).map (Pi.π N i)) i)
+      (Pi.lift_comp_π (fun i ↦ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (Pi.π N i)) i)
   exact ConcreteCategory.congr_hom h x
 
 /-- Restriction to an open subscheme commutes with products: the comparison map is an
 isomorphism, because on sections both sides are the families of sections of the factors over
 the image open. -/
-lemma isIso_restrictPiComparison {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+lemma isIso_restrictPiComparison {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
     {ι : Type u} (N : ι → X.Modules) : IsIso (restrictPiComparison f N) := by
-  rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
   intro U
   rw [ConcreteCategory.isIso_iff_bijective]
   set e := modulesSectionsPiEquiv (fun i ↦ (N i).restrict f) U with he
@@ -86,7 +88,7 @@ lemma isIso_restrictPiComparison {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion
   exact ⟨a, e.injective ((hcomp a).trans ha)⟩
 
 /-- Restriction to an open subscheme commutes with products. -/
-noncomputable def restrictPiIso {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+noncomputable def restrictPiIso {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
     {ι : Type u} (N : ι → X.Modules) :
     (∏ᶜ N).restrict f ≅ ∏ᶜ fun i ↦ (N i).restrict f :=
   @asIso _ _ _ _ _ (isIso_restrictPiComparison f N)
@@ -118,3 +120,4 @@ noncomputable def piSubtypeIsoOfSubsingletonHom {C : Type*} [Category C] [HasZer
         Category.id_comp] }
 
 end AlgebraicGeometry
+end Stacks

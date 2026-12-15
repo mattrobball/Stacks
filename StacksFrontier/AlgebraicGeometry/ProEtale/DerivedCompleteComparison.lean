@@ -42,30 +42,32 @@ functor reflects the invertibility of `1 - l·shift` on `∏ K`.
 * [Stacks Project, Tag 091S](https://stacks.math.columbia.edu/tag/091S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ]
 
 /-- **The coefficients act through the constant ring sheaf.** The equivalence between sheaves of
 `Λ`-modules and sheaves of `\underline{Λ}`-modules carries multiplication by `l ∈ Λ` to
 multiplication by the section of `\underline{Λ}` given by `l`, on the sections over every
 object. -/
 theorem constantCoefficientModuleEquiv_functor_map_smul_id_val_app
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (l : Λ) (W : X.ProEt)
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (l : Λ) (W : X.ProEt)
     (z : ((constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj P).val.obj
       (op W)) :
     ((constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.map (l • 𝟙 P)).val.app
@@ -138,3 +140,4 @@ theorem isDerivedComplete_derivedModuleEquiv_inverse_obj (I : Ideal Λ)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -25,22 +25,24 @@ is a basis element in the proof of [Stacks, Tag 0G8J].
 * `AlgebraicGeometry.TopDegreeDifferential.exists_eq_globalSmul_of_ne_zero`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Duality (dualizingModule globalRingHom)
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeDifferential
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of k)) [IsProper h] [Smooth h]
-  [IrreducibleSpace Z] (σ : Spec (.of k) ⟶ Z) (hσ : σ ≫ h = 𝟙 _) (n : ℕ)
+variable {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h]
+  [IrreducibleSpace Z] (σ : AlgebraicGeometry.Spec (.of k) ⟶ Z) (hσ : σ ≫ h = 𝟙 _) (n : ℕ)
   (hd : topologicalKrullDim Z = n)
 
 include hσ hd in
@@ -48,10 +50,10 @@ include hσ hd in
 `n` over `k` with a rational point. -/
 theorem finrank_topForms_eq_one_of_section :
     Module.finrank k ((ModuleCat.restrictScalars (globalRingHom h)).obj
-      (((SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj
+      (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj
         (Scheme.Hom.relativeDifferentialForms h n))) = 1 := by
   have hequi := TopologicalSpace.Equidimensional.of_preirreducibleSpace Z
-  have : SmoothOfRelativeDimension n h :=
+  have : AlgebraicGeometry.SmoothOfRelativeDimension n h :=
     smoothOfRelativeDimension_of_equidimensional k h hequi n hd
   obtain ⟨-, hrank⟩ := finiteDimensional_and_finrank_eq h
     (isCohenMacaulay_of_syntomic_over_field h (syntomic_of_smooth _)) hequi n hd
@@ -71,7 +73,7 @@ theorem exists_eq_globalSmul_of_ne_zero
   let E := (Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
     Z.ringCatSheaf ⊤ n).app F
   let V := (ModuleCat.restrictScalars (globalRingHom h)).obj
-    (((SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj F)
+    (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj F)
   let v₀ : V := E.inv x₀
   have hv₀ : v₀ ≠ 0 := fun h0 => hx₀ <| by
     simpa [v₀, Iso.inv_hom_id_apply] using (congrArg E.hom.hom h0).trans (map_zero _)
@@ -95,3 +97,4 @@ theorem exists_eq_globalSmul_of_ne_zero
 end AlgebraicGeometry.TopDegreeDifferential
 
 end
+end Stacks

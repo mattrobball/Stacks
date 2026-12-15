@@ -34,10 +34,11 @@ In the namespace `Crystalline.GlobalCrystallineSituation`:
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -54,7 +55,7 @@ morphism of `CRIS(X/S)` with affine ambient schemes is bijective**:
 `Γ(T', 𝒪_{T'}) ⊗_{Γ(T, 𝒪_T)} F(U, T, δ) ≅ F(U', T', δ')`,  `t ⊗ s ↦ t · g^* s`. -/
 theorem bijective_extensionSectionsMapAlong_of_isQuasicoherentOnSite
     [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.scheme]
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     Function.Bijective (extensionSectionsMapAlong M g) := by
   have : (ambientSchemeModules M A).IsQuasicoherent :=
     isQuasicoherent_ambientModuleRestriction
@@ -114,7 +115,7 @@ morphism of `CRIS(X/S)` with affine ambient schemes, as a linear equivalence ove
 `Γ(T', 𝒪_{T'}) ⊗_{Γ(T, 𝒪_T)} F(U, T, δ) ≃ F(U', T', δ')`,  `t ⊗ s ↦ t · g^* s`. -/
 def extensionSectionsLinearEquivAlong
     [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.scheme]
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     ringAlong g ⊗[crysSheafRing S A] M.val.obj (op A) ≃ₗ[ringAlong g] M.val.obj (op A') :=
   LinearEquiv.ofBijective (extensionSectionsLinearMapAlong M g)
     (bijective_extensionSectionsMapAlong_of_isQuasicoherentOnSite M g hM)
@@ -124,7 +125,7 @@ tensor. -/
 @[simp]
 theorem extensionSectionsLinearEquivAlong_tmul
     [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.scheme]
-    (hM : M.IsQuasicoherentOnSite) (t : ringAlong g) (s : M.val.obj (op A)) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (t : ringAlong g) (s : M.val.obj (op A)) :
     extensionSectionsLinearEquivAlong M g hM (t ⊗ₜ[crysSheafRing S A] s) =
       siteRingAlong g t • moduleSiteRestrict M g s :=
   extensionSectionsMapAlong_tmul M g t s
@@ -134,3 +135,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

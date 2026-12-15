@@ -31,9 +31,11 @@ twisting sheaf of integral projective space is indexed by it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,9 +50,10 @@ noncomputable abbrev projectiveTwist {R : Type u} [CommRing R] (n : ℕ)
   let X := projectiveSpaceOverRing n (.of R)
   exact (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-        (X.ringCatSheaf.property)⟩).obj (F)).obj (((Scheme.Modules.pullback
-      (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+        (X.ringCatSheaf.property)⟩).obj (F)).obj (((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
       (ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d))))
 
 end AlgebraicGeometry
+end Stacks

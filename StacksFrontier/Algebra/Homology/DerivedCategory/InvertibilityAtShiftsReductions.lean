@@ -54,15 +54,17 @@ because `M` placed in degree `k` is `M` placed in degree zero shifted by `-k`.
 * [Stacks Project, Tag 014A](https://stacks.math.columbia.edu/tag/014A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u v' u'
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
-open DerivedCategory ObjectProperty
+open _root_.DerivedCategory _root_.CategoryTheory.ObjectProperty
 
 section Locus
 
@@ -174,22 +176,22 @@ theorem isIso_app_of_isGE_of_isIso_app_singleFunctor (c : ℤ)
   let t : ℤ := max (q + 1 - c) (a + 1)
   have hT := TStructure.t.triangleLTGE_distinguished t K
   have hU : isoLocusAtShifts η ((TStructure.t.truncLT t).obj K) := by
-    refine (isoLocusAtShifts η).prop_of_isGE_of_isLE a (t - 1 - a).toNat _ inferInstance ?_
+    refine (CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE (isoLocusAtShifts η) a (t - 1 - a).toNat _ inferInstance) ?_
       fun p hp₁ hp₂ ↦ isoLocusAtShifts_singleFunctor_obj η (hsingle _) 0
     rw [Int.toNat_of_nonneg (by omega : 0 ≤ t - 1 - a)]
     exact TStructure.t.isLE_truncLT_obj K t (a + (t - 1 - a)) (by omega)
   have hV : ((TStructure.t.truncGE t).obj K).IsGE t := inferInstance
   have h₁ : IsIso ((homologyFunctor D q).map (H₁.map ((TStructure.t.truncLTι t).app K))) :=
-    isIso_homologyMap_mor₁_of_isGE₃ _ (H₁.map_distinguished _ hT) q (t + c)
+    Stacks.DerivedCategory.isIso_homologyMap_mor₁_of_isGE₃ _ (H₁.map_distinguished _ hT) q (t + c)
       (hH₁ _ t hV) (by omega)
   have h₂ : IsIso ((homologyFunctor D q).map (H₂.map ((TStructure.t.truncLTι t).app K))) :=
-    isIso_homologyMap_mor₁_of_isGE₃ _ (H₂.map_distinguished _ hT) q (t + c)
+    Stacks.DerivedCategory.isIso_homologyMap_mor₁_of_isGE₃ _ (H₂.map_distinguished _ hT) q (t + c)
       (hH₂ _ t hV) (by omega)
   have : IsIso (η.app ((TStructure.t.truncLT t).obj K)) := isIso_app_of_isoLocusAtShifts η hU
   exact isIso_homologyMap_app_of_isIso_source η ((TStructure.t.truncLTι t).app K) q h₁ h₂
     inferInstance
 
-open StacksDraft.StupidTruncation HomologicalComplex ComplexShape in
+open StacksDraft.StupidTruncation _root_.HomologicalComplex ComplexShape in
 /-- The stupid truncations `σ^{≤M}K` of a complex `K` vanishing below `a` lie in the
 invertibility locus at all shifts of `η`, as soon as every term of `K` placed in any single degree
 does: `σ^{≤a-1}K` is zero, and `σ^{≤p}K` is an extension of `σ^{≤p-1}K` by `Kᵖ` placed in degree
@@ -215,7 +217,7 @@ theorem isoLocusAtShifts_stupidTruncLE (K : CochainComplex C ℤ) (a : ℤ) [K.I
     exact (isoLocusAtShifts η).ext_of_isTriangulatedClosed₂ _
       (triangleOfSES_distinguished hS) (isoLocusAtShifts_singleFunctor_obj η (hsingle _) _) ih
 
-open StacksDraft.StupidTruncation HomologicalComplex ComplexShape in
+open StacksDraft.StupidTruncation _root_.HomologicalComplex ComplexShape in
 /-- **Invertibility on a bounded below complex, from invertibility on its terms** — the reduction
 along stupid truncations of [Stacks, Tag 0F1J], for a natural transformation with no assumed
 compatibility with the shift. Let `K` be a complex vanishing below `a`, let `η` be invertible at
@@ -238,11 +240,11 @@ theorem isIso_app_Q_obj_of_isIso_app_singleFunctor_X (K : CochainComplex C ℤ) 
   have hT := triangleOfSES_distinguished (stupidTruncGELEShortComplex_shortExact K N)
   have h₁ : IsIso ((homologyFunctor D q).map (H₁.map
       (Q.map (K.πStupidTrunc (embeddingUpIntLE (N - 1)))))) :=
-    isIso_homologyMap_mor₂_of_isGE₁ _ (H₁.map_distinguished _ hT) q (N + c) (hbound₁ N)
+    Stacks.DerivedCategory.isIso_homologyMap_mor₂_of_isGE₁ _ (H₁.map_distinguished _ hT) q (N + c) (hbound₁ N)
       (by omega)
   have h₂ : IsIso ((homologyFunctor D q).map (H₂.map
       (Q.map (K.πStupidTrunc (embeddingUpIntLE (N - 1)))))) :=
-    isIso_homologyMap_mor₂_of_isGE₁ _ (H₂.map_distinguished _ hT) q (N + c) (hbound₂ N)
+    Stacks.DerivedCategory.isIso_homologyMap_mor₂_of_isGE₁ _ (H₂.map_distinguished _ hT) q (N + c) (hbound₂ N)
       (by omega)
   have hloc := isoLocusAtShifts_stupidTruncLE η K a hsingle (N - a).toNat
   have hNa : a - 1 + (((N - a).toNat : ℕ) : ℤ) = N - 1 := by omega
@@ -255,3 +257,4 @@ theorem isIso_app_Q_obj_of_isIso_app_singleFunctor_X (K : CochainComplex C ℤ) 
 end CategoryTheory.NatTrans
 
 end
+end Stacks

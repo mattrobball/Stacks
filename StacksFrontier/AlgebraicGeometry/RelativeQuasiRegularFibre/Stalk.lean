@@ -69,11 +69,11 @@ presentation. A quasi-regular sequence `f` in the maximal ideal of `T` for which
 `R → T → T/(f)` is flat is a regular sequence in `T`. -/
 theorem isRegular_of_isQuasiRegular_of_flat_quotient_hom {R T : Type u} [CommRing R] [CommRing T]
     [IsLocalRing R] [IsLocalRing T] (φ : R →+* T) [IsLocalHom φ] (hflat : φ.Flat)
-    (heft : φ.EssFiniteType) (hefp : φ.EssentiallyOfFinitePresentation) {r : ℕ} (f : Fin r → T)
+    (heft : φ.EssFiniteType) (hefp : (RingHom.EssentiallyOfFinitePresentation φ)) {r : ℕ} (f : Fin r → T)
     (hmem : ∀ i, f i ∈ IsLocalRing.maximalIdeal T)
-    (hqr : IsQuasiRegular T (List.ofFn f))
+    (hqr : RingTheory.Sequence.IsQuasiRegular T (List.ofFn f))
     (hq : ((Ideal.Quotient.mk (Ideal.span (Set.range f))).comp φ).Flat) :
-    IsRegular T (List.ofFn f) := by
+    RingTheory.Sequence.IsRegular T (List.ofFn f) := by
   let : Algebra R T := φ.toAlgebra
   have : Module.Flat R T := hflat
   have : Algebra.EssFiniteType R T := heft
@@ -86,9 +86,9 @@ of `𝒪_{X, x}` whose quotient is flat over `𝒪_{S, p x}` is a regular sequen
 theorem isRegular_germ_of_isQuasiRegular {X S : Scheme.{u}} (p : X ⟶ S) [Flat p]
     [LocallyOfFinitePresentation p] (x : X) {r : ℕ} (f : Fin r → X.presheaf.stalk x)
     (hmem : ∀ i, f i ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x))
-    (hqr : IsQuasiRegular (X.presheaf.stalk x) (List.ofFn f))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn f))
     (hq : ((Ideal.Quotient.mk (Ideal.span (Set.range f))).comp (p.stalkMap x).hom).Flat) :
-    IsRegular (X.presheaf.stalk x) (List.ofFn f) :=
+    RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (List.ofFn f) :=
   have : IsLocalHom (p.stalkMap x).hom := p.toLRSHom.prop x
   isRegular_of_isQuasiRegular_of_flat_quotient_hom (p.stalkMap x).hom
     (AlgebraicGeometry.Flat.stalkMap p x)

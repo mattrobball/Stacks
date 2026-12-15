@@ -59,15 +59,17 @@ so the characterization of Stacks 0823 identifies it with `X'`.
 * [Stacks Project, Tag 035E](https://stacks.math.columbia.edu/tag/035E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
 
@@ -133,8 +135,8 @@ of schemes. -/
 theorem quasiCompact_quasiSeparated_toScheme_map_of_iso {X₀ Y₀ : BigFppfOver B S hS}
     (eX : X.obj ≅ yoneda.obj X₀) (eY : Y.obj ≅ yoneda.obj Y₀) (f₀ : Y₀ ⟶ X₀)
     (hf₀ : yoneda.map f₀ = eY.inv ≫ f.hom ≫ eX.hom) :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀) ∧
-      QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀) := by
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀) ∧
+      AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀) := by
   have hsq : IsPullback eY.inv (yoneda.map f₀) f.hom eX.inv :=
     IsPullback.of_horiz_isIso ⟨by rw [hf₀]; simp⟩
   have hqc : IsQuasiCompact B S hS (yoneda.map f₀) := isQuasiCompact_of_isPullback B S hS hsq hfqc
@@ -142,7 +144,7 @@ theorem quasiCompact_quasiSeparated_toScheme_map_of_iso {X₀ Y₀ : BigFppfOver
     isQuasiSeparated_of_isPullback B S hS hsq hfqs
   refine ⟨?_, (isQuasiSeparated_yoneda_map_iff B S hS f₀).1 hqs⟩
   exact MorphismProperty.of_relative_map (F := yoneda)
-    (P := MorphismProperty.inverseImage (@QuasiCompact.{u}) (BigFppfOver.toScheme B S hS))
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u}) (BigFppfOver.toScheme B S hS))
     (presheaf_quasiCompact_of_isQuasiCompact B S hS
       (Functor.relativelyRepresentable.map yoneda f₀) hqc)
 
@@ -159,8 +161,8 @@ theorem isRepresentable_normalizationInQcqs_and_iso_normalization {X₀ Y₀ : B
     (eX : X.obj ≅ yoneda.obj X₀) (eY : Y.obj ≅ yoneda.obj Y₀) (f₀ : Y₀ ⟶ X₀)
     (hf₀ : yoneda.map f₀ = eY.inv ≫ f.hom ≫ eX.hom) :
     (normalizationInQcqs B S hS f hfqc hfqs).obj.IsRepresentable ∧
-      ∃ (_ : QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀))
-        (_ : QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀))
+      ∃ (_ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀))
+        (_ : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀))
         (N₀ : BigFppfOver B S hS) (t : Y₀ ⟶ N₀) (ν₀ : N₀ ⟶ X₀)
         (e : (BigFppfOver.toScheme B S hS).obj N₀ ≅
           ((BigFppfOver.toScheme B S hS).map f₀).normalization),
@@ -193,3 +195,4 @@ theorem isRepresentable_normalizationInQcqs_and_iso_normalization {X₀ Y₀ : B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

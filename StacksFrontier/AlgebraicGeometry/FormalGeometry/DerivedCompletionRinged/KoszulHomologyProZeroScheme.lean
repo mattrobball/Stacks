@@ -70,7 +70,7 @@ three assumptions.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 open Stacks.KoszulCoefficientProIso (rTensorFunctor)
 
 universe u
@@ -88,16 +88,16 @@ of it. -/
 section Model
 
 variable {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : Y.Modules)
 
 /-- A global section of `𝒪_X` restricts to a basic open as the restriction of its value over the
 ambient open. -/
 theorem basicOpenRestrict_globalSectionVal (U : Y.Opens) (g : Γ(Y, U)) (i : Fin r) :
-    basicOpenRestrict Y U g (RingedSite.globalSectionVal (f i) (op U)) =
-      RingedSite.globalSectionVal (f i) (op (Y.basicOpen g)) :=
-  RingedSite.globalSectionVal_map (f i) (homOfLE (Y.basicOpen_le g)).op
+    basicOpenRestrict Y U g (AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op U)) =
+      AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op (Y.basicOpen g)) :=
+  AlgebraicGeometry.RingedSite.globalSectionVal_map (f i) (homOfLE (Y.basicOpen_le g)).op
 
 /-- **The sections of `𝒪_X` over a basic open of an affine open are a flat algebra over the
 sections on that affine open**, being a localization of them. -/
@@ -121,11 +121,11 @@ def basicOpenModelIso (U : Y.affineOpens) [ℱ.IsQuasicoherent] (g : Γ(Y, U.val
   haveI : IsScalarTower Γ(Y, U.val) Γ(Y, Y.basicOpen g) Γ(ℱ, Y.basicOpen g) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   haveI : IsLocalizedModule.Away g
-      (Scheme.Modules.restrictionLinearMap ℱ (homOfLE (Y.basicOpen_le g))) :=
-    isLocalizedModule_restriction_basicOpen_of_qcqs ℱ U.property.isCompact
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap ℱ (homOfLE (Y.basicOpen_le g))) :=
+    AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs ℱ U.property.isCompact
       U.property.isQuasiSeparated g
   have hbc : IsBaseChange Γ(Y, Y.basicOpen g)
-      (Scheme.Modules.restrictionLinearMap ℱ (homOfLE (Y.basicOpen_le g))) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap ℱ (homOfLE (Y.basicOpen_le g))) :=
     IsLocalizedModule.isBaseChange (Submonoid.powers g) _ _
   exact LinearEquiv.toModuleIso
     ((hbc.equiv.restrictScalars Γ(Y, U.val)).symm.trans
@@ -138,9 +138,9 @@ end Model
 section Coherent
 
 variable [IsLocallyNoetherian Y] [CompactSpace Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent]
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- **The Koszul cohomology sheaves of a coherent module on a quasi-compact locally Noetherian
 scheme are pro-zero below the top degree.**
@@ -161,7 +161,7 @@ that quotient — in the homological indexing of [Stacks, Tags 0A0E and 0A0K], t
 theorem exists_koszulPowerComplexOnDown_homologyMap_eq_zero_of_coherent (n : ℕ) (p : ℤ)
     (hp : p < r) :
     ∃ (m : ℕ) (hnm : n ≤ m), HomologicalComplex.homologyMap
-      (RingedSite.koszulPowerComplexOnDown
+      (AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown
         (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ hnm)
         p = 0 := by
   classical
@@ -173,7 +173,7 @@ theorem exists_koszulPowerComplexOnDown_homologyMap_eq_zero_of_coherent (n : ℕ
       AlgebraicGeometry.moduleFinite_sections_on_affine ℱ W.val W.property⟩
   have hlev : ∀ W : Y.affineOpens, ∃ m : ℕ, ∃ hnm : n ≤ m,
       CocyclesIntoCoboundaries
-        (modDown (A := Γ(Y, W.val)) (fun i => RingedSite.globalSectionVal (f i) (op W.val))
+        (modDown (A := Γ(Y, W.val)) (fun i => AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op W.val))
           (ModuleCat.of Γ(Y, W.val) Γ(ℱ, W.val)) hnm) p := by
     intro W
     obtain ⟨_, _⟩ := hW W
@@ -201,7 +201,7 @@ theorem exists_koszulPowerComplexOnDown_homologyMap_eq_zero_of_coherent (n : ℕ
       flat_sections_basicOpen Y W g
     have hle : cst W ≤ n ⊔ s.sup cst := le_sup_of_le_right (Finset.le_sup hWs)
     exact sectionsCocyclesIntoCoboundaries_of_model _ f ℱ (A := Γ(Y, W.val))
-      (fun i => RingedSite.globalSectionVal (f i) (op W.val))
+      (fun i => AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op W.val))
       (ModuleCat.of Γ(Y, W.val) Γ(ℱ, W.val))
       (ModuleCat.of Γ(Y, W.val) Γ(Y, Y.basicOpen g))
       (op (Y.basicOpen g)) (basicOpenRestrict Y W.val g)

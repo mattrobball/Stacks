@@ -79,7 +79,7 @@ private theorem map_eqToHom' {X Y : A} (p : X = Y) (r : E.obj X = E.obj Y) :
   simp
 
 omit [PreservesFiniteLimits E] [PreservesFiniteColimits E] in
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- The image under `E` of the isomorphism `CochainComplex.shiftShortComplexFunctorIso` at a
 complex `L` is that isomorphism at `E(L)`, composed with the commutation of `E` with the shift by
 `1`. -/
@@ -112,7 +112,7 @@ theorem mapShortComplex_shiftShortComplexFunctorIso (n₀ n₁ : ℤ) (h : 1 + n
       CochainComplex.shiftFunctor_obj_X']
     exact map_neg_eqToHom E _ _
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- The comparison `complexHomologyIso` of `E` with homology of cochain complexes commutes with
 the shift isomorphisms `(homologyFunctor _ _ 0).shiftIso` relating the homology of `L⟦1⟧` in
 degree `n₀` to the homology of `L` in degree `n₁ = 1 + n₀`. -/
@@ -144,7 +144,7 @@ section Derived
 
 variable [HasDerivedCategory A] [HasDerivedCategory B]
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 private theorem id_chain₄ {𝒞 : Type*} [Category* 𝒞] {X₀ X₁ X₂ X₃ X₄ : 𝒞}
     (a : X₀ ⟶ X₁) (b : X₁ ⟶ X₂) (c : X₂ ⟶ X₃) (d : X₃ ⟶ X₄) :
@@ -339,18 +339,18 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
   [HasDerivedCategory A] [HasDerivedCategory B]
   (E : A ⥤ B) [E.Additive] [PreservesFiniteLimits E] [PreservesFiniteColimits E]
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 
 /-- Under the inclusion `Plus.ι`, the commutation of `E.mapDerivedCategoryPlus` with the shift by
 `a` is the commutation of `E.mapDerivedCategory` with that shift. -/
 theorem ι_map_mapDerivedCategoryPlus_commShiftIso (a : ℤ) (X : Plus A) :
-    Plus.ι.map ((E.mapDerivedCategoryPlus.commShiftIso a).hom.app X) ≫
-        (Plus.ι.commShiftIso a).hom.app (E.mapDerivedCategoryPlus.obj X) =
+    Plus.ι.map (((CategoryTheory.Functor.mapDerivedCategoryPlus E).commShiftIso a).hom.app X) ≫
+        (Plus.ι.commShiftIso a).hom.app ((CategoryTheory.Functor.mapDerivedCategoryPlus E).obj X) =
       E.mapDerivedCategory.map ((Plus.ι.commShiftIso a).hom.app X) ≫
         (E.mapDerivedCategory.commShiftIso a).hom.app (Plus.ι.obj X) :=
   (ι_map_lift_commShiftIso_hom_app DerivedCategory.TStructure.t.plus
-    (Plus.ι ⋙ E.mapDerivedCategory) (fun X => (E.mapDerivedCategoryPlus.obj X).property) a X).trans
+    (Plus.ι ⋙ E.mapDerivedCategory) (fun X => ((CategoryTheory.Functor.mapDerivedCategoryPlus E).obj X).property) a X).trans
     (Functor.commShiftIso_comp_hom_app _ _ a X)
 
 /-- Under the inclusion `Plus.ι`, the commutation of `Plus.Qh` with the shift by `a` is the
@@ -398,7 +398,7 @@ private theorem factorsh_chain {𝒳 : Type*} [Category* 𝒳]
 
 /-- The isomorphism `E.mapDerivedCategoryPlusFactorsh` commutes with the shifts by `ℤ`. -/
 theorem natTransCommShift_mapDerivedCategoryPlusFactorsh :
-    NatTrans.CommShift E.mapDerivedCategoryPlusFactorsh.hom ℤ := by
+    NatTrans.CommShift (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh E).hom ℤ := by
   refine Stacks.Triangulated.natTransCommShift_of_whiskerRight ℤ Plus.ι _ ?_
   refine ⟨fun a => ?_⟩
   ext K
@@ -429,9 +429,9 @@ variable [EnoughInjectives A]
 action is compatible with the shift.** -/
 theorem natTransCommShift_exactMapDerivedCategoryPlusIso :
     NatTrans.CommShift (exactMapDerivedCategoryPlusIso E).hom ℤ := by
-  refine NatTrans.commShift_of_whiskerLeft Plus.Qh _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft Plus.Qh _ ?_
   have h : Functor.whiskerLeft Plus.Qh (exactMapDerivedCategoryPlusIso E).hom =
-      E.mapDerivedCategoryPlusFactorsh.hom ≫ E.rightDerivedFunctorPlusUnith := by
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh E).hom ≫ E.rightDerivedFunctorPlusUnith := by
     refine NatTrans.ext (funext fun K => ?_)
     exact exactMapDerivedCategoryPlusIso_hom_app_Qh E K
   rw [h]
@@ -471,7 +471,7 @@ derived categories. -/
 theorem homologySequenceδ_ι_mapDerivedCategoryPlus (T : Pretriangulated.Triangle (Plus A))
     (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (homologyFunctor B 0).homologySequenceδ
-        (Plus.ι.mapTriangle.obj (E.mapDerivedCategoryPlus.mapTriangle.obj T)) n₀ n₁ h =
+        (Plus.ι.mapTriangle.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus E).mapTriangle.obj T)) n₀ n₁ h =
       (homologyFunctor B 0).homologySequenceδ
         (E.mapDerivedCategory.mapTriangle.obj (Plus.ι.mapTriangle.obj T)) n₀ n₁ h := by
   rw [homologySequenceδ_mapTriangle, homologySequenceδ_mapTriangle]
@@ -506,7 +506,7 @@ theorem exactRightDerivedPlusHomologyIso_homologySequenceδ
   have hnat := Stacks.Triangulated.homologySequenceδ_natTrans (Plus.homologyFunctor B 0)
     (exactMapDerivedCategoryPlusIso E).hom T n₀ n₁ h
   have hx : (derivedHomologyIso E n₀).inv.app (Plus.ι.obj T.obj₃) ≫
-      (Plus.homologyFunctor B 0).homologySequenceδ (E.mapDerivedCategoryPlus.mapTriangle.obj T)
+      (Plus.homologyFunctor B 0).homologySequenceδ ((CategoryTheory.Functor.mapDerivedCategoryPlus E).mapTriangle.obj T)
         n₀ n₁ h ≫
       (derivedHomologyIso E n₁).hom.app (Plus.ι.obj T.obj₁) =
       E.map ((Plus.homologyFunctor A 0).homologySequenceδ T n₀ n₁ h) := by
@@ -536,7 +536,7 @@ theorem ι_map_exactMapDerivedCategoryPlusSingle_hom_app (n : ℤ) (X : A) :
     Plus.ι.map ((exactMapDerivedCategoryPlusSingle E n).hom.app X) =
       (E.mapDerivedCategorySingleFunctor n).hom.app X := by
   have := NatTrans.congr_app ((DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight
-    A).map_preimage (X := Plus.singleFunctor A n ⋙ E.mapDerivedCategoryPlus)
+    A).map_preimage (X := Plus.singleFunctor A n ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus E))
       (Y := E ⋙ Plus.singleFunctor B n) (E.mapDerivedCategorySingleFunctor n).hom) X
   exact this
 
@@ -554,8 +554,8 @@ omit [EnoughInjectives A] in
 connecting morphism of the triangle of a short exact sequence to the connecting morphism of the
 triangle of its image. -/
 theorem mapDerivedCategoryPlus_singleδPlus {S : ShortComplex A} (hS : S.ShortExact) :
-    E.mapDerivedCategoryPlus.map (Stacks.DerivedIndexing.singleδPlus hS) ≫
-        (E.mapDerivedCategoryPlus.commShiftIso (1 : ℤ)).hom.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlus E).map (Stacks.DerivedIndexing.singleδPlus hS) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus E).commShiftIso (1 : ℤ)).hom.app
           ((Plus.singleFunctor A 0).obj S.X₁) ≫
         ((exactMapDerivedCategoryPlusSingle E 0).hom.app S.X₁)⟦(1 : ℤ)⟧' =
       (exactMapDerivedCategoryPlusSingle E 0).hom.app S.X₃ ≫

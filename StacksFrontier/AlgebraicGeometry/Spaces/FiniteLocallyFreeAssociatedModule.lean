@@ -40,22 +40,24 @@ big fppf site and the small étale site of the algebraic space it represents.
   étale sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If an `𝒪_S`-module `𝓕` is finite free on an open `V` of `S`, then its associated module `𝓕^a`
 is finite free on `V` read as an object of the small étale site of `S`. -/
 public theorem isFiniteFree_associatedModule_over_opens (V : S.Opens) (𝓕 : S.Modules)
-    (h : _root_.SheafOfModules.IsFiniteFree (S.ringCatSheaf.over V)
+    (h : SheafOfModules.IsFiniteFree (S.ringCatSheaf.over V)
       (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓕 V)) :
-    _root_.SheafOfModules.IsFiniteFree
+    SheafOfModules.IsFiniteFree
       ((structureSheaf B S hS).over ((opensToSmallEtale B S hS).obj V))
       (((associatedModule B S hS).obj 𝓕).over ((opensToSmallEtale B S hS).obj V)) :=
   have : PreservesColimitsOfSize.{0, 0}
@@ -70,8 +72,9 @@ public theorem isFiniteFree_associatedModule_over_opens (V : S.Opens) (𝓕 : S.
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The small-étale module attached to a finite locally free module on a scheme of the big fppf
 site is finite locally free on the small étale site of the algebraic space the scheme
@@ -79,15 +82,15 @@ represents. -/
 public theorem isFiniteLocallyFreeOnSite_representedAssociatedModule
     (U : BigFppfOver B S hS) (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules)
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite
+    (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    SheafOfModules.IsFiniteLocallyFreeOnSite
       ((representedAssociatedModule B S hS U hU).obj M) :=
   (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_reindex_iff
     (J' := SmallEtale.topology B S hS (yoneda.obj U))
     (representedSmallEtaleEquivalence B S hS U)
-    (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+    (SmallEtale.structureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)).2
     (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_of_isFiniteLocallyFreeOnSite
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hM)
@@ -95,3 +98,4 @@ public theorem isFiniteLocallyFreeOnSite_representedAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

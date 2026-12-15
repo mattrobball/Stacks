@@ -14,9 +14,10 @@ chart of the arrows passes, `Deformation.Artin.ChartLift.rel_iff_of_chart`). The
 (`Deformation.Artin.ChartLift.chartTangentData`). No (RS*) is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart
 
@@ -24,10 +25,10 @@ namespace Deformation.Artin.ChartLift
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  {U₀ : BigFppfOver B S hS} (a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {U₀ : AlgebraicGeometry.BigFppfOver B S hS} (a : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
   {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj)
 
@@ -53,15 +54,15 @@ theorem tsze_map_smul_comp_apply {R : Type u} [CommRing R] {M N : ModuleCat.{u} 
 
 /-- The module `Mod (C[M] → C) w`, as a type carrying its `C`-module structure through
 `C → C[M]`. -/
-def ModC (M : SiteModule C.obj B) : Type u := Mod (stackGroupoid a ι) (sqzEOf C M) w
+def ModC (M : SiteModule C.obj B) : Type u := AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w
 
 /-- `ModC a ι w M` is an additive group, as `Mod (C[M] → C) w` is. -/
 instance (M : SiteModule C.obj B) : AddCommGroup (ModC a ι w M) :=
-  inferInstanceAs (AddCommGroup (Mod (stackGroupoid a ι) (sqzEOf C M) w))
+  inferInstanceAs (AddCommGroup (AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w))
 
 /-- `ModC a ι w M` is a `C[M]`-module, as `Mod (C[M] → C) w` is. -/
 instance (M : SiteModule C.obj B) : Module (sqzAlgOf C M).obj (ModC a ι w M) :=
-  inferInstanceAs (Module (sqzAlgOf C M).obj (Mod (stackGroupoid a ι) (sqzEOf C M) w))
+  inferInstanceAs (Module (sqzAlgOf C M).obj (AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf C M) w))
 
 /-- `ModC a ι w M` is a `C`-module through `C → C[M]`, `c ↦ (c, 0)`. -/
 instance (M : SiteModule C.obj B) : Module C.obj (ModC a ι w M) :=
@@ -73,7 +74,7 @@ theorem ModC.smul_def {M : SiteModule C.obj B} (c : C.obj) (m : ModC a ι w M) :
 
 variable {a ι w}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The map `C[M] → C[N]` of a map of site modules sends `(c, 0)` to `(c, 0)`. -/
 theorem sqzHom_top_inl {M N : SiteModule C.obj B} (f : M ⟶ N) (c : C.obj) :
     (sqzHomOf f).top.hom.hom (sqzInl C M.obj (card_sqz_lt M) c) =
@@ -145,9 +146,9 @@ instance : (chartFunctor a ι w).Linear C.obj where
 
 variable (hrel : ∀ (M : SiteModule C.obj B) {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf C M).obj},
     (sqzEOf C M).q.hom.hom.comp ℓ₁ = w → (sqzEOf C M).q.hom.hom.comp ℓ₂ = w →
-      (Rel (stackGroupoid a ι) (sqzEOf C M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
+      (AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) (sqzEOf C M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
         AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) (sqzEOf C M) w))
-  (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+  (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
   (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -221,3 +222,4 @@ def chartTangentData :
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

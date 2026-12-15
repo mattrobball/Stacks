@@ -51,13 +51,15 @@ which the consumer reads a section of the total tensor complex.
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
 attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
@@ -113,3 +115,4 @@ theorem d_sum_tensorComplexSection_lift_eq_zero (j : K ⟶ A) [∀ p, Mono (j.f 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

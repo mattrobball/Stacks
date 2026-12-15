@@ -5,6 +5,7 @@ public import StacksFrontier.Homology.KFlat.AcyclicKFlat
 public import StacksFrontier.Homology.KFlat.Resolution
 public import StacksFrontier.Homology.KFlat.ScalarBaseChange
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -75,11 +76,12 @@ its own — left to search, the elaborator reports `stuck at solving universe co
 * [The Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 noncomputable section
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u v uR uS
 
@@ -169,3 +171,4 @@ end CochainComplex.KFlat
 end
 
 end
+end Stacks

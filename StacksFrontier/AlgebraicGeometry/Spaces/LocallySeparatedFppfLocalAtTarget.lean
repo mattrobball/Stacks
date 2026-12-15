@@ -64,17 +64,19 @@ read off.
 * [Stacks Project, Tag 042U](https://stacks.math.columbia.edu/tag/042U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SeparationLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -127,7 +129,7 @@ theorem locallySeparated_isLocalAtTarget_fppf :
     isImmersion_isLocalAtTarget_fppf B S hS
   let Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have : Q.RespectsIso := MorphismProperty.relative_respectsIso _
   -- The relative diagonal of `f`, as a morphism of algebraic spaces to `X ×_Y X`.
@@ -167,3 +169,4 @@ theorem locallySeparated_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

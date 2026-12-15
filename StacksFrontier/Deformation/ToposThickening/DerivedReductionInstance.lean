@@ -36,9 +36,10 @@ product, and the two moves cancel by
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe d d₀ v' u u'
 
@@ -189,3 +190,4 @@ theorem nonempty_derivedReduction
 end Deformation.ComplexLift
 
 end
+end Stacks

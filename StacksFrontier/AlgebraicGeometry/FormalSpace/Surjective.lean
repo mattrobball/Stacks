@@ -71,15 +71,17 @@ placeholder "add more here" and asserts nothing.
 * [Stacks Project, Tag 0GHS](https://stacks.math.columbia.edu/tag/0GHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` is *surjective* when the induced map
 on their sets of points is surjective. For a morphism of formal algebraic spaces over `S` this
@@ -188,7 +190,7 @@ abbrev IsSurjectiveOnSchemeBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : 
 fppf site of `S` along an affine scheme over `S` in the site mapping to its target is
 surjective. -/
 abbrev IsSurjectiveOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+  ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     ∀ (g : yonedaSheaf B S hS T ⟶ Y) (W : FppfSheaf B S hS)
       (p : W ⟶ yonedaSheaf B S hS T) (q : W ⟶ X), IsPullback p q g f → IsSurjective B S hS p
 
@@ -233,7 +235,7 @@ theorem exists_pointsMapULift_eq_of_isLocallySurjective_sigmaDesc {I : Type (u +
   induction y using Quot.ind with
   | _ p => ?_
   obtain ⟨T, hT, hTmem⟩ :=
-    Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc p.value
+    CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc p.value
   obtain ⟨V, g, hg, z, -⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS hT
     (IsLocalRing.closedPoint p.carrier)
   obtain ⟨i, t, ht⟩ := hTmem g hg
@@ -270,8 +272,8 @@ theorem isSurjective_of_isSurjectiveOnAffineBaseChanges {X Y : FppfSheaf B S hS}
   intro y
   induction y using Quot.ind with | _ point => ?_
   let T := point.siteObject B S hS Y.obj
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-    inferInstanceAs (IsAffine (Spec (.of point.carrier)))
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of point.carrier)))
   let g : yonedaSheaf B S hS T ⟶ Y := ⟨uliftYonedaEquiv.{u + 1}.symm point.value⟩
   let q : Space.FieldValuedPointULift.{u + 1} B S hS (yonedaSheaf B S hS T).obj :=
     ⟨point.carrier, point.contained, point.toBase, ULift.up (𝟙 T)⟩
@@ -357,3 +359,4 @@ theorem isSurjective_tfae {X Y : FppfSheaf B S hS} (hY : IsFormalAlgebraicSpace 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

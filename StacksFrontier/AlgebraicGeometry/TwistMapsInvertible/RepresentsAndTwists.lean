@@ -98,7 +98,7 @@ def f1Bundle_and_twists {S : Scheme.{u}} (A : SheafGradedAlgebra.{u} S) (TA : Te
       ((∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsInvertible (relativeProj A).scheme.presheaf
             (relativeProj A).scheme.ringCatSheaf.property
             ((twistDataOfGradedAlgebra A).algebra.piece n)) ∧
-        ∀ n m : ℤ, IsIso (_root_.SheafOfModules.GradedAlgebra.mulSheaf
+        ∀ n m : ℤ, IsIso (SheafOfModules.GradedAlgebra.mulSheaf
           (twistDataOfGradedAlgebra A).algebra n m)) :=
   ⟨f1Bundle A TA hgen, fun n => twistDataOfGradedAlgebra_isInvertible hgen n,
     fun n m => isIso_mulSheaf_twistDataOfGradedAlgebra hgen n m⟩

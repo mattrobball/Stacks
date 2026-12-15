@@ -92,15 +92,17 @@ and on a general `L` it is the same condition, which forces each base change to 
 * [Stacks Project, Tag 0891](https://stacks.math.columbia.edu/tag/0891)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A scheme as the identity chart of the algebraic space it represents -/
 
@@ -112,7 +114,7 @@ def idEtaleChart (U : BigFppfOver B S hS) : SmallEtale B S hS (yoneda.obj U) :=
     apply presheaf_id_of_iso B S hS
     intro V W f hf
     have : IsIso f := hf
-    change Etale ((BigFppfOver.toScheme B S hS).map f)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)
     infer_instance⟩
 
 /-- The scheme underlying `AlgebraicGeometry.Space.idEtaleChart` is the scheme one started
@@ -206,7 +208,7 @@ theorem IsRelativelyAmple.isRelativelyAmple_baseChange {X Y : AlgebraicSpaces B 
         (baseChangeModule B S hS L U p) hL := h.2 T U g p q hsq
 
 /-- Invertibility and relative ampleness of a module on a scheme transfer along an isomorphism. -/
-private theorem exists_isRelativelyAmple_of_iso {U T : Scheme.{u}} {f : U ⟶ T}
+private theorem exists_isRelativelyAmple_of_iso {U T : AlgebraicGeometry.Scheme.{u}} {f : U ⟶ T}
     {M N : U.Modules} (e : M ≅ N)
     (h : ∃ hM : Stacks.Ample.IsInvertibleModule U M,
       @Stacks.RelativeAmple.IsRelativelyAmple _ _ f M hM) :
@@ -342,3 +344,4 @@ theorem isQuasiAffineHom_iff_isRelativelyAmple_unit {X Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,21 +35,23 @@ has separated relative diagonal, or is quasi-DM over `S`, respectively (**Stacks
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (kObj : BigFppfOver B S hS)
   (ξ : schemeStack.{u, w} B S hS kObj ⟶ 𝒳)
   (Rsp : AlgebraicSpaces B S hS)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
 
 /-- **Stacks 050H, part (4), at the pre-relation of a self-intersection groupoid.** For `𝒳` DM
 over `S`, the morphism `prod.lift t s` out of the arrow space of
@@ -96,3 +98,4 @@ theorem isLocallyQuasiFinite_prodLift_pointGroupoid (h𝒳 : IsQuasiDMOver B S h
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

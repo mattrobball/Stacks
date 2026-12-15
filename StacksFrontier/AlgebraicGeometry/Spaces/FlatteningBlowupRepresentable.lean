@@ -50,15 +50,17 @@ of Stacks 07VR, the input of the form of Stacks 087B used here,
 `exists_integralFiniteSystem_of_isFinite`.  Stacks 0865 part (2) and 0868 part (1) are used
 through `exists_isBlowupAlong_sum_isFinitePresentation_isFlatOver` and need nothing further. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A fibre product of two schemes over an algebraic space is a scheme**: the diagonal of an
 algebraic space is representable. -/
@@ -90,7 +92,7 @@ abbrev OpenSubspaces.pullbackMap : (U.pullback φ).toSpace ⟶ U.toSpace :=
 commutes. -/
 theorem OpenSubspaces.pullbackMap_ι :
     U.pullbackMap φ ≫ U.toSpaceι = (U.pullback φ).toSpaceι ≫ φ :=
-  ObjectProperty.hom_ext _ (Subfunctor.isPullback_preimage φ.hom U.val).w
+  ObjectProperty.hom_ext _ (CategoryTheory.Subfunctor.isPullback_preimage φ.hom U.val).w
 
 /-- The morphism `(X_W)_{U_W} ⟶ X_U` of restrictions over the open subspaces. -/
 noncomputable def restrictOverBaseChange :
@@ -144,22 +146,22 @@ noncomputable def restrictOverBaseChangeModuleIso (F : Modules.{u, u} B S hS X.o
 presentation, `X_W` and `U_W` are quasi-compact if `X` and `U` are, the pullback of `F` to
 `X_W` is quasi-coherent of finite type, and its restriction over `U_W` is of finite
 presentation and flat over `U_W` (Stacks 05VW). -/
-theorem flatteningHypotheses_baseChange (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem flatteningHypotheses_baseChange (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (hWqc : IsQuasiCompactSpace B S hS W.obj)
     (hφ : IsEtale B S hS φ.hom) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F)) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     IsQuasiCompactSpace B S hS (AlgebraicSpaces.fiberProduct B S hS f φ).obj ∧
       IsLocallyOfFinitePresentation B S hS (baseChangeHom f φ).hom ∧
-      ((modulePullback B S hS (baseChangeProj f φ)).obj F).IsQuasicoherentOnSite ∧
-      ((modulePullback B S hS (baseChangeProj f φ)).obj F).IsFiniteTypeOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (baseChangeProj f φ)).obj F)) ∧
+      (SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS (baseChangeProj f φ)).obj F)) ∧
       IsQuasiCompactSpace B S hS (U.pullback φ).val.toFunctor ∧
-      ((modulePullback B S hS (restrictOverι (baseChangeHom f φ) (U.pullback φ))).obj
-        ((modulePullback B S hS (baseChangeProj f φ)).obj F)).IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι (baseChangeHom f φ) (U.pullback φ))).obj
+        ((modulePullback B S hS (baseChangeProj f φ)).obj F))) ∧
       IsFlatOver B S hS (restrictOver (baseChangeHom f φ) (U.pullback φ)).property
         (restrictOverHom (baseChangeHom f φ) (U.pullback φ)).hom
         ((modulePullback B S hS (restrictOverι (baseChangeHom f φ) (U.pullback φ))).obj
@@ -172,7 +174,7 @@ theorem flatteningHypotheses_baseChange (hZ : B.Contains (⊤_ Scheme.{u}))
   have hψqc : IsQuasiCompact B S hS (baseChangeProj f φ).hom :=
     isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback f.hom φ.hom).flip hφqc
   have hφUqc : IsQuasiCompact B S hS (U.pullbackMap φ).hom :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage φ.hom U.val).flip hφqc
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage φ.hom U.val).flip hφqc
   have e := restrictOverBaseChangeModuleIso f φ U F
   have hκfp := isFinitePresentationOnSite_modulePullback B S hS (restrictOverBaseChange f φ U)
     _ hFUfp
@@ -206,7 +208,7 @@ presented
 base change of the blowup `b` of `A` in `Z` (Stacks 085S), and the strict transform along `b`
 is recognized on the étale cover
 (`AlgebraicGeometry.Space.isFlatteningBlowup_of_baseChange`). -/
-theorem exists_isFlatteningBlowup_of_isRepresentableSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlatteningBlowup_of_isRepresentableSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -215,9 +217,9 @@ theorem exists_isFlatteningBlowup_of_isRepresentableSpace (hZ : B.Contains (⊤_
       ∀ (f : X ⟶ A), IsQuasiCompactSpace B S hS X.obj →
         IsLocallyOfFinitePresentation B S hS f.hom →
       ∀ (F : Modules.{u, u} B S hS X.obj X.property),
-          F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+          (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ (U : OpenSubspaces B S hS A.obj), IsQuasiCompactSpace B S hS U.val.toFunctor →
-        ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite →
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)) →
         IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
           ((modulePullback B S hS (restrictOverι f U)).obj F) →
       ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -232,9 +234,9 @@ theorem exists_isFlatteningBlowup_of_isRepresentableSpace (hZ : B.Contains (⊤_
           IsClosedImmersion B S hS (s.diagram.map (homOfLE h).op))
     {X : AlgebraicSpaces B S hS} (hXrep : IsRepresentableSpace B S hS X) (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -291,7 +293,7 @@ is an `𝒪_{X ×_A A'}`-module of finite presentation, flat over `A'`.
 The source is first replaced by a surjective étale chart which is a quasi-compact scheme
 (`AlgebraicGeometry.Space.exists_isFlatteningBlowup_of_isRepresentableSpace_source`), and that
 case is `AlgebraicGeometry.Space.exists_isFlatteningBlowup_of_isRepresentableSpace`. -/
-theorem exists_isFlatteningBlowup_of_schemeCase (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlatteningBlowup_of_schemeCase (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -300,9 +302,9 @@ theorem exists_isFlatteningBlowup_of_schemeCase (hZ : B.Contains (⊤_ Scheme.{u
       ∀ (f : X ⟶ A), IsQuasiCompactSpace B S hS X.obj →
         IsLocallyOfFinitePresentation B S hS f.hom →
       ∀ (F : Modules.{u, u} B S hS X.obj X.property),
-          F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+          (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ (U : OpenSubspaces B S hS A.obj), IsQuasiCompactSpace B S hS U.val.toFunctor →
-        ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite →
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)) →
         IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
           ((modulePullback B S hS (restrictOverι f U)).obj F) →
       ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -317,9 +319,9 @@ theorem exists_isFlatteningBlowup_of_schemeCase (hZ : B.Contains (⊤_ Scheme.{u
           IsClosedImmersion B S hS (s.diagram.map (homOfLE h).op))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -333,3 +335,4 @@ theorem exists_isFlatteningBlowup_of_schemeCase (hZ : B.Contains (⊤_ Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

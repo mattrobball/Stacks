@@ -60,13 +60,15 @@ relation proved here. The ringed-sites counterpart
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -95,15 +97,15 @@ goal to an equation between the two adjuncts, and
 `CategoryTheory.Adjunction.homEquiv_naturality_right` identify those with the two sides of the
 hypothesis. No hypothesis on `ℐ`, on `ℐ'` or on `f`. -/
 theorem idealCompatible_of_pushforward_eq
-    (psi : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+    (psi : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
         I.toSheafOfModules ⟶
       f.toToposHom.pushforward.obj
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
           I'.toSheafOfModules))
-    (hpsi : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι ≫
+    (hpsi : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι ≫
         forgetFSharp f =
       psi ≫ f.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι)) :
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι)) :
     IdealCompatible f I I' := by
   refine ⟨(f.toToposHom.adj.homEquiv _ _).symm psi, ?_⟩
   apply (f.toToposHom.adj.homEquiv _ _).injective
@@ -113,20 +115,20 @@ theorem idealCompatible_of_pushforward_eq
       (fSharpInverseImage_forget_homEquiv.{u, u, u, u, u, u} f)).trans
       (Equiv.apply_symm_apply _ _)).symm
   refine Eq.trans (f.toToposHom.adj.homEquiv_naturality_left
-      (X' := (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+      (X' := (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
         I.toSheafOfModules)
       (X := Y.forgetRing.obj Y.O) (Y := X.forgetRing.obj X.O)
-      ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι)
       (X.forgetRing.map f.fSharpInverseImage)) ?_
-  refine Eq.trans (congrArg (fun k => (Sheaf.moduleSheafFunctor
+  refine Eq.trans (congrArg (fun k => (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι ≫ k) h1.symm) ?_
   refine hpsi.trans ?_
   refine Eq.trans (congrArg (fun k => k ≫ f.toToposHom.pushforward.map
-      ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι))
       (Equiv.apply_symm_apply (f.toToposHom.adj.homEquiv _ _) psi).symm) ?_
   exact (f.toToposHom.adj.homEquiv_naturality_right
     ((f.toToposHom.adj.homEquiv _ _).symm psi)
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι)).symm
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map I'.ι)).symm
 
 /-- **`f^♯` carries `f^{-1}ℐ` into `ℐ' = f^{-1}ℐ · 𝒪_X`, for an arbitrary morphism of ringed
 topoi**: the relation of [Stacks, Tag 099J] holds between `ℐ` and the ideal sheaf the source
@@ -146,10 +148,11 @@ sheaves of **modules**; `idealCompatible_of_pushforward_eq` then transposes it b
 theorem idealCompatible_inverseImageIdealSheaf :
     IdealCompatible f I (inverseImageIdealSheaf.{u} f I) :=
   idealCompatible_of_pushforward_eq f I _
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((pullbackAdjPushforwardModules f).homEquiv _ _ (idealMapFactorThru.{u} f I)))
     (moduleSheafFunctor_homEquiv_idealMapFactorThru_comp.{u} f I).symm
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

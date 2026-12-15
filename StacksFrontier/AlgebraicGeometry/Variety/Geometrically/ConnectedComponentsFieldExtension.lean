@@ -58,10 +58,11 @@ identification of the base change of that closed subscheme with the part of `X_K
 * Ofer Gabber, email dated June 4, 2016.
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -80,7 +81,7 @@ private lemma nontrivial_sections_of_mem {X : Scheme.{u}} (U : X.Opens) {x : X} 
 
 /-- On a connected reduced scheme, every idempotent global section is `0` or `1`. -/
 private lemma idempotent_eq_zero_or_one_of_connected
-    {X : Scheme.{u}} [ConnectedSpace X] [IsReduced X] (e : Γ(X, ⊤))
+    {X : Scheme.{u}} [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] (e : Γ(X, ⊤))
     (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
   have hspec : IsClopen (PrimeSpectrum.basicOpen e : Set (PrimeSpectrum Γ(X, ⊤))) :=
     PrimeSpectrum.isClopen_iff.mpr ⟨e, he, rfl⟩
@@ -245,7 +246,7 @@ private lemma structureMap_factors_through_subalgebra
 over `k`. -/
 private lemma exists_field_maximal_weaklyEtale_globalSections
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace X] [IsReduced X] :
+    [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] :
     letI : Algebra k Γ(X, ⊤) := structureMapAlgebra f
     ∃ (B : Subalgebra k Γ(X, ⊤)), Algebra.WeaklyEtale k B ∧
       (∀ C : Subalgebra k Γ(X, ⊤), Algebra.WeaklyEtale k C → C ≤ B) ∧
@@ -482,7 +483,7 @@ theorem image_connectedComponent_baseChange
       rw [hmYrange]
       change p.base x ∈ Set.range i.base
       rwa [hi]
-    have : IsReduced Y :=
+    have : AlgebraicGeometry.IsReduced Y :=
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
         ⟨C, isClosed_connectedComponent⟩
     have : ConnectedSpace Y := by
@@ -576,3 +577,4 @@ theorem image_connectedComponent_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

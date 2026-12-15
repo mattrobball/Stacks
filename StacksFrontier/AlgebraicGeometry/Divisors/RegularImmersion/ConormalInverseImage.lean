@@ -61,23 +61,23 @@ universe t a v u
 namespace SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A B : GradedAlgebra.{t, a} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- The degree-`n` component `A.piece n ≅ B.piece n` of an isomorphism `A ≅ B` of sheaves of
 graded algebras. -/
-def pieceIsoOfIso (e : A ≅ B) (n : ℤ) : A.piece n ≅ B.piece n where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.pieceIsoOfIso (e : A ≅ B) (n : ℤ) : A.piece n ≅ B.piece n where
   hom := e.hom.app n
   inv := e.inv.app n
   hom_inv_id := congrArg (fun φ : A ⟶ A => φ.app n) e.hom_inv_id
   inv_hom_id := congrArg (fun φ : B ⟶ B => φ.app n) e.inv_hom_id
 
 /-- The forward map of `pieceIsoOfIso e n` is the degree-`n` component of `e.hom`. -/
-@[simp] theorem pieceIsoOfIso_hom (e : A ≅ B) (n : ℤ) :
-    (pieceIsoOfIso e n).hom = e.hom.app n := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.pieceIsoOfIso_hom (e : A ≅ B) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.pieceIsoOfIso e n).hom = e.hom.app n := rfl
 
 /-- The inverse map of `pieceIsoOfIso e n` is the degree-`n` component of `e.inv`. -/
-@[simp] theorem pieceIsoOfIso_inv (e : A ≅ B) (n : ℤ) :
-    (pieceIsoOfIso e n).inv = e.inv.app n := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.pieceIsoOfIso_inv (e : A ≅ B) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.pieceIsoOfIso e n).inv = e.inv.app n := rfl
 
 end SheafOfModules.GradedAlgebra
 
@@ -154,7 +154,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (U : X.Opens)
 
 include hsub
 
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom underlyingRingHomOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom underlyingRingHomOfSite
   inverseImageGradedAlgebra inverseImageGradedAlgebraPieceIsoRestrictScalars)
 open Stacks.SheafOfModules (ringedSpaceStructureMap inverseImageMiddleRing)
 
@@ -216,7 +216,7 @@ theorem grZPieceIsoPushforwardConormal_hom_app (n : ℤ) (V : (U : Scheme.{u}).O
     (x : ((grGradedAlgebra (openIdeal i U hsub)).piece n).val.obj (op V)) :
     (grZPieceIsoPushforwardConormal i U hsub hcl n).hom.val.app (op V) x =
       ((conormalIsoGrPullback i U hsub hcl).inv.app n).val.app (op (openLift i U hsub ⁻¹ᵁ V))
-        (Scheme.Modules.pullbackSection (openLift i U hsub)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (openLift i U hsub)
           ((grGradedAlgebra (openIdeal i U hsub)).piece n) V _ le_rfl x) :=
   Eq.trans rfl (congrArg (((conormalIsoGrPullback i U hsub hcl).inv.app n).val.app
     (op (openLift i U hsub ⁻¹ᵁ V))) (pullbackSection_self (openLift i U hsub)

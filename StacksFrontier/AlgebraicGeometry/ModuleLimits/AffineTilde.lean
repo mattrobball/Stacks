@@ -67,23 +67,23 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 /-- Pullback along an isomorphism of schemes is an equivalence of the categories of sheaves of
 modules. -/
-noncomputable def pullbackEquivOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : Y.Modules ≌ X.Modules :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : Y.Modules ≌ X.Modules :=
   CategoryTheory.Equivalence.mk (Scheme.Modules.pullback e.hom) (Scheme.Modules.pullback e.inv)
     ((pullbackId Y).symm ≪≫ pullbackCongr e.inv_hom_id.symm ≪≫ (pullbackComp e.inv e.hom).symm)
     (pullbackComp e.hom e.inv ≪≫ pullbackCongr e.hom_inv_id ≪≫ pullbackId X)
 
 /-- Pullback along an isomorphism of schemes is an equivalence of the categories of sheaves of
 modules. -/
-instance isEquivalence_pullback_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isEquivalence_pullback_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
     (Scheme.Modules.pullback f).IsEquivalence := by
-  have h : (pullbackEquivOfIso (asIso f)).functor = Scheme.Modules.pullback f := rfl
-  exact h ▸ (pullbackEquivOfIso (asIso f)).isEquivalence_functor
+  have h : (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso (asIso f)).functor = Scheme.Modules.pullback f := rfl
+  exact h ▸ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso (asIso f)).isEquivalence_functor
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.AlgebraicGeometry.AffineTilde
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The module associated to a module of global sections, on an affine scheme rather than on a
 spectrum: `tilde.functor Γ(X, ⊤)` transported along `AlgebraicGeometry.Scheme.isoSpec`. -/
@@ -150,7 +150,7 @@ theorem exists_iso_tildeOf (X : Scheme.{u}) [IsAffine X] (F : X.Modules)
     (SheafOfModules.isFinitePresentation (Spec Γ(X, ⊤)).ringCatSheaf).prop_of_iso eF'.symm hF'
   refine ⟨M, (tilde_isFinitePresentation_iff M).mp ‹_›, ⟨?_⟩⟩
   exact (Scheme.Modules.pullback X.isoSpec.hom).mapIso eF' ≪≫
-    (pullbackEquivOfIso X.isoSpec).counitIso.app F
+    (AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso X.isoSpec).counitIso.app F
 
 end Stacks.AlgebraicGeometry.AffineTilde
 

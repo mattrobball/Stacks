@@ -130,7 +130,7 @@ lemma isIso_of_isIso_mapDerivedCategory_map_of_reflectsIsomorphisms {K L : Deriv
   intro n
   have : IsIso ((DerivedCategory.homologyFunctor 𝒩 n).map (E.mapDerivedCategory.map φ)) :=
     inferInstance
-  rw [Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff] at this
+  rw [CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff] at this
   exact isIso_of_reflects_iso ((DerivedCategory.homologyFunctor 𝒜 n).map φ) E
 
 end Reflects

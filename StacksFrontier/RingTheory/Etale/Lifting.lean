@@ -53,6 +53,7 @@ a polynomial ring over $A'$, lives in the universe of $A'$.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open Algebra TensorProduct in
@@ -310,3 +311,4 @@ theorem etale_lift_along_surjection (A' : Type u) (A : Type v) (B : Type w)
       show RingHom.ker (ε.symm : (C ⧸ I.map (algebraMap A' C)) ≃+* B).toRingHom = ⊥ from
         (RingHom.injective_iff_ker_eq_bot _).mp ε.symm.injective,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
+end Stacks

@@ -43,17 +43,19 @@ and the criterion `Deformation.finiteDimensional_artinianTangentSpace_of_ringVal
 * [Stacks Project, Tag 07X1](https://stacks.math.columbia.edu/tag/07X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Artin FormalSpace.TangentChart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 /-! ### Elements of the functor -/
@@ -84,27 +86,27 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
 /-- `Spec A → Spec Λ` is compatible with an equality `A = A'` of Artinian algebras. -/
 theorem eqToHom_spec_algebraMap {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (h : A = A') :
-    eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => Spec (CommRingCat.of A)) h) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap Λ A')) =
-        Spec.map (CommRingCat.ofHom (algebraMap Λ A)) := by
+    eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) h) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) := by
   subst h; simp
 
 /-- `Spec k → Spec A` is compatible with an equality `A = A'` of Artinian algebras. -/
 theorem spec_residueMap_eqToHom {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (h : A = A') :
-    Spec.map (CommRingCat.ofHom (residueMap A)) =
-      Spec.map (CommRingCat.ofHom (residueMap A')) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap A')) ≫
         eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-          Spec (CommRingCat.of A)) h).symm := by
+          AlgebraicGeometry.Spec (CommRingCat.of A)) h).symm := by
   subst h; simp
 
 /-- `Spec` of a morphism of Artinian algebras conjugated by equalities. -/
 theorem spec_eqToHom_comp {A A₁ A' A₁' : ArtinianLocalAlgCat.{u, u, u} Λ k} (hx : A = A₁)
     (hy : A' = A₁') (g : A₁ ⟶ A₁') :
-    Spec.map (CommRingCat.ofHom (eqToHom hx ≫ g ≫ eqToHom hy.symm).hom.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eqToHom hx ≫ g ≫ eqToHom hy.symm).hom.toRingHom) =
       eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-          Spec (CommRingCat.of A)) hy) ≫ Spec.map (CommRingCat.ofHom g.hom.toRingHom) ≫
+          AlgebraicGeometry.Spec (CommRingCat.of A)) hy) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.hom.toRingHom) ≫
         eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-          Spec (CommRingCat.of A)) hx).symm := by
+          AlgebraicGeometry.Spec (CommRingCat.of A)) hx).symm := by
   subst hx hy; simp
 
 end Transport
@@ -168,19 +170,19 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : Module kᵐᵒ�
 local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar k V where
   op_smul_eq_smul _ _ := rfl
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : (contractionFunctor c).Elementsᵒᵖ}
   (hx₀ : (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 include hx₀ in
 /-- The scheme of the base point `x₀` is `Spec k`. -/
-theorem siteOf_eq₀ : (BigFppfOver.toScheme B S hS).obj (siteOf c x₀) = Spec (.of k) :=
+theorem siteOf_eq₀ : (BigFppfOver.toScheme B S hS).obj (siteOf c x₀) = AlgebraicGeometry.Spec (.of k) :=
   congrArg Over.left hx₀
 
 /-- The structure morphism of the base point `x₀` is `Spec k → Spec Λ → S`. -/
 theorem siteOf_hom_eq₀ : B.inclusion.map (siteOf c x₀).hom = eqToHom (siteOf_eq₀ hx₀) ≫
-    Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ := by
   have h := Over.w (eqToHom hx₀)
   rw [Over.eqToHom_left] at h
   exact h.symm
@@ -191,7 +193,7 @@ variable {hx₀}
 theorem defSiteOf_eq
     (o : DeformationObject iΛ (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c))
       x₀ hx₀) :
-    (BigFppfOver.toScheme B S hS).obj (siteOf c o.point) = Spec (.of o.algebra) :=
+    (BigFppfOver.toScheme B S hS).obj (siteOf c o.point) = AlgebraicGeometry.Spec (.of o.algebra) :=
   congrArg Over.left o.base
 
 /-- The structure morphism of a deformation over `A` is `Spec A → Spec Λ → S`. -/
@@ -199,7 +201,7 @@ theorem defSiteOf_hom_eq
     (o : DeformationObject iΛ (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c))
       x₀ hx₀) :
     B.inclusion.map (siteOf c o.point).hom = eqToHom (defSiteOf_eq o) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap Λ o.algebra)) ≫ iΛ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ o.algebra)) ≫ iΛ := by
   have h := Over.w (eqToHom o.base)
   rw [Over.eqToHom_left] at h
   exact h.symm
@@ -209,9 +211,9 @@ theorem defSiteMap_arrow_eq
     (o : DeformationObject iΛ (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c))
       x₀ hx₀) :
     B.inclusion.map (siteMap c o.arrow).left = eqToHom (siteOf_eq₀ hx₀) ≫
-      Spec.map (CommRingCat.ofHom (residueMap o.algebra)) ≫ eqToHom (defSiteOf_eq o).symm := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap o.algebra)) ≫ eqToHom (defSiteOf_eq o).symm := by
   have h : eqToHom (siteOf_eq₀ hx₀).symm ≫ B.inclusion.map (siteMap c o.arrow).left ≫
-      eqToHom (defSiteOf_eq o) = Spec.map (CommRingCat.ofHom (residueMap o.algebra)) := o.arrow_base
+      eqToHom (defSiteOf_eq o) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap o.algebra)) := o.arrow_base
   rw [← h]
   simp
 
@@ -223,11 +225,11 @@ def defTestDatum
     TestDatum iΛ (siteOf c x₀) (siteOf_eq₀ hx₀) V where
   T := siteOf c o.point
   eS := (defSiteOf_eq o).trans (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-    Spec (CommRingCat.of A)) hA)
+    AlgebraicGeometry.Spec (CommRingCat.of A)) hA)
   hom_eq := by
     have : B.inclusion.map (siteOf c o.point).hom = eqToHom ((defSiteOf_eq o).trans
-        (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => Spec (CommRingCat.of A)) hA)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap Λ
+        (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) hA)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ
             ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ iΛ := by
       rw [defSiteOf_hom_eq o, ← eqToHom_spec_algebraMap hA]
       simp
@@ -235,10 +237,10 @@ def defTestDatum
   j := siteMap c o.arrow
   j_eq := by
     have : B.inclusion.map (siteMap c o.arrow).left = eqToHom (siteOf_eq₀ hx₀) ≫
-        Spec.map (CommRingCat.ofHom (residueMap
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap
           ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ eqToHom ((defSiteOf_eq o).trans
         (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-          Spec (CommRingCat.of A)) hA)).symm := by
+          AlgebraicGeometry.Spec (CommRingCat.of A)) hA)).symm := by
       rw [defSiteMap_arrow_eq o, spec_residueMap_eqToHom hA]
       simp
     exact this
@@ -250,7 +252,7 @@ theorem subsingleton_siteOf
     (hA : o.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
     Subsingleton ((BigFppfOver.toScheme B S hS).obj (siteOf c o.point)) := by
   have e : (BigFppfOver.toScheme B S hS).obj (siteOf c o.point) =
-      Spec (.of (TrivSqZeroExt k V)) := (defTestDatum o hA).eS
+      AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V)) := (defTestDatum o hA).eS
   rw [e]
   exact subsingleton_spec_squareZero V
 
@@ -293,7 +295,7 @@ def testDatumHom
   m := siteMap c a.arrow
   m_eq := by
     have h : eqToHom (defSiteOf_eq o').symm ≫ B.inclusion.map (siteMap c a.arrow).left ≫
-        eqToHom (defSiteOf_eq o) = Spec.map (CommRingCat.ofHom a.ringHom.hom.toRingHom) :=
+        eqToHom (defSiteOf_eq o) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom a.ringHom.hom.toRingHom) :=
       a.arrow_base
     rw [hf, spec_eqToHom_comp hA hA'] at h
     have key : B.inclusion.map (siteMap c a.arrow).left = eqToHom (defSiteOf_eq o') ≫
@@ -320,9 +322,9 @@ theorem pointOf_hom
 
 /-- `Spec` of an equality of Artinian algebras. -/
 theorem spec_eqToHom {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (h : A = A') :
-    Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) =
       eqToHom (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
-        Spec (CommRingCat.of A)) h).symm := by
+        AlgebraicGeometry.Spec (CommRingCat.of A)) h).symm := by
   subst h; simp
 
 /-- The scheme of a deformation over `k[V]` is `Spec k[V]`. -/
@@ -330,7 +332,7 @@ theorem canonEq
     (o : DeformationObject iΛ (LocallyNoetherianOver.elementsToOver B S hS
       (contractionFunctor c)) x₀ hx₀) {V : FGModuleCat.{u} k}
     (hA : o.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
-    B.inclusion.obj (siteOf c o.point).left = Spec (.of (TrivSqZeroExt k V)) :=
+    B.inclusion.obj (siteOf c o.point).left = AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V)) :=
   (defTestDatum o hA).eS
 
 /-- The structure morphism of a deformation over `k[V]` is `Spec k[V] → Spec Λ → S`. -/
@@ -339,7 +341,7 @@ theorem canonEq_hom
       (contractionFunctor c)) x₀ hx₀) {V : FGModuleCat.{u} k}
     (hA : o.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
     B.inclusion.map (siteOf c o.point).hom = eqToHom (canonEq o hA) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap Λ
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ
         ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ iΛ :=
   (defTestDatum o hA).hom_eq
 
@@ -349,7 +351,7 @@ theorem canonEq_j
       (contractionFunctor c)) x₀ hx₀) {V : FGModuleCat.{u} k}
     (hA : o.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
     B.inclusion.map (siteMap c o.arrow).left = eqToHom (siteOf_eq₀ hx₀) ≫
-      Spec.map (CommRingCat.ofHom (residueMap
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap
         ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ eqToHom (canonEq o hA).symm :=
   (defTestDatum o hA).j_eq
 
@@ -402,10 +404,10 @@ def canonicalMap
   m := canonicalSite o o' hA hA'
   m_eq := by
     have : B.inclusion.map (canonicalSite o o' hA hA').left = eqToHom (canonEq o' hA') ≫
-        Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map (𝟙 V : V ⟶ V).hom.hom).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map (𝟙 V : V ⟶ V).hom.hom).toRingHom) ≫
           eqToHom (canonEq o hA).symm := by
       rw [toScheme_canonicalSite]
-      change _ = _ ≫ Spec.map (CommRingCat.ofHom
+      change _ = _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (TrivSqZeroExt.map (LinearMap.id : V →ₗ[k] V)).toRingHom) ≫ _
       rw [TrivSqZeroExt.map_id]
       simp
@@ -434,7 +436,7 @@ def deformationMorphismOfEq
   arrow_base := by
     change eqToHom (defSiteOf_eq o').symm ≫
         B.inclusion.map (canonicalSite o o' hA hA').left ≫ eqToHom (defSiteOf_eq o) =
-          Spec.map (CommRingCat.ofHom (eqToHom (hA.trans hA'.symm)).hom.toRingHom)
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eqToHom (hA.trans hA'.symm)).hom.toRingHom)
     rw [toScheme_canonicalSite, spec_eqToHom]
     simp
 
@@ -449,19 +451,19 @@ private theorem good_tripleOf
 include R in
 /-- **The tangent space of `F` at `x₀` is finite dimensional**, given a reading of the
 deformations of `x₀` in a locally Noetherian formal algebraic space. -/
-theorem finiteDimensional_of_pointRead [IsNoetherianRing Λ] [IsOpenImmersion iΛ]
+theorem finiteDimensional_of_pointRead [IsNoetherianRing Λ] [AlgebraicGeometry.IsOpenImmersion iΛ]
     [Module.Finite Λ k] :
     let D := predeformationCategory iΛ
       (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) x₀ hx₀
     letI : Category D.carrier := D.category
     ∀ (h : IsPredeformationCategory (BasedCategory.ofFunctor D.projection).p)
       (hS2 : SchlessingerConditionS2 (Functor.Elements.π
-        (isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered))),
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered))),
       letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor D.projection).p) := ⟨h⟩
       letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-        (isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered))) := ⟨hS2⟩
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered))) := ⟨hS2⟩
       FiniteDimensional k (artinianTangentSpace Λ k
-        (isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered)) := by
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor D.projection) h.cofibered)) := by
   intro D h hS2
   let : Category D.carrier := D.category
   let 𝓕 := BasedCategory.ofFunctor D.projection
@@ -659,9 +661,9 @@ theorem hasFiniteDimensionalTangentSpaces :
     LocallyNoetherianOver.HasFiniteDimensionalTangentSpaces B S hS (contractionFunctor c) := by
   intro Λ k _ _ _ _ iΛ hiΛ x₀ hx₀
   have := c.isLocallyNoetherian_base
-  have : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of Λ)) :=
-    isLocallyNoetherian_of_isOpenImmersion iΛ
-  have : IsNoetherianRing Λ := (isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp inferInstance
+  have : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of Λ)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion iΛ
+  have : IsNoetherianRing Λ := (AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp inferInstance
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj (siteOf c x₀)) := by
     rw [siteOf_eq₀ hx₀]; infer_instance
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj (siteOf c x₀)) := by
@@ -673,3 +675,4 @@ theorem hasFiniteDimensionalTangentSpaces :
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

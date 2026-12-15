@@ -23,6 +23,7 @@ along the *other* projection.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- The direct factor `R₁` is a finite `(R₁ × R₂)`-module via `fst` (`R₁` is the
@@ -307,3 +308,4 @@ theorem Prod.subsingleton_tensor_fst_of_snd (R1 R2 : Type u) [CommRing R1] [Comm
       _ = (0 : R1) ⊗ₜ[R1 × R2] n := by rw [hz]
       _ = 0 := TensorProduct.zero_tmul _ _
   | add a c ha hc => rw [ha, hc, add_zero]
+end Stacks

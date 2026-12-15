@@ -147,7 +147,7 @@ public theorem isClosed_singleton_of_notMem_genericPointsOne {X : Scheme.{u}}
 /-- **A closed subset of a Noetherian scheme all of whose points are closed is discrete.** It is
 a Noetherian sober `T1` space, hence of dimension at most zero, hence finite. -/
 @[ega "I 6.2.2" "more general"]
-public theorem isDiscrete_of_forall_isClosed_singleton {X : Scheme.{u}} [IsNoetherian X]
+public theorem isDiscrete_of_forall_isClosed_singleton {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {s : Set X} (hs : IsClosed s) (hcl : ∀ x ∈ s, IsClosed ({x} : Set X)) :
     _root_.IsDiscrete s := by
   have : T1Space ↥s := ⟨fun x => by
@@ -206,7 +206,7 @@ public theorem isDiscrete_preimage_singleton
     (hbij : Set.BijOn f (genericPointsOne X') (genericPointsOne X)) (y : X) :
     _root_.IsDiscrete (f ⁻¹' {y}) := by
   have : IsProper f := isProper_of_comp_eq hfOver
-  have : IsNoetherian X' := isNoetherian_of_isProper_over_field k p'
+  have : AlgebraicGeometry.IsNoetherian X' := isNoetherian_of_isProper_over_field k p'
   by_cases hy : y ∈ genericPointsOne X
   · -- The fibre lies in `genericPointsOne X'`, where `f` is injective.
     have hsub := preimage_singleton_subset_genericPointsOne k p' p hdimX' f hfOver hy

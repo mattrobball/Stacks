@@ -133,8 +133,8 @@ theorem isPushout_of_isPullback_of_flat (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶
       (by simp [e₂]) (by simp)
   let e₁ := (IsPullback.of_hasPullback (pullback.snd W'.hom (pushout.inl i f)) i).isoIsPullback
     _ _ hXe
-  let g : pullback (pullback.snd W'.hom (pushout.inl i f)) i ⟶
-      pullback W'.hom (pushout.inr i f) := gluingSourceMap i f T₀
+  let g : Limits.pullback (pullback.snd W'.hom (pushout.inl i f)) i ⟶
+      Limits.pullback W'.hom (pushout.inr i f) := gluingSourceMap i f T₀
   have h₀' : IsPushout (pullback.fst (pullback.snd W'.hom (pushout.inl i f)) i) g
       (pullback.fst W'.hom (pushout.inl i f)) (pullback.fst W'.hom (pushout.inr i f)) :=
     isPushout_pullback_pushout_of_flat i f hi W' (inferInstanceAs (Flat (t ≫ φ.hom)))
@@ -163,37 +163,37 @@ end Stacks.Pushout
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
 
-open Deformation.Artin Stacks.Thickenings
+open _root_.Stacks.Deformation.Artin Stacks.Thickenings
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The forgetful functor from the big fppf site of `S` to schemes preserves fibre products. -/
-instance preservesLimitsOfShape_walkingCospan_toScheme :
-    PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
+instance _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.preservesLimitsOfShape_walkingCospan_toScheme :
+    PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) := by
   apply comp_preservesLimitsOfShape
 
 variable {B S hS}
 
 /-- The base change of a flat morphism of the big fppf site is flat. -/
-lemma flat_toScheme_map_pullback_fst {T T' Z : BigFppfOver B S hS} (k : T' ⟶ Z) (q : T ⟶ Z)
-    (hq : Flat ((BigFppfOver.toScheme B S hS).map q)) :
-    Flat ((BigFppfOver.toScheme B S hS).map (pullback.fst k q)) :=
+lemma _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_pullback_fst {T T' Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : T' ⟶ Z) (q : T ⟶ Z)
+    (hq : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)) :
+    Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst k q)) :=
   MorphismProperty.of_isPullback (P := @Flat)
-    ((IsPullback.of_hasPullback k q).map (BigFppfOver.toScheme B S hS)).flip hq
+    ((IsPullback.of_hasPullback k q).map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).flip hq
 
 /-- The composite of two flat morphisms of the big fppf site is flat. -/
-lemma flat_toScheme_map_comp {T T' Z : BigFppfOver B S hS} (k : T' ⟶ T) (q : T ⟶ Z)
-    (hk : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hq : Flat ((BigFppfOver.toScheme B S hS).map q)) :
-    Flat ((BigFppfOver.toScheme B S hS).map (k ≫ q)) := by
+lemma _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_comp {T T' Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : T' ⟶ T) (q : T ⟶ Z)
+    (hk : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hq : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)) :
+    Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (k ≫ q)) := by
   rw [Functor.map_comp]
   infer_instance
 
-variable {X X' Y Y' : BigFppfOver B S hS} {i : X ⟶ X'} {f : X ⟶ Y} {a : X' ⟶ Y'} {b : Y ⟶ Y'}
+variable {X X' Y Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {i : X ⟶ X'} {f : X ⟶ Y} {a : X' ⟶ Y'} {b : Y ⟶ Y'}
 
 /-- The base change of the square along `t : T ⟶ Y'`: the corner `X ×_{Y'} T` is the fibre product
 of `X'` and `X' ×_{Y'} T` over `X'`. -/
-lemma isPullback_baseChangeTop (w : f ≫ b = i ≫ a) {T : BigFppfOver B S hS} (t : T ⟶ Y') :
+lemma _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isPullback_baseChangeTop (w : f ≫ b = i ≫ a) {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (t : T ⟶ Y') :
     IsPullback (baseChangeTop f i b a w t) (pullback.fst (f ≫ b) t) (pullback.fst a t) i := by
   refine IsPullback.of_right (h₁₂ := pullback.snd a t) (h₂₂ := a) (v₁₃ := t) ?_
     (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback a t).flip
@@ -203,7 +203,7 @@ lemma isPullback_baseChangeTop (w : f ≫ b = i ≫ a) {T : BigFppfOver B S hS} 
 
 /-- The base change of the square along `t : T ⟶ Y'`: the corner `X ×_{Y'} T` is the fibre product
 of `X` and `Y ×_{Y'} T` over `Y`. -/
-lemma isPullback_baseChangeLeft {T : BigFppfOver B S hS} (t : T ⟶ Y') :
+lemma _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isPullback_baseChangeLeft {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (t : T ⟶ Y') :
     IsPullback (baseChangeLeft f b t) (pullback.fst (f ≫ b) t) (pullback.fst b t) f := by
   refine IsPullback.of_right (h₁₂ := pullback.snd b t) (h₂₂ := b) (v₁₃ := t) ?_
     (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback b t).flip
@@ -218,23 +218,23 @@ thickening and `X ⟶ Y` an affine morphism with pushout `Y'`, and let `t : T �
 the base change of the square along `t` is a gluing square for `𝒳`: its base change is again a
 thickening-and-affine pushout square (Stacks 07RX), so its comparison functor is full and
 faithful. -/
-theorem isGluingSquare_baseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : f ≫ b = i ≫ a)
-    (hi : IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
-    (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
-      ((BigFppfOver.toScheme B S hS).map f)
-      ((BigFppfOver.toScheme B S hS).map a)
-      ((BigFppfOver.toScheme B S hS).map b))
-    {T : BigFppfOver B S hS} (t : T ⟶ Y') (ht : Flat ((BigFppfOver.toScheme B S hS).map t)) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isGluingSquare_baseChange
+    (𝒳 : Stacks.CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (Stacks.AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : Stacks.AlgebraicGeometry.Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : f ≫ b = i ≫ a)
+    (hi : IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    [IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    (hsq : IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b))
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (t : T ⟶ Y') (ht : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map t)) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     IsGluingSquare 𝒳.val.p (baseChangeLeft f b t) (baseChangeTop f i b a w t)
       (pullback.snd b t) (pullback.snd a t) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  let F := BigFppfOver.toScheme B S hS
-  have hX := (isPullback_baseChangeTop w t).map F
-  have hL := (isPullback_baseChangeLeft (f := f) (b := b) t).map F
+  let F := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
+  have hX := (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isPullback_baseChangeTop w t).map F
+  have hL := (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isPullback_baseChangeLeft (f := f) (b := b) t).map F
   have hi' : IsThickening (F.map (baseChangeTop f i b a w t)) :=
     isThickening_of_isPullback hX hi
   have : IsAffineHom (F.map (baseChangeLeft f b t)) :=
@@ -253,7 +253,7 @@ theorem isGluingSquare_baseChange
       (by rw [← F.map_comp, ← F.map_comp, w₀])
   exact isGluingSquare_of_full_of_faithful 𝒳.val.p (baseChangeLeft f b t)
     (baseChangeTop f i b a w t) (pullback.snd b t) (pullback.snd a t) w₀.symm
-    (fiberSquareComparison_full_and_faithful B S hS 𝒳 h𝒳 (baseChangeTop f i b a w t)
+    (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_full_and_faithful B S hS 𝒳 h𝒳 (baseChangeTop f i b a w t)
       (baseChangeLeft f b t) (pullback.snd a t) (pullback.snd b t) w₀ hi' hpo)
 
 /-- **The local-to-global step of Stacks 07WN.** Let `X ⟶ X'` be a thickening and `X ⟶ Y` an
@@ -264,35 +264,35 @@ locally of finite presentation and surjective. If `e` has a local preimage along
 over `Y'₁` whose restrictions to `Y ×_{Y'} Y'₁` and `X' ×_{Y'} Y'₁` are identified with those of
 the two components of `e`, compatibly over `X ×_{Y'} Y'₁` — then `e` is in the essential image of
 the comparison functor `𝒳_{Y'} ⥤ 𝒳_Y ×_{𝒳_X} 𝒳_{X'}`. -/
-theorem mem_essImage_fiberSquareComparison_of_localPreimage
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
-    (hst : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
-    (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : i ≫ a = f ≫ b)
-    (hi : IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
-    (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
-      ((BigFppfOver.toScheme B S hS).map f)
-      ((BigFppfOver.toScheme B S hS).map a)
-      ((BigFppfOver.toScheme B S hS).map b))
-    {Y'₁ : BigFppfOver B S hS} (q : Y'₁ ⟶ Y')
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q))
-    (hqp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q))
-    (e : CategoricalPullback (𝒳.val.p.chosenPullbacks.pullbackFunctor f)
-      (𝒳.val.p.chosenPullbacks.pullbackFunctor i))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.mem_essImage_fiberSquareComparison_of_localPreimage
+    (𝒳 : Stacks.CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (Stacks.AlgebraicGeometry.BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
+    (hst : (Stacks.CategoryTheory.Functor.IsStack 𝒳.val.p (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)))
+    (h𝒳 : Stacks.AlgebraicGeometry.Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : i ≫ a = f ≫ b)
+    (hi : IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    [IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    (hsq : IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b))
+    {Y'₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : Y'₁ ⟶ Y')
+    (hqs : Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q))
+    (hqf : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q))
+    (hqp : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q))
+    (e : CategoricalPullback ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).pullbackFunctor f)
+      ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).pullbackFunctor i))
     (L : LocalPreimage (p := 𝒳.val.p) (f := f) (i := i) (b := b) (a := a) w.symm e q) :
-    (fiberSquareComparison 𝒳.val.p 𝒳.val.p.chosenPullbacks f i b a w.symm).essImage e := by
-  have hq := Space.sieve_generate_singleton_mem_topology_over_of_flat B S hS q hqs hqf hqp
-  have hq₂ : Flat ((BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
-    flat_toScheme_map_pullback_fst q q hqf
-  have ht₂ : Flat ((BigFppfOver.toScheme B S hS).map (pullback.fst q q ≫ q)) :=
-    flat_toScheme_map_comp _ _ hq₂ hqf
-  have ht₃ : Flat ((BigFppfOver.toScheme B S hS).map (tripleMap q)) :=
-    flat_toScheme_map_comp _ _ (flat_toScheme_map_pullback_fst _ _ hq₂) ht₂
-  exact Deformation.Artin.mem_essImage_fiberSquareComparison_of_localPreimage
-    𝒳.isFiberedInGroupoids hst w.symm q hq (isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq q hqf)
-    (isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq _ ht₂)
-    (isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq _ ht₃) e L
+    (fiberSquareComparison 𝒳.val.p (Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) f i b a w.symm).essImage e := by
+  have hq := Stacks.AlgebraicGeometry.Space.sieve_generate_singleton_mem_topology_over_of_flat B S hS q hqs hqf hqp
+  have hq₂ : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
+    Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_pullback_fst q q hqf
+  have ht₂ : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst q q ≫ q)) :=
+    Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_comp _ _ hq₂ hqf
+  have ht₃ : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tripleMap q)) :=
+    Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_comp _ _ (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.flat_toScheme_map_pullback_fst _ _ hq₂) ht₂
+  exact Stacks.Deformation.Artin.mem_essImage_fiberSquareComparison_of_localPreimage
+    𝒳.isFiberedInGroupoids hst w.symm q hq (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq q hqf)
+    (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq _ ht₂)
+    (Stacks.AlgebraicGeometry.Stack.ThickeningPushout.isGluingSquare_baseChange 𝒳 h𝒳 w.symm hi hsq _ ht₃) e L
 
 /-- **The comparison functor is an equivalence once preimages exist locally.** In the situation of
 `AlgebraicGeometry.Stack.ThickeningPushout.mem_essImage_fiberSquareComparison_of_localPreimage`,
@@ -301,57 +301,57 @@ flat, locally finitely presented and surjective morphism to `Y'`, then the compa
 `𝒳_{Y'} ⥤ 𝒳_Y ×_{𝒳_X} 𝒳_{X'}` is an equivalence: it is full and faithful by
 `AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_full_and_faithful`, and
 essentially surjective by the local-to-global step. -/
-theorem fiberSquareComparison_isEquivalence_of_localPreimage
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
-    (hst : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
-    (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : i ≫ a = f ≫ b)
-    (hi : IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
-    (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
-      ((BigFppfOver.toScheme B S hS).map f)
-      ((BigFppfOver.toScheme B S hS).map a)
-      ((BigFppfOver.toScheme B S hS).map b))
-    (hloc : ∀ e : CategoricalPullback (𝒳.val.p.chosenPullbacks.pullbackFunctor f)
-      (𝒳.val.p.chosenPullbacks.pullbackFunctor i),
-      ∃ (Y'₁ : BigFppfOver B S hS) (q : Y'₁ ⟶ Y'),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Flat ((BigFppfOver.toScheme B S hS).map q) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+theorem _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_isEquivalence_of_localPreimage
+    (𝒳 : Stacks.CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (Stacks.AlgebraicGeometry.BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
+    (hst : (Stacks.CategoryTheory.Functor.IsStack 𝒳.val.p (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)))
+    (h𝒳 : Stacks.AlgebraicGeometry.Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) (w : i ≫ a = f ≫ b)
+    (hi : IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    [IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    (hsq : IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b))
+    (hloc : ∀ e : CategoricalPullback ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).pullbackFunctor f)
+      ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).pullbackFunctor i),
+      ∃ (Y'₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : Y'₁ ⟶ Y'),
+        Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
+        Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
+        LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
         Nonempty (LocalPreimage (p := 𝒳.val.p) (f := f) (i := i) (b := b) (a := a) w.symm e q)) :
-    (fiberSquareComparison 𝒳.val.p 𝒳.val.p.chosenPullbacks f i b a w.symm).IsEquivalence := by
-  obtain ⟨hfull, hfaith⟩ := fiberSquareComparison_full_and_faithful B S hS 𝒳 h𝒳 i f a b w hi hsq
+    (fiberSquareComparison 𝒳.val.p (Stacks.CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) f i b a w.symm).IsEquivalence := by
+  obtain ⟨hfull, hfaith⟩ := Stacks.AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_full_and_faithful B S hS 𝒳 h𝒳 i f a b w hi hsq
   refine { faithful := hfaith, full := hfull, essSurj := ⟨fun e => ?_⟩ }
   obtain ⟨Y'₁, q, hqs, hqf, hqp, ⟨L⟩⟩ := hloc e
-  exact mem_essImage_fiberSquareComparison_of_localPreimage 𝒳 hst h𝒳 w hi hsq q hqs hqf hqp e L
+  exact Stacks.AlgebraicGeometry.Stack.ThickeningPushout.mem_essImage_fiberSquareComparison_of_localPreimage 𝒳 hst h𝒳 w hi hsq q hqs hqf hqp e L
 
 /-- **The comparison functor of an algebraic stack is an equivalence once preimages exist
 locally.** The statement of Stacks 07WN for an algebraic stack `𝒵`, reduced to the existence of
 local preimages: if every object of `𝒵_Y ×_{𝒵_X} 𝒵_{X'}` has a local preimage along some flat,
 locally finitely presented and surjective morphism to `Y'`, the comparison functor
 `𝒵_{Y'} ⥤ 𝒵_Y ×_{𝒵_X} 𝒵_{X'}` is an equivalence. -/
-theorem fiberSquareComparison_isEquivalence_of_isAlgebraicStack_of_localPreimage.{w'}
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (h𝒵 : IsAlgebraicStack.{u, w'} B S hS 𝒵) (w : i ≫ a = f ≫ b)
-    (hi : IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
-    (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
-      ((BigFppfOver.toScheme B S hS).map f)
-      ((BigFppfOver.toScheme B S hS).map a)
-      ((BigFppfOver.toScheme B S hS).map b))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_isEquivalence_of_isAlgebraicStack_of_localPreimage.{w'}
+    (𝒵 : BasedCategory.{u, u + 1} (Stacks.AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒵 : Stacks.AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w'} B S hS 𝒵) (w : i ≫ a = f ≫ b)
+    (hi : IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    [IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    (hsq : IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b))
     (hloc : letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-      ∀ e : CategoricalPullback (𝒵.p.chosenPullbacks.pullbackFunctor f)
-        (𝒵.p.chosenPullbacks.pullbackFunctor i),
-      ∃ (Y'₁ : BigFppfOver B S hS) (q : Y'₁ ⟶ Y'),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Flat ((BigFppfOver.toScheme B S hS).map q) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+      ∀ e : CategoricalPullback ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒵.p).pullbackFunctor f)
+        ((Stacks.CategoryTheory.Functor.chosenPullbacks 𝒵.p).pullbackFunctor i),
+      ∃ (Y'₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : Y'₁ ⟶ Y'),
+        Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
+        Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
+        LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
         Nonempty (LocalPreimage (p := 𝒵.p) (f := f) (i := i) (b := b) (a := a) w.symm e q)) :
     letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-    (fiberSquareComparison 𝒵.p 𝒵.p.chosenPullbacks f i b a w.symm).IsEquivalence := by
+    (fiberSquareComparison 𝒵.p (Stacks.CategoryTheory.Functor.chosenPullbacks 𝒵.p) f i b a w.symm).IsEquivalence := by
   let : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-  let 𝒳 := CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)
-  exact fiberSquareComparison_isEquivalence_of_localPreimage 𝒳 (Classical.choose_spec h𝒵).1.1
-    ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp
+  let 𝒳 := Stacks.CategoryTheory.CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)
+  exact Stacks.AlgebraicGeometry.Stack.ThickeningPushout.fiberSquareComparison_isEquivalence_of_localPreimage 𝒳 (Classical.choose_spec h𝒵).1.1
+    ((Stacks.AlgebraicGeometry.Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp
       (Classical.choose_spec h𝒵).2.1) w hi hsq hloc
 
 end AlgebraicGeometry.Stack.ThickeningPushout

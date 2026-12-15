@@ -146,7 +146,7 @@ section IteratedBaseChange
 variable {A X Y V : Scheme.{u}} (w : A ⟶ X) (y : Y ⟶ X) (g : V ⟶ X)
 
 /-- The morphism `(A ×_X Y) ×_A (A ×_X V) ⟶ Y ×_X V` of base changes. -/
-def pullbackFstTestMap : pullback (pullback.fst w y) (pullback.fst w g) ⟶ pullback y g :=
+def pullbackFstTestMap : Limits.pullback (pullback.fst w y) (pullback.fst w g) ⟶ Limits.pullback y g :=
   pullback.lift (pullback.fst _ _ ≫ pullback.snd w y) (pullback.snd _ _ ≫ pullback.snd w g) (by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, pullback.condition, Category.assoc])
@@ -185,7 +185,7 @@ instance [IsProper w] : IsProper (pullbackFstTestMap w y g) := by
 /-- The identification `(A ×_X Y) ×_A (A ×_X V) ≅ A ×_X (Y ×_X V)`, the second scheme being the
 base change of `A` along the test scheme `Y ×_X V ⟶ Y ⟶ X`. -/
 def pullbackFstTestIso :
-    pullback (pullback.fst w y) (pullback.fst w g) ≅ pullback w (pullback.fst y g ≫ y) where
+    Limits.pullback (pullback.fst w y) (pullback.fst w g) ≅ Limits.pullback w (pullback.fst y g ≫ y) where
   hom := pullback.lift (pullback.snd _ _ ≫ pullback.fst w g) (pullbackFstTestMap w y g) (by
     simp only [pullbackFstTestMap_fst_assoc, Category.assoc]
     rw [← pullback.condition (f := w) (g := y), pullback.condition_assoc])
@@ -506,8 +506,8 @@ variable {C f b} in
 `T` lying over `W` through `i_∞ : W_∞ ⟶ W`. -/
 def modificationInfinityRestrictionIso (y : Y ⟶ X) {T : Scheme.{u}}
     (t : T ⟶ modificationFibreAtInfinity f b) :
-    pullback (pullback.fst (modificationProjection f b) y) (t ≫ modificationInclusionAtInfinity f b)
-      ≅ pullback (pullback.fst (modificationProjectionAtInfinity f b) y) t where
+    Limits.pullback (pullback.fst (modificationProjection f b) y) (t ≫ modificationInclusionAtInfinity f b)
+      ≅ Limits.pullback (pullback.fst (modificationProjectionAtInfinity f b) y) t where
   hom := pullback.lift
     (pullback.lift (pullback.snd _ _ ≫ t) (pullback.fst _ _ ≫ pullback.snd _ y)
       (modificationInfinityRestriction_condition y t))
@@ -713,7 +713,7 @@ theorem IsModificationInfinityRestriction.preservesInfinityGysinImage (y : Y ⟶
         (pullback.fst (modificationProjectionAtInfinity f b) g)).hom ≫
       (pullbackFstTestIso (modificationProjectionAtInfinity f b) y g).hom)) ≫
       modificationInfinityBaseChange f b (pullback.fst y g ≫ y) =
-      (Stacks.Divisors.zeroScheme (pullback (pullback.fst (modificationProjection f b) y)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (pullback.fst (modificationProjection f b) y)
           (pullback.fst (modificationProjection f b) g))
         ((Scheme.Modules.pullback (pullback.snd (pullback.fst (modificationProjection f b) y)
           (pullback.fst (modificationProjection f b) g))).obj (modificationInfinityModule f b g))
@@ -757,8 +757,8 @@ variable {C f b} in
 /-- The identification `(W ×_X Y) ×_W W_∞ ≅ W_∞ ×_X Y` of the restriction of `W ×_X Y` to the
 fibre at infinity, as a morphism over `W_∞`. -/
 def modificationInfinityRestrictionMap (y : Y ⟶ X) :
-    pullback (pullback.fst (modificationProjection f b) y) (modificationInclusionAtInfinity f b) ⟶
-      pullback (modificationProjectionAtInfinity f b) y :=
+    Limits.pullback (pullback.fst (modificationProjection f b) y) (modificationInclusionAtInfinity f b) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) y :=
   pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ pullback.snd _ y) (by
     have h := pullback.condition (f := pullback.fst (modificationProjection f b) y)
       (g := modificationInclusionAtInfinity f b)
@@ -786,8 +786,8 @@ theorem modificationInfinityRestrictionMap_snd (y : Y ⟶ X) :
 variable {C f b} in
 /-- The inverse of `Stacks.Chow.modificationInfinityRestrictionMap`. -/
 def modificationInfinityRestrictionMapInv (y : Y ⟶ X) :
-    pullback (modificationProjectionAtInfinity f b) y ⟶
-      pullback (pullback.fst (modificationProjection f b) y)
+    Limits.pullback (modificationProjectionAtInfinity f b) y ⟶
+      Limits.pullback (pullback.fst (modificationProjection f b) y)
         (modificationInclusionAtInfinity f b) :=
   pullback.lift (pullback.lift (pullback.fst _ _ ≫ modificationInclusionAtInfinity f b)
     (pullback.snd _ _) (by rw [Category.assoc]; exact pullback.condition)) (pullback.fst _ _)
@@ -880,12 +880,12 @@ theorem isModificationInfinityRestriction_bivariantProperPushforward (y : Y ⟶ 
       (modificationInfinityRestrictionIso y t).hom := by
     refine pullback.hom_ext (pullback.hom_ext ?_ ?_) ?_
     · simp only [pullback.congrHom, bivariantPushforwardBaseChange, Category.assoc,
-        pullback.map_fst, pullback.map_fst_assoc, Category.id_comp,
+        CategoryTheory.Limits.pullback.map_fst, CategoryTheory.Limits.pullback.map_fst_assoc, Category.id_comp,
         modificationInfinityRestrictionMap_fst, pullbackLeftPullbackSndIso_inv_fst_snd,
         modificationInfinityRestrictionIso_hom_fst]
       rw [pullback.lift_fst]
     · simp only [pullback.congrHom, bivariantPushforwardBaseChange, Category.assoc,
-        pullback.map_fst, pullback.map_fst_assoc, Category.id_comp,
+        CategoryTheory.Limits.pullback.map_fst, CategoryTheory.Limits.pullback.map_fst_assoc, Category.id_comp,
         modificationInfinityRestrictionMap_snd, pullbackLeftPullbackSndIso_inv_fst_assoc,
         modificationInfinityRestrictionIso_hom_fst]
       rw [pullback.lift_snd]

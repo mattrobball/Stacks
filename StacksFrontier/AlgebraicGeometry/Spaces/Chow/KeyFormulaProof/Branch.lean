@@ -29,22 +29,24 @@ into the identity of Stacks 0EQV along the branch
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing Stacks.Chow
+open _root_.CategoryTheory _root_.Opposite _root_.IsLocalRing Stacks.Chow
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X) (hV : IsAffine (chartScheme V))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
@@ -107,9 +109,9 @@ theorem PrimeDivisor.chartResidueFieldToEtale_eq_mul_of_eq {q₁ q₂ : chartSch
 
 section Rational
 
-variable [IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+variable [AlgebraicGeometry.IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
 
 /-- **The branch reading of a rational function `f` of `Z`, in `κ(𝒪_{X, x̄})`, is the residue of
 `θ⁻¹ f`**: (B4) identifies the branch reading with the value of `f` at the generic point `q'` of
@@ -334,8 +336,8 @@ end Identity
 section UnitReading
 
 variable (hNZ : HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (hV' : IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (hV' : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
 
 /-- **The statement (G2)**: at every point `q'` of `V ×_X Z` over the generic point of `Z`, the
 value at `q'` of the coefficient of `(v s_ξ)|_Z` against the restricted generator, moved to
@@ -369,3 +371,4 @@ end UnitReading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

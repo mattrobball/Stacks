@@ -31,7 +31,7 @@ universe v u w z t
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
@@ -48,7 +48,7 @@ def naiveCotangentComplexIsoOfBaseIso :
     naiveCotangentComplex.{v, u, w, z} J A B a ≅ naiveCotangentComplex.{v, u, w, z} J A' B a' :=
   naiveCotangentComplexIsoOfSquare.{v, u, w, z} J A B a A' B a' e (Iso.refl B)
       (by rw [h, Iso.refl_hom, Category.comp_id]) ≪≫
-    _root_.SheafOfModules.restrictScalarsIdComplexIso _
+    restrictScalarsIdComplexIso _
       (by rw [Iso.refl_hom]; exact (sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map_id B)
       _
 

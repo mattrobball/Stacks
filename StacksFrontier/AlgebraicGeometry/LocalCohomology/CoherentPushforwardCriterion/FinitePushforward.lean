@@ -49,15 +49,17 @@ not use it, so it is not asked for.
 * [Stacks Project, Tag 00GJ](https://stacks.math.columbia.edu/tag/00GJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentTFAE
 open Stacks.AlgebraicGeometry.ClosedImmersionCoherence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Module-finiteness composes with restriction of scalars along a finite ring map.** If
 `f : R →+* S` is a finite ring map and `M` is a finite `S`-module, then `M` is finite over `R`
@@ -75,14 +77,14 @@ theorem finite_restrictScalars_of_finite_hom {R S : Type u} [CommRing R] [CommRi
 /-- **Finite type ascends along a finite morphism.** On every affine open `V` of the target the
 sections of the direct image are the sections of the module on `f ⁻¹ᵁ V`, finite over
 `Γ(Z, f ⁻¹ᵁ V)` and hence, the ring map `f.app V` being finite, over `Γ(X, V)` itself. -/
-theorem isFiniteType_pushforward_of_isFinite {Z X : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : Z ⟶ X) [IsFinite f] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
-    ((Scheme.Modules.pushforward f).obj G).IsFiniteType := by
+theorem isFiniteType_pushforward_of_isFinite {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : Z ⟶ X) [AlgebraicGeometry.IsFinite f] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).IsFiniteType := by
   refine isFiniteType_of_cover_isFiniteTildeOn _ (fun V : X.affineOpens => (V : X.Opens))
-    (IsOpenCover.mk (iSup_affineOpens_eq_top X)) (fun V => V.property) fun V => ?_
+    (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X)) (fun V => V.property) fun V => ?_
   refine isFiniteTildeOn_of_finite_specModule _ _ V.property ?_
   have h2 := finite_restrictScalars_of_finite_hom (f.app (V : X.Opens)).hom
-    (IsFinite.finite_app f (V : X.Opens) V.property) (specModule G (V.property.preimage f))
+    (AlgebraicGeometry.IsFinite.finite_app f (V : X.Opens) V.property) (specModule G (V.property.preimage f))
     (finite_specModule G (V.property.preimage f))
   exact Module.Finite.equiv
     (specModulePushforwardIso f G V.property (V.property.preimage f)).symm.toLinearEquiv
@@ -90,3 +92,4 @@ theorem isFiniteType_pushforward_of_isFinite {Z X : Scheme.{u}} [IsLocallyNoethe
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,7 +26,7 @@ complex on a scheme is a local property" in [Stacks, Tag 0AU5].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,18 +54,18 @@ theorem hasDualizingModelOn_opensRange_fromSpec_ι (K : DerivedCategory X.Module
         Scheme.Modules.restrictFunctor hV.isoSpec.inv :=
     Scheme.Modules.restrictFunctorComp hV.fromSpec U.ι ≪≫
       Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorComp hV.isoSpec.inv V.ι)
-  let i₁ := (Functor.mapDerivedCategoryCongr Φ).app K
-  let i₂ := ((Functor.mapDerivedCategoryCompIsoOfCompIso
+  let i₁ := (CategoryTheory.Functor.mapDerivedCategoryCongr Φ).app K
+  let i₂ := ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (Scheme.Modules.restrictFunctor U.ι ⋙
       Scheme.Modules.restrictFunctor V.ι ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.inv))).app K).symm
-  let i₃ := ((Functor.mapDerivedCategoryCompIsoOfCompIso
+  let i₃ := ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (Scheme.Modules.restrictFunctor V.ι ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.inv))).app
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K)).symm
   let i₄ := (Scheme.Modules.restrictFunctor hV.isoSpec.inv).mapDerivedCategory.mapIso e
-  let i₅ := (Functor.mapDerivedCategoryCompIsoOfCompIso
-    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ hV.restrictIsoSpecCompIso ≪≫
+  let i₅ := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hV) ≪≫
       Functor.rightUnitor (tilde.functor Γ(U.toScheme, V)))).app ω
   exact i₁ ≪≫ i₂ ≪≫ i₃ ≪≫ i₄ ≪≫ i₅
 

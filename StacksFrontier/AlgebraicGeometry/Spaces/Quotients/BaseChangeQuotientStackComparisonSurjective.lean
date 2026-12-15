@@ -86,15 +86,17 @@ otherwise the elaborator leaves a universe metavariable and rejects the declarat
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Generic helpers -/
@@ -110,7 +112,7 @@ theorem isHomLift_id_comp {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Catego
 /- Every morphism of a category fibred in groupoids lying over `f` is strongly cartesian
 over `f`. -/
 private theorem isStronglyCartesian_of_isHomLift {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*}
-    [Category* 𝒳] (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {U V : 𝒞} (f : V ⟶ U) {a b : 𝒳}
+    [Category* 𝒳] (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U V : 𝒞} (f : V ⟶ U) {a b : 𝒳}
     (α : a ⟶ b) (hα : p.IsHomLift f α) : p.IsStronglyCartesian f α := by
   have := hα
   exact hp.isStronglyCartesian_homLift f α
@@ -120,18 +122,18 @@ base morphism of a morphism of the 2-fibre product is the one its first componen
 private theorem isHomLift_structureFunctor_of_a {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*}
     [Category* 𝒳] {𝒴 : Type*} [Category* 𝒴] {𝒵 : Type*} [Category* 𝒵]
     {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒵 : 𝒵 ⥤ 𝒞} {K : 𝒳 ⥤ 𝒵} {L : 𝒴 ⥤ 𝒵}
-    {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒵 K L} (Φ : P ⟶ Q) {R T : 𝒞} (f : R ⟶ T)
+    {P Q : CategoryTheory.TwoFibreProductOver p𝒳 p𝒴 p𝒵 K L} (Φ : P ⟶ Q) {R T : 𝒞} (f : R ⟶ T)
     (ha : p𝒳.IsHomLift f Φ.a) :
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 K L).IsHomLift f Φ := by
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 K L).IsHomLift f Φ := by
   have := ha
   have hdom : p𝒳.obj P.x = R := IsHomLift.domain_eq p𝒳 f Φ.a
   have hcod : p𝒳.obj Q.x = T := IsHomLift.codomain_eq p𝒳 f Φ.a
   have hbase : Φ.hbase =
       eqToHom (P.hx.symm.trans hdom) ≫ f ≫ eqToHom (Q.hx.symm.trans hcod).symm := by
-    rw [TwoFibreProductOver.Hom.hbase_eq Φ, IsHomLift.fac' p𝒳 f Φ.a]
+    rw [CategoryTheory.TwoFibreProductOver.Hom.hbase_eq Φ, IsHomLift.fac' p𝒳 f Φ.a]
     simp
   refine IsHomLift.of_fac' _ f Φ (P.hx.symm.trans hdom) (Q.hx.symm.trans hcod) ?_
-  rw [TwoFibreProductOver.structureFunctor_map]
+  rw [CategoryTheory.TwoFibreProductOver.structureFunctor_map]
   exact hbase
 
 /- **The base-morphism condition on the two components of a morphism of a 2-fibre product.** Two
@@ -141,7 +143,7 @@ concrete composites below are not type-correct at the `implicit` transparency le
 private theorem base_eq_of_isHomLift {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Category* 𝒳]
     {𝒴 : Type*} [Category* 𝒴] {𝒵 : Type*} [Category* 𝒵]
     {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒵 : 𝒵 ⥤ 𝒞} {K : 𝒳 ⥤ 𝒵} {L : 𝒴 ⥤ 𝒵}
-    (P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒵 K L) {R T : 𝒞} (f : R ⟶ T)
+    (P Q : CategoryTheory.TwoFibreProductOver p𝒳 p𝒴 p𝒵 K L) {R T : 𝒞} (f : R ⟶ T)
     (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y) (ha : p𝒳.IsHomLift f a) (hb : p𝒴.IsHomLift f b) :
     eqToHom P.hy.symm ≫ p𝒴.map b ≫ eqToHom Q.hy
       = eqToHom P.hx.symm ≫ p𝒳.map a ≫ eqToHom Q.hx := by
@@ -173,7 +175,7 @@ theorem quotientPointwiseMap_obj_mk {G H : GroupoidInAlgebraicSpaces C S hS B}
     (h : GroupoidInAlgebraicSpaces.Hom G H) (V : BigFppfOver C S hS)
     (a : G.objects.obj.obj (op V)) :
     (quotientPointwiseMap h).obj
-        (⟨V, a⟩ : (presheafOfGroupoids
+        (⟨V, a⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
       ⟨V, h.toGroupoidHom.mapObjects.app (op V) a⟩ := by
   refine Pseudofunctor.CoGrothendieck.ext rfl (heq_of_eq ?_)
@@ -192,25 +194,25 @@ theorem exists_quotientStackMap_hom {G H : GroupoidInAlgebraicSpaces C S hS B}
     (hu : h.toGroupoidHom.mapObjects.app (op V) u' = u)
     {x : (quotientStack H).obj} {T : BigFppfOver C S hS} (f : V ⟶ T)
     (α₀ : (pointwiseToQuotientStack H).obj
-        (⟨V, u⟩ : (presheafOfGroupoids
+        (⟨V, u⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor H.toGroupoidInFunctors)).obj) ⟶ x)
     (hα₀ : (quotientStack H).p.IsHomLift f α₀) :
     ∃ a : (quotientStackMap h).obj ((pointwiseToQuotientStack G).obj
-        (⟨V, u'⟩ : (presheafOfGroupoids
+        (⟨V, u'⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj)) ⟶ x,
       (quotientStack H).p.IsHomLift f a := by
   have hcong : (pointwiseToQuotientStack H).obj ((quotientPointwiseMap h).obj ⟨V, u'⟩) =
       (pointwiseToQuotientStack H).obj ⟨V, u⟩ :=
     congrArg (pointwiseToQuotientStack H).obj
       ((quotientPointwiseMap_obj_mk h V u').trans
-        (congrArg (fun t => (⟨V, t⟩ : (presheafOfGroupoids
+        (congrArg (fun t => (⟨V, t⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor H.toGroupoidInFunctors)).obj)) hu))
   have := hα₀
   have h₂ : (quotientStack H).p.IsHomLift f (eqToHom hcong ≫ α₀) :=
     IsHomLift.comp_eqToHom_lift (quotientStack H).p f α₀ hcong
   have hv : (quotientStack H).p.IsHomLift (𝟙 V)
       ((quotientStackMap_commutes h).inv.toNatTrans.app
-        (⟨V, u'⟩ : (presheafOfGroupoids
+        (⟨V, u'⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj)) :=
     (quotientStackMap_commutes h).inv.isHomLift' ⟨V, u'⟩
   exact ⟨(quotientStackMap_commutes h).inv.toNatTrans.app ⟨V, u'⟩ ≫ eqToHom hcong ≫ α₀,
@@ -236,7 +238,7 @@ private theorem exists_hom_of_presented
     (f : V ⟶ P₀.base)
     (u : (invariantTargetGroupoid G XtoB φ hφB hφ).objects.obj.obj (op V))
     (α₀ : (pointwiseToQuotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).obj
-        (⟨V, u⟩ : (presheafOfGroupoids (evaluationGroupoidFunctor
+        (⟨V, u⟩ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
           (invariantTargetGroupoid G XtoB φ hφB hφ).toGroupoidInFunctors)).obj) ⟶ P₀.x)
     (hα₀ : (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.IsHomLift f α₀) :
     ∃ (u' : (invariantBaseChangeGroupoid G XtoB g φ hφB hφ).objects.obj.obj (op V))
@@ -256,12 +258,12 @@ private theorem exists_hom_of_presented
       ((liftedQuotientStackToBase (invariantTargetGroupoid G XtoB φ hφB hφ)).toFunctor.map α₀ ≫
         P₀.iso.hom) := by
     have := hα₀
-    have := Functor.isHomLift_map_of_comp_eq
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (liftedQuotientStackToBase (invariantTargetGroupoid G XtoB φ hφB hφ)).w f α₀
     have := P₀.vertical
     infer_instance
   have h₂ : (liftedFibredCategory X).p.IsHomLift f ((liftedAssociatedMap g).toFunctor.map β) :=
-    Functor.isHomLift_map_of_comp_eq (liftedAssociatedMap g).w f β
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (liftedAssociatedMap g).w f β
   -- the fibred category of `X` is fibred in sets, so the two sources agree: `φ(u) = g(v')`
   have hdom := obj_eq_of_isHomLift_lifted f _ _ h₁ h₂
   have hsec : (invariantTargetGroupoid G XtoB φ hφB hφ).objectsToBase.hom.app (op V) u =
@@ -314,7 +316,7 @@ This discharges the third hypothesis of
 `AlgebraicGeometry.Stack.isTwoFibreProduct_baseChangeQuotientStackSquare`; the second is
 `AlgebraicGeometry.Stack.faithful_comparison`. -/
 theorem locallyEssSurjOnFibers_baseChangeQuotientStackComparison :
-    Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+    CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (isFibredOneMorphism_baseChangeQuotientStackComparison.{u, w}
         G XtoB X'toB g hg φ hφB hφ).comp_eq (BigFppfOver.topology C S hS) := by
   intro T x
@@ -338,7 +340,7 @@ theorem locallyEssSurjOnFibers_baseChangeQuotientStackComparison :
       ((pointwiseToQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).obj
         ⟨V, u'⟩) = V :=
     BasedFunctor.w_obj (pointwiseToQuotientStackBased _) _
-  exact ⟨⟨_, hzbase⟩, ⟨Functor.fiberIsoPullbackFiber
+  exact ⟨⟨_, hzbase⟩, ⟨CategoryTheory.Functor.fiberIsoPullbackFiber
     (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) ⟨P₀, rfl⟩ f _ Φ
     (isStronglyCartesian_of_isHomLift _
       (isFiberedInGroupoids_baseChangeTwoFibreProduct G XtoB g φ hφB hφ) f Φ hΦ)⟩⟩
@@ -348,3 +350,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

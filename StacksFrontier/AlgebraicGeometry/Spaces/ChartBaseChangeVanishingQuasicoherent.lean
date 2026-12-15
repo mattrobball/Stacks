@@ -62,19 +62,21 @@ for quasi-coherent `M` over a diagram of affine charts is
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Over a diagram of affine étale charts, the base change of a map of quasi-coherent modules
@@ -91,11 +93,11 @@ The extension of scalars on the right is the one attached to the chart-space dia
 charts.  It is definitionally the extension of scalars `𝒪_X(d.U) ⊗_{𝒪_Y(d.V)} u(d.V)`, but that
 conversion exceeds the heartbeat limit; see the implementation notes of this file. -/
 theorem val_app_eq_zero_iff_lTensor_chartSpace (f : X ⟶ Y)
-    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) (u : F ⟶ G)
+    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : F ⟶ G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI := chartDiagramAlgebra B S hS (chartSpaceMapOver B S hS d.g)
       (chartSpaceIdChartDiagram B S hS f d)
     ((modulePullback B S hS f).map u).val.app (op d.U) = 0 ↔
@@ -122,3 +124,4 @@ theorem val_app_eq_zero_iff_lTensor_chartSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

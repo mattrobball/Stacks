@@ -71,7 +71,7 @@ noncomputable def pullbackKernelPointsEquiv {S : Scheme.{u}} {X : Over S}
       {q : S ⟶ (Over.mk (pullback.snd f.left i.left)).left //
         q ≫ (Over.mk (pullback.snd f.left i.left)).hom = 𝟙 S} where
   toFun p := by
-    let q : S ⟶ pullback f.left i.left :=
+    let q : S ⟶ Limits.pullback f.left i.left :=
       pullback.lift p.val.left (𝟙 S) (congrArg Over.Hom.left p.property)
     refine ⟨q, ?_⟩
     change q ≫ pullback.snd f.left i.left = 𝟙 S
@@ -181,7 +181,7 @@ theorem etale_torsionScheme_hom_iff_isUnit [AlgebraicGeometry.IsAbelianVariety k
     Etale (torsionScheme A n).hom ↔ IsUnit (n : k) := by
   refine ⟨fun h => ?_, etale_torsionScheme_hom_of_isUnit A n⟩
   have := locallyOfFinitePresentation_zpow_id_left A n
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   set f := ((𝟙 A : A ⟶ A) ^ n).left
   set s : Spec (.of k) := IsLocalRing.closedPoint k
   have hfix : f ((η[A]).left s) = (η[A]).left s := zpow_id_fixes_identity A s n
@@ -189,17 +189,17 @@ theorem etale_torsionScheme_hom_iff_isUnit [AlgebraicGeometry.IsAbelianVariety k
     rw [Category.id_comp]
     exact (congrArg Over.Hom.left (show η[A] ≫ (𝟙 A : A ⟶ A) ^ n = η[A] by
       rw [GrpObj.comp_zpow, Category.comp_id, MonObj.one_eq_one A]; simp)).symm
-  let z : ↥(pullback f (η[A]).left) := (pullback.lift (η[A]).left (𝟙 _) hw.symm).base s
+  let z : ↥(Limits.pullback f (η[A]).left) := (pullback.lift (η[A]).left (𝟙 _) hw.symm).base s
   have hz : pullback.fst f (η[A]).left z = (η[A]).left s := by
     change (pullback.lift (η[A]).left (𝟙 _) hw.symm ≫ pullback.fst f (η[A]).left).base s = _
     rw [pullback.lift_fst]
-  have hEt : EtaleAt (pullback.snd f (η[A]).left) z :=
-    (etale_iff_forall_etaleAt _).mp h z
-  have hun : UnramifiedAt (pullback.snd f (η[A]).left) z := by
-    have h4 := ((etaleAt_tfae (pullback.snd f (η[A]).left) z).out 1 4).mp hEt
-    exact ((unramifiedAt_tfae (pullback.snd f (η[A]).left) z).out 1 3).mpr h4.2
-  have hf : UnramifiedAt f (pullback.fst f (η[A]).left z) :=
-    (unramifiedAt_iff_of_isPullback (IsPullback.of_hasPullback f (η[A]).left) z).mpr hun
+  have hEt : AlgebraicGeometry.EtaleAt (pullback.snd f (η[A]).left) z :=
+    (AlgebraicGeometry.etale_iff_forall_etaleAt _).mp h z
+  have hun : AlgebraicGeometry.UnramifiedAt (pullback.snd f (η[A]).left) z := by
+    have h4 := ((AlgebraicGeometry.etaleAt_tfae (pullback.snd f (η[A]).left) z).out 1 4).mp hEt
+    exact ((AlgebraicGeometry.unramifiedAt_tfae (pullback.snd f (η[A]).left) z).out 1 3).mpr h4.2
+  have hf : AlgebraicGeometry.UnramifiedAt f (pullback.fst f (η[A]).left z) :=
+    (AlgebraicGeometry.unramifiedAt_iff_of_isPullback (IsPullback.of_hasPullback f (η[A]).left) z).mpr hun
   rw [hz] at hf
   exact (unramifiedAt_zpow_id_identity_iff_isUnit k A hA s n).1 hf
 

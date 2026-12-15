@@ -65,25 +65,27 @@ degree `0` is injective as soon as the complex is K-injective
 * [Stacks Project, Tag 0758](https://stacks.math.columbia.edu/tag/0758)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.AssociatedModuleNotExact (specInt contains_specInt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.AssociatedModuleNotExact (specInt contains_specInt)
 
 universe v u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two is a nonzerodivisor on a flat scheme over an integral base -/
 
 /-- **On a scheme flat over an integral scheme on which `2 ≠ 0`, a global function `s` with
 `s + s = 0` vanishes.** Each germ of `s` is killed by `2` in a stalk that is flat over a domain
 in which `2 ≠ 0`. -/
-theorem eq_zero_of_add_self_eq_zero_of_flat {Z Y : Scheme.{u}} [IsIntegral Y]
-    (h2 : (2 : Γ(Y, ⊤)) ≠ 0) (f : Z ⟶ Y) [Flat f] (s : Γ(Z, ⊤)) (hs : s + s = 0) : s = 0 := by
+theorem eq_zero_of_add_self_eq_zero_of_flat {Z Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    (h2 : (2 : Γ(Y, ⊤)) ≠ 0) (f : Z ⟶ Y) [AlgebraicGeometry.Flat f] (s : Γ(Z, ⊤)) (hs : s + s = 0) : s = 0 := by
   refine TopCat.Presheaf.section_ext Z.sheaf ⊤ s 0 fun x hx => ?_
   change Z.presheaf.germ ⊤ x hx s = Z.presheaf.germ ⊤ x hx 0
   rw [map_zero]
@@ -92,12 +94,12 @@ theorem eq_zero_of_add_self_eq_zero_of_flat {Z Y : Scheme.{u}} [IsIntegral Y]
     simp only [g]
     rw [← map_add, hs, map_zero]
   let φ := f.stalkMap x
-  have hflat : φ.hom.Flat := Flat.stalkMap f x
+  have hflat : φ.hom.Flat := AlgebraicGeometry.Flat.stalkMap f x
   let := φ.hom.toAlgebra
   have : Module.Flat _ _ := hflat
   have h2' : (2 : Y.presheaf.stalk (f x)) ≠ 0 := by
     intro h
-    exact h2 (germ_injective_of_isIntegral Y (f x) (U := ⊤) trivial (by
+    exact h2 (AlgebraicGeometry.germ_injective_of_isIntegral Y (f x) (U := ⊤) trivial (by
       rw [map_ofNat, map_zero]; exact h))
   have hreg := Module.Flat.isSMulRegular_of_isRegular (M := Z.presheaf.stalk x)
     (IsRegular.of_ne_zero h2')
@@ -110,7 +112,7 @@ theorem eq_zero_of_add_self_eq_zero_of_flat {Z Y : Scheme.{u}} [IsIntegral Y]
 
 section Abelian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -121,20 +123,20 @@ essentially small, being equivalent to the scheme charts of `F`, and so is the s
 of `F`. So the restriction of an injective abelian sheaf on `𝒳_étale` to `F_étale` is injective,
 with no hypothesis beyond the source's. -/
 @[stacks 075L "part (1), injective abelian sheaves, with no size hypothesis"]
-theorem injective_restrictionAbSheafFunctor_obj_univ (hp : p.IsFiberedInGroupoids)
+theorem injective_restrictionAbSheafFunctor_obj_univ (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (I : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) Ab.{u}) [Injective I] :
     Injective ((restrictionAbSheafFunctor.{u} B S hS F p hp e).obj I) := by
   have := essentiallySmall_of_equivalenceOver B S hS F p e
   have := locallySmall_of_equivalenceOver B S hS F p e
   have : HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
   have : HasSheafify (SmallEtale.topology B S hS F) Ab.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
   have : ∀ G : (SmallEtale B S hS F)ᵒᵖ ⥤ Ab.{u},
       (restrictionFunctor B S hS F p e).op.HasPointwiseLeftKanExtension G := fun G =>
-    Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{u} _ _
+    CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{u} _ _
   exact injective_restrictionAbSheafFunctor_obj B S hS F p hp e I
 
 /-- **Stacks 075L, part (2), with no size hypothesis.** The degreewise restriction of a
@@ -144,14 +146,14 @@ are the ones given by sheafification, which exists on both sites because both ar
 small (`AlgebraicGeometry.Space.essentiallySmall_of_equivalenceOver` for `𝒳`); the statement
 introduces it from the presentation `e`. -/
 @[stacks 075L "part (2), K-injective complexes, with no size hypothesis"]
-theorem isKInjective_restrictionAbSheafFunctor_obj_univ (hp : p.IsFiberedInGroupoids)
+theorem isKInjective_restrictionAbSheafFunctor_obj_univ (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := essentiallySmall_of_equivalenceOver B S hS F p e
     letI : HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{u} :=
-      GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
     letI : HasSheafify (SmallEtale.topology B S hS F) Ab.{u} :=
-      GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
     ∀ (I : CochainComplex
       (Sheaf (BigFppfOver.associatedTopology B S hS p .etale) Ab.{u}) ℤ) [I.IsKInjective],
     CochainComplex.IsKInjective
@@ -160,13 +162,13 @@ theorem isKInjective_restrictionAbSheafFunctor_obj_univ (hp : p.IsFiberedInGroup
   intro I _
   let := essentiallySmall_of_equivalenceOver B S hS F p e
   let : HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
   let : HasSheafify (SmallEtale.topology B S hS F) Ab.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
   have := locallySmall_of_equivalenceOver B S hS F p e
   have : ∀ G : (SmallEtale B S hS F)ᵒᵖ ⥤ Ab.{u},
       (restrictionFunctor B S hS F p e).op.HasPointwiseLeftKanExtension G := fun G =>
-    Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{u} _ _
+    CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{u} _ _
   exact isKInjective_restrictionAbSheafFunctor_obj B S hS F p hp e I
 
 end Abelian
@@ -175,12 +177,12 @@ end Abelian
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- Restriction of modules to the small étale site of the representing space is additive: on
 sections it is evaluation at the image of a chart. -/
@@ -269,8 +271,8 @@ algebraic space `h_{Spec ℤ}`: its category is the slice over the final object,
 category of elements of the represented presheaf. -/
 noncomputable abbrev specIntStackEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (Stack.specIntStack.{u, u} B).val.val.p
-      (presheafOfCategories ((specIntSpace B).obj ⋙ typeToCat)).p :=
-  PresheafOfCategories.sliceElementsEquivalenceOver (Stack.specIntOver B)
+      (CategoryTheory.presheafOfCategories ((specIntSpace B).obj ⋙ typeToCat)).p :=
+  CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Stack.specIntOver B)
 
 /-- The structure sheaf of the étale site of the algebraic stack `Spec ℤ`. -/
 noncomputable abbrev specIntEtaleRingSheaf :=
@@ -299,13 +301,13 @@ theorem eq_zero_of_add_self_eq_zero_specIntChart
     (c : SmallEtale B specInt.{u} (contains_specInt B) (specIntSpace B).obj)
     (s : Γ((BigFppfOver.toScheme B specInt.{u} (contains_specInt B)).obj c.obj.left, ⊤))
     (hs : s + s = 0) : s = 0 := by
-  have h : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have h : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B specInt.{u} (contains_specInt B))).presheaf c.obj.hom :=
     c.property
   rw [← yoneda.map_preimage c.obj.hom] at h
   have het := (presheaf_yoneda_map_etale_iff B _ _ _).1 h
-  have : Flat ((BigFppfOver.toScheme B specInt.{u} (contains_specInt B)).map
-      (yoneda.preimage c.obj.hom)) := (Etale.iff_flat_and_formallyUnramified.1 het).1
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B specInt.{u} (contains_specInt B)).map
+      (yoneda.preimage c.obj.hom)) := (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 het).1
   exact eq_zero_of_add_self_eq_zero_of_flat AssociatedModuleNotExact.two_ne_zero_gammaTop
     ((BigFppfOver.toScheme B specInt.{u} (contains_specInt B)).map (yoneda.preimage c.obj.hom))
     s hs
@@ -316,7 +318,7 @@ theorem enoughInjectives_specIntEtaleModules :
     EnoughInjectives (SheafOfModules.{u} (specIntEtaleRingSheaf B)) := by
   have : HasSheafify (BigFppfOver.associatedTopology B specInt.{u} (contains_specInt B)
       (Stack.specIntStack.{u, u} B).val.val.p .etale) AddCommGrpCat.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
   have : (BigFppfOver.associatedTopology B specInt.{u} (contains_specInt B)
       (Stack.specIntStack.{u, u} B).val.val.p .etale).WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
@@ -384,3 +386,4 @@ theorem restriction_modules_not_preserves_injectives (B : BigFppfSite.{u}) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

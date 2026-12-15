@@ -86,7 +86,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -187,7 +187,7 @@ end QuotientTowers
 section KoszulAdicQuotient
 
 variable (Y : Scheme.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : Y.Modules)
 
@@ -242,9 +242,9 @@ open scoped IsMulCommutative
 
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] [CompactSpace Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent]
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- The dual Koszul tower, read in the derived category. -/
 def koszulDualDerivedTower : ℕᵒᵖ ⥤ DerivedCategory Y.Modules :=
@@ -261,7 +261,7 @@ def koszulDualToTopQuotientDerived :
     koszulDualDerivedTower Y f ℱ ⟶ koszulTopQuotientDerivedTower Y f ℱ :=
   Functor.whiskerRight (koszulDualToTopQuotient Y f ℱ) DerivedCategory.Q
 
-omit [IsLocallyNoetherian Y] [CompactSpace Y] [ℱ.IsCoherent] in
+omit [IsLocallyNoetherian Y] [CompactSpace Y] [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- At level `n`, the derived comparison is the image under `DerivedCategory.Q` of
 `koszulTopSingleComparison`. -/
 theorem koszulDualToTopQuotientDerived_app (n : ℕ) :
@@ -269,19 +269,19 @@ theorem koszulDualToTopQuotientDerived_app (n : ℕ) :
       DerivedCategory.Q.map (koszulTopSingleComparison Y f ℱ n) :=
   rfl
 
-omit [IsLocallyNoetherian Y] [CompactSpace Y] [ℱ.IsCoherent] in
+omit [IsLocallyNoetherian Y] [CompactSpace Y] [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- The Koszul side has no cohomology outside the degrees `0, …, r`. -/
 theorem isZero_homology_koszulDualDerivedTower (i : ℤ) (hi : i < 0 ∨ (r : ℤ) < i) (n : ℕᵒᵖ) :
     IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((koszulDualDerivedTower Y f ℱ).obj n)) := by
   refine isZero_homologyFunctor_obj_Q_obj i ?_
   rcases hi with hi | hi
-  · exact RingedSite.isZero_homology_koszulPowerComplexOn_of_neg
+  · exact AlgebraicGeometry.RingedSite.isZero_homology_koszulPowerComplexOn_of_neg
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n.unop ℱ hi
-  · exact RingedSite.isZero_homology_koszulPowerComplexOn_of_gt
+  · exact AlgebraicGeometry.RingedSite.isZero_homology_koszulPowerComplexOn_of_gt
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n.unop ℱ hi
 
-omit [IsLocallyNoetherian Y] [CompactSpace Y] [ℱ.IsCoherent] in
+omit [IsLocallyNoetherian Y] [CompactSpace Y] [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- The single-complex side has no cohomology outside the top degree. -/
 theorem isZero_homology_koszulTopQuotientDerivedTower (i : ℤ) (hi : i ≠ (r : ℤ) - 1 + 1)
     (n : ℕᵒᵖ) :

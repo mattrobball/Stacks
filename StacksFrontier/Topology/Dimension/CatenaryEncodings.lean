@@ -43,9 +43,10 @@ after all.
 * [Stacks Project, Tag 02I1](https://stacks.math.columbia.edu/tag/02I1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
@@ -58,7 +59,7 @@ variable {X : Type u} [TopologicalSpace X]
 /-- The bundled chain in `TopologicalSpace.IrreducibleCloseds X` underlying a maximal chain of
 raw sets `c : Fin (n + 1) → Set X`. -/
 private def ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
-    (hc : IsMaximalIrreducibleClosedChain c) : LTSeries (IrreducibleCloseds X) :=
+    (hc : TopologicalSpace.IsMaximalIrreducibleClosedChain c) : LTSeries (IrreducibleCloseds X) :=
   RelSeries.mk n (fun i => ⟨c i, (hc.2.1 i).1, (hc.2.1 i).2⟩) fun i => by
     have h : c i.castSucc < c i.succ := hc.1 Fin.castSucc_lt_succ
     have hle : (⟨c i.castSucc, (hc.2.1 _).1, (hc.2.1 _).2⟩ : IrreducibleCloseds X) ≤
@@ -66,16 +67,16 @@ private def ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
     exact lt_of_le_of_ne hle fun he => h.ne (congrArg IrreducibleCloseds.carrier he)
 
 private lemma coe_ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
-    (hc : IsMaximalIrreducibleClosedChain c) (i : Fin (n + 1)) :
+    (hc : TopologicalSpace.IsMaximalIrreducibleClosedChain c) (i : Fin (n + 1)) :
     ((ofClosedChain hc i : IrreducibleCloseds X) : Set X) = c i := rfl
 
 private lemma length_ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
-    (hc : IsMaximalIrreducibleClosedChain c) : (ofClosedChain hc).length = n := rfl
+    (hc : TopologicalSpace.IsMaximalIrreducibleClosedChain c) : (ofClosedChain hc).length = n := rfl
 
 /-- Consecutive members of the bundled chain attached to a maximal chain of raw sets are a
 covering pair. -/
 private lemma covBy_ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
-    (hc : IsMaximalIrreducibleClosedChain c) (i : Fin (ofClosedChain hc).length) :
+    (hc : TopologicalSpace.IsMaximalIrreducibleClosedChain c) (i : Fin (ofClosedChain hc).length) :
     ofClosedChain hc i.castSucc ⋖ ofClosedChain hc i.succ := by
   refine ⟨(ofClosedChain hc).step i, fun Z hZ1 hZ2 => ?_⟩
   rcases hc.2.2 i (Z : Set X) Z.isIrreducible' Z.isClosed'
@@ -87,7 +88,7 @@ private lemma covBy_ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
 pairs is a maximal chain of raw irreducible closed sets. -/
 private lemma isMaximalIrreducibleClosedChain_coe {p : LTSeries (IrreducibleCloseds X)}
     (hcov : ∀ i : Fin p.length, p i.castSucc ⋖ p i.succ) :
-    IsMaximalIrreducibleClosedChain fun i => (p i : Set X) := by
+    TopologicalSpace.IsMaximalIrreducibleClosedChain fun i => (p i : Set X) := by
   refine ⟨fun i j hij => SetLike.coe_strictMono (p.strictMono hij),
     fun i => ⟨(p i).isIrreducible', (p i).isClosed'⟩, fun i Z hZirr hZcl h₁ h₂ => ?_⟩
   by_cases hlow : (⟨Z, hZirr, hZcl⟩ : IrreducibleCloseds X) = p i.castSucc
@@ -103,7 +104,7 @@ private lemma isMaximalIrreducibleClosedChain_coe {p : LTSeries (IrreducibleClos
 /-- The bundled chain attached to a maximal chain of raw sets from `Y` to `Y'` is a maximal
 chain from `Y` to `Y'`. -/
 private lemma isMaximalChain_ofClosedChain {n : ℕ} {c : Fin (n + 1) → Set X}
-    (hc : IsMaximalIrreducibleClosedChain c) {Y Y' : IrreducibleCloseds X}
+    (hc : TopologicalSpace.IsMaximalIrreducibleClosedChain c) {Y Y' : IrreducibleCloseds X}
     (h0 : c 0 = Y) (hlast : c (Fin.last n) = Y') : IsMaximalChain (ofClosedChain hc) Y Y' :=
   ⟨IrreducibleCloseds.ext h0, IrreducibleCloseds.ext hlast, covBy_ofClosedChain hc⟩
 
@@ -112,7 +113,7 @@ raw sets from `Y` to `Y'`. -/
 private lemma exists_isMaximalIrreducibleClosedChain {Y Y' : IrreducibleCloseds X}
     {p : LTSeries (IrreducibleCloseds X)} (hp : IsMaximalChain p Y Y') :
     ∃ c : Fin (p.length + 1) → Set X, c 0 = Y ∧ c (Fin.last p.length) = Y' ∧
-      IsMaximalIrreducibleClosedChain c :=
+      TopologicalSpace.IsMaximalIrreducibleClosedChain c :=
   ⟨fun i => (p i : Set X), congrArg IrreducibleCloseds.carrier hp.1,
     congrArg IrreducibleCloseds.carrier hp.2.1, isMaximalIrreducibleClosedChain_coe hp.2.2⟩
 
@@ -121,7 +122,7 @@ private lemma exists_isMaximalIrreducibleClosedChain {Y Y' : IrreducibleCloseds 
 /-- A catenary space is topologically catenary: between nested irreducible closed subsets there
 is a maximal chain, and all maximal chains have the same length. -/
 theorem IsCatenarySpace.isTopologicallyCatenary (hX : IsCatenarySpace X) :
-    IsTopologicallyCatenary X := by
+    TopologicalSpace.IsTopologicallyCatenary X := by
   intro T T' hTirr hTcl hT'irr hT'cl hTT'
   obtain ⟨hfin, hmaxlen⟩ :=
     hX ⟨T, hTirr, hTcl⟩ ⟨T', hT'irr, hT'cl⟩ hTT'
@@ -136,7 +137,7 @@ theorem IsCatenarySpace.isTopologicallyCatenary (hX : IsCatenarySpace X) :
 
 /-- Under `TopologicalSpace.IsTopologicallyCatenary`, every pair `Y ≤ Y'` of irreducible closed
 subsets admits a maximal chain, and all maximal chains from `Y` to `Y'` share its length. -/
-private lemma exists_isMaximalChain_length_unique (hX : IsTopologicallyCatenary X)
+private lemma exists_isMaximalChain_length_unique (hX : TopologicalSpace.IsTopologicallyCatenary X)
     {Y Y' : IrreducibleCloseds X} (hYY' : Y ≤ Y') :
     ∃ n : ℕ, (∃ p : LTSeries (IrreducibleCloseds X), IsMaximalChain p Y Y' ∧ p.length = n) ∧
       ∀ p : LTSeries (IrreducibleCloseds X), IsMaximalChain p Y Y' → p.length = n := by
@@ -150,7 +151,7 @@ private lemma exists_isMaximalChain_length_unique (hX : IsTopologicallyCatenary 
 /-- Under `TopologicalSpace.IsTopologicallyCatenary`, an arbitrary chain is no longer than a
 maximal chain with the same endpoints. Concatenating, step by step, a maximal chain across each
 of its steps produces a maximal chain at least as long. -/
-private lemma length_le_of_isMaximalChain (hX : IsTopologicallyCatenary X) :
+private lemma length_le_of_isMaximalChain (hX : TopologicalSpace.IsTopologicallyCatenary X) :
     ∀ (m : ℕ) (p q : LTSeries (IrreducibleCloseds X)), p.length = m →
       IsMaximalChain q p.head p.last → m ≤ q.length := by
   intro m
@@ -190,8 +191,8 @@ private lemma length_le_of_isMaximalChain (hX : IsTopologicallyCatenary X) :
 /-- A topologically catenary space is catenary. The content is that the codimension, a supremum
 over *all* chains, is finite: an arbitrary chain is bounded by the common length of the maximal
 chains with the same endpoints. -/
-theorem _root_.TopologicalSpace.IsTopologicallyCatenary.isCatenarySpace
-    (hX : IsTopologicallyCatenary X) : IsCatenarySpace X := by
+theorem _root_.Stacks.TopologicalSpace.IsTopologicallyCatenary.isCatenarySpace
+    (hX : TopologicalSpace.IsTopologicallyCatenary X) : IsCatenarySpace X := by
   intro Y Y' hYY'
   obtain ⟨n, ⟨p, hp, hplen⟩, huniq⟩ := exists_isMaximalChain_length_unique hX hYY'
   have hle : topCodim Y Y' ≤ (n : ℕ∞) := by
@@ -208,10 +209,11 @@ theorem _root_.TopologicalSpace.IsTopologicallyCatenary.isCatenarySpace
 /-- The bundled and unbundled formulations of catenarity agree on every topological space, with
 no sobriety, Noetherian or finiteness hypotheses. -/
 theorem isCatenarySpace_iff_isTopologicallyCatenary :
-    IsCatenarySpace X ↔ IsTopologicallyCatenary X :=
+    IsCatenarySpace X ↔ TopologicalSpace.IsTopologicallyCatenary X :=
   ⟨IsCatenarySpace.isTopologicallyCatenary,
     TopologicalSpace.IsTopologicallyCatenary.isCatenarySpace⟩
 
 end IrreducibleClosedsCodim
 
 end
+end Stacks

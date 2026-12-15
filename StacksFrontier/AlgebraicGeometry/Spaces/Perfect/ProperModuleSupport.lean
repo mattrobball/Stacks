@@ -84,17 +84,19 @@ Stacks 07TZ and the condition is just properness of the support over `Y`.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : AlgebraicSpaces B S hS) (f : X.obj ⟶ Y.obj)
     (hf : IsLocallyOfFiniteType B S hS f)
 
@@ -179,7 +181,7 @@ coherence and finite type supply.
 This is part (4) of [Stacks, Tag 07U0] for the module on the ambient space. -/
 @[stacks 07U0 "part (4): the support of F is the point set of its scheme-theoretic support"]
 theorem supportOfSheaf_eq_range_pointsMap_schemeTheoreticSupport
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) =
       Set.range (pointsMap B S hS (schemeTheoreticSupport B S hS X F).toFunctor
@@ -224,7 +226,7 @@ implies (1) because the support of `F` is contained in the set of points of `Z`,
 over `Y` by Stacks 0CZC, so Stacks 0CZE applies. -/
 @[stacks 0CZI]
 theorem hasProperSupport_tfae (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X.obj X.property).J F.val) :
     List.TFAE
       [HasProperSupport B S hS X.property Y.property f hf ((SheafOfModules.toSheaf _).obj F),
@@ -232,7 +234,7 @@ theorem hasProperSupport_tfae (F : Modules.{u, u} B S hS X.obj X.property)
         ∃ (Z : ClosedSubspaces B S hS X.obj)
           (G : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS X Z).obj
             (closedSubspaceToSpace B S hS X Z).property),
-          G.IsQuasicoherentOnSite ∧ SheafOfModules.IsFiniteTypeOnSite G ∧
+          (SheafOfModules.IsQuasicoherentOnSite G) ∧ SheafOfModules.IsFiniteTypeOnSite G ∧
             IsProper B S hS (Z.val.ι ≫ f) ∧
             Nonempty ((modulePushforward B S hS
               (closedSubspaceInclusion B S hS X Z)).obj G ≅ F)] := by
@@ -269,3 +271,4 @@ theorem hasProperSupport_tfae (F : Modules.{u, u} B S hS X.obj X.property)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

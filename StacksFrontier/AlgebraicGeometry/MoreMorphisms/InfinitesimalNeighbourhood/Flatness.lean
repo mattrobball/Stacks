@@ -50,7 +50,8 @@ presents the stalk of a fibre product as a localization of the tensor product of
 
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -405,3 +406,4 @@ theorem isFlatAt_of_flat_infinitesimalNeighbourhoods
     (flat_stalkMap_of_flat_idealPower_pullbacks f' i.liftCoborder hflat' x z h)
 
 end AlgebraicGeometry
+end Stacks

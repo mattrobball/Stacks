@@ -84,7 +84,8 @@ content of the two auxiliary statements `locallyOfFinitePresentation_restrict_in
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FinitePresentationFromDenseOpen
 
@@ -482,7 +483,7 @@ private theorem finitePresentation_localizedSectionsAtPrime
       (F.presheaf.stalk q) := hfp
   have hfpG : Module.FinitePresentation ((Spec B).presheaf.stalk q)
       (G.presheaf.stalk q) := Module.FinitePresentation.of_equiv
-        (_root_.AlgebraicGeometry.moduleStalkLinearEquiv e q).symm
+        (moduleStalkLinearEquiv e q).symm
   let f : M →ₗ[B] G.presheaf.stalk q :=
     (tilde.toStalk M q).hom
   have : IsLocalizedModule q.asIdeal.primeCompl f :=
@@ -739,7 +740,7 @@ public theorem isFinitePresentation_of_isFlatOver_of_retrocompact_dense_open
 
 section Morphism
 
-open CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 /-! ### Local finite presentation of a flat morphism (Tag 081P) -/
 
@@ -888,3 +889,4 @@ public theorem locallyOfFinitePresentation_of_flat_of_retrocompact_dense_open
 end Morphism
 
 end AlgebraicGeometry.FinitePresentationFromDenseOpen
+end Stacks

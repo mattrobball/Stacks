@@ -753,11 +753,11 @@ all three quantities finite. -/
 @[stacks 090V "Stated with the sum on the left, in `WithBot ℕ∞`, for `Module.projectiveDimension`
 (Tag 00O4) and `Module.depth` along the maximal ideal (Tag 00LI). See the module docstring.",
   ega "0 17.3.4" "more general"]
-public theorem projectiveDimension_add_depth_eq_depth_self {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.projectiveDimension_add_depth_eq_depth_self {R : Type u} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M]
-    [Module.Finite R M] [Nontrivial M] (hM : projectiveDimension R M ≠ ⊤) :
-    projectiveDimension R M + (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) =
-      (depth R (IsLocalRing.maximalIdeal R) R : WithBot ℕ∞) :=
+    [Module.Finite R M] [Nontrivial M] (hM : Stacks.Module.projectiveDimension R M ≠ ⊤) :
+    Stacks.Module.projectiveDimension R M + (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) =
+      (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) R : WithBot ℕ∞) :=
   Stacks.ProjectiveDimension.DepthFormula.solution M hM
 
 end Module

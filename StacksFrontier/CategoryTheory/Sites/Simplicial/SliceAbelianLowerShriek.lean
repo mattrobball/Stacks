@@ -48,9 +48,10 @@ The equality of site functors is `ι_comp_totalForget` read at `op p`. It is sta
 nothing which must be found by instance search may be stated at only one of the two spellings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -125,3 +126,4 @@ def componentLowerShriekCompAugmentationAbelianIso (p : SimplexCategory) :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -31,17 +31,19 @@ the proof of Stacks 0GI8, which assembles `x̂ = (ξ'_n)` from the morphisms
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (Spec (.of A))}
-  {f : Spec (.of A) ⟶ S} (I : Ideal A)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {f : AlgebraicGeometry.Spec (.of A) ⟶ S} (I : Ideal A)
 
 /-- The `n`-th infinitesimal neighbourhood `Spec(A/I^(n+1))` of `V(I)` in `Spec A`, as an
 object of the site. -/
@@ -70,7 +72,7 @@ theorem idealNeighbourhoodTransition_comp_ι {n m : ℕ} (h : n ≤ m) :
 
 /-- The infinitesimal neighbourhood `Spec(A/I^(n+1))` is an affine scheme. -/
 instance isAffine_toScheme_idealNeighbourhood (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (idealNeighbourhood (hS := hS) (hA := hA) (f := f) I n)) :=
   (quotientOver B S hS f hA (I ^ (n + 1))).property
 
@@ -110,16 +112,16 @@ theorem exists_factor_idealNeighbourhoodι {U : BigFppfOver B S hS}
     ((BigFppfOver.toScheme B S hS).map φ)).2 (by
     rw [Space.ker_appTop_quotientToAffineOver]
     intro ξ hξ
-    have h0 : chartRing φ ((Scheme.ΓSpecIso (.of A)).hom ξ) = 0 := hn hξ
+    have h0 : chartRing φ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ξ) = 0 := hn hξ
     change ((BigFppfOver.toScheme B S hS).map φ).appTop
-      ((Scheme.ΓSpecIso (.of A)).inv ((Scheme.ΓSpecIso (.of A)).hom ξ)) = 0 at h0
-    rwa [(Scheme.ΓSpecIso (.of A)).hom_inv_id_apply ξ] at h0)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ξ)) = 0 at h0
+    rwa [(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom_inv_id_apply ξ] at h0)
   exact exists_siteHom_of_toScheme_comp_eq _ φ l hl
 
 /-- A section of the completion over an affine object factors through an infinitesimal
 neighbourhood. -/
 theorem exists_factor_idealNeighbourhood {U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (φ : U ⟶ affineOver B S hS hA f)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (φ : U ⟶ affineOver B S hS hA f)
     (hφ : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA f))
       (zeroLocusPoints B S hS hA f I) U φ) :
     ∃ (n : ℕ) (l : U ⟶ idealNeighbourhood I n), l ≫ idealNeighbourhoodι I n = φ := by
@@ -129,7 +131,7 @@ theorem exists_factor_idealNeighbourhood {U : BigFppfOver B S hS}
 
 /-- The value of `x̂` on a section of the completion over an affine object: the restriction of
 `x_n` along a factorization through `Spec(A/I^(n+1))`. -/
-def completionValue {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+def completionValue {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (φ : U ⟶ affineOver B S hS hA f)
     (hφ : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA f))
       (zeroLocusPoints B S hS hA f I) U φ) : W.obj.obj (op U) :=
@@ -141,7 +143,7 @@ include hx in
 /-- `completionValue x hU φ hφ` is the restriction of `x_n` along any factorization
 `U ⟶ Spec(A/I^(n+1))` of `φ`. -/
 theorem completionValue_eq {U : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : U ⟶ affineOver B S hS hA f)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : U ⟶ affineOver B S hS hA f)
     (hφ : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA f))
       (zeroLocusPoints B S hS hA f I) U φ) {n : ℕ} (l : U ⟶ idealNeighbourhood I n)
     (hl : l ≫ idealNeighbourhoodι I n = φ) :
@@ -153,8 +155,8 @@ theorem completionValue_eq {U : BigFppfOver B S hS}
 include hx in
 /-- The value of `x̂` on `g ≫ φ` is the restriction along `g` of its value on `φ`. -/
 theorem completionValue_comp {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (g : U ⟶ V)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (g : U ⟶ V)
     (φ : V ⟶ affineOver B S hS hA f)
     (hφ : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA f))
       (zeroLocusPoints B S hS hA f I) V φ)
@@ -197,7 +199,7 @@ def zeroLocusCompletionLift :
 /-- **The value of `x̂`** on the section of the completion given by a morphism `φ : U ⟶ Spec A`
 from an affine object factoring as `U ⟶ Spec(A/I^(n+1)) ⟶ Spec A` is the restriction of `x_n`. -/
 theorem zeroLocusCompletionLift_apply {U : BigFppfOver B S hS}
-    [hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (φ : U ⟶ affineOver B S hS hA f)
+    [hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (φ : U ⟶ affineOver B S hS hA f)
     (hφ : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA f))
       (zeroLocusPoints B S hS hA f I) U φ) {n : ℕ} (l : U ⟶ idealNeighbourhood I n)
     (hl : l ≫ idealNeighbourhoodι I n = φ) :
@@ -222,3 +224,4 @@ theorem zeroLocusCompletionLift_apply {U : BigFppfOver B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

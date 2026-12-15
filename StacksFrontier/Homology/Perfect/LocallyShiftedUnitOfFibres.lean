@@ -30,9 +30,10 @@ sheaf of a family of nodal curves (Stacks 0E6P, 0E6R).
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -77,3 +78,4 @@ theorem isLocallyShiftedUnit_of_isPseudoCoherent_of_fibres
 end StacksDraft.Perfect
 
 end
+end Stacks

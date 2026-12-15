@@ -55,9 +55,9 @@ of `Γ(X', ⊤)`-modules, the left-hand side being read through restriction of s
 def cohomologyPullbackIsoPushforward [IsAffineHom h'] (F' : X'.Modules)
     (hF' : F'.IsQuasicoherent) (n : ℕ) :
     (ModuleCat.restrictScalars h'.appTop.hom).obj
-        (((moduleGlobalSections X'').rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections X'').rightDerived n).obj
           ((Scheme.Modules.pullback h').obj F')) ≅
-      ((moduleGlobalSections X').rightDerived n).obj
+      ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).obj
         ((Scheme.Modules.pushforward h').obj ((Scheme.Modules.pullback h').obj F')) :=
   haveI : F'.IsQuasicoherent := hF'
   haveI : ((Scheme.Modules.pullback h').obj F').IsQuasicoherent :=
@@ -80,9 +80,9 @@ followed by the projection formula `pushforwardPullbackTensorIso`. -/
 def cohomologyPullbackIsoTensorCohomology (hsq : IsPullback h' f'' f' h) [IsAffineHom h]
     (F' : X'.Modules) (hF' : F'.IsQuasicoherent) (n : ℕ) :
     (ModuleCat.restrictScalars h'.appTop.hom).obj
-        (((moduleGlobalSections X'').rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections X'').rightDerived n).obj
           ((Scheme.Modules.pullback h').obj F')) ≅
-      ((moduleGlobalSections X').rightDerived n).obj
+      ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).obj
           ((Scheme.Modules.pullback f').obj
@@ -90,7 +90,7 @@ def cohomologyPullbackIsoTensorCohomology (hsq : IsPullback h' f'' f' h) [IsAffi
   haveI : IsAffineHom h' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
   cohomologyPullbackIsoPushforward h' F' hF' n ≪≫
-    ((moduleGlobalSections X').rightDerived n).mapIso
+    ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).mapIso
       (pushforwardPullbackTensorIso f' h' f'' h hsq F' hF').symm
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

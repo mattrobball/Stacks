@@ -36,6 +36,7 @@ generic point the two sections differ because `X` lies in the prime
 * [Stacks Project, Tag 07BG](https://stacks.math.columbia.edu/tag/07BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,6 +44,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flat scheme over the spectrum of a domain separates the `0` and `r` sections of the
 affine line.** If `r ≠ 0` in a domain `R` and `g : U ⟶ Spec R` is flat, then the two morphisms
@@ -54,14 +56,14 @@ generic point of `Spec R` and may be moved there; at the generic point the two s
 back to different primes. -/
 theorem isEmpty_of_flat_of_eval_sections_eq
     {R : Type u} [CommRing R] [IsDomain R] (r : R) (hr : r ≠ 0)
-    {U : Scheme.{u}} (g : U ⟶ Spec (.of R)) [Flat g]
-    (h : g ≫ Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : R))) =
-      g ≫ Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom r))) : IsEmpty U := by
+    {U : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat g]
+    (h : g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : R))) =
+      g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom r))) : IsEmpty U := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨y, hy, hgy⟩ := Flat.generalizingMap g
+  obtain ⟨y, hy, hgy⟩ := AlgebraicGeometry.Flat.generalizingMap g
     ((PrimeSpectrum.le_iff_specializes (⊥ : PrimeSpectrum R) (g x)).mp bot_le)
-  have hpoints := congrArg (fun f : U ⟶ Spec (.of (Polynomial R)) => f y) h
-  simp only [Scheme.Hom.comp_apply, hgy] at hpoints
+  have hpoints := congrArg (fun f : U ⟶ AlgebraicGeometry.Spec (.of (Polynomial R)) => f y) h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hgy] at hpoints
   change PrimeSpectrum.comap (Polynomial.evalRingHom (0 : R)) ⊥ =
     PrimeSpectrum.comap (Polynomial.evalRingHom r) ⊥ at hpoints
   have hmem : Polynomial.X ∈
@@ -73,3 +75,4 @@ theorem isEmpty_of_flat_of_eval_sections_eq
 end AlgebraicGeometry
 
 end
+end Stacks

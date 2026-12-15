@@ -28,6 +28,7 @@ namespace of fields rather than of schemes, since nothing geometric enters it.
 
 @[expose] public section
 
+namespace Stacks
 /-- A field `K` is a \(C_r\) field if every homogeneous polynomial of degree
 `d ≥ 1` in `n` variables has a nonzero solution when `d ^ r < n`.
 
@@ -40,3 +41,4 @@ polynomial `1`, which is homogeneous of degree `0` and has no nonzero root. With
 abbrev IsCField (K : Type*) [Field K] (r : ℕ) : Prop :=
   ∀ (d n : ℕ), (0 < d ∧ d ^ r < n) → ∀ f : MvPolynomial (Fin n) K,
     f.IsHomogeneous d → ∃ α : Fin n → K, α ≠ 0 ∧ MvPolynomial.eval α f = 0
+end Stacks

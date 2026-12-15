@@ -64,13 +64,13 @@ namespace Stacks.Algebraization
 rank one. -/
 theorem isFiniteLocallyFree_of_isInvertible_scheme (X : Scheme.{u}) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    Scheme.Modules.IsFiniteLocallyFree L := by
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree L := by
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := X.ringCatSheaf) L 1 :=
     Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
   have h2 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) L :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
-  exact (Scheme.Modules.isFiniteLocallyFree_iff L).mpr h2
+  exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff L).mpr h2
 
 /-- The global sections of the closed-fibre member of a coherent triple, as an `A`-module through
 the surjection `A → A/fA`. This is the target of the closed-fibre map of every prepared
@@ -119,9 +119,9 @@ theorem eulerCharacteristic_eq_zero_of_three_le_depth_closedFibreSections (A : T
   obtain ⟨P, hP, -, hiff⟩ := exists_preparedExtension_length_cokernel_eq A f hf hreg T hdepth
   rw [hiff]
   -- the global sections of the prepared extension
-  have hcP : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have hcP : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   have hqcP : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent P.F'
-  have hftP : P.F'.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hftP : P.F'.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hMfin : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F') :=
     finite_globalSections_of_isCoherent P.F' P.coherent
   have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
@@ -140,9 +140,9 @@ theorem eulerCharacteristic_eq_zero_of_three_le_depth_closedFibreSections (A : T
   have hrestr : P.F'.restrict (Stacks.Divisors.puncturedSpectrum A).ι ≅ T.F :=
     (Scheme.Modules.restrictFunctorIsoPullback
       (Stacks.Divisors.puncturedSpectrum A).ι).app P.F' ≪≫ P.alpha'
-  have hFL : Scheme.Modules.IsFiniteLocallyFree
+  have hFL : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       (P.F'.restrict (Stacks.Divisors.puncturedSpectrum A).ι) :=
-    Scheme.Modules.IsFiniteLocallyFree.of_iso hrestr.symm
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso hrestr.symm
       (isFiniteLocallyFree_of_isInvertible_scheme _ T.F)
   have hfin2 := finite_localCohomology_globalSections_of_isFiniteLocallyFree_restrict A P.F'
     hMfin hdepth hFL 2 le_rfl

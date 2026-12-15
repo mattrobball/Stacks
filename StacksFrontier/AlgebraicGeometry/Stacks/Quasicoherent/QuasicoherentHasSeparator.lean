@@ -30,17 +30,19 @@ class).
 * [Stacks Project, Tag 0781](https://stacks.math.columbia.edu/tag/0781)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`QCoh(𝒪_𝒳)` has a separator**, for an essentially small category fibred in groupoids `𝒳`
 over the big fppf site of `S`: the bounded quasi-coherent modules are separating and form an
@@ -53,8 +55,9 @@ theorem hasSeparator_quasicoherentModules :
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`QCoh(𝒪_𝒳)` has a separator for an algebraic stack `𝒳`**, at module universe `u`.  The fppf
 site of an algebraic stack is essentially small
@@ -68,3 +71,4 @@ theorem hasSeparator_quasicoherentModules (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

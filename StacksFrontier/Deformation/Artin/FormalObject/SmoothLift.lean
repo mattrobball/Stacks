@@ -40,8 +40,9 @@ assumed: the base of a formal object is already Noetherian.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open IsLocalRing
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.IsLocalRing
 open Stacks.Thickenings
 
 namespace Deformation.Artin
@@ -76,15 +77,15 @@ public theorem isFirstOrderThickening_truncationSucc {S : Scheme.{u}} (A : Forma
 
 /-! ### The image of a formal object under a 1-morphism -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴)
 
 /-- The image of a formal object under a 1-morphism of categories fibred in groupoids: the
 same complete local base, with every level and every transition morphism pushed forward. -/
 public def FormalObject.map (ξ : FormalObject B S hS 𝒳.val.p) :
     FormalObject B S hS 𝒴.val.p := by
-  let F := CatFiberedInGroupoids.homFunctor p
-  have hF := CatFiberedInGroupoids.homFunctor_comp_p p
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  have hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p
   refine
     { base := ξ.base
       contains := ξ.contains
@@ -105,8 +106,8 @@ private structure LiftStage (η : FormalObject B S hS 𝒴.val.p) (n : ℕ) wher
   source : 𝒳.val.p.Fiber (truncationOver B S hS η.base η.contains n)
   /-- Its image is identified with the `n`-th level of `η`. -/
   imageIso :
-    (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor p)
-      (CatFiberedInGroupoids.homFunctor_comp_p p)
+    (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p)
       (truncationOver B S hS η.base η.contains n)).obj source ≅
         ⟨η.level n, η.level_eq n⟩
 
@@ -124,23 +125,23 @@ private structure LiftStep (η : FormalObject B S hS 𝒴.val.p) (n : ℕ)
     (truncationOverSucc B S hS η.base η.contains n) transition
   /-- The square formed by the two identifications and the two transition morphisms
   commutes. -/
-  naturality : (CatFiberedInGroupoids.homFunctor p).map transition ≫
+  naturality : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map transition ≫
       Functor.Fiber.fiberInclusion.map next.imageIso.hom =
     Functor.Fiber.fiberInclusion.map s.imageIso.hom ≫ η.transition n
 
 /-- Formal smoothness on objects extends any stage by one infinitesimal level. -/
-private theorem nonempty_liftStep (hp : Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p)
+private theorem nonempty_liftStep (hp : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p)
     (η : FormalObject B S hS 𝒴.val.p) (n : ℕ) (s : LiftStage B S hS 𝒳 𝒴 p η n) :
     Nonempty (LiftStep B S hS 𝒳 𝒴 p η n s) := by
   classical
   let Xp := 𝒳.val.p
   let Yp := 𝒴.val.p
-  let F := CatFiberedInGroupoids.homFunctor p
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p p
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p
   let U := truncationOver B S hS η.base η.contains n
   let U' := truncationOver B S hS η.base η.contains (n + 1)
   let i := truncationOverSucc B S hS η.base η.contains n
-  let pU := fun V => Functor.Fiber.mapOfComp Xp Yp F hF V
+  let pU := fun V => CategoryTheory.Functor.Fiber.mapOfComp Xp Yp F hF V
   let y : Yp.Fiber U' := ⟨η.level (n + 1), η.level_eq (n + 1)⟩
   let : Xp.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   let : Yp.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
@@ -148,17 +149,17 @@ private theorem nonempty_liftStep (hp : Stack.IsFormallySmoothOnObjects B S hS �
   let : Yp.IsStronglyCartesian i (η.transition n) :=
     𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift i (η.transition n)
   let pbηMap := Functor.IsPreFibered.pullbackMap y.property i
-  let targetCompare : Functor.pullbackFiber Yp y i ≅ ⟨η.level n, η.level_eq n⟩ :=
-    Functor.fiberIsoOfCartesian i pbηMap (η.transition n) inferInstance inferInstance
-  let γ : (pU U).obj s.source ≅ Functor.pullbackFiber Yp y i :=
+  let targetCompare : CategoryTheory.Functor.pullbackFiber Yp y i ≅ ⟨η.level n, η.level_eq n⟩ :=
+    CategoryTheory.Functor.fiberIsoOfCartesian i pbηMap (η.transition n) inferInstance inferInstance
+  let γ : (pU U).obj s.source ≅ CategoryTheory.Functor.pullbackFiber Yp y i :=
     s.imageIso ≪≫ targetCompare.symm
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
+  have hU : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) := by
     change IsAffine (η.base.truncation n)
     infer_instance
-  have hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U') := by
+  have hU' : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U') := by
     change IsAffine (η.base.truncation (n + 1))
     infer_instance
-  have hi : IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) := by
+  have hi : IsFirstOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := by
     change IsFirstOrderThickening (η.base.truncationSucc n)
     exact isFirstOrderThickening_truncationSucc η.base n
   obtain ⟨x', β, γ', hsq⟩ := hp U U' i hU hU' hi s.source y γ
@@ -168,22 +169,22 @@ private theorem nonempty_liftStep (hp : Stack.IsFormallySmoothOnObjects B S hS �
     (Functor.IsPreFibered.pullbackMap.IsCartesian x'.property i).toIsHomLift
   have htrans : Xp.IsHomLift i trans := by
     have hcomp := @IsHomLift.comp _ _ _ _ Xp U U U'
-      s.source.val (Functor.pullbackFiber Xp x' i).val x'.val
+      s.source.val (CategoryTheory.Functor.pullbackFiber Xp x' i).val x'.val
       (𝟙 U) i (Functor.Fiber.fiberInclusion.map β.inv) pbXMap β.inv.property hpbX
     simpa [trans, Category.id_comp, Functor.Fiber.fiberInclusion] using hcomp
   let next : LiftStage B S hS 𝒳 𝒴 p η (n + 1) := ⟨x', γ'⟩
-  let compare : Functor.pullbackFiber Yp ((pU U').obj x') i ≅
-      (pU U).obj (Functor.pullbackFiber Xp x' i) :=
-    Functor.fiberIsoOfCartesian i
+  let compare : CategoryTheory.Functor.pullbackFiber Yp ((pU U').obj x') i ≅
+      (pU U).obj (CategoryTheory.Functor.pullbackFiber Xp x' i) :=
+    CategoryTheory.Functor.fiberIsoOfCartesian i
       (Functor.IsPreFibered.pullbackMap ((pU U').obj x').property i) (F.map pbXMap) inferInstance
       (by
         let : Xp.IsHomLift i pbXMap := hpbX
-        have := CatFiberedInGroupoids.isStronglyCartesian_map p i pbXMap
+        have := CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p i pbXMap
         exact Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian
           Yp i (F.map pbXMap))
   have hsqMap := congrArg Functor.Fiber.fiberInclusion.map
     (show (compare.hom ≫ (pU U).map β.hom) ≫ γ.hom =
-      Functor.pullbackFiberHom γ'.hom i from hsq)
+      CategoryTheory.Functor.pullbackFiberHom γ'.hom i from hsq)
   have hcompare : Functor.Fiber.fiberInclusion.map compare.hom ≫ F.map pbXMap =
       Functor.IsPreFibered.pullbackMap ((pU U').obj x').property i := by
     simp [compare]
@@ -200,14 +201,14 @@ private theorem nonempty_liftStep (hp : Stack.IsFormallySmoothOnObjects B S hS �
     refine (cancel_epi (Functor.Fiber.fiberInclusion.map compare.hom)).mp ?_
     have h := congrArg (fun f => f ≫ pbηMap) hsqMap
     rw [Functor.Fiber.fiberInclusion.map_comp, Functor.Fiber.fiberInclusion.map_comp] at h
-    rw [Functor.Fiber.fiberInclusion_map_mapOfComp_map Xp Yp F hF U β.hom] at h
+    rw [CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map Xp Yp F hF U β.hom] at h
     have h' : (Functor.Fiber.fiberInclusion.map compare.hom ≫
           F.map (Functor.Fiber.fiberInclusion.map β.hom) ≫
           Functor.Fiber.fiberInclusion.map γ.hom) ≫ pbηMap =
-        Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberHom γ'.hom i) ≫ pbηMap := by
+        Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberHom γ'.hom i) ≫ pbηMap := by
       simpa [pU, pbηMap, Category.assoc] using h
     simp only [Category.assoc] at h'
-    rw [hgamma, Functor.pullbackFiberHom_fac γ'.hom i] at h'
+    rw [hgamma, CategoryTheory.Functor.pullbackFiberHom_fac γ'.hom i] at h'
     calc
       Functor.Fiber.fiberInclusion.map compare.hom ≫
             F.map (Functor.Fiber.fiberInclusion.map β.hom) ≫
@@ -247,11 +248,11 @@ closed-point level lifts to `𝒳` is, up to isomorphism, the image of a formal 
 the same complete local base and with the given closed-point lift. -/
 @[stacks 07X5]
 public theorem exists_formalObject_lift
-    (hp : Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p)
+    (hp : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p)
     (η : FormalObject B S hS 𝒴.val.p)
     (ξ₀ : 𝒳.val.p.Fiber (truncationOver B S hS η.base η.contains 0))
-    (hξ₀ : (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor p)
-      (CatFiberedInGroupoids.homFunctor_comp_p p)
+    (hξ₀ : (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p)
       (truncationOver B S hS η.base η.contains 0)).obj ξ₀ ≅
         ⟨η.level 0, η.level_eq 0⟩) :
     ∃ ξ : FormalObject B S hS 𝒳.val.p,
@@ -284,7 +285,7 @@ public theorem exists_formalObject_lift
             Functor.Fiber.fiberInclusion.map_id]
         have hnext : Functor.Fiber.fiberInclusion.map st'.imageIso.hom ≫
             Functor.Fiber.fiberInclusion.map st'.imageIso.inv =
-              𝟙 ((CatFiberedInGroupoids.homFunctor p).obj st'.source.val) := by
+              𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj st'.source.val) := by
           rw [← Functor.Fiber.fiberInclusion.map_comp, Iso.hom_inv_id,
             Functor.Fiber.fiberInclusion.map_id]
           rfl
@@ -299,11 +300,11 @@ public theorem exists_formalObject_lift
                 Functor.Fiber.fiberInclusion.map st'.imageIso.inv := by
                 simp [Category.assoc]
           _ = Functor.Fiber.fiberInclusion.map st.imageIso.inv ≫
-                ((CatFiberedInGroupoids.homFunctor p).map (stepData n st).transition ≫
+                ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map (stepData n st).transition ≫
                   Functor.Fiber.fiberInclusion.map st'.imageIso.hom) ≫
                 Functor.Fiber.fiberInclusion.map st'.imageIso.inv := by rw [← h]
           _ = Functor.Fiber.fiberInclusion.map st.imageIso.inv ≫
-                (CatFiberedInGroupoids.homFunctor p).map (stepData n st).transition := by
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map (stepData n st).transition := by
                 rw [Category.assoc, hnext, Category.comp_id] }
   refine ⟨ξ, rfl, rfl, ⟨⟨toη, fromη, ?_, ?_⟩⟩⟩
   · refine FormalObject.Hom.ext fun n => ?_
@@ -318,3 +319,4 @@ public theorem exists_formalObject_lift
       Functor.Fiber.fiberInclusion.map_id]
 
 end Deformation.Artin
+end Stacks

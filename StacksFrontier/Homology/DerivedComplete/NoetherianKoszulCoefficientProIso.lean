@@ -85,7 +85,7 @@ the transition map in a power of the ideal.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open NoetherianKoszulProIso
+open _root_.Stacks.NoetherianKoszulProIso
 open scoped TensorProduct
 
 universe u

@@ -82,15 +82,17 @@ property of an unramified diagonal (Stacks 05W1), see
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The implication (1) `⟹` (2) of Stacks 0DU9.** If the canonical comparison
@@ -99,22 +101,22 @@ big fppf site, then `f` induces an isomorphism between the automorphism groups a
 `f(x)` for every point `x` of `|𝒳|`. No unramifiedness is needed for this implication. -/
 theorem inducesIsomorphismAt_of_inertiaPullbackComparison_isEquivalenceOver
     (f : 𝒳 ⟶ 𝒴)
-    (h : Nonempty (IsEquivalenceOver
-      (RelativeInertia.toBase 𝒳.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒴.val.val.p)
-        𝒳.val.val.p 𝒴.val.val.p (RelativeInertia.π 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom))))
+    (h : Nonempty (CategoryTheory.IsEquivalenceOver
+      (CategoryTheory.RelativeInertia.toBase 𝒳.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒴.val.val.p)
+        𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.RelativeInertia.π 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))))
     (q : points B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids) :
     InducesIsomorphismAt B S hS f q := by
   obtain ⟨E⟩ := h
   have := E.isEquivalence
   refine (inducesIsomorphismAt_iff_forall_representatives B S hS f q).mpr fun p _ b _ => ?_
-  exact Functor.bijective_verticalAutMap 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) b
+  exact CategoryTheory.Functor.bijective_verticalAutMap 𝒳.val.val.p 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) b
 
 /-- **The implication (2) `⟹` (1) of Stacks 0DU9, for a 1-morphism representable by algebraic
 spaces.** An unramified 1-morphism of algebraic stacks which is representable by algebraic spaces
@@ -125,20 +127,20 @@ theorem inertiaPullbackComparison_isEquivalenceOver_of_isRepresentable
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hauto : ∀ q : points B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids,
       InducesIsomorphismAt B S hS f q) :
-    Nonempty (IsEquivalenceOver
-      (RelativeInertia.toBase 𝒳.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒴.val.val.p)
-        𝒳.val.val.p 𝒴.val.val.p (RelativeInertia.π 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom))) := by
+    Nonempty (CategoryTheory.IsEquivalenceOver
+      (CategoryTheory.RelativeInertia.toBase 𝒳.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒴.val.val.p)
+        𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.RelativeInertia.π 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))) := by
   let pX := 𝒳.val.val.p
   let pY := 𝒴.val.val.p
-  let F := CatFiberedInGroupoids.homFunctor f.hom
-  have hF : F ⋙ pY = pX := CatFiberedInGroupoids.homFunctor_comp_p f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
+  have hF : F ⋙ pY = pX := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom
   have hfaith : F.Faithful := faithful_homFunctor_of_isDM B S hS f hu.1 hauto
-  refine nonempty_inertiaPullbackComparison_isEquivalenceOver_of_reflects_lifts pX pY F hF
+  refine CategoryTheory.nonempty_inertiaPullbackComparison_isEquivalenceOver_of_reflects_lifts pX pY F hF
     (fun A B m hm => F.map_injective (by rw [F.map_comp, F.map_comp]; exact hm)) ?_
   intro x β hβ
   have hβ' : pY.IsHomLift (𝟙 (pX.obj x)) β.asIso.hom := by
@@ -147,7 +149,7 @@ theorem inertiaPullbackComparison_isEquivalenceOver_of_isRepresentable
     simp
   obtain ⟨α, hα, hFα⟩ := exists_map_eq_of_isUnramified_of_isRepresentable B S hS f hrep hu hauto
     x β.asIso.hom hβ'
-  have _ : IsIso α := Functor.isIso_of_fiber_isGroupoid
+  have _ : IsIso α := CategoryTheory.Functor.isIso_of_fiber_isGroupoid
     (𝒳.val.isFiberedInGroupoids.fiber_isGroupoid _) α hα
   refine ⟨Aut.of (asIso α), ?_, hFα⟩
   change pX.map α = _
@@ -167,14 +169,14 @@ theorem inertiaPullbackComparison_isEquivalenceOver_of_inducesIsomorphismAt
     (f : 𝒳 ⟶ 𝒴) (hu : IsUnramified B S hS f)
     (hauto : ∀ q : points B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids,
       InducesIsomorphismAt B S hS f q) :
-    Nonempty (IsEquivalenceOver
-      (RelativeInertia.toBase 𝒳.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒴.val.val.p)
-        𝒳.val.val.p 𝒴.val.val.p (RelativeInertia.π 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom))) :=
+    Nonempty (CategoryTheory.IsEquivalenceOver
+      (CategoryTheory.RelativeInertia.toBase 𝒳.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒴.val.val.p)
+        𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.RelativeInertia.π 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))) :=
   inertiaPullbackComparison_isEquivalenceOver_of_isRepresentable B S hS f hu
     (AlgebraicStacks.isRepresentableByAlgebraicSpaces_of_faithful B S hS f
       (faithful_homFunctor_of_isDM B S hS f hu.1 hauto)) hauto
@@ -186,14 +188,14 @@ automorphism groups at `x` and at `f(x)` (Stacks 0DTW) for every `x ∈ |𝒳|`.
 @[stacks 0DU9]
 theorem inertiaPullbackComparison_isEquivalenceOver_iff_inducesIsomorphismAt
     (f : 𝒳 ⟶ 𝒴) (hu : IsUnramified B S hS f) :
-    Nonempty (IsEquivalenceOver
-      (RelativeInertia.toBase 𝒳.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒴.val.val.p)
-        𝒳.val.val.p 𝒴.val.val.p (RelativeInertia.π 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom))) ↔
+    Nonempty (CategoryTheory.IsEquivalenceOver
+      (CategoryTheory.RelativeInertia.toBase 𝒳.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒴.val.val.p)
+        𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.RelativeInertia.π 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))) ↔
       ∀ q : points B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids,
         InducesIsomorphismAt B S hS f q :=
   ⟨fun h q => inducesIsomorphismAt_of_inertiaPullbackComparison_isEquivalenceOver B S hS f h q,
@@ -202,3 +204,4 @@ theorem inertiaPullbackComparison_isEquivalenceOver_iff_inducesIsomorphismAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

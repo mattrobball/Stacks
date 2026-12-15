@@ -57,9 +57,10 @@ This is the bound of [Stacks, Tag 0FZ8] for the homological functors `H^0 ∘ F`
 * [Stacks Project, Tag 0FX8](https://stacks.math.columbia.edu/tag/0FX8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
@@ -67,6 +68,7 @@ open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -74,26 +76,26 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Functors
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 attribute [local instance] AlgebraicGeometry.commShift_pushforward
   AlgebraicGeometry.isTriangulated_pushforward
 
 /-- `L pr_1^*M ⊗^𝐋 -` on `D(𝒪_{X ×_S Y})`, the first factor of the integral transform. -/
 abbrev kernelTensorFactor (M : DerivedCategory X.Modules) :
-    DerivedCategory (pullback f g).Modules ⥤ DerivedCategory (pullback f g).Modules :=
-  (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+    DerivedCategory (Limits.pullback f g).Modules ⥤ DerivedCategory (Limits.pullback f g).Modules :=
+  (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
     ((fourierMukaiPullback f g).obj M)
 
 /-- `L pr_1^*M ⊗^𝐋 -` commutes with the shift. -/
 instance commShift_kernelTensorFactor (M : DerivedCategory X.Modules) :
     (kernelTensorFactor f g M).CommShift ℤ :=
-  (canonicalDerivedTensorProduct (pullback f g).toRingedSpace.sheaf).commShift_right _
+  (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).commShift_right _
 
 /-- `L pr_1^*M ⊗^𝐋 -` is exact. -/
 instance isTriangulated_kernelTensorFactor (M : DerivedCategory X.Modules) :
     (kernelTensorFactor f g M).IsTriangulated :=
-  (canonicalDerivedTensorProduct (pullback f g).toRingedSpace.sheaf).exact_right _
+  (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).exact_right _
 
 /-- The integral transform with a fixed argument commutes with the shift in the kernel. -/
 instance commShift_kernelIntegralTransform (M : DerivedCategory X.Modules) :
@@ -109,7 +111,7 @@ end Functors
 
 section Twist
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- `- ⊗^𝐋 B` on `D(𝒪_X)`. -/
 abbrev twistTensorFactor (B : DerivedCategory X.Modules) :
@@ -157,18 +159,18 @@ abbrev shiftSums {C : Type*} [Category C] [HasShift C ℤ] (B : C) (a b : ℤ) :
   (⨆ p ∈ Set.Icc a b, (ObjectProperty.singleton B).isoClosure.shift p
     ).binaryProductsClosure.retractClosure
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **`L f^*(-) ⊗^𝐋 B` carries `smd(add(𝒪_{Spec k}[a, b]))` into `smd(add(B[a, b]))`**, being an
 exact functor taking `𝒪_{Spec k}[0]` to `B` ([Stacks, Tag 0FX5] with no extension). -/
 theorem pullbackTwist_mem_shiftSums (B : DerivedCategory X.Modules) {a b : ℤ}
-    {V : DerivedCategory (Spec (.of k)).Modules} (hV : specFieldSums k a b V) :
+    {V : DerivedCategory (AlgebraicGeometry.Spec (.of k)).Modules} (hV : specFieldSums k a b V) :
     shiftSums B a b ((pullbackTwist f B).obj V) := by
   have h :=
     Stacks.TriangulatedGenerators.retractClosure_extensionProductIter_biSup_shift_inverseImage_of_le
       (pullbackTwist f B) (P := ObjectProperty.singleton
-        ((DerivedCategory.singleFunctor (Spec (.of k)).Modules 0).obj
-          (SheafOfModules.unit (Spec (.of k)).ringCatSheaf)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec (.of k)).ringCatSheaf)))
       (Q := (ObjectProperty.singleton B).isoClosure)
       (fun Z hZ => by
         obtain rfl := (ObjectProperty.singleton_iff _ _).1 hZ
@@ -177,42 +179,42 @@ theorem pullbackTwist_mem_shiftSums (B : DerivedCategory X.Modules) {a b : ℤ}
   exact h _ hV
 
 /-- For `X` smooth over `k`, the first projection `X ×_k X ⟶ X` is flat on stalks. -/
-theorem flat_stalk_fst [Smooth f] :
+theorem flat_stalk_fst [AlgebraicGeometry.Smooth f] :
     AlgebraicGeometry.IsFlat (pullback.fst f f).toLRSHom.toShHom :=
-  fun x => Flat.stalkMap (pullback.fst f f) x
+  fun x => AlgebraicGeometry.Flat.stalkMap (pullback.fst f f) x
 
 /-- For `X` smooth over `k`, the second projection `X ×_k X ⟶ X` is flat on stalks. -/
-theorem flat_stalk_snd [Smooth f] :
+theorem flat_stalk_snd [AlgebraicGeometry.Smooth f] :
     AlgebraicGeometry.IsFlat (pullback.snd f f).toLRSHom.toShHom :=
-  fun x => Flat.stalkMap (pullback.snd f f) x
+  fun x => AlgebraicGeometry.Flat.stalkMap (pullback.snd f f) x
 
 /-- **The transform of an external tensor product lies in a window independent of the
 argument.** For `X` proper and smooth over `k` there is `t` such that for every coherent `𝓕` and
 all finite locally free `ℰ`, `𝒢` the object `R pr_{2,*}(L pr_1^*𝓕 ⊗^𝐋 (ℰ ⊠ 𝒢))` lies in
 `smd(add(𝒢[0, t]))`: it is `Lf^*Rf_*(𝓕 ⊗ ℰ) ⊗ 𝒢` and `Rf_*(𝓕 ⊗ ℰ)` is a sum of shifts of
 `𝒪_{Spec k}` in degrees `[0, t]`. -/
-theorem exists_forall_kernelIntegralTransform_externalTensorProduct_mem [IsProper f] [Smooth f] :
-    ∃ t : ℕ, ∀ (𝓕 : X.Modules) [𝓕.IsCoherent] (E G : X.Modules),
+theorem exists_forall_kernelIntegralTransform_externalTensorProduct_mem [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
+    ∃ t : ℕ, ∀ (𝓕 : X.Modules) [(Root.SheafOfModules.IsCoherent 𝓕)] (E G : X.Modules),
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G →
       shiftSums ((DerivedCategory.singleFunctor X.Modules 0).obj G) 0 t
         ((kernelIntegralTransform f f ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕)).obj
-          ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
+          ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
             (externalTensorProduct f f E G))) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨N, hN⟩ := exists_isZero_homology_derivedPushforward f
   refine ⟨N.toNat, fun 𝓕 h𝓕 E G hE hG => ?_⟩
   have := h𝓕
-  have hEc : E.IsCoherent :=
+  have hEc : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X E
-  have hGc : G.IsCoherent :=
+  have hGc : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X G
-  have hqc (M : X.Modules) [M.IsCoherent] :
+  have hqc (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
       IsQCohAll ((DerivedCategory.singleFunctor X.Modules 0).obj M) :=
     fun n => isQuasicoherent_homology_singleFunctor_obj X M
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1 n
   let M : X.Modules := (Stacks.Chow.twistFunctor E).obj 𝓕
-  have hMc : M.IsCoherent :=
+  have hMc : (Root.SheafOfModules.IsCoherent M) :=
     @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace 𝓕 E h𝓕 hEc
   have hEflat := AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree E hE
   -- The chain of isomorphisms.
@@ -221,7 +223,7 @@ theorem exists_forall_kernelIntegralTransform_externalTensorProduct_mem [IsPrope
     ((DerivedCategory.singleFunctor X.Modules 0).obj G) (hqc 𝓕) (hqc E) (hqc G)
   let V := (dpush f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj M)
   let e : (kernelIntegralTransform f f ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕)).obj
-        ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
+        ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
           (externalTensorProduct f f E G)) ≅
       (pullbackTwist f ((DerivedCategory.singleFunctor X.Modules 0).obj G)).obj V :=
     (kernelIntegralTransform f f _).mapIso
@@ -248,10 +250,10 @@ end Box
 
 section Bound
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The objects `𝒢ⱼ[0]`, `j ≤ N`, of `D(𝒪_X)`, up to isomorphism. -/
-def singleFamily {X : Scheme.{u}} (N : ℕ) (G : ℕ → X.Modules) :
+def singleFamily {X : AlgebraicGeometry.Scheme.{u}} (N : ℕ) (G : ℕ → X.Modules) :
     ObjectProperty (DerivedCategory X.Modules) :=
   fun Z => ∃ j ≤ N, Nonempty (Z ≅ (DerivedCategory.singleFunctor X.Modules 0).obj (G j))
 
@@ -259,14 +261,14 @@ def singleFamily {X : Scheme.{u}} (N : ℕ) (G : ℕ → X.Modules) :
 there are `N`, `t` and finite locally free `𝒢₀, …, 𝒢_N` such that every coherent `𝓕` satisfies
 `𝓕[0] ∈ smd(add({𝒢ⱼ[0]}[-N, t])^{⋆ (N + 1)})` in `D(𝒪_X)`. This is [Stacks, Tag 0FZ7] with its
 inputs proved, for the finite family `{𝒢ⱼ}` in place of the single `⊕ⱼ 𝒢ⱼ`. -/
-theorem exists_forall_coherent_retractClosure_extensionProductIter [IsProper f] [Smooth f] :
+theorem exists_forall_coherent_retractClosure_extensionProductIter [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     ∃ (N t : ℕ) (G : ℕ → X.Modules),
       (∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (G j)) ∧
-      ∀ (𝓕 : X.Modules) [𝓕.IsCoherent],
+      ∀ (𝓕 : X.Modules) [(Root.SheafOfModules.IsCoherent 𝓕)],
         ((⨆ i ∈ Set.Icc (-(N : ℤ)) (t : ℤ), (singleFamily N G).isoClosure.shift i
           ).binaryProductsClosure.extensionProductIter N).retractClosure
           ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕) := by
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
   obtain ⟨N, E, G, hE, hG, hdiag⟩ := exists_diagonalKernel_retractClosure_extensionProductIter f
   obtain ⟨t, ht⟩ := exists_forall_kernelIntegralTransform_externalTensorProduct_mem f
   refine ⟨N, t, G, hG, fun 𝓕 h𝓕 => ?_⟩
@@ -300,7 +302,7 @@ theorem exists_forall_coherent_retractClosure_extensionProductIter [IsProper f] 
     ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕)).symm).trans r⟩⟩
 
 /-- `H^0(K[i]) ≅ H^i(K)` for a perfect object `K`, read through the inclusion of `D_perf`. -/
-def homologyZeroShiftPerfectIso {Y : Scheme.{u}} (W : PerfectDerivedCategory Y) (i : ℤ) :
+def homologyZeroShiftPerfectIso {Y : AlgebraicGeometry.Scheme.{u}} (W : PerfectDerivedCategory Y) (i : ℤ) :
     (DerivedCategory.homologyFunctor Y.Modules 0).obj ((W⟦i⟧).obj) ≅
       (DerivedCategory.homologyFunctor Y.Modules i).obj W.obj :=
   (DerivedCategory.homologyFunctor Y.Modules 0).mapIso
@@ -310,7 +312,7 @@ def homologyZeroShiftPerfectIso {Y : Scheme.{u}} (W : PerfectDerivedCategory Y) 
 
 /-- A perfect complex on a quasi-compact regular scheme has cohomology sheaves vanishing outside
 some window `[-c, c]`. -/
-private theorem exists_isZero_homology_of_isRegular {Y : Scheme.{u}} [CompactSpace Y]
+private theorem exists_isZero_homology_of_isRegular {Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     (hY : IsRegular Y) (K : PerfectDerivedCategory Y) :
     ∃ c : ℕ, ∀ i : ℤ, i ∉ Set.Icc (-(c : ℤ)) c →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj K.obj) := by
@@ -325,7 +327,7 @@ private theorem exists_isZero_homology_of_isRegular {Y : Scheme.{u}} [CompactSpa
 
 /-- If the cohomology sheaves of `F(W)` vanish outside `[a, b]` for every `W` in `E`, then those
 of `F(Z)` vanish outside `[a + c, b + d]` for `Z` in `smd(add(E[c, d])^{⋆ (n + 1)})`. -/
-private theorem isZero_homology_obj_of_retractClosure_extensionProductIter {X Y : Scheme.{u}}
+private theorem isZero_homology_obj_of_retractClosure_extensionProductIter {X Y : AlgebraicGeometry.Scheme.{u}}
     (F : PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y) [F.CommShift ℤ] [F.IsTriangulated]
     (E : ObjectProperty (PerfectDerivedCategory X)) {a b : ℤ}
     (hE : ∀ ⦃W : PerfectDerivedCategory X⦄, E W → ∀ i ∉ Set.Icc a b,
@@ -352,17 +354,17 @@ scheme proper and smooth over `k`, `Y` a quasi-compact scheme smooth over `k`, a
 This is the bound used in [Stacks, Section 0G07], namely [Stacks, Tag 0FZ8] for the homological
 functors `H^0 ∘ F`, with the inputs of [Stacks, Tag 0FZ7] proved
 (`AlgebraicGeometry.exists_forall_coherent_retractClosure_extensionProductIter`). -/
-theorem exists_isZero_homology_perfectFunctor_obj_coherent [IsProper f] [Smooth f] [Smooth g]
+theorem exists_isZero_homology_perfectFunctor_obj_coherent [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g]
     [CompactSpace Y] (F : PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y) [F.CommShift ℤ]
     [F.IsTriangulated] :
-    ∃ m : ℕ, ∀ (𝓕 : X.Modules), 𝓕.IsCoherent →
+    ∃ m : ℕ, ∀ (𝓕 : X.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       ∀ (h𝓕 : IsPerfect (X := X.toRingedSpace) ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕))
         (i : ℤ), i ∉ Set.Icc (-(m : ℤ)) m →
           IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj (F.obj ⟨_, h𝓕⟩).obj) := by
   obtain ⟨N, t, G, hG, htower⟩ := exists_forall_coherent_retractClosure_extensionProductIter f
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hX : IsRegular X := isRegular_of_smooth_over_field f
-  have hGc : ∀ j, (G j).IsCoherent := fun j =>
+  have hGc : ∀ j, (Root.SheafOfModules.IsCoherent (G j)) := fun j =>
     have := hG j
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X (G j)
   let P : ℕ → PerfectDerivedCategory X := fun j =>
@@ -400,16 +402,16 @@ theorem exists_isZero_homology_perfectFunctor_obj_coherent [IsProper f] [Smooth 
 /-- A perfect complex on a quasi-compact regular scheme whose cohomology sheaves vanish outside
 `[a, b]` lies in `smd(add(𝒞[a, b])^{⋆ (b - a)})` in `D_perf`, where `𝒞` is the class of coherent
 modules placed in degree zero. -/
-private theorem retractClosure_extensionProductIter_coherent_of_isZero_homology {X : Scheme.{u}}
+private theorem retractClosure_extensionProductIter_coherent_of_isZero_homology {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] (hX : IsRegular X) (Z : PerfectDerivedCategory X) {a b : ℤ} (hab : a ≤ b)
     (hZ : ∀ i : ℤ, i ∉ Set.Icc a b →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj Z.obj)) :
     ((⨆ i ∈ Set.Icc a b, (ObjectProperty.isoClosure
-      fun W : PerfectDerivedCategory X => ∃ (M : X.Modules) (_ : M.IsCoherent),
+      fun W : PerfectDerivedCategory X => ∃ (M : X.Modules) (_ : (Root.SheafOfModules.IsCoherent M)),
         Nonempty (W.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj M)).shift i
       ).binaryProductsClosure.extensionProductIter (b - a).toNat).retractClosure Z := by
   let E' : ObjectProperty (PerfectDerivedCategory X) := fun W =>
-    ∃ (M : X.Modules) (_ : M.IsCoherent),
+    ∃ (M : X.Modules) (_ : (Root.SheafOfModules.IsCoherent M)),
       Nonempty (W.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj M)
   have hcoh :=
     (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect_of_isRegular
@@ -421,9 +423,9 @@ private theorem retractClosure_extensionProductIter_coherent_of_isZero_homology 
   -- [Stacks, Tag 0FX7] part (1), in `D(𝒪_X)`.
   have h7 :=
     (DerivedCategory.prop_retractClosure_extensionProductIter_of_prop_homology_and_of_prop_X
-      (fun M : X.Modules => M.IsCoherent) hab).1 Z.obj (fun i _ =>
+      (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) hab).1 Z.obj (fun i _ =>
         le_retractClosure _ _ (le_limitsClosure _ _ _ (hcoh i)))
-  have hshift : (⨆ i ∈ Set.Icc a b, ObjectProperty.map (fun M : X.Modules => M.IsCoherent)
+  have hshift : (⨆ i ∈ Set.Icc a b, ObjectProperty.map (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       (DerivedCategory.singleFunctor X.Modules i)) ≤
       ⨆ i ∈ Set.Icc a b, (E'.map (ObjectProperty.ι _)).isoClosure.shift i := by
     refine iSup₂_le fun i hi => le_trans ?_ (le_iSup₂_of_le i hi le_rfl)
@@ -444,7 +446,7 @@ every perfect `Z` on `X` whose cohomology sheaves vanish outside `[a, b]` the co
 of `F(Z)` vanish outside `[a - m, b + m]`: the cohomology sheaves of `Z` are coherent, so `Z` is
 an iterated extension of shifts of coherent modules ([Stacks, Tag 0FX7]), and [Stacks, Tag 0FX8]
 propagates the window of `F` on the coherent modules. -/
-theorem exists_isZero_homology_perfectFunctor_obj [IsProper f] [Smooth f] [Smooth g]
+theorem exists_isZero_homology_perfectFunctor_obj [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g]
     [CompactSpace Y] (F : PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y) [F.CommShift ℤ]
     [F.IsTriangulated] :
     ∃ m : ℕ, ∀ (Z : PerfectDerivedCategory X) (a b : ℤ), a ≤ b →
@@ -454,12 +456,12 @@ theorem exists_isZero_homology_perfectFunctor_obj [IsProper f] [Smooth f] [Smoot
           IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj (F.obj Z).obj) := by
   obtain ⟨m, hm⟩ := exists_isZero_homology_perfectFunctor_obj_coherent f g F
   refine ⟨m, fun Z a b hab hZ i hi => ?_⟩
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hX : IsRegular X := isRegular_of_smooth_over_field f
   -- The class of coherent modules placed in degree zero, inside `D_perf(𝒪_X)`.
   let E' : ObjectProperty (PerfectDerivedCategory X) := fun W =>
-    ∃ (M : X.Modules) (_ : M.IsCoherent),
+    ∃ (M : X.Modules) (_ : (Root.SheafOfModules.IsCoherent M)),
       Nonempty (W.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj M)
   have hZ' := retractClosure_extensionProductIter_coherent_of_isZero_homology hX Z hab hZ
   refine isZero_homology_obj_of_retractClosure_extensionProductIter F E' (a := -(m : ℤ)) (b := m)
@@ -476,3 +478,4 @@ end Bound
 end AlgebraicGeometry
 
 end
+end Stacks

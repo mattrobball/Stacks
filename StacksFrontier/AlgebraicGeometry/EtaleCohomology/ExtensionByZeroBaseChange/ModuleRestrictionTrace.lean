@@ -38,15 +38,17 @@ restriction of `a` is `a` times the number of the `φ_i`; and that number is `d`
 * [Stacks Project, Tag 03SH](https://stacks.math.columbia.edu/tag/03SH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- The projection `V ×_X U ⟶ V` of the base change to `U` of an étale object `V` over `X`,
@@ -173,7 +175,7 @@ public theorem moduleExtensionByZeroAdjunction_counit_app_map_unit_app_restricti
     smallEtaleLiftPostIso_inv_comp_map_smallEtaleLiftGraph_comp_proj, op_id, F.obj.map_id]
   rfl
 
-variable [IsFinite (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom)]
 
 /-- **The trace of a restricted section, over a neighbourhood split by `U`.** Over an étale
 object `Q` of `X` on which `U` is described by finitely many pairwise disjoint morphisms
@@ -185,20 +187,20 @@ public theorem moduleTrace_app_moduleRestrictionUnit_app_eq_natCard_smul
     (hcov : ∀ z : ((smallEtaleBaseChange B U.obj.hom).obj Q).obj.left.obj,
       ∃ i, z ∈ Set.range (B.inclusion.map
         (smallEtaleLiftGraph B X hX U Q (φ i)).hom.left))
-    (hd : Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)))
+    (hd : _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)))
     (a : F.obj.obj (Opposite.op Q)) :
     ((moduleTrace B X hX U Λ).app F).hom.app (Opposite.op Q)
       (((moduleRestrictionUnit B X hX U Λ).app F).hom.app (Opposite.op Q) a) =
         Nat.card ι • a := by
   classical
   have := Fintype.ofFinite ι
-  have : IsSeparated (B.inclusion.map U.obj.hom) := IsSeparated.of_isAffineHom _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom) := AlgebraicGeometry.IsSeparated.of_isAffineHom _
   let G := (moduleRestriction B X hX U Λ).obj F
   let A := forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}
   let G' := (sheafCompose (SmallEtale.topology B U.obj.left.obj U.obj.left.property) A).obj G
   let θ := (moduleExtensionByZeroToPushforward B X hX U Λ).app G
   let s := ((moduleRestrictionUnit B X hX U Λ).app F).hom.app (Opposite.op Q) a
-  have hy := Presheaf.app_sum_eq_of_graphCover
+  have hy := CategoryTheory.Presheaf.app_sum_eq_of_graphCover
     (smallEtalePostcompose B X hX U)
     (smallEtaleBaseChange B U.obj.hom)
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property) G'.obj G'.isSeparated
@@ -293,3 +295,4 @@ public theorem mono_rightDerived_map_moduleRestrictionUnit_app (d : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

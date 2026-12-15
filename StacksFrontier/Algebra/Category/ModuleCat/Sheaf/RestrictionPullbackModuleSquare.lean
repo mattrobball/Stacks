@@ -59,7 +59,7 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.
   (b : (p₂.sheafPushforwardContinuous RingCat.{ww} K₂ J₂).obj R ⟶
     pullbackRingSheaf K₂ Φ ((p₁.sheafPushforwardContinuous RingCat.{ww} K₁ J₁).obj O))
   (hab : (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂).map
-      ((sheafCompose J₂ (forget RingCat.{ww})).map a) ≫ ε.hom.app (Sheaf.ringSheaf O) =
+      ((sheafCompose J₂ (forget RingCat.{ww})).map a) ≫ ε.hom.app (CategoryTheory.Sheaf.ringSheaf O) =
     (sheafCompose K₂ (forget RingCat.{ww})).map b)
 
 /-- The source composite `p₂^* ∘ a^* ∘ Φ'_*`. -/
@@ -82,70 +82,70 @@ include hab in
 noncomputable def restrictionPullbackModuleSquareHom (M : SheafOfModules.{ww} O) :
     (restrictionPullbackModuleSquareLeft a).obj M ⟶
       (restrictionPullbackModuleSquareRight b).obj M :=
-  ofSheafHom (ε.hom.app (Sheaf.moduleSheaf O M))
+  ofSheafHom (ε.hom.app (CategoryTheory.Sheaf.moduleSheaf O M))
     (fun V x y ↦ by
-      have hl : x + y = Sheaf.moduleAddObj O M
-          (Φ' ⋙ p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V)
+      have hl : x + y = CategoryTheory.Sheaf.moduleAddObj O M
+          (Φ' ⋙ p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
           x y :=
-        (Sheaf.sectionsFunctor_map_moduleAddHom _ _ V x y).symm.trans
-          ((moduleAddObj_restrictionModules K₂ J₂ p₂ R _ (Sheaf.sectionsFunctor K₂ V) x y).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom _ _ V x y).symm.trans
+          ((moduleAddObj_restrictionModules K₂ J₂ p₂ R _ (CategoryTheory.Sheaf.sectionsFunctor K₂ V) x y).trans
             (moduleAddObj_pullbackModuleObj J₂ Φ' O M
-              (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V) x y))
-      have hr : ∀ x' y' : (Sheaf.sectionsFunctor K₂ V).obj (Sheaf.moduleSheaf _
+              (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V) x y))
+      have hr : ∀ x' y' : (CategoryTheory.Sheaf.sectionsFunctor K₂ V).obj (CategoryTheory.Sheaf.moduleSheaf _
           ((restrictionPullbackModuleSquareRight b).obj M)),
-          x' + y' = Sheaf.moduleAddObj O M
-            (p₁.sheafPushforwardContinuous (Type ww) K₁ J₁ ⋙ Φ ⋙ Sheaf.sectionsFunctor K₂ V)
+          x' + y' = CategoryTheory.Sheaf.moduleAddObj O M
+            (p₁.sheafPushforwardContinuous (Type ww) K₁ J₁ ⋙ Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
             x' y' := fun x' y' ↦
-        (Sheaf.sectionsFunctor_map_moduleAddHom _ _ V x' y').symm.trans
-          ((moduleAddObj_pullbackModuleObj K₂ Φ _ _ (Sheaf.sectionsFunctor K₂ V) x' y').trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom _ _ V x' y').symm.trans
+          ((moduleAddObj_pullbackModuleObj K₂ Φ _ _ (CategoryTheory.Sheaf.sectionsFunctor K₂ V) x' y').trans
             (moduleAddObj_restrictionModules K₁ J₁ p₁ O M
-              (Φ ⋙ Sheaf.sectionsFunctor K₂ V) x' y'))
+              (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V) x' y'))
       rw [hl, hr]
-      exact Sheaf.moduleAddObj_naturality O M
-        (Functor.whiskerRight ε.hom (Sheaf.sectionsFunctor K₂ V)) x y)
+      exact CategoryTheory.Sheaf.moduleAddObj_naturality O M
+        (Functor.whiskerRight ε.hom (CategoryTheory.Sheaf.sectionsFunctor K₂ V)) x y)
     (fun V r x ↦ by
-      have hl : r • x = Sheaf.moduleSMulObj O M
-          (Φ' ⋙ p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V)
-          ((p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V).map
+      have hl : r • x = CategoryTheory.Sheaf.moduleSMulObj O M
+          (Φ' ⋙ p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
+          ((p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V).map
             ((sheafCompose J₂ (forget RingCat.{ww})).map a) r) x :=
-        (Sheaf.sectionsFunctor_map_moduleSMulHom _ _ V r x).symm.trans
-          ((moduleSMulObj_restrictionModules K₂ J₂ p₂ R _ (Sheaf.sectionsFunctor K₂ V) r x).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ _ V r x).symm.trans
+          ((moduleSMulObj_restrictionModules K₂ J₂ p₂ R _ (CategoryTheory.Sheaf.sectionsFunctor K₂ V) r x).trans
             ((moduleSMulObj_restrictScalars a _
-              (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V)
+              (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
                 r x).trans
               (moduleSMulObj_pullbackModuleObj J₂ Φ' O M
-                (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ Sheaf.sectionsFunctor K₂ V)
+                (p₂.sheafPushforwardContinuous (Type ww) K₂ J₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
                 _ x)))
-      have hr : ∀ x' : (Sheaf.sectionsFunctor K₂ V).obj (Sheaf.moduleSheaf _
+      have hr : ∀ x' : (CategoryTheory.Sheaf.sectionsFunctor K₂ V).obj (CategoryTheory.Sheaf.moduleSheaf _
           ((restrictionPullbackModuleSquareRight b).obj M)),
-          r • x' = Sheaf.moduleSMulObj O M
-            (p₁.sheafPushforwardContinuous (Type ww) K₁ J₁ ⋙ Φ ⋙ Sheaf.sectionsFunctor K₂ V)
-            ((Sheaf.sectionsFunctor K₂ V).map ((sheafCompose K₂ (forget RingCat.{ww})).map b) r)
+          r • x' = CategoryTheory.Sheaf.moduleSMulObj O M
+            (p₁.sheafPushforwardContinuous (Type ww) K₁ J₁ ⋙ Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V)
+            ((CategoryTheory.Sheaf.sectionsFunctor K₂ V).map ((sheafCompose K₂ (forget RingCat.{ww})).map b) r)
             x' := fun x' ↦
-        (Sheaf.sectionsFunctor_map_moduleSMulHom _ _ V r x').symm.trans
-          ((moduleSMulObj_restrictScalars b _ (Sheaf.sectionsFunctor K₂ V) r x').trans
-            ((moduleSMulObj_pullbackModuleObj K₂ Φ _ _ (Sheaf.sectionsFunctor K₂ V) _ x').trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ _ V r x').symm.trans
+          ((moduleSMulObj_restrictScalars b _ (CategoryTheory.Sheaf.sectionsFunctor K₂ V) r x').trans
+            ((moduleSMulObj_pullbackModuleObj K₂ Φ _ _ (CategoryTheory.Sheaf.sectionsFunctor K₂ V) _ x').trans
               (moduleSMulObj_restrictionModules K₁ J₁ p₁ O M
-                (Φ ⋙ Sheaf.sectionsFunctor K₂ V) _ x')))
+                (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K₂ V) _ x')))
       rw [hl, hr, ← hab]
-      exact Sheaf.moduleSMulObj_naturality O M
-        (Functor.whiskerRight ε.hom (Sheaf.sectionsFunctor K₂ V)) _ x)
+      exact CategoryTheory.Sheaf.moduleSMulObj_naturality O M
+        (Functor.whiskerRight ε.hom (CategoryTheory.Sheaf.sectionsFunctor K₂ V)) _ x)
 
 /-- On underlying sheaves of sets, `restrictionPullbackModuleSquareHom ε a b hab M` is the
 component of `ε` at the underlying sheaf of `M`. -/
 @[simp]
 lemma moduleSheafFunctor_map_restrictionPullbackModuleSquareHom (M : SheafOfModules.{ww} O) :
-    (Sheaf.moduleSheafFunctor _).map (restrictionPullbackModuleSquareHom ε a b hab M) =
-      ε.hom.app (Sheaf.moduleSheaf O M) := rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor _).map (restrictionPullbackModuleSquareHom ε a b hab M) =
+      ε.hom.app (CategoryTheory.Sheaf.moduleSheaf O M) := rfl
 
 /-- The comparison `restrictionPullbackModuleSquareHom ε a b hab M` is an isomorphism. -/
 instance isIso_restrictionPullbackModuleSquareHom (M : SheafOfModules.{ww} O) :
     IsIso (restrictionPullbackModuleSquareHom ε a b hab M) := by
-  have : IsIso ((Sheaf.moduleSheafFunctor _).map
+  have : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor _).map
       (restrictionPullbackModuleSquareHom ε a b hab M)) := by
     rw [moduleSheafFunctor_map_restrictionPullbackModuleSquareHom]
-    exact (ε.app (Sheaf.moduleSheaf O M)).isIso_hom
-  exact isIso_of_reflects_iso _ (Sheaf.moduleSheafFunctor _)
+    exact (ε.app (CategoryTheory.Sheaf.moduleSheaf O M)).isIso_hom
+  exact isIso_of_reflects_iso _ (CategoryTheory.Sheaf.moduleSheafFunctor _)
 
 /-- **The square of inverse images of sheaves of modules.** If `ε : Φ' ⋙ p₂^* ≅ p₁^* ⋙ Φ`
 carries the structure map `a` to the structure map `b` on underlying sheaves of sets, then
@@ -156,15 +156,15 @@ noncomputable def restrictionPullbackModuleSquareIso :
   NatIso.ofComponents (fun M ↦ asIso (restrictionPullbackModuleSquareHom ε a b hab M))
     (fun {_M _M'} φ ↦ hom_ext_moduleSheafFunctor (by
       rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]
-      exact ε.hom.naturality ((Sheaf.moduleSheafFunctor O).map φ)))
+      exact ε.hom.naturality ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ)))
 
 /-- On underlying sheaves of sets, the component of `restrictionPullbackModuleSquareIso` at `M`
 is the component of `ε` at the underlying sheaf of `M`. -/
 @[simp]
 lemma moduleSheafFunctor_map_restrictionPullbackModuleSquareIso_hom_app
     (M : SheafOfModules.{ww} O) :
-    (Sheaf.moduleSheafFunctor _).map ((restrictionPullbackModuleSquareIso ε a b hab).hom.app M) =
-      ε.hom.app (Sheaf.moduleSheaf O M) := rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor _).map ((restrictionPullbackModuleSquareIso ε a b hab).hom.app M) =
+      ε.hom.app (CategoryTheory.Sheaf.moduleSheaf O M) := rfl
 
 end Stacks.Sheaves.ToposPullback
 

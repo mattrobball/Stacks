@@ -31,6 +31,7 @@ principal ideal, then `a ∣ b` or `b ∣ a`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 /-- If `∑ wₖ uᵏ = 0` in a local ring with some `w_{k₀} = 1` and the residue of `u` is
@@ -68,6 +69,7 @@ private theorem exists_transcendental_residue_of_sum_eq_zero
     rfl
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
 
@@ -153,6 +155,7 @@ theorem exists_ratio_transcendental_residue {A B : Type*} [CommRing A] [CommRing
 end ValuationRing
 
 namespace Ideal
+open scoped _root_.Ideal
 
 private theorem dvd_of_mul_eq_mul_of_isUnit {R : Type*} [CommRing R] [IsDomain R]
     {a b d r s w : R} (hd : d ≠ 0) (hu : IsUnit r) (hr : a * w = d * r) (hs : b * w = d * s) :
@@ -196,3 +199,4 @@ theorem dvd_or_dvd_of_span_pair_mul_eq_span_singleton {R : Type*} [CommRing R] [
     exact .inr (dvd_of_mul_eq_mul_of_isUnit hd hu hrb hs)
 
 end Ideal
+end Stacks

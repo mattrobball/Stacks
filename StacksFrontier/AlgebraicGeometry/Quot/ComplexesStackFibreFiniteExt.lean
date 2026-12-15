@@ -75,16 +75,16 @@ Nothing here is registered.
 * [Stacks Project, Tag 08IK](https://stacks.math.columbia.edu/tag/08IK)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -129,29 +129,29 @@ namespace AlgebraicGeometry.Space
 
 /- The instances of the statement of Stacks 0D0T: the standard derived category of the modules on
 an algebraic space, and sheafification on its small étale site. -/
-attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
-  smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
-  smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance 10000] HasDerivedCategory.standard Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 /-! ### The space over `Spec k` and its modules -/
 
 section Bridge
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
   (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (g : B.obj hk ⟶ B.obj hS)
   (φ : Y.obj ⟶ yoneda.obj (Over.mk g))
 
 /-- The module equivalence of Stacks 04SG carries multiplication by a global function to
 multiplication by its restriction along the equivalence of small étale sites. -/
-theorem smallerBaseModulesEquivalence_functor_map_globalSmul
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_map_globalSmul
     (a : Stacks.Cohomology.SiteModules.GlobalSectionRing
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
-    (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)))
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map
         (Stacks.Cohomology.SiteModules.globalSmul _ a M) =
       Stacks.Cohomology.SiteModules.globalSmul _
-        (smallerBaseGlobalSectionRingHom B _ S hk hS g Y φ a)
-        ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.obj M) := by
+        (Stacks.AlgebraicGeometry.Space.smallerBaseGlobalSectionRingHom B _ S hk hS g Y φ a)
+        ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.obj M) := by
   rfl
 
 /-- **The module equivalence of Stacks 04SG is `k`-linear**: on `Y` a scalar `c` acts by
@@ -159,29 +159,29 @@ multiplication by its image under `φ : Y ⟶ Spec k`
 (`AlgebraicGeometry.Space.smallerBaseRingHom`), on the space `Y'` over `Spec k` by multiplication
 by its image under the structure morphism (`AlgebraicGeometry.Space.baseRingHom`, the structure of
 Stacks 0D0T). -/
-theorem smallerBaseModulesEquivalence_functor_linear :
-    letI : Linear k (Modules.{u, u} B S hS Y.obj Y.property) :=
-      Linear.ofRingHom (smallerBaseRingHom B S hS Y k hk g φ)
-    letI : Linear k (Modules.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
-      Linear.ofRingHom (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-    (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.Linear k := by
-  let : Linear k (Modules.{u, u} B S hS Y.obj Y.property) :=
-    Linear.ofRingHom (smallerBaseRingHom B S hS Y k hk g φ)
-  let : Linear k (Modules.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
-    Linear.ofRingHom (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_linear :
+    letI : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :=
+      Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+    letI : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
+      Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+    (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.Linear k := by
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
   refine ⟨fun {M N} f c => ?_⟩
-  change (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map
-      (Stacks.Cohomology.SiteModules.globalSmul _ (smallerBaseRingHom B S hS Y k hk g φ c) M ≫ f) =
+  change (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map
+      (Stacks.Cohomology.SiteModules.globalSmul _ (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ c) M ≫ f) =
     Stacks.Cohomology.SiteModules.globalSmul _
-      (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property c) _ ≫
-      (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map f
-  rw [Functor.map_comp, smallerBaseModulesEquivalence_functor_map_globalSmul,
-    ← reindexGlobalSectionRingHom_comp_smallerBaseRingHom]
+      (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property c) _ ≫
+      (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map f
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_map_globalSmul,
+    ← Stacks.AlgebraicGeometry.Space.reindexGlobalSectionRingHom_comp_smallerBaseRingHom]
   rfl
 
 /-- **The coefficient map of `φ : Y ⟶ Spec k`**: the morphism `\underline{k} ⟶ 𝒪_Y` of presheaves
@@ -190,45 +190,45 @@ back along the morphism `U ⟶ Spec k` that `φ` induces (`smallerBaseCoefficien
 is the coefficient map `θ` of the proof of Stacks 0DLL, and its ring map into the global functions
 is `AlgebraicGeometry.Space.smallerBaseRingHom` on the nose
 (`AlgebraicGeometry.Space.globalSectionRingHomOfHom_smallerBaseCoefficientMap`). -/
-def smallerBaseCoefficientMap :
+def _root_.Stacks.AlgebraicGeometry.Space.smallerBaseCoefficientMap :
     Stacks.TensorByBaseModule.constantRingPresheaf
-        (C := (smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
-      (smallEtaleRingedSite B S hS Y.obj Y.property).O.obj :=
+        (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O.obj :=
   Stacks.TensorByBaseModule.coefficientMapOfGlobalSections k _ _
-    (smallerBaseRingHom B S hS Y k hk g φ)
+    (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
 
 /-- Over a chart `U`, the coefficient map of `φ` is pullback of functions along the morphism
 `U ⟶ Spec k` induced by `φ`, `k` being the functions on `Spec k`. -/
-theorem smallerBaseCoefficientMap_app_apply (U : (smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallerBaseCoefficientMap_app_apply (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
     (c : k) :
-    ((smallerBaseCoefficientMap B hS Y k hk g φ).app U).hom c =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
-        (chartToScheme B S hS Y.obj φ U.unop)).op).hom ((Scheme.ΓSpecIso (.of k)).inv.hom c) :=
+    ((Stacks.AlgebraicGeometry.Space.smallerBaseCoefficientMap B hS Y k hk g φ).app U).hom c =
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.chartToScheme B S hS Y.obj φ U.unop)).op).hom ((Scheme.ΓSpecIso (.of k)).inv.hom c) :=
   rfl
 
 /-- The ring map of global functions of the coefficient map of `φ` is
 `AlgebraicGeometry.Space.smallerBaseRingHom`. -/
-theorem globalSectionRingHomOfHom_smallerBaseCoefficientMap :
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalSectionRingHomOfHom_smallerBaseCoefficientMap :
     Stacks.TensorByBaseModule.globalSectionRingHomOfHom k _ _
-        (smallerBaseCoefficientMap B hS Y k hk g φ) =
-      smallerBaseRingHom B S hS Y k hk g φ :=
+        (Stacks.AlgebraicGeometry.Space.smallerBaseCoefficientMap B hS Y k hk g φ) =
+      Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ :=
   RingHom.ext fun _ => rfl
 
 /-- **The space over `Spec k` is proper over `Spec k`** when `φ : Y ⟶ Spec k` is proper: the
 counit of the equivalence of Stacks 04SG identifies `φ` with the structure morphism of the image
 of `Y'` over `S`, up to an isomorphism of the source. -/
-theorem isProper_toYonedaId_spaceOverSmallerBase (hφ : IsProper B S hS φ) :
-    IsProper B (Spec (.of k)) hk
-      (toYonedaId B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj) := by
-  let F := spacesOverSmallerBaseEquivalence B (Spec (.of k)) S hk hS g
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_toYonedaId_spaceOverSmallerBase (hφ : Stacks.AlgebraicGeometry.Space.IsProper B S hS φ) :
+    Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of k)) hk
+      (Stacks.AlgebraicGeometry.Space.toYonedaId B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj) := by
+  let F := Stacks.AlgebraicGeometry.spacesOverSmallerBaseEquivalence B (Spec (.of k)) S hk hS g
   let c := (ObjectProperty.ι _).mapIso (F.counitIso.app ⟨Over.mk φ, Y.property⟩)
   have : IsIso c.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso c).hom)
-  have hc : c.hom.left ≫ φ = ((spacesOverSmallerBaseFunctor B (Spec (.of k)) S hk hS g).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ)).obj.hom :=
+  have hc : c.hom.left ≫ φ = ((Stacks.AlgebraicGeometry.spacesOverSmallerBaseFunctor B (Spec (.of k)) S hk hS g).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ)).obj.hom :=
     Over.w c.hom
-  have h₁ := (isProper_isIso_comp_iff B S hS c.hom.left φ).2 hφ
+  have h₁ := (Stacks.AlgebraicGeometry.Space.isProper_isIso_comp_iff B S hS c.hom.left φ).2 hφ
   rw [hc] at h₁
-  exact (isProper_spacesOverSmallerBaseFunctor_obj_hom_iff B hk hS g _).1 h₁
+  exact (Stacks.AlgebraicGeometry.Space.isProper_spacesOverSmallerBaseFunctor_obj_hom_iff B hk hS g _).1 h₁
 
 end Bridge
 
@@ -236,112 +236,112 @@ end Bridge
 
 section Derived
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
   (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (g : B.obj hk ⟶ B.obj hS)
   (φ : Y.obj ⟶
-      yoneda.obj (Over.mk g)) [HasDerivedCategory.{d₀} (Modules.{u, u} B S hS Y.obj Y.property)]
+      yoneda.obj (Over.mk g)) [HasDerivedCategory.{d₀} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)]
 
-omit [HasDerivedCategory.{d₀} (Modules.{u, u} B S hS Y.obj Y.property)] in
+omit [HasDerivedCategory.{d₀} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)] in
 /-- The module equivalence of Stacks 04SG is additive. -/
-theorem smallerBaseModulesEquivalence_functor_additive :
-    (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.Additive :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_additive :
+    (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
 
-attribute [local instance] AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_additive
 
 /-- **The equivalence of derived categories of Stacks 04SG is `k`-linear**, for the structures of
 `AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_linear`; the derived category of
 `Y` is any model, that of `Y'` the standard one. -/
-theorem smallerBaseModulesEquivalence_mapDerivedCategory_linear :
-    letI : Linear k (Modules.{u, u} B S hS Y.obj Y.property) :=
-      Linear.ofRingHom (smallerBaseRingHom B S hS Y k hk g φ)
-    letI : Linear k (Modules.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
-      Linear.ofRingHom (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-    (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.Linear
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_mapDerivedCategory_linear :
+    letI : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :=
+      Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+    letI : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
+      Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+    (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.Linear
       k := by
-  let : Linear k (Modules.{u, u} B S hS Y.obj Y.property) :=
-    Linear.ofRingHom (smallerBaseRingHom B S hS Y k hk g φ)
-  let : Linear k (Modules.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
-    Linear.ofRingHom (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-  let F := (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor
-  have : F.Linear k := smallerBaseModulesEquivalence_functor_linear B hS Y k hk g φ
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+  let F := (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor
+  have : F.Linear k := Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_linear B hS Y k hk g φ
   let : Localization.Lifting DerivedCategory.Q
-      (HomologicalComplex.quasiIso (Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ))
+      (HomologicalComplex.quasiIso (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ))
       (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) F.mapDerivedCategory :=
     ⟨F.mapDerivedCategoryFactors⟩
   exact (Localization.functor_linear_iff DerivedCategory.Q
-    (HomologicalComplex.quasiIso (Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ)) k
+    (HomologicalComplex.quasiIso (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ)) k
       (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
       F.mapDerivedCategory).1 inferInstance
 
 /-- The homology of the transport to `Y'` of an object of `D(𝒪_Y)` is the transport of its
 homology. -/
-abbrev smallerBaseHomologyIso (K : DerivedCategory
-    (Modules.{u, u} B S hS Y.obj Y.property)) (i : ℤ) :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.smallerBaseHomologyIso (K : DerivedCategory
+    (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)) (i : ℤ) :
     (DerivedCategory.homologyFunctor _ i).obj
-        ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
           K) ≅
-      (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.obj
+      (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.obj
         ((DerivedCategory.homologyFunctor _ i).obj K) :=
-  ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategoryHomologyIso
-    i).app K
+  ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor
+    i)).app K
 
 /-- The transport to `Y'` preserves vanishing and coherence of the homology of an object. -/
-private theorem homology_smallerBase
-    [Fact (HasEtaleLocalProperty B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
+private theorem _root_.Stacks.AlgebraicGeometry.Space.homology_smallerBase
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
       (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))]
-    (K : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)) (P : ℤ → Prop)
+    (K : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)) (P : ℤ → Prop)
     (hb : ∀ i, P i → IsZero ((DerivedCategory.homologyFunctor _ i).obj K))
-    (hc : DerivedCategoryB.derivedCategoryB (isCoherent.{u, u} B S hS Y.obj Y.property) K) :
+    (hc : Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K) :
     (∀ i, P i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-        ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
           K))) ∧
-      DerivedCategoryB.derivedCategoryB
-        (isCoherent.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-          (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-        ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
+      Stacks.DerivedCategoryB.derivedCategoryB
+        (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+          (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+        ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
           K) :=
-  ⟨fun i hi => ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map_isZero
-      (hb i hi)).of_iso (smallerBaseHomologyIso B hS Y k hk g φ K i),
-    fun i => isCoherent_of_iso B _ hk _ (smallerBaseHomologyIso B hS Y k hk g φ K i).symm
-      (isCoherent_smallerBaseModules B _ S hk hS g Y φ _ (hc i).toIsQuasicoherentOnSite
+  ⟨fun i hi => ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.map_isZero
+      (hb i hi)).of_iso (Stacks.AlgebraicGeometry.Space.smallerBaseHomologyIso B hS Y k hk g φ K i),
+    fun i => Stacks.AlgebraicGeometry.Space.isCoherent_of_iso B _ hk _ (Stacks.AlgebraicGeometry.Space.smallerBaseHomologyIso B hS Y k hk g φ K i).symm
+      (Stacks.AlgebraicGeometry.Space.isCoherent_smallerBaseModules B _ S hk hS g Y φ _ (hc i).toIsQuasicoherentOnSite
         (hc i).toIsCoherentOnSite.isFiniteType)⟩
 
 /-- **The transport to `Y'` of an object of `D^-_Coh(𝒪_Y)` lies in `D^-_Coh(𝒪_{Y'})`**, for `Y'`
 locally Noetherian. -/
-theorem derivedCategoryBMinus_smallerBase
-    [Fact (HasEtaleLocalProperty B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedCategoryBMinus_smallerBase
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
       (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))]
-    (K : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
-    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS Y.obj Y.property) K) :
-    DerivedCategoryB.derivedCategoryBMinus
-      (isCoherent.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-      ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
+    (K : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K) :
+    Stacks.DerivedCategoryB.derivedCategoryBMinus
+      (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+      ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
         K) := by
   obtain ⟨⟨b, hb⟩, hc⟩ := hK
-  exact ⟨⟨b, (homology_smallerBase B hS Y k hk g φ K _ hb hc).1⟩,
-    (homology_smallerBase B hS Y k hk g φ K _ hb hc).2⟩
+  exact ⟨⟨b, (Stacks.AlgebraicGeometry.Space.homology_smallerBase B hS Y k hk g φ K _ hb hc).1⟩,
+    (Stacks.AlgebraicGeometry.Space.homology_smallerBase B hS Y k hk g φ K _ hb hc).2⟩
 
 /-- **The transport to `Y'` of an object of `D^+_Coh(𝒪_Y)` lies in `D^+_Coh(𝒪_{Y'})`**, for `Y'`
 locally Noetherian. -/
-theorem derivedCategoryBPlus_smallerBase
-    [Fact (HasEtaleLocalProperty B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedCategoryBPlus_smallerBase
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
       (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))]
-    (K : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
-    (hK : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B S hS Y.obj Y.property) K) :
-    DerivedCategoryB.derivedCategoryBPlus
-      (isCoherent.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-        (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-      ((smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
+    (K : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K) :
+    Stacks.DerivedCategoryB.derivedCategoryBPlus
+      (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+        (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+      ((Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor.mapDerivedCategory.obj
         K) := by
   obtain ⟨⟨b, hb⟩, hc⟩ := hK
-  exact ⟨⟨b, (homology_smallerBase B hS Y k hk g φ K _ hb hc).1⟩,
-    (homology_smallerBase B hS Y k hk g φ K _ hb hc).2⟩
+  exact ⟨⟨b, (Stacks.AlgebraicGeometry.Space.homology_smallerBase B hS Y k hk g φ K _ hb hc).1⟩,
+    (Stacks.AlgebraicGeometry.Space.homology_smallerBase B hS Y k hk g φ K _ hb hc).2⟩
 
 /-- **Stacks 0D0T over `Spec k`, read on `Y`.** Let `φ : Y ⟶ Spec k` be a proper morphism from an
 algebraic space over `S` to the spectrum of a field. For `K ∈ D^-_Coh(𝒪_Y)` and
@@ -356,51 +356,51 @@ the global functions, the standard derived category. It is applied to the space 
 `Spec k` of Stacks 04SG (`AlgebraicGeometry.Space.spaceOverSmallerBase`), to which the module
 category, the derived category, the `k`-linear structure and the conditions `D^-_Coh`, `D^+_Coh`
 are transported. -/
-theorem moduleFinite_hom_shift_smallerBase
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleFinite_hom_shift_smallerBase
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
-    (hφ : IsProper B S hS φ)
+    (hφ : Stacks.AlgebraicGeometry.Space.IsProper B S hS φ)
     (ψ : k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
-    (hψ : ψ = smallerBaseRingHom B S hS Y k hk g φ)
-    (K L : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
-    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS Y.obj Y.property) K)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B S hS Y.obj Y.property)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)))
+    (hψ : ψ = Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+    (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K)
+    (hL : Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property)
         L) (n : ℤ) :
-    letI : Linear k (Modules.{u, u} B S hS Y.obj Y.property) := Linear.ofRingHom ψ
+    letI : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) := Stacks.CategoryTheory.Linear.ofRingHom ψ
     Module.Finite k (K ⟶ L⟦n⟧) := by
   subst hψ
-  let : Linear k (Modules.{u, u} B S hS Y.obj Y.property) :=
-    Linear.ofRingHom (smallerBaseRingHom B S hS Y k hk g φ)
-  let : Linear k (Modules.{u, u} B (Spec (.of k)) hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
-    Linear.ofRingHom (baseRingHom k B hk (spaceOverSmallerBase B _ S hk hS g Y φ).obj
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property)
-  let F := (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
+  let : Linear k (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of k)) hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property) :=
+    Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom k B hk (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property)
+  let F := (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ).functor
   have : F.mapDerivedCategory.Linear k :=
-    smallerBaseModulesEquivalence_mapDerivedCategory_linear B hS Y k hk g φ
+    Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_mapDerivedCategory_linear B hS Y k hk g φ
   have : F.mapDerivedCategory.IsEquivalence :=
     Stacks.DerivedCategory.mapDerivedCategory_isEquivalence
-      (smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ)
-  have hZ := isProper_toYonedaId_spaceOverSmallerBase B hS Y k hk g φ hφ
-  have : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk
-      (spaceOverSmallerBase B _ S hk hS g Y φ).obj
+      (Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence.{u, u} B _ S hk hS g Y φ)
+  have hZ := Stacks.AlgebraicGeometry.Space.isProper_toYonedaId_spaceOverSmallerBase B hS Y k hk g φ hφ
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B (Spec (.of k)) hk
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).obj
       (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)) :=
-    ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk _
-      (spaceOverSmallerBase B _ S hk hS g Y φ).property _ hZ⟩
-  have hfin := h0D0T k hk _ (spaceOverSmallerBase B _ S hk hS g Y φ).property _ hZ
+    ⟨Stacks.AlgebraicGeometry.Space.hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk _
+      (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property _ hZ⟩
+  have hfin := h0D0T k hk _ (Stacks.AlgebraicGeometry.Space.spaceOverSmallerBase B _ S hk hS g Y φ).property _ hZ
     (F.mapDerivedCategory.obj K) (F.mapDerivedCategory.obj L)
-    (derivedCategoryBMinus_smallerBase B hS Y k hk g φ K hK)
-    (derivedCategoryBPlus_smallerBase B hS Y k hk g φ L hL) n
+    (Stacks.AlgebraicGeometry.Space.derivedCategoryBMinus_smallerBase B hS Y k hk g φ K hK)
+    (Stacks.AlgebraicGeometry.Space.derivedCategoryBPlus_smallerBase B hS Y k hk g φ L hL) n
   let Φ : (K ⟶ L⟦n⟧) →ₗ[k] (F.mapDerivedCategory.obj K ⟶ (F.mapDerivedCategory.obj L)⟦n⟧) :=
     (Linear.rightComp k _ ((F.mapDerivedCategory.commShiftIso n).hom.app L)).comp
       (F.mapDerivedCategory.mapLinearMap k)
@@ -409,80 +409,80 @@ theorem moduleFinite_hom_shift_smallerBase
 
 end Derived
 
-attribute [local instance] AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallerBaseModulesEquivalence_functor_additive
 
 /-! ### The obstruction groups at `V = k` -/
 
 section Coefficient
 
-open Deformation.ComplexLift
+open _root_.Stacks.Deformation.ComplexLift
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
   (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (g : B.obj hk ⟶ B.obj hS)
   (φ : Y.obj ⟶ yoneda.obj (Over.mk g))
   [HasDerivedCategory.{d₀} (SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))]
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O))]
 
 /-- **`Ext¹(K₀, K₀)` at `V = k` is finite dimensional, from Stacks 0D0T.** -/
-theorem finiteDimensional_coefficientExt_unit_of_isProper
+theorem _root_.Stacks.AlgebraicGeometry.Space.finiteDimensional_coefficientExt_unit_of_isProper
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
-    (hφ : IsProper B S hS φ)
+    (hφ : Stacks.AlgebraicGeometry.Space.IsProper B S hS φ)
     (θ : Stacks.TensorByBaseModule.constantRingPresheaf
-      (C := (smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O.obj)
+      (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O.obj)
     (hθ : Stacks.TensorByBaseModule.globalSectionRingHomOfHom k _ _ θ =
-      smallerBaseRingHom B S hS Y k hk g φ)
+      Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
-    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS Y.obj Y.property) K)
-    (hK' : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B S hS Y.obj Y.property) K) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K)
+    (hK' : Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K) :
     FiniteDimensional k ((coefficientExtLinearFunctor.{d₀} θ K).obj (FGModuleCat.of k k)) := by
   let : Linear k (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
     Stacks.TensorByBaseModule.linearOfHom k _ _ θ
   have : FiniteDimensional k (K ⟶ K⟦(1 : ℤ)⟧) :=
-    moduleFinite_hom_shift_smallerBase B hS Y k hk g φ h0D0T hφ _ hθ K K hK hK' 1
+    Stacks.AlgebraicGeometry.Space.moduleFinite_hom_shift_smallerBase B hS Y k hk g φ h0D0T hφ _ hθ K K hK hK' 1
   exact finiteDimensional_coefficientExt_unit K (isCoefficientScalar_linearOfHom θ)
 
 /-- **`Ext⁰(K₀, K₀)` at `V = k` is finite dimensional, from Stacks 0D0T.** -/
-theorem finiteDimensional_coefficientHom_unit_of_isProper
+theorem _root_.Stacks.AlgebraicGeometry.Space.finiteDimensional_coefficientHom_unit_of_isProper
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
-    (hφ : IsProper B S hS φ)
+    (hφ : Stacks.AlgebraicGeometry.Space.IsProper B S hS φ)
     (θ : Stacks.TensorByBaseModule.constantRingPresheaf
-      (C := (smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O.obj)
+      (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).C) k ⟶
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O.obj)
     (hθ : Stacks.TensorByBaseModule.globalSectionRingHomOfHom k _ _ θ =
-      smallerBaseRingHom B S hS Y k hk g φ)
+      Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS Y k hk g φ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
-    (hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS Y.obj Y.property) K)
-    (hK' : DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B S hS Y.obj Y.property) K) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K)
+    (hK' : Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS Y.obj Y.property) K) :
     FiniteDimensional k ((coefficientHomLinearFunctor.{d₀} θ K).obj (FGModuleCat.of k k)) := by
   let : Linear k (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
     Stacks.TensorByBaseModule.linearOfHom k _ _ θ
   have : FiniteDimensional k (K ⟶ K⟦(0 : ℤ)⟧) :=
-    moduleFinite_hom_shift_smallerBase B hS Y k hk g φ h0D0T hφ _ hθ K K hK hK' 0
+    Stacks.AlgebraicGeometry.Space.moduleFinite_hom_shift_smallerBase B hS Y k hk g φ h0D0T hφ _ hθ K K hK hK' 0
   have : FiniteDimensional k (K ⟶ K) :=
     Module.Finite.equiv (Linear.homCongr k (Iso.refl K) ((shiftFunctorZero _ ℤ).app K))
   exact finiteDimensional_coefficientHom_unit K (isCoefficientScalar_linearOfHom θ)
@@ -496,64 +496,64 @@ end Coefficient
 `A`-linear structure `AlgebraicGeometry.Space.modulesLinear` written out as
 `Linear.ofRingHom (AlgebraicGeometry.Space.baseRingHom A B hA X hX)`, which it unfolds to. It
 discharges the hypothesis `h0D0T` of the theorems below. -/
-theorem moduleFinite_hom_shift_of_isProper_ofRingHom (B : BigFppfSite.{u}) (A : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper_ofRingHom (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (A : Type u)
     [CommRing A] (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) :
-    letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-      Linear.ofRingHom (baseRingHom A B hA X hX)
-    ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-      IsProper B (Spec (.of A)) hA f →
-      ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-        DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-        DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X) :
+    letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+      Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+    ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+      Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+      ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+        Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+        Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
         ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧) :=
   by
   intro _ f hf K L hK hL n
-  exact moduleFinite_hom_shift_of_isProper A B hA X hX f hf K L hK hL n
+  exact Stacks.AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper A B hA X hX f hf K L hK hL n
 
 namespace ComplexesSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : Stacks.AlgebraicGeometry.Space.ComplexesSituation B S hS)
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
-  RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
-  RingedSite.sliceHasDerivedCategory Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
+  Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.sliceHasDerivedCategory Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
 
 /-- **An object of `Complexes_{X/Y}` over the spectrum of a field lies in `D^-_Coh ∩ D^+_Coh`.**
 If the test scheme `T` is `Spec k` over `S`, an object `E` of `D(𝒪_{X_T})` perfect relative to
 `T` (condition (1) of Stacks 0DLD) is bounded and pseudo-coherent (Stacks 0DKP, `X_T` being of
 finite presentation over `k`), hence bounded with coherent cohomology (Stacks 08IK). -/
-theorem derivedCategoryBMinus_and_plus_of_isRelativelyPerfect {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S) (T : SchemesOver D.Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.derivedCategoryBMinus_and_plus_of_isRelativelyPerfect {k : Type u} [Field k]
+    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S) (T : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y)
     (hT : T.left = Over.mk (ObjectProperty.homMk b : B.obj hk ⟶ B.obj hS))
-    (E : derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
-    DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS (D.space T).obj
+    (E : Stacks.AlgebraicGeometry.Space.derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
+    Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS (D.space T).obj
         (D.space T).property)
         E ∧
-      DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B S hS (D.space T).obj
+      Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS (D.space T).obj
           (D.space T).property)
         E := by
   obtain ⟨Tl, ⟨⟩, Th⟩ := T
   subst hT
-  have hfp := projection_isFinitePresentation (D := D) (CostructuredArrow.mk Th)
-  have h := isPerfectRelativeTo_canonical_iff_isBounded_and_isPseudoCoherent B S hS k hk b
+  have hfp := Stacks.AlgebraicGeometry.Space.ComplexesSituation.projection_isFinitePresentation (D := D) (CostructuredArrow.mk Th)
+  have h := Stacks.AlgebraicGeometry.Space.isPerfectRelativeTo_canonical_iff_isBounded_and_isPseudoCoherent B S hS k hk b
     (X := D.space (CostructuredArrow.mk Th)) (D.projection (CostructuredArrow.mk Th)) hfp E
   have h2 := h.1 hE
-  have hcoh := (isBounded_and_isPseudoCoherent_iff_derivedCategoryBBounded B S hS _ _
-    (hasEtaleLocalProperty_isLocallyNoetherian_of_fieldSpace B S hS k hk b _ hfp.1) E).1 h2
-  have hc : ∀ i : ℤ, isCoherent.{u, u} B S hS _ _
+  have hcoh := (Stacks.AlgebraicGeometry.Space.isBounded_and_isPseudoCoherent_iff_derivedCategoryBBounded B S hS _ _
+    (Stacks.AlgebraicGeometry.Space.hasEtaleLocalProperty_isLocallyNoetherian_of_fieldSpace B S hS k hk b _ hfp.1) E).1 h2
+  have hc : ∀ i : ℤ, Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS _ _
       ((DerivedCategory.homologyFunctor _ i).obj E) := fun i =>
-    @isCoherent_of_isCoherentOnSite B S hS _ _ _ (hcoh.2 i)
+    @Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS _ _ _ (hcoh.2 i)
   exact ⟨⟨h2.1.2, hc⟩, ⟨h2.1.1, hc⟩⟩
 
 /-- The projection `X_T ⟶ T`, composed with the identification of `T` with a given object. -/
-private theorem isProper_projection_comp_eqToHom (T : SchemesOver D.Y) {V : BigFppfOver B S hS}
-    (e : T.left = V) : IsProper B S hS ((D.projection T).hom ≫ yoneda.map (eqToHom e)) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.isProper_projection_comp_eqToHom (T : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y) {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (e : T.left = V) : Stacks.AlgebraicGeometry.Space.IsProper B S hS ((D.projection T).hom ≫ yoneda.map (eqToHom e)) := by
   subst e
-  exact projection_isProper (D := D) T
+  exact Stacks.AlgebraicGeometry.Space.ComplexesSituation.projection_isProper (D := D) T
 
 /-- **`Ext¹(E, E)` at `V = k` is finite dimensional at a field point, from Stacks 0D0T.** Let `T`
 be the spectrum of a field `k` over `S` and `E` an object of `D(𝒪_{X_T})` perfect relative to
@@ -565,34 +565,34 @@ be the spectrum of a field `k` over `S` and `E` an object of `D(𝒪_{X_T})` per
 
 `h0D0T` is **Stacks 0D0T**, in the form of
 `AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper`. -/
-theorem finiteDimensional_coefficientExt_unit_of_fieldPoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.finiteDimensional_coefficientExt_unit_of_fieldPoint
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
     {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
-    (T : SchemesOver D.Y)
+    (T : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y)
     (hT : T.left = Over.mk (ObjectProperty.homMk b : B.obj hk ⟶ B.obj hS))
     (θ : Stacks.TensorByBaseModule.constantRingPresheaf
-      (C := (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).C) k ⟶
-        (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).O.obj)
+      (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).C) k ⟶
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).O.obj)
     (hθ : Stacks.TensorByBaseModule.globalSectionRingHomOfHom k _ _ θ =
-      smallerBaseRingHom B S hS (D.space T) k hk (ObjectProperty.homMk b)
+      Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS (D.space T) k hk (ObjectProperty.homMk b)
         ((D.projection T).hom ≫ yoneda.map (eqToHom hT)))
-    (E : derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
+    (E : Stacks.AlgebraicGeometry.Space.derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
     FiniteDimensional k
-      ((Deformation.ComplexLift.coefficientExtLinearFunctor.{u + 1} θ E).obj
+      ((Stacks.Deformation.ComplexLift.coefficientExtLinearFunctor.{u + 1} θ E).obj
         (FGModuleCat.of k k)) := by
   obtain ⟨hK, hK'⟩ := D.derivedCategoryBMinus_and_plus_of_isRelativelyPerfect hk b T hT E hE
-  exact finiteDimensional_coefficientExt_unit_of_isProper B hS _ k hk _ _ h0D0T
-    (isProper_projection_comp_eqToHom D T hT) θ hθ E hK hK'
+  exact Stacks.AlgebraicGeometry.Space.finiteDimensional_coefficientExt_unit_of_isProper B hS _ k hk _ _ h0D0T
+    (Stacks.AlgebraicGeometry.Space.ComplexesSituation.isProper_projection_comp_eqToHom D T hT) θ hθ E hK hK'
 
 /-- **`Ext⁰(E, E)` at `V = k` is finite dimensional at a field point, from Stacks 0D0T.** The
 companion of
@@ -602,67 +602,67 @@ for the group `Hom(E, E ⊗^L (𝒪 ⊗_k k))`, the hypothesis of
 
 `h0D0T` is **Stacks 0D0T**, in the form of
 `AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper`. -/
-theorem finiteDimensional_coefficientHom_unit_of_fieldPoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.finiteDimensional_coefficientHom_unit_of_fieldPoint
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
     {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
-    (T : SchemesOver D.Y)
+    (T : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y)
     (hT : T.left = Over.mk (ObjectProperty.homMk b : B.obj hk ⟶ B.obj hS))
     (θ : Stacks.TensorByBaseModule.constantRingPresheaf
-      (C := (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).C) k ⟶
-        (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).O.obj)
+      (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).C) k ⟶
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).O.obj)
     (hθ : Stacks.TensorByBaseModule.globalSectionRingHomOfHom k _ _ θ =
-      smallerBaseRingHom B S hS (D.space T) k hk (ObjectProperty.homMk b)
+      Stacks.AlgebraicGeometry.Space.smallerBaseRingHom B S hS (D.space T) k hk (ObjectProperty.homMk b)
         ((D.projection T).hom ≫ yoneda.map (eqToHom hT)))
-    (E : derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
+    (E : Stacks.AlgebraicGeometry.Space.derivedModules B S hS (D.space T)) (hE : D.IsRelativelyPerfect T E) :
     FiniteDimensional k
-      ((Deformation.ComplexLift.coefficientHomLinearFunctor.{u + 1} θ E).obj
+      ((Stacks.Deformation.ComplexLift.coefficientHomLinearFunctor.{u + 1} θ E).obj
         (FGModuleCat.of k k)) := by
   obtain ⟨hK, hK'⟩ := D.derivedCategoryBMinus_and_plus_of_isRelativelyPerfect hk b T hT E hE
-  exact finiteDimensional_coefficientHom_unit_of_isProper B hS _ k hk _ _ h0D0T
-    (isProper_projection_comp_eqToHom D T hT) θ hθ E hK hK'
+  exact Stacks.AlgebraicGeometry.Space.finiteDimensional_coefficientHom_unit_of_isProper B hS _ k hk _ _ h0D0T
+    (Stacks.AlgebraicGeometry.Space.ComplexesSituation.isProper_projection_comp_eqToHom D T hT) θ hθ E hK hK'
 
 section FieldPoint
 
-attribute [local instance] complexesCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesCategory
 
-open Deformation Deformation.Artin Deformation.ComplexLift
+open _root_.Stacks.Deformation _root_.Stacks.Deformation.Artin _root_.Stacks.Deformation.ComplexLift
 
 /-- The test scheme of a field point `x₀` of `Complexes_{X/Y}` over `Spec k ⟶ Spec Λ ⟶ S` is
 `Spec k`, as an object of the site over `S`. -/
-theorem fieldPoint_left_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPoint_left_eq
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : ComplexesObject D)
-    (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
+    (x₀ : Stacks.AlgebraicGeometry.Space.ComplexesObject D)
+    (hx₀ : (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hk : B.Contains (Spec (.of k))) :
     x₀.T.left = Over.mk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :
       B.obj hk ⟶ B.obj hS) :=
-  BigFppfOver.obj_injective_post_inclusion B S hS hx₀
+  Stacks.AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion B S hS hx₀
 
 /-- **The coefficient map `θ : \underline{k} ⟶ 𝒪_{X₀}` of a field point** `x₀`, on the small étale
 site of `X₀ = X_{x₀}`: `AlgebraicGeometry.Space.smallerBaseCoefficientMap` of the projection
 `X₀ ⟶ Spec k`. This is the `θ` at which the fibre computation of Stacks 0DLL is carried out. -/
-abbrev fieldPointCoefficientMap
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : ComplexesObject D)
-    (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
+    (x₀ : Stacks.AlgebraicGeometry.Space.ComplexesObject D)
+    (hx₀ : (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hk : B.Contains (Spec (.of k))) :
     Stacks.TensorByBaseModule.constantRingPresheaf
-      (C := (smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).C) k ⟶
-        (smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).O.obj :=
-  smallerBaseCoefficientMap B hS (D.space x₀.T) k hk _
-    ((D.projection x₀.T).hom ≫ yoneda.map (eqToHom (fieldPoint_left_eq D iΛ x₀ hx₀ hk)))
+      (C := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).C) k ⟶
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).O.obj :=
+  Stacks.AlgebraicGeometry.Space.smallerBaseCoefficientMap B hS (D.space x₀.T) k hk _
+    ((D.projection x₀.T).hom ≫ yoneda.map (eqToHom (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPoint_left_eq D iΛ x₀ hx₀ hk)))
 
 /-- **The tangent-space hypothesis on the fibre from a comparison with derived lifts and Stacks
 0D0T.**
@@ -674,41 +674,41 @@ complex of `x₀`, with the finiteness of `Ext¹(E₀, E₀)` discharged by
 
 `h0D0T` is **Stacks 0D0T**, in the form of
 `AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper`. -/
-theorem fibreTangentFinite_of_coefficientLiftComparison_fieldPoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreTangentFinite_of_coefficientLiftComparison_fieldPoint
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
-    (rsC : SatisfiesRSStar B S hS (complexesFunctor D) hfib)
+    (hfib : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D)))
+    (rsC : SatisfiesRSStar B S hS (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) hfib)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : ComplexesObject D)
-    (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
+    (x₀ : Stacks.AlgebraicGeometry.Space.ComplexesObject D)
+    (hx₀ : (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hk : B.Contains (Spec (.of k)))
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     [∀ V : FGModuleCat.{u} k, HasDerivedCategory.{u + 1} (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (coefficientRing (fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
+        (coefficientRing (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
     (hK : DerivedCategory.TStructure.t.minus x₀.E)
-    (Φ : CoefficientLiftComparison.{u + 1, u + 1} B S hS iΛ hk (complexesFunctor D) (baseProj D.Y)
-      (Over.map x₀.T.left.hom) (complexesToBaseObjects D)
-      (schemePointToBase D.Y x₀.T.left x₀.T.hom) (fibreBasePoint D x₀)
-      (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk) (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
+    (Φ : CoefficientLiftComparison.{u + 1, u + 1} B S hS iΛ hk (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) (Stacks.AlgebraicGeometry.Space.baseProj D.Y)
+      (Over.map x₀.T.left.hom) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects D)
+      (Stacks.AlgebraicGeometry.Space.schemePointToBase D.Y x₀.T.left x₀.T.hom) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint D x₀)
+      (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
       ⟨x₀.E, hK⟩) :
-    FibreTangentFinite D iΛ x₀ hx₀ := by
-  have := finiteDimensional_coefficientExt_unit_of_fieldPoint D h0D0T hk _ x₀.T
-    (fieldPoint_left_eq D iΛ x₀ hx₀ hk) _
-    (globalSectionRingHomOfHom_smallerBaseCoefficientMap _ _ _ _ _ _ _) x₀.E x₀.relativelyPerfect
-  exact fibreTangentFinite_of_coefficientLiftComparison D hfib rsC iΛ x₀ hx₀ hfinite hqc hk _ _ Φ
+    Stacks.AlgebraicGeometry.Space.ComplexesSituation.FibreTangentFinite D iΛ x₀ hx₀ := by
+  have := Stacks.AlgebraicGeometry.Space.ComplexesSituation.finiteDimensional_coefficientExt_unit_of_fieldPoint D h0D0T hk _ x₀.T
+    (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPoint_left_eq D iΛ x₀ hx₀ hk) _
+    (Stacks.AlgebraicGeometry.Space.globalSectionRingHomOfHom_smallerBaseCoefficientMap _ _ _ _ _ _ _) x₀.E x₀.relativelyPerfect
+  exact Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreTangentFinite_of_coefficientLiftComparison D hfib rsC iΛ x₀ hx₀ hfinite hqc hk _ _ Φ
 
 /-- **The infinitesimal-automorphism hypothesis on the fibre from the groups
 `Hom(E₀, E₀ ⊗^L (𝒪 ⊗_k V))` and Stacks 0D0T.**
@@ -719,70 +719,70 @@ and at `K₀ = E₀`, with the finiteness of `Ext⁰(E₀, E₀)` discharged by
 
 `h0D0T` is **Stacks 0D0T**, in the form of
 `AlgebraicGeometry.Space.moduleFinite_hom_shift_of_isProper`. -/
-theorem fibreInfFinite_of_coefficientHom_fieldPoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreInfFinite_of_coefficientHom_fieldPoint
     (h0D0T : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-      (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hA X),
-      letI : Linear A (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-        Linear.ofRingHom (baseRingHom A B hA X hX)
-      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (baseObject A B hA)),
-        IsProper B (Spec (.of A)) hA f →
-        ∀ (K L : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX)),
-          DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
-          DerivedCategoryB.derivedCategoryBPlus (isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
+      (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+      (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X),
+      letI : Linear A (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+        Stacks.CategoryTheory.Linear.ofRingHom (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)
+      ∀ [IsNoetherianRing A] (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA)),
+        Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of A)) hA f →
+        ∀ (K L : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)),
+          Stacks.DerivedCategoryB.derivedCategoryBMinus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) K →
+          Stacks.DerivedCategoryB.derivedCategoryBPlus (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B (Spec (.of A)) hA X hX) L →
           ∀ n : ℤ, Module.Finite A (K ⟶ L⟦n⟧))
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
-    (rsC : SatisfiesRSStar B S hS (complexesFunctor D) hfib)
+    (hfib : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D)))
+    (rsC : SatisfiesRSStar B S hS (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) hfib)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : ComplexesObject D)
-    (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
+    (x₀ : Stacks.AlgebraicGeometry.Space.ComplexesObject D)
+    (hx₀ : (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hk : B.Contains (Spec (.of k)))
     [∀ V : FGModuleCat.{u} k, HasDerivedCategory.{u + 1} (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (coefficientRing (fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
+        (coefficientRing (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
     (hK : DerivedCategory.TStructure.t.minus x₀.E)
     (aut : ∀ V : FGModuleCat.{u} k,
-      (coefficientHomLinearFunctor.{u + 1} (fieldPointCoefficientMap D iΛ x₀ hx₀ hk) x₀.E).obj V →
+      (coefficientHomLinearFunctor.{u + 1} (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk) x₀.E).obj V →
       (trivialDeformation k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-          (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
-            (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
-          (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-          (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-            (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
-            (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
-            (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
+          (Stacks.CategoryTheory.TwoFibreProductOver.structureFunctor (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) (Over.map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects D) (Stacks.AlgebraicGeometry.Space.schemePointToBase D.Y x₀.T.left x₀.T.hom))
+          (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint D x₀) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
+          (Stacks.CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+            (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj_isFiberedInGroupoids D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects_comp D)
+            (Stacks.AlgebraicGeometry.Space.schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
           ((fgSiteModule B hk).obj V) ⟶
         trivialDeformation k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-          (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
-            (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
-          (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-          (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-            (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
-            (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
-            (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
+          (Stacks.CategoryTheory.TwoFibreProductOver.structureFunctor (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) (Over.map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects D) (Stacks.AlgebraicGeometry.Space.schemePointToBase D.Y x₀.T.left x₀.T.hom))
+          (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint D x₀) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
+          (Stacks.CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+            (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj_isFiberedInGroupoids D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects_comp D)
+            (Stacks.AlgebraicGeometry.Space.schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
           ((fgSiteModule B hk).obj V)))
     (haut : ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W)
-      (g : (coefficientHomLinearFunctor.{u + 1} (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
+      (g : (coefficientHomLinearFunctor.{u + 1} (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
         x₀.E).obj V),
-      aut W ((coefficientHomLinearFunctor.{u + 1} (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
+      aut W ((coefficientHomLinearFunctor.{u + 1} (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
         x₀.E).map f g) =
         (infinitesimalAutomorphismSetFunctor k B S hS
           (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-          (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
-            (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
-          (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-          (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-            (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
-            (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
-            (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))).map
+          (Stacks.CategoryTheory.TwoFibreProductOver.structureFunctor (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesFunctor D) (Over.map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects D) (Stacks.AlgebraicGeometry.Space.schemePointToBase D.Y x₀.T.left x₀.T.hom))
+          (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint D x₀) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
+          (Stacks.CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+            (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+            (Stacks.AlgebraicGeometry.Space.baseProj_isFiberedInGroupoids D.Y) (Stacks.AlgebraicGeometry.Space.ComplexesSituation.complexesToBaseObjects_comp D)
+            (Stacks.AlgebraicGeometry.Space.schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))).map
           ((fgSiteModule B hk).map f) (aut V g))
     (hsurj : Function.Surjective (aut (FGModuleCat.of k k))) :
-    FibreInfFinite D iΛ x₀ hx₀ := by
-  have := finiteDimensional_coefficientHom_unit_of_fieldPoint D h0D0T hk _ x₀.T
-    (fieldPoint_left_eq D iΛ x₀ hx₀ hk) _
-    (globalSectionRingHomOfHom_smallerBaseCoefficientMap _ _ _ _ _ _ _) x₀.E x₀.relativelyPerfect
-  exact fibreInfFinite_of_coefficientHom D hfib rsC iΛ x₀ hx₀ hk _ (K₀ := ⟨x₀.E, hK⟩) aut haut hsurj
+    Stacks.AlgebraicGeometry.Space.ComplexesSituation.FibreInfFinite D iΛ x₀ hx₀ := by
+  have := Stacks.AlgebraicGeometry.Space.ComplexesSituation.finiteDimensional_coefficientHom_unit_of_fieldPoint D h0D0T hk _ x₀.T
+    (Stacks.AlgebraicGeometry.Space.ComplexesSituation.fieldPoint_left_eq D iΛ x₀ hx₀ hk) _
+    (Stacks.AlgebraicGeometry.Space.globalSectionRingHomOfHom_smallerBaseCoefficientMap _ _ _ _ _ _ _) x₀.E x₀.relativelyPerfect
+  exact Stacks.AlgebraicGeometry.Space.ComplexesSituation.fibreInfFinite_of_coefficientHom D hfib rsC iΛ x₀ hx₀ hk _ (K₀ := ⟨x₀.E, hK⟩) aut haut hsurj
 
 end FieldPoint
 

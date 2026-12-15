@@ -48,7 +48,8 @@ reduction of a general target to an affine one (Stacks 075H and clause (3)).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -65,7 +66,7 @@ algebraic spaces. If the inverse image along each projection `cₙ : 𝒰ₙ ⟶
 nerve of `c` carries `M_𝒳` into `M_{𝒰ₙ}`, and the higher direct images along each `cₙ ≫ f` carry
 `M` into `M_𝒴`, then the higher direct images along `f` carry `M_𝒳` into `M_𝒴`. -/
 theorem higherDirectImagesMapInto_of_cechNerve (M : ModuleRule.{u, w} B S hS)
-    {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} [(M 𝒴).IsWeakSerreClass]
+    {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} [(CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒴))]
     (c : 𝒰 ⟶ 𝒳) (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS c.hom.hom)
     (hsurj : Stack.IsSurjective B S hS c) (hsmooth : AlgebraicStacks.IsSmooth B S hS c)
     (f : 𝒳 ⟶ 𝒴)
@@ -79,8 +80,8 @@ theorem higherDirectImagesMapInto_of_cechNerve (M : ModuleRule.{u, w} B S hS)
   obtain ⟨E, hzero, hpage, H, hE, hH⟩ :=
     exists_fppfModuleCechDirectImageSpectralSequence_of_isSmooth B S hS c f hrep hsurj hsmooth F
   refine (M 𝒴).prop_of_iso (hH i).some ?_
-  refine @SpectralSequence.AbutsTo.prop_of_prop_page_firstQuadrant _ _ _ _ _ _ hE (M 𝒴)
-    ‹(M 𝒴).IsWeakSerreClass› _ le_rfl hzero (fun p q => ?_) (i : ℤ)
+  refine @CategoryTheory.SpectralSequence.AbutsTo.prop_of_prop_page_firstQuadrant _ _ _ _ _ _ hE (M 𝒴)
+    ‹(CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒴))› _ le_rfl hzero (fun p q => ?_) (i : ℤ)
   exact (M 𝒴).prop_of_iso (hpage p q).some.symm (hcase p q _ (hpull p F hF))
 
 /-- **The levels of the reduction of Stacks 076Z / 0770 to the affine case.** Level `0` is the
@@ -105,7 +106,7 @@ along every projection of a relative Čech nerve. If the higher direct images al
 `M_𝒴`, then so do the higher direct images along every 1-morphism into `𝒴` from an algebraic
 stack of any level of `AlgebraicGeometry.Stack.AlgebraicStacks.CechAffineLevel`. -/
 theorem higherDirectImagesMapInto_of_cechAffineLevel (M : ModuleRule.{u, w} B S hS)
-    {𝒴 : AlgebraicStacks.{u, w} B S hS} [(M 𝒴).IsWeakSerreClass]
+    {𝒴 : AlgebraicStacks.{u, w} B S hS} [(CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒴))]
     (hpull : ∀ {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (c : 𝒰 ⟶ 𝒳) (n : ℕ)
       (F : fppfModules B S hS 𝒳), M 𝒳 F →
         M (cechNerveStack B S hS c n)
@@ -123,3 +124,4 @@ theorem higherDirectImagesMapInto_of_cechAffineLevel (M : ModuleRule.{u, w} B S 
       fun n => ih (hlevel n) _
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

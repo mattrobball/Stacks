@@ -113,7 +113,7 @@ The conormal quotient map of Tag 01R3 is `Stacks.Conormal.conormalQuotientMap`
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

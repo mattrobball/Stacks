@@ -63,11 +63,13 @@ Grothendieck abelian because the sites are essentially small, by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -164,7 +166,7 @@ public lemma bigEtaleSheaf_isGrothendieckAbelian
     [HasSheafify (BigEtaleOver.topology B S.obj S.property) Ab.{u + 1}] :
     IsGrothendieckAbelian.{u + 1, u + 1, u + 2}
       (Sheaf (BigEtaleOver.topology B S.obj S.property) Ab.{u + 1}) :=
-  Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u, u + 2, u + 1}
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u, u + 2, u + 1}
     (BigEtaleOver.topology B S.obj S.property) Ab.{u + 1}
 
 /-- Abelian sheaves on the small étale site of `T` form a Grothendieck abelian category. -/
@@ -173,7 +175,7 @@ public lemma smallEtaleSheaf_isGrothendieckAbelian
     [HasSheafify (SmallEtale.topology B T.obj T.property) Ab.{u + 1}] :
     IsGrothendieckAbelian.{u + 1, u + 1, u + 2}
       (Sheaf (SmallEtale.topology B T.obj T.property) Ab.{u + 1}) :=
-  Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u, u + 2, u + 1}
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u, u + 2, u + 1}
     (SmallEtale.topology B T.obj T.property) Ab.{u + 1}
 
 /-- The canonical comparison of big-site cohomology over `T` with small-site
@@ -300,7 +302,7 @@ public instance hasRightDerivedFunctor_bigEtaleSections :
         (HomotopyCategory.quasiIso
           (Sheaf (BigEtaleOver.topology B S.obj S.property) Ab.{u + 1})
           (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u + 1,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u + 1,
       u + 2, 0, u + 2, u + 2, 0} _
       Stacks.Injectives.exists_kInjective_resolution_of_grothendieck).1
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
@@ -323,9 +325,10 @@ public instance hasRightDerivedFunctor_smallEtaleGlobalSections :
         (HomotopyCategory.quasiIso
           (Sheaf (SmallEtale.topology B T.obj T.property) Ab.{u + 1})
           (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u + 1,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u + 1,
       u + 2, 0, u + 2, u + 2, 0} _
       Stacks.Injectives.exists_kInjective_resolution_of_grothendieck).1
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
 
 end AlgebraicGeometry
+end Stacks

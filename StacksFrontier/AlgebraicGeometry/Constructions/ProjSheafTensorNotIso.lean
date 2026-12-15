@@ -152,7 +152,7 @@ public theorem ne_zero_of_mem_primeCompl
 
 /-- The grading of the twist `S(1)`, whose degree-`i` piece is `S_{i+1}`. -/
 public abbrev oddTwist : ℤ → Submodule ℤ (Poly k) :=
-  ProjectiveSpectrum.Proj.twistGrading (S := Poly k) (grading k) 1
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := Poly k) (grading k) 1
 
 /-- The grading of the tensor product `S(1) ⊗_S S(1)`. -/
 public abbrev tensorTwist : ℤ → AddSubgroup (Poly k ⊗[Poly k] Poly k) :=
@@ -172,7 +172,7 @@ public instance tensorTwistGradedSMul : SetLike.GradedSMul (grading k) (tensorTw
 localization of `S` there. -/
 public instance fiberModule (M : Type u) [AddCommGroup M] [Module (Poly k) M] :
     Module (HomogeneousLocalization.AtPrime (grading k) (pt k).asHomogeneousIdeal.toIdeal)
-      (ProjectiveSpectrum.Proj.ModuleFiber (M := M) (grading k) (pt k)) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) (grading k) (pt k)) :=
   Module.compHom _ (algebraMap
     (HomogeneousLocalization.AtPrime (grading k) (pt k).asHomogeneousIdeal.toIdeal)
     (Localization (pt k).asHomogeneousIdeal.toIdeal.primeCompl))
@@ -200,14 +200,14 @@ a nonzero degree-zero fraction. -/
 public theorem degreeZeroModuleAt_tensorTwist_ne_bot :
     degreeZeroModuleAt (grading k) (tensorTwist k) (pt k) ≠ ⊥ := by
   have hx : xvar k ∈ oddTwist k 1 := by
-    change xvar k ∈ ProjectiveSpectrum.Proj.integerGrading (grading k) ((2 : ℕ) : ℤ)
-    rw [ProjectiveSpectrum.Proj.integerGrading_natCast,
-      ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
+    change xvar k ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (grading k) ((2 : ℕ) : ℤ)
+    rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast,
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     exact xvar_mem k
   have h1 : (1 : Poly k) ∈ oddTwist k (-1) := by
-    change (1 : Poly k) ∈ ProjectiveSpectrum.Proj.integerGrading (grading k) ((0 : ℕ) : ℤ)
-    rw [ProjectiveSpectrum.Proj.integerGrading_natCast,
-      ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
+    change (1 : Poly k) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (grading k) ((0 : ℕ) : ℤ)
+    rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast,
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     simpa using SetLike.one_mem_graded (grading k)
   have hmem : LocalizedModule.mk (xvar k ⊗ₜ[Poly k] (1 : Poly k))
       (1 : (pt k).asHomogeneousIdeal.toIdeal.primeCompl) ∈
@@ -252,8 +252,8 @@ public theorem not_isIso_associatedModuleSheafTensorMap :
     ¬ IsIso (associatedModuleSheafTensorMap (grading k) (oddTwist k) (oddTwist k)) := by
   intro hiso
   set X := (AlgebraicGeometry.Proj (grading k)).toRingedSpace
-  set F := ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k) (oddTwist k)
-  set T := ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k) (tensorTwist k)
+  set F := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k) (oddTwist k)
+  set T := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k) (tensorTwist k)
   have hsubBot : Subsingleton (degreeZeroModuleAt (grading k) (oddTwist k) (pt k)) := by
     rw [degreeZeroModuleAt_oddTwist_eq_bot k]
     infer_instance

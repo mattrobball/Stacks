@@ -30,15 +30,17 @@ the relation `∐ N i j ⟶ ∐ M i × ∐ M i` a monomorphism.
 * `AlgebraicGeometry.Stack.KeelMoriCover.eq_of_comp_s_eq_of_comp_t_eq`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universal homeomorphism of algebraic stacks is bijective on points**: it is its own base
 change along the identity. -/
@@ -46,8 +48,8 @@ theorem bijective_pointsMap_of_universalHomeomorphism {𝒳 𝒴 : AlgebraicStac
     {f : 𝒳 ⟶ 𝒴} (hf : UniversalHomeomorphism B S hS f) :
     Function.Bijective (pointsMap B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids f.hom.hom) := by
-  have h := hf 𝒴 (𝟙 𝒴) (Bicategory.trivialBaseChangeSquare f).swap
-    (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
+  have h := hf 𝒴 (𝟙 𝒴) (CategoryTheory.Bicategory.trivialBaseChangeSquare f).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴))))
   exact @IsHomeomorph.bijective _ _ (pointTopology B S hS _) (pointTopology B S hS _) _ h
 
@@ -63,7 +65,7 @@ with values in the spectrum of an algebraically closed field is the image of an 
 under a universal homeomorphism `𝒴 ⟶ N` (Stacks 0DTM). -/
 theorem exists_obj_of_universalHomeomorphism (hF : UniversalHomeomorphism B S hS F)
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) (n : V ⟶ N) :
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) (n : V ⟶ N) :
     ∃ (x : 𝒴.val.val.obj) (_ : 𝒴.val.val.p.obj x = V),
       F.hom.hom.obj x = (⟨V, Discrete.mk n⟩ : (fibredCategory B S hS (yoneda.obj N)).val.obj) := by
   let y : FieldValuedPoint B S hS
@@ -86,15 +88,15 @@ end UniversalHomeomorphism
 
 /-- **Two objects of a fibre of a category fibred in groupoids joined by a morphism over the
 identity have the same isomorphism class.** -/
-theorem _root_.CategoryTheory.Functor.isoClassMk_eq_of_isHomLift_id {𝒞 𝒮 : Type*} [Category 𝒞]
-    [Category 𝒮] (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {U : 𝒞} (a b : p.Fiber U)
+theorem _root_.Stacks.CategoryTheory.Functor.isoClassMk_eq_of_isHomLift_id {𝒞 𝒮 : Type*} [Category 𝒞]
+    [Category 𝒮] (p : 𝒮 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : 𝒞} (a b : p.Fiber U)
     (α : a.val ⟶ b.val) (hα : p.IsHomLift (𝟙 U) α) :
-    Functor.isoClassMk p a = Functor.isoClassMk p b := by
+    CategoryTheory.Functor.isoClassMk p a = CategoryTheory.Functor.isoClassMk p b := by
   have hg : IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid U
   have := hα
   let φ : a ⟶ b := Functor.Fiber.homMk p U α
   have : IsIso φ := hg.all_isIso φ
-  exact Functor.isoClassMk_eq_of_iso (asIso φ)
+  exact CategoryTheory.Functor.isoClassMk_eq_of_iso (asIso φ)
 
 namespace KeelMoriCover
 
@@ -107,13 +109,13 @@ noncomputable abbrev sStack (i j : C.ι) :
   Bicategory.InducedBicategory.mkHom (associatedMap B S hS (yoneda.map (C.s i j))).val
 
 /-- The moduli square of a pair, as a square of algebraic stacks. -/
-noncomputable abbrev squareStack (i j : C.ι) : Bicategory.TwoCommSq (C.sStack i j) (C.f i) :=
+noncomputable abbrev squareStack (i j : C.ι) : CategoryTheory.Bicategory.TwoCommSq (C.sStack i j) (C.f i) :=
   ⟨C.X i j, C.φ i j, C.pr₁ i j, Bicategory.InducedBicategory.isoMk (eqToIso (C.φ_comp_s i j))⟩
 
 /-- The moduli square `squareStack i j` is a 2-fibre product of `sStack i j` and `f i`. -/
 noncomputable def isTwoFibreProduct_squareStack (i j : C.ι) :
-    Bicategory.IsTwoFibreProduct (C.squareStack i j) :=
-  Bicategory.isTwoFibreProduct_of_underlying
+    CategoryTheory.Bicategory.IsTwoFibreProduct (C.squareStack i j) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (isTwoFibreProduct_of_eq_of_discrete B S hS _ (C.isTwoFibreProduct_square i j) _)
 
 /-- **The moduli morphism of a pair is a universal homeomorphism**, as a base change of `f i`. -/
@@ -155,7 +157,7 @@ geometric points of `N i j` with the same images under `s i j` and `t i j` come 
 points of `𝒳 i ×_𝒳 𝒳 j` with isomorphic components (Stacks 0CPN, 0DTM), which are isomorphic
 because `𝒳 j ⟶ 𝒳` induces isomorphisms on automorphism groups (Stacks 0DUC). -/
 theorem eq_of_comp_s_eq_of_comp_t_eq {a b : C.ι} (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver B S hS) (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver B S hS) (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (n₁ n₂ : V ⟶ C.N a b) (hs : n₁ ≫ C.s a b = n₂ ≫ C.s a b)
     (ht : n₁ ≫ C.t a b = n₂ ≫ C.t a b) : n₁ = n₂ := by
   obtain ⟨x₁, hx₁, e₁⟩ :=
@@ -175,9 +177,9 @@ theorem eq_of_comp_s_eq_of_comp_t_eq {a b : C.ι} (k : Type u) [Field k] [IsAlgC
   have hcl := isoClassMk_eq_of_isoClassMk_eq_components B S hS (C.map b) (C.map a) (C.pairSq a b)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map a) (C.map b))
     (C.inducesIso b) k V hV ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩
-    (Functor.isoClassMk_eq_of_isHomLift_id _ (C.obj a).val.isFiberedInGroupoids _ _ α₁ hα₁)
-    (Functor.isoClassMk_eq_of_isHomLift_id _ (C.obj b).val.isFiberedInGroupoids _ _ α₂ hα₂)
-  obtain ⟨γ⟩ := Functor.exists_iso_of_isoClassMk_eq hcl
+    (CategoryTheory.Functor.isoClassMk_eq_of_isHomLift_id _ (C.obj a).val.isFiberedInGroupoids _ _ α₁ hα₁)
+    (CategoryTheory.Functor.isoClassMk_eq_of_isHomLift_id _ (C.obj b).val.isFiberedInGroupoids _ _ α₂ hα₂)
+  obtain ⟨γ⟩ := CategoryTheory.Functor.exists_iso_of_isoClassMk_eq hcl
   have hγ : (C.X a b).val.val.p.IsHomLift (𝟙 V) γ.hom.val := γ.hom.property
   have key := fibredCategory_obj_eq_of_isHomLift_id B S hS
     ((Functor.congr_obj (C.φ a b).hom.hom.w x₁).trans hx₁)
@@ -192,3 +194,4 @@ end KeelMoriCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

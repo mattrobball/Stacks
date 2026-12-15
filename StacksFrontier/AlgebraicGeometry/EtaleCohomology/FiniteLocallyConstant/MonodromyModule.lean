@@ -59,15 +59,17 @@ fixing `a`. When `F` is trivialized by a finite étale cover the monodromy modul
 * [Stacks Project, Tag 0BN4](https://stacks.math.columbia.edu/tag/0BN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-! ### Pointed Galois covers and the action of the fundamental group on them -/
 
@@ -198,7 +200,7 @@ theorem isOpen_setOf_galoisAut_eq_one (A : PointedGaloisCover x) :
   let _ (Y : FiniteEtaleOver X) : DiscreteTopology (F.obj Y) := ⟨rfl⟩
   let _ (Y : FiniteEtaleOver X) : TopologicalSpace (Equiv.Perm (F.obj Y)) := autTopology
   change @IsOpen (EtaleFundamentalGroup X x)
-    (TopologicalSpace.induced (componentEmbedding F) inferInstance) _
+    (TopologicalSpace.induced (CategoryTheory.componentEmbedding F) inferInstance) _
   have heval : Continuous (fun g : ∀ Y, Equiv.Perm (F.obj Y) ↦ g A.obj A.basePt) :=
     ((continuous_apply A.basePt).comp continuous_induced_dom).comp (continuous_apply A.obj)
   exact (isOpen_discrete {A.basePt}).preimage (heval.comp continuous_induced_dom)
@@ -470,3 +472,4 @@ end Module
 end AlgebraicGeometry
 
 end
+end Stacks

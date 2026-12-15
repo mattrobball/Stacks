@@ -132,7 +132,7 @@ This is the module structure carried by the stalk of any module on a scheme, wit
 @[instance_reducible]
 def tildeStalkModule {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (x : PrimeSpectrum R) :
     Module ↑((Spec R).presheaf.stalk x) ↑((AlgebraicGeometry.tilde M).presheaf.stalk x) :=
-  Scheme.Modules.instModuleStalk (AlgebraicGeometry.tilde M) x
+  AlgebraicGeometry.Scheme.Modules.instModuleStalk (AlgebraicGeometry.tilde M) x
 
 attribute [local instance] tildeStalkModule
 
@@ -213,7 +213,7 @@ def complementTildeStalkAddEquiv :
         (Stacks.LocalCohomology.complementTilde S.A S.a N) ≃+
       ↑((AlgebraicGeometry.tilde (R := CommRingCat.of S.A) N).presheaf.stalk
         (S.U.ι.base y)) :=
-  Scheme.Modules.restrictStalkAddEquiv S.U.ι
+  AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv S.U.ι
     (AlgebraicGeometry.tilde (R := CommRingCat.of S.A) N) y
 
 /-- **The comparison of stalks across the inclusion of the open complement is semilinear** over
@@ -226,7 +226,7 @@ theorem complementTildeStalkAddEquiv_smul (r : S.U.toScheme.presheaf.stalk y)
       openStalkRingEquiv S y r • complementTildeStalkAddEquiv S N y z :=
   (congrArg (fun t => complementTildeStalkAddEquiv S N y (t • z))
     (stalkMap_openStalkRingEquiv S y r)).symm.trans
-      (Scheme.Modules.restrictStalkAddEquiv_smul S.U.ι
+      (AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv_smul S.U.ι
         (AlgebraicGeometry.tilde (R := CommRingCat.of S.A) N) y (openStalkRingEquiv S y r) z)
 
 /-- **The stalk of `Ñ|_U` at a point `y` of `U` is the localization of `N` at the prime under

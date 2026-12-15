@@ -158,14 +158,14 @@ end Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 namespace CategoryTheory
 
 /-- Reassociating a composite of six morphisms. -/
-theorem comp_assoc_six {C : Type*} [Category* C] {a b c d e f g : C} (p : a ⟶ b) (q : b ⟶ c)
+theorem _root_.Stacks.CategoryTheory.comp_assoc_six {C : Type*} [Category* C] {a b c d e f g : C} (p : a ⟶ b) (q : b ⟶ c)
     (r : c ⟶ d) (s : d ⟶ e) (t : e ⟶ f) (v : f ⟶ g) :
     (p ≫ q ≫ r ≫ s ≫ t) ≫ v = p ≫ q ≫ r ≫ s ≫ t ≫ v := by
   simp only [Category.assoc]
 
 /-- Two composites `eqToHom ≫ φ₁ ≫ φ₂ ≫ eqToHom ≫ r` of a degreewise family of morphisms, at two
 equal degrees, agree. -/
-theorem eqToHom_comp_comp_comp_eqToHom_comp {C : Type*} [Category* C] {F G H : ℤ → C}
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_comp_comp_eqToHom_comp {C : Type*} [Category* C] {F G H : ℤ → C}
     (φ₁ : ∀ n, F n ⟶ G n) (φ₂ : ∀ n, G n ⟶ H n) {k i : ℤ} (hk : k = i) {W : C}
     (r : H i ⟶ W) (p : F k = F k) (q : H k = H i) (p' : F k = F i) :
     eqToHom p ≫ φ₁ k ≫ φ₂ k ≫ eqToHom q ≫ r = eqToHom p' ≫ φ₁ i ≫ φ₂ i ≫ r := by
@@ -176,34 +176,34 @@ end CategoryTheory
 
 namespace AlgebraicGeometry.Space.GradedAlgebraRestriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {Â : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
-      SheafGradedAlgebra ((BigFppfOver.toScheme B S hS).obj T)}
-    (ρ : GradedAlgebraRestriction (GradedAlgebraPoints.ofQuasicoherentFamily Â))
-    (hc : ∀ (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X),
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {Â : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
+      SheafGradedAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)}
+    (ρ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction (Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints.ofQuasicoherentFamily Â))
+    (hc : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj T ⟶ X),
       B.Contains (relativeProj (Â T f)).scheme)
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
+    (hX : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X)
 
 /-- **Restricting along the identity and then along `τ` is restricting along `τ`**, degreewise:
 the inverse of the restriction map along `𝟙_{X'}` at a point `g₁` equal to `g`, followed by the
 restriction map along `τ` to `g₁`, is the identification `(𝟙_{X'})^* ≅ 𝟭` followed by the
 restriction map along `τ` to `g`. This is the identity coherence of the datum. -/
-theorem inv_restrict_id_comp_restrict_assoc {Z X' : BigFppfOver B S hS} (τ : X' ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.inv_restrict_id_comp_restrict_assoc {Z X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : X' ⟶ Z)
     (f : yoneda.obj Z ⟶ X) (g g₁ : yoneda.obj X' ⟶ X) (h₁ : yoneda.map (𝟙 X') ≫ g = g₁)
     (h₂ : yoneda.map τ ≫ f = g₁) (hg : yoneda.map τ ≫ f = g) (n : ℤ)
     {W : SheafOfModules.{u}
-      (Stacks.RingedSpace.structureRingSheaf ((BigFppfOver.toScheme B S hS).obj X').toRingedSpace)}
-    (r : (pullbackFunctor (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).obj
+      (Stacks.RingedSpace.structureRingSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X').toRingedSpace)}
+    (r : (pullbackFunctor (ringedSpaceHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))).obj
       ((situationAlgebra (Â Z f)).piece n) ⟶ W) :
     @inv _ _ _ _ ((ρ.restrict (𝟙 X') g g₁ h₁).app n) (ρ.isIso_restrict_app _ _ _ _ n) ≫
         (ρ.restrict τ f g₁ h₂).app n ≫ r =
       eqToHom (congrArg (fun m => (pullbackFunctor (ringedSpaceHom m)).obj
-          ((situationAlgebra (Â X' g)).piece n)) ((BigFppfOver.toScheme B S hS).map_id X')) ≫
+          ((situationAlgebra (Â X' g)).piece n)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id X')) ≫
         (Scheme.Modules.pullbackId _).hom.app ((situationAlgebra (Â X' g)).piece n) ≫
           (ρ.restrict τ f g hg).app n ≫ r := by
   obtain rfl : g₁ = g := h₂.symm.trans hg
-  have h := congrArg (fun φ => SheafOfModules.GradedAlgebra.UnitalHom.app φ n) (ρ.restrict_id X' g₁)
+  have h := congrArg (fun φ => Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app φ n) (ρ.restrict_id X' g₁)
   have hinv := @IsIso.inv_eq_of_hom_inv_id _ _ _ _ _ (ρ.isIso_restrict_app _ _ _ h₁ n) _ h
   refine (congrArg (fun z => z ≫ (ρ.restrict τ f g₁ h₂).app n ≫ r) hinv).trans ?_
   refine (Category.assoc _ _ _).trans ?_
@@ -217,32 +217,32 @@ homomorphism `Ψ : f^*𝒜 ⟶ ⨁_n ℒ^{⊗ n}` read through `(𝟙_Z)^*(f^*�
 component of `ψ'`, read over `𝟙_{X'}`, is the identification `(𝟙_{X'})^*((f ∘ τ)^*𝒜) = (f ∘ τ)^*𝒜`,
 the restriction map `(f ∘ τ)^*𝒜 ⟶ τ^*(f^*𝒜)` of the datum, the pullback `τ^*Ψ` and the comparison
 `τ^*(ℒ^{⊗ i}) ≅ (τ^*ℒ)^{⊗ i}` of the tensor powers. -/
-theorem squareTwisting_id_twistingOfUnitalHom_app {Z X' : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.squareTwisting_id_twistingOfUnitalHom_app {Z X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {f : yoneda.obj Z ⟶ X}
     {L : SheafOfModules.{u}
-      (Stacks.RingedSpace.structureRingSheaf ((BigFppfOver.toScheme B S hS).obj Z).toRingedSpace)}
-    [Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj Z).toRingedSpace.presheaf
+      (Stacks.RingedSpace.structureRingSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z).toRingedSpace)}
+    [Stacks.SheafOfModules.IsInvertible ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z).toRingedSpace.presheaf
       (isSheafStruct _) L]
-    (Ψ : SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â Z f)) (laurent L))
+    (Ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â Z f)) (laurent L))
     (τ : X' ⟶ Z) (g : yoneda.obj X' ⟶ X) (hsq : yoneda.map (𝟙 X') ≫ g = yoneda.map τ ≫ f)
     (hg : yoneda.map τ ≫ f = g) (i : ℤ) :
-    (Twisting.congrBase ((BigFppfOver.toScheme B S hS).map_id X')
+    (Twisting.congrBase ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id X')
       (ρ.squareTwisting hc hX (Stacks.RelativeProj.twistingOfUnitalHom
-        (𝟙 ((BigFppfOver.toScheme B S hS).obj Z)) (situationAlgebra (Â Z f)) L
+        (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)) (situationAlgebra (Â Z f)) L
         ((Stacks.Conormal.gradedPullbackId (situationAlgebra (Â Z f))).comp Ψ))
         g (𝟙 X') τ hsq)).app i =
       eqToHom (congrArg (fun k : ℤ => (pullbackFunctor (ringedSpaceHom
-          (𝟙 ((BigFppfOver.toScheme B S hS).obj X')))).obj ((situationAlgebra (Â X' g)).piece k))
+          (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X')))).obj ((situationAlgebra (Â X' g)).piece k))
           (mul_one i)) ≫
         (Scheme.Modules.pullbackId _).hom.app ((situationAlgebra (Â X' g)).piece i) ≫
           (ρ.restrict τ f g hg).app i ≫
-            (pullbackFunctor (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map
+            (pullbackFunctor (ringedSpaceHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))).map
               (Ψ.app i) ≫
-              laurentPullback ((BigFppfOver.toScheme B S hS).map τ) L i := by
+              laurentPullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) L i := by
   rw [Twisting.congrBase_app]
-  unfold squareTwisting
+  unfold Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.squareTwisting
   rw [Twisting.congrBase_app, Twisting.baseChangeUp_app]
-  unfold squareTwistingAtPoint squarePullbackDown Twisting.algebraTransport Twisting.baseChangeDown
+  unfold Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.squareTwistingAtPoint Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.squarePullbackDown Twisting.algebraTransport Twisting.baseChangeDown
     Twisting.baseChangeDownApp
   dsimp only
   refine (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _
@@ -250,18 +250,18 @@ theorem squareTwisting_id_twistingOfUnitalHom_app {Z X' : BigFppfOver B S hS}
   refine (whisker_eq _ (whisker_eq _ (compComparison_id_comp_map_comp_map_comp_inv_assoc _ _ _ _
     _ _ _))).trans ?_
   refine (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _
-    (compComparison_map_eqToHom_pullbackId_assoc ((BigFppfOver.toScheme B S hS).map τ)
+    (compComparison_map_eqToHom_pullbackId_assoc ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
       (situationAlgebra (Â Z f)).piece (mul_one i) (Ψ.app i) _)))))).trans ?_
-  refine (whisker_eq _ (whisker_eq _ (inv_restrict_id_comp_restrict_assoc ρ τ f g _ _ _ hg
+  refine (whisker_eq _ (whisker_eq _ (Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.inv_restrict_id_comp_restrict_assoc ρ τ f g _ _ _ hg
     (i * 1) _))).trans ?_
   refine (eqToHom_trans_assoc _ _ _).trans ?_
   refine (eqToHom_trans_assoc _ _ _).trans ?_
   refine (whisker_eq _ (whisker_eq _ (whisker_eq _ (eqToHom_trans_assoc _ _ _)))).trans ?_
-  exact eqToHom_comp_comp_comp_eqToHom_comp
+  exact Stacks.CategoryTheory.eqToHom_comp_comp_comp_eqToHom_comp
     (F := fun n => (pullbackFunctor (ringedSpaceHom
-      (𝟙 ((BigFppfOver.toScheme B S hS).obj X')))).obj ((situationAlgebra (Â X' g)).piece n))
+      (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X')))).obj ((situationAlgebra (Â X' g)).piece n))
     (G := fun n => (situationAlgebra (Â X' g)).piece n)
-    (H := fun n => (pullbackFunctor (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).obj
+    (H := fun n => (pullbackFunctor (ringedSpaceHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))).obj
       ((situationAlgebra (Â Z f)).piece n))
     (fun n => (Scheme.Modules.pullbackId _).hom.app ((situationAlgebra (Â X' g)).piece n))
     (fun n => (ρ.restrict τ f g hg).app n) (mul_one i) _ _ _ _
@@ -272,39 +272,39 @@ degreewise, the restriction map `(f ∘ τ)^*𝒜 ⟶ τ^*(f^*𝒜)`, the pullba
 `τ^*(ℒ^{⊗ i}) ≅ (τ^*ℒ)^{⊗ i}` and the Laurent algebra map of `e : τ^*ℒ ≅ ℒ'`, then its map over
 `𝟙_{X'}` is the pullback `ψ'` of the map of `Ψ` to the square `X' = X' ⟶ Z`, read over `𝟙_{X'}`
 and transported along `e`. -/
-theorem twistingOfUnitalHom_eq_squareTwisting_id {Z X' : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.twistingOfUnitalHom_eq_squareTwisting_id {Z X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {f : yoneda.obj Z ⟶ X}
     {L : SheafOfModules.{u}
-      (Stacks.RingedSpace.structureRingSheaf ((BigFppfOver.toScheme B S hS).obj Z).toRingedSpace)}
-    [Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj Z).toRingedSpace.presheaf
+      (Stacks.RingedSpace.structureRingSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z).toRingedSpace)}
+    [Stacks.SheafOfModules.IsInvertible ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z).toRingedSpace.presheaf
       (isSheafStruct _) L]
-    (Ψ : SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â Z f)) (laurent L))
+    (Ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â Z f)) (laurent L))
     (τ : X' ⟶ Z) (g : yoneda.obj X' ⟶ X) (hsq : yoneda.map (𝟙 X') ≫ g = yoneda.map τ ≫ f)
     (hg : yoneda.map τ ≫ f = g)
     {L' : SheafOfModules.{u}
-      (Stacks.RingedSpace.structureRingSheaf ((BigFppfOver.toScheme B S hS).obj X').toRingedSpace)}
+      (Stacks.RingedSpace.structureRingSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X').toRingedSpace)}
     [Stacks.SheafOfModules.IsInvertible
-      ((BigFppfOver.toScheme B S hS).obj X').toRingedSpace.presheaf (isSheafStruct _) L']
-    (Ψ' : SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â X' g)) (laurent L'))
-    (e : (pullbackFunctor (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).obj L ≅ L')
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X').toRingedSpace.presheaf (isSheafStruct _) L']
+    (Ψ' : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra (Â X' g)) (laurent L'))
+    (e : (pullbackFunctor (ringedSpaceHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))).obj L ≅ L')
     (h : ∀ i : ℤ, (ρ.restrict τ f g hg).app i ≫
-      (pullbackFunctor (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map (Ψ.app i) ≫
-        laurentPullback ((BigFppfOver.toScheme B S hS).map τ) L i ≫
+      (pullbackFunctor (ringedSpaceHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))).map (Ψ.app i) ≫
+        laurentPullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) L i ≫
           (Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.LaurentCongr.congrIso e i).hom =
         Ψ'.app i) :
-    Stacks.RelativeProj.twistingOfUnitalHom (𝟙 ((BigFppfOver.toScheme B S hS).obj X'))
+    Stacks.RelativeProj.twistingOfUnitalHom (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X'))
         (situationAlgebra (Â X' g)) L'
         ((Stacks.Conormal.gradedPullbackId (situationAlgebra (Â X' g))).comp Ψ') =
-      (Twisting.congrBase ((BigFppfOver.toScheme B S hS).map_id X')
+      (Twisting.congrBase ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id X')
         (ρ.squareTwisting hc hX (Stacks.RelativeProj.twistingOfUnitalHom
-          (𝟙 ((BigFppfOver.toScheme B S hS).obj Z)) (situationAlgebra (Â Z f)) L
+          (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)) (situationAlgebra (Â Z f)) L
           ((Stacks.Conormal.gradedPullbackId (situationAlgebra (Â Z f))).comp Ψ))
           g (𝟙 X') τ hsq)).congrModule e := by
   refine Twisting.ext fun i => ?_
   have hG := ρ.squareTwisting_id_twistingOfUnitalHom_app hc hX Ψ τ g hsq hg i
   have k1 := congrArg (fun z => z ≫
     (Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.LaurentCongr.congrIso e i).hom) hG
-  have k2 := k1.trans (comp_assoc_six _ _ _ _ _ _)
+  have k2 := k1.trans (Stacks.CategoryTheory.comp_assoc_six _ _ _ _ _ _)
   have k3 := k2.trans (whisker_eq _ (whisker_eq _ (h i)))
   exact k3.symm
 

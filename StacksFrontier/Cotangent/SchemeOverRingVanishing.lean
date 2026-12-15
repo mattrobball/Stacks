@@ -30,13 +30,15 @@ distinguished triangle `CategoryTheory.Sheaf.exists_distTriang_towerCotangent` i
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 universe u t
 
 namespace AlgebraicGeometry.SchemeOverRing
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- **The first vertex of the fundamental triangle of `Λ̲ ⟶ p⁻¹𝒪_{Spec Λ} ⟶ 𝒪_X` vanishes.**
 The complex `L_{p⁻¹𝒪_{Spec Λ}/Λ̲} ⊗_{p⁻¹𝒪_{Spec Λ}} 𝒪_X`, the pullback of the complex the source
@@ -54,3 +56,4 @@ theorem isZero_pullbackCotangentComplex
   exact (Triangle.isZero₁_iff_isIso₂ _ hδ).2 this
 
 end AlgebraicGeometry.SchemeOverRing
+end Stacks

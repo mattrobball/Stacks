@@ -22,11 +22,13 @@ projective `Λ`-modules representing `Λ/I`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -45,17 +47,17 @@ local instance : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u + 1} Λ))
 
 /-- A bounded above complex of projective modules is K-flat for the tensor product with
 pro-étale sheaves of `Λ`-modules. -/
-theorem isKFlat_proEt_of_projective (X : Scheme.{u}) (P : CochainComplex (ModuleCat.{u + 1} Λ) ℤ)
+theorem isKFlat_proEt_of_projective (X : AlgebraicGeometry.Scheme.{u}) (P : CochainComplex (ModuleCat.{u + 1} Λ) ℤ)
     (b : ℤ) [P.IsStrictlyLE b] [∀ q, Module.Projective Λ (P.X q)] :
     Stacks.DerivedTensor.IsKFlat (Stacks.ConstantModuleTensor.sheafTensor
-      (Scheme.ProEt.topology X) Λ) P :=
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P :=
   ⟨fun K hK => Stacks.ConstantModuleTensor.kFlat_of_isStrictlyLE_of_flat _ Λ P b K hK⟩
 
 variable [IsNoetherianRing Λ] (I : Ideal Λ)
 
 section BaseChange
 
-variable {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
   (w : f' ≫ g = g' ≫ f)
 
 /-- **The completed base change map is an isomorphism once the base change map is one modulo
@@ -68,13 +70,13 @@ theorem isIso_proetaleCompletedBaseChangeMap_of_isIso_baseChange
     [∀ q, Module.Finite Λ (P.X q)] [∀ q, Module.Projective Λ (P.X q)]
     (eP : (DerivedCategory.singleFunctor (ModuleCat.{u + 1} Λ) 0).obj (ModuleCat.of Λ (Λ ⧸ I)) ≅
       DerivedCategory.Q.obj P)
-    (K' : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) ℤ)
+    (K' : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) ℤ)
     (hK' : K'.IsKInjective)
     (eK : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj K') ≅ K)
     (hβ : IsIso ((proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' w).app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj
         ((Stacks.DerivedTensor.totRight (Stacks.ConstantModuleTensor.sheafTensor
-          (Scheme.ProEt.topology X) Λ) P).obj K'))))) :
+          (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P).obj K'))))) :
     IsIso (proetaleCompletedBaseChangeMap Λ I f g f' g' w K) := by
   have := isKFlat_proEt_of_projective Λ X' P b
   have := isKFlat_proEt_of_projective Λ Y' P b
@@ -105,10 +107,10 @@ theorem isIso_proetaleCompletedBaseChangeMap_of_isIso_baseChange
     P a b K' hK'
   have hnat := (proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' w).naturality eK.hom
   change IsIso ((Stacks.DerivedTensor.derivedTensor (Stacks.ConstantModuleTensor.sheafTensor
-    (Scheme.ProEt.topology Y') Λ) P).map
+    (AlgebraicGeometry.Scheme.ProEt.topology Y') Λ) P).map
       ((proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' w).app K))
   rw [← isIso_comp_left_iff ((Stacks.DerivedTensor.derivedTensor
-    (Stacks.ConstantModuleTensor.sheafTensor (Scheme.ProEt.topology Y') Λ) P).map
+    (Stacks.ConstantModuleTensor.sheafTensor (AlgebraicGeometry.Scheme.ProEt.topology Y') Λ) P).map
       ((proetaleModuleDerivedDirectImage.{u, u + 1, 0} f ⋙
         proetaleModuleDerivedInverseImage.{u, u + 1, 0} g).map eK.hom)), ← Functor.map_comp, hnat,
     Functor.map_comp, isIso_comp_right_iff]
@@ -117,3 +119,4 @@ theorem isIso_proetaleCompletedBaseChangeMap_of_isIso_baseChange
 end BaseChange
 
 end AlgebraicGeometry.ProEtale
+end Stacks

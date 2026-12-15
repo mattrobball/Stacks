@@ -47,6 +47,7 @@ makes the sheaf coproduct a sheafification of the presheaf one — but the const
 none of that, only functoriality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -54,6 +55,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v₂ u₂ v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {A : Type u₂}
   [Category.{v₂} A] {I : Type w} (G : I → Sheaf J A) [HasCoproduct G]
@@ -101,3 +103,4 @@ theorem sigmaHomOfPresheafHom_ι (i : I) (ψ : F ⟶ G i) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

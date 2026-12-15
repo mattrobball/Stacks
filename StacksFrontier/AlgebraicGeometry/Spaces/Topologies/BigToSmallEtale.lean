@@ -57,29 +57,31 @@ inclusion, so they agree, and the counit of the continuous adjunction is then an
 * [Stacks Project, Tag 0DF3](https://stacks.math.columbia.edu/tag/0DF3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
 
 /-- **Stacks 0DF3.** The full inclusion of the spaces-étale site of `X` into the big étale
 site of `X` is a morphism of sites in the reverse direction. -/
 @[stacks 0DF3 "the morphism of sites"]
 theorem inclusion_isMorphismOfSites :
-    (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).IsMorphismOfSites
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (T.bigEtaleTopology X) :=
+    (CategoryTheory.Functor.IsMorphismOfSites (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X)
+      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (T.bigEtaleTopology X)) :=
   let : (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).IsContinuous
       (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (T.bigEtaleTopology X) :=
     Functor.isContinuous_of_iso
       (Functor.isoWhiskerLeft
         (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X) (Over.mapId X))
       (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (T.bigEtaleTopology X)
-  Functor.isMorphismOfSites_of_isTerminal _
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _
     (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (T.bigEtaleTopology X)
     (Space.SpacesEtale.final_isTerminal T.fppfSite S T.fppf_mem X) Over.mkIdTerminal
 
@@ -148,3 +150,4 @@ add_to_stacks 0DF3 "the section rule for inverse image"
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

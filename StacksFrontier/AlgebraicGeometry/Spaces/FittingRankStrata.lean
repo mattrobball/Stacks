@@ -133,15 +133,17 @@ rests on the chart comparison `hchart` of
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The part of a closed subspace outside another closed subspace -/
@@ -166,7 +168,7 @@ theorem isLocallyClosedSubspace_range {F Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
   refine ⟨isAlgebraicSpace_of_iso B S hS (asIso (Subfunctor.toRange f)) hY, ?_⟩
   have hpre := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (inv (Subfunctor.toRange f)) f hf
   rwa [hι] at hpre
@@ -361,7 +363,7 @@ theorem existsUnique_fittingRankStratum_index (G : Modules.{u, u} B S hS X.obj X
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W)))
     (x : points B S hS X.obj) :
     ∃! r : ℕ, x ∉ Set.range (pointsMap B S hS (Z r).val.toFunctor (Z r).val.ι) ∧
@@ -391,7 +393,7 @@ def fittingRankStratification (Z : ℕ → ClosedSubspaces B S hS X.obj) : Algeb
 space, assembled from the inclusions of the strata. -/
 def fittingRankStratificationHom (Z : ℕ → ClosedSubspaces B S hS X.obj) :
     fittingRankStratification B S hS X Z ⟶ X :=
-  Sigma.desc fun r ↦ fittingRankStratumHom B S hS X Z r
+  Limits.Sigma.desc fun r ↦ fittingRankStratumHom B S hS X Z r
 
 /-- **Stacks 0CZA, the disjoint union of the Fitting rank strata.**  The disjoint union
 `X' = ∐_{r ≥ 0} X_r` of the strata `X_r = Z_{r-1} \ Z_r` of a chain `X ⊇ Z_0 ⊇ Z_1 ⊇ …` of closed
@@ -408,3 +410,4 @@ theorem isAlgebraicSpace_fittingRankStratification (Z : ℕ → ClosedSubspaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

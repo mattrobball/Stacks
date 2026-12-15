@@ -35,18 +35,20 @@ its solution (`Deformation.autMulEquivAmbientSolution`).
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Generic
 
@@ -97,7 +99,7 @@ variable {X₀ : RingedSite.{u₁, v₁, w₁}} {B₀ : RingedSite.{u₂, v₂, 
   [X₀.J.HasSheafCompose (forget RingCat.{w₁})] [B₀.J.HasSheafCompose (forget RingCat.{w₂})]
   [X₀.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [B₀.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
-  {P₀ : _root_.Deformation.ToposThickening.RingedToposExtensionProblem X₀ B₀}
+  {P₀ : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem X₀ B₀}
 
 /-- **A map of thickened structure sheaves over `𝒪_X` and under the thickened base is a morphism
 of solutions** when `c` is universal: the identity on `𝒢` is automatic
@@ -327,3 +329,4 @@ end Deformation
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

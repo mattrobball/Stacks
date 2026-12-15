@@ -67,6 +67,7 @@ restriction of scalars; the compatibility `S_d · M_e ⊆ M_{d+e}` is an explici
 Generators of `S` over `S_0` may have arbitrary positive degree.
 -/
 
+namespace Stacks
 @[expose] public section
 section GradedModuleFG
 
@@ -478,3 +479,6 @@ theorem generates_algebra_iff_generates_irrelevant
     | zero => exact Subalgebra.zero_mem _
     | homogeneous m => exact mem_adjoin_of_span_eq_irrelevant 𝒜 f d hd hf hspan _ _ m.property
     | add x y hx hy => exact Subalgebra.add_mem _ hx hy
+end
+end
+end Stacks

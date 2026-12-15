@@ -81,9 +81,10 @@ spaces are defined elsewhere.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -327,7 +328,7 @@ theorem holdsOnEveryEtaleChart_isLocalAtTarget_fpqc
       ObjectProperty.homMk a
     let k' := schemeSpaceMap ((BigAffineFppf.inclusion B S hS).map (U.f j))
     have hcomm : a' ≫ gi i = k' ≫ gT := ObjectProperty.hom_ext _ ha
-    exact MorphismProperty.pullbackSnd_of_comm Q f (gi i) gT a' k' hcomm
+    exact CategoryTheory.MorphismProperty.pullbackSnd_of_comm Q f (gi i) gT a' k' hcomm
       (h (g := gi i) (Presieve.ofArrows.mk i))
 
 /-- **Stacks Project, Tag 041T** (Lemma 74.11.10 of Chapter 74, *Descent and Algebraic
@@ -377,3 +378,4 @@ instance isLocallyOfFinitePresentation_isLocalAtTarget_fppf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

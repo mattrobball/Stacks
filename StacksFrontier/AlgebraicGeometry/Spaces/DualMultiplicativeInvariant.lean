@@ -48,6 +48,7 @@ modules, the form in which the splitting principle produces them.
 * [Stacks Project, Tag 0ESE](https://stacks.math.columbia.edu/tag/0ESE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory modulesMonoidalClosed
   modulesMonoidalPreadditive
@@ -87,7 +89,7 @@ locally free of rank `r`**: each step of the filtration is an extension by an in
 of rank one. -/
 theorem isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength {r : ℕ}
     {E : Modules.{u, u} B S hS Z.obj Z.property}
-    (hE : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength r E) :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) r E)) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Z.obj Z.property) E r := by
   induction hE with
   | zero hE => exact RingedSite.isFiniteLocallyFreeOfRank_zero_of_isZero _ hE
@@ -137,12 +139,12 @@ theorem map_dual_of_hasFiltrationOfLength (σ : R →+* R)
             (isFiniteLocallyFreeOfRank_one_of_isInvertibleModule Z hL)) =
         σ (c 1 L (isFiniteLocallyFreeOfRank_one_of_isInvertibleModule Z hL)))
     (hcomm : ∀ (r : ℕ) (A L : Modules.{u, u} B S hS Z.obj Z.property)
-      (hA : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength r A)
+      (hA : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) r A))
       (hL : IsInvertibleModule Z L),
       Commute (c r A (isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hA))
         (c 1 L (isFiniteLocallyFreeOfRank_one_of_isInvertibleModule Z hL)))
     {r : ℕ} {E : Modules.{u, u} B S hS Z.obj Z.property}
-    (hE : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength r E) :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) r E)) :
     c r ((ihom E).obj (𝟙_ _))
         (isFiniteLocallyFreeOfRank_dual B S hS Z.obj Z.property E
           (isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hE)) =
@@ -184,7 +186,7 @@ theorem exists_list_of_hasFiltrationOfLength (hzero : ∀ E h, c 0 E h = 1)
     (hmul : ∀ (T : ShortComplex (Modules.{u, u} B S hS Z.obj Z.property)), T.ShortExact →
       ∀ (r₁ r₃ : ℕ) h₁ h₂ h₃, c (r₁ + r₃) T.X₂ h₂ = c r₁ T.X₁ h₁ * c r₃ T.X₃ h₃)
     {r : ℕ} {E : Modules.{u, u} B S hS Z.obj Z.property}
-    (hE : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength r E) :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) r E)) :
     ∃ Ls : List {L : Modules.{u, u} B S hS Z.obj Z.property // IsInvertibleModule Z L},
       Ls.length = r ∧
       c r E (isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hE) =
@@ -239,8 +241,8 @@ theorem exists_lists_tensor_of_hasFiltrationOfLength (hzero : ∀ E h, c 0 E h =
     (hmul : ∀ (T : ShortComplex (Modules.{u, u} B S hS Z.obj Z.property)), T.ShortExact →
       ∀ (r₁ r₃ : ℕ) h₁ h₂ h₃, c (r₁ + r₃) T.X₂ h₂ = c r₁ T.X₁ h₁ * c r₃ T.X₃ h₃)
     {r s : ℕ} {E F' : Modules.{u, u} B S hS Z.obj Z.property}
-    (hE : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength r E)
-    (hF : (PrivateChern.invertibleModules B S hS Z).HasFiltrationOfLength s F') :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) r E))
+    (hF : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (PrivateChern.invertibleModules B S hS Z) s F')) :
     ∃ Ls Ns : List {L : Modules.{u, u} B S hS Z.obj Z.property // IsInvertibleModule Z L},
       Ls.length = r ∧ Ns.length = s ∧
       c r E (isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hE) =
@@ -308,3 +310,4 @@ end Invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

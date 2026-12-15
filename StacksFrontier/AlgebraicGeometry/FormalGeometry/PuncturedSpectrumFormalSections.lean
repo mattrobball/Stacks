@@ -230,7 +230,7 @@ isomorphism and both of its sides are finite `A`-modules — is
 hypotheses beyond Noetherian and coherent; the surjectivity half and the finiteness of the two \
 modules hold at the source's own hypotheses, by \
 `Stacks.Algebraization.isIso_comparisonModuleMap_and_finite_maximalIdeal`"]
-public theorem mono_comparisonMap_maximalIdeal [F.IsCoherent] :
+public theorem mono_comparisonMap_maximalIdeal [(Root.SheafOfModules.IsCoherent F)] :
     Mono (comparisonMap A I (maximalIdeal A) F) :=
   mono_comparisonMap A I (maximalIdeal A) F
 
@@ -256,7 +256,7 @@ injective as a map of A-modules; its underlying map of abelian groups is the tag
 forget₂_comparisonModuleMap. The surjectivity half and the finiteness of the two A-modules hold \
 at the source's own hypotheses, by \
 `Stacks.Algebraization.isIso_comparisonModuleMap_and_finite_maximalIdeal`"]
-public theorem mono_comparisonModuleMap_maximalIdeal [F.IsCoherent] :
+public theorem mono_comparisonModuleMap_maximalIdeal [(Root.SheafOfModules.IsCoherent F)] :
     Mono (comparisonModuleMap A I (maximalIdeal A) F) := by
   rw [ModuleCat.mono_iff_injective]
   exact (AddCommGrpCat.mono_iff_injective _).1 (mono_comparisonMap_maximalIdeal A I F)
@@ -267,7 +267,7 @@ image of an honest section of `ℱ` over a single open `V ⊆ U` containing `U �
 the specialization to `𝔞 = 𝔪` of
 `Stacks.Algebraization.isIso_comparisonMap_iff_realized`, and it is an equivalence, not a
 proof of either side. -/
-public theorem isIso_comparisonMap_maximalIdeal_iff_realized [F.IsCoherent] :
+public theorem isIso_comparisonMap_maximalIdeal_iff_realized [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (comparisonMap A I (maximalIdeal A) F) ↔
       ∀ s : ToType (limit (formalSections A I (maximalIdeal A) F)),
         ∃ (V : OpensNearVanishing A I (maximalIdeal A))

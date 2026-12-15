@@ -71,14 +71,14 @@ that of `ι⁻¹(X_d) ⟶ X_d` (Tag 01R4), of rank `d - (d - c) = c` by Tag 06AA
 @[ega "IV 17.10.4" "special case"]
 theorem isFiniteLocallyFreeOfRank_conormalSheaf_of_dimPart {Z X S : Scheme.{u}} (ι : Z ⟶ X)
     [IsImmersion ι] (p : X ⟶ S) [Smooth p] [Smooth (ι ≫ p)] (c : ℕ)
-    (h : ∀ d : ℕ, RelativeDimension ((ι ⁻¹ᵁ dimPart p d).ι ≫ ι ≫ p) (d - c))
+    (h : ∀ d : ℕ, AlgebraicGeometry.RelativeDimension ((ι ⁻¹ᵁ dimPart p d).ι ≫ ι ≫ p) (d - c))
     (hc : ∀ (z : Z) (d : ℕ), ι z ∈ dimPart p d → c ≤ d) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheaf ι) c := by
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ c).1 ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ c).1 ?_
   have hcov : (⨆ d, ι ⁻¹ᵁ dimPart p d) = ⊤ :=
     ((isClopenDecomposition_dimPart p).preimage ι).iSup_eq_top
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top
     (fun d ↦ ι ⁻¹ᵁ dimPart p d) hcov fun d ↦ ?_
   rcases isEmpty_or_nonempty (ι ⁻¹ᵁ dimPart p d).toScheme with hE | ⟨⟨z, hz⟩⟩
   · intro x
@@ -88,14 +88,14 @@ theorem isFiniteLocallyFreeOfRank_conormalSheaf_of_dimPart {Z X S : Scheme.{u}} 
   have : Smooth ((ι ∣_ U) ≫ U.ι ≫ p) := by
     rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
     infer_instance
-  have hZ : RelativeDimension ((ι ∣_ U) ≫ U.ι ≫ p) (d - c) :=
+  have hZ : AlgebraicGeometry.RelativeDimension ((ι ∣_ U) ≫ U.ι ≫ p) (d - c) :=
     relativeDimension_of_eq (by rw [← Category.assoc, ← Category.assoc, morphismRestrict_ι]) (h d)
   have hrank := Stacks.ConormalSequenceRight.isFiniteLocallyFreeOfRank_conormalSheaf (ι ∣_ U)
     (U.ι ≫ p) (relativeDimension_partBase p d) hZ
   rw [show d - (d - c) = c by omega] at hrank
   have hiso := Stacks.Immersion.isIso_immersionConormalSheafMap_ι ι U
-  replace hrank := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ c).2 hrank
-  exact Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
+  replace hrank := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ c).2 hrank
+  exact AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
     (((Scheme.Modules.restrictFunctorIsoPullback (ι ⁻¹ᵁ U).ι).app _) ≪≫
       @asIso _ _ _ _ _ hiso).symm
     hrank
@@ -160,16 +160,16 @@ include hr in
 /-- **The codimension of a nonempty smooth closed subscheme of pure codimension `r` in an
 equidimensional `X` of dimension `n` is at most `n`**: at the generic point `η` of a component,
 `n = dim \overline{η} + dim 𝒪_{X,η}` (Tag 0A21) and `dim 𝒪_{X,η} = r` (Tag 02IZ). -/
-theorem le_of_codimension {n : ℕ} (hX : RelativeDimension X.obj.hom n) [Nonempty Z.obj.left] :
+theorem le_of_codimension {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) [Nonempty Z.obj.left] :
     r ≤ n := by
   obtain ⟨z⟩ := ‹Nonempty Z.obj.left›
   obtain ⟨W, hW, -, -⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z.obj.left
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z.obj.left
       Z.obj.hom z
   have hη : closure ({hW.1.genericPoint} : Set Z.obj.left) = W :=
     (hW.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents W hW)).def
   set η := hW.1.genericPoint
-  have h3 := topologicalKrullDimAt_eq_add_ringKrullDim_stalk k X.obj.hom (i.hom.left η)
+  have h3 := AlgebraicGeometry.topologicalKrullDimAt_eq_add_ringKrullDim_stalk k X.obj.hom (i.hom.left η)
   rw [Stacks.Chow.topologicalKrullDim_closure_singleton_eq k X.obj.hom,
     AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hr η (hη ▸ hW),
     (relativeDimension_iff_forall_topologicalKrullDimAt_of_field X.obj.hom n).1 hX] at h3
@@ -181,10 +181,10 @@ theorem le_of_codimension {n : ℕ} (hX : RelativeDimension X.obj.hom n) [Nonemp
 /-- The local dimension at a point of an open `U` is `n` if `U` has relative dimension `n`. -/
 private theorem topologicalKrullDimAt_eq_of_relativeDimension {T : Scheme.{u}}
     (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] (U : T.Opens) {n : ℕ}
-    (h : RelativeDimension (U.ι ≫ q) n) {t : T} (ht : t ∈ U) :
+    (h : AlgebraicGeometry.RelativeDimension (U.ι ≫ q) n) {t : T} (ht : t ∈ U) :
     topologicalKrullDimAt T t = (n : WithBot ℕ∞) := by
   rw [← (relativeDimension_iff_forall_topologicalKrullDimAt_of_field _ n).1 h ⟨t, ht⟩]
-  exact (U.isOpen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq (⟨t, ht⟩ : U))
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq U.isOpen.isOpenEmbedding_subtypeVal (⟨t, ht⟩ : U)))
 
 /-- The part `Z ∩ X_d = i⁻¹(X_d)` of `Z` over the part of `X` of dimension `d`. -/
 abbrev centrePart (d : ℕ) : Z.obj.left.Opens :=
@@ -193,7 +193,7 @@ abbrev centrePart (d : ℕ) : Z.obj.left.Opens :=
 include hr in
 /-- **`Z ∩ X_d` has dimension `d - r`**: every component of it has codimension `r` in `X_d`. -/
 theorem relativeDimension_centrePart (d : ℕ) :
-    RelativeDimension ((centrePart i d).ι ≫ Z.obj.hom) (d - r) :=
+    AlgebraicGeometry.RelativeDimension ((centrePart i d).ι ≫ Z.obj.hom) (d - r) :=
   relativeDimension_of_codimension (clopenRestrict i _ (isClopen_dimPart X d))
     (relativeDimension_partBase X.obj.hom d)
     (coheight_clopenRestrict i _ (isClopen_dimPart X d) hr)
@@ -230,7 +230,7 @@ private theorem relativeDimension_exceptional_comp_of_isOpenImmersion (d : ℕ)
     (s : A ⟶ (dimPart (blowupObj i).obj.hom d).toScheme) [IsClosedImmersion s]
     (hs : s ≫ (dimPart (blowupObj i).obj.hom d).ι = a ≫ (exceptionalHom i).hom.left)
     [LocallyOfFiniteType (a ≫ (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom)] :
-    RelativeDimension (a ≫ (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom) (d - 1) := by
+    AlgebraicGeometry.RelativeDimension (a ≫ (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom) (d - 1) := by
   refine relativeDimension_of_ringKrullDim_stalk_eq _ (partBase (blowupObj i).obj.hom d) s
     (by rw [partBase, ← Category.assoc, hs, Category.assoc]) (relativeDimension_partBase _ d)
     fun η hη ↦ ?_
@@ -238,14 +238,14 @@ private theorem relativeDimension_exceptional_comp_of_isOpenImmersion (d : ℕ)
     (Stacks.Chow.mem_genericPoints_iff_of_isOpenEmbedding a.isOpenEmbedding η).1 hη
   have hpt : (dimPart (blowupObj i).obj.hom d).ι (s η) = (exceptionalHom i).hom.left (a η) := by
     rw [← Scheme.Hom.comp_apply, hs, Scheme.Hom.comp_apply]
-  rw [ringKrullDim_stalk_eq_of_etale (dimPart (blowupObj i).obj.hom d).ι, hpt,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale (dimPart (blowupObj i).obj.hom d).ι, hpt,
     ringKrullDim_stalk_exceptionalHom i _ hgen]
   rfl
 
 /-- **`E ∩ X'_d` has dimension `d - 1`**: it is an effective Cartier divisor in `X'_d`, whose
 components have codimension one (Tags 0BCN, 0A21). -/
 theorem relativeDimension_exceptionalPart (d : ℕ) :
-    RelativeDimension ((exceptionalPart i d).ι ≫ (exceptionalObj i).obj.hom) (d - 1) :=
+    AlgebraicGeometry.RelativeDimension ((exceptionalPart i d).ι ≫ (exceptionalObj i).obj.hom) (d - 1) :=
   relativeDimension_of_eq (by rw [Over.w (exceptionalHom i).hom])
     (relativeDimension_exceptional_comp_of_isOpenImmersion i d (exceptionalPart i d).ι
       ((exceptionalHom i).hom.left ∣_ dimPart (blowupObj i).obj.hom d) (morphismRestrict_ι _ _))
@@ -277,7 +277,7 @@ theorem exceptionalPiece_mem_dimPart (d : ℕ)
 /-- **The piece `E ×_{X'} X'_d` of the exceptional divisor has dimension `d - 1`**: it is an
 effective Cartier divisor in `X'_d`, whose components have codimension one (Tags 0BCN, 0A21). -/
 theorem relativeDimension_exceptionalPiece (d : ℕ) :
-    RelativeDimension (pullback.fst (exceptionalHom i).hom.left
+    AlgebraicGeometry.RelativeDimension (pullback.fst (exceptionalHom i).hom.left
       (dimPart (blowupObj i).obj.hom d).ι ≫ (exceptionalHom i).hom.left ≫
         (blowupObj i).obj.hom) (d - 1) :=
   relativeDimension_exceptional_comp_of_isOpenImmersion i d _ _ pullback.condition.symm
@@ -286,18 +286,18 @@ include hr in
 /-- **`π : E ⟶ Z` has relative dimension `r - 1`** for a centre of pure codimension `r ≥ 1`: at a
 point of `E` over `X'_d`, the dimension formula of Tag 0AFF reads `d - 1 = (d - r) + (r - 1)`. -/
 theorem relativeDimension_exceptionalProj_of_codimension (hr0 : 0 < r) :
-    RelativeDimension (exceptionalProj i).hom.left (r - 1) := by
+    AlgebraicGeometry.RelativeDimension (exceptionalProj i).hom.left (r - 1) := by
   have : IsLocallyNoetherian (exceptionalObj i).obj.left :=
     LocallyOfFiniteType.isLocallyNoetherian (exceptionalObj i).obj.hom
   have : IsLocallyNoetherian Z.obj.left := LocallyOfFiniteType.isLocallyNoetherian Z.obj.hom
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   intro t
   set π := (exceptionalProj i).hom.left
   obtain ⟨d, hd⟩ := (isClopenDecomposition_dimPart (blowupObj i).obj.hom).exists_mem
     ((exceptionalHom i).hom.left t)
   have hz : i.hom.left (π t) ∈ dimPart X.obj.hom d := (exceptionalHom_mem_dimPart_iff i d t).1 hd
   have hrd := le_of_mem_centrePart i hr hz
-  have h := topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth π t
+  have h := AlgebraicGeometry.topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth π t
   rw [topologicalKrullDimAt_exceptional i hd, topologicalKrullDimAt_centre i hr hz] at h
   generalize ha : d - 1 = a at h
   generalize hb : d - r = b at h
@@ -366,10 +366,10 @@ theorem isLocallyProjectiveTower_exceptionalConormal_of_codimension (hr0 : 0 < r
     exact (Stacks.AlgebraicGeometry.isLocallyProjectiveTower_pullbackSnd_blowUpToBase X.obj.hom
       i.hom.left (r - 1)).of_iso_module (exceptionalConormalIso i)
   · -- the part of the centre over `X_d`, read through `Z ≅ i.ker.subscheme`
-    have hZ' : RelativeDimension ((centrePart i d).ι ≫ i.hom.left ≫ X.obj.hom) (d - r) :=
+    have hZ' : AlgebraicGeometry.RelativeDimension ((centrePart i d).ι ≫ i.hom.left ≫ X.obj.hom) (d - r) :=
       relativeDimension_of_eq (by rw [Over.w i.hom]) (relativeDimension_centrePart i hr d)
     set φ := inv i.hom.left.toImage
-    have h := RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
+    have h := AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
       (fst := φ ∣_ centrePart i d) (g := 𝟙 (Spec (.of k)))
       (snd := (φ ⁻¹ᵁ centrePart i d).ι ≫ φ ≫ i.hom.left ≫ X.obj.hom)
       (f := (centrePart i d).ι ≫ i.hom.left ≫ X.obj.hom)
@@ -378,7 +378,7 @@ theorem isLocallyProjectiveTower_exceptionalConormal_of_codimension (hr0 : 0 < r
       rw [← hinv]; ext x; exact Iff.rfl
     have key : ∀ (W : (i.hom.left.ker.subscheme : Scheme.{u}).Opens), W = φ ⁻¹ᵁ centrePart i d →
         ∀ (q : (i.hom.left.ker.subscheme : Scheme.{u}) ⟶ Spec (.of k)) [LocallyOfFiniteType q],
-        q = φ ≫ i.hom.left ≫ X.obj.hom → RelativeDimension (W.ι ≫ q) (d - r) := by
+        q = φ ≫ i.hom.left ≫ X.obj.hom → AlgebraicGeometry.RelativeDimension (W.ι ≫ q) (d - r) := by
       rintro W rfl q _ rfl; exact h
     exact key _ hU _ (by rw [← hinv, Category.assoc])
   · have hz' : i.hom.left (inv i.hom.left.toImage z) ∈ dimPart X.obj.hom d := by

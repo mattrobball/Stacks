@@ -42,7 +42,7 @@ the Mayer--Vietoris step with every scalar a section over the whole space.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Cohomology.SiteModules
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open scoped IsMulCommutative
 
 universe u
@@ -50,8 +50,8 @@ universe u
 namespace ExtensionByZeroModules
 
 /-- The image in `X` of the top open of the open subspace `U` is `U`. -/
-public theorem imF_obj_top {X : TopCat.{u}} (U : Opens X) :
-    (TopCat.Presheaf.imF U).obj ⊤ = U :=
+public theorem _root_.Stacks.ExtensionByZeroModules.imF_obj_top {X : TopCat.{u}} (U : Opens X) :
+    (Stacks.TopCat.Presheaf.imF U).obj ⊤ = U :=
   U.isOpenEmbedding_obj_top
 
 end ExtensionByZeroModules

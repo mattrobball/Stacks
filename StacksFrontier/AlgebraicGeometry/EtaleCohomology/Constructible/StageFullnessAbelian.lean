@@ -67,11 +67,13 @@ clause (1) along the passage to underlying sheaves of sets.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Naturality
 
@@ -92,7 +94,7 @@ public theorem sheafCompose_map_sheafPushforwardContinuous_map {T T' : Sheaf K A
 
 /-- The adjoint transpose of the comparison `F^*(Φ ∘ S) ⟶ Φ ∘ F^*(S)` is `Φ` applied to the unit. -/
 public theorem homEquiv_sheafPullbackSheafComposeHom (S : Sheaf J A) :
-    (F.sheafAdjunctionContinuous A' J K).homEquiv _ _ (F.sheafPullbackSheafComposeHom A J K Φ S) =
+    (F.sheafAdjunctionContinuous A' J K).homEquiv _ _ ((sheafPullbackSheafComposeHom F A J K Φ S)) =
       (sheafCompose J Φ).map ((F.sheafAdjunctionContinuous A J K).unit.app S) := by
   rw [sheafPullbackSheafComposeHom, Equiv.apply_symm_apply]
   exact Category.comp_id _
@@ -101,7 +103,7 @@ public theorem homEquiv_sheafPullbackSheafComposeHom (S : Sheaf J A) :
 unit. -/
 public theorem unit_comp_pushforward_map_sheafPullbackSheafComposeHom' (S : Sheaf J A) :
     (F.sheafAdjunctionContinuous A' J K).unit.app ((sheafCompose J Φ).obj S) ≫
-        (F.sheafPushforwardContinuous A' J K).map (F.sheafPullbackSheafComposeHom A J K Φ S) =
+        (F.sheafPushforwardContinuous A' J K).map ((sheafPullbackSheafComposeHom F A J K Φ S)) =
       (sheafCompose J Φ).map ((F.sheafAdjunctionContinuous A J K).unit.app S) := by
   rw [unit_comp_pushforward_map_sheafPullbackSheafComposeHom]
   exact Category.comp_id _
@@ -110,8 +112,8 @@ public theorem unit_comp_pushforward_map_sheafPullbackSheafComposeHom' (S : Shea
 @[reassoc]
 public theorem sheafPullbackSheafComposeHom_naturality {S S' : Sheaf J A} (x : S ⟶ S') :
     (F.sheafPullback A' J K).map ((sheafCompose J Φ).map x) ≫
-        F.sheafPullbackSheafComposeHom A J K Φ S' =
-      F.sheafPullbackSheafComposeHom A J K Φ S ≫
+        (sheafPullbackSheafComposeHom F A J K Φ S') =
+      (sheafPullbackSheafComposeHom F A J K Φ S) ≫
         (sheafCompose K Φ).map ((F.sheafPullback A J K).map x) := by
   apply ((F.sheafAdjunctionContinuous A' J K).homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right,
@@ -140,12 +142,12 @@ public theorem comp_homEquiv_sheafPullbackComp'_hom_app
     ((F.sheafAdjunctionContinuous A J K).comp (G.sheafAdjunctionContinuous A K L)).homEquiv _ _
         ((sheafPullbackComp' eFG A J K L).hom.app X) =
       (FG.sheafAdjunctionContinuous A J L).unit.app X ≫
-        (sheafPushforwardContinuousComp' eFG A J K L).inv.app
+        (Functor.sheafPushforwardContinuousComp' eFG A J K L).inv.app
           ((FG.sheafPullback A J L).obj X) := by
   rw [Adjunction.homEquiv_unit]
   exact (unit_conjugateEquiv_symm (FG.sheafAdjunctionContinuous A J L)
     ((F.sheafAdjunctionContinuous A J K).comp (G.sheafAdjunctionContinuous A K L))
-    (sheafPushforwardContinuousComp' eFG A J K L).inv X).symm
+    (Functor.sheafPushforwardContinuousComp' eFG A J K L).inv X).symm
 
 variable {A' : Type u₄} [Category.{v₄} A'] (Φ : A ⥤ A')
   [J.HasSheafCompose Φ] [K.HasSheafCompose Φ] [L.HasSheafCompose Φ]
@@ -153,11 +155,11 @@ variable {A' : Type u₄} [Category.{v₄} A'] (Φ : A ⥤ A')
 omit [K.HasSheafCompose Φ] in
 /-- Changing coefficients commutes with the composition comparison of pushforwards. -/
 public theorem sheafCompose_map_sheafPushforwardContinuousComp'_inv_app (T : Sheaf L A) :
-    (sheafCompose J Φ).map ((sheafPushforwardContinuousComp' eFG A J K L).inv.app T) =
-      (sheafPushforwardContinuousComp' eFG A' J K L).inv.app ((sheafCompose L Φ).obj T) := by
+    (sheafCompose J Φ).map ((Functor.sheafPushforwardContinuousComp' eFG A J K L).inv.app T) =
+      (Functor.sheafPushforwardContinuousComp' eFG A' J K L).inv.app ((sheafCompose L Φ).obj T) := by
   ext X : 3
   simp only [sheafCompose_map_hom, Functor.whiskerRight_app,
-    sheafPushforwardContinuousComp'_inv_app_hom_app]
+    Functor.sheafPushforwardContinuousComp'_inv_app_hom_app]
   rfl
 
 variable [HasWeakSheafify K A] [HasWeakSheafify L A] [HasWeakSheafify K A']
@@ -173,9 +175,9 @@ the composition comparison and then the comparison for `FG`, or through the comp
 and `G` and then the composition comparison — agree. -/
 public theorem sheafPullbackComp'_hom_app_comp_sheafPullbackSheafComposeHom (S : Sheaf J A) :
     (sheafPullbackComp' eFG A' J K L).hom.app ((sheafCompose J Φ).obj S) ≫
-        FG.sheafPullbackSheafComposeHom A J L Φ S =
-      (G.sheafPullback A' K L).map (F.sheafPullbackSheafComposeHom A J K Φ S) ≫
-        G.sheafPullbackSheafComposeHom A K L Φ ((F.sheafPullback A J K).obj S) ≫
+        (sheafPullbackSheafComposeHom FG A J L Φ S) =
+      (G.sheafPullback A' K L).map ((sheafPullbackSheafComposeHom F A J K Φ S)) ≫
+        (sheafPullbackSheafComposeHom G A K L Φ ((F.sheafPullback A J K).obj S)) ≫
         (sheafCompose L Φ).map ((sheafPullbackComp' eFG A J K L).hom.app S) := by
   apply (((F.sheafAdjunctionContinuous A' J K).comp
     (G.sheafAdjunctionContinuous A' K L)).homEquiv _ _).injective
@@ -185,8 +187,8 @@ public theorem sheafPullbackComp'_hom_app_comp_sheafPullbackSheafComposeHom (S :
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right,
     Adjunction.homEquiv_naturality_right, homEquiv_sheafPullbackSheafComposeHom,
     homEquiv_sheafPullbackSheafComposeHom]
-  have hnat := (sheafPushforwardContinuousComp' eFG A' J K L).inv.naturality
-    (FG.sheafPullbackSheafComposeHom A J L Φ S)
+  have hnat := (Functor.sheafPushforwardContinuousComp' eFG A' J K L).inv.naturality
+    ((sheafPullbackSheafComposeHom FG A J L Φ S))
   dsimp only [Functor.comp_map] at hnat ⊢
   rw [Category.assoc, ← hnat, ← Category.assoc,
     unit_comp_pushforward_map_sheafPullbackSheafComposeHom',
@@ -203,6 +205,7 @@ end Comp
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- Equal maps of sheaves of sets agree on every section. -/
 private theorem hom_app_apply_congr {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
@@ -420,6 +423,7 @@ end Additive
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- In an abelian category, the cokernel of a conjugate `e₁ ≫ (p ≫ kernel.ι q) ≫ e₂⁻¹` of the
 composite of an epimorphism `p` onto the kernel of an epimorphism `q` with the inclusion of that
@@ -436,6 +440,7 @@ public theorem nonempty_cokernel_iso_of_eq_conj_comp_kernel_ι {C : Type*} [Cate
 end CategoryTheory.Abelian
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Underlying
 
@@ -485,7 +490,7 @@ public def smallEtaleUnderlyingSetPullbackIso {S T : B.Scheme} (g : T ⟶ S)
     (smallEtaleSheafPullback B (Type (u + 1)) g).obj ((smallEtaleUnderlyingSetSheaf B S).obj F) ≅
       (smallEtaleUnderlyingSetSheaf B T).obj
         ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).obj F) :=
-  (smallEtaleBaseChange B g).sheafPullbackSheafComposeIso AddCommGrpCat.{u + 1}
+  (CategoryTheory.Functor.sheafPullbackSheafComposeIso (smallEtaleBaseChange B g) AddCommGrpCat.{u + 1})
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
     (forget AddCommGrpCat.{u + 1}) F
 
@@ -498,7 +503,7 @@ public theorem smallEtaleUnderlyingSetPullbackIso_hom_naturality {S T : B.Scheme
       (smallEtaleUnderlyingSetPullbackIso B g F).hom ≫
         (smallEtaleUnderlyingSetSheaf B T).map
           ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).map x) :=
-  Functor.sheafPullbackSheafComposeHom_naturality _ _ _ _ _ x
+  CategoryTheory.Functor.sheafPullbackSheafComposeHom_naturality _ _ _ _ _ x
 
 /-- Naturality of the inverse of `AlgebraicGeometry.smallEtaleUnderlyingSetPullbackIso`. -/
 @[reassoc]
@@ -528,7 +533,7 @@ public theorem smallEtaleUnderlyingSetPullbackIso_comp {X Y Z : B.Scheme} (f : X
         (smallEtaleUnderlyingSetSheaf B X).map
           ((smallEtaleSheafPullbackCompIso' B AddCommGrpCat.{u + 1} f g h e).hom.app F) := by
   rw [smallEtaleSheafPullbackCompIso'_eq, smallEtaleSheafPullbackCompIso'_eq]
-  exact Functor.sheafPullbackComp'_hom_app_comp_sheafPullbackSheafComposeHom _ _ _ _ _ _ F
+  exact CategoryTheory.Functor.sheafPullbackComp'_hom_app_comp_sheafPullbackSheafComposeHom _ _ _ _ _ _ F
 
 /-- Transport of a map between the sheaves of sets underlying two abelian sheaves along inverse
 image: inverse image of the map, read through the comparisons with underlying sheaves of sets. -/
@@ -580,10 +585,10 @@ public theorem smallEtaleUnderlyingSetTransport_forgetAddLeft {S T : B.Scheme} (
     {F G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}}
     (b : BinaryBicone F F)
     (ψ : (smallEtaleUnderlyingSetSheaf B S).obj F ⟶ (smallEtaleUnderlyingSetSheaf B S).obj G) :
-    smallEtaleUnderlyingSetTransport B g (Sheaf.forgetAddLeft b ψ) =
-      Sheaf.forgetAddLeft ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).mapBinaryBicone b)
+    smallEtaleUnderlyingSetTransport B g (CategoryTheory.Sheaf.forgetAddLeft b ψ) =
+      CategoryTheory.Sheaf.forgetAddLeft ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).mapBinaryBicone b)
         (smallEtaleUnderlyingSetTransport B g ψ) := by
-  dsimp only [Sheaf.forgetAddLeft]
+  dsimp only [CategoryTheory.Sheaf.forgetAddLeft]
   rw [smallEtaleUnderlyingSetTransport_comp,
     smallEtaleUnderlyingSetTransport_map, Functor.map_add]
   rfl
@@ -593,19 +598,19 @@ public theorem smallEtaleUnderlyingSetTransport_forgetAddRight {S T : B.Scheme} 
     {F G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}}
     (b : BinaryBicone F F) (c : BinaryBicone G G) (hc : c.fst ≫ c.inl + c.snd ≫ c.inr = 𝟙 c.pt)
     (ψ : (smallEtaleUnderlyingSetSheaf B S).obj F ⟶ (smallEtaleUnderlyingSetSheaf B S).obj G) :
-    smallEtaleUnderlyingSetTransport B g (Sheaf.forgetAddRight b c ψ) =
-      Sheaf.forgetAddRight ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).mapBinaryBicone b)
+    smallEtaleUnderlyingSetTransport B g (CategoryTheory.Sheaf.forgetAddRight b c ψ) =
+      CategoryTheory.Sheaf.forgetAddRight ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).mapBinaryBicone b)
         ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g).mapBinaryBicone c)
         (smallEtaleUnderlyingSetTransport B g ψ) := by
   set q := smallEtaleSheafPullback B AddCommGrpCat.{u + 1} g
   have hq : q.map c.fst ≫ q.map c.inl + q.map c.snd ≫ q.map c.inr = 𝟙 (q.obj c.pt) := by
     rw [← q.map_comp, ← q.map_comp, ← q.map_add, hc, q.map_id]
-  dsimp only [Sheaf.forgetAddRight]
+  dsimp only [CategoryTheory.Sheaf.forgetAddRight]
   rw [smallEtaleUnderlyingSetTransport_comp,
     smallEtaleUnderlyingSetTransport_map, Functor.map_add]
   congr 1
-  refine Sheaf.forget_hom_ext_of_total hq ?_ ?_
-  · have e₁ : smallEtaleUnderlyingSetTransport B g (Sheaf.forgetLift
+  refine CategoryTheory.Sheaf.forget_hom_ext_of_total hq ?_ ?_
+  · have e₁ : smallEtaleUnderlyingSetTransport B g (CategoryTheory.Sheaf.forgetLift
           (Z := (smallEtaleUnderlyingSetSheaf B S).obj b.pt) c.inl c.inr
           ((smallEtaleUnderlyingSetSheaf B S).map b.fst ≫ ψ)
           ((smallEtaleUnderlyingSetSheaf B S).map b.snd ≫ ψ)) ≫
@@ -613,9 +618,9 @@ public theorem smallEtaleUnderlyingSetTransport_forgetAddRight {S T : B.Scheme} 
         (smallEtaleUnderlyingSetSheaf B T).map (q.map b.fst) ≫
           smallEtaleUnderlyingSetTransport B g ψ := by
       rw [← smallEtaleUnderlyingSetTransport_map B g c.fst,
-        ← smallEtaleUnderlyingSetTransport_comp, Sheaf.forgetLift_comp_map c.inl_fst c.inr_fst,
+        ← smallEtaleUnderlyingSetTransport_comp, CategoryTheory.Sheaf.forgetLift_comp_map c.inl_fst c.inr_fst,
         smallEtaleUnderlyingSetTransport_comp, smallEtaleUnderlyingSetTransport_map]
-    have e₂ := Sheaf.forgetLift_comp_map (G := q.obj G) (H := q.obj c.pt) (p := q.map c.fst)
+    have e₂ := CategoryTheory.Sheaf.forgetLift_comp_map (G := q.obj G) (H := q.obj c.pt) (p := q.map c.fst)
       (i₁ := q.map c.inl) (i₂ := q.map c.inr)
       (by rw [← q.map_comp, c.inl_fst, q.map_id]) (by rw [← q.map_comp, c.inr_fst, q.map_zero])
       ((smallEtaleUnderlyingSetSheaf B T).map (q.map b.fst) ≫
@@ -623,7 +628,7 @@ public theorem smallEtaleUnderlyingSetTransport_forgetAddRight {S T : B.Scheme} 
       ((smallEtaleUnderlyingSetSheaf B T).map (q.map b.snd) ≫
         smallEtaleUnderlyingSetTransport B g ψ)
     exact e₁.trans e₂.symm
-  · have e₁ : smallEtaleUnderlyingSetTransport B g (Sheaf.forgetLift
+  · have e₁ : smallEtaleUnderlyingSetTransport B g (CategoryTheory.Sheaf.forgetLift
           (Z := (smallEtaleUnderlyingSetSheaf B S).obj b.pt) c.inl c.inr
           ((smallEtaleUnderlyingSetSheaf B S).map b.fst ≫ ψ)
           ((smallEtaleUnderlyingSetSheaf B S).map b.snd ≫ ψ)) ≫
@@ -631,9 +636,9 @@ public theorem smallEtaleUnderlyingSetTransport_forgetAddRight {S T : B.Scheme} 
         (smallEtaleUnderlyingSetSheaf B T).map (q.map b.snd) ≫
           smallEtaleUnderlyingSetTransport B g ψ := by
       rw [← smallEtaleUnderlyingSetTransport_map B g c.snd,
-        ← smallEtaleUnderlyingSetTransport_comp, Sheaf.forgetLift_comp_map' c.inl_snd c.inr_snd,
+        ← smallEtaleUnderlyingSetTransport_comp, CategoryTheory.Sheaf.forgetLift_comp_map' c.inl_snd c.inr_snd,
         smallEtaleUnderlyingSetTransport_comp, smallEtaleUnderlyingSetTransport_map]
-    have e₂ := Sheaf.forgetLift_comp_map' (G := q.obj G) (H := q.obj c.pt) (p := q.map c.snd)
+    have e₂ := CategoryTheory.Sheaf.forgetLift_comp_map' (G := q.obj G) (H := q.obj c.pt) (p := q.map c.snd)
       (i₁ := q.map c.inl) (i₂ := q.map c.inr)
       (by rw [← q.map_comp, c.inl_snd, q.map_zero]) (by rw [← q.map_comp, c.inr_snd, q.map_id])
       ((smallEtaleUnderlyingSetSheaf B T).map (q.map b.fst) ≫
@@ -707,7 +712,7 @@ public theorem epi_homEquiv_symm_smallEtaleTorsionSectionsHom (X : B.Scheme) (N 
   rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_right,
     Equiv.apply_symm_apply] at e
   ext V x
-  have ex := ConcreteCategory.congr_hom (Sheaf.hom_app_apply_congr e V x) (ULift.up 1)
+  have ex := ConcreteCategory.congr_hom (CategoryTheory.Sheaf.hom_app_apply_congr e V x) (ULift.up 1)
   change g.hom.app V (uliftZModHomOfNsmulEqZero N x (hF V x) (ULift.up 1)) =
     h.hom.app V (uliftZModHomOfNsmulEqZero N x (hF V x) (ULift.up 1)) at ex
   rwa [uliftZModHomOfNsmulEqZero_apply_one] at ex
@@ -792,28 +797,28 @@ public theorem exists_forgetAdditive_smallEtaleUnderlyingSetTransport
   have hGs : IsConstructibleSetSheaf B _ ((smallEtaleUnderlyingSetSheaf B _).obj G) :=
     isConstructibleSetSheaf_underlying B _ (smallEtaleUnderlyingSetCommutes B _) hG
   have := additive_smallEtaleAbelianPullback B (coneStageHom B Dg c hX j)
-  have hvert := Sheaf.forgetAddLeft_eq_forgetAddRight
+  have hvert := CategoryTheory.Sheaf.forgetAddLeft_eq_forgetAddRight
     ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (coneStageHom B Dg c hX j)).mapBinaryBicone b)
     ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1}
       (coneStageHom B Dg c hX j)).mapBinaryBicone b')
-    _ (Sheaf.forgetAdditive_map a)
+    _ (CategoryTheory.Sheaf.forgetAdditive_map a)
   rw [← ha, ← smallEtaleUnderlyingSetTransport_forgetAddLeft,
     ← smallEtaleUnderlyingSetTransport_forgetAddRight _ _ _ _ hb'] at hvert
   obtain ⟨k, h, hk⟩ := hfaith j _ _ hbs hGs _ _
     (smallEtaleUnderlyingSetTransport_injective B _ hvert)
   have := additive_smallEtaleAbelianPullback B (systemStageHom B Dg h)
-  have hk' : Sheaf.forgetAddLeft
+  have hk' : CategoryTheory.Sheaf.forgetAddLeft
       ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (systemStageHom B Dg h)).mapBinaryBicone b)
       (smallEtaleUnderlyingSetTransport B (systemStageHom B Dg h) ψ) =
-    Sheaf.forgetAddRight
+    CategoryTheory.Sheaf.forgetAddRight
       ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (systemStageHom B Dg h)).mapBinaryBicone b)
       ((smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (systemStageHom B Dg h)).mapBinaryBicone b')
       (smallEtaleUnderlyingSetTransport B (systemStageHom B Dg h) ψ) := by
     rw [← smallEtaleUnderlyingSetTransport_forgetAddLeft,
       ← smallEtaleUnderlyingSetTransport_forgetAddRight _ _ _ _ hb']
     exact smallEtaleUnderlyingSetTransport_congr B _ hk
-  exact ⟨k, h, Sheaf.homOfForgetAdditive.{u, u + 1, u + 1} _
-    (Sheaf.forgetAdditive_of_forgetAddLeft_eq_forgetAddRight.{u, u + 1, u + 1} _ _ _ hk'), rfl⟩
+  exact ⟨k, h, CategoryTheory.Sheaf.homOfForgetAdditive.{u, u + 1, u + 1} _
+    (CategoryTheory.Sheaf.forgetAdditive_of_forgetAddLeft_eq_forgetAddRight.{u, u + 1, u + 1} _ _ _ hk'), rfl⟩
 
 /-- **A realization of the underlying map of sheaves of sets gives a transport.** If a map `b` of
 sheaves of sets at the stage `j` realizes the map underlying `a`, read through the comparisons
@@ -873,7 +878,7 @@ public theorem realizes_of_smallEtaleUnderlyingSetTransport {j k : I} (h : j ≤
         (smallEtaleStageProjection B AddCommGrpCat.{u + 1} Dg c hX k).map d ≫
         (smallEtaleStageComparison B AddCommGrpCat.{u + 1} Dg c hX h G).hom = a := by
   rw [Iso.inv_comp_eq]
-  apply Sheaf.sheafCompose_forget_map_injective
+  apply CategoryTheory.Sheaf.sheafCompose_forget_map_injective
   have hnat : (smallEtaleStageProjection B (Type (u + 1)) Dg c hX k).map
         ((smallEtaleStageTransition B (Type (u + 1)) Dg h).map ψ) ≫
         (smallEtaleStageComparison B (Type (u + 1)) Dg c hX h
@@ -912,7 +917,7 @@ map of abelian sheaves; and that map realizes the given one because passing to u
 of sets is faithful and compatible with inverse image and with its comparisons. -/
 public theorem smallEtaleStagesFull_isConstructibleAbelianSheaf [Nonempty I]
     [IsDirected I (· ≤ ·)] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B AddCommGrpCat.{u + 1} Dg c hX
@@ -948,12 +953,12 @@ assertion `AlgebraicGeometry.smallEtaleStagesFull_isConstructibleAbelianSheaf`, 
 being exact, carries the cokernel at that stage to `F`. -/
 public theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf [Nonempty I]
     [IsDirected I (· ≤ ·)] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B AddCommGrpCat.{u + 1} Dg c hX
       (fun Y => IsConstructibleAbelianSheaf B Y) := by
-  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
+  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
     fun e => haff e
   have hqc' : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hqs' : ∀ p : Iᵒᵖ, QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqs p.unop
@@ -998,7 +1003,7 @@ public theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf [Nonempty I]
   have hA₂ := isConstructibleAbelianSheaf_composeAndSheafify_copower B (Dg.obj (op m))
     (AddCommGrpCat.of (ULift.{u + 1} (ZMod N₂))) _ hQ'
   -- the copower sheaves on them are inverse images of copower sheaves at the stage
-  let φ₁ := (Sheaf.composeAndSheafifyCopowerSheafPullbackIso
+  let φ₁ := (CategoryTheory.Sheaf.composeAndSheafifyCopowerSheafPullbackIso
       (SmallEtale.topology B (Dg.obj (op m)).obj (Dg.obj (op m)).property)
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod N₁))) (SmallEtale.topology B c.pt hX)
       (smallEtaleBaseChange B (coneStageHom B Dg c hX m))).app
@@ -1006,7 +1011,7 @@ public theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf [Nonempty I]
     (Sheaf.composeAndSheafify (SmallEtale.topology B c.pt hX)
       (AddCommGrpCat.copower (AddCommGrpCat.of (ULift.{u + 1} (ZMod N₁))))).mapIso
       (smallEtaleStageComparison B (Type (u + 1)) Dg c hX him P ≪≫ eP)
-  let φ₂ := (Sheaf.composeAndSheafifyCopowerSheafPullbackIso
+  let φ₂ := (CategoryTheory.Sheaf.composeAndSheafifyCopowerSheafPullbackIso
       (SmallEtale.topology B (Dg.obj (op m)).obj (Dg.obj (op m)).property)
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod N₂))) (SmallEtale.topology B c.pt hX)
       (smallEtaleBaseChange B (coneStageHom B Dg c hX m))).app
@@ -1027,7 +1032,7 @@ public theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf [Nonempty I]
         (smallEtaleStageComparison B AddCommGrpCat.{u + 1} Dg c hX h _).inv) := by
     rw [← hβ]
     simp
-  obtain ⟨e⟩ := Abelian.nonempty_cokernel_iso_of_eq_conj_comp_kernel_ι p₁ p₂
+  obtain ⟨e⟩ := CategoryTheory.Abelian.nonempty_cokernel_iso_of_eq_conj_comp_kernel_ι p₁ p₂
     (smallEtaleStageComparison B AddCommGrpCat.{u + 1} Dg c hX h _ ≪≫ φ₂)
     (smallEtaleStageComparison B AddCommGrpCat.{u + 1} Dg c hX h _ ≪≫ φ₁)
     (f := (smallEtaleStageProjection B AddCommGrpCat.{u + 1} Dg c hX m').map β) (by
@@ -1048,7 +1053,7 @@ the stages. -/
 @[stacks 09YU "clause (2)"]
 public theorem smallEtaleStagesColimit_isConstructibleAbelianSheaf [Nonempty I]
     [IsDirected I (· ≤ ·)] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B AddCommGrpCat.{u + 1} Dg c hX
@@ -1066,3 +1071,4 @@ end Stages
 end Underlying
 
 end AlgebraicGeometry
+end Stacks

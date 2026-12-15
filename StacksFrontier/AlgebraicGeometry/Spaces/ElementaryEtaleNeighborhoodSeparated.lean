@@ -47,15 +47,17 @@ representing it.
 * [Stacks Project, Tag 03FZ](https://stacks.math.columbia.edu/tag/03FZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An elementary étale neighborhood with affine scheme is a separated morphism.** An affine
 scheme is separated over the base, so the presheaf it represents is separated over the base and
@@ -63,9 +65,9 @@ every morphism out of that presheaf has a closed immersion for its relative diag
 theorem ElementaryEtaleNeighborhood.isSeparated_toSpace
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     {x : points B S hS X} (E : ElementaryEtaleNeighborhood B S hS X hX x)
-    (hAff : IsAffine E.scheme.left.obj) :
+    (hAff : AlgebraicGeometry.IsAffine E.scheme.left.obj) :
     IsSeparated B S hS E.toSpace :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj E.scheme) := hAff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E.scheme) := hAff
   isSeparated_of_isEtale_of_scheme_isSeparated B S hS X hX E.scheme inferInstance
     E.toSpace E.etale_toSpace
 
@@ -84,3 +86,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

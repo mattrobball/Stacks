@@ -36,35 +36,37 @@ Mathlib has in `Mathlib.Order.JordanHolder`; a modular lattice is weakly lower m
 
 @[expose] public section
 
+namespace Stacks
 variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-- The short exact sequence `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0` for subobjects `A ≤ B`. -/
-private lemma shortExact_cokernel_ofLE {X : C} {A B : Subobject X} (h : A ≤ B) :
-    (ShortComplex.mk (Subobject.ofLE A B h) (cokernel.π (Subobject.ofLE A B h))
+private lemma shortExact_cokernel_ofLE {X : C} {A B : CategoryTheory.Subobject X} (h : A ≤ B) :
+    (CategoryTheory.ShortComplex.mk (CategoryTheory.Subobject.ofLE A B h) (cokernel.π (CategoryTheory.Subobject.ofLE A B h))
       (by simp)).ShortExact :=
-  ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel _) inferInstance inferInstance
+  CategoryTheory.ShortComplex.ShortExact.mk' (CategoryTheory.ShortComplex.exact_cokernel _) inferInstance inferInstance
 
 /-- If `A ≤ B` are subobjects of `X` with `A` Artinian and simple quotient, then `B` is
 Artinian. This is 0FCH applied to `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0`. -/
-lemma isArtinianObject_of_le {X : C} {A B : Subobject X} (h : A ≤ B) [IsArtinianObject (A : C)]
-    [Simple (cokernel (Subobject.ofLE A B h))] : IsArtinianObject (B : C) := by
-  have := isArtinianObject_of_simple (cokernel (Subobject.ofLE A B h))
-  exact (shortExact_cokernel_ofLE h).isArtinianObject_X₂
+lemma isArtinianObject_of_le {X : C} {A B : CategoryTheory.Subobject X} (h : A ≤ B) [CategoryTheory.IsArtinianObject (A : C)]
+    [CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE A B h))] : CategoryTheory.IsArtinianObject (B : C) := by
+  have := isArtinianObject_of_simple (cokernel (CategoryTheory.Subobject.ofLE A B h))
+  exact (ShortComplex.ShortExact.isArtinianObject_X₂ (shortExact_cokernel_ofLE h))
 
 /-- If `A ≤ B` are subobjects of `X` with `A` Noetherian and simple quotient, then `B` is
 Noetherian. This is 0FCI applied to `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0`. -/
-lemma isNoetherianObject_of_le {X : C} {A B : Subobject X} (h : A ≤ B) [IsNoetherianObject (A : C)]
-    [Simple (cokernel (Subobject.ofLE A B h))] : IsNoetherianObject (B : C) := by
-  have := isNoetherianObject_of_simple (cokernel (Subobject.ofLE A B h))
-  exact (shortExact_cokernel_ofLE h).isNoetherianObject_X₂
+lemma isNoetherianObject_of_le {X : C} {A B : CategoryTheory.Subobject X} (h : A ≤ B) [CategoryTheory.IsNoetherianObject (A : C)]
+    [CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE A B h))] : CategoryTheory.IsNoetherianObject (B : C) := by
+  have := isNoetherianObject_of_simple (cokernel (CategoryTheory.Subobject.ofLE A B h))
+  exact (ShortComplex.ShortExact.isNoetherianObject_X₂ (shortExact_cokernel_ofLE h))
 
 /-- Induction along a filtration `a 0 = ⊥, …, a n = ⊤`: a property holding for `⊥` and
 passing from `a i` to `a (i + 1)` holds for `⊤`. -/
-private lemma subobject_top_of_filtration {X : C} (P : Subobject X → Prop) (a : ℕ → Subobject X)
+private lemma subobject_top_of_filtration {X : C} (P : CategoryTheory.Subobject X → Prop) (a : ℕ → CategoryTheory.Subobject X)
     (n : ℕ) (h0 : a 0 = ⊥) (hn : a n = ⊤) (hbot : P ⊥)
     (hstep : ∀ i, i < n → P (a i) → P (a (i + 1))) : P ⊤ := by
   have key : ∀ i, i ≤ n → P (a i) := fun i => by
@@ -74,38 +76,38 @@ private lemma subobject_top_of_filtration {X : C} (P : Subobject X → Prop) (a 
   exact hn ▸ key n le_rfl
 
 /-- An object carrying a finite filtration with simple subquotients is Artinian. -/
-lemma isArtinianObject_of_filtration {X : C} (a : ℕ → Subobject X) (n : ℕ)
+lemma isArtinianObject_of_filtration {X : C} (a : ℕ → CategoryTheory.Subobject X) (n : ℕ)
     (h0 : a 0 = ⊥) (hn : a n = ⊤) (hle : ∀ i, i < n → a i ≤ a (i + 1))
-    (hs : ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi)))) :
-    IsArtinianObject X := by
-  have := subobject_top_of_filtration (fun A => IsArtinianObject (A : C)) a n h0 hn
-    (isArtinianObject_of_isZero (IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero))
+    (hs : ∀ i (hi : i < n), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (hle i hi)))) :
+    CategoryTheory.IsArtinianObject X := by
+  have := subobject_top_of_filtration (fun A => CategoryTheory.IsArtinianObject (A : C)) a n h0 hn
+    (CategoryTheory.isArtinianObject_of_isZero (IsZero.of_iso (isZero_zero C) CategoryTheory.Subobject.botCoeIsoZero))
     fun i hi _ => by
       have := hs i hi
       exact isArtinianObject_of_le (hle i hi)
-  exact isArtinianObject_of_mono (inv (⊤ : Subobject X).arrow)
+  exact CategoryTheory.isArtinianObject_of_mono (CategoryTheory.inv (⊤ : CategoryTheory.Subobject X).arrow)
 
 /-- An object carrying a finite filtration with simple subquotients is Noetherian. -/
-lemma isNoetherianObject_of_filtration {X : C} (a : ℕ → Subobject X) (n : ℕ)
+lemma isNoetherianObject_of_filtration {X : C} (a : ℕ → CategoryTheory.Subobject X) (n : ℕ)
     (h0 : a 0 = ⊥) (hn : a n = ⊤) (hle : ∀ i, i < n → a i ≤ a (i + 1))
-    (hs : ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi)))) :
-    IsNoetherianObject X := by
-  have := subobject_top_of_filtration (fun A => IsNoetherianObject (A : C)) a n h0 hn
-    (isNoetherianObject_of_isZero (IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero))
+    (hs : ∀ i (hi : i < n), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (hle i hi)))) :
+    CategoryTheory.IsNoetherianObject X := by
+  have := subobject_top_of_filtration (fun A => CategoryTheory.IsNoetherianObject (A : C)) a n h0 hn
+    (CategoryTheory.isNoetherianObject_of_isZero (IsZero.of_iso (isZero_zero C) CategoryTheory.Subobject.botCoeIsoZero))
     fun i hi _ => by
       have := hs i hi
       exact isNoetherianObject_of_le (hle i hi)
-  exact isNoetherianObject_of_mono (inv (⊤ : Subobject X).arrow)
+  exact CategoryTheory.isNoetherianObject_of_mono (CategoryTheory.inv (⊤ : CategoryTheory.Subobject X).arrow)
 
 /-- An Artinian and Noetherian object carries a finite filtration with simple
 subquotients. -/
 lemma exists_filtration_of_isArtinianObject_of_isNoetherianObject (X : C)
-    [IsArtinianObject X] [IsNoetherianObject X] :
-    ∃ (a : ℕ → Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
+    [CategoryTheory.IsArtinianObject X] [CategoryTheory.IsNoetherianObject X] :
+    ∃ (a : ℕ → CategoryTheory.Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
       a 0 = ⊥ ∧ a n = ⊤ ∧
-        ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi))) := by
+        ∀ i (hi : i < n), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (hle i hi))) := by
   obtain ⟨a, h0, n, hn, hcov⟩ :=
-    exists_covBy_seq_of_wellFoundedLT_wellFoundedGT_of_le (bot_le : (⊥ : Subobject X) ≤ ⊤)
+    exists_covBy_seq_of_wellFoundedLT_wellFoundedGT_of_le (bot_le : (⊥ : CategoryTheory.Subobject X) ≤ ⊤)
   exact ⟨a, n, fun i hi => (hcov i hi).le, h0, hn,
     fun i hi => Subobject.simple_cokernel_ofLE _ (hcov i hi)⟩
 
@@ -113,13 +115,14 @@ lemma exists_filtration_of_isArtinianObject_of_isNoetherianObject (X : C)
 only if it admits a finite filtration by subobjects with simple successive quotients. -/
 @[stacks 0FCJ]
 lemma isArtinianObject_and_isNoetherianObject_iff_exists_filtration (X : C) :
-    (IsArtinianObject X ∧ IsNoetherianObject X) ↔
-      ∃ (a : ℕ → Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
+    (CategoryTheory.IsArtinianObject X ∧ CategoryTheory.IsNoetherianObject X) ↔
+      ∃ (a : ℕ → CategoryTheory.Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
         a 0 = ⊥ ∧ a n = ⊤ ∧
-          ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi))) := by
+          ∀ i (hi : i < n), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (hle i hi))) := by
   refine ⟨fun ⟨_, _⟩ => exists_filtration_of_isArtinianObject_of_isNoetherianObject X,
     fun ⟨a, n, hle, h0, hn, hs⟩ => ⟨?_, ?_⟩⟩
   · exact isArtinianObject_of_filtration a n h0 hn hle hs
   · exact isNoetherianObject_of_filtration a n h0 hn hle hs
 
 end CategoryTheory
+end Stacks

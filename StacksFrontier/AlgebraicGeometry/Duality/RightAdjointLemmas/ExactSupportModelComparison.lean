@@ -85,9 +85,10 @@ the chain are carried where they belong — [Stacks, Tag 079Q] by
 * [Stacks Project, Tag 0A78](https://stacks.math.columbia.edu/tag/0A78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe w z v u
@@ -189,3 +190,4 @@ theorem derivedCategoryBPlus_derivedSheafHom_modelEquiv_iff
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

@@ -22,9 +22,11 @@ is continuous because it is uniformly approximated modulo every open subgroup.
 
 @[expose] public section
 
+namespace Stacks
 open Topology Filter Set
 
 namespace ContinuousMap
+open scoped _root_.ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [AddCommGroup Y] [TopologicalSpace Y]
   [NonarchimedeanAddGroup Y]
@@ -37,7 +39,7 @@ def valuesIn (N : OpenAddSubgroup Y) : OpenAddSubgroup C(X, Y) where
   add_mem' hf hg x := N.add_mem (hf x) (hg x)
   neg_mem' hf x := N.neg_mem (hf x)
   isOpen' := by
-    have := isOpen_setOfPred_range_subset (X := X) N.isOpen
+    have := ContinuousMap.isOpen_setOfPred_range_subset (X := X) N.isOpen
     convert this using 1
     ext f
     simp [Set.range_subset_iff]
@@ -108,3 +110,4 @@ theorem isProDiscrete (hY : Stacks.ProfiniteCech.IsProDiscrete Y) :
   simpa using this
 
 end ContinuousMap
+end Stacks

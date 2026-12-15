@@ -41,19 +41,21 @@ point taking values in `WithBot ℕ∞`.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- If the inverse image of a subfunctor `D ⊆ F` along a morphism `g : h_U ⟶ F` from a
 represented presheaf is the range of `h_j` for a monomorphism `h_j : h_R ⟶ h_U` of represented
 presheaves, then `h_R` is the fibre product `D ×_F h_U`. -/
 private theorem isPullback_yoneda_map_of_preimage_eq_range
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (D : Subfunctor F) {U R : BigFppfOver B S hS}
     (g : yoneda.obj U ⟶ F) (j : R ⟶ U) [Mono (yoneda.map j)]
     (hpre : D.preimage g = Subfunctor.range (yoneda.map j)) :
@@ -80,13 +82,13 @@ private theorem isPullback_yoneda_map_of_preimage_eq_range
   have hiso : IsPullback (asIso k).hom (yoneda.map j) (D.preimage g).ι (𝟙 (yoneda.obj U)) :=
     IsPullback.of_horiz_isIso ⟨by rw [show (asIso k).hom = k from rfl, hk]; simp⟩
   exact ⟨(asIso k).hom ≫ D.fromPreimage g,
-    by simpa using (hiso.paste_horiz (Subfunctor.isPullback_preimage g D)).flip⟩
+    by simpa using (hiso.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g D)).flip⟩
 
 /-- Let `D ⊆ X` be a closed subspace of an algebraic space `X` over `S` whose inverse image is
 an effective Cartier divisor on every étale scheme chart of `X`.  At a point `x` of `|D|` at
 which the dimension of `X` is finite, the dimension of `D` is strictly smaller than the
 dimension of `X`. -/
-theorem dimensionAtPoint_closedSubspace_lt (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimensionAtPoint_closedSubspace_lt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
     (hD : HasEffectiveCartierEtalePullbacks B S hS X D)
     (x : points B S hS D.val.toFunctor)
@@ -139,7 +141,7 @@ theorem dimensionAtPoint_closedSubspace_lt (B : BigFppfSite.{u}) (S : Scheme.{u}
 let `x` be a point of `|D|` at which the dimension of `X` is finite.  Then the dimension of `D`
 at `x` is strictly smaller than the dimension of `X` at the image of `x`. -/
 @[stacks 083T]
-theorem dimensionAtPoint_lt_of_isEffectiveCartierDivisor (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimensionAtPoint_lt_of_isEffectiveCartierDivisor (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
     (hD : IsEffectiveCartierDivisor B S hS X D)
     (x : points B S hS D.val.toFunctor)
@@ -153,3 +155,4 @@ theorem dimensionAtPoint_lt_of_isEffectiveCartierDivisor (B : BigFppfSite.{u}) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

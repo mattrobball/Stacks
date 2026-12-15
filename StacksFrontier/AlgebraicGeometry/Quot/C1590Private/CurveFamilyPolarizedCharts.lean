@@ -65,13 +65,15 @@ an affine base go through as for scheme charts.
 * [Stacks Project, Tag 0D55](https://stacks.math.columbia.edu/tag/0D55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample (IsAmple IsInvertibleModule)
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,7 +85,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 def HasPolarizedChartAt (X : CurveFamily B hZ)
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) : Prop :=
   ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-    Etale ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
     s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
     ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ T'),
       IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap π) ∧
@@ -105,7 +107,7 @@ theorem HasPolarizedChartAt.of_specializes {X : CurveFamily B hZ}
 
 /-- **Polarized charts push forward along étale morphisms of families.** -/
 theorem HasPolarizedChartAt.of_hom {X Y : CurveFamily B hZ} (g : Y ⟶ X)
-    (hg : Etale ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap))
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap))
     {y : (BigFppfOver.toScheme B integerBase hZ).obj Y.base} (h : HasPolarizedChartAt Y y) :
     HasPolarizedChartAt X ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap y) := by
   obtain ⟨T', π, het, ⟨u, rfl⟩, Z, p, q, hpb, L, hL, hamp⟩ := h
@@ -114,7 +116,7 @@ theorem HasPolarizedChartAt.of_hom {X Y : CurveFamily B hZ} (g : Y ⟶ X)
     have := het
     have := hg
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_apply]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   · rw [schemeSpaceMap_comp]
     exact hpb.paste_horiz g.cartesian
 
@@ -136,14 +138,14 @@ theorem HasPolarizedChartAt.of_hom_target {X X' : CurveFamily B hZ} (g : X ⟶ X
       schemeSpaceMap (pullback.fst g.baseMap φ') ≫ schemeSpaceMap g.baseMap := by
     rw [← schemeSpaceMap_comp, ← schemeSpaceMap_comp, pullback.condition]
   have houter := (isPullback_schemeSpaceMap hpbZ).paste_horiz hpb
-  let p : schemeSpace (pullback p' (pullback.snd g.baseMap φ')) ⟶ X.total :=
+  let p : schemeSpace (Limits.pullback p' (pullback.snd g.baseMap φ')) ⟶ X.total :=
     g.cartesian.lift (schemeSpaceMap (pullback.fst p' (pullback.snd g.baseMap φ')) ≫ q')
       (schemeSpaceMap (pullback.snd p' (pullback.snd g.baseMap φ')) ≫
         schemeSpaceMap (pullback.fst g.baseMap φ'))
       (by rw [houter.w, hbot, Category.assoc])
   have := hL'
-  refine ⟨pullback g.baseMap φ', pullback.fst g.baseMap φ', ?_, ⟨w, hw⟩,
-    pullback p' (pullback.snd g.baseMap φ'), p, pullback.snd p' (pullback.snd g.baseMap φ'), ?_,
+  refine ⟨Limits.pullback g.baseMap φ', pullback.fst g.baseMap φ', ?_, ⟨w, hw⟩,
+    Limits.pullback p' (pullback.snd g.baseMap φ'), p, pullback.snd p' (pullback.snd g.baseMap φ'), ?_,
     pullbackModule (T.map (pullback.fst p' (pullback.snd g.baseMap φ'))) L', inferInstance,
     Stacks.AmpleBridge.isRelativelyAmple_pullbackModule_of_isPullback (hpbZ.map T) L' hamp⟩
   · have := het
@@ -157,10 +159,10 @@ representable total space `Z ⟶ S`. If `j : T ⟶ S` is an open immersion with 
 such that every scheme-theoretic base change of `Z ⟶ S` along `j` carries an invertible module
 ample relative to its structure morphism, then `X` has a polarized chart at `s`. -/
 theorem hasPolarizedChartAt_of_isOpenImmersion (X : CurveFamily B hZ)
-    (hX : X.total.obj.IsRepresentable) {Tsch : Scheme.{u}}
-    (j : Tsch ⟶ (BigFppfOver.toScheme B integerBase hZ).obj X.base) [IsOpenImmersion j]
+    (hX : X.total.obj.IsRepresentable) {Tsch : AlgebraicGeometry.Scheme.{u}}
+    (j : Tsch ⟶ (BigFppfOver.toScheme B integerBase hZ).obj X.base) [AlgebraicGeometry.IsOpenImmersion j]
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) (hs : s ∈ Set.range j)
-    (h : ∀ (Zt : Scheme.{u})
+    (h : ∀ (Zt : AlgebraicGeometry.Scheme.{u})
       (p : Zt ⟶ (BigFppfOver.toScheme B integerBase hZ).obj (CurveFamily.totalSite hX))
       (g : Zt ⟶ Tsch),
       IsPullback p g ((BigFppfOver.toScheme B integerBase hZ).map
@@ -188,7 +190,7 @@ theorem hasPolarizedChartAt_of_isOpenImmersion (X : CurveFamily B hZ)
       IsPullback.of_horiz_isIso ⟨he⟩
     simpa using (isPullback_schemeSpaceMap hsite).paste_horiz h₂
   obtain ⟨L, hL, hamp⟩ := h _ _ _ (hsite.map T)
-  exact ⟨T', π, inferInstanceAs (Etale j), hs, _, _, _, hsq, L, hL, hamp⟩
+  exact ⟨T', π, inferInstanceAs (AlgebraicGeometry.Etale j), hs, _, _, _, hsq, L, hL, hamp⟩
 
 /-! ### The polarized chart at a closed point -/
 
@@ -204,9 +206,9 @@ over the base, whose inverse image in `V` is `E`;
 open neighbourhood of `t`, and `hasPolarizedChartAt_of_isOpenImmersion` packages it. -/
 theorem hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor (Y : CurveFamily B hZ)
     (hY : Y.total.obj.IsRepresentable)
-    (hYn : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base))
+    (hYn : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base))
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace Y.base).obj)
-    (hPci : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (hPci : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ Y.total.obj)
     (hq : IsPullback q (yoneda.map v) Y.toBase.hom (yonedaEquiv.symm P.value))
     (D : Space.ClosedSubspaces B integerBase hZ Y.total.obj)
@@ -232,12 +234,12 @@ theorem hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor (Y : CurveFamil
     apply ObjectProperty.hom_ext
     rw [hid, Category.comp_id]
     exact (CurveFamily.yoneda_map_totalSiteToBase hY).symm
-  have : IsProper (T.map fZ) := Y.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq₀
-  have : Flat (T.map fZ) := Y.flat_toScheme_map_of_isPullback hsq₀
-  have : LocallyOfFinitePresentation (T.map fZ) :=
+  have : AlgebraicGeometry.IsProper (T.map fZ) := Y.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq₀
+  have : AlgebraicGeometry.Flat (T.map fZ) := Y.flat_toScheme_map_of_isPullback hsq₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map fZ) :=
     Y.locallyOfFinitePresentation_toScheme_map_of_isPullback hsq₀
   have := hYn
-  have : IsLocallyNoetherian (T.obj Zs) := LocallyOfFiniteType.isLocallyNoetherian (T.map fZ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj Zs) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map fZ)
   -- the divisor as a closed subscheme of the total space
   let D' : Space.ClosedSubspaces B integerBase hZ (yoneda.obj Zs) :=
     ⟨D.val.preimage eY.hom,
@@ -246,7 +248,7 @@ theorem hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor (Y : CurveFamil
   obtain ⟨R, j, hj, hrange, hker⟩ := Space.exists_closedImmersion_range_eq B integerBase hZ Zs D'
   set I := Space.schemeSpaceIdeal B integerBase hZ Zs D' with hIdef
   -- its flatness over the base
-  have hpre := Subfunctor.isPullback_preimage eY.hom D.val
+  have hpre := CategoryTheory.Subfunctor.isPullback_preimage eY.hom D.val
   have : IsIso (D.val.fromPreimage eY.hom) := hpre.isIso_fst_of_isIso
   have hflat₁ : Space.IsFlat B integerBase hZ
       ((D.val.preimage eY.hom).ι ≫ eY.hom ≫ Y.toBase.hom) := by
@@ -262,15 +264,15 @@ theorem hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor (Y : CurveFamil
     rw [← Subfunctor.toRange_ι (yoneda.map j), Category.assoc]
     exact h
   have := hj
-  have : Flat (I.subschemeι ≫ T.map fZ) := by
-    have h₃ : Flat (T.map j ≫ T.map fZ) := by
+  have : AlgebraicGeometry.Flat (I.subschemeι ≫ T.map fZ) := by
+    have h₃ : AlgebraicGeometry.Flat (T.map j ≫ T.map fZ) := by
       rw [← Functor.map_comp]
       exact Space.flat_of_isFlat_yoneda B integerBase hZ _ _ _
         (by rw [Functor.map_comp, CurveFamily.yoneda_map_totalSiteToBase]; exact hflat₂)
     rw [← hker]
     have h₄ : (T.map j).ker.subschemeι ≫ T.map fZ =
         inv (T.map j).toImage ≫ (T.map j ≫ T.map fZ) := by
-      rw [IsIso.eq_inv_comp, ← Category.assoc, Scheme.Hom.toImage_imageι]
+      rw [IsIso.eq_inv_comp, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     rw [h₄]
     infer_instance
   -- the fibre
@@ -312,7 +314,7 @@ theorem hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor (Y : CurveFamil
 /-- The inverse image of a relative effective Cartier divisor along an étale morphism of families
 is one, and its inverse image along `q'` is that of the divisor along `q' ≫ φ`. -/
 private theorem exists_isRelativeEffectiveCartierDivisor_preimage_eq {Y Y' : CurveFamily B hZ}
-    (φ : Y ⟶ Y') (hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap))
+    (φ : Y ⟶ Y') (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap))
     (D : Space.ClosedSubspaces B integerBase hZ Y'.total.obj)
     (hD : Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y'.toBase D)
     {V : BigFppfOver B integerBase hZ} (q' : yoneda.obj V ⟶ Y.total.obj)
@@ -330,7 +332,7 @@ private theorem exists_isRelativeEffectiveCartierDivisor_preimage_eq {Y Y' : Cur
 /-- **Reduction to an affine base**: restrict to an affine open neighbourhood of the point, an
 open immersion being étale. -/
 theorem hasPolarizedChartAt_of_isAffine
-    (h : ∀ X : CurveFamily B hZ, IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+    (h : ∀ X : CurveFamily B hZ, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
       ∀ s, HasPolarizedChartAt X s)
     (X : CurveFamily B hZ) (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     HasPolarizedChartAt X s := by
@@ -338,12 +340,12 @@ theorem hasPolarizedChartAt_of_isAffine
     ((BigFppfOver.toScheme B integerBase hZ).obj X.base).isBasis_affineOpens
       |>.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   let Wo : BigFppfOver B integerBase hZ :=
-    Over.mk (⟨Scheme.Opens.ι W ≫ X.base.hom.hom⟩ :
-      B.obj (Scheme.size_lt_of_isOpenImmersion (Scheme.Opens.ι W) X.base.left.property) ⟶ B.obj hZ)
-  let j : Wo ⟶ X.base := Over.homMk ⟨Scheme.Opens.ι W⟩ rfl
+    Over.mk (⟨AlgebraicGeometry.Scheme.Opens.ι W ≫ X.base.hom.hom⟩ :
+      B.obj (Scheme.size_lt_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι W) X.base.left.property) ⟶ B.obj hZ)
+  let j : Wo ⟶ X.base := Over.homMk ⟨AlgebraicGeometry.Scheme.Opens.ι W⟩ rfl
   have hsq := IsPullback.of_hasPullback X.toBase (schemeSpaceMap j)
-  have hj : Etale ((BigFppfOver.toScheme B integerBase hZ).map j) :=
-    inferInstanceAs (Etale (Scheme.Opens.ι W))
+  have hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map j) :=
+    inferInstanceAs (AlgebraicGeometry.Etale (AlgebraicGeometry.Scheme.Opens.ι W))
   exact (h (curveFamilyOfIsPullback X j _ _ hsq) hW ⟨s, hsW⟩).of_hom
     (curveFamilyOfIsPullbackHom X j _ _ hsq) hj
 
@@ -352,19 +354,19 @@ base change of a family over a stage of the Noetherian approximation of the base
 charts pull back. -/
 theorem hasPolarizedChartAt_of_isNoetherian
     (h : ∀ X : CurveFamily B hZ,
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) → ∀ s,
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) → ∀ s,
       HasPolarizedChartAt X s)
-    (X : CurveFamily B hZ) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
+    (X : CurveFamily B hZ) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) : HasPolarizedChartAt X s := by
   obtain ⟨i, ⟨Y, hY⟩, δ, -⟩ := descentObj_curvesProjectionOver
     (affineSiteStageDiagram B hZ X.base) (isLimit_affineSiteStageCone B hZ X.base)
     (Functor.Fiber.mk (p := curvesProjectionOver B hZ) (a := X) rfl)
   change Y.base = ((affineSiteStageDiagram B hZ X.base).obj i).obj at hY
-  have hYa : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) := by
+  have hYa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) := by
     rw [hY]
     exact ((affineSiteStageDiagram B hZ X.base).obj i).property
-  have hYn : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) := by
+  have hYn : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) := by
     rw [hY]
     exact isNoetherian_affineSiteStageDiagram_obj B hZ X.base i
   exact (h Y hYa hYn _).of_hom_target δ
@@ -388,8 +390,8 @@ an open neighbourhood `U'` of the point; and on the base change `Y₃` of `Y₂`
 back lift of `E₁` polarizes the family near the fibre
 (`hasPolarizedChartAt_of_isRelativeEffectiveCartierDivisor`). -/
 theorem hasPolarizedChartAt_of_isClosed (X : CurveFamily B hZ)
-    (hX : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (hXn : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hXn : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) (hs : IsClosed {s}) :
     HasPolarizedChartAt X s := by
   let T := BigFppfOver.toScheme B integerBase hZ
@@ -397,8 +399,8 @@ theorem hasPolarizedChartAt_of_isClosed (X : CurveFamily B hZ)
     schemeNearFibreOfGoodDivisors B hZ
   have hP2 : DivisorLiftAtClosedFibre B hZ := divisorLiftReduction divisorLiftAtClosedFibreLocal
   let P := X.residueFieldPoint s
-  have hPci : IsClosedImmersion (T.map P.value) :=
-    isClosed_singleton_iff_isClosedImmersion.1 hs
+  have hPci : AlgebraicGeometry.IsClosedImmersion (T.map P.value) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.1 hs
   obtain ⟨V, v, q, hq⟩ := exists_presentation_of_fieldValuedPoint X P
   obtain ⟨E₁, E₂, hE₁, hE₂, hf₁, hf₂, hdisj, hg₁, hg₂⟩ :=
     fibreGoodDivisorPair_isAmple B hZ X P hPci V v q hq
@@ -425,8 +427,8 @@ theorem hasPolarizedChartAt_of_isClosed (X : CurveFamily B hZ)
   have := het₁
   have := het₂
   have := hXn
-  have hn₂ : IsLocallyNoetherian (T.obj Y₂.base) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map φ₂.baseMap ≫ T.map φ₁.baseMap)
+  have hn₂ : AlgebraicGeometry.IsLocallyNoetherian (T.obj Y₂.base) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map φ₂.baseMap ≫ T.map φ₁.baseMap)
   obtain ⟨U', j, hj, ⟨t, ht⟩, hrep⟩ := hP3 Y₂ haff₂ hn₂ P₂ hci₂ V v q₂ hpb₂' D₁' D₂ E₁ E₂
     hrel₁' hrel₂ hpre₁' hpre₂ hdisj hg₁.1 hg₂.1
   have htj : t ≫ j = t₂ := by
@@ -438,16 +440,16 @@ theorem hasPolarizedChartAt_of_isClosed (X : CurveFamily B hZ)
   let ψ : Y₃ ⟶ Y₂ := curveFamilyOfIsPullbackHom Y₂ j _ _ hsq
   have h₃ : Y₃.total.obj.IsRepresentable := hrep Y₃ ψ (𝟙 _) (Category.id_comp _)
   have := hj
-  have hjet : Etale (T.map ψ.baseMap) := inferInstanceAs (Etale (T.map j))
-  have hn₃ : IsLocallyNoetherian (T.obj Y₃.base) :=
-    @isLocallyNoetherian_of_isOpenImmersion _ _ (T.map j) hj hn₂
+  have hjet : AlgebraicGeometry.Etale (T.map ψ.baseMap) := inferInstanceAs (AlgebraicGeometry.Etale (T.map j))
+  have hn₃ : AlgebraicGeometry.IsLocallyNoetherian (T.obj Y₃.base) :=
+    @AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion _ _ (T.map j) hj hn₂
   -- the closed point of `Y₃`
   let P₃ : Space.FieldValuedPoint B integerBase hZ (schemeSpace Y₃.base).obj :=
     { carrier := P.carrier, contained := P.contained, toBase := P.toBase, value := t }
-  have : IsClosedImmersion (T.map t ≫ T.map j) := by
+  have : AlgebraicGeometry.IsClosedImmersion (T.map t ≫ T.map j) := by
     rw [← Functor.map_comp, htj]
     exact hci₂
-  have hci₃ : IsClosedImmersion (T.map P₃.value) := IsClosedImmersion.of_comp (T.map t) (T.map j)
+  have hci₃ : AlgebraicGeometry.IsClosedImmersion (T.map P₃.value) := AlgebraicGeometry.IsClosedImmersion.of_comp (T.map t) (T.map j)
   -- the fibre of `Y₃`
   have hpb₂A := isPullback_homMk_of_isPullback t₂ v q₂ hpb₂
   rw [← htj, schemeSpaceMap_comp] at hpb₂A
@@ -470,7 +472,7 @@ theorem hasPolarizedChartAt_of_isClosed (X : CurveFamily B hZ)
       s := by
     have ht₂' : t₂ ≫ φ₂.baseMap = t₁ := ht₂
     rw [htj, ht₂', ht₁]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   rw [← hx]
   simp only [Functor.map_comp]
   exact hc'
@@ -510,3 +512,4 @@ theorem curvesSmoothLocallyPolarized : CurvesSmoothLocallyPolarized B hZ := by
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

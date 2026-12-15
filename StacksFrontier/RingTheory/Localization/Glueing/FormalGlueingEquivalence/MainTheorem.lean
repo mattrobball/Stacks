@@ -47,6 +47,7 @@ of scalars from `S` to `R`.
 * [Stacks Project, Tag 05EV](https://stacks.math.columbia.edu/tag/05EV)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -808,3 +809,4 @@ neighbourhood of a closed submanifold and its complement. That content is the ge
 sheaf-glueing equivalence `TopCat.Sheaf.sheafEquivGlueData`, stated for an arbitrary open cover
 of an arbitrary topological space, so the tag is registered against that declaration. -/
 add_to_stacks 05EV TopCat.Sheaf.sheafEquivGlueData
+end Stacks

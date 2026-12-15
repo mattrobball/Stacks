@@ -32,11 +32,13 @@ set of points whose fibre cohomology does not exceed the rank of the bundle
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Tag 0BDP.** Let `f : X ⟶ S` be a flat, proper morphism of finite presentation and
 `E` a finite locally free `𝒪_X`-module. Assume that `𝒪_T ⟶ p_*𝒪_{X_T}` is an isomorphism for
@@ -44,9 +46,9 @@ every `g : T ⟶ S`, where `p : X_T = X ×_S T ⟶ T`. Then there is an immersio
 presentation `j : Z ⟶ S` such that `g : T ⟶ S` factors through `Z` if and only if there is a
 finite locally free `𝒪_T`-module `N` with `p^*N ≅ q^*E`, `q : X_T ⟶ X` the projection. -/
 @[stacks 0BDP]
-theorem hasDescentLocus_of_flat_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f]
+theorem hasDescentLocus_of_flat_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f)
-    (hO : ∀ {T : Scheme.{u}} (g : T ⟶ S),
+    (hO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f g).toLRSHom.toShHom))
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
@@ -58,3 +60,4 @@ theorem hasDescentLocus_of_flat_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [Fl
     fun hV St p ↦ DescentLocus.hasChart f hO E' hV St p
 
 end AlgebraicGeometry
+end Stacks

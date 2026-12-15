@@ -51,17 +51,19 @@ corresponding axioms of `(U, R, s, t, c)`.
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces.Normalized
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hG : GroupoidInAlgebraicSpaces.IsSmooth C S hS G)
   (hfin : HasLocallyFiniteIrreducibleComponents C S hS G.objects.obj)
@@ -74,7 +76,7 @@ variable {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y �
 
 /-- A point of a fibre product of presheaves over a test object, from its two projections. -/
 noncomputable def ptMk (T : (BigFppfOver C S hS)ᵒᵖ) (x : X.obj T) (y : Y.obj T)
-    (h : f.app T x = g.app T y) : (pullback f g).obj T :=
+    (h : f.app T x = g.app T y) : (Limits.pullback f g).obj T :=
   (pullbackObjIso f g T).inv ((Types.pullbackIsoPullback (f.app T) (g.app T)).inv ⟨(x, y), h⟩)
 
 /-- The first projection of `ptMk f g T x y h` is `x`. -/
@@ -94,15 +96,15 @@ theorem ptMk_snd (T : (BigFppfOver C S hS)ᵒᵖ) (x : X.obj T) (y : Y.obj T)
   exact Types.pullbackIsoPullback_inv_snd_apply (f.app T) (g.app T) ⟨(x, y), h⟩
 
 /-- A point of a fibre product of presheaves is determined by its two projections. -/
-theorem pt_ext (T : (BigFppfOver C S hS)ᵒᵖ) {a b : (pullback f g).obj T}
+theorem pt_ext (T : (BigFppfOver C S hS)ᵒᵖ) {a b : (Limits.pullback f g).obj T}
     (h₁ : (pullback.fst f g).app T a = (pullback.fst f g).app T b)
     (h₂ : (pullback.snd f g).app T a = (pullback.snd f g).app T b) : a = b := by
-  have hfst : ∀ c : (pullback f g).obj T,
+  have hfst : ∀ c : (Limits.pullback f g).obj T,
       ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).val.1 =
         (pullback.fst f g).app T c := fun c => by
     rw [Types.pullbackIsoPullback_hom_fst]
     exact congrArg (fun k => k c) (pullbackObjIso_hom_comp_fst f g T)
-  have hsnd : ∀ c : (pullback f g).obj T,
+  have hsnd : ∀ c : (Limits.pullback f g).obj T,
       ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).val.2 =
         (pullback.snd f g).app T c := fun c => by
     rw [Types.pullbackIsoPullback_hom_snd]
@@ -130,7 +132,7 @@ noncomputable abbrev data : NormalizationData C S hS G.objects.obj :=
 
 /-- The arrow space `R^ν = U^ν ×_{ν, U, s} R`, as a presheaf. -/
 noncomputable abbrev arrowsObj : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u :=
-  pullback (data G hfin).hom G.source.hom
+  Limits.pullback (data G hfin).hom G.source.hom
 
 /-- The source `s^ν : R^ν ⟶ U^ν`, the first projection. -/
 noncomputable abbrev src : arrowsObj G hfin ⟶ (data G hfin).space :=
@@ -146,7 +148,7 @@ theorem src_comp : src G hfin ≫ (data G hfin).hom = proj G hfin ≫ G.source.h
 
 /-- `R^ν` is an algebraic space. -/
 theorem isAlgebraicSpace_arrowsObj :
-    _root_.AlgebraicGeometry.IsAlgebraicSpace C S hS (arrowsObj G hfin) :=
+    IsAlgebraicSpace C S hS (arrowsObj G hfin) :=
   isAlgebraicSpace_pullback C S hS _ _ (data G hfin).isAlgebraicSpace G.arrows.property
     G.objects.property
 
@@ -169,7 +171,7 @@ omit hfin in
 /-- Two morphisms from a normal algebraic space to `U^ν` which agree after `ν` are equal, as soon
 as their common composite with `ν` preserves codimension zero. -/
 theorem hom_ext (hfin : HasLocallyFiniteIrreducibleComponents C S hS G.objects.obj)
-    {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (hZ : _root_.AlgebraicGeometry.IsAlgebraicSpace C S hS Z)
+    {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace C S hS Z)
     (hZn : Space.IsNormal C S hS Z) {f g : Z ⟶ (data G hfin).space}
     (h : f ≫ (data G hfin).hom = g ≫ (data G hfin).hom)
     (hgen : ∀ z : Space.points C S hS Z, localRingDimension C S hS z = 0 →
@@ -179,7 +181,7 @@ theorem hom_ext (hfin : HasLocallyFiniteIrreducibleComponents C S hS G.objects.o
 
 /-- Codimension zero is preserved by a flat morphism to `U^ν` followed by `ν`. -/
 theorem codimZero_of_isFlat {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (hZ : _root_.AlgebraicGeometry.IsAlgebraicSpace C S hS Z) (f : Z ⟶ (data G hfin).space)
+    (hZ : IsAlgebraicSpace C S hS Z) (f : Z ⟶ (data G hfin).space)
     (hf : Space.IsFlat C S hS f)
     (z : Space.points C S hS Z) (hz : localRingDimension C S hS z = 0) :
     localRingDimension C S hS (pointsMap C S hS Z (f ≫ (data G hfin).hom) z) = 0 := by
@@ -190,7 +192,7 @@ theorem codimZero_of_isFlat {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
 /-- Two morphisms from a normal algebraic space to `U^ν` which agree after `ν` are equal when
 the second one is smooth. -/
 private theorem eq_of_comp_eq_of_isSmooth {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (hZ : _root_.AlgebraicGeometry.IsAlgebraicSpace C S hS Z) (hZn : Space.IsNormal C S hS Z)
+    (hZ : IsAlgebraicSpace C S hS Z) (hZn : Space.IsNormal C S hS Z)
     {f g : Z ⟶ (data G hfin).space} (h : f ≫ (data G hfin).hom = g ≫ (data G hfin).hom)
     (hg : Space.IsSmooth C S hS g) : f = g :=
   hom_ext G hfin hZ hZn h (by
@@ -317,7 +319,7 @@ theorem compose_eq (T : (BigFppfOver C S hS)ᵒᵖ) (a b : G.arrows.obj.obj T)
 omit hfin in
 /-- A point of `R ×_{s, U, t} R` is the point built from its two projections. -/
 theorem ptMk_eta (T : (BigFppfOver C S hS)ᵒᵖ)
-    (p : (pullback G.source.hom G.target.hom).obj T) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj T) :
     ptMk G.source.hom G.target.hom T ((pullback.fst G.source.hom G.target.hom).app T p)
       ((pullback.snd G.source.hom G.target.hom).app T p)
       (congrArg (fun k => k.app T p) (pullback.condition (f := G.source.hom) (g := G.target.hom))) =
@@ -337,7 +339,7 @@ theorem comp_hom_target :
 /-! ### The composition of the normalized groupoid -/
 
 /-- The composition `c^ν((x, r₁), (y, r₂)) = (y, c(r₁, r₂))` of the normalized groupoid. -/
-noncomputable def comp : pullback (src G hfin) (tgt G hG hfin) ⟶ arrowsObj G hfin :=
+noncomputable def comp : Limits.pullback (src G hfin) (tgt G hG hfin) ⟶ arrowsObj G hfin :=
   pullback.lift (pullback.snd _ _ ≫ src G hfin)
     (groupoidCompose G (pullback.fst _ _ ≫ proj G hfin) (pullback.snd _ _ ≫ proj G hfin) (by
       rw [Category.assoc, Category.assoc, ← src_comp, ← tgt_comp, ← Category.assoc,
@@ -364,7 +366,7 @@ theorem comp_proj : comp G hG hfin ≫ proj G hfin =
 
 /-- `R^ν ×_{s^ν, U^ν, t^ν} R^ν` is an algebraic space. -/
 theorem isAlgebraicSpace_composable :
-    _root_.AlgebraicGeometry.IsAlgebraicSpace C S hS (pullback (src G hfin) (tgt G hG hfin)) :=
+    IsAlgebraicSpace C S hS (Limits.pullback (src G hfin) (tgt G hG hfin)) :=
   isAlgebraicSpace_pullback C S hS _ _ (isAlgebraicSpace_arrowsObj G hfin)
     (isAlgebraicSpace_arrowsObj G hfin) (data G hfin).isAlgebraicSpace
 
@@ -439,14 +441,14 @@ theorem compose_congr {a a' b b' : G.arrows.obj.obj T} (ha : a = a') (hb : b = b
   subst ha hb; rfl
 
 /-- `s^ν(c^ν p) = s^ν(pr₁ p)` for a composable pair `p`. -/
-theorem comp_app_src (p : (pullback (src G hfin) (tgt G hG hfin)).obj T) :
+theorem comp_app_src (p : (Limits.pullback (src G hfin) (tgt G hG hfin)).obj T) :
     (src G hfin).app T ((comp G hG hfin).app T p) =
       (src G hfin).app T ((pullback.snd (src G hfin) (tgt G hG hfin)).app T p) :=
   natTrans_app_congr (comp_src G hG hfin) T p
 
 /-- The projection to `R` of `c^ν p` is the composite in `R` of the projections of the two
 components of the composable pair `p`. -/
-theorem comp_app_proj (p : (pullback (src G hfin) (tgt G hG hfin)).obj T) :
+theorem comp_app_proj (p : (Limits.pullback (src G hfin) (tgt G hG hfin)).obj T) :
     (proj G hfin).app T ((comp G hG hfin).app T p) =
       G.toGroupoidInFunctors.compose T
         ((proj G hfin).app T ((pullback.fst (src G hfin) (tgt G hG hfin)).app T p))
@@ -666,8 +668,9 @@ theorem isPullback_source :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces.Normalized
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The normalized groupoid of a smooth groupoid `(U, R, s, t, c)` in algebraic spaces whose
@@ -689,3 +692,4 @@ noncomputable def normalizationGroupoid {G : GroupoidInAlgebraicSpaces C S hS B}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

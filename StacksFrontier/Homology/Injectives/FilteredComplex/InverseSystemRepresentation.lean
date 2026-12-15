@@ -43,8 +43,8 @@ universe w w' v u
 
 namespace Stacks.Injectives
 
-open CategoryTheory.Limits
-open HomologicalComplex
+open _root_.CategoryTheory.Limits
+open _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
   [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{w'} A]

@@ -155,15 +155,17 @@ form in which the proof of Stacks 050M uses it.
 * [Stacks Project, Tag 06G6](https://stacks.math.columbia.edu/tag/06G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 050N, part (1), the implication from the absolute axiom.** If an algebraic stack
@@ -321,3 +323,4 @@ theorem isQuasiSeparated_of_isQuasiSeparatedOver_of_isQuasiSeparated_diagonal (f
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

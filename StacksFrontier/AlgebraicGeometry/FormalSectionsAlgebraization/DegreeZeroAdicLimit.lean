@@ -126,7 +126,7 @@ point the maximal ideal of the local ring is the annihilator of a single germ, w
 nonzero because the maximal ideal is proper; so every element of the maximal ideal kills that
 germ and none of them acts regularly on the stalk. -/
 public theorem depth_stalk_eq_zero_of_isAssociatedPoint {X : Scheme.{u}} (F : X.Modules)
-    [F.IsCoherent] (x : X) (hx : IsAssociatedPoint F x) :
+    [(Root.SheafOfModules.IsCoherent F)] (x : X) (hx : IsAssociatedPoint F x) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (F.presheaf.stalk x) = 0 := by
   have : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -178,7 +178,7 @@ associated point of `F` off `V(I)` the depth of the stalk is zero, so the first 
 the hypothesis is unavailable and the second reads `dim(𝒪_{closure {x}, z}) > cd(A, I) + 1`,
 which is the bound of `Stacks.Algebraization.AssociatedPointsClosureDimensionBound`. -/
 public theorem associatedPointsClosureDimensionBound_of_sourceSheafDepthHypothesis
-    [F.IsCoherent] (h : SourceSheafDepthHypothesis A I a F 0) :
+    [(Root.SheafOfModules.IsCoherent F)] (h : SourceSheafDepthHypothesis A I a F 0) :
     AssociatedPointsClosureDimensionBound A I a F := by
   intro x hxass hxI _ z hxz haz
   have hzero := Stacks.Divisors.depth_stalk_eq_zero_of_isAssociatedPoint F x hxass
@@ -210,7 +210,7 @@ in degree 0 is IsIso (comparisonMap A I a F), by Proposition 0EG2 as in the sour
 (1) and (2) of the source are present, (2) at s = 0 in the source's shape; hypothesis (3) is \
 absent because 0EG2 removes it. Every s, with every conclusion, is \
 Stacks.Algebraization.adicLimit_allDegrees in AdicLimitTheorem.lean"]
-public theorem isIso_comparisonMap_of_sourceSheafDepthHypothesis [F.IsCoherent] (hIa : I ≤ a)
+public theorem isIso_comparisonMap_of_sourceSheafDepthHypothesis [(Root.SheafOfModules.IsCoherent F)] (hIa : I ≤ a)
     (hcomplete : IsAdicComplete I A)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hdepth : SourceSheafDepthHypothesis A I a F 0) :

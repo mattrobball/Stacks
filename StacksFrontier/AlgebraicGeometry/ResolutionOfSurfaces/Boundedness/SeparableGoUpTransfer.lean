@@ -36,13 +36,15 @@ In the namespace `AlgebraicGeometry.SeparableGoUp`:
 * [Stacks Project, Tag 0AXK](https://stacks.math.columbia.edu/tag/0AXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0AXL], granted the reduction step and the conclusion of [Stacks, Tag 0AXJ]
 for `B`.** Let `A → B` be a finite injective local map of local normal domains with separable
@@ -55,8 +57,8 @@ theorem isReductionToRationalSingularitiesPossible_of_isDominated (A B : Type u)
     [Algebra A B] [Module.Finite A B] [FaithfulSMul A B] [IsLocalHom (algebraMap A B)]
     (hsep : letI := FractionRing.liftAlgebra A (FractionRing B)
       Algebra.IsSeparable (FractionRing A) (FractionRing B))
-    (hbound : ∀ a : B, a ≠ 0 → ∃ N : ℕ, ∀ (Y : Scheme.{u}) [IsNormal Y]
-      (g : Y ⟶ Spec (.of B)), IsModification g →
+    (hbound : ∀ a : B, a ≠ 0 → ∃ N : ℕ, ∀ (Y : AlgebraicGeometry.Scheme.{u}) [IsNormal Y]
+      (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
         Module.length B (globalSectionsAsBaseModule Y g (zeroSchemeStructureSheaf Y g a) ⧸
           LinearMap.range (baseToZeroSchemeSections Y g a)) ≤ N)
     (hdom : IsDominatedByFiniteOverBase A B)
@@ -115,3 +117,4 @@ theorem isReductionToRationalSingularitiesPossible_of_finite_of_isSeparable (A B
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

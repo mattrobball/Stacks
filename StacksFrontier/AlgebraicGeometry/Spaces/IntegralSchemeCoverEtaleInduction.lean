@@ -88,9 +88,10 @@ the generic-point form of the étale locus into a dense open subspace.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -168,7 +169,7 @@ theorem IsEtaleAt.comp (hY : IsAlgebraicSpace B S hS Y)
   set k : U₁.toFunctor ⟶ Y := U₁.ι ≫ f with hkdef
   set P : Subfunctor U₁.toFunctor := U₂.preimage k with hPdef
   have hP : IsOpenSubspace B S hS P := isOpenSubspace_preimage B S hS k U₂ hY hU₁.1 hU₂
-  have hsq := Subfunctor.isPullback_preimage k U₂
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage k U₂
   obtain ⟨w, hw₁, hw₂⟩ := exists_points_of_isPullback B S hS hsq y₂ x₁
     (by rw [hy₂, hkdef, pointsMap_comp_apply, hx₁])
   have hfrom : IsEtale B S hS (U₂.fromPreimage k) :=
@@ -194,7 +195,7 @@ theorem isEtale_pullback_fst_of_forall_isEtaleAt (hX : IsAlgebraicSpace B S hS X
     (h : ∀ y : points B S hS Y, pointsMap B S hS Y f y ∈
       Set.range (pointsMap B S hS Ω.toFunctor Ω.ι) → IsEtaleAt B S hS f y) :
     IsEtale B S hS (pullback.fst Ω.ι f) := by
-  have hP : IsAlgebraicSpace B S hS (pullback Ω.ι f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback Ω.ι f) :=
     isAlgebraicSpace_pullback B S hS Ω.ι f hΩ.1 hY hX
   have hsnd : IsOpenImmersion B S hS (pullback.snd Ω.ι f) :=
     isOpenImmersion_snd_of_isPullback B S hS (IsPullback.of_hasPullback Ω.ι f) hΩ.2
@@ -216,7 +217,7 @@ theorem isEtaleAt_of_isEtale_pullback_fst (hX : IsAlgebraicSpace B S hS X)
     (f : Y ⟶ X) (h : IsEtale B S hS (pullback.fst Ω.ι f)) (y : points B S hS Y)
     (hy : pointsMap B S hS Y f y ∈ Set.range (pointsMap B S hS Ω.toFunctor Ω.ι)) :
     IsEtaleAt B S hS f y := by
-  have hP : IsAlgebraicSpace B S hS (pullback Ω.ι f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback Ω.ι f) :=
     isAlgebraicSpace_pullback B S hS Ω.ι f hΩ.1 hY hX
   have hsnd : IsOpenImmersion B S hS (pullback.snd Ω.ι f) :=
     isOpenImmersion_snd_of_isPullback B S hS (IsPullback.of_hasPullback Ω.ι f) hΩ.2
@@ -517,14 +518,14 @@ theorem mem_range_of_isFinite_pullback_snd (hX : IsAlgebraicSpace B S hS X)
   set w₁ := pullback.fst π X₁.ι with hw₁def
   set w₂ := pullback.snd π X₁.ι with hw₂def
   have hsqW : IsPullback w₁ w₂ π X₁.ι := IsPullback.of_hasPullback π X₁.ι
-  have hWalg : IsAlgebraicSpace B S hS (pullback π X₁.ι) :=
+  have hWalg : IsAlgebraicSpace B S hS (Limits.pullback π X₁.ι) :=
     isAlgebraicSpace_pullback B S hS π X₁.ι hY hX₁.1 hX
   have hw₁ : IsOpenImmersion B S hS w₁ :=
     isOpenImmersion_snd_of_isPullback B S hS hsqW.flip hX₁.2
   set m := pullback.fst w₁ j with hmdef
   set a := pullback.snd w₁ j with hadef
   have hsqA : IsPullback m a w₁ j := IsPullback.of_hasPullback w₁ j
-  have hAalg : IsAlgebraicSpace B S hS (pullback w₁ j) :=
+  have hAalg : IsAlgebraicSpace B S hS (Limits.pullback w₁ j) :=
     isAlgebraicSpace_pullback B S hS w₁ j hWalg hUalg hY
   have hm : IsOpenImmersion B S hS m := isOpenImmersion_snd_of_isPullback B S hS hsqA.flip hj
   have hmdense : DenseRange (pointsMap B S hS _ m) :=
@@ -532,7 +533,7 @@ theorem mem_range_of_isFinite_pullback_snd (hX : IsAlgebraicSpace B S hS X)
   have hpaste : IsPullback a (m ≫ w₂) p X₁.ι := by
     have h := (hsqA.paste_horiz hsqW.flip).flip
     rwa [hjπ] at h
-  have hPalg : IsAlgebraicSpace B S hS (pullback p X₁.ι) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback p X₁.ι) :=
     isAlgebraicSpace_pullback B S hS p X₁.ι hUalg hX₁.1 hX
   have hclosed : UniversallyClosed B S hS (m ≫ w₂) := by
     rw [← hpaste.isoPullback_hom_snd]
@@ -950,18 +951,18 @@ theorem exists_cover_of_openSubspace_cover (hY : IsAlgebraicSpace B S hS Y)
       hcpint'
   have hf'oi : IsOpenImmersion B S hS f' :=
     isOpenImmersion_snd_of_isPullback B S hS hsq.flip hVp.2
-  have hPalg : IsAlgebraicSpace B S hS (pullback ν j) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback ν j) :=
     isAlgebraicSpace_pullback B S hS ν j hY' hUalg hY
   have hfstoi : IsOpenImmersion B S hS (pullback.fst ν j) :=
     isOpenImmersion_snd_of_isPullback B S hS (IsPullback.of_hasPullback ν j).flip hj
   have hsndint : IsIntegralHom B S hS (pullback.snd ν j) :=
     isIntegralHom_of_isPullback B S hS (IsPullback.of_hasPullback ν j) hνint
-  have hPrep : (pullback ν j).IsRepresentable := by
+  have hPrep : (Limits.pullback ν j).IsRepresentable := by
     obtain ⟨hrep, -⟩ :=
       (isIntegralHom_iff_representable B S hS (pullback.snd ν j) hPalg hUalg).1 hsndint
-    exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hrep
+    exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hrep
   have _ := hPrep
-  set eP : yoneda.obj (pullback ν j).reprX ≅ pullback ν j := (pullback ν j).reprW with hePdef
+  set eP : yoneda.obj (Limits.pullback ν j).reprX ≅ Limits.pullback ν j := (Limits.pullback ν j).reprW with hePdef
   have hcovY : Set.range (pointsMap B S hS (yoneda.obj U) j) ∪
       Set.range (pointsMap B S hS Vp.toFunctor Vp.ι) = Set.univ := by
     refine Set.eq_univ_of_forall fun y => ?_
@@ -972,7 +973,7 @@ theorem exists_cover_of_openSubspace_cover (hY : IsAlgebraicSpace B S hS Y)
   set Wfam : ULift.{u} Bool → BigFppfOver B S hS := fun b =>
     match b with
     | ⟨false⟩ => (ZV ⨿ O'.toFunctor.reprX)
-    | ⟨true⟩ => (pullback ν j).reprX
+    | ⟨true⟩ => (Limits.pullback ν j).reprX
   set kfam : ∀ b, yoneda.obj (Wfam b) ⟶ Y' := fun b =>
     match b with
     | ⟨false⟩ => f'
@@ -1000,17 +1001,17 @@ theorem exists_cover_of_openSubspace_cover (hY : IsAlgebraicSpace B S hS Y)
     refine Set.eq_univ_of_forall fun y' => ?_
     rcases hcoverY' y' with ⟨w, hw⟩ | ⟨w, hw⟩
     · exact Set.mem_iUnion.2 ⟨⟨false⟩, w, hw⟩
-    · refine Set.mem_iUnion.2 ⟨⟨true⟩, pointsMap B S hS (pullback ν j) eP.inv w, ?_⟩
-      change pointsMap B S hS (yoneda.obj (pullback ν j).reprX) (eP.hom ≫ pullback.fst ν j)
-        (pointsMap B S hS (pullback ν j) eP.inv w) = y'
+    · refine Set.mem_iUnion.2 ⟨⟨true⟩, pointsMap B S hS (Limits.pullback ν j) eP.inv w, ?_⟩
+      change pointsMap B S hS (yoneda.obj (Limits.pullback ν j).reprX) (eP.hom ≫ pullback.fst ν j)
+        (pointsMap B S hS (Limits.pullback ν j) eP.inv w) = y'
       rw [← pointsMap_comp_apply, eP.inv_hom_id_assoc]
       exact hw
   have hY'rep : Y'.IsRepresentable := by
     refine isRepresentable_of_isOpenImmersion_cover B S hS hY'.isSheaf
       (ι := ULift.{u} Bool) ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
-      (μ := max ((BigFppfOver.toScheme B S hS).obj (ZV ⨿ O'.toFunctor.reprX)).size
-        ((BigFppfOver.toScheme B S hS).obj (pullback ν j).reprX).size)
-      (max_lt (ZV ⨿ O'.toFunctor.reprX).left.property (pullback ν j).reprX.left.property)
+      (μ := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (ZV ⨿ O'.toFunctor.reprX)))
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Limits.pullback ν j).reprX)))
+      (max_lt (ZV ⨿ O'.toFunctor.reprX).left.property (Limits.pullback ν j).reprX.left.property)
       (W := Wfam) ?_ kfam hkoi hkcov
     intro b
     rcases b with ⟨_ | _⟩
@@ -1101,7 +1102,7 @@ theorem exists_cover_of_openSubspace_cover (hY : IsAlgebraicSpace B S hS Y)
             rw [← Category.assoc, hsq.w, Category.assoc]
           rw [heq]
           exact hcpfac'
-      · refine ⟨(pullback ν j).reprX, eP.hom ≫ pullback.fst ν j ≫ eY'.inv,
+      · refine ⟨(Limits.pullback ν j).reprX, eP.hom ≫ pullback.fst ν j ≫ eY'.inv,
           pointsMap B S hS _ eP.inv w, ?_, ?_, ?_⟩
         · exact isOpenImmersion_comp B S hS _ _ (isOpenImmersion_of_isIso B S hS _)
             (isOpenImmersion_comp B S hS _ _ hfstoi (isOpenImmersion_of_isIso B S hS _))
@@ -1293,8 +1294,8 @@ theorem exists_affine_chart_through {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       exact Set.mem_iUnion.2 ⟨t, ⟨t, (hOmem t).1, rfl⟩⟩)
   let I := {t // t ∈ s}
   let Yf : I → Scheme.{u} := fun i => (O i.val : T.Opens).toScheme
-  let a' : (∐ Yf) ⟶ T := Sigma.desc fun i => (O i.val : T.Opens).ι
-  have hAsmall : (∐ Yf).size < B.cutoff := by
+  let a' : (∐ Yf) ⟶ T := Limits.Sigma.desc fun i => (O i.val : T.Opens).ι
+  have hAsmall : (AlgebraicGeometry.Scheme.size (∐ Yf)) < B.cutoff := by
     apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       Cardinal.mk_le_aleph0 Yf
     exact fun i => Scheme.size_lt_of_isOpenImmersion ((O i.val : T.Opens).ι) W.left.property
@@ -1453,3 +1454,4 @@ end Tag
 end AlgebraicGeometry.Space
 
 end
+end Stacks

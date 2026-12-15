@@ -92,7 +92,7 @@ hypothesis — for which the source uses the limit argument of [Stacks, Tag 09MW
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 
 universe u
@@ -122,7 +122,7 @@ theorem isQuasiAffine_iff_isAmple_modulePullback_unitModule :
 schemes inducing a homeomorphism of underlying spaces, quasi-affineness of `X` gives
 quasi-affineness of `Z`: a closed immersion is an affine morphism, so
 `AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom` applies. -/
-theorem isQuasiAffine_of_isQuasiAffine [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+theorem isQuasiAffine_of_isQuasiAffine [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (hX : X.IsQuasiAffine) : Z.IsQuasiAffine :=
   have := hX
   Scheme.IsQuasiAffine.of_isAffineHom i
@@ -142,7 +142,7 @@ theorem isQuasiAffine_of_isQuasiAffine_source [IsClosedImmersion i] [Surjective 
 homeomorphism of underlying topological spaces — that is, a closed immersion surjective on
 points. Then `X` is quasi-affine if and only if `Z` is quasi-affine. -/
 @[stacks 0B7K]
-theorem isQuasiAffine_iff_isQuasiAffine [IsClosedImmersion i] [Surjective i] [IsNoetherian X] :
+theorem isQuasiAffine_iff_isQuasiAffine [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X] :
     X.IsQuasiAffine ↔ Z.IsQuasiAffine :=
   ⟨isQuasiAffine_of_isQuasiAffine i, isQuasiAffine_of_isQuasiAffine_source i⟩
 
@@ -161,7 +161,7 @@ theorem isQuasiAffine_of_sectionsLiftAfterPower [IsClosedImmersion i] [Surjectiv
 /-- **`X` quasi-affine `⟺` `Z` quasi-affine, through
 `Stacks.AmpleClosedImmersion.SectionsLiftAfterPower` for `𝒪_X`.** -/
 theorem isQuasiAffine_iff_of_sectionsLiftAfterPower [IsClosedImmersion i] [Surjective i]
-    [IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X]
     (hlift : Stacks.AmpleClosedImmersion.SectionsLiftAfterPower i (unitModule X)) :
     X.IsQuasiAffine ↔ Z.IsQuasiAffine :=
   ⟨isQuasiAffine_of_isQuasiAffine i, isQuasiAffine_of_sectionsLiftAfterPower i hlift⟩
@@ -216,7 +216,7 @@ theorem not_isIso_dualNumberThickening : ¬ IsIso dualNumberThickening := by
 isomorphism.** `Spec(ℤ/4)` is Noetherian, `Stacks.AmpleSurjectiveThickening.dualNumberThickening`
 is a surjective closed immersion onto it, and it is not an isomorphism. -/
 theorem dualNumberThickening_hypotheses :
-    IsNoetherian (Spec (CommRingCat.of (ZMod 4))) ∧
+    AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of (ZMod 4))) ∧
       IsClosedImmersion dualNumberThickening ∧ Surjective dualNumberThickening ∧
       ¬ IsIso dualNumberThickening :=
   ⟨inferInstance, inferInstance, inferInstance, not_isIso_dualNumberThickening⟩

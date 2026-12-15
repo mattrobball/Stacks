@@ -112,10 +112,10 @@ theorem isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_of_cover {X Y : Sch
   obtain ⟨I, s, hI, hs⟩ :=
     Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian
       (EtaleModules.{u, r} Λ X) J
-  refine Functor.isIso_rightDerivedUnit_app_of_quasiIso_map.{max (u + 1) r} _ _ _ s hI ?_
+  refine CategoryTheory.Functor.isIso_rightDerivedUnit_app_of_quasiIso_map.{max (u + 1) r} _ _ _ s hI ?_
   refine quasiIso_of_quasiIso_etaleModuleRestriction Λ j hcov _ fun i ↦ ?_
   have := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (hpb i)
-  have hloc := Functor.quasiIso_map_of_isIso_rightDerivedUnit_app_Q.{max (u + 1) r}
+  have hloc := CategoryTheory.Functor.quasiIso_map_of_isIso_rightDerivedUnit_app_Q.{max (u + 1) r}
     (etaleModuleDirectImage.{u, r} Λ (fU i)) _
     (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (fU i))
     (((etaleModuleRestriction.{u, r} Λ (pX i)).mapHomologicalComplex (ComplexShape.up ℤ)).map s)

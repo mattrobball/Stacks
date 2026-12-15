@@ -53,31 +53,33 @@ morphisms compose.
 * [Stacks Project, Tag 07PV](https://stacks.math.columbia.edu/tag/07PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine Noetherian presentation of a completed local ring, pushed forward along an open
 immersion `j : X ⟶ Y` carrying `x` to `y`. The diagram and the limit are unchanged; only the
 structure morphisms are post-composed with `j`, and the completed local ring at `y` is identified
 with the one at `x`. -/
 private theorem exists_cofiltered_smooth_limit_presentation_specCompletedStalk_of_isOpenImmersion
-    {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] [IsAffine X] [IsNoetherian X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
     (x : X) (y : Y) (hj : j x = y) (hG : IsGRing (X.presheaf.stalk x)) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I)
-      (D : I ⥤ Scheme.{u})
+      (D : I ⥤ AlgebraicGeometry.Scheme.{u})
       (p : D ⟶ (Functor.const I).obj Y)
       (c : Cone D) (_ : IsLimit c)
-      (e : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (Y.presheaf.stalk y))
+      (e : AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion (maximalIdeal (Y.presheaf.stalk y))
         (Y.presheaf.stalk y))) ≅ c.pt),
-      (∀ i, IsAffine (D.obj i)) ∧
-      (∀ i, Smooth (p.app i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
+      (∀ i, AlgebraicGeometry.Smooth (p.app i)) ∧
       (∀ i, e.hom ≫ c.π.app i ≫ p.app i =
-        Spec.map (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk y)
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk y)
           (AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y)))) ≫
         Y.fromSpecStalk y) := by
   subst hj
@@ -85,21 +87,21 @@ private theorem exists_cofiltered_smooth_limit_presentation_specCompletedStalk_o
     exists_cofiltered_smooth_limit_presentation_specCompletedStalk x hG
   let φ : AdicCompletion (maximalIdeal (Y.presheaf.stalk (j x))) (Y.presheaf.stalk (j x)) ≃+*
       AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) :=
-    RingEquiv.ofBijective (j.completionMapAt rfl)
+    RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.completionMapAt j rfl))
       (Scheme.Hom.bijective_completionMapAt_of_isIso_stalkMap j rfl)
-  let specIso : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (Y.presheaf.stalk (j x)))
+  let specIso : AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion (maximalIdeal (Y.presheaf.stalk (j x)))
         (Y.presheaf.stalk (j x)))) ≅
-      Spec (CommRingCat.of (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
+      AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
         (X.presheaf.stalk x))) :=
-    asIso (Spec.map φ.toCommRingCatIso.inv)
+    asIso (AlgebraicGeometry.Spec.map φ.toCommRingCatIso.inv)
   refine ⟨I, hI, hcof, D, pp ≫ (Functor.const I).map j, c, hc, specIso ≪≫ e, haff,
     fun i => ?_, fun i => ?_⟩
   · have := hsm i
-    change Smooth (pp.app i ≫ j)
+    change AlgebraicGeometry.Smooth (pp.app i ≫ j)
     infer_instance
   · have hgeo : X.fromSpecStalk x ≫ j =
-        Spec.map (j.stalkMap x) ≫ Y.fromSpecStalk (j x) :=
-      (Scheme.SpecMap_stalkMap_fromSpecStalk j (x := x)).symm
+        AlgebraicGeometry.Spec.map (j.stalkMap x) ≫ Y.fromSpecStalk (j x) :=
+      (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk j (x := x)).symm
     have hring : j.stalkMap x ≫ CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
           (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))) ≫
           φ.toCommRingCatIso.inv =
@@ -108,23 +110,23 @@ private theorem exists_cofiltered_smooth_limit_presentation_specCompletedStalk_o
             (Y.presheaf.stalk (j x)))) := by
       refine CommRingCat.hom_ext (RingHom.ext fun a => ?_)
       have ha : φ (algebraMap (Y.presheaf.stalk (j x)) _ a) =
-          algebraMap (X.presheaf.stalk x) _ (j.stalkHomAt rfl a) :=
-        RingHom.congr_fun (adicCompletionMap_comp_algebraMap (j.stalkHomAt rfl)
+          algebraMap (X.presheaf.stalk x) _ ((AlgebraicGeometry.Scheme.Hom.stalkHomAt j rfl a)) :=
+        RingHom.congr_fun (adicCompletionMap_comp_algebraMap ((AlgebraicGeometry.Scheme.Hom.stalkHomAt j rfl))
           (maximalIdeal (Y.presheaf.stalk (j x))) (maximalIdeal (X.presheaf.stalk x))
           (IsLocalRing.map_maximalIdeal_le _)) a
-      have hhom : (j.stalkMap x).hom a = j.stalkHomAt rfl a := by
+      have hhom : (j.stalkMap x).hom a = (AlgebraicGeometry.Scheme.Hom.stalkHomAt j rfl a) := by
         simp [Scheme.Hom.stalkHomAt, TopCat.Presheaf.stalkCongr_hom]
       change φ.symm (algebraMap (X.presheaf.stalk x) _ ((j.stalkMap x).hom a)) = _
       rw [hhom, ← ha, φ.symm_apply_apply]
       rfl
     have main : specIso.hom ≫ (e.hom ≫ c.π.app i ≫ pp.app i) ≫ j =
-        Spec.map (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk (j x))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk (j x))
           (AdicCompletion (maximalIdeal (Y.presheaf.stalk (j x)))
             (Y.presheaf.stalk (j x))))) ≫ Y.fromSpecStalk (j x) := by
       rw [hcompat i, Category.assoc, hgeo]
       simp only [specIso, asIso_hom]
-      rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
-      exact congrArg (fun f => Spec.map f ≫ Y.fromSpecStalk (j x)) hring
+      rw [← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg (fun f => AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk (j x)) hring
     change (specIso.hom ≫ e.hom) ≫ c.π.app i ≫ pp.app i ≫ j = _
     rw [← main]
     simp only [Category.assoc]
@@ -136,26 +138,26 @@ affine schemes, each smooth over `S`, and the limit projections composed with th
 structure morphisms all agree with the canonical morphism
 `Spec 𝒪^∧_{S, s} ⟶ Spec 𝒪_{S, s} ⟶ S`. -/
 public theorem exists_cofiltered_smooth_limit_presentation_specCompletedStalk_of_isLocallyNoetherian
-    {S : Scheme.{u}} [IsLocallyNoetherian S] (s : S)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (s : S)
     (hG : IsGRing (S.presheaf.stalk s)) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I)
-      (D : I ⥤ Scheme.{u})
+      (D : I ⥤ AlgebraicGeometry.Scheme.{u})
       (p : D ⟶ (Functor.const I).obj S)
       (c : Cone D) (_ : IsLimit c)
-      (e : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
+      (e : AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
         (S.presheaf.stalk s))) ≅ c.pt),
-      (∀ i, IsAffine (D.obj i)) ∧
-      (∀ i, Smooth (p.app i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
+      (∀ i, AlgebraicGeometry.Smooth (p.app i)) ∧
       (∀ i, e.hom ≫ c.π.app i ≫ p.app i =
-        Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
           (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
         S.fromSpecStalk s) := by
-  obtain ⟨V, hV, hsV, -⟩ := exists_isAffineOpen_mem_and_subset (X := S) (x := s) (U := ⊤) trivial
-  have : IsAffine V.toScheme := hV
-  have : IsNoetherian V.toScheme := IsNoetherian.mk
+  obtain ⟨V, hV, hsV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := s) (U := ⊤) trivial
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := AlgebraicGeometry.IsNoetherian.mk
   have hGV : IsGRing (V.toScheme.presheaf.stalk (⟨s, hsV⟩ : V.toScheme)) := by
     let eV : S.presheaf.stalk s ≃+* V.toScheme.presheaf.stalk (⟨s, hsV⟩ : V.toScheme) :=
-      (Scheme.Opens.stalkIso V ⟨s, hsV⟩).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Opens.stalkIso V ⟨s, hsV⟩).symm.commRingCatIsoToRingEquiv
     let _ : Algebra (S.presheaf.stalk s)
         (V.toScheme.presheaf.stalk (⟨s, hsV⟩ : V.toScheme)) := eV.toRingHom.toAlgebra
     have : Algebra.FiniteType (S.presheaf.stalk s)
@@ -169,3 +171,4 @@ public theorem exists_cofiltered_smooth_limit_presentation_specCompletedStalk_of
 end AlgebraicGeometry
 
 end
+end Stacks

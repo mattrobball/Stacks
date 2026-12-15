@@ -56,11 +56,11 @@ theorem bijective_stalkMap_transport {V W : Scheme.{u}} (p : V ⟶ W) (x : V) {w
 /-- A dominant morphism of integral schemes which is an isomorphism on residue fields at the
 generic point induces an isomorphism of function fields. -/
 theorem bijective_dominantFunctionFieldMap_of_residueFieldMap_isIso {V W : Scheme.{u}}
-    (p : V ⟶ W) [IsIntegral V] [IsIntegral W] [IsDominant p]
+    (p : V ⟶ W) [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W] [IsDominant p]
     (hres : IsIso (p.residueFieldMap (genericPoint V))) :
-    Function.Bijective (dominantFunctionFieldMap p) := by
+    Function.Bijective (AlgebraicGeometry.dominantFunctionFieldMap p) := by
   have hη : p.base (genericPoint V) = genericPoint W :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have : IsIso (W.residue (p.base (genericPoint V))) := by
     rw [hη]
     exact AlgebraicGeometry.isIso_residue_genericPoint W
@@ -89,8 +89,8 @@ theorem norm_eq_self_of_bijective {A B : Type u} [Field A] [Field B] (φ : A →
 
 /-! ### The lifted rational function -/
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f) (W : X.IdealSheafData)
-  (hW : IsIntegral W.subscheme)
+variable {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (W : X.IdealSheafData)
+  (hW : AlgebraicGeometry.IsIntegral W.subscheme)
 
 /-- The extension of function fields induced by the lift of an integral closed subscheme is an
 isomorphism. -/
@@ -98,7 +98,7 @@ theorem bijective_dominantFunctionFieldMap_envelopeSubschemeLiftMap :
     have := hW
     have := isIntegral_envelopeSubschemeLift f hcd W hW
     have := isDominant_envelopeSubschemeLiftMap f hcd W hW
-    Function.Bijective (dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)) := by
+    Function.Bijective (AlgebraicGeometry.dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)) := by
   intros
   exact bijective_dominantFunctionFieldMap_of_residueFieldMap_isIso _
     (envelopeSubschemeLiftMap_residueFieldMap_isIso f hcd W hW)
@@ -113,7 +113,7 @@ def envelopeRationalFunctionLift (g : (rationalFunctions W.subscheme)ˣ) :
   Units.map
     ((rationalFunctionsEquivFunctionField
             (envelopeSubschemeLift f hcd W hW).subscheme).val.symm.toRingHom.comp
-        ((dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)).comp
+        ((AlgebraicGeometry.dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)).comp
           (rationalFunctionsEquivFunctionField W.subscheme).val.toRingHom)).toMonoidHom g
 
 /-- The lifted rational function is, in the function field of the lift, the image of the
@@ -126,7 +126,7 @@ theorem rationalFunctionsEquivFunctionField_envelopeRationalFunctionLift
     (rationalFunctionsEquivFunctionField (envelopeSubschemeLift f hcd W hW).subscheme).val
         (envelopeRationalFunctionLift f hcd W hW g :
           rationalFunctions (envelopeSubschemeLift f hcd W hW).subscheme) =
-      dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)
+      AlgebraicGeometry.dominantFunctionFieldMap (envelopeSubschemeLiftMap f hcd W hW)
         ((rationalFunctionsEquivFunctionField W.subscheme).val
           (g : rationalFunctions W.subscheme)) := by
   intros
@@ -165,7 +165,7 @@ theorem properPushforward_principalDivisorPushforward_envelopeSubschemeLift
   set fV : V.subscheme.functionField :=
     (rationalFunctionsEquivFunctionField V.subscheme).val
       (envelopeRationalFunctionLift f hcd W hW g : rationalFunctions V.subscheme)
-  have hfVeq : fV = dominantFunctionFieldMap lift fW :=
+  have hfVeq : fV = AlgebraicGeometry.dominantFunctionFieldMap lift fW :=
     rationalFunctionsEquivFunctionField_envelopeRationalFunctionLift f hcd W hW g
   have hfVne : fV ≠ 0 := fun h ↦ (envelopeRationalFunctionLift f hcd W hW g).ne_zero
     ((rationalFunctionsEquivFunctionField V.subscheme).val.injective
@@ -196,7 +196,7 @@ theorem properPushforward_principalDivisorPushforward_envelopeSubschemeLift
   rw [hDV, hDW, properPushforward_principalDivisorCycle C sV sW hnV hDim lift hstruct fV hfVne]
   refine congrArg (principalDivisorCycle C sW hDim) ?_
   rw [hfVeq]
-  exact norm_eq_self_of_bijective (dominantFunctionFieldMap lift)
+  exact norm_eq_self_of_bijective (AlgebraicGeometry.dominantFunctionFieldMap lift)
     (bijective_dominantFunctionFieldMap_envelopeSubschemeLiftMap f hcd W hW) fW
 
 end Stacks.Chow

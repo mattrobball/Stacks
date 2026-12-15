@@ -55,7 +55,7 @@ that is what turns the local statement into the objectwise one.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry MonoidalCategory
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.AlgebraicGeometry MonoidalCategory
 
 universe w v₁ u₁ u v
 

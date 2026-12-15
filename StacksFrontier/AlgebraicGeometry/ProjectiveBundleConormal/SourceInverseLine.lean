@@ -118,12 +118,12 @@ the given one by `CategoryTheory.MonoidalCategory.reseatIso`.
 This is `reseat_whiskerRight` and `reseat_whiskerLeft` composed, the two conjugating factors
 meeting in the middle, and one `CategoryTheory.MonoidalCategory.tensorHom_def` to read the
 composite as a single tensor product. -/
-theorem reseat_tensorHom (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {A B D E : C}
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_tensorHom (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {A B D E : C}
     (f : A ⟶ B) (k : D ⟶ E) :
-    @MonoidalCategoryStruct.tensorHom C _ (reseat e ε).toMonoidalCategoryStruct _ _ _ _ f k =
-      (reseatIso e A D).inv ≫ (f ⊗ₘ k) ≫ (reseatIso e B E).hom := by
+    @MonoidalCategoryStruct.tensorHom C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct _ _ _ _ f k =
+      (Stacks.CategoryTheory.MonoidalCategory.reseatIso e A D).inv ≫ (f ⊗ₘ k) ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e B E).hom := by
   change (T.map f).app D ≫ (T.obj B).map k = _
-  rw [reseat_whiskerRight e f D, reseat_whiskerLeft e B k]
+  rw [Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerRight e f D, Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerLeft e B k]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
   rw [MonoidalCategory.tensorHom_def]
   simp only [Category.assoc]
@@ -140,17 +140,17 @@ left pins of `StacksFrontier.AlgebraicGeometry.ProjBundleInverseBaseChange.InvIs
 over `Stacks.SheafInternalHom.monoidalCategory`, to the structure
 `SheafOfModules.monoidalCategorySheafTensor` that the rest of the conormal construction of
 Tag 0B3V is stated over. One `reseat_tensorHom` and two cancellations. -/
-theorem reseat_pin (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {L₁ L₂ Y₁ Y₂ : C}
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_pin (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {L₁ L₂ Y₁ Y₂ : C}
     (δ : L₁ ⟶ L₂) (u : Y₁ ⟶ Y₂) {h₁ : L₁ ⊗ Y₁ ⟶ 𝟙_ C} {h₂ : L₂ ⊗ Y₂ ⟶ 𝟙_ C}
     {p₁ : (T.obj L₁).obj Y₁ ⟶ U} {p₂ : (T.obj L₂).obj Y₂ ⟶ U}
-    (hp₁ : h₁ = (reseatIso e L₁ Y₁).hom ≫ p₁ ≫ ε.inv)
-    (hp₂ : h₂ = (reseatIso e L₂ Y₂).hom ≫ p₂ ≫ ε.inv)
+    (hp₁ : h₁ = (Stacks.CategoryTheory.MonoidalCategory.reseatIso e L₁ Y₁).hom ≫ p₁ ≫ ε.inv)
+    (hp₂ : h₂ = (Stacks.CategoryTheory.MonoidalCategory.reseatIso e L₂ Y₂).hom ≫ p₂ ≫ ε.inv)
     (hpin : (δ ⊗ₘ u) ≫ h₂ = h₁) :
-    @MonoidalCategoryStruct.tensorHom C _ (reseat e ε).toMonoidalCategoryStruct _ _ _ _ δ u ≫
+    @MonoidalCategoryStruct.tensorHom C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct _ _ _ _ δ u ≫
       p₂ = p₁ := by
-  rw [reseat_tensorHom e ε δ u]
+  rw [Stacks.CategoryTheory.MonoidalCategory.reseat_tensorHom e ε δ u]
   rw [hp₁, hp₂] at hpin
-  refine (cancel_epi (reseatIso e L₁ Y₁).hom).mp ?_
+  refine (cancel_epi (Stacks.CategoryTheory.MonoidalCategory.reseatIso e L₁ Y₁).hom).mp ?_
   refine (cancel_mono ε.inv).mp ?_
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
   simp only [← Category.assoc] at hpin ⊢
@@ -201,7 +201,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
   (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+  (L : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
   [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- Moving a braiding across a conjugation and cancelling it against its partner, over a bare
@@ -237,24 +237,24 @@ constraints cancel by `Stacks.SheafOfModules.tensorSheafBraiding_trans_self` and
 cancels against itself. -/
 theorem negOneMulIso_eq_braiding :
     negOneMulIso 𝒪 h𝒪 L =
-      β_ (tensorPower 𝒪 h𝒪 L (-1)) L ≪≫ negOneMulIso' 𝒪 h𝒪 L := by
+      β_ (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L ≪≫ negOneMulIso' 𝒪 h𝒪 L := by
   refine Iso.ext ?_
-  have hb : (β_ (tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
-      (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1))).hom =
+  have hb : (β_ (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
+      (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1))).hom =
       (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪
-          (tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
-        (tensorSheafBraiding 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L).hom := by
+          (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
+        (tensorSheafBraiding 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom := by
     rw [Stacks.SheafOfModules.Invertible.tensorIso_eq_tensorObjIso,
       Stacks.SheafOfModules.Invertible.tensorIso_eq_tensorObjIso]
     exact Stacks.SheafOfModules.braiding_hom_eq 𝒪 h𝒪 _ _
-  have hs : (tensorSheafBraiding 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
-      (tensorSheafBraiding 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1))).hom = 𝟙 _ :=
+  have hs : (tensorSheafBraiding 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom ≫
+      (tensorSheafBraiding 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1))).hom = 𝟙 _ :=
     congrArg Iso.hom (tensorSheafBraiding_trans_self 𝒪 h𝒪 _ _)
-  exact braidAux (β_ (tensorPower 𝒪 h𝒪 L (-1)) L).hom
-    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1))).hom
-    (tensorSheafBraiding 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1))).hom
-    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L)
-    (tensorSheafBraiding 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L).hom
+  exact braidAux (β_ (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom
+    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1))).hom
+    (tensorSheafBraiding 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1))).hom
+    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L)
+    (tensorSheafBraiding 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).hom
     (negOneMulIso 𝒪 h𝒪 L).hom hb hs
 
 end Stacks.ProjBundleInverseBaseChange

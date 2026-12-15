@@ -446,7 +446,7 @@ theorem chernCapFamily_tensorObj_eq_binomialTransform (twist twistL : ChernCapOp
     (n : ℤ) (E L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (hrankE : PullbackPreservesRank E r)
-    (hrankEL : PullbackPreservesRank (Scheme.Modules.tensorObjRingedSpace X E L) r)
+    (hrankEL : PullbackPreservesRank (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X E L) r)
     (chernE chernEL : ChernClassCycleRule C r) (hfac : InvertibleChernCapDescends C sX L)
     (α : CycleGroup C sX n)
     (hcomm : ∀ i,
@@ -459,7 +459,7 @@ theorem chernCapFamily_tensorObj_eq_binomialTransform (twist twistL : ChernCapOp
           (firstChernCapStep C sX n L hfac i) =
         (ChernCapOperator.towerStep C sP twistL (bundleRelationDegree r n) i).comp
           (projectiveBundleTowerPullback C sX sP π hsP r hπ hfacπ n i))
-    (h0 : chernCapFamily C sX n (Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL chernEL α 0 =
+    (h0 : chernCapFamily C sX n (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL chernEL α 0 =
       chernCapFamily C sX n E r hrankE chernE α 0)
     (hrelE : alternatingTowerSum
       (ChernCapOperator.towerStep C sP twist (bundleRelationDegree r n)) r
@@ -469,7 +469,7 @@ theorem chernCapFamily_tensorObj_eq_binomialTransform (twist twistL : ChernCapOp
       (fun j => ChernCapOperator.towerStep C sP twist (bundleRelationDegree r n) j +
         ChernCapOperator.towerStep C sP twistL (bundleRelationDegree r n) j) r
       (towerPullback (projectiveBundleTowerPullback C sX sP π hsP r hπ hfacπ n)
-        (chernCapFamily C sX n (Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL
+        (chernCapFamily C sX n (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL
           chernEL α)) = 0)
     (huniq : ∀ d : (∀ j : ℕ, chowGroup C sX (n - (j : ℤ))), d 0 = 0 →
       alternatingTowerSum
@@ -478,7 +478,7 @@ theorem chernCapFamily_tensorObj_eq_binomialTransform (twist twistL : ChernCapOp
           (towerPullback (projectiveBundleTowerPullback C sX sP π hsP r hπ hfacπ n) d) = 0 →
         ∀ m ≤ r, d m = 0)
     {m : ℕ} (hm : m ≤ r) :
-    chernCapFamily C sX n (Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL chernEL α m =
+    chernCapFamily C sX n (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X E L) r hrankEL chernEL α m =
       binomialTransform (firstChernCapStep C sX n L hfac) r
         (chernCapFamily C sX n E r hrankE chernE α) m :=
   eq_binomialTransform_of_towerRelations (G := fun j : ℕ => chowGroup C sX (n - (j : ℤ)))

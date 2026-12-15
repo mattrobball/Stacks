@@ -39,9 +39,10 @@ field `k`.
 * [Stacks Project, Tag 0F0Q](https://stacks.math.columbia.edu/tag/0F0Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,6 +77,7 @@ theorem IsCField.of_finite (K : Type*) [Field K] [Finite K] : IsCField K 1 := by
   exact hprime.one_lt.ne' (Nat.dvd_one.1 hdvd)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Torsion
 
@@ -86,23 +88,23 @@ attribute [local instance] GeometricPoint.residueFieldAlgebra
 equivalence of Tag 04JQ has the stalk of `𝓖` as its underlying group; so it is a torsion group
 when `𝓖` is a torsion sheaf. -/
 theorem isAddTorsion_etaleContinuousGModuleEquivalence_functor_obj (B : BigEtaleSite.{u})
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (sbar : GeometricPoint (Spec (.of K)))
-    (G : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1})
-    (hG : torsionSheafProperty (SmallEtale.topology B (Spec (.of K)) hK) G) :
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
+    (G : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1})
+    (hG : torsionSheafProperty (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) G) :
     IsAddTorsion ((etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj
       G).obj.obj.V := by
   let Γ := GeometricPoint.absoluteGaloisGroup sbar
-  let e := continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} Γ
+  let e := CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} Γ
   let A := (abelianEtaleStalkEquivalence.{u, u + 1} B K hK sbar).functor.obj G
   let M := (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj G
-  let φ : (ContinuousGAddCommGrp.forget Γ).obj (e.functor.obj M) ≅
-      etaleStalk B (Spec (.of K)) hK sbar G.obj :=
-    (ContinuousGAddCommGrp.forget Γ).mapIso (e.counitIso.app A) ≪≫
+  let φ : (CategoryTheory.ContinuousGAddCommGrp.forget Γ).obj (e.functor.obj M) ≅
+      etaleStalk B (AlgebraicGeometry.Spec (.of K)) hK sbar G.obj :=
+    (CategoryTheory.ContinuousGAddCommGrp.forget Γ).mapIso (e.counitIso.app A) ≪≫
       (abelianEtaleStalkEquivalenceIso.{u, u + 1} B K hK sbar).app G
   intro m
-  let m' : (ContinuousGAddCommGrp.forget Γ).obj (e.functor.obj M) := m
+  let m' : (CategoryTheory.ContinuousGAddCommGrp.forget Γ).obj (e.functor.obj M) := m
   obtain ⟨n, hn, h⟩ := SmallEtale.exists_nsmul_eq_zero_etaleStalk.{u, u + 1}
-    B (Spec (.of K)) hK sbar G hG (φ.hom m')
+    B (AlgebraicGeometry.Spec (.of K)) hK sbar G hG (φ.hom m')
   refine isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨n, hn, ?_⟩
   have hinj : Function.Injective φ.hom := (AddCommGrpCat.mono_iff_injective _).1 inferInstance
   have : φ.hom (n • m') = φ.hom 0 := by rw [map_nsmul, h, map_zero]
@@ -115,20 +117,20 @@ and every `q ≥ 2`. -/
 theorem subsingleton_sheafH_spec_of_forall_brauer (K : Type u) [Field K]
     (hBr : ∀ (K' : Type u) [Field K'] [Algebra K K'] [Module.Finite K K']
       (y : BrauerGroup K'), y = 1)
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hF : torsionSheafProperty (Spec (.of K)).smallEtaleTopology F) (q : ℕ) (hq : 2 ≤ q) :
-    letI := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of K))
+    (F : Sheaf (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (hF : torsionSheafProperty (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology F) (q : ℕ) (hq : 2 ≤ q) :
+    letI := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of K))
     Subsingleton (Sheaf.H.{u + 1, u + 1} F q) := by
-  let := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of K))
-  let B := BigEtaleSite.containing (Spec (.of K))
-  have hK : B.Contains (Spec (.of K)) := BigEtaleSite.contains_containing _
+  let := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of K))
+  let B := BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := BigEtaleSite.contains_containing _
   let sbar := GeometricPoint.ofAlgebraicClosure K
   refine (subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology B K hK sbar F q).2 ?_
   refine Stacks.GaloisCohomology.isZero_continuousGroupCohomology_of_isAddTorsion.{u, u + 1} _ _
     (fun L _ y => forall_forall_brauerGroup_residueField_eq_one K (sbar.hom default) hBr L y)
     _ ?_ q hq
   refine isAddTorsion_etaleContinuousGModuleEquivalence_functor_obj B K hK sbar _ ?_
-  exact (SmallEtale.torsionSheafProperty_toEtaleSite_iff B (Spec (.of K)) hK F).2 hF
+  exact (SmallEtale.torsionSheafProperty_toEtaleSite_iff B (AlgebraicGeometry.Spec (.of K)) hK F).2 hF
 
 /-- **A finite field has cohomological dimension at most one.** Every finite extension of a
 finite field `k` is a finite field, hence a \(C_1\) field (`IsCField.of_finite`), hence has
@@ -137,9 +139,9 @@ vanishes in degrees `≥ 2` (`AlgebraicGeometry.subsingleton_sheafH_spec_of_fora
 @[sga "4½ Arcata 3.1.6" "special case"]
 theorem Scheme.etaleCohomologicalDimension_spec_le_one_of_finite (k : Type u) [Field k]
     [Finite k] :
-    letI := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of k))
-    Scheme.etaleCohomologicalDimension (Spec (.of k)) ≤ 1 := by
-  let := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of k))
+    letI := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of k))
+    Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of k)) ≤ 1 := by
+  let := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of k))
   refine Scheme.etaleCohomologicalDimension_le _ 1 fun F hF q hq => ?_
   have hq2 : 2 ≤ q := by
     have : (1 : ℕ∞) < q := hq
@@ -151,3 +153,4 @@ theorem Scheme.etaleCohomologicalDimension_spec_le_one_of_finite (k : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

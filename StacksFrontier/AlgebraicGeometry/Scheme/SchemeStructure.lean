@@ -40,6 +40,7 @@ itself.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -47,11 +48,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A **scheme structure** on a closed subset `Z` of a scheme `X`: a closed subscheme of `X`
 whose underlying set is `Z`, recorded by an ideal sheaf `ideal` on `X` whose support is `Z`. -/
 @[ega "I 4.1.3"]
-structure SchemeStructure (X : Scheme.{u}) (Z : Closeds X) where
+structure SchemeStructure (X : AlgebraicGeometry.Scheme.{u}) (Z : Closeds X) where
   /-- The ideal sheaf cutting out the closed subscheme. -/
   ideal : X.IdealSheafData
   /-- The underlying closed subset of the closed subscheme is `Z`. -/
@@ -61,15 +63,15 @@ add_to_stacks 01J4 "scheme structure on Z" AlgebraicGeometry.Scheme.SchemeStruct
 
 namespace SchemeStructure
 
-variable {X : Scheme.{u}} {Z : Closeds X} (S : X.SchemeStructure Z)
+variable {X : AlgebraicGeometry.Scheme.{u}} {Z : Closeds X} (S : (AlgebraicGeometry.Scheme.SchemeStructure X Z))
 
 /-- Two scheme structures on `Z` with the same ideal sheaf are equal. -/
 @[ext]
-theorem ext {S T : X.SchemeStructure Z} (h : S.ideal = T.ideal) : S = T := by
+theorem ext {S T : (AlgebraicGeometry.Scheme.SchemeStructure X Z)} (h : S.ideal = T.ideal) : S = T := by
   cases S; cases T; subst h; rfl
 
 /-- The closed subscheme of `X` underlying a scheme structure on `Z`. -/
-noncomputable def toScheme : Scheme.{u} :=
+noncomputable def toScheme : AlgebraicGeometry.Scheme.{u} :=
   S.ideal.subscheme
 
 /-- The closed immersion into `X` of the closed subscheme underlying a scheme structure
@@ -78,55 +80,56 @@ noncomputable def ι : S.toScheme ⟶ X :=
   S.ideal.subschemeι
 
 /-- The morphism `ι` of a scheme structure is a closed immersion. -/
-instance isClosedImmersion_ι : IsClosedImmersion S.ι :=
-  inferInstanceAs (IsClosedImmersion S.ideal.subschemeι)
+instance isClosedImmersion_ι : AlgebraicGeometry.IsClosedImmersion S.ι :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion S.ideal.subschemeι)
 
 /-- **The underlying set of a scheme structure on `Z` is `Z`.** -/
 @[simp]
 theorem range_ι : Set.range S.ι = (Z : Set X) := by
   change Set.range S.ideal.subschemeι = (Z : Set X)
-  rw [IdealSheafData.range_subschemeι, S.support_eq]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, S.support_eq]
 
 end SchemeStructure
 
 /-- **Every closed immersion into `X` with image `Z` is a scheme structure on `Z`.** Given a
 closed immersion `i : W ⟶ X` whose set-theoretic image is `Z`, there is a scheme structure `S` on
 `Z` and an isomorphism `W ≅ S.toScheme` over `X`. -/
-theorem exists_schemeStructure_of_isClosedImmersion {X W : Scheme.{u}} (i : W ⟶ X)
-    [IsClosedImmersion i] {Z : Closeds X} (hZ : Set.range i = (Z : Set X)) :
-    ∃ (S : X.SchemeStructure Z) (e : W ≅ S.toScheme), e.hom ≫ S.ι = i := by
-  let S : X.SchemeStructure Z :=
-    ⟨i.ker, Closeds.ext (by rw [Scheme.Hom.support_ker, hZ, Z.isClosed.closure_eq])⟩
-  have hker : S.ι.ker = i.ker := IdealSheafData.ker_subschemeι S.ideal
-  have : IsIso (IsClosedImmersion.lift S.ι i hker.le) := IsClosedImmersion.isIso_lift S.ι i hker
-  exact ⟨S, asIso (IsClosedImmersion.lift S.ι i hker.le),
-    IsClosedImmersion.lift_fac S.ι i hker.le⟩
+theorem exists_schemeStructure_of_isClosedImmersion {X W : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] {Z : Closeds X} (hZ : Set.range i = (Z : Set X)) :
+    ∃ (S : (AlgebraicGeometry.Scheme.SchemeStructure X Z)) (e : W ≅ S.toScheme), e.hom ≫ S.ι = i := by
+  let S : (AlgebraicGeometry.Scheme.SchemeStructure X Z) :=
+    ⟨i.ker, Closeds.ext (by rw [AlgebraicGeometry.Scheme.Hom.support_ker, hZ, Z.isClosed.closure_eq])⟩
+  have hker : S.ι.ker = i.ker := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι S.ideal
+  have : IsIso (AlgebraicGeometry.IsClosedImmersion.lift S.ι i hker.le) := AlgebraicGeometry.IsClosedImmersion.isIso_lift S.ι i hker
+  exact ⟨S, asIso (AlgebraicGeometry.IsClosedImmersion.lift S.ι i hker.le),
+    AlgebraicGeometry.IsClosedImmersion.lift_fac S.ι i hker.le⟩
 
 /-- **The reduced induced scheme structure on a closed subset `Z` of `X`:** the closed subscheme
 cut out by the vanishing ideal sheaf of `Z`. -/
 @[stacks 01J4 "the reduced induced scheme structure on Z", ega "I 5.5.4", ega "IV 4.9.4"]
-noncomputable def reducedInduced {X : Scheme.{u}} (Z : Closeds X) : X.SchemeStructure Z :=
-  ⟨IdealSheafData.vanishingIdeal Z, Closeds.ext (IdealSheafData.coe_support_vanishingIdeal Z)⟩
+noncomputable def reducedInduced {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X) : (AlgebraicGeometry.Scheme.SchemeStructure X Z) :=
+  ⟨AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z, Closeds.ext (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z)⟩
 
 /-- The reduced induced scheme structure is reduced. -/
-instance isReduced_reducedInduced {X : Scheme.{u}} (Z : Closeds X) :
-    IsReduced (reducedInduced Z).toScheme :=
-  inferInstanceAs (IsReduced (IdealSheafData.vanishingIdeal Z).subscheme)
+instance isReduced_reducedInduced {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X) :
+    AlgebraicGeometry.IsReduced (reducedInduced Z).toScheme :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme)
 
 /-- **A reduced scheme structure on `Z` is the reduced induced one.** -/
-theorem SchemeStructure.eq_reducedInduced {X : Scheme.{u}} {Z : Closeds X}
-    (S : X.SchemeStructure Z) [IsReduced S.toScheme] : S = reducedInduced Z := by
-  have : IsReduced S.ideal.subscheme := inferInstanceAs (IsReduced S.toScheme)
+theorem SchemeStructure.eq_reducedInduced {X : AlgebraicGeometry.Scheme.{u}} {Z : Closeds X}
+    (S : (AlgebraicGeometry.Scheme.SchemeStructure X Z)) [AlgebraicGeometry.IsReduced S.toScheme] : S = reducedInduced Z := by
+  have : AlgebraicGeometry.IsReduced S.ideal.subscheme := inferInstanceAs (AlgebraicGeometry.IsReduced S.toScheme)
   exact SchemeStructure.ext
     (IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme S.ideal Z S.support_eq)
 
 /-- **The reduction `X_red` of `X` is the reduced induced scheme structure on all of `X`.** -/
 @[ega "I 5.1.3" "partial"]
-theorem reduction_eq_reducedInduced_top (X : Scheme.{u}) :
-    X.reduction = (reducedInduced (⊤ : Closeds X)).toScheme := by
-  change X.nilradical.subscheme = (IdealSheafData.vanishingIdeal (⊤ : Closeds X)).subscheme
-  rw [IdealSheafData.vanishingIdeal_top]
+theorem reduction_eq_reducedInduced_top (X : AlgebraicGeometry.Scheme.{u}) :
+    (reduction X) = (reducedInduced (⊤ : Closeds X)).toScheme := by
+  change X.nilradical.subscheme = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X)).subscheme
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top]
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

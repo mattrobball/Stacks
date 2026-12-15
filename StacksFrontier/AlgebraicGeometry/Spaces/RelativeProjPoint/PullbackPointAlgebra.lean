@@ -45,15 +45,17 @@ it an isomorphism of restriction data.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (situationAlgebra)
 
 universe u m
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The transposed units along a composite commute with the transposed units along a further
 morphism.**  For adjunctions `a_g`, `a_p`, `a_q`, `a_{p'}`, `a_{q'}` and comparisons of right
@@ -76,14 +78,14 @@ theorem homEquiv_symm_unitTranspose_comp {C₀ C₁ C₂ C₃ : Type*} [Category
         Rφ.map ((ap'.homEquiv _ _).symm (unitTranspose ag aq' Rp' ep'g A)) := by
   have hc' := congrArg (ap.homEquiv _ _).symm
     (unitTranspose_comp Rp Rφ Rp' ag aq aq' epg eφp ep'g eφq h A)
-  rw [homEquiv_naturality_right_symm] at hc'
+  rw [Adjunction.homEquiv_naturality_right_symm] at hc'
   rw [← hc']
   have hu : ap'.unit.app (Lg.obj A) ≫ Rp'.map ((ap'.homEquiv _ _).symm
       (unitTranspose ag aq' Rp' ep'g A)) = unitTranspose ag aq' Rp' ep'g A :=
     (ap'.homEquiv_unit _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
   have hn := eφp.inv.naturality ((ap'.homEquiv _ _).symm (unitTranspose ag aq' Rp' ep'g A))
   simp only [Functor.comp_map] at hn
-  conv_lhs => rw [← hu, Category.assoc, hn, ← Category.assoc, homEquiv_naturality_right_symm]
+  conv_lhs => rw [← hu, Category.assoc, hn, ← Category.assoc, Adjunction.homEquiv_naturality_right_symm]
   rfl
 
 /-- **Transposes of a natural square.**  For an adjunction `L ⊣ G`, functors `P`, `Q`, `M` and a
@@ -99,13 +101,13 @@ theorem homEquiv_symm_square {C D E E' : Type*} [Category* C] [Category* D] [Cat
     (hc₂ : c₂ = (adj.homEquiv _ _).symm (P.map r₂ ≫ Z.app b₂)) :
     L.map (P.map x) ≫ c₂ = c₁ ≫ Q.map y := by
   subst hc₁ hc₂
-  rw [← homEquiv_naturality_left_symm, ← homEquiv_naturality_right_symm, ← Category.assoc,
+  rw [← Adjunction.homEquiv_naturality_left_symm, ← Adjunction.homEquiv_naturality_right_symm, ← Category.assoc,
     ← P.map_comp, h, P.map_comp, Category.assoc, Category.assoc]
   congr 2
   exact Z.naturality y
 
 /-- If `x ≫ c = c' ≫ y` with `c` and `c'` invertible, then `c'⁻¹ ≫ x = y ≫ c⁻¹`. -/
-theorem _root_.CategoryTheory.inv_comp_eq_comp_inv_of_comp_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.inv_comp_eq_comp_inv_of_comp_eq {C : Type*} [Category* C]
     {a b c₀ d : C} {x : a ⟶ b} {c : b ⟶ d} {c' : a ⟶ c₀} {y : c₀ ⟶ d} [IsIso c] [IsIso c']
     (h : x ≫ c = c' ≫ y) : inv c' ≫ x = y ≫ inv c := by
   rw [IsIso.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, IsIso.hom_inv_id,
@@ -113,7 +115,7 @@ theorem _root_.CategoryTheory.inv_comp_eq_comp_inv_of_comp_eq {C : Type*} [Categ
 
 /-- Two commuting squares paste: if `σ ≫ r₂ = r₃ ≫ M σ'` and `c ≫ r = r₂ ≫ M c'`, then
 `(σ ≫ c) ≫ r = r₃ ≫ M (σ' ≫ c')`. -/
-theorem _root_.CategoryTheory.comp_comp_eq_of_squares {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.comp_comp_eq_of_squares {C D : Type*} [Category* C] [Category* D]
     (M : D ⥤ C) {a b c₀ : C} {a' b' c₀' : D} {σ : a ⟶ b} {c : b ⟶ c₀} {r : c₀ ⟶ M.obj c₀'}
     {r₂ : b ⟶ M.obj b'} {r₃ : a ⟶ M.obj a'} {σ' : a' ⟶ b'} {c' : b' ⟶ c₀'}
     (hσ : σ ≫ r₂ = r₃ ≫ M.map σ') (hc : c ≫ r = r₂ ≫ M.map c') :
@@ -121,7 +123,7 @@ theorem _root_.CategoryTheory.comp_comp_eq_of_squares {C D : Type*} [Category* C
   rw [Category.assoc, hc, ← Category.assoc, hσ, Category.assoc, Functor.map_comp]
 
 /-- Rewriting the two outer morphisms of a commuting square along equalities. -/
-theorem _root_.CategoryTheory.map_comp_eq_comp_of_eq {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.map_comp_eq_comp_of_eq {C D : Type*} [Category* C] [Category* D]
     (L : C ⥤ D) {a a' : C} {b b' : D} {x x' : a ⟶ a'} {c₁ : L.obj a ⟶ b} {c₂ : L.obj a' ⟶ b'}
     {y y' : b ⟶ b'} (hx : x = x') (hy : y = y') (h : L.map x' ≫ c₂ = c₁ ≫ y') :
     L.map x ≫ c₂ = c₁ ≫ y := by
@@ -131,8 +133,9 @@ theorem _root_.CategoryTheory.map_comp_eq_comp_of_eq {C D : Type*} [Category* C]
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Etale
 
@@ -160,7 +163,7 @@ theorem homEquiv_symm_gradedPullRestriction_comp (φ : P' ⟶ P) (p : P ⟶ X') 
             (smallEtaleRingedToposHom B S hS p')).homEquiv _ _).symm
             (gradedPullRestriction p' g q' hq' A)) := by
   subst hp hq hq'
-  exact Adjunction.homEquiv_symm_unitTranspose_comp _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.homEquiv_symm_unitTranspose_comp _ _ _ _ _ _ _ _ _ _
     (gradedAlgebraPushforwardCompIso_assoc B S hS φ p g) A
 
 end Etale
@@ -256,7 +259,7 @@ theorem pointComparison_square (A₁ : SheafOfModules.GradedAlgebra.{u, u}
             (pointHom_comp τ hf) A n) ≫
         (zariskiDirectImageNatTrans τ).app ((etalePointAlgebra A T' f').piece n)) :=
     fun _ _ _ _ => rfl
-  exact Adjunction.homEquiv_symm_square adj _ _ _ (zariskiDirectImageNatTrans τ)
+  exact CategoryTheory.Adjunction.homEquiv_symm_square adj _ _ _ (zariskiDirectImageNatTrans τ)
     (x.app n) (y.app n) _ _ (congrArg (fun k => SheafOfModules.GradedAlgebra.Hom.app k n) h) _ _
     (e A₁ f₁ f₁' hf₁) (e A₂ f₂ f₂' hf₂)
 
@@ -331,7 +334,7 @@ theorem pullbackEtalePointHom_comp_gradedPullRestriction
           (smallEtaleRingedToposHom B S hS
             (representedSpaceMap B S hS τ))).map
           (pullbackEtalePointHom g A σ T' (yoneda.map τ ≫ f)) :=
-  comp_comp_eq_of_squares _
+  CategoryTheory.comp_comp_eq_of_squares _
     (gradedPullRestriction_naturality (representedSpaceMap B S hS τ)
       (pointHom f) (pointHom (yoneda.map τ ≫ f)) (pointHom_comp τ rfl) σ.hom)
     (pointPullbackHom_comp_gradedPullRestriction g A τ f (yoneda.map τ ≫ f) rfl)
@@ -405,8 +408,8 @@ an equation of unital homomorphisms: the restriction map `(f ∘ τ)^*(g^*𝒜) 
 inverse of the comparison of `AlgebraicGeometry.Space.pointComparison`) followed by the inverse
 image of the comparison at `T`, is the comparison at `T'` followed by the restriction map
 `(g ∘ f ∘ τ)^*𝒜 ⟶ τ^*((g ∘ f)^*𝒜)`. -/
-theorem pullbackPointHom_restrict (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hA' : ∀ n, (A'.piece n).IsQuasicoherentOnSite) {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
+theorem pullbackPointHom_restrict (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hA' : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A'.piece n))) {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ X'.obj) (hτ : yoneda.map τ ≫ f ≫ g.hom = (yoneda.map τ ≫ f) ≫ g.hom) :
     haveI : ∀ n, IsIso ((@SheafOfModules.GradedAlgebra.UnitalHom.ofHomOfIsIso _ _ _ _ _ _
         (pointComparison A' τ f (yoneda.map τ ≫ f) rfl)
@@ -426,7 +429,7 @@ theorem pullbackPointHom_restrict (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite
           (pointComparison A τ (f ≫ g.hom) ((yoneda.map τ ≫ f) ≫ g.hom) hτ)
           (isIso_pointComparison_app A hA τ _ _ hτ 0)).inverse := by
   refine SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => ?_
-  exact @inv_comp_eq_comp_inv_of_comp_eq _ _ _ _ _ _ _ _ _ _
+  exact @CategoryTheory.inv_comp_eq_comp_inv_of_comp_eq _ _ _ _ _ _ _ _ _ _
     (isIso_pointComparison_app A hA τ _ _ hτ n) (isIso_pointComparison_app A' hA' τ f _ rfl n)
     (pullbackPointHom_comparison_app g A σ τ f hτ n)
 
@@ -435,3 +438,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

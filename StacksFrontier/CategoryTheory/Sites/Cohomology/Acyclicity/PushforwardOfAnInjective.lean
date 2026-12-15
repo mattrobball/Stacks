@@ -89,10 +89,10 @@ private lemma exists_extension_of_ext_one_eq_zero {A : Type u} [Category.{v} A] 
 private lemma additive_abelianInverseImage {C : Type u} [Category.{v} C] {D : Type u'}
     [Category.{v'} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w'))) :
-    (Sites.abelianInverseImage f).Additive := by
+    (CategoryTheory.Sites.abelianInverseImage f).Additive := by
   have : HasZeroObject (Sheaf K AddCommGrpCat.{w'}) := hasZeroObject_of_hasTerminal_object
   have : HasZeroObject (Sheaf J AddCommGrpCat.{w}) := hasZeroObject_of_hasTerminal_object
-  have : (Sites.abelianInverseImage f).PreservesZeroMorphisms :=
+  have : (CategoryTheory.Sites.abelianInverseImage f).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
   exact Functor.additive_of_preserves_binary_products _
 
@@ -104,7 +104,7 @@ private lemma isTorsionFree_abelianInverseImage {C : Type u} [Category.{v} C] {D
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
     (F : Sheaf K AddCommGrpCat.{w'})
     (hF : ∀ U, Module.IsTorsionFree ℤ (F.obj.obj U)) (U : Cᵒᵖ) :
-    Module.IsTorsionFree ℤ (((Sites.abelianInverseImage f).obj F).obj.obj U) := by
+    Module.IsTorsionFree ℤ (((CategoryTheory.Sites.abelianInverseImage f).obj F).obj.obj U) := by
   apply Module.IsTorsionFree.of_smul_eq_zero
   intro n y hy
   by_cases hn : n = 0
@@ -117,7 +117,7 @@ private lemma isTorsionFree_abelianInverseImage {C : Type u} [Category.{v} C] {D
       exact NatTrans.mono_of_mono_app _
     exact (sheafToPresheaf K AddCommGrpCat.{w'}).mono_of_mono_map hmono'
   have := additive_abelianInverseImage f
-  let L := Sites.abelianInverseImage f
+  let L := CategoryTheory.Sites.abelianInverseImage f
   have hm : Mono (((sheafToPresheaf J AddCommGrpCat.{w}).map (L.map (n • 𝟙 F))).app U) :=
     inferInstance
   have hi := (AddCommGrpCat.mono_iff_injective _).mp hm
@@ -131,7 +131,7 @@ sheafification of the sectionwise free abelian group, which is flat. -/
 private lemma isTorsionFree_freeAbelianSheaf {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{w}] (K : Sheaf J (Type w))
     (U : Cᵒᵖ) :
-    Module.IsTorsionFree ℤ (((Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) :=
+    Module.IsTorsionFree ℤ (((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) :=
   ModuleSheafCohomology.isTorsionFree_sheafify J (K.obj ⋙ AddCommGrpCat.free) (fun V ↦ by
     change Module.IsTorsionFree ℤ (FreeAddCommGroup (K.obj.obj V))
     exact Module.Flat.isTorsionFree) U
@@ -206,7 +206,7 @@ def abelianSheafNatIsoOfUnderlying {B : Type u} [Category.{v} B] [Preadditive B]
 
 section Acyclicity
 
-variable {X : RingedSite.{u, u, u}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -251,11 +251,11 @@ private lemma ext_eq_zero_of_abelianPushforward (T : Sheaf Y.J AddCommGrpCat.{w'
   apply ModuleSheafCohomology.ext_one_eq_zero_of_extension
   intro S hS hP m
   obtain ⟨g, hg⟩ := exists_extension_of_ext_one_eq_zero
-    (ShortComplex.ShortExact.map_of_exact hS (Sites.abelianInverseImage f.toToposHom)) _
+    (ShortComplex.ShortExact.map_of_exact hS (CategoryTheory.Sites.abelianInverseImage f.toToposHom)) _
     (fun e => ModuleSheafCohomology.ext_eq_zero_of_isTorsionFree X.J _ I _
       (isTorsionFree_abelianInverseImage f.toToposHom S.X₃ hP) 0 e)
     ((adj.homEquiv _ _).symm m)
-  have hg' : (Sites.abelianInverseImage f.toToposHom).map S.f ≫ g =
+  have hg' : (CategoryTheory.Sites.abelianInverseImage f.toToposHom).map S.f ≫ g =
     (adj.homEquiv _ _).symm m := hg
   exact ⟨adj.homEquiv _ _ g, by
     rw [← adj.homEquiv_naturality_left, hg', Equiv.apply_symm_apply]⟩

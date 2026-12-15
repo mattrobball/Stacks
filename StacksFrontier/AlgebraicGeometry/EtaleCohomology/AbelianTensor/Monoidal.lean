@@ -48,31 +48,31 @@ universe w u v
 
 namespace AddCommGrpCat
 
-attribute [local instance] AddCommGrpCat.monoidalCategory
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory
 
 /-- The braiding of the tensor product of abelian groups, at an arbitrary universe, transported
 from the modules over a copy of `ℤ` in that universe. -/
 @[instance_reducible]
-noncomputable def braidedCategoryGeneral : BraidedCategory AddCommGrpCat.{w} := by
-  change BraidedCategory (Monoidal.Transported (AddCommGrpCat.uliftIntEquivalence.{w}))
+noncomputable def _root_.Stacks.AddCommGrpCat.braidedCategoryGeneral : BraidedCategory AddCommGrpCat.{w} := by
+  change BraidedCategory (Monoidal.Transported (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}))
   infer_instance
 
 /-- The closed structure of the tensor product of abelian groups, at an arbitrary universe,
 transported from the modules over a copy of `ℤ` in that universe. -/
 @[instance_reducible]
-noncomputable def monoidalClosedGeneral : MonoidalClosed AddCommGrpCat.{w} :=
-  letI : (AddCommGrpCat.uliftIntEquivalence.{w}).inverse.Monoidal := by
+noncomputable def _root_.Stacks.AddCommGrpCat.monoidalClosedGeneral : MonoidalClosed AddCommGrpCat.{w} :=
+  letI : (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse.Monoidal := by
     change (Monoidal.equivalenceTransported
-      (AddCommGrpCat.uliftIntEquivalence.{w})).inverse.Monoidal
+      (Stacks.AddCommGrpCat.uliftIntEquivalence.{w})).inverse.Monoidal
     infer_instance
-  MonoidalClosed.ofEquiv (AddCommGrpCat.uliftIntEquivalence.{w}).inverse
-    (AddCommGrpCat.uliftIntEquivalence.{w}).symm.toAdjunction
+  MonoidalClosed.ofEquiv (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).inverse
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{w}).symm.toAdjunction
 
 end AddCommGrpCat
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 attribute [local instance] AddCommGrpCat.monoidalCategory AddCommGrpCat.braidedCategoryGeneral
   AddCommGrpCat.monoidalClosedGeneral
@@ -100,7 +100,7 @@ theorem isMonoidal_W_smallEtale :
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   have : GrothendieckTopology.HasEnoughPoints.{max (u + 1) v} X.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology X
+    Stacks.AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology X
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty.{max (u + 1) v}
       X.smallEtaleTopology

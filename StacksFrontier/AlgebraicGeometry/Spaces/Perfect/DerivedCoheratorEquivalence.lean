@@ -45,6 +45,7 @@ big fppf site `B`.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -58,18 +59,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### Stacks 09TG -/
 
@@ -116,7 +118,7 @@ section AffineDiagonal
 diagonal over `ℤ`.** -/
 theorem affineEtaleDerivedPushforwardSquareCommutes_of_isAffineHom_diag
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj))) :
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj))) :
     ExistsAffineEtaleDerivedPushforwardSquare B S hS X.obj X.property := by
   refine affineEtaleDerivedPushforwardSquareCommutes_of_kInjectives B S hS X.obj X.property
     fun W jW hjW hWqc V j _ hV _ => ?_
@@ -134,7 +136,7 @@ theorem affineEtaleDerivedPushforwardSquareCommutes_of_isAffineHom_diag
 @[stacks 08H1 "equivalence"]
 theorem quasicoherentDerivedComparison_isEquivalence_of_isAffineHom_diag
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj))) :
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj))) :
     (quasicoherentDerivedComparison B S hS X.obj X.property).IsEquivalence :=
   quasicoherentDerivedComparison_isEquivalence_of_affineEtaleDerivedPushforwardSquareCommutes
     B S hS X hZ hXqc
@@ -147,7 +149,7 @@ inverse is `RQ_X` on `D_QCoh(𝒪_X)`
 (`AlgebraicGeometry.Space.quasicoherentDerivedEquivalenceOfIsAffineHomDiag_inverse`). -/
 def quasicoherentDerivedEquivalenceOfIsAffineHomDiag
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
     (CF : Modules.{u, u} B S hS X.obj X.property ⥤ QuasicoherentSheaves.{u, u} B S hS X.obj
         X.property)
     (adjF : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -171,7 +173,7 @@ def quasicoherentDerivedEquivalenceOfIsAffineHomDiag
 /-- The functor of the equivalence of Stacks 08H1 is the comparison functor `i_X`. -/
 lemma quasicoherentDerivedEquivalenceOfIsAffineHomDiag_functor
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
     (CF : Modules.{u, u} B S hS X.obj X.property ⥤ QuasicoherentSheaves.{u, u} B S hS X.obj
         X.property)
     (adjF : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -192,7 +194,7 @@ lemma quasicoherentDerivedEquivalenceOfIsAffineHomDiag_functor
 /-- The inverse of the equivalence of Stacks 08H1 is `RQ_X` on `D_QCoh(𝒪_X)`. -/
 lemma quasicoherentDerivedEquivalenceOfIsAffineHomDiag_inverse
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
     (CF : Modules.{u, u} B S hS X.obj X.property ⥤ QuasicoherentSheaves.{u, u} B S hS X.obj
         X.property)
     (adjF : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -223,7 +225,7 @@ restricted to `D_QCoh(𝒪_X)`: there is an equivalence whose functor is `i_X` a
 @[stacks 08H1 "equivalence with quasi-inverse RQ_X"]
 theorem exists_equivalence_functor_eq_and_inverse_eq_derivedCoherator
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
     (CF : Modules.{u, u} B S hS X.obj X.property ⥤ QuasicoherentSheaves.{u, u} B S hS X.obj
         X.property)
     (adjF : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -256,3 +258,4 @@ end AffineDiagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

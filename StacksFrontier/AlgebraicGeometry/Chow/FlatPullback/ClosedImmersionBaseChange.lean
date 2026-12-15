@@ -206,8 +206,8 @@ theorem flatPullbackWeight_comapRestrict (C : ChowSituation.{u}) {X' X : Scheme.
   set g := comapRestrict W f with hg
   set V := integralComponentAt (f.base (ι'.base z)) with hV
   set V₀ := integralComponentAt (g.base z) with hV₀
-  let _ : IsIntegral V.subscheme := isIntegral_integralComponentAt _
-  let _ : IsIntegral V₀.subscheme := isIntegral_integralComponentAt _
+  let _ : AlgebraicGeometry.IsIntegral V.subscheme := isIntegral_integralComponentAt _
+  let _ : AlgebraicGeometry.IsIntegral V₀.subscheme := isIntegral_integralComponentAt _
   -- the two multiplicities as coefficients of categorical pullbacks
   rw [flatPullbackWeight, flatPullbackWeight,
     closedSubschemeCycleCoeff_comap_eq_pullbackFst C ((W.comap f).subschemeι ≫ sX') g

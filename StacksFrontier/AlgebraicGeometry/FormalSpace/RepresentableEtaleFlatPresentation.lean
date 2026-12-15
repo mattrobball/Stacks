@@ -60,15 +60,17 @@ property.
 * [Stacks Project, Tag 0AM4](https://stacks.math.columbia.edu/tag/0AM4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of presheaves representable by algebraic spaces and étale is flat after every
 represented base change.** Flatness is étale local on the source and the target and holds for
@@ -82,7 +84,7 @@ theorem hasPropertyULift_flat_of_isEtale
     Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsFlatULift.{u + 1} B S hS g.hom) c hrep := fun U ξ ↦
   holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ _ ↦ inferInstance) _ (hetale U ξ)
 
 /-- **A morphism of presheaves representable by algebraic spaces and étale is locally of finite
@@ -97,7 +99,7 @@ theorem hasPropertyULift_locallyOfFinitePresentation_of_isEtale
       (fun _ _ g ↦ Space.IsLocallyOfFinitePresentationULift.{u + 1} B S hS g.hom)
       c hrep := fun U ξ ↦
   holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ _ ↦ inferInstance) _ (hetale U ξ)
 
 /-- **A morphism of presheaves representable by algebraic spaces and étale is locally of finite
@@ -111,7 +113,7 @@ theorem hasPropertyULift_locallyOfFiniteType_of_isEtale
     Space.HasPropertyULift.{u + 1} B S hS
       (Space.locallyOfFiniteTypePropertyULift.{u + 1} B S hS) c hrep := fun U ξ ↦
   holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ _ ↦ inferInstance) _ (hetale U ξ)
 
 /-- A representable étale morphism of fppf sheaves, in the sense of Definition 0AIM, is flat
@@ -141,3 +143,4 @@ theorem IsRepresentableEtale.isLocallyOfFiniteType {X Y : FppfSheaf B S hS} {f :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

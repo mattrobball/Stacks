@@ -86,16 +86,16 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (U : C)
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+  (M : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
   (e : M.over U ≅ SheafOfModules.unit (SliceRestriction.sliceStructureSheaf 𝒪 h𝒪 U))
 
 /-- The coordinate of a section of `M` over `U` in a trivialization of `M` there: the function on
 `U` whose multiple of the generator the section is. -/
-def coord (t : M.val.obj (op U)) : (structureSheaf 𝒪 h𝒪).obj.obj (op U) :=
+def coord (t : M.val.obj (op U)) : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U) :=
   (e.hom.val.app (op (Over.mk (𝟙 U)))).hom t
 
 /-- The section of `M` over `U` that a function on `U` represents in a trivialization. -/
-def rep (r : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) : M.val.obj (op U) :=
+def rep (r : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) : M.val.obj (op U) :=
   (e.inv.val.app (op (Over.mk (𝟙 U)))).hom r
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
@@ -108,7 +108,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
 /-- The coordinate map of a trivialization is linear. -/
-theorem coord_smul (r : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) (t : M.val.obj (op U)) :
+theorem coord_smul (r : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) (t : M.val.obj (op U)) :
     coord 𝒪 h𝒪 U M e (r • t) = r * coord 𝒪 h𝒪 U M e t :=
   (e.hom.val.app (op (Over.mk (𝟙 U)))).hom.map_smul r t
 
@@ -117,7 +117,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
 /-- The representation map of a trivialization is linear: it turns multiplication of functions
 into the action of a function on a section. -/
-theorem rep_mul (r s : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
+theorem rep_mul (r s : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
     rep 𝒪 h𝒪 U M e (r * s) = r • rep 𝒪 h𝒪 U M e s :=
   (e.inv.val.app (op (Over.mk (𝟙 U)))).hom.map_smul r s
 
@@ -125,7 +125,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
 /-- Representing a function and reading its coordinate off again gives the function back. -/
-theorem coord_rep (r : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
+theorem coord_rep (r : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
     coord 𝒪 h𝒪 U M e (rep 𝒪 h𝒪 U M e r) = r :=
   congrArg (fun k : SheafOfModules.unit (SliceRestriction.sliceStructureSheaf 𝒪 h𝒪 U) ⟶
       SheafOfModules.unit (SliceRestriction.sliceStructureSheaf 𝒪 h𝒪 U) =>
@@ -150,7 +150,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
 /-- **A function multiple of the generator is what that function represents.** -/
-theorem smul_generator_eq_rep (r : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
+theorem smul_generator_eq_rep (r : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) :
     r • generator 𝒪 h𝒪 U M e = rep 𝒪 h𝒪 U M e r :=
   (congrArg (fun y => r • y) (rep_one 𝒪 h𝒪 U M e)).symm.trans
     ((rep_mul 𝒪 h𝒪 U M e r 1).symm.trans (congrArg (rep 𝒪 h𝒪 U M e) (mul_one r)))
@@ -172,7 +172,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
 `Stacks.GradedRing.exists_unit_smul_of_bijective_toSpanSingleton`, so a trivialized sheaf of
 modules has rank one on sections over `U` in the elementary sense. -/
 theorem bijective_smul_generator :
-    Function.Bijective fun r : (structureSheaf 𝒪 h𝒪).obj.obj (op U) =>
+    Function.Bijective fun r : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U) =>
       r • generator 𝒪 h𝒪 U M e := by
   refine ⟨fun r s hrs => ?_, fun t => ⟨coord 𝒪 h𝒪 U M e t, smul_generator 𝒪 h𝒪 U M e t⟩⟩
   have h := congrArg (coord 𝒪 h𝒪 U M e) hrs
@@ -190,9 +190,9 @@ two functions multiply to `1` because a trivialization takes its own generator t
 linear. -/
 theorem exists_unit_smul_generator
     (e' : M.over U ≅ SheafOfModules.unit (SliceRestriction.sliceStructureSheaf 𝒪 h𝒪 U)) :
-    ∃ u : ((structureSheaf 𝒪 h𝒪).obj.obj (op U))ˣ,
+    ∃ u : ((TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U))ˣ,
       generator 𝒪 h𝒪 U M e' =
-        (u : (structureSheaf 𝒪 h𝒪).obj.obj (op U)) • generator 𝒪 h𝒪 U M e := by
+        (u : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op U)) • generator 𝒪 h𝒪 U M e := by
   have hvu : coord 𝒪 h𝒪 U M e' (generator 𝒪 h𝒪 U M e) *
       coord 𝒪 h𝒪 U M e (generator 𝒪 h𝒪 U M e') = 1 := by
     have hfix : (coord 𝒪 h𝒪 U M e' (generator 𝒪 h𝒪 U M e) *

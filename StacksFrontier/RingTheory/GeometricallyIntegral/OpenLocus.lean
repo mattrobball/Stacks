@@ -87,14 +87,16 @@ Stacks 05FT, proved as `Algebra.projective_of_geometricallyIntegral_fibres` in
 * [Stacks Project, Tag 00R1](https://stacks.math.columbia.edu/tag/00R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat Topology
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat _root_.Topology
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -107,7 +109,7 @@ such that `C ⊗[A] K` is reduced for every field `K` over `A` with `ker (A → 
 pointwise form of the hypothesis of Stacks 0579. -/
 def geometricallyReducedFibreLocus : Set (PrimeSpectrum A) :=
   {p | ∀ (K : Type u) [Field K] [Algebra A K], RingHom.ker (algebraMap A K) = p.asIdeal →
-    IsReduced (C ⊗[A] K)}
+    _root_.IsReduced (C ⊗[A] K)}
 
 /-- The **geometrically irreducible fibre locus** of an `A`-algebra `C`: the set of primes `p` of
 `A` such that `Spec (C ⊗[A] K)` is irreducible for every field `K` over `A` with
@@ -162,9 +164,9 @@ This strengthens `Algebra.FiniteTypeSystem.exists_geometricallyIntegral_stage`, 
 locus open: over the Noetherian ring `R_λ` an open subset of the spectrum is constructible. -/
 theorem exists_geometricallyIntegral_stage_of_isConstructible (i : Index R₀)
     (hc : IsConstructible (geometricallyIntegralFibreLocus (Base R₀ i) (Ring R₀ S₀ i)))
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))) :
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A B)))) :
     ∃ j, i ≤ j ∧
-      GeometricallyIntegral (Spec.map (ofHom (algebraMap (Base R₀ j) (Ring R₀ S₀ j)))) := by
+      AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap (Base R₀ j) (Ring R₀ S₀ j)))) := by
   have : Algebra.IsPushout (Base R₀ i) A (Ring R₀ S₀ i) B := ringToRing_isPushout R₀ S₀ i
   have hS := (geometricallyIntegral_iff_forall_isDomain_tensorProduct A B).mp h
   obtain ⟨j, hij, hj⟩ := exists_range_comap_baseMap_subset R₀ i hc
@@ -198,7 +200,7 @@ theorem projective_of_flat_of_geometricallyIntegral_of_isConstructible
       IsConstructible (geometricallyIntegralFibreLocus R₀ S₀))
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
     [Algebra.FinitePresentation R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
     Module.Projective R S := by
   obtain ⟨R₀, S₀, -, _, _, _, _, -, -, -, -, -, hZ, hS₀, -, hpush, -⟩ :=
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := R) (S := S) S
@@ -212,16 +214,16 @@ theorem projective_of_flat_of_geometricallyIntegral_of_isConstructible
   obtain ⟨j, hij, hj⟩ :=
     exists_geometricallyIntegral_stage_of_isConstructible R₀ S₀ i (hConstr _ _) ‹_›
   have : Fact (i ≤ j) := ⟨hij⟩
-  have : Module.Flat (Base R₀ j) (Ring R₀ S₀ j) :=
-    Module.Flat.isBaseChange (Base R₀ i) (Base R₀ j) (Ring R₀ S₀ i) (Ring R₀ S₀ j)
+  have : Module.Flat (Base R₀ j) (FiniteTypeSystem.Ring R₀ S₀ j) :=
+    Module.Flat.isBaseChange (Base R₀ i) (Base R₀ j) (FiniteTypeSystem.Ring R₀ S₀ i) (FiniteTypeSystem.Ring R₀ S₀ j)
       (ringMap_isPushout R₀ S₀ (i := i) (j := j)).out
   have := hj
   have := Module.Flat.projective_of_finiteType_of_geometricallyIntegral_fibres
-    (R := Base R₀ j) (S := Ring R₀ S₀ j)
-    (geometricallyIntegral_algebraMap_iff_residueField.mp ‹_›)
-  have : Algebra.IsPushout (Base R₀ j) R (Ring R₀ S₀ j) S := ringToRing_isPushout R₀ S₀ j
+    (R := Base R₀ j) (S := FiniteTypeSystem.Ring R₀ S₀ j)
+    (AlgebraicGeometry.geometricallyIntegral_algebraMap_iff_residueField.mp ‹_›)
+  have : Algebra.IsPushout (Base R₀ j) R (FiniteTypeSystem.Ring R₀ S₀ j) S := ringToRing_isPushout R₀ S₀ j
   exact Module.Projective.of_equiv'
-    (Algebra.IsPushout.equiv (Base R₀ j) R (Ring R₀ S₀ j) S).toLinearEquiv
+    (Algebra.IsPushout.equiv (Base R₀ j) R (FiniteTypeSystem.Ring R₀ S₀ j) S).toLinearEquiv
 
 /-- **Stacks 05FT from openness of the geometrically integral fibre locus.** The same statement as
 `Algebra.projective_of_flat_of_geometricallyIntegral_of_isConstructible` with openness of the
@@ -237,7 +239,7 @@ theorem projective_of_flat_of_geometricallyIntegral_of_isOpen
       IsOpen (geometricallyIntegralFibreLocus R₀ S₀))
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
     [Algebra.FinitePresentation R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] :
     Module.Projective R S :=
   projective_of_flat_of_geometricallyIntegral_of_isConstructible
     (fun R₀ S₀ _ _ _ _ _ _ => PrimeSpectrum.isConstructible_of_isOpen (hOpen R₀ S₀))
@@ -261,9 +263,10 @@ theorem projective_of_geometricallyIntegral_fibres_of_isConstructible
         Algebra.TensorProduct.rightAlgebra
       Algebra.IsGeometricallyIntegral p.ResidueField (S ⊗[R] p.ResidueField)) :
     Module.Projective R S :=
-  have := geometricallyIntegral_algebraMap_iff_residueField.mpr h
+  have := AlgebraicGeometry.geometricallyIntegral_algebraMap_iff_residueField.mpr h
   projective_of_flat_of_geometricallyIntegral_of_isConstructible hConstr
 
 end Algebra
 
 end
+end Stacks

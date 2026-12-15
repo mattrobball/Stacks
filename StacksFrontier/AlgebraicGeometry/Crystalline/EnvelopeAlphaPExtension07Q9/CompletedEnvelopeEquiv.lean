@@ -51,6 +51,7 @@ means, `D` modulo its divided power ideal being `C`.
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,7 +63,7 @@ attribute [local instance high]
 
 noncomputable section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v w
 
@@ -72,7 +73,7 @@ namespace Crystalline
 
 section Forward
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 variable (s : AffineCrystallineSituation.{u, v}) (c : s.C) {κ κ' : Type w}
   (g : MvPolynomial κ s.A →ₐ[s.A] s.C)
@@ -97,7 +98,7 @@ public def alphaPVariableValue (o : Option κ) :
     primeRing (envelopeCompletedDPRing s g) s.p lam :=
   o.elim (zElt _ s.p lam) fun k =>
     algebraMap (envelopeCompletedDPRing s g) (primeRing (envelopeCompletedDPRing s g) s.p lam)
-      (AdicCompletion.of _ _ ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (X k)))
+      (AdicCompletion.of _ _ ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (_root_.MvPolynomial.X k)))
 
 /-- **The ring map `P' → D[z]⟨ξ⟩/(ξ - (z^p - λ))`** sending `z` to `z` and the old variables to
 their images in `D`. -/
@@ -112,7 +113,7 @@ public def alphaPPolynomialMap :
 
 /-- The map `P' → D[z]⟨ξ⟩/⋯` on the variables. -/
 @[simp] public theorem alphaPPolynomialMap_X (o : Option κ) :
-    alphaPPolynomialMap s g e lam (X (e o)) = alphaPVariableValue s g lam o := by
+    alphaPPolynomialMap s g e lam (_root_.MvPolynomial.X (e o)) = alphaPVariableValue s g lam o := by
   rw [alphaPPolynomialMap, eval₂Hom_X', Equiv.symm_apply_apply]
 
 /-- The map `P → E` of the envelope sends a constant to the image of the base. -/
@@ -148,8 +149,8 @@ public theorem alphaPPolynomialMap_rename (x : MvPolynomial κ s.A) :
 section Kernel
 
 variable {s c g g' e} {lam}
-variable (hg : Function.Surjective g) (hnone : g' (X (e none)) = alphaPRoot s c)
-  (hsome : ∀ k, g' (X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (X k)))
+variable (hg : Function.Surjective g) (hnone : g' (_root_.MvPolynomial.X (e none)) = alphaPRoot s c)
+  (hsome : ∀ k, g' (_root_.MvPolynomial.X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (_root_.MvPolynomial.X k)))
   {ct : MvPolynomial κ s.A} (hct : g ct = c)
   (hlam : lam - AdicCompletion.of _ _ ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom ct)
     ∈ (envelopeCompletedDPRing s g).ideal)
@@ -240,7 +241,7 @@ private theorem reductionOfC'_comp (x : MvPolynomial κ' s.A) :
         rfl
       | some k =>
         rw [hsome k]
-        change _ = reductionOfC' hg hct hlam (Ideal.Quotient.mk _ (Polynomial.C (g (X k))))
+        change _ = reductionOfC' hg hct hlam (Ideal.Quotient.mk _ (Polynomial.C (g (_root_.MvPolynomial.X k))))
         rw [reductionOfC', Ideal.Quotient.lift_mk, Polynomial.coe_eval₂RingHom,
           Polynomial.eval₂_C, reductionOfC_apply]
         rfl
@@ -262,7 +263,7 @@ public theorem alphaPPolynomialMap_ker_le :
 public theorem envelopeCompletedDPRing_isNilpotent :
     IsNilpotent (Ideal.Quotient.mk (envelopeCompletedDPRing s g).ideal
       ((s.p : ℕ) : envelopeCompletedDPRing s g)) :=
-  isNilpotent_mk_completionIdeal _ s.p _
+  DividedPowers.isNilpotent_mk_completionIdeal _ s.p _
 
 variable (s g lam) in
 /-- **The `p`-adic completion of `D[z]⟨ξ⟩/(ξ - (z^p - λ))`**, with the completed divided powers. -/
@@ -276,7 +277,7 @@ variable (s g lam) in
 public abbrev alphaPPrimeCompletionDP :
     DPMorphism (primeDividedPowers (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero)
       (alphaPCompletedPrimeDPRing s g lam).dividedPowers :=
-  completionDPMorphism (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero).ideal
+  DividedPowers.completionDPMorphism (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero).ideal
     (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero).dividedPowers s.p _
 
 /-- **The divided power morphism `E' → D[z]⟨ξ⟩/(ξ - (z^p - λ))`** given by the universal property
@@ -326,7 +327,7 @@ variable (s c g' e) in
 /-- The class of `z` in `D'`. -/
 public abbrev alphaPCompletedRoot : envelopeCompletedDPRing (alphaPSituation s c) g' :=
   AdicCompletion.of _ _
-    ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom (X (e none)))
+    ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom (_root_.MvPolynomial.X (e none)))
 
 include hnone hsome hct hlam in
 /-- `z^p - λ` lies in the divided power ideal of `D'`. -/
@@ -342,7 +343,7 @@ public theorem alphaPCompletedRoot_pow_sub_mem :
   have hdecomp : alphaPCompletedRoot s c g' e ^ s.p - alphaPCompletedEnvelopeMap hsome lam =
       AdicCompletion.of _ _
         ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-          (X (e none) ^ s.p - rename (e ∘ some) ct)) -
+          (_root_.MvPolynomial.X (e none) ^ s.p - rename (e ∘ some) ct)) -
         alphaPCompletedEnvelopeMap hsome (lam -
           AdicCompletion.of _ _
             ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom ct)) := by
@@ -357,7 +358,7 @@ public theorem alphaPCompletedRoot_pow_sub_mem :
   refine (envelopeCompletionDP (alphaPSituation s c) g').ideal_comp (Ideal.mem_map_of_mem _ ?_)
   refine (polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.ideal_comp
     (Ideal.mem_map_of_mem _ ?_)
-  change g' (X (e none) ^ s.p - rename (e ∘ some) ct) = 0
+  change g' (_root_.MvPolynomial.X (e none) ^ s.p - rename (e ∘ some) ct) = 0
   rw [map_sub, map_pow, hnone, alphaP_rename_mem_ker hsome, hct, alphaPRoot]
   change Ideal.Quotient.mk _ (Polynomial.X ^ s.p) - Ideal.Quotient.mk _ (Polynomial.C c) = 0
   rw [← map_sub, Ideal.Quotient.eq_zero_iff_mem]
@@ -367,7 +368,7 @@ public theorem alphaPCompletedRoot_pow_sub_mem :
 public def xiToCompleted :
     DPMorphism (xiDPRing (envelopeCompletedDPRing s g)).dividedPowers
       (envelopeCompletedDPRing (alphaPSituation s c) g').dividedPowers :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     (envelopeCompletedDPRing s g) Unit (envelopeCompletedDPRing (alphaPSituation s c) g')
     (alphaPCompletedEnvelopeMap hsome)
     (fun _ => ⟨_, alphaPCompletedRoot_pow_sub_mem hnone hsome hct hlam⟩)).exists.choose
@@ -375,11 +376,11 @@ public def xiToCompleted :
 /-- The map `D⟨ξ⟩ → D'` extends `D → D'` and sends `ξ` to `z^p - λ`. -/
 public theorem xiToCompleted_spec :
     (xiToCompleted hnone hsome hct hlam).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
       alphaPCompletedEnvelopeMap hsome ∧
     xiToCompleted hnone hsome hct hlam (xi (envelopeCompletedDPRing s g)) =
       alphaPCompletedRoot s c g' e ^ s.p - alphaPCompletedEnvelopeMap hsome lam :=
-  let h := (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  let h := (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     (envelopeCompletedDPRing s g) Unit (envelopeCompletedDPRing (alphaPSituation s c) g')
     (alphaPCompletedEnvelopeMap hsome)
     (fun _ => ⟨_, alphaPCompletedRoot_pow_sub_mem hnone hsome hct hlam⟩)).exists.choose_spec
@@ -453,17 +454,17 @@ public theorem alphaPPrimeToCompleted_isDPMorphism :
 /-- The `ℤ_(p)`-algebra structure of `D[z]⟨ξ⟩/(ξ - (z^p - λ))` through the base. -/
 @[instance_reducible]
 public def alphaPPrimeAlgebraIntegers :
-    Algebra (IntegersAtPrime s.p) (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero) :=
-  ((alphaPBaseDP s g lam).toRingHom.comp (algebraMap (IntegersAtPrime s.p) s.A)).toAlgebra
+    Algebra (DividedPowers.IntegersAtPrime s.p) (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero) :=
+  ((alphaPBaseDP s g lam).toRingHom.comp (algebraMap (DividedPowers.IntegersAtPrime s.p) s.A)).toAlgebra
 
 /-- The `ℤ_(p)`-algebra structure of a completed envelope through the base. -/
 @[instance_reducible]
 public def envelopeCompletedAlgebraIntegers (s : AffineCrystallineSituation.{u, v}) {κ : Type w}
     (g : MvPolynomial κ s.A →ₐ[s.A] s.C) :
-    Algebra (IntegersAtPrime s.p) (envelopeCompletedDPRing s g) :=
+    Algebra (DividedPowers.IntegersAtPrime s.p) (envelopeCompletedDPRing s g) :=
   ((envelopeCompletionDP s g).toRingHom.comp
     ((polynomialDividedPowerEnvelope s g).structureMap.toRingHom.comp
-      (algebraMap (IntegersAtPrime s.p) s.A))).toAlgebra
+      (algebraMap (DividedPowers.IntegersAtPrime s.p) s.A))).toAlgebra
 
 
 /-- The existence of the completed map back. -/
@@ -478,7 +479,7 @@ public theorem exists_completedPrimeToEnvelope :
   have h2 : IsNilpotent (Ideal.Quotient.mk (envelopeCompletedDPRing (alphaPSituation s c) g').ideal
       ((s.p : ℕ) : envelopeCompletedDPRing (alphaPSituation s c) g')) :=
     envelopeCompletedDPRing_isNilpotent (s := alphaPSituation s c) (g := g')
-  have h3 : IsAdicComplete (pAdicIdeal (A := envelopeCompletedDPRing (alphaPSituation s c) g') s.p)
+  have h3 : IsAdicComplete (DividedPowers.pAdicIdeal (A := envelopeCompletedDPRing (alphaPSituation s c) g') s.p)
       (envelopeCompletedDPRing (alphaPSituation s c) g') :=
     pAdicCompletedDPRing.isAdicComplete _ _ _
   exact exists_dpMorphism_pAdicCompletedDPRing
@@ -577,7 +578,7 @@ public theorem alphaPPrimeToCompleted_envelopeToPrime
       | some k =>
         change alphaPPrimeToCompleted hnone hsome hct hlam
           (algebraMap (envelopeCompletedDPRing s g) _ (AdicCompletion.of _ _
-            ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (X k)))) = _
+            ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (_root_.MvPolynomial.X k)))) = _
         rw [alphaPPrimeToCompleted_algebraMap, alphaPCompletedEnvelopeMap_of,
           alphaPEnvelopeMap_algebraMap, rename_X]
         rfl
@@ -639,12 +640,12 @@ private theorem alphaPCompletedEnvelopeToPrime_comp_xiToCompleted_spec :
     ((DPMorphism.mk'
       (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
       (xiToCompleted hnone hsome hct hlam)).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
       (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
         (alphaPCompletedEnvelopeMap hsome) ∧
       ∀ i : Unit, ((DPMorphism.mk'
         (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
-        (xiToCompleted hnone hsome hct hlam)) (dividedPowerPolynomialVariable _ i) =
+        (xiToCompleted hnone hsome hct hlam)) (DividedPowers.dividedPowerPolynomialVariable _ i) =
         AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
   refine ⟨?_, fun _ => ?_⟩
   · apply DPMorphism.ext
@@ -665,13 +666,13 @@ private theorem alphaPPrimeCompletionDP_comp_spec :
       ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
         (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
           (xiDPRing (envelopeCompletedDPRing s g)))))).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
       (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
         (alphaPCompletedEnvelopeMap hsome) ∧
       ∀ i : Unit, ((alphaPPrimeCompletionDP s g lam).comp
       ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
         (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
-          (xiDPRing (envelopeCompletedDPRing s g)))))) (dividedPowerPolynomialVariable _ i) =
+          (xiDPRing (envelopeCompletedDPRing s g)))))) (DividedPowers.dividedPowerPolynomialVariable _ i) =
         AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
   refine ⟨?_, fun _ => ?_⟩
   · apply DPMorphism.ext
@@ -694,7 +695,7 @@ public theorem alphaPCompletedEnvelopeToPrime_xiToCompleted
       (alphaPCompletedPrimeDPRing s g lam).ideal :=
     (alphaPPrimeCompletionDP s g lam).ideal_comp
       (Ideal.mem_map_of_mem _ (xiElt_one_zero_mem _ s.p lam s.p_ne_zero))
-  have hU := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  have hU := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     (envelopeCompletedDPRing s g) Unit (alphaPCompletedPrimeDPRing s g lam)
     ((alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
       (alphaPCompletedEnvelopeMap hsome)) (fun _ => ⟨_, hmem⟩)
@@ -794,9 +795,9 @@ public def alphaPCompletedEnvelopeIso :
   hom := alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
   inv := alphaPCompletedPrimeToEnvelope hnone hsome hct hlam
   hom_inv_id :=
-    DPMorphism.ext <| funext <| alphaPCompletedPrimeToEnvelope_comp hg hnone hsome hct hlam
+    DPMorphism.ext <| _root_.funext <| alphaPCompletedPrimeToEnvelope_comp hg hnone hsome hct hlam
   inv_hom_id :=
-    DPMorphism.ext <| funext <| alphaPCompletedEnvelopeToPrime_comp hg hnone hsome hct hlam
+    DPMorphism.ext <| _root_.funext <| alphaPCompletedEnvelopeToPrime_comp hg hnone hsome hct hlam
 
 end Kernel
 
@@ -807,3 +808,4 @@ end Crystalline
 end
 
 end
+end Stacks

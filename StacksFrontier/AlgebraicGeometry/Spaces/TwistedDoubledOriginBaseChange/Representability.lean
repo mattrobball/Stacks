@@ -20,13 +20,15 @@ This is part of `StacksFrontier.AlgebraicGeometry.Spaces.TwistedDoubledOriginBas
 module docstring describes the whole argument.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -258,7 +260,7 @@ theorem isLocallySurjective_quotientToBaseChange (hdegree : Module.finrank k K =
     Stacks.Groupoids.isLocallySurjective_toQuotientSheaf _ _ _
   have _h0 : Presheaf.IsLocallySurjective (BigFppfOver.topology B (base k) hS)
       (coverSelfProductToBaseChange k K B hS hdegree σ hσ) :=
-    Presheaf.isLocallySurjective_of_isPullback _
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback _
       (isPullback_coverSelfProductToBaseChange k K B hS hdegree σ hσ)
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _
     (toQuotientPresheaf_comp_quotientToBaseChange k K B hS hdegree σ hσ)
@@ -375,14 +377,14 @@ theorem exists_isIso_baseChangePresheaf (hdegree : Module.finrank k K = 2) (σ :
         (pointsFunctor k B hS).obj (doubledOverBase k K),
       IsIso χ := by
   obtain ⟨hflat, hfp, hsurj⟩ := doubledChartsToGlued_fppf k K
-  have _hflat : Flat (doubledChartsToGlued k K) := hflat
-  have _hfp : LocallyOfFinitePresentation (doubledChartsToGlued k K) := hfp
-  have _hsurj : Surjective (doubledChartsToGlued k K) := hsurj
-  have _hF : Flat (doubledSelfProductToGlued k K hdegree σ hσ).left := by
+  have _hflat : AlgebraicGeometry.Flat (doubledChartsToGlued k K) := hflat
+  have _hfp : AlgebraicGeometry.LocallyOfFinitePresentation (doubledChartsToGlued k K) := hfp
+  have _hsurj : AlgebraicGeometry.Surjective (doubledChartsToGlued k K) := hsurj
+  have _hF : AlgebraicGeometry.Flat (doubledSelfProductToGlued k K hdegree σ hσ).left := by
     rw [doubledSelfProductToGlued_left]; infer_instance
-  have _hP : LocallyOfFinitePresentation (doubledSelfProductToGlued k K hdegree σ hσ).left := by
+  have _hP : AlgebraicGeometry.LocallyOfFinitePresentation (doubledSelfProductToGlued k K hdegree σ hσ).left := by
     rw [doubledSelfProductToGlued_left]; infer_instance
-  have _hSu : Surjective (doubledSelfProductToGlued k K hdegree σ hσ).left := by
+  have _hSu : AlgebraicGeometry.Surjective (doubledSelfProductToGlued k K hdegree σ hσ).left := by
     rw [doubledSelfProductToGlued_left]; infer_instance
   -- the two hypotheses of the representability criterion of Stacks 03C5
   have _hU := isLocallySurjective_points_map_of_fppf B (base k) hS
@@ -417,14 +419,14 @@ theorem exists_isIso_baseChangePresheaf (hdegree : Module.finrank k K = 2) (σ :
       (quotientToBaseChange k K B hS hdegree σ hσ) :=
     Presheaf.isLocallyInjective_of_injective _ _
       (injective_quotientToBaseChange k K B hS hdegree σ hσ)
-  obtain ⟨χ, hχ, -⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective
+  obtain ⟨χ, hχ, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective
     (BigFppfOver.topology B (base k) hS) (quotientToBaseChange k K B hS hdegree σ hσ)
     (Stacks.Groupoids.quotientPresheafToPoints (Over.post (X := B.obj hS) B.inclusion)
       (doubledRelation k K σ) (doubledSelfProductToGlued k K hdegree σ hσ)
       (doubledRelation_comp_doubledSelfProductToGlued k K hdegree σ hσ))
     (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (base k) hS
       (doubledOverBase k K))
-  exact ⟨χ, Presheaf.isIso_of_isLocallyBijective_fac _ _ _
+  exact ⟨χ, CategoryTheory.Presheaf.isIso_of_isLocallyBijective_fac _ _ _
     (isSheaf_baseChangePresheaf k K B hS hdegree σ hσ)
     (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (base k) hS
       (doubledOverBase k K)) hχ⟩
@@ -445,7 +447,7 @@ quotient. -/
 @[stacks 03FN "part (6): finite etale cover trivialising X"]
 theorem surjective_isFinite_etale_and_baseChange_isScheme
     (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    (Surjective (coverMap k K) ∧ IsFinite (coverMap k K) ∧ Etale (coverMap k K)) ∧
+    (AlgebraicGeometry.Surjective (coverMap k K) ∧ AlgebraicGeometry.IsFinite (coverMap k K) ∧ AlgebraicGeometry.Etale (coverMap k K)) ∧
       ∃ χ : baseChangePresheaf k K B hS hdegree σ hσ ⟶
           (pointsFunctor k B hS).obj (doubledOverBase k K),
         IsIso χ :=
@@ -457,3 +459,4 @@ end BaseChange
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

@@ -29,6 +29,7 @@ contraction of its alternating face map complex does not.
   vanishing homology in every degree.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite AlgebraicTopology
@@ -38,12 +39,13 @@ open scoped Simplicial
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Homotopy
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Homotopy
 
 variable {C : Type u} [Category.{v} C] {X Y : SimplicialObject C} {f g : X ⟶ Y}
 
 /-- A simplicial homotopy connects any two morphisms equal to the ones it connects. -/
-public def ofEq {f' g' : X ⟶ Y} (H : Homotopy f g) (hf : f = f') (hg : g = g') :
-    Homotopy f' g' where
+public def ofEq {f' g' : X ⟶ Y} (H : CategoryTheory.SimplicialObject.Homotopy f g) (hf : f = f') (hg : g = g') :
+    CategoryTheory.SimplicialObject.Homotopy f' g' where
   h := H.h
   h_zero_comp_δ_zero n := hg ▸ H.h_zero_comp_δ_zero n
   h_last_comp_δ_last n := hf ▸ H.h_last_comp_δ_last n
@@ -59,8 +61,8 @@ variable [MonoidalCategory C]
 
 /-- A simplicial homotopy `H` between `f g : X ⟶ Y`, tensored on the left with a simplicial
 object `M`: the component in degree `n` at `i` is `M.σ i ⊗ₘ H.h i`. -/
-public def whiskerLeft (M : SimplicialObject C) (H : Homotopy f g) :
-    Homotopy (M ◁ f) (M ◁ g) where
+public def whiskerLeft (M : SimplicialObject C) (H : CategoryTheory.SimplicialObject.Homotopy f g) :
+    CategoryTheory.SimplicialObject.Homotopy (M ◁ f) (M ◁ g) where
   h i := M.σ i ⊗ₘ H.h i
   h_zero_comp_δ_zero n := by
     change (M.σ 0 ⊗ₘ H.h 0) ≫ (M.δ 0 ⊗ₘ Y.δ 0) = M.obj (op ⦋n⦌) ◁ g.app (op ⦋n⦌)
@@ -108,7 +110,7 @@ variable [Preadditive C] [CategoryWithHomology C]
 /-- If zero is simplicially homotopic to the identity of a simplicial object, then its
 alternating face map complex has vanishing homology in every degree. -/
 public lemma isZero_homology_of_nullHomotopy {Z : SimplicialObject C}
-    (H : Homotopy (0 : Z ⟶ Z) (𝟙 Z)) (n : ℕ) :
+    (H : CategoryTheory.SimplicialObject.Homotopy (0 : Z ⟶ Z) (𝟙 Z)) (n : ℕ) :
     IsZero (((alternatingFaceMapComplex C).obj Z).homology n) := by
   refine (IsZero.iff_id_eq_zero _).mpr ?_
   simpa using (H.toChainHomotopy.homologyMap_eq n).symm
@@ -118,17 +120,18 @@ end Preadditive
 /-- Left tensoring a null-homotopy: if zero is simplicially homotopic to the identity of `Z`,
 the same holds for `M ⊗ Z`. -/
 public def whiskerLeftNullHomotopy [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
-    (M : SimplicialObject C) {Z : SimplicialObject C} (H : Homotopy (0 : Z ⟶ Z) (𝟙 Z)) :
-    Homotopy (0 : M ⊗ Z ⟶ M ⊗ Z) (𝟙 (M ⊗ Z)) :=
-  (H.whiskerLeft M).ofEq
+    (M : SimplicialObject C) {Z : SimplicialObject C} (H : CategoryTheory.SimplicialObject.Homotopy (0 : Z ⟶ Z) (𝟙 Z)) :
+    CategoryTheory.SimplicialObject.Homotopy (0 : M ⊗ Z ⟶ M ⊗ Z) (𝟙 (M ⊗ Z)) :=
+  (CategoryTheory.SimplicialObject.Homotopy.ofEq ((CategoryTheory.SimplicialObject.Homotopy.whiskerLeft (H := H) M))
     (by
       ext n : 2
       exact MonoidalPreadditive.whiskerLeft_zero)
-    (MonoidalCategory.whiskerLeft_id M Z)
+    (MonoidalCategory.whiskerLeft_id M Z))
 
 end CategoryTheory.SimplicialObject.Homotopy
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- Left whiskering by a simplicial object annihilates the zero morphism. -/
 public lemma whiskerLeft_eq_zero {C : Type u} [Category.{v} C] [Preadditive C]
@@ -140,3 +143,4 @@ public lemma whiskerLeft_eq_zero {C : Type u} [Category.{v} C] [Preadditive C]
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

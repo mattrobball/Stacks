@@ -51,24 +51,26 @@ of every fibre of `f` is isolated in it.
 * [Stacks Project, Tag 03XJ](https://stacks.math.columbia.edu/tag/03XJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a commutative square `k ≫ b = a ≫ f` of morphisms of schemes with `a` and `b` étale and
 `k` locally quasi-finite, a point of the source of `a` is isolated in the fibre of `f` above
 the image of its image. -/
-private theorem isOpen_singleton_preimage_of_etale_square {X Y U V : Scheme.{u}} {f : X ⟶ Y}
-    {a : U ⟶ X} {b : V ⟶ Y} {k : U ⟶ V} [Etale a] [Etale b] [LocallyQuasiFinite k]
+private theorem isOpen_singleton_preimage_of_etale_square {X Y U V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    {a : U ⟶ X} {b : V ⟶ Y} {k : U ⟶ V} [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b] [AlgebraicGeometry.LocallyQuasiFinite k]
     (hcomm : k ≫ b = a ≫ f) (y : Y) (u : U) (hu : f (a u) = y)
     (z : (f ⁻¹' {y} : Set X)) (hz : a u = z.val) :
     IsOpen ({z} : Set (f ⁻¹' {y} : Set X)) := by
   have hbk : ∀ w : U, b (k w) = f (a w) := fun w ↦ by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hcomm]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm]
   have hset : (k ⁻¹' (b ⁻¹' {y}) : Set U) = a ⁻¹' (f ⁻¹' {y}) := by
     ext w; simp only [Set.mem_preimage, Set.mem_singleton_iff, hbk w]
   have hD : _root_.IsDiscrete (a ⁻¹' (f ⁻¹' {y}) : Set U) :=
@@ -95,38 +97,39 @@ locally of finite type and locally quasi-finite is étale local on the source an
 @[stacks 04R3 "locally quasi-finite"]
 theorem locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget :
     IsEtaleLocalOnSourceAndTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) where
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) where
   precomp :=
     { precomp := fun i hi _f hf ↦ by
-        have : Etale i := hi
-        have : LocallyOfFiniteType _f := hf.1
-        have : LocallyQuasiFinite _f := hf.2
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.LocallyOfFiniteType _f := hf.1
+        have : AlgebraicGeometry.LocallyQuasiFinite _f := hf.2
         exact ⟨inferInstance, inferInstance⟩ }
   pullbackSnd_of_etale f hf g _ := by
-    have : LocallyOfFiniteType f := hf.1
-    have : LocallyQuasiFinite f := hf.2
+    have : AlgebraicGeometry.LocallyOfFiniteType f := hf.1
+    have : AlgebraicGeometry.LocallyQuasiFinite f := hf.2
     exact ⟨inferInstance, inferInstance⟩
   iff_forall_exists_etale_neighborhood {X Y} f := by
     refine ⟨fun hf x ↦ ⟨X, Y, 𝟙 X, 𝟙 Y, f, x, inferInstance, inferInstance, by simp, by simp,
       hf⟩, fun h ↦ ?_⟩
-    have hft : LocallyOfFiniteType f :=
+    have hft : AlgebraicGeometry.LocallyOfFiniteType f :=
       (LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget.iff_forall_exists_etale_neighborhood
         f).mpr fun x ↦ by
           obtain ⟨U, V, a, b, k, u, ha, hb, hau, hcomm, hP⟩ := h x
           exact ⟨U, V, a, b, k, u, ha, hb, hau, hcomm, hP.1⟩
     refine ⟨hft, ?_⟩
-    rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+    rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
     intro y
     rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
     intro z
     obtain ⟨U, V, a, b, k, u, ha, hb, hau, hcomm, hP⟩ := h z.val
-    have : Etale a := ha
-    have : Etale b := hb
-    have : LocallyQuasiFinite k := hP.2
+    have : AlgebraicGeometry.Etale a := ha
+    have : AlgebraicGeometry.Etale b := hb
+    have : AlgebraicGeometry.LocallyQuasiFinite k := hP.2
     exact isOpen_singleton_preimage_of_etale_square hcomm y u
       (by rw [hau]; exact z.property) z hau
 
 end AlgebraicGeometry
 
 end
+end Stacks

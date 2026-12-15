@@ -71,9 +71,10 @@ motive is type-checked at `implicit` transparency; the steps below are therefore
 * [Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open scoped ChangeOfRings
 
 universe uR uA uRp v v' w w' u₁ v₁
@@ -656,3 +657,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

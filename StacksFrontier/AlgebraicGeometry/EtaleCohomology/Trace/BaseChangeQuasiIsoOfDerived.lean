@@ -55,10 +55,10 @@ theorem baseChangeQuasiIsoAt_of_isIso_etaleModuleDerivedBaseChange
     (J : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hJ : ∀ n, Injective (J.obj.X n))
     (hiso : IsIso ((etaleModuleDerivedBaseChangeGeneral.{u, 0} Λ f g g' f' w.symm).app
       (DerivedCategory.Q.obj J.obj))) :
-    Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, 0} Λ f')
+    CategoryTheory.Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, 0} Λ f')
       (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleInverseImage.{u, 0} Λ g)
       (etaleModuleInverseImage.{u, 0} Λ g') (etaleModuleBaseChange Λ f f' g g' w) J := by
-  refine Functor.BaseChangeQuasiIsoAt.of_eq _ _ _ _ ?_
+  refine CategoryTheory.Functor.BaseChangeQuasiIsoAt.of_eq _ _ _ _ ?_
     (etaleModuleBaseChange_eq_etaleModuleMateBaseChange Λ f f' g g' w).symm
   intro T ψ hψ hT
   have := isKInjective_of_injective_plus J hJ
@@ -81,7 +81,7 @@ theorem baseChangeQuasiIsoAt_of_isIso_etaleModuleDerivedBaseChange
         inv ((etaleModuleDerivedDirectImageUnboundedUnit.{u, 0} Λ f').app T.obj) := by
     rw [← hnat, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
-  change IsIso (DerivedCategory.Q.map (Functor.baseChangeComp _ _ _ _ _ J ψ).hom)
+  change IsIso (DerivedCategory.Q.map (CategoryTheory.Functor.baseChangeComp _ _ _ _ _ J ψ).hom)
   rw [ObjectProperty.FullSubcategory.comp_hom, Functor.map_comp]
   change IsIso (_ ≫ DerivedCategory.Q.map
     (((etaleModuleDirectImage.{u, 0} Λ f').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ.hom))

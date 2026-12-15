@@ -35,9 +35,10 @@ over `S`.
 * [Stacks Project, Tag 043L](https://stacks.math.columbia.edu/tag/043L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -48,7 +49,7 @@ variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
 
 /-- The affine line over the integers belongs to every big fppf site. -/
 theorem contains_additiveGroup : 𝒞.Contains (additiveGroup : Scheme.{u}) := by
-  change (Spec (.of (Polynomial (ULift.{u} ℤ)))).size < 𝒞.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (ULift.{u} ℤ))))) < 𝒞.cutoff
   rw [Scheme.size_Spec]
   exact max_lt 𝒞.aleph0_lt_cutoff
     ((Polynomial.cardinalMk_le_max.trans
@@ -137,3 +138,4 @@ theorem additiveGroupSpacePoints_naturality (B : (BigFppfOver 𝒞 S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

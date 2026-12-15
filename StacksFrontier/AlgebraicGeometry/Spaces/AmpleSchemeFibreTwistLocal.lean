@@ -32,13 +32,14 @@ the theorem on formal functions (Stacks 08AY), for `d ≫ 0`, writing `ℱ' = �
   `h_U`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Ample Stacks.RelativeVeryAmple
@@ -46,12 +47,13 @@ open Stacks.Ample Stacks.RelativeVeryAmple
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The twists of a coherent module by an invertible module are coherent. -/
 theorem isCoherent_twistPowFunctor_obj {X : AlgebraicSpaces B S hS}
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (F L : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     [Stacks.SheafOfModules.IsInvertible (structureSheaf B S hS X.obj X.property).obj
       (structureRingPresheaf_isSheaf B S hS X.obj X.property) L] :
@@ -142,8 +144,8 @@ section Local
 
 variable {X : AlgebraicSpaces B S hS} {P T U : BigFppfOver B S hS} (ι : P ⟶ T)
   (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
   (f : X ⟶ representedAlgebraicSpace B S hS T) (hf : IsProper B S hS f.hom)
   (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ P)
   (hsq : IsPullback p (yoneda.map q) f.hom (yoneda.map ι))
@@ -161,8 +163,8 @@ radical. Given clauses (1) and (3) of the theorem on formal functions (Stacks 08
 the twist `ℱ ⊗ ℒ^{⊗ d}` has vanishing cohomology in positive degrees and its global sections
 surject onto the global sections of its pullback along `p`. -/
 theorem exists_local_ampleFibreTwist
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)]
     (hq : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map q))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
@@ -232,3 +234,4 @@ end Local
 end AlgebraicGeometry.Space
 
 end
+end Stacks

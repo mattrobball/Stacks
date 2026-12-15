@@ -45,15 +45,15 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- **Tag 0960, the implication (1) ⟹ (3), with the upper bound carried into the conclusion.**
 An object of `D(X_étale, Λ)` with constructible cohomology sheaves vanishing above `b` is
@@ -62,16 +62,16 @@ above `b`. -/
 @[sga "4½ Rapport 4.7" "partial"]
 public theorem exists_isStrictlyLE_constructibleFlatComplex_of_isConstructible
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (hK : IsConstructible B X Λ K) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
     ∃ L : CochainComplex
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) ℤ,
-      L.IsStrictlyLE b ∧ (∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (L.X i)) ∧
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) ℤ,
+      L.IsStrictlyLE b ∧ (∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (L.X i)) ∧
         Nonempty (DerivedCategory.Q.obj L ≅ K) := by
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
-  set P := isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ
   have hLE : K.IsLE b := by rw [DerivedCategory.isLE_iff]; exact hvan
   obtain ⟨A, hA, ⟨e⟩⟩ := K.exists_iso_Q_obj_of_isLE b
   have hAhom : ∀ i : ℤ, P (A.homology i) := fun i =>
@@ -88,8 +88,8 @@ public theorem exists_isStrictlyLE_constructibleFlatComplex_of_isConstructible
       b hAhom
   refine ⟨Y, hY, fun i => ?_, ⟨asIso (DerivedCategory.Q.map f) ≪≫ e.symm⟩⟩
   obtain ⟨n, U, hU, ⟨eU⟩⟩ := hterms i
-  exact isConstructibleFlatModuleSheaf_congr B X Λ eU.symm
-    (isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
+  exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ eU.symm
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
 
 end Stacks.EtaleCohomology
 

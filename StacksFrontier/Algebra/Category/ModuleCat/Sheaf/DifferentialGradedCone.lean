@@ -64,11 +64,13 @@ definitionally equal, so those laws are stated with `HEq` and proved by transpor
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a m m₂ v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -704,3 +706,4 @@ noncomputable abbrev cone {A : DifferentialGradedAlgebra.{t, a} R}
   (conePackage f).cone
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

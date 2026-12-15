@@ -68,9 +68,10 @@ module in degree `0` has no Tor in positive degrees, which removes degree `1`
 * [Stacks Project, Tag 08CR](https://stacks.math.columbia.edu/tag/08CR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
@@ -80,12 +81,13 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting the two properties from the blowup to its base change -/
 
 section Blowup
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **Perfectness passes from the blowup to the base change of the blowup along the identity.**
 If the pullback of `ℱ` to the blowup of `I` is perfect, so is its pullback to the base change of
@@ -99,11 +101,11 @@ theorem isPerfect_modulePullback_pullbackFst_blowUpToBase_of_blowUp
     (F : OXMod.{u, u} X.toRingedSpace)
     (hperfect : IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor
       (OXMod.{u, u} (blowUp I).toRingedSpace) 0).obj
-      ((Scheme.Modules.pullback (blowUpToBase I)).obj F))) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase I)).obj F))) :
     IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor
       (OXMod.{u, u} (Stacks.StrictTransform.baseChange (𝟙 X) (blowUpToBase I)).toRingedSpace)
         0).obj
-      ((Scheme.Modules.pullback (pullback.fst (𝟙 X) (blowUpToBase I))).obj F)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝟙 X) (blowUpToBase I))).obj F)) :=
   isPerfect_single_of_iso (modulePullbackFstIso I F).symm
     (isPerfect_modulePullback_of_preservesHomology _ _ hperfect)
 
@@ -117,13 +119,13 @@ theorem hasTorAmplitude_modulePullback_pullbackFst_blowUpToBase_of_blowUp
     (F : OXMod.{u, u} X.toRingedSpace)
     (htor : HasTorAmplitude (blowUp I).toRingedSpace ((DerivedCategory.singleFunctor
       (OXMod.{u, u} (blowUp I).toRingedSpace) 0).obj
-      ((Scheme.Modules.pullback (blowUpToBase I)).obj F)) (-1) 0) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase I)).obj F)) (-1) 0) :
     HasTorAmplitude
       (Stacks.StrictTransform.baseChange (𝟙 X) (blowUpToBase I)).toRingedSpace
       ((DerivedCategory.singleFunctor
         (OXMod.{u, u} (Stacks.StrictTransform.baseChange (𝟙 X)
           (blowUpToBase I)).toRingedSpace) 0).obj
-        ((Scheme.Modules.pullback (pullback.fst (𝟙 X) (blowUpToBase I))).obj F)) (-1) 0 :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝟙 X) (blowUpToBase I))).obj F)) (-1) 0 :=
   hasTorAmplitude_single_of_iso (modulePullbackFstIso I F).symm (-1) 0
     (hasTorAmplitude_modulePullback_of_preservesHomology _ _ (-1) 0 htor)
 
@@ -131,7 +133,7 @@ end Blowup
 
 /-! ### Stacks 0ESN (4) for `b^*ℱ` and for the kernel -/
 
-variable {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (r : ℕ)
 
 /-- **Stacks Project, Tag 0ESN, part (4), for the pullback.** Let `ℱ` be a finitely presented
 module on `X` which is finite locally free of constant rank `r` on a scheme-theoretically dense
@@ -146,11 +148,11 @@ base-change spelling. -/
 theorem isPerfect_modulePullback_fittingBlowUpFst [F.IsFinitePresentation] (U : X.Opens)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor
       (OXMod.{u, u} (Stacks.StrictTransform.baseChange (𝟙 X)
         (blowUpToBase (fittingIdeal F (r : ℤ)))).toRingedSpace) 0).obj
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.fst (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ))))).obj F)) :=
   isPerfect_modulePullback_pullbackFst_blowUpToBase_of_blowUp (fittingIdeal F (r : ℤ)) F
     (isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp F U r hU hrank).1
@@ -165,13 +167,13 @@ As above, finite presentation is all that is used. -/
 theorem hasTorAmplitude_modulePullback_fittingBlowUpFst [F.IsFinitePresentation] (U : X.Opens)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     HasTorAmplitude (Stacks.StrictTransform.baseChange (𝟙 X)
         (blowUpToBase (fittingIdeal F (r : ℤ)))).toRingedSpace
       ((DerivedCategory.singleFunctor
         (OXMod.{u, u} (Stacks.StrictTransform.baseChange (𝟙 X)
           (blowUpToBase (fittingIdeal F (r : ℤ)))).toRingedSpace) 0).obj
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (pullback.fst (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ))))).obj F)) (-1) 0 :=
   hasTorAmplitude_modulePullback_pullbackFst_blowUpToBase_of_blowUp (fittingIdeal F (r : ℤ)) F
     (isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp F U r hU hrank).2
@@ -181,7 +183,7 @@ free, being of rank `r` by tag 0ESN (2). -/
 private theorem isFiniteLocallyFree_strictTransform_fitting [F.IsFinitePresentation]
     (U : X.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.StrictTransform.sheaf (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ)))
         (exceptionalIdeal (fittingIdeal F (r : ℤ))) F) := by
@@ -208,7 +210,7 @@ triangle consumes is itself a consequence of finite presentation. -/
 theorem isPerfect_strictTransformKernel_of_isFinitePresentation [F.IsFinitePresentation]
     (U : X.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor
       (OXMod.{u, u} (Stacks.StrictTransform.baseChange (𝟙 X)
         (blowUpToBase (fittingIdeal F (r : ℤ)))).toRingedSpace) 0).obj
@@ -242,7 +244,7 @@ follows from finite presentation. -/
 theorem hasTorAmplitude_strictTransformKernel_of_isFinitePresentation [F.IsFinitePresentation]
     (U : X.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     HasTorAmplitude (Stacks.StrictTransform.baseChange (𝟙 X)
         (blowUpToBase (fittingIdeal F (r : ℤ)))).toRingedSpace
       ((DerivedCategory.singleFunctor
@@ -258,3 +260,4 @@ theorem hasTorAmplitude_strictTransformKernel_of_isFinitePresentation [F.IsFinit
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,9 +65,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 
 in the extended integers in which Stacks 0EL5 is stated. -/
 theorem two_lt_completedStalkDepth_of_hasPropertySk_three (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
+    [AlgebraicGeometry.IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
     (E : Stacks.Coherent.CoherentAdicSystems Y) (hfree : IsFiniteLocallyFreeAdic Y E)
-    (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (hS₃ : HasPropertySk X 3)
+    (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (hS₃ : AlgebraicGeometry.HasPropertySk X 3)
     {q : X} (hq : q ∈ Y.support) (p : PrimeSpectrum (completedLocalRing Y q))
     (hp : ¬ completedLocalIdeal Y q ≤ p.asIdeal) :
     (2 : EInt) < enatToEInt (completedStalkDepth Y E q p) +
@@ -137,7 +137,7 @@ prime `𝔭` of `𝒪_{X,q}^∧`. -/
 @[stacks 0EL6 "clause (1): for a curve or a surface the inequality of 0EL5 fails at every point \
  of Y with nonzero completed stalk and every prime off the completed ideal"]
 theorem not_two_lt_completedStalkDepth_of_dim_le_two (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] (Y : X.IdealSheafData)
+    [AlgebraicGeometry.IsProperVariety k f] (Y : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (_hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y) (hfree : IsFiniteLocallyFreeAdic Y E)
@@ -199,12 +199,12 @@ open neighbourhood of `Y`. -/
   sga "2 XII 3.1" "special case",
   sga "2 XII 3.4" "Clause b), special case"]
 theorem exists_completion_iso_of_hasPropertySk_three (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
+    [AlgebraicGeometry.IsProperVariety k f] (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y) (hfree : IsFiniteLocallyFreeAdic Y E)
     (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    HasPropertySk X 3 →
+    AlgebraicGeometry.HasPropertySk X 3 →
       ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf,
         Nonempty (((completionFunctor X Y).obj G).obj ≅ E.obj) ∧
           ∃ V : X.Opens, (Y.support : Set X) ⊆ (V : Set X) ∧
@@ -215,7 +215,7 @@ theorem exists_completion_iso_of_hasPropertySk_three (f : X ⟶ Spec (.of k))
   have hL : Stacks.Ample.IsAmple X (Stacks.Divisors.divisorSheaf Y) :=
     (Stacks.AmpleBridge.isAmple_iff_isAmple X _).mpr hample
   have key : ∀ (I : X.IdealSheafData)
-      (_ : zeroScheme X (Stacks.Divisors.divisorSheaf Y)
+      (_ : AlgebraicGeometry.zeroScheme X (Stacks.Divisors.divisorSheaf Y)
         (Stacks.Divisors.divisorSheafGlobalSection Y) = I)
       (F : Stacks.Coherent.CoherentAdicSystems I),
       (∀ q ∈ I.support, ∀ p : PrimeSpectrum (completedLocalRing I q),
@@ -237,7 +237,7 @@ open neighbourhood of `Y`. -/
 @[stacks 0EL6 "clause (2) with the closing remark: X a Cohen-Macaulay threefold; the freeness \
  of E_n is read over the infinitesimal neighbourhoods Y_n"]
 theorem exists_completion_iso_of_isCohenMacaulay_of_dim_eq_three (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
+    [AlgebraicGeometry.IsProperVariety k f] (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y) (hfree : IsFiniteLocallyFreeAdic Y E)
     (hCM : AlgebraicGeometry.IsCohenMacaulay X)

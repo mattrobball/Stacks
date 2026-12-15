@@ -27,6 +27,7 @@ is recognised as a sheaf. (That it *is* the fibre product is Stacks 083Q,
   of sheaves is a subsheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Opposite CategoryTheory
@@ -34,6 +35,7 @@ open Opposite CategoryTheory
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F F' : Cᵒᵖ ⥤ Type w}
 
@@ -64,3 +66,4 @@ theorem isSheaf_preimage {J : GrothendieckTopology C} (G : Subfunctor F) (p : F'
 end CategoryTheory.Subfunctor
 
 end
+end Stacks

@@ -52,6 +52,7 @@ substituting both equations.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe v u r
@@ -180,3 +181,4 @@ def yonedaDGFunctor : DGFunctor C (rightModuleCategory.{v} C) where
     (yonedaDGFunctor C).map f = yonedaPostcomp C f := rfl
 
 end DGCategory
+end Stacks

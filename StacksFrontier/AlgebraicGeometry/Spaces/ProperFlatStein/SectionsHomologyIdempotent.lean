@@ -36,6 +36,7 @@ idempotent endomorphisms are `0` and `1`.  The adjunction `q^* ⊣ q_*` then car
 `q_*(e ·) ∈ {0, 1}` to `e · ∈ {0, 1}`, read against the adjoint of `q^* 𝒪_T ≅ 𝒪_Q`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -44,13 +45,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -87,7 +89,7 @@ theorem linearMap_eq_zero_or_one_of_isIdempotentElem {K M : Type*} [Field K] [Ad
 
 section Finite
 
-variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
   {Q : AlgebraicSpaces B S hS} (q : Q ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
 
@@ -103,7 +105,7 @@ theorem isCoherent_modulePushforward_structureModule (hq : IsProper B S hS q.hom
   have := Functor.additive_of_preserves_binary_products (modulePushforward B S hS q)
   have hZ := B.contains_terminal
   have hQN := isNoetherian_of_isProper_of_isAffine B S hS q hZ hq
-  have : Fact (HasEtaleLocalProperty B S hS Q.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS Q.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hQN.2.2⟩
   have hTN := isNoetherian_yoneda_of_isAffine B S hS (T := T) hZ
   have hlft : IsLocallyOfFiniteType B S hS q.hom := hq.2.1.1
@@ -149,7 +151,7 @@ end Finite
 
 section Idempotent
 
-variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
   {Q : AlgebraicSpaces B S hS} (q : Q ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
 
@@ -184,9 +186,9 @@ theorem eq_one_of_globalFunctionsSmul_eq_id (e : globalFunctions' B S hS Q.obj)
 them it is, up to isomorphism, the inverse of the equivalence
 `AlgebraicGeometry.Space.representedAffineAssoc`. -/
 theorem faithful_representedAffineSections (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) (E₁ E₂ : N ⟶ N)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (E₁ E₂ : N ⟶ N)
     (h : (representedAffineSections B S hS T).map E₁ =
       (representedAffineSections B S hS T).map E₂) :
     E₁ = E₂ := by
@@ -239,7 +241,7 @@ theorem isIdempotentElem_eq_zero_or_one_of_finrank_le_one
     ((representedAffineSections B S hS T).map
       ((modulePushforward B S hS q).map (globalFunctionsSmul B S hS e (structureModule Q)))).hom
     (by rw [← ModuleCat.hom_comp, ← Functor.map_comp, hEE])
-  have hNq : ((modulePushforward B S hS q).obj (structureModule Q)).IsQuasicoherentOnSite :=
+  have hNq : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS q).obj (structureModule Q))) :=
     (isCoherent_modulePushforward_structureModule B S hS q hq).toIsQuasicoherentOnSite
   have hfaith := faithful_representedAffineSections B S hS T _ hNq
   have key : ∀ c : structureModule Q ⟶ structureModule Q,
@@ -264,3 +266,5 @@ theorem isIdempotentElem_eq_zero_or_one_of_finrank_le_one
 end Idempotent
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

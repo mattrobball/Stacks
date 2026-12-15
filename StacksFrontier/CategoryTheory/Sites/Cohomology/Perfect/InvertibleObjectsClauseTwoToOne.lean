@@ -76,9 +76,10 @@ which are supplied here from Tag 0A5L at the locally small model.
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K) — invertible modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite
 open Stacks.SheafOfModules.DerivedMonoidal
 
@@ -93,7 +94,7 @@ variable {X : RingedSite.{u, u, u}}
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Mod X.O)]
+  [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-! ### The diagonal identification -/
 
@@ -120,9 +121,9 @@ theorem exists_derivedTensor_iso_of_isInvertibleModule (D : ProductDecomposition
     ∃ H' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)),
       letI := derivedMonoidal X.O
       Nonempty (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj H))
-        ((DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj H')) ≅
-          (DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj H))
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj H')) ≅
+          (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) := by
   let := SheafOfModules.monoidalCategorySheafTensor X.O
   let := SheafOfModules.monoidalCategorySheafTensor (D.factor n)
@@ -130,7 +131,7 @@ theorem exists_derivedTensor_iso_of_isInvertibleModule (D : ProductDecomposition
     exists_tensorObj_iso_factorModule_of_isInvertibleModule D.presentation n H hH
   refine ⟨H', ⟨derivedTensorSingleIso.{u, d} X.O _ _
     (D.isFlat_toOMod_of_isInvertibleModule n H hH) ≪≫ ?_⟩⟩
-  exact (DerivedCategory.singleFunctor (Mod X.O) 0).mapIso e
+  exact (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).mapIso e
 
 end ProductDecomposition
 
@@ -154,22 +155,22 @@ theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition X)
     (hdiag : ∀ n : ℤ,
       letI := derivedMonoidal X.O
       Nonempty (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj (L n)))
-        ((DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj (L' n))) ≅
-          (DerivedCategory.singleFunctor (Mod X.O) 0).obj ((D.toOMod n).obj
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj (L n)))
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj (L' n))) ≅
+          (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj ((D.toOMod n).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))) :
-    letI : HasCoproducts.{u} (DerivedCategory (Mod X.O)) :=
+    letI : HasCoproducts.{u} (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
     IsInvertibleObject X (∐ fun n : ℤ =>
-      (DerivedCategory.singleFunctor (Mod X.O) n).obj ((D.toOMod n).obj (L n))) := by
+      (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) n).obj ((D.toOMod n).obj (L n))) := by
   let := derivedMonoidal X.O
   let := derivedSymmetric X.O
-  let : HasCoproducts.{u} (DerivedCategory (Mod X.O)) :=
+  let : HasCoproducts.{u} (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-  set S : ℤ → DerivedCategory (Mod X.O) := fun n =>
-    (DerivedCategory.singleFunctor (Mod X.O) n).obj ((D.toOMod n).obj (L n)) with hS
-  set T : ℤ → DerivedCategory (Mod X.O) := fun m =>
-    (DerivedCategory.singleFunctor (Mod X.O) (-m)).obj ((D.toOMod m).obj (L' m)) with hT
+  set S : ℤ → DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O) := fun n =>
+    (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) n).obj ((D.toOMod n).obj (L n)) with hS
+  set T : ℤ → DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O) := fun m =>
+    (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) (-m)).obj ((D.toOMod m).obj (L' m)) with hT
   -- the off-diagonal terms vanish
   have hoff : ∀ n m : ℤ, m ≠ n →
       IsZero (MonoidalCategory.tensorObj (S n) (T m)) := by
@@ -177,7 +178,7 @@ theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition X)
     exact isZero_derivedTensorSingle_shift.{u, d} X.O _ _ n (-m)
       (D.isZero_derivedTensor_toOMod_of_ne.{u, d} hmn (L n) (L' m))
   -- the chain of identifications
-  have e : MonoidalCategory.tensorObj (∐ S) (∐ T) ≅ 𝟙_ (DerivedCategory (Mod X.O)) :=
+  have e : MonoidalCategory.tensorObj (∐ S) (∐ T) ≅ 𝟙_ (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :=
     sigmaDerivedTensorRightIso.{u, d} X.O (∐ T) S ≪≫
       HasColimit.isoOfNatIso
         (G := Discrete.functor fun n : ℤ => ∐ fun m : ℤ => MonoidalCategory.tensorObj (S n) (T m))
@@ -189,10 +190,10 @@ theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition X)
         (f := fun p : (_ : ℤ) × ℤ => MonoidalCategory.tensorObj (S p.1) (T p.2))
         (g := fun p : ℤ × ℤ => MonoidalCategory.tensorObj (S p.1) (T p.2))
         (Equiv.sigmaEquivProd ℤ ℤ) (fun _ => Iso.refl _) ≪≫
-      sigmaIsoOfIsZeroOffDiagonal
+      CategoryTheory.Limits.sigmaIsoOfIsZeroOffDiagonal
         (fun n m => MonoidalCategory.tensorObj (S n) (T m)) hoff ≪≫
       HasColimit.isoOfNatIso
-        (G := Discrete.functor fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.O) 0).obj
+        (G := Discrete.functor fun n : ℤ => (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj
           ((D.toOMod n).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))
         (Discrete.natIso fun n =>
@@ -201,7 +202,7 @@ theorem isInvertibleObject_sigma_of_diagonalIso (D : ProductDecomposition X)
             (hdiag n.as).some) ≪≫
       (sigmaSingleIso.{u, d} X.O (fun n : ℤ => (D.toOMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))).symm ≪≫
-      (DerivedCategory.singleFunctor (Mod X.O) 0).mapIso D.sigmaIsoUnit ≪≫
+      (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).mapIso D.sigmaIsoUnit ≪≫
       (derivedUnitIsoSingle.{u, d} X.O).symm
   exact ⟨{ inv := ∐ T
            isoLeft := e
@@ -215,9 +216,9 @@ This is the implication `(2) ⟹ (1)` of Stacks 0FPY for the decomposition's own
 of the invertible modules `ℋ^n` — the case `ℋ^n = O_n` of clause (2).  It is neither a clause of
 the tag nor the full implication, so it carries no `@[stacks]` attribute. -/
 theorem isInvertibleObject_sigma_toOMod_unit (D : ProductDecomposition X) :
-    letI : HasCoproducts.{u} (DerivedCategory (Mod X.O)) :=
+    letI : HasCoproducts.{u} (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-    IsInvertibleObject X (∐ fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.O) n).obj
+    IsInvertibleObject X (∐ fun n : ℤ => (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) n).obj
       ((D.toOMod n).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) := by
   refine isInvertibleObject_sigma_of_diagonalIso.{u, d} D
@@ -227,7 +228,7 @@ theorem isInvertibleObject_sigma_toOMod_unit (D : ProductDecomposition X) :
   let := SheafOfModules.monoidalCategorySheafTensor X.O
   let := SheafOfModules.monoidalCategorySheafTensor (D.factor n)
   exact ⟨derivedTensorSingleIso.{u, d} X.O _ _ (D.isFlat_toOMod_unit n) ≪≫
-    (DerivedCategory.singleFunctor (Mod X.O) 0).mapIso
+    (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).mapIso
       (D.tensorObjIsoToOModUnit n _ _ (MonoidalCategory.leftUnitor _))⟩
 
 /-! ### The implication -/
@@ -242,16 +243,16 @@ The proof is `isInvertibleObject_sigma_of_diagonalIso`, its diagonal input being
 `ProductDecomposition.exists_derivedTensor_iso_of_isInvertibleModule`, transported along the
 identification of the representing complex of clause (2) with the coproduct
 `∐_n ℋ^n[-n]`. -/
-theorem isInvertibleObject_of_hasInvertibleModuleDecomposition (M : DerivedCategory (Mod X.O))
+theorem isInvertibleObject_of_hasInvertibleModuleDecomposition (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O))
     (hM : HasInvertibleModuleDecomposition X M) : IsInvertibleObject X M := by
   let := derivedMonoidal X.O
-  let : HasCoproducts.{u} (DerivedCategory (Mod X.O)) :=
+  let : HasCoproducts.{u} (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-  let : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.O)) := by
+  let : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.O)) := by
     let : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-        (DerivedCategory.Q (C := Mod X.O)) :=
-      Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts (Mod X.O) _
-    exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+        (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.O)) :=
+      Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts (SheafOfModules.DerivedMonoidal.Mod X.O) _
+    exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
   obtain ⟨D, H, hinv, ⟨eM⟩⟩ := hM
   choose H' hH' using fun n : ℤ =>
     D.exists_derivedTensor_iso_of_isInvertibleModule.{u, d} n (H n) (hinv n)
@@ -265,3 +266,4 @@ theorem isInvertibleObject_of_hasInvertibleModuleDecomposition (M : DerivedCateg
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

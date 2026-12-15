@@ -48,19 +48,21 @@ coordinates vanish.
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 /-- The base `Spec ℤ` of the site. -/
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 variable (𝒞 : BigFppfSite.{u}) (k : Type u) [CommRing k] (p : ℕ)
-  (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+  (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
 
 /-- The underlying topological space of `U` is the prime spectrum of `k[x_0, x_1, …]`. -/
 def totalHomeomorph :
@@ -79,11 +81,11 @@ variable {𝒞 k hU}
 
 /-- The strata of `U` are immersed subschemes. -/
 theorem isImmersion_stratumSubscheme_arrow (a : WithTop ℕ) :
-    IsImmersion (stratumSubscheme 𝒞 k hU a).arrow := by
+    AlgebraicGeometry.IsImmersion (stratumSubscheme 𝒞 k hU a).arrow := by
   induction a using WithTop.recTopCoe with
   | top =>
     have := isClosedImmersion_stratumTopSubobject_arrow (hU := hU)
-    exact (inferInstance : IsImmersion (stratumTopSubobject hU).arrow)
+    exact (inferInstance : AlgebraicGeometry.IsImmersion (stratumTopSubobject hU).arrow)
   | coe i => exact isImmersion_stratumImmersedSubobject_arrow i
 
 /-- The points of the immersed subscheme `X_a` are the points of the stratum `X_a`. -/
@@ -164,25 +166,25 @@ theorem notMem_asIdeal_iff_mem_basicOpen {W : BigFppfOver 𝒞 𝒵 (Space.conta
         (((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h).base x)).asIdeal ↔
       x ∈ ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W).basicOpen
         (((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h).appTop
-          ((Scheme.ΓSpecIso (.of (MvPolynomial ℕ k))).inv f)) := by
-  have e := Scheme.preimage_basicOpen_top (Y := Spec (.of (MvPolynomial ℕ k)))
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial ℕ k))).inv f)) := by
+  have e := AlgebraicGeometry.Scheme.preimage_basicOpen_top (Y := AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))
     ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h)
-    ((Scheme.ΓSpecIso (.of (MvPolynomial ℕ k))).inv f)
-  rw [basicOpen_eq_of_affine] at e
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial ℕ k))).inv f)
+  rw [AlgebraicGeometry.basicOpen_eq_of_affine] at e
   rw [← e]
   exact Iff.rfl
 
 /-- On a scheme whose ring of global functions is a field, a basic open is everything or nothing,
 according to whether the function is nonzero. -/
-theorem mem_basicOpen_iff_ne_zero {X : Scheme.{u}} (hX : IsField Γ(X, ⊤)) (x : X)
+theorem mem_basicOpen_iff_ne_zero {X : AlgebraicGeometry.Scheme.{u}} (hX : IsField Γ(X, ⊤)) (x : X)
     (f : Γ(X, ⊤)) : x ∈ X.basicOpen f ↔ f ≠ 0 := by
   constructor
   · rintro hx rfl
-    rw [Scheme.basicOpen_zero] at hx
+    rw [AlgebraicGeometry.Scheme.basicOpen_zero] at hx
     exact hx
   · intro hf
     obtain ⟨g, hg⟩ := hX.mul_inv_cancel hf
-    rw [Scheme.basicOpen_of_isUnit X (IsUnit.of_mul_eq_one g hg)]
+    rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit X (IsUnit.of_mul_eq_one g hg)]
     trivial
 
 /-- **The coordinates of a point of `U` with values in a field.** If `Γ(W)` is a field, the
@@ -207,14 +209,14 @@ theorem coord_actMap_eq_zero_iff {W : BigFppfOver 𝒞 𝒵 (Space.contains_spec
   exact ((Units.isUnit γ).pow _).mul_right_eq_zero
 
 /-- The ring of global functions of a scheme isomorphic to the spectrum of a field is a field. -/
-theorem isField_of_iso_spec {X : Scheme.{u}} {K : Type u} [Field K] (e : X ≅ Spec (.of K)) :
+theorem isField_of_iso_spec {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] (e : X ≅ AlgebraicGeometry.Spec (.of K)) :
     IsField Γ(X, ⊤) :=
   MulEquiv.isField (Field.toIsField K)
-    ((Scheme.ΓSpecIso (.of K)).symm ≪≫
-      Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm.toMulEquiv
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).symm ≪≫
+      AlgebraicGeometry.Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm.toMulEquiv
 
 /-- A scheme isomorphic to the spectrum of a field has at most one point. -/
-theorem subsingleton_of_iso_spec {X : Scheme.{u}} {K : Type u} [Field K] (e : X ≅ Spec (.of K)) :
+theorem subsingleton_of_iso_spec {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] (e : X ≅ AlgebraicGeometry.Spec (.of K)) :
     Subsingleton X :=
   ⟨fun _ _ => e.schemeIsoToHomeo.injective (Subsingleton.elim _ _)⟩
 
@@ -228,7 +230,7 @@ section Saturation
 field `K`, the image in `|𝒳|` of the image of a point of `W` under `h : W ⟶ U` is the class of the
 `K`-valued point `a(h)` of `𝒳`. -/
 theorem chartPointMap_base_eq {W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)} {K : Type u}
-    [Field K] (e : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ Spec (.of K))
+    [Field K] (e : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ AlgebraicGeometry.Spec (.of K))
     (h : W ⟶ totalSiteObject 𝒞 k hU)
     (x : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W) :
     Stack.AlgebraicStacks.chartPointMap 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) _ _
@@ -262,7 +264,7 @@ residue field. -/
 theorem exists_fieldPoint_base_eq
     (z : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj (totalSiteObject 𝒞 k hU)) :
     ∃ (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)) (K : Type u) (_ : Field K)
-      (_ : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ Spec (.of K))
+      (_ : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ AlgebraicGeometry.Spec (.of K))
       (h : W ⟶ totalSiteObject 𝒞 k hU)
       (x : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W),
       ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h).base x = z := by
@@ -270,7 +272,7 @@ theorem exists_fieldPoint_base_eq
   exact ⟨Space.residueFieldObject 𝒞 𝒵 _ _ z hz,
     (totalSiteObject 𝒞 k hU).left.obj.residueField z, inferInstance, Iso.refl _,
     Space.residueFieldMap 𝒞 𝒵 _ _ z hz, IsLocalRing.closedPoint _,
-    Scheme.fromSpecResidueField_apply _ _⟩
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _⟩
 
 /-- A morphism `ψ : x ⟶ a(g)` to a chart object is, up to a morphism over the identity, the
 image of a morphism of the site `j` into the base of `g`. -/
@@ -296,7 +298,7 @@ theorem exists_isHomLift_id_of_hom_chartObj {W : BigFppfOver 𝒞 𝒵 (Space.co
   have hm : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift j
       ((chart.{u, w} 𝒞 k p hU).hom.hom.toFunctor.map
         (Over.homMk j rfl : Over.mk (j ≫ g) ⟶ Over.mk g)) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw j _ (IsHomLift.of_fac' _ _ _ rfl rfl (by simp))
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw j _ (IsHomLift.of_fac' _ _ _ rfl rfl (by simp))
   obtain ⟨θ₁, hθ₁, -⟩ := Stack.exists_isHomLift_id_comp_eq 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
     (weightedQuotientStack.{u, w} 𝒞 k p hU).val.property j ψ _ hψ hm
   obtain ⟨θ₂, hθ₂, -⟩ := Stack.exists_isHomLift_id_comp_eq 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
@@ -308,21 +310,21 @@ private def fieldPointIso
     (r : Stack.FieldValuedPoint 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val) :
     (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
-      ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj r.obj) ≅ Spec (.of r.carrier) :=
+      ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj r.obj) ≅ AlgebraicGeometry.Spec (.of r.carrier) :=
   (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).mapIso (eqToIso r.over) ≪≫ r.isSpec
 
 /-- Pulling a point back along a morphism of the site into a point of a field-valued base does
 not change its image in `U`. -/
 private theorem map_comp_id_comp_base_eq {W W' : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     {K : Type u} [Field K]
-    (e : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ Spec (.of K))
+    (e : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W ≅ AlgebraicGeometry.Spec (.of K))
     (j : W' ⟶ W) (h : W ⟶ totalSiteObject 𝒞 k hU)
     (y : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W')
     (x : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W) :
     ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map (j ≫ 𝟙 W ≫ h)).base y =
       ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h).base x := by
   have := subsingleton_of_iso_spec e
-  rw [Category.id_comp, Functor.map_comp, Scheme.Hom.comp_apply]
+  rw [Category.id_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact congrArg _ (Subsingleton.elim _ _)
 
 /-- **Two points of `U` with the same image in `|𝒳|` are in one orbit over a field.** They are the
@@ -584,7 +586,7 @@ theorem isReducedStack_stratumProperty_top [IsDomain k]
   revert hP
   rw [stratumProperty_eq]
   intro hP
-  have : IsReduced (stratumSubscheme 𝒞 k hU ⊤ : Scheme.{u}) := isReduced_stratumTopSubobject
+  have : AlgebraicGeometry.IsReduced (stratumSubscheme 𝒞 k hU ⊤ : AlgebraicGeometry.Scheme.{u}) := isReduced_stratumTopSubobject
   exact Stack.isReducedStack_invariantSubschemeProperty 𝒞 𝒵 _
     (isChartInvariantSubscheme_stratumSubscheme p ⊤) (isImmersion_stratumSubscheme_arrow ⊤) hP
     (isRepresentableByAlgebraicSpaces_chart 𝒞 k p hU) (hasRelativeProperty_smooth_chart 𝒞 k p hU)
@@ -794,7 +796,7 @@ theorem isReducedStack_stratumProperty_coe [IsDomain k] (i : ℕ)
   rw [stratumProperty_coe_eq]
   intro hP
   obtain ⟨-, hQ, -⟩ := isClosedSubstack_stratumOpenProperty.{u, w} (𝒞 := 𝒞) (k := k) (hU := hU) p i
-  have : IsReduced (stratumSubobject hU i : Scheme.{u}) := isReduced_stratumSubobject (hU := hU) i
+  have : AlgebraicGeometry.IsReduced (stratumSubobject hU i : AlgebraicGeometry.Scheme.{u}) := isReduced_stratumSubobject (hU := hU) i
   have := isClosedImmersion_stratumSubobject_arrow (hU := hU) i
   exact Stack.isReducedStack_openClosedProperty _ _ hQ hP
     (Stack.isReducedStack_invariantSubschemeProperty 𝒞 𝒵 _
@@ -1043,14 +1045,14 @@ theorem isLocallyClosed_stratumPoints (a : WithTop ℕ) :
 
 /-- Over a field, every stratum of `|𝒳|` is nonempty. -/
 theorem stratumPoints_nonempty {K : Type u} [Field K]
-    (hK : 𝒞.Contains (Spec (.of (MvPolynomial ℕ K)))) (a : WithTop ℕ) :
+    (hK : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ K)))) (a : WithTop ℕ) :
     (stratumPoints.{u, w} 𝒞 K p hK a).Nonempty := by
   obtain ⟨z, hz⟩ := stratumSet_nonempty (K := K) a
   exact ⟨_, (mem_stratumPoints_iff p a z).2 hz⟩
 
 /-- Over a field, the strata of `|𝒳|` are pairwise distinct. -/
 theorem stratumPoints_injective {K : Type u} [Field K]
-    (hK : 𝒞.Contains (Spec (.of (MvPolynomial ℕ K)))) :
+    (hK : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ K)))) :
     Function.Injective (stratumPoints.{u, w} 𝒞 K p hK) := by
   intro a b hab
   by_contra hne
@@ -1091,3 +1093,4 @@ end Stratification
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

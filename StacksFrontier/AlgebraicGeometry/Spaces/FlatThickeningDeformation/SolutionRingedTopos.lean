@@ -31,16 +31,18 @@ isomorphism of solutions becomes a morphism of ringed topoi `X'_D ⟶ X'_E`.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The adjunction computation behind the commuting square of `transportHom`: the adjunct of
 `s`, followed by the direct image of `j`, of `L_D(f_D)` and of the counit, is the adjunct of
@@ -448,7 +450,7 @@ theorem eqToHom_cancel_aux {𝒞 : Type*} [Category 𝒞] {A B C₁ C₂ P Q : �
 
 section Transport
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
 variable {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
@@ -564,7 +566,7 @@ end Transport
 
 section Injective
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
 variable {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
@@ -586,3 +588,4 @@ end Injective
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

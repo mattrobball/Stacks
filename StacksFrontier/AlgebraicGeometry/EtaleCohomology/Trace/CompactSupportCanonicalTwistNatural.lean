@@ -131,30 +131,30 @@ namespace AlgebraicGeometry
 
 section SmoothModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ]
 
 /-- **`H^i_c(X_k̄, ℱ) ≅ H^i(C, q^{-1}(j_! ℱ))` is natural in `ℱ`.** -/
-theorem galoisCompactSupportSmoothModelInverseImageEquiv_naturality {F F' : EtaleModules.{u, 0} Λ X}
+theorem _root_.Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_naturality {F F' : EtaleModules.{u, 0} Λ X}
     (g : F ⟶ F') (i : ℤ) (x : galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) i) :
-    galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F' i
+    Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F' i
         (((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g))).hom x) =
-      (((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
+      (((Stacks.CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map g))).hom
-        (galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F i x) := by
-  rw [galoisCompactSupportSmoothModelInverseImageEquiv_apply,
-    galoisCompactSupportSmoothModelInverseImageEquiv_apply]
+        (Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F i x) := by
+  rw [Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_apply,
+    Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_apply]
   have h₁ := congrArg (fun φ => φ.hom x)
     (galoisCompactSupportSmoothModelIso_hom_naturality f j kbar Λ g i)
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h₁
   rw [h₁]
-  have h₂ := congrArg (fun φ => (((etaleModuleGlobalSections.{u, 0} Λ
-      (geometricSmoothModel f j kbar).Vb).rightDerivedPlus i).map φ).hom
+  have h₂ := congrArg (fun φ => (((Stacks.CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+      (geometricSmoothModel f j kbar).Vb) i)).map φ).hom
         ((galoisCompactSupportSmoothModelIso f j kbar Λ F i).hom.hom x))
     (geometricSmoothModelInverseImageIso_inv_naturality f j kbar Λ g)
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at h₂
@@ -162,375 +162,375 @@ theorem galoisCompactSupportSmoothModelInverseImageEquiv_naturality {F F' : Etal
 
 /-- `AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_naturality` as an equation
 of linear maps. -/
-theorem galoisCompactSupportSmoothModelInverseImageEquiv_comp_naturality
+theorem _root_.Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_comp_naturality
     {F F' : EtaleModules.{u, 0} Λ X} (g : F ⟶ F') (i : ℤ) :
-    (galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F' i).toLinearMap ∘ₗ
+    (Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F' i).toLinearMap ∘ₗ
         ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g))).hom =
-      (((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
+      (((Stacks.CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map g))).hom ∘ₗ
-        (galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F i).toLinearMap :=
+        (Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ F i).toLinearMap :=
   LinearMap.ext fun x =>
-    galoisCompactSupportSmoothModelInverseImageEquiv_naturality f j kbar Λ g i x
+    Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_naturality f j kbar Λ g i x
 
 end SmoothModel
 
 section Trivial
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
-  (j : CompactificationOf (Over.mk f)) (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar))
+  (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
 
 /-- **The trace on the smooth model is natural** in `ρ` trivial on `π₁(X_k̄)`, as an equation of
 linear maps: it carries `H²(C, q^{-1}(j_! ℱ_w))` to `Γ(X_k̄, ℱ_w|_{X_k̄})`. -/
-theorem geometricSmoothModelTrivialTrace_comp_naturality
-    {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
-    (hρ₁ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace_comp_naturality
+    {ρ₁ ρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
+    (hρ₁ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₁)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
-    (hρ₂ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+    (hρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₂)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ)) :
-    letI := connectedSpace_of_isCurve B X f
-    (geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ).toLinearMap ∘ₗ
-      (((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-      ((2 : ℕ) : ℤ)).map ((etaleModuleInverseImage.{u, 0} Λ
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ).toLinearMap ∘ₗ
+      (((Stacks.CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+      ((2 : ℕ) : ℤ))).map ((etaleModuleInverseImage.{u, 0} Λ
       (geometricSmoothModelProj f j kbar)).map ((etaleModuleExtensionByZero.{u, 0} Λ
-      j.immersion).map ((representationSheaf B X (y.map
-      (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
+      j.immersion).map ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map
+      (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
       Λ).map w)))).hom =
       ((etaleModuleGlobalSections.{u, 0} Λ (pullback f (specAlgebraMap k kbar))).map
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))).hom ∘ₗ
-        (geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ).toLinearMap := by
-  let := connectedSpace_of_isCurve B X f
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))).hom ∘ₗ
+        (Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ).toLinearMap := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   have hgen : (curveExtensionByZeroRestrictionTrace (geometricSmoothModel f j kbar).q Λ hn hζ
     (geometricSmoothModel f j kbar).j (geometricSmoothModel f j kbar).finite_compl
     ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂)))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂)))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
     (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ
-      ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-      (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
-    (isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₂ hρ₂)
-    (finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₂ hρ₂)).toLinearMap ∘ₗ
-      (((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-      ((2 : ℕ) : ℤ)).map ((etaleModuleInverseImage.{u, 0} Λ
+      ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+      (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
+    (Stacks.AlgebraicGeometry.isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₂ hρ₂)
+    (Stacks.AlgebraicGeometry.finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₂ hρ₂)).toLinearMap ∘ₗ
+      (((Stacks.CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+      ((2 : ℕ) : ℤ))).map ((etaleModuleInverseImage.{u, 0} Λ
       (geometricSmoothModelProj f j kbar)).map ((etaleModuleExtensionByZero.{u, 0} Λ
-      j.immersion).map ((representationSheaf B X (y.map
-      (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
+      j.immersion).map ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map
+      (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
       Λ).map w)))).hom =
       ((etaleModuleGlobalSections.{u, 0} Λ (pullback f (specAlgebraMap k kbar))).map
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))).hom ∘ₗ
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))).hom ∘ₗ
         (curveExtensionByZeroRestrictionTrace (geometricSmoothModel f j kbar).q Λ hn hζ
     (geometricSmoothModel f j kbar).j (geometricSmoothModel f j kbar).finite_compl
     ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
     (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ
-      ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-      (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
-    (isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₁ hρ₁)
-    (finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₁ hρ₁)).toLinearMap :=
+      ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+      (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
+    (Stacks.AlgebraicGeometry.isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₁ hρ₁)
+    (Stacks.AlgebraicGeometry.finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₁ hρ₁)).toLinearMap :=
       LinearMap.ext fun z => by
     rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.coe_toLinearMap]
     exact curveExtensionByZeroRestrictionTrace_naturality (geometricSmoothModel f j kbar).q Λ hn hζ
       (geometricSmoothModel f j kbar).j (geometricSmoothModel f j kbar).finite_compl
       (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁))
       (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
-      (isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₁ hρ₁)
-      (isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₂ hρ₂)
-      (finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₁ hρ₁)
-      (finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₂ hρ₂)
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₂))
+      (Stacks.AlgebraicGeometry.isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₁ hρ₁)
+      (Stacks.AlgebraicGeometry.isIso_constantSheafΓAdj_counit_geometricRepresentationSheafPullback B X f kbar Λ y ρ₂ hρ₂)
+      (Stacks.AlgebraicGeometry.finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₁ hρ₁)
+      (Stacks.AlgebraicGeometry.finite_geometricGlobalSectionsPullback B X f kbar Λ y ρ₂ hρ₂)
         ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w))
       (geometricSmoothModelInverseImageRestrictionIso_hom_naturality f j kbar Λ
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)) z
-  unfold geometricSmoothModelTrivialTrace
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)) z
+  unfold Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace
   exact hgen
 
 /-- `Ξ_ζ` as a linear map is the composite of its three constituents. -/
-theorem compactSupportTrivialTrace_toLinearMap
-    (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
-    (hρ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportTrivialTrace_toLinearMap
+    (ρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+    (hρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ)) :
-    letI := connectedSpace_of_isCurve B X f
-    (compactSupportTrivialTrace B X f kbar Λ y j hn ρ hρ hζ).toLinearMap =
-      (geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y ρ hρ).toLinearMap ∘ₗ
-        (geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ hρ hζ).toLinearMap ∘ₗ
-          (galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ
-            ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ)
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ hρ hζ).toLinearMap =
+      (Stacks.AlgebraicGeometry.geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y ρ hρ).toLinearMap ∘ₗ
+        (Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace B X f kbar Λ y j hn ρ hρ hζ).toLinearMap ∘ₗ
+          (Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv f j kbar Λ
+            ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ)
             ((2 : ℕ) : ℤ)).toLinearMap := by
-  let := connectedSpace_of_isCurve B X f
-  unfold compactSupportTrivialTrace
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  unfold Stacks.AlgebraicGeometry.compactSupportTrivialTrace
   rw [LinearEquiv.coe_trans, LinearEquiv.coe_trans, LinearMap.comp_assoc]
 
 /-- **`Ξ_ζ : H²_c(X_k̄, ℱ_ρ) ≅ M` is natural** in `ρ` trivial on `π₁(X_k̄)`, as an equation of
 linear maps: it carries `H²_c(ℱ_w)` to the underlying linear map of `w`. -/
-theorem compactSupportTrivialTrace_comp_naturality
-    {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
-    (hρ₁ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportTrivialTrace_comp_naturality
+    {ρ₁ ρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
+    (hρ₁ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₁)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
-    (hρ₂ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+    (hρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₂)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ)) :
-    letI := connectedSpace_of_isCurve B X f
-    (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ).toLinearMap ∘ₗ
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ).toLinearMap ∘ₗ
         ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-                (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom =
+              ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom =
       w.hom.hom.hom.hom.hom ∘ₗ
-        (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ).toLinearMap := by
-  let := connectedSpace_of_isCurve B X f
-  rw [compactSupportTrivialTrace_toLinearMap, compactSupportTrivialTrace_toLinearMap]
+        (Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ).toLinearMap := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  rw [Stacks.AlgebraicGeometry.compactSupportTrivialTrace_toLinearMap, Stacks.AlgebraicGeometry.compactSupportTrivialTrace_toLinearMap]
   exact linearMap_comp_three_squares
-    (galoisCompactSupportSmoothModelInverseImageEquiv_comp_naturality f j kbar Λ
-      ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-      (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w) ((2 : ℕ) : ℤ))
-    (geometricSmoothModelTrivialTrace_comp_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ hζ)
-    (geometricGlobalSectionsTrivialEquivPullback_comp_naturality B X f kbar Λ y w hρ₁ hρ₂)
+    (Stacks.AlgebraicGeometry.galoisCompactSupportSmoothModelInverseImageEquiv_comp_naturality f j kbar Λ
+      ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+      (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w) ((2 : ℕ) : ℤ))
+    (Stacks.AlgebraicGeometry.geometricSmoothModelTrivialTrace_comp_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ hζ)
+    (Stacks.AlgebraicGeometry.geometricGlobalSectionsTrivialEquivPullback_comp_naturality B X f kbar Λ y w hρ₁ hρ₂)
 
 /-- **`Ξ_ζ : H²_c(X_k̄, ℱ_ρ) ≅ M` is natural** in `ρ` trivial on `π₁(X_k̄)`: it carries
 `H²_c(ℱ_w)` to the underlying linear map of `w`. -/
-theorem compactSupportTrivialTrace_naturality
-    {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
-    (hρ₁ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportTrivialTrace_naturality
+    {ρ₁ ρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
+    (hρ₁ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₁)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
-    (hρ₂ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+    (hρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₂)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
-    (x : letI := connectedSpace_of_isCurve B X f
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)) ((2 : ℕ) : ℤ)) :
-    letI := connectedSpace_of_isCurve B X f
-    compactSupportTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)) ((2 : ℕ) : ℤ)) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ₂ hρ₂ hζ
         (((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-                (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom x) =
-      w.hom.hom.hom.hom.hom (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ x) := by
-  let := connectedSpace_of_isCurve B X f
+              ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom x) =
+      w.hom.hom.hom.hom.hom (Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ x) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   rw [← LinearEquiv.coe_toLinearMap, ← LinearEquiv.coe_toLinearMap
-    (compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ),
+    (Stacks.AlgebraicGeometry.compactSupportTrivialTrace B X f kbar Λ y j hn ρ₁ hρ₁ hζ),
     ← LinearMap.comp_apply, ← LinearMap.comp_apply,
-    compactSupportTrivialTrace_comp_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ hζ]
+    Stacks.AlgebraicGeometry.compactSupportTrivialTrace_comp_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ hζ]
 
 /-- **The root-of-unity free `Ξ : H²_c(X_k̄, ℱ_ρ) ≅ Hom(μ_n(k̄), M)` is natural** in `ρ` trivial
 on `π₁(X_k̄)`: it carries `H²_c(ℱ_w)` to composition with `w`. -/
-theorem compactSupportTrivialTwistEquiv_naturality
-    {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
-    (hρ₁ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv_naturality
+    {ρ₁ ρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
+    (hρ₁ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₁)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
-    (hρ₂ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+    (hρ₂ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       ∀ g, (finiteTypeContinuousModuleRepresentation Λ _ ρ₂)
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
-    (x : letI := connectedSpace_of_isCurve B X f
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)) ((2 : ℕ) : ℤ)) :
-    letI := connectedSpace_of_isCurve B X f
-    compactSupportTrivialTwistEquiv B X f kbar Λ y j hn ρ₂ hρ₂
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ₁)) ((2 : ℕ) : ℤ)) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv B X f kbar Λ y j hn ρ₂ hρ₂
         (((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-                (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom x) =
+              ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map w)))).hom x) =
       w.hom.hom.hom.hom.hom.toAddMonoidHom.comp
-        (compactSupportTrivialTwistEquiv B X f kbar Λ y j hn ρ₁ hρ₁ x) := by
-  let := connectedSpace_of_isCurve B X f
+        (Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv B X f kbar Λ y j hn ρ₁ hρ₁ x) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   have : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
   have h₀ := (exists_isPrimitiveRoot_of_isUnit hn).choose_spec
-  refine addMonoidHom_rootsOfUnity_ext h₀ Λ (card_nsmul_eq_zero_of_module Λ) ?_
-  rw [compactSupportTrivialTwistEquiv_apply_ofMul B X f kbar Λ y j hn ρ₂ hρ₂ h₀,
+  refine Stacks.AlgebraicGeometry.addMonoidHom_rootsOfUnity_ext h₀ Λ (card_nsmul_eq_zero_of_module Λ) ?_
+  rw [Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv_apply_ofMul B X f kbar Λ y j hn ρ₂ hρ₂ h₀,
     AddMonoidHom.comp_apply,
-    compactSupportTrivialTwistEquiv_apply_ofMul B X f kbar Λ y j hn ρ₁ hρ₁ h₀,
-    compactSupportTrivialTrace_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ h₀,
+    Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv_apply_ofMul B X f kbar Λ y j hn ρ₁ hρ₁ h₀,
+    Stacks.AlgebraicGeometry.compactSupportTrivialTrace_naturality B X f kbar Λ y j hn w hρ₁ hρ₂ h₀,
     LinearMap.toAddMonoidHom_coe]
 
 /-- **`v_N : ρ_N ⟶ ρ'_N`**, the map on the coinvariants `M_N` of the image `N` of `π₁(X_k̄, η̄)`
 induced by `v : ρ ⟶ ρ'`. -/
-abbrev geometricNormalCoinvariantsMap
-    {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
-    geometricNormalCoinvariants B X f kbar Λ y ρ ⟶ geometricNormalCoinvariants B X f kbar Λ y ρ' :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f kbar
+abbrev _root_.Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap
+    {ρ ρ' : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
+    Stacks.AlgebraicGeometry.geometricNormalCoinvariants B X f kbar Λ y ρ ⟶ Stacks.AlgebraicGeometry.geometricNormalCoinvariants B X f kbar Λ y ρ' :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   finiteTypeContinuousModuleNormalCoinvariantsMap Λ
-    (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-      (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range v
+    (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+      (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range v
 
 omit [Smooth f] [Fintype Λ] in
 /-- `v_N` sends the class of `m` to the class of `v m`. -/
-theorem geometricNormalCoinvariantsMap_apply_mk
-    {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
+theorem _root_.Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap_apply_mk
+    {ρ ρ' : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
     (m : ρ.obj.obj.obj.V) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    (geometricNormalCoinvariantsMap B X f kbar Λ y v).hom.hom.hom.hom.hom
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap B X f kbar Λ y v).hom.hom.hom.hom.hom
         (Stacks.Trace.coinvariantsMk ((finiteTypeContinuousModuleRepresentation Λ _ ρ).comp
-          (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype) m) =
+          (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype) m) =
       Stacks.Trace.coinvariantsMk ((finiteTypeContinuousModuleRepresentation Λ _ ρ').comp
-          (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
+          (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
         (v.hom.hom.hom.hom.hom m) :=
   rfl
 
 omit [Smooth f] [Fintype Λ] in
 /-- **`ρ ⟶ ρ_N` is natural**: `q ≫ v_N = v ≫ q'`. -/
-theorem geometricNormalCoinvariantsQuotient_comp_map
-    {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
-    geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ ≫
-        geometricNormalCoinvariantsMap B X f kbar Λ y v =
-      v ≫ geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ' :=
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.geometricNormalCoinvariantsQuotient_comp_map
+    {ρ ρ' : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
+    Stacks.AlgebraicGeometry.geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ ≫
+        Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap B X f kbar Λ y v =
+      v ≫ Stacks.AlgebraicGeometry.geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ' :=
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   finiteTypeContinuousModuleNormalCoinvariantsQuotient_comp_map Λ _ v
 
 set_option maxHeartbeats 400000 in
 -- the kernel's check of the `Functor.map_comp` rewrites through the universe-mismatched category
 -- instances of `ℱ_ρ` exceeds the default limit
 /-- **`H²_c(X_k̄, ℱ_ρ) ≃ H²_c(X_k̄, ℱ_{ρ_N})` is natural in `ρ`.** -/
-theorem compactSupportNormalCoinvariantsEquiv_naturality
-    {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
-    (x : letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv_naturality
+    {ρ ρ' : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
-    letI := connectedSpace_of_isCurve B X f
-    compactSupportNormalCoinvariantsEquiv B X f kbar Λ y j hn ρ'
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv B X f kbar Λ y j hn ρ'
         (((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X _ Λ).map v)))).hom x) =
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).map v)))).hom x) =
       ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X _ Λ).map
-                (geometricNormalCoinvariantsMap B X f kbar Λ y v))))).hom
-        (compactSupportNormalCoinvariantsEquiv B X f kbar Λ y j hn ρ x) := by
-  let := connectedSpace_of_isCurve B X f
-  rw [compactSupportNormalCoinvariantsEquiv_apply, compactSupportNormalCoinvariantsEquiv_apply,
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).map
+                (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap B X f kbar Λ y v))))).hom
+        (Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv B X f kbar Λ y j hn ρ x) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  rw [Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv_apply, Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv_apply,
     ← LinearMap.comp_apply, ← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← ModuleCat.hom_comp,
     ← Functor.map_comp, ← Functor.map_comp]
   simp only [galoisCompactSupportCohomologyMap, ← Functor.map_comp,
-    geometricNormalCoinvariantsQuotient_comp_map]
+    Stacks.AlgebraicGeometry.geometricNormalCoinvariantsQuotient_comp_map]
 
 /-- **`Ψ : H²_c(X_k̄, ℱ_ρ) ≅ Hom(μ_n(k̄), M_N)` is natural in `ρ`.** For a morphism
 `v : ρ ⟶ ρ'` of finite `Λ`-modules with continuous `π₁(X, η̄)`-action,
 `Ψ_{ρ'} ∘ H²_c(ℱ_v) = (v_N ∘ -) ∘ Ψ_ρ`, with `v_N : M_N ⟶ M'_N` the induced map on the
 coinvariants of the image `N` of `π₁(X_k̄, η̄)`
 (`AlgebraicGeometry.geometricNormalCoinvariantsMap`, `[m] ↦ [v m]`). -/
-theorem compactSupportCanonicalTwistEquiv_naturality
-    {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
-    (x : letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv_naturality
+    {ρ ρ' : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
-    letI := connectedSpace_of_isCurve B X f
-    compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn ρ'
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn ρ'
         (((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 : ℕ) : ℤ)).map
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-              ((representationSheaf B X _ Λ).map v)))).hom x) =
-      (geometricNormalCoinvariantsMap B X f kbar Λ y v).hom.hom.hom.hom.hom.toAddMonoidHom.comp
-        (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn ρ x) := by
-  let := connectedSpace_of_isCurve B X f
-  rw [compactSupportCanonicalTwistEquiv_apply, compactSupportCanonicalTwistEquiv_apply,
-    compactSupportNormalCoinvariantsEquiv_naturality B X f kbar Λ y j hn v x]
-  exact compactSupportTrivialTwistEquiv_naturality B X f kbar Λ y j hn
-    (geometricNormalCoinvariantsMap B X f kbar Λ y v)
-    (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ)
-    (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ') _
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).map v)))).hom x) =
+      (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap B X f kbar Λ y v).hom.hom.hom.hom.hom.toAddMonoidHom.comp
+        (Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn ρ x) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  rw [Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv_apply, Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv_apply,
+    Stacks.AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv_naturality B X f kbar Λ y j hn v x]
+  exact Stacks.AlgebraicGeometry.compactSupportTrivialTwistEquiv_naturality B X f kbar Λ y j hn
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsMap B X f kbar Λ y v)
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ)
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ') _
 
 end Trivial
 

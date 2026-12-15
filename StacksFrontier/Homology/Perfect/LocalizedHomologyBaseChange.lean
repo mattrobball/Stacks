@@ -23,9 +23,10 @@ localization at `p` and at `q` is exact.
 * `StacksDraft.Perfect.free_finrank_localizedModule_homology_baseChange`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -124,3 +125,4 @@ theorem free_finrank_localizedModule_homology_baseChange (φ : A →+* B)
 end StacksDraft.Perfect
 
 end
+end Stacks

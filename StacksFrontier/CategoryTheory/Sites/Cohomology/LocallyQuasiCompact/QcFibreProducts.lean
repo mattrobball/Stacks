@@ -64,7 +64,7 @@ inclusion of `LC` into `TopCat` creates fibre products, hence preserves them, an
 open CategoryTheory CategoryTheory.Limits
 
 -- Tag 09X0: a family of maps with fixed target is a quasi-compact covering.
-add_to_stacks 09X0 "qc coverings of locally quasi-compact Hausdorff spaces" IsQcCovering
+add_to_stacks 09X0 "qc coverings of locally quasi-compact Hausdorff spaces" Stacks.IsQcCovering
 
 namespace Stacks.Topology.LocallyQuasiCompactHausdorff
 

@@ -184,7 +184,7 @@ end Algebra
 
 section TermEquiv
 
-open scoped ChangeOfRings TensorProduct Matrix
+open scoped ChangeOfRings _root_.TensorProduct _root_.Matrix
 
 variable {R B : Type u} [CommRing R] [CommRing B] (ψ : R →+* B) {r : ℕ}
 
@@ -389,7 +389,7 @@ end DegreeZero
 
 section SectionsBaseChange
 
-open scoped ChangeOfRings TensorProduct
+open scoped ChangeOfRings _root_.TensorProduct
 
 variable {B B' : Type u} [CommRing B] [CommRing B'] (ψ' : B →+* B') {X' X'' : Scheme.{u}}
   {f' : X' ⟶ Spec (.of B)} [IsSeparated f'] {f'' : X'' ⟶ Spec (.of B')} {g'' : X'' ⟶ X'}
@@ -546,7 +546,7 @@ end Comparison
 
 section Kernel
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 variable {A R : Type u} [CommRing A] [CommRing R] (α : A →+* R)
   {X : Scheme.{u}} {f : X ⟶ Spec (.of A)} [IsSeparated f] (F : X.Modules) [F.IsQuasicoherent]
@@ -626,7 +626,7 @@ theorem sectionsToModel_kernelModelEquiv {B : Type u} [CommRing B] (ψ : R →+*
   simp only [kernelModelEquiv, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
   rfl
 
-open scoped ChangeOfRings TensorProduct in
+open scoped ChangeOfRings _root_.TensorProduct in
 /-- **The kernel model is natural in the algebra.** -/
 theorem kernelModelEquiv_comp {B B' : Type u} [CommRing B] [CommRing B'] (ψ : R →+* B)
     (ψ' : B →+* B') {X' X'' : Scheme.{u}} {f' : X' ⟶ Spec (.of B)}
@@ -697,7 +697,7 @@ end Kernel
 
 section Minimality
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 variable {R : Type u} [CommRing R] {P : CochainComplex (ModuleCat.{u} R) ℤ}
   (hP : IsZero (P.X (-1)))
@@ -737,7 +737,7 @@ end Minimality
 
 section Main
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 /-- Equal ring maps to a field give homology of the same dimension. -/
 theorem finrank_homology_extendScalarsComplex_congr {A k : Type u} [CommRing A] [Field k]
@@ -966,7 +966,7 @@ natural in `B`: pulling the section attached to `v` back along a further base ch
 `X'' = X' ×_B B'` and transporting it by the composition isomorphism of pullbacks gives the
 section attached to the image of `v` in `B'^r`. -/
 theorem exists_away_kernelModel {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f] (F : X.Modules) [F.IsCoherent]
+    (f : X ⟶ Spec (.of A)) [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (p : Ideal A) [p.IsPrime] :
     ∃ (g : A) (_ : g ∉ p) (r β : ℕ) (D : Matrix (Fin β) (Fin r) A) (_ : ∀ i j, D i j ∈ p)
       (Φ : ∀ {B : Type u} [CommRing B] (φ : A →+* B) (_ : IsUnit (φ g)) {X' : Scheme.{u}}

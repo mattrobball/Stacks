@@ -20,6 +20,7 @@ Let `R` be a henselian local ring and `B` a smooth `R`-algebra. Every `R`-algebr
 * [Stacks Project, Tag 08HQ](https://stacks.math.columbia.edu/tag/08HQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IsLocalRing
@@ -52,3 +53,4 @@ theorem HenselianLocalRing.exists_algHom_residue_of_smooth {R : Type u} {B : Typ
   exact qe.injective <| (qe.apply_symm_apply _).trans (RingHom.congr_fun hf' b).symm
 
 end
+end Stacks

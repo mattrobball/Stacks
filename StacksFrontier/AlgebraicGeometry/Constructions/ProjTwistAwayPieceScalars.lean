@@ -33,7 +33,7 @@ multiplicative.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
 open Stacks.GradedLocalization (gradedPiece)
 open scoped Stacks.GradedLocalization
 

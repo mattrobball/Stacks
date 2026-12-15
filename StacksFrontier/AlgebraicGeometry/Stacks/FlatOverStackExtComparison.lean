@@ -50,16 +50,18 @@ restricted injectives over every flat object, **Stacks 0D6X**
 * [Stacks Project, Tag 0775](https://stacks.math.columbia.edu/tag/0775)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **`Ext` out of the presheaf of a flat 1-morphism is computed on the flat-fppf site.** For a
@@ -74,11 +76,11 @@ def extFreeAbelianSheafFlatOverStackIso {Ψ : 𝒳.val.val.objᵒᵖ ⥤ Type (u
     haveI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
       𝒳.val.val.p (FlatFppf.objectProperty B S hS 𝒳) .fppf 𝒳.val.isFiberedInGroupoids
       (isClosedUnderSitePullback_flatObject 𝒳 (τ := .fppf) (Or.inr rfl))
-    extFunctorObj.{u + 1} ((Presheaf.freeAbelianSheaf.{u + 1}
+    extFunctorObj.{u + 1} ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf))).obj Ψ) n ≅
       subsiteRestriction B S hS 𝒳.val.val.p (B.baseTopology .fppf)
           (FlatFppf.objectProperty B S hS 𝒳) ⋙
-        extFunctorObj.{u + 1} ((Presheaf.freeAbelianSheaf.{u + 1}
+        extFunctorObj.{u + 1} ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
           (subsiteTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf)
             (FlatFppf.objectProperty B S hS 𝒳))).obj
               ((FlatFppf.objectProperty B S hS 𝒳).ι.op ⋙ Ψ)) n :=
@@ -120,7 +122,7 @@ theorem ext_freeAbelianSheaf_eq_zero_of_isZero_subsiteRestriction
     (J : Sheaf (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf))
       AddCommGrpCat.{u + 1})
     (hJ : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x → IsZero (J.obj.obj (op x)))
-    (n : ℕ) (e : Ext.{u + 1} ((Presheaf.freeAbelianSheaf.{u + 1}
+    (n : ℕ) (e : Abelian.Ext.{u + 1} ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
         (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf))).obj Ψ) J n) :
     e = 0 := by
   have := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
@@ -132,7 +134,7 @@ theorem ext_freeAbelianSheaf_eq_zero_of_isZero_subsiteRestriction
     refine Sheaf.hom_ext (NatTrans.ext (funext fun x => ?_))
     exact (hJ x.unop.obj x.unop.property).eq_of_src _ _
   have h := ((extFreeAbelianSheafFlatOverStackIso 𝒳 hΨ n).app J).addCommGroupIsoToAddEquiv
-  have hz : ∀ a : Ext.{u + 1} ((Presheaf.freeAbelianSheaf.{u + 1}
+  have hz : ∀ a : Abelian.Ext.{u + 1} ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
       (subsiteTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf)
         (FlatFppf.objectProperty B S hS 𝒳))).obj
           ((FlatFppf.objectProperty B S hS 𝒳).ι.op ⋙ Ψ))
@@ -147,3 +149,4 @@ theorem ext_freeAbelianSheaf_eq_zero_of_isZero_subsiteRestriction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -72,11 +72,13 @@ from duality and Riemann-Roch.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CohenMacaulayCurveSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : CohenMacaulayCurveSituation.{u})
 
@@ -91,7 +93,7 @@ abbrev idealTwist (Z : S.X.IdealSheafData) (L : S.X.Modules) : S.X.Modules :=
 `k`-algebra structure the structure morphism induces. -/
 abbrev subschemeDegree (Z : S.X.IdealSheafData) : ℕ :=
   letI : Algebra S.k Γ(Z.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
   Module.finrank S.k Γ(Z.subscheme, ⊤)
 
 /-- The ideal sheaf `ℐ_Z` of a closed subscheme, the kernel of `𝒪_X ⟶ i_* 𝒪_Z`. -/
@@ -101,25 +103,25 @@ abbrev idealSheafModule (Z : S.X.IdealSheafData) : S.X.Modules :=
 /-- The structure sheaf of `X`, as a module over the structure sheaf of the underlying ringed
 space, is coherent. -/
 theorem isCoherent_unit_ringedSpace :
-    (SheafOfModules.unit (structureSheafRing S.X.toRingedSpace)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (structureSheafRing S.X.toRingedSpace))) :=
   Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k S.f
 
 /-- **The ideal sheaf of a closed subscheme of `X` is coherent**: it is the kernel of a map
 between the coherent modules `𝒪_X` and `i_* 𝒪_Z`. -/
 theorem isCoherent_idealSheafModule (Z : S.X.IdealSheafData) :
-    (S.idealSheafModule Z).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (S.idealSheafModule Z)) := by
   have := S.isCoherent_unit_ringedSpace
-  have : ((RingedSpaceModuleAdjunction.modulePushforward Z.subschemeι.toLRSHom.toShHom).obj
-      (SheafOfModules.unit (structureSheafRing Z.subscheme.toRingedSpace))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((RingedSpaceModuleAdjunction.modulePushforward Z.subschemeι.toLRSHom.toShHom).obj
+      (SheafOfModules.unit (structureSheafRing Z.subscheme.toRingedSpace)))) :=
     Stacks.Chow.isCoherent_pushforwardStructureSheaf Z.subschemeι
   exact AlgebraicGeometry.CoherentAbelian.isCoherent_kernel
     (Stacks.IdealSheafSequence.divisorQuotientMap Z)
 
 /-- **The twist `ℐ_Z ℒ` of an invertible module by the ideal of a closed subscheme is
 coherent.** -/
-theorem isCoherent_idealTwist [IsIntegral S.X] (Z : S.X.IdealSheafData) (L : S.X.Modules)
+theorem isCoherent_idealTwist [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] :
-    (S.idealTwist Z L).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (S.idealTwist Z L)) :=
   have := S.isCurve
   have := S.isCoherent_idealSheafModule Z
   isCoherent_tensorSheaf_of_isCurve S.k S.f L 1 (S.idealSheafModule Z)
@@ -154,7 +156,7 @@ instance mono_idealTwistι (Z : S.X.IdealSheafData) (L : S.X.Modules)
 
 /-- **A closed subscheme of dimension at most zero misses the generic point**: otherwise it would
 be all of the one-dimensional irreducible scheme `X`. -/
-theorem genericPoint_notMem_range_subschemeι [IsIntegral S.X] (Z : S.X.IdealSheafData)
+theorem genericPoint_notMem_range_subschemeι [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) :
     genericPoint S.X ∉ Set.range Z.subschemeι.base := by
   intro h
@@ -177,18 +179,18 @@ change cohomology. -/
 theorem eulerCharacteristic_pushforward_unit_subscheme (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) :
     @eulerCharacteristic S.k _ S.X S.f _
-      ((Scheme.Modules.pushforward Z.subschemeι).obj (SheafOfModules.unit Z.subscheme.ringCatSheaf))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward Z.subschemeι).obj (SheafOfModules.unit Z.subscheme.ringCatSheaf))
       (Stacks.Chow.isCoherent_pushforwardStructureSheaf Z.subschemeι) =
       (S.subschemeDegree Z : ℤ) := by
-  have : IsFinite (Z.subschemeι ≫ S.f) := isFinite_of_isProper_of_topologicalKrullDim_le_zero _ hZ
-  have : IsAffine Z.subscheme := isAffine_of_isAffineHom (Z.subschemeι ≫ S.f)
+  have : AlgebraicGeometry.IsFinite (Z.subschemeι ≫ S.f) := isFinite_of_isProper_of_topologicalKrullDim_le_zero _ hZ
+  have : AlgebraicGeometry.IsAffine Z.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (Z.subschemeι ≫ S.f)
   have : (SheafOfModules.unit Z.subscheme.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   have hvan : ∀ i : ℕ, 0 < i → IsZero (cohomologyOverField S.k S.f
-      ((Scheme.Modules.pushforward Z.subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward Z.subschemeι).obj
         (SheafOfModules.unit Z.subscheme.ringCatSheaf)) i) := fun i hi =>
     ((isZero_cohomologyOverField_iff_isZero_hgroup S.k (Z.subschemeι ≫ S.f) _ i).mpr
-      (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen _ _ ⊤ (isAffineOpen_top _) i hi)).of_iso
+      (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen _ _ ⊤ (AlgebraicGeometry.isAffineOpen_top _) i hi)).of_iso
       (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion S.k Z.subschemeι S.f _ i).symm
   rw [eulerCharacteristic_eq_finsum,
     finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero S.k S.f _ hvan]
@@ -203,18 +205,18 @@ theorem eulerCharacteristic_idealSheafModule (Z : S.X.IdealSheafData)
     @eulerCharacteristic S.k _ S.X S.f _ (S.idealSheafModule Z) (S.isCoherent_idealSheafModule Z) =
       1 - (genus S.f : ℤ) - (S.subschemeDegree Z : ℤ) := by
   obtain ⟨hz, hS⟩ := Stacks.IdealSheafSequence.divisorIdeal_shortExact Z
-  have h1 : SheafOfModules.IsCoherent
+  have h1 : Root.SheafOfModules.IsCoherent
       (Stacks.ClosedImmersion.idealSheaf Z.subschemeι.toLRSHom.toShHom) :=
     S.isCoherent_idealSheafModule Z
   have h2 := S.isCoherent_unit_ringedSpace
-  have h3 : ((RingedSpaceModuleAdjunction.modulePushforward Z.subschemeι.toLRSHom.toShHom).obj
-      (SheafOfModules.unit (structureSheafRing Z.subscheme.toRingedSpace))).IsCoherent :=
+  have h3 : (Root.SheafOfModules.IsCoherent ((RingedSpaceModuleAdjunction.modulePushforward Z.subschemeι.toLRSHom.toShHom).obj
+      (SheafOfModules.unit (structureSheafRing Z.subscheme.toRingedSpace)))) :=
     Stacks.Chow.isCoherent_pushforwardStructureSheaf Z.subschemeι
   have h := @eulerCharacteristic_add_of_shortExact S.k _ S.X S.f _ _ hS h1 h2 h3
   have := S.isCoherent_idealSheafModule Z
   change @eulerCharacteristic S.k _ S.X S.f _ (SheafOfModules.unit S.X.ringCatSheaf) _ =
     @eulerCharacteristic S.k _ S.X S.f _ (S.idealSheafModule Z) _ +
-      @eulerCharacteristic S.k _ S.X S.f _ ((Scheme.Modules.pushforward Z.subschemeι).obj
+      @eulerCharacteristic S.k _ S.X S.f _ ((AlgebraicGeometry.Scheme.Modules.pushforward Z.subschemeι).obj
         (SheafOfModules.unit Z.subscheme.ringCatSheaf)) _ at h
   rw [eulerCharacteristic_unit_eq_one_sub_genus S.k S.f (le_of_eq S.dimension_one),
     S.eulerCharacteristic_pushforward_unit_subscheme Z hZ] at h
@@ -222,7 +224,7 @@ theorem eulerCharacteristic_idealSheafModule (Z : S.X.IdealSheafData)
 
 /-- **The ideal sheaf of a closed subscheme of dimension at most zero has rank one**: its stalk at
 the generic point is the function field, since `i_* 𝒪_Z` vanishes there. -/
-theorem fiberRank_idealSheafModule_genericPoint [IsIntegral S.X] (Z : S.X.IdealSheafData)
+theorem fiberRank_idealSheafModule_genericPoint [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) :
     Scheme.Modules.fiberRank (S.idealSheafModule Z) (genericPoint S.X) = 1 := by
   obtain ⟨hz, hS⟩ := Stacks.IdealSheafSequence.divisorIdeal_shortExact Z
@@ -230,11 +232,11 @@ theorem fiberRank_idealSheafModule_genericPoint [IsIntegral S.X] (Z : S.X.IdealS
     (inferInstance : Field S.X.functionField).toIsField
   have hlen := length_stalk_add_of_shortExact hS (genericPoint S.X)
   have := S.isCoherent_idealSheafModule Z
-  have : (S.idealSheafModule Z).IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : (S.idealSheafModule Z).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have h1 := length_stalk_eq_fiberRank_of_isField (S.idealSheafModule Z) _ hfield
   have hO := length_stalk_eq_fiberRank_of_isField (structureSheafModule S.X) _ hfield
   rw [Scheme.Modules.fiberRank_unit_eq_one] at hO
-  have hnot : genericPoint S.X ∉ SheafOfModules.supp ((Scheme.Modules.pushforward
+  have hnot : genericPoint S.X ∉ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward
       Z.subschemeι).obj (Stacks.Ample.unitModule Z.subscheme)) := by
     rw [Stacks.Chow.supp_pushforwardStructureSheaf]
     exact S.genericPoint_notMem_range_subschemeι Z hZ
@@ -250,7 +252,7 @@ theorem fiberRank_idealSheafModule_genericPoint [IsIntegral S.X] (Z : S.X.IdealS
 
 /-- **`χ(X, ℐ_Z ℒ) = deg(ℒ) + 1 - g - deg(Z)`**: Riemann-Roch [Stacks, Tag 0AYV] for the rank
 one module `ℐ_Z`, together with `χ(X, ℐ_Z) = 1 - g - deg(Z)`. -/
-theorem eulerCharacteristic_idealTwist [IsIntegral S.X] (Z : S.X.IdealSheafData)
+theorem eulerCharacteristic_idealTwist [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] :
     @eulerCharacteristic S.k _ S.X S.f _ (S.idealTwist Z L) (S.isCoherent_idealTwist Z L) =
@@ -271,10 +273,10 @@ theorem eulerCharacteristic_idealTwist [IsIntegral S.X] (Z : S.X.IdealSheafData)
 `k`-scheme: it is `H^0(Z, 𝒪_Z)`. -/
 theorem finiteDimensional_globalSections_subscheme (Z : S.X.IdealSheafData) :
     letI : Algebra S.k Γ(Z.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
     FiniteDimensional S.k Γ(Z.subscheme, ⊤) := by
   let : Algebra S.k Γ(Z.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).inv ≫ (Z.subschemeι ≫ S.f).appTop).hom.toAlgebra
   have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k (Z.subschemeι ≫ S.f)
   have := finiteDimensional_cohomologyOverField_of_isProper S.k (Z.subschemeι ≫ S.f)
     (SheafOfModules.unit Z.subscheme.ringCatSheaf) 0
@@ -288,7 +290,7 @@ theorem finiteDimensional_globalSections_subscheme (Z : S.X.IdealSheafData) :
 clause (5) of [Stacks, Tag 0BS2] a nonzero linear form on `H^1(X, ℐ_Z ℒ)` is a nonzero map into
 the dualizing sheaf, and a nonzero map into `ω_X` out of a submodule of an invertible module is
 injective. -/
-theorem exists_mono_idealTwist_dualizingSheaf [IsIntegral S.X] (Z : S.X.IdealSheafData)
+theorem exists_mono_idealTwist_dualizingSheaf [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (h : ¬ IsZero (cohomologyOverField S.k S.f (S.idealTwist Z L) 1)) :
     ∃ φ : S.idealTwist Z L ⟶ Stacks.Duality.dualizingSheafOverField S.f, φ ≠ 0 ∧ Mono φ := by
@@ -299,7 +301,7 @@ theorem exists_mono_idealTwist_dualizingSheaf [IsIntegral S.X] (Z : S.X.IdealShe
 
 /-- For `H^0(φ)` injective with `φ : ℐ_Z ℒ ⟶ ω_X`: `h^0 ≤ g`, `h^1 > 0` and the Euler
 characteristic formula for `ℐ_Z ℒ`. -/
-private theorem finrank_cohomology_idealTwist_facts [IsIntegral S.X] (Z : S.X.IdealSheafData)
+private theorem finrank_cohomology_idealTwist_facts [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (h : ¬ IsZero (cohomologyOverField S.k S.f (S.idealTwist Z L) 1))
@@ -330,7 +332,7 @@ private theorem finrank_cohomology_idealTwist_facts [IsIntegral S.X] (Z : S.X.Id
 /-- **The degree bound of [Stacks, Tag 0E3A]**: if `H^1(X, ℐ_Z ℒ) ≠ 0` then
 `deg(ℒ) ≤ 2g - 2 + deg(Z)`. An injective map `ℐ_Z ℒ ⟶ ω_X` gives `h^0(ℐ_Z ℒ) ≤ h^0(ω_X) = g`, and
 `h^1(ℐ_Z ℒ) ≥ 1`, so `χ(ℐ_Z ℒ) = deg(ℒ) + 1 - g - deg(Z) ≤ g - 1`. -/
-theorem invertibleCurveDegree_le_of_not_isZero_cohomology_idealTwist [IsIntegral S.X]
+theorem invertibleCurveDegree_le_of_not_isZero_cohomology_idealTwist [AlgebraicGeometry.IsIntegral S.X]
     (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (Z : S.X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (h : ¬ IsZero (cohomologyOverField S.k S.f (S.idealTwist Z L) 1)) :
@@ -345,17 +347,17 @@ theorem invertibleCurveDegree_le_of_not_isZero_cohomology_idealTwist [IsIntegral
   omega
 
 /-- **The twist `ℐ_Z ℒ` has rank one.** -/
-theorem fiberRank_idealTwist_genericPoint [IsIntegral S.X] (Z : S.X.IdealSheafData)
+theorem fiberRank_idealTwist_genericPoint [AlgebraicGeometry.IsIntegral S.X] (Z : S.X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] :
     Scheme.Modules.fiberRank (S.idealTwist Z L) (genericPoint S.X) = 1 := by
   have := S.isCoherent_idealSheafModule Z
   have := S.isCoherent_idealTwist Z L
-  have : (S.idealSheafModule Z).IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have : (S.idealTwist Z L).IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have : L.IsCoherent :=
+  have : (S.idealSheafModule Z).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : (S.idealTwist Z L).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : (Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f L 1
-  have : L.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : L.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have h := CoherentReflexive.fiberRank_genericPoint_tensorSheaf L (S.idealSheafModule Z)
   rw [Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank L 1,
     S.fiberRank_idealSheafModule_genericPoint Z hZ] at h
@@ -366,7 +368,7 @@ theorem fiberRank_idealTwist_genericPoint [IsIntegral S.X] (Z : S.X.IdealSheafDa
 `h^1(ℐ_Z ℒ) = 1`, so for the injective map `φ : ℐ_Z ℒ ⟶ ω_X` the cokernel has no global sections:
 `H^0(φ)` is bijective and `H^1(φ)` is injective, being nonzero by duality. A rank one submodule of
 `ω_X` with such a cokernel is all of `ω_X` (`isIso_of_subsingleton_sections_cokernel`). -/
-theorem nonempty_iso_dualizingSheaf_of_invertibleCurveDegree_eq [IsIntegral S.X]
+theorem nonempty_iso_dualizingSheaf_of_invertibleCurveDegree_eq [AlgebraicGeometry.IsIntegral S.X]
     (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (Z : S.X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (h : ¬ IsZero (cohomologyOverField S.k S.f (S.idealTwist Z L) 1))
@@ -439,7 +441,7 @@ with strict inequality unless `ℐℒ ≅ ω_X`. Here `ℐℒ` is `ℒ ⊗ ℐ`,
 `ω_X` is the dualizing sheaf of [Stacks, Tag 0BS2]. -/
 @[stacks 0E3A]
 theorem invertibleCurveDegree_le_and_lt_or_nonempty_iso_of_not_isZero_cohomology_idealTwist
-    [IsIntegral S.X] (L : S.X.Modules)
+    [AlgebraicGeometry.IsIntegral S.X] (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (Z : S.X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (h : ¬ IsZero (cohomologyOverField S.k S.f (S.idealTwist Z L) 1)) :
@@ -455,3 +457,4 @@ theorem invertibleCurveDegree_le_and_lt_or_nonempty_iso_of_not_isZero_cohomology
   · exact Or.inr (S.nonempty_iso_dualizingSheaf_of_invertibleCurveDegree_eq L Z hZ h heq)
 
 end AlgebraicGeometry.CohenMacaulayCurveSituation
+end Stacks

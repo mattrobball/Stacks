@@ -45,12 +45,12 @@ variable (R : Type u) [CommRing R] (m n : ℕ)
 
 /-- **The standard cover `j ↦ D₊(yⱼ)` of the projective bundle `P`.** -/
 abbrev bundleCover (j : ULift.{u} (Fin n)) : (coneBundle R m n).Opens :=
-  Proj.basicOpen (yGrading R m n) (X (Sum.inr j.down))
+  Proj.basicOpen (yGrading R m n) (MvPolynomial.X (Sum.inr j.down))
 
 /-- **The `D₊(yⱼ)` cover `P`**: the `yⱼ`, together with the degree-zero part, generate `A`. -/
 theorem iSup_bundleCover : (⊤ : (coneBundle R m n).Opens) = ⨆ j, bundleCover R m n j := by
   refine (Proj.iSup_basicOpen_eq_top' (yGrading R m n)
-    (fun j : ULift.{u} (Fin n) => (X (Sum.inr j.down) : MvPolynomial (Fin m ⊕ Fin n) R))
+    (fun j : ULift.{u} (Fin n) => (MvPolynomial.X (Sum.inr j.down) : MvPolynomial (Fin m ⊕ Fin n) R))
     (fun j => ⟨1, X_inr_mem_yGrading R m n j.down⟩) ?_).symm
   refine eq_top_iff.2 fun a ha => ?_
   clear ha
@@ -61,22 +61,22 @@ theorem iSup_bundleCover : (⊤ : (coneBundle R m n).Opens) = ⨆ j, bundleCover
   | mul_X p v hp =>
     refine mul_mem hp ?_
     rcases v with i | j
-    · exact Subalgebra.algebraMap_mem _ (⟨X (Sum.inl i), by
+    · exact Subalgebra.algebraMap_mem _ (⟨MvPolynomial.X (Sum.inl i), by
         simpa using isWeightedHomogeneous_X R (yWeight m n) (Sum.inl i)⟩ : yGrading R m n 0)
     · exact Algebra.subset_adjoin ⟨ULift.up j, rfl⟩
 
 /-- A finite intersection of the `D₊(yⱼ)` is `D₊` of the product of the `yⱼ`. -/
 theorem iInf_bundleCover {r : ℕ} (s : Fin (r + 1) → ULift.{u} (Fin n)) :
     (⨅ k, bundleCover R m n (s k)) =
-      Proj.basicOpen (yGrading R m n) (∏ k, (X (Sum.inr (s k).down) :
+      Proj.basicOpen (yGrading R m n) (∏ k, (MvPolynomial.X (Sum.inr (s k).down) :
         MvPolynomial (Fin m ⊕ Fin n) R)) :=
   Stacks.ProjectiveCohomology.iInf_basicOpen_eq_basicOpen_prod (yGrading R m n) _
 
 /-- A product of `r + 1` of the `yⱼ` is homogeneous of degree `r + 1`. -/
 theorem prod_mem_yGrading {r : ℕ} (s : Fin (r + 1) → ULift.{u} (Fin n)) :
-    (∏ k, (X (Sum.inr (s k).down) : MvPolynomial (Fin m ⊕ Fin n) R)) ∈ yGrading R m n (r + 1) := by
+    (∏ k, (MvPolynomial.X (Sum.inr (s k).down) : MvPolynomial (Fin m ⊕ Fin n) R)) ∈ yGrading R m n (r + 1) := by
   simpa using SetLike.prod_mem_graded (A := yGrading R m n) (i := fun _ => 1)
-    (g := fun k => (X (Sum.inr (s k).down) : MvPolynomial (Fin m ⊕ Fin n) R))
+    (g := fun k => (MvPolynomial.X (Sum.inr (s k).down) : MvPolynomial (Fin m ⊕ Fin n) R))
     (F := Finset.univ) (fun k _ => X_inr_mem_yGrading R m n (s k).down)
 
 /-- Every finite intersection of the `D₊(yⱼ)` is affine. -/

@@ -83,8 +83,8 @@ in which this library computes étale cohomology by taking `v` to be `u + 1`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -151,7 +151,7 @@ end General
 
 section Constructible
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
   [∀ (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1}
@@ -168,17 +168,17 @@ variable (B : BigEtaleSite.{u})
 
 /-- Constructibility of an abelian sheaf descends to the sub- and the quotient sheaf of a short
 exact sequence. -/
-private theorem isConstructible_descent_of_shortExact (Y : B.Scheme) [IsNoetherian Y.obj]
+private theorem isConstructible_descent_of_shortExact (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj]
     {T : ShortComplex (Sheaf Y.obj.smallEtaleTopology AddCommGrpCat.{u + 1})}
     (hT : T.ShortExact) :
-    (IsConstructibleEtaleSiteAbelianSheaf B Y T.X₂ →
-        IsConstructibleEtaleSiteAbelianSheaf B Y T.X₁) ∧
-      (IsConstructibleEtaleSiteAbelianSheaf B Y T.X₂ →
-        IsConstructibleEtaleSiteAbelianSheaf B Y T.X₃) :=
+    (AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B Y T.X₂ →
+        AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B Y T.X₁) ∧
+      (AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B Y T.X₂ →
+        AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B Y T.X₃) :=
   have := hT.mono_f
   have := hT.epi_g
-  ⟨isConstructibleEtaleSiteAbelianSheaf_of_mono B Y T.f,
-    isConstructibleEtaleSiteAbelianSheaf_of_epi B Y T.g⟩
+  ⟨AlgebraicGeometry.isConstructibleEtaleSiteAbelianSheaf_of_mono B Y T.f,
+    AlgebraicGeometry.isConstructibleEtaleSiteAbelianSheaf_of_epi B Y T.g⟩
 
 /-- **Stacks Project, Tag 0A5C.** Let `X` be a Noetherian scheme, let `π` be a morphism from `X`
 to the spectrum of a field, let `i` be a morphism of schemes to `X`, and let
@@ -210,14 +210,14 @@ not appear. -/
 @[stacks 0A5C "the eight statements of Situation 0A52 pass to the middle term of a short exact \
 sequence of abelian sheaves, with constructibility of the sub- and the quotient sheaf supplied by \
 Proposition 09BH (2)"]
-theorem curveCohomologyStatements_X₂_of_shortExact_isConstructible [IsNoetherian X.obj]
+theorem curveCohomologyStatements_X₂_of_shortExact_isConstructible [AlgebraicGeometry.IsNoetherian X.obj]
     {k : Type u} [Field k] (π : X.obj ⟶ Spec (.of k)) (l p : ℕ) (hS : S.ShortExact)
     (h₁ : CurveCohomologyStatements.{u, u + 1, w} i π l p
-      (IsConstructibleEtaleSiteAbelianSheaf B X) S.X₁)
+      (AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X) S.X₁)
     (h₃ : CurveCohomologyStatements.{u, u + 1, w} i π l p
-      (IsConstructibleEtaleSiteAbelianSheaf B X) S.X₃) :
+      (AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X) S.X₃) :
     CurveCohomologyStatements.{u, u + 1, w} i π l p
-      (IsConstructibleEtaleSiteAbelianSheaf B X) S.X₂ :=
+      (AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X) S.X₂ :=
   curveCohomologyStatements_X₂_of_shortExact.{u, u + 1, w} i π l p hS
     (isConstructible_descent_of_shortExact B X hS).1
     (isConstructible_descent_of_shortExact B X hS).2 h₁ h₃
@@ -237,14 +237,14 @@ what Tag 0A5C cites at this point, and it is the only use of the Noetherian hypo
 of torsion prime to the characteristic passes to the middle term of a short exact sequence, with \
 the constructibility of the sub- and the quotient sheaf supplied by Proposition 09BH (2)"]
 theorem finite_etaleCohomology_X₂_of_shortExact_of_isPrimeToCharacteristicTorsion_isConstructible
-    [IsNoetherian X.obj] (p : ℕ) (hS : S.ShortExact)
-    (h₁ : IsConstructibleEtaleSiteAbelianSheaf B X S.X₁ →
+    [AlgebraicGeometry.IsNoetherian X.obj] (p : ℕ) (hS : S.ShortExact)
+    (h₁ : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₁ →
       Stacks.Torsion.IsPrimeToCharacteristicTorsion X.obj.smallEtaleTopology p S.X₁ →
       ∀ q : ℕ, Finite (Sheaf.H.{w} S.X₁ q))
-    (h₃ : IsConstructibleEtaleSiteAbelianSheaf B X S.X₃ →
+    (h₃ : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₃ →
       Stacks.Torsion.IsPrimeToCharacteristicTorsion X.obj.smallEtaleTopology p S.X₃ →
       ∀ q : ℕ, Finite (Sheaf.H.{w} S.X₃ q))
-    (hc : IsConstructibleEtaleSiteAbelianSheaf B X S.X₂)
+    (hc : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₂)
     (ht : Stacks.Torsion.IsPrimeToCharacteristicTorsion X.obj.smallEtaleTopology p S.X₂)
     (q : ℕ) :
     Finite (Sheaf.H.{w} S.X₂ q) :=
@@ -267,12 +267,12 @@ properness condition constrains the scheme and is passed to the outer terms unch
 over a proper scheme passes to the middle term of a short exact sequence, with the \
 constructibility of the sub- and the quotient sheaf supplied by Proposition 09BH (2)"]
 theorem finite_etaleCohomology_X₂_of_shortExact_of_isProper_isConstructible
-    [IsNoetherian X.obj] {k : Type u} [Field k] (π : X.obj ⟶ Spec (.of k)) (hS : S.ShortExact)
-    (h₁ : IsConstructibleEtaleSiteAbelianSheaf B X S.X₁ → IsProper π →
+    [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] (π : X.obj ⟶ Spec (.of k)) (hS : S.ShortExact)
+    (h₁ : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₁ → IsProper π →
       ∀ q : ℕ, Finite (Sheaf.H.{w} S.X₁ q))
-    (h₃ : IsConstructibleEtaleSiteAbelianSheaf B X S.X₃ → IsProper π →
+    (h₃ : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₃ → IsProper π →
       ∀ q : ℕ, Finite (Sheaf.H.{w} S.X₃ q))
-    (hc : IsConstructibleEtaleSiteAbelianSheaf B X S.X₂) (hπ : IsProper π) (q : ℕ) :
+    (hc : AlgebraicGeometry.IsConstructibleEtaleSiteAbelianSheaf B X S.X₂) (hπ : IsProper π) (q : ℕ) :
     Finite (Sheaf.H.{w} S.X₂ q) :=
   finite_etaleCohomology_X₂_of_shortExact_of_isProper.{u, u + 1, w} π hS
     (isConstructible_descent_of_shortExact B X hS).1

@@ -69,7 +69,7 @@ compose across them. The composite is therefore assembled with
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite
 
 namespace Stacks.Cohomology.ModuleSections
 

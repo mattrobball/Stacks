@@ -116,23 +116,23 @@ The blowup is a modification of `Spec A` — proper, birational, with integral s
 `AlgebraicGeometry.isModification_blowUpToBase_maximalIdeal` — and a modification of the
 spectrum of a normal domain has no new global functions, by
 `AlgebraicGeometry.IsModification.isIso_appTop`. A regular local ring is a normal domain. -/
-public theorem isIso_appTop_blowUpToBase_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_appTop_blowUpToBase_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IsIso ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
+    IsIso ((Stacks.AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (IsLocalRing.maximalIdeal A)))).appTop) :=
-  let := isNormalDomain_of_isRegularLocalRing A
-  (isModification_blowUpToBase_maximalIdeal A hdim).isIso_appTop
+  let := Stacks.AlgebraicGeometry.isNormalDomain_of_isRegularLocalRing A
+  (Stacks.AlgebraicGeometry.isModification_blowUpToBase_maximalIdeal A hdim).isIso_appTop
 
 /-- **Every global function on the blowup of a regular local surface comes from the base.** The
 function form of `AlgebraicGeometry.isIso_appTop_blowUpToBase_maximalIdeal`: an isomorphism of
 `CommRingCat` is bijective on elements. -/
-public theorem surjective_appTop_blowUpToBase_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.surjective_appTop_blowUpToBase_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    Function.Surjective ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
+    Function.Surjective ((Stacks.AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (IsLocalRing.maximalIdeal A)))).appTop).hom :=
-  have := isIso_appTop_blowUpToBase_maximalIdeal A hdim
+  have := Stacks.AlgebraicGeometry.isIso_appTop_blowUpToBase_maximalIdeal A hdim
   (ConcreteCategory.bijective_of_isIso _).2
 
 end AlgebraicGeometry

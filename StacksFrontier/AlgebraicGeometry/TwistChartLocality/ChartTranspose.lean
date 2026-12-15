@@ -102,16 +102,16 @@ map: the explicit pointwise comparison
 `Stacks.ProjTwistComparison.pushforwardTwistMap`, followed by the unit of the chart adjunction of
 `Proj ℬ` and by the three comparisons of direct images that the chart square supplies. -/
 public def chartPushforwardTwistMap :
-    twistingSheaf 𝒜 n ⟶
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶
       (pushforward (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj
         ((pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
           ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-            (twistingSheaf ℬ n))) :=
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :=
   (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n ≫
       (pushforward (AlgebraicGeometry.Proj.map ψ hψ)).map
         ((pullbackPushforwardAdjunction
           (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).unit.app
-            (twistingSheaf ℬ n))) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) ≫
     (pushforwardComp (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)
         (AlgebraicGeometry.Proj.map ψ hψ)).hom.app _ ≫
       (pushforwardCongr (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf)).hom.app _ ≫
@@ -124,10 +124,10 @@ morphism of modules on the chart spectrum `Spec (𝒜₍f₎)`, out of the chart
 `𝒪_{Proj 𝒜}(n)` and into the direct image along `Spec.map` of the chart ring homomorphism of the
 chart inverse image of `𝒪_{Proj ℬ}(n)`. -/
 public def chartAdjointTwistMap :
-    (pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n) ⟶
+    (pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
       (pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
         ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-          (twistingSheaf ℬ n)) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
   ((pullbackPushforwardAdjunction (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).homEquiv _ _).symm
     (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n)
 
@@ -144,20 +144,20 @@ public theorem pullback_awayι_map_twistMap_eq :
     (pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
         (Stacks.ProjTwistComparison.twistMap ψ hψ n) =
       (pullbackComp (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)
-            (AlgebraicGeometry.Proj.map ψ hψ)).hom.app (twistingSheaf 𝒜 n) ≫
+            (AlgebraicGeometry.Proj.map ψ hψ)).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (pullbackCongr
               (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf)).hom.app
-            (twistingSheaf 𝒜 n) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
           (pullbackComp (Spec.map (CommRingCat.ofHom (Away.map ψ f)))
-                (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).inv.app (twistingSheaf 𝒜 n) ≫
+                (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
             transpose (CommRingCat.ofHom (Away.map ψ f))
-              ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n))
+              ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
               ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-                (twistingSheaf ℬ n))
+                (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
               (chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n) := by
   have h1 : Stacks.ProjTwistComparison.twistMap ψ hψ n =
       ((pullbackPushforwardAdjunction (AlgebraicGeometry.Proj.map ψ hψ)).homEquiv
-        (twistingSheaf 𝒜 n) (twistingSheaf ℬ n)).symm
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).symm
           (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n) :=
     (Equiv.eq_symm_apply _).mpr (Stacks.ProjTwistComparison.homEquiv_twistMap ψ hψ n)
   refine Eq.trans (congrArg (pullback
@@ -169,7 +169,7 @@ public theorem pullback_awayι_map_twistMap_eq :
   refine Eq.trans (Stacks.TransposeFactorization.homEquiv_symm_comp_eq
     (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd) (AlgebraicGeometry.Proj.map ψ hψ)
     (Spec.map (CommRingCat.ofHom (Away.map ψ f))) (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
-    (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf) (twistingSheaf 𝒜 n) _ _) ?_
+    (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _ _) ?_
   refine congrArg _ ?_
   refine congrArg _ ?_
   refine congrArg _ ?_
@@ -192,18 +192,18 @@ public theorem isIso_pullback_awayι_map_twistMap_iff :
     IsIso ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
         (Stacks.ProjTwistComparison.twistMap ψ hψ n)) ↔
       IsIso (transpose (CommRingCat.ofHom (Away.map ψ f))
-        ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n))
+        ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
         ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-          (twistingSheaf ℬ n))
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
         (chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n)) := by
   have := NatIso.isIso_app_of_isIso (pullbackComp
     (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)
-    (AlgebraicGeometry.Proj.map ψ hψ)).hom (twistingSheaf 𝒜 n)
+    (AlgebraicGeometry.Proj.map ψ hψ)).hom (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   have := NatIso.isIso_app_of_isIso (pullbackCongr
-    (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf)).hom (twistingSheaf 𝒜 n)
+    (AlgebraicGeometry.Proj.awayι_comp_map ψ hψ hd f hf)).hom (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   have := NatIso.isIso_app_of_isIso (pullbackComp
     (Spec.map (CommRingCat.ofHom (Away.map ψ f)))
-    (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).inv (twistingSheaf 𝒜 n)
+    (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).inv (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   rw [pullback_awayι_map_twistMap_eq 𝒜 ℬ ψ hψ hd hf n]
   simp only [isIso_comp_left_iff]
 

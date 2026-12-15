@@ -97,11 +97,11 @@ appears. -/
 theorem exists_curveDegree_eq_finsum_iff (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1) (E : X.Modules)
     (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     (∃ (hproper : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
         (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
         (hrank : ∀ ξ : genericPointsOne X,
-          _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+          SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
             ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank),
         curveDegree k f hX E rank =
           ∑ᶠ ξ : genericPointsOne X,

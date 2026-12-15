@@ -24,13 +24,15 @@ cokernels.
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]
 
@@ -39,10 +41,10 @@ the short exact sequences starting in the class is a weak Serre class.**  The hy
 makes the image of a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` with `F X₁ ∈ P` short exact;
 that gives closure under extensions, and closure under cokernels follows by applying it to
 `0 ⟶ ker f ⟶ X ⟶ coim f ⟶ 0` and `0 ⟶ im f ⟶ Y ⟶ coker f ⟶ 0`. -/
-theorem isWeakSerreClass_inverseImage_of_epi (P : ObjectProperty D) [P.IsWeakSerreClass]
+theorem isWeakSerreClass_inverseImage_of_epi (P : ObjectProperty D) [(IsWeakSerreClass P)]
     (F : C ⥤ D) [F.PreservesZeroMorphisms] [PreservesFiniteLimits F]
     (hepi : ∀ {T : ShortComplex C}, T.ShortExact → P (F.obj T.X₁) → Epi (F.map T.g)) :
-    (P.inverseImage F).IsWeakSerreClass := by
+    (IsWeakSerreClass (P.inverseImage F)) := by
   have hSE : ∀ {T : ShortComplex C}, T.ShortExact → P (F.obj T.X₁) → (T.map F).ShortExact := by
     intro T hT h₁
     have := hT.mono_f
@@ -76,3 +78,4 @@ theorem isWeakSerreClass_inverseImage_of_epi (P : ObjectProperty D) [P.IsWeakSer
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

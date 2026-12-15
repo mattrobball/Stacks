@@ -44,6 +44,7 @@ live in different universes, as they do in Mathlib.
 * [The Stacks Project, Tag 0A5Z](https://stacks.math.columbia.edu/tag/0A5Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -79,3 +80,4 @@ theorem tensorHomEquiv_symm_apply {R : Type*} [CommRing R] (K L M : Type*)
 end StacksDraft.TensorHomEquiv
 
 end
+end Stacks

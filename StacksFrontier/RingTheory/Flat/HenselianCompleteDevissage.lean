@@ -18,7 +18,7 @@ universe u v w x
 namespace Algebra
 
 /-- away form of the retraction -/
-theorem exists_isLocalization_away_of_etale_retraction {A : Type u} {R' : Type v} [CommRing A]
+theorem _root_.Stacks.Algebra.exists_isLocalization_away_of_etale_retraction {A : Type u} {R' : Type v} [CommRing A]
     [IsLocalRing A] [CommRing R'] [Algebra A R'] [Algebra.Etale A R'] {p' : Ideal R'}
     [p'.IsPrime] (σ : R' →ₐ[A] A) (hσ : (maximalIdeal A).comap σ.toRingHom = p') :
     ∃ a : R', a ∈ p'.primeCompl ∧ σ a = 1 ∧
@@ -28,7 +28,7 @@ theorem exists_isLocalization_away_of_etale_retraction {A : Type u} {R' : Type v
   let : Algebra R' A := σ.toRingHom.toAlgebra
   have hmap : ∀ r : R', algebraMap R' A r = σ r := fun _ ↦ rfl
   have hsurj : Function.Surjective σ := fun z ↦ ⟨algebraMap A R' z, σ.commutes z⟩
-  obtain ⟨e₀, he₀, hker⟩ := Algebra.exists_isIdempotentElem_ker_of_etale_retraction σ
+  obtain ⟨e₀, he₀, hker⟩ := Stacks.Algebra.exists_isIdempotentElem_ker_of_etale_retraction σ
   have he₀ker : σ e₀ = 0 :=
     RingHom.mem_ker.mp (hker ▸ Ideal.mem_span_singleton_self e₀)
   have he₀p : e₀ ∈ p' := by
@@ -70,17 +70,17 @@ theorem exists_isLocalization_away_of_etale_retraction {A : Type u} {R' : Type v
 namespace ElementaryEtaleLocalization
 
 /-- away form over a henselian base -/
-theorem exists_isLocalization_away_of_henselian {A : Type u} {S : Type v} [CommRing A]
+theorem _root_.Stacks.Algebra.ElementaryEtaleLocalization.exists_isLocalization_away_of_henselian {A : Type u} {S : Type v} [CommRing A]
     [CommRing S] [Algebra A S] [IsLocalRing A] [HenselianLocalRing A] {p : Ideal A} [p.IsPrime]
     {q : Ideal S} [q.IsPrime] [q.LiesOver p] (hp : p = maximalIdeal A)
-    (E : ElementaryEtaleLocalization.{u, v, w, x} A S p q) :
+    (E : Stacks.Algebra.ElementaryEtaleLocalization.{u, v, w, x} A S p q) :
     ∃ (σ : E.R' →ₐ[A] A) (a : E.R'), a ∈ E.p'.primeCompl ∧ σ a = 1 ∧
       (∀ y : E.R', a * y = a * algebraMap A E.R' (σ y)) ∧
       letI : Algebra E.R' A := σ.toRingHom.toAlgebra
       IsLocalization (Submonoid.powers a) A := by
   subst hp
   obtain ⟨σ, hσ⟩ := E.exists_retraction_of_henselian
-  exact ⟨σ, Algebra.exists_isLocalization_away_of_etale_retraction σ hσ⟩
+  exact ⟨σ, Stacks.Algebra.exists_isLocalization_away_of_etale_retraction σ hσ⟩
 
 end ElementaryEtaleLocalization
 
@@ -89,7 +89,7 @@ end Algebra
 namespace Algebra
 
 /-- the two localization carriers induce the same map -/
-theorem algebraMap_algEquiv_away {R A S : Type u} [CommRing R] [CommRing A] [CommRing S]
+theorem _root_.Stacks.Algebra.algebraMap_algEquiv_away {R A S : Type u} [CommRing R] [CommRing A] [CommRing S]
     {a : R} [Algebra R A] [IsLocalization (Submonoid.powers a) A] [Algebra R S]
     [Algebra (Localization.Away a) S] [Algebra A S] [IsScalarTower R (Localization.Away a) S]
     [IsScalarTower R A S] (z : Localization.Away a) :
@@ -105,7 +105,7 @@ theorem algebraMap_algEquiv_away {R A S : Type u} [CommRing R] [CommRing A] [Com
   exact congrArg (fun f : Localization.Away a →+* S => f z) h1
 
 /-- finite type transfers between localization carriers of the base -/
-theorem finiteType_of_isLocalization_base {R A S : Type u} [CommRing R] [CommRing A]
+theorem _root_.Stacks.Algebra.finiteType_of_isLocalization_base {R A S : Type u} [CommRing R] [CommRing A]
     [CommRing S] {a : R} [Algebra R A] [IsLocalization (Submonoid.powers a) A] [Algebra R S]
     [Algebra (Localization.Away a) S] [Algebra A S] [IsScalarTower R (Localization.Away a) S]
     [IsScalarTower R A S] [Algebra.FiniteType (Localization.Away a) S] :
@@ -114,7 +114,7 @@ theorem finiteType_of_isLocalization_base {R A S : Type u} [CommRing R] [CommRin
     (IsLocalization.algEquiv (Submonoid.powers a)
       (Localization.Away a) A).toAlgHom.toRingHom.toAlgebra
   have : IsScalarTower (Localization.Away a) A S :=
-    IsScalarTower.of_algebraMap_eq fun z => (algebraMap_algEquiv_away z).symm
+    IsScalarTower.of_algebraMap_eq fun z => (Stacks.Algebra.algebraMap_algEquiv_away z).symm
   exact Algebra.FiniteType.of_restrictScalars_finiteType (Localization.Away a) A S
 
 end Algebra
@@ -172,7 +172,7 @@ end Stacks.Flatness
 namespace Module
 
 /-- a localized module of a zero module is zero -/
-theorem subsingleton_localizedModule {S N : Type u} [CommRing S] [AddCommGroup N] [Module S N]
+theorem _root_.Stacks.Module.subsingleton_localizedModule {S N : Type u} [CommRing S] [AddCommGroup N] [Module S N]
     (P : Submonoid S) [Subsingleton N] : Subsingleton (LocalizedModule P N) := by
   have h0 : ∀ z : LocalizedModule P N, z = 0 := by
     intro z
@@ -183,7 +183,7 @@ theorem subsingleton_localizedModule {S N : Type u} [CommRing S] [AddCommGroup N
   exact ⟨fun z y => (h0 z).trans (h0 y).symm⟩
 
 /-- pointed away localization at the `CompleteDevissageAt` level -/
-theorem nonempty_completeDevissageAt_localizeAway {R S N : Type u} [CommRing R] [CommRing S]
+theorem _root_.Stacks.Module.nonempty_completeDevissageAt_localizeAway {R S N : Type u} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     {Q : Ideal S} [Q.IsPrime] (a : R) (ha : a ∈ (Q.under R).primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) (Q.under R)).IsPrime]
@@ -191,8 +191,8 @@ theorem nonempty_completeDevissageAt_localizeAway {R S N : Type u} [CommRing R] 
       (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))) Q).IsPrime]
     [Module.Finite (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N)]
-    (h : Nonempty (CompleteDevissageAt R S N Q)) :
-    Nonempty (CompleteDevissageAt (Localization.Away a)
+    (h : Nonempty (Stacks.Module.CompleteDevissageAt R S N Q)) :
+    Nonempty (Stacks.Module.CompleteDevissageAt (Localization.Away a)
       (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N)
       (Ideal.map (algebraMap S
@@ -201,23 +201,23 @@ theorem nonempty_completeDevissageAt_localizeAway {R S N : Type u} [CommRing R] 
   cases D with
   | empty hz =>
     have := hz
-    exact ⟨.empty (subsingleton_localizedModule _)⟩
+    exact ⟨.empty (Stacks.Module.subsingleton_localizedModule _)⟩
   | nonempty data =>
     exact ⟨.nonempty (data.localizeAway a ha _ _
       (LocalizedModule.mkLinearMap (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N))⟩
 
 /-- changing the localization carrier of the base of a dévissage at a prime -/
-theorem nonempty_completeDevissageAt_of_isLocalization_base {R A S N : Type u} [CommRing R]
+theorem _root_.Stacks.Module.nonempty_completeDevissageAt_of_isLocalization_base {R A S N : Type u} [CommRing R]
     [CommRing A] [CommRing S] [AddCommGroup N] {a : R} [Algebra R A]
     [IsLocalization (Submonoid.powers a) A] [Algebra R S] [Algebra (Localization.Away a) S]
     [Algebra A S] [IsScalarTower R (Localization.Away a) S] [IsScalarTower R A S]
     [Algebra.FiniteType (Localization.Away a) S] [Algebra.FiniteType A S] [Module S N]
     [Module.Finite S N] {Q : Ideal S} [Q.IsPrime]
-    (h : Nonempty (CompleteDevissageAt (Localization.Away a) S N Q)) :
-    Nonempty (CompleteDevissageAt A S N Q) :=
-  nonempty_completeDevissageAt_ofRingEquiv
+    (h : Nonempty (Stacks.Module.CompleteDevissageAt (Localization.Away a) S N Q)) :
+    Nonempty (Stacks.Module.CompleteDevissageAt A S N Q) :=
+  Stacks.Module.nonempty_completeDevissageAt_ofRingEquiv
     (IsLocalization.algEquiv (Submonoid.powers a) (Localization.Away a) A).toRingEquiv
-    (RingEquiv.refl S) (AddEquiv.refl N) (fun z => Algebra.algebraMap_algEquiv_away z)
+    (RingEquiv.refl S) (AddEquiv.refl N) (fun z => Stacks.Algebra.algebraMap_algEquiv_away z)
     (fun s n => rfl) (by simp) h
 
 end Module
@@ -226,21 +226,21 @@ namespace Algebra.ElementaryEtaleLocalization
 
 variable {A C : Type u} [CommRing A] [CommRing C] [Algebra A C] {p : Ideal A} [p.IsPrime]
   {q : Ideal C} [q.IsPrime] [q.LiesOver p]
-  (E : ElementaryEtaleLocalization.{u, u, u, u} A C p q) (a : E.R')
+  (E : Stacks.Algebra.ElementaryEtaleLocalization.{u, u, u, u} A C p q) (a : E.R')
 
 /-- `E.S'` localized at the image of the powers of `a` -/
-abbrev locAway : Type u := Localization (Algebra.algebraMapSubmonoid E.S' (Submonoid.powers a))
+abbrev _root_.Stacks.Algebra.ElementaryEtaleLocalization.locAway : Type u := Localization (Algebra.algebraMapSubmonoid E.S' (Submonoid.powers a))
 
 /-- the localized base changed module -/
-abbrev locAwayModule (M : Type u) [AddCommGroup M] [Module C M] : Type u :=
+abbrev _root_.Stacks.Algebra.ElementaryEtaleLocalization.locAwayModule (M : Type u) [AddCommGroup M] [Module C M] : Type u :=
   LocalizedModule (Algebra.algebraMapSubmonoid E.S' (Submonoid.powers a))
     (TensorProduct C E.S' M)
 
 /-- the prime of `E.locAway a` over `E.q'` -/
-abbrev locAwayPrime : Ideal (E.locAway a) := Ideal.map (algebraMap E.S' (E.locAway a)) E.q'
+abbrev _root_.Stacks.Algebra.ElementaryEtaleLocalization.locAwayPrime : Ideal (E.locAway a) := Ideal.map (algebraMap E.S' (E.locAway a)) E.q'
 
 /-- the `A`-algebra structure on `E.locAway a` -/
-@[instance_reducible] noncomputable def locAwayAlgebra : Algebra A (E.locAway a) :=
+@[instance_reducible] noncomputable def _root_.Stacks.Algebra.ElementaryEtaleLocalization.locAwayAlgebra : Algebra A (E.locAway a) :=
   ((algebraMap E.R' (E.locAway a)).comp (algebraMap A E.R')).toAlgebra
 
 end Algebra.ElementaryEtaleLocalization
@@ -248,11 +248,11 @@ end Algebra.ElementaryEtaleLocalization
 namespace Module
 
 /-- main theorem -/
-theorem exists_locAway_completeDevissageAt_of_henselian (A C M : Type u) [CommRing A]
+theorem _root_.Stacks.Module.exists_locAway_completeDevissageAt_of_henselian (A C M : Type u) [CommRing A]
     [IsLocalRing A] [HenselianLocalRing A] [CommRing C] [Algebra A C] [Algebra.FiniteType A C]
     [AddCommGroup M] [Module C M] [Module.Finite C M] (q : Ideal C) [q.IsPrime]
     [q.LiesOver (maximalIdeal A)] :
-    ∃ (E : Algebra.ElementaryEtaleLocalization.{u, u, u, u} A C (q.under A) q) (a : E.R'),
+    ∃ (E : Stacks.Algebra.ElementaryEtaleLocalization.{u, u, u, u} A C (q.under A) q) (a : E.R'),
       a ∈ E.p'.primeCompl ∧
       ∃ hFiniteType : Algebra.FiniteType E.R' E.S',
         letI := hFiniteType
@@ -267,9 +267,9 @@ theorem exists_locAway_completeDevissageAt_of_henselian (A C M : Type u) [CommRi
           letI := hPrime
           ∃ _hFT : Algebra.FiniteType A (E.locAway a),
             IsScalarTower A C (E.locAway a) ∧ (E.locAwayPrime a).LiesOver q ∧
-              Nonempty (CompleteDevissageAt A (E.locAway a) (E.locAwayModule a M)
+              Nonempty (Stacks.Module.CompleteDevissageAt A (E.locAway a) (E.locAwayModule a M)
                 (E.locAwayPrime a)) := by
-  obtain ⟨E, hFT, hD⟩ := Module.exists_elementaryEtaleLocalization_completeDevissageAt A C M q
+  obtain ⟨E, hFT, hD⟩ := Stacks.Module.exists_elementaryEtaleLocalization_completeDevissageAt A C M q
   let := hFT
   have : Module.Finite E.S' (TensorProduct C E.S' M) := Module.Finite.base_change C E.S' M
   obtain ⟨σ, a, ha, hσa, hkill, hloc⟩ :=
@@ -299,7 +299,7 @@ theorem exists_locAway_completeDevissageAt_of_henselian (A C M : Type u) [CommRi
         algebraMap E.R' (E.locAway a) (algebraMap A E.R' (σ x))
     rw [← map_mul, ← map_mul, hkill x]
   have hFTA : Algebra.FiniteType A (E.locAway a) :=
-    Algebra.finiteType_of_isLocalization_base (a := a)
+    Stacks.Algebra.finiteType_of_isLocalization_base (a := a)
   refine ⟨E, a, ha, hFT, hPrime, hFTA, ?_, ?_, ?_⟩
   · refine IsScalarTower.of_algebraMap_eq fun y => ?_
     have hA : algebraMap A (E.locAway a) y
@@ -313,8 +313,8 @@ theorem exists_locAway_completeDevissageAt_of_henselian (A C M : Type u) [CommRi
     rw [IsScalarTower.algebraMap_eq C E.S' (E.locAway a), ← Ideal.comap_comap,
       Stacks.Flatness.under_map_algebraMapSubmonoid_powers ha' (E.locAway a)]
     exact E.q'_liesOver_q
-  · exact Module.nonempty_completeDevissageAt_of_isLocalization_base (a := a)
-      (Module.nonempty_completeDevissageAt_localizeAway a ha' hD)
+  · exact Stacks.Module.nonempty_completeDevissageAt_of_isLocalization_base (a := a)
+      (Stacks.Module.nonempty_completeDevissageAt_localizeAway a ha' hD)
 
 end Module
 

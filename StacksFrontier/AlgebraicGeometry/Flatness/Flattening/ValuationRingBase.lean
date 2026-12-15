@@ -78,13 +78,15 @@ what Stacks 00HL delivers, transported along `TensorProduct.quotTensorEquivQuotS
 * [Stacks Project, Tag 00HL](https://stacks.math.columbia.edu/tag/00HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The `A`-torsion of `N`, viewed as a `B`-submodule.  The `A`-action on `N` is the
 restriction of the `B`-action, so the two commute and the torsion is `B`-stable. -/
@@ -249,3 +251,4 @@ theorem finitePresentation_of_valuationRing
 end AlgebraicGeometry
 
 end
+end Stacks

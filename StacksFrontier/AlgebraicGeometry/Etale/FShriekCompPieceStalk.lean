@@ -19,15 +19,17 @@ the decomposition of `(f_! F)_{f(x̄)}`.
 * `AlgebraicGeometry.SmallEtale.compPieceMap_stalk` — the stalk formula.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -36,7 +38,7 @@ variable (B : BigEtaleSite.{u})
 /-- The comparison of the two descriptions of restriction to an open subscheme is restriction of
 the unit of the inverse image along the unit of the post-composition adjunction. -/
 public theorem openRestrictionIso_hom_app_eq {Y' Y : B.Scheme} (jY : Y' ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map jY)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
     (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
     (Q : SmallEtale B Y'.obj Y'.property) (t : G.obj.obj (op ((openPostcompose B jY).obj Q))) :
     ((openRestrictionIso.{u, v} B jY).hom.app G).hom.app (op Q) t =
@@ -64,7 +66,7 @@ public theorem openRestrictionIso_hom_app_eq {Y' Y : B.Scheme} (jY : Y' ⟶ Y)
 stalk of `G|_{Y'}` at a geometric point of `Y'` with the stalk of `G` at its image sends the germ of
 the restriction of a section to the germ of the section. -/
 public theorem etaleStalkSmallEtalePullObjIso_germ_openRestrictionIso {Y' Y : B.Scheme}
-    (jY : Y' ⟶ Y) [IsOpenImmersion (B.inclusion.map jY)]
+    (jY : Y' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
     (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
     (y : GeometricPoint Y'.obj) (Q : SmallEtale B Y'.obj Y'.property)
     (q : (geometricPointFiber B Y'.obj Y'.property y).obj Q)
@@ -86,7 +88,7 @@ public theorem etaleStalkSmallEtalePullObjIso_germ_openRestrictionIso {Y' Y : B.
 /-- The stalk decomposition of Stacks 0F5F on the germ of the sheafification of a colimit
 generator is the germ decomposition of the generator. -/
 public theorem fShriekStalkIso_hom_germ_generator {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
     (s : GeometricPoint Y.obj) (V : SmallEtale B Y.obj Y.property)
     (w : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
@@ -120,7 +122,7 @@ section Lifts
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
 
 /-- The chart inclusion lies over the projections to the test object. -/
@@ -215,10 +217,10 @@ section Component
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Z.obj)
@@ -272,7 +274,7 @@ public theorem fiberStalkComponent_compChartGenMap (W : SmallEtale B Z.obj Z.pro
   let lh := fiberPointLift B (f ≫ g) s W w (openFiberPoint B jX (f ≫ g) s x)
   have hl : lf ≫ k = lh := fiberPointLift_compChartInclusion B g sq hsq s W w _ _ _ rfl
   have hk : Topology.IsOpenEmbedding k := by
-    have : IsOpenImmersion k := isOpenImmersion_compChartInclusion B g sq hsq W
+    have : AlgebraicGeometry.IsOpenImmersion k := isOpenImmersion_compChartInclusion B g sq hsq W
     exact k.isOpenEmbedding
   have hcob : (finiteSupportOpen B f _ E : Set _) =
       k.base ⁻¹' (finiteSupportOpen B (f ≫ g) W D : Set _) := by
@@ -314,7 +316,7 @@ end Component
 
 section TopOpen
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- Restriction to a Zariski open which is the whole object is injective. -/
@@ -324,7 +326,7 @@ public theorem map_openObjectι_injective_of_eq_univ (V : SmallEtale B S hS)
     Function.Injective (G.obj.map (openObjectι B S hS V U).op) := by
   obtain rfl : U = ⊤ := SetLike.coe_injective (hU.trans (TopologicalSpace.Opens.coe_top).symm)
   have : IsIso ((SmallEtale.toScheme B S hS).map (openObjectι B S hS V ⊤)) := by
-    rw [openObjectι_map, ← Scheme.topIso_hom]
+    rw [openObjectι_map, ← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
   have : IsIso (openObjectι B S hS V ⊤) :=
     isIso_of_reflects_iso _ (SmallEtale.toScheme B S hS)
@@ -336,10 +338,10 @@ section Generator
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
@@ -352,20 +354,20 @@ public def compChartImageSupport (W : SmallEtale B Z.obj Z.property)
     let C : Closeds ((SmallEtale.toScheme B Y'.obj Y'.property).obj (baseChange B (jY ≫ g) W)) :=
       ⟨compChartImage B g sq W T, hC⟩
     refine isFiniteSupport_of_exists_isProper B (jY ≫ g) W
-      ⟨_, (Scheme.IdealSheafData.vanishingIdeal C).subschemeι, inferInstance, hP, ?_⟩
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      ⟨_, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι, inferInstance, hP, ?_⟩
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl⟩
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsOpenImmersion (B.inclusion.map jX)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] in
 /-- The underlying set of `compChartImageSupport` is the image `compChartImage`. -/
 public theorem compChartImageSupport_coe (W : SmallEtale B Z.obj Z.property)
     (T : FiniteSupport B (jX ≫ f ≫ g) W) :
     (compChartImageSupport B g sq W T).val = compChartImage B g sq W T := rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsOpenImmersion (B.inclusion.map jX)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] in
 /-- The image support is closed. -/
 public theorem isClosed_compChartImageSupport (W : SmallEtale B Z.obj Z.property)
     (T : FiniteSupport B (jX ≫ f ≫ g) W) :
@@ -429,8 +431,8 @@ end Generator
 section CovarianceComponents
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Y.obj)
 
@@ -498,7 +500,7 @@ end CovarianceComponents
 section ListSum
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (g : S ⟶ T)
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
   (t : GeometricPoint T.obj)
 
@@ -528,16 +530,16 @@ section PieceComponents
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Z.obj)
 
 /-- The germ of a section is carried by a morphism of presheaves to the germ of its image. -/
-public theorem colim_map_etaleGerm {S : Scheme.{u}} {hS : B.Contains S} (t : GeometricPoint S)
+public theorem colim_map_etaleGerm {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (t : GeometricPoint S)
     {P Q : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}} (φ : P ⟶ Q)
     (W : SmallEtale B S hS) (q : (geometricPointFiber B S hS t).obj W) (a : P.obj (op W)) :
     (colim.map (Functor.whiskerLeft (Functor.Elements.π
@@ -765,3 +767,4 @@ end PieceComponents
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

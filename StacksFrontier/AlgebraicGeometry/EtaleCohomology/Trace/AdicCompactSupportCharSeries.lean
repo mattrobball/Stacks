@@ -34,7 +34,7 @@ with constant coefficient `1` is determined by its logarithmic derivative.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem PowerSeries
 
 universe u w
@@ -60,7 +60,7 @@ public theorem constantCoeff_gradedCharSeries (S : Finset ℤ) (hS : ∀ i ∉ S
 `∏ᵢ det(1 - φᵢ T | Vᵢ) ^ ((-1) ^ (i + 1))` is `∑ᵢ (-1)ⁱ Tr(φᵢ ^ m)`. -/
 public theorem coeff_logDerivative_gradedCharSeries (S : Finset ℤ)
     (hS : ∀ i ∉ S, Subsingleton (V i)) {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (gradedCharSeries V φ)) =
+    coeff m (PowerSeries.logDerivative (gradedCharSeries V φ)) =
       ∑ᶠ i : ℤ, (if Even i then (1 : Λ) else -1) * LinearMap.trace Λ (V i) (φ i ^ m) := by
   rw [gradedCharSeries_eq_alternatingCharSeries V φ S hS,
     coeff_logDerivative_alternatingCharSeries _ _ _ hm, Finset.sum_coe_sort S
@@ -79,30 +79,30 @@ end Graded
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **`∑ᵢ (-1)ⁱ Tr((π_X^*) ^ m | Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)) = t_∞(πᵐ)`**, the ℓ-adic trace of the tower
 `(Kₙ = RΓ_c(X_k̄, Fₙ), (π_X^*) ^ m)`, for an ℓ-adic sheaf with flat levels whose `Kₙ` are
 perfect. -/
 public theorem LAdicSheaf.alternating_trace_pow_rationalGeometricCompactlySupportedFrobenius
-    (F : LAdicSheaf B X ℓ) (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (F : LAdicSheaf B X ℓ) (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (m : ℕ) :
@@ -125,12 +125,12 @@ and logarithmic derivative with coefficients reducing modulo `ℓⁿ⁺¹` to `T
 Then the image of `c` in `ℚ_ℓ⟦T⟧` is
 `∏ᵢ det(1 - π_X^* T | Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)) ^ ((-1) ^ (i + 1))`. -/
 public theorem LAdicSheaf.map_padic_eq_gradedCharSeries_of_logDerivative
-    (F : LAdicSheaf B X ℓ) (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (F : LAdicSheaf B X ℓ) (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n))))
     {c : ℤ_[ℓ]⟦X⟧} (hc : constantCoeff c = 1)
-    (htr : ∀ m : ℕ, m ≠ 0 → ∀ n : ℕ, PadicInt.toZModPow (n + 1) (coeff m (logDerivative c)) =
+    (htr : ∀ m : ℕ, m ≠ 0 → ∀ n : ℕ, PadicInt.toZModPow (n + 1) (coeff m (PowerSeries.logDerivative c)) =
       traceAtLevel ((LAdicSheaf.geometricPerfectTower B X ℓ f j kbar p q hcard F hF hP).pow m) n) :
     PowerSeries.map (algebraMap ℤ_[ℓ] ℚ_[ℓ]) c =
       gradedCharSeries
@@ -147,13 +147,13 @@ public theorem LAdicSheaf.map_padic_eq_gradedCharSeries_of_logDerivative
   have hc' : constantCoeff (PowerSeries.map (algebraMap ℤ_[ℓ] ℚ_[ℓ]) c) = 1 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hc,
       map_one]
-  refine eq_of_logDerivative_eq hc' (constantCoeff_gradedCharSeries _ _ _ hS) (ext fun m => ?_)
+  refine PowerSeries.eq_of_logDerivative_eq hc' (constantCoeff_gradedCharSeries _ _ _ hS) (ext fun m => ?_)
   rcases eq_or_ne m 0 with rfl | hm
   · rw [coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply,
-      constantCoeff_logDerivative, constantCoeff_logDerivative]
+      PowerSeries.constantCoeff_logDerivative, PowerSeries.constantCoeff_logDerivative]
   rw [coeff_logDerivative_gradedCharSeries _ _ _ hS hm,
     LAdicSheaf.alternating_trace_pow_rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p
-      q hcard F hF hP m, ← map_logDerivative _ hc, coeff_map,
+      q hcard F hF hP m, ← PowerSeries.map_logDerivative _ hc, coeff_map,
     (exists_unique_padicTrace _).unique (htr m hm) (toZModPow_padicTrace _)]
   rfl
 

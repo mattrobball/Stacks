@@ -28,9 +28,10 @@ The space-level half of the de-realization in
   (`AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -223,7 +224,7 @@ The square of `AlgebraicGeometry.Space.schemeSitePullbackCone` is cartesian in t
 two components. -/
 theorem schemeSiteMap_pullback_hom_ext {X Y Z : Over S} (hX : C.Contains X.left)
     (hY : C.Contains Y.left) (hZ : C.Contains Z.left) (f : X ⟶ Z) (g : Y ⟶ Z)
-    (hP : C.Contains (pullback f g).left) {T : BigFppfOver C S hS}
+    (hP : C.Contains (Limits.pullback f g).left) {T : BigFppfOver C S hS}
     (a b : T ⟶ schemeSiteObject C hS hP)
     (hfst : a ≫ schemeSiteMap C hS hP hX (pullback.fst f g) =
       b ≫ schemeSiteMap C hS hP hX (pullback.fst f g))
@@ -282,7 +283,7 @@ A section of such a pullback is a pair of sections with the same image in the ba
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.pullbackAppEquiv`, and that equivalence reads the
 pair off along the two projections. -/
 theorem pullback_app_ext {F G H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (f : F ⟶ H) (g : G ⟶ H) (T : (BigFppfOver C S hS)ᵒᵖ) (x y : (pullback f g).obj T)
+    (f : F ⟶ H) (g : G ⟶ H) (T : (BigFppfOver C S hS)ᵒᵖ) (x y : (Limits.pullback f g).obj T)
     (hfst : (pullback.fst f g).app T x = (pullback.fst f g).app T y)
     (hsnd : (pullback.snd f g).app T x = (pullback.snd f g).app T y) :
     x = y := by
@@ -820,3 +821,4 @@ theorem restrictionArrowsCompIso_hom_comp_source (G : GroupoidInAlgebraicSpaces 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

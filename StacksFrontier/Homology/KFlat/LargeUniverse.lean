@@ -7,6 +7,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Monoidal.LargeUniverse
 public import StacksFrontier.Algebra.Homology.KFlat
 public import StacksFrontier.Homology.TensorComplex.Monoidal
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -69,6 +70,7 @@ open scoped TensorProduct ChangeOfRings
 universe u v uR uA
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section KFlat
 
@@ -153,3 +155,4 @@ end ChangeOfScalars
 end CochainComplex
 
 end
+end Stacks

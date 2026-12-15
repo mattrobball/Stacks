@@ -65,9 +65,10 @@ the index is needed for the rows in the image of the embedding, and the rows out
 * [Stacks Project, Tag 019I](https://stacks.math.columbia.edu/tag/019I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
@@ -172,3 +173,4 @@ theorem acyclic_cosimplicialDoubleComplex_flip_X (b : ℕ)
 end Crystalline
 
 end
+end Stacks

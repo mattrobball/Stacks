@@ -48,9 +48,10 @@ family of the big fppf site of `U` lying over an fppf covering, under hypothesis
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u v w
 
@@ -58,7 +59,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
 
@@ -218,7 +219,7 @@ family. -/
 theorem isSheafFor_overPostTransportSections_of_isIso :
     Presieve.IsSheafFor (overPostTransportSections B S hS p hp F x M)
       (Presieve.ofArrows X π) :=
-  Presieve.Arrows.isSheafFor_ofArrows_of_maps
+  CategoryTheory.Presieve.Arrows.isSheafFor_ofArrows_of_maps
     (Q := overPostTransportSections B S hS p hp F x M)
     (Q' := overPostSectionsTypes B S hS p x d.val d.isQuasicoherent M)
     (Y := Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x))) (X := X) (W := W)
@@ -283,3 +284,4 @@ end Transport
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

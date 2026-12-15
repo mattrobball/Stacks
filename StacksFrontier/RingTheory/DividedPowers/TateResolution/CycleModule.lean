@@ -39,9 +39,11 @@ variables, whose differential is computed by the Leibniz rule in degree zero.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -114,3 +116,4 @@ end IndexedPresentation
 end DividedPowers.TateResolution
 
 end
+end Stacks

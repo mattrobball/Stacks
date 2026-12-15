@@ -80,9 +80,10 @@ the comparison recorded as outstanding in
 * [Stacks Project, Tag 05AF](https://stacks.math.columbia.edu/tag/05AF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -125,7 +126,7 @@ theorem exists_effectiveCartierDivisor_of_nonvanishing
     let _ : IsIso f := Stacks.NonvanishingTrivialize.isIso_over_nonvanishingOpen s
     -- `s` is a basis of `𝒩` over `V`, so it is represented by the unit function there
     let fΓ : Γ(X, U.val) ≃ₗ[Γ(X, U.val)] Γ(N, U.val) :=
-      ((SheafOfModules.evaluation (X.ringCatSheaf.over O)
+      ((_root_.SheafOfModules.evaluation (X.ringCatSheaf.over O)
         (op (Over.mk (homOfLE hVO)))).mapIso (asIso f)).toLinearEquiv
     have hsection :
         fΓ.symm (N.presheaf.map (homOfLE le_top).op (s.eval (op ⊤))) = (1 : Γ(X, U.val)) := by
@@ -149,7 +150,7 @@ Cartier divisor `D`, and `D` may be chosen disjoint from any prescribed finite s
 This is the case `D' = ∅` of the general statement `𝒩 ≅ 𝒪_X(D - D')`. -/
 @[stacks 0AYM "quasi-affine case with empty negative divisor"]
 theorem exists_effectiveCartierDivisor_invertibleSheaf_of_isQuasiAffine
-    [IsNoetherian X] [X.IsQuasiAffine] (N : X.Modules)
+    [AlgebraicGeometry.IsNoetherian X] [X.IsQuasiAffine] (N : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     {E : Set X} (hE : E.Finite) :
     ∃ D : X.IdealSheafData,
@@ -171,3 +172,4 @@ theorem exists_effectiveCartierDivisor_invertibleSheaf_of_isQuasiAffine
 end AlgebraicGeometry
 
 end
+end Stacks

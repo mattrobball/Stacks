@@ -65,7 +65,7 @@ exactly how `deRhamPushforwardChain`'s own `comm'` field is proved.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u
 
@@ -82,7 +82,7 @@ Both sides have the same degreewise maps, `deRhamFormsPushforwardHom`; the conte
 extra factor `pushforwardSquareIso.inv` carried by `deRhamPushforwardChain` does nothing, which
 is `pushforwardSquareIso_inv_val_app`. -/
 theorem deRhamAbelianPushforwardMap_eq_toSheaf_map (hcomm : f ≫ g = (f ≫ g) ≫ 𝟙 S) :
-    Scheme.Hom.deRhamAbelianPushforwardMap f g (f ≫ g) (𝟙 S) hcomm =
+    AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap f g (f ≫ g) (𝟙 S) hcomm =
       ((_root_.SheafOfModules.toSheaf.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
               ((TopCat.Sheaf.pullback CommRingCat.{u} g.base).obj
@@ -91,7 +91,7 @@ theorem deRhamAbelianPushforwardMap_eq_toSheaf_map (hcomm : f ≫ g = (f ≫ g) 
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   ext U x
   exact (pushforwardSquareIso_inv_val_app f g
-    (Scheme.Hom.relativeDifferentialForms (f ≫ g) (n : ℤ)) U
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (n : ℤ)) U
     ((formsPushforwardComponent f g n).val.app U x)).symm
 
 /-- **Quasi-isomorphy of the de Rham pushforward may be checked in sheaves of modules.** If
@@ -103,7 +103,7 @@ the forgetful functor to abelian sheaves preserves homology, so it carries a qua
 complexes of modules to one of complexes of abelian sheaves. -/
 theorem quasiIso_deRhamAbelianPushforwardMap (hcomm : f ≫ g = (f ≫ g) ≫ 𝟙 S)
     (h : QuasiIso (deRhamPushforwardChain f g)) :
-    QuasiIso (Scheme.Hom.deRhamAbelianPushforwardMap f g (f ≫ g) (𝟙 S) hcomm) := by
+    QuasiIso (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap f g (f ≫ g) (𝟙 S) hcomm) := by
   have := h
   rw [deRhamAbelianPushforwardMap_eq_toSheaf_map f g hcomm]
   exact (Stacks.SheafOfModules.quasiIso_toSheaf_map_iff (deRhamPushforwardChain f g)).2 h

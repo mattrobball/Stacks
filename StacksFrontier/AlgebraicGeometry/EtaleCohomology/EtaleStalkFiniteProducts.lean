@@ -51,15 +51,17 @@ presheaves on the site along the projection out of the category of elements. Com
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
 
 /-- **The index category of an étale stalk is filtered.** The étale neighborhoods of a geometric
 point inside a chosen big étale site form a cofiltered category, so the opposite category over
@@ -94,3 +96,4 @@ public def etaleStalkPiEquiv {ι : Type u} [Finite ι]
 end AlgebraicGeometry
 
 end
+end Stacks

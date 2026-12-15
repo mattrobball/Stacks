@@ -392,7 +392,7 @@ effective Cartier divisors cut out on the members of the cover, and separatednes
 theorem exists_hom_of_isOpenCover (b : S' ⟶ S) [IsSeparated b] {V : S.Opens} [IsIso (b ∣_ V)]
     (f : T ⟶ S)
     (hdense : ∀ (W : Scheme.{u}) (p : W ⟶ T), IsOpenImmersion p →
-      Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ V))
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ V))
     {s : Type*} (U : s → T.Opens) (hU : TopologicalSpace.IsOpenCover U)
     (hex : ∀ i, ∃ g : (U i).toScheme ⟶ S', g ≫ b = (U i).ι ≫ f) :
     ∃ g : T ⟶ S', g ≫ b = f := by
@@ -428,7 +428,7 @@ theorem exists_hom_toSpec_of_isOpenCover {R : Type u} [CommRing R] (I : Ideal R)
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     {V : (Spec (CommRingCat.of R)).Opens} [IsIso (toSpec I ∣_ V)]
     (hdense : ∀ (W : Scheme.{u}) (p : W ⟶ X), IsOpenImmersion p →
-      Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ V))
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ V))
     {s : Type*} (U : s → X.Opens) (hU : TopologicalSpace.IsOpenCover U)
     (hprincipal : ∀ i, ∃ t : Γ((U i).toScheme, ⊤),
       I.map (specHomRingHom ((U i).ι ≫ f)) = Ideal.span {t} ∧

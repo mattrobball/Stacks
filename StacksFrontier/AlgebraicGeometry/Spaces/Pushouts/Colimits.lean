@@ -45,11 +45,13 @@ kernel pair of `U ⟶ c.pt` using Stacks 0262.
 * [Stacks Project, Tag 07SX](https://stacks.math.columbia.edu/tag/07SX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +62,7 @@ namespace Space
 transformation `E ⟶ D`, and a natural transformation `E ⟶ const W` whose component squares are
 cartesian.  Existence of the pullbacks is representability of the diagonal of `F`. -/
 private theorem exists_cartesian_atlas_pullback_diagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I]
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
@@ -191,7 +193,7 @@ private theorem exists_cartesian_atlas_pullback_diagram
 precomposition with an isomorphism: the two relative diagonals are isomorphic in the arrow
 category. -/
 private theorem separated_precomp_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : X' ≅ X) (f : X ⟶ Y)
     (hf : IsSeparated B S hS f) :
@@ -199,7 +201,7 @@ private theorem separated_precomp_iso
   let Q := BigFppfOver.toScheme B S hS
   let P := MorphismProperty.presheaf
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) Q)
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q)
   change P (pullback.diagonal f) at hf
   change P (pullback.diagonal (e.hom ≫ f))
   let αhom : pullback (e.hom ≫ f) (e.hom ≫ f) ⟶ pullback f f :=
@@ -247,10 +249,10 @@ coequalizer of its kernel pair in algebraic spaces: a map to an algebraic space 
 identifies the two projections of the kernel pair descends uniquely along it.  This is Stacks
 0262 part (3) transported to the sheaf category. -/
 private theorem existsUnique_desc_of_surjective_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
-    (hfS : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hfE : Etale ((BigFppfOver.toScheme B S hS).map f))
+    (hfS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hfE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (g : yoneda.obj X ⟶ F)
@@ -259,14 +261,14 @@ private theorem existsUnique_desc_of_surjective_etale
     ∃! b : yoneda.obj Y ⟶ F, yoneda.map f ≫ b = g := by
   classical
   let Q := BigFppfOver.toScheme B S hS
-  let PS := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Q
-  let PE := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Q
+  let PS := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
+  let PE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
   let : PS.IsStableUnderBaseChange := ⟨fun hs hg =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@Surjective.{u} : MorphismProperty Scheme.{u})) (hs.map Q) hg⟩
+      (P := (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (hs.map Q) hg⟩
   let : PE.IsStableUnderBaseChange := ⟨fun hs hg =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u})) (hs.map Q) hg⟩
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (hs.map Q) hg⟩
   have hsurj : PS.presheaf (yoneda.map f) :=
     (MorphismProperty.relative_map_iff (P := PS) (F := yoneda)).2 hfS
   have hetale : PE.presheaf (yoneda.map f) :=
@@ -305,10 +307,10 @@ private theorem existsUnique_desc_of_surjective_etale
 /-- A surjective étale morphism of the big fppf site of `S` is an epimorphism against algebraic
 spaces: two maps out of its target agreeing after precomposition with it are equal. -/
 private theorem cancel_of_surjective_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
-    (hfS : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hfE : Etale ((BigFppfOver.toScheme B S hS).map f))
+    (hfS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hfE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     {g₁ g₂ : yoneda.obj Y ⟶ F}
@@ -323,7 +325,7 @@ private theorem cancel_of_surjective_etale
 
 /-- A cocone in the big fppf site whose image in schemes is a colimit is itself a colimit. -/
 private theorem isColimit_of_scheme_colimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I]
     (D : I ⥤ BigFppfOver B S hS) (c : Cocone D)
     (hc : IsColimit ((BigFppfOver.toScheme B S hS).mapCocone c)) :
@@ -357,7 +359,7 @@ algebraic space: two maps out of its vertex agreeing on every leg are equal.  Eq
 obtained by factoring the vertex through the fibre product of the two maps, whose existence is
 representability of the diagonal. -/
 private theorem maps_equal_of_scheme_colimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I]
     (D : I ⥤ BigFppfOver B S hS) (c : Cocone D)
     (hc : IsColimit ((BigFppfOver.toScheme B S hS).mapCocone c))
@@ -414,7 +416,7 @@ private theorem maps_equal_of_scheme_colimit
 colimit by étale base change, the colimit is also a colimit of algebraic spaces. -/
 @[stacks 07SX]
 public theorem isColimit_algebraicSpaces_of_scheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I]
     (D : I ⥤ BigFppfOver B S hS) (c : Cocone D)
     (_hColimit : IsColimit ((BigFppfOver.toScheme B S hS).mapCocone c))
@@ -423,7 +425,7 @@ public theorem isColimit_algebraicSpaces_of_scheme
         (BigFppfOver.toScheme B S hS).map (c.ι.app i) y = x)
     (hEtaleColimit :
       ∀ (U : BigFppfOver B S hS) (v : U ⟶ c.pt),
-        Etale ((BigFppfOver.toScheme B S hS).map v) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) →
         ∀ (E : I ⥤ BigFppfOver B S hS) (p : E ⟶ D)
           (q : E ⟶ (Functor.const I).obj U),
           (∀ i, IsPullback (p.app i) (q.app i) (c.ι.app i) v) →
@@ -431,14 +433,14 @@ public theorem isColimit_algebraicSpaces_of_scheme
             ({ pt := U, ι := q } : Cocone E)))
     (hEtaleDescent :
       ∀ (E : I ⥤ BigFppfOver B S hS) (p : E ⟶ D),
-        (∀ i, Etale ((BigFppfOver.toScheme B S hS).map (p.app i))) →
+        (∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p.app i))) →
         (∀ i, _root_.AlgebraicGeometry.IsSeparated
           ((BigFppfOver.toScheme B S hS).map (p.app i))) →
         (∀ {i j : I} (f : i ⟶ j),
           IsPullback (E.map f) (p.app i) (p.app j) (D.map f)) →
         ∃ (U : BigFppfOver B S hS) (v : U ⟶ c.pt)
           (q : E ⟶ (Functor.const I).obj U),
-          Etale ((BigFppfOver.toScheme B S hS).map v) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) ∧
           (∀ i, IsPullback (p.app i) (q.app i) (c.ι.app i) v)) :
     ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       IsAlgebraicSpace B S hS F →
@@ -451,10 +453,10 @@ public theorem isColimit_algebraicSpaces_of_scheme
   let Q := BigFppfOver.toScheme B S hS
   obtain ⟨W, w, J, Y, e, hwsurj, hwetale, hYaff, _⟩ :=
     exists_etale_surjective_coproduct_affine_cover B S hS F hF
-  have hWsep : Scheme.IsSeparated (Q.obj W) := by
+  have hWsep : AlgebraicGeometry.Scheme.IsSeparated (Q.obj W) := by
     have hArrow : Arrow.mk (terminal.from (∐ Y)) ≅ Arrow.mk (terminal.from (Q.obj W)) :=
       Arrow.isoMk e (Iso.refl _) (by apply terminal.hom_ext)
-    let : Scheme.IsSeparated (∐ Y) := isSeparated_sigma_of_isAffine Y hYaff
+    let : AlgebraicGeometry.Scheme.IsSeparated (∐ Y) := isSeparated_sigma_of_isAffine Y hYaff
     have hYsep : _root_.AlgebraicGeometry.IsSeparated (terminal.from (∐ Y)) := inferInstance
     exact ⟨(MorphismProperty.arrow_mk_iso_iff
       (P := @_root_.AlgebraicGeometry.IsSeparated.{u}) hArrow).mp hYsep⟩
@@ -464,10 +466,10 @@ public theorem isColimit_algebraicSpaces_of_scheme
       B S hS F hF W hWsep w hwEtale
   obtain ⟨E, p, q, hcart, hpull⟩ :=
     exists_cartesian_atlas_pullback_diagram B S hS hF D a ha W w
-  have hpEtale : ∀ i, Etale (Q.map (p.app i)) := fun i =>
+  have hpEtale : ∀ i, AlgebraicGeometry.Etale (Q.map (p.app i)) := fun i =>
     MorphismProperty.relative.property hwetale (a i) (yoneda.map (q.app i))
       (p.app i) ((hpull i).flip)
-  have hpSurjective : ∀ i, Surjective (Q.map (p.app i)) := fun i =>
+  have hpSurjective : ∀ i, AlgebraicGeometry.Surjective (Q.map (p.app i)) := fun i =>
     MorphismProperty.relative.property hwsurj (a i) (yoneda.map (q.app i))
       (p.app i) ((hpull i).flip)
   have hpSeparated : ∀ i, _root_.AlgebraicGeometry.IsSeparated (Q.map (p.app i)) := by
@@ -499,7 +501,7 @@ public theorem isColimit_algebraicSpaces_of_scheme
         simp [g, Functor.map_comp, Category.assoc]
       _ = yoneda.map (q.app i) ≫ w := by rw [hrh i]
       _ = yoneda.map (p.app i) ≫ a i := (hpull i).w.symm
-  have hvSurjective : Surjective (Q.map v) := by
+  have hvSurjective : AlgebraicGeometry.Surjective (Q.map v) := by
     constructor
     intro x
     obtain ⟨i, y, rfl⟩ := hCover x
@@ -516,12 +518,12 @@ public theorem isColimit_algebraicSpaces_of_scheme
   let t := pullback.snd v v
   have hRpb : IsPullback s t v v := IsPullback.of_hasPullback v v
   let vR := t ≫ v
-  have htEtale : Etale (Q.map t) :=
+  have htEtale : AlgebraicGeometry.Etale (Q.map t) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (hRpb.map Q) hvEtale
-  have hvREtale : Etale (Q.map vR) := by
+  have hvREtale : AlgebraicGeometry.Etale (Q.map vR) := by
     rw [Q.map_comp]
-    let : Etale (Q.map t) := htEtale
-    let : Etale (Q.map v) := hvEtale
+    let : AlgebraicGeometry.Etale (Q.map t) := htEtale
+    let : AlgebraicGeometry.Etale (Q.map v) := hvEtale
     infer_instance
   let cR := (Functor.const I).map vR
   let E₂ := pullback c.ι cR
@@ -571,3 +573,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

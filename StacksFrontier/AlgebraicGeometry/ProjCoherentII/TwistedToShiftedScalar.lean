@@ -53,7 +53,7 @@ has been multiplied by `a` acts as `a` times the original fraction.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf twistingSheaf twistGrading twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ModuleTwistIso (moduleTwistMap_tmul)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap)

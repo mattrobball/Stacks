@@ -76,9 +76,9 @@ variable {X : Scheme.{u}}
 /-- The stalk of a module annihilated by `ℐ^c` is annihilated by `ℐ_y^c`. -/
 theorem smul_stalk_eq_zero_of_idealPowerMultiple_eq_bot (I : X.IdealSheafData) {c : ℕ}
     (M : X.Modules) [M.IsQuasicoherent] (hM : idealPowerMultiple I c M = ⊥) (y : X)
-    {a : X.presheaf.stalk y} (ha : a ∈ IdealSheafData.stalk I y ^ c)
+    {a : X.presheaf.stalk y} (ha : a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c)
     (m : (modulesStalkFunctor X y).obj M) : a • m = 0 := by
-  have hmem : a • m ∈ IdealSheafData.stalk I y ^ c •
+  have hmem : a • m ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c •
       (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj M)) :=
     Submodule.smul_mem_smul ha Submodule.mem_top
   rw [← stalk_idealPowerMultiple I c M y] at hmem
@@ -90,7 +90,7 @@ theorem smul_stalk_eq_zero_of_idealPowerMultiple_eq_bot (I : X.IdealSheafData) {
       exact Submodule.zero_mem _)
   exact (Submodule.mem_bot _).mp (hle hmem)
 
-variable [IsNoetherian X] {I : X.IdealSheafData}
+variable [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
   {F G : Stacks.Coherent.CoherentAdicSystems I} (φ : F ⟶ G) [Epi φ]
 
 /-- **The stalks of `ker φ ⟶ ℱ ⟶ 𝒢` are exact at every level, and `ℱ_{n,y} ⟶ 𝒢_{n,y}` is
@@ -124,9 +124,9 @@ private theorem mem_smul_top_of_limit_π_eq_zero (H : Stacks.Coherent.CoherentAd
     (y : X) (n : ℕ) {m : formalStalk H y}
     (hm : (limit.π (H.obj ⋙ modulesStalkFunctor X y) (op n)).hom
       (formalStalkEquivModuleStalkLimit H y m) = 0) :
-    m ∈ IdealSheafData.stalk I y ^ (n + 1) •
+    m ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
       (⊤ : Submodule (X.presheaf.stalk y) (formalStalk H y)) := by
-  have hker := Stacks.Coherent.moduleLimit_projection_ker (I := IdealSheafData.stalk I y)
+  have hker := Stacks.Coherent.moduleLimit_projection_ker (I := AlgebraicGeometry.IdealSheafData.stalk I y)
     (H.obj ⋙ modulesStalkFunctor X y) (fun k => surjective_stalk_coherentAdicTransition H y k)
     (fun k => ker_stalk_coherentAdicTransition H y k) (Ideal.fg_of_isNoetherianRing _) n
   rw [← map_smul_top_linearEquiv (formalStalkEquivModuleStalkLimit H y).symm, ← hker]
@@ -156,14 +156,14 @@ theorem limit_π_formalStalkMap (n : ℕ) (m : formalStalk F y) :
 
 /-- The map of completed stalks `ℱ_y^∧ ⟶ 𝒢_y^∧` over the completed local ring. -/
 def completedStalkMap : completedStalk I F y →ₗ[completedLocalRing I y] completedStalk I G y :=
-  AdicCompletion.map (IdealSheafData.stalk I y) (formalStalkMap φ y)
+  AdicCompletion.map (AlgebraicGeometry.IdealSheafData.stalk I y) (formalStalkMap φ y)
 
 /-- **The map of completed stalks is surjective.** Surjectivity is checked modulo `ℐ_y`, where
 it is the surjectivity of `ℱ_{0,y} ⟶ 𝒢_{0,y}`. -/
 theorem surjective_completedStalkMap : Function.Surjective (completedStalkMap φ y) := by
   refine AdicCompletion.map_surjective_of_mkQ_comp_surjective (fun z => ?_)
   obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective _ z
-  set J := IdealSheafData.stalk I y
+  set J := AlgebraicGeometry.IdealSheafData.stalk I y
   set eF := formalStalkEquivModuleStalkLimit F y
   set eG := formalStalkEquivModuleStalkLimit G y
   obtain ⟨w, hw⟩ := (exact_stalk_kernel_ι_app φ y 0).2
@@ -182,9 +182,9 @@ variable {φ} in
 `Coh(X, ℐ)` is killed by `ℐ^c`. -/
 theorem smul_eq_zero_of_completedStalkMap_eq_zero {c : ℕ}
     (hc : ∀ n : ℕ, idealPowerMultiple I c ((kernel φ).obj.obj (op n)) = ⊥)
-    {a : X.presheaf.stalk y} (ha : a ∈ IdealSheafData.stalk I y ^ c)
+    {a : X.presheaf.stalk y} (ha : a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c)
     (x : completedStalk I F y) (hx : completedStalkMap φ y x = 0) : a • x = 0 := by
-  set J := IdealSheafData.stalk I y
+  set J := AlgebraicGeometry.IdealSheafData.stalk I y
   set eF := formalStalkEquivModuleStalkLimit F y
   set eG := formalStalkEquivModuleStalkLimit G y
   have := isAdicComplete_formalStalk F y
@@ -203,7 +203,7 @@ theorem smul_eq_zero_of_completedStalkMap_eq_zero {c : ℕ}
       ((limit.π (F.obj ⋙ modulesStalkFunctor X y) (op n)).hom (eF m)) = 0 := by
     rw [← limit_π_formalStalkMap, hfm, map_zero, map_zero]
   obtain ⟨z, hz⟩ := ((exact_stalk_kernel_ι_app φ y n).1 _).mp hπ
-  have : _root_.SheafOfModules.IsCoherent.{u} ((kernel φ).obj.obj (op n)) := (kernel φ).property.1 n
+  have : Root.SheafOfModules.IsCoherent.{u} ((kernel φ).obj.obj (op n)) := (kernel φ).property.1 n
   have := (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     ((kernel φ).obj.obj (op n))).1
   exact mem_smul_top_of_limit_π_eq_zero F y n (by
@@ -223,7 +223,7 @@ theorem completedStalkDepth_eq_of_epi
     (hp : ¬ completedLocalIdeal I y ≤ p.asIdeal) :
     completedStalkDepth I G y p = completedStalkDepth I F y p := by
   obtain ⟨c, hc⟩ := hker
-  set J := IdealSheafData.stalk I y
+  set J := AlgebraicGeometry.IdealSheafData.stalk I y
   obtain ⟨b, hbJ, hbp⟩ : ∃ b ∈ J, algebraMap (X.presheaf.stalk y) (completedLocalRing I y) b ∉
       p.asIdeal := by
     by_contra! h

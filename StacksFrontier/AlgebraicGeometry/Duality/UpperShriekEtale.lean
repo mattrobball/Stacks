@@ -38,7 +38,7 @@ computation `Δ^!(Lp^* f^!𝒪_Y) ≅ 𝒪_X` of the proof of [Stacks, Tag 0E9W]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ open DerivedPushforward
 `X ×_Y X` by the diagonal, is an open through which the diagonal factors as the closed
 immersion `𝟙_X`. -/
 abbrev etaleDiagonalOpen {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion (pullback.diagonal f)] :
-    f.DiagonalOpen where
+    (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) where
   W := X
   ι := pullback.diagonal f
   isOpenImmersion := inferInstance
@@ -62,8 +62,8 @@ abbrev etaleDiagonalOpen {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion (pull
   isClosedImmersion := inferInstance
   fac := Category.id_comp _
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^!𝒪_Y ≅ 𝒪_X` for an étale morphism `f` of `FTS S`**, `f^!` computed at any
 compactification `j`. This is `Stacks.Duality.diagonalUpperShriekIso` for the open
@@ -78,7 +78,7 @@ def upperShriekStructureSheafIsoOfEtale [Etale f.left] :
 
 /-- **`μ_{f,-}` as an isomorphism of functors on `D^+_QCoh(𝒪_Y)`** for a perfect morphism `f`:
 `Lf^*K ⊗ᴸ f^!𝒪_Y ≅ f^!K`, naturally in `K` ([Stacks, Tag 0B6U] (e) and [Stacks, Tag 0B6T]). -/
-def upperShriekCompareWithPullbackPlusIso [Perfect f.left] :
+def upperShriekCompareWithPullbackPlusIso [AlgebraicGeometry.Perfect f.left] :
     ((ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         quasiCoherentDerivedPullback' f.left) ⋙
       (quasiCoherentDerivedTensor X.left).flip.obj

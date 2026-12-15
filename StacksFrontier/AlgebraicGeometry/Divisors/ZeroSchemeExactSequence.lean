@@ -60,9 +60,10 @@ is confined to that declaration with `in`, because file-wide it makes `p.app` re
 * [Stacks Project, Tag 01WY](https://stacks.math.columbia.edu/tag/01WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -280,3 +281,4 @@ theorem shortExact_zeroScheme_of_isRegularSection (s : L.sections)
 end AlgebraicGeometry
 
 end
+end Stacks

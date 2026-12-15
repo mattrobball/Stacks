@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.ProductTotalComplex
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
@@ -621,3 +622,4 @@ theorem isTotalQuasiIso_of_isInternalQuasiIso {c c' : CplxCplx} (g : CplxCplx.Ho
 end CplxCplx.Hom
 
 end
+end Stacks

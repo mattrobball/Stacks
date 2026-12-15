@@ -42,42 +42,45 @@ the units `M ⟶ g_* g^* M`). Composing with the arrow `x₁ ⟶ x₀₁` given 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A ring map into the functions of `X` from those of an affine scheme `Y` is a morphism
 `X ⟶ Y`**: the composite `X ⟶ Spec Γ(X) ⟶ Spec Γ(Y) ≅ Y` has `θ` as its map on global
 sections. -/
-theorem Scheme.appTop_toSpecΓ_comp_Spec_map_comp_isoSpec_inv {X Y : Scheme.{u}} [IsAffine Y]
+theorem Scheme.appTop_toSpecΓ_comp_Spec_map_comp_isoSpec_inv {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (θ : Γ(Y, ⊤) ⟶ Γ(X, ⊤)) :
-    (X.toSpecΓ ≫ Spec.map θ ≫ Y.isoSpec.inv).appTop = θ := by
-  have h : (X.toSpecΓ ≫ Spec.map θ ≫ Y.isoSpec.inv) ≫ Y.toSpecΓ = X.toSpecΓ ≫ Spec.map θ := by
+    (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map θ ≫ Y.isoSpec.inv).appTop = θ := by
+  have h : (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map θ ≫ Y.isoSpec.inv) ≫ Y.toSpecΓ = X.toSpecΓ ≫ AlgebraicGeometry.Spec.map θ := by
     rw [Category.assoc, Category.assoc, show Y.isoSpec.inv ≫ Y.toSpecΓ = 𝟙 _ from
       Y.isoSpec.inv_hom_id, Category.comp_id]
-  have h2 : Y.toSpecΓ.appTop ≫ (X.toSpecΓ ≫ Spec.map θ ≫ Y.isoSpec.inv).appTop =
-      (Spec.map θ).appTop ≫ X.toSpecΓ.appTop := congrArg Scheme.Hom.appTop h
-  rw [Scheme.toSpecΓ_appTop, Scheme.toSpecΓ_appTop, Scheme.ΓSpecIso_naturality] at h2
+  have h2 : Y.toSpecΓ.appTop ≫ (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map θ ≫ Y.isoSpec.inv).appTop =
+      (AlgebraicGeometry.Spec.map θ).appTop ≫ X.toSpecΓ.appTop := congrArg AlgebraicGeometry.Scheme.Hom.appTop h
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, AlgebraicGeometry.Scheme.ΓSpecIso_naturality] at h2
   exact (cancel_epi _).1 h2
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} {g : 𝒰 ⟶ 𝒳} (hg : IsAffineHom B S hS g)
   {R : Type u} [CommRing R] {x₁ x₂ : 𝒳.val.val.obj}
-  (e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₁) ≅ Spec (CommRingCat.of R))
-  (e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₂) ≅ Spec (CommRingCat.of R))
+  (e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₁) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+  (e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₂) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
   (τ : pointPullback B S hS 𝒳 x₂ e₂ ⟶ pointPullback B S hS 𝒳 x₁ e₁)
-  {t₁ : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) x₁} (ht₁ : IsTerminal t₁)
-  {t₂ : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) x₂} (ht₂ : IsTerminal t₂)
+  {t₁ : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) x₁} (ht₁ : IsTerminal t₁)
+  {t₂ : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) x₂} (ht₂ : IsTerminal t₂)
 
 /-- The map `Γ(x₀₂, 𝒪_𝒰) ⟶ Γ(x₀₁, 𝒪_𝒰)` induced by a transformation `τ : x₂^* ⟶ x₁^*` on
 `g_*𝒪_𝒰`, read through the sections at the terminal arrows `(x₀ᵢ, g x₀ᵢ ⟶ xᵢ)`. -/
@@ -159,8 +162,8 @@ def pointTransportRingHom (t : pointPullback B S hS 𝒳 x₁ e₁ ≅ pointPull
 `pointPullbackQuasicoherentDirectImageAddEquiv` is `pointSectionsAddEquiv` after the
 identification `g_{QCoh,*} = g_*` for `g` affine. -/
 theorem pointPullbackQuasicoherentDirectImageAddEquiv_quasicoherentUnit {y : 𝒳.val.val.obj}
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
     (z : (pointPullback B S hS 𝒳 y e).obj
       ((quasicoherentDirectImage B S hS g).obj (quasicoherentUnit 𝒰))) :
     (pointPullbackQuasicoherentDirectImageAddEquiv B S hS g hg e ht (quasicoherentUnit 𝒰) z :
@@ -177,7 +180,7 @@ theorem pointPullbackQuasicoherentDirectImageAddEquiv_quasicoherentUnit {y : �
 section Generation
 
 variable {u₀ : 𝒰.val.val.obj} (hu₀ : IsTerminal u₀)
-  (hu₀a : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u₀)))
+  (hu₀a : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u₀)))
 
 include hu₀ hu₀a in
 /-- **On an algebraic stack with a final object over an affine scheme, the sections of a
@@ -185,7 +188,7 @@ quasi-coherent module over an affine object are generated by the images of maps 
 (`iSup_range_unit_map_app_eq_top_of_isTerminal`, for the structure sheaf spelled
 `quasicoherentUnit`). -/
 theorem iSup_range_quasicoherentUnit_map_app_eq_top {x : 𝒰.val.val.obj}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj x)))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj x)))
     (N : quasicoherentModules B S hS 𝒰) :
     ⨆ h : quasicoherentUnit 𝒰 ⟶ N,
       (LinearMap.range (h.hom.val.app (op x)).hom).toAddSubgroup = ⊤ := by
@@ -272,8 +275,8 @@ end GlobalSections
 /-- The identification `g_{QCoh,*}𝒪_𝒰 ≅ g_*𝒪_𝒰` read through the two sections identifications
 at a terminal arrow. -/
 theorem pointPullbackQuasicoherentDirectImageAddEquiv_symm_quasicoherentUnit {y : 𝒳.val.val.obj}
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
     (c : (quasicoherentUnit 𝒰).obj.val.obj (op t.left)) :
     ((pointPullback B S hS 𝒳 y e).map
         ((affineQuasicoherentDirectImageIso B S hS g hg).hom.app (quasicoherentUnit 𝒰))).hom
@@ -304,8 +307,8 @@ theorem pointPullbackQuasicoherentDirectImageAddEquiv_transport
 section Arrow
 
 variable {u₀ : 𝒰.val.val.obj} (hu₀ : IsTerminal u₀)
-  (hu₀a : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u₀)))
-  (hx₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj t₂.left)))
+  (hu₀a : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u₀)))
+  (hx₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj t₂.left)))
   {k : t₁.left ⟶ t₂.left}
   (hk : ∀ c : (quasicoherentUnit 𝒰).obj.val.obj (op t₂.left),
     ((quasicoherentUnit 𝒰).obj.val.map k.op).hom c =
@@ -371,7 +374,7 @@ quasi-coherent module `M` on `𝒳` and `m ∈ M(x₂)`, restricting `m` along
 `M ⟶ g_* g^* M` at `x₁` and `x₂`. -/
 theorem map_homFunctor_comp_terminal_apply (M : quasicoherentModules B S hS 𝒳)
     (m : (pointPullback B S hS 𝒳 x₂ e₂).obj M) :
-    (M.obj.val.map ((CatFiberedInGroupoids.homFunctor g.hom).map k ≫ t₂.hom).op).hom m =
+    (M.obj.val.map ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map k ≫ t₂.hom).op).hom m =
       (M.obj.val.map t₁.hom.op).hom ((τ.app M).hom m) := by
   have hu₁ := pointPullbackQuasicoherentDirectImageAddEquiv_unit B S hS g hg e₁ ht₁ M
     ((τ.app M).hom m)
@@ -382,7 +385,7 @@ theorem map_homFunctor_comp_terminal_apply (M : quasicoherentModules B S hS 𝒳
     (((pointPullback B S hS 𝒳 x₂ e₂).map (quasicoherentUnitOfIsAffineHom B S hS g hg M)).hom m)
   rw [hnat, hu₂] at hT
   rw [← hu₁, hT, op_comp]
-  exact M.obj.val.map_comp_apply t₂.hom.op ((CatFiberedInGroupoids.homFunctor g.hom).map k).op m
+  exact M.obj.val.map_comp_apply t₂.hom.op ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map k).op m
 
 end Arrow
 
@@ -390,7 +393,7 @@ end Transport
 
 section SchemeStackHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
 
 /-- Restriction of functions along an arrow of the stack of a scheme is the map on global
 sections of the underlying morphism of schemes. -/
@@ -408,9 +411,9 @@ theorem schemeStack_structureSheaf_map_apply
 compatible with the global functions of `U`, comes from an arrow.** For objects `u₁`, `u₂` of
 `Sch/U` with `u₂` affine and a ring map `θ : Γ(u₂) ⟶ Γ(u₁)` over `Γ(U)`, there is an arrow
 `k : u₁ ⟶ u₂` of `Sch/U` whose map on functions is `θ`. -/
-theorem exists_schemeStack_hom_of_ringHom (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+theorem exists_schemeStack_hom_of_ringHom (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {u₁ u₂ : Over U}
-    (h₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (h₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((schemeStack.{u, w} B S hS U).val.val.p.obj u₂)))
     (θ : FibredSite.objRing B S hS (schemeStack.{u, w} B S hS U).val.val.p u₂ →+*
       FibredSite.objRing B S hS (schemeStack.{u, w} B S hS U).val.val.p u₁)
@@ -421,14 +424,14 @@ theorem exists_schemeStack_hom_of_ringHom (hU : IsAffine ((BigFppfOver.toScheme 
         .fppf).obj.map k.op).hom c = θ c := by
   let W₁ := (BigFppfOver.toScheme B S hS).obj u₁.left
   let W₂ := (BigFppfOver.toScheme B S hS).obj u₂.left
-  have : IsAffine W₂ := h₂
-  let φ : W₁ ⟶ W₂ := W₁.toSpecΓ ≫ Spec.map (CommRingCat.ofHom θ) ≫ W₂.isoSpec.inv
+  have : AlgebraicGeometry.IsAffine W₂ := h₂
+  let φ : W₁ ⟶ W₂ := W₁.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ W₂.isoSpec.inv
   have hφ : φ.appTop = CommRingCat.ofHom θ :=
     Scheme.appTop_toSpecΓ_comp_Spec_map_comp_isoSpec_inv (CommRingCat.ofHom θ)
   have hU' : φ ≫ (BigFppfOver.toScheme B S hS).map u₂.hom =
       (BigFppfOver.toScheme B S hS).map u₁.hom := by
-    refine ext_of_isAffine ?_
-    rw [Scheme.Hom.comp_appTop, hφ]
+    refine AlgebraicGeometry.ext_of_isAffine ?_
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hφ]
     ext a
     have e₁ : (Over.mkIdTerminal.from u₁).left = u₁.hom := by simp
     have e₂ : (Over.mkIdTerminal.from u₂).left = u₂.hom := by simp
@@ -455,7 +458,7 @@ theorem exists_schemeStack_hom_of_ringHom (hU : IsAffine ((BigFppfOver.toScheme 
 end SchemeStackHom
 
 /-- A morphism `inv c ≫ ζ` is compatible with maps out of its target as soon as `c` and `ζ` are. -/
-theorem _root_.CategoryTheory.Functor.map_inv_comp_comp_eq {𝒞 𝒟 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.Functor.map_inv_comp_comp_eq {𝒞 𝒟 : Type*} [Category 𝒞]
     [Category 𝒟] (F : 𝒞 ⥤ 𝒟) {a b d : 𝒞} (c : a ⟶ b) [IsIso c] (ζ : a ⟶ d) {E : 𝒟}
     (e₁ : F.obj b ⟶ E) (e₂ : F.obj d ⟶ E) (h : F.map ζ ≫ e₂ = F.map c ≫ e₁) :
     F.map (inv c ≫ ζ) ≫ e₂ = e₁ := by
@@ -464,7 +467,7 @@ theorem _root_.CategoryTheory.Functor.map_inv_comp_comp_eq {𝒞 𝒟 : Type*} [
 
 /-- A morphism which, after a conservative functor, is an isomorphism up to isomorphisms is an
 isomorphism. -/
-theorem _root_.CategoryTheory.Functor.isIso_of_map_comp_eq {𝒞 𝒟 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_of_map_comp_eq {𝒞 𝒟 : Type*} [Category 𝒞]
     [Category 𝒟] (F : 𝒞 ⥤ 𝒟) [F.ReflectsIsomorphisms] {a b d : 𝒞} (c : a ⟶ b) [IsIso c]
     (z : a ⟶ d) {E : 𝒟} (e₁ : F.obj b ≅ E) (e₂ : F.obj d ≅ E)
     (h : F.map z ≫ e₂.hom = F.map c ≫ e₁.hom) : IsIso z := by
@@ -475,7 +478,7 @@ theorem _root_.CategoryTheory.Functor.isIso_of_map_comp_eq {𝒞 𝒟 : Type*} [
 
 /-- Restriction along `inv c ≫ ζ` inverts restriction along `c`, given the restrictions along `ζ`
 and `c` agree. -/
-theorem _root_.PresheafOfModules.map_inv_comp_apply_eq {C : Type*} [Category C]
+theorem _root_.Stacks.PresheafOfModules.map_inv_comp_apply_eq {C : Type*} [Category C]
     {R : Cᵒᵖ ⥤ RingCat} (P : PresheafOfModules R) {a b d : C} (c : a ⟶ b) [IsIso c] (ζ : a ⟶ d)
     (m : P.obj (op d)) (w : P.obj (op b)) (h : P.map ζ.op m = P.map c.op w) :
     P.map (inv c ≫ ζ).op m = w := by
@@ -486,10 +489,10 @@ theorem _root_.PresheafOfModules.map_inv_comp_apply_eq {C : Type*} [Category C]
 
 section PointMorphisms
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R] {x₁ x₂ y : 𝒳.val.val.obj}
-  (e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₁) ≅ Spec (CommRingCat.of R))
-  (e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₂) ≅ Spec (CommRingCat.of R))
+  (e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₁) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+  (e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₂) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- **Two arrows into points over `Spec R` lie over the same morphism to `Spec R` as soon as
 they pull back the functions of `R` in the same way.** -/
@@ -498,9 +501,9 @@ theorem toScheme_map_comp_eq_of_pointRingHom (ψ₁ : y ⟶ x₁) (ψ₂ : y ⟶
       (fppfStructurePresheaf B S hS 𝒳).map ψ₁.op (pointRingHom B S hS 𝒳 x₁ e₁ r)) :
     (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ₂) ≫ e₂.hom =
       (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ₁) ≫ e₁.hom := by
-  refine ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext fun r' => ?_))
-  obtain ⟨r, rfl⟩ : ∃ r, (Scheme.ΓSpecIso (CommRingCat.of R)).inv r = r' :=
-    ⟨(Scheme.ΓSpecIso (CommRingCat.of R)).hom r', by simp⟩
+  refine AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext fun r' => ?_))
+  obtain ⟨r, rfl⟩ : ∃ r, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r = r' :=
+    ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom r', by simp⟩
   exact h r
 
 /-- **A 2-arrow from an isomorphic pair of arrows out of a common object.** If `c : y ⟶ x₁` and
@@ -514,10 +517,10 @@ theorem exists_pointPullbackTransportIso_eq_of_restriction (c : y ⟶ x₁) [IsI
       (M.obj.val.map ζ.op).hom m = (M.obj.val.map c.op).hom ((t.inv.app M).hom m)) :
     ∃ (a : x₁ ≅ x₂) (ha : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ e₂.hom =
         e₁.hom), pointPullbackTransportIso B S hS 𝒳 e₁ e₂ a ha = t :=
-  ⟨(asIso c).symm ≪≫ asIso ζ, (𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).map_inv_comp_comp_eq
-    c ζ e₁.hom e₂.hom hbase, Iso.ext ((Iso.inv_eq_inv _ _).1 (NatTrans.ext (funext fun M =>
-      ModuleCat.hom_ext (LinearMap.ext fun m => M.obj.val.map_inv_comp_apply_eq c ζ m _
-        (hζ M m)))))⟩
+  ⟨(asIso c).symm ≪≫ asIso ζ, (CategoryTheory.Functor.map_inv_comp_comp_eq (𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS)
+    c ζ e₁.hom e₂.hom hbase), Iso.ext ((Iso.inv_eq_inv _ _).1 (NatTrans.ext (funext fun M =>
+      ModuleCat.hom_ext (LinearMap.ext fun m => (Stacks.PresheafOfModules.map_inv_comp_apply_eq M.obj.val c ζ m _
+        (hζ M m))))))⟩
 
 variable (B S hS) in
 /-- **Stacks 0GRP, for points over `Spec R` given by isomorphisms with `Spec R`.** Let `𝒳` be an
@@ -526,8 +529,8 @@ schemes identified with `Spec R` by `e₁`, `e₂`. Every isomorphism of tensor 
 `t : x₁^* ≅ x₂^*` between the pullbacks `QCoh(𝒪_𝒳) ⥤ Mod_R` is induced by a 2-arrow
 `a : x₁ ≅ x₂` compatible with `e₁`, `e₂`. -/
 theorem exists_iso_pointPullbackTransportIso_eq
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (t : pointPullback B S hS 𝒳 x₁ e₁ ≅ pointPullback B S hS 𝒳 x₂ e₂)
     [NatTrans.IsMonoidal t.hom] :
@@ -537,14 +540,14 @@ theorem exists_iso_pointPullbackTransportIso_eq
   have hUa : IsAffineOver B S hS (𝒳.val.val.p.obj x₁) := isAffine_point B S hS 𝒳 x₁ e₁
   obtain ⟨g, hg, c, hcU⟩ : ∃ (g : schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x₁) ⟶ 𝒳)
       (_ : IsAffineHom B S hS g)
-      (c : (CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 (𝒳.val.val.p.obj x₁))) ⟶ x₁),
+      (c : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 (𝒳.val.val.p.obj x₁))) ⟶ x₁),
       𝒳.val.val.p.IsHomLift (𝟙 (𝒳.val.val.p.obj x₁)) c :=
     ⟨fibreObjectStackMap B S hS 𝒳 (𝒳.val.val.p.obj x₁) ⟨x₁, rfl⟩,
       isAffineHom_of_isAffineHom_diagonal_viewOverIntegers B S hS (contains_terminalScheme B) hUa
         hΔ _,
-      (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x₁)
+      (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x₁)
         ⟨x₁, rfl⟩ (Over.mk (𝟙 (𝒳.val.val.p.obj x₁)))).φ,
-      (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x₁)
+      (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x₁)
         ⟨x₁, rfl⟩ (Over.mk (𝟙 (𝒳.val.val.p.obj x₁)))).isStronglyCartesian.toIsHomLift⟩
   obtain ⟨t₁, ⟨ht₁⟩, hx₁⟩ := exists_isTerminal_costructuredArrow_of_isAffineHom B S hS g hg x₁
     (isAffine_point B S hS 𝒳 x₁ e₁)
@@ -564,14 +567,14 @@ theorem exists_iso_pointPullbackTransportIso_eq
   have : IsIso c :=
     𝒳.val.isFiberedInGroupoids.isIso_of_isHomLift_isIso (𝟙 (𝒳.val.val.p.obj x₁)) c
   have hs := CostructuredArrow.w (ht₁.from (CostructuredArrow.mk c))
-  obtain ⟨ζ, hζdef⟩ : ∃ ζ, ζ = (CatFiberedInGroupoids.homFunctor g.hom).map
-      (ht₁.from (CostructuredArrow.mk c)).left ≫ (CatFiberedInGroupoids.homFunctor g.hom).map k ≫
+  obtain ⟨ζ, hζdef⟩ : ∃ ζ, ζ = (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map
+      (ht₁.from (CostructuredArrow.mk c)).left ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map k ≫
         t₂.hom := ⟨_, rfl⟩
   have hζ : ∀ (M : quasicoherentModules B S hS 𝒳) (m : (pointPullback B S hS 𝒳 x₂ e₂).obj M),
       (M.obj.val.map ζ.op).hom m = (M.obj.val.map c.op).hom ((t.inv.app M).hom m) := fun M m => by
     subst hζdef
     erw [op_comp, M.obj.val.map_comp_apply, hC M m, ← M.obj.val.map_comp_apply, ← op_comp]
-    exact congrArg (fun φ : (CatFiberedInGroupoids.homFunctor g.hom).obj
+    exact congrArg (fun φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj
       (Over.mk (𝟙 (𝒳.val.val.p.obj x₁))) ⟶ x₁ => (M.obj.val.map φ.op).hom ((t.inv.app M).hom m)) hs
   have hbase : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ζ) ≫ e₂.hom =
       (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map c) ≫ e₁.hom := by
@@ -586,8 +589,8 @@ theorem exists_iso_pointPullbackTransportIso_eq
       (h1.trans (congrArg ((𝟙_ (quasicoherentModules B S hS 𝒳)).obj.val.map c.op).hom
         (h2.trans (ModuleCat.restrictScalars_η (pointRingHom B S hS 𝒳 x₁ e₁) r))))
   have : IsIso (𝒳.val.val.p.map c) := Functor.map_isIso _ c
-  have : IsIso (𝒳.val.val.p.map ζ) := (BigFppfOver.toScheme B S hS).isIso_of_map_comp_eq
-    (𝒳.val.val.p.map c) (𝒳.val.val.p.map ζ) e₁ e₂ hbase
+  have : IsIso (𝒳.val.val.p.map ζ) := (CategoryTheory.Functor.isIso_of_map_comp_eq (BigFppfOver.toScheme B S hS)
+    (𝒳.val.val.p.map c) (𝒳.val.val.p.map ζ) e₁ e₂ hbase)
   have : IsIso ζ := 𝒳.val.isFiberedInGroupoids.isIso_of_isHomLift_isIso (𝒳.val.val.p.map ζ) ζ
   exact exists_pointPullbackTransportIso_eq_of_restriction e₁ e₂ c ζ hbase t hζ
 
@@ -595,9 +598,9 @@ end PointMorphisms
 
 section OverSpec
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (CommRingCat.of R))}
+  {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))}
 
 /-- **Stacks 0GRP.** Let `𝒳` be an algebraic stack with affine diagonal and `B` a ring. Let
 `f₁, f₂ : Spec B ⟶ 𝒳` be two morphisms, given as points `x₁`, `x₂` of `𝒳` over `Spec B`, with
@@ -626,8 +629,8 @@ Stacks 0GRK (the algebra `C = F(g_{QCoh,*}𝒪_U)` with its map `A ⟶ C`) for t
 computed directly. -/
 @[stacks 0GRP "points over possibly different structure morphisms; they agree"]
 theorem eq_and_exists_iso_pointPullbackTransportIso_eq
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     {q₁ q₂ : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
     (hx₁ : 𝒳.val.val.p.obj x₁ = Over.mk q₁) (hx₂ : 𝒳.val.val.p.obj x₂ = Over.mk q₂)
@@ -657,8 +660,8 @@ the site. Every isomorphism `t : f₁^* ≅ f₂^*` of the tensor functors
 the fibre over `Spec B`. -/
 @[stacks 0GRP "the source's form, with equal structure morphisms"]
 theorem exists_iso_pointPullbackTransportIso_eq_of_over
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     {q : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
     (hx₁ : 𝒳.val.val.p.obj x₁ = Over.mk q) (hx₂ : 𝒳.val.val.p.obj x₂ = Over.mk q)
@@ -678,3 +681,4 @@ theorem exists_iso_pointPullbackTransportIso_eq_of_over
 end OverSpec
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

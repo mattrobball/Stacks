@@ -42,10 +42,10 @@ namespace Stacks.VeryAmpleGlue
 the terminal scheme. -/
 theorem isRelativelyVeryAmple_twistingSheafAtUniverse (n : ℕ) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) (twistingSheafAtUniverse.{u} n) := by
-  let P := projectiveSpaceAtUniverse.{u} n
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) (twistingSheafAtUniverse.{u} n) := by
+  let P := AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n
   let snd := pullback.snd (terminal.from (⊤_ Scheme.{u})) (terminal.from P)
-  let i : P ⟶ projectiveSpaceOver n (⊤_ Scheme.{u}) :=
+  let i : P ⟶ AlgebraicGeometry.projectiveSpaceOver n (⊤_ Scheme.{u}) :=
     pullback.lift (terminal.from P) (𝟙 P) (terminal.hom_ext _ _)
   have hi : i ≫ snd = 𝟙 P := pullback.lift_snd _ _ _
   have : IsIso (terminal.from (⊤_ Scheme.{u})) :=
@@ -60,7 +60,7 @@ theorem isRelativelyVeryAmple_twistingSheafAtUniverse (n : ℕ) :
 /-- **`𝒪(1)` on `ℙⁿ_S` is very ample relative to `ℙⁿ_S ⟶ S`**, for every scheme `S`. -/
 theorem isRelativelyVeryAmple_projectiveSpaceTwistingSheaf (n : ℕ) (S : Scheme.{u}) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple
-      (pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+      (pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
       (projectiveSpaceTwistingSheaf n S) :=
   Stacks.Tag01VMVeryAmple.isRelativelyVeryAmple_pullback_fst _ (terminal.from S) _
     (isRelativelyVeryAmple_twistingSheafAtUniverse n)

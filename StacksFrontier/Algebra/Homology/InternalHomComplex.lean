@@ -75,6 +75,7 @@ named datum `monoidalClosed`, or the adjunction `internalHomAdjunction`.
 * [The Stacks Project, Tag 0A5Y](https://stacks.math.columbia.edu/tag/0A5Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -139,6 +140,7 @@ end
 end CategoryTheory.MonoidalClosed
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 noncomputable section
 
@@ -252,8 +254,8 @@ lemma internalHomD₂_comp_pre (K L : CochainComplex A ℤ) (i j k p : ℤ) (hij
         (pre (K.d p (p + 1))).app (L.X (p + k)) = 0 := by
   rw [internalHomD₂]
   simp only [Category.assoc]
-  rw [reassoc_of% pre_comm_ihom_map, pre_app_comp,
-    HomologicalComplex.d_comp_d K p (p + 1) (p + 1 + 1), pre_app_zero, comp_zero, comp_zero,
+  rw [reassoc_of% pre_comm_ihom_map, CategoryTheory.MonoidalClosed.pre_app_comp,
+    HomologicalComplex.d_comp_d K p (p + 1) (p + 1 + 1), CategoryTheory.MonoidalClosed.pre_app_zero, comp_zero, comp_zero,
     comp_zero]
 
 /-- The differential followed by the `L`-half of the next differential. -/
@@ -337,7 +339,7 @@ private lemma uncurry_comp_d_comp_π {K M : CochainComplex A ℤ} {Y : A} {q : �
           uncurry (y ≫ internalHomComplexπ K M q (p + 1)) ≫
           (M.XIsoOfEq (show p + 1 + q = p + (q + 1) by omega)).hom) := by
   rw [Category.assoc, internalHomComplex_d_π K M q (q + 1) rfl p,
-    Preadditive.comp_add, Linear.comp_units_smul, uncurry_add, uncurry_units_smul,
+    Preadditive.comp_add, Linear.comp_units_smul, CategoryTheory.MonoidalClosed.uncurry_add, CategoryTheory.MonoidalClosed.uncurry_units_smul,
     ← Category.assoc y (internalHomComplexπ K M q p), uncurry_natural_right,
     ← Category.assoc y (internalHomComplexπ K M q (p + 1)),
     ← Category.assoc (y ≫ internalHomComplexπ K M q (p + 1)),
@@ -517,7 +519,7 @@ lemma uncurry_curryHomX_π (K L M : CochainComplex A ℤ) (f : K ⊗ L ⟶ M) (p
   have hπ : curryHomX K L M f q ≫ internalHomComplexπ K M q p =
       ((p * q).negOnePow : ℤˣ) • curry (curryComp K L M f p q) :=
     Pi.lift_comp_π (fun p => ((p * q).negOnePow : ℤˣ) • curry (curryComp K L M f p q)) p
-  rw [hπ, uncurry_units_smul, uncurry_curry]
+  rw [hπ, CategoryTheory.MonoidalClosed.uncurry_units_smul, uncurry_curry]
 
 /-- The curried family of a morphism out of `K ⊗ L` commutes with the Koszul differential: this
 is `curryComp_comm` read on the factors of the internal Hom complex. -/
@@ -634,3 +636,4 @@ end
 end CochainComplex
 
 end
+end Stacks

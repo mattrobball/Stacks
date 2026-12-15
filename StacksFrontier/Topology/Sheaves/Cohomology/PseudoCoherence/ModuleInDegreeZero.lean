@@ -61,9 +61,10 @@ generating sections and the presentation are transported along
 * [Stacks Project, Lemma 20.46.13 (09V9)](https://stacks.math.columbia.edu/tag/09V9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 attribute [local instance] AlgebraicGeometry.RingedSpace.overToRestricted_additive
   AlgebraicGeometry.RingedSpace.overToRestricted_isEquivalence
@@ -123,15 +124,16 @@ theorem isIso_homologyMap_double {C : Type u'} [Category.{v'} C] [Preadditive C]
   infer_instance
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The identification of modules on the slice site over `U` with modules on the restricted
 space `X|_U` sends the structure sheaf to the structure sheaf. This is the form the transport
 of generating sections and of presentations along that identification asks for. -/
-def overEquivRestrictedFunctorUnitIso (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+def overEquivRestrictedFunctorUnitIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     SheafOfModules.unit (structureSheafOfRings (X.restrict U.isOpenEmbedding)) ≅
       (PseudoCoherence.sheafOfModulesEquivRestrict X U).functor.obj
         (SheafOfModules.unit ((structureSheafOfRings X).over U)) :=
@@ -139,7 +141,7 @@ def overEquivRestrictedFunctorUnitIso (X : RingedSpace.{u, u}) (U : Opens X.carr
 
 /-- Restricting to an open subspace the complex concentrated in degree zero on a module gives
 the complex concentrated in degree zero on the restricted module. -/
-def restrictComplexSingleIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+def restrictComplexSingleIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
     (F : OXMod.{u, u} X) :
     (CochainComplex.singleFunctor (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) 0).obj
         ((restrictModules X U).obj F) ≅
@@ -149,7 +151,7 @@ def restrictComplexSingleIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
 
 /-- A free sheaf of `𝒪_X`-modules on a finite index type is a direct summand of a finite free
 module: it is isomorphic to `𝒪_X^{⊕ n}` for `n` the cardinality of the index type. -/
-theorem isDirectSummandOfFiniteFree_free (X : RingedSpace.{u, u}) (I : Type u) [Finite I] :
+theorem isDirectSummandOfFiniteFree_free (X : AlgebraicGeometry.RingedSpace.{u, u}) (I : Type u) [Finite I] :
     IsDirectSummandOfFiniteFree
       (SheafOfModules.free (R := structureSheafOfRings X) I) := by
   classical
@@ -162,7 +164,7 @@ theorem isDirectSummandOfFiniteFree_free (X : RingedSpace.{u, u}) (I : Type u) [
 
 /-- A complex of `𝒪_X`-modules that is zero outside a finite set of degrees and a direct summand
 of a finite free module inside it is strictly perfect. -/
-private theorem isStrictlyPerfect_of_isZero_X {Y : RingedSpace.{u, u}}
+private theorem isStrictlyPerfect_of_isZero_X {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {K : CochainComplex (OXMod.{u, u} Y) ℤ} {S : Set ℤ} (hS : S.Finite)
     (hz : ∀ j ∉ S, IsZero (K.X j)) (hd : ∀ j ∈ S, IsDirectSummandOfFiniteFree (K.X j)) :
     IsStrictlyPerfect K where
@@ -174,7 +176,7 @@ private theorem isStrictlyPerfect_of_isZero_X {Y : RingedSpace.{u, u}}
 
 /-- A single-degree complex on a direct summand of a finite free `𝒪_X`-module is strictly
 perfect. -/
-theorem isStrictlyPerfect_single {Y : RingedSpace.{u, u}} {M : OXMod.{u, u} Y}
+theorem isStrictlyPerfect_single {Y : AlgebraicGeometry.RingedSpace.{u, u}} {M : OXMod.{u, u} Y}
     (hM : IsDirectSummandOfFiniteFree M) (n : ℤ) :
     IsStrictlyPerfect ((CochainComplex.singleFunctor (OXMod.{u, u} Y) n).obj M) :=
   isStrictlyPerfect_of_isZero_X (Set.finite_singleton n)
@@ -199,7 +201,7 @@ theorem epi_homologyMap_singleFunctor_map {C : Type*} [Category* C] [Abelian C]
 
 /-- An epimorphism from a free module on a finite index type makes the complex concentrated in
 degree zero on the free module a strictly perfect approximation in degrees `≥ 0`. -/
-theorem exists_approximation_of_epi {Y : RingedSpace.{u, u}} {I : Type u} [Finite I]
+theorem exists_approximation_of_epi {Y : AlgebraicGeometry.RingedSpace.{u, u}} {I : Type u} [Finite I]
     {N : OXMod.{u, u} Y}
     (g : SheafOfModules.free (R := structureSheafOfRings Y) I ⟶ N) [Epi g] :
     ∃ P : CochainComplex (OXMod.{u, u} Y) ℤ, IsStrictlyPerfect P ∧
@@ -218,7 +220,7 @@ theorem exists_approximation_of_epi {Y : RingedSpace.{u, u}} {I : Type u} [Finit
 /-- A presentation of a sheaf of modules as the cokernel of a map between free modules on finite
 index types makes the two-term complex it defines a strictly perfect approximation of the
 complex concentrated in degree zero, in degrees `≥ -1`. -/
-theorem exists_approximation_of_cokernel {Y : RingedSpace.{u, u}} {I J : Type u}
+theorem exists_approximation_of_cokernel {Y : AlgebraicGeometry.RingedSpace.{u, u}} {I J : Type u}
     [Finite I] [Finite J] {N : OXMod.{u, u} Y}
     {f : SheafOfModules.free (R := structureSheafOfRings Y) I ⟶
       SheafOfModules.free (R := structureSheafOfRings Y) J}
@@ -268,7 +270,7 @@ theorem exists_approximation_of_cokernel {Y : RingedSpace.{u, u}} {I J : Type u}
 
 /-- Transport a strictly perfect approximation of the complex concentrated in degree zero on
 `F|_U` into one of the restriction to `U` of the complex concentrated in degree zero on `F`. -/
-theorem exists_approximation_restrictComplex (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+theorem exists_approximation_restrictComplex (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
     (F : OXMod.{u, u} X) (m : ℤ)
     (h : ∃ P : CochainComplex (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
       IsStrictlyPerfect P ∧
@@ -329,3 +331,4 @@ theorem isPseudoCoherentComplexFrom_single_neg_one_of_isFinitePresentation
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -84,13 +84,15 @@ statement over to the structural morphism that Stacks 04SG's forward functor pro
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etale_scheme_respectsIso
 
@@ -117,17 +119,17 @@ theorem overMap_faithful {C : Type u} [Category.{v} C] {X Y : C} (f : X ⟶ Y) :
 /-- The presheaf-level lower-shriek extension is faithful: under the equivalences of Stacks 00Y1
 it is `CategoryTheory.Over.map (yoneda.map g)`, which is faithful. -/
 theorem relocalizePresheaf_faithful {C : Type u} [Category.{v} C] {V U : C} (g : V ⟶ U) :
-    (OverShriek.relocalizePresheafFunctor g).Faithful := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).Faithful := by
   have _ := overMap_faithful (yoneda.map g)
-  change ((OverShriek.presheafEquivalence (U := V)).functor ⋙
-    Over.map (yoneda.map g) ⋙ (OverShriek.presheafEquivalence (U := U)).inverse).Faithful
+  change ((CategoryTheory.OverShriek.presheafEquivalence (U := V)).functor ⋙
+    Over.map (yoneda.map g) ⋙ (CategoryTheory.OverShriek.presheafEquivalence (U := U)).inverse).Faithful
   infer_instance
 
 /-- The presheaf-level lower-shriek extension **reflects** fibre products. It preserves them
 (`AlgebraicGeometry.relocalizePresheaf_preservesConnectedLimits`) and reflects isomorphisms, and
 a presheaf category has all fibre products, so reflection follows. -/
 theorem relocalizePresheaf_reflectsPullbacks {C : Type u} [Category.{v} C] {V U : C} (g : V ⟶ U) :
-    ReflectsLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor g) := by
+    ReflectsLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor g) := by
   have _ := overMap_reflectsIsomorphisms (yoneda.map g)
   have _ : PreservesLimitsOfShape WalkingCospan (Over.map (yoneda.map g)) := by
     have _ : PreservesLimitsOfShape WalkingCospan
@@ -139,13 +141,13 @@ theorem relocalizePresheaf_reflectsPullbacks {C : Type u} [Category.{v} C] {V U 
   have _ : ReflectsLimitsOfShape WalkingCospan (Over.map (yoneda.map g)) :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   change ReflectsLimitsOfShape WalkingCospan
-    ((OverShriek.presheafEquivalence (U := V)).functor ⋙
-      Over.map (yoneda.map g) ⋙ (OverShriek.presheafEquivalence (U := U)).inverse)
+    ((CategoryTheory.OverShriek.presheafEquivalence (U := V)).functor ⋙
+      Over.map (yoneda.map g) ⋙ (CategoryTheory.OverShriek.presheafEquivalence (U := U)).inverse)
   infer_instance
 
 /-! ### Charts of a lower-shriek extension -/
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- A chart of the lower-shriek extension `Λ_h F` obtained from a chart of `F`: the extension of
@@ -153,9 +155,9 @@ variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Co
 viewed over `S` (Stacks 03I4 part (2)). -/
 noncomputable def relocalizeChart {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B W hW} (a : yoneda.obj U ⟶ F) :
-    yoneda.obj ((Over.map h).obj U) ⟶ (OverShriek.relocalizePresheafFunctor h).obj F :=
+    yoneda.obj ((Over.map h).obj U) ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F :=
   (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h U).inv ≫
-    (OverShriek.relocalizePresheafFunctor h).map a
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map a
 
 /-- The canonical morphism `U ⟶ (W ⟶ S)` of the big fppf site of `S` attached to an object `U` of
 the big fppf site of `W`: it is `U.hom` on underlying schemes. -/
@@ -199,7 +201,7 @@ factorization `ψ` of the structure morphism of `U'` through `W` together with a
 comparison `AlgebraicGeometry.relocalizeBaseHom`. -/
 theorem exists_relocalizeChart {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (U' : BigFppfOver B S hS)
-    (a' : yoneda.obj U' ⟶ (OverShriek.relocalizePresheafFunctor h).obj F) :
+    (a' : yoneda.obj U' ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) :
     ∃ (ψ : U'.left ⟶ B.obj hW) (hψ : ψ ≫ h = U'.hom) (a : yoneda.obj (Over.mk ψ) ⟶ F),
       a' = yoneda.map (relocalizeBaseHom B W S hW hS h hψ) ≫
         relocalizeChart B W S hW hS h a := by
@@ -231,7 +233,7 @@ theorem exists_relocalizeChart {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
   rw [hx, yonedaEquiv_apply]
   have hEval : ((yoneda.map (relocalizeBaseHom B W S hW hS h hψ') ≫
         relocalizeChart B W S hW hS h a).app (op U')) (𝟙 U') =
-      ((OverShriek.relocalizePresheafFunctor h).map a).app (op U')
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map a).app (op U')
         (ρ.inv.app (op U') (relocalizeBaseHom B W S hW hS h hψ')) := rfl
   rw [hEval, hρ]
   apply Subtype.ext
@@ -246,7 +248,7 @@ structure morphism of the chart's object: it is the canonical morphism
 `AlgebraicGeometry.relocalizeOverHom`, independently of the chart. -/
 theorem relocalizeChart_comp_relocalizeToYoneda {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B W hW} (a : yoneda.obj U ⟶ F) :
-    relocalizeChart B W S hW hS h a ≫ OverShriek.relocalizeToYoneda h F =
+    relocalizeChart B W S hW hS h a ≫ CategoryTheory.OverShriek.relocalizeToYoneda h F =
       yoneda.map (relocalizeOverHom B W S hW hS h U) := by
   ext V k
   exact Over.OverMorphism.ext rfl
@@ -254,15 +256,15 @@ theorem relocalizeChart_comp_relocalizeToYoneda {F : (BigFppfOver B W hW)ᵒᵖ 
 /-- The structural morphism of a lower-shriek extension is natural: it does not see the presheaf
 it is the extension of. -/
 theorem relocalizeToYoneda_naturality {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : F ⟶ G) :
-    (OverShriek.relocalizePresheafFunctor h).map k ≫ OverShriek.relocalizeToYoneda h G =
-      OverShriek.relocalizeToYoneda h F := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k ≫ CategoryTheory.OverShriek.relocalizeToYoneda h G =
+      CategoryTheory.OverShriek.relocalizeToYoneda h F := by
   ext V x
   exact Over.OverMorphism.ext rfl
 
 /-- Extending a chart is compatible with postcomposition. -/
 theorem relocalizeChart_comp {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B W hW} (a : yoneda.obj U ⟶ F) (k : F ⟶ G) :
-    relocalizeChart B W S hW hS h a ≫ (OverShriek.relocalizePresheafFunctor h).map k =
+    relocalizeChart B W S hW hS h a ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k =
       relocalizeChart B W S hW hS h (a ≫ k) := by
   simp [relocalizeChart, Functor.map_comp]
 
@@ -289,9 +291,9 @@ theorem isPullback_relocalizeChart {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (hp : IsPullback (yoneda.map p) (yoneda.map r) a e) :
     IsPullback (yoneda.map ((Over.map h).map p)) (yoneda.map ((Over.map h).map r))
       (relocalizeChart B W S hW hS h a) (relocalizeChart B W S hW hS h e) := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
-  refine (hp.map (OverShriek.relocalizePresheafFunctor h)).of_iso
+  refine (hp.map (CategoryTheory.OverShriek.relocalizePresheafFunctor h)).of_iso
     (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T)
     (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h U)
     (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h V)
@@ -311,13 +313,13 @@ theorem isPullback_of_isPullback_relocalizeChart
     (hp : IsPullback (yoneda.map ((Over.map h).map p)) (yoneda.map ((Over.map h).map r))
       (relocalizeChart B W S hW hS h a) (relocalizeChart B W S hW hS h e)) :
     IsPullback (yoneda.map p) (yoneda.map r) a e := by
-  have _ : ReflectsLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : ReflectsLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_reflectsPullbacks h
   have _ := relocalizePresheaf_faithful h
-  have key : IsPullback ((OverShriek.relocalizePresheafFunctor h).map (yoneda.map p))
-      ((OverShriek.relocalizePresheafFunctor h).map (yoneda.map r))
-      ((OverShriek.relocalizePresheafFunctor h).map a)
-      ((OverShriek.relocalizePresheafFunctor h).map e) := by
+  have key : IsPullback ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (yoneda.map p))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (yoneda.map r))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map a)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map e) := by
     refine hp.of_iso
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T).symm
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h U).symm
@@ -333,8 +335,8 @@ theorem isPullback_of_isPullback_relocalizeChart
       simp
     · simp [relocalizeChart]
     · simp [relocalizeChart]
-  exact IsPullback.of_map (OverShriek.relocalizePresheafFunctor h)
-    ((OverShriek.relocalizePresheafFunctor h).map_injective (by simpa using key.w)) key
+  exact IsPullback.of_map (CategoryTheory.OverShriek.relocalizePresheafFunctor h)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_injective (by simpa using key.w)) key
 
 /-- **A property of a chart, tested on representable base changes, is unchanged by the
 lower-shriek extension.** This is the presheaf-level form of the base-change argument of Stacks
@@ -342,7 +344,7 @@ lower-shriek extension.** This is the presheaf-level form of the base-change arg
 (`AlgebraicGeometry.exists_relocalizeChart`), the representable base changes correspond
 (`AlgebraicGeometry.isPullback_relocalizeChart` and its converse), and corresponding base changes
 have the same underlying morphism of schemes. -/
-theorem presheaf_relocalizeChart_iff (Q : MorphismProperty Scheme.{u})
+theorem presheaf_relocalizeChart_iff (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} {U : BigFppfOver B W hW} (a : yoneda.obj U ⟶ F) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
@@ -423,7 +425,7 @@ theorem presheaf_relocalizeChart_iff (Q : MorphismProperty Scheme.{u})
 
 /-- The every-étale-chart condition of Stacks 03MJ is unchanged by precomposition with an
 isomorphism of presheaves: the chart of the source is composed with the comparison. -/
-theorem Space.holdsOnEveryEtaleChart_iso_comp_iff (P : MorphismProperty Scheme.{u})
+theorem Space.holdsOnEveryEtaleChart_iso_comp_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ F') [IsIso e] (f : F' ⟶ G) :
     Space.HoldsOnEveryEtaleChart B S hS P (e ≫ f) ↔
       Space.HoldsOnEveryEtaleChart B S hS P f := by
@@ -441,7 +443,7 @@ theorem Space.holdsOnEveryEtaleChart_iso_comp_iff (P : MorphismProperty Scheme.{
 
 /-- The every-étale-chart condition of Stacks 03MJ is unchanged by postcomposition with an
 isomorphism of presheaves: the chart of the target is composed with the comparison. -/
-theorem Space.holdsOnEveryEtaleChart_comp_iso_iff (P : MorphismProperty Scheme.{u})
+theorem Space.holdsOnEveryEtaleChart_comp_iso_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (θ : G ⟶ G') [IsIso θ] :
     Space.HoldsOnEveryEtaleChart B S hS P (f ≫ θ) ↔
       Space.HoldsOnEveryEtaleChart B S hS P f := by
@@ -465,9 +467,9 @@ Every chart of the extension is the extension of a chart
 from a commuting square of charts because the factorization through `W` that a section of the
 extension carries is determined, and corresponding charts have the same underlying morphism of
 schemes. -/
-theorem Space.holdsOnEveryEtaleChart_relocalizeMap_iff (P : MorphismProperty Scheme.{u})
+theorem Space.holdsOnEveryEtaleChart_relocalizeMap_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : F ⟶ G) :
-    Space.HoldsOnEveryEtaleChart B S hS P ((OverShriek.relocalizePresheafFunctor h).map k) ↔
+    Space.HoldsOnEveryEtaleChart B S hS P ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) ↔
       Space.HoldsOnEveryEtaleChart B W hW P k := by
   have _ := relocalizePresheaf_faithful h
   constructor
@@ -490,7 +492,7 @@ theorem Space.holdsOnEveryEtaleChart_relocalizeMap_iff (P : MorphismProperty Sch
         relocalizeBaseHom_left]
       simp
     have hnsq : yoneda.map n ≫ relocalizeChart B W S hW hS h b =
-        relocalizeChart B W S hW hS h a ≫ (OverShriek.relocalizePresheafFunctor h).map k := by
+        relocalizeChart B W S hW hS h a ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k := by
       rw [hndef, yoneda.map_comp, yoneda.map_comp, Category.assoc, Category.assoc,
         show yoneda.map ιV ≫ relocalizeChart B W S hW hS h b = b' from hbe.symm, hsq', hae,
         Category.assoc, ← Category.assoc (yoneda.map (inv ιU)), ← yoneda.map_comp,
@@ -506,7 +508,7 @@ theorem Space.holdsOnEveryEtaleChart_relocalizeMap_iff (P : MorphismProperty Sch
       Over.homMk n.left hfacleft with hm₀def
     have hmap : (Over.map h).map m₀ = n := Over.OverMorphism.ext rfl
     have hsq₀ : yoneda.map m₀ ≫ b = a ≫ k := by
-      apply (OverShriek.relocalizePresheafFunctor h).map_injective
+      apply (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_injective
       rw [Functor.map_comp, Functor.map_comp]
       have h1 : relocalizeChart B W S hW hS h (yoneda.map m₀ ≫ b) =
           relocalizeChart B W S hW hS h (a ≫ k) := by
@@ -544,8 +546,8 @@ def Space.toYonedaId (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
 /-- The inverse of the structural morphism of `Λ_h` of the terminal representable presheaf
 `h_{(W ⟶ W)}` (see `AlgebraicGeometry.isIso_relocalizeToYoneda_yonedaId`). -/
 def relocalizeIdInv : yoneda.obj (Over.mk h) ⟶
-    (OverShriek.relocalizePresheafFunctor h).obj (yoneda.obj (Over.mk (𝟙 (B.obj hW)))) where
-  app V := ↾fun k => OverShriek.relocalizeMk h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj (yoneda.obj (Over.mk (𝟙 (B.obj hW)))) where
+  app V := ↾fun k => CategoryTheory.OverShriek.relocalizeMk h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))
     k.left (Over.homMk k.left (by simp)) (by simpa using Over.w k)
   naturality V V' f := by
     ext k
@@ -559,7 +561,7 @@ def relocalizeIdInv : yoneda.obj (Over.mk h) ⟶
 /-- The structural morphism of `Λ_h` of the terminal representable presheaf `h_{(W ⟶ W)}` is an
 isomorphism, with inverse `AlgebraicGeometry.relocalizeIdInv`. -/
 instance isIso_relocalizeToYoneda_yonedaId :
-    IsIso (OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))) := by
+    IsIso (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))) := by
   refine ⟨relocalizeIdInv B W S hW hS h, ?_, ?_⟩
   · ext V x
     apply Subtype.ext
@@ -576,18 +578,18 @@ instance isIso_relocalizeToYoneda_yonedaId :
 `AlgebraicGeometry.Space.toYonedaId` of `F`, followed by the structural morphism of `Λ_h` of the
 terminal representable presheaf. -/
 theorem relocalizeToYoneda_eq_map_toYonedaId (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizePresheafFunctor h).map (Space.toYonedaId B W hW F) ≫
-        OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW)))) =
-      OverShriek.relocalizeToYoneda h F :=
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (Space.toYonedaId B W hW F) ≫
+        CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW)))) =
+      CategoryTheory.OverShriek.relocalizeToYoneda h F :=
   relocalizeToYoneda_naturality B W S hW hS h _
 
 
 /-- **The every-étale-chart condition for the structural morphism of a lower-shriek extension does
 not depend on the base.** It is the every-étale-chart condition, over `W` itself, for the
 structural morphism of `F` to the terminal object of the big fppf site of `W`. -/
-theorem Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff (P : MorphismProperty Scheme.{u})
+theorem Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    Space.HoldsOnEveryEtaleChart B S hS P (OverShriek.relocalizeToYoneda h F) ↔
+    Space.HoldsOnEveryEtaleChart B S hS P (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       Space.HoldsOnEveryEtaleChart B W hW P (Space.toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F]
@@ -598,15 +600,15 @@ theorem Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff (P : MorphismPropert
 
 section ChangeOfBase
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The every-étale-chart condition of Stacks 03MJ for the structural morphism of an algebraic
 space over `W` does not change when the base is enlarged.** Both sides are the condition over `W`
 itself, by `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff`. -/
-theorem Space.holdsOnEveryEtaleChart_relocalizeToYoneda_comp_iff (P : MorphismProperty Scheme.{u})
+theorem Space.holdsOnEveryEtaleChart_relocalizeToYoneda_comp_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    Space.HoldsOnEveryEtaleChart B S' hS' P (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      Space.HoldsOnEveryEtaleChart B S hS P (OverShriek.relocalizeToYoneda h F) :=
+    Space.HoldsOnEveryEtaleChart B S' hS' P (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      Space.HoldsOnEveryEtaleChart B S hS P (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) P F).trans
     (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B W S hW hS h P F).symm
 
@@ -614,7 +616,7 @@ end ChangeOfBase
 
 section Forward
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The every-étale-chart condition of Stacks 03MJ for the structural morphism of the image of
 Stacks 04SG's forward functor does not depend on the base.** An algebraic space over `W`, viewed
@@ -627,7 +629,7 @@ the relocalization's own. The morphism to `S'` is taken as data, together with t
 so that the statement applies to a given object of the big fppf site of `S'` without rewriting
 inside the type of the morphism being tested. -/
 theorem Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff
-    (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u) (P : MorphismProperty Scheme.{u})
+    (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     Space.HoldsOnEveryEtaleChart B S' hS' P
         (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom) ↔
@@ -648,3 +650,4 @@ end Forward
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -125,13 +125,13 @@ theorem stalk_eqToHom_comp_germ (Y : Scheme.{u}) {x y : Y} (h : x = y) (U : Y.Op
 /-- **Stacks 02JU.** The extension of function fields induced by a dominant morphism of integral
 schemes is contravariantly functorial. -/
 theorem dominantFunctionFieldMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsIntegral X] [IsIntegral Y] [IsIntegral Z] [IsDominant f] [IsDominant g] :
-    dominantFunctionFieldMap (f ≫ g) =
-      (dominantFunctionFieldMap f).comp (dominantFunctionFieldMap g) := by
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] [IsDominant f] [IsDominant g] :
+    AlgebraicGeometry.dominantFunctionFieldMap (f ≫ g) =
+      (AlgebraicGeometry.dominantFunctionFieldMap f).comp (AlgebraicGeometry.dominantFunctionFieldMap g) := by
   have hf : f.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
   have hg : g.base (genericPoint Y) = genericPoint Z :=
-    ((tfae_isDominant_of_isIntegral g).out 1 2).mp (inferInstance : IsDominant g)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral g).out 1 2).mp (inferInstance : IsDominant g)
   have hfg : (f ≫ g).base (genericPoint X) = genericPoint Z := (congrArg g.base hf).trans hg
   have hcast :
       eqToHom (congrArg Z.presheaf.stalk hfg.symm) ≫
@@ -179,26 +179,26 @@ theorem dominantFunctionFieldMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y 
             _ = (eqToHom (congrArg Z.presheaf.stalk hg.symm) ≫ g.stalkMap (genericPoint Y)) ≫
                   (eqToHom (congrArg Y.presheaf.stalk hf.symm) ≫
                     f.stalkMap (genericPoint X)) := by simp only [Category.assoc]
-  have hcastMapF (a : Y.functionField) : dominantFunctionFieldMap f a = φf a := by
+  have hcastMapF (a : Y.functionField) : AlgebraicGeometry.dominantFunctionFieldMap f a = φf a := by
     rw [hφf]
     change (hf ▸ f.stalkMap (genericPoint X)).hom a = _
     rw [stalkMap_cast_target f (genericPoint X) hf, eqToHom_stalkCongr Y.presheaf hf.symm,
       stalkCongr_inv_hom Y.presheaf hf]
-  have hcastMapG (a : Z.functionField) : dominantFunctionFieldMap g a = φg a := by
+  have hcastMapG (a : Z.functionField) : AlgebraicGeometry.dominantFunctionFieldMap g a = φg a := by
     rw [hφg]
     change (hg ▸ g.stalkMap (genericPoint Y)).hom a = _
     rw [stalkMap_cast_target g (genericPoint Y) hg, eqToHom_stalkCongr Z.presheaf hg.symm,
       stalkCongr_inv_hom Z.presheaf hg]
-  have hcastMapFG (a : Z.functionField) : dominantFunctionFieldMap (f ≫ g) a = φfg a := by
+  have hcastMapFG (a : Z.functionField) : AlgebraicGeometry.dominantFunctionFieldMap (f ≫ g) a = φfg a := by
     rw [hφfg]
     change (hfg ▸ (f ≫ g).stalkMap (genericPoint X)).hom a = _
     rw [stalkMap_cast_target (f ≫ g) (genericPoint X) hfg, stalkCongr_eq_eqToHom hfg.symm]
   ext a
-  calc dominantFunctionFieldMap (f ≫ g) a = φfg a := hcastMapFG a
+  calc AlgebraicGeometry.dominantFunctionFieldMap (f ≫ g) a = φfg a := hcastMapFG a
     _ = (φf.comp φg) a := DFunLike.congr_fun hφ a
-    _ = (dominantFunctionFieldMap f).comp (dominantFunctionFieldMap g) a := by
-        change φf (φg a) = dominantFunctionFieldMap f (dominantFunctionFieldMap g a)
-        rw [← hcastMapG a, ← hcastMapF (dominantFunctionFieldMap g a)]
+    _ = (AlgebraicGeometry.dominantFunctionFieldMap f).comp (AlgebraicGeometry.dominantFunctionFieldMap g) a := by
+        change φf (φg a) = AlgebraicGeometry.dominantFunctionFieldMap f (AlgebraicGeometry.dominantFunctionFieldMap g a)
+        rw [← hcastMapG a, ← hcastMapF (AlgebraicGeometry.dominantFunctionFieldMap g a)]
 
 /-! ### Morphisms that are isomorphisms on local rings -/
 
@@ -207,16 +207,16 @@ point induces an isomorphism of function fields: the function-field map is the s
 generic point, transported along the identification of its image with the generic point of the
 target. -/
 def functionFieldEquiv_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant i] (hiso : IsIso (i.stalkMap (genericPoint Y))) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant i] (hiso : IsIso (i.stalkMap (genericPoint Y))) :
     X.functionField ≃+* Y.functionField := by
   have _ := hiso
   have hη : i.base (genericPoint Y) = genericPoint X :=
-    ((tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
-  refine RingEquiv.ofBijective (dominantFunctionFieldMap i) ⟨RingHom.injective _, fun b ↦ ?_⟩
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
+  refine RingEquiv.ofBijective (AlgebraicGeometry.dominantFunctionFieldMap i) ⟨RingHom.injective _, fun b ↦ ?_⟩
   obtain ⟨a, ha⟩ := (asIso (i.stalkMap (genericPoint Y))).commRingCatIsoToRingEquiv.surjective b
   change (i.stalkMap (genericPoint Y)).hom a = b at ha
   refine ⟨(eqToHom (congrArg X.presheaf.stalk hη)).hom a, ?_⟩
-  calc dominantFunctionFieldMap i ((eqToHom (congrArg X.presheaf.stalk hη)).hom a)
+  calc AlgebraicGeometry.dominantFunctionFieldMap i ((eqToHom (congrArg X.presheaf.stalk hη)).hom a)
       = (i.stalkMap (genericPoint Y)).hom a := by
         change (hη ▸ i.stalkMap (genericPoint Y)).hom
           ((eqToHom (congrArg X.presheaf.stalk hη)).hom a) = _
@@ -233,7 +233,7 @@ def functionFieldEquiv_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y ⟶ X)
 /-- A dominant open immersion into an integral scheme induces an isomorphism of function
 fields. -/
 def functionFieldEquiv_openImmersion {X Y : Scheme.{u}} (i : Y ⟶ X) [IsOpenImmersion i]
-    [IsIntegral X] [IsIntegral Y] [IsDominant i] : X.functionField ≃+* Y.functionField :=
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant i] : X.functionField ≃+* Y.functionField :=
   functionFieldEquiv_of_isIso_stalkMap i inferInstance
 
 /-- The residue degree of `f ≫ j` at `x` is the residue degree of `f` at `x` when `j` is
@@ -306,7 +306,7 @@ theorem residueDegree_morphismRestrict {X Y : Scheme.{u}} (p : X ⟶ Y) (V : Y.O
 /-- `Ring.ord` is invariant under a ring isomorphism of domains. -/
 theorem ord_congr {R S : Type u} [CommRing R] [IsDomain R] [CommRing S] [IsDomain S]
     (e : R ≃+* S) (x : R) : Ring.ord S (e x) = Ring.ord R x := by
-  set E : Ideal S ≃o Ideal R := Ideal.relIsoOfBijective (e : R →+* S) e.bijective
+  set E : _root_.Ideal S ≃o _root_.Ideal R := Ideal.relIsoOfBijective (e : R →+* S) e.bijective
   rw [Ring.ord, Ring.ord, Module.length_quotient, Module.length_quotient]
   have he : E (Ideal.span {e x}) = Ideal.span {x} := by
     ext a
@@ -355,7 +355,7 @@ theorem ordInt_congr {R S K L : Type u} [CommRing R] [IsDomain R] [IsNoetherianR
 
 /-- The order of vanishing of a locally Noetherian integral scheme at a point of codimension one
 is the `ordInt` of the stalk at that point. -/
-theorem ord_eq_ordInt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (x : X)
+theorem ord_eq_ordInt {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (x : X)
     [Ring.KrullDimLE 1 (X.presheaf.stalk x)] (hx : coheight x = 1) (z : X.functionField)
     (hz : z ≠ 0) :
     X.ord z x = ordInt (X.presheaf.stalk x) z hz := by
@@ -366,13 +366,13 @@ theorem ord_eq_ordInt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (x
 generic point and at `y`, and does not change the codimension of `y`, then the order of vanishing
 at `y` of the pullback of a rational function is its order of vanishing at the image of `y`. -/
 theorem ord_dominantFunctionFieldMap_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant i] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant i] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
     (hgeniso : IsIso (i.stalkMap (genericPoint Y))) (y : Y) (hyiso : IsIso (i.stalkMap y))
     (hco : coheight (i.base y) = coheight y) (f : X.functionField) :
-    Y.ord (dominantFunctionFieldMap i f) y = X.ord f (i.base y) := by
+    Y.ord (AlgebraicGeometry.dominantFunctionFieldMap i f) y = X.ord f (i.base y) := by
   have _ := hyiso
   have hη : i.base (genericPoint Y) = genericPoint X :=
-    ((tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
   set E := functionFieldEquiv_of_isIso_stalkMap i hgeniso
   change Y.ord (E f) y = X.ord f (i.base y)
   set e : X.presheaf.stalk (i.base y) ≃+* Y.presheaf.stalk y :=
@@ -382,7 +382,7 @@ theorem ord_dominantFunctionFieldMap_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y
     rw [← hη]
     exact hgen.map i.continuous
   have hfieldMap (a : X.presheaf.stalk (genericPoint X)) :
-      dominantFunctionFieldMap i a =
+      AlgebraicGeometry.dominantFunctionFieldMap i a =
         (i.stalkMap (genericPoint Y)).hom
           ((eqToHom (congrArg X.presheaf.stalk hη.symm)).hom a) := by
     change (hη ▸ i.stalkMap (genericPoint Y)).hom a = _
@@ -392,7 +392,7 @@ theorem ord_dominantFunctionFieldMap_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y
   have hfield (a : X.presheaf.stalk (i.base y)) :
       E (algebraMap (X.presheaf.stalk (i.base y)) X.functionField a) =
         algebraMap (Y.presheaf.stalk y) Y.functionField (e a) := by
-    change dominantFunctionFieldMap i ((X.presheaf.stalkSpecializes hgenX).hom a) =
+    change AlgebraicGeometry.dominantFunctionFieldMap i ((X.presheaf.stalkSpecializes hgenX).hom a) =
       (Y.presheaf.stalkSpecializes hgen).hom ((i.stalkMap y).hom a)
     have hmap := i.base.hom.map_specializes hgen
     have hstalkHom :
@@ -422,9 +422,9 @@ theorem ord_dominantFunctionFieldMap_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y
 /-- The order of vanishing of a rational function on an integral scheme is unchanged by passing to
 a nonempty open subscheme. -/
 theorem ord_dominantFunctionFieldMap_of_isOpenImmersion {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsOpenImmersion i] [IsIntegral X] [IsIntegral Y] [IsDominant i] [IsLocallyNoetherian X]
+    [IsOpenImmersion i] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant i] [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (f : X.functionField) (y : Y) :
-    Y.ord (dominantFunctionFieldMap i f) y = X.ord f (i.base y) :=
+    Y.ord (AlgebraicGeometry.dominantFunctionFieldMap i f) y = X.ord f (i.base y) :=
   ord_dominantFunctionFieldMap_of_isIso_stalkMap i inferInstance y inferInstance
     (coheight_eq_of_isOpenImmersion (f := i)) f
 
@@ -432,20 +432,20 @@ theorem ord_dominantFunctionFieldMap_of_isOpenImmersion {X Y : Scheme.{u}} (i : 
 
 /-- For a dominant morphism of integral schemes, the square relating the map on sections over
 `U ≤ f ⁻¹ V` to the map on function fields commutes. -/
-theorem appLE_germToFunctionField_commutes {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X]
-    [IsIntegral Y] [IsDominant f] (V : Y.Opens) [Nonempty V] (U : X.Opens) [Nonempty U]
+theorem appLE_germToFunctionField_commutes {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsDominant f] (V : Y.Opens) [Nonempty V] (U : X.Opens) [Nonempty U]
     (hUV : U ≤ f ⁻¹ᵁ V) :
     (X.germToFunctionField U).hom.comp (f.appLE V U hUV).hom =
-      (dominantFunctionFieldMap f).comp (Y.germToFunctionField V).hom := by
+      (AlgebraicGeometry.dominantFunctionFieldMap f).comp (Y.germToFunctionField V).hom := by
   have hη : f.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
   have hηV : genericPoint Y ∈ V :=
     ((genericPoint_spec Y).mem_open_set_iff V.isOpen).mpr (by simpa using (‹Nonempty V› : _))
   have hηU : genericPoint X ∈ U :=
     ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using (‹Nonempty U› : _))
   ext a
   simp only [RingHom.comp_apply]
-  dsimp [Scheme.germToFunctionField, dominantFunctionFieldMap]
+  dsimp [Scheme.germToFunctionField, AlgebraicGeometry.dominantFunctionFieldMap]
   simp only [Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
     X.presheaf.germ_res_apply]
   rw [← Scheme.Hom.germ_stalkMap_apply (f := f) V (genericPoint X) (hη.symm ▸ hηV)]

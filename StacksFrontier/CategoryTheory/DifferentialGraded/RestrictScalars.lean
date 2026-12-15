@@ -55,6 +55,7 @@ connecting cocycle of an admissible short exact sequence is also unchanged.
 * [Stacks Project, Tag 09QJ](https://stacks.math.columbia.edu/tag/09QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -276,3 +277,4 @@ theorem ConeSituation.shift_restrictScalars {A : DGCategory.{v, u} R₁} (S : Co
 end DGCategory
 
 end
+end Stacks

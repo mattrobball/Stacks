@@ -48,9 +48,10 @@ prove, and indeed no fibre is empty.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
 
@@ -76,21 +77,21 @@ theorem finite_fibre_source (G : GroupoidScheme S) [IsAffine G.objects.left]
     G.source.left.finite_appTop
   have hfin := Algebra.QuasiFinite.finite_comap_preimage_singleton
     (R := Γ(G.objects.left, ⊤)) (S := Γ(G.arrows.left, ⊤))
-    (G.objects.left.carrierEquivPrimeSpectrum u)
+    ((Scheme.carrierEquivPrimeSpectrum G.objects.left u))
   have : Finite (PrimeSpectrum.comap
       (algebraMap Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤)) ⁻¹'
-      {G.objects.left.carrierEquivPrimeSpectrum u}) := hfin
+      {(Scheme.carrierEquivPrimeSpectrum G.objects.left u)}) := hfin
   refine Finite.of_injective (β := PrimeSpectrum.comap
       (algebraMap Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤)) ⁻¹'
-      {G.objects.left.carrierEquivPrimeSpectrum u})
-    (fun r => ⟨G.arrows.left.carrierEquivPrimeSpectrum r.val, ?_⟩) ?_
+      {(Scheme.carrierEquivPrimeSpectrum G.objects.left u)})
+    (fun r => ⟨(Scheme.carrierEquivPrimeSpectrum G.arrows.left r.val), ?_⟩) ?_
   · change PrimeSpectrum.comap (algebraMap Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
-      (G.arrows.left.carrierEquivPrimeSpectrum r.val) =
-        G.objects.left.carrierEquivPrimeSpectrum u
+      ((Scheme.carrierEquivPrimeSpectrum G.arrows.left r.val)) =
+        (Scheme.carrierEquivPrimeSpectrum G.objects.left u)
     rw [RingHom.algebraMap_toAlgebra,
       ← Scheme.carrierEquivPrimeSpectrum_naturality G.source.left r.val, r.property]
   · intro a b hab
-    exact Subtype.ext (G.arrows.left.carrierEquivPrimeSpectrum.injective
+    exact Subtype.ext ((Scheme.carrierEquivPrimeSpectrum G.arrows.left).injective
       (congrArg Subtype.val hab))
 
 /-- **Every fibre of the quotient morphism `q : U ⟶ Spec C` is a finite set of points.**
@@ -140,3 +141,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

@@ -37,7 +37,7 @@ variable {S : Scheme.{u}} (X : Over S) {d : ℕ}
 
 /-- A property of morphisms respecting isomorphisms, satisfied by one side of a cartesian
 square, is satisfied by the chosen pullback. -/
-theorem _root_.CategoryTheory.MorphismProperty.pullback_snd_of_isPullback
+theorem _root_.Stacks.CategoryTheory.MorphismProperty.pullback_snd_of_isPullback
     {P : MorphismProperty Scheme.{u}} [P.RespectsIso] {A B C D : Scheme.{u}} {a : A ⟶ B}
     {b : A ⟶ C} {f : B ⟶ D} {g : C ⟶ D} (h : IsPullback a b f g) (hb : P b) :
     P (pullback.snd f g) := by
@@ -75,14 +75,14 @@ theorem exists_baseChange_eq_of_openCover {T : Over S} {ι : Type*} {U : ι → 
     exact pullback.condition
   have hcompat : ∀ i k (V : Y.affineOpens) (hi : (V : Y.Opens) ≤ (g i).opensRange)
       (hk : (V : Y.Opens) ≤ (g k).opensRange),
-      Scheme.IdealSheafData.localIdeal (g i) (Z i).ideal V hi =
-        Scheme.IdealSheafData.localIdeal (g k) (Z k).ideal V hk := by
+      AlgebraicGeometry.Scheme.IdealSheafData.localIdeal (g i) (Z i).ideal V hi =
+        AlgebraicGeometry.Scheme.IdealSheafData.localIdeal (g k) (Z k).ideal V hk := by
     intro i k V hi hk
     have : IsOpenImmersion (a i k).left :=
       inferInstanceAs (IsOpenImmersion (pullback.fst (π i).left (π k).left))
     have : IsOpenImmersion (b i k).left :=
       inferInstanceAs (IsOpenImmersion (pullback.snd (π i).left (π k).left))
-    refine Scheme.IdealSheafData.localIdeal_eq_of_comap_eq (g i) (g k)
+    refine AlgebraicGeometry.Scheme.IdealSheafData.localIdeal_eq_of_comap_eq (g i) (g k)
       (familyBaseChangeMap X (a i k)) (familyBaseChangeMap X (b i k)) ?_ ?_ _ _ ?_ V hi hk
     · simp only [g]
       rw [← familyBaseChangeMap_comp, ← familyBaseChangeMap_comp, hab]
@@ -104,9 +104,9 @@ theorem exists_baseChange_eq_of_openCover {T : Over S} {ι : Type*} {U : ι → 
       rw [← hq, familyBaseChangeMap_comp]
     · have := congrArg HilbertFamily.ideal (hZ i k (P i k) (a i k) (b i k) (hab i k))
       simpa only [baseChange_ideal] using this
-  let K := Scheme.IdealSheafData.glue g (fun i ↦ (Z i).ideal) hcompat hcovY
+  let K := AlgebraicGeometry.Scheme.IdealSheafData.glue g (fun i ↦ (Z i).ideal) hcompat hcovY
   have hK : ∀ i, K.comap (g i) = (Z i).ideal :=
-    Scheme.IdealSheafData.comap_glue g _ hcompat hcovY
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_glue g _ hcompat hcovY
   refine ⟨⟨K, ?_⟩, fun i ↦ HilbertFamily.ext (by rw [baseChange_ideal]; exact hK i)⟩
   -- finite local freeness is local on the base
   let 𝒰 : T.left.OpenCover := Scheme.Cover.mkOfCovers ι (fun i ↦ (U i).left) (fun i ↦ (π i).left)
@@ -117,7 +117,7 @@ theorem exists_baseChange_eq_of_openCover {T : Over S} {ι : Type*} {U : ι → 
     have hsq := isPullback_familyBaseChangeMap_subschemeι X (π i) K
     have hZi := (Z i).isFiniteLocallyFreeOfRank
     rw [← hK i] at hZi
-    exact MorphismProperty.pullback_snd_of_isPullback hsq hZi
+    exact CategoryTheory.MorphismProperty.pullback_snd_of_isPullback hsq hZi
   exact IsZariskiLocalAtTarget.of_openCover
     (P := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property d) 𝒰 key
 

@@ -102,6 +102,7 @@ nothing here wraps it.
   filtered colimit of smooth `R`-algebras
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -613,3 +614,4 @@ theorem Ideal.exists_isPrime_comap_eq_and_residueField_map_bijective_tensorProdu
   exact ⟨qF, hqFprime, hqF, hvD', hresQ, QF, hQFprime, hQF, hQFres⟩
 
 end
+end Stacks

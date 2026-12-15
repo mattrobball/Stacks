@@ -95,15 +95,17 @@ of Stacks 09DS.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### The inverse system of finitely generated subrings -/
 
@@ -122,17 +124,17 @@ theorem countable_adjoinFinset (i : Finset R) :
 theorem contains_specAdjoinFinsetDiagram_objSE (i : (Finset R)ᵒᵖ) :
     B.Contains ((specAdjoinFinsetDiagram R).obj i) := by
   have := countable_adjoinFinset R i.unop
-  change (Spec (CommRingCat.of (Algebra.adjoin ℤ ((i.unop : Finset R) : Set R)))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ ((i.unop : Finset R) : Set R))))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
 
 /-- **The stage `Spec ℤ[i]`**, as an affine object of the big fppf site of `Spec ℤ`. -/
-def finsetStage (i : (Finset R)ᵒᵖ) : BigAffineFppf B (⊤_ Scheme.{u}) hZ :=
-  ⟨siteObject B (⊤_ Scheme.{u}) hZ (contains_specAdjoinFinsetDiagram_objSE (B := B) R i)
+def finsetStage (i : (Finset R)ᵒᵖ) : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
+  ⟨siteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (contains_specAdjoinFinsetDiagram_objSE (B := B) R i)
     (terminal.from _), isAffine_specAdjoinFinsetDiagram_obj R i⟩
 
 /-- **The inverse system of the stages `Spec ℤ[i]`.** -/
-def finsetStageDiagram : (Finset R)ᵒᵖ ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ where
+def finsetStageDiagram : (Finset R)ᵒᵖ ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ where
   obj i := finsetStage hZ R i
   map {i j} f := ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk
     ((specAdjoinFinsetDiagram R).map f)) (ObjectProperty.hom_ext _ (terminal.hom_ext _ _)))
@@ -150,7 +152,7 @@ def finsetStageDiagram : (Finset R)ᵒᵖ ⥤ BigAffineFppf B (⊤_ Scheme.{u}) 
 /-- The underlying system of schemes is the system of spectra of the finitely generated
 subrings. -/
 theorem finsetStageDiagram_comp_toScheme :
-    finsetStageDiagram hZ R ⋙ BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ =
+    finsetStageDiagram hZ R ⋙ BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ =
       specAdjoinFinsetDiagram R :=
   rfl
 
@@ -160,10 +162,10 @@ end Stages
 
 section Cone
 
-variable (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+variable (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 /-- The ring of global functions of the affine scheme underlying `T`. -/
-abbrev affineRing : Type u := Γ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).obj T, ⊤)
+abbrev affineRing : Type u := Γ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T, ⊤)
 
 /-- **The cone with vertex `T` over the stages of `Γ(T)`**: `T ≅ Spec Γ(T) ⟶ Spec ℤ[i]`, the cone
 `AlgebraicGeometry.affineStageCone` read in the site. -/
@@ -172,19 +174,19 @@ def finsetStageCone : Cone (finsetStageDiagram hZ (affineRing hZ T)) where
   π :=
     { app i := ObjectProperty.homMk (Over.homMk
         (ObjectProperty.homMk ((affineStageCone
-          ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).obj T)).π.app i))
+          ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T)).π.app i))
         (ObjectProperty.hom_ext _ (terminal.hom_ext _ _)))
       naturality {i j} f := by
         apply ObjectProperty.hom_ext
         apply Over.OverMorphism.ext
         apply ObjectProperty.hom_ext
-        exact (affineStageCone ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).obj T)).π.naturality
+        exact (affineStageCone ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T)).π.naturality
           f }
 
 /-- **`T` is the limit of the stages of `Γ(T)`**, in schemes. -/
 noncomputable def isLimit_finsetStageCone :
-    IsLimit ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).mapCone (finsetStageCone hZ T)) :=
-  isLimit_affineStageCone ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).obj T)
+    IsLimit ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone (finsetStageCone hZ T)) :=
+  isLimit_affineStageCone ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T)
 
 end Cone
 
@@ -192,7 +194,7 @@ end Cone
 
 section Transport
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Finite presentation is stable under base change along a cartesian square, read as a statement
 about presheaves which are algebraic spaces. -/
@@ -219,12 +221,12 @@ end Transport
 
 section Model
 
-variable (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+variable (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 /-- The system of the stages `Spec ℤ[i]` of `Γ(T)`, as presheaves. -/
 abbrev stageSystem :
-    (Finset (affineRing hZ T))ᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
-  finsetStageDiagram hZ (affineRing hZ T) ⋙ affineYoneda B (⊤_ Scheme.{u}) hZ
+    (Finset (affineRing hZ T))ᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
+  finsetStageDiagram hZ (affineRing hZ T) ⋙ affineYoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
 
 /-- The limit of the stages is the presheaf represented by `T`. -/
 noncomputable def stageLimitIso :
@@ -243,37 +245,37 @@ theorem stageLimitIso_inv_π (j : (Finset (affineRing hZ T))ᵒᵖ) :
 
 /-- Each stage of `stageSystem` is an algebraic space. -/
 theorem stageSystem_isAlgebraicSpace (j : (Finset (affineRing hZ T))ᵒᵖ) :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ ((stageSystem hZ T).obj j) :=
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((stageSystem hZ T).obj j) :=
   isAlgebraicSpace_yoneda B _ hZ _
 
 /-- Each stage of `stageSystem` is affine as a scheme over `Spec ℤ`. -/
 private theorem isAffine_toScheme_stage (j : (Finset (affineRing hZ T))ᵒᵖ) :
-    IsAffine ((BigFppfOver.toScheme B _ hZ).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj
       ((BigAffineFppf.inclusion _ _ hZ).obj ((finsetStageDiagram hZ (affineRing hZ T)).obj j))) :=
   (finsetStage hZ (affineRing hZ T) j).property
 
 /-- Each transition morphism of `stageSystem` is affine. -/
 theorem stageSystem_isAffineHom {j k : (Finset (affineRing hZ T))ᵒᵖ} (m : j ⟶ k) :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ ((stageSystem hZ T).map m) := by
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((stageSystem hZ T).map m) := by
   have := isAffine_toScheme_stage hZ T j
   have := isAffine_toScheme_stage hZ T k
   exact isAffineHom_yoneda_map B _ hZ _
 
 /-- Each stage of `stageSystem` is quasi-compact. -/
 theorem stageSystem_isQuasiCompactSpace (j : (Finset (affineRing hZ T))ᵒᵖ) :
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ ((stageSystem hZ T).obj j) :=
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((stageSystem hZ T).obj j) :=
   isQuasiCompactSpace_yoneda_of_isAffine B _ hZ _ (finsetStage hZ (affineRing hZ T) j).property
 
 /-- Each stage of `stageSystem` is absolutely quasi-separated. -/
 theorem stageSystem_isAbsolutelyQuasiSeparated (j : (Finset (affineRing hZ T))ᵒᵖ) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ ((stageSystem hZ T).obj j) := by
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ ((stageSystem hZ T).obj j) := by
   have := isAffine_toScheme_stage hZ T j
   exact (isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace B _ hZ hZ _).2 inferInstance
 
 /-- The system `stageSystem` satisfies `SiteContainsBaseChangeLimits`: the limits of the base
 changes of its stages to an affine object of the site lie in the site. -/
 theorem stageSystem_siteContainsBaseChangeLimits :
-    SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ (stageSystem hZ T) :=
+    SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (stageSystem hZ T) :=
   siteContainsBaseChangeLimits_affineYoneda _ (finsetStageCone hZ T)
     (isLimit_finsetStageCone hZ T)
 
@@ -282,10 +284,10 @@ finite presentation of algebraic spaces over `Spec ℤ` whose target is identifi
 represented by an affine object `T` of the site. Then at some stage `Spec ℤ[j]` of `Γ(T)` there is
 a separated morphism of finite presentation `f_j : X_j ⟶ Spec ℤ[j]` of which `f` is the base change
 along `Y ≅ T ⟶ Spec ℤ[j]`. -/
-theorem exists_stageModelSE (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+theorem exists_stageModelSE (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (eY : D.Y.obj ≅ yoneda.obj ((BigAffineFppf.inclusion _ _ hZ).obj T))
     (hsep : IsSeparated B _ hZ D.f.hom) :
-    ∃ (j : (Finset (affineRing hZ T))ᵒᵖ) (Xj : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    ∃ (j : (Finset (affineRing hZ T))ᵒᵖ) (Xj : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
       (fj : Xj ⟶ (stageSystem hZ T).obj j) (k : D.X.obj ⟶ Xj),
       IsAlgebraicSpace B _ hZ Xj ∧ IsFinitePresentation B _ hZ fj ∧ IsSeparated B _ hZ fj ∧
       IsPullback k D.f.hom fj
@@ -318,7 +320,7 @@ theorem exists_stageModelSE (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
     rw [Category.assoc, pullback.condition, reassoc_of% hw]
     simp only [φ, Category.assoc]
   -- the descent situation of Stacks 084W at the stage `i`
-  let M : MorphismDescentSituation B (⊤_ Scheme.{u}) hZ hZ (Finset (affineRing hZ T)) :=
+  let M : MorphismDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (Finset (affineRing hZ T)) :=
     { base := D'
       base_isAlgebraicSpace := fun i => stageSystem_isAlgebraicSpace hZ T (op i)
       transition_affine := fun m => stageSystem_isAffineHom hZ T m
@@ -355,7 +357,7 @@ theorem exists_stageModelSE (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
       (stageSystem_siteContainsBaseChangeLimits hZ T) hlimSep
   -- the model at the stage `j`
   let τ : D'.obj (op jj) ⟶ D'.obj i := D'.map (homOfLE hjj).op
-  let Xj := pullback τ Yi.hom
+  let Xj := Limits.pullback τ Yi.hom
   let fj : Xj ⟶ D'.obj (op jj) := pullback.fst τ Yi.hom
   have hXj : IsAlgebraicSpace B _ hZ Xj :=
     isAlgebraicSpace_pullback B _ hZ τ Yi.hom (stageSystem_isAlgebraicSpace hZ T (op jj))
@@ -397,19 +399,19 @@ separated and of finite presentation with `Y` the presheaf represented by an aff
 the site. If `Coh_{X₀/Y₀}` is an algebraic stack for every separated `f₀ : X₀ ⟶ Y₀` of finite
 presentation whose target is (the algebraic space of) an affine object of finite type over `ℤ`,
 then `Coh_{X/Y}` is an algebraic stack. -/
-theorem isAlgebraicStack_of_affine (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
-    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+theorem isAlgebraicStack_of_affine (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (eY : D.Y.obj ≅ yoneda.obj ((BigAffineFppf.inclusion _ _ hZ).obj T))
     (hsep : IsSeparated B _ hZ D.f.hom)
-    (hbase : ∀ (T₀ : BigAffineFppf B (⊤_ Scheme.{u}) hZ),
-      LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ hZ).obj T₀)) →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ),
+    (hbase : ∀ (T₀ : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ hZ).obj T₀)) →
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         D₀.Y = (schemeSpaceFunctor B _ hZ).obj ((BigAffineFppf.inclusion _ _ hZ).obj T₀) →
         IsSeparated B _ hZ D₀.f.hom →
         Stack.IsAlgebraicStack.{u, w} B _ hZ D₀.coherentCFG.val) :
     Stack.IsAlgebraicStack.{u, w} B _ hZ D.coherentCFG.val := by
   obtain ⟨j, Xj, fj, k, hXj, hfjfp, hfjsep, hP⟩ := exists_stageModelSE hZ T D eY hsep
-  let D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ :=
+  let D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     { X := ⟨Xj, hXj⟩
       Y := (schemeSpaceFunctor B _ hZ).obj
         ((BigAffineFppf.inclusion _ _ hZ).obj (finsetStage hZ (affineRing hZ T) j))
@@ -432,3 +434,4 @@ end Algebraicity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -120,7 +120,7 @@ its budget. -/
 noncomputable def etaleModuleProjectionFormulaMap
     (E : DerivedCategory (EtaleModules.{u, r} Λ X))
     (K : DerivedCategory (EtaleModules.{u, r} Λ Y)) :=
-  adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f)
+  CategoryTheory.adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f)
     (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
       (etaleModuleTensor.{u, r} Λ Y)))
     (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor

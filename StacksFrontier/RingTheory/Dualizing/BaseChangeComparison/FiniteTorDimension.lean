@@ -74,9 +74,10 @@ module universe to contain the ring's.
 * [Stacks Project, Tag 064Q](https://stacks.math.columbia.edu/tag/064Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence StacksDraft.TorAmplitude Stacks.DerivedHom.BaseChangeIso
 open scoped ChangeOfRings
 
@@ -261,3 +262,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

@@ -27,8 +27,8 @@ already free.
 
 namespace Stacks.Smoothing
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe uV u v w w'
 

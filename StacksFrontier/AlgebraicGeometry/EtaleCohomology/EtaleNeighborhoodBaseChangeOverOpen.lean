@@ -31,15 +31,17 @@ setting of [Stacks, Tag 03Q6].
 * `AlgebraicGeometry.isLimitEtaleNeighborhoodDirectedBaseChangeCone` — the cone is a limit cone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
   (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U)
 
 /-- The chosen nonempty directed partial order indexing a cofinal system of affine étale
@@ -76,13 +78,13 @@ instance initial_etaleNeighborhoodDirectedFunctor :
 /-- **The directed system of affine étale neighbourhoods of `s` over `U`**, as schemes over
 `U`. -/
 abbrev etaleNeighborhoodDirectedSystem :
-    (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ ⥤ Over (U : Scheme.{u}) :=
+    (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ ⥤ Over (U : AlgebraicGeometry.Scheme.{u}) :=
   etaleNeighborhoodDirectedFunctor B S hS s U hU ⋙ etaleNeighborhoodOpenOverDiagram B S hS s U
 
 /-- Each scheme of the directed system `etaleNeighborhoodDirectedSystem` is affine. -/
 instance (a : (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ) :
-    IsAffine ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).left :=
-  inferInstanceAs (IsAffine ((etaleNeighborhoodAffineDiagram B S hS s).obj
+    AlgebraicGeometry.IsAffine ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).left :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine ((etaleNeighborhoodAffineDiagram B S hS s).obj
     ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a).obj))
 
 /-- The strict henselization over `U`, as a cone on the directed system. -/
@@ -98,15 +100,15 @@ def isLimitStrictHenselizationDirectedCone :
 
 /-! ### The base changes -/
 
-variable {X : Scheme.{u}} (f : X ⟶ S)
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The restriction `X_U = X ×_S U` of `f` over `U`, as a scheme over `U`. -/
-abbrev sourceOverOpen : Over (U : Scheme.{u}) :=
+abbrev sourceOverOpen : Over (U : AlgebraicGeometry.Scheme.{u}) :=
   Over.mk (pullback.snd f U.ι)
 
 /-- The directed system of base changes `a ↦ Z_a ×_U X_U`. -/
 abbrev etaleNeighborhoodDirectedBaseChange :
-    (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ ⥤ Scheme.{u} :=
+    (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   (etaleNeighborhoodDirectedSystem B S hS s U hU ⋙
     Over.pullback (sourceOverOpen S U f).hom) ⋙ Over.forget (sourceOverOpen S U f).left
 
@@ -120,7 +122,7 @@ abbrev etaleNeighborhoodDirectedBaseChangeCone :
 /-- **`Spec(𝒪^{sh}_{S,s}) ×_U X_U` is the limit of the base changes `Z_a ×_U X_U`**. -/
 def isLimitEtaleNeighborhoodDirectedBaseChangeCone :
     IsLimit (etaleNeighborhoodDirectedBaseChangeCone B S hS s U hU f) :=
-  haveI : IsConnected (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ :=
+  haveI : CategoryTheory.IsConnected (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ :=
     IsCofiltered.isConnected _
   isLimitOfPreserves (Over.forget (sourceOverOpen S U f).left)
     (isLimitOfPreserves (Over.pullback (sourceOverOpen S U f).hom)
@@ -167,15 +169,16 @@ theorem etaleNeighborhoodDirectedBaseChangeConePtIso_hom_toStrictHenselization :
     pullbackLeftPullbackSndIso_hom_snd, pullbackSymmetry_hom_comp_snd]
 
 /-- If `f` is quasi-compact, so is its restriction `X_U ⟶ U`. -/
-instance [QuasiCompact f] : QuasiCompact (sourceOverOpen S U f).hom := by
+instance [AlgebraicGeometry.QuasiCompact f] : AlgebraicGeometry.QuasiCompact (sourceOverOpen S U f).hom := by
   dsimp only [sourceOverOpen, Over.mk_hom]
   infer_instance
 
 /-- If `f` is quasi-separated, so is its restriction `X_U ⟶ U`. -/
-instance [QuasiSeparated f] : QuasiSeparated (sourceOverOpen S U f).hom := by
+instance [AlgebraicGeometry.QuasiSeparated f] : AlgebraicGeometry.QuasiSeparated (sourceOverOpen S U f).hom := by
   dsimp only [sourceOverOpen, Over.mk_hom]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,6 +33,7 @@ them is checked one summand at a time by `ModuleCat.copower_hom_ext`; the sectio
 are never manipulated elementwise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -40,6 +41,7 @@ open CategoryTheory
 universe v v₁ u₁ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -150,3 +152,4 @@ lemma copowerMap_comp_copowerSum {E E' : Cᵒᵖ ⥤ Type v} (g : E ⟶ E') :
 end PresheafOfModules
 
 end
+end Stacks

@@ -105,36 +105,36 @@ public theorem preimage_eq_top {W : Z.Opens} (hW : T.support ⊆ W) (n : ℕ) :
 /-- Restriction of a section over an open containing the support to the `n`-th term. -/
 public def sectionsAt (E : Z.Modules) {W : Z.Opens} (hW : T.support ⊆ W) (n : ℕ) :
     Γ(E, W) ⟶ Γ((Scheme.Modules.pullback (T.obj n).hom).obj E, ⊤) :=
-  pullbackSectionsAt (T.obj n).hom E (T.preimage_eq_top hW n)
+  AlgebraicGeometry.pullbackSectionsAt (T.obj n).hom E (T.preimage_eq_top hW n)
 
 /-- Shrinking the open does not change the induced section on the `n`-th term. -/
 public theorem sectionsAt_restrict (E : Z.Modules) {W W' : Z.Opens} (h : W' ≤ W)
     (hW : T.support ⊆ W) (hW' : T.support ⊆ W') (n : ℕ) (t : Γ(E, W)) :
     T.sectionsAt E hW' n (E.presheaf.map (homOfLE h).op t) = T.sectionsAt E hW n t :=
-  pullbackSectionsAt_restrict _ E h _ _ t
+  AlgebraicGeometry.pullbackSectionsAt_restrict _ E h _ _ t
 
 /-- Naturality of the comparison in the module. -/
 public theorem sectionsAt_natural {E F : Z.Modules} (φ : E ⟶ F) {W : Z.Opens}
     (hW : T.support ⊆ W) (n : ℕ) (t : Γ(E, W)) :
     T.sectionsAt F hW n (φ.app W t) =
       ((Scheme.Modules.pullback (T.obj n).hom).map φ).app ⊤ (T.sectionsAt E hW n t) :=
-  pullbackSectionsAt_natural _ φ _ t
+  AlgebraicGeometry.pullbackSectionsAt_natural _ φ _ t
 
 /-- Naturality of the transition maps of the inverse system in the module. -/
 public theorem transSections_natural {E F : Z.Modules} (φ : E ⟶ F) {n m : ℕ} (hnm : n ≤ m)
     (sm : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)) :
-    pullbackSectionsMap F (T.trans n m hnm)
+    AlgebraicGeometry.pullbackSectionsMap F (T.trans n m hnm)
         (((Scheme.Modules.pullback (T.obj m).hom).map φ).app ⊤ sm) =
       ((Scheme.Modules.pullback (T.obj n).hom).map φ).app ⊤
-        (pullbackSectionsMap E (T.trans n m hnm) sm) :=
-  pullbackSectionsMap_natural φ (T.trans n m hnm) sm
+        (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m hnm) sm) :=
+  AlgebraicGeometry.pullbackSectionsMap_natural φ (T.trans n m hnm) sm
 
 /-- A compatible family transported along a morphism of modules is compatible. -/
 public theorem isCompatible_map {E F : Z.Modules} (φ : E ⟶ F)
     {s : ∀ n : ℕ, Γ((Scheme.Modules.pullback (T.obj n).hom).obj E, ⊤)}
-    (hs : ∀ (n m : ℕ) (h : n ≤ m), pullbackSectionsMap E (T.trans n m h) (s m) = s n) :
+    (hs : ∀ (n m : ℕ) (h : n ≤ m), AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) (s m) = s n) :
     ∀ (n m : ℕ) (h : n ≤ m),
-      pullbackSectionsMap F (T.trans n m h)
+      AlgebraicGeometry.pullbackSectionsMap F (T.trans n m h)
           (((Scheme.Modules.pullback (T.obj m).hom).map φ).app ⊤ (s m)) =
         ((Scheme.Modules.pullback (T.obj n).hom).map φ).app ⊤ (s n) :=
   fun n m hnm =>
@@ -148,7 +148,7 @@ public structure IsSectionsComplete (E : Z.Modules) : Prop where
   /-- Every compatible family of sections on the terms of the tower comes from a section over
   some open containing the support. -/
   exists_section : ∀ s : ∀ n : ℕ, Γ((Scheme.Modules.pullback (T.obj n).hom).obj E, ⊤),
-      (∀ (n m : ℕ) (h : n ≤ m), pullbackSectionsMap E (T.trans n m h) (s m) = s n) →
+      (∀ (n m : ℕ) (h : n ≤ m), AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) (s m) = s n) →
       ∃ (W : Z.Opens) (hW : T.support ⊆ W) (t : Γ(E, W)),
         ∀ n : ℕ, T.sectionsAt E hW n t = s n
   /-- Two sections over opens containing the support which induce the same family on the terms of

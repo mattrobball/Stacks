@@ -110,21 +110,21 @@ variable {X : Scheme.{u}}
 submodule of supported sections, provided `F` has no nonzero sections supported in `W` over any
 open disjoint from `Z`. This is how the strict transform for a bigger centre is recognised as the
 strict transform for the smaller one. -/
-public lemma supportedSectionsSubmodule_union_eq (Z W : Set X) (hZ : IsClosed Z)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule_union_eq (Z W : Set X) (hZ : IsClosed Z)
     (F : X.Modules)
     (h : ∀ U : X.Opens, (U : Set X) ∩ Z = ∅ → ∀ s : Γ(F, U),
-      s ∈ (supportedSectionsSubmodule W F).toSubmodule.obj (op U) → s = 0) :
-    supportedSectionsSubmodule (Z ∪ W) F = supportedSectionsSubmodule Z F := by
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule W F).toSubmodule.obj (op U) → s = 0) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (Z ∪ W) F = Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F := by
   ext ⟨U⟩ s
-  refine (mem_supportedSectionsSubmodule_iff (Z ∪ W) F U s).trans
-    (Iff.trans ?_ (mem_supportedSectionsSubmodule_iff Z F U s).symm)
+  refine (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff (Z ∪ W) F U s).trans
+    (Iff.trans ?_ (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff Z F U s).symm)
   refine ⟨fun hs x hx hxZ ↦ ?_, fun hs x hx hx' ↦ hs x hx fun hxZ ↦ hx' (Or.inl hxZ)⟩
   set V : X.Opens := U ⊓ ⟨Zᶜ, hZ.isOpen_compl⟩ with hV
   have hxV : x ∈ V := ⟨hx, hxZ⟩
   have hle : V ≤ U := inf_le_left
   have ht : F.val.presheaf.map (homOfLE hle).op s ∈
-      (supportedSectionsSubmodule W F).toSubmodule.obj (op V) := by
-    refine (mem_supportedSectionsSubmodule_iff W F V _).mpr ?_
+      (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule W F).toSubmodule.obj (op V) := by
+    refine (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff W F V _).mpr ?_
     intro y hyV hyW
     exact (TopCat.Presheaf.germ_res_apply F.val.presheaf (homOfLE hle) y hyV s).trans
       (hs y hyV.1 fun hy ↦ hy.elim (fun hyZ ↦ hyV.2 hyZ) hyW)

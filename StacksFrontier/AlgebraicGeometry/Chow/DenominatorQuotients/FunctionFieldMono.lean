@@ -42,7 +42,8 @@ injectivity is read off its `hom_inv_id`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Ample (unitModule)
 
 universe u
@@ -68,7 +69,7 @@ theorem toMeromorphicSectionSheafAsModule_unitModule_app (V : (Opens X)ᵒᵖ)
 canonical ring map `𝒪_X ⟶ K_X`, which is injective, followed by an isomorphism. -/
 theorem mono_toMeromorphicSectionSheafAsModule_unitModule :
     Mono (toMeromorphicSectionSheafAsModule X (unitModule X)) := by
-  refine SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
+  refine CategoryTheory.SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
   refine toTotalQuotientSheaf_app_injective X V.unop ?_
   have hid (z) := ConcreteCategory.congr_hom (congrArg (fun q => q.val.app V)
     (unitIsoMeromorphicSectionSheafUnit X).hom_inv_id) z
@@ -88,3 +89,4 @@ theorem mono_denominatorIdealι_unitModule
   pullback.fst_of_mono
 
 end AlgebraicGeometry
+end Stacks

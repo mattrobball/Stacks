@@ -46,15 +46,16 @@ tangent class of the canonical restriction.
 * [Stacks Project, Tag 07YE](https://stacks.math.columbia.edu/tag/07YE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin.ObstructionBoundaryRestriction
 
 universe u v w
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {A₁ A₂ A₃ : Type u} [CommRing A₁] [CommRing A₂] [CommRing A₃]
   {D₁ : SquareZeroThickening A B S hS toS hA A₁}
@@ -223,7 +224,7 @@ public theorem toS'_eq_baseSplitting
 
 /-- **The morphism `Spec A[I₁] ⟶ Spec A₂'` over `S`** defined by `ψ`. -/
 public def splitOver (hses : IsShortExactSequence D₁.q D₂.q D₃.q g₂₁.ringHom g₃₂.ringHom) :
-    squareZeroOver A B S hS toS (kernelSiteModule D₁) ⟶ (Over.mk D₂.toS' : BigFppfOver B S hS) := by
+    squareZeroOver A B S hS toS (kernelSiteModule D₁) ⟶ (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS) := by
   refine Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (splitMap hses))) :
     B.obj (kernelSiteModule D₁).property ⟶ B.obj D₂.hA') ?_
   apply ObjectProperty.hom_ext
@@ -264,8 +265,8 @@ public theorem squareZeroArrow_comp_splitOver
 
 /-! ### The restriction of a lift -/
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
-  {hx : p.obj x = algebraOver A B S hS toS hA} (fibered : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
+  {hx : p.obj x = algebraOver A B S hS toS hA} (fibered : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The restriction of a lift of `x` over `A₂'` along `Spec A[I₁] ⟶ Spec A₂'`, with its strongly
 cartesian comparison arrow. -/
@@ -284,7 +285,7 @@ public def restrictedLift
 public def restrictedLiftClass
     (hses : IsShortExactSequence D₁.q D₂.q D₃.q g₂₁.ringHom g₃₂.ringHom)
     (lift₂ : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ D₂.arrow))) :
-    Quotient (isIsomorphicSetoid ((Under.post p).Fiber
+    _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber
       (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA (kernelSiteModule D₁))))) :=
   Quotient.mk _ (restrictedLift fibered hses lift₂).val
 
@@ -334,7 +335,7 @@ public theorem boundary_of_restrictedLiftClass
         (_hψfst : ∀ y : A₂, (ψ y).fst = D₂.q y)
         (_hψsnd : ∀ y : A₂, ((ψ y).snd).val = g₂₁.ringHom y - s (D₂.q y)),
         letI M₁ : SiteModule A B := ⟨D₁.kernel, hmem⟩
-        ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : BigFppfOver B S hS))
+        ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS))
           (lift₁ : (Under.post p).Fiber
             (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M₁)))
           (φ : lift₁.val.right ⟶ lift₂.val.right),
@@ -357,3 +358,4 @@ public theorem boundary_of_restrictedLiftClass
 end Deformation.Artin.ObstructionBoundaryRestriction
 
 end
+end Stacks

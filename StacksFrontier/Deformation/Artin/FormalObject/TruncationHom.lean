@@ -24,34 +24,35 @@ The target of the morphisms is arbitrary: they lie over a given morphism `M ⟶ 
 * `Deformation.Artin.hom_ext_of_truncations`: the uniqueness half.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- **Morphisms over the spectrum of a finite algebra over a complete local ring, from the
 truncations**, with an arbitrary target lying over a given morphism of the site. -/
 theorem existsUnique_hom_over_of_compatible_truncations_of_finite [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hI : IsAlgebraicSpaceIsom p) (U : BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hI : IsAlgebraicSpaceIsom p) (U : AlgebraicGeometry.BigFppfOver B S hS)
     {R : Type u} [CommRing R] [IsLocalRing R] (hR : IsNoetherianCompleteLocalRing R)
     {A : Type u} [CommRing A] [Algebra R A] [Module.Finite R A]
-    (eT : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of A))
-    (W : ℕ → BigFppfOver B S hS)
-    (eW : ∀ n, (BigFppfOver.toScheme B S hS).obj (W n) ≅
+    (eT : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of A))
+    (W : ℕ → AlgebraicGeometry.BigFppfOver B S hS)
+    (eW : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (W n) ≅
       Spec (.of (A ⧸ (maximalIdeal R ^ (n + 1)).map (algebraMap R A))))
     (ι : ∀ n, W n ⟶ U)
-    (hι : ∀ n, (BigFppfOver.toScheme B S hS).map (ι n) ≫ eT.hom =
+    (hι : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ι n) ≫ eT.hom =
       (eW n).hom ≫ Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk ((maximalIdeal R ^ (n + 1)).map (algebraMap R A)))))
     (τ : ∀ n, W n ⟶ W (n + 1)) (hτ : ∀ n, τ n ≫ ι (n + 1) = ι n)
-    {x : F} (hx : p.obj x = U) {Y : BigFppfOver B S hS} (m : U ⟶ Y) {y : F} (hy : p.obj y = Y)
+    {x : F} (hx : p.obj x = U) {Y : AlgebraicGeometry.BigFppfOver B S hS} (m : U ⟶ Y) {y : F} (hy : p.obj y = Y)
     (z : ℕ → F) (r : ∀ n, z n ⟶ x) [∀ n, p.IsHomLift (ι n) (r n)]
     (t : ∀ n, z n ⟶ z (n + 1)) [∀ n, p.IsHomLift (τ n) (t n)]
     (ht : ∀ n, t n ≫ r (n + 1) = r n)
@@ -71,7 +72,7 @@ theorem existsUnique_hom_over_of_compatible_truncations_of_finite [p.IsFibered]
     have := hψ'l n
     refine hp.hom_ext (f := m) (ι n) c ?_
     rw [Category.assoc, hψ'c, hψ'c, hψ]
-  obtain ⟨φ₀, ⟨hφ₀, hrφ₀⟩, huniq⟩ := Stack.existsUnique_hom_of_compatible_truncations_of_finite
+  obtain ⟨φ₀, ⟨hφ₀, hrφ₀⟩, huniq⟩ := AlgebraicGeometry.Stack.existsUnique_hom_of_compatible_truncations_of_finite
     p hp U ⟨x, hx⟩ ⟨y', hy'⟩ (hI U ⟨x, hx⟩ ⟨y', hy'⟩) hR eT W eW ι hι τ hτ z r t ht ψ' hψ'
   refine ⟨φ₀ ≫ c, ⟨?_, fun n => ?_⟩, fun φ ⟨hφ, hrφ⟩ => ?_⟩
   · have : p.IsHomLift (𝟙 U ≫ m) (φ₀ ≫ c) := inferInstance
@@ -91,16 +92,16 @@ theorem existsUnique_hom_over_of_compatible_truncations_of_finite [p.IsFibered]
 
 section Relative
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 variable (A : FormalBase S) (hA : B.Contains (Spec (.of A.R)))
   (c : ∀ n, B.Contains (A.truncation n))
-  {M : BigFppfOver B S hS} (f : M ⟶ baseOver B S hS A hA)
+  {M : AlgebraicGeometry.BigFppfOver B S hS} (f : M ⟶ baseOver B S hS A hA)
 
 /-- The transition maps between the base changes of consecutive thickenings. -/
 abbrev truncationPullbackSucc (n : ℕ) :
-    pullback f (restrictionToBase B S hS A hA c n) ⟶
-      pullback f (restrictionToBase B S hS A hA c (n + 1)) :=
+    Limits.pullback f (restrictionToBase B S hS A hA c n) ⟶
+      Limits.pullback f (restrictionToBase B S hS A hA c (n + 1)) :=
   pullback.map _ _ _ _ (𝟙 M) (truncationOverSucc B S hS A c n) (𝟙 _) (by simp)
     (by simp [restrictionToBase_succ])
 
@@ -122,9 +123,9 @@ local base, and write `M_n = M ×_{Spec R} Spec (R / 𝔪 ^ (n + 1))`. A compati
 morphisms `ψ n : z n ⟶ y` from objects `z n` over `M_n` with compatible maps `r n` to an object
 `x` over `M`, lying over the composites `M_n ⟶ M ⟶ Y`, is `r n ≫ φ` for a unique `φ : x ⟶ y`
 over `M ⟶ Y`. -/
-theorem existsUnique_hom_over_of_truncations [p.IsFibered] (hp : p.IsFiberedInGroupoids)
-    (hI : IsAlgebraicSpaceIsom p) [IsFinite ((BigFppfOver.toScheme B S hS).map f)]
-    {x : F} (hx : p.obj x = M) {Y : BigFppfOver B S hS} (m : M ⟶ Y) {y : F} (hy : p.obj y = Y)
+theorem existsUnique_hom_over_of_truncations [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hI : IsAlgebraicSpaceIsom p) [IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    {x : F} (hx : p.obj x = M) {Y : AlgebraicGeometry.BigFppfOver B S hS} (m : M ⟶ Y) {y : F} (hy : p.obj y = Y)
     (z : ℕ → F) (r : ∀ n, z n ⟶ x)
     [∀ n, p.IsHomLift (pullback.fst f (restrictionToBase B S hS A hA c n)) (r n)]
     (t : ∀ n, z n ⟶ z (n + 1)) [∀ n, p.IsHomLift (truncationPullbackSucc A hA c f n) (t n)]
@@ -133,9 +134,9 @@ theorem existsUnique_hom_over_of_truncations [p.IsFibered] (hp : p.IsFiberedInGr
     [∀ n, p.IsHomLift (pullback.fst f (restrictionToBase B S hS A hA c n) ≫ m) (ψ n)]
     (hψ : ∀ n, t n ≫ ψ (n + 1) = ψ n) :
     ∃! φ : x ⟶ y, p.IsHomLift m φ ∧ ∀ n, r n ≫ φ = ψ n := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj M) := by
-    let g : (BigFppfOver.toScheme B S hS).obj M ⟶ Spec (.of A.R) :=
-      (BigFppfOver.toScheme B S hS).map f
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj M) := by
+    let g : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj M ⟶ Spec (.of A.R) :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f
     have : IsFinite g := ‹_›
     exact isAffine_of_isAffineHom g
   let := globalSectionsAlgebra A hA f
@@ -143,14 +144,14 @@ theorem existsUnique_hom_over_of_truncations [p.IsFibered] (hp : p.IsFiberedInGr
   have hR : IsNoetherianCompleteLocalRing A.R := ⟨A.noetherian, inferInstance, A.complete⟩
   choose eW heW using exists_iso_toScheme_pullback_restrictionToBase A hA c f
   exact existsUnique_hom_over_of_compatible_truncations_of_finite hp hI M hR
-    ((BigFppfOver.toScheme B S hS).obj M).isoSpec _ eW (fun n => pullback.fst _ _) heW
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj M).isoSpec _ eW (fun n => pullback.fst _ _) heW
     (truncationPullbackSucc A hA c f) (truncationPullbackSucc_fst A hA c f) hx m hy z r t ht ψ hψ
 
 /-- **Uniqueness of morphisms over a finite cover of a complete local base, from the base-changed
 thickenings.** -/
-theorem hom_ext_of_truncations [p.IsFibered] (hp : p.IsFiberedInGroupoids)
-    (hI : IsAlgebraicSpaceIsom p) [IsFinite ((BigFppfOver.toScheme B S hS).map f)]
-    {x : F} (hx : p.obj x = M) {Y : BigFppfOver B S hS} (m : M ⟶ Y) {y : F} (hy : p.obj y = Y)
+theorem hom_ext_of_truncations [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hI : IsAlgebraicSpaceIsom p) [IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    {x : F} (hx : p.obj x = M) {Y : AlgebraicGeometry.BigFppfOver B S hS} (m : M ⟶ Y) {y : F} (hy : p.obj y = Y)
     (z : ℕ → F) (r : ∀ n, z n ⟶ x)
     [∀ n, p.IsHomLift (pullback.fst f (restrictionToBase B S hS A hA c n)) (r n)]
     (t : ∀ n, z n ⟶ z (n + 1)) [∀ n, p.IsHomLift (truncationPullbackSucc A hA c f n) (t n)]
@@ -167,3 +168,4 @@ end Relative
 end Deformation.Artin
 
 end
+end Stacks

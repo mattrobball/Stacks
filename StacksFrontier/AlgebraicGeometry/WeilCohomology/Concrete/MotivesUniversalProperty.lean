@@ -66,7 +66,7 @@ are auxiliary, the first step of the argument; the statement of Stacks 0FGH is t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory MonoidalCategory
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory MonoidalCategory
   Idempotents AlgebraicGeometry Stacks.Chow
 
 universe u v₂ u₂
@@ -108,7 +108,7 @@ theorem universalProperty {𝒞 : Type u₂} [Category.{v₂} 𝒞] [MonoidalCat
     [Functor.Linear ℚ F]
     (hF : ∃ (U : 𝒞) (i : U ⟶ F.obj (projectiveLineDegreeZero k))
       (e : F.obj (projectiveLineDegreeZero k) ⟶ U),
-      i ≫ e = 𝟙 U ∧ e ≫ i = F.map (projectiveLineFibrePointDegreeZero x hx) ∧ IsInvertible U) :
+      i ≫ e = 𝟙 U ∧ e ≫ i = F.map (projectiveLineFibrePointDegreeZero x hx) ∧ CategoryTheory.MonoidalCategory.IsInvertible U) :
     (∃ (G : ChowMotiveCat k ⥤ 𝒞) (_ : G.Braided) (_ : G.Additive) (_ : Functor.Linear ℚ G)
         (φ : TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G ≅ F),
         NatTrans.IsMonoidal φ.hom) ∧
@@ -120,8 +120,8 @@ theorem universalProperty {𝒞 : Type u₂} [Category.{v₂} 𝒞] [MonoidalCat
           Functor.whiskerLeft (TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k)) θ.hom ≫
             φ₂.hom = φ₁.hom :=
   ⟨TwistedKaroubi.exists_extension_of_linearExistence (lefschetzKaroubi x hx)
-      (lefschetzKaroubiIso x hx) (InvertingObject.linearExistence _ _ _ _) F hF,
+      (lefschetzKaroubiIso x hx) (CategoryTheory.InvertingObject.linearExistence _ _ _ _) F hF,
     fun G₁ G₂ _ _ φ₁ φ₂ _ _ ↦ TwistedKaroubi.existsUnique_iso_of_uniqueness (lefschetzKaroubi x hx)
-      (lefschetzKaroubiIso x hx) (InvertingObject.uniqueness _ _ _ _) F G₁ G₂ φ₁ φ₂⟩
+      (lefschetzKaroubiIso x hx) (CategoryTheory.InvertingObject.uniqueness _ _ _ _) F G₁ G₂ φ₁ φ₂⟩
 
 end Stacks.WeilCohomology.ChowMotiveCat

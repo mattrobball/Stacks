@@ -79,55 +79,57 @@ Tag 07RN is not proved and no tag attribute is attached to anything in this file
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
 /-- **A standard open inside the image of a finite-type open immersion has a finite-type
 localization.**  The standard open lifts through the open immersion to an open subscheme of a
 scheme of finite type over the integers, and is the spectrum of the localization. -/
-lemma finiteType_localization_away_of_basicOpen_le {W : Scheme.{u}} (f : W ⟶ Spec (.of R))
-    [LocallyOfFiniteType (terminal.from W)] [IsOpenImmersion f] (a : R)
-    (ha : (PrimeSpectrum.basicOpen a : (Spec (.of R)).Opens) ≤ f.opensRange) :
+lemma finiteType_localization_away_of_basicOpen_le {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from W)] [AlgebraicGeometry.IsOpenImmersion f] (a : R)
+    (ha : (PrimeSpectrum.basicOpen a : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange) :
     Algebra.FiniteType ℤ (Localization.Away a) := by
-  let D : Scheme.{u} := Scheme.Opens.toScheme (X := Spec (.of R)) (PrimeSpectrum.basicOpen a)
-  let inc : D ⟶ Spec (.of R) := Scheme.Opens.ι _
-  have hincOpen : IsOpenImmersion inc := by
-    change IsOpenImmersion (Scheme.Opens.ι (X := Spec (.of R)) (PrimeSpectrum.basicOpen a))
-    rw [← basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R)]
+  let D : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen a)
+  let inc : D ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Scheme.Opens.ι _
+  have hincOpen : AlgebraicGeometry.IsOpenImmersion inc := by
+    change AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen a))
+    rw [← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R)]
     infer_instance
   have hinc : Set.range inc ⊆ Set.range f := by
     rintro y ⟨z, rfl⟩
     exact ha z.property
-  let g : D ⟶ W := IsOpenImmersion.lift f inc hinc
-  have : IsOpenImmersion (g ≫ f) := by rwa [IsOpenImmersion.lift_fac]
-  have : IsOpenImmersion g := IsOpenImmersion.of_comp g f
-  have : LocallyOfFiniteType (terminal.from D) := by
+  let g : D ⟶ W := AlgebraicGeometry.IsOpenImmersion.lift f inc hinc
+  have : AlgebraicGeometry.IsOpenImmersion (g ≫ f) := by rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac]
+  have : AlgebraicGeometry.IsOpenImmersion g := AlgebraicGeometry.IsOpenImmersion.of_comp g f
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from D) := by
     rw [← terminal.comp_from g]
     infer_instance
-  have : LocallyOfFiniteType (terminal.from (Spec (.of (Localization.Away a)))) := by
-    rw [← terminal.comp_from (basicOpenIsoSpecAway (R := CommRingCat.of R) a).inv]
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (AlgebraicGeometry.Spec (.of (Localization.Away a)))) := by
+    rw [← terminal.comp_from (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of R) a).inv]
     infer_instance
   let zMap : ULift.{u} ℤ →+* Localization.Away a :=
     (algebraMap ℤ (Localization.Away a)).comp ULift.ringEquiv.toRingHom
   let : Algebra (ULift.{u} ℤ) (Localization.Away a) := zMap.toAlgebra
-  let zSpec : Spec (.of (Localization.Away a)) ⟶ Spec (.of (ULift.{u} ℤ)) :=
-    Spec.map (CommRingCat.ofHom zMap)
-  have : MorphismProperty.RespectsIso @LocallyOfFiniteType :=
+  let zSpec : AlgebraicGeometry.Spec (.of (Localization.Away a)) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom zMap)
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.LocallyOfFiniteType :=
     MorphismProperty.respectsIso_of_isStableUnderComposition
-      (P := @LocallyOfFiniteType) (fun _ _ _ _ ↦ inferInstance)
-  let eZ := specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
-  have hZ : LocallyOfFiniteType (zSpec ≫ eZ.hom) := by
+      (P := @AlgebraicGeometry.LocallyOfFiniteType) (fun _ _ _ _ ↦ inferInstance)
+  let eZ := AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
+  have hZ : AlgebraicGeometry.LocallyOfFiniteType (zSpec ≫ eZ.hom) := by
     rw [show zSpec ≫ eZ.hom = terminal.from _ from Subsingleton.elim _ _]
     infer_instance
   have hzUL : RingHom.FiniteType (algebraMap (ULift.{u} ℤ) (Localization.Away a)) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp
       ((MorphismProperty.cancel_right_of_respectsIso
-        (P := @LocallyOfFiniteType) zSpec eZ.hom).mp hZ)
+        (P := @AlgebraicGeometry.LocallyOfFiniteType) zSpec eZ.hom).mp hZ)
   let liftZ : ℤ →+* ULift.{u} ℤ := ULift.ringEquiv.symm.toRingHom
   refine RingHom.finiteType_algebraMap.mp ?_
   convert hzUL.comp (RingHom.FiniteType.of_surjective liftZ ULift.ringEquiv.symm.surjective)
@@ -188,19 +190,20 @@ The lemma `Stacks.FiniteTypeOpenModel.exists_openModel` gives the first two conc
 not the third; the third is the one the gluing of the extended inverse system consumes, since
 with a compatible choice of the family along the system it makes the images of the
 factorizations inverse images of one another. -/
-theorem exists_isFiniteTypeOpenModel_opensRange_eq {W : Scheme.{u}} (f : W ⟶ Spec (.of R))
-    [LocallyOfFiniteType (terminal.from W)] [IsOpenImmersion f] {n : ℕ} (r : Fin n → R)
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens))
+theorem exists_isFiniteTypeOpenModel_opensRange_eq {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from W)] [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ} (r : Fin n → R)
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens))
     (C : Subalgebra ℤ R) (hC : C.FG) :
     ∃ (A : Subalgebra ℤ R) (hmem : ∀ l, r l ∈ A)
-      (_ : IsOpenImmersion (f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R)))),
+      (_ : AlgebraicGeometry.IsOpenImmersion (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)))),
       C ≤ A ∧ Stacks.FiniteTypeOpenModel.IsOpenModel f A ∧
-        (f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
-          (⨆ l, PrimeSpectrum.basicOpen (⟨r l, hmem l⟩ : A) : (Spec (.of A)).Opens) := by
+        (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
+          (⨆ l, PrimeSpectrum.basicOpen (⟨r l, hmem l⟩ : A) : (AlgebraicGeometry.Spec (.of A)).Opens) := by
   obtain ⟨A, hA, hCA⟩ := exists_isChartedSubalgebra_ge r
     (fun l ↦ finiteType_localization_away_of_basicOpen_le f (r l) (hrU l)) C hC
   exact ⟨A, hA.mem, hA.isOpenImmersion_comp_SpecMap_val hrU hcover, hCA,
     hA.isFiniteTypeOpenModel hrU hcover, hA.opensRange_comp_SpecMap_val hrU hcover⟩
 
 end AlgebraicGeometry
+end Stacks

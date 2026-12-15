@@ -157,7 +157,7 @@ attribute [local instance] monoidalCategoryProj
 `monoidalCategoryProj` is registered at. The body is `twistingSheaf`; the ascription is the
 whole content. -/
 @[ega "II 2.5.10"]
-def twist (a : ℤ) : SheafOfModules.{u} (projStructureRing 𝒮) := twistingSheaf 𝒮 a
+def twist (a : ℤ) : SheafOfModules.{u} (projStructureRing 𝒮) := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a
 
 /-- The tensor product of two twists, written as the value of
 `Stacks.SheafOfModules.Tensor.sheafTensor` rather than with the notation `⊗`. This is the
@@ -177,7 +177,7 @@ def twistMul (a b : ℤ) : twistTensorObj 𝒮 a b ⟶ twist 𝒮 (a + b) :=
   twistMultiplicationMap 𝒮 a b
 
 /-- **The retyping changes no term**: `twist` is `twistingSheaf`. -/
-theorem twist_eq (a : ℤ) : twist 𝒮 a = twistingSheaf 𝒮 a := rfl
+theorem twist_eq (a : ℤ) : twist 𝒮 a = ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a := rfl
 
 /-- **The retyping changes no term**: `twistMul` is `twistMultiplicationMap`. This is the precise
 sense in which the two spellings of the source tensor product are definitionally equal. -/
@@ -211,7 +211,7 @@ multiplication map, as a local section of `𝒪(a + b)` over the same open. -/
 def mulSection (a b : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
     (s : (twist 𝒮 a).val.obj U) (t : (twist 𝒮 b).val.obj U) : (twist 𝒮 (a + b)).val.obj U :=
   (twistMul 𝒮 a b).val.app U
-    ((tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (s ⊗ₜ t))
+    ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (s ⊗ₜ t))
 
 /-- **The product of two local sections multiplies their values at each point**, in the
 homogeneous localization there. This is `twistMultiplicationMap_tmul`, read at the monoidal
@@ -256,8 +256,8 @@ theorem twistMul_assoc (a b c : ℤ) :
     (F := twist 𝒮 a) (G := twist 𝒮 b) (H := twist 𝒮 c) (Q := twist 𝒮 (a + b + c))
     fun U p q r ↦ ?_
   have hL : (twistMul 𝒮 a b ▷ twist 𝒮 c ≫ twistMul 𝒮 (a + b) c).val.app U
-        ((tensorSheafUnit (twistTensorObj 𝒮 a b) (twist 𝒮 c)).app U
-          ((tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (p ⊗ₜ q) ⊗ₜ r)) =
+        ((PresheafOfModules.tensorSheafUnit (twistTensorObj 𝒮 a b) (twist 𝒮 c)).app U
+          ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (p ⊗ₜ q) ⊗ₜ r)) =
       mulSection 𝒮 (a + b) c U (mulSection 𝒮 a b U p q) r :=
     (comp_val_app_apply 𝒮 _ _ U _).trans
       (congrArg ((twistMul 𝒮 (a + b) c).val.app U)
@@ -265,23 +265,23 @@ theorem twistMul_assoc (a b c : ℤ) :
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮) (isSheaf_structureRingPresheaf 𝒮) U
           (twistMul 𝒮 a b) (twist 𝒮 c) _ r))
   have h1 : (α_ (twist 𝒮 a) (twist 𝒮 b) (twist 𝒮 c)).hom.val.app U
-        ((tensorSheafUnit (twistTensorObj 𝒮 a b) (twist 𝒮 c)).app U
-          ((tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (p ⊗ₜ q) ⊗ₜ r)) =
-      (tensorSheafUnit (twist 𝒮 a) (twistTensorObj 𝒮 b c)).app U
-        (p ⊗ₜ (tensorSheafUnit (twist 𝒮 b) (twist 𝒮 c)).app U (q ⊗ₜ r)) :=
+        ((PresheafOfModules.tensorSheafUnit (twistTensorObj 𝒮 a b) (twist 𝒮 c)).app U
+          ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (p ⊗ₜ q) ⊗ₜ r)) =
+      (PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twistTensorObj 𝒮 b c)).app U
+        (p ⊗ₜ (PresheafOfModules.tensorSheafUnit (twist 𝒮 b) (twist 𝒮 c)).app U (q ⊗ₜ r)) :=
     Stacks.TensorSheafWorld.associator_hom_val_app_tensorSheafUnit
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮) (isSheaf_structureRingPresheaf 𝒮)
       (twist 𝒮 a) (twist 𝒮 b) (twist 𝒮 c) U p q r
   have h2 : (twist 𝒮 a ◁ twistMul 𝒮 b c).val.app U
-        ((tensorSheafUnit (twist 𝒮 a) (twistTensorObj 𝒮 b c)).app U
-          (p ⊗ₜ (tensorSheafUnit (twist 𝒮 b) (twist 𝒮 c)).app U (q ⊗ₜ r))) =
-      (tensorSheafUnit (twist 𝒮 a) (twist 𝒮 (b + c))).app U
+        ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twistTensorObj 𝒮 b c)).app U
+          (p ⊗ₜ (PresheafOfModules.tensorSheafUnit (twist 𝒮 b) (twist 𝒮 c)).app U (q ⊗ₜ r))) =
+      (PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 (b + c))).app U
         (p ⊗ₜ mulSection 𝒮 b c U q r) :=
     Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮) (isSheaf_structureRingPresheaf 𝒮) U
       (twist 𝒮 a) (twistMul 𝒮 b c) p _
   have h3 : (twistMul 𝒮 a (b + c)).val.app U
-        ((tensorSheafUnit (twist 𝒮 a) (twist 𝒮 (b + c))).app U
+        ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 (b + c))).app U
           (p ⊗ₜ mulSection 𝒮 b c U q r)) =
       mulSection 𝒮 a (b + c) U p (mulSection 𝒮 b c U q r) := rfl
   refine hL.trans ((mulSection_assoc 𝒮 a b c U p q r).trans ?_)

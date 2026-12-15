@@ -51,15 +51,17 @@ The model of the derived category is a binder `[HasDerivedCategory.{w} (ModuleCa
 each of the three rings, not `HasDerivedCategory.standard`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### The derived base change commutes with the shift -/
 
@@ -162,3 +164,4 @@ end SingleDegree
 end RingTheory.TorIndependence
 
 end
+end Stacks

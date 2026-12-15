@@ -14,12 +14,13 @@ sheafification, sheafifies the sectionwise tensor complex, makes it functorial o
 differential graded modules, and builds the evaluation maps used for the tensor-Hom adjunction.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -851,3 +852,5 @@ private lemma tensorPresheafCochain_d
     tensorPresheafMap, tensorPresheafDifferential] using hd
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

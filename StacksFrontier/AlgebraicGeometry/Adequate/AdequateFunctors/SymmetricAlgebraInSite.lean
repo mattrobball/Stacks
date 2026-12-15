@@ -45,13 +45,15 @@ universe lift.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 
@@ -78,13 +80,14 @@ public theorem finiteType [Module.Finite R M] :
 end SymmetricAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of the symmetric algebra on a finitely generated module over a ring whose
 spectrum belongs to a big site again belongs to that big site. -/
 public theorem size_lt_cutoff_spec_symmetricAlgebra (τ : CoveringTopology) (B : BigSite.{u} τ)
     (A : Type u) [CommRing A] (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
-    (hA : (Spec (CommRingCat.of A)).size < cutoff τ B) :
-    (Spec (CommRingCat.of (SymmetricAlgebra A M))).size < cutoff τ B :=
+    (hA : (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) < cutoff τ B) :
+    (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (SymmetricAlgebra A M)))) < cutoff τ B :=
   have : Algebra.FiniteType A (SymmetricAlgebra A M) := SymmetricAlgebra.finiteType A M
   Scheme.size_Spec_lt_of_finiteType (aleph0_lt_cutoff' τ B) (cutoff_isStrongPrelimit τ B)
     A (SymmetricAlgebra A M) hA
@@ -92,3 +95,4 @@ public theorem size_lt_cutoff_spec_symmetricAlgebra (τ : CoveringTopology) (B :
 end AlgebraicGeometry
 
 end
+end Stacks

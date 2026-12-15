@@ -42,9 +42,11 @@ scalar actions competing.  The `A[σ]`-algebra structure on `B[σ]` is
 * [Stacks Project, Tag 0GGM](https://stacks.math.columbia.edu/tag/0GGM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 section
 
@@ -109,3 +111,4 @@ end
 end MvPolynomial
 
 end
+end Stacks

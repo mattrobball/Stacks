@@ -45,16 +45,18 @@ adjunction.
 * [Stacks Project, Tag 0F70](https://stacks.math.columbia.edu/tag/0F70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-  (U : SmallEtale B X hX) [IsOpenImmersion (B.inclusion.map U.obj.hom)] (Λ : Type v) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+  (U : SmallEtale B X hX) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)] (Λ : Type v) [Ring Λ]
 
 /-- Along an open immersion `U ⟶ X` the unit of the extension-by-zero adjunction is an
 isomorphism: an abelian étale sheaf on `U` is recovered from its extension by zero by
@@ -65,7 +67,7 @@ public theorem abelianExtensionByZeroAdjunction_unit_isIso
     IsIso ((abelianExtensionByZeroAdjunction B X hX U).unit.app F) := by
   have : Mono U.obj.hom := B.inclusion.mono_of_mono_map inferInstance
   have : IsIso (abelianExtensionByZeroAdjunction B X hX U).unit :=
-    Functor.isIso_unit_of_sheafPushforwardContinuous (smallEtalePostcompose B X hX U)
+    CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous (smallEtalePostcompose B X hX U)
       AddCommGrpCat.{u + 1} (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (SmallEtale.topology B X hX) (abelianExtensionByZeroAdjunction B X hX U)
   infer_instance
@@ -82,8 +84,8 @@ public theorem smallEtalePostcompose_hasPointwiseLeftKanExtension_of_isOpenImmer
   intro V
   by_cases h : Nonempty (V.unop ⟶ U)
   · let f := h.some
-    have hf : Etale (B.inclusion.map f.hom.left) := by
-      apply MorphismProperty.of_postcomp @Etale (W' := @Etale)
+    have hf : AlgebraicGeometry.Etale (B.inclusion.map f.hom.left) := by
+      apply MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale)
         _ (B.inclusion.map U.obj.hom) inferInstance
       simpa only [← Functor.map_comp, Over.w] using V.unop.property
     let T : SmallEtale B U.obj.left.obj U.obj.left.property := ⟨Over.mk f.hom.left, hf⟩
@@ -168,3 +170,4 @@ public def moduleOpenExtensionByZeroIso :
 end AlgebraicGeometry
 
 end
+end Stacks

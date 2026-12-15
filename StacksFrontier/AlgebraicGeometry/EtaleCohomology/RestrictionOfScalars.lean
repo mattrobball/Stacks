@@ -108,7 +108,7 @@ instance etaleModuleRestrictScalarsUniv_preservesFiniteColimits (X : Scheme.{u})
         (ModuleCat.restrictScalars.{max (u + 1) r} φ) :=
       Sheaf.preservesSheafification_of_adjunction _
         (ModuleCat.restrictCoextendScalarsAdj.{max (u + 1) r} φ)
-    Sheaf.preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
+    CategoryTheory.Sheaf.preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
       (ModuleCat.restrictScalars.{max (u + 1) r} φ)
 
 /-- **Restriction of coefficients on unbounded derived categories.**  The functor

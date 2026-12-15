@@ -104,8 +104,8 @@ theorem leftDerived_comparison_assoc_app
 
 section Fac
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -122,7 +122,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 /-- The canonical comparison of Stacks 06YY with its target written out as the composite
 `f^* ⋙ Qh` instead of through the abbreviation
 `Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackOnHomotopy`. -/
-noncomputable abbrev derivedPullbackComparison' (t : RingedToposHom X Z) :
+noncomputable abbrev derivedPullbackComparison' (t : AlgebraicGeometry.RingedToposHom X Z) :
     DerivedCategory.Qh ⋙ derivedPullback t ⟶
       t.toModulesHom.pullbackModules.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh :=
@@ -132,7 +132,7 @@ noncomputable abbrev derivedPullbackComparison' (t : RingedToposHom X Z) :
 compositor written out as `CategoryTheory.Functor.mapHomotopyCategoryCompIso` of the Stacks 03D6
 comparison. -/
 theorem derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
-    (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+    (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
     (K : HomotopyCategory (SheafOfModules.{w''}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)) (ComplexShape.up ℤ)) :
     (derivedPullbackCompComparison f g).app (DerivedCategory.Qh.obj K) ≫
@@ -140,7 +140,7 @@ theorem derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
       (derivedPullback f).map ((derivedPullbackComparison' g).app K) ≫
         (derivedPullbackComparison' f).app ((DerivedPushforward.pullbackMapHomotopy g).obj K) ≫
         DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          (RingedToposHom.pullbackModulesCompIso f g).symm (ComplexShape.up ℤ)).hom.app K) := by
+          (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm (ComplexShape.up ℤ)).hom.app K) := by
   have h0 := derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app f g K
   simp only [pullbackMapHomotopyCompIso] at h0
   exact h0
@@ -148,20 +148,20 @@ theorem derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
 /-- The characterization of the Stacks 0D6D comparison, transported along an identification of
 the composite `g ∘ f` with a third morphism `t`. -/
 theorem derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app_of_eq
-    (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (t : RingedToposHom X Z)
+    (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z) (t : AlgebraicGeometry.RingedToposHom X Z)
     (e : g.comp f = t)
     (K : HomotopyCategory (SheafOfModules.{w''}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)) (ComplexShape.up ℤ)) :
     (derivedPullbackCompComparison f g).app (DerivedCategory.Qh.obj K) ≫
-        (eqToHom (congrArg (fun m : RingedToposHom X Z => derivedPullback m) e)).app
+        (eqToHom (congrArg (fun m : AlgebraicGeometry.RingedToposHom X Z => derivedPullback m) e)).app
           (DerivedCategory.Qh.obj K) ≫
         (derivedPullbackComparison' t).app K =
       (derivedPullback f).map ((derivedPullbackComparison' g).app K) ≫
         (derivedPullbackComparison' f).app ((DerivedPushforward.pullbackMapHomotopy g).obj K) ≫
         DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          ((RingedToposHom.pullbackModulesCompIso f g).symm ≪≫
+          ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm ≪≫
             eqToIso (congrArg
-              (fun m : RingedToposHom X Z => m.toModulesHom.pullbackModules) e))
+              (fun m : AlgebraicGeometry.RingedToposHom X Z => m.toModulesHom.pullbackModules) e))
           (ComplexShape.up ℤ)).hom.app K) := by
   subst t
   simpa only [eqToIso_refl, Iso.trans_refl, eqToHom_refl, NatTrans.id_app, Category.id_comp,
@@ -172,8 +172,8 @@ end Fac
 
 section Cocycle
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}} {W : RingedSite.{u₃, v₃, w₃}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}} {W : AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})] [W.J.HasSheafCompose (forget RingCat.{w₃})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -190,7 +190,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify W.J AddCommGrpCat.{w₃}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{w₃}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
   [HasSheafify W.J (Type w₃)]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (h : RingedToposHom Z W)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z) (h : AlgebraicGeometry.RingedToposHom Z W)
 
 omit [HasSheafify W.J AddCommGrpCat.{w₃}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{w₃}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
@@ -198,33 +198,33 @@ omit [HasSheafify W.J AddCommGrpCat.{w₃}] [W.J.WEqualsLocallyBijective AddComm
 /-- **The cocycle identity for the underived compositor of Stacks 03D6, on the unbounded homotopy
 categories**, with both bracketings `h ∘ (g ∘ f)` and `(h ∘ g) ∘ f` identified with a morphism
 `t`. -/
-theorem pullbackMapHomotopyCompIso_assoc_of_eq (t : RingedToposHom X W)
+theorem pullbackMapHomotopyCompIso_assoc_of_eq (t : AlgebraicGeometry.RingedToposHom X W)
     (e : h.comp (g.comp f) = t) (e' : (h.comp g).comp f = t) :
     Functor.whiskerLeft (DerivedPushforward.pullbackMapHomotopy h)
           (Functor.mapHomotopyCategoryCompIso
-            (RingedToposHom.pullbackModulesCompIso f g).symm (ComplexShape.up ℤ)).hom ≫
+            (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm (ComplexShape.up ℤ)).hom ≫
         (Functor.mapHomotopyCategoryCompIso
-          ((RingedToposHom.pullbackModulesCompIso (g.comp f) h).symm ≪≫
+          ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (g.comp f) h).symm ≪≫
             eqToIso (congrArg
-              (fun m : RingedToposHom X W => m.toModulesHom.pullbackModules) e))
+              (fun m : AlgebraicGeometry.RingedToposHom X W => m.toModulesHom.pullbackModules) e))
           (ComplexShape.up ℤ)).hom =
       (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryCompIso
-              (RingedToposHom.pullbackModulesCompIso g h).symm (ComplexShape.up ℤ)).hom
+              (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso g h).symm (ComplexShape.up ℤ)).hom
             (DerivedPushforward.pullbackMapHomotopy f) ≫
           (Functor.mapHomotopyCategoryCompIso
-            ((RingedToposHom.pullbackModulesCompIso f (h.comp g)).symm ≪≫
+            ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f (h.comp g)).symm ≪≫
               eqToIso (congrArg
-                (fun m : RingedToposHom X W => m.toModulesHom.pullbackModules) e'))
+                (fun m : AlgebraicGeometry.RingedToposHom X W => m.toModulesHom.pullbackModules) e'))
             (ComplexShape.up ℤ)).hom :=
   mapHomotopyCategoryCompIso_assoc
-    (RingedToposHom.pullbackModulesCompIso g h).symm
-    (RingedToposHom.pullbackModulesCompIso f g).symm
-    ((RingedToposHom.pullbackModulesCompIso (g.comp f) h).symm ≪≫
-      eqToIso (congrArg (fun m : RingedToposHom X W => m.toModulesHom.pullbackModules) e))
-    ((RingedToposHom.pullbackModulesCompIso f (h.comp g)).symm ≪≫
-      eqToIso (congrArg (fun m : RingedToposHom X W => m.toModulesHom.pullbackModules) e'))
-    (RingedToposHom.pullbackModulesCompIso_assoc_of_eq f g h t e e') (ComplexShape.up ℤ)
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso g h).symm
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm
+    ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (g.comp f) h).symm ≪≫
+      eqToIso (congrArg (fun m : AlgebraicGeometry.RingedToposHom X W => m.toModulesHom.pullbackModules) e))
+    ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f (h.comp g)).symm ≪≫
+      eqToIso (congrArg (fun m : AlgebraicGeometry.RingedToposHom X W => m.toModulesHom.pullbackModules) e'))
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso_assoc_of_eq f g h t e e') (ComplexShape.up ℤ)
 
 end Cocycle
 

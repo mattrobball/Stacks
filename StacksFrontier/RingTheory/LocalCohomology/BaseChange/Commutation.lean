@@ -32,7 +32,7 @@ for every `K` in `D(A)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedTensor _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

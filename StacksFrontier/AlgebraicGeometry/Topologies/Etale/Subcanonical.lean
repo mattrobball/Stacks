@@ -52,11 +52,13 @@ morphisms of schemes along an étale covering; it is not derived from the statem
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigEtaleSite
 
@@ -84,13 +86,13 @@ The inclusion `Sch_κ ⥤ Sch` is fully faithful and preserves fibre products, a
 étale covering family becomes an fppf covering family of schemes, so this is Mathlib's
 subcanonicality of the fppf topology on all schemes transported along the inclusion. -/
 instance subcanonical_topology (B : BigEtaleSite.{u}) : B.topology.Subcanonical :=
-  B.precoverage.subcanonical_toGrothendieck_of_fullyFaithful Scheme.fppfPrecoverage
+  (CategoryTheory.Precoverage.subcanonical_toGrothendieck_of_fullyFaithful B.precoverage AlgebraicGeometry.Scheme.fppfPrecoverage
     B.inclusion
     (fun _ _ hR => by
       obtain ⟨_, rfl, hE⟩ := hR
       have h := Scheme.etalePrecoverage_le_fppfPrecoverage _ hE.etale
       rwa [PreZeroHypercover.presieve₀_map] at h)
-    B.exists_mem_precoverage_factorsThruAlong
+    B.exists_mem_precoverage_factorsThruAlong)
 
 /-- A representable presheaf on the underlying category of a big étale site is a sheaf.
 
@@ -105,7 +107,7 @@ end BigEtaleSite
 
 namespace BigEtaleOver
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The localization at a contained scheme `S` of the topology of a big étale site is
 subcanonical.
@@ -124,3 +126,4 @@ theorem isSheaf_yoneda_obj (X : CategoryTheory.Over (B.obj S hS)) :
 end BigEtaleOver
 
 end AlgebraicGeometry
+end Stacks

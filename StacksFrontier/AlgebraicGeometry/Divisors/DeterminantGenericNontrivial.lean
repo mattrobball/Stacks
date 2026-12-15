@@ -43,15 +43,17 @@ assertions.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -59,7 +61,7 @@ variable {X : Scheme.{u}}
 nontrivial**, for a module which is finite locally free of rank `r` over a nonempty open of an
 integral scheme. The stalk is `r`-dimensional over the function field, so its `r`-th exterior
 power is one-dimensional, hence nonzero and reflexive. -/
-theorem nontrivial_dual_dual_exteriorPower_stalk_genericPoint [IsIntegral X]
+theorem nontrivial_dual_dual_exteriorPower_stalk_genericPoint [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U) :
     Nontrivial (Module.Dual (ringStalk X.sheaf (genericPoint X))
@@ -84,7 +86,7 @@ theorem nontrivial_dual_dual_exteriorPower_stalk_genericPoint [IsIntegral X]
 nontrivial**, for `F` finite locally free of rank `r` over a nonempty open. This is the
 nontriviality hypothesis of
 `AlgebraicGeometry.Scheme.Modules.detMap_ne_zero_of_surjective_of_ker_le_torsion`. -/
-theorem nontrivial_modStalk_det_genericPoint [IsIntegral X]
+theorem nontrivial_modStalk_det_genericPoint [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U)
     [(exteriorPower F (r : ℤ)).IsFinitePresentation]
@@ -96,3 +98,4 @@ theorem nontrivial_modStalk_det_genericPoint [IsIntegral X]
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

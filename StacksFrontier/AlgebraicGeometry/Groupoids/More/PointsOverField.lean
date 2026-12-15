@@ -45,7 +45,8 @@ source and target morphisms of the restricted arrow scheme.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -267,3 +268,4 @@ public theorem exists_isIso_source_target_over_isAlgClosed {S : Scheme.{u}} {k :
   · exact isIso_residueFieldMap_of_comp_eq hqt _
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

@@ -59,6 +59,7 @@ the domain. No Ext vanishing is used.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -351,3 +352,4 @@ public lemma adequate_hasWeightOneCoproduct
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

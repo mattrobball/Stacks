@@ -91,7 +91,7 @@ section Adjunctions
 
 /-- The inverse image `a^{-1} : Ab(X) ⥤ Ab(U_Zar)` of the augmentation of Stacks 09W4. -/
 abbrev qcZariskiAbelianInverseImage :=
-  Sites.abelianInverseImage (qcZariskiAugmentation S X U a)
+  CategoryTheory.Sites.abelianInverseImage (qcZariskiAugmentation S X U a)
 
 /-- The direct image `a_* : Ab(U_Zar) ⥤ Ab(X)` of the augmentation of Stacks 09W4. -/
 abbrev qcZariskiAbelianDirectImage :=
@@ -118,7 +118,7 @@ abbrev qcSmallComparisonAbelianDirectImage :=
 
 /-- The adjunction `h^{-1} ⊣ h_*` on abelian sheaves. -/
 abbrev qcSmallComparisonAbelianAdjunction :
-    Sites.abelianInverseImage (qcSmallComparisonMorphism S X U a) ⊣
+    CategoryTheory.Sites.abelianInverseImage (qcSmallComparisonMorphism S X U a) ⊣
       qcSmallComparisonAbelianDirectImage S X U a :=
   abelianInverseImageAdjRestriction (qcSmallComparisonFunctor S X U a)
     (SimplicialOpen.grothendieckTopology (qcSimplicialSpace S U)) (qcSmallTotalTopology S X U a)
@@ -142,7 +142,7 @@ abbrev qcSmallBottomAbelianDirectImage :=
 
 /-- The adjunction `h₋₁^{-1} ⊣ h₋₁,*` on abelian sheaves. -/
 abbrev qcSmallBottomAbelianAdjunction :
-    Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⊣ qcSmallBottomAbelianDirectImage S X :=
+    CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⊣ qcSmallBottomAbelianDirectImage S X :=
   haveI := isRightAdjoint_qcSmallOpensFunctor_sheafPushforwardContinuous.{u, w, u} S X
   abelianInverseImageAdjRestriction (qcSmallOpensFunctor S X)
     (Opens.grothendieckTopology X.obj.obj) (S.qcSite.smallOverTopology X)
@@ -177,12 +177,12 @@ instance isRightAdjoint_totalForget_sheafPushforwardContinuous :
 
 /-- **Stacks 0DAF on abelian sheaves, inverse images**: `h^{-1} a^{-1} ≅ a_qc^{-1} h₋₁^{-1}`. -/
 def qcComparisonSquareAbelianInverseImageIso :
-    qcZariskiAbelianInverseImage S X U a ⋙ Sites.abelianInverseImage
+    qcZariskiAbelianInverseImage S X U a ⋙ CategoryTheory.Sites.abelianInverseImage
         (qcSmallComparisonMorphism S X U a) ≅
-      Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
+      CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
         qcAugmentationAbelianInverseImage S X U a :=
   StacksTag03LR.abelianInverseImageSquareIso _ _ _ _ (qcComparisonSquareInverseImageIso S X U a) ≪≫
-    Functor.isoWhiskerLeft _ (Sites.abelianInverseImageIsoSheafPushforwardContinuous
+    Functor.isoWhiskerLeft _ (CategoryTheory.Sites.abelianInverseImageIsoSheafPushforwardContinuous
       (totalForget (qcSmallHypercover S X U a)) (qcSmallTotalTopology S X U a)
       (S.qcSite.smallOverTopology X) (qcAugmentationMorphism S X U a) (Iso.refl _))
 
@@ -279,7 +279,7 @@ instance qcDegreeAbelianRestriction_preservesInjectiveObjects :
         (qcSmallTotalTopology S X U a)).PreservesInjectiveObjects := by
     intro K' hK _
     subst hK
-    exact SimplicialSiteSituation.preservesInjectiveObjects_componentRestrictionAb
+    exact CategoryTheory.SimplicialSiteSituation.preservesInjectiveObjects_componentRestrictionAb
       (qcTotalSituation S X U a) n.unop
   exact key _ (componentTopology_eq (S.qcSite.smallOverTopology X) (qcSmallHypercover S X U a)
     n.unop)
@@ -317,7 +317,7 @@ instance qcSmallDegreeForget_isContinuous :
 abbrev qcSmallDegreeAbelianSheafEquivalence :
     Sheaf (qcSmallDegreeTopology S X U a n) AddCommGrpCat.{u} ≌
       Sheaf (S.qcSite.smallOverTopology (U.obj n)) AddCommGrpCat.{u} :=
-  SimplicialOver.componentSheafEquivalence (qcSmallSimplicialObject S U)
+  CategoryTheory.SimplicialOver.componentSheafEquivalence (qcSmallSimplicialObject S U)
     (qcSmallAugmentation S X U a) S.qcSite.smallPretopology.toGrothendieck n
 
 /-- The direct image of the comparison of degree `n` is the identification of the degree-`n` topos
@@ -339,11 +339,11 @@ theorem isZero_rightDerived_qcSmallComparisonDegreeAbelianDirectImage
     (F : Sheaf (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}) (p : ℕ) (hp : 0 < p) :
     IsZero (((qcSmallComparisonDegreeAbelianDirectImage S X U a n).rightDerived p).obj
       ((qcDegreeAbelianRestriction S X U a n).obj ((qcAugmentationAbelianInverseImage S X U a).obj
-        ((Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)))) := by
+        ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)))) := by
   let E := qcSmallDegreeAbelianSheafEquivalence S X U a n
-  let N := (Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F
+  let N := (CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F
   have : E.functor.Additive := Functor.additive_of_preserves_binary_products _
-  have e₁ := Functor.rightDerivedIsoOfSquare E.functor
+  have e₁ := CategoryTheory.Functor.rightDerivedIsoOfSquare E.functor
     (qcSmallComparisonDegreeAbelianDirectImage S X U a n)
     (qcSmallBottomAbelianDirectImage S (U.obj n)) (𝟭 _)
     (Functor.rightUnitor _ ≪≫ (qcSmallComparisonDegreeAbelianPushforwardIso S X U a n).symm) p
@@ -353,7 +353,7 @@ theorem isZero_rightDerived_qcSmallComparisonDegreeAbelianDirectImage
         qcSmallDegreeForget S X U a n) AddCommGrpCat.{u}
     (qcSmallDegreeTopology S X U a n) (qcSmallTotalTopology S X U a)
     (S.qcSite.smallOverTopology X)).app N
-  have e₃ := (SimplicialOver.sliceForgetCompComponentSheafEquivalenceIso
+  have e₃ := (CategoryTheory.SimplicialOver.sliceForgetCompComponentSheafEquivalenceIso
     (qcSmallSimplicialObject S U) (qcSmallAugmentation S X U a)
     S.qcSite.smallPretopology.toGrothendieck n).app N
   have e₄ := ((qcSmallComparisonSquareAbIso S (a.app n)).app F).symm
@@ -371,11 +371,11 @@ theorem isZero_rightDerived_qcSmallComparisonAbelianDirectImage
     (F : Sheaf (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}) (p : ℕ) (hp : 0 < p) :
     IsZero (((qcSmallComparisonAbelianDirectImage S X U a).rightDerived p).obj
       ((qcAugmentationAbelianInverseImage S X U a).obj
-        ((Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F))) := by
+        ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F))) := by
   apply isZero_of_isZero_levelFunctor_sheafPushforwardContinuous_obj
   intro n
   exact (isZero_rightDerived_qcSmallComparisonDegreeAbelianDirectImage S X U a n F p hp).of_iso
-    ((Functor.rightDerivedIsoOfSquare (qcDegreeAbelianRestriction S X U a n)
+    ((CategoryTheory.Functor.rightDerivedIsoOfSquare (qcDegreeAbelianRestriction S X U a n)
       (qcSmallComparisonAbelianDirectImage S X U a)
       (qcSmallComparisonDegreeAbelianDirectImage S X U a n) (qcLevelAbelianRestriction S U n)
       (qcLevelAbelianSquareIso S X U a n) p).app _)
@@ -425,7 +425,7 @@ instance qcSmallComparisonAbelianDirectImage_additive :
 /-- The direct image `h_*` on abelian sheaves preserves injective objects. -/
 instance qcSmallComparisonAbelianDirectImage_preservesInjectiveObjects :
     (qcSmallComparisonAbelianDirectImage S X U a).PreservesInjectiveObjects :=
-  haveI := (Sites.abelianInverseImage_exact (qcSmallComparisonMorphism S X U a)).1
+  haveI := (CategoryTheory.Sites.abelianInverseImage_exact (qcSmallComparisonMorphism S X U a)).1
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (qcSmallComparisonAbelianAdjunction S X U a)
 
@@ -445,7 +445,7 @@ instance qcAugmentationAbelianDirectImage_additive :
 instance qcAugmentationAbelianDirectImage_preservesInjectiveObjects :
     (qcAugmentationAbelianDirectImage S X U a).PreservesInjectiveObjects :=
   haveI : PreservesFiniteLimits (qcAugmentationAbelianInverseImage S X U a) :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _
       (totalForget (qcSmallHypercover S X U a)) AddCommGrpCat.{u}
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (qcAugmentationAbelianAdjunction S X U a)
@@ -464,7 +464,7 @@ theorem isZero_rightDerived_qcZariskiAbelianDirectImage
     S.qcSite.isHypercoveringAugmentation_smallAugmentation U a h
   have : IsIso (qcAugmentationAbelianAdjunction S X U a).unit :=
     isIso_abelianUnit_augmented' _ _ _ hK
-  let N := (Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F
+  let N := (CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F
   let M := (qcAugmentationAbelianInverseImage S X U a).obj N
   have eG : (qcZariskiAbelianInverseImage S X U a).obj F ≅
       (qcSmallComparisonAbelianDirectImage S X U a).obj M :=
@@ -480,7 +480,7 @@ theorem isZero_rightDerived_qcZariskiAbelianDirectImage
       qcZariskiAbelianDirectImage S X U a).Additive := inferInstance
   have hA₂ : (qcAugmentationAbelianDirectImage S X U a ⋙
       qcSmallBottomAbelianDirectImage S X).Additive := inferInstance
-  have e₄ := (@Functor.rightDerivedIsoOfNatIso _ _ _ _ _ _ _ _ _ hA₁ hA₂
+  have e₄ := (@CategoryTheory.Functor.rightDerivedIsoOfNatIso _ _ _ _ _ _ _ _ _ hA₁ hA₂
     (qcComparisonSquareAbelianDirectImageIso S X U a).symm q).app M
   have e₅ := Stacks.RightDerivedComp.objIso (qcAugmentationAbelianDirectImage S X U a)
     (injectiveResolution M)
@@ -518,7 +518,7 @@ object of `LC` with an augmentation `a : U → X` which is a proper hypercoverin
 sheaf on `X` and `q > 0`, `R^q a_*(a^{-1}F) = 0`, where `a : Sh(U_Zar) → Sh(X)` is the morphism of
 topoi of Stacks 09W4. -/
 theorem isZero_rightDerived_abelianDirectImage_of_isHypercovering
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (F : Sheaf (Opens.grothendieckTopology (locallyQuasiCompactHausdorffToTop.obj X))
       AddCommGrpCat.{u}) (q : ℕ) (hq : 0 < q) :
     IsZero (((abelianDirectImage Y X a).rightDerived q).obj ((abelianInverseImage Y X a).obj F)) :=
@@ -554,7 +554,7 @@ By Leray's acyclicity lemma (Stacks 015E) the statement reduces to the underived
 the source through the diagram of Stacks 0DAF; see the module documentation. -/
 @[stacks 09XS]
 theorem isIso_derivedAdjunction_unit_app_of_isHypercovering
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (K : DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology
       (locallyQuasiCompactHausdorffToTop.obj X)) AddCommGrpCat.{u})) :
     IsIso ((derivedAdjunction Y X a).unit.app K) :=

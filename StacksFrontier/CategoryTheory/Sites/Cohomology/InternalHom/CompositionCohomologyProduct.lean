@@ -125,59 +125,59 @@ universe u
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- `⊗_O` is additive in its first variable. -/
-local instance sheafTensorAdditive' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sheafTensorAdditive' :
     (_root_.Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive :=
   _root_.Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} (J := X.J) X.O
 
 /-- `ℱ ⊗_O -` is additive. -/
-local instance sheafTensorObjAdditive'
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sheafTensorObjAdditive'
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     ((_root_.Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive :=
   _root_.Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} (J := X.J) X.O A
 
 /-- The monoidal structure on `Mod(O)` whose tensor product is `⊗_O`. -/
-local instance monoidalSite' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalSite' :
     MonoidalCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  SheafOfModules.monoidalCategorySheafTensor (J := X.J) X.O
+  Stacks.SheafOfModules.monoidalCategorySheafTensor (J := X.J) X.O
 
 /-- `⊗_O` is symmetric. -/
-local instance symmetricSite' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.symmetricSite' :
     SymmetricCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  SheafOfModules.symmetricCategorySheafTensor (J := X.J) X.O
+  Stacks.SheafOfModules.symmetricCategorySheafTensor (J := X.J) X.O
 
 /-- `⊗_O` is bilinear on morphisms. -/
-local instance monoidalPreadditiveSite' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalPreadditiveSite' :
     MonoidalPreadditive (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  SheafOfModules.monoidalPreadditiveSheafTensor (J := X.J) X.O
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor (J := X.J) X.O
 
 /-- `Mod(O)` is monoidal closed. -/
-local instance monoidalClosedSite' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalClosedSite' :
     MonoidalClosed (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  SheafOfModules.monoidalClosedSheafTensor (J := X.J) X.O
+  Stacks.SheafOfModules.monoidalClosedSheafTensor (J := X.J) X.O
 
 /-- `- ⊗_O 𝒢` commutes with colimits. -/
-local instance preservesColimitTensorRightSite' {T : Type*} [Category T]
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesColimitTensorRightSite' {T : Type*} [Category T]
     (F : T ⥤ SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     PreservesColimit F (tensorRight N) :=
-  SheafOfModules.preservesColimit_tensorRight_sheafTensor (J := X.J) X.O F N
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor (J := X.J) X.O F N
 
 /-- `- ⊗_O 𝒢` commutes with finite colimits. -/
-local instance preservesFiniteColimitsTensorRightSite'
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsTensorRightSite'
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     PreservesFiniteColimits (tensorRight N) where
   preservesFiniteColimits _ := ⟨fun {_} => inferInstance⟩
 
 /-- `𝒢 ⊗_O -` commutes with finite colimits: the symmetry identifies it with `- ⊗_O 𝒢`. -/
-local instance preservesFiniteColimitsTensorLeftSite'
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsTensorLeftSite'
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     PreservesFiniteColimits (tensorLeft N) :=
   preservesFiniteColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight N).symm
@@ -187,25 +187,25 @@ additive, at the spelling in which the total-complex comparison is stated. The u
 site and of the sections of `O` coincide, so instance search would have to solve
 `max ?u ?v =?= u` with both unknown; this is a named local instance for the same reason as the
 monoidal ones above. -/
-local instance sheafificationAdditive' :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sheafificationAdditive' :
     (Stacks.SheafOfModules.Tensor.sheafification.{u, u, u, u} X.O).Additive :=
   Stacks.SheafOfModules.Tensor.sheafification_additive X.O
 
 /-- The unit of the sheafification inside `⊗_O` is natural, on sections: the sheafification of a
 morphism of presheaves of modules agrees with it on sections coming from the presheaf level. -/
-private lemma sheafificationForgetAdjunction_unit_naturality_apply
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sheafificationForgetAdjunction_unit_naturality_apply
     {P Q : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj} (h : P ⟶ Q)
     (U : X.Cᵒᵖ) (x : P.obj U) :
     ((Stacks.SheafOfModules.Tensor.sheafification X.O).map h).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app P).app U x) =
       ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app Q).app U
         (h.app U x) :=
-  PresheafOfModules.hom_congr_apply'
+  Stacks.PresheafOfModules.hom_congr_apply'
     ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.naturality h).symm U x
 
 /-- The comparison `Stacks.SheafOfModules.Tensor.sheafification_def` of the sheafification
 inside `⊗_O` with Mathlib's carries the unit of the one to the unit of the other. -/
-private lemma unit_comp_map_eqToHom_sheafification_def_app
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.unit_comp_map_eqToHom_sheafification_def_app
     (P : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
     (Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.O).unit.app P ≫
         (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
@@ -222,7 +222,7 @@ private lemma unit_comp_map_eqToHom_sheafification_def_app
 
 /-- The comparison `Stacks.SheafOfModules.Tensor.sheafification_def`, on a section coming from
 the presheaf level: it sends the unit of the sheafification inside `⊗_O` to Mathlib's unit. -/
-private lemma eqToHom_sheafification_def_app_unit_apply
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.eqToHom_sheafification_def_app_unit_apply
     (P : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
     (U : X.Cᵒᵖ) (x : P.obj U) :
     ((eqToHom (Stacks.SheafOfModules.Tensor.sheafification_def X.O)).app P).val.app U
@@ -230,20 +230,20 @@ private lemma eqToHom_sheafification_def_app_unit_apply
       ((PresheafOfModules.sheafificationAdjunction
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).unit.app P).app U x := by
   rw [Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply]
-  exact PresheafOfModules.hom_congr_apply' (unit_comp_map_eqToHom_sheafification_def_app X P) U x
+  exact Stacks.PresheafOfModules.hom_congr_apply' (Stacks.AlgebraicGeometry.RingedSite.unit_comp_map_eqToHom_sheafification_def_app X P) U x
 
 /-- The composition morphism of internal Hom complexes of Stacks 0A91, read on the total tensor
 product of `SheafHom^•(L, M)` and `SheafHom^•(K, L)` in the spelling
 `HomologicalComplex.tensorObj` that the cohomology product uses. The only content is the
 identification `AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex` of the two total
 tensor complexes. -/
-def compositionTotalMap
+def _root_.Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    HomologicalComplex.tensorObj (sheafHomComplex X L M).obj (sheafHomComplex X K L).obj ⟶
-      (sheafHomComplex X K M).obj :=
-  (tensorTotalIsoTensorComplex X (sheafHomComplex X L M).obj
-        (sheafHomComplex X K L).obj).inv ≫
-    compositionMap X K L M
+    HomologicalComplex.tensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj :=
+  (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj).inv ≫
+    Stacks.AlgebraicGeometry.RingedSite.compositionMap X K L M
 
 /-- **The composition pairing on the cohomology sheaves of internal Hom complexes.** It is the
 product induced by tensoring cocycles, followed by the map that the composition morphism of
@@ -253,32 +253,32 @@ internal Hom complexes of Stacks 0A91 induces on cohomology,
 
 The diagonal instance `K = L = M = P` is the composition product on the cohomology sheaves of
 `SheafHom^•(P, P)` that `AlgebraicGeometry.RingedSite.homologyGradedAlgebra` is built from. -/
-def homologyComposition
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homologyComposition
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (i j : ℤ) :
-    (sheafHomComplex X L M).obj.homology i ⊗ (sheafHomComplex X K L).obj.homology j ⟶
-      (sheafHomComplex X K M).obj.homology (i + j) :=
-  CochainComplex.tensorHomology (sheafHomComplex X L M).obj (sheafHomComplex X K L).obj i j ≫
-    HomologicalComplex.homologyMap (compositionTotalMap X K L M) (i + j)
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homology i ⊗ (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homology j ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.homology (i + j) :=
+  Stacks.CochainComplex.tensorHomology (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j ≫
+    HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M) (i + j)
 
 /-- **The defining property of the composition pairing on cohomology:** it sends the tensor of
 the classes of two cocycles to the class of their composite, the composite being taken by the
 composition morphism of internal Hom complexes of Stacks 0A91. -/
-theorem homologyπ_homologyComposition
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyπ_homologyComposition
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (i j : ℤ) :
-    ((sheafHomComplex X L M).obj.homologyπ i ⊗ₘ
-          (sheafHomComplex X K L).obj.homologyπ j) ≫ homologyComposition X K L M i j =
-      CochainComplex.tensorCycles (sheafHomComplex X L M).obj
-          (sheafHomComplex X K L).obj i j ≫
-        (HomologicalComplex.tensorObj (sheafHomComplex X L M).obj
-            (sheafHomComplex X K L).obj).homologyπ (i + j) ≫
-          HomologicalComplex.homologyMap (compositionTotalMap X K L M) (i + j) :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ i ⊗ₘ
+          (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ j) ≫ Stacks.AlgebraicGeometry.RingedSite.homologyComposition X K L M i j =
+      Stacks.CochainComplex.tensorCycles (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+          (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j ≫
+        (HomologicalComplex.tensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+            (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj).homologyπ (i + j) ≫
+          HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M) (i + j) :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg
-          (fun z => z ≫ HomologicalComplex.homologyMap (compositionTotalMap X K L M) (i + j))
-          (CochainComplex.homologyπ_tensorHomology (sheafHomComplex X L M).obj
-            (sheafHomComplex X K L).obj i j)).trans
+          (fun z => z ≫ HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M) (i + j))
+          (Stacks.CochainComplex.homologyπ_tensorHomology (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+            (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j)).trans
       (Category.assoc _ _ _))
 
 /-- **The composition pairing on cohomology, as a bilinear map on local sections.** This is the
@@ -289,18 +289,18 @@ out of a tensor product.
 The sheaf tensor product is the sheafification of the objectwise one, so a morphism out of it
 restricts along the unit of the sheafification adjunction to a morphism out of the objectwise
 tensor product, and `PresheafOfModules.toBilinear` reads that off as a bilinear map. -/
-def homologyMul
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (i j : ℤ) :
     _root_.Stacks.BilinearMap
-      ((sheafHomComplex X L M).obj.homology i).val
-      ((sheafHomComplex X K L).obj.homology j).val
-      ((sheafHomComplex X K M).obj.homology (i + j)).val :=
-  PresheafOfModules.toBilinear
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homology i).val
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homology j).val
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.homology (i + j)).val :=
+  Stacks.PresheafOfModules.toBilinear
     ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-        (((sheafHomComplex X L M).obj.homology i).val ⊗
-          ((sheafHomComplex X K L).obj.homology j).val) ≫
-      (homologyComposition X K L M i j).val)
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homology i).val ⊗
+          ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homology j).val) ≫
+      (Stacks.AlgebraicGeometry.RingedSite.homologyComposition X K L M i j).val)
 
 section Summand
 
@@ -309,34 +309,34 @@ variable
 
 /-- The presheaf-level double complex of tensor products whose two totalisations are the two
 spellings of the total tensor product of `SheafHom^•(L, M)` and `SheafHom^•(K, L)`. -/
-abbrev tensorPairBicomplex :=
-  presheafTensorBicomplex X (sheafHomComplex X L M).obj (sheafHomComplex X K L).obj
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex :=
+  Stacks.AlgebraicGeometry.RingedSite.presheafTensorBicomplex X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj
 
 /-- The summand inclusion of the total tensor product, in the bicomplex spelling in which the
 comparison of the two total complexes is stated. It is the monoidal summand inclusion
 `HomologicalComplex.ιTensorObj`. -/
-abbrev ιTensorPair (i j : ℤ) :=
-  (HomologicalComplex₂.TotalMap.mapBicomplex
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.ιTensorPair (i j : ℤ) :=
+  (Stacks.HomologicalComplex₂.TotalMap.mapBicomplex
       (Stacks.SheafOfModules.Tensor.sheafification X.O)
-      (tensorPairBicomplex X K L M)).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl
+      (Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex X K L M)).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl
 
 /-- The monoidal summand inclusion `HomologicalComplex.ιTensorObj` of the total tensor product
 is `ιTensorPair`. -/
-theorem ιTensorObj_eq_ιTensorPair (i j : ℤ) :
-    HomologicalComplex.ιTensorObj (sheafHomComplex X L M).obj
-        (sheafHomComplex X K L).obj i j (i + j) rfl =
-      ιTensorPair X K L M i j :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ιTensorObj_eq_ιTensorPair (i j : ℤ) :
+    HomologicalComplex.ιTensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j (i + j) rfl =
+      Stacks.AlgebraicGeometry.RingedSite.ιTensorPair X K L M i j :=
   rfl
 
 /-- In each degree, `compositionTotalMap` is the comparison of the two total tensor complexes,
 `HomologicalComplex₂.TotalMap.totalMapf`, followed by `compositionMap`. -/
-theorem compositionTotalMap_f (n : ℤ) :
-    (compositionTotalMap X K L M).f n =
-      HomologicalComplex₂.TotalMap.totalMapf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap_f (n : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M).f n =
+      Stacks.HomologicalComplex₂.TotalMap.totalMapf
           (Stacks.SheafOfModules.Tensor.sheafification X.O)
-          (tensorPairBicomplex X K L M) n ≫
+          (Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex X K L M) n ≫
         (eqToHom (Stacks.SheafOfModules.Tensor.sheafification_def X.O)).app _ ≫
-          (compositionMap X K L M).f n :=
+          (Stacks.AlgebraicGeometry.RingedSite.compositionMap X K L M).f n :=
   rfl
 
 /-- On the degree-`(i, j)` summand, the composition morphism read on the total tensor product is
@@ -345,29 +345,29 @@ the sheafification of the presheaf-level summand inclusion, followed by the comp
 Mathlib's and by the composition morphism of Stacks 0A91. This is the summand compatibility of
 the comparison of the two total tensor complexes, which is
 `HomologicalComplex₂.TotalMap.ι_totalMapf`. -/
-theorem ι_compositionTotalMap (i j : ℤ) :
-    ιTensorPair X K L M i j ≫ (compositionTotalMap X K L M).f (i + j) =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ι_compositionTotalMap (i j : ℤ) :
+    Stacks.AlgebraicGeometry.RingedSite.ιTensorPair X K L M i j ≫ (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M).f (i + j) =
       (Stacks.SheafOfModules.Tensor.sheafification X.O).map
-          ((tensorPairBicomplex X K L M).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl) ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex X K L M).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl) ≫
         (eqToHom (Stacks.SheafOfModules.Tensor.sheafification_def X.O)).app _ ≫
-          (compositionMap X K L M).f (i + j) := by
-  rw [compositionTotalMap_f]
-  exact HomologicalComplex₂.TotalMap.ι_totalMapf_assoc
+          (Stacks.AlgebraicGeometry.RingedSite.compositionMap X K L M).f (i + j) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap_f]
+  exact Stacks.HomologicalComplex₂.TotalMap.ι_totalMapf_assoc
     (Stacks.SheafOfModules.Tensor.sheafification X.O)
-    (tensorPairBicomplex X K L M) (i + j) i j rfl _
+    (Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex X K L M) (i + j) i j rfl _
 
 /-- **The local pure tensor in the degree-`(i, j)` summand of the total tensor product of
 `SheafHom^•(L, M)` and `SheafHom^•(K, L)`.** These sections generate the total tensor product,
 and they are what the cohomology pairing is computed on. -/
-def tensorPairSection (i j : ℤ) (U : X.C)
-    (β : ((sheafHomComplex X L M).obj.X i).val.obj (op U))
-    (γ : ((sheafHomComplex X K L).obj.X j).val.obj (op U)) :
-    ((HomologicalComplex.tensorObj (sheafHomComplex X L M).obj
-      (sheafHomComplex X K L).obj).X (i + j)).val.obj (op U) :=
-  (ιTensorPair X K L M i j).val.app (op U)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.tensorPairSection (i j : ℤ) (U : X.C)
+    (β : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.X i).val.obj (op U))
+    (γ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.X j).val.obj (op U)) :
+    ((HomologicalComplex.tensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj).X (i + j)).val.obj (op U) :=
+  (Stacks.AlgebraicGeometry.RingedSite.ιTensorPair X K L M i j).val.app (op U)
     (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-        (((sheafHomComplex X L M).obj.X i).val ⊗
-          ((sheafHomComplex X K L).obj.X j).val)).app (op U)
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.X i).val ⊗
+          ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.X j).val)).app (op U)
       (β ⊗ₜ[X.O.obj.obj (op U)] γ))
 
 /-- **The composition morphism sends a local pure tensor of the total tensor product to the
@@ -379,36 +379,36 @@ naturality of the sheafification unit, the comparison of the units of the sheafi
 `⊗_O` and of Mathlib's, and the characterisation
 `AlgebraicGeometry.RingedSite.compositionMap_tensorTotalSection` of the composition morphism on
 local pure tensors. -/
-theorem compositionTotalMap_tensorPairSection (i j : ℤ) (U : X.C)
-    (β : ((sheafHomComplex X L M).obj.X i).val.obj (op U))
-    (γ : ((sheafHomComplex X K L).obj.X j).val.obj (op U)) :
-    ((compositionTotalMap X K L M).f (i + j)).val.app (op U)
-        (tensorPairSection X K L M i j U β γ) =
-      compositionSection X U i j (i + j) rfl β γ :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap_tensorPairSection (i j : ℤ) (U : X.C)
+    (β : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.X i).val.obj (op U))
+    (γ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.X j).val.obj (op U)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M).f (i + j)).val.app (op U)
+        (Stacks.AlgebraicGeometry.RingedSite.tensorPairSection X K L M i j U β γ) =
+      Stacks.AlgebraicGeometry.RingedSite.compositionSection X U i j (i + j) rfl β γ :=
   (congrArg
       (fun z => (SheafOfModules.Hom.val z).app (op U)
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-            (((sheafHomComplex X L M).obj.X i).val ⊗
-              ((sheafHomComplex X K L).obj.X j).val)).app (op U)
+            (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.X i).val ⊗
+              ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.X j).val)).app (op U)
           (β ⊗ₜ[X.O.obj.obj (op U)] γ)))
-      (ι_compositionTotalMap X K L M i j)).trans
+      (Stacks.AlgebraicGeometry.RingedSite.ι_compositionTotalMap X K L M i j)).trans
     ((congrArg
-        (fun y => ((compositionMap X K L M).f (i + j)).val.app (op U)
+        (fun y => ((Stacks.AlgebraicGeometry.RingedSite.compositionMap X K L M).f (i + j)).val.app (op U)
           (((eqToHom (Stacks.SheafOfModules.Tensor.sheafification_def X.O)).app _).val.app
             (op U) y))
-        (sheafificationForgetAdjunction_unit_naturality_apply X
-          ((tensorPairBicomplex X K L M).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl) (op U)
+        (Stacks.AlgebraicGeometry.RingedSite.sheafificationForgetAdjunction_unit_naturality_apply X
+          ((Stacks.AlgebraicGeometry.RingedSite.tensorPairBicomplex X K L M).ιTotal (ComplexShape.up ℤ) i j (i + j) rfl) (op U)
           (β ⊗ₜ[X.O.obj.obj (op U)] γ))).trans
       ((congrArg
-          (fun y => ((compositionMap X K L M).f (i + j)).val.app (op U) y)
-          (eqToHom_sheafification_def_app_unit_apply X _ (op U) _)).trans
-        (compositionMap_tensorTotalSection X K L M U i j β γ)))
+          (fun y => ((Stacks.AlgebraicGeometry.RingedSite.compositionMap X K L M).f (i + j)).val.app (op U) y)
+          (Stacks.AlgebraicGeometry.RingedSite.eqToHom_sheafification_def_app_unit_apply X _ (op U) _)).trans
+        (Stacks.AlgebraicGeometry.RingedSite.compositionMap_tensorTotalSection X K L M U i j β γ)))
 
 /-- **The tensor product of two morphisms, on a local pure tensor.** The sheaf tensor product is
 the sheafification of the objectwise one and the re-seated whiskerings are the sheafifications of
 the objectwise whiskerings, so `⊗ₘ` acts on a local pure tensor by acting on its two factors.
 This holds for `⊗ₘ` but *not* for the associator; see the implementation notes. -/
-theorem tensorHom_pureSection
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorHom_pureSection
     {M N M' N' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : M ⟶ M')
     (g : N ⟶ N') (U : X.Cᵒᵖ) (a : M.val.obj U) (b : N.val.obj U) :
     ((f ⊗ₘ g).val.app U)
@@ -419,87 +419,87 @@ theorem tensorHom_pureSection
         ((f.val.app U a) ⊗ₜ[X.O.obj.obj U] (g.val.app U b)) := by
   rw [MonoidalCategory.tensorHom_def]
   exact (congrArg (fun y => ((M' ◁ g).val.app U) y)
-      (sheafificationForgetAdjunction_unit_naturality_apply X (f.val ▷ N.val) U
+      (Stacks.AlgebraicGeometry.RingedSite.sheafificationForgetAdjunction_unit_naturality_apply X (f.val ▷ N.val) U
         (a ⊗ₜ[X.O.obj.obj U] b))).trans
-    (sheafificationForgetAdjunction_unit_naturality_apply X (M'.val ◁ g.val) U
+    (Stacks.AlgebraicGeometry.RingedSite.sheafificationForgetAdjunction_unit_naturality_apply X (M'.val ◁ g.val) U
       ((f.val.app U a) ⊗ₜ[X.O.obj.obj U] b))
 
 /-- **The composition pairing at the level of cycles.** Tensoring a cycle of `SheafHom^•(L, M)`
 with a cycle of `SheafHom^•(K, L)` and composing them gives a cycle of `SheafHom^•(K, M)`,
 because the composition morphism is a morphism of complexes. -/
-def cycleComposition (i j : ℤ) :
-    (sheafHomComplex X L M).obj.cycles i ⊗ (sheafHomComplex X K L).obj.cycles j ⟶
-      (sheafHomComplex X K M).obj.cycles (i + j) :=
-  CochainComplex.tensorCycles (sheafHomComplex X L M).obj (sheafHomComplex X K L).obj i j ≫
-    HomologicalComplex.cyclesMap (compositionTotalMap X K L M) (i + j)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.cycleComposition (i j : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i ⊗ (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.cycles (i + j) :=
+  Stacks.CochainComplex.tensorCycles (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j ≫
+    HomologicalComplex.cyclesMap (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M) (i + j)
 
 /-- **The composite of two cycles is, inside the complex, the pairing of the sections they
 are.** This is the computation that every statement about the pairing reduces to. -/
-theorem iCycles_cycleComposition_pureSection (i j : ℤ) (U : X.C)
-    (x : ((sheafHomComplex X L M).obj.cycles i).val.obj (op U))
-    (y : ((sheafHomComplex X K L).obj.cycles j).val.obj (op U)) :
-    (((sheafHomComplex X K M).obj.iCycles (i + j)).val.app (op U))
-        ((cycleComposition X K L M i j).val.app (op U)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection (i j : ℤ) (U : X.C)
+    (x : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val.obj (op U))
+    (y : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val.obj (op U)) :
+    (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.iCycles (i + j)).val.app (op U))
+        ((Stacks.AlgebraicGeometry.RingedSite.cycleComposition X K L M i j).val.app (op U)
           (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-              (((sheafHomComplex X L M).obj.cycles i).val ⊗
-                ((sheafHomComplex X K L).obj.cycles j).val)).app (op U)
+              (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val ⊗
+                ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val)).app (op U)
             (x ⊗ₜ[X.O.obj.obj (op U)] y))) =
-      compositionSection X U i j (i + j) rfl
-        ((((sheafHomComplex X L M).obj.iCycles i).val.app (op U)) x)
-        ((((sheafHomComplex X K L).obj.iCycles j).val.app (op U)) y) := by
+      Stacks.AlgebraicGeometry.RingedSite.compositionSection X U i j (i + j) rfl
+        ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.iCycles i).val.app (op U)) x)
+        ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.iCycles j).val.app (op U)) y) := by
   have hmor :
-      cycleComposition X K L M i j ≫ (sheafHomComplex X K M).obj.iCycles (i + j) =
-        ((sheafHomComplex X L M).obj.iCycles i ⊗ₘ
-            (sheafHomComplex X K L).obj.iCycles j) ≫
-          HomologicalComplex.ιTensorObj (sheafHomComplex X L M).obj
-              (sheafHomComplex X K L).obj i j (i + j) rfl ≫
-            (compositionTotalMap X K L M).f (i + j) := by
-    rw [cycleComposition, Category.assoc, HomologicalComplex.cyclesMap_i,
-      ← Category.assoc, CochainComplex.tensorCycles_i, Category.assoc]
+      Stacks.AlgebraicGeometry.RingedSite.cycleComposition X K L M i j ≫ (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.iCycles (i + j) =
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.iCycles i ⊗ₘ
+            (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.iCycles j) ≫
+          HomologicalComplex.ιTensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+              (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j (i + j) rfl ≫
+            (Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M).f (i + j) := by
+    rw [Stacks.AlgebraicGeometry.RingedSite.cycleComposition, Category.assoc, HomologicalComplex.cyclesMap_i,
+      ← Category.assoc, Stacks.CochainComplex.tensorCycles_i, Category.assoc]
   refine (congrArg (fun z => (SheafOfModules.Hom.val z).app (op U)
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-          (((sheafHomComplex X L M).obj.cycles i).val ⊗
-            ((sheafHomComplex X K L).obj.cycles j).val)).app (op U)
+          (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val ⊗
+            ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val)).app (op U)
         (x ⊗ₜ[X.O.obj.obj (op U)] y))) hmor).trans ?_
-  refine (congrArg (fun w => ((compositionTotalMap X K L M).f (i + j)).val.app (op U)
-      ((HomologicalComplex.ιTensorObj (sheafHomComplex X L M).obj
-          (sheafHomComplex X K L).obj i j (i + j) rfl).val.app (op U) w))
-    (tensorHom_pureSection X
-      ((sheafHomComplex X L M).obj.iCycles i)
-      ((sheafHomComplex X K L).obj.iCycles j) (op U) x y)).trans ?_
-  exact compositionTotalMap_tensorPairSection X K L M i j U _ _
+  refine (congrArg (fun w => ((Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap X K L M).f (i + j)).val.app (op U)
+      ((HomologicalComplex.ιTensorObj (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj
+          (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj i j (i + j) rfl).val.app (op U) w))
+    (Stacks.AlgebraicGeometry.RingedSite.tensorHom_pureSection X
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.iCycles i)
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.iCycles j) (op U) x y)).trans ?_
+  exact Stacks.AlgebraicGeometry.RingedSite.compositionTotalMap_tensorPairSection X K L M i j U _ _
 
 /-- **The pairing of two classes of cycles is the class of their cycle-level composite.** This
 is the defining property in the form a computation on local sections uses it: it turns a value of
 the pairing at two classes into a single class, whose representative
 `iCycles_cycleComposition_pureSection` then computes. -/
-theorem homologyMul_app_homologyπ (i j : ℤ) (U : X.C)
-    (x : ((sheafHomComplex X L M).obj.cycles i).val.obj (op U))
-    (y : ((sheafHomComplex X K L).obj.cycles j).val.obj (op U)) :
-    (homologyMul X K L M i j).app (op U)
-        (((sheafHomComplex X L M).obj.homologyπ i).val.app (op U) x)
-        (((sheafHomComplex X K L).obj.homologyπ j).val.app (op U) y) =
-      ((sheafHomComplex X K M).obj.homologyπ (i + j)).val.app (op U)
-        ((cycleComposition X K L M i j).val.app (op U)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ (i j : ℤ) (U : X.C)
+    (x : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val.obj (op U))
+    (y : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val.obj (op U)) :
+    (Stacks.AlgebraicGeometry.RingedSite.homologyMul X K L M i j).app (op U)
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ i).val.app (op U) x)
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ j).val.app (op U) y) =
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.homologyπ (i + j)).val.app (op U)
+        ((Stacks.AlgebraicGeometry.RingedSite.cycleComposition X K L M i j).val.app (op U)
           (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-              (((sheafHomComplex X L M).obj.cycles i).val ⊗
-                ((sheafHomComplex X K L).obj.cycles j).val)).app (op U)
+              (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val ⊗
+                ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val)).app (op U)
             (x ⊗ₜ[X.O.obj.obj (op U)] y))) := by
   have h1 :
-      ((sheafHomComplex X L M).obj.homologyπ i ⊗ₘ
-            (sheafHomComplex X K L).obj.homologyπ j) ≫ homologyComposition X K L M i j =
-        cycleComposition X K L M i j ≫
-          (sheafHomComplex X K M).obj.homologyπ (i + j) := by
-    rw [homologyπ_homologyComposition, HomologicalComplex.homologyπ_naturality]
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ i ⊗ₘ
+            (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ j) ≫ Stacks.AlgebraicGeometry.RingedSite.homologyComposition X K L M i j =
+        Stacks.AlgebraicGeometry.RingedSite.cycleComposition X K L M i j ≫
+          (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.homologyπ (i + j) := by
+    rw [Stacks.AlgebraicGeometry.RingedSite.homologyπ_homologyComposition, HomologicalComplex.homologyπ_naturality]
     exact (Category.assoc _ _ _).symm
-  refine (congrArg (fun w => (homologyComposition X K L M i j).val.app (op U) w)
-    (tensorHom_pureSection X
-      ((sheafHomComplex X L M).obj.homologyπ i)
-      ((sheafHomComplex X K L).obj.homologyπ j) (op U) x y).symm).trans ?_
+  refine (congrArg (fun w => (Stacks.AlgebraicGeometry.RingedSite.homologyComposition X K L M i j).val.app (op U) w)
+    (Stacks.AlgebraicGeometry.RingedSite.tensorHom_pureSection X
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ i)
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ j) (op U) x y).symm).trans ?_
   exact congrArg (fun z => (SheafOfModules.Hom.val z).app (op U)
     (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
-        (((sheafHomComplex X L M).obj.cycles i).val ⊗
-          ((sheafHomComplex X K L).obj.cycles j).val)).app (op U)
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles i).val ⊗
+          ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles j).val)).app (op U)
       (x ⊗ₜ[X.O.obj.obj (op U)] y))) h1
 
 end Summand
@@ -516,7 +516,7 @@ application of `CategoryTheory.GrothendieckTopology.intersection_covering`; it i
 because the descent of the composition product is its first consumer. The three morphisms are
 allowed to differ, which `eq_of_forall_lift₂` does not permit and which is what a product of
 three classes in three different cohomology sheaves needs. -/
-theorem eq_of_forall_lift₃
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.eq_of_forall_lift₃
     {Q M₁ M₂ M₃ N₁ N₂ N₃ : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj}
     (hQ : Presheaf.IsSeparated X.J Q.presheaf)
     (α₁ : M₁ ⟶ N₁) (α₂ : M₂ ⟶ N₂) (α₃ : M₃ ⟶ N₃)
@@ -543,63 +543,63 @@ section Transport
 variable (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
 
 /-- The endomorphism Hom complex of `P`, abbreviated for the statements below. -/
-abbrev endComplex :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.endComplex :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  (sheafHomComplex X P P).obj
+  (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X P P).obj
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Transporting a degree commutes with restriction. -/
-theorem castHom_map (Y : ℤ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_map (Y : ℤ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {a b : ℤ} (hab : a = b)
     {V W : X.Cᵒᵖ} (f : V ⟶ W) (w : (Y a).val.obj V) :
-    (Y b).val.map f (SheafOfModules.castHom Y hab V w) =
-      SheafOfModules.castHom Y hab W ((Y a).val.map f w) := by
+    (Y b).val.map f (Stacks.SheafOfModules.castHom Y hab V w) =
+      Stacks.SheafOfModules.castHom Y hab W ((Y a).val.map f w) := by
   subst hab; rfl
 
 /-- Transporting a degree commutes with taking the class of a cycle. -/
-theorem castHom_homologyπ
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {a b : ℤ} (hab : a = b) (V : X.Cᵒᵖ) (w : (E.cycles a).val.obj V) :
-    SheafOfModules.castHom (fun d => E.homology d) hab V ((E.homologyπ a).val.app V w) =
-      (E.homologyπ b).val.app V (SheafOfModules.castHom (fun d => E.cycles d) hab V w) := by
+    Stacks.SheafOfModules.castHom (fun d => E.homology d) hab V ((E.homologyπ a).val.app V w) =
+      (E.homologyπ b).val.app V (Stacks.SheafOfModules.castHom (fun d => E.cycles d) hab V w) := by
   subst hab; rfl
 
 /-- Transporting a degree commutes with the inclusion of cycles into the complex. -/
-theorem castHom_iCycles
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_iCycles
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {a b : ℤ} (hab : a = b) (V : X.Cᵒᵖ) (w : (E.cycles a).val.obj V) :
-    ((E.iCycles b).val.app V) (SheafOfModules.castHom (fun d => E.cycles d) hab V w) =
-      SheafOfModules.castHom (fun d => E.X d) hab V (((E.iCycles a).val.app V) w) := by
+    ((E.iCycles b).val.app V) (Stacks.SheafOfModules.castHom (fun d => E.cycles d) hab V w) =
+      Stacks.SheafOfModules.castHom (fun d => E.X d) hab V (((E.iCycles a).val.app V) w) := by
   subst hab; rfl
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Transporting the total degree of a pairing of local sections changes nothing: the total
 degree is a parameter of `AlgebraicGeometry.RingedSite.compositionSection`, constrained by a
 hypothesis, and the hypothesis is a proposition. -/
-theorem castHom_compositionSection
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_compositionSection
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (p q n n' : ℤ) (hn : p + q = n) (hn' : p + q = n')
     (hnn' : n = n') (W : X.C)
-    (β : ((sheafHomComplex X L M).obj.X p).val.obj (op W))
-    (γ : ((sheafHomComplex X K L).obj.X q).val.obj (op W)) :
-    SheafOfModules.castHom (fun d => (sheafHomComplex X K M).obj.X d) hnn' (op W)
-        (compositionSection X W p q n hn β γ) =
-      compositionSection X W p q n' hn' β γ := by
+    (β : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.X p).val.obj (op W))
+    (γ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.X q).val.obj (op W)) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K M).obj.X d) hnn' (op W)
+        (Stacks.AlgebraicGeometry.RingedSite.compositionSection X W p q n hn β γ) =
+      Stacks.AlgebraicGeometry.RingedSite.compositionSection X W p q n' hn' β γ := by
   subst hnn'; rfl
 
 /-- Two cycles have equal classes up to a degree transport once their images in the complex agree
 up to that transport. -/
-private theorem castHom_homologyπ_eq_of_iCycles_eq
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ_eq_of_iCycles_eq
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {a b : ℤ} (hab : a = b) (V : X.Cᵒᵖ) (w : (E.cycles a).val.obj V) (m : (E.cycles b).val.obj V)
-    (h : SheafOfModules.castHom (fun d => E.X d) hab V ((E.iCycles a).val.app V w) =
+    (h : Stacks.SheafOfModules.castHom (fun d => E.X d) hab V ((E.iCycles a).val.app V w) =
       (E.iCycles b).val.app V m) :
-    SheafOfModules.castHom (fun d => E.homology d) hab V ((E.homologyπ a).val.app V w) =
+    Stacks.SheafOfModules.castHom (fun d => E.homology d) hab V ((E.homologyπ a).val.app V w) =
       (E.homologyπ b).val.app V m := by
-  rw [castHom_homologyπ]
+  rw [Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ]
   refine congrArg (fun w => (E.homologyπ b).val.app V w) ?_
   refine _root_.Stacks.SheafOfModules.injective_app_of_mono (E.iCycles b) V ?_
-  rw [castHom_iCycles]
+  rw [Stacks.AlgebraicGeometry.RingedSite.castHom_iCycles]
   exact h
 
 /-- **Associativity of the pairing on classes of cocycles**, for four complexes. On classes of
@@ -611,31 +611,31 @@ monomorphism.
 
 This is the whole mathematical content of associativity; what remains is to lift arbitrary
 cohomology sections to cocycles, which is local. -/
-theorem homologyMul_assoc_of_cycles
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_assoc_of_cycles
     (K L M N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (i j k : ℤ) (W : X.C)
-    (m₁ : ((sheafHomComplex X M N).obj.cycles i).val.obj (op W))
-    (m₂ : ((sheafHomComplex X L M).obj.cycles j).val.obj (op W))
-    (m₃ : ((sheafHomComplex X K L).obj.cycles k).val.obj (op W)) :
-    SheafOfModules.castHom (fun d => (sheafHomComplex X K N).obj.homology d)
+    (m₁ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.cycles i).val.obj (op W))
+    (m₂ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.cycles j).val.obj (op W))
+    (m₃ : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.cycles k).val.obj (op W)) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K N).obj.homology d)
         (add_assoc i j k) (op W)
-        ((homologyMul X K L N (i + j) k).app (op W)
-          ((homologyMul X L M N i j).app (op W)
-            ((((sheafHomComplex X M N).obj.homologyπ i).val.app (op W)) m₁)
-            ((((sheafHomComplex X L M).obj.homologyπ j).val.app (op W)) m₂))
-          ((((sheafHomComplex X K L).obj.homologyπ k).val.app (op W)) m₃)) =
-      (homologyMul X K M N i (j + k)).app (op W)
-        ((((sheafHomComplex X M N).obj.homologyπ i).val.app (op W)) m₁)
-        ((homologyMul X K L M j k).app (op W)
-          ((((sheafHomComplex X L M).obj.homologyπ j).val.app (op W)) m₂)
-          ((((sheafHomComplex X K L).obj.homologyπ k).val.app (op W)) m₃)) := by
-  rw [homologyMul_app_homologyπ, homologyMul_app_homologyπ, homologyMul_app_homologyπ,
-    homologyMul_app_homologyπ]
-  refine castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
-  rw [iCycles_cycleComposition_pureSection, iCycles_cycleComposition_pureSection,
-    iCycles_cycleComposition_pureSection, iCycles_cycleComposition_pureSection,
-    compositionSection_assoc X W i j k (i + j) (j + k) (i + j + k) rfl rfl rfl (by omega),
-    castHom_compositionSection]
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X K L N (i + j) k).app (op W)
+          ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X L M N i j).app (op W)
+            ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.homologyπ i).val.app (op W)) m₁)
+            ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ j).val.app (op W)) m₂))
+          ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ k).val.app (op W)) m₃)) =
+      (Stacks.AlgebraicGeometry.RingedSite.homologyMul X K M N i (j + k)).app (op W)
+        ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.homologyπ i).val.app (op W)) m₁)
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X K L M j k).app (op W)
+          ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ j).val.app (op W)) m₂)
+          ((((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ k).val.app (op W)) m₃)) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ, Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ, Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ,
+    Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ]
+  refine Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
+  rw [Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection, Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection,
+    Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection, Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection,
+    Stacks.AlgebraicGeometry.RingedSite.compositionSection_assoc X W i j k (i + j) (j + k) (i + j + k) rfl rfl rfl (by omega),
+    Stacks.AlgebraicGeometry.RingedSite.castHom_compositionSection]
 
 /-- **Associativity of the composition pairing on cohomology**, for four complexes `K`, `L`,
 `M`, `N`. Stated in the transported form that the multiplication field of
@@ -651,172 +651,172 @@ inside the pairings by the naturality of a bilinear map.
 The three off-diagonal instances are the module laws a bimodule argument runs on: with `N = M`
 and `L = K` it says that right multiplication by a class of `H^*(SheafHom(K, K))` on
 `H^*(SheafHom(K, M))` commutes with left multiplication by a class of `H^*(SheafHom(M, M))`. -/
-theorem homologyMul_assoc
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_assoc
     (K L M N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (i j k : ℤ) (V : X.Cᵒᵖ)
-    (x : ((sheafHomComplex X M N).obj.homology i).val.obj V)
-    (y : ((sheafHomComplex X L M).obj.homology j).val.obj V)
-    (z : ((sheafHomComplex X K L).obj.homology k).val.obj V) :
-    SheafOfModules.castHom (fun d => (sheafHomComplex X K N).obj.homology d)
+    (x : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.homology i).val.obj V)
+    (y : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homology j).val.obj V)
+    (z : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homology k).val.obj V) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K N).obj.homology d)
         (add_assoc i j k) V
-        ((homologyMul X K L N (i + j) k).app V
-          ((homologyMul X L M N i j).app V x y) z) =
-      (homologyMul X K M N i (j + k)).app V x ((homologyMul X K L M j k).app V y z) := by
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X K L N (i + j) k).app V
+          ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X L M N i j).app V x y) z) =
+      (Stacks.AlgebraicGeometry.RingedSite.homologyMul X K M N i (j + k)).app V x ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X K L M j k).app V y z) := by
   have hi : PresheafOfModules.IsLocallySurjective X.J
-    ((sheafHomComplex X M N).obj.homologyπ i).val :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.homologyπ i).val :=
     _root_.Stacks.SheafOfModules.ImageSubsheaf.isLocallySurjective_of_epi _
   have hj : PresheafOfModules.IsLocallySurjective X.J
-    ((sheafHomComplex X L M).obj.homologyπ j).val :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ j).val :=
     _root_.Stacks.SheafOfModules.ImageSubsheaf.isLocallySurjective_of_epi _
   have hk : PresheafOfModules.IsLocallySurjective X.J
-    ((sheafHomComplex X K L).obj.homologyπ k).val :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ k).val :=
     _root_.Stacks.SheafOfModules.ImageSubsheaf.isLocallySurjective_of_epi _
-  refine eq_of_forall_lift₃ X
-    (((sheafHomComplex X K N).obj.homology (i + (j + k))).isSheaf.isSeparated)
-    ((sheafHomComplex X M N).obj.homologyπ i).val
-    ((sheafHomComplex X L M).obj.homologyπ j).val
-    ((sheafHomComplex X K L).obj.homologyπ k).val x y z _ _ ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.eq_of_forall_lift₃ X
+    (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K N).obj.homology (i + (j + k))).isSheaf.isSeparated)
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X M N).obj.homologyπ i).val
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X L M).obj.homologyπ j).val
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K L).obj.homologyπ k).val x y z _ _ ?_
   intro W f m₁ m₂ m₃ hm₁ hm₂ hm₃
-  rw [castHom_map X (fun d => (sheafHomComplex X K N).obj.homology d) (add_assoc i j k) f,
+  rw [Stacks.AlgebraicGeometry.RingedSite.castHom_map X (fun d => (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X K N).obj.homology d) (add_assoc i j k) f,
     _root_.Stacks.BilinearMap.naturality, _root_.Stacks.BilinearMap.naturality,
     _root_.Stacks.BilinearMap.naturality, _root_.Stacks.BilinearMap.naturality,
     ← hm₁, ← hm₂, ← hm₃]
-  exact homologyMul_assoc_of_cycles X K L M N i j k W.unop m₁ m₂ m₃
+  exact Stacks.AlgebraicGeometry.RingedSite.homologyMul_assoc_of_cycles X K L M N i j k W.unop m₁ m₂ m₃
 
 /-! ### The unit -/
 
 /-- The identity sections of all objects of the site, as a global section of the degree-zero
 term of `SheafHom(P, P)`. -/
-def idSections : ((endComplex X P).X 0).sections :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.idSections : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).X 0).sections :=
   PresheafOfModules.sectionsMk
-    (fun U => idSection X P U.unop)
-    (fun {_ _} f => idSection_restrict X P f.unop)
+    (fun U => Stacks.AlgebraicGeometry.RingedSite.idSection X P U.unop)
+    (fun {_ _} f => Stacks.AlgebraicGeometry.RingedSite.idSection_restrict X P f.unop)
 
 /-- The identity, as a morphism from the unit sheaf of modules into the degree-zero term of
 `SheafHom(P, P)`. A global section of a sheaf of modules is the same thing as such a morphism,
 by `SheafOfModules.unitHomEquiv`; passing to the morphism is what lets the cycle be produced by
 the morphism-level `HomologicalComplex.liftCycles` rather than sectionwise. -/
-def idMor :
-    SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶ (endComplex X P).X 0 :=
-  ((endComplex X P).X 0).unitHomEquiv.symm (idSections X P)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.idMor :
+    SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶ (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).X 0 :=
+  ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).X 0).unitHomEquiv.symm (Stacks.AlgebraicGeometry.RingedSite.idSections X P)
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- On every object of the site, `idMor` sends the unit section `1` to the identity section. -/
-theorem idMor_val_app_one (U : X.Cᵒᵖ) :
-    (idMor X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) =
-      idSection X P U.unop :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.idMor_val_app_one (U : X.Cᵒᵖ) :
+    (Stacks.AlgebraicGeometry.RingedSite.idMor X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) =
+      Stacks.AlgebraicGeometry.RingedSite.idSection X P U.unop :=
   congrFun (congrArg Subtype.val
-    (((endComplex X P).X 0).unitHomEquiv.apply_symm_apply (idSections X P))) U
+    (((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).X 0).unitHomEquiv.apply_symm_apply (Stacks.AlgebraicGeometry.RingedSite.idSections X P))) U
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The identity morphism is killed by the differential: the identity section is a cocycle. -/
-theorem idMor_comp_d : idMor X P ≫ (endComplex X P).d 0 1 = 0 := by
-  refine ((endComplex X P).X 1).unitHomEquiv.injective ?_
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.idMor_comp_d : Stacks.AlgebraicGeometry.RingedSite.idMor X P ≫ (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).d 0 1 = 0 := by
+  refine ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).X 1).unitHomEquiv.injective ?_
   refine PresheafOfModules.sections_ext _ _ fun U => ?_
-  change ((endComplex X P).d 0 1).val.app U
-    ((idMor X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) = _
-  rw [idMor_val_app_one, d_idSection]
+  change ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).d 0 1).val.app U
+    ((Stacks.AlgebraicGeometry.RingedSite.idMor X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) = _
+  rw [Stacks.AlgebraicGeometry.RingedSite.idMor_val_app_one, Stacks.AlgebraicGeometry.RingedSite.d_idSection]
   rfl
 
 /-- **The unit cycle**: the identity, as a morphism from the unit sheaf into the degree-zero
 cycles of `SheafHom(P, P)`. -/
-def oneCycle :
-    SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶ (endComplex X P).cycles 0 :=
-  (endComplex X P).liftCycles (idMor X P) 1 (by simp) (idMor_comp_d X P)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.oneCycle :
+    SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶ (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).cycles 0 :=
+  (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).liftCycles (Stacks.AlgebraicGeometry.RingedSite.idMor X P) 1 (by simp) (Stacks.AlgebraicGeometry.RingedSite.idMor_comp_d X P)
 
 /-- The cycle `oneCycle`, viewed in the degree-zero term of `SheafHom(P, P)`, sends the unit
 section `1` to the identity section on every object of the site. -/
-theorem iCycles_oneCycle (U : X.Cᵒᵖ) :
-    (((endComplex X P).iCycles 0).val.app U)
-        ((oneCycle X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) =
-      idSection X P U.unop :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.iCycles_oneCycle (U : X.Cᵒᵖ) :
+    (((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).iCycles 0).val.app U)
+        ((Stacks.AlgebraicGeometry.RingedSite.oneCycle X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) =
+      Stacks.AlgebraicGeometry.RingedSite.idSection X P U.unop :=
   (congrArg (fun z => (SheafOfModules.Hom.val z).app U
       (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U))
-    ((endComplex X P).liftCycles_i (idMor X P) 1 (by simp)
-      (idMor_comp_d X P))).trans (idMor_val_app_one X P U)
+    ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).liftCycles_i (Stacks.AlgebraicGeometry.RingedSite.idMor X P) 1 (by simp)
+      (Stacks.AlgebraicGeometry.RingedSite.idMor_comp_d X P))).trans (Stacks.AlgebraicGeometry.RingedSite.idMor_val_app_one X P U)
 
 /-- **The unit of the graded algebra on the cohomology of `SheafHom(P, P)`**: the class of the
 identity. -/
-def homologyOne : ((endComplex X P).homology 0).sections :=
-  ((endComplex X P).homology 0).unitHomEquiv
-    (oneCycle X P ≫ (endComplex X P).homologyπ 0)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homologyOne : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology 0).sections :=
+  ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology 0).unitHomEquiv
+    (Stacks.AlgebraicGeometry.RingedSite.oneCycle X P ≫ (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ 0)
 
 /-- The unit is the class of the identity cycle, on every object of the site. -/
-theorem homologyOne_eval (U : X.Cᵒᵖ) :
-    (homologyOne X P).val U =
-      (((endComplex X P).homologyπ 0).val.app U)
-        ((oneCycle X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyOne_eval (U : X.Cᵒᵖ) :
+    (Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val U =
+      (((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ 0).val.app U)
+        ((Stacks.AlgebraicGeometry.RingedSite.oneCycle X P).val.app U (1 : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)) :=
   rfl
 
 /-- **The unit is a left unit, on a class of cycles.** -/
-theorem homologyMul_one_mul_of_cycles (i : ℤ) (W : X.C)
-    (m : ((endComplex X P).cycles i).val.obj (op W)) :
-    SheafOfModules.castHom (fun d => (endComplex X P).homology d) (zero_add i) (op W)
-        ((homologyMul X P P P 0 i).app (op W) ((homologyOne X P).val (op W))
-          (((endComplex X P).homologyπ i).val.app (op W) m)) =
-      ((endComplex X P).homologyπ i).val.app (op W) m := by
-  rw [homologyOne_eval, homologyMul_app_homologyπ]
-  refine castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
-  rw [iCycles_cycleComposition_pureSection, iCycles_oneCycle,
-    castHom_compositionSection X P P P 0 i (0 + i) i rfl (zero_add i) (zero_add i) W,
-    compositionSection_idSection_left]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_one_mul_of_cycles (i : ℤ) (W : X.C)
+    (m : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).cycles i).val.obj (op W)) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d) (zero_add i) (op W)
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P 0 i).app (op W) ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val (op W))
+          (((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ i).val.app (op W) m)) =
+      ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ i).val.app (op W) m := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.homologyOne_eval, Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ]
+  refine Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
+  rw [Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection, Stacks.AlgebraicGeometry.RingedSite.iCycles_oneCycle,
+    Stacks.AlgebraicGeometry.RingedSite.castHom_compositionSection X P P P 0 i (0 + i) i rfl (zero_add i) (zero_add i) W,
+    Stacks.AlgebraicGeometry.RingedSite.compositionSection_idSection_left]
 
 /-- **The unit is a right unit, on a class of cycles.** -/
-theorem homologyMul_mul_one_of_cycles (i : ℤ) (W : X.C)
-    (m : ((endComplex X P).cycles i).val.obj (op W)) :
-    SheafOfModules.castHom (fun d => (endComplex X P).homology d) (add_zero i) (op W)
-        ((homologyMul X P P P i 0).app (op W)
-          (((endComplex X P).homologyπ i).val.app (op W) m)
-          ((homologyOne X P).val (op W))) =
-      ((endComplex X P).homologyπ i).val.app (op W) m := by
-  rw [homologyOne_eval, homologyMul_app_homologyπ]
-  refine castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
-  rw [iCycles_cycleComposition_pureSection, iCycles_oneCycle,
-    castHom_compositionSection X P P P i 0 (i + 0) i rfl (add_zero i) (add_zero i) W,
-    compositionSection_idSection_right]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_mul_one_of_cycles (i : ℤ) (W : X.C)
+    (m : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).cycles i).val.obj (op W)) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d) (add_zero i) (op W)
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P i 0).app (op W)
+          (((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ i).val.app (op W) m)
+          ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val (op W))) =
+      ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homologyπ i).val.app (op W) m := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.homologyOne_eval, Stacks.AlgebraicGeometry.RingedSite.homologyMul_app_homologyπ]
+  refine Stacks.AlgebraicGeometry.RingedSite.castHom_homologyπ_eq_of_iCycles_eq X _ _ _ _ _ ?_
+  rw [Stacks.AlgebraicGeometry.RingedSite.iCycles_cycleComposition_pureSection, Stacks.AlgebraicGeometry.RingedSite.iCycles_oneCycle,
+    Stacks.AlgebraicGeometry.RingedSite.castHom_compositionSection X P P P i 0 (i + 0) i rfl (add_zero i) (add_zero i) W,
+    Stacks.AlgebraicGeometry.RingedSite.compositionSection_idSection_right]
 
 /-- A natural map out of the cohomology sheaf which is the identity up to a degree transport on
 classes of cycles is so on all sections, by lifting them locally to cycles. -/
-private theorem castHom_apply_eq_of_forall_cycles
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.castHom_apply_eq_of_forall_cycles
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {a b : ℤ} (hab : a = b)
     (T : ∀ V : X.Cᵒᵖ, (E.homology b).val.obj V → (E.homology a).val.obj V)
     (hT : ∀ {V W : X.Cᵒᵖ} (f : V ⟶ W) (y : (E.homology b).val.obj V),
       (E.homology a).val.map f (T V y) = T W ((E.homology b).val.map f y))
     (h : ∀ (W : X.C) (m : (E.cycles b).val.obj (op W)),
-      SheafOfModules.castHom (fun d => E.homology d) hab (op W)
+      Stacks.SheafOfModules.castHom (fun d => E.homology d) hab (op W)
         (T (op W) ((E.homologyπ b).val.app (op W) m)) = (E.homologyπ b).val.app (op W) m)
     (V : X.Cᵒᵖ) (x : (E.homology b).val.obj V) :
-    SheafOfModules.castHom (fun d => E.homology d) hab V (T V x) = x := by
+    Stacks.SheafOfModules.castHom (fun d => E.homology d) hab V (T V x) = x := by
   have hi : PresheafOfModules.IsLocallySurjective X.J (E.homologyπ b).val :=
     _root_.Stacks.SheafOfModules.ImageSubsheaf.isLocallySurjective_of_epi _
   refine _root_.Stacks.eq_of_forall_lift (((E.homology b)).isSheaf.isSeparated)
     (E.homologyπ b).val x _ _ ?_
   intro W f m hm
-  rw [castHom_map X (fun d => E.homology d) hab f, hT, ← hm]
+  rw [Stacks.AlgebraicGeometry.RingedSite.castHom_map X (fun d => E.homology d) hab f, hT, ← hm]
   exact h W.unop m
 
 /-- **The unit is a left unit.** -/
-theorem homologyMul_one_mul (i : ℤ) (V : X.Cᵒᵖ)
-    (x : ((endComplex X P).homology i).val.obj V) :
-    SheafOfModules.castHom (fun d => (endComplex X P).homology d) (zero_add i) V
-        ((homologyMul X P P P 0 i).app V ((homologyOne X P).val V) x) = x := by
-  refine castHom_apply_eq_of_forall_cycles X _ (zero_add i)
-    (fun V y => (homologyMul X P P P 0 i).app V ((homologyOne X P).val V) y)
-    (fun f y => ?_) (homologyMul_one_mul_of_cycles X P i) V x
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_one_mul (i : ℤ) (V : X.Cᵒᵖ)
+    (x : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology i).val.obj V) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d) (zero_add i) V
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P 0 i).app V ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val V) x) = x := by
+  refine Stacks.AlgebraicGeometry.RingedSite.castHom_apply_eq_of_forall_cycles X _ (zero_add i)
+    (fun V y => (Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P 0 i).app V ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val V) y)
+    (fun f y => ?_) (Stacks.AlgebraicGeometry.RingedSite.homologyMul_one_mul_of_cycles X P i) V x
   refine (_root_.Stacks.BilinearMap.naturality _ f _ y).trans ?_
-  rw [PresheafOfModules.sections_property (homologyOne X P) f]
+  rw [PresheafOfModules.sections_property (Stacks.AlgebraicGeometry.RingedSite.homologyOne X P) f]
 
 /-- **The unit is a right unit.** -/
-theorem homologyMul_mul_one (i : ℤ) (V : X.Cᵒᵖ)
-    (x : ((endComplex X P).homology i).val.obj V) :
-    SheafOfModules.castHom (fun d => (endComplex X P).homology d) (add_zero i) V
-        ((homologyMul X P P P i 0).app V x ((homologyOne X P).val V)) = x := by
-  refine castHom_apply_eq_of_forall_cycles X _ (add_zero i)
-    (fun V y => (homologyMul X P P P i 0).app V y ((homologyOne X P).val V))
-    (fun f y => ?_) (homologyMul_mul_one_of_cycles X P i) V x
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMul_mul_one (i : ℤ) (V : X.Cᵒᵖ)
+    (x : ((Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology i).val.obj V) :
+    Stacks.SheafOfModules.castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d) (add_zero i) V
+        ((Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P i 0).app V x ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val V)) = x := by
+  refine Stacks.AlgebraicGeometry.RingedSite.castHom_apply_eq_of_forall_cycles X _ (add_zero i)
+    (fun V y => (Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P i 0).app V y ((Stacks.AlgebraicGeometry.RingedSite.homologyOne X P).val V))
+    (fun f y => ?_) (Stacks.AlgebraicGeometry.RingedSite.homologyMul_mul_one_of_cycles X P i) V x
   refine (_root_.Stacks.BilinearMap.naturality _ f y _).trans ?_
-  rw [PresheafOfModules.sections_property (homologyOne X P) f]
+  rw [PresheafOfModules.sections_property (Stacks.AlgebraicGeometry.RingedSite.homologyOne X P) f]
 
 /-- **The graded algebra on the cohomology of `SheafHom(P, P)`.** The degree-`n` piece is the
 `n`-th cohomology sheaf, the multiplication is the composition product `homologyMul`, and the
@@ -829,31 +829,31 @@ through the derived category, for the reason given in the implementation notes.
 The three laws are the `HEq` form of `homologyMul_assoc`, `homologyMul_one_mul` and
 `homologyMul_mul_one`, whose degree transports are removed by
 `SheafOfModules.heq_castHom`. -/
-def homologyGradedAlgebra :
-    SheafOfModules.GradedAlgebra (Stacks.SheafOfModules.Tensor.ringSheaf X.O) where
-  piece n := (endComplex X P).homology n
-  mul i j := homologyMul X P P P i j
-  one := homologyOne X P
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra :
+    Stacks.SheafOfModules.GradedAlgebra (Stacks.SheafOfModules.Tensor.ringSheaf X.O) where
+  piece n := (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology n
+  mul i j := Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P i j
+  one := Stacks.AlgebraicGeometry.RingedSite.homologyOne X P
   mul_assoc i j k U x y z :=
-    (SheafOfModules.heq_castHom (fun d => (endComplex X P).homology d)
-      (add_assoc i j k) U _).symm.trans (heq_of_eq (homologyMul_assoc X P P P P i j k U x y z))
+    (Stacks.SheafOfModules.heq_castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d)
+      (add_assoc i j k) U _).symm.trans (heq_of_eq (Stacks.AlgebraicGeometry.RingedSite.homologyMul_assoc X P P P P i j k U x y z))
   one_mul i U x :=
-    (SheafOfModules.heq_castHom (fun d => (endComplex X P).homology d)
-      (zero_add i) U _).symm.trans (heq_of_eq (homologyMul_one_mul X P i U x))
+    (Stacks.SheafOfModules.heq_castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d)
+      (zero_add i) U _).symm.trans (heq_of_eq (Stacks.AlgebraicGeometry.RingedSite.homologyMul_one_mul X P i U x))
   mul_one i U x :=
-    (SheafOfModules.heq_castHom (fun d => (endComplex X P).homology d)
-      (add_zero i) U _).symm.trans (heq_of_eq (homologyMul_mul_one X P i U x))
+    (Stacks.SheafOfModules.heq_castHom (fun d => (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology d)
+      (add_zero i) U _).symm.trans (heq_of_eq (Stacks.AlgebraicGeometry.RingedSite.homologyMul_mul_one X P i U x))
 
 /-- The degree-`n` piece of the graded algebra is the `n`-th cohomology sheaf. -/
-theorem homologyGradedAlgebra_piece (n : ℤ) :
-    (homologyGradedAlgebra X P).piece n = (endComplex X P).homology n := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra_piece (n : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra X P).piece n = (Stacks.AlgebraicGeometry.RingedSite.endComplex X P).homology n := rfl
 
 /-- The multiplication of the graded algebra is the composition product. -/
-theorem homologyGradedAlgebra_mul (i j : ℤ) :
-    (homologyGradedAlgebra X P).mul i j = homologyMul X P P P i j := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra_mul (i j : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra X P).mul i j = Stacks.AlgebraicGeometry.RingedSite.homologyMul X P P P i j := rfl
 
 /-- The unit of the graded algebra is the class of the identity. -/
-theorem homologyGradedAlgebra_one : (homologyGradedAlgebra X P).one = homologyOne X P := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra_one : (Stacks.AlgebraicGeometry.RingedSite.homologyGradedAlgebra X P).one = Stacks.AlgebraicGeometry.RingedSite.homologyOne X P := rfl
 
 end Transport
 

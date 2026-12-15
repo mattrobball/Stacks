@@ -131,7 +131,7 @@ theorem nonempty_retract_restrict (U : X.C) (M N : DerivedModules X.O)
   let _ := Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal X U
   let _ := pair
   intro σ Θ hΘ t ht hβ
-  exact nonempty_retract_map_of_factorization
+  exact CategoryTheory.nonempty_retract_map_of_factorization
     (restriction X U).mapDerivedCategory M N
     (symmetricMonoidalDerived X.O).unitIso eM eN
     ((symmetricMonoidalDerived X.O).comparison Mc Nc hM hN) (DerivedCategory.Q.map j)

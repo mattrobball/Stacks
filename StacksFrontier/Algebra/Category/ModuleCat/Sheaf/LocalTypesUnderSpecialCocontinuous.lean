@@ -148,8 +148,8 @@ preserved by the localized restriction, which preserves colimits and matches the
 sheaves, and reflected by the localized Comparison Lemma, which is in addition fully
 faithful. -/
 theorem isLocallyFreeOnSite_iff (F : SheafOfModules.{w} R) :
-    F.IsLocallyFreeOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F).IsLocallyFreeOnSite := by
+    (Stacks.SheafOfModules.IsLocallyFreeOnSite F) ↔
+      (Stacks.SheafOfModules.IsLocallyFreeOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F)) := by
   refine forall_exists_cover_iff J K G R (F := F)
     (fun V M ↦ ∃ (B : Type w) (ι : ∀ _ : B, SheafOfModules.unit (R.over V) ⟶ M),
       Nonempty (IsColimit (Cofan.mk M ι)))
@@ -173,8 +173,8 @@ The index type of the finite free cofan is unchanged by either comparison, so th
 unchanged as well; `SheafOfModules.isFiniteFree_iff_exists_isColimit` is what turns finite
 freeness into such a cofan, the ring and module universes here agreeing. -/
 theorem isFiniteLocallyFreeOnSite_iff (F : SheafOfModules.{w} R) :
-    F.IsFiniteLocallyFreeOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F).IsFiniteLocallyFreeOnSite := by
+    (Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite F) ↔
+      (Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F)) := by
   refine forall_exists_cover_iff J K G R (F := F)
     (fun V M ↦ SheafOfModules.IsFiniteFree (R.over V) M)
     (fun W M ↦ SheafOfModules.IsFiniteFree
@@ -209,9 +209,9 @@ object of the slice site, and
 as a family of arrows generating a covering sieve, which is the form the covering transport
 takes. -/
 theorem isLocallyGeneratedBySectionsOnSite_iff (F : SheafOfModules.{w} R) :
-    F.IsLocallyGeneratedBySectionsOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj
-        F).IsLocallyGeneratedBySectionsOnSite := by
+    (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite F) ↔
+      (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj
+        F)) := by
   let _ : ∀ V : D, HasSheafify (K.over V) AddCommGrpCat.{w} :=
     fun _ ↦ AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let _ : ∀ U : C, HasSheafify (J.over U) AddCommGrpCat.{w} :=
@@ -257,8 +257,8 @@ theorem isQuasicoherentOnSite_iff
     [∀ X : Dᵒᵖ, HasLimitsOfShape (StructuredArrow X G.op) AddCommGrpCat.{w}]
     [∀ W : C, EssentiallySmall.{w} (Over W)]
     (F : SheafOfModules.{w} R) :
-    F.IsQuasicoherentOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F)) := by
   refine ⟨fun h ↦ Stacks.SheafOfModules.isQuasicoherentOnSite_restriction G R F h, fun h ↦ ?_⟩
   let e := Stacks.DenseSubsiteModules.moduleRestrictionEquivalence J K G R
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso (e.unitIso.app F).symm
@@ -322,8 +322,8 @@ among the restricted family, so the condition descends by
 "replacing `V` by `V'`" step, and it is the reason this clause is not an instance of the covering
 transport that carries the other clauses. -/
 theorem isCoherentOnSite_iff (F : SheafOfModules.{w} R) :
-    F.IsCoherentOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F).IsCoherentOnSite := by
+    (Stacks.SheafOfModules.IsCoherentOnSite F) ↔
+      (Stacks.SheafOfModules.IsCoherentOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G R).obj F)) := by
   refine ⟨fun h ↦ ⟨Stacks.DenseSubsiteModules.isFiniteType_pushforward₀ J K G F.val h.isFiniteType,
       fun W n s ↦ Stacks.DenseSubsiteModules.isFiniteType_pushforward₀ (J.over W) (K.over (G.obj W))
         (Over.post (X := W) G) (PresheafOfModules.relations F.val (U := G.obj W) s)

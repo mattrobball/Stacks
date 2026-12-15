@@ -103,7 +103,7 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.
 
 /-- The canonical representative of the isomorphism class `Q` of the fibre of `p` over `T`, read
 as an object of the source of `p`. -/
-noncomputable abbrev fiberSkeletonRepr (p : 𝒳 ⥤ 𝒮) (T : 𝒮) (Q : Skeleton (p.Fiber T)) : 𝒳 :=
+noncomputable abbrev _root_.Stacks.CategoryTheory.Functor.fiberSkeletonRepr (p : 𝒳 ⥤ 𝒮) (T : 𝒮) (Q : Skeleton (p.Fiber T)) : 𝒳 :=
   ((fromSkeleton (p.Fiber T)).obj Q).val
 
 /-- **The skeletal subcategory of a functor.** An object of `𝒳` is retained exactly when it is
@@ -112,38 +112,38 @@ of some fibre of `p`. Since a fibre of `p` over `T` has only objects `x` with `p
 base object `T` in the definition is forced to be `p.obj x`.
 
 This is the explicit subcategory of Stacks 03ZZ: one object per isomorphism class per fibre. -/
-def FiberSkeletal (p : 𝒳 ⥤ 𝒮) : ObjectProperty 𝒳 :=
-  fun x ↦ ∃ (T : 𝒮) (Q : Skeleton (p.Fiber T)), fiberSkeletonRepr p T Q = x
+def _root_.Stacks.CategoryTheory.Functor.FiberSkeletal (p : 𝒳 ⥤ 𝒮) : ObjectProperty 𝒳 :=
+  fun x ↦ ∃ (T : 𝒮) (Q : Skeleton (p.Fiber T)), Stacks.CategoryTheory.Functor.fiberSkeletonRepr p T Q = x
 
 /-- A retained object lies over the base object whose fibre's isomorphism class it represents. -/
-lemma obj_fiberSkeletonRepr (p : 𝒳 ⥤ 𝒮) (T : 𝒮) (Q : Skeleton (p.Fiber T)) :
-    p.obj (fiberSkeletonRepr p T Q) = T :=
+lemma _root_.Stacks.CategoryTheory.Functor.obj_fiberSkeletonRepr (p : 𝒳 ⥤ 𝒮) (T : 𝒮) (Q : Skeleton (p.Fiber T)) :
+    p.obj (Stacks.CategoryTheory.Functor.fiberSkeletonRepr p T Q) = T :=
   ((fromSkeleton (p.Fiber T)).obj Q).property
 
 /-- **Every object is isomorphic in its own fibre to a retained one.** The isomorphism is the one
 `CategoryTheory.fromSkeletonToSkeletonIso` provides inside the fibre, so it lies over an
 identity. This single statement gives essential surjectivity of the inclusion and both
 conditions (1) and (3) of Stacks 04TU. -/
-lemma isoOverId_fiberSkeletal (p : 𝒳 ⥤ 𝒮) (x : 𝒳) : IsoOverId p (FiberSkeletal p) x := by
+lemma _root_.Stacks.CategoryTheory.Functor.isoOverId_fiberSkeletal (p : 𝒳 ⥤ 𝒮) (x : 𝒳) : Stacks.CategoryTheory.Functor.IsoOverId p (Stacks.CategoryTheory.Functor.FiberSkeletal p) x := by
   let xf : p.Fiber (p.obj x) := Fiber.mk rfl
   let e : (fromSkeleton (p.Fiber (p.obj x))).obj (toSkeleton xf) ≅ xf :=
     fromSkeletonToSkeletonIso xf
   have h1 : e.inv.val ≫ e.hom.val = 𝟙 x := Fiber.fiberInclusion.congr_map e.inv_hom_id
-  have h2 : e.hom.val ≫ e.inv.val = 𝟙 (fiberSkeletonRepr p (p.obj x) (toSkeleton xf)) :=
+  have h2 : e.hom.val ≫ e.inv.val = 𝟙 (Stacks.CategoryTheory.Functor.fiberSkeletonRepr p (p.obj x) (toSkeleton xf)) :=
     Fiber.fiberInclusion.congr_map e.hom_inv_id
-  exact ⟨fiberSkeletonRepr p (p.obj x) (toSkeleton xf),
+  exact ⟨Stacks.CategoryTheory.Functor.fiberSkeletonRepr p (p.obj x) (toSkeleton xf),
     ⟨p.obj x, toSkeleton xf, rfl⟩, ⟨e.inv.val, e.hom.val, h1, h2⟩, e.inv.property⟩
 
 /-- A retained object lying over `T` *is* the canonical representative of its own isomorphism
 class in the fibre over `T`: the base object recorded by its membership is `p.obj x`, hence
 `T`. -/
-lemma fromSkeleton_toSkeleton_of_fiberSkeletal (p : 𝒳 ⥤ 𝒮) {T : 𝒮} {x : 𝒳}
-    (hx : FiberSkeletal p x) (h : p.obj x = T) :
+lemma _root_.Stacks.CategoryTheory.Functor.fromSkeleton_toSkeleton_of_fiberSkeletal (p : 𝒳 ⥤ 𝒮) {T : 𝒮} {x : 𝒳}
+    (hx : Stacks.CategoryTheory.Functor.FiberSkeletal p x) (h : p.obj x = T) :
     (fromSkeleton (p.Fiber T)).obj (toSkeleton (Fiber.mk h)) = Fiber.mk h := by
   obtain ⟨T', Q, hQ⟩ := hx
   have hT' : p.obj x = T' := by
     rw [← hQ]
-    exact obj_fiberSkeletonRepr p T' Q
+    exact Stacks.CategoryTheory.Functor.obj_fiberSkeletonRepr p T' Q
   have hTT : T' = T := hT'.symm.trans h
   subst hTT
   have hEq : (Fiber.mk h : p.Fiber T') = (fromSkeleton (p.Fiber T')).obj Q :=
@@ -153,15 +153,15 @@ lemma fromSkeleton_toSkeleton_of_fiberSkeletal (p : 𝒳 ⥤ 𝒮) {T : 𝒮} {x
 /-- **The retained objects over a fixed base object form a set**, as soon as the isomorphism
 classes of the fibre there do: a retained object of the fibre over `T` is recovered from its own
 isomorphism class by `CategoryTheory.fromSkeleton`. -/
-lemma small_fiber_fiberSkeletal (p : 𝒳 ⥤ 𝒮) (T : 𝒮) [Small.{w} (Skeleton (p.Fiber T))] :
-    Small.{w} ((restrict p (FiberSkeletal p)).Fiber T) := by
-  have hbase (z : (restrict p (FiberSkeletal p)).Fiber T) : p.obj z.val.obj = T := z.property
-  refine small_of_injective (f := fun z : (restrict p (FiberSkeletal p)).Fiber T ↦
+lemma _root_.Stacks.CategoryTheory.Functor.small_fiber_fiberSkeletal (p : 𝒳 ⥤ 𝒮) (T : 𝒮) [Small.{w} (Skeleton (p.Fiber T))] :
+    Small.{w} ((Stacks.CategoryTheory.Functor.restrict p (Stacks.CategoryTheory.Functor.FiberSkeletal p)).Fiber T) := by
+  have hbase (z : (Stacks.CategoryTheory.Functor.restrict p (Stacks.CategoryTheory.Functor.FiberSkeletal p)).Fiber T) : p.obj z.val.obj = T := z.property
+  refine small_of_injective (f := fun z : (Stacks.CategoryTheory.Functor.restrict p (Stacks.CategoryTheory.Functor.FiberSkeletal p)).Fiber T ↦
     toSkeleton (Fiber.mk (hbase z))) ?_
   intro z z' hz
   have hz' : toSkeleton (Fiber.mk (hbase z)) = toSkeleton (Fiber.mk (hbase z')) := hz
-  have h1 := fromSkeleton_toSkeleton_of_fiberSkeletal p z.val.property (hbase z)
-  have h2 := fromSkeleton_toSkeleton_of_fiberSkeletal p z'.val.property (hbase z')
+  have h1 := Stacks.CategoryTheory.Functor.fromSkeleton_toSkeleton_of_fiberSkeletal p z.val.property (hbase z)
+  have h2 := Stacks.CategoryTheory.Functor.fromSkeleton_toSkeleton_of_fiberSkeletal p z'.val.property (hbase z')
   have hval : (Fiber.mk (hbase z) : p.Fiber T) = Fiber.mk (hbase z') :=
     h1.symm.trans ((congrArg (fromSkeleton (p.Fiber T)).obj hz').trans h2)
   have hobj : z.val.obj = z'.val.obj := congrArg (fun a : p.Fiber T ↦ a.val) hval
@@ -170,21 +170,21 @@ lemma small_fiber_fiberSkeletal (p : 𝒳 ⥤ 𝒮) (T : 𝒮) [Small.{w} (Skele
 /-- **The inclusion of the skeletal subcategory is essentially surjective**, by
 `CategoryTheory.Functor.isoOverId_fiberSkeletal`. It is fully faithful because the subcategory is
 full, which is `CategoryTheory.ObjectProperty.fullyFaithfulι`. -/
-lemma essSurj_ι_fiberSkeletal (p : 𝒳 ⥤ 𝒮) : (FiberSkeletal p).ι.EssSurj where
+lemma _root_.Stacks.CategoryTheory.Functor.essSurj_ι_fiberSkeletal (p : 𝒳 ⥤ 𝒮) : (Stacks.CategoryTheory.Functor.FiberSkeletal p).ι.EssSurj where
   mem_essImage x := by
-    obtain ⟨y, hy, e, -⟩ := isoOverId_fiberSkeletal p x
+    obtain ⟨y, hy, e, -⟩ := Stacks.CategoryTheory.Functor.isoOverId_fiberSkeletal p x
     exact ⟨⟨y, hy⟩, ⟨e.symm⟩⟩
 
 /-- **The skeletal subcategory of a stack is a stack.** Conditions (1) and (3) of Stacks 04TU
 hold because every object of the ambient category is isomorphic over an identity to a retained
 one, `CategoryTheory.Functor.isoOverId_fiberSkeletal`; condition (2) is fullness. -/
-theorem IsStack.fiberSkeletal (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) (hp : p.IsStack J) :
-    (restrict p (FiberSkeletal p)).IsStack J := by
-  refine IsStack.fullSubcategory p J hp (FiberSkeletal p) ?_ ?_
+theorem _root_.Stacks.CategoryTheory.Functor.IsStack.fiberSkeletal (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) (hp : (Stacks.CategoryTheory.Functor.IsStack p J)) :
+    (Stacks.CategoryTheory.Functor.IsStack (Stacks.CategoryTheory.Functor.restrict p (Stacks.CategoryTheory.Functor.FiberSkeletal p)) J) := by
+  refine Stacks.CategoryTheory.Functor.IsStack.fullSubcategory p J hp (Stacks.CategoryTheory.Functor.FiberSkeletal p) ?_ ?_
   · intro _ _ y _ _ _ _ _
-    exact isoOverId_fiberSkeletal p y
+    exact Stacks.CategoryTheory.Functor.isoOverId_fiberSkeletal p y
   · intro _ _ _ _ _ x _
-    exact isoOverId_fiberSkeletal p x.val
+    exact Stacks.CategoryTheory.Functor.isoOverId_fiberSkeletal p x.val
 
 end Functor
 
@@ -269,9 +269,9 @@ theorem small_skeleton_fiber_finiteTypeProjection (T : AlgebraicGeometry.BigFppf
     have he'' : p.IsHomLift (𝟙 U) e''.hom := by
       have h : (projection (B := B) (S := S) (hS := hS)).IsHomLift (𝟙 U)
           ((isFiniteType B S hS).ι.map e''.hom) := he'
-      exact (Functor.isHomLift_restrict_iff (projection (B := B) (S := S) (hS := hS))
+      exact (CategoryTheory.Functor.isHomLift_restrict_iff (projection (B := B) (S := S) (hS := hS))
         (isFiniteType B S hS) (𝟙 U) e''.hom).2 h
-    exact ⟨i, ⟨Functor.Fiber.isoMk e'' he''⟩⟩
+    exact ⟨i, ⟨CategoryTheory.Functor.Fiber.isoMk e'' he''⟩⟩
   refine small_of_surjective (f := fun i : Subtype Q ↦ toSkeleton (f i)) ?_
   intro Z
   obtain ⟨i, ⟨ee⟩⟩ := hcover' ((fromSkeleton (p.Fiber T)).obj Z)
@@ -280,13 +280,13 @@ theorem small_skeleton_fiber_finiteTypeProjection (T : AlgebraicGeometry.BigFppf
 /-- `QCoh_fg,small`: the subcategory of the finite-type quasi-coherent modules over `S` keeping,
 in each fibre of `p_fg`, the canonical representative of each isomorphism class. -/
 noncomputable abbrev FiniteTypeSmall : ObjectProperty (FiniteType B S hS) :=
-  Functor.FiberSkeletal (finiteTypeProjection B S hS)
+  CategoryTheory.Functor.FiberSkeletal (finiteTypeProjection B S hS)
 
 /-- `p_fg,small`: the restriction of the projection of Stacks 04U4 to `QCoh_fg,small`. The base
 site is unchanged. -/
 noncomputable abbrev finiteTypeSmallProjection :
     (FiniteTypeSmall B S hS).FullSubcategory ⥤ AlgebraicGeometry.BigFppfOver B S hS :=
-  Functor.restrict (finiteTypeProjection B S hS) (FiniteTypeSmall B S hS)
+  CategoryTheory.Functor.restrict (finiteTypeProjection B S hS) (FiniteTypeSmall B S hS)
 
 /-- **Stacks 04U6, smallness.** `QCoh_fg,small` is small: its objects over each object of the
 base site form a set. The ambient fibre is not set-sized, so this is the content of the cut; see
@@ -296,7 +296,7 @@ site over S form a set"]
 theorem small_fiber_finiteTypeSmallProjection (T : AlgebraicGeometry.BigFppfOver B S hS) :
     Small.{u} ((finiteTypeSmallProjection B S hS).Fiber T) :=
   have := small_skeleton_fiber_finiteTypeProjection B S hS T
-  Functor.small_fiber_fiberSkeletal (finiteTypeProjection B S hS) T
+  CategoryTheory.Functor.small_fiber_fiberSkeletal (finiteTypeProjection B S hS) T
 
 /-- **Stacks 04U6 (1), first half.** The inclusion `QCoh_fg,small → QCoh_fg` is fully faithful,
 the subcategory being full. -/
@@ -309,18 +309,18 @@ noncomputable def fullyFaithful_ι_finiteTypeSmall :
 surjective: a canonical representative of its own isomorphism class was kept in every fibre. -/
 @[stacks 04U6 "clause (1), second half: the inclusion functor is essentially surjective"]
 theorem essSurj_ι_finiteTypeSmall : (FiniteTypeSmall B S hS).ι.EssSurj :=
-  Functor.essSurj_ι_fiberSkeletal (finiteTypeProjection B S hS)
+  CategoryTheory.Functor.essSurj_ι_fiberSkeletal (finiteTypeProjection B S hS)
 
 /-- `p_fg,small` turns `QCoh_fg,small` into a stack over the big fppf site of `S`, granted
 Stacks 03YM as `hp`. The hypothesis is not needed: it is `Stacks.QCoh.projection_isStack`, and
 Stacks 04U6 (2) without it is `Stacks.QCoh.isStack_finiteTypeSmallProjection_unconditional`;
 this form is kept for its callers. -/
 theorem isStack_finiteTypeSmallProjection
-    (hp : Functor.IsStack (projection (B := B) (S := S) (hS := hS))
+    (hp : CategoryTheory.Functor.IsStack (projection (B := B) (S := S) (hS := hS))
       (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
-    Functor.IsStack (finiteTypeSmallProjection B S hS)
+    CategoryTheory.Functor.IsStack (finiteTypeSmallProjection B S hS)
       (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
-  Functor.IsStack.fiberSkeletal (finiteTypeProjection B S hS) _
+  CategoryTheory.Functor.IsStack.fiberSkeletal (finiteTypeProjection B S hS) _
     (isStack_finiteTypeProjection B S hS hp)
 
 /-- **Stacks 04U6**, as the source words it: there *exists* a subcategory of `QCoh_fg` which is
@@ -328,13 +328,13 @@ small, whose inclusion is fully faithful and essentially surjective, and whose p
 it a stack over the big fppf site of `S`. A corollary of the explicit `FiniteTypeSmall`, which is
 the object the source's proof constructs. -/
 theorem exists_finiteTypeSmall
-    (hp : Functor.IsStack (projection (B := B) (S := S) (hS := hS))
+    (hp : CategoryTheory.Functor.IsStack (projection (B := B) (S := S) (hS := hS))
       (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
     ∃ P : ObjectProperty (FiniteType B S hS),
       (∀ T : AlgebraicGeometry.BigFppfOver B S hS,
-          Small.{u} ((Functor.restrict (finiteTypeProjection B S hS) P).Fiber T)) ∧
+          Small.{u} ((CategoryTheory.Functor.restrict (finiteTypeProjection B S hS) P).Fiber T)) ∧
         P.ι.EssSurj ∧
-        Functor.IsStack (Functor.restrict (finiteTypeProjection B S hS) P)
+        CategoryTheory.Functor.IsStack (CategoryTheory.Functor.restrict (finiteTypeProjection B S hS) P)
           (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
   ⟨FiniteTypeSmall B S hS, small_fiber_finiteTypeSmallProjection B S hS,
     essSurj_ι_finiteTypeSmall B S hS, isStack_finiteTypeSmallProjection B S hS hp⟩

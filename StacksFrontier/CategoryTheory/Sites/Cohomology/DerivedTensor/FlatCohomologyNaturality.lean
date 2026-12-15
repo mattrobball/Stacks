@@ -30,7 +30,7 @@ namespace Stacks.DerivedTensor.RingedSite
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
@@ -116,7 +116,7 @@ theorem tensorHomologyIsoOfHasFlatHomology_hom_naturality {A A' : Modules R} (a 
     asIso_inv, Functor.mapIso_hom]
   simp only [Category.assoc]
   rw [reassoc_of% h₁, reassoc_of% (hnat ((TStructure.t.truncGEπ t).app _)),
-    reassoc_of% (hnat ((truncGELTIsoHomologyFunctorCompSingleFunctor t).app E).hom), h₄]
+    reassoc_of% (hnat ((DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor t).app E).hom), h₄]
 
 end Stacks.DerivedTensor.RingedSite
 

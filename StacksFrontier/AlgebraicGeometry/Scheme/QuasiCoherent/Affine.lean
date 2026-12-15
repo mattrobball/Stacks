@@ -42,11 +42,13 @@ isomorphism with restriction, which is how quasi-coherence is carried across. Th
 
 public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,3 +102,4 @@ public instance isQuasicoherent_cokernel {X : Scheme.{u}} [IsAffine X]
     (isQuasicoherent_pullback_iso e (G.obj (cokernel f)))
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

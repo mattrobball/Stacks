@@ -35,10 +35,11 @@ triangulated equivalence with a model with small morphisms,
 * [Stacks Project, Tag 0A8G](https://stacks.math.columbia.edu/tag/0A8G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 open Opposite
 open scoped ZeroObject
 
@@ -71,8 +72,8 @@ theorem rightOrthogonal_shiftClosure_ofObj_inverse {ι : Type*} (K : ι → C) (
 /-- A weak triangulated generating family transports along an equivalence commuting with the
 shift. -/
 theorem isWeakTriangulatedGenerator_ofObj_of_equivalence [HasZeroObject C] [HasZeroObject D]
-    {ι : Type*} (K : ι → C) (hK : (ofObj K).IsWeakTriangulatedGenerator) :
-    (ofObj fun i => e.functor.obj (K i)).IsWeakTriangulatedGenerator := fun X hX =>
+    {ι : Type*} (K : ι → C) (hK : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj K))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj fun i => e.functor.obj (K i))) := fun X hX =>
   (Functor.map_isZero e.functor (hK _ (rightOrthogonal_shiftClosure_ofObj_inverse e K X hX))).of_iso
     (e.counitIso.app X).symm
 
@@ -105,7 +106,7 @@ theorem exists_isCompactObject_iso_biprod_shift_of_locallySmall
     (hK : ∀ i, IsCompactObject.{w} (K i)) (hLK : ∀ i, IsZero (L.obj (K i)))
     (hloc : ∀ E : T, (∀ i (n : ℤ) (g : (K i)⟦n⟧ ⟶ E), g = 0) → IsIso (adj.unit.app E))
     {ι₀ : Type w} [Nonempty ι₀] (G₀ : ι₀ → T) (hG₀c : ∀ j, IsCompactObject.{w} (G₀ j))
-    (hG₀ : (ofObj G₀).IsWeakTriangulatedGenerator) (P : T') (hP : IsCompactObject.{w} P) :
+    (hG₀ : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj G₀))) (P : T') (hP : IsCompactObject.{w} P) :
     ∃ c : T, IsCompactObject.{w} c ∧ Nonempty (L.obj c ≅ P ⊞ P⟦(1 : ℤ)⟧) := by
   obtain ⟨D, _, _, _, _, _, _, e, _, _, _, _, _, _, hD⟩ :=
     exists_triangulatedEquivalence_of_locallySmall.{w} T
@@ -139,7 +140,7 @@ theorem exists_isCompactObject_iso_biprod_shift_of_locallySmall
   let G₀s : ι₀ → D := fun j => e.functor.obj (G₀ j)
   have hG₀sc : ∀ j, IsCompactObject.{w} (G₀s j) := fun j =>
     (isCompactObject_iff_isCompactObject_obj e.functor (G₀ j)).1 (hG₀c j)
-  have hG₀s : (ofObj G₀s).IsWeakTriangulatedGenerator :=
+  have hG₀s : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj G₀s)) :=
     isWeakTriangulatedGenerator_ofObj_of_equivalence e G₀ hG₀
   have hPs : IsCompactObject.{w} (e'.functor.obj P) :=
     (isCompactObject_iff_isCompactObject_obj e'.functor P).1 hP
@@ -166,10 +167,10 @@ closure of a property to the localizing closure of its image. -/
 theorem localizingClosure_obj_of_equivalence {D : Type u'} [Category.{v'} D] [Preadditive D]
     [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (F : D ⥤ T) [F.IsEquivalence] [F.CommShift ℤ] [F.IsTriangulated]
-    (P : ObjectProperty D) {X : D} (hX : P.localizingClosure.{w} X) :
-    (P.map F).localizingClosure.{w} (F.obj X) := by
+    (P : ObjectProperty D) {X : D} (hX : (CategoryTheory.ObjectProperty.localizingClosure.{w} P X)) :
+    (CategoryTheory.ObjectProperty.localizingClosure.{w} (P.map F) (F.obj X)) := by
   induction hX with
-  | of_mem hX => exact le_localizingClosure _ _ ⟨_, hX, ⟨Iso.refl _⟩⟩
+  | of_mem hX => exact CategoryTheory.ObjectProperty.le_localizingClosure _ _ ⟨_, hX, ⟨Iso.refl _⟩⟩
   | of_iso e _ ih => exact prop_of_iso _ (F.mapIso e) ih
   | of_shift n _ ih =>
     exact prop_of_iso _ ((F.commShiftIso n).app _).symm (le_shift _ n _ ih)
@@ -190,7 +191,7 @@ transported along the equivalence with a model with small morphisms. -/
 theorem exists_distTriang_localizingClosure_rightOrthogonal
     {ι : Type w} (K : ι → T) (hK : ∀ i, IsCompactObject.{w} (K i)) (E : T) :
     ∃ (E' E'' : T) (f : E' ⟶ E) (g : E ⟶ E'') (h : E'' ⟶ E'⟦(1 : ℤ)⟧),
-      Triangle.mk f g h ∈ distTriang T ∧ (ofObj K).localizingClosure.{w} E' ∧
+      Triangle.mk f g h ∈ distTriang T ∧ (CategoryTheory.ObjectProperty.localizingClosure.{w} (ofObj K) E') ∧
         ((ofObj K).shiftClosure ℤ).rightOrthogonal E'' := by
   obtain ⟨D, _, _, _, _, _, _, e, _, _, _, _, _, _, hD⟩ :=
     exists_triangulatedEquivalence_of_locallySmall.{w} T
@@ -202,9 +203,9 @@ theorem exists_distTriang_localizingClosure_rightOrthogonal
   have : ∀ (i : ι) (α : Type w),
       PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (Ks i))) :=
     fun i α => preservesCoproducts_preadditiveCoyoneda_of_isCompactObject (Ks i) α
-  have htop := extensionProduct_localizingClosure_rightOrthogonal_eq_top Ks
-  have hE : ((ofObj Ks).localizingClosure.{w}.extensionProduct
-      (ofObj Ks).localizingClosure.{w}.rightOrthogonal) (e.functor.obj E) := by
+  have htop := CategoryTheory.ObjectProperty.extensionProduct_localizingClosure_rightOrthogonal_eq_top Ks
+  have hE : ((CategoryTheory.ObjectProperty.localizingClosure.{w} (ofObj Ks)).extensionProduct
+      (CategoryTheory.ObjectProperty.localizingClosure.{w} (ofObj Ks)).rightOrthogonal) (e.functor.obj E) := by
     rw [htop]; trivial
   obtain ⟨Y, Z, f, g, h, hT, hY, hZ⟩ := hE
   have hT' : Triangle.mk (e.inverse.map f) (e.inverse.map g)
@@ -213,19 +214,19 @@ theorem exists_distTriang_localizingClosure_rightOrthogonal
   refine ⟨e.inverse.obj Y, e.inverse.obj Z, e.inverse.map f ≫ e.unitIso.inv.app E,
     e.unitIso.hom.app E ≫ e.inverse.map g,
     e.inverse.map h ≫ (e.inverse.commShiftIso (1 : ℤ)).hom.app Y, ?_, ?_, ?_⟩
-  · refine isomorphic_distinguished _ hT' _ (Triangle.isoMk _ _ (Iso.refl _)
+  · refine Pretriangulated.isomorphic_distinguished _ hT' _ (Triangle.isoMk _ _ (Iso.refl _)
       (e.unitIso.app E) (Iso.refl _) ?_ ?_ ?_)
     · simp
     · simp
     · simp
-  · have hle : (ofObj Ks).map e.inverse ≤ (ofObj K).localizingClosure.{w} := by
+  · have hle : (ofObj Ks).map e.inverse ≤ (CategoryTheory.ObjectProperty.localizingClosure.{w} (ofObj K)) := by
       rintro _ ⟨_, ⟨i⟩, ⟨eX⟩⟩
       exact prop_of_iso _ (e.unitIso.app (K i) ≪≫ eX)
-        (le_localizingClosure (ofObj K) (K i) ⟨i⟩)
-    exact localizingClosure_le hle _ (localizingClosure_obj_of_equivalence e.inverse _ hY)
+        (CategoryTheory.ObjectProperty.le_localizingClosure (ofObj K) (K i) ⟨i⟩)
+    exact CategoryTheory.ObjectProperty.localizingClosure_le hle _ (localizingClosure_obj_of_equivalence e.inverse _ hY)
   · refine rightOrthogonal_shiftClosure_ofObj_inverse e K Z ?_
     intro A φ hA
-    exact hZ φ (shiftClosure_le_localizingClosure _ _ hA)
+    exact hZ φ (CategoryTheory.ObjectProperty.shiftClosure_le_localizingClosure _ _ hA)
 
 end Bousfield
 
@@ -261,7 +262,7 @@ theorem exists_isTriangulated_rightAdjoint_of_compact_generator
     (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
     [∀ I : Type w, PreservesColimitsOfShape (Discrete I) F]
     (generator : C) [IsCompactObject.{w} generator]
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator) :
+    (hgenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator))) :
     ∃ (G : D ⥤ C) (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated :=
   have : F.IsLeftAdjoint :=
     isLeftAdjoint_of_compact_generator F inferInstance inferInstance generator hgenerator
@@ -283,7 +284,7 @@ theorem exists_isTriangulated_rightAdjoint_lift_of_compact_generator [IsTriangul
     (hF : ∀ X : P.FullSubcategory, Q (F.obj X.obj))
     [∀ I : Type w, PreservesColimitsOfShape (Discrete I) (Q.lift (P.ι ⋙ F) hF)]
     (generator : P.FullSubcategory) [IsCompactObject.{w} generator]
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator) :
+    (hgenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator))) :
     ∃ (_ : (Q.lift (P.ι ⋙ F) hF).CommShift ℤ) (_ : (Q.lift (P.ι ⋙ F) hF).IsTriangulated)
       (G : Q.FullSubcategory ⥤ P.FullSubcategory) (adj : Q.lift (P.ι ⋙ F) hF ⊣ G)
       (_ : G.CommShift ℤ), adj.IsTriangulated := by
@@ -305,3 +306,4 @@ end Brown
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

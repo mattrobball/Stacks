@@ -95,9 +95,10 @@ which `Stacks.Cohomology.TorAmplitude.HasTorAmplitude` and the two spellings of 
 * [Stacks Project, Tag 08DG](https://stacks.math.columbia.edu/tag/08DG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -106,18 +107,20 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A scheme read as a ringed space, and a morphism of schemes as a morphism of ringed spaces.
 This is the composite of the two forgetful functors, and it agrees on objects with
 `AlgebraicGeometry.Scheme.toRingedSpace` and on morphisms with `f.toLRSHom.toShHom`, both by
 `rfl`; it is introduced only so that an isomorphism of schemes can be carried to an isomorphism
 of ringed spaces. -/
-abbrev forgetToRingedSpace : Scheme.{u} ⥤ RingedSpace.{u, u} :=
-  Scheme.forgetToLocallyRingedSpace ⋙ LocallyRingedSpace.forgetToSheafedSpace
+abbrev forgetToRingedSpace : AlgebraicGeometry.Scheme.{u} ⥤ AlgebraicGeometry.RingedSpace.{u, u} :=
+  AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace ⋙ AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace
 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Pullback of sheaves of rings along a homeomorphism -/
 
@@ -152,7 +155,7 @@ def sheafPullbackInvIsoPushforward {Z Z' : TopCat.{u}} (h : Z ≅ Z') :
 
 /-- The underlying homeomorphism of an isomorphism of ringed spaces: the image of the
 isomorphism under the forgetful functor to topological spaces. -/
-abbrev baseHomeo {S S' : RingedSpace.{u, u}} (β : S ≅ S') : S.carrier ≅ S'.carrier :=
+abbrev baseHomeo {S S' : AlgebraicGeometry.RingedSpace.{u, u}} (β : S ≅ S') : S.carrier ≅ S'.carrier :=
   (AlgebraicGeometry.SheafedSpace.forget CommRingCat.{u}).mapIso β
 
 /-- **The structure sheaf of `S` is the inverse image of the structure sheaf of `S'`** along the
@@ -162,12 +165,12 @@ The structure-sheaf datum of the isomorphism `β⁻¹` is an isomorphism of pres
 `AlgebraicGeometry.PresheafedSpace.sheafIsoOfIso`; that identifies `𝒪_S` with the pushforward of
 `𝒪_{S'}` along the inverse homeomorphism, which is the pullback along the homeomorphism by
 `AlgebraicGeometry.RingedSpace.sheafPullbackInvIsoPushforward`. -/
-def structureSheafIsoPullback {S S' : RingedSpace.{u, u}} (β : S ≅ S') :
+def structureSheafIsoPullback {S S' : AlgebraicGeometry.RingedSpace.{u, u}} (β : S ≅ S') :
     S.sheaf ≅ (TopCat.Sheaf.pullback CommRingCat.{u} (baseHomeo β).hom).obj S'.sheaf := by
   refine ?_ ≪≫ ((sheafPullbackInvIsoPushforward (baseHomeo β).symm).app S'.sheaf).symm
   refine (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology S.carrier)
     CommRingCat.{u}).preimageIso ?_
-  exact PresheafedSpace.sheafIsoOfIso (SheafedSpace.forgetToPresheafedSpace.mapIso β.symm)
+  exact AlgebraicGeometry.PresheafedSpace.sheafIsoOfIso (AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace.mapIso β.symm)
 
 /-- **The inverse-image ringed spaces of two isomorphic bases agree.** Let `β : S ≅ S'` be an
 isomorphism of ringed spaces, let `h : Z ≅ Z'` be a homeomorphism, and let `i : Z ⟶ S` and
@@ -179,7 +182,7 @@ The structure-sheaf datum is assembled from the composition coherence of Stacks 
 `(h^{-1} ≫ i)^{-1}𝒪_S`, which by
 `AlgebraicGeometry.RingedSpace.structureSheafIsoPullback` is
 `((h^{-1} ≫ i) ≫ β)^{-1}𝒪_{S'}`, and the hypothesis says that base morphism is `i'`. -/
-def inverseImageIsoOfBaseIso {S S' : RingedSpace.{u, u}} (β : S ≅ S') {Z Z' : TopCat.{u}}
+def inverseImageIsoOfBaseIso {S S' : AlgebraicGeometry.RingedSpace.{u, u}} (β : S ≅ S') {Z Z' : TopCat.{u}}
     (h : Z ≅ Z') (i : Z ⟶ S.carrier) (i' : Z' ⟶ S'.carrier)
     (w : i ≫ (baseHomeo β).hom = h.hom ≫ i') :
     inverseImage S i ≅ inverseImage S' i' := by
@@ -193,8 +196,8 @@ def inverseImageIsoOfBaseIso {S S' : RingedSpace.{u, u}} (β : S ≅ S') {Z Z' :
       (TopCat.Sheaf.pullback CommRingCat.{u} (h.inv ≫ i)).mapIso (structureSheafIsoPullback β) ≪≫
       ((sheafPullbackCompIso (h.inv ≫ i) (baseHomeo β).hom CommRingCat.{u}).app S'.sheaf).symm ≪≫
       eqToIso (congrArg (fun k => (TopCat.Sheaf.pullback CommRingCat.{u} k).obj S'.sheaf) hw)
-  exact SheafedSpace.forgetToPresheafedSpace.preimageIso
-    (PresheafedSpace.isoOfComponents h ((TopCat.Sheaf.forget CommRingCat.{u} Z').mapIso A))
+  exact AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace.preimageIso
+    (AlgebraicGeometry.PresheafedSpace.isoOfComponents h ((TopCat.Sheaf.forget CommRingCat.{u} Z').mapIso A))
 
 /-! ### The two clauses of Stacks 0DI0 across an isomorphism -/
 
@@ -203,7 +206,7 @@ with no hypothesis on the spaces. One direction is the unbounded form of Stacks 
 other is that form at `e⁻¹` followed by cancelling the two derived pullbacks with
 `Stacks.Cohomology.TorAmplitude.derivedPullbackHomCompInvIso`, pseudo-coherence being invariant
 under isomorphism in the derived category. -/
-theorem isPseudoCoherent_derivedPullback_iso_iff {X Y : RingedSpace.{u, u}} (e : X ≅ Y)
+theorem isPseudoCoherent_derivedPullback_iso_iff {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (e : X ≅ Y)
     (E : DerivedCategory (OXMod.{u, u} Y)) :
     IsPseudoCoherent (X := X) ((derivedPullback e.hom).obj E) ↔ IsPseudoCoherent (X := Y) E := by
   refine ⟨fun h => ?_, fun h =>
@@ -214,7 +217,7 @@ theorem isPseudoCoherent_derivedPullback_iso_iff {X Y : RingedSpace.{u, u}} (e :
 /-- **At the canonical certificate family, locally finite Tor dimension depends only on the
 isomorphism class of the object.** The same open covering serves, restriction to an open subspace
 is a functor, and Tor amplitude on each member is invariant under isomorphism. -/
-theorem locallyHasFiniteTorDimension_canonicalCertificate_of_iso {Y : RingedSpace.{u, u}}
+theorem locallyHasFiniteTorDimension_canonicalCertificate_of_iso {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {E E' : DerivedCategory (OXMod.{u, u} Y)} (e : E ≅ E')
     (h : LocallyHasFiniteTorDimension Y (canonicalCertifiedDerivedSheafTensoringFamily Y) E) :
     LocallyHasFiniteTorDimension Y (canonicalCertifiedDerivedSheafTensoringFamily Y) E' := by
@@ -229,6 +232,7 @@ theorem locallyHasFiniteTorDimension_canonicalCertificate_of_iso {Y : RingedSpac
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The inverse-image ringed space of an affine morphism of affine schemes, read on spectra.**
 For `f : X ⟶ S` with `X` and `S` affine, the ringed space `(X, f^{-1}𝒪_S)` is isomorphic to
@@ -237,15 +241,15 @@ For `f : X ⟶ S` with `X` and `S` affine, the ringed space `(X, f^{-1}𝒪_S)` 
 This is `AlgebraicGeometry.RingedSpace.inverseImageIsoOfBaseIso` at
 `AlgebraicGeometry.Scheme.isoSpec` on both schemes; the square it needs is the naturality of
 `AlgebraicGeometry.Scheme.toSpecΓ`, read on underlying spaces. -/
-def inverseImageIsoSpec {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X] [IsAffine S] :
+def inverseImageIsoSpec {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] :
     RingedSpace.inverseImage S.toRingedSpace f.base ≅
-      RingedSpace.inverseImage (Spec Γ(S, ⊤)).toRingedSpace (Spec.map f.appTop).base :=
+      RingedSpace.inverseImage (AlgebraicGeometry.Spec Γ(S, ⊤)).toRingedSpace (AlgebraicGeometry.Spec.map f.appTop).base :=
   RingedSpace.inverseImageIsoOfBaseIso (Scheme.forgetToRingedSpace.mapIso S.isoSpec)
     (RingedSpace.baseHomeo (Scheme.forgetToRingedSpace.mapIso X.isoSpec)) f.base
-    (Spec.map f.appTop).base (by
-      have h0 : (f ≫ S.toSpecΓ).base = (X.toSpecΓ ≫ Spec.map f.appTop).base := by
-        rw [Scheme.toSpecΓ_naturality f]
-      change f.base ≫ S.toSpecΓ.base = X.toSpecΓ.base ≫ (Spec.map f.appTop).base
+    (AlgebraicGeometry.Spec.map f.appTop).base (by
+      have h0 : (f ≫ S.toSpecΓ).base = (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop).base := by
+        rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality f]
+      change f.base ≫ S.toSpecΓ.base = X.toSpecΓ.base ≫ (AlgebraicGeometry.Spec.map f.appTop).base
       simpa using h0)
 
 /-- **Relative perfectness of Stacks 0DI0 transports along an isomorphism of a morphism of
@@ -264,19 +268,19 @@ The pseudo-coherence clause is
 hypothesis nor the quasi-compactness; the Tor-dimension clause is
 `AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iso_iff`, which
 is where both enter. -/
-theorem isPerfectRelativeTo_derivedPullback_iso_iff {X X' S S' : Scheme.{u}} (f : X ⟶ S)
-    (f' : X' ⟶ S') [Flat f] [LocallyOfFinitePresentation f] [Flat f']
-    [LocallyOfFinitePresentation f'] [CompactSpace X.carrier]
+theorem isPerfectRelativeTo_derivedPullback_iso_iff {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (f' : X' ⟶ S') [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f']
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] [CompactSpace X.carrier]
     (α : X.toRingedSpace ≅ X'.toRingedSpace)
     (e : RingedSpace.inverseImage S.toRingedSpace f.base ≅
       RingedSpace.inverseImage S'.toRingedSpace f'.base)
     (E : DerivedCategory (OXMod.{u, u} X'.toRingedSpace))
     (hmatch : (derivedScalarRestriction f).obj ((derivedPullback α.hom).obj E) ≅
       (derivedPullback e.hom).obj ((derivedScalarRestriction f').obj E)) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) ((derivedPullback α.hom).obj E) ↔
-      f'.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S'.toRingedSpace f'.base)) E := by
+    (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) ((derivedPullback α.hom).obj E)) ↔
+      (IsPerfectRelativeTo f' (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage S'.toRingedSpace f'.base)) E) := by
   refine and_congr (RingedSpace.isPseudoCoherent_derivedPullback_iso_iff α E) ?_
   refine Iff.trans ⟨fun h =>
       RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_of_iso hmatch h,
@@ -291,23 +295,24 @@ isomorphisms taken to be `AlgebraicGeometry.Scheme.isoSpec`, so that the isomorp
 inverse-image ringed spaces is the one constructed in
 `AlgebraicGeometry.Scheme.Hom.inverseImageIsoSpec` and the only remaining hypothesis is the
 matching. -/
-theorem isPerfectRelativeTo_isoSpec_iff {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X] [IsAffine S]
-    [Flat f] [LocallyOfFinitePresentation f] [Flat (Spec.map f.appTop)]
-    [LocallyOfFinitePresentation (Spec.map f.appTop)] [CompactSpace X.carrier]
-    (E : DerivedCategory (OXMod.{u, u} (Spec Γ(X, ⊤)).toRingedSpace))
+theorem isPerfectRelativeTo_isoSpec_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map f.appTop)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map f.appTop)] [CompactSpace X.carrier]
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec Γ(X, ⊤)).toRingedSpace))
     (hmatch : (derivedScalarRestriction f).obj
         ((derivedPullback (Scheme.forgetToRingedSpace.mapIso X.isoSpec).hom).obj E) ≅
       (derivedPullback (inverseImageIsoSpec f).hom).obj
-        ((derivedScalarRestriction (Spec.map f.appTop)).obj E)) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        ((derivedScalarRestriction (AlgebraicGeometry.Spec.map f.appTop)).obj E)) :
+    (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f.base))
-        ((derivedPullback (Scheme.forgetToRingedSpace.mapIso X.isoSpec).hom).obj E) ↔
-      (Spec.map f.appTop).IsPerfectRelativeTo
+        ((derivedPullback (Scheme.forgetToRingedSpace.mapIso X.isoSpec).hom).obj E)) ↔
+      (IsPerfectRelativeTo (AlgebraicGeometry.Spec.map f.appTop)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec Γ(S, ⊤)).toRingedSpace (Spec.map f.appTop).base)) E :=
-  isPerfectRelativeTo_derivedPullback_iso_iff f (Spec.map f.appTop)
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec Γ(S, ⊤)).toRingedSpace (AlgebraicGeometry.Spec.map f.appTop).base)) E) :=
+  isPerfectRelativeTo_derivedPullback_iso_iff f (AlgebraicGeometry.Spec.map f.appTop)
     (Scheme.forgetToRingedSpace.mapIso X.isoSpec) (inverseImageIsoSpec f) E hmatch
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

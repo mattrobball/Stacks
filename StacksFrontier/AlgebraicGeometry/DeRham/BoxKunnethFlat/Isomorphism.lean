@@ -49,7 +49,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DeRhamDirectImage
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.BoxKunneth
 open scoped CategoryTheory.Prod
 
@@ -73,8 +73,8 @@ private theorem isIso_comp_five {E : Type*} [Category E] {v w x y z t : E} (A : 
 
 /-- Derived global sections over `S` of the two factors of the relative map. -/
 theorem isIso_baseSections_relativeBoxMap
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (h : IsIso (relativeBoxMap a b K L)) :
     IsIso ((baseSections S.toRingedSpace).map
           (Stacks.Cohomology.DerivedKunneth.kunnethMap (inverseImageBaseProjection a)
@@ -91,8 +91,8 @@ theorem isIso_baseSections_relativeBoxMap
 
 /-- The tensor product over `A` of the inverses of the two Leray isomorphisms. -/
 theorem isIso_tensorBase_lerayIso_inv
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     IsIso ((Functor.uncurry.obj (tensorBase S.toRingedSpace)).map
           ((lerayIso (inverseImageBaseProjection a)).inv.app
               (DerivedCategory.Q.obj (leftComplex a K)) ×ₘ
@@ -130,12 +130,12 @@ source proves is assumed"]
 theorem isIso_globalBoxCupProduct_of_isFlatOver [IsAffine S] [CompactSpace X] [CompactSpace Y]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (hK : ∃ m₁ m₂ : ℤ, K.IsStrictlyGE m₁ ∧ K.IsStrictlyLE m₂)
     (hL : ∃ n : ℤ, L.IsStrictlyGE n)
-    (hKflat : ∀ n, IsFlatOver a.toLRSHom.toShHom (K.X n).module)
-    (hLflat : ∀ n, IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
+    (hKflat : ∀ n, AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom (K.X n).module)
+    (hLflat : ∀ n, AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
     IsIso (globalBoxCupProduct a b K L) := by
   obtain ⟨m₁, m₂, hK₁, hK₂⟩ := hK
   obtain ⟨n₀, hL₀⟩ := hL

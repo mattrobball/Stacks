@@ -41,7 +41,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation 
   [SmoothOfRelativeDimension 1 f] [LocallyOfFiniteType f]
   (hdim : ∀ s : S, topologicalKrullDim ↥(f.fiber s) ≤ 1) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over S} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
 
 /-- **The element of `Pic⁰_{X/S,σ}(T)` attached to `m : T ⟶ H`**: the rigidified class of

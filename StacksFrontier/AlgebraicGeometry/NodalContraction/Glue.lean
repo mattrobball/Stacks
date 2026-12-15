@@ -17,29 +17,31 @@ at-worst-nodal of relative dimension one.
   above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism which is at-worst-nodal of relative dimension one away from a closed point and
 smooth of relative dimension one on a neighbourhood of that point is at-worst-nodal of relative
 dimension one. -/
 public theorem isAtWorstNodalOfRelativeDimensionOne_of_compl_and_nbhd
-    {X S : Scheme.{u}} (f : X ⟶ S) (z : X) (hz : IsClosed ({z} : Set X))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (z : X) (hz : IsClosed ({z} : Set X))
     (hW : IsAtWorstNodalOfRelativeDimensionOne
-      (Scheme.Opens.ι (⟨({z} : Set X)ᶜ, hz.isOpen_compl⟩ : X.Opens) ≫ f))
+      (AlgebraicGeometry.Scheme.Opens.ι (⟨({z} : Set X)ᶜ, hz.isOpen_compl⟩ : X.Opens) ≫ f))
     (V : X.Opens) (hzV : z ∈ V)
-    (hV : SmoothOfRelativeDimension 1 (V.ι ≫ f)) :
+    (hV : AlgebraicGeometry.SmoothOfRelativeDimension 1 (V.ι ≫ f)) :
     IsAtWorstNodalOfRelativeDimensionOne f := by
   let W : X.Opens := ⟨({z} : Set X)ᶜ, hz.isOpen_compl⟩
   let C : Bool → X.Opens := fun t => if t then V else W
   have hcov : Presieve.ofArrows (fun t : Bool => (C t).toScheme) (fun t => (C t).ι) ∈
-      Scheme.etalePrecoverage X := by
-    refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mpr ⟨fun x => ?_, fun t => ?_⟩
+      AlgebraicGeometry.Scheme.etalePrecoverage X := by
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mpr ⟨fun x => ?_, fun t => ?_⟩
     · by_cases hx : x = z
       · exact ⟨true, ⟨⟨x, hx ▸ hzV⟩, rfl⟩⟩
       · exact ⟨false, ⟨⟨x, hx⟩, rfl⟩⟩
@@ -54,3 +56,4 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_of_compl_and_nbhd
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -146,7 +146,7 @@ weakening it.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GroupoidScheme
+open _root_.Stacks.AlgebraicGeometry.GroupoidScheme
 
 universe u v w
 

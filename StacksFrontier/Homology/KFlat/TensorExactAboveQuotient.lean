@@ -27,13 +27,15 @@ for an arbitrary `M` has no such reading inside a fixed big site.
 No declaration of this file carries a `stacks` attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -98,10 +100,10 @@ theorem kFlat_of_rTensor_quotient_exact (C : CochainComplex (ModuleCat.{u} R) �
     (hC : ∀ (I : Ideal R) (k : ℤ), m < k →
       Function.Exact (LinearMap.rTensor (R ⧸ I) (C.d (k - 1) k).hom)
         (LinearMap.rTensor (R ⧸ I) (C.d k (k + 1)).hom)) :
-    C.KFlat := by
-  have hseq : ∀ k : ℕ, ((truncLEFromSequence C (m + 1)).obj k).KFlat := by
+    (KFlat C) := by
+  have hseq : ∀ k : ℕ, (KFlat ((truncLEFromSequence C (m + 1)).obj k)) := by
     intro k
-    change (C.truncLE (m + 1 + k)).KFlat
+    change (KFlat (C.truncLE (m + 1 + k)))
     have := flat_cycles_of_rTensor_quotient_exact C (m + 1 + k)
       (fun I => hC I (m + 1 + k) (by omega))
     have : ∀ i, Module.Flat R ((C.truncLE (m + 1 + k)).X i) :=
@@ -113,3 +115,4 @@ theorem kFlat_of_rTensor_quotient_exact (C : CochainComplex (ModuleCat.{u} R) �
 end CochainComplex.KFlat
 
 end
+end Stacks

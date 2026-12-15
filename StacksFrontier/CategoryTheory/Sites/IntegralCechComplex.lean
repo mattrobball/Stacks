@@ -110,7 +110,7 @@ universe b t w v u a
 
 namespace Stacks.IntegralCech
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 section SigmaPresheaf
 
@@ -177,7 +177,7 @@ end SigmaPresheaf
 
 section Engine
 
-open AlgebraicTopology CategoryTheory.SimplicialObject
+open _root_.AlgebraicTopology _root_.CategoryTheory.SimplicialObject
   CategoryTheory.SimplicialObject.Augmented
 
 variable {D : Type u} [Category.{v} D] {F G : Dᵒᵖ ⥤ Type b}
@@ -187,11 +187,11 @@ homology of the free abelian presheaf complex of its Čech nerve vanishes. -/
 lemma isZero_homology_freeAbelian_cechNerve_of_surjective (e : F ⟶ G)
     (he : ∀ U, Function.Surjective (e.app U)) (n : ℕ) (hn : 0 < n) :
     IsZero (((alternatingFaceMapComplex (Dᵒᵖ ⥤ AddCommGrpCat.{b})).obj
-      ((Arrow.mk e).cechNerve ⋙ Presheaf.freeAbelian)).homology n) := by
-  have h := Presheaf.quasiIso_ε_freeAbelian_augmentedCechNerve e he
+      ((Arrow.mk e).cechNerve ⋙ CategoryTheory.Presheaf.freeAbelian)).homology n) := by
+  have h := CategoryTheory.Presheaf.quasiIso_ε_freeAbelian_augmentedCechNerve e he
   have hn' : IsIso (HomologicalComplex.homologyMap (AlternatingFaceMapComplex.ε.app
       (((Augmented.whiskering (Dᵒᵖ ⥤ Type b) (Dᵒᵖ ⥤ AddCommGrpCat.{b})).obj
-        Presheaf.freeAbelian).obj (Arrow.mk e).augmentedCechNerve)) n) :=
+        CategoryTheory.Presheaf.freeAbelian).obj (Arrow.mk e).augmentedCechNerve)) n) :=
     (quasiIsoAt_iff_isIso_homologyMap _ _).1 (h.quasiIsoAt n)
   exact (HomologicalComplex.isZero_single_obj_homology _ 0 _ n (by omega)).of_iso
     (@asIso _ _ _ _ _ hn')
@@ -202,7 +202,7 @@ its Čech nerve vanishes.  No surjectivity is needed: the Čech nerve only depen
 subpresheaf, onto which the morphism is surjective. -/
 lemma isZero_homology_freeAbelian_cechNerve (e : F ⟶ G) (n : ℕ) (hn : 0 < n) :
     IsZero (((alternatingFaceMapComplex (Dᵒᵖ ⥤ AddCommGrpCat.{b})).obj
-      ((Arrow.mk e).cechNerve ⋙ Presheaf.freeAbelian)).homology n) := by
+      ((Arrow.mk e).cechNerve ⋙ CategoryTheory.Presheaf.freeAbelian)).homology n) := by
   have hsurj : ∀ U, Function.Surjective ((Subfunctor.toRange e).app U) := by
     rintro U ⟨y, x, rfl⟩
     exact ⟨x, Subtype.ext (Subfunctor.toRange_app_val e x)⟩
@@ -211,8 +211,8 @@ lemma isZero_homology_freeAbelian_cechNerve (e : F ⟶ G) (n : ℕ) (hn : 0 < n)
   exact ((HomologicalComplex.homologyFunctor _ _ n).mapIso
     ((alternatingFaceMapComplex (Dᵒᵖ ⥤ AddCommGrpCat.{b})).mapIso
       (((SimplicialObject.whiskering (Dᵒᵖ ⥤ Type b)
-          (Dᵒᵖ ⥤ AddCommGrpCat.{b})).obj Presheaf.freeAbelian).mapIso
-        (Arrow.cechNerveCompMonoIso (Subfunctor.toRange e) (Subfunctor.range e).ι)))).symm
+          (Dᵒᵖ ⥤ AddCommGrpCat.{b})).obj CategoryTheory.Presheaf.freeAbelian).mapIso
+        (CategoryTheory.Arrow.cechNerveCompMonoIso (Subfunctor.toRange e) (Subfunctor.range e).ι)))).symm
 
 end Engine
 

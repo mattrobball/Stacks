@@ -96,20 +96,20 @@ end Stacks.RingedSpace
 
 namespace SheafOfModules.GradedAlgebra
 
-open AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
-  {F : SheafOfModules.{u} (structureSheafRing Y)}
-  {B : GradedAlgebra.{u, u} (structureSheafRing X)}
+  {F : SheafOfModules.{u} (Stacks.structureSheafRing Y)}
+  {B : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.structureSheafRing X)}
   {κ : (modulePullback f).obj F ⟶ B.piece 1}
 
 /-- A degree-one generator with pairwise commuting image pushes forward to one with pairwise
 commuting image: the condition on the pushforward over `U` is the condition on `B` over the
 preimage of `U`. -/
-theorem pairwiseCommutes_pushforwardGenerator (hκ : PairwiseCommutes κ) :
-    PairwiseCommutes (pushforwardGenerator f κ) := by
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.pairwiseCommutes_pushforwardGenerator (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) :
+    Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes (Stacks.SheafOfModules.GradedAlgebra.pushforwardGenerator f κ) := by
   intro U s u
-  rw [pushforwardGenerator_val_app, pushforwardGenerator_val_app]
+  rw [Stacks.SheafOfModules.GradedAlgebra.pushforwardGenerator_val_app, Stacks.SheafOfModules.GradedAlgebra.pushforwardGenerator_val_app]
   exact hκ ((opensMap f).op.obj U) _ _
 
 end SheafOfModules.GradedAlgebra

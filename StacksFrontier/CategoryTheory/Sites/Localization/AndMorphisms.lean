@@ -212,7 +212,7 @@ in an arbitrary category `A`. -/
   cocontinuity of the horizontal functors is not needed once their inverse images are read as
   restriction (Stacks 00XR)."]
 public theorem
-  nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
+  _root_.Stacks.CategoryTheory.Functor.nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
     {C' : Type u₁} [Category.{v₁} C'] {C : Type u₂} [Category.{v₂} C] {D' : Type u₃}
     [Category.{v₃} D'] {D : Type u₄} [Category.{v₄} D] (A : Type u₅) [Category.{v₅} A]
     (J' : GrothendieckTopology C') (J : GrothendieckTopology C) (K' : GrothendieckTopology D')
@@ -500,7 +500,7 @@ private lemma final_cmp (V' : Over V) :
         change f.left.left ≫ 𝟙 _ = 𝟙 _ ≫ f.left.left
         simp))
 
-open CategoryTheory.Functor in
+open _root_.CategoryTheory.Functor in
 /-- `f'_* ∘ j⁻¹ ≅ j_V⁻¹ ∘ f_*`. -/
 private lemma nonempty_exchange :
     Nonempty
@@ -509,7 +509,7 @@ private lemma nonempty_exchange :
             (K.over V) ≅
         u.sheafPushforwardCocontinuous (Type u) J K ⋙
           (Over.forget V).sheafPushforwardContinuous (Type u) (K.over V) K) :=
-  (nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
+  (CategoryTheory.Functor.nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
       (Type u) (topology J u V) J (K.over V) K (CostructuredArrow.toOver u V) u
       (CostructuredArrow.proj u V) (Over.forget V) (square u V).symm (final_cmp u V)).1
 
@@ -548,7 +548,7 @@ sieve of `U`:
   `f'_* j⁻¹ = j_V⁻¹ f_*`. For sheaves of sets on small sites.",
   sga "3 IV 4.5.1" "partial, special case",
   sga "4 III 5.2" "special case"]
-public theorem exists_grothendieckTopology_costructuredArrow {C : Type u} [SmallCategory C]
+public theorem _root_.Stacks.CategoryTheory.Functor.exists_grothendieckTopology_costructuredArrow {C : Type u} [SmallCategory C]
     {D : Type u} [SmallCategory D] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (u : C ⥤ D) [u.IsCocontinuous J K] (V : D) :
     CostructuredArrow.proj u V ⋙ u = CostructuredArrow.toOver u V ⋙ Over.forget V ∧
@@ -696,7 +696,7 @@ and `f'` with `f_* = u^s`, `f'_* = (u')^s` and `f⁻¹ = u_s`, `(f')⁻¹ = (u')
   cocontinuous): `f'_* (g')⁻¹ = g⁻¹ f_*` on the nose, and `g'_! (f')⁻¹ ≅ f⁻¹ g_!`. For coefficients
   in an arbitrary category; cocontinuity of `v`, `v'` is not needed once their inverse images are
   read as restriction (Stacks 00XR)."]
-public theorem sheafPushforwardContinuous_comp_eq_and_nonempty_sheafPullbackCompIso {C' : Type u₁}
+public theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuous_comp_eq_and_nonempty_sheafPullbackCompIso {C' : Type u₁}
     [Category.{v₁} C'] {C : Type u₂} [Category.{v₂} C] {D' : Type u₃} [Category.{v₃} D']
     {D : Type u₄} [Category.{v₄} D] (A : Type u₅) [Category.{v₅} A] (J' : GrothendieckTopology C')
     (J : GrothendieckTopology C) (K' : GrothendieckTopology D') (K : GrothendieckTopology D)

@@ -33,7 +33,8 @@ The factorisations form a map of towers `T ⟶ H`
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Preadditive Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Preadditive Opposite
 
 namespace CategoryTheory.LAdicTower
 
@@ -131,3 +132,4 @@ theorem stableImageIsogeny_naturality (hS : ∀ n, ℓ ^ (n + 1) • 𝟙 (tower
 end LESData
 
 end CategoryTheory.LAdicTower
+end Stacks

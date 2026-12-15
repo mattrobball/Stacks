@@ -54,18 +54,20 @@ universe `u`, which is the generality in which `StrictlyPerfect.OXMod` and
 * [The Stacks Project, Lemma 20.46.5 (08C7)](https://stacks.math.columbia.edu/tag/08C7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
   StrictlyPerfect
 
-open SheafOfModules (overFunctor)
+open _root_.SheafOfModules (overFunctor)
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The mapping cone of a morphism `f : 𝒢 ⟶ ℱ` of complexes of `𝒪_X`-modules which is an
 isomorphism on cohomology in every degree above `a` and an epimorphism on cohomology in degree
@@ -196,3 +198,4 @@ public theorem exists_local_lift_homotopy
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

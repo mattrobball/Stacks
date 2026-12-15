@@ -58,9 +58,9 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 /-- An endomorphism of the base change of the final object of the small étale site is the
 identity. -/
 theorem smallEtaleBaseChange_top_endo_eq_id {X S : Scheme.{u}} (f : X ⟶ S)
-    (a : (smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤) ⟶
-      (smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤)) : a = 𝟙 _ :=
-  (isTerminalSmallEtaleBaseChangeObj f (isTerminal_opensToEtale_top S)).hom_ext _ _
+    (a : (smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤) ⟶
+      (smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)) : a = 𝟙 _ :=
+  (isTerminalSmallEtaleBaseChangeObj f (AlgebraicGeometry.isTerminal_opensToEtale_top S)).hom_ext _ _
 
 /-- Two local Kummer classes of equal functions agree. -/
 theorem localKummerClass_congr {U₀ U : Scheme.{u}} (j : U₀ ⟶ U)
@@ -118,14 +118,14 @@ theorem isIsoStalksOver_torsionSectionSheafHom_kummerDivisorSection_standard :
   have hloc := isLocalEquation_of_isPullback_origin k i V (π ≫ affineLineBaseMap k pW) ψ hpb
   have hO : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun p _ => p.property
   have happ := appLE_ι_topIso_hom V hO t'
-  have hNY : IsUnit ((N : ℕ) : Γ(pullback j V.ι, ⊤)) :=
+  have hNY : IsUnit ((N : ℕ) : Γ(Limits.pullback j V.ι, ⊤)) :=
     isUnit_natCast_globalSections_of_over (pullback.snd j V.ι ≫ V.ι ≫ g ≫ pW) hN
   have ht' := isUnit_puncturedFunction_of_isPullback_punctured (π ≫ affineLineBaseMap k pW)
     (pullback.snd j V.ι) φ₀ sqS
   have ht'' : IsUnit (puncturedFunction (pullback.snd j V.ι) ⊤
       (V.ι.appLE V ⊤ hO (V.topIso.hom t'))) := by rw [happ]; exact ht'
-  let m : (opensToEtale V.toScheme).obj ⊤ ⟶
-      (smallEtaleBaseChange V.ι).obj ((opensToEtale U).obj V) :=
+  let m : (AlgebraicGeometry.opensToEtale V.toScheme).obj ⊤ ⟶
+      (smallEtaleBaseChange V.ι).obj ((AlgebraicGeometry.opensToEtale U).obj V) :=
     MorphismProperty.Over.homMk (pullback.lift (⊤ : V.toScheme.Opens).ι (⊤ : V.toScheme.Opens).ι
       rfl) (pullback.lift_snd _ _ _)
   have hmain := map_homEquiv_kummerBaseChangeMap_localKummerClass V.ι j (pullback.snd j V.ι)
@@ -138,30 +138,30 @@ theorem isIsoStalksOver_torsionSectionSheafHom_kummerDivisorSection_standard :
     (kummerBaseChangeMap V.ι j (pullback.snd j V.ι) (pullback.fst j V.ι) sq.w N) with hΨ
   have hres := kummerDivisorSection_restrict j hN0 hN₀ hNU i hj.subset hcov V
     (V.topIso.hom t') hloc
-  have hnat : Ψ.hom.app (op ((opensToEtale U).obj V)) (localKummerClass j hN0 hN₀ V
+  have hnat : Ψ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V)) (localKummerClass j hN0 hN₀ V
         (V.topIso.hom t') (isUnit_puncturedFunction j hj.subset hloc.diff_range_subset_basicOpen)) =
       (kummerTarget (pullback.snd j V.ι) N).obj.map
-        ((smallEtaleBaseChange V.ι).map ((opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))).op
-        (Ψ.hom.app (op ((opensToEtale U).obj ⊤)) s) := by
+        ((smallEtaleBaseChange V.ι).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))).op
+        (Ψ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) s) := by
     rw [← hres]
-    exact NatTrans.naturality_apply Ψ.hom ((opensToEtale U).map (homOfLE (le_top : V ≤ ⊤))).op s
+    exact NatTrans.naturality_apply Ψ.hom ((AlgebraicGeometry.opensToEtale U).map (homOfLE (le_top : V ≤ ⊤))).op s
   rw [hnat] at hmain
   have e : (kummerTarget (pullback.snd j V.ι) N).obj.map
-        ((smallEtaleBaseChange V.ι).map ((opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))).op ≫
+        ((smallEtaleBaseChange V.ι).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))).op ≫
       (kummerTarget (pullback.snd j V.ι) N).obj.map m.op ≫
-        (kummerTarget (pullback.snd j V.ι) N).obj.map ((isTerminal_opensToEtale_top V.toScheme).from
-          ((smallEtaleBaseChange V.ι).obj ((opensToEtale U).obj ⊤))).op = 𝟙 _ := by
+        (kummerTarget (pullback.snd j V.ι) N).obj.map ((AlgebraicGeometry.isTerminal_opensToEtale_top V.toScheme).from
+          ((smallEtaleBaseChange V.ι).obj ((AlgebraicGeometry.opensToEtale U).obj ⊤))).op = 𝟙 _ := by
     rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, ← op_comp, ← op_comp,
-      smallEtaleBaseChange_top_endo_eq_id V.ι (((isTerminal_opensToEtale_top V.toScheme).from
-        ((smallEtaleBaseChange V.ι).obj ((opensToEtale U).obj ⊤)) ≫ m) ≫
-          (smallEtaleBaseChange V.ι).map ((opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))),
+      smallEtaleBaseChange_top_endo_eq_id V.ι (((AlgebraicGeometry.isTerminal_opensToEtale_top V.toScheme).from
+        ((smallEtaleBaseChange V.ι).obj ((AlgebraicGeometry.opensToEtale U).obj ⊤)) ≫ m) ≫
+          (smallEtaleBaseChange V.ι).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE (le_top : V ≤ ⊤)))),
       op_id, CategoryTheory.Functor.map_id]
-  have hglob : Ψ.hom.app (op ((opensToEtale U).obj ⊤)) s =
-      (kummerTarget (pullback.snd j V.ι) N).obj.map ((isTerminal_opensToEtale_top V.toScheme).from
-        ((smallEtaleBaseChange V.ι).obj ((opensToEtale U).obj ⊤))).op
+  have hglob : Ψ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) s =
+      (kummerTarget (pullback.snd j V.ι) N).obj.map ((AlgebraicGeometry.isTerminal_opensToEtale_top V.toScheme).from
+        ((smallEtaleBaseChange V.ι).obj ((AlgebraicGeometry.opensToEtale U).obj ⊤))).op
         (localKummerClass (pullback.snd j V.ι) hN0 hNY ⊤ t' ht') := by
     rw [← hmain]
-    have h1 := ConcreteCategory.congr_hom e (Ψ.hom.app (op ((opensToEtale U).obj ⊤)) s)
+    have h1 := ConcreteCategory.congr_hom e (Ψ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) s)
     exact h1.symm
   -- the degree-one base change map along the open immersion `V ⊆ U` is invertible
   have : IsIso ((higherBaseChangeMapAb V.ι j (pullback.snd j V.ι) (pullback.fst j V.ι) sq.w
@@ -181,7 +181,7 @@ theorem isIsoStalksOver_torsionSectionSheafHom_kummerDivisorSection_standard :
     infer_instance
   let β : (smallEtalePullbackAb V.ι).obj (kummerTarget j N) ⟶
       ((smallEtalePushforwardAb (pullback.snd j V.ι)).rightDerived (0 + 1)).obj
-        (kummerSequence.{u, 0} (pullback j V.ι) N).X₁ :=
+        (kummerSequence.{u, 0} (Limits.pullback j V.ι) N).X₁ :=
     kummerBaseChangeMap V.ι j (pullback.snd j V.ι) (pullback.fst j V.ι) sq.w N
   have hβ : IsIso β := ‹IsIso (kummerBaseChangeMap V.ι j (pullback.snd j V.ι) (pullback.fst j V.ι)
     sq.w N)›
@@ -235,21 +235,21 @@ variable {S : Scheme.{u}} {N : ℕ} [NeZero N]
 
 /-- **`σ_s` is natural in the sheaf**: `σ_s ≫ f = σ_{f(s)}`. -/
 theorem torsionSectionSheafHom_comp_eq {F F' : Sheaf (smallEtaleTopology S) Ab.{u + 1}}
-    (f : F ⟶ F') (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0)
-    (hs' : N • f.hom.app (op ((opensToEtale S).obj ⊤)) s = 0) :
+    (f : F ⟶ F') (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0)
+    (hs' : N • f.hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) s = 0) :
     torsionSectionSheafHom s hs ≫ f =
-      torsionSectionSheafHom (f.hom.app (op ((opensToEtale S).obj ⊤)) s) hs' := by
+      torsionSectionSheafHom (f.hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) s) hs' := by
   rw [torsionSectionSheafHom, torsionSectionSheafHom, ← Adjunction.homEquiv_naturality_right_symm]
   congr 1
   ext ⟨n⟩
-  change f.hom.app (op ((opensToEtale S).obj ⊤)) (torsionSectionHom s hs (ULift.up n)) =
-    torsionSectionHom (f.hom.app (op ((opensToEtale S).obj ⊤)) s) hs' (ULift.up n)
+  change f.hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (torsionSectionHom s hs (ULift.up n)) =
+    torsionSectionHom (f.hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) s) hs' (ULift.up n)
   rw [torsionSectionHom_apply, torsionSectionHom_apply, map_nsmul]
 
 omit [NeZero N] in
 /-- `σ_s` depends only on `s`. -/
 theorem torsionSectionSheafHom_congr {F : Sheaf (smallEtaleTopology S) Ab.{u + 1}}
-    {s s' : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))} (e : s = s') (hs : N • s = 0)
+    {s s' : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))} (e : s = s') (hs : N • s = 0)
     (hs' : N • s' = 0) : torsionSectionSheafHom s hs = torsionSectionSheafHom s' hs' := by
   subst e
   rfl
@@ -290,10 +290,10 @@ omit [NeZero N] in
 theorem rightDerivedModelComparison_localKummerClass (V : U.Opens) (t : Γ(U, V))
     (ht : IsUnit (puncturedFunction j V t)) :
     ((rightDerivedModelComparison (smallEtalePushforwardAb j) I₁ J₁ I₂ J₂ 1).app
-        (rootsOfUnitySheaf.{u, 0} U₀ N)).hom.app (op ((opensToEtale U).obj V))
+        (rootsOfUnitySheaf.{u, 0} U₀ N)).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
         (@localKummerClass _ _ j I₁ J₁ _ hN0 hN V t ht) =
       @localKummerClass _ _ j I₂ J₂ _ hN0 hN V t ht := by
-  change _ = (@kummerDirectImageδ _ _ j I₂ J₂ _ hN0 hN).hom.app (op ((opensToEtale U).obj V))
+  change _ = (@kummerDirectImageδ _ _ j I₂ J₂ _ hN0 hN).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
     (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht.unit)
   rw [← kummerDirectImageδ_comp_rightDerivedModelComparison j hN0 hN I₁ J₁ I₂ J₂]
   rfl
@@ -305,12 +305,12 @@ theorem rightDerivedModelComparison_kummerDivisorSection (hNU : IsUnit ((N : ℕ
     (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t) :
     ((rightDerivedModelComparison (smallEtalePushforwardAb j) I₁ J₁ I₂ J₂ 1).app
-        (rootsOfUnitySheaf.{u, 0} U₀ N)).hom.app (op ((opensToEtale U).obj ⊤))
+        (rootsOfUnitySheaf.{u, 0} U₀ N)).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
         (@kummerDivisorSection _ _ j I₁ J₁ _ hN0 hN hNU _ i _ hj hcov) =
       @kummerDivisorSection _ _ j I₂ J₂ _ hN0 hN hNU _ i _ hj hcov := by
   refine @eq_kummerDivisorSection _ _ j I₂ J₂ _ hN0 hN hNU _ i _ hj hcov _ (fun V t ht => ?_)
   exact ((NatTrans.naturality_apply ((rightDerivedModelComparison (smallEtalePushforwardAb j) I₁ J₁
-    I₂ J₂ 1).app (rootsOfUnitySheaf.{u, 0} U₀ N)).hom ((opensToEtale U).map
+    I₂ J₂ 1).app (rootsOfUnitySheaf.{u, 0} U₀ N)).hom ((AlgebraicGeometry.opensToEtale U).map
       (homOfLE (le_top : V ≤ ⊤))).op _).symm.trans (congrArg _
         (@kummerDivisorSection_restrict _ _ j I₁ J₁ _ hN0 hN hNU _ i _ hj hcov V t ht))).trans
     (rightDerivedModelComparison_localKummerClass j hN0 hN I₁ J₁ I₂ J₂ V t _)

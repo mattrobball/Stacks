@@ -36,12 +36,13 @@ of the copower with the restriction of the realization.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -75,7 +76,7 @@ noncomputable def leftDerivedModuleRealizationTermMap (T : SimplicialDerivedModu
     leftDerivedModuleRealizationTerm S O T n ⟶ leftDerivedModuleRealizationTerm S O T m := by
   have := hT φ
   exact ((S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv _ _).symm
-    (inv (T.map φ) ≫ (S.derivedTransitionPullback O φ).map
+    (CategoryTheory.inv (T.map φ) ≫ (S.derivedTransitionPullback O φ).map
         ((S.componentModuleLowerShriekLeftDerivedAdjunction O m).unit.app (T.obj m)) ≫
       (S.derivedComponentModuleTransition O φ).app (leftDerivedModuleRealizationTerm S O T m))
 
@@ -84,7 +85,7 @@ theorem leftDerivedModuleRealizationTermMap_homEquiv (T : SimplicialDerivedModul
     (hT : T.Cartesian) {m n : SimplexCategory} (φ : m ⟶ n) :
     (S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv _ _
         (leftDerivedModuleRealizationTermMap T hT φ) =
-      @inv _ _ _ _ (T.map φ) (hT φ) ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) (hT φ) ≫
         (S.derivedTransitionPullback O φ).map
           ((S.componentModuleLowerShriekLeftDerivedAdjunction O m).unit.app (T.obj m)) ≫
         (S.derivedComponentModuleTransition O φ).app
@@ -105,8 +106,8 @@ theorem leftDerivedModuleRealizationTermMap_comp (T : SimplicialDerivedModuleSys
   simp only [Functor.comp_map] at hnat hnat'
   have hL : (S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv _ _
         (leftDerivedModuleRealizationTermMap T hT (ψ ≫ φ)) =
-      @inv _ _ _ _ (T.map φ) hφ ≫
-        (S.derivedTransitionPullback O φ).map (@inv _ _ _ _ (T.map ψ) hψ) ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫
+        (S.derivedTransitionPullback O φ).map (@CategoryTheory.inv _ _ _ _ (T.map ψ) hψ) ≫
         (S.derivedTransitionPullback O φ).map ((S.derivedTransitionPullback O ψ).map
           ((S.componentModuleLowerShriekLeftDerivedAdjunction O l).unit.app (T.obj l))) ≫
         (S.derivedTransitionPullback O φ).map ((S.derivedComponentModuleTransition O ψ).app
@@ -120,10 +121,10 @@ theorem leftDerivedModuleRealizationTermMap_comp (T : SimplicialDerivedModuleSys
         (S.derivedComponentModuleTransition O (ψ ≫ φ)).app
           (leftDerivedModuleRealizationTerm S O T l)) (moduleSystem_inv_map_comp T hT ψ φ)) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine congrArg (fun k => @inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
+    refine congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine congrArg (fun k =>
-      (S.derivedTransitionPullback O φ).map (@inv _ _ _ _ (T.map ψ) hψ) ≫ k) ?_
+      (S.derivedTransitionPullback O φ).map (@CategoryTheory.inv _ _ _ _ (T.map ψ) hψ) ≫ k) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun k => k ≫
       (S.derivedComponentModuleTransition O (ψ ≫ φ)).app
@@ -135,8 +136,8 @@ theorem leftDerivedModuleRealizationTermMap_comp (T : SimplicialDerivedModuleSys
       (S.derivedComponentModuleTransition_comp O ψ φ (leftDerivedModuleRealizationTerm S O T l))
   have hR : (S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv _ _
         (leftDerivedModuleRealizationTermMap T hT φ ≫ leftDerivedModuleRealizationTermMap T hT ψ) =
-      @inv _ _ _ _ (T.map φ) hφ ≫
-        (S.derivedTransitionPullback O φ).map (@inv _ _ _ _ (T.map ψ) hψ) ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫
+        (S.derivedTransitionPullback O φ).map (@CategoryTheory.inv _ _ _ _ (T.map ψ) hψ) ≫
         (S.derivedTransitionPullback O φ).map ((S.derivedTransitionPullback O ψ).map
           ((S.componentModuleLowerShriekLeftDerivedAdjunction O l).unit.app (T.obj l))) ≫
         (S.derivedTransitionPullback O φ).map ((S.derivedComponentModuleTransition O ψ).app
@@ -151,7 +152,7 @@ theorem leftDerivedModuleRealizationTermMap_comp (T : SimplicialDerivedModuleSys
       (leftDerivedModuleRealizationTermMap T hT ψ))
       (leftDerivedModuleRealizationTermMap_homEquiv T hT φ)) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine congrArg (fun k => @inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
+    refine congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (congrArg (fun k =>
       (S.derivedTransitionPullback O φ).map
@@ -170,12 +171,12 @@ theorem leftDerivedModuleRealizationTermMap_comp (T : SimplicialDerivedModuleSys
       (S.derivedComponentModuleTransition O φ).app (leftDerivedModuleRealizationTerm S O T l))
       ((S.derivedTransitionPullback O φ).map_comp _ _)) ?_
     refine Eq.trans (congrArg (fun k =>
-      ((S.derivedTransitionPullback O φ).map (@inv _ _ _ _ (T.map ψ) hψ) ≫ k) ≫
+      ((S.derivedTransitionPullback O φ).map (@CategoryTheory.inv _ _ _ _ (T.map ψ) hψ) ≫ k) ≫
         (S.derivedComponentModuleTransition O φ).app (leftDerivedModuleRealizationTerm S O T l))
       ((S.derivedTransitionPullback O φ).map_comp _ _)) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine congrArg (fun k =>
-      (S.derivedTransitionPullback O φ).map (@inv _ _ _ _ (T.map ψ) hψ) ≫ k) ?_
+      (S.derivedTransitionPullback O φ).map (@CategoryTheory.inv _ _ _ _ (T.map ψ) hψ) ≫ k) ?_
     exact Category.assoc _ _ _
   exact ((S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv _ _).injective
     (hL.trans hR.symm)
@@ -294,7 +295,7 @@ theorem leftDerivedModuleRealizationTermMap_id (T : SimplicialDerivedModuleSyste
   refine Eq.trans (leftDerivedModuleRealizationTermMap_homEquiv T hT (𝟙 n)) ?_
   refine Eq.trans ?_
     ((S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv_id (T.obj n)).symm
-  refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (𝟙 n)) hiso ≫ k) hstar) ?_
+  refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (𝟙 n)) hiso ≫ k) hstar) ?_
   exact IsIso.inv_hom_id_assoc _ _
 
 /-- **The realization of a cartesian system as a simplicial object of the derived category of
@@ -399,7 +400,7 @@ theorem leftDerivedModuleRealizationComponentComparison_isIso
       leftDerivedModuleRealizationTermMap_homEquiv]
     simp only [Limits.Sigma.ι_mapIso_hom_assoc, Iso.symm_hom, asIso_inv,
       Limits.biproduct.isoCoproduct_inv, Limits.Sigma.ι_comp_desc_assoc]
-    exact congrArg (fun k => @inv _ _ _ _ (T.map φ) (hT φ) ≫ k)
+    exact congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map φ) (hT φ) ≫ k)
       (S.ι_derivedModuleSumComparison O φ (T.obj n.unop)).symm
   rw [he]
   infer_instance
@@ -407,3 +408,4 @@ theorem leftDerivedModuleRealizationComponentComparison_isIso
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -20,13 +20,15 @@ that of `L` below degree `b`, the cohomology of the derived internal Hom `RSheaf
   internal Hom.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
 
@@ -77,3 +79,4 @@ theorem isGE_derivedSheafHomSmall
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

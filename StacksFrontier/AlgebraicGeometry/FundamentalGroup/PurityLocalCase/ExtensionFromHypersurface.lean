@@ -69,9 +69,10 @@ Local cohomology `Hⁱ_𝔪(A)` is `Stacks.LocalCohomology.localCohomologyModule
 * [Stacks Project, Tag 0AVZ](https://stacks.math.columbia.edu/tag/0AVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.FundamentalGroup Stacks.RelativeSpec
 open Stacks.LocalCohomology (localCohomologyModule)
 open Stacks.Algebraization (enatToEInt krullDimToEInt)
@@ -81,6 +82,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The descent step.** Let `i : X₀ ⟶ X`, `j : U ⟶ X`, `i' : U₀ ⟶ U` and `j₀ : U₀ ⟶ X₀` form a
 commutative square `i' ≫ j = j₀ ≫ i`. Suppose base change along `i` is an equivalence on finite
@@ -93,16 +95,16 @@ The equivalence produces a finite étale `Y ⟶ X` with `Y ×_X X₀ ≅ Y₀`. 
 `V ×_U U₀`; full faithfulness of restriction turns this isomorphism over `U₀` into one over
 `U`. -/
 public theorem exists_isPullback_finiteEtale_of_isEquivalence_of_fullyFaithful
-    {X X₀ U U₀ : Scheme.{u}} (i : X₀ ⟶ X) (j : U ⟶ X) (i' : U₀ ⟶ U) (j₀ : U₀ ⟶ X₀)
+    {X X₀ U U₀ : AlgebraicGeometry.Scheme.{u}} (i : X₀ ⟶ X) (j : U ⟶ X) (i' : U₀ ⟶ U) (j₀ : U₀ ⟶ X₀)
     (w : i' ≫ j = j₀ ≫ i)
     (hequiv : (finiteEtaleBaseChange i).IsEquivalence)
     (hfull : Nonempty (finiteEtaleBaseChange i').FullyFaithful)
-    (V : Scheme.{u}) (pi : V ⟶ U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi i' ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi i' ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi i') g₀ j₀ f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g j p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g j p := by
   let : (finiteEtaleBaseChange i).IsEquivalence := hequiv
   let E := finiteEtaleBaseChange i
   let F := finiteEtaleBaseChange i'
@@ -117,13 +119,13 @@ public theorem exists_isPullback_finiteEtale_of_isEquivalence_of_fullyFaithful
   let : F.Faithful := (Classical.choice hfull).faithful
   let ecomp : G ⋙ F ≅ E ⋙ J :=
     (MorphismProperty.Over.pullbackComp
-        (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+        (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
         i' j).symm ≪≫
       MorphismProperty.Over.pullbackCongr
-          (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+          (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
           w ≪≫
         MorphismProperty.Over.pullbackComp
-          (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+          (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
           j₀ i
   let eV₀ : F.obj v ≅ J.obj y₀ := MorphismProperty.Over.isoMk
     (h₀.isoPullback ≪≫ pullbackSymmetry j₀ f₀) (by
@@ -133,7 +135,7 @@ public theorem exists_isPullback_finiteEtale_of_isEquivalence_of_fullyFaithful
         h₀.isoPullback_hom_fst)
   let eVY : v ≅ G.obj y := F.preimageIso (eV₀ ≪≫ J.mapIso e₀.symm ≪≫ (ecomp.app y).symm)
   let eVYOver : Over.mk pi ≅ Over.mk (pullback.fst j y.hom) :=
-    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤ U).mapIso
+    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ U).mapIso
         eVY ≪≫
       Over.isoMk (pullbackSymmetry y.hom j) (by
         change (pullbackSymmetry y.hom j).hom ≫ pullback.fst j y.hom =
@@ -151,16 +153,16 @@ private theorem exists_finiteEtale_extension_of_isAdicComplete_of_fullyFaithful
     (T : LocalLefschetzSituation.{u}) (hTcomplete : IsAdicComplete (Ideal.span {T.f}) T.A)
     (hfull : HenselianPair T.A T.principalIdeal →
       Nonempty (finiteEtaleBaseChange T.U₀ToU).FullyFaithful)
-    (W : Scheme.{u}) (p : W ⟶ T.U) (hpfin : IsFinite p) (hpet : Etale p)
-    (Z₀ : Scheme.{u}) (q₀ : Z₀ ⟶ T.X₀) (hqfin : IsFinite q₀) (hqet : Etale q₀)
-    (e₀ : pullback p T.U₀ToU ⟶ Z₀)
+    (W : AlgebraicGeometry.Scheme.{u}) (p : W ⟶ T.U) (hpfin : AlgebraicGeometry.IsFinite p) (hpet : AlgebraicGeometry.Etale p)
+    (Z₀ : AlgebraicGeometry.Scheme.{u}) (q₀ : Z₀ ⟶ T.X₀) (hqfin : AlgebraicGeometry.IsFinite q₀) (hqet : AlgebraicGeometry.Etale q₀)
+    (e₀ : Limits.pullback p T.U₀ToU ⟶ Z₀)
     (he₀ : IsPullback (pullback.snd p T.U₀ToU) e₀ T.U₀Open.ι q₀) :
-    ∃ (Y : Scheme.{u}) (r : Y ⟶ T.X) (g : W ⟶ Y),
-      IsFinite r ∧ Etale r ∧ IsPullback p g T.UOpen.ι r := by
-  let : IsFinite p := hpfin
-  let : Etale p := hpet
-  let : IsFinite q₀ := hqfin
-  let : Etale q₀ := hqet
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (r : Y ⟶ T.X) (g : W ⟶ Y),
+      AlgebraicGeometry.IsFinite r ∧ AlgebraicGeometry.Etale r ∧ IsPullback p g T.UOpen.ι r := by
+  let : AlgebraicGeometry.IsFinite p := hpfin
+  let : AlgebraicGeometry.Etale p := hpet
+  let : AlgebraicGeometry.IsFinite q₀ := hqfin
+  let : AlgebraicGeometry.Etale q₀ := hqet
   have hT' : HenselianPair T.A T.principalIdeal :=
     let : HenselianRing T.A (Ideal.span {T.f}) := IsAdicComplete.henselianRing T.A _
     henselianPair_of_henselianRing T.A (Ideal.span {T.f})
@@ -196,12 +198,12 @@ public theorem exists_finiteEtale_extension_of_depth_add_dim
             (maximalIdeal (Localization.AtPrime p.asIdeal))
             (LocalizedModule p.asIdeal.primeCompl S.A)) +
         krullDimToEInt (ringKrullDim (S.A ⧸ p.asIdeal)) > ((2 : ℤ) : EInt))
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   have : HenselianPair S.A S.principalIdeal := hS
   refine exists_finiteEtale_extension_of_isAdicCompleteCase S DepthDim ⟨hdual, hdepth⟩
     S.depthDim_completion ?_ V pi Y₀ f₀ g₀ h₀
@@ -253,12 +255,12 @@ public theorem exists_finiteEtale_extension_of_dualizingComplex
               (maximalIdeal (Localization.AtPrime p.asIdeal))
               (LocalizedModule p.asIdeal.primeCompl S.A)) +
           krullDimToEInt (ringKrullDim (S.A ⧸ p.asIdeal)) > ((2 : ℤ) : EInt))
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   have hdepth : ∀ p : PrimeSpectrum S.A, S.f ∉ p.asIdeal →
       enatToEInt
           (Module.depth (Localization.AtPrime p.asIdeal)
@@ -294,12 +296,12 @@ public theorem exists_finiteEtale_extension_of_localCohomology_annihilated
     (h2 : ∃ n, ∀ x : localCohomologyModule S.A (maximalIdeal S.A)
       (Ideal.fg_of_isNoetherianRing (maximalIdeal S.A)) (ModuleCat.of S.A S.A) 2,
       S.f ^ n • x = 0)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   refine exists_finiteEtale_extension_of_isAdicCompleteCase S Annihilated ⟨h1, h2⟩
     S.annihilated_completion ?_ V pi Y₀ f₀ g₀ h₀
   intro T hTcomplete hT
@@ -318,12 +320,12 @@ both are annihilated by `f ^ 0`, and the conclusion is [Stacks, Tag 0BLS] at `S`
 public theorem exists_finiteEtale_extension_of_three_le_depth_self
     (S : LocalLefschetzSituation.{u})
     (hdepth : 3 ≤ Module.depth S.A (maximalIdeal S.A) S.A)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   have hvan : ∀ i : ℕ, i < 3 → ∃ n : ℕ, ∀ x : localCohomologyModule S.A (maximalIdeal S.A)
       (Ideal.fg_of_isNoetherianRing (maximalIdeal S.A)) (ModuleCat.of S.A S.A) (i : ℤ),
       S.f ^ n • x = 0 := fun i hi =>
@@ -340,3 +342,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

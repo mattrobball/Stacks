@@ -35,8 +35,9 @@ formula `x · a = (-1)^{|a||x|} φ(a)(x)`, which is the content of
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
-open scoped DirectSum
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule
 
@@ -46,8 +47,8 @@ variable {R : Type u} [CommRing R]
 
 /-- The graded opposite datum of the endomorphism differential graded algebra of `M`. -/
 noncomputable abbrev oppEndOpposite (M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    DifferentialGradedAlgebra.Opposite R (endomorphismDGA M).algebra :=
-  DifferentialGradedAlgebra.opposite R (endomorphismDGA M).algebra
+    DifferentialGradedAlgebra.Opposite R (Stacks.CochainComplex.endomorphismDGA M).algebra :=
+  DifferentialGradedAlgebra.opposite R (Stacks.CochainComplex.endomorphismDGA M).algebra
 
 /-- The graded opposite of the endomorphism differential graded algebra of `M`. -/
 noncomputable abbrev oppEndAlgebra (M : CochainComplex (ModuleCat.{u} R) ℤ) :
@@ -61,7 +62,7 @@ def IsSignedAction (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (L : DifferentialGradedModule A)
     (i : L.toCochainComplex ≅ M) (τ : A.Hom (oppEndAlgebra M)) : Prop :=
   ∀ (n p : ℤ) (a : A.grading n) (x : L.grading p),
-    ((endomorphismDGA M).cochainEquiv n
+    ((Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n
       ⟨(oppEndOpposite M).equiv (τ.toAlgebraHom a),
         ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom a)).mp
           (τ.map_grading n a a.property)⟩).v p (p + n) (by omega) (i.hom.f p x) =
@@ -73,7 +74,7 @@ def IsSignedAction (A : DifferentialGradedAlgebra R)
 noncomputable def oppEndCochain (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (n : ℤ)
     (a : A.grading n) : Cochain M M n :=
-  (endomorphismDGA M).cochainEquiv n
+  (Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n
     ⟨(oppEndOpposite M).equiv (τ.toAlgebraHom a),
       ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom a)).mp
         (τ.map_grading n a a.property)⟩
@@ -87,37 +88,37 @@ noncomputable def oppEndCochainLinear (A : DifferentialGradedAlgebra R)
     have hs : (⟨(oppEndOpposite M).equiv (τ.toAlgebraHom (a + b)),
         ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom (a + b))).mp
           (τ.map_grading n (a + b) (a + b).property)⟩ :
-          (endomorphismDGA M).algebra.grading n) =
+          (Stacks.CochainComplex.endomorphismDGA M).algebra.grading n) =
         (⟨(oppEndOpposite M).equiv (τ.toAlgebraHom a),
           ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom a)).mp
-            (τ.map_grading n a a.property)⟩ : (endomorphismDGA M).algebra.grading n) +
+            (τ.map_grading n a a.property)⟩ : (Stacks.CochainComplex.endomorphismDGA M).algebra.grading n) +
         ⟨(oppEndOpposite M).equiv (τ.toAlgebraHom b),
           ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom b)).mp
             (τ.map_grading n b b.property)⟩ := by
       apply Subtype.ext
       simp
-    have h := congrArg ((endomorphismDGA M).cochainEquiv n) hs
+    have h := congrArg ((Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n) hs
     conv_rhs at h => rw [map_add]
     exact h
   map_smul' r a := by
     have hs : (⟨(oppEndOpposite M).equiv (τ.toAlgebraHom (r • a)),
         ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom (r • a))).mp
           (τ.map_grading n (r • a) (r • a).property)⟩ :
-          (endomorphismDGA M).algebra.grading n) =
+          (Stacks.CochainComplex.endomorphismDGA M).algebra.grading n) =
         r • (⟨(oppEndOpposite M).equiv (τ.toAlgebraHom a),
           ((oppEndOpposite M).mem_grading_iff n (τ.toAlgebraHom a)).mp
-            (τ.map_grading n a a.property)⟩ : (endomorphismDGA M).algebra.grading n) := by
+            (τ.map_grading n a a.property)⟩ : (Stacks.CochainComplex.endomorphismDGA M).algebra.grading n) := by
       apply Subtype.ext
       simp
-    have h := congrArg ((endomorphismDGA M).cochainEquiv n) hs
+    have h := congrArg ((Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n) hs
     conv_rhs at h => rw [map_smul]
     exact h
 
 /-- The signed right action of a homogeneous element of `A` on the total module of `M`. -/
 noncomputable def oppEndAction (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (n : ℤ)
-    (a : A.grading n) : totalModule M →ₗ[R] totalModule M :=
-  signedTotalCochain M n (oppEndCochain A M τ n a)
+    (a : A.grading n) : Stacks.CochainComplex.totalModule M →ₗ[R] Stacks.CochainComplex.totalModule M :=
+  Stacks.CochainComplex.signedTotalCochain M n (oppEndCochain A M τ n a)
 
 /-- The signed action of `a` of degree `n` on the image of `x : M.X p` in the total module is
 the image in degree `p + n` of `(-1)^{np}` times the cochain of `a` applied to `x`. -/
@@ -128,7 +129,7 @@ theorem oppEndAction_lof (A : DifferentialGradedAlgebra R)
       DirectSum.lof R ℤ (fun q => M.X q) (p + n)
         ((((n * p).negOnePow.val : ℤ) : R) •
           (((oppEndCochain A M τ n a).v p (p + n) (by omega)).hom x)) :=
-  signedTotalCochain_lof M n p (oppEndCochain A M τ n a) x
+  Stacks.CochainComplex.signedTotalCochain_lof M n p (oppEndCochain A M τ n a) x
 
 /-- `oppEndAction_lof`, with the target degree `q = p + n` given separately. -/
 theorem oppEndAction_lof_of_eq (A : DifferentialGradedAlgebra R)
@@ -143,14 +144,14 @@ theorem oppEndAction_lof_of_eq (A : DifferentialGradedAlgebra R)
 /-- The signed right action of `A` on the total module of `M`, as an `R`-linear map. -/
 noncomputable def oppEndActionLinear (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (n : ℤ) :
-    A.grading n →ₗ[R] Module.End R (totalModule M) :=
-  (signedTotalCochainLinear M n).comp (oppEndCochainLinear A M τ n)
+    A.grading n →ₗ[R] Module.End R (Stacks.CochainComplex.totalModule M) :=
+  (Stacks.CochainComplex.signedTotalCochainLinear M n).comp (oppEndCochainLinear A M τ n)
 
 /-- The signed right action of all of `A` on the total module of `M`. -/
 noncomputable def oppEndActionTotal (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) :
-    A.A →ₗ[R] Module.End R (totalModule M) :=
-  (DirectSum.toModule R ℤ (Module.End R (totalModule M)) (oppEndActionLinear A M τ)).comp
+    A.A →ₗ[R] Module.End R (Stacks.CochainComplex.totalModule M) :=
+  (DirectSum.toModule R ℤ (Module.End R (Stacks.CochainComplex.totalModule M)) (oppEndActionLinear A M τ)).comp
     (DirectSum.decomposeLinearEquiv A.grading).toLinearMap
 
 /-- On a homogeneous element of degree `n`, the total action is `oppEndAction` in degree `n`. -/
@@ -162,7 +163,7 @@ theorem oppEndActionTotal_apply_of_mem (A : DifferentialGradedAlgebra R)
       DirectSum.lof R ℤ (fun i => A.grading i) n ⟨a, ha⟩ :=
     DirectSum.decomposeLinearEquiv_apply_coe A.grading n ⟨a, ha⟩
   rw [oppEndActionTotal, LinearMap.comp_apply]
-  change DirectSum.toModule R ℤ (Module.End R (totalModule M)) (oppEndActionLinear A M τ)
+  change DirectSum.toModule R ℤ (Module.End R (Stacks.CochainComplex.totalModule M)) (oppEndActionLinear A M τ)
       ((DirectSum.decomposeLinearEquiv A.grading) a) = _
   rw [hdecomp, DirectSum.toModule_lof, oppEndActionLinear, LinearMap.comp_apply]
   rfl
@@ -177,7 +178,7 @@ theorem oppEndCochain_mul (A : DifferentialGradedAlgebra R)
           simpa only [add_comm] using SetLike.mul_mem_graded a.property b.property⟩ =
       (((n * m).negOnePow.val : ℤ) : R) •
         ((oppEndCochain A M τ n a).comp (oppEndCochain A M τ m b) (by omega)) := by
-  let E := endomorphismDGA M
+  let E := Stacks.CochainComplex.endomorphismDGA M
   let O := oppEndOpposite M
   let oa : (oppEndAlgebra M).grading n := ⟨τ.toAlgebraHom a, τ.map_grading n a a.property⟩
   let ob : (oppEndAlgebra M).grading m := ⟨τ.toAlgebraHom b, τ.map_grading m b b.property⟩
@@ -215,11 +216,11 @@ theorem oppEndAction_mul (A : DifferentialGradedAlgebra R)
         ⟨(a : A.A) * (b : A.A), by
           simpa only [add_comm] using SetLike.mul_mem_graded a.property b.property⟩ =
       oppEndAction A M τ m b ∘ₗ oppEndAction A M τ n a := by
-  change signedTotalCochain M (m + n)
+  change Stacks.CochainComplex.signedTotalCochain M (m + n)
       (oppEndCochain A M τ (m + n)
         ⟨(a : A.A) * (b : A.A), by
           simpa only [add_comm] using SetLike.mul_mem_graded a.property b.property⟩) = _
-  rw [oppEndCochain_mul, signedTotalCochain_smul, signedTotalCochain_comp]
+  rw [oppEndCochain_mul, Stacks.CochainComplex.signedTotalCochain_smul, Stacks.CochainComplex.signedTotalCochain_comp]
   have hrR : ((-1 : R) ^ (n * m).natAbs) * ((-1 : R) ^ (n * m).natAbs) = 1 := by
     have hr : (((n * m).negOnePow.val : ℤ) : R) * (((n * m).negOnePow.val : ℤ) : R) = 1 := by
       rw [← Int.cast_mul, ← Units.val_mul, ← Int.negOnePow_add,
@@ -252,7 +253,7 @@ theorem oppEndActionTotal_mul (A : DifferentialGradedAlgebra R)
 theorem oppEndActionTotal_one (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) :
     oppEndActionTotal A M τ 1 = 1 := by
-  let E := endomorphismDGA M
+  let E := Stacks.CochainComplex.endomorphismDGA M
   let O := oppEndOpposite M
   have h1 : (1 : A.A) ∈ A.grading 0 := SetLike.one_mem_graded A.grading
   have hc : oppEndCochain A M τ 0 ⟨1, h1⟩ = Cochain.ofHom (𝟙 M) := by
@@ -265,14 +266,14 @@ theorem oppEndActionTotal_one (A : DifferentialGradedAlgebra R)
     apply Subtype.ext
     simp [O.map_one]
   rw [oppEndActionTotal_apply_of_mem A M τ 0 1 h1]
-  change signedTotalCochain M 0 (oppEndCochain A M τ 0 ⟨1, h1⟩) = 1
+  change Stacks.CochainComplex.signedTotalCochain M 0 (oppEndCochain A M τ 0 ⟨1, h1⟩) = 1
   rw [hc]
-  exact signedTotalCochain_id M
+  exact Stacks.CochainComplex.signedTotalCochain_id M
 
 /-- The signed right action, as a ring homomorphism out of the opposite of `A`. -/
 noncomputable def oppEndActionRingHom (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) :
-    MulOpposite A.A →+* Module.End R (totalModule M) where
+    MulOpposite A.A →+* Module.End R (Stacks.CochainComplex.totalModule M) where
   toFun a := oppEndActionTotal A M τ (MulOpposite.unop a)
   map_zero' := map_zero (oppEndActionTotal A M τ)
   map_add' _ _ := map_add (oppEndActionTotal A M τ) _ _
@@ -285,15 +286,15 @@ noncomputable def oppEndActionRingHom (A : DifferentialGradedAlgebra R)
 theorem oppEndActionTotal_algebraMap (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (r : R) :
     oppEndActionTotal A M τ (algebraMap R A.A r) =
-      r • (1 : Module.End R (totalModule M)) := by
+      r • (1 : Module.End R (Stacks.CochainComplex.totalModule M)) := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, oppEndActionTotal_one]
 
 /-- The total action of a homogeneous element of degree `n` carries the degree `p` part of the
 total module into the degree `p + n` part. -/
 theorem oppEndActionTotal_mem_grading (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (n p : ℤ)
-    (a : A.A) (ha : a ∈ A.grading n) (x : totalGrading M p) :
-    oppEndActionTotal A M τ a (x : totalModule M) ∈ totalGrading M (p + n) := by
+    (a : A.A) (ha : a ∈ A.grading n) (x : Stacks.CochainComplex.totalGrading M p) :
+    oppEndActionTotal A M τ a (x : Stacks.CochainComplex.totalModule M) ∈ Stacks.CochainComplex.totalGrading M (p + n) := by
   rcases x.property with ⟨y, hy⟩
   rw [← hy]
   change oppEndActionTotal A M τ a (DirectSum.lof R ℤ (fun q ↦ M.X q) p y) ∈
@@ -308,7 +309,7 @@ theorem oppEndCochain_map_d (A : DifferentialGradedAlgebra R)
     (a : A.grading n) :
     oppEndCochain A M τ (n + 1) ⟨A.d a, A.d_mem n (a : A.A) a.property⟩ =
       δ n (n + 1) (oppEndCochain A M τ n a) := by
-  let E := endomorphismDGA M
+  let E := Stacks.CochainComplex.endomorphismDGA M
   let O := oppEndOpposite M
   let oa : (oppEndAlgebra M).grading n := ⟨τ.toAlgebraHom a, τ.map_grading n a a.property⟩
   let ea : E.algebra.grading n := ⟨O.equiv oa, (O.mem_grading_iff n _).mp oa.property⟩
@@ -329,16 +330,16 @@ element of degree `p` of the total module: `d(x a) = (d x) a + (-1)^p x (d a)`. 
 theorem oppEndAction_leibniz (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) (n p : ℤ)
     (a : A.grading n) (x : M.X p) :
-    totalDifferential M
+    Stacks.CochainComplex.totalDifferential M
         (oppEndAction A M τ n a (DirectSum.lof R ℤ (fun q => M.X q) p x)) =
       oppEndAction A M τ n a
-          (totalDifferential M (DirectSum.lof R ℤ (fun q => M.X q) p x)) +
+          (Stacks.CochainComplex.totalDifferential M (DirectSum.lof R ℤ (fun q => M.X q) p x)) +
         (p.negOnePow : R) •
           oppEndAction A M τ (n + 1) ⟨A.d a, A.d_mem n a a.property⟩
             (DirectSum.lof R ℤ (fun q => M.X q) p x) := by
   let f := oppEndCochain A M τ n a
-  rw [oppEndAction_lof_of_eq A M τ n p (p + n) rfl, totalDifferential_lof,
-    totalDifferential_lof, oppEndAction_lof_of_eq A M τ n (p + 1) (p + n + 1) (by omega),
+  rw [oppEndAction_lof_of_eq A M τ n p (p + n) rfl, Stacks.CochainComplex.totalDifferential_lof,
+    Stacks.CochainComplex.totalDifferential_lof, oppEndAction_lof_of_eq A M τ n (p + 1) (p + n + 1) (by omega),
     oppEndAction_lof_of_eq A M τ (n + 1) p (p + n + 1) (by omega), oppEndCochain_map_d,
     δ_v n (n + 1) rfl f p (p + n + 1) (by omega) (p + n) (p + 1) (by omega) rfl]
   have hs₁ : p.negOnePow * ((n + 1) * p).negOnePow = (n * p).negOnePow := by
@@ -360,7 +361,7 @@ theorem hom_eq_of_isSignedAction (A : DifferentialGradedAlgebra R)
     (i : L.toCochainComplex ≅ M) (τ σ : A.Hom (oppEndAlgebra M))
     (hτ : IsSignedAction A M L i τ) (hσ : IsSignedAction A M L i σ) : τ = σ := by
   have hhomogeneous {n : ℤ} (a : A.grading n) : τ.toAlgebraHom a = σ.toAlgebraHom a := by
-    let E := endomorphismDGA M
+    let E := Stacks.CochainComplex.endomorphismDGA M
     let O := oppEndOpposite M
     have hco : E.cochainEquiv n
         ⟨O.equiv (τ.toAlgebraHom a),
@@ -437,7 +438,7 @@ theorem existsUnique_isSignedAction (A : DifferentialGradedAlgebra R)
       O.toDifferentialGradedAlgebra M).property act n b
     have heval := DifferentialGraded.LeftModule.leftAction_apply
       O.toDifferentialGradedAlgebra K M j n p b z
-    change ((endomorphismDGA M).cochainEquiv n ⟨_, _⟩).v p (p + n) (by omega) (i.hom.f p x) = _
+    change ((Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n ⟨_, _⟩).v p (p + n) (by omega) (i.hom.f p x) = _
     have hval : (oppEndOpposite M).equiv (τ.toAlgebraHom a) = f.toAlgebraHom b := by
       simp [τ, DifferentialGradedAlgebra.oppositeHom,
         DifferentialGradedAlgebra.Opposite.involution, b]
@@ -491,36 +492,36 @@ complex is `M`, with the action given by the signed-action equation. -/
 theorem exists_rightModule_isSignedAction (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (τ : A.Hom (oppEndAlgebra M)) :
     ∃ (L : DifferentialGradedModule A) (i : L.toCochainComplex ≅ M), IsSignedAction A M L i τ := by
-  let _ : Module (MulOpposite A.A) (totalModule M) :=
-    Module.compHom (totalModule M) (oppEndActionRingHom A M τ)
-  have hbase : ∀ (r : R) (x : totalModule M), (algebraMap R (MulOpposite A.A) r) • x = r • x := by
+  let _ : Module (MulOpposite A.A) (Stacks.CochainComplex.totalModule M) :=
+    Module.compHom (Stacks.CochainComplex.totalModule M) (oppEndActionRingHom A M τ)
+  have hbase : ∀ (r : R) (x : Stacks.CochainComplex.totalModule M), (algebraMap R (MulOpposite A.A) r) • x = r • x := by
     intro r x
     change oppEndActionRingHom A M τ (algebraMap R (MulOpposite A.A) r) x = r • x
     simp [oppEndActionRingHom, oppEndActionTotal_algebraMap]
-  let _ : IsScalarTower R (MulOpposite A.A) (totalModule M) :=
+  let _ : IsScalarTower R (MulOpposite A.A) (Stacks.CochainComplex.totalModule M) :=
     IsScalarTower.of_algebraMap_smul hbase
   let L : DifferentialGradedModule A := {
-    M := totalModule M
-    grading := totalGrading M
+    M := Stacks.CochainComplex.totalModule M
+    grading := Stacks.CochainComplex.totalGrading M
     decomposition := DirectSum.rangeGradingDecomposition R (fun q ↦ M.X q)
     smul_mem := by
       intro p n x a hx ha
-      change oppEndActionTotal A M τ a x ∈ totalGrading M (p + n)
+      change oppEndActionTotal A M τ a x ∈ Stacks.CochainComplex.totalGrading M (p + n)
       exact oppEndActionTotal_mem_grading A M τ n p a ha ⟨x, hx⟩
-    d := totalDifferential M
-    d_comp_d := totalDifferential_square M
+    d := Stacks.CochainComplex.totalDifferential M
+    d_comp_d := Stacks.CochainComplex.totalDifferential_square M
     d_mem := by
       intro p x hx
       rcases hx with ⟨y, rfl⟩
-      rw [totalDifferential_lof]
+      rw [Stacks.CochainComplex.totalDifferential_lof]
       exact ⟨(M.d p (p + 1)).hom y, rfl⟩
     leibniz := by
       intro p n x a hx ha
       rcases hx with ⟨y, rfl⟩
-      change totalDifferential M
+      change Stacks.CochainComplex.totalDifferential M
           (oppEndActionTotal A M τ a (DirectSum.lof R ℤ (fun q ↦ M.X q) p y)) =
         oppEndActionTotal A M τ a
-            (totalDifferential M (DirectSum.lof R ℤ (fun q ↦ M.X q) p y)) +
+            (Stacks.CochainComplex.totalDifferential M (DirectSum.lof R ℤ (fun q ↦ M.X q) p y)) +
           (p.negOnePow : ℤ) • oppEndActionTotal A M τ (A.d a)
             (DirectSum.lof R ℤ (fun q ↦ M.X q) p y)
       rw [oppEndActionTotal_apply_of_mem A M τ n a ha,
@@ -529,56 +530,57 @@ theorem exists_rightModule_isSignedAction (A : DifferentialGradedAlgebra R)
       simpa [Int.coe_negOnePow] using oppEndAction_leibniz A M τ n p ⟨a, ha⟩ y }
   let i : L.toCochainComplex ≅ M :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun p ↦ (totalComponentEquiv M p).symm.toModuleIso) (by
+      (fun p ↦ (Stacks.CochainComplex.totalComponentEquiv M p).symm.toModuleIso) (by
         intro p q hpq
         apply ModuleCat.hom_ext
         ext x
         rcases x.property with ⟨y, hy⟩
-        have hx : x = totalComponentEquiv M p y :=
-          Subtype.ext (by rw [totalComponentEquiv_coe]; exact hy.symm)
+        have hx : x = Stacks.CochainComplex.totalComponentEquiv M p y :=
+          Subtype.ext (by rw [Stacks.CochainComplex.totalComponentEquiv_coe]; exact hy.symm)
         subst x
         have hq : p + 1 = q := hpq
         subst q
-        have hmem : totalDifferential M (totalComponentEquiv M p y : totalModule M) ∈
-            totalGrading M (p + 1) := by
-          rw [totalComponentEquiv_coe, totalDifferential_lof]
+        have hmem : Stacks.CochainComplex.totalDifferential M (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M) ∈
+            Stacks.CochainComplex.totalGrading M (p + 1) := by
+          rw [Stacks.CochainComplex.totalComponentEquiv_coe, Stacks.CochainComplex.totalDifferential_lof]
           exact ⟨(M.d p (p + 1)).hom y, rfl⟩
-        have hdiff : (⟨totalDifferential M (totalComponentEquiv M p y : totalModule M), hmem⟩ :
-              totalGrading M (p + 1)) =
-            totalComponentEquiv M (p + 1) ((M.d p (p + 1)).hom y) := by
+        have hdiff : (⟨Stacks.CochainComplex.totalDifferential M (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M), hmem⟩ :
+              Stacks.CochainComplex.totalGrading M (p + 1)) =
+            Stacks.CochainComplex.totalComponentEquiv M (p + 1) ((M.d p (p + 1)).hom y) := by
           apply Subtype.ext
-          change totalDifferential M (totalComponentEquiv M p y : totalModule M) =
-            (totalComponentEquiv M (p + 1) ((M.d p (p + 1)).hom y) : totalModule M)
-          rw [totalComponentEquiv_coe, totalComponentEquiv_coe, totalDifferential_lof]
+          change Stacks.CochainComplex.totalDifferential M (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M) =
+            (Stacks.CochainComplex.totalComponentEquiv M (p + 1) ((M.d p (p + 1)).hom y) : Stacks.CochainComplex.totalModule M)
+          rw [Stacks.CochainComplex.totalComponentEquiv_coe, Stacks.CochainComplex.totalComponentEquiv_coe, Stacks.CochainComplex.totalDifferential_lof]
         simp only [LinearEquiv.toModuleIso_hom, DifferentialGradedModule.toCochainComplex_d,
           DifferentialGradedModule.gradedDifferential]
         change (M.d p (p + 1)).hom
-            ((totalComponentEquiv M p).symm (totalComponentEquiv M p y)) =
-          (totalComponentEquiv M (p + 1)).symm
-            ⟨totalDifferential M (totalComponentEquiv M p y : totalModule M), hmem⟩
+            ((Stacks.CochainComplex.totalComponentEquiv M p).symm (Stacks.CochainComplex.totalComponentEquiv M p y)) =
+          (Stacks.CochainComplex.totalComponentEquiv M (p + 1)).symm
+            ⟨Stacks.CochainComplex.totalDifferential M (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M), hmem⟩
         rw [LinearEquiv.symm_apply_apply, hdiff, LinearEquiv.symm_apply_apply])
   refine ⟨L, i, fun n p a x ↦ ?_⟩
-  obtain ⟨y, hy⟩ := (totalComponentEquiv M p).surjective x
+  obtain ⟨y, hy⟩ := (Stacks.CochainComplex.totalComponentEquiv M p).surjective x
   subst x
   change (oppEndCochain A M τ n a).v p (p + n) (by omega)
-      ((totalComponentEquiv M p).symm (totalComponentEquiv M p y)) =
-    (n * p).negOnePow • (totalComponentEquiv M (p + n)).symm
-      ⟨oppEndActionTotal A M τ a (totalComponentEquiv M p y : totalModule M), _⟩
+      ((Stacks.CochainComplex.totalComponentEquiv M p).symm (Stacks.CochainComplex.totalComponentEquiv M p y)) =
+    (n * p).negOnePow • (Stacks.CochainComplex.totalComponentEquiv M (p + n)).symm
+      ⟨oppEndActionTotal A M τ a (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M), _⟩
   rw [LinearEquiv.symm_apply_apply]
-  have hact : (⟨oppEndActionTotal A M τ a (totalComponentEquiv M p y : totalModule M),
-      L.smul_mem p n _ _ (totalComponentEquiv M p y).property a.property⟩ :
-      totalGrading M (p + n)) =
-      totalComponentEquiv M (p + n)
+  have hact : (⟨oppEndActionTotal A M τ a (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M),
+      L.smul_mem p n _ _ (Stacks.CochainComplex.totalComponentEquiv M p y).property a.property⟩ :
+      Stacks.CochainComplex.totalGrading M (p + n)) =
+      Stacks.CochainComplex.totalComponentEquiv M (p + n)
         ((n * p).negOnePow • (oppEndCochain A M τ n a).v p (p + n) (by omega) y) := by
     apply Subtype.ext
-    change oppEndActionTotal A M τ a (totalComponentEquiv M p y : totalModule M) =
-      ((totalComponentEquiv M (p + n)
+    change oppEndActionTotal A M τ a (Stacks.CochainComplex.totalComponentEquiv M p y : Stacks.CochainComplex.totalModule M) =
+      ((Stacks.CochainComplex.totalComponentEquiv M (p + n)
         ((n * p).negOnePow •
-          (oppEndCochain A M τ n a).v p (p + n) (by omega) y)) : totalModule M)
-    rw [totalComponentEquiv_coe, totalComponentEquiv_coe,
+          (oppEndCochain A M τ n a).v p (p + n) (by omega) y)) : Stacks.CochainComplex.totalModule M)
+    rw [Stacks.CochainComplex.totalComponentEquiv_coe, Stacks.CochainComplex.totalComponentEquiv_coe,
       oppEndActionTotal_apply_of_mem A M τ n a a.property]
     exact oppEndAction_lof_of_eq A M τ n p (p + n) rfl a y
   rw [hact, LinearEquiv.symm_apply_apply, smul_smul, ← Int.negOnePow_add, ← two_mul,
     Int.negOnePow_two_mul, one_smul]
 
 end DifferentialGradedModule
+end Stacks

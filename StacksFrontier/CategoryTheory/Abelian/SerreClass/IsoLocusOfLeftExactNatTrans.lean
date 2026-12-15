@@ -24,21 +24,23 @@ again form a weak Serre subcategory.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [Abelian 𝒜] {ℬ : Type u₂} [Category.{v₂} ℬ] [Abelian ℬ]
-  (Q : ObjectProperty 𝒜) [Q.IsWeakSerreClass]
+  (Q : ObjectProperty 𝒜) [(IsWeakSerreClass Q)]
 
 section LeftExact
 
 variable (F : 𝒜 ⥤ ℬ) [F.PreservesZeroMorphisms] [PreservesFiniteLimits F]
   (hF : ∀ S : ShortComplex 𝒜, S.ShortExact → Q S.X₁ → Epi (F.map S.g))
 
-omit [Q.IsWeakSerreClass] in
+omit [(IsWeakSerreClass Q)] in
 include hF in
 /-- A left exact functor which carries the short exact sequences with first term in `Q` to
 sequences with epimorphic last map carries them to short exact sequences. -/
@@ -99,7 +101,7 @@ short exact sequences with first term in `Q`, is invertible is a weak Serre subc
 theorem isWeakSerreClass_isoLocus_of_epi
     (hT : ∀ i (S : ShortComplex 𝒜), S.ShortExact → Q S.X₁ → Epi ((T i).map S.g))
     (hR : ∀ i (S : ShortComplex 𝒜), S.ShortExact → Q S.X₁ → Epi ((R i).map S.g)) :
-    (isoLocus Q c).IsWeakSerreClass where
+    (IsWeakSerreClass (isoLocus Q c)) where
   exists_zero := by
     obtain ⟨Z, hZ, hQZ⟩ := Q.exists_prop_of_containsZero
     refine ⟨Z, hZ, hQZ, fun i => ?_⟩
@@ -145,3 +147,4 @@ theorem isWeakSerreClass_isoLocus_of_epi
       (shortExact_map_of_epi Q (T i) (hT i) hS h₁) (shortExact_map_of_epi Q (R i) (hR i) hS h₁)
 
 end CategoryTheory.ObjectProperty
+end Stacks

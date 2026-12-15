@@ -47,7 +47,7 @@ a derivation, which is the identity on the ideal by `derivationHom_kernel_comm`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -64,19 +64,19 @@ end Stacks.Sheaves.RingedSpaceDifferentials
 namespace AlgebraicGeometry.RingedSpaceThickening
 
 variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'}
-  {ht : IsFirstOrderThickening t} {f : X ⟶ S}
-  {G : SheafOfModules.{u} (structureSheafRing X)}
+  {ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening t} {f : X ⟶ S}
+  {G : SheafOfModules.{u} (Stacks.structureSheafRing X)}
   {c : (modulePullback f).obj
-    ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
+    ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
 
 namespace DeformationSolution
 
-variable (Q : DeformationSolution t ht f G c)
+variable (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c)
 
 /-! ### Composition of automorphisms is addition of derivations -/
 
 /-- The value on reductions of a sum of derivations is the sum of the values. -/
-theorem dval_add_derivation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.dval_add_derivation
     (D₁ D₂ : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G)
     {W : (Opens Q.X'.carrier)ᵒᵖ} (x : Q.X'.presheaf.obj W) :
     Q.dval (D₁ + D₂) x = Q.dval D₁ x + Q.dval D₂ x :=
@@ -85,7 +85,7 @@ theorem dval_add_derivation
 /-- **Composition is addition, on the structure sheaf.** Following `x ↦ x + δ₂(x)` by
 `x ↦ x + δ₁(x)` gives `x ↦ x + δ₁(x) + δ₂(x)`: `δ₁` vanishes on the value `δ₂(x)`, a section of
 the square-zero ideal `𝒢`. -/
-theorem derivationComorphism_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.derivationComorphism_comp
     (D₁ D₂ : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G) :
     Q.derivationComorphism D₂ ≫ Q.derivationComorphism D₁ =
       Q.derivationComorphism (D₁ + D₂) := by
@@ -98,20 +98,20 @@ theorem derivationComorphism_comp
 
 /-- The endomorphism of the deformed space with comorphism `k` is the one attached to `D` if `k`
 is the comorphism of `D`. -/
-private theorem derivationHom_eq_mk {D : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G}
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.derivationHom_eq_mk {D : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G}
     {k : Q.X'.presheaf ⟶ Q.X'.presheaf} (hk : k = Q.derivationComorphism D) :
     (⟨⟨𝟙 Q.X'.carrier, k⟩⟩ : Q.X' ⟶ Q.X') = Q.derivationHom D :=
   congrArg (fun k => (⟨⟨𝟙 Q.X'.carrier, k⟩⟩ : Q.X' ⟶ Q.X')) hk
 
 /-- **Composition is addition.** The composite of the endomorphisms of the deformed space
 attached to two derivations is the endomorphism attached to their sum. -/
-theorem derivationHom_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.derivationHom_comp
     (D₁ D₂ : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G) :
     Q.derivationHom D₁ ≫ Q.derivationHom D₂ = Q.derivationHom (D₁ + D₂) := by
   exact Q.derivationHom_eq_mk (Q.derivationComorphism_comp D₁ D₂)
 
 /-- The endomorphism attached to the zero derivation is the identity. -/
-theorem derivationHom_zero : Q.derivationHom 0 = 𝟙 Q.X' := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.derivationHom_zero : Q.derivationHom 0 = 𝟙 Q.X' := by
   have hc : 𝟙 Q.X'.presheaf = Q.derivationComorphism 0 := by
     refine NatTrans.ext (funext fun W => CommRingCat.hom_ext (RingHom.ext fun x => ?_))
     change x = x + Q.incl (Q.dval 0 x)
@@ -119,17 +119,17 @@ theorem derivationHom_zero : Q.derivationHom 0 = 𝟙 Q.X' := by
   exact (Q.derivationHom_eq_mk hc).symm
 
 /-- An automorphism of a solution is the endomorphism attached to its derivation. -/
-theorem hom_eq_derivationHom (e : SolutionHom Q Q) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.hom_eq_derivationHom (e : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) :
     e.hom = Q.derivationHom e.toDerivation :=
-  (congrArg SolutionHom.hom (Q.derivationSolutionHom_toDerivation e)).symm
+  (congrArg Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.hom (Q.derivationSolutionHom_toDerivation e)).symm
 
 /-- An endomorphism of the deformed space under `X` which is the endomorphism attached to a
 derivation is the identity on the prescribed ideal. -/
-theorem kernel_comm_of_eq_derivationHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.kernel_comm_of_eq_derivationHom
     (D : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G) {h : Q.X' ⟶ Q.X'}
     (hh : h = Q.derivationHom D) (hi : Q.i ≫ h = Q.i) :
     Q.idealInclusion ≫ SheafOfModules.unitToPushforwardObjUnit (structureSheafHom h) =
-      (pushforwardIsoOfComp Q.i h Q.i hi).hom.app G ≫
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.pushforwardIsoOfComp Q.i h Q.i hi).hom.app G ≫
         (modulePushforward h).map Q.idealInclusion := by
   subst hh
   exact Q.derivationHom_kernel_comm D
@@ -140,11 +140,11 @@ end DeformationSolution
 
 namespace SolutionHom
 
-variable {Q : DeformationSolution t ht f G c}
+variable {Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c}
 
 /-- The composite `e₁ ∘ e₂` of two automorphisms of a solution, as an automorphism of the
 solution. -/
-noncomputable def selfComp (e₁ e₂ : SolutionHom Q Q) : SolutionHom Q Q where
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.selfComp (e₁ e₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q where
   hom := e₂.hom ≫ e₁.hom
   thickening_comm := by rw [← Category.assoc, e₂.thickening_comm, e₁.thickening_comm]
   base_comm := by rw [Category.assoc, e₁.base_comm, e₂.base_comm]
@@ -154,7 +154,7 @@ noncomputable def selfComp (e₁ e₂ : SolutionHom Q Q) : SolutionHom Q Q where
 
 /-- The inverse of an automorphism of a solution, as an automorphism of the solution: the
 inverse morphism of ringed spaces, which exists by `SolutionHom.isIso_hom`. -/
-noncomputable def selfInv (e : SolutionHom Q Q) : SolutionHom Q Q :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.selfInv (e : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q :=
   haveI := e.isIso_hom
   { hom := inv e.hom
     thickening_comm := by rw [IsIso.comp_inv_eq, e.thickening_comm]
@@ -168,27 +168,27 @@ noncomputable def selfInv (e : SolutionHom Q Q) : SolutionHom Q Q :=
 /-- **The automorphisms of a solution form a group under composition**: the product `e₁ * e₂`
 is the composite `e₁ ∘ e₂`, the unit is the identity, and the inverse is the inverse morphism
 of ringed spaces. -/
-noncomputable instance instGroup : Group (SolutionHom Q Q) where
-  mul := selfComp
-  one := SolutionHom.id Q
-  inv := selfInv
-  mul_assoc _ _ _ := ext' (Category.assoc _ _ _).symm
-  one_mul _ := ext' (Category.comp_id _)
-  mul_one _ := ext' (Category.id_comp _)
+noncomputable instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.instGroup : Group (Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) where
+  mul := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.selfComp
+  one := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.id Q
+  inv := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.selfInv
+  mul_assoc _ _ _ := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ext' (Category.assoc _ _ _).symm
+  one_mul _ := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ext' (Category.comp_id _)
+  mul_one _ := Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ext' (Category.id_comp _)
   inv_mul_cancel e :=
     haveI := e.isIso_hom
-    ext' (IsIso.hom_inv_id e.hom)
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ext' (IsIso.hom_inv_id e.hom)
 
 /-- The product of two automorphisms of a solution is their composite. -/
-theorem mul_hom (e₁ e₂ : SolutionHom Q Q) : (e₁ * e₂).hom = e₂.hom ≫ e₁.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.mul_hom (e₁ e₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) : (e₁ * e₂).hom = e₂.hom ≫ e₁.hom :=
   rfl
 
 /-- The unit automorphism of a solution is the identity. -/
-theorem one_hom : (1 : SolutionHom Q Q).hom = 𝟙 Q.X' :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.one_hom : (1 : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q).hom = 𝟙 Q.X' :=
   rfl
 
 /-- The inverse of an automorphism of a solution is the inverse morphism of ringed spaces. -/
-theorem inv_hom (e : SolutionHom Q Q) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.inv_hom (e : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) :
     haveI := e.isIso_hom
     e⁻¹.hom = inv e.hom :=
   rfl
@@ -197,14 +197,14 @@ end SolutionHom
 
 namespace DeformationSolution
 
-variable (Q : DeformationSolution t ht f G c)
+variable (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c)
 
 /-- The derivation of a composite of automorphisms of a solution is the sum of their
 derivations. -/
-theorem toDerivation_mul (e₁ e₂ : SolutionHom Q Q) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.toDerivation_mul (e₁ e₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) :
     (e₁ * e₂).toDerivation = e₁.toDerivation + e₂.toDerivation := by
   have h : e₁ * e₂ = Q.derivationSolutionHom (e₁.toDerivation + e₂.toDerivation) :=
-    SolutionHom.ext'
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom.ext'
       ((congrArg₂ (· ≫ ·) (Q.hom_eq_derivationHom e₂) (Q.hom_eq_derivationHom e₁)).trans
         ((Q.derivationHom_comp _ _).trans (congrArg Q.derivationHom (add_comm _ _))))
   rw [h, Q.toDerivation_derivationSolutionHom]
@@ -230,12 +230,12 @@ derivation `δ` of `𝒪_X` over `f⁻¹𝒪_S` with values in `𝒢`, and these
 `(id + δ₁) ∘ (id + δ₂) = id + δ₁ + δ₂`, the ideal having square zero (`toDerivation_mul`). -/
 @[stacks 08UZ "clause (3): the group of automorphisms of a solution X' fitting into (08UY), \
 under composition, is isomorphic to the additive group Ext^0(L_{X/S}, G)"]
-noncomputable def solutionAutMulEquivCotangentExt :
-    SolutionHom Q Q ≃* Multiplicative (cotangentExt f G 0) where
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.solutionAutMulEquivCotangentExt :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q ≃* Multiplicative (cotangentExt f G 0) where
   toEquiv := Q.solutionHomEquivCotangentExt.trans Multiplicative.ofAdd
   map_mul' e₁ e₂ := by
     let A : Stacks.Sheaves.RingedSpaceDifferentials.SDerivation f G ≃+ cotangentExt f G 0 :=
-      ((AlgebraicGeometry.SheafOfModules.derivationsAddCommGrpCorepresentation.{u, u, u, u}
+      ((Stacks.AlgebraicGeometry.SheafOfModules.derivationsAddCommGrpCorepresentation.{u, u, u, u}
           (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageSheaf f) X.sheaf
           (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap f)
           (moduleOfDifferentials_corepresentableBy f)).app G).addCommGroupIsoToAddEquiv.symm.trans
@@ -247,7 +247,7 @@ noncomputable def solutionAutMulEquivCotangentExt :
 
 /-- The underlying bijection of `solutionAutMulEquivCotangentExt` is
 `solutionHomEquivCotangentExt`. -/
-theorem solutionAutMulEquivCotangentExt_apply (e : SolutionHom Q Q) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.solutionAutMulEquivCotangentExt_apply (e : Stacks.AlgebraicGeometry.RingedSpaceThickening.SolutionHom Q Q) :
     Q.solutionAutMulEquivCotangentExt e =
       Multiplicative.ofAdd (Q.solutionHomEquivCotangentExt e) :=
   rfl

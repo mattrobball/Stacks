@@ -34,15 +34,17 @@ There are no new definitions.
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The slice of the small étale site at a chart has finite limits: the chart is terminal in its
 own slice and the site has pullbacks.  Local to this file, as it is in
@@ -61,10 +63,10 @@ This is `AlgebraicGeometry.Space.subsingleton_sheafH_spacesEtale_of_isZero_cechC
 off at the underlying abelian sheaf of the module. -/
 theorem affineSerreVanishing_of_isZero_cechCohomology
     (hCech : ∀ (Y : AlgebraicSpaces B S hS), IsAffineSpace B S hS Y.obj →
-      ∀ M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Y), M.IsQuasicoherentOnSite →
-        ∀ {W : SmallEtale B S hS Y.obj}, IsAffine (chartScheme W) →
+      ∀ M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Y), (SheafOfModules.IsQuasicoherentOnSite M) →
+        ∀ {W : SmallEtale B S hS Y.obj}, AlgebraicGeometry.IsAffine (chartScheme W) →
           ∀ E : PreZeroHypercover.{u + 1} W, Finite E.I₀ →
-            (∀ i, IsAffine (chartScheme (E.X i))) →
+            (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
             E.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W →
             ∀ p : ℕ, 0 < p →
               IsZero (Stacks.CechSite.cechCohomology E
@@ -78,3 +80,4 @@ theorem affineSerreVanishing_of_isZero_cechCohomology
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

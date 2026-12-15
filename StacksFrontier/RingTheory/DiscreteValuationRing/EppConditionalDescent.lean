@@ -337,7 +337,7 @@ end PerfectCoreStability
 
 section ResidueFields
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {A A' B B' : Type*} [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
   [IsLocalRing A] [IsLocalRing A'] [IsLocalRing B] [IsLocalRing B']

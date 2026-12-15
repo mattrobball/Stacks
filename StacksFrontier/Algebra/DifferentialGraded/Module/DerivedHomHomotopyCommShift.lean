@@ -95,11 +95,13 @@ algebra: `CochainComplex.endAlgebra` is the algebra of
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex DifferentialGradedModule
 
@@ -171,7 +173,7 @@ noncomputable instance homComplexesToHomotopyCommShift :
 
 /-- `Hom(K, -) : K(B) ⥤ K(E, d)` as the descent of `Hom(K, -)` along the quotient by homotopy. -/
 noncomputable abbrev homHomotopyFunctorLift :
-    HomotopyCategory B (.up ℤ) ⥤
+    _root_.HomotopyCategory B (.up ℤ) ⥤
       DifferentialGradedModule.HomotopyCategory (endAlgebra B K) :=
   CategoryTheory.Quotient.lift (homotopic B (.up ℤ))
     (homComplexesFunctor B K ⋙ DifferentialGradedModule.toHomotopyCategory (endAlgebra B K))
@@ -207,6 +209,7 @@ noncomputable instance homToDerivedCategoryCommShift :
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w'
 
@@ -239,8 +242,8 @@ no attribute.
 -/
 @[instance_reducible]
 noncomputable def derivedHomFunctorCommShift
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomFunctor A K h).CommShift ℤ :=
   haveI := hasRightDerivedFunctor_homToDerivedCategory A K h
   haveI := derivedHomFunctor_isRightDerivedFunctor A K h
@@ -249,8 +252,8 @@ noncomputable def derivedHomFunctorCommShift
 
 /-- The canonical comparison of Tag 09LK is compatible with the translation. -/
 theorem natTrans_commShift_derivedHomFunctorUnit
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     letI := derivedHomFunctorCommShift A K h
     NatTrans.CommShift (derivedHomFunctorUnit A K h) ℤ :=
   haveI := hasRightDerivedFunctor_homToDerivedCategory A K h
@@ -259,3 +262,4 @@ theorem natTrans_commShift_derivedHomFunctorUnit
     (derivedHomFunctorUnit A K h) (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ℤ
 
 end CochainComplex
+end Stacks

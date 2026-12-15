@@ -60,16 +60,18 @@ lying over `U₀`, along the cofinality of that family.  So no isomorphism is as
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **The comparison map of Stacks 05VP is surjective for a quasi-coherent module.**  Every germ
@@ -82,15 +84,15 @@ affine neighbourhood of the point. -/
 @[stacks 05VP "the comparison map is surjective for a quasi-coherent module"]
 theorem surjective_chartStalkTensorComparison {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Function.Surjective (chartStalkTensorComparison B S hS hX V F) := by
   have : IsCofiltered (SmallEtaleNeighborhood x) :=
     isCofiltered_smallEtaleNeighborhood B S hS X hX x
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX F inferInstance
-  obtain ⟨W₀, hW₀, hw₀, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W₀, hW₀, hw₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show chartPoint B S hS X V ∈ (⊤ : (chartScheme V.chart).Opens) from trivial)
   let U₀ := chartOpenNeighborhood B S hS V W₀ hw₀
-  have hU₀aff : IsAffine (chartScheme U₀.chart) := hW₀
+  have hU₀aff : AlgebraicGeometry.IsAffine (chartScheme U₀.chart) := hW₀
   let R := LinearMap.range (chartStalkTensorComparison B S hS hX V F).hom
   have hU₀ : ∀ t : F.val.obj (op U₀.chart),
       geometricModuleStalkGerm B S hS ⟨X, hX⟩ x F U₀ t ∈ R :=
@@ -131,3 +133,4 @@ theorem surjective_chartStalkTensorComparison {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

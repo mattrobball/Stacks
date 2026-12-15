@@ -45,16 +45,18 @@ Finiteness then transports along the isomorphism
 * [Stacks Project, Tag 08AR](https://stacks.math.columbia.edu/tag/08AR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08AS.**  Let `A` be a Noetherian ring, `f : X ⟶ Spec A` a proper morphism of
 algebraic spaces and `F` a coherent `𝒪_X`-module.  Then `Hⁱ(X, F)` is a finite `A`-module for
@@ -67,16 +69,16 @@ structure rings, where the finiteness is
 and the cohomology over the base of a lift is the lift of the cohomology. -/
 @[stacks 08AS "H^i(X, F) as cohomologyOverBase, at every module universe max (u + 1) w"]
 theorem moduleFinite_cohomologyOverBase_of_isProper_of_isCoherent
-    (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+    (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     [IsNoetherianRing A]
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f)
-    (F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX)
-    [IsCoherent B (Spec (.of A)) hA X hX F] (i : ℕ) :
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F] (i : ℕ) :
     Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX F i) := by
   obtain ⟨M, hM, ⟨e⟩⟩ :=
-    exists_iso_uliftForPresentation_of_isCoherent.{u, w} B (Spec (.of A)) hA X hX F
+    exists_iso_uliftForPresentation_of_isCoherent.{u, w} B (AlgebraicGeometry.Spec (.of A)) hA X hX F
   have := hM
   have : Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) i) :=
@@ -87,3 +89,4 @@ theorem moduleFinite_cohomologyOverBase_of_isProper_of_isCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

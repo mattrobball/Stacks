@@ -37,6 +37,7 @@ the coprojection `D → D(b)` onto the vertex `0`.
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,7 +49,7 @@ attribute [local instance high]
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 namespace Crystalline
 
@@ -103,7 +104,7 @@ theorem degreeDifferential_rowFromZeroDeg (b a : ℕ)
 in the simplex `m` and the exterior degree `a` it is the map induced by the unique map
 `m ⟶ ⦋0⦌`. -/
 def rowZeroComparison :
-    W.doubleComplex ⟶ constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0) :=
+    W.doubleComplex ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0) :=
   CosimplicialDoubleComplex.constHom (K := W.doubleComplex) (W.degreeDeRhamComplex 0)
     (fun a m => AddCommGrpCat.ofHom
       (W.toCosimplicialCompletedModule.tensorMap (SimplexCategory.const m ⦋0⦌ 0) a).toAddMonoidHom)
@@ -265,3 +266,4 @@ end CosimplicialCompletedPair
 end Crystalline
 
 end
+end Stacks

@@ -53,13 +53,15 @@ schemes of the site.
 * [Stacks Project, Tag 07JR](https://stacks.math.columbia.edu/tag/07JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DEM.** Let `A` be a Noetherian domain which is complete for a principal ideal
 `I = (π)` with `π` neither zero nor a unit, and let `X = Spf(A)` be the completion of `Spec A`
@@ -77,9 +79,9 @@ such `A`, of which the section's `ℤ_p` is one. -/
 for a principal ideal `(π)` with `π ≠ 0` not a unit, `Spf(A)` is a Noetherian affine formal \
 algebraic space whose quasi-coherent modules do not form an abelian category"]
 theorem not_nonempty_abelian_quasicoherentModules_completionAlongIdeal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A]
-    [IsNoetherianRing A] [NoZeroDivisors A] (f : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) (I : Ideal A) (hAc : IsAdicComplete I A) (π : A)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A]
+    [IsNoetherianRing A] [NoZeroDivisors A] (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (I : Ideal A) (hAc : IsAdicComplete I A) (π : A)
     (hIπ : I = Ideal.span {π}) (hπ : π ≠ 0) (hπu : ¬ IsUnit π) :
     IsAffineFormalAlgebraicSpace B S hS (completionAlongIdeal B S hS f hA I) ∧
       IsNoetherian B S hS (completionAlongIdeal B S hS f hA I) ∧
@@ -88,7 +90,7 @@ theorem not_nonempty_abelian_quasicoherentModules_completionAlongIdeal
         (isFiberedInGroupoids_completionFibred B S hS f hA I))) :=
   ⟨isAffineFormalAlgebraicSpace_completionAlongIdeal B S hS f hA I,
     isNoetherian_completionAlongIdeal B S hS f hA I,
-    not_nonempty_abelian_of_equivalence
+    CategoryTheory.not_nonempty_abelian_of_equivalence
       (quasicoherentModulesCompletionEquiv B S hS f hA I (IsNoetherian.noetherian I))
       (Stacks.Examples.not_abelian_iAdicallyCompleteModuleCat_of_principal A I hAc π hIπ hπ hπu
         A (LinearEquiv.refl A A))⟩
@@ -128,10 +130,10 @@ theorem natCast_ne_zero_and_not_isUnit_uliftPadicInt :
 
 /-- **`Spf(ℤ_p)`**: the completion of `Spec ℤ_p` along `(p)`, over `Spec ℤ`, in a big fppf site
 containing both. -/
-abbrev padicCompletion (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (.of (ULift.{u} ℤ))))
-    (hZp : B.Contains (Spec (.of (ULift.{u} ℤ_[p])))) :
-    FppfSheaf B (Spec (.of (ULift.{u} ℤ))) hZ :=
-  completionAlongIdeal B (Spec (.of (ULift.{u} ℤ))) hZ (specULiftZIsTerminal.from _) hZp
+abbrev padicCompletion (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+    (hZp : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ_[p])))) :
+    FppfSheaf B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ :=
+  completionAlongIdeal B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ (AlgebraicGeometry.specULiftZIsTerminal.from _) hZp
     (Ideal.span {(p : ULift.{u} ℤ_[p])})
 
 /-- **Stacks 0ALG, the source's example.** For a prime `p`, the formal spectrum
@@ -140,11 +142,11 @@ quasi-coherent modules (Stacks 06WG) admits no abelian structure: by Examples, S
 is the category of `p`-adically complete abelian groups, which is not abelian (Stacks 07JR). -/
 @[stacks 0ALG "the source's example `Spf(ℤ_p)`, for every prime `p`"]
 theorem not_nonempty_abelian_quasicoherentModules_padicCompletion (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (.of (ULift.{u} ℤ)))) (hZp : B.Contains (Spec (.of (ULift.{u} ℤ_[p])))) :
+    (hZ : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) (hZp : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ_[p])))) :
     IsAffineFormalAlgebraicSpace B _ hZ (padicCompletion p B hZ hZp) ∧
       IsNoetherian B _ hZ (padicCompletion p B hZ hZp) ∧
       ¬ Nonempty (Abelian (FibredSite.quasicoherentModules.{u, u + 1, u + 1, u} B _ hZ
-        (completionFibred B _ hZ (specULiftZIsTerminal.from _) hZp
+        (completionFibred B _ hZ (AlgebraicGeometry.specULiftZIsTerminal.from _) hZp
           (Ideal.span {(p : ULift.{u} ℤ_[p])})).p
         (isFiberedInGroupoids_completionFibred B _ hZ _ hZp _))) :=
   let := isNoetherianRing_uliftPadicInt.{u} p
@@ -162,16 +164,16 @@ over `Spec ℤ` — whose category of quasi-coherent modules (Stacks 06WG, on th
 groupoids of `X`) admits no abelian structure. -/
 @[stacks 0ALG]
 theorem exists_isNoetherian_not_nonempty_abelian_quasicoherentModules :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
       IsAffineFormalAlgebraicSpace B S hS X ∧ IsNoetherian B S hS X ∧
       ¬ Nonempty (Abelian (FibredSite.quasicoherentModules.{u, u + 1, u + 1, u} B S hS
-        (presheafOfGroupoids (X.obj ⋙ typeToGrpd)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _))) := by
+        (CategoryTheory.presheafOfGroupoids (X.obj ⋙ CategoryTheory.typeToGrpd)).p
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing
-    ({Spec (.of (ULift.{u} ℤ)), Spec (.of (ULift.{u} ℤ_[2]))} : Set Scheme.{u})
-  have hZ : B.Contains (Spec (.of (ULift.{u} ℤ))) := hB _ (Set.mem_insert _ _)
-  have hZp : B.Contains (Spec (.of (ULift.{u} ℤ_[2]))) :=
+    ({AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)), AlgebraicGeometry.Spec (.of (ULift.{u} ℤ_[2]))} : Set AlgebraicGeometry.Scheme.{u})
+  have hZ : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := hB _ (Set.mem_insert _ _)
+  have hZp : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ_[2]))) :=
     hB _ (Set.mem_insert_of_mem _ rfl)
   exact ⟨B, _, hZ, padicCompletion 2 B hZ hZp,
     not_nonempty_abelian_quasicoherentModules_padicCompletion 2 B hZ hZp⟩
@@ -179,3 +181,4 @@ theorem exists_isNoetherian_not_nonempty_abelian_quasicoherentModules :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

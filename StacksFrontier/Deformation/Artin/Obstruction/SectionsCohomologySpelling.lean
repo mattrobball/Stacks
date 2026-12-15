@@ -51,9 +51,10 @@ prove termwise injectivity of an unknown complex.
 * [Stacks Project, Tag 01FA](https://stacks.math.columbia.edu/tag/01FA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,15 +67,15 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 global-sections functor. -/
 theorem spaceModuleCohomology_eq (Z : RingedSpace.{u, u}) (i : ℤ) :
     Stacks.Cohomology.spaceModuleCohomology Z i =
-      (Stacks.Cohomology.moduleGlobalSections Z).rightDerivedPlus i :=
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.moduleGlobalSections Z) i) :=
   rfl
 
 /-- The bounded-below cohomology read over the target of a morphism is
 `Functor.rightDerivedPlus` of global sections followed by restriction of scalars. -/
 theorem moduleCohomologyAlong_eq {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (i : ℤ) :
     Stacks.Cohomology.moduleCohomologyAlong f i =
-      (Stacks.Cohomology.moduleGlobalSections X ⋙
-        Stacks.Cohomology.restrictGlobalScalars f).rightDerivedPlus i :=
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.moduleGlobalSections X ⋙
+        Stacks.Cohomology.restrictGlobalScalars f) i) :=
   rfl
 
 /-- The scheme-level global-sections functor is the ringed-space one. -/
@@ -117,3 +118,4 @@ def cohomologyPlusDeltaIso {R : CommRingCat.{u}} {X : Scheme.{u}} (π : X ⟶ Sp
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

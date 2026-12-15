@@ -139,14 +139,16 @@ exactly what they claimed.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Chain
 
@@ -186,7 +188,7 @@ sequence of Tag 08SD. -/
 theorem cotangentDifferentialComplexesX₁Iso_hom_comp (f : B ⟶ C) :
     (cotangentDifferentialComplexesX₁Iso A f).hom ≫
         cotangentExtendScalarsComplexMap (A := A) (A' := A) (B := B) (B' := C) f.hom =
-      (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
         (differentialSequenceFirstMap A f) := by
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun z =>
@@ -292,7 +294,7 @@ reindexed Moore complex of `CommAlgCat.baseRingCotangentSimplicialMap`: the two 
 isomorphisms that `CommAlgCat.squareCotangentComplexMap` interposes are the identity, because
 restriction of scalars along the identity of `C` is the identity functor. -/
 private theorem squareCotangentComplexMap_eq_map_cochain (f : B ⟶ C) :
-    (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+    (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
           (baseRingCotangentSimplicialMap f) =
       squareCotangentComplexMap.{u, u, u} (baseRingSquareTop f) := by
   symm
@@ -331,11 +333,11 @@ private theorem standardCotangentComplexIso_inv_eq_id (f : B ⟶ C) :
 induced by the pushout leg `R_• ⟶ R̄_•`. -/
 private theorem relativeBaseChangeCotangentLeg_eq (f : B ⟶ C) :
     relativeBaseChangeCotangentLeg f =
-      (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
         (Functor.whiskerRight (resolutionOverMap (standardResolution ↥B (algebraOver f)).hom
           (relativeBaseChange f).hom (relativeBaseChangeLeg f)
           (relativeBaseChangeLeg_comp_hom f)) overDifferentialsFunctor) :=
-  (congrArg (fun z => z ≫ (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+  (congrArg (fun z => z ≫ (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
         (Functor.whiskerRight (resolutionOverMap (standardResolution ↥B (algebraOver f)).hom
           (relativeBaseChange f).hom (relativeBaseChangeLeg f)
           (relativeBaseChangeLeg_comp_hom f)) overDifferentialsFunctor))
@@ -348,13 +350,13 @@ map of complexes of `C`-modules. This is
 `CommAlgCat.differentialSequenceSecondComparison_eq` pushed through the reindexed Moore
 complex. -/
 theorem secondMap_comp_baseChangedCotangentComparison (f : B ⟶ C) :
-    (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+    (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
           (differentialSequenceSecondMap A f) ≫ baseChangedCotangentComparison f =
-      (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
           (baseRingCotangentSimplicialMap f) ≫ relativeBaseChangeCotangentLeg f := by
-  have h₁ : (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+  have h₁ : (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
         (differentialSequenceSecondComparison f) =
-      (alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} ↥C)).map
         (baseRingCotangentComparison f) :=
     congrArg _ (differentialSequenceSecondComparison_eq f)
   refine Eq.trans ?_ (Eq.trans h₁ ?_)
@@ -538,7 +540,7 @@ lemma distTriang_of_iso_eq {D : Type*} [Category* D] [Preadditive D] [HasZeroObj
     Triangle.mk α β (d₃.inv ≫ T.mor₃ ≫ d₁.hom⟦(1 : ℤ)⟧') ∈ distTriang D := by
   subst hα
   subst hβ
-  exact isomorphic_distinguished _ hT _
+  exact Pretriangulated.isomorphic_distinguished _ hT _
     (Triangle.isoMk _ _ d₁.symm d₂.symm d₃.symm (by simp) (by simp) (by simp))
 
 /-- **The first morphism of the triangle of Tag 08SD is the first displayed morphism.** Read out
@@ -558,7 +560,7 @@ theorem cotangentTriangle_mor₁_eq_fundamentalMor₁ (hf : Function.Injective (
             (cotangentComplex.{u, u} A (CommAlgCat.of A B)) ≫ z)
       (DerivedCategory.Q.map_comp
         (cotangentDifferentialComplexesX₁Iso A (towerHom A B C)).inv
-        ((alternatingFaceMapCochainComplex (ModuleCat.{u} C)).map
+        ((AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{u} C)).map
           (differentialSequenceFirstMap A (towerHom A B C)))).symm) ?_
   exact congrArg (fun z =>
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars
@@ -605,3 +607,4 @@ end Tower
 end CommAlgCat
 
 end
+end Stacks

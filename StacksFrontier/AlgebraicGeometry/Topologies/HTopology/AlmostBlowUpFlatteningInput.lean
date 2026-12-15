@@ -52,13 +52,15 @@ itself being available as
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine-base case of Stacks tag 0EVC, from the affine case of Stacks tag 0815.** The
 flattening input of the converse direction of Stacks tag 0EVF,
@@ -77,3 +79,4 @@ theorem finitePresentationHasAlmostBlowUpFlattening_of_noetherianAffineChart
 end AlgebraicGeometry
 
 end
+end Stacks

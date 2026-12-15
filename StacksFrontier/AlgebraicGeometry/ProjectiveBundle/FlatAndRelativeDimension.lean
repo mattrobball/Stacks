@@ -97,9 +97,9 @@ namespace AlgebraicGeometry
 /-- **`Proj` of a polynomial ring is flat over `Spec` of the degree-zero part of its grading by
 total degree.** The standard affine charts `D₊(Tᵢ)` cover `Proj`, and each is a polynomial
 algebra over the ring of constants, hence free. -/
-theorem Proj.flat_toSpecZero_mvPolynomial (R : Type u) [CommRing R] (σ : Type v) :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_mvPolynomial (R : Type u) [CommRing R] (σ : Type v) :
     Flat (Proj.toSpecZero (homogeneousSubmodule σ R)) :=
-  Proj.flat_toSpecZero_of_flat_away (homogeneousSubmodule σ R) (X : σ → MvPolynomial σ R)
+  Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_of_flat_away (homogeneousSubmodule σ R) (X : σ → MvPolynomial σ R)
     (fun _ => 1) (fun _ => Nat.one_pos)
     (fun i => Stacks.SymmetricAway.X_mem_homogeneousSubmodule_one i)
     (Stacks.SymmetricAway.adjoin_range_X_gradeZero R σ)
@@ -107,7 +107,7 @@ theorem Proj.flat_toSpecZero_mvPolynomial (R : Type u) [CommRing R] (σ : Type v
 
 /-- **The spectrum of the degree-zero part of `ℤ[T₀, …, Tₙ]` is a terminal scheme.** The
 degree-zero part for the grading by total degree is the ring of constants, which is `ℤ`. -/
-def Proj.isTerminal_specGradeZero_mvPolynomialInt (n : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Proj.isTerminal_specGradeZero_mvPolynomialInt (n : ℕ) :
     IsTerminal (Spec (.of (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))) :=
   specULiftZIsTerminal.{u}.ofIso
     (asIso (Spec.map
@@ -117,15 +117,15 @@ def Proj.isTerminal_specGradeZero_mvPolynomialInt (n : ℕ) :
 /-- **The integral model of projective `n`-space is flat over the terminal scheme.** Its
 structure morphism is the degree-zero structure morphism of `Proj ℤ[T₀, …, Tₙ]` followed by an
 isomorphism, because the spectrum of the ring of constants is terminal. -/
-theorem flat_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
-    Flat (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
-  have hiso := isIso_of_isTerminal (Proj.isTerminal_specGradeZero_mvPolynomialInt.{u} n)
+theorem _root_.Stacks.AlgebraicGeometry.flat_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
+    Flat (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
+  have hiso := isIso_of_isTerminal (Stacks.AlgebraicGeometry.Proj.isTerminal_specGradeZero_mvPolynomialInt.{u} n)
     terminalIsTerminal
     (terminal.from (Spec (.of (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))))
   have hsrc : IsZariskiLocalAtSource @Flat :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat)
   have := hsrc.toRespects
-  have heq : terminal.from (projectiveSpaceAtUniverse.{u} n) =
+  have heq : terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) =
       Proj.toSpecZero (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) ≫
         terminal.from (Spec (.of (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))) :=
     terminal.hom_ext _ _
@@ -133,33 +133,33 @@ theorem flat_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
   exact (MorphismProperty.cancel_right_of_respectsIso (P := @Flat)
     (Proj.toSpecZero (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)))
     (terminal.from (Spec (.of (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))))).mpr
-    (Proj.flat_toSpecZero_mvPolynomial (ULift.{u} ℤ) (Fin (n + 1)))
+    (Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_mvPolynomial (ULift.{u} ℤ) (Fin (n + 1)))
 
 /-- **The structure morphism of `ℙⁿ_S` is flat**, being the base change of the structure morphism
 of the integral model. -/
-instance flat_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
-    Flat (projectiveSpaceOver n S ↘ S) :=
-  have := flat_terminal_from_projectiveSpaceAtUniverse.{u} n
+instance _root_.Stacks.AlgebraicGeometry.flat_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
+    Flat (Stacks.AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
+  have := Stacks.AlgebraicGeometry.flat_terminal_from_projectiveSpaceAtUniverse.{u} n
   inferInstanceAs (Flat (pullback.fst (terminal.from S) _))
 
 /-- **The structure morphism of `ℙⁿ_S` is locally of finite type**, being proper. -/
-instance locallyOfFiniteType_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
-    LocallyOfFiniteType (projectiveSpaceOver n S ↘ S) :=
-  have := isProper_projectiveSpaceOver n S
+instance _root_.Stacks.AlgebraicGeometry.locallyOfFiniteType_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
+    LocallyOfFiniteType (Stacks.AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
+  have := Stacks.AlgebraicGeometry.isProper_projectiveSpaceOver n S
   inferInstance
 
 /-- **The structure morphism of `ℙⁿ_S` has relative dimension `n`.** Its fibre at `s` is `ℙⁿ`
 over the residue field at `s`, which is equidimensional of Krull dimension `n`. -/
-theorem relativeDimension_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
-    RelativeDimension (projectiveSpaceOver n S ↘ S) n := by
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
+    Stacks.AlgebraicGeometry.RelativeDimension (Stacks.AlgebraicGeometry.projectiveSpaceOver n S ↘ S) n := by
   intro s _
-  have e : (projectiveSpaceOver n S ↘ S).fiber s ≅
-      projectiveSpaceOverRing n (S.residueField s) :=
-    projectiveSpaceOverBaseChangeIso n (S.fromSpecResidueField s)
+  have e : (Stacks.AlgebraicGeometry.projectiveSpaceOver n S ↘ S).fiber s ≅
+      Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (S.residueField s) :=
+    Stacks.AlgebraicGeometry.projectiveSpaceOverBaseChangeIso n (S.fromSpecResidueField s)
   have ec := (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison
     (↥(S.residueField s)) n).iso
   have hh := (e ≪≫ ec).hom.homeomorph
-  refine ⟨Equidimensional.of_homeomorph hh
+  refine ⟨Stacks.TopologicalSpace.Equidimensional.of_homeomorph hh
     (Stacks.ProjectiveSpace.equidimensional_proj_fin _ (n + 1)), ?_⟩
   rw [IsHomeomorph.topologicalKrullDim_eq _ hh.isHomeomorph]
   simpa using Stacks.ProjectiveSpace.topologicalKrullDim_proj_fin
@@ -169,7 +169,7 @@ theorem relativeDimension_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
 
 /-- The fibres of two morphisms to the same base that differ by an isomorphism of their sources
 are homeomorphic: the isomorphism carries one set-theoretic fibre onto the other. -/
-def Scheme.Hom.fiberHomeoCompIso {X Y S : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ S) (s : S) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.fiberHomeoCompIso {X Y S : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ S) (s : S) :
     (e.hom ≫ g).fiber s ≃ₜ g.fiber s :=
   ((e.hom ≫ g).fiberHomeo s).trans
     ((e.hom.homeomorph.subtype (p := fun x => x ∈ (e.hom ≫ g) ⁻¹' {s})
@@ -177,13 +177,13 @@ def Scheme.Hom.fiberHomeoCompIso {X Y S : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ S
       (g.fiberHomeo s).symm)
 
 /-- **Relative dimension is invariant under an isomorphism of the source over the base.** -/
-theorem relativeDimension_of_iso_over {X Y S : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_iso_over {X Y S : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ S)
     (f : X ⟶ S) (hf : e.hom ≫ g = f) [LocallyOfFiniteType g] [LocallyOfFiniteType f] {d : ℕ}
-    (h : RelativeDimension g d) : RelativeDimension f d := by
+    (h : Stacks.AlgebraicGeometry.RelativeDimension g d) : Stacks.AlgebraicGeometry.RelativeDimension f d := by
   intro s hs
-  have hh : f.fiber s ≃ₜ g.fiber s := hf ▸ Scheme.Hom.fiberHomeoCompIso e g s
+  have hh : f.fiber s ≃ₜ g.fiber s := hf ▸ Stacks.AlgebraicGeometry.Scheme.Hom.fiberHomeoCompIso e g s
   obtain ⟨heq, hdim⟩ := h s ⟨hh hs.some⟩
-  refine ⟨Equidimensional.of_homeomorph hh heq, ?_⟩
+  refine ⟨Stacks.TopologicalSpace.Equidimensional.of_homeomorph hh heq, ?_⟩
   rw [IsHomeomorph.topologicalKrullDim_eq _ hh.isHomeomorph]
   exact hdim
 
@@ -201,7 +201,7 @@ instance locallyOfFiniteType_freeProjectiveBundleToBase :
     LocallyOfFiniteType (freeProjectiveBundle (X := X) n).toBase := by
   rw [← projectiveBundleIsoProjectiveSpace_hom_comp_fst (X := X) n]
   exact inferInstanceAs (LocallyOfFiniteType
-    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (projectiveSpaceOver n X ↘ X)))
+    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (AlgebraicGeometry.projectiveSpaceOver n X ↘ X)))
 
 /-- **Stacks 02TX, the flatness assertion for a free module sheaf of finite rank.** The
 projection of the projective bundle `𝐏(𝒪_X^{n+1})` is flat: the bundle is `ℙⁿ_X` over `X` by
@@ -210,18 +210,18 @@ instance flat_freeProjectiveBundleToBase :
     Flat (freeProjectiveBundle (X := X) n).toBase := by
   rw [← projectiveBundleIsoProjectiveSpace_hom_comp_fst (X := X) n]
   exact inferInstanceAs (Flat
-    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (projectiveSpaceOver n X ↘ X)))
+    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (AlgebraicGeometry.projectiveSpaceOver n X ↘ X)))
 
 /-- **Stacks 02TX, the relative-dimension assertion for a free module sheaf of finite rank.** The
 projection of the projective bundle `𝐏(𝒪_X^{n+1})` has relative dimension `n`, one less than the
 rank: the bundle is `ℙⁿ_X` over `X` by Stacks 01OE, and `ℙⁿ_X ⟶ X` has relative dimension
 `n`. -/
 theorem relativeDimension_freeProjectiveBundleToBase :
-    RelativeDimension (freeProjectiveBundle (X := X) n).toBase n :=
-  relativeDimension_of_iso_over (projectiveBundleIsoProjectiveSpace (X := X) n)
-    (projectiveSpaceOver n X ↘ X) _
+    AlgebraicGeometry.RelativeDimension (freeProjectiveBundle (X := X) n).toBase n :=
+  AlgebraicGeometry.relativeDimension_of_iso_over (projectiveBundleIsoProjectiveSpace (X := X) n)
+    (AlgebraicGeometry.projectiveSpaceOver n X ↘ X) _
     (projectiveBundleIsoProjectiveSpace_hom_comp_fst (X := X) n)
-    (relativeDimension_projectiveSpaceOver n X)
+    (AlgebraicGeometry.relativeDimension_projectiveSpaceOver n X)
 
 end Stacks.SymGraded
 
@@ -233,7 +233,7 @@ namespace Stacks.RelativeProj
 bundle of a finite locally free sheaf of modules is locally of finite type, local finite type
 being one of the three component conditions of properness. -/
 theorem locallyOfFiniteType_projectiveBundleToBase (X : Scheme.{u}) (E : X.Modules)
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     LocallyOfFiniteType (projectiveBundleToBase X E) :=
   have := isProper_projectiveBundleToBase X E
   inferInstance

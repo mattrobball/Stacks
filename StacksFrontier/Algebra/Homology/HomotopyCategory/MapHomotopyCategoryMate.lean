@@ -33,13 +33,15 @@ square. In particular the induced inverse mate is invertible as soon as the orig
 
 @[expose] public section
 
-open CategoryTheory Category Functor
+namespace Stacks
+open _root_.CategoryTheory Category Functor
 
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {A : Type u₁} [Category.{v₁} A] [Preadditive A]
   {B : Type u₂} [Category.{v₂} B] [Preadditive B]
@@ -100,6 +102,7 @@ theorem mapHomotopyCategoryCompIso_trans_mapHomotopyCategoryIso {F : V ⥤ W} {G
 end Functor
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {CZ : Type u₁} [Category.{v₁} CZ] [Preadditive CZ]
   {CU : Type u₂} [Category.{v₂} CU] [Preadditive CU]
@@ -123,7 +126,7 @@ theorem mateEquiv_symm_mapHomotopyCategoryCompIso_app_quotient {ι : Type*} (c :
   simp only [mateEquiv, Equiv.coe_fn_symm_mk, NatTrans.comp_app,
     Functor.leftUnitor_inv_app, Functor.whiskerRight_app, Functor.associator_inv_app,
     Functor.associator_hom_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
-    Functor.comp_obj, Functor.comp_map, Functor.map_id, Category.id_comp]
+    Functor.comp_obj, Functor.comp_map, CategoryTheory.Functor.map_id, Category.id_comp]
   change (HomotopyCategory.quotient CT c).map
       ((E'.mapHomologicalComplex c).map ((Pt'.mapHomologicalComplex c).map
           ((mapHomologicalComplexAdjunction adj c).unit.app K)) ≫
@@ -139,6 +142,7 @@ theorem mateEquiv_symm_mapHomotopyCategoryCompIso_app_quotient {ι : Type*} (c :
 end Adjunction
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The inverse mate of a degreewise square on homotopy categories is invertible when the
 underived inverse mate is.**  Let `E ⊣ R`, `E' ⊣ R'` be adjunctions of additive functors with right
@@ -228,6 +232,7 @@ theorem isIso_mateEquiv_symm_app_of_eq_mapHomotopyCategory {CZ : Type u₁} {CU 
 end Adjunction
 
 namespace NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A component of a natural transformation is invertible when the corresponding component of a
 heterogeneously equal one, between equal functors, is. -/
@@ -241,3 +246,4 @@ theorem isIso_app_of_heq {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Ca
 end NatTrans
 
 end CategoryTheory
+end Stacks

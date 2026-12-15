@@ -950,23 +950,23 @@ attribute [local instance 10000] HasDerivedCategory.standard
 an open immersion is restriction, which is exact and so computes the cohomology sheaves of the
 restriction as the restrictions of the cohomology sheaves; these have vanishing stalks at every
 point of `X ∖ Z`. -/
-theorem isZero_derivedPullback_compl_of_supp_subset {X Z : Scheme.{u}} (i : Z ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_derivedPullback_compl_of_supp_subset {X Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (E : DerivedCategory X.Modules)
-    (hE : ∀ n : ℤ, SheafOfModules.supp
+    (hE : ∀ n : ℤ, Stacks.SheafOfModules.supp
       ((DerivedCategory.homologyFunctor X.Modules n).obj E) ⊆ Set.range i.base) :
     IsZero ((DerivedAdjunctionOnRingedSpaces.derivedPullback
       (X.toRingedSpace.ofRestrict (⟨(Set.range i.base)ᶜ,
         i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : X.Opens).isOpenEmbedding)).obj E) := by
-  have hsupp : CohomologySupportedOn (structureSheafRing X.toRingedSpace)
+  have hsupp : Stacks.AlgebraicGeometry.CohomologySupportedOn (Stacks.structureSheafRing X.toRingedSpace)
       (Set.range i.base) E := by
     intro n x hx
-    have hx' : x ∉ SheafOfModules.supp
+    have hx' : x ∉ Stacks.SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules n).obj E) := fun h ↦ hx (hE n h)
-    simp only [SheafOfModules.supp, Set.mem_ofPred_eq, not_exists, not_not] at hx'
+    simp only [Stacks.SheafOfModules.supp, Set.mem_ofPred_eq, not_exists, not_not] at hx'
     refine (AddCommGrpCat.isZero_iff_subsingleton).2 ⟨fun a b ↦ ?_⟩
     rw [hx' a, hx' b]
   exact (Stacks.Cohomology.PushforwardRestriction.isZero_derived_restrict_compl_of_supported
-    (structureSheafRing X.toRingedSpace) (Set.range i.base)
+    (Stacks.structureSheafRing X.toRingedSpace) (Set.range i.base)
     i.isClosedEmbedding.isClosed_range E hsupp).of_iso
     ((DerivedOpenImmersion.derivedPullbackOpenRestrictionIso X.toRingedSpace _).app E)
 
@@ -974,12 +974,12 @@ theorem isZero_derivedPullback_compl_of_supp_subset {X Z : Scheme.{u}} (i : Z �
 Remark 0FEP and Stacks 0FES): for `E ∈ D_{Z,perf}(𝒪_X)`, the derived pullback of `E` to the open
 complement of `Z` is zero. This is the first alternative of condition (2) of Situation 0GUJ
 (`Stacks.Chow.LocalizedChernData.IsZeroOnComplement`). -/
-theorem supportedPerfect_isZero_derivedPullback_compl {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (E : supportedPerfectDerivedCategory i) :
+theorem _root_.Stacks.AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl {X Z : Scheme.{u}} (i : Z ⟶ X)
+    [IsClosedImmersion i] (E : Stacks.AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     IsZero ((DerivedAdjunctionOnRingedSpaces.derivedPullback
       (X.toRingedSpace.ofRestrict (⟨(Set.range i.base)ᶜ,
         i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : X.Opens).isOpenEmbedding)).obj E.obj) :=
-  isZero_derivedPullback_compl_of_supp_subset i E.obj E.property.2
+  Stacks.AlgebraicGeometry.isZero_derivedPullback_compl_of_supp_subset i E.obj E.property.2
 
 end AlgebraicGeometry
 

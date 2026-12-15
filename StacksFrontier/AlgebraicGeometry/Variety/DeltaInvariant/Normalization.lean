@@ -37,6 +37,7 @@ has finite length.
 
 @[expose] public section
 
+namespace Stacks
 variable {A : Type*} [CommRing A]
 
 /-- When the total ring of fractions is a localization away from a single element avoiding `p`,
@@ -232,3 +233,4 @@ public lemma isFiniteLength_integralClosure_quotient
   have hclosed : IsLocalRing.closedPoint A ∈ Module.support A Q :=
     IsLocalRing.closedPoint_mem_support A Q
   exact isFiniteLength_of_support (hsuppQ.antisymm (Set.singleton_subset_iff.mpr hclosed))
+end Stacks

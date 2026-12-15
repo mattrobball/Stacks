@@ -43,6 +43,7 @@ residue field at the specializing point.
 * [Stacks Project, Tag 054F](https://stacks.math.columbia.edu/tag/054F)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory TopologicalSpace
@@ -50,9 +51,10 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private lemma residueFieldMap_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsPreimmersion f] (z : X) : Function.Surjective (f.residueFieldMap z).hom := by
+private lemma residueFieldMap_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsPreimmersion f] (z : X) : Function.Surjective (f.residueFieldMap z).hom := by
   intro a
   obtain ⟨b, rfl⟩ := IsLocalRing.residue_surjective a
   obtain ⟨c, hc⟩ := f.stalkMap_surjective z b
@@ -62,52 +64,52 @@ private lemma residueFieldMap_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
   simpa using congrArg (fun t => IsLocalRing.residue (X.presheaf.stalk z) t) hc
 
 private noncomputable def specResidueFieldEquiv {R : CommRingCat.{u}}
-    (y : Spec R) [hy : y.asIdeal.IsPrime] :
-    (Spec R).residueField y ≃+* y.asIdeal.ResidueField :=
-  RingEquiv.ofBijective (Scheme.Spec.residueFieldIso R y).hom.hom
+    (y : AlgebraicGeometry.Spec R) [hy : y.asIdeal.IsPrime] :
+    (AlgebraicGeometry.Spec R).residueField y ≃+* y.asIdeal.ResidueField :=
+  RingEquiv.ofBijective (AlgebraicGeometry.Scheme.Spec.residueFieldIso R y).hom.hom
     (ConcreteCategory.bijective_of_isIso _)
 
-private noncomputable def fromSpecStalk_residueEquiv {X : Scheme.{u}} (x x' : X)
-    (y : Spec (X.presheaf.stalk x)) [hy' : y.asIdeal.IsPrime]
+private noncomputable def fromSpecStalk_residueEquiv {X : AlgebraicGeometry.Scheme.{u}} (x x' : X)
+    (y : AlgebraicGeometry.Spec (X.presheaf.stalk x)) [hy' : y.asIdeal.IsPrime]
     (hy : X.fromSpecStalk x y = x') :
     X.residueField x' ≃+* y.asIdeal.ResidueField := by
   let c : X.residueField x' ≃+* X.residueField (X.fromSpecStalk x y) :=
     RingEquiv.ofBijective ((X.residueFieldCongr hy.symm).hom).hom
       (ConcreteCategory.bijective_of_isIso _)
   let i : X.residueField (X.fromSpecStalk x y) ≃+*
-      (Spec (X.presheaf.stalk x)).residueField y :=
+      (AlgebraicGeometry.Spec (X.presheaf.stalk x)).residueField y :=
     RingEquiv.ofBijective ((X.fromSpecStalk x).residueFieldMap y).hom
       ⟨RingHom.injective _, residueFieldMap_surjective (X.fromSpecStalk x) y⟩
   exact c.trans (i.trans (specResidueFieldEquiv y))
 
-private lemma specStalkResidueFieldMap_bridge {X : Scheme.{u}} {S T : CommRingCat.{u}}
-    (i : Spec S ⟶ X) (y : Spec S) [hy' : y.asIdeal.IsPrime]
+private lemma specStalkResidueFieldMap_bridge {X : AlgebraicGeometry.Scheme.{u}} {S T : CommRingCat.{u}}
+    (i : AlgebraicGeometry.Spec S ⟶ X) (y : AlgebraicGeometry.Spec S) [hy' : y.asIdeal.IsPrime]
     {x : X} (hy : i y = x)
-    (g : S ⟶ T) (η : Spec T) [hη' : η.asIdeal.IsPrime]
-    (hη : Spec.map g η = y) :
+    (g : S ⟶ T) (η : AlgebraicGeometry.Spec T) [hη' : η.asIdeal.IsPrime]
+    (hη : AlgebraicGeometry.Spec.map g η = y) :
     ((X.residueFieldCongr hy).inv ≫ i.residueFieldMap y ≫
-      (Scheme.Spec.residueFieldIso S y).hom ≫
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso S y).hom ≫
       CommRingCat.ofHom (Ideal.ResidueField.map y.asIdeal η.asIdeal g.hom
         (by rw [← hη]; rfl))).hom =
     ((X.residueFieldCongr (by simpa [hη] using hy)).inv ≫
-      (Spec.map g ≫ i).residueFieldMap η ≫
-      (Scheme.Spec.residueFieldIso T η).hom).hom := by
+      (AlgebraicGeometry.Spec.map g ≫ i).residueFieldMap η ≫
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso T η).hom).hom := by
   subst y
   rw [← specResidueFieldMap_bridge g η]
-  simp only [CommRingCat.ofHom_hom, Scheme.residueFieldMap_comp,
+  simp only [CommRingCat.ofHom_hom, AlgebraicGeometry.Scheme.residueFieldMap_comp,
     Iso.hom_inv_id_assoc]
   rfl
 
 /-- A point of the spectrum of a stalk that does not map to the point itself has a quotient that
 is not a field. -/
-private lemma not_isField_quotient_of_fromSpecStalk_ne {X : Scheme.{u}} {x : X}
-    (y : Spec (X.presheaf.stalk x)) (hy : X.fromSpecStalk x y ≠ x) :
+private lemma not_isField_quotient_of_fromSpecStalk_ne {X : AlgebraicGeometry.Scheme.{u}} {x : X}
+    (y : AlgebraicGeometry.Spec (X.presheaf.stalk x)) (hy : X.fromSpecStalk x y ≠ x) :
     ¬ IsField (X.presheaf.stalk x ⧸ y.asIdeal) := by
   intro hfield
   refine hy ?_
   rw [show y = IsLocalRing.closedPoint _ from PrimeSpectrum.ext
     (IsLocalRing.eq_maximalIdeal (Ideal.Quotient.maximal_of_isField _ hfield)),
-    Scheme.fromSpecStalk_closedPoint]
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 private noncomputable def residueFieldEquivOfEqBot {A : Type*} [CommRing A] [IsDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K] (I : Ideal A) [I.IsPrime]
@@ -165,33 +167,33 @@ private theorem exists_isDiscreteValuationRing_comap_bot_eq {S : Type u} [CommRi
 
 /-- The closed point of the spectrum of a local ring `A` with a local map from the stalk at `x`
 maps to `x`. -/
-private lemma spec_map_fromSpecStalk_closedPoint {X : Scheme.{u}} (x : X) {A : Type u}
+private lemma spec_map_fromSpecStalk_closedPoint {X : AlgebraicGeometry.Scheme.{u}} (x : X) {A : Type u}
     [CommRing A] [IsLocalRing A] (j : X.presheaf.stalk x →+* A) [IsLocalHom j] :
-    (Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x) (IsLocalRing.closedPoint A) = x := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x) (IsLocalRing.closedPoint A) = x := by
   change X.fromSpecStalk x (PrimeSpectrum.comap j (IsLocalRing.closedPoint A)) = x
-  rw [IsLocalRing.comap_closedPoint j, Scheme.fromSpecStalk_closedPoint]
+  rw [IsLocalRing.comap_closedPoint j, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
-private lemma exists_dvr_morphism_of_comap_bot_eq {X : Scheme.{u}} {x x' : X}
-    (y : Spec (X.presheaf.stalk x)) (hy : X.fromSpecStalk x y = x')
+private lemma exists_dvr_morphism_of_comap_bot_eq {X : AlgebraicGeometry.Scheme.{u}} {x x' : X}
+    (y : AlgebraicGeometry.Spec (X.presheaf.stalk x)) (hy : X.fromSpecStalk x y = x')
     (K : Type u) [Field K] [Algebra (X.residueField x') K]
     (A : Type u) [CommRing A] [IsDomain A] [IsLocalRing A] [Algebra A K] [IsFractionRing A K]
     (j : X.presheaf.stalk x →+* A) [IsLocalHom j] (hj : Ideal.comap j ⊥ = y.asIdeal)
     (hjK : ∀ s, algebraMap A K (j s) = algebraMap (X.residueField x') K
       ((fromSpecStalk_residueEquiv x x' y hy).symm (algebraMap _ y.asIdeal.ResidueField s))) :
-    ∃ (f : Spec (.of A) ⟶ X) (hη : f (genericPoint (Spec (.of A))) = x'),
+    ∃ (f : AlgebraicGeometry.Spec (.of A) ⟶ X) (hη : f (genericPoint (AlgebraicGeometry.Spec (.of A))) = x'),
       f (IsLocalRing.closedPoint A) = x ∧
-        ∃ e : (Spec (.of A)).residueField (genericPoint (Spec (.of A))) ≃+* K,
+        ∃ e : (AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A))) ≃+* K,
           ∀ a : X.residueField x',
-            e (f.residueFieldMap (genericPoint (Spec (.of A)))
+            e (f.residueFieldMap (genericPoint (AlgebraicGeometry.Spec (.of A)))
               ((X.residueFieldCongr hη.symm).hom a)) =
               algebraMap (X.residueField x') K a := by
-  let η := genericPoint (Spec (.of A))
+  let η := genericPoint (AlgebraicGeometry.Spec (.of A))
   have : η.asIdeal.IsPrime := η.isPrime
   have hηideal : η.asIdeal = ⊥ := by
-    change (genericPoint (Spec (.of A)) : PrimeSpectrum A).asIdeal = ⊥
-    rw [genericPoint_eq_bot_of_affine]
+    change (genericPoint (AlgebraicGeometry.Spec (.of A)) : PrimeSpectrum A).asIdeal = ⊥
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     exact PrimeSpectrum.asIdeal_bot
-  have hgen : Spec.map (CommRingCat.ofHom j) η = y :=
+  have hgen : AlgebraicGeometry.Spec.map (CommRingCat.ofHom j) η = y :=
     PrimeSpectrum.ext ((congrArg (Ideal.comap j) hηideal).trans hj)
   have hyη : y.asIdeal = Ideal.comap j η.asIdeal :=
     hj.symm.trans (congrArg (Ideal.comap j) hηideal).symm
@@ -202,10 +204,10 @@ private lemma exists_dvr_morphism_of_comap_bot_eq {X : Scheme.{u}} {x x' : X}
     refine Ideal.ResidueField.ringHom_ext (RingHom.ext fun s => ?_)
     simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, Ideal.ResidueField.map_algebraMap,
       residueFieldEquivOfEqBot_algebraMap, hjK]
-  have hη : (Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x) η = x' := by
-    change X.fromSpecStalk x (Spec.map (CommRingCat.ofHom j) η) = x'
+  have hη : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x) η = x' := by
+    change X.fromSpecStalk x (AlgebraicGeometry.Spec.map (CommRingCat.ofHom j) η) = x'
     rw [hgen, hy]
-  refine ⟨Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x, hη,
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom j) ≫ X.fromSpecStalk x, hη,
     spec_map_fromSpecStalk_closedPoint x j,
     (specResidueFieldEquiv η).trans (residueFieldEquivOfEqBot K η.asIdeal hηideal), fun a => ?_⟩
   · have hb := DFunLike.congr_fun (specStalkResidueFieldMap_bridge (X.fromSpecStalk x) y hy
@@ -224,31 +226,31 @@ residue field is isomorphic to `K` over that residue field. -/
   ega "II 7.1.9" "more general",
   ega "IV 15.5.2.2" "1°", sga "3 XV 3.3" "partial"]
 theorem exists_dvr_morphism_of_specializes_with_residueField_equiv
-    (X : Scheme.{u}) [IsLocallyNoetherian X] {x' x : X}
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] {x' x : X}
     (h : x' ⤳ x) (hne : x ≠ x')
     (K : Type u) [Field K] [Algebra (X.residueField x') K]
     [Algebra.EssFiniteType (X.residueField x') K] :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R)
-      (_ : IsDiscreteValuationRing R) (f : Spec (.of R) ⟶ X)
-      (hη : f (genericPoint (Spec (.of R))) = x'),
+      (_ : IsDiscreteValuationRing R) (f : AlgebraicGeometry.Spec (.of R) ⟶ X)
+      (hη : f (genericPoint (AlgebraicGeometry.Spec (.of R))) = x'),
       f (IsLocalRing.closedPoint R) = x ∧
-        ∃ e : (Spec (.of R)).residueField (genericPoint (Spec (.of R))) ≃+* K,
+        ∃ e : (AlgebraicGeometry.Spec (.of R)).residueField (genericPoint (AlgebraicGeometry.Spec (.of R))) ≃+* K,
           ∀ a : X.residueField x',
-            e (f.residueFieldMap (genericPoint (Spec (.of R)))
+            e (f.residueFieldMap (genericPoint (AlgebraicGeometry.Spec (.of R)))
               ((X.residueFieldCongr hη.symm).hom a)) =
               algebraMap (X.residueField x') K a := by
   let ρ : X.presheaf.stalk x →+* X.residueField x' :=
     ((X.presheaf.stalkSpecializes h) ≫ X.residue x').hom
-  let z : Spec (.of (X.residueField x')) := IsLocalRing.closedPoint _
-  let y : Spec (X.presheaf.stalk x) := Spec.map (CommRingCat.ofHom ρ) z
-  have hρ : Spec.map (CommRingCat.ofHom ρ) ≫ X.fromSpecStalk x =
+  let z : AlgebraicGeometry.Spec (.of (X.residueField x')) := IsLocalRing.closedPoint _
+  let y : AlgebraicGeometry.Spec (X.presheaf.stalk x) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) z
+  have hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ X.fromSpecStalk x =
       X.fromSpecResidueField x' := by
-    dsimp [ρ, Scheme.fromSpecResidueField]
-    rw [Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk h]
+    dsimp [ρ, AlgebraicGeometry.Scheme.fromSpecResidueField]
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk h]
   have hy : X.fromSpecStalk x y = x' := by
-    change (Spec.map (CommRingCat.ofHom ρ) ≫ X.fromSpecStalk x) z = x'
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ X.fromSpecStalk x) z = x'
     rw [hρ]
-    exact Scheme.fromSpecResidueField_apply x' z
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x' z
   obtain ⟨A, _, _, hDVR, _, _, j, _, hj, hjK⟩ :=
     exists_isDiscreteValuationRing_comap_bot_eq y.asIdeal
       (not_isField_quotient_of_fromSpecStalk_ne y (by rw [hy]; exact hne.symm))
@@ -258,10 +260,10 @@ theorem exists_dvr_morphism_of_specializes_with_residueField_equiv
 
 /-- Every point of a scheme is the image of both the generic and the closed point of the
 spectrum of a discrete valuation ring. -/
-private theorem exists_dvr_morphism_genericPoint_closedPoint_eq (X : Scheme.{u}) (x : X) :
+private theorem exists_dvr_morphism_genericPoint_closedPoint_eq (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R)
-      (_ : IsDiscreteValuationRing R) (f : Spec (.of R) ⟶ X),
-      f (genericPoint (Spec (.of R))) = x ∧
+      (_ : IsDiscreteValuationRing R) (f : AlgebraicGeometry.Spec (.of R) ⟶ X),
+      f (genericPoint (AlgebraicGeometry.Spec (.of R))) = x ∧
         f (IsLocalRing.closedPoint R) = x := by
   let S := X.presheaf.stalk x
   let k := X.residueField x
@@ -292,13 +294,13 @@ private theorem exists_dvr_morphism_genericPoint_closedPoint_eq (X : Scheme.{u})
     · intro hs
       have hres : (X.residue x).hom s = 0 := (IsLocalRing.residue_eq_zero_iff s).mpr hs
       simp [φ, hres]
-  let f : Spec (.of R) ⟶ X := Spec.map (CommRingCat.ofHom φ) ≫ X.fromSpecStalk x
+  let f : AlgebraicGeometry.Spec (.of R) ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ X.fromSpecStalk x
   have hgeneric : PrimeSpectrum.comap φ (⊥ : PrimeSpectrum R) = IsLocalRing.closedPoint S :=
     PrimeSpectrum.ext hker
-  have hη : f (genericPoint (Spec (.of R))) = x := by
-    change X.fromSpecStalk x (PrimeSpectrum.comap φ (genericPoint (Spec (.of R)))) = x
+  have hη : f (genericPoint (AlgebraicGeometry.Spec (.of R))) = x := by
+    change X.fromSpecStalk x (PrimeSpectrum.comap φ (genericPoint (AlgebraicGeometry.Spec (.of R)))) = x
     rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, hgeneric,
-      Scheme.fromSpecStalk_closedPoint]
+      AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   exact ⟨R, inferInstance, inferInstance, inferInstance, f, hη,
     spec_map_fromSpecStalk_closedPoint x φ⟩
 
@@ -306,11 +308,11 @@ private theorem exists_dvr_morphism_genericPoint_closedPoint_eq (X : Scheme.{u})
 locally Noetherian scheme is the image of the generic-to-closed specialization
 on the spectrum of a discrete valuation ring. -/
 @[stacks 054F "part (1)"]
-theorem exists_dvr_morphism_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem exists_dvr_morphism_of_specializes (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     {x' x : X} (h : x' ⤳ x) :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R)
-      (_ : IsDiscreteValuationRing R) (f : Spec (.of R) ⟶ X),
-      f (genericPoint (Spec (.of R))) = x' ∧
+      (_ : IsDiscreteValuationRing R) (f : AlgebraicGeometry.Spec (.of R) ⟶ X),
+      f (genericPoint (AlgebraicGeometry.Spec (.of R))) = x' ∧
         f (IsLocalRing.closedPoint R) = x := by
   obtain hxx' | hne := eq_or_ne x x'
   · subst x'
@@ -323,3 +325,4 @@ theorem exists_dvr_morphism_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

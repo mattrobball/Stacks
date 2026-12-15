@@ -44,17 +44,19 @@ the base.
 * [Stacks Project, Tag 0BHE](https://stacks.math.columbia.edu/tag/0BHE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The blowup of an integral algebraic space at a closed point is a birational morphism of
 integral spaces.** Let `X` be an integral algebraic space over `S`, let `x ∈ |X|` be a closed
@@ -125,7 +127,7 @@ theorem isIntegralSpace_and_isBirational_of_isBlowupAlong_closedPoint
     rw [Set.top_eq_univ, ← hPdense.closure_eq]
     exact hPirr.closure
   -- Integrality of `X'`.
-  have hX'red : HasEtaleLocalProperty B S hS X'.obj (fun T : Scheme.{u} => IsReduced T) :=
+  have hX'red : HasEtaleLocalProperty B S hS X'.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_of_isBlowupAlong' hb hXint.1
   have hX'int : IsIntegralSpace B S hS X'.obj := ⟨hX'red, hdec, hX'irr⟩
   refine ⟨hX'int, ?_⟩
@@ -147,3 +149,4 @@ theorem isIntegralSpace_and_isBirational_of_isBlowupAlong_closedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

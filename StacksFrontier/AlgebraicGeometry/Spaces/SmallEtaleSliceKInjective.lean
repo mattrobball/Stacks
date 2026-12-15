@@ -105,6 +105,7 @@ has; these are its instance at one site, with the hypotheses discharged.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -113,13 +114,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w v₁ u₁ u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The site data at the projection spellings -/
@@ -321,7 +323,7 @@ theorem computesSecond_overFunctor_evaluation :
     Stacks.Cohomology.LerayUnbounded.ComputesSecond
       (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U)
-      (SheafOfModules.evaluation.{u}
+      (_root_.SheafOfModules.evaluation.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over U)
         (op (Over.mk (𝟙 U)))) :=
   computesSecond_overFunctor B S hS F hF U _
@@ -331,3 +333,4 @@ end Standard
 end AlgebraicGeometry.Space
 
 end
+end Stacks

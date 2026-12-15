@@ -67,7 +67,7 @@ variable (C : ChowSituation.{u}) {Z P : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
 
 /-- Stacks 0FG0 (3) for a point `P` isomorphic to the base, on a pure tensor: the class moved
 along the projection `P ×_S Z ≅ Z`. -/
-theorem correspondenceFromPointEquivOfIso_tmul (m r : ℤ) (q : ℚ) (z : chowGroup C sZ (m - r)) :
+theorem correspondenceFromPointEquivOfIso_tmul (m r : ℤ) (q : ℚ) (z : Chow.chowGroup C sZ (m - r)) :
     correspondenceFromPointEquivOfIso C sZ sP m r (q ⊗ₜ[ℤ] z) =
       q ⊗ₜ[ℤ] chowPushforwardOfIso C sZ (prodBase sP sZ) (inv (Limits.pullback.snd sP sZ))
         (by rw [IsIso.inv_comp_eq]; exact Limits.pullback.condition) (m - r) z := by
@@ -95,8 +95,8 @@ theorem chowPushforwardOfIso_properChowPushforward_eq_inv {A A' B B' B'' : Schem
     (sB'' : B'' ⟶ C.S) [LocallyOfFiniteType sB''] (u : A ⟶ B) [IsProper u] (hu : u ≫ sB = sA)
     (u' : A' ⟶ B') [IsProper u'] (hu' : u' ≫ sB' = sA') (ν : A ⟶ A') [IsIso ν]
     (hν : ν ≫ sA' = sA) (w : B ⟶ B'') [IsIso w] (hw : w ≫ sB'' = sB) (q : B'' ⟶ B') [IsIso q]
-    (hq : q ≫ sB' = sB'') (hcomm : u ≫ w ≫ q = ν ≫ u') (m : ℤ) (y : chowGroup C sA m)
-    (z : chowGroup C sA' m) (hz : chowPushforwardOfIso C sA sA' ν hν m y = z) :
+    (hq : q ≫ sB' = sB'') (hcomm : u ≫ w ≫ q = ν ≫ u') (m : ℤ) (y : Chow.chowGroup C sA m)
+    (z : Chow.chowGroup C sA' m) (hz : chowPushforwardOfIso C sA sA' ν hν m y = z) :
     chowPushforwardOfIso C sB sB'' w hw m
         (properChowPushforward C sA sB u hu m (properPushforwardDescends _ _ _ _ _ _) y) =
       chowPushforwardOfIso C sB' sB'' (inv q) (by rw [IsIso.inv_comp_eq, hq]) m
@@ -115,7 +115,7 @@ variable (k) {W V : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOf
 
 /-- Pushforward along the inverse of an isomorphism `π` over `k` is flat pullback along `π`. -/
 theorem chowPushforwardOfIso_inv_heq_flatPullbackChow (π : W ⟶ V) [IsIso π] (hπ : π ≫ sV = sW)
-    (m : ℤ) (a : chowGroup (fieldChowSituation k) sV m) :
+    (m : ℤ) (a : Chow.chowGroup (fieldChowSituation k) sV m) :
     chowPushforwardOfIso (fieldChowSituation k) sV sW (inv π) (by rw [IsIso.inv_comp_eq, hπ]) m
         a ≍
       flatPullbackChow (fieldChowSituation k) sW sV π hπ 0 (relativeDimension_of_isIso π) m
@@ -153,10 +153,10 @@ private theorem flatPullbackChow_inv_snd_heq {Q C T : Scheme.{u}}
     (sQ : Q ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sQ] [IsIso sQ]
     (sC : C ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sC] (sT : T ⟶ (fieldChowSituation k).S)
     [LocallyOfFiniteType sT] (f : T ⟶ Limits.pullback sQ sC) [LocallyOfFiniteType f] [Flat f]
-    (hf : f ≫ prodBase sQ sC = sT) {r : ℕ} (hr : RelativeDimension f r)
-    (hr' : RelativeDimension (f ≫ Limits.pullback.snd sQ sC) r)
+    (hf : f ≫ prodBase sQ sC = sT) {r : ℕ} (hr : AlgebraicGeometry.RelativeDimension f r)
+    (hr' : AlgebraicGeometry.RelativeDimension (f ≫ Limits.pullback.snd sQ sC) r)
     (hpb : (f ≫ Limits.pullback.snd sQ sC) ≫ sC = sT) (n : ℤ)
-    (a : chowGroup (fieldChowSituation k) sC n) :
+    (a : Chow.chowGroup (fieldChowSituation k) sC n) :
     pb[sT, prodBase sQ sC, f, hf, r, hr, n]
         (chowPushforwardOfIso _ sC (prodBase sQ sC) (inv (Limits.pullback.snd sQ sC))
           (by rw [IsIso.inv_comp_eq]; exact Limits.pullback.condition) _ a) ≍
@@ -175,10 +175,10 @@ omit [IsSeparated sP] [IsSeparated sA] [IsSeparated sB] in
 `P ⟶ B` along `P × A ≅ A` and `P × B ≅ B`, the tensor product
 `pr₁₃^* a · pr₂₄^* b` on `(P × P) × (A × B)`, moved to `A × B` along the second projection, is
 `a × b`. -/
-theorem chowPushforwardOfIso_tensorInt_point {d e : ℕ} (hP : RelativeDimension sP 0)
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e) (i j : ℤ)
-    (a : chowGroup (fieldChowSituation k) sA ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) sB ((e : ℤ) - j)) :
+theorem chowPushforwardOfIso_tensorInt_point {d e : ℕ} (hP : AlgebraicGeometry.RelativeDimension sP 0)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e) (i j : ℤ)
+    (a : Chow.chowGroup (fieldChowSituation k) sA ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) sB ((e : ℤ) - j)) :
     chowPushforwardOfIso (fieldChowSituation k) (tensorBase sP sP sA sB) (prodBase sA sB)
         (Limits.pullback.snd (prodBase sP sP) (prodBase sA sB)) Limits.pullback.condition.symm
         (((d + e : ℕ) : ℤ) - (i + j))
@@ -198,11 +198,11 @@ theorem chowPushforwardOfIso_tensorInt_point {d e : ℕ} (hP : RelativeDimension
       tensorBase sP sP sA sB := by
     rw [Category.assoc, ← Limits.pullback.condition]
     exact tensorPr₂₄_comp_prodBase sP sP sA sB
-  have hr₁ : RelativeDimension (tensorPr₁₃ sP sP sA sB ≫ Limits.pullback.snd sP sA) e :=
-    RelativeDimension.comp_of_flat _ _ (relativeDimension_tensorPr₁₃ k sP sP sA sB hP hB)
+  have hr₁ : AlgebraicGeometry.RelativeDimension (tensorPr₁₃ sP sP sA sB ≫ Limits.pullback.snd sP sA) e :=
+    AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ (relativeDimension_tensorPr₁₃ k sP sP sA sB hP hB)
       (relativeDimension_of_isIso _)
-  have hr₂ : RelativeDimension (tensorPr₂₄ sP sP sA sB ≫ Limits.pullback.snd sP sB) d :=
-    RelativeDimension.comp_of_flat _ _ (relativeDimension_tensorPr₂₄ k sP sP sA sB hP hA)
+  have hr₂ : AlgebraicGeometry.RelativeDimension (tensorPr₂₄ sP sP sA sB ≫ Limits.pullback.snd sP sB) d :=
+    AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ (relativeDimension_tensorPr₂₄ k sP sP sA sB hP hA)
       (relativeDimension_of_isIso _)
   have h₁ := flatPullbackChow_inv_snd_heq k sP sA _ (tensorPr₁₃ sP sP sA sB)
     (tensorPr₁₃_comp_prodBase sP sP sA sB) (relativeDimension_tensorPr₁₃ k sP sP sA sB hP hB)
@@ -282,10 +282,10 @@ omit [IsSeparated sX] [IsProper sX] in
 /-- A class of `CH^i(X)` supported on the part `X_d` goes to `1 ⊗ α_d` in the summand
 `CH_{d-i}(X_d) ⊗ ℚ` of `CH^i(X) ⊗ ℚ`. -/
 theorem codimensionToCodimChow_single [CompactSpace X] (i : ℤ) (d : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i)) :
     codimensionToCodimChow k sX i (Pi.single d a) =
       DirectSum.lof ℚ ℕ (fun d : ℕ ↦
-        TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))) d
+        TensorProduct ℤ ℚ (Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))) d
         ((1 : ℚ) ⊗ₜ[ℤ] a) := by
   change ∑ d' ∈ nonemptyDimParts k sX, _ = _
   by_cases hd : d ∈ nonemptyDimParts k sX
@@ -302,8 +302,8 @@ omit [IsSeparated sX] [IsSeparated sY] in
 /-- The exterior product of two classes supported on single parts `X_d` and `Y_e` is supported on
 the part `(X ×_k Y)_{d+e}`. -/
 theorem codimensionExteriorProduct_single (i j : ℤ) (d e : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     codimensionExteriorProduct k sX sY i j (Pi.single d a) (Pi.single e b) =
       Pi.single (d + e) (codimensionExteriorTerm k sX sY i j (d + e) ⟨d, by omega⟩
         (Pi.single d a) (Pi.single e b)) := by
@@ -334,8 +334,8 @@ theorem properChowPushforward_dimPart_heq {W : Scheme.{u}} (sW : W ⟶ (fieldCho
     [IsProper f] [IsProper g] (hf : f ≫ partBase (prodBase sX sY) N = sW)
     (hg : g ≫ partBase (prodBase sX sY) M = sW)
     (hfg : f ≫ (dimPart (prodBase sX sY) N).ι = g ≫ (dimPart (prodBase sX sY) M).ι)
-    {m m' : ℤ} (hm : m = m') (z : chowGroup (fieldChowSituation k) sW m)
-    (z' : chowGroup (fieldChowSituation k) sW m') (hz : z ≍ z') :
+    {m m' : ℤ} (hm : m = m') (z : Chow.chowGroup (fieldChowSituation k) sW m)
+    (z' : Chow.chowGroup (fieldChowSituation k) sW m') (hz : z ≍ z') :
     properChowPushforward (fieldChowSituation k) sW _ f hf m
         (properPushforwardDescends _ _ _ _ _ _) z ≍
       properChowPushforward (fieldChowSituation k) sW _ g hg m'
@@ -349,8 +349,8 @@ omit [IsSeparated sX] [IsSeparated sY] in
 /-- The term of the exterior product of two classes supported on single parts `X_d` and `Y_e`
 which survives: `a × b` placed on `X_d × Y_e ⊆ (X ×_k Y)_{d+e}`. -/
 theorem codimensionExteriorTerm_single_heq (i j : ℤ) (d e : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) (n : ℕ)
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) (n : ℕ)
     (d' : Fin (n + 1)) (hd : (d' : ℕ) = d) (he : n - (d' : ℕ) = e) :
     codimensionExteriorTerm k sX sY i j n d' (Pi.single d a) (Pi.single e b) ≍
       properChowPushforward (fieldChowSituation k) (prodBase (partBase sX d) (partBase sY e))
@@ -372,8 +372,8 @@ theorem codimensionExteriorTerm_single_heq (i j : ℤ) (d e : ℕ)
 
 /-- The integral form of `correspondenceEquivOfIso_tensorBlockInclusion_point`. -/
 theorem chowPushforwardOfIso_tensorBlockHom_point (d e : ℕ) (i j : ℤ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     chowPushforwardOfIso (fieldChowSituation k)
         (prodBase (partBase (prodBase (𝟙 (fieldChowSituation k).S) (𝟙 (fieldChowSituation k).S))
           (0 + 0)) (partBase (prodBase sX sY) (d + e)))
@@ -453,8 +453,8 @@ theorem chowPushforwardOfIso_tensorBlockHom_point (d e : ℕ) (i j : ℤ)
 /-- The block `(0, d + e)` of the tensor product of two correspondences from the point, on pure
 tensors. -/
 theorem correspondenceEquivOfIso_tensorBlockInclusion_point_tmul (d e : ℕ) (i j : ℤ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     correspondenceEquivOfIso (fieldChowSituation k) (partBase (𝟙 (fieldChowSituation k).S) 0)
         (partBase (prodBase sX sY) (d + e))
         (partBase (prodBase (𝟙 (fieldChowSituation k).S) (𝟙 (fieldChowSituation k).S)) (0 + 0))
@@ -518,8 +518,8 @@ dimension `0` of) `Spec k`, the block of `a ⊗ b` in
 is the correspondence from the point of the exterior product `a × b`, placed on
 `X_d × Y_e ⊆ (X × Y)_{d+e}`. -/
 theorem correspondenceEquivOfIso_tensorBlockInclusion_point (d e : ℕ) (i j : ℤ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     correspondenceEquivOfIso (fieldChowSituation k) (partBase (𝟙 (fieldChowSituation k).S) 0)
         (partBase (prodBase sX sY) (d + e))
         (partBase (prodBase (𝟙 (fieldChowSituation k).S) (𝟙 (fieldChowSituation k).S)) (0 + 0))
@@ -562,8 +562,8 @@ omit [IsSeparated sX] [IsSeparated sY] in
 parts `X_d` and `Y_e`: its only block is `(0, d + e)`. -/
 theorem corrFromPointEquiv_codimensionExteriorProduct_single
     [CompactSpace (Limits.pullback sX sY : Scheme.{u})] (i j : ℤ) (d e : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     corrFromPointEquiv k (prodBase sX sY) (i + j)
         (codimensionToCodimChow k (prodBase sX sY) (i + j)
           (codimensionExteriorProduct k sX sY i j (Pi.single d a) (Pi.single e b))) =
@@ -587,8 +587,8 @@ parts `X_d` and `Y_e`, transported along `Spec k × Spec k ≅ Spec k`: its only
 `(0, d + e)`. -/
 theorem corrEquivOfIso_tensor_corrFromPointEquiv_single_lof [CompactSpace X] [CompactSpace Y]
     (i j : ℤ) (d e : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     corrEquivOfIso k (𝟙 (fieldChowSituation k).S)
         (prodBase (𝟙 (fieldChowSituation k).S) (𝟙 (fieldChowSituation k).S))
         (prodBase sX sY) (prodBase sX sY)
@@ -627,8 +627,8 @@ theorem corrEquivOfIso_tensor_corrFromPointEquiv_single_lof [CompactSpace X] [Co
 /-- `corrEquivOfIso_tensor_corrFromPointEquiv` for classes supported on single parts. -/
 theorem corrEquivOfIso_tensor_corrFromPointEquiv_single [CompactSpace X] [CompactSpace Y]
     [CompactSpace (Limits.pullback sX sY : Scheme.{u})] (i j : ℤ) (d e : ℕ)
-    (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-    (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
+    (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+    (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     corrEquivOfIso k (𝟙 (fieldChowSituation k).S)
         (prodBase (𝟙 (fieldChowSituation k).S) (𝟙 (fieldChowSituation k).S))
         (prodBase sX sY) (prodBase sX sY)
@@ -651,8 +651,8 @@ omit [IsSeparated sX] [IsSeparated sY] [IsProper sX] [IsProper sY] in
 on pairs of classes supported on single parts. -/
 theorem biadditive_eq_of_pi_single [CompactSpace X] [CompactSpace Y] (i j : ℤ) {M : Type*}
     [AddCommGroup M] {F G : codimensionChowGroup k sX i → codimensionChowGroup k sY j → M}
-    (h : ∀ (d e : ℕ) (a : chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
-      (b : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)),
+    (h : ∀ (d e : ℕ) (a : Chow.chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))
+      (b : Chow.chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)),
       F (Pi.single d a) (Pi.single e b) = G (Pi.single d a) (Pi.single e b))
     (hF₁ : ∀ α α' β, F (α + α') β = F α β + F α' β) (hF₂ : ∀ α β β', F α (β + β') = F α β + F α β')
     (hG₁ : ∀ α α' β, G (α + α') β = G α β + G α' β) (hG₂ : ∀ α β β', G α (β + β') = G α β + G α β')

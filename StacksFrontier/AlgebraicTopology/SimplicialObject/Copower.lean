@@ -42,6 +42,7 @@ degeneracies alone, these generating `Δ`.
 * [Stacks, Tag 017B](https://stacks.math.columbia.edu/tag/017B)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory Opposite Simplicial
@@ -51,6 +52,7 @@ universe w v u
 @[expose] public section
 
 namespace SSet
+open scoped _root_.SSet
 
 variable {C : Type u} [Category.{v} C]
 
@@ -168,6 +170,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u v' u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {J : Type u'} [Category.{v'} J] {C : Type u} [Category.{v} C]
 
@@ -208,14 +211,14 @@ variable {V V' V'' : J ⥤ C} {U U' U'' : J ⥤ Type w}
 /-- The injection at `u` followed by `copower.map f` is `V.map f` followed by the injection at
 `U.map f u`. -/
 private lemma ι_comp_copower_map {i j : J} (f : i ⟶ j) (u : U.obj i) :
-    Sigma.ι (fun _ : U.obj i => V.obj i) u ≫ (V.copower U).map f =
+    Sigma.ι (fun _ : U.obj i => V.obj i) u ≫ ((Functor.copower V U)).map f =
       V.map f ≫ Sigma.ι (fun _ : U.obj j => V.obj j) (U.map f u) :=
   Sigma.ι_comp_map' _ _ u
 
 /-- The morphism `V.copower U ⟶ V'.copower U'` induced by `b : V ⟶ V'` and `a : U ⟶ U'`: its
 component at `j` carries the summand indexed by `u ∈ U j` into the summand indexed by `a j u`
 by `b j`. -/
-noncomputable def copowerMap (b : V ⟶ V') (a : U ⟶ U') : V.copower U ⟶ V'.copower U' where
+noncomputable def copowerMap (b : V ⟶ V') (a : U ⟶ U') : (Functor.copower V U) ⟶ (Functor.copower V' U') where
   app j := Sigma.map' (a.app j) fun _ => b.app j
   naturality i j f := by
     refine Sigma.hom_ext _ _ fun u => ?_
@@ -232,7 +235,7 @@ lemma ι_copowerMap_app (b : V ⟶ V') (a : U ⟶ U') (j : J) (u : U.obj j) :
 variable (V U) in
 /-- `copowerMap` carries a pair of identities to the identity. -/
 @[simp]
-lemma copowerMap_id : copowerMap (𝟙 V) (𝟙 U) = 𝟙 (V.copower U) := by
+lemma copowerMap_id : copowerMap (𝟙 V) (𝟙 U) = 𝟙 ((Functor.copower V U)) := by
   ext j
   refine Sigma.hom_ext _ _ fun u => ?_
   simp
@@ -287,8 +290,9 @@ open Opposite CategoryTheory.Limits
 universe w v u v' u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {J : Type u'} [Category.{v'} J] {C : Type u} [Category.{v} C]
+variable {J : Type u'} [CategoryTheory.Category.{v'} J] {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **Stacks 017D**.
 Let `V : J ⥤ C` and `U : J ⥤ Type w` be such that the coproducts defining the copower
@@ -310,9 +314,9 @@ isomorphism sending `g : U × V ⟶ W` to `f_{n, u} = Sigma.ι _ u ≫ g_n`. -/
   sga "4 IV 4.3" "For each set I"]
 public theorem exists_corepresentableBy_copower (V : J ⥤ C) (U : J ⥤ Type w)
     [∀ j, HasCoproduct fun _ : U.obj j => V.obj j] :
-    ∃ h : ((whiskeringLeft U.Elements J C).obj (Functor.Elements.π U) ⋙
-        coyoneda.obj (op (Functor.Elements.π U ⋙ V))).CorepresentableBy (V.copower U),
-      ∀ (W : J ⥤ C) (g : V.copower U ⟶ W) (j : J) (u : U.obj j),
+    ∃ h : ((CategoryTheory.Functor.whiskeringLeft U.Elements J C).obj (CategoryTheory.Functor.Elements.π U) ⋙
+        CategoryTheory.coyoneda.obj (op (CategoryTheory.Functor.Elements.π U ⋙ V))).CorepresentableBy ((Functor.copower V U)),
+      ∀ (W : J ⥤ C) (g : (Functor.copower V U) ⟶ W) (j : J) (u : U.obj j),
         (h.homEquiv g).app ⟨u⟩ =
           Sigma.ι (fun _ : U.obj j => V.obj j) u ≫ g.app j := by
   refine ⟨⟨fun {W} => ?_, ?_⟩, ?_⟩
@@ -320,7 +324,7 @@ public theorem exists_corepresentableBy_copower (V : J ⥤ C) (U : J ⥤ Type w)
       (fun g => { app := fun p => Sigma.ι (fun _ : U.obj p.obj => V.obj p.obj) p.val ≫ g.app p.obj
                   naturality := ?_ })
       (fun f => { app := fun j =>
-                    Limits.Sigma.desc fun u =>
+                    Sigma.desc fun u =>
                       @id (V.obj j ⟶ W.obj j) (f.app ⟨u⟩)
                   naturality := ?_ }) ?_ ?_
     · intro p q ψ
@@ -331,18 +335,18 @@ public theorem exists_corepresentableBy_copower (V : J ⥤ C) (U : J ⥤ Type w)
       induction hφ
       change V.map (φ : j ⟶ j') ≫ Sigma.ι (fun _ : U.obj j' => V.obj j') (U.map φ u) ≫
         g.app j' = (Sigma.ι (fun _ : U.obj j => V.obj j) u ≫ g.app j) ≫ W.map (φ : j ⟶ j')
-      rw [← Category.assoc, ← ι_comp_copower_map, Category.assoc, g.naturality, Category.assoc]
+      rw [← CategoryTheory.Category.assoc, ← ι_comp_copower_map, CategoryTheory.Category.assoc, g.naturality, CategoryTheory.Category.assoc]
     · intro j j' φ
-      apply Limits.Sigma.hom_ext
+      apply Sigma.hom_ext
       intro u
       rw [reassoc_of% ι_comp_copower_map, Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc]
       exact f.naturality (X := (⟨u⟩ : U.Elements)) (Y := ⟨U.map φ u⟩) ⟨φ, rfl⟩
     · intro g
       ext j
-      exact Limits.Sigma.hom_ext _ _ fun u => Limits.Sigma.ι_comp_desc _ _
-    · exact fun f => NatTrans.ext (funext fun ⟨_⟩ => Limits.Sigma.ι_comp_desc _ _)
+      exact Sigma.hom_ext _ _ fun u => Sigma.ι_comp_desc _ _
+    · exact fun f => CategoryTheory.NatTrans.ext (funext fun ⟨_⟩ => Sigma.ι_comp_desc _ _)
   · intro W W' k g
-    exact NatTrans.ext (funext fun ⟨_⟩ => (Category.assoc _ _ _).symm)
+    exact CategoryTheory.NatTrans.ext (funext fun ⟨_⟩ => (CategoryTheory.Category.assoc _ _ _).symm)
   · intro W g j u
     rfl
 
@@ -386,7 +390,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u v' u'
 
@@ -466,6 +470,7 @@ instance (priority := 100) hasCoproduct_of_finite_nonempty {ι : Type w} [Finite
 end CategoryTheory.Limits
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- The property of a simplicial set that each of its simplex sets is finite and nonempty. -/
 def isFSSet : ObjectProperty SSet.{w} :=
@@ -485,6 +490,7 @@ instance (U : FSSets.{w}) (n : SimplexCategoryᵒᵖ) : Nonempty (U.obj.obj n) :
 end SSet
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {J : Type u'} [Category.{v'} J] {C : Type u} [Category.{v} C]
 
@@ -495,7 +501,7 @@ set `U` and a simplicial object `V` this is the projection `U × V ⟶ V`. -/
 @[stacks 017E "(2); stated for an arbitrary index category `J` in place of \
   `SimplexCategoryᵒᵖ`, and under the looser hypothesis that the coproducts exist"]
 noncomputable def copowerProj (V : J ⥤ C) (U : J ⥤ Type w)
-    [∀ j, HasCoproduct fun _ : U.obj j => V.obj j] : V.copower U ⟶ V where
+    [∀ j, HasCoproduct fun _ : U.obj j => V.obj j] : (Functor.copower V U) ⟶ V where
   app j := Sigma.desc fun _ => 𝟙 (V.obj j)
   naturality i j f := by
     refine Sigma.hom_ext _ _ fun u => ?_
@@ -507,7 +513,7 @@ noncomputable def copowerProj (V : J ⥤ C) (U : J ⥤ Type w)
 lemma copowerMap_comp_copowerProj {V V' : J ⥤ C} {U U' : J ⥤ Type w}
     [∀ j, HasCoproduct fun _ : U.obj j => V.obj j] [∀ j, HasCoproduct fun _ : U'.obj j => V'.obj j]
     (b : V ⟶ V') (a : U ⟶ U') :
-    copowerMap b a ≫ V'.copowerProj U' = V.copowerProj U ≫ b := by
+    copowerMap b a ≫ (Functor.copowerProj V' U') = (Functor.copowerProj V U) ≫ b := by
   ext j
   refine Sigma.hom_ext _ _ fun u => ?_
   simp [copowerProj]
@@ -515,6 +521,7 @@ lemma copowerMap_comp_copowerProj {V V' : J ⥤ C} {U U' : J ⥤ Type w}
 end CategoryTheory.Functor
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] [HasBinaryCoproducts C]
 
@@ -523,7 +530,7 @@ The functor `FSSets × SimplicialObject C ⥤ SimplicialObject C` sending a pair
 product `U × V = V.copower U` and a pair of morphisms `(a, b)` to `Functor.copowerMap b a`. -/
 @[stacks 017E "(1)"]
 noncomputable def prodFunctor : SSet.FSSets.{w} × SimplicialObject C ⥤ SimplicialObject C where
-  obj := fun ⟨U, V⟩ => V.copower U.obj
+  obj := fun ⟨U, V⟩ => (Functor.copower V U.obj)
   map := fun ⟨a, b⟩ => Functor.copowerMap b a.hom
   map_id := fun ⟨U, V⟩ => Functor.copowerMap_id V U.obj
   map_comp := fun ⟨a, b⟩ ⟨a', b'⟩ => (Functor.copowerMap_comp b b' a.hom a'.hom).symm
@@ -570,9 +577,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory SimplexCategory Simplicial Limits
+open CategoryTheory _root_.CategoryTheory SimplexCategory Simplicial Limits
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 noncomputable section
 variable {C : Type*} [Category C]
@@ -585,7 +593,7 @@ variable [∀ (n : SimplexCategoryᵒᵖ),
 standard `k`-simplex `Δ[k]_n = Mor_Δ([n], [k])` is the representable functor `yoneda.obj ⦋k⦌`.
 Explicitly, `(X × Δ[k])_n = ∐_{α ∈ Mor_Δ([n], [k])} X`. -/
 abbrev constProdStd : SimplicialObject C :=
-  ((SimplicialObject.const C).obj X).copower (yoneda.obj ⦋k⦌)
+  (Functor.copower ((SimplicialObject.const C).obj X) (yoneda.obj ⦋k⦌))
 
 namespace constProdStd
 
@@ -761,3 +769,4 @@ end CategoryTheory.SimplicialObject
 end
 
 end
+end Stacks

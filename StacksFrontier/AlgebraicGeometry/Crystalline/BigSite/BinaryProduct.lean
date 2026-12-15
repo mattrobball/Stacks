@@ -112,10 +112,11 @@ limits — clause (1) of [Stacks, Tag 07I9] in full — follow in `BinaryProduct
 * [Stacks Project, Tag 07I6](https://stacks.math.columbia.edu/tag/07I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -1016,3 +1017,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

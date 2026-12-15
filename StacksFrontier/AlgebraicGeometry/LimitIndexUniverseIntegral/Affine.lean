@@ -226,7 +226,7 @@ theorem exists_isFinite_of_isAffine [IsDirectedOrder I] [Nonempty I]
     (sectionsCocone_comp D c) (isSmallColimit_appTop D c hc) i₀ hftype hintegral
   refine ⟨j, hij, ?_⟩
   rw [IsFinite.iff_isIntegralHom_and_locallyOfFiniteType]
-  exact ⟨isIntegralHom_of_isAffine (p j) inferInstance hj, inferInstance⟩
+  exact ⟨AlgebraicGeometry.isIntegralHom_of_isAffine (p j) inferInstance hj, inferInstance⟩
 
 /-- The "for `i` large enough" form of `exists_isFinite_of_isAffine`.  The eventual half of the
 conclusion is formal: the structure morphism at a later index is the transition morphism followed

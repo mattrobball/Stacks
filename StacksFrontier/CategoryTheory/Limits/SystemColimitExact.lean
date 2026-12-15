@@ -43,9 +43,11 @@ to abelian groups, this applies to sheaves.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Limits.SystemLift
+open scoped _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -53,33 +55,33 @@ variable {I : Type w} [Preorder I] {𝒞 : Type u} [Category.{v} 𝒞]
 
 section Desc
 
-variable [HasColimitsOfShape (SystemLift I) 𝒞] {A : Iᵒᵖ → 𝒞}
+variable [Limits.HasColimitsOfShape (SystemLift I) 𝒞] {A : Iᵒᵖ → 𝒞}
   {T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A j ⟶ A i)}
   (hT : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T (a ≫ b) = T b ≫ T a)
   {B : 𝒞} (ψ : ∀ i, A i ⟶ B) (hψ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ψ i = ψ j)
 
 /-- **The comparison map from the colimit of a system** to the vertex `B` of a family of maps
 `ψ i : A i ⟶ B` compatible with the transition maps. -/
-def colimitDesc : colimit (functor A T hT) ⟶ B :=
-  colimit.desc _ (cocone hT ψ hψ)
+def colimitDesc : Limits.colimit (functor A T hT) ⟶ B :=
+  Limits.colimit.desc _ (cocone hT ψ hψ)
 
 /-- The comparison map `colimitDesc hT ψ hψ` restricts along the colimit inclusion at
 `x : SystemLift I` to the leg `ψ` at the index of `x`. -/
 @[reassoc (attr := simp)]
 theorem ι_colimitDesc (x : SystemLift I) :
-    colimit.ι (functor A T hT) x ≫ colimitDesc hT ψ hψ = ψ (Opposite.op x.idx) :=
-  colimit.ι_desc _ _
+    Limits.colimit.ι (functor A T hT) x ≫ colimitDesc hT ψ hψ = ψ (Opposite.op x.idx) :=
+  Limits.colimit.ι_desc _ _
 
 /-- **A compatible family exhibits the colimit of a system exactly when its comparison map is an
 isomorphism.** -/
 theorem isSystemColimit_iff_isIso_colimitDesc :
     IsSystemColimit A T B ψ ↔ IsIso (colimitDesc hT ψ hψ) := by
   rw [isSystemColimit_iff hT ψ hψ]
-  refine ⟨fun ⟨hc⟩ => ?_, fun h => ⟨IsColimit.ofIsoColimit (colimit.isColimit _)
-    (Cocone.ext (@asIso _ _ _ _ (colimitDesc hT ψ hψ) h) (ι_colimitDesc hT ψ hψ))⟩⟩
-  have e : ((colimit.isColimit (functor A T hT)).coconePointUniqueUpToIso hc).hom =
-      colimitDesc hT ψ hψ := colimit.hom_ext fun x =>
-    (IsColimit.comp_coconePointUniqueUpToIso_hom _ _ x).trans (ι_colimitDesc hT ψ hψ x).symm
+  refine ⟨fun ⟨hc⟩ => ?_, fun h => ⟨Limits.IsColimit.ofIsoColimit (Limits.colimit.isColimit _)
+    (Limits.Cocone.ext (@asIso _ _ _ _ (colimitDesc hT ψ hψ) h) (ι_colimitDesc hT ψ hψ))⟩⟩
+  have e : ((Limits.colimit.isColimit (functor A T hT)).coconePointUniqueUpToIso hc).hom =
+      colimitDesc hT ψ hψ := Limits.colimit.hom_ext fun x =>
+    (Limits.IsColimit.comp_coconePointUniqueUpToIso_hom _ _ x).trans (ι_colimitDesc hT ψ hψ x).symm
   rw [← e]
   exact Iso.isIso_hom _
 
@@ -92,10 +94,10 @@ theorem colim_map_liftNatTrans_comp_colimitDesc {A₂ : Iᵒᵖ → 𝒞}
     {B₂ : 𝒞} {ψ₂ : ∀ i, A₂ i ⟶ B₂} (hψ₂ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T₂ a ≫ ψ₂ i = ψ₂ j)
     (f : ∀ i, A i ⟶ A₂ i) (hf : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ f i = f j ≫ T₂ a)
     (f' : B ⟶ B₂) (hf' : ∀ i, ψ i ≫ f' = f i ≫ ψ₂ i) :
-    colim.map (IsSystemColimit.liftNatTrans hT hT₂ f hf) ≫ colimitDesc hT₂ ψ₂ hψ₂ =
+    Limits.colim.map (IsSystemColimit.liftNatTrans hT hT₂ f hf) ≫ colimitDesc hT₂ ψ₂ hψ₂ =
       colimitDesc hT ψ hψ ≫ f' :=
-  colimit.hom_ext fun x => by
-    rw [colim_map, ι_colimMap_assoc, IsSystemColimit.liftNatTrans_app, ι_colimitDesc,
+  Limits.colimit.hom_ext fun x => by
+    rw [Limits.colim_map, Limits.ι_colimMap_assoc, IsSystemColimit.liftNatTrans_app, ι_colimitDesc,
       ι_colimitDesc_assoc]
     exact (hf' _).symm
 
@@ -113,14 +115,14 @@ private theorem shortComplex_exact_of_evaluation {J : Type*} [Category* J]
     ((S.map ((evaluation J 𝒞).obj j)).exact_iff_isZero_homology.mp (h j)).of_iso
       (S.mapHomologyIso ((evaluation J 𝒞).obj j)).symm
 
-variable [HasColimitsOfShape (SystemLift I) 𝒞] [HasExactColimitsOfShape (SystemLift I) 𝒞]
+variable [Limits.HasColimitsOfShape (SystemLift I) 𝒞] [HasExactColimitsOfShape (SystemLift I) 𝒞]
   {A₁ A₂ A₃ : Iᵒᵖ → 𝒞} {T₁ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₁ j ⟶ A₁ i)}
   {T₂ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₂ j ⟶ A₂ i)} {T₃ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₃ j ⟶ A₃ i)}
   (hT₁ : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T₁ (a ≫ b) = T₁ b ≫ T₁ a)
   (hT₂ : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T₂ (a ≫ b) = T₂ b ≫ T₂ a)
   (hT₃ : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T₃ (a ≫ b) = T₃ b ≫ T₃ a)
 
-omit [HasColimitsOfShape (SystemLift I) 𝒞] [HasExactColimitsOfShape (SystemLift I) 𝒞] in
+omit [Limits.HasColimitsOfShape (SystemLift I) 𝒞] [HasExactColimitsOfShape (SystemLift I) 𝒞] in
 /-- The natural transformations lifting two maps of systems with zero composite compose to
 zero. -/
 theorem liftNatTrans_comp_eq_zero (f : ∀ i, A₁ i ⟶ A₂ i) (g : ∀ i, A₂ i ⟶ A₃ i)
@@ -135,20 +137,20 @@ theorem exact_colim_map_liftNatTrans (f : ∀ i, A₁ i ⟶ A₂ i) (g : ∀ i, 
     (hf : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T₁ a ≫ f i = f j ≫ T₂ a)
     (hg : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T₂ a ≫ g i = g j ≫ T₃ a)
     (hfg : ∀ i, f i ≫ g i = 0) (hS : ∀ i, (ShortComplex.mk (f i) (g i) (hfg i)).Exact) :
-    (ShortComplex.mk (colim.map (IsSystemColimit.liftNatTrans hT₁ hT₂ f hf))
-      (colim.map (IsSystemColimit.liftNatTrans hT₂ hT₃ g hg))
+    (ShortComplex.mk (Limits.colim.map (IsSystemColimit.liftNatTrans hT₁ hT₂ f hf))
+      (Limits.colim.map (IsSystemColimit.liftNatTrans hT₂ hT₃ g hg))
       (by rw [← Functor.map_comp, show IsSystemColimit.liftNatTrans hT₁ hT₂ f hf ≫
           IsSystemColimit.liftNatTrans hT₂ hT₃ g hg = 0 from
           NatTrans.ext (funext fun x => hfg _), Functor.map_zero])).Exact :=
   (shortComplex_exact_of_evaluation (ShortComplex.mk (IsSystemColimit.liftNatTrans hT₁ hT₂ f hf)
     (IsSystemColimit.liftNatTrans hT₂ hT₃ g hg)
-    (liftNatTrans_comp_eq_zero hT₁ hT₂ hT₃ f g hf hg hfg)) fun _ => hS _).map colim
+    (liftNatTrans_comp_eq_zero hT₁ hT₂ hT₃ f g hf hg hfg)) fun _ => hS _).map Limits.colim
 
 end Four
 
 section Four
 
-variable [Abelian 𝒞] [HasColimitsOfShape (SystemLift I) 𝒞]
+variable [Abelian 𝒞] [Limits.HasColimitsOfShape (SystemLift I) 𝒞]
   [HasExactColimitsOfShape (SystemLift I) 𝒞]
   {A₁ A₂ A₃ A₄ : Iᵒᵖ → 𝒞} {T₁ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₁ j ⟶ A₁ i)}
   {T₂ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₂ j ⟶ A₂ i)} {T₃ : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A₃ j ⟶ A₃ i)}
@@ -174,9 +176,9 @@ variable [Abelian 𝒞] [HasColimitsOfShape (SystemLift I) 𝒞]
 /-- The morphism of four-term rows from the colimits of four systems to the vertices of
 compatible families, made of the four comparison maps. -/
 private def rowHom :
-    ComposableArrows.mk₃ (colim.map (IsSystemColimit.liftNatTrans hT₁ hT₂ t ht))
-        (colim.map (IsSystemColimit.liftNatTrans hT₂ hT₃ u hu))
-        (colim.map (IsSystemColimit.liftNatTrans hT₃ hT₄ v hv)) ⟶
+    ComposableArrows.mk₃ (Limits.colim.map (IsSystemColimit.liftNatTrans hT₁ hT₂ t ht))
+        (Limits.colim.map (IsSystemColimit.liftNatTrans hT₂ hT₃ u hu))
+        (Limits.colim.map (IsSystemColimit.liftNatTrans hT₃ hT₄ v hv)) ⟶
       ComposableArrows.mk₃ t' u' v' :=
   ComposableArrows.homMk₃ (colimitDesc hT₁ ψ₁ hψ₁) (colimitDesc hT₂ ψ₂ hψ₂)
     (colimitDesc hT₃ ψ₃ hψ₃) (colimitDesc hT₄ ψ₄ hψ₄)
@@ -215,7 +217,7 @@ theorem mono_colimitDesc_of_exact (htu : ∀ i, t i ≫ u i = 0) (huv : ∀ i, u
   Abelian.mono_of_epi_of_mono_of_mono'
     (rowHom hT₁ hT₂ hT₃ hT₄ hψ₁ hψ₂ hψ₃ hψ₄ t u v ht hu hv t' u' v' ht' hu' hv')
     (by
-      change colim.map _ ≫ colim.map _ = 0
+      change Limits.colim.map _ ≫ Limits.colim.map _ = 0
       rw [← Functor.map_comp, liftNatTrans_comp_eq_zero hT₁ hT₂ hT₃ t u ht hu htu,
         Functor.map_zero])
     (exact_colim_map_liftNatTrans hT₂ hT₃ hT₄ u v hu hv huv hA).exact_toComposableArrows
@@ -224,3 +226,4 @@ theorem mono_colimitDesc_of_exact (htu : ∀ i, t i ≫ u i = 0) (huv : ∀ i, u
 end Four
 
 end CategoryTheory.Limits.SystemLift
+end Stacks

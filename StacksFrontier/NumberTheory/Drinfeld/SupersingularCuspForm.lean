@@ -130,20 +130,20 @@ public theorem mulVec_apply_place (g : GL (Fin 2) (AdeleRing K)) (ξ : Fin 2 →
 
 /-- The component at `P₀` of `x_E κ`, for `κ ∈ K²` viewed as a vector of principal adeles. -/
 public theorem mulVec_xE_P0 (κ : Fin 2 → K) (i : Fin 2) :
-    ((xE : Matrix (Fin 2) (Fin 2) (AdeleRing K)) *ᵥ fun i => diag (ZMod 2) K (κ i)) i P0 =
+    ((xE : Matrix (Fin 2) (Fin 2) (AdeleRing K)) *ᵥ fun i => GlobalFunctionField.diag (ZMod 2) K (κ i)) i P0 =
       P0.coeRingHom (!![x, 0; y, 1] i 0 * κ 0 + !![x, 0; y, 1] i 1 * κ 1) := by
   rw [mulVec_apply_place, xE_apply_P0, xE_apply_P0]
   simp only [GlobalFunctionField.diag_apply, map_add, map_mul]
 
 /-- Away from `P₀`, the components of `x_E κ` are those of `κ`. -/
 public theorem mulVec_xE_ne {v : Place K} (hv : v ≠ P0) (κ : Fin 2 → K) (i : Fin 2) :
-    ((xE : Matrix (Fin 2) (Fin 2) (AdeleRing K)) *ᵥ fun i => diag (ZMod 2) K (κ i)) i v =
+    ((xE : Matrix (Fin 2) (Fin 2) (AdeleRing K)) *ᵥ fun i => GlobalFunctionField.diag (ZMod 2) K (κ i)) i v =
       v.coeRingHom (κ i) := by
   rw [mulVec_apply_place, xE_apply_ne hv, xE_apply_ne hv]
   fin_cases i <;> simp [GlobalFunctionField.diag_apply, Matrix.one_apply]
 
 /-- The constant `d ∈ 𝔽₂` as an adele. -/
-public abbrev cst (d : ZMod 2) : AdeleRing K := diag (ZMod 2) K (algebraMap (ZMod 2) K d)
+public abbrev cst (d : ZMod 2) : AdeleRing K := GlobalFunctionField.diag (ZMod 2) K (algebraMap (ZMod 2) K d)
 
 /-- Every element of `𝔽₂` is `0` or `1`. -/
 public theorem zmod_two_cases (t : ZMod 2) : t = 0 ∨ t = 1 := by revert t; decide
@@ -204,7 +204,7 @@ public theorem eq_zero_of_valuation_P0_lt {c c₂ : ZMod 2}
 /-- Constant vectors lie in the lattice of `x_E`. -/
 public theorem isLat_xE_of_forall_eq_algebraMap (κ : Fin 2 → K)
     (h : ∀ i, ∃ d : ZMod 2, κ i = algebraMap (ZMod 2) K d) :
-    IsLat xE (fun i => diag (ZMod 2) K (κ i)) := by
+    IsLat xE (fun i => GlobalFunctionField.diag (ZMod 2) K (κ i)) := by
   obtain ⟨d₀, hd₀⟩ := h 0
   obtain ⟨d₁, hd₁⟩ := h 1
   have hP : ∀ i, !![x, 0; y, 1] i 0 * κ 0 + !![x, 0; y, 1] i 1 * κ 1 ∈ P0.val := by
@@ -228,7 +228,7 @@ public theorem isLat_xE_of_forall_eq_algebraMap (κ : Fin 2 → K)
 
 /-- **The lattice of `x_E` is `𝔽₂²`.** -/
 public theorem isLat_xE_iff (κ : Fin 2 → K) :
-    IsLat xE (fun i => diag (ZMod 2) K (κ i)) ↔
+    IsLat xE (fun i => GlobalFunctionField.diag (ZMod 2) K (κ i)) ↔
       ∀ i, ∃ d : ZMod 2, κ i = algebraMap (ZMod 2) K d := by
   refine ⟨fun ⟨_, h⟩ => ?_, isLat_xE_of_forall_eq_algebraMap κ⟩
   have hP : ∀ i, !![x, 0; y, 1] i 0 * κ 0 + !![x, 0; y, 1] i 1 * κ 1 ∈ P0.val := fun i => by
@@ -362,7 +362,7 @@ public theorem isLat_xE_iff' (ξ : Fin 2 → AdeleRing K) :
   constructor
   · intro h
     choose κ hκ using fun i => h.1 i
-    have hξ : ξ = fun i => diag (ZMod 2) K (κ i) := funext fun i =>
+    have hξ : ξ = fun i => GlobalFunctionField.diag (ZMod 2) K (κ i) := _root_.funext fun i =>
       RestrictedProduct.ext _ _ fun v => hκ i v
     rw [hξ, isLat_xE_iff] at h
     intro i
@@ -370,7 +370,7 @@ public theorem isLat_xE_iff' (ξ : Fin 2 → AdeleRing K) :
     exact ⟨d, (congrFun hξ i).trans (by simp only [hd])⟩
   · intro h
     choose d hd using h
-    rw [show ξ = fun i => diag (ZMod 2) K (algebraMap (ZMod 2) K (d i)) from funext hd,
+    rw [show ξ = fun i => GlobalFunctionField.diag (ZMod 2) K (algebraMap (ZMod 2) K (d i)) from _root_.funext hd,
       isLat_xE_iff]
     exact fun i => ⟨d i, rfl⟩
 
@@ -379,7 +379,7 @@ public abbrev S : Set (GL (Fin 2) (AdeleRing K)) := centralDoubleCoset xE
 
 /-- `σ` maps the principal adele of `z` to the principal adele of `σ z`. -/
 public theorem adeleMap_diag (σ : K ≃+* K) (z : K) :
-    adeleMap σ (diag (ZMod 2) K z) = diag (ZMod 2) K (σ z) :=
+    adeleMap σ (GlobalFunctionField.diag (ZMod 2) K z) = GlobalFunctionField.diag (ZMod 2) K (σ z) :=
   RestrictedProduct.ext _ _ fun w => by
     rw [adeleMap_apply, GlobalFunctionField.diag_apply, GlobalFunctionField.diag_apply]
     exact completionEquiv_coeRingHom σ (v := placeComap σ w) (w := w) rfl z
@@ -433,7 +433,7 @@ public theorem det_glMap (σ : K ≃+* K) (g : GL (Fin 2) (AdeleRing K)) :
 public theorem divNorm_idelDiv_of_principal {u : (AdeleRing K)ˣ}
     (hu : (u : AdeleRing K) ∈ principalAdeles K) : divNorm K (idelDiv (ZMod 2) K u) = 1 := by
   obtain ⟨z, hz⟩ := hu
-  have hdz : (u : AdeleRing K) = diag (ZMod 2) K z := RestrictedProduct.ext _ _ fun v => hz v
+  have hdz : (u : AdeleRing K) = GlobalFunctionField.diag (ZMod 2) K z := RestrictedProduct.ext _ _ fun v => hz v
   have hz0 : z ≠ 0 := fun h0 => by
     have h1 : (1 : AdeleRing K) = 0 := by
       rw [← Units.inv_mul u, hdz, h0, map_zero, mul_zero]
@@ -563,7 +563,7 @@ public theorem exists_isIntUnit_isPrincUnit_of_divNorm {c : (AdeleRing K)ˣ}
       Units.inv_eq_of_mul_eq_one_right (by rw [← ho']; exact congrArg Subtype.val o'.mul_inv)
     rw [this]; exact (o'⁻¹ : (integralAdeles K)ˣ).val.property
   · refine ⟨⟨κ₀, fun v => rfl⟩, ⟨κ₀⁻¹, fun v => ?_⟩⟩
-    have : (((diagUnit (ZMod 2) hκ₀)⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) = diag (ZMod 2) K κ₀⁻¹ :=
+    have : (((diagUnit (ZMod 2) hκ₀)⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) = GlobalFunctionField.diag (ZMod 2) K κ₀⁻¹ :=
       Units.inv_eq_of_mul_eq_one_right
         (by rw [coe_diagUnit, ← map_mul, mul_inv_cancel₀ hκ₀, map_one])
     rw [this]; rfl

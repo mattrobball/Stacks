@@ -67,18 +67,20 @@ target of a 1-morphism may have different ones.
 * [Stacks Project, Tag 04XG](https://stacks.math.columbia.edu/tag/04XG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v' t' v'' t''
 
 /-- An object of a category over a big fppf site, based over the spectrum of a field. By
 2-Yoneda it is a 1-morphism from that spectrum to the associated fibred category. -/
 structure FieldValuedPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) where
   /-- The field of definition. -/
   carrier : Type u
@@ -87,7 +89,7 @@ structure FieldValuedPoint
   /-- The object of the big site determined by the field spectrum and its map to the base. -/
   base : BigFppfOver B S hS
   /-- Identification of the underlying scheme with the field spectrum. -/
-  isSpec : (BigFppfOver.toScheme B S hS).obj base ≅ Spec (.of carrier)
+  isSpec : (BigFppfOver.toScheme B S hS).obj base ≅ AlgebraicGeometry.Spec (.of carrier)
   /-- The object of the fibred category over this field spectrum. -/
   obj : 𝒳.obj
   /-- The object's base is the specified field spectrum. -/
@@ -97,19 +99,19 @@ attribute [instance] FieldValuedPoint.field
 
 namespace FieldValuedPoint
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
 
 /-- The structure morphism of a field-valued point, as a morphism of schemes out of the
 field spectrum. -/
 private noncomputable def toBaseScheme (p : FieldValuedPoint B S hS 𝒳) :
-    Spec (.of p.carrier) ⟶ S :=
+    AlgebraicGeometry.Spec (.of p.carrier) ⟶ S :=
   p.isSpec.inv ≫ B.inclusion.map p.base.hom
 
 /-- The field spectrum of a field-valued point lies in the chosen big fppf site. -/
 private theorem spectrumContained (p : FieldValuedPoint B S hS 𝒳) :
-    B.Contains (Spec (.of p.carrier)) := by
-  have hb : ((BigFppfOver.toScheme B S hS).obj p.base).size < B.cutoff := p.base.left.property
+    B.Contains (AlgebraicGeometry.Spec (.of p.carrier)) := by
+  have hb : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj p.base)) < B.cutoff := p.base.left.property
   rwa [Scheme.size_congr p.isSpec] at hb
 
 /-- The field spectrum of a field-valued point as an object of the site over `S`. -/
@@ -161,14 +163,14 @@ this module, and this is the statement about them that its consumers use: it is 
 field-valued point of a based category be transported to a field-valued point of a presheaf on
 the site over the same field, placed over the recorded base. -/
 theorem exists_contains_toBase_hom_base (p : FieldValuedPoint B S hS 𝒳) :
-    ∃ (h : B.Contains (Spec (.of p.carrier))) (m : Spec (.of p.carrier) ⟶ S),
+    ∃ (h : B.Contains (AlgebraicGeometry.Spec (.of p.carrier))) (m : AlgebraicGeometry.Spec (.of p.carrier) ⟶ S),
       Nonempty ((Over.mk (⟨m⟩ : B.obj h ⟶ B.obj hS) : BigFppfOver B S hS) ⟶ p.base) :=
   ⟨spectrumContained p, toBaseScheme p, ⟨(siteObjectIso p).hom⟩⟩
 
 /-- Two field-valued points have a common field-valued refinement. The arrows encode the two
 2-commutative triangles of the Stacks definition. -/
 def HasCommonExtension
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     (p q : FieldValuedPoint B S hS 𝒳) : Prop :=
   ∃ r : FieldValuedPoint B S hS 𝒳,
@@ -188,10 +190,10 @@ private theorem asSitePoint_hasCommonExtension {a q : FieldValuedPoint B S hS �
 /-- In a category fibred in groupoids, two arrows `a ⟶ q` and `b ⟶ q` of field-valued points
 whose base maps agree after maps from a field spectrum `Z` to the bases of `a` and `b` lift to
 a common refinement of `a` and `b`. -/
-private theorem hasCommonExtension_of_pointBaseMap_eq (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+private theorem hasCommonExtension_of_pointBaseMap_eq (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     {a b q : FieldValuedPoint B S hS 𝒳} (faq : a.obj ⟶ q.obj) (fbq : b.obj ⟶ q.obj)
     {K : Type u} [Field K] (Z : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj Z ≅ Spec (.of K))
+    (e : (BigFppfOver.toScheme B S hS).obj Z ≅ AlgebraicGeometry.Spec (.of K))
     (eza : Z ⟶ a.base) (ezb : Z ⟶ b.base)
     (hbasePath : eza ≫ pointBaseMap faq = ezb ≫ pointBaseMap fbq) :
     HasCommonExtension a b := by
@@ -221,7 +223,7 @@ private theorem hasCommonExtension_of_pointBaseMap_eq (h𝒳 : 𝒳.p.IsFiberedI
 
 /-- Common field-valued refinement is transitive on the field-valued points of a category
 fibred in groupoids. -/
-theorem hasCommonExtension_trans (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+theorem hasCommonExtension_trans (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     {p q r : FieldValuedPoint B S hS 𝒳} (hpq : HasCommonExtension p q)
     (hqr : HasCommonExtension q r) : HasCommonExtension p r := by
   obtain ⟨a, ⟨fap⟩, ⟨faq⟩⟩ := hpq
@@ -248,39 +250,39 @@ theorem hasCommonExtension_trans (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
 field-valued points of a category fibred in groupoids. -/
 @[stacks 04XF]
 theorem hasCommonExtension_equivalence
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
-    Equivalence (HasCommonExtension (𝒳 := 𝒳)) :=
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
+    _root_.Equivalence (HasCommonExtension (𝒳 := 𝒳)) :=
   ⟨fun p ↦ ⟨p, ⟨𝟙 p.obj⟩, ⟨𝟙 p.obj⟩⟩, fun ⟨r, hrp, hrq⟩ ↦ ⟨r, hrq, hrp⟩,
     hasCommonExtension_trans h𝒳⟩
 
 /-- The setoid of field-valued points of a category fibred in groupoids. -/
 def setoid
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) : Setoid (FieldValuedPoint B S hS 𝒳) :=
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) : Setoid (FieldValuedPoint B S hS 𝒳) :=
   ⟨HasCommonExtension, hasCommonExtension_equivalence h𝒳⟩
 
 end FieldValuedPoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
 
 /-- **Stacks 04XG.** The points of a category fibred in groupoids, in particular of an
 algebraic stack, are the equivalence classes of its field-valued points. -/
 @[stacks 04XG]
-abbrev points (h𝒳 : 𝒳.p.IsFiberedInGroupoids) : Type (max (u + 1) t) :=
-  Quotient (FieldValuedPoint.setoid h𝒳)
+abbrev points (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) : Type (max (u + 1) t) :=
+  _root_.Quotient (FieldValuedPoint.setoid h𝒳)
 
 /-- The point represented by a field-valued point. -/
-abbrev pointClass (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (p : FieldValuedPoint B S hS 𝒳) :
+abbrev pointClass (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (p : FieldValuedPoint B S hS 𝒳) :
     points B S hS 𝒳 h𝒳 :=
   Quotient.mk _ p
 
 /-- Two field-valued points represent the same point exactly when they admit a common
 field-valued refinement. -/
-theorem class_eq_class_iff_hasCommonExtension (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+theorem class_eq_class_iff_hasCommonExtension (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (p q : FieldValuedPoint B S hS 𝒳) :
     pointClass B S hS 𝒳 h𝒳 p = pointClass B S hS 𝒳 h𝒳 q ↔
       FieldValuedPoint.HasCommonExtension p q :=
@@ -306,8 +308,8 @@ theorem hasCommonExtension_fieldValuedPointMap
   exact ⟨fieldValuedPointMap B S hS 𝒳 F r, ⟨F.map f⟩, ⟨F.map g⟩⟩
 
 /-- The map on points induced by a 1-morphism over the base site. -/
-def pointsMap (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+def pointsMap (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (F : 𝒳 ⥤ᵇ 𝒴) : points B S hS 𝒳 h𝒳 → points B S hS 𝒴 h𝒴 :=
   Quotient.map (fieldValuedPointMap B S hS 𝒳 F)
     (fun _ _ h ↦ hasCommonExtension_fieldValuedPointMap B S hS 𝒳 F h)
@@ -315,8 +317,8 @@ def pointsMap (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
 /-- The map on points induced by `F` sends the class of a field-valued point `p` to the class of
 its image `fieldValuedPointMap B S hS 𝒳 F p`. -/
 @[simp]
-theorem pointsMap_class (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+theorem pointsMap_class (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (F : 𝒳 ⥤ᵇ 𝒴) (p : FieldValuedPoint B S hS 𝒳) :
     pointsMap B S hS 𝒳 h𝒳 h𝒴 F (pointClass B S hS 𝒳 h𝒳 p) =
       pointClass B S hS 𝒴 h𝒴 (fieldValuedPointMap B S hS 𝒳 F p) := rfl
@@ -325,7 +327,7 @@ theorem pointsMap_class (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
 image of a field-valued point: the two images have a common refinement, namely either one of
 them, with the 2-morphism as one of the two arrows. -/
 theorem pointClass_fieldValuedPointMap_eq_of_basedNatTrans
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     {F G : 𝒳 ⥤ᵇ 𝒴} (η : BasedNatTrans F G) (p : FieldValuedPoint B S hS 𝒳) :
     pointClass B S hS 𝒴 h𝒴 (fieldValuedPointMap B S hS 𝒳 F p) =
       pointClass B S hS 𝒴 h𝒴 (fieldValuedPointMap B S hS 𝒳 G p) :=
@@ -334,8 +336,8 @@ theorem pointClass_fieldValuedPointMap_eq_of_basedNatTrans
 
 /-- 2-isomorphic 1-morphisms induce the same map on points; in particular a 2-commutative
 square of 1-morphisms induces a commutative square of maps on points. -/
-theorem pointsMap_eq_of_basedNatTrans (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+theorem pointsMap_eq_of_basedNatTrans (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     {F G : 𝒳 ⥤ᵇ 𝒴} (η : BasedNatTrans F G) :
     pointsMap B S hS 𝒳 h𝒳 h𝒴 F = pointsMap B S hS 𝒳 h𝒳 h𝒴 G := by
   funext z
@@ -343,9 +345,9 @@ theorem pointsMap_eq_of_basedNatTrans (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
   | h p => exact pointClass_fieldValuedPointMap_eq_of_basedNatTrans B S hS 𝒳 h𝒴 η p
 
 /-- The map on points of a composite of 1-morphisms is the composite of the maps on points. -/
-theorem pointsMap_comp (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
-    {𝒵 : BasedCategory.{v'', t''} (BigFppfOver B S hS)} (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+theorem pointsMap_comp (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
+    {𝒵 : BasedCategory.{v'', t''} (BigFppfOver B S hS)} (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (F : 𝒳 ⥤ᵇ 𝒴) (G : 𝒴 ⥤ᵇ 𝒵) (z : points B S hS 𝒳 h𝒳) :
     pointsMap B S hS 𝒴 h𝒴 h𝒵 G (pointsMap B S hS 𝒳 h𝒳 h𝒴 F z) =
       pointsMap B S hS 𝒳 h𝒳 h𝒵 (F.comp G) z := by
@@ -355,3 +357,4 @@ theorem pointsMap_comp (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

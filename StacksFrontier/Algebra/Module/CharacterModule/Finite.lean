@@ -36,6 +36,7 @@ of `C` is determined by its value at `a`, an `m`-torsion point of `ℚ/ℤ`, of 
 induction, and `#A ≤ #(A^∨)^∨ ≤ #A^∨` because evaluation is injective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,6 +44,7 @@ open CategoryTheory
 universe u v w
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 section Finite
 
@@ -325,3 +327,4 @@ end SelfDual
 end CharacterModule
 
 end
+end Stacks

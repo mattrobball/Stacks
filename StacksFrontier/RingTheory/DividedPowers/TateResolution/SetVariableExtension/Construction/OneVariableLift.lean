@@ -99,7 +99,9 @@ the grading, and commutes with divided powers.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -757,3 +759,4 @@ public theorem existsUnique_evenVariable_dividedPower_lift
 end
 
 end DividedPowers.TateResolution
+end Stacks

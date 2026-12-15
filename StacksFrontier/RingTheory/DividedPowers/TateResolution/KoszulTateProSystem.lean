@@ -49,9 +49,11 @@ increasing, hence cofinal.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe u
 
@@ -340,3 +342,4 @@ public theorem exists_koszulTateProIso (f : Fin r → R) :
 end Main
 
 end DividedPowers.TateResolution
+end Stacks

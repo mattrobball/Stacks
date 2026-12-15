@@ -44,9 +44,10 @@ the tag asks for; that is `AlgebraicGeometry.Space.nonempty_normalizationData`
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -78,3 +79,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

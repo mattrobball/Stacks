@@ -27,15 +27,17 @@ big fppf site uses (`Stacks.Cohomology.Torsors.torsorClassOver`).
 * `AlgebraicGeometry.BigFppfOver.wEqualsLocallyBijective_abelian`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the big fppf site over `S` admit sheafification. -/
 theorem hasSheafify_abelian : HasSheafify (topology B S hS) AddCommGrpCat.{u} := by
@@ -109,3 +111,4 @@ theorem wEqualsLocallyBijective_abelian :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

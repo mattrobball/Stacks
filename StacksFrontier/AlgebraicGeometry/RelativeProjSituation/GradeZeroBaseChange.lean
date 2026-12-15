@@ -137,7 +137,7 @@ private theorem isPushout_gradeZero_baseChange_aux (W : s.base.Opens) (W' : s'.b
     { toFun := fun a => pieceSectionHom g Φ 0 W W' h a
       map_add' := fun a b => map_add _ a b
       map_smul' := fun r a => pieceSectionHom_smul g Φ 0 W W' h r a }
-  exact isPushout_pullbackSections_of_isAffineOpen g (s.pieceNat 0) hW hW' h halg
+  exact AlgebraicGeometry.isPushout_pullbackSections_of_isAffineOpen g (s.pieceNat 0) hW hW' h halg
     (((pieceLinearEquiv g Φ 0 W' hΦ0).symm.restrictScalars ↥Γ(s.base, W)).toLinearMap.comp rho0)
     (fun a => (pieceLinearEquiv g Φ 0 W' hΦ0).symm_apply_apply _)
     (s.gradeZeroLinearEquiv W).symm

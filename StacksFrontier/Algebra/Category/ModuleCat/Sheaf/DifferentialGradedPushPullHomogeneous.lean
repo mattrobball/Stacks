@@ -46,13 +46,15 @@ degree `n`, for every `n`, by precomposition with the unit of the pullback.
 * [Stacks Project, Tag 0FRJ](https://stacks.math.columbia.edu/tag/0FRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u a' v' u' z
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -92,7 +94,7 @@ variable {Z W : SheafOfModules.{m} R}
 is its first coordinate in `Z ⊞ W`. -/
 @[simp] theorem biprodFst_sitePushforwardBiprodHom (V : C'ᵒᵖ)
     (ξ : ((sitePushforward w σ).obj (Z ⊞ W)).val.obj V) :
-    biprodFst _ _ V (homSections (sitePushforwardBiprodHom w σ Z W) V ξ) =
+    biprodFst _ _ V (Root.SheafOfModules.homSections (sitePushforwardBiprodHom w σ Z W) V ξ) =
       biprodFst Z W (w.op.obj V) ξ := by
   rw [← homSections_comp]
   exact homSections_congr (biprod.lift_fst _ _) V ξ
@@ -101,7 +103,7 @@ is its first coordinate in `Z ⊞ W`. -/
 is its second coordinate in `Z ⊞ W`. -/
 @[simp] theorem biprodSnd_sitePushforwardBiprodHom (V : C'ᵒᵖ)
     (ξ : ((sitePushforward w σ).obj (Z ⊞ W)).val.obj V) :
-    biprodSnd _ _ V (homSections (sitePushforwardBiprodHom w σ Z W) V ξ) =
+    biprodSnd _ _ V (Root.SheafOfModules.homSections (sitePushforwardBiprodHom w σ Z W) V ξ) =
       biprodSnd Z W (w.op.obj V) ξ := by
   rw [← homSections_comp]
   exact homSections_congr (biprod.lift_snd _ _) V ξ
@@ -110,7 +112,7 @@ is its second coordinate in `Z ⊞ W`. -/
 coordinates. -/
 theorem homSections_sitePushforwardBiprodInv (V : C'ᵒᵖ)
     (ξ : ((sitePushforward w σ).obj Z ⊞ (sitePushforward w σ).obj W).val.obj V) :
-    homSections (sitePushforwardBiprodInv w σ Z W) V ξ =
+    Root.SheafOfModules.homSections (sitePushforwardBiprodInv w σ Z W) V ξ =
       biprodInl Z W (w.op.obj V) (biprodFst _ _ V ξ) +
         biprodInr Z W (w.op.obj V) (biprodSnd _ _ V ξ) :=
   homSections_desc _ _ V ξ
@@ -124,15 +126,15 @@ noncomputable def sitePushforwardBiprodIso (Z W : SheafOfModules.{m} R) :
   inv := sitePushforwardBiprodInv w σ Z W
   hom_inv_id := by
     ext V ξ
-    change homSections (sitePushforwardBiprodHom w σ Z W ≫ sitePushforwardBiprodInv w σ Z W) V ξ
-      = homSections (𝟙 _) V ξ
+    change Root.SheafOfModules.homSections (sitePushforwardBiprodHom w σ Z W ≫ sitePushforwardBiprodInv w σ Z W) V ξ
+      = Root.SheafOfModules.homSections (𝟙 _) V ξ
     rw [homSections_comp, homSections_sitePushforwardBiprodInv,
       biprodFst_sitePushforwardBiprodHom, biprodSnd_sitePushforwardBiprodHom, homSections_id]
     exact biprodSections_total Z W (w.op.obj V) ξ
   inv_hom_id := by
     ext V ξ
-    change homSections (sitePushforwardBiprodInv w σ Z W ≫ sitePushforwardBiprodHom w σ Z W) V ξ
-      = homSections (𝟙 _) V ξ
+    change Root.SheafOfModules.homSections (sitePushforwardBiprodInv w σ Z W ≫ sitePushforwardBiprodHom w σ Z W) V ξ
+      = Root.SheafOfModules.homSections (𝟙 _) V ξ
     rw [homSections_comp, homSections_id]
     refine biprodSections_ext _ _ V ?_ ?_
     · rw [biprodFst_sitePushforwardBiprodHom, homSections_sitePushforwardBiprodInv]
@@ -165,23 +167,23 @@ noncomputable def isoOfDegreewiseIso {K L : DifferentialGradedModule.{t, a, m} A
             rw [IsIso.inv_comp_eq, ← Category.assoc, h.toHomologicalComplex.comm' p q hpq,
               Category.assoc, IsIso.hom_inv_id, Category.comp_id] }
       map_mul := fun p i U x b => by
-        change homSections (inv (h.toHomologicalComplex.f (p + i))) U ((L.mul p i).app U x b)
-          = (K.mul p i).app U (homSections (inv (h.toHomologicalComplex.f p)) U x) b
+        change Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f (p + i))) U ((L.mul p i).app U x b)
+          = (K.mul p i).app U (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f p)) U x) b
         have hinv : ∀ (r : ℤ) (y : (L.complex.X r).val.obj U),
-            homSections (h.toHomologicalComplex.f r) U
-              (homSections (inv (h.toHomologicalComplex.f r)) U y) = y := fun r y => by
+            Root.SheafOfModules.homSections (h.toHomologicalComplex.f r) U
+              (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f r)) U y) = y := fun r y => by
           rw [← homSections_comp, homSections_congr (IsIso.inv_hom_id _) U y, homSections_id]
         have hcancel : ∀ (r : ℤ) (y : (K.complex.X r).val.obj U),
-            homSections (inv (h.toHomologicalComplex.f r)) U
-              (homSections (h.toHomologicalComplex.f r) U y) = y := fun r y => by
+            Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f r)) U
+              (Root.SheafOfModules.homSections (h.toHomologicalComplex.f r) U y) = y := fun r y => by
           rw [← homSections_comp, homSections_congr (IsIso.hom_inv_id _) U y, homSections_id]
         have hmul : ∀ y : (K.complex.X p).val.obj U,
-            homSections (h.toHomologicalComplex.f (p + i)) U ((K.mul p i).app U y b)
-              = (L.mul p i).app U (homSections (h.toHomologicalComplex.f p) U y) b :=
+            Root.SheafOfModules.homSections (h.toHomologicalComplex.f (p + i)) U ((K.mul p i).app U y b)
+              = (L.mul p i).app U (Root.SheafOfModules.homSections (h.toHomologicalComplex.f p) U y) b :=
           fun y => h.map_mul p i U y b
-        have key := hmul (homSections (inv (h.toHomologicalComplex.f p)) U x)
+        have key := hmul (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f p)) U x)
         rw [hinv p x] at key
-        exact (congrArg (fun z => homSections (inv (h.toHomologicalComplex.f (p + i))) U z)
+        exact (congrArg (fun z => Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f (p + i))) U z)
           key.symm).trans (hcancel _ _) }
   hom_inv_id := Hom.ext fun p => by simp
   inv_hom_id := Hom.ext fun p => by simp
@@ -324,7 +326,7 @@ variable (φ : DifferentialGradedAlgebra.SemilinearHom u σ A' A)
 @[simp] theorem coordFst_sitePushforwardBiprodHom_cofree (p : ℤ) (V : X'.Cᵒᵖ)
     (ξ : ((pushforwardObj φ (Cofree.cofree (shiftForget M n))).complex.X p).val.obj V) :
     Cofree.coordFst (shiftForget (pushforwardObj φ M) n) p V
-        (homSections (sitePushforwardBiprodHom u σ
+        (Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
           ((shiftForget M n).piece p) ((shiftForget M n).piece (p + 1))) V ξ)
       = Cofree.coordFst (shiftForget M n) p (u.op.obj V) ξ :=
   biprodFst_sitePushforwardBiprodHom u σ V ξ
@@ -333,7 +335,7 @@ variable (φ : DifferentialGradedAlgebra.SemilinearHom u σ A' A)
 @[simp] theorem coordSnd_sitePushforwardBiprodHom_cofree (p : ℤ) (V : X'.Cᵒᵖ)
     (ξ : ((pushforwardObj φ (Cofree.cofree (shiftForget M n))).complex.X p).val.obj V) :
     Cofree.coordSnd (shiftForget (pushforwardObj φ M) n) p V
-        (homSections (sitePushforwardBiprodHom u σ
+        (Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
           ((shiftForget M n).piece p) ((shiftForget M n).piece (p + 1))) V ξ)
       = Cofree.coordSnd (shiftForget M n) p (u.op.obj V) ξ :=
   biprodSnd_sitePushforwardBiprodHom u σ V ξ
@@ -365,10 +367,10 @@ noncomputable def pushforwardCofreeHom :
               = (sitePushforward u σ).map (Cofree.d (shiftForget M n) p) from
             congrArg (fun g => (sitePushforward u σ).map g) (CochainComplex.of_d _ _ p)]
         ext V ξ
-        change homSections (Cofree.d (shiftForget (pushforwardObj φ M) n) p) V
-            (homSections (sitePushforwardBiprodIso u σ _ _).hom V ξ)
-          = homSections (sitePushforwardBiprodIso u σ _ _).hom V
-            (homSections (Cofree.d (shiftForget M n) p) (u.op.obj V) ξ)
+        change Root.SheafOfModules.homSections (Cofree.d (shiftForget (pushforwardObj φ M) n) p) V
+            (Root.SheafOfModules.homSections (sitePushforwardBiprodIso u σ _ _).hom V ξ)
+          = Root.SheafOfModules.homSections (sitePushforwardBiprodIso u σ _ _).hom V
+            (Root.SheafOfModules.homSections (Cofree.d (shiftForget M n) p) (u.op.obj V) ξ)
         refine Cofree.sections_ext _ V ?_ ?_
         · exact (Cofree.coordFst_d _ p V _).trans
             ((biprodSnd_sitePushforwardBiprodHom u σ V ξ).trans
@@ -379,11 +381,11 @@ noncomputable def pushforwardCofreeHom :
               (Cofree.coordSnd_d (shiftForget M n) p (u.op.obj V) ξ)).symm }
 
   map_mul := fun p i V ξ b => by
-    change homSections (sitePushforwardBiprodHom u σ
+    change Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
           ((shiftForget M n).piece (p + i)) ((shiftForget M n).piece (p + i + 1))) V
         (Cofree.mulHom (shiftForget M n) p i (u.op.obj V) (φ.app i V b) ξ)
       = Cofree.mulHom (shiftForget (pushforwardObj φ M) n) p i V b
-          (homSections (sitePushforwardBiprodHom u σ
+          (Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
             ((shiftForget M n).piece p) ((shiftForget M n).piece (p + 1))) V ξ)
     have hd : Cofree.algD i (u.op.obj V) (φ.app i V b)
         = φ.app (i + 1) V (Cofree.algD (A := A') i V b) := (φ.comm_d i V b).symm
@@ -391,7 +393,7 @@ noncomputable def pushforwardCofreeHom :
     · refine Eq.trans ((biprodFst_sitePushforwardBiprodHom u σ V _).trans
         (Cofree.coordFst_mulHom (shiftForget M n) p i (u.op.obj V) (φ.app i V b) ξ)) ?_
       refine Eq.trans ?_ ((Cofree.coordFst_mulHom (shiftForget (pushforwardObj φ M) n) p i V b
-        (homSections (sitePushforwardBiprodHom u σ
+        (Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
           ((shiftForget M n).piece p) ((shiftForget M n).piece (p + 1))) V ξ)).trans
         (congrArg (fun y => (shiftForget (pushforwardObj φ M) n).smul p i V y b)
           (biprodFst_sitePushforwardBiprodHom u σ V ξ))).symm
@@ -399,7 +401,7 @@ noncomputable def pushforwardCofreeHom :
     · refine Eq.trans ((biprodSnd_sitePushforwardBiprodHom u σ V _).trans
         (Cofree.coordSnd_mulHom (shiftForget M n) p i (u.op.obj V) (φ.app i V b) ξ)) ?_
       refine Eq.trans ?_ ((Cofree.coordSnd_mulHom (shiftForget (pushforwardObj φ M) n) p i V b
-        (homSections (sitePushforwardBiprodHom u σ
+        (Root.SheafOfModules.homSections (sitePushforwardBiprodHom u σ
           ((shiftForget M n).piece p) ((shiftForget M n).piece (p + 1))) V ξ)).trans
         (congrArg₂ (· + ·)
           (congrArg (fun y => castHom (shiftForget (pushforwardObj φ M) n).piece
@@ -496,3 +498,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

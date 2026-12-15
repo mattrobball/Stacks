@@ -27,22 +27,24 @@ ring map `φ : B → A^∧` of `x₀`: some ideal of definition `J` of `B` has `
 * [Stacks Project, Tag 0GBS](https://stacks.math.columbia.edu/tag/0GBS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalDictionary
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (Space.points B S hS (yoneda.obj V))}
@@ -115,3 +117,4 @@ theorem exists_pow_le_map_of_isAdicMorphism [IsNoetherianRing Bt]
 end AlgebraicGeometry.Artin.FormalDictionary
 
 end
+end Stacks

@@ -275,7 +275,7 @@ public theorem schemeTheoreticallyDense_iff_localizationKernel_eq_bot [Finite ι
     refine ⟨fun h => ?_, fun h => Scheme.IdealSheafData.ext_of_isAffine (by simpa using h)⟩
     simpa using congrArg (fun J : Scheme.IdealSheafData (Spec (.of A)) =>
       J.ideal ⟨⊤, isAffineOpen_top _⟩) h
-  rw [Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant, hdom, ← hcomp,
+  rw [AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant, hdom, ← hcomp,
     kernel_restriction_standardOpenUnion]
 
 end Stacks.Morphisms

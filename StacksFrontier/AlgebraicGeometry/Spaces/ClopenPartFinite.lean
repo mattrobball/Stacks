@@ -126,9 +126,10 @@ and for the same reason.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -175,7 +176,7 @@ theorem exists_closedImmersion_selfPullback_of_isSeparated
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
     {f : X ⟶ yoneda.obj Y₀} (hf : IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X)
     (τ : T ⟶ Y₀) (hτ : φ ≫ f = yoneda.map τ) :
-    ∃ (R : BigFppfOver B S hS) (ρ : R ⟶ pullback τ τ) (e : pullback φ φ ≅ yoneda.obj R),
+    ∃ (R : BigFppfOver B S hS) (ρ : R ⟶ Limits.pullback τ τ) (e : Limits.pullback φ φ ≅ yoneda.obj R),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ρ) ∧
       e.hom ≫ yoneda.map (ρ ≫ pullback.fst τ τ) = pullback.fst φ φ ∧
       e.hom ≫ yoneda.map (ρ ≫ pullback.snd τ τ) = pullback.snd φ φ := by
@@ -185,7 +186,7 @@ theorem exists_closedImmersion_selfPullback_of_isSeparated
   have hgc : (pullback.fst (yoneda.map τ) (yoneda.map τ) ≫ φ) ≫ f =
       (pullback.snd (yoneda.map τ) (yoneda.map τ) ≫ φ) ≫ f := by
     rw [Category.assoc, Category.assoc, hτ, pullback.condition]
-  set g : yoneda.obj (pullback τ τ) ⟶ pullback f f :=
+  set g : yoneda.obj (Limits.pullback τ τ) ⟶ Limits.pullback f f :=
     isoP.hom ≫ pullback.lift (pullback.fst (yoneda.map τ) (yoneda.map τ) ≫ φ)
       (pullback.snd (yoneda.map τ) (yoneda.map τ) ≫ φ) hgc with hg
   have sq2 : IsPullback (pullback.fst φ φ ≫ φ)
@@ -258,7 +259,7 @@ theorem exists_affine_finiteLocallyFree_kernelPair_of_isSeparated
         (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have key : ∀ a b : pullback τ τ ⟶ T,
+  have key : ∀ a b : Limits.pullback τ τ ⟶ T,
       IsPullback ((BigFppfOver.toScheme B S hS).map b) ((BigFppfOver.toScheme B S hS).map a)
         ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map τ) →
       IsPullback (yoneda.map (ρ ≫ b)) (yoneda.map (ρ ≫ a)) φ φ →
@@ -275,7 +276,7 @@ theorem exists_affine_finiteLocallyFree_kernelPair_of_isSeparated
       rw [Functor.map_comp]
       exact MorphismProperty.comp_mem _ _ _ inferInstance ‹_›
     exact isFiniteLocallyFree_of_etale_of_isFinite _
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback τ τ)) :=
+  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback τ τ)) :=
     IsAffine.of_isPullback hmapped
   exact ⟨R, ρ ≫ pullback.fst τ τ, ρ ≫ pullback.snd τ τ, hsq,
     isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map ρ),
@@ -302,7 +303,7 @@ theorem isClopen_range_pointsMap_of_isEtale_of_isFinite_map
       (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hzk : IsFinite B S hS (z ≫ k) := by
     rw [hζ]
     exact isFinite_of_presheaf_isFinite B S hS _ (MorphismProperty.relative_map
@@ -356,7 +357,7 @@ theorem exists_iso_yoneda_lift_range_of_isSeparated_of_isFinite
     exists_affine_finiteLocallyFree_kernelPair_of_isSeparated B S hS hZu hk z hze ζ hζ hζfin
   refine exists_iso_yoneda_lift_openSubspaceOfPoints_range B S hS hP z hze hopen
     ⟨R, p, q, ?_, hRaff, hpFLF, hqFLF⟩
-  refine IsPullback.of_comp_mono (m := (openSubspaceOfPoints B S hS P
+  refine CategoryTheory.IsPullback.of_comp_mono (m := (openSubspaceOfPoints B S hS P
     (Set.range (pointsMap B S hS (yoneda.obj Z₁) z))).ι) ?_ ?_
   · refine (cancel_mono (openSubspaceOfPoints B S hS P
       (Set.range (pointsMap B S hS (yoneda.obj Z₁) z))).ι).mp ?_
@@ -554,3 +555,4 @@ theorem exists_clopen_part_isFinite_of_isEtale_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,11 +86,12 @@ would then require the comparison to be lifted back along `DerivedCategory.Plus.
 * [Stacks, Tag 0141](https://stacks.math.columbia.edu/tag/0141)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace StacksDraft.DerivedSectionsComparison
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex DerivedCategory
 open StacksDraft.TotalComplexQuasiIso
 
 universe v u v₁ u₁ v₂ u₂ v₃ u₃
@@ -862,3 +863,4 @@ end
 end StacksDraft.DerivedSectionsComparison
 
 end
+end Stacks

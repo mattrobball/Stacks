@@ -45,12 +45,12 @@ namespace Stacks.AlgebraicGeometry.PerfectCohomology
 /-- **A perfect derived object on a Noetherian scheme has bounded coherent cohomology.** -/
 @[stacks 0FXU "perfect_bounded_coherent"]
 theorem isBoundedCoherent_of_isPerfect
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) K := by
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) K := by
   classical
   let C := StrictlyPerfect.OXMod.{u, u} X.toRingedSpace
   let H : ℤ → C := fun n => (DerivedCategory.homologyFunctor C n).obj K

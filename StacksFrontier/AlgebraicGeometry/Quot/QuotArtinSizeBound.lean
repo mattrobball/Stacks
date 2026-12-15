@@ -32,18 +32,20 @@ type on a quasi-compact algebraic space are boundedly many.
 * [Stacks Project, Tag 0CZW](https://stacks.math.columbia.edu/tag/0CZW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {Z : AlgebraicSpaces B S hS}
 
@@ -152,10 +154,10 @@ a dense family of affine charts bounded by `2 ^ size T`, over each of which the 
 form a finite module over a ring no larger than `T`, and
 `AlgebraicGeometry.Space.mk_subobject_le` applies. -/
 theorem mk_subobject_baseChangeModule_le (hFt : SheafOfModules.IsFiniteTypeOnSite D.F)
-    (T : SchemesOver D.Y) [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
+    (T : SchemesOver D.Y) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
     Cardinal.lift.{u} #(Subobject (D.baseChangeModule T)) ≤
       Cardinal.lift.{u + 1} ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        ((BigFppfOver.toScheme B S hS).obj T.left).size) := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left))) := by
   have hqc : IsQuasiCompactSpace B S hS (D.space T).obj :=
     isQuasiCompactSpace_pullback_of_isQuasiCompact_pullback_snd B S hS D.f.hom D.X.property
       D.Y.property
@@ -163,19 +165,19 @@ theorem mk_subobject_baseChangeModule_le (hFt : SheafOfModules.IsFiniteTypeOnSit
         Z g) T.left T.hom.hom inferInstance
   obtain ⟨U₀, hU₀, hcov⟩ := SmallEtale.exists_affineObject_coversTop B S hS _ (D.space
       T).property hqc
-  have : IsAffine (chartScheme U₀) := hU₀
-  set σ := ((BigFppfOver.toScheme B S hS).obj T.left).size
+  have : AlgebraicGeometry.IsAffine (chartScheme U₀) := hU₀
+  set σ := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left))
   have hσ : ℵ₀ ≤ σ := Scheme.aleph0_le_size _
   have hν : ℵ₀ ≤ (2 : Cardinal.{u}) ^ σ := hσ.trans (Cardinal.cantor σ).le
-  have hU₀size : (chartScheme U₀).size ≤ σ := by
+  have hU₀size : (AlgebraicGeometry.Scheme.size (chartScheme U₀)) ≤ σ := by
     let h : U₀.obj.left ⟶ T.left :=
       Yoneda.fullyFaithful.preimage (U₀.obj.hom ≫ (D.projection T).hom)
-    have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 T.left)) :=
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 T.left)).2
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 T.left)).2
         (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-    have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+    have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
       D.isLocallyOfFiniteType_projection T U₀.obj.left T.left U₀.obj.hom
         (yoneda.map (𝟙 T.left)) h U₀.property hid
         (by
@@ -183,13 +185,13 @@ theorem mk_subobject_baseChangeModule_le (hFt : SheafOfModules.IsFiniteTypeOnSit
           exact (Category.comp_id (yoneda.map h)).trans (Yoneda.fullyFaithful.map_preimage _))
     exact Scheme.size_le_of_locallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h)
   obtain ⟨ι, c, _, hι, hc⟩ := SmallEtale.exists_denseAffineFamily U₀ hcov
-  have hΓ : ∀ (V : Scheme.{u}) [IsAffine V], V.size ≤ σ → #Γ(V, ⊤) ≤ σ := fun V _ h =>
-    (V.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans h
+  have hΓ : ∀ (V : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine V], (AlgebraicGeometry.Scheme.size V) ≤ σ → #Γ(V, ⊤) ≤ σ := fun V _ h =>
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size V ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans h
   have hΓ₀ : #Γ(chartScheme U₀, ⊤) ≤ σ := hΓ _ hU₀size
   have hισ : #ι ≤ 2 ^ σ :=
     hι.trans ((mul_le_mul' hν (Cardinal.power_le_power_left two_ne_zero (max_le hσ hΓ₀))).trans
       (Cardinal.mul_eq_self hν).le)
-  have hqcG : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hqcG : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
   have hftG : SheafOfModules.IsFiniteTypeOnSite (D.baseChangeModule T) :=
     isFiniteTypeOnSite_modulePullback B S hS _ D.F hFt
@@ -209,7 +211,7 @@ section OverBase
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **Axiom [-1] for `Quot_{F/X/S}`**, the set-theoretic input of Stacks 07Y1 which Remark 0CZW
 leaves implicit. In the situation of the remark (where `F` is of finite
@@ -223,26 +225,26 @@ implicit, as the source does in the proof of Stacks 08WC. -/
 theorem exists_sizeBound_quotOverBase (hFt : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ T : BigFppfOver B S hS,
       ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-        U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
-          Cardinal.mk ((quotOverBasePresheaf X f hf F hF).obj (op U)) ≤ T.left.obj.size := by
+        U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+          Cardinal.mk ((quotOverBasePresheaf X f hf F hF).obj (op U)) ≤ (AlgebraicGeometry.Scheme.size T.left.obj) := by
   let D := quotOverBase X f hf F hF
   let ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y :=
     fun T => ObjectProperty.homMk (yoneda.map (Over.homMk T.hom (by simp)))
-  set ν : Cardinal.{u} := (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ S.size
-  have hSν : S.size ≤ ν := (Cardinal.cantor S.size).le.trans (Cardinal.cantor _).le
+  set ν : Cardinal.{u} := (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size S)
+  have hSν : (AlgebraicGeometry.Scheme.size S) ≤ ν := (Cardinal.cantor (AlgebraicGeometry.Scheme.size S)).le.trans (Cardinal.cantor _).le
   have hν : ν < B.cutoff := B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hS)
   obtain ⟨T₀, hT₀⟩ := exists_le_size_of_le_of_lt (hS := hS) ν hSν hν
   refine ⟨T₀, fun U k _ hU hft => ?_⟩
-  have haffU : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
-    change IsAffine U.left.obj
+  have haffU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
+    change AlgebraicGeometry.IsAffine U.left.obj
     rw [hU]
     infer_instance
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj U) := by
     change Nonempty U.left.obj
     rw [hU]
     infer_instance
-  have : LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.testOver ι U).left) := haffU
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.testOver ι U).left) := haffU
   have hinj : Function.Injective fun x : D.properlySupportedQuotients (D.testOver ι U) =>
       (x : Subobject (D.baseChangeModule (D.testOver ι U))) := Subtype.val_injective
   have h₁ : Cardinal.lift.{u + 1} #((quotOverBasePresheaf X f hf F hF).obj (op U)) =
@@ -263,3 +265,5 @@ theorem exists_sizeBound_quotOverBase (hFt : SheafOfModules.IsFiniteTypeOnSite F
 end OverBase
 
 end AlgebraicGeometry.Space
+end
+end Stacks

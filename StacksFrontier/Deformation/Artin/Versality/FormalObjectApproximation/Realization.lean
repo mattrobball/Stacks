@@ -12,9 +12,10 @@ second-order comparison, realizations of formal objects in a predeformation cate
 the change-of-residue-field functor on Artinian local algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -808,3 +809,4 @@ end DeformationTransportHelpers
 end Deformation.Artin
 
 end
+end Stacks

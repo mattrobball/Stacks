@@ -23,17 +23,19 @@ with it the dimension of the local ring at a point, is unchanged.
 * [Stacks Project, Tag 0BAM](https://stacks.math.columbia.edu/tag/0BAM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An étale scheme chart of `F` above `x` composes with an isomorphism `f : F ⟶ G` to an
@@ -83,3 +85,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

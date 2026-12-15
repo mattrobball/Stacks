@@ -62,7 +62,7 @@ theorem isAffineHom_of_isEmpty {X Y : Scheme.{u}} (g : X ⟶ Y) [IsEmpty X] : Is
 theorem isZero_homology_derivedPushforward_single {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsAffineHom g] (F : X.Modules) [F.IsQuasicoherent] {q : ℤ} (hq : q ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor Y.Modules q).obj
-      ((schemeDerivedPushforward g).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
+      ((AlgebraicGeometry.schemeDerivedPushforward g).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
   refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor Y.Modules q).mapIso
     (asIso (pushforwardSingleToDerived g F))).symm
   rcases lt_or_gt_of_ne hq with hq | hq
@@ -74,10 +74,10 @@ every positive degree `q`, both sides being zero. -/
 theorem isIso_formsRestrictionHomology_of_isAffineHom {S X Y E : Scheme.{u}} (b : Y ⟶ X)
     [IsAffineHom b] (j : E ⟶ Y) [QuasiCompact j] [QuasiSeparated j] (p : Y ⟶ S) (a : ℕ)
     {q : ℤ} (hq : 1 ≤ q) : IsIso (formsRestrictionHomology b j p a q) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms p a
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ p) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms p a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (j ≫ p) a
   have : ((Scheme.Modules.pushforward j).obj
-      (relativeDifferentialForms (j ≫ p) (a : ℤ))).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))).IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward j _ inferInstance
   exact ⟨⟨0, (isZero_homology_derivedPushforward_single b _ (by omega)).eq_of_src _ _,
     (isZero_homology_derivedPushforward_single b _ (by omega)).eq_of_src _ _⟩⟩
@@ -92,16 +92,16 @@ theorem isIso_pullback_ι_formsRestrictionHomology {S X Y E : Scheme.{u}} (b : Y
     IsIso ((Scheme.Modules.pullback V.ι).map (formsRestrictionHomology b j p a q)) := by
   have w := Stacks.AlgebraicGeometry.AffineBaseChange.restrictSquare j (b ⁻¹ᵁ V)
   have : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w).app
-      (relativeDifferentialForms (j ≫ p) (a : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p) (a : ℤ))) :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isIso_baseChangeNatTrans_restrictSquare j _ _
   have hs : (b ⁻¹ᵁ V).ι ≫ p = ((b ⁻¹ᵁ V).ι ≫ p) ≫ 𝟙 S := by simp
-  have : IsIso (relativeDifferentialFormsMap (b ⁻¹ᵁ V).ι p ((b ⁻¹ᵁ V).ι ≫ p) (𝟙 S) hs (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
-  have : IsIso (relativeDifferentialFormsMap (j ⁻¹ᵁ (b ⁻¹ᵁ V)).ι (j ≫ p)
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (b ⁻¹ᵁ V).ι p ((b ⁻¹ᵁ V).ι ≫ p) (𝟙 S) hs (a : ℤ)) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (j ⁻¹ᵁ (b ⁻¹ᵁ V)).ι (j ≫ p)
       ((j ∣_ (b ⁻¹ᵁ V)) ≫ (b ⁻¹ᵁ V).ι ≫ p) (𝟙 S)
       (forms_square_comm_aux j (j ∣_ (b ⁻¹ᵁ V)) (b ⁻¹ᵁ V).ι (j ⁻¹ᵁ (b ⁻¹ᵁ V)).ι w p
         ((b ⁻¹ᵁ V).ι ≫ p) (𝟙 S) hs) (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
   exact (isIso_formsRestrictionHomology_iff (isPullback_morphismRestrict b V).flip w p
     ((b ⁻¹ᵁ V).ι ≫ p) (𝟙 S) hs a q).2 h
 
@@ -114,14 +114,14 @@ theorem isIso_formsRestrictionHomology_comp_etale {S S₁ X Y E : Scheme.{u}} (b
     IsIso (formsRestrictionHomology b j (p₁ ≫ s) a q) := by
   have w : 𝟙 E ≫ j = j ≫ 𝟙 Y := by simp
   have : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w).app
-      (relativeDifferentialForms (j ≫ p₁ ≫ s) (a : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (j ≫ p₁ ≫ s) (a : ℤ))) :=
     Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isIso w _
   have hs : 𝟙 Y ≫ p₁ ≫ s = p₁ ≫ s := Category.id_comp _
-  have : IsIso (relativeDifferentialFormsMap (𝟙 Y) (p₁ ≫ s) p₁ s hs (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
-  have : IsIso (relativeDifferentialFormsMap (𝟙 E) (j ≫ p₁ ≫ s) (j ≫ p₁) s
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (𝟙 Y) (p₁ ≫ s) p₁ s hs (a : ℤ)) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (𝟙 E) (j ≫ p₁ ≫ s) (j ≫ p₁) s
       (forms_square_comm_aux j j (𝟙 Y) (𝟙 E) w (p₁ ≫ s) p₁ s hs) (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
   have h1 := (isIso_formsRestrictionHomology_iff (IsPullback.of_id_fst (f := b)) w (p₁ ≫ s) p₁ s
     hs a q).2 h
   exact (NatIso.isIso_map_iff (Scheme.Modules.pullbackId _) _).1 h1
@@ -148,9 +148,9 @@ private theorem exists_iSup_eq_top_forall_of_chart [IsClosedImmersion i] [Smooth
 /-- **The blowing up of a smooth centre is quasi-compact**: over a chart it is the base change of
 the coordinate blowup, and off the centre it is an isomorphism. -/
 theorem quasiCompact_blowUpToBase [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)] :
-    QuasiCompact (blowUpToBase i.ker) := by
+    QuasiCompact (AlgebraicGeometry.blowUpToBase i.ker) := by
   obtain ⟨V, hV, hVq⟩ := exists_iSup_eq_top_forall_of_chart (f := f) (i := i)
-    (fun V => QuasiCompact (blowUpToBase i.ker ∣_ V))
+    (fun V => QuasiCompact (AlgebraicGeometry.blowUpToBase i.ker ∣_ V))
     (fun c => by
       let := c.commRing
       exact MorphismProperty.of_isPullback (P := @QuasiCompact)
@@ -169,7 +169,7 @@ structure morphism is affine. -/
 theorem isAffineHom_coordinateBlowupToAmbient_zero (R : Type u) [CommRing R] (m : ℕ) :
     IsAffineHom (coordinateBlowupToAmbient R m 0) := by
   have : IsEmpty (coordinateBlowup R m 0) := by
-    change IsEmpty (blowUp (Stacks.MoreMorphisms.coordinateIdeal R m 0))
+    change IsEmpty (AlgebraicGeometry.blowUp (Stacks.MoreMorphisms.coordinateIdeal R m 0))
     rw [Stacks.MoreMorphisms.coordinateIdeal_zero]
     exact isEmpty_blowUp_bot' _
   exact isAffineHom_of_isEmpty _
@@ -195,44 +195,44 @@ theorem isIso_formsRestrictionHomology_restrict [IsClosedImmersion i] (a : ℕ) 
     (hcoord : IsIso (formsRestrictionHomology (coordinateBlowupToAmbient c.R c.m c.n)
       (coordinateExceptionalι c.R c.m c.n)
       (coordinateBlowupToAmbient c.R c.m c.n ≫ coordinateAmbientToBase c.R c.m c.n) a q)) :
-    IsIso (formsRestrictionHomology (blowUpToBase i.ker ∣_ c.U)
-      ((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U))
-      ((blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ blowUpToBase i.ker ≫ f) a q) := by
+    IsIso (formsRestrictionHomology (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)
+      ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U))
+      ((AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ AlgebraicGeometry.blowUpToBase i.ker ≫ f) a q) := by
   let := c.commRing
   have := c.etale
   have := c.isOpenImmersion_base
   have := c.isPullback_blowupMap.flip
-  have : QuasiCompact (blowUpToBase i.ker ∣_ c.U) :=
+  have : QuasiCompact (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) :=
     MorphismProperty.of_isPullback (P := @QuasiCompact) c.isPullback_blowupMap.flip inferInstance
-  have : QuasiSeparated (blowUpToBase i.ker ∣_ c.U) :=
+  have : QuasiSeparated (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) :=
     MorphismProperty.of_isPullback (P := @QuasiSeparated) c.isPullback_blowupMap.flip inferInstance
-  have hqc := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+  have hqc := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (coordinateExceptionalι c.R c.m c.n ≫ coordinateBlowupToAmbient c.R c.m c.n ≫
       coordinateAmbientToBase c.R c.m c.n) a
   have : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
-      c.exceptionalMap_comm).app (relativeDifferentialForms (coordinateExceptionalι c.R c.m c.n ≫
+      c.exceptionalMap_comm).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateExceptionalι c.R c.m c.n ≫
         coordinateBlowupToAmbient c.R c.m c.n ≫ coordinateAmbientToBase c.R c.m c.n) (a : ℤ))) :=
     Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
       c.isPullback_exceptionalMap.flip _
   set pR := coordinateBlowupToAmbient c.R c.m c.n ≫ coordinateAmbientToBase c.R c.m c.n
   have hs : c.blowupMap ≫ pR =
-      ((blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) ≫ 𝟙 _ := by
+      ((AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) ≫ 𝟙 _ := by
     rw [Category.comp_id, ← Category.assoc, ← c.blowupMap_comm, Category.assoc]
-  have : IsIso (relativeDifferentialFormsMap c.blowupMap pR
-      ((blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) (𝟙 _) hs
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap c.blowupMap pR
+      ((AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) (𝟙 _) hs
       (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
-  have : IsIso (relativeDifferentialFormsMap c.exceptionalMap
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap c.exceptionalMap
       (coordinateExceptionalι c.R c.m c.n ≫ pR)
-      (((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫
-        (blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) (𝟙 _)
+      (((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫
+        (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) (𝟙 _)
       (forms_square_comm_aux _ _ _ _ c.exceptionalMap_comm _ _ _ hs) (a : ℤ)) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
   have hR := (isIso_formsRestrictionHomology_iff c.isPullback_blowupMap.flip c.exceptionalMap_comm
     pR _ (𝟙 _) hs a q).1 (Functor.map_isIso _ _)
   have hS := isIso_formsRestrictionHomology_comp_etale _ _ _ c.base a q hR
-  have hp : ((blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) ≫ c.base =
-      (blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ blowUpToBase i.ker ≫ f := by
+  have hp : ((AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) ≫ c.g ≫ coordinateAmbientToBase c.R c.m c.n) ≫ c.base =
+      (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ AlgebraicGeometry.blowUpToBase i.ker ≫ f := by
     rw [Category.assoc, Category.assoc, c.comm, ← Category.assoc, morphismRestrict_ι,
       Category.assoc]
   rw [hp] at hS
@@ -262,14 +262,14 @@ theorem isIso_homology_blowupFormsDerivedComparison_of_coordinate [IsClosedImmer
     · exact isIso_formsRestrictionHomology_coordinate_zero R m a hq
     · exact hcoord R m n hn
   have := quasiCompact_blowUpToBase (f := f) (i := i)
-  have : QuasiSeparated (blowUpToBase i.ker) :=
+  have : QuasiSeparated (AlgebraicGeometry.blowUpToBase i.ker) :=
     have := Stacks.AlgebraicGeometry.BlowUpSeparatedInput.isSeparated_blowUpToBase i.ker
     inferInstance
   unfold blowupFormsDerivedComparison
   rw [isIso_homology_formsDerivedSquareComparison_iff]
   obtain ⟨V, hV, hVi⟩ := exists_iSup_eq_top_forall_of_chart (f := f) (i := i)
     (fun V => IsIso ((Scheme.Modules.pullback V.ι).map (formsRestrictionHomology
-      (blowUpToBase i.ker) (exceptionalIdeal i.ker).subschemeι (blowUpToBase i.ker ≫ f) a q)))
+      (AlgebraicGeometry.blowUpToBase i.ker) (AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a q)))
     (fun c => by
       let := c.commRing
       exact isIso_pullback_ι_formsRestrictionHomology _ _ _ c.U a q
@@ -278,6 +278,6 @@ theorem isIso_homology_blowupFormsDerivedComparison_of_coordinate [IsClosedImmer
       have := isIso_blowUpToBase_restrict_compl_range (i := i)
       exact isIso_pullback_ι_formsRestrictionHomology _ _ _ _ a q
         (isIso_formsRestrictionHomology_of_isAffineHom _ _ _ a hq))
-  exact Scheme.Modules.isIso_of_isIso_pullback_ι V hV _ hVi
+  exact AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι V hV _ hVi
 
 end Stacks.DeRham

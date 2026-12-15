@@ -210,15 +210,15 @@ theorem isFiniteLocallyFreeOfRank_one_classModule {Y : Scheme.{u}} (c : ofScheme
 
 /-- The module representing a Picard class is finite locally free. -/
 theorem isFiniteLocallyFree_classModule {Y : Scheme.{u}} (c : ofScheme Y) :
-    Scheme.Modules.IsFiniteLocallyFree (classModule c) :=
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (classModule c) :=
   have := isFiniteLocallyFreeOfRank_one_classModule c
-  (Scheme.Modules.isFiniteLocallyFree_iff _).mpr
+  (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ 1)
 
 /-- On a locally Noetherian scheme the module representing a Picard class is coherent. -/
 theorem isCoherent_classModule {Y : Scheme.{u}} [IsLocallyNoetherian Y] (c : ofScheme Y) :
-    _root_.SheafOfModules.IsCoherent.{u} (classModule c) :=
-  have := (Scheme.Modules.isFiniteLocallyFree_iff _).mp (isFiniteLocallyFree_classModule c)
+    Root.SheafOfModules.IsCoherent.{u} (classModule c) :=
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp (isFiniteLocallyFree_classModule c)
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree Y (classModule c)
 
 /-! ### Step 2: the object of `Coh(U, f𝒪_U)` -/
@@ -226,7 +226,7 @@ theorem isCoherent_classModule {Y : Scheme.{u}} [IsLocallyNoetherian Y] (c : ofS
 /-- The stages `V((f𝒪_U)ⁿ⁺¹)` are locally Noetherian, being closed subschemes of `U`. -/
 instance isLocallyNoetherian_idealPowerStage [IsNoetherianRing A] (n : ℕ) :
     IsLocallyNoetherian (puncturedPrincipalIdeal A f ^ (n + 1)).subscheme :=
-  isLocallyNoetherian_of_isClosedImmersion (puncturedPrincipalIdeal A f ^ (n + 1)).subschemeι
+  AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (puncturedPrincipalIdeal A f ^ (n + 1)).subschemeι
 
 /-- The compatible system of invertible modules on the stages `V((f𝒪_U)ⁿ⁺¹)` representing a
 compatible family of Picard classes. -/
@@ -279,7 +279,7 @@ theorem exists_completion_iso_of_eq_situation [IsNoetherianRing A] (hf : f ∈ m
       (W.ι.base ⁻¹' Set.range (Stacks.Algebraization.closedImmersion A f).base) ⊆
           (V : Set W.toScheme) ∧
         ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules V.toScheme.ringCatSheaf,
-          Scheme.Modules.IsFiniteLocallyFree G.obj ∧
+          AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj ∧
           Nonempty (((Stacks.Algebraization.completionFunctor V.toScheme
               ((Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (Ideal.span {f}) W.ι).comap
                 V.ι)).obj G).obj ≅
@@ -308,27 +308,27 @@ near every point of the image of `j`, hence invertible on an open `W ⊆ V` cont
 image: near `j(y)` the module is free of some rank `r`, its restriction to `Y` is then free of
 rank `r` near `y`, and an invertible module is free of rank one, so `r = 1`. -/
 theorem exists_opens_isInvertible_of_pullback_iso {V Y : Scheme.{u}} (G : V.Modules)
-    (hG : Scheme.Modules.IsFiniteLocallyFree G) (j : Y ⟶ V) (c : ofScheme Y)
+    (hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G) (j : Y ⟶ V) (c : ofScheme Y)
     (e : (Scheme.Modules.pullback j).obj G ≅ classModule c) :
     ∃ W : V.Opens, Set.range j.base ⊆ (W : Set V) ∧
       Stacks.SheafOfModules.IsInvertible W.toScheme.toRingedSpace.presheaf
         (Stacks.RingedSpace.structureIsSheaf W.toScheme.toRingedSpace)
         ((Scheme.Modules.pullback W.ι).obj G) := by
   classical
-  have hrank (y : Y) : FreeAtPointOfRank G (j.base y) 1 := by
+  have hrank (y : Y) : AlgebraicGeometry.FreeAtPointOfRank G (j.base y) 1 := by
     obtain ⟨U, hxU, I, hI, ⟨eU⟩⟩ := hG (j.base y)
     let eI : I ≃ ULift.{u} (Fin (Nat.card I)) := (Finite.equivFin I).trans Equiv.ulift.symm
-    have h1 : FreeAtPointOfRank G (j.base y) (Nat.card I) :=
-      freeAtPointOfRank_of_restrict_iso_free G hxU (Nat.card I)
+    have h1 : AlgebraicGeometry.FreeAtPointOfRank G (j.base y) (Nat.card I) :=
+      AlgebraicGeometry.freeAtPointOfRank_of_restrict_iso_free G hxU (Nat.card I)
         (eU ≪≫ (SheafOfModules.freeFunctor (R := U.toScheme.ringCatSheaf)).mapIso eI.toIso)
-    have h3 : FreeAtPointOfRank (classModule c) y (Nat.card I) :=
-      freeAtPointOfRank_of_moduleIso e (freeAtPointOfRank_pullback j G y _ h1)
-    have h4 : FreeAtPointOfRank (classModule c) y 1 :=
-      ⟨⊤, trivial, invertibleRank_pullback (⊤ : Y.Opens).ι (classModule c) 1
+    have h3 : AlgebraicGeometry.FreeAtPointOfRank (classModule c) y (Nat.card I) :=
+      AlgebraicGeometry.freeAtPointOfRank_of_moduleIso e (AlgebraicGeometry.freeAtPointOfRank_pullback j G y _ h1)
+    have h4 : AlgebraicGeometry.FreeAtPointOfRank (classModule c) y 1 :=
+      ⟨⊤, trivial, AlgebraicGeometry.invertibleRank_pullback (⊤ : Y.Opens).ι (classModule c) 1
         ((Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_iff.{u, u, u} _ 1).mp
           (isFiniteLocallyFreeOfRank_one_classModule c))⟩
-    rwa [← freeAtPointOfRank_unique (classModule c) h3 h4]
-  let W : V.Opens := ⟨{x | FreeAtPointOfRank G x 1}, isOpen_setOf_freeAtPointOfRank G 1⟩
+    rwa [← AlgebraicGeometry.freeAtPointOfRank_unique (classModule c) h3 h4]
+  let W : V.Opens := ⟨{x | AlgebraicGeometry.FreeAtPointOfRank G x 1}, AlgebraicGeometry.isOpen_setOf_freeAtPointOfRank G 1⟩
   refine ⟨W, ?_, ?_⟩
   · exact Set.range_subset_iff.mpr hrank
   · have hpt : ∀ z : W.toScheme, ∃ (U : W.toScheme.Opens) (_ : z ∈ U) (I : Type u),
@@ -336,15 +336,15 @@ theorem exists_opens_isInvertible_of_pullback_iso {V Y : Scheme.{u}} (G : V.Modu
         Nonempty (((Scheme.Modules.pullback W.ι).obj G).restrict U.ι ≅
           _root_.SheafOfModules.free.{u} I) := by
       intro z
-      obtain ⟨U, hzU, -, he⟩ := exists_restrict_iso_free_le_of_freeAtPointOfRank
+      obtain ⟨U, hzU, -, he⟩ := AlgebraicGeometry.exists_restrict_iso_free_le_of_freeAtPointOfRank
         ((Scheme.Modules.pullback W.ι).obj G) z 1 ⊤ trivial
-        (freeAtPointOfRank_pullback W.ι G z 1 z.property)
+        (AlgebraicGeometry.freeAtPointOfRank_pullback W.ι G z 1 z.property)
       exact ⟨U, hzU, ULift.{u} (Fin 1), ⟨Equiv.ulift⟩, he⟩
     exact (Stacks.SheafOfModules.isInvertible_iff_isFiniteLocallyFreeOfRank_one
       (X := W.toScheme.toRingedSpace) ((Scheme.Modules.pullback W.ι).obj G)).mpr
       ((Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_iff.{u, u, u} _ 1).mp
         (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.mk.{u, u, u}
-          (Scheme.Modules.exists_isFiniteLocallyFreeOfRankData_of_pointwise _ 1 hpt)))
+          (AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFreeOfRankData_of_pointwise _ 1 hpt)))
 
 /-! ### The tag -/
 
@@ -386,7 +386,7 @@ theorem picardColimitSurjective [IsNoetherianRing A] (hf : f ∈ maximalIdeal A)
   intro c₀
   obtain ⟨d, hd0, hd⟩ := exists_compatible_idealPowerStages A f hf hreg hvanish3 c₀
   let L := stageModules A f d hd
-  have hfreeL : ∀ n, Scheme.Modules.IsFiniteLocallyFree (L.obj n) :=
+  have hfreeL : ∀ n, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (L.obj n) :=
     fun n => isFiniteLocallyFree_classModule (d n)
   obtain ⟨V, hV, G, hG, ⟨e⟩⟩ := exists_completion_iso_of_eq_situation A f hf hcomplete
     (mem_nonZeroDivisors_of_isSMulRegular hreg) hH1 hH2 (Stacks.Divisors.puncturedSpectrum A)

@@ -47,12 +47,12 @@ variable (X : Scheme.{u})
 tensor product `tensor X` ([Stacks, Tag 0FPT]). -/
 @[instance_reducible]
 def stdMonoidal : MonoidalCategory (Std X) :=
-  RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)
+  AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)
 
 /-- The symmetry of `stdMonoidal`, the Koszul symmetry of [Stacks, Tag 0FPT]. -/
 @[instance_reducible]
 def stdSymmetric : @SymmetricCategory (Std X) _ (stdMonoidal X) :=
-  RingedSite.derivedTensorSymmetric (Stacks.SheafOfModules.ringedSite X.sheaf)
+  AlgebraicGeometry.RingedSite.derivedTensorSymmetric (Stacks.SheafOfModules.ringedSite X.sheaf)
 
 attribute [local instance] stdMonoidal stdSymmetric
 
@@ -62,7 +62,7 @@ theorem curriedTensor_std : curriedTensor (Std X) = tensor X := rfl
 /-- The braiding of `stdSymmetric` is the commutativity constraint of the derived tensor product
 used by the biduality morphism. -/
 theorem braiding_std (A B : Std X) :
-    β_ A B = (RingedSite.derivedTensorBraiding (Stacks.SheafOfModules.ringedSite X.sheaf) A B :) :=
+    β_ A B = (AlgebraicGeometry.RingedSite.derivedTensorBraiding (Stacks.SheafOfModules.ringedSite X.sheaf) A B :) :=
   rfl
 
 /-- **[Stacks, Tag 08J8] with a parameter**: the adjunctions `- ⊗ᴸ B ⊣ R𝓗om(B, -)`, natural in
@@ -78,7 +78,7 @@ def tensorHomAdjunction₂ : (tensor X).flip ⊣₂ sheafHom X :=
 /-- The braiding identifies `(tensor X).flip`, the bifunctor `B ↦ (- ⊗ᴸ B)`, with
 `curriedTensor`, the bifunctor `B ↦ (B ⊗ᴸ -)`. -/
 def flipTensorIso : (tensor X).flip ≅ curriedTensor (Std X) :=
-  RingedSite.derivedTensorFlipIso (Stacks.SheafOfModules.ringedSite X.sheaf)
+  AlgebraicGeometry.RingedSite.derivedTensorFlipIso (Stacks.SheafOfModules.ringedSite X.sheaf)
 
 /-- **`D(𝒪_X)` at the standard model is monoidal closed**, with internal hom `R𝓗om(B, -)`. -/
 @[instance_reducible]
@@ -112,8 +112,8 @@ theorem pre_app_std {A B : Std X} (g : A ⟶ B) (Z : Std X) :
 
 /-- **The biduality of `stdMonoidalClosed` is the biduality morphism of [Stacks, Tag 0A89].** -/
 theorem closedBidualityApp_std (ω M : Std X) :
-    MonoidalClosed.closedBidualityApp ω M = bidual X ω M := by
-  have h := RingedSite.closedBidualityApp_eq_derivedBiduality
+    CategoryTheory.MonoidalClosed.closedBidualityApp ω M = bidual X ω M := by
+  have h := AlgebraicGeometry.RingedSite.closedBidualityApp_eq_derivedBiduality
     (Stacks.SheafOfModules.ringedSite X.sheaf) ω M
   exact h
 

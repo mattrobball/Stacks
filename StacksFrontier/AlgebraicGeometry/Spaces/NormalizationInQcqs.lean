@@ -68,15 +68,17 @@ spectrum does not bear on it.
 * [Stacks Project, Tag 081X](https://stacks.math.columbia.edu/tag/081X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chosen atlas of `X` and its kernel pair, as étale charts -/
 
@@ -115,7 +117,7 @@ theorem isPullback_chosenAtlasPair :
 /-- The chosen atlas is surjective. -/
 theorem surjective_chosenAtlasPairTarget :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (chosenAtlasPairTarget B S hS X).obj.hom :=
   (chosenAtlasKernelPair B S hS X).surjective
 
@@ -373,3 +375,4 @@ end Factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

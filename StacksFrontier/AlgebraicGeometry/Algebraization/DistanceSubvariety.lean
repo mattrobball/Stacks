@@ -48,7 +48,7 @@ open AlgebraicGeometry TopologicalSpace
 
 universe u
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Algebraization
 
@@ -60,7 +60,7 @@ private lemma distanceSubvariety_scheme_t0Space_and_quasiSober (Y : Scheme.{u}) 
 
 /-- A dimension function is antitone with respect to specialization. -/
 private lemma dimensionFunction_le_of_specializes
-    {Y : Scheme.{u}} (δ : DimensionFunction Y) {a b : Y} (h : a ⤳ b) : δ b ≤ δ a := by
+    {Y : Scheme.{u}} (δ : Stacks.TopologicalSpace.DimensionFunction Y) {a b : Y} (h : a ⤳ b) : δ b ≤ δ a := by
   rcases eq_or_ne a b with rfl | hne
   · exact le_rfl
   · exact (δ.strictAnti_specializes h hne).le
@@ -73,7 +73,7 @@ private lemma closureSingleton_le_of_specializes {Y : Type*} [TopologicalSpace Y
 
 /-- The codimension of `closure {b}` in `closure {a}` for `a ⤳ b` is `δ a - δ b`. -/
 private lemma topCodim_closureSingleton_eq_toNat_sub
-    {Y : Scheme.{u}} [IsNoetherian Y] (δ : DimensionFunction Y) {a b : Y} (h : a ⤳ b) :
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) {a b : Y} (h : a ⤳ b) :
     IrreducibleClosedsCodim.topCodim (closureSingleton b) (closureSingleton a) =
       ((δ a - δ b).toNat : ℕ∞) :=
   codim_closure_singleton_eq_delta_diff δ.toFun
@@ -95,7 +95,7 @@ private lemma closeds_singleton_eq_closure {Y : Type*} [TopologicalSpace Y] {z :
 /-- A dimension function attains its greatest value on the closure of a point exactly at that
 point. -/
 private lemma isGreatest_image_closureSingleton
-    {Y : Scheme.{u}} (δ : DimensionFunction Y) (ζ : Y) :
+    {Y : Scheme.{u}} (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ : Y) :
     IsGreatest (δ '' closure ({ζ} : Set Y)) (δ ζ) :=
   ⟨⟨ζ, subset_closure rfl, rfl⟩, by
     rintro _ ⟨z, hz, rfl⟩
@@ -105,7 +105,7 @@ private lemma isGreatest_image_closureSingleton
 contained in `closure {y}`, the distance from `closure {ζ}` to `y` is `δ(y) - δ(ζ)`. -/
 @[stacks 0EJ1 "subvariety_specializes"]
 public theorem distanceFunction_eq_sub_of_specializes
-    (Y : Scheme.{u}) [IsNoetherian Y] (δ : DimensionFunction Y) (ζ y : Y) (h : y ⤳ ζ) :
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ y : Y) (h : y ⤳ ζ) :
     distanceFunction Y (⟨closure {ζ}, isClosed_closure⟩ : Closeds Y) y =
       ((δ y - δ ζ).toNat : ℕ∞) := by
   set Z : Closeds Y := ⟨closure {ζ}, isClosed_closure⟩
@@ -148,7 +148,7 @@ public theorem distanceFunction_eq_sub_of_specializes
 from `{z}` to `y` is `δ(y)`. -/
 @[stacks 0EJ1 "closed_point_specializes"]
 public theorem distanceFunction_eq_of_isClosed_of_specializes
-    (Y : Scheme.{u}) [IsNoetherian Y] (δ : DimensionFunction Y) (z y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (z y : Y)
     (hz : IsClosed ({z} : Set Y)) (hz0 : δ z = 0) (h : y ⤳ z) :
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y = ((δ y).toNat : ℕ∞) := by
   rw [closeds_singleton_eq_closure hz, distanceFunction_eq_sub_of_specializes Y δ z y h, hz0,
@@ -158,7 +158,7 @@ public theorem distanceFunction_eq_of_isClosed_of_specializes
 of `Y` always witnesses weight `(δ(y) - δ(ζ)).toNat + 1`, regardless of how `δ(y)` and `δ(ζ)`
 compare. -/
 private lemma distanceFunction_le_toNat_add_one
-    (Y : Scheme.{u}) [IsNoetherian Y] [IrreducibleSpace Y] (δ : DimensionFunction Y) (ζ y : Y) :
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [IrreducibleSpace Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ y : Y) :
     distanceFunction Y (⟨closure {ζ}, isClosed_closure⟩ : Closeds Y) y ≤
       ((δ y - δ ζ).toNat : ℕ∞) + 1 := by
   set Z : Closeds Y := ⟨closure {ζ}, isClosed_closure⟩ with hZdef
@@ -239,7 +239,7 @@ private lemma distanceFunction_le_toNat_add_one
 `δ(y) ≤ δ(ζ)`, the distance from `closure {ζ}` to `y` is `1`. -/
 @[stacks 0EJ1 "subvariety_codim_small"]
 public theorem distanceFunction_eq_one_of_not_specializes
-    (Y : Scheme.{u}) [IsNoetherian Y] [IrreducibleSpace Y] (δ : DimensionFunction Y) (ζ y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [IrreducibleSpace Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ y : Y)
     (h : ¬ ζ ⤳ y) (hle : δ y ≤ δ ζ) :
     distanceFunction Y (⟨closure {ζ}, isClosed_closure⟩ : Closeds Y) y = 1 := by
   set Z : Closeds Y := ⟨closure {ζ}, isClosed_closure⟩
@@ -260,7 +260,7 @@ first irreducible closed piece is exactly `closure {ζ}`: if it is, the system c
 of that piece is a strictly smaller specialization of `ζ`, giving the `+ 1` from the dimension
 function gap. -/
 private lemma distanceSystem_weight_ge_toNat_add_one
-    (Y : Scheme.{u}) [IsNoetherian Y] (δ : DimensionFunction Y) (ζ y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ y : Y)
     (hnspec : ¬ y ⤳ ζ) (hlt : δ ζ < δ y)
     (s : DistanceSystem Y (⟨closure {ζ}, isClosed_closure⟩ : Closeds Y) y) :
     (δ y - δ ζ).toNat + 1 ≤ s.weight := by
@@ -377,7 +377,7 @@ private lemma distanceSystem_weight_ge_toNat_add_one
 `δ(ζ) < δ(y)`, the distance from `closure {ζ}` to `y` is `δ(y) - δ(ζ) + 1`. -/
 @[stacks 0EJ1 "subvariety_codim_large"]
 public theorem distanceFunction_eq_sub_add_one_of_not_specializes
-    (Y : Scheme.{u}) [IsNoetherian Y] [IrreducibleSpace Y] (δ : DimensionFunction Y) (ζ y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [IrreducibleSpace Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (ζ y : Y)
     (h : ¬ y ⤳ ζ) (hlt : δ ζ < δ y) :
     distanceFunction Y (⟨closure {ζ}, isClosed_closure⟩ : Closeds Y) y =
       ((δ y - δ ζ).toNat : ℕ∞) + 1 := by
@@ -393,7 +393,7 @@ public theorem distanceFunction_eq_sub_add_one_of_not_specializes
 specialize to `z`, the distance from `{z}` to `y` is `δ(y) + 1`. -/
 @[stacks 0EJ1 "closed_point_not_specializes"]
 public theorem distanceFunction_eq_add_one_of_not_specializes
-    (Y : Scheme.{u}) [IsNoetherian Y] [IrreducibleSpace Y] (δ : DimensionFunction Y) (z y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [IrreducibleSpace Y] (δ : Stacks.TopologicalSpace.DimensionFunction Y) (z y : Y)
     (hz : IsClosed ({z} : Set Y)) (hz0 : δ z = 0) (h : ¬ y ⤳ z) :
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y = ((δ y).toNat : ℕ∞) + 1 := by
   rw [closeds_singleton_eq_closure hz]

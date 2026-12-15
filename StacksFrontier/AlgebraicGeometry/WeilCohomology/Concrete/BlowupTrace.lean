@@ -99,7 +99,7 @@ theorem pull_prodMap_kunnethMap {X' X Y' Y : (SmoothProjectiveScheme k).FullSubc
 /-- **Naturality of the Künneth isomorphism of (A5)** along a product of morphisms. -/
 theorem symm_pull_prodMap (hA5 : 𝔇.KunnethAxiom)
     {X' X Y' Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X' ⟶ X) (g : Y' ⟶ Y) (z : 𝔇.H (prod X Y)) :
+    (f : X' ⟶ X) (g : Y' ⟶ Y) (z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
     (𝔇.kunnethEquiv hA5 X' Y').symm (𝔇.pull (prodMap f g) z) =
       TensorProduct.map (𝔇.pull f).toLinearMap (𝔇.pull g).toLinearMap
         ((𝔇.kunnethEquiv hA5 X Y).symm z) := by
@@ -145,7 +145,7 @@ theorem untwistTrace_pull {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f 
 /-- **`(1 ⊗ λ)((f × g)^* z) = f^*((1 ⊗ λ g^*) z)`**, in untwisted form. -/
 theorem tensorContractRight_symm_pull_prodMap (hA5 : 𝔇.KunnethAxiom)
     {X' X Y' Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X' ⟶ X) (g : Y' ⟶ Y)
-    (μ : 𝔇.H Y' →ₗ[F] F) (z : 𝔇.H (prod X Y)) :
+    (μ : 𝔇.H Y' →ₗ[F] F) (z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
     tensorContractRight μ ((𝔇.kunnethEquiv hA5 X' Y').symm (𝔇.pull (prodMap f g) z)) =
       𝔇.pull f (tensorContractRight (μ ∘ₗ (𝔇.pull g).toLinearMap)
         ((𝔇.kunnethEquiv hA5 X Y).symm z)) := by
@@ -156,17 +156,17 @@ theorem tensorContractRight_symm_pull_prodMap (hA5 : 𝔇.KunnethAxiom)
 theorem traceContract_eq (hA5 : 𝔇.KunnethAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
     (d : ℕ)
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d) :
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d) :
     𝔇.traceContract hA5 X d lam g =
       tensorContractRight (𝔇.untwistTrace X d lam)
-        ((𝔇.kunnethEquiv hA5 X X).symm (𝔇.κ (prod X X) d g)) :=
+        ((𝔇.kunnethEquiv hA5 X X).symm (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d g)) :=
   rfl
 
 /-- **`(1 ⊗ λ')((b × b)^* g) = b^*((1 ⊗ λ' b^*) g)`.** -/
 theorem traceContract_pullTw_prodMap (hA5 : 𝔇.KunnethAxiom)
     {X' X : (SmoothProjectiveScheme k).FullSubcategory}
     (b : X' ⟶ X) (d : ℕ) (lam : tateTwist F 𝔇.tate (𝔇.grade X' (2 * (d : ℤ))) d →ₗ[F] F)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d) :
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d) :
     𝔇.traceContract hA5 X' d lam (𝔇.pullTw (prodMap b b) d g) =
       𝔇.pull b (𝔇.traceContract hA5 X d (lam ∘ₗ 𝔇.pullGradeTw b (2 * (d : ℤ)) d) g) := by
   rw [traceContract_eq, traceContract_eq, κ_pullTw, tensorContractRight_symm_pull_prodMap]
@@ -179,12 +179,12 @@ theorem traceContract_pullTw_prodMap (hA5 : 𝔇.KunnethAxiom)
 theorem traceContract_mem_grade_zero (hA5 : 𝔇.KunnethAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory)
     (d : ℕ) (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
-    (hg : 𝔇.κ (prod X X) d g ∈ 𝔇.grade (prod X X) (2 * (d : ℤ))) :
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
+    (hg : 𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d g ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ))) :
     𝔇.traceContract hA5 X d lam g ∈ 𝔇.grade X 0 := by
   obtain ⟨l, hl, hle⟩ := DiagonalExpansion.exists_expansion
     (fun m a ha => 𝔇.pull_grade _ m a ha) (fun m a ha => 𝔇.pull_grade _ m a ha) (hA5.2 X X).2 hg
-  have h : (𝔇.kunnethEquiv hA5 X X).symm (𝔇.κ (prod X X) d g) = DiagonalExpansion.tensorSum l :=
+  have h : (𝔇.kunnethEquiv hA5 X X).symm (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d g) = DiagonalExpansion.tensorSum l :=
     (LinearEquiv.symm_apply_eq _).2 hle.symm
   rw [traceContract_eq, h, DiagonalExpansion.map_tensorSum]
   refine list_sum_mem fun x hx => ?_
@@ -204,13 +204,13 @@ theorem traceContract_eq_zero_of_pullTw_points (hA5 : 𝔇.KunnethAxiom)
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F) {ι : Type*}
     {P : ι → (SmoothProjectiveScheme k).FullSubcategory} (i : ∀ j, P j ⟶ X)
     (hinj : ∀ a ∈ 𝔇.grade X 0, (∀ j, 𝔇.pull (i j) a = 0) → a = 0)
-    (δ : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
-    (hδ : 𝔇.κ (prod X X) d δ ∈ 𝔇.grade (prod X X) (2 * (d : ℤ)))
+    (δ : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
+    (hδ : 𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d δ ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)))
     (h0 : ∀ j, 𝔇.pullTw (prodMap (i j) (𝟙 X)) d δ = 0) :
     𝔇.traceContract hA5 X d lam δ = 0 := by
   refine hinj _ (𝔇.traceContract_mem_grade_zero hA5 X d lam δ hδ) fun j => ?_
   have h := 𝔇.tensorContractRight_symm_pull_prodMap hA5 (i j) (𝟙 X) (𝔇.untwistTrace X d lam)
-    (𝔇.κ (prod X X) d δ)
+    (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d δ)
   rw [← κ_pullTw, h0 j, 𝔇.pull_id, AlgHom.toLinearMap_id, LinearMap.comp_id] at h
   simp only [map_zero] at h
   rw [traceContract_eq, ← h]
@@ -222,10 +222,10 @@ such that `((b iⱼ) × b)^* g = (iⱼ × 1)^* g'` for every `j`. If `λ'` satis
 theorem traceContract_comp_pullTw_eq_one (hA5 : 𝔇.KunnethAxiom)
     {X' X : (SmoothProjectiveScheme k).FullSubcategory} (b : X' ⟶ X)
     (hb : Function.Injective (𝔇.pull b))
-    (d : ℕ) (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
-    (g' : tateTwist F 𝔇.tate (𝔇.H (prod X' X')) d)
-    (hg : 𝔇.κ (prod X X) d g ∈ 𝔇.grade (prod X X) (2 * (d : ℤ)))
-    (hg' : 𝔇.κ (prod X' X') d g' ∈ 𝔇.grade (prod X' X') (2 * (d : ℤ)))
+    (d : ℕ) (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
+    (g' : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X' X')) d)
+    (hg : 𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d g ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)))
+    (hg' : 𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X' X') d g' ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X' X') (2 * (d : ℤ)))
     (lam' : tateTwist F 𝔇.tate (𝔇.grade X' (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam' : 𝔇.traceContract hA5 X' d lam' g' = 1) {ι : Type*}
     {P : ι → (SmoothProjectiveScheme k).FullSubcategory} (i : ∀ j, P j ⟶ X')
@@ -233,7 +233,7 @@ theorem traceContract_comp_pullTw_eq_one (hA5 : 𝔇.KunnethAxiom)
     (hpts : ∀ j, 𝔇.pullTw (prodMap (i j ≫ b) b) d g = 𝔇.pullTw (prodMap (i j) (𝟙 X')) d g') :
     𝔇.traceContract hA5 X d (lam' ∘ₗ 𝔇.pullGradeTw b (2 * (d : ℤ)) d) g = 1 := by
   set δ := 𝔇.pullTw (prodMap b b) d g - g'
-  have hδ : 𝔇.κ (prod X' X') d δ ∈ 𝔇.grade (prod X' X') (2 * (d : ℤ)) := by
+  have hδ : 𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X' X') d δ ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X' X') (2 * (d : ℤ)) := by
     rw [map_sub, κ_pullTw]
     exact Submodule.sub_mem _ (𝔇.pull_grade _ _ _ hg) hg'
   have h0 : ∀ j, 𝔇.pullTw (prodMap (i j) (𝟙 X')) d δ = 0 := fun j => by

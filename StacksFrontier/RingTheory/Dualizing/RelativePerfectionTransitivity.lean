@@ -76,11 +76,12 @@ checked of the total tensor complex of `P` and `N`.
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped TensorProduct
-open CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
+open _root_.CochainComplex CochainComplex.DerivedTensor
 
 -- `StacksFrontier.RingTheory.Dualizing.UpperShriek.DerivedTensor` now reaches
 -- `StacksFrontier.Homology.DerivedCategory.LocallySmall`, whose global `HasDerivedCategory`
@@ -102,7 +103,7 @@ functor is invertible at *every* complex, not only at the K-flat ones. -/
 theorem isIso_alphaF_of_kFlat_restrictScalars {A B : Type u} [CommRing A] [CommRing B]
     (f : A →+* B) (N : CochainComplex (ModuleCat.{u} B) ℤ)
     (T : DerivedTensorChangeOfRings.{u, u, u} f N)
-    (hN : CochainComplex.KFlat.{u, u} ((restrictScalarsLarge.{u, u, u} f).obj N)) :
+    (hN : CochainComplex.KFlat.{u, u} ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} f).obj N)) :
     IsIso T.alphaF := by
   refine Functor.isIso_of_isLeftDerivedFunctor_of_inverts T.F T.alphaF
     (W := HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)) ?_
@@ -110,14 +111,14 @@ theorem isIso_alphaF_of_kFlat_restrictScalars {A B : Type u} [CommRing A] [CommR
   have hgq : QuasiIso g := hg
   change IsIso (DerivedCategory.Q.map (T.directTensor.map g))
   rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
-  rw [← quasiIso_restrictScalarsLarge_map_iff.{u, u, u} f (T.directTensor.map g)]
+  rw [← Stacks.CochainComplex.quasiIso_restrictScalarsLarge_map_iff.{u, u, u} f (T.directTensor.map g)]
   have hsq := T.directTensorUnderlying.hom.naturality g
-  have hr : QuasiIso ((tensorRightLarge.{u, u} ((restrictScalarsLarge.{u, u, u} f).obj N)).map g) :=
+  have hr : QuasiIso ((Stacks.CochainComplex.tensorRightLarge.{u, u} ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} f).obj N)).map g) :=
     CochainComplex.DerivedTensor.quasiIso_tright_map.{u, u} _ hN g
-  have h1 : QuasiIso ((restrictScalarsLarge.{u, u, u} f).map (T.directTensor.map g) ≫
+  have h1 : QuasiIso ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} f).map (T.directTensor.map g) ≫
       T.directTensorUnderlying.hom.app Y) := by
-    rw [show (restrictScalarsLarge.{u, u, u} f).map (T.directTensor.map g) =
-        (T.directTensor ⋙ restrictScalarsLarge.{u, u, u} f).map g from rfl, hsq]
+    rw [show (Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} f).map (T.directTensor.map g) =
+        (T.directTensor ⋙ Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} f).map g from rfl, hsq]
     exact quasiIso_comp (hφ := quasiIso_of_isIso _) (hφ' := hr) _ _
   exact (quasiIso_iff_comp_right (hφ' := quasiIso_of_isIso (T.directTensorUnderlying.hom.app Y))
     _ _).1 h1
@@ -135,8 +136,8 @@ private def coprodIsoOfIsZero (F : ι → ModuleCat.{u} B) [HasCoproduct F]
     (∐ fun j : {j : ι // j ∈ s} => F j.val) ≅ (∐ F : ModuleCat.{u} B) := by
   classical
   refine
-    { hom := Sigma.desc fun j => Sigma.ι F j.val
-      inv := Sigma.desc fun j =>
+    { hom := Limits.Sigma.desc fun j => Sigma.ι F j.val
+      inv := Limits.Sigma.desc fun j =>
         if h : j ∈ s then Sigma.ι (fun k : {j : ι // j ∈ s} => F k.val) ⟨j, h⟩ else 0
       hom_inv_id := ?_
       inv_hom_id := ?_ }
@@ -377,3 +378,4 @@ end
 end Dualizing
 
 end
+end Stacks

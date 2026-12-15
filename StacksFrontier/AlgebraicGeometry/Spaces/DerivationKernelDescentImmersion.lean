@@ -28,15 +28,17 @@ derivation of `𝒪_Z`, over an arbitrary presheaf of commutative rings mapping 
   a surjection of sheaves of rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X : AlgebraicSpaces B S hS}
 
 /-- **Derivation descent along `i♯ : i⁻¹𝒪_X ⟶ 𝒪_Z` for an immersion `i : Z ⟶ X`.**  A derivation
@@ -82,3 +84,4 @@ noncomputable def derivationStructureSharpInverseImageKernelEquiv (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

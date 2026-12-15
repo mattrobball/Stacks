@@ -65,15 +65,17 @@ Stacks 0AI1.
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIE, the objects.** An fppf sheaf over `S` satisfying the set-theoretic condition
 of Stacks 0AIS is a *classical* affine formal algebraic space in the sense of Stacks 0AID (1)
@@ -122,3 +124,4 @@ theorem isClassical_iff_exists_admissible_quotientSystem {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

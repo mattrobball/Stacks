@@ -45,6 +45,7 @@ by bilinearity, and every permutation of the slots is a product of transposition
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u v
@@ -404,3 +405,4 @@ theorem exists_presentation_exteriorPower_and_symmetricPower {I : Type*} [Decida
       simpa [hΨ, hρ, sub_eq_zero] using this.symm
 
 end symmetric
+end Stacks

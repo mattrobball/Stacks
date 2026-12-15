@@ -87,22 +87,24 @@ One further remark on the scope of what is proved here.
 * [Stacks Project, Tag 0BUF](https://stacks.math.columbia.edu/tag/0BUF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v t
 
-open CategoryTheory Limits TensorProduct
+open CategoryTheory Limits _root_.TensorProduct
 
 /-- A local isomorphism is of finite presentation: its target is covered by finitely many
 standard open immersions, each of which is a localization away from one element and hence of
 finite presentation, and finite presentation is Zariski local on the target. -/
 theorem Algebra.IsLocalIso.finitePresentation {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IsLocalIso R S] : Algebra.FinitePresentation R S :=
-  .of_span_eq_top_target _ (span_isStandardOpenImmersion_eq_top R S) fun g hg => by
+  .of_span_eq_top_target _ (_root_.Algebra.IsLocalIso.span_isStandardOpenImmersion_eq_top R S) fun g hg => by
     obtain ⟨r, hr⟩ := (Algebra.isStandardOpenImmersion_iff R (Localization.Away g)).mp hg
     exact IsLocalization.Away.finitePresentation r
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 -- `CommRingCat.localIso`, the morphism property of local isomorphisms of commutative rings, its
 -- unfolding `CommRingCat.localIso_iff`, and its `RespectsIso`, `IsStableUnderComposition` and
@@ -113,7 +115,7 @@ namespace CommRingCat
 
 /-- `CommRingCat.localIso` on the structure map of an algebra is `Algebra.IsLocalIso`. -/
 lemma localIso_ofHom_algebraMap_iff {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] :
-    localIso (ofHom (algebraMap R S)) ↔ Algebra.IsLocalIso R S :=
+    localIso (_root_.CommRingCat.ofHom (algebraMap R S)) ↔ Algebra.IsLocalIso R S :=
   (localIso_iff _).trans Algebra.isLocalIso_iff_locally.symm
 
 /-- Identity morphisms of commutative rings are local isomorphisms. -/
@@ -251,3 +253,4 @@ theorem isIndZariski_comp_of_preIndSpreads
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

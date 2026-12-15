@@ -22,9 +22,10 @@ Declarations built on `StacksFrontier.Homology.KFlat.BifunctorLocalization`.
 * `derivedBifunctorObj_isTriangulated`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits Pretriangulated
 
 noncomputable section
 
@@ -42,6 +43,7 @@ private theorem isTriangulated_ofIso {C E : Type*} [Category C] [Category E] [Ha
   exact Functor.isTriangulated_of_iso e
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -193,7 +195,7 @@ theorem derivedBifunctorFlipObj_isTriangulated (L : DerivedCategory B) :
     (kFlatQuasiIsoLeft F) (kFlatQuasiIso F) (kFlatToDerived F) (derivedBifunctor F) K
   let := Functor.commShiftOfLocalization (kFlatQLeft F) (kFlatQuasiIsoLeft F) ℤ
     ((kFlatToDerived F).flip.obj K) ((derivedBifunctor F).flip.obj ((kFlatQ F).obj K))
-  have _ := Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
+  have _ := CategoryTheory.Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
     ((kFlatToDerived F).flip.obj K) ((derivedBifunctor F).flip.obj ((kFlatQ F).obj K))
   exact isTriangulated_ofIso ((derivedBifunctor F).flip.mapIso ((kFlatQ F).objObjPreimageIso L))
 
@@ -209,7 +211,7 @@ theorem derivedBifunctorObj_isTriangulated (K : DerivedCategory A) :
     (kFlatQuasiIsoLeft F) (kFlatQuasiIso F) (kFlatToDerived F) (derivedBifunctor F) K'
   let := Functor.commShiftOfLocalization (kFlatQ F) (kFlatQuasiIso F) ℤ
     ((kFlatToDerived F).obj K') ((derivedBifunctor F).obj ((kFlatQLeft F).obj K'))
-  have _ := Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
+  have _ := CategoryTheory.Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
     ((kFlatToDerived F).obj K') ((derivedBifunctor F).obj ((kFlatQLeft F).obj K'))
   exact isTriangulated_ofIso ((derivedBifunctor F).mapIso ((kFlatQLeft F).objObjPreimageIso K))
 
@@ -222,3 +224,4 @@ end CochainComplex.KFlatBifunctor
 end
 
 end
+end Stacks

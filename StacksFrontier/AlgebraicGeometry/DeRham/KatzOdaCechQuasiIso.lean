@@ -23,21 +23,23 @@ forms from the base, the identification of the graded pieces as tensor products
 ([Stacks, Tag 0FMQ], `AlgebraicGeometry.DeRhamKatzOdaCech.kFlat_cechTot_sectionsDeRhamComplex`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t))
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t))
   {I : Type u} [Fintype I] (n : I → ℕ)
-  (x : ∀ i, TotX U (f ≫ g).sectionsDeRhamComplex (n i))
-  (hx : ∀ i, totDTo U (f ≫ g).sectionsDeRhamComplex (n i) (n i + 1) rfl (x i) = 0)
+  (x : ∀ i, TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (n i))
+  (hx : ∀ i, totDTo U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (n i) (n i + 1) rfl (x i) = 0)
 
 /-- The map `x̃ : ⨁_i Ω^•_{A/R}[-n_i] ⟶ Tot(Č(U, Ω^•_{X/S}))`, `ω ↦ x_i ∧ ω`. -/
 abbrev cupHomScheme :=
@@ -63,14 +65,14 @@ scheme with affine diagonal by affine opens with affine Čech intersections, the
 `H^N(⨁_i Ω^•_{A/R}[-n_i]) ⟶ H^N_{dR}(X/S)`, `[ω] ↦ [x̃(ω)]`,
 
 is bijective in every degree. -/
-theorem bijective_classMap_cupHomScheme [IsAffineHom (pullback.diagonal (terminal.from X))]
+theorem bijective_classMap_cupHomScheme [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
     (hU : ⊤ = ⨆ i, U i) [QuasiIso (unitHomScheme f g U haff n x hx)] (N : ℤ) :
     Function.Bijective (HomologicalComplex.homologyMap (cupHomScheme f g U haff n x hx) N ≫
       classMap (f ≫ g) U hU N).hom := by
   have := quasiIso_cupHomScheme f g U haff n x hx
   have h1 := ConcreteCategory.bijective_of_isIso
     (HomologicalComplex.homologyMap (cupHomScheme f g U haff n x hx) N)
-  have hUaff (i : ι) : IsAffineOpen (U i) := by
+  have hUaff (i : ι) : AlgebraicGeometry.IsAffineOpen (U i) := by
     have h := haff (m := 0) fun _ => i
     rwa [inter_eq_single] at h
   exact (bijective_classMap (f ≫ g) U hU hUaff N).comp h1
@@ -78,3 +80,4 @@ theorem bijective_classMap_cupHomScheme [IsAffineHom (pullback.diagonal (termina
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

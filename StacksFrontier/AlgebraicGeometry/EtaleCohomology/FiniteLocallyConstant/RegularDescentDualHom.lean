@@ -32,15 +32,17 @@ to the equivariant locally constant maps `V ×_X W → A[H]`
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG), Steps 4–7.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite MonoidAlgebra Stacks.GroupAlgebraDual
+open _root_.CategoryTheory Opposite MonoidAlgebra Stacks.GroupAlgebraDual
 
 universe u
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {H : Type} [Group H] [Fintype H] (G : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type} [Group H] [Fintype H] (G : EtaleGaloisCovering X H)
   (n : ℕ) [NeZero n] (Λ : Type) [Ring Λ] {M : Type (u + 1)} [AddCommGroup M] [Module Λ M]
   [Module (ZMod n) M] [Finite M] (ρ : H →* Module.End Λ M)
 
@@ -179,3 +181,4 @@ def dualHomDescentIso :
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

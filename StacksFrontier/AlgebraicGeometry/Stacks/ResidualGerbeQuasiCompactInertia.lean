@@ -49,15 +49,17 @@ Stacks 06RC rests on Stacks 06QJ (2) `⟹` (1), which is proved from the bootstr
 * [Stacks Project, Tag 06RD](https://stacks.math.columbia.edu/tag/06RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A closed immersion of algebraic stacks is a monomorphism and an embedding on points. -/
 private theorem isMonomorphism_and_isEmbedding_pointsMap_of_isClosedImmersion
@@ -149,3 +151,4 @@ theorem hasReducedSingletonPointMonomorphism_of_isQuasiCompact_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

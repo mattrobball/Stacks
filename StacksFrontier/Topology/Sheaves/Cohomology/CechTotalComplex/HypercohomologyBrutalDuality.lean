@@ -43,7 +43,7 @@ the naturality of the cup product.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor)
 open Stacks.Cech.LinearCupProduct (ComplexPairing tensorPresheafModules)
@@ -52,7 +52,7 @@ open Stacks.Cohomology.RightDerivedBoundary (toSC)
 universe u
 
 /-- A pairing between subsingletons is perfect. -/
-theorem LinearMap.IsPerfPair.of_subsingleton {R M N : Type*} [Field R] [AddCommGroup M]
+theorem _root_.Stacks.LinearMap.IsPerfPair.of_subsingleton {R M N : Type*} [Field R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [Subsingleton M] [Subsingleton N]
     (P : M →ₗ[R] N →ₗ[R] R) : P.IsPerfPair :=
   ⟨⟨fun _ _ _ => Subsingleton.elim _ _, fun φ => ⟨0, LinearMap.ext fun m => by

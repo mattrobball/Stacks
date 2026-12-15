@@ -31,11 +31,12 @@ The additivity of `F ⊗ -` is read off the isomorphism `F ⊗ - ≅ sheafify (F
 being monoidal (`CategoryTheory.Functor.Monoidal.commTensorLeft`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory
 
@@ -43,6 +44,7 @@ variable {C : Type u₁} [Category.{v₁} C] {A : Type u₂} [Category.{v₂} A]
   [Preadditive A] [MonoidalCategory A] [MonoidalPreadditive A]
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable (J : GrothendieckTopology C) [(J.W (A := A)).IsMonoidal] [HasWeakSheafify J A]
 
@@ -92,3 +94,4 @@ end Sheaf
 end CategoryTheory
 
 end
+end Stacks

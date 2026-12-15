@@ -16,6 +16,7 @@ and with `LinearMap.range` are Mathlib's `Submodule.baseChange_mono`, `Submodule
 `Submodule.baseChange_map` and `LinearMap.range_baseChange`.
 -/
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace ArtinReesBaseChange
@@ -98,3 +99,4 @@ theorem baseChange_inf {A B N : Type*} [CommRing A] [CommRing B] [Algebra A B]
     Submodule.map_comap_eq, LinearMap.range_baseChange, Submodule.range_subtype]
 
 end ArtinReesBaseChange
+end Stacks

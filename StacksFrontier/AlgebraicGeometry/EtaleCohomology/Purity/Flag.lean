@@ -45,10 +45,10 @@ variable (ℓ : ℕ)
 def IsPurityClassFun {T X : Scheme.{u}} (P : EtaleModules.{u, 0} (ZMod ℓ) T ⥤
     EtaleModules.{u, 0} (ZMod ℓ) X) [P.Additive] [PreservesFiniteLimits P]
     [PreservesFiniteColimits P] (A : EtaleModules.{u, 0} (ZMod ℓ) X) {c : ℕ}
-    (γ : Ext (P.obj (unitSheaf (X := T) ℓ)) A c) : Prop :=
+    (γ : Abelian.Ext (P.obj (unitSheaf (X := T) ℓ)) A c) : Prop :=
   (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q q' : ℕ) (h : q + c = q'), Function.Bijective
-    (fun y : Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ h)) ∧
-  (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), q < c → Subsingleton (Ext (P.obj G) A q))
+    (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ h)) ∧
+  (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), q < c → Subsingleton (Abelian.Ext (P.obj G) A q))
 
 variable {ℓ}
 
@@ -56,12 +56,12 @@ variable {ℓ}
 theorem isPurityClassFun_of_rfl {T X : Scheme.{u}} (P : EtaleModules.{u, 0} (ZMod ℓ) T ⥤
     EtaleModules.{u, 0} (ZMod ℓ) X) [P.Additive] [PreservesFiniteLimits P]
     [PreservesFiniteColimits P] (A : EtaleModules.{u, 0} (ZMod ℓ) X) {c : ℕ}
-    (γ : Ext (P.obj (unitSheaf (X := T) ℓ)) A c)
+    (γ : Abelian.Ext (P.obj (unitSheaf (X := T) ℓ)) A c)
     (h₁ : ∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), Function.Bijective
-      (fun y : Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ
+      (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ
         (show q + c = q + c from rfl)))
     (h₂ : ∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), q < c →
-      Subsingleton (Ext (P.obj G) A q)) : IsPurityClassFun ℓ P A γ :=
+      Subsingleton (Abelian.Ext (P.obj G) A q)) : IsPurityClassFun ℓ P A γ :=
   ⟨fun G q q' h => by subst h; exact h₁ G q, h₂⟩
 
 /-- **Transitivity of purity classes**: if `γ` is a purity class of degree `n` for `P` and `δ` one
@@ -71,18 +71,18 @@ theorem IsPurityClassFun.comp {T Y X : Scheme.{u}}
     [PreservesFiniteLimits P] [PreservesFiniteColimits P]
     {Q : EtaleModules.{u, 0} (ZMod ℓ) Y ⥤ EtaleModules.{u, 0} (ZMod ℓ) X} [Q.Additive]
     [PreservesFiniteLimits Q] [PreservesFiniteColimits Q] {n m : ℕ}
-    {γ : Ext (P.obj (unitSheaf (X := T) ℓ)) (unitSheaf (X := Y) ℓ) n}
-    {δ : Ext (Q.obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := X) ℓ) m}
+    {γ : Abelian.Ext (P.obj (unitSheaf (X := T) ℓ)) (unitSheaf (X := Y) ℓ) n}
+    {δ : Abelian.Ext (Q.obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := X) ℓ) m}
     (hγ : IsPurityClassFun ℓ P (unitSheaf (X := Y) ℓ) γ)
     (hδ : IsPurityClassFun ℓ Q (unitSheaf (X := X) ℓ) δ) :
     IsPurityClassFun ℓ (P ⋙ Q) (unitSheaf (X := X) ℓ)
       ((γ.mapExactFunctor Q).comp δ (rfl : n + m = n + m)) := by
   refine ⟨fun G q q' h => ?_, fun G q hq => ?_⟩
-  · have e : (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+  · have e : (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
         (y.mapExactFunctor (P ⋙ Q)).comp ((γ.mapExactFunctor Q).comp δ rfl) h) =
-        (fun z : Ext (P.obj G) (unitSheaf (X := Y) ℓ) (q + n) =>
+        (fun z : Abelian.Ext (P.obj G) (unitSheaf (X := Y) ℓ) (q + n) =>
           (z.mapExactFunctor Q).comp δ (by omega : q + n + m = q')) ∘
-        (fun y : Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ rfl) := by
+        (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ rfl) := by
       funext y
       simp only [Function.comp_apply]
       rw [← Stacks.ExtFunctorial.mapExactFunctor_comp_functor P Q G q y, Ext.mapExactFunctor_comp,
@@ -98,7 +98,7 @@ theorem IsPurityClassFun.comp {T Y X : Scheme.{u}}
 /-- Yoneda product with an isomorphism in degree zero, on the left, is bijective. -/
 theorem bijective_mk₀_comp_iso {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C]
     {A A' B : C} (e : A ≅ A') (n : ℕ) :
-    Function.Bijective (fun z : Ext A' B n => (Ext.mk₀ e.hom).comp z (zero_add n)) := by
+    Function.Bijective (fun z : Abelian.Ext A' B n => (Ext.mk₀ e.hom).comp z (zero_add n)) := by
   refine Function.bijective_iff_has_inverse.mpr ⟨fun z => (Ext.mk₀ e.inv).comp z (zero_add n),
     fun z => ?_, fun z => ?_⟩
   · change (Ext.mk₀ e.inv).comp ((Ext.mk₀ e.hom).comp z (zero_add n)) (zero_add n) = z
@@ -112,17 +112,17 @@ theorem IsPurityClassFun.ofIso {T X : Scheme.{u}}
     {P P' : EtaleModules.{u, 0} (ZMod ℓ) T ⥤ EtaleModules.{u, 0} (ZMod ℓ) X} [P.Additive]
     [PreservesFiniteLimits P] [PreservesFiniteColimits P] [P'.Additive]
     [PreservesFiniteLimits P'] [PreservesFiniteColimits P'] (e : P ≅ P') {c : ℕ}
-    {γ : Ext (P.obj (unitSheaf (X := T) ℓ)) (unitSheaf (X := X) ℓ) c}
+    {γ : Abelian.Ext (P.obj (unitSheaf (X := T) ℓ)) (unitSheaf (X := X) ℓ) c}
     (hγ : IsPurityClassFun ℓ P (unitSheaf (X := X) ℓ) γ) :
     IsPurityClassFun ℓ P' (unitSheaf (X := X) ℓ)
       ((Ext.mk₀ (e.inv.app (unitSheaf (X := T) ℓ))).comp γ (zero_add c)) := by
   refine ⟨fun G q q' h => ?_, fun G q hq => ?_⟩
   · subst h
-    have hfun : (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+    have hfun : (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
         (y.mapExactFunctor P').comp ((Ext.mk₀ (e.inv.app (unitSheaf (X := T) ℓ))).comp γ
           (zero_add c)) rfl) =
         (fun z => (Ext.mk₀ (e.inv.app G)).comp z (zero_add (q + c))) ∘
-        (fun y : Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ rfl) := by
+        (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q => (y.mapExactFunctor P).comp γ rfl) := by
       funext y
       simp only [Function.comp_apply]
       rw [← Ext.comp_assoc _ _ _ rfl (zero_add c) rfl,
@@ -171,7 +171,7 @@ of length `c`, there is a purity class of degree `2c` for `ι_*`, namely the ite
 the classes of the divisors (transitivity of Gysin classes). -/
 theorem exists_purityClass_of_isPrincipalFlag {T X : Scheme.{u}} {ι : T ⟶ X} {c : ℕ}
     (hf : IsPrincipalFlag k ι c) [IsClosedImmersion ι] :
-    ∃ γ : Ext ((etaleModuleDirectImage (ZMod ℓ) ι).obj (unitSheaf (X := T) ℓ))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage (ZMod ℓ) ι).obj (unitSheaf (X := T) ℓ))
         (unitSheaf (X := X) ℓ) (2 * c),
       IsPurityClassFun ℓ (etaleModuleDirectImage (ZMod ℓ) ι) (unitSheaf (X := X) ℓ) γ := by
   revert ‹IsClosedImmersion ι›

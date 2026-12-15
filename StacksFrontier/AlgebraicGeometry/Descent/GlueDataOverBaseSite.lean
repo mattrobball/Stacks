@@ -35,38 +35,40 @@ pieces are the moduli spaces of the members of an open covering of `𝒳'`.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.GlueDataOverBase
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Mo : BigFppfOver B S hS} (D : GlueDataOverBase ((BigFppfOver.toScheme B S hS).obj Mo))
 
 /-- **The glued scheme lies in the site** when the index type and the sizes of the pieces are
 bounded below the cutoff (Stacks 000Q for the open covering by the charts). -/
 theorem contains_glued (hJ : #D.J < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hsize : ∀ i, (D.obj i).size ≤ μ) : B.Contains D.glued := by
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (D.obj i)) ≤ μ) : B.Contains D.glued := by
   by_cases hEmpty : IsEmpty D.J
   · have hpt : IsEmpty D.glued := ⟨fun x => by
       obtain ⟨i, -, -⟩ := D.ι_jointly_surjective x
       exact hEmpty.false i⟩
     exact lt_of_le_of_lt (size_le_aleph0_of_isEmpty D.glued hpt) B.aleph0_lt_cutoff
   · have _ : Nonempty D.J := not_isEmpty_iff.mp hEmpty
-    have hsz : D.glued.size ≤ max #D.J (⨆ i : D.J, (D.obj i).size) := by
+    have hsz : (AlgebraicGeometry.Scheme.size D.glued) ≤ max #D.J (⨆ i : D.J, (AlgebraicGeometry.Scheme.size (D.obj i))) := by
       refine le_of_le_of_eq (Scheme.size_le_of_iSup_eq_top
         (fun i => (D.ι i).opensRange) D.iSup_opensRange_ι) ?_
       congr 2
       funext i
-      simpa only [Scheme.Hom.image_top_eq_opensRange] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange] using
         (Scheme.size_congr ((D.obj i).topIso.symm ≪≫ (D.ι i).isoImage ⊤)).symm
     exact hsz.trans_lt (max_lt hJ ((ciSup_le' hsize).trans_lt hμ))
 
 variable (hJ : #D.J < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-  (hsize : ∀ i, (D.obj i).size ≤ μ)
+  (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (D.obj i)) ≤ μ)
 
 /-- The glued object of the site: the glued scheme, over `S` through the base `M`. -/
 noncomputable abbrev siteObj : BigFppfOver B S hS :=
@@ -85,3 +87,4 @@ theorem toScheme_map_siteToBase :
 end AlgebraicGeometry.Scheme.GlueDataOverBase
 
 end
+end Stacks

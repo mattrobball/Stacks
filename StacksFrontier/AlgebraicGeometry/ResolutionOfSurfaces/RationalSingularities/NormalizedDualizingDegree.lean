@@ -38,22 +38,24 @@ in a positive degree `n`, every morphism from `𝒪_X[0]`, an object of `D^{≤ 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open Stacks.Duality (isQuasicoherent_homology_derivedPushforward_of_qcqs)
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Duality (singleQuasiCoherent)
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
-variable (S : RationalSingularitySituation.{u}) [IsLocallyNoetherian S.X]
+variable (S : RationalSingularitySituation.{u}) [AlgebraicGeometry.IsLocallyNoetherian S.X]
 
-omit [IsLocallyNoetherian S.X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S.X] in
 /-- **Relative duality in degree zero against a quasi-coherent module with vanishing first
 cohomology**, with nothing assumed of `f^!(ω_A)`: `Hom(ℱ[0], f^!(ω_A)) ≃ Hom_A(Γ(X, ℱ), ω_A)`. It
 is the composite of Grothendieck duality for `Rf_* ⊣ f^!`, the reading of the result in degree zero
@@ -64,8 +66,8 @@ theorem nonempty_homSingle_relativeDualizingComplex_equiv (ωA : ModuleCat.{u} S
     (hH : IsZero (((moduleGlobalSections S.X).rightDerived 1).obj F)) :
     Nonempty (((DerivedCategory.singleFunctor S.X.Modules 0).obj F ⟶
       (S.relativeDualizingComplex ωA).obj) ≃
-        (moduleSpecΓFunctor.obj ((Scheme.Modules.pushforward S.f).obj F) ⟶ ωA)) := by
-  let : ((Scheme.Modules.pushforward S.f).obj F).IsQuasicoherent :=
+        (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F) ⟶ ωA)) := by
+  let : ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F).IsQuasicoherent :=
     isQuasicoherent_of_iso S.base _ _ (S.derivedPushforwardSingleIso.app F)
       ((isQuasicoherent_homology_derivedPushforward_of_qcqs S.f) (singleQuasiCoherent F hF 0) 0)
   have hι : Function.Bijective ((ObjectProperty.ι _).map
@@ -103,16 +105,16 @@ theorem nonempty_homSingle_relativeDualizingComplex_equiv (ωA : ModuleCat.{u} S
       ((Stacks.Duality.derivedPushforward S.f).obj
         ((DerivedCategory.singleFunctor S.X.Modules 0).obj F)) 0
       (fun j hj => S.isZero_homology_derivedPushforward_single F hF hH j hj)
-      ((tilde.functor (CommRingCat.of S.A)).obj ωA)
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)
   have hb5 : Function.Bijective (fun w : (DerivedCategory.homologyFunctor S.base.Modules 0).obj
       ((Stacks.Duality.derivedPushforward S.f).obj
         ((DerivedCategory.singleFunctor S.X.Modules 0).obj F)) ⟶
-      (tilde.functor (CommRingCat.of S.A)).obj ωA =>
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA =>
         (S.derivedPushforwardSingleIso.app F).inv ≫ w) :=
     ⟨fun w w' h => (cancel_epi (S.derivedPushforwardSingleIso.app F).inv).1 h,
       fun v => ⟨(S.derivedPushforwardSingleIso.app F).hom ≫ v, by simp⟩⟩
   have hb6 := bijective_moduleSpecΓFunctor_map (R := CommRingCat.of S.A)
-    ((Scheme.Modules.pushforward S.f).obj F) ωA
+    ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F) ωA
   exact ⟨Equiv.ofBijective _ (hb6.comp (hb5.comp (hb4.comp hb3)))⟩
 
 /-- **`Hom(𝒪_X[0], f^!(ω_A)) ≃ ω_A`.** Relative duality in degree zero against the structure
@@ -122,7 +124,7 @@ theorem nonempty_homSingle_unit_relativeDualizingComplex_equiv (ωA : ModuleCat.
     Nonempty (((DerivedCategory.singleFunctor S.X.Modules 0).obj
       (SheafOfModules.unit S.X.ringCatSheaf) ⟶ (S.relativeDualizingComplex ωA).obj) ≃ ωA) := by
   obtain ⟨Φ⟩ := S.nonempty_homSingle_relativeDualizingComplex_equiv ωA
-    (SheafOfModules.unit S.X.ringCatSheaf) (_root_.isQuasicoherent_of_isCoherent _)
+    (SheafOfModules.unit S.X.ringCatSheaf) (isQuasicoherent_of_isCoherent _)
     (by
       let := HasDerivedCategory.standard S.X.Modules
       let := HasDerivedCategory.standard (ModuleCat.{u} Γ(S.X, ⊤))
@@ -156,3 +158,4 @@ theorem le_zero_of_iso_singleFunctor (ωA : ModuleCat.{u} S.A) [Nontrivial ωA]
 end AlgebraicGeometry.RationalSingularitySituation
 
 end
+end Stacks

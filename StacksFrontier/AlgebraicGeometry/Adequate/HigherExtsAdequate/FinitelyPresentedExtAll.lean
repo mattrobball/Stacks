@@ -39,9 +39,10 @@ gives Tag 06ZG in every degree.
 * [Stacks Project, Tag 06ZG](https://stacks.math.columbia.edu/tag/06ZG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe t v u w
 
@@ -153,7 +154,7 @@ transfer along phi_N^* -| psi_N^* and a dual-number scaling argument"]
 theorem subsingleton_zExt_moduleExtension_of_finitePresentation
     (M P : ModuleCat.{max (u + 1) (v + 1) w} A) [Module.FinitePresentation A P]
     (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
       (moduleExtension.{max (u + 1) (v + 1) w, v} A M) i) := by
   refine subsingleton_zExt_moduleExtension_of_linearlyAdequate.{v, u, max (u + 1) (v + 1) w}
     A M P (fun L hL k => ?_) i hi
@@ -166,7 +167,7 @@ theorem subsingleton_zExt_moduleExtension_of_finitePresentation
 private theorem subsingleton_zExt_moduleExtension_of_finitePresentation_of_forall
     (M P : ModuleCat.{max (u + 1) (v + 1) w} A) (hP : Module.FinitePresentation A P)
     (j : ℤ) (hj : 0 < j) :
-    Subsingleton (Abelian.zExt (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
       (moduleExtension.{max (u + 1) (v + 1) w, v} A M) j) :=
   have := hP
   subsingleton_zExt_moduleExtension_of_finitePresentation.{v, u, w} A M P j hj
@@ -179,7 +180,7 @@ theorem subsingleton_zExt_isLinearlyAdequate_moduleExtension
     (L : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A))
     (hL : IsLinearlyAdequate (𝟭 _) L)
     (M : ModuleCat.{max (u + 1) (v + 1) w} A) (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt L (moduleExtension.{max (u + 1) (v + 1) w, v} A M) i) :=
+    Subsingleton (CategoryTheory.Abelian.zExt L (moduleExtension.{max (u + 1) (v + 1) w, v} A M) i) :=
   subsingleton_zExt_of_isLinearlyAdequate.{u, v, max (u + 1) (v + 1) w} L hL M
     (subsingleton_zExt_moduleExtension_of_finitePresentation_of_forall A M) i hi
 
@@ -191,7 +192,7 @@ theorem isZero_rightDerivedPlus_adequateCoreflection_of_isAdequate
     (F : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A))
     (hF : IsAdequate (𝟭 _) F)
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((adequateCoreflection.{u, v, w} A).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (adequateCoreflection.{u, v, w} A) p)).obj F) :=
   isZero_rightDerivedPlus_adequateCoreflection.{u, v, w} A
     (subsingleton_zExt_moduleExtension_of_finitePresentation_of_forall A) F hF p hp
 
@@ -200,3 +201,4 @@ end AllDegrees
 end AdequateFunctor
 
 end
+end Stacks

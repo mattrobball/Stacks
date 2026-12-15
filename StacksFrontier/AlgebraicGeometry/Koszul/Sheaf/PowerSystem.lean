@@ -74,14 +74,16 @@ none of that.
 * [The Stacks Project, Tag 0913](https://stacks.math.columbia.edu/tag/0913)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped ExteriorAlgebra
+open _root_.CategoryTheory Opposite
+open scoped _root_.ExteriorAlgebra
 
 universe v u w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}} {r : ℕ}
 
@@ -146,7 +148,7 @@ which is the degree-`q` term of the Koszul complex of the sequence `f₁|_U^{n+1
 the isomorphism is the identity in every degree, and the two differentials agree because both are
 contraction by `Koszul.seqDual` of that sequence. -/
 noncomputable def koszulPowerSectionsIsoPow (f : Sequence O r) (n : ℕ) (U : Cᵒᵖ) :
-    ((evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj (koszulPowerComplex f n) ≅
+    ((PresheafOfModules.evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj (koszulPowerComplex f n) ≅
       Koszul.seqComplex ((f.pow n).restrict U) :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by
     intro i j hij
@@ -159,7 +161,7 @@ noncomputable def koszulPowerSectionsIsoPow (f : Sequence O r) (n : ℕ) (U : C�
 the sequence of powers written as the powers of the restricted sequence, which is the spelling
 `Cech.koszulPowerCochainComplex` uses. -/
 noncomputable def koszulPowerSectionsIso (f : Sequence O r) (n : ℕ) (U : Cᵒᵖ) :
-    ((evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj (koszulPowerComplex f n) ≅
+    ((PresheafOfModules.evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj (koszulPowerComplex f n) ≅
       Koszul.seqComplex (fun i => f.restrict U i ^ (n + 1)) :=
   (koszulPowerSectionsIsoPow f n U).trans (eqToIso (by rw [f.pow_restrict_eq n U]))
 
@@ -169,7 +171,7 @@ noncomputable def koszulPowerSectionsIso (f : Sequence O r) (n : ℕ) (U : Cᵒ�
 as the colimit of. -/
 noncomputable def koszulPowerCochainSectionsIso (f : Sequence O r) (n : ℕ) (U : Cᵒᵖ) :
     (Cech.koszulRegradingFunctor _ r).obj
-        (((evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj
+        (((PresheafOfModules.evaluation (O ⋙ forget₂ _ RingCat) U).mapHomologicalComplex _).obj
           (koszulPowerComplex f n)) ≅
       Cech.koszulPowerCochainComplex (f.restrict U) n :=
   (Cech.koszulRegradingFunctor _ r).mapIso (koszulPowerSectionsIso f n U)
@@ -226,3 +228,4 @@ theorem koszulPower_contraction_naturality (f : Sequence O r) (n : ℕ) {U V : C
 end PresheafOfModules
 
 end
+end Stacks

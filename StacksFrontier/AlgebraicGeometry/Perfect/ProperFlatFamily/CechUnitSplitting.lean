@@ -103,7 +103,7 @@ end UnitSection
 
 section Core
 
-open scoped ChangeOfRings TensorProduct Matrix
+open scoped ChangeOfRings _root_.TensorProduct _root_.Matrix
 
 variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsSeparated f]
   (hflat : IsFlatOver f.toLRSHom.toShHom (Scheme.unitModule X))
@@ -464,7 +464,7 @@ end Core
 
 section Fibre
 
-open scoped ChangeOfRings TensorProduct
+open scoped ChangeOfRings _root_.TensorProduct
 
 variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsSeparated f]
   {I : Type u} [Finite I] (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)

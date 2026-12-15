@@ -45,17 +45,19 @@ properness is Stacks 0DPA.
 * [Stacks Project, Tag 0DNF](https://stacks.math.columbia.edu/tag/0DNF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Hilbert polynomial is an isomorphism invariant.** -/
 theorem hilbertPolynomial_eq_of_iso (k : Type u) [Field k] (n : ℕ)
-    {F G : (projectiveSpaceOverRing n (.of k)).Modules} [F.IsCoherent] [G.IsCoherent]
+    {F G : (projectiveSpaceOverRing n (.of k)).Modules} [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)]
     (e : F ≅ G) (d : ℤ) :
     hilbertPolynomial k n F d = hilbertPolynomial k n G d := by
   unfold hilbertPolynomial
@@ -63,7 +65,7 @@ theorem hilbertPolynomial_eq_of_iso (k : Type u) [Field k] (n : ℕ)
   have e' : projectiveTwist n F d ≅ projectiveTwist n G d :=
     (Stacks.AlgebraicGeometry.ProjTwistFunctor.projectiveTwistFunctor n d).mapIso e
   rw [finrank_cohomologyOverField_eq_of_iso k
-    (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) e' i]
+    (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) e' i]
 
 namespace ProjectiveQuot
 
@@ -71,7 +73,7 @@ variable {n r : ℕ}
 
 /-- The pulled-back quotient map is a cokernel of the inclusion of its kernel: in an abelian
 category an epimorphism is the cokernel of its kernel. -/
-def baseChangeIsColimit {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
+def baseChangeIsColimit {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
     IsColimit (CokernelCofork.ofπ (baseChangeQuotientMap g K)
       (kernelSubobject_arrow_comp (baseChangeQuotientMap g K))) :=
   Abelian.epiIsCokernelOfKernel _
@@ -83,15 +85,15 @@ def baseChangeIsColimit {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeM
 submodule `K ⊆ 𝒪^{⊕ r}` on `ℙⁿ_T`, the quotient of `𝒪^{⊕ r}` on `ℙⁿ_{T'}` by
 `AlgebraicGeometry.ProjectiveQuot.baseChange g K` is the inverse image of `𝒪^{⊕ r} / K`, the
 inverse image of the quotient map being an epimorphism. -/
-def quotientBaseChangeIso {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
+def quotientBaseChangeIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
     quotient (baseChange g K) ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (quotient K) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (quotient K) :=
   (colimit.isColimit _).coconePointUniqueUpToIso (baseChangeIsColimit g K)
 
 /-- The identification `AlgebraicGeometry.ProjectiveQuot.quotientBaseChangeIso` carries the
 quotient map of the base change to the pulled-back quotient map. -/
 @[reassoc (attr := simp)]
-theorem quotientπ_quotientBaseChangeIso_hom {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem quotientπ_quotientBaseChangeIso_hom {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     (K : Subobject (freeModule n r T)) :
     quotientπ (baseChange g K) ≫ (quotientBaseChangeIso g K).hom = baseChangeQuotientMap g K :=
   (colimit.isColimit _).comp_coconePointUniqueUpToIso_hom (baseChangeIsColimit g K)
@@ -100,7 +102,7 @@ theorem quotientπ_quotientBaseChangeIso_hom {T' T : Scheme.{u}} (g : T' ⟶ T)
 /-- **Finite presentation and flatness over the base are stable under base change**: the base
 change of a member of `Quot_{𝒪^{⊕ r}/ℙⁿ/ℤ}(T)` is a member of `Quot_{𝒪^{⊕ r}/ℙⁿ/ℤ}(T')`
 (Stacks 01BQ, 01U8). -/
-theorem baseChange_mem_families {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem baseChange_mem_families {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     {K : Subobject (freeModule n r T)} (hK : K ∈ families n r T) :
     baseChange g K ∈ families n r T' := by
   obtain ⟨hfp, hflat⟩ := hK
@@ -116,7 +118,7 @@ theorem baseChange_mem_families {T' T : Scheme.{u}} (g : T' ⟶ T)
 
 /-- The fibre of `ℙⁿ_{T'} ⟶ ℙⁿ_T` over a point `t' ∈ T'` factors through the extension of the
 ground field `κ(g t') ⟶ κ(t')`. -/
-theorem fibreMap_comp_projectiveSpaceOverMap {T' T : Scheme.{u}} (g : T' ⟶ T) (t' : T') :
+theorem fibreMap_comp_projectiveSpaceOverMap {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (t' : T') :
     letI := (g.residueFieldMap t').hom.toAlgebra
     fibreMap n t' ≫ projectiveSpaceOverMap n g =
       projectiveSpaceFieldExtensionMap (T.residueField (g t')) (T'.residueField t') n ≫
@@ -124,13 +126,13 @@ theorem fibreMap_comp_projectiveSpaceOverMap {T' T : Scheme.{u}} (g : T' ⟶ T) 
   let := (g.residueFieldMap t').hom.toAlgebra
   rw [projectiveSpaceOverMap_comp, projectiveSpaceFieldExtensionMap,
     projectiveSpaceOverRingMap_eq, projectiveSpaceOverMap_comp,
-    ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+    ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
   rfl
 
 /-- A module of finite presentation on projective space over a field is coherent. -/
 theorem isCoherent_of_isFinitePresentation_projectiveSpace (k : Type u) [Field k]
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsFinitePresentation] : F.IsCoherent :=
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsFinitePresentation] : (Root.SheafOfModules.IsCoherent F) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
     projectiveSpaceOver_isLocallyNoetherian n _
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation F inferInstance
 
@@ -139,7 +141,7 @@ theorem isCoherent_of_isFinitePresentation_projectiveSpace (k : Type u) [Field k
 change at `t'` is the extension of scalars of the fibre at `g t'` along `κ(g t') ⟶ κ(t')`, whose
 Hilbert polynomial is unchanged. -/
 @[ega "III 7.9.12" "7.9.12.3"]
-theorem baseChange_mem_hilbertFamilies {P : Polynomial ℚ} {T' T : Scheme.{u}} (g : T' ⟶ T)
+theorem baseChange_mem_hilbertFamilies {P : Polynomial ℚ} {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     baseChange g K ∈ hilbertFamilies n r P T' := by
   obtain ⟨hfam, hP⟩ := hK
@@ -149,18 +151,18 @@ theorem baseChange_mem_hilbertFamilies {P : Polynomial ℚ} {T' T : Scheme.{u}} 
   obtain ⟨hcoh, hval⟩ := hP (g t')
   let := (g.residueFieldMap t').hom.toAlgebra
   let E := projectiveSpaceFieldExtensionMap (T.residueField (g t')) (T'.residueField t') n
-  let G := Scheme.Modules.pullback (projectiveSpaceOverMap n g)
+  let G := AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)
   let Q := quotient K
   -- The fibre of the pulled-back quotient is the field extension of the fibre.
   let e₁ : fibre t' (quotient (baseChange g K)) ≅ fibre t' (G.obj Q) :=
-    (Scheme.Modules.pullback (fibreMap n t')).mapIso (quotientBaseChangeIso g K)
-  let e₂ : fibre t' (G.obj Q) ≅ (Scheme.Modules.pullback E).obj (fibre (g t') Q) :=
-    (Scheme.Modules.pullbackComp (fibreMap n t') (projectiveSpaceOverMap n g)).app Q ≪≫
-      (Scheme.Modules.pullbackCongr (fibreMap_comp_projectiveSpaceOverMap g t')).app Q ≪≫
-      ((Scheme.Modules.pullbackComp E (fibreMap n (g t'))).app Q).symm
-  have : (fibre t' (quotient (baseChange g K))).IsCoherent :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t')).mapIso (quotientBaseChangeIso g K)
+  let e₂ : fibre t' (G.obj Q) ≅ (AlgebraicGeometry.Scheme.Modules.pullback E).obj (fibre (g t') Q) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (fibreMap n t') (projectiveSpaceOverMap n g)).app Q ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (fibreMap_comp_projectiveSpaceOverMap g t')).app Q ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp E (fibreMap n (g t'))).app Q).symm
+  have : (Root.SheafOfModules.IsCoherent (fibre t' (quotient (baseChange g K)))) :=
     isCoherent_of_isFinitePresentation_projectiveSpace _ _
-  have hFK : ((Scheme.Modules.pullback E).obj (fibre (g t') Q)).IsCoherent :=
+  have hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback E).obj (fibre (g t') Q))) :=
     isCoherent_of_isFinitePresentation_projectiveSpace _ _
   refine ⟨inferInstance, fun d => ?_⟩
   rw [hilbertPolynomial_eq_of_iso _ n (e₁ ≪≫ e₂) d,
@@ -172,3 +174,4 @@ end ProjectiveQuot
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,25 +23,27 @@ identification.
   `φ` transported to `ℳ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Comparison
 
 variable {A : AlgebraicSpaces B S hS} (Γ : GroupoidInAlgebraicSpaces B S hS A)
   {X Z V : AlgebraicSpaces B S hS} (φ : Γ.objects ⟶ X)
   (hφ : Γ.target ≫ φ = Γ.source ≫ φ) (N : Modules.{u, u} B S hS X.obj X.property)
-  (hN : N.IsQuasicoherentOnSite) (ρ : Γ.objects ⟶ Z) (M : Modules.{u, u} B S hS Z.obj Z.property)
-  (hM : M.IsQuasicoherentOnSite) {a b : V ⟶ Z}
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (ρ : Γ.objects ⟶ Z) (M : Modules.{u, u} B S hS Z.obj Z.property)
+  (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {a b : V ⟶ Z}
   (α : (modulePullback B S hS a).obj M ⟶ (modulePullback B S hS b).obj M)
   (τ : Γ.arrows ⟶ V) (ha : Γ.target ≫ ρ = τ ≫ a) (hb : τ ≫ b = Γ.source ≫ ρ)
   (hcoc : TransitionCocycle B S hS M α (firstArrow Γ ≫ τ) (secondArrow Γ ≫ τ) (Γ.comp ≫ τ))
@@ -174,3 +176,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

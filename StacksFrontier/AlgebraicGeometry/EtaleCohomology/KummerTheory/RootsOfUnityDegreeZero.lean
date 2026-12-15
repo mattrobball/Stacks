@@ -62,14 +62,14 @@ def rootsOfUnityGlobalSectionsAddEquiv :
   map_add' s t :=
     Additive.toMul.injective (Subtype.ext (rootsOfUnitySection_add.{u, v} X n _ s t))
 
-variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+variable [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- **`H⁰(X_étale, μ_n) ≃+ μ_n(Γ(X, 𝒪_X))`.** -/
 def h0RootsOfUnityAddEquiv :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) 0 ≃+ Additive (rootsOfUnity n Γ(X, ⊤)) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   (Sheaf.H.equiv₀ _ (isTerminalEtaleMkId X)).trans (rootsOfUnityGlobalSectionsAddEquiv.{u, v} X n)
 
 end Sections
@@ -77,21 +77,21 @@ end Sections
 section Pullback
 
 variable {X Y : Scheme.{u}} (π : X ⟶ Y) (n : ℕ)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
-omit [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+omit [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
 /-- The global section of `μ_{n,X}` obtained from a global section of `μ_{n,Y}` by the unit of
 `π^{-1} ⊣ π_*`, restriction to the final object and the comparison `π^{-1} μ_n ⟶ μ_n` is the
 pulled back root of unity. -/
 theorem rootsOfUnityι_comparison_unit (s : ToType ((rootsOfUnitySheaf.{u, v} Y n).obj.obj
       (op (Scheme.Etale.mk (𝟙 Y))))) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     (rootsOfUnityι.{u, v} X n).hom.app (op (Scheme.Etale.mk (𝟙 X)))
         ((rootsOfUnityInverseImageComparison.{u, v} π n).hom.app (op (Scheme.Etale.mk (𝟙 X)))
           (((etaleAbelianInverseImage.{u, v} π).obj (rootsOfUnitySheaf.{u, v} Y n)).obj.map
@@ -101,7 +101,7 @@ theorem rootsOfUnityι_comparison_unit (s : ToType ((rootsOfUnitySheaf.{u, v} Y 
               (rootsOfUnitySheaf.{u, v} Y n)).hom.app (op (Scheme.Etale.mk (𝟙 Y))) s))) =
       ofUnit (U := Scheme.Etale.mk (𝟙 X)) ((Units.map (π.appTop.hom : Γ(Y, ⊤) →* Γ(X, ⊤))
         ((rootsOfUnitySection.{u, v} Y n _ s).val : Γ(Y, ⊤)ˣ) : Γ(X, ⊤)ˣ)) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   set b := ((isTerminalEtaleMkId Y).isTerminalObj (smallEtaleBaseChange π)).from
     (Scheme.Etale.mk (𝟙 X))
@@ -156,15 +156,15 @@ theorem rootsOfUnityι_comparison_unit (s : ToType ((rootsOfUnitySheaf.{u, v} Y 
 
 /-- **Pullback on `H⁰(-, μ_n)` is `Units.map π^#` on roots of unity.** -/
 theorem h0RootsOfUnityAddEquiv_rootsOfUnityPullbackMap
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} Y n) 0) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     ((h0RootsOfUnityAddEquiv.{u, v, w} X n (rootsOfUnityPullbackMap.{u, v, w} π n 0 x)).toMul :
         Γ(X, ⊤)ˣ) =
       Units.map π.appTop.hom ((h0RootsOfUnityAddEquiv.{u, v, w} Y n x).toMul : Γ(Y, ⊤)ˣ) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   have hres := equiv₀_etaleCohomologyRestrictionMap_zero.{u, v, w} π
     (rootsOfUnitySheaf.{u, v} Y n) (isTerminalEtaleMkId X) x
@@ -179,7 +179,7 @@ end Pullback
 
 section OverField
 
-variable {K : Type u} [Field K] {X : Scheme.{u}} [IsIntegral X] (g : X ⟶ Spec (.of K)) {n : ℕ}
+variable {K : Type u} [Field K] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (g : X ⟶ Spec (.of K)) {n : ℕ}
   [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
 /-- The image in `Γ(X, 𝒪_X)ˣ` of a primitive `n`-th root of unity of the base field. -/
@@ -207,7 +207,7 @@ theorem units_map_globalPrimitiveRoot (φ : X ⟶ X) (w : φ ≫ g = g) :
     g.appTop.hom ((Scheme.ΓSpecIso (.of K)).inv.hom ζ)
   rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, w]
 
-variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+variable [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 include hζ in
@@ -215,10 +215,10 @@ include hζ in
 field containing a primitive `n`-th root of unity: the global `n`-th roots of unity are the
 powers of the image of a primitive root of the field. -/
 theorem rootsOfUnityPullbackMap_zero_eq_self (φ : X ⟶ X) (w : φ ≫ g = g)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) 0) :
     rootsOfUnityPullbackMap.{u, v, w} φ n 0 x = x :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   apply (h0RootsOfUnityAddEquiv.{u, v, w} X n).injective
   apply Additive.toMul.injective
@@ -234,9 +234,9 @@ theorem rootsOfUnityPullbackMap_zero_eq_self (φ : X ⟶ X) (w : φ ≫ g = g)
 /-- **`H⁰(X, μ_n) ≃+ ℤ/n`** for `X` integral over a field containing a primitive `n`-th root of
 unity. -/
 def h0RootsOfUnityAddEquivZMod :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) 0 ≃+ ZMod n :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   (h0RootsOfUnityAddEquiv.{u, v, w} X n).trans
     ((MulEquiv.subgroupCongr (rootsOfUnity_eq_zpowers_globalPrimitiveRoot g hζ)).toAdditive.trans
       ((isPrimitiveRoot_globalPrimitiveRoot g hζ).zmodEquivZPowers.symm))

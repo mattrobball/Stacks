@@ -27,13 +27,15 @@ The declarations below accompany `StacksFrontier.AlgebraicGeometry.Spaces.Approx
   stage along *every* test object, with a slice of the index below the cutoff).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Bounded diagrams of schemes -/
 
@@ -48,13 +50,13 @@ end AffineDiagram
 section SiteDiagram
 
 variable {J : Type u} [Category.{u} J]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 end SiteDiagram
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Bounded base changes -/
 
@@ -87,3 +89,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

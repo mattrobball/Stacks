@@ -110,9 +110,9 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 /-- **The global sections of the chart restriction of a module of finite presentation are finitely
 presented.**  For a quasi-coherent `𝒪_X`-module of finite presentation on the small étale site and
@@ -129,50 +129,50 @@ sections are finitely presented by
 
 This is the finite-presentation mirror of
 `AlgebraicGeometry.Space.moduleFinite_sectionsTop_chartSchemeModule`. -/
-theorem finitePresentation_sectionsTop_chartSchemeModule
-    (hM : M.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.finitePresentation_sectionsTop_chartSchemeModule
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hfp : Stacks.SheafOfModules.IsFinitePresentationOnSite M)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (hV : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)) :
     Module.FinitePresentation
-      ((chartScheme V).ringCatSheaf.obj.obj (op (⊤ : (chartScheme V).Opens)))
-      ((chartSchemeModule B S hS X M hM V).val.obj (op (⊤ : (chartScheme V).Opens))) := by
-  let U := _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-    (chartScheme V) (chartFppfObject B S hS X V).left.property ⊤
-  have h0 := module_finitePresentation_sections_of_isFinitePresentationOnSite
+      ((Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj.obj (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)))
+      ((Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM V).val.obj (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens))) := by
+  let U := Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+    (Stacks.AlgebraicGeometry.Space.chartScheme V) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V).left.property ⊤
+  have h0 := Stacks.AlgebraicGeometry.Space.module_finitePresentation_sections_of_isFinitePresentationOnSite
     (B := B) (S := S) (hS := hS) (F := X.obj) (hF := X.property) M
-    hM hfp (openChartOfComparison B S hS X V ⊤)
-    (isAffine_chartScheme_openChartOfComparison_top B S hS X V hV)
+    hM hfp (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X V ⊤)
+    (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChartOfComparison_top B S hS X V hV)
   have h1 := Stacks.SheafOfModules.finitePresentation_sections_pushforward
-    (𝟙 ((structureRingSheaf B S hS X).over V)) M
-    ((SmallEtale.chartLocalizationEquivalence B S hS X.obj V).functor.obj
-      ((representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X V)).inverse.obj U))
+    (𝟙 ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over V)) M
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj V).functor.obj
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V)).inverse.obj U))
     Function.bijective_id h0
   have h2 := @Stacks.SheafOfModules.finitePresentation_sections_pushforward
-    (SmallEtale B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))) inferInstance
+    (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj V))) inferInstance
     (Over V) inferInstance
-    (SmallEtale.topology B S hS (chartSpace B S hS X V).obj)
-    ((SmallEtale.topology B S hS X.obj).over V)
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj V).functor
-    (chartStructureRingSheaf B S hS X V) ((structureRingSheaf B S hS X).over V)
-    (isContinuous_chartLocalization_chartSpace B S hS X V)
-    (𝟙 (chartStructureRingSheaf B S hS X V)) (M.over V)
-    ((representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X V)).inverse.obj U)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X V).obj)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over V)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj V).functor
+    (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X V) ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over V)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X V)
+    (𝟙 (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X V)) (M.over V)
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V)).inverse.obj U)
     Function.bijective_id h1
   have h3 := Stacks.SheafOfModules.finitePresentation_sections_pushforward
     (Stacks.SheafOfModules.reindexBackSharp
-      (J' := SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X V)))
-      (representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X V))
-      (representedSchemeStructureSheaf B S hS (chartFppfObject B S hS X V)))
-    (chartSmallEtaleRestriction B S hS X M V)
+      (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V)))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V)))
+    (Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X M V)
     U
     (Stacks.SheafOfModules.bijective_reindexBackSharp_app _ _ _) h2
   have h4 := Stacks.SheafOfModules.finitePresentation_sections_pushforward
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme V)
-      (chartFppfObject B S hS X V).left.property)
-    (chartSchemeEtaleModule B S hS X M hM V)
-    (⊤ : (chartScheme V).Opens)
-    (_root_.AlgebraicGeometry.SmallEtale.bijective_structureMap_hom_app _ _ _ _) h3
+    (Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (Stacks.AlgebraicGeometry.Space.chartScheme V)
+      (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X V).left.property)
+    (Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModule B S hS X M hM V)
+    (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)
+    (Stacks.AlgebraicGeometry.SmallEtale.bijective_structureMap_hom_app _ _ _ _) h3
   exact Stacks.SheafOfModules.finitePresentation_sections_of_iso
-    (chartSchemeModuleIsoRestrictModule B S hS X M hM V) ⊤ h4
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X M hM V) ⊤ h4
 
 end AlgebraicGeometry.Space
 

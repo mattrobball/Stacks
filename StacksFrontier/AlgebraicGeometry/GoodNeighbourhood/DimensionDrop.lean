@@ -19,9 +19,10 @@ vanishing at the finitely many generic points is a general condition.
   the generic points of `T` off `Z` holds for a general member of `V_n`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace
 open Stacks.Ample Stacks.ProjectiveFromSections Stacks.SectionsVanishingOnSubscheme Stacks.Chow
 
 universe u
@@ -89,7 +90,7 @@ theorem generalIn_notMem_support_genericPoints [IsProper p] {L : X.Modules}
   have : CompactSpace T.subscheme := QuasiCompact.compactSpace_of_compactSpace T.subschemeι
   have : IsLocallyNoetherian T.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (T.subschemeι ≫ p)
-  have : IsNoetherian T.subscheme := {}
+  have : AlgebraicGeometry.IsNoetherian T.subscheme := {}
   let E : Set T.subscheme := {η | η ∈ genericPoints T.subscheme ∧ T.subschemeι η ∉ I.support}
   have : Finite E := ((genericPoints.finite
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).subset
@@ -104,3 +105,4 @@ theorem generalIn_notMem_support_genericPoints [IsProper p] {L : X.Modules}
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

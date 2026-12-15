@@ -39,9 +39,10 @@ so `cd(L) ≤ sup cd(A)` by Tag 0F0R and each `cd(A) ≤ 1 + cd(K)` by Tag 0F0S.
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,6 +60,7 @@ theorem Algebra.trdeg_adjoin_simple_le_one (K L : Type u) [Field K] [Field L] [A
     (e.surjective.comp (AlgHom.rangeRestrict_surjective _))
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology
 
@@ -231,3 +233,4 @@ theorem etaleCohomologicalDimension_spec_le_add_trdeg
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

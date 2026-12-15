@@ -112,7 +112,7 @@ theorem rightDerived_tensorSheafUnitRightIso_inv_comp_tensorSheaf_map (n : ℕ)
           (Scheme.Modules.unitToPushforwardUnit (h.resLE V W hWV))) ≫
       (Scheme.Modules.pullback (S.f' ∣_ V)).map
         (pushforwardUnitIsoAffineTilde (h.resLE V W hWV)).inv) :
-    ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+    ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
         ((tensorSheafUnitRightIso (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv ≫
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -126,14 +126,14 @@ theorem rightDerived_tensorSheafUnitRightIso_inv_comp_tensorSheaf_map (n : ℕ)
   have hunit := affineOpenCohomologyPullbackMap_comp_cohomologyPullbackIsoPushforward_hom
     hsq hWV (preimage_le_preimage_of_isPullback hsq hWV) F' inferInstance n
   have hsheaf := tensorSheafUnitRightIso_inv_comp_tensorSheaf_map S F' h' f'' h hsq hWV m hm
-  have hmap : ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+  have hmap : ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
       ((tensorSheafUnitRightIso (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace
           ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map
           (𝟙 ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F') ×ₘ m)) =
-      ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+      ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
         ((Scheme.Modules.pullbackPushforwardAdjunction
               (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).unit.app
@@ -150,7 +150,7 @@ theorem rightDerived_tensorSheafUnitRightIso_inv_comp_tensorSheaf_map (n : ℕ)
               (𝟙 ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F') ×ₘ
                 (Scheme.Modules.pullback (S.f' ∣_ V)).map
                   (pushforwardUnitIsoAffineTilde (h.resLE V W hWV)).inv))) :=
-    congrArg ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map hsheaf
+    congrArg ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived n).map hsheaf
   exact hmap.trans (functor_map_three_eq _ _ _ _ _ _ hunit)
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

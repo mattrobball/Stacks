@@ -53,6 +53,7 @@ are read off from [StacksProject 09B8] through it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -583,3 +584,4 @@ public noncomputable def adicQuotientEquivalence (hI : I.FG) :
 end Equivalence
 
 end Rig
+end Stacks

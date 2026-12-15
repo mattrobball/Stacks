@@ -69,15 +69,17 @@ homeomorphism statement of Stacks 06R9 is what gets consumed.
 * [Stacks Project, Tag 0GW5](https://stacks.math.columbia.edu/tag/0GW5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universal homeomorphism of algebraic stacks over `S` is quasi-compact.** If every
 canonical base change `𝒵 ×_𝒴 𝒳 ⟶ 𝒵` of `f : 𝒳 ⟶ 𝒴` is a homeomorphism on the points of
@@ -119,3 +121,4 @@ theorem isDecent_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

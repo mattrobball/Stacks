@@ -76,19 +76,21 @@ It is not needed by anything below and it is not assumed.
 * [Stacks Project, Lemma 75.24.3 (Tag 09RJ)](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical pseudofunctoriality of the derived pullback of `𝒪`-modules on algebraic
 spaces, as a pullback-pseudofunctor datum**: the inverse image along `f` is `Lf^*`, the unit law
@@ -99,7 +101,7 @@ This is `AlgebraicGeometry.Space.smallEtaleDerivedPullbackData` with the composi
 of Stacks 0D6D in place of the universal comparison of the total left derived functor along the
 composite; see this file's module documentation for why both are wanted and why no comparison of
 the two is needed. -/
-def canonicalPullbackData : PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) where
+def canonicalPullbackData : CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) where
   pull f := smallEtaleDerivedModulePullback B S hS f
   idIso X := (DerivedPullbackComposition.canonical B S hS).idIso X
   compIso f g := ((DerivedPullbackComposition.canonical B S hS).iso f g (f ≫ g) rfl).symm
@@ -122,10 +124,10 @@ theorem canonicalPullbackData_triangle {X Y Z : AlgebraicSpaces B S hS} (f : X �
     (canonicalPullbackData B S hS).triangle h =
       ((DerivedPullbackComposition.canonical B S hS).iso f g k h).symm := by
   subst h
-  exact PullbackData.triangle_rfl (canonicalPullbackData B S hS) f g
+  exact CategoryTheory.PullbackData.triangle_rfl (canonicalPullbackData B S hS) f g
 
 variable {B S hS} {J : Type w} [Preorder J] {b : AlgebraicSpaces B S hS}
-  (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+  (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
   (X Y : derivedModules B S hS b) (j : J)
 
 /-- **The map to the limit of Stacks 09RI for
@@ -147,9 +149,9 @@ theorem projHom_canonicalPullbackData
         (smallEtaleDerivedModulePullback B S hS (Sys.proj j)).map φ ≫
         (((DerivedPullbackComposition.canonical B S hS).iso (Sys.proj j) (Sys.toBase j)
           Sys.limitToBase (Sys.proj_toBase j)).app Y).hom := by
-  rw [PullbackData.LimitSystem.projHom, PullbackData.factorHom,
+  rw [CategoryTheory.PullbackData.LimitSystem.projHom, CategoryTheory.PullbackData.factorHom,
     canonicalPullbackData_triangle B S hS]
-  exact (Functor.conjHom_symm _ φ).symm
+  exact (CategoryTheory.Functor.conjHom_symm _ φ).symm
 
 /-- **The transition map of Stacks 09RI for
 `AlgebraicGeometry.Space.canonicalPullbackData`, written out**: the derived pullback along the
@@ -164,10 +166,11 @@ theorem trans_canonicalPullbackData (i : J) (h : i ≤ j)
         (smallEtaleDerivedModulePullback B S hS (Sys.transition h)).map φ ≫
         (((DerivedPullbackComposition.canonical B S hS).iso (Sys.transition h) (Sys.toBase i)
           (Sys.toBase j) (Sys.transition_toBase h)).app Y).hom := by
-  rw [PullbackData.LimitSystem.trans, PullbackData.factorHom,
+  rw [CategoryTheory.PullbackData.LimitSystem.trans, CategoryTheory.PullbackData.factorHom,
     canonicalPullbackData_triangle B S hS]
-  exact (Functor.conjHom_symm _ φ).symm
+  exact (CategoryTheory.Functor.conjHom_symm _ φ).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

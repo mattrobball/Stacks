@@ -40,15 +40,17 @@ the filtered system is then reindexed by a directed poset
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `S` be a scheme, `X` a quasi-compact and quasi-separated algebraic space over `S` and `𝒜` a
 quasi-coherent `𝒪_X`-algebra.  Then `𝒜` is the colimit, in the category of all `𝒪_X`-algebras, of a
@@ -101,3 +103,4 @@ theorem exists_directed_isFinitePresentation_quasicoherentAlgebra (Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

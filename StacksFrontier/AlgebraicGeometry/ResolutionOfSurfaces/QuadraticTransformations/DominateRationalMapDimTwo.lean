@@ -121,7 +121,7 @@ private theorem exists_extension_finite_compl {S X Y : Scheme.{u}} [X.Over S] [Y
     have hyU : η ⟨D, hDT⟩ ∈ (f.domain : Set X)ᶜ := by
       rw [hTC]
       exact Set.mem_sUnion.mpr ⟨D, hDT, hyD.mem⟩
-    rcases coheight_eq_one_or_two_of_notMem_dense hdim.le f.dense_domain hyU with h1 | h2
+    rcases AlgebraicGeometry.coheight_eq_one_or_two_of_notMem_dense hdim.le f.dense_domain hyU with h1 | h2
     · have hyF : η ⟨D, hDT⟩ ∈ hFfinite.toFinset := hFfinite.mem_toFinset.mpr
         ⟨⟨⟨D, hDT⟩, rfl⟩, by rw [ringKrullDim_stalk_eq_coheight, h1]; rfl⟩
       have hxy : x ≤ η ⟨D, hDT⟩ := Scheme.le_iff_specializes.mpr (hyD.specializes hxD)
@@ -129,14 +129,14 @@ private theorem exists_extension_finite_compl {S X Y : Scheme.{u}} [X.Over S] [Y
       have hyx : ¬ η ⟨D, hDT⟩ ≤ x := fun hyx => hne (inseparable_iff_specializes_and.mpr
         ⟨Scheme.le_iff_specializes.mp hxy, Scheme.le_iff_specializes.mp hyx⟩).eq.symm
       refine le_antisymm
-        (WithBot.coe_le_coe.mp ((coheight_le_topologicalKrullDim x).trans hdim.le)) ?_
+        (WithBot.coe_le_coe.mp ((AlgebraicGeometry.coheight_le_topologicalKrullDim x).trans hdim.le)) ?_
       calc
         (2 : ℕ∞) = Order.coheight (η ⟨D, hDT⟩) + 1 := by rw [h1]; norm_num
         _ ≤ Order.coheight x := Order.coheight_add_one_le (lt_of_le_not_ge hxy hyx)
-    · rw [eq_genericPoint_of_coheight_two hdim.le hyD h2 hxD]
+    · rw [AlgebraicGeometry.eq_genericPoint_of_coheight_two hdim.le hyD h2 hxD]
       exact h2
   have hptclosed : ∀ x : X, x ∉ (f₁.domain : Set X) → IsClosed ({x} : Set X) :=
-    fun x hx => isClosed_singleton_of_coheight_two hdim.le (hco2 x hx)
+    fun x hx => AlgebraicGeometry.isClosed_singleton_of_coheight_two hdim.le (hco2 x hx)
   refine ⟨f₁, hff₁, hf₁base, hfrestrict,
     finite_of_forall_isClosed_singleton f₁.domain.is_open'.isClosed_compl hptclosed, hptclosed,
     fun x hx => ?_⟩
@@ -193,7 +193,7 @@ public theorem exists_pointBlowupChain_resolving_partialMap_of_dim_two
     have hcond : (pullback.fst r f.domain.ι ≫ s) ≫ p =
         (pullback.snd r f.domain.ι ≫ X.homOfLE hle) ≫ f₁.domain.ι := by
       rw [Category.assoc, hs, pullback.condition, Category.assoc, Scheme.homOfLE_ι]
-    let m : pullback r f.domain.ι ⟶ pullback p f₁.domain.ι :=
+    let m : Limits.pullback r f.domain.ι ⟶ Limits.pullback p f₁.domain.ι :=
       pullback.lift (pullback.fst r f.domain.ι ≫ s)
         (pullback.snd r f.domain.ι ≫ X.homOfLE hle) hcond
     have hmfst : m ≫ pullback.fst p f₁.domain.ι = pullback.fst r f.domain.ι ≫ s :=

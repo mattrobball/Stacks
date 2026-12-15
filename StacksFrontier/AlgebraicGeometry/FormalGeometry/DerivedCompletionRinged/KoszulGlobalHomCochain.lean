@@ -163,9 +163,10 @@ limit of
 * [Stacks Project, Tag 0920](https://stacks.math.columbia.edu/tag/0920)
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -174,6 +175,7 @@ universe u
 /-! ## Transporting the value of a cochain along an equality of degrees -/
 
 namespace CochainComplex.HomComplex.Cochain
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex.Cochain
 
 variable {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜] {F G : CochainComplex 𝒜 ℤ} {m : ℤ}
 
@@ -217,6 +219,7 @@ theorem termι_comp_mapX (α : F ⟶ G) {p : ℤ} (S : Idx r p) :
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-! ## The Koszul sign twist -/
 
@@ -300,19 +303,19 @@ complex.** This is `CategoryTheory.AlternatingCech.termι` at the system
 `AlgebraicGeometry.RingedSite.koszulPowerFunctor`, whose values are all the unit object, written
 so that its source is `𝒪` and its target the degree-`p` term of
 `AlgebraicGeometry.RingedSite.koszulPowerComplex` on the nose. -/
-def koszulFactorι {p : ℤ} (T : AlternatingCech.Idx r p) :
+def koszulFactorι {p : ℤ} (T : CategoryTheory.AlternatingCech.Idx r p) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
       (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).X p :=
-  AlternatingCech.termι (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) T
+  CategoryTheory.AlternatingCech.termι (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) T
 
 /-- **A morphism out of the degree-`p` term of the Koszul complex assembled from its values on
 the factors.** This is `CategoryTheory.AlternatingCech.termDesc`, written with the factors
 spelled as `𝒪`. -/
 def koszulFactorDesc {p : ℤ} {Z : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (g : AlternatingCech.Idx r p →
+    (g : CategoryTheory.AlternatingCech.Idx r p →
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ Z)) :
     (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).X p ⟶ Z :=
-  AlternatingCech.termDesc (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) g
+  CategoryTheory.AlternatingCech.termDesc (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) g
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The morphism assembled by `koszulFactorDesc` restricts on the factor indexed by `T` to
@@ -320,11 +323,11 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] in
 @[simp]
 theorem koszulFactorι_comp_koszulFactorDesc {p : ℤ}
     {Z : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (g : AlternatingCech.Idx r p →
+    (g : CategoryTheory.AlternatingCech.Idx r p →
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ Z))
-    (T : AlternatingCech.Idx r p) :
+    (T : CategoryTheory.AlternatingCech.Idx r p) :
     koszulFactorι X A ρ a n T ≫ koszulFactorDesc X A ρ a n g = g T :=
-  AlternatingCech.termι_comp_termDesc _ _ _
+  CategoryTheory.AlternatingCech.termι_comp_termDesc _ _ _
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **Two morphisms out of the degree-`p` term of the Koszul complex agreeing on every factor
@@ -332,16 +335,16 @@ are equal.** -/
 theorem koszulFactor_hom_ext {p : ℤ}
     {Z : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     {h h' : (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).X p ⟶ Z}
-    (hyp : ∀ T : AlternatingCech.Idx r p,
+    (hyp : ∀ T : CategoryTheory.AlternatingCech.Idx r p,
       koszulFactorι X A ρ a n T ≫ h = koszulFactorι X A ρ a n T ≫ h') : h = h' :=
-  AlternatingCech.term_hom_ext _ hyp
+  CategoryTheory.AlternatingCech.term_hom_ext _ hyp
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The inclusion of a factor transported along an equality of degrees.** The factor indexed
 by a subset `S` sits in degree `#S`, and the Čech differential presents it in degree `#S' + 1`
 for `S = S' ∪ \{i\}`; the two spellings of the degree are equal but not identical. -/
-theorem koszulFactorι_congr {p p' : ℤ} (T : AlternatingCech.Idx r p)
-    (T' : AlternatingCech.Idx r p') (hp : p = p') (hT : (T.val : Finset (Fin r)) = T'.val) :
+theorem koszulFactorι_congr {p p' : ℤ} (T : CategoryTheory.AlternatingCech.Idx r p)
+    (T' : CategoryTheory.AlternatingCech.Idx r p') (hp : p = p') (hT : (T.val : Finset (Fin r)) = T'.val) :
     koszulFactorι X A ρ a n T ≫
         eqToHom (congrArg
           (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).X hp) =
@@ -355,18 +358,18 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] in
 indices `i` outside `T`, of multiplication by `f_i^{n+1}` followed by the inclusion of the factor
 indexed by `T ∪ \{i\}`. This is `CategoryTheory.AlternatingCech.termι_comp_d` of
 `KoszulGlobalHomComplex.lean` at the Koszul system, with the transition map named. -/
-theorem koszulFactorι_comp_d {p : ℤ} (T : AlternatingCech.Idx r p) :
+theorem koszulFactorι_comp_d {p : ℤ} (T : CategoryTheory.AlternatingCech.Idx r p) :
     koszulFactorι X A ρ a n T ≫
         (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).d p (p + 1) =
       ∑ i : {i : Fin r // i ∉ T.val}, Cech.cechSign T.val i.val •
         (koszulScalar X (fun j ↦ globalSectionOfSections (ρ (a j)))
             (koszulExp n T.val (insert i.val T.val)) ≫
-          koszulFactorι X A ρ a n (AlternatingCech.insertIdx T i)) := by
+          koszulFactorι X A ρ a n (CategoryTheory.AlternatingCech.insertIdx T i)) := by
   refine Eq.trans (congrArg (fun φ ↦ koszulFactorι X A ρ a n T ≫ φ)
-    (AlternatingCech.complex_d
+    (CategoryTheory.AlternatingCech.complex_d
       (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) p)) ?_
-  refine Eq.trans (AlternatingCech.termι_comp_d T) (Finset.sum_congr rfl fun i _ ↦ ?_)
-  rw [show Cech.cechSign (AlternatingCech.insertIdx T i).val i.val = Cech.cechSign T.val i.val from
+  refine Eq.trans (CategoryTheory.AlternatingCech.termι_comp_d T) (Finset.sum_congr rfl fun i _ ↦ ?_)
+  rw [show Cech.cechSign (CategoryTheory.AlternatingCech.insertIdx T i).val i.val = Cech.cechSign T.val i.val from
     Cech.cechSign_insert _ _]
   rfl
 
@@ -399,7 +402,7 @@ def koszulHomComponent (t : ℤ)
     (z : Cochain (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n) J t)
     (S : Finset (Fin r)) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ J.X (t + (S.card : ℤ)) :=
-  koszulTwist S • (koszulFactorι X A ρ a n (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) ≫
+  koszulTwist S • (koszulFactorι X A ρ a n (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)) ≫
     z.v (S.card : ℤ) (t + (S.card : ℤ)) (add_comm _ _))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -409,7 +412,7 @@ theorem koszulHomComponent_def (t : ℤ)
     (z : Cochain (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n) J t)
     (S : Finset (Fin r)) :
     koszulHomComponent X A ρ a J n t z S =
-      koszulTwist S • (koszulFactorι X A ρ a n (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) ≫
+      koszulTwist S • (koszulFactorι X A ρ a n (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)) ≫
         z.v (S.card : ℤ) (t + (S.card : ℤ)) (add_comm _ _)) :=
   rfl
 
@@ -469,7 +472,7 @@ theorem koszulHomOfComponents_koszulHomComponent (t : ℤ)
   subst h
   rw [koszulHomOfComponents_v, koszulFactorι_comp_koszulFactorDesc, koszulHomComponent_def,
     Preadditive.zsmul_comp, Category.assoc,
-    Cochain.v_comp_eqToHom z (S.card : ℤ) (t + (S.card : ℤ)) ((S.card : ℤ) + t)
+    Stacks.CochainComplex.HomComplex.Cochain.v_comp_eqToHom z (S.card : ℤ) (t + (S.card : ℤ)) ((S.card : ℤ) + t)
       (add_comm _ _) (add_comm _ _) _,
     smul_smul, koszulTwist_mul_self, one_smul]
 
@@ -534,21 +537,21 @@ theorem koszulFactorι_insertIdx_comp_v (t : ℤ)
     (z : Cochain (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n) J t)
     (S : Finset (Fin r)) (i : {i : Fin r // i ∉ S}) :
     koszulFactorι X A ρ a n
-        (AlternatingCech.insertIdx (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) i) ≫
+        (CategoryTheory.AlternatingCech.insertIdx (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)) i) ≫
           z.v ((S.card : ℤ) + 1) (t + 1 + (S.card : ℤ)) (by ring) =
       koszulTwist (insert i.val S) • (koszulHomComponent X A ρ a J n t z (insert i.val S) ≫
         eqToHom (congrArg J.X (koszulInsertDegree t S i.property))) := by
   rw [← koszulFactorι_congr X A ρ a n
-      (⟨insert i.val S, rfl⟩ : AlternatingCech.Idx r ((insert i.val S).card : ℤ))
-      (AlternatingCech.insertIdx (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) i)
+      (⟨insert i.val S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r ((insert i.val S).card : ℤ))
+      (CategoryTheory.AlternatingCech.insertIdx (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)) i)
       (by rw [Finset.card_insert_of_notMem i.property]; push_cast; ring) rfl,
     Category.assoc,
-    Cochain.eqToHom_comp_v z ((insert i.val S).card : ℤ) ((S.card : ℤ) + 1)
+    Stacks.CochainComplex.HomComplex.Cochain.eqToHom_comp_v z ((insert i.val S).card : ℤ) ((S.card : ℤ) + 1)
       (t + 1 + (S.card : ℤ)) (by ring)
       (by rw [Finset.card_insert_of_notMem i.property]; push_cast; ring) _,
     koszulHomComponent_def, Preadditive.zsmul_comp, smul_smul, koszulTwist_mul_self, one_smul,
     Category.assoc,
-    Cochain.v_comp_eqToHom z ((insert i.val S).card : ℤ) (t + ((insert i.val S).card : ℤ))
+    Stacks.CochainComplex.HomComplex.Cochain.v_comp_eqToHom z ((insert i.val S).card : ℤ) (t + ((insert i.val S).card : ℤ))
       (t + 1 + (S.card : ℤ)) (add_comm _ _) (koszulInsertDegree t S i.property) _]
 
 /-- The combined sign of the contraction term. -/
@@ -592,7 +595,7 @@ theorem koszulHomComponent_delta (t : ℤ)
   congr 1
   · rw [koszulHomComponent_def, Preadditive.zsmul_comp, Category.assoc]
   · rw [Units.smul_def, Preadditive.comp_zsmul, ← Category.assoc,
-      koszulFactorι_comp_d X A ρ a n (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)),
+      koszulFactorι_comp_d X A ρ a n (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)),
       Preadditive.sum_comp, Finset.smul_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [Preadditive.zsmul_comp, Category.assoc,
@@ -772,13 +775,13 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] in
 `∏_{i ∈ T} f_i` followed by the inclusion of the factor indexed by `T` at the next power. This
 is `CategoryTheory.AlternatingCech.termι_comp_mapX` at
 `AlgebraicGeometry.RingedSite.koszulPowerTrans`. -/
-theorem koszulFactorι_comp_koszulPowerComplexMap {p : ℤ} (T : AlternatingCech.Idx r p) :
+theorem koszulFactorι_comp_koszulPowerComplexMap {p : ℤ} (T : CategoryTheory.AlternatingCech.Idx r p) :
     koszulFactorι X A ρ a n T ≫
         (koszulPowerComplexMap X (fun i ↦ globalSectionOfSections (ρ (a i))) n).f p =
       koszulScalar X (fun i ↦ globalSectionOfSections (ρ (a i)))
           (fun i ↦ if i ∈ T.val then 1 else 0) ≫
         koszulFactorι X A ρ a (n + 1) T :=
-  AlternatingCech.termι_comp_mapX
+  CategoryTheory.AlternatingCech.termι_comp_mapX
     (koszulPowerTrans X (fun i ↦ globalSectionOfSections (ρ (a i))) n) T
 
 /-- **Precomposition with a map of complexes, on the `Γ(𝒞, 𝒪)`-linear DG Hom complexes.** For
@@ -836,7 +839,7 @@ theorem koszulHomComponent_precomp (t : ℤ)
       (add_zero _) (add_comm _ _),
     Cochain.ofHom_v, ← Category.assoc,
     koszulFactorι_comp_koszulPowerComplexMap X A ρ a n
-      (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)),
+      (⟨S, rfl⟩ : CategoryTheory.AlternatingCech.Idx r (S.card : ℤ)),
     Category.assoc, ← Preadditive.comp_zsmul, koszulHomComponent_def]
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -1320,3 +1323,4 @@ end Assembly
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

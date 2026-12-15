@@ -23,11 +23,13 @@ sign, followed by the shift of the right unitor of `K`, is the right unitor of `
   equal functors `K ↦ Tot(F(K, L))`, and the identification commutes with the shift.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C] [HasZeroObject C]
   [(curriedTensor C).Additive] [∀ X₁ : C, ((curriedTensor C).obj X₁).Additive]
@@ -37,21 +39,21 @@ variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C] [HasZeroO
 of the inverse of the right unitor of `K`. -/
 theorem rightUnitor_inv_comp_mapBifunctorShift₁Iso_hom :
     (HomologicalComplex.rightUnitor (K⟦n⟧)).inv ≫
-        (mapBifunctorShift₁Iso K (HomologicalComplex.tensorUnit C (ComplexShape.up ℤ))
+        (_root_.CochainComplex.mapBifunctorShift₁Iso K (HomologicalComplex.tensorUnit C (ComplexShape.up ℤ))
           (curriedTensor C) n).hom =
       (HomologicalComplex.rightUnitor K).inv⟦n⟧' := by
   have h (L : CochainComplex C ℤ) (i : ℤ) :
       (HomologicalComplex.rightUnitor L).inv.f i = (HomologicalComplex.rightUnitor' L).inv i :=
     rfl
   ext m
-  rw [HomologicalComplex.comp_f, h, shiftFunctor_map_f', h, HomologicalComplex.rightUnitor'_inv,
+  rw [HomologicalComplex.comp_f, h, _root_.CochainComplex.shiftFunctor_map_f', h, HomologicalComplex.rightUnitor'_inv,
     HomologicalComplex.rightUnitor'_inv, Category.assoc, Category.assoc,
-    ι_mapBifunctorShift₁Iso_hom_f _ _ _ _ m 0 m (add_zero m) (m + n) (m + n) rfl rfl]
-  simp [shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq]
+    _root_.CochainComplex.ι_mapBifunctorShift₁Iso_hom_f _ _ _ _ m 0 m (add_zero m) (m + n) (m + n) rfl rfl]
+  simp [_root_.CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq]
 
 /-- **The right unitor of cochain complexes commutes with the shift.** -/
 theorem mapBifunctorShift₁Iso_hom_comp_shift_rightUnitor_hom :
-    (mapBifunctorShift₁Iso K (HomologicalComplex.tensorUnit C (ComplexShape.up ℤ))
+    (_root_.CochainComplex.mapBifunctorShift₁Iso K (HomologicalComplex.tensorUnit C (ComplexShape.up ℤ))
           (curriedTensor C) n).hom ≫ (HomologicalComplex.rightUnitor K).hom⟦n⟧' =
       (HomologicalComplex.rightUnitor (K⟦n⟧)).hom := by
   rw [← cancel_epi (HomologicalComplex.rightUnitor (K⟦n⟧)).inv, Iso.inv_hom_id,
@@ -104,9 +106,9 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D] [Pre
 whatever instances are used to form the total complexes. -/
 theorem map₂CochainComplex_flip_obj_eq (F G : C₁ ⥤ C₂ ⥤ D) (h : F = G)
     [F.Additive] [∀ X₁ : C₁, (F.obj X₁).Additive]
-    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F]
+    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F]
     [G.Additive] [∀ X₁ : C₁, (G.obj X₁).Additive]
-    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ G]
+    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ G]
     (L : CochainComplex C₂ ℤ) :
     F.map₂CochainComplex.flip.obj L = G.map₂CochainComplex.flip.obj L := by
   subst h
@@ -115,9 +117,9 @@ theorem map₂CochainComplex_flip_obj_eq (F G : C₁ ⥤ C₂ ⥤ D) (h : F = G)
 /-- The identification of `map₂CochainComplex_flip_obj_eq` commutes with the shift. -/
 theorem commShift_eqToHom_map₂CochainComplex_flip_obj (F G : C₁ ⥤ C₂ ⥤ D) (h : F = G)
     [F.Additive] [∀ X₁ : C₁, (F.obj X₁).Additive]
-    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F]
+    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F]
     [G.Additive] [∀ X₁ : C₁, (G.obj X₁).Additive]
-    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ G]
+    [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ G]
     (L : CochainComplex C₂ ℤ) :
     NatTrans.CommShift (eqToHom (map₂CochainComplex_flip_obj_eq F G h L)) ℤ := by
   subst h
@@ -128,3 +130,4 @@ end Transport
 end CochainComplex
 
 end
+end Stacks

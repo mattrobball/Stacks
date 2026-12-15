@@ -131,10 +131,10 @@ the only step this direction needs beyond the comparison itself. -/
 theorem isZero_cohomology_of_isZero_rightDerivedPlus_pushforward
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g] [QuasiSeparated g] [IsAffine Y₀]
     (i : ℤ) (F : X₀.Modules) [F.IsQuasicoherent]
-    (h : IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F)) :
-    IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) := by
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) := by
   refine isZero_of_isZero_restrictScalars g.appTop _ ?_
-  exact IsZero.of_iso ((moduleGlobalSections Y₀).map_isZero h)
+  exact IsZero.of_iso ((Cohomology.AffineBase.moduleGlobalSections Y₀).map_isZero h)
       ((cohomologyIsoGlobalSectionsRightDerivedPushforward g i).app ⟨F, inferInstance⟩)
 
 /-- **Along an affine morphism, vanishing of the cohomology of the direct image is vanishing of
@@ -148,9 +148,9 @@ the statements this feeds are `ℤ`-indexed. -/
 theorem isZero_cohomology_of_isZero_cohomology_pushforward_of_isAffineHom
     {X₁ X₀ : Scheme.{u}} (g' : X₁ ⟶ X₀) [IsAffineHom g']
     (F₁ : X₁.Modules) [F₁.IsQuasicoherent] {i : ℤ} {n : ℕ} (hin : i = (n : ℤ))
-    (h : IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj
       ((Scheme.Modules.pushforward g').obj F₁))) :
-    IsZero (((moduleGlobalSections X₁).rightDerivedPlus i).obj F₁) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₁) i)).obj F₁) := by
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ hin] at h ⊢
   refine isZero_of_isZero_restrictScalars g'.appTop _ ?_
   exact IsZero.of_iso h (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward g' F₁ n)
@@ -174,9 +174,9 @@ theorem isZero_rightDerivedPlus_pushforward_baseChange_of_isAffine
     (sq : IsPullback g' f' f g) [IsAffine Y₀] [IsAffine Y₁]
     [QuasiCompact f] [QuasiSeparated f]
     {i : ℤ} {n : ℕ} (hin : i = (n : ℤ)) (F₁ : X₁.Modules) [F₁.IsQuasicoherent]
-    (hvan : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj
+    (hvan : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj
       ((Scheme.Modules.pushforward g').obj F₁))) :
-    IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F₁) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F₁) := by
   have hg' := isAffineHom_of_isPullback_of_isAffine sq
   have hqcf' : QuasiCompact f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact) sq
@@ -203,7 +203,7 @@ integer-to-natural crossing the affine case asks for is available. -/
 theorem isZero_rightDerivedPlus_pushforward_baseChange
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
     (i : ℤ) (hi : (S.d : ℤ) < i) (F' : S.X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus i).obj F') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') i)).obj F') := by
   refine isZero_rightDerivedPlus_pushforward_of_affineCase S ?_ i hi F'
   intro X₀ Y₀ X₁ Y₁ f g' f'' g sq _ _ _ _ hvan j hj F₁ hF₁
   have : F₁.IsQuasicoherent := hF₁

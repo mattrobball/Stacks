@@ -115,7 +115,7 @@ lemma injective_tmulOne_app_of_trivialization {W : Opens X}
     Function.Injective
       (((PresheafOfModules.toPresheaf (O X).obj).map (tmulOne X L)).app (op V)) :=
   injective_unitApp_of_linearEquiv (toK₀ X) L.val (op V)
-    (toTotalQuotientSheaf_app_injective X V) (t.θ V h)
+    (AlgebraicGeometry.toTotalQuotientSheaf_app_injective X V) (t.θ V h)
 
 /-- **For an invertible `L`, the map `x ↦ 1 ⊗ x` is locally injective.** Every point of every
 open set has a trivializing neighbourhood inside it, namely its intersection with a member of a
@@ -137,7 +137,7 @@ lemma injective_tmulOne_app_nhds
 /-- **The denominator ideal of a meromorphic section of an invertible sheaf embeds in the
 structure sheaf.** Stacks Tag 02P0, "inclusion is injective". -/
 @[stacks 02P0 "inclusion is injective"]
-theorem denominatorIdeal_inclusion_mono (s : MeromorphicSection.{u, u} X.sheaf L)
+theorem denominatorIdeal_inclusion_mono (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf (O X).property L) :
     Mono (denominatorIdealι X L s) :=
   mono_denominatorIdealIncl X L s (injective_tmulOne_app_nhds X L hL)

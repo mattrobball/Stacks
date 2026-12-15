@@ -31,9 +31,10 @@ this is the only summand of `Tot^n` of weight `p`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Limits
 
@@ -56,6 +57,7 @@ lemma imageSubobject_factors_arrow_comp_of_comp_eq {X Y : C} (e : X ⟶ X) (e' :
 end CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {I : Type*} {c : ComplexShape I}
 
@@ -87,7 +89,7 @@ lemma subcomplexOfSubobjectsι_f (L : HomologicalComplex C c)
 instance (L : HomologicalComplex C c) (F : ∀ n, Subobject (L.X n))
     (hF : ∀ i j, (F j).Factors ((F i).arrow ≫ L.d i j)) :
     Mono (subcomplexOfSubobjectsι L F hF) :=
-  mono_of_mono_f _ fun n => inferInstanceAs (Mono (F n).arrow)
+  _root_.HomologicalComplex.mono_of_mono_f _ fun n => inferInstanceAs (Mono (F n).arrow)
 
 /-- The inclusion of subcomplexes induced by an inclusion of the families of subobjects. -/
 noncomputable def subcomplexOfSubobjectsMap (L : HomologicalComplex C c)
@@ -118,6 +120,7 @@ lemma subcomplexOfSubobjectsMap_ι (L : HomologicalComplex C c)
 end HomologicalComplex
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -135,13 +138,13 @@ variable {K}
 @[reassoc]
 lemma ι_totalProjector (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (i j n : ℤ)
     (h : i + j = n) :
-    K.ιTotal (ComplexShape.up ℤ) i j n h ≫ K.totalProjector P n =
+    K.ιTotal (ComplexShape.up ℤ) i j n h ≫ (HomologicalComplex₂.totalProjector K P n) =
       if P i j then K.ιTotal (ComplexShape.up ℤ) i j n h else 0 :=
   K.ι_totalDesc _ i j h
 
 private theorem totalProjector_comp_totalProjector (P Q : ℤ → ℤ → Prop)
     [∀ i j, Decidable (P i j)] [∀ i j, Decidable (Q i j)] (hPQ : ∀ i j, P i j → Q i j) (n : ℤ) :
-    K.totalProjector P n ≫ K.totalProjector Q n = K.totalProjector P n := by
+    (HomologicalComplex₂.totalProjector K P n) ≫ (HomologicalComplex₂.totalProjector K Q n) = (HomologicalComplex₂.totalProjector K P n) := by
   refine HomologicalComplex₂.total.hom_ext _ fun i j h => ?_
   rw [ι_totalProjector_assoc, ι_totalProjector]
   split_ifs with hP
@@ -149,8 +152,8 @@ private theorem totalProjector_comp_totalProjector (P Q : ℤ → ℤ → Prop)
   · exact zero_comp
 
 lemma totalProjector_idempotent (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (n : ℤ) :
-    K.totalProjector P n ≫ K.totalProjector P n = K.totalProjector P n :=
-  K.totalProjector_comp_totalProjector P P (fun _ _ => id) n
+    (HomologicalComplex₂.totalProjector K P n) ≫ (HomologicalComplex₂.totalProjector K P n) = (HomologicalComplex₂.totalProjector K P n) :=
+  (HomologicalComplex₂.totalProjector_comp_totalProjector (K := K) P P (fun _ _ => id) n)
 
 /-- The summand inclusions of the total complex followed by its differential. -/
 @[reassoc]
@@ -169,8 +172,8 @@ lemma ι_total_d (i j n : ℤ) (h : i + j = n) :
 differential of the total complex, in the sense that its image is a subcomplex. -/
 lemma totalProjector_d (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
     (h₁ : ∀ i j, P i j → P (i + 1) j) (h₂ : ∀ i j, P i j → P i (j + 1)) (n m : ℤ) :
-    K.totalProjector P n ≫ (K.total (ComplexShape.up ℤ)).d n m ≫ K.totalProjector P m =
-      K.totalProjector P n ≫ (K.total (ComplexShape.up ℤ)).d n m := by
+    (HomologicalComplex₂.totalProjector K P n) ≫ (K.total (ComplexShape.up ℤ)).d n m ≫ (HomologicalComplex₂.totalProjector K P m) =
+      (HomologicalComplex₂.totalProjector K P n) ≫ (K.total (ComplexShape.up ℤ)).d n m := by
   by_cases h : n + 1 = m
   · subst h
     refine HomologicalComplex₂.total.hom_ext _ fun i j hij => ?_
@@ -184,16 +187,16 @@ lemma totalProjector_d (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
 
 lemma totalProjector_le (P Q : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
     [∀ i j, Decidable (Q i j)] (hPQ : ∀ i j, P i j → Q i j) (n : ℤ) :
-    imageSubobject (K.totalProjector P n) ≤ imageSubobject (K.totalProjector Q n) := by
-  refine imageSubobject_le _ (K.totalProjector P n ≫ factorThruImageSubobject _) ?_
+    imageSubobject ((HomologicalComplex₂.totalProjector K P n)) ≤ imageSubobject ((HomologicalComplex₂.totalProjector K Q n)) := by
+  refine imageSubobject_le _ ((HomologicalComplex₂.totalProjector K P n) ≫ factorThruImageSubobject _) ?_
   rw [Category.assoc, imageSubobject_arrow_comp]
-  exact K.totalProjector_comp_totalProjector P Q hPQ n
+  exact (HomologicalComplex₂.totalProjector_comp_totalProjector (K := K) P Q hPQ n)
 
 /-- The image of `totalProjector P` contains the summands `K^{i,j}` with `P i j`. -/
 lemma imageSubobject_ιTotal_le_totalProjector (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
     (i j n : ℤ) (h : i + j = n) (hP : P i j) :
     imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n h) ≤
-      imageSubobject (K.totalProjector P n) := by
+      imageSubobject ((HomologicalComplex₂.totalProjector K P n)) := by
   refine imageSubobject_le _ (K.ιTotal (ComplexShape.up ℤ) i j n h ≫ factorThruImageSubobject _) ?_
   rw [Category.assoc, imageSubobject_arrow_comp, ι_totalProjector, ite_eq_left hP]
 
@@ -203,7 +206,7 @@ lemma totalProjector_le_of_forall (P : ℤ → ℤ → Prop) [∀ i j, Decidable
     (n : ℤ) (Z : Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hZ : ∀ i j (h : i + j = n), P i j →
       imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n h) ≤ Z) :
-    imageSubobject (K.totalProjector P n) ≤ Z := by
+    imageSubobject ((HomologicalComplex₂.totalProjector K P n)) ≤ Z := by
   refine imageSubobject_le _ (K.totalDesc fun i j h =>
     if hP : P i j then factorThruImageSubobject _ ≫ Subobject.ofLE _ _ (hZ i j h hP) else 0) ?_
   refine HomologicalComplex₂.total.hom_ext _ fun i j h => ?_
@@ -220,27 +223,27 @@ variable (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂
 `w` which increases along both differentials. -/
 noncomputable abbrev totalFiltrationStep (p : ℤ) : CochainComplex C ℤ :=
   HomologicalComplex.subcomplexOfSubobjects (K.total (ComplexShape.up ℤ))
-    (fun n => imageSubobject (K.totalProjector (fun i j => p ≤ w i j) n))
+    (fun n => imageSubobject ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) n)))
     (fun n m => CategoryTheory.Limits.imageSubobject_factors_arrow_comp_of_comp_eq _ _ _
-      (K.totalProjector_d (fun i j => p ≤ w i j) (fun i j h => h.trans (h₁ i j))
-        (fun i j h => h.trans (h₂ i j)) n m))
+      ((HomologicalComplex₂.totalProjector_d (K := K) (fun i j => p ≤ w i j) (fun i j h => h.trans (h₁ i j))
+        (fun i j h => h.trans (h₂ i j)) n m)))
 
 /-- The filtration of the total complex by a weight `w` which increases along both
 differentials. -/
 noncomputable abbrev totalFiltration : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ where
   X := K.total (ComplexShape.up ℤ)
-  filtration := Filtration.ofDiagram
-    { obj p := K.totalFiltrationStep w h₁ h₂ p.unop
+  filtration := CategoryTheory.Filtration.ofDiagram
+    { obj p := (HomologicalComplex₂.totalFiltrationStep K w h₁ h₂ p.unop)
       map f := HomologicalComplex.subcomplexOfSubobjectsMap _ _ _
-        fun n => K.totalProjector_le _ _ (fun _ _ hi => (leOfHom f.unop).trans hi) n
+        fun n => (HomologicalComplex₂.totalProjector_le (K := K) _ _ (fun _ _ hi => (leOfHom f.unop).trans hi) n)
       map_id _ := by ext n; simp
       map_comp _ _ := by ext n; simp }
     { app p := HomologicalComplex.subcomplexOfSubobjectsι _ _ _
       naturality _ _ _ := by ext n; simp }
 
 lemma mk_totalFiltration_ι_f (p n : ℤ) :
-    Subobject.mk (((K.totalFiltration w h₁ h₂).filtration.ι.app (op p)).f n) =
-      imageSubobject (K.totalProjector (fun i j => p ≤ w i j) n) :=
+    Subobject.mk ((((HomologicalComplex₂.totalFiltration K w h₁ h₂)).filtration.ι.app (op p)).f n) =
+      imageSubobject ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) n)) :=
   Subobject.mk_arrow _
 
 end Filtration
@@ -248,12 +251,12 @@ end Filtration
 /-- The total complex of a double complex filtered by the first coordinate:
 `F_I^p Tot^n = ⨁_{i + j = n, i ≥ p} K^{i,j}`. -/
 noncomputable abbrev totalFiltration₁ : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ :=
-  K.totalFiltration (fun i _ => i) (fun _ _ => by omega) (fun _ _ => le_rfl)
+  (HomologicalComplex₂.totalFiltration K (fun i _ => i) (fun _ _ => by omega) (fun _ _ => le_rfl))
 
 /-- The total complex of a double complex filtered by the second coordinate:
 `F_{II}^p Tot^n = ⨁_{i + j = n, j ≥ p} K^{i,j}`. -/
 noncomputable abbrev totalFiltration₂ : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ :=
-  K.totalFiltration (fun _ j => j) (fun _ _ => le_rfl) (fun _ _ => by omega)
+  (HomologicalComplex₂.totalFiltration K (fun _ j => j) (fun _ _ => le_rfl) (fun _ _ => by omega))
 
 /-- The characterization of the steps of the filtration by a weight `w`, shared by the two
 filtrations by a coordinate. -/
@@ -261,7 +264,7 @@ private theorem isLeast_totalFiltration_aux (w : ℤ → ℤ → ℤ) (h₁ : �
     (h₂ : ∀ i j, w i j ≤ w i (j + 1))
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hF : ∀ p n : ℤ,
-      F p n = Subobject.mk (((K.totalFiltration w h₁ h₂).filtration.ι.app (op p)).f n)) :
+      F p n = Subobject.mk ((((HomologicalComplex₂.totalFiltration K w h₁ h₂)).filtration.ι.app (op p)).f n)) :
     (∀ (p i j n : ℤ) (hij : i + j = n), p ≤ w i j →
       imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ F p n) ∧
     (∀ (p n : ℤ) (W : Subobject ((K.total (ComplexShape.up ℤ)).X n)),
@@ -269,12 +272,12 @@ private theorem isLeast_totalFiltration_aux (w : ℤ → ℤ → ℤ) (h₁ : �
         imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ W) → F p n ≤ W) ∧
     (∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n) := by
   refine ⟨fun p i j n hij hi => ?_, fun p n W hW => ?_, fun p p' n hp => ?_⟩
-  · rw [hF, K.mk_totalFiltration_ι_f]
-    exact K.imageSubobject_ιTotal_le_totalProjector _ i j n hij hi
-  · rw [hF, K.mk_totalFiltration_ι_f]
-    exact K.totalProjector_le_of_forall _ n W hW
-  · rw [hF, hF, K.mk_totalFiltration_ι_f, K.mk_totalFiltration_ι_f]
-    exact K.totalProjector_le _ _ (fun _ _ hi => hp.trans hi) n
+  · rw [hF, (HomologicalComplex₂.mk_totalFiltration_ι_f K)]
+    exact (HomologicalComplex₂.imageSubobject_ιTotal_le_totalProjector (K := K) _ i j n hij hi)
+  · rw [hF, (HomologicalComplex₂.mk_totalFiltration_ι_f K)]
+    exact (HomologicalComplex₂.totalProjector_le_of_forall (K := K) _ n W hW)
+  · rw [hF, hF, (HomologicalComplex₂.mk_totalFiltration_ι_f K), (HomologicalComplex₂.mk_totalFiltration_ι_f K)]
+    exact (HomologicalComplex₂.totalProjector_le (K := K) _ _ (fun _ _ hi => hp.trans hi) n)
 
 /-- **Stacks 0130, the first filtration is the one intended.** The degreewise steps `F p n` of the
 filtration of `Tot(K^{•,•})` by the first coordinate are `F_I^p Tot^n = ⨁_{i + j = n, i ≥ p}
@@ -287,14 +290,14 @@ the pages there are identifications for *this* filtration. -/
 @[stacks 0130 "the first filtration is ⨁_{i ≥ p} K^{i,j}"]
 public theorem isLeast_totalFiltration₁
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₁.filtration.ι.app (op p)).f n)) :
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (op p)).f n)) :
     (∀ (p i j n : ℤ) (hij : i + j = n), p ≤ i →
       imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ F p n) ∧
     (∀ (p n : ℤ) (W : Subobject ((K.total (ComplexShape.up ℤ)).X n)),
       (∀ (i j : ℤ) (hij : i + j = n), p ≤ i →
         imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ W) → F p n ≤ W) ∧
     (∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n) :=
-  K.isLeast_totalFiltration_aux _ (fun _ _ => by omega) (fun _ _ => le_rfl) F hF
+  (HomologicalComplex₂.isLeast_totalFiltration_aux K _ (fun _ _ => by omega) (fun _ _ => le_rfl) F hF)
 
 /-- **Stacks 0130, the second filtration is the one intended.** The degreewise steps `F p n` of the
 filtration of `Tot(K^{•,•})` by the second coordinate are `F_{II}^p Tot^n =
@@ -307,14 +310,14 @@ the pages there are identifications for *this* filtration. -/
 @[stacks 0130 "the second filtration is ⨁_{j ≥ p} K^{i,j}"]
 public theorem isLeast_totalFiltration₂
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₂.filtration.ι.app (op p)).f n)) :
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((HomologicalComplex₂.totalFiltration₂ K).filtration.ι.app (op p)).f n)) :
     (∀ (p i j n : ℤ) (hij : i + j = n), p ≤ j →
       imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ F p n) ∧
     (∀ (p n : ℤ) (W : Subobject ((K.total (ComplexShape.up ℤ)).X n)),
       (∀ (i j : ℤ) (hij : i + j = n), p ≤ j →
         imageSubobject (K.ιTotal (ComplexShape.up ℤ) i j n hij) ≤ W) → F p n ≤ W) ∧
     (∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n) :=
-  K.isLeast_totalFiltration_aux _ (fun _ _ => le_rfl) (fun _ _ => by omega) F hF
+  (HomologicalComplex₂.isLeast_totalFiltration_aux K _ (fun _ _ => le_rfl) (fun _ _ => by omega) F hF)
 
 section Summands
 
@@ -339,7 +342,7 @@ lemma ι_totalSummandπ_of_ne (i j a b n : ℤ) (h : i + j = n) (hab : a + b = n
 @[reassoc]
 lemma totalProjector_totalSummandπ (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (i j n : ℤ)
     (h : i + j = n) (hP : P i j) :
-    K.totalProjector P n ≫ totalSummandπ i j n h = totalSummandπ i j n h := by
+    (HomologicalComplex₂.totalProjector K P n) ≫ totalSummandπ i j n h = totalSummandπ i j n h := by
   refine HomologicalComplex₂.total.hom_ext _ fun a b hab => ?_
   rw [ι_totalProjector_assoc]
   by_cases ha : a = i
@@ -352,7 +355,7 @@ lemma totalProjector_totalSummandπ (P : ℤ → ℤ → Prop) [∀ i j, Decidab
 
 lemma totalProjector_totalSummandπ_of_not (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
     (i j n : ℤ) (h : i + j = n) (hP : ¬ P i j) :
-    K.totalProjector P n ≫ totalSummandπ i j n h = 0 := by
+    (HomologicalComplex₂.totalProjector K P n) ≫ totalSummandπ i j n h = 0 := by
   refine HomologicalComplex₂.total.hom_ext _ fun a b hab => ?_
   rw [ι_totalProjector_assoc, comp_zero]
   by_cases ha : a = i
@@ -367,9 +370,9 @@ lemma totalProjector_totalSummandπ_of_not (P : ℤ → ℤ → Prop) [∀ i j, 
 of weight `p` in degree `n`. -/
 lemma totalProjector_add_totalSummandπ_ιTotal (w : ℤ → ℤ → ℤ) (p i j n : ℤ) (h : i + j = n)
     (hp : w i j = p) (hw : ∀ a b, a + b = n → w a b = p → a = i) :
-    K.totalProjector (fun a b => p + 1 ≤ w a b) n +
+    (HomologicalComplex₂.totalProjector K (fun a b => p + 1 ≤ w a b) n) +
         totalSummandπ i j n h ≫ K.ιTotal (ComplexShape.up ℤ) i j n h =
-      K.totalProjector (fun a b => p ≤ w a b) n := by
+      (HomologicalComplex₂.totalProjector K (fun a b => p ≤ w a b) n) := by
   refine HomologicalComplex₂.total.hom_ext _ fun a b hab => ?_
   rw [Preadditive.comp_add, ι_totalProjector, ι_totalProjector]
   by_cases ha : a = i
@@ -468,19 +471,19 @@ variable (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂
 /-- The degreewise steps `⨁_{w ≥ p} K^{i,j} ⊆ Tot^n` of the filtration by `w`. -/
 noncomputable abbrev stepSubobject (p n : ℤ) :
     Subobject ((K.total (ComplexShape.up ℤ)).X n) :=
-  imageSubobject (K.totalProjector (fun i j => p ≤ w i j) n)
+  imageSubobject ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) n))
 
 include h₁ h₂ in
 lemma stepSubobject_eq (p n : ℤ) :
     stepSubobject K w p n =
-      Subobject.mk (((K.totalFiltration w h₁ h₂).filtration.ι.app (op p)).f n) :=
-  (K.mk_totalFiltration_ι_f w h₁ h₂ p n).symm
+      Subobject.mk ((((HomologicalComplex₂.totalFiltration K w h₁ h₂)).filtration.ι.app (op p)).f n) :=
+  ((HomologicalComplex₂.mk_totalFiltration_ι_f K w h₁ h₂ p n)).symm
 
 include h₁ h₂ in
 lemma cycles_zero_stepSubobject (p n : ℤ) :
     FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) (stepSubobject K w) 0 p n =
       stepSubobject K w p n :=
-  FilteredComplexSpectralSequence.cycles_zero_eq (K.totalFiltration w h₁ h₂) _
+  FilteredComplexSpectralSequence.cycles_zero_eq ((HomologicalComplex₂.totalFiltration K w h₁ h₂)) _
     (stepSubobject_eq K w h₁ h₂) p n
 
 include h₁ h₂ in
@@ -490,7 +493,7 @@ lemma boundaries_inf_cycles_zero_stepSubobject (p n : ℤ) :
       FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) (stepSubobject K w) 0 p
           n =
       stepSubobject K w (p + 1) n :=
-  FilteredComplexSpectralSequence.boundaries_zero_inf_cycles_zero (K.totalFiltration w h₁ h₂) _
+  FilteredComplexSpectralSequence.boundaries_zero_inf_cycles_zero ((HomologicalComplex₂.totalFiltration K w h₁ h₂)) _
     (stepSubobject_eq K w h₁ h₂) p n
 
 /-- `Z_0^{p,q}/D_0^{p,q} = K^{i,j}` when `K^{i,j}` is the only summand of `Tot^n` of weight `p`. -/
@@ -503,12 +506,12 @@ noncomputable def zeroPageObjectIso (p n i j : ℤ) (hij : i + j = n) (hp : w i 
             p n ≤
       FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) (stepSubobject K w) 0 p
           n)) ≅ (K.X i).X j :=
-  cokernelIsoOfProjectors (K.totalProjector (fun a b => p ≤ w a b) n)
-    (K.totalProjector (fun a b => p + 1 ≤ w a b) n) _ _
+  cokernelIsoOfProjectors ((HomologicalComplex₂.totalProjector K (fun a b => p ≤ w a b) n))
+    ((HomologicalComplex₂.totalProjector K (fun a b => p + 1 ≤ w a b) n)) _ _
     (by rw [Subobject.mk_arrow, cycles_zero_stepSubobject K w h₁ h₂])
     (by rw [Subobject.mk_arrow, boundaries_inf_cycles_zero_stepSubobject K w h₁ h₂])
     _ (Subobject.ofLE_arrow _) (K.ιTotal (ComplexShape.up ℤ) i j n hij) (totalSummandπ i j n hij)
-    (K.totalProjector_idempotent _ n)
+    ((HomologicalComplex₂.totalProjector_idempotent (K := K) _ n))
     (by rw [ι_totalProjector, ite_eq_left (show p ≤ w i j by omega)])
     (ι_totalSummandπ _ _ _ _) (totalProjector_totalSummandπ_of_not _ _ _ _ _ (by omega))
     (totalProjector_add_totalSummandπ_ιTotal w p i j n hij hp hw)
@@ -525,3 +528,4 @@ lemma π_zeroPageObjectIso_hom (p n i j : ℤ) (hij : i + j = n) (hp : w i j = p
 end ZeroPage
 
 end HomologicalComplex₂
+end Stacks

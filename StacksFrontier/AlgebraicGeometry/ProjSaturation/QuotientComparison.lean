@@ -104,13 +104,15 @@ cannot be dropped.
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite HomogeneousLocalization
-open AlgebraicGeometry
+open _root_.CategoryTheory TopologicalSpace Opposite _root_.HomogeneousLocalization
+open _root_.AlgebraicGeometry
 open Stacks.HomogeneousIdeal
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
@@ -209,8 +211,8 @@ theorem mem_idealOfClosedSubscheme_map_iff [IsNoetherianRing S]
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤) {n : ℕ} (b : 𝒮 n) :
     (b : S) ∈ idealOfClosedSubscheme 𝒮 (Proj.map ψ hq) ↔
       ∃ N : ℕ, ∀ y : S, y ∈ 𝒮 N → y * (b : S) ∈ RingHom.ker (ψ : S →+* B) := by
-  have inst : ∀ k : ℤ, SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 k) :=
+  have inst : ∀ k : ℤ, SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 k) :=
     algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen
   have hb1 : (b : S) ∈ 𝒮 (n • 1) := by simp
   constructor
@@ -254,7 +256,7 @@ theorem pullbackGlobalSections_degreeSection_eq_zero_iff_degreeSection_map_eq_ze
       degreeSection ℬ n ⟨ψ (b : S), ψ.map_mem b.property⟩ = 0 := by
   have : IsNoetherianRing B := isNoetherianRing_of_surjective S B (ψ : S →+* B) hψ
   have hgenB : Algebra.adjoin (ℬ 0) (ℬ 1 : Set B) = ⊤ :=
-    ψ.adjoin_degreeOne_eq_top_of_surjective hψ hgen
+    (GradedRingHom.adjoin_degreeOne_eq_top_of_surjective ψ hψ hgen)
   have hdec : (DirectSum.decompose 𝒮 (b : S) n : 𝒮 n) = b :=
     Subtype.ext (DirectSum.decompose_of_mem_same 𝒮 b.property)
   have h1 : pullbackGlobalSections (Proj.map ψ hq) (twistingSheaf 𝒮 (n : ℤ))
@@ -267,7 +269,7 @@ theorem pullbackGlobalSections_degreeSection_eq_zero_iff_degreeSection_map_eq_ze
     degreeSection_eq_zero_iff ℬ hgenB ⟨ψ (b : S), ψ.map_mem b.property⟩]
   refine (exists_congr fun N => ⟨fun h y hy => ?_, fun h z hz => ?_⟩).symm
   · simpa [RingHom.mem_ker, map_mul] using h (ψ y) (ψ.map_mem hy)
-  · obtain ⟨y, hy, rfl⟩ := ψ.exists_mem_of_surjective hψ hz
+  · obtain ⟨y, hy, rfl⟩ := (GradedRingHom.exists_mem_of_surjective ψ hψ hz)
     simpa [RingHom.mem_ker, map_mul] using h y hy
 
 /-! ### The converse half of Tag 0BXK -/
@@ -298,3 +300,4 @@ end Surjective
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

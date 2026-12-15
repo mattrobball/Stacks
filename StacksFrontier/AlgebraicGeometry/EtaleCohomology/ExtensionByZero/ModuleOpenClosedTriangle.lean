@@ -91,12 +91,12 @@ namespace Stacks.EtaleCohomology
 étale site preserves filtered colimits of that size: it is the passage to abelian groups, which
 preserves all colimits of that size, followed by the forgetful functor of abelian groups. -/
 theorem preservesFilteredColimits_forget_moduleCat (Λ : Type r) [Ring Λ] :
-    PreservesFilteredColimitsOfSize.{v, v} (forget (ModuleCat.{v} Λ)) :=
+    PreservesFilteredColimitsOfSize.{v, v} (CategoryTheory.forget (ModuleCat.{v} Λ)) :=
   have : PreservesColimitsOfSize.{v, v}
       (forget₂ (ModuleCat.{v} Λ) AddCommGrpCat.{v}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{v, r, v, v} Λ
   Limits.comp_preservesFilteredColimits
-    (forget₂ (ModuleCat.{v} Λ) AddCommGrpCat.{v}) (forget AddCommGrpCat.{v})
+    (forget₂ (ModuleCat.{v} Λ) AddCommGrpCat.{v}) (CategoryTheory.forget AddCommGrpCat.{v})
 
 attribute [local instance] preservesFilteredColimits_forget_moduleCat
 
@@ -205,21 +205,21 @@ omit hij [Etale j] in
 theorem isIso_moduleSheafFiber_map_complementPoint {F G : EtaleModules.{u, r} Λ X} (γ : F ⟶ G)
     [IsIso ((etaleModuleInverseImage.{u, r} Λ i).map γ)]
     [IsIso ((etaleModuleInverseImage.{u, r} Λ j).map γ)] (a : Z ⊕ U) :
-    IsIso (((pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) r}).sheafFiber.map γ) := by
+    IsIso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+      (complementPoint i j a)))).sheafFiber.map γ) := by
   cases a with
   | inl z =>
     refine (NatIso.isIso_map_iff
       (etaleModuleInverseImageSheafFiberIso.{u, r} Λ i (residueGeometricPoint Z z)) γ).mp ?_
-    change IsIso (((pointSmallEtale
-      (residueGeometricPoint Z z)).ulift.{max (u + 1) r}).sheafFiber.map
+    change IsIso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+      (residueGeometricPoint Z z)))).sheafFiber.map
         ((etaleModuleInverseImage.{u, r} Λ i).map γ))
     infer_instance
   | inr w =>
     refine (NatIso.isIso_map_iff
       (etaleModuleInverseImageSheafFiberIso.{u, r} Λ j (residueGeometricPoint U w)) γ).mp ?_
-    change IsIso (((pointSmallEtale
-      (residueGeometricPoint U w)).ulift.{max (u + 1) r}).sheafFiber.map
+    change IsIso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+      (residueGeometricPoint U w)))).sheafFiber.map
         ((etaleModuleInverseImage.{u, r} Λ j).map γ))
     infer_instance
 
@@ -233,11 +233,11 @@ original sheaf there. -/
 theorem isIso_of_isIso_etaleModuleInverseImage {F G : EtaleModules.{u, r} Λ X} (γ : F ⟶ G)
     [IsIso ((etaleModuleInverseImage.{u, r} Λ i).map γ)]
     [IsIso ((etaleModuleInverseImage.{u, r} Λ j).map γ)] : IsIso γ := by
-  have hP : (ObjectProperty.ofObj (fun a ↦ (pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) r})).IsConservativeFamilyOfPoints :=
-    Scheme.isConservative_pointSmallEtale_ulift _ (iUnion_range_complementPoint i j hij)
-  have happ : ∀ p : (ObjectProperty.ofObj (fun a ↦ (pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) r})).FullSubcategory,
+  have hP : (ObjectProperty.ofObj (fun a ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+      (complementPoint i j a))))).IsConservativeFamilyOfPoints :=
+    AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift _ (iUnion_range_complementPoint i j hij)
+  have happ : ∀ p : (ObjectProperty.ofObj (fun a ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+      (complementPoint i j a))))).FullSubcategory,
       IsIso (p.obj.sheafFiber.map γ) := by
     rintro ⟨_, ⟨a⟩⟩
     exact isIso_moduleSheafFiber_map_complementPoint Λ i j γ a
@@ -342,7 +342,7 @@ theorem epi_etaleModuleInverseImageAdj_unit_app (F : EtaleModules.{u, r} Λ X) :
 transformation from the identity functor with epimorphic components. -/
 theorem etaleModuleDirectImageOfInverseImage_preservesEpimorphisms_of_range_eq_compl :
     (etaleModuleDirectImageOfInverseImage.{u, r} Λ i).PreservesEpimorphisms :=
-  Functor.preservesEpimorphisms_of_epi_natTrans_app_from_id
+  CategoryTheory.Functor.preservesEpimorphisms_of_epi_natTrans_app_from_id
     (etaleModuleInverseImageAdj.{u, r} Λ i).unit
     (epi_etaleModuleInverseImageAdj_unit_app.{u, r} Λ i j hij)
 
@@ -391,10 +391,10 @@ theorem exists_distTriang_etaleModuleExtensionByZero_directImage (Λ : Type r) [
     ∃ δ : (etaleModuleDirectImageOfInverseImage.{u, r} Λ i).mapDerivedCategory.obj K ⟶
         ((etaleModuleExtensionByZeroOfRestriction.{u, r} Λ j).mapDerivedCategory.obj K)⟦(1 : ℤ)⟧,
       Triangle.mk
-        (((etaleModuleExtensionByZeroOfRestriction.{u, r} Λ j).mapDerivedCategoryTransToId
-          (etaleModuleExtensionByZeroAdj.{u, r} Λ j).counit).app K)
-        (((etaleModuleDirectImageOfInverseImage.{u, r} Λ i).mapDerivedCategoryTransFromId
-          (etaleModuleInverseImageAdj.{u, r} Λ i).unit).app K) δ ∈
+        (((CategoryTheory.Functor.mapDerivedCategoryTransToId (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ j)
+          (etaleModuleExtensionByZeroAdj.{u, r} Λ j).counit)).app K)
+        (((CategoryTheory.Functor.mapDerivedCategoryTransFromId (etaleModuleDirectImageOfInverseImage.{u, r} Λ i)
+          (etaleModuleInverseImageAdj.{u, r} Λ i).unit)).app K) δ ∈
         distTriang (DerivedCategory (EtaleModules.{u, r} Λ X)) :=
   DerivedCategory.exists_distTriang_of_natTrans_shortExact
     (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ j)

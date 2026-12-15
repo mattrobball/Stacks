@@ -47,29 +47,31 @@ presheaves.
 * [Stacks Project, Tag 0BHQ](https://stacks.math.columbia.edu/tag/0BHQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
-variable (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-variable (hAc : B.Contains (Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
+variable (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+variable (hAc : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
 
 /-! ### The chart obtained by base change -/
 
 /-- The base change `U ×_{Spec A} Spec A^` of an object `U` of the big fppf site over `Spec A`
 to the `𝔪`-adic completion of `A`, formed in the site. -/
-def completionChart (U : BigFppfOver B (Spec (.of A)) hA) : BigFppfOver B (Spec (.of A)) hA :=
-  pullback (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
+def completionChart (U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA :=
+  Limits.pullback (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
     (yoneda.preimage (completionBaseMap A B hA hAc))
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
 
 attribute [local instance high] hasPullbacks_presheaf_CompletionBaseChange
@@ -78,7 +80,7 @@ attribute [local instance high] hasPullbacks_presheaf_CompletionBaseChange
 omit [IsLocalRing A] in
 /-- A chart of an algebraic space over `Spec A`, followed by the structure morphism of that
 space, is the represented structure morphism of the chart. -/
-theorem comp_eq_yoneda_structureHom {U : BigFppfOver B (Spec (.of A)) hA}
+theorem comp_eq_yoneda_structureHom {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X) :
     a ≫ f = yoneda.map (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA))) := by
   rw [← yoneda.map_preimage (a ≫ f), Over.mkIdTerminal.hom_ext (yoneda.preimage (a ≫ f))
@@ -86,7 +88,7 @@ theorem comp_eq_yoneda_structureHom {U : BigFppfOver B (Spec (.of A)) hA}
 
 /-- The fibre-product square defining `AlgebraicGeometry.Space.completionChart` still commutes
 over `Spec A` after its first projection is composed with a chart `a : U ⟶ X`. -/
-theorem completionChart_condition {U : BigFppfOver B (Spec (.of A)) hA}
+theorem completionChart_condition {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X) :
     (yoneda.map (pullback.fst (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
         (yoneda.preimage (completionBaseMap A B hA hAc))) ≫ a) ≫ f =
@@ -97,7 +99,7 @@ theorem completionChart_condition {U : BigFppfOver B (Spec (.of A)) hA}
 
 /-- The structure morphism `U ×_{Spec A} Spec A^ ⟶ X ×_{Spec A} Spec A^` induced by a chart
 `a : U ⟶ X` of an algebraic space over `Spec A`. -/
-def completionChartMap {U : BigFppfOver B (Spec (.of A)) hA} (a : yoneda.obj U ⟶ X) :
+def completionChartMap {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA} (a : yoneda.obj U ⟶ X) :
     yoneda.obj (completionChart A B hA hAc U) ⟶ completionSpace A B hA hAc f :=
   pullback.lift
     (yoneda.map (pullback.fst (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
@@ -109,7 +111,7 @@ def completionChartMap {U : BigFppfOver B (Spec (.of A)) hA} (a : yoneda.obj U �
 /-- The first projection of `AlgebraicGeometry.Space.completionChart`, followed by a chart
 `a : U ⟶ X`, is `AlgebraicGeometry.Space.completionChartMap` followed by the projection to
 `X`. -/
-private theorem yoneda_map_fst_comp {U : BigFppfOver B (Spec (.of A)) hA}
+private theorem yoneda_map_fst_comp {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X) :
     yoneda.map (pullback.fst (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
         (yoneda.preimage (completionBaseMap A B hA hAc))) ≫ a =
@@ -118,7 +120,7 @@ private theorem yoneda_map_fst_comp {U : BigFppfOver B (Spec (.of A)) hA}
 
 /-- The second projection of `AlgebraicGeometry.Space.completionChart` is
 `AlgebraicGeometry.Space.completionChartMap` followed by the projection to `Spec A^`. -/
-private theorem yoneda_map_snd_eq {U : BigFppfOver B (Spec (.of A)) hA}
+private theorem yoneda_map_snd_eq {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X) :
     yoneda.map (pullback.snd (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
         (yoneda.preimage (completionBaseMap A B hA hAc))) =
@@ -129,7 +131,7 @@ private theorem yoneda_map_snd_eq {U : BigFppfOver B (Spec (.of A)) hA}
 
 /-- The represented presheaf of `U ×_{Spec A} Spec A^` is the fibre product of a chart
 `a : U ⟶ X` and the projection `X ×_{Spec A} Spec A^ ⟶ X`. -/
-theorem isPullback_completionChart {U : BigFppfOver B (Spec (.of A)) hA}
+theorem isPullback_completionChart {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X) :
     IsPullback (yoneda.map (pullback.fst (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
         (yoneda.preimage (completionBaseMap A B hA hAc))))
@@ -144,10 +146,10 @@ theorem isPullback_completionChart {U : BigFppfOver B (Spec (.of A)) hA}
 
 /-- The base change to `Spec A^` of an étale chart of an algebraic space over `Spec A` is an
 étale chart of the base change `X ×_{Spec A} Spec A^`. -/
-theorem isEtale_completionChartMap {U : BigFppfOver B (Spec (.of A)) hA}
-    (a : yoneda.obj U ⟶ X) (ha : IsEtale B (Spec (.of A)) hA a) :
-    IsEtale B (Spec (.of A)) hA (completionChartMap A B hA hAc f a) :=
-  isEtale_of_isPullback_yoneda B (Spec (.of A)) hA
+theorem isEtale_completionChartMap {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    (a : yoneda.obj U ⟶ X) (ha : IsEtale B (AlgebraicGeometry.Spec (.of A)) hA a) :
+    IsEtale B (AlgebraicGeometry.Spec (.of A)) hA (completionChartMap A B hA hAc f a) :=
+  isEtale_of_isPullback_yoneda B (AlgebraicGeometry.Spec (.of A)) hA
     (isPullback_completionChart A B hA hAc f a) ha
 
 /-! ### The chart at the level of schemes -/
@@ -163,38 +165,39 @@ private theorem preimage_completionBaseMap :
 `AlgebraicGeometry.Space.completionBaseMap` is the morphism `Spec A^ ⟶ Spec A` induced by
 `A → A^`. -/
 private theorem toScheme_map_preimage_completionBaseMap :
-    (BigFppfOver.toScheme B (Spec (.of A)) hA).map
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         (yoneda.preimage (completionBaseMap A B hA hAc)) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))) := by
   rw [preimage_completionBaseMap A B hA hAc]
   change B.inclusion.map (B.inclusion.preimage (X := B.obj hAc) (Y := B.obj hA)
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))) = _
   rw [Functor.map_preimage]
 
 /-- The underlying scheme of `U ×_{Spec A} Spec A^` is the fibre product of the underlying
 scheme of `U` and `Spec A^` over `Spec A`. -/
-theorem isPullback_toScheme_completionChart (U : BigFppfOver B (Spec (.of A)) hA) :
+theorem isPullback_toScheme_completionChart (U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) :
     IsPullback
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         (pullback.fst (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
           (yoneda.preimage (completionBaseMap A B hA hAc))))
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         (pullback.snd (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
           (yoneda.preimage (completionBaseMap A B hA hAc))))
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA))))
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A)))) := by
-  have _ := preservesLimitsOfShape_walkingCospan_toScheme B (Spec (.of A)) hA
+  have _ := preservesLimitsOfShape_walkingCospan_toScheme B (AlgebraicGeometry.Spec (.of A)) hA
   rw [← toScheme_map_preimage_completionBaseMap A B hA hAc]
   exact (IsPullback.of_hasPullback (Over.homMk U.hom : U ⟶ Over.mk (𝟙 (B.obj hA)))
     (yoneda.preimage (completionBaseMap A B hA hAc))).map
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)
 
 end
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

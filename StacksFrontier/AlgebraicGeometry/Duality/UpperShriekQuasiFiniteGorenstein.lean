@@ -23,7 +23,7 @@ isomorphism `𝒪_X(R) = ω_{X/Y}` sends the canonical section to the section du
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -34,16 +34,16 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A Cohen–Macaulay locally Noetherian scheme has no embedded points. -/
-theorem hasNoEmbeddedPoints_of_isCohenMacaulay (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (hX : IsCohenMacaulay X) : HasNoEmbeddedPoints X := by
-  have h1 : HasPropertySk X 1 := (isCohenMacaulay_iff_forall_hasPropertySk X).1 hX 1
+theorem _root_.Stacks.AlgebraicGeometry.hasNoEmbeddedPoints_of_isCohenMacaulay (X : Scheme.{u}) [IsLocallyNoetherian X]
+    (hX : Stacks.AlgebraicGeometry.IsCohenMacaulay X) : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints X := by
+  have h1 : Stacks.AlgebraicGeometry.HasPropertySk X 1 := (Stacks.AlgebraicGeometry.isCohenMacaulay_iff_forall_hasPropertySk X).1 hX 1
   let F := SheafOfModules.unit X.ringCatSheaf
-  have : F.IsCoherent := by
+  have : (Stacks.Root.SheafOfModules.IsCoherent F) := by
     dsimp [F]
     infer_instance
-  rw [← AlgebraicGeometry.structureSheaf_sheafHasPropertySk_one_iff X] at h1
-  simpa only [HasNoEmbeddedPoints, IsEmbeddedPoint] using
-    (hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one X F).2 h1
+  rw [← Stacks.AlgebraicGeometry.structureSheaf_sheafHasPropertySk_one_iff X] at h1
+  simpa only [Stacks.AlgebraicGeometry.HasNoEmbeddedPoints, Stacks.AlgebraicGeometry.IsEmbeddedPoint] using
+    (Stacks.AlgebraicGeometry.hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one X F).2 h1
 
 end AlgebraicGeometry
 
@@ -68,14 +68,14 @@ def relativeTraceSectionData {X Y : Scheme.{u}} {f : Y ⟶ X} [IsLocallyNoetheri
     exact fun F => (isTraceElement_iff_eq_traceCandidate F _).2
       (localEquiv_relativeTraceSection D U V hVU F)
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- Étale at the generic points of a Cohen–Macaulay source is étale at its associated points. -/
-theorem etaleAt_of_mem_schemeAssociatedPoints (hX : IsCohenMacaulay X.left)
-    (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x) :
-    ∀ x ∈ Stacks.Divisors.schemeAssociatedPoints X.left, EtaleAt f.left x := by
-  rw [schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X.left
-    (hasNoEmbeddedPoints_of_isCohenMacaulay X.left hX)]
+theorem etaleAt_of_mem_schemeAssociatedPoints (hX : AlgebraicGeometry.IsCohenMacaulay X.left)
+    (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x) :
+    ∀ x ∈ Stacks.Divisors.schemeAssociatedPoints X.left, AlgebraicGeometry.EtaleAt f.left x := by
+  rw [AlgebraicGeometry.schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X.left
+    (AlgebraicGeometry.hasNoEmbeddedPoints_of_isCohenMacaulay X.left hX)]
   exact hét
 
 /-- **Stacks Project, Tag 0C18, the finite case.** Let `f : X ⟶ Y` be a finite Gorenstein
@@ -87,10 +87,10 @@ section `τ_{X/Y}` of `H⁰(f^!𝒪_Y)` corresponding under duality to `Trace_f 
 (Tag 0BVI). -/
 @[stacks 0C18 "if f is finite: O_X(R) = omega_{X/Y} comes from tau_{X/Y}, dual to Trace_f"]
 theorem existsUnique_invertibleSheafIso_upperShriekDualSection [IsFinite f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    (j : CompactificationOf (Over.mk f.left)) :
-    letI : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
+    letI : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
       (isLocallyNoetherian_fiber_left f)).mp hGor).1
     ∃! e : Stacks.Divisors.invertibleSheaf' (differentIdealSheaf
         (upperShriekRelativeDualizingModuleData f j)
@@ -102,7 +102,7 @@ theorem existsUnique_invertibleSheafIso_upperShriekDualSection [IsFinite f.left]
             (relativeTraceSectionData (upperShriekRelativeDualizingModuleData f j)))).eval
               (op ⊤)) =
         upperShriekDualSection f (pushforwardTrace f.left) j := by
-  let : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+  let : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
     (isLocallyNoetherian_fiber_left f)).mp hGor).1
   rw [upperShriekDualSection_pushforwardTrace f j]
   exact (isEffectiveCartierDivisor_and_invertibleSheafIso_of_isGorenstein f.left hGor
@@ -111,15 +111,15 @@ theorem existsUnique_invertibleSheafIso_upperShriekDualSection [IsFinite f.left]
 
 section Comparison
 
-variable [LocallyQuasiFinite f.left] (j : CompactificationOf (Over.mk f.left))
+variable [LocallyQuasiFinite f.left] (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
   (ω : RelativeDualizingModuleData f.left)
 
 /-- Transport an isomorphism `A ≅ F ω_{X/Y}` to one with `F 𝒪_X(R)`, for `R` cut out by the
 different. -/
 private theorem nonempty_iso_and_iso_invertibleSheaf_of_isGorenstein {C : Type*} [Category C]
     [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
     (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω)
     (F : X.left.Modules ⥤ C) {A : C} (e : A ≅ F.obj ω.sheaf) :
     Nonempty (A ≅ F.obj ω.sheaf) ∧
@@ -153,18 +153,18 @@ def relativeDualizingSheafZeroIso :
 dualizing module `ω_{X/Y}` with trace element `τ` and different `R`,
 `ω_X ≅ f^*ω_Y ⊗ ω_{X/Y} ≅ f^*ω_Y ⊗ 𝒪_X(R)`. -/
 theorem exists_dualizingModule_iso_of_quasiFinite_of_isGorenstein_of_iso
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
-    [ConnectedSpace Y.left] (hY : IsCohenMacaulay Y.left)
+    [ConnectedSpace Y.left] (hY : AlgebraicGeometry.IsCohenMacaulay Y.left)
     (hωY : IsDualizingComplex ((upperShriek πY jY).obj ωT).obj)
     (μ : ((quasiCoherentDerivedTensor X.left).obj
         ((quasiCoherentDerivedPullback' f.left).obj ((upperShriek πY jY).obj ωT))).obj
           ((upperShriek f j).obj (derivedStructureSheaf Y.left)) ≅
         (upperShriek f j).obj ((upperShriek πY jY).obj ωT)) :
-    letI : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+    letI : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
       (isLocallyNoetherian_fiber_left f)).mp hGor).1
     ∃ m : ℤ,
       (∀ i : ℤ, i ≠ m → IsZero ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
@@ -185,10 +185,10 @@ theorem exists_dualizingModule_iso_of_quasiFinite_of_isGorenstein_of_iso
               ((DerivedCategory.homologyFunctor Y.left.Modules m).obj
                 ((upperShriek πY jY).obj ωT).obj))).obj
             (Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ))) := by
-  let : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+  let : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
     (isLocallyNoetherian_fiber_left f)).mp hGor).1
   obtain ⟨m, h1, h2, ⟨e⟩⟩ := exists_homology_upperShriek_comp_iso_pullback_tensor_of_iso f j
-    (Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor) 0
+    (AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor) 0
     (fun x => topologicalKrullDimAt_fiber_eq_zero f.left x) πY πX hπ jY jX ωT hωT hY hωY μ
   rw [show m - ((0 : ℕ) : ℤ) = m by simp] at h2 e
   refine ⟨m, h1, h2, fun ω τ => ?_⟩
@@ -206,8 +206,8 @@ morphism `f` étale at the generic points of a Cohen–Macaulay `X`, a relative 
 (`invertibleSheafIsoOfIsGorenstein_hom_app_canonicalSection`,
 `eq_invertibleSheafIsoOfIsGorenstein`). -/
 def invertibleSheafIsoOfIsGorenstein [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
     (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω) :
     Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ) ≅ ω.sheaf :=
   ((isEffectiveCartierDivisor_and_invertibleSheafIso_of_isGorenstein f.left hGor ω
@@ -216,8 +216,8 @@ def invertibleSheafIsoOfIsGorenstein [Flat f.left]
 /-- `invertibleSheafIsoOfIsGorenstein` sends the canonical section `1_R` to the trace
 element `τ`. -/
 theorem invertibleSheafIsoOfIsGorenstein_hom_app_canonicalSection [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
     (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω) :
     Scheme.Modules.Hom.app (invertibleSheafIsoOfIsGorenstein f hGor hX hét ω τ).hom ⊤
         ((Stacks.Divisors.canonicalSection' (differentIdealSheaf ω τ)).eval (op ⊤)) = τ.sect :=
@@ -227,8 +227,8 @@ theorem invertibleSheafIsoOfIsGorenstein_hom_app_canonicalSection [Flat f.left]
 /-- An isomorphism `𝒪_X(R) ≅ ω_{X/Y}` sending `1_R` to `τ` is
 `invertibleSheafIsoOfIsGorenstein`. -/
 theorem eq_invertibleSheafIsoOfIsGorenstein [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
     (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω)
     (e : Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ) ≅ ω.sheaf)
     (he : Scheme.Modules.Hom.app e.hom ⊤
@@ -245,8 +245,8 @@ moreover finite and `ω_{X/Y} = H⁰(f^!𝒪_Y)` (Tag 0BUL) with its trace eleme
 @[stacks 0C18 "if f is finite: the named iso O_X(R) = omega_{X/Y} sends 1_R to tau_{X/Y}, dual \
   to Trace_f"]
 theorem invertibleSheafIsoOfIsGorenstein_hom_app_eq_upperShriekDualSection [IsFinite f.left]
-    [Flat f.left] (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x) :
+    [Flat f.left] (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x) :
     Scheme.Modules.Hom.app (invertibleSheafIsoOfIsGorenstein f hGor hX hét
         (upperShriekRelativeDualizingModuleData f j)
         (relativeTraceSectionData (upperShriekRelativeDualizingModuleData f j))).hom ⊤
@@ -277,9 +277,9 @@ are made inside these constructions. -/
 @[stacks 0C18 "the composite isomorphism omega_X = f^* omega_Y (x) omega_{X/Y}, combining 0C10, \
   the flat cohomology iso and 0BUL"]
 def homologyUpperShriekCompIsoPullbackTensor [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     (i : ℤ) (ω : RelativeDualizingModuleData f.left) :
     (DerivedCategory.homologyFunctor X.left.Modules i).obj ((upperShriek πX jX).obj ωT).obj ≅
@@ -287,7 +287,7 @@ def homologyUpperShriekCompIsoPullbackTensor [Flat f.left]
         ((Scheme.Modules.pullback f.left).obj
           ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
             ((upperShriek πY jY).obj ωT).obj))).obj ω.sheaf := by
-  have hCM := Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor
+  have hCM := AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor
   have := perfect_of_isCohenMacaulay f hCM
   have := isIso_upperShriekCompareWithPullback f j ((upperShriek πY jY).obj ωT)
     (isBoundedBelow_upperShriek_obj πY jY ωT hωT)
@@ -295,7 +295,7 @@ def homologyUpperShriekCompIsoPullbackTensor [Flat f.left]
     (fun x => topologicalKrullDimAt_fiber_eq_zero f.left x) πY πX hπ jY jX ωT hωT
     (asIso (upperShriekCompareWithPullbackCanonical f j ((upperShriek πY jY).obj ωT)))
   let W := relativeDualizingSheaf f j 0
-  have hW : IsFlatOver f.left.toLRSHom.toShHom W :=
+  have hW : AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom W :=
     isFlatOver_homology_of_isCohenMacaulay (upperShriekStructureSheafCharts f j) hCM _
   let e0 : (((DerivedCategory.singleFunctor X.left.Modules 0).obj W)⟦((0 : ℕ) : ℤ)⟧) ≅
       (DerivedCategory.singleFunctor X.left.Modules 0).obj W :=
@@ -317,10 +317,10 @@ of the inverse of the isomorphism `𝒪_X(R) ≅ ω_{X/Y}` of Tag 0C17
 (`invertibleSheafIsoOfIsGorenstein`, the unique one sending `1_R` to `τ`). -/
 @[stacks 0C18 "the composite isomorphism omega_X = f^* omega_Y (x) O_X(R), through 0C17"]
 def homologyUpperShriekCompIsoPullbackTensorInvertibleSheaf [Flat f.left]
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     (i : ℤ) (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω) :
     (DerivedCategory.homologyFunctor X.left.Modules i).obj ((upperShriek πX jX).obj ωT).obj ≅
@@ -349,13 +349,13 @@ with trace element `τ` and different `R`, the canonical isomorphism
 @[stacks 0C18 "the canonical iso omega_X = f^* omega_Y (x) omega_{X/Y} = f^* omega_Y (x) O_X(R) \
   in the degree of the dualizing modules"]
 theorem exists_isZero_homology_and_homologyUpperShriekCompIsoPullbackTensorInvertibleSheaf_eq
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : IsDualizingComplex ωT.obj)
-    [ConnectedSpace Y.left] (hY : IsCohenMacaulay Y.left) :
-    letI : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+    [ConnectedSpace Y.left] (hY : AlgebraicGeometry.IsCohenMacaulay Y.left) :
+    letI : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
       (isLocallyNoetherian_fiber_left f)).mp hGor).1
     ∃ m : ℤ,
       (∀ i : ℤ, i ≠ m → IsZero ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
@@ -375,10 +375,10 @@ theorem exists_isZero_homology_and_homologyUpperShriekCompIsoPullbackTensorInver
               ((Scheme.Modules.pullback f.left).obj
                 ((DerivedCategory.homologyFunctor Y.left.Modules m).obj
                   ((upperShriek πY jY).obj ωT).obj))).mapIso e.symm := by
-  let : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+  let : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
     (isLocallyNoetherian_fiber_left f)).mp hGor).1
   obtain ⟨m, h1, h2, -⟩ := exists_homology_upperShriek_comp_iso_pullback_tensor f j
-    (Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor) 0
+    (AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_isGorenstein f.left _ hGor) 0
     (fun x => topologicalKrullDimAt_fiber_eq_zero f.left x) πY πX hπ jY jX ωT hωT hY
   refine ⟨m, h1, fun i hi => h2 i (by simpa using hi), fun ω τ e he => ?_⟩
   obtain rfl := eq_invertibleSheafIsoOfIsGorenstein f hGor hX hét ω τ e he
@@ -405,13 +405,13 @@ compactification of `f`), described in
   hold in every degree; the canonical maps are homologyUpperShriekCompIsoPullbackTensor and \
   homologyUpperShriekCompIsoPullbackTensorInvertibleSheaf"]
 theorem nonempty_homology_upperShriek_iso_pullback_tensor_of_isGorenstein
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     (i : ℤ) :
-    letI : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+    letI : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
       (isLocallyNoetherian_fiber_left f)).mp hGor).1
     ∀ (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω),
       Nonempty ((DerivedCategory.homologyFunctor X.left.Modules i).obj
@@ -427,7 +427,7 @@ theorem nonempty_homology_upperShriek_iso_pullback_tensor_of_isGorenstein
             ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
               ((upperShriek πY jY).obj ωT).obj))).obj
           (Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ))) := by
-  let : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+  let : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
     (isLocallyNoetherian_fiber_left f)).mp hGor).1
   intro ω τ
   let j := (chosenOpenFiniteFactorization f).compactification
@@ -456,12 +456,12 @@ Part 1 is stated in existence form; the canonical isomorphisms are
   omega_{X/Y} = f^* omega_Y (x) O_X(R), and for f finite O_X(R) = omega_{X/Y} comes from \
   tau_{X/Y}, dual to Trace_f"]
 theorem upperShriek_quasiFinite_isGorenstein_dualizing_iso
-    (hGor : f.left.IsGorenstein (isLocallyNoetherian_fiber_left f))
-    (hX : IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, EtaleAt f.left x)
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    (hGor : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f.left (isLocallyNoetherian_fiber_left f)))
+    (hX : AlgebraicGeometry.IsCohenMacaulay X.left) (hét : ∀ x ∈ genericPoints X.left, AlgebraicGeometry.EtaleAt f.left x)
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj) :
-    letI : Flat f.left := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
+    letI : Flat f.left := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f.left
       (isLocallyNoetherian_fiber_left f)).mp hGor).1
     (∀ (i : ℤ) (ω : RelativeDualizingModuleData f.left) (τ : RelativeTraceSection ω),
       Nonempty ((DerivedCategory.homologyFunctor X.left.Modules i).obj
@@ -477,7 +477,7 @@ theorem upperShriek_quasiFinite_isGorenstein_dualizing_iso
             ((DerivedCategory.homologyFunctor Y.left.Modules i).obj
               ((upperShriek πY jY).obj ωT).obj))).obj
           (Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ)))) ∧
-    ∀ [IsFinite f.left] (j : CompactificationOf (Over.mk f.left)),
+    ∀ [IsFinite f.left] (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)),
       ∃! e : Stacks.Divisors.invertibleSheaf' (differentIdealSheaf
           (upperShriekRelativeDualizingModuleData f j)
           (relativeTraceSectionData (upperShriekRelativeDualizingModuleData f j))) ≅

@@ -59,7 +59,7 @@ Transporting Stacks 0D86 needs the internal hom to be functorial in its *source*
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.OverShriek
+open _root_.Stacks.CategoryTheory.OverShriek
 
 universe u
 

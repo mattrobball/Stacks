@@ -34,13 +34,15 @@ On sheaves of modules the transport is the pushforward along
   compatible with the comparisons of restriction along a composite, on `C` and on `C/X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -129,24 +131,24 @@ theorem iteratedSliceTransportOverMapComplexIso_hom_app_f_fixesSections {V W : O
 def derivedIteratedSliceTransportOverMapIso {V W : Over X₀} (g : W ⟶ V) :
     X.derivedIteratedSliceTransport X₀ V ⋙ derivedOverMap.{0} (X.over X₀) g ≅
       derivedOverMap.{0} X g.left ⋙ X.derivedIteratedSliceTransport X₀ W :=
-  NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
-    (Functor.compFactorization (X.derivedIteratedSliceTransportFactors X₀ V)
+  CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
+    (CategoryTheory.Functor.compFactorization (X.derivedIteratedSliceTransportFactors X₀ V)
       ((X.over X₀).derivedOverMapFactors g))
-    (Functor.compFactorization (X.derivedOverMapFactors g.left)
+    (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors g.left)
       (X.derivedIteratedSliceTransportFactors X₀ W))
     (X.iteratedSliceTransportOverMapComplexIso X₀ g)
 
 /-- The commutation of the transport of derived objects with restriction is induced by the
 commutation of the transport of complexes with restriction. -/
 theorem derivedIteratedSliceTransportOverMapIso_hom_isInducedBy {V W : Over X₀} (g : W ⟶ V) :
-    NatTrans.IsInducedBy
-      (Functor.compFactorization (X.derivedIteratedSliceTransportFactors X₀ V)
+    CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization (X.derivedIteratedSliceTransportFactors X₀ V)
         ((X.over X₀).derivedOverMapFactors g))
-      (Functor.compFactorization (X.derivedOverMapFactors g.left)
+      (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors g.left)
         (X.derivedIteratedSliceTransportFactors X₀ W))
       (X.derivedIteratedSliceTransportOverMapIso X₀ g).hom
       (X.iteratedSliceTransportOverMapComplexIso X₀ g).hom :=
-  NatTrans.isInducedBy_liftAlong _ _ _ _
+  CategoryTheory.NatTrans.isInducedBy_liftAlong _ _ _ _
 
 /-- If a morphism of sheaves of modules fixes sections, then so does its transport. -/
 theorem iteratedSliceTransport_map_fixesSections (V : Over X₀)
@@ -177,15 +179,15 @@ theorem derivedIteratedSliceTransportOverMapIso_comp {V W Z : Over X₀} (g : W 
       (X.derivedIteratedSliceTransportOverMapIso X₀ (k ≫ g)).hom.app A ≫
         (X.derivedIteratedSliceTransport X₀ Z).map
           ((derivedOverMapComp.{0} X (Over.comp_left k g).symm).hom.app A) := by
-  have hL := ((((NatTrans.IsInducedBy.whiskerLeft (X.derivedIteratedSliceTransportFactors X₀ V)
+  have hL := ((((CategoryTheory.NatTrans.IsInducedBy.whiskerLeft (X.derivedIteratedSliceTransportFactors X₀ V)
       ((X.over X₀).derivedOverMapComp_hom_isInducedBy (rfl : k ≫ g = k ≫ g))).comp
-    (NatTrans.IsInducedBy.associator_inv _ _ _)).comp
+    (CategoryTheory.NatTrans.IsInducedBy.associator_inv _ _ _)).comp
     ((X.derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X₀ g).whiskerRight
       ((X.over X₀).derivedOverMapFactors k))).comp
-    (NatTrans.IsInducedBy.associator _ _ _)).comp
-    ((NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors g.left)
+    (CategoryTheory.NatTrans.IsInducedBy.associator _ _ _)).comp
+    ((CategoryTheory.NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors g.left)
       (X.derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X₀ k)).comp
-      (NatTrans.IsInducedBy.associator_inv _ _ _))
+      (CategoryTheory.NatTrans.IsInducedBy.associator_inv _ _ _))
   have hR := (X.derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X₀ (k ≫ g)).comp
     ((X.derivedOverMapComp_hom_isInducedBy (Over.comp_left k g).symm).whiskerRight
       (X.derivedIteratedSliceTransportFactors X₀ Z))
@@ -199,3 +201,4 @@ theorem derivedIteratedSliceTransportOverMapIso_comp {V W Z : Over X₀} (g : W 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

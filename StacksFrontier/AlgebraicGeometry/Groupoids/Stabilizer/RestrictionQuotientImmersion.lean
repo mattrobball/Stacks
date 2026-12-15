@@ -73,31 +73,33 @@ sheaves `AlgebraicGeometry.groupoidRestrictionQuotientIso`.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
 
 /-! ### The endpoints of a groupoid scheme are surjective -/
 
 /-- A morphism with a section is surjective. -/
-private theorem surjective_of_comp_eq_id {X Y : Scheme.{u}} (s : X ⟶ Y) (f : Y ⟶ X)
-    (h : s ≫ f = 𝟙 X) : Surjective f := by
-  have : Surjective (s ≫ f) := by rw [h]; infer_instance
-  exact Surjective.of_comp s f
+private theorem surjective_of_comp_eq_id {X Y : AlgebraicGeometry.Scheme.{u}} (s : X ⟶ Y) (f : Y ⟶ X)
+    (h : s ≫ f = 𝟙 X) : AlgebraicGeometry.Surjective f := by
+  have : AlgebraicGeometry.Surjective (s ≫ f) := by rw [h]; infer_instance
+  exact AlgebraicGeometry.Surjective.of_comp s f
 
 /-- The source map of a groupoid scheme is surjective: the identity is a section of it. -/
-theorem groupoidSource_surjective : Surjective G.source.left :=
+theorem groupoidSource_surjective : AlgebraicGeometry.Surjective G.source.left :=
   surjective_of_comp_eq_id _ _ (Stacks.Groupoids.identity_left_comp_source_left G)
 
 /-- The target map of a groupoid scheme is surjective: the identity is a section of it. -/
-theorem groupoidTarget_surjective : Surjective G.target.left :=
+theorem groupoidTarget_surjective : AlgebraicGeometry.Surjective G.target.left :=
   surjective_of_comp_eq_id _ _ (Stacks.Groupoids.identity_left_comp_target_left G)
 
 /-! ### The pre-relation of a groupoid scheme, as an equivalence relation -/
@@ -157,3 +159,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

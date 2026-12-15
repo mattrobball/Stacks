@@ -38,13 +38,13 @@ universe u
 
 namespace Stacks.QuasiAffineSource
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-! ### Separatedness and quasi-separatedness of the source -/
 
 /-- The source of a quasi-affine morphism into a quasi-affine scheme is separated. -/
 theorem isSeparated_of_isQuasiAffineHom_of_isQuasiAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] [S.IsQuasiAffine] : X.IsSeparated := by
+    [AlgebraicGeometry.IsQuasiAffineHom f] [S.IsQuasiAffine] : X.IsSeparated := by
   constructor
   rw [← terminal.comp_from f]
   have h₂ : IsSeparated (terminal.from S) := Scheme.IsSeparated.isSeparated_terminal_from
@@ -52,7 +52,7 @@ theorem isSeparated_of_isQuasiAffineHom_of_isQuasiAffine {X S : Scheme.{u}} (f :
 
 /-- The source of a quasi-affine morphism into a quasi-affine scheme is a quasi-separated space. -/
 theorem quasiSeparatedSpace_of_isQuasiAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] [S.IsQuasiAffine] : QuasiSeparatedSpace X :=
+    [AlgebraicGeometry.IsQuasiAffineHom f] [S.IsQuasiAffine] : QuasiSeparatedSpace X :=
   let := isSeparated_of_isQuasiAffineHom_of_isQuasiAffine f
   inferInstance
 
@@ -122,7 +122,7 @@ theorem isQuasiAffine_of_forall_exists_isQuasiAffine_basicOpen (X : Scheme.{u})
 
 /-- An affine morphism is quasi-affine. -/
 instance isQuasiAffineHom_of_isAffineHom {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] :
-    IsQuasiAffineHom f := by
+    AlgebraicGeometry.IsQuasiAffineHom f := by
   constructor
   intro U hU
   have : IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f

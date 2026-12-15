@@ -63,9 +63,10 @@ was constructed.
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -191,7 +192,7 @@ derived functor of coextension of scalars, so the structural map `α` is an isom
 theorem isIso_app_of_isKInjective (I : CochainComplex (ModuleCat.{max v u} A) ℤ)
     (hI : I.IsKInjective) : IsIso (α.app ((HomotopyCategory.quotient _ _).obj I)) := by
   have : EnoughInjectives (ModuleCat.{max v u} A) := ModuleCat.enoughInjectives.{v, u} A
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((ModuleCat.coextendScalars.{u, u, max v u} f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
     (fun L ↦ by
@@ -271,3 +272,4 @@ end DerivedHom
 end Dualizing
 
 end
+end Stacks

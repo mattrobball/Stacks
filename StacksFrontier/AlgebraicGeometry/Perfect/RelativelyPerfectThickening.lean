@@ -156,7 +156,7 @@ of them, and it is the universe pattern the stalks of a `Scheme.{u}` inhabit.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -481,7 +481,7 @@ isomorphism, so it does not move canonical Tor amplitude. -/
 public theorem hasTorAmplitude_restrictModules_iff_forall_stalk (W : RingedSpace.{u, u})
     (U : Opens W.carrier) (G : DerivedCategory (OXMod.{u, u} W)) (a b : ℤ) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude (W.restrict U.isOpenEmbedding)
-        ((RingedSpace.restrictModules.{u, u} W U).mapDerivedCategory.obj G) a b ↔
+        ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} W U).mapDerivedCategory.obj G) a b ↔
       ∀ y : W.carrier, y ∈ U →
         HasTorAmplitudeCanonical
           (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafOfRings.{u} W).obj y)
@@ -494,21 +494,21 @@ public theorem hasTorAmplitude_restrictModules_iff_forall_stalk (W : RingedSpace
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
             (structureSheafOfRings.{u} (W.restrict U.isOpenEmbedding)) ⟨y, hy⟩
               ).mapDerivedCategory.obj
-            ((RingedSpace.restrictModules.{u, u} W U).mapDerivedCategory.obj G)) a b ↔
+            ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} W U).mapDerivedCategory.obj G)) a b ↔
         HasTorAmplitudeCanonical
           (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafOfRings.{u} W).obj y)
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings.{u} W) y
             ).mapDerivedCategory.obj G) a b := by
     intro y hy
-    have hbij : Function.Bijective (RingedSpace.restrictModulesStalkRingIso W U hy).hom.hom :=
+    have hbij : Function.Bijective (AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso W U hy).hom.hom :=
       (ConcreteCategory.isIso_iff_bijective
-        (RingedSpace.restrictModulesStalkRingIso W U hy).hom).mp inferInstance
-    have eobj := ((Functor.mapDerivedCategoryCompIsoOfCompIso
-        (RingedSpace.restrictModulesStalkNatIso W U hy) ≪≫
-      (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl
+        (AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso W U hy).hom).mp inferInstance
+    have eobj := ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+        (AlgebraicGeometry.RingedSpace.restrictModulesStalkNatIso W U hy) ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl
         (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings.{u} W) y ⋙
           ModuleCat.restrictScalars.{u}
-            (RingedSpace.restrictModulesStalkRingIso W U hy).hom.hom))).symm).app G)
+            (AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso W U hy).hom.hom))).symm).app G)
     exact (hasTorAmplitudeCanonical_iff_of_iso eobj a b).trans
       (hasTorAmplitudeCanonical_restrictScalars_ringEquiv_iff' (RingEquiv.ofBijective _ hbij) _ a b)
   exact (Stacks.SheafOfModules.DerivedTensorStalk.hasTorAmplitudeCanonical_forall_stalk_iff
@@ -537,10 +537,10 @@ public theorem isPseudoCoherent_of_isPullback_of_isFiniteOrderThickening
     {X X' Y Y' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) (f' : X' ⟶ Y') (j : Y ⟶ Y')
     (hpb : IsPullback i f f' j) (hj : IsFiniteOrderThickening j)
     (E' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace))
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
+    (hE : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         i.toLRSHom.toShHom).obj E')) :
-    RingedSpace.IsPseudoCoherent (X := X'.toRingedSpace) E' :=
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X'.toRingedSpace) E' :=
   isPseudoCoherent_of_derivedPullback i (isFiniteOrderThickening_of_isPullback hpb hj) E' hE
 
 end Stacks.Thickenings

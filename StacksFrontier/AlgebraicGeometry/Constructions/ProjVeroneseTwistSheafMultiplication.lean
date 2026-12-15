@@ -41,7 +41,7 @@ definitional checks cheap.
 
 open AlgebraicGeometry CategoryTheory DirectSum TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
-open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading twistingSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading twistingSheaf
   twistSheafOfModules twistSheafMultiplicationMap)
 open scoped TensorProduct
 
@@ -80,7 +80,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 are equal**, for the tensor product sheaf of a ringed space. -/
 public theorem tensorSheaf_hom_ext_right_toTensorSheafSection
     (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    {A B C Q : SheafOfModules.{u} (_root_.structureSheafRing X)}
+    {A B C Q : SheafOfModules.{u} (structureSheafRing X)}
     (φ ψ : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj (A)).obj
         (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -108,7 +108,7 @@ variable {A B : Type u} {ςA ςB : Type*} [CommRing A] [CommRing B]
 /-- The product of a section of `𝒪(a)` and a section of `ℱ(b)` over `⊤` by the multiplication of
 Tag 03GJ, for integer `a`; at `a = n ∈ ℕ` this is the product of Tag 03GK,
 `AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections`, by definition. -/
-public abbrev _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections'
+public abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections'
     {A : Type u} {ς : Type*} [CommRing A] [SetLike ς A] [AddSubgroupClass ς A] (𝒜 : ℕ → ς)
     [GradedRing 𝒜]
     (F : SheafOfModules.{u}

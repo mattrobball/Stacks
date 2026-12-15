@@ -47,15 +47,17 @@ conditions, which is formalized elsewhere — and the properties these results a
 Stacks 03MJ and 03XF, already carry their sites on the declarations that state them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03MJ**, condition (1), respects isomorphisms of presheaves: for any property `P` of
 morphisms of schemes, the condition that `P` hold on every commuting square of étale charts is
@@ -65,11 +67,11 @@ An isomorphism absorbed into the chart of the source leaves an étale chart, sin
 condition on charts respects isomorphisms; absorbed through its inverse into the chart of the
 target it does the same, and in both cases the commuting square of the composite is the given
 square reassociated. -/
-theorem holdsOnEveryEtaleChart_respectsIso_presheaf (P : MorphismProperty Scheme.{u}) :
+theorem holdsOnEveryEtaleChart_respectsIso_presheaf (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty.RespectsIso
       (fun ⦃F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f) := by
-  let etale : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Etale.{u}
+  let etale : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale.{u}
   let E0 := MorphismProperty.inverseImage etale (BigFppfOver.toScheme B S hS)
   let E := E0.presheaf
   let : MorphismProperty.RespectsIso etale :=
@@ -104,7 +106,7 @@ chart condition**, for any property `P` of morphisms of schemes.
 The structural morphism of the source factors through the isomorphism and that of the target,
 because the terminal object admits exactly one morphism from each presheaf, and the chart
 condition may then be cancelled across the isomorphism. -/
-theorem holdsOnEveryEtaleChart_terminal_iff_of_iso (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_terminal_iff_of_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     HoldsOnEveryEtaleChart B S hS P (terminal.from F) ↔
       HoldsOnEveryEtaleChart B S hS P (terminal.from G) := by
@@ -129,3 +131,4 @@ theorem isLocallyOfFiniteType_terminal_iff_of_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

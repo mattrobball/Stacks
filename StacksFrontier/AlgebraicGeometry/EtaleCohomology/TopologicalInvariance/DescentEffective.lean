@@ -130,9 +130,9 @@ Through `e`, the pair of a point of `T` and a lift of it is a point of `U ×_X W
 determined by its two components; the second component is `ζ` for both, by `he`, and the first is
 the `U`-component. No hypothesis is needed on `f`, on `p` or on `w`. -/
 theorem eq_of_descentUComp_eq (f : X ⟶ Y) {U W T : Scheme.{u}} (p : U ⟶ X) (w : W ⟶ Y)
-    (t : T ⟶ W) (e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+    (t : T ⟶ W) (e : Limits.pullback t (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd t (pullback.snd f w))
-    {Z : Scheme.{u}} (a₁ a₂ : Z ⟶ T) (ζ : Z ⟶ pullback f w)
+    {Z : Scheme.{u}} (a₁ a₂ : Z ⟶ T) (ζ : Z ⟶ Limits.pullback f w)
     (h₁ : a₁ ≫ t = ζ ≫ pullback.snd f w) (h₂ : a₂ ≫ t = ζ ≫ pullback.snd f w)
     (hU : descentUComp f p w t e a₁ ζ h₁ = descentUComp f p w t e a₂ ζ h₂) : a₁ = a₂ := by
   have key : pullback.lift a₁ ζ h₁ = pullback.lift a₂ ζ h₂ := by
@@ -156,21 +156,21 @@ produces the intermediate lift. The equality of the images in `W` must *not* be 
 gluing action moves a point from one chart to the other, and the third conclusion of
 `Stacks.Etale.exists_gluing_of_descentIso` would become false. -/
 def DescentRel (f : X ⟶ Y) {U W T : Scheme.{u}} (p : U ⟶ X) (w : W ⟶ Y) (t : T ⟶ W)
-    (e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+    (e : Limits.pullback t (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
     {Z : Scheme.{u}} (a₁ a₂ : Z ⟶ T) : Prop :=
   a₁ ≫ t ≫ w = a₂ ≫ t ≫ w ∧
-    ∀ {Z' : Scheme.{u}} (c₁ c₂ : Z' ⟶ T) (ζ₁ ζ₂ : Z' ⟶ pullback f w)
+    ∀ {Z' : Scheme.{u}} (c₁ c₂ : Z' ⟶ T) (ζ₁ ζ₂ : Z' ⟶ Limits.pullback f w)
       (h₁ : c₁ ≫ t = ζ₁ ≫ pullback.snd f w) (h₂ : c₂ ≫ t = ζ₂ ≫ pullback.snd f w),
       (∃ γ : Z' ⟶ Z, c₁ = γ ≫ a₁ ∧ c₂ = γ ≫ a₂) →
       ζ₁ ≫ pullback.fst f w = ζ₂ ≫ pullback.fst f w →
       descentUComp f p w t e c₁ ζ₁ h₁ = descentUComp f p w t e c₂ ζ₂ h₂
 
 variable {U W T : Scheme.{u}} {f : X ⟶ Y} {p : U ⟶ X} {w : W ⟶ Y} {t : T ⟶ W}
-  {e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w)}
+  {e : Limits.pullback t (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w)}
 
 /-- A lift to `X ×_Y W` of a generalized point of `T` is determined by its `X`-component: its
 `W`-component is the image of the point. -/
-theorem lift_eq_of_fst_eq {Z : Scheme.{u}} {a : Z ⟶ T} {ζ₁ ζ₂ : Z ⟶ pullback f w}
+theorem lift_eq_of_fst_eq {Z : Scheme.{u}} {a : Z ⟶ T} {ζ₁ ζ₂ : Z ⟶ Limits.pullback f w}
     (h₁ : a ≫ t = ζ₁ ≫ pullback.snd f w) (h₂ : a ≫ t = ζ₂ ≫ pullback.snd f w)
     (hx : ζ₁ ≫ pullback.fst f w = ζ₂ ≫ pullback.fst f w) : ζ₁ = ζ₂ :=
   pullback.hom_ext hx (by rw [← h₁, ← h₂])
@@ -224,20 +224,20 @@ apply to it directly. It does apply to `Z ×_Y X`, which carries the tautologica
 `AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale` descends the equality. This is the
 extensionality hypothesis of
 `AlgebraicGeometry.exists_transition_of_pullbackIso_of_rel`. -/
-theorem eq_of_descentRel [UniversalHomeomorphism f] [Etale t]
+theorem eq_of_descentRel [AlgebraicGeometry.UniversalHomeomorphism f] [Etale t]
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd t (pullback.snd f w))
     {Z : Scheme.{u}} {a₁ a₂ : Z ⟶ T} (ht : a₁ ≫ t = a₂ ≫ t)
     (hR : DescentRel f p w t e a₁ a₂) : a₁ = a₂ := by
   obtain ⟨-, -, _⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have hcond : pullback.fst (a₁ ≫ t ≫ w) f ≫ (a₁ ≫ t ≫ w) =
       pullback.snd (a₁ ≫ t ≫ w) f ≫ f := pullback.condition
   have hζc : pullback.snd (a₁ ≫ t ≫ w) f ≫ f =
       (pullback.fst (a₁ ≫ t ≫ w) f ≫ a₁ ≫ t) ≫ w := by
     rw [← hcond]
     simp only [Category.assoc]
-  set γ : pullback (a₁ ≫ t ≫ w) f ⟶ Z := pullback.fst (a₁ ≫ t ≫ w) f with hγ
-  set ζ : pullback (a₁ ≫ t ≫ w) f ⟶ pullback f w :=
+  set γ : Limits.pullback (a₁ ≫ t ≫ w) f ⟶ Z := pullback.fst (a₁ ≫ t ≫ w) f with hγ
+  set ζ : Limits.pullback (a₁ ≫ t ≫ w) f ⟶ Limits.pullback f w :=
     pullback.lift (pullback.snd (a₁ ≫ t ≫ w) f) (γ ≫ a₁ ≫ t) hζc
   have hζ2 : ζ ≫ pullback.snd f w = γ ≫ a₁ ≫ t := pullback.lift_snd _ _ _
   have h₁ : (γ ≫ a₁) ≫ t = ζ ≫ pullback.snd f w := by rw [hζ2, Category.assoc]
@@ -246,7 +246,7 @@ theorem eq_of_descentRel [UniversalHomeomorphism f] [Etale t]
   have _hsurjγ : Surjective γ := by
     rw [hγ]
     infer_instance
-  exact eq_of_comp_eq_of_surjective_of_etale t γ a₁ a₂ ht
+  exact AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale t γ a₁ a₂ ht
     (eq_of_descentUComp_eq f p w t e he _ _ ζ h₁ h₂ (hR.2 _ _ ζ ζ h₁ h₂ ⟨γ, rfl, rfl⟩ rfl))
 
 /-- A surjective flat morphism locally of finite presentation is an effective epimorphism. -/
@@ -274,12 +274,12 @@ isomorphism is `Stacks.Etale.exists_gluing_of_descentIso`, the cocycle condition
 Tag 02W8, and the identification of the base change of the descended scheme with `U` is the
 descent of a morphism along the étale covering `U ×_X W_X ⟶ U`, which is an effective
 epimorphism by Stacks Project, Tag 023Q. -/
-theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     [IsAffine X] [IsAffine Y] {U W T : Scheme.{u}} (p : U ⟶ X) [Etale p] [IsAffine U]
     (w : W ⟶ Y) [Etale w] [IsAffine W] [Surjective w] (t : T ⟶ W) [Etale t] [IsAffine T]
-    (e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+    (e : Limits.pullback t (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd t (pullback.snd f w)) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e' : pullback q f ≅ U),
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e' : Limits.pullback q f ≅ U),
       e'.hom ≫ p = pullback.snd q f := by
   have hfw : pullback.fst f w ≫ f = pullback.snd f w ≫ w := pullback.condition
   have hN : pullback.fst p (pullback.fst f w) ≫ p =
@@ -304,38 +304,38 @@ theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalH
       (Over.map w).obj (Over.mk t),
       DescentRel f p w t e a₁.left a₂.left → a₁.left ≫ t = a₂.left ≫ t → a₁ = a₂ :=
     fun _ _ hR hcomp ↦ Over.OverMorphism.ext (eq_of_descentRel he hcomp hR)
-  obtain ⟨φ, hcoc, hact⟩ := exists_transition_of_pullbackIso_of_rel w t
+  obtain ⟨φ, hcoc, hact⟩ := AlgebraicGeometry.exists_transition_of_pullbackIso_of_rel w t
     (fun {_} a₁ a₂ ↦ DescentRel f p w t e a₁ a₂) (fun k _ _ h ↦ DescentRel.comp k h)
     (fun _ _ h ↦ h.symm) (fun _ _ _ h₁ h₂ ↦ h₁.trans h₂) Θ hΘ1 hΘ2 hΘ3' hext
   -- the descent datum, its effectivity and the descended scheme
-  set D : DescentDatum w := DescentDatum.mk' (Over.mk t) φ hcoc
-  have hover : (structureMap w D.over).left = t := rfl
+  set D : AlgebraicGeometry.DescentDatum w := AlgebraicGeometry.DescentDatum.mk' (Over.mk t) φ hcoc
+  have hover : (AlgebraicGeometry.structureMap w D.over).left = t := rfl
   have hactD : ∀ {Z : Over Y} (v : Z ⟶ (Over.map w).obj D.over) (x : Z ⟶ Over.mk w),
       DescentRel f p w t e (D.act v x).left v.left := hact
-  obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective
-    (DescentDatum.isEffective_of_isSeparated_of_locallyQuasiFinite D
+  obtain ⟨Q⟩ := AlgebraicGeometry.DescentDatum.nonempty_descended_of_isEffective
+    (AlgebraicGeometry.DescentDatum.isEffective_of_isSeparated_of_locallyQuasiFinite D
       (show IsSeparated t from inferInstance) (show LocallyQuasiFinite t from inferInstance)
       (show LocallyOfFiniteType t from inferInstance))
   have hQ : IsPullback t Q.proj w Q.base.hom := Q.isPullback
   have _hw₀ : Etale Q.base.hom :=
-    Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.of_isPullback
+    AlgebraicGeometry.Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.of_isPullback
       hQ ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ inferInstance
-  set g₀ : pullback p (pullback.fst f w) ⟶ Q.base.left :=
+  set g₀ : Limits.pullback p (pullback.fst f w) ⟶ Q.base.left :=
     e.inv ≫ pullback.fst t (pullback.snd f w) ≫ Q.proj with hg₀
   -- the two chart-free identities the whole argument runs on, for a point of the covering
-  have hpt : ∀ {Z : Scheme.{u}} (k : Z ⟶ pullback p (pullback.fst f w)),
+  have hpt : ∀ {Z : Scheme.{u}} (k : Z ⟶ Limits.pullback p (pullback.fst f w)),
       (k ≫ e.inv ≫ pullback.fst t (pullback.snd f w)) ≫ t =
         (k ≫ pullback.snd p (pullback.fst f w)) ≫ pullback.snd f w := fun k ↦ by
     rw [Category.assoc, Category.assoc, hM, ← Category.assoc e.inv, hei, Category.assoc]
-  have hxc : ∀ {Z : Scheme.{u}} (k : Z ⟶ pullback p (pullback.fst f w)),
+  have hxc : ∀ {Z : Scheme.{u}} (k : Z ⟶ Limits.pullback p (pullback.fst f w)),
       (k ≫ pullback.snd p (pullback.fst f w)) ≫ pullback.fst f w =
         (k ≫ pullback.fst p (pullback.fst f w)) ≫ p :=
     fun k ↦ by simpa only [Category.assoc] using (congrArg (k ≫ ·) hN).symm
-  have hYk : ∀ {Z : Scheme.{u}} (k : Z ⟶ pullback p (pullback.fst f w)),
+  have hYk : ∀ {Z : Scheme.{u}} (k : Z ⟶ Limits.pullback p (pullback.fst f w)),
       (k ≫ e.inv ≫ pullback.fst t (pullback.snd f w)) ≫ t ≫ w =
         (k ≫ pullback.fst p (pullback.fst f w)) ≫ p ≫ f := fun k ↦ by
     rw [← Category.assoc _ t, hpt, Category.assoc, ← hfw, ← Category.assoc, hxc, Category.assoc]
-  have hUcomp : ∀ {Z : Scheme.{u}} (k : Z ⟶ pullback p (pullback.fst f w)),
+  have hUcomp : ∀ {Z : Scheme.{u}} (k : Z ⟶ Limits.pullback p (pullback.fst f w)),
       descentUComp f p w t e (k ≫ e.inv ≫ pullback.fst t (pullback.snd f w))
           (k ≫ pullback.snd p (pullback.fst f w)) (hpt k) =
         k ≫ pullback.fst p (pullback.fst f w) := by
@@ -347,7 +347,7 @@ theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalH
       · rw [pullback.lift_snd, Category.assoc, hei]
     simp only [descentUComp, hl, Category.assoc, Iso.inv_hom_id_assoc]
   -- the `V`-valued morphism on the covering is compatible
-  have hcompat : ∀ {Z : Scheme.{u}} (k₁ k₂ : Z ⟶ pullback p (pullback.fst f w)),
+  have hcompat : ∀ {Z : Scheme.{u}} (k₁ k₂ : Z ⟶ Limits.pullback p (pullback.fst f w)),
       k₁ ≫ pullback.fst p (pullback.fst f w) = k₂ ≫ pullback.fst p (pullback.fst f w) →
       k₁ ≫ g₀ = k₂ ≫ g₀ := by
     intro Z k₁ k₂ hk
@@ -392,14 +392,14 @@ theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalH
   have hρw : ρ ≫ Q.base.hom = p ≫ f := by
     rw [← cancel_epi (pullback.fst p (pullback.fst f w)), ← Category.assoc, hρ, hg₀]
     simpa only [Category.assoc, ← hQ.w, Category.id_comp] using hYk (𝟙 _)
-  set c : U ⟶ pullback Q.base.hom f := pullback.lift ρ p hρw
+  set c : U ⟶ Limits.pullback Q.base.hom f := pullback.lift ρ p hρw
   have hcfst : c ≫ pullback.fst Q.base.hom f = ρ := pullback.lift_fst _ _ _
   have hcsnd : c ≫ pullback.snd Q.base.hom f = p := pullback.lift_snd _ _ _
   -- after base change along the covering, the comparison morphism is an isomorphism
   have hκc : (pullback.fst t (pullback.snd f w) ≫ Q.proj) ≫ Q.base.hom =
       (pullback.snd t (pullback.snd f w) ≫ pullback.fst f w) ≫ f := by
     rw [Category.assoc, ← hQ.w, ← Category.assoc, hM, Category.assoc, Category.assoc, ← hfw]
-  set κ : pullback t (pullback.snd f w) ⟶ pullback Q.base.hom f :=
+  set κ : Limits.pullback t (pullback.snd f w) ⟶ Limits.pullback Q.base.hom f :=
     pullback.lift (pullback.fst t (pullback.snd f w) ≫ Q.proj)
       (pullback.snd t (pullback.snd f w) ≫ pullback.fst f w) hκc
   have hκ1 : κ ≫ pullback.fst Q.base.hom f = pullback.fst t (pullback.snd f w) ≫ Q.proj :=
@@ -420,12 +420,12 @@ theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalH
   have hNsq : IsPullback (e.hom ≫ pullback.fst p (pullback.fst f w))
       (pullback.snd t (pullback.snd f w)) p (pullback.fst f w) := by
     have hiso : IsPullback e.hom (pullback.snd t (pullback.snd f w))
-        (pullback.snd p (pullback.fst f w)) (𝟙 (pullback f w)) :=
+        (pullback.snd p (pullback.fst f w)) (𝟙 (Limits.pullback f w)) :=
       IsPullback.of_horiz_isIso ⟨by rwa [Category.comp_id]⟩
     have h := hiso.paste_horiz (IsPullback.of_hasPullback p (pullback.fst f w))
     rwa [Category.id_comp] at h
   have hidsq : IsPullback (e.hom ≫ pullback.fst p (pullback.fst f w))
-      (𝟙 (pullback t (pullback.snd f w))) c κ := by
+      (𝟙 (Limits.pullback t (pullback.snd f w))) c κ := by
     refine IsPullback.of_bot ?_ ?_ hMsq
     · rwa [Category.id_comp, hcsnd]
     · rw [Category.id_comp]
@@ -438,8 +438,8 @@ theorem exists_affine_etale_pullback_iso_of_descentIso (f : X ⟶ Y) [UniversalH
       infer_instance
     exact Etale.of_comp c (pullback.snd Q.base.hom f)
   have _hisoc : IsIso c :=
-    isIso_of_etale_of_isPullback_id c κ (e.hom ≫ pullback.fst p (pullback.fst f w)) hidsq
-  have _haffpb : IsAffine (pullback Q.base.hom f) := IsAffine.of_isIso (inv c)
+    AlgebraicGeometry.isIso_of_etale_of_isPullback_id c κ (e.hom ≫ pullback.fst p (pullback.fst f w)) hidsq
+  have _haffpb : IsAffine (Limits.pullback Q.base.hom f) := IsAffine.of_isIso (inv c)
   refine ⟨Q.base.left, Q.base.hom, inferInstance,
     isAffine_of_isAffine_pullback f Q.base.hom inferInstance, (asIso c).symm, ?_⟩
   rw [Iso.symm_hom, asIso_inv, ← hcsnd, IsIso.inv_hom_id_assoc]
@@ -456,10 +456,10 @@ a universal homeomorphism `f : X ⟶ Y` of affine schemes.
 `Stacks.Etale.exists_affine_etale_pullback_iso_of_descentIso` descends it. This is the hypothesis
 of `Stacks.Etale.essSurjAffineEtalePullback_of_inductiveStep_surjective`. -/
 theorem exists_affine_etale_pullback_iso_of_surjective (n : ℕ)
-    (ih : EssSurjAffineEtalePullbackBounded.{u} n) (f : X ⟶ Y) [UniversalHomeomorphism f]
+    (ih : EssSurjAffineEtalePullbackBounded.{u} n) (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     [IsAffine X] [IsAffine Y] {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [IsAffine U]
-    [Surjective p] (hdeg : BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : pullback q f ≅ U),
+    [Surjective p] (hdeg : AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : Limits.pullback q f ≅ U),
       e.hom ≫ p = pullback.snd q f := by
   obtain ⟨W, w, _, _, _, T, t, _, _, e, he⟩ :=
     exists_affine_etale_descent_of_surjective n ih f p hdeg
@@ -488,9 +488,9 @@ along `f` of a scheme étale over `Y`.
 This is `Stacks.Etale.exists_etale_pullback_iso_of_essSurjAffine` with its hypothesis
 discharged by `Stacks.Etale.essSurjAffineEtalePullback`. -/
 @[sga "4½ Th_finitude 2.7" "partial"]
-theorem exists_etale_pullback_iso (f : X ⟶ Y) [UniversalHomeomorphism f] (U : Scheme.{u})
+theorem exists_etale_pullback_iso (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] (U : Scheme.{u})
     (p : U ⟶ X) (hp : Etale p) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : Limits.pullback q f ≅ U),
       e.hom ≫ p = pullback.snd q f :=
   exists_etale_pullback_iso_of_essSurjAffine essSurjAffineEtalePullback f U p hp
 
@@ -514,7 +514,7 @@ through `Stacks.Etale.essSurjAffineEtalePullback_of_inductiveStep_surjective`, w
 covering of the target is
 `Stacks.Etale.exists_affine_etale_pullback_iso_of_descentIso`, where effectivity enters as
 Tag 02W8 rather than as the source's Tag 0245."]
-theorem affineEtalePullback_isEquivalence (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem affineEtalePullback_isEquivalence (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     [IsAffine X] [IsAffine Y] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
@@ -544,7 +544,7 @@ alias of this declaration and keeps the tag as well.",
   sga "1 IX 4.10",
   sga "4 VIII 1.1" "partial"]
 theorem etalePullback_isEquivalence (f : X ⟶ Y) [IsIntegralHom f]
-    [UniversallyInjective f] [Surjective f] :
+    [AlgebraicGeometry.UniversallyInjective f] [Surjective f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong
@@ -553,8 +553,8 @@ theorem etalePullback_isEquivalence (f : X ⟶ Y) [IsIntegralHom f]
     (show Y.Etale ⥤ X.Etale from
       MorphismProperty.Over.pullback
         (@Etale : MorphismProperty Scheme.{u}) ⊤ f).IsEquivalence :=
-  have : UniversalHomeomorphism f :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
+  have : AlgebraicGeometry.UniversalHomeomorphism f :=
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
       ⟨inferInstance, inferInstance, inferInstance⟩
   etalePullback_isEquivalence_of_forall_exists_pullback_iso f
     (exists_etale_pullback_iso_of_essSurjAffine essSurjAffineEtalePullback f)

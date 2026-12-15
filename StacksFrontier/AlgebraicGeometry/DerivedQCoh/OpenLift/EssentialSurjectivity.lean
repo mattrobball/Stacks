@@ -46,9 +46,10 @@ arbitrary scheme `X`.
 * [Stacks Project, Tag 08D5](https://stacks.math.columbia.edu/tag/08D5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedPushforwardUnit)
@@ -58,6 +59,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Cohomology of a shift: `H^i(K⟦n⟧) ≅ H^{i+n}(K)`, from the shift sequence on the cohomology
 functors of the derived category. -/
@@ -71,7 +73,7 @@ private def derivedHomologyShiftObjIso {C : Type*} [Category C] [Abelian C]
 
 section
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
 
 /-- **The derived direct image along a quasi-compact open immersion into a quasi-compact scheme
 raises an upper cohomological bound by a fixed amount.** If `E` has quasi-coherent cohomology
@@ -209,3 +211,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

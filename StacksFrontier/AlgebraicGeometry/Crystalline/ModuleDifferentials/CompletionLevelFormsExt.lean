@@ -36,6 +36,7 @@ both sides.
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -150,3 +151,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

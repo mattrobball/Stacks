@@ -105,9 +105,9 @@ The fundamental exact sequence `h^*Ω_{X/S} ⟶ Ω_{Z/S} ⟶ Ω_{Z/X} ⟶ 0` of 
 exact at `Ω_{Z/S}`, and its right-hand map is zero because its target is, so its left-hand map
 is an epimorphism. -/
 theorem epi_relativeDifferentialsMap_of_isZero_relativeDifferentials (h : Z ⟶ X) (p : X ⟶ S)
-    (hz : IsZero (Scheme.Hom.relativeDifferentials h)) :
-    Epi (Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) := by
-  obtain ⟨hzero, hexact⟩ := Scheme.Hom.toRelativeDifferentials_exact h p
+    (hz : IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials h)) :
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) := by
+  obtain ⟨hzero, hexact⟩ := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_exact h p
   exact (ShortComplex.exact_iff_epi _ (hz.eq_zero_of_tgt _)).mp hexact
 
 /-- **[Stacks, Tag 04FC], exactness at the right term.** For a formally unramified morphism
@@ -119,9 +119,9 @@ A formally unramified morphism has `Ω_{Z/X} = 0` by [Stacks, Tag 02G4], so this
 @[stacks 04FC "exactness at the right term", instance]
 theorem epi_relativeDifferentialsMap_of_formallyUnramified (h : Z ⟶ X) [FormallyUnramified h]
     (p : X ⟶ S) :
-    Epi (Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) :=
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) :=
   epi_relativeDifferentialsMap_of_isZero_relativeDifferentials h p
-    (Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified h)
+    (AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified h)
 
 /-! ### The second arrow of the sequence
 
@@ -146,15 +146,15 @@ library names are `AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap` and
 /-- `04FC "the second arrow"`: the second arrow of the sequence is the canonical map of
 [Stacks, Tag 01UV] for the square over the identity of `S`. -/
 example (h : Z ⟶ X) (p : X ⟶ S) :
-    (Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials p) ⟶
-      Scheme.Hom.relativeDifferentials (h ≫ p) :=
-  Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)
+    (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)
 
 /-- `04FC "exactness at the right term"`: for a formally unramified `h`, the canonical map from
 the pulled-back relative differentials of `X` to the relative differentials of `Z` is an
 epimorphism. -/
 example (h : Z ⟶ X) [FormallyUnramified h] (p : X ⟶ S) :
-    Epi (Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) :=
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) :=
   epi_relativeDifferentialsMap_of_formallyUnramified h p
 
 end Stacks.ConormalSequenceRight

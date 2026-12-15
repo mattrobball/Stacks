@@ -40,7 +40,7 @@ namespace dualizingModule
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-open Topology CategoryTheory Opposite AlgebraicGeometry
+open _root_.Topology _root_.CategoryTheory Opposite AlgebraicGeometry
 
 /-! An integral open embedding has clopen image on prime spectra. -/
 

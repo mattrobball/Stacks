@@ -17,7 +17,7 @@ fibres.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -53,7 +53,7 @@ theorem coe_support_zeroFiber_eq_empty (E : (projectiveLineProduct p).IdealSheaf
   obtain ⟨y, hy⟩ := hE hx
   exact zeroSection_apply_ne_infinitySection_apply k p x y hy.symm
 
-variable [IsVariety k p] [DecidableEq X] (hX : IsRegular X)
+variable [AlgebraicGeometry.IsVariety k p] [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
 
 omit [DecidableEq X] in
 /-- **The product with a cycle supported on a family of good fibre components.** If every point
@@ -61,7 +61,7 @@ of the support of an `s`-cycle `γ` has closure contained in a closed set `F` me
 component of the fibres of the presentation properly, then `α · γ` is rationally trivial. -/
 theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_support (n r s : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {ι : Type*} [Fintype ι]
-    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, IsIntegral (W i).subscheme]
+    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme]
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
@@ -71,7 +71,7 @@ theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_support (n r s : ℕ
       topologicalKrullDim ↥(F ∩ A) + (n : WithBot ℕ∞) ≤ ((s + r : ℕ) : WithBot ℕ∞))
     (γ : CycleGroup (fieldChowSituation k) p (s : ℤ))
     (hγ : ∀ t, γ.val t ≠ 0 → closure ({t} : Set X) ⊆ F) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n)
         (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
             (zeroFiber p (W i)).subschemeι r).val -
@@ -79,10 +79,10 @@ theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_support (n r s : ℕ
             (infinityFiber p (W i)).subschemeι r).val)) γ.val ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
   classical
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  have : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
   have hfin := finite_support_of_compactSpace γ.val
-  rw [AlgebraicCycle.eq_sum_zsmul_single hfin]
+  rw [AlgebraicGeometry.AlgebraicCycle.eq_sum_zsmul_single hfin]
   change cycleIntersectionProductRightHom (torFormulaSubvarietyProductTotal (fieldChowSituation k)
     p hX ((r : ℤ) + s - n)) _ _ ∈ _
   rw [map_sum]
@@ -93,7 +93,7 @@ theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_support (n r s : ℕ
   have hrel : relativeDimension (fieldChowSituation k).dimensionFunction p t = s :=
     (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k) p s γ.val).mp γ.property t ht'
   have hz : topologicalKrullDim (closure ({t} : Set X)) = (s : WithBot ℕ∞) := by
-    rw [topologicalKrullDim_closure_eq_toNat_relativeDimension k p t, hrel, Int.toNat_natCast]
+    rw [AlgebraicGeometry.topologicalKrullDim_closure_eq_toNat_relativeDimension k p t, hrel, Int.toNat_natCast]
   exact torFormulaCycleIntersectionProduct_sum_mem_ratCycles hX n r s hn W hDim h₀ hInf c t hz
     fun A hA => le_trans (add_le_add_left (topologicalKrullDim_le_of_subset
       (Set.inter_subset_inter_left _ (hγ t ht'))) _) (hF A hA)
@@ -105,13 +105,13 @@ let `E ⊆ X × ℙ¹` be integral of dimension `s + 1`, not contained in the ze
 component of the fibres `W_{i,0}`, `W_{i,∞}` properly. Then `α · [E_0]_s` is rationally trivial. -/
 theorem torFormulaCycleIntersectionProduct_zeroFiber_mem_ratCycles (n r s : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {ι : Type*} [Fintype ι]
-    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, IsIntegral (W i).subscheme]
+    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme]
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
     (hInf : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (infinitySection p))
     (c : ι → ℤ)
-    (E : (projectiveLineProduct p).IdealSheafData) [IsIntegral E.subscheme]
+    (E : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral E.subscheme]
     (hDimE : ∀ ξ : genericPoints E.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p E) ξ.val = s + 1)
     (h₀E : ¬ Set.range E.subschemeι ⊆ Set.range (zeroSection p))
@@ -124,7 +124,7 @@ theorem torFormulaCycleIntersectionProduct_zeroFiber_mem_ratCycles (n r s : ℕ)
     (hb : ∀ A ∈ fibreComponentSets k p W,
       topologicalKrullDim ↥(((infinityFiber p E).support : Set X) ∩ A) + (n : WithBot ℕ∞) ≤
         ((s + r : ℕ) : WithBot ℕ∞)) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n)
         (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
             (zeroFiber p (W i)).subschemeι r).val -
@@ -134,7 +134,7 @@ theorem torFormulaCycleIntersectionProduct_zeroFiber_mem_ratCycles (n r s : ℕ)
           (zeroFiber p E).subschemeι s).val ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
   classical
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  have : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
   by_cases hIE : Set.range E.subschemeι ⊆ Set.range (infinitySection p)
   · rw [cycleAssociatedToClosedSubscheme_eq_zero_of_support_eq_empty k p _
@@ -166,7 +166,7 @@ theorem torFormulaCycleIntersectionProduct_zeroFiber_mem_ratCycles (n r s : ℕ)
             (infinityFiber p (W i)).subschemeι r).val))
     change cycleIntersectionProductLeftHom (torFormulaSubvarietyProductTotal (fieldChowSituation k)
       p hX ((r : ℤ) + s - n)) _ _ ∈ _
-    rw [AlgebraicCycle.eq_sum_zsmul_single hfin, map_sum]
+    rw [AlgebraicGeometry.AlgebraicCycle.eq_sum_zsmul_single hfin, map_sum]
     refine AddSubgroup.sum_mem _ fun x hx => ?_
     have hx' := hfin.mem_toFinset.mp hx
     rw [map_zsmul]

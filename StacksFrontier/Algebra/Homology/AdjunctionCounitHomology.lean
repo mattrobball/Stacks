@@ -29,10 +29,12 @@ are isomorphisms on cohomology.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.HypercohomologyEdge
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
   {L : D ⥤ C} {G : C ⥤ D} [L.Additive] [G.Additive] (adj : L ⊣ G)
@@ -48,8 +50,8 @@ include hφ in
 /-- The degreewise counit on cycles is `L` of the comparison of cycles of `G` followed by the
 counit, read through the comparison of cycles of `L`. -/
 theorem cyclesComparison_comp_cyclesMap_counit_adjunctionCounitHomology :
-    L.cyclesComparisonRightExactHomologyComparison
-          ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n ≫
+    (Functor.cyclesComparisonRightExactHomologyComparison L
+          ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n) ≫
         HomologicalComplex.cyclesMap φ n =
       L.map (HomologyComparison.cyclesComparison G X n) ≫ adj.counit.app (X.cycles n) := by
   apply (cancel_mono (X.iCycles n)).1
@@ -64,11 +66,11 @@ include hφ in
 `L(G(X)) ⟶ X` is `L` of the comparison `H^n(G X) ⟶ G(H^n X)` of the left exact functor `G`
 followed by the counit at `H^n X`, read through the comparison `L(H^n(G X)) ⟶ H^n(L(G X))`. -/
 theorem homologyComparison_comp_homologyMap_counit_adjunctionCounitHomology :
-    L.homologyComparisonRightExactHomologyComparison
-          ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n ≫
+    (Functor.homologyComparisonRightExactHomologyComparison L
+          ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n) ≫
         HomologicalComplex.homologyMap φ n =
       L.map (HomologyComparison.homologyComparison G X n) ≫ adj.counit.app (X.homology n) := by
-  refine L.homologyComparison_hom_ext_rightExactHomologyComparison _ n ?_
+  refine (Functor.homologyComparison_hom_ext_rightExactHomologyComparison L _ n) ?_
   rw [Functor.map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc,
     HomologicalComplex.homologyπ_naturality, ← Category.assoc,
     cyclesComparison_comp_cyclesMap_counit_adjunctionCounitHomology adj n φ hφ, ← L.map_comp_assoc,
@@ -81,10 +83,10 @@ degreewise counit `L(G(X)) ⟶ X` induces an isomorphism on `H^n`, `L` being exa
 theorem isIso_homologyMap_counit_adjunctionCounitHomology [PreservesFiniteLimits L]
     [IsIso (HomologyComparison.homologyComparison G X n)] [IsIso (adj.counit.app (X.homology n))] :
     IsIso (HomologicalComplex.homologyMap φ n) := by
-  have := L.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison
-    ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n
-  rw [← isIso_comp_left_iff (L.homologyComparisonRightExactHomologyComparison
-      ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n),
+  have := (Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison L
+    ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n)
+  rw [← isIso_comp_left_iff ((Functor.homologyComparisonRightExactHomologyComparison L
+      ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n)),
     homologyComparison_comp_homologyMap_counit_adjunctionCounitHomology adj n φ hφ]
   infer_instance
 
@@ -94,8 +96,8 @@ include hφ in
 the cohomology of the degreewise counit, read through `L(H^n(G X)) ≅ H^n(L(G X))`. -/
 theorem homologyComparison_eq_unit_comp_adjunctionCounitHomology :
     HomologyComparison.homologyComparison G X n =
-      adj.unit.app _ ≫ G.map (L.homologyComparisonRightExactHomologyComparison
-        ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n ≫
+      adj.unit.app _ ≫ G.map ((Functor.homologyComparisonRightExactHomologyComparison L
+        ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n) ≫
           HomologicalComplex.homologyMap φ n) := by
   rw [homologyComparison_comp_homologyMap_counit_adjunctionCounitHomology adj n φ hφ, G.map_comp]
   have h := adj.unit.naturality (HomologyComparison.homologyComparison G X n)
@@ -114,9 +116,9 @@ theorem quasiIso_mapHomologicalComplex_counit_app_adjunctionCounitHomology [Pres
   refine ⟨fun n => (quasiIsoAt_iff_isIso_homologyMap _ n).2 ?_⟩
   have := h₁ n
   have := h₂ n
-  exact adj.isIso_homologyMap_counit_adjunctionCounitHomology n
+  exact (isIso_homologyMap_counit_adjunctionCounitHomology adj n
     (X := X) ((NatTrans.mapHomologicalComplex adj.counit (ComplexShape.up ℤ)).app X)
-    (fun _ => rfl)
+    (fun _ => rfl))
 
 omit [PreservesFiniteColimits L] [PreservesFiniteLimits G] in
 /-- The counit of the adjunction induced on homotopy categories is, at a complex `X`, inverted by
@@ -125,10 +127,11 @@ quasi-isomorphism. -/
 theorem isIso_Qh_map_mapHomotopyCategory_counit_app_adjunctionCounitHomology [HasDerivedCategory C]
     (X : CochainComplex C ℤ)
     (h : QuasiIso ((NatTrans.mapHomologicalComplex adj.counit (ComplexShape.up ℤ)).app X)) :
-    IsIso (DerivedCategory.Qh.map ((adj.mapHomotopyCategory (ComplexShape.up ℤ)).counit.app
+    IsIso (DerivedCategory.Qh.map (((mapHomotopyCategory adj (ComplexShape.up ℤ))).counit.app
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj X))) := by
   rw [Adjunction.mapHomotopyCategory_counit_app]
   exact Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     _ ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 h)
 
 end CategoryTheory.Adjunction
+end Stacks

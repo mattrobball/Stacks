@@ -107,7 +107,9 @@ of `X`, whose degrees of integrality are unbounded. An empty index type is allow
 * [StacksProject 0CY9](https://stacks.math.columbia.edu/tag/0CY9)
 -/
 
+namespace Stacks
 namespace Module.FinitePresentation
+open scoped _root_.Module _root_.Module.FinitePresentation
 
 open TensorProduct in
 /-- The finite case of **Stacks 0561**: if `S` is a finite `R`-algebra and `M` is an `S`-module
@@ -510,3 +512,5 @@ public theorem
   exact ⟨q, n, hq⟩
 
 end
+end
+end Stacks

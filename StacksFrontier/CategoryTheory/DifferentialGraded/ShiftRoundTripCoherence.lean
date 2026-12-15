@@ -31,6 +31,7 @@ short exact sequence is its connecting arrow, up to a round trip.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -136,3 +137,4 @@ theorem ShiftAxiomBIso.shift_shiftedConnecting (S : ShiftAxiomBIso A)
   exact S.reshiftIso_natural (S.connectingCocycle E).val
 
 end DGCategory
+end Stacks

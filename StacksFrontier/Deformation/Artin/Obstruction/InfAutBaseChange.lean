@@ -48,7 +48,8 @@ cartesian arrow.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -62,10 +63,10 @@ namespace Deformation.Artin
 
 section SquareEnd
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] (p : D ⥤ C)
-  (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
   {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (hsq : f ≫ i = g ≫ j)
 
 /-- A fully faithful functor is bijective on the endomorphisms of an object. -/
@@ -105,7 +106,7 @@ chosen cartesian arrow. -/
 public theorem exists_chosenPullback_underEndBaseChange
     (hE : (fiberSquareComparison p c f g i j hsq).IsEquivalence)
     (x : p.Fiber V) (y : p.Fiber U) (η : y.val ⟶ x.val) (hη : p.IsCartesian f η)
-    (t : (c.pullbackFunctor i).IsoFiber x) :
+    (t : (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor i) x)) :
     ∃ (b : (Under.post p).Fiber (Under.mk (eqToHom y.property ≫ g)))
       (ρ : b.val.right ⟶ ((isoFiberToUnder p c i x).obj t).val.right),
       p.IsStronglyCartesian j ρ ∧
@@ -114,22 +115,22 @@ public theorem exists_chosenPullback_underEndBaseChange
         ∀ u : t ⟶ t,
           (Λ u).val.right ≫ ρ = ρ ≫ ((isoFiberToUnder p c i x).map u).val.right := by
   have := isoFiberCongrBase_full (c.pullbackFunctor g)
-    (fiberIsoOfCartesian f (c.map f x) η inferInstance hη)
+    (CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f x) η inferInstance hη)
   have := isoFiberCongrBase_faithful (c.pullbackFunctor g)
-    (fiberIsoOfCartesian f (c.map f x) η inferInstance hη)
+    (CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f x) η inferInstance hη)
   refine ⟨isoFiberToUnderObj p c g y ((isoFiberCongrBase (c.pullbackFunctor g)
-      (fiberIsoOfCartesian f (c.map f x) η inferInstance hη)).obj
+      (CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f x) η inferInstance hη)).obj
       ((squareLiftEquivalence p c f g i j hsq hE x).functor.obj t)),
     c.map j t.obj.left, c.isStronglyCartesian j t.obj.left,
     isoFiberArrow_isoFiberCongrBase_squareLiftEquivalence_fac p c f g i j hsq hE x y η hη t,
     fun u => (isoFiberToUnder p c g y).map
       ((isoFiberCongrBase (c.pullbackFunctor g)
-          (fiberIsoOfCartesian f (c.map f x) η inferInstance hη)).map
+          (CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f x) η inferInstance hη)).map
         ((squareLiftEquivalence p c f g i j hsq hE x).functor.map u)), ?_,
     fun u => c.homMap_fac j u.hom.left⟩
   · exact (isoFiberToUnder_map_bijective p c g y _).comp
       ((bijective_map_end (isoFiberCongrBase (c.pullbackFunctor g)
-          (fiberIsoOfCartesian f (c.map f x) η inferInstance hη)) _).comp
+          (CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f x) η inferInstance hη)) _).comp
         (bijective_map_end (squareLiftEquivalence p c f g i j hsq hE x).functor t))
 
 include hp hsq in
@@ -156,8 +157,8 @@ public theorem exists_bijective_underEndBaseChange
   have hρc : p.IsCartesian j ρ := hρ.isCartesian_of_isStronglyCartesian
   have hρ₁c : p.IsCartesian j ρ₁ := hρ₁.isCartesian_of_isStronglyCartesian
   obtain ⟨e, he⟩ : ∃ e : bf ≅ b₁f, Fiber.fiberInclusion.map e.hom ≫ ρ₁ = ρ :=
-    ⟨fiberIsoOfCartesian j ρ ρ₁ hρc hρ₁c,
-      fiberIsoOfCartesian_hom_fac (z := bf) (z' := b₁f) j ρ ρ₁ hρc hρ₁c⟩
+    ⟨CategoryTheory.Functor.fiberIsoOfCartesian j ρ ρ₁ hρc hρ₁c,
+      CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (z := bf) (z' := b₁f) j ρ ρ₁ hρc hρ₁c⟩
   -- That isomorphism is an isomorphism of lifts of `y`.
   have hehom : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map e.hom) := e.hom.property
   have hcomp : p.IsHomLift g (b.val.hom ≫ Fiber.fiberInclusion.map e.hom) := by
@@ -196,16 +197,16 @@ end SquareEnd
 
 section ChartedInf
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 
 /-- **The transition of Stacks 07YA on infinitesimal automorphisms is single-valued.** A
 cartesian arrow realizing the transition is unique only up to an automorphism of the trivial
 lift of `y`, so two automorphisms realizing the transition at one and the same `θ` are
 conjugate; since the infinitesimal automorphisms commute they are equal. -/
-public theorem eq_of_isInfinitesimalAutomorphismBaseChange (hp : p.IsFiberedInGroupoids)
+public theorem eq_of_isInfinitesimalAutomorphismBaseChange (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {P Q : ChartedObject B S hS p c} (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
     {M : SiteModule P.ring B} {N : SiteModule Q.ring B}
@@ -267,7 +268,7 @@ infinitesimal automorphisms is bijective: the trivial square-zero extension `A[M
 fibre product `A ×_C C[N]`, with the square-zero surjection `C[N] ⟶ C` on one side, so (RS*)
 identifies the lifts of `x` over `Spec A[M]` with the lifts of `y` over `Spec C[N]`, hence
 also their automorphisms. -/
-public theorem bijective_of_isInfinitesimalAutomorphismBaseChange (hp : p.IsFiberedInGroupoids)
+public theorem bijective_of_isInfinitesimalAutomorphismBaseChange (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {P Q : ChartedObject B S hS p c} (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
     (halg : f = h.alg.ringMap)
@@ -287,7 +288,7 @@ public theorem bijective_of_isInfinitesimalAutomorphismBaseChange (hp : p.IsFibe
   have : p.IsHomLift (algebraOverMapOfRingHom f B S hS P.obj.alg.toScheme
       Q.obj.alg.toScheme P.obj.alg.mem Q.obj.alg.mem (specMap_toScheme_comp h f halg))
       h.objMap := specMap_eq_algebraOverMap h f halg ▸ h.objMap_isHomLift
-  obtain ⟨τ, hτbij, hτ⟩ := exists_bijective_underEndBaseChange p hp (Functor.chosenPullbacks p)
+  obtain ⟨τ, hτbij, hτ⟩ := exists_bijective_underEndBaseChange p hp (CategoryTheory.Functor.chosenPullbacks p)
     (algebraOverMapOfRingHom f B S hS P.obj.alg.toScheme Q.obj.alg.toScheme P.obj.alg.mem
       Q.obj.alg.mem (specMap_toScheme_comp h f halg))
     (squareZeroArrow Q.ring B S hS Q.obj.alg.toScheme Q.obj.alg.mem N)
@@ -315,7 +316,7 @@ the trivial lift as the underlying set of a module through a bijection, and a ma
 modules realizes the transition of Stacks 07YA when it does so after both bijections; such a
 map is bijective. -/
 public theorem bijective_of_isInfinitesimalAutomorphismBaseChange_equiv
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
     {P Q : ChartedObject B S hS p c} (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
     (halg : f = h.alg.ringMap)
     {M : SiteModule P.ring B} {N : SiteModule Q.ring B}
@@ -337,3 +338,4 @@ public theorem bijective_of_isInfinitesimalAutomorphismBaseChange_equiv
 end ChartedInf
 
 end Deformation.Artin
+end Stacks

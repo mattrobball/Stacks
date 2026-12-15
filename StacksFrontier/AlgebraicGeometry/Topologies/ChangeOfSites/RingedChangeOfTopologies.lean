@@ -87,13 +87,15 @@ to the identity transformation.  This is the exact analogue of `π_S^♯` being 
 * [Stacks Project, Tag 021N](https://stacks.math.columbia.edu/tag/021N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The chain of the five topologies -/
 
@@ -117,20 +119,20 @@ morphism is syntomic, and a syntomic morphism is flat and locally of finite pres
 @[stacks 021N "the five precoverages of schemes are nested along the chain of topologies",
   sga "3 IV 6.6" "Diagram 6.6.1"]
 public theorem coveringPrecoverage_le_of_isFiner (h : τ.IsFiner τ') :
-    Scheme.precoverage (coveringMorphismProperty τ') ≤
-      Scheme.precoverage (coveringMorphismProperty τ) := by
-  have hz : Scheme.precoverage (coveringMorphismProperty .zariski) ≤
-      Scheme.precoverage (coveringMorphismProperty .etale) :=
-    Scheme.precoverage_mono fun _ _ _ hi => have := hi; inferInstance
-  have he : Scheme.precoverage (coveringMorphismProperty .etale) ≤
-      Scheme.precoverage (coveringMorphismProperty .smooth) :=
-    Scheme.precoverage_mono fun _ _ f hf => by let : Etale f := hf; infer_instance
-  have hs : Scheme.precoverage (coveringMorphismProperty .smooth) ≤
-      Scheme.precoverage (coveringMorphismProperty .syntomic) :=
-    Scheme.precoverage_mono fun _ _ f hf => by
-      let : Smooth f := hf; exact syntomic_of_smooth f
-  have hy : Scheme.precoverage (coveringMorphismProperty .syntomic) ≤
-      Scheme.precoverage (coveringMorphismProperty .fppf) :=
+    AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ') ≤
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) := by
+  have hz : AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .zariski) ≤
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .etale) :=
+    AlgebraicGeometry.Scheme.precoverage_mono fun _ _ _ hi => have := hi; inferInstance
+  have he : AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .etale) ≤
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .smooth) :=
+    AlgebraicGeometry.Scheme.precoverage_mono fun _ _ f hf => by let : AlgebraicGeometry.Etale f := hf; infer_instance
+  have hs : AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .smooth) ≤
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .syntomic) :=
+    AlgebraicGeometry.Scheme.precoverage_mono fun _ _ f hf => by
+      let : AlgebraicGeometry.Smooth f := hf; exact syntomic_of_smooth f
+  have hy : AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .syntomic) ≤
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .fppf) :=
     Scheme.syntomicPrecoverage_le_fppfPrecoverage
   cases τ <;> cases τ' <;>
     first
@@ -188,25 +190,25 @@ public theorem mem_carriedPrecoverage_iff (τ : CoveringTopology) {X : B.Schemes
 jointly surjective families of open immersions. -/
 private theorem mem_zariski_iff {E : Covering B.Schemes} :
     IsZariskiCovering (κ := B.cutoff) E ↔ (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty .zariski) (B.inclusion.obj E.1) := Iff.rfl
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .zariski) (B.inclusion.obj E.1) := Iff.rfl
 
 /-- The étale covering families of `B`'s category, as membership in the precoverage of jointly
 surjective families of étale morphisms. -/
 private theorem mem_etale_iff {E : Covering B.Schemes} :
     IsEtaleCovering (κ := B.cutoff) E ↔ (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty .etale) (B.inclusion.obj E.1) := Iff.rfl
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .etale) (B.inclusion.obj E.1) := Iff.rfl
 
 /-- The smooth covering families of `B`'s category, as membership in the precoverage of jointly
 surjective families of smooth morphisms. -/
 private theorem mem_smooth_iff {E : Covering B.Schemes} :
     SmoothCovering B.cutoff E ↔ (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty .smooth) (B.inclusion.obj E.1) := Iff.rfl
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .smooth) (B.inclusion.obj E.1) := Iff.rfl
 
 /-- The syntomic covering families of `B`'s category, as membership in the precoverage of
 jointly surjective families of syntomic morphisms. -/
 private theorem mem_syntomic_iff {E : Covering B.Schemes} :
     SyntomicCovering B.cutoff E ↔ (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty .syntomic) (B.inclusion.obj E.1) :=
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .syntomic) (B.inclusion.obj E.1) :=
   syntomicCovering_iff_mem_precoverage B.cutoff E
 
 /-- A family of `B`'s category whose image is a jointly surjective family of morphisms with the
@@ -214,7 +216,7 @@ private theorem mem_syntomic_iff {E : Covering B.Schemes} :
 family. -/
 private theorem carriedIsCovering_of_mem (τ : CoveringTopology) {E : Covering B.Schemes}
     (h₁ : (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj E.1))
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj E.1))
     (h₂ : #E.2.I₀ ≤ B.coveringBound) : B.carriedIsCovering τ E := by
   cases τ with
   | fppf => exact ⟨isFppfCovering_of_mem_precoverage B _ le_rfl h₁, h₂⟩
@@ -257,7 +259,7 @@ public theorem carriedTopology_le (h : τ.IsFiner τ') :
 
 /-! ### The five localized topologies, on one category -/
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03FF after localization.**  The topology of the localization at `S` of the big
 `τ`-site carried by `B`.  All five live on the one category `Over (B.obj hS)`, because the four
@@ -363,7 +365,7 @@ public theorem idRingedSiteHom_fsharp (h : τ.IsFiner τ') :
 
 /-! ### `f_big` on the five localized sites carried by `B` -/
 
-variable {S} {T : Scheme.{u}} {hS} {hT : B.Contains T}
+variable {S} {T : AlgebraicGeometry.Scheme.{u}} {hS} {hT : B.Contains T}
 
 /-- **Stacks 070R, part (1) on the sites carried by `B`.**  Base change along `f` defines a
 morphism of sites between the localizations at `T` and at `S` of the big `τ`-site carried by
@@ -384,7 +386,7 @@ by `B`. -/
 public noncomputable def baseChangeProjections (f : B.obj hT ⟶ B.obj hS) :
     Over.pullback f ⋙ Over.post B.inclusion ⋙ Over.forget T ⟶
       Over.post B.inclusion ⋙ Over.forget S :=
-  Functor.whiskerRight (Over.pullbackForget f) B.inclusion
+  Functor.whiskerRight (CategoryTheory.Over.pullbackForget f) B.inclusion
 
 /-- **Stacks 070R, part (1) on the sites carried by `B`.**  `f_big` as a morphism of ringed
 sites, for each of the five topologies. -/
@@ -431,3 +433,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

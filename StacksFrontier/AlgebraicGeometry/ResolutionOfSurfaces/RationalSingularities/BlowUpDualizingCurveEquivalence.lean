@@ -63,9 +63,10 @@ immersion `i` ([Stacks, Tag 089W], `…HyperplaneTwistSequence.cohomologyHyperpl
 * [Stacks Project, Tag 0EGK](https://stacks.math.columbia.edu/tag/0EGK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
@@ -77,6 +78,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -86,7 +88,7 @@ over an affine base. -/
 theorem isZero_cohomology_two_le_of_isQuasicoherent
     (F : (blowUpScheme S.A).Modules) (hF : F.IsQuasicoherent) (n : ℕ) (hn : 2 ≤ n) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor n).obj F) := by
-  let : IsProper (blowUpToBase (centre S.A)) := isProper_blowUpToBase (centre S.A)
+  let : AlgebraicGeometry.IsProper (blowUpToBase (centre S.A)) := isProper_blowUpToBase (centre S.A)
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n F).2
     (isZero_rightDerivedPlus_of_forall_fiber_dim_le_of_affineBase (blowUpToBase (centre S.A)) 1
       (fun y => (rationalSingularitySituationBlowUp S).topologicalKrullDim_fiber_le_natCast_one y)
@@ -105,25 +107,25 @@ cohomology sequence, the right-hand term vanishes by
 does not change along the closed immersion `i`. -/
 theorem isZero_firstCohomology_curveTwist_of_schemeTwist
     (ωX : (blowUpScheme S.A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
       Stacks.Duality.IsDualizingModule ωX)
     (n : ℕ)
     (hvanish : IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX (n : ℤ)))) :
     IsZero (((cohomologyDeltaFunctor (exceptionalCurve S.A)).functor 1).obj
-      (curveTwist S.A ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))) := by
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  let : ωX.IsCoherent := hωX.1
+      (curveTwist S.A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))) := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  let : (Root.SheafOfModules.IsCoherent ωX) := hωX.1
   obtain ⟨f, g, w, hS⟩ := exists_shortExact_schemeTwist_dualizing S.A ωX hωX
   have hSm := shortExact_twistedSequence (exceptionalImmersion S.A) (twistNegOne S.A) ωX
-    ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) f g w hS (-(n : ℤ))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) f g w hS (-(n : ℤ))
   have hX := isZero_deltaFunctor_right (cohomologyDeltaFunctor (blowUpScheme S.A)) hSm 1
     hvanish (isZero_cohomology_two_le_of_isQuasicoherent S _
       (Stacks.AlgebraicGeometry.RelativeAmpleTwistVanishing.isQuasicoherent_tensorPowTwist
         ωX (twistNegOne S.A) (-(n : ℤ) - 1)) 2 le_rfl)
   have hres := IsZero.of_iso hX
     (cohomologyHyperplaneIso (exceptionalImmersion S.A) (twistNegOne S.A)
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-(n : ℤ))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-(n : ℤ))
       (isQuasicoherent_curveTwist_pullback S.A ωX hωX.1 (n : ℤ)) 1).symm
   rw [ModuleCat.isZero_iff_subsingleton] at hres ⊢
   exact hres
@@ -140,10 +142,10 @@ and the backward one is
 `AlgebraicGeometry.BlowUpDualizing.isZero_firstCohomology_curveTwist_of_schemeTwist`. -/
 theorem isZero_firstCohomology_curveTwist_iff_schemeTwist
     (ωX : (blowUpScheme S.A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
       Stacks.Duality.IsDualizingModule ωX) :
     (∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve S.A)).functor 1).obj
-        (curveTwist S.A ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)
+        (curveTwist S.A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)
           (n : ℤ)))) ↔
       ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
         (schemeTwist S.A ωX (n : ℤ))) :=
@@ -153,3 +155,4 @@ theorem isZero_firstCohomology_curveTwist_iff_schemeTwist
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

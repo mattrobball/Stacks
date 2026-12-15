@@ -47,16 +47,17 @@ objects and on morphisms is that functor's on the nose, and
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace BeauvilleLaszlo.Space
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -75,14 +76,14 @@ preimage, its two properties are the two components of that preimage's subcatego
 the isomorphism of triples is the image of the comparison isomorphism under the inclusion of the
 subcategory of triples with affine components. -/
 theorem exists_affineGlueable_iso_of_affineComponents
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+    (hglue : IsGlueingPair g f)
     (Wa : GlueingData B (Spec (.of (Localization.Away (g f))))
       (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
       (canGU g f B hU' hU) (canGX' g f B hU' hX'))
     (hWa : affineComponents B (Spec (.of (Localization.Away (g f))))
       (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
       (canGU g f B hU' hU) (canGX' g f B hU' hX') Wa) :
-    ∃ T : AlgebraicSpaces B (Spec (.of R)) hX,
+    ∃ T : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX,
       AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj ∧
         AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T ∧
           Nonempty
@@ -104,8 +105,8 @@ algebraic spaces over `X = Spec R` is the image of a morphism of algebraic space
 This is fullness of `BeauvilleLaszlo.Space.canonicalAffineGlueableRestriction` read on bare
 objects. -/
 theorem exists_hom_of_hom_glueingFunctor
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
-    (T Z : AlgebraicSpaces B (Spec (.of R)) hX)
+    (hglue : IsGlueingPair g f)
+    (T Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX)
     (hT : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (hTg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T)
     (hZ : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX Z.obj)
@@ -135,8 +136,8 @@ fullness is unique, by faithfulness. This is the form the source uses when it sa
 projections are determined by their base changes to `U` and `X'`: those base changes are the
 components of the morphism of triples, and the triple determines the morphism. -/
 theorem existsUnique_hom_of_hom_glueingFunctor
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
-    (T Z : AlgebraicSpaces B (Spec (.of R)) hX)
+    (hglue : IsGlueingPair g f)
+    (T Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX)
     (hT : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (hTg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T)
     (hZ : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX Z.obj)
@@ -168,3 +169,4 @@ theorem existsUnique_hom_of_hom_glueingFunctor
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

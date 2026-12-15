@@ -125,15 +125,17 @@ pullback and a rewrite against the latter fails on the former.
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Representable
 
@@ -201,7 +203,7 @@ presheaf of lifts of a section of the target is represented by the represented p
 theorem relativelyLimitPreserving_of_presheaf_locallyOfFinitePresentation
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     RelativelyLimitPreserving.{u, u, u, u} B S hS a := by
   intro X y
@@ -211,9 +213,9 @@ theorem relativelyLimitPreserving_of_presheaf_locallyOfFinitePresentation
 
 /-- An étale morphism of schemes is locally of finite presentation. -/
 theorem etale_le_locallyOfFinitePresentation :
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ≤
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
       @AlgebraicGeometry.LocallyOfFinitePresentation.{u} := fun _ _ g hg =>
-  have : Etale g := hg
+  have : AlgebraicGeometry.Etale g := hg
   inferInstance
 
 /-- For a morphism of algebraic spaces, being locally of finite presentation is equivalent to the
@@ -223,12 +225,12 @@ private theorem isLocallyOfFinitePresentation_iff_presheaf
     (hG : IsAlgebraicSpace B S hS G) (f : yoneda.obj U ⟶ G) :
     Space.IsLocallyOfFinitePresentation B S hS f ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   have := Stacks.Descent.isLocalAtTarget_fppfPrecoverage
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Space.holdsOnEveryEtaleChart_iff_relative B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     (isAlgebraicSpace_yoneda B S hS U) hG f
     (Space.relativelyRepresentable_of_isAlgebraicSpace B S hS hG f)
@@ -238,10 +240,10 @@ changes locally of finite presentation. -/
 private theorem presheaf_locallyOfFinitePresentation_of_etale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a :=
   MorphismProperty.relative_monotone (MorphismProperty.monotone_inverseImage
     (BigFppfOver.toScheme B S hS) etale_le_locallyOfFinitePresentation) _ ha
@@ -255,7 +257,7 @@ theorem relativelyLimitPreserving_comp_of_etale_chart
     {a : F ⟶ G} (ha : Space.IsLocallyOfFinitePresentation B S hS a)
     {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ F)
     (hp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     RelativelyLimitPreserving.{u, u, u, u} B S hS (p ≫ a) := by
   have hU := isAlgebraicSpace_yoneda B S hS U
@@ -295,9 +297,9 @@ a strong prelimit — is discharged inside Tag 0CM6. -/
 theorem locallyOfFinitePresentation_of_relativelyLimitPreserving_yoneda_map
     {U V : BigFppfOver B S hS} (h : U ⟶ V)
     (hh : RelativelyLimitPreserving.{u, u, u, u} B S hS (yoneda.map h)) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) := by
   have := Stacks.Descent.isLocalAtTarget_fppfPrecoverage
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hU := isAlgebraicSpace_yoneda B S hS U
   have hV := isAlgebraicSpace_yoneda B S hS V
   have hspace : Space.IsLocallyOfFinitePresentation B S hS (yoneda.map h) :=
@@ -307,7 +309,7 @@ theorem locallyOfFinitePresentation_of_relativelyLimitPreserving_yoneda_map
           ((relativelyLimitPreserving_iff_affineLimit_isPullback_ordinary.{u, u, u, u}
             B S hS (yoneda.map h)).mp hh I D c hc hAffine hAffineLimit) x y hxy
   exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) h).mp
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) h).mp
     ((isLocallyOfFinitePresentation_iff_presheaf B S hS hV (yoneda.map h)).mp hspace)
 
 /-- **Stacks 04AK, the implication from relative limit preservation towards local finite
@@ -332,7 +334,7 @@ theorem isLocallyOfFinitePresentation_of_relativelyLimitPreserving
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (h01ZC : ∀ {U V : BigFppfOver B S hS} (h : U ⟶ V),
       RelativelyLimitPreserving.{u, u, u, u} B S hS (yoneda.map h) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h))
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h))
     (hf : RelativelyLimitPreserving.{u, u, u, u} B S hS f) :
     Space.IsLocallyOfFinitePresentation B S hS f := by
   intro U V a b h ha hb hsq
@@ -358,10 +360,11 @@ theorem Space.isLocallyOfFinitePresentation_of_relativelyLimitPreserving
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : RelativelyLimitPreserving.{u, u, u, u} B S hS f) :
     Space.IsLocallyOfFinitePresentation B S hS f :=
-  _root_.AlgebraicGeometry.isLocallyOfFinitePresentation_of_relativelyLimitPreserving B S hS
+  AlgebraicGeometry.isLocallyOfFinitePresentation_of_relativelyLimitPreserving B S hS
     (fun h hh => locallyOfFinitePresentation_of_relativelyLimitPreserving_yoneda_map B S hS h hh)
     hf
 
 end AlgebraicGeometry
 
 end
+end Stacks

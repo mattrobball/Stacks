@@ -110,7 +110,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.SmallEtaleRaised
 
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open _root_.AlgebraicGeometry AlgebraicGeometry.SmallEtale
 open Stacks.EtaleCohomology.SmallEtaleLocalization
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
@@ -122,7 +122,7 @@ objects, carrying the étale precoverage transported along `CategoryTheory.AsSma
 the site on which `CategoryTheory.Sheaf.H'` with coefficients `AddCommGrpCat.{u + 1}` exists. -/
 abbrev raisedTopology :
     GrothendieckTopology (AsSmall.{u + 1} (AlgebraicGeometry.SmallEtale B X hX)) :=
-  ((SmallEtale.precoverage B X hX).comap AsSmall.down).toGrothendieck
+  ((precoverage B X hX).comap AsSmall.down).toGrothendieck
 
 attribute [local instance] CategoryTheory.AsSmall.isDenseSubsite_up
 
@@ -226,7 +226,7 @@ slice of the small étale site of `X` at `V`.** It is an equivalence on abelian 
 abbrev raisedSliceRestrict :
     Sheaf ((raisedTopology B X hX).over (raise B X hX V)) AddCommGrpCat.{u + 1} ⥤
       Sheaf (sliceTopology B X hX V) AddCommGrpCat.{u + 1} :=
-  Stacks.Cohomology.OverObjectCohomology.sliceRestrict (SmallEtale.topology B X hX)
+  Stacks.Cohomology.OverObjectCohomology.sliceRestrict (topology B X hX)
     (raisedTopology B X hX) AsSmall.up V
 
 /-- **The `p`-th cohomology functor of the slice of the raised site at `AsSmall.up V`**: the
@@ -252,7 +252,7 @@ def raisedSliceCohomologyFunctorIso (p : ℕ) :
     raisedSliceRestrict B X hX V ⋙ sliceCohomologyFunctor B X hX V p ≅
       raisedSliceCohomologyFunctor B X hX V p :=
   Stacks.Cohomology.OverObjectCohomology.sliceCohomologyFunctorIsoOfEquivalence.{u, u + 1}
-    (SmallEtale.topology B X hX) (raisedTopology B X hX) AsSmall.up V p
+    (topology B X hX) (raisedTopology B X hX) AsSmall.up V p
 
 /-- The extension by zero along the localization of the raised site at `AsSmall.up V`, as an
 adjunction: Mathlib's `CategoryTheory.Functor.sheafPullback` along `Over.forget (AsSmall.up V)`,
@@ -281,7 +281,7 @@ def h'IsoSliceCohomology
     Sheaf.H' F p (raise B X hX V) ≅
       (sliceCohomologyFunctor B X hX V p).obj
         ((raisedSliceRestrict B X hX V).obj (F.over (raise B X hX V))) :=
-  Stacks.Cohomology.OverObjectCohomology.h'IsoSliceH.{u, u + 1} (SmallEtale.topology B X hX)
+  Stacks.Cohomology.OverObjectCohomology.h'IsoSliceH.{u, u + 1} (topology B X hX)
     (raisedTopology B X hX) AsSmall.up V (raisedExtensionByZeroAdj B X hX V) F p
 
 /-! ### The composite: étale cohomology of the scheme of `V` -/

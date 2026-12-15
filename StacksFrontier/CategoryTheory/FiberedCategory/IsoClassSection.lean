@@ -55,9 +55,10 @@ in `Type a`; the two agree exactly when the source's universe absorbs `a`.
 * [Stacks Project, Tag 04SC](https://stacks.math.columbia.edu/tag/04SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -122,7 +123,7 @@ isomorphism classes is induced by a cartesian lift, and an object lying over `f 
 the restriction along `f` of the section named by its target. -/
 lemma isoClassSection_map [p.IsFibered] {V W : C} (f : V ⟶ W)
     (c : _root_.Quotient (isIsomorphicSetoid (p.Fiber W))) :
-    isoClassSection e V (p.isoClassPresheaf.map f.op c) =
+    isoClassSection e V ((Functor.isoClassPresheaf p).map f.op c) =
       F.map f.op (isoClassSection e W c) := by
   induction c using _root_.Quotient.ind with
   | _ x =>
@@ -142,7 +143,7 @@ elements of `F` is `F`.** The isomorphism carries the class of an object to the 
 the universe lift is there because an isomorphism class of objects of `𝒮` lives in the universe
 of `𝒮`. -/
 noncomputable def isoClassPresheafIsoOfEquivalenceOver :
-    p.isoClassPresheaf ≅ F ⋙ uliftFunctor.{max a u₁, a} :=
+    (Functor.isoClassPresheaf p) ≅ F ⋙ uliftFunctor.{max a u₁, a} :=
   NatIso.ofComponents
     (fun W => ((isoClassSectionEquiv e W.unop).trans Equiv.ulift.symm).toIso)
     (by
@@ -162,3 +163,4 @@ end PresheafIso
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

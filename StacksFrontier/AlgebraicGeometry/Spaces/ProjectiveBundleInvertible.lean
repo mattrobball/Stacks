@@ -77,108 +77,108 @@ end Stacks.ProjectiveBundle
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **A morphism of algebraic spaces whose base change along a surjective étale scheme chart of
 the target is an isomorphism is an isomorphism.**  Given a cartesian square
 `P ×_X U = P'` with `c : U ⟶ X` surjective and étale and `P' ⟶ U` an isomorphism of the site,
 `f : Y ⟶ X` is an isomorphism: the chart is an fppf covering of `X`, and being an isomorphism is
 fppf local on the target (Stacks 041Y). -/
-theorem isIso_of_isPullback_of_isIso_of_surjective_of_etale {Y : AlgebraicSpaces B S hS}
-    (f : Y ⟶ X) {U P : BigFppfOver B S hS} {c : yoneda.obj U ⟶ X.obj} {c' : yoneda.obj P ⟶ Y.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_isPullback_of_isIso_of_surjective_of_etale {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (f : Y ⟶ X) {U P : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {c : yoneda.obj U ⟶ X.obj} {c' : yoneda.obj P ⟶ Y.obj}
     {p : P ⟶ U}
     (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf c)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c)
     (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf c)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c)
     (hpb : IsPullback c' (yoneda.map p) f.hom c) [IsIso p] : IsIso f := by
-  let V : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
+  let V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩
   let cV : V ⟶ X := ObjectProperty.homMk c
-  refine isIso_of_forall_isIso_pullback_snd B S hS f (fun _ : PUnit.{1} => V) (fun _ => cV)
-    (isFppfCovering_atlas B S hS X.property hsurj het) fun _ => ?_
-  refine isIso_pullback_snd_of_isIso_pullback_snd_hom B S hS f cV ?_
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_pullback_snd B S hS f (fun _ : PUnit.{1} => V) (fun _ => cV)
+    (Stacks.AlgebraicGeometry.Space.isFppfCovering_atlas B S hS X.property hsurj het) fun _ => ?_
+  refine Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_of_isIso_pullback_snd_hom B S hS f cV ?_
   change IsIso (pullback.snd f.hom c)
   rw [← hpb.isoPullback_inv_snd]
   infer_instance
 
 section RankOne
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) [hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E)]
 
 /-- Over an étale chart, the projection of the chart bundle of a module of rank one is an
 isomorphism. -/
-theorem isIso_chartBundleToChart_of_rank_one
-    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E 1)
-    (V : SmallEtale B S hS X.obj) : IsIso (chartBundleToChart E V) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_chartBundleToChart_of_rank_one
+    (hr : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) E 1)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) : IsIso (Stacks.AlgebraicGeometry.Space.chartBundleToChart E V) :=
   Stacks.ProjectiveBundle.isIso_of_isLocallyProjectiveSpace_zero
-    (isLocallyProjectiveSpace_chartBundleToChart E 0 hr V)
+    (Stacks.AlgebraicGeometry.Space.isLocallyProjectiveSpace_chartBundleToChart E 0 hr V)
 
 /-- **The projection of the projective bundle of a module of rank one is an isomorphism**:
 `𝐏(ℒ) = X`. -/
-theorem isIso_projectiveBundleProj_of_rank_one
-    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E 1)
-    (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
-    IsIso (projectiveBundleProj E hfree) := by
-  have : IsIso ((BigFppfOver.toScheme B S hS).map
-      ((projectiveBundleChartFamily E hfree).siteToChart
-        (presentationChart (projectiveBundlePresentation X)))) := by
-    rw [CartesianChartFamily.toScheme_map_siteToChart]
-    exact isIso_chartBundleToChart_of_rank_one E hr _
-  have : IsIso ((projectiveBundleChartFamily E hfree).siteToChart
-      (presentationChart (projectiveBundlePresentation X))) :=
-    isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
-  exact isIso_of_isPullback_of_isIso_of_surjective_of_etale (projectiveBundleProj E hfree)
-    (surjective_projectiveBundlePresentation X)
-    (presentationChart (projectiveBundlePresentation X)).property
-    (isPullback_projectiveBundleProj E hfree)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_projectiveBundleProj_of_rank_one
+    (hr : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) E 1)
+    (hfree : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite E) :
+    IsIso (Stacks.AlgebraicGeometry.Space.projectiveBundleProj E hfree) := by
+  have : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      ((Stacks.AlgebraicGeometry.Space.projectiveBundleChartFamily E hfree).siteToChart
+        (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)))) := by
+    rw [Stacks.AlgebraicGeometry.Space.CartesianChartFamily.toScheme_map_siteToChart]
+    exact Stacks.AlgebraicGeometry.Space.isIso_chartBundleToChart_of_rank_one E hr _
+  have : IsIso ((Stacks.AlgebraicGeometry.Space.projectiveBundleChartFamily E hfree).siteToChart
+      (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))) :=
+    isIso_of_reflects_iso _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  exact Stacks.AlgebraicGeometry.Space.isIso_of_isPullback_of_isIso_of_surjective_of_etale (Stacks.AlgebraicGeometry.Space.projectiveBundleProj E hfree)
+    (Stacks.AlgebraicGeometry.Space.surjective_projectiveBundlePresentation X)
+    (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)).property
+    (Stacks.AlgebraicGeometry.Space.isPullback_projectiveBundleProj E hfree)
 
 end RankOne
 
 section Invertible
 
-variable (L : Modules.{u, u} B S hS X.obj X.property) [hLq : L.IsQuasicoherentOnSite]
-  (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L) (hL : IsInvertibleModule X L)
+variable (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) [hLq : (Stacks.SheafOfModules.IsQuasicoherentOnSite L)]
+  (hfree : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite L) (hL : Stacks.AlgebraicGeometry.Space.IsInvertibleModule X L)
 
 include hL
 
 /-- **The projective bundle of an invertible module is the base**: for `ℒ` invertible on `X` the
 projection `π : 𝐏(ℒ) ⟶ X` is an isomorphism.  An invertible module has rank one (Stacks 0B8Q). -/
-theorem isIso_projectiveBundleProj_of_isInvertibleModule :
-    IsIso (projectiveBundleProj L hfree) :=
-  isIso_projectiveBundleProj_of_rank_one L
-    (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_projectiveBundleProj_of_isInvertibleModule :
+    IsIso (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree) :=
+  Stacks.AlgebraicGeometry.Space.isIso_projectiveBundleProj_of_rank_one L
+    (Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L hL)) hfree
 
 /-- **`𝒪_P(1) = π^*ℒ` on the projective bundle `P = 𝐏(ℒ)` of an invertible module**: the
 tautological surjection `π^*ℒ ⟶ 𝒪_P(1)` is an isomorphism
 (`AlgebraicGeometry.Space.PrivateChern.isIso_projectiveBundleTautological`). -/
-def projectiveBundleTwistIsoOfIsInvertibleModule :
-    (modulePullback B S hS (projectiveBundleProj L hfree)).obj L ≅
-      (projectiveBundleTwist L hfree).obj :=
-  haveI := PrivateChern.isIso_projectiveBundleTautological L hfree hL
-  asIso (projectiveBundleTautological L hfree).hom
+def _root_.Stacks.AlgebraicGeometry.Space.projectiveBundleTwistIsoOfIsInvertibleModule :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree)).obj L ≅
+      (Stacks.AlgebraicGeometry.Space.projectiveBundleTwist L hfree).obj :=
+  haveI := Stacks.AlgebraicGeometry.Space.PrivateChern.isIso_projectiveBundleTautological L hfree hL
+  asIso (Stacks.AlgebraicGeometry.Space.projectiveBundleTautological L hfree).hom
 
 /-- The forward map of `projectiveBundleTwistIsoOfIsInvertibleModule` is the tautological
 surjection `π^*ℒ ⟶ 𝒪_P(1)`. -/
 @[simp]
-theorem projectiveBundleTwistIsoOfIsInvertibleModule_hom :
-    (projectiveBundleTwistIsoOfIsInvertibleModule L hfree hL).hom =
-      (projectiveBundleTautological L hfree).hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.projectiveBundleTwistIsoOfIsInvertibleModule_hom :
+    (Stacks.AlgebraicGeometry.Space.projectiveBundleTwistIsoOfIsInvertibleModule L hfree hL).hom =
+      (Stacks.AlgebraicGeometry.Space.projectiveBundleTautological L hfree).hom :=
   rfl
 
 /-- **`𝒪_P(1) = ℒ` under the identification `P = 𝐏(ℒ) = X`**: the inverse image of `𝒪_P(1)`
 along the inverse `X ⟶ P` of the projection is `ℒ`. -/
-def projectiveBundleTwistInvPullbackIso :
-    haveI := isIso_projectiveBundleProj_of_isInvertibleModule L hfree hL
-    (modulePullback B S hS (inv (projectiveBundleProj L hfree))).obj
-        (projectiveBundleTwist L hfree).obj ≅ L :=
-  haveI := isIso_projectiveBundleProj_of_isInvertibleModule L hfree hL
-  (modulePullback B S hS (inv (projectiveBundleProj L hfree))).mapIso
-      (projectiveBundleTwistIsoOfIsInvertibleModule L hfree hL).symm ≪≫
-    (modulePullbackCompIso B S hS (inv (projectiveBundleProj L hfree))
-      (projectiveBundleProj L hfree)).app L ≪≫
-    eqToIso (congrArg (fun g => (modulePullback B S hS g).obj L) (IsIso.inv_hom_id _)) ≪≫
-    (modulePullbackIdIso B S hS X).app L
+def _root_.Stacks.AlgebraicGeometry.Space.projectiveBundleTwistInvPullbackIso :
+    haveI := Stacks.AlgebraicGeometry.Space.isIso_projectiveBundleProj_of_isInvertibleModule L hfree hL
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (inv (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree))).obj
+        (Stacks.AlgebraicGeometry.Space.projectiveBundleTwist L hfree).obj ≅ L :=
+  haveI := Stacks.AlgebraicGeometry.Space.isIso_projectiveBundleProj_of_isInvertibleModule L hfree hL
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (inv (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree))).mapIso
+      (Stacks.AlgebraicGeometry.Space.projectiveBundleTwistIsoOfIsInvertibleModule L hfree hL).symm ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (inv (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree))
+      (Stacks.AlgebraicGeometry.Space.projectiveBundleProj L hfree)).app L ≪≫
+    eqToIso (congrArg (fun g => (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj L) (IsIso.inv_hom_id _)) ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X).app L
 
 end Invertible
 

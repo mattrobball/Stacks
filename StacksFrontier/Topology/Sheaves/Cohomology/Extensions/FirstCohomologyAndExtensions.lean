@@ -227,7 +227,7 @@ theorem extOneEquivFirstCohomology_unique (M : SheafOfModules.{u} R)
     e = extOneEquivFirstCohomology R M := by
   ext ξ
   obtain ⟨E, f, g, w, hS, hξ⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} R) (SheafOfModules.unit R) M).1 ξ
   rw [← hξ]
   exact (he E f g w hS).trans (extOneEquivFirstCohomology_extClass R M E f g w hS).symm

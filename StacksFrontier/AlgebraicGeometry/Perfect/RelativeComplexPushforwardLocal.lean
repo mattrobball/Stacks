@@ -310,10 +310,10 @@ theorem isBounded_restrict_derivedPushforward_single [QuasiCompact f] [QuasiSepa
   refine DerivedCategoryB.isBounded_of_iso (restrictPushforwardSingleShiftIso f V N i).symm
     (DerivedCategoryB.isBounded_shift (-i) ?_)
   exact DerivedCategoryB.isBounded_of_iso
-    ((schemeDerivedPushforward (f ∣_ (V : S.Opens))).mapIso
+    ((AlgebraicGeometry.schemeDerivedPushforward (f ∣_ (V : S.Opens))).mapIso
       ((Functor.mapDerivedCategorySingleFunctor
         (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι) 0).app N).symm ≪≫
-      (schemeDerivedPushforwardRestrictOpensIso f (V : S.Opens) _).symm)
+      (AlgebraicGeometry.schemeDerivedPushforwardRestrictOpensIso f (V : S.Opens) _).symm)
     (isBounded_derivedPushforward_single_of_isAffine (f ∣_ (V : S.Opens)) _ inferInstance)
 
 /-- **Quasi-coherence of the single-sheaf term over an open of the base.** -/
@@ -324,8 +324,8 @@ theorem derivedCategoryB_restrict_derivedPushforward_single [QuasiCompact f] [Qu
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
         ((derivedPushforward f.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor (Modules X.toRingedSpace) i).obj N))) :=
-  fun n => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory U.ι
-    (fun m => isQuasicoherent_homology_derivedPushforward_singleFunctor f N hN i m) n
+  fun n => AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory U.ι
+    (fun m => AlgebraicGeometry.isQuasicoherent_homology_derivedPushforward_singleFunctor f N hN i m) n
 
 /-- **The Tor bound on an affine open of the base for the derived direct image of a module flat
 over the base, placed in degree `i`**, for `f` quasi-compact and quasi-separated:
@@ -336,10 +336,10 @@ This is the argument of `exists_hasTorAmplitude_restrict_derivedPushforward_sing
 and the module in degree `0`, but uses only that `f` is quasi-compact and quasi-separated. -/
 theorem exists_hasTorAmplitude_restrict_derivedPushforward_single_of_qcqs [QuasiCompact f]
     [QuasiSeparated f] (N : X.Modules) (hqc : N.IsQuasicoherent)
-    (hflat : IsFlatOver f.toLRSHom.toShHom N) (V : S.affineOpens) (i : ℤ) :
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom N) (V : S.affineOpens) (i : ℤ) :
     ∃ b : ℤ, HasTorAmplitude (S.toRingedSpace.restrict (V : S.Opens).isOpenEmbedding)
       ((Scheme.Modules.restrictFunctor (V : S.Opens).ι).mapDerivedCategory.obj
-        ((schemeDerivedPushforward f).obj
+        ((AlgebraicGeometry.schemeDerivedPushforward f).obj
           (DerivedCategory.Q.obj
             ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj N)))) i b := by
   have : IsAffine (V : S.Opens).toScheme := V.property
@@ -355,37 +355,37 @@ theorem exists_hasTorAmplitude_restrict_derivedPushforward_single_of_qcqs [Quasi
       ((DerivedCategory.homologyFunctor X.Modules j).mapIso
         ((DerivedCategory.singleFunctorIsoCompQ X.Modules i).app N))
       (derivedCategoryB_isQuasicoherent_single N hqc i j)
-  have hEtor : HasTorAmplitudeOver f
+  have hEtor : AlgebraicGeometry.HasTorAmplitudeOver f
       (DerivedCategory.Q.obj
         ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj N)) i i := by
-    refine hasTorAmplitudeOver_of_isFlatOver f _ i i fun j => ?_
+    refine AlgebraicGeometry.hasTorAmplitudeOver_of_isFlatOver f _ i i fun j => ?_
     by_cases hj : j = i
     · subst hj
-      rw [isFlatOver_iff_of_moduleIso f.toLRSHom.toShHom
+      rw [AlgebraicGeometry.isFlatOver_iff_of_moduleIso f.toLRSHom.toShHom
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) j N)]
       exact hflat
-    · exact isFlatOver_of_isZero f _
+    · exact AlgebraicGeometry.isFlatOver_of_isZero f _
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) i N j hj)
-  have hEtorV : HasTorAmplitudeOver (f ∣_ (V : S.Opens))
+  have hEtorV : AlgebraicGeometry.HasTorAmplitudeOver (f ∣_ (V : S.Opens))
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).mapDerivedCategory.obj
         (DerivedCategory.Q.obj
           ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj N))) i i :=
-    (hasTorAmplitudeOver_comp_iff_of_isOpenImmersion (f ∣_ (V : S.Opens)) (V : S.Opens).ι _
+    (AlgebraicGeometry.hasTorAmplitudeOver_comp_iff_of_isOpenImmersion (f ∣_ (V : S.Opens)) (V : S.Opens).ι _
       i i).1 (by
         rw [morphismRestrict_ι]
-        exact hasTorAmplitudeOver_restrictFunctor f (f ⁻¹ᵁ (V : S.Opens)).ι _ i i hEtor)
+        exact AlgebraicGeometry.hasTorAmplitudeOver_restrictFunctor f (f ⁻¹ᵁ (V : S.Opens)).ι _ i i hEtor)
   obtain ⟨b, hb⟩ := exists_hasTorAmplitude_schemeDerivedPushforward_of_hasTorAmplitudeOver
     (f ∣_ (V : S.Opens)) _
-    (isQuasicoherent_homology_restrictFunctor_mapDerivedCategory (f ⁻¹ᵁ (V : S.Opens)).ι hEqc)
+    (AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory (f ⁻¹ᵁ (V : S.Opens)).ι hEqc)
     i i hEtorV
   exact ⟨b, FlatOpcycles.hasTorAmplitude_of_iso
     (X := S.toRingedSpace.restrict (V : S.Opens).isOpenEmbedding) hb
-    (schemeDerivedPushforwardRestrictOpensIso f (V : S.Opens) _)⟩
+    (AlgebraicGeometry.schemeDerivedPushforwardRestrictOpensIso f (V : S.Opens) _)⟩
 
 /-- **Finite Tor dimension of the single-sheaf term over an affine open of the base.** -/
 theorem hasFiniteTorDimension_restrict_derivedPushforward_single [QuasiCompact f]
     [QuasiSeparated f] (V : S.affineOpens) (N : X.Modules) (hN : N.IsQuasicoherent)
-    (hflat : IsFlatOver f.toLRSHom.toShHom N) (i : ℤ) :
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom N) (i : ℤ) :
     HasFiniteTorDimension (S.toRingedSpace.restrict (V : S.Opens).isOpenEmbedding)
       ((Scheme.Modules.restrictFunctor (V : S.Opens).ι).mapDerivedCategory.obj
         ((derivedPushforward f.toLRSHom.toShHom).obj
@@ -507,7 +507,7 @@ theorem derivedCategoryB_derivedPushforward_relativeComplex
       ObjectProperty (DerivedCategory (Modules S.toRingedSpace)))
       ((derivedPushforward (inverseImageBaseProjection f)).obj (DerivedCategory.Q.obj F)) := by
   intro n
-  refine isQuasicoherent_of_restrict_isAffineOpen _ fun U hU => ?_
+  refine AlgebraicGeometry.isQuasicoherent_of_restrict_isAffineOpen _ fun U hU => ?_
   exact (_root_.SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).prop_of_iso
     ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (Scheme.Modules.restrictFunctor U.ι) n).app _)
@@ -519,7 +519,7 @@ theorem hasFiniteTorDimension_restrict_derivedPushforward_relativeComplex
     (F : CochainComplex (Modules (inverseImageBase f)) ℤ)
     (hF : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase f) F)
     (M : ℤ → X.Modules) (hM : ∀ i, (M i).IsQuasicoherent)
-    (hflatM : ∀ i, IsFlatOver f.toLRSHom.toShHom (M i))
+    (hflatM : ∀ i, AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (M i))
     (hFM : ∀ i, F.X i ≅ (pushforward (toInverseImageBase f)).obj (M i)) (V : S.affineOpens) :
     HasFiniteTorDimension (S.toRingedSpace.restrict (V : S.Opens).isOpenEmbedding)
       ((Scheme.Modules.restrictFunctor (V : S.Opens).ι).mapDerivedCategory.obj
@@ -557,7 +557,7 @@ theorem locallyHasFiniteTorDimension_derivedPushforward_relativeComplex
       ((derivedPushforward (inverseImageBaseProjection f)).obj (DerivedCategory.Q.obj F)) :=
   locallyHasFiniteTorDimension_of_forall_affineOpen_restrictFunctor S _ fun V =>
     hasFiniteTorDimension_restrict_derivedPushforward_relativeComplex f F hF M hM
-      (fun i => Scheme.Hom.isFlatOver_of_isFlat_scalarRestriction f (M i)
+      (fun i => AlgebraicGeometry.Scheme.Hom.isFlatOver_of_isFlat_scalarRestriction f (M i)
         (AlgebraicGeometry.SheafOfModules.IsFlat.of_iso _ (hFM i) (hflat i))) hFM V
 
 /-- **Stacks Project, Tag 0FML.** Let `a : X ⟶ S` be a quasi-compact and quasi-separated

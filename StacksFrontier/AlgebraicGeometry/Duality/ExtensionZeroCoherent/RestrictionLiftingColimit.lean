@@ -30,9 +30,10 @@ displayed identification `colim_n Hom(F_n, N) = Hom(A, R N)` itself.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open InverseSequence
 
 universe v u u' u''
@@ -117,3 +118,4 @@ public def RestrictionLifting.isColimitRestrictionHomCocone {F : ℕᵒᵖ ⥤ �
 end CategoryTheory
 
 end
+end Stacks

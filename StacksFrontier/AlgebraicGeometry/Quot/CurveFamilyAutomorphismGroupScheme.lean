@@ -32,14 +32,16 @@ the conditions of Stacks 0DSW (3) are equivalent to `Der_k(𝒪_X, 𝒪_X) = 0`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts in
 /-- **A representable group object of presheaves is represented by a group object of the site.**
@@ -115,6 +117,7 @@ theorem yoneda_map_comp_reprW_hom_eq_one (I : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Examples
 
@@ -122,8 +125,8 @@ attribute [local implicit_reducible] schemeSpace ShrinkHoms.fromShrinkHoms Shrin
   curvesSmall curvesSmallBased
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-variable {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-  (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+variable {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- The object of the small model of the stack of curves over `Spec k` classifying a proper scheme
 `X` of dimension at most one over `k`: the family of curves `X ⟶ Spec k`. -/
@@ -132,7 +135,7 @@ abbrev curveFiber : (curvesSmall B hZ).val.p.Fiber (integerSiteObject B hZ hk) :
 
 /-- The presheaf `Isom(X, X)` on the big fppf site of `Spec k`, underlying the automorphism group
 algebraic space `Aut(X)` of the point of `Curves` classifying `X` (Stacks 04YP). -/
-abbrev autIsomSpace : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u :=
+abbrev autIsomSpace : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u :=
   Stack.isomSpace B integerBase hZ (curvesSmall B hZ) (integerSiteObject B hZ hk)
     (curveFiber X hk hdim) (curveFiber X hk hdim)
 
@@ -147,9 +150,9 @@ def autIsomSpaceGrpObj : GrpObj (autIsomSpace (hZ := hZ) X hk hdim) :=
 /-- **The automorphism group scheme of `X`.** When `Aut(X)` is a scheme, its representing scheme
 over `k`, with the group law of `Aut(X)`. -/
 def autGroupScheme [(autIsomSpace (hZ := hZ) X hk hdim).IsRepresentable] :
-    Grp (Over (Spec (.of k))) :=
+    Grp (Over (AlgebraicGeometry.Spec (.of k))) :=
   letI := autIsomSpaceGrpObj (hZ := hZ) X hk hdim
-  Space.representingGrp B (Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim)
+  Space.representingGrp B (AlgebraicGeometry.Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim)
 
 section Representable
 
@@ -189,19 +192,19 @@ theorem exists_yonedaIso_autFunctor :
   have hG : B.Contains G.left := I.reprX.left.property
   obtain ⟨e, he₁, he₂⟩ := exists_isomSpaceRelocalizeIso_autFunctor y
   let c : integerSiteObject B hZ hG ≅ (Over.map U.hom).obj I.reprX :=
-    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   let ε : yoneda.obj (integerSiteObject B hZ hG) ≅
       (CurveFamily.autFunctor (curveFamilyOfScheme X B hZ hk hdim)).toFunctor :=
     yoneda.mapIso c ≪≫ (relocalizedYonedaIso B U.left (B.obj hZ) U.hom I.reprX).symm ≪≫
-      (OverShriek.relocalizePresheafFunctor U.hom).mapIso I.reprW ≪≫ e
-  have h1 : (OverShriek.relocalizePresheafFunctor U.hom).map I.reprW.hom ≫
-      OverShriek.relocalizeToYoneda U.hom I =
-        OverShriek.relocalizeToYoneda U.hom (yoneda.obj I.reprX) := by
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso I.reprW ≪≫ e
+  have h1 : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map I.reprW.hom ≫
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom I =
+        CategoryTheory.OverShriek.relocalizeToYoneda U.hom (yoneda.obj I.reprX) := by
     ext W x
     exact Over.OverMorphism.ext rfl
   refine ⟨ε, ?_, ?_⟩
   · ext W α
-    refine (congrArg (fun f => f.app W (((OverShriek.relocalizePresheafFunctor U.hom).map
+    refine (congrArg (fun f => f.app W (((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map
       I.reprW.hom).app W ((relocalizedYonedaIso B U.left (B.obj hZ) U.hom I.reprX).inv.app W
         (α ≫ c.hom)))) he₁).trans ?_
     apply Over.OverMorphism.ext
@@ -214,30 +217,30 @@ theorem exists_yonedaIso_autFunctor :
   · let α : integerSiteObject B hZ hk ⟶ integerSiteObject B hZ hG :=
       integerSiteMap B hZ hk hG (η[G]).left
     let a : integerSiteObject B hZ hk ⟶ (Over.map U.hom).obj I.reprX := α ≫ c.hom
-    let z := ((OverShriek.relocalizePresheafFunctor U.hom).map I.reprW.hom).app
+    let z := ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map I.reprW.hom).app
       (op (integerSiteObject B hZ hk))
       ((relocalizedYonedaIso B U.left (B.obj hZ) U.hom I.reprX).inv.app
         (op (integerSiteObject B hZ hk)) a)
-    let V : BigFppfOver B (Spec (.of k)) hk := Over.mk (a.left ≫ I.reprX.hom)
+    let V : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk := Over.mk (a.left ≫ I.reprX.hom)
     let t : V ⟶ I.reprX := Over.homMk a.left rfl
     have hV : (a.left ≫ I.reprX.hom).hom = 𝟙 _ := by
       change ((η[G]).left ≫ 𝟙 _) ≫ G.hom = 𝟙 _
       rw [Category.comp_id]
       exact Over.w (η[G])
     have ht : (Over.post B.inclusion).map t =
-        toUnit _ ≫ η[(Space.representingGrp B (Spec (.of k)) hk I).X] := by
+        toUnit _ ≫ η[(Space.representingGrp B (AlgebraicGeometry.Spec (.of k)) hk I).X] := by
       apply Over.OverMorphism.ext
       have hu : (toUnit ((Over.post B.inclusion).obj V)).left = 𝟙 _ :=
         ((Category.comp_id _).symm.trans (Over.w (toUnit ((Over.post B.inclusion).obj V)))).trans hV
       change (η[G]).left ≫ 𝟙 _ = (toUnit ((Over.post B.inclusion).obj V)).left ≫ (η[G]).left
       rw [hu, Category.comp_id]
       exact (Category.id_comp _).symm
-    have key := Space.yoneda_map_comp_reprW_hom_eq_one B (Spec (.of k)) hk I t ht
+    have key := Space.yoneda_map_comp_reprW_hom_eq_one B (AlgebraicGeometry.Spec (.of k)) hk I t ht
     have hz : z.val.2.val = 𝟙 _ :=
       (congrArg (fun s => (I.reprW.hom.app (op V) s).val) (Category.id_comp t).symm).trans
         (congrArg (fun f => (f.app (op V) (𝟙 V)).val) key)
     refine (he₂ z hz).trans ?_
-    have h2 : (Over.homMk z.val.1 (OverShriek.relocalizeFactors U.hom _ z) :
+    have h2 : (Over.homMk z.val.1 (CategoryTheory.OverShriek.relocalizeFactors U.hom _ z) :
         integerSiteObject B hZ hk ⟶ U) ≫ eqToHom y.property.symm = 𝟙 _ := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
@@ -255,7 +258,7 @@ locally of finite type over `k`. Then `G` is unramified over `k` if and only if
 (`AlgebraicGeometry.curvesSmall.exists_yonedaIso_autFunctor`), and
 `AlgebraicGeometry.CurveFamily.unramified_iff_subsingleton_derivations_of_represents` applies. -/
 theorem unramified_autGroupScheme_iff_subsingleton_derivations
-    [LocallyOfFiniteType (autGroupScheme (hZ := hZ) X hk hdim).X.hom] :
+    [AlgebraicGeometry.LocallyOfFiniteType (autGroupScheme (hZ := hZ) X hk hdim).X.hom] :
     Unramified (autGroupScheme (hZ := hZ) X hk hdim).X.hom ↔
       Subsingleton (schemeMorphismDerivations (Λ := k) (k := k) (𝟙 X.left) X.hom) := by
   obtain ⟨ε, hε, hη⟩ := exists_yonedaIso_autFunctor (hZ := hZ) X hk hdim
@@ -271,7 +274,7 @@ theorem isUnramified_autFunctorProjection_iff_unramified_autGroupScheme :
       Unramified (autGroupScheme (hZ := hZ) X hk hdim).X.hom := by
   obtain ⟨ε, hε, -⟩ := exists_yonedaIso_autFunctor (hZ := hZ) X hk hdim
   have := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B integerBase hZ
-    (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
   exact (MorphismProperty.arrow_mk_iso_iff
     (fun ⦃F G : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
       Space.IsUnramified B integerBase hZ f)
@@ -281,23 +284,23 @@ theorem isUnramified_autFunctorProjection_iff_unramified_autGroupScheme :
 
 /-- **The automorphism group scheme is locally of finite type when `Aut(X)` is.** -/
 theorem locallyOfFiniteType_autGroupScheme
-    (hlft : Space.IsLocallyOfFiniteType B (Spec (.of k)) hk
-      ((Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk).from
+    (hlft : Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
+      ((Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).from
         (autIsomSpace (hZ := hZ) X hk hdim))) :
-    LocallyOfFiniteType (autGroupScheme (hZ := hZ) X hk hdim).X.hom := by
+    AlgebraicGeometry.LocallyOfFiniteType (autGroupScheme (hZ := hZ) X hk hdim).X.hom := by
   let I := autIsomSpace (hZ := hZ) X hk hdim
   let g : I.reprX ⟶ Over.mk (𝟙 (B.obj hk)) := Over.homMk I.reprX.hom (Category.comp_id _)
-  have := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B (Spec (.of k)) hk
-    (@LocallyOfFiniteType : MorphismProperty Scheme.{u})
-  have h1 : Space.IsLocallyOfFiniteType B (Spec (.of k)) hk
-      (I.reprW.hom ≫ (Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk).from I) :=
+  have := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B (AlgebraicGeometry.Spec (.of k)) hk
+    (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  have h1 : Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
+      (I.reprW.hom ≫ (Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).from I) :=
     (MorphismProperty.cancel_left_of_respectsIso
-      (fun ⦃F G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
-        Space.IsLocallyOfFiniteType B (Spec (.of k)) hk f) _ _).2 hlft
+      (fun ⦃F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
+        Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk f) _ _).2 hlft
   have h2 : yoneda.map g =
-      I.reprW.hom ≫ (Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk).from I :=
-    (Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk).hom_ext _ _
-  exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B (Spec (.of k)) hk
+      I.reprW.hom ≫ (Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).from I :=
+    (Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).hom_ext _ _
+  exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B (AlgebraicGeometry.Spec (.of k)) hk
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget g).1 (h2 ▸ h1)
 
 end Representable
@@ -328,11 +331,11 @@ last equivalence is `unramified_autGroupScheme_iff_subsingleton_derivations`.
 
 Not registered: it takes `h` (Stacks 0D5A) and `hsep`, `hlft` (Stacks 0DSQ) as hypotheses. -/
 theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations
-    (hsep : Space.IsSeparatedOver B (Spec (.of k)) hk
+    (hsep : Space.IsSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk
       (Stack.automorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h).val
         (curvesAlgebraicStack B hZ h).property (curveFieldPoint X hk hdim h).base
         ⟨(curveFieldPoint X hk hdim h).obj, (curveFieldPoint X hk hdim h).over⟩).obj.X.left)
-    (hlft : Space.IsLocallyOfFiniteType B (Spec (.of k)) hk
+    (hlft : Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
       (Stack.automorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h).val
         (curvesAlgebraicStack B hZ h).property (curveFieldPoint X hk hdim h).base
         ⟨(curveFieldPoint X hk hdim h).obj, (curveFieldPoint X hk hdim h).over⟩).obj.X.hom) :
@@ -343,19 +346,19 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) ∧
-          Space.dimension B (Spec (.of k)) hk
+          Space.dimension B (AlgebraicGeometry.Spec (.of k)) hk
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) = 0,
         Stack.IsUnramifiedAutomorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h)
           (curveFieldPoint X hk hdim h),
         Subsingleton (schemeMorphismDerivations (Λ := k) (k := k) (𝟙 X.left) X.hom)] := by
-  have hlft' : Space.IsLocallyOfFiniteType B (Spec (.of k)) hk
-      ((Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk).from
+  have hlft' : Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
+      ((Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).from
         (autIsomSpace (hZ := hZ) X hk hdim)) :=
-    Space.holdsOnEveryEtaleChart_of_isTerminal B (Spec (.of k)) hk
+    Space.holdsOnEveryEtaleChart_of_isTerminal B (AlgebraicGeometry.Spec (.of k)) hk
       (Stack.isTerminal_siteTerminalSpace B integerBase hZ (integerSiteObject B hZ hk))
-      (Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk) _ _ hlft
+      (Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk) _ _ hlft
   have : (autIsomSpace (hZ := hZ) X hk hdim).IsRepresentable :=
     Space.GroupOverField.isRepresentable_of_isSeparatedOver_of_isLocallyOfFiniteType (Iso.refl _) _
       hsep hlft'
@@ -372,3 +375,4 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations
 end Stack
 
 end AlgebraicGeometry.curvesSmall
+end Stacks

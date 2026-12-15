@@ -66,14 +66,16 @@ resolution, at a fixed bound, is
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.ChaoticSite.ModuleValued
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Existence of resolutions -/
 
@@ -202,3 +204,4 @@ end Any
 end CommAlgCat
 
 end
+end Stacks

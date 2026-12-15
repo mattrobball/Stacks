@@ -113,18 +113,20 @@ tag.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Sums
 
@@ -141,8 +143,8 @@ parameters. That module is not in this one's import closure and reaching it woul
 hundred and seventy modules — the crystalline site and the divided-power development among them
 — so the specialization is kept here and kept out of the public interface, where it would
 collide. Nothing outside this module refers to it. -/
-private def zeroGlobalSection : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+private def zeroGlobalSection : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨fun _ ↦ 0, fun {U _V} k ↦ by
       change (X.O.obj.map k).hom (0 : X.O.obj.obj U) = 0
       rw [map_zero]⟩
@@ -155,9 +157,9 @@ private theorem globalSectionVal_zeroGlobalSection (U : X.Cᵒᵖ) :
 /-- **A finite sum of global sections of the structure sheaf**, as a global section: its value
 over an object is the sum of the values there. -/
 def sumGlobalSection {ι : Type*} (s : Finset ι)
-    (a : ι → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+    (a : ι → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨fun U ↦ ∑ i ∈ s, globalSectionVal (a i) U, fun {U _V} k ↦ by
       change (X.O.obj.map k).hom (∑ i ∈ s, globalSectionVal (a i) U) = _
       rw [map_sum]
@@ -167,7 +169,7 @@ def sumGlobalSection {ι : Type*} (s : Finset ι)
 `a i` there. -/
 @[simp]
 theorem globalSectionVal_sumGlobalSection {ι : Type*} (s : Finset ι)
-    (a : ι → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
+    (a : ι → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
     globalSectionVal (sumGlobalSection X s a) U = ∑ i ∈ s, globalSectionVal (a i) U := by
   simp [sumGlobalSection, globalSectionVal]
 
@@ -200,8 +202,8 @@ This is what lets the local-generation argument of [Stacks, Tag 099F] check its 
 identity at one object: over a slice site a section over `U` *is* a global section, and the
 identity it satisfies there is the one the source writes down. -/
 theorem globalSectionVal_eq_sum_mul_of_terminal {T : X.C} (hT : IsTerminal T) {r : ℕ}
-    (b a : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-    (s : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (b a : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (s : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (hs : globalSectionVal s (op T) =
       ∑ i, globalSectionVal (b i) (op T) * globalSectionVal (a i) (op T))
     (V : X.Cᵒᵖ) :
@@ -242,7 +244,7 @@ iterated over a `Finset`, the empty sum being handled by `memVanishingIdeal_zero
 theorem memVanishingIdeal_sumGlobalSection
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {ι : Type*}
-    (a : ι → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (s : Finset ι)
+    (a : ι → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (s : Finset ι)
     (ha : ∀ i ∈ s, MemVanishingIdeal X K (a i)) :
     MemVanishingIdeal X K (sumGlobalSection X s a) := by
   classical
@@ -269,9 +271,9 @@ by the closure under finite sums above; the coefficients `b_i` are arbitrary glo
 nothing is assumed of them. -/
 theorem memVanishingIdeal_of_eq_sum_mul
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) {r : ℕ}
-    (b a : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (b a : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (ha : ∀ i, MemVanishingIdeal X K (a i))
-    (s : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (s : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (hs : ∀ V : X.Cᵒᵖ, globalSectionVal s V =
       ∑ i, globalSectionVal (b i) V * globalSectionVal (a i) V) :
     MemVanishingIdeal X K s := by
@@ -356,7 +358,7 @@ Nothing is assumed of `L`, of the sections or of the site. The three closure pro
 many generators to all local sections of `ℐ`; see the file's header for the shape of the
 argument. -/
 theorem isDerivedComplete_generatedIdealSheaf_of_forall_memVanishingIdeal {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hL : ∀ i, MemVanishingIdeal X L (f i)) :
     IsDerivedComplete.{u, u, u, u} X (generatedIdealSheaf f) L := by
@@ -401,7 +403,7 @@ section Phi
 attribute [local instance] hasMapBifunctor
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] linearCatCenterRingSheaf
@@ -478,3 +480,4 @@ end Phi
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

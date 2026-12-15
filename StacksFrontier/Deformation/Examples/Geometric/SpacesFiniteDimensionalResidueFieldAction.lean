@@ -26,26 +26,28 @@ Stacks 0E41 and 0E42.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Stacks.Cohomology.SiteModules
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 
 /-- **The residue field acting on the modules of an algebraic space over it.**  For an algebraic
 space `X` over `Spec k` with structure morphism `toK`, the ring homomorphism `k →+* Γ(X, 𝒪_X)`
 which sends `c` to the pullback along `toK` of the function `c` on `Spec k`. -/
-def spaceResidueFieldRingHom (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+def spaceResidueFieldRingHom (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+    (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
     (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))) :
     k →+* GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.structureSheaf B (Spec (.of Λ)) hΛ X hX)) :=
-  (Space.pullbackToGlobalFunctions B (Spec (.of Λ)) hΛ ⟨X, hX⟩
+      (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX)) :=
+  (AlgebraicGeometry.Space.pullbackToGlobalFunctions B (Spec (.of Λ)) hΛ ⟨X, hX⟩
       (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) (ObjectProperty.homMk toK)).comp
     (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
 
 end Deformation.Examples
+end Stacks

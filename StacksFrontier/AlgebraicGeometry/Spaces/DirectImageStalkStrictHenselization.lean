@@ -51,6 +51,7 @@ global sections of a direct image are global sections upstairs.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -58,15 +59,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two transports -/
 
@@ -115,7 +117,7 @@ abbrev strictHenselizationSpaceHom (X : AlgebraicSpaces B S hS) (x : GeometricPo
 
 variable {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hqc : IsQuasiCompact B S hS f.hom)
   (hqs : IsQuasiSeparated B S hS f.hom) (x : GeometricPoint B S hS X.obj)
-  (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+  (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
 
 /-- **Stacks 073K, part (1), in degree zero, along `h : Spec(𝒪_{X, x̄}) ⟶ X`**: for the cartesian
 square with `p : Y ×_X Spec(𝒪_{X, x̄}) ⟶ Y` and `f' : Y ×_X Spec(𝒪_{X, x̄}) ⟶ Spec(𝒪_{X, x̄})`,
@@ -192,3 +194,4 @@ def directImageGeometricStalkAddEquiv :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

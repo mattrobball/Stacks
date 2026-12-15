@@ -63,8 +63,8 @@ attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_
 attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -116,7 +116,7 @@ theorem hasTorAmplitudeGE_coefficientPullback_obj {X : Scheme.{u}} (E : DerivedM
   obtain ⟨hpKflat, -⟩ := hpull (ringedTopos Λ' X) (coefficientHom φ X)
     (isMorphismOfSites_coefficientHom φ X)
   have : (coefficientHom φ X).pushforwardTopos.Additive :=
-    RingedToposSiteHom.pushforwardTopos_additive _
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
   have : (coefficientHom φ X).pullbackTopos.Additive :=
     Adjunction.left_adjoint_additive (coefficientHom φ X).pullbackPushforwardAdjunctionTopos
   refine Stacks.SheafOfModules.DerivedTensorProduct.hasTorAmplitudeGE_of_kFlatRepresentative
@@ -148,7 +148,7 @@ attribute [local instance]
 /-- Restriction of scalars of sheaves of modules is additive. -/
 theorem additive_coefficientHom_pushforwardTopos (Z : Scheme.{u}) :
     (coefficientHom φ Z).pushforwardTopos.Additive :=
-  RingedToposSiteHom.pushforwardTopos_additive _
+  AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
 
 attribute [local instance]
   Stacks.EtaleCohomology.EtaleCoefficients.additive_coefficientHom_pushforwardTopos
@@ -158,7 +158,7 @@ restriction of scalars is exact, so the functor it induces on derived categories
 derived functor of it, as is `Rc_*`. -/
 def coefficientPushforwardIsoMapDerived (Z : Scheme.{u}) :
     coefficientPushforward φ Z ≅ (coefficientHom φ Z).pushforwardTopos.mapDerivedCategory :=
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (coefficientHom φ Z).pushforwardTopos
   Functor.rightDerivedUnique _ _ (derivedPushforwardUnit (coefficientHom φ Z))
     (coefficientHom φ Z).pushforwardTopos.mapDerivedCategoryFactorsh.inv

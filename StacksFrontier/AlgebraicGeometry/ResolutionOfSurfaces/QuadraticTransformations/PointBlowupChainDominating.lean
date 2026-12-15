@@ -60,8 +60,8 @@ theorem exists_isAdmissibleBlowup_dominating_of_isNoetherian {X Y : Scheme.{u}}
   have hU : IsCompact (U : Set X) := NoetherianSpace.isCompact _
   have : LocallyOfFinitePresentation f :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
-  exact exists_isAdmissibleBlowup_dominating f U (cartierBoundaryReduction U hU)
-    (strictTransformOpenImmersion_of_isIso_morphismRestrict f U hU)
+  exact AlgebraicGeometry.exists_isAdmissibleBlowup_dominating f U (AlgebraicGeometry.cartierBoundaryReduction U hU)
+    (AlgebraicGeometry.strictTransformOpenImmersion_of_isIso_morphismRestrict f U hU)
 
 /-- **[Stacks, Tag 0AHI] over the local splitting of [Stacks, Tag 0AGT].** Let `X` be a
 Noetherian scheme, `T` a finite set of closed points of `X` whose local rings are regular of
@@ -76,13 +76,13 @@ theorem exists_pointBlowupChain_factorization_of_isNoetherian
       (J.support : Set Y) ⊆ (S : Set Y) →
       ∀ y ∈ (J.support : Set Y), ∀ hy : IsClosed ({y} : Set Y),
       ∀ M : Y.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (S' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ S', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ S', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ S', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (S' : Set (blowUp M)) ∧
-          (∀ z ∈ S', (blowUpToBase M).base z ∈ S) ∧
+        ∃ (d : ℕ) (S' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ S', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ S', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ S', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (S' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ S', (AlgebraicGeometry.blowUpToBase M).base z ∈ S) ∧
           totalColength J' S' < totalColength J S)
     {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Finset X) (U : X.Opens)
     (hU : (U : Set X) = (T : Set X)ᶜ)

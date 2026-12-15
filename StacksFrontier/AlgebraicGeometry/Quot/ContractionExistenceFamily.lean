@@ -19,24 +19,26 @@ morphism `F ⟶ G` to a family of curves `G` over `Spec Λ` whose closed fibre i
 * `AlgebraicGeometry.CurveFamily.exists_contraction_of_isAdicComplete`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- An étale-chart condition is unchanged by an isomorphism of the source. -/
-theorem holdsOnEveryEtaleChart_iso_comp {S : Scheme.{u}} {hS : B.Contains S}
-    (P : MorphismProperty Scheme.{u}) {F' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F' ≅ F)
+theorem holdsOnEveryEtaleChart_iso_comp {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {F' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F' ≅ F)
     (f : F ⟶ G) (hf : Space.HoldsOnEveryEtaleChart B S hS P f) :
     Space.HoldsOnEveryEtaleChart B S hS P (e.hom ≫ f) := by
-  let Et := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Et := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   intro U V j k l hj hk hcomm
   apply hf U V (j ≫ e.hom) k l ((Et.cancel_right_of_respectsIso j e.hom).2 hj) hk
@@ -73,37 +75,37 @@ fibre of `G` under which `h` restricts to `h₀`. -/
 theorem exists_contraction_of_isAdicComplete
     {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
     [IsAdicComplete (maximalIdeal Λ) Λ]
-    (hΛ : B.Contains (Spec (.of Λ))) (hκ : B.Contains (Spec (.of (ResidueField Λ))))
+    (hΛ : B.Contains (AlgebraicGeometry.Spec (.of Λ))) (hκ : B.Contains (AlgebraicGeometry.Spec (.of (ResidueField Λ))))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hΛ)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of (ResidueField Λ)))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) (F.toBaseYonedaOfEq hF)
-      (yoneda.map (integerSiteMap B hZ hκ hΛ (closedPoint Λ))))
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ)))
-    [IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
+      (yoneda.map (integerSiteMap B hZ hκ hΛ (ContractionUniquenessComplete.closedPoint Λ))))
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
+    [AlgebraicGeometry.IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
     ∃ (G : CurveFamily B hZ) (hG : G.base = integerSiteObject B hZ hΛ)
       (h : F.total.obj ⟶ G.total.obj), h ≫ G.toBaseYonedaOfEq hG = F.toBaseYonedaOfEq hF ∧
       ∃ j : yoneda.obj (integerSiteObject B hZ hY₀) ⟶ G.total.obj,
         IsPullback j (yoneda.map (integerSiteMap B hZ hY₀ hκ pY₀)) (G.toBaseYonedaOfEq hG)
-          (yoneda.map (integerSiteMap B hZ hκ hΛ (closedPoint Λ))) ∧
+          (yoneda.map (integerSiteMap B hZ hκ hΛ (ContractionUniquenessComplete.closedPoint Λ))) ∧
         ι ≫ h = yoneda.map (integerSiteMap B hZ hX₀ hY₀ h₀) ≫ j := by
   obtain ⟨X, hX, fX, hprojX, eX, heX⟩ := exists_iso_schemeSpace_of_isAdicComplete Λ hΛ F hF
-  have : IsProper fX := isProper_of_isProjectiveMorphism fX hprojX
+  have : AlgebraicGeometry.IsProper fX := isProper_of_isProjectiveMorphism fX hprojX
   have sq : IsPullback (ι ≫ eX.hom) (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀))
       (yoneda.map (integerSiteMap B hZ hX hΛ fX))
-      (yoneda.map (integerSiteMap B hZ hκ hΛ (closedPoint Λ))) :=
+      (yoneda.map (integerSiteMap B hZ hκ hΛ (ContractionUniquenessComplete.closedPoint Λ))) :=
     hι.of_iso (Iso.refl _) eX (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by rw [Iso.refl_hom, Category.comp_id, heX]) (by simp)
   let ιXs : integerSiteObject B hZ hX₀ ⟶ integerSiteObject B hZ hX := yoneda.preimage (ι ≫ eX.hom)
   have hιXs : yoneda.map ιXs = ι ≫ eX.hom := yoneda.map_preimage _
   rw [← hιXs] at sq
   let ιX : X₀ ⟶ X := (BigFppfOver.toScheme B integerBase hZ).map ιXs
-  have hιX : IsPullback ιX pX₀ fX (closedPoint Λ) := isPullback_toScheme_of_isPullback_yoneda sq
+  have hιX : IsPullback ιX pX₀ fX (ContractionUniquenessComplete.closedPoint Λ) := isPullback_toScheme_of_isPullback_yoneda sq
   have hdimX₀ : topologicalKrullDim X₀ ≤ 1 := by
-    set σ := integerSiteMap B hZ hκ hΛ (closedPoint Λ)
+    set σ := integerSiteMap B hZ hκ hΛ (ContractionUniquenessComplete.closedPoint Λ)
     have sq0 := (F.isPullback_pullbackHom_yoneda hF σ)
     let e0 : yoneda.obj (integerSiteObject B hZ hX₀) ≅ ((F.ofBaseEq hF).pullback σ).total.obj :=
       hι.isoIsPullback _ _ sq0
@@ -120,10 +122,10 @@ theorem exists_contraction_of_isAdicComplete
         (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X0'.hom hκ)) :=
       e0 ≪≫ (ObjectProperty.ι _).mapIso eTot
     let e2 := (BigFppfOver.toScheme B integerBase hZ).mapIso (Yoneda.fullyFaithful.preimageIso e1)
-    exact (IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e2).isHomeomorph).trans_le
+    exact (IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e2).isHomeomorph).trans_le
       hdim0
-  have : Flat fX := by
-    have hflat : Space.HoldsOnEveryEtaleChart B integerBase hZ (@Flat.{u})
+  have : AlgebraicGeometry.Flat fX := by
+    have hflat : Space.HoldsOnEveryEtaleChart B integerBase hZ (@AlgebraicGeometry.Flat.{u})
         (yoneda.map (integerSiteMap B hZ hX hΛ fX)) := by
       have : yoneda.map (integerSiteMap B hZ hX hΛ fX) = eX.inv ≫ F.toBaseYonedaOfEq hF := by
         rw [← heX, Iso.inv_hom_id_assoc]
@@ -134,35 +136,35 @@ theorem exists_contraction_of_isAdicComplete
   obtain ⟨Y, fY, hprojY, hflatY, h, hh, j, hj, hιh⟩ :=
     ContractionExistenceComplete.exists_contraction_of_specialFibre_of_isAdicComplete'
       inferInstance fX pX₀ hιX hdimX₀ h₀ pY₀ hh₀ h0 hR
-  have : IsProper fY := isProper_of_isProjectiveMorphism fY hprojY
+  have : AlgebraicGeometry.IsProper fY := isProper_of_isProjectiveMorphism fY hprojY
   have := hflatY
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
-  have : LocallyOfFinitePresentation fY := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fY
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fY := inferInstance
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fY hΛ
-  have hfib : ∀ y, fY.fiberDimension y ≤ 1 := by
+  have hfib : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension fY y) ≤ 1 := by
     have hfp : FinitePresentation fY := ⟨inferInstance, inferInstance, inferInstance⟩
     refine fiberDimension_le_of_fiberDimension_closedPoint_le fY hfp ?_
-    set pt₀ : Spec (.of (ResidueField Λ)) := IsLocalRing.closedPoint (ResidueField Λ)
-    have e2 : pY₀.fiberDimension pt₀ = fY.fiberDimension
-        ((ContractionUniquenessComplete.closedPoint Λ) pt₀) :=
+    set pt₀ : AlgebraicGeometry.Spec (.of (ResidueField Λ)) := IsLocalRing.closedPoint (ResidueField Λ)
+    have e2 : (AlgebraicGeometry.Scheme.Hom.fiberDimension pY₀ pt₀) = (AlgebraicGeometry.Scheme.Hom.fiberDimension fY
+        ((ContractionUniquenessComplete.closedPoint Λ) pt₀)) :=
       congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback hj) pt₀
     have : IsLocalHom (CommRingCat.Hom.hom (CommRingCat.ofHom (residue Λ))) :=
       inferInstanceAs (IsLocalHom (residue Λ))
     have hpt : (ContractionUniquenessComplete.closedPoint Λ) pt₀ =
-        (IsLocalRing.closedPoint Λ : Spec (.of Λ)) :=
-      Spec_closedPoint
+        (IsLocalRing.closedPoint Λ : AlgebraicGeometry.Spec (.of Λ)) :=
+      AlgebraicGeometry.Spec_closedPoint
     rw [hpt] at e2
     refine e2.symm.trans_le ?_
     refine ((IsHomeomorph.topologicalKrullDim_eq _ (pY₀.fiberHomeo pt₀).isHomeomorph).trans_le
       (Topology.IsInducing.topologicalKrullDim_le Topology.IsInducing.subtypeVal)).trans ?_
-    have : IsProper pX₀ := MorphismProperty.of_isPullback (P := @IsProper) hιX
-      (inferInstanceAs (IsProper fX))
-    have : IsProper (h₀ ≫ pY₀) := by rw [hh₀]; exact (inferInstance : IsProper pX₀)
-    have : IsProper h₀ := IsProper.of_comp h₀ pY₀
+    have : AlgebraicGeometry.IsProper pX₀ := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hιX
+      (inferInstanceAs (AlgebraicGeometry.IsProper fX))
+    have : AlgebraicGeometry.IsProper (h₀ ≫ pY₀) := by rw [hh₀]; exact (inferInstance : AlgebraicGeometry.IsProper pX₀)
+    have : AlgebraicGeometry.IsProper h₀ := AlgebraicGeometry.IsProper.of_comp h₀ pY₀
     exact ((ContractionExistenceComplete.topologicalKrullDim_le_of_isIso_unitToPushforwardUnit
       h₀ h0).trans hdimX₀)
   let G := curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hΛ fY) hflatY
-    (inferInstanceAs (IsProper fY)) (inferInstanceAs (LocallyOfFinitePresentation fY))
+    (inferInstanceAs (AlgebraicGeometry.IsProper fY)) (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation fY))
     fun x => (topologicalKrullDimAt_le_topologicalKrullDim _).trans (hfib _)
   have eG : G.toBaseYonedaOfEq rfl = yoneda.map (integerSiteMap B hZ hY hΛ fY) :=
     toBaseYonedaOfEq_rfl G
@@ -184,3 +186,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

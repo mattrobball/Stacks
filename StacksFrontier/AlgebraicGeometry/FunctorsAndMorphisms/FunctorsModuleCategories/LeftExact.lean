@@ -47,11 +47,13 @@ kernels, which is what makes the inclusion of the subcategory left exact.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x u₁
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (A : Type u) [CommRing A]
 variable {B : Type w} [Category.{x} B] [Preadditive B] [HasFiniteBiproducts B]
@@ -484,3 +486,4 @@ public lemma filteredColimitExtension_preservesFiniteLimits
   exact Functor.preservesFiniteLimits_of_preservesKernels E.functor
 
 end ModuleCat
+end Stacks

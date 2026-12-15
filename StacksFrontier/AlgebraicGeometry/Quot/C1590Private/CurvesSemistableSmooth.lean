@@ -29,11 +29,13 @@ substacks are those cut out by `hss` and `hssg`.
 * [Stacks Project, Tag 0E71](https://stacks.math.columbia.edu/tag/0E71)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -75,3 +77,4 @@ theorem isSmoothOverIntegers_semistable_and_ofFibreGenus_of_isLimitPreserving
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

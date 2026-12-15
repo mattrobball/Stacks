@@ -31,7 +31,7 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
-variable {X : Scheme.{u}} [IsIntegral X] {A : Type u} [CommRing A] [Algebra A X.functionField]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {A : Type u} [CommRing A] [Algebra A X.functionField]
   [IsFractionRing A X.functionField]
 
 section ToStalk
@@ -61,7 +61,7 @@ theorem algebraMap_toStalk (a : A) :
 end ToStalk
 
 /-- An element of `A` outside an ideal `P` has nonzero image in the fraction field. -/
-private theorem algebraMap_ne_zero_of_notMem {P : Ideal A} {t : A} (ht : t ∉ P) :
+private theorem algebraMap_ne_zero_of_notMem {P : _root_.Ideal A} {t : A} (ht : t ∉ P) :
     algebraMap A X.functionField t ≠ 0 := fun h =>
   ht ((map_eq_zero_iff _ (IsFractionRing.injective A _)).1 h ▸ P.zero_mem)
 
@@ -80,16 +80,16 @@ variable {F : Type u} [Field F] (p : X ⟶ Spec (.of F))
 
 /-- **The place of a maximal ideal.** For a nonzero maximal ideal `P` of a Dedekind domain
 `A ⊇ F` with fraction field `R(X)`, there is a place `x` of `X` whose local ring is `A_P`. -/
-theorem exists_curvePlace_eq_localization [UniversallyClosed p] [IsCurve F p]
+theorem exists_curvePlace_eq_localization [UniversallyClosed p] [AlgebraicGeometry.IsCurve F p]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     (hF : ∀ c : F,
-      ∃ a : A, algebraMap A X.functionField a = (fieldToStalk p (genericPoint X)).hom c)
-    (P : Ideal A) [P.IsMaximal] (hP : P ≠ ⊥) :
+      ∃ a : A, algebraMap A X.functionField a = (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c)
+    (P : _root_.Ideal A) [P.IsMaximal] (hP : P ≠ ⊥) :
     ∃ x : CurvePlace X, ∀ f : X.functionField,
       (∃ s : X.presheaf.stalk x.val, algebraMap _ X.functionField s = f) ↔
         ∃ a t : A, t ∉ P ∧ f = algebraMap A X.functionField a * (algebraMap A _ t)⁻¹ := by
   set v : HeightOneSpectrum A := ⟨P, inferInstance, hP⟩
-  have hk : ∀ c : F, (fieldToStalk p (genericPoint X)).hom c ∈
+  have hk : ∀ c : F, (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c ∈
       v.valuationSubringAtPrime X.functionField := by
     intro c
     obtain ⟨a, ha⟩ := hF c
@@ -117,7 +117,7 @@ end Dedekind
 
 section Residue
 
-variable {P : Ideal A} [P.IsMaximal] {x : X}
+variable {P : _root_.Ideal A} [P.IsMaximal] {x : X}
   (hx : ∀ f : X.functionField,
     (∃ s : X.presheaf.stalk x, algebraMap _ X.functionField s = f) ↔
       ∃ a t : A, t ∉ P ∧ f = algebraMap A X.functionField a * (algebraMap A _ t)⁻¹)

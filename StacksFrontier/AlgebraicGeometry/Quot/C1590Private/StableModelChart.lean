@@ -24,13 +24,15 @@ sheaf of a stable fibre (Stacks 0E3P).
 * [Stacks Project, Tag 0E3P](https://stacks.math.columbia.edu/tag/0E3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,7 +47,7 @@ theorem isAmple_dualizingSheafOverField_of_isStableCurveFamily {F : CurveFamily 
     (Q : Space.FieldValuedPoint B integerBase hZ (schemeSpace F.base).obj)
     {W : BigFppfOver B integerBase hZ} (w : W ⟶ Q.siteObject) (r : yoneda.obj W ⟶ F.total.obj)
     (hr : IsPullback r (yoneda.map w) F.toBase.hom (yonedaEquiv.symm Q.value))
-    [IsProper ((BigFppfOver.toScheme B integerBase hZ).map w)] :
+    [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map w)] :
     ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         ((BigFppfOver.toScheme B integerBase hZ).obj W).toRingedSpace.presheaf
         (structureSheafRing ((BigFppfOver.toScheme B integerBase hZ).obj W).toRingedSpace).property
@@ -68,10 +70,10 @@ theorem isAmple_dualizingSheafOverField_of_isStableCurveFamily {F : CurveFamily 
     rw [Functor.map_comp, show yoneda.map e₀.hom = e.hom from Yoneda.fullyFaithful.map_preimage _]
     exact hr.isoIsPullback_hom_snd _ _ hr₀)
   -- `ω` of the stable presentation is ample (Stacks 0E3P)
-  let : (T.obj W₀).Over (Spec (.of Q.carrier)) := ⟨T.map w₀⟩
-  have : IsProper (T.obj W₀ ↘ Spec (.of Q.carrier)) := inferInstanceAs (IsProper (T.map w₀))
+  let : (T.obj W₀).Over (AlgebraicGeometry.Spec (.of Q.carrier)) := ⟨T.map w₀⟩
+  have : AlgebraicGeometry.IsProper (T.obj W₀ ↘ AlgebraicGeometry.Spec (.of Q.carrier)) := inferInstanceAs (AlgebraicGeometry.IsProper (T.map w₀))
   have : IsIso
-      ((Scheme.ΓSpecIso (.of Q.carrier)).inv ≫ (T.obj W₀ ↘ Spec (.of Q.carrier)).appTop) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Q.carrier)).inv ≫ (T.obj W₀ ↘ AlgebraicGeometry.Spec (.of Q.carrier)).appTop) :=
     hH0₀
   exact isAmple_dualizingSheafOverField_of_iso (T.map w) (T.map w₀) hdim hnodal (T.mapIso e₀)
     (by rw [Functor.mapIso_hom, ← Functor.map_comp, he₀])
@@ -95,14 +97,14 @@ theorem isFibrewiseStableContraction_schemeSpaceMap
     {jX : ZX' ⟶ ZX} {jY : ZY' ⟶ ZY} (hf' : f' ≫ qY' = qX') (hjY : IsPullback jY qY' qY ι)
     (hjX : IsPullback jX f' f jY) (N : ((BigFppfOver.toScheme B integerBase hZ).obj U).Opens)
     (hι : Set.range ((BigFppfOver.toScheme B integerBase hZ).map ι) ⊆ N)
-    (h0 : ∀ ⦃T' Y' X' : Scheme.{u}⦄ (h : T' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U)
+    (h0 : ∀ ⦃T' Y' X' : AlgebraicGeometry.Scheme.{u}⦄ (h : T' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U)
       (iY : Y' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj ZY) (qY'' : Y' ⟶ T')
       (iX : X' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj ZX) (f'' : X' ⟶ Y'),
       Set.range h ⊆ N →
       IsPullback iY qY'' ((BigFppfOver.toScheme B integerBase hZ).map qY) h →
       IsPullback iX f'' ((BigFppfOver.toScheme B integerBase hZ).map f) iY →
       IsIso (Scheme.Modules.unitToPushforwardUnit f'') ∧
-        IsZero (((Scheme.Modules.pushforward f'').rightDerived 1).obj
+        IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f'').rightDerived 1).obj
           (SheafOfModules.unit X'.ringCatSheaf)))
     (hpres : ∀ Q : Space.FieldValuedPoint B integerBase hZ (schemeSpace U').obj,
       ∃ (V : BigFppfOver B integerBase hZ) (v : V ⟶ Q.siteObject)
@@ -111,9 +113,9 @@ theorem isFibrewiseStableContraction_schemeSpaceMap
     (hY : ∀ (Q : Space.FieldValuedPoint B integerBase hZ (schemeSpace U').obj)
       ⦃W : BigFppfOver B integerBase hZ⦄ (w : W ⟶ Q.siteObject) (r : yoneda.obj W ⟶ yoneda.obj ZY'),
       IsPullback r (yoneda.map w) (yoneda.map qY') (yonedaEquiv.symm Q.value) →
-        ∃ hp : IsProper ((BigFppfOver.toScheme B integerBase hZ).map w),
+        ∃ hp : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map w),
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj W) = 1 ∧
-          (letI : ((BigFppfOver.toScheme B integerBase hZ).obj W).Over (Spec (.of Q.carrier)) :=
+          (letI : ((BigFppfOver.toScheme B integerBase hZ).obj W).Over (AlgebraicGeometry.Spec (.of Q.carrier)) :=
               ⟨(BigFppfOver.toScheme B integerBase hZ).map w⟩;
             Stacks.Curves.HasAtWorstNodalSingularities Q.carrier
               ((BigFppfOver.toScheme B integerBase hZ).obj W)) ∧
@@ -154,7 +156,7 @@ theorem isFibrewiseStableContraction_schemeSpaceMap
     IsPullback.of_bot (by rwa [hmw, hf']) hmr₀.symm sqW
   have hrange : Set.range (T.map (Qv ≫ ι)) ⊆ N := by
     rintro _ ⟨x, rfl⟩
-    exact hι ⟨T.map Qv x, by rw [Functor.map_comp, Scheme.Hom.comp_apply]⟩
+    exact hι ⟨T.map Qv x, by rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   obtain ⟨hU, hR⟩ := h0 (T.map (Qv ≫ ι)) _ _ _ (T.map m) hrange
     ((sqW.paste_horiz hjY).map T) ((hcsq.paste_horiz hjX).map T)
   exact
@@ -179,14 +181,14 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
     (h0E76 : IsOpenCurvesLocus B hZ (IsStableCurveFamily B hZ)) {g : ℕ} {X : CurveFamily B hZ}
     (hX : IsPrestableCurveFamily B hZ X) (hgen : X.HasFibresOfGenus g) (hg : 2 ≤ g)
     (Y : CurveFamily B hZ) (t : Y.base ⟶ X.base)
-    (ht : Etale ((BigFppfOver.toScheme B integerBase hZ).map t))
+    (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map t))
     {A : AlgebraicSpaces B integerBase hZ} (iA : A ⟶ X.total) (pA : A ⟶ schemeSpace Y.base)
     (hsq : IsPullback iA pA X.toBase (schemeSpaceMap t)) (h : A ⟶ Y.total)
     (hh : h ≫ Y.toBase = pA) (u : (BigFppfOver.toScheme B integerBase hZ).obj Y.base)
     (hfib : FibresStableContractionsAt Y pA h u) :
     ∃ (X' Y' : CurveFamily B hZ) (φ : X' ⟶ X) (b' : X'.base ⟶ Y'.base)
       (c' : X'.total ⟶ Y'.total),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
       (BigFppfOver.toScheme B integerBase hZ).map t u ∈
         Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
       IsStableModel B hZ g b' c' := by
@@ -227,26 +229,26 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
   let U' := BigFppfOver.siteObjectOver B integerBase hZ U hNO O.ι
   have hO : ∀ x : T.obj U', T.map ι x ∈ O := fun x => by
     change O.ι x ∈ (O : Set (T.obj U))
-    rw [← Scheme.Opens.range_ι]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨x, rfl⟩
   let φ' : U' ⟶ Y.base := ι ≫ φ
-  have : Etale (T.map φ) := hφ
-  have : Etale (T.map t) := ht
-  have : Etale (T.map (φ' ≫ t)) := by
-    change Etale (O.ι ≫ T.map φ ≫ T.map t)
+  have : AlgebraicGeometry.Etale (T.map φ) := hφ
+  have : AlgebraicGeometry.Etale (T.map t) := ht
+  have : AlgebraicGeometry.Etale (T.map (φ' ≫ t)) := by
+    change AlgebraicGeometry.Etale (O.ι ≫ T.map φ ≫ T.map t)
     infer_instance
   have hrange : ∀ {M : (T.obj Y.base).Opens},
       (∀ x : T.obj U, x ∈ O → T.map φ x ∈ M) → Set.range (T.map φ') ⊆ M := by
     intro M hM
     rintro _ ⟨x, rfl⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hM _ (hO x)
   -- the restricted charts
   let jX := pullback.fst qX ι
   let qX' := pullback.snd qX ι
   let jY := pullback.fst qY ι
   let qY' := pullback.snd qY ι
-  let f' : pullback qX ι ⟶ pullback qY ι := pullback.map qX ι qY ι f (𝟙 _) (𝟙 _)
+  let f' : Limits.pullback qX ι ⟶ Limits.pullback qY ι := pullback.map qX ι qY ι f (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, hf]) (by simp)
   have hf' : f' ≫ qY' = qX' := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   have hfq : schemeSpaceMap f' ≫ schemeSpaceMap qY' = schemeSpaceMap qX' := by
@@ -275,7 +277,7 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
     refine hN₁ (v ≫ φ') ?_ a' (iA' ≫ schemeSpaceMap jX ≫ pX₀) (iD' ≫ schemeSpaceMap jY ≫ pY) p'
       ?_ ?_ ?_
     · rintro _ ⟨x, rfl⟩
-      rw [Functor.map_comp, Scheme.Hom.comp_apply]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hrange (fun y hy => (TopologicalSpace.Opens.mem_inf.1 hy).2) ⟨_, rfl⟩
     · rw [schemeSpaceMap_comp]
       exact hD.paste_horiz sqY'
@@ -318,7 +320,7 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
       exact ⟨hp, hdim, hnod, isAmple_dualizingSheafOverField_of_isStableCurveFamily hY' Q w r hr⟩
   have h2 : IsFibrewiseStableContraction B hZ c' Y'.toBase := h2₀
   obtain ⟨x, hx⟩ : u₁ ∈ Set.range O.ι := by
-    rwa [Scheme.Opens.range_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   refine ⟨X', Y', curveFamilyOfIsPullbackHom X (φ' ≫ t) _ _ sqX', b', c', ?_, ⟨x, ?_⟩,
     { isIso_base := inferInstance
       comp_toBase := hcomp
@@ -327,11 +329,12 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
         hY'.1 b' c' hcomp h2).2
       universallyAcyclic := h1
       fibrewiseStable := h2 }⟩
-  · change Etale (T.map (φ' ≫ t))
+  · change AlgebraicGeometry.Etale (T.map (φ' ≫ t))
     infer_instance
   · change (O.ι ≫ T.map φ ≫ T.map t) x = T.map t u
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hx, hu₁]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hx, hu₁]
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

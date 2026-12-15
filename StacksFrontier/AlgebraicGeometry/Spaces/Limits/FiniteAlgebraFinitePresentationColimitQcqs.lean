@@ -31,13 +31,15 @@ a `𝒢`, is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 086Z.** Let `S` be a scheme, let `Y` be a quasi-compact and
 quasi-separated algebraic space over `S` and let `𝒜` be a finite quasi-coherent `𝒪_Y`-algebra.
@@ -72,3 +74,4 @@ theorem exists_directed_isFinite_isFinitePresentation_locallySurjective_of_isFin
     hA G (SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite G) hGfp p hp
 
 end AlgebraicGeometry.Space
+end Stacks

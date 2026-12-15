@@ -235,9 +235,9 @@ variable {X S : Scheme.{u}}
 reindexing of a multiple of a form. -/
 private theorem xIsoOfEq_smul_reindexForm (π : X ⟶ S) {m n : ℕ} (h : m = n) (U : X.Opensᵒᵖ)
     (r : X.toRingedSpace.sheaf.obj.obj U)
-    (z : ((deRhamAlgebras π).exteriorPower m).val.obj U) :
-    ((deRhamComplex π).XIsoOfEq h.symm).hom.val.app U
-        (r • AlgebraicGeometry.SheafOfModules.reindexForm (deRhamAlgebras π) h U z)
+    (z : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π).exteriorPower m).val.obj U) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq h.symm).hom.val.app U
+        (r • AlgebraicGeometry.SheafOfModules.reindexForm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π) h U z)
       = r • z := by
   subst h
   rw [HomologicalComplex.XIsoOfEq_rfl]
@@ -249,15 +249,15 @@ on the image of the equation wedge. -/
 theorem ambientDeRhamShift_smul_gysinWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ}
     (g : Fin c → Γ(X, W)) (p : ℕ) {V : X.Opens} (hV : V ≤ W) (v : Γ(X, V))
     (hv : (∏ j, X.presheaf.map (homOfLE hV).op (g j)) * v = 1)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     ambientDeRhamShift π c p V (v • gysinWedgeOn π g (p : ℤ) hV ω) =
       v • gysinWedgeOn π g ((p + 1 : ℕ) : ℤ) hV
-        (((deRhamComplex π).d p (p + 1)).val.app (op V) ω) := by
+        (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω) := by
   refine Eq.trans (congrArg
-    (((deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V))
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V))
     (AlgebraicGeometry.SheafOfModules.d_smul_formProduct_prodDegOne_of_mul_eq_one
-      (deRhamAlgebras π)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras π)) p c (op V)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)) p c (op V)
       (fun j => X.presheaf.map (homOfLE hV).op (g j)) v hv ω)) ?_
   exact xIsoOfEq_smul_reindexForm π (show p + 1 + c = p + c + 1 by omega) (op V) v _
 
@@ -267,7 +267,7 @@ differential of `X/S` on the image of the equation wedge. -/
 theorem ambientDeRhamShift_smul_gysinWedgeOn_comm (π : X ⟶ S) {W : X.Opens} {c : ℕ}
     (g : Fin c → Γ(X, W)) (p : ℕ) {V : X.Opens} (hV : V ≤ W) (v : Γ(X, V))
     (hv : (∏ j, X.presheaf.map (homOfLE hV).op (g j)) * v = 1)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     ambientDeRhamShift π c p V (v • gysinWedgeOn π g (p : ℤ) hV ω) =
       v • ambientDeRhamShift π c p V (gysinWedgeOn π g (p : ℤ) hV ω) := by
   rw [ambientDeRhamShift_smul_gysinWedgeOn π g p hV v hv ω, ambientDeRhamShift_gysinWedgeOn]
@@ -293,7 +293,7 @@ private theorem sectionsHom_mapPresheaf_restrict {M N : X.Modules} (W : X.Opens)
 /-- **The equation wedge of a chart, read on the sections over an open of the chart.** -/
 theorem sectionsHom_mapPresheaf_gysinWedgeOnHom (π : X ⟶ S) {W : X.Opens} {c : ℕ}
     (g : Fin c → Γ(X, W)) (q : ℤ) (V : W.toScheme.Opens)
-    (y : Γ(Scheme.Modules.restrict (relativeDifferentialForms π q) W.ι, V)) :
+    (y : Γ(Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q) W.ι, V)) :
     sectionsHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeOnHom π g q)) V y =
       gysinWedgeOn π g q (Scheme.Opens.ι_image_le W V) y :=
   (sectionsHom_mapPresheaf_restrict W (gysinWedgeOnHom π g q) V y).trans
@@ -333,10 +333,10 @@ crossing between the `Stacks.Gysin.abelianRestrict` spelling of the source and t
 `AlgebraicGeometry.Scheme.Modules.restrict` spelling happens once, here. -/
 def chartDeRhamShiftPresheafHom (π : X ⟶ S) (W : X.Opens) (c p : ℕ) :
     Scheme.Modules.presheaf
-        (Scheme.Modules.restrict (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) W.ι) ⟶
+        (Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) W.ι) ⟶
       Scheme.Modules.presheaf
         (Scheme.Modules.restrict
-          (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) W.ι) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) W.ι) :=
   (restrictAbHom W (ambientDeRhamShiftAbHom π c p)).hom
 
 /-- The restricted differential, as a morphism of abelian sheaves on the chart, is the restriction
@@ -350,7 +350,7 @@ ambient differential over the image of that open. -/
 theorem sectionsHom_chartDeRhamShiftPresheafHom (π : X ⟶ S) (W : X.Opens) (c p : ℕ)
     (V : W.toScheme.Opens)
     (z : Γ(Scheme.Modules.restrict
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) W.ι, V)) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) W.ι, V)) :
     sectionsHom (chartDeRhamShiftPresheafHom π W c p) V z =
       ambientDeRhamShift π c p (W.ι ''ᵁ V) z := rfl
 
@@ -371,7 +371,7 @@ hypothesis `Stacks.Gysin.supportedFractionSource_comm_of_smul` asks for, at the 
 the chart and the restriction to the chart of the relative de Rham differential of `X/S`. -/
 theorem sectionsHom_chartDeRhamShift_smul_gysinWedge (π : X ⟶ S) {W : X.Opens} {c : ℕ}
     (g : Fin c → Γ(X, W)) (p : ℕ) (V : W.toScheme.Opens) (v : Γ(W.toScheme, V))
-    (y : Γ(Scheme.Modules.restrict (relativeDifferentialForms π (p : ℤ)) W.ι, V))
+    (y : Γ(Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) W.ι, V))
     (hv : W.toScheme.presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op
       (∏ j, restrictEquations W g j) * v = 1) :
     sectionsHom (chartDeRhamShiftPresheafHom π W c p) V
@@ -398,10 +398,10 @@ theorem chartFractionCommutesWithDeRham {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosed
     (hTW : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet (restrictEquations W g) ⊆ W.ι ⁻¹' Set.range i.base) :
     ChartFractionCommutesWithDeRham i π p W g hTW hTf := by
-  have : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
-  have : (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
   exact map_comp_supportedFractionSource_comm_of_smul (restrictEquations W g)
     (chartDeRhamShiftPresheafHom π W (d + 1) p) (gysinWedgeOnHom π g (p : ℤ))
     (fun V v y hv => sectionsHom_chartDeRhamShift_smul_gysinWedge π g p V v y hv) hTW hTf

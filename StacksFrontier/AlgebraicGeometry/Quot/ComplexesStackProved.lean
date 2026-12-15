@@ -40,11 +40,12 @@ discharges them.
 * [Stacks Project, Tag 0DLK](https://stacks.math.columbia.edu/tag/0DLK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u
 
@@ -65,7 +66,7 @@ parts (1) and (3), discharged. -/
 @[stacks 0DLG]
 theorem complexes_hasRepresentableDiagonal_proved :
     Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)) :=
   complexes_hasRepresentableDiagonal D (existsNegativeExtLocus_proved B S hS)
     (relativeDerivedHomRepresentableOfFibres_proved B S hS) _
@@ -90,7 +91,7 @@ Stacks 0DKW and Stacks 0DLC (1) discharged. -/
 theorem isLimitPreserving_complexes
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj)) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)) :=
   isLimitPreserving_of_existsNegativeExtLocus hY D.relativelyPerfectColimit_baseChanges
     (existsNegativeExtLocus_proved B S hS)
@@ -108,7 +109,7 @@ and Stacks 0DLC (1)
 (`AlgebraicGeometry.Space.ComplexesSituation.noNegativeFibreExtDescends_of_existsNegativeExtLocus`)
 discharged. -/
 theorem complexesFunctor_isStackInGroupoids_of_cechDescent (h0DLA : D.CechDescent) :
-    (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)) :=
   complexesFunctor_isStackInGroupoids_of_remaining_pending (D := D)
     D.complexes_hasRepresentableDiagonal_proved h0DLA
     (D.hasNoNegativeSelfExt_of_negativeExtVanishesOfFibres
@@ -167,7 +168,7 @@ theorem isEquivalence_complexesFiberSquareComparison_of_pushouts
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
     (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-      (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
   isEquivalence_complexesFiberSquareComparison D (complexesFunctor_isFiberedInGroupoids D)
     D.complexes_hasRepresentableDiagonal_proved h07W3 h0DL7
     (fun h hfin E' E e hE =>
@@ -221,3 +222,4 @@ theorem satisfiesRS_complexesFunctor_of_pushouts
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

@@ -28,7 +28,7 @@ open TensorProduct
 
 namespace Stacks.Models.InseparableModel
 
-open Polynomial
+open _root_.Polynomial
 
 /-- The coefficient `x` of a chart equation, over `K`. -/
 abbrev chartXK (c : Fin 3) : K[X] := (chartX c).map (algebraMap R K)

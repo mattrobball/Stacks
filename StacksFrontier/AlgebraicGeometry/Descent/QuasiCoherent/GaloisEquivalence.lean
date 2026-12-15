@@ -182,12 +182,12 @@ namespace Stacks.Descent
 /-! ### The two spellings of inverse image -/
 
 private lemma pullbackMapEq {Z W : Scheme.{u}} (g : Z ⟶ W) {M N : W.Modules} (h : M ⟶ N) :
-    (modulePullbackPseudofunctor.{u}.map g.op.toLoc).toFunctor.map h =
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g.op.toLoc).toFunctor.map h =
       (Scheme.Modules.pullback g).map h := rfl
 
 private lemma pullHomNormalize {Z T : Scheme.{u}} {M N : Z.Modules} (p : Z ⟶ Z) (g : T ⟶ Z)
     (gp : T ⟶ Z) (w : g ≫ p = gp) (h : M ⟶ (Scheme.Modules.pullback p).obj N) :
-    pullHom (F := modulePullbackPseudofunctor.{u})
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
         ((Scheme.Modules.pullbackId Z).hom.app M ≫ h) g g gp (Category.comp_id _) w =
       (Scheme.Modules.pullback g).map h ≫
         (Scheme.Modules.pullbackComp g p).hom.app N ≫
@@ -208,17 +208,17 @@ private lemma pullHomNormalize {Z T : Scheme.{u}} {M N : Z.Modules} (p : Z ⟶ Z
 private theorem existsHomOfSigmaIsoP {I : Type v} [Finite I] {Z : I → Scheme.{u}}
     {T : Scheme.{u}} (c : (∐ Z) ⟶ T) [IsIso c] (M N : T.Modules) (hM : M.IsQuasicoherent)
     (hN : N.IsQuasicoherent)
-    (e : ∀ i, (modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.obj M ⟶
-      (modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.obj N) :
+    (e : ∀ i, (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.obj N) :
     ∃ h : M ⟶ N, ∀ i,
-      (modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map h = e i :=
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map h = e i :=
   exists_hom_of_sigmaIso c M N hM hN e
 
 private theorem homExtOfSigmaIsoP {I : Type v} [Finite I] {Z : I → Scheme.{u}}
     {T : Scheme.{u}} (c : (∐ Z) ⟶ T) [IsIso c] (M N : T.Modules) (hM : M.IsQuasicoherent)
     (hN : N.IsQuasicoherent) (h k : M ⟶ N)
-    (e : ∀ i, (modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map h =
-      (modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map k) :
+    (e : ∀ i, (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map h =
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (Sigma.ι Z i ≫ c).op.toLoc).toFunctor.map k) :
     h = k :=
   hom_ext_of_sigmaIso c M N hM hN h k e
 
@@ -228,21 +228,21 @@ private theorem sigmaIsoPullHomExists {I : Type v} [Finite I] {Z : I → Scheme.
     (f₁ : T ⟶ X₁) (f₂ : T ⟶ X₂) (g₁ : ∀ i, Z i ⟶ X₁) (g₂ : ∀ i, Z i ⟶ X₂)
     (w₁ : ∀ i, (Sigma.ι Z i ≫ c) ≫ f₁ = g₁ i)
     (w₂ : ∀ i, (Sigma.ι Z i ≫ c) ≫ f₂ = g₂ i)
-    (e : ∀ i, (modulePullbackPseudofunctor.{u}.map (g₁ i).op.toLoc).toFunctor.obj M ⟶
-      (modulePullbackPseudofunctor.{u}.map (g₂ i).op.toLoc).toFunctor.obj N) :
-    ∃ h : (modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M ⟶
-      (modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N, ∀ i,
-      pullHom (F := modulePullbackPseudofunctor.{u}) h (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
+    (e : ∀ i, (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (g₁ i).op.toLoc).toFunctor.obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (g₂ i).op.toLoc).toFunctor.obj N) :
+    ∃ h : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N, ∀ i,
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) h (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
         (w₁ i) (w₂ i) = e i := by
   let α : ∀ i, _ ≅ _ := fun i ↦ Cat.Hom.toNatIso
-    (modulePullbackPseudofunctor.{u}.mapComp' f₁.op.toLoc (Sigma.ι Z i ≫ c).op.toLoc
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.mapComp' f₁.op.toLoc (Sigma.ι Z i ≫ c).op.toLoc
       (g₁ i).op.toLoc (by simpa using congrArg (fun t ↦ t.op.toLoc) (w₁ i)))
   let β : ∀ i, _ ≅ _ := fun i ↦ Cat.Hom.toNatIso
-    (modulePullbackPseudofunctor.{u}.mapComp' f₂.op.toLoc (Sigma.ι Z i ≫ c).op.toLoc
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.mapComp' f₂.op.toLoc (Sigma.ι Z i ≫ c).op.toLoc
       (g₂ i).op.toLoc (by simpa using congrArg (fun t ↦ t.op.toLoc) (w₂ i)))
   obtain ⟨h, hh⟩ := existsHomOfSigmaIsoP c
-    ((modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M)
-    ((modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
+    ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M)
+    ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
     (Stacks.Modules.isQuasicoherent_pullback f₁ M hM)
     (Stacks.Modules.isQuasicoherent_pullback f₂ N hN)
     (fun i ↦ (α i).inv.app M ≫ e i ≫ (β i).hom.app N)
@@ -257,18 +257,18 @@ private theorem sigmaIsoPullHomExt {I : Type v} [Finite I] {Z : I → Scheme.{u}
     (f₁ : T ⟶ X₁) (f₂ : T ⟶ X₂) (g₁ : ∀ i, Z i ⟶ X₁) (g₂ : ∀ i, Z i ⟶ X₂)
     (w₁ : ∀ i, (Sigma.ι Z i ≫ c) ≫ f₁ = g₁ i)
     (w₂ : ∀ i, (Sigma.ι Z i ≫ c) ≫ f₂ = g₂ i)
-    (h k : (modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M ⟶
-      (modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
-    (e : ∀ i, pullHom (F := modulePullbackPseudofunctor.{u}) h (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
+    (h k : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
+    (e : ∀ i, pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) h (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
         (w₁ i) (w₂ i) =
-      pullHom (F := modulePullbackPseudofunctor.{u}) k (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) k (Sigma.ι Z i ≫ c) (g₁ i) (g₂ i)
         (w₁ i) (w₂ i)) : h = k := by
   refine homExtOfSigmaIsoP c
-    ((modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M)
-    ((modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
+    ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₁.op.toLoc).toFunctor.obj M)
+    ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map f₂.op.toLoc).toFunctor.obj N)
     (Stacks.Modules.isQuasicoherent_pullback f₁ M hM)
     (Stacks.Modules.isQuasicoherent_pullback f₂ N hN) h k fun i ↦ ?_
-  exact (pullHomEqIff (F := modulePullbackPseudofunctor.{u}) h k (Sigma.ι Z i ≫ c)
+  exact (pullHomEqIff (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) h k (Sigma.ι Z i ≫ c)
     (g₁ i) (g₂ i) (w₁ i) (w₂ i)).1 (e i)
 
 /-! ### The transition morphism attached to a Galois descent system
@@ -286,8 +286,8 @@ variable {G : Type v} [Group G] {X Y : Scheme.{u}} {f : X ⟶ Y}
 /-- The isomorphism `φ_σ` of a Galois descent system, read as a morphism from the inverse image
 along the identity to the inverse image along `f_σ`. -/
 def actionHom (A : GaloisDescentData G f a) (σ : G) :
-    (modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor.obj A.module ⟶
-      (modulePullbackPseudofunctor.{u}.map (twist G f a σ).op.toLoc).toFunctor.obj A.module :=
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor.obj A.module ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (twist G f a σ).op.toLoc).toFunctor.obj A.module :=
   (Scheme.Modules.pullbackId X).hom.app A.module ≫ (A.φ σ).hom
 
 /-- `Stacks.Descent.actionHom A σ` is the inverse of `Scheme.Modules.pullbackId` followed by
@@ -308,7 +308,7 @@ instance isIso_actionHom (A : GaloisDescentData G f a) (σ : G) : IsIso (actionH
 /-- **The Galois cocycle condition** for `Stacks.Descent.actionHom`: transporting `φ_τ` along
 `f_σ` and composing with `φ_σ` gives `φ_(στ)`. -/
 lemma actionHomCocycle (A : GaloisDescentData G f a) (σ τ : G) :
-    actionHom A σ ≫ pullHom (F := modulePullbackPseudofunctor.{u}) (actionHom A τ)
+    actionHom A σ ≫ pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (actionHom A τ)
         (twist G f a σ) (twist G f a σ) (twist G f a (σ * τ))
         (Category.comp_id _) (twist_mul G f a σ τ) = actionHom A (σ * τ) := by
   have hc : (A.φ (σ * τ)).hom = (A.φ σ).hom ≫
@@ -326,12 +326,12 @@ lemma actionHomCocycle (A : GaloisDescentData G f a) (σ τ : G) :
       (congrArg (fun k ↦ (Scheme.Modules.pullbackId X).hom.app A.module ≫ k) hc).symm)
 
 variable [Finite G] (A : GaloisDescentData G f a) (sq : ChosenPullback f f)
-  (θ : (modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
-    (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
+  (θ : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
   (c : (∐ fun _ : G ↦ X) ⟶ sq.pullback)
   (hc₁ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₁ = 𝟙 X)
   (hc₂ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₂ = twist G f a σ)
-  (hθ : ∀ σ : G, pullHom (F := modulePullbackPseudofunctor.{u}) θ
+  (hθ : ∀ σ : G, pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (𝟙 X) (twist G f a σ) (hc₁ σ) (hc₂ σ) = actionHom A σ)
 
 include hc₁ hc₂ hθ
@@ -347,11 +347,11 @@ lemma transitionCocycle (sq₃ : ChosenPullback₃ sq sq sq)
     (h₂ : ∀ p : G × G, (Sigma.ι (fun _ : G × G ↦ X) p ≫ c₃) ≫ sq₃.p₂ = twist G f a p.1)
     (h₃ : ∀ p : G × G,
       (Sigma.ι (fun _ : G × G ↦ X) p ≫ c₃) ≫ sq₃.p₃ = twist G f a (p.1 * p.2)) :
-    pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
         sq₃.p₁₂_p₁ sq₃.p₁₂_p₂ ≫
-      pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
         sq₃.p₂₃_p₂ sq₃.p₂₃_p₃ =
-      pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₃ sq₃.p₁ sq₃.p₃
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₃ sq₃.p₁ sq₃.p₃
         sq₃.p₁₃_p₁ sq₃.p₁₃_p₃ := by
   refine sigmaIsoPullHomExt c₃ A.module A.module A.isQuasicoherent A.isQuasicoherent
     sq₃.p₁ sq₃.p₃ (fun _ ↦ 𝟙 X) (fun p ↦ twist G f a (p.1 * p.2)) h₁ h₃ _ _ fun p ↦ ?_
@@ -371,35 +371,35 @@ lemma transitionCocycle (sq₃ : ChosenPullback₃ sq sq sq)
     refine sq.hom_ext ?_ ?_
     · rw [Category.assoc, ChosenPullback₃.p₁₃_p₁, hkdef, h₁ (σ, τ), hc₁ (σ * τ)]
     · rw [Category.assoc, ChosenPullback₃.p₁₃_p₃, hkdef, h₃ (σ, τ), hc₂ (σ * τ)]
-  have hsplit := pullHomComp (F := modulePullbackPseudofunctor.{u})
-    (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
+  have hsplit := pullHomComp (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+    (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
       sq₃.p₁₂_p₁ sq₃.p₁₂_p₂)
-    (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
+    (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
       sq₃.p₂₃_p₂ sq₃.p₂₃_p₃)
     k (𝟙 X) (twist G f a σ) (twist G f a (σ * τ)) (h₁ (σ, τ)) (h₂ (σ, τ)) (h₃ (σ, τ))
-  have a₁ : pullHom (F := modulePullbackPseudofunctor.{u})
-      (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
+  have a₁ : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+      (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
         sq₃.p₁₂_p₁ sq₃.p₁₂_p₂) k (𝟙 X) (twist G f a σ) (h₁ (σ, τ)) (h₂ (σ, τ)) =
       actionHom A σ :=
     (pullHomPullHomOfComp θ _ k k₁₂ _ _ _ _ _ _ _ _ (hc₁ σ) (hc₂ σ)).trans (hθ σ)
-  have a₃ : pullHom (F := modulePullbackPseudofunctor.{u})
-      (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₃ sq₃.p₁ sq₃.p₃
+  have a₃ : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+      (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₃ sq₃.p₁ sq₃.p₃
         sq₃.p₁₃_p₁ sq₃.p₁₃_p₃) k (𝟙 X) (twist G f a (σ * τ)) (h₁ (σ, τ)) (h₃ (σ, τ)) =
       actionHom A (σ * τ) :=
     (pullHomPullHomOfComp θ _ k k₁₃ _ _ _ _ _ _ _ _ (hc₁ (σ * τ)) (hc₂ (σ * τ))).trans
       (hθ (σ * τ))
-  have a₂ : pullHom (F := modulePullbackPseudofunctor.{u})
-      (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
+  have a₂ : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+      (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
         sq₃.p₂₃_p₂ sq₃.p₂₃_p₃) k (twist G f a σ) (twist G f a (σ * τ))
         (h₂ (σ, τ)) (h₃ (σ, τ)) =
-      pullHom (F := modulePullbackPseudofunctor.{u}) (actionHom A τ) (twist G f a σ)
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (actionHom A τ) (twist G f a σ)
         (twist G f a σ) (twist G f a (σ * τ)) (Category.comp_id _) (twist_mul G f a σ τ) :=
     (pullHomPullHomOfComp θ _ k k₂₃ _ _ _ _ _ _ _ _
       (by rw [Category.assoc, hc₁ τ, Category.comp_id])
       (by rw [Category.assoc, hc₂ τ, twist_mul])).trans
     ((pullHomPullHomOfComp θ (Sigma.ι (fun _ : G ↦ X) τ ≫ c) (twist G f a σ) rfl _ _ _ _ _ _
       _ _ _ _).symm.trans
-      (pullHomCongr (F := modulePullbackPseudofunctor.{u}) (hθ τ) (twist G f a σ)
+      (pullHomCongr (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (hθ τ) (twist G f a σ)
         (twist G f a σ) (twist G f a (σ * τ)) (Category.comp_id _) (twist_mul G f a σ τ)))
   exact (hsplit.trans ((compCongr a₁ a₂).trans (actionHomCocycle A σ τ))).trans a₃.symm
 
@@ -413,12 +413,12 @@ open GaloisDescentData Pseudofunctor.DescentData'
 
 variable {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} {f : X ⟶ Y}
   {a : Gᵐᵒᵖ →* Aut (Over.mk f)} (A : GaloisDescentData G f a) (sq : ChosenPullback f f)
-  (θ : (modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
-    (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
+  (θ : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
   (c : (∐ fun _ : G ↦ X) ⟶ sq.pullback)
   (hc₁ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₁ = 𝟙 X)
   (hc₂ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₂ = twist G f a σ)
-  (hθ : ∀ σ : G, pullHom (F := modulePullbackPseudofunctor.{u}) θ
+  (hθ : ∀ σ : G, pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (𝟙 X) (twist G f a σ) (hc₁ σ) (hc₂ σ) = actionHom A σ)
 
 include hc₁ hc₂ hθ
@@ -426,11 +426,11 @@ include hc₁ hc₂ hθ
 /-- The transition morphism, read through `Pseudofunctor.DescentData'.pullHom'` between the
 inverse images along the identity and along `f_σ`. -/
 lemma transition_pullHom' (σ : G) :
-    pullHom' (F := modulePullbackPseudofunctor.{u}) (f := galoisFamily f)
+    pullHom' (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (f := galoisFamily f)
         (sq := fun _ _ ↦ sq) (obj := fun _ ↦ A.module) (obj' := fun _ ↦ A.module)
         (fun _ _ ↦ θ) f (i₁ := .unit) (i₂ := .unit) (𝟙 X) (twist G f a σ)
         (Category.id_comp _) (twist_comp G f a σ) = actionHom A σ :=
-  (pullHom'_eq_pullHom (F := modulePullbackPseudofunctor.{u}) (f := galoisFamily f)
+  (pullHom'_eq_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (f := galoisFamily f)
     (sq := fun _ _ ↦ sq) (obj := fun _ ↦ A.module) (obj' := fun _ ↦ A.module)
     (hom := fun _ _ ↦ θ) (i₁ := .unit) (i₂ := .unit) f (𝟙 X) (twist G f a σ)
     (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (Category.id_comp _) (twist_comp G f a σ)
@@ -475,7 +475,7 @@ from, in the spelling of `Stacks.Descent.galoisTripleComparisonPullback`. -/
 private lemma galoisTripleComparisonPullback_eq :
     galoisTripleComparisonPullback f a =
       (Limits.Sigma.map fun p : G × G ↦ galoisTripleFiberMap f a p.1 p.2) ≫
-        (Sigma.desc fun p : G × G ↦ pullback.map (twist G f a p.1) (𝟙 X)
+        (Limits.Sigma.desc fun p : G × G ↦ pullback.map (twist G f a p.1) (𝟙 X)
           (galoisTripleFirstMap f a) (galoisTripleSecondMap f a)
           (Sigma.ι (fun _ : G ↦ X) p.1) (Sigma.ι (fun _ : G ↦ X) p.2) (𝟙 X)
           (by simp [galoisTripleFirstMap]) (by simp [galoisTripleSecondMap])) ≫
@@ -549,7 +549,7 @@ variable {G : Type v} [Group G] {X Y : Scheme.{u}} {f : X ⟶ Y}
 /-- The isomorphism `φ_σ` carried by a descent datum for the one-element family `{f}`, written
 out through `CategoryTheory.Pseudofunctor.DescentData.hom`. -/
 private lemma galoisIso_hom_eq
-    (D : modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)) (σ : G) :
+    (D : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)) (σ : G) :
     (galoisIso (a := a) D σ).hom =
       (Scheme.Modules.pullbackId X).inv.app (D.obj .unit) ≫
         D.hom (i₁ := .unit) (i₂ := .unit) f (𝟙 X) (twist G f a σ)
@@ -567,7 +567,7 @@ private lemma galoisObjExt {A B : GaloisDescentData G f a} (hm : A.module = B.mo
 
 /-- `Stacks.Descent.galoisDescentFunctor_obj_φ` as a heterogeneous equality. -/
 private lemma galoisDescentFunctor_obj_φ_heq
-    (D : QuasicoherentDescentData (galoisFamily f)) (σ : G) :
+    (D : AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f)) (σ : G) :
     ((galoisDescentFunctor G f a).obj D).φ σ ≍ galoisIso (a := a) D.obj σ :=
   heq_of_eq (galoisDescentFunctor_obj_φ D σ)
 
@@ -583,16 +583,16 @@ private lemma galoisRearrangeCommInv {C : Type*} [Category C] (P Q : C ⥤ C) {M
     ← Category.assoc e₁.hom d₁ (P.map h), hcomm, Category.assoc]
 
 variable (A : GaloisDescentData G f a) (sq : ChosenPullback f f)
-  (θ : (modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
-    (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
+  (θ : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
 
 /-- The transition morphism of a Galois descent system over an arbitrary pair of legs: the
 morphism `θ` over the chosen fibre square, pulled back along the induced lift. -/
 private def galoisTransition {W : Scheme.{u}} (q : W ⟶ Y) (g₁ g₂ : W ⟶ X)
     (hg₁ : g₁ ≫ f = q) (hg₂ : g₂ ≫ f = q) :
-    (modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.obj A.module ⟶
-      (modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.obj A.module :=
-  pullHom (F := modulePullbackPseudofunctor.{u}) θ
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.obj A.module ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.obj A.module :=
+  pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (sq.isPullback.lift g₁ g₂ (by rw [hg₁, hg₂])) g₁ g₂
     (sq.isPullback.lift_fst g₁ g₂ (by rw [hg₁, hg₂]))
     (sq.isPullback.lift_snd g₁ g₂ (by rw [hg₁, hg₂]))
@@ -603,8 +603,8 @@ private lemma galoisTransition_eq {W : Scheme.{u}} (q : W ⟶ Y) (g₁ g₂ : W 
     (hg₁ : g₁ ≫ f = q) (hg₂ : g₂ ≫ f = q) (p : W ⟶ sq.pullback)
     (hp₁ : p ≫ sq.p₁ = g₁) (hp₂ : p ≫ sq.p₂ = g₂) :
     galoisTransition A sq θ q g₁ g₂ hg₁ hg₂ =
-      pullHom (F := modulePullbackPseudofunctor.{u}) θ p g₁ g₂ hp₁ hp₂ :=
-  pullHomCongrMap (F := modulePullbackPseudofunctor.{u}) θ
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ p g₁ g₂ hp₁ hp₂ :=
+  pullHomCongrMap (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (sq.hom_ext
       ((sq.isPullback.lift_fst g₁ g₂ (by rw [hg₁, hg₂])).trans hp₁.symm)
       ((sq.isPullback.lift_snd g₁ g₂ (by rw [hg₁, hg₂])).trans hp₂.symm))
@@ -616,7 +616,7 @@ private lemma galoisTransition_pullHom {W' W : Scheme.{u}} (g : W' ⟶ W) (q : W
     (q' : W' ⟶ Y) (g₁ g₂ : W ⟶ X) (hg₁ : g₁ ≫ f = q) (hg₂ : g₂ ≫ f = q)
     (gg₁ gg₂ : W' ⟶ X) (hgg₁ : g ≫ g₁ = gg₁) (hgg₂ : g ≫ g₂ = gg₂)
     (hq₁ : gg₁ ≫ f = q') (hq₂ : gg₂ ≫ f = q') :
-    pullHom (F := modulePullbackPseudofunctor.{u})
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
         (galoisTransition A sq θ q g₁ g₂ hg₁ hg₂) g gg₁ gg₂ hgg₁ hgg₂ =
       galoisTransition A sq θ q' gg₁ gg₂ hq₁ hq₂ := by
   have hp₁ : sq.isPullback.lift g₁ g₂ (by rw [hg₁, hg₂]) ≫ sq.p₁ = g₁ :=
@@ -629,7 +629,7 @@ private lemma galoisTransition_pullHom {W' W : Scheme.{u}} (g : W' ⟶ W) (q : W
     rw [Category.assoc, hp₂, hgg₂]
   rw [galoisTransition_eq A sq θ q' gg₁ gg₂ hq₁ hq₂ _ hgp₁ hgp₂,
     galoisTransition_eq A sq θ q g₁ g₂ hg₁ hg₂ _ hp₁ hp₂]
-  exact pullHom_pullHom (F := modulePullbackPseudofunctor.{u}) θ
+  exact pullHom_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (sq.isPullback.lift g₁ g₂ (by rw [hg₁, hg₂])) g₁ g₂ g gg₁ gg₂ hp₁ hp₂ hgg₁ hgg₂
 
 /-- The transition morphism over a leg `ψ` of a chosen triple fibre product, for any lift `φ`
@@ -639,11 +639,11 @@ private lemma galoisTransitionLeg {V W : Scheme.{u}} (ψ : V ⟶ sq.pullback) (s
     (hq₁ : g₁ ≫ f = q) (hq₂ : g₂ ≫ f = q) (φ : W ⟶ V) (hφ₁ : φ ≫ s₁ = g₁)
     (hφ₂ : φ ≫ s₂ = g₂) :
     galoisTransition A sq θ q g₁ g₂ hq₁ hq₂ =
-      pullHom (F := modulePullbackPseudofunctor.{u})
-        (pullHom (F := modulePullbackPseudofunctor.{u}) θ ψ s₁ s₂ w₁ w₂) φ g₁ g₂ hφ₁ hφ₂ :=
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+        (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ ψ s₁ s₂ w₁ w₂) φ g₁ g₂ hφ₁ hφ₂ :=
   (galoisTransition_eq A sq θ q g₁ g₂ hq₁ hq₂ (φ ≫ ψ)
       (by rw [Category.assoc, w₁, hφ₁]) (by rw [Category.assoc, w₂, hφ₂])).trans
-    (pullHom_pullHom (F := modulePullbackPseudofunctor.{u}) θ ψ s₁ s₂ φ g₁ g₂ w₁ w₂ hφ₁ hφ₂).symm
+    (pullHom_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ ψ s₁ s₂ φ g₁ g₂ w₁ w₂ hφ₁ hφ₂).symm
 
 end DirectDatum
 
@@ -653,12 +653,12 @@ open GaloisDescentData
 
 variable {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} {f : X ⟶ Y}
   {a : Gᵐᵒᵖ →* Aut (Over.mk f)} (A : GaloisDescentData G f a) (sq : ChosenPullback f f)
-  (θ : (modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
-    (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
+  (θ : (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.obj A.module ⟶
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.obj A.module)
   (c : (∐ fun _ : G ↦ X) ⟶ sq.pullback)
   (hc₁ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₁ = 𝟙 X)
   (hc₂ : ∀ σ : G, (Sigma.ι (fun _ : G ↦ X) σ ≫ c) ≫ sq.p₂ = twist G f a σ)
-  (hθ : ∀ σ : G, pullHom (F := modulePullbackPseudofunctor.{u}) θ
+  (hθ : ∀ σ : G, pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
     (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (𝟙 X) (twist G f a σ) (hc₁ σ) (hc₂ σ) = actionHom A σ)
   (sq₃ : ChosenPullback₃ sq sq sq)
   (c₃ : (∐ fun _ : G × G ↦ X) ⟶ sq₃.pullback) [IsIso c₃]
@@ -687,12 +687,12 @@ private lemma galoisTransition_comp {W : Scheme.{u}} (q : W ⟶ Y) (g₁ g₂ g�
         (galoisTransitionLeg A sq θ sq₃.p₁₂ _ _ sq₃.p₁₂_p₁ sq₃.p₁₂_p₂ q g₁ g₂ hg₁ hg₂ φ hφ₁ hφ₂)
         (galoisTransitionLeg A sq θ sq₃.p₂₃ _ _ sq₃.p₂₃_p₂ sq₃.p₂₃_p₃ q g₂ g₃ hg₂ hg₃ φ hφ₂
           hφ₃)).trans
-    (((pullHomComp (F := modulePullbackPseudofunctor.{u})
-          (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
+    (((pullHomComp (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+          (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₁₂ sq₃.p₁ sq₃.p₂
             sq₃.p₁₂_p₁ sq₃.p₁₂_p₂)
-          (pullHom (F := modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
+          (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ sq₃.p₂₃ sq₃.p₂ sq₃.p₃
             sq₃.p₂₃_p₂ sq₃.p₂₃_p₃) φ g₁ g₂ g₃ hφ₁ hφ₂ hφ₃).symm.trans
-        (pullHomCongr (F := modulePullbackPseudofunctor.{u})
+        (pullHomCongr (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
           (transitionCocycle A sq θ c hc₁ hc₂ hθ sq₃ c₃ h₁ h₂ h₃) φ g₁ g₃ hφ₁ hφ₃)).trans
       (galoisTransitionLeg A sq θ sq₃.p₁₃ _ _ sq₃.p₁₃_p₁ sq₃.p₁₃_p₃ q g₁ g₃ hg₁ hg₃ φ hφ₁
         hφ₃).symm)
@@ -700,7 +700,7 @@ private lemma galoisTransition_comp {W : Scheme.{u}} (q : W ⟶ Y) (g₁ g₂ g�
 /-- The transition morphism over the diagonal of the chosen fibre square is the identity. -/
 private lemma galoisTransition_diag (p₀ : X ⟶ sq.pullback) (w₁ : p₀ ≫ sq.p₁ = 𝟙 X)
     (w₂ : p₀ ≫ sq.p₂ = 𝟙 X) :
-    pullHom (F := modulePullbackPseudofunctor.{u}) θ p₀ (𝟙 X) (𝟙 X) w₁ w₂ = 𝟙 _ := by
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ p₀ (𝟙 X) (𝟙 X) w₁ w₂ = 𝟙 _ := by
   have hone := galoisTransition_comp A sq θ c hc₁ hc₂ hθ sq₃ c₃ h₁ h₂ h₃ f (𝟙 X) (𝟙 X)
     (twist G f a 1) (Category.id_comp f) (Category.id_comp f) (twist_comp G f a 1)
   have hact := galoisTransition_actionHom A sq θ c hc₁ hc₂ hθ 1
@@ -721,27 +721,27 @@ private lemma galoisTransition_self {W : Scheme.{u}} (q : W ⟶ Y) (g : W ⟶ X)
     rw [Category.assoc, w₁, Category.comp_id]
   have hgw₂ : (g ≫ sq.isPullback.lift (𝟙 X) (𝟙 X) rfl) ≫ sq.p₂ = g := by
     rw [Category.assoc, w₂, Category.comp_id]
-  have hmap := pullHomMap (F := modulePullbackPseudofunctor.{u}) (𝟙 A.module) (𝟙 X) g g
+  have hmap := pullHomMap (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) (𝟙 A.module) (𝟙 X) g g
     (Category.comp_id g)
-  have hone : pullHom (F := modulePullbackPseudofunctor.{u})
-      (𝟙 ((modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor.obj A.module))
+  have hone : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+      (𝟙 ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor.obj A.module))
       g g g (Category.comp_id g) (Category.comp_id g) = 𝟙 _ :=
-    (pullHomCongr (F := modulePullbackPseudofunctor.{u})
-      (CategoryTheory.Functor.map_id (modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor
+    (pullHomCongr (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+      (CategoryTheory.Functor.map_id (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map (𝟙 X).op.toLoc).toFunctor
         A.module) g g g (Category.comp_id g) (Category.comp_id g)).symm.trans
       (hmap.trans (CategoryTheory.Functor.map_id
-        (modulePullbackPseudofunctor.{u}.map g.op.toLoc).toFunctor A.module))
+        (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g.op.toLoc).toFunctor A.module))
   exact (galoisTransition_eq A sq θ q g g hg hg _ hgw₁ hgw₂).trans
-    ((pullHom_pullHom (F := modulePullbackPseudofunctor.{u}) θ
+    ((pullHom_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) θ
         (sq.isPullback.lift (𝟙 X) (𝟙 X) rfl) (𝟙 X) (𝟙 X) g g g w₁ w₂
         (Category.comp_id g) (Category.comp_id g)).symm.trans
-      ((pullHomCongr (F := modulePullbackPseudofunctor.{u})
+      ((pullHomCongr (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
           (galoisTransition_diag A sq θ c hc₁ hc₂ hθ sq₃ c₃ h₁ h₂ h₃ _ w₁ w₂)
           g g g (Category.comp_id g) (Category.comp_id g)).trans hone))
 
 /-- **The quasi-coherent descent datum attached to a Galois descent system.** -/
 private def galoisDescentDatum :
-    modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f) where
+    AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f) where
   obj _ := A.module
   hom _ q _ _ g₁ g₂ hg₁ hg₂ := galoisTransition A sq θ q g₁ g₂ hg₁ hg₂
   pullHom_hom _ _ g q q' hq _ _ g₁ g₂ hg₁ hg₂ gg₁ gg₂ hgg₁ hgg₂ :=
@@ -763,7 +763,7 @@ private lemma galoisIso_galoisDescentDatum (σ : G) :
 
 /-- The descent datum of `θ` as an object of the quasi-coherent descent data of `{f}`: its
 only component is the module of `A`, which is quasi-coherent. -/
-private def galoisQcohDatum : QuasicoherentDescentData (galoisFamily f) :=
+private def galoisQcohDatum : AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f) :=
   ⟨galoisDescentDatum A sq θ c hc₁ hc₂ hθ sq₃ c₃ h₁ h₂ h₃, fun _ ↦ A.isQuasicoherent⟩
 
 /-- The module underlying the image of the descent datum of `θ` is the module of `A`. -/
@@ -815,26 +815,26 @@ omit hc₁ hc₂ in
 /-- The compatibility over the chosen fibre square, pulled back along a lift `p`, is the
 compatibility over the base `q` of the lifted legs `g₁` and `g₂`. -/
 private lemma galoisCommPullHomIff
-    {D₁ D₂ : modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
+    {D₁ D₂ : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
     (h : D₁.obj .unit ⟶ D₂.obj .unit)
     {W : Scheme.{u}} (p : W ⟶ sq.pullback) (g₁ g₂ : W ⟶ X)
     (hp₁ : p ≫ sq.p₁ = g₁) (hp₂ : p ≫ sq.p₂ = g₂) (q : W ⟶ Y)
     (hg₁ : g₁ ≫ f = q) (hg₂ : g₂ ≫ f = q) :
-    pullHom (F := modulePullbackPseudofunctor.{u})
-        ((modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+        ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
           D₂.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂) p g₁ g₂ hp₁ hp₂ =
-      pullHom (F := modulePullbackPseudofunctor.{u})
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
         (D₁.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ ≫
-          (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h) p g₁ g₂ hp₁ hp₂ ↔
-    (modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.map h ≫
+          (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h) p g₁ g₂ hp₁ hp₂ ↔
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.map h ≫
         D₂.hom (i₁ := .unit) (i₂ := .unit) q g₁ g₂ hg₁ hg₂ =
       D₁.hom (i₁ := .unit) (i₂ := .unit) q g₁ g₂ hg₁ hg₂ ≫
-        (modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.map h := by
+        (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.map h := by
   have hpq : p ≫ sq.p = q := by rw [← sq.hp₁, ← Category.assoc, hp₁, hg₁]
-  rw [pullHomComp (F := modulePullbackPseudofunctor.{u}) _ _ p g₁ g₁ g₂ hp₁ hp₁ hp₂,
-    pullHomComp (F := modulePullbackPseudofunctor.{u}) _ _ p g₁ g₂ g₂ hp₁ hp₂ hp₂,
-    pullHomMap (F := modulePullbackPseudofunctor.{u}) h sq.p₁ p g₁ hp₁,
-    pullHomMap (F := modulePullbackPseudofunctor.{u}) h sq.p₂ p g₂ hp₂,
+  rw [pullHomComp (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) _ _ p g₁ g₁ g₂ hp₁ hp₁ hp₂,
+    pullHomComp (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) _ _ p g₁ g₂ g₂ hp₁ hp₂ hp₂,
+    pullHomMap (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) h sq.p₁ p g₁ hp₁,
+    pullHomMap (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) h sq.p₂ p g₂ hp₂,
     D₂.pullHom_hom p sq.p q hpq (i₁ := .unit) (i₂ := .unit) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ g₁ g₂
       hp₁ hp₂,
     D₁.pullHom_hom p sq.p q hpq (i₁ := .unit) (i₂ := .unit) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ g₁ g₂
@@ -843,18 +843,18 @@ private lemma galoisCommPullHomIff
 /-- The compatibility of a morphism of Galois descent systems with the transition morphisms
 over the chosen fibre square, read on the summand indexed by `σ`. -/
 private lemma galoisCommSummand
-    {D₁ D₂ : modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
+    {D₁ D₂ : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
     (h : D₁.obj .unit ⟶ D₂.obj .unit)
     (hcomm : ∀ σ : G, (galoisIso (a := a) D₁ σ).hom ≫
         (Scheme.Modules.pullback (twist G f a σ)).map h = h ≫ (galoisIso (a := a) D₂ σ).hom)
     (σ : G) :
-    pullHom (F := modulePullbackPseudofunctor.{u})
-        ((modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
+        ((AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
           D₂.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂)
         (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (𝟙 X) (twist G f a σ) (hc₁ σ) (hc₂ σ) =
-      pullHom (F := modulePullbackPseudofunctor.{u})
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
         (D₁.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ ≫
-          (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h)
+          (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h)
         (Sigma.ι (fun _ : G ↦ X) σ ≫ c) (𝟙 X) (twist G f a σ) (hc₁ σ) (hc₂ σ) := by
   have hc := hcomm σ
   rw [galoisIso_hom_eq, galoisIso_hom_eq] at hc
@@ -869,15 +869,15 @@ private lemma galoisCommSummand
 /-- The compatibility of a morphism of Galois descent systems with the transition morphisms
 over the chosen fibre square. -/
 private lemma galoisCommChosen (hciso : IsIso c)
-    {D₁ D₂ : modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
+    {D₁ D₂ : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
     (hq₁ : (D₁.obj .unit).IsQuasicoherent) (hq₂ : (D₂.obj .unit).IsQuasicoherent)
     (h : D₁.obj .unit ⟶ D₂.obj .unit)
     (hcomm : ∀ σ : G, (galoisIso (a := a) D₁ σ).hom ≫
         (Scheme.Modules.pullback (twist G f a σ)).map h = h ≫ (galoisIso (a := a) D₂ σ).hom) :
-    (modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₁.op.toLoc).toFunctor.map h ≫
         D₂.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ =
       D₁.hom (i₁ := .unit) (i₂ := .unit) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ ≫
-        (modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h := by
+        (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map sq.p₂.op.toLoc).toFunctor.map h := by
   have := hciso
   exact sigmaIsoPullHomExt c (D₁.obj .unit) (D₂.obj .unit) hq₁ hq₂ sq.p₁ sq.p₂
     (fun _ ↦ 𝟙 X) (fun σ ↦ twist G f a σ) hc₁ hc₂ _ _
@@ -885,19 +885,19 @@ private lemma galoisCommChosen (hciso : IsIso c)
 
 /-- **A morphism of Galois descent systems is a morphism of descent data.** -/
 private lemma galoisCommGeneral (hciso : IsIso c)
-    {D₁ D₂ : modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
+    {D₁ D₂ : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.DescentData (galoisFamily f)}
     (hq₁ : (D₁.obj .unit).IsQuasicoherent) (hq₂ : (D₂.obj .unit).IsQuasicoherent)
     (h : D₁.obj .unit ⟶ D₂.obj .unit)
     (hcomm : ∀ σ : G, (galoisIso (a := a) D₁ σ).hom ≫
         (Scheme.Modules.pullback (twist G f a σ)).map h = h ≫ (galoisIso (a := a) D₂ σ).hom)
     {W : Scheme.{u}} (q : W ⟶ Y) (g₁ g₂ : W ⟶ X) (hg₁ : g₁ ≫ f = q) (hg₂ : g₂ ≫ f = q) :
-    (modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.map h ≫
+    (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₁.op.toLoc).toFunctor.map h ≫
         D₂.hom (i₁ := .unit) (i₂ := .unit) q g₁ g₂ hg₁ hg₂ =
       D₁.hom (i₁ := .unit) (i₂ := .unit) q g₁ g₂ hg₁ hg₂ ≫
-        (modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.map h := by
+        (AlgebraicGeometry.modulePullbackPseudofunctor.{u}.map g₂.op.toLoc).toFunctor.map h := by
   obtain ⟨p, hp₁, hp₂⟩ := sq.isPullback.exists_lift g₁ g₂ (by rw [hg₁, hg₂])
   exact (galoisCommPullHomIff sq h p g₁ g₂ hp₁ hp₂ q hg₁ hg₂).1
-    (pullHomCongr (F := modulePullbackPseudofunctor.{u})
+    (pullHomCongr (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u})
       (galoisCommChosen sq c hc₁ hc₂ hciso hq₁ hq₂ h hcomm) p g₁ g₂ hp₁ hp₂)
 
 end Fullness

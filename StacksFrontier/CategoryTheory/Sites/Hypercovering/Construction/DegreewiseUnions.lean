@@ -114,8 +114,8 @@ private theorem homLocallySurjective_of_isLimit (J : GrothendieckTopology C) (T 
     HomLocallySurjective J T φ := by
   classical
   intro U s
-  refine J.transitive (J.iInf_covering
-    (fun i : I ↦ homLifts T (α.app i) (s ≫ c₂.π.app i)) (fun i ↦ hsurj i U _)) _ ?_
+  refine J.transitive ((CategoryTheory.GrothendieckTopology.iInf_covering J
+    (fun i : I ↦ homLifts T (α.app i) (s ≫ c₂.π.app i)) (fun i ↦ hsurj i U _))) _ ?_
   intro V g hg
   choose r hr using fun i : I ↦ (mem_homLifts T (α.app i) (s ≫ c₂.π.app i) g).1
     (iInf_le (fun i : I ↦ homLifts T (α.app i) (s ≫ c₂.π.app i)) i g hg)
@@ -127,7 +127,7 @@ private theorem homLocallySurjective_of_isLimit (J : GrothendieckTopology C) (T 
         (r e.1.1 ≫ α.app e.1.1) ≫ D₂.map e.2 := by
       rw [Category.assoc, α.naturality e.2, Category.assoc]
     rw [h1, hr e.1.1, hr e.1.2, Category.assoc, Category.assoc, c₂.w e.2]
-  refine J.superset_covering ?_ (J.iInf_covering _ key)
+  refine J.superset_covering ?_ ((CategoryTheory.GrothendieckTopology.iInf_covering J _ key))
   intro W h hh
   have hcompat : ∀ {i j : I} (e : i ⟶ j),
       (T.map h ≫ r i) ≫ D₁.map e = T.map h ≫ r j := by

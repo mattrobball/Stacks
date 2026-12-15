@@ -43,15 +43,17 @@ chart.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Charts from étale morphisms into a chart -/
 
@@ -60,20 +62,20 @@ big fppf site of `S` whose underlying morphism of schemes is étale, then
 `yoneda.map q ≫ U.obj.hom` is an étale chart of `F`. -/
 theorem isEtaleChart_comp_of_etale {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : SmallEtale B S hS F) (A : BigFppfOver B S hS) (q : A ⟶ U.obj.left)
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     IsEtaleChart B S hS F (CostructuredArrow.mk (yoneda.map q ≫ U.obj.hom)) := by
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance :
       MorphismProperty.IsMultiplicative
-        (@Etale.{u} : MorphismProperty Scheme.{u})).toIsStableUnderComposition
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
   have : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have : P.IsStableUnderBaseChange :=
     ⟨fun sq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Etale.{u}) (sq.map (BigFppfOver.toScheme B S hS)) hg⟩
+      (P := @AlgebraicGeometry.Etale.{u}) (sq.map (BigFppfOver.toScheme B S hS)) hg⟩
   have : P.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition P
   exact MorphismProperty.IsStableUnderComposition.comp_mem (P := P.presheaf)
@@ -112,26 +114,26 @@ theorem exists_chart_affineOpenCoproduct {X : AlgebraicSpaces B S hS}
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS
       (fun W : (chartScheme V).affineOpens => (SmallEtale.toOver B S hS X.obj).obj
         ((chartOpens B S hS V).obj (W : (chartScheme V).Opens)))
-      V.obj.left.left.property (chartScheme V).mk_affineOpens_le_size
+      V.obj.left.left.property (AlgebraicGeometry.Scheme.mk_affineOpens_le_size (chartScheme V))
       (fun W => Scheme.size_coe_opens_le (chartScheme V) (W : (chartScheme V).Opens))
   obtain ⟨q, hqfac⟩ : ∃ q : V₀ ⟶ V.obj.left,
       ∀ W, jj W ≫ q = (SmallEtale.toOver B S hS X.obj).map (incl W) :=
     ⟨Cofan.IsColimit.desc hsite (fun W => (SmallEtale.toOver B S hS X.obj).map (incl W)),
       fun W => Cofan.IsColimit.fac hsite _ W⟩
   have hqet : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := by
-    have hloc : IsZariskiLocalAtSource
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
+    have hloc : AlgebraicGeometry.IsZariskiLocalAtSource
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
         (P := @_root_.AlgebraicGeometry.Etale.{u})
-    refine MorphismProperty.IsLocalAtSource.of_forall_comp (K := Scheme.zariskiPrecoverage)
+    refine MorphismProperty.IsLocalAtSource.of_forall_comp (K := AlgebraicGeometry.Scheme.zariskiPrecoverage)
       (R := Presieve.ofArrows
         (fun W : (chartScheme V).affineOpens => (BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj
             ((chartOpens B S hS V).obj (W : (chartScheme V).Opens))))
         fun W => (BigFppfOver.toScheme B S hS).map (jj W)) ?_ ?_
-    · exact (Scheme.ofArrows_mem_precoverage_iff
+    · exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
         (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-          MorphismProperty Scheme.{u})).2 ⟨hjjcov, hjjoi⟩
+          MorphismProperty AlgebraicGeometry.Scheme.{u})).2 ⟨hjjcov, hjjoi⟩
     · intro U' gg hR
       obtain ⟨W⟩ := hR
       have hcomp : (BigFppfOver.toScheme B S hS).map (jj W) ≫
@@ -185,10 +187,10 @@ theorem AlgebraSheaf.exists_dominatingChart {X : AlgebraicSpaces B S hS}
     (isSheaf_iff_isSheaf_of_type _ _).1
       (GrothendieckTopology.HasSheafCompose.isSheaf _ A.right.property)
   refine ⟨V', fun W => ⟨j W, fun s => ?_⟩⟩
-  obtain ⟨t, ht, -⟩ := hsheaf.existsUnique_section_of_disjoint_arrows j hcov hmono hdisj
+  obtain ⟨t, ht, -⟩ := (CategoryTheory.Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows hsheaf j hcov hmono hdisj
     (Function.update (fun W' : (chartScheme V).affineOpens =>
       (0 : A.right.obj.obj (op ((chartOpens B S hS V).obj
-        (W' : (chartScheme V).Opens))))) W s)
+        (W' : (chartScheme V).Opens))))) W s))
   exact ⟨t, by simpa using ht W⟩
 
 /-- For a sheaf of algebras satisfying `AlgebraSheaf.SectionsBelowCutoff` and any chart `V`, the
@@ -217,3 +219,4 @@ theorem contains_relativeSpec_restrictToChartScheme_of_sectionsBelowCutoff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

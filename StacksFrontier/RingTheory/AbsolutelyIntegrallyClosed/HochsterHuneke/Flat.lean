@@ -40,7 +40,8 @@ of `A_Q`; so a regular system of parameters of `A_Q` is a regular sequence on it
 * [Stacks: Section 0ATE](https://stacks.math.columbia.edu/tag/0ATE)
 -/
 
-open IsLocalRing RingTheory.Sequence
+namespace Stacks
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 universe u
 
@@ -65,7 +66,7 @@ theorem flat_of_isRegularRing (p : ℕ) [Fact p.Prime] {A : Type u} [CommRing A]
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height Q]
     exact Ideal.height_le_ringKrullDim_of_isPrime.trans hdim
   obtain ⟨xs, hxs, hlen⟩ := IsRegularLocalRing.exists_ofList_eq_maximalIdeal_length_eq R
-  have hreg : IsRegular R xs :=
+  have hreg : RingTheory.Sequence.IsRegular R xs :=
     ((IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       R).1 xs hxs hlen).1
   refine ⟨xs, hxs, hreg, ?_⟩
@@ -90,6 +91,7 @@ theorem flat_of_isRegularRing (p : ℕ) [Fact p.Prime] {A : Type u} [CommRing A]
 end IsAbsoluteIntegralClosure
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **Hochster–Huneke for polynomial rings in at most three variables.** Let `k` be a field of
 characteristic `p` and `n ≤ 3`. Then every absolute integral closure `B` of `k[x₁, …, x_n]` is flat
@@ -115,3 +117,4 @@ theorem flat_absoluteIntegralClosure {k : Type u} [Field k] (p : ℕ) [Fact p.Pr
   flat_of_isAbsoluteIntegralClosure p hn (isAbsoluteIntegralClosure_absoluteIntegralClosure _)
 
 end MvPolynomial
+end Stacks

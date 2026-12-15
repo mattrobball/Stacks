@@ -30,7 +30,7 @@ Stacks 0920.
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -225,7 +225,7 @@ section KoszulDerivedLimit
 
 attribute [local instance] Dualizing.AdicQuotientComparison.derivedCategoryHasProductsNat
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **Derived `I`-adic completion is the Koszul derived limit of Stacks 0920.** For every finite
 family `f` generating `I`, every derived tensor product `T` and every `K` in `D(A)`, the
 completion `K^∧` is a derived limit of the tower `n ↦ K ⊗ᴸ K(A, fⁿ)` of derived tensor products
@@ -241,7 +241,7 @@ theorem isDerivedLimit_adicCompletionFunctor (I : Ideal A) (hI : I.FG)
     {r : ℕ} (f : Fin r → A) (hf : Ideal.span (Set.range f) = I)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct (ULift.{u} A))
     (K : DerivedCategory (ModuleCat.{u} A)) :
-    IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (AdicKoszul.tensorKoszulPowerSystem f T K)
       ((AdicKoszul.derivedUniverseLift A).obj ((adicCompletionFunctor A I hI).obj K)) := by
   subst hf
   obtain ⟨L, ⟨adjL⟩, hL⟩ := AdicKoszulAdjunction.koszulPowerDerivedLimit_isLeftAdjoint A f T

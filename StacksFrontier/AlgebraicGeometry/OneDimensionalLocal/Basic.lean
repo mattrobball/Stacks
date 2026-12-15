@@ -164,7 +164,7 @@ is a finite discrete scheme.
 This is the geometric step in the proof of [Stacks, Tag 09N8]; the source states it as
 [Stacks, Tag 02O0] applied to the finite set of non-closed points. -/
 @[ega "IV 21.12.9"]
-theorem isAffineOpen_of_krullDimLE_one (R : CommRingCat.{u}) [IsLocalRing R]
+theorem _root_.Stacks.AlgebraicGeometry.isAffineOpen_of_krullDimLE_one (R : CommRingCat.{u}) [IsLocalRing R]
     [IsNoetherianRing R] [Ring.KrullDimLE 1 R] (V : (Spec R).Opens) : IsAffineOpen V := by
   classical
   by_cases hclosed : IsLocalRing.closedPoint R ∈ V
@@ -199,7 +199,7 @@ theorem isAffineOpen_of_krullDimLE_one (R : CommRingCat.{u}) [IsLocalRing R]
 /-- **A sheaf of modules on a scheme with vanishing stalks is a zero object.** Vanishing of the
 stalks makes the underlying sheaf of abelian groups a zero object, and the forgetful functor
 `X.Modules ⥤ TopCat.Presheaf AddCommGrpCat X` is faithful and reflects isomorphisms. -/
-theorem isZero_of_forall_isZero_stalk {X : Scheme.{u}} (M : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_of_forall_isZero_stalk {X : Scheme.{u}} (M : X.Modules)
     (hM : ∀ x : X, IsZero (M.presheaf.stalk x)) : IsZero M := by
   let S : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of X) := ⟨M.presheaf, M.isSheaf⟩
   have hF : IsZero S := by
@@ -237,7 +237,7 @@ stated in.** From the `ℤ`-indexed form — vanishing of
 it — the `ℕ`-indexed form follows by `Stacks.DerivedIndexing.isZero_rightDerived_obj_iff`. -/
 theorem higherDirectImageVanishingAffine_of_rightDerivedPlus
     (h : ∀ {Y Z : Scheme.{u}} (q : Y ⟶ Z) (G : Y.Modules), IsAffineHom q → G.IsQuasicoherent →
-      ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward q).rightDerivedPlus i).obj G)) :
+      ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward q) i)).obj G)) :
     HigherDirectImageVanishingAffine.{u} := fun q G hq hG n hn ↦
   (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (Scheme.Modules.pushforward q) n G).2
     (h q G hq hG (n : ℤ) (by exact_mod_cast hn))

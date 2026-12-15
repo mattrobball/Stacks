@@ -97,7 +97,7 @@ instance search on every section group of a sheaf of modules.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction PresheafOfModules
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.PullbackTensorCoherence

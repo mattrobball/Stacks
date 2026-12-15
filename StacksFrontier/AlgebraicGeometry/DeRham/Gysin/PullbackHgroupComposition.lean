@@ -46,7 +46,7 @@ object.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 open scoped Stacks.StandardDerivedModel
@@ -134,7 +134,7 @@ theorem singleToDerivedPushforward_app (a : ℤ) (M' : RModules X') :
     (singleToDerivedPushforward G a).app M' =
       (DerivedCategory.singleFunctorIsoCompQh (RModules X) a).hom.app
           ((modulePushforward G).obj M') ≫
-        DerivedCategory.Qh.map (((modulePushforward G).mapHomotopyCategorySingleFunctor a).inv.app
+        DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a)).inv.app
           M') ≫
         (derivedPushforwardUnit G).app ((HomotopyCategory.singleFunctor (RModules X') a).obj M') ≫
         (derivedPushforward G).map ((DerivedCategory.singleFunctorIsoCompQh (RModules X') a).inv.app
@@ -177,14 +177,14 @@ theorem singleMapHomologicalComplex_modulePushforwardComp (a : ℤ) (M'' : RModu
 
 /-- The identity of the homotopy category behind `singleToDerivedPushforward_comp`. -/
 theorem mapHomotopyCategorySingleFunctor_modulePushforwardComp (a : ℤ) (M'' : RModules X'') :
-    ((modulePushforward (G' ≫ G)).mapHomotopyCategorySingleFunctor a).inv.app M'' ≫
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward (G' ≫ G)) a)).inv.app M'' ≫
       (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp G' G) (ComplexShape.up ℤ)).inv.app
         ((HomotopyCategory.singleFunctor _ a).obj M'') =
     (HomotopyCategory.singleFunctor _ a).map ((modulePushforwardComp G' G).inv.app M'') ≫
-      ((modulePushforward G).mapHomotopyCategorySingleFunctor a).inv.app
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a)).inv.app
         ((modulePushforward G').obj M'') ≫
       ((modulePushforward G).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((modulePushforward G').mapHomotopyCategorySingleFunctor a).inv.app M'') := by
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G') a)).inv.app M'') := by
   have h1 : (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp G' G)
       (ComplexShape.up ℤ)).inv.app ((HomotopyCategory.singleFunctor _ a).obj M'') =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
@@ -195,7 +195,7 @@ theorem mapHomotopyCategorySingleFunctor_modulePushforwardComp (a : ℤ) (M'' : 
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) a).map
           ((modulePushforwardComp G' G).inv.app M'')) := rfl
   have h3 : ((modulePushforward G).mapHomotopyCategory (ComplexShape.up ℤ)).map
-      (((modulePushforward G').mapHomotopyCategorySingleFunctor a).inv.app M'') =
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G') a)).inv.app M'') =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         (((modulePushforward G).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward G')
@@ -230,12 +230,12 @@ theorem singleToDerivedPushforward_comp (a : ℤ) (M'' : RModules X'') :
   exact Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.singleComparison_comp_of_unit_comp
     (DerivedCategory.singleFunctorIsoCompQh _ a)
     (DerivedCategory.singleFunctorIsoCompQh _ a) (DerivedCategory.singleFunctorIsoCompQh _ a)
-    ((modulePushforward G').mapHomotopyCategorySingleFunctor a)
-    ((modulePushforward G).mapHomotopyCategorySingleFunctor a)
-    ((modulePushforward (G' ≫ G)).mapHomotopyCategorySingleFunctor a)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G') a))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward (G' ≫ G)) a))
     (derivedPushforwardUnit G') (derivedPushforwardUnit G) (derivedPushforwardUnit (G' ≫ G))
     (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp G' G) (ComplexShape.up ℤ))
-    (derivedPushforwardCompIso G' G) M'' ((modulePushforwardComp G' G).inv.app M'') hU hH
+    (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso G' G) M'' ((modulePushforwardComp G' G).inv.app M'') hU hH
 
 /-! ### The pullback map along a composite -/
 
@@ -419,7 +419,7 @@ private lemma single_id_chase {D H : Type*} [Category* D] [Category* H] (Qh : H 
 open Stacks.Cohomology.DerivedPushforwardAssociativity in
 /-- The identity of the homotopy category behind `singleToDerivedPushforward_id_app`. -/
 theorem mapHomotopyCategorySingleFunctor_modulePushforwardId (a : ℤ) (M' : RModules X) :
-    ((modulePushforward (𝟙 X)).mapHomotopyCategorySingleFunctor a).inv.app M' ≫
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward (𝟙 X)) a)).inv.app M' ≫
         ((modulePushforwardIdHomotopy X).hom.app ((HomotopyCategory.singleFunctor _ a).obj M') :
           _ ⟶ (HomotopyCategory.singleFunctor _ a).obj M') =
       (HomotopyCategory.singleFunctor _ a).map

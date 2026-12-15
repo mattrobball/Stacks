@@ -39,12 +39,12 @@ universe u
 namespace AlgebraicGeometry.GroupoidScheme
 
 variable {S : Scheme.{u}} {G : Stacks.Groupoids.GroupoidScheme S} {X : Over S}
-  {p : X ⟶ G.objects} (Gr : Restriction G p)
+  {p : X ⟶ G.objects} (Gr : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G p)
 
 /-- The source morphism of a realization of a restriction, read as the source of the chosen
 iterated fibre product. -/
-theorem Restriction.restrictionSource_eq :
-    AlgebraicGeometry.restrictionSource G p =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.restrictionSource_eq :
+    Stacks.AlgebraicGeometry.restrictionSource G p =
       eqToHom Gr.arrows_eq.symm ≫ Gr.groupoid.source ≫ eqToHom Gr.objects_eq := by
   rw [Gr.source_eq]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, eqToHom_trans,
@@ -52,8 +52,8 @@ theorem Restriction.restrictionSource_eq :
 
 /-- The target morphism of a realization of a restriction, read as the target of the chosen
 iterated fibre product. -/
-theorem Restriction.restrictionTarget_eq :
-    AlgebraicGeometry.restrictionTarget G p =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.restrictionTarget_eq :
+    Stacks.AlgebraicGeometry.restrictionTarget G p =
       eqToHom Gr.arrows_eq.symm ≫ Gr.groupoid.target ≫ eqToHom Gr.objects_eq := by
   rw [Gr.target_eq]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, eqToHom_trans,
@@ -61,25 +61,25 @@ theorem Restriction.restrictionTarget_eq :
 
 /-- The projection to the ambient arrow scheme of a realization of a restriction, read as the
 projection of the chosen iterated fibre product. -/
-theorem Restriction.restrictionArrowsToArrows_eq :
-    AlgebraicGeometry.restrictionArrowsToArrows G p =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.restrictionArrowsToArrows_eq :
+    Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
       eqToHom Gr.arrows_eq.symm ≫ Gr.hom.mapArrows := by
   rw [Gr.mapArrows_eq]
   simp only [← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
 
 /-- The source of a realization of a restriction, transported to the source of the chosen
 iterated fibre product. -/
-theorem Restriction.source_comp_eqToHom :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.source_comp_eqToHom :
     Gr.groupoid.source ≫ eqToHom Gr.objects_eq =
-      eqToHom Gr.arrows_eq ≫ AlgebraicGeometry.restrictionSource G p := by
+      eqToHom Gr.arrows_eq ≫ Stacks.AlgebraicGeometry.restrictionSource G p := by
   rw [Gr.restrictionSource_eq]
   simp only [← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
 
 /-- The target of a realization of a restriction, transported to the target of the chosen
 iterated fibre product. -/
-theorem Restriction.target_comp_eqToHom :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.target_comp_eqToHom :
     Gr.groupoid.target ≫ eqToHom Gr.objects_eq =
-      eqToHom Gr.arrows_eq ≫ AlgebraicGeometry.restrictionTarget G p := by
+      eqToHom Gr.arrows_eq ≫ Stacks.AlgebraicGeometry.restrictionTarget G p := by
   rw [Gr.restrictionTarget_eq]
   simp only [← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
 
@@ -92,7 +92,7 @@ theorem Restriction.target_comp_eqToHom :
 
 /-- **The identity of a realization of a restriction** is the identity arrow of the chosen
 iterated fibre product. -/
-theorem Restriction.identity_eq :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.identity_eq :
     Gr.groupoid.identity =
       eqToHom Gr.objects_eq ≫ restrictionIdentity G p ≫ eqToHom Gr.arrows_eq.symm := by
   have hsrc : Gr.groupoid.identity ≫ Gr.groupoid.source ≫ eqToHom Gr.objects_eq =
@@ -120,10 +120,10 @@ theorem Restriction.identity_eq :
 
 /-- **The inverse of a realization of a restriction** is the inverse of the chosen iterated fibre
 product. -/
-theorem Restriction.inverse_eq :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.inverse_eq :
     Gr.groupoid.inverse =
       eqToHom Gr.arrows_eq ≫ restrictionInverse G p ≫ eqToHom Gr.arrows_eq.symm := by
-  have hinv := AlgebraicGeometry.groupoidHom_map_inverse Gr.hom
+  have hinv := Stacks.AlgebraicGeometry.groupoidHom_map_inverse Gr.hom
   have hsrc : Gr.groupoid.inverse ≫ Gr.groupoid.source ≫ eqToHom Gr.objects_eq =
       Gr.groupoid.target ≫ eqToHom Gr.objects_eq := by
     rw [← Category.assoc, Gr.groupoid.source_inverse]
@@ -149,27 +149,27 @@ theorem Restriction.inverse_eq :
 
 /-- The comparison of the schemes of composable pairs: that of a realization of a restriction with
 that of the chosen iterated fibre product. -/
-def Restriction.composablesComparison :
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.composablesComparison :
     pullback Gr.groupoid.source Gr.groupoid.target ⟶ restrictionComposablePairs G p :=
-  pullback.map Gr.groupoid.source Gr.groupoid.target (AlgebraicGeometry.restrictionSource G p)
-    (AlgebraicGeometry.restrictionTarget G p) (eqToHom Gr.arrows_eq) (eqToHom Gr.arrows_eq)
+  pullback.map Gr.groupoid.source Gr.groupoid.target (Stacks.AlgebraicGeometry.restrictionSource G p)
+    (Stacks.AlgebraicGeometry.restrictionTarget G p) (eqToHom Gr.arrows_eq) (eqToHom Gr.arrows_eq)
     (eqToHom Gr.objects_eq) Gr.source_comp_eqToHom Gr.target_comp_eqToHom
 
 /-- The comparison of composable pairs commutes with the first projection. -/
-theorem Restriction.composablesComparison_comp_fst :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.composablesComparison_comp_fst :
     Gr.composablesComparison ≫ composablePairsFst G p =
       pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq :=
   pullback.lift_fst _ _ _
 
 /-- The comparison of composable pairs commutes with the second projection. -/
-theorem Restriction.composablesComparison_comp_snd :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.composablesComparison_comp_snd :
     Gr.composablesComparison ≫ composablePairsSnd G p =
       pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq :=
   pullback.lift_snd _ _ _
 
 /-- The composition of a realization of a restriction is the composite of the two projections of
 its scheme of composable pairs. -/
-theorem Restriction.comp_eq_compose :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.comp_eq_compose :
     Gr.groupoid.compose (pullback.fst Gr.groupoid.source Gr.groupoid.target)
         (pullback.snd Gr.groupoid.source Gr.groupoid.target) pullback.condition =
       Gr.groupoid.comp := by
@@ -183,7 +183,7 @@ theorem Restriction.comp_eq_compose :
 
 /-- **The composition of a realization of a restriction** is the composition of the chosen
 iterated fibre product. -/
-theorem Restriction.comp_eq :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.comp_eq :
     Gr.groupoid.comp =
       Gr.composablesComparison ≫ restrictionComposition G p ≫ eqToHom Gr.arrows_eq.symm := by
   have w' : ((pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows) ≫
@@ -191,21 +191,21 @@ theorem Restriction.comp_eq :
         Gr.hom.mapArrows) ≫ G.target) := by
     simp only [Category.assoc, Gr.hom.map_source, Gr.hom.map_target]
     simp only [← Category.assoc, pullback.condition]
-  have w₀ : (composablePairsFst G p ≫ AlgebraicGeometry.restrictionArrowsToArrows G p) ≫
+  have w₀ : (composablePairsFst G p ≫ Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p) ≫
       G.source = (composablePairsSnd G p ≫
-        AlgebraicGeometry.restrictionArrowsToArrows G p) ≫ G.target := by
+        Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p) ≫ G.target := by
     rw [Category.assoc, Category.assoc,
-      ← AlgebraicGeometry.GroupoidScheme.restriction_condition,
-      AlgebraicGeometry.GroupoidScheme.restriction_condition',
+      ← Stacks.AlgebraicGeometry.GroupoidScheme.restriction_condition,
+      Stacks.AlgebraicGeometry.GroupoidScheme.restriction_condition',
       ← Category.assoc, ← Category.assoc, pullback.condition]
   have hfst : Gr.composablesComparison ≫ composablePairsFst G p ≫
-      AlgebraicGeometry.restrictionArrowsToArrows G p =
+      Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
       pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows := by
     rw [← Category.assoc, Gr.composablesComparison_comp_fst, Category.assoc,
       Gr.restrictionArrowsToArrows_eq]
     simp only [← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
   have hsnd : Gr.composablesComparison ≫ composablePairsSnd G p ≫
-      AlgebraicGeometry.restrictionArrowsToArrows G p =
+      Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
       pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows := by
     rw [← Category.assoc, Gr.composablesComparison_comp_snd, Category.assoc,
       Gr.restrictionArrowsToArrows_eq]
@@ -218,53 +218,53 @@ theorem Restriction.comp_eq :
       pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ Gr.groupoid.target ≫
         eqToHom Gr.objects_eq := by
     rw [← Category.assoc, Gr.groupoid.target_comp, Category.assoc]
-  have hmap : eqToHom Gr.arrows_eq ≫ AlgebraicGeometry.restrictionArrowsToArrows G p =
+  have hmap : eqToHom Gr.arrows_eq ≫ Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
       Gr.hom.mapArrows := by
     rw [Gr.restrictionArrowsToArrows_eq, ← Category.assoc, eqToHom_trans, eqToHom_refl,
       Category.id_comp]
   have key : Gr.groupoid.comp ≫ eqToHom Gr.arrows_eq =
       Gr.composablesComparison ≫ restrictionComposition G p := by
-    refine AlgebraicGeometry.GroupoidScheme.restriction_hom_ext G p _ _ ?_ ?_ ?_
+    refine Stacks.AlgebraicGeometry.GroupoidScheme.restriction_hom_ext G p _ _ ?_ ?_ ?_
     · have hL : (Gr.groupoid.comp ≫ eqToHom Gr.arrows_eq) ≫
-          AlgebraicGeometry.restrictionSource G p =
+          Stacks.AlgebraicGeometry.restrictionSource G p =
           pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq ≫
-            AlgebraicGeometry.restrictionSource G p := by
+            Stacks.AlgebraicGeometry.restrictionSource G p := by
         rw [Category.assoc, ← Gr.source_comp_eqToHom, hcs, Gr.source_comp_eqToHom]
       have hR : (Gr.composablesComparison ≫ restrictionComposition G p) ≫
-          AlgebraicGeometry.restrictionSource G p =
+          Stacks.AlgebraicGeometry.restrictionSource G p =
           pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq ≫
-            AlgebraicGeometry.restrictionSource G p := by
+            Stacks.AlgebraicGeometry.restrictionSource G p := by
         rw [Category.assoc, restrictionComposition_comp_source, ← Category.assoc,
           Gr.composablesComparison_comp_snd, Category.assoc]
       exact hL.trans hR.symm
     · have hL : (Gr.groupoid.comp ≫ eqToHom Gr.arrows_eq) ≫
-          AlgebraicGeometry.restrictionTarget G p =
+          Stacks.AlgebraicGeometry.restrictionTarget G p =
           pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq ≫
-            AlgebraicGeometry.restrictionTarget G p := by
+            Stacks.AlgebraicGeometry.restrictionTarget G p := by
         rw [Category.assoc, ← Gr.target_comp_eqToHom, hct, Gr.target_comp_eqToHom]
       have hR : (Gr.composablesComparison ≫ restrictionComposition G p) ≫
-          AlgebraicGeometry.restrictionTarget G p =
+          Stacks.AlgebraicGeometry.restrictionTarget G p =
           pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ eqToHom Gr.arrows_eq ≫
-            AlgebraicGeometry.restrictionTarget G p := by
+            Stacks.AlgebraicGeometry.restrictionTarget G p := by
         rw [Category.assoc, restrictionComposition_comp_target, ← Category.assoc,
           Gr.composablesComparison_comp_fst, Category.assoc]
       exact hL.trans hR.symm
     · have hL : (Gr.groupoid.comp ≫ eqToHom Gr.arrows_eq) ≫
-          AlgebraicGeometry.restrictionArrowsToArrows G p =
+          Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
           G.compose (pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows)
             (pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows) w' := by
         rw [Category.assoc, hmap]
         refine (congrArg (fun k => k ≫ Gr.hom.mapArrows) Gr.comp_eq_compose.symm).trans ?_
         exact Gr.hom.map_comp _ _ _ pullback.condition w'
       have hR : (Gr.composablesComparison ≫ restrictionComposition G p) ≫
-          AlgebraicGeometry.restrictionArrowsToArrows G p =
+          Stacks.AlgebraicGeometry.restrictionArrowsToArrows G p =
           G.compose (pullback.fst Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows)
             (pullback.snd Gr.groupoid.source Gr.groupoid.target ≫ Gr.hom.mapArrows) w' := by
         rw [Category.assoc, restrictionComposition_comp_arrowsToArrows,
           ← restrictionAmbientComp_eq_compose G p w₀,
-          ← groupoidCompose_precomp G Gr.composablesComparison _ _ w₀
+          ← Stacks.AlgebraicGeometry.groupoidCompose_precomp G Gr.composablesComparison _ _ w₀
             (by rw [hfst, hsnd]; exact w')]
-        exact groupoidCompose_arrow_eq _ _ _ _ _ w' hfst hsnd
+        exact Stacks.AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ _ w' hfst hsnd
       exact hL.trans hR.symm
   rw [← Category.assoc, ← key, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
@@ -274,8 +274,8 @@ namespace AlgebraicGeometry.Space
 
 /-- An isomorphism of algebraic spaces over `S` is finite: its base change along any morphism
 from a chart is that chart itself, with the identity as projection. -/
-theorem isFinite_of_isIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ Z) [IsIso f] : IsFinite B S hS f := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinite_of_isIso (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Y Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ Z) [IsIso f] : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f := by
   intro U hU ξ
   refine ⟨U, 𝟙 U, ξ ≫ inv f, hU, ?_, ?_⟩
   · rw [CategoryTheory.Functor.map_id]
@@ -288,19 +288,19 @@ end AlgebraicGeometry.Space
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry.Space
 
 variable {S : Scheme.{u}}
-  (G : Stacks.Groupoids.GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+  (G : Stacks.Groupoids.GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
-  (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+  (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
     (realizationMap G C hS hU hR hP hX p))
-  (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
+  (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
 
 /-- The open subscheme of the arrow scheme cut out by a splitting is contained in the big fppf
 site: it is the source of a monomorphism into a scheme the site contains. -/
@@ -311,17 +311,17 @@ theorem contains_splittingOpens :
 
 /-- The inclusion of the open cut out by a splitting, read as a morphism of the big fppf site. -/
 def splittingOpensHom :
-    schemeSiteObject C hS (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) ⟶
-      schemeSiteObject C hS hRA :=
-  schemeSiteMap C hS (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) hRA
+    AlgebraicGeometry.Space.schemeSiteObject C hS (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) ⟶
+      AlgebraicGeometry.Space.schemeSiteObject C hS hRA :=
+  AlgebraicGeometry.Space.schemeSiteMap C hS (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) hRA
     (openOverι (AlgebraicGeometry.restrictionArrows G p)
       (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P))
 
 /-- The inclusion of the open cut out by a splitting is an open immersion of schemes. -/
 theorem isOpenImmersion_splittingOpensHom :
-    _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme C S hS).map
+    _root_.AlgebraicGeometry.IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
       (splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P)) := by
-  rw [splittingOpensHom, toScheme_map_schemeSiteMap_eq]
+  rw [splittingOpensHom, AlgebraicGeometry.Space.toScheme_map_schemeSiteMap_eq]
   exact inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion
     (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P).ι)
 
@@ -330,13 +330,13 @@ the space represented by the arrow scheme. -/
 theorem range_splittingOpensHom :
     Subfunctor.range (yoneda.map (splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P)) =
       splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P := by
-  refine Eq.trans (range_yoneda_map_eq_subspaceOfOpens C S hS _
+  refine Eq.trans (AlgebraicGeometry.Space.range_yoneda_map_eq_subspaceOfOpens C S hS _
     (isOpenImmersion_splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P)
-    (show ((BigFppfOver.toScheme C S hS).obj (schemeSiteObject C hS hRA)).Opens from
+    (show ((AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)).Opens from
       splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) ?_) ?_
-  · rw [splittingOpensHom, toScheme_map_schemeSiteMap_eq]
+  · rw [splittingOpensHom, AlgebraicGeometry.Space.toScheme_map_schemeSiteMap_eq]
     exact (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P).range_ι
-  · exact subspaceOfOpens_opensOfOpenSubspace C S hS (schemeSiteObject C hS hRA)
+  · exact AlgebraicGeometry.Space.subspaceOfOpens_opensOfOpenSubspace C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)
       (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P)
       (isOpenSubspace_splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P)
 
@@ -344,8 +344,8 @@ theorem range_splittingOpensHom :
 monomorphism. -/
 theorem mono_yoneda_splittingOpensHom :
     Mono (yoneda.map (splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P)) :=
-  mono_of_presheaf_isOpenImmersion
-    ((presheaf_yoneda_map_iff C S hS inferInstance _).2
+  AlgebraicGeometry.Space.mono_of_presheaf_isOpenImmersion
+    ((AlgebraicGeometry.Space.presheaf_yoneda_map_iff C S hS inferInstance _).2
       (isOpenImmersion_splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P))
 
 /-- The inclusion of the open cut out by a splitting, followed by a morphism of the restriction
@@ -354,15 +354,15 @@ private theorem splittingSubfunctor_ι_comp_map
     (f : AlgebraicGeometry.restrictionArrows G p ⟶ X)
     (g : Rs.groupoid.arrows.obj ⟶ Rs.groupoid.objects.obj)
     (hfg : (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫ g =
-      yoneda.map (schemeSiteMap C hS hRA hX f) ≫
+      yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f) ≫
         eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm) :
     (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P).ι ≫
-        yoneda.map (schemeSiteMap C hS hRA hX f) =
+        yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f) =
       P.arrows.fromPreimage (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         (P.arrows.ι ≫ g) ≫ eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs) := by
-  have hsq := Subfunctor.isPullback_preimage
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom P.arrows
-  have hf : yoneda.map (schemeSiteMap C hS hRA hX f) =
+  have hf : yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f) =
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫ g ≫
         eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs) := by
     rw [← Category.assoc, hfg, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
@@ -377,7 +377,7 @@ is the inclusion of the arrows of the splitting followed by the source of the re
 restriction. -/
 theorem splittingSubfunctor_ι_comp_source :
     (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P).ι ≫
-        yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionSource G p)) =
+        yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionSource G p)) =
       P.arrows.fromPreimage
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         (P.arrows.ι ≫ Rs.groupoid.source.hom) ≫
@@ -389,7 +389,7 @@ theorem splittingSubfunctor_ι_comp_source :
 restriction. -/
 theorem splittingSubfunctor_ι_comp_target :
     (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P).ι ≫
-        yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionTarget G p)) =
+        yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionTarget G p)) =
       P.arrows.fromPreimage
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         (P.arrows.ι ≫ Rs.groupoid.target.hom) ≫
@@ -402,10 +402,10 @@ arrow spaces is an isomorphism, being a base change of that identification. -/
 theorem isIso_fromPreimage_restrictionArrowsSpaceIso :
     IsIso (P.arrows.fromPreimage
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom) := by
-  have hsq := Subfunctor.isPullback_preimage
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom P.arrows
   have hiso : (MorphismProperty.isomorphisms
-      ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u))
+      ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u))
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom :=
     (MorphismProperty.isomorphisms.iff _).2 inferInstance
   exact (MorphismProperty.isomorphisms.iff _).1
@@ -418,10 +418,10 @@ private theorem isFinite_splittingOpens_comp
     (f : AlgebraicGeometry.restrictionArrows G p ⟶ X)
     (g : Rs.groupoid.arrows.obj ⟶ Rs.groupoid.objects.obj)
     (hfg : (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P).ι ≫
-        yoneda.map (schemeSiteMap C hS hRA hX f) =
+        yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f) =
       P.arrows.fromPreimage (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         (P.arrows.ι ≫ g) ≫ eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs))
-    (hg : Space.IsFinite C S hS (P.arrows.ι ≫ g)) :
+    (hg : AlgebraicGeometry.Space.IsFinite C S hS (P.arrows.ι ≫ g)) :
     _root_.AlgebraicGeometry.IsFinite
       (openOverι (AlgebraicGeometry.restrictionArrows G p)
           (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) ≫ f).left := by
@@ -429,31 +429,31 @@ private theorem isFinite_splittingOpens_comp
   have : IsIso (P.arrows.fromPreimage
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom) :=
     isIso_fromPreimage_restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs P
-  refine (isFinite_schemeSpaceMap_iff C hS
+  refine (AlgebraicGeometry.Space.isFinite_schemeSpaceMap_iff C hS
     (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) hX _).1 ?_
-  have hfin : Space.IsFinite C S hS
+  have hfin : AlgebraicGeometry.Space.IsFinite C S hS
       ((splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P).ι ≫
-        yoneda.map (schemeSiteMap C hS hRA hX f)) := by
+        yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f)) := by
     rw [hfg]
-    exact isFinite_comp C S hS (isFinite_of_isIso C S hS
+    exact AlgebraicGeometry.Space.isFinite_comp C S hS (AlgebraicGeometry.Space.isFinite_of_isIso C S hS
         (P.arrows.fromPreimage
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom))
-      (isFinite_comp C S hS hg (isFinite_of_isIso C S hS
+      (AlgebraicGeometry.Space.isFinite_comp C S hS hg (AlgebraicGeometry.Space.isFinite_of_isIso C S hS
         (eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs))))
   rw [← range_splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P] at hfin
-  have hsplit : schemeSiteMap C hS
+  have hsplit : AlgebraicGeometry.Space.schemeSiteMap C hS
       (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) hX
       (openOverι (AlgebraicGeometry.restrictionArrows G p)
           (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) ≫ f) =
-      splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P ≫ schemeSiteMap C hS hRA hX f :=
-    schemeSiteMap_comp C hS _ hRA hX _ _
-  change Space.IsFinite C S hS (yoneda.map (schemeSiteMap C hS
+      splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P ≫ AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f :=
+    AlgebraicGeometry.Space.schemeSiteMap_comp C hS _ hRA hX _ _
+  change AlgebraicGeometry.Space.IsFinite C S hS (yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS
     (contains_splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) hX _))
   rw [hsplit, yoneda.map_comp,
-    ← rangeIsoOfMono_hom_ι C S hS
+    ← AlgebraicGeometry.Space.rangeIsoOfMono_hom_ι C S hS
       (yoneda.map (splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P)), Category.assoc]
-  exact isFinite_comp C S hS (isFinite_of_isIso C S hS
-    (rangeIsoOfMono C S hS
+  exact AlgebraicGeometry.Space.isFinite_comp C S hS (AlgebraicGeometry.Space.isFinite_of_isIso C S hS
+    (AlgebraicGeometry.Space.rangeIsoOfMono C S hS
       (yoneda.map (splittingOpensHom G C hS hU hR hP hX p hA hB hRA Rs P))).hom) hfin
 
 /-- **The source morphism of a splitting, read on the arrow scheme of the restriction, is
@@ -536,7 +536,7 @@ theorem splittingTarget_comp_eqToHom :
 /-- The comparison of the composable pairs of the open cut out by a splitting with the composable
 pairs of the chosen iterated fibre product. -/
 def splittingComposables :
-    pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
+    Limits.pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
         (splittingTarget G C hS hU hR hP hX p hA hB hRA Rs P Gr) ⟶
       restrictionComposablePairs G p :=
   pullback.map _ _ (AlgebraicGeometry.restrictionSource G p)
@@ -572,13 +572,13 @@ include hCP in
 /-- The composite of a composable pair of arrows of the open cut out by a splitting lies in that
 open. -/
 theorem mem_splittingOpens_composition
-    (x : (pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
+    (x : (Limits.pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
       (splittingTarget G C hS hU hR hP hX p hA hB hRA Rs P Gr)).left) :
     (splittingComposables G C hS hU hR hP hX p hA hB hRA Rs P Gr ≫
         restrictionComposition G p).left.base x ∈
       splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P := by
   have hfst := congrArg
-    (fun k : pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
+    (fun k : Limits.pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
       (splittingTarget G C hS hU hR hP hX p hA hB hRA Rs P Gr) ⟶
         AlgebraicGeometry.restrictionArrows G p => k.left.base x)
     (show splittingComposables G C hS hU hR hP hX p hA hB hRA Rs P Gr ≫
@@ -589,7 +589,7 @@ theorem mem_splittingOpens_composition
             (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) from
       pullback.lift_fst _ _ _)
   have hsnd := congrArg
-    (fun k : pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
+    (fun k : Limits.pullback (splittingSource G C hS hU hR hP hX p hA hB hRA Rs P Gr)
       (splittingTarget G C hS hU hR hP hX p hA hB hRA Rs P Gr) ⟶
         AlgebraicGeometry.restrictionArrows G p => k.left.base x)
     (show splittingComposables G C hS hU hR hP hX p hA hB hRA Rs P Gr ≫
@@ -807,10 +807,10 @@ theorem restrictionTarget_apply (r : Gr.groupoid.arrows.left) :
 /-- The point of the object space of the realized restriction carried by a point of the object
 scheme of a realization of the restriction. -/
 def derealizedObjectPoint (x : Gr.groupoid.objects.left) :
-    Space.points C S hS Rs.groupoid.objects.obj :=
-  Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hX))
+    AlgebraicGeometry.Space.points C S hS Rs.groupoid.objects.obj :=
+  AlgebraicGeometry.Space.pointsMap C S hS (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hX))
     (eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm)
-    ((pointsEquivScheme C S hS (schemeSiteObject C hS hX)).symm
+    ((AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hX)).symm
       ((eqToHom Gr.objects_eq).left.base x))
 
 /-- A morphism of the arrow scheme of the restriction that is carried by the identification of
@@ -820,41 +820,41 @@ private theorem pointsMap_restrictionArrowsSpaceIso
     (f : AlgebraicGeometry.restrictionArrows G p ⟶ X)
     (g : Rs.groupoid.arrows.obj ⟶ Rs.groupoid.objects.obj)
     (hfg : (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫ g =
-      yoneda.map (schemeSiteMap C hS hRA hX f) ≫
+      yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f) ≫
         eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm)
     (r : Gr.groupoid.arrows.left) (x : Gr.groupoid.objects.left)
     (hf : f.left.base ((eqToHom Gr.arrows_eq).left.base r) = (eqToHom Gr.objects_eq).left.base x) :
-    Space.pointsMap C S hS Rs.groupoid.arrows.obj g
-        (Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
+    AlgebraicGeometry.Space.pointsMap C S hS Rs.groupoid.arrows.obj g
+        (AlgebraicGeometry.Space.pointsMap C S hS (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hRA))
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom
-          ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm
+          ((AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)).symm
             ((eqToHom Gr.arrows_eq).left.base r))) =
       derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x := by
-  have hkey : Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
-      (yoneda.map (schemeSiteMap C hS hRA hX f))
-      ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm
+  have hkey : AlgebraicGeometry.Space.pointsMap C S hS (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hRA))
+      (yoneda.map (AlgebraicGeometry.Space.schemeSiteMap C hS hRA hX f))
+      ((AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)).symm
         ((eqToHom Gr.arrows_eq).left.base r)) =
-      (pointsEquivScheme C S hS (schemeSiteObject C hS hX)).symm
+      (AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hX)).symm
         ((eqToHom Gr.objects_eq).left.base x) := by
-    have hz := pointsToScheme_pointsEquivScheme_symm C hS (schemeSiteObject C hS hRA)
+    have hz := pointsToScheme_pointsEquivScheme_symm C hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)
       ((eqToHom Gr.arrows_eq).left.base r)
     refine (Equiv.eq_symm_apply _).2 ?_
-    change Space.pointsToScheme C S hS (schemeSiteObject C hS hX) _ = _
-    rw [pointsToScheme_pointsMap_yoneda, toScheme_map_schemeSiteMap_eq]
+    change AlgebraicGeometry.Space.pointsToScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hX) _ = _
+    rw [AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, AlgebraicGeometry.Space.toScheme_map_schemeSiteMap_eq]
     exact (congrArg (fun t : (AlgebraicGeometry.restrictionArrows G p).left => f.left.base t)
       hz).trans hf
-  refine Eq.trans ?_ (congrArg (Space.pointsMap C S hS
-    (yoneda.obj (schemeSiteObject C hS hX))
+  refine Eq.trans ?_ (congrArg (AlgebraicGeometry.Space.pointsMap C S hS
+    (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hX))
     (eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm)) hkey)
-  rw [← Space.pointsMap_comp_apply, ← Space.pointsMap_comp_apply, hfg]
+  rw [← AlgebraicGeometry.Space.pointsMap_comp_apply, ← AlgebraicGeometry.Space.pointsMap_comp_apply, hfg]
 
 /-- The source of a point of the arrow scheme, read in the realized restriction. -/
 theorem pointsMap_source_restrictionArrowsSpaceIso (r : Gr.groupoid.arrows.left)
     (x : Gr.groupoid.objects.left) (hrs : Gr.groupoid.source.left.base r = x) :
-    Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.source.hom
-        (Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
+    AlgebraicGeometry.Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.source.hom
+        (AlgebraicGeometry.Space.pointsMap C S hS (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hRA))
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom
-          ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm
+          ((AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)).symm
             ((eqToHom Gr.arrows_eq).left.base r))) =
       derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x :=
   pointsMap_restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs Gr _ _
@@ -864,10 +864,10 @@ theorem pointsMap_source_restrictionArrowsSpaceIso (r : Gr.groupoid.arrows.left)
 /-- The target of a point of the arrow scheme, read in the realized restriction. -/
 theorem pointsMap_target_restrictionArrowsSpaceIso (r : Gr.groupoid.arrows.left)
     (x : Gr.groupoid.objects.left) (hrt : Gr.groupoid.target.left.base r = x) :
-    Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.target.hom
-        (Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
+    AlgebraicGeometry.Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.target.hom
+        (AlgebraicGeometry.Space.pointsMap C S hS (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hRA))
           (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom
-          ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm
+          ((AlgebraicGeometry.Space.pointsEquivScheme C S hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)).symm
             ((eqToHom Gr.arrows_eq).left.base r))) =
       derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x :=
   pointsMap_restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs Gr _ _
@@ -880,13 +880,13 @@ contains every arrow with both endpoints at the point carried by a point `x` of 
 scheme, then the open of the arrow scheme it cuts out is a strong splitting of every realization
 of the restriction over `x`. -/
 theorem isStronglySplitAt_of_contains_arrows (x : Gr.groupoid.objects.left)
-    (hcontains : ∀ r : Space.points C S hS Rs.groupoid.arrows.obj,
-      Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.source.hom r =
+    (hcontains : ∀ r : AlgebraicGeometry.Space.points C S hS Rs.groupoid.arrows.obj,
+      AlgebraicGeometry.Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.source.hom r =
           derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x ∧
-        Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.target.hom r =
+        AlgebraicGeometry.Space.pointsMap C S hS Rs.groupoid.arrows.obj Rs.groupoid.target.hom r =
           derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x →
-      ∃ q : Space.points C S hS P.arrows.toFunctor,
-        Space.pointsMap C S hS P.arrows.toFunctor P.arrows.ι q = r) :
+      ∃ q : AlgebraicGeometry.Space.points C S hS P.arrows.toFunctor,
+        AlgebraicGeometry.Space.pointsMap C S hS P.arrows.toFunctor P.arrows.ι q = r) :
     IsStronglySplitAt Gr.groupoid x := by
   refine ⟨{ splittingOpenFiniteSubgroupoid G C hS hU hR hP hX p hA hB hRA Rs P hCP Gr with
     contains_stabilizer := ?_ }⟩
@@ -894,7 +894,7 @@ theorem isStronglySplitAt_of_contains_arrows (x : Gr.groupoid.objects.left)
   have hmem : (eqToHom Gr.arrows_eq).left.base r ∈
       splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P := by
     refine (mem_splittingOpens_iff_of_eq G C hS hU hR hP hX p hA hB hRA Rs P
-      (pointsToScheme_pointsEquivScheme_symm C hS (schemeSiteObject C hS hRA)
+      (pointsToScheme_pointsEquivScheme_symm C hS (AlgebraicGeometry.Space.schemeSiteObject C hS hRA)
         ((eqToHom Gr.arrows_eq).left.base r))).2 ?_
     obtain ⟨q, hq⟩ := hcontains _
       ⟨pointsMap_source_restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs Gr r x hrs,

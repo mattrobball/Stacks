@@ -45,24 +45,26 @@ supported away from `U`. This is clause (b) of Stacks 085N on `X`, from the char
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Restriction to an étale scheme chart carries an epimorphism of quasi-coherent `𝒪_X`-modules
 to an epimorphism.** -/
 theorem epi_restrictToChartFunctor_map {M N : Modules.{u, u} B S hS X.obj X.property} (p : M ⟶ N)
-    [hp : Epi p] (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    [hp : Epi p] (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (W : SmallEtale B S hS X.obj) :
     Epi ((restrictToChartFunctor B S hS X.property W).map p) := by
   let J := Opens.grothendieckTopology (etaleChartScheme B S hS W)
@@ -77,7 +79,7 @@ theorem epi_restrictToChartFunctor_map {M N : Modules.{u, u} B S hS X.obj X.prop
     PresheafOfModules.pushforward.{u} (chartRestrictionRingHom B S hS X.property W)
   have hg : Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf _).map (F₁.map p)) := by
     refine ⟨fun {O} s x hx => ?_⟩
-    obtain ⟨_, ⟨O', hO' : IsAffineOpen O', rfl⟩, hxO', hO'O⟩ :=
+    obtain ⟨_, ⟨O', hO' : AlgebraicGeometry.IsAffineOpen O', rfl⟩, hxO', hO'O⟩ :=
       (etaleChartScheme B S hS W).isBasis_affineOpens.exists_subset_of_mem_open hx O.is_open'
     obtain ⟨m, hm⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite p hp hM hN
       ((chartOpens B S hS W).obj O') hO'
@@ -135,8 +137,8 @@ variable (M : Modules.{u, u} B S hS X.obj X.property) (ℱ : M.Submodule)
 /-- **The support of `(M/ℱ)|_W` is contained in that of the quotient by a chart-level submodule
 `ℱ'` which `ℱ|_W` contains**, that is, which an identification `e : A ≅ M|_W` carries into the
 image of `ℱ|_W ⟶ M|_W`. -/
-theorem supp_restrictToChart_cokernel_subset (hM : M.IsQuasicoherentOnSite)
-    (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite) (W : SmallEtale B S hS X.obj)
+theorem supp_restrictToChart_cokernel_subset (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hℱ : (Stacks.SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)) (W : SmallEtale B S hS X.obj)
     {A : SheafOfModules.{u} (etaleChartScheme B S hS W).ringCatSheaf}
     (e : A ≅ restrictToChart B S hS X.property M W) (ℱ' : A.Submodule)
     (hcompat : ∀ (O : (TopologicalSpace.Opens (etaleChartScheme B S hS W))ᵒᵖ)
@@ -145,7 +147,7 @@ theorem supp_restrictToChart_cokernel_subset (hM : M.IsQuasicoherentOnSite)
           (imageSubmodule ((restrictToChartFunctor B S hS X.property W).map ℱ.ι)).obj O) :
     SheafOfModules.supp (restrictToChart B S hS X.property (cokernel ℱ.ι) W) ⊆
       SheafOfModules.supp (cokernel ℱ'.ι) := by
-  have hQ : (cokernel ℱ.ι).IsQuasicoherentOnSite :=
+  have hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel ℱ.ι)) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property _ _ hℱ hM ℱ.ι
   let r := (restrictToChartFunctor B S hS X.property W).map (cokernel.π ℱ.ι)
   have hr : Epi r := epi_restrictToChartFunctor_map (cokernel.π ℱ.ι) hM hQ W
@@ -168,8 +170,8 @@ chart of `X`, `ℱ ⊆ M` a quasi-coherent submodule of a quasi-coherent `𝒪_X
 submodule of a module `A` on the chart scheme identified with `M|_W` by `e`, which `e` carries into
 the image of `ℱ|_W ⟶ M|_W` (the chart compatibility `ℱ' ⊆ ℱ|_W`).  If the support of `A/ℱ'` misses
 an open `V` of the chart whose image covers `U`, then the support of `M/ℱ` misses `U`. -/
-theorem disjoint_supportOfSheaf_cokernel_of_chart (hM : M.IsQuasicoherentOnSite)
-    (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite) (W : SmallEtale B S hS X.obj)
+theorem disjoint_supportOfSheaf_cokernel_of_chart (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hℱ : (Stacks.SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)) (W : SmallEtale B S hS X.obj)
     {A : SheafOfModules.{u} (etaleChartScheme B S hS W).ringCatSheaf}
     (e : A ≅ restrictToChart B S hS X.property M W) (ℱ' : A.Submodule)
     (hcompat : ∀ (O : (TopologicalSpace.Opens (etaleChartScheme B S hS W))ᵒᵖ)
@@ -185,7 +187,7 @@ theorem disjoint_supportOfSheaf_cokernel_of_chart (hM : M.IsQuasicoherentOnSite)
       W.obj.hom ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj W)).symm t) = x) :
     Disjoint (supportOfSheaf B S hS X.obj
       ((SheafOfModules.toSheaf (structureRingSheaf B S hS X)).obj (cokernel ℱ.ι))) U := by
-  have hQ : (cokernel ℱ.ι).IsQuasicoherentOnSite :=
+  have hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel ℱ.ι)) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property _ _ hℱ hM ℱ.ι
   refine Set.disjoint_right.2 fun x hxU hx => ?_
   obtain ⟨t, htV, rfl⟩ := hUV x hxU
@@ -203,9 +205,9 @@ theorem RelativeProjSituation.disjoint_supportOfSheaf_cokernel_of_point
     (s : RelativeProjSituation.{u, u}) {T : BigFppfOver s.site s.base s.containsBase}
     {f : yoneda.obj T ⟶ s.space.obj}
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
-    {d : ℤ} (ℱ : (s.algebra.piece d).Submodule) (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite)
+    {d : ℤ} (ℱ : (s.algebra.piece d).Submodule) (hℱ : (Stacks.SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules))
     {A : SheafOfModules.{u}
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T).ringCatSheaf}
     (e : A ≅ restrictToChart s.site s.base s.containsBase s.space.property (s.algebra.piece d)
@@ -234,3 +236,4 @@ theorem RelativeProjSituation.disjoint_supportOfSheaf_cokernel_of_point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

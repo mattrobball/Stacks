@@ -83,17 +83,19 @@ projection `π'`, which is the un-enlarged one precomposed with the canonical eq
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- **The comparison 1-morphism of the square of Section 78.21 is an equivalence over the big
@@ -102,7 +104,7 @@ fppf site.** It is fully faithful and locally essentially surjective on fibres, 
 `AlgebraicGeometry.Stack.isEquivalenceOver_functorialityTwoFibreProduct` turns the two into a
 quasi-inverse over the site with vertical unit and counit. -/
 theorem isEquivalenceOver_auxQuotientComparison (φ : Hom G G') :
-    Nonempty (Functor.IsEquivalenceOver (quotientStack (auxGroupoid φ)).p
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (quotientStack (auxGroupoid φ)).p
       (functorialityTwoFibreProduct φ) (auxQuotientComparison φ)) :=
   have := auxQuotientComparison_full φ
   have := auxQuotientComparison_faithful φ
@@ -118,7 +120,7 @@ quotient category of 2-commutative squares over the cospan `([φ], π')` in the 
 in groupoids over the big fppf site. The full statement of Stacks 04Y4, with the 2-fibre product
 in the sense of Stacks 003Q, is `AlgebraicGeometry.Stack.isFinalTwoCommSq_auxQuotientSquare`. -/
 noncomputable def isTwoFibreProduct_auxQuotientSquare (φ : Hom G G') :
-    Bicategory.IsTwoFibreProduct (auxQuotientSquare φ) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (auxQuotientSquare φ) :=
   isTwoFibreProduct_auxQuotientSquare_of φ (auxQuotientComparison_full φ)
     (auxQuotientComparison_faithful φ) (locallyEssSurjOnFibers_auxQuotientComparison φ)
 
@@ -152,7 +154,7 @@ terminal object of the quotient category of squares. -/
 @[stacks 04Y4 "the 2-commutative square of Section 78.21 and the identification of the \
 quotient stack of the auxiliary groupoid with the 2-fibre product of the cospan"]
 noncomputable def isFinalTwoCommSq_auxQuotientSquare (φ : Hom G G') :
-    Bicategory.IsFinalTwoCommSq (auxQuotientSquare φ) :=
+    CategoryTheory.Bicategory.IsFinalTwoCommSq (auxQuotientSquare φ) :=
   isFinalTwoCommSq_of_isTwoFibreProduct_of_isStackInGroupoids
     (h₀ := (Bicategory.InducedBicategory.mkHom (quotientStackMap φ) :
       quotientStackInGroupoids G ⟶ quotientStackInGroupoids G'))
@@ -163,3 +165,4 @@ noncomputable def isFinalTwoCommSq_auxQuotientSquare (φ : Hom G G') :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

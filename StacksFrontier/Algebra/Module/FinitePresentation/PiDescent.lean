@@ -33,9 +33,11 @@ idempotent).
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 namespace Module.FinitePresentation
+open scoped _root_.Module _root_.Module.FinitePresentation
 
 variable {ι : Type*} [Finite ι] (Bi : ι → Type*) [∀ i, CommRing (Bi i)]
 
@@ -122,3 +124,4 @@ theorem of_forall_bijective_liftBaseChange_pi (A : Type*) [CommRing A] (M : Type
   exact Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat f hbc
 
 end Module.FinitePresentation
+end Stacks

@@ -47,6 +47,7 @@ Then **Taylor's formula for the derivation**: for the coordinate functionals
 * [Stacks Project, Lemma 60.6.9, Tag 07HW](https://stacks.math.columbia.edu/tag/07HW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,15 +57,16 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline StratifiedDescent
+open Crystalline _root_.Crystalline StratifiedDescent
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -157,7 +159,7 @@ theorem levelRed_envDOfLevels (a : levelRingLimit S ((wholeSpaceSystem S hp).obj
 /-- `p^{N + e}` vanishes in `Γ(T_e, 𝒪)`, as the reduction of `D`. -/
 theorem levelRed_pow (e : ℕ) :
     levelRed hp e
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : envD S hp) =
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : envD S hp) =
         0 := by
   have h := envLevelMap_pow hp 0 e
   rwa [← levelRed_wsCompletionMap, map_natCast] at h
@@ -528,7 +530,7 @@ abbrev wholeSpaceTaylorData :
         TaylorExpansion.theta_apply, smul_eq_mul, mul_comm]
       rfl
   p := S.p
-  nil e := _root_.Crystalline.uniformLevel (affineSituation S hp) + e
+  nil e := uniformLevel (affineSituation S hp) + e
   nil_one e := by
     have h := envLevelMap_pow hp 1 e
     rw [map_natCast, Nat.cast_pow] at h
@@ -561,7 +563,7 @@ omit [IsAffine S.X] [IsAffine S.S.scheme] in
 theorem exists_eq_wsCompletionMap_add (x : envD S hp) (k : ℕ) :
     ∃ (y : wsEnvelope hp 0) (z : envD S hp),
       x = wsCompletionMap hp 0 y + ((S.p ^ k : ℕ) : envD S hp) * z := by
-  obtain ⟨y, hy⟩ := _root_.Crystalline.surjective_mk_algebraMap (R := wsEnvelope hp 0) S.p k
+  obtain ⟨y, hy⟩ := surjective_mk_algebraMap (R := wsEnvelope hp 0) S.p k
     (Ideal.Quotient.mk _ x)
   have h := Ideal.Quotient.eq.mp hy
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton'] at h
@@ -633,7 +635,7 @@ theorem pairCoord_pairDerivation (c : wholeSpaceIndex S hp) (f : pairRing hp) :
     exact neg_add_cancel _
   have hx : Φ f = 0 := eq_of_levelRed_eq hp fun e ↦ by
     obtain ⟨y, z, rfl⟩ := exists_eq_wsCompletionMap_add hp f
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+      (uniformLevel (affineSituation S hp) + e)
     rw [map_add, h0, zero_add, ← nsmul_eq_mul, map_nsmul, nsmul_eq_mul, map_mul, levelRed_pow,
       zero_mul, map_zero]
   exact eq_neg_of_add_eq_zero_left ((hΦ f).symm.trans hx)
@@ -643,3 +645,5 @@ end Derivation
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

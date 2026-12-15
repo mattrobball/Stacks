@@ -71,6 +71,7 @@ spaces.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open Set TopologicalSpace
@@ -517,3 +518,4 @@ theorem exists_universal_quasiSober :
 
 end Soberification
 
+end Stacks

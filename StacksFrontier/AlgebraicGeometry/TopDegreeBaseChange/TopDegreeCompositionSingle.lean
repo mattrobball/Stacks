@@ -24,7 +24,7 @@ the homotopy-category lemmas it rests on are restated in degree `n` for the same
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 
 universe u
@@ -42,7 +42,7 @@ variable {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C
 `HomologicalComplex.singleMapHomologicalComplex`. -/
 theorem mapHomotopyCategorySingleFunctor_hom_app_of_degree (T : C₁ ⥤ C₂) [T.Additive] (n : ℤ)
     (M : C₁) :
-    (T.mapHomotopyCategorySingleFunctor n).hom.app M =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).hom.app M =
       (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) n).hom.app M) := by
   have h1 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₁ n).hom.app M = 𝟙 _ := rfl
@@ -50,7 +50,7 @@ theorem mapHomotopyCategorySingleFunctor_hom_app_of_degree (T : C₁ ⥤ C₂) [
       ((CochainComplex.singleFunctor C₁ n).obj M) = 𝟙 _ := rfl
   have h3 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₂ n).inv.app (T.obj M)
       = 𝟙 _ := rfl
-  dsimp only [Functor.mapHomotopyCategorySingleFunctor]
+  dsimp only [CategoryTheory.Functor.mapHomotopyCategorySingleFunctor]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.associator_inv_app, Iso.symm_hom, h1, h2, h3]
@@ -95,15 +95,15 @@ theorem mapHomotopyCategoryCompIso_hom_app_single_comp_of_degree (e : F ⋙ G �
     (M : C₁) :
     (Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).hom.app
         ((HomotopyCategory.singleFunctor C₁ n).obj M) ≫
-      (H.mapHomotopyCategorySingleFunctor n).hom.app M =
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor H n)).hom.app M =
     (G.mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((F.mapHomotopyCategorySingleFunctor n).hom.app M) ≫
-      (G.mapHomotopyCategorySingleFunctor n).hom.app (F.obj M) ≫
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor F n)).hom.app M) ≫
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor G n)).hom.app (F.obj M) ≫
       (HomotopyCategory.singleFunctor C₃ n).map (e.hom.app M) := by
   have hcomp : (G.mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((F.mapHomotopyCategorySingleFunctor n).hom.app M) ≫
-      (G.mapHomotopyCategorySingleFunctor n).hom.app (F.obj M) =
-      ((F ⋙ G).mapHomotopyCategorySingleFunctor n).hom.app M := by
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor F n)).hom.app M) ≫
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor G n)).hom.app (F.obj M) =
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (F ⋙ G) n)).hom.app M := by
     rw [mapHomotopyCategorySingleFunctor_hom_app_of_degree F n M,
       mapHomotopyCategorySingleFunctor_hom_app_of_degree G n (F.obj M),
       mapHomotopyCategorySingleFunctor_hom_app_of_degree (F ⋙ G) n M]
@@ -112,7 +112,7 @@ theorem mapHomotopyCategoryCompIso_hom_app_single_comp_of_degree (e : F ⋙ G �
         (HomologicalComplex.singleMapHomologicalComplex_hom_app_comp (ComplexShape.up ℤ) F G n M))
   rw [reassoc_of% hcomp, mapHomotopyCategorySingleFunctor_hom_app_of_degree (F ⋙ G) n M,
     mapHomotopyCategorySingleFunctor_hom_app_of_degree H n M]
-  have hq := Functor.mapHomotopyCategoryCompIso_hom_app_quotient e
+  have hq := CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_quotient e
     ((CochainComplex.singleFunctor C₁ n).obj M)
   have hs : (HomotopyCategory.singleFunctor C₃ n).map (e.hom.app M) =
       (HomotopyCategory.quotient C₃ (ComplexShape.up ℤ)).map
@@ -151,13 +151,13 @@ theorem derivedPullbackCompIsoCanonical_hom_app_comp_derivedToOrdinaryPullbackSi
   have hnatI := (derivedPullbackCompIsoCanonical a b).hom.naturality
     ((singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Z)) d).hom.app M)
   have hnatC := (derivedPullbackComparison a).naturality
-    ((Functor.mapHomotopyCategorySingleFunctor (modulePullback b) d).hom.app M)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback b) d).hom.app M)
   have hkey : Qh.map ((pullbackOnHomotopyCompIso a b).hom.app
         ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Z)) d).obj M)) ≫
-      Qh.map (((modulePullback (a ≫ b)).mapHomotopyCategorySingleFunctor d).hom.app M) =
+      Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback (a ≫ b)) d)).hom.app M) =
     Qh.map (((modulePullback a).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((modulePullback b).mapHomotopyCategorySingleFunctor d).hom.app M)) ≫
-      Qh.map (((modulePullback a).mapHomotopyCategorySingleFunctor d).hom.app
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback b) d)).hom.app M)) ≫
+      Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback a) d)).hom.app
         ((modulePullback b).obj M)) ≫
       Qh.map ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
         ((Stacks.DerivedPullback.Composition.modulePullbackComp a b).hom.app M)) := by

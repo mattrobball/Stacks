@@ -29,15 +29,17 @@ locus of `β⁻¹ D` and the exceptional divisor. This is condition `(H)` of the
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section PointTopology
 
@@ -53,16 +55,16 @@ coincidence locus of `β⁻¹ D` and `β⁻¹(D ∩ ∂⁽ᴹ⁾)`.
 
 The integer `M` comes from the Nullstellensatz on `Ō`, and the conclusion is
 `AlgebraicGeometry.Space.mem_coincidenceLocus_or_of_mem_closure` on the inverse image of `Ō`. -/
-theorem exists_mem_coincidenceLocus_or_of_isBlowupAlong (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_mem_coincidenceLocus_or_of_isBlowupAlong (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (π : X ⟶ Y)
-    (Ob : ClosedSubspaces B S hS (pullback π.hom π.hom))
+    (Ob : ClosedSubspaces B S hS (Limits.pullback π.hom π.hom))
     (hObN : IsNoetherian B S hS hZ Ob.val.toFunctor) (D Yb : ClosedSubspaces B S hS X.obj)
     (H1 : ∀ w ∈ subspacePointSet B S hS _ Ob.val,
       pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ subspacePointSet B S hS X.obj D.val →
       pointsMap B S hS _ (pullback.snd π.hom π.hom) w ∈ subspacePointSet B S hS X.obj D.val →
       pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ subspacePointSet B S hS X.obj Yb.val ∧
         pointsMap B S hS _ (pullback.snd π.hom π.hom) w ∈ subspacePointSet B S hS X.obj Yb.val)
-    {O A : Set (points B S hS (pullback π.hom π.hom))} (hA : IsOpen A)
+    {O A : Set (points B S hS (Limits.pullback π.hom π.hom))} (hA : IsOpen A)
     (hOA : O = subspacePointSet B S hS _ Ob.val ∩ A)
     (hO₁ : ∀ w ∈ O, pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∉
       subspacePointSet B S hS X.obj D.val)
@@ -72,7 +74,7 @@ theorem exists_mem_coincidenceLocus_or_of_isBlowupAlong (hZ : B.Contains (⊤_ S
       IsBlowupAlong B S hS (schemeTheoreticIntersection B S hS X.obj X.property D
         (infinitesimalNeighbourhood B S hS X Yb M)) β →
       ∀ {P' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS P')
-        (_ : IsNoetherian B S hS hZ P') (c₁ c₂ : P' ⟶ X'.obj) (ρ : P' ⟶ pullback π.hom π.hom),
+        (_ : IsNoetherian B S hS hZ P') (c₁ c₂ : P' ⟶ X'.obj) (ρ : P' ⟶ Limits.pullback π.hom π.hom),
         ρ ≫ pullback.fst π.hom π.hom = c₁ ≫ β.hom → ρ ≫ pullback.snd π.hom π.hom = c₂ ≫ β.hom →
       ∀ w' : points B S hS P', pointsMap B S hS P' ρ w' ∈ subspacePointSet B S hS _ Ob.val →
         w' ∈ closure (pointsMap B S hS P' ρ ⁻¹' O) →
@@ -131,7 +133,7 @@ theorem exists_mem_coincidenceLocus_or_of_isBlowupAlong (hZ : B.Contains (⊤_ S
   let c₁' : WS ⟶ X' := ObjectProperty.homMk (Wc.val.ι ≫ c₁)
   let c₂' : WS ⟶ X' := ObjectProperty.homMk (Wc.val.ι ≫ c₂)
   let κ : WS ⟶ ObS := ObjectProperty.homMk (Ob.val.fromPreimage ρ)
-  have hκ : ∀ (c : P' ⟶ X'.obj) (pr : pullback π.hom π.hom ⟶ X.obj), ρ ≫ pr = c ≫ β.hom →
+  have hκ : ∀ (c : P' ⟶ X'.obj) (pr : Limits.pullback π.hom π.hom ⟶ X.obj), ρ ≫ pr = c ≫ β.hom →
       ∀ U x, (Ob.val.ι ≫ pr).app U (κ.hom.app U x) = β.hom.app U ((Wc.val.ι ≫ c).app U x) := by
     intro c pr h U x
     have h' : Ob.val.fromPreimage ρ ≫ Ob.val.ι ≫ pr = (Wc.val.ι ≫ c) ≫ β.hom := by
@@ -190,7 +192,7 @@ theorem exists_mem_coincidenceLocus_or_of_isBlowupAlong (hZ : B.Contains (⊤_ S
       exact ⟨fun h => h.2, fun h => ⟨hrange.subset (Set.mem_range_self w), h⟩⟩
     rw [h]
     exact (hA.preimage (continuous_pointsMap B S hS ρ)).preimage hemb.continuous
-  have hcE : ∀ (c : P' ⟶ X'.obj) (pr : pullback π.hom π.hom ⟶ X.obj), ρ ≫ pr = c ≫ β.hom →
+  have hcE : ∀ (c : P' ⟶ X'.obj) (pr : Limits.pullback π.hom π.hom ⟶ X.obj), ρ ≫ pr = c ≫ β.hom →
       (∀ w ∈ O, pointsMap B S hS _ pr w ∉ subspacePointSet B S hS X.obj D.val) →
       ∀ o ∈ O', pointsMap B S hS WS.obj (Wc.val.ι ≫ c) o ∉
         subspacePointSet B S hS X'.obj (schemeTheoreticIntersection B S hS X'.obj X'.property C
@@ -219,3 +221,4 @@ end PointTopology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,7 +57,7 @@ def singlePlusObjMapIso {C D : Type*} [Category C] [Category D] [Abelian C] [Abe
     ((HomologicalComplex.singleMapHomologicalComplex Φ (ComplexShape.up ℤ) 0).app G).symm
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   {Z U : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (jU : U ⟶ X) [IsOpenImmersion jU]
   (hij : Set.range jU.base = (Set.range i.base)ᶜ)
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]

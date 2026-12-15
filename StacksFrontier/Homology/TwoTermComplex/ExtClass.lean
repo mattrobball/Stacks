@@ -63,9 +63,10 @@ form of a null-homotopy in degree `-1`.
 * [Stacks Project, Tag 0GAP](https://stacks.math.columbia.edu/tag/0GAP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplexExt
 
@@ -303,7 +304,7 @@ public noncomputable def shiftSingleTargetIso :
 /-- The class of `a : L^{-1} ⟶ N` as an element of
 `DerivedCategory.Ext (Q.obj L) ((singleFunctor _ 0).obj N) 1`. -/
 public noncomputable def extClassShifted (a : L.X (-1) ⟶ N) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj L)
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L)
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1 :=
   extClass L N hL a ≫ (shiftSingleTargetIso N).hom
 
@@ -325,7 +326,7 @@ public theorem extClassShifted_eq_zero_iff
 in shifted form. -/
 public theorem extClassShifted_surjective
     (hLpos : ∀ i : ℤ, 0 < i → IsZero (L.X i)) (hL0 : Projective (L.X 0))
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj L)
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L)
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1) :
     ∃ a : L.X (-1) ⟶ N, extClassShifted L N hL a = ξ := by
   obtain ⟨a, ha⟩ := extClass_surjective L N hL hLpos hL0 (ξ ≫ (shiftSingleTargetIso N).inv)
@@ -342,3 +343,4 @@ end Shifted
 end TwoTermComplexExt
 
 end
+end Stacks

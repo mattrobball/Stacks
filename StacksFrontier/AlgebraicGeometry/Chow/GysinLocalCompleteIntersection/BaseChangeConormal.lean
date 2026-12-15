@@ -70,7 +70,7 @@ through the canonical closed factor of each immersion.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
@@ -108,7 +108,7 @@ def baseChangeExcessConormal (F : SmoothFactorization f) (hsq : IsPullback g' f'
 morphism is finite locally free: the immersion is Koszul-regular (Stacks 069G), and the conormal
 sheaf of a Koszul-regular immersion is finite locally free (Stacks 063M). -/
 theorem isFiniteLocallyFree_conormalSheaf {Z W : Scheme.{u}} {k : Z ⟶ W}
-    (F : SmoothFactorization k) (hk : IsLocalCompleteIntersectionMorphism k) :
+    (F : SmoothFactorization k) (hk : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism k) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Conormal.conormalSheaf F.imm) :=
   isFiniteLocallyFree_conormalSheaf_of_isQuasiRegularImmersion F.imm
@@ -120,8 +120,8 @@ theorem isFiniteLocallyFree_conormalSheaf {Z W : Scheme.{u}} {k : Z ⟶ W}
 intersection morphisms, the kernel of `(g')^*𝒞_{X/P} ⟶ 𝒞_{X'/P'}` is a finite locally free
 `𝒪_{X'}`-module: it is the kernel of a surjection between finite locally free modules. -/
 theorem isFiniteLocallyFree_baseChangeExcessConormal (F : SmoothFactorization f)
-    (hsq : IsPullback g' f' f g) (hf : IsLocalCompleteIntersectionMorphism f)
-    (hf' : IsLocalCompleteIntersectionMorphism f') :
+    (hsq : IsPullback g' f' f g) (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hf' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f') :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (F.baseChangeExcessConormal hsq) :=
   Stacks.ProjectiveBundleSplitting.isFiniteLocallyFree_kernel_of_epi _

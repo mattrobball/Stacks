@@ -54,15 +54,17 @@ type (**Stacks 02G4**).
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The local ring of a chart of a regular algebraic space is regular.** Regularity of an
 algebraic space is asserted on one surjective étale atlas; the chart of a small étale
@@ -74,11 +76,11 @@ This is the regularity of `𝒪_{V, v}` that the chart construction of **Stacks 
 **Stacks 06M1** at the fibre `F = U ×_𝒳 Spec k`, which is smooth over a field. -/
 theorem isRegularLocalRing_chartLocalRing {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
-    (hreg : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsRegular X))
+    (hreg : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X))
     {z : GeometricPoint B S hS F} (N : SmallEtaleNeighborhood z) :
     IsRegularLocalRing (chartLocalRing B S hS F N) :=
   ((isRegular_iff_regular_stalks (chartScheme N.chart)).mp
-    ((exists_atlas_iff_forall_etale B S hS F (fun X : Scheme.{u} => IsRegular X) hF).mp hreg
+    ((exists_atlas_iff_forall_etale B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) hF).mp hreg
       N.chart.obj.left N.chart.obj.hom N.chart.property)).2 (chartPoint B S hS F N)
 
 /-- **Stacks 03ZH, part (1) read at one square.** The morphism of schemes in a commuting square
@@ -109,7 +111,7 @@ supplies, and regularity of `F`, which is **Stacks 06M1** at the smooth structur
 `F ⟶ Spec k`. -/
 theorem exists_fn_isRegular_ofList_eq_maximalIdeal_etaleLocalRing_of_isUnramified
     {Xs Fs : AlgebraicSpaces B S hS} (ξ : Fs ⟶ Xs) (hξ : IsUnramified B S hS ξ.hom)
-    (hreg : HasEtaleLocalProperty B S hS Fs.obj (fun X : Scheme.{u} => IsRegular X))
+    (hreg : HasEtaleLocalProperty B S hS Fs.obj (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X))
     {z : GeometricPoint B S hS Fs.obj} (N : SmallEtaleNeighborhood z)
     (Uch : SmallEtale B S hS Xs.obj) (gNU : N.chart.obj.left ⟶ Uch.obj.left)
     (hsq : N.chart.obj.hom ≫ ξ.hom = yoneda.map gNU ≫ Uch.obj.hom) :
@@ -136,3 +138,4 @@ theorem exists_fn_isRegular_ofList_eq_maximalIdeal_etaleLocalRing_of_isUnramifie
 end AlgebraicGeometry.Space
 
 end
+end Stacks

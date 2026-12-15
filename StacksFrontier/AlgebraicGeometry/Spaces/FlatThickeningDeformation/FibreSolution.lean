@@ -20,18 +20,20 @@ receives from the base ideal, which is universal because the corresponding map o
 * `AlgebraicGeometry.Space.FlatThickeningDeformation.fibreSolution`: the restricted solution.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatThickeningDeformation.isLocallySurjective_presheaf_smallEtale
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 open Deformation.ToposThickening
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
 /-- A cancellation in a category, used to identify the structure map of the restricted
 extension: if `red ≫ χR.hom = χE.hom ≫ rr`, `sh ≫ ω.hom = χR.hom ≫ rs` and `rrs = rr ≫ rs`, then
@@ -59,7 +61,7 @@ theorem transportKernel_incl_restrictScalars {𝒞 : Type v} [Category.{w} 𝒞]
         (c ≫ (SheafOfModules.restrictScalars α).map e.inv).val.app U x) :=
   rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
   {X X₀ : AlgebraicSpaces B S hS} (ρ : X ≅ X₀)
@@ -237,7 +239,7 @@ theorem bijective_problem_c {X₁ : AlgebraicSpaces B S hS}
     Function.Bijective fun k : (problem g₁ hZ).G ⟶ M => (problem g₁ hZ).c ≫
       (SheafOfModules.restrictScalars ((sheafCompose (SmallEtale.topology B S hS X₁.obj)
         (forget₂ CommRingCat.{u} RingCat.{u})).map (problem g₁ hZ).f.fSharpInverseImage)).map k :=
-  (extendScalarsFSharpAdjunction B S hS g₁).bijective_comp_map_unit _ M
+  (CategoryTheory.Adjunction.bijective_comp_map_unit (extendScalarsFSharpAdjunction B S hS g₁) _ M)
 
 /-- The map `c` of `problem g` is universal on endomorphisms. -/
 theorem cIsUniversal_problem {X₁ : AlgebraicSpaces B S hS}
@@ -255,7 +257,7 @@ theorem bijective_fibreC
       (SheafOfModules.restrictScalars ((sheafCompose (SmallEtale.topology B S hS X.obj)
         (forget₂ CommRingCat.{u} RingCat.{u})).map
           (problem (ρ.hom ≫ g) hZ).f.fSharpInverseImage)).map k :=
-  bijective_comp_map_of_transport_of_fullyFaithful (fibreProblemCommIso hZ ρ g)
+  CategoryTheory.bijective_comp_map_of_transport_of_fullyFaithful (fibreProblemCommIso hZ ρ g)
     (have := full_fibreScalarRes ρ g; have := faithful_fibreScalarRes ρ g
      Functor.FullyFaithful.ofFullyFaithful (fibreScalarRes ρ g)) (problem g hZ).c
     (bijective_problem_c hZ g) (fibreIdealIso hZ ρ g) M
@@ -267,8 +269,8 @@ def fibreKernelMap : (problem (ρ.hom ≫ g) hZ).G ⟶ (fibreModuleRes ρ).obj (
 
 /-- The kernel identification `fibreKernelMap` is an isomorphism. -/
 instance isIso_fibreKernelMap : IsIso (fibreKernelMap hZ ρ g) :=
-  (extendScalarsFSharpAdjunction B S hS (ρ.hom ≫ g)).isIso_homEquiv_symm_of_bijective _
-    (bijective_fibreC hZ ρ g)
+  (CategoryTheory.Adjunction.isIso_homEquiv_symm_of_bijective (extendScalarsFSharpAdjunction B S hS (ρ.hom ≫ g)) _
+    (bijective_fibreC hZ ρ g))
 
 /-- The map `c` of `problem (ρ ≫ g)` followed by `fibreKernelMap` is `fibreC`. -/
 theorem problem_c_comp_fibreKernelMap :
@@ -323,3 +325,4 @@ def Deformation.solutionOnSource {f : X ⟶ (⟨Z.val.toFunctor,
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

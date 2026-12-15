@@ -91,9 +91,10 @@ two sheafification conditions are restated there by `inferInstance`.
 * [Stacks Project, Tag 07AG](https://stacks.math.columbia.edu/tag/07AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v w r u' v'
 
@@ -161,7 +162,7 @@ private lemma subsingleton_moduleSheafification
         ∀ ⦃Y⦄ (f : Y ⟶ X), R f → Q Y)
     (hP : ∀ X, Q X → Subsingleton (P.obj (op X)))
     (X : D) (hX : Q X) :
-    Subsingleton (((moduleSheafification O).obj P).val.obj (op X)) := by
+    Subsingleton (((Root.moduleSheafification O).obj P).val.obj (op X)) := by
   change Subsingleton ((sheafify JD P.presheaf).obj (op X))
   exact subsingleton_sheafify JD P.presheaf Q hQ hP X hX
 
@@ -200,7 +201,7 @@ private lemma higherDirectImage_subsingleton
         (cohomologyOverObject g OC i Y F)) := hF Y hY
     exact (ConcreteCategory.bijective_of_isIso e.hom).injective.subsingleton
   have : Subsingleton ((SheafOfModules.evaluation OD (op X)).obj
-      ((moduleSheafification OD).obj (cohPresheafModule g OC OD φ i F))) :=
+      ((Root.moduleSheafification OD).obj (cohPresheafModule g OC OD φ i F))) :=
     subsingleton_moduleSheafification OD (cohPresheafModule g OC OD φ i F) Q hQ hP X hX
   obtain ⟨e⟩ := higherDirectImage_iso_sheafify_cohomologyPresheaf g OC OD φ i F
   exact (ConcreteCategory.bijective_of_isIso
@@ -764,3 +765,4 @@ public theorem bigFppfHigherDirectImage_isParasitic
 end AlgebraicGeometry
 
 end
+end Stacks

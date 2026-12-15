@@ -86,9 +86,9 @@ theorem mem_dimPart_iff_topologicalKrullDimAt (d : ℕ) (x : X) :
   have key : ∀ (e : ℕ) (y : X), y ∈ dimPart sX e →
       topologicalKrullDimAt (sX.fiber (sX y)) (sX.asFiber y) = e := by
     intro e y hy
-    have h := (relativeDimension_iff_forall_topologicalKrullDimAt (partBase sX e) e).1
+    have h := (AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt (partBase sX e) e).1
       (relativeDimension_partBase sX e) ⟨y, hy⟩
-    rwa [fiberDimensionAt_comp_openImmersion (dimPart sX e).ι sX ⟨y, hy⟩] at h
+    rwa [AlgebraicGeometry.fiberDimensionAt_comp_openImmersion (dimPart sX e).ι sX ⟨y, hy⟩] at h
   refine ⟨key d x, fun h ↦ ?_⟩
   obtain ⟨e, he⟩ := (isClopenDecomposition_dimPart sX).exists_mem x
   have he' := (key e x he).symm.trans h
@@ -101,7 +101,7 @@ theorem mem_dimPart_iff_of_isOpenImmersion (d : ℕ) (x : X) :
     x ∈ dimPart sX d ↔ f x ∈ dimPart sP d := by
   subst hf
   rw [mem_dimPart_iff_topologicalKrullDimAt, mem_dimPart_iff_topologicalKrullDimAt,
-    fiberDimensionAt_comp_openImmersion f sP x]
+    AlgebraicGeometry.fiberDimensionAt_comp_openImmersion f sP x]
 
 include hf in
 /-- Along an open immersion over the base, the part `X_e` maps into `P_e`: the preimage of `P_d`
@@ -207,8 +207,8 @@ def cographCorr [QuasiCompact sX] (f : X ⟶ P) (hf : f ≫ sP = sX) : Corr k sX
 omit [IsSeparated sX] [IsSeparated sP] in
 /-- The open subscheme `X_e ∩ f⁻¹(P_d)` of `X_e` is smooth of relative dimension `e`. -/
 theorem relativeDimension_preimage_dimPart (f : X ⟶ P) (d e : ℕ) :
-    RelativeDimension ((((dimPart sX e).ι ≫ f) ⁻¹ᵁ dimPart sP d).ι ≫ partBase sX e) e :=
-  RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sX e)
+    AlgebraicGeometry.RelativeDimension ((((dimPart sX e).ι ≫ f) ⁻¹ᵁ dimPart sP d).ι ≫ partBase sX e) e :=
+  AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sX e)
 
 omit [IsSeparated sX] in
 /-- The inclusion of a part of constant dimension is a closed immersion. -/
@@ -712,7 +712,7 @@ def cographHom (f : X ⟶ P) :
 
 /-- The transposed graph `[Γ_fᵗ]` lies in degree `0` of the category of correspondences. -/
 theorem cographHom_mem_grade (f : X ⟶ P) :
-    cographHom f ∈ GradedCategory.grade (R := ℚ) _ _ 0 :=
+    cographHom f ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ 0 :=
   homOf_mem_grade _
 
 /-- A degree-`(0 + 0)` correspondence transported from degree `0` is the same morphism of the
@@ -769,7 +769,7 @@ end Category
 
 namespace ChowMotiveCat
 
-open CategoryTheory.GradedCategory Opposite
+open CategoryTheory.GradedCategory _root_.Opposite
 
 variable {k : Type u} [Field k] {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {c : BinaryCofan X Y}

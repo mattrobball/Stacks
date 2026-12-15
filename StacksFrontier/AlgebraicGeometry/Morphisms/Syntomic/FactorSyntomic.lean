@@ -47,11 +47,12 @@ factor is `Stacks.Syntomic.syntomic_of_comp_of_fppf`.
 * [Stacks Project, Tag 09Q6](https://stacks.math.columbia.edu/tag/09Q6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -189,17 +190,18 @@ theorem isCompleteIntersection_residueFibre_of_tower (R A B : Type u) [CommRing 
 end LocalCompleteIntersection
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- If `f : X ⟶ Y` is surjective, flat and locally of finite presentation and `f ≫ q` is
 syntomic, then `f` is syntomic. -/
 @[stacks 05B7 "f_syntomic"]
-theorem syntomic_of_syntomic_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] [Flat f]
-    [LocallyOfFinitePresentation f] (hcomp : Syntomic (f ≫ q)) : Syntomic f := by
-  have : Flat (f ≫ q) := AlgebraicGeometry.flat hcomp
-  have : LocallyOfFinitePresentation (f ≫ q) := AlgebraicGeometry.locallyOfFinitePresentation hcomp
-  have : LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
+theorem syntomic_of_syntomic_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hcomp : Syntomic (f ≫ q)) : Syntomic f := by
+  have : AlgebraicGeometry.Flat (f ≫ q) := AlgebraicGeometry.flat hcomp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ q) := AlgebraicGeometry.locallyOfFinitePresentation hcomp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
   intro x
   have hfib : IsCompleteIntersectionFibreAt (f ≫ q) x :=
     (isSyntomicAt_iff_isCompleteIntersectionFibreAt (f ≫ q) x).mp (hcomp x)
@@ -211,7 +213,7 @@ theorem syntomic_of_syntomic_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjectiv
     ((f ≫ q).stalkMap x).hom.toAlgebra
   have hcompMap : ((f.stalkMap x).hom).comp ((q.stalkMap (f x)).hom)
       = (((f ≫ q).stalkMap x).hom) :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp f q x).symm
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q x).symm
   have : IsScalarTower (S.presheaf.stalk ((f ≫ q) x)) (Y.presheaf.stalk (f x))
       (X.presheaf.stalk x) := IsScalarTower.of_algebraMap_eq' hcompMap.symm
   have : IsLocalHom (algebraMap (S.presheaf.stalk ((f ≫ q) x)) (Y.presheaf.stalk (f x))) :=
@@ -219,41 +221,42 @@ theorem syntomic_of_syntomic_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjectiv
   have : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
   have : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.flat_algebraMap_iff.mp (Flat.stalkMap f x)
+    RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Flat.stalkMap f x)
   have : Algebra.EssFiniteType (S.presheaf.stalk ((f ≫ q) x)) (Y.presheaf.stalk (f x)) :=
-    RingHom.essFiniteType_algebraMap.mp (LocallyOfFiniteType.stalkMap q (f x))
+    RingHom.essFiniteType_algebraMap.mp (AlgebraicGeometry.LocallyOfFiniteType.stalkMap q (f x))
   have : Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.essFiniteType_algebraMap.mp (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mp (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   exact LocalCompleteIntersection.isCompleteIntersection_residueFibre_of_tower
     (S.presheaf.stalk ((f ≫ q) x)) (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) hfib
 
 /-- A flat morphism locally of finite presentation whose composite with another morphism is
 syntomic is itself syntomic. -/
-theorem syntomic_of_syntomic_comp_of_flat (f : X ⟶ Y) (q : Y ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (hcomp : Syntomic (f ≫ q)) : Syntomic f := by
-  have : IsZariskiLocalAtTarget (@Syntomic.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Syntomic.{u})
-  have : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFinitePresentation.{u})
-  have hrr : MorphismProperty.RespectsRight (@Syntomic.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+theorem syntomic_of_syntomic_comp_of_flat (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hcomp : Syntomic (f ≫ q)) : Syntomic f := by
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@Syntomic.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Syntomic.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
+  have hrr : MorphismProperty.RespectsRight (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun i hi g hg ↦ MorphismProperty.comp_mem _ g i hg
-      (have : IsOpenImmersion i := hi; syntomic_of_isOpenImmersion i)⟩
+      (have : AlgebraicGeometry.IsOpenImmersion i := hi; syntomic_of_isOpenImmersion i)⟩
   let V : Y.Opens := ⟨Set.range f.base, f.isOpenMap.isOpen_range⟩
-  have : Surjective (f ∣_ V) := ⟨by
+  have : AlgebraicGeometry.Surjective (f ∣_ V) := ⟨by
     rintro ⟨y, x, rfl⟩
-    exact ⟨⟨x, Set.mem_range_self x⟩, Subtype.ext (morphismRestrict_base_coe f V _)⟩⟩
-  have : LocallyOfFinitePresentation (f ∣_ V) :=
-    IsZariskiLocalAtTarget.restrict (P := @LocallyOfFinitePresentation.{u}) (f := f)
+    exact ⟨⟨x, Set.mem_range_self x⟩, Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe f V _)⟩⟩
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ V) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (f := f)
       inferInstance V
   have hcomp' : Syntomic ((f ∣_ V) ≫ (V.ι ≫ q)) := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     exact MorphismProperty.comp_mem _ (f ⁻¹ᵁ V).ι (f ≫ q)
       (syntomic_of_isOpenImmersion _) hcomp
-  exact IsZariskiLocalAtTarget.of_range_subset_iSup (P := @Syntomic.{u}) (f := f)
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_range_subset_iSup (P := @Syntomic.{u}) (f := f)
     (fun _ : Unit ↦ V) (by simp [V]) fun _ ↦
       syntomic_of_syntomic_comp_of_fppf (f ∣_ V) (V.ι ≫ q) hcomp'
 
 end AlgebraicGeometry
 
 end
+end Stacks

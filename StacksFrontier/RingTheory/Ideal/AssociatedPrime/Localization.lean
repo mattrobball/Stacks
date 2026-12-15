@@ -94,12 +94,12 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
 /-- Every element of the multiplicative subset `S` is a nonzerodivisor on `M`, that is,
 acts injectively by scalar multiplication. -/
-def AllNonZeroDivisorsOn (S : Submonoid R) (M : Type*) [AddCommGroup M] [Module R M] : Prop :=
+def _root_.Stacks.AssLocalization.AllNonZeroDivisorsOn (S : Submonoid R) (M : Type*) [AddCommGroup M] [Module R M] : Prop :=
   ∀ s ∈ S, IsSMulRegular M s
 
 /-- Core lemma: for `m : M` and `s : S`, scalar `r` annihilates `mk m s`
 in the localization iff it annihilates `m`. -/
-theorem smul_mk_eq_zero_iff (S : Submonoid R) (hS : AllNonZeroDivisorsOn S M)
+theorem _root_.Stacks.AssLocalization.smul_mk_eq_zero_iff (S : Submonoid R) (hS : Stacks.AssLocalization.AllNonZeroDivisorsOn S M)
     (m : M) (s : S) (r : R) :
     r • LocalizedModule.mk m s = (0 : LocalizedModule S M) ↔ r • m = 0 := by
   rw [LocalizedModule.smul'_mk, ← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
@@ -107,36 +107,36 @@ theorem smul_mk_eq_zero_iff (S : Submonoid R) (hS : AllNonZeroDivisorsOn S M)
   simpa only [Submonoid.smul_def, smul_zero] using hu
 
 /-- The annihilator of `mk m s` equals the annihilator of `m`. -/
-theorem annihilator_mk_eq (S : Submonoid R) (hS : AllNonZeroDivisorsOn S M)
+theorem _root_.Stacks.AssLocalization.annihilator_mk_eq (S : Submonoid R) (hS : Stacks.AssLocalization.AllNonZeroDivisorsOn S M)
     (m : M) (s : S) :
     Submodule.annihilator (Submodule.span R {LocalizedModule.mk m s})
       = Submodule.annihilator (Submodule.span R {m}) := by
   ext r
-  simpa only [Submodule.mem_annihilator_span_singleton] using smul_mk_eq_zero_iff S hS m s r
+  simpa only [Submodule.mem_annihilator_span_singleton] using Stacks.AssLocalization.smul_mk_eq_zero_iff S hS m s r
 
 /-- The same statement as `annihilator_mk_eq`, written with `Ideal.torsionOf`, which is the
 spelling of the annihilator used by `Stacks.AssociatedPrimes.assPrimes`. -/
-theorem torsionOf_mk_eq (S : Submonoid R) (hS : AllNonZeroDivisorsOn S M) (m : M) (s : S) :
+theorem _root_.Stacks.AssLocalization.torsionOf_mk_eq (S : Submonoid R) (hS : Stacks.AssLocalization.AllNonZeroDivisorsOn S M) (m : M) (s : S) :
     Ideal.torsionOf R (LocalizedModule S M) (LocalizedModule.mk m s)
       = Ideal.torsionOf R M m := by
   ext r
-  exact smul_mk_eq_zero_iff S hS m s r
+  exact Stacks.AssLocalization.smul_mk_eq_zero_iff S hS m s r
 
 /-- **Stacks Tag 05C0 / Lemma 10.63.17.**
 If every element of the multiplicative subset `S` is a nonzerodivisor on the
 `R`-module `M`, then the (exact-annihilator) associated primes of `M` and of its
 localization `S⁻¹M = LocalizedModule S M` (both as `R`-modules) coincide. -/
 @[stacks 05C0]
-theorem assPrimes_localizedModule_eq (S : Submonoid R) (hS : AllNonZeroDivisorsOn S M) :
+theorem _root_.Stacks.AssLocalization.assPrimes_localizedModule_eq (S : Submonoid R) (hS : Stacks.AssLocalization.AllNonZeroDivisorsOn S M) :
     Stacks.AssociatedPrimes.assPrimes R M
       = Stacks.AssociatedPrimes.assPrimes R (LocalizedModule S M) := by
   ext p
   constructor
   · rintro ⟨hp, m, hm⟩
-    exact ⟨hp, LocalizedModule.mk m 1, (torsionOf_mk_eq S hS m 1).trans hm⟩
+    exact ⟨hp, LocalizedModule.mk m 1, (Stacks.AssLocalization.torsionOf_mk_eq S hS m 1).trans hm⟩
   · rintro ⟨hp, x, hx⟩
     induction x using LocalizedModule.induction_on with
-    | _ m s => exact ⟨hp, m, (torsionOf_mk_eq S hS m s).symm.trans hx⟩
+    | _ m s => exact ⟨hp, m, (Stacks.AssLocalization.torsionOf_mk_eq S hS m s).symm.trans hx⟩
 
 end AssLocalization
 

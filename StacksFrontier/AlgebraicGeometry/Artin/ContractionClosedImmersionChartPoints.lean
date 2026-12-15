@@ -28,22 +28,24 @@ between properties of such points and properties of `ρ_v`:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Chart
 
-variable {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))} {f : Spec (.of A) ⟶ S}
+variable {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {f : AlgebraicGeometry.Spec (.of A) ⟶ S}
 
 /-- The ring map `A → Γ(V)` of a morphism `v : V ⟶ Spec A` of the site. -/
 noncomputable def chartRing {V : BigFppfOver B S hS} (v : V ⟶ affineOver B S hS hA f) :
     A →+* Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ ((BigFppfOver.toScheme B S hS).map v).appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ ((BigFppfOver.toScheme B S hS).map v).appTop).hom
 
 /-- The ring map of a composite `g ≫ v` is the ring map of `v` followed by the map on global
 sections induced by `g`. -/
@@ -53,7 +55,7 @@ theorem chartRing_comp {V V' : BigFppfOver B S hS} (g : V' ⟶ V)
 
 /-- A morphism into an affine scheme is the spectrum of its ring map. -/
 theorem toSpecΓ_comp_spec_chartRing {V : BigFppfOver B S hS} (v : V ⟶ affineOver B S hS hA f) :
-    ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map (CommRingCat.ofHom (chartRing v)) =
+    ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartRing v)) =
       (BigFppfOver.toScheme B S hS).map v :=
   Space.toSpecΓ_comp_specMap_appTop _
 
@@ -70,7 +72,7 @@ theorem mem_zeroLocusPoints_iff (I : Ideal A)
 /-- **A point of an affine object avoids `V(I)` exactly when `I` generates the unit ideal of
 its ring of functions.** -/
 theorem range_subset_compl_zeroLocusPoints_iff (I : Ideal A) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ affineOver B S hS hA f) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ affineOver B S hS hA f) :
     Set.range (Space.pointsMap B S hS (yoneda.obj V) (yoneda.map v)) ⊆
         (zeroLocusPoints B S hS hA f I)ᶜ ↔ I.map (chartRing v) = ⊤ := by
   have hpts : Set.range (Space.pointsMap B S hS (yoneda.obj V) (yoneda.map v)) ⊆
@@ -87,7 +89,7 @@ theorem range_subset_compl_zeroLocusPoints_iff (I : Ideal A) {V : BigFppfOver B 
       rw [Set.mem_compl_iff, mem_zeroLocusPoints_iff, Space.pointsToScheme_pointsMap_yoneda]
       exact h _
   rw [hpts, ← PrimeSpectrum.zeroLocus_empty_iff_eq_top, Set.eq_empty_iff_forall_notMem]
-  have : IsIso ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ := IsAffine.affine
+  have : IsIso ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ := AlgebraicGeometry.IsAffine.affine
   have e : ∀ y, (BigFppfOver.toScheme B S hS).map v y =
       PrimeSpectrum.comap (chartRing v) (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ y) := by
     intro y
@@ -119,7 +121,7 @@ theorem range_subset_compl_zeroLocusPoints_iff (I : Ideal A) {V : BigFppfOver B 
 ring map kills the ideal cutting the subspace out.** -/
 theorem mem_iff_closedChartRingIdeal_le (G : Subfunctor (yoneda.obj (affineOver B S hS hA f)))
     (hG : Space.IsClosedSubspace B S hS G) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ affineOver B S hS hA f) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ affineOver B S hS hA f) :
     v ∈ G.obj (Opposite.op V) ↔
       Space.closedChartRingIdeal B S hS f hA G hG ≤ RingHom.ker (chartRing v) := by
   let j := Space.closedChartHom B S hS G hG
@@ -145,26 +147,26 @@ theorem mem_iff_closedChartRingIdeal_le (G : Subfunctor (yoneda.obj (affineOver 
       rw [← hcomp]
       exact ((hG.2.rep.fst (𝟙 (yoneda.obj (affineOver B S hS hA f)))).app _ x).property
   rw [hrange, Space.mem_range_yoneda_map_iff B S hS j hj]
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map v) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map v) := inferInstance
   constructor
   · intro h a ha
-    have h' := h ⟨⊤, isAffineOpen_top _⟩
-    rw [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply] at h'
+    have h' := h ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+    rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.Hom.ker_apply] at h'
     obtain ⟨b, hb, rfl⟩ := (Ideal.mem_map_iff_of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).hom).2).1 ha
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom).2).1 ha
     apply RingHom.mem_ker.2
     change ((BigFppfOver.toScheme B S hS).map v).appTop
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ((Scheme.ΓSpecIso (CommRingCat.of A)).hom b)) = 0
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom b)) = 0
     rw [Iso.hom_inv_id_apply]
     exact RingHom.mem_ker.1 (h' hb)
   · intro h
-    apply Scheme.IdealSheafData.le_of_isAffine
-    rw [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply]
+    apply AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine
+    rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.Hom.ker_apply]
     intro b hb
     have := RingHom.mem_ker.1 (h (Ideal.mem_map_of_mem _ hb))
     apply RingHom.mem_ker.2
     change ((BigFppfOver.toScheme B S hS).map v).appTop b = 0
-    rw [← Iso.hom_inv_id_apply (Scheme.ΓSpecIso (CommRingCat.of A)) b]
+    rw [← Iso.hom_inv_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)) b]
     exact this
 
 end Chart
@@ -199,3 +201,4 @@ theorem nonempty_of_completionSheaf (G : Subfunctor (⊤_ ((BigFppfOver B S hS)�
 end Completion
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

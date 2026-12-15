@@ -216,7 +216,7 @@ theorem exists_isPresentationData_of_presentation (M : SheafOfModules.{w} R) (W 
     exact (hL.symm.trans (congrArg (fun y => coordsOver (Over.mk (g ≫ f))
       ((kernel.ι π).val.app (op (Over.mk (g ≫ f))) y) (eg.symm i)) hb)).trans hR
 
-variable [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
+variable [J.HasSheafCompose (CategoryTheory.forget RingCat.{w})] [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{w}]
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
 

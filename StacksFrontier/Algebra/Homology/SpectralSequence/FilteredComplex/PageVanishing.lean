@@ -45,13 +45,15 @@ by subcomplexes.
 * [Stacks Project, Tag 08RF](https://stacks.math.columbia.edu/tag/08RF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -108,3 +110,4 @@ theorem isZero_page_of_lt_of_eq_top (K : Filtered C)
 end CochainComplex.Filtered
 
 end
+end Stacks

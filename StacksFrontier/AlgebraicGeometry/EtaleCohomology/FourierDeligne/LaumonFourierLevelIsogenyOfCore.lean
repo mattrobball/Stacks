@@ -41,7 +41,7 @@ file deduces it from its core case `E'' = E`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
   Polynomial Stacks.GroupCohomology
 
 universe u
@@ -60,12 +60,12 @@ section Level
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
   (V' : B.Scheme) [ConnectedSpace V'.obj]
-  (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (xV : GeometricPoint V'.obj)
+  (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (xV : AlgebraicGeometry.GeometricPoint V'.obj)
 
 include hS in
 /-- **One level of step R3**: a level isogeny over `Λ` for models `σ_E`, `τ_E`, a basis of `Λ''`
@@ -77,22 +77,22 @@ theorem exists_fourierTransform_isogeny_of_coefficientExtension_of_intertwiners 
     (β : Fin e → Λ'') (π : Fin e → Λ'' →+ Λ) (h₁ : ∀ i (c : Λ) (x : Λ''), π i (ρ c * x) = c * π i x)
     (h₂ : ∀ i j, π j (β i) = if i = j then 1 else 0) (h₃ : ∀ x : Λ'', ∑ i, ρ (π i x) * β i = x)
     (ψ : AddChar k' Λ) (hψ : ∑ x, ψ x = 0)
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-    (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
     {m mτ : ℕ}
-    {σ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    {σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) Λ}
-    (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')))))
-    {σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    {σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) Λ''}
-    (hσO : IsOpen (σO.ker : Set (EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    (hσO : IsOpen (σO.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')))))
-    {τ : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) Λ}
-    (hτ : IsOpen (τ.ker : Set (EtaleFundamentalGroup V'.obj xV)))
-    {τO : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) Λ''}
-    (hτO : IsOpen (τO.ker : Set (EtaleFundamentalGroup V'.obj xV)))
+    {τ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) Λ}
+    (hτ : IsOpen (τ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
+    {τO : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) Λ''}
+    (hτO : IsOpen (τO.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
     (A A' : Matrix (Fin m) (Fin m) Λ'')
     (hA : ∀ g, A * (σO g).val = ((σ g).val.map ρ) * A)
     (hA' : ∀ g, A' * ((σ g).val.map ρ) = (σO g).val * A') {nσ : ℕ}
@@ -161,23 +161,23 @@ theorem exists_fourierTransform_isogeny_quotient_of_intertwiners {R S : Type} [C
     (h₂ : ∀ i j, π j (β i) = if i = j then 1 else 0)
     (h₃ : ∀ x : S ⧸ I, ∑ i, Ideal.quotientMap I ι hJI (π i x) * β i = x)
     (ψ : AddChar k' (R ⧸ J)) (hψ : ∑ x, ψ x = 0)
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-    (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
-    {m mτ : ℕ} {σE : EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+    {m mτ : ℕ} {σE : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')) →* GL (Fin m) R}
     (hσE : IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk J)).comp σE).ker :
-      Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-    {σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+      Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+    {σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) S}
     (hσO : IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)).comp σO).ker :
-      Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-    {τE : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) R}
+      Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+    {τE : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) R}
     (hτE : IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk J)).comp τE).ker :
-      Set (EtaleFundamentalGroup V'.obj xV)))
-    {τO : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) S}
+      Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
+    {τO : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) S}
     (hτO : IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)).comp τO).ker :
-      Set (EtaleFundamentalGroup V'.obj xV)))
+      Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
     (A A' : Matrix (Fin m) (Fin m) S) (hA : ∀ g, A * (σO g).val = (σE g).val.map ι * A)
     (hA' : ∀ g, A' * (σE g).val.map ι = (σO g).val * A') (nσ : ℕ)
     (hAA' : A' * A = (nσ : S) • 1) (hA'A : A * A' = (nσ : S) • 1)
@@ -241,12 +241,12 @@ section Extension
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
   (V' : B.Scheme) [ConnectedSpace V'.obj]
-  (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (xV : GeometricPoint V'.obj)
+  (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (xV : AlgebraicGeometry.GeometricPoint V'.obj)
 
 include hS in
 /-- **Step R3 over towers of quotient rings**: for `ι : R →+* S`, ideals `J k ⊆ ι⁻¹(I k)` with
@@ -260,20 +260,20 @@ theorem exists_uniform_fourierTransform_isogeny_quotient_of_intertwiners {R S : 
       (∀ i c x, π i (Ideal.quotientMap (I k) ι (hJI k) c * x) = c * π i x) ∧
       (∀ i j, π j (β i) = if i = j then 1 else 0) ∧
       ∀ x, ∑ i, Ideal.quotientMap (I k) ι (hJI k) (π i x) * β i = x) (ℓ : ℕ)
-    {m mτ : ℕ} {σE : EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    {m mτ : ℕ} {σE : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')) →* GL (Fin m) R}
     (hσE : ∀ k, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk (J k))).comp σE).ker :
-      Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-    {σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+      Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+    {σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) S}
     (hσO : ∀ k, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk (I k))).comp σO).ker :
-      Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-    {τE : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) R}
+      Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+    {τE : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) R}
     (hτE : ∀ k, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk (J k))).comp τE).ker :
-      Set (EtaleFundamentalGroup V'.obj xV)))
-    {τO : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) S}
+      Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
+    {τO : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) S}
     (hτO : ∀ k, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk (I k))).comp τO).ker :
-      Set (EtaleFundamentalGroup V'.obj xV)))
+      Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV)))
     (aσ : ℕ) (A A' : Matrix (Fin m) (Fin m) S) (hA : ∀ g, A * (σO g).val = (σE g).val.map ι * A)
     (hA' : ∀ g, A' * (σE g).val.map ι = (σO g).val * A')
     (hAA' : A' * A = ((ℓ : S) ^ aσ) • 1) (hA'A : A * A' = ((ℓ : S) ^ aσ) • 1)
@@ -282,9 +282,9 @@ theorem exists_uniform_fourierTransform_isogeny_quotient_of_intertwiners {R S : 
     (hCC' : C' * C = ((ℓ : S) ^ aτ) • 1) (hC'C : C * C' = ((ℓ : S) ^ aτ) • 1)
     (hcE : ∃ c : ℕ, ∀ N' : ℕ,
       ∃ (ψN : AddChar k' (R ⧸ J (N' + 1))) (_ : ∑ x, ψN x = 0)
-        (p₀' : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+        (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
           (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-        (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+        (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
         (f : (etaleModuleInverseImage.{u, 0} (R ⧸ J (N' + 1)) (B.inclusion.map jV')).obj
             ((DerivedCategory.Plus.homologyFunctor _ 1).obj
               ((fourierTransform k' (R ⧸ J (N' + 1)) ψN B p₀' j).obj
@@ -314,9 +314,9 @@ theorem exists_uniform_fourierTransform_isogeny_quotient_of_intertwiners {R S : 
         f ≫ g = ℓ ^ c • 𝟙 _ ∧ g ≫ f = ℓ ^ c • 𝟙 _) :
     ∃ c : ℕ, ∀ N' : ℕ,
       ∃ (ψN : AddChar k' (S ⧸ I (N' + 1))) (_ : ∑ x, ψN x = 0)
-        (p₀' : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+        (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
           (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-        (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+        (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
         (f : (etaleModuleInverseImage.{u, 0} (S ⧸ I (N' + 1)) (B.inclusion.map jV')).obj
             ((DerivedCategory.Plus.homologyFunctor _ 1).obj
               ((fourierTransform k' (S ⧸ I (N' + 1)) ψN B p₀' j).obj
@@ -378,8 +378,8 @@ theorem laumonFourierLevelIsogenyInput_of_core (hcore : LaumonFourierLevelIsogen
     jV' jU g' _ _ _ jg' hjV hpb xV r ρ hρ φ ψ₀ N hφψ hψφ mτ τ P Q hPQ hα hτ hQP E'' hE'' σO T₁
     hT₁ hσO τO T hT hτO
   have : FiniteDimensional E E'' := hE''
-  have := compactSpace_etaleFundamentalGroup V'.obj xV
-  have := compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial k')))
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V'.obj xV
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial k')))
     (z.map (laumonFamilyPr₁ k'))
   -- the models over `O_E` and the core isogeny
   have hσ' := continuous_restrictScalarsRep_characterTwist_artinSchreierCharacter k'
@@ -388,7 +388,7 @@ theorem laumonFourierLevelIsogenyInput_of_core (hcore : LaumonFourierLevelIsogen
     refine continuous_restrictScalarsRep b τ ?_
     have : (fun g => restrictScalarsMatrix b (τ g).val) = fun g => Q *
         (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
-          (integralModel ρ hρ g)).val * P := funext fun g => by
+          (integralModel ρ hρ g)).val * P := _root_.funext fun g => by
       rw [hτ g, restrictScalarsRep_val]
     rw [this]
     exact (continuous_const.matrix_mul ((Units.continuous_val.comp

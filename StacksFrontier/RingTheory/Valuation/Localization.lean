@@ -18,9 +18,11 @@ the ring up to a unit, and a ring isomorphic to a valuation ring is one.
 * `ValuationRing.of_ringEquiv`: a domain isomorphic to a valuation ring is a valuation ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 /-- **A localization of a valuation ring is a valuation ring.**  Writing two elements of the
 localization as fractions `x / s` and `y / t`, a divisibility `x ∣ y` or `y ∣ x` in the ring gives
@@ -54,3 +56,4 @@ theorem of_ringEquiv {A : Type*} [CommRing A] [IsDomain A] {B : Type*} [CommRing
 end ValuationRing
 
 end
+end Stacks

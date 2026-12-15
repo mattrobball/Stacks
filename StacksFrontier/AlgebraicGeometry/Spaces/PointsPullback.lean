@@ -22,18 +22,20 @@ is surjective.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- In a cartesian square of algebraic spaces over `S`, a point of `Z` and a
 point of `X` with the same image in `Y` are the two images of a point of `W`. -/
 @[stacks 03H4]
-theorem exists_point_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem exists_point_of_isPullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W Z X Y : AlgebraicSpaces B S hS}
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y}
     (sq : IsPullback p q g f)
@@ -94,3 +96,4 @@ theorem exists_point_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

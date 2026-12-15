@@ -165,8 +165,8 @@ of graded S-modules goes to a short exact sequence of sheaves of modules on Proj
 public theorem shortExact_map_associatedModuleSheafFunctor
     (T : ShortComplex (GradedModuleCat.{u, u, w} 𝒮)) (hT : T.ShortExact) :
     (T.map (associatedModuleSheafFunctor 𝒮)).ShortExact := by
-  have hinj : Function.Injective T.f.toLinearMap := (mono_iff_injective T.f).1 hT.mono_f
-  have hsurj : Function.Surjective T.g.toLinearMap := (epi_iff_surjective T.g).1 hT.epi_g
+  have hinj : Function.Injective T.f.toLinearMap := (ProjSheafFunctoriality.GradedModuleCat.mono_iff_injective T.f).1 hT.mono_f
+  have hsurj : Function.Surjective T.g.toLinearMap := (ProjSheafFunctoriality.GradedModuleCat.epi_iff_surjective T.g).1 hT.epi_g
   have hexact : Function.Exact T.f.toLinearMap T.g.toLinearMap := exact_of_shortExact hT
   rw [SheafOfModules.shortExact_iff_stalkFunctor_map_shortExact]
   intro x

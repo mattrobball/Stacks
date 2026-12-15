@@ -76,13 +76,15 @@ injectivity is instead free: the map is the inclusion of a subring.
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids Stacks.Morphisms
 
@@ -90,14 +92,14 @@ open Stacks.Groupoids Stacks.Morphisms
 
 /-- The ring of global functions on a scheme presented with an isomorphism onto the spectrum of
 a field is that field. -/
-def sectionsRingEquivOfIsoSpecField {X : Scheme.{u}} (k : Type u) [Field k]
-    (e : X ≅ Spec (.of k)) : Γ(X, ⊤) ≃+* k :=
-  (Scheme.Γ.mapIso e.symm.op).commRingCatIsoToRingEquiv.trans
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
+def sectionsRingEquivOfIsoSpecField {X : AlgebraicGeometry.Scheme.{u}} (k : Type u) [Field k]
+    (e : X ≅ AlgebraicGeometry.Spec (.of k)) : Γ(X, ⊤) ≃+* k :=
+  (AlgebraicGeometry.Scheme.Γ.mapIso e.symm.op).commRingCatIsoToRingEquiv.trans
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
 
 /-- The global functions on a scheme isomorphic to the spectrum of a field are a field. -/
-theorem isField_sections_of_isoSpecField {X : Scheme.{u}} (k : Type u) [Field k]
-    (e : X ≅ Spec (.of k)) : IsField Γ(X, ⊤) :=
+theorem isField_sections_of_isoSpecField {X : AlgebraicGeometry.Scheme.{u}} (k : Type u) [Field k]
+    (e : X ≅ AlgebraicGeometry.Spec (.of k)) : IsField Γ(X, ⊤) :=
   MulEquiv.isField (Field.toIsField k) (sectionsRingEquivOfIsoSpecField k e).toMulEquiv
 
 /-! ### Finite morphisms to the spectrum of a field -/
@@ -107,9 +109,9 @@ free.**  By **Stacks 02KB** it suffices to add flatness and local finite present
 finiteness: the local rings of the spectrum of a field are fields, so every morphism to it is
 flat, and a field is Noetherian, so a morphism locally of finite type to it is locally of finite
 presentation. -/
-theorem isFiniteLocallyFree_of_isFinite_of_isoSpecField {X Y : Scheme.{u}} (k : Type u) [Field k]
-    (e : Y ≅ Spec (.of k)) (f : X ⟶ Y) [IsFinite f] : IsFiniteLocallyFree f := by
-  have hflat : Flat (f ≫ e.hom) :=
+theorem isFiniteLocallyFree_of_isFinite_of_isoSpecField {X Y : AlgebraicGeometry.Scheme.{u}} (k : Type u) [Field k]
+    (e : Y ≅ AlgebraicGeometry.Spec (.of k)) (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] : IsFiniteLocallyFree f := by
+  have hflat : AlgebraicGeometry.Flat (f ≫ e.hom) :=
     flat_of_isField_stalk _ fun _ => isField_stalk_Spec_field k _
   have h : IsFiniteLocallyFree (f ≫ e.hom) :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mpr
@@ -126,12 +128,12 @@ spectrum receives a finite, flat, surjective morphism from the spectrum of a fie
 read for a morphism of affine schemes rather than for a morphism of spectra of rings: the source
 is affine because a finite morphism is affine, and both schemes are replaced by the spectra of
 their global functions. -/
-theorem isField_sections_of_isFiniteLocallyFree_of_surjective {X Y : Scheme.{u}} (p : X ⟶ Y)
-    [IsAffine Y] [IsFiniteLocallyFree p] [Surjective p] (h : IsField Γ(X, ⊤)) :
+theorem isField_sections_of_isFiniteLocallyFree_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsAffine Y] [IsFiniteLocallyFree p] [AlgebraicGeometry.Surjective p] (h : IsField Γ(X, ⊤)) :
     IsField Γ(Y, ⊤) := by
-  have : IsAffine X := isAffine_of_isAffineHom p
+  have : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom p
   let : Field Γ(X, ⊤) := h.toField
-  have hcancel : ∀ P : MorphismProperty Scheme.{u}, P.IsStableUnderBaseChange → P p →
+  have hcancel : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u}, P.IsStableUnderBaseChange → P p →
       P (X.isoSpec.inv ≫ p ≫ Y.isoSpec.hom) := fun P hPb hP =>
     have := hPb.respectsIso
     by rwa [P.cancel_left_of_respectsIso, P.cancel_right_of_respectsIso]
@@ -152,8 +154,8 @@ object scheme is one.  The ring of functions on the object scheme is integral ov
 ring by **Stacks 03BJ**, and the invariant ring is a subring, so the extension is injective; an
 injective integral extension of a field comes from a field. -/
 @[stacks 03BM "the ring of invariants of a groupoid on the spectrum of a field is a field"]
-theorem isField_invariantRing {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem isField_invariantRing {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (h : IsField Γ(G.objects.left, ⊤)) : IsField (invariantRing G) := by
   let : Algebra (invariantRing G) Γ(G.objects.left, ⊤) :=
@@ -177,19 +179,19 @@ global functions are a field by
 @[stacks 04S4 "all four conclusions, at an object scheme which is the spectrum of a field and \
 with only finiteness assumed of the source and target of the subgroupoid, together with the \
 quotient being the spectrum of a field"]
-theorem exists_division_isField_quotient_of_isoSpecField {S : Scheme.{u}} (G H : GroupoidScheme S)
+theorem exists_division_isField_quotient_of_isoSpecField {S : AlgebraicGeometry.Scheme.{u}} (G H : GroupoidScheme S)
     (i : GroupoidScheme.Hom H G) (hobj : H.objects = G.objects)
     (hiobj : i.mapObjects = eqToHom hobj) (k : Type u) [Field k]
-    (e : G.objects.left ≅ Spec (.of k))
+    (e : G.objects.left ≅ AlgebraicGeometry.Spec (.of k))
     [Mono i.mapArrows]
-    [IsFinite H.source.left] [IsFinite H.target.left]
+    [AlgebraicGeometry.IsFinite H.source.left] [AlgebraicGeometry.IsFinite H.target.left]
     [Mono (prod.lift H.target H.source)]
-    [IsSeparated (prod.lift G.target G.source).left]
-    [LocallyOfFiniteType (prod.lift G.target G.source).left]
-    [LocallyQuasiFinite (prod.lift G.target G.source).left] :
+    [AlgebraicGeometry.IsSeparated (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyOfFiniteType (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyQuasiFinite (prod.lift G.target G.source).left] :
     ∃ D : Division G H i hobj, IsField Γ(D.quotient.left, ⊤) := by
-  have : IsAffine G.objects.left := IsAffine.of_isIso e.hom
-  let e' : H.objects.left ≅ Spec (.of k) :=
+  have : AlgebraicGeometry.IsAffine G.objects.left := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  let e' : H.objects.left ≅ AlgebraicGeometry.Spec (.of k) :=
     eqToIso (congrArg Over.left hobj) ≪≫ e
   have : IsFiniteLocallyFree H.source.left :=
     isFiniteLocallyFree_of_isFinite_of_isoSpecField k e' H.source.left
@@ -207,3 +209,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

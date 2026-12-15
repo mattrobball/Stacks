@@ -24,6 +24,7 @@ import StacksFrontier.Homology.KFlat.Flat
 import StacksFrontier.Homology.TorAmplitude.FaithfullyFlat
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -69,7 +70,7 @@ complex. Extension of scalars equips the tensor complex with the action coming f
 * [The Stacks Project, Tag 08YT](https://stacks.math.columbia.edu/tag/08YT)
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CochainComplex _root_.HomologicalComplex
 
 universe u v
 
@@ -193,14 +194,14 @@ public structure DerivedTensorComparison (k : Type u) [CommRing k] where
   /-- The displayed `xy`-complex is a resolution of `A_R`. -/
   nodalRingAugmentation_quasiIso : QuasiIso nodalRingAugmentation
   /-- The displayed `xy`-resolution is K-flat over `R`. -/
-  nodalRingResolution_kFlat : (nodalRingResolution k).KFlat
+  nodalRingResolution_kFlat : (KFlat (nodalRingResolution k))
   /-- The augmentation of the displayed `x`-resolution to `R/(x)`. -/
   xAxisAugmentation : xAxisResolution k ⟶
     singleModule (PolynomialRing k) (PolynomialXAxisModule k)
   /-- The displayed `x`-complex is a resolution of `R/(x)`. -/
   xAxisAugmentation_quasiIso : QuasiIso xAxisAugmentation
   /-- The displayed `x`-resolution is K-flat over `R`. -/
-  xAxisResolution_kFlat : (xAxisResolution k).KFlat
+  xAxisResolution_kFlat : (KFlat (xAxisResolution k))
   /-- Computing `N ⊗_R^ᴸ A_R` with the `xy`-resolution gives `N[1] ⊕ N` in `D(A)`. -/
   tensorXAxisWithRestrictedNodalRingIsoSplit :
     derivedTensorXAxisWithRestrictedNodalRing k ≅
@@ -329,17 +330,17 @@ private theorem scalarCone_isStrictlyLE {R : Type u} [CommRing R] (a : R) :
     isZero_single_obj_X (.up ℤ) 0 (ModuleCat.of R R) n (by omega)⟩
 
 private theorem scalarCone_kFlat {R : Type u} [CommRing R] (a : R) :
-    (mappingCone (scalarMultiplication R a)).KFlat := by
+    (KFlat (mappingCone (scalarMultiplication R a))) := by
   have := scalarCone_isStrictlyLE a
   have (n : ℤ) : Projective ((mappingCone (scalarMultiplication R a)).X n) :=
     scalarCone_projective a n
-  exact _root_.CochainComplex.KFlat.kFlat_of_flat _ 0
+  exact KFlat.kFlat_of_flat _ 0
 
 private theorem axis_resolution_kFlat (k : Type u) [CommRing k] :
-    (xAxisResolution k).KFlat ∧ (nodalRingResolution k).KFlat :=
+    (KFlat (xAxisResolution k)) ∧ (KFlat (nodalRingResolution k)) :=
   ⟨scalarCone_kFlat _, scalarCone_kFlat _⟩
 
-open DerivedCategory in
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory in
 private theorem exists_quasiIso_of_nonempty_iso {C : Type*} [Category C] [Abelian C]
     (P L : CochainComplex C ℤ) [P.IsKProjective]
     (h : Nonempty (Q.obj P ≅ Q.obj L)) : ∃ f : P ⟶ L, QuasiIso f := by
@@ -409,9 +410,9 @@ private def mapSingleConeIso {C : Type u} {D : Type v} [Category C] [Category D]
 
 private theorem extendScalarsRingIso_scalar {R S : Type u} [CommRing R] [CommRing S]
     (φ : R →+* S) (a : R) :
-    (φ.extendScalarsRingIso).hom ≫ ModuleCat.ofHom (LinearMap.lsmul S S (φ a)) =
+    ((RingHom.extendScalarsRingIso φ)).hom ≫ ModuleCat.ofHom (LinearMap.lsmul S S (φ a)) =
       (ModuleCat.extendScalars φ).map (ModuleCat.ofHom (LinearMap.lsmul R R a)) ≫
-        (φ.extendScalarsRingIso).hom := by
+        ((RingHom.extendScalarsRingIso φ)).hom := by
   let := φ.toAlgebra
   apply ModuleCat.ExtendScalars.hom_ext
   intro r
@@ -428,7 +429,7 @@ private def extendScalarsScalarConeIso {R S : Type u} [CommRing R] [CommRing S]
   have : PreservesBinaryBiproducts (ModuleCat.extendScalars φ) :=
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   have : (ModuleCat.extendScalars φ).Additive := Functor.additive_of_preservesBinaryBiproducts _
-  exact mapSingleConeIso (ModuleCat.extendScalars φ) _ _ (φ.extendScalarsRingIso)
+  exact mapSingleConeIso (ModuleCat.extendScalars φ) _ _ ((RingHom.extendScalarsRingIso φ))
     (extendScalarsRingIso_scalar φ a)
 
 private def tensorScalarConeIso {R : Type u} [CommRing R] (N : ModuleCat.{u} R) (a : R) :
@@ -444,7 +445,7 @@ private def tensorScalarConeIso {R : Type u} [CommRing R] (N : ModuleCat.{u} R) 
   change a • (r • n) = (a * r) • n
   rw [mul_smul]
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 private def zeroConeDerivedIso {C : Type*} [Category C] [Abelian C]
     (K : CochainComplex C ℤ) :
     DerivedCategory.Q.obj (mappingCone (0 : K ⟶ K)) ≅
@@ -591,3 +592,4 @@ public noncomputable def derivedTensorModuleStructuresDiffer
 end CochainComplex.DerivedChangeOfRings
 
 end
+end Stacks

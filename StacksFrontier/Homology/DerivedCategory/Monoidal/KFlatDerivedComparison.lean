@@ -50,14 +50,16 @@ changes.
 * [The Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -153,7 +155,7 @@ theorem derivedLocalizedTensorIso_hom_app_app_comp {K L : CochainComplex A ℤ}
         (kFlatQuasiIso (curriedTensor A)) (kFlatQuasiIso (curriedTensor A))
         (derivedTensorSource A) (derivedLocalizedTensor A)).app
           (kFlatObjOf (curriedTensor A) K hK)).app (kFlatObjOf (curriedTensor A) L hL)).hom :=
-  comp_iso_hom_of_eq_comp_inv _ (derivedLocalizedTensorIso_hom_app_app' A hK hK' hL)
+  CategoryTheory.comp_iso_hom_of_eq_comp_inv _ (derivedLocalizedTensorIso_hom_app_app' A hK hK' hL)
 
 /-! ### The two-sided comparison as a composite -/
 
@@ -202,7 +204,7 @@ theorem derivedLocalizedTensorIso_comp_comparison {K L : CochainComplex A ℤ}
         (DerivedCategory.Qh (C := A)).map (homotopyMuAux A K L).hom ≫
         (derivedQIso A (totalComplex (curriedTensor A) K L)).hom := by
   rw [comparison_hom A hK' hL]
-  exact comp_chain_two_squares
+  exact CategoryTheory.comp_chain_two_squares
     (NatTrans.naturality_app (derivedLocalizedTensorIso A).hom
       (DerivedCategory.Q.obj L) (derivedQIso A K).inv)
     (((derivedLocalizedTensorIso A).hom.app
@@ -272,7 +274,7 @@ theorem derivedTensorIso_hom {K L : CochainComplex A ℤ}
           (kFlatObjOf (curriedTensor A) K hK)).app (kFlatObjOf (curriedTensor A) L hL)).hom ≫
         (DerivedCategory.Qh (C := A)).map (homotopyMuAux A K L).hom ≫
         (derivedQIso A (totalComplex (curriedTensor A) K L)).hom :=
-  Eq.trans rfl (comp_assoc_congr _ _ _ _ (kFlatQ_map_kFlatHomotopyMu A hK hL))
+  Eq.trans rfl (CategoryTheory.comp_assoc_congr _ _ _ _ (kFlatQ_map_kFlatHomotopyMu A hK hL))
 
 /-- **The identification of the localized tensor product with the derived bifunctor, followed
 by the two-sided K-flat comparison of the latter, is the comparison of `derivedMonoidal` with
@@ -293,3 +295,4 @@ end Monoidal
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

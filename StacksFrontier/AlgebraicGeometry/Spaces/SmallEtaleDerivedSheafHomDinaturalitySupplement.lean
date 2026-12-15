@@ -27,25 +27,27 @@ Stacks 08J8 in its middle variable; on `X` it is transported from the equi-unive
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
 on it, so the statements here must be too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 08J8 on an algebraic space is dinatural in the middle variable.** For
 `u : P' ⟶ P` and `θ : A ⟶ R𝓗om(P, M)` in `D(𝒪_X)`, the transpose of `θ ≫ R𝓗om(u, M)` under
@@ -86,3 +88,4 @@ theorem smallEtaleDerivedTensorSheafHomAdjunction_homEquiv_symm_dinaturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

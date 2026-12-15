@@ -134,15 +134,17 @@ from a quasi-compact scheme of the site.
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compact formal algebraic spaces -/
 
@@ -169,7 +171,7 @@ theorem IsQuasiCompactSpace.isFormalAlgebraicSpace {X : FppfSheaf B S hS}
   obtain ⟨hset, Z, c, haffine, hetale, hsurjective⟩ := h
   refine ⟨hset, PUnit.{u + 2}, fun _ ↦ Z, fun _ ↦ c, fun _ ↦ haffine, fun _ ↦ hetale, ?_⟩
   have : Epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Z) PUnit.unit ≫
-      Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
+      Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
     rw [Sigma.ι_comp_desc]
     exact (Sheaf.isLocallySurjective_iff_epi c).mp hsurjective
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr
@@ -203,7 +205,7 @@ over `S`. The condition makes sense, and is stated, for an arbitrary morphism of
 on the big fppf site of `S`. -/
 @[stacks 0AJC "condition (3) of Stacks 0AJB taken as the definition"]
 abbrev IsQuasiCompact {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+  ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     ∀ (g : yonedaSheaf B S hS T ⟶ Y) (W : FppfSheaf B S hS)
       (p : W ⟶ yonedaSheaf B S hS T) (q : W ⟶ X), IsPullback p q g f →
         IsQuasiCompactSpace B S hS W
@@ -220,7 +222,7 @@ abbrev HasQuasiCompactFormalAtlas {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop 
     (∀ i, ∃ hci : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (c i).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (c i).hom hci) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc c) ∧
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) ∧
     ∀ (i : I) (W : FppfSheaf B S hS) (p : W ⟶ Yi i) (q : W ⟶ X),
       IsPullback p q (c i) f → IsQuasiCompactSpace B S hS W
 
@@ -276,7 +278,7 @@ abbrev QuasiCompactSpaceAgreesOnAlgebraicSpaces : Prop :=
 read as a property of morphisms of the site. -/
 public abbrev etaleProperty : MorphismProperty (BigFppfOver B S hS) :=
   MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 /-- A property of morphisms of the big fppf site of `S` which holds for isomorphisms holds
@@ -340,12 +342,12 @@ private theorem isQuasiCompactULift_of_forall_compact
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (p : F ⟶ G)
     (h : ∀ (V : BigFppfOver B S hS), CompactSpace ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ η : (uliftYoneda.{u + 1}).obj V ⟶ G,
-        Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback η p)) :
+        Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback η p)) :
     Space.IsQuasiCompactULift.{u + 1} B S hS p := by
   intro Z _ hZqc g
   obtain ⟨V, c, hVc, hcSurj, hcEtale⟩ := hZqc
   have hcE := (Space.isEtaleULift_iff_relative_etale B S hS c).mp hcEtale
-  let k : pullback (c ≫ g) p ⟶ pullback g p :=
+  let k : Limits.pullback (c ≫ g) p ⟶ Limits.pullback g p :=
     pullback.lift (pullback.fst (c ≫ g) p ≫ c) (pullback.snd (c ≫ g) p)
       (by rw [Category.assoc]; exact pullback.condition)
   have hbig : IsPullback (pullback.fst (c ≫ g) p) (k ≫ pullback.snd g p) (c ≫ g) p := by
@@ -371,7 +373,7 @@ private theorem isQuasiCompactSpace_iff_isQuasiCompactSpaceULift
     {T : BigFppfOver B S hS} {g : yonedaSheaf B S hS T ⟶ Y} {W : FppfSheaf B S hS}
     {p : W ⟶ yonedaSheaf B S hS T} {q : W ⟶ X} (sq : IsPullback p q g f) :
     IsQuasiCompactSpace B S hS W ↔
-      Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback g.hom f.hom) := by
+      Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback g.hom f.hom) := by
   have hsq : IsPullback p.hom q.hom g.hom f.hom :=
     sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   refine (hagree W (Space.isAlgebraicSpaceULift_of_iso B S hS hsq.isoPullback.symm
@@ -425,3 +427,4 @@ theorem isQuasiCompact_iff_hasPropertyULift {X Y : FppfSheaf B S hS} (f : X ⟶ 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -47,62 +47,64 @@ therefore canonically the pullback maps, not merely isomorphic choices.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- The property of a scheme over `S` that its structure morphism is étale. -/
-abbrev IsEtaleOver (S : Scheme.{u}) : ObjectProperty (Over S) :=
-  fun X ↦ Etale X.hom
+abbrev IsEtaleOver (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over S) :=
+  fun X ↦ AlgebraicGeometry.Etale X.hom
 
 /-- The category of schemes étale over `S`. -/
-abbrev EtaleOver (S : Scheme.{u}) := (IsEtaleOver S).FullSubcategory
+abbrev EtaleOver (S : AlgebraicGeometry.Scheme.{u}) := (IsEtaleOver S).FullSubcategory
 
 /-- The property that the scheme underlying a descent datum relative to
 `S' ⟶ S` is étale over `S'`. -/
-abbrev IsEtaleDescentData {S S' : Scheme.{u}} (g : S' ⟶ S) :
+abbrev IsEtaleDescentData {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     ObjectProperty (DescentData (fun _ : Unit ↦ g)) :=
-  fun D ↦ Etale (D.obj ()).hom
+  fun D ↦ AlgebraicGeometry.Etale (D.obj ()).hom
 
 /-- The category of descent data relative to `S' ⟶ S` whose underlying scheme
 is étale over `S'`. -/
-abbrev EtaleDescentData {S S' : Scheme.{u}} (g : S' ⟶ S) :=
+abbrev EtaleDescentData {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :=
   (IsEtaleDescentData g).FullSubcategory
 
 /-- The functor forgetting the descent isomorphism of an étale descent datum relative to
 `S' ⟶ S`, retaining its underlying étale scheme over `S'`. -/
 @[stacks 0BTZ]
-def etaleDescentDataForget {S S' : Scheme.{u}} (g : S' ⟶ S)
+def etaleDescentDataForget {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
     [UniversalHomeomorphism g] : EtaleDescentData g ⥤ EtaleOver S' where
   obj D := ⟨D.obj.obj (), D.property⟩
   map f := ObjectProperty.homMk (f.hom.hom ())
   map_id D := ObjectProperty.hom_ext _ (DescentData.id_hom D.obj ())
   map_comp f h := ObjectProperty.hom_ext _ (DescentData.comp_hom f.hom h.hom ())
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical descent datum of an étale scheme over `S` has an étale underlying scheme
 over `X`. -/
 @[stacks 0BTI "étale objects"]
 theorem canonicalDescentData_etale (f : X ⟶ S) (U : S.Etale) :
     IsEtaleDescentData f
-      ((DescentData.canonicalFunctor f).obj ((Scheme.Etale.forget S).obj U)) := by
+      ((DescentData.canonicalFunctor f).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj U)) := by
   let P := DescentData.pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)
-  let D := (DescentData.trivialFunctor S).obj ((Scheme.Etale.forget S).obj U)
-  change Etale ((P.functor.obj D).obj ()).hom
-  have : Etale ((Scheme.Etale.forget S).obj U).hom := U.prop
-  have : Etale ((Over.pullback f).obj ((Scheme.Etale.forget S).obj U)).hom := by
-    change Etale (pullback.snd ((Scheme.Etale.forget S).obj U).hom f)
+  let D := (DescentData.trivialFunctor S).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj U)
+  change AlgebraicGeometry.Etale ((P.functor.obj D).obj ()).hom
+  have : AlgebraicGeometry.Etale ((AlgebraicGeometry.Scheme.Etale.forget S).obj U).hom := U.prop
+  have : AlgebraicGeometry.Etale ((Over.pullback f).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj U)).hom := by
+    change AlgebraicGeometry.Etale (pullback.snd ((AlgebraicGeometry.Scheme.Etale.forget S).obj U).hom f)
     infer_instance
   have : IsIso (P.objIso D).hom.left := by
     change IsIso ((Over.forget X).map (P.objIso D).hom)
     infer_instance
   have hcomm : (P.objIso D).hom.left ≫
-      ((Over.pullback f).obj ((Scheme.Etale.forget S).obj U)).hom =
+      ((Over.pullback f).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj U)).hom =
         ((P.functor.obj D).obj ()).hom := (P.objIso D).hom.w
   rw [← hcomm]
   infer_instance
@@ -113,9 +115,10 @@ relative to `f` with étale underlying `X`-scheme. -/
 def etaleDescentFunctor (f : X ⟶ S) :
     S.Etale ⥤ EtaleDescentData f :=
   (IsEtaleDescentData f).lift
-    ((Scheme.Etale.forget S) ⋙ DescentData.canonicalFunctor f)
+    ((AlgebraicGeometry.Scheme.Etale.forget S) ⋙ DescentData.canonicalFunctor f)
     (canonicalDescentData_etale f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

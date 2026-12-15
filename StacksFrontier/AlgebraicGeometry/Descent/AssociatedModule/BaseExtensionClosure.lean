@@ -175,17 +175,19 @@ the functor restricted to `QCoh(𝒪_S)`: `ε_*C` is a short complex of *all* `�
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Additivity and left exactness of the two functors -/
 
@@ -371,10 +373,10 @@ discharged is `AlgebraicGeometry.BigFppfOver.isQuasicoherentOnSite_shortExact_X�
 where the `@[stacks 0GNC]` attribute sits.  Because this statement still carries them it carries
 no attribute. -/
 public theorem isQuasicoherentOnSite_X₂_of_shortExact_of_epi_baseRestrictModule
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hsurj : BaseQuasicoherentIsEssImageAssociatedModule B S hS τ)
     (hepi : Epi ((baseRestrictModule B S hS τ).map C.g)) :
-    C.X₂.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite C.X₂) := by
   have := isIso_baseCounit_app_X₂ hC (hsurj _ h₁) (hsurj _ h₃) hepi
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (asIso ((baseAssociatedModuleAdjunction B S hS τ).counit.app C.X₂))
@@ -399,9 +401,9 @@ Proposition 03DW — as the only hypothesis.  It too is now a theorem, at every 
 statement is superseded for citation purposes by
 `AlgebraicGeometry.BigFppfOver.isQuasicoherentOnSite_shortExact_X₂_all`. -/
 public theorem isQuasicoherentOnSite_X₂_of_shortExact_fppf_of_epi_baseRestrictModule
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hepi : Epi ((baseRestrictModule B S hS SiteKind.fppf).map C.g)) :
-    C.X₂.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite C.X₂) :=
   isQuasicoherentOnSite_X₂_of_shortExact_of_epi_baseRestrictModule hC h₁ h₃
     (baseQuasicoherentIsEssImageAssociatedModule_fppf B S hS) hepi
 
@@ -412,7 +414,7 @@ instance, at `τ = fppf`, over `hepi` taken for every short exact sequence. -/
 public theorem isClosedUnderExtensions_isQuasicoherentOnSite_fppf_of_epi_baseRestrictModule
     (hepi : ∀ C : ShortComplex (SheafOfModules.{u}
         (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf)),
-      C.ShortExact → C.X₁.IsQuasicoherentOnSite → C.X₃.IsQuasicoherentOnSite →
+      C.ShortExact → (SheafOfModules.IsQuasicoherentOnSite C.X₁) → (SheafOfModules.IsQuasicoherentOnSite C.X₃) →
         Epi ((baseRestrictModule B S hS SiteKind.fppf).map C.g)) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf)).IsClosedUnderExtensions where
@@ -425,3 +427,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

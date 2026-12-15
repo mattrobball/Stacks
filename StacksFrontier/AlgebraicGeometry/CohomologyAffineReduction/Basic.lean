@@ -88,7 +88,7 @@ one.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -196,8 +196,8 @@ is false; the ringed space statement is
 records that it transfers to schemes with no transport. -/
 theorem rightAcyclic_schemePushforward_obj {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Opens Y.carrier)
     (I : X.Modules) (hI : Injective I) :
-    (SheafOfModules.evaluation Y.ringCatSheaf (op V)).rightAcyclic
-      ((Scheme.Modules.pushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation Y.ringCatSheaf (op V))
+      ((Scheme.Modules.pushforward f).obj I)) :=
   Stacks.Cohomology.DerivedPushforwardSections.rightAcyclic_modulePushforward_obj
     (hom f) V I hI
 

@@ -19,6 +19,7 @@ functor, a left adjoint, commutes with the filtered colimits computing fibres.
   naturally in `P`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -26,6 +27,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type) [Ring R]
 
@@ -43,6 +45,7 @@ def freeSplitAdj : freeSplit.{w, 0} R ⊣ forget (ModuleCat.{w} R) :=
 end ModuleCat
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : J.Point.{w})
   [LocallySmall.{w} C] (R : Type) [Ring R] [HasWeakSheafify J (ModuleCat.{w} R)]
@@ -68,7 +71,7 @@ def freeSheafFiberIso :
 goes to the generator on the germ of `p`. -/
 theorem freeSheafFiberIso_hom_app_toPresheafFiber (P : Sheaf J (Type w)) (X : C)
     (x : Φ.fiber.obj X) (p : P.obj.obj (Opposite.op X)) :
-    (Φ.freeSheafFiberIso R).hom.app P
+    ((Point.freeSheafFiberIso Φ R)).hom.app P
       (Φ.toPresheafFiber X x ((Sheaf.composeAndSheafify J (ModuleCat.freeSplit.{w, 0} R)).obj P).obj
         ((CategoryTheory.toSheafify J (P.obj ⋙ ModuleCat.freeSplit.{w, 0} R)).app (Opposite.op X)
           (ModuleCat.freeSplitMk p))) =
@@ -106,3 +109,4 @@ theorem freeSheafFiberIso_hom_app_toPresheafFiber (P : Sheaf J (Type w)) (X : C)
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

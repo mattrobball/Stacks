@@ -95,7 +95,7 @@ the homology comparison of `G₀` at `H₀ K`, `G₀` applied to the homology co
 and the counit at `H^q K`. -/
 theorem homologyMap_counit_eq (K : CochainComplex A ℤ) (q : ℤ) :
     HomologicalComplex.homologyMap
-        ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) q =
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) q =
       homologyComparison G₀ ((H₀.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q ≫
         G₀.map (homologyComparison H₀ K q) ≫ adj.counit.app (K.homology q) :=
   homologyMap_eq_of_f_eq_counit adj K _ (fun _ => rfl) q
@@ -105,7 +105,7 @@ homology comparison of `H₀` at `K` and the counit at `H^q K` are invertible. -
 theorem isIso_homologyMap_counit_of_isIso_homologyComparison (K : CochainComplex A ℤ) (q : ℤ)
     (h₁ : IsIso (homologyComparison H₀ K q)) (h₂ : IsIso (adj.counit.app (K.homology q))) :
     IsIso (HomologicalComplex.homologyMap
-      ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) q) := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) q) := by
   have := isIso_homologyComparison_of_exact G₀
     ((H₀.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q
   rw [homologyMap_counit_eq]

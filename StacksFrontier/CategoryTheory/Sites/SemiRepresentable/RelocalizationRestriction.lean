@@ -62,9 +62,10 @@ localization datum; the datum here is `⟨M, N, f⟩`, whose relocalization func
 * [Stacks Project, Tag 0D8E](https://stacks.math.columbia.edu/tag/0D8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -147,3 +148,4 @@ def overMapPullbackIso {U V : C} (g : U ⟶ V) :
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

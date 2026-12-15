@@ -30,92 +30,95 @@ them.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮}
 
 /-- The restriction map of `Mor(x, y)` along `h : g₁ ⟶ g₂` of `𝒮/U` is base change along
 `h.left`, conjugated by the canonical contractions of the iterated chosen pullbacks. -/
-lemma morRestrict_eq_pullbackFiberHom (x y : p.Fiber U) {g₁ g₂ : Over U} (h : g₁ ⟶ g₂)
+lemma morRestrict_eq_pullbackFiberHom (x y : p.Fiber U) {g₁ g₂ : CategoryTheory.Over U} (h : g₁ ⟶ g₂)
     (m : pullbackFiber p x g₂.hom ⟶ pullbackFiber p y g₂.hom) :
     morRestrict p x y h m =
-      (pullbackFiberCompIso' x g₂.hom h.left g₁.hom (Over.w h)).inv ≫
+      (pullbackFiberCompIso' x g₂.hom h.left g₁.hom (CategoryTheory.Over.w h)).inv ≫
         pullbackFiberHom m h.left ≫
-        (pullbackFiberCompIso' y g₂.hom h.left g₁.hom (Over.w h)).hom := by
+        (pullbackFiberCompIso' y g₂.hom h.left g₁.hom (CategoryTheory.Over.w h)).hom := by
   refine (morRestrict_uniq p x y h m _ ?_).symm
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberCompIso'_hom_fac,
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, pullbackFiberCompIso'_hom_fac,
     pullbackFiberHom_fac_assoc]
-  rw [← Category.assoc, fiberInclusion_map_pullbackFiberCompIso'_inv_comp_pullbackMap p x h]
+  rw [← CategoryTheory.Category.assoc, fiberInclusion_map_pullbackFiberCompIso'_inv_comp_pullbackMap p x h]
 
 /-- If an arrow `k : g ⟶ Over.mk (𝟙 U)` of `𝒮/U` belongs to the sieve induced by a sieve `R`
 on `U`, then `g.hom` belongs to `R`. -/
-lemma mem_of_overEquiv_symm {R : Sieve U} {g : Over U} (k : g ⟶ Over.mk (𝟙 U))
-    (hk : ((Sieve.overEquiv (Over.mk (𝟙 U))).symm R : Sieve (Over.mk (𝟙 U))).arrows k) :
+lemma mem_of_overEquiv_symm {R : CategoryTheory.Sieve U} {g : CategoryTheory.Over U} (k : g ⟶ CategoryTheory.Over.mk (𝟙 U))
+    (hk : ((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 U))).symm R : CategoryTheory.Sieve (CategoryTheory.Over.mk (𝟙 U))).arrows k) :
     R.arrows g.hom := by
-  rw [← show k.left = g.hom by simpa using Over.w k]
+  rw [← show k.left = g.hom by simpa using CategoryTheory.Over.w k]
   exact hk
 
 /-- If `Mor(x, y)` is a sheaf, a family of morphisms `θ f : f^* x ⟶ f^* y` of the fibres, given
 over the members `f` of a covering sieve of `U` and compatible with base change, is the family
 of base changes of a single morphism `x ⟶ y` of the fibre over `U`. -/
-theorem exists_fiberHom_of_locally {J : GrothendieckTopology 𝒮} {x y : p.Fiber U}
-    (hmor : IsMorSheaf p J U x y) {R : Sieve U} (hR : R ∈ J U)
+theorem exists_fiberHom_of_locally {J : CategoryTheory.GrothendieckTopology 𝒮} {x y : p.Fiber U}
+    (hmor : IsMorSheaf p J U x y) {R : CategoryTheory.Sieve U} (hR : R ∈ J U)
     (θ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R.arrows f → (pullbackFiber p x f ⟶ pullbackFiber p y f))
     (hθ : ∀ ⦃V W : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) (γ : W ⟶ V) (b : W ⟶ U) (hb : γ ≫ f = b)
       (hb' : R.arrows b),
       θ b hb' = (pullbackFiberCompIso' x f γ b hb).inv ≫
         pullbackFiberHom (θ f hf) γ ≫ (pullbackFiberCompIso' y f γ b hb).hom) :
     ∃ m : x ⟶ y, ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), pullbackFiberHom m f = θ f hf := by
-  have hSmem : (Sieve.overEquiv (Over.mk (𝟙 U))).symm R ∈ (J.over U) (Over.mk (𝟙 U)) :=
-    J.overEquiv_symm_mem_over (Over.mk (𝟙 U)) R hR
-  have hsheaf : Presieve.IsSheafFor (morPresheaf p x y)
-      (((Sieve.overEquiv (Over.mk (𝟙 U))).symm R : Sieve (Over.mk (𝟙 U))) :
-        Presieve (Over.mk (𝟙 U))) :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 hmor _ hSmem
-  let fam : Presieve.FamilyOfElements (morPresheaf p x y)
-      (((Sieve.overEquiv (Over.mk (𝟙 U))).symm R : Sieve (Over.mk (𝟙 U))) :
-        Presieve (Over.mk (𝟙 U))) :=
+  have hSmem : (CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 U))).symm R ∈ (J.over U) (CategoryTheory.Over.mk (𝟙 U)) :=
+    J.overEquiv_symm_mem_over (CategoryTheory.Over.mk (𝟙 U)) R hR
+  have hsheaf : CategoryTheory.Presieve.IsSheafFor (morPresheaf p x y)
+      (((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 U))).symm R : CategoryTheory.Sieve (CategoryTheory.Over.mk (𝟙 U))) :
+        CategoryTheory.Presieve (CategoryTheory.Over.mk (𝟙 U))) :=
+    (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).1 hmor _ hSmem
+  let fam : CategoryTheory.Presieve.FamilyOfElements (morPresheaf p x y)
+      (((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 U))).symm R : CategoryTheory.Sieve (CategoryTheory.Over.mk (𝟙 U))) :
+        CategoryTheory.Presieve (CategoryTheory.Over.mk (𝟙 U))) :=
     fun g k hk => θ g.hom (mem_of_overEquiv_symm k hk)
   have hcompat : fam.Compatible := by
-    refine (Presieve.compatible_iff_sieveCompatible fam).2 fun Y Z k g hk => ?_
+    refine (CategoryTheory.Presieve.compatible_iff_sieveCompatible fam).2 fun Y Z k g hk => ?_
     have key (h₁ : R.arrows Z.hom) (h₂ : R.arrows Y.hom) :
         θ Z.hom h₁ = morRestrict p x y g (θ Y.hom h₂) := by
       rw [morRestrict_eq_pullbackFiberHom]
-      exact hθ Y.hom h₂ g.left Z.hom (Over.w g) h₁
+      exact hθ Y.hom h₂ g.left Z.hom (CategoryTheory.Over.w g) h₁
     exact key _ _
   obtain ⟨t, hamalg, -⟩ := hsheaf fam hcompat
   refine ⟨(pullbackFiberIdIso x).inv ≫ t ≫ (pullbackFiberIdIso y).hom, fun V f hf => ?_⟩
-  let k : (Over.mk f : Over U) ⟶ Over.mk (𝟙 U) := Over.homMk f (by simp)
-  have hk : (((Sieve.overEquiv (Over.mk (𝟙 U))).symm R : Sieve (Over.mk (𝟙 U))) :
-      Presieve (Over.mk (𝟙 U))) k := hf
+  let k : (CategoryTheory.Over.mk f : CategoryTheory.Over U) ⟶ CategoryTheory.Over.mk (𝟙 U) := CategoryTheory.Over.homMk f (by simp)
+  have hk : (((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 U))).symm R : CategoryTheory.Sieve (CategoryTheory.Over.mk (𝟙 U))) :
+      CategoryTheory.Presieve (CategoryTheory.Over.mk (𝟙 U))) k := hf
   have hres : morRestrict p x y k t = θ f (mem_of_overEquiv_symm k hk) := hamalg k hk
   rw [morRestrict_eq_pullbackFiberHom p x y k t] at hres
   rw [pullbackFiberHom_comp, pullbackFiberHom_comp,
     pullbackFiberHom_pullbackFiberIdIso_inv_eq x f]
   have hidhom : pullbackFiberHom (pullbackFiberIdIso y).hom f =
-      (pullbackFiberCompIso' y (𝟙 U) f f (Category.comp_id f)).hom := by
+      (pullbackFiberCompIso' y (𝟙 U) f f (CategoryTheory.Category.comp_id f)).hom := by
     have h₂ := (pullbackFiberIso (pullbackFiberIdIso y) f).inv_hom_id
     rw [pullbackFiberIso_inv, pullbackFiberIso_hom,
       pullbackFiberHom_pullbackFiberIdIso_inv_eq y f] at h₂
-    rw [← Category.id_comp (pullbackFiberHom (pullbackFiberIdIso y).hom f),
-      ← Iso.hom_inv_id (pullbackFiberCompIso' y (𝟙 U) f f (Category.comp_id f)),
-      Category.assoc, h₂, Category.comp_id]
+    rw [← CategoryTheory.Category.id_comp (pullbackFiberHom (pullbackFiberIdIso y).hom f),
+      ← CategoryTheory.Iso.hom_inv_id (pullbackFiberCompIso' y (𝟙 U) f f (CategoryTheory.Category.comp_id f)),
+      CategoryTheory.Category.assoc, h₂, CategoryTheory.Category.comp_id]
   rwa [hidhom]
 
 /-- If the presheaves `Mor(a, b)` of the fibre over `U` are sheaves, a family of isomorphisms
 `θ f : f^* x ≅ f^* y` of the fibres, given over the members of a covering sieve of `U` and
 compatible with base change, comes from an isomorphism `x ≅ y` of the fibre over `U`. -/
-theorem exists_fiberIso_of_locally {J : GrothendieckTopology 𝒮} {x y : p.Fiber U}
-    (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b) {R : Sieve U} (hR : R ∈ J U)
+theorem exists_fiberIso_of_locally {J : CategoryTheory.GrothendieckTopology 𝒮} {x y : p.Fiber U}
+    (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b) {R : CategoryTheory.Sieve U} (hR : R ∈ J U)
     (θ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R.arrows f → (pullbackFiber p x f ≅ pullbackFiber p y f))
     (hθ : ∀ ⦃V W : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) (γ : W ⟶ V) (b : W ⟶ U) (hb : γ ≫ f = b)
       (hb' : R.arrows b),
@@ -130,7 +133,7 @@ theorem exists_fiberIso_of_locally {J : GrothendieckTopology 𝒮} {x y : p.Fibe
     intro V W f hf γ b hb hb'
     have hiso : θ b hb' = (pullbackFiberCompIso' x f γ b hb).symm ≪≫
         pullbackFiberIso (θ f hf) γ ≪≫ pullbackFiberCompIso' y f γ b hb :=
-      Iso.ext (by simpa using hθ f hf γ b hb hb')
+      CategoryTheory.Iso.ext (by simpa using hθ f hf γ b hb hb')
     simp [hiso]
   obtain ⟨m, hm⟩ :=
     exists_fiberHom_of_locally p (hmor x y) hR (fun {_V} f hf => (θ f hf).hom) hθ
@@ -138,12 +141,13 @@ theorem exists_fiberIso_of_locally {J : GrothendieckTopology 𝒮} {x y : p.Fibe
     exists_fiberHom_of_locally p (hmor y x) hR (fun {_V} f hf => (θ f hf).inv) hθinv
   have hmn : m ≫ n = 𝟙 x := by
     refine eq_of_pullbackFiberHom_locally_eq p (hmor x x) hR fun V f hf => ?_
-    rw [pullbackFiberHom_comp, hm f hf, hn f hf, Iso.hom_inv_id, pullbackFiberHom_id]
+    rw [pullbackFiberHom_comp, hm f hf, hn f hf, CategoryTheory.Iso.hom_inv_id, pullbackFiberHom_id]
   have hnm : n ≫ m = 𝟙 y := by
     refine eq_of_pullbackFiberHom_locally_eq p (hmor y y) hR fun V f hf => ?_
-    rw [pullbackFiberHom_comp, hn f hf, hm f hf, Iso.inv_hom_id, pullbackFiberHom_id]
+    rw [pullbackFiberHom_comp, hn f hf, hm f hf, CategoryTheory.Iso.inv_hom_id, pullbackFiberHom_id]
   exact ⟨⟨m, n, hmn, hnm⟩, hm⟩
 
 end Functor
 
 end CategoryTheory
+end Stacks

@@ -46,7 +46,7 @@ theorem isPullback_restrict_comp {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' 
 
 section Witness
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
   {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
   {E : DStd X} {G : CochainComplex (TModules X.toRingedSpace) ℤ}
   {hG : Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex f G}
@@ -56,7 +56,7 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The terms of `𝒢|_V` are quasi-coherent. -/
 theorem isQuasicoherent_restrictComplex_X (i : ℤ) :
     ((restrictComplex W.V.ι G).X i).IsQuasicoherent := by
-  have : (G.X i).IsCoherent := hG.isCoherent i
+  have : (Root.SheafOfModules.IsCoherent (G.X i)) := hG.isCoherent i
   have hq : (G.X i).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   exact @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
     W.V.ι.toLRSHom.toShHom (G.X i) hq

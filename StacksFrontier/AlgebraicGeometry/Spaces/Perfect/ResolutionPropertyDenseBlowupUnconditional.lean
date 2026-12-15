@@ -95,17 +95,19 @@ The last of these is the only declaration here carrying a `stacks` attribute: it
 * [Stacks Project, Tag 01RG](https://stacks.math.columbia.edu/tag/01RG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two pieces of subfunctor bookkeeping -/
 
@@ -183,7 +185,7 @@ private theorem mono_yoneda_map_openSiteObjectHom (T : BigFppfOver B S hS)
     (Q : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
     Mono (yoneda.map (openSiteObjectHom B S hS T Q)) :=
   mono_of_presheaf_isOpenImmersion
-    (isOpenImmersion_yoneda_map B S hS _ (Scheme.Opens.instIsOpenImmersionι Q))
+    (isOpenImmersion_yoneda_map B S hS _ (AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι Q))
 
 /-- The Yoneda image of the inclusion of an open subscheme has as range the open subspace it cuts
 out. -/
@@ -191,7 +193,7 @@ private theorem range_yoneda_map_openSiteObjectHom (T : BigFppfOver B S hS)
     (Q : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
     Subfunctor.range (yoneda.map (openSiteObjectHom B S hS T Q)) = subspaceOfOpens B S hS T Q :=
   range_yoneda_map_eq_subspaceOfOpens B S hS (openSiteObjectHom B S hS T Q)
-    (Scheme.Opens.instIsOpenImmersionι Q) Q (by rw [map_openSiteObjectHom]; exact Q.range_ι)
+    (AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι Q) Q (by rw [map_openSiteObjectHom]; exact Q.range_ι)
 
 /-! ### The repaired cover -/
 
@@ -208,7 +210,7 @@ Nothing is claimed about finite presentation of `g`: that is exactly the clause 
 which the passage to the closure gives up, and no consumer of this statement uses it.  See the
 module documentation for the argument. -/
 theorem exists_finiteSchemeCover_finiteEtaleOverDenseOpen_finite_irreducibleComponents
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (hcomp : (irreducibleComponents (points B S hS X)).Finite) :
@@ -266,9 +268,9 @@ theorem exists_finiteSchemeCover_finiteEtaleOverDenseOpen_finite_irreducibleComp
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ hYalg hYqs hW₀qc _)
   have hWcompact : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hWcompactset
   have hWopenι : _root_.AlgebraicGeometry.IsOpenImmersion W.ι :=
-    Scheme.Opens.instIsOpenImmersionι W
+    AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι W
   have hWimm : _root_.AlgebraicGeometry.IsImmersion W.ι := inferInstance
-  have hWqc : QuasiCompact W.ι := quasiCompact_of_compactSpace W.ι
+  have hWqc : AlgebraicGeometry.QuasiCompact W.ι := AlgebraicGeometry.quasiCompact_of_compactSpace W.ι
   -- the scheme-theoretic closure `T` of `W` in `Y`, as an object of the site
   set T : BigFppfOver B S hS := schemeImageObj B S hS w with hT
   set i : T ⟶ Y := schemeImageObjι B S hS w with hi
@@ -290,7 +292,7 @@ theorem exists_finiteSchemeCover_finiteEtaleOverDenseOpen_finite_irreducibleComp
         subspaceOfOpens B S hS T ((BigFppfOver.toScheme B S hS).map i ⁻¹ᵁ W) := by
       refine range_yoneda_map_eq_subspaceOfOpens B S hS j hjopen _ ?_
       change Set.range W.ι.toImage = ((W.ι.imageι ⁻¹ᵁ W : (W.ι.image).Opens) : Set _)
-      rw [Scheme.Opens.preimage_imageι_ι_self W, Scheme.Hom.coe_opensRange]
+      rw [Scheme.Opens.preimage_imageι_ι_self W, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     rw [h1, ← subspaceOfOpens_preimage_yoneda_map B S hS i W, hWdef,
       subspaceOfOpens_opensOfOpenSubspace B S hS Y (U.preimage f) hW₀open]
   have hsqW : IsPullback eW.hom (yoneda.map j) (U.preimage f).ι (yoneda.map i) :=
@@ -435,7 +437,7 @@ theorem isFiniteLocallyFree_presheaf_fromPreimage_subspaceOfOpens_of_isIso
           (BigFppfOver.toScheme B S hS).map bh =
         ((BigFppfOver.toScheme B S hS).map bh ∣_ Qs) ≫ Qs.ι := by
       rw [map_openSiteObjectHom]
-      exact (morphismRestrict_ι _ _).symm
+      exact (AlgebraicGeometry.morphismRestrict_ι _ _).symm
     exact h1.trans h2
   -- the two cartesian squares over the same cospan
   have hsq₁ : IsPullback ((subspaceOfOpens B S hS T Qs).fromPreimage (yoneda.map bh))
@@ -493,7 +495,7 @@ theorem exists_schemeCover_isProper_hasResolutionProperty_isFiniteLocallyFreeOve
       IsQuasiCompactSpace B S hS (representedAlgebraicSpace B S hS T).obj ∧
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal
         (representedAlgebraicSpace B S hS T).obj ∧
-      _root_.AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.HasResolutionProperty ((BigFppfOver.toScheme B S hS).obj T) ∧
       IsFiniteLocallyFreeOverOpenSubspace B S hS g U := by
   -- the repaired cover of Stacks 0GUN
   obtain ⟨T, g₀, U₀, hg₀surj, hg₀fin, hU₀open, hU₀qc, hU₀dense, -, hU₀et, hTcomp⟩ :=
@@ -537,7 +539,7 @@ theorem exists_schemeCover_isProper_hasResolutionProperty_isFiniteLocallyFreeOve
   have hV'open : IsOpenSubspace B S hS V' := isOpenSubspace_subspaceOfOpens B S hS T V
   have hV'dense : Dense (Set.range (pointsMap B S hS V'.toFunctor V'.ι)) := by
     rw [hV', range_pointsMap_subspaceOfOpens B S hS T V]
-    exact (schemePointsHomeomorph B S hS T).dense_preimage hVdense
+    exact (Homeomorph.dense_preimage (schemePointsHomeomorph B S hS T) hVdense)
   obtain ⟨U, hUopen, hUqc, hUdense, -, hUpre, hUet⟩ :=
     exists_isOpenSubspace_isQuasiCompactSpace_dense_le_preimage_le_of_isIntegralHom B S hS
       X.property
@@ -693,9 +695,10 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty_uncondition
           HasResolutionProperty.{u, u} B S hS Y.obj Y.property :=
   exists_closedFiltration_admissibleBlowups_resolutionProperty B S hS
     (forall_exists_isQuasiCompact_dense_isAdmissibleBlowup_hasResolutionProperty B
-      (⊤_ Scheme.{u}) B.contains_terminal) X hqc hqs
+      (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal) X hqc hqs
 
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

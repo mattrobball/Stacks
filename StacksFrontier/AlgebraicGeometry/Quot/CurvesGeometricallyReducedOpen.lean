@@ -71,19 +71,21 @@ by algebraic spaces and an open immersion; nothing about it uses that `Curves` i
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The geometrically reduced fibre locus of a morphism of algebraic spaces does not change when
 the morphism is precomposed with an isomorphism of the source: the fibres over every
@@ -98,7 +100,7 @@ theorem geometricallyReducedFibreLocus_iso_comp {X X' Y : (BigFppfOver B S hS)�
   refine (mem_geometricallyReducedFibreLocus_iff B S hS (e.hom ≫ f) hX' hY p).trans
     (Iff.trans ?_ (mem_geometricallyReducedFibreLocus_iff B S hS f hX hY p).symm)
   let g : B.obj p.contained ⟶ B.obj hS := ⟨p.toBase⟩
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let σ := restrictedSection B S hS Y p.contained g p.value
   have hiso := pullback.map_isIso (R.map (e.hom ≫ f)) σ (R.map f) σ (R.map e.hom) (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, Functor.map_comp]) (by rw [Category.comp_id, Category.id_comp])
@@ -173,16 +175,16 @@ theorem isOpenCurvesLocus_isGeometricallyReducedFamily_of_isOpen
 `g : T ⟶ W` has geometrically reduced fibres exactly when `g` is geometrically reduced. -/
 theorem isGeometricallyReducedFamily_curveFamilyOfSchemeMorphism_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsGeometricallyReducedFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+      AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) :=
   Space.forall_isGeometricallyReducedFibreAt_yoneda_map_iff B integerBase hZ g
 
 /-- **Condition (2)(b) of Stacks 0E0G.** Let `X` be a proper scheme of dimension at most one
@@ -191,19 +193,19 @@ with `W` the spectrum of `k`. The family of curves attached to it has geometrica
 fibres exactly when `X` is geometrically reduced over `k` (Stacks 035V). -/
 theorem isGeometricallyReducedFamily_curveFamilyOfSchemeMorphism_iff_over_field
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k)) :
+    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k)) :
     IsGeometricallyReducedFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
       IsGeometricallyReducedOver ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hk) := by
-  have _ : MorphismProperty.RespectsIso (@GeometricallyReduced : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyReduced : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [isGeometricallyReducedFamily_curveFamilyOfSchemeMorphism_iff]
   exact (MorphismProperty.cancel_right_of_respectsIso _ _ _).symm.trans
@@ -269,15 +271,15 @@ of `X` factors through `Curves^{geomred}` exactly when `X` is geometrically redu
 `AlgebraicGeometry.factors_curvesGeomred_over_field_iff`. -/
 theorem factors_curvesGeometricallyReduced_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
+    (hk : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
     (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -300,23 +302,23 @@ end OpenSubstack
 a proper scheme `X` of dimension at most one over a field `k` has geometrically reduced fibres
 exactly when `X` is geometrically reduced over `k` (Stacks 035V). -/
 theorem isGeometricallyReducedFamily_curveFamilyOfScheme_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     IsGeometricallyReducedFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
       IsGeometricallyReducedOver X.hom := by
   let g := integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk
     X.hom
   have hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom :=
     Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ g
-      (inferInstanceAs (QuasiCompact X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom))
   have hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom :=
-    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (IsSeparated X.hom))
+    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom))
   have hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom :=
     (Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ g).2
-      (inferInstanceAs (QuasiSeparated X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))
   exact (isGeometricallyReducedFamily_curveFamilyOfSchemeMorphism_iff B hZ g
-    (inferInstanceAs (Flat X.hom)) (inferInstanceAs (IsProper X.hom))
-    (inferInstanceAs (LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim).trans
+    (inferInstanceAs (AlgebraicGeometry.Flat X.hom)) (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim).trans
     (geometricallyReduced_iff_forall_isGeometricallyReducedAt X.hom)
 
 /-! ### Stacks 0E0G -/
@@ -365,8 +367,8 @@ geometrically reduced over `k`. -/
 classifying morphism factors through Curves^{geomred} iff the scheme is geometrically reduced \
 over the field"]
 theorem factors_curvesGeomred_over_field_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -399,8 +401,8 @@ theorem curvesGeomred_isOpenSubstack_and_factors_iff :
           (IsGeometricallyReducedFamily B hZ).FullSubcategory,
           z ⋙ (IsGeometricallyReducedFamily B hZ).ι = y) ↔
         IsGeometricallyReducedFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
-    (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -428,8 +430,8 @@ theorem exists_curvesGeomred_openSubstack
       (∀ F : CurveFamily B hZ,
         U.property ((curvesSmallEquivalence B hZ h).functor.obj F) ↔
           IsGeometricallyReducedFamily B hZ F) ∧
-      ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-        (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
+      ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
         U.property ((curvesSmallEquivalence B hZ h).functor.obj
             (curveFamilyOfScheme X B hZ hk hdim)) ↔
           IsGeometricallyReducedOver X.hom :=
@@ -443,3 +445,4 @@ end SmallModel
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,23 +41,25 @@ which transports short exactness.
 * [Stacks Project, Tag 06CC](https://stacks.math.columbia.edu/tag/06CC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The Zariski model of modules on a representable algebraic space is exact. -/
 instance preservesFiniteLimits_zariskiModel (T : BigFppfOver B S hS) :
     PreservesFiniteLimits (zariskiModel B S hS T) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  have := SmallEtale.preservesFiniteLimits_associatedModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
   have : (structureModulesToModules B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩).IsEquivalence :=
@@ -130,7 +132,7 @@ theorem shortExact_idealForm_of_scheme
           (representedSpaceMap B S hS (representedClosedHom B S hS T₀ W))).map
           (representedIdealSheafMap B S hS g₀ W Z f₀ sq₀) = 0,
       (ShortComplex.mk _ _ h).ShortExact :=
-  (ShortComplex.exists_shortExact_mk_iff_of_comparison _ _ _ _
+  (CategoryTheory.ShortComplex.exists_shortExact_mk_iff_of_comparison _ _ _ _
     (definingIdealSheafZariskiModelIso B S hS T₂ Y) (definingIdealSheafZariskiModelIso B S hS T₁ Z)
     (definingIdealSheafZariskiModelIso B S hS T₀ W)
     (zariskiModelPullbackIso B S hS g₁ (relativelyRepresentable_yoneda_map B S hS g₁))
@@ -141,10 +143,11 @@ theorem shortExact_idealForm_of_scheme
       f₁ sq₁ f₁' comm₁)
     (idealSheafMap_eq_zariskiModel B S hS g₀ (relativelyRepresentable_yoneda_map B S hS g₀) W Z
       f₀ sq₀ f₀' comm₀)).mpr
-    (ShortComplex.exists_shortExact_mk_map (zariskiModel B S hS _) _ _ h)
+    (CategoryTheory.ShortComplex.exists_shortExact_mk_map (zariskiModel B S hS _) _ _ h)
 
 end Sequence
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

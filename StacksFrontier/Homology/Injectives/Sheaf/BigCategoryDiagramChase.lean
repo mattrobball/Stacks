@@ -80,7 +80,7 @@ theorem exists_small_abelian_subcategory_yonedaSheaf (A : S → 𝒜) :
             Sheaf (epiPretopology P.FullSubcategory).toGrothendieck AddCommGrpCat.{v},
           F.Full ∧ F.Faithful ∧
             Nonempty (PreservesFiniteLimits F) ∧ Nonempty (PreservesFiniteColimits F) ∧
-            GrothendieckTopology.HasConservativeFamily.{max u v}
+            CategoryTheory.GrothendieckTopology.HasConservativeFamily.{max u v}
               (epiPretopology P.FullSubcategory).toGrothendieck := by
   obtain ⟨P, hclos, hsmall, hA⟩ := exists_abelian_closureCore A
   refine ⟨P, hsmall, hA, ?_⟩

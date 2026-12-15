@@ -61,9 +61,10 @@ category attached to its own structure functor.
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor.TwoYoneda
+open _root_.CategoryTheory CategoryTheory.Functor.TwoYoneda
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
@@ -187,3 +188,4 @@ theorem exists_whiskerLeft_of_unitHom (hj : j.hom.toFunctor = Over.map r)
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

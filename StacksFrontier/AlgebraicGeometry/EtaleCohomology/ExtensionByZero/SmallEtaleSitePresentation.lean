@@ -41,13 +41,15 @@ passage to direct images and then to their left adjoints.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v' u'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
 
 /-- **Composition with `U ⟶ S` is continuous for Mathlib's presentation of the small étale
 site**, in the spelling in which `U` is presented as an object of a big étale site and the target
@@ -135,3 +137,4 @@ def sheafEquivExtensionByZeroIso [HasLimitsOfSize.{u, u} A]
     (sheafEquiv B S hS A).toAdjunction
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

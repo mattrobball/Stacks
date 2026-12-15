@@ -81,7 +81,7 @@ theorem baseChangeAllDegrees_of_smooth (h0EZR : EtaleLocalHigherBaseChange.{u})
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
       S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
     change S.Opens at V
-    obtain ⟨d, U, -, hxU, hUV, π, hπ, hcomp⟩ := exists_affine_open_etale_affineSpace f x V hV hxV
+    obtain ⟨d, U, -, hxU, hUV, π, hπ, hcomp⟩ := AlgebraicGeometry.exists_affine_open_etale_affineSpace f x V hV hxV
       (InfinitesimalLifting.smoothAt_of_smooth_ι_comp f (U := ⊤) (Set.mem_univ x) inferInstance)
     have : Etale π := hπ
     refine ⟨V, U, hUV, hxU, ?_⟩

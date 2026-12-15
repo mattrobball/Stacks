@@ -19,16 +19,18 @@ map of Stacks 0DJ7.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' : Scheme.{u}} (g' : X' ⟶ X)
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
 
 /-- The component at a complex `P` of the derived pullback natural transformation along `g'` is
 the pullback comparison map `pullbackComparisonOnComplex g' P`. -/
@@ -39,6 +41,7 @@ theorem derivedPullbackNatTrans_app_eq (P : CochainComplex X.Modules ℤ) :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open RingTheory.TorIndependence
 
@@ -62,7 +65,7 @@ theorem baseChangeTensorRingMap_eq_of_comp {R A R' A' : Type u}
     rw [ht, map_mul, ← RingHom.comp_apply, ← RingHom.comp_apply φ, hl, hr, ← ht,
       baseChangeTensorRingMap_tmul]
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The local ring of a fibre product is a localization of the tensor product of the local
 rings**, for the ring map of the square along which the map of Stacks 0DJ7 is linear. -/
@@ -129,3 +132,4 @@ theorem exists_isLocalization_stalk (hpb : IsPullback g' f' f g) (x' : X') :
   exact hM
 
 end AlgebraicGeometry
+end Stacks

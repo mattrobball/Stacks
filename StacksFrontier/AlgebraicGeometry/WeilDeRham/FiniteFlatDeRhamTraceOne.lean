@@ -44,11 +44,11 @@ computed on the free module `Γ(P, W)^e` it is isomorphic to. -/
 theorem finiteTrace_app_one_of_linearEquiv (W : P.Opens) (hW : IsAffineOpen W) (e : ℕ)
     (φ : letI := (f.app W).hom.toAlgebra
       Γ(X, f ⁻¹ᵁ W) ≃ₗ[Γ(P, W)] (Fin e → Γ(P, W))) :
-    (show Γ(P, W) from (f.finiteTrace).app W (1 : Γ(X, f ⁻¹ᵁ W))) = (e : Γ(P, W)) := by
+    (show Γ(P, W) from ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).app W (1 : Γ(X, f ⁻¹ᵁ W))) = (e : Γ(P, W)) := by
   let := (f.app W).hom.toAlgebra
-  have := f.moduleFinite_app W hW
-  have := f.moduleProjective_app W hW
-  refine (f.finiteTrace_app_of_isAffineOpen W hW 1).trans ?_
+  have := (AlgebraicGeometry.Scheme.Hom.moduleFinite_app f W hW)
+  have := (AlgebraicGeometry.Scheme.Hom.moduleProjective_app f W hW)
+  refine ((AlgebraicGeometry.Scheme.Hom.finiteTrace_app_of_isAffineOpen f W hW 1)).trans ?_
   change Stacks.Discriminant.finiteProjectiveTrace Γ(P, W) Γ(X, f ⁻¹ᵁ W)
     (Algebra.lmul Γ(P, W) Γ(X, f ⁻¹ᵁ W) 1) = _
   rw [map_one, Module.End.one_eq_id,
@@ -83,7 +83,7 @@ theorem finiteTrace_app_one_of_le (e : ℕ)
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)))
     [q.IsLocallyFreeData] (i : q.I) (σ : (q.generators i).I ≃ Fin e) (W : P.Opens)
     (hW : IsAffineOpen W) (h : W ≤ q.X i) :
-    (show Γ(P, W) from (f.finiteTrace).app W (1 : Γ(X, f ⁻¹ᵁ W))) = (e : Γ(P, W)) := by
+    (show Γ(P, W) from ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).app W (1 : Γ(X, f ⁻¹ᵁ W))) = (e : Γ(P, W)) := by
   obtain ⟨L⟩ := nonempty_linearEquiv_sections_of_le _ e q i σ W h
   let := (f.app W).hom.toAlgebra
   exact finiteTrace_app_one_of_linearEquiv f W hW e
@@ -102,7 +102,7 @@ theorem finiteTrace_app_one (e : ℕ)
     [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (U : P.Opens) :
-    (show Γ(P, U) from (f.finiteTrace).app U (1 : Γ(X, f ⁻¹ᵁ U))) = (e : Γ(P, U)) := by
+    (show Γ(P, U) from ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).app U (1 : Γ(X, f ⁻¹ᵁ U))) = (e : Γ(P, U)) := by
   obtain ⟨q, hq, hr⟩ := h.exists_isFiniteLocallyFreeOfRankData
   let ι := {p : P.affineOpens × q.I // (p.1 : P.Opens) ≤ U ∧ (p.1 : P.Opens) ≤ q.X p.2}
   refine TopCat.Sheaf.eq_of_locally_eq' P.sheaf (fun j : ι => (j.val.1 : P.Opens)) U
@@ -113,7 +113,7 @@ theorem finiteTrace_app_one (e : ℕ)
       (TopologicalSpace.Opens.isBasis_iff_nbhd.mp P.isBasis_affineOpens) hxV
     exact TopologicalSpace.Opens.mem_iSup.mpr
       ⟨⟨(⟨W, hW⟩, i), hWV.trans g.le, hWV.trans g'.le⟩, hxW⟩
-  · have hnat := PresheafOfModules.naturality_apply (f.finiteTrace).val (homOfLE j.property.1).op
+  · have hnat := PresheafOfModules.naturality_apply ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).val (homOfLE j.property.1).op
       (1 : Γ(X, f ⁻¹ᵁ U))
     have h1 : ((Scheme.Modules.pushforward f).obj
         (_root_.SheafOfModules.unit X.ringCatSheaf)).val.map (homOfLE j.property.1).op

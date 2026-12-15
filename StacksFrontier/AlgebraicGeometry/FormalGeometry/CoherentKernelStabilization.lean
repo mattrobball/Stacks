@@ -87,7 +87,7 @@ open Stacks.InverseSystems.EndIterate
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -176,8 +176,8 @@ chain condition of [Stacks, Tag 01Y8] for quasi-coherent submodules of a coheren
 Noetherian scheme, `AlgebraicGeometry.exists_eventually_constant_quasicoherentSubmodules`; the
 chain is `n ↦ Ker(gⁿ)`, monotone by `monotone_kernelSubmodule_iterate` and quasi-coherent by
 `isQuasicoherent_kernelSubmodule_self`. -/
-public theorem stabilizes_of_isCoherent {X : Scheme.{u}} [IsNoetherian X] {F : X.Modules}
-    [F.IsCoherent] (g : F ⟶ F) : Stabilizes g := by
+public theorem stabilizes_of_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {F : X.Modules}
+    [(Root.SheafOfModules.IsCoherent F)] (g : F ⟶ F) : Stabilizes g := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨n₀, hn₀⟩ := AlgebraicGeometry.exists_eventually_constant_quasicoherentSubmodules X F
     (fun k => kernelSubmodule (iterate g k))
@@ -192,12 +192,12 @@ public theorem stabilizes_of_isCoherent {X : Scheme.{u}} [IsNoetherian X] {F : X
 `stabilizes_of_isCoherent` at `Stacks.Algebraization.PrincipalQuotientTower.mulF`, multiplication
 by the image of `f ∈ A` in `Γ(X, 𝒪_X)`, which is the shape in which the `r = 1` results of
 [Stacks, Tags 0H3D, 0H3E and 0BLD] carry the hypothesis `hstab`. -/
-public theorem stabilizes_mulF_of_isCoherent {X : Scheme.{u}} [IsNoetherian X] {A : Type u}
+public theorem stabilizes_mulF_of_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {A : Type u}
     [CommRing A]
     (ρ : A →+*
       (structureSheafRing X.toRingedSpace).obj.obj (op (⊤ : Opens X.toRingedSpace.carrier)))
     (f : A) (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hF : (F : X.Modules).IsCoherent) :
+    (hF : (Root.SheafOfModules.IsCoherent (F : X.Modules))) :
     Stabilizes (PrincipalQuotientTower.mulF X ρ f F) :=
   @stabilizes_of_isCoherent X inferInstance (F : X.Modules) hF
     (PrincipalQuotientTower.mulF X ρ f F)

@@ -24,9 +24,10 @@ complex, read through the identifications `QK ⊗ QL ≅ Q(K ⊗ L)` of
   `F.mapDerivedCategory` at the image of a pair of K-flat complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂
@@ -226,7 +227,7 @@ theorem Functor.mapDerivedCategoryMonoidal_μ_Qh {K L : CochainComplex A ℤ}
             (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj L) ≫
         F.mapDerivedCategory.map δA := h
   rw [h']
-  simp only [Category.assoc, ← Functor.map_comp, hδ, Functor.map_id]
+  simp only [Category.assoc, ← Functor.map_comp, hδ, CategoryTheory.Functor.map_id]
   refine Eq.trans ?_ (comp_map_comp_id_comp_id (DerivedCategory.Qh (C := B)) _ _ _ _)
   simp only [Category.assoc]
 
@@ -261,7 +262,7 @@ lemma Functor.map_quotientCompQhIso_inv_comp_mapDerivedCategoryFactorsh_hom
         (DerivedCategory.quotientCompQhIso B).inv.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
   rw [Functor.mapDerivedCategoryFactorsh_hom_app, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
-    Functor.map_id, Category.id_comp]
+    CategoryTheory.Functor.map_id, Category.id_comp]
   exact comp_comp_map_id _ _ _
 
 omit [BraidedCategory (CochainComplex A ℤ)] [BraidedCategory (CochainComplex B ℤ)]
@@ -365,3 +366,4 @@ end Derived
 end CategoryTheory
 
 end
+end Stacks

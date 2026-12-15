@@ -49,9 +49,10 @@ each of its three factors commutes with the left action.
   sequences of bimodules this serves come from.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -320,3 +321,4 @@ theorem tensorIsAdmissibleShortExact {f : K ⟶ L} {g : L ⟶ M}
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

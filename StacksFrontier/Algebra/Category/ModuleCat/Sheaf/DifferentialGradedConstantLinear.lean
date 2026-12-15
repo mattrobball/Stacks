@@ -37,11 +37,13 @@ are `R`-linear categories. This is the `R`-linear structure of `D(A, d)` in Rema
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v a m
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type v} [Category.{v} C] {R : Type u} [CommRing R]
   {A : DifferentialGradedAlgebra.{u, a} (Stacks.PresheafOfModules.constRingSheaf (C := C) R)}
@@ -133,3 +135,4 @@ instance HomotopyCategory.quotient_linear :
     (fun {M N : DifferentialGradedModule.{u, a, m} A} (f g : M ⟶ N) => Homotopic f g) _
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

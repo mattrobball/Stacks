@@ -52,7 +52,8 @@ and `w = 1 - ζ`. The following hold for ONE common polynomial `P ∈ A[z]`.
     `P(z_1 + z_2 + w z_1 z_2) = P(z_1) + P(z_2) + w^p P(z_1) P(z_2)`.
 -/
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 /-- The coefficients of `(1 + wX)^n` over a commutative ring: the `i`-th one is
 `w^i * (n choose i)` for `i ≤ n`. -/
@@ -767,3 +768,4 @@ Bundling all of them into a single existential guarantees they hold for the same
 theorem main_statement :
     ∃ P : A[X], intProp f P ∧ quotChar f P ∧ shapeProp f P ∧ funcEq f P :=
   ⟨Pcand f, intProp_Pcand f, quotChar_Pcand f, shapeProp_Pcand f, funcEq_Pcand f⟩
+end Stacks

@@ -27,14 +27,16 @@ induced by the unit `K → (K ⊗ᴸ_A A₁)|_A` exhibits the second as `A₁ �
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Base change for modules given by actions -/
 
@@ -232,3 +234,4 @@ end FunctorAction
 end RingTheory.TorIndependence
 
 end
+end Stacks

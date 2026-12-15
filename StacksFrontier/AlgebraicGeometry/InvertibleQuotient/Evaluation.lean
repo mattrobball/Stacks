@@ -73,7 +73,7 @@ them reducible the `Iso.refl` cancellations of `hsplit` have to be named rather 
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf

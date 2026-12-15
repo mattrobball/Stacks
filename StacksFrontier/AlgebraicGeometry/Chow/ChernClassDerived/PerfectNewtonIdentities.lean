@@ -76,7 +76,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section LogDeriv
 
-open PowerSeries
+open _root_.PowerSeries
 
 variable {R : Type*} [CommRing R]
 
@@ -113,7 +113,7 @@ theorem nsmul_coeff_pow_succ (y : R⟦X⟧) (k p : ℕ) :
 of `t^p` in `D(σ)/σ`, the series `1/σ` being replaced by its truncation `∑_{k < p} (-y)^k`. -/
 theorem sum_coeff_pow_mul_eulerOperator {f : R⟦X⟧} (hf : constantCoeff f = 1) (p : ℕ) :
     ∑ k ∈ range p, ((-1 : ℤ) ^ k) • coeff p ((f - 1) ^ k * eulerOperator (f - 1)) =
-      ((-1 : ℤ) ^ (p + 1)) • newtonPowerSum 0 (fun i : ℕ+ ↦ coeff (i : ℕ) f) p := by
+      ((-1 : ℤ) ^ (p + 1)) • AlgebraicGeometry.newtonPowerSum 0 (fun i : ℕ+ ↦ coeff (i : ℕ) f) p := by
   set g : R⟦X⟧ := ∑ i ∈ range p, (-(f - 1)) ^ i with hg
   have hgf : f * g = 1 - (-(f - 1)) ^ p := by
     have := mul_neg_geom_sum (-(f - 1)) p
@@ -125,11 +125,11 @@ theorem sum_coeff_pow_mul_eulerOperator {f : R⟦X⟧} (hf : constantCoeff f = 1
     rw [← map_zsmul, neg_pow (f - 1) k, zsmul_eq_mul, mul_assoc]
     push_cast
     rfl
-  have hX : (X : R⟦X⟧) ^ (p + 1) ∣ (-(f - 1)) ^ p * newtonSeries f := by
+  have hX : (PowerSeries.X : R⟦X⟧) ^ (p + 1) ∣ (-(f - 1)) ^ p * newtonSeries f := by
     rw [pow_succ]
     refine mul_dvd_mul (pow_dvd_pow_of_dvd (X_dvd_iff.mpr (by simp [hf])) p)
       (X_dvd_iff.mpr ?_)
-    rw [← coeff_zero_eq_constantCoeff_apply, coeff_newtonSeries, newtonPowerSum_zero, smul_zero]
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_newtonSeries, AlgebraicGeometry.newtonPowerSum_zero, smul_zero]
   rw [hsum, ← mul_newtonSeries hf, ← mul_assoc, mul_comm g f, hgf, sub_mul, one_mul, map_sub,
     X_pow_dvd_iff.mp hX p (Nat.lt_succ_self p), sub_zero, coeff_newtonSeries]
 
@@ -197,27 +197,27 @@ Remark 0FAD, for the power sums characterized by the alternating sums `∑_n (-1
 theorem perfectPowerSum_eq_aeval (p : ℕ) (hp : 0 < p) :
     perfectPowerSum C sX hE p =
       (MvPolynomial.aeval (perfectChernSub C sX hE)
-        (powerSumPolynomial p : MvPolynomial ℕ+ ℤ) : TotalChowClass C sX) := by
+        (AlgebraicGeometry.powerSumPolynomial p : MvPolynomial ℕ+ ℤ) : TotalChowClass C sX) := by
   have haeval : MvPolynomial.aeval (perfectChernSub C sX hE)
-      (powerSumPolynomial p : MvPolynomial ℕ+ ℤ) =
-        chernClassEval (perfectChernSub C sX hE) (powerSumPolynomial p : MvPolynomial ℕ+ ℤ) := by
+      (AlgebraicGeometry.powerSumPolynomial p : MvPolynomial ℕ+ ℤ) =
+        AlgebraicGeometry.chernClassEval (perfectChernSub C sX hE) (AlgebraicGeometry.powerSumPolynomial p : MvPolynomial ℕ+ ℤ) := by
     rw [MvPolynomial.aeval_def, algebraMap_int_eq]
     rfl
-  rw [haeval, ← newtonPowerSum_eq_chernClassEval 0 _ p hp, ← Subring.coe_subtype,
-    map_newtonPowerSum, map_zero, perfectPowerSum, newtonPowerSum_eq_of_pos _ 0 _ p hp]
+  rw [haeval, ← AlgebraicGeometry.newtonPowerSum_eq_chernClassEval 0 _ p hp, ← Subring.coe_subtype,
+    AlgebraicGeometry.map_newtonPowerSum, map_zero, perfectPowerSum, AlgebraicGeometry.newtonPowerSum_eq_of_pos _ 0 _ p hp]
   rfl
 
 /-- `P_1(E) = c_1(E)`, Remark 0FAD. -/
 theorem perfectPowerSum_one :
     perfectPowerSum C sX hE 1 = perfectChernComponent C sX hE 1 := by
-  rw [perfectPowerSum_eq_aeval C sX hE 1 (by omega), coe_powerSumPolynomial_one]
+  rw [perfectPowerSum_eq_aeval C sX hE 1 (by omega), AlgebraicGeometry.coe_powerSumPolynomial_one]
   simp
 
 /-- `P_2(E) = c_1(E)^2 - 2 c_2(E)`, Remark 0FAD. -/
 theorem perfectPowerSum_two :
     perfectPowerSum C sX hE 2 =
       perfectChernComponent C sX hE 1 ^ 2 - 2 * perfectChernComponent C sX hE 2 := by
-  rw [perfectPowerSum_eq_aeval C sX hE 2 (by omega), coe_powerSumPolynomial_two]
+  rw [perfectPowerSum_eq_aeval C sX hE 2 (by omega), AlgebraicGeometry.coe_powerSumPolynomial_two]
   simp
   norm_cast
 
@@ -227,7 +227,7 @@ theorem perfectPowerSum_three :
       perfectChernComponent C sX hE 1 ^ 3 -
         3 * perfectChernComponent C sX hE 1 * perfectChernComponent C sX hE 2 +
         3 * perfectChernComponent C sX hE 3 := by
-  rw [perfectPowerSum_eq_aeval C sX hE 3 (by omega), coe_powerSumPolynomial_three]
+  rw [perfectPowerSum_eq_aeval C sX hE 3 (by omega), AlgebraicGeometry.coe_powerSumPolynomial_three]
   simp
   norm_cast
 
@@ -239,7 +239,7 @@ theorem perfectPowerSum_four :
         4 * perfectChernComponent C sX hE 1 ^ 2 * perfectChernComponent C sX hE 2 +
         4 * perfectChernComponent C sX hE 1 * perfectChernComponent C sX hE 3 +
         2 * perfectChernComponent C sX hE 2 ^ 2 - 4 * perfectChernComponent C sX hE 4 := by
-  rw [perfectPowerSum_eq_aeval C sX hE 4 (by omega), coe_powerSumPolynomial_four]
+  rw [perfectPowerSum_eq_aeval C sX hE 4 (by omega), AlgebraicGeometry.coe_powerSumPolynomial_four]
   simp
   norm_cast
 
@@ -354,9 +354,9 @@ theorem log_perfectChernClass (p : ℕ) :
     intro k
     rw [natCast_zsmul, natCast_zsmul, ← map_nsmul ψ p, ← map_nsmul ψ (k + 1),
       nsmul_coeff_pow_succ]
-  have hP : ψ (newtonPowerSum 0 (fun i : ℕ+ ↦ PowerSeries.coeff (i : ℕ) σ) p) =
+  have hP : ψ (AlgebraicGeometry.newtonPowerSum 0 (fun i : ℕ+ ↦ PowerSeries.coeff (i : ℕ) σ) p) =
       perfectPowerSumComponent C sX hE p := by
-    change ((S.subtype (newtonPowerSum 0 (fun i : ℕ+ ↦ PowerSeries.coeff (i : ℕ) σ) p)) :
+    change ((S.subtype (AlgebraicGeometry.newtonPowerSum 0 (fun i : ℕ+ ↦ PowerSeries.coeff (i : ℕ) σ) p)) :
       TotalChowClass C sX) p = _
     have hfun : (fun i : ℕ+ ↦ S.subtype (PowerSeries.coeff (i : ℕ) σ)) =
         fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ) (perfectChernClass C sX hE) := by
@@ -365,8 +365,8 @@ theorem log_perfectChernClass (p : ℕ) :
       change ((PowerSeries.coeff (i : ℕ) (PowerSeries.mk (perfectChernSubAll C sX hE)) : S) :
         TotalChowClass C sX) = _
       rw [PowerSeries.coeff_mk, coe_perfectChernSubAll]
-    rw [map_newtonPowerSum, map_zero, hfun, perfectPowerSumComponent, perfectPowerSum,
-      newtonPowerSum_eq_of_pos (perfectRankClass C sX hE) 0 _ p hp]
+    rw [AlgebraicGeometry.map_newtonPowerSum, map_zero, hfun, perfectPowerSumComponent, perfectPowerSum,
+      AlgebraicGeometry.newtonPowerSum_eq_of_pos (perfectRankClass C sX hE) 0 _ p hp]
   have hsum := congrArg ψ (sum_coeff_pow_mul_eulerOperator
     (constantCoeff_perfectChernSeries C sX hE) p)
   rw [map_sum, map_zsmul, hP] at hsum
@@ -433,7 +433,7 @@ theorem newton_identities_of_res_eq_powerSumComplex (H : EnvelopePresentation E)
     (hP : ∀ p, TotalChowClass.res H.f rfl (P p) = powerSumComplex C (H.f ≫ sX) H.locallyBounded p) :
     TotalChowClass.IsNewtonPowerSums (perfectChernClass C sX hE) P ∧
     (∀ p, 0 < p → P p = (MvPolynomial.aeval (perfectChernSub C sX hE)
-        (powerSumPolynomial p : MvPolynomial ℕ+ ℤ) : TotalChowClass C sX)) ∧
+        (AlgebraicGeometry.powerSumPolynomial p : MvPolynomial ℕ+ ℤ) : TotalChowClass C sX)) ∧
     P 1 = perfectChernComponent C sX hE 1 ∧
     P 2 = perfectChernComponent C sX hE 1 ^ 2 - 2 * perfectChernComponent C sX hE 2 ∧
     P 3 = perfectChernComponent C sX hE 1 ^ 3 -
@@ -514,7 +514,7 @@ theorem totalChern_unit :
   rw [TotalChowClass.op_one]
   let := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank
     (SheafOfModules.unit X.ringCatSheaf) 1 g
-  exact GenuineChern.chernFamily_eq_one_of_iso_unit C (g ≫ sX) _ (Scheme.Modules.pullbackUnitIso g)
+  exact GenuineChern.chernFamily_eq_one_of_iso_unit C (g ≫ sX) _ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
 
 /-- The complex `M[0]` of a finite locally free module of rank `r` has the constant ranks
 `r` in degree `0` and `0` elsewhere. -/
@@ -530,7 +530,7 @@ theorem isFiniteLocallyFreeOfRank_singleZero (M : X.Modules) (r : ℕ)
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).symm inferInstance
     exact key _ (by simp)
   · have key : ∀ m : ℕ, m = 0 → AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((singleZero M).X n) m := fun m hm ↦ hm ▸ isFiniteLocallyFreeOfRank_zero_of_isZero
+        ((singleZero M).X n) m := fun m hm ↦ hm ▸ AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M n hn)
     exact key _ (by simp [Ne.symm hn])
 
@@ -539,13 +539,13 @@ theorem isLocallyBoundedFiniteLocallyFree_singleZero_of_rank (M : X.Modules) (r 
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     IsLocallyBoundedFiniteLocallyFree (singleZero M) :=
   isLocallyBoundedFiniteLocallyFree_singleZero M
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (r := r) M)
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (r := r) M)
 
 /-- The presentation of `M[0]` by itself, along the identity of `X`. -/
 abbrev singleZeroPresentation (M : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     EnvelopePresentation (DerivedCategory.Q.obj (singleZero M)) :=
-  ⟨X, 𝟙 X, ⟨inferInstance, isCompletelyDecomposed_id X⟩, singleZero M,
+  ⟨X, 𝟙 X, ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩, singleZero M,
     isLocallyBoundedFiniteLocallyFree_singleZero_of_rank M r,
     ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app _⟩⟩
 
@@ -596,8 +596,8 @@ have total Chern class `1`, and their ranks are `1` and `0`. -/
 on every nonempty X, c(O_X[0]) = c(0) = 1 while r(O_X[0]) = 1 differs from r(0) = 0"]
 theorem exists_perfectChernClass_eq_perfectPowerSum_zero_ne [Nonempty X] :
     ∃ (E F : DerivedCategory X.Modules)
-      (_ : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
-      (_ : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
+      (_ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+      (_ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
       (hE : HasDefinedChernClasses E) (hF : HasDefinedChernClasses F),
       perfectChernClass C sX hE = perfectChernClass C sX hF ∧
         perfectPowerSum C sX hE 0 ≠ perfectPowerSum C sX hF 0 := by
@@ -606,14 +606,14 @@ theorem exists_perfectChernClass_eq_perfectPowerSum_zero_ne [Nonempty X] :
     AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property
   let := isFiniteLocallyFreeOfRank_one_of_isInvertible (SheafOfModules.unit X.ringCatSheaf)
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (0 : X.Modules) 0 := isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_zero _)
-  have hperf₁ : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace)
+      (0 : X.Modules) 0 := AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_zero _)
+  have hperf₁ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace)
       (DerivedCategory.Q.obj (singleZero (SheafOfModules.unit X.ringCatSheaf))) :=
-    (RingedSpace.isPerfect_iff_perfectComplexes_isPerfect.{u, u + 1} (X := X.toRingedSpace)
+    (AlgebraicGeometry.RingedSpace.isPerfect_iff_perfectComplexes_isPerfect.{u, u + 1} (X := X.toRingedSpace)
       _).mpr (isPerfect_singleZero (SheafOfModules.unit X.ringCatSheaf))
-  have hperf₀ : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace)
+  have hperf₀ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace)
       (DerivedCategory.Q.obj (singleZero (0 : X.Modules))) :=
-    RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect.{u, u + 1} (X := X.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect.{u, u + 1} (X := X.toRingedSpace)
       (StrictlyPerfect.isStrictlyPerfect_of_forall_isZero fun i ↦ by
         by_cases hi : i = 0
         · subst hi

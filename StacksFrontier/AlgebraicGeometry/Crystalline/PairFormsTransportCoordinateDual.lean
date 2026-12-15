@@ -29,6 +29,7 @@ quasi-nilpotence are unchanged.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,8 +39,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -63,10 +64,10 @@ theorem isCoordinateExpansion_transportForms {M : Type u} [AddCommGroup M] [Modu
   intro m
   let := completedTensorTopology p D Ω₁ M
   let := completedTensorTopology p D Ω₂ M
-  have hmap := (hco m).map (AdicCompletion.map (pAdicIdeal (A := D) p)
+  have hmap := (hco m).map (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (LinearMap.lTensor M e.toLinearMap)).toAddMonoidHom
-    (continuous_linearMap_adicModuleTopology (pAdicIdeal (A := D) p)
-      ((AdicCompletion.map (pAdicIdeal (A := D) p)
+    (continuous_linearMap_adicModuleTopology (DividedPowers.pAdicIdeal (A := D) p)
+      ((AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
         (LinearMap.lTensor M e.toLinearMap)).restrictScalars D))
   rw [CompletedConnection.transportForms_apply]
   refine (Equiv.hasSum_iff σ).mp ?_
@@ -166,3 +167,4 @@ end Transport
 end Crystalline
 
 end
+end Stacks

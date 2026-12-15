@@ -62,14 +62,16 @@ fibre, being a localization of `B`. The cover is `Spec B`.
 * [Stacks Project, Lemma 00PD](https://stacks.math.columbia.edu/tag/00PD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
@@ -161,32 +163,33 @@ theorem module_finite_and_etale_integralClosure_of_forall_fieldFactor
 end IsDiscreteValuationRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A preimmersion from the spectrum of a field is a residue-field point.** If
 `v : Spec L ⟶ Y` is a preimmersion, the induced map from the residue field of `Y` at the image of
 the point to `L` is surjective on stalks, hence an isomorphism, and `v` is the canonical morphism
 from the spectrum of that residue field, up to this isomorphism. -/
-theorem exists_ringEquiv_residueField_of_isPreimmersion {Y : Scheme.{u}} {L : Type u} [Field L]
-    (v : Spec (.of L) ⟶ Y) [IsPreimmersion v] :
+theorem exists_ringEquiv_residueField_of_isPreimmersion {Y : AlgebraicGeometry.Scheme.{u}} {L : Type u} [Field L]
+    (v : AlgebraicGeometry.Spec (.of L) ⟶ Y) [AlgebraicGeometry.IsPreimmersion v] :
     ∃ e : Y.residueField (v (IsLocalRing.closedPoint L)) ≃+* L,
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         Y.fromSpecResidueField (v (IsLocalRing.closedPoint L)) = v := by
-  let c := Y.descResidueField (Scheme.stalkClosedPointTo v)
+  let c := Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo v)
   have hsurj : Function.Surjective c := by
-    have hto : Function.Surjective (Scheme.stalkClosedPointTo v) :=
+    have hto : Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo v) :=
       (ConcreteCategory.bijective_of_isIso
-        (stalkClosedPointIso (CommRingCat.of L)).hom).2.comp
+        (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of L)).hom).2.comp
         (v.stalkMap_surjective (IsLocalRing.closedPoint L))
     intro l
     obtain ⟨s, rfl⟩ := hto l
     exact ⟨Y.residue _ s,
-      congrArg (fun φ => φ.hom s) (Y.residue_descResidueField (Scheme.stalkClosedPointTo v))⟩
+      congrArg (fun φ => φ.hom s) (Y.residue_descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo v))⟩
   exact ⟨RingEquiv.ofBijective c.hom ⟨c.hom.injective, hsurj⟩,
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField L Y v⟩
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField L Y v⟩
 
 /-- Base change of finite étale covers along an isomorphism reflects isomorphism of objects:
 base changing back along the inverse recovers the original covers. -/
-private lemma nonempty_iso_of_iso_finiteEtaleBaseChange_obj {S T : Scheme.{u}} (φ : S ≅ T)
+private lemma nonempty_iso_of_iso_finiteEtaleBaseChange_obj {S T : AlgebraicGeometry.Scheme.{u}} (φ : S ≅ T)
     {P Q : FiniteEtaleOver T}
     (e : (finiteEtaleBaseChange φ.hom).obj P ≅ (finiteEtaleBaseChange φ.hom).obj Q) :
     Nonempty (P ≅ Q) := by
@@ -203,34 +206,34 @@ of the integral closure of `R` in the algebra of global sections of `V`. -/
 theorem exists_finiteEtale_extension_of_forall_fieldFactor
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (V : FiniteEtaleOver (Spec (.of K)))
+    (V : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (h : ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
       [Algebra.IsSeparable K L] [Algebra R L] [IsScalarTower R K L]
-      (v : Spec (.of L) ⟶ V.left), IsPreimmersion v →
-        v ≫ V.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) →
+      (v : AlgebraicGeometry.Spec (.of L) ⟶ V.left), AlgebraicGeometry.IsPreimmersion v →
+        v ≫ V.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) →
         IsDiscreteValuationRing.IsUnramifiedWithRespectTo R K L) :
-    ∃ F : FiniteEtaleOver (Spec (.of R)),
+    ∃ F : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R)),
       Nonempty ((finiteEtaleBaseChange
-        (Spec.map (CommRingCat.ofHom (algebraMap R K)))).obj F ≅ V) := by
-  have : IsAffine V.left := isAffine_left_of_finiteEtaleOver_spec K V
-  have : IsFinite V.hom := V.prop.1
-  have : Etale V.hom := V.prop.2
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))).obj F ≅ V) := by
+  have : AlgebraicGeometry.IsAffine V.left := isAffine_left_of_finiteEtaleOver_spec K V
+  have : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
   let C := Γ(V.left, ⊤)
-  let φ : CommRingCat.of K ⟶ CommRingCat.of C := Spec.preimage (V.left.isoSpec.inv ≫ V.hom)
+  let φ : CommRingCat.of K ⟶ CommRingCat.of C := AlgebraicGeometry.Spec.preimage (V.left.isoSpec.inv ≫ V.hom)
   let : Algebra K C := φ.hom.toAlgebra
   have : Module.Finite K C := by
     rw [← RingHom.finite_algebraMap]
-    apply (IsFinite.SpecMap_iff φ).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   have : Algebra.Etale K C := by
     rw [← RingHom.etale_algebraMap]
-    apply (HasRingHomProperty.Spec_iff (P := @Etale)).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   let eV : V ≅ finiteEtaleOverSpec K C := MorphismProperty.Over.isoMk V.left.isoSpec (by
-    change V.left.isoSpec.hom ≫ Spec.map φ = V.hom
-    rw [Spec.map_preimage]
+    change V.left.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ = V.hom
+    rw [AlgebraicGeometry.Spec.map_preimage]
     simp)
   let : Algebra R C := ((algebraMap K C).comp (algebraMap R K)).toAlgebra
   have : IsScalarTower R K C := IsScalarTower.of_algebraMap_eq' rfl
@@ -238,11 +241,11 @@ theorem exists_finiteEtale_extension_of_forall_fieldFactor
     IsDiscreteValuationRing.module_finite_and_etale_integralClosure_of_forall_fieldFactor R K C
       (by
         intro L _ _ _ _ _ _ ⟨ψ, hψ⟩
-        have : IsClosedImmersion (Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
-          IsClosedImmersion.spec_of_surjective _ hψ
-        refine h L (Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ V.left.isoSpec.inv)
+        have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
+          AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hψ
+        refine h L (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ V.left.isoSpec.inv)
           inferInstance ?_
-        rw [Category.assoc, ← Spec.map_preimage (V.left.isoSpec.inv ≫ V.hom), ← Spec.map_comp]
+        rw [Category.assoc, ← AlgebraicGeometry.Spec.map_preimage (V.left.isoSpec.inv ≫ V.hom), ← AlgebraicGeometry.Spec.map_comp]
         congr 1
         ext k
         exact ψ.commutes k)
@@ -277,9 +280,9 @@ private lemma isLocalization_away_fractionRing_of_irreducible {R : Type u} [Comm
 
 /-- Some point of `Spec 𝒪_{X, x}` maps into a dense open `U` of a locally Noetherian scheme `X`:
 the generic point of an irreducible component of `X` through `x` lies in `U`. -/
-theorem exists_fromSpecStalk_mem_of_dense {X : Scheme.{u}} [IsLocallyNoetherian X] {U : X.Opens}
+theorem exists_fromSpecStalk_mem_of_dense {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {U : X.Opens}
     (hdense' : Dense (U : Set X)) (x : X) :
-    ∃ q : Spec (X.presheaf.stalk x), X.fromSpecStalk x q ∈ U := by
+    ∃ q : AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x q ∈ U := by
   obtain ⟨C, hC, hxC⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     (closure ({x} : Set X)) isIrreducible_singleton.closure
   have hξx : (genericPoints.ofComponent (α := X) ⟨C, hC⟩ : X) ⤳ x :=
@@ -290,26 +293,26 @@ theorem exists_fromSpecStalk_mem_of_dense {X : Scheme.{u}} [IsLocallyNoetherian 
       (genericPoints.ofComponent (α := X) ⟨C, hC⟩).property
   obtain ⟨q, hq⟩ : (genericPoints.ofComponent (α := X) ⟨C, hC⟩ : X) ∈
       Set.range (X.fromSpecStalk x) := by
-    rwa [Scheme.range_fromSpecStalk]
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   exact ⟨q, by rwa [hq]⟩
 
 /-- If `𝒪_{X, x}` is a discrete valuation ring with uniformizer `ϖ` and `x` lies outside a dense
 open `U`, the preimage of `U` in `Spec 𝒪_{X, x}` is `Spec K` for `K = 𝒪_{X, x}[1/ϖ]`. -/
 theorem exists_iso_preimage_fromSpecStalk_of_isLocalizationAway
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense' : Dense (U : Set X)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense' : Dense (U : Set X)) (x : X)
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
     (hxU : x ∉ U) (ϖ : X.presheaf.stalk x) (hϖ : Irreducible ϖ)
     (K : Type u) [CommRing K] [Algebra (X.presheaf.stalk x) K] [IsLocalization.Away ϖ K] :
-    ∃ φ : Spec (.of K) ≅ ((X.fromSpecStalk x) ⁻¹ᵁ U).toScheme,
+    ∃ φ : AlgebraicGeometry.Spec (.of K) ≅ ((X.fromSpecStalk x) ⁻¹ᵁ U).toScheme,
       φ.hom ≫ ((X.fromSpecStalk x) ⁻¹ᵁ U).ι =
-        Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K)) := by
   classical
   let g := X.fromSpecStalk x
   let W := g ⁻¹ᵁ U
-  let a : Spec (.of K) ⟶ Spec (X.presheaf.stalk x) :=
-    Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K))
-  have : IsOpenImmersion a := IsOpenImmersion.of_isLocalization (R := X.presheaf.stalk x) (S := K) ϖ
-  have hprime : ∀ p : Spec (X.presheaf.stalk x),
+  let a : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K))
+  have : AlgebraicGeometry.IsOpenImmersion a := AlgebraicGeometry.IsOpenImmersion.of_isLocalization (R := X.presheaf.stalk x) (S := K) ϖ
+  have hprime : ∀ p : AlgebraicGeometry.Spec (X.presheaf.stalk x),
       p.asIdeal = ⊥ ∨ p = IsLocalRing.closedPoint (X.presheaf.stalk x) := by
     intro p
     by_cases hp : p.asIdeal = ⊥
@@ -319,12 +322,12 @@ theorem exists_iso_preimage_fromSpecStalk_of_isLocalizationAway
         (_root_.IsPrime.to_maximal_ideal hp)))
   obtain ⟨q, hqU⟩ := exists_fromSpecStalk_mem_of_dense hdense' x
   have hgclosed : g (IsLocalRing.closedPoint (X.presheaf.stalk x)) = x :=
-    Scheme.fromSpecStalk_closedPoint
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   have hq' : q.asIdeal = ⊥ :=
     (hprime q).resolve_right fun h => hxU (by rwa [← hgclosed, ← h])
   have hϖm : ϖ ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
     (IsLocalRing.mem_maximalIdeal _).mpr hϖ.not_isUnit
-  have hW : ∀ p : Spec (X.presheaf.stalk x), p ∈ W ↔ ϖ ∉ p.asIdeal := by
+  have hW : ∀ p : AlgebraicGeometry.Spec (X.presheaf.stalk x), p ∈ W ↔ ϖ ∉ p.asIdeal := by
     refine fun p => ⟨fun hp hϖp => ?_, fun hϖp => ?_⟩
     · rcases hprime p with h | h
       · rw [h] at hϖp
@@ -335,20 +338,20 @@ theorem exists_iso_preimage_fromSpecStalk_of_isLocalizationAway
         exact hqU
       · exact absurd (h ▸ hϖm) hϖp
   have hrange : Set.range a.base = Set.range W.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     ext p
     change p ∈ Set.range (PrimeSpectrum.comap (algebraMap (X.presheaf.stalk x) K)) ↔ p ∈ W
     rw [PrimeSpectrum.localization_away_comap_range K ϖ, hW]
     rfl
-  exact ⟨IsOpenImmersion.isoOfRangeEq a W.ι hrange,
-    IsOpenImmersion.isoOfRangeEq_hom_fac a W.ι hrange⟩
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq a W.ι hrange,
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac a W.ι hrange⟩
 
 /-- The extension at a codimension-one boundary point, once the local ring is known to be a
 discrete valuation ring and its fraction field is presented as the localization at a
 uniformizer. -/
 private lemma exists_finiteEtale_extension_stalk_of_isLocalization
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense' : Dense (U : Set X))
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense' : Dense (U : Set X))
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] (x : X)
     [hdom : IsDomain (X.presheaf.stalk x)] [hdvr : IsDiscreteValuationRing (X.presheaf.stalk x)]
     (hunr : ∀ (K L : Type u) [Field K] [Field L]
         [Algebra (X.presheaf.stalk x) K]
@@ -361,36 +364,36 @@ private lemma exists_finiteEtale_extension_stalk_of_isLocalization
     (hxU : x ∉ U) (ϖ : X.presheaf.stalk x) (hϖ : Irreducible ϖ)
     (K : Type u) [Field K] [Algebra (X.presheaf.stalk x) K] [IsFractionRing (X.presheaf.stalk x) K]
     [IsLocalization.Away ϖ K] :
-    ∃ F : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+    ∃ F : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U).ι).obj F ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U)).obj
           (MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩)) := by
   classical
   let g := X.fromSpecStalk x
   let W := g ⁻¹ᵁ U
-  let a : Spec (.of K) ⟶ Spec (X.presheaf.stalk x) :=
-    Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K))
-  obtain ⟨φ, hfac⟩ : ∃ φ : Spec (.of K) ≅ W.toScheme, φ.hom ≫ W.ι = a :=
+  let a : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) K))
+  obtain ⟨φ, hfac⟩ : ∃ φ : AlgebraicGeometry.Spec (.of K) ≅ W.toScheme, φ.hom ≫ W.ι = a :=
     exists_iso_preimage_fromSpecStalk_of_isLocalizationAway U hdense' x hxU ϖ hϖ K
-  let b : Spec (.of K) ⟶ U.toScheme := φ.hom ≫ (g ∣_ U)
+  let b : AlgebraicGeometry.Spec (.of K) ⟶ U.toScheme := φ.hom ≫ (g ∣_ U)
   have hb : b ≫ U.ι = a ≫ g := by
-    simp only [b, Category.assoc, morphismRestrict_ι, ← hfac]
+    simp only [b, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← hfac]
     rfl
   let E : FiniteEtaleOver U.toScheme :=
     MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩
   obtain ⟨F, ⟨iF⟩⟩ := exists_finiteEtale_extension_of_forall_fieldFactor
     (X.presheaf.stalk x) K ((finiteEtaleBaseChange b).obj E) (by
       intro L _ _ _ _ _ _ v hv hvV
-      have : IsPreimmersion v := hv
-      have : IsPreimmersion b := by
-        change IsPreimmersion (φ.hom ≫ g ∣_ U)
+      have : AlgebraicGeometry.IsPreimmersion v := hv
+      have : AlgebraicGeometry.IsPreimmersion b := by
+        change AlgebraicGeometry.IsPreimmersion (φ.hom ≫ g ∣_ U)
         infer_instance
-      have : IsPreimmersion (finiteEtaleBaseChangeProj b E) := by
-        change IsPreimmersion (pullback.fst E.hom b)
+      have : AlgebraicGeometry.IsPreimmersion (finiteEtaleBaseChangeProj b E) := by
+        change AlgebraicGeometry.IsPreimmersion (pullback.fst E.hom b)
         infer_instance
-      let v' : Spec (.of L) ⟶ Y := v ≫ finiteEtaleBaseChangeProj b E
-      have : IsPreimmersion v' := IsPreimmersion.comp v (finiteEtaleBaseChangeProj b E)
-      have hv' : v' ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b :=
+      let v' : AlgebraicGeometry.Spec (.of L) ⟶ Y := v ≫ finiteEtaleBaseChangeProj b E
+      have : AlgebraicGeometry.IsPreimmersion v' := AlgebraicGeometry.IsPreimmersion.comp v (finiteEtaleBaseChangeProj b E)
+      have hv' : v' ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b :=
         (Category.assoc v (finiteEtaleBaseChangeProj b E) E.hom).trans
           ((congrArg (v ≫ ·) (finiteEtaleBaseChangeProj_comp_hom b E)).trans
             ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ b) hvV)))
@@ -403,8 +406,8 @@ private lemma exists_finiteEtale_extension_stalk_of_isLocalization
 /-- The extension at a codimension-one boundary point, with the unramifiedness hypothesis
 specialized to that point. -/
 private lemma exists_finiteEtale_extension_stalk_of_forall_fieldFactorAt
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] (x : X)
     (hunr : ∀ (hD : IsDomain (X.presheaf.stalk x))
       (hV : IsDiscreteValuationRing (X.presheaf.stalk x)),
       letI := hD
@@ -419,7 +422,7 @@ private lemma exists_finiteEtale_extension_stalk_of_forall_fieldFactorAt
           IsDiscreteValuationRing.IsUnramifiedWithRespectTo (X.presheaf.stalk x) K L)
     (hxU : x ∉ U) [IsRegularLocalRing (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
-    ∃ F : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+    ∃ F : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U).ι).obj F ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U)).obj
           (MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩)) := by
@@ -428,7 +431,7 @@ private lemma exists_finiteEtale_extension_stalk_of_forall_fieldFactorAt
   obtain ⟨hdom, hdvr⟩ := htfae.mp ⟨inferInstance, hdim⟩
   let := hdom
   let := hdvr
-  have hdense' : Dense (U : Set X) := by rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+  have hdense' : Dense (U : Set X) := by rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (X.presheaf.stalk x)
   have := isLocalization_away_fractionRing_of_irreducible hϖ
   exact exists_finiteEtale_extension_stalk_of_isLocalization U hdense' f x (hunr hdom hdvr) hxU ϖ hϖ
@@ -439,23 +442,24 @@ dense open and `f : Y ⟶ U` finite étale and unramified over `X` in codimensio
 and `𝒪_{X, x}` is regular of dimension one, the restriction of `Y` to the preimage of `U` in
 `Spec 𝒪_{X, x}` extends to a finite étale cover of `Spec 𝒪_{X, x}`. -/
 theorem exists_finiteEtale_extension_stalk_of_isUnramifiedInCodimensionOne
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι f)
     (x : X) (hxU : x ∉ U) [IsRegularLocalRing (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
-    ∃ F : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+    ∃ F : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U).ι).obj F ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U)).obj
           (MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩)) := by
   have hcoh : Order.coheight x = 1 := by
-    rw [ringKrullDim_stalk_eq_coheight] at hdim
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hdim
     exact_mod_cast hdim
   obtain ⟨Z, rfl⟩ : ∃ Z : PrimeDivisor X, Z.genericPoint = x :=
     ⟨PrimeDivisor.ofCoheightOne x hcoh, PrimeDivisor.genericPoint_ofCoheightOne x hcoh⟩
   exact exists_finiteEtale_extension_stalk_of_forall_fieldFactorAt U hdense f _
-    (hunr Z (by rwa [Scheme.Opens.range_ι])) hxU hdim
+    (hunr Z (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])) hxU hdim
 
 end AlgebraicGeometry
 
 end
+end Stacks

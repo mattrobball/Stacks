@@ -57,17 +57,19 @@ named, because `submoduleInclusion` is already taken elsewhere in the library.
 * [Stacks Project, Tag 01AP](https://stacks.math.columbia.edu/tag/01AP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.PresheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ChartSubmodule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS}
 
 /-- **The restriction of a submodule to an étale scheme chart.**  The local closure of the
@@ -137,3 +139,4 @@ end ChartSubmodule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

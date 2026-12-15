@@ -25,15 +25,17 @@ case is `AlgebraicGeometry.FormalSpace.exists_finiteOrderThickening_presentation
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GHM.** Let `X` be a locally Noetherian formal algebraic space over `S`. Then `X` is
 the colimit of a system `E_0 ⟶ E_1 ⟶ E_2 ⟶ ⋯` (the source's `X_1 ⟶ X_2 ⟶ ⋯`, shifted by one) of
@@ -52,20 +54,20 @@ theorem exists_infinitesimalNeighbourhood_presentation (X : FppfSheaf B S hS)
       Nonempty (IsColimit (Cocone.mk X c)) ∧
       (∀ n, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj n).obj) ∧
       (∀ n, Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (E.obj n).obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) ∧
       IsReduction B S hS X (E.obj 0) (c.app 0) ∧
       (∀ ⦃n m : ℕ⦄ (h : n ≤ m), Space.HasSchemePropertyULift.{u + 1} B S hS
         (fun _ _ f => Stacks.Thickenings.IsNthOrderThickening m f) (E.map (homOfLE h)).hom) ∧
       (∀ ⦃n m : ℕ⦄ (h : n ≤ m) (T : BigFppfOver B S hS),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         ∀ (t : (E.obj m).obj.obj (op T)) (K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)),
           (∀ (T' : BigFppfOver B S hS) (g : T' ⟶ T),
-            IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+            AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
             ((∃ r, (E.map (homOfLE (Nat.zero_le m))).hom.app (op T') r =
                 (E.obj m).obj.map g.op t) ↔
               K ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map g).appTop.hom)) →
           ∀ (T' : BigFppfOver B S hS) (g : T' ⟶ T),
-            IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+            AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
             ((∃ r, (E.map (homOfLE h)).hom.app (op T') r = (E.obj m).obj.map g.op t) ↔
               K ^ (n + 1) ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map g).appTop.hom)) := by
   obtain ⟨Wred, i, hred⟩ := exists_isReduction_of_isFormalAlgebraicSpace B S hS X hX.1
@@ -82,3 +84,4 @@ theorem exists_infinitesimalNeighbourhood_presentation (X : FppfSheaf B S hS)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

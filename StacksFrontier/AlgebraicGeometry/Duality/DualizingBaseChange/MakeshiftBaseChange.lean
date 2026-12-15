@@ -38,13 +38,13 @@ by [Stacks, Tag 08DW] (2), and `q^!(ω ⊗ᴸ Γ(Y', V'))` of `(f')^!Lg^*E` on `
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u
@@ -72,11 +72,11 @@ theorem nonempty_derivedPullback_fromSpec_iso
   let d4 : (tilde.functor A ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory ⋙
       (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ≅
         (tilde.functor A).mapDerivedCategory :=
-    Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-      Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ hU.restrictIsoSpecCompIso ≪≫ Functor.rightUnitor _)
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerLeft _ (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hU) ≪≫ Functor.rightUnitor _)
   exact ⟨((derivedRestrictIsoDerivedPullback hU.fromSpec).app K).symm ≪≫
-      ((Functor.mapDerivedCategoryCompIsoOfCompIso
+      ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).symm).app K).symm ≪≫
       (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e' ≪≫ d4.app ω⟩
 
@@ -86,10 +86,10 @@ private theorem nonempty_restrict_iso_of_iso_derivedPullback_fromSpec
     {N : DerivedCategory (Spec Γ(Z, U)).Modules} (e : (derivedPullback hU.fromSpec).obj K ≅ N) :
     Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K ≅
       (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj N) :=
-  let c := Functor.mapDerivedCategoryCompIsoOfCompIso hU.restrictIsoSpecInvCompIso ≪≫
-    Functor.mapDerivedCategoryId _
+  let c := CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecInvCompIso hU) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryId _
   ⟨(c.app _).symm ≪≫ (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.mapIso
-    ((Functor.mapDerivedCategoryCompIsoOfCompIso
+    ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).symm).app K ≪≫
       (derivedRestrictIsoDerivedPullback hU.fromSpec).app K ≪≫ e)⟩
 
@@ -102,7 +102,7 @@ theorem nonempty_restrict_iso_of_derivedPullback_fromSpec
       (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard _) _ _ _ _
         (tilde.functor Γ(Z, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom) _ _ _).obj ω) := by
   let A := Γ(Z, U)
-  let i₃ := (@Functor.mapDerivedCategoryCompIsoOfCompIso _ _ _ (HasDerivedCategory.standard _)
+  let i₃ := (@CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso _ _ _ (HasDerivedCategory.standard _)
     _ _ _ _ _ _ _ _ (tilde.functor A) _ _ _
     (Scheme.Modules.restrictFunctor hU.isoSpec.hom) _ _ _ _ _ _ _
     (Iso.refl _)).app ω
@@ -178,7 +178,7 @@ theorem nonempty_derivedPullback_fromSpec_derivedPullback_iso {Y Y' : Scheme.{u}
       (IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V).symm) ≪≫
     ((derivedPullbackCompIso (Spec.map a) hV.fromSpec).app K).symm ≪≫
     (derivedPullback (Spec.map a)).mapIso e ≪≫
-    (affinePullbackComparison _ _ a).app ω ≪≫
+    (AlgebraicGeometry.affinePullbackComparison _ _ a).app ω ≪≫
     (tilde.functor Γ(Y', V')).mapDerivedCategory.mapIso
       (totalDerivedExtensionScalarsModelIso a.hom ω).symm⟩
 
@@ -206,17 +206,17 @@ theorem exists_tensorProduct_ringHom_isOpenImmersion {X X' S S' : Scheme.{u}}
         (f'.appLE V' U' hU'V').hom := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let : Algebra Γ(S, V) Γ(S', V') := (g.appLE V V' hV'V).hom.toAlgebra
-  let ch := BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hV'V
+  let ch := AlgebraicGeometry.BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hV'V
   let A' := CommRingCat.of (Γ(X, U) ⊗[Γ(S, V)] Γ(S', V'))
   let iL : Γ(X, U) ⟶ A' := CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom
   let iR : Γ(S', V') ⟶ A' := CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom
   let ι' : Spec A' ⟶ X' := ch.incU'
-  have : IsOpenImmersion ι' := BaseChangeChart.isOpenImmersion_incU' sq ch
+  have : IsOpenImmersion ι' := AlgebraicGeometry.BaseChangeChart.isOpenImmersion_incU' sq ch
   have wU : ι' ≫ g' = Spec.map iL ≫ hU.fromSpec := ch.wU'U
   have wV : ι' ≫ f' = Spec.map iR ≫ hV'.fromSpec := ch.wU'V'
   have hrange : Set.range hU'.fromSpec ⊆ Set.range ι' := by
     rw [hU'.range_fromSpec]
-    exact fun x' hx' => BaseChangeChart.exists_incU'_ofAffineOpens_eq sq U V V' hU hV hV' hUV
+    exact fun x' hx' => AlgebraicGeometry.BaseChangeChart.exists_incU'_ofAffineOpens_eq sq U V V' hU hV hV' hUV
       hV'V x' (hU'U hx') (hU'V' hx')
   let k := IsOpenImmersion.lift ι' hU'.fromSpec hrange
   have hk : k ≫ ι' = hU'.fromSpec := IsOpenImmersion.lift_fac _ _ _

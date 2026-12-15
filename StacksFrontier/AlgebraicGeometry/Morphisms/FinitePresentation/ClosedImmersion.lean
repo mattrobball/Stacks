@@ -54,18 +54,20 @@ transparency instance search uses, so the proof names the ideal sheaf once as a 
 * [Stacks Project, Tag 01TV](https://stacks.math.columbia.edu/tag/01TV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentFinite Stacks.AlgebraicGeometry.CoherentTFAE
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-coherent `𝒪_X`-module is of finite type exactly when its module of sections over
 every affine open is finite. -/
-private lemma isFiniteType_iff_forall_moduleFinite_sections {X : Scheme.{u}} (F : X.Modules)
+private lemma isFiniteType_iff_forall_moduleFinite_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] :
     SheafOfModules.IsFiniteType.{u, u, u} F ↔
       ∀ U : X.affineOpens, Module.Finite Γ(X, U.val) Γ(F, U.val) := by
@@ -84,8 +86,8 @@ This is the module-theoretic encoding of **Stacks 01TV**. The tag is registered 
 kernel ideal finitely generated on each affine open; the two are one node in two encodings, so
 only one of them carries the tag. -/
 @[ega "IV 1.4.5" "closed immersion case"]
-public theorem finitePresentation_iff_isFiniteType_idealSheaf {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] :
+public theorem finitePresentation_iff_isFiniteType_idealSheaf {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] :
     FinitePresentation i ↔
       (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsFiniteType := by
   let α := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom i.toLRSHom.toShHom)
@@ -120,7 +122,7 @@ public theorem finitePresentation_iff_isFiniteType_idealSheaf {X Z : Scheme.{u}}
   refine Iff.trans ?_ (Iff.rfl : SheafOfModules.IsFiniteType.{u, u, u} F ↔
     (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsFiniteType)
   rw [isFiniteType_iff_forall_moduleFinite_sections F,
-    show FinitePresentation i ↔ LocallyOfFinitePresentation i from
+    show FinitePresentation i ↔ AlgebraicGeometry.LocallyOfFinitePresentation i from
       ⟨fun h => h.1, fun h => ⟨h, inferInstance, inferInstance⟩⟩,
     Stacks.Flatness.locallyOfFinitePresentation_iff_app]
   exact ⟨fun h U => (key U).mpr
@@ -132,3 +134,4 @@ public theorem finitePresentation_iff_isFiniteType_idealSheaf {X Z : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

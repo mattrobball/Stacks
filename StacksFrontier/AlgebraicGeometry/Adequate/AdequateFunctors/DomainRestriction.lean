@@ -67,6 +67,7 @@ further part of the tag's covering set.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -251,3 +252,4 @@ end Site
 end AdequateFunctor
 
 end
+end Stacks

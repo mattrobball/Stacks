@@ -35,22 +35,24 @@ immersions.
   support over `Spec A` satisfy `SectionsFormal`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **`Γ(X, M) ⟶ lim_n Γ(X, M / Iⁿ M)` is bijective**, spelled as injectivity and surjectivity
 onto the compatible families. -/
-def SectionsFormal (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (I : Ideal A) : Prop :=
+def SectionsFormal (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (I : Ideal A) : Prop :=
   (∀ s s' : M.sections, (∀ n, SheafOfModules.sectionsMap
       (idealQuotientπ (baseRingHom A B hA X.obj X.property) M (I ^ n)) s =
       SheafOfModules.sectionsMap
@@ -65,9 +67,9 @@ def SectionsFormal (X : AlgebraicSpaces B (Spec (.of A)) hA)
 
 /-- **The theorem on formal functions in degree zero for a coherent module on a proper algebraic
 space** over the spectrum of an `I`-adically complete Noetherian ring (Stacks 08B0). -/
-theorem sectionsFormal_of_isProper [IsNoetherianRing A] {X : AlgebraicSpaces B (Spec (.of A)) hA}
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+theorem sectionsFormal_of_isProper [IsNoetherianRing A] {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property F]
     (I : Ideal A) [IsAdicComplete I A] : SectionsFormal X F I :=
   ⟨fun _ _ h => eq_of_sectionsMap_idealQuotientπ_eq f hf F I h,
@@ -77,10 +79,10 @@ theorem sectionsFormal_of_isProper [IsNoetherianRing A] {X : AlgebraicSpaces B (
 
 section Iso
 
-variable {X : AlgebraicSpaces B (Spec (.of A)) hA}
+variable {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
 
 /-- The map `M / J M ⟶ N / J N` induced by `M ⟶ N`. -/
-def idealQuotientMapOfHom {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property} (q : M ⟶ N)
+def idealQuotientMapOfHom {M N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property} (q : M ⟶ N)
     (J : Ideal A) :
     idealQuotient (baseRingHom A B hA X.obj X.property) M J ⟶
       idealQuotient (baseRingHom A B hA X.obj X.property) N J :=
@@ -92,7 +94,7 @@ def idealQuotientMapOfHom {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.prop
 
 /-- The quotient map followed by `idealQuotientMapOfHom q` is `q` followed by the quotient map. -/
 @[reassoc (attr := simp)]
-theorem idealQuotientπ_idealQuotientMapOfHom {M N : Modules.{u, u} B (Spec
+theorem idealQuotientπ_idealQuotientMapOfHom {M N : Modules.{u, u} B (AlgebraicGeometry.Spec
     (.of A)) hA X.obj X.property}
     (q : M ⟶ N) (J : Ideal A) :
     idealQuotientπ (baseRingHom A B hA X.obj X.property) M J ≫ idealQuotientMapOfHom q J =
@@ -100,14 +102,14 @@ theorem idealQuotientπ_idealQuotientMapOfHom {M N : Modules.{u, u} B (Spec
   cokernel.π_desc _ _ _
 
 /-- `idealQuotientMapOfHom` is compatible with composition. -/
-theorem idealQuotientMapOfHom_comp {M N P : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
+theorem idealQuotientMapOfHom_comp {M N P : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (q : M ⟶ N) (q' : N ⟶ P) (J : Ideal A) :
     idealQuotientMapOfHom q J ≫ idealQuotientMapOfHom q' J = idealQuotientMapOfHom (q ≫ q') J := by
   refine (cancel_epi (idealQuotientπ (baseRingHom A B hA X.obj X.property) M J)).1 ?_
   simp
 
 /-- `idealQuotientMapOfHom` sends the identity to the identity. -/
-theorem idealQuotientMapOfHom_id (M : Modules.{u, u} B (Spec (.of A)) hA X.obj
+theorem idealQuotientMapOfHom_id (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj
     X.property) (J : Ideal A) :
     idealQuotientMapOfHom (𝟙 M) J = 𝟙 _ := by
   refine (cancel_epi (idealQuotientπ (baseRingHom A B hA X.obj X.property) M J)).1 ?_
@@ -115,7 +117,7 @@ theorem idealQuotientMapOfHom_id (M : Modules.{u, u} B (Spec (.of A)) hA X.obj
 
 /-- `idealQuotientMapOfHom q` commutes with the transition maps `M / J M ⟶ M / K M` for
 `J ≤ K`. -/
-theorem idealQuotientMapOfHom_idealQuotientMap {M N : Modules.{u, u} B (Spec
+theorem idealQuotientMapOfHom_idealQuotientMap {M N : Modules.{u, u} B (AlgebraicGeometry.Spec
     (.of A)) hA X.obj X.property}
     (q : M ⟶ N) {J K : Ideal A} (hJK : J ≤ K) :
     idealQuotientMapOfHom q J ≫ idealQuotientMap (baseRingHom A B hA X.obj X.property) N hJK =
@@ -125,7 +127,7 @@ theorem idealQuotientMapOfHom_idealQuotientMap {M N : Modules.{u, u} B (Spec
 
 /-- Sections of `M / J M` coming from `N` via `q` are computed by `idealQuotientMapOfHom q J`. -/
 private theorem sectionsMap_idealQuotientπ_sectionsMap
-    {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property} (q : M ⟶ N) (J : Ideal A)
+    {M N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property} (q : M ⟶ N) (J : Ideal A)
     (s : M.sections) :
     SheafOfModules.sectionsMap (idealQuotientπ (baseRingHom A B hA X.obj X.property) N J)
         (SheafOfModules.sectionsMap q s) =
@@ -136,7 +138,7 @@ private theorem sectionsMap_idealQuotientπ_sectionsMap
     idealQuotientπ_idealQuotientMapOfHom]
 
 /-- `SectionsFormal` transports along an isomorphism. -/
-theorem sectionsFormal_of_iso {M N : Modules.{u, u} B (Spec
+theorem sectionsFormal_of_iso {M N : Modules.{u, u} B (AlgebraicGeometry.Spec
     (.of A)) hA X.obj X.property} (e : M ≅ N)
     (I : Ideal A) (h : SectionsFormal X M I) : SectionsFormal X N I := by
   refine ⟨fun s s' hss => ?_, fun t ht => ?_⟩
@@ -160,8 +162,8 @@ end Iso
 
 section Pushforward
 
-variable {Z X : AlgebraicSpaces B (Spec (.of A)) hA} (i : Z ⟶ X)
-  (hi : IsClosedImmersion B (Spec (.of A)) hA i.hom)
+variable {Z X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (i : Z ⟶ X)
+  (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA i.hom)
 
 /-- Every power of an ideal of a Noetherian ring is spanned by a finite family. -/
 theorem exists_generators_pow [IsNoetherianRing A] (I : Ideal A) (n : ℕ) :
@@ -171,25 +173,25 @@ theorem exists_generators_pow [IsNoetherianRing A] (I : Ideal A) (n : ℕ) :
 include hi in
 /-- **`SectionsFormal` passes to the direct image along a closed immersion.** -/
 theorem sectionsFormal_pushforward [IsNoetherianRing A]
-    (H : Modules.{u, u} B (Spec (.of A)) hA Z.obj Z.property) (I : Ideal
+    (H : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA Z.obj Z.property) (I : Ideal
         A) (h : SectionsFormal Z H I) :
-    SectionsFormal X ((modulePushforward B (Spec (.of A)) hA i).obj H) I := by
+    SectionsFormal X ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).obj H) I := by
   choose r g hg using exists_generators_pow (A := A) I
   let κ : ∀ n, _ ≅ _ := fun n => pushforwardIdealQuotientIso i hi H (g n) (hg n)
-  have hκ : ∀ n, (modulePushforward B (Spec (.of A)) hA i).map
+  have hκ : ∀ n, (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
       (idealQuotientπ (baseRingHom A B hA Z.obj Z.property) H (I ^ n)) =
         idealQuotientπ (baseRingHom A B hA X.obj X.property) _ (I ^ n) ≫ (κ n).inv := fun n => by
     rw [← pushforward_map_idealQuotientπ_pushforwardIdealQuotientIso_hom i hi H (g n) (hg n),
       Category.assoc, Iso.hom_inv_id, Category.comp_id]
   have hκtr : ∀ (m n : ℕ) (hmn : m ≤ n),
-      (κ n).inv ≫ (modulePushforward B (Spec (.of A)) hA i).map
+      (κ n).inv ≫ (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA i).map
         (idealQuotientMap (baseRingHom A B hA Z.obj Z.property) H (Ideal.pow_le_pow_right hmn)) =
       idealQuotientMap (baseRingHom A B hA X.obj X.property) _ (Ideal.pow_le_pow_right hmn) ≫
         (κ m).inv := fun m n hmn => by
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
     exact pushforwardIdealQuotientIso_naturality i hi H (g n) (hg n) (g m) (hg m)
       (Ideal.pow_le_pow_right hmn)
-  let σ := fun M => modulePushforwardSectionsEquiv B (Spec (.of A)) hA i M
+  let σ := fun M => modulePushforwardSectionsEquiv B (AlgebraicGeometry.Spec (.of A)) hA i M
   refine ⟨fun s s' hss => ?_, fun t ht => ?_⟩
   · refine (σ H).injective (h.1 _ _ fun n => ?_)
     rw [← modulePushforwardSectionsEquiv_naturality, ← modulePushforwardSectionsEquiv_naturality,
@@ -214,26 +216,27 @@ support.**  Let `A` be a Noetherian ring complete with respect to an ideal `I`, 
 Noetherian algebraic space locally of finite type over `Spec A`, and `M` a coherent `𝒪_X`-module
 whose support is proper over `Spec A`.  Then `Γ(X, M) = lim_n Γ(X, M / Iⁿ M)`. -/
 theorem sectionsFormal_of_hasProperSupport [IsNoetherianRing A]
-    (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (hLN : HasEtaleLocalProperty B (Spec (.of A)) hA X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (hLN : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [hM : IsCoherent B (Spec (.of A)) hA
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [hM : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA
         X.obj X.property M]
-    (hsupp : HasProperSupport B (Spec (.of A)) hA X.property
+    (hsupp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom hf
       ((SheafOfModules.toSheaf _).obj M))
     (I : Ideal A) [IsAdicComplete I A] : SectionsFormal X M I := by
-  have hFTsite := isFiniteTypeOnSite_of_isCoherentOnSite B (Spec (.of A)) hA X M
+  have hFTsite := isFiniteTypeOnSite_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X M
   have hFT := Stacks.SheafOfModules.presheafIsFiniteType_of_isFiniteTypeOnSite M hFTsite
-  obtain ⟨Z, G, hG, -, hZp, ⟨e⟩⟩ := (hasProperSupport_tfae B (Spec (.of A)) hA X
+  obtain ⟨Z, G, hG, -, hZp, ⟨e⟩⟩ := (hasProperSupport_tfae B (AlgebraicGeometry.Spec (.of A)) hA X
     (schemeSpace (baseObject A B hA)) f.hom hf M hM.toIsQuasicoherentOnSite hFTsite hFT).out 1 3
     |>.1 hsupp
-  have := isCoherent_of_modulePushforward_closedSubspace B (Spec (.of A)) hA X hLN M Z G hG e
+  have := isCoherent_of_modulePushforward_closedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hLN M Z G hG e
   exact sectionsFormal_of_iso e I (sectionsFormal_pushforward _ Z.property.2 G I
-    (sectionsFormal_of_isProper (closedSubspaceInclusion B (Spec (.of A)) hA X Z ≫ f) hZp G I))
+    (sectionsFormal_of_isProper (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of A)) hA X Z ≫ f) hZp G I))
 
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

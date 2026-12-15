@@ -90,7 +90,7 @@ of the countable products of `A`, so it applies to modules on a site; see the mo
 documentation. -/
 public theorem isLE_of_isDerivedLimit_of_isZero_cokernel
     (E : ℕᵒᵖ ⥤ DerivedCategory A) [HasProduct fun n : ℕ ↦ E.obj ⟨n⟩]
-    (L : DerivedCategory A) (hL : IsDerivedLimit E L) (d : ℤ)
+    (L : DerivedCategory A) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit E L) (d : ℤ)
     (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE d)
     (hpi : ∀ i : ℤ, d ≤ i →
       IsIso (piComparison (DerivedCategory.homologyFunctor A i) fun n : ℕ ↦ E.obj ⟨n⟩))

@@ -125,9 +125,10 @@ caveat anywhere in the library is changed by it.**
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -268,7 +269,7 @@ half of the rigidity step consumes.  **No hypothesis on `A` is used, and `P` is 
 bounded below.** -/
 noncomputable def extZeroLinearEquivDualHomologyZero
     (P : DerivedCategory (ModuleCat.{u} A)) [P.IsLE 0] (N : ModuleCat.{u} A) :
-    DerivedCategory.Ext P ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N) 0 ≃ₗ[A]
+    CategoryTheory.DerivedCategory.Ext P ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N) 0 ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P →ₗ[A] N) :=
   (extremalExtLinearEquiv P ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N)
       0 0 0 0 (by norm_num) le_rfl).trans
@@ -293,7 +294,7 @@ which this does not touch. -/
 theorem nonempty_linearEquiv_homology_zero_of_ext_zero_of_tensor_residue [IsLocalRing A]
     (P : DerivedCategory (ModuleCat.{u} A)) [P.IsLE 0]
     [Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)]
-    (hext : Nonempty (DerivedCategory.Ext P
+    (hext : Nonempty (CategoryTheory.DerivedCategory.Ext P
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) 0 ≃ₗ[A] A))
     (hone : Nonempty (TensorProduct A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)
@@ -307,7 +308,7 @@ theorem nonempty_linearEquiv_homology_zero_of_ext_zero_of_tensor_residue [IsLoca
 theorem free_homology_zero_of_ext_zero_of_tensor_residue [IsLocalRing A]
     (P : DerivedCategory (ModuleCat.{u} A)) [P.IsLE 0]
     [Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)]
-    (hext : Nonempty (DerivedCategory.Ext P
+    (hext : Nonempty (CategoryTheory.DerivedCategory.Ext P
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) 0 ≃ₗ[A] A))
     (hone : Nonempty (TensorProduct A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)
@@ -324,7 +325,7 @@ isomorphism of `A`-modules in `ModuleCat`, rather than a `LinearEquiv`.  Everyth
 theorem free_homology_zero_of_ext_zero_of_nonempty_tensor_homology_iso [IsLocalRing A]
     (P : DerivedCategory (ModuleCat.{u} A)) [P.IsLE 0]
     [Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)]
-    (hext : Nonempty (DerivedCategory.Ext P
+    (hext : Nonempty (CategoryTheory.DerivedCategory.Ext P
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) 0 ≃ₗ[A] A))
     (hone : Nonempty (ModuleCat.of A (TensorProduct A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj P)
@@ -338,3 +339,4 @@ end Derived
 end Dualizing
 
 end
+end Stacks

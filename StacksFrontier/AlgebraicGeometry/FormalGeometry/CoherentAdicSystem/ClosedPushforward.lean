@@ -72,7 +72,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -222,8 +222,8 @@ public theorem isCoherentAdicSystem_pushforward_of_isClosedImmersion [IsLocallyN
     (hG : IsCoherentAdicSystem (I.comap i) G) :
     IsCoherentAdicSystem I (G ⋙ Scheme.Modules.pushforward i) := by
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
-  · have _ : (G.obj (op n)).IsCoherent := hG.isCoherent n
-    exact isCoherent_pushforward_of_isClosedImmersion i (G.obj (op n))
+  · have _ : (Root.SheafOfModules.IsCoherent (G.obj (op n))) := hG.isCoherent n
+    exact AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i (G.obj (op n))
   · have _ : (G.obj (op n)).IsQuasicoherent := hG.isQuasicoherent n
     exact idealPowerMultiple_pushforward_eq_bot i I (n + 1) (G.obj (op n))
       (hG.idealPowerMultiple_eq_bot n)
@@ -261,14 +261,14 @@ Each component is `Stacks.Coherent.pushforwardIdealPowerQuotientIso`, and natura
 compatibility of that isomorphism with the quotient projections, which are epimorphisms. -/
 public def completionPushforwardTermIso [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf)
-    (hG : ((Scheme.Modules.pushforward i).obj G.obj).IsCoherent) (n : ℕ) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G.obj))) (n : ℕ) :
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     haveI : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
     ((completionFunctor X I).obj
         ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩).obj.obj (op n) ≅
       (Scheme.Modules.pushforward i).obj
         (((completionFunctor Z (I.comap i)).obj G).obj.obj (op n)) :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   haveI : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   eqToIso (completionFunctor_obj X I ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩ n) ≪≫
     pushforwardIdealPowerQuotientIso i I (n + 1) G.obj ≪≫
@@ -278,13 +278,13 @@ public def completionPushforwardTermIso [IsLocallyNoetherian X]
 /-- **The termwise comparison is normalized by the completion projections.** -/
 public theorem completionPushforwardTermIso_completionProjection [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf)
-    (hG : ((Scheme.Modules.pushforward i).obj G.obj).IsCoherent) (n : ℕ) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G.obj))) (n : ℕ) :
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     haveI : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
     completionProjection X I ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩ n ≫
         (completionPushforwardTermIso i I G hG n).hom =
       (Scheme.Modules.pushforward i).map (completionProjection Z (I.comap i) G n) := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   have : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   set M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
     ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩ with hMdef
@@ -307,12 +307,12 @@ public theorem completionPushforwardTermIso_completionProjection [IsLocallyNoeth
 /-- **Direct image along a closed immersion commutes with completion.** -/
 public def completionPushforwardIso [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf)
-    (hG : ((Scheme.Modules.pushforward i).obj G.obj).IsCoherent) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G.obj))) :
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     ((completionFunctor X I).obj ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩).obj ≅
       ((completionFunctor Z (I.comap i)).obj G).obj ⋙ Scheme.Modules.pushforward i := by
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
-  have _ : G.obj.IsCoherent := G.property
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
+  have _ : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have _ : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   set M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
     ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩ with hMdef
@@ -339,8 +339,8 @@ completion projections**: at the level `n` the composite of the projection of `i
 comparison is the direct image of the projection of `G`. -/
 public theorem completionPushforwardIso_completionProjection [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf)
-    (hG : ((Scheme.Modules.pushforward i).obj G.obj).IsCoherent) (n : ℕ) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (hG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G.obj))) (n : ℕ) :
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     completionProjection X I ⟨(Scheme.Modules.pushforward i).obj G.obj, hG⟩ n ≫
         (completionPushforwardIso i I G hG).hom.app (op n) =
       (Scheme.Modules.pushforward i).map (completionProjection Z (I.comap i) G n) :=

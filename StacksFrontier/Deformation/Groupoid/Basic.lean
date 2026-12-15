@@ -97,12 +97,13 @@ remain available to clients.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 /-- The assertion that source, target, and composition make `U` and `R` into a groupoid.
@@ -164,8 +165,8 @@ end PointwiseGroupoid
 of `f` is the target of `g`. -/
 @[implicit_reducible]
 def composableArrows {C : Type u} [Category.{v} C]
-    (U R : Functor.{v, w} C (Type w)) (source target : R ⟶ U) :
-    Functor.{v, w} C (Type w) where
+    (U R : CategoryTheory.Functor.{v, w} C (Type w)) (source target : R ⟶ U) :
+    CategoryTheory.Functor.{v, w} C (Type w) where
   obj T := { p : R.obj T × R.obj T // source.app T p.1 = target.app T p.2 }
   map {X Y} f := ↾ fun p => ⟨(R.map f p.val.1, R.map f p.val.2), by
     rw [NatTrans.naturality_apply, NatTrans.naturality_apply, p.property]⟩
@@ -177,9 +178,9 @@ and composition maps which give a groupoid after evaluation at every object of `
 @[stacks 06K3 "objects"]
 structure GroupoidInFunctors (C : Type u) [Category.{v} C] where
   /-- The functor of objects. -/
-  objects : Functor.{v, w} C (Type w)
+  objects : CategoryTheory.Functor.{v, w} C (Type w)
   /-- The functor of arrows. -/
-  arrows : Functor.{v, w} C (Type w)
+  arrows : CategoryTheory.Functor.{v, w} C (Type w)
   /-- The source natural transformation. -/
   source : arrows ⟶ objects
   /-- The target natural transformation. -/
@@ -355,7 +356,7 @@ end
 /-! ### Identity and inverse for a groupoid in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 private abbrev EvalHom {C : Type u} [Category.{v} C]
@@ -578,7 +579,7 @@ end
 /-! ### Representable groupoids in functors -/
 
 section
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 universe u v w
 
 
@@ -630,7 +631,7 @@ end
 /-! ### Quotients of groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 /-- Transport of the groupoid of arrows along a morphism of the base category. -/
@@ -834,7 +835,7 @@ public theorem quotientMorphism_over {C : Type u} [Category.{v} C]
     quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G) =
       Functor.Elements.π G.objects := rfl
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 /-- A morphism of the Grothendieck construction lying over `t` has base `t`. -/
 private lemma grothendieck_base_eq_of_isHomLift {C : Type u} [Category.{v} C]
@@ -970,15 +971,15 @@ private lemma groth_op_fiber_groupoid3 {C : Type u} [Category.{v} C]
   have hφ : IsIso φ0.unop := groth_hom_isIso2 hF φ0.unop hbase'
   have : IsIso φ0 := (isIso_unop_iff φ0).mp hφ
   have : IsHomLift p (𝟙 S) φ0 := hLift
-  let finv : b ⟶ a := ⟨inv φ0, by
+  let finv : b ⟶ a := ⟨CategoryTheory.inv φ0, by
     simpa using IsHomLift.inv (p := p) (f := 𝟙 S) (φ := φ0)⟩
   refine ⟨⟨finv, ?_, ?_⟩⟩
   · apply Fiber.hom_ext
-    change φ0 ≫ inv φ0 = _
+    change φ0 ≫ CategoryTheory.inv φ0 = _
     simp only [op_obj, IsIso.hom_inv_id, map_id, φ0]
     rfl
   · apply Fiber.hom_ext
-    change inv φ0 ≫ φ0 = _
+    change CategoryTheory.inv φ0 ≫ φ0 = _
     simp only [op_obj, IsIso.inv_hom_id, map_id, φ0]
     rfl
 
@@ -987,9 +988,9 @@ are groupoids is cofibered in groupoids (Stacks 06GK (9)). -/
 public theorem isCofiberedInGroupoids_grothendieckForget {C : Type u} [Category.{v} C]
     (F : C ⥤ Cat.{w, w}) (hF : ∀ T, IsGroupoid (F.obj T)) :
     IsCofiberedInGroupoids (Grothendieck.forget F) := by
-  change (Grothendieck.forget F).op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (Grothendieck.forget F).op)
   let : (Grothendieck.forget F).op.IsFibered := grothendieck_forget_op_fibered2 F
-  exact Functor.IsFiberedInGroupoids.mk' (fun S ↦ groth_op_fiber_groupoid3 S hF)
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.mk' (fun S ↦ groth_op_fiber_groupoid3 S hF)
 
 /-- The projection of the Grothendieck construction of a groupoid in functors
 is cofibered in groupoids. -/
@@ -998,12 +999,13 @@ public theorem quotientProjection_cofibered {C : Type u} [Category.{v} C]
     (G : GroupoidInFunctors.{u, v, w} C) :
     IsCofiberedInGroupoids
       (Grothendieck.forget (evaluationFunctor G)) := by
-  change (Grothendieck.forget (evaluationFunctor G)).op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (Grothendieck.forget (evaluationFunctor G)).op)
   let : (Grothendieck.forget (evaluationFunctor G)).op.IsFibered :=
     grothendieck_forget_op_fibered2 (evaluationFunctor G)
-  exact Functor.IsFiberedInGroupoids.mk' (fun S =>
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.mk' (fun S =>
     groth_op_fiber_groupoid3 S (fun T => by infer_instance))
 
 end
 
 end Deformation
+end Stacks

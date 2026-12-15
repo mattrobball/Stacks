@@ -12,7 +12,8 @@ self-extensions used to prove its additivity.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Deformation
 
 attribute [local instance] HasDerivedCategory.standard
@@ -447,7 +448,7 @@ theorem tangentSelfExt_surjective
     Function.Surjective (tangentSelfExt V ρ₀ h) := by
   intro ξ
   obtain ⟨M, f, g, hfg, hexact, rfl⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 ξ
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 ξ
   obtain ⟨x, hx⟩ := exists_deformation_of_selfExtension (Λ := Λ) V ρ₀ M f g hfg hexact
   exact ⟨Deformation.classOf _ h x, tangentSelfExt_classOf V ρ₀ h x M f g hfg hexact hx⟩
 
@@ -470,7 +471,7 @@ theorem tangentSelfExt_injective
   rw [tangentSelfExt_classOf V ρ₀ h x M f g hfg hexact hx,
     tangentSelfExt_classOf V ρ₀ h y M' f' g' hfg' hexact' hy] at hst
   obtain ⟨i, hi, hg⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).2.1
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).2.1
       _ _ _ _ _ _ _ _ hexact hexact' |>.1 hst
   have hy' := associatedSelfExtension_of_extensionIso V ρ₀ y i hi hg hy
   have hxy := nonempty_iso_of_associatedSelfExtension V ρ₀ hx hy'
@@ -710,3 +711,4 @@ theorem associatedPairExtension_shortComplexHom
     (by ext z; exact hq z) a c h₁ h₂
 
 end Deformation
+end Stacks

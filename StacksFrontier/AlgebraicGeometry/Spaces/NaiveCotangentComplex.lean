@@ -40,14 +40,16 @@ or below `u + 1`, and the parameter is pinned at `u`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -67,3 +69,4 @@ noncomputable def naiveCotangentComplex (f : X ⟶ Y) :
     (smallEtaleRingedToposHom B S hS f).fSharpInverseImage
 
 end AlgebraicGeometry.Space
+end Stacks

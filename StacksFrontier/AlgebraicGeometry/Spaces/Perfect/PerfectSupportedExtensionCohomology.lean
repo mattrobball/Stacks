@@ -94,6 +94,7 @@ it is carried to the given ones along `StacksDraft.DerivedModel.modelEquiv`.
 * [Stacks Project, Tag 09IV](https://stacks.math.columbia.edu/tag/09IV)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderIsomorphisms_derivedCategoryB_isQuasicoherentOnSite
 attribute [local instance]
@@ -108,7 +109,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StacksDraft.DerivedModel
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StacksDraft.DerivedModel
 
 universe w w' u
 
@@ -311,8 +312,9 @@ end Pretriangulated
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -402,7 +404,7 @@ variable {Y}
 /-- A finite sum of positive shifts of a perfect object is perfect. -/
 theorem isPerfect_of_isFiniteSumOfPositiveShifts
     {P C : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)}
-    (hC : IsFiniteSumOfPositiveShifts P C)
+    (hC : CategoryTheory.IsFiniteSumOfPositiveShifts P C)
     (hP : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect P) :
     (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect C := by
   have hiso : ∀ {K L : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)}, (K ≅ L) →
@@ -433,7 +435,7 @@ theorem supportOfSheaf_homology_shift (K : DerivedCategory (Modules.{u, u} B S h
 /-- A finite sum of positive shifts of an object supported on `T` is supported on `T`. -/
 theorem supportOfSheaf_homology_subset_of_isFiniteSumOfPositiveShifts
     {P C : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)}
-    (hC : IsFiniteSumOfPositiveShifts P C) (T : Set (points B S hS Y.obj))
+    (hC : CategoryTheory.IsFiniteSumOfPositiveShifts P C) (T : Set (points B S hS Y.obj))
     (hP : ∀ i : ℤ, supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf.{u} _).obj
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj P)) ⊆ T) :
     ∀ i : ℤ, supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf.{u} _).obj
@@ -448,7 +450,7 @@ theorem supportOfSheaf_homology_subset_of_isFiniteSumOfPositiveShifts
   · rw [(supportOfSheaf_eq_empty_iff_isZero B S hS Y _).2
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).map_isZero hZ)]
     exact Set.empty_subset _
-  · exact (subset_union_homology_obj₂_of_distinguished
+  · exact (CategoryTheory.subset_union_homology_obj₂_of_distinguished
       (fun M : Modules.{u, u} B S hS Y.obj Y.property =>
         supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf.{u} _).obj M))
       (supportOfSheaf_toSheaf_subset_union_of_exact B S hS Y.obj Y.property) _
@@ -502,7 +504,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isFiniteSumOfPositiveShifts_of_mode
           (openSubspaceSpace B S hS W hW).property))
         (e : (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.obj R ≅ P ⊞ C),
-        IsFiniteSumOfPositiveShifts P C ∧
+        CategoryTheory.IsFiniteSumOfPositiveShifts P C ∧
         (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.map β =
           e.hom ≫ biprod.fst ≫ α := by
@@ -721,7 +723,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isZero_homology_of_sub_one
       (biprod.inr ≫ e'.inv)⟦(1 : ℤ)⟧' := by
     rw [hk]
     simp only [j₁, Category.assoc, ← Functor.map_comp_assoc, oct.comm₂]
-  have hiso := isIso_biprod_desc_of_distTriang_of_eq_comp_inr e e'
+  have hiso := CategoryTheory.Pretriangulated.isIso_biprod_desc_of_distTriang_of_eq_comp_inr e e'
       ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
       (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.map (β' ≫ u'))
     ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
@@ -739,7 +741,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isZero_homology_of_sub_one
     fun i => ?_, C'⟦(1 : ℤ)⟧, e₁,
     RingedSite.isPerfect_shift_general _ (isPerfect_of_isFiniteSumOfPositiveShifts hC' hC) _,
     fun i => ?_, fun i hi => ?_, ?_⟩
-  · exact (subset_union_homology_obj₃_of_distinguished
+  · exact (CategoryTheory.subset_union_homology_obj₃_of_distinguished
       (fun M : Modules.{u, u} B S hS X.obj X.property =>
         supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf.{u} _).obj M))
       (supportOfSheaf_toSheaf_subset_union_of_exact B S hS X.obj X.property) _ h₁₃ i).trans
@@ -809,7 +811,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isIso_homologyFunctor_map_inl
           (openSubspaceSpace B S hS W hW).property))
         (e : (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.obj R ≅ P ⊞ C),
-        IsFiniteSumOfPositiveShifts P C ∧
+        CategoryTheory.IsFiniteSumOfPositiveShifts P C ∧
         (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.map β =
           e.hom ≫ biprod.fst ≫ α ∧
@@ -824,7 +826,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isIso_homologyFunctor_map_inl
       hWqc T hT hTqc E hE P hP hPT α
   refine ⟨R, β, hR, hRT, C, e, hC, hβ, fun d hd i hi => ?_⟩
   have hCz := hC.isZero_homologyFunctor_obj (d + 1) (fun j hj => hd j (by omega)) i (by omega)
-  have := isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor _ i) (A := P) hCz
+  have := CategoryTheory.isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor _ i) (A := P) hCz
   rw [Functor.map_comp]
   infer_instance
 
@@ -928,10 +930,11 @@ theorem exists_isPerfect_retract_restrict_isIso_homologyFunctor_map
   refine ⟨R, β, hR, hRT, biprod.inl ≫ e.inv, e.hom ≫ biprod.fst, by simp, by simp [hβ],
     by simp [hβ], fun i hi => ?_⟩
   have hCz := hCn i (by omega)
-  have := isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor _ i) (A := P) hCz
+  have := CategoryTheory.isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor _ i) (A := P) hCz
   rw [Functor.map_comp]
   infer_instance
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -180,8 +180,8 @@ theorem exists_generators_of_consecutive (s : Γ(L, ⊤)) {D : ℕ} (hD : 1 ≤ 
 /-- **`Z(sᴰ) = Z(s)ᴰ`**, for `L` ample and the power `sᴰ` taken in the section ring. -/
 theorem zeroScheme_powSec_degreeOneSection (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
     {D : ℕ} (hD : 1 ≤ D) :
-    zeroScheme X (natTensorPow L (1 * D)) (globalSection X _ (powSec L (degreeOneSection L s) D))
-      = zeroScheme X L s ^ D := by
+    AlgebraicGeometry.zeroScheme X (natTensorPow L (1 * D)) (globalSection X _ (powSec L (degreeOneSection L s) D))
+      = AlgebraicGeometry.zeroScheme X L s ^ D := by
   classical
   obtain ⟨m, -, hcov, hcov'⟩ :=
     Stacks.SectionRingVeroneseChart.exists_consecutive_iSup_nvOpen_eq_top L hL
@@ -194,7 +194,7 @@ theorem zeroScheme_powSec_degreeOneSection (hL : Stacks.Ample.IsAmple X L) (s : 
       (Opens.mem_inf.2 ⟨hxu, hxu'⟩) (nvOpen L u ⊓ nvOpen L u').is_open'
     exact ⟨⟨V, hV⟩, u, u', hxV, fun y hy => (hVsub hy).1, fun y hy => (hVsub hy).2⟩
   choose V u u' hxV hVu hVu' using hpt
-  exact zeroScheme_pow_eq_of_cover L (natTensorPow L (1 * D)) s _ D V
+  exact AlgebraicGeometry.zeroScheme_pow_eq_of_cover L (natTensorPow L (1 * D)) s _ D V
     (le_antisymm le_top fun y _ => Opens.mem_iSup.2 ⟨y, hxV y⟩) fun x =>
       exists_generators_of_consecutive L s hD (u x) (u' x) (hVu x) (hVu' x)
 

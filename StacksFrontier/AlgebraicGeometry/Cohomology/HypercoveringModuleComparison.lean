@@ -106,7 +106,7 @@ namespace AlgebraicGeometry.Scheme
 
 /-- **The rings of sections of the structure sheaf of a scheme, read as a `RingCat`-valued
 sheaf, are commutative.**  This is what makes the categories of modules over them linear. -/
-instance commRing_ringCatSheaf (X : Scheme.{u}) (U : (X.Opens)ᵒᵖ) :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.commRing_ringCatSheaf (X : Scheme.{u}) (U : (X.Opens)ᵒᵖ) :
     CommRing ↥(X.ringCatSheaf.obj.obj U) :=
   inferInstanceAs (CommRing ↥(X.presheaf.obj U))
 

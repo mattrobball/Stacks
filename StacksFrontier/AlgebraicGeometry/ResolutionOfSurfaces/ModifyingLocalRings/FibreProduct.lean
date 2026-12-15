@@ -45,13 +45,15 @@ disappears from the product.
   factor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] {T : C}
 
@@ -167,10 +169,11 @@ theorem isIso_snd_of_binaryFan_isLimit (hl : IsLimit (BinaryFan.mk p q)) (hA : I
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Over
+open CategoryTheory.Over _root_.CategoryTheory.Over
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The iterated fibre product over `S` of a finite family of schemes over `S`. -/
 noncomputable def finFibreProduct : {m : ℕ} → (Fin m → Over S) → Over S
@@ -190,21 +193,21 @@ theorem finitePresentation_finFibreProduct_hom :
 
 /-- The iterated fibre product restricts to an isomorphism over any base over which every
 factor restricts to an isomorphism. -/
-theorem isIso_pullback_finFibreProduct_hom {T : Scheme.{u}} (g : T ⟶ S) :
+theorem isIso_pullback_finFibreProduct_hom {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     ∀ {m : ℕ} (Z : Fin m → Over S), (∀ j, IsIso ((Over.pullback g).obj (Z j)).hom) →
       IsIso ((Over.pullback g).obj (finFibreProduct Z)).hom
   | 0, _, _ => by
     change IsIso (pullback.snd (𝟙 S) g)
     infer_instance
   | _ + 1, Z, h =>
-    isIso_hom_of_isTerminal (isTerminalOfBinaryFanIsLimit
+    isIso_hom_of_isTerminal (CategoryTheory.Limits.isTerminalOfBinaryFanIsLimit
       (binProdIsLimitPullback g (Z 0) (finFibreProduct fun j ↦ Z j.succ))
       (isTerminalOfIsIsoHom (h 0))
       (isTerminalOfIsIsoHom (isIso_pullback_finFibreProduct_hom g _ fun j ↦ h j.succ)))
 
 /-- Over a base over which every factor other than the `i`th restricts to an isomorphism, the
 iterated fibre product is the `i`th factor. -/
-theorem nonempty_pullback_finFibreProduct_iso {T : Scheme.{u}} (g : T ⟶ S) :
+theorem nonempty_pullback_finFibreProduct_iso {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     ∀ {m : ℕ} (Z : Fin m → Over S) (i : Fin m),
       (∀ j, j ≠ i → IsIso ((Over.pullback g).obj (Z j)).hom) →
         Nonempty ((Over.pullback g).obj (finFibreProduct Z) ≅ (Over.pullback g).obj (Z i))
@@ -217,13 +220,13 @@ theorem nonempty_pullback_finFibreProduct_iso {T : Scheme.{u}} (g : T ⟶ S) :
         (fun j ↦ Z j.succ) fun j ↦ h j.succ (Fin.succ_ne_zero j))
       have hiso : IsIso ((Over.pullback g).map (binProdFst (Z 0)
           (finFibreProduct fun j ↦ Z j.succ))) :=
-        isIso_fst_of_binaryFan_isLimit hlim hterm
+        CategoryTheory.Limits.isIso_fst_of_binaryFan_isLimit hlim hterm
       exact ⟨@asIso _ _ _ _ _ hiso⟩
     | succ k =>
       have hterm := isTerminalOfIsIsoHom (h 0 fun hcon ↦ Fin.succ_ne_zero k hcon.symm)
       have hiso : IsIso ((Over.pullback g).map (binProdSnd (Z 0)
           (finFibreProduct fun j ↦ Z j.succ))) :=
-        isIso_snd_of_binaryFan_isLimit hlim hterm
+        CategoryTheory.Limits.isIso_snd_of_binaryFan_isLimit hlim hterm
       obtain ⟨e⟩ := nonempty_pullback_finFibreProduct_iso g (fun j ↦ Z j.succ) k
         fun j hj ↦ h j.succ fun hcon ↦ hj (Fin.succ_injective _ hcon)
       exact ⟨(@asIso _ _ _ _ _ hiso) ≪≫ e⟩
@@ -231,3 +234,4 @@ theorem nonempty_pullback_finFibreProduct_iso {T : Scheme.{u}} (g : T ⟶ S) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,23 +32,25 @@ Written on a total Chern class `c(ℰ) = ∑ c_n(ℰ) X^n`, with the degree reco
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 variable (R : Type*) [Ring R]
 
 /-- The ring endomorphism `f(X) ↦ f(-X)` of the power series over a ring, multiplying the
 coefficient of `X^n` by `(-1)^n`. -/
 def negXHom : R⟦X⟧ →+* R⟦X⟧ where
-  toFun f := mk fun n => (-1 : R) ^ n * coeff n f
+  toFun f := PowerSeries.mk fun n => (-1 : R) ^ n * PowerSeries.coeff n f
   map_one' := by
     ext n
-    rcases n with _ | n <;> simp [coeff_one]
+    rcases n with _ | n <;> simp [PowerSeries.coeff_one]
   map_mul' f g := by
     ext n
-    simp only [coeff_mk, coeff_mul, Finset.mul_sum]
+    simp only [PowerSeries.coeff_mk, PowerSeries.coeff_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p hp => ?_
     rw [Finset.mem_antidiagonal] at hp
-    rw [← hp, pow_add, mul_assoc, mul_assoc, ← mul_assoc (coeff p.1 f),
+    rw [← hp, pow_add, mul_assoc, mul_assoc, ← mul_assoc (PowerSeries.coeff p.1 f),
       ((Commute.neg_one_left _).pow_left p.2).eq.symm, mul_assoc]
   map_zero' := by ext; simp
   map_add' f g := by ext; simp [mul_add]
@@ -57,26 +59,27 @@ variable {R}
 
 /-- The coefficient of `X^n` in `negXHom R f` is `(-1)^n` times that of `f`. -/
 @[simp]
-theorem coeff_negXHom (f : R⟦X⟧) (n : ℕ) : coeff n (negXHom R f) = (-1) ^ n * coeff n f :=
-  coeff_mk n (fun n => (-1 : R) ^ n * coeff n f)
+theorem coeff_negXHom (f : R⟦X⟧) (n : ℕ) : PowerSeries.coeff n (negXHom R f) = (-1) ^ n * PowerSeries.coeff n f :=
+  PowerSeries.coeff_mk n (fun n => (-1 : R) ^ n * PowerSeries.coeff n f)
 
 /-- The substitution `X ↦ -X` carries `1 + a X` to `1 - a X`. -/
-theorem negXHom_one_add_C_mul_X (a : R) : negXHom R (1 + C a * X) = 1 + C (-a) * X := by
+theorem negXHom_one_add_C_mul_X (a : R) : negXHom R (1 + PowerSeries.C a * PowerSeries.X) = 1 + PowerSeries.C (-a) * PowerSeries.X := by
   ext n
   rw [coeff_negXHom]
-  rcases n with _ | _ | n <;> simp [coeff_one]
+  rcases n with _ | _ | n <;> simp [PowerSeries.coeff_one]
 
 /-- Over a commutative ring, `f(X) ↦ f(-X)` is `PowerSeries.evalNegHom`. -/
-theorem negXHom_eq_evalNegHom {A : Type*} [CommRing A] : negXHom A = evalNegHom := by
+theorem negXHom_eq_evalNegHom {A : Type*} [CommRing A] : negXHom A = PowerSeries.evalNegHom := by
   ext f n
-  simp [evalNegHom, coeff_rescale]
+  simp [PowerSeries.evalNegHom, PowerSeries.coeff_rescale]
 
 /-- Power series whose coefficients commute pairwise commute. -/
-theorem commute_mk {a b : ℕ → R} (h : ∀ i j, Commute (a i) (b j)) : Commute (mk a) (mk b) := by
+theorem commute_mk {a b : ℕ → R} (h : ∀ i j, Commute (a i) (b j)) : Commute (PowerSeries.mk a) (PowerSeries.mk b) := by
   ext n
-  rw [coeff_mul, coeff_mul, ← Finset.Nat.sum_antidiagonal_swap]
+  rw [PowerSeries.coeff_mul, PowerSeries.coeff_mul, ← Finset.Nat.sum_antidiagonal_swap]
   refine Finset.sum_congr rfl fun p _ => ?_
-  simp only [coeff_mk, Prod.fst_swap, Prod.snd_swap]
+  simp only [PowerSeries.coeff_mk, Prod.fst_swap, Prod.snd_swap]
   exact (h p.2 p.1).eq
 
 end PowerSeries
+end Stacks

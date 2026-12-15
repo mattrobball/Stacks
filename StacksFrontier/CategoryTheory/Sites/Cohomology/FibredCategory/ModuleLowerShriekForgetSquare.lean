@@ -187,7 +187,7 @@ theorem bijective_overPost_map_of_projection (U' : S.source)
       ((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafPushforwardContinuous
         AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
         (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U'))).map g) :=
-  Adjunction.map_bijective_of_homEquiv_comp
+  CategoryTheory.Adjunction.map_bijective_of_homEquiv_comp
     ((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafAdjunctionContinuous
       AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
       (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U')))
@@ -237,7 +237,7 @@ theorem bijective_overPost_map_unit (U' : S.source)
       ((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafPushforwardContinuous
         AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
         (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U'))).map g) :=
-  Functor.map_bijective_of_iso _ (S.toSheafUnitOverIso U')
+  CategoryTheory.Functor.map_bijective_of_iso _ (S.toSheafUnitOverIso U')
     (S.bijective_overPost_map_of_projection U' _) Y
 
 /-- **The canonical map `(g')^{Ab}_! O_{U'} ⟶ O_{u(U')}` of Stacks 0798 is an isomorphism** for

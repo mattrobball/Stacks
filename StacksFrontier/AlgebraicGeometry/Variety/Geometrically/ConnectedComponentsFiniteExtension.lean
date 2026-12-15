@@ -39,6 +39,7 @@ fibres, and the component upstairs is a connected component of the restricted so
 * [Stacks Project, Tag 07VM](https://stacks.math.columbia.edu/tag/07VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -88,6 +89,7 @@ public theorem finite_fibre_image_connectedComponent {X Y : Type u}
     _ = B := by rw [himg]; simp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -96,23 +98,24 @@ scheme over `k`. The projection `X_K → X` sends every connected component of `
 connected component of `X`. -/
 @[stacks 07VM, ega "IV 4.4.1" "partial, special case", sga "3 VIA 2.4.1" "partial"]
 public theorem baseChange_image_connectedComponent_eq_connectedComponent
-    {X : Scheme.{u}} (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K]
-    (f : X ⟶ Spec (.of k))
-    (t : ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
+    {X : AlgebraicGeometry.Scheme.{u}} (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (t : ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
         connectedComponent t =
       connectedComponent
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base t) := by
-  have hfinK : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-    rw [IsFinite.SpecMap_iff]
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base t) := by
+  have hfinK : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
-  set p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) with hp
+  set p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) with hp
   -- `p` is finite, hence closed with finite fibres, and it is universally open.
-  have hpfin : IsFinite p := inferInstance
-  have hpopen : UniversallyOpen p := inferInstance
+  have hpfin : AlgebraicGeometry.IsFinite p := inferInstance
+  have hpopen : AlgebraicGeometry.UniversallyOpen p := inferInstance
   exact finite_fibre_image_connectedComponent p.continuous p.isOpenMap p.isClosedMap
     (fun x => p.finite_preimage_singleton x) t
 
 end AlgebraicGeometry
 
 end
+end Stacks

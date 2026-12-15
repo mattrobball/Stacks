@@ -65,7 +65,7 @@ open Stacks.SectionRingProjQuasicoherent (localDivision)
 
 universe u
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.SectionRingChartCech
 
@@ -130,7 +130,7 @@ variable (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [F.IsQuasicoherent]
 /-- **The division of Tag 01PW, as an additive equivalence**: the degree-zero localization of
 `Γ_*(X, L, ℱ)` at a homogeneous element `β` of positive degree is `Γ(X_β, ℱ)`. -/
 def divisionEquiv {e : ℕ} (he : 0 < e) (β : powSections L e) :
-    GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
         (DirectSum.of (powSections L) e β) ≃+ Γ(F, nvOpen L β) :=
   AddEquiv.ofBijective (localDivision L F β (le_refl (nvOpen L β)))
     ⟨Stacks.SectionRingProjQuasicoherent.localDivision_injective L F hL he β,
@@ -142,7 +142,7 @@ def chartLift {e : ℕ} (he : 0 < e) (β : powSections L e) {x : sectionRing L}
     (hx : DirectSum.of (powSections L) e β = x) :
     Γ(F, nvOpen L β) →+ LocalizedModule (Submonoid.powers x) (twistModule F L) :=
   (localizedEquivOfEq hx).toAddMonoidHom.comp
-    ((GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    ((GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
         (DirectSum.of (powSections L) e β)).toAddSubgroup.subtype.comp
       (divisionEquiv L hL F he β).symm.toAddMonoidHom)
 
@@ -158,18 +158,18 @@ theorem mem_range_chartLift {e : ℕ} (he : 0 < e) (β : powSections L e) {x : s
     (hx : DirectSum.of (powSections L) e β = x)
     (z : LocalizedModule (Submonoid.powers x) (twistModule F L)) :
     z ∈ (chartLift L hL F he β hx).range ↔
-      z ∈ Stacks.GradedLocalization.gradedPiece (grading L)
+      z ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading F L) x 0 := by
   subst hx
   have hβ := Stacks.ExternalGrading.of_mem_summand e β
   constructor
   · rintro ⟨y, rfl⟩
-    exact (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (grading L)
+    exact (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) hβ _).1
         ((divisionEquiv L hL F he β).symm y).property
   · intro hz
     exact ⟨divisionEquiv L hL F he β
-      ⟨z, (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (grading L)
+      ⟨z, (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading F L) hβ z).2 hz⟩, by
       simp [chartLift, localizedEquivOfEq]⟩
 
@@ -186,7 +186,7 @@ theorem exists_chartLift_eq_mk {e : ℕ} (he : 0 < e) (β : powSections L e) {x 
           (⟨(DirectSum.of (powSections L) e β) ^ n, n, rfl⟩ :
             Submonoid.powers (DirectSum.of (powSections L) e β)) := by
   obtain ⟨n, m, hm, hzm⟩ :=
-    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (grading L)
+    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand e β)
       ((divisionEquiv L hL F he β).symm y)
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.1 hm
@@ -202,7 +202,7 @@ the Čech complex. -/
 theorem chartLift_restrict {e e' j : ℕ} (he : 0 < e) (he' : 0 < e') (β : powSections L e)
     (β' : powSections L e') {x x' h : sectionRing L}
     (hx : DirectSum.of (powSections L) e β = x) (hx' : DirectSum.of (powSections L) e' β' = x')
-    (hh : h ∈ grading L j) (hj : e + j = e') (hxh : x * h = x')
+    (hh : h ∈ AmpleFiniteAvoidance.grading L j) (hj : e + j = e') (hxh : x * h = x')
     (i : nvOpen L β' ⟶ nvOpen L β)
     (φ : LocalizedModule (Submonoid.powers x) (twistModule F L) →+
       LocalizedModule (Submonoid.powers x') (twistModule F L))
@@ -213,7 +213,7 @@ theorem chartLift_restrict {e e' j : ℕ} (he : 0 < e) (he' : 0 < e') (β : powS
     chartLift L hL F he' β' hx' (F.presheaf.map i.op y) = φ (chartLift L hL F he β hx y) := by
   obtain ⟨n, t, hlift, hz⟩ := exists_chartLift_eq_mk L hL F he β hx y
   rw [hlift, hφ]
-  have hhn : h ^ n ∈ grading L (j * n) := by
+  have hhn : h ^ n ∈ AmpleFiniteAvoidance.grading L (j * n) := by
     have := SetLike.pow_mem_graded n hh
     rwa [smul_eq_mul, mul_comm] at this
   obtain ⟨c, hc⟩ := Stacks.ExternalGrading.mem_summand_iff.1 hhn
@@ -225,13 +225,13 @@ theorem chartLift_restrict {e e' j : ℕ} (he : 0 < e) (he' : 0 < e') (β : powS
         DirectSum.of (twistSections F L) (n * e) t)
       (⟨(DirectSum.of (powSections L) e' β') ^ n, n, rfl⟩ :
         Submonoid.powers (DirectSum.of (powSections L) e' β')) ∈
-      GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+      GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
         (DirectSum.of (powSections L) e' β') := by
-    refine (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (grading L)
+    refine (Stacks.GradedLocalization.mem_gradedModuleDegreeZeroLocalization_iff (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand e' β')
       _).2 (Stacks.GradedLocalization.mk_mem_gradedPiece _ _
         (Stacks.ExternalGrading.of_mem_summand e' β') ?_)
-    have h1 := SetLike.GradedSMul.smul_mem (A := grading L)
+    have h1 := SetLike.GradedSMul.smul_mem (A := AmpleFiniteAvoidance.grading L)
       (B := Stacks.TwistedSections.moduleGrading F L)
       (Stacks.ExternalGrading.of_mem_summand (j * n) c)
       (Stacks.TwistedSections.mem_moduleGrading_natCast_iff.2 ⟨t, rfl⟩ :
@@ -356,7 +356,7 @@ localization at the product of the `gᵢ` over its set of indices. -/
 theorem mem_range_tupleLift {p : ℕ} (σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) p)
     (z : Cech.cechMod (gen L α) (twistModule F L) (ordIndexEquiv p σ).val) :
     z ∈ (tupleLift L hL F hd α σ).range ↔
-      z ∈ Stacks.GradedLocalization.gradedPiece (grading L)
+      z ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading F L) (∏ i ∈ (ordIndexEquiv p σ).val,
             gen L α i) 0 := by
   rw [← mem_range_chartLift L hL F (prodDeg_pos L hd α _ (nonempty_of_card (ordIndexEquiv p σ)))
@@ -395,8 +395,8 @@ theorem tupleLift_face {p : ℕ} (σ : CechCochains.OrdIndex (I := ULift.{u} (Fi
   have hle : nvOpen L (prodSec L α T hT) ≤ nvOpen L (prodSec L α S hS) := by
     rw [← inter_eq_nvOpen_prodSec L α σ, ← inter_eq_nvOpen_prodSec L α σj]
     exact CechCochains.inter_le_omit (chartOpen L α) σ.val j
-  have hh : (∏ i ∈ T \ S, gen L α i) ∈ grading L (∑ i ∈ T \ S, d i) :=
-    SetLike.prod_mem_graded (grading L) d (gen L α)
+  have hh : (∏ i ∈ T \ S, gen L α i) ∈ AmpleFiniteAvoidance.grading L (∑ i ∈ T \ S, d i) :=
+    SetLike.prod_mem_graded (AmpleFiniteAvoidance.grading L) d (gen L α)
       (fun i _ => Stacks.ExternalGrading.of_mem_summand (d i) (α i))
   have hj : prodDeg L α S hS + ∑ i ∈ T \ S, d i = prodDeg L α T hT := by
     rw [prodDeg_eq, prodDeg_eq, add_comm, Finset.sum_sdiff hST]
@@ -419,7 +419,7 @@ sent to the sum of the lifts of its values, each placed in the summand of
 def ordCochainLift (p : ℕ) :
     CechCochains.OrdCochain (X := TopCat.of X) (chartOpen L α)
         (Stacks.Cohomology.CechSheaf.abSections F) p →+
-      Cech.cechTerm (gen L α) (twistModule F L) (p + 1) :=
+      Root.Cech.cechTerm (gen L α) (twistModule F L) (p + 1) :=
   ∑ σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) p,
     ((DirectSum.lof (sectionRing L) {t : Finset (Fin r) // t.card = p + 1}
       (fun t => Cech.cechMod (gen L α) (twistModule F L) t.val)
@@ -466,9 +466,9 @@ theorem ordCochainLift_injective (p : ℕ) : Function.Injective (ordCochainLift 
   rw [← cechComponent_ordCochainLift, ← cechComponent_ordCochainLift, h]
 
 /-- **The image of the lift is the degree-zero part of the Čech term.** -/
-theorem mem_range_ordCochainLift (p : ℕ) (z : Cech.cechTerm (gen L α) (twistModule F L) (p + 1)) :
+theorem mem_range_ordCochainLift (p : ℕ) (z : Root.Cech.cechTerm (gen L α) (twistModule F L) (p + 1)) :
     z ∈ (ordCochainLift L hL F hd α p).range ↔
-      z ∈ Cech.gradedCechTerm (grading L) (Stacks.TwistedSections.moduleGrading F L)
+      z ∈ Cech.gradedCechTerm (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
         (gen L α) 0 (p + 1) := by
   rw [Cech.mem_gradedCechTerm]
   constructor

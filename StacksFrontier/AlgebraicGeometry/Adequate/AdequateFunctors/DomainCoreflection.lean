@@ -46,9 +46,10 @@ functors on those algebras has a right adjoint `Q`. This is the construction of
 * [Stacks Project, Tag 06ZS](https://stacks.math.columbia.edu/tag/06ZS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +60,7 @@ namespace AdequateFunctor
 /-- The `A`-algebras whose spectra have size below `κ` form an essentially small property of
 the commutative `A`-algebras. -/
 public theorem essentiallySmall_algebraInSite (A : Type u) [CommRing A] (κ : Cardinal.{u}) :
-    ObjectProperty.EssentiallySmall.{u} (algebraInSite.{u, u} A (schemeSizeBelow κ)) := by
+    ObjectProperty.EssentiallySmall.{u} (algebraInSite.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) := by
   classical
   let model (p : Σ T : Set κ.out, Σ r : CommRing T, let _ := r; Algebra A T) :
       CommAlgCat.{u} A :=
@@ -68,7 +69,7 @@ public theorem essentiallySmall_algebraInSite (A : Type u) [CommRing A] (κ : Ca
     CommAlgCat.of A p.1
   refine ⟨ObjectProperty.ofObj model, inferInstance, fun R hR ↦ ?_⟩
   have hRκ : Cardinal.mk R < κ :=
-    lt_of_le_of_lt ((le_max_right _ _).trans (Scheme.size_Spec (CommRingCat.of R)).ge) hR
+    lt_of_le_of_lt ((le_max_right _ _).trans (AlgebraicGeometry.Scheme.size_Spec (CommRingCat.of R)).ge) hR
   obtain ⟨f⟩ : Nonempty (R ↪ κ.out) := hRκ.le.trans_eq (Cardinal.mk_out κ).symm
   let e : R ≃ Set.range f := Equiv.ofInjective f f.injective
   let : CommRing (Set.range f) := e.symm.commRing
@@ -84,44 +85,44 @@ variable (A : Type u) [CommRing A] (κ : Cardinal.{u})
 algebras, are locally small at `u`. -/
 public theorem locallySmall_moduleValuedFunctorOn_site :
     LocallySmall.{u} (ModuleValuedFunctorOn.{u, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) :=
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) :=
   have := essentiallySmall_algebraInSite A κ
   PresheafOfModules.locallySmall_of_essentiallySmall.{u} _
 
 /-- The linearly adequate functor on the algebras of a site presented by a map of finite free
 `A`-modules, as an object of the category of adequate functors there. -/
 public def ofLinearPresentationSite (d : LinearPresentation.{u, u} A) :
-    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).FullSubcategory :=
+    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).FullSubcategory :=
   ⟨kernel ((moduleExtensionFunctorOn.{u, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).map d.2.2),
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).map d.2.2),
     ⟨_, _, d.2.2, ⟨presheafOfModulesUliftIso.{u, u}
-      (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) _⟩⟩⟩
+      (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) _⟩⟩⟩
 
 variable {A κ}
 
 /-- Every linearly adequate functor on the algebras of a site is isomorphic to one of the family
 `AdequateFunctor.ofLinearPresentationSite`. -/
-public theorem exists_iso_ofLinearPresentationSite (hA : (Spec (CommRingCat.of A)).size < κ)
-    {F : ModuleValuedFunctorOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))}
-    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) F) :
+public theorem exists_iso_ofLinearPresentationSite (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
+    {F : ModuleValuedFunctorOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))}
+    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) F) :
     ∃ d : LinearPresentation.{u, u} A, Nonempty (F ≅ (ofLinearPresentationSite A κ d).obj) := by
   obtain ⟨n, m, f, ⟨e⟩⟩ := hF
   let hfull := fullyFaithfulModuleExtensionFunctorOn.{u}
-    (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
+    (BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA)
   exact ⟨⟨n, m, hfull.preimage f⟩, ⟨(presheafOfModulesUliftIso.{u, u}
-    (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) F).symm ≪≫
+    (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) F).symm ≪≫
       e ≪≫ kernelIsoOfEq (hfull.map_preimage f).symm⟩⟩
 
 /-- The linearly adequate functors form a separating family for the adequate functors on the
 algebras of a site. -/
-public theorem isSeparating_ofLinearPresentationSite (hA : (Spec (CommRingCat.of A)).size < κ) :
+public theorem isSeparating_ofLinearPresentationSite (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) :
     (ObjectProperty.ofObj (ofLinearPresentationSite A κ)).IsSeparating := by
   classical
   intro X Y f g hfg
   apply ObjectProperty.hom_ext
-  let R := algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))
+  let R := algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))
   obtain ⟨J, L, hL, cover, hcover⟩ := exists_coproduct_linearlyAdequate_surjective_on.{u, u}
-    (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) X.obj X.property
+    (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) X.obj X.property
   let eX : (presheafOfModulesUliftFunctor.{u, u} R).obj X.obj ≅ X.obj :=
     presheafOfModulesUliftIso.{u, u} R X.obj
   let cover' : (∐ L) ⟶ X.obj := cover ≫ eX.hom
@@ -146,14 +147,14 @@ public theorem isSeparating_ofLinearPresentationSite (hA : (Spec (CommRingCat.of
   simpa using key
 
 variable (hκ : Cardinal.aleph0 < κ) (hsl : Cardinal.IsStrongPrelimit κ)
-  (hA : (Spec (CommRingCat.of A)).size < κ)
+  (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
 
 include hκ hsl hA in
 /-- Adequacy on the algebras of a site is closed under colimits of every shape in the universe
 `u`. -/
 public theorem adequateOn_isClosedUnderColimitsOfShape_site (J : Type u) [Category.{u} J] :
     ObjectProperty.IsClosedUnderColimitsOfShape
-      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) J where
+      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) J where
   colimitsOfShape_le := by
     rintro X ⟨p⟩
     exact IsAdequate.of_iso (isAdequate_colimit_site.{u} hκ hsl A hA p.diag p.prop_diag_obj)
@@ -163,10 +164,10 @@ include hκ hsl hA in
 /-- Adequacy on the algebras of a site is closed under kernels. -/
 public theorem adequateOn_isClosedUnderKernels_site :
     ObjectProperty.IsClosedUnderKernels
-      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) where
+      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) where
   kernels_le := by
     rintro _ ⟨φ, k, hk, hF, hG⟩
-    exact (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).prop_of_iso
+    exact (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).prop_of_iso
       (IsLimit.conePointUniqueUpToIso (limit.isLimit (parallelPair φ 0)) hk)
       (isAdequate_kernel_site.{u} hκ hsl A hA φ hF hG)
 
@@ -174,10 +175,10 @@ include hκ hsl hA in
 /-- Adequacy on the algebras of a site is closed under cokernels. -/
 public theorem adequateOn_isClosedUnderCokernels_site :
     ObjectProperty.IsClosedUnderCokernels
-      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) where
+      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) where
   cokernels_le := by
     rintro _ ⟨φ, k, hk, hF, hG⟩
-    exact (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).prop_of_iso
+    exact (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso (colimit.isColimit (parallelPair φ 0)) hk)
       (isAdequate_cokernel_site.{u} hκ hsl A hA φ hF hG)
 
@@ -185,10 +186,10 @@ include hκ hsl hA in
 /-- The inclusion of the adequate functors into all module-valued functors on the algebras of a
 site has a right adjoint. -/
 public theorem isLeftAdjoint_adequateOn_site :
-    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).ι.IsLeftAdjoint := by
-  let P := adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))
+    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).ι.IsLeftAdjoint := by
+  let P := adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))
   have : LocallySmall.{u} (ModuleValuedFunctorOn.{u, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) :=
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) :=
     locallySmall_moduleValuedFunctorOn_site A κ
   have hsep := isSeparating_ofLinearPresentationSite hA
   have : P.IsClosedUnderKernels := adequateOn_isClosedUnderKernels_site hκ hsl hA
@@ -204,15 +205,15 @@ public theorem isLeftAdjoint_adequateOn_site :
 right adjoint to the inclusion of the adequate module-valued functors on the algebras of a site
 into all module-valued functors on them. -/
 public def adequateCoreflectionSite :
-    ModuleValuedFunctorOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) ⥤
-      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).FullSubcategory :=
+    ModuleValuedFunctorOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) ⥤
+      (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).FullSubcategory :=
   have := isLeftAdjoint_adequateOn_site hκ hsl hA
-  (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).ι.rightAdjoint
+  (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).ι.rightAdjoint
 
 /-- The functor `Q` of [Stacks, Tag 06Z6] over the algebras of a site is a right adjoint to the
 inclusion `i` of the adequate module-valued functors. -/
 public def adequateCoreflectionSiteAdjunction :
-    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).ι ⊣
+    (adequateOn.{u, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).ι ⊣
       adequateCoreflectionSite hκ hsl hA :=
   have := isLeftAdjoint_adequateOn_site hκ hsl hA
   Adjunction.ofIsLeftAdjoint _
@@ -222,3 +223,4 @@ end Site
 end AdequateFunctor
 
 end
+end Stacks

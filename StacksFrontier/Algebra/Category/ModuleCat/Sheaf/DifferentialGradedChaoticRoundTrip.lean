@@ -51,13 +51,14 @@ sections satisfying the quasi-coherence condition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u v' u'
 
 namespace DifferentialGraded.Bimodule
 
-open _root_.DifferentialGradedModule
+open _root_.Stacks.DifferentialGradedModule
 
 variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
 
@@ -112,6 +113,7 @@ theorem compIso_hom_plainTranspose_plainTranspose (g : X ⟶ (restrictScalarsFun
 end DifferentialGraded.Bimodule
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -138,8 +140,8 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Two composites of additive maps out of a relative tensor product agree at every element if
 they agree on pure tensors. -/
-private theorem tensorObj_comp_apply_eq {B B' : _root_.DifferentialGradedAlgebra (ULift.{m} ℤ)}
-    (N : DifferentialGraded.Bimodule B B') (X : _root_.DifferentialGradedModule.{m, m, m} B)
+private theorem tensorObj_comp_apply_eq {B B' : Stacks.DifferentialGradedAlgebra (ULift.{m} ℤ)}
+    (N : DifferentialGraded.Bimodule B B') (X : Stacks.DifferentialGradedModule.{m, m, m} B)
     {P₁ P₂ Q : Type*} [AddCommGroup P₁] [AddCommGroup P₂] [AddCommGroup Q] (s : P₁ →+ Q)
     (a : ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj X).M →+ P₁) (c : P₂ →+ Q)
     (b : ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj X).M →+ P₂)
@@ -158,7 +160,7 @@ restriction of sections along `η_U`, which is linear over `A(F₁ F₂ U)` beca
 the two homomorphisms of section algebras is the restriction homomorphism. -/
 def roundTripInner (M : DifferentialGradedModule.{t, m, m} A) (U : Cᵒᵖ) :
     pullbackSections φ₁ M (F₂.op.obj U) ⟶
-      _root_.DifferentialGradedModule.restrictScalars (φ₂.sectionHom U) (M.sectionModule U) :=
+      Stacks.DifferentialGradedModule.restrictScalars (φ₂.sectionHom U) (M.sectionModule U) :=
   DifferentialGraded.Bimodule.plainTranspose (φ₁.sectionHom (F₂.op.obj U))
     (M.sectionModuleRestriction (η.app U) ≫
       DifferentialGraded.Bimodule.restrictScalarsCongr
@@ -208,7 +210,7 @@ theorem roundTripInner_naturality (M : DifferentialGradedModule.{t, m, m} A) {U 
 identification of the sections of the pullback. -/
 def roundTripOuter (M : DifferentialGradedModule.{t, m, m} A) (U : Cᵒᵖ) :
     ((pullbackFunctor φ₁).obj M).sectionModule (F₂.op.obj U) ⟶
-      _root_.DifferentialGradedModule.restrictScalars (φ₂.sectionHom U) (M.sectionModule U) :=
+      Stacks.DifferentialGradedModule.restrictScalars (φ₂.sectionHom U) (M.sectionModule U) :=
   (pullbackSectionsIso φ₁ M (F₂.op.obj U)).hom ≫ roundTripInner φ₁ φ₂ η hη M U
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
@@ -386,12 +388,12 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} 
 /-- **The canonical map of the round trip is a quasi-isomorphism on sections over `U`** at a
 module satisfying the quasi-coherence condition whose sections over `F₁ F₂ U` are K-projective. -/
 theorem quasiIso_roundTripSections (M : DifferentialGradedModule.{t, m, m} A) (U : Cᵒᵖ)
-    (hM : (_root_.DifferentialGradedModule.acyclic'
+    (hM : (Stacks.DifferentialGradedModule.acyclic'
       (A.sectionAlgebra (F₁.op.obj (F₂.op.obj U)))).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
           (M.sectionModule (F₁.op.obj (F₂.op.obj U)))))
     (hQC : Chaotic.IsQCModule M) :
-    QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
+    QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
       (roundTripSections φ₁ φ₂ η hη M U)) := by
   have hq := (Chaotic.isIso_sectionComparison_iff_quasiIso M (η.app U) hM).1 (hQC (η.app U))
   let e := DifferentialGraded.Bimodule.compIso (φ₁.sectionHom (F₂.op.obj U)) (φ₂.sectionHom U)
@@ -405,7 +407,8 @@ theorem quasiIso_roundTripSections (M : DifferentialGradedModule.{t, m, m} A) (U
       simp only [Arrow.mk_left, Arrow.mk_right, Arrow.mk_hom, Iso.refl_hom, Category.comp_id]
       exact (Category.assoc _ _ _).trans (roundTripSections_comparison φ₁ φ₂ η hη M U))
   exact (quasiIso_iff_of_arrow_mk_iso _ _
-    ((_root_.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).mapArrow.mapIso
+    ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).mapArrow.mapIso
       w)).1 hq
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

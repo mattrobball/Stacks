@@ -137,13 +137,13 @@ available. -/
 theorem isInvertible_of_isFiniteLocallyFreeOfRank_one
     (X : RingedSpace.{u})
     (L : SheafOfModules.{u} (structureSheaf X.sheaf))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
       (J := Opens.grothendieckTopology X) L 1] :
     SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L := by
-  have hL : SheafOfModules.IsFiniteLocallyFreeOfRank
+  have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := Stacks.SheafOfModules.TensorSheafification.structureSheaf X.sheaf.obj (structureSheaf
         X.sheaf).property) L 1 :=
-    inferInstanceAs (SheafOfModules.IsFiniteLocallyFreeOfRank
+    inferInstanceAs (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := structureSheaf X.sheaf) L 1)
   exact Stacks.SheafDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one _ _ L
 
@@ -159,7 +159,7 @@ theorem isInvertible_iff_isFiniteLocallyFreeOfRank_one
     (L : SheafOfModules.{u} (structureSheaf X.sheaf))
     [∀ x : X, IsLocalRing (X.presheaf.stalk x)] :
     SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L ↔
-      SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
         (J := Opens.grothendieckTopology X) L 1 := by
   refine ⟨fun h ↦ ?_, fun _ ↦ isInvertible_of_isFiniteLocallyFreeOfRank_one X L⟩
   have h' : SheafOfModules.IsInvertible X.presheaf (structureSheaf X.sheaf).property L := h

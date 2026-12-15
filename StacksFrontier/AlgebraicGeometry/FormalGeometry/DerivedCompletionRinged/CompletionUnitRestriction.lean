@@ -120,13 +120,15 @@ argument; it is `AlgebraicGeometry.RingedSite.derivedCompletion_restrict_secondM
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ v₂
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -510,7 +512,7 @@ theorem derivedStructureSheafHomIso_restrict
 
 section Augmentation
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The two augmentations of the degree-zero term of the Čech complex are mutually inverse.**
 The degree-zero term is the single factor `𝒪_{f_∅}`, the canonical map `𝒪 ⟶ 𝒪_{f_∅}` is the
@@ -771,3 +773,4 @@ end Augmentation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -352,7 +352,7 @@ add_to_sga "3 VIIA 5.1" "(ii), special case" add_pow_eq_mul_pow_add_pow_div_expC
 add_to_sga "3 VIIA 5.1" "(ii), special case" add_pow_expChar
 add_to_sga "3 VIIA 5.1" "(ii), special case" add_pow_expChar_of_commute
 add_to_sga "3 VIIA 5.1" "(ii), special case" add_pow_expChar_pow
-add_to_sga "3 VIIA 5.1" "more general" sub_one_pow_char_sub_one
+add_to_sga "3 VIIA 5.1" "more general" Stacks.sub_one_pow_char_sub_one
 add_to_sga "3 VIIA 5.2" "partial" Derivation.instBracket
 add_to_sga "3 VIIA 5.2" "partial" Derivation.instLieAlgebra
 add_to_sga "3 VIIA 5.2" "partial" Derivation.instLieRing
@@ -430,7 +430,7 @@ add_to_sga "3 VIIB 0.1.1" "special case" IsLocalRing.isOpen_maximalIdeal
 add_to_sga "3 VIIB 0.1.1" "special case" IsLocalRing.isOpen_maximalIdeal_pow
 add_to_sga "3 VIIB 0.1.1" "more general" IsLocalization.AtPrime.under_maximalIdeal
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.Away.quotient_of_isIdempotentElem
-add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.Away.quotient_span_singleton_of_isIdempotentElem
+add_to_sga "3 VIIB 0.1.1" "partial" Stacks.IsLocalization.Away.quotient_span_singleton_of_isIdempotentElem
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.away_of_isIdempotentElem
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.away_of_isIdempotentElem_of_mul
 add_to_sga "3 VIIB 0.1.1" "more general" Localization.AtPrime.eq_maximalIdeal_iff_under_eq
@@ -559,7 +559,7 @@ add_to_sga "3 VIIB 1.3.5.C" Module.Dual
 add_to_sga "3 VIIB 1.3.6" Coalgebra.IsCocomm
 add_to_sga "3 VIIB 1.3.6" GroupLike
 add_to_sga "3 VIIB 1.3.6" IsGroupLikeElem
-add_to_sga "3 VIIB 1.3.6.B" "special case" TensorProduct.submodule_tensor_inf_tensor_submodule
+add_to_sga "3 VIIB 1.3.6.B" "special case" Stacks.TensorProduct.submodule_tensor_inf_tensor_submodule
 add_to_sga "3 VIIB 1.4.1" TypeCat.Rel.ofPair
 add_to_sga "3 VIIB 1.6" Algebra.Etale
 add_to_sga "3 VIIB 1.6" "special case" Algebra.Etale.baseChange
@@ -578,7 +578,7 @@ add_to_sga "3 VIIB 1.6" "discrete topologies" Algebra.FormallyEtale.of_restrictS
 add_to_sga "3 VIIB 1.6" "discrete topologies" Algebra.FormallyEtale.pi_iff
 add_to_sga "3 VIIB 1.6" CommAlgCat.etale
 add_to_sga "3 VIIB 1.6" IsCoprime
-add_to_sga "3 VIIB 1.6" "(F)" Polynomial.Monic.finrank_adjoinRoot
+add_to_sga "3 VIIB 1.6" "(F)" Stacks.Polynomial.Monic.finrank_adjoinRoot
 add_to_sga "3 VIIB 1.6" Polynomial.Separable
 add_to_sga "3 VIIB 1.6" "partial" Polynomial.aeval_pow_two_pow_dvd_aeval_iterate_newtonMap
 add_to_sga "3 VIIB 1.6" "partial" Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero

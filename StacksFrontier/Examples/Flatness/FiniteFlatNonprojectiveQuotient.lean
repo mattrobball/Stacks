@@ -122,7 +122,7 @@ private noncomputable def vanishNearZeroLiftQuotientEquiv :
 /-- The ideal of smooth functions vanishing near the origin is not finitely generated. -/
 private theorem vanishNearZero_not_fg : ¬ Stacks.FiniteFlatNotProjective.vanishNearZero.FG := by
   intro hfg
-  have hpair : Stacks.FiniteFlatNotProjective.vanishNearZero.IsPure ∧
+  have hpair : (Ideal.IsPure Stacks.FiniteFlatNotProjective.vanishNearZero) ∧
     Stacks.FiniteFlatNotProjective.vanishNearZero.FG :=
     ⟨Stacks.FiniteFlatNotProjective.vanishNearZero_pure, hfg⟩
   exact Stacks.FiniteFlatNotProjective.quotientModule_not_projective

@@ -82,9 +82,10 @@ hence exact, functor.
 * [Stacks Project, Tag 0DWZ](https://stacks.math.columbia.edu/tag/0DWZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -343,11 +344,11 @@ private theorem ext_subsingleton_of_pos_degree
     (K : DerivedCategory (ModuleCat.{max v u} R)) (M : Type (max v u))
     [AddCommGroup M] [Module R M] [Module.Finite R M]
     (hK : IsNormalizedDualizingComplex.{u, v} K) (j : ℤ) (hj : 0 < j) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} R) 0).obj (ModuleCat.of R M)) K j) := by
   by_cases hM : Nontrivial M
   · let : Nontrivial M := hM
-    let E := DerivedCategory.Ext
+    let E := CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} R) 0).obj (ModuleCat.of R M)) K j
     have hdim := supportDim_ext_le_neg_degree.{u, v} K M hK j
     exact (Module.supportDim_eq_bot_iff_subsingleton R E).mp
@@ -363,8 +364,8 @@ private theorem ext_subsingleton_of_pos_degree
 private lemma ext_shift_nontrivial_iff
     {R : Type u} [CommRing R]
     (X K : DerivedCategory (ModuleCat.{max v u} R)) (e : ℕ) (j : ℤ) :
-    Nontrivial (DerivedCategory.Ext X K j) ↔
-      Nontrivial (DerivedCategory.Ext X (K⟦-(e : ℤ)⟧) ((e : ℤ) + j)) := by
+    Nontrivial (CategoryTheory.DerivedCategory.Ext X K j) ↔
+      Nontrivial (CategoryTheory.DerivedCategory.Ext X (K⟦-(e : ℤ)⟧) ((e : ℤ) + j)) := by
   let s := (CategoryTheory.shiftFunctorAdd'
     (DerivedCategory (ModuleCat.{max v u} R)) (-(e : ℤ)) ((e : ℤ) + j) j (by omega)).symm.app K
   change Nontrivial (X ⟶ K⟦j⟧) ↔
@@ -427,27 +428,27 @@ theorem mem_support_pi_moduleExtInto_iff_depth_add_ringKrullDim_le
     simpa [Kloc, K', G, T] using
       isNormalizedDualizingComplex_localized_shift.{u, v} K hK p.asIdeal e he
   have hloc (j : Fin (i + 1)) :
-      Nontrivial (LocalizedModule T (DerivedCategory.Ext
+      Nontrivial (LocalizedModule T (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M))
         K (-(j : ℤ)))) ↔
-      Nontrivial (DerivedCategory.Ext Xloc Kloc (-(j : ℤ))) := by
+      Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc Kloc (-(j : ℤ))) := by
     simpa [T, R, G, Xloc, Mloc] using
       (localized_ext_nontrivial_iff (A := A) (T := T) (M := M)
         K hKge (-(j : ℤ)))
   let E := fun j : Fin (i + 1) =>
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M))
       K (-(j : ℤ))
   have hsupport : p ∈ Module.support A (∀ j : Fin (i + 1), E j) ↔
-      ∃ j : Fin (i + 1), Nontrivial (DerivedCategory.Ext Xloc Kloc (-(j : ℤ))) := by
+      ∃ j : Fin (i + 1), Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc Kloc (-(j : ℤ))) := by
     rw [Module.mem_support_iff]
     change Nontrivial (LocalizedModule T (∀ j : Fin (i + 1), E j)) ↔ _
     rw [(localizedPiEquiv T E).toEquiv.nontrivial_congr.trans
       (nontrivial_pi_iff_exists (M := fun j => LocalizedModule T (E j)))]
     simp only [E, hloc]
   have hbridge :
-      (∃ j : Fin (i + 1), Nontrivial (DerivedCategory.Ext Xloc Kloc (-(j : ℤ)))) ↔
-        ∃ n : ℕ, Nontrivial (DerivedCategory.Ext Xloc K' (-(n : ℤ))) ∧ n + e ≤ i := by
+      (∃ j : Fin (i + 1), Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc Kloc (-(j : ℤ)))) ↔
+        ∃ n : ℕ, Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc K' (-(n : ℤ))) ∧ n + e ≤ i := by
     constructor
     · rintro ⟨j, hj⟩
       have hshift := (ext_shift_nontrivial_iff Xloc Kloc e (-(j : ℤ))).mp hj
@@ -467,12 +468,12 @@ theorem mem_support_pi_moduleExtInto_iff_depth_add_ringKrullDim_le
         (by simpa [Xloc, G, ModuleCat.localizedModuleFunctor, hdeg] using hn)
   have hdepth := depth_eq_iInf_nontrivial_moduleExtInto.{u, v} (M := Mloc) K' hnorm
   have hdepthCriterion :
-      (∃ n : ℕ, Nontrivial (DerivedCategory.Ext Xloc K' (-(n : ℤ))) ∧ n + e ≤ i) ↔
+      (∃ n : ℕ, Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc K' (-(n : ℤ))) ∧ n + e ≤ i) ↔
         Module.depth R (IsLocalRing.maximalIdeal R) (LocalizedModule T M) +
           (e : ℕ∞) ≤ (i : ℕ∞) := by
     rw [← hdepthM, hdepth]
     exact (iInf_nat_add_le_iff
-      (fun n => Nontrivial (DerivedCategory.Ext Xloc K' (-(n : ℤ)))) e i).symm
+      (fun n => Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc K' (-(n : ℤ)))) e i).symm
   have hdimCriterion :
       Module.depth R (IsLocalRing.maximalIdeal R) (LocalizedModule T M) +
           (e : ℕ∞) ≤ (i : ℕ∞) ↔
@@ -484,3 +485,4 @@ theorem mem_support_pi_moduleExtInto_iff_depth_add_ringKrullDim_le
 end Dualizing
 
 end
+end Stacks

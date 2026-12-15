@@ -27,15 +27,17 @@ inside the site, with the étale morphisms `sR, tR : R ⟶ U` assembled from the
 * `AlgebraicGeometry.Stack.KeelMoriCover.etale_sR`, `etale_tR`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms out of a disjoint open cover, and points of a field spectrum -/
 
@@ -58,10 +60,10 @@ theorem BigFppfOver.exists_desc_of_disjoint_openCover {K : Type*} {T X : BigFppf
 `S`, come from morphisms of the site** out of one object whose underlying scheme is the field
 spectrum. -/
 theorem BigFppfOver.exists_homs_of_spec {X : BigFppfOver B S hS} {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k)))
-    (a b : Spec (.of k) ⟶ (BigFppfOver.toScheme B S hS).obj X)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (a b : AlgebraicGeometry.Spec (.of k) ⟶ (BigFppfOver.toScheme B S hS).obj X)
     (hab : a ≫ B.inclusion.map X.hom = b ≫ B.inclusion.map X.hom) :
-    ∃ (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    ∃ (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
       (ah bh : V ⟶ X), (BigFppfOver.toScheme B S hS).map ah = e.hom ≫ a ∧
         (BigFppfOver.toScheme B S hS).map bh = e.hom ≫ b := by
   let V : BigFppfOver B S hS :=
@@ -81,15 +83,15 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (C : KeelMoriCover B S hS 𝒳)
 by one cardinal below the cutoff of the site. -/
 def IsSmall : Prop :=
   ∃ μ : Cardinal.{u}, ℵ₀ ≤ μ ∧ μ < B.cutoff ∧ #C.ι ≤ μ ∧
-    ∀ i, ((BigFppfOver.toScheme B S hS).obj (C.chart i).U).size ≤ μ
+    ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.chart i).U)) ≤ μ
 
 /-- The moduli space of a member is no larger than its chart. -/
 theorem size_M_le (i : C.ι) :
-    ((BigFppfOver.toScheme B S hS).obj (C.M i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj (C.chart i).U).size := by
-  change (Spec (.of (invariantRing (C.chart i).groupoidScheme))).size ≤ _
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.M i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.chart i).U)) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (invariantRing (C.chart i).groupoidScheme)))) ≤ _
   rw [Scheme.size_Spec]
-  have : IsAffine (C.chart i).groupoidScheme.objects.left := inferInstance
+  have : AlgebraicGeometry.IsAffine (C.chart i).groupoidScheme.objects.left := inferInstance
   change _ ≤ Scheme.size (C.chart i).groupoidScheme.objects.left
   rw [Scheme.size_of_isAffine (C.chart i).groupoidScheme.objects.left]
   exact max_le_max le_rfl (Cardinal.mk_le_of_injective Subtype.val_injective)
@@ -99,7 +101,7 @@ theorem size_M_le (i : C.ι) :
 /-- The morphism of schemes `N i j ⟶ M i ×_S M j` given by `s i j` and `t i j`. -/
 noncomputable def jPair (i j : C.ι) :
     (BigFppfOver.toScheme B S hS).obj (C.N i j) ⟶
-      pullback (B.inclusion.map (C.M i).hom) (B.inclusion.map (C.M j).hom) :=
+      Limits.pullback (B.inclusion.map (C.M i).hom) (B.inclusion.map (C.M j).hom) :=
   pullback.lift ((BigFppfOver.toScheme B S hS).map (C.s i j))
     ((BigFppfOver.toScheme B S hS).map (C.t i j))
     ((BigFppfOver.toScheme_map_comp_hom _).trans (BigFppfOver.toScheme_map_comp_hom _).symm)
@@ -144,9 +146,9 @@ private theorem le_two_pow_two_pow (μ : Cardinal.{u}) :
 
 /-- **A bound on `N i j`** in terms of bounds on `M i` and `M j`. -/
 theorem size_N_le {i j : C.ι} {μ : Cardinal.{u}} (_hℵ : ℵ₀ ≤ μ)
-    (hi : ((BigFppfOver.toScheme B S hS).obj (C.M i)).size ≤ μ)
-    (hj : ((BigFppfOver.toScheme B S hS).obj (C.M j)).size ≤ μ) :
-    ((BigFppfOver.toScheme B S hS).obj (C.N i j)).size ≤
+    (hi : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.M i))) ≤ μ)
+    (hj : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.M j))) ≤ μ) :
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.N i j))) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ μ := by
   have hY := (Scheme.size_pullback_le (B.inclusion.map (C.M i).hom)
     (B.inclusion.map (C.M j).hom)).trans (max_le hi hj)
@@ -176,7 +178,7 @@ theorem mk_ι_le_bound : #C.ι ≤ bound hC := hC.choose_spec.2.2.1
 
 /-- Each `M i` of a small Keel–Mori cover has size at most the bound. -/
 theorem size_M_le_bound (i : C.ι) :
-    ((BigFppfOver.toScheme B S hS).obj (C.M i)).size ≤ bound hC :=
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.M i))) ≤ bound hC :=
   (C.size_M_le i).trans (hC.choose_spec.2.2.2 i)
 
 /-- The bound on the pieces of the relation. -/
@@ -198,7 +200,7 @@ theorem mk_ι_prod_le_bound₂ : #(C.ι × C.ι) ≤ bound₂ hC := by
 
 /-- Each `N i j` of a small Keel–Mori cover has size at most `bound₂`. -/
 theorem size_N_le_bound₂ (p : C.ι × C.ι) :
-    ((BigFppfOver.toScheme B S hS).obj (C.Nfam p)).size ≤ bound₂ hC :=
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.Nfam p))) ≤ bound₂ hC :=
   C.size_N_le (aleph0_le_bound hC) (size_M_le_bound hC p.1) (size_M_le_bound hC p.2)
 
 include hC in
@@ -319,23 +321,23 @@ theorem ιR_tR (p : C.ι × C.ι) : ιR hC p ≫ tR hC = C.t p.1 p.2 ≫ ιU hC 
 
 /-- The open cover of `R` by the `N i j`, on underlying schemes. -/
 noncomputable def openCoverR : ((BigFppfOver.toScheme B S hS).obj (R hC)).OpenCover :=
-  Scheme.Cover.mkOfCovers (C.ι × C.ι) (fun p => (BigFppfOver.toScheme B S hS).obj (C.N p.1 p.2))
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers (C.ι × C.ι) (fun p => (BigFppfOver.toScheme B S hS).obj (C.N p.1 p.2))
     (fun p => (BigFppfOver.toScheme B S hS).map (ιR hC p)) (fun z => by
       obtain ⟨p, y, hy⟩ := cover_ιR hC z
       exact ⟨p, y, hy⟩)
 
 /-- The source map `sR : R ⟶ U` is étale. -/
-instance etale_sR : Etale ((BigFppfOver.toScheme B S hS).map (sR hC)) := by
-  refine IsZariskiLocalAtSource.of_openCover (openCoverR hC) fun (p : C.ι × C.ι) => ?_
-  change Etale ((BigFppfOver.toScheme B S hS).map (ιR hC p) ≫
+instance etale_sR : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (sR hC)) := by
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCoverR hC) fun (p : C.ι × C.ι) => ?_
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ιR hC p) ≫
     (BigFppfOver.toScheme B S hS).map (sR hC))
   rw [← Functor.map_comp, ιR_sR, Functor.map_comp]
   infer_instance
 
 /-- The target map `tR : R ⟶ U` is étale. -/
-instance etale_tR : Etale ((BigFppfOver.toScheme B S hS).map (tR hC)) := by
-  refine IsZariskiLocalAtSource.of_openCover (openCoverR hC) fun (p : C.ι × C.ι) => ?_
-  change Etale ((BigFppfOver.toScheme B S hS).map (ιR hC p) ≫
+instance etale_tR : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (tR hC)) := by
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCoverR hC) fun (p : C.ι × C.ι) => ?_
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ιR hC p) ≫
     (BigFppfOver.toScheme B S hS).map (tR hC))
   rw [← Functor.map_comp, ιR_tR, Functor.map_comp]
   infer_instance
@@ -345,3 +347,4 @@ end Stack.KeelMoriCover
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,11 +40,13 @@ number; in particular this excludes the empty scheme, whose dimension is `⊥`.
 * [Stacks Project, Tag 0DRR](https://stacks.math.columbia.edu/tag/0DRR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A chain of irreducible closed subsets whose bottom member meets an open subset `U`
 restricts to a chain of the same length in `U`, so `U` has dimension at least that length. -/
@@ -67,11 +69,11 @@ private lemma length_le_topologicalKrullDim_of_head_mem
 
 /-- A closed point of a scheme is a finite type point. -/
 private lemma isFiniteTypePoint_of_isClosed
-    {X : Scheme.{u}} {x : X} (hx : IsClosed ({x} : Set X)) :
+    {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hx : IsClosed ({x} : Set X)) :
     IsFiniteTypePoint x := by
-  have hloc : LocallyOfFiniteType (X.fromSpecResidueField x) := by
-    have : IsClosedImmersion (X.fromSpecResidueField x) :=
-      isClosed_singleton_iff_isClosedImmersion.mp hx
+  have hloc : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x) := by
+    have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+      AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
     infer_instance
   exact ((finiteType_specField_tfae (X.fromSpecResidueField x)).out 2 1).mp hloc
 
@@ -79,7 +81,7 @@ private lemma isFiniteTypePoint_of_isClosed
 equals its dimension. -/
 @[stacks 0DRR]
 theorem exists_isClosed_isFiniteTypePoint_dim_eq
-    (X : Scheme.{u}) (d : ℕ) (hX : topologicalKrullDim X = d) :
+    (X : AlgebraicGeometry.Scheme.{u}) (d : ℕ) (hX : topologicalKrullDim X = d) :
     ∃ x : X, IsClosed ({x} : Set X) ∧
       IsFiniteTypePoint x ∧
       topologicalKrullDimAt X x = topologicalKrullDim X := by
@@ -129,8 +131,8 @@ the local dimension is unchanged by passing to an open subscheme. If the value i
 neighbourhood of `x` is finite dimensional and that lemma does not apply; instead `x` specializes
 inside `V` to a point closed in `V`, and the local dimension cannot decrease along a
 specialization, so the value `∞` is attained there as well. -/
-theorem exists_isLocallyClosed_topologicalKrullDimAt_eq (X : Scheme.{u})
-    [IsLocallyNoetherian X] (x : X) {W : Set X} (hW : IsOpen W) (hxW : x ∈ W) :
+theorem exists_isLocallyClosed_topologicalKrullDimAt_eq (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) {W : Set X} (hW : IsOpen W) (hxW : x ∈ W) :
     ∃ x₀ ∈ W, IsLocallyClosed ({x₀} : Set X) ∧
       topologicalKrullDimAt X x₀ = topologicalKrullDimAt X x := by
   classical
@@ -140,9 +142,9 @@ theorem exists_isLocallyClosed_topologicalKrullDimAt_eq (X : Scheme.{u})
   have hUdim : topologicalKrullDimAt X x = topologicalKrullDim U.toScheme :=
     le_antisymm (hleast ⟨(U : Set X), hxU, U.is_open', rfl⟩)
       ((topologicalKrullDim_le_of_subset Set.inter_subset_left).trans hVdim.ge)
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   have hopen : topologicalKrullDimAt X x = topologicalKrullDimAt U.toScheme ⟨x, hxU⟩ :=
-    U.ι.isOpenEmbedding.topologicalKrullDimAt_eq ⟨x, hxU⟩
+    (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq U.ι.isOpenEmbedding ⟨x, hxU⟩)
   have key : ∃ p : U.toScheme, IsClosed ({p} : Set U.toScheme) ∧
       topologicalKrullDimAt U.toScheme p = topologicalKrullDimAt X x := by
     rcases eq_or_ne (topologicalKrullDim U.toScheme) ⊤ with htop | hfin
@@ -165,13 +167,14 @@ theorem exists_isLocallyClosed_topologicalKrullDimAt_eq (X : Scheme.{u})
         exists_isClosed_isFiniteTypePoint_dim_eq U.toScheme d hd
       exact ⟨p, hpclosed, hpdim.trans hUdim.symm⟩
   obtain ⟨p, hpclosed, hpdim⟩ := key
-  refine ⟨U.ι p, ?_, ?_, (U.ι.isOpenEmbedding.topologicalKrullDimAt_eq p).trans hpdim⟩
+  refine ⟨U.ι p, ?_, ?_, ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq U.ι.isOpenEmbedding p)).trans hpdim⟩
   · have hmem : (U.ι p : X) ∈ (U : Set X) := U.range_ι ▸ Set.mem_range_self p
     exact hmem.2
   · have himg := hpclosed.isLocallyClosed.image U.ι.isOpenEmbedding.isEmbedding.isInducing
-      (by rw [Scheme.Opens.range_ι]; exact U.is_open'.isLocallyClosed)
+      (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact U.is_open'.isLocallyClosed)
     rwa [Set.image_singleton] at himg
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -124,10 +124,11 @@ setting, the Stacks Project fixing one universe throughout.
   trivialized first order thickenings is
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
 
@@ -649,3 +650,4 @@ end TrivializedThickening
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -57,7 +57,7 @@ through the same comparison isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe u
@@ -66,7 +66,7 @@ universe u
 
 /-- **A scalar acting as zero on an object of a linear category acts as zero on every isomorphic
 object.** -/
-theorem CategoryTheory.Linear.smul_id_eq_zero_of_iso {R : Type*} [Semiring R] {C : Type*}
+theorem _root_.Stacks.CategoryTheory.Linear.smul_id_eq_zero_of_iso {R : Type*} [Semiring R] {C : Type*}
     [Category* C] [Preadditive C] [CategoryTheory.Linear R C] {M N : C} (e : M ≅ N) {r : R}
     (h : r • 𝟙 N = 0) : r • 𝟙 M = 0 := by
   rw [← cancel_mono e.hom, CategoryTheory.Linear.smul_comp, Category.id_comp,
@@ -74,7 +74,7 @@ theorem CategoryTheory.Linear.smul_id_eq_zero_of_iso {R : Type*} [Semiring R] {C
     Limits.comp_zero]
 
 /-- **An element of the centre vanishing at an object vanishes at every isomorphic object.** -/
-theorem CategoryTheory.CatCenter.app_eq_zero_of_iso {C : Type*} [Category* C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.CatCenter.app_eq_zero_of_iso {C : Type*} [Category* C] [Preadditive C]
     (η : CatCenter C) {M N : C} (e : M ≅ N) (h : η.app N = 0) : η.app M = 0 := by
   rw [← cancel_mono e.hom, ← η.naturality e.hom, h, Limits.comp_zero, Limits.zero_comp]
 

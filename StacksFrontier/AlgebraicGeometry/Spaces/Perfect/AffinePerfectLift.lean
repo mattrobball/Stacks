@@ -32,6 +32,7 @@ Stacks 08HG). The general case is moved there along isomorphisms.
 * [Stacks Project, Tag 09IX](https://stacks.math.columbia.edu/tag/09IX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -46,17 +47,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
   etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
@@ -82,7 +84,7 @@ fppf site whose scheme map is an open immersion with quasi-compact source, and `
 object of `D(𝒪_{h_{T'}})`. There is a perfect object `B` of `D(𝒪_{h_{Spec A}})` whose pullback to
 `h_{T'}` is `M ⊕ M[1]`. -/
 theorem exists_isPerfect_representedDerivedPullback_iso_biprod_shift {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (p : Spec (CommRingCat.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
     {T' : BigFppfOver B S hS} (j : T' ⟶ BigFppfOver.mk B S hS hA p)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj T')]
@@ -107,7 +109,7 @@ theorem exists_isPerfect_representedDerivedPullback_iso_biprod_shift {A : Type u
   obtain ⟨N₀, hN₀, ⟨eN₀⟩⟩ : ∃ N₀ : CochainComplex ((BigFppfOver.toScheme B S hS).obj T').Modules ℤ,
       RingedSpace.IsPerfectComplex (X := ((BigFppfOver.toScheme B S hS).obj T').toRingedSpace) N₀ ∧
         Nonempty (DerivedCategory.Q.obj N₀ ≅ N) := hN
-  let f : (BigFppfOver.toScheme B S hS).obj T' ⟶ Spec (CommRingCat.of A) :=
+  let f : (BigFppfOver.toScheme B S hS).obj T' ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
     (BigFppfOver.toScheme B S hS).map j
   have : _root_.AlgebraicGeometry.IsOpenImmersion f :=
     ‹_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)›
@@ -123,7 +125,7 @@ theorem exists_isPerfect_representedDerivedPullback_iso_biprod_shift {A : Type u
     exact (representedDerivedAssociatedModulePullbackIso B S hS j hj).app _ ≪≫
       ε'.mapDerivedCategory.mapIso
         ((Scheme.Modules.derivedPullbackIsoMapDerivedCategory f).app _ ≪≫
-          (Scheme.Modules.pullback f).mapDerivedCategoryFactors.app Q₀ ≪≫ eQ) ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullback f).mapDerivedCategoryFactors.app Q₀ ≪≫ eQ) ≪≫
       ε'.mapDerivedCategoryFactors.app _ ≪≫
       DerivedCategory.Q.mapIso (mapBiprodShiftOneIso (ε'.mapHomologicalComplex c) N₀) ≪≫
       mapBiprodShiftOneIso DerivedCategory.Q _ ≪≫
@@ -172,7 +174,7 @@ theorem exists_isPerfect_restrict_iso_biprod_shift_of_iso {W V Y' Y : AlgebraicS
   refine ⟨(etaleModulePullback.{u, u} B S hS r.inv hr').mapDerivedCategory.obj Bo',
     isPerfect_etaleModulePullback_standard B S hS r.inv hr' Bo' hBo', ⟨?_⟩⟩
   let G := (etaleModulePullback.{u, u} B S hS s.inv hs').mapDerivedCategory
-  exact (Functor.mapDerivedCategorySquareIso
+  exact (CategoryTheory.Functor.mapDerivedCategorySquareIso
       (etaleModulePullbackSquareIso B S hS hi hr' hs' hi' hsq')).app Bo' ≪≫ G.mapIso e ≪≫
     mapBiprodShiftOneIso G _ ≪≫ biprodShiftOneMapIso (Φ.unitIso.app M).symm
 
@@ -224,7 +226,7 @@ theorem exists_isPerfect_restrict_iso_biprod_shift_of_isAffineSpace {V Y : Algeb
   have hj : IsEtale B S hS (representedSpaceMap B S hS j).hom :=
     isEtale_of_presheaf_etale B S hS
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) j).2 inferInstance)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) j).2 inferInstance)
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T') :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS (IsQuasiCompactSpace.of_iso B S hS hY
       g.symm)
@@ -236,3 +238,4 @@ theorem exists_isPerfect_restrict_iso_biprod_shift_of_isAffineSpace {V Y : Algeb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

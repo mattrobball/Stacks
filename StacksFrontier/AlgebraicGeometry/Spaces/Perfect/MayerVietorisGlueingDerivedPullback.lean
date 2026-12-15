@@ -58,28 +58,30 @@ inputs are:
 * [Stacks Project, Tag 08GG](https://stacks.math.columbia.edu/tag/08GG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The unit of `u_! ⊣ Lu^*` at `E` is the unit of the underlying adjunction on derived
 categories, followed by the identification of the derived pullbacks. -/
 private theorem unit_app_etaleDerivedLowerShriekAdjunction_eq {X Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsEtale B S hS f.hom) (E) :
     (etaleDerivedLowerShriekAdjunction B S hS f hf).unit.app E =
-      (Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
+      (CategoryTheory.Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
         (G := etaleRestriction B S hS f hf)
           (etaleModuleLowerShriekAdjunction B S hS f hf)).unit.app E ≫
         (smallEtaleDerivedModulePullbackIsoOfIsEtale B S hS f hf).symm.hom.app _ := by
@@ -95,7 +97,7 @@ theorem isIso_unit_etaleDerivedLowerShriekAdjunction_of_mono {X Y : AlgebraicSpa
   suffices ∀ E, IsIso ((etaleDerivedLowerShriekAdjunction B S hS f hf).unit.app E) from
     NatIso.isIso_of_isIso_app _
   intro E
-  have h₁ : IsIso ((Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
+  have h₁ : IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
         (G := etaleRestriction B S hS f hf)
             (etaleModuleLowerShriekAdjunction B S hS f hf)).unit.app E) :=
     Dualizing.PowerTorsionBaseChange.mapDerivedAdjunction_unit_isIso _ E
@@ -129,7 +131,7 @@ theorem isIso_of_isIso_derivedPullback_eds
     (hU : IsIso ((smallEtaleDerivedModulePullback B S hS (edsOpenHom B S hS hsq)).map φ))
     (hV : IsIso ((smallEtaleDerivedModulePullback B S hS (edsEtaleHom B S hS hsq)).map φ)) :
     IsIso φ :=
-  isIso_of_isIso_map_of_isZero (isZero_of_isZero_derivedPullback_eds hsq) φ hU hV
+  CategoryTheory.Pretriangulated.isIso_of_isIso_map_of_isZero (isZero_of_isZero_derivedPullback_eds hsq) φ hU hV
 
 /-- Excision in the spelling of derived pullbacks: for `N` in `D(𝒪_V)` restricting to zero on
 `P`, the unit `N ⟶ Lj^*(j_! N)` of extension by zero along `j : V ⟶ W` is invertible. -/
@@ -225,7 +227,7 @@ theorem exists_glue_derivedPullback_eds
   have := isIso_unit_etaleDerivedLowerShriekAdjunction_of_mono (edsSnd B S hS hsq)
     (isEtale_edsSnd B S hS hsq)
   have := isIso_extensionByZeroBaseChange_eds_app hsq
-  exact exists_glue_of_shriekExcision
+  exact CategoryTheory.Pretriangulated.exists_glue_of_shriekExcision
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsOpenHom B S hS hsq))
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsEtaleHom B S hS hsq))
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsSnd B S hS hsq))
@@ -263,7 +265,7 @@ theorem exists_hom_derivedPullback_eds
   have := isIso_unit_etaleDerivedLowerShriekAdjunction_of_mono (edsOpenHom B S hS hsq)
     (isEtale_edsOpenHom B S hS hsq)
   have := isIso_extensionByZeroBaseChange_eds_app hsq
-  exact exists_hom_of_shriekExcision
+  exact CategoryTheory.Pretriangulated.exists_hom_of_shriekExcision
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsOpenHom B S hS hsq))
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsEtaleHom B S hS hsq))
     (etaleDerivedLowerShriekAdjunction B S hS _ (isEtale_edsSnd B S hS hsq))
@@ -285,3 +287,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

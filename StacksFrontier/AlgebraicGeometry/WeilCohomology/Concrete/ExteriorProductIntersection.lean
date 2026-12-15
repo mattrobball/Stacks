@@ -58,8 +58,8 @@ theorem chowCohomologyCapFundamentalClass_heq_of_eq {C : ChowSituation.{u}} {G :
 smooth of dimension `N` and `c ∈ A^q(W)`, `f^*(c ∩ [W]_N) = res(c) ∩ [W']_{t+N}`. -/
 theorem flatPullbackChow_chowCohomologyCapFundamentalClass {W W' : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW] (f : W' ⟶ W)
-    [LocallyOfFiniteType f] [Flat f] {t N : ℕ} (ht : RelativeDimension f t)
-    (hN : RelativeDimension sW N) (q : ℤ)
+    [LocallyOfFiniteType f] [Flat f] {t N : ℕ} (ht : AlgebraicGeometry.RelativeDimension f t)
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (q : ℤ)
     (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW q) :
     flatPullbackChow (fieldChowSituation k) (f ≫ sW) sW f rfl t ht ((N : ℤ) - q)
         (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
@@ -126,8 +126,8 @@ up to equality. -/
 theorem flatPullbackChow_chowCohomologyCapFundamentalClass' {W W' : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (sW' : W' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW'] (f : W' ⟶ W)
-    [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sW = sW') {t N : ℕ} (ht : RelativeDimension f t)
-    (hN : RelativeDimension sW N) (q : ℤ)
+    [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sW = sW') {t N : ℕ} (ht : AlgebraicGeometry.RelativeDimension f t)
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (q : ℤ)
     (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW q) :
     flatPullbackChow (fieldChowSituation k) sW' sW f hf t ht ((N : ℤ) - q)
         (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
@@ -156,7 +156,7 @@ theorem capTarget_eq_chowCohomologyCap {C : ChowSituation.{u}} {G : GysinSystem 
 theorem chowExteriorProduct_fundamentalChowClass {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX] [Flat sX]
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] [Flat sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) :
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) :
     chowExteriorProduct (fieldChowSituation k)
         (Stacks.Chow.fieldChowSituation_dimensionFunction_of_isClosed k) sX sY d e
         (fundamentalChowClass (fieldChowSituation k) sX d ⊗ₜ[ℤ]
@@ -202,7 +202,7 @@ theorem flatPullbackChow_heq_of_heq {C : ChowSituation.{u}} {X' X : Scheme.{u}} 
 /-- Every class of `CH_a(W)` is `c ∩ [W]` for some `c ∈ A^{N-a}(W)`, `W` smooth of dimension `N`. -/
 private theorem exists_chowCohomologyCapFundamentalClass_heq {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW] {N : ℕ}
-    (hN : RelativeDimension sW N) {a : ℤ} (α : chowGroup (fieldChowSituation k) sW a) :
+    (hN : AlgebraicGeometry.RelativeDimension sW N) {a : ℤ} (α : chowGroup (fieldChowSituation k) sW a) :
     ∃ c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW ((N : ℤ) - a),
       chowCohomologyCapFundamentalClass (fieldChowSituation k) (fieldGysinSystem k) sW N
         ((N : ℤ) - a) c ≍ α := by
@@ -233,7 +233,7 @@ section Product
 
 variable {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX]
   [Smooth sX] (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] [Smooth sY]
-  {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
+  {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
 
 include hX in
 /-- **`p₁^*α = α × [Y]`**: flat pullback along the first projection `X ×_k Y ⟶ X` is the exterior

@@ -67,18 +67,20 @@ is trivial, which is not available.
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- Finality of the inverse-image functor on opens of a morphism of ringed spaces, in the
 spelling `RingedSpaceModuleAdjunction.structureSheafHom` uses, so that instance search finds
@@ -93,9 +95,9 @@ pullback of some finite locally free module on `T`.
 
 This is the condition whose representability by an immersion of finite presentation is
 Stacks Tag 0BDP. -/
-def DescendsFromBase {X S : Scheme.{u}} (f : X ⟶ S)
+def DescendsFromBase {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    {T : Scheme.{u}} (g : T ⟶ S) : Prop :=
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) : Prop :=
   ∃ N : SheafOfModules.{u} (structureSheafRing T.toRingedSpace),
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} N ∧
       Nonempty ((modulePullback (pullback.snd f g).toLRSHom.toShHom).obj N ≅
@@ -109,9 +111,9 @@ there.
 This is the implication by which the conclusion of Stacks Tag 0EX8 becomes an instance of the
 descent condition. The converse is not proved: it would need that a finite locally free module
 of rank one on the base is trivial. -/
-theorem descendsFromBase_of_nonempty_iso_unit {X S : Scheme.{u}} (f : X ⟶ S)
+theorem descendsFromBase_of_nonempty_iso_unit {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    {T : Scheme.{u}} (g : T ⟶ S)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
     (h : Nonempty ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E ≅
       SheafOfModules.unit (structureSheafRing (pullback f g).toRingedSpace))) :
     DescendsFromBase f E g :=
@@ -124,3 +126,4 @@ theorem descendsFromBase_of_nonempty_iso_unit {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

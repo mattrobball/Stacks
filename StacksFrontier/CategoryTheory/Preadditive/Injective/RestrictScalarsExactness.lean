@@ -23,6 +23,7 @@ not an injective `ℤ`-module. Together with
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -120,3 +121,4 @@ theorem ModuleCat.restrictScalars_extendScalars_injective_flat
   ⟨ModuleCat.extendScalars_adj_restrictScalars_exactness f,
     fun p _ ↦ ModuleCat.not_restrictScalars_preservesInjectiveObjects_intCast_zmod p,
     ModuleCat.flat_iff_restrictScalars_preservesInjectiveObjects f⟩
+end Stacks

@@ -38,17 +38,19 @@ them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 /-- Geometric points with the same residue field and equal morphisms are equal. -/
-private theorem geometricPoint_mk_eq {S : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K]
-    {a b : Spec (.of K) ⟶ S} (h : a = b) :
+private theorem geometricPoint_mk_eq {S : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K]
+    {a b : AlgebraicGeometry.Spec (.of K) ⟶ S} (h : a = b) :
     (⟨K, a⟩ : GeometricPoint S) = ⟨K, b⟩ :=
   congrArg (fun m => (⟨K, m⟩ : GeometricPoint S)) h
 
@@ -61,7 +63,7 @@ private theorem comp_lift_eq_of_comp_eq {C : Type*} [Category C] {P X Y Z T W : 
 
 section StageRealization
 
-variable {XV Z V : B.Scheme} (pk : XV ⟶ Z) (zk : Z ⟶ V) [IsFinite (B.inclusion.map zk)]
+variable {XV Z V : B.Scheme} (pk : XV ⟶ Z) (zk : Z ⟶ V) [AlgebraicGeometry.IsFinite (B.inclusion.map zk)]
   (w : GeometricPoint V.obj) (FV : Sheaf (SmallEtale.topology B XV.obj XV.property)
     (Type (max (u + 1) v)))
 
@@ -117,7 +119,7 @@ variable {X' X Y' Y : B.Scheme} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {
   (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
     (B.inclusion.map g))
   (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v)))
-  {V XV : B.Scheme} (ιX : XV ⟶ X) [Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
+  {V XV : B.Scheme} (ιX : XV ⟶ X) [AlgebraicGeometry.Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
   (hV : ιX ≫ f = fV ≫ ι) (P : SmallEtaleIntegralStages B fV)
   (y' : GeometricPoint Y'.obj)
 
@@ -322,7 +324,7 @@ which `g ∘ y'` factors and a section `s` over the base change to `X_V` of an �
 every lift of `y'` is the image in the stalk of `F` of the germ of `s` at the corresponding
 lift. -/
 private theorem exists_pushforwardEtaleStalk_eq_restriction_stageGerm_univ
-    [Etale (B.inclusion.map ι)]
+    [AlgebraicGeometry.Etale (B.inclusion.map ι)]
     (sqV : IsPullback (B.inclusion.map ιX) (B.inclusion.map fV) (B.inclusion.map f)
       (B.inclusion.map ι))
     (yV : y'.source ⟶ B.inclusion.obj V) (hyV : yV ≫ B.inclusion.map ι = y'.hom ≫ B.inclusion.map g)
@@ -475,7 +477,7 @@ of `X_V = X ×_Y V ⟶ V` by finite stages, for an étale `ι : V ⟶ Y` through
 every element `c` of the stalk of `f'_* (g')⁻¹ F` at `y'` comes, lift by lift, from one element of
 the stalk of `f_* F` at `g ∘ y'`. -/
 theorem exists_pushforwardEtaleStalk_eq_pullbackStalkComponent_univ
-    [Etale (B.inclusion.map ι)] [IsIntegralHom (B.inclusion.map f)]
+    [AlgebraicGeometry.Etale (B.inclusion.map ι)] [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)]
     (sqV : IsPullback (B.inclusion.map ιX) (B.inclusion.map fV) (B.inclusion.map f)
       (B.inclusion.map ι))
     (yV : y'.source ⟶ B.inclusion.obj V) (hyV : yV ≫ B.inclusion.map ι = y'.hom ≫ B.inclusion.map g)
@@ -492,7 +494,7 @@ theorem exists_pushforwardEtaleStalk_eq_pullbackStalkComponent_univ
         pullbackStalkComponentUniv B sq F y' c p := by
   classical
   let incl := B.inclusion
-  have hfV : IsIntegralHom (incl.map fV) := MorphismProperty.of_isPullback sqV inferInstance
+  have hfV : AlgebraicGeometry.IsIntegralHom (incl.map fV) := MorphismProperty.of_isPullback sqV inferInstance
   let FV := (smallEtaleRestrictionAlong B ιX (Type (max (u + 1) v))).obj F
   let LV := {a : y'.source ⟶ incl.obj XV // a ≫ incl.map fV = yV}
   have hq (xV : LV) : (xV.val ≫ incl.map ιX) ≫ incl.map f = y'.hom ≫ incl.map g := by
@@ -523,7 +525,7 @@ theorem exists_pushforwardEtaleStalk_eq_pullbackStalkComponent_univ
     (homOfLE (hJ _ (Finset.mem_image_of_mem _ hxV))).op
   let pJ := P.proj.app (Opposite.op J)
   let sJ := P.str.app (Opposite.op J)
-  have : IsIntegralHom (incl.map pJ) := P.isIntegralHom_proj _
+  have : AlgebraicGeometry.IsIntegralHom (incl.map pJ) := P.isIntegralHom_proj _
   -- the stage elements
   have key : ∀ z : {a : y'.source ⟶ incl.obj (P.diagram.obj (Opposite.op J)) //
       a ≫ incl.map sJ = yV},
@@ -587,25 +589,25 @@ variable {X' X Y' Y : B.Scheme} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (
 /-- A morphism from the spectrum of a field to a scheme of `B` factors through an affine open
 immersion in `B`. -/
 private theorem exists_isAffine_isOpenImmersion_lift {Y : B.Scheme} (K : Type u) [Field K]
-    (y : Spec (.of K) ⟶ B.inclusion.obj Y) :
-    ∃ (V : B.Scheme) (ι : V ⟶ Y) (_ : IsOpenImmersion (B.inclusion.map ι))
-      (_ : IsAffine (B.inclusion.obj V)) (yV : Spec (.of K) ⟶ B.inclusion.obj V),
+    (y : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj Y) :
+    ∃ (V : B.Scheme) (ι : V ⟶ Y) (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map ι))
+      (_ : AlgebraicGeometry.IsAffine (B.inclusion.obj V)) (yV : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj V),
       yV ≫ B.inclusion.map ι = y := by
   obtain ⟨_, ⟨V0, hV0, rfl⟩, hyV0, -⟩ :=
     (B.inclusion.obj Y).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (y default)) isOpen_univ
   let V1 : (B.inclusion.obj Y).Opens := V0
-  have hV1 : IsAffineOpen V1 := hV0
+  have hV1 : AlgebraicGeometry.IsAffineOpen V1 := hV0
   have hVsize : B.Contains V1 := (Scheme.size_coe_opens_le _ V1).trans_lt Y.property
   let ι : B.obj V1 hVsize ⟶ Y := ObjectProperty.homMk V1.ι
-  have : IsOpenImmersion (B.inclusion.map ι) := inferInstanceAs (IsOpenImmersion V1.ι)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map ι) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V1.ι)
   have hrange : Set.range y ⊆ Set.range V1.ι := by
     rintro _ ⟨a, rfl⟩
     refine ⟨⟨y a, ?_⟩, rfl⟩
     rw [Subsingleton.elim a default]
     exact hyV0
-  exact ⟨B.obj V1 hVsize, ι, inferInstance, hV1, IsOpenImmersion.lift V1.ι y hrange,
-    IsOpenImmersion.lift_fac _ _ _⟩
+  exact ⟨B.obj V1 hVsize, ι, inferInstance, hV1, AlgebraicGeometry.IsOpenImmersion.lift V1.ι y hrange,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- **Stacks Project, Tag 0EYP.** Consider a cartesian square
 ```
@@ -633,13 +635,13 @@ finite case of the stalk computation, Stacks 03QP, at a common stage produces th
 theorem isIso_smallEtaleBaseChangeNatTrans_of_isIntegralHom_univ
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsIntegralHom (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v))) :
     IsIso ((smallEtaleBaseChangeNatTransUniv B g' f' f g h).app F) := by
   classical
   let incl := B.inclusion
   let G := (B.smallInverseImage g' (Type (max (u + 1) v))).obj F
-  have hf' : IsIntegralHom (incl.map f') := MorphismProperty.of_isPullback sq inferInstance
+  have hf' : AlgebraicGeometry.IsIntegralHom (incl.map f') := MorphismProperty.of_isPullback sq inferInstance
   refine isIso_of_bijective_etaleStalkMap_univ B Y'.obj Y'.property _ fun y' => ?_
   let M := (etaleStalkFunctor.{u, max (u + 1) v} B Y'.obj Y'.property y').map
     ((smallEtaleBaseChangeNatTransUniv B g' f' f g h).app F)
@@ -660,7 +662,7 @@ theorem isIso_smallEtaleBaseChangeNatTrans_of_isIntegralHom_univ
       F).symm.toEquiv.injective ((hcompat p ζa).symm.trans (hab'.trans (hcompat p ζb)))
   · obtain ⟨VB, ι, _, _, yV, hyV⟩ :=
       exists_isAffine_isOpenImmersion_lift B y'.residueField (y'.hom ≫ incl.map g)
-    have : Etale (incl.map ι) := inferInstance
+    have : AlgebraicGeometry.Etale (incl.map ι) := inferInstance
     -- the base change of `f` to `V` and its stages
     let := hasPullbacks_bigEtaleSite B
     let := preservesPullbacks_bigEtaleSiteInclusion B
@@ -669,10 +671,10 @@ theorem isIso_smallEtaleBaseChangeNatTrans_of_isIntegralHom_univ
     have hV : ιX ≫ f = fV ≫ ι := pullback.condition
     have sqV : IsPullback (incl.map ιX) (incl.map fV) (incl.map f) (incl.map ι) :=
       (IsPullback.of_hasPullback f ι).map B.inclusion
-    have : IsOpenImmersion (incl.map ιX) :=
+    have : AlgebraicGeometry.IsOpenImmersion (incl.map ιX) :=
       MorphismProperty.of_isPullback sqV.flip inferInstance
-    have : Etale (incl.map ιX) := inferInstance
-    have : IsIntegralHom (incl.map fV) := MorphismProperty.of_isPullback sqV inferInstance
+    have : AlgebraicGeometry.Etale (incl.map ιX) := inferInstance
+    have : AlgebraicGeometry.IsIntegralHom (incl.map fV) := MorphismProperty.of_isPullback sqV inferInstance
     let P := SmallEtaleIntegralStages.ofIsAffine fV
     obtain ⟨ζ, hζ⟩ := exists_pushforwardEtaleStalk_eq_pullbackStalkComponent_univ B sq F ιX ι hV
       P y' sqV yV hyV c
@@ -704,7 +706,7 @@ with no colimit presentation needed. -/
 theorem isIso_smallEtaleBaseChangeNatTrans_of_isPullback_of_isIntegralHom
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsIntegralHom (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g) :
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g) :
     IsIso (smallEtaleBaseChangeNatTrans B g' f' f g h) := by
   rw [← smallEtaleBaseChangeNatTransUniv_eq_smallEtaleBaseChangeNatTrans]
   have := isIso_smallEtaleBaseChangeNatTrans_of_isIntegralHom_univ.{0} B g' f' f g sq h
@@ -713,3 +715,4 @@ theorem isIso_smallEtaleBaseChangeNatTrans_of_isPullback_of_isIntegralHom
 end BaseChange
 
 end AlgebraicGeometry
+end Stacks

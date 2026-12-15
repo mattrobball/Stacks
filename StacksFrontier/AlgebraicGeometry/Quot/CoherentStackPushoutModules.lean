@@ -48,9 +48,10 @@ identifications.
 * [Stacks Project, Tag 07RT](https://stacks.math.columbia.edu/tag/07RT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -143,7 +144,7 @@ theorem CategoryTheory.Functor.transportCoherent_of (c₁ : Pa ≅ pV ⋙ pT) (c
   have eR : pT.map (θV.hom.app K) = c₁.inv.app K ≫ xR.hom.app K ≫ vT.hom.app (qV.obj K) := by
     rw [hR K, Iso.inv_hom_id_app_assoc]
   have eMR : xR.hom.app K ≫ uT.hom.app (qV.obj K) ≫ EU.map (sT.hom.app K) = yR.hom.app K := by
-    rw [reassoc_of% (hMR K), ← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id,
+    rw [reassoc_of% (hMR K), ← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id,
       Category.comp_id]
   have eML : yL.hom.app K ≫ EU.map (sA.inv.app K) ≫ uC.inv.app (qA.obj K) = xL.hom.app K := by
     rw [← reassoc_of% (hML K), Iso.hom_inv_id_app, Category.comp_id]
@@ -158,12 +159,13 @@ end TransportCoherentOf
 /-! ### The comparisons of inverse images along two presentations of a square -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A family of isomorphisms `H j ≅ F i ⋙ G`, indexed by the pairs `(i, j)` satisfying a
 condition, changes at equal indices only by the identifications of the functors. -/
-theorem _root_.CategoryTheory.Functor.iso_hom_app_congr₂ {C D E ι κ : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.iso_hom_app_congr₂ {C D E ι κ : Type*} [Category* C]
     [Category* D] [Category* E] (P : ι → κ → Prop) (F : ι → C ⥤ D) (H : κ → C ⥤ E) (G : D ⥤ E)
     (τ : ∀ i j, P i j → (H j ≅ F i ⋙ G)) {i i' : ι} {j j' : κ} (hi : i = i') (hj : j = j')
     (hp : P i j) (hp' : P i' j') (K : C) :
@@ -236,11 +238,11 @@ quasi-coherence, flatness and finite presentation. -/
 private theorem exists_modulePullback_iso_of_iso {X Y Z : AlgebraicSpaces B S hS}
     (hcoh : ModulePushforwardCoherence B S hS) (e : X ≅ Y) {p : X ⟶ Z} {q : Y ⟶ Z}
     (hpq : e.hom ≫ q =
-        p) (M : Modules.{u, u} B S hS X.obj X.property) (hq : M.IsQuasicoherentOnSite)
-    (hfl : IsFlatOver B S hS X.property p.hom M) (hfp : M.IsFinitePresentationOnSite) :
+        p) (M : Modules.{u, u} B S hS X.obj X.property) (hq : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hfl : IsFlatOver B S hS X.property p.hom M) (hfp : (SheafOfModules.IsFinitePresentationOnSite M)) :
     ∃ (K : Modules.{u, u} B S hS Y.obj Y.property) (_ : (modulePullback B S hS e.hom).obj K ≅ M),
-      K.IsQuasicoherentOnSite ∧ IsFlatOver B S hS Y.property q.hom K ∧
-        K.IsFinitePresentationOnSite := by
+      (SheafOfModules.IsQuasicoherentOnSite K) ∧ IsFlatOver B S hS Y.property q.hom K ∧
+        (SheafOfModules.IsFinitePresentationOnSite K) := by
   have hq' := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS e.inv M hq
   have := hq'
   have hpb : IsPullback e.inv q p (𝟙 _) :=
@@ -265,7 +267,7 @@ theorem modulesGlue_of_identification {TX TY TX' TY' : SchemesOver D.Y} {α : TX
     [HasPushout i f] (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
     (g : D.space TY' ⟶ pushout i f) (hg : IsLocallyOfFinitePresentation B S hS g.hom)
     (hflat : ∀ M, D.IsCoherentModule TY' M → IsFlatOver B S hS (D.space TY').property g.hom M)
-    (hflat' : ∀ M, M.IsQuasicoherentOnSite → IsFlatOver B S hS (D.space TY').property g.hom M →
+    (hflat' : ∀ M, (SheafOfModules.IsQuasicoherentOnSite M) → IsFlatOver B S hS (D.space TY').property g.hom M →
       IsFlatOver B S hS (D.space TY').property (D.projection TY').hom M)
     (eV : D.space TY ≅ targetSpace i f g) (hV : eV.hom ≫ targetRestriction i f g = D.relativeMap γ)
     (hVf : eV.hom ≫ pullback.fst (pushout.inr i f) g = D.projection TY)
@@ -293,7 +295,7 @@ theorem modulesGlue_of_identification {TX TY TX' TY' : SchemesOver D.Y} {α : TX
   have hL := isEquivalence_flatRestrictionFunctor_of_hasPushout i f g hi hf
   refine ⟨fun M N hM hN φY φZ hm => ?_, fun MY MX' θY hθ hMY hMX' => ?_⟩
   · exact CategoryTheory.Functor.hom_glue_of_transport hc' (hE eV) (hE eA) hEU
-      (fun ψY ψZ h => TripleGluing.existsUnique_of_isEquivalence_lift hL
+      (fun ψY ψZ h => CategoryTheory.TripleGluing.existsUnique_of_isEquivalence_lift hL
         ⟨hM.quasicoherent, hflat M hM⟩ ⟨hN.quasicoherent, hflat N hN⟩ ψY ψZ h) φY φZ hm
   · have := hθ
     have := hMY.quasicoherent
@@ -316,10 +318,10 @@ theorem modulesGlue_of_identification {TX TY TX' TY' : SchemesOver D.Y} {α : TX
           rw [hEU.preimageIso_hom, hEU.map_preimage]
           rfl⟩
     have hT'' : FlatQuasicoherentTriple i f g ⟨KY, KA, θ''⟩ := ⟨hqY, hfY, hqA, hfA⟩
-    obtain ⟨G, hPG, ζY, ζA, hζ⟩ := TripleGluing.exists_iso_of_isEquivalence_lift hL _ hT''
+    obtain ⟨G, hPG, ζY, ζA, hζ⟩ := CategoryTheory.TripleGluing.exists_iso_of_isEquivalence_lift hL _ hT''
     have key := CategoryTheory.Functor.obj_glue_of_transport hc' θY εY εA θ''.hom hθ''
       ζY.hom ζA.hom hζ
-    have hfpG : G.IsFinitePresentationOnSite :=
+    have hfpG : (SheafOfModules.IsFinitePresentationOnSite G) :=
       (isFinitePresentationOnSite_iff_restrict_of_hasPushout i f g hi hf hg G hPG).2
         ⟨SheafOfModules.IsFinitePresentationOnSite.of_iso ζY.symm hpY,
           SheafOfModules.IsFinitePresentationOnSite.of_iso ζA.symm hpA⟩
@@ -384,7 +386,7 @@ theorem modulesGlue_of_isPushout {TX TY TX' TY' : SchemesOver D.Y} {α : TX ⟶ 
       have := hM.quasicoherent
       exact isFlatOver_comp_of_isFlat B S hS _ _ M hM.flat hfl
   have hflat' : ∀ M : Modules.{u, u} B S hS (D.space TY').obj (D.space TY').property,
-      M.IsQuasicoherentOnSite → IsFlatOver B S hS (D.space TY').property g.hom M →
+      (SheafOfModules.IsQuasicoherentOnSite M) → IsFlatOver B S hS (D.space TY').property g.hom M →
         IsFlatOver B S hS (D.space TY').property (D.projection TY').hom M := fun M hq hM => by
     have := hq
     have h := isFlatOver_comp_of_isFlat B S hS g e.inv M hM hfl'
@@ -443,8 +445,9 @@ end AlgebraicGeometry.Space
 /-! ### Stacks 08LQ -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A square of schemes over `S` commutes as soon as its underlying square of schemes is a
 pushout: the functor to schemes is faithful. -/
@@ -495,7 +498,7 @@ theorem fiberSquareComparison_isEquivalence (D : CoherentSituation B S hS)
     letI : (coherentSiteProjection D.categoryData).IsFibered :=
       D.isFiberedInGroupoids_siteProjection.isFibered
     (Deformation.Artin.fiberSquareComparison (coherentSiteProjection D.categoryData)
-      (coherentSiteProjection D.categoryData).chosenPullbacks f i b a
+      (CategoryTheory.Functor.chosenPullbacks (coherentSiteProjection D.categoryData)) f i b a
         (comm_of_isPushout_toScheme hsq)).IsEquivalence :=
   D.fiberSquareComparison_isEquivalence_of_modulesGlueOver
     (D.modulesGlueOver_of_isPushout i f a b hi hsq) (comm_of_isPushout_toScheme hsq).symm hi hsq
@@ -518,3 +521,4 @@ theorem satisfiesRS (D : CoherentSituation B S hS) :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

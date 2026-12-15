@@ -61,9 +61,10 @@ is formed with the colimit-exactness instances that this file's imports make ava
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat
 
 universe u
 
@@ -79,7 +80,7 @@ declaration buys is that its *stated* type is the one instance search uses when 
 handed to `CategoryTheory.DeltaFunctor.precomp`: at the `StageSheaf` spelling the three exactness
 instances are found, and at the site spelling, reached by a type ascription, they are not. -/
 def evSite (j : J) :
-    D.AbelianSystem ⥤ Sheaf (Opens.grothendieckTopology ↥(D.F.obj j)) AddCommGrpCat.{u} :=
+    D.AbelianSystem ⥤ CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(D.F.obj j)) AddCommGrpCat.{u} :=
   D.ev j
 
 /-- Evaluation at a stage is additive, at the site spelling. -/
@@ -109,3 +110,4 @@ def stageDelta (j : J) (U : Opens ↥(D.F.obj j)) :
 end SpectralDiagram
 
 end
+end Stacks

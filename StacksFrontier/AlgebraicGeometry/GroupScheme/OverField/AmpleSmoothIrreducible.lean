@@ -96,18 +96,18 @@ open Stacks.PicardGroup
 /-- On an irreducible Noetherian separated scheme with factorial local rings, every nonempty
 affine open is the nonvanishing locus of a global section of an invertible module: the canonical
 section of `𝒪_X(D)` for the effective Cartier divisor `D` of [Stacks, Tag 0BCW] cutting it out. -/
-theorem exists_section_nonvanishingLocus_eq_of_isAffineOpen (X : Scheme.{u}) [IsNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_section_nonvanishingLocus_eq_of_isAffineOpen (X : Scheme.{u}) [IsNoetherian X]
     [Scheme.IsSeparated X] [IrreducibleSpace X]
     (hUFD : ∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x))
     (U : X.Opens) (hU : IsAffineOpen U) (hne : (U : Set X).Nonempty) :
     ∃ (M : X.Modules) (_ : Stacks.Ample.IsInvertibleModule X M) (s : Γ(M, ⊤)),
       Stacks.Ample.nonvanishingLocus M s = U := by
   obtain ⟨I, hI, hUI⟩ :=
-    exists_effectiveCartierDivisor_compl_affineOpen_of_preirreducible X U hU hne hUFD
+    Stacks.AlgebraicGeometry.exists_effectiveCartierDivisor_compl_affineOpen_of_preirreducible X U hU hne hUFD
   have : Stacks.Divisors.IsEffectiveCartierDivisor I := hI
   let M : X.Modules := Stacks.Divisors.invertibleSheaf I
   have hM : Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property M :=
+      (Stacks.structureSheafRing X.toRingedSpace).property M :=
     Stacks.Divisors.stacksIsInvertible_invertibleSheaf I
   refine ⟨M, (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp hM,
     Stacks.NonvanishingSpelling.sectionsEquiv X M (Stacks.Divisors.canonicalSections I), ?_⟩
@@ -122,45 +122,45 @@ theorem exists_section_nonvanishingLocus_eq_of_isAffineOpen (X : Scheme.{u}) [Is
   sga "6 X 7.8" "special case",
   sga "7 VIII 6.5.1" "special case",
   sga "7 VIII 7.2" "special case"]
-theorem uniqueFactorizationMonoid_stalk_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.uniqueFactorizationMonoid_stalk_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [Smooth f] (x : X) :
     UniqueFactorizationMonoid (X.presheaf.stalk x) := by
-  have hreg := ((isRegular_tfae X).out 1 2).mp (isRegular_of_smooth_over_field f)
+  have hreg := ((Stacks.AlgebraicGeometry.isRegular_tfae X).out 1 2).mp (Stacks.AlgebraicGeometry.isRegular_of_smooth_over_field f)
   have := hreg.2 x
-  exact IsRegularLocalRing.uniqueFactorizationMonoid _
+  exact Stacks.IsRegularLocalRing.uniqueFactorizationMonoid _
 
 /-- A scheme smooth over a field is normal. -/
-theorem isNormal_of_smooth_over_field {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] : IsNormal X := by
-  have : IsNormal (Spec (.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  exact isNormal_of_smooth f
+theorem _root_.Stacks.AlgebraicGeometry.isNormal_of_smooth_over_field {k : Type u} [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [Smooth f] : Stacks.AlgebraicGeometry.IsNormal X := by
+  have : Stacks.AlgebraicGeometry.IsNormal (Spec (.of k)) :=
+    Stacks.AlgebraicGeometry.isNormal_spec_of_isNormalRing (Stacks.IsNormalRing.of_isIntegrallyClosed k)
+  exact Stacks.AlgebraicGeometry.isNormal_of_smooth f
 
 /-- Left translation by a global point of a group scheme, as an automorphism. -/
 @[ega "IV 17.12.7", sga "3 VIIA 7.2.2" "partial"]
-noncomputable def leftTranslationAut {B : Scheme.{u}} (G : Over B) [GrpObj G]
+noncomputable def _root_.Stacks.AlgebraicGeometry.leftTranslationAut {B : Scheme.{u}} (G : Over B) [GrpObj G]
     (p : 𝟙_ (Over B) ⟶ G) : G ≅ G where
-  hom := leftTranslation G p
-  inv := leftTranslation G p⁻¹
+  hom := Stacks.AlgebraicGeometry.leftTranslation G p
+  inv := Stacks.AlgebraicGeometry.leftTranslation G p⁻¹
   hom_inv_id := by
-    rw [leftTranslation_comp, inv_mul_cancel]
-    simp [leftTranslation]
+    rw [Stacks.AlgebraicGeometry.leftTranslation_comp, inv_mul_cancel]
+    simp [Stacks.AlgebraicGeometry.leftTranslation]
   inv_hom_id := by
-    rw [leftTranslation_comp, mul_inv_cancel]
-    simp [leftTranslation]
+    rw [Stacks.AlgebraicGeometry.leftTranslation_comp, mul_inv_cancel]
+    simp [Stacks.AlgebraicGeometry.leftTranslation]
 
 /-- **The étale chart of the proof of [Stacks, Tag 0BF7].** A scheme smooth over a field, with a
 chosen point `x₀`, has a nonempty open subscheme `W` and an open `V` of affine space over the
 field such that `W` is finite locally free over `V`: an étale map from an affine neighbourhood of
 `x₀` to affine space ([Stacks, Tag 054L]) is finite over a dense open of the target
 ([Stacks, Tag 03I1]), and its restriction there is finite, flat and of finite presentation. -/
-theorem exists_isFiniteLocallyFree_chart (K : Type u) [Field K] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFiniteLocallyFree_chart (K : Type u) [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [Smooth f] (x₀ : X) :
     ∃ (d : ℕ) (V : (𝔸(ULift.{u} (Fin d); Spec (.of K))).Opens) (W : Scheme.{u}) (j : W ⟶ X)
       (π : W ⟶ V.toScheme), IsOpenImmersion j ∧ Nonempty W ∧
         Stacks.Morphisms.IsFiniteLocallyFree π ∧ π ≫ openAffineSpaceOver K V = j ≫ f := by
-  obtain ⟨d, U, hU, hx₀, hUV, π, hπ, hcomp⟩ := exists_affine_open_etale_affineSpace f x₀ ⊤
-    (isAffineOpen_top _) trivial (InfinitesimalLifting.smoothAt_of_smooth f x₀)
+  obtain ⟨d, U, hU, hx₀, hUV, π, hπ, hcomp⟩ := Stacks.AlgebraicGeometry.exists_affine_open_etale_affineSpace f x₀ ⊤
+    (isAffineOpen_top _) trivial (Stacks.InfinitesimalLifting.smoothAt_of_smooth f x₀)
   let e : 𝔸(ULift.{u} (Fin d); (⊤ : (Spec (.of K)).Opens).toScheme) ≅
       𝔸(ULift.{u} (Fin d); Spec (.of K)) :=
     { hom := AffineSpace.map _ (Scheme.topIso _).hom
@@ -178,7 +178,7 @@ theorem exists_isFiniteLocallyFree_chart (K : Type u) [Field K] {X : Scheme.{u}}
     simp only [π₁, e, Category.assoc, AffineSpace.map_over]
     rw [← Category.assoc, hcomp, Scheme.topIso_hom, Scheme.Hom.resLE_comp_ι]
   have : IsAffine U.toScheme := hU
-  obtain ⟨V, hVd, hVf⟩ := exists_dense_open_isFinite_of_quasiFinite π₁
+  obtain ⟨V, hVd, hVf⟩ := Stacks.AlgebraicGeometry.exists_dense_open_isFinite_of_quasiFinite π₁
   refine ⟨d, V, (π₁ ⁻¹ᵁ V).toScheme, (π₁ ⁻¹ᵁ V).ι ≫ U.ι, π₁ ∣_ V, inferInstance, ?_, ?_, ?_⟩
   · obtain ⟨y, hy, hyV⟩ := hVd.inter_open_nonempty _ π₁.isOpenMap.isOpen_range
       ⟨π₁ ⟨x₀, hx₀⟩, ⟨x₀, hx₀⟩, rfl⟩
@@ -191,7 +191,7 @@ theorem exists_isFiniteLocallyFree_chart (K : Type u) [Field K] {X : Scheme.{u}}
 
 /-- The nonvanishing open of a section is the preimage of that of another if their nonvanishing
 loci correspond. -/
-private theorem nonvanishingOpen_eq_preimage {X Y : Scheme.{u}} (g : X ⟶ Y) (L : X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.nonvanishingOpen_eq_preimage {X Y : Scheme.{u}} (g : X ⟶ Y) (L : X.Modules)
     (M : Y.Modules) [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M]
     (s : Γ(L, ⊤)) (σ : Γ(M, ⊤))
     (h : Stacks.Ample.nonvanishingLocus L s = g ⁻¹' Stacks.Ample.nonvanishingLocus M σ) :
@@ -209,9 +209,9 @@ The restrictions `ℳ|_{X × p}` are all isomorphic to `ℳ|_{X × p₀}` by [St
 restricted section becomes a section of that one module with the same nonvanishing locus; and a
 point of `X` lies in an affine nonvanishing locus as soon as a closed point it specializes to
 does. -/
-theorem exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k))
-    [IsVariety k f] [IsNormal X] {n : Type u} [Finite n] (V : (𝔸(n; Spec (.of k))).Opens)
+    [Stacks.AlgebraicGeometry.IsVariety k f] [Stacks.AlgebraicGeometry.IsNormal X] {n : Type u} [Finite n] (V : (𝔸(n; Spec (.of k))).Opens)
     (M : (pullback f (openAffineSpaceOver k V)).Modules)
     [hM : Stacks.Ample.IsInvertibleModule _ M] (σ : Γ(M, ⊤))
     (p₀ : Spec (.of k) ⟶ V.toScheme) (hp₀ : p₀ ≫ openAffineSpaceOver k V = 𝟙 _)
@@ -225,7 +225,7 @@ theorem exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : 
   -- the restriction of `ℳ` to `X × p`, in the pullback spelling of [Stacks, Tag 0H78]
   let R : ∀ (p : Spec (.of k) ⟶ V.toScheme) (_ : p ≫ openAffineSpaceOver k V = 𝟙 _),
       X.Modules := fun p hp =>
-    (RingedSpaceModuleAdjunction.modulePullback
+    (Stacks.RingedSpaceModuleAdjunction.modulePullback
       (sectionOfPoint f p hp).toLRSHom.toShHom).obj M
   have hR : ∀ p hp, Stacks.Ample.IsInvertibleModule X (R p hp) := fun p hp =>
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
@@ -240,7 +240,7 @@ theorem exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : 
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   refine ⟨R p₀ hp₀, hR p₀ hp₀, ?_⟩
   refine Stacks.Ample.isAmple_of_forall_exists_affine_nonvanishingLocus _ fun x => ?_
-  obtain ⟨g, hgx, hgc⟩ := nonempty_inter_closedPoints_of_isClosed X
+  obtain ⟨g, hgx, hgc⟩ := Stacks.AlgebraicGeometry.nonempty_inter_closedPoints_of_isClosed X
     (Set.singleton_nonempty x).closure isClosed_closure
   obtain ⟨p, hp, hgp, haff⟩ := h g hgc
   obtain ⟨e⟩ := hiso p hp
@@ -253,7 +253,7 @@ theorem exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : 
       (Stacks.NonvanishingPullback.preimage_nonvanishingLocus _ M σ).symm
   have hopen : Stacks.NonvanishingOpen.nonvanishingOpen X (R p₀ hp₀) s =
       sectionOfPoint f p hp ⁻¹ᵁ Stacks.NonvanishingOpen.nonvanishingOpen _ M σ :=
-    nonvanishingOpen_eq_preimage _ _ _ _ _ hs
+    Stacks.AlgebraicGeometry.nonvanishingOpen_eq_preimage _ _ _ _ _ hs
   refine ⟨s, ?_, hopen ▸ haff⟩
   have hgs : g ∈ (Stacks.NonvanishingOpen.nonvanishingOpen X (R p₀ hp₀) s : Set X) := by
     rw [hopen]; exact hgp
@@ -263,7 +263,7 @@ theorem exists_isAmple_of_sections_over_affineSpace (k : Type u) [Field k] {X : 
 
 /-- A point of a fibre product `X ×_S W` lying over a section `a` of `X ⟶ S` is the image of its
 second coordinate under the section `W ⟶ X ×_S W` attached to `a`. -/
-theorem eq_lift_snd_of_fst_mem_range {X W S : Scheme.{u}} (f : X ⟶ S) (q : W ⟶ S) (a : S ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.eq_lift_snd_of_fst_mem_range {X W S : Scheme.{u}} (f : X ⟶ S) (q : W ⟶ S) (a : S ⟶ X)
     (ha : a ≫ f = 𝟙 S) (z : ↥(pullback f q)) (hz : pullback.fst f q z ∈ Set.range a) :
     z = (pullback.lift (f := f) (g := q) (q ≫ a) (𝟙 W) (by simp [ha])) (pullback.snd f q z) := by
   let sec := pullback.lift (f := f) (g := q) (q ≫ a) (𝟙 W) (by simp [ha])
@@ -283,7 +283,7 @@ theorem eq_lift_snd_of_fst_mem_range {X W S : Scheme.{u}} (f : X ⟶ S) (q : W �
 
 /-- A locally quasi-finite morphism carries a non-closed point to a non-closed point: a point in
 the fibre over a closed point is closed, since its specializations lie in that discrete fibre. -/
-theorem isClosed_singleton_of_isClosed_singleton_image {W V : Scheme.{u}} (π : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_singleton_of_isClosed_singleton_image {W V : Scheme.{u}} (π : W ⟶ V)
     [LocallyQuasiFinite π] {w : W} (hw : IsClosed ({π w} : Set V)) : IsClosed ({w} : Set W) := by
   refine closure_subset_iff_isClosed.mp fun w' hw' => ?_
   have hsp : w ⤳ w' := specializes_iff_mem_closure.mpr hw'
@@ -295,7 +295,7 @@ theorem isClosed_singleton_of_isClosed_singleton_image {W V : Scheme.{u}} (π : 
 
 /-- Over an algebraically closed field, two rational points of a scheme locally of finite type
 through the same point agree. -/
-theorem eq_of_comp_eq_id_of_apply_eq {K : Type u} [Field K] [IsAlgClosed K] {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.eq_of_comp_eq_id_of_apply_eq {K : Type u} [Field K] [IsAlgClosed K] {Y : Scheme.{u}}
     (g : Y ⟶ Spec (.of K)) [LocallyOfFiniteType g] (p q : Spec (.of K) ⟶ Y)
     (hp : p ≫ g = 𝟙 _) (hq : q ≫ g = 𝟙 _) (t : Spec (.of K)) (h : p t = q t) : p = q := by
   have ht : t = IsLocalRing.closedPoint K := Subsingleton.elim _ _
@@ -307,32 +307,32 @@ theorem eq_of_comp_eq_id_of_apply_eq {K : Type u} [Field K] [IsAlgClosed K] {Y :
 /-- **The divisor-and-norm argument of [Stacks, Tag 0BF7].** A quasi-compact, irreducible, smooth
 group scheme over an algebraically closed field carries an ample invertible sheaf. See the module
 documentation for the argument. -/
-theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsAlgClosed K]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsAlgClosed K]
     (H : Grp (Over (Spec (.of K)))) [Smooth H.X.hom] [QuasiCompact H.X.hom]
     [IrreducibleSpace H.X.left] :
     ∃ (L : H.X.left.Modules) (hL : Stacks.Ample.IsInvertibleModule H.X.left L),
       @Stacks.Ample.IsAmple H.X.left L hL := by
   let : GrpObj H.X := H.grp
   -- the scheme `H` is a normal variety with factorial local rings
-  have : H.X.left.IsSeparated := isSeparated_of_groupScheme_over_field H
+  have : H.X.left.IsSeparated := Stacks.AlgebraicGeometry.isSeparated_of_groupScheme_over_field H
   have : IsSeparated H.X.hom := by
     have : IsSeparated (H.X.hom ≫ terminal.from (Spec (.of K))) := by
       rw [Subsingleton.elim (H.X.hom ≫ terminal.from _) (terminal.from H.X.left)]
       exact Scheme.IsSeparated.isSeparated_terminal_from
     exact IsSeparated.of_comp H.X.hom (terminal.from _)
-  have : IsNormal H.X.left := isNormal_of_smooth_over_field H.X.hom
+  have : Stacks.AlgebraicGeometry.IsNormal H.X.left := Stacks.AlgebraicGeometry.isNormal_of_smooth_over_field H.X.hom
   have : IsIntegral H.X.left := isIntegral_of_irreducibleSpace_of_isReduced _
   have : IsLocallyNoetherian H.X.left := LocallyOfFiniteType.isLocallyNoetherian H.X.hom
   have : CompactSpace H.X.left := QuasiCompact.compactSpace_of_compactSpace H.X.hom
   have : IsNoetherian H.X.left := ⟨⟩
-  have : IsVariety K H.X.hom := {}
-  have hUFD := uniqueFactorizationMonoid_stalk_of_smooth H.X.hom
+  have : Stacks.AlgebraicGeometry.IsVariety K H.X.hom := {}
+  have hUFD := Stacks.AlgebraicGeometry.uniqueFactorizationMonoid_stalk_of_smooth H.X.hom
   -- the étale chart and the affine open with its divisor
   obtain ⟨x₀⟩ : Nonempty H.X.left := inferInstance
-  obtain ⟨d, V, W, j, π, hj, hW, hπ, hπj⟩ := exists_isFiniteLocallyFree_chart K H.X.hom x₀
+  obtain ⟨d, V, W, j, π, hj, hW, hπ, hπj⟩ := Stacks.AlgebraicGeometry.exists_isFiniteLocallyFree_chart K H.X.hom x₀
   obtain ⟨U, hU, hx₀U, -⟩ := exists_isAffineOpen_mem_and_subset (x := x₀) (U := ⊤) trivial
   obtain ⟨M, hM, s, hs⟩ :=
-    exists_section_nonvanishingLocus_eq_of_isAffineOpen H.X.left hUFD U hU ⟨x₀, hx₀U⟩
+    Stacks.AlgebraicGeometry.exists_section_nonvanishingLocus_eq_of_isAffineOpen H.X.left hUFD U hU ⟨x₀, hx₀U⟩
   -- the family of translates of the divisor, over `H ×_k W`
   let qW : W ⟶ Spec (.of K) := j ≫ H.X.hom
   let qV : V.toScheme ⟶ Spec (.of K) := openAffineSpaceOver K V
@@ -358,7 +358,7 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
       this).1
   -- the norm of the pulled-back canonical section
   let A : (pullback H.X.hom qW).Modules :=
-    (RingedSpaceModuleAdjunction.modulePullback μW.toLRSHom.toShHom).obj M
+    (Stacks.RingedSpaceModuleAdjunction.modulePullback μW.toLRSHom.toShHom).obj M
   let σ : Γ(A, ⊤) := Stacks.NonvanishingPullback.pullbackGlobalSection μW M s
   let Nm := (Stacks.Norm.finiteLocallyFreeNorm F).toMorphismNormMap
   let NA := Stacks.Divisors.normInvertible F Nm A
@@ -390,7 +390,7 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
     exact congrArg Over.Hom.left h3
   have hlam : ∀ (a : Spec (.of K) ⟶ H.X.left) (ha : a ≫ H.X.hom = 𝟙 _),
       pullback.lift (f := H.X.hom) (g := qW) (qW ≫ a) (𝟙 W) (by simp [ha]) ≫ μW =
-        j ≫ (leftTranslationAut H.X (Over.homMk a (by simpa using ha))).hom.left := by
+        j ≫ (Stacks.AlgebraicGeometry.leftTranslationAut H.X (Over.homMk a (by simpa using ha))).hom.left := by
     intro a ha
     let jO : Over.mk qW ⟶ H.X := Over.homMk j rfl
     let s' : Over.mk qW ⟶ PO := Over.homMk (pullback.lift (qW ≫ a) (𝟙 W) (by simp [ha]))
@@ -409,9 +409,9 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
         pullback.snd H.X.hom qW ≫ j = j ≫ 𝟙 _
       rw [pullback.lift_snd_assoc, Category.id_comp, Category.comp_id]
     have h3 : s' ≫ lift a₁ a₂ ≫ μ[H.X] =
-        jO ≫ (leftTranslationAut H.X (Over.homMk a (by simpa using ha))).hom := by
-      change _ = jO ≫ leftTranslation H.X _
-      rw [leftTranslation, Hom.mul_def, ← Category.assoc, comp_lift, h1, h2, ← comp_lift,
+        jO ≫ (Stacks.AlgebraicGeometry.leftTranslationAut H.X (Over.homMk a (by simpa using ha))).hom := by
+      change _ = jO ≫ Stacks.AlgebraicGeometry.leftTranslation H.X _
+      rw [Stacks.AlgebraicGeometry.leftTranslation, Hom.mul_def, ← Category.assoc, comp_lift, h1, h2, ← comp_lift,
         Category.assoc]
     exact congrArg Over.Hom.left h3
   -- `V` has a rational point
@@ -422,12 +422,12 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
   have : Nonempty V.toScheme := ⟨π w₁⟩
   obtain ⟨v₀, -, hv₀⟩ := nonempty_inter_closedPoints (Set.univ_nonempty (α := V.toScheme))
     isClosed_univ.isLocallyClosed
-  refine exists_isAmple_of_sections_over_affineSpace K H.X.hom V NA τ
+  refine Stacks.AlgebraicGeometry.exists_isAmple_of_sections_over_affineSpace K H.X.hom V NA τ
     (pointOfClosedPoint qV v₀ hv₀) (pointOfClosedPoint_comp _ _ _) fun x hx => ?_
   -- a closed point `x`, its left translate, and a rational point of `V` adapted to it
   let a := pointOfClosedPoint H.X.hom x hx
   have ha : a ≫ H.X.hom = 𝟙 _ := pointOfClosedPoint_comp _ _ _
-  let lt := leftTranslationAut H.X (Over.homMk a (by simpa using ha))
+  let lt := Stacks.AlgebraicGeometry.leftTranslationAut H.X (Over.homMk a (by simpa using ha))
   have hlt : IsIso lt.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso lt).hom)
   let W' : Set W := j ⁻¹' (lt.hom.left ⁻¹' (U : Set H.X.left))
   have hW'o : IsOpen W' := (U.isOpen.preimage lt.hom.left.continuous).preimage j.continuous
@@ -477,19 +477,19 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
     have hw : pullback.snd H.X.hom qW z ∈ W' := by
       by_contra h
       exact hvT.2 ⟨_, h, hsnd⟩
-    rw [eq_lift_snd_of_fst_mem_range H.X.hom qW a ha z
+    rw [Stacks.AlgebraicGeometry.eq_lift_snd_of_fst_mem_range H.X.hom qW a ha z
       ⟨H.X.hom x, by rw [hfst]; exact pointOfClosedPoint_apply _ _ _ _⟩,
       ← Scheme.Hom.comp_apply, hlam a ha]
     exact hw
   · -- the nonvanishing locus is contained in a translate of `U`, hence is affine
     obtain ⟨w₀, hw₀⟩ := hvT.1
     have hw₀c : IsClosed ({w₀} : Set W) :=
-      isClosed_singleton_of_isClosed_singleton_image π (by rw [hw₀]; exact hvc)
+      Stacks.AlgebraicGeometry.isClosed_singleton_of_isClosed_singleton_image π (by rw [hw₀]; exact hvc)
     have : LocallyOfFiniteType qW := inferInstance
     let b := pointOfClosedPoint qW w₀ hw₀c
     have hb : b ≫ qW = 𝟙 _ := pointOfClosedPoint_comp _ _ _
     have hbp : b ≫ π = p := by
-      refine eq_of_comp_eq_id_of_apply_eq qV _ _ (by rw [Category.assoc, hπq, hb]) hp
+      refine Stacks.AlgebraicGeometry.eq_of_comp_eq_id_of_apply_eq qV _ _ (by rw [Category.assoc, hπq, hb]) hp
         (H.X.hom x) ?_
       rw [Scheme.Hom.comp_apply, pointOfClosedPoint_apply, hw₀, hpv]
     have hFι : sectionOfPoint H.X.hom b hb ≫ F = sectionOfPoint H.X.hom p hp := by
@@ -511,11 +511,11 @@ theorem exists_isAmple_of_smooth_of_irreducibleSpace (K : Type u) [Field K] [IsA
     have hVaff : IsAffineOpen (ρ.hom.left ⁻¹ᵁ U) := hU.preimage _
     let Sg := sectionOfPoint H.X.hom p hp
     let A' : H.X.left.Modules :=
-      (RingedSpaceModuleAdjunction.modulePullback Sg.toLRSHom.toShHom).obj NA
+      (Stacks.RingedSpaceModuleAdjunction.modulePullback Sg.toLRSHom.toShHom).obj NA
     let σ' := Stacks.NonvanishingPullback.pullbackGlobalSection Sg NA τ
     have heq : Sg ⁻¹ᵁ Stacks.NonvanishingOpen.nonvanishingOpen _ NA τ =
         Stacks.NonvanishingOpen.nonvanishingOpen _ A' σ' :=
-      (nonvanishingOpen_eq_preimage _ _ _ _ _
+      (Stacks.AlgebraicGeometry.nonvanishingOpen_eq_preimage _ _ _ _ _
         (Stacks.NonvanishingPullback.preimage_nonvanishingLocus _ NA τ).symm).symm
     have := Stacks.NonvanishingAffineIntersection.isAffineOpen_inf_nonvanishingOpen A' σ' hVaff
     rwa [← heq, inf_eq_right.mpr hsub] at this

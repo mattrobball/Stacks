@@ -168,7 +168,7 @@ theorem iSup_range_twistHom_ideal_eq_top_of_exists_epi_biproduct_ideal [CompactS
     (h : QuasiSeparatedSpace X ∧ ∀ (J : X.Modules) (j : J ⟶ unitModule X), Mono j →
       J.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} J →
         ∃ (n : ℤ) (ι : Type u) (_ : Finite ι), 0 < n ∧
-          ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
+          ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
             (p : b.pt ⟶ J), Epi p) :
     ∀ (J : X.Modules) (j : J ⟶ unitModule X), Mono j → J.IsQuasicoherent →
       ∀ x : X, (⨆ (n : ℕ) (_ : 1 ≤ n) (m : Γ(J ⊗ tensorPowModule X L (n : ℤ), ⊤)),

@@ -50,6 +50,7 @@ Here `Rf_*` is `Stacks.DerivedFunctor.totalRightDerived` of
 * [Stacks Project, Tag 073G](https://stacks.math.columbia.edu/tag/073G)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderCokernels
@@ -63,9 +64,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategoryB
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DerivedCategoryB
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,13 +77,13 @@ attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjec
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The coherent modules on an algebraic space form a weak Serre subcategory: they contain zero
 and are closed under isomorphisms, kernels, cokernels (Stacks 07UC, through Stacks 01BY) and
 extensions (Stacks 07UC). -/
 theorem isCoherent_isWeakSerreClass (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B S hS F) : (isCoherent.{u, u} B S hS F hF).IsWeakSerreClass where
+    (hF : IsAlgebraicSpace B S hS F) : (CategoryTheory.ObjectProperty.IsWeakSerreClass (isCoherent.{u, u} B S hS F hF)) where
 
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isWeakSerreClass
 
@@ -98,7 +100,7 @@ direct image of a coherent module with proper support, placed in degree zero, li
 `D^b_{Coh}(𝒪_Y)`. -/
 theorem derivedCategoryBBounded_derivedModulePushforward_single (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
@@ -170,7 +172,7 @@ of finite type, with `Y` Noetherian.  Let `E ∈ D^b_{Coh}(𝒪_X)` be such that
 `H^i(E)` is proper over `Y` for all `i`.  Then `Rf_*E ∈ D^b_{Coh}(𝒪_Y)`. -/
 @[stacks 08GK]
 theorem derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : derivedCategoryBBounded (isCoherent.{u, u} B S hS X.obj X.property) E)
@@ -185,8 +187,8 @@ theorem derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport
     rw [DerivedCategory.isLE_iff]
     intro i hi
     exact hb i (by omega)
-  refine (derivedPushforwardBoundedCoherent B S hS f).prop_of_isGE_of_isLE a (b - a).toNat E hGE
-    hLE fun q _ _ => ?_
+  refine (CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE (derivedPushforwardBoundedCoherent B S hS f) a (b - a).toNat E hGE
+    hLE) fun q _ _ => ?_
   exact derivedCategoryBBounded_derivedModulePushforward_single B S hS f hf hY.2.2 hY.1 _
     (hE.2 q) (hsupp q)
 
@@ -198,7 +200,7 @@ only proper over `S` the statement is false; see the module documentation.) -/
 statement fails (the open immersion of one chart P^1 into the projective line with doubled origin \
 over a field, with E = O_X), and Y is what the source's proof, through 08GK, uses"]
 theorem derivedCategoryBPlus_derivedModulePushforward_of_hasProperSupport
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : derivedCategoryBPlus (isCoherent.{u, u} B S hS X.obj X.property) E)
@@ -218,3 +220,4 @@ theorem derivedCategoryBPlus_derivedModulePushforward_of_hasProperSupport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

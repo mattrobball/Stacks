@@ -61,9 +61,10 @@ the graded piece `gr^pH^n`) are properties of that presentation. The filtered co
 -/
 
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open HomologicalComplex StacksDraft.StupidTruncation
+open _root_.HomologicalComplex StacksDraft.StupidTruncation
 
 
 namespace StacksDraft.ExtSpectralSequence
@@ -163,7 +164,7 @@ private noncomputable def towerExtSpectralSequenceFirstPageIso
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
     (M : DerivedCategory C) (F : ℤ ⥤ CochainComplex C ℤ) (p q : ℤ) :
     ((towerExtSpectralSequence M F).page 1).X (p, q) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext M
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext M
         (DerivedCategory.Q.obj
           (CochainComplex.mappingCone (F.map (homOfLE (show -p - 1 ≤ -p by omega)))))
         (p + q)) :=
@@ -174,7 +175,7 @@ private noncomputable def towerExtSpectralSequenceFirstPageIso
 
 section FirstPage
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 open ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K : CochainComplex C ℤ)
@@ -191,9 +192,9 @@ private noncomputable def stupidTruncGEConeIso [HasDerivedCategory.{w} C] (p : �
 
 private noncomputable def extSingleIso [HasDerivedCategory.{w} C]
     (M : DerivedCategory C) (N : C) (p q : ℤ) :
-    AddCommGrpCat.of (DerivedCategory.Ext M ((DerivedCategory.singleFunctor C p).obj N)
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext M ((DerivedCategory.singleFunctor C p).obj N)
       (p + q)) ≅
-    AddCommGrpCat.of (DerivedCategory.Ext M ((DerivedCategory.singleFunctor C 0).obj N) q) :=
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext M ((DerivedCategory.singleFunctor C 0).obj N) q) :=
   (preadditiveCoyoneda.obj (Opposite.op M)).mapIso
     ((shiftFunctorAdd (DerivedCategory C) p q).app _ ≪≫
       (shiftFunctor (DerivedCategory C) q).mapIso
@@ -215,7 +216,7 @@ private noncomputable def extComplexSpectralSequence [HasDerivedCategory.{w} C] 
 private noncomputable def extComplexSpectralSequenceFirstPageIso
     [HasDerivedCategory.{w} C] (M : C) (p q : ℤ) :
     ((extComplexSpectralSequence K M).page 1).X (p, q) ≅
-      AddCommGrpCat.of (Abelian.zExt M (K.X p) q) := by
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt M (K.X p) q) := by
   let A := (DerivedCategory.singleFunctor C 0).obj M
   have hcone (a b : ℤ) (hab : a ≤ b) (ha : a = p) (hb : b = p + 1) :
       DerivedCategory.Q.obj (CochainComplex.mappingCone (stupidTruncGEMapLE K hab)) =
@@ -233,16 +234,16 @@ end FirstPage
 section AbutmentFiltration
 
 set_option backward.isDefEq.respectTransparency false
-open HomologicalComplex
+open _root_.HomologicalComplex
 open ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 private lemma isZero_ext_of_isLE_of_isGE (M N : DerivedCategory C) (a b n : ℤ)
     [M.IsLE a] [N.IsGE b] (h : n + a < b) :
-    IsZero (AddCommGrpCat.of (DerivedCategory.Ext M N n)) := by
+    IsZero (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext M N n)) := by
   have := DerivedCategory.TStructure.t.isGE_shift N b n (b - n) (by omega)
-  have : Subsingleton (DerivedCategory.Ext M N n) :=
+  have : Subsingleton (CategoryTheory.DerivedCategory.Ext M N n) :=
     subsingleton_of_forall_eq 0 (fun f ↦
       DerivedCategory.TStructure.t.zero f a (b - n) (by omega))
   exact AddCommGrpCat.isZero_of_subsingleton _
@@ -250,7 +251,7 @@ private lemma isZero_ext_of_isLE_of_isGE (M N : DerivedCategory C) (a b n : ℤ)
 /-- The filtration on derived Hom induced by the inclusions of stupid truncations. -/
 @[expose] public noncomputable def hyperExtFiltration (K : CochainComplex C ℤ) (M : C)
     (p n : ℤ) :
-    Subobject (AddCommGrpCat.of (DerivedCategory.Ext
+    Subobject (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor C 0).obj M) (DerivedCategory.Q.obj K) n)) :=
   imageSubobject ((preadditiveCoyoneda.obj
     (Opposite.op ((DerivedCategory.singleFunctor C 0).obj M))).map
@@ -258,7 +259,7 @@ private lemma isZero_ext_of_isLE_of_isGE (M N : DerivedCategory C) (a b n : ℤ)
 
 /-- `hyperExtFiltration`, under its original file-local name. -/
 private noncomputable def extComplexFiltration (K : CochainComplex C ℤ) (M : C) (p n : ℤ) :
-    Subobject (AddCommGrpCat.of (DerivedCategory.Ext
+    Subobject (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor C 0).obj M) (DerivedCategory.Q.obj K) n)) :=
   hyperExtFiltration K M p n
 
@@ -294,10 +295,10 @@ private lemma extComplexFiltration_eq_bot (K : CochainComplex C ℤ) (M : C) (p 
   have heq := hzero.eq_of_src ((preadditiveCoyoneda.obj
     (Opposite.op ((DerivedCategory.singleFunctor C 0).obj M))).map
       ((DerivedCategory.Q.map (ιStupidTrunc K (embeddingUpIntGE p)))⟦n⟧')) 0
-  simpa only [heq] using (imageSubobject_zero (A := AddCommGrpCat.of (DerivedCategory.Ext
+  simpa only [heq] using (imageSubobject_zero (A := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
     ((DerivedCategory.singleFunctor C 0).obj M)
     (DerivedCategory.Q.obj (K.stupidTrunc (embeddingUpIntGE p))) n))
-    (B := AddCommGrpCat.of (DerivedCategory.Ext
+    (B := AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor C 0).obj M) (DerivedCategory.Q.obj K) n)))
 
 /-- For a bounded below complex the filtration
@@ -615,10 +616,10 @@ public theorem exists_ext_complex_spectralSequence
     (hK : ∃ a : ℤ, K.IsStrictlyGE a) :
     ∃ (E : CohomologicalSpectralSequence AddCommGrpCat.{w} 1)
       (_e₁ : ∀ i j : ℤ, (E.page 1).X (i, j) ≅
-        AddCommGrpCat.of (Abelian.zExt.{u, v, w} M (K.X i) j))
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M (K.X i) j))
       (G : ∀ _p n : ℤ, Subobject
         (AddCommGrpCat.of
-          (DerivedCategory.Ext.{u, v, w}
+          (CategoryTheory.DerivedCategory.Ext.{u, v, w}
             ((DerivedCategory.singleFunctor.{w, v, u} C 0).obj M)
             (DerivedCategory.Q.obj K) n)))
       (hG : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n),
@@ -664,7 +665,7 @@ public theorem exists_ext_homology_spectralSequence_of_data
     [HasDerivedCategory.{w} C] (M : C) (K : DerivedCategory.Plus C) :
     ∃ T : FilteredObject (CochainComplex AddCommGrpCat.{w} ℤ) ℤᵒᵖ,
       (∀ n : ℤ, Nonempty (T.X.homology n ≅
-        AddCommGrpCat.of (DerivedCategory.Ext.{u, v, w}
+        AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext.{u, v, w}
           ((DerivedCategory.singleFunctor.{w, v, u} C 0).obj M)
           (DerivedCategory.Plus.ι.{w, v, u}.obj K) n))) ∧
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (T.X.X n))
@@ -682,7 +683,7 @@ public theorem exists_ext_homology_spectralSequence_of_data
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ i j : ℤ, Nonempty ((E.page 2 zero_le_two).X (i, j) ≅
-          AddCommGrpCat.of (Abelian.zExt.{u, v, w} M
+          AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M
             ((DerivedCategory.homologyFunctor.{w, v, u} C j).obj
               (DerivedCategory.Plus.ι.{w, v, u}.obj K)) i))) ∧
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
@@ -729,19 +730,19 @@ public theorem exists_ext_homology_spectralSequence_of_data
       (DerivedCategory.homologyFunctor C q).obj (DerivedCategory.Plus.ι.obj K) :=
     fun q => ((DerivedCategory.homologyFunctorFactors C q).app L.obj).symm ≪≫
       (DerivedCategory.homologyFunctor C q).mapIso (DerivedCategory.Plus.ι.mapIso eJ)
-  refine ⟨B.totalFiltration₂, fun n => ?_, fun Fil hFil Z hZ D hD FH hFH => ?_⟩
+  refine ⟨(HomologicalComplex₂.totalFiltration₂ B), fun n => ?_, fun Fil hFil Z hZ D hD FH hFH => ?_⟩
   · obtain ⟨e⟩ := h3 n
     exact ⟨e ≪≫ (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{w} n).mapIso
       (F.rightDerivedFunctorPlus.mapIso eJ) ≪≫ rightDerivedSmallCoyonedaHomologyIso M K n⟩
   · obtain ⟨E, e, -, hδ, -, -, -⟩ :=
-      CochainComplex.exists_cohomologicalSpectralSequence B.totalFiltration₂ Fil hFil Z hZ D hD
-    obtain ⟨-, -, hE2⟩ := B.exists_iso_pages_totalFiltration₂ Fil hFil Z hZ D hD E e hδ
+      CochainComplex.exists_cohomologicalSpectralSequence (HomologicalComplex₂.totalFiltration₂ B) Fil hFil Z hZ D hD
+    obtain ⟨-, -, hE2⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ B Fil hFil Z hZ D hD E e hδ)
     obtain ⟨c₁, c₂, c₃, c₄, -⟩ :=
-      B.isBounded_and_converges_totalFiltration₂ hfin Fil hFil Z hZ D hD FH hFH E e
+      (HomologicalComplex₂.isBounded_and_converges_totalFiltration₂ B hfin Fil hFil Z hZ D hD FH hFH E e)
     refine ⟨E, e, fun i j => ?_, c₁, c₂, c₃, c₄⟩
     obtain ⟨e₂⟩ := hE2 i j
     obtain ⟨e₂'⟩ := h2 i j
-    exact ⟨e₂ ≪≫ e₂' ≪≫ (F.rightDerivedPlus i).mapIso (eH j) ≪≫
+    exact ⟨e₂ ≪≫ e₂' ≪≫ ((CategoryTheory.Functor.rightDerivedPlus F i)).mapIso (eH j) ≪≫
       rightDerivedSmallCoyonedaIso M _ i⟩
 
 /-- **Stacks 0AVH.** For `M` in an abelian category with enough injectives and `K` in its bounded
@@ -791,15 +792,15 @@ public theorem exists_ext_homology_spectralSequence
       (filteredE₂Iso : ∀ i j : ℤ,
         cokernel (Subobject.ofLE _ _
             (inf_le_right : D 2 i (i + j) ⊓ Z 2 i (i + j) ≤ Z 2 i (i + j))) ≅
-          AddCommGrpCat.of (Abelian.zExt.{u, v, w} M
+          AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M
             ((DerivedCategory.homologyFunctor.{w, v, u} C j).obj
               (DerivedCategory.Plus.ι.{w, v, u}.obj K)) i))
       (e₂ : ∀ i j : ℤ, (E.page 2 zero_le_two).X (i, j) ≅
-        AddCommGrpCat.of (Abelian.zExt.{u, v, w} M
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M
           ((DerivedCategory.homologyFunctor.{w, v, u} C j).obj
             (DerivedCategory.Plus.ι.{w, v, u}.obj K)) i))
       (_abutmentIso : ∀ n : ℤ, T.X.homology n ≅
-        AddCommGrpCat.of (DerivedCategory.Ext.{u, v, w}
+        AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext.{u, v, w}
           ((DerivedCategory.singleFunctor.{w, v, u} C 0).obj M)
           (DerivedCategory.Plus.ι.{w, v, u}.obj K) n)),
       (∀ i j : ℤ, (e₂ i j).hom =
@@ -860,7 +861,7 @@ public theorem exists_ext_homology_spectralSequence
     fun q => ((DerivedCategory.homologyFunctorFactors C q).app L.obj).symm ≪≫
       (DerivedCategory.homologyFunctor C q).mapIso (DerivedCategory.Plus.ι.mapIso eJ)
   -- the filtered complex `Tot(Hom(M, I))` and the data of [Stacks, Tag 012M] attached to it
-  let T := B.totalFiltration₂
+  let T := (HomologicalComplex₂.totalFiltration₂ B)
   let Fil : ∀ (_p n : ℤ), Subobject (T.X.X n) :=
     fun p n => Subobject.mk ((T.filtration.ι.app (op p)).f n)
   let Z : ∀ (_r _p n : ℤ), Subobject (T.X.X n) := fun r p n =>
@@ -883,18 +884,18 @@ public theorem exists_ext_homology_spectralSequence
     fun _ _ => rfl
   obtain ⟨E, e, -, hδ, -, -, -⟩ :=
     CochainComplex.exists_cohomologicalSpectralSequence T Fil hFil Z hZ D hD
-  obtain ⟨-, -, hE2⟩ := B.exists_iso_pages_totalFiltration₂ Fil hFil Z hZ D hD E e hδ
+  obtain ⟨-, -, hE2⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ B Fil hFil Z hZ D hD E e hδ)
   obtain ⟨c₁, c₂, c₃, c₄, -⟩ :=
-    B.isBounded_and_converges_totalFiltration₂ hfin Fil hFil Z hZ D hD FH hFH E e
+    (HomologicalComplex₂.isBounded_and_converges_totalFiltration₂ B hfin Fil hFil Z hZ D hD FH hFH E e)
   -- the canonical page-`2` subquotient is `Extⁱ(M, Hʲ(K))`
   obtain ⟨fE₂, -⟩ : ∃ _fE₂ : ∀ i j : ℤ,
       cokernel (Subobject.ofLE _ _
           (inf_le_right : D 2 i (i + j) ⊓ Z 2 i (i + j) ≤ Z 2 i (i + j))) ≅
-        AddCommGrpCat.of (Abelian.zExt.{u, v, w} M
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M
           ((DerivedCategory.homologyFunctor.{w, v, u} C j).obj
             (DerivedCategory.Plus.ι.{w, v, u}.obj K)) i), True :=
     ⟨fun i j => (e 2 i j (i + j) zero_le_two rfl).symm ≪≫ Classical.choice (hE2 i j) ≪≫
-      Classical.choice (h2 i j) ≪≫ (F.rightDerivedPlus i).mapIso (eH j) ≪≫
+      Classical.choice (h2 i j) ≪≫ ((CategoryTheory.Functor.rightDerivedPlus F i)).mapIso (eH j) ≪≫
       rightDerivedSmallCoyonedaIso M _ i, trivial⟩
   refine ⟨T, Fil, hFil, Z, hZ, D, hD, FH, hFH, E, e, fE₂,
     fun i j => e 2 i j (i + j) zero_le_two rfl ≪≫ fE₂ i j,
@@ -916,8 +917,9 @@ public theorem exists_ext_homology_spectralSequence
     rcases hij with hij | hij
     · exact absurd (ha hz) (by omega)
     · exact absurd (hb' hz) (by omega)
-  exact E.isZero_page_of_le le_rfl (i, n - i) h0 r hr hr
+  exact (CategoryTheory.SpectralSequence.isZero_page_of_le E le_rfl (i, n - i) h0 r hr hr)
 
 end HomologyPage
 
 end StacksDraft.ExtSpectralSequence
+end Stacks

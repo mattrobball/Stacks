@@ -58,10 +58,11 @@ cartesian square produces them, and the result is transported to the third along
 * [Stacks Project, Tag 06E4](https://stacks.math.columbia.edu/tag/06E4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -74,6 +75,7 @@ local instance (priority := high) hasPullback_presheaf_unibranchArrowsTensorSqua
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-- Contracting along a ring isomorphism carries minimal primes to minimal primes. -/
 private theorem mapsTo_comap_minimalPrimes_ringEquiv {A A' : Type*} [CommRing A] [CommRing A']
@@ -106,7 +108,7 @@ theorem map_comap_comp_ringEquiv {A A' P : Type*} [CommRing A] [CommRing A'] [Co
   rw [← Ideal.comap_comap, ← Ideal.map_map,
     Ideal.map_comap_of_surjective e.toRingHom e.surjective]
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The kernel of a local homomorphism to a field is the maximal ideal. -/
@@ -172,7 +174,7 @@ theorem minimalPrimesSplitAtIdentityArrow_of_isAlgClosed (G : GroupoidInAlgebrai
       CommRingCat.ofHom (Space.etaleLocalRingMap G.arrows.property G.target.hom y₂)).hom).toAlgebra
   obtain ⟨φ, hφl, hφr, hφw⟩ : ∃ φ : Space.etaleLocalRing C S hS G.arrows.obj y₁ ⊗[
         Space.etaleLocalRing C S hS G.objects.obj w₀] Space.etaleLocalRing C S hS G.arrows.obj y₂
-        →+* Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) x',
+        →+* Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) x',
       φ.comp (Algebra.TensorProduct.includeLeft :
           Space.etaleLocalRing C S hS G.arrows.obj y₁ →ₐ[
             Space.etaleLocalRing C S hS G.objects.obj w₀] _).toRingHom =
@@ -190,7 +192,7 @@ theorem minimalPrimesSplitAtIdentityArrow_of_isAlgClosed (G : GroupoidInAlgebrai
   have := Space.strictlyHenselianLocalRing_etaleLocalRing C S hS G.arrows.obj
     G.arrows.property y₂
   have := Space.strictlyHenselianLocalRing_etaleLocalRing C S hS
-    (pullback G.source.hom G.target.hom) (isAlgebraicSpace_composablePairs G) x'
+    (Limits.pullback G.source.hom G.target.hom) (isAlgebraicSpace_composablePairs G) x'
   -- the two residue maps, carried by the identity section
   let resA : Space.etaleLocalRing C S hS G.arrows.obj y₁ →ₐ[
       Space.etaleLocalRing C S hS G.objects.obj w₀] Space.etaleLocalRing C S hS G.objects.obj w₀ :=
@@ -262,8 +264,8 @@ theorem minimalPrimesSplitAtIdentityArrow_of_isAlgClosed (G : GroupoidInAlgebrai
 
 section Restriction
 
-variable (C) (hS) {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-  (structureMap : Spec (.of k) ⟶ S) (G : GroupoidInAlgebraicSpaces C S hS B)
+variable (C) (hS) {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
 /-- **Tag 06DU at the identity arrows of an algebraically closed restriction.** Let `G` be a
@@ -273,17 +275,18 @@ along `k → k'`, the étale local rings of the arrow space at the identity arro
 geometric point and of its space of composable pairs at the pair of identity arrows satisfy
 [Stacks Project, Tag 06DU]. -/
 theorem minimalPrimesSplitAtIdentityArrow_restriction {k' : Type u} [Field k']
-    (alg' : IsAlgClosed k') (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (alg' : IsAlgClosed k') (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     MinimalPrimesSplitAtIdentityArrow (extensionRestriction C hS hk structureMap G hU hk' i)
       (extensionTautologicalGeometricPoint C hS hk structureMap G hU alg' hk' i) := by
   exact minimalPrimesSplitAtIdentityArrow_of_isAlgClosed _ _ fun w =>
     ⟨Space.isField_etaleLocalRing_fieldSpace C hS hk'
-        (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w,
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w,
       Space.isAlgClosed_etaleLocalRing_fieldSpace C hS hk'
-        (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w⟩
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w⟩
 
 end Restriction
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

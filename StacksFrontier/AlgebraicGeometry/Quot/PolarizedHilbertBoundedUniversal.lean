@@ -88,11 +88,13 @@ them.
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -105,11 +107,11 @@ morphism: the two structure morphisms to the terminal object agree, so the squar
 slice is the square of its underlying lift. -/
 theorem isHomLift_sliceAtTerminal {p : 𝒮 ⥤ C} (hT : IsTerminal T) {x y : 𝒮} {V W : Over T}
     (v : V ⟶ W) (φ : x ⟶ y) (hv : p.IsHomLift v.left φ) :
-    (p.sliceAtTerminal hT).IsHomLift v φ := by
+    ((sliceAtTerminal p hT)).IsHomLift v φ := by
   have := hv
   refine IsHomLift.of_fac' _ v φ
-    (p.sliceAtTerminal_obj_eq hT (IsHomLift.domain_eq p v.left φ))
-    (p.sliceAtTerminal_obj_eq hT (IsHomLift.codomain_eq p v.left φ)) ?_
+    ((sliceAtTerminal_obj_eq p hT (IsHomLift.domain_eq p v.left φ)))
+    ((sliceAtTerminal_obj_eq p hT (IsHomLift.codomain_eq p v.left φ))) ?_
   apply Over.OverMorphism.ext
   rw [Over.comp_left, Over.comp_left, Over.eqToHom_left, Over.eqToHom_left,
     sliceAtTerminal_map_left]
@@ -129,10 +131,11 @@ theorem isHomLift_eqToHom_map_eqToHom {p : 𝒮 ⥤ C} {x y : 𝒮} (φ : x ⟶ 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **Stacks 0E96, from the universal family of `Hilb^P_{ℙⁿ_ℤ/ℤ}`.** Let `n ∈ ℕ`, let `P ∈ ℚ[t]`
 and let `T ⊆ |𝒫olarized|` be a set of points each represented over a field by a polarized proper
@@ -161,10 +164,10 @@ theorem noetherianSpace_of_isHilbertPolarizedPoint_of_universalFamily
       (yoneda.obj U₀ ⋙ uliftFunctor.{u + 1} ≅
         (BigFppfOver.toScheme B S hS).op ⋙ ProjectiveQuot.hilbertFunctor.{u} n 1 P) →
       ∃ x₀ : PolarizedFamily B, ∃ _ : x₀.base = U₀.left,
-        ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ Spec (.of k))
-          {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U))
-          [IsClosedImmersion i]
-          (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+        ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ AlgebraicGeometry.Spec (.of k))
+          {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U))
+          [AlgebraicGeometry.IsClosedImmersion i]
+          (hfl : AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
           (hfp : FinitePresentation
             (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))),
           (∀ d : ℤ, (polarizedHilbertFunction (hilbertPolarizedFamily n U i hfl hfp) k e d : ℚ) =
@@ -184,8 +187,8 @@ theorem noetherianSpace_of_isHilbertPolarizedPoint_of_universalFamily
     (polarizedClassifyingMap B hS hT U₀ x₀ hx₀) ?_ T hTP
   intro U k _ e Z i _ hfl hfp hP
   obtain ⟨ψ⟩ := hmod U k e i hfl hfp hP
-  have hk : B.Contains (Spec (CommRingCat.of k)) := by
-    have hU : (B.inclusion.obj U).size < B.cutoff := U.property
+  have hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) := by
+    have hU : (AlgebraicGeometry.Scheme.size (B.inclusion.obj U)) < B.cutoff := U.property
     rwa [Scheme.size_congr e] at hU
   let f : B.obj hk ⟶ U := ObjectProperty.homMk e.inv
   obtain ⟨w, χ, hχ⟩ := polarizedProjection_existsLift_unconditional f
@@ -200,9 +203,10 @@ theorem noetherianSpace_of_isHilbertPolarizedPoint_of_universalFamily
               (eqToHom hw.symm ≫ (polarizedProjection B).map (χ ≫ ψ) ≫ eqToHom hx₀)
               (hT.hom_ext _ _) }, ?_⟩
   exact (nonempty_hom_polarizedClassifyingMap_obj B hS hT U₀ x₀ hx₀ _ (χ ≫ ψ)
-    (Functor.isHomLift_sliceAtTerminal hT _ (χ ≫ ψ)
-      (Functor.isHomLift_eqToHom_map_eqToHom (χ ≫ ψ) hw hx₀))).map fun a => a ≫ χ
+    (CategoryTheory.Functor.isHomLift_sliceAtTerminal hT _ (χ ≫ ψ)
+      (CategoryTheory.Functor.isHomLift_eqToHom_map_eqToHom (χ ≫ ψ) hw hx₀))).map fun a => a ≫ χ
 
 end AlgebraicGeometry
 
 end
+end Stacks

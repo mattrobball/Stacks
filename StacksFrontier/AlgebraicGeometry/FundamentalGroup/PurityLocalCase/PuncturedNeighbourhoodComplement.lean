@@ -60,26 +60,28 @@ primes of `A` avoiding `f`.
 * [Stacks Project, Tag 00KZ](https://stacks.math.columbia.edu/tag/00KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of an open subscheme `V` lies in the image of a smaller open `W` exactly when it lies
 in `W`. -/
-theorem mem_opensRange_homOfLE {X : Scheme.{u}} {W V : X.Opens} (h : W ≤ V) (x : V.toScheme) :
+theorem mem_opensRange_homOfLE {X : AlgebraicGeometry.Scheme.{u}} {W V : X.Opens} (h : W ≤ V) (x : V.toScheme) :
     x ∈ (X.homOfLE h).opensRange ↔ x.val ∈ W := by
   constructor
   · rintro ⟨y, hy⟩
     have hxy : x.val = y.val := by
       rw [← hy]
-      exact Scheme.homOfLE_apply h y
+      exact AlgebraicGeometry.Scheme.homOfLE_apply h y
     exact hxy.symm ▸ y.property
   · intro hx
-    exact ⟨⟨x.val, hx⟩, Subtype.ext (Scheme.homOfLE_apply h ⟨x.val, hx⟩)⟩
+    exact ⟨⟨x.val, hx⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply h ⟨x.val, hx⟩)⟩
 
 /-- A prime of `A` that does not contain `g` and is maximal among the primes not containing `g`
 is the contraction of a maximal ideal of `A_g`, namely of its own image there. -/
@@ -267,3 +269,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

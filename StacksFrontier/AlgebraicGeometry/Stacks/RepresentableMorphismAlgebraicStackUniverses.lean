@@ -33,29 +33,31 @@ inverse equivalence.
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u v
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A locally small category fibred in groupoids over the big fppf site, with its hom-sets
 shrunk to the universe of the site. -/
-def shrinkHomsCFG (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
+def shrinkHomsCFG (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
     [LocallySmall.{u} 𝒳.val.obj] :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
       (ShrinkHoms.inverse 𝒳.val.obj ⋙ 𝒳.val.p))
     (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
       (StacksRepresentableCFG.shrinkHomsEquivalenceOver.{u} 𝒳.val.p).symm
       𝒳.isFiberedInGroupoids)
 
 /-- The 1-morphism induced on the categories with shrunk hom-sets. -/
-def shrinkHomsHom {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+def shrinkHomsHom {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] [LocallySmall.{u} 𝒴.val.obj] (j : 𝒳 ⟶ 𝒴) :
     shrinkHomsCFG B S hS 𝒳 ⟶ shrinkHomsCFG B S hS 𝒴 :=
   Bicategory.InducedBicategory.mkHom
@@ -70,13 +72,13 @@ def shrinkHomsHom {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFp
         rw [h, j.hom.w] }
 
 /-- The inverse of the shrinking equivalence, as a based functor. -/
-def shrinkHomsInverse (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
+def shrinkHomsInverse (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
     [LocallySmall.{u} 𝒳.val.obj] : (shrinkHomsCFG B S hS 𝒳).val ⥤ᵇ 𝒳.val where
   toFunctor := ShrinkHoms.inverse 𝒳.val.obj
   w := rfl
 
 /-- The underlying functor of `shrinkHomsInverse` is an equivalence of categories. -/
-instance (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
+instance (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
     [LocallySmall.{u} 𝒳.val.obj] : (shrinkHomsInverse B S hS 𝒳).toFunctor.IsEquivalence :=
   inferInstanceAs (ShrinkHoms.inverse 𝒳.val.obj).IsEquivalence
 
@@ -87,3 +89,4 @@ of `StacksFrontier.AlgebraicGeometry.Stacks.RepresentableMorphismAlgebraicStackH
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

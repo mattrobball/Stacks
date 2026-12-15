@@ -64,7 +64,7 @@ variable {V W : Scheme.{u}}
 /-- **The order of vanishing is an isomorphism invariant.** For an isomorphism `φ : V ≅ W` of
 locally Noetherian integral schemes, the order of vanishing at `φ z` of the rational function
 transported along `φ` equals the order of vanishing of the original rational function at `z`. -/
-theorem ord_functionFieldRingEquivOfIso (φ : V ≅ W) [IsIntegral V] [IsIntegral W]
+theorem ord_functionFieldRingEquivOfIso (φ : V ≅ W) [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W]
     [IsLocallyNoetherian V] [IsLocallyNoetherian W] (f : V.functionField) (z : V) :
     W.ord (functionFieldRingEquivOfIso φ f) (φ.hom.base z) = V.ord f z := by
   have hcoh : coheight (φ.hom.base z) = coheight z := coheight_eq_of_isOpenImmersion φ.hom

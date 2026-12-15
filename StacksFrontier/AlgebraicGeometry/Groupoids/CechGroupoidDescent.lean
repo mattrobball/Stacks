@@ -63,20 +63,22 @@ equivalence of categories is not proved here.
 * [Stacks Project, Tag 0APF](https://stacks.math.columbia.edu/tag/0APF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentData
 
-variable {S X : Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
-  {T T' : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
+  {T T' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The inverse gluing action commutes with precomposition in the test object. -/
 lemma comp_actInv (t : T' ⟶ T) (x : T ⟶ X) (v : T ⟶ (D.obj ()).left)
@@ -104,7 +106,7 @@ lemma actInv_act (v : T ⟶ (D.obj ()).left) (x : T ⟶ X)
 
 end DescentData
 
-variable {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
 
 /-! ### The scheme of a descent datum, read over the base -/
 
@@ -668,3 +670,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

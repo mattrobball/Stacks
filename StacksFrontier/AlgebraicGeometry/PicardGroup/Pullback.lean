@@ -83,7 +83,7 @@ in a `rw` and are solved by matching.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 
 universe u
 
@@ -96,7 +96,7 @@ noncomputable abbrev schemeTensor (X : Scheme.{u})
     SheafOfModules.{u} (structureSheafRing X.toRingedSpace) :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
     Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-      (X.ringCatIsSheaf)⟩).obj (M)).obj (N))
+      ((AlgebraicGeometry.Scheme.ringCatIsSheaf X))⟩).obj (M)).obj (N))
 
 variable {X Y Z : Scheme.{u}}
 
@@ -105,10 +105,10 @@ The pullback is invertible by Stacks Tag 0B8L. -/
 @[ega "0 5.4.8" "partial"]
 noncomputable def pullbackPicardClass (φ : X ⟶ Y)
     (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L) :
-    Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf :=
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L) :
+    Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) :=
   haveI := hL
-  Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf
+  Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
     ((modulePullback φ.toLRSHom.toShHom).obj L)
     (Stacks.RingedSpace.modulePullback_isInvertible _ L)
 
@@ -116,66 +116,66 @@ noncomputable def pullbackPicardClass (φ : X ⟶ Y)
 Tag 01CT, with the invertibility hypotheses explicit. -/
 theorem isInvertible_schemeTensor (X : Scheme.{u})
     (M N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N) :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf (schemeTensor X M N) :=
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N) :
+    Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X M N) :=
   have := hM
   have := hN
-  Stacks.SheafOfModules.tensorProduct_isInvertible X.presheaf X.ringCatIsSheaf M N
+  Stacks.SheafOfModules.tensorProduct_isInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M N
 
 /-- The pullback class of `L` along `φ` is the Picard class of `φ^*L`, for any proof `h` that
 `φ^*L` is invertible. -/
 theorem pullbackPicardClass_eq_picardClass (φ : X ⟶ Y)
     (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (h : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (h : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       ((modulePullback φ.toLRSHom.toShHom).obj L)) :
     pullbackPicardClass φ L hL =
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
         ((modulePullback φ.toLRSHom.toShHom).obj L) h :=
   rfl
 
 /-- **The pullback class vanishes exactly when the pullback is trivial.** -/
 theorem pullbackPicardClass_eq_zero_iff (φ : X ⟶ Y)
     (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L) :
     pullbackPicardClass φ L hL = 0 ↔
-      Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
         ((modulePullback φ.toLRSHom.toShHom).obj L) :=
-  Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf X.ringCatIsSheaf _ _
+  Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _
 
 /-- **Isomorphic invertible modules have the same pullback class.** -/
 theorem pullbackPicardClass_congr (φ : X ⟶ Y)
     (L N : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N)
     (e : L ≅ N) : pullbackPicardClass φ L hL = pullbackPicardClass φ N hN :=
-  (X.picardClass_eq_iff _ _ _ _).mpr
+  ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ _ _ _)).mpr
     ⟨(modulePullback φ.toLRSHom.toShHom).mapIso e⟩
 
 /-- **The pullback class of a composite is the pullback class of the pullback.** -/
 theorem pullbackPicardClass_comp (φ : X ⟶ Y) (ψ : Y ⟶ Z)
     (L : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatIsSheaf L)
-    (h : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf
+    (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Z) L)
+    (h : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       ((modulePullback ψ.toLRSHom.toShHom).obj L)) :
     pullbackPicardClass (φ ≫ ψ) L hL =
       pullbackPicardClass φ ((modulePullback ψ.toLRSHom.toShHom).obj L) h :=
-  (X.picardClass_eq_iff _ _ _ _).mpr
+  ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ _ _ _)).mpr
     ⟨(RingedSpaceModuleAdjunction.modulePullbackComp φ.toLRSHom.toShHom
       ψ.toLRSHom.toShHom).app L⟩
 
 /-- **The pullback class along the identity is the Picard class.** -/
 theorem pullbackPicardClass_id (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M) :
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M) :
     pullbackPicardClass (𝟙 X) M hM =
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf M hM :=
-  (X.picardClass_eq_iff _ _ _ _).mpr
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M hM :=
+  ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ _ _ _)).mpr
     ⟨(RingedSpaceModuleAdjunction.modulePullbackId X.toRingedSpace).app M⟩
 
 /-- **The pullback class of the structure sheaf vanishes.** -/
 theorem pullbackPicardClass_unit (φ : X ⟶ Y)
-    (h : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf
+    (h : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))) :
     pullbackPicardClass φ (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) h = 0 := by
   rw [pullbackPicardClass_eq_zero_iff]
@@ -184,9 +184,9 @@ theorem pullbackPicardClass_unit (φ : X ⟶ Y)
 /-- **The pullback class is additive for the tensor product sheaf**, by Stacks Tag 01CD. -/
 theorem pullbackPicardClass_tensorSheaf (φ : X ⟶ Y)
     (L N : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N)
-    (hLN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N)
+    (hLN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       (schemeTensor Y L N)) :
     pullbackPicardClass φ (schemeTensor Y L N) hLN =
       pullbackPicardClass φ L hL + pullbackPicardClass φ N hN := by
@@ -195,10 +195,10 @@ theorem pullbackPicardClass_tensorSheaf (φ : X ⟶ Y)
   have := hLN
   have hpL := Stacks.RingedSpace.modulePullback_isInvertible φ.toLRSHom.toShHom L
   have hpN := Stacks.RingedSpace.modulePullback_isInvertible φ.toLRSHom.toShHom N
-  have htens : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+  have htens : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       (schemeTensor X ((modulePullback φ.toLRSHom.toShHom).obj L)
         ((modulePullback φ.toLRSHom.toShHom).obj N)) :=
-    Stacks.SheafOfModules.tensorProduct_isInvertible X.presheaf X.ringCatIsSheaf _ _
+    Stacks.SheafOfModules.tensorProduct_isInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _
   have e : (modulePullback φ.toLRSHom.toShHom).obj (schemeTensor Y L N) ≅
       schemeTensor X ((modulePullback φ.toLRSHom.toShHom).obj L)
         ((modulePullback φ.toLRSHom.toShHom).obj N) :=
@@ -208,38 +208,38 @@ theorem pullbackPicardClass_tensorSheaf (φ : X ⟶ Y)
           (schemeTensor Y L N)),
     pullbackPicardClass_eq_picardClass φ L hL hpL,
     pullbackPicardClass_eq_picardClass φ N hN hpN,
-    Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf X.ringCatIsSheaf _ _ hpL hpN htens]
-  exact (X.picardClass_eq_iff _ _ _ _).mpr ⟨e⟩
+    Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ hpL hpN htens]
+  exact ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ _ _ _)).mpr ⟨e⟩
 
 /-- **If the tensor product of two invertible modules is trivial, their Picard classes are
 negatives of one another.** -/
 theorem picardClass_eq_neg_of_isTrivial_tensorSheaf (X : Scheme.{u})
     (L N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hLN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf (schemeTensor X L N))
-    (h : Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf (schemeTensor X L N)) :
-    Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf N hN =
-      -Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf L hL := by
-  have key : Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf N hN +
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf L hL = 0 := by
-    rw [add_comm, Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf X.ringCatIsSheaf L N
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hLN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X L N))
+    (h : Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X L N)) :
+    Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N hN =
+      -Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL := by
+  have key : Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N hN +
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL = 0 := by
+    rw [add_comm, Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L N
       hL hN hLN]
-    exact (Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf X.ringCatIsSheaf _ hLN).mpr h
+    exact (Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ hLN).mpr h
   exact eq_neg_of_add_eq_zero_left key
 
 /-- **If the tensor product of two invertible modules is trivial, their pullback classes are
 negatives of one another.** -/
 theorem pullbackPicardClass_eq_neg_of_isTrivial_tensorSheaf (φ : X ⟶ Y)
     (L N : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N)
-    (hLN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf (schemeTensor Y L N))
-    (h : Stacks.SheafOfModules.IsTrivial Y.presheaf Y.ringCatIsSheaf (schemeTensor Y L N)) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N)
+    (hLN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) (schemeTensor Y L N))
+    (h : Stacks.SheafOfModules.IsTrivial Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) (schemeTensor Y L N)) :
     pullbackPicardClass φ N hN = -pullbackPicardClass φ L hL := by
-  have hu : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf
+  have hu : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) :=
-    Stacks.SheafOfModules.isInvertible_unit Y.presheaf Y.ringCatIsSheaf
+    Stacks.SheafOfModules.isInvertible_unit Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
   have key : pullbackPicardClass φ N hN + pullbackPicardClass φ L hL = 0 := by
     rw [add_comm, ← pullbackPicardClass_tensorSheaf φ L N hL hN hLN,
       pullbackPicardClass_congr φ (schemeTensor Y L N)
@@ -255,72 +255,72 @@ tensor products. -/
 /-- A three-fold left-nested tensor product of invertible modules is invertible. -/
 theorem isInvertible_schemeTensor₃ (X : Scheme.{u})
     (M N P : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf P) :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P) :
+    Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       (schemeTensor X (schemeTensor X M N) P) :=
   isInvertible_schemeTensor X _ P (isInvertible_schemeTensor X M N hM hN) hP
 
 /-- A four-fold left-nested tensor product of invertible modules is invertible. -/
 theorem isInvertible_schemeTensor₄ (X : Scheme.{u})
     (M N P Q : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf P)
-    (hQ : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf Q) :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P)
+    (hQ : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) Q) :
+    Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       (schemeTensor X (schemeTensor X (schemeTensor X M N) P) Q) :=
   isInvertible_schemeTensor X _ Q (isInvertible_schemeTensor₃ X M N P hM hN hP) hQ
 
 /-- The Picard class of a tensor product is the sum of the classes. -/
 theorem picardClass_schemeTensor (X : Scheme.{u})
     (M N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N) :
-    Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf (schemeTensor X M N)
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N) :
+    Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X M N)
         (isInvertible_schemeTensor X M N hM hN) =
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf M hM +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf N hN :=
-  (Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf X.ringCatIsSheaf M N hM hN
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M hM +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N hN :=
+  (Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M N hM hN
     (isInvertible_schemeTensor X M N hM hN)).symm
 
 /-- The Picard class of a three-fold tensor product. -/
 theorem picardClass_schemeTensor₃ (X : Scheme.{u})
     (M N P : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf P) :
-    Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P) :
+    Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
         (schemeTensor X (schemeTensor X M N) P) (isInvertible_schemeTensor₃ X M N P hM hN hP) =
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf M hM +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf N hN +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf P hP :=
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M hM +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N hN +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P hP :=
   by rw [picardClass_schemeTensor X _ P (isInvertible_schemeTensor X M N hM hN) hP,
     picardClass_schemeTensor X M N hM hN]
 
 /-- The Picard class of a four-fold tensor product. -/
 theorem picardClass_schemeTensor₄ (X : Scheme.{u})
     (M N P Q : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf P)
-    (hQ : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf Q) :
-    Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf
+    (hM : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hP : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P)
+    (hQ : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) Q) :
+    Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
         (schemeTensor X (schemeTensor X (schemeTensor X M N) P) Q)
         (isInvertible_schemeTensor₄ X M N P Q hM hN hP hQ) =
-      Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf M hM +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf N hN +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf P hP +
-        Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf Q hQ :=
+      Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) M hM +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N hN +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) P hP +
+        Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) Q hQ :=
   by rw [picardClass_schemeTensor X _ Q (isInvertible_schemeTensor₃ X M N P hM hN hP) hQ,
     picardClass_schemeTensor₃ X M N P hM hN hP]
 
 /-- The pullback class of a tensor product is the sum of the pullback classes. -/
 theorem pullbackPicardClass_schemeTensor (φ : X ⟶ Y)
     (M N : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N) :
+    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) M)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N) :
     pullbackPicardClass φ (schemeTensor Y M N) (isInvertible_schemeTensor Y M N hM hN) =
       pullbackPicardClass φ M hM + pullbackPicardClass φ N hN :=
   pullbackPicardClass_tensorSheaf φ M N hM hN (isInvertible_schemeTensor Y M N hM hN)
@@ -328,9 +328,9 @@ theorem pullbackPicardClass_schemeTensor (φ : X ⟶ Y)
 /-- The pullback class of a three-fold tensor product. -/
 theorem pullbackPicardClass_schemeTensor₃ (φ : X ⟶ Y)
     (M N P : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf P) :
+    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) M)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N)
+    (hP : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) P) :
     pullbackPicardClass φ (schemeTensor Y (schemeTensor Y M N) P)
         (isInvertible_schemeTensor₃ Y M N P hM hN hP) =
       pullbackPicardClass φ M hM + pullbackPicardClass φ N hN + pullbackPicardClass φ P hP :=
@@ -340,10 +340,10 @@ theorem pullbackPicardClass_schemeTensor₃ (φ : X ⟶ Y)
 /-- The pullback class of a four-fold tensor product. -/
 theorem pullbackPicardClass_schemeTensor₄ (φ : X ⟶ Y)
     (M N P Q : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf M)
-    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N)
-    (hP : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf P)
-    (hQ : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf Q) :
+    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) M)
+    (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N)
+    (hP : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) P)
+    (hQ : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) Q) :
     pullbackPicardClass φ (schemeTensor Y (schemeTensor Y (schemeTensor Y M N) P) Q)
         (isInvertible_schemeTensor₄ Y M N P Q hM hN hP hQ) =
       pullbackPicardClass φ M hM + pullbackPicardClass φ N hN + pullbackPicardClass φ P hP +
@@ -356,17 +356,17 @@ theorem pullbackPicardClass_schemeTensor₄ (φ : X ⟶ Y)
 Stacks Tag 0B8K together with the cancellation of an invertible factor. -/
 theorem exists_invertible_isTrivial_tensorSheaf
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) :
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) :
     ∃ N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace),
-      Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N ∧
-        Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf (schemeTensor X L N) := by
+      Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N ∧
+        Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X L N) := by
   obtain ⟨N, ⟨e⟩⟩ := (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit
-    (O := X.presheaf) (hO := X.ringCatIsSheaf) L).mp hL
+    (O := X.presheaf) (hO := (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) L).mp hL
   refine ⟨N, ?_, ⟨e⟩⟩
-  have h1 : Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf (schemeTensor X N L) :=
-    ⟨Stacks.SheafOfModules.tensorSheafBraiding X.presheaf X.ringCatIsSheaf N L ≪≫ e⟩
+  have h1 : Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensor X N L) :=
+    ⟨Stacks.SheafOfModules.tensorSheafBraiding X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N L ≪≫ e⟩
   exact Stacks.SheafOfModules.isInvertible_of_tensorSheaf_isInvertible X.presheaf
-    X.ringCatIsSheaf N L (Stacks.SheafOfModules.isInvertible_of_isTrivial h1)
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N L (Stacks.SheafOfModules.isInvertible_of_isTrivial h1)
 
 end Stacks.SheafOfModules
 

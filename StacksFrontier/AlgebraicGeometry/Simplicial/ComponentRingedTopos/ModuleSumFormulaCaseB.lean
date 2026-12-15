@@ -38,9 +38,10 @@ through sheafification.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.ComponentModuleSumFormula
 
 universe u
@@ -130,8 +131,8 @@ def isColimitCofanB :
         (Functor.whiskerRight
           (Sigma.ι (fun φ : n ⟶ m => transitionPullbackPresheafModules C P.obj φ) φ)
           (sheafifyB C P m))) :=
-  isColimitCofanOfEvaluation _ fun M => isColimitCofanMapOfPreserves (sheafifyB C P m) _
-    (isColimitCofanMapOfPreserves ((evaluation _ _).obj ((forgetB C P n).obj M)) _
+  Limits.isColimitCofanOfEvaluation _ fun M => Limits.isColimitCofanMapOfPreserves (sheafifyB C P m) _
+    (Limits.isColimitCofanMapOfPreserves ((evaluation _ _).obj ((forgetB C P n).obj M)) _
       (coproductIsCoproduct _))
 
 /-- Restriction of presheaves of modules along the degree-`n` component inclusion, over the
@@ -208,3 +209,4 @@ def componentModuleSumFormulaB :
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

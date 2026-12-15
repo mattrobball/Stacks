@@ -180,7 +180,7 @@ section MvPolynomialInstances
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-attribute [local instance] isScalarTower_quotient_mvPolynomial
+attribute [local instance] Stacks.isScalarTower_quotient_mvPolynomial
 
 namespace Stacks.Divisors
 
@@ -351,7 +351,7 @@ end Fibre
 section Descent
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-attribute [local instance] Ideal.residueFieldAlgebra
+attribute [local instance] Stacks.Ideal.residueFieldAlgebra
 
 namespace Stacks.Divisors
 
@@ -489,11 +489,11 @@ public theorem fiber_preimage_zeroLocus_eq_sUnion_irreducibleComponents (g : B)
           (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B))} := by
   have hdim' : ringKrullDim (p.asIdeal.Fiber B) ≤
       ringKrullDim ((⊥ : PrimeSpectrum A).asIdeal.Fiber B) :=
-    (topologicalKrullDim_fiber_specMap_eq A B p).ge.trans
-      (hdim.trans (topologicalKrullDim_fiber_specMap_genericPoint_eq A B).le)
-  refine (fiberSpecHomeo A B p).symm.eq_sUnion_irreducibleComponents_of_image ?_
+    (AlgebraicGeometry.topologicalKrullDim_fiber_specMap_eq A B p).ge.trans
+      (hdim.trans (AlgebraicGeometry.topologicalKrullDim_fiber_specMap_genericPoint_eq A B).le)
+  refine (Homeomorph.eq_sUnion_irreducibleComponents_of_image (AlgebraicGeometry.fiberSpecHomeo A B p).symm) ?_
     (zeroLocus_fiber_eq_sUnion_irreducibleComponents g p hgeneric hdim')
-  rw [← fiberSpecHomeo_image_preimage_zeroLocus A B p g, Set.image_image]
+  rw [← AlgebraicGeometry.fiberSpecHomeo_image_preimage_zeroLocus A B p g, Set.image_image]
   simp
 
 end Stacks.Divisors

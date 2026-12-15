@@ -25,7 +25,9 @@ compatibility with the base-changed differential, and concludes
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -742,3 +744,4 @@ public theorem exists_dividedPowerStructure_baseChange
     fun n x hx ↦ dividedPowerStructureOnBaseChange_dpow_tmul 𝒜 γ n x hx⟩
 
 end DividedPowers.TateResolution
+end Stacks

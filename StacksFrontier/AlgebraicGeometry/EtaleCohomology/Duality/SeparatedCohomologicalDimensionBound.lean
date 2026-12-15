@@ -49,7 +49,7 @@ a separably closed field this is SGA 4 X 4.3; for affine `X` the sharper bound `
 def SeparatedCohomologicalDimensionBound : Prop :=
   ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsSeparated p]
     [CompactSpace X] (n : ℕ), topologicalKrullDim X ≤ n →
-      Scheme.IsEtaleCohomologyBound X ((2 * n : ℕ) : ℕ∞)
+      AlgebraicGeometry.Scheme.IsEtaleCohomologyBound X ((2 * n : ℕ) : ℕ∞)
 
 variable {k} in
 /-- **`H^q(X, G) = 0` for `q > 2 dim X` on sheaves of `ℤ/ℓ`-modules**, from the bound on torsion
@@ -78,7 +78,7 @@ locally of finite type over an algebraically closed field with `dim X ≤ 1`, `H
 theorem isEtaleCohomologyBound_two_of_topologicalKrullDim_le_one [IsAlgClosed k]
     (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsSeparated p]
     [CompactSpace X] (hX : topologicalKrullDim X ≤ 1) :
-    Scheme.IsEtaleCohomologyBound X ((2 * 1 : ℕ) : ℕ∞) := by
+    AlgebraicGeometry.Scheme.IsEtaleCohomologyBound X ((2 * 1 : ℕ) : ℕ∞) := by
   intro F hF q hq
   let S : TorsionSheafSituation.{u, 0} :=
     { k := k, X := X, structureMorphism := p, quasiCompact := quasiCompact_of_compactSpace p,

@@ -71,9 +71,10 @@ step.
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -631,3 +632,4 @@ public theorem topologicalKrullDim_fiber_transitionVarietyToPar_eq
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

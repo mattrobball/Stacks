@@ -160,21 +160,21 @@ theorem mem_annihilator_page_of_mem_annihilator_page {r₀ : ℤ}
 off. -/
 theorem mem_annihilator_pageInfinity_of_mem_annihilator_page {r₀ : ℤ}
     (E : CohomologicalSpectralSequence (ModuleCat.{u} R) r₀) {r : ℤ} (hr : r₀ ≤ r)
-    (pq : ℤ × ℤ) [E.HasPageInfinityAt pq] {a : R}
+    (pq : ℤ × ℤ) [(CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] {a : R}
     (ha : a ∈ Module.annihilator R ((E.page r hr).X pq)) :
-    a ∈ Module.annihilator R (E.pageInfinity pq) := by
-  have hsr : r ≤ max r (E.rMin pq) := le_max_left _ _
-  have hs0 : r₀ ≤ max r (E.rMin pq) := hr.trans hsr
-  have : E.HasEdgeMonoAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rToMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  have : E.HasEdgeEpiAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rFromMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  exact mem_annihilator_of_moduleCat_iso (E.pageInfinityIso pq (max r (E.rMin pq))).symm
+    a ∈ Module.annihilator R ((CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat R) E pq)) := by
+  have hsr : r ≤ max r ((CategoryTheory.SpectralSequence.rMin E pq)) := le_max_left _ _
+  have hs0 : r₀ ≤ max r ((CategoryTheory.SpectralSequence.rMin E pq)) := hr.trans hsr
+  have : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq)))) :=
+    ⟨((CategoryTheory.SpectralSequence.rToMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  have : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq)))) :=
+    ⟨((CategoryTheory.SpectralSequence.rFromMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  exact mem_annihilator_of_moduleCat_iso ((CategoryTheory.SpectralSequence.pageInfinityIso E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq))))).symm
     (mem_annihilator_page_of_mem_annihilator_page E hr pq ha _ hsr hs0)
 
 /-! ### The filtration of the abutment -/
 
-open CategoryTheory.SpectralSequence in
+open _root_.CategoryTheory.SpectralSequence in
 /-- **The abutment of an annihilated spectral sequence is filtered with annihilated graded
 pieces.**  Let `E` be a cohomological spectral sequence of `R`-modules abutting to `H`, let `J` be
 an ideal, and fix a total degree `n`.  If along the antidiagonal of the page `E_s` every term is
@@ -187,12 +187,12 @@ This is the shape the hypothesis `hfilt` of `Stacks.LocalCohomology.UniformityII
 annihilation of `H n` by `J ^ N`. -/
 theorem AbutsTo.exists_filtration_of_mem_annihilator {r₀ : ℤ}
     {E : CohomologicalSpectralSequence (ModuleCat.{u} R) r₀} {H : ℤ → ModuleCat.{u} R}
-    (hE : AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal R) (n : ℤ) (N : ℕ)
+    (hE : CategoryTheory.SpectralSequence.AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal R) (n : ℤ) (N : ℕ)
     (hvanish : ∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → IsZero ((E.page s hs).X (p, n - p)))
     (hann : ∀ p : ℤ, J ≤ Module.annihilator R ((E.page s hs).X (p, n - p))) :
     ∃ F : ℕ → Submodule R (H n), F 0 = ⊤ ∧ F N = ⊥ ∧ ∀ k, J • F k ≤ F (k + 1) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hIso : ∀ p : ℤ, E.pageInfinity (p, n - p) ≅
+  have hIso : ∀ p : ℤ, (CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat R) E (p, n - p)) ≅
       cokernel (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega))) := by
     intro p
     have heq : p + (n - p) = n := by omega
@@ -201,14 +201,14 @@ theorem AbutsTo.exists_filtration_of_mem_annihilator {r₀ : ℤ}
   have hannGr : ∀ p : ℤ, J ≤ Module.annihilator R
       (cokernel (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega))) : ModuleCat.{u} R) := by
     intro p a haJ
-    have : E.HasPageInfinityAt (p, n - p) := hinf p (n - p)
+    have : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, n - p)) := hinf p (n - p)
     exact mem_annihilator_of_moduleCat_iso (hIso p)
       (mem_annihilator_pageInfinity_of_mem_annihilator_page E hs (p, n - p) (hann p haJ))
   have hstep : ∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → F n (p + 1) = F n p := by
     intro p hp
-    have : E.HasPageInfinityAt (p, n - p) := hinf p (n - p)
+    have : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, n - p)) := hinf p (n - p)
     have hzc : IsZero (cokernel (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega)))) :=
-      IsZero.of_iso (isZero_pageInfinity_of_isZero_page E hs (p, n - p) (hvanish p hp))
+      IsZero.of_iso (CategoryTheory.SpectralSequence.isZero_pageInfinity_of_isZero_page E hs (p, n - p) (hvanish p hp))
         (hIso p).symm
     have : Epi (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega))) :=
       Preadditive.epi_of_isZero_cokernel _ hzc
@@ -253,7 +253,7 @@ theorem AbutsTo.exists_filtration_of_mem_annihilator {r₀ : ℤ}
     rw [Nat.cast_add, Nat.cast_one]
     exact smul_sub_le_of_mem_annihilator_cokernel _ (hannGr (k : ℤ) hcJ) hy
 
-open CategoryTheory.SpectralSequence in
+open _root_.CategoryTheory.SpectralSequence in
 /-- **The filtration, transported along an identification of the abutment.**
 `AbutsTo.exists_filtration_of_mem_annihilator` for any module `T` isomorphic to `H n`: a
 consumer which knows the abutment only up to an isomorphism — as the proof of
@@ -261,7 +261,7 @@ consumer which knows the abutment only up to an isomorphism — as the proof of
 [Stacks, Tag 0G9Z] — gets the filtration on its own module. -/
 theorem AbutsTo.exists_filtration_of_mem_annihilator_of_iso {r₀ : ℤ}
     {E : CohomologicalSpectralSequence (ModuleCat.{u} R) r₀} {H : ℤ → ModuleCat.{u} R}
-    (hE : AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal R) (n : ℤ) (N : ℕ)
+    (hE : CategoryTheory.SpectralSequence.AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal R) (n : ℤ) (N : ℕ)
     (hvanish : ∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → IsZero ((E.page s hs).X (p, n - p)))
     (hann : ∀ p : ℤ, J ≤ Module.annihilator R ((E.page s hs).X (p, n - p)))
     {T : ModuleCat.{u} R} (e : H n ≅ T) :

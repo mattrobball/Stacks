@@ -55,12 +55,13 @@ instance search for these `Ext` structures times out.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -82,13 +83,14 @@ attribute [local instance 10000]
 universe e u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 attribute [local instance] preservesFiniteColimits_structureRestrict_relativeMap
   preservesFiniteLimits_structureRestrict_relativeMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T} (hr : h ≫ r = 𝟙 ξ.T) (hr₂ : h₂ ≫ r₂ = 𝟙 ξ.T)
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -275,13 +277,14 @@ theorem map_comp_hom_app_eq_inv_comp_hom_of_heq {C₀ C₁ C₂ : Type*} {_ : Ca
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 attribute [local instance] preservesFiniteColimits_structureRestrict_relativeMap
   preservesFiniteLimits_structureRestrict_relativeMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T} (hr : h ≫ r = 𝟙 ξ.T) (hr₂ : h₂ ≫ r₂ = 𝟙 ξ.T)
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -354,7 +357,7 @@ theorem map_pullbackQuotientMap_comp_hom_app_eq_thickeningLiftQuotientIso (g : T
   subst hc
   have hcoh :=
     retractionPushforwardModulesIso_hom_app_pullback g hg hr hr₂ hgr (objectToposModule ξ)
-  have hsec := map_comp_inv_comp_eq_id_of_hom_comp_map_eq
+  have hsec := CategoryTheory.map_comp_inv_comp_eq_id_of_hom_comp_map_eq
       (structureRestrict (smallEtaleRingedToposHom B S hS
         (D.relativeSquareSituation.relativeMap h)))
       ((smallEtaleThickenedModulesCompIso (D.relativeSquareSituation.relativeMap h₂)
@@ -374,7 +377,7 @@ theorem map_pullbackQuotientMap_comp_hom_app_eq_thickeningLiftQuotientIso (g : T
       (restrictIso_hom_comp_map_smallEtaleThickenedModulesCompIso_hom_app_eq
         (D.relativeSquareSituation.relativeMap h₂) (D.relativeSquareSituation.relativeMap g)
         (relativeMap_comp_of_comp_eq g hg) (objectToposModule ξ))
-  have key := map_comp_hom_app_eq_inv_comp_hom_of_heq hcoh
+  have key := CategoryTheory.map_comp_hom_app_eq_inv_comp_hom_of_heq hcoh
     (X₁ := (thickeningLiftShortComplex h hh L).X₃)
     (X₂ := (thickeningLiftShortComplex h₂ hh₂ (L.pullback g hg)).X₃) rfl rfl hsec
   exact key τ₃ (heq_of_eq hτ₃) (thickeningLiftQuotientIso hr hh L)
@@ -385,3 +388,4 @@ theorem map_pullbackQuotientMap_comp_hom_app_eq_thickeningLiftQuotientIso (g : T
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

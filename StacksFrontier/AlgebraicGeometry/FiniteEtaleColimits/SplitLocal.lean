@@ -101,7 +101,7 @@ theorem baseChange_left_comp_snd :
 variable {S : Scheme.{u}} {s : S ⟶ V'.left} {q : S ⟶ P} (hs : IsPullback s q V'.hom g)
 
 /-- The comparison from the base change of `V` to a model of the base change of `V'`. -/
-def baseChangeToSource : pullback V.hom g ⟶ S :=
+def baseChangeToSource : Limits.pullback V.hom g ⟶ S :=
   hs.lift (pullback.fst V.hom g ≫ k.left) (pullback.snd V.hom g) (by
     rw [Category.assoc, Over.w k]
     exact pullback.condition)
@@ -130,7 +130,7 @@ theorem isPullback_baseChange_left :
 
 /-- The base change of a scheme over `X` along `g`, as the fibre product with a model of the
 base change of a scheme it maps to. -/
-def baseChangeLeftIso : pullback V.hom g ≅ pullback k.left s :=
+def baseChangeLeftIso : Limits.pullback V.hom g ≅ Limits.pullback k.left s :=
   (isPullback_baseChange_left g k hs).isoPullback
 
 /-- The isomorphism `baseChangeLeftIso` commutes with the first projections to `V`. -/
@@ -169,14 +169,14 @@ theorem baseChangeLeftIso_comp_baseChangeHom {V V' V'' : Over X} (m m' : V ⟶ V
     {S : Scheme.{u}} {s : S ⟶ V''.left} {q : S ⟶ P} (hs : IsPullback s q V''.hom g)
     (hm : m ≫ n = m' ≫ n) :
     (baseChangeLeftIso g (m ≫ n) hs).hom ≫
-        baseChangeHom m'.left ((m ≫ n).left) n.left s
+        AlgebraicGeometry.baseChangeHom m'.left ((m ≫ n).left) n.left s
           (congrArg (fun t => Over.Hom.left t) hm).symm =
       ((Over.pullback g).map m').left ≫ (baseChangeLeftIso g n hs).hom := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, baseChangeHom, pullback.lift_fst, baseChangeLeftIso_hom_fst_assoc,
+  · rw [Category.assoc, AlgebraicGeometry.baseChangeHom, pullback.lift_fst, baseChangeLeftIso_hom_fst_assoc,
       Category.assoc, baseChangeLeftIso_hom_fst]
     exact (pullback.lift_fst _ _ _).symm
-  · rw [Category.assoc, baseChangeHom, pullback.lift_snd, baseChangeLeftIso_hom_snd,
+  · rw [Category.assoc, AlgebraicGeometry.baseChangeHom, pullback.lift_snd, baseChangeLeftIso_hom_snd,
       Category.assoc, baseChangeLeftIso_hom_snd]
     refine hs.hom_ext ?_ ?_
     · simp only [baseChangeToSource_comp_fst, Category.assoc, Over.pullback_map_left,
@@ -191,43 +191,43 @@ end BaseChangeSquare
 
 section Cofork
 
-variable {X P : Scheme.{u}} (g : P ⟶ X) {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b)
+variable {X P : Scheme.{u}} (g : P ⟶ X) {Y Z : AlgebraicGeometry.FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b)
 
 /-- The cofork of schemes underlying the base change of a cofork of finite étale covers is the
 canonical base-changed cofork of Tag 0BMN, along any model of the base change of its apex. -/
 def isColimitBaseChangeCoforkOfIsColimitCoforkLeft {S : Scheme.{u}} {s : S ⟶ c.pt.left}
     {q : S ⟶ P} (hs : IsPullback s q c.pt.hom g)
-    (h : IsColimit (coforkLeft (Cofork.ofπ ((finiteEtaleBaseChange g).map c.π)
+    (h : IsColimit (coforkLeft (Cofork.ofπ ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π)
       (comp_map_cofork_π g a b c)))) :
-    IsColimit (baseChangeCofork a.left b.left c.π.left
+    IsColimit (AlgebraicGeometry.baseChangeCofork a.left b.left c.π.left
       (congrArg (fun k => k.left) c.condition) s) := by
   refine Cofork.isColimitOfIsos _ h _
-    (baseChangeLeftIso g ((finiteEtaleOverForgetOver X).map a ≫
-      (finiteEtaleOverForgetOver X).map c.π) hs)
-    (baseChangeLeftIso g ((finiteEtaleOverForgetOver X).map c.π) hs) hs.isoPullback.symm
-    (baseChangeLeftIso_comp_baseChangeHom g ((finiteEtaleOverForgetOver X).map a)
-      ((finiteEtaleOverForgetOver X).map a) ((finiteEtaleOverForgetOver X).map c.π) hs rfl)
-    (baseChangeLeftIso_comp_baseChangeHom g ((finiteEtaleOverForgetOver X).map a)
-      ((finiteEtaleOverForgetOver X).map b) ((finiteEtaleOverForgetOver X).map c.π) hs
-      (congrArg (finiteEtaleOverForgetOver X).map c.condition)) ?_
-  have key : ((finiteEtaleBaseChange g).map c.π).left ≫ hs.isoPullback.inv =
-      baseChangeToSource g ((finiteEtaleOverForgetOver X).map c.π) hs := by
+    (baseChangeLeftIso g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map a ≫
+      (AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs)
+    (baseChangeLeftIso g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs) hs.isoPullback.symm
+    (baseChangeLeftIso_comp_baseChangeHom g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map a)
+      ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map a) ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs rfl)
+    (baseChangeLeftIso_comp_baseChangeHom g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map a)
+      ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map b) ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs
+      (congrArg (AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.condition)) ?_
+  have key : ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π).left ≫ hs.isoPullback.inv =
+      baseChangeToSource g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs := by
     refine hs.hom_ext ?_ ?_
     · refine Eq.trans (Category.assoc _ _ _) ?_
-      refine Eq.trans (congrArg (fun t => ((finiteEtaleBaseChange g).map c.π).left ≫ t)
+      refine Eq.trans (congrArg (fun t => ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π).left ≫ t)
         (IsPullback.isoPullback_inv_fst hs)) ?_
       exact (pullback.lift_fst _ _ _).trans
-        (baseChangeToSource_comp_fst g ((finiteEtaleOverForgetOver X).map c.π) hs).symm
+        (baseChangeToSource_comp_fst g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs).symm
     · refine Eq.trans (Category.assoc _ _ _) ?_
-      refine Eq.trans (congrArg (fun t => ((finiteEtaleBaseChange g).map c.π).left ≫ t)
+      refine Eq.trans (congrArg (fun t => ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π).left ≫ t)
         (IsPullback.isoPullback_inv_snd hs)) ?_
-      exact (baseChange_left_comp_snd g ((finiteEtaleOverForgetOver X).map c.π)).trans
-        (baseChangeToSource_comp_snd g ((finiteEtaleOverForgetOver X).map c.π) hs).symm
+      exact (baseChange_left_comp_snd g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π)).trans
+        (baseChangeToSource_comp_snd g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs).symm
   refine Eq.trans (congrArg (fun t => (baseChangeLeftIso g
-    ((finiteEtaleOverForgetOver X).map c.π) hs).inv ≫ t) key) ?_
+    ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs).inv ≫ t) key) ?_
   refine Eq.trans (congrArg (fun t => (baseChangeLeftIso g
-    ((finiteEtaleOverForgetOver X).map c.π) hs).inv ≫ t)
-    (baseChangeLeftIso_hom_snd g ((finiteEtaleOverForgetOver X).map c.π) hs).symm) ?_
+    ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs).inv ≫ t)
+    (baseChangeLeftIso_hom_snd g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map c.π) hs).symm) ?_
   exact Iso.inv_hom_id_assoc _ _
 
 end Cofork
@@ -240,7 +240,7 @@ variable {X : Scheme.{u}}
 
 /-- An isomorphism of the underlying schemes over `X` compatible with the structure morphisms is
 an isomorphism of finite étale covers. -/
-def finiteEtaleOverIsoMk {V W : FiniteEtaleOver X} (e : V.left ≅ W.left)
+def finiteEtaleOverIsoMk {V W : AlgebraicGeometry.FiniteEtaleOver X} (e : V.left ≅ W.left)
     (he : e.hom ≫ W.hom = V.hom) : V ≅ W where
   hom := MorphismProperty.Over.homMk e.hom he
   inv := MorphismProperty.Over.homMk e.inv (by
@@ -252,12 +252,12 @@ variable {P V : Scheme.{u}} (h : V ⟶ P) (ι : Type u) [Finite ι]
 
 /-- The structure morphism of the split cover, as it is spelled after forgetting. -/
 theorem forget_splitCover_hom :
-    ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom = Sigma.desc (fun _ : ι => 𝟙 P) :=
+    ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom = Sigma.desc (fun _ : ι => 𝟙 P) :=
   rfl
 
 /-- The base change of the split cover `∐_ι P` along `h : V ⟶ P` is the split cover `∐_ι V`. -/
 def splitCoverPullbackIso :
-    pullback ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h ≅ ∐ (fun _ : ι => V) :=
+    Limits.pullback ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h ≅ ∐ (fun _ : ι => V) :=
   ((Stacks.Etale.isPullback_sigmaDesc_id (ι := ι) h).flip.isoPullback).symm
 
 /-- The inverse of `splitCoverPullbackIso` followed by the first projection is the map
@@ -265,7 +265,7 @@ def splitCoverPullbackIso :
 @[reassoc (attr := simp)]
 theorem splitCoverPullbackIso_inv_fst :
     (splitCoverPullbackIso h ι).inv ≫
-        pullback.fst ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h =
+        pullback.fst ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h =
       Sigma.desc (fun i => h ≫ Sigma.ι (fun _ : ι => P) i) :=
   (Stacks.Etale.isPullback_sigmaDesc_id (ι := ι) h).flip.isoPullback_hom_fst
 
@@ -274,39 +274,39 @@ theorem splitCoverPullbackIso_inv_fst :
 @[reassoc (attr := simp)]
 theorem splitCoverPullbackIso_inv_snd :
     (splitCoverPullbackIso h ι).inv ≫
-        pullback.snd ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h =
+        pullback.snd ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h =
       Sigma.desc (fun _ : ι => 𝟙 V) :=
   (Stacks.Etale.isPullback_sigmaDesc_id (ι := ι) h).flip.isoPullback_hom_snd
 
 /-- `splitCoverPullbackIso` followed by the fold map `∐_ι V ⟶ V` is the second projection. -/
 theorem splitCoverPullbackIso_hom_comp :
     (splitCoverPullbackIso h ι).hom ≫ Sigma.desc (fun _ : ι => 𝟙 V) =
-      pullback.snd ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h := by
+      pullback.snd ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h := by
   rw [← splitCoverPullbackIso_inv_snd h ι, Iso.hom_inv_id_assoc]
 
 /-- The base change of a split finite étale cover along any morphism is the split cover with the
 same index set. -/
 def splitCoverBaseChangeIso :
-    (finiteEtaleBaseChange h).obj (splitCover P ι) ≅ splitCover V ι :=
+    (AlgebraicGeometry.finiteEtaleBaseChange h).obj (splitCover P ι) ≅ splitCover V ι :=
   finiteEtaleOverIsoMk (splitCoverPullbackIso h ι) (splitCoverPullbackIso_hom_comp h ι)
 
 /-- Base change takes the morphism of split covers induced by a map of index types to the
 morphism induced by the same map. -/
 theorem splitCoverBaseChangeIso_comp {κ : Type u} [Finite κ] (ρ : κ → ι) :
     (splitCoverBaseChangeIso h κ).hom ≫ splitCoverMap V ρ =
-      (finiteEtaleBaseChange h).map (splitCoverMap P ρ) ≫ (splitCoverBaseChangeIso h ι).hom := by
+      (AlgebraicGeometry.finiteEtaleBaseChange h).map (splitCoverMap P ρ) ≫ (splitCoverBaseChangeIso h ι).hom := by
   refine MorphismProperty.Over.Hom.ext ?_
   change (splitCoverPullbackIso h κ).hom ≫ sigmaIndexMap V ρ =
-    ((Over.pullback h).map ((finiteEtaleOverForgetOver P).map (splitCoverMap P ρ))).left ≫
+    ((Over.pullback h).map ((AlgebraicGeometry.finiteEtaleOverForgetOver P).map (splitCoverMap P ρ))).left ≫
       (splitCoverPullbackIso h ι).hom
   have key : (splitCoverPullbackIso h κ).inv ≫
-      ((Over.pullback h).map ((finiteEtaleOverForgetOver P).map (splitCoverMap P ρ))).left =
+      ((Over.pullback h).map ((AlgebraicGeometry.finiteEtaleOverForgetOver P).map (splitCoverMap P ρ))).left =
         sigmaIndexMap V ρ ≫ (splitCoverPullbackIso h ι).inv := by
     have hfst : ∀ b : κ, Sigma.ι (fun _ : κ => V) b ≫ (splitCoverPullbackIso h κ).inv ≫
-          pullback.fst ((finiteEtaleOverForgetOver P).obj (splitCover P κ)).hom h ≫
-            ((finiteEtaleOverForgetOver P).map (splitCoverMap P ρ)).left =
+          pullback.fst ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P κ)).hom h ≫
+            ((AlgebraicGeometry.finiteEtaleOverForgetOver P).map (splitCoverMap P ρ)).left =
         Sigma.ι (fun _ : κ => V) b ≫ sigmaIndexMap V ρ ≫ (splitCoverPullbackIso h ι).inv ≫
-          pullback.fst ((finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h := by
+          pullback.fst ((AlgebraicGeometry.finiteEtaleOverForgetOver P).obj (splitCover P ι)).hom h := by
       intro b
       rw [splitCoverPullbackIso_inv_fst_assoc, ι_sigmaIndexMap_assoc,
         splitCoverPullbackIso_inv_fst]
@@ -331,32 +331,32 @@ end SplitBaseChange
 
 section Split
 
-variable {X P : Scheme.{u}} (g : P ⟶ X) {Y Z : FiniteEtaleOver X} {a b : Y ⟶ Z}
+variable {X P : Scheme.{u}} (g : P ⟶ X) {Y Z : AlgebraicGeometry.FiniteEtaleOver X} {a b : Y ⟶ Z}
   {ι κ : Type u} [Finite ι] [Finite κ] {σ τ : κ → ι}
-  {eY : (finiteEtaleBaseChange g).obj Y ≅ splitCover P κ}
-  {eZ : (finiteEtaleBaseChange g).obj Z ≅ splitCover P ι}
+  {eY : (AlgebraicGeometry.finiteEtaleBaseChange g).obj Y ≅ splitCover P κ}
+  {eZ : (AlgebraicGeometry.finiteEtaleBaseChange g).obj Z ≅ splitCover P ι}
 
 /-- If the trivializations `eY` and `eZ` carry the base change of `a` to the index-induced
 morphism `splitCoverMap P σ`, then their inverses carry `splitCoverMap P σ` back to it. -/
 theorem inv_comp_map_baseChange (h : eY.hom ≫ splitCoverMap P σ =
-    (finiteEtaleBaseChange g).map a ≫ eZ.hom) :
-    eY.inv ≫ (finiteEtaleBaseChange g).map a = splitCoverMap P σ ≫ eZ.inv := by
+    (AlgebraicGeometry.finiteEtaleBaseChange g).map a ≫ eZ.hom) :
+    eY.inv ≫ (AlgebraicGeometry.finiteEtaleBaseChange g).map a = splitCoverMap P σ ≫ eZ.inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- The cofork on the base changes of `a` and `b` obtained from the split cofork by transport
 along the trivializations. -/
 def splitCoforkOfIso (ha : eY.hom ≫ splitCoverMap P σ =
-      (finiteEtaleBaseChange g).map a ≫ eZ.hom)
-    (hb : eY.hom ≫ splitCoverMap P τ = (finiteEtaleBaseChange g).map b ≫ eZ.hom) :
-    Cofork ((finiteEtaleBaseChange g).map a) ((finiteEtaleBaseChange g).map b) :=
+      (AlgebraicGeometry.finiteEtaleBaseChange g).map a ≫ eZ.hom)
+    (hb : eY.hom ≫ splitCoverMap P τ = (AlgebraicGeometry.finiteEtaleBaseChange g).map b ≫ eZ.hom) :
+    Cofork ((AlgebraicGeometry.finiteEtaleBaseChange g).map a) ((AlgebraicGeometry.finiteEtaleBaseChange g).map b) :=
   Cofork.ofπ (eZ.hom ≫ (splitCoverCofork P σ τ).π) (by
     rw [← Category.assoc, ← ha, ← Category.assoc, ← hb, Category.assoc, Category.assoc]
     exact congrArg (fun t => eY.hom ≫ t) (splitCoverCofork P σ τ).condition)
 
 /-- The transported split cofork is a coequalizer of the base changes of `a` and `b`. -/
 def isColimitSplitCoforkOfIso (ha : eY.hom ≫ splitCoverMap P σ =
-      (finiteEtaleBaseChange g).map a ≫ eZ.hom)
-    (hb : eY.hom ≫ splitCoverMap P τ = (finiteEtaleBaseChange g).map b ≫ eZ.hom) :
+      (AlgebraicGeometry.finiteEtaleBaseChange g).map a ≫ eZ.hom)
+    (hb : eY.hom ≫ splitCoverMap P τ = (AlgebraicGeometry.finiteEtaleBaseChange g).map b ≫ eZ.hom) :
     IsColimit (splitCoforkOfIso g ha hb) :=
   Cofork.isColimitOfIsos (splitCoverCofork P σ τ) (isColimit_splitCoverCofork P σ τ) _
     eY.symm eZ.symm (Iso.refl _) (inv_comp_map_baseChange g ha) (inv_comp_map_baseChange g hb)
@@ -366,32 +366,32 @@ def isColimitSplitCoforkOfIso (ha : eY.hom ≫ splitCoverMap P σ =
 over a flat base change on which both covers split and both morphisms are index-induced.** This
 is the local statement of Stacks Tag 0BNA, for the base-changed coforks of Tag 0BMN. -/
 def isColimitBaseChangeCoforkOfSplit [Flat g] (c : Cofork a b) (hc : IsColimit c)
-    (ha : eY.hom ≫ splitCoverMap P σ = (finiteEtaleBaseChange g).map a ≫ eZ.hom)
-    (hb : eY.hom ≫ splitCoverMap P τ = (finiteEtaleBaseChange g).map b ≫ eZ.hom)
+    (ha : eY.hom ≫ splitCoverMap P σ = (AlgebraicGeometry.finiteEtaleBaseChange g).map a ≫ eZ.hom)
+    (hb : eY.hom ≫ splitCoverMap P τ = (AlgebraicGeometry.finiteEtaleBaseChange g).map b ≫ eZ.hom)
     {S : Scheme.{u}} {s : S ⟶ c.pt.left} {q : S ⟶ P} (hs : IsPullback s q c.pt.hom g) :
-    IsColimit (baseChangeCofork a.left b.left c.π.left
+    IsColimit (AlgebraicGeometry.baseChangeCofork a.left b.left c.π.left
       (congrArg (fun k => k.left) c.condition) s) := by
   refine isColimitBaseChangeCoforkOfIsColimitCoforkLeft g a b c hs ?_
   have hcP := isColimitCoforkBaseChange g a b c hc
   have hsp := isColimitSplitCoforkOfIso g ha hb
-  have hw : (finiteEtaleBaseChange g).map c.π ≫ (hcP.coconePointUniqueUpToIso hsp).hom =
+  have hw : (AlgebraicGeometry.finiteEtaleBaseChange g).map c.π ≫ (hcP.coconePointUniqueUpToIso hsp).hom =
       eZ.hom ≫ (splitCoverCofork P σ τ).π :=
     hcP.comp_coconePointUniqueUpToIso_hom hsp WalkingParallelPair.one
   have hw' : eZ.hom ≫ (splitCoverCofork P σ τ).π ≫
-      (hcP.coconePointUniqueUpToIso hsp).inv = (finiteEtaleBaseChange g).map c.π := by
+      (hcP.coconePointUniqueUpToIso hsp).inv = (AlgebraicGeometry.finiteEtaleBaseChange g).map c.π := by
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun t => t ≫ (hcP.coconePointUniqueUpToIso hsp).inv) hw.symm) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine Eq.trans (congrArg (fun t => (finiteEtaleBaseChange g).map c.π ≫ t)
+    refine Eq.trans (congrArg (fun t => (AlgebraicGeometry.finiteEtaleBaseChange g).map c.π ≫ t)
       (Iso.hom_inv_id _)) ?_
     exact Category.comp_id _
   refine Cofork.isColimitOfIsos (coforkLeft (splitCoverCofork P σ τ))
     (isColimit_coforkLeft_splitCoverCofork P σ τ) _
-    ((finiteEtaleOverForget P).mapIso eY).symm ((finiteEtaleOverForget P).mapIso eZ).symm
-    ((finiteEtaleOverForget P).mapIso (hcP.coconePointUniqueUpToIso hsp)).symm
-    (congrArg (fun t => (finiteEtaleOverForget P).map t) (inv_comp_map_baseChange g ha))
-    (congrArg (fun t => (finiteEtaleOverForget P).map t) (inv_comp_map_baseChange g hb))
-    (congrArg (fun t => (finiteEtaleOverForget P).map t) hw')
+    ((AlgebraicGeometry.finiteEtaleOverForget P).mapIso eY).symm ((AlgebraicGeometry.finiteEtaleOverForget P).mapIso eZ).symm
+    ((AlgebraicGeometry.finiteEtaleOverForget P).mapIso (hcP.coconePointUniqueUpToIso hsp)).symm
+    (congrArg (fun t => (AlgebraicGeometry.finiteEtaleOverForget P).map t) (inv_comp_map_baseChange g ha))
+    (congrArg (fun t => (AlgebraicGeometry.finiteEtaleOverForget P).map t) (inv_comp_map_baseChange g hb))
+    (congrArg (fun t => (AlgebraicGeometry.finiteEtaleOverForget P).map t) hw')
 
 end Split
 

@@ -54,176 +54,176 @@ ring `𝒪_{X, x}`. This is the stalk clause of Tag 0AZT, carried across the com
 `RingCat`-valued and `CommRingCat`-valued stalk rings; the length-only form of the same statement
 is `AlgebraicGeometry.TorFormula.sheafMultiplicity_torSheaf_eq_length_tor_stalk`. -/
 @[ega "III 6.5.7" "(i), special case"]
-def stalkTorModuleCatIso (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X) :
-    stalkModuleCat X (torSheaf X F G p) x ≅
-      ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (stalkModuleCat X F x)).obj
-        (stalkModuleCat X G x) :=
-  letI := StacksDraft.StalkTensor.commRing_stalk_ringSheaf X.sheaf x
-  (stalkRestrictIso X (torSheaf X F G p) x).symm ≪≫
-    (ModuleCat.restrictScalars (stalkRingEquiv X x).symm.toRingHom).mapIso
-      (torSheafStalkIso X F G p x) ≪≫
-    (RingTheory.TorIndependence.torRestrictIso (stalkRingEquiv X x).symm
-      ((Scheme.Modules.stalkFunctor X x).obj F)
-      ((Scheme.Modules.stalkFunctor X x).obj G) p).symm ≪≫
-    ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).mapIso (stalkRestrictIso X F x)).app _ ≪≫
+def _root_.Stacks.AlgebraicGeometry.TorFormula.stalkTorModuleCatIso (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) (x : X) :
+    Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G p) x ≅
+      ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F x)).obj
+        (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G x) :=
+  letI := Stacks.StacksDraft.StalkTensor.commRing_stalk_ringSheaf X.sheaf x
+  (Stacks.AlgebraicGeometry.TorFormula.stalkRestrictIso X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G p) x).symm ≪≫
+    (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.TorFormula.stalkRingEquiv X x).symm.toRingHom).mapIso
+      (Stacks.AlgebraicGeometry.TorFormula.torSheafStalkIso X F G p x) ≪≫
+    (Stacks.RingTheory.TorIndependence.torRestrictIso (Stacks.AlgebraicGeometry.TorFormula.stalkRingEquiv X x).symm
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).obj F)
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).obj G) p).symm ≪≫
+    ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).mapIso (Stacks.AlgebraicGeometry.TorFormula.stalkRestrictIso X F x)).app _ ≪≫
     ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj
-      (stalkModuleCat X F x)).mapIso (stalkRestrictIso X G x)
+      (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F x)).mapIso (Stacks.AlgebraicGeometry.TorFormula.stalkRestrictIso X G x)
 
 /-! ### Iterated `Tor` sheaves -/
 
 /-- The left-associated iterated `Tor` sheaf `Torₚ^{𝒪_X}(ℱ, Tor_q^{𝒪_X}(𝒢, ℋ))`. -/
-def iteratedTorSheafLeft (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) : X.Modules :=
-  torSheaf X F (torSheaf X G H q) p
+def _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) : X.Modules :=
+  Stacks.AlgebraicGeometry.TorFormula.torSheaf X F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) p
 
 /-- The right-associated iterated `Tor` sheaf `Torₚ^{𝒪_X}(Tor_q^{𝒪_X}(ℱ, 𝒢), ℋ)`. -/
-def iteratedTorSheafRight (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) : X.Modules :=
-  torSheaf X (torSheaf X F G q) H p
+def _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) : X.Modules :=
+  Stacks.AlgebraicGeometry.TorFormula.torSheaf X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H p
 
 /-- On a regular scheme the left-associated iterated `Tor` sheaf of three coherent modules is
 coherent. -/
-theorem isCoherent_iteratedTorSheafLeft (X : Scheme.{u}) (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (p q : ℕ) :
-    (iteratedTorSheafLeft X F G H p q).IsCoherent :=
-  isCoherent_torSheaf_of_isRegular X hX F _ hF
-    (isCoherent_torSheaf_of_isRegular X hX G H hG hH q) p
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft (X : Scheme.{u}) (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (p q : ℕ) :
+    (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q)) :=
+  Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX F _ hF
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX G H hG hH q) p
 
 /-- On a regular scheme the right-associated iterated `Tor` sheaf of three coherent modules is
 coherent. -/
-theorem isCoherent_iteratedTorSheafRight (X : Scheme.{u}) (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (p q : ℕ) :
-    (iteratedTorSheafRight X F G H p q).IsCoherent :=
-  isCoherent_torSheaf_of_isRegular X hX _ H
-    (isCoherent_torSheaf_of_isRegular X hX F G hF hG q) hH p
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight (X : Scheme.{u}) (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (p q : ℕ) :
+    (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q)) :=
+  Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX _ H
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX F G hF hG q) hH p
 
 /-- A sheaf of modules which is a zero object has empty support. -/
-theorem notMem_supp_of_isZero (F : X.Modules) (h : IsZero F) (x : X) :
-    x ∉ SheafOfModules.supp F :=
-  (Scheme.Modules.notMem_supp_iff_isZero_stalk F x).mpr
-    (Functor.map_isZero (Scheme.Modules.stalkFunctor X x) h)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.notMem_supp_of_isZero (F : X.Modules) (h : IsZero F) (x : X) :
+    x ∉ Stacks.SheafOfModules.supp F :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk F x).mpr
+    (Functor.map_isZero (Stacks.AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) h)
 
 /-- The left-associated iterated `Tor` sheaf is supported on the triple intersection of the three
 supports. -/
-theorem supp_iteratedTorSheafLeft_subset (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) :
-    SheafOfModules.supp (iteratedTorSheafLeft X F G H p q) ⊆
-      SheafOfModules.supp F ∩ SheafOfModules.supp G ∩ SheafOfModules.supp H := by
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.supp_iteratedTorSheafLeft_subset (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) :
+    Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) ⊆
+      Stacks.SheafOfModules.supp F ∩ Stacks.SheafOfModules.supp G ∩ Stacks.SheafOfModules.supp H := by
   intro x hx
-  obtain ⟨hxF, hxT⟩ := supp_torSheaf_subset_inter X F (torSheaf X G H q) p hx
-  obtain ⟨hxG, hxH⟩ := supp_torSheaf_subset_inter X G H q hxT
+  obtain ⟨hxF, hxT⟩ := Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) p hx
+  obtain ⟨hxG, hxH⟩ := Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X G H q hxT
   exact ⟨⟨hxF, hxG⟩, hxH⟩
 
 /-- The right-associated iterated `Tor` sheaf is supported on the triple intersection of the
 three supports. -/
-theorem supp_iteratedTorSheafRight_subset (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) :
-    SheafOfModules.supp (iteratedTorSheafRight X F G H p q) ⊆
-      SheafOfModules.supp F ∩ SheafOfModules.supp G ∩ SheafOfModules.supp H := by
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.supp_iteratedTorSheafRight_subset (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) :
+    Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) ⊆
+      Stacks.SheafOfModules.supp F ∩ Stacks.SheafOfModules.supp G ∩ Stacks.SheafOfModules.supp H := by
   intro x hx
-  obtain ⟨hxT, hxH⟩ := supp_torSheaf_subset_inter X (torSheaf X F G q) H p hx
-  obtain ⟨hxF, hxG⟩ := supp_torSheaf_subset_inter X F G q hxT
+  obtain ⟨hxT, hxH⟩ := Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H p hx
+  obtain ⟨hxF, hxG⟩ := Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X F G q hxT
   exact ⟨⟨hxF, hxG⟩, hxH⟩
 
 /-- The stalk of the left-associated iterated `Tor` sheaf is the left-associated iterated `Tor`
 module of the three stalks. -/
-def stalkIteratedTorLeftIso (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) (x : X) :
-    stalkModuleCat X (iteratedTorSheafLeft X F G H p q) x ≅
-      ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (stalkModuleCat X F x)).obj
-        (((Tor (ModuleCat.{u} (X.presheaf.stalk x)) q).obj (stalkModuleCat X G x)).obj
-          (stalkModuleCat X H x)) :=
-  stalkTorModuleCatIso X F (torSheaf X G H q) p x ≪≫
-    ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (stalkModuleCat X F x)).mapIso
-      (stalkTorModuleCatIso X G H q x)
+def _root_.Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorLeftIso (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) (x : X) :
+    Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) x ≅
+      ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F x)).obj
+        (((Tor (ModuleCat.{u} (X.presheaf.stalk x)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G x)).obj
+          (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H x)) :=
+  Stacks.AlgebraicGeometry.TorFormula.stalkTorModuleCatIso X F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) p x ≪≫
+    ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F x)).mapIso
+      (Stacks.AlgebraicGeometry.TorFormula.stalkTorModuleCatIso X G H q x)
 
 /-- The stalk of the right-associated iterated `Tor` sheaf is the right-associated iterated `Tor`
 module of the three stalks. -/
-def stalkIteratedTorRightIso (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) (x : X) :
-    stalkModuleCat X (iteratedTorSheafRight X F G H p q) x ≅
+def _root_.Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorRightIso (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ) (x : X) :
+    Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) x ≅
       ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).obj
-          (((Tor (ModuleCat.{u} (X.presheaf.stalk x)) q).obj (stalkModuleCat X F x)).obj
-            (stalkModuleCat X G x))).obj (stalkModuleCat X H x) :=
-  stalkTorModuleCatIso X (torSheaf X F G q) H p x ≪≫
+          (((Tor (ModuleCat.{u} (X.presheaf.stalk x)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F x)).obj
+            (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G x))).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H x) :=
+  Stacks.AlgebraicGeometry.TorFormula.stalkTorModuleCatIso X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H p x ≪≫
     ((Tor (ModuleCat.{u} (X.presheaf.stalk x)) p).mapIso
-      (stalkTorModuleCatIso X F G q x)).app (stalkModuleCat X H x)
+      (Stacks.AlgebraicGeometry.TorFormula.stalkTorModuleCatIso X F G q x)).app (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H x)
 
 /-! ### The two alternating double sums of cycles -/
 
 /-- The delta-dimension bounds under which the left-associated double sum is a sum of
 `k`-cycles. -/
-def IteratedTorSupportBoundLeft (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
+    [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ) : Prop :=
   ∀ p q : ℕ,
-    haveI := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+    haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
     Stacks.Chow.schemeDeltaDimension C
-        ((Stacks.Chow.reducedSupport (iteratedTorSheafLeft X F G H p q)).subschemeι ≫ f) ≤
+        ((Stacks.Chow.reducedSupport (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q)).subschemeι ≫ f) ≤
       WithBotTop.coe k
 
 /-- The delta-dimension bounds under which the right-associated double sum is a sum of
 `k`-cycles. -/
-def IteratedTorSupportBoundRight (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ) : Prop :=
   ∀ p q : ℕ,
-    haveI := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+    haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
     Stacks.Chow.schemeDeltaDimension C
-        ((Stacks.Chow.reducedSupport (iteratedTorSheafRight X F G H p q)).subschemeι ≫ f) ≤
+        ((Stacks.Chow.reducedSupport (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q)).subschemeι ≫ f) ≤
       WithBotTop.coe k
 
 /-- The left-associated alternating double sum
 `∑ₚ_q (-1)^(p+q) [Torₚ(ℱ, Tor_q(𝒢, ℋ))]_k` of cycles of iterated `Tor` sheaves. For `ℱ`, `𝒢`,
 `ℋ` the structure sheaves of three closed subvarieties and `k` the expected dimension of the
 triple intersection, this is the right-hand side of the first display of Section 43.20. -/
-def iteratedTorCycleLeft (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hFk : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) : AlgebraicCycle X ℤ :=
+def _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
+    [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hFk : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) : AlgebraicCycle X ℤ :=
   ∑ᶠ pq : ℕ × ℕ, ((-1 : ℤ) ^ (pq.1 + pq.2)) •
-    (haveI := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
-     Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafLeft X F G H pq.1 pq.2) k
+    (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
+     Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H pq.1 pq.2) k
        (hFk pq.1 pq.2))
 
 /-- The right-associated alternating double sum
 `∑ₚ_q (-1)^(p+q) [Torₚ(Tor_q(ℱ, 𝒢), ℋ)]_k` of cycles of iterated `Tor` sheaves. -/
-def iteratedTorCycleRight (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hFk : IteratedTorSupportBoundRight C f hX F G H hF hG hH k) : AlgebraicCycle X ℤ :=
+def _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
+    [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hFk : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k) : AlgebraicCycle X ℤ :=
   ∑ᶠ pq : ℕ × ℕ, ((-1 : ℤ) ^ (pq.1 + pq.2)) •
-    (haveI := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
-     Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafRight X F G H pq.1 pq.2) k
+    (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
+     Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H pq.1 pq.2) k
        (hFk pq.1 pq.2))
 
 /-! ### Vanishing above the dimension of the scheme -/
 
 /-- Above the dimension of `X` the left-associated iterated `Tor` sheaf has empty support. -/
-theorem notMem_supp_iteratedTorSheafLeft_of_lt (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafLeft_of_lt (X : Scheme.{u})
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (F G H : X.Modules) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) (x : X) :
-    x ∉ SheafOfModules.supp (iteratedTorSheafLeft X F G H p q) := by
+    x ∉ Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) := by
   rcases hdpq with hp | hq
-  · exact notMem_supp_of_isZero _
-      (isZero_torSheaf_of_lt X hreg F (torSheaf X G H q) d p hd hp) x
-  · exact fun hx => notMem_supp_of_isZero _ (isZero_torSheaf_of_lt X hreg G H d q hd hq) x
-      (supp_torSheaf_subset_inter X F (torSheaf X G H q) p hx).2
+  · exact Stacks.AlgebraicGeometry.TorFormula.notMem_supp_of_isZero _
+      (Stacks.AlgebraicGeometry.TorFormula.isZero_torSheaf_of_lt X hreg F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) d p hd hp) x
+  · exact fun hx => Stacks.AlgebraicGeometry.TorFormula.notMem_supp_of_isZero _ (Stacks.AlgebraicGeometry.TorFormula.isZero_torSheaf_of_lt X hreg G H d q hd hq) x
+      (Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) p hx).2
 
 /-- Above the dimension of `X` the right-associated iterated `Tor` sheaf has empty support. -/
-theorem notMem_supp_iteratedTorSheafRight_of_lt (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafRight_of_lt (X : Scheme.{u})
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (F G H : X.Modules) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) (x : X) :
-    x ∉ SheafOfModules.supp (iteratedTorSheafRight X F G H p q) := by
+    x ∉ Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) := by
   rcases hdpq with hp | hq
-  · exact notMem_supp_of_isZero _
-      (isZero_torSheaf_of_lt X hreg (torSheaf X F G q) H d p hd hp) x
-  · exact fun hx => notMem_supp_of_isZero _ (isZero_torSheaf_of_lt X hreg F G d q hd hq) x
-      (supp_torSheaf_subset_inter X (torSheaf X F G q) H p hx).1
+  · exact Stacks.AlgebraicGeometry.TorFormula.notMem_supp_of_isZero _
+      (Stacks.AlgebraicGeometry.TorFormula.isZero_torSheaf_of_lt X hreg (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H d p hd hp) x
+  · exact fun hx => Stacks.AlgebraicGeometry.TorFormula.notMem_supp_of_isZero _ (Stacks.AlgebraicGeometry.TorFormula.isZero_torSheaf_of_lt X hreg F G d q hd hq) x
+      (Stacks.AlgebraicGeometry.TorFormula.supp_torSheaf_subset_inter X (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H p hx).1
 
 /-- The cycle of a coherent sheaf in a dimension its support does not reach is the zero cycle:
 every coefficient of `[ℱ]_k` is read at a point of the support whose closure has
 delta-dimension `k`. In particular the cycle of a sheaf with empty support is zero. -/
-theorem coherentSheafCycle_eq_zero_of_relativeDimension_ne (C : Stacks.Chow.ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_eq_zero_of_relativeDimension_ne (C : Stacks.Chow.ChowSituation.{u})
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)]
     (k : ℤ)
     (hFk : Stacks.Chow.schemeDeltaDimension C ((Stacks.Chow.reducedSupport F).subschemeι ≫ f)
       ≤ WithBotTop.coe k)
-    (h : ∀ z ∈ SheafOfModules.supp F,
+    (h : ∀ z ∈ Stacks.SheafOfModules.supp F,
       Stacks.Chow.relativeDimension C.dimensionFunction f z ≠ k) :
     Stacks.Chow.coherentSheafCycle C f F k hFk = 0 := by
   classical
@@ -234,15 +234,15 @@ theorem coherentSheafCycle_eq_zero_of_relativeDimension_ne (C : Stacks.Chow.Chow
   exact fun hz => absurd hz.2 (h z hz.1)
 
 /-- A zero object of `ModuleCat` has length zero. -/
-private lemma length_eq_zero_of_isZero {A : Type u} [CommRing A] {M : ModuleCat.{u} A}
+private lemma _root_.Stacks.AlgebraicGeometry.TorFormula.length_eq_zero_of_isZero {A : Type u} [CommRing A] {M : ModuleCat.{u} A}
     (h : IsZero M) : Module.length A M = 0 :=
   have := ModuleCat.isZero_iff_subsingleton.mp h
   Module.length_eq_zero
 
 /-- The stalk of a coherent sheaf at a point of delta-dimension `k` has finite length: such a
 point is the generic point of an irreducible component of the support. -/
-theorem length_stalk_ne_top_of_relativeDimension_eq (C : Stacks.Chow.ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.length_stalk_ne_top_of_relativeDimension_eq (C : Stacks.Chow.ChowSituation.{u})
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)]
     (k : ℤ)
     (hFk : Stacks.Chow.schemeDeltaDimension C ((Stacks.Chow.reducedSupport F).subschemeι ≫ f)
       ≤ WithBotTop.coe k)
@@ -250,138 +250,138 @@ theorem length_stalk_ne_top_of_relativeDimension_eq (C : Stacks.Chow.ChowSituati
     Module.length (X.presheaf.stalk z) (F.presheaf.stalk z) ≠ ⊤ := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   rw [Module.length_ne_top_iff]
-  by_cases hzs : z ∈ SheafOfModules.supp F
+  by_cases hzs : z ∈ Stacks.SheafOfModules.supp F
   · obtain ⟨Z, hZ⟩ :=
       Stacks.Chow.isGenericPoint_component_supp_of_relativeDimension_eq C f F k z hFk hzs hz
     exact Stacks.Chow.isFiniteLength_stalk_of_isGenericPoint_component_supp F Z z hZ
   · have : Subsingleton (F.presheaf.stalk z) :=
       not_nontrivial_iff_subsingleton.mp fun hn =>
-        hzs ((SheafOfModules.mem_supp_iff_nontrivial_stalk F z).mpr hn)
+        hzs ((Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk F z).mpr hn)
     exact IsFiniteLength.of_subsingleton
 
 /-! ### The multiplicity of an iterated `Tor` sheaf -/
 
 /-- **The multiplicity of the left-associated iterated `Tor` sheaf at a point** is the length of
 the left-associated iterated `Tor` module of the three stalks. -/
-theorem sheafMultiplicity_iteratedTorSheafLeft (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.sheafMultiplicity_iteratedTorSheafLeft (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ)
     (z : X) :
-    Stacks.Chow.sheafMultiplicity (iteratedTorSheafLeft X F G H p q) z =
+    Stacks.Chow.sheafMultiplicity (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) z =
       (Module.length (X.presheaf.stalk z)
-        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (stalkModuleCat X F z)).obj
-          (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X G z)).obj
-            (stalkModuleCat X H z)))).toNat := by
+        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+          (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z)).obj
+            (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z)))).toNat := by
   unfold Stacks.Chow.sheafMultiplicity
   congr 2
-  exact (stalkIteratedTorLeftIso X F G H p q z).toLinearEquiv.length_eq
+  exact (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorLeftIso X F G H p q z).toLinearEquiv.length_eq
 
 /-- **The multiplicity of the right-associated iterated `Tor` sheaf at a point** is the length of
 the right-associated iterated `Tor` module of the three stalks. -/
-theorem sheafMultiplicity_iteratedTorSheafRight (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.sheafMultiplicity_iteratedTorSheafRight (X : Scheme.{u}) (F G H : X.Modules) (p q : ℕ)
     (z : X) :
-    Stacks.Chow.sheafMultiplicity (iteratedTorSheafRight X F G H p q) z =
+    Stacks.Chow.sheafMultiplicity (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) z =
       (Module.length (X.presheaf.stalk z)
         (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj
-            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X F z)).obj
-              (stalkModuleCat X G z))).obj (stalkModuleCat X H z))).toNat := by
+            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+              (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z))).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z))).toNat := by
   unfold Stacks.Chow.sheafMultiplicity
   congr 2
-  exact (stalkIteratedTorRightIso X F G H p q z).toLinearEquiv.length_eq
+  exact (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorRightIso X F G H p q z).toLinearEquiv.length_eq
 
 /-- Above the dimension of `X` the left-associated iterated `Tor` module of the three stalks
 vanishes. -/
-theorem isZero_iteratedTorLeft_stalk (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorLeft_stalk (X : Scheme.{u})
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (F G H : X.Modules) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) (z : X) :
-    IsZero (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (stalkModuleCat X F z)).obj
-      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X G z)).obj
-        (stalkModuleCat X H z))) := by
-  have : Subsingleton ((iteratedTorSheafLeft X F G H p q).presheaf.stalk z) :=
+    IsZero (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z)).obj
+        (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z))) := by
+  have : Subsingleton ((Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q).presheaf.stalk z) :=
     not_nontrivial_iff_subsingleton.mp fun hn =>
-      notMem_supp_iteratedTorSheafLeft_of_lt X hreg F G H d p q hd hdpq z
-        ((SheafOfModules.mem_supp_iff_nontrivial_stalk _ z).mpr hn)
+      Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafLeft_of_lt X hreg F G H d p q hd hdpq z
+        ((Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk _ z).mpr hn)
   exact (ModuleCat.isZero_of_subsingleton
-    (stalkModuleCat X (iteratedTorSheafLeft X F G H p q) z)).of_iso
-      (stalkIteratedTorLeftIso X F G H p q z).symm
+    (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) z)).of_iso
+      (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorLeftIso X F G H p q z).symm
 
 /-- Above the dimension of `X` the right-associated iterated `Tor` module of the three stalks
 vanishes. -/
-theorem isZero_iteratedTorRight_stalk (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorRight_stalk (X : Scheme.{u})
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (F G H : X.Modules) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) (z : X) :
     IsZero (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj
-      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X F z)).obj
-        (stalkModuleCat X G z))).obj (stalkModuleCat X H z)) := by
-  have : Subsingleton ((iteratedTorSheafRight X F G H p q).presheaf.stalk z) :=
+      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+        (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z))).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z)) := by
+  have : Subsingleton ((Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q).presheaf.stalk z) :=
     not_nontrivial_iff_subsingleton.mp fun hn =>
-      notMem_supp_iteratedTorSheafRight_of_lt X hreg F G H d p q hd hdpq z
-        ((SheafOfModules.mem_supp_iff_nontrivial_stalk _ z).mpr hn)
+      Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafRight_of_lt X hreg F G H d p q hd hdpq z
+        ((Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk _ z).mpr hn)
   exact (ModuleCat.isZero_of_subsingleton
-    (stalkModuleCat X (iteratedTorSheafRight X F G H p q) z)).of_iso
-      (stalkIteratedTorRightIso X F G H p q z).symm
+    (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) z)).of_iso
+      (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorRightIso X F G H p q z).symm
 
 /-- At a point of delta-dimension `k` every left-associated iterated `Tor` module of the three
 stalks has finite length. -/
-theorem length_iteratedTorLeft_stalk_ne_top (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hL : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (p q : ℕ) {z : X}
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.length_iteratedTorLeft_stalk_ne_top (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hL : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (p q : ℕ) {z : X}
     (hz : Stacks.Chow.relativeDimension C.dimensionFunction f z = k) :
     Module.length (X.presheaf.stalk z)
-      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (stalkModuleCat X F z)).obj
-        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X G z)).obj
-          (stalkModuleCat X H z))) ≠ ⊤ := by
-  have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
-  rw [← (stalkIteratedTorLeftIso X F G H p q z).toLinearEquiv.length_eq]
-  exact length_stalk_ne_top_of_relativeDimension_eq C f (iteratedTorSheafLeft X F G H p q) k
+      (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z)).obj
+          (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z))) ≠ ⊤ := by
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+  rw [← (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorLeftIso X F G H p q z).toLinearEquiv.length_eq]
+  exact Stacks.AlgebraicGeometry.TorFormula.length_stalk_ne_top_of_relativeDimension_eq C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) k
     (hL p q) hz
 
 /-- At a point of delta-dimension `k` every right-associated iterated `Tor` module of the three
 stalks has finite length. -/
-theorem length_iteratedTorRight_stalk_ne_top (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hR : IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (p q : ℕ) {z : X}
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.length_iteratedTorRight_stalk_ne_top (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hR : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (p q : ℕ) {z : X}
     (hz : Stacks.Chow.relativeDimension C.dimensionFunction f z = k) :
     Module.length (X.presheaf.stalk z)
       (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj
-        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X F z)).obj
-          (stalkModuleCat X G z))).obj (stalkModuleCat X H z)) ≠ ⊤ := by
-  have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
-  rw [← (stalkIteratedTorRightIso X F G H p q z).toLinearEquiv.length_eq]
-  exact length_stalk_ne_top_of_relativeDimension_eq C f (iteratedTorSheafRight X F G H p q) k
+        (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+          (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z))).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z)) ≠ ⊤ := by
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+  rw [← (Stacks.AlgebraicGeometry.TorFormula.stalkIteratedTorRightIso X F G H p q z).toLinearEquiv.length_eq]
+  exact Stacks.AlgebraicGeometry.TorFormula.length_stalk_ne_top_of_relativeDimension_eq C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) k
     (hR p q) hz
 
 /-! ### The coefficients of the two double sums -/
 
 /-- Above the dimension of `X` a summand of the left-associated double sum is the zero cycle. -/
-private lemma coherentSheafCycle_iteratedTorSheafLeft_eq_zero (C : Stacks.Chow.ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X)
-    (F G H : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hL : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (d p q : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafLeft_eq_zero (C : Stacks.Chow.ChowSituation.{u})
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X)
+    (F G H : X.Modules) (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hL : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) :
-    (haveI := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
-     Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafLeft X F G H p q) k (hL p q)) = 0 := by
-  have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
-  exact coherentSheafCycle_eq_zero_of_relativeDimension_ne C f (iteratedTorSheafLeft X F G H p q) k
-    (hL p q) (fun z hz => absurd hz (notMem_supp_iteratedTorSheafLeft_of_lt X
-      (fun w => AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w) F G H d p q hd hdpq z))
+    (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+     Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) k (hL p q)) = 0 := by
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+  exact Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_eq_zero_of_relativeDimension_ne C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) k
+    (hL p q) (fun z hz => absurd hz (Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafLeft_of_lt X
+      (fun w => Stacks.AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w) F G H d p q hd hdpq z))
 
 /-- Above the dimension of `X` a summand of the right-associated double sum is the zero cycle. -/
-private lemma coherentSheafCycle_iteratedTorSheafRight_eq_zero (C : Stacks.Chow.ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X)
-    (F G H : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hR : IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d p q : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafRight_eq_zero (C : Stacks.Chow.ChowSituation.{u})
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X)
+    (F G H : X.Modules) (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hR : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d p q : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hdpq : d < p ∨ d < q) :
-    (haveI := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
-     Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafRight X F G H p q) k (hR p q)) = 0 := by
-  have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
-  exact coherentSheafCycle_eq_zero_of_relativeDimension_ne C f (iteratedTorSheafRight X F G H p q) k
-    (hR p q) (fun z hz => absurd hz (notMem_supp_iteratedTorSheafRight_of_lt X
-      (fun w => AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w) F G H d p q hd hdpq z))
+    (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+     Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) k (hR p q)) = 0 := by
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+  exact Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_eq_zero_of_relativeDimension_ne C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) k
+    (hR p q) (fun z hz => absurd hz (Stacks.AlgebraicGeometry.TorFormula.notMem_supp_iteratedTorSheafRight_of_lt X
+      (fun w => Stacks.AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w) F G H d p q hd hdpq z))
 
 /-- A function on `ℕ × ℕ` vanishing off the indices `p, q ≤ d` is supported in the finite box
 `range (d + 2) ×ˢ range (d + 2)`. -/
-private lemma support_subset_range_prod {M : Type*} [Zero M] (c : ℕ × ℕ → M) (d : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod {M : Type*} [Zero M] (c : ℕ × ℕ → M) (d : ℕ)
     (h : ∀ p q : ℕ, d < p ∨ d < q → c (p, q) = 0) :
     Function.support c ⊆ ↑(Finset.range (d + 2) ×ˢ Finset.range (d + 2)) := by
   intro pq hpq
@@ -391,45 +391,45 @@ private lemma support_subset_range_prod {M : Type*} [Zero M] (c : ℕ × ℕ →
 
 /-- **The coefficient of the left-associated double sum at a point**, as a finite double sum of
 the coefficients of the cycles of the iterated `Tor` sheaves. -/
-theorem iteratedTorCycleLeft_apply (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hL : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (d : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_apply (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hL : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k) (d : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (z : X) :
-    iteratedTorCycleLeft C f hX F G H hF hG hH k hL z =
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft C f hX F G H hF hG hH k hL z =
       ∑ pq ∈ Finset.range (d + 2) ×ˢ Finset.range (d + 2), ((-1 : ℤ) ^ (pq.1 + pq.2)) *
-        (haveI := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
-         Stacks.Chow.sheafCycleCoeff C f (iteratedTorSheafLeft X F G H pq.1 pq.2) k z) := by
-  rw [iteratedTorCycleLeft, finsum_eq_sum_of_support_subset _
-    (support_subset_range_prod _ d fun p q hdpq => ?_)]
+        (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
+         Stacks.Chow.sheafCycleCoeff C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H pq.1 pq.2) k z) := by
+  rw [Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft, finsum_eq_sum_of_support_subset _
+    (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq => ?_)]
   · simp only [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply,
       Stacks.Chow.coherentSheafCycle]
     rfl
-  · simp [coherentSheafCycle_iteratedTorSheafLeft_eq_zero C f hX F G H hF hG hH k hL d p q hd hdpq]
+  · simp [Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafLeft_eq_zero C f hX F G H hF hG hH k hL d p q hd hdpq]
 
 /-- **The coefficient of the right-associated double sum at a point**, as a finite double sum of
 the coefficients of the cycles of the iterated `Tor` sheaves. -/
-theorem iteratedTorCycleRight_apply (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G H : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hR : IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight_apply (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules)
+    (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hR : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (z : X) :
-    iteratedTorCycleRight C f hX F G H hF hG hH k hR z =
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight C f hX F G H hF hG hH k hR z =
       ∑ pq ∈ Finset.range (d + 2) ×ˢ Finset.range (d + 2), ((-1 : ℤ) ^ (pq.1 + pq.2)) *
-        (haveI := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
-         Stacks.Chow.sheafCycleCoeff C f (iteratedTorSheafRight X F G H pq.1 pq.2) k z) := by
-  rw [iteratedTorCycleRight, finsum_eq_sum_of_support_subset _
-    (support_subset_range_prod _ d fun p q hdpq => ?_)]
+        (haveI := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
+         Stacks.Chow.sheafCycleCoeff C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H pq.1 pq.2) k z) := by
+  rw [Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight, finsum_eq_sum_of_support_subset _
+    (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq => ?_)]
   · simp only [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply,
       Stacks.Chow.coherentSheafCycle]
     rfl
-  · simp [coherentSheafCycle_iteratedTorSheafRight_eq_zero C f hX F G H hF hG hH k hR d p q hd hdpq]
+  · simp [Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafRight_eq_zero C f hX F G H hF hG hH k hR d p q hd hdpq]
 
 /-! ### The two double sums as alternating sums of Section 43.14 products -/
 
 /-- Regrouping a finitely supported alternating double sum over `ℕ × ℕ` as an alternating sum of
 alternating sums, the inner one taken over the first index. -/
-private lemma finsum_negOnePow_pow_smul_prod {M : Type*} [AddCommGroup M] (c : ℕ × ℕ → M)
+private lemma _root_.Stacks.AlgebraicGeometry.TorFormula.finsum_negOnePow_pow_smul_prod {M : Type*} [AddCommGroup M] (c : ℕ × ℕ → M)
     (hc : (Function.support c).Finite) :
     (∑ᶠ pq : ℕ × ℕ, ((-1 : ℤ) ^ (pq.1 + pq.2)) • c pq) =
       ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) • ∑ᶠ p : ℕ, ((-1 : ℤ) ^ p) • c (p, q) := by
@@ -476,39 +476,39 @@ the inner index first,
 where `ℱ · Tor_q(𝒢, ℋ) = ∑ₚ (-1)^p [Torₚ(ℱ, Tor_q(𝒢, ℋ))]_k` is the intersection product
 `AlgebraicGeometry.TorFormula.intersectionProductCycle` of Section 43.14 of `ℱ` against the
 `q`-th `Tor` sheaf of `𝒢` and `ℋ`. -/
-theorem iteratedTorCycleLeft_eq_finsum_intersectionProductCycle
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_eq_finsum_intersectionProductCycle
     (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (hX : IsRegular X) (F G H : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent)
-    (hH : H.IsCoherent) (k : ℤ) (hL : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k)
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules) (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G))
+    (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ) (hL : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k)
     (d : ℕ) (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
-    iteratedTorCycleLeft C f hX F G H hF hG hH k hL =
-      ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) • intersectionProductCycle C f hX F (torSheaf X G H q) hF
-        (isCoherent_torSheaf_of_isRegular X hX G H hG hH q) k (fun p => hL p q) := by
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft C f hX F G H hF hG hH k hL =
+      ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) • Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle C f hX F (Stacks.AlgebraicGeometry.TorFormula.torSheaf X G H q) hF
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX G H hG hH q) k (fun p => hL p q) := by
   have hfin : (Function.support fun pq : ℕ × ℕ =>
-      have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
-      Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafLeft X F G H pq.1 pq.2) k
+      have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
+      Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H pq.1 pq.2) k
         (hL pq.1 pq.2)).Finite := by
-    exact (Finset.finite_toSet _).subset (support_subset_range_prod _ d fun p q hdpq =>
-      coherentSheafCycle_iteratedTorSheafLeft_eq_zero C f hX F G H hF hG hH k hL d p q hd hdpq)
-  rw [iteratedTorCycleLeft, finsum_negOnePow_pow_smul_prod _ hfin]
+    exact (Finset.finite_toSet _).subset (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq =>
+      Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafLeft_eq_zero C f hX F G H hF hG hH k hL d p q hd hdpq)
+  rw [Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft, Stacks.AlgebraicGeometry.TorFormula.finsum_negOnePow_pow_smul_prod _ hfin]
   exact finsum_congr fun q => rfl
 
 /-- **The right-associated double sum as an alternating sum of Section 43.14 products.** -/
-theorem iteratedTorCycleRight_eq_finsum_intersectionProductCycle
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight_eq_finsum_intersectionProductCycle
     (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (hX : IsRegular X) (F G H : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent)
-    (hH : H.IsCoherent) (k : ℤ) (hR : IteratedTorSupportBoundRight C f hX F G H hF hG hH k)
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) (F G H : X.Modules) (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G))
+    (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ) (hR : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k)
     (d : ℕ) (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
-    iteratedTorCycleRight C f hX F G H hF hG hH k hR =
-      ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) • intersectionProductCycle C f hX (torSheaf X F G q) H
-        (isCoherent_torSheaf_of_isRegular X hX F G hF hG q) hH k (fun p => hR p q) := by
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight C f hX F G H hF hG hH k hR =
+      ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) • Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle C f hX (Stacks.AlgebraicGeometry.TorFormula.torSheaf X F G q) H
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX F G hF hG q) hH k (fun p => hR p q) := by
   have hfin : (Function.support fun pq : ℕ × ℕ =>
-      have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
-      Stacks.Chow.coherentSheafCycle C f (iteratedTorSheafRight X F G H pq.1 pq.2) k
+      have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
+      Stacks.Chow.coherentSheafCycle C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H pq.1 pq.2) k
         (hR pq.1 pq.2)).Finite := by
-    exact (Finset.finite_toSet _).subset (support_subset_range_prod _ d fun p q hdpq =>
-      coherentSheafCycle_iteratedTorSheafRight_eq_zero C f hX F G H hF hG hH k hR d p q hd hdpq)
-  rw [iteratedTorCycleRight, finsum_negOnePow_pow_smul_prod _ hfin]
+    exact (Finset.finite_toSet _).subset (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq =>
+      Stacks.AlgebraicGeometry.TorFormula.coherentSheafCycle_iteratedTorSheafRight_eq_zero C f hX F G H hF hG hH k hR d p q hd hdpq)
+  rw [Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight, Stacks.AlgebraicGeometry.TorFormula.finsum_negOnePow_pow_smul_prod _ hfin]
   exact finsum_congr fun q => rfl
 
 /-! ### The two double sums agree -/
@@ -523,63 +523,63 @@ as cycles on `X`. The two sides are compared coefficient by coefficient: away fr
 delta-dimension `k` both vanish, and at such a point each coefficient is the alternating double
 sum of the lengths of the iterated `Tor` modules of the three stalks, which agree by
 `Stacks.Intersection.finsum_alternating_length_tor_assoc`. -/
-theorem iteratedTorCycleLeft_eq_iteratedTorCycleRight (C : Stacks.Chow.ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X)
-    (F G H : X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent) (hH : H.IsCoherent) (k : ℤ)
-    (hL : IteratedTorSupportBoundLeft C f hX F G H hF hG hH k)
-    (hR : IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_eq_iteratedTorCycleRight (C : Stacks.Chow.ChowSituation.{u})
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : Stacks.AlgebraicGeometry.IsRegular X)
+    (F G H : X.Modules) (hF : (Stacks.Root.SheafOfModules.IsCoherent F)) (hG : (Stacks.Root.SheafOfModules.IsCoherent G)) (hH : (Stacks.Root.SheafOfModules.IsCoherent H)) (k : ℤ)
+    (hL : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft C f hX F G H hF hG hH k)
+    (hR : Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight C f hX F G H hF hG hH k) (d : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
-    iteratedTorCycleLeft C f hX F G H hF hG hH k hL =
-      iteratedTorCycleRight C f hX F G H hF hG hH k hR := by
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft C f hX F G H hF hG hH k hL =
+      Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight C f hX F G H hF hG hH k hR := by
   have hregz : ∀ w : X, IsRegularLocalRing (X.presheaf.stalk w) :=
-    fun w => AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w
+    fun w => Stacks.AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w
   apply Function.locallyFinsuppWithin.ext
   intro z
-  rw [iteratedTorCycleLeft_apply C f hX F G H hF hG hH k hL d hd z,
-    iteratedTorCycleRight_apply C f hX F G H hF hG hH k hR d hd z]
+  rw [Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_apply C f hX F G H hF hG hH k hL d hd z,
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight_apply C f hX F G H hF hG hH k hR d hd z]
   by_cases hz : Stacks.Chow.relativeDimension C.dimensionFunction f z = k
   · have hcoeffL : ∀ p q : ℕ,
-        (have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
-         Stacks.Chow.sheafCycleCoeff C f (iteratedTorSheafLeft X F G H p q) k z) =
+        (have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+         Stacks.Chow.sheafCycleCoeff C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) k z) =
         ((Module.length (X.presheaf.stalk z)
-          (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (stalkModuleCat X F z)).obj
-            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X G z)).obj
-              (stalkModuleCat X H z)))).toNat : ℤ) := by
+          (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z)).obj
+              (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z)))).toNat : ℤ) := by
       intro p q
-      have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
+      have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH p q
       refine Eq.trans (Stacks.Chow.cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq
-        C f (iteratedTorSheafLeft X F G H p q) k (hL p q) hz) ?_
-      exact sheafMultiplicity_iteratedTorSheafLeft X F G H p q z
+        C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafLeft X F G H p q) k (hL p q) hz) ?_
+      exact Stacks.AlgebraicGeometry.TorFormula.sheafMultiplicity_iteratedTorSheafLeft X F G H p q z
     have hcoeffR : ∀ p q : ℕ,
-        (have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
-         Stacks.Chow.sheafCycleCoeff C f (iteratedTorSheafRight X F G H p q) k z) =
+        (have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+         Stacks.Chow.sheafCycleCoeff C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) k z) =
         ((Module.length (X.presheaf.stalk z)
           (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) p).obj
-            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (stalkModuleCat X F z)).obj
-              (stalkModuleCat X G z))).obj (stalkModuleCat X H z))).toNat : ℤ) := by
+            (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) q).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z)).obj
+              (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z))).obj (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z))).toNat : ℤ) := by
       intro p q
-      have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
+      have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH p q
       refine Eq.trans (Stacks.Chow.cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq
-        C f (iteratedTorSheafRight X F G H p q) k (hR p q) hz) ?_
-      exact sheafMultiplicity_iteratedTorSheafRight X F G H p q z
+        C f (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSheafRight X F G H p q) k (hR p q) hz) ?_
+      exact Stacks.AlgebraicGeometry.TorFormula.sheafMultiplicity_iteratedTorSheafRight X F G H p q z
     refine Eq.trans (Finset.sum_congr rfl fun pq _ => by rw [hcoeffL pq.1 pq.2]) ?_
     refine Eq.trans ?_ (Finset.sum_congr rfl fun pq _ => by rw [hcoeffR pq.1 pq.2]).symm
-    rw [← finsum_eq_sum_of_support_subset _ (support_subset_range_prod _ d fun p q hdpq => ?_),
-      ← finsum_eq_sum_of_support_subset _ (support_subset_range_prod _ d fun p q hdpq => ?_)]
+    rw [← finsum_eq_sum_of_support_subset _ (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq => ?_),
+      ← finsum_eq_sum_of_support_subset _ (Stacks.AlgebraicGeometry.TorFormula.support_subset_range_prod _ d fun p q hdpq => ?_)]
     rotate_left
-    · simp [length_eq_zero_of_isZero (isZero_iteratedTorRight_stalk X hregz F G H d p q hd hdpq z)]
-    · simp [length_eq_zero_of_isZero (isZero_iteratedTorLeft_stalk X hregz F G H d p q hd hdpq z)]
+    · simp [Stacks.AlgebraicGeometry.TorFormula.length_eq_zero_of_isZero (Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorRight_stalk X hregz F G H d p q hd hdpq z)]
+    · simp [Stacks.AlgebraicGeometry.TorFormula.length_eq_zero_of_isZero (Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorLeft_stalk X hregz F G H d p q hd hdpq z)]
     exact Stacks.Intersection.finsum_alternating_length_tor_assoc (X.presheaf.stalk z)
-      (stalkModuleCat X F z) (stalkModuleCat X G z) (stalkModuleCat X H z) d
-      (fun p q => length_iteratedTorLeft_stalk_ne_top C f hX F G H hF hG hH k hL p q hz)
-      (fun p q => length_iteratedTorRight_stalk_ne_top C f hX F G H hF hG hH k hR p q hz)
-      (fun p q h => isZero_iteratedTorLeft_stalk X hregz F G H d p q hd h z)
-      (fun p q h => isZero_iteratedTorRight_stalk X hregz F G H d p q hd h z)
+      (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X F z) (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X G z) (Stacks.AlgebraicGeometry.TorFormula.stalkModuleCat X H z) d
+      (fun p q => Stacks.AlgebraicGeometry.TorFormula.length_iteratedTorLeft_stalk_ne_top C f hX F G H hF hG hH k hL p q hz)
+      (fun p q => Stacks.AlgebraicGeometry.TorFormula.length_iteratedTorRight_stalk_ne_top C f hX F G H hF hG hH k hR p q hz)
+      (fun p q h => Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorLeft_stalk X hregz F G H d p q hd h z)
+      (fun p q h => Stacks.AlgebraicGeometry.TorFormula.isZero_iteratedTorRight_stalk X hregz F G H d p q hd h z)
   · refine Eq.trans (Finset.sum_eq_zero fun pq _ => ?_)
       (Finset.sum_eq_zero fun pq _ => ?_).symm
-    · have := isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
+    · have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX F G H hF hG hH pq.1 pq.2
       simp [Stacks.Chow.sheafCycleCoeff, hz]
-    · have := isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
+    · have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX F G H hF hG hH pq.1 pq.2
       simp [Stacks.Chow.sheafCycleCoeff, hz]
 
 /-! ### The three closed subvarieties of Section 43.20 -/
@@ -588,48 +588,48 @@ theorem iteratedTorCycleLeft_eq_iteratedTorCycleRight (C : Stacks.Chow.ChowSitua
 reduced closures of three points has dimension at most `m`, then every left-associated iterated
 `Tor` sheaf of their structure sheaves has support of delta-dimension at most `m`, which is what
 makes the alternating double sum a sum of `m`-cycles. -/
-theorem iteratedTorSupportBoundLeft_of_topologicalKrullDim_le (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundLeft_of_topologicalKrullDim_le (k : Type u) [Field k]
     {X : Scheme.{u}} (sX : X ⟶ (Stacks.Chow.fieldChowSituation k).S) [LocallyOfFiniteType sX]
-    [IsLocallyNoetherian X] (hX : IsRegular X) (u v w : X) (m : ℕ)
+    [IsLocallyNoetherian X] (hX : Stacks.AlgebraicGeometry.IsRegular X) (u v w : X) (m : ℕ)
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) ≤
       (m : WithBot ℕ∞)) :
-    IteratedTorSupportBoundLeft (Stacks.Chow.fieldChowSituation k) sX hX
-      (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-      (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-      (isCoherent_structureSheafAt w) (m : ℤ) := by
+    Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundLeft (Stacks.Chow.fieldChowSituation k) sX hX
+      (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ) := by
   intro p q
-  have := isCoherent_iteratedTorSheafLeft X hX (structureSheafAt u) (structureSheafAt v)
-    (structureSheafAt w) (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-    (isCoherent_structureSheafAt w) p q
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafLeft X hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) p q
   refine Stacks.Chow.schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le k sX _ m ?_
   refine le_trans ?_ huvw
   refine (Topology.IsEmbedding.inclusion ?_).isInducing.topologicalKrullDim_le
-  refine (supp_iteratedTorSheafLeft_subset X (structureSheafAt u) (structureSheafAt v)
-    (structureSheafAt w) p q).trans ?_
-  rw [supp_structureSheafAt, supp_structureSheafAt, supp_structureSheafAt]
+  refine (Stacks.AlgebraicGeometry.TorFormula.supp_iteratedTorSheafLeft_subset X (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) p q).trans ?_
+  rw [Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt, Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt, Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt]
 
 /-- **The bound of Section 43.20 discharged, right-associated.** -/
-theorem iteratedTorSupportBoundRight_of_topologicalKrullDim_le (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundRight_of_topologicalKrullDim_le (k : Type u) [Field k]
     {X : Scheme.{u}} (sX : X ⟶ (Stacks.Chow.fieldChowSituation k).S) [LocallyOfFiniteType sX]
-    [IsLocallyNoetherian X] (hX : IsRegular X) (u v w : X) (m : ℕ)
+    [IsLocallyNoetherian X] (hX : Stacks.AlgebraicGeometry.IsRegular X) (u v w : X) (m : ℕ)
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) ≤
       (m : WithBot ℕ∞)) :
-    IteratedTorSupportBoundRight (Stacks.Chow.fieldChowSituation k) sX hX
-      (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-      (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-      (isCoherent_structureSheafAt w) (m : ℤ) := by
+    Stacks.AlgebraicGeometry.TorFormula.IteratedTorSupportBoundRight (Stacks.Chow.fieldChowSituation k) sX hX
+      (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ) := by
   intro p q
-  have := isCoherent_iteratedTorSheafRight X hX (structureSheafAt u) (structureSheafAt v)
-    (structureSheafAt w) (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-    (isCoherent_structureSheafAt w) p q
+  have := Stacks.AlgebraicGeometry.TorFormula.isCoherent_iteratedTorSheafRight X hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) p q
   refine Stacks.Chow.schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le k sX _ m ?_
   refine le_trans ?_ huvw
   refine (Topology.IsEmbedding.inclusion ?_).isInducing.topologicalKrullDim_le
-  refine (supp_iteratedTorSheafRight_subset X (structureSheafAt u) (structureSheafAt v)
-    (structureSheafAt w) p q).trans ?_
-  rw [supp_structureSheafAt, supp_structureSheafAt, supp_structureSheafAt]
+  refine (Stacks.AlgebraicGeometry.TorFormula.supp_iteratedTorSheafRight_subset X (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) p q).trans ?_
+  rw [Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt, Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt, Stacks.AlgebraicGeometry.TorFormula.supp_structureSheafAt]
 
 /-- **Stacks 0B1L, as an identity of cycles on `X`.** Let `X` be a nonsingular variety over `k`
 of dimension at most `n`, and let `U`, `V`, `W` be the reduced closures of three points, with
@@ -640,27 +640,27 @@ of dimension at most `n`, and let `U`, `V`, `W` be the reduced closures of three
 agree as cycles on `X`. In the source's notation `m = dim U + dim V + dim W - 2 dim X`, and the
 hypothesis `dim (U ∩ V ∩ W) ≤ m` is the displayed dimension hypothesis of the lemma; the
 delta-dimension bounds that make the two sums sums of `m`-cycles are discharged from it. -/
-theorem iteratedTorCycle_assoc_of_closures (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycle_assoc_of_closures (k : Type u) [Field k] {X : Scheme.{u}}
     (sX : X ⟶ (Stacks.Chow.fieldChowSituation k).S) [LocallyOfFiniteType sX]
-    [IsLocallyNoetherian X] (hX : IsRegular X) (u v w : X) (n m : ℕ)
+    [IsLocallyNoetherian X] (hX : Stacks.AlgebraicGeometry.IsRegular X) (u v w : X) (n m : ℕ)
     (hdimX : topologicalKrullDim X ≤ (n : WithBot ℕ∞))
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) ≤
       (m : WithBot ℕ∞)) :
-    iteratedTorCycleLeft (Stacks.Chow.fieldChowSituation k) sX hX
-        (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-        (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-        (isCoherent_structureSheafAt w) (m : ℤ)
-        (iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw) =
-      iteratedTorCycleRight (Stacks.Chow.fieldChowSituation k) sX hX
-        (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-        (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-        (isCoherent_structureSheafAt w) (m : ℤ)
-        (iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw) :=
-  iteratedTorCycleLeft_eq_iteratedTorCycleRight (Stacks.Chow.fieldChowSituation k) sX hX
-    (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-    (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-    (isCoherent_structureSheafAt w) (m : ℤ) _ _ n hdimX
+    Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft (Stacks.Chow.fieldChowSituation k) sX hX
+        (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ)
+        (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw) =
+      Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight (Stacks.Chow.fieldChowSituation k) sX hX
+        (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ)
+        (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw) :=
+  Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_eq_iteratedTorCycleRight (Stacks.Chow.fieldChowSituation k) sX hX
+    (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+    (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ) _ _ n hdimX
 
 /-- **Stacks 0B1L, as an identity of Section 43.14 intersection products on `X`.** Let `X` be a
 nonsingular variety over `k` of dimension at most `n`, and let `U`, `V`, `W` be the reduced
@@ -684,41 +684,41 @@ whose main case
 `Stacks.Intersection.ReductionToDiagonal.torFormulaCycleIntersectionProduct_assoc_of_closures`
 feeds this identity to `Stacks.Intersection.ReductionToDiagonal.torFormula`.  Registering
 the tag here would put it on an intermediate identity, which this development does not do. -/
-theorem intersectionProductCycle_assoc_of_closures (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle_assoc_of_closures (k : Type u) [Field k] {X : Scheme.{u}}
     (sX : X ⟶ (Stacks.Chow.fieldChowSituation k).S) [LocallyOfFiniteType sX]
-    [IsLocallyNoetherian X] (hX : IsRegular X) (u v w : X) (n m : ℕ)
+    [IsLocallyNoetherian X] (hX : Stacks.AlgebraicGeometry.IsRegular X) (u v w : X) (n m : ℕ)
     (hdimX : topologicalKrullDim X ≤ (n : WithBot ℕ∞))
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) ≤
       (m : WithBot ℕ∞)) :
     (∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) •
-        intersectionProductCycle (Stacks.Chow.fieldChowSituation k) sX hX (structureSheafAt u)
-          (torSheaf X (structureSheafAt v) (structureSheafAt w) q)
-          (isCoherent_structureSheafAt u)
-          (isCoherent_torSheaf_of_isRegular X hX (structureSheafAt v) (structureSheafAt w)
-            (isCoherent_structureSheafAt v) (isCoherent_structureSheafAt w) q) (m : ℤ)
+        Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle (Stacks.Chow.fieldChowSituation k) sX hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u)
+          (Stacks.AlgebraicGeometry.TorFormula.torSheaf X (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) q)
+          (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u)
+          (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+            (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) q) (m : ℤ)
           (fun p =>
-            iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw p q)) =
+            Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw p q)) =
       ∑ᶠ q : ℕ, ((-1 : ℤ) ^ q) •
-        intersectionProductCycle (Stacks.Chow.fieldChowSituation k) sX hX
-          (torSheaf X (structureSheafAt u) (structureSheafAt v) q) (structureSheafAt w)
-          (isCoherent_torSheaf_of_isRegular X hX (structureSheafAt u) (structureSheafAt v)
-            (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v) q)
-          (isCoherent_structureSheafAt w) (m : ℤ)
+        Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle (Stacks.Chow.fieldChowSituation k) sX hX
+          (Stacks.AlgebraicGeometry.TorFormula.torSheaf X (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) q) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+          (Stacks.AlgebraicGeometry.TorFormula.isCoherent_torSheaf_of_isRegular X hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+            (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v) q)
+          (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ)
           (fun p =>
-            iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw p q) :=
+            Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw p q) :=
   Eq.trans
-    (iteratedTorCycleLeft_eq_finsum_intersectionProductCycle (Stacks.Chow.fieldChowSituation k)
-      sX hX (structureSheafAt u) (structureSheafAt v) (structureSheafAt w)
-      (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-      (isCoherent_structureSheafAt w) (m : ℤ)
-      (iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw) n hdimX).symm
-    (Eq.trans (iteratedTorCycle_assoc_of_closures k sX hX u v w n m hdimX huvw)
-      (iteratedTorCycleRight_eq_finsum_intersectionProductCycle
-        (Stacks.Chow.fieldChowSituation k) sX hX (structureSheafAt u) (structureSheafAt v)
-        (structureSheafAt w) (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v)
-        (isCoherent_structureSheafAt w) (m : ℤ)
-        (iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw) n hdimX))
+    (Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleLeft_eq_finsum_intersectionProductCycle (Stacks.Chow.fieldChowSituation k)
+      sX hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+      (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ)
+      (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundLeft_of_topologicalKrullDim_le k sX hX u v w m huvw) n hdimX).symm
+    (Eq.trans (Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycle_assoc_of_closures k sX hX u v w n m hdimX huvw)
+      (Stacks.AlgebraicGeometry.TorFormula.iteratedTorCycleRight_eq_finsum_intersectionProductCycle
+        (Stacks.Chow.fieldChowSituation k) sX hX (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt v)
+        (Stacks.AlgebraicGeometry.TorFormula.structureSheafAt w) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt u) (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt v)
+        (Stacks.AlgebraicGeometry.TorFormula.isCoherent_structureSheafAt w) (m : ℤ)
+        (Stacks.AlgebraicGeometry.TorFormula.iteratedTorSupportBoundRight_of_topologicalKrullDim_le k sX hX u v w m huvw) n hdimX))
 
 end AlgebraicGeometry.TorFormula
 

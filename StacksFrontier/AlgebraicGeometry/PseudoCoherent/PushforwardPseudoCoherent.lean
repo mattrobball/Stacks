@@ -89,11 +89,13 @@ when the ring universe and the space universe of the ringed space agree.
 * [The Stacks Project, Lemma 36.60.9 (09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v₁ u₁
 
@@ -117,10 +119,11 @@ public theorem isZero_cycles_of_isZero_X (K : CochainComplex C ℤ) (j : ℤ) (h
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- Restriction of sheaves of modules to the slice `Over W` of the site of opens of a ringed space
 is a left adjoint: it is the pushforward along the identity morphism of sheaves of rings.
@@ -128,7 +131,7 @@ is a left adjoint: it is the pushforward along the identity morphism of sheaves 
 Spelling this out is what lets typeclass resolution see that restriction to a slice preserves
 finite colimits, and in particular epimorphisms; the two descriptions of the functor are
 definitionally but not reducibly equal, so the instance is not found on its own. -/
-public instance overFunctor_isLeftAdjoint (X : RingedSpace.{u, u}) (W : Opens X.carrier) :
+public instance overFunctor_isLeftAdjoint (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) :
     (SheafOfModules.overFunctor.{u} (structureSheafOfRings X) W).IsLeftAdjoint :=
   inferInstanceAs (SheafOfModules.pushforward.{u}
     (𝟙 ((structureSheafOfRings X).over W))).IsLeftAdjoint
@@ -257,7 +260,7 @@ types are reindexed by `Equiv.ulift`.
 
 The `ULift` is forced by `SheafOfModules.free`, which indexes free modules by types in the
 universe of the sheaf of rings. -/
-public def freeOverBiproductIso (X : RingedSpace.{u, u}) (W : Opens X.carrier) (n : ℕ) :
+public def freeOverBiproductIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) (n : ℕ) :
     SheafOfModules.free (R := (structureSheafOfRings X).over W) (ULift.{u} (Fin n)) ≅
       ⨁ fun _ : Fin n => SheafOfModules.unit ((structureSheafOfRings X).over W) :=
   (biproduct.isoCoproduct (fun _ : ULift.{u} (Fin n) =>
@@ -272,10 +275,10 @@ One does not need restriction to *preserve* the biproduct: it is additive, so th
 comparison morphisms compose to the identity (`CategoryTheory.Functor.retractMapBiproduct`), and
 it takes the unit sheaf of modules to the unit sheaf of modules over the slice
 (`SheafOfModules.overUnitIso`). -/
-public def finiteFreeOverRetract (X : RingedSpace.{u, u}) (W : Opens X.carrier) (n : ℕ) :
+public def finiteFreeOverRetract (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) (n : ℕ) :
     Retract ((finiteFree X n).over W)
       (⨁ fun _ : Fin n => SheafOfModules.unit ((structureSheafOfRings X).over W)) :=
-  ((SheafOfModules.overFunctor (structureSheafOfRings X) W).retractMapBiproduct
+  ((CategoryTheory.Functor.retractMapBiproduct (SheafOfModules.overFunctor (structureSheafOfRings X) W))
       fun _ : Fin n => structureModule X).trans
     (Retract.ofIso (biproduct.mapIso fun _ : Fin n =>
       SheafOfModules.overUnitIso (structureSheafOfRings X) W))
@@ -366,3 +369,4 @@ public theorem isFiniteType_homology_of_isStrictlyPerfect
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

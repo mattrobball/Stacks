@@ -73,7 +73,7 @@ sheaves of modules on an open subspace of a scheme are found in the ringed-space
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ClosedSupportPerfect (pullbackOpenRestrictionIso
   derivedRestrictionAlongOpen_isRightDerived)
 open Stacks.Cohomology.PushforwardRestriction (isZero_derived_of_homology_isZero
@@ -83,7 +83,7 @@ open Stacks.LocalCohomology (schemeRestrictFunctor_eq_moduleRestriction)
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.DerivedQCoh
 
@@ -91,14 +91,14 @@ variable {X : Scheme.{u}}
 
 /-- Enlarging the subset preserves the condition that all cohomology be supported on it. -/
 theorem cohomologySupportedOn_mono_standard {S T : Set X} (hST : S ⊆ T)
-    {E : DerivedCategory X.Modules} (hE : CohomologySupportedOn X.ringCatSheaf S E) :
-    CohomologySupportedOn X.ringCatSheaf T E :=
+    {E : DerivedCategory X.Modules} (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf S E) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E :=
   fun i x hx => hE i x fun h => hx (hST h)
 
 /-- An object of the derived category all of whose cohomology is supported on the empty set is
 zero: every cohomology sheaf then has all its stalks zero. -/
 theorem isZero_of_cohomologySupportedOn_empty_standard (E : DerivedCategory X.Modules)
-    (hE : CohomologySupportedOn X.ringCatSheaf (∅ : Set X) E) : IsZero E := by
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf (∅ : Set X) E) : IsZero E := by
   refine isZero_derived_of_homology_isZero E fun n => ?_
   exact isZero_sheafOfModules_of_stalk_isZero X.ringCatSheaf _ fun x => hE n x (by simp)
 
@@ -121,7 +121,7 @@ private def stalkDerivedRestrictIso (U : X.Opens) (n : ℤ) (E : DerivedCategory
         (((DerivedCategory.homologyFunctor X.Modules n).obj E).val.presheaf) y.val :=
   (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
       ((toAb (resRing U X.ringCatSheaf)).mapIso
-        (((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso n).app E ≪≫
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) n)).app E ≪≫
           (restrictFunctorIsoJStar U).app _)) ≪≫
     TopCat.Presheaf.stalkRestrictIso U
       (((DerivedCategory.homologyFunctor X.Modules n).obj E).val.presheaf) y
@@ -130,8 +130,8 @@ private def stalkDerivedRestrictIso (U : X.Opens) (n : ℤ) (E : DerivedCategory
 `E` has vanishing stalks outside `T`, the same holds for the restriction of `E` to an open
 subscheme `U` and the preimage of `T` in `U`. -/
 theorem cohomologySupportedOn_derivedRestrict (U : X.Opens) (T : Set X)
-    (E : DerivedCategory X.Modules) (hE : CohomologySupportedOn X.ringCatSheaf T E) :
-    CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E) :
+    AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) :=
   fun n y hy => (hE n y.val hy).of_iso (stalkDerivedRestrictIso U n E y)
 
@@ -140,9 +140,9 @@ restriction of `E` to each member is supported on the preimage of `T`, then `E` 
 `T`. -/
 theorem cohomologySupportedOn_of_iSup_eq_top {ι : Type*} (U : ι → X.Opens)
     (hU : iSup U = ⊤) (T : Set X) (E : DerivedCategory X.Modules)
-    (hE : ∀ i : ι, CohomologySupportedOn (U i).toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (hE : ∀ i : ι, AlgebraicGeometry.CohomologySupportedOn (U i).toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Scheme.Modules.restrictFunctor (U i).ι).mapDerivedCategory.obj E)) :
-    CohomologySupportedOn X.ringCatSheaf T E := by
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E := by
   intro n x hx
   obtain ⟨i, hi⟩ : ∃ i : ι, x ∈ U i := by
     have htop : x ∈ (iSup U : X.Opens) := by rw [hU]; trivial
@@ -152,11 +152,11 @@ theorem cohomologySupportedOn_of_iSup_eq_top {ι : Type*} (U : ι → X.Opens)
 /-- **Cohomological support is local for a covering by two opens.** -/
 theorem cohomologySupportedOn_of_sup_eq_top (U V : X.Opens) (hUV : U ⊔ V = ⊤) (T : Set X)
     (E : DerivedCategory X.Modules)
-    (hU : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (hU : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E))
-    (hV : CohomologySupportedOn V.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (hV : AlgebraicGeometry.CohomologySupportedOn V.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E)) :
-    CohomologySupportedOn X.ringCatSheaf T E := by
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E := by
   refine cohomologySupportedOn_of_iSup_eq_top (fun b : Bool => if b then U else V) ?_ T E ?_
   · rw [← hUV]
     refine le_antisymm (iSup_le fun b => ?_) (sup_le (le_iSup_of_le true le_rfl)
@@ -172,8 +172,8 @@ theorem cohomologySupportedOn_of_sup_eq_top (U V : X.Opens) (hUV : U ⊔ V = ⊤
 /-- Cohomological support is invariant under isomorphism. -/
 theorem cohomologySupportedOn_of_iso {Y : Scheme.{u}} (T : Set Y)
     {E E' : DerivedCategory Y.Modules} (e : E ≅ E')
-    (hE : CohomologySupportedOn Y.ringCatSheaf T E) :
-    CohomologySupportedOn Y.ringCatSheaf T E' := fun n x hx =>
+    (hE : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf T E) :
+    AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf T E' := fun n x hx =>
   (hE n x hx).of_iso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
     ((toAb Y.ringCatSheaf).mapIso
       ((DerivedCategory.homologyFunctor Y.Modules n).mapIso e).symm))
@@ -183,13 +183,13 @@ If `U ⊔ V = ⊤` and the derived pullbacks of `E` to `U` and to `V` are suppor
 of `T`, then `E` is supported on `T`. -/
 theorem cohomologySupportedOn_of_derivedPullback_sup_eq_top (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     (T : Set X) (E : DerivedCategory X.Modules)
-    (hU : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (hU : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (X.toRingedSpace.ofRestrict U.isOpenEmbedding)).obj E))
-    (hV : CohomologySupportedOn V.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
+    (hV : AlgebraicGeometry.CohomologySupportedOn V.toScheme.ringCatSheaf (Subtype.val ⁻¹' T)
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (X.toRingedSpace.ofRestrict V.isOpenEmbedding)).obj E)) :
-    CohomologySupportedOn X.ringCatSheaf T E :=
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E :=
   cohomologySupportedOn_of_sup_eq_top U V hUV T E
     (cohomologySupportedOn_of_iso _
       ((Stacks.RestrictionSpellings.derivedPullbackIsoRestrictFunctor X U).app E) hU)
@@ -204,7 +204,7 @@ theorem isQuasicoherent_derivedRestrict (U : X.Opens) (E : DerivedCategory X.Mod
   intro n
   let _ : ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent := hE n
   refine (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).prop_of_iso
-    ((((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso n).app E).symm) ?_
+    ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) n)).app E).symm) ?_
   exact inferInstanceAs ((Scheme.Modules.restrictFunctor U.ι).obj
     ((DerivedCategory.homologyFunctor X.Modules n).obj E)).IsQuasicoherent
 
@@ -226,7 +226,7 @@ theorem isZero_homology_of_isZero {C : Type*} [Category* C] [Abelian C]
 disjoint from `T`. -/
 private theorem isZero_derivedRestrict_of_supported (T : Set X) (V : X.Opens)
     (hV : (V : Set X) ⊆ Tᶜ) (E : DerivedCategory X.Modules)
-    (hE : CohomologySupportedOn X.ringCatSheaf T E) :
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E) :
     IsZero ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E) := by
   refine isZero_derived_of_homology_isZero _ fun n => ?_
   exact isZero_sheafOfModules_of_stalk_isZero (resRing V X.ringCatSheaf) _
@@ -241,7 +241,7 @@ public alias isZero_derivedRestrict_of_cohomologySupportedOn_of_subset_compl :=
 public theorem cohomologySupportedOn_compl_opens_of_isZero_derivedRestrict (U : X.Opens)
     (G : DerivedCategory X.Modules)
     (hG : IsZero ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj G)) :
-    CohomologySupportedOn X.ringCatSheaf ((U : Set X)ᶜ) G := by
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((U : Set X)ᶜ) G := by
   intro n x hx
   have hxU : x ∈ U := by simpa using hx
   refine IsZero.of_iso ?_ (stalkDerivedRestrictIso U n G ⟨x, hxU⟩).symm
@@ -264,11 +264,11 @@ private theorem isZero_derivedRestrict_iff_isZero_derivedPullback {Y : Scheme.{u
       IsZero ((DerivedCategory.homologyFunctor _ n).obj
         ((modulePullback (Y.toRingedSpace.ofRestrict V.isOpenEmbedding)).mapDerivedCategory.obj
           E)) := by
-    refine (((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryHomologyIso n).app
+    refine (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor V.ι) n)).app
       E).isZero_iff.trans ?_
     rw [schemeRestrictFunctor_eq_moduleRestriction Y V]
-    refine Iff.trans ?_ (((modulePullback
-      (Y.toRingedSpace.ofRestrict V.isOpenEmbedding)).mapDerivedCategoryHomologyIso n).app
+    refine Iff.trans ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback
+      (Y.toRingedSpace.ofRestrict V.isOpenEmbedding)) n)).app
         E).isZero_iff.symm
     exact ((pullbackOpenRestrictionIso Y.toRingedSpace V).app _).isZero_iff.symm
   exact ⟨fun hz => isZero_derived_of_homology_isZero _ fun n =>
@@ -302,8 +302,8 @@ theorem cohomologySupportedOn_derivedPushforward (U : X.Opens) (T : Set X) (hT :
     [Rj.IsRightDerivedFunctor ηj
       (HomotopyCategory.quasiIso U.toScheme.Modules (ComplexShape.up ℤ))]
     (E : DerivedCategory U.toScheme.Modules)
-    (hE : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) E) :
-    CohomologySupportedOn X.ringCatSheaf T (Rj.obj E) := by
+    (hE : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) E) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T (Rj.obj E) := by
   let V : X.Opens := ⟨Tᶜ, hT.isOpen_compl⟩
   let W : U.toScheme.Opens := U.ι ⁻¹ᵁ V
   have hsquare : IsPullback W.ι (U.ι ∣_ V) U.ι V.ι :=
@@ -365,12 +365,12 @@ isomorphism on an open subscheme `U`, the third vertex of a distinguished triang
 morphism has its cohomology supported on `T \ U`. -/
 private theorem exists_cocone_supportedOn_diff (U : X.Opens) (T : Set X) (hT : IsClosed T)
     {E F : DerivedCategory X.Modules} (f : E ⟶ F)
-    (hE : CohomologySupportedOn X.ringCatSheaf T E)
-    (hF : CohomologySupportedOn X.ringCatSheaf T F)
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E)
+    (hF : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T F)
     (hIso : IsIso ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map f)) :
     ∃ (G : DerivedCategory X.Modules) (g : F ⟶ G) (δ : G ⟶ E⟦(1 : ℤ)⟧),
       Pretriangulated.Triangle.mk f g δ ∈ distTriang _ ∧
-        CohomologySupportedOn X.ringCatSheaf (T \ (U : Set X)) G := by
+        AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf (T \ (U : Set X)) G := by
   classical
   obtain ⟨G, g, δ, hDist⟩ := Pretriangulated.distinguished_cocone_triangle f
   let V : X.Opens := ⟨Tᶜ, hT.isOpen_compl⟩
@@ -427,14 +427,14 @@ theorem exists_derivedRestrict_triangle (U : X.Opens) (T : Set X) (hT : IsClosed
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rj)
     [Rj.IsRightDerivedFunctor ηj
       (HomotopyCategory.quasiIso U.toScheme.Modules (ComplexShape.up ℤ))]
-    (E : DerivedCategory X.Modules) (hE : CohomologySupportedOn X.ringCatSheaf T E)
-    (hPush : CohomologySupportedOn X.ringCatSheaf T
+    (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E)
+    (hPush : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T
       (Rj.obj ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E))) :
     ∃ S : Pretriangulated.Triangle (DerivedCategory X.Modules),
       S.obj₁ = E ∧
         S.obj₂ = Rj.obj ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) ∧
         S ∈ distTriang _ ∧
-        CohomologySupportedOn X.ringCatSheaf (T \ (U : Set X)) S.obj₃ := by
+        AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf (T \ (U : Set X)) S.obj₃ := by
   obtain ⟨ff⟩ := nonempty_fullyFaithful_of_model U Rj ηj
   let _ := ff.full
   let _ := ff.faithful
@@ -457,15 +457,15 @@ theorem property_of_finite_affine_support_standard (X : Scheme.{u}) [CompactSpac
     (htri : ∀ T : Pretriangulated.Triangle (DerivedCategory X.Modules),
       T ∈ distTriang _ → P T.obj₂ → P T.obj₃ → P T.obj₁)
     (hstep : ∀ (U : X.Opens), IsAffineOpen U → ∀ (S : Set X), IsClosed S → ∀ E, Q E →
-      CohomologySupportedOn X.ringCatSheaf S E →
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf S E →
       ∃ T : Pretriangulated.Triangle (DerivedCategory X.Modules),
         T.obj₁ = E ∧ T ∈ distTriang _ ∧ P T.obj₂ ∧ Q T.obj₃ ∧
-        CohomologySupportedOn X.ringCatSheaf (S \ (U : Set X)) T.obj₃) :
+        AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf (S \ (U : Set X)) T.obj₃) :
     ∀ E, Q E → P E := by
   classical
   have hs : ∀ (s : Finset X.Opens), (∀ U ∈ s, IsAffineOpen U) →
       ∀ (S : Set X), IsClosed S → S ⊆ ⋃ U ∈ s, (U : Set X) →
-        ∀ E, Q E → CohomologySupportedOn X.ringCatSheaf S E → P E := by
+        ∀ E, Q E → AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf S E → P E := by
     intro s
     induction s using Finset.induction_on with
     | empty =>

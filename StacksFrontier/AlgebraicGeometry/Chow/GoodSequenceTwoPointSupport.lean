@@ -44,7 +44,9 @@ initial segments.
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -125,3 +127,4 @@ public theorem exists_notMem_smul_eq_zero_of_isFiniteLength
   simpa using hmem
 
 end Module.FiniteLength
+end Stacks

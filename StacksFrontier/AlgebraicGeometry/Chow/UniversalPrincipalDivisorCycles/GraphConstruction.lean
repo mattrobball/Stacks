@@ -51,7 +51,7 @@ universe u
 namespace Stacks.Chow
 
 /-- A nonempty open of an integral scheme is dense. -/
-theorem dense_opens_of_nonempty {X : Scheme.{u}} [IsIntegral X] (U : X.Opens)
+theorem dense_opens_of_nonempty {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     [Nonempty U.toScheme] : Dense (U : Set X) :=
   U.is_open'.dense (Set.nonempty_coe_sort.mp ‹_›)
 
@@ -71,8 +71,8 @@ theorem quasiCompact_opens_ι_of_chowSituation (U : X.Opens) : QuasiCompact U.ι
 
 /-- The closure `Y` of the graph of a section on a nonempty open of an integral scheme locally of
 finite type over the base of a Chow situation is integral. -/
-instance isIntegral_graphClosure_of_chowSituation [IsIntegral X] (U : X.Opens)
-    [Nonempty U.toScheme] (s : Γ(X, U)) : IsIntegral (graphClosure sX U s) :=
+instance isIntegral_graphClosure_of_chowSituation [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
+    [Nonempty U.toScheme] (s : Γ(X, U)) : AlgebraicGeometry.IsIntegral (graphClosure sX U s) :=
   have := quasiCompact_opens_ι_of_chowSituation C sX U
   isIntegral_graphClosure sX U s (dense_opens_of_nonempty U)
 
@@ -83,7 +83,7 @@ theorem graphPreimageDense_of_chowSituation (U : X.Opens) (s : Γ(X, U)) :
   dense_graphPreimage sX U s
 
 /-- The closure `Y` of the graph has the delta-dimension of `X`. -/
-theorem schemeDeltaDimension_graphClosure_of_chowSituation [IsIntegral X] (n : ℤ)
+theorem schemeDeltaDimension_graphClosure_of_chowSituation [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (dimX : schemeDeltaDimension C sX = (n : EInt)) (U : X.Opens) [Nonempty U.toScheme]
     (g : (Γ(X, U))ˣ) : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt) :=
   have := quasiCompact_opens_ι_of_chowSituation C sX U
@@ -103,7 +103,7 @@ theorem isIso_graphProjection_morphismRestrict (U : X.Opens) (s : Γ(X, U)) :
 /-- **Part (3) of Stacks Project, Tag 02RQ.** The pullbacks `Y₀ = q⁻¹D₀` and `Y_∞ = q⁻¹D_∞` of
 the zero and infinity divisors of `ℙ¹_S` along `q : Y ⟶ ℙ¹_S` are defined. -/
 @[stacks 02RQ "part (3)"]
-theorem isPullbackDefined_graphFibres [IsIntegral X] (U : X.Opens) [Nonempty U.toScheme]
+theorem isPullbackDefined_graphFibres [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U.toScheme]
     (g : (Γ(X, U))ˣ) :
     Stacks.Divisors.IsPullbackDefined (graphLineProjection sX U ↑g) (lineZeroDivisor C.S) ∧
       Stacks.Divisors.IsPullbackDefined (graphLineProjection sX U ↑g)
@@ -118,7 +118,7 @@ function `f` is the difference `[Y₀]_{n-1} - [Y_∞]_{n-1}` of the cycles of t
 Here `f` on `Y` is the pullback of the invertible section `g` to the dense open `p⁻¹(U)`, carried
 to the function field by `Stacks.Chow.rationalFunctionsEquivFunctionField`. -/
 @[stacks 02RQ "part (4)"]
-theorem principalDivisorCycle_graphClosure_eq_fibreCycles_sub [IsIntegral X] (n : ℤ)
+theorem principalDivisorCycle_graphClosure_eq_fibreCycles_sub [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (dimX : schemeDeltaDimension C sX = (n : EInt)) (U : X.Opens) [Nonempty U.toScheme]
     (g : (Γ(X, U))ˣ) :
     principalDivisorCycle C (graphBaseMorphism sX U ↑g)
@@ -135,7 +135,7 @@ theorem principalDivisorCycle_graphClosure_eq_fibreCycles_sub [IsIntegral X] (n 
 /-- **Part (5) of Stacks Project, Tag 02RQ.** The principal divisor of `f` on `X` is the proper
 pushforward along `p : Y ⟶ X` of the principal divisor of `f` on `Y`. -/
 @[stacks 02RQ "part (5)"]
-theorem principalDivisorCycle_eq_properPushforward_graphClosure [IsIntegral X] (n : ℤ)
+theorem principalDivisorCycle_eq_properPushforward_graphClosure [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (dimX : schemeDeltaDimension C sX = (n : EInt)) (f : (rationalFunctions X)ˣ) (U : X.Opens)
     [Nonempty U.toScheme] (g : (Γ(X, U))ˣ)
     (f_eq : ofSection X ⟨U, dense_opens_of_nonempty U⟩ ↑g = (f : rationalFunctions X)) :
@@ -151,7 +151,7 @@ theorem principalDivisorCycle_eq_properPushforward_graphClosure [IsIntegral X] (
 /-- **Part (6) of Stacks Project, Tag 02RQ.** Viewing `Y₀` and `Y_∞` as closed subschemes of `X`
 through `p : Y ⟶ X`, the principal divisor of `f` on `X` is `[Y₀]_{n-1} - [Y_∞]_{n-1}`. -/
 @[stacks 02RQ "part (6)"]
-theorem principalDivisorCycle_eq_imageFibreCycles_sub [IsIntegral X] (n : ℤ)
+theorem principalDivisorCycle_eq_imageFibreCycles_sub [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (dimX : schemeDeltaDimension C sX = (n : EInt)) (f : (rationalFunctions X)ˣ) (U : X.Opens)
     [Nonempty U.toScheme] (g : (Γ(X, U))ˣ)
     (f_eq : ofSection X ⟨U, dense_opens_of_nonempty U⟩ ↑g = (f : rationalFunctions X)) :

@@ -39,9 +39,10 @@ category, in particular of global sections, and Mathlib's
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -75,7 +76,7 @@ public lemma hasPointwiseRightDerivedFunctor_homotopyGlobalSections :
         (ComplexShape.up ℤ)) :=
   -- The second conjunct of Tag 070K quantifies over an arbitrary localization target, whose
   -- universes this projection leaves free; they are pinned here.
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (homotopyGlobalSections B A hS) (exists_quasiIso_isKInjective_sheafOfModules B A hS)).1
 
@@ -125,3 +126,4 @@ public theorem isIso_derivedComparison_totalRightDerived
 end AlgebraicGeometry.BigAffineFppf
 
 end
+end Stacks

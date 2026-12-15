@@ -19,33 +19,35 @@ by the inclusions.
 * `AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_representedModuleOf_biproduct`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor of a represented algebraic space,
 `AlgebraicGeometry.Space.representedModuleOf` as a functor. -/
 abbrev representedModuleOfFunctor (V : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj V).Modules ⥤
       SheafOfModules.{u} (representedStructureRingSheaf B S hS V) :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS V).functor
 
 /-- The associated-module functor of a represented algebraic space is additive. -/
 theorem additive_representedModuleOfFunctor (V : BigFppfOver B S hS) :
     (representedModuleOfFunctor B S hS V).Additive := by
-  have := _root_.AlgebraicGeometry.SmallEtale.additive_associatedModule (associatedBigEtaleSite B)
+  have := SmallEtale.additive_associatedModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj V) V.left.property
   have : (representedSmallEtaleModuleEquivalence B S hS V).functor.Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
@@ -90,3 +92,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

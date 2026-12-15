@@ -34,13 +34,15 @@ The binders `[IsCurve k f] [IsProper f]` are satisfied by `ℙ¹_k`, by
 `AlgebraicGeometry.isCurve_projectiveSpaceOver_one` and the instance
 `AlgebraicGeometry.projectiveSpaceOver_isProper`. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace CategoryTheory.Limits
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0AYV] from the dévissage of [Stacks, Tag 01YH] and a family of twists.** For
 `ℰ` finite locally free of rank `n` and `ℱ` coherent on a proper curve over a field,
@@ -52,26 +54,26 @@ This is
 `AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_epi_coproduct`, which imply
 it. -/
 theorem exists_eulerCharacteristic_tensorSheaf_curveDegree_of_coproduct_of_hdev
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [IsProper f] {ι : Type v} (T : ι → X.Modules) (E : X.Modules) (n : ℕ)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.IsProper f] {ι : Type v} (T : ι → X.Modules) (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (m : ℕ), FiniteDimensional k (cohomologyOverField k f (T a) m))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ)
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
-    (F : X.Modules) [SheafOfModules.IsCoherent F] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-        (E)).obj (F))).IsCoherent,
+        (E)).obj (F)))),
       @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
           (E)).obj (F))) h =
@@ -85,3 +87,4 @@ theorem exists_eulerCharacteristic_tensorSheaf_curveDegree_of_coproduct_of_hdev
 end AlgebraicGeometry
 
 end
+end Stacks

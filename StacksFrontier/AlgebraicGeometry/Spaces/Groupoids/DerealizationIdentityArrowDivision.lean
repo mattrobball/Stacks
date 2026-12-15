@@ -51,15 +51,17 @@ target by **Stacks 04R3**.
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable]
 
@@ -67,14 +69,14 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 
 /-- **The source map of the de-realization is flat as soon as the source of the groupoid is.** -/
 theorem flat_derealization_source (h : Space.IsFlat C S hS G.source.hom) :
-    Flat (derealization G).source.left :=
+    AlgebraicGeometry.Flat (derealization G).source.left :=
   holdsOnEveryEtaleChart_derealization_source G Flat.isEtaleLocalOnSourceAndTarget h
 
 /-- **The source map of the de-realization is locally of finite presentation as soon as the
 source of the groupoid is.** -/
 theorem locallyOfFinitePresentation_derealization_source
     (h : Space.IsLocallyOfFinitePresentation C S hS G.source.hom) :
-    LocallyOfFinitePresentation (derealization G).source.left :=
+    AlgebraicGeometry.LocallyOfFinitePresentation (derealization G).source.left :=
   holdsOnEveryEtaleChart_derealization_source G
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget h
 
@@ -95,8 +97,8 @@ are the transfers of those along the de-realization.  Local finite type of the p
 not a separate hypothesis: local quasi-finiteness of a morphism of algebraic spaces is
 **Stacks 03XJ**, part (1), which includes it. -/
 theorem exists_division_identityArrowOpens_derealization (k : Type u) [Field k]
-    (iso : (derealization G).objects.left ≅ Spec (.of k))
-    (hart : IsLocallyArtinian (derealization G).arrows.left)
+    (iso : (derealization G).objects.left ≅ AlgebraicGeometry.Spec (.of k))
+    (hart : AlgebraicGeometry.IsLocallyArtinian (derealization G).arrows.left)
     (hsrc : Space.IsLocallyOfFiniteType C S hS G.source.hom)
     (htgt : Space.IsLocallyOfFiniteType C S hS G.target.hom)
     (hunr : Space.IsUnramified C S hS (prod.lift G.target.hom G.source.hom))
@@ -125,8 +127,8 @@ groupoid.**  If, on top of the hypotheses of
 the source of the groupoid is flat and locally of finite presentation, then the identity of the
 quotient groupoid `(Ū, R̄)` is an open immersion and its source and target maps are étale. -/
 theorem exists_division_identityArrowOpens_etale_derealization (k : Type u) [Field k]
-    (iso : (derealization G).objects.left ≅ Spec (.of k))
-    (hart : IsLocallyArtinian (derealization G).arrows.left)
+    (iso : (derealization G).objects.left ≅ AlgebraicGeometry.Spec (.of k))
+    (hart : AlgebraicGeometry.IsLocallyArtinian (derealization G).arrows.left)
     (hsrc : Space.IsLocallyOfFiniteType C S hS G.source.hom)
     (htgt : Space.IsLocallyOfFiniteType C S hS G.target.hom)
     (hflat : Space.IsFlat C S hS G.source.hom)
@@ -139,8 +141,8 @@ theorem exists_division_identityArrowOpens_etale_derealization (k : Type u) [Fie
       (D : GroupoidScheme.Division (derealization G) P.subgroupoid P.inclusion P.objects_eq),
       Set.range P.inclusion.mapArrows.left.base =
           {(derealization G).identity.left.base u} ∧
-        IsField Γ(D.quotient.left, ⊤) ∧ IsOpenImmersion D.descended.identity.left ∧
-          Etale D.descended.source.left ∧ Etale D.descended.target.left := by
+        IsField Γ(D.quotient.left, ⊤) ∧ AlgebraicGeometry.IsOpenImmersion D.descended.identity.left ∧
+          AlgebraicGeometry.Etale D.descended.source.left ∧ AlgebraicGeometry.Etale D.descended.target.left := by
   have := hart
   have := locallyOfFiniteType_derealization_source G hsrc
   have := locallyOfFiniteType_derealization_target G htgt
@@ -157,3 +159,4 @@ theorem exists_division_identityArrowOpens_etale_derealization (k : Type u) [Fie
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

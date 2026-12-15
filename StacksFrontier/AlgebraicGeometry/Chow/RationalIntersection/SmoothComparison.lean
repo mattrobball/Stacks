@@ -102,7 +102,7 @@ namespace Stacks.Chow
 
 section SelfProduct
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (D : ℤ)
   (Dc : BivariantClass C G sW (selfProductStructure C sW) (pullback.diagonal sW)
@@ -156,7 +156,7 @@ degree `N`**: every irreducible component has dimension `N` (Stacks 02R8), so `[
 `n ≠ N`. -/
 theorem fundamentalChowClass_eq_zero_of_relativeDimension {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Flat sW] {N : ℕ}
-    (hN : RelativeDimension sW N) {n : ℤ} (hn : n ≠ N) :
+    (hN : AlgebraicGeometry.RelativeDimension sW N) {n : ℤ} (hn : n ≠ N) :
     fundamentalChowClass (fieldChowSituation k) sW n = 0 := by
   refine fundamentalChowClass_eq_zero_of_deltaDimension_eq (fieldChowSituation k) sW
     (fun V => ?_) hn
@@ -183,8 +183,8 @@ private theorem sum_of_one_tmul_eq_of_eq_zero {G : ℤ → Type*} [∀ n, AddCom
 /-- For `W` flat of relative dimension `N` over `k` and Noetherian, the fundamental class
 `[W] ∈ CH_*(W) ⊗ 𝐐` is `1 ⊗ [W]_N`. -/
 theorem rationalFundamentalClass_eq_of_relativeDimension {W : Scheme.{u}}
-    (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Flat sW] [IsNoetherian W]
-    {N : ℕ} (hN : RelativeDimension sW N) :
+    (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Flat sW] [AlgebraicGeometry.IsNoetherian W]
+    {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N) :
     rationalFundamentalClass (fieldChowSituation k) sW =
       DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sW j) N
         ((1 : ℚ) ⊗ₜ fundamentalChowClass (fieldChowSituation k) sW N) := by
@@ -197,7 +197,7 @@ theorem rationalFundamentalClass_eq_of_relativeDimension {W : Scheme.{u}}
 /-- The rational intersection product of Stacks 0FC0 on a scheme `W` smooth over `k` of constant
 dimension `N`, formed with the Gysin class of its diagonal (Stacks 0FBR). -/
 abbrev canonicalRationalIntersectionProduct {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S)
-    [Smooth sW] (N : ℕ) (hN : RelativeDimension sW N) :
+    [Smooth sW] (N : ℕ) (hN : AlgebraicGeometry.RelativeDimension sW N) :
     CHQ(sW) →ₗ[ℚ] CHQ(sW) →ₗ[ℚ] CHQ(sW) :=
   rationalSelfIntersectionProduct (fieldChowSituation k)
       (fieldChowSituation_dimensionFunction_of_isClosed k)
@@ -212,8 +212,8 @@ for the intersection product of Stacks 0FC0. It is the second clause of Stacks 0
 `c ∩ β = (c ∩ [W]_N) · β` (`Stacks.WeilCohomology.canonicalDiagonalClassFamily_capEqProduct`),
 `[W]` being concentrated in degree `N`. -/
 theorem canonicalRationalIntersectionProduct_rationalChowCap {W : Scheme.{u}}
-    (sW : W ⟶ (fieldChowSituation k).S) [Smooth sW] [IsNoetherian W] {N : ℕ}
-    (hN : RelativeDimension sW N) (p : ℤ)
+    (sW : W ⟶ (fieldChowSituation k).S) [Smooth sW] [AlgebraicGeometry.IsNoetherian W] {N : ℕ}
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (p : ℤ)
     (c : rationalChowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW p)
     (y : CHQ(sW)) :
     canonicalRationalIntersectionProduct k sW N hN
@@ -319,7 +319,7 @@ theorem sum_properChowPushforward_chowGroupRestrict_dimPart [CompactSpace X] (m 
     exact Subsingleton.elim _ _
 
 /-- A part `X_d` of a Noetherian scheme smooth over `k` is Noetherian, being open and closed. -/
-instance isNoetherian_dimPart [IsNoetherian X] (d : ℕ) : IsNoetherian (dimPart sX d).toScheme :=
+instance isNoetherian_dimPart [AlgebraicGeometry.IsNoetherian X] (d : ℕ) : AlgebraicGeometry.IsNoetherian (dimPart sX d).toScheme :=
   haveI : CompactSpace (dimPart sX d).toScheme := isCompact_iff_compactSpace.mp
     ((isClopenDecomposition_dimPart sX).isClopen d).1.isCompact
   ⟨⟩
@@ -443,7 +443,7 @@ theorem rationalRestrictPart_rationalChowCap [CompactSpace X] {d : ℕ}
 
 /-- **The fundamental class restricts to the fundamental class**: `[X]|_{X_d} = [X_d]` in
 `CH_*(X_d) ⊗ 𝐐`. -/
-theorem rationalRestrictPart_rationalFundamentalClass [IsNoetherian X] (d : ℕ) :
+theorem rationalRestrictPart_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X] (d : ℕ) :
     rationalRestrictPart k sX d (rationalFundamentalClass (fieldChowSituation k) sX) =
       rationalFundamentalClass (fieldChowSituation k) (partBase sX d) := by
   rw [rationalFundamentalClass_eq_of_relativeDimension k (partBase sX d)
@@ -468,7 +468,7 @@ for the intersection product of Stacks 0FC0 on `X_d`. Restriction to the part ca
 to `res(c) ∩ -` and `[X]` to `[X_d]`, and on `X_d` the identity is
 `Stacks.Chow.canonicalRationalIntersectionProduct_rationalChowCap`. -/
 theorem rationalRestrictPart_rationalChowCap_eq_canonicalRationalIntersectionProduct
-    [IsNoetherian X] {d : ℕ} (hd : d ∈ nonemptyDimParts k sX) (p : ℤ)
+    [AlgebraicGeometry.IsNoetherian X] {d : ℕ} (hd : d ∈ nonemptyDimParts k sX) (p : ℤ)
     (c : rationalChowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sX p)
     (y : CHQ(sX)) :
     rationalRestrictPart k sX d
@@ -487,7 +487,7 @@ nonempty part `X_d` and `c ∈ ∏_p A^p(X) ⊗ 𝐐` acting by its total cap op
 `(c ∩ y)|_{X_d} = (c ∩ [X])|_{X_d} · y|_{X_d}` for the intersection product of Stacks 0FC0 on
 `X_d`. -/
 theorem rationalRestrictPart_totalRationalChowCap_eq_canonicalRationalIntersectionProduct
-    [IsNoetherian X] {d : ℕ} (hd : d ∈ nonemptyDimParts k sX)
+    [AlgebraicGeometry.IsNoetherian X] {d : ℕ} (hd : d ∈ nonemptyDimParts k sX)
     (c : fullRationalChowCohomology (fieldChowSituation k) (fieldGysinSystem k) sX)
     (y : CHQ(sX)) :
     rationalRestrictPart k sX d

@@ -94,15 +94,17 @@ to
 * [Stacks Project, Tag 08SE](https://stacks.math.columbia.edu/tag/08SE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.PresheafOfModules.ChangeOfRings
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B C : CommAlgCat.{u} A}
 
@@ -313,16 +315,16 @@ unit of [Stacks, Tag 08RX] followed by an isomorphism. -/
 theorem mooreCochain_baseChangedLeg_eq (f : B ⟶ C) :
     (Stacks.SimplicialModules.mooreCochainBaseChange' (resolutionAug A B)).app
           (resolutionModule f) ≫
-        (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+        (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
           ((PresheafOfModules.toPresheaf (ringPresheaf (resolutionRing.{u, u} A B))).map
             ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (resolutionAug A B)).map
               (baseChangeComparison f))) =
-      (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (baseChangedLeg f) := by
+      (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (baseChangedLeg f) := by
   have h := congrArg
     (fun g : resolutionModule f ⟶
         (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (resolutionAug A B)).obj
           (baseChangedModule f) =>
-      (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
         ((PresheafOfModules.toPresheaf (ringPresheaf (resolutionRing.{u, u} A B))).map g))
     (baseChangeLegModuleHom_eq f)
   refine Eq.trans ?_ h.symm
@@ -332,7 +334,7 @@ theorem mooreCochain_baseChangedLeg_eq (f : B ⟶ C) :
 /-- The augmentation `s(P_•) ⟶ s(B̲)` is a quasi-isomorphism of reindexed Moore complexes: it is
 `CommAlgCat.quasiIso_standardResolution_hom` at `B`, read on the cochain complex. -/
 theorem quasiIso_unitMap_resolutionAug (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) :
-    QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+    QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
       (unitMap' (resolutionAug A B))) :=
   (HomologicalComplex.quasiIso_extendMap_iff
     ((alternatingFaceMapComplex AddCommGrpCat.{u}).map
@@ -351,7 +353,7 @@ Tag 08RX hold: `Q_n` is a polynomial, hence free, hence flat `P_n`-algebra
 `s(P_•) ⟶ s(B̲)` is a quasi-isomorphism (`CommAlgCat.quasiIso_unitMap_resolutionAug`). -/
 theorem quasiIso_baseChangedLeg (f : B ⟶ C) (hf : Function.Injective f.hom) :
     QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map (baseChangedLeg f)) := by
-  have hcochain : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+  have hcochain : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
       (baseChangedLeg f)) := by
     have h08RX : QuasiIso ((Stacks.SimplicialModules.mooreCochainBaseChange'
         (resolutionAug A B)).app (resolutionModule f)) :=
@@ -359,17 +361,17 @@ theorem quasiIso_baseChangedLeg (f : B ⟶ C) (hf : Function.Injective f.hom) :
         (resolutionModule f) (fun n => flat_standardResolution f hf n)
         (quasiIso_unitMap_resolutionAug A B)
     have := isIso_toPresheaf_baseChangeComparison f
-    have hiso : IsIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+    have hiso : IsIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
         ((PresheafOfModules.toPresheaf (ringPresheaf (resolutionRing.{u, u} A B))).map
           ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (resolutionAug A B)).map
             (baseChangeComparison f)))) := inferInstance
-    have hqiso : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+    have hqiso : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
         ((PresheafOfModules.toPresheaf (ringPresheaf (resolutionRing.{u, u} A B))).map
           ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (resolutionAug A B)).map
             (baseChangeComparison f)))) := quasiIso_of_isIso _
     have hq : QuasiIso ((Stacks.SimplicialModules.mooreCochainBaseChange'
           (resolutionAug A B)).app (resolutionModule f) ≫
-        (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+        (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
           ((PresheafOfModules.toPresheaf (ringPresheaf (resolutionRing.{u, u} A B))).map
             ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (resolutionAug A B)).map
               (baseChangeComparison f)))) :=
@@ -429,7 +431,7 @@ section Tower
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **[Stacks, Tag 08QX] for `B → C` injective.** Let `A → B → C` be ring maps with `B → C`
 injective. Then there is a distinguished triangle
 
@@ -464,3 +466,4 @@ end Tower
 end CommAlgCat
 
 end
+end Stacks

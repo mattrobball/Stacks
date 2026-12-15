@@ -53,7 +53,7 @@ the source proves it:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples IsLocalRing
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.Deformation _root_.Stacks.Deformation.Examples IsLocalRing
 
 universe u
 
@@ -61,13 +61,13 @@ namespace AlgebraicGeometry
 
 namespace EtaleLocalContraction
 
-open ContractionUniquenessComplete
+open _root_.Stacks.AlgebraicGeometry.ContractionUniquenessComplete
 
 /-! ### Flatness and fibre dimension of an algebraized family -/
 
 section Algebraized
 
-private theorem forall_of_isOpen_of_closedFibre {R : Type u} [CommRing R] [IsLocalRing R]
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.forall_of_isOpen_of_closedFibre {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
     (P : X → Prop) (hP : IsOpen {x | P x})
     (hfiber : ∀ x, f x = IsLocalRing.closedPoint R → P x) : ∀ x, P x := by
@@ -77,20 +77,20 @@ private theorem forall_of_isOpen_of_closedFibre {R : Type u} [CommRing R] [IsLoc
     (f.isClosedMap _ hP.isClosed_compl) ⟨x, hx, rfl⟩
   exact hy (hfiber y hfy)
 
-private theorem flat_pullback_comp {X S T U : Scheme.{u}} (f : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_pullback_comp {X S T U : Scheme.{u}} (f : X ⟶ S)
     (g : T ⟶ S) (h : U ⟶ T) [Flat (pullback.snd f g)] :
     Flat (pullback.snd f (h ≫ g)) :=
   MorphismProperty.of_isPullback (P := @Flat)
     ((IsPullback.of_hasPullback f (h ≫ g)).of_right' (IsPullback.of_hasPullback f g)) inferInstance
 
-private theorem comap_pow_equiv {R T : Type u} [CommRing R] [CommRing T]
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.comap_pow_equiv {R T : Type u} [CommRing R] [CommRing T]
     (e : R ≃+* T) (I : Ideal T) (n : ℕ) :
     (I ^ n).comap e = (I.comap e) ^ n := by
   have h := Ideal.map_pow (e.symm : T →+* R) I n
   rwa [Ideal.map_comap_of_equiv, Ideal.map_comap_of_equiv] at h
 
-private theorem ker_adicThickeningι (R : Type u) [CommRing R] (I : Ideal R) (n : ℕ) :
-    (adicThickeningι R I n).ker =
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.ker_adicThickeningι (R : Type u) [CommRing R] (I : Ideal R) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.adicThickeningι R I n).ker =
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).ker ^ (n + 1) := by
   apply Scheme.IdealSheafData.ext_of_isAffine
   simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
@@ -101,9 +101,9 @@ private theorem ker_adicThickeningι (R : Type u) [CommRing R] (I : Ideal R) (n 
   change (RingHom.ker (Ideal.Quotient.mk (I ^ (n + 1)))).comap _ =
     ((RingHom.ker (Ideal.Quotient.mk I)).comap _) ^ (n + 1)
   rw [Ideal.mk_ker, Ideal.mk_ker]
-  exact comap_pow_equiv (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv _ _
+  exact Stacks.AlgebraicGeometry.EtaleLocalContraction.comap_pow_equiv (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv _ _
 
-private theorem ker_pow_le_nthOrderToBase {X Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.ker_pow_le_nthOrderToBase {X Y : Scheme.{u}}
     (i : X ⟶ Y) [IsClosedImmersion i] (n : ℕ) :
     i.ker ^ (n + 1) ≤ (Stacks.Thickenings.nthOrderToBase i n).ker := by
   have hi : i.coborderRange = ⊤ := by
@@ -122,26 +122,26 @@ private theorem ker_pow_le_nthOrderToBase {X Y : Scheme.{u}}
     Scheme.IdealSheafData.ideal_map _ _ U (U.property.preimage _)]
   exact Ideal.le_comap_pow _ _
 
-private theorem flat_nthOrder_of_flat_adic
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_nthOrder_of_flat_adic
     (R : CommRingCat.{u}) (I : Ideal R) {X : Scheme.{u}} (f : X ⟶ Spec R)
-    (n : ℕ) (hf : Flat (pullback.snd f (adicThickeningι R I n))) :
+    (n : ℕ) (hf : Flat (pullback.snd f (Stacks.AlgebraicGeometry.adicThickeningι R I n))) :
     Flat (pullback.snd f (Stacks.Thickenings.nthOrderToBase
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) n)) := by
-  have : IsClosedImmersion (adicThickeningι R I n) :=
+  have : IsClosedImmersion (Stacks.AlgebraicGeometry.adicThickeningι R I n) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  let k := adicThickeningι R I n
+  let k := Stacks.AlgebraicGeometry.adicThickeningι R I n
   let g := Stacks.Thickenings.nthOrderToBase
     (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) n
   have hker : k.ker ≤ g.ker := by
-    rw [ker_adicThickeningι]
-    exact ker_pow_le_nthOrderToBase _ _
+    rw [Stacks.AlgebraicGeometry.EtaleLocalContraction.ker_adicThickeningι]
+    exact Stacks.AlgebraicGeometry.EtaleLocalContraction.ker_pow_le_nthOrderToBase _ _
   let l := IsClosedImmersion.lift k g hker
   have hl : l ≫ k = g := IsClosedImmersion.lift_fac _ _ _
   have : Flat (pullback.snd f k) := hf
-  have H := flat_pullback_comp f k l
+  have H := Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_pullback_comp f k l
   rwa [hl] at H
 
-private theorem flat_of_flat_infinitesimalNeighborhoods
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_of_flat_infinitesimalNeighborhoods
     {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     {X Z : Scheme.{u}} [IsLocallyNoetherian X]
     (f : X ⟶ Spec (.of R)) [UniversallyClosed f] [LocallyOfFiniteType f]
@@ -150,14 +150,14 @@ private theorem flat_of_flat_infinitesimalNeighborhoods
     (hflat : ∀ n : ℕ, Flat (pullback.snd f (Stacks.Thickenings.nthOrderToBase i n))) :
     Flat f := by
   apply Flat.of_stalkMap
-  apply forall_of_isOpen_of_closedFibre f
-    (fun x => IsFlatAt f.toLRSHom.toShHom x)
-    (isOpen_setOf_isFlatAt_of_isLocallyNoetherian f)
+  apply Stacks.AlgebraicGeometry.EtaleLocalContraction.forall_of_isOpen_of_closedFibre f
+    (fun x => Stacks.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x)
+    (Stacks.AlgebraicGeometry.isOpen_setOf_isFlatAt_of_isLocallyNoetherian f)
   intro x hx
-  exact isFlatAt_of_flat_infinitesimalNeighbourhoods f i hflat x (hx ▸ hi)
+  exact Stacks.AlgebraicGeometry.isFlatAt_of_flat_infinitesimalNeighbourhoods f i hflat x (hx ▸ hi)
 
 /-- The closed point of a local ring lies in the image of `Spec (R / J)` for a maximal ideal `J`. -/
-private theorem closedPoint_mem_range_spec_mk {R : Type u} [CommRing R] [IsLocalRing R]
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.closedPoint_mem_range_spec_mk {R : Type u} [CommRing R] [IsLocalRing R]
     (J : Ideal R) [J.IsMaximal] :
     IsLocalRing.closedPoint R ∈ Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) := by
   let : Field (R ⧸ J) := Ideal.Quotient.field _
@@ -168,38 +168,38 @@ private theorem closedPoint_mem_range_spec_mk {R : Type u} [CommRing R] [IsLocal
 /-- **Flatness from the truncations** ([Stacks, Tag 0D4G]). A universally closed morphism of
 finite type from a locally Noetherian scheme to the spectrum of a Noetherian local ring is flat
 as soon as all its base changes to the thickenings `Spec (R / 𝔪ⁿ⁺¹)` are. -/
-theorem flat_of_flat_adicThickenings
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_of_flat_adicThickenings
     (R : CommRingCat.{u}) [IsLocalRing R] [IsNoetherianRing R]
     {X : Scheme.{u}} [IsLocallyNoetherian X]
     (f : X ⟶ Spec R) [UniversallyClosed f] [LocallyOfFiniteType f]
-    (hf : ∀ n, Flat (pullback.snd f (adicThickeningι R (maximalIdeal R) n))) : Flat f := by
+    (hf : ∀ n, Flat (pullback.snd f (Stacks.AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n))) : Flat f := by
   let i : Spec (.of (R ⧸ maximalIdeal R)) ⟶ Spec R :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal R)))
   have : IsClosedImmersion i :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  apply flat_of_flat_infinitesimalNeighborhoods f i
-  · exact closedPoint_mem_range_spec_mk (maximalIdeal R)
+  apply Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_of_flat_infinitesimalNeighborhoods f i
+  · exact Stacks.AlgebraicGeometry.EtaleLocalContraction.closedPoint_mem_range_spec_mk (maximalIdeal R)
   · intro n
-    exact flat_nthOrder_of_flat_adic R (maximalIdeal R) f n (hf n)
+    exact Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_nthOrder_of_flat_adic R (maximalIdeal R) f n (hf n)
 
 /-- **The fibre dimension is constant over a local base** ([Stacks, Tag 0D4J]). For a proper flat
 morphism of finite presentation to the spectrum of a local ring, a bound on the dimension of the
 closed fibre bounds the dimension of every fibre. -/
-theorem fiberDimension_le_of_closedFibre
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.fiberDimension_le_of_closedFibre
     {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f] [Flat f]
-    (hfp : FinitePresentation f) {d : WithBot ℕ∞}
-    (hd : f.fiberDimension (IsLocalRing.closedPoint R) ≤ d) :
-    ∀ y, f.fiberDimension y ≤ d := by
+    (hfp : Stacks.AlgebraicGeometry.FinitePresentation f) {d : WithBot ℕ∞}
+    (hd : (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f (IsLocalRing.closedPoint R)) ≤ d) :
+    ∀ y, (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ d := by
   intro y
-  have heq : f.fiberDimension y = f.fiberDimension (IsLocalRing.closedPoint R) :=
+  have heq : (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f (IsLocalRing.closedPoint R)) :=
     (specializes_closedPoint y).mem_open
-      ((isLocallyConstant_fiberDimension f hfp).isOpen_fiber
-        (f.fiberDimension (IsLocalRing.closedPoint R))) rfl
+      ((Stacks.AlgebraicGeometry.isLocallyConstant_fiberDimension f hfp).isOpen_fiber
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f (IsLocalRing.closedPoint R)))) rfl
   exact heq ▸ hd
 
-private theorem fiberDimension_le_dimension {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
-    f.fiberDimension y ≤ topologicalKrullDim X := by
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.fiberDimension_le_dimension {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ topologicalKrullDim X := by
   change topologicalKrullDim (f.fiber y) ≤ _
   rw [(f.fiberHomeo y).isHomeomorph.topologicalKrullDim_eq]
   exact Topology.IsInducing.topologicalKrullDim_le
@@ -215,12 +215,12 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
   (hc : IsAdicComplete (maximalIdeal Λ) Λ) {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [Flat fX]
 
 /-- The `n`-th truncation `Xₙ = X ×_Λ Λ/𝔪ⁿ⁺¹`, as a deformation of the closed fibre `Xₛ`. -/
-def sourceLevel (n : ℕ) : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ))) where
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel (n : ℕ) : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))) where
   base := AdicTruncation.obj (selfObj Λ hc) n
-  scheme := adicBaseChange Λ (maximalIdeal Λ) fX n
-  toBase := pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)
-  flat := inferInstanceAs (Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
+  scheme := Stacks.AlgebraicGeometry.adicBaseChange Λ (maximalIdeal Λ) fX n
+  toBase := pullback.snd fX (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n)
+  flat := inferInstanceAs (Flat (pullback.snd fX (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n)))
   specialMap := specialToLevel hc fX n
   specialCartesian := by
     have h := isPullback_specialToLevel hc fX n
@@ -228,20 +228,20 @@ def sourceLevel (n : ℕ) : SchemeDeformationCategory (Λ := Λ) (k := ResidueFi
 
 /-- The transition `Xₙ ⟶ Xₙ₊₁`, as an arrow of deformations of `Xₛ` from level `n + 1` to
 level `n`. -/
-def sourceTransition (n : ℕ) : sourceLevel hc fX (n + 1) ⟶ sourceLevel hc fX n where
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceTransition (n : ℕ) : Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX (n + 1) ⟶ Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n where
   base := AdicTruncation.transition (selfObj Λ hc) n
-  map := adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
-  cartesian := isPullback_adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
+  map := Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
+  cartesian := Stacks.AlgebraicGeometry.isPullback_adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
   special_compat := specialToLevel_succ hc fX n
 
-variable {Y₀ : Scheme.{u}} (h₀ : pullback fX (closedPoint Λ) ⟶ Y₀)
-  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) (hh₀ : h₀ ≫ pY₀ = pullback.snd fX (closedPoint Λ))
+variable {Y₀ : Scheme.{u}} (h₀ : pullback fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀)
+  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) (hh₀ : h₀ ≫ pY₀ = pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))
 
 /-- The output of the construction of [Stacks, Tag 0E3X] for one deformation `S` of `Xₛ`: a
 flat `V` over the base of `S`, a morphism `g : S ⟶ V` over the base and a thickening `Y₀ ⟶ V`
 identifying `Y₀` with the closed fibre of `V`, such that `Xₛ = Y₀ ×_V S`. -/
-structure TargetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) where
+structure _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.TargetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) where
   /-- The deformation of `Y₀`. -/
   V : Scheme.{u}
   /-- Its structure morphism. -/
@@ -259,16 +259,16 @@ structure TargetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueFiel
   /-- `Xₛ` is the fibre product of `Y₀` and `S` over `V`. -/
   source : IsPullback h₀ S.specialMap iY g
 
-variable (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
+variable (h0 : IsIso (C := Y₀.Modules) (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h₀))
   (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
-      (SheafOfModules.unit (pullback fX (closedPoint Λ)).ringCatSheaf)))
+      (SheafOfModules.unit (pullback fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)))
 
 include hh₀ h0 hR in
 omit [IsNoetherianRing Λ] [Flat fX] in
 /-- Every deformation `S` of `Xₛ` admits the data of a `TargetData`: a flat deformation `V` of
 `Y₀` over the base of `S` and a deformation `S ⟶ V` of `h₀`. -/
-theorem nonempty_targetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) : Nonempty (TargetData fX h₀ pY₀ S) := by
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.nonempty_targetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) : Nonempty (Stacks.AlgebraicGeometry.EtaleLocalContraction.TargetData fX h₀ pY₀ S) := by
   have := S.flat
   obtain ⟨V, pV, g, iY, hflat, hgp, htgt, hsrc⟩ :=
     exists_pushforwardTarget_isPullback_of_specialFibre S.toBase S.specialCartesian h₀ pY₀
@@ -276,124 +276,124 @@ theorem nonempty_targetData (S : SchemeDeformationCategory (Λ := Λ) (k := Resi
   exact ⟨⟨V, pV, g, iY, hflat, hgp, htgt, hsrc⟩⟩
 
 /-- A choice of the construction of [Stacks, Tag 0E3X] for each deformation of `Xₛ`. -/
-def targetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) : TargetData fX h₀ pY₀ S :=
-  Classical.choice (nonempty_targetData fX h₀ pY₀ hh₀ h0 hR S)
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) : Stacks.AlgebraicGeometry.EtaleLocalContraction.TargetData fX h₀ pY₀ S :=
+  Classical.choice (Stacks.AlgebraicGeometry.EtaleLocalContraction.nonempty_targetData fX h₀ pY₀ hh₀ h0 hR S)
 
 omit [IsNoetherianRing Λ] [Flat fX] in
 /-- `Y₀` is the fibre of the chosen `V` over the closed point of the base of `S`, the closed point
 written as the map induced by the morphism from the base of `S` to the residue field. -/
-theorem targetData_target_baseSpecMap
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData_target_baseSpecMap
     (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-      (Over.mk (pullback.snd fX (closedPoint Λ)))) :
-    IsPullback (targetData fX h₀ pY₀ hh₀ h0 hR S).iY pY₀ (targetData fX h₀ pY₀ hh₀ h0 hR S).pV
+      (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) :
+    IsPullback (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).iY pY₀ (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).pV
       (baseSpecMap ((isTerminal_residueFieldBase (Λ := Λ) (k := ResidueField Λ)).from S.base)) := by
   rw [baseSpecMap_eq_residueSpecMap]
-  exact (targetData fX h₀ pY₀ hh₀ h0 hR S).target
+  exact (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).target
 
 /-- The flat family of morphisms `S ⟶ V` deforming `h₀`, for a deformation `S` of `Xₛ`. -/
-def liftFamily (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) :
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.liftFamily (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) :
     SchemeMorphismFamily.{u, u} Λ (ResidueField Λ) where
   base := S.base
   source := S.scheme
-  target := (targetData fX h₀ pY₀ hh₀ h0 hR S).V
-  morphism := (targetData fX h₀ pY₀ hh₀ h0 hR S).g
+  target := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).V
+  morphism := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).g
   sourceToBase := S.toBase
-  targetToBase := (targetData fX h₀ pY₀ hh₀ h0 hR S).pV
-  over_base := (targetData fX h₀ pY₀ hh₀ h0 hR S).over_base
+  targetToBase := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).pV
+  over_base := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).over_base
   source_flat := S.flat
-  target_flat := (targetData fX h₀ pY₀ hh₀ h0 hR S).flat
+  target_flat := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).flat
 
 /-- The deformation of `h₀` with source a given deformation `S` of `Xₛ`. -/
-def liftObj (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) :
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) :
     schemeMorphismDeformationCategory (Λ := Λ) (k := ResidueField Λ) h₀
-      (pullback.snd fX (closedPoint Λ)) pY₀ hh₀ :=
-  Over.mk (Y := liftFamily fX h₀ pY₀ hh₀ h0 hR S)
+      (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀ :=
+  Over.mk (Y := Stacks.AlgebraicGeometry.EtaleLocalContraction.liftFamily fX h₀ pY₀ hh₀ h0 hR S)
     { base := (isTerminal_residueFieldBase (Λ := Λ) (k := ResidueField Λ)).from S.base
       source := S.specialMap
-      target := (targetData fX h₀ pY₀ hh₀ h0 hR S).iY
-      source_pullback := (targetData fX h₀ pY₀ hh₀ h0 hR S).source
-      target_pullback := targetData_target_baseSpecMap fX h₀ pY₀ hh₀ h0 hR S }
+      target := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).iY
+      source_pullback := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR S).source
+      target_pullback := Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData_target_baseSpecMap fX h₀ pY₀ hh₀ h0 hR S }
 
 omit [IsNoetherianRing Λ] [Flat fX] in
 /-- Forgetting the target of `liftObj S` recovers the deformation `S` of `Xₛ`. -/
-theorem forget_obj_liftObj (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
-    (Over.mk (pullback.snd fX (closedPoint Λ)))) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.forget_obj_liftObj (S : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
+    (Over.mk (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)))) :
     (schemeMorphismSourceForgetful (Λ := Λ) (k := ResidueField Λ) h₀
-        (pullback.snd fX (closedPoint Λ)) pY₀ hh₀).obj
-      (liftObj fX h₀ pY₀ hh₀ h0 hR S) = S :=
+        (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀).obj
+      (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj fX h₀ pY₀ hh₀ h0 hR S) = S :=
   rfl
 
 /-- The lift of the transition `Xₙ ⟶ Xₙ₊₁` to the deformations of `h₀`, by fullness of the
 forgetful functor ([Stacks, Tag 0E3X]). -/
-def liftTransition (n : ℕ) :
-    liftObj fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX (n + 1)) ⟶
-      liftObj fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n) :=
+def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition (n : ℕ) :
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX (n + 1)) ⟶
+      Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n) :=
   haveI := schemeMorphismSourceForgetful_full_of_specialFibre (Λ := Λ) (k := ResidueField Λ) h₀
-    (pullback.snd fX (closedPoint Λ)) pY₀ hh₀ h0 hR
+    (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀ h0 hR
   (schemeMorphismSourceForgetful (Λ := Λ) (k := ResidueField Λ) h₀
-      (pullback.snd fX (closedPoint Λ)) pY₀ hh₀).preimage
-    (X := liftObj fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX (n + 1)))
-    (Y := liftObj fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)) (sourceTransition hc fX n)
+      (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀).preimage
+    (X := Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX (n + 1)))
+    (Y := Stacks.AlgebraicGeometry.EtaleLocalContraction.liftObj fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)) (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceTransition hc fX n)
 
 /-- Forgetting the target of `liftTransition n` recovers the transition `sourceTransition n`. -/
-theorem forget_map_liftTransition (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.forget_map_liftTransition (n : ℕ) :
     (schemeMorphismSourceForgetful (Λ := Λ) (k := ResidueField Λ) h₀
-        (pullback.snd fX (closedPoint Λ)) pY₀ hh₀).map
-      (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n) = sourceTransition hc fX n :=
+        (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀).map
+      (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n) = Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceTransition hc fX n :=
   have := schemeMorphismSourceForgetful_full_of_specialFibre (Λ := Λ) (k := ResidueField Λ) h₀
-    (pullback.snd fX (closedPoint Λ)) pY₀ hh₀ h0 hR
+    (pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) pY₀ hh₀ h0 hR
   Functor.map_preimage _ _
 
 /-- The map of bases of `liftTransition n` is the transition `Λ/𝔪ⁿ⁺² ⟶ Λ/𝔪ⁿ⁺¹`. -/
-theorem liftTransition_base (n : ℕ) :
-    (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.base =
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition_base (n : ℕ) :
+    (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.base =
       AdicTruncation.transition (selfObj Λ hc) n :=
-  congrArg SchemeDeformationCategory.Hom.base (forget_map_liftTransition hc fX h₀ pY₀ hh₀ h0 hR n)
+  congrArg SchemeDeformationCategory.Hom.base (Stacks.AlgebraicGeometry.EtaleLocalContraction.forget_map_liftTransition hc fX h₀ pY₀ hh₀ h0 hR n)
 
 /-- The map of sources of `liftTransition n` is the transition `Xₙ ⟶ Xₙ₊₁`. -/
-theorem liftTransition_source (n : ℕ) :
-    (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.source =
-      adicBaseChangeSucc Λ (maximalIdeal Λ) fX n :=
-  congrArg SchemeDeformationCategory.Hom.map (forget_map_liftTransition hc fX h₀ pY₀ hh₀ h0 hR n)
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition_source (n : ℕ) :
+    (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.source =
+      Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fX n :=
+  congrArg SchemeDeformationCategory.Hom.map (Stacks.AlgebraicGeometry.EtaleLocalContraction.forget_map_liftTransition hc fX h₀ pY₀ hh₀ h0 hR n)
 
 /-- The `n`-th member `Yₙ` of the deformation tower of `Y₀`. -/
-abbrev level (n : ℕ) : Scheme.{u} := (targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)).V
+abbrev _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.level (n : ℕ) : Scheme.{u} := (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)).V
 
 /-- The structure morphism `Yₙ ⟶ Spec (Λ / 𝔪ⁿ⁺¹)`. -/
-abbrev levelToBase (n : ℕ) : level hc fX h₀ pY₀ hh₀ h0 hR n ⟶ adicThickening Λ (maximalIdeal Λ) n :=
-  (targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)).pV
+abbrev _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase (n : ℕ) : Stacks.AlgebraicGeometry.EtaleLocalContraction.level hc fX h₀ pY₀ hh₀ h0 hR n ⟶ Stacks.AlgebraicGeometry.adicThickening Λ (maximalIdeal Λ) n :=
+  (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)).pV
 
 /-- The transition `Yₙ ⟶ Yₙ₊₁`. -/
-abbrev levelSucc (n : ℕ) : level hc fX h₀ pY₀ hh₀ h0 hR n ⟶ level hc fX h₀ pY₀ hh₀ h0 hR (n + 1) :=
-  (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.target
+abbrev _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.levelSucc (n : ℕ) : Stacks.AlgebraicGeometry.EtaleLocalContraction.level hc fX h₀ pY₀ hh₀ h0 hR n ⟶ Stacks.AlgebraicGeometry.EtaleLocalContraction.level hc fX h₀ pY₀ hh₀ h0 hR (n + 1) :=
+  (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.target
 
 /-- `Yₙ` is the base change of `Yₙ₊₁` along `Spec (Λ/𝔪ⁿ⁺¹) ⟶ Spec (Λ/𝔪ⁿ⁺²)`. -/
-theorem isPullback_levelSucc (n : ℕ) :
-    IsPullback (levelSucc hc fX h₀ pY₀ hh₀ h0 hR n) (levelToBase hc fX h₀ pY₀ hh₀ h0 hR n)
-      (levelToBase hc fX h₀ pY₀ hh₀ h0 hR (n + 1)) (adicThickeningSucc Λ (maximalIdeal Λ) n) := by
-  have h := (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.target_pullback
-  rwa [liftTransition_base] at h
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.isPullback_levelSucc (n : ℕ) :
+    IsPullback (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelSucc hc fX h₀ pY₀ hh₀ h0 hR n) (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR n)
+      (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR (n + 1)) (Stacks.AlgebraicGeometry.adicThickeningSucc Λ (maximalIdeal Λ) n) := by
+  have h := (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.target_pullback
+  rwa [Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition_base] at h
 
 /-- The deformation `Xₙ ⟶ Yₙ` of `h₀`. -/
-abbrev levelMap (n : ℕ) :
-    adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ level hc fX h₀ pY₀ hh₀ h0 hR n :=
-  (targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)).g
+abbrev _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap (n : ℕ) :
+    Stacks.AlgebraicGeometry.adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ Stacks.AlgebraicGeometry.EtaleLocalContraction.level hc fX h₀ pY₀ hh₀ h0 hR n :=
+  (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)).g
 
 /-- The morphism `Xₙ ⟶ Yₙ` lies over `Spec (Λ/𝔪ⁿ⁺¹)`. -/
-theorem levelMap_toBase (n : ℕ) :
-    levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ levelToBase hc fX h₀ pY₀ hh₀ h0 hR n =
-      pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n) :=
-  (targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)).over_base
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap_toBase (n : ℕ) :
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR n =
+      pullback.snd fX (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n) :=
+  (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)).over_base
 
 /-- The morphisms `Xₙ ⟶ Yₙ` commute with the transitions `Xₙ ⟶ Xₙ₊₁` and `Yₙ ⟶ Yₙ₊₁`. -/
-theorem levelMap_succ (n : ℕ) :
-    levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ levelSucc hc fX h₀ pY₀ hh₀ h0 hR n =
-      adicBaseChangeSucc Λ (maximalIdeal Λ) fX n ≫ levelMap hc fX h₀ pY₀ hh₀ h0 hR (n + 1) := by
-  have h := (liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.source_pullback.w
-  rwa [liftTransition_source] at h
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap_succ (n : ℕ) :
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ Stacks.AlgebraicGeometry.EtaleLocalContraction.levelSucc hc fX h₀ pY₀ hh₀ h0 hR n =
+      Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fX n ≫ Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR (n + 1) := by
+  have h := (Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition hc fX h₀ pY₀ hh₀ h0 hR n).left.source_pullback.w
+  rwa [Stacks.AlgebraicGeometry.EtaleLocalContraction.liftTransition_source] at h
 
 end Tower
 
@@ -405,7 +405,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
   (hc : IsAdicComplete (maximalIdeal Λ) Λ)
 
 /-- The residue map of the zeroth truncation `Λ / 𝔪` is bijective. -/
-theorem bijective_residueMap_truncation_zero :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.bijective_residueMap_truncation_zero :
     Function.Bijective (Artin.residueMap (AdicTruncation.obj (selfObj Λ hc) 0)) := by
   have hfield : IsField (AdicTruncation.obj (selfObj Λ hc) 0) := by
     have hm : (maximalIdeal (selfObj Λ hc) ^ (0 + 1)).IsMaximal := by
@@ -423,26 +423,26 @@ theorem bijective_residueMap_truncation_zero :
   rwa [hmax] at h
 
 /-- The closed point of the zeroth truncation `Spec (Λ / 𝔪)` is an isomorphism. -/
-theorem isIso_residueSpecMap_truncation_zero :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.isIso_residueSpecMap_truncation_zero :
     IsIso (residueSpecMap (AdicTruncation.obj (selfObj Λ hc) 0)) := by
   have : IsIso (CommRingCat.ofHom (Artin.residueMap (AdicTruncation.obj (selfObj Λ hc) 0))) :=
-    (RingEquiv.ofBijective _ (bijective_residueMap_truncation_zero hc)).toCommRingCatIso.isIso_hom
+    (RingEquiv.ofBijective _ (Stacks.AlgebraicGeometry.EtaleLocalContraction.bijective_residueMap_truncation_zero hc)).toCommRingCatIso.isIso_hom
   exact inferInstanceAs (IsIso (Spec.map _))
 
 /-- The closed point of `Spec (Λ/𝔪ⁿ⁺¹)` composed with the inclusion into `Spec Λ` is the closed
 point of `Spec Λ`. -/
-theorem residueSpecMap_truncation_ι (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.residueSpecMap_truncation_ι (n : ℕ) :
     residueSpecMap (AdicTruncation.obj (selfObj Λ hc) n) ≫
-      adicThickeningι Λ (maximalIdeal Λ) n = ContractionUniquenessComplete.closedPoint Λ := by
+      Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ := by
   rw [← levelPoint_ι hc n, levelPoint, baseSpecMap_eq_residueSpecMap]
   rfl
 
 variable {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [Flat fX] [IsProper fX]
-  {Y₀ : Scheme.{u}} (h₀ : pullback fX (closedPoint Λ) ⟶ Y₀)
-  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) (hh₀ : h₀ ≫ pY₀ = pullback.snd fX (closedPoint Λ))
-  (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
+  {Y₀ : Scheme.{u}} (h₀ : pullback fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀)
+  (pY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ))) (hh₀ : h₀ ≫ pY₀ = pullback.snd fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))
+  (h0 : IsIso (C := Y₀.Modules) (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h₀))
   (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
-      (SheafOfModules.unit (pullback fX (closedPoint Λ)).ringCatSheaf)))
+      (SheafOfModules.unit (pullback fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)))
 
 include hc hh₀ h0 hR in
 /-- **Extending a contraction of the closed fibre over a complete Noetherian local ring.** Let
@@ -456,87 +456,87 @@ fibres have dimension at most one, a morphism `h : X ⟶ Y` over `Spec Λ`, and 
 This is the case of a complete Noetherian local base in the proof of [Stacks, Tag 0E7C]: the
 deformation theory of [Stacks, Tag 0E3X] produces the formal curve `(Yₙ)` and the morphisms
 `Xₙ ⟶ Yₙ`, which [Stacks, Tag 0E7R] and [Stacks, Tag 0A42] algebraize. -/
-theorem exists_contraction_of_isAdicComplete (hproper : IsProper pY₀)
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_contraction_of_isAdicComplete (hproper : IsProper pY₀)
     (hdim : topologicalKrullDim Y₀ ≤ 1) :
     ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)) (h : X ⟶ Y) (j : Y₀ ⟶ Y),
-      IsProjectiveMorphism fY ∧ IsProper fY ∧ Flat fY ∧ FinitePresentation fY ∧
-      (∀ y, fY.fiberDimension y ≤ 1) ∧ h ≫ fY = fX ∧
-      IsPullback j pY₀ fY (closedPoint Λ) ∧ pullback.fst fX (closedPoint Λ) ≫ h = h₀ ≫ j := by
+      Stacks.AlgebraicGeometry.IsProjectiveMorphism fY ∧ IsProper fY ∧ Flat fY ∧ Stacks.AlgebraicGeometry.FinitePresentation fY ∧
+      (∀ y, (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension fY y) ≤ 1) ∧ h ≫ fY = fX ∧
+      IsPullback j pY₀ fY (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ∧ pullback.fst fX (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ≫ h = h₀ ≫ j := by
   have := hc
   have := hproper
-  set D0 := targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX 0)
-  have : IsIso (residueSpecMap (sourceLevel hc fX 0).base) :=
-    isIso_residueSpecMap_truncation_zero hc
+  set D0 := Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX 0)
+  have : IsIso (residueSpecMap (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX 0).base) :=
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.isIso_residueSpecMap_truncation_zero hc
   have hiY : IsIso D0.iY := D0.target.isIso_fst_of_isIso
-  have hq0 : D0.pV = inv D0.iY ≫ pY₀ ≫ residueSpecMap (sourceLevel hc fX 0).base := by
+  have hq0 : D0.pV = inv D0.iY ≫ pY₀ ≫ residueSpecMap (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX 0).base := by
     rw [IsIso.eq_inv_comp]
     exact D0.target.w
   have hprop0' : IsProper D0.pV := by
     rw [hq0]
     infer_instance
-  have hprop0 : IsProper (levelToBase hc fX h₀ pY₀ hh₀ h0 hR 0) := hprop0'
-  have hdim0 : topologicalKrullDim (level hc fX h₀ pY₀ hh₀ h0 hR 0) ≤ 1 := by
+  have hprop0 : IsProper (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR 0) := hprop0'
+  have hdim0 : topologicalKrullDim (Stacks.AlgebraicGeometry.EtaleLocalContraction.level hc fX h₀ pY₀ hh₀ h0 hR 0) ≤ 1 := by
     rwa [← (asIso D0.iY).hom.homeomorph.isHomeomorph.topologicalKrullDim_eq]
   obtain ⟨Y, fY, hproj, k, hk, hpb⟩ :=
     Stacks.FormalCurve.exists_isProjectiveMorphism_of_topologicalKrullDim_le_one Λ
-      (maximalIdeal Λ) (levelToBase hc fX h₀ pY₀ hh₀ h0 hR) (levelSucc hc fX h₀ pY₀ hh₀ h0 hR)
-      (isPullback_levelSucc hc fX h₀ pY₀ hh₀ h0 hR) hprop0 hdim0
-  have : IsProper fY := (IsProjectiveMorphism.isProjective hproj).isProper
-  let g : ∀ n, adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ adicBaseChange Λ (maximalIdeal Λ) fY n :=
-    fun n => levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ (hpb n).isoPullback.hom
-  have g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n) =
-      pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n) := fun n => by
+      (maximalIdeal Λ) (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR) (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelSucc hc fX h₀ pY₀ hh₀ h0 hR)
+      (Stacks.AlgebraicGeometry.EtaleLocalContraction.isPullback_levelSucc hc fX h₀ pY₀ hh₀ h0 hR) hprop0 hdim0
+  have : IsProper fY := (Stacks.AlgebraicGeometry.IsProjectiveMorphism.isProjective hproj).isProper
+  let g : ∀ n, Stacks.AlgebraicGeometry.adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ Stacks.AlgebraicGeometry.adicBaseChange Λ (maximalIdeal Λ) fY n :=
+    fun n => Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR n ≫ (hpb n).isoPullback.hom
+  have g_over : ∀ n, g n ≫ pullback.snd fY (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n) =
+      pullback.snd fX (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n) := fun n => by
     simpa only [g, Category.assoc, IsPullback.isoPullback_hom_snd] using
-      levelMap_toBase hc fX h₀ pY₀ hh₀ h0 hR n
-  have hiso_succ : ∀ n, (hpb n).isoPullback.hom ≫ adicBaseChangeSucc Λ (maximalIdeal Λ) fY n =
-      levelSucc hc fX h₀ pY₀ hh₀ h0 hR n ≫ (hpb (n + 1)).isoPullback.hom := fun n => by
+      Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap_toBase hc fX h₀ pY₀ hh₀ h0 hR n
+  have hiso_succ : ∀ n, (hpb n).isoPullback.hom ≫ Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fY n =
+      Stacks.AlgebraicGeometry.EtaleLocalContraction.levelSucc hc fX h₀ pY₀ hh₀ h0 hR n ≫ (hpb (n + 1)).isoPullback.hom := fun n => by
     apply pullback.hom_ext
-    · simp only [adicBaseChangeSucc, Category.assoc, pullback.lift_fst,
+    · simp only [Stacks.AlgebraicGeometry.adicBaseChangeSucc, Category.assoc, pullback.lift_fst,
         IsPullback.isoPullback_hom_fst]
       exact (hk n).symm
-    · simp only [adicBaseChangeSucc, Category.assoc, pullback.lift_snd,
+    · simp only [Stacks.AlgebraicGeometry.adicBaseChangeSucc, Category.assoc, pullback.lift_snd,
         IsPullback.isoPullback_hom_snd, IsPullback.isoPullback_hom_snd_assoc]
-      exact (isPullback_levelSucc hc fX h₀ pY₀ hh₀ h0 hR n).w.symm
-  have g_compat : ∀ n, adicBaseChangeSucc Λ (maximalIdeal Λ) fX n ≫ g (n + 1) =
-      g n ≫ adicBaseChangeSucc Λ (maximalIdeal Λ) fY n := fun n => by
+      exact (Stacks.AlgebraicGeometry.EtaleLocalContraction.isPullback_levelSucc hc fX h₀ pY₀ hh₀ h0 hR n).w.symm
+  have g_compat : ∀ n, Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fX n ≫ g (n + 1) =
+      g n ≫ Stacks.AlgebraicGeometry.adicBaseChangeSucc Λ (maximalIdeal Λ) fY n := fun n => by
     simp only [g, Category.assoc, hiso_succ]
-    rw [← Category.assoc, ← levelMap_succ hc fX h₀ pY₀ hh₀ h0 hR n, Category.assoc]
-  obtain ⟨⟨h, hh⟩, hhn, -⟩ := existsUnique_algebraization_adicBaseChangeMap_holds Λ
+    rw [← Category.assoc, ← Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap_succ hc fX h₀ pY₀ hh₀ h0 hR n, Category.assoc]
+  obtain ⟨⟨h, hh⟩, hhn, -⟩ := Stacks.AlgebraicGeometry.existsUnique_algebraization_adicBaseChangeMap_holds Λ
     (maximalIdeal Λ) hc fX fY g g_over g_compat
   -- flatness ([Stacks, Tag 0D4G])
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
-  have hflatn : ∀ n, Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)) := fun n => by
-    have : Flat (levelToBase hc fX h₀ pY₀ hh₀ h0 hR n) :=
-      (targetData fX h₀ pY₀ hh₀ h0 hR (sourceLevel hc fX n)).flat
+  have hflatn : ∀ n, Flat (pullback.snd fY (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) n)) := fun n => by
+    have : Flat (Stacks.AlgebraicGeometry.EtaleLocalContraction.levelToBase hc fX h₀ pY₀ hh₀ h0 hR n) :=
+      (Stacks.AlgebraicGeometry.EtaleLocalContraction.targetData fX h₀ pY₀ hh₀ h0 hR (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX n)).flat
     rw [← (hpb n).isoPullback_inv_snd]
     infer_instance
-  have : Flat fY := flat_of_flat_adicThickenings (.of Λ) fY hflatn
-  have hfp : FinitePresentation fY := finitePresentation_of_finiteType fY
+  have : Flat fY := Stacks.AlgebraicGeometry.EtaleLocalContraction.flat_of_flat_adicThickenings (.of Λ) fY hflatn
+  have hfp : Stacks.AlgebraicGeometry.FinitePresentation fY := Stacks.AlgebraicGeometry.finitePresentation_of_finiteType fY
   -- the dimension of the fibres ([Stacks, Tag 0D4J])
-  have hdimClosed : fY.fiberDimension (IsLocalRing.closedPoint Λ) ≤ 1 := by
+  have hdimClosed : (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension fY (IsLocalRing.closedPoint Λ)) ≤ 1 := by
     have : (maximalIdeal Λ ^ (0 + 1)).IsMaximal := by
       simpa only [zero_add, pow_one] using maximalIdeal.isMaximal Λ
-    obtain ⟨x, hx⟩ := closedPoint_mem_range_spec_mk (maximalIdeal Λ ^ (0 + 1))
-    have h1 := congrFun (Scheme.Hom.fiberDimension_pullback_snd fY
-      (adicThickeningι Λ (maximalIdeal Λ) 0)) x
-    change (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) 0)).fiberDimension x =
-      fY.fiberDimension ((adicThickeningι Λ (maximalIdeal Λ) 0) x) at h1
-    rw [show (adicThickeningι Λ (maximalIdeal Λ) 0) x = _ from hx] at h1
+    obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.closedPoint_mem_range_spec_mk (maximalIdeal Λ ^ (0 + 1))
+    have h1 := congrFun (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension_pullback_snd fY
+      (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0)) x
+    change (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension (pullback.snd fY (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0)) x) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.fiberDimension fY ((Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0) x)) at h1
+    rw [show (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0) x = _ from hx] at h1
     rw [← h1]
-    refine (fiberDimension_le_dimension _ _).trans ?_
+    refine (Stacks.AlgebraicGeometry.EtaleLocalContraction.fiberDimension_le_dimension _ _).trans ?_
     rwa [← (hpb 0).isoPullback.hom.homeomorph.isHomeomorph.topologicalKrullDim_eq]
   refine ⟨Y, fY, h, D0.iY ≫ k 0, hproj, inferInstance, inferInstance, hfp,
-    fiberDimension_le_of_closedFibre fY hfp hdimClosed, hh, ?_, ?_⟩
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.fiberDimension_le_of_closedFibre fY hfp hdimClosed, hh, ?_, ?_⟩
   · have H := D0.target.paste_horiz (hpb 0)
-    have e : residueSpecMap (sourceLevel hc fX 0).base ≫ adicThickeningι Λ (maximalIdeal Λ) 0 =
-        ContractionUniquenessComplete.closedPoint Λ := residueSpecMap_truncation_ι hc 0
+    have e : residueSpecMap (Stacks.AlgebraicGeometry.EtaleLocalContraction.sourceLevel hc fX 0).base ≫ Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0 =
+        Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ := Stacks.AlgebraicGeometry.EtaleLocalContraction.residueSpecMap_truncation_ι hc 0
     rwa [e] at H
-  · have h1 : pullback.fst fX (adicThickeningι Λ (maximalIdeal Λ) 0) ≫ h =
-        levelMap hc fX h₀ pY₀ hh₀ h0 hR 0 ≫ k 0 := by
-      simpa only [adicBaseChangeMap, pullback.lift_fst, g, Category.assoc,
+  · have h1 : pullback.fst fX (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0) ≫ h =
+        Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR 0 ≫ k 0 := by
+      simpa only [Stacks.AlgebraicGeometry.adicBaseChangeMap, pullback.lift_fst, g, Category.assoc,
         IsPullback.isoPullback_hom_fst] using
-        congrArg (· ≫ pullback.fst fY (adicThickeningι Λ (maximalIdeal Λ) 0)) (hhn 0)
-    have h2 : specialToLevel hc fX 0 ≫ levelMap hc fX h₀ pY₀ hh₀ h0 hR 0 = h₀ ≫ D0.iY :=
+        congrArg (· ≫ pullback.fst fY (Stacks.AlgebraicGeometry.adicThickeningι Λ (maximalIdeal Λ) 0)) (hhn 0)
+    have h2 : specialToLevel hc fX 0 ≫ Stacks.AlgebraicGeometry.EtaleLocalContraction.levelMap hc fX h₀ pY₀ hh₀ h0 hR 0 = h₀ ≫ D0.iY :=
       D0.source.w.symm
     rw [← specialToLevel_fst hc fX 0, Category.assoc, h1, ← Category.assoc, h2, Category.assoc]
 

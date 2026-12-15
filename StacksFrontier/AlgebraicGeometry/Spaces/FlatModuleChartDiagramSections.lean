@@ -31,17 +31,19 @@ functions `𝒪_Y(V) ⟶ 𝒪_X(U)`, and flatness over `Y` read on the sections 
   sections over affine chart diagrams, in both directions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The chart component of the unit of `f^* ⊣ f_*`, as a map of sections semilinear over the
@@ -64,9 +66,9 @@ theorem modulePullbackChartSectionₛₗ_apply (M : Modules.{u, u} B S hS Y.obj 
 /-- **Over a diagram of affine charts the sections of the inverse image of a quasi-coherent
 module are the base change of the sections.** -/
 theorem isBaseChangeAlong_modulePullbackChartSectionₛₗ (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : M.IsQuasicoherentOnSite) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     MilnorPatching.IsBaseChangeAlong (chartDiagramRestrict B S hS f d)
       (modulePullbackChartSectionₛₗ B S hS f M d) :=
   bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS f M hM d hU hV
@@ -112,16 +114,16 @@ theorem counit_app_modulePullbackChartSection (N : Modules.{u, u} B S hS X.obj X
 /-- Flatness of the chart restriction over the chart of the target is flatness of the sections
 over the regular functions on the chart of the target. -/
 private theorem isFlatOver_chartRestrictionSheaf_iff_flat_sections
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     AlgebraicGeometry.IsFlatOver ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom.toShHom
         (chartRestrictionSheaf B S hS X G d.U) ↔
       @Module.Flat (chartRing B S hS Y.obj Y.property d.V) (G.val.obj (op d.U)) _ _
         (Module.compHom _ (chartDiagramRestrict B S hS f d)) := by
-  have : IsAffine (chartScheme d.U) := hU
-  have : IsAffine (chartScheme d.V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme d.U) := hU
+  have : AlgebraicGeometry.IsAffine (chartScheme d.V) := hV
   have : SheafOfModules.IsQuasicoherent (chartRestrictionSheaf B S hS X G d.U) :=
     isQuasicoherent_chartRestrictionSheaf B S hS X G hG d.U
   let φ : chartScheme d.U ⟶ chartScheme d.V := (BigFppfOver.toScheme B S hS).map d.g
@@ -142,10 +144,10 @@ private theorem isFlatOver_chartRestrictionSheaf_iff_flat_sections
 /-- **The sections of a quasi-coherent module flat over the target, over a diagram of affine étale
 charts, are flat over the regular functions on the chart of the target.** -/
 theorem flat_sections_of_isFlatOver_chartDiagram (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite) (hflat : IsFlatOver B S hS X.property f.hom G)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hflat : IsFlatOver B S hS X.property f.hom G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     @Module.Flat (chartRing B S hS Y.obj Y.property d.V) (G.val.obj (op d.U)) _ _
       (Module.compHom _ (chartDiagramRestrict B S hS f d)) :=
   (isFlatOver_chartRestrictionSheaf_iff_flat_sections B S hS f G hG d hU hV).1
@@ -157,10 +159,10 @@ quasi-coherent module is flat over the target as soon as every point of the sour
 chart of `X` of some diagram of affine étale charts over which its sections are flat over the
 regular functions on the chart of `Y`. -/
 theorem isFlatOver_of_forall_flat_sections (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (H : ∀ x : points B S hS X.obj, ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-      (_ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-      (_ : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
       (u : etaleChartScheme B S hS d.U), pointOfEtaleChart B S hS d.U u = x ∧
         @Module.Flat (chartRing B S hS Y.obj Y.property d.V) (G.val.obj (op d.U)) _ _
           (Module.compHom _ (chartDiagramRestrict B S hS f d))) :
@@ -175,3 +177,4 @@ theorem isFlatOver_of_forall_flat_sections (G : Modules.{u, u} B S hS X.obj X.pr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

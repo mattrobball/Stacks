@@ -42,9 +42,10 @@ relocalization of `(C, O)` along `a`.
 * [Stacks Project, Tag 04IY](https://stacks.math.columbia.edu/tag/04IY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -130,7 +131,7 @@ theorem forgetRing_iteratedSliceRingedToposHom_fSharp :
     (ringedTopos (X.over W.left)).forgetRing.map (X.iteratedSliceRingedToposHom W).fSharp =
       (X.iteratedSliceMorphismOfTopoi W).adj.unit.app
         ((ringedTopos (X.over W.left)).forgetRing.obj (X.over W.left).O) :=
-  Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
+  CategoryTheory.Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
     ((AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv
         (X.iteratedSliceRingedToposHom W)).symm.trans
       (X.forgetRing_iteratedSliceRingedToposHom_fSharpInverseImage W))
@@ -269,3 +270,4 @@ noncomputable def iteratedSliceRelocalizationTriangle :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

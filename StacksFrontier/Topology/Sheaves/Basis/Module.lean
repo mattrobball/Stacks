@@ -65,6 +65,7 @@ sheaves of modules, which is a change to 009S's content rather than a deduplicat
 
 @[expose] public section
 
+namespace Stacks
 universe u w₁ w₂
 
 open TopologicalSpace
@@ -244,3 +245,4 @@ structure SheafOfModulesOnBasis {B : Set (Set X)}
   /-- The underlying presheaf of abelian groups is a sheaf. -/
   isSheaf : val.IsSheafOfAbGrps
 
+end Stacks

@@ -54,6 +54,7 @@ point, provided the target is `T₀`.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -153,3 +154,4 @@ theorem generalizations_lift_of_isOpenMap
   -- By T₀ antisymmetry of specialization, `f η = y'`.
   exact ⟨η, hη_spec_x, (hfη_spec_y.antisymm hy_spec_fη).eq⟩
 
+end Stacks

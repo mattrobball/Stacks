@@ -81,10 +81,10 @@ namespace AlgebraicGeometry
 The source of a nonempty complete dévissage is affine. A source carrying the empty dévissage,
 of the zero module, is replaced by its affine opens, and quasi-compactness of the fibre keeps the
 family finite. -/
-theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] (s : S) :
-    ∃ (S' : EtaleNeighborhood S s) (_ : S'.IsElementary) (_ : IsAffine S'.scheme) (n : ℕ)
+    ∃ (S' : Stacks.AlgebraicGeometry.EtaleNeighborhood S s) (_ : S'.IsElementary) (_ : IsAffine S'.scheme) (n : ℕ)
       (Y : Fin n → Scheme.{u}) (_ : ∀ i, IsAffine (Y i))
       (h : ∀ i, Y i ⟶ pullback f S'.toBase) (_ : ∀ i, Etale (h i))
       (hl : ∀ i, LocallyOfFiniteType (h i ≫ pullback.snd f S'.toBase))
@@ -92,13 +92,13 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
         (h i ≫ pullback.fst f S'.toBase)).obj F).IsQuasicoherent)
       (ht : ∀ i, ((Scheme.Modules.pullback
         (h i ≫ pullback.fst f S'.toBase)).obj F).IsFiniteType),
-      (∀ i, Nonempty (@CompleteDevissage _ _ (h i ≫ pullback.snd f S'.toBase)
+      (∀ i, Nonempty (@Stacks.AlgebraicGeometry.CompleteDevissage _ _ (h i ≫ pullback.snd f S'.toBase)
         ((Scheme.Modules.pullback (h i ≫ pullback.fst f S'.toBase)).obj F) S'.point
         (hl i) (hq i) (ht i))) ∧
         pullback.snd f S'.toBase ⁻¹' {S'.point} ⊆ ⋃ i, Set.range (h i) := by
   classical
   obtain ⟨S', hS', hS'aff, n, Y, h, het, hl, hq, ht, hD, hcov⟩ :=
-    exists_isAffine_etaleNeighborhood_completeDevissage_cover f F s
+    Stacks.AlgebraicGeometry.exists_isAffine_etaleNeighborhood_completeDevissage_cover f F s
   -- Every point of the fibre lies in the image of an affine scheme étale over `X ×_S S'`
   -- carrying a complete dévissage.
   have key : ∀ z : {z : ↥(pullback f S'.toBase) // pullback.snd f S'.toBase z = S'.point},
@@ -107,7 +107,7 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
         ∃ (hl : LocallyOfFiniteType (e ≫ pullback.snd f S'.toBase))
           (hq : ((Scheme.Modules.pullback (e ≫ pullback.fst f S'.toBase)).obj F).IsQuasicoherent)
           (ht : ((Scheme.Modules.pullback (e ≫ pullback.fst f S'.toBase)).obj F).IsFiniteType),
-          Nonempty (@CompleteDevissage _ _ (e ≫ pullback.snd f S'.toBase)
+          Nonempty (@Stacks.AlgebraicGeometry.CompleteDevissage _ _ (e ≫ pullback.snd f S'.toBase)
             ((Scheme.Modules.pullback (e ≫ pullback.fst f S'.toBase)).obj F) S'.point
             hl hq ht) := by
     rintro ⟨z, hz⟩
@@ -115,7 +115,7 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
     obtain ⟨D⟩ := hD i
     match D with
     | .nonempty data =>
-      exact ⟨Y i, h i, isAffine_source_of_devissageChain data.chain, het i, ⟨w, rfl⟩,
+      exact ⟨Y i, h i, Stacks.AlgebraicGeometry.isAffine_source_of_devissageChain data.chain, het i, ⟨w, rfl⟩,
         hl i, hq i, ht i, hD i⟩
     | .empty hzero =>
       obtain ⟨_, ⟨(V : (Y i).Opens), hV : IsAffine _, rfl⟩, hwV, -⟩ :=
@@ -130,7 +130,7 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
         Stacks.Modules.isQuasicoherent_pullback _ F inferInstance
       have ht' : ((Scheme.Modules.pullback
           ((V.ι ≫ h i) ≫ pullback.fst f S'.toBase)).obj F).IsFiniteType :=
-        SheafOfModules.pullback_isFiniteType _ F
+        Stacks.AlgebraicGeometry.SheafOfModules.pullback_isFiniteType _ F
       refine ⟨V, V.ι ≫ h i, hV, inferInstance, ⟨⟨w, hwV⟩, rfl⟩, hl', hq', ht', ⟨.empty ?_⟩⟩
       exact ((Scheme.Modules.pullback V.ι).map_isZero hzero).of_iso
         ((Scheme.Modules.pullbackCongr (Category.assoc _ _ _)).app F ≪≫
@@ -150,9 +150,9 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
     (congrArg Subtype.val (t.equivFin.symm_apply_apply ⟨x, hx⟩))).mpr hzx
 
 /-- A complete dévissage of `F/X/S` over `s`, empty or not, is one of any isomorphic module. -/
-def CompleteDevissage.ofModuleIso {X S : Scheme.{u}} {f : X ⟶ S} {F F' : X.Modules} {s : S}
+def _root_.Stacks.AlgebraicGeometry.CompleteDevissage.ofModuleIso {X S : Scheme.{u}} {f : X ⟶ S} {F F' : X.Modules} {s : S}
     [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] [F'.IsQuasicoherent]
-    [F'.IsFiniteType] (D : CompleteDevissage f F s) (e : F' ≅ F) : CompleteDevissage f F' s :=
+    [F'.IsFiniteType] (D : Stacks.AlgebraicGeometry.CompleteDevissage f F s) (e : F' ≅ F) : Stacks.AlgebraicGeometry.CompleteDevissage f F' s :=
   match D with
   | .empty hzero => .empty (hzero.of_iso e)
   | .nonempty data => .nonempty (data.ofModuleIso e)
@@ -163,22 +163,22 @@ namespace AlgebraicGeometry.Space
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
-local instance (priority := high) hasPullbacks_presheaf_CompleteDevissageEtaleCover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_CompleteDevissageEtaleCover
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-local instance (priority := high) hasPullback_presheaf_CompleteDevissageEtaleCover
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_CompleteDevissageEtaleCover
+    {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
-  (hasPullbacks_presheaf_CompleteDevissageEtaleCover B S hS).has_limit _
+  (Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_CompleteDevissageEtaleCover B S hS).has_limit _
 
 section SiteObjects
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- The output of Stacks 05HU, with affine sources, over a fibre product `U₀ ×_{Y₁} Y'` of
 objects of the site, realized by objects of the site.
@@ -194,7 +194,7 @@ over `t'` and such that the pullback of `G` along `kᵢ ≫ pr₁` has a complet
 
 Each `Aᵢ` is affine and of finite type over `U₀`, so by Stacks 04T7 it is an object of the site,
 and `Wᵢ` is `Aᵢ` regarded as such. -/
-theorem exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (ĝ : U₀ ⟶ Y₁) (ι' : Y' ⟶ Y₁) [Etale ((𝒯).map ι')] (G : ((𝒯).obj U₀).Modules) (t' : (𝒯).obj Y')
     {n : ℕ} (A : Fin n → Scheme.{u}) (hA : ∀ i, IsAffine (A i))
     (e : ∀ i, A i ⟶ pullback ((𝒯).map ĝ) ((𝒯).map ι')) (he : ∀ i, Etale (e i))
@@ -203,18 +203,18 @@ theorem exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : BigFppfOver B
       (e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι'))).obj G).IsQuasicoherent)
     (ht : ∀ i, ((Scheme.Modules.pullback
       (e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι'))).obj G).IsFiniteType)
-    (hD : ∀ i, Nonempty (@CompleteDevissage _ _ (e i ≫ pullback.snd ((𝒯).map ĝ) ((𝒯).map ι'))
+    (hD : ∀ i, Nonempty (@Stacks.AlgebraicGeometry.CompleteDevissage _ _ (e i ≫ pullback.snd ((𝒯).map ĝ) ((𝒯).map ι'))
       ((Scheme.Modules.pullback (e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι'))).obj G) t'
       (hl i) (hq i) (ht i)))
     (hcov : pullback.snd ((𝒯).map ĝ) ((𝒯).map ι') ⁻¹' {t'} ⊆ ⋃ i, Set.range (e i)) :
-    ∃ (W : Fin n → BigFppfOver B S hS) (b : ∀ i, W i ⟶ U₀) (a : ∀ i, W i ⟶ Y')
+    ∃ (W : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (b : ∀ i, W i ⟶ U₀) (a : ∀ i, W i ⟶ Y')
       (k : ∀ i, W i ⟶ pullback ĝ ι'),
       (∀ i, k i ≫ pullback.fst ĝ ι' = b i) ∧ (∀ i, k i ≫ pullback.snd ĝ ι' = a i) ∧
       (∀ i, Etale ((𝒯).map (k i))) ∧ (∀ i, Etale ((𝒯).map (b i))) ∧
       ∃ (hl : ∀ i, LocallyOfFiniteType ((𝒯).map (a i)))
         (hq : ∀ i, ((Scheme.Modules.pullback ((𝒯).map (b i))).obj G).IsQuasicoherent)
         (ht : ∀ i, ((Scheme.Modules.pullback ((𝒯).map (b i))).obj G).IsFiniteType),
-        (∀ i, Nonempty (@CompleteDevissage _ _ ((𝒯).map (a i))
+        (∀ i, Nonempty (@Stacks.AlgebraicGeometry.CompleteDevissage _ _ ((𝒯).map (a i))
           ((Scheme.Modules.pullback ((𝒯).map (b i))).obj G) t' (hl i) (hq i) (ht i))) ∧
         ∀ z : (𝒯).obj (pullback ĝ ι'), (𝒯).map (pullback.snd ĝ ι') z = t' →
           ∃ (i : Fin n) (w : (𝒯).obj (W i)), (𝒯).map (k i) w = z := by
@@ -222,9 +222,9 @@ theorem exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : BigFppfOver B
   have hAc : ∀ i, B.Contains (A i) := fun i => by
     have := hA i
     have := he i
-    exact (Scheme.size_le_of_locallyOfFiniteType
+    exact (Stacks.AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType
       (e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι'))).trans_lt U₀.left.property
-  have hw : ∀ {P Q : BigFppfOver B S hS} (g : P ⟶ Q),
+  have hw : ∀ {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : P ⟶ Q),
       (𝒯).map g ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := fun g => by
     change B.inclusion.map g.left ≫ _ = _
     rw [← Functor.map_comp]
@@ -235,7 +235,7 @@ theorem exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : BigFppfOver B
       ← pullback.condition, Category.assoc]
   -- The sources as objects of the site, with their two projections and the induced morphism to
   -- the fibre product of the site.
-  let W : Fin n → BigFppfOver B S hS := fun i => siteObject B S hS (hAc i)
+  let W : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS := fun i => Stacks.AlgebraicGeometry.siteObject B S hS (hAc i)
     ((e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι')) ≫ B.inclusion.map U₀.hom)
   let b : ∀ i, W i ⟶ U₀ := fun i => Over.homMk
     (ObjectProperty.homMk (e i ≫ pullback.fst ((𝒯).map ĝ) ((𝒯).map ι'))) rfl
@@ -281,8 +281,8 @@ theorem exists_siteObjects_completeDevissage_cover {U₀ Y₁ Y' : BigFppfOver B
 /-- Let `c : X' ⟶ X ×_Y Y₁` with `ĝ : X' ⟶ Y₁` its first component and let `ι' : Y' ⟶ Y₁`.
 The morphism `X' ×_{Y₁} Y' ⟶ X ×_Y Y'` induced by `ĝ` and `ι'` is the base change of `c` along
 `X ×_Y Y' ⟶ X ×_Y Y₁`. -/
-private theorem isPullback_yoneda_pullback_baseChange {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) {X' Y₁ Y' : BigFppfOver B S hS} (q₁ : yoneda.obj Y₁ ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_yoneda_pullback_baseChange {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (f : X ⟶ Y) {X' Y₁ Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q₁ : yoneda.obj Y₁ ⟶ Y)
     (c : yoneda.obj X' ⟶ pullback q₁ f) (ĝ : X' ⟶ Y₁) (hĝ : yoneda.map ĝ = c ≫ pullback.fst q₁ f)
     (ι' : Y' ⟶ Y₁) (φ : yoneda.obj (pullback ĝ ι') ⟶ pullback (yoneda.map ι' ≫ q₁) f)
     (hφfst : φ ≫ pullback.fst _ f = yoneda.map (pullback.snd ĝ ι'))
@@ -315,101 +315,101 @@ complete dévissage `Fᵢ/Wᵢ/Y'` over `y'`, the morphism `Wᵢ ⟶ Y'` being t
 `hᵢ ≫ pr₁ = aᵢ`, and such that every point of `X_{Y'}` lying over `y'` is in the image of some
 `hᵢ`, that is, `|(X_{Y'})_{y'}| ⊆ ⋃ hᵢ(Wᵢ)`. -/
 @[stacks 0CWJ "the full statement, proved from the source's hypotheses; nothing is assumed"]
-theorem exists_affine_etale_completeDevissage_cover (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hf : IsFiniteType B S hS f) (F : Modules.{u, u} B S hS X hX)
-    (hFq : F.IsQuasicoherentOnSite) (hFt : SheafOfModules.IsFiniteTypeOnSite F)
-    (y : points B S hS Y) :
-    ∃ (Y' : BigFppfOver B S hS) (q : yoneda.obj Y' ⟶ Y) (y' : points B S hS (yoneda.obj Y')),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧ IsEtale B S hS q ∧
-      pointsMap B S hS (yoneda.obj Y') q y' = y ∧
-      ∃ (n : ℕ) (W : Fin n → BigFppfOver B S hS)
-        (h : ∀ i, yoneda.obj (W i) ⟶ pullback q f) (_ : ∀ i, IsEtale B S hS (h i))
-        (hW : ∀ i, IsEtaleChart B S hS X (CostructuredArrow.mk (h i ≫ pullback.snd q f)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_affine_etale_completeDevissage_cover (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsFiniteType B S hS f) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)
+    (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hFt : Stacks.SheafOfModules.IsFiniteTypeOnSite F)
+    (y : Stacks.AlgebraicGeometry.Space.points B S hS Y) :
+    ∃ (Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : yoneda.obj Y' ⟶ Y) (y' : Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj Y')),
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') ∧ Stacks.AlgebraicGeometry.Space.IsEtale B S hS q ∧
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj Y') q y' = y ∧
+      ∃ (n : ℕ) (W : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+        (h : ∀ i, yoneda.obj (W i) ⟶ pullback q f) (_ : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtale B S hS (h i))
+        (hW : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS X (CostructuredArrow.mk (h i ≫ pullback.snd q f)))
         (a : ∀ i, W i ⟶ Y') (_ : ∀ i, h i ≫ pullback.fst q f = yoneda.map (a i))
-        (hl : ∀ i, LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (a i)))
-        (hq : ∀ i, (restrictToChart B S hS hX F ⟨_, hW i⟩).IsQuasicoherent)
-        (ht : ∀ i, (restrictToChart B S hS hX F ⟨_, hW i⟩).IsFiniteType),
-        (∀ i, Nonempty (@CompleteDevissage _ _ ((BigFppfOver.toScheme B S hS).map (a i))
-          (restrictToChart B S hS hX F ⟨_, hW i⟩) (pointsToScheme B S hS Y' y')
+        (hl : ∀ i, LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (a i)))
+        (hq : ∀ i, (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F ⟨_, hW i⟩).IsQuasicoherent)
+        (ht : ∀ i, (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F ⟨_, hW i⟩).IsFiniteType),
+        (∀ i, Nonempty (@Stacks.AlgebraicGeometry.CompleteDevissage _ _ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (a i))
+          (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F ⟨_, hW i⟩) (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Y' y')
           (hl i) (hq i) (ht i))) ∧
-        ∀ x : points B S hS (pullback q f),
-          pointsMap B S hS _ (pullback.fst q f) x = y' →
-            ∃ (i : Fin n) (z : points B S hS (yoneda.obj (W i))),
-              pointsMap B S hS _ (h i) z = x := by
+        ∀ x : Stacks.AlgebraicGeometry.Space.points B S hS (pullback q f),
+          Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (pullback.fst q f) x = y' →
+            ∃ (i : Fin n) (z : Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj (W i))),
+              Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (h i) z = x := by
   classical
   -- Reduction to an affine base: an affine étale chart `Y₁ ⟶ Y` through `y`.
-  have hc := exists_affine_etale_chart_at_point B S hS Y hY y
+  have hc := Stacks.AlgebraicGeometry.Space.exists_affine_etale_chart_at_point B S hS Y hY y
   obtain ⟨Y₁, q₁, hY₁aff, hq₁et, w, hw⟩ := hc
-  have hY₁alg : IsAlgebraicSpace B S hS (yoneda.obj Y₁) := isAlgebraicSpace_yoneda B S hS Y₁
-  have hPalg : IsAlgebraicSpace B S hS (pullback q₁ f) :=
-    isAlgebraicSpace_pullback B S hS q₁ f hY₁alg hX hY
-  have hPqc : IsQuasiCompactSpace B S hS (pullback q₁ f) :=
-    hf.2 (yoneda.obj Y₁) hY₁alg (isQuasiCompactSpace_yoneda_of_isAffine B S hS Y₁ hY₁aff) q₁
+  have hY₁alg : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj Y₁) := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Y₁
+  have hPalg : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (pullback q₁ f) :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS q₁ f hY₁alg hX hY
+  have hPqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (pullback q₁ f) :=
+    hf.2 (yoneda.obj Y₁) hY₁alg (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_of_isAffine B S hS Y₁ hY₁aff) q₁
   -- Stacks 03H6: an affine surjective étale cover `c : X' ⟶ X ×_Y Y₁`.
-  have hc' := (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
+  have hc' := (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
       (pullback q₁ f) hPalg).mp hPqc
   obtain ⟨X', c, hX'aff, hcsurj, hcet⟩ := hc'
   have hcP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf c :=
-    (isEtale_iff_presheaf_of_yoneda B S hS c).1 hcet
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c :=
+    (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS c).1 hcet
   have hsndP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd q₁ f) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (pullback.snd q₁ f) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback q₁ f) hq₁et
   have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
-    inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+    Stacks.AlgebraicGeometry.Space.inverseImage_isStableUnderComposition B S hS Stacks.AlgebraicGeometry.Space.etale_isStableUnderComposition.{u}
   have hUP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (c ≫ pullback.snd q₁ f) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (c ≫ pullback.snd q₁ f) :=
     (MorphismProperty.relative_isStableUnderComposition _).comp_mem _ _ hcP hsndP
   -- The affine étale chart `U = X'` of `X`, with its morphism `ĝ` to `Y₁`.
-  let U : SmallEtale B S hS X := ⟨CostructuredArrow.mk (c ≫ pullback.snd q₁ f), hUP⟩
+  let U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X := ⟨CostructuredArrow.mk (c ≫ pullback.snd q₁ f), hUP⟩
   let ĝ : U.obj.left ⟶ Y₁ := yoneda.preimage (c ≫ pullback.fst q₁ f)
   have hĝmap : yoneda.map ĝ = c ≫ pullback.fst q₁ f := yoneda.map_preimage _
   have hsq : yoneda.map ĝ ≫ q₁ = U.obj.hom ≫ f := by
     rw [hĝmap]
     change (c ≫ pullback.fst q₁ f) ≫ q₁ = (c ≫ pullback.snd q₁ f) ≫ f
     rw [Category.assoc, Category.assoc, pullback.condition]
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) :=
+  have hlft : LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ĝ) :=
     hf.1 U.obj.left Y₁ U.obj.hom q₁ ĝ hUP hq₁et hsq
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hX'aff
-  have hqc : ∀ V : SmallEtale B S hS X, (restrictToChart B S hS hX F V).IsQuasicoherent :=
-    isQuasicoherent_restrictToChart B S hS ⟨X, hX⟩ F hFq
-  have hfc : ∀ V : SmallEtale B S hS X, (restrictToChart B S hS hX F V).IsFiniteType :=
-    isFiniteType_restrictToChart B S hS ⟨X, hX⟩ F hFq hFt
-  let G := restrictToChart B S hS hX F U
+  have _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
+  have _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U.obj.left) := hX'aff
+  have hqc : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X, (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F V).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_restrictToChart B S hS ⟨X, hX⟩ F hFq
+  have hfc : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X, (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F V).IsFiniteType :=
+    Stacks.AlgebraicGeometry.Space.isFiniteType_restrictToChart B S hS ⟨X, hX⟩ F hFq hFt
+  let G := Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F U
   have _ : G.IsQuasicoherent := hqc U
   have _ : G.IsFiniteType := hfc U
   -- Stacks 05HU at the chart, with an affine neighbourhood and affine sources.
-  have h05 := exists_isAffine_etaleNeighborhood_completeDevissage_affineCover
-    ((BigFppfOver.toScheme B S hS).map ĝ) G (pointsToScheme B S hS Y₁ w)
+  have h05 := Stacks.AlgebraicGeometry.exists_isAffine_etaleNeighborhood_completeDevissage_affineCover
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ĝ) G (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Y₁ w)
   obtain ⟨S', -, hS'aff, n, A, hA, e, he, hl, hq, ht, hD, hcov⟩ := h05
   -- The affine neighbourhood `S'` is an object `Y'` of the site, étale over `Y₁` and hence over
   -- `Y`, and its distinguished point is a point `y'` of `Y'` over `y`.
   have hS'c : B.Contains S'.scheme :=
-    (Scheme.size_le_of_locallyOfFiniteType S'.toBase).trans_lt Y₁.left.property
-  let Y' : BigFppfOver B S hS := siteObject B S hS hS'c (S'.toBase ≫ B.inclusion.map Y₁.hom)
+    (Stacks.AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType S'.toBase).trans_lt Y₁.left.property
+  let Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.siteObject B S hS hS'c (S'.toBase ≫ B.inclusion.map Y₁.hom)
   let ι' : Y' ⟶ Y₁ := Over.homMk (ObjectProperty.homMk S'.toBase) rfl
-  have hι' : (BigFppfOver.toScheme B S hS).map ι' = S'.toBase := rfl
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map ι') := by
+  have hι' : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ι' = S'.toBase := rfl
+  have _ : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ι') := by
     rw [hι']
     infer_instance
-  let y' : points B S hS (yoneda.obj Y') := (pointsEquivScheme B S hS Y').symm S'.point
-  have hy'pt : pointsToScheme B S hS Y' y' = S'.point :=
-    (pointsEquivScheme B S hS Y').apply_symm_apply S'.point
-  have hy'w : pointsMap B S hS _ (yoneda.map ι') y' = w := by
-    refine injective_pointsToScheme B S hS Y₁ ?_
-    rw [pointsToScheme_pointsMap_yoneda, hy'pt, hι']
+  let y' : Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj Y') := (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS Y').symm S'.point
+  have hy'pt : Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Y' y' = S'.point :=
+    (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS Y').apply_symm_apply S'.point
+  have hy'w : Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map ι') y' = w := by
+    refine Stacks.AlgebraicGeometry.Space.injective_pointsToScheme B S hS Y₁ ?_
+    rw [Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, hy'pt, hι']
     exact S'.map_point
   let q : yoneda.obj Y' ⟶ Y := yoneda.map ι' ≫ q₁
   have hqP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf q :=
-    etale_comp_of_scheme B S hS ι' q₁ inferInstance hq₁et
-  refine ⟨Y', q, y', hS'aff, (isEtale_iff_presheaf_of_yoneda B S hS q).2 hqP, ?_, ?_⟩
-  · rw [pointsMap_comp_apply, hy'w, hw]
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf q :=
+    Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS ι' q₁ inferInstance hq₁et
+  refine ⟨Y', q, y', hS'aff, (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS q).2 hqP, ?_, ?_⟩
+  · rw [Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hy'w, hw]
   -- The chart `U ×_{Y₁} Y'` of `X ×_Y Y'`: it is the base change of `c`.
   have hcond : yoneda.map (pullback.snd ĝ ι') ≫ q =
       yoneda.map (pullback.fst ĝ ι') ≫ U.obj.hom ≫ f := by
@@ -426,16 +426,16 @@ theorem exists_affine_etale_completeDevissage_cover (B : BigFppfSite.{u}) (S : S
   have hφsnd : φ ≫ pullback.snd q f = yoneda.map (pullback.fst ĝ ι') ≫ U.obj.hom :=
     pullback.lift_snd _ _ _
   have hsq' : IsPullback (yoneda.map (pullback.fst ĝ ι')) φ c ψ :=
-    isPullback_yoneda_pullback_baseChange B S hS f q₁ c ĝ hĝmap ι' φ hφfst hφsnd ψ
+    Stacks.AlgebraicGeometry.Space.isPullback_yoneda_pullback_baseChange B S hS f q₁ c ĝ hĝmap ι' φ hφfst hφsnd ψ
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
   have hφP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf φ :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf φ :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq' hcP
-  have hφsurj : IsSurjective B S hS φ :=
-    isSurjective_of_presheafSurjective B S hS φ
+  have hφsurj : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS φ :=
+    Stacks.AlgebraicGeometry.Space.isSurjective_of_presheafSurjective B S hS φ
       ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq' hcsurj)
   -- The pieces of the cover, as objects of the site.
-  have hpc := exists_siteObjects_completeDevissage_cover B S hS ĝ ι' G S'.point A hA e he
+  have hpc := Stacks.AlgebraicGeometry.Space.exists_siteObjects_completeDevissage_cover B S hS ĝ ι' G S'.point A hA e he
     hl hq ht hD hcov
   obtain ⟨Wo, b, a, k, hkb, hka, hkE, hbE, hl', hq', ht', hD', hcov'⟩ := hpc
   let hmor : ∀ i, yoneda.obj (Wo i) ⟶ pullback q f := fun i => yoneda.map (k i) ≫ φ
@@ -445,25 +445,25 @@ theorem exists_affine_etale_completeDevissage_cover (B : BigFppfSite.{u}) (S : S
   have hsnd : ∀ i, hmor i ≫ pullback.snd q f = yoneda.map (b i) ≫ U.obj.hom := fun i => by
     change (yoneda.map (k i) ≫ φ) ≫ _ = _
     rw [Category.assoc, hφsnd, ← Category.assoc, ← yoneda.map_comp, hkb]
-  have hWc : ∀ i, IsEtaleChart B S hS X (CostructuredArrow.mk (hmor i ≫ pullback.snd q f)) :=
+  have hWc : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS X (CostructuredArrow.mk (hmor i ≫ pullback.snd q f)) :=
     fun i => by
       change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf (hmor i ≫ pullback.snd q f)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (hmor i ≫ pullback.snd q f)
       rw [hsnd]
-      exact etale_comp_of_scheme B S hS (b i) U.obj.hom (hbE i) U.property
-  refine ⟨n, Wo, hmor, fun i => (isEtale_iff_presheaf_of_yoneda B S hS _).2
-    (etale_comp_of_scheme B S hS (k i) φ (hkE i) hφP), hWc, a, hfst, hl',
+      exact Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS (b i) U.obj.hom (hbE i) U.property
+  refine ⟨n, Wo, hmor, fun i => (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
+    (Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS (k i) φ (hkE i) hφP), hWc, a, hfst, hl',
     fun i => hqc _, fun i => hfc _, ?_, ?_⟩
   · intro i
     -- The restriction of `F` to the chart is the pullback of its restriction to `U`.
-    let Wc : SmallEtale B S hS X := ⟨CostructuredArrow.mk (hmor i ≫ pullback.snd q f), hWc i⟩
+    let Wc : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X := ⟨CostructuredArrow.mk (hmor i ≫ pullback.snd q f), hWc i⟩
     let β : Wc ⟶ U := ObjectProperty.homMk (CostructuredArrow.homMk (b i) (hsnd i).symm)
-    obtain ⟨e₂⟩ := nonempty_restrictToChartScheme_chartBaseChange B S hS ⟨X, hX⟩ F hFq β
-    let eMod : restrictToChart B S hS hX F Wc ≅
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (b i))).obj G :=
-      restrictToChartIsoRestrictToChartScheme B S hS hX F Wc ≪≫ e₂.symm ≪≫
-        ((Scheme.Modules.pullback (chartSchemeMap β)).mapIso
-          (restrictToChartIsoRestrictToChartScheme B S hS hX F U)).symm
+    obtain ⟨e₂⟩ := Stacks.AlgebraicGeometry.Space.nonempty_restrictToChartScheme_chartBaseChange B S hS ⟨X, hX⟩ F hFq β
+    let eMod : Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F Wc ≅
+        (Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (b i))).obj G :=
+      Stacks.AlgebraicGeometry.Space.restrictToChartIsoRestrictToChartScheme B S hS hX F Wc ≪≫ e₂.symm ≪≫
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap β)).mapIso
+          (Stacks.AlgebraicGeometry.Space.restrictToChartIsoRestrictToChartScheme B S hS hX F U)).symm
     have := hl' i
     have := hq' i
     have := ht' i
@@ -474,19 +474,19 @@ theorem exists_affine_etale_completeDevissage_cover (B : BigFppfSite.{u}) (S : S
     exact ⟨D.ofModuleIso eMod⟩
   · intro x hx
     obtain ⟨p, hp⟩ := hφsurj x
-    have hpt : (BigFppfOver.toScheme B S hS).map (pullback.snd ĝ ι')
-        (pointsToScheme B S hS _ p) = S'.point := by
-      rw [← pointsToScheme_pointsMap_yoneda, ← hφfst, pointsMap_comp_apply, hp, hx, hy'pt]
+    have hpt : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.snd ĝ ι')
+        (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ p) = S'.point := by
+      rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, ← hφfst, Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hp, hx, hy'pt]
     obtain ⟨i, w', hw'⟩ := hcov' _ hpt
-    refine ⟨i, (pointsEquivScheme B S hS (Wo i)).symm w', ?_⟩
-    have hk' : pointsMap B S hS _ (yoneda.map (k i))
-        ((pointsEquivScheme B S hS (Wo i)).symm w') = p := by
-      refine injective_pointsToScheme B S hS _ ?_
-      rw [pointsToScheme_pointsMap_yoneda,
-        show pointsToScheme B S hS (Wo i) ((pointsEquivScheme B S hS (Wo i)).symm w') = w' from
-          (pointsEquivScheme B S hS (Wo i)).apply_symm_apply w', hw']
-    change pointsMap B S hS _ (yoneda.map (k i) ≫ φ) _ = x
-    rw [pointsMap_comp_apply, hk', hp]
+    refine ⟨i, (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS (Wo i)).symm w', ?_⟩
+    have hk' : Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map (k i))
+        ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS (Wo i)).symm w') = p := by
+      refine Stacks.AlgebraicGeometry.Space.injective_pointsToScheme B S hS _ ?_
+      rw [Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda,
+        show Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS (Wo i) ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS (Wo i)).symm w') = w' from
+          (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS (Wo i)).apply_symm_apply w', hw']
+    change Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map (k i) ≫ φ) _ = x
+    rw [Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hk', hp]
 
 end AlgebraicGeometry.Space
 

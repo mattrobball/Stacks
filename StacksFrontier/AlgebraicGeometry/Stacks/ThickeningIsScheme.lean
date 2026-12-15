@@ -33,13 +33,15 @@ of a scheme over `S` (Stacks 02Y3, 04SV).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-- If `𝒳 ⊂ 𝒳'` is a thickening of algebraic stacks over `S`, then `𝒳` is a scheme if and only if
@@ -52,3 +54,4 @@ theorem isRepresentableCFG_iff_of_isThickening (i : 𝒳 ⟶ 𝒳') (hi : IsThic
     (Space.isAffineSpace_of_isClosedImmersion_of_isSurjective_of_isAffineSpace B S hS)
 
 end AlgebraicGeometry.Stack
+end Stacks

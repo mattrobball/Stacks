@@ -36,15 +36,17 @@ is an open immersion then `f` is quasi-affine.
 * [Stacks Project, Tag 0BCK](https://stacks.math.columbia.edu/tag/0BCK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
@@ -63,16 +65,16 @@ theorem isQuasiAffineHom_of_isOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ �
   obtain ⟨W, snd, fst, hsq⟩ := hoi.1 k
   have hoiW : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map snd) := hoi.2 k fst snd hsq
-  have e : yoneda.obj W ≅ pullback k g := hsq.isoPullback ≪≫ pullbackSymmetry g k
-  have hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have e : yoneda.obj W ≅ Limits.pullback k g := hsq.isoPullback ≪≫ pullbackSymmetry g k
+  have hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
   have hWcompact : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS <| isQuasiCompactSpace_of_iso B S hS
       e.symm (hgqc _ (isAlgebraicSpace_yoneda B S hS _)
         (isQuasiCompactSpace_yoneda_of_isAffine B S hS _ hZaff) k)
-  have hZqa : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj
+  have hZqa : AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj Z)) := inferInstance
-  exact ⟨W, Scheme.IsQuasiAffine.of_isImmersion ((BigFppfOver.toScheme B S hS).map snd), ⟨e⟩⟩
+  exact ⟨W, AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion ((BigFppfOver.toScheme B S hS).map snd), ⟨e⟩⟩
 
 /-! ### Open immersion of the canonical factorization -/
 
@@ -122,3 +124,4 @@ theorem isQuasiAffineHom_of_isOpenImmersion_qcqsDirectImageFactorizationMap (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

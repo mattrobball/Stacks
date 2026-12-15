@@ -96,17 +96,19 @@ that `⤳` reads directly; those definitions are not global instances.
 * [Stacks Project, Tag 0GVZ](https://stacks.math.columbia.edu/tag/0GVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology pointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Topological preliminaries -/
 
@@ -127,7 +129,7 @@ image. This is **Stacks 02JQ** read on the point spaces of Stacks 03BX, along th
 homeomorphism `AlgebraicGeometry.Space.schemePointsHomeomorph`. -/
 private theorem exists_specializes_of_mem_closure_range_pointsMap
     {T W : BigFppfOver B S hS} (g : T ⟶ W)
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
     (q : Space.points B S hS (yoneda.obj W))
     (hq : q ∈ closure (Set.range (Space.pointsMap B S hS (yoneda.obj T) (yoneda.map g)))) :
     ∃ r : Space.points B S hS (yoneda.obj T),
@@ -168,9 +170,9 @@ private theorem exists_affine_etaleChart_pointsMap_eq
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (u : Space.points B S hS U) :
     ∃ (W : BigFppfOver B S hS) (m : yoneda.obj W ⟶ U) (q : Space.points B S hS (yoneda.obj W)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf m ∧
       Space.pointsMap B S hS (yoneda.obj W) m q = u := by
   obtain ⟨V, a, hasurj, haet⟩ := hU.exists_atlas
@@ -181,7 +183,7 @@ private theorem exists_affine_etaleChart_pointsMap_eq
   have hQEc := Space.inverseImage_isStableUnderComposition B S hS
     AlgebraicGeometry.etale_isStableUnderComposition.{u}
   have hQEpc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   refine ⟨W, yoneda.map j ≫ a, q, hWaff,
@@ -200,7 +202,7 @@ Stacks 04XB, whose base changes are then flat and locally of finite presentation
 (**Stacks 03ZF**, **Stacks 04AJ**). That is the hypothesis of the openness clause of
 Stacks 04XL. -/
 private theorem isOpenMap_spacePointMap_of_isSmooth
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (f : fibredCategory B S hS U ⟶ 𝒳)
@@ -231,7 +233,7 @@ presheaf `G` and a section `a : h_W ⟶ G`: the two models of `W` as a category 
 groupoids are identified by `AlgebraicGeometry.Stack.schemeFibredCategoryEquivalence`. -/
 private noncomputable def schemeMapToStack
     (W : BigFppfOver B S hS) (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (a : yoneda.obj W ⟶ G)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : fibredCategory B S hS G ⟶ 𝒳) :
     schemeFibredCategory B S hS W ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom (schemeFibredCategoryEquivalence B S hS W).functor ≫
@@ -243,7 +245,7 @@ private theorem nonempty_section_iff_object
     {C : Type*} [Category C] {A : Type*} [Category A]
     (p : A ⥤ C) (F : Cᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) (c : C) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (c : C) :
     Nonempty (F.obj (Opposite.op c)) ↔ ∃ a : A, p.obj a = c := by
   constructor
   · rintro ⟨s⟩
@@ -258,7 +260,7 @@ private theorem nonempty_section_iff_object
 with a common target, have isomorphic sources, by a vertical isomorphism. -/
 private theorem exists_vertical_iso_of_lifts
     {C : Type*} [Category C] {A : Type*} [Category A]
-    (p : A ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : A ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {c d : C} (g : c ⟶ d) {a b z : A} (f : a ⟶ z) (h : b ⟶ z)
     (hf : p.IsHomLift g f) (hh : p.IsHomLift g h) :
     ∃ e : a ≅ b, p.IsHomLift (𝟙 c) e.hom := by
@@ -276,8 +278,8 @@ private theorem nonempty_section_iff_vertical_iso
     (q : D ⥤ C) (p : A ⥤ C) (r : X ⥤ C)
     (y : D ⥤ X) (f : A ⥤ X) (F : Dᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst q p r y f)
-      (presheafOfCategories (F ⋙ typeToCat)).p) (d : D) :
+      (CategoryTheory.TwoFibreProductOver.fst q p r y f)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (d : D) :
     Nonempty (F.obj (Opposite.op d)) ↔
       ∃ (a : A) (i : y.obj d ≅ f.obj a),
         p.obj a = q.obj d ∧ r.IsHomLift (𝟙 (q.obj d)) i.hom := by
@@ -295,13 +297,13 @@ private theorem exists_section_relocalize
     (W : BigFppfOver B S hS)
     (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
     (Fy : SpacesOverSmallerBase B W.left.obj S W.left.property hS W.hom)
-    (i : Fy.obj.left ≅ (OverShriek.relocalizePresheafFunctor W.hom).obj F)
+    (i : Fy.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).obj F)
     (hi : ∀ (T : BigFppfOver B S hS) (s : Fy.obj.left.obj (Opposite.op T)),
       (Fy.obj.hom.app (Opposite.op T) s).left = (i.hom.app (Opposite.op T) s).val.1)
     (T : BigFppfOver B S hS) (j : T ⟶ W)
     (s : F.obj (Opposite.op (Over.mk j.left))) :
     ∃ t : Fy.obj.left.obj (Opposite.op T), Fy.obj.hom.app (Opposite.op T) t = j := by
-  let v : ((OverShriek.relocalizePresheafFunctor W.hom).obj F).obj
+  let v : ((CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).obj F).obj
       (Opposite.op T) := ⟨⟨j.left, s⟩, j.w⟩
   refine ⟨i.inv.app _ v, ?_⟩
   apply Over.OverMorphism.ext
@@ -315,7 +317,7 @@ private theorem nonempty_section_relocalize
     (W : BigFppfOver B S hS)
     (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
     (Fy : SpacesOverSmallerBase B W.left.obj S W.left.property hS W.hom)
-    (i : Fy.obj.left ≅ (OverShriek.relocalizePresheafFunctor W.hom).obj F)
+    (i : Fy.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).obj F)
     (hi : ∀ (T : BigFppfOver B S hS) (s : Fy.obj.left.obj (Opposite.op T)),
       (Fy.obj.hom.app (Opposite.op T) s).left = (i.hom.app (Opposite.op T) s).val.1)
     (T : BigFppfOver B S hS) (s : Fy.obj.left.obj (Opposite.op T)) :
@@ -327,23 +329,23 @@ private theorem nonempty_section_relocalize
 scheme-valued point of the stack has a section over an object of the site over `W` exactly when
 the value of that point admits an arrow to the object of the field-valued point. -/
 private theorem section_iff_hom_to_fieldPoint
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (p : FieldValuedPoint B S hS 𝒳.val)
     (W : BigFppfOver B S hS)
     (y : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
     (hy : y ⋙ 𝒳.val.p = Over.map W.hom)
     (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map W.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom)
         (schemeFibredCategory B S hS p.base).val.p 𝒳.val.p y
-        (CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (d : BigFppfOver B W.left.obj W.left.property) :
     Nonempty (F.obj (Opposite.op d)) ↔ Nonempty (y.obj d ⟶ p.obj) := by
   rw [nonempty_section_iff_vertical_iso _ _ _ _ _ F e d]
   constructor
   · rintro ⟨a, i, -, -⟩
-    exact ⟨i.hom ≫ (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
+    exact ⟨i.hom ≫ (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
       (Functor.Fiber.mk p.over) a).φ⟩
   · rintro ⟨g⟩
     have hd : 𝒳.val.p.obj (y.obj d) = (Over.map W.hom).obj d :=
@@ -351,7 +353,7 @@ private theorem section_iff_hom_to_fieldPoint
     let k : (Over.map W.hom).obj d ⟶ p.base :=
       eqToHom hd.symm ≫ 𝒳.val.p.map g ≫ eqToHom p.over
     let a : Over p.base := Over.mk k
-    let l := Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
+    let l := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
       (Functor.Fiber.mk p.over) a
     have hg : 𝒳.val.p.IsHomLift k g :=
       IsHomLift.of_fac' _ k g hd p.over (by simp [k])
@@ -362,7 +364,7 @@ private theorem section_iff_hom_to_fieldPoint
 /-- A 1-morphism out of the slice of the site over `W` names a scheme-valued point of the stack
 lying over the structure morphism of `W`. -/
 private theorem iteratedSliceBackward_comp_p
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : BigFppfOver B S hS) (f : schemeFibredCategory B S hS W ⟶ 𝒳) :
     (Over.iteratedSliceBackward W ⋙ f.hom.toFunctor) ⋙ 𝒳.val.p = Over.map W.hom :=
   congrArg (fun H => Over.iteratedSliceBackward W ⋙ H) f.hom.w
@@ -371,17 +373,17 @@ private theorem iteratedSliceBackward_comp_p
 to a 1-morphism out of the slice of the site over `W`, read at an object `T ⟶ W` of that
 slice. -/
 private theorem section_iff_hom_to_fieldPoint_over
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (p : FieldValuedPoint B S hS 𝒳.val)
     (W : BigFppfOver B S hS)
     (f : schemeFibredCategory B S hS W ⟶ 𝒳)
     (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map W.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom)
         (schemeFibredCategory B S hS p.base).val.p 𝒳.val.p
         (Over.iteratedSliceBackward W ⋙ f.hom.toFunctor)
-        (CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {T : BigFppfOver B S hS} (j : T ⟶ W) :
     Nonempty (F.obj (Opposite.op (Over.mk j.left))) ↔
       Nonempty (f.hom.toFunctor.obj (Over.mk j) ⟶ p.obj) := by
@@ -392,7 +394,7 @@ private theorem section_iff_hom_to_fieldPoint_over
 /-- The field-valued point of a category fibred in groupoids obtained by pushing a field-valued
 point of a represented presheaf forward along a 1-morphism out of the slice of the site. -/
 private noncomputable def schemeFieldPointMap
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : BigFppfOver B S hS)
     (f : schemeFibredCategory B S hS W ⟶ 𝒳)
     (q : Space.FieldValuedPoint B S hS (yoneda.obj W)) :
@@ -408,7 +410,7 @@ private noncomputable def schemeFieldPointMap
 `AlgebraicGeometry.Stack.schemeMapToStack` is its image under the canonical map on points of
 Stacks 04XL. -/
 private theorem schemeFieldPointMap_schemeMapToStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : BigFppfOver B S hS)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (m : yoneda.obj W ⟶ U) (f : fibredCategory B S hS U ⟶ 𝒳)
@@ -427,7 +429,7 @@ private theorem schemeFieldPointMap_schemeMapToStack
 /-- If a field-valued point of `h_W` and a field-valued point `p` of the stack name the same
 point of the stack, then some extension of the former has an arrow to the object of `p`. -/
 private theorem exists_dominating_point_with_hom
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : BigFppfOver B S hS)
     (f : schemeFibredCategory B S hS W ⟶ 𝒳)
     (q : Space.FieldValuedPoint B S hS (yoneda.obj W))
@@ -471,20 +473,20 @@ a section of an algebraic space with a 1-morphism `f : U ⟶ 𝒳`, and `p` a fi
 the range of the map on points of the structure morphism of the lower-shriek extension of `F` is
 exactly the set of points of `h_W` which the chart sends to the point of `p`. -/
 private theorem range_fiberMap
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (p : FieldValuedPoint B S hS 𝒳.val)
     (W : BigFppfOver B S hS)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (m : yoneda.obj W ⟶ U) (f : fibredCategory B S hS U ⟶ 𝒳)
     (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map W.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom)
         (schemeFibredCategory B S hS p.base).val.p 𝒳.val.p
         (Over.iteratedSliceBackward W ⋙ (schemeMapToStack B S hS W U m 𝒳 f).hom.toFunctor)
-        (CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (Fy : SpacesOverSmallerBase B W.left.obj S W.left.property hS W.hom)
-    (i : Fy.obj.left ≅ (OverShriek.relocalizePresheafFunctor W.hom).obj F)
+    (i : Fy.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).obj F)
     (hi : ∀ (T : BigFppfOver B S hS) (s : Fy.obj.left.obj (Opposite.op T)),
       (Fy.obj.hom.app (Opposite.op T) s).left = (i.hom.app (Opposite.op T) s).val.1) :
     Set.range (Space.pointsMap B S hS Fy.obj.left Fy.obj.hom) =
@@ -540,7 +542,7 @@ affine chart, so that the fibre is the image, on points, of an affine scheme qua
 the chart; **Stacks 02JQ** then produces the specialization inside that fibre. -/
 @[stacks 0GVZ]
 theorem exists_specializes_spacePointMap_eq
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (f : fibredCategory B S hS U ⟶ 𝒳)
@@ -605,3 +607,4 @@ theorem exists_specializes_spacePointMap_eq
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

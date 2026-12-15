@@ -55,50 +55,53 @@ source's "morphisms of schemes over `S`" with no further condition.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is separated and of finite type when it is separated, locally of
 finite type and quasi-compact. -/
 @[stacks 0F42 "the condition on the objects", sga "4 Vbis 5.3.1", sga "4 XVII 7.0.1"]
-abbrev isSeparatedFiniteType : MorphismProperty Scheme.{u} :=
-  @IsSeparated ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact
+abbrev isSeparatedFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  @AlgebraicGeometry.IsSeparated ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact
 
 /-- A morphism of schemes is separated and of finite type if and only if it is separated,
 locally of finite type and quasi-compact. -/
-theorem isSeparatedFiniteType_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    isSeparatedFiniteType f ↔ IsSeparated f ∧ LocallyOfFiniteType f ∧ QuasiCompact f :=
+theorem isSeparatedFiniteType_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    isSeparatedFiniteType f ↔ AlgebraicGeometry.IsSeparated f ∧ AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f :=
   ⟨fun h ↦ ⟨h.1.1, h.1.2, h.2⟩, fun h ↦ ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 /-- The category of schemes separated and of finite type over `S`: its objects are the
 schemes over `S` whose structure morphism is separated and of finite type, and its
 morphisms are the morphisms of schemes over `S` between them. -/
 @[stacks 0F42 "the category", sga "4 Vbis 5.3.1"]
-abbrev FTS (S : Scheme.{u}) : Type (u + 1) :=
+abbrev FTS (S : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) :=
   isSeparatedFiniteType.Over ⊤ S
 
 namespace FTS
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The structure morphism of an object of `FTS S` is separated. -/
-instance isSeparated_hom (X : FTS S) : IsSeparated X.hom := X.prop.1.1
+instance isSeparated_hom (X : FTS S) : AlgebraicGeometry.IsSeparated X.hom := X.prop.1.1
 
 /-- The structure morphism of an object of `FTS S` is locally of finite type. -/
-instance locallyOfFiniteType_hom (X : FTS S) : LocallyOfFiniteType X.hom := X.prop.1.2
+instance locallyOfFiniteType_hom (X : FTS S) : AlgebraicGeometry.LocallyOfFiniteType X.hom := X.prop.1.2
 
 /-- The structure morphism of an object of `FTS S` is quasi-compact. -/
-instance quasiCompact_hom (X : FTS S) : QuasiCompact X.hom := X.prop.2
+instance quasiCompact_hom (X : FTS S) : AlgebraicGeometry.QuasiCompact X.hom := X.prop.2
 
 /-- An object of `FTS S` is a scheme over `S` separated and of finite type over it. -/
 @[sga "4 Vbis 5.3.1"]
-abbrev mk {X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] : FTS S :=
+abbrev mk {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] : FTS S :=
   MorphismProperty.Over.mk ⊤ f ⟨⟨‹_›, ‹_›⟩, ‹_›⟩
 
 end FTS
 
 end AlgebraicGeometry
+end Stacks

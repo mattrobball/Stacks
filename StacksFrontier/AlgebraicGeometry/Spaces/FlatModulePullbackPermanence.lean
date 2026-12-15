@@ -94,17 +94,19 @@ The module universe is the universe `u` of the structure rings, as it must be fo
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Faithful flatness of the étale local rings at a point of flatness -/
 
@@ -127,7 +129,7 @@ theorem faithfullyFlat_etaleLocalRingMap_of_isFlatAt
     isLocalRing_etaleLocalRing B S hS F hF x
   have : IsLocalHom (etaleLocalRingMap hF f x) :=
     isLocalHom_etaleLocalRingMap B S hS hF hG f x
-  exact ((isFlatAt_iff_etaleLocalRingMap_flat hF hG f x).mp hf).faithfullyFlat_of_isLocalHom
+  exact (RingHom.Flat.faithfullyFlat_of_isLocalHom ((isFlatAt_iff_etaleLocalRingMap_flat hF hG f x).mp hf))
 
 /-! ### Stacks 05VY at a geometric point -/
 
@@ -194,12 +196,12 @@ Flatness over `Z` at a point is membership of `AlgebraicGeometry.Space.flatLocus
 some-chart condition (1) of Stacks 05VU.  A geometric point above `x` turns both sides into
 the geometric-stalk condition (2), where the previous result applies. -/
 theorem mem_flatLocus_modulePullback_iff_of_isFlatAt (f : X ⟶ Y) (g : Y ⟶ Z)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [hG : G.IsQuasicoherentOnSite] (x : points B S
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [hG : (SheafOfModules.IsQuasicoherentOnSite G)] (x : points B S
         hS X.obj)
     (hf : IsFlatAt B S hS f.hom x) :
     pointsMap B S hS X.obj f.hom x ∈ flatLocus B S hS Y.property g.hom G ↔
       x ∈ flatLocus B S hS X.property (f ≫ g).hom ((modulePullback B S hS f).obj G) := by
-  have : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hG
   obtain ⟨xbar, rfl⟩ := exists_geometricRepresentative B S hS X.obj x
   rw [← geometricPointMap_image f.hom xbar,
@@ -223,7 +225,7 @@ theorem isFlatOverAtPoint_iff_mem_flatLocus {X' Y' : (BigFppfOver B S hS)ᵒᵖ 
 `𝒪_Y`-module `G`, `G` is flat over `Z` at `y` if and only if `f^*G` is flat over `Z` at
 `x`. -/
 theorem isFlatOverAtPoint_modulePullback_iff_of_isFlatAt (f : X ⟶ Y) (g : Y ⟶ Z)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite] (x : points B S hS X.obj)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)] (x : points B S hS X.obj)
     (hf : IsFlatAt B S hS f.hom x) :
     IsFlatOverAtPoint B S hS Y.property g.hom G (pointsMap B S hS X.obj f.hom x) ↔
       IsFlatOverAtPoint B S hS X.property (f ≫ g).hom ((modulePullback B S hS f).obj G) x :=
@@ -240,11 +242,11 @@ ring of the base, by Stacks 05VU; `f` is flat at every point, so the pointwise e
 applies at every geometric point of `X`, and surjectivity of `|X| → |Y|` puts a geometric
 point of `X` above every point of `|Y|`. -/
 theorem isFlatOver_modulePullback_iff_of_isSurjective_of_isFlat (f : X ⟶ Y) (g : Y ⟶ Z)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [hG : G.IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [hG : (SheafOfModules.IsQuasicoherentOnSite G)]
     (hsurj : IsSurjective B S hS f.hom) (hflat : IsFlat B S hS f.hom) :
     IsFlatOver B S hS Y.property g.hom G ↔
       IsFlatOver B S hS X.property (f ≫ g).hom ((modulePullback B S hS f).obj G) := by
-  have : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hG
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS g G,
     isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS (f ≫ g)
@@ -262,3 +264,4 @@ theorem isFlatOver_modulePullback_iff_of_isSurjective_of_isFlat (f : X ⟶ Y) (g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

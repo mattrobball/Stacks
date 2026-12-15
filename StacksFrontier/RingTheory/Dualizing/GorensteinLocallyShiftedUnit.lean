@@ -38,9 +38,10 @@ default-priority local attribute.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -66,3 +67,4 @@ public theorem isGorensteinRing_iff_isLocallyShiftedUnit
 end Dualizing
 
 end
+end Stacks

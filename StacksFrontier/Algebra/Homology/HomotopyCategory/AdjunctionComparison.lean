@@ -44,30 +44,32 @@ maps and two applications of `Functor.map_comp` close the goal with no transpare
 * [Stacks Project, Tag 09T5](https://stacks.math.columbia.edu/tag/09T5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u v' u'
 
-variable {ι : Type*} {V : Type u} [Category.{v} V] [Preadditive V] {W : Type u'}
-  [Category.{v'} W] [Preadditive W]
+variable {ι : Type*} {V : Type u} [CategoryTheory.Category.{v} V] [CategoryTheory.Preadditive V] {W : Type u'}
+  [CategoryTheory.Category.{v'} W] [CategoryTheory.Preadditive W]
 
 /-- The functor induced on homotopy categories of homological complexes by the identity functor
 is isomorphic to the identity functor. This is the homotopy-category analogue of
 `CategoryTheory.Functor.mapHomologicalComplexIdIso`, and is obtained from it by descending along
 the quotient functor. -/
-def Functor.mapHomotopyCategoryIdIso (V : Type u) [Category.{v} V] [Preadditive V]
+def Functor.mapHomotopyCategoryIdIso (V : Type u) [CategoryTheory.Category.{v} V] [CategoryTheory.Preadditive V]
     (c : ComplexShape ι) :
     (𝟭 V).mapHomotopyCategory c ≅ 𝟭 (HomotopyCategory V c) :=
   show (𝟭 V).mapHomotopyCategory c ≅ 𝟭 (HomotopyCategory V c) from
-    Quotient.natIsoLift _ (Functor.isoWhiskerRight
-      (Functor.mapHomologicalComplexIdIso V c) (HomotopyCategory.quotient V c))
+    CategoryTheory.Quotient.natIsoLift _ (CategoryTheory.Functor.isoWhiskerRight
+      (CategoryTheory.Functor.mapHomologicalComplexIdIso V c) (HomotopyCategory.quotient V c))
 
 variable {F : V ⥤ W} {G : W ⥤ V} [F.Additive] [G.Additive]
 
 /-- A functor sends a morphism equal to a triple composite to the triple composite of images. -/
-private theorem map_comp_comp_eq_of_comp_comp_eq {C D : Type*} [Category C] [Category D]
+private theorem map_comp_comp_eq_of_comp_comp_eq {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
     (Q : C ⥤ D) {X Y Z T : C} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T} {k : X ⟶ T}
     (key : f ≫ g ≫ h = k) : Q.map k = Q.map f ≫ Q.map g ≫ Q.map h := by
   rw [← key, Q.map_comp, Q.map_comp]
@@ -76,16 +78,16 @@ private theorem map_comp_comp_eq_of_comp_comp_eq {C D : Type*} [Category C] [Cat
 transported along the comparison isomorphisms for the identity functor and for the composite
 `F ⋙ G`. -/
 theorem Adjunction.mapHomotopyCategory_unit_eq (adj : F ⊣ G) (c : ComplexShape ι) :
-    (adj.mapHomotopyCategory c).unit =
+    ((mapHomotopyCategory adj c)).unit =
       (Functor.mapHomotopyCategoryIdIso V c).inv ≫
-        NatTrans.mapHomotopyCategory adj.unit c ≫
-        (Functor.mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) c).inv := by
+        CategoryTheory.NatTrans.mapHomotopyCategory adj.unit c ≫
+        (CategoryTheory.Functor.mapHomotopyCategoryCompIso (CategoryTheory.Iso.refl (F ⋙ G)) c).inv := by
   ext X
   obtain ⟨K⟩ := X
-  have key : (Functor.mapHomologicalComplexIdIso V c).inv.app K ≫
-      (NatTrans.mapHomologicalComplex adj.unit c).app K ≫
-      (Functor.mapHomologicalComplexCompIso (Iso.refl (F ⋙ G)) c).inv.app K =
-      (NatTrans.mapHomologicalComplex adj.unit c).app K := by
+  have key : (CategoryTheory.Functor.mapHomologicalComplexIdIso V c).inv.app K ≫
+      (CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app K ≫
+      (CategoryTheory.Functor.mapHomologicalComplexCompIso (CategoryTheory.Iso.refl (F ⋙ G)) c).inv.app K =
+      (CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app K := by
     ext i
     simp
   exact (map_comp_comp_eq_of_comp_comp_eq (HomotopyCategory.quotient _ c) key)
@@ -94,16 +96,16 @@ theorem Adjunction.mapHomotopyCategory_unit_eq (adj : F ⊣ G) (c : ComplexShape
 transported along the comparison isomorphisms for the composite `G ⋙ F` and for the identity
 functor. -/
 theorem Adjunction.mapHomotopyCategory_counit_eq (adj : F ⊣ G) (c : ComplexShape ι) :
-    (adj.mapHomotopyCategory c).counit =
-      (Functor.mapHomotopyCategoryCompIso (Iso.refl (G ⋙ F)) c).hom ≫
-        NatTrans.mapHomotopyCategory adj.counit c ≫
+    ((mapHomotopyCategory adj c)).counit =
+      (CategoryTheory.Functor.mapHomotopyCategoryCompIso (CategoryTheory.Iso.refl (G ⋙ F)) c).hom ≫
+        CategoryTheory.NatTrans.mapHomotopyCategory adj.counit c ≫
         (Functor.mapHomotopyCategoryIdIso W c).hom := by
   ext X
   obtain ⟨K⟩ := X
-  have key : (Functor.mapHomologicalComplexCompIso (Iso.refl (G ⋙ F)) c).hom.app K ≫
-      (NatTrans.mapHomologicalComplex adj.counit c).app K ≫
-      (Functor.mapHomologicalComplexIdIso W c).hom.app K =
-      (NatTrans.mapHomologicalComplex adj.counit c).app K := by
+  have key : (CategoryTheory.Functor.mapHomologicalComplexCompIso (CategoryTheory.Iso.refl (G ⋙ F)) c).hom.app K ≫
+      (CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app K ≫
+      (CategoryTheory.Functor.mapHomologicalComplexIdIso W c).hom.app K =
+      (CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app K := by
     ext i
     simp
   exact (map_comp_comp_eq_of_comp_comp_eq (HomotopyCategory.quotient _ c) key)
@@ -111,3 +113,4 @@ theorem Adjunction.mapHomotopyCategory_counit_eq (adj : F ⊣ G) (c : ComplexSha
 end CategoryTheory
 
 end
+end Stacks

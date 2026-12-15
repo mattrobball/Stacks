@@ -71,14 +71,16 @@ that would have to match the spellings syntactically.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The component-local case of [Stacks, Tag 0AYX], with no hypothesis.** For `ℰ` and `𝒱`
 finite locally free of constant ranks `n` and `m` on a scheme `X` proper of dimension at most one
@@ -91,8 +93,8 @@ The reduced component `C(ξ)` is a proper curve over the field
 `AlgebraicGeometry.curveDegree_tensorSheaf_eq_add` applies to it; the restriction of the tensor
 product is identified with the tensor product of the restrictions by [Stacks, Tag 01CD], and
 `AlgebraicGeometry.curveDegree_eq_of_iso` moves the degree across that identification. -/
-public theorem componentDegree_tensorSheaf_eq_add (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+public theorem componentDegree_tensorSheaf_eq_add (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
@@ -102,7 +104,7 @@ public theorem componentDegree_tensorSheaf_eq_add (k : Type u) [Field k] {X : Sc
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj E).obj V) (n * m)
         (SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E V n m) ξ =
       (m : ℤ) * componentDegree k f hdim E n ξ + (n : ℤ) * componentDegree k f hdim V m ξ := by
-  have hproper : IsProper (reducedComponentι X ξ ≫ f) := isProper_reducedComponentι_comp k f ξ
+  have hproper : AlgebraicGeometry.IsProper (reducedComponentι X ξ ≫ f) := isProper_reducedComponentι_comp k f ξ
   have hiscurve : IsCurve k (reducedComponentι X ξ ≫ f) := isCurve_reducedComponentι_comp k f ξ
   have hdimC : topologicalKrullDim (reducedComponent X ξ) ≤ 1 :=
     topologicalKrullDim_reducedComponent_le X hdim ξ
@@ -116,23 +118,23 @@ public theorem componentDegree_tensorSheaf_eq_add (k : Type u) [Field k] {X : Sc
   -- restrictions, and the degree does not see the identification.
   have hiso := @curveDegree_eq_of_iso k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f)
     hproper hdimC
-    ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj E).obj V))
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(reducedComponent X ξ).toRingedSpace.presheaf,
         (reducedComponent X ξ).toRingedSpace.IsSheaf⟩).obj
-        ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)).obj
-        ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj V)) (n * m) hT'
+        ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj V)) (n * m) hT'
     (@SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf (reducedComponent X ξ) _ _ n m hE' hV')
     (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso (reducedComponentι X ξ) E V)
   -- [Stacks, Tag 0AYX] on the component, which is a proper curve.
   have hcurve := @curveDegree_tensorSheaf_eq_add k _ (reducedComponent X ξ)
     (reducedComponentι X ξ ≫ f) hiscurve hproper hdimC
-    ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)
-    ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj V) n m hE' hV'
+    ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj V) n m hE' hV'
   change @curveDegree k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f) hproper hdimC
-      ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj E).obj V))
       (n * m) hT' = _
@@ -157,7 +159,7 @@ are finite in number because `X` is Noetherian
 
 See the module docstring for why the tag is not attached here. -/
 public theorem curveDegree_tensorSheaf_eq_add_of_componentFormula (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (h0AYW : ∀ (W : X.Modules) (r : ℕ)
       (hW : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} W r),
       @curveDegree k _ X f _ hdim W r hW =
@@ -185,3 +187,4 @@ public theorem curveDegree_tensorSheaf_eq_add_of_componentFormula (k : Type u) [
 end AlgebraicGeometry
 
 end
+end Stacks

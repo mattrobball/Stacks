@@ -74,14 +74,16 @@ appear nowhere in this file.
 * [Stacks Project, Tag 0EX8](https://stacks.math.columbia.edu/tag/0EX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `IsDescentLocus f E Z` says that the scheme `Z` over `S` **is a descent locus** for the sheaf
 of modules `E` on `X` over `f : X ⟶ S`: its structure morphism is an immersion of finite
@@ -92,19 +94,19 @@ Stacks Tag 0BDP asserts that such a `Z` exists when `f` is flat, proper and of f
 and the structure sheaf of `X` is unchanged by pushforward along every base change; that existence
 is `AlgebraicGeometry.HasDescentLocus` and is not proved. Those conditions on `f` are hypotheses
 of the existence statement and play no part in this definition. -/
-structure IsDescentLocus {X S : Scheme.{u}} (f : X ⟶ S)
+structure IsDescentLocus {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (Z : Over S) : Prop where
   /-- The structure morphism of a descent locus is an immersion. -/
-  isImmersion : IsImmersion Z.hom
+  isImmersion : AlgebraicGeometry.IsImmersion Z.hom
   /-- The structure morphism of a descent locus is of finite presentation. -/
   finitePresentation : FinitePresentation Z.hom
   /-- A base change factors through a descent locus exactly when the module descends along it. -/
-  factorsThrough_iff {T : Scheme.{u}} (g : T ⟶ S) :
+  factorsThrough_iff {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     (∃ h : T ⟶ Z.left, h ≫ Z.hom = g) ↔ DescendsFromBase f E g
 
 namespace IsDescentLocus
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
   {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {Z Z' : Over S}
 
 /-- The structure morphism of a descent locus is a monomorphism, being an immersion. -/
@@ -155,7 +157,7 @@ of the base change, factors through a descent locus.
 
 This is the implication by which the conclusion of Stacks Tag 0EX8 produces a factorization
 through the locus, which is how the proof of Stacks Tag 0BF0 uses it. -/
-theorem factorsThrough_of_nonempty_iso_unit (hZ : IsDescentLocus f E Z) {T : Scheme.{u}}
+theorem factorsThrough_of_nonempty_iso_unit (hZ : IsDescentLocus f E Z) {T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ S)
     (h : Nonempty ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E ≅
       SheafOfModules.unit (structureSheafRing (pullback f g).toRingedSpace))) :
@@ -164,7 +166,7 @@ theorem factorsThrough_of_nonempty_iso_unit (hZ : IsDescentLocus f E Z) {T : Sch
 
 end IsDescentLocus
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
 
 /-- `HasDescentLocus f E` says that the descent condition for `E` over `f` is represented by an
@@ -201,7 +203,7 @@ theorem descentLocus_of_not_hasDescentLocus (h : ¬ HasDescentLocus f E) :
 
 /-- The descent locus is immersed in the base. -/
 theorem isImmersion_descentLocus (h : HasDescentLocus f E) :
-    IsImmersion (descentLocus f E).hom :=
+    AlgebraicGeometry.IsImmersion (descentLocus f E).hom :=
   (isDescentLocus_descentLocus f E h).isImmersion
 
 /-- The immersion of the descent locus is of finite presentation. -/
@@ -212,7 +214,7 @@ theorem finitePresentation_descentLocus (h : HasDescentLocus f E) :
 /-- A base change factors through the descent locus exactly when the pulled-back module comes from
 a finite locally free module on the base. This is the characterizing property of Stacks Tag 0BDP,
 and it needs representability: on the junk branch every base change factors through the locus. -/
-theorem factorsThrough_descentLocus_iff (h : HasDescentLocus f E) {T : Scheme.{u}} (g : T ⟶ S) :
+theorem factorsThrough_descentLocus_iff (h : HasDescentLocus f E) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     (∃ k : T ⟶ (descentLocus f E).left, k ≫ (descentLocus f E).hom = g) ↔
       DescendsFromBase f E g :=
   (isDescentLocus_descentLocus f E h).factorsThrough_iff g
@@ -226,3 +228,4 @@ noncomputable def isoDescentLocus {Z : Over S} (hZ : IsDescentLocus f E Z) :
 end AlgebraicGeometry
 
 end
+end Stacks

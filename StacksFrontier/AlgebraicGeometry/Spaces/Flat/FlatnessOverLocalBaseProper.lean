@@ -33,15 +33,17 @@ second example is proved here.
 * [Stacks Project, Tag 03HI](https://stacks.math.columbia.edu/tag/03HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -58,7 +60,7 @@ of a local ring every point specializes to every closed point
 (`AlgebraicGeometry.Space.specializes_of_isClosed_isoSpec_isLocalRing`). -/
 theorem specializes_of_isClosed_of_isLocalBase {Y : AlgebraicSpaces B S hS}
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+      Nonempty (AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
     {s : points B S hS Y.obj} (hs : IsClosed ({s} : Set (points B S hS Y.obj)))
     (t : points B S hS Y.obj) : t ⤳ s := by
   obtain ⟨T, A, hA, ⟨φ⟩, ⟨e⟩⟩ := hlocal
@@ -86,7 +88,7 @@ of |X|, so every point of Ass_{X/S}(F), specializes to a point of the closed fib
 theorem exists_specializes_closedFibre_of_isProper {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (s : points B S hS Y.obj)
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+      Nonempty (AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
     (hs : IsClosed ({s} : Set (points B S hS Y.obj))) (hprop : IsProper B S hS f.hom)
     (x' : points B S hS X.obj) :
     ∃ θ : points B S hS X.obj, x' ⤳ θ ∧ pointsMap B S hS X.obj f.hom θ = s := by
@@ -108,9 +110,9 @@ proper morphism is of finite type, hence locally of finite type. -/
 theorem isFlatOver_of_isProper_of_forall_closedFibre {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (s : points B S hS Y.obj)
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+      Nonempty (AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
     (hs : IsClosed ({s} : Set (points B S hS Y.obj))) (hprop : IsProper B S hS f.hom)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hflat : ∀ θ : points B S hS X.obj, pointsMap B S hS X.obj f.hom θ = s →
       IsFlatOverAtPoint B S hS X.property f.hom F θ) :
     IsFlatOver B S hS X.property f.hom F :=
@@ -121,3 +123,4 @@ theorem isFlatOver_of_isProper_of_forall_closedFibre {X Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -107,7 +107,7 @@ arbitrary categories.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.PullbackPseudofunctor
 
 universe v₁ u₁ v₂ u₂ u

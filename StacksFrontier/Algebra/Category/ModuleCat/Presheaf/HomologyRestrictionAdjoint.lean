@@ -36,14 +36,16 @@ complex `K`; the input is a property of the evaluations `K(U)`, `K(V)` alone.
   presheaf along a restriction map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped ChangeOfRings
 
 universe u v w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (B : Sheaf J CommRingCat.{w})
@@ -88,7 +90,7 @@ theorem homologyMap_restriction_comp :
           ModuleCat.restrictScalars (O.map g).hom)).hom =
       ((K.sc i).mapHomologyIso (PresheafOfModules.evaluation O U)).hom ≫ ρ.app (K.homology i) :=
     congr_app (Stacks.Homology.exactHomologyIso_hom_naturality ρ i) K
-  rw [ShortComplex.mapHomologyIso_comp_hom] at h
+  rw [CategoryTheory.ShortComplex.mapHomologyIso_comp_hom] at h
   rw [ModuleCat.homologyRestrictScalarsMap]
   exact (Category.assoc _ _ _).trans h
 
@@ -153,3 +155,4 @@ theorem isIso_homologyRestrictionAdjoint (hflat : (sectionRestrictionHom B g).Fl
 end PresheafOfModules
 
 end
+end Stacks

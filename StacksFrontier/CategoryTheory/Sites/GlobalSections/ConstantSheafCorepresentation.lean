@@ -16,9 +16,10 @@ universe, with coefficients in that universe.
   sheaves on an arbitrary site are corepresented by the constant sheaf on `ℤ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe v u'
 
@@ -47,3 +48,4 @@ def globalSectionsIsoCoyonedaConstantSheaf :
 end ModuleSheafCohomology
 
 end
+end Stacks

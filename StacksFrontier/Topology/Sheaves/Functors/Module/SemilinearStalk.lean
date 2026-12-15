@@ -32,6 +32,7 @@ These identifications are compatible with the scalar action: `θ_G (a • m) = �
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Limits Opposite Stacks.PresheafOfModules.Pullback
 
 universe u
@@ -320,3 +321,4 @@ theorem comm_smul_eq (M : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u}
 end CommRing
 
 end SemilinearStalk
+end Stacks

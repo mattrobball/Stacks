@@ -72,19 +72,19 @@ integral locally Noetherian scheme. -/
 theorem isReflexive_pullback_reflexiveHull_exteriorPower {X' X : Scheme.{u}} (f : X' ⟶ X)
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral X'] [IsLocallyNoetherian X']
     (hX : AlgebraicGeometry.IsRegular X) (hXdim : topologicalKrullDim X ≤ 2)
-    (Ω : X.Modules) [Ω.IsCoherent] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
+    (Ω : X.Modules) [(Root.SheafOfModules.IsCoherent Ω)] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
     IsReflexive ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ)))) := by
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ)))) := by
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
     AlgebraicGeometry.isInvertible_reflexiveHull_exteriorPower_of_genericRank X hX hXdim Ω r U hU
   have : Stacks.SheafOfModules.IsInvertible X'.sheaf.obj X'.ringCatSheaf.property
       ((Scheme.Modules.pullback f).obj
-        (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ)))) :=
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ)))) :=
     Stacks.Modules.isInvertible_pullback f
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ)))
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ)))
   exact AlgebraicGeometry.isReflexive_of_isInvertible X' _
 
 /-! ### The comparison -/
@@ -97,25 +97,25 @@ determinant line bundle of `Ω`: `(⋀^r f^*Ω)^{∨∨} ≅ f^*((⋀^r Ω)^{∨
 def reflexiveHullExteriorPowerPullbackIso {X' X : Scheme.{u}} (f : X' ⟶ X)
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral X'] [IsLocallyNoetherian X']
     (hX : AlgebraicGeometry.IsRegular X) (hXdim : topologicalKrullDim X ≤ 2)
-    (Ω : X.Modules) [Ω.IsCoherent] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r]
-    (hrefl : IsReflexive (Scheme.Modules.exteriorPower Ω (r : ℤ))) :
-    reflexiveHull (Scheme.Modules.exteriorPower
+    (Ω : X.Modules) [(Root.SheafOfModules.IsCoherent Ω)] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r]
+    (hrefl : IsReflexive (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))) :
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback f).obj Ω) (r : ℤ)) ≅
       (Scheme.Modules.pullback f).obj
-        (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
   haveI : IsIso (toReflexiveHull ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
     (isReflexive_iff_isIso_toReflexiveHull _).mp
       (isReflexive_pullback_reflexiveHull_exteriorPower f hX hXdim Ω r U hU)
-  haveI : IsIso (toReflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))).val :=
+  haveI : IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))).val :=
     (isReflexive_iff_isIso_toReflexiveHull _).mp hrefl
   (reflexiveHullFunctor X').mapIso
-      ((Scheme.Modules.exteriorPowerPullbackIso f Ω (r : ℤ)).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso f Ω (r : ℤ)).symm ≪≫
         (Scheme.Modules.pullback f).mapIso
-          (asIso (toReflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))).val)) ≪≫
+          (asIso (toReflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))).val)) ≪≫
     (asIso (toReflexiveHull ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))))).val).symm
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))))).val).symm
 
 /-! ### At a blowup in a closed point, in the spelling of the induction -/
 
@@ -123,44 +123,44 @@ def reflexiveHullExteriorPowerPullbackIso {X' X : Scheme.{u}} (f : X' ⟶ X)
 Noetherian surface `W` in a closed point `w`, the target written as the pullback of
 `Stacks.BlowupTwistUnit.hullForms`, when `⋀^r Ω_{W/S₀}` is reflexive. -/
 def pullbackHullForms_iso {S₀ S W : Scheme.{u}} (p : S ⟶ S₀) (h : W ⟶ S)
-    [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+    [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W)) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
-    (hrefl : IsReflexive (Scheme.Modules.exteriorPower
-      (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
-    reflexiveHull (Scheme.Modules.exteriorPower
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
+    (hrefl : IsReflexive (AlgebraicGeometry.Scheme.Modules.exteriorPower
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-          (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
       (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
         (hullForms p (r : ℤ) h) :=
   haveI : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
     AlgebraicGeometry.isIntegral_blowUp _
       (Stacks.ResolutionOfSurfaces.vanishingIdeal_singleton_ne_bot hdim w hw)
-  haveI : IsNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
+  haveI : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
     Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
   haveI : IsLocallyNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) := inferInstance
   reflexiveHullExteriorPowerPullbackIso (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
-    hreg hdim.le (Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU hrefl
+    hreg hdim.le (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU hrefl
 
 /-- `Stacks.BlowupTwistUnit.pullbackHullForms_iso` with the reflexivity hypothesis replaced by
 finite local freeness of `⋀^r Ω_{W/S₀}`. -/
 def pullbackHullForms_iso_of_isFiniteLocallyFree {S₀ S W : Scheme.{u}} (p : S ⟶ S₀) (h : W ⟶ S)
-    [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+    [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W)) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
-    (hfree : Scheme.Modules.IsFiniteLocallyFree
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
-    reflexiveHull (Scheme.Modules.exteriorPower
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
+    (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-          (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ≅
       (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
         (hullForms p (r : ℤ) h) :=
   pullbackHullForms_iso p h hreg hdim w hw r U hU

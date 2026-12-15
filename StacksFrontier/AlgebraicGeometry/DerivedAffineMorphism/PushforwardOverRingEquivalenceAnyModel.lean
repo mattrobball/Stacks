@@ -42,7 +42,7 @@ identity, as at the standard model.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.AffineQcohPushforward
 open Stacks.AlgebraicGeometry.AffineQcohEquivalence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -90,7 +90,7 @@ private theorem derivedCategoryB_mapDerivedCategory_pullbackModules {X S : Schem
     DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       ((pullbackModules f).mapDerivedCategory.obj E) := fun n =>
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    (((pullbackModules f).mapDerivedCategoryCompHomologyFunctorIso n).app E).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (pullbackModules f) n)).app E).symm
     (RestrictEquivalence.isQuasicoherent_pullbackModules f _ (hE n))
 
 /-- The unit of `Lg^* ⊣ Φ` is invertible at a complex of quasi-coherent `f_* 𝒪_X`-modules: there it
@@ -106,7 +106,7 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_unit_app_of_isQuasicoh
         (derivedPushforwardOverRing.{w} f).map
           ((pullbackModules f).mapDerivedCategoryFactorsh.hom.app
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) =
-      DerivedCategory.Qh.map ((Adjunction.mapHomotopyCategoryAdjunction
+      DerivedCategory.Qh.map ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
           (AffineQcohEquivalence.pullbackPushforwardAdjunction f) (ComplexShape.up ℤ)).unit.app
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≫
         (derivedPushforwardOverRingUnit.{w} f).app
@@ -123,10 +123,10 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_unit_app_of_isQuasicoh
     isIso_derivedPushforwardOverRingUnit_app_of_isAffineHom.{w} f
       (((pullbackModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) fun n =>
         RestrictEquivalence.isQuasicoherent_pullbackModules f _ (hqc n)
-  have : IsIso ((Adjunction.mapHomotopyCategoryAdjunction
+  have : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
       (AffineQcohEquivalence.pullbackPushforwardAdjunction f)
       (ComplexShape.up ℤ)).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
-    isIso_quotient_map_of_isIso_f ((Adjunction.mapHomologicalComplexAdjunction
+    isIso_quotient_map_of_isIso_f ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (AffineQcohEquivalence.pullbackPushforwardAdjunction f)
       (ComplexShape.up ℤ)).unit.app K) fun n =>
       AffineQcohUnit.isIso_unit_app_of_isQuasicoherent f _ (hqc n)
@@ -155,7 +155,7 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_counit_app_of_isQuasic
       (pullbackModules f).mapDerivedCategoryFactorsh.hom.app
           (((pushforwardModules.{u} f.base X.ringCatSheaf).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≫
-        DerivedCategory.Qh.map ((Adjunction.mapHomotopyCategoryAdjunction
+        DerivedCategory.Qh.map ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
           (AffineQcohEquivalence.pullbackPushforwardAdjunction f) (ComplexShape.up ℤ)).counit.app
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
     Stacks.DerivedFunctor.derivedAdjunction_counit_app
@@ -164,10 +164,10 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_counit_app_of_isQuasic
       (exists_quasiIso_isKInjective_ringCatSheaf X)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)
   have := isIso_derivedPushforwardOverRingUnit_app_of_isAffineHom.{w} f K hqc
-  have : IsIso ((Adjunction.mapHomotopyCategoryAdjunction
+  have : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
       (AffineQcohEquivalence.pullbackPushforwardAdjunction f)
       (ComplexShape.up ℤ)).counit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
-    isIso_quotient_map_of_isIso_f ((Adjunction.mapHomologicalComplexAdjunction
+    isIso_quotient_map_of_isIso_f ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (AffineQcohEquivalence.pullbackPushforwardAdjunction f)
       (ComplexShape.up ℤ)).counit.app K) fun n =>
       PushforwardColimits.isIso_counit_app_of_isQuasicoherent f _ (hqc n)
@@ -238,7 +238,7 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_counit_app
   · exact ((pullbackModules f).map_isZero
       ((isZero_homologyFunctor_derivedPushforwardOverRing_iff_of_isAffineHom.{w} f E hE j).2
         hj)).of_iso
-      (((pullbackModules f).mapDerivedCategoryCompHomologyFunctorIso j).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (pullbackModules f) j)).app _)
   · rw [NatTrans.isIso_app_iff_of_iso _ (singleFunctorObjIsoQh M i)]
     exact isIso_mapDerivedCategoryPullbackModulesAdjunction_counit_app_of_isQuasicoherent.{w} f _
       (prop_single_obj_X (SheafOfModules.isQuasicoherent X.ringCatSheaf) M hM i)
@@ -257,7 +257,7 @@ theorem isIso_mapDerivedCategoryPullbackModulesAdjunction_unit_app
   · exact (isZero_homologyFunctor_derivedPushforwardOverRing_iff_of_isAffineHom.{w} f _
       (derivedCategoryB_mapDerivedCategory_pullbackModules f E hE) j).2
       (((pullbackModules f).map_isZero hj).of_iso
-        (((pullbackModules f).mapDerivedCategoryCompHomologyFunctorIso j).app _))
+        (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (pullbackModules f) j)).app _))
   · rw [NatTrans.isIso_app_iff_of_iso _ (singleFunctorObjIsoQh M i)]
     exact isIso_mapDerivedCategoryPullbackModulesAdjunction_unit_app_of_isQuasicoherent.{w} f _
       (prop_single_obj_X (SheafOfModules.isQuasicoherent (pushforwardRing f.base X.ringCatSheaf))

@@ -32,12 +32,13 @@ faithful (Stacks 04E5): there the class of `s`, composed with the inclusion, is 
 * [Stacks Project, Tag 04E5](https://stacks.math.columbia.edu/tag/04E5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
 attribute [local instance] AlgebraicGeometry.Space.full_thickeningToposHom_pushforward
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -65,8 +66,9 @@ theorem comp_transport_map_comp_of_map_eq {𝒳 𝒵 𝒴 : Type*} [Category �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The class of an ideal section, through the direct image of `i^*` and of `i^*𝓘 ⊆ 𝒪_X`**:
@@ -139,7 +141,7 @@ theorem thickeningTransport_map_conormalInverseImageι_modulePullbackGlobalSecti
       (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z))
       (thickeningRingUnit B S hS Z) (structureSharp B S hS (subspaceInclusion B S hS X Z))
       (conormalDirectImageIso B S hS Z hZ)
-  exact comp_transport_map_comp_of_map_eq (thickeningTransportIso B S hS Z)
+  exact CategoryTheory.comp_transport_map_comp_of_map_eq (thickeningTransportIso B S hS Z)
     ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).homEquiv _ _
       (modulePullbackUnitIso B S hS (subspaceInclusion B S hS X Z)).hom)
     (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s)
@@ -151,3 +153,4 @@ theorem thickeningTransport_map_conormalInverseImageι_modulePullbackGlobalSecti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

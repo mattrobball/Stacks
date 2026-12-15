@@ -55,9 +55,10 @@ specialised to schemes afterwards.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.ModuleSkyscraper RingedSpaceModuleAdjunction
 
 universe u
@@ -254,6 +255,7 @@ theorem stalkMap_modulePullback_eq_zero_iff {M N : Y.Modules} (φ : M ⟶ N) (x 
     (faithfullyFlat_stalkMap f x)).2.2
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Pulling back along a flat morphism of schemes preserves monomorphisms of quasi-coherent
 modules: a monomorphism is injective on stalks, and the stalk of the pullback is an extension
@@ -270,3 +272,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

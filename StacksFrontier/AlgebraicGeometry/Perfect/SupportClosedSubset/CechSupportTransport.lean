@@ -124,13 +124,13 @@ such a rewrite, carried out in a goal that has no such term.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 open Stacks.Perfect.ExtendedAlternatingCech (cplx)
 open Stacks.Perfect.SupportedFraction
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 
@@ -236,8 +236,8 @@ public def pushHomologyIso (K : DerivedCategory X.Modules) :
   letI := pushforward_preservesFiniteLimits X.toRingedSpace (equationsClosedSet f)
   letI := pushforward_preservesFiniteColimits X.toRingedSpace (equationsClosedSet f)
     (isClosed_equationsClosedSet f)
-  ((modulePushforward (closedSubsetInclusion X.toRingedSpace
-      (equationsClosedSet f))).mapDerivedCategoryHomologyFunctorIso (c : ℤ)).app
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward (closedSubsetInclusion X.toRingedSpace
+      (equationsClosedSet f))) (c : ℤ))).app
     ((derivedSupportedSectionsOnClosed X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f)).obj K)
 
@@ -256,9 +256,9 @@ public lemma pushHomologyIso_hom_naturality {K L : DerivedCategory X.Modules} (g
   let _ := pushforward_preservesFiniteLimits X.toRingedSpace (equationsClosedSet f)
   let _ := pushforward_preservesFiniteColimits X.toRingedSpace (equationsClosedSet f)
     (isClosed_equationsClosedSet f)
-  ((modulePushforward (closedSubsetInclusion X.toRingedSpace
-      (equationsClosedSet f))).mapDerivedCategoryHomologyFunctorIso
-        (c : ℤ)).hom.naturality
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward (closedSubsetInclusion X.toRingedSpace
+      (equationsClosedSet f)))
+        (c : ℤ))).hom.naturality
     ((derivedSupportedSectionsOnClosed X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f)).map g)
 

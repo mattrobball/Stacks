@@ -47,30 +47,32 @@ introduced in the statement by `RingHom.toAlgebra`, as in `RingHom.QuasiFiniteAt
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine-locality of the fibre dimension.** For affine opens `U ⊆ S` and `V ⊆ X` with
 `x ∈ V` and `V ⊆ f⁻¹(U)`, the local dimension of the fibre of `f` through `x` equals the
 relative dimension of `Γ(S, U) → Γ(X, V)` at the prime corresponding to `x`. -/
 theorem topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt
-    {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {U : S.Opens} (hU : IsAffineOpen U)
-    {V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V) :
     letI := (f.appLE U V hVU).hom.toAlgebra
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       Algebra.relativeDimensionAt Γ(S, U) (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := by
   let _inst := (f.appLE U V hVU).hom.toAlgebra
   set φ := (f.appLE U V hVU).hom with hφ
-  set e := Scheme.homeoOfIso hV.isoSpec with he
+  set e := AlgebraicGeometry.Scheme.homeoOfIso hV.isoSpec with he
   set p : PrimeSpectrum Γ(S, U) := hU.primeIdealOf ⟨f x, hVU hxV⟩ with hp
   have heq : ∀ v : ↥V, e v = hV.primeIdealOf v := fun v => rfl
   have hcrit : ∀ v : ↥V, (f (v : X) = f x) ↔ PrimeSpectrum.comap φ (hV.primeIdealOf v) = p := by
     intro v
-    rw [IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU v.property (f := f)]
+    rw [AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU v.property (f := f)]
     refine ⟨fun h => by congr 1; exact Subtype.ext h, fun h => ?_⟩
     have h2 := congrArg hU.fromSpec h
     rwa [hU.fromSpec_primeIdealOf, hU.fromSpec_primeIdealOf] at h2
@@ -92,8 +94,8 @@ theorem topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt
     change f (Subtype.val (e.symm (hV.primeIdealOf ⟨x, hxV⟩))) = f x
     rw [hesym]
   rw [topologicalKrullDimAt_fiber_asFiber_eq_preimage f x]
-  have key := (hopen.restrictPreimage ((f : X → S) ⁻¹' {f x})).topologicalKrullDimAt_eq
-    ⟨hV.primeIdealOf ⟨x, hxV⟩, hmemq⟩
+  have key := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (hopen.restrictPreimage ((f : X → S) ⁻¹' {f x}))
+    ⟨hV.primeIdealOf ⟨x, hxV⟩, hmemq⟩)
   have hval : (((f : X → S) ⁻¹' {f x}).restrictPreimage
         (Subtype.val ∘ (e.symm : _ → ↥V))) ⟨hV.primeIdealOf ⟨x, hxV⟩, hmemq⟩ =
       (⟨x, rfl⟩ : ↥((f : X → S) ⁻¹' {f x})) := by
@@ -106,17 +108,18 @@ theorem topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt
   rw [hpre]
   congr 1
   exact Set.singleton_eq_singleton_iff.mpr
-    (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f)).symm
+    (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f)).symm
 
 /-- The form in which `topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt` is used: a
 numerical value of the local fibre dimension of `f` at `x` is also the relative dimension of
 the ring map on sections over an affine chart around `x`. -/
 theorem relativeDimensionAt_appLE_eq_of_fiber_dim
-    {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {U : S.Opens} (hU : IsAffineOpen U)
-    {V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V)
     {d : WithBot ℕ∞} (hd : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = d) :
     letI := (f.appLE U V hVU).hom.toAlgebra
     Algebra.relativeDimensionAt Γ(S, U) (hV.primeIdealOf ⟨x, hxV⟩).asIdeal = d :=
   (topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt f hU hV hVU hxV).symm.trans hd
 
 end AlgebraicGeometry
+end Stacks

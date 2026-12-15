@@ -60,21 +60,21 @@ theorem mapExactFunctor_comp_eq_zero_of_etaleCohomologyRestrictionMap (a : Y ⟶
 /-- **A class dying on a surjective finite étale cover of `Z` dies on the base change of one of
 `Y`**, for `i : Z ⟶ Y` a morphism of connected schemes dominating finite étale covers. -/
 theorem exists_finite_etale_surjective_restriction_eq_zero_of_dominatesFiniteEtale
-    [ConnectedSpace Z] [ConnectedSpace Y] (i : Z ⟶ Y) (hi : DominatesFiniteEtale i)
+    [ConnectedSpace Z] [ConnectedSpace Y] (i : Z ⟶ Y) (hi : AlgebraicGeometry.DominatesFiniteEtale i)
     (F : Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) {q : ℕ} (θ : Sheaf.H.{u + 1} F q)
     {V : Scheme.{u}} (v : V ⟶ Z) [IsFinite v] [Etale v] [Surjective v]
     (hk : θ.mapExactFunctor (etaleAbelianInverseImage.{u, 0} v) = 0) :
     ∃ (W : Scheme.{u}) (π : W ⟶ Y), IsFinite π ∧ Etale π ∧ Surjective π ∧
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π i) F q θ = 0 := by
   obtain ⟨z⟩ : Nonempty Z := inferInstance
-  let A₀ : FiniteEtaleOver Z := MorphismProperty.Over.mk ⊤ v ⟨inferInstance, inferInstance⟩
+  let A₀ : AlgebraicGeometry.FiniteEtaleOver Z := MorphismProperty.Over.mk ⊤ v ⟨inferInstance, inferInstance⟩
   have : Nonempty A₀.left := ⟨(v.surjective z).choose⟩
-  obtain ⟨W, hW, ⟨m⟩⟩ := exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale i hi
-    (GeometricPoint.ofPoint Z z) A₀
+  obtain ⟨W, hW, ⟨m⟩⟩ := AlgebraicGeometry.exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale i hi
+    (AlgebraicGeometry.GeometricPoint.ofPoint Z z) A₀
   have : IsFinite W.hom := W.prop.1
   have : Etale W.hom := W.prop.2
-  refine ⟨W.left, W.hom, inferInstance, inferInstance, ⟨surjective_of_finiteEtale W⟩, ?_⟩
-  let b : (pullback W.hom i : Scheme.{u}) ⟶ V := m.left
+  refine ⟨W.left, W.hom, inferInstance, inferInstance, ⟨AlgebraicGeometry.surjective_of_finiteEtale W⟩, ?_⟩
+  let b : (Limits.pullback W.hom i : Scheme.{u}) ⟶ V := m.left
   have hfac : pullback.snd W.hom i = b ≫ v := (MorphismProperty.Over.w m).symm
   have h₁ : θ.mapExactFunctor (etaleAbelianInverseImage.{u, 0} (b ≫ v)) = 0 := by
     refine (mapExactFunctor_etaleAbelianInverseImage_comp_eq_zero_iff v b θ).1 ?_
@@ -90,7 +90,7 @@ finite étale covers and `G` an abelian sheaf on `Y` whose inverse image to some
 étale `p : T ⟶ Y` is constant with finite value. Then every class of `H¹(Z, i⁻¹G)` dies on the
 base change `W ×_Y Z` of some surjective finite étale `W ⟶ Y`. -/
 theorem exists_finite_etale_surjective_restriction_eq_zero_of_trivialization
-    [ConnectedSpace Z] [ConnectedSpace Y] (i : Z ⟶ Y) (hi : DominatesFiniteEtale i)
+    [ConnectedSpace Z] [ConnectedSpace Y] (i : Z ⟶ Y) (hi : AlgebraicGeometry.DominatesFiniteEtale i)
     (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) {T : Scheme.{u}} (p : T ⟶ Y)
     [IsFinite p] [Etale p] [Surjective p] (A : AddCommGrpCat.{u + 1}) [Finite A]
     (e : (etaleAbelianInverseImage.{u, 0} p).obj G ≅
@@ -100,7 +100,7 @@ theorem exists_finite_etale_surjective_restriction_eq_zero_of_trivialization
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π i) _ 1 ξ = 0 := by
   let s := pullback.snd p i
   let e' : (etaleAbelianInverseImage.{u, 0} s).obj ((etaleAbelianInverseImage.{u, 0} i).obj G) ≅
-      (constantSheaf (pullback p i).smallEtaleTopology AddCommGrpCat.{u + 1}).obj A :=
+      (constantSheaf (Limits.pullback p i).smallEtaleTopology AddCommGrpCat.{u + 1}).obj A :=
     ((etaleAbelianInverseImageCompIso'.{u, 0} s i (s ≫ i) rfl).app G).symm ≪≫
       (etaleAbelianInverseImageCompIso'.{u, 0} (pullback.fst p i) p (s ≫ i)
         pullback.condition.symm).app G ≪≫

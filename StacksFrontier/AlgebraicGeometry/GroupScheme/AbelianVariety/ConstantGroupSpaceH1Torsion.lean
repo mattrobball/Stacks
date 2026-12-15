@@ -52,32 +52,34 @@ site and Mathlib's `CategoryTheory.Sheaf.H'` is needed.
 * [Stacks Project, Tag 0CXX](https://stacks.math.columbia.edu/tag/0CXX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 /-- **The points of a smooth commutative group scheme over `W` form an algebraic space smooth
 over `W`**: by Stacks 03MJ for representable presheaves
 (`AlgebraicGeometry.Space.isSmooth_yoneda_map_iff`), the structure morphism of the represented
 presheaf is smooth exactly when that of the group scheme is. -/
-theorem isSmooth_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Smooth G.hom]
+theorem isSmooth_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [AlgebraicGeometry.Smooth G.hom]
     (hG : B.Contains G.left) :
     Space.IsSmooth B W hW
       (terminal.from ((pointsSheaf B W hW G hG).obj ⋙ forget AddCommGrpCat)) := by
-  refine (Space.holdsOnEveryEtaleChart_terminal_iff_of_iso B W hW (@Smooth.{u})
+  refine (Space.holdsOnEveryEtaleChart_terminal_iff_of_iso B W hW (@AlgebraicGeometry.Smooth.{u})
     (pointsSheafYonedaIso B W hW G hG).symm).2 ?_
   have hT := Space.isTerminal_yoneda_obj_base B W hW
   rw [show terminal.from (yoneda.obj (groupSchemeObj B W hW G hG)) =
       yoneda.map (Over.mkIdTerminal.from (groupSchemeObj B W hW G hG)) ≫
         (hT.conePointUniqueUpToIso terminalIsTerminal).hom from terminal.hom_ext _ _]
   let Q : MorphismProperty ((BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :=
-    fun _ _ f => Space.HoldsOnEveryEtaleChart B W hW (@Smooth.{u}) f
+    fun _ _ f => Space.HoldsOnEveryEtaleChart B W hW (@AlgebraicGeometry.Smooth.{u}) f
   let : Q.RespectsIso := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B W hW _
   refine (Q.cancel_right_of_respectsIso _ _).2 ?_
   have hl : (Over.mkIdTerminal.from (groupSchemeObj B W hW G hG)).left =
@@ -86,43 +88,44 @@ theorem isSmooth_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Smooth G.
   have hmap : (BigFppfOver.toScheme B W hW).map
       (Over.mkIdTerminal.from (groupSchemeObj B W hW G hG)) = G.hom :=
     congrArg (fun g => B.inclusion.map g) hl
-  exact (Space.isSmooth_yoneda_map_iff B W hW _).2 (by rw [hmap]; exact ‹Smooth G.hom›)
+  exact (Space.isSmooth_yoneda_map_iff B W hW _).2 (by rw [hmap]; exact ‹AlgebraicGeometry.Smooth G.hom›)
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space.GroupAlgebraicSpace
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.Torsors
 
-variable {𝒞 : BigFppfSite.{u}} {k : Type u} [Field k] {hk : 𝒞.Contains (Spec (.of k))}
-  (U : BigFppfOver 𝒞 (Spec (.of k)) hk)
+variable {𝒞 : BigFppfSite.{u}} {k : Type u} [Field k] {hk : 𝒞.Contains (AlgebraicGeometry.Spec (.of k))}
+  (U : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- The generic point of the scheme `W` of an object `U` of the big fppf site of `Spec k`, as an
 object of that site: `Spec K → W → Spec k` for the function field `K` of `W`. -/
 abbrev genericPointOver [IrreducibleSpace (BigFppfOver.objScheme 𝒞 _ hk U)]
-    (hK : 𝒞.Contains (Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField)) :
-    BigFppfOver 𝒞 (Spec (.of k)) hk :=
+    (hK : 𝒞.Contains (AlgebraicGeometry.Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField)) :
+    BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk :=
   ((BigFppfOver.objEquiv 𝒞 _ hk U).functor.obj (genericPointObj 𝒞 _
     (BigFppfOver.contains_objScheme 𝒞 _ hk U) hK)).left
 
 /-- The morphism `Spec K → U` of the big fppf site of `Spec k` from the generic point of the
 scheme of `U`. -/
 abbrev genericPointOverHom [IrreducibleSpace (BigFppfOver.objScheme 𝒞 _ hk U)]
-    (hK : 𝒞.Contains (Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField)) :
+    (hK : 𝒞.Contains (AlgebraicGeometry.Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField)) :
     genericPointOver U hK ⟶ U :=
   ((BigFppfOver.objEquiv 𝒞 _ hk U).functor.obj (genericPointObj 𝒞 _
     (BigFppfOver.contains_objScheme 𝒞 _ hk U) hK)).hom
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
 
-variable (A : Over (Spec (.of k))) [GrpObj A] (hA : 𝒞.Contains A.left)
-  [IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
-  (hK : 𝒞.Contains (Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField))
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+variable (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A] (hA : 𝒞.Contains A.left)
+  [AlgebraicGeometry.IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
+  (hK : 𝒞.Contains (AlgebraicGeometry.Spec (BigFppfOver.objScheme 𝒞 _ hk U).functionField))
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasSheafify ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u})]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     ((BigFppfOver.topology 𝒞 _ hk).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk (genericPointOver U hK))
     (BigFppfOver.contains_objScheme 𝒞 _ hk (genericPointOver U hK))) AddCommGrpCat.{u}]
@@ -150,8 +153,8 @@ def h1RestrictGenericPoint [IsCommMonObj A] :
     1).toAddMonoidHom.comp
     (overMapH1Restrict (BigFppfOver.topology 𝒞 _ hk) (genericPointOverHom U hK) _ 1)
 
-omit [IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+omit [AlgebraicGeometry.IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     ((BigFppfOver.topology 𝒞 _ hk).over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- A torsor on the site localized at `U` with a section over the image of the terminal object
 of the big fppf site of the scheme of `U` has zero class: that image is terminal. -/
@@ -178,9 +181,9 @@ theorem isOfFinAddOrder_h1RestrictGenericPoint
     (hAK : 𝒞.Contains
       (groupSchemeBaseChange A (BigFppfOver.objHom 𝒞 _ hk (genericPointOver U hK))).left)
     (c : Sheaf.H.{w} ((pointsSheaf (ofGroupScheme (hS := hk) A hA)).over U) 1) :
-    letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+    letI : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
     IsOfFinAddOrder (h1RestrictGenericPoint U A hA hK c) := by
-  let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+  let : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
   let X := genericPointOver U hK
   let e := pointsSheafOnObjSchemeIso A hA X hAK
   have halg : IsAlgebraicSpace 𝒞 _ (BigFppfOver.contains_objScheme 𝒞 _ hk X)
@@ -190,11 +193,11 @@ theorem isOfFinAddOrder_h1RestrictGenericPoint
       (Functor.isoWhiskerRight ((sheafToPresheaf _ _).mapIso e) (forget AddCommGrpCat)).symm
       (isAlgebraicSpace_pointsSheaf _ _ _ _ hAK)
   let AX := groupSchemeBaseChange A (BigFppfOver.objHom 𝒞 _ hk X)
-  have hAXs : Smooth AX.hom := smooth_of_isAbelianScheme AX
+  have hAXs : AlgebraicGeometry.Smooth AX.hom := smooth_of_isAbelianScheme AX
   have hsm : IsSmooth 𝒞 _ (BigFppfOver.contains_objScheme 𝒞 _ hk X)
       (terminal.from ((pointsSheafOnObjScheme (ofGroupScheme (hS := hk) A hA) X).obj ⋙
         forget AddCommGrpCat)) :=
-    (holdsOnEveryEtaleChart_terminal_iff_of_iso _ _ _ (@Smooth.{u})
+    (holdsOnEveryEtaleChart_terminal_iff_of_iso _ _ _ (@AlgebraicGeometry.Smooth.{u})
       (Functor.isoWhiskerRight ((sheafToPresheaf _ _).mapIso e) (forget AddCommGrpCat))).2
       (@isSmooth_pointsSheaf 𝒞 _ (BigFppfOver.contains_objScheme 𝒞 _ hk X) AX _ _ hAXs hAK)
   have htors := @Space.fppfH1_isAddTorsion.{u, w}
@@ -216,12 +219,12 @@ theorem torsorIsoClassesEquivH1_eq_zero_of_h1RestrictGenericPoint
     (hdim : topologicalKrullDim (BigFppfOver.objScheme 𝒞 _ hk U) = (2 : WithBot ℕ∞))
     (hAW : 𝒞.Contains (groupSchemeBaseChange A (BigFppfOver.objHom 𝒞 _ hk U)).left)
     (Q : AbelianTorsor ((pointsSheaf (ofGroupScheme (hS := hk) A hA)).over U))
-    (hQ : letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+    (hQ : letI : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
       h1RestrictGenericPoint U A hA hK
         (torsorIsoClassesEquivH1 _ (Quotient.mk (torsorSetoid _) Q)) = 0) :
     torsorIsoClassesEquivH1 _ (Quotient.mk (torsorSetoid _) Q) = 0 := by
-  let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
-  let J := BigFppfOver.topology 𝒞 (Spec (.of k)) hk
+  let : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
+  let J := BigFppfOver.topology 𝒞 (AlgebraicGeometry.Spec (.of k)) hk
   let W := BigFppfOver.objScheme 𝒞 _ hk U
   let hW := BigFppfOver.contains_objScheme 𝒞 _ hk U
   let η := (BigFppfOver.objEquiv 𝒞 _ hk U).functor.obj (genericPointObj 𝒞 W hW hK)
@@ -263,7 +266,7 @@ theorem isOfFinAddOrder_h1_over_of_dim_two
       (groupSchemeBaseChange A (BigFppfOver.objHom 𝒞 _ hk (genericPointOver U hK))).left)
     (c : Sheaf.H.{w} ((pointsSheaf (ofGroupScheme (hS := hk) A hA)).over U) 1) :
     IsOfFinAddOrder c := by
-  let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+  let : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
   obtain ⟨n, hn, hnc⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.1
     (isOfFinAddOrder_h1RestrictGenericPoint U A hA hK hAK c)
   refine isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨n, hn, ?_⟩
@@ -277,3 +280,4 @@ theorem isOfFinAddOrder_h1_over_of_dim_two
 end AlgebraicGeometry.Space.GroupAlgebraicSpace
 
 end
+end Stacks

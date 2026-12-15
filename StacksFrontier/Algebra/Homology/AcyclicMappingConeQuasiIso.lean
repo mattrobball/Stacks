@@ -68,7 +68,7 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 /-- **A property of objects holding on the terms of a complex and on zero objects holds on the
 terms of its extension** along an embedding of complex shapes, provided it is invariant under
 isomorphism: those terms are the terms of the complex and zero objects. -/
-theorem prop_extend_X (P : C → Prop) (hiso : ∀ {X Y : C}, (X ≅ Y) → P X → P Y)
+theorem _root_.Stacks.HomologicalComplex.prop_extend_X (P : C → Prop) (hiso : ∀ {X Y : C}, (X ≅ Y) → P X → P Y)
     (hzero : ∀ X : C, IsZero X → P X) (K : HomologicalComplex C c) (hK : ∀ i, P (K.X i))
     (e : c.Embedding c') (i' : ι') : P ((K.extend e).X i') := by
   by_cases h : ∃ i, e.f i = i'
@@ -85,7 +85,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 /-- **A property of objects holding on the terms of two complexes, invariant under isomorphism
 and stable under binary biproducts, holds on the terms of the mapping cone** of a morphism
 between them, the term in degree `n` being `K^{n+1} ⊞ J^n`. -/
-theorem prop_X (P : C → Prop) (hiso : ∀ {X Y : C}, (X ≅ Y) → P X → P Y)
+theorem _root_.Stacks.CochainComplex.mappingCone.prop_X (P : C → Prop) (hiso : ∀ {X Y : C}, (X ≅ Y) → P X → P Y)
     (hbiprod : ∀ X Y : C, P X → P Y → P (X ⊞ Y)) {K J : CochainComplex C ℤ} (φ : K ⟶ J)
     (hK : ∀ n, P (K.X n)) (hJ : ∀ n, P (J.X n)) (n : ℤ) : P ((mappingCone φ).X n) :=
   hiso (HomologicalComplex.homotopyCofiber.XIsoBiprod φ n (n + 1) rfl).symm
@@ -104,13 +104,13 @@ to an acyclic complex.**  The functor commutes with mapping cones
 (`CochainComplex.mappingCone.mapHomologicalComplexIso`), a morphism is a quasi-isomorphism exactly
 when its mapping cone is acyclic, and extension by zero neither creates nor destroys
 quasi-isomorphisms (`quasiIso_mapHomologicalComplex_map_extendMap_iff`). -/
-theorem quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone
+theorem _root_.Stacks.HomologicalComplex.quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone
     {K J : CochainComplex C ℕ} (φ : K ⟶ J)
     (h : ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (CochainComplex.mappingCone (extendMap φ ComplexShape.embeddingUpNat))).Acyclic) :
     QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) := by
-  rw [← quasiIso_mapHomologicalComplex_map_extendMap_iff F ComplexShape.embeddingUpNat,
-    CochainComplex.KFlatBifunctor.quasiIso_iff_acyclic_mappingCone]
+  rw [← Stacks.HomologicalComplex.quasiIso_mapHomologicalComplex_map_extendMap_iff F ComplexShape.embeddingUpNat,
+    Stacks.CochainComplex.KFlatBifunctor.quasiIso_iff_acyclic_mappingCone]
   exact fun n => (h n).of_iso
     (CochainComplex.mappingCone.mapHomologicalComplexIso _ F)
 
@@ -148,8 +148,8 @@ theorem acyclic_cycles_of_acyclic {L : CochainComplex D ℤ} (hL : L.Acyclic) (m
     | zero => exact hbase _ (by omega)
     | succ k ih =>
       have h := (acyclic_shortExact T _
-        (L.cyclesShortComplex_shortExact (i := m - 1 + k) (j := m - 1 + k + 1) rfl
-          (hL _)) ih (hX _)).1
+        ((Stacks.HomologicalComplex.cyclesShortComplex_shortExact L (i := m - 1 + k) (j := m - 1 + k + 1) rfl
+          (hL _))) ih (hX _)).1
       have hk : m - 1 + ((k + 1 : ℕ) : ℤ) = m - 1 + k + 1 := by push_cast; ring
       rw [hk]
       exact h
@@ -166,7 +166,7 @@ theorem acyclic_mapHomologicalComplex_of_acyclic {L : CochainComplex D ℤ} (hL 
     (m : ℤ) (hm : ∀ j, j < m → IsZero (L.X j)) (hX : ∀ j, acyclic T (L.X j)) :
     ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj L).Acyclic :=
   CochainComplex.acyclic_mapHomologicalComplex_of_cyclesShortExact T L fun i j hij =>
-    (acyclic_shortExact T _ (L.cyclesShortComplex_shortExact hij (hL j))
+    (acyclic_shortExact T _ ((Stacks.HomologicalComplex.cyclesShortComplex_shortExact L hij (hL j)))
       (acyclic_cycles_of_acyclic T hL m hm hX i) (hX i)).2
 
 /-- **For a quasi-isomorphism `φ` of `ℕ`-indexed cochain complexes with `T`-acyclic terms, `T`

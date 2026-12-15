@@ -30,7 +30,8 @@ on an algebraic space), since preservation of a product is invariant under natur
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe v
 
@@ -96,3 +97,4 @@ theorem isPseudoCoherent_of_preservesLimit_homology_tensor
   exact isPseudoCoherentFrom_of_ringPowerHomologyRange_aux m n E hbound hp hE
 
 end StacksDraft.PseudoCoherence
+end Stacks

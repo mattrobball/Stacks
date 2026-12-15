@@ -106,9 +106,9 @@ of modules. -/
 theorem essImage_inverseImageModules_of_essImage_moduleSheaf
     [f.inverseImage.Full] [f.inverseImage.Faithful]
     (M : SheafOfModules.{w} (inverseImageRingSheaf f O))
-    (h : f.inverseImage.essImage (Sheaf.moduleSheaf (inverseImageRingSheaf f O) M)) :
+    (h : f.inverseImage.essImage (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) M)) :
     (inverseImageModules f O).essImage M := by
-  have hc : IsIso (f.adj.counit.app (Sheaf.moduleSheaf (inverseImageRingSheaf f O) M)) :=
+  have hc : IsIso (f.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) M)) :=
     (f.adj.isIso_counit_app_iff_mem_essImage).mpr h
   have hm : IsIso ((inverseImageAdjDirectImageModules f O).counit.app M) := by
     refine isIso_of_isIso_moduleSheafFunctor_map _ ?_
@@ -124,7 +124,7 @@ universe v u w v' u' w'
 
 open Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -133,13 +133,13 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat)] [Y.J.HasSheafCompose (forget AddCommGrpCat)] in
 /-- **Extension of scalars along an invertible structure map is an equivalence.** It is
 isomorphic to restriction of scalars along the inverse of the structure map, which is an
 equivalence of the categories of sheaves of modules. -/
-theorem isEquivalence_extendScalarsFSharp :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isEquivalence_extendScalarsFSharp :
     Functor.IsEquivalence (extendScalarsFSharp f.toModulesHom) :=
   have := (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
     (asIso f.toModulesHom.fSharpInverseImage)).isEquivalence_functor
@@ -149,7 +149,7 @@ theorem isEquivalence_extendScalarsFSharp :
 omit [X.J.HasSheafCompose (forget AddCommGrpCat)] [IsIso f.fSharpInverseImage] in
 /-- The pullback of sheaves of modules along a morphism of ringed topoi is the Stacks 03D2
 inverse image of modules followed by extension of scalars along the structure map. -/
-theorem pullbackModules_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_eq :
     f.toModulesHom.pullbackModules =
       inverseImageModules f.toToposHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) ⋙
         extendScalarsFSharp f.toModulesHom :=
@@ -157,7 +157,7 @@ theorem pullbackModules_eq :
 
 /-- **The pullback of sheaves of modules along a morphism of ringed topoi with invertible
 structure map is faithful as soon as the inverse image on sheaves of sets is.** -/
-theorem faithful_pullbackModules [f.toToposHom.inverseImage.Faithful] :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.faithful_pullbackModules [f.toToposHom.inverseImage.Faithful] :
     f.toModulesHom.pullbackModules.Faithful := by
   have hequiv := (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
     (asIso f.toModulesHom.fSharpInverseImage)).isEquivalence_functor
@@ -167,7 +167,7 @@ theorem faithful_pullbackModules [f.toToposHom.inverseImage.Faithful] :
   have hinv : (inverseImageModules f.toToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).Faithful :=
     inferInstance
-  rw [pullbackModules_eq f]
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_eq f]
   exact @Functor.Faithful.comp _ _ _ _ _ _ _ _ hinv hext
 
 /-- **The pullback of sheaves of modules along a morphism of ringed topoi with invertible
@@ -176,7 +176,7 @@ structure map is full as soon as the inverse image on sheaves of sets is fully f
 The pullback is the Stacks 03D2 inverse image of modules followed by extension of scalars along
 the structure map. The first factor is transport of sheaves of modules along `f⁻¹` and is full by
 `Stacks.Sheaves.ToposPullback.full_pullbackModuleFunctor`; the second is an equivalence. -/
-theorem full_pullbackModules
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.full_pullbackModules
     [f.toToposHom.inverseImage.Full] [f.toToposHom.inverseImage.Faithful] :
     f.toModulesHom.pullbackModules.Full := by
   have hequiv := (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
@@ -187,16 +187,16 @@ theorem full_pullbackModules
   have hinv : (inverseImageModules f.toToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).Full :=
     inferInstance
-  rw [pullbackModules_eq f]
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_eq f]
   exact @Functor.Full.comp _ _ _ _ _ _ _ _ hinv hext
 
 /-- **The pullback of sheaves of modules along a morphism of ringed topoi with invertible
 structure map is fully faithful as soon as the inverse image on sheaves of sets is.** -/
-def fullyFaithfulPullbackModules
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.fullyFaithfulPullbackModules
     [f.toToposHom.inverseImage.Full] [f.toToposHom.inverseImage.Faithful] :
     f.toModulesHom.pullbackModules.FullyFaithful :=
-  haveI := full_pullbackModules f
-  haveI := faithful_pullbackModules f
+  haveI := Stacks.AlgebraicGeometry.RingedToposHom.full_pullbackModules f
+  haveI := Stacks.AlgebraicGeometry.RingedToposHom.faithful_pullbackModules f
   Functor.FullyFaithful.ofFullyFaithful _
 
 /-- **A sheaf of `O_C`-modules whose underlying sheaf of sets is an inverse image is a
@@ -210,11 +210,11 @@ of modules without changing the underlying sheaf of sets, where it is
 `Stacks.Sheaves.RingedToposModules.essImage_inverseImageModules_of_essImage_moduleSheaf`;
 extension of scalars is an equivalence, so the restricted module is carried back to the given
 one. -/
-theorem essImage_pullbackModules_of_essImage_moduleSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.essImage_pullbackModules_of_essImage_moduleSheaf
     [f.toToposHom.inverseImage.Full] [f.toToposHom.inverseImage.Faithful]
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))
     (hM : f.toToposHom.inverseImage.essImage
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)) :
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)) :
     f.toModulesHom.pullbackModules.essImage M := by
   set E := Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
     (asIso f.toModulesHom.fSharpInverseImage) with hE

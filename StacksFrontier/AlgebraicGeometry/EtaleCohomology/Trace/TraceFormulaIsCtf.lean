@@ -38,7 +38,7 @@ in `Λ^♮`. That `R π_*` preserves `D_ctf` along proper morphisms, the proposi
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -53,7 +53,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
-  (B : BigEtaleSite.{u})
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 omit [Finite Λ] [Algebra.IsAlgebraic k kbar] in
 /-- **The open and closed step.** Let `X` be separated of finite type over `k` with a
@@ -64,7 +64,7 @@ extended by zero, then it holds on `X̄` for `j_! K`, for every `K` in `D_ctf(X,
 theorem cohomologicalTraceFormula_extensionByZero_of_openClosed_step
     (hk : B.Contains (Spec (.of k))) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f] (hX : B.Contains X)
-    (J : CompactificationOf (Over.mk f)) {U : Scheme.{u}} (u : U ⟶ X) [IsOpenImmersion u]
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) {U : Scheme.{u}} (u : U ⟶ X) [IsOpenImmersion u]
     (hU : B.Contains U)
     (hUpart : ∀ (Ku : CochainComplex.Plus (EtaleModules.{u, 0} Λ U))
       (_ : IsCtf B (B.obj U hU) Λ (DerivedCategory.Q.obj Ku.obj)) (hKus : HasPerfectStalks Λ Ku),
@@ -74,7 +74,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_openClosed_step
         (hasPerfectStalks_extensionByZero Λ (J.restrictOpen u).immersion Ku hKus))
     (hrest : ∀ {X' : Scheme.{u}} (e : X' ⟶ X) [IsClosedImmersion e],
       (∀ x', e.base x' ∉ Set.range u.base) → ∀ (hX' : B.Contains X')
-      (Jz : CompactificationOf (Over.mk (e ≫ f)))
+      (Jz : AlgebraicGeometry.CompactificationOf (Over.mk (e ≫ f)))
       (K' : CochainComplex.Plus (EtaleModules.{u, 0} Λ X'))
       (_ : IsCtf B (B.obj X' hX') Λ (DerivedCategory.Q.obj K'.obj)) (hK's : HasPerfectStalks Λ K'),
       CohomologicalTraceFormula Λ kbar p q hcard (Over.mk Jz.toBase)
@@ -91,7 +91,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_openClosed_step
   have : CompactSpace J.space := QuasiCompact.compactSpace_of_compactSpace J.toBase
   have : QuasiSeparatedSpace J.space := quasiSeparatedSpace_of_quasiSeparated J.toBase
   have hXb : B.Contains J.space :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact J.toBase).trans_lt hk
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact J.toBase).trans_lt hk
   let j := u ≫ J.immersion
   let Zc : J.space.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
     ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
@@ -115,7 +115,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_openClosed_step
     exact hUpart Ku hKu (hasPerfectStalks_restriction Λ j N hN)
   · let e := pullback.fst J.immersion Zc.subschemeι
     let s := pullback.snd J.immersion Zc.subschemeι
-    have hrange (x' : ↥(pullback J.immersion Zc.subschemeι)) :
+    have hrange (x' : ↥(Limits.pullback J.immersion Zc.subschemeι)) :
         e.base x' ∉ Set.range u.base := by
       rintro ⟨y, hy⟩
       have h₁ : j.base y ∈ Set.range j.base := ⟨y, rfl⟩
@@ -131,11 +131,11 @@ theorem cohomologicalTraceFormula_extensionByZero_of_openClosed_step
     have : QuasiCompact e := inferInstance
     have : LocallyOfFiniteType (e ≫ f) := inferInstance
     have : QuasiCompact (e ≫ f) := inferInstance
-    have hX' : B.Contains (pullback J.immersion Zc.subschemeι) :=
-      (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (e ≫ f)).trans_lt hk
+    have hX' : B.Contains (Limits.pullback J.immersion Zc.subschemeι) :=
+      (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (e ≫ f)).trans_lt hk
     have hs : s ≫ Zc.subschemeι ≫ J.toBase = e ≫ f := by
       rw [← Category.assoc, ← pullback.condition, Category.assoc, J.immersion_toBase]
-    let Jz : CompactificationOf (Over.mk (e ≫ f)) :=
+    let Jz : AlgebraicGeometry.CompactificationOf (Over.mk (e ≫ f)) :=
       ⟨StructuredArrow.mk (Y := Over.mk (Zc.subschemeι ≫ J.toBase))
         (Over.homMk (U := Over.mk (e ≫ f)) s hs),
         ⟨inferInstanceAs (IsOpenImmersion s),
@@ -183,7 +183,7 @@ theorem hasAffineCoverOfCard_of_isClosedImmersion {X X' : Scheme.{u}} {n : ℕ}
     (hY : ∀ i, IsAffine (Y i)) (hcov : ∀ x, ∃ i, x ∈ Set.range (ι i).base) (e : X' ⟶ X)
     [IsClosedImmersion e] (hrange : ∀ x', e.base x' ∉ Set.range (ι 0).base) :
     HasAffineCoverOfCard X' n := by
-  refine ⟨fun i => pullback (ι i.succ) e, fun i => pullback.snd (ι i.succ) e,
+  refine ⟨fun i => Limits.pullback (ι i.succ) e, fun i => pullback.snd (ι i.succ) e,
     fun i => have := hι i.succ; inferInstance,
     fun i => have := hY i.succ; isAffine_of_isAffineHom (pullback.fst (ι i.succ) e),
     fun x' => ?_⟩
@@ -201,7 +201,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_isCtf_of_hasAffineCoverOfCa
     (hk : B.Contains (Spec (.of k))) (d : ℕ) :
     ∀ (n : ℕ) {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f]
       [QuasiCompact f] (hX : B.Contains X), topologicalKrullDim X ≤ d → HasAffineCoverOfCard X n →
-      ∀ (J : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
+      ∀ (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
         (_ : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) (hKs : HasPerfectStalks Λ K),
         CohomologicalTraceFormula Λ kbar p q hcard (Over.mk J.toBase)
           ((etaleModuleExtensionByZero.{u, 0} Λ J.immersion).mapCochainComplexPlus.obj K)
@@ -241,7 +241,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_isCtf_of_hasAffineCoverOfCa
       rw [← Spec.map_preimage (u ≫ f)]
       infer_instance
     have hU : B.Contains (Spec R) :=
-      (Scheme.size_le_of_locallyOfFiniteType (u ≫ f)).trans_lt hk
+      (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType (u ≫ f)).trans_lt hk
     refine cohomologicalTraceFormula_extensionByZero_of_openClosed_step Λ kbar p q hcard B hk f hX
       J u hU ?_ ?_ K hK hKs
     · intro Ku hKu hKus
@@ -251,13 +251,13 @@ theorem cohomologicalTraceFormula_extensionByZero_of_isCtf_of_hasAffineCoverOfCa
         infer_instance
       have hdimU : topologicalKrullDim (Spec R) ≤ (m : WithBot ℕ∞) + 1 :=
         u.isOpenEmbedding.isInducing.topologicalKrullDim_le.trans (by exact_mod_cast hdim)
-      obtain ⟨g, hg, hfib⟩ := exists_mvPolynomial_fibration R ψ m hdimU
+      obtain ⟨g, hg, hfib⟩ := AlgebraicGeometry.exists_mvPolynomial_fibration R ψ m hdimU
       let fA := Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin m) k)))
       have : LocallyOfFiniteType fA := (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
         (RingHom.finiteType_algebraMap.2 inferInstance)
-      let JA := (hasCompactification_of_compactSpace_quasiSeparatedSpace fA).choose
+      let JA := (AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace fA).choose
       have hA : B.Contains (Spec (.of (MvPolynomial (Fin m) k))) :=
-        (Scheme.size_le_of_locallyOfFiniteType fA).trans_lt hk
+        (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType fA).trans_lt hk
       have hdimA : topologicalKrullDim (Spec (.of (MvPolynomial (Fin m) k))) ≤ (m : ℕ) := by
         change topologicalKrullDim (PrimeSpectrum (MvPolynomial (Fin m) k)) ≤ _
         rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
@@ -269,7 +269,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_isCtf_of_hasAffineCoverOfCa
       exact cohomologicalTraceFormula_extensionByZero_of_fibration Λ kbar p q hcard B hΛ hctf
         (u ≫ f) fA (J.restrictOpen u) JA g (hg.trans (Spec.map_preimage _))
         (fun y hy _ a c h =>
-          topologicalKrullDim_le_of_isPullback_of_isOpenImmersion g JA.immersion JA.toBase y hy
+          AlgebraicGeometry.topologicalKrullDim_le_of_isPullback_of_isOpenImmersion g JA.immersion JA.toBase y hy
             hfib a c h)
         hU hA hk (fun KA hKA hKAs => IHd m (by omega) 1 fA hA hdimA hcovA JA KA hKA hKAs)
         Ku hKu hKus
@@ -295,7 +295,7 @@ theorem
     cohomologicalTraceFormula_extensionByZero_of_isCtf_of_isSeparated_of_properDirectImageCtfInput
     (hΛ : (Nat.card Λ : k) ≠ 0) (hctf : ProperDirectImageCtfInput B Λ) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
-    (J : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hX : B.Contains X) (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj))
     (hKs : HasPerfectStalks Λ K) :
     CohomologicalTraceFormula Λ kbar p q hcard (Over.mk J.toBase)
@@ -305,7 +305,7 @@ theorem
   have hk : B.Contains (Spec (.of k)) := B.contains_spec_of_mk_lt _
     (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) B.aleph0_lt_cutoff.le)
   obtain ⟨d, hd⟩ : ∃ d : ℕ, topologicalKrullDim X ≤ d := by
-    have hne := topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
+    have hne := AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
     generalize topologicalKrullDim X = t at hne ⊢
     induction t using WithBot.recBotCoe with
     | bot => exact ⟨0, bot_le⟩
@@ -330,7 +330,7 @@ That `R π_*` preserves `D_ctf` along proper morphisms is the hypothesis `hctf`
 theorem perfectDerivedTrace_compactSupportFrobenius_eq_sum_of_isCtf_of_properDirectImageCtfInput
     (hΛ : (Nat.card Λ : k) ≠ 0) (hctf : ProperDirectImageCtfInput B Λ) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
-    [Fintype (rationalPoints f)] (J : CompactificationOf (Over.mk f))
+    [Fintype (rationalPoints f)] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hX : B.Contains X)
     (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) :
     ∃ (hKs : HasPerfectStalks Λ K) (hperf : StacksDraft.Perfect.IsPerfect

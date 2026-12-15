@@ -67,7 +67,7 @@ changes of `α` and of `β` along the projection `S ⟶ S_i` agree, then their b
 some transition morphism `S_j ⟶ S_i` already agree. -/
 theorem exists_map_baseChangeFamily_eq_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ Scheme.{u}) [∀ {i j : I} (u : i ⟶ j), IsAffineHom (D.map u)] (c : Cone D)
-    (hc : IsLimit c) {i : I} [IsNoetherian (D.obj i)] {Y : Scheme.{u}} (f : Y ⟶ D.obj i)
+    (hc : IsLimit c) {i : I} [AlgebraicGeometry.IsNoetherian (D.obj i)] {Y : Scheme.{u}} (f : Y ⟶ D.obj i)
     [LocallyOfFiniteType f] (r : ℕ) (α β : relativeCycles f r)
     (h : baseChangeFamily f (c.π.app i) r (α : FamilyOfCycles f r) =
       baseChangeFamily f (c.π.app i) r (β : FamilyOfCycles f r)) :
@@ -92,7 +92,7 @@ change along the projection `S ⟶ S_i`, then they have the same image in `z(X_j
 `j ≥ i`: the canonical map `colim_{i ≥ 0} z(X_i/S_i, r) ⟶ z(X/S, r)` is injective. -/
 theorem exists_map_baseChangeFamily_pullback_eq_of_isLimit {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ Scheme.{u}) [∀ {i j : I} (u : i ⟶ j), IsAffineHom (D.map u)]
-    [∀ i, IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) [IsNoetherian c.pt] {i₀ : I}
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) [AlgebraicGeometry.IsNoetherian c.pt] {i₀ : I}
     {X₀ : Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀) [LocallyOfFiniteType f₀] (r : ℕ) {i : I} (u : i ⟶ i₀)
     (α β : relativeCycles (pullback.snd f₀ (D.map u)) r)
     (h : baseChangeFamily (pullback.snd f₀ (D.map u)) (c.π.app i) r

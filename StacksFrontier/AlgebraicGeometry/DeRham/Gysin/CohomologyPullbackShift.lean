@@ -38,7 +38,7 @@ comparisons the map is built from:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 
@@ -274,11 +274,11 @@ theorem singleToDerivedPushforward_app_eq (a : ℤ) (M' : RModules X') :
   have e3h :=
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.mapHomotopyCategorySingleFunctor_hom_app_eq
     (T := modulePushforward G) a M'
-  have e3 : ((modulePushforward G).mapHomotopyCategorySingleFunctor a).inv.app M' =
+  have e3 : ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a)).inv.app M' =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward G)
           (ComplexShape.up ℤ) a).inv.app M') :=
-    Iso.inv_ext (f := ((modulePushforward G).mapHomotopyCategorySingleFunctor a).app M')
+    Iso.inv_ext (f := ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a)).app M')
       ((congrArg (· ≫ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward G)
           (ComplexShape.up ℤ) a).inv.app M')) e3h).trans

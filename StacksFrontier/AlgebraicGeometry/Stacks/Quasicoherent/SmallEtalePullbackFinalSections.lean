@@ -80,9 +80,10 @@ unproved, as `AlgebraicGeometry.Stack.AssociatedModuleBaseChangeFinalSectionsCom
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -90,7 +91,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {z' z : 𝒳} (ψ : z' ⟶ z)
 
@@ -431,3 +432,4 @@ public theorem smallEtaleFinalPullbackUnit_comp_sheafifiedFactor
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -26,16 +26,18 @@ cocone and the arithmetic of the powers of Frobenius which indexes it.
   coprojection.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **The `j`-th power of Frobenius followed by Frobenius is the `j + 1`-st power.** -/
 lemma frobeniusRingSheafIter_comp_frobeniusRingSheafHom (j : ℕ) :
@@ -51,7 +53,7 @@ coprojection. -/
 lemma frobeniusRingSheafHom_hom_comp_frobeniusRingPresheafι_succ (n : ℕ) :
     (frobeniusRingSheafHom X p hX).hom ≫ frobeniusRingPresheafι X p hX (n + 1) =
       frobeniusRingPresheafι X p hX n :=
-  comp_ringPresheafEndoColimitι_succ (frobeniusRingSheafHom X p hX) n
+  CategoryTheory.Limits.comp_ringPresheafEndoColimitι_succ (frobeniusRingSheafHom X p hX) n
 
 /-- **The `j`-th power of Frobenius followed by the stage-`n + j` coprojection into the presheaf
 `colim_j 𝒪_X` is the stage-`n` coprojection.** -/
@@ -71,3 +73,4 @@ lemma frobeniusRingSheafIter_hom_comp_frobeniusRingPresheafι (j : ℕ) : ∀ n 
 end AlgebraicGeometry
 
 end
+end Stacks

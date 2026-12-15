@@ -50,13 +50,15 @@ sieve-shaped descent data of `CategoryTheory.Functor.SieveDescentDatum` use.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Opposite IsFibered Pseudofunctor
+open Opposite _root_.CategoryTheory.Functor.IsFibered _root_.CategoryTheory.Pseudofunctor
 
 universe w' w v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- The base change of a morphism of fibres along `f`, for the choice of pullbacks of Stacks 02XN
 that the cleavage of a fibred category provides, is the action on morphisms of the pullback
@@ -64,8 +66,8 @@ functor `f^*` that the pullback pseudofunctor uses: both are the unique lift of 
 the chosen cartesian projection factors. -/
 lemma chosenPullbacks_homMap_eq_fiberPullbackMap (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {V U : 𝒮} (f : V ⟶ U)
     {x x' : p.Fiber U} (α : x ⟶ x') :
-    (chosenPullbacks p).homMap f α = fiberPullbackMap f α :=
-  ((chosenPullbacks p).homMap_uniq f α _ (fiberPullbackMap_comm f α)).symm
+    (chosenPullbacks p).homMap f α = IsFibered.fiberPullbackMap f α :=
+  ((chosenPullbacks p).homMap_uniq f α _ (IsFibered.fiberPullbackMap_comm f α)).symm
 
 /-- The category of *descent data relative to a family of morphisms with fixed target*
 `𝒰 = {U i ⟶ U}` for a fibred category `p : 𝒳 ⥤ 𝒮`: an object of the fibre `𝒳_{U i}` for every
@@ -78,13 +80,13 @@ compatibility with further base change. -/
   whenever those exist, by
   `CategoryTheory.Pseudofunctor.DescentData'.descentDataEquivalence`.",
   sga "3 IV 2.1" "descent datum", sga "1 VIII 7.8" "more general"]
-abbrev FamilyDescentDatum (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (𝒰 : PreZeroHypercover.{w} U) :=
-  (pullbackPseudofunctor p).DescentData 𝒰.f
+abbrev FamilyDescentDatum (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (𝒰 : CategoryTheory.PreZeroHypercover.{w} U) :=
+  (IsFibered.pullbackPseudofunctor p).DescentData 𝒰.f
 
 namespace FamilyDescentDatum
 
-variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U V : 𝒮} {𝒰 : PreZeroHypercover.{w} U}
-  {𝒱 : PreZeroHypercover.{w'} V} {h : U ⟶ V}
+variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U V : 𝒮} {𝒰 : CategoryTheory.PreZeroHypercover.{w} U}
+  {𝒱 : CategoryTheory.PreZeroHypercover.{w'} V} {h : U ⟶ V}
 
 /-- **Stacks 02ZD (1).**
 The descent datum relative to `𝒰 = {U i ⟶ U}` obtained from a descent datum `(Y j, φ j j')`
@@ -92,15 +94,15 @@ relative to `𝒱 = {V j ⟶ V}` by pulling back along a morphism of families `�
 object over `U i` is the chosen pullback `g i ^* Y (α i)`, and its gluing morphisms are those of
 `(Y j, φ j j')` pulled back along the `g i`. -/
 @[stacks 02ZD "(1) the descent datum `(g i ^* Y (α i), (g i × g i') ^* φ (α i) (α i'))`"]
-noncomputable def pull (Φ : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱) :
+noncomputable def pull (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (D : FamilyDescentDatum p 𝒱) :
     FamilyDescentDatum p 𝒰 :=
-  DescentData.pullFunctorObj (F := pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
+  DescentData.pullFunctorObj (F := IsFibered.pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
     (α := Φ.s₀) (p' := Φ.h₀) Φ.w₀ D
 
 /-- The object of the pulled-back descent datum over `U i` is the pullback of `Y (α i)` along
 `g i`, for the choice of pullbacks (Stacks 02XN) that the cleavage of `p` provides. -/
 @[simp]
-lemma pull_obj (Φ : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱) (i : 𝒰.I₀) :
+lemma pull_obj (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (D : FamilyDescentDatum p 𝒱) (i : 𝒰.I₀) :
     ((pull p Φ D).obj i : p.Fiber (𝒰.X i)) =
       (chosenPullbacks p).obj (Φ.h₀ i) (D.obj (Φ.s₀ i)) :=
   rfl
@@ -108,16 +110,16 @@ lemma pull_obj (Φ : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱) (i : �
 /-- The gluing morphisms of the pulled-back descent datum are those of the original datum, read
 at the composites `a ≫ g i` and transported along the canonical comparisons
 `(a ≫ g i)^* ≅ a^* ⋙ (g i)^*` of the cleavage. -/
-lemma pull_hom (Φ : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱) {Y : 𝒮} (q : Y ⟶ U)
+lemma pull_hom (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (D : FamilyDescentDatum p 𝒱) {Y : 𝒮} (q : Y ⟶ U)
     {i₁ i₂ : 𝒰.I₀} (a₁ : Y ⟶ 𝒰.X i₁) (a₂ : Y ⟶ 𝒰.X i₂) (ha₁ : a₁ ≫ 𝒰.f i₁ = q)
     (ha₂ : a₂ ≫ 𝒰.f i₂ = q) :
     (pull p Φ D).hom q a₁ a₂ ha₁ ha₂ =
-      ((pullbackPseudofunctor p).mapComp (Φ.h₀ i₁).op.toLoc a₁.op.toLoc).inv.toNatTrans.app
+      ((IsFibered.pullbackPseudofunctor p).mapComp (Φ.h₀ i₁).op.toLoc a₁.op.toLoc).inv.toNatTrans.app
           (D.obj (Φ.s₀ i₁)) ≫
         D.hom (q ≫ h) (a₁ ≫ Φ.h₀ i₁) (a₂ ≫ Φ.h₀ i₂)
-            (by rw [Category.assoc, Φ.w₀, reassoc_of% ha₁])
-            (by rw [Category.assoc, Φ.w₀, reassoc_of% ha₂]) ≫
-          ((pullbackPseudofunctor p).mapComp (Φ.h₀ i₂).op.toLoc a₂.op.toLoc).hom.toNatTrans.app
+            (by rw [CategoryTheory.Category.assoc, Φ.w₀, reassoc_of% ha₁])
+            (by rw [CategoryTheory.Category.assoc, Φ.w₀, reassoc_of% ha₂]) ≫
+          ((IsFibered.pullbackPseudofunctor p).mapComp (Φ.h₀ i₂).op.toLoc a₂.op.toLoc).hom.toNatTrans.app
             (D.obj (Φ.s₀ i₂)) := by
   subst ha₁
   dsimp only [pull, DescentData.pullFunctorObj, DescentData.pullFunctorObjHom]
@@ -128,22 +130,22 @@ functor from the category of descent data relative to `𝒱` to the category of 
 relative to `𝒰`. -/
 @[stacks 02ZD "(2) the functor from descent data relative to `𝒱` to descent data relative to `𝒰`",
   stacks 02ZE, implicit_reducible]
-noncomputable def pullFunctor (Φ : 𝒰.HomOver 𝒱 h) :
+noncomputable def pullFunctor (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) :
     FamilyDescentDatum p 𝒱 ⥤ FamilyDescentDatum p 𝒰 :=
-  DescentData.pullFunctor (pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
+  DescentData.pullFunctor (IsFibered.pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
     (α := Φ.s₀) (p' := Φ.h₀) Φ.w₀
 
 /-- On objects, the functor of Stacks 02ZD (2) is the construction of Stacks 02ZD (1). -/
 @[simp]
-lemma pullFunctor_obj (Φ : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱) :
+lemma pullFunctor_obj (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (D : FamilyDescentDatum p 𝒱) :
     (pullFunctor p Φ).obj D = pull p Φ D :=
   rfl
 
 /-- On morphisms, the functor of Stacks 02ZD (2) applies the pullback functor `(g i)^*` of
 Stacks 02XN componentwise. -/
-lemma pullFunctor_map_hom (Φ : 𝒰.HomOver 𝒱 h) {D₁ D₂ : FamilyDescentDatum p 𝒱} (φ : D₁ ⟶ D₂)
+lemma pullFunctor_map_hom (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) {D₁ D₂ : FamilyDescentDatum p 𝒱} (φ : D₁ ⟶ D₂)
     (i : 𝒰.I₀) :
-    ((pullFunctor p Φ).map φ).hom i = fiberPullbackMap (Φ.h₀ i) (φ.hom (Φ.s₀ i)) :=
+    ((pullFunctor p Φ).map φ).hom i = IsFibered.fiberPullbackMap (Φ.h₀ i) (φ.hom (Φ.s₀ i)) :=
   rfl
 
 /-- **Stacks 02ZD (3).**
@@ -152,14 +154,14 @@ and the same morphism `h : U ⟶ V` of the targets induce canonically isomorphic
 descent data. The component of the isomorphism at a descent datum `(Y j, φ j j')` and an index
 `i` is the gluing isomorphism of that datum between `g i ^* Y (α i)` and `g' i ^* Y (α' i)`. -/
 @[stacks 02ZD "(3) for two morphisms of families over one and the same `h : U ⟶ V`"]
-noncomputable def pullFunctorIso (Φ Φ' : 𝒰.HomOver 𝒱 h) : pullFunctor p Φ ≅ pullFunctor p Φ' :=
-  DescentData.pullFunctorIso (pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
+noncomputable def pullFunctorIso (Φ Φ' : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) : pullFunctor p Φ ≅ pullFunctor p Φ' :=
+  DescentData.pullFunctorIso (IsFibered.pullbackPseudofunctor p) (f := 𝒱.f) (p := h) (f' := 𝒰.f)
     (α := Φ.s₀) (p' := Φ.h₀) Φ.w₀ (β := Φ'.s₀) (p'' := Φ'.h₀) Φ'.w₀
 
 /-- The component of the canonical isomorphism of Stacks 02ZD (3) at a descent datum
 `(Y j, φ j j')` and an index `i` is the gluing morphism of that datum over `U i`, comparing the
 pullback of `Y (α i)` along `g i` with the pullback of `Y (α' i)` along `g' i`. -/
-lemma pullFunctorIso_hom_app_hom (Φ Φ' : 𝒰.HomOver 𝒱 h) (D : FamilyDescentDatum p 𝒱)
+lemma pullFunctorIso_hom_app_hom (Φ Φ' : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (D : FamilyDescentDatum p 𝒱)
     (i : 𝒰.I₀) :
     ((pullFunctorIso p Φ Φ').hom.app D).hom i =
       D.hom (Φ.h₀ i ≫ 𝒱.f (Φ.s₀ i)) (Φ.h₀ i) (Φ'.h₀ i) rfl
@@ -170,7 +172,7 @@ lemma pullFunctorIso_hom_app_hom (Φ Φ' : 𝒰.HomOver 𝒱 h) (D : FamilyDesce
 such: morphisms of families `Φ` over `h` and `Φ'` over `h'` with `h' = h` induce canonically
 isomorphic functors on descent data. -/
 @[stacks 02ZD "(3) for morphisms of families over `h` and over `h'` with `h' = h`, as in Stacks"]
-noncomputable def pullFunctorIsoOfEq {h' : U ⟶ V} (Φ : 𝒰.HomOver 𝒱 h) (Φ' : 𝒰.HomOver 𝒱 h')
+noncomputable def pullFunctorIsoOfEq {h' : U ⟶ V} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h)) (Φ' : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h'))
     (hh : h' = h) : pullFunctor p Φ ≅ pullFunctor p Φ' := by
   subst hh
   exact pullFunctorIso p Φ Φ'
@@ -178,3 +180,4 @@ noncomputable def pullFunctorIsoOfEq {h' : U ⟶ V} (Φ : 𝒰.HomOver 𝒱 h) (
 end FamilyDescentDatum
 
 end CategoryTheory.Functor
+end Stacks

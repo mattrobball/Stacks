@@ -44,6 +44,7 @@ big fppf site of `S`. The separatedness of `f` is the field
 * [Stacks Project, Tag 026O](https://stacks.math.columbia.edu/tag/026O)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.NumericalSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} (N : NumericalSituation.{u, v, u} B S hS D)
 
 /-- In Situation 0DNC the substack `Coh^P_{X/B}` of `Coh_{X/B}` cut out by `χ_i = P(i)` is an
@@ -83,3 +85,4 @@ theorem isAlgebraicStack_and_numericalSubstackι_isFlatClosedImmersion :
 end AlgebraicGeometry.Space.NumericalSituation
 
 end
+end Stacks

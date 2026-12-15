@@ -50,9 +50,10 @@ category whose objects lie in `Type (u + 1)`; here they lie in an arbitrary univ
 * [Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe z u₁ v₁ u v
 
@@ -70,12 +71,13 @@ theorem hasSheafCompose_forget_ringCat_of_essentiallySmall {C : Type u₁} [Cate
 end CategoryTheory
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) [EssentiallySmall.{u} 𝒳]
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [EssentiallySmall.{u} 𝒳]
 
 /-- **The sets of sections of the structure sheaf of an associated site of an essentially small
 category fibred in groupoids form a sheaf of sets.**  This is the hypothesis under which the
@@ -86,10 +88,11 @@ theorem structureRingPresheaf_isSheafOfSets (τ : SiteKind) :
     Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS p τ)
       (structureRingPresheaf (structureSheaf B S hS p hp τ).obj ⋙
         forget RingCat.{u}) :=
-  (hasSheafCompose_forget_ringCat_of_essentiallySmall.{u, v, u}
+  (CategoryTheory.hasSheafCompose_forget_ringCat_of_essentiallySmall.{u, v, u}
     (BigFppfOver.associatedTopology B S hS p τ)).isSheaf _
       (ringStructureSheafCore B S hS p hp τ).property
 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

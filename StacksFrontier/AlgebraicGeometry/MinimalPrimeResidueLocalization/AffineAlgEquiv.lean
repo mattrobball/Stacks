@@ -23,22 +23,24 @@ the one induced by the structure-sheaf map of the normalization.
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.NormalizationStalkAmbient
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the normalization over the preimage of an affine open `U` are the integral
 closure of `Γ(X, U)` in the product of the residue fields at the generic points of `X` lying in
 `U`, as an equivalence of `Γ(X, U)`-algebras. -/
 public noncomputable def normalizationSectionsAlgEquivIntegralClosurePiResidueField
-    {X : Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U)
         Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
       ((Scheme.normalization X hX).app U).hom.toAlgebra
@@ -47,9 +49,9 @@ public noncomputable def normalizationSectionsAlgEquivIntegralClosurePiResidueFi
     Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
       integralClosure Γ(X, U)
         (∀ η : {η : genericPoints X // η.val ∈ U}, X.residueField η.val.val) := by
-  letI : QuasiCompact (Scheme.fromGenericPointResidueFields X) :=
+  letI : AlgebraicGeometry.QuasiCompact (Scheme.fromGenericPointResidueFields X) :=
     Scheme.quasiCompactFromGenericPointResidueFields X hX
-  letI : QuasiSeparated (Scheme.fromGenericPointResidueFields X) :=
+  letI : AlgebraicGeometry.QuasiSeparated (Scheme.fromGenericPointResidueFields X) :=
     Scheme.quasiSeparatedFromGenericPointResidueFields X
   have : Finite (genericPoints (U : Set X)) :=
     (genericPoints.finite (hX U hU.isCompact)).to_subtype
@@ -65,14 +67,14 @@ public noncomputable def normalizationSectionsAlgEquivIntegralClosurePiResidueFi
       Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
     ((Scheme.normalization X hX).app U).hom.toAlgebra
   have key : (Scheme.normalization X hX).app U ≫
-      (Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X) hU).hom =
+      (AlgebraicGeometry.Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X) hU).hom =
       CommRingCat.ofHom (algebraMap Γ(X, U) (integralClosure Γ(X, U)
         Γ(Scheme.genericPointResidueSpectrum X,
           Scheme.fromGenericPointResidueFields X ⁻¹ᵁ U))) := by
-    rw [Scheme.Hom.fromNormalization_app (Scheme.fromGenericPointResidueFields X) hU,
+    rw [AlgebraicGeometry.Scheme.Hom.fromNormalization_app (Scheme.fromGenericPointResidueFields X) hU,
       Category.assoc, Iso.inv_hom_id, Category.comp_id]
   refine AlgEquiv.ofCommutes
-    (((Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X)
+    (((AlgebraicGeometry.Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X)
         hU).commRingCatIsoToRingEquiv).trans
       (genericPreimageSectionsAlgEquivPiResidueField U).mapIntegralClosure.toRingEquiv)
     fun a ↦ ?_
@@ -87,9 +89,9 @@ closure of `Γ(X, U)` in the product of the residue fields of the minimal primes
 an equivalence of `Γ(X, U)`-algebras. -/
 public noncomputable def
     normalizationSectionsAlgEquivIntegralClosureMinimalPrimeResidueFields
-    {X : Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U)
         Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
       ((Scheme.normalization X hX).app U).hom.toAlgebra
@@ -102,7 +104,7 @@ public noncomputable def
     ((Scheme.normalization X hX).app U).hom.toAlgebra
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
-  let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
+  let e := (AlgebraicGeometry.IsAffineOpen.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct hU)
   have he (a : Γ(X, U)) :
       e (algebraMap Γ(X, U) _ a) = minimalPrimeResidueFieldProductHom Γ(X, U) a :=
     e.commutes a
@@ -114,3 +116,4 @@ public noncomputable def
 end AlgebraicGeometry
 
 end
+end Stacks

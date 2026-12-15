@@ -47,15 +47,17 @@ conclusion from two carried hypotheses; this file needs neither.
 * [Stacks Project, Tag 08HD](https://stacks.math.columbia.edu/tag/08HD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small-étale module attached to a finite type module on a scheme of the big fppf site is
 of finite type on the small étale site of the algebraic space the scheme represents.**
@@ -67,7 +69,7 @@ theorem isFiniteTypeOnSite_representedAssociatedModule
     (U : BigFppfOver B S hS) (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hM : SheafOfModules.IsFiniteTypeOnSite M) :
-    ((representedAssociatedModule B S hS U hU).obj M).IsFiniteTypeOnSite := by
+    (SheafOfModules.IsFiniteTypeOnSite ((representedAssociatedModule B S hS U hU).obj M)) := by
   have := AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_associatedModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hM
   exact Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_reindex
@@ -87,9 +89,9 @@ comparison of Stacks 04M0, and finite type is tested on the slice at a surjectiv
 theorem isFiniteTypeOnSite_of_etaleModulePullback_chartToSpace
     (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property)
     (V : SmallEtale B S hS X.obj) (hsurj : IsSurjective B S hS V.obj.hom)
-    (h : ((etaleModulePullback B S hS (chartToSpace B S hS X V)
-      (isEtale_chartToSpace B S hS X V)).obj M).IsFiniteTypeOnSite) :
-    M.IsFiniteTypeOnSite :=
+    (h : (SheafOfModules.IsFiniteTypeOnSite ((etaleModulePullback B S hS (chartToSpace B S hS X V)
+      (isEtale_chartToSpace B S hS X V)).obj M))) :
+    (SheafOfModules.IsFiniteTypeOnSite M) :=
   (isFiniteTypeOnSite_iff_over_of_isSurjective B S hS X.obj X.property M V hsurj).2
     ((isFiniteTypeOnSite_chartSmallEtaleRestriction_iff B S hS X M V).1
       (Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
@@ -106,7 +108,7 @@ Stacks 01V2 and Stacks 08HD, and finite type descends from the surjective chart.
 @[stacks 05ZE]
 theorem isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType_hom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) :
-    (sheafOfDifferentials B S hS f).IsFiniteTypeOnSite := by
+    (SheafOfModules.IsFiniteTypeOnSite (sheafOfDifferentials B S hS f)) := by
   obtain ⟨V, q, hqS, hqE⟩ := Y.property.exists_atlas
   obtain ⟨U, p, α, hdiag, hpS, hpE⟩ :=
     exists_surjective_etale_presentation_lift B S hS X.property Y.property f.hom V q hqS hqE
@@ -115,10 +117,10 @@ theorem isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType_hom
   let ψ : schemeSpace U ⟶ schemeSpace V := schemeSpaceMap α
   let bb : schemeSpace V ⟶ Y := ObjectProperty.homMk q
   have haE : IsEtale B S hS a.hom := isEtale_chartToSpace B S hS X W
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
     hf U V p q α hpE hqE hdiag.symm
   obtain ⟨echart⟩ := sheafOfDifferentialsSchemeComparison B S hS U V α
-  have hψ : (sheafOfDifferentials B S hS ψ).IsFiniteTypeOnSite :=
+  have hψ : (SheafOfModules.IsFiniteTypeOnSite (sheafOfDifferentials B S hS ψ)) :=
     Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso echart.symm
       (isFiniteTypeOnSite_representedAssociatedModule B S hS U _ _
         (Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType _ inferInstance))
@@ -133,3 +135,4 @@ theorem isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

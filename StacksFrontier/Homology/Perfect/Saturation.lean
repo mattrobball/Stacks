@@ -3,6 +3,7 @@ module
 public import StacksFrontier.Homology.Perfect.ProjectiveAmplitude
 public import StacksFrontier.Homology.PseudoCoherent.Characterization
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -53,7 +54,7 @@ opcycles there are a quotient of a finitely generated module.
 * [Stacks Project, Tag 0G9A](https://stacks.math.columbia.edu/tag/0G9A)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -81,7 +82,7 @@ quotient of `E^a`; so the truncation `σ_{≥ a} E`, which represents `K` since 
 theorem isPerfect_of_pseudoCoherent_of_ext_endpoint_vanishing
     (K : DerivedCategory (ModuleCat.{max u v} R)) (a : ℤ)
     (hK : PseudoCoherence.IsPseudoCoherent K) (hGE : K.IsGE a)
-    (hext : ∀ N : ModuleCat.{max u v} R, Subsingleton (DerivedCategory.Ext K
+    (hext : ∀ N : ModuleCat.{max u v} R, Subsingleton (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) (-a + 1))) :
     IsPerfect K := by
   have : Small.{max u v} R := small_max R
@@ -144,7 +145,7 @@ theorem isPerfect_of_retract {X Y : DerivedCategory (ModuleCat.{max u v} R)}
     have : IsSplitMono f := ⟨⟨⟨g, hfg⟩⟩⟩
     exact ((DerivedCategory.isGE_iff Y a).mp hYGE n hn).of_mono
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).map f)
-  have hext : ∀ N : ModuleCat.{max u v} R, Subsingleton (DerivedCategory.Ext X
+  have hext : ∀ N : ModuleCat.{max u v} R, Subsingleton (CategoryTheory.DerivedCategory.Ext X
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) (-a + 1)) := by
     intro N
     have : Subsingleton (Y ⟶
@@ -164,10 +165,11 @@ theorem isPerfect_of_retract {X Y : DerivedCategory (ModuleCat.{max u v} R)}
   obtain ⟨e, -, -⟩ := Pretriangulated.exists_iso_binaryBiproduct_of_distTriang _ hT hzero
   have hXZ : IsPerfect (X ⊞ Z) := ⟨P, a, b, hPge, hPle, hPfin, hPproj, ⟨e.symm ≪≫ eP⟩⟩
   have hXpc : PseudoCoherence.IsPseudoCoherent X :=
-    ((_root_.PseudoCoherence.isPseudoCoherentFrom_and_pseudoCoherent_of_biproduct X Z 0).2
+    ((PseudoCoherence.isPseudoCoherentFrom_and_pseudoCoherent_of_biproduct X Z 0).2
       (isPseudoCoherent_of_isPerfect _ hXZ)).1
   exact isPerfect_of_pseudoCoherent_of_ext_endpoint_vanishing X a hXpc hXGE hext
 
 end StacksDraft.Perfect
 
 end
+end Stacks

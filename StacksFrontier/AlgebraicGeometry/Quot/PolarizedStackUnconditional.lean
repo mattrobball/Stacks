@@ -34,13 +34,15 @@ records the same statements with no hypothesis.
 * [Stacks Project, Tag 0D43](https://stacks.math.columbia.edu/tag/0D43)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 003S (a) for polarized families, with no hypothesis.** Every morphism of base
 schemes lifts to a morphism of polarized families into any polarized family over its target. -/
@@ -57,15 +59,15 @@ This is also **Stacks 0D3Z** over the big fppf site of schemes: condition (a) of
 `AlgebraicGeometry.polarizedProjection_uniqueLift`. -/
 @[stacks 0D3Z "fibred in groupoids over the fppf site of schemes"]
 theorem polarizedProjection_isFiberedInGroupoids_unconditional {B : BigFppfSite.{u}} :
-    (polarizedProjection B).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B)) :=
   polarizedProjection_isFiberedInGroupoids Stacks.AmpleBridge.relativelyAmpleBaseChange
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **Stacks 0D1M and 003S, with no hypothesis.** `𝒫olarized` as an object of the 2-category of
 categories fibred in groupoids over the big fppf site of a terminal base scheme. -/
 def polarizedStackUnconditional (hT : IsTerminal (B.obj hS)) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
   polarizedStack B hS Stacks.AmpleBridge.relativelyAmpleBaseChange hT
 
 /-- The assertion of Stacks 07XL for `𝒫olarized`, with no hypothesis: for every cofiltered
@@ -78,3 +80,4 @@ abbrev IsLimitPreservingPolarizedUnconditional (hT : IsTerminal (B.obj hS)) : Pr
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,9 +86,10 @@ Do not "simplify" the definition back to a bare
 * [Stacks Project, Tag 0A94](https://stacks.math.columbia.edu/tag/0A94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -103,7 +104,7 @@ variable (X : RingedSite.{u, u, u})
 /-- Abelian sheaves on a slice of the site have a sheafification, which is what makes the derived
 category of modules on that slice available. -/
 local instance hasSheafifyOver (V : X.C) : HasSheafify (X.J.over V) AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat (X.J.over V)
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat (X.J.over V)
 
 /-- On a slice of the site the weak equivalences of abelian sheaves are the locally bijective
 maps. -/
@@ -228,3 +229,4 @@ theorem restrictDerivedHom_map_comp_map {V W : X.C} (g : W ⟶ V)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

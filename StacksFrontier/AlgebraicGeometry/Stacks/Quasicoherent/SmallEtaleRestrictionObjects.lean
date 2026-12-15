@@ -40,18 +40,20 @@ hits with the same property on `U_étale`:
 * [Stacks Project, Tag 06W1](https://stacks.math.columbia.edu/tag/06W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w t s
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x : 𝒳)
 
 /-- **The restriction `φ|_{U_étale}` of a map of presheaves on `𝒳` to the small étale site of
@@ -124,7 +126,7 @@ theorem toScheme_map_smallEtaleToStack_map
 /-- The arrow to `x` from the image of `V` is étale on underlying schemes. -/
 theorem etale_toScheme_map_smallEtaleToStackArrow (V : SmallEtale E (p.obj x).left.obj
       (contains_base B E h S hS p x)) :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (p.map (smallEtaleToStackArrow B E h S hS p hp x V))) := by
   rw [toScheme_map_smallEtaleToStackArrow]
   infer_instance
@@ -132,10 +134,10 @@ theorem etale_toScheme_map_smallEtaleToStackArrow (V : SmallEtale E (p.obj x).le
 /-- The image of an affine object of the small étale site lies over an affine scheme. -/
 theorem isAffineOver_smallEtaleToStack (V : SmallEtale E (p.obj x).left.obj
       (contains_base B E h S hS p x))
-    (hV : IsAffine ((SmallEtale.toScheme E _ _).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V)) :
     IsAffineOver B S hS (p.obj ((smallEtaleToStack B E h S hS p hp x).obj V)) :=
   have := hV
-  IsAffine.of_isIso (smallEtaleToStackSchemeIso B E h S hS p hp x V).hom
+  AlgebraicGeometry.IsAffine.of_isIso (smallEtaleToStackSchemeIso B E h S hS p hp x V).hom
 
 /-- The object of the small étale site given by an open of the scheme below `x`. -/
 noncomputable abbrev smallEtaleOpen (W : ((p.obj x).left.obj).Opens) :
@@ -164,8 +166,8 @@ theorem range_toScheme_map_smallEtaleToStackArrow_open (W : ((p.obj x).left.obj)
   have hW : Set.range (E.inclusion.map (smallEtaleOpen B E h S hS p x W).obj.hom) =
       (W : Set (p.obj x).left.obj) := by
     change Set.range (W.ι ≫ 𝟙 _) = _
-    rw [Category.comp_id, Scheme.Opens.range_ι]
-  rw [← hW, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    rw [Category.comp_id, AlgebraicGeometry.Scheme.Opens.range_ι]
+  rw [← hW, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     Set.range_eq_univ.mpr (ConcreteCategory.bijective_of_isIso _).2, Set.image_univ]
 
 /-- **The images of the affine opens of the scheme below `x` cover `x`.** -/
@@ -177,9 +179,9 @@ theorem ofArrows_smallEtaleToStackArrow_affineOpens_mem :
       BigFppfOver.associatedTopology B S hS p .fppf x := by
   refine FibredSite.ofArrows_mem_associatedTopology B S hS p hp _ _
     (BigFppfOver.ofArrows_mem_baseOverTopology B S hS _ _ ?_)
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun t => ?_, fun W => ?_⟩
-  · obtain ⟨W, hW, htW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := t) trivial
+  · obtain ⟨W, hW, htW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := t) trivial
     refine ⟨⟨W, hW⟩, ?_⟩
     change t ∈ Set.range ((BigFppfOver.toScheme B S hS).map
       (p.map (smallEtaleToStackArrow B E h S hS p hp x (smallEtaleOpen B E h S hS p x W))))
@@ -192,3 +194,4 @@ theorem ofArrows_smallEtaleToStackArrow_affineOpens_mem :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

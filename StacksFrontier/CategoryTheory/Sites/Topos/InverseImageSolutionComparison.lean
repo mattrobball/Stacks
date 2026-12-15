@@ -101,12 +101,12 @@ coordinates of `H` solve `P` over `𝒪` downstairs — that is, if they equaliz
 row `∏ᵏ 𝒪 ⇉ ∏ᵛ 𝒪` — then the coordinates of `g⁻¹H` solve the same `P` over `𝒪'`, its
 coefficients read into `𝒪'` through `g⁻¹` and the structure map `α`. -/
 theorem inverseImageCoordinates_comp_evalSystemHom
-    (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
     inverseImageCoordinates f O α κ ι ≫
-        CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P =
+        CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P =
       inverseImageCoordinates f O α κ ι ≫
-        CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
+        CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
   simp only [inverseImageCoordinates, Category.assoc]
   rw [← inverseImage_evalSystemHom_comp_fSharp f O α κ c c₁ hc₁ c' hc' P,
     ← Category.assoc, ← f.inverseImage.map_comp, hι, f.inverseImage.map_comp, Category.assoc,
@@ -114,10 +114,10 @@ theorem inverseImageCoordinates_comp_evalSystemHom
 
 section Fork
 
-variable {t : Limits.Fork (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
-    (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
-  (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-    ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
+variable {t : Limits.Fork (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
+    (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
+  (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+    ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [K.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]

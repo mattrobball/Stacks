@@ -38,9 +38,10 @@ algebraic spaces and étale, and let `J₀ ⊆ R` be a weak ideal of definition.
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -159,3 +160,4 @@ theorem stageLiftAlgebraEquiv_comp_quotientMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

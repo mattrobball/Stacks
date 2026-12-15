@@ -43,18 +43,20 @@ cohomology: if `RΓ(X, E) = 0` then `E = 0`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### An object of a derived category with vanishing cohomology is zero -/
 
@@ -88,7 +90,7 @@ def derivedGlobalSectionsHomologyComparison (q : ℤ) :
 cohomologically bounded below and all of whose cohomology sheaves are quasi-coherent. Then the edge
 morphism `H^q(RΓ(X, E)) ⟶ Γ(X, H^q(E))` is invertible for every `q`. -/
 @[ega "III 1.3.1" "more general"]
-theorem isIso_derivedGlobalSectionsHomologyComparison_app_of_isGE [IsAffine X] (q : ℤ)
+theorem isIso_derivedGlobalSectionsHomologyComparison_app_of_isGE [AlgebraicGeometry.IsAffine X] (q : ℤ)
     (E : DerivedCategory X.Modules) (n : ℤ) [E.IsGE n]
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent) :
     IsIso ((derivedGlobalSectionsHomologyComparison f q).app E) :=
@@ -103,7 +105,7 @@ theorem isIso_derivedGlobalSectionsHomologyComparison_app_of_isGE [IsAffine X] (
 
 /-- A quasi-coherent module on an affine scheme with vanishing `A`-linear global sections is
 zero. -/
-theorem isZero_of_isZero_globalSectionsOver_of_isQuasicoherent [IsAffine X] (M : X.Modules)
+theorem isZero_of_isZero_globalSectionsOver_of_isQuasicoherent [AlgebraicGeometry.IsAffine X] (M : X.Modules)
     [M.IsQuasicoherent] (h : IsZero ((globalSectionsOver f).obj M)) : IsZero M := by
   have hs : Subsingleton ((globalSectionsOver f).obj M) := ModuleCat.isZero_iff_subsingleton.mp h
   exact _root_.Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_of_isZero_sections_of_isAffine
@@ -111,7 +113,7 @@ theorem isZero_of_isZero_globalSectionsOver_of_isQuasicoherent [IsAffine X] (M :
 
 /-- Over an affine base, an object of `D(𝒪_X)` which is cohomologically bounded below, has
 quasi-coherent cohomology, and has vanishing unbounded derived global sections, is zero. -/
-theorem isZero_of_isZero_derivedGlobalSectionsOver_of_isGE [IsAffine X]
+theorem isZero_of_isZero_derivedGlobalSectionsOver_of_isGE [AlgebraicGeometry.IsAffine X]
     (E : DerivedCategory X.Modules) (n : ℤ) [E.IsGE n]
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (h : IsZero ((derivedGlobalSectionsOver f).obj E)) : IsZero E := by
@@ -128,3 +130,4 @@ theorem isZero_of_isZero_derivedGlobalSectionsOver_of_isGE [IsAffine X]
 end AlgebraicGeometry
 
 end
+end Stacks

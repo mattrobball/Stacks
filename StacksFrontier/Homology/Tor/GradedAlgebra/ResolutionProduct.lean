@@ -17,13 +17,14 @@ homotopy, homology classes represented by cycles, and the compatibility of the T
 product with maps of resolutions.
 -/
 
+namespace Stacks
 universe u uR uA v w
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped MonoidalCategory
-open TorCrossProduct (extC)
+open _root_.Stacks.TorCrossProduct (extC)
 
 private theorem homotopy_of_comp_π_eq
     {C : Type u} [Category.{v} C] [Abelian C]
@@ -508,3 +509,4 @@ theorem product_comp_map_resolution_of_normalized
 end
 
 end
+end Stacks

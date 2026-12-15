@@ -63,17 +63,19 @@ used, here as in Stacks 0EPR, 0EPT and 0EPU, so the statement is for an arbitrar
 * [Stacks Project, Tag 0EPU](https://stacks.math.columbia.edu/tag/0EPU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X)
 variable [∀ W : PrimeDivisor B S hS X,
@@ -172,3 +174,4 @@ theorem divisorOfSection_eq_add_principalDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

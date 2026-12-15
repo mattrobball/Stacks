@@ -74,7 +74,9 @@ The names `denominatorIdeal`, `denominatorIdealι` and `denominatorIdealMul` are
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.DenominatorIdeal Stacks.DenominatorColonIdeal Stacks.DenominatorLocalRatio
 open Stacks.DenominatorIdealQcoh (oTrivBasis_comp toK_app_restrict)

@@ -25,6 +25,7 @@ statement for an algebra of finite type over a ring `A₀`, reduced modulo a pri
 * [Stacks Project, Tag 051T](https://stacks.math.columbia.edu/tag/051T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -76,3 +77,4 @@ lemma exists_flat_tensor_quotient {A₀ D : Type u} [CommRing A₀] [CommRing D]
 end StacksDraft.DerivedFlat
 
 end
+end Stacks

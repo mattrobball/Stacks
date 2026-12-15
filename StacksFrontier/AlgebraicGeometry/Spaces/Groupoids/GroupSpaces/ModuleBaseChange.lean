@@ -84,9 +84,10 @@ is a parameter; the four equations above identify that parameter with the group 
 library already has.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -379,10 +380,11 @@ end OpCompYoneda
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S)
 
 /-- The big fppf site over `S` sits fully faithfully in the slice of all schemes over `S`: this
 is `AlgebraicGeometry.Space.toSchemeOver` read as a fully faithful functor. -/
@@ -442,3 +444,4 @@ noncomputable def GroupAlgebraicSpace.ofGroupSchemeInSiteModObj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

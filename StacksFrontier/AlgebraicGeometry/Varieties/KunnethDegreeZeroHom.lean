@@ -68,26 +68,28 @@ inside one equation exceeds the elaborator's recursion budget.
 * [Stacks Project, Tag 0G7V](https://stacks.math.columbia.edu/tag/0G7V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 open Stacks.Cohomology.DerivedSectionsLeray
   (preimageSections homotopyPreimageSections derivedPreimageSections derivedPreimageSectionsUnit)
 
-variable (k : Type u) [Field k] (X : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- Restriction of scalars along `k ≅ Γ(Spec k, 𝒪)`, from `Γ(Spec k, 𝒪)`-modules to
 `k`-vector spaces. -/
 abbrev gammaRestrict :
-    ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace) ⥤ ModuleCat.{u} k :=
+    ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace) ⥤ ModuleCat.{u} k :=
   ModuleCat.restrictScalars.{u} (gammaSectionsInv k)
 
 /-- The derived sections over the base followed by restriction of scalars along
@@ -176,7 +178,7 @@ def homologyZeroGlobalSectionsOverNatIso :
     derivedGlobalSectionsOver X.hom ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0 ≅
       sectionsOverBase X.hom.toLRSHom.toShHom ⋙
         DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0 ⋙ gammaRestrict k :=
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0 ⋙ gammaRestrict k :=
   Functor.isoWhiskerRight (derivedGlobalSectionsOverIso k X)
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0) ≪≫
     Functor.associator _ _ _ ≪≫
@@ -360,7 +362,7 @@ theorem homLinearEquivDegreeZeroSections_comp (N N' N'' : DerivedCategory X.left
     homLinearEquivDegreeZeroSections k X N N'' (φ ≫ χ) =
       ((gammaRestrict k).map
         ((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+            (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase X.hom.toLRSHom.toShHom).map ((sheafHomOutOf k X N).map χ)))).hom
         (homLinearEquivDegreeZeroSections k X N N' φ) := by
   let : Linear k X.left.Modules := modulesLinear k X
@@ -375,12 +377,12 @@ theorem homLinearEquivDegreeZeroSections_comp (N N' N'' : DerivedCategory X.left
       ((homologyZeroGlobalSectionsOverIso k X (derivedSheafHomObj k X N N'')).inv.hom
         (((gammaRestrict k).map
           ((DerivedCategory.homologyFunctor
-              (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+              (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
             ((sectionsOverBase X.hom.toLRSHom.toShHom).map g))).hom x)))
   have hnat : (homologyZeroGlobalSectionsOverIso k X (derivedSheafHomObj k X N N'')).inv.hom
       (((gammaRestrict k).map
         ((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+            (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase X.hom.toLRSHom.toShHom).map g))).hom x) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
         ((derivedGlobalSectionsOver X.hom).map g)).hom
@@ -495,3 +497,4 @@ theorem homTranspose_spec (N N' : DerivedCategory X.left.Modules) (φ : N ⟶ N'
 end AlgebraicGeometry
 
 end
+end Stacks

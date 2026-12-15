@@ -40,9 +40,11 @@ enough to conclude on the whole fibre rather than only at its points.
 * [Stacks Project, Tag 083L](https://stacks.math.columbia.edu/tag/083L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 universe u v w x
 
@@ -113,3 +115,4 @@ theorem rTensor_eq_zero_of_isReduced_of_comap_mem_closure
 end Module
 
 end
+end Stacks

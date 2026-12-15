@@ -90,11 +90,12 @@ module universe is larger than the ring's, where the tensor product is the trans
 * [Stacks Project, Tag 0A7H](https://stacks.math.columbia.edu/tag/0A7H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 
 universe u v
@@ -154,7 +155,7 @@ theorem isInvertible_iff_scalarLift (R : Type u) [CommRing R]
     letI := derivedCategoryMonoidal.{u, v} R
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       (ULift.{v} R)).choose
-    IsInvertible K ↔ IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible K ↔ CategoryTheory.MonoidalCategory.IsInvertible
       ((StacksDraft.TorAmplitude.scalarLift.{u, v} (R := R)).mapDerivedCategory.obj K) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     (ULift.{v} R)).choose
@@ -268,7 +269,7 @@ private theorem local_criterion_native
     (Kloc : DerivedCategory (ModuleCat.{u} B))
     (hKloc : IsDualizingComplex Kloc) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-    IsGorensteinLocalRing B ↔ MonoidalCategory.IsInvertible Kloc := by
+    IsGorensteinLocalRing B ↔ CategoryTheory.MonoidalCategory.IsInvertible Kloc := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
   let U := (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B B)
   constructor
@@ -363,7 +364,7 @@ theorem isGorensteinLocalRing_iff_isInvertible_localization
     let B := Localization.AtPrime p
     letI := derivedCategoryMonoidal.{u, v} B
     IsGorensteinLocalRing B ↔
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((StacksDraft.PseudoCoherence.derivedExtensionScalars
           (algebraMap A B)).obj K) := by
   let B := Localization.AtPrime p
@@ -382,3 +383,4 @@ theorem isGorensteinLocalRing_iff_isInvertible_localization
 end Dualizing
 
 end
+end Stacks

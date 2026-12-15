@@ -49,31 +49,33 @@ that flatness at a point is preserved and reflected by flat base change
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The triple `P =` flat, `Q =` every morphism, `R =` flat and locally of finite
 presentation -/
 
 /-- The largest open of the source on which a morphism of schemes is flat: the interior of the
 set of points at which it is flat. -/
-def maximalFlatOpen {X Y : Scheme.{u}} (f : X ⟶ Y) : X.Opens :=
+def maximalFlatOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : X.Opens :=
   ⟨interior {x : X | IsFlatAt f.toLRSHom.toShHom x}, isOpen_interior⟩
 
 /-- Every morphism of schemes has a largest open of its source on which it is flat, namely
 `AlgebraicGeometry.maximalFlatOpen`. -/
-public theorem isGreatest_maximalFlatOpen {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    IsGreatest {W : X.Opens | Flat (W.ι ≫ f)} (maximalFlatOpen f) :=
+public theorem isGreatest_maximalFlatOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    IsGreatest {W : X.Opens | AlgebraicGeometry.Flat (W.ι ≫ f)} (maximalFlatOpen f) :=
   ⟨flat_of_subset_setOf_isFlatAt f _ interior_subset, fun W hW =>
     interior_maximal (fun _ hx => isFlatAt_of_flat_comp_ι f hW hx) W.isOpen⟩
 
 /-- A largest flat open of the source is contained in the pointwise flat locus and contains
 the interior of that locus. -/
-private theorem interior_subset_and_subset_of_isGreatest {X Y : Scheme.{u}} {f : X ⟶ Y}
-    {V : X.Opens} (hV : IsGreatest {W : X.Opens | Flat (W.ι ≫ f)} V) :
+private theorem interior_subset_and_subset_of_isGreatest {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    {V : X.Opens} (hV : IsGreatest {W : X.Opens | AlgebraicGeometry.Flat (W.ι ≫ f)} V) :
     interior {x : X | IsFlatAt f.toLRSHom.toShHom x} ⊆ V ∧
       (V : Set X) ⊆ {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
   ⟨hV.2 (isGreatest_maximalFlatOpen f).1, fun _ hx => isFlatAt_of_flat_comp_ι f hV.1 hx⟩
@@ -82,13 +84,13 @@ private theorem interior_subset_and_subset_of_isGreatest {X Y : Scheme.{u}} {f :
 and locally of finite presentation: for a cartesian square with such a base morphism `q`, the
 inverse image of the largest flat open of `f` is the largest flat open of the base change
 `f'`. -/
-public theorem isGreatest_preimage_of_isPullback {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y}
-    {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y} [Flat q] [LocallyOfFinitePresentation q]
+public theorem isGreatest_preimage_of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y} [AlgebraicGeometry.Flat q] [AlgebraicGeometry.LocallyOfFinitePresentation q]
     (hp : IsPullback p f' f q) {V : X.Opens}
-    (hV : IsGreatest {W : X.Opens | Flat (W.ι ≫ f)} V) :
-    IsGreatest {W' : X'.Opens | Flat (W'.ι ≫ f')} (p ⁻¹ᵁ V) := by
-  have : Flat p := MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip inferInstance
-  have : LocallyOfFinitePresentation p :=
+    (hV : IsGreatest {W : X.Opens | AlgebraicGeometry.Flat (W.ι ≫ f)} V) :
+    IsGreatest {W' : X'.Opens | AlgebraicGeometry.Flat (W'.ι ≫ f')} (p ⁻¹ᵁ V) := by
+  have : AlgebraicGeometry.Flat p := MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip inferInstance
   have hlocus : {x' : X' | IsFlatAt f'.toLRSHom.toShHom x'} =
       p ⁻¹' {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
@@ -104,7 +106,7 @@ public theorem isGreatest_preimage_of_isPullback {X Y X' Y' : Scheme.{u}} {f : X
 
 /-- The trivial property of morphisms of schemes is stable under base change. -/
 private theorem top_isStableUnderBaseChange :
-    (⊤ : MorphismProperty Scheme.{u}).IsStableUnderBaseChange :=
+    (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderBaseChange :=
   ⟨fun _ _ => trivial⟩
 
 /-- **Stacks Project, Tag 04LI.** Stacks Tag 04LH applies to `P =` flat, `Q =` every morphism
@@ -122,17 +124,17 @@ gives the base change compatibility. -/
   finite presentation, and a morphism whose largest flat open is not its flat locus; the base \
   change hypothesis uses Mathlib's UniversallyOpen.of_flat (01UA)"]
 public theorem flat_maximal_locus_warning :
-    ((fun _ _ q => Flat q ∧ LocallyOfFinitePresentation q : MorphismProperty Scheme.{u}) ≤ ⊤) ∧
-    (⊤ : MorphismProperty Scheme.{u}).IsStableUnderComposition ∧
-    (⊤ : MorphismProperty Scheme.{u}).IsStableUnderBaseChange ∧
-    (∀ {X Y : Scheme.{u}} (f : X ⟶ Y), ∃ V : X.Opens,
-      IsGreatest {W : X.Opens | Flat (W.ι ≫ f)} V) ∧
-    (∀ {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y},
-      Flat q → LocallyOfFinitePresentation q → IsPullback p f' f q → ∀ {V : X.Opens},
-        IsGreatest {W : X.Opens | Flat (W.ι ≫ f)} V →
-          IsGreatest {W' : X'.Opens | Flat (W'.ι ≫ f')} (p ⁻¹ᵁ V)) ∧
-    ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (W : X.Opens),
-      IsGreatest {V : X.Opens | Flat (V.ι ≫ f)} W ∧
+    ((fun _ _ q => AlgebraicGeometry.Flat q ∧ AlgebraicGeometry.LocallyOfFinitePresentation q : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ ⊤) ∧
+    (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderComposition ∧
+    (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderBaseChange ∧
+    (∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), ∃ V : X.Opens,
+      IsGreatest {W : X.Opens | AlgebraicGeometry.Flat (W.ι ≫ f)} V) ∧
+    (∀ {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y},
+      AlgebraicGeometry.Flat q → AlgebraicGeometry.LocallyOfFinitePresentation q → IsPullback p f' f q → ∀ {V : X.Opens},
+        IsGreatest {W : X.Opens | AlgebraicGeometry.Flat (W.ι ≫ f)} V →
+          IsGreatest {W' : X'.Opens | AlgebraicGeometry.Flat (W'.ι ≫ f')} (p ⁻¹ᵁ V)) ∧
+    ∃ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y) (W : X.Opens),
+      IsGreatest {V : X.Opens | AlgebraicGeometry.Flat (V.ι ≫ f)} W ∧
         (W.carrier : Set X) ⊂ {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
   ⟨fun _ _ _ _ => trivial, inferInstance, top_isStableUnderBaseChange,
     fun f => ⟨_, isGreatest_maximalFlatOpen f⟩,
@@ -142,20 +144,21 @@ public theorem flat_maximal_locus_warning :
 and target are flat and locally of finite presentation, and any morphism `g : U' ⟶ U`, the
 largest open of `U' ×_{g, U, t} R` on which `h = s ∘ pr₁` is flat is the inverse image of an open
 of `U'`. -/
-public theorem exists_open_with_preimage_maximalFlatOpen {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) {U' : Scheme.{u}} (g : U' ⟶ G.objects.left)
-    [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]
-    [Flat G.target.left] [LocallyOfFinitePresentation G.target.left] :
+public theorem exists_open_with_preimage_maximalFlatOpen {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}} (g : U' ⟶ G.objects.left)
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     ∃ W : U'.Opens,
       IsGreatest
         {V : (Limits.pullback g G.target.left).Opens |
-          Flat (V.ι ≫ Limits.pullback.snd g G.target.left ≫ G.source.left)}
+          AlgebraicGeometry.Flat (V.ι ≫ Limits.pullback.snd g G.target.left ≫ G.source.left)}
         ((Limits.pullback.fst g G.target.left) ⁻¹ᵁ W) := by
   have := top_isStableUnderBaseChange.{u}
-  exact exists_open_with_preimage_maximal_locus (@Flat.{u}) ⊤
-    (fun _ _ q => Flat q ∧ LocallyOfFinitePresentation q) (fun _ _ _ _ => trivial)
+  exact exists_open_with_preimage_maximal_locus (@AlgebraicGeometry.Flat.{u}) ⊤
+    (fun _ _ q => AlgebraicGeometry.Flat q ∧ AlgebraicGeometry.LocallyOfFinitePresentation q) (fun _ _ _ _ => trivial)
     (fun f _ => ⟨_, isGreatest_maximalFlatOpen f⟩)
     (fun _ ⟨_, _⟩ hp _ hV => isGreatest_preimage_of_isPullback hp hV)
     G g ⟨inferInstance, inferInstance⟩ ⟨inferInstance, inferInstance⟩ trivial
 
 end AlgebraicGeometry
+end Stacks

@@ -94,7 +94,7 @@ variable {M : Type*} [Category M] [MonoidalCategory M]
 the identity of the unit: it is the conjugate of the second factor by `c`. This is the degree-one
 case of `Stacks.EtaleCohomology.BrauerScheme.pointMap_natTensorPowEndConj`, stated with the
 objects as variables so that the naturality of the left unitor applies to it. -/
-lemma conj_leftUnitorTrans_hom {A B : M} (c : A ≅ B) (e : A ≅ A) :
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.conj_leftUnitorTrans_hom {A B : M} (c : A ≅ B) (e : A ≅ A) :
     ((λ_ A ≪≫ c).symm ≪≫ tensorIso (Iso.refl (𝟙_ M)) e ≪≫ (λ_ A ≪≫ c)).hom
       = c.inv ≫ e.hom ≫ c.hom := by
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, tensorIso_hom, Iso.refl_hom,
@@ -106,7 +106,7 @@ product of the conjugate of the first factor by `P` with the second factor, conj
 This is the induction step of
 `Stacks.EtaleCohomology.BrauerScheme.pointMap_natTensorPowEndConj`, stated with the objects as
 variables so that the interchange law applies to it. -/
-lemma conj_tensorIsoTrans_hom {A B D Z : M} (P : A ≅ B) (T : B ⊗ D ≅ Z) (e : A ≅ A) (d : D ≅ D) :
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.conj_tensorIsoTrans_hom {A B D Z : M} (P : A ≅ B) (T : B ⊗ D ≅ Z) (e : A ≅ A) (d : D ≅ D) :
     ((tensorIso P (Iso.refl D) ≪≫ T).symm ≪≫ tensorIso e d ≪≫
           (tensorIso P (Iso.refl D) ≪≫ T)).hom
       = T.inv ≫ ((P.symm ≪≫ e ≪≫ P).hom ⊗ₘ d.hom) ≫ T.hom := by
@@ -120,18 +120,18 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [MonoidalClosed C]
 
 /-- The inverse of the isomorphism of internal endomorphism monoids induced by an isomorphism of
 objects is the isomorphism induced by the inverse. -/
-lemma internalEndCongr_inv {X Y : C} (e : X ≅ Y) :
-    (internalEndCongr e).inv = (internalEndCongr e.symm).hom :=
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.internalEndCongr_inv {X Y : C} (e : X ≅ Y) :
+    (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).inv = (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e.symm).hom :=
   rfl
 
 /-- **Conjugating a morphism of internal endomorphism monoids by the isomorphism induced by an
 isomorphism `e : X ≅ Y` of objects conjugates the induced map on endomorphisms by `e`.** -/
-theorem pointMap_internalEndCongr_conj {X Y : C} (e : X ≅ Y)
-    (Θ : internalEnd X ⟶ internalEnd X) (h : Y ⟶ Y) :
-    pointMap ((internalEndCongr e).inv ≫ Θ ≫ (internalEndCongr e).hom) h
-      = e.inv ≫ pointMap Θ (e.hom ≫ h ≫ e.inv) ≫ e.hom := by
-  rw [pointMap_trans, pointMap_trans, internalEndCongr_inv, pointMap_internalEndCongr,
-    pointMap_internalEndCongr]
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.pointMap_internalEndCongr_conj {X Y : C} (e : X ≅ Y)
+    (Θ : Stacks.CategoryTheory.MonoidalClosed.internalEnd X ⟶ Stacks.CategoryTheory.MonoidalClosed.internalEnd X) (h : Y ⟶ Y) :
+    Stacks.CategoryTheory.MonoidalClosed.pointMap ((Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).inv ≫ Θ ≫ (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).hom) h
+      = e.inv ≫ Stacks.CategoryTheory.MonoidalClosed.pointMap Θ (e.hom ≫ h ≫ e.inv) ≫ e.hom := by
+  rw [Stacks.CategoryTheory.MonoidalClosed.pointMap_trans, Stacks.CategoryTheory.MonoidalClosed.pointMap_trans, Stacks.CategoryTheory.MonoidalClosed.internalEndCongr_inv, Stacks.CategoryTheory.MonoidalClosed.pointMap_internalEndCongr,
+    Stacks.CategoryTheory.MonoidalClosed.pointMap_internalEndCongr]
   rfl
 
 section Symmetric
@@ -141,10 +141,10 @@ variable [SymmetricCategory C]
 /-- **The external tensor product of endomorphisms, read on points**: the comparison
 `End X ⊗ End Y ⟶ End (X ⊗ Y)` carries the tensor product of the point of `f` and the point of `g`
 to the point of `f ⊗ₘ g`. -/
-theorem curry'_tensorHom_comp_tensorInternalEnd {X Y : C} (f : X ⟶ X) (g : Y ⟶ Y) :
-    (curry' f ⊗ₘ curry' g) ≫ tensorInternalEnd X Y = (λ_ (𝟙_ C)).hom ≫ curry' (f ⊗ₘ g) := by
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_tensorHom_comp_tensorInternalEnd {X Y : C} (f : X ⟶ X) (g : Y ⟶ Y) :
+    (curry' f ⊗ₘ curry' g) ≫ Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X Y = (λ_ (𝟙_ C)).hom ≫ curry' (f ⊗ₘ g) := by
   apply uncurry_injective
-  rw [uncurry_natural_left, uncurry_natural_left, uncurry_tensorInternalEnd,
+  rw [uncurry_natural_left, uncurry_natural_left, Stacks.CategoryTheory.MonoidalClosed.uncurry_tensorInternalEnd,
     tensorμ_natural_right_assoc, tensorHom_comp_tensorHom, whiskerLeft_curry'_ihom_ev_app,
     whiskerLeft_curry'_ihom_ev_app, ← tensorHom_comp_tensorHom, curry',
     uncurry_curry, tensor_right_unitality X Y]
@@ -152,27 +152,27 @@ theorem curry'_tensorHom_comp_tensorInternalEnd {X Y : C} (f : X ⟶ X) (g : Y �
 
 /-- **The point of a tensor product of endomorphisms**, in the form in which the comparison
 `End X ⊗ End Y ⟶ End (X ⊗ Y)` can be cancelled against its inverse. -/
-theorem curry'_tensorHom {X Y : C} (f : X ⟶ X) (g : Y ⟶ Y) :
-    curry' (f ⊗ₘ g) = (λ_ (𝟙_ C)).inv ≫ (curry' f ⊗ₘ curry' g) ≫ tensorInternalEnd X Y := by
-  rw [curry'_tensorHom_comp_tensorInternalEnd, Iso.inv_hom_id_assoc]
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_tensorHom {X Y : C} (f : X ⟶ X) (g : Y ⟶ Y) :
+    curry' (f ⊗ₘ g) = (λ_ (𝟙_ C)).inv ≫ (curry' f ⊗ₘ curry' g) ≫ Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X Y := by
+  rw [Stacks.CategoryTheory.MonoidalClosed.curry'_tensorHom_comp_tensorInternalEnd, Iso.inv_hom_id_assoc]
 
 /-- **A tensor product of morphisms of internal endomorphism monoids, conjugated through the
 comparison `End X ⊗ End Y ≅ End (X ⊗ Y)`, acts on a tensor product of endomorphisms
 factorwise.** -/
-theorem pointMap_tensorInternalEndIso_conj {X Y X' Y' : C}
-    [IsIso (tensorInternalEnd X Y)] [IsIso (tensorInternalEnd X' Y')]
-    (θ₁ : internalEnd X ⟶ internalEnd X') (θ₂ : internalEnd Y ⟶ internalEnd Y')
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.pointMap_tensorInternalEndIso_conj {X Y X' Y' : C}
+    [IsIso (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X Y)] [IsIso (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X' Y')]
+    (θ₁ : Stacks.CategoryTheory.MonoidalClosed.internalEnd X ⟶ Stacks.CategoryTheory.MonoidalClosed.internalEnd X') (θ₂ : Stacks.CategoryTheory.MonoidalClosed.internalEnd Y ⟶ Stacks.CategoryTheory.MonoidalClosed.internalEnd Y')
     (f : X ⟶ X) (g : Y ⟶ Y) :
-    pointMap ((tensorInternalEndIso X Y).inv ≫ (θ₁ ⊗ₘ θ₂) ≫ (tensorInternalEndIso X' Y').hom)
+    Stacks.CategoryTheory.MonoidalClosed.pointMap ((Stacks.CategoryTheory.MonoidalClosed.tensorInternalEndIso X Y).inv ≫ (θ₁ ⊗ₘ θ₂) ≫ (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEndIso X' Y').hom)
         (f ⊗ₘ g)
-      = pointMap θ₁ f ⊗ₘ pointMap θ₂ g := by
-  have hT : tensorInternalEnd X Y ≫ (tensorInternalEndIso X Y).inv.hom = 𝟙 _ :=
-    congrArg Mon.Hom.hom (tensorInternalEndIso X Y).hom_inv_id
+      = Stacks.CategoryTheory.MonoidalClosed.pointMap θ₁ f ⊗ₘ Stacks.CategoryTheory.MonoidalClosed.pointMap θ₂ g := by
+  have hT : Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X Y ≫ (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEndIso X Y).inv.hom = 𝟙 _ :=
+    congrArg Mon.Hom.hom (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEndIso X Y).hom_inv_id
   have hθ : (θ₁ ⊗ₘ θ₂).hom = θ₁.hom ⊗ₘ θ₂.hom := rfl
-  have hT' : (tensorInternalEndIso X' Y').hom.hom = tensorInternalEnd X' Y' := rfl
+  have hT' : (Stacks.CategoryTheory.MonoidalClosed.tensorInternalEndIso X' Y').hom.hom = Stacks.CategoryTheory.MonoidalClosed.tensorInternalEnd X' Y' := rfl
   apply curry'_injective
-  rw [curry'_pointMap, curry'_tensorHom f g,
-    curry'_tensorHom (pointMap θ₁ f) (pointMap θ₂ g), curry'_pointMap, curry'_pointMap]
+  rw [Stacks.CategoryTheory.MonoidalClosed.curry'_pointMap, Stacks.CategoryTheory.MonoidalClosed.curry'_tensorHom f g,
+    Stacks.CategoryTheory.MonoidalClosed.curry'_tensorHom (Stacks.CategoryTheory.MonoidalClosed.pointMap θ₁ f) (Stacks.CategoryTheory.MonoidalClosed.pointMap θ₂ g), Stacks.CategoryTheory.MonoidalClosed.curry'_pointMap, Stacks.CategoryTheory.MonoidalClosed.curry'_pointMap]
   simp only [Mon.comp_hom', Category.assoc]
   rw [reassoc_of% hT, hθ, hT', tensorHom_comp_tensorHom_assoc]
 
@@ -182,7 +182,7 @@ end CategoryTheory.MonoidalClosed
 
 namespace Stacks.EtaleCohomology.BrauerScheme
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 variable {S : Scheme.{u}}
@@ -203,13 +203,13 @@ theorem pointMap_endAlgebraTensorIso_conj {E F E' F' : ModuleSheaf S}
       (J := Opens.grothendieckTopology S) F')
     (θ₁ : endAlgebra E ⟶ endAlgebra E') (θ₂ : endAlgebra F ⟶ endAlgebra F')
     (f : E ⟶ E) (g : F ⟶ F) :
-    MonoidalClosed.pointMap
+    CategoryTheory.MonoidalClosed.pointMap
         ((endAlgebraTensorIso hE hF).inv ≫ (θ₁ ⊗ₘ θ₂) ≫ (endAlgebraTensorIso hE' hF').hom)
         (f ⊗ₘ g)
-      = MonoidalClosed.pointMap θ₁ f ⊗ₘ MonoidalClosed.pointMap θ₂ g :=
+      = CategoryTheory.MonoidalClosed.pointMap θ₁ f ⊗ₘ CategoryTheory.MonoidalClosed.pointMap θ₂ g :=
   let := isIso_tensorInternalEnd_of_isFiniteLocallyFree hE hF
   let := isIso_tensorInternalEnd_of_isFiniteLocallyFree hE' hF'
-  MonoidalClosed.pointMap_tensorInternalEndIso_conj θ₁ θ₂ f g
+  CategoryTheory.MonoidalClosed.pointMap_tensorInternalEndIso_conj θ₁ θ₂ f g
 
 /-- The tensor product of a **family** of endomorphisms of a sheaf of `𝒪_S`-modules `E`, as an
 endomorphism of the `m`-fold tensor power of `E`. `Stacks.TensorPowers.natTensorPow` adds its
@@ -252,18 +252,18 @@ theorem pointMap_natTensorPowEndConj {E : ModuleSheaf S}
       (J := Opens.grothendieckTopology S) E)
     (Ψ : endAlgebra E ≅ endAlgebra E) :
     ∀ (n : ℕ) (f : Fin (n + 1) → (E ⟶ E)),
-      MonoidalClosed.pointMap (natTensorPowEndConj hE Ψ n).hom (natTensorPowFam (n + 1) f)
-        = natTensorPowFam (n + 1) (fun j => MonoidalClosed.pointMap Ψ.hom (f j))
+      CategoryTheory.MonoidalClosed.pointMap (natTensorPowEndConj hE Ψ n).hom (natTensorPowFam (n + 1) f)
+        = natTensorPowFam (n + 1) (fun j => CategoryTheory.MonoidalClosed.pointMap Ψ.hom (f j))
   | 0, f => by
     have hconj : (natTensorPowEndConj hE Ψ 0).hom =
-        (MonoidalClosed.internalEndCongr (λ_ E).symm).inv ≫ Ψ.hom ≫
-          (MonoidalClosed.internalEndCongr (λ_ E).symm).hom :=
-      MonoidalClosed.conj_leftUnitorTrans_hom (MonoidalClosed.internalEndCongr (λ_ E).symm) Ψ
-    have h3 := MonoidalClosed.pointMap_internalEndCongr_conj (λ_ E).symm Ψ.hom
+        (CategoryTheory.MonoidalClosed.internalEndCongr (λ_ E).symm).inv ≫ Ψ.hom ≫
+          (CategoryTheory.MonoidalClosed.internalEndCongr (λ_ E).symm).hom :=
+      CategoryTheory.MonoidalClosed.conj_leftUnitorTrans_hom (CategoryTheory.MonoidalClosed.internalEndCongr (λ_ E).symm) Ψ
+    have h3 := CategoryTheory.MonoidalClosed.pointMap_internalEndCongr_conj (λ_ E).symm Ψ.hom
       (𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ f (Fin.last 0))
-    have key : MonoidalClosed.pointMap (natTensorPowEndConj hE Ψ 0).hom
+    have key : CategoryTheory.MonoidalClosed.pointMap (natTensorPowEndConj hE Ψ 0).hom
           (𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ f (Fin.last 0))
-        = 𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ MonoidalClosed.pointMap Ψ.hom (f (Fin.last 0)) := by
+        = 𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ CategoryTheory.MonoidalClosed.pointMap Ψ.hom (f (Fin.last 0)) := by
       rw [hconj]
       refine h3.trans ?_
       simp
@@ -273,7 +273,7 @@ theorem pointMap_natTensorPowEndConj {E : ModuleSheaf S}
         (endAlgebraTensorIso (isFiniteLocallyFree_natTensorPow hE n) hE).inv ≫
           ((natTensorPowEndConj hE Ψ n).hom ⊗ₘ Ψ.hom) ≫
           (endAlgebraTensorIso (isFiniteLocallyFree_natTensorPow hE n) hE).hom :=
-      MonoidalClosed.conj_tensorIsoTrans_hom (natTensorPowEndAlgebraIso hE n)
+      CategoryTheory.MonoidalClosed.conj_tensorIsoTrans_hom (natTensorPowEndAlgebraIso hE n)
         (endAlgebraTensorIso (isFiniteLocallyFree_natTensorPow hE n) hE)
         (natTensorPowCongr Ψ (n + 1)) Ψ
     have h2 := pointMap_endAlgebraTensorIso_conj (isFiniteLocallyFree_natTensorPow hE n) hE

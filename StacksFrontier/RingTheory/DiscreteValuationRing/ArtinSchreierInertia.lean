@@ -20,9 +20,11 @@ Let `A` be a discrete valuation ring with uniformizer `π`, perfect residue fiel
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section Reduction
 
@@ -34,7 +36,7 @@ variable {A K : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Fi
 theorem exists_eq_inv_pow_mul {π : A} (hπ : Irreducible π) (h : K) :
     ∃ (m : ℕ) (a : A), h = (algebraMap A K π)⁻¹ ^ m * algebraMap A K a := by
   obtain ⟨a, s, hs, rfl⟩ := IsFractionRing.div_surjective (A := A) h
-  obtain ⟨k, u, rfl⟩ := eq_unit_mul_pow_irreducible (nonZeroDivisors.ne_zero hs) hπ
+  obtain ⟨k, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible (nonZeroDivisors.ne_zero hs) hπ
   have hu : algebraMap A K (u : A) * algebraMap A K (↑u⁻¹ : A) = 1 := by
     rw [← map_mul, Units.mul_inv, map_one]
   have hu' : (algebraMap A K (u : A))⁻¹ = algebraMap A K (↑u⁻¹ : A) :=
@@ -57,7 +59,7 @@ theorem exists_eq_algebraMap_or_eq_inv_pow_mul_unit {π : A} (hπ : Irreducible 
   have hϖ := algebraMap_irreducible_ne_zero (K := K) hπ
   rcases eq_or_ne a 0 with rfl | ha
   · exact Or.inl ⟨0, by simp⟩
-  obtain ⟨k, v, rfl⟩ := eq_unit_mul_pow_irreducible ha hπ
+  obtain ⟨k, v, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible ha hπ
   rcases le_or_gt m k with hmk | hmk
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hmk
     refine Or.inl ⟨v * π ^ d, ?_⟩
@@ -97,7 +99,7 @@ theorem exists_artinSchreier_reduction_inv_pow_mul [PerfectField (IsLocalRing.Re
       obtain ⟨w, rfl⟩ := IsLocalRing.residue_surjective w'
       have hmem : a - w ^ p ∈ IsLocalRing.maximalIdeal A := by
         rw [← IsLocalRing.residue_eq_zero_iff, map_sub, map_pow, ← hw', frobenius_def, sub_self]
-      rw [(irreducible_iff_uniformizer π).1 hπ, Ideal.mem_span_singleton'] at hmem
+      rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hπ, Ideal.mem_span_singleton'] at hmem
       obtain ⟨b, hb⟩ := hmem
       obtain ⟨j, hj⟩ : ∃ j, p * m' = m' + j + 1 := by
         have : 2 * m' ≤ p * m' := Nat.mul_le_mul_right m' hp.out.two_le
@@ -121,7 +123,7 @@ theorem exists_artinSchreier_reduction_inv_pow_mul [PerfectField (IsLocalRing.Re
       · exact Or.inr ⟨n, u, hn, hpn, hu, by rw [key, hu', hadd]; ring⟩
     · exact ⟨0, Or.inr ⟨m, a, hm, hpm, ha, by simp [zero_pow hp0]⟩⟩
   · have hmem : a ∈ IsLocalRing.maximalIdeal A := (IsLocalRing.mem_maximalIdeal a).2 ha
-    rw [(irreducible_iff_uniformizer π).1 hπ, Ideal.mem_span_singleton'] at hmem
+    rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hπ, Ideal.mem_span_singleton'] at hmem
     obtain ⟨b, rfl⟩ := hmem
     obtain ⟨g, hg⟩ := ih (m - 1) (by omega) b
     have key : (algebraMap A K π)⁻¹ ^ m * algebraMap A K (b * π) =
@@ -161,7 +163,7 @@ private theorem isUnit_sub_pow_mul_aux {π : A} (hπ : Irreducible π) {u : A} (
   by_contra h
   have h1 : u - π ^ k * v ∈ IsLocalRing.maximalIdeal A := (IsLocalRing.mem_maximalIdeal _).2 h
   have h2 : π ^ k * v ∈ IsLocalRing.maximalIdeal A := by
-    rw [(irreducible_iff_uniformizer π).1 hπ]
+    rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hπ]
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hk
     exact Ideal.mem_span_singleton.2 ⟨π ^ k * v, by ring⟩
   have h3 := Ideal.add_mem _ h1 h2
@@ -203,7 +205,7 @@ theorem inv_pow_mul_ne_artinSchreier_add {π : A} (hπ : Irreducible π) {n : �
     field_simp at h
     linear_combination h
   rw [(IsFractionRing.injective A K).eq_iff, mul_comm, mul_comm _ c] at e1
-  have := unit_mul_pow_congr_pow hπ hπ hu.unit hc.unit (p * m) n e1
+  have := IsDiscreteValuationRing.unit_mul_pow_congr_pow hπ hπ hu.unit hc.unit (p * m) n e1
   exact hpn ⟨m, this.symm⟩
 
 end Reduction
@@ -225,7 +227,7 @@ theorem ringHom_apply_eq_of_pow_eq_self {L : Type*} [Field L] (p : ℕ) [Fact p.
 `y ^ p - y = a` has a root. -/
 theorem exists_pow_sub_self_eq {L : Type*} [Field L] [IsSepClosed L] (p : ℕ) [hp : Fact p.Prime]
     [CharP L p] (a : L) : ∃ y : L, y ^ p - y = a := by
-  open Polynomial in
+  open _root_.Polynomial in
   have hdeg : (X ^ p - X - C a : L[X]).natDegree = p := by
     rw [sub_sub, natDegree_sub_eq_left_of_natDegree_lt] <;>
       simp [hp.out.one_lt]
@@ -595,15 +597,15 @@ theorem exists_sub_eq_algebraMap_of_pow_card_sub_self (k : Type*) [Field k] [Fin
     rw [map_sub, map_pow] at this
     rw [hn, sub_pow_char_pow, ← hn]
     linear_combination this
-  open Polynomial in
+  open _root_.Polynomial in
   have hroots : (X ^ Fintype.card k - X : k[X]).roots = Finset.univ.val :=
     FiniteField.roots_X_pow_card_sub_X k
-  open Polynomial in
+  open _root_.Polynomial in
   have hmap := roots_map_of_injective_of_card_eq_natDegree e.injective
     (p := (X ^ Fintype.card k - X : k[X])) (by
       rw [hroots, ← Finset.card_def, Finset.card_univ,
         Polynomial.natDegree_X_pow_sub_X Fintype.one_lt_card])
-  open Polynomial in
+  open _root_.Polynomial in
   have hmem : σ t - t ∈ ((X ^ Fintype.card k - X : k[X]).map e).roots := by
     rw [mem_roots ((Polynomial.map_ne_zero_iff e.injective).2
       (Polynomial.X_pow_sub_X_ne_zero Fintype.one_lt_card))]
@@ -817,3 +819,4 @@ theorem exists_forall_exists_mem_inertia_isUnit_smul_sub_one [IsSepClosure K L]
 end Galois
 
 end IsDiscreteValuationRing
+end Stacks

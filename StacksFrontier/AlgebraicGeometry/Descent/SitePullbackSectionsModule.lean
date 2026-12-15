@@ -48,10 +48,11 @@ the ones built on this presheaf.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +60,7 @@ namespace AlgebraicGeometry
 
 /-- The presheaf of abelian groups of Stacks 03DS, restricted along a functor from a site of
 `S`-schemes. -/
-noncomputable abbrev sitePullbackSectionsPresheaf (S : Scheme.{u}) (F : S.Modules)
+noncomputable abbrev sitePullbackSectionsPresheaf (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
   toOver.op ⋙ (quasiCoherentPresheafConstruction S F).functor
@@ -68,7 +69,7 @@ noncomputable abbrev sitePullbackSectionsPresheaf (S : Scheme.{u}) (F : S.Module
 module over the global functions of that object, by transport along the prescribed isomorphism
 with the global sections of a pullback. -/
 @[instance_reducible]
-noncomputable def sitePullbackSectionsModule (S : Scheme.{u}) (F : S.Modules)
+noncomputable def sitePullbackSectionsModule (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) (X : Cᵒᵖ) :
     Module ((Stacks.Sites.structurePresheaf S toOver).obj X)
       ((sitePullbackSectionsPresheaf S F toOver).obj X) := by
@@ -80,7 +81,7 @@ noncomputable def sitePullbackSectionsModule (S : Scheme.{u}) (F : S.Modules)
 /-- **The restriction maps of the presheaf of Stacks 03DS are semilinear.**  A restriction map of
 the presheaf of pullback sections carries the action of a global function to the action of its
 restriction. -/
-theorem sitePullbackSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
+theorem sitePullbackSectionsPresheaf_map_smul (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) {X Y : Cᵒᵖ}
     (f : X ⟶ Y) (r : (Stacks.Sites.structurePresheaf S toOver).obj X)
     (m : (sitePullbackSectionsPresheaf S F toOver).obj X) :
@@ -106,7 +107,7 @@ theorem sitePullbackSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
       ((sitePullbackSectionsPresheaf S F toOver).obj Y)
     exact sitePullbackSectionsModule S F toOver Y
   let : Module ((Stacks.Sites.structurePresheaf S toOver).obj Y)
-      (Γ((Scheme.Modules.pullback TY.unop.hom).obj F, ⊤)) := by
+      (Γ((AlgebraicGeometry.Scheme.Modules.pullback TY.unop.hom).obj F, ⊤)) := by
     change Module Γ(TY.unop.left, ⊤) _
     infer_instance
   have hmap (z : Q.functor.obj TX) :
@@ -135,7 +136,7 @@ theorem sitePullbackSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
 /-- **The pullback-sections presheaf as a presheaf of modules.**  For a module
 `F` on `S` and a site of `S`-schemes, the presheaf `T ↦ Γ(T, T.hom⁺ F)` is a presheaf of modules
 over the presheaf of rings `T ↦ Γ(T, 𝒪_T)`. -/
-noncomputable def sitePullbackSectionsPresheafOfModules (S : Scheme.{u}) (F : S.Modules)
+noncomputable def sitePullbackSectionsPresheafOfModules (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     PresheafOfModules.{u} (Stacks.Sites.structurePresheaf S toOver) :=
   letI : ∀ X, Module ((Stacks.Sites.structurePresheaf S toOver).obj X)
@@ -147,7 +148,7 @@ noncomputable def sitePullbackSectionsPresheafOfModules (S : Scheme.{u}) (F : S.
 /-- The presheaf of abelian groups underlying
 `AlgebraicGeometry.sitePullbackSectionsPresheafOfModules` is the presheaf of Stacks 03DS. -/
 @[simp]
-theorem sitePullbackSectionsPresheafOfModules_presheaf (S : Scheme.{u}) (F : S.Modules)
+theorem sitePullbackSectionsPresheafOfModules_presheaf (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     (sitePullbackSectionsPresheafOfModules S F toOver).presheaf =
       sitePullbackSectionsPresheaf S F toOver :=
@@ -155,7 +156,7 @@ theorem sitePullbackSectionsPresheafOfModules_presheaf (S : Scheme.{u}) (F : S.M
 
 /-- For a quasi-coherent `F`, `AlgebraicGeometry.sitePullbackSectionsPresheafOfModules` is the
 presheaf of modules `AlgebraicGeometry.quasiCoherentSectionsPresheafOfModules`. -/
-theorem quasiCoherentSectionsPresheafOfModules_eq (S : Scheme.{u}) (F : S.Modules)
+theorem quasiCoherentSectionsPresheafOfModules_eq (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     quasiCoherentSectionsPresheafOfModules S F toOver =
       sitePullbackSectionsPresheafOfModules S F toOver :=
@@ -163,7 +164,7 @@ theorem quasiCoherentSectionsPresheafOfModules_eq (S : Scheme.{u}) (F : S.Module
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pullback-sections presheaf of modules on the big fppf site, for an arbitrary
 module.**  For a module `F` on `S`, the presheaf on the big fppf category of `S`-schemes sending
@@ -184,3 +185,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

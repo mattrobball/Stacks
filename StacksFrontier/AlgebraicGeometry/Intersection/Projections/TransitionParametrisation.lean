@@ -73,9 +73,11 @@ normalising `f'(w) = 1`.
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -314,3 +316,4 @@ end Coefficients
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

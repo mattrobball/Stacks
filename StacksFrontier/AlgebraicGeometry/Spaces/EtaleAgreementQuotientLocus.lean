@@ -28,17 +28,19 @@ subspace of `Z` on which `α` and `β` agree.
   is contained in it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The union of all open sets `W` of points of `Z` such that `α` and `β` agree on the subspace
@@ -142,3 +144,4 @@ theorem le_agreementOpenSubspace (hZ : IsAlgebraicSpace B S hS Z) {α β : Z ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

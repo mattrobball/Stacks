@@ -61,6 +61,7 @@ positive degrees (`Stacks.Cohomology.Cech.exactAt_cechComplex_of_isLocalizedModu
 * [Stacks Project, Tag 03F9](https://stacks.math.columbia.edu/tag/03F9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,8 +73,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
-open TopologicalSpace Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open _root_.TopologicalSpace Simplicial
 
 universe u
 
@@ -455,3 +456,6 @@ theorem vanishingOnLevels07Q9_crisModuleInverseImage_of_isQuasiCoherentCrystal
 end SmallSite
 
 end Crystalline.GlobalCrystallineSituation
+end
+end
+end Stacks

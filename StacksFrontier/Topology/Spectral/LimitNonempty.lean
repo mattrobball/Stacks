@@ -31,6 +31,7 @@ in the constructible topology of `F.obj i`, has a point in its limit; in particu
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u v
@@ -85,7 +86,7 @@ theorem isClosed_setOf_map_eq {j i : I} (a : j ⟶ i) :
     IsClosed { x : ConstructibleFamily F |
       WithConstructibleTopology.map (F.map a) (x j) = x i } := by
   have := hF.spectral_obj i
-  exact isClosed_eq ((hF.spectral_map a).continuous_withConstructibleTopology.comp
+  exact isClosed_eq ((IsSpectralMap.continuous_withConstructibleTopology (hF.spectral_map a)).comp
     (continuous_apply_constructibleFamily (F := F) j)) (continuous_apply_constructibleFamily i)
 
 omit hF in
@@ -173,3 +174,4 @@ theorem nonempty_limitSet [IsCofiltered I] (hX_ne : ∀ i, Nonempty (F.obj i)) :
     fun {_ _} _ ↦ Set.subset_univ _).mono (Set.sep_subset _ _)
 
 end SpectralLimits
+end Stacks

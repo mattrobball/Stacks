@@ -22,15 +22,17 @@ an affine open neighbourhood of the point, which is the setting of [Stacks, Tag 
   `AlgebraicGeometry.strictHenselizationToOpen_ι` its defining equation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
   (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U)
 
 include hU in
@@ -53,13 +55,13 @@ include hU in
 theorem range_strictHenselizationToBase_subset :
     Set.range (strictHenselizationToBase B S hS s) ⊆ Set.range U.ι := by
   rintro _ ⟨x, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact strictHenselizationToBase_mem B S hS s U hU x
 
 /-- The canonical morphism from the strict henselization at `s` factors through any open
 subscheme containing the image of `s`. -/
 def strictHenselizationToOpen : strictHenselization B S hS s ⟶ U :=
-  IsOpenImmersion.lift U.ι (strictHenselizationToBase B S hS s)
+  AlgebraicGeometry.IsOpenImmersion.lift U.ι (strictHenselizationToBase B S hS s)
     (range_strictHenselizationToBase_subset B S hS s U hU)
 
 /-- The factorization `strictHenselizationToOpen` composed with the inclusion of `U` is the
@@ -67,8 +69,9 @@ canonical morphism from the strict henselization to `S`. -/
 @[reassoc (attr := simp)]
 theorem strictHenselizationToOpen_ι :
     strictHenselizationToOpen B S hS s U hU ≫ U.ι = strictHenselizationToBase B S hS s :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

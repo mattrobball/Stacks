@@ -30,7 +30,7 @@ on `RΓ(S, R(p_Y)_* (i_* K))` is the one on `RΓ(S, R(p_Z)_* K)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
@@ -100,16 +100,16 @@ theorem perfectDerivedTrace_derivedTwistEndo_directImage_eq [IsIntegralHom i]
       ((etaleModuleGlobalSections.{u, r} Λ S).rightDerivedFunctorPlus.obj
         ((etaleModuleDirectImage.{u, r} Λ pZ).rightDerivedFunctorPlus.obj
           (DerivedCategory.Plus.Q.obj K'))))) :
-    perfectDerivedTrace Λ ⟨_, hK⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hK⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ πY) (etaleModuleDirectImage.{u, r} Λ pY)
         (etaleModuleGlobalSections.{u, r} Λ S)
         (etaleModuleDirectImageComp.{u, r} Λ πY pY pY hY)
         ((etaleModuleDirectImage.{u, r} Λ i).mapCochainComplexPlus.obj K')
         ((etaleModuleDirectImage.{u, r} Λ i).mapCochainComplexPlus.map τ' ≫
-          Functor.twistTransferMap (etaleModuleDirectImage.{u, r} Λ πY)
+          CategoryTheory.Functor.twistTransferMap (etaleModuleDirectImage.{u, r} Λ πY)
             (etaleModuleDirectImage.{u, r} Λ πZ) (etaleModuleDirectImage.{u, r} Λ i)
             (directImageTwistTransfer Λ i πZ πY e₁) K'))) =
-      perfectDerivedTrace Λ ⟨_, hK'⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace Λ ⟨_, hK'⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ πZ) (etaleModuleDirectImage.{u, r} Λ pZ)
         (etaleModuleGlobalSections.{u, r} Λ S)
         (etaleModuleDirectImageComp.{u, r} Λ πZ pZ pZ hZ) K' τ')) := by
@@ -118,7 +118,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_directImage_eq [IsIntegralHom i]
     ((exactFunctor_iff _).1 hex).1
   have : PreservesFiniteColimits (etaleModuleDirectImage.{u, r} Λ i) :=
     ((exactFunctor_iff _).1 hex).2
-  exact Functor.perfectDerivedTrace_derivedTwistEndo_map_eq _ _ _ _ _ _
+  exact CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_map_eq _ _ _ _ _ _
     (etaleModuleDirectImageComp.{u, r} Λ πY pY pY hY)
     (etaleModuleDirectImageComp.{u, r} Λ πZ pZ pZ hZ)
     (etaleModuleDirectImageComp.{u, r} Λ i pY pZ e₂) _

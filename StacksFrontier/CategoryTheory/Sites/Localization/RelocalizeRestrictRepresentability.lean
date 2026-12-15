@@ -28,7 +28,8 @@ about `F|_V` used to descend schemes along base changes:
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
@@ -89,3 +90,4 @@ theorem isRepresentable_relocalizeRestrict_iff_prod {U V : C} (f : V ⟶ U)
     exact Functor.IsRepresentable.mk' e.symm
 
 end CategoryTheory.OverShriek
+end Stacks

@@ -63,15 +63,17 @@ hypotheses that mention it, as in `StacksFrontier/AlgebraicGeometry/Stacks/Reduc
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The subset of a chart `U` of an algebraic stack `𝒳` lying over a set `T` of points of `𝒳`:
 the preimage of `T` under the chart map on points
@@ -173,7 +175,7 @@ def chartVanishingIdeal (𝒳 : AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver 
     (a : schemeStack.{u, w} B S hS U ⟶ 𝒳) (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) :
     ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨chartPointSet B S hS 𝒳 U a T, isClosed_chartPointSet B S hS 𝒳 U a T hT⟩
 
 /-- The support of `AlgebraicGeometry.Stack.chartVanishingIdeal` is the part of the chart lying
@@ -184,7 +186,7 @@ theorem coe_support_chartVanishingIdeal (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) :
     ((chartVanishingIdeal B S hS 𝒳 U a T hT).support :
       Set ((BigFppfOver.toScheme B S hS).obj U)) = chartPointSet B S hS 𝒳 U a T :=
-  Scheme.IdealSheafData.coe_support_vanishingIdeal _
+  AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
 
 /-- The reduced induced closed subscheme of a chart `U` on the part of `U` lying over a closed
 set `T` of points of `𝒳`, as a subobject of `U`. -/
@@ -212,8 +214,8 @@ theorem isReduced_chartReducedSubscheme (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (U : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) :
-    IsReduced (Subobject.underlying.obj (chartReducedSubscheme B S hS 𝒳 U a T hT)) :=
-  ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => IsReduced Z)
+    AlgebraicGeometry.IsReduced (Subobject.underlying.obj (chartReducedSubscheme B S hS 𝒳 U a T hT)) :=
+  ObjectProperty.prop_of_iso (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (Subobject.underlyingIso (chartVanishingIdeal B S hS 𝒳 U a T hT).subschemeι).symm
     (Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _)
 
@@ -232,8 +234,8 @@ theorem pullback_subobject_chartReducedSubscheme_eq_of_pointsMap_eq
     (U R : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) (s t : R ⟶ U)
-    (hs : Smooth ((BigFppfOver.toScheme B S hS).map s))
-    (ht : Smooth ((BigFppfOver.toScheme B S hS).map t))
+    (hs : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map s))
+    (ht : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t))
     (hpts : AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS s ≫ a) =
       AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS t ≫ a)) :
     (Subobject.pullback ((BigFppfOver.toScheme B S hS).map s)).obj
@@ -248,7 +250,7 @@ theorem pullback_subobject_chartReducedSubscheme_eq_of_pointsMap_eq
       ((chartVanishingIdeal B S hS 𝒳 U a T hT).comap
         ((BigFppfOver.toScheme B S hS).map t)).support := by
     refine Closeds.ext ?_
-    rw [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     change ((BigFppfOver.toScheme B S hS).map s).base ⁻¹'
         ((chartVanishingIdeal B S hS 𝒳 U a T hT).support : Set _) =
       ((BigFppfOver.toScheme B S hS).map t).base ⁻¹'
@@ -272,8 +274,8 @@ theorem pullback_subobject_chartReducedSubscheme_eq (𝒳 : AlgebraicStacks.{u, 
     (U R : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) (s t : R ⟶ U)
-    (hs : Smooth ((BigFppfOver.toScheme B S hS).map s))
-    (ht : Smooth ((BigFppfOver.toScheme B S hS).map t))
+    (hs : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map s))
+    (ht : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t))
     (η : schemeStackMap.{u, w} B S hS s ≫ a ⟶ schemeStackMap.{u, w} B S hS t ≫ a) :
     (Subobject.pullback ((BigFppfOver.toScheme B S hS).map s)).obj
         (chartReducedSubscheme B S hS 𝒳 U a T hT) =
@@ -285,3 +287,4 @@ theorem pullback_subobject_chartReducedSubscheme_eq (𝒳 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

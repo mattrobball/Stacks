@@ -73,20 +73,22 @@ whose associated module is the pullback along the chart.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pulling back a function on an open `U` along the restriction `f ∣_ U` kills it exactly when
 `f.app U` does, the function being read on `U` as a scheme through
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
-theorem morphismRestrict_appTop_topIso_inv_eq_zero_iff {Y T : Scheme.{u}} (f : Y ⟶ T)
+theorem morphismRestrict_appTop_topIso_inv_eq_zero_iff {Y T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ T)
     (U : T.Opens) (s : Γ(T, U)) :
     (f ∣_ U).appTop (U.topIso.inv s) = 0 ↔ f.app U s = 0 := by
   have h := resLE_appTop_comp_topIso_hom f (V := U) (le_refl (f ⁻¹ᵁ U))
-  rw [Scheme.Hom.resLE_eq_morphismRestrict, ← Scheme.Hom.app_eq_appLE] at h
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict, ← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] at h
   have h' := ConcreteCategory.congr_hom h (U.topIso.inv s)
   simp only [CommRingCat.comp_apply, Iso.inv_hom_id_apply] at h'
   rw [← h']
@@ -94,7 +96,7 @@ theorem morphismRestrict_appTop_topIso_inv_eq_zero_iff {Y T : Scheme.{u}} (f : Y
     (ConcreteCategory.bijective_of_isIso (f ⁻¹ᵁ U).topIso.hom).1).symm
 
 /-- The same, for any morphism identified with `f ∣_ U` by an isomorphism of its source. -/
-theorem appTop_topIso_inv_eq_zero_iff_of_iso {P Y T : Scheme.{u}} (f : Y ⟶ T) (U : T.Opens)
+theorem appTop_topIso_inv_eq_zero_iff_of_iso {P Y T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ T) (U : T.Opens)
     (h : P ⟶ U.toScheme) (e : P ≅ f ⁻¹ᵁ U) (he : e.hom ≫ (f ∣_ U) = h) (s : Γ(T, U)) :
     h.appTop (U.topIso.inv s) = 0 ↔ f.app U s = 0 := by
   subst he
@@ -106,8 +108,9 @@ theorem appTop_topIso_inv_eq_zero_iff_of_iso {P Y T : Scheme.{u}} (f : Y ⟶ T) 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 section Chart
@@ -164,7 +167,7 @@ theorem app_eq_zero_iff_chartSectionsRingHom_mem_definingIdealAt
   have hsq' : IsPullback ((BigFppfOver.toScheme B S hS).map l)
       ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd (openChartOfComparison B S hS X A V).obj.hom)) f V.ι := hsq
-  let e := hsq'.isoIsPullback _ _ (isPullback_morphismRestrict f V).flip
+  let e := hsq'.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
   have he : e.hom ≫ (f ∣_ V) = (BigFppfOver.toScheme B S hS).map
       (Z.property.2.rep.snd (openChartOfComparison B S hS X A V).obj.hom) :=
     hsq'.isoIsPullback_hom_snd _ _ _
@@ -307,7 +310,7 @@ pullback along the chart.**  This is the counit of Stacks 03DX (2) at the chart'
 reindexing along the comparison of the two small étale sites of the chart, and Equation 03LW for
 the structure morphism of the chart. -/
 def representedAssociatedChartSchemeModuleIso
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     (representedAssociatedModuleFunctor B S hS (chartFppfObject B S hS X A)).obj
         (chartSchemeModule B S hS X M hM A) ≅
       (modulePullback B S hS (chartToSpace B S hS X A)).obj M :=
@@ -394,3 +397,4 @@ def modulePullbackBlowUpAtlasExceptionalIdealIso :
 end Blowup
 
 end AlgebraicGeometry.Space
+end Stacks

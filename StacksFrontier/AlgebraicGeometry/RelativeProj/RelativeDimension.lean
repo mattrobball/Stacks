@@ -129,8 +129,8 @@ chart does.** Every point of the base lies in an affine open, and the fibre ther
 the corresponding chart. -/
 theorem relativeDimension_toBase [LocallyOfFiniteType d.toBase]
     [∀ U : S.affineOpens, LocallyOfFiniteType (chartToOpen 𝒜 U (d.base U))] (e : ℕ)
-    (h : ∀ U : S.affineOpens, RelativeDimension (chartToOpen 𝒜 U (d.base U)) e) :
-    RelativeDimension d.toBase e := by
+    (h : ∀ U : S.affineOpens, AlgebraicGeometry.RelativeDimension (chartToOpen 𝒜 U (d.base U)) e) :
+    AlgebraicGeometry.RelativeDimension d.toBase e := by
   intro y hy
   obtain ⟨U, hU⟩ : ∃ U : S.affineOpens, y ∈ (U : S.Opens) := by
     have : y ∈ (⊤ : S.Opens) := trivial

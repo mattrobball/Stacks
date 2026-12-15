@@ -56,7 +56,7 @@ with no input beyond `f`, which is the hypothesis shape of Tag 06YJ.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.KFlatDerivedPullback
 
@@ -102,7 +102,7 @@ theorem isIso_derivedPullbackComparison_app_of_kFlat
     IsIso ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Y))
         (ComplexShape.up ℤ)).obj K)) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (IsKFlat Y) (hasResolutions_isKFlat Y)
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy f)

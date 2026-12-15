@@ -123,13 +123,13 @@ exact with `X₂` injective and `R ⁿ F(X₃) = 0`, then `R ⁿ⁺¹ F(X₁) = 
 its source is. -/
 theorem isZero_rightDerivedPlus_succ_of_injective (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (hinj : Injective S.X₂) (n : ℕ)
-    (h : IsZero ((F.rightDerivedPlus ((n : ℕ) : ℤ)).obj S.X₃)) :
-    IsZero ((F.rightDerivedPlus ((n + 1 : ℕ) : ℤ)).obj S.X₁) := by
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus F ((n : ℕ) : ℤ))).obj S.X₃)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F ((n + 1 : ℕ) : ℤ))).obj S.X₁) := by
   let Δ := Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor F
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure F)
     (Stacks.DerivedIndexing.canonicalδ F) (fun _ _ ↦ rfl)
-  have hJ : IsZero ((F.rightDerivedPlus ((n + 1 : ℕ) : ℤ)).obj S.X₂) :=
-    Functor.isZero_rightDerivedPlus_obj_injective F ((n + 1 : ℕ) : ℤ)
+  have hJ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F ((n + 1 : ℕ) : ℤ))).obj S.X₂) :=
+    CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F ((n + 1 : ℕ) : ℤ)
       (by exact_mod_cast Nat.succ_ne_zero n) S.X₂
   have h1 : (Δ.functor (n + 1)).map S.f = 0 := hJ.eq_of_tgt _ _
   have hepi : Epi (Δ.δ hS n) := Δ.epi_δ_of_map_f_eq_zero hS n h1

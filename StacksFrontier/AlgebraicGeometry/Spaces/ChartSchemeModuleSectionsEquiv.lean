@@ -47,15 +47,17 @@ their composite.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The sections of the chart restriction over a Zariski open of the chart's scheme are the
@@ -67,7 +69,7 @@ This is `AlgebraicGeometry.Space.chartSectionsLinearEquiv` preceded by the compo
 `AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule`, which is what carries the consumers'
 spelling of the chart restriction to the three-pushforward spelling the former is stated at. -/
 noncomputable def chartSchemeModuleSectionsLinearEquiv (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj)
     (W : (chartScheme A).Opens) :
     (chartSchemeModule B S hS X M hM A).val.obj (op W)
       ≃ₗ[(chartScheme A).ringCatSheaf.obj.obj (op W)]
@@ -86,3 +88,4 @@ noncomputable def chartSchemeModuleSectionsLinearEquiv (M : Modules.{u, u} B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

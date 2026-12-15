@@ -65,11 +65,12 @@ module documentation of `StacksFrontier.RingTheory.Dualizing.RelativeUniquenessM
 chain level.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -191,3 +192,4 @@ theorem nonempty_iso_of_isRelativeDualizingComplex_mixed_of_isPerfect (R A : Typ
 end Dualizing
 
 end
+end Stacks

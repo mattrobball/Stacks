@@ -41,9 +41,10 @@ stages `Spec (A ⧸ I)`, `Spec (C ⧸ IC)` of the two formal spectra.
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -133,8 +134,9 @@ theorem isRigEtale_of_etale_quotientMap (hA : TopologicalRing.IsAdic A)
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   [IsLinearTopology C C]
@@ -164,18 +166,19 @@ theorem etale_quotientMap_of_isRepresentableEtale_formalSpectrumMap
   set k := (BigAffineFppf.inclusion B S hS).map
     (f.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map f.toRingHom), hKw⟩ hIK)
   have hleft : IsPullback (sheafifiedYonedaObjIso B S hS _).hom ((uliftYoneda.{u + 1}).map k)
-      (G.map ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
+      (G.map ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
       (sheafifiedYonedaObjIso B S hS _).hom :=
     IsPullback.of_horiz_isIso ⟨(sheafifiedYonedaObjIso_naturality B S hS k).symm⟩
   have hpaste := hleft.paste_horiz (hsq.map G)
   have het2 : Space.IsEtaleULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).map k) := by
     rw [← hpaste.flip.isoPullback_hom_fst]
     exact isEtaleULift_precomp_iso B S hS hpaste.flip.isoPullback _ (hprop _ _)
-  exact HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.Etale (Spec.map (CommRingCat.ofHom
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
+    (show AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from
       (Space.isEtaleULift_uliftYoneda_map_iff B S hS k).mp het2)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

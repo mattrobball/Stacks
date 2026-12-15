@@ -38,11 +38,13 @@ a ringed site `X` is the case `R := X.ringSheaf`.
 
 public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -1037,7 +1039,7 @@ theorem exists_extension_of_acyclic_of_mono
   split_ifs <;> try lia
   simp_all only [MorphismProperty.monomorphisms.iff, ComplexShape.up_Rel,
     sub_add_cancel, forgetToGradedModule_obj_piece, HomologicalComplex.Hom.comm_assoc,
-    HomologicalComplex.eqToHom_comp_d, add_val, comp_val, PresheafOfModules.add_app,
+    HomologicalComplex.eqToHom_comp_d, _root_.SheafOfModules.add_val, _root_.SheafOfModules.comp_val, PresheafOfModules.add_app,
     PresheafOfModules.comp_app, ModuleCat.hom_add, ModuleCat.hom_comp, LinearMap.add_apply,
     LinearMap.coe_comp, Function.comp_apply]
   change (GradedModule.Hom.comp _ _).app n = _ at hnow
@@ -1126,3 +1128,4 @@ theorem exists_extension_of_acyclic_of_mono
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

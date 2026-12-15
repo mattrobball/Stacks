@@ -109,10 +109,11 @@ a single sheaf of modules, which is what the crystal transfer needs, and not as 
 * [Stacks Project, Tag 07IJ](https://stacks.math.columbia.edu/tag/07IJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -277,3 +278,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

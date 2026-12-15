@@ -62,14 +62,14 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {T W X Tb : Scheme.{u}} (i : T ⟶ W) (u :
 variable [IsClosedImmersion i]
   [PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)]
   [PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} (ZMod ℓ) ι)]
-  (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
+  (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
     ((etaleModuleRestriction.{u, 0} (ZMod ℓ) j).obj D) c)
-  (t : Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
+  (t : Abelian.Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
 
 /-- The **Gysin class** `ι_* u_! Λ_T ≅ j_! i_* Λ_T → D[c]` on `X̄` of a class
 `γ ∈ Ext^c_W(i_* Λ_T, j^{-1} D)`, through the adjunction `j_! ⊣ j^{-1}`. -/
 def stratumGysinClass :
-    Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ι).obj
+    Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ι).obj
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj (unitSheaf (X := T) ℓ)))
       D c :=
   (Ext.mk₀ ((etaleModuleExtensionByZeroDirectImageIso.{u, 0} (ZMod ℓ) i u j ι sq).inv.app
@@ -88,9 +88,9 @@ def unitSheafInverseImageIsoOfClosed :
 `Ext^N_X̄(Λ_X̄, D)` and the Gysin class of `γ`, `N' + c = N`:
 `z ↦ t (η ∘ ι_* z ∘ Γ)`, transported along `ι^{-1} Λ_X̄ ≅ Λ_T̄`. -/
 def stratumTrace :
-    Ext (unitSheaf (X := Tb) ℓ)
+    Abelian.Ext (unitSheaf (X := Tb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj (unitSheaf (X := T) ℓ)) N' →+ ZMod ℓ :=
-  Ext.transportTrace (Ext.gysinTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) ι)
+  CategoryTheory.Abelian.Ext.transportTrace (CategoryTheory.Abelian.Ext.gysinTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) ι)
       (unitSheaf (X := X) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj (unitSheaf (X := T) ℓ))
       D hN (stratumGysinClass i u j ι sq D γ) t)
@@ -104,18 +104,18 @@ and `H^q_c(T, G) = Ext^q_{T̄}(Λ_T̄, u_! G) = 0` for `q > N'`, duality on `X̄
 `t` holds if and only if duality on `T̄` at `u_! G` holds for the induced trace `stratumTrace` on
 `H^{N'}_c(T)`, `N' + c = N`. -/
 theorem isDualityPerfect_stratum_iff (G : EtaleModules.{u, 0} (ZMod ℓ) T)
-    (hpur : ∀ q, Function.Bijective (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+    (hpur : ∀ q, Function.Bijective (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ
         (rfl : q + c = q + c)))
     (hpur₀ : ∀ q, q < c →
-      Subsingleton (Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G)
+      Subsingleton (Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G)
         ((etaleModuleRestriction.{u, 0} (ZMod ℓ) j).obj D) q))
-    (hvan : ∀ q, N' < q → Subsingleton (Ext (unitSheaf (X := Tb) ℓ)
+    (hvan : ∀ q, N' < q → Subsingleton (Abelian.Ext (unitSheaf (X := Tb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj G) q)) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G)) ↔
-      Ext.IsDualityPerfect (unitSheaf (X := Tb) ℓ)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Tb) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj (unitSheaf (X := T) ℓ)) N'
         (stratumTrace i u j ι sq D hN γ t)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj G) := by
@@ -127,19 +127,19 @@ theorem isDualityPerfect_stratum_iff (G : EtaleModules.{u, 0} (ZMod ℓ) T)
   let adj := etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) ι
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} (ZMod ℓ) ι
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} (ZMod ℓ) ι
-  have h1 : Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (jS.obj (iS.obj G)) ↔
-      Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (ιS.obj (uS.obj G)) :=
-    ⟨Ext.isDualityPerfect_of_iso (e.app G), Ext.isDualityPerfect_of_iso (e.app G).symm⟩
-  refine h1.trans ((Ext.isDualityPerfect_obj_iff_gysinTrace adj (unitSheaf (X := X) ℓ)
+  have h1 : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (jS.obj (iS.obj G)) ↔
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (ιS.obj (uS.obj G)) :=
+    ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso (e.app G), CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso (e.app G).symm⟩
+  refine h1.trans ((CategoryTheory.Abelian.Ext.isDualityPerfect_obj_iff_gysinTrace adj (unitSheaf (X := X) ℓ)
     (uS.obj (unitSheaf (X := T) ℓ)) D hN (stratumGysinClass i u j ι sq D γ) t
     (uS.obj G) ?_ ?_ ?_).trans
-      (Ext.isDualityPerfect_transport_iff _ (unitSheafInverseImageIsoOfClosed ι) (Iso.refl _) _))
+      (CategoryTheory.Abelian.Ext.isDualityPerfect_transport_iff _ (unitSheafInverseImageIsoOfClosed ι) (Iso.refl _) _))
   · intro q
     have hU := Stacks.ExtAdjunction.mapExtAddHom_bijective
       (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) u) G (unitSheaf (X := T) ℓ) q
     rw [← Function.Bijective.of_comp_iff _ hU]
     let adjJ := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) j
-    have key : ∀ y' : Ext G (unitSheaf (X := T) ℓ) q,
+    have key : ∀ y' : Abelian.Ext G (unitSheaf (X := T) ℓ) q,
         ((y'.mapExactFunctor uS).mapExactFunctor ιS).comp (stratumGysinClass i u j ι sq D γ)
           (rfl : q + c = q + c) =
         (Ext.mk₀ (e.inv.app G)).comp (Stacks.ExtAdjunction.extMap adjJ (iS.obj G) D (q + c)
@@ -152,12 +152,12 @@ theorem isDualityPerfect_stratum_iff (G : EtaleModules.{u, 0} (ZMod ℓ) T)
         ← Stacks.ExtFunctorial.mapExactFunctor_comp_functor iS jS G q y',
         Stacks.ExtAdjunction.extMap_apply, Stacks.ExtAdjunction.extMap_apply,
         Ext.mapExactFunctor_comp, Ext.comp_assoc_of_third_deg_zero]
-    have hfun : ((fun y : Ext (uS.obj G) (uS.obj (unitSheaf (X := T) ℓ)) q =>
+    have hfun : ((fun y : Abelian.Ext (uS.obj G) (uS.obj (unitSheaf (X := T) ℓ)) q =>
         (y.mapExactFunctor ιS).comp (stratumGysinClass i u j ι sq D γ) (rfl : q + c = q + c)) ∘
           ⇑(uS.mapExtAddHom G (unitSheaf (X := T) ℓ) q)) =
         (fun y => (Ext.mk₀ (e.inv.app G)).comp y (zero_add _)) ∘
           ⇑(Stacks.ExtAdjunction.extMap adjJ (iS.obj G) D (q + c)) ∘
-          (fun y' : Ext G (unitSheaf (X := T) ℓ) q =>
+          (fun y' : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
             (y'.mapExactFunctor iS).comp γ (rfl : q + c = q + c)) := by
       funext y'
       exact key y'
@@ -186,14 +186,14 @@ omit [IsClosedImmersion i] in
 a purity class `γ` for `G`, `Ext^{m+c}_X̄(j_! i_* G, D) = Ext^{m+c}_W(i_* G, j^{-1} D) ≅
 Ext^m_T(G, Λ_T) = Ext^m_{T̄}(u_! G, u_! Λ_T)`, so it vanishes when the last group does. -/
 theorem subsingleton_ext_stratum (G : EtaleModules.{u, 0} (ZMod ℓ) T)
-    (hpur : ∀ q, Function.Bijective (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+    (hpur : ∀ q, Function.Bijective (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ
         (rfl : q + c = q + c)))
-    (m : ℕ) (h : Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj G)
+    (m : ℕ) (h : Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj G)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) u).obj (unitSheaf (X := T) ℓ)) m)) :
-    Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
+    Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G)) D (m + c)) := by
-  have h₁ : Subsingleton (Ext G (unitSheaf (X := T) ℓ) m) :=
+  have h₁ : Subsingleton (Abelian.Ext G (unitSheaf (X := T) ℓ) m) :=
     Function.Injective.subsingleton (Stacks.ExtAdjunction.mapExtAddHom_bijective
       (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) u) G (unitSheaf (X := T) ℓ) m).1
   have h₂ := Function.Surjective.subsingleton (hpur m).2

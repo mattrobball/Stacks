@@ -20,15 +20,17 @@ base changes of `W` to `Y` and `X'` over that of its base change to `X`.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pushout of a thickening and an affine morphism of algebraic spaces exists. -/
 theorem hasPushout_of_schemeChartLift (hlift : C1573.SchemeChartLiftProperty B S hS)
@@ -93,11 +95,11 @@ theorem pushout_isPullback_appTop_of_schemeChartLift (hlift : C1573.SchemeChartL
         change b.hom ≫ e.hom.hom = 𝟙 _ ≫ (pushout.inr i f).hom
         rw [Category.id_comp, ← heb]; rfl)
   have hqmS' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (qm ≫ e.hom.hom) :=
     MorphismProperty.RespectsIso.postcomp _ _ _ hqmS
   have hqmE' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (qm ≫ e.hom.hom) :=
     MorphismProperty.RespectsIso.postcomp _ _ _ hqmE
   exact isPullback_appTop_of_etale_of_charts B S hS hi hf A (IsPushout.of_hasPushout i f)
@@ -163,3 +165,4 @@ theorem pushout_isPullback_appTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

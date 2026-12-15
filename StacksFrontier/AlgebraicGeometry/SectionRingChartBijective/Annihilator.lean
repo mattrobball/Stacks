@@ -117,7 +117,7 @@ theorem resTop_globalSection_mul_smul {p q : ℕ} (u : powSections L p) (t : pow
     g • resTop (V) (globalSection X (natTensorPow L (p + q)) (mul u t)) = 0 := by
   have hcomm : globalSection X (natTensorPow L (p + q)) (mul u t)
       = (mulMap t p ≫ powCongr L (Nat.add_comm q p)).app ⊤ (globalSection X _ u) := by
-    rw [← mul_comm' t u, globalSection_comp, Scheme.Modules.Hom.comp_app]
+    rw [← GradedSections.mul_comm' t u, globalSection_comp, Scheme.Modules.Hom.comp_app]
     rfl
   rw [hcomm, resTop_app, ← Scheme.Modules.Hom.app_smul, hg, map_zero]
 

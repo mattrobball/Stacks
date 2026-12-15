@@ -122,6 +122,7 @@ algebra being flat and `ℤ[X] → ℤ` not. The same two witnesses serve `ind_e
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 /-! ### Rectification: a strict fibration from the per-stage presentations
@@ -703,7 +704,7 @@ products commute with colimits.
 
 section
 
-open Limits TensorProduct
+open Limits _root_.TensorProduct
 
 /-- Étale algebras are of finite presentation. -/
 private lemma etale_le_finitePresentation (R : CommRingCat.{u}) :
@@ -741,6 +742,7 @@ private lemma exists_lift {R : CommRingCat.{u}} {Λ : Under R} {E : ObjectProper
   simpa using congrArg (fun (φ : _ ⟶ Λ) ↦ φ.right.hom (MvPolynomial.X t)) hp
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **A filtered colimit of étale algebras over a filtered colimit of étale algebras.** Let
 `R → A → B` be ring maps. If `A` and `B` are filtered colimits of étale `R`-algebras, then `B` is
@@ -1120,9 +1122,10 @@ maps are stable under base change and under composition, so 07C3 applies.
 
 section
 
-open Limits TensorProduct
+open Limits _root_.TensorProduct
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- The morphism property of étale ring maps. -/
 def etale : MorphismProperty CommRingCat.{u} :=
@@ -1134,7 +1137,7 @@ def etale : MorphismProperty CommRingCat.{u} :=
 
 /-- The morphism `ofHom f` lies in `etale` if and only if the ring map `f` is étale. -/
 lemma etale_ofHom_iff {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) :
-    etale (ofHom f) ↔ f.Etale := .rfl
+    etale (_root_.CommRingCat.ofHom f) ↔ f.Etale := .rfl
 
 /-- The class of étale ring maps respects isomorphisms. -/
 instance : (etale.{u}).RespectsIso :=
@@ -1288,6 +1291,7 @@ private lemma ind_comp {X Y Z : CommRingCat.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
       (CommRingCat.etale.pushout_inl _ _ hf')
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **Ind-étaleness of an algebra is ind-étaleness of its structure map.** Being a filtered colimit
 of étale `R`-algebras, in the spelling `(CommAlgCat.etale R).ind` of Definition 04GQ, is being an
@@ -1365,3 +1369,4 @@ theorem ind_etale_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
 end CommAlgCat
 
 end
+end Stacks

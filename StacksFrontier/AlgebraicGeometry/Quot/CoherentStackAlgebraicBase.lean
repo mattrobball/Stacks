@@ -31,42 +31,45 @@ inputs being those of
 * [Stacks Project, Tag 07PX](https://stacks.math.columbia.edu/tag/07PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe z u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings of `Spec ℤ` are G-rings** (Stacks 07PX). -/
-theorem isGRing_stalk_terminal (s : ⊤_ Scheme.{u}) :
-    IsGRing ((⊤_ Scheme.{u}).presheaf.stalk s) := by
-  have : LocallyOfFiniteType (terminal.from (⊤_ Scheme.{u})) := by
-    rw [Subsingleton.elim (terminal.from (⊤_ Scheme.{u})) (𝟙 _)]
+theorem isGRing_stalk_terminal (s : ⊤_ AlgebraicGeometry.Scheme.{u}) :
+    IsGRing ((⊤_ AlgebraicGeometry.Scheme.{u}).presheaf.stalk s) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (⊤_ AlgebraicGeometry.Scheme.{u})) := by
+    rw [Subsingleton.elim (terminal.from (⊤_ AlgebraicGeometry.Scheme.{u})) (𝟙 _)]
     infer_instance
   exact isGRing_stalk_of_locallyOfFiniteType_terminal s
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 end Space
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 /-- **Stacks 07Y4 for `Coh_{X/V}` over `Spec ℤ`, `V` a scheme of the site locally of finite
 presentation over `ℤ`.** Granted the representability of the diagonal (Stacks 08W6), axiom [-1],
 the finiteness of tangent spaces (Stacks 08W8), the effectivity of formal objects (Stacks 08W9)
 and of square-zero systems (Flatness on Spaces, Theorem 0CXB), `Coh_{X/V}` is an algebraic
 stack. -/
-theorem isAlgebraicStack_coherentCFG_overIntegers (V : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom))
+theorem isAlgebraicStack_coherentCFG_overIntegers (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom))
     (eY : D.Y.obj ≅ yoneda.obj V)
     (hdiag : Stack.HasRepresentableDiagonal B _ hZ D.coherentCFG)
     (hsize : Stack.IsSizeBounded B _ hZ D.coherentCFG)
@@ -88,3 +91,4 @@ theorem isAlgebraicStack_coherentCFG_overIntegers (V : BigFppfOver B (⊤_ Schem
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -89,14 +89,16 @@ of unramified 1-morphisms of algebraic stacks.
 * [Stacks Project, Tag 0DUA](https://stacks.math.columbia.edu/tag/0DUA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.InertiaPullback
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] (pX : 𝒳 ⥤ 𝒞) (pY : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] (pX : 𝒳 ⥤ 𝒞) (pY : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
 
 /-- The objects of the 2-fibre product `𝒳 ×_𝒴 I_𝒴` of a functor `F : 𝒳 ⥤ 𝒴` and the projection
 `(y, α) ↦ y` of the inertia of `pY`: an object `x` of `𝒳`, an object `y` of `𝒴` with a vertical
@@ -120,7 +122,7 @@ theorem isHomLift_aut (c : Obj pX pY F) : pY.IsHomLift (𝟙 c.base) (aut c) := 
   have h₁ : pY.IsHomLift (𝟙 c.base) (isoY c).hom := c.vertical
   have hy : pY.obj c.y.obj = c.base := c.hy
   have h₃ : pY.IsHomLift (𝟙 c.base) c.y.auto.asIso.hom :=
-    IsHomLift.of_fac' pY _ _ hy hy (by rw [c.y.cond]; simp)
+    CategoryTheory.IsHomLift.of_fac' pY _ _ hy hy (by rw [c.y.cond]; simp)
   exact Functor.isHomLift_id_comp pY _ _ h₁ (Functor.isHomLift_id_comp pY _ _ h₃ inferInstance)
 
 /-- The automorphism carried by an object is natural along morphisms of `𝒳 ×_𝒴 I_𝒴`. -/
@@ -129,11 +131,11 @@ theorem aut_naturality {c' c : Obj pX pY F} (u : c' ⟶ c) :
   have hw : F.map u.a ≫ (isoY c).hom = (isoY c').hom ≫ u.b.hom := u.w
   have hcomm : u.b.hom ≫ c.y.auto.asIso.hom = c'.y.auto.asIso.hom ≫ u.b.hom := u.b.comm
   have hw' : (isoY c').inv ≫ F.map u.a = u.b.hom ≫ (isoY c).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, ← hw, Category.assoc, Iso.hom_inv_id,
-      Category.comp_id]
+    rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← hw, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id,
+      CategoryTheory.Category.comp_id]
   unfold aut
-  rw [Category.assoc, Category.assoc, hw', ← Category.assoc c'.y.auto.asIso.hom, ← hcomm,
-    Category.assoc, ← Category.assoc (isoY c').hom, ← hw, Category.assoc]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hw', ← CategoryTheory.Category.assoc c'.y.auto.asIso.hom, ← hcomm,
+    CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc (isoY c').hom, ← hw, CategoryTheory.Category.assoc]
 
 /-- An object `(x, (y, α), ψ)` of `𝒳 ×_𝒴 I_𝒴` *lifts its automorphism* when the automorphism
 `ψ ≫ α ≫ ψ⁻¹` of `F x` is the image of a vertical automorphism of `x`. -/
@@ -147,7 +149,7 @@ include hF
 its automorphism exactly when the automorphism of `c`, pulled back along the first component
 `u.a`, lifts: some vertical endomorphism `γ` of the first component of `c'` satisfies
 `F γ ≫ F u.a = F u.a ≫ aut c`. -/
-theorem liftsAut_iff_of_hom (hpY : pY.IsFiberedInGroupoids) {c' c : Obj pX pY F} (u : c' ⟶ c) :
+theorem liftsAut_iff_of_hom (hpY : (Functor.IsFiberedInGroupoids pY)) {c' c : Obj pX pY F} (u : c' ⟶ c) :
     LiftsAut c' ↔ ∃ γ : c'.x ⟶ c'.x, pX.IsHomLift (𝟙 c'.base) γ ∧
       F.map γ ≫ F.map u.a = F.map u.a ≫ aut c := by
   have hua : pX.IsHomLift u.hbase u.a := u.ha
@@ -157,23 +159,23 @@ theorem liftsAut_iff_of_hom (hpY : pY.IsFiberedInGroupoids) {c' c : Obj pX pY F}
     fun ⟨γ, hγ, hγeq⟩ => ⟨γ, hγ, ?_⟩⟩
   have _ : pY.IsHomLift (𝟙 c'.base) (F.map γ) := Functor.isHomLift_map_of_comp_eq hF _ γ
   have _ : pY.IsHomLift (𝟙 c'.base) (aut c') := isHomLift_aut c'
-  exact Functor.IsStronglyCartesian.ext pY u.hbase (F.map u.a) (𝟙 c'.base)
+  exact CategoryTheory.Functor.IsStronglyCartesian.ext pY u.hbase (F.map u.a) (𝟙 c'.base)
     (hγeq.trans (aut_naturality u).symm)
 
 /-- **Lifting is inherited along morphisms.** If `c` lifts its automorphism then so does every
 object of `𝒳 ×_𝒴 I_𝒴` mapping to `c`: pull the lift back along the first component of the
 morphism, which is cartesian. -/
-theorem liftsAut_of_hom (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+theorem liftsAut_of_hom (hpX : (Functor.IsFiberedInGroupoids pX)) (hpY : (Functor.IsFiberedInGroupoids pY))
     {c' c : Obj pX pY F} (u : c' ⟶ c) (h : LiftsAut c) : LiftsAut c' := by
   obtain ⟨β, hβ, hβeq⟩ := h
   have hua : pX.IsHomLift u.hbase u.a := u.ha
   have _ : pX.IsStronglyCartesian u.hbase u.a := hpX.isStronglyCartesian_homLift _ _
   have _ : pX.IsHomLift u.hbase (u.a ≫ β) := by
     simpa using (inferInstance : pX.IsHomLift (u.hbase ≫ 𝟙 c.base) (u.a ≫ β))
-  let β' := Functor.IsStronglyCartesian.map pX u.hbase u.a (Category.id_comp u.hbase).symm
+  let β' := CategoryTheory.Functor.IsStronglyCartesian.map pX u.hbase u.a (CategoryTheory.Category.id_comp u.hbase).symm
     (u.a ≫ β)
-  have hβ'v : pX.IsHomLift (𝟙 c'.base) β' := Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ _
-  have hβ'fac : β' ≫ u.a = u.a ≫ β := Functor.IsStronglyCartesian.fac _ _ _ _ _
+  have hβ'v : pX.IsHomLift (𝟙 c'.base) β' := CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ _
+  have hβ'fac : β' ≫ u.a = u.a ≫ β := CategoryTheory.Functor.IsStronglyCartesian.fac _ _ _ _ _
   refine (liftsAut_iff_of_hom hF hpY u).2 ⟨β', hβ'v, ?_⟩
   rw [← F.map_comp, hβ'fac, F.map_comp, hβeq]
 
@@ -187,13 +189,14 @@ theorem isHomLift_a_of_isHomLift {R R' : 𝒞} (g : R ⟶ R') {c' c : Obj pX pY 
 
 end CategoryTheory.InertiaPullback
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Definitions
 
@@ -399,13 +402,13 @@ theorem injective_automorphismGroupMap
 /-- An automorphism lying over an identity is a vertical automorphism. -/
 private theorem mem_verticalAut_of_isHomLift_id {𝒞 𝒜 : Type*} [Category 𝒞] [Category 𝒜]
     (p : 𝒜 ⥤ 𝒞) {R : 𝒞} {a : 𝒜} (τ : Aut a) (h : p.IsHomLift (𝟙 R) τ.asIso.hom) :
-    τ ∈ p.verticalAut a := by
+    τ ∈ (Functor.verticalAut p a) := by
   rw [Functor.mem_verticalAut_iff, IsHomLift.fac' p (𝟙 R) τ.asIso.hom]
   simp
 
 /-- A vertical automorphism lies over the identity of any base object its object lies over. -/
 private theorem isHomLift_id_of_mem_verticalAut {𝒞 𝒜 : Type*} [Category 𝒞] [Category 𝒜]
-    (p : 𝒜 ⥤ 𝒞) {R : 𝒞} {a : 𝒜} (ha : p.obj a = R) (σ : p.verticalAut a) :
+    (p : 𝒜 ⥤ 𝒞) {R : 𝒞} {a : 𝒜} (ha : p.obj a = R) (σ : (Functor.verticalAut p a)) :
     p.IsHomLift (𝟙 R) (σ : Aut a).asIso.hom := by
   subst ha
   refine IsHomLift.of_fac' p _ _ rfl rfl ?_
@@ -480,7 +483,7 @@ theorem exists_lift_of_bijective_automorphismGroupMap {V : BigFppfOver B S hS}
   obtain ⟨α', hα'⟩ := hbij.2
     ⟨Aut.of (asIso β'), mem_verticalAut_of_isHomLift_id pY (Aut.of (asIso β')) hβ'v⟩
   have hFα : F.map (α' : Aut s₁').asIso.hom = β' :=
-    congrArg (fun z : pY.verticalAut (F.obj s₁') => (z : Aut (F.obj s₁')).asIso.hom) hα'
+    congrArg (fun z : (Functor.verticalAut pY (F.obj s₁')) => (z : Aut (F.obj s₁')).asIso.hom) hα'
   exact exists_isHomLift_map_eq_of_map_comp_eq B S hS f t m₁ m₂ hm₁ hm₂ β _
     (isHomLift_id_of_mem_verticalAut pX hV' α') (by rw [hFα]; exact hβ')
 
@@ -577,7 +580,7 @@ theorem compl_stabilizerPreservingLocus_eq_image
         ⟨Aut.of (InertiaPullback.isoY c ≪≫ c.y.auto.asIso ≪≫ (InertiaPullback.isoY c).symm),
         mem_verticalAut_of_isHomLift_id pY _ (InertiaPullback.isHomLift_aut c)⟩
       have hFα : F.map (α : Aut c.x).asIso.hom = InertiaPullback.aut c :=
-        congrArg (fun z : pY.verticalAut (F.obj c.x) => (z : Aut (F.obj c.x)).asIso.hom) hα
+        congrArg (fun z : (Functor.verticalAut pY (F.obj c.x)) => (z : Aut (F.obj c.x)).asIso.hom) hα
       exact ⟨(α : Aut c.x).asIso.hom, isHomLift_id_of_mem_verticalAut pX c.hx α, hFα⟩
 
 /-- **Stacks 0DUA, openness of the stabilizer-preserving locus.** Let `f : 𝒳 ⟶ 𝒴` be a
@@ -709,3 +712,4 @@ end InertiaPullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

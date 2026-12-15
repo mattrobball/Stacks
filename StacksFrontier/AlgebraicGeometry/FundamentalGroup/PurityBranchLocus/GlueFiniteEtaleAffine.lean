@@ -46,19 +46,21 @@ hypotheses are stated.
 * [Stacks Project, Lemma 58.31.2 (0H2W)](https://stacks.math.columbia.edu/tag/0H2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Morphisms between finite étale covers agree as soon as they agree after a faithful base
 change. -/
-private lemma finiteEtale_hom_ext_of_faithful {V T Z : Scheme.{u}} (j : T ⟶ V)
+private lemma finiteEtale_hom_ext_of_faithful {V T Z : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ V)
     [(finiteEtaleBaseChange j).Faithful]
-    (A : FiniteEtaleOver V) (g : Z ⟶ V) [IsFinite g] [Etale g]
+    (A : FiniteEtaleOver V) (g : Z ⟶ V) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.Etale g]
     (a b : A.left ⟶ Z) (ha : a ≫ g = A.hom) (hb : b ≫ g = A.hom)
     (hab : pullback.fst A.hom j ≫ a = pullback.fst A.hom j ≫ b) : a = b := by
   let B : FiniteEtaleOver V := MorphismProperty.Over.mk _ g ⟨inferInstance, inferInstance⟩
@@ -71,15 +73,15 @@ private lemma finiteEtale_hom_ext_of_faithful {V T Z : Scheme.{u}} (j : T ⟶ V)
 /-- Two morphisms from a finite étale cover of `V` to one of `W` lying over the same morphism
 `V ⟶ W` agree once they agree on the part of the source over `T`, provided base change along
 `T ⟶ V` is faithful. -/
-private lemma finiteEtale_map_ext_of_faithful {V W T D : Scheme.{u}} (j : T ⟶ V)
+private lemma finiteEtale_map_ext_of_faithful {V W T D : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ V)
     [(finiteEtaleBaseChange j).Faithful]
     (A : FiniteEtaleOver V) (B : FiniteEtaleOver W)
     (k : V ⟶ W) (a : D ⟶ A.left) (s : D ⟶ T)
     (ha : IsPullback a s A.hom j)
     (f g : A.left ⟶ B.left) (hf : f ≫ B.hom = A.hom ≫ k)
     (hg : g ≫ B.hom = A.hom ≫ k) (hfg : a ≫ f = a ≫ g) : f = g := by
-  have : IsFinite B.hom := B.prop.1
-  have : Etale B.hom := B.prop.2
+  have : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have : AlgebraicGeometry.Etale B.hom := B.prop.2
   simpa only [pullback.lift_fst] using congrArg (· ≫ pullback.fst B.hom k)
     (finiteEtale_hom_ext_of_faithful j A (pullback.snd B.hom k)
       (pullback.lift f A.hom hf) (pullback.lift g A.hom hg)
@@ -95,15 +97,15 @@ private lemma finiteEtale_map_ext_of_faithful {V W T D : Scheme.{u}} (j : T ⟶ 
 /-- If base change along `T ⟶ V` is fully faithful, a finite étale cover `A` of `V` maps to the
 base change of a finite étale cover `B` of `W` along `V ⟶ W` as soon as their parts over `T` are
 identified. -/
-private lemma exists_finiteEtale_map_of_fullyFaithful {V W T D : Scheme.{u}} (j : T ⟶ V)
+private lemma exists_finiteEtale_map_of_fullyFaithful {V W T D : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ V)
     (H : (finiteEtaleBaseChange j).FullyFaithful)
     (A : FiniteEtaleOver V) (B : FiniteEtaleOver W)
     (k : V ⟶ W) (a : D ⟶ A.left) (s : D ⟶ T) (b : D ⟶ B.left)
     (ha : IsPullback a s A.hom j)
     (hb : IsPullback b s B.hom (j ≫ k)) :
     ∃ f : A.left ⟶ B.left, IsPullback f A.hom B.hom k ∧ a ≫ f = b := by
-  have : IsFinite B.hom := B.prop.1
-  have : Etale B.hom := B.prop.2
+  have : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have : AlgebraicGeometry.Etale B.hom := B.prop.2
   let F : FiniteEtaleOver V :=
     MorphismProperty.Over.mk ⊤ (pullback.snd B.hom k) ⟨inferInstance, inferInstance⟩
   let p : D ≅ pullback (pullback.snd B.hom k) j :=
@@ -144,32 +146,32 @@ private lemma exists_finiteEtale_map_of_fullyFaithful {V W T D : Scheme.{u}} (j 
 
 /-- The glued scheme of a relative glueing datum over a locally directed open cover is finite
 étale over the base when every piece is. -/
-private lemma finiteEtale_toBase_of_relativeGluingData {X : Scheme.{u}} {𝒰 : X.OpenCover}
+private lemma finiteEtale_toBase_of_relativeGluingData {X : AlgebraicGeometry.Scheme.{u}} {𝒰 : X.OpenCover}
     [Category 𝒰.I₀] [𝒰.LocallyDirected] [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀]
     (d : 𝒰.RelativeGluingData)
-    (h : ∀ i, IsFinite (d.natTrans.app i) ∧ Etale (d.natTrans.app i)) :
-    IsFinite d.toBase ∧ Etale d.toBase := by
+    (h : ∀ i, AlgebraicGeometry.IsFinite (d.natTrans.app i) ∧ AlgebraicGeometry.Etale (d.natTrans.app i)) :
+    AlgebraicGeometry.IsFinite d.toBase ∧ AlgebraicGeometry.Etale d.toBase := by
   have hloc (i : 𝒰.I₀) :
       ∃ e : (d.functor.obj i) ≅ pullback d.toBase (𝒰.f i),
         e.hom ≫ pullback.snd d.toBase (𝒰.f i) = d.natTrans.app i :=
     ⟨(d.isPullback_natTrans_ι_toBase i).flip.isoPullback,
       (d.isPullback_natTrans_ι_toBase i).flip.isoPullback_hom_snd⟩
-  have : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
-  have : IsZariskiLocalAtTarget (@Etale : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
-  have key (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+  have key (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P]
       (hP : ∀ i, P (d.natTrans.app i)) : P d.toBase := by
-    refine IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰 fun i ↦ ?_
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰 fun i ↦ ?_
     change P (pullback.snd d.toBase (𝒰.f i))
     obtain ⟨e, he⟩ := hloc i
     rw [← MorphismProperty.cancel_left_of_respectsIso P e.hom _, he]
     exact hP i
-  exact ⟨key @IsFinite fun i ↦ (h i).1, key @Etale fun i ↦ (h i).2⟩
+  exact ⟨key @AlgebraicGeometry.IsFinite fun i ↦ (h i).1, key @AlgebraicGeometry.Etale fun i ↦ (h i).2⟩
 
 section Covers
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Every point of an open `U ⊆ X` lies in `U ⊓ A` for some affine open `A` of `X`. -/
 private lemma exists_mem_inf_affineOpens (U : X.Opens) (x : X) (hx : x ∈ U) :
@@ -178,30 +180,30 @@ private lemma exists_mem_inf_affineOpens (U : X.Opens) (x : X) (hx : x ∈ U) :
     (TopologicalSpace.Opens.mem_top x)
   exact ⟨⟨A, hA⟩, hx, hxA⟩
 
-variable (U : X.Opens) {Y : Scheme.{u}} (g : Y ⟶ U.toScheme)
+variable (U : X.Opens) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ U.toScheme)
 
 /-- The open cover of `U` by its intersections `U ⊓ A` with the affine opens `A` of `X`. -/
 private abbrev infAffineCover : U.toScheme.OpenCover where
   I₀ := X.affineOpens
   X A := (U ⊓ A.val).toScheme
   f A := X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)
-  mem₀ := (Scheme.Cover.mkOfCovers X.affineOpens (fun A ↦ (U ⊓ A.val).toScheme)
+  mem₀ := (AlgebraicGeometry.Scheme.Cover.mkOfCovers X.affineOpens (fun A ↦ (U ⊓ A.val).toScheme)
     (fun A ↦ X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) (fun x ↦ by
       obtain ⟨A, hA⟩ := exists_mem_inf_affineOpens U x.val x.property
-      exact ⟨A, ⟨x.val, hA⟩, Subtype.ext (Scheme.homOfLE_apply _ _)⟩)).mem₀
+      exact ⟨A, ⟨x.val, hA⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply _ _)⟩)).mem₀
 
 /-- A point of `Y` over `U` whose image lies in `U ⊓ A` comes from the restriction of `Y` to
 `U ⊓ A`. -/
 private lemma exists_preimage_infAffine (A : X.affineOpens) (x : Y) (hx : (g ≫ U.ι) x ∈ A.val) :
     ∃ z : ↑(pullback g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U))),
       pullback.fst g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) z = x := by
-  obtain ⟨w, hw⟩ : (g ≫ U.ι) x ∈ Set.range (Scheme.Opens.ι (U ⊓ A.val)) := by
-    rw [Scheme.Opens.range_ι]
+  obtain ⟨w, hw⟩ : (g ≫ U.ι) x ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι (U ⊓ A.val)) := by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨(g x).property, hx⟩
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := g)
+  obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := g)
     (g := X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) x w (by
       apply U.ι.isOpenEmbedding.injective
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Scheme.homOfLE_ι, hw])
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι, hw])
   exact ⟨z, hz⟩
 
 /-- The restrictions of `Y` to the opens `U ⊓ A` cover `Y`. -/
@@ -217,7 +219,7 @@ private abbrev infAffineCoverPullback : Y.OpenCover where
   I₀ := X.affineOpens
   X A := pullback g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U))
   f A := pullback.fst _ _
-  mem₀ := (Scheme.Cover.mkOfCovers X.affineOpens
+  mem₀ := (AlgebraicGeometry.Scheme.Cover.mkOfCovers X.affineOpens
     (fun A ↦ pullback g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)))
     (fun A ↦ pullback.fst _ _) (infAffine_covers U g)).mem₀
 
@@ -254,12 +256,12 @@ private lemma isPullback_infAffineTrans {A A' : X.affineOpens} (h : A ≤ A') :
   have hOuter : IsPullback (infAffineTrans U g h ≫ pullback.fst _ _) (pullback.snd _ _) g
       (X.homOfLE (inf_le_inf_left U (show A.val ≤ A'.val from h)) ≫
         X.homOfLE (inf_le_left : U ⊓ A'.val ≤ U)) := by
-    rw [infAffineTrans_fst, Scheme.homOfLE_homOfLE]
+    rw [infAffineTrans_fst, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
     exact IsPullback.of_hasPullback _ _
   exact hOuter.of_right (infAffineTrans_snd U g h) (IsPullback.of_hasPullback _ _)
 
-private instance {A A' : X.affineOpens} (h : A ≤ A') : IsOpenImmersion (infAffineTrans U g h) := by
-  have : IsOpenImmersion (infAffineTrans U g h ≫ pullback.fst _ _) := by
+private instance {A A' : X.affineOpens} (h : A ≤ A') : AlgebraicGeometry.IsOpenImmersion (infAffineTrans U g h) := by
+  have : AlgebraicGeometry.IsOpenImmersion (infAffineTrans U g h ≫ pullback.fst _ _) := by
     rw [infAffineTrans_fst]
     infer_instance
   exact .of_comp _ (pullback.fst _ _)
@@ -278,20 +280,20 @@ private lemma infAffineTrans_directed {A A' : X.affineOpens}
       (pullback.fst g (X.homOfLE (inf_le_left : U ⊓ A'.val ≤ U)))
   let e : Y := pullback.fst g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) (p x)
   have he : e = pullback.fst g (X.homOfLE (inf_le_left : U ⊓ A'.val ≤ U)) (q x) := by
-    simp only [e, p, q, ← Scheme.Hom.comp_apply, pullback.condition]
+    simp only [e, p, q, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
   have hmem {B : X.affineOpens}
       (z : ↑(pullback g (X.homOfLE (inf_le_left : U ⊓ B.val ≤ U))))
       (hz : e = pullback.fst g (X.homOfLE (inf_le_left : U ⊓ B.val ≤ U)) z) :
       (g ≫ U.ι) e ∈ B.val := by
-    rw [hz, ← Scheme.Hom.comp_apply, pullback.condition_assoc, Scheme.homOfLE_ι]
+    rw [hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition_assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact (pullback.snd g (X.homOfLE (inf_le_left : U ⊓ B.val ≤ U)) z).property.2
   obtain ⟨K, hK, hxK, hKle⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (show (g ≫ U.ι) e ∈ A.val ⊓ A'.val from ⟨hmem (p x) rfl, hmem (q x) he⟩)
   obtain ⟨y, hy⟩ := exists_preimage_infAffine U g ⟨K, hK⟩ e hxK
   refine ⟨⟨K, hK⟩, hKle.trans inf_le_left, hKle.trans inf_le_right, y, ?_⟩
   apply (p ≫ pullback.fst g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U))).isOpenEmbedding.injective
-  rw [← Scheme.Hom.comp_apply, pullback.lift_fst_assoc, infAffineTrans_fst, hy,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst_assoc, infAffineTrans_fst, hy,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 private instance : (infAffineCoverPullback U g).LocallyDirected where
   trans h := infAffineTrans U g (leOfHom h)
@@ -301,23 +303,23 @@ private instance : (infAffineCoverPullback U g).LocallyDirected where
   directed x := by
     obtain ⟨A'', h, h', y, hy⟩ := infAffineTrans_directed U g x
     exact ⟨A'', homOfLE h, homOfLE h', y, hy⟩
-  property_trans h := inferInstanceAs (IsOpenImmersion (infAffineTrans U g (leOfHom h)))
+  property_trans h := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (infAffineTrans U g (leOfHom h)))
 
 end Covers
 
 /-- The glued scheme of a relative glueing datum `d` over the affine opens of `X` restricts to a
 scheme `Y` over `U`, as soon as the restrictions of `Y` to the opens `U ⊓ A` are identified with
 the restrictions of the pieces of `d`, compatibly with the transition morphisms. -/
-private lemma exists_isPullback_of_relativeGluingData {X : Scheme.{u}} (U : X.Opens)
-    {Y : Scheme.{u}} (g : Y ⟶ U.toScheme) (d : X.directedAffineCover.RelativeGluingData)
-    (hd : ∀ i, IsFinite (d.natTrans.app i) ∧ Etale (d.natTrans.app i))
+private lemma exists_isPullback_of_relativeGluingData {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ U.toScheme) (d : X.directedAffineCover.RelativeGluingData)
+    (hd : ∀ i, AlgebraicGeometry.IsFinite (d.natTrans.app i) ∧ AlgebraicGeometry.Etale (d.natTrans.app i))
     (a : ∀ A : X.affineOpens,
       pullback g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) ⟶ d.functor.obj A)
     (ha : ∀ A : X.affineOpens, IsPullback (a A) (pullback.snd _ _) (d.natTrans.app A)
       (X.homOfLE (inf_le_right : U ⊓ A.val ≤ A.val)))
     (hc : ∀ (A A' : X.affineOpens) (h : A ≤ A'),
       a A ≫ d.functor.map (homOfLE h) = infAffineTrans U g h ≫ a A') :
-    ∃ (Z : Scheme.{u}) (t : Z ⟶ X) (v : Y ⟶ Z), (IsFinite t ∧ Etale t) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (t : Z ⟶ X) (v : Y ⟶ Z), (AlgebraicGeometry.IsFinite t ∧ AlgebraicGeometry.Etale t) ∧
       IsPullback g v U.ι t := by
   have hcompat {i l : (infAffineCoverPullback U g).I₀} (h : i ⟶ l) :
       (infAffineCoverPullback U g).trans h ≫ (a l ≫ d.cover.f l) =
@@ -336,28 +338,28 @@ private lemma exists_isPullback_of_relativeGluingData {X : Scheme.{u}} (U : X.Op
         a i ≫ d.cover.f i :=
     (infAffineCoverPullback U g).map_glueMorphismsOfLocallyDirected _ _ i
   refine ⟨d.glued, d.toBase, v, finiteEtale_toBase_of_relativeGluingData d hd, ?_⟩
-  apply Scheme.isPullback_of_openCover g v U.ι d.toBase (infAffineCover U)
+  apply AlgebraicGeometry.Scheme.isPullback_of_openCover g v U.ι d.toBase (infAffineCover U)
   intro i
   change IsPullback (pullback.snd g (X.homOfLE (inf_le_left : U ⊓ i.val ≤ U)))
     (pullback.fst g (X.homOfLE (inf_le_left : U ⊓ i.val ≤ U)) ≫ v)
     (X.homOfLE (inf_le_left : U ⊓ i.val ≤ U) ≫ U.ι) d.toBase
   rw [hv i, show X.homOfLE (inf_le_left : U ⊓ i.val ≤ U) ≫ U.ι =
       X.homOfLE (inf_le_right : U ⊓ i.val ≤ i.val) ≫ i.val.ι by
-    rw [Scheme.homOfLE_ι, Scheme.homOfLE_ι]]
+    rw [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι]]
   exact (ha i).flip.paste_vert (d.isPullback_natTrans_ι_toBase i)
 
 /-- The glueing step, for a scheme `Y` over `U` together with extensions `F A` over the affine
 opens `A` of `X` of its restrictions to `U ⊓ A`: if base change from `A` to `U ⊓ A` is fully
 faithful, then `Y` is the restriction to `U` of a finite étale scheme over `X`. -/
-private lemma exists_isPullback_of_affine_extensions {X : Scheme.{u}} (U : X.Opens)
-    {Y : Scheme.{u}} (g : Y ⟶ U.toScheme)
+private lemma exists_isPullback_of_affine_extensions {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ U.toScheme)
     (F : ∀ A : X.affineOpens, FiniteEtaleOver A.val.toScheme)
     (a : ∀ A : X.affineOpens, pullback g (X.homOfLE (inf_le_left : U ⊓ A.val ≤ U)) ⟶ (F A).left)
     (ha : ∀ A : X.affineOpens, IsPullback (a A) (pullback.snd _ _) (F A).hom
       (X.homOfLE (inf_le_right : U ⊓ A.val ≤ A.val)))
     (hFF : ∀ A : X.affineOpens, Nonempty
       (finiteEtaleBaseChange (X.homOfLE (inf_le_right : U ⊓ A.val ≤ A.val))).FullyFaithful) :
-    ∃ (Z : Scheme.{u}) (t : Z ⟶ X) (v : Y ⟶ Z), (IsFinite t ∧ Etale t) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (t : Z ⟶ X) (v : Y ⟶ Z), (AlgebraicGeometry.IsFinite t ∧ AlgebraicGeometry.Etale t) ∧
       IsPullback g v U.ι t := by
   have hfaith (i : X.affineOpens) :
       (finiteEtaleBaseChange (X.homOfLE (inf_le_right : U ⊓ i.val ≤ i.val))).Faithful :=
@@ -372,7 +374,7 @@ private lemma exists_isPullback_of_affine_extensions {X : Scheme.{u}} (U : X.Ope
     have ht : X.homOfLE (inf_le_inf_left U (show i.val ≤ l.val from h)) ≫
         X.homOfLE (inf_le_right : U ⊓ l.val ≤ l.val) =
         X.homOfLE (inf_le_right : U ⊓ i.val ≤ i.val) ≫ X.homOfLE (show i.val ≤ l.val from h) := by
-      rw [Scheme.homOfLE_homOfLE, Scheme.homOfLE_homOfLE]
+      rw [AlgebraicGeometry.Scheme.homOfLE_homOfLE, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
     rw [← ht]
     exact (isPullback_infAffineTrans U g h).paste_horiz (ha l)
   choose m hm hc using hex
@@ -381,7 +383,7 @@ private lemma exists_isPullback_of_affine_extensions {X : Scheme.{u}} (U : X.Ope
     refine finiteEtale_map_ext_of_faithful (X.homOfLE (inf_le_right : U ⊓ i.val ≤ i.val))
       (F i) (F i) (X.homOfLE (le_refl i.val)) (a i) (pullback.snd _ _) (ha i) _ _
       (hm i i _).w ?_ ?_
-    · rw [Scheme.homOfLE_rfl, Category.id_comp]
+    · rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp]
       exact (Category.comp_id (F i).hom).symm
     · rw [hc i i _, infAffineTrans_refl, Category.id_comp, Category.comp_id]
   have hcomp (i l n : X.affineOpens) (h : i ≤ l) (k : l ≤ n) :
@@ -391,10 +393,10 @@ private lemma exists_isPullback_of_affine_extensions {X : Scheme.{u}} (U : X.Ope
       (F i) (F n) (X.homOfLE (show i.val ≤ n.val from h.trans k)) (a i) (pullback.snd _ _) (ha i)
       _ _ (hm i n _).w ?_ ?_
     · rw [Category.assoc, (hm l n _).w, ← Category.assoc, (hm i l _).w, Category.assoc,
-        Scheme.homOfLE_homOfLE]
+        AlgebraicGeometry.Scheme.homOfLE_homOfLE]
     · rw [hc i n _, infAffineTrans_trans U g h k, Category.assoc, ← hc l n _,
         ← Category.assoc, ← hc i l _, Category.assoc]
-  let G : X.directedAffineCover.I₀ ⥤ Scheme.{u} :=
+  let G : X.directedAffineCover.I₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
     { obj i := (F i).left
       map {i l} h := m i l (leOfHom h)
       map_id i := hid i
@@ -411,7 +413,7 @@ private lemma exists_isPullback_of_affine_extensions {X : Scheme.{u}} (U : X.Ope
 étale cover of `U`. If for every affine open `A ⊆ X` the restriction of `E` to `U ∩ A` extends to
 a finite étale cover of `A`, and base change of finite étale covers from `A` to `U ∩ A` is fully
 faithful, then `E` extends to a finite étale cover of `X`. -/
-theorem exists_finiteEtale_extension_of_affine_extensions {X : Scheme.{u}} (U : X.Opens)
+theorem exists_finiteEtale_extension_of_affine_extensions {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (E : FiniteEtaleOver U.toScheme)
     (hExt : ∀ A : X.affineOpens, ∃ F : FiniteEtaleOver (A : X.Opens).toScheme,
       Nonempty ((finiteEtaleBaseChange (X.homOfLE (inf_le_right : U ⊓ A.val ≤ A.val))).obj F ≅
@@ -442,3 +444,4 @@ theorem exists_finiteEtale_extension_of_affine_extensions {X : Scheme.{u}} (U : 
 end AlgebraicGeometry
 
 end
+end Stacks

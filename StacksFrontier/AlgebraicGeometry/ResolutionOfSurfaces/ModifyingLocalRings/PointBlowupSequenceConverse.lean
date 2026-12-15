@@ -55,9 +55,10 @@ Sufficiency uses the full faithfulness of `F`, which is part of [Stacks, Tag 0BF
 * [Stacks Project, Tag 0BFV](https://stacks.math.columbia.edu/tag/0BFV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -102,7 +103,7 @@ theorem support_comap_vanishingIdeal_singleton_eq_empty {A P : Scheme.{u}} (q : 
 avoids that point: nothing happens. -/
 theorem nonempty_pullbackBlowUpOverIsoOfMiss {S T A : Scheme.{u}} (p : A ⟶ S) (g : T ⟶ S)
     [Flat g] (x : A) (hx : IsClosed ({x} : Set A))
-    (hmiss : ∀ z : ↥(pullback p g), pullback.fst p g z ≠ x) :
+    (hmiss : ∀ z : ↥(Limits.pullback p g), pullback.fst p g z ≠ x) :
     Nonempty ((Over.pullback g).obj
         (Over.mk (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
           (⟨{x}, hx⟩ : Closeds A)) ≫ p)) ≅
@@ -151,7 +152,7 @@ private theorem isIso_left_of_overIso {T : Scheme.{u}} {X Y : Over T} (e : X ≅
 
 /-- The two projections of a fibre product agree after composing to the base, pointwise. -/
 private theorem apply_pullback_fst_eq_apply_snd {A T S : Scheme.{u}} (p : A ⟶ S) (g : T ⟶ S)
-    (y : ↥(pullback p g)) : p (pullback.fst p g y) = g (pullback.snd p g y) := by
+    (y : ↥(Limits.pullback p g)) : p (pullback.fst p g y) = g (pullback.snd p g y) := by
   rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
 
 namespace FinitePresentationAwayPointsSituation
@@ -198,11 +199,11 @@ theorem exists_factorsAsPointBlowups_of_localChain
     have hw : eA.hom.left ≫ wmap = pullback.snd A.hom (D.S.fromSpecStalk (D.points i)) :=
       Over.w eA.hom
     let eAiso := asIso eA.hom.left
-    let z' : ↥(pullback A.hom (D.S.fromSpecStalk (D.points i))) := eAiso.inv z
+    let z' : ↥(Limits.pullback A.hom (D.S.fromSpecStalk (D.points i))) := eAiso.inv z
     have heAz : eAiso.hom z' = z := by simp [z']
-    have hz'closed : IsClosed ({z'} : Set ↥(pullback A.hom
+    have hz'closed : IsClosed ({z'} : Set ↥(Limits.pullback A.hom
         (D.S.fromSpecStalk (D.points i)))) := by
-      have hset : ({z'} : Set ↥(pullback A.hom (D.S.fromSpecStalk (D.points i)))) =
+      have hset : ({z'} : Set ↥(Limits.pullback A.hom (D.S.fromSpecStalk (D.points i)))) =
           eAiso.hom ⁻¹' ({z} : Set W) := by
         ext y
         simp only [Set.mem_singleton_iff, Set.mem_preimage]
@@ -212,7 +213,7 @@ theorem exists_factorsAsPointBlowups_of_localChain
       exact hz.preimage eAiso.hom.continuous
     have hsnd : pullback.snd A.hom (D.S.fromSpecStalk (D.points i)) z' =
         IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i)) := by
-      have := congrArg (fun k : (pullback A.hom (D.S.fromSpecStalk (D.points i)) ⟶
+      have := congrArg (fun k : (Limits.pullback A.hom (D.S.fromSpecStalk (D.points i)) ⟶
         D.localScheme i) => k.base z') hw
       rw [← this]
       change wmap (eAiso.hom z') = _
@@ -527,3 +528,4 @@ end FinitePresentationAwayPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

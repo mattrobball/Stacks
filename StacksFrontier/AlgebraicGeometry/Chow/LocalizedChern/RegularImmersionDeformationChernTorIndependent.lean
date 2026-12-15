@@ -63,9 +63,9 @@ theorem surjective_eqToHom_comp_stalkMap_of_isClosedImmersion {s : S} (h : s = k
 image of `y`, is the stalk at `s` of its kernel ideal sheaf. -/
 theorem ker_eqToHom_comp_stalkMap_of_isClosedImmersion {s : S} (h : s = k.base y) :
     RingHom.ker (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) h) ≫ k.stalkMap y).hom =
-      IdealSheafData.stalk k.ker s := by
+      AlgebraicGeometry.IdealSheafData.stalk k.ker s := by
   subst h
-  rw [eqToHom_refl, Category.id_comp, ← IdealSheafData.stalk_ker_of_isClosedImmersion k y]
+  rw [eqToHom_refl, Category.id_comp, ← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion k y]
 
 end Stalks
 
@@ -87,7 +87,7 @@ staying Koszul-regular is Tor independent (Tag 0660). -/
 theorem torIndependent_of_isEffectiveCartierDivisor_ker {S X D : Scheme.{u}} (g : X ⟶ S)
     (k : D ⟶ S) [IsClosedImmersion k] (hD : Stacks.Divisors.IsEffectiveCartierDivisor k.ker)
     (hD' : Stacks.Divisors.IsEffectiveCartierDivisor (k.ker.comap g)) :
-    TorIndependent g k := by
+    AlgebraicGeometry.TorIndependent g k := by
   intro x y h
   let : Algebra (S.presheaf.stalk (g.base x)) (X.presheaf.stalk x) :=
     (g.stalkMap x).hom.toAlgebra
@@ -97,8 +97,8 @@ theorem torIndependent_of_isEffectiveCartierDivisor_ker {S X D : Scheme.{u}} (g 
     Stacks.Divisors.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor _ hD (g.base x)
   obtain ⟨b, hb, hDb⟩ :=
     Stacks.Divisors.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor _ hD' x
-  have hspan : IdealSheafData.stalk (k.ker.comap g) x = Ideal.span {(g.stalkMap x).hom a} := by
-    rw [IdealSheafData.stalk_comap, hDa, Ideal.map_span, Set.image_singleton]
+  have hspan : AlgebraicGeometry.IdealSheafData.stalk (k.ker.comap g) x = Ideal.span {(g.stalkMap x).hom a} := by
+    rw [AlgebraicGeometry.IdealSheafData.stalk_comap, hDa, Ideal.map_span, Set.image_singleton]
   have hga : IsRegular (algebraMap (S.presheaf.stalk (g.base x)) (X.presheaf.stalk x) a) := by
     refine isRegular_iff_mem_nonZeroDivisors.mpr
       (Stacks.Divisors.mem_nonZeroDivisors_of_mem_span_singleton
@@ -130,7 +130,7 @@ are Tor independent over `S`. -/
 theorem torIndependent_subschemeι_of_isEffectiveCartierDivisor {S X : Scheme.{u}} (g : X ⟶ S)
     (D : S.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (hD' : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap g)) :
-    TorIndependent g D.subschemeι :=
+    AlgebraicGeometry.TorIndependent g D.subschemeι :=
   torIndependent_of_isEffectiveCartierDivisor_ker g D.subschemeι
     (by rwa [Scheme.IdealSheafData.ker_subschemeι])
     (by rwa [Scheme.IdealSheafData.ker_subschemeι])
@@ -141,7 +141,7 @@ Cartier divisor and pulls back along `𝐏¹_Z ⟶ W` to the divisor at infinity
 effective Cartier divisor. -/
 theorem torIndependent_lineToBlowupAtInfinity_exceptionalIdealAtInfinity {X : Scheme.{u}}
     (ℐ : X.IdealSheafData) :
-    TorIndependent (lineToBlowupAtInfinity ℐ) (exceptionalIdealAtInfinity ℐ).subschemeι :=
+    AlgebraicGeometry.TorIndependent (lineToBlowupAtInfinity ℐ) (exceptionalIdealAtInfinity ℐ).subschemeι :=
   torIndependent_subschemeι_of_isEffectiveCartierDivisor _ _
     (isEffectiveCartierDivisor_exceptionalIdealAtInfinity ℐ)
     (by

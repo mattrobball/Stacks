@@ -83,20 +83,23 @@ source, which does not require algebraicity, is `Algebra.IsTranscendentalSeparab
 
 @[expose] public section
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
-attribute [sga "1 II 5.6"] IsSeparablyGenerated
+attribute [sga "1 II 5.6"] _root_.Algebra.IsSeparablyGenerated
 
 /-- If `K/k` is separable in the sense of [Stacks 030O] (2), then every subextension `k ⊆ K' ⊆ K`
 with `K'` finitely generated over `k` is separably generated over `k`: the field of
 `Algebra.IsTranscendentalSeparable`, as an instance. -/
 public instance IsTranscendentalSeparable.isSeparablyGenerated {k K : Type*} [Field k] [Field K]
-    [Algebra k K] [IsTranscendentalSeparable k K] (K' : IntermediateField k K)
-    [Algebra.EssFiniteType k K'] : IsSeparablyGenerated k K' :=
-  IsTranscendentalSeparable.forall_isSeparablyGenerated K' ‹_›
+    [Algebra k K] [_root_.Algebra.IsTranscendentalSeparable k K] (K' : IntermediateField k K)
+    [Algebra.EssFiniteType k K'] : _root_.Algebra.IsSeparablyGenerated k K' :=
+  _root_.Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated K' ‹_›
 
 end Algebra
 
 end
+end Stacks

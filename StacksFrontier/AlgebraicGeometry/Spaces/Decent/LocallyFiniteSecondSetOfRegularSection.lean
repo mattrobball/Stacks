@@ -65,17 +65,19 @@ image of a unit of `𝒪^h_{X, ξ}`, and
 * [Stacks Project, Tag 0EE5](https://stacks.math.columbia.edu/tag/0EE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (RR : PrimeDivisor B S hS X → Type u) [∀ Z, CommRing (RR Z)] [∀ Z, IsLocalRing (RR Z)]
@@ -88,7 +90,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (IsLocalRing.ResidueField
         ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
           (Z.genericChart B S hS hX hdec).point)) (RR Z)]
-    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (Spec (.of (RR Z))))
+    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (AlgebraicGeometry.Spec (.of (RR Z))))
 
 include hX hdec in
 /-- **Stacks 0EPS, the generating set.**  Let `S` be a scheme, let `X` be a locally Noetherian
@@ -100,7 +102,7 @@ that `s` does **not** generate `ℒ_ξ` are locally finite in `|X|`. -/
   subspace of the source's first sentence being produced rather than assumed; the second set of
   the source is contained in this one"]
 theorem locallyFinite_primeDivisor_not_generatesGenericModuleStalk_of_isIntegral
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hint : IsIntegralSpace B S hS X) (L : Modules.{u, u} B S hS X hX)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       (structureCommRings B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS))
@@ -166,7 +168,7 @@ That proviso, `hord`, is the only hypothesis beyond the source's. -/
   generates ℒ_ξ -- which the ratio parameter of orderOfVanishingSection does not supply by
   itself"]
 theorem locallyFinite_divisorCoefficients_ne_zero_of_isIntegral
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hint : IsIntegralSpace B S hS X) (L : Modules.{u, u} B S hS X hX)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       (structureCommRings B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS))
@@ -192,3 +194,4 @@ end Order
 end AlgebraicGeometry.Space
 
 end
+end Stacks

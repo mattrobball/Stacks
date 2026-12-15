@@ -33,6 +33,7 @@ a way of checking that a functor preserves colimits "stalkwise".
   which preserve colimits of shape `K` and jointly reflect isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,8 +58,8 @@ def piFunctorIsoSigmaFunctor : Pi.functor (C := C) ι ≅ Sigma.functor ι :=
   NatIso.ofComponents (fun f => (biproduct.isoProduct f).symm ≪≫ biproduct.isoCoproduct f)
     fun {f g} t => by
       have := Fintype.ofFinite ι
-      change Pi.map t ≫ (biproduct.isoProduct g).inv ≫ (biproduct.isoCoproduct g).hom =
-        ((biproduct.isoProduct f).inv ≫ (biproduct.isoCoproduct f).hom) ≫ Sigma.map t
+      change Limits.Pi.map t ≫ (biproduct.isoProduct g).inv ≫ (biproduct.isoCoproduct g).hom =
+        ((biproduct.isoProduct f).inv ≫ (biproduct.isoCoproduct f).hom) ≫ Limits.Sigma.map t
       rw [← cancel_epi (biproduct.isoProduct f).hom, ← cancel_mono (biproduct.isoCoproduct g).inv]
       refine biproduct.hom_ext' _ _ fun i => biproduct.hom_ext _ _ fun j => ?_
       simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
@@ -109,6 +110,7 @@ theorem preservesColimitsOfShape_piObjFunctor {D : Type*} [Category* D]
 end CategoryTheory.Limits
 
 namespace CategoryTheory.JointlyReflectIsomorphisms
+open scoped _root_.CategoryTheory.JointlyReflectIsomorphisms
 
 variable {C D : Type*} [Category* C] [Category* D] {I : Type*} {A : I → Type*}
   [∀ i, Category* (A i)] {K : Type*} [Category* K]
@@ -133,3 +135,4 @@ theorem preservesColimitsOfShape (F : C ⥤ D) {s : ∀ i, D ⥤ A i}
 end CategoryTheory.JointlyReflectIsomorphisms
 
 end
+end Stacks

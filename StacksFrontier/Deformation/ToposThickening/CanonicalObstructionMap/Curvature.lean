@@ -15,7 +15,8 @@ proves that every bounded-above complex of free `R`-modules admits a free differ
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
@@ -26,7 +27,7 @@ namespace Deformation.Obstruction
 
 variable {R' R : Type u} [CommRing R'] [CommRing R]
 
-open CategoryTheory.MonoidalCategory HomologicalComplex CochainComplex.DerivedTensor
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex CochainComplex.DerivedTensor
 
 private theorem freeDifferentialLift_square_smul_zero
     {f : R' →+* R} {P : CochainComplex (ModuleCat.{u} R) ℤ}
@@ -563,11 +564,11 @@ structure LiftedDifferentialCurvature (f : R' →+* R) (hf : Function.Surjective
     kernelEmbedding (n + 2) (hom.f n (L.reduction n x)) =
       L.d (n + 1) (n + 2) (L.d n (n + 1) x)
   /-- The complex `P` is K-flat. -/
-  isKFlat : P.KFlat
+  isKFlat : (Stacks.CochainComplex.KFlat P)
   /-- A complex resolving the kernel complex. -/
   kernelResolution : CochainComplex (ModuleCat.{u} R) ℤ
   /-- The complex `kernelResolution` is K-flat. -/
-  kernelResolution_isKFlat : kernelResolution.KFlat
+  kernelResolution_isKFlat : (Stacks.CochainComplex.KFlat kernelResolution)
   /-- The map from `kernelResolution` to the kernel complex. -/
   kernelResolutionMap : kernelResolution ⟶ kernelComplex f hf
   /-- The map `kernelResolutionMap` is a quasi-isomorphism. -/
@@ -714,3 +715,4 @@ private lemma LiftedDifferentialCurvature.hom_natural_homotopy
     using Nonempty.intro h'
 
 end Deformation.Obstruction
+end Stacks

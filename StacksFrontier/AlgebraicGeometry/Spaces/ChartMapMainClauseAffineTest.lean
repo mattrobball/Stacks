@@ -84,15 +84,17 @@ for a quasi-compact test object,
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The charts of `X` carrying an affine chart diagram over `g` are cover-dense, presented by
 a generating family.**
@@ -161,7 +163,7 @@ theorem isZeroAt_of_forall_mem_smul_top (D : ModuleMapSituation.{u, u} B S hS)
     (J : Ideal (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) : Type u))
     (hJT : J ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map k).appTop.hom)
     (hJ : ∀ A : SmallEtale B S hS D.X.obj,
-      IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       letI : Module (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) : Type u)
           (D.G.val.obj (op A) : Type u) :=
         Module.compHom _ (chartToSiteRingHom B S hS D.X A (α A))
@@ -185,7 +187,7 @@ end ModuleMapSituation
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- **`u_Z = 0`.**  Let `J` be an ideal of the functions on the affine base which kills the image
 of `u` over every affine étale chart of `X`.  Then the base change of `u` to `X ×_S Z`, for
@@ -206,7 +208,7 @@ pullback of functions is pullback of functions to the base by definition — and
 that `J` dies in `\Gamma(Z, ⊤)` is `AlgebraicGeometry.ker_appTop_specQuotientToBase`. -/
 theorem isZeroAt_specQuotient_of_forall_mem_smul_top (J : Ideal Γ(S, ⊤))
     (hJ : ∀ V : SmallEtale B S hS D.X.obj,
-      IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
       letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X V)
       ∀ m : D.F.val.obj (op V), D.u.val.app (op V) m ∈
@@ -239,7 +241,7 @@ equality here.
 See the implementation notes of this file for why the test object is asked to be affine and why
 no `stacks` attribute is claimed. -/
 theorem exists_closedSubscheme_isZeroAt_of_isZeroAt (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T)) :
     ∃ Z : BigFppfOver B S hS,
@@ -260,3 +262,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

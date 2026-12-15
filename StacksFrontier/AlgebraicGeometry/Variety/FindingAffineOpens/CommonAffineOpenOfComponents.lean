@@ -46,9 +46,10 @@ into `X`.
 * [Stacks Project, Tag 09NM](https://stacks.math.columbia.edu/tag/09NM)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
@@ -60,9 +61,9 @@ with affine source. -/
 private theorem isAffine_of_surjective_sigmaDesc_of_isClosedImmersion
     {ι : Type v} [Finite ι] {W : Scheme.{u}} {Z : ι → Scheme.{u}}
     (q : ∀ i, Z i ⟶ W) [∀ i, IsAffine (Z i)] [∀ i, IsClosedImmersion (q i)]
-    [Surjective (Sigma.desc q)] : IsAffine W :=
-  have : IsFinite (Sigma.desc q) := AlgebraicGeometry.isFinite_sigmaDesc
-  Stacks.AffineFromUniversallyClosed.isAffine_of_surjective_universallyClosed (Sigma.desc q)
+    [Surjective (Limits.Sigma.desc q)] : IsAffine W :=
+  have : IsFinite (Limits.Sigma.desc q) := AlgebraicGeometry.isFinite_sigmaDesc
+  Stacks.AffineFromUniversallyClosed.isAffine_of_surjective_universallyClosed (Limits.Sigma.desc q)
 
 private lemma mem_basicOpen_iff_not_mem_primeIdeal {S : Scheme.{u}}
     (hTop : IsAffineOpen (⊤ : S.Opens))
@@ -190,7 +191,7 @@ private theorem isAffine_of_isClosedImmersion_of_forall_exists
     {ι : Type v} [Finite ι] {W : Scheme.{u}} {Z : ι → Scheme.{u}}
     (q : ∀ i, Z i ⟶ W) [∀ i, IsAffine (Z i)] [∀ i, IsClosedImmersion (q i)]
     (hq : ∀ x, ∃ i y, q i y = x) : IsAffine W := by
-  have : Surjective (Sigma.desc q) := ⟨fun x => by
+  have : Surjective (Limits.Sigma.desc q) := ⟨fun x => by
     obtain ⟨i, y, rfl⟩ := hq x
     exact ⟨Sigma.ι Z i y, congrArg (fun k : Z i ⟶ W => k y) (Sigma.ι_comp_desc q i)⟩⟩
   exact isAffine_of_surjective_sigmaDesc_of_isClosedImmersion q
@@ -229,7 +230,7 @@ private lemma exists_basicOpen_range_compat {A B W : Scheme.{u}} [IsAffine A] (a
         Set.range ((V.toScheme.basicOpen s).ι ≫ V.ι ≫ g) ∧
       Set.range ((V.toScheme.basicOpen s).ι ≫ V.ι ≫ g) ∩ Set.range a ⊆
         Set.range ((A.basicOpen r).ι ≫ a) := by
-  let P : Scheme := pullback a g
+  let P : Scheme := Limits.pullback a g
   let pA : P ⟶ A := pullback.fst a g
   let pB : P ⟶ B := pullback.snd a g
   have hpair (z : P) : a (pA z) = g (pB z) :=
@@ -526,3 +527,4 @@ public theorem exists_isAffineOpen_containing_of_components
 end AlgebraicGeometry
 
 end
+end Stacks

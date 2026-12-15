@@ -30,8 +30,8 @@ Everything is stated for an arbitrary model of the derived category.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -40,7 +40,7 @@ open AlgebraicGeometry AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTrivialization
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjKoszulComplex
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open HomologicalComplex
 
 namespace Stacks.AlgebraicGeometry.ExampleGenerator
@@ -115,24 +115,24 @@ theorem singleFunctor_twistingSheaf_mem_leftOrthogonal_of_add (Z : DerivedCatego
     (m a : ℤ)
     (h : ∀ p : ℕ, 0 < p → p ≤ n + 1 → (shiftsFrom Z m).leftOrthogonal
       ((DerivedCategory.singleFunctor (Mods A n) 0).obj
-        (twistingSheaf (polyGrading A n) (a + (p : ℤ))))) :
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + (p : ℤ))))) :
     (shiftsFrom Z m).leftOrthogonal
-      ((DerivedCategory.singleFunctor (Mods A n) 0).obj (twistingSheaf (polyGrading A n) a)) := by
+      ((DerivedCategory.singleFunctor (Mods A n) 0).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) a)) := by
   let K := koszulComplex A n a
   -- the bottom of the stupid filtration is `𝒪_X(a)` in degree zero
   let e₀ : stupidFiltration K 0 ≅
-      (DerivedCategory.singleFunctor (Mods A n) 0).obj (twistingSheaf (polyGrading A n) a) :=
+      (DerivedCategory.singleFunctor (Mods A n) 0).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) a) :=
     (DerivedCategory.Q.mapIso (asIso (stupidTruncLEι K 0))).symm ≪≫
       DerivedCategory.Q.mapIso ((single (Mods A n) (.up ℤ) 0).mapIso
         (biproductUniqueIso (koszulFamily A n a 0) ≪≫
-          eqToIso (congrArg (twistingSheaf (polyGrading A n)) (add_zero a)))) ≪≫
+          eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n)) (add_zero a)))) ≪≫
       ((DerivedCategory.singleFunctorIsoCompQ (Mods A n) 0).app _).symm
   -- the top of the stupid filtration is the whole acyclic complex
   have htop : IsZero (stupidFiltration K (n + 1)) := by
     have hiso : K ≅ K.stupidTrunc (ComplexShape.embeddingUpIntLE ((n : ℤ) + 1)) :=
       asIso (K.πStupidTrunc (ComplexShape.embeddingUpIntLE ((n : ℤ) + 1)))
     have hac : IsZero (DerivedCategory.Q.obj K) :=
-      DerivedCategory.isZero_Q_obj_of_acyclic _ (acyclic_koszulComplex A n a)
+      CategoryTheory.DerivedCategory.isZero_Q_obj_of_acyclic _ (acyclic_koszulComplex A n a)
     have hz : IsZero (DerivedCategory.Q.obj
         (K.stupidTrunc (ComplexShape.embeddingUpIntLE (((n + 1 : ℕ) : ℤ))))) := by
       have he : (((n + 1 : ℕ) : ℤ)) = (n : ℤ) + 1 := by push_cast; ring
@@ -140,11 +140,11 @@ theorem singleFunctor_twistingSheaf_mem_leftOrthogonal_of_add (Z : DerivedCatego
       exact hac.of_iso (DerivedCategory.Q.mapIso hiso.symm)
     exact hz
   refine (shiftsFrom Z m).leftOrthogonal.prop_of_iso e₀
-    ((shiftsFrom Z m).leftOrthogonal.prop_of_isZero_of_stupidFiltration
+    ((CategoryTheory.ObjectProperty.prop_of_isZero_of_stupidFiltration (shiftsFrom Z m).leftOrthogonal
       (U := stupidFiltration K)
       (B := fun p : ℕ => ((DerivedCategory.singleFunctor (Mods A n) 0).obj
         (K.X (p : ℤ)))⟦(1 - (p : ℤ) : ℤ)⟧)
-      (n + 1) (fun p hp _ => exists_distTriang_stupidFiltration _ p hp) htop ?_)
+      (n + 1) (fun p hp _ => exists_distTriang_stupidFiltration _ p hp) htop) ?_)
   intro p hp hpM
   refine shift_mem_leftOrthogonal_shiftsFrom ?_ _ (by omega)
   refine (shiftsFrom Z m).leftOrthogonal.prop_of_iso
@@ -157,11 +157,11 @@ orthogonal to every `Z[j]`, `j ≥ m`, then so is every `𝒪_X(-N)`, `N ≥ 0`.
 theorem singleFunctor_twistingSheaf_mem_leftOrthogonal (Z : DerivedCategory (Mods A n)) (m : ℤ)
     (h : ∀ d : Fin (n + 1), (shiftsFrom Z m).leftOrthogonal
       ((DerivedCategory.singleFunctor (Mods A n) 0).obj
-        (twistingSheaf (polyGrading A n) (-(d : ℤ)))))
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(d : ℤ)))))
     (N : ℕ) :
     (shiftsFrom Z m).leftOrthogonal
       ((DerivedCategory.singleFunctor (Mods A n) 0).obj
-        (twistingSheaf (polyGrading A n) (-(N : ℤ)))) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(N : ℤ)))) := by
   induction N using Nat.strong_induction_on with
   | _ N ih =>
     by_cases hN : N ≤ n
@@ -180,7 +180,7 @@ private theorem isLE_of_hom_singleFunctor_twistingSheaf_eq_zero_mods
       ((DerivedCategory.homologyFunctor (Mods A n) i).obj Z))
     (m : ℤ) (h : ∀ (d : Fin (n + 1)) (j : ℤ), m ≤ j →
       ∀ f : (DerivedCategory.singleFunctor (Mods A n) 0).obj
-          (twistingSheaf (polyGrading A n) (-(d : ℤ))) ⟶ (shiftFunctor _ j).obj Z, f = 0) :
+          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(d : ℤ))) ⟶ (shiftFunctor _ j).obj Z, f = 0) :
     Z.IsLE (m - 1) := by
   have horth := singleFunctor_twistingSheaf_mem_leftOrthogonal Z m fun d Y f ⟨j, hj, ⟨e⟩⟩ => by
     rw [← cancel_mono e.hom, zero_comp]
@@ -199,9 +199,9 @@ private theorem isLE_of_hom_singleFunctor_twistingSheaf_eq_zero_mods
     rw [hdj]
   · rintro M ⟨N, rfl⟩ f
     let g : (DerivedCategory.singleFunctor (Mods A n) p).obj
-        (twistingSheaf (polyGrading A n) (-(N : ℤ))) ⟶ Z := f
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(N : ℤ))) ⟶ Z := f
     let e := ((DerivedCategory.singleFunctors (Mods A n)).shiftIso p 0 p (by ring)).app
-      (twistingSheaf (polyGrading A n) (-(N : ℤ)))
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(N : ℤ)))
     exact eq_zero_of_epi_comp_shift_map_eq_zero p e.inv g (horth N _ ⟨p, by omega, ⟨Iso.refl _⟩⟩)
 
 end Koszul
@@ -217,7 +217,7 @@ theorem isLE_of_hom_singleFunctor_twistingSheaf_eq_zero
         (AlgebraicGeometry.Proj (polyGrading A n)).Modules i).obj Z))
     (m : ℤ) (h : ∀ (d : Fin (n + 1)) (j : ℤ), m ≤ j →
       ∀ f : (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
-          (twistingSheaf (polyGrading A n) (-(d : ℤ))) ⟶ (shiftFunctor _ j).obj Z, f = 0) :
+          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(d : ℤ))) ⟶ (shiftFunctor _ j).obj Z, f = 0) :
     Z.IsLE (m - 1) :=
   @isLE_of_hom_singleFunctor_twistingSheaf_eq_zero_mods A _ n hD Z hZ m h
 

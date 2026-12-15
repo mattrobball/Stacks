@@ -39,18 +39,20 @@ fibred in groupoids; it is stated here in that generality.
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w'
 
 namespace AlgebraicGeometry.Stack.FibredDenseSubsite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (i : 𝒳 ⥤ 𝒴) [i.Full] [i.Faithful]
   (J : GrothendieckTopology 𝒳) (K : GrothendieckTopology 𝒴) [i.IsDenseSubsite J K]
 
@@ -109,14 +111,14 @@ include hp hq in
 /-- **A global presentation on a slice of `𝒳` extends to the corresponding slice of `𝒴`.** -/
 theorem hasGlobalPresentation_over_of_moduleRestriction (R : Sheaf K RingCat.{u})
     (M : SheafOfModules.{u} R) (x : 𝒳)
-    (h : (((Stacks.DenseSubsiteModules.moduleRestriction J K i R).obj M).over
-      x).HasGlobalPresentation) :
-    (M.over (i.obj x)).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((Stacks.DenseSubsiteModules.moduleRestriction J K i R).obj M).over
+      x))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over (i.obj x))) := by
   let := Stacks.Sites.overPost_isDenseSubsite (J := J) (K := K) i x
   have := hp.essentiallySmall_over x
   have := hq.essentiallySmall_over (i.obj x)
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} (J.over x)
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} (J.over x)
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
     (K.over (i.obj x))
   have : (J.over x).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
@@ -156,8 +158,8 @@ include hp hq in
 quasi-coherent.** -/
 theorem isQuasicoherentOnSite_of_moduleRestriction (R : Sheaf K RingCat.{u})
     (M : SheafOfModules.{u} R)
-    (h : ((Stacks.DenseSubsiteModules.moduleRestriction J K i R).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K i R).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain ⟨I, X, hX, hpres⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation _).mp h
   exact (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation _).mpr
@@ -168,8 +170,9 @@ theorem isQuasicoherentOnSite_of_moduleRestriction (R : Sheaf K RingCat.{u})
 end AlgebraicGeometry.Stack.FibredDenseSubsite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- **The pointwise quotient is cover-dense in the quotient stack**: the charted points already
@@ -196,13 +199,13 @@ topologies. -/
 theorem isDenseSubsite_pointwiseToQuotientStack :
     (pointwiseToQuotientStack G).IsDenseSubsite
       (BigFppfOver.associatedTopology C S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
       (BigFppfOver.associatedTopology C S hS (quotientStack G).p .fppf) :=
-  Functor.isDenseSubsite_inheritedTopology
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p (𝟭 _)
+  CategoryTheory.Functor.isDenseSubsite_inheritedTopology
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p (𝟭 _)
     (pointwiseToQuotientStack G) (quotientStack G).p
     (BigFppfOver.baseOverTopology C S hS .fppf) (BigFppfOver.baseOverTopology C S hS .fppf)
-    (isFiberedInGroupoids_presheafOfGroupoids _) (isFiberedInGroupoids_quotientStack G)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) (isFiberedInGroupoids_quotientStack G)
     { functorPushforward_mem_iff := fun {_ R} => by
         rw [Sieve.functorPushforward_id]; exact Iff.rfl }
     (fun y R => by
@@ -213,3 +216,4 @@ theorem isDenseSubsite_pointwiseToQuotientStack :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

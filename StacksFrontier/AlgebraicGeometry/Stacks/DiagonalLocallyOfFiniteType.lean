@@ -73,9 +73,10 @@ the criterion's conclusion which concerns the target holds for every element.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom
 
@@ -102,7 +103,7 @@ at some stage.
 
 This is the surjectivity of the comparison from the colimit of the presheaves of vertical
 morphisms over the stages, written without colimits. -/
-theorem exists_restrict_eq_of_descentHom (hp : p.IsFiberedInGroupoids)
+theorem exists_restrict_eq_of_descentHom (hp : (Functor.IsFiberedInGroupoids p))
     (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
     {I : Type vI} [Category.{wI} I] [Nonempty I] (D : I ⥤ 𝒯) (c : Cone D)
     (hdesc : Deformation.Artin.DescentHom p (D ⋙ p𝒯) (p𝒯.mapCone c))
@@ -187,6 +188,7 @@ theorem exists_restrict_eq_of_descentHom (hp : p.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -198,7 +200,7 @@ the target as an instance argument, so this is what instance search needs in ord
 for this property; the content is the fpqc statement
 `AlgebraicGeometry.Space.isLocallyOfFiniteType_isLocalAtTarget_fpqc`. -/
 instance locallyOfFiniteTypeProperty_isLocalAtTarget_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (locallyOfFiniteTypeProperty B S hS).IsLocalAtTarget
       (Topology.fppf.precoverage.{u, v} B S hS) :=
   (isLocallyOfFiniteType_isLocalAtTarget_fpqc.{u, v} B S hS).of_le
@@ -207,6 +209,7 @@ instance locallyOfFiniteTypeProperty_isLocalAtTarget_fppf
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -222,8 +225,8 @@ private theorem subsingleton_colimit {J : Type v} [Category.{w} J] [IsFiltered J
     (hG (IsFiltered.max i j)).elim (G.map (IsFiltered.leftToMax i j) x)
       (G.map (IsFiltered.rightToMax i j) y)]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Stacks 0CXI.** Let `𝒳` be a category fibred in groupoids over the big fppf site of a scheme
 `S` whose diagonal `Δ : 𝒳 ⟶ 𝒳 × 𝒳` is representable by algebraic spaces. If `𝒳` is limit
@@ -266,8 +269,8 @@ theorem isLocallyOfFiniteType_diagonal
   have hp := 𝒳.isFiberedInGroupoids
   have hfib : 𝒳.val.p.IsFibered := hp.isFibered
   obtain ⟨e⟩ :=
-    (TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp ⟨eF⟩
-  let pe := PresheafOfCategories.PointwiseEquiv.ofUliftIso e
+    (CategoryTheory.TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp ⟨eF⟩
+  let pe := CategoryTheory.PresheafOfCategories.PointwiseEquiv.ofUliftIso e
   -- the system of affine schemes over `U` as a system over `S`
   have haff : ∀ i, IsAffineOver B S hS ((D ⋙ Over.map U.hom).obj i) := fun i => hDaff i
   have hcaff' : IsAffineOver B S hS ((Over.map U.hom).obj c.pt) := hcaff
@@ -294,13 +297,13 @@ theorem isLocallyOfFiniteType_diagonal
       ((BigAffineFppf.inclusion B S hS).mapCone c')
   -- descend the section
   obtain ⟨k, χ, hχ⟩ :=
-    TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
-      (TwoFibreProductOver.DiagonalFibre.h1' hy) (TwoFibreProductOver.DiagonalFibre.h2' hy)
+    CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
+      (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h1' hy) (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h2' hy)
       D c hdesc ((pe.equiv (op c.pt)).symm x)
   refine ⟨colimit.ι (D.op ⋙ F) (op k) (pe.equiv (op (D.obj k)) χ), ?_, ?_⟩
   · rw [colimit.ι_desc_apply]
     refine Eq.trans ?_ ((pe.equiv (op c.pt)).apply_symm_apply x)
-    rw [← hχ, ← TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
+    rw [← hχ, ← CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
     exact (pe.naturality (c.π.app k).op χ).symm
   · have : Subsingleton (colimit (D.op ⋙ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))) := by
       refine subsingleton_colimit _ (fun j => ?_)
@@ -310,3 +313,4 @@ theorem isLocallyOfFiniteType_diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

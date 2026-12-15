@@ -37,11 +37,13 @@ restriction from the centre to the exceptional corner is surjective. This is the
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **Short exactness of a Mayer–Vietoris short complex of abelian groups.** The short complex
 `A ⟶ B ⊞ C ⟶ D` with maps `a ↦ (r₁ a, r₂ a)` and `(b, c) ↦ s₁ b - s₂ c` is short exact when the
@@ -53,21 +55,21 @@ theorem shortExact_biprodLift_biprodDesc {A B C D : AddCommGrpCat.{v}} (r₁ : A
     (hmid : ∀ b c, s₁ b = s₂ c → ∃ a, r₁ a = b ∧ r₂ a = c)
     (hsurj : ∀ d, ∃ b c, s₁ b + s₂ c = d) :
     (ShortComplex.mk _ _ w).ShortExact := by
-  have hfst (x : ToType (B ⊞ C)) : (biprod.fst : B ⊞ C ⟶ B) x = ((biprodIsoProd B C).hom x).1 := by
-    conv_lhs => rw [← (biprodIsoProd B C).hom_inv_id_apply x]
-    exact biprodIsoProd_inv_comp_fst_apply B C _
-  have hsnd (x : ToType (B ⊞ C)) : (biprod.snd : B ⊞ C ⟶ C) x = ((biprodIsoProd B C).hom x).2 := by
-    conv_lhs => rw [← (biprodIsoProd B C).hom_inv_id_apply x]
-    exact biprodIsoProd_inv_comp_snd_apply B C _
+  have hfst (x : ToType (B ⊞ C)) : (biprod.fst : B ⊞ C ⟶ B) x = ((_root_.AddCommGrpCat.biprodIsoProd B C).hom x).1 := by
+    conv_lhs => rw [← (_root_.AddCommGrpCat.biprodIsoProd B C).hom_inv_id_apply x]
+    exact _root_.AddCommGrpCat.biprodIsoProd_inv_comp_fst_apply B C _
+  have hsnd (x : ToType (B ⊞ C)) : (biprod.snd : B ⊞ C ⟶ C) x = ((_root_.AddCommGrpCat.biprodIsoProd B C).hom x).2 := by
+    conv_lhs => rw [← (_root_.AddCommGrpCat.biprodIsoProd B C).hom_inv_id_apply x]
+    exact _root_.AddCommGrpCat.biprodIsoProd_inv_comp_snd_apply B C _
   have hext (x y : ToType (B ⊞ C)) (h₁ : (biprod.fst : B ⊞ C ⟶ B) x = (biprod.fst : B ⊞ C ⟶ B) y)
       (h₂ : (biprod.snd : B ⊞ C ⟶ C) x = (biprod.snd : B ⊞ C ⟶ C) y) : x = y := by
     rw [hfst, hfst] at h₁
     rw [hsnd, hsnd] at h₂
-    exact (ConcreteCategory.bijective_of_isIso (biprodIsoProd B C).hom).1 (Prod.ext h₁ h₂)
+    exact (ConcreteCategory.bijective_of_isIso (_root_.AddCommGrpCat.biprodIsoProd B C).hom).1 (Prod.ext h₁ h₂)
   have hg (x : ToType (B ⊞ C)) : biprod.desc s₁ (-s₂) x =
       s₁ ((biprod.fst : B ⊞ C ⟶ B) x) - s₂ ((biprod.snd : B ⊞ C ⟶ C) x) := by
-    conv_lhs => rw [← (biprodIsoProd B C).hom_inv_id_apply x]
-    rw [biprodIsoProd_inv_comp_desc_apply, hfst, hsnd]
+    conv_lhs => rw [← (_root_.AddCommGrpCat.biprodIsoProd B C).hom_inv_id_apply x]
+    rw [_root_.AddCommGrpCat.biprodIsoProd_inv_comp_desc_apply, hfst, hsnd]
     simp [sub_eq_add_neg]
   have hl₁ (a : ToType A) : (biprod.fst : B ⊞ C ⟶ B) (biprod.lift r₁ r₂ a) = r₁ a := by
     rw [← ConcreteCategory.comp_apply, biprod.lift_fst]
@@ -85,16 +87,17 @@ theorem shortExact_biprodLift_biprodDesc {A B C D : AddCommGrpCat.{v}} (r₁ : A
   · rw [AddCommGrpCat.epi_iff_surjective]
     intro d
     obtain ⟨b, c, rfl⟩ := hsurj d
-    refine ⟨(biprodIsoProd B C).inv (b, -c), ?_⟩
+    refine ⟨(_root_.AddCommGrpCat.biprodIsoProd B C).inv (b, -c), ?_⟩
     change biprod.desc s₁ (-s₂) _ = _
-    rw [biprodIsoProd_inv_comp_desc_apply]
+    rw [_root_.AddCommGrpCat.biprodIsoProd_inv_comp_desc_apply]
     simp
 
 end AddCommGrpCat
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
   [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
 
@@ -150,7 +153,7 @@ omit [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
 surjective.** Over an affine object every section of `X ↦ Γ(Xᵃʷⁿ, 𝒪)` is the `pⁿ`-th root of the
 pullback of a function, and the stage maps commute with restriction. -/
 theorem surjective_awnSections_map_of_surjective {V W : BigHOver B S hS} (f : W ⟶ V)
-    (hW : IsAffine ((BigHOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj W))
     (hf : Function.Surjective ((BigHOver.toScheme B S hS).map f).appTop) :
     Function.Surjective ((awnSections B S hS).map f.op) := by
   intro y
@@ -174,9 +177,9 @@ variable {B S hS}
 omit [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
   [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
 /-- The centre of a square of the family tested by Stacks 0EWR is a closed immersion. -/
-theorem _root_.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.isClosedImmersion_center
+theorem _root_.Stacks.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.isClosedImmersion_center
     (sq : GeneratorAlmostBlowUpSquare B S hS) :
-    IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₃₄) := by
+    AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₃₄) := by
   obtain ⟨e⟩ := sq.centerIso
   have hiso : IsIso e.hom.left :=
     (Over.forget ((BigHOver.toScheme B S hS).obj sq.square.X₄)).map_isIso e.hom
@@ -185,47 +188,47 @@ theorem _root_.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.isClosedImmersion_c
   rw [← heq]
   infer_instance
 
-omit [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
-  [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS) AddCommGrpCat.{u + 1}]
+  [(Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
 /-- The centre of a square of the family tested by Stacks 0EWR has affine underlying scheme, being
 closed in the affine base. -/
-theorem _root_.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.isAffine_center
+theorem _root_.Stacks.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.isAffine_center
     (sq : GeneratorAlmostBlowUpSquare B S hS) :
-    IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₃) := by
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₃) := by
   have := sq.isAffine_base
   have := sq.isClosedImmersion_center
-  exact (IsClosedImmersion.isAffine_surjective_of_isAffine
+  exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigHOver.toScheme B S hS).map sq.square.f₃₄)).1
 
-omit [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
-  [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS) AddCommGrpCat.{u + 1}]
+  [(Stacks.AlgebraicGeometry.BigHOver.fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
 /-- **The corners of a square of Example 0EVG.** In a square of the shape of Example 0EVG the
 modification is a closed immersion, so the modification and the exceptional corner have affine
 underlying schemes, and restriction of functions from the centre to the exceptional corner is
 surjective, the exceptional corner being closed in the affine centre. -/
-theorem _root_.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.oneGenerator_corners
+theorem _root_.Stacks.AlgebraicGeometry.GeneratorAlmostBlowUpSquare.oneGenerator_corners
     (sq : GeneratorAlmostBlowUpSquare B S hS)
     (h : IsOneGeneratorAlmostBlowUpModel ((BigHOver.toScheme B S hS).map sq.square.f₂₄)
       ((BigHOver.toScheme B S hS).map sq.square.f₃₄)) :
-    IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₂) ∧
-      IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₁) ∧
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₂) ∧
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₁) ∧
       Function.Surjective ((BigHOver.toScheme B S hS).map sq.square.f₁₃).appTop := by
   obtain ⟨A, hA, _f, J, -, -, iX, iX', -, hb, -⟩ := h
-  have hcl : IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₂₄) := by
+  have hcl : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₂₄) := by
     have hb' : (BigHOver.toScheme B S hS).map sq.square.f₂₄ =
-        iX'.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ iX.inv := by
+        iX'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ iX.inv := by
       rw [← Category.assoc, ← hb, Category.assoc, iX.hom_inv_id, Category.comp_id]
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     rw [hb']
     infer_instance
   have := sq.isAffine_base
   have := sq.isAffine_center
-  have hE : IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₁₃) :=
-    MorphismProperty.of_isPullback (P := @IsClosedImmersion) sq.isPullback hcl
-  exact ⟨(IsClosedImmersion.isAffine_surjective_of_isAffine
+  have hE : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map sq.square.f₁₃) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion) sq.isPullback hcl
+  exact ⟨(AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigHOver.toScheme B S hS).map sq.square.f₂₄)).1,
-    IsClosedImmersion.isAffine_surjective_of_isAffine
+    AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigHOver.toScheme B S hS).map sq.square.f₁₃)⟩
 
 end OneGenerator
@@ -291,3 +294,4 @@ end CSquare
 
 
 end AlgebraicGeometry.BigHOver
+end Stacks

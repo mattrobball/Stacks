@@ -66,9 +66,9 @@ namespace Stacks.EtaleCohomology
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (x : GeometricPoint X) {K : Type u} [Field K]
-  (k : Spec (CommRingCat.of K) ⟶ strictHenselization B S hS (x.map f))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) {K : Type u} [Field K]
+  (k : Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f))
 
 /-- **Condition (1) of Tag 0EZV in the two models.** At the coefficient universe `u + 1` and the
 cohomology universe `u + 1`, the restriction map
@@ -128,9 +128,9 @@ for every lift `k'` of the composite `Spec K ⟶ S` to the strict henselization.
 public theorem bijective_strictHenselizationFiberRestriction_iff_forall_lift [IsSepClosed K]
     (F : Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology Ab.{u + 1}) (q : ℕ) :
     Function.Bijective (strictHenselizationFiberRestriction.{u, 0, u + 1} B hX hS f x k F q) ↔
-      ∀ k' : Spec (CommRingCat.of K) ⟶ strictHenselization B S hS (x.map f),
-        k' ≫ strictHenselizationToBase B S hS (x.map f) =
-            k ≫ strictHenselizationToBase B S hS (x.map f) →
+      ∀ k' : Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f),
+        k' ≫ AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f) =
+            k ≫ AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f) →
           Function.Bijective
             (strictHenselizationPointRestriction.{u, 0, u + 1} B hX hS f x k' F q) := by
   rw [bijective_strictHenselizationFiberRestriction_iff,
@@ -155,11 +155,11 @@ public theorem nodeBaseField_two_ne_zero : (2 : nodeBaseField.{u}) ≠ 0 := by
   norm_num at this
 
 /-- A big étale site containing the nodal cubic. -/
-public abbrev nodeSite : BigEtaleSite.{u} := BigEtaleSite.containing (nodeScheme nodeBaseField)
+public abbrev nodeSite : AlgebraicGeometry.BigEtaleSite.{u} := AlgebraicGeometry.BigEtaleSite.containing (nodeScheme nodeBaseField)
 
 /-- `nodeSite` contains the node. -/
 public theorem contains_nodeSite : nodeSite.{u}.Contains (nodeScheme nodeBaseField) :=
-  BigEtaleSite.contains_containing _
+  AlgebraicGeometry.BigEtaleSite.contains_containing _
 
 /-- The branch `X = Spec(𝒪^{sh}_{S,s̄}/(y - x√(1 + x)))` of the node. -/
 public abbrev branchOfNode : Scheme.{u} :=
@@ -167,17 +167,17 @@ public abbrev branchOfNode : Scheme.{u} :=
     (nodePoint_hom_closedPoint nodeBaseField) nodeBaseField_two_ne_zero
 
 /-- A big étale site containing the node and the branch. -/
-public abbrev nodeAndBranchSite : BigEtaleSite.{u} :=
-  BigEtaleSite.ofSet ({nodeScheme nodeBaseField, branchOfNode} : Set Scheme.{u})
+public abbrev nodeAndBranchSite : AlgebraicGeometry.BigEtaleSite.{u} :=
+  AlgebraicGeometry.BigEtaleSite.ofSet ({nodeScheme nodeBaseField, branchOfNode} : Set Scheme.{u})
 
 /-- `nodeAndBranchSite` contains the node. -/
 public theorem nodeAndBranchSite_contains_node :
     nodeAndBranchSite.{u}.Contains (nodeScheme nodeBaseField) :=
-  BigEtaleSite.contains_ofSet _ (Set.mem_insert _ _)
+  AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (Set.mem_insert _ _)
 
 /-- `nodeAndBranchSite` contains the branch. -/
 public theorem nodeAndBranchSite_contains_branch : nodeAndBranchSite.{u}.Contains branchOfNode :=
-  BigEtaleSite.contains_ofSet _ (Set.mem_insert_of_mem _ rfl)
+  AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (Set.mem_insert_of_mem _ rfl)
 
 /-- The morphism `f : X ⟶ S` from the branch to the node. -/
 public abbrev branchOfNodeToNode : branchOfNode.{u} ⟶ nodeScheme nodeBaseField :=
@@ -185,7 +185,7 @@ public abbrev branchOfNodeToNode : branchOfNode.{u} ⟶ nodeScheme nodeBaseField
     (nodePoint_hom_closedPoint nodeBaseField) nodeBaseField_two_ne_zero
 
 /-- The geometric point `x̄` of the branch over the node. -/
-public abbrev branchOfNodePoint : GeometricPoint branchOfNode.{u} :=
+public abbrev branchOfNodePoint : AlgebraicGeometry.GeometricPoint branchOfNode.{u} :=
   branchPoint nodeSite contains_nodeSite (nodePoint nodeBaseField)
     (nodePoint_hom_closedPoint nodeBaseField) nodeBaseField_two_ne_zero
 
@@ -221,9 +221,9 @@ public def offBranchPoint :
 
 /-- `κ` and `τ` lie over one point of the node, `κ` on the branch and `τ` off it. -/
 public theorem onBranchPoint_offBranchPoint_spec :
-    onBranchPoint.{u}.comp (structureSheafStalkFromLocalRing nodeSite _ contains_nodeSite
+    onBranchPoint.{u}.comp (AlgebraicGeometry.structureSheafStalkFromLocalRing nodeSite _ contains_nodeSite
         (nodePoint nodeBaseField)) =
-      offBranchPoint.comp (structureSheafStalkFromLocalRing nodeSite _ contains_nodeSite
+      offBranchPoint.comp (AlgebraicGeometry.structureSheafStalkFromLocalRing nodeSite _ contains_nodeSite
         (nodePoint nodeBaseField)) ∧
     onBranchPoint.{u} (branch nodeSite contains_nodeSite
       (nodePoint_hom_closedPoint nodeBaseField) nodeBaseField_two_ne_zero) = 0 ∧
@@ -235,7 +235,7 @@ public theorem onBranchPoint_offBranchPoint_spec :
 
 /-- The point `k = κ : Spec K ⟶ Spec(𝒪^{sh}_{S,s̄})` of the counterexample. -/
 public abbrev onBranchSpecPoint :
-    Spec (CommRingCat.of twoPointsField.{u}) ⟶ strictHenselization nodeAndBranchSite
+    Spec (CommRingCat.of twoPointsField.{u}) ⟶ AlgebraicGeometry.strictHenselization nodeAndBranchSite
       (nodeScheme nodeBaseField) nodeAndBranchSite_contains_node
       (branchOfNodePoint.map branchOfNodeToNode) :=
   pointAtImage nodeSite contains_nodeSite (nodePoint nodeBaseField)
@@ -295,7 +295,7 @@ public theorem not_nonempty_sepClosedFiberLocallyConstantPresentation_onBranchSp
       ⟨fun z => (isEmpty_pullback_of_not_branch nodeSite contains_nodeSite
         (nodePoint nodeBaseField) (nodePoint_hom_closedPoint nodeBaseField)
         nodeBaseField_two_ne_zero B hS hX offBranchPoint hτ).false
-        ((pullback.lift (pullback.fst _ t ≫ pullback.fst (strictHenselizationToBase B _ hX x ≫ f)
+        ((pullback.lift (pullback.fst _ t ≫ pullback.fst (AlgebraicGeometry.strictHenselizationToBase B _ hX x ≫ f)
           (sepClosedPointToBase B hS f x k)) (pullback.snd _ t) ?_).base z)⟩ hb.1
     rw [Category.assoc, ← strictHenselizationFiberMap_comp_fst, ← Category.assoc,
       pullback.condition, Category.assoc, pullback.lift_fst]
@@ -314,9 +314,9 @@ algebraically closed with `K`-points `κ` on and `τ` off the branch over one po
 `ℱ = ℤ` and `q = 0`. Condition (2) sees only the fibre `Spec K` over `κ` and holds; condition (1)
 also sees the empty fibre over `τ` and fails. -/
 public theorem not_forall_bijective_strictHenselizationFiberRestriction_iff :
-    ¬ ∀ (B : BigEtaleSite.{u}) (X S : Scheme.{u}) (hX : B.Contains X) (hS : B.Contains S)
-      (f : X ⟶ S) (x : GeometricPoint X) (K : Type u) [Field K] [IsSepClosed K]
-      (k : Spec (CommRingCat.of K) ⟶ strictHenselization B S hS (x.map f))
+    ¬ ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (X S : Scheme.{u}) (hX : B.Contains X) (hS : B.Contains S)
+      (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) (K : Type u) [Field K] [IsSepClosed K]
+      (k : Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f))
       (F : Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{max (u + 1) 0})
       (q : ℕ),
       Function.Bijective (strictHenselizationFiberRestriction.{u, 0, u + 1} B hX hS f x k F q) ↔

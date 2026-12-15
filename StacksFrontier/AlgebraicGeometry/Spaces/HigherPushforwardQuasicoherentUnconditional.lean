@@ -56,21 +56,23 @@ import closure and then fails on the universe constraint.  Both attributes are `
 * [Stacks Project, Tag 03KL](https://stacks.math.columbia.edu/tag/03KL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0720.** Let `f : X ⟶ Y` be a quasi-compact and quasi-separated morphism of
 algebraic spaces over a scheme `S`, and let `F` be a quasi-coherent `𝒪_X`-module on the small
@@ -78,9 +80,9 @@ algebraic spaces over a scheme `S`, and let `F` be a quasi-coherent `𝒪_X`-mod
 @[stacks 0720]
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward' {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (i : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
-    (((modulePushforward B S hS f).rightDerived i).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived i).obj F)) :=
   isQuasicoherentOnSite_rightDerived_of_forall_affine_chart' B S hS f hfqc hfqs F i
     fun V hV hqc hqs _ ↦
       isQuasicoherentOnSite_rightDerived_modulePushforward_of_isAffineSpace_target B S hS
@@ -93,3 +95,4 @@ theorem isQuasicoherentOnSite_rightDerived_modulePushforward' {X Y : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

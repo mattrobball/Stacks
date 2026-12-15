@@ -42,7 +42,8 @@ of the field-factor case to a surjective tensor-product factor.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -54,6 +55,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- Let `A` be a discrete valuation ring with fraction field `K` and let `L / K` be a finite
 separable extension. The ramification index and the inertia degree of a maximal ideal `m` of
@@ -232,7 +234,7 @@ private theorem finite_artin_schreier
     (hgen : Algebra.adjoin K {z} = ⊤) : Module.Finite K L := by
   let : Fact p.Prime := ⟨hp⟩
   let f : K[X] := X ^ p - X - C ξ
-  have hmonic : f.Monic := monic_X_pow_sub_X_sub_C
+  have hmonic : f.Monic := Polynomial.monic_X_pow_sub_X_sub_C
   have hroot : aeval z f = 0 := by
     dsimp [f]
     simp [hz]
@@ -271,7 +273,7 @@ private theorem isGalois_artin_schreier
     (hgen : Algebra.adjoin K {z} = ⊤) : IsGalois K L := by
   let : Fact p.Prime := ⟨hp⟩
   let f : K[X] := X ^ p - X - C ξ
-  have hmonic : f.Monic := monic_X_pow_sub_X_sub_C
+  have hmonic : f.Monic := Polynomial.monic_X_pow_sub_X_sub_C
   have hroot : aeval z f = 0 := by
     dsimp [f]
     simp [hz]
@@ -444,3 +446,4 @@ theorem finrank_eq_one_or_prime_of_adjoin_root_artinSchreier
   exact ⟨hfin, (Nat.dvd_prime hp).mp hdegree⟩
 
 end IsDiscreteValuationRing
+end Stacks

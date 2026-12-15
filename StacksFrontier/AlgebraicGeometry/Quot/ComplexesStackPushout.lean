@@ -60,9 +60,10 @@ fibred-in-groupoids witness is a hypothesis `hfib`, as in
 * [Stacks Project, Tag 07WP](https://stacks.math.columbia.edu/tag/07WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u v w
 
@@ -79,20 +80,20 @@ The squares (RS*) quantifies over have affine corners and a first order thickeni
 finite order, and a morphism of affine schemes is affine; this is
 `Deformation.Artin.satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine`. -/
 theorem satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_finiteOrder
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hcomp :
       letI : p.IsFibered := hp.isFibered
-      ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
+      ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
         (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-        Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map f) →
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          (fiberSquareComparison p (Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
+        Stacks.Thickenings.IsFiniteOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+        IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) →
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
     SatisfiesRSStar B S hS p hp :=
   satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine B S hS p hp
     fun i f a b w hX _hX' hY _hY' hfirst hpush =>
@@ -120,9 +121,9 @@ space takes the pushout to a fibre product of sets (Stacks 07SY); it is
 `Deformation.Artin.fullyFaithful_fiberSquareComparison_of_hasRepresentableDiagonal`. Only a
 thickening is needed here, not one of finite order. -/
 def fullyFaithful_complexesFiberSquareComparison (D : ComplexesSituation B S hS)
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (h0DLG : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
     {Z Z' Y Y' : BigFppfOver B S hS} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y')
     (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
@@ -133,10 +134,10 @@ def fullyFaithful_complexesFiberSquareComparison (D : ComplexesSituation B S hS)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : (complexesFunctor D).IsFibered := hfib.isFibered
     (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-      (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).FullyFaithful :=
+      (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).FullyFaithful :=
   letI : (complexesFunctor D).IsFibered := hfib.isFibered
   Deformation.Artin.fullyFaithful_fiberSquareComparison_of_hasRepresentableDiagonal B S hS
-    (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib) h0DLG i f a b w hi hpush
+    (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib) h0DLG i f a b w hi hpush
 
 /-- **Stacks 0DLK, from Stacks 0DLG and the essential surjectivity half.** In Situation 0DLE, let
 `i ≫ a = f ≫ b` be a commutative square of the site whose image in schemes is a pushout
@@ -151,9 +152,9 @@ equivalence, granted
 * `hES`: the functor is essentially surjective at the square, the second half of the source's
   proof (Stacks 07W3, 0DL7 and 0DL4). -/
 theorem isEquivalence_complexesFiberSquareComparison_of_essSurj (D : ComplexesSituation B S hS)
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (h0DLG : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
     {Z Z' Y Y' : BigFppfOver B S hS} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y')
     (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
@@ -164,10 +165,10 @@ theorem isEquivalence_complexesFiberSquareComparison_of_essSurj (D : ComplexesSi
       ((BigFppfOver.toScheme B S hS).map b))
     (hES : letI : (complexesFunctor D).IsFibered := hfib.isFibered
       (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-        (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
+        (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
     letI : (complexesFunctor D).IsFibered := hfib.isFibered
     (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-      (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
   let : (complexesFunctor D).IsFibered := hfib.isFibered
   have hFF := fullyFaithful_complexesFiberSquareComparison D hfib h0DLG i f a b w
     hi.isThickening hpush
@@ -183,9 +184,9 @@ affine morphism (`hES`), the category `Complexes_{X/B}` satisfies condition (RS*
 `ComplexesSituation.isEquivalence_complexesFiberSquareComparison_of_essSurj`, and (RS*) is
 `Deformation.Artin.satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_finiteOrder`. -/
 theorem satisfiesRSStar_complexesFunctor_of_essSurj (D : ComplexesSituation B S hS)
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (h0DLG : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
     (hES : letI : (complexesFunctor D).IsFibered := hfib.isFibered
       ∀ {Z Z' Y Y' : BigFppfOver B S hS} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y')
         (w : i ≫ a = f ≫ b),
@@ -196,7 +197,7 @@ theorem satisfiesRSStar_complexesFunctor_of_essSurj (D : ComplexesSituation B S 
             ((BigFppfOver.toScheme B S hS).map a)
             ((BigFppfOver.toScheme B S hS).map b) →
           (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-            (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
+            (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
     Deformation.Artin.SatisfiesRSStar B S hS (complexesFunctor D) hfib :=
   Deformation.Artin.satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_finiteOrder
     B S hS (complexesFunctor D) hfib fun i f a b w hi hf hpush =>
@@ -212,9 +213,9 @@ shape. It is condition (RS*)
 followed by the implication (RS*) ⟹ (RS) of Stacks 0CXN, observation (4)
 (`Deformation.Artin.satisfiesRS_of_satisfiesRSStar`). -/
 theorem satisfiesRS_complexesFunctor_of_essSurj (D : ComplexesSituation B S hS)
-    (hfib : (complexesFunctor D).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (h0DLG : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib))
     (hES : letI : (complexesFunctor D).IsFibered := hfib.isFibered
       ∀ {Z Z' Y Y' : BigFppfOver B S hS} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y')
         (w : i ≫ a = f ≫ b),
@@ -225,7 +226,7 @@ theorem satisfiesRS_complexesFunctor_of_essSurj (D : ComplexesSituation B S hS)
             ((BigFppfOver.toScheme B S hS).map a)
             ((BigFppfOver.toScheme B S hS).map b) →
           (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-            (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
+            (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).EssSurj) :
     Deformation.Artin.SatisfiesRS B S hS (complexesFunctor D) hfib :=
   Deformation.Artin.satisfiesRS_of_satisfiesRSStar B S hS (complexesFunctor D) hfib
     (satisfiesRSStar_complexesFunctor_of_essSurj D hfib h0DLG hES)
@@ -233,3 +234,4 @@ theorem satisfiesRS_complexesFunctor_of_essSurj (D : ComplexesSituation B S hS)
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

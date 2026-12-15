@@ -187,7 +187,7 @@ universe u
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
   (hX : topologicalKrullDim X ≤ 1) (E : X.Modules) (rank : ℕ)
-  [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
   (Y : genericPointsOne X → Scheme.{u}) (i : ∀ ξ, Y ξ ⟶ X)
   (hproper : ∀ ξ, IsProper (i ξ ≫ f)) (hdimY : ∀ ξ, topologicalKrullDim (Y ξ) ≤ 1)
 
@@ -199,11 +199,11 @@ theorem curveDegree_eq_finsum_componentDegree
     (hreduce : curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X, @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
         ((Scheme.Modules.pullback (i ξ)).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
+        (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
     (hirreducible : ∀ ξ : genericPointsOne X,
       @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
           ((Scheme.Modules.pullback (i ξ)).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
+          (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ) :
     curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X,
@@ -220,16 +220,16 @@ theorem exists_curveDegree_eq_finsum
     (hreduce : curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X, @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
         ((Scheme.Modules.pullback (i ξ)).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
+        (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
     (hirreducible : ∀ ξ : genericPointsOne X,
       @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
           ((Scheme.Modules.pullback (i ξ)).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
+          (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ) :
     ∃ (hproperC : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
       (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
       (hrank : ∀ ξ : genericPointsOne X,
-        _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank),
       curveDegree k f hX E rank =
         ∑ᶠ ξ : genericPointsOne X,
@@ -247,11 +247,11 @@ theorem curveDegree_eq_sum_componentDegree [Fintype (genericPointsOne X)]
     (hreduce : curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X, @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
         ((Scheme.Modules.pullback (i ξ)).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
+        (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank))
     (hirreducible : ∀ ξ : genericPointsOne X,
       @curveDegree k _ (Y ξ) (i ξ ≫ f) (hproper ξ) (hdimY ξ)
           ((Scheme.Modules.pullback (i ξ)).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
+          (isFiniteLocallyFreeOfRank_pullback (i ξ) E rank) =
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ) :
     curveDegree k f hX E rank =
       ∑ ξ : genericPointsOne X,
@@ -275,21 +275,21 @@ theorem curveDegree_eq_finsum_componentDegree_of_stalk_bijective
     (σ : genericPointsOne X → Fin N) (hσ : Function.Injective σ)
     (Z : Set X) (hZfin : Z.Finite) (hZcl : ∀ x ∈ Z, IsClosed ({x} : Set X))
     (hbij : ∀ x ∉ Z, Function.Bijective (ConcreteCategory.hom
-      ((_root_.AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
+      ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
         (Scheme.Modules.pushforwardUnitSeriesMap ι N))))
     (hirreducible : ∀ ξ : genericPointsOne X,
       @curveDegree k _ (Zs (σ ξ)) (ι (σ ξ) ≫ f) _
           (le_trans (IsClosedImmersion.isClosedEmbedding
             (ι (σ ξ))).isInducing.topologicalKrullDim_le hX)
           ((Scheme.Modules.pullback (ι (σ ξ))).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (ι (σ ξ)) E rank) =
+          (isFiniteLocallyFreeOfRank_pullback (ι (σ ξ)) E rank) =
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ)
     (hzero : ∀ j : Fin N, (∀ ξ : genericPointsOne X, σ ξ ≠ j) →
       @curveDegree k _ (Zs j) (ι j ≫ f) _
         (le_trans (IsClosedImmersion.isClosedEmbedding
           (ι j)).isInducing.topologicalKrullDim_le hX)
         ((Scheme.Modules.pullback (ι j)).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (ι j) E rank) = 0) :
+        (isFiniteLocallyFreeOfRank_pullback (ι j) E rank) = 0) :
     curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X,
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ := by
@@ -297,9 +297,9 @@ theorem curveDegree_eq_finsum_componentDegree_of_stalk_bijective
   have hfinite : Finite (genericPointsOne X) :=
     (finite_genericPointsOne_of_isProper k f).to_subtype
   let _ : Fintype (genericPointsOne X) := Fintype.ofFinite _
-  rw [_root_.AlgebraicGeometry.curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective
+  rw [curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective
       k f ι hX E rank N Z hZfin hZcl hbij
-      (_root_.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f),
+      (forall_finiteDimensional_cohomologyOverField_of_isProper k f),
     finsum_eq_sum_of_fintype, ← Fin.sum_univ_eq_sum_range]
   refine (Finset.sum_subset (Finset.subset_univ (Finset.univ.image σ)) ?_).symm.trans ?_
   · intro j _ hj

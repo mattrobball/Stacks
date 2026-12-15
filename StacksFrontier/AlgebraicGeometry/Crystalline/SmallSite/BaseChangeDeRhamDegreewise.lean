@@ -160,6 +160,7 @@ The transport section itself carries none of these: its only datum beyond the ta
 * [Stacks Project, Tag 07MS](https://stacks.math.columbia.edu/tag/07MS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -172,12 +173,12 @@ attribute [local instance high]
 
 universe u uI wS wS' wA wA'
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace GlobalCrystallineSituation.SmallSite
 
@@ -286,8 +287,8 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
-  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
+  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero p Dr Om wedge deRham
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).nabla hleib)
@@ -297,7 +298,7 @@ the universe `u + 1` in which the crystalline cohomology of the chapter lives.  
 source of the comparison `...SmallSite.Computes07LG` speaks about, named so that maps into and
 out of it can be written down. -/
 def crystalDeRhamCohomology (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) (j : ℕ) : AddCommGrpCat.{u + 1} :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ) : AddCommGrpCat.{u + 1} :=
   AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
     ((crystalDeRhamComplex S A Dr g Om der p dx wedge deRham hleib R h07IT F hF
       (hsq F hF)).homology j)
@@ -309,7 +310,7 @@ satisfying the tag's hypothesis and each degree, a map
 
 `...SmallSite.Computes07LG` asserts these two groups to be isomorphic and names no map. -/
 abbrev Computes07LGMaps :=
-  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
     crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ⟶
       (cohomologyFunctor S j).obj (abelianSheaf F)
 
@@ -317,7 +318,7 @@ abbrev Computes07LGMaps :=
 carried as data rather than asserted to exist.  `computes07LGIsosOfVia` builds one from an
 invertible `Computes07LGMaps`, and `computes07LGMapsOfIsos` goes back. -/
 abbrev Computes07LGIsos :=
-  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
     crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ≅
       (cohomologyFunctor S j).obj (abelianSheaf F)
 
@@ -330,7 +331,7 @@ named family, which is what the degreewise form of [Stacks, Tag 07MU] can consum
 `Nonempty` of the tag cannot provide. -/
 def Computes07LGVia
     (γ : Computes07LGMaps S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq) : Prop :=
-  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
     IsIso (γ F hF j)
 
 /-- The underlying maps of a carried family of isomorphisms, and they are invertible by
@@ -395,7 +396,7 @@ resulting isomorphism is no particular map, so it cannot be compared with
 `computes07LGVia_computes07LGMapsComp` gives the invertibility of the composite from the
 invertibility of the factors, and the composite is a map one can name. -/
 def computes07LGMapsComp
-    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ⟶
         (sectionsComplex (wholeSpaceSystem S hp) (abelianSheaf F).obj).homology j)
     (γ : ∀ F : SheafOfModules.{u} (structureSheaf S),
@@ -405,12 +406,12 @@ def computes07LGMapsComp
 
 /-- **The composite of two invertible named comparison systems is invertible.** -/
 theorem computes07LGVia_computes07LGMapsComp
-    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ⟶
         (sectionsComplex (wholeSpaceSystem S hp) (abelianSheaf F).obj).homology j)
     (γ : ∀ F : SheafOfModules.{u} (structureSheaf S),
       ComputesCohomologyMaps (wholeSpaceSystem S hp) (abelianSheaf F))
-    (hδ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (hδ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       IsIso (δ F hF j))
     (hγ : ∀ F : SheafOfModules.{u} (structureSheaf S),
       ComputesCohomologyVia (wholeSpaceSystem S hp) (abelianSheaf F) (γ F)) :
@@ -433,11 +434,11 @@ That hypothesis `δ` is the one step this naming does *not* supply: in
 `computes07LG_of_sectionsComplexHomologyIso` it appears as a hypothesis `Nonempty`, and here as
 a named family taken as a hypothesis.  Everything after it is now a map with a name. -/
 noncomputable def computes07LGMapsOfSectionsComplexHom
-    (hlqc : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (hlqc : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       IsLocallyQuasiCoherent F)
-    (hsurj : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (hsurj : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CohomologyRestriction.IsSurjectiveComparison F.val)
-    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ⟶
         (sectionsComplex (wholeSpaceSystem S hp) (abelianSheaf F).obj).homology j) :
     Computes07LGMaps S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq :=
@@ -451,14 +452,14 @@ factor is an isomorphism by
 nothing assumed; so [Stacks, Tag 07LG] *via* a named system reduces to the single step the
 source proves with the two spectral sequences of the double complex. -/
 theorem computes07LGVia_computes07LGMapsOfSectionsComplexHom
-    (hlqc : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (hlqc : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       IsLocallyQuasiCoherent F)
-    (hsurj : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (hsurj : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CohomologyRestriction.IsSurjectiveComparison F.val)
-    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (δ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       crystalDeRhamCohomology S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq F hF j ⟶
         (sectionsComplex (wholeSpaceSystem S hp) (abelianSheaf F).obj).homology j)
-    (hδ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+    (hδ : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
       IsIso (δ F hF j)) :
     Computes07LGVia S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq
       (computes07LGMapsOfSectionsComplexHom S A Dr g Om der p dx wedge deRham hleib hp R h07IT
@@ -522,7 +523,7 @@ def TransportedDegreewiseBaseChangeIso07MU (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (φ : BaseChangeMap07MT f F' F) {D : ℕ → AddCommGrpCat.{u + 1}}
     (Γ : ∀ j : ℕ, D j ≅ (cohomologyFunctor S j).obj (abelianSheaf F)) : Prop :=
   IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤)) →
-    F'.IsQuasicoherentOnSite → IsSheafCrystal F' →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F') → IsSheafCrystal F' →
       QuasiCompact S'.toClosedFiber → QuasiSeparated S'.toClosedFiber →
         IsPullback g S.toClosedFiber S'.toClosedFiber
             (DividedPowerScheme.closedFiberMap f) →
@@ -584,8 +585,8 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
-  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
+  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero p Dr Om wedge deRham
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).nabla hleib)
@@ -605,7 +606,7 @@ def deRhamBaseChangeCohomologyMap
     (Γ : Computes07LGIsos S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq)
     (f : S.S ⟶ S'.S) {F' : SheafOfModules.{u} (structureSheaf S')}
     {F : SheafOfModules.{u} (structureSheaf S)} (φ : BaseChangeMap07MT f F' F)
-    (hF : F.IsQuasicoherentOnSite) (j : ℕ) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ) :
     (forgetBaseAction S).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) (j : ℤ)).obj
           (derivedBaseChangeTensorGlobalSections f F')) ⟶
@@ -630,7 +631,7 @@ def DeRhamDegreewiseBaseChangeIso07MU
     (Γ : Computes07LGIsos S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq)
     (f : S.S ⟶ S'.S) (gX : S.X ⟶ S'.X) (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S)) (φ : BaseChangeMap07MT f F' F)
-    (hF : F.IsQuasicoherentOnSite) : Prop :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : Prop :=
   TransportedDegreewiseBaseChangeIso07MU f gX F' F φ (fun j => Γ F hF j)
 
 /-- **[Stacks, Tag 07MU] is the de Rham degreewise statement, and nothing else.**
@@ -650,7 +651,7 @@ theorem isBaseChangeIso07MU_iff_deRhamDegreewise
     (Γ : Computes07LGIsos S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq)
     (f : S.S ⟶ S'.S) (gX : S.X ⟶ S'.X) (F' : SheafOfModules.{u} (structureSheaf S'))
     (F : SheafOfModules.{u} (structureSheaf S)) (φ : BaseChangeMap07MT f F' F)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsBaseChangeIso07MU f gX F' F φ ↔
       DeRhamDegreewiseBaseChangeIso07MU S A Dr g Om der p dx wedge deRham hleib hp R h07IT hsq
         Γ f gX F' F φ hF :=
@@ -742,3 +743,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

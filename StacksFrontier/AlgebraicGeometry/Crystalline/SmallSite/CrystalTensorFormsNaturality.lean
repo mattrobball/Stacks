@@ -23,6 +23,7 @@ crystalline site, with ambient morphism `g : T_B ⟶ T_A`.  The comparison
 * [Stacks Project, Tag 07J2](https://stacks.math.columbia.edu/tag/07J2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -32,7 +33,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -52,7 +53,7 @@ theorem appTop_restrictOpenMap_openTopRes (r : Γ(A.obj.thickening.target.scheme
   rw [← topIso_inv_eq_openTopRes, ← topIso_inv_eq_openTopRes]
   exact (congrArg (fun k ↦ (Scheme.Hom.appTop k).hom (W.topIso.inv.hom r))
     (Thickening.restrictOpenMap_targetHom g.hom W)).trans
-    (morphismRestrict_appTop_topIso_apply g.hom.targetHom.hom W r)
+    (AlgebraicGeometry.morphismRestrict_appTop_topIso_apply g.hom.targetHom.hom W r)
 
 /-- **The ring map of the restriction of `g` over `W` is the comorphism of `g` over `W`**, read
 through `Crystalline.openTopResInv`. -/
@@ -143,3 +144,5 @@ theorem restrictedToSheaf_crysDifferentials_map
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

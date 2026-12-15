@@ -108,9 +108,10 @@ No `@[stacks]` attribute is placed here: nothing in this file covers a tag.
 * [Stacks Project, Tag 0BZM](https://stacks.math.columbia.edu/tag/0BZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -119,16 +120,17 @@ attribute [local instance] HasDerivedCategory.standard
 universe uR uA uRp uS v w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Transposing along two adjunctions with the same left adjoint.** If `G` and `G'` are both
 right adjoint to `F`, the transpose of a morphism along the second adjunction is its transpose
 along the first followed by the canonical isomorphism `G ≅ G'`. -/
 theorem homEquiv_comp_rightAdjointUniq {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {G G' : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F ⊣ G') (X : C) (Y : D) (k : F.obj X ⟶ Y) :
-    adj2.homEquiv X Y k = adj1.homEquiv X Y k ≫ (rightAdjointUniq adj1 adj2).hom.app Y := by
-  rw [homEquiv_unit, homEquiv_unit, Category.assoc,
-    (rightAdjointUniq adj1 adj2).hom.naturality k, ← Category.assoc,
-    unit_rightAdjointUniq_hom_app]
+    adj2.homEquiv X Y k = adj1.homEquiv X Y k ≫ (Adjunction.rightAdjointUniq adj1 adj2).hom.app Y := by
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Category.assoc,
+    (Adjunction.rightAdjointUniq adj1 adj2).hom.naturality k, ← Category.assoc,
+    Adjunction.unit_rightAdjointUniq_hom_app]
 
 /-- **The transpose of an action is a unit.** Let `adj1 : L ⊣ Rr` and `adj2 : Rr ⊣ H`, so that
 `L ⋙ Rr` is left adjoint to `H ⋙ Rr`, let `adjT : Tens ⊣ Hm` be a second adjunction and let
@@ -149,13 +151,13 @@ theorem homEquiv_isoLeft_comp_counit {C D : Type*} [Category* C] [Category* D]
     adjT.homEquiv (Rr.obj W) (Rr.obj W)
         (pf.inv.app (Rr.obj W) ≫ Rr.map (adj1.counit.app W)) =
       Rr.map (adj2.unit.app W) ≫
-        (rightAdjointUniq (adj1.comp adj2) (adjT.ofNatIsoLeft pf.symm)).hom.app (Rr.obj W) := by
+        (Adjunction.rightAdjointUniq (adj1.comp adj2) (adjT.ofNatIsoLeft pf.symm)).hom.app (Rr.obj W) := by
   have h3 : (adj1.comp adj2).homEquiv (Rr.obj W) (Rr.obj W) (Rr.map (adj1.counit.app W)) =
       Rr.map (adj2.unit.app W) := by
-    rw [comp_homEquiv]
-    simp [homEquiv_unit]
+    rw [Adjunction.comp_homEquiv]
+    simp [Adjunction.homEquiv_unit]
   rw [← h3]
-  exact (homEquiv_ofNatIsoLeft_apply adjT pf.symm (Rr.map (adj1.counit.app W))).symm.trans
+  exact (Adjunction.homEquiv_ofNatIsoLeft_apply adjT pf.symm (Rr.map (adj1.counit.app W))).symm.trans
     (homEquiv_comp_rightAdjointUniq (adj1.comp adj2) (adjT.ofNatIsoLeft pf.symm)
       (Rr.obj W) (Rr.obj W) (Rr.map (adj1.counit.app W)))
 
@@ -221,7 +223,7 @@ theorem homEquiv_symm_algebraAction (W : DerivedCategory (ModuleCat.{max v uR uA
           ((derivedHomAdjunction.{uR, uA, v} f).unit.app W) ≫
         (derivedHomRestrictScalarsInternalHomIsoOfModel.{uR, uA, v} f F comparison).hom.app
           ((ModuleCat.restrictScalars.{max v uR uA} f).mapDerivedCategory.obj W) := by
-  have h := Adjunction.homEquiv_isoLeft_comp_counit
+  have h := CategoryTheory.Adjunction.homEquiv_isoLeft_comp_counit
     (derivedExtensionScalarsAdjunction.{uR, uA, v} f F comparison)
     (derivedHomAdjunction.{uR, uA, v} f)
     ((derivedHomAdjunctionOverRing.{uR, max v uR uA, max v uR uA + 1} R).tensorHomAdjunctionAt
@@ -654,3 +656,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

@@ -62,13 +62,15 @@ subspaces of δ-dimension `k + 1`, at a component of the inverse image of `T`.
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -307,7 +309,7 @@ theorem isProper_fromPreimage (T : IntegralClosedSubspace D.site D.base D.base_m
     IsProper D.site D.base D.base_mem (T.subspace.fromPreimage π) :=
   isProper_of_isPullback D.site D.base D.base_mem
     (isClosedSubspace_preimage_integralClosedSubspace D sP hP sX hX π T).1 hP.1
-    T.isClosedSubspace.1 hX.1 (Subfunctor.isPullback_preimage π T.subspace).flip hproper
+    T.isClosedSubspace.1 hX.1 (CategoryTheory.Subfunctor.isPullback_preimage π T.subspace).flip hproper
 
 /-- **The top coefficient of `π_*(c₁(ℒ)^n ∩ π^*[T])` is read on the inverse image of `T`.** Let
 `π : P → X` be proper and flat of relative dimension `n` between good spaces, `ℒ` an invertible
@@ -558,3 +560,4 @@ end EtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

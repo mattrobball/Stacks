@@ -62,13 +62,15 @@ keep it as the hypothesis `hsrc`.
 * [Stacks Project, Tag 069P](https://stacks.math.columbia.edu/tag/069P)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Being Koszul at a point as a property of a neighbourhood -/
 
@@ -80,7 +82,7 @@ The forward direction takes the neighbourhood to be the Koszul locus, which is o
 06B8, and uses that the Koszul property at a point restricts to an open subscheme. The converse
 is the elimination form of Stacks 069F, part (2), followed by the same restriction read
 backwards along the open immersion. -/
-theorem koszulAt_iff_exists_opens {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem koszulAt_iff_exists_opens {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) :
     KoszulAt f x ↔ ∃ U : X.Opens, x ∈ U ∧ IsLocalCompleteIntersectionMorphism (U.ι ≫ f) := by
   constructor
@@ -89,12 +91,12 @@ theorem koszulAt_iff_exists_opens {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFin
     exact koszulAt_precomp_openImmersion f _ z z.property
   · rintro ⟨U, hxU, hU⟩
     obtain ⟨-, V, hzV, P, i, π, hi, hK, hπ, hfac⟩ := hU ⟨x, hxU⟩
-    have : IsImmersion i := hi
-    have hio : (U.ι ''ᵁ V).ι = (Scheme.Hom.isoImage U.ι V).inv ≫ (V.ι ≫ U.ι) := by
-      rw [← Scheme.Hom.isoImage_hom_ι U.ι V, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
+    have : AlgebraicGeometry.IsImmersion i := hi
+    have hio : (U.ι ''ᵁ V).ι = (AlgebraicGeometry.Scheme.Hom.isoImage U.ι V).inv ≫ (V.ι ≫ U.ι) := by
+      rw [← AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι U.ι V, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
     refine ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType f x, U.ι ''ᵁ V,
       ⟨⟨x, hxU⟩, hzV, rfl⟩, P,
-      (Scheme.Hom.isoImage U.ι V).inv ≫ i, π, inferInstance,
+      (AlgebraicGeometry.Scheme.Hom.isoImage U.ι V).inv ≫ i, π, inferInstance,
       Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp _ _
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_of_isOpenImmersion _)
         hK, hπ, ?_⟩
@@ -107,72 +109,72 @@ theorem koszulAt_iff_exists_opens {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFin
 /-- Postcomposition with an étale morphism preserves the Koszul property at a point: a
 factorization of `f` near the point through a Koszul-regular immersion and a smooth morphism
 factorizes `f ≫ i` through the same immersion and the smooth morphism followed by `i`. -/
-theorem koszulAt_comp_etale {X Y Y' : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (i : Y ⟶ Y') [Etale i] (x : X) (hx : KoszulAt f x) : KoszulAt (f ≫ i) x := by
+theorem koszulAt_comp_etale {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (i : Y ⟶ Y') [AlgebraicGeometry.Etale i] (x : X) (hx : KoszulAt f x) : KoszulAt (f ≫ i) x := by
   obtain ⟨-, U, hxU, P, j, π, hj, hK, hπ, hfac⟩ := hx
-  have : IsImmersion j := hj
-  have : Smooth π := hπ
+  have : AlgebraicGeometry.IsImmersion j := hj
+  have : AlgebraicGeometry.Smooth π := hπ
   exact ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType (f ≫ i) x, U, hxU, P, j, π ≫ i,
     hj, hK, inferInstance, by rw [← Category.assoc, hfac, Category.assoc]⟩
 
 /-- Being Koszul at a point is insensitive to an isomorphism of the target. -/
-theorem koszulAt_comp_iso_iff {X Y Y' : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem koszulAt_comp_iso_iff {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (i : Y ⟶ Y') [IsIso i] (x : X) : KoszulAt (f ≫ i) x ↔ KoszulAt f x := by
   refine ⟨fun h => ?_, fun h => koszulAt_comp_etale f i x h⟩
   have := koszulAt_comp_etale (f ≫ i) (inv i) x h
   rwa [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at this
 
 /-- Being Koszul at a point is insensitive to an isomorphism of the source. -/
-theorem koszulAt_iso_comp_iff {X X' Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x' : X') : KoszulAt (e ≫ f) x' ↔ KoszulAt f (e x') := by
+theorem koszulAt_iso_comp_iff {X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X' ⟶ X) [IsIso e] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') : KoszulAt (e ≫ f) x' ↔ KoszulAt f (e x') := by
   refine ⟨fun h => ?_, fun h => koszulAt_precomp_openImmersion f e x' h⟩
   have hpt : (inv e).base (e.base x') = x' := by
-    rw [← Scheme.Hom.comp_apply, IsIso.hom_inv_id]; rfl
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.hom_inv_id]; rfl
   have h2 : KoszulAt (e ≫ f) ((inv e).base (e.base x')) := by rw [hpt]; exact h
   have h3 := koszulAt_precomp_openImmersion (e ≫ f) (inv e) (e.base x') h2
   rwa [← Category.assoc, IsIso.inv_hom_id, Category.id_comp] at h3
 
 /-- If a composite is locally of finite presentation, its first factor is locally of finite
 type. -/
-private theorem locallyOfFiniteType_of_comp_of_locallyOfFinitePresentation {X Y Z : Scheme.{u}}
-    (a : X ⟶ Y) (p : Y ⟶ Z) [LocallyOfFinitePresentation (a ≫ p)] : LocallyOfFiniteType a :=
-  locallyOfFiniteType_of_comp a p
+private theorem locallyOfFiniteType_of_comp_of_locallyOfFinitePresentation {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (a : X ⟶ Y) (p : Y ⟶ Z) [AlgebraicGeometry.LocallyOfFinitePresentation (a ≫ p)] : AlgebraicGeometry.LocallyOfFiniteType a :=
+  AlgebraicGeometry.locallyOfFiniteType_of_comp a p
 
 /-- **Formation of the Koszul locus commutes with base change, for an arbitrary cartesian
 square.** This is Tag 06B8 transported from Mathlib's chosen pullback: in a cartesian square of
 schemes over a base `W` along `g : W' ⟶ W`, with the sources of `a` and its base change both
 flat and locally of finite presentation over their bases, the base change of `a` is Koszul at a
 point exactly when `a` is Koszul at its image. -/
-theorem koszulAt_iff_of_isPullback {U V U' V' W W' : Scheme.{u}}
+theorem koszulAt_iff_of_isPullback {U V U' V' W W' : AlgebraicGeometry.Scheme.{u}}
     (a : U ⟶ V) (pU : U ⟶ W) (pV : V ⟶ W) (hcomm : a ≫ pV = pU)
-    [Flat pU] [Flat pV] [LocallyOfFinitePresentation pU] [LocallyOfFinitePresentation pV]
+    [AlgebraicGeometry.Flat pU] [AlgebraicGeometry.Flat pV] [AlgebraicGeometry.LocallyOfFinitePresentation pU] [AlgebraicGeometry.LocallyOfFinitePresentation pV]
     (g : W' ⟶ W) (a' : U' ⟶ V') {rU : U' ⟶ U} {rV : V' ⟶ V} {pU' : U' ⟶ W'} {pV' : V' ⟶ W'}
     (sqU : IsPullback rU pU' pU g) (sqV : IsPullback rV pV' pV g)
     (hcU : a' ≫ rV = rU ≫ a) (hcV : a' ≫ pV' = pU') (x' : U') :
     KoszulAt a' x' ↔ KoszulAt a (rU.base x') := by
-  have hlftA : LocallyOfFiniteType a := by
-    have : LocallyOfFinitePresentation (a ≫ pV) := by rw [hcomm]; infer_instance
+  have hlftA : AlgebraicGeometry.LocallyOfFiniteType a := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (a ≫ pV) := by rw [hcomm]; infer_instance
     exact locallyOfFiniteType_of_comp_of_locallyOfFinitePresentation a pV
-  have _ : Flat pU' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat.{u}) sqU inferInstance
-  have _ : Flat pV' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat.{u}) sqV inferInstance
-  have _ : LocallyOfFinitePresentation pU' :=
+  have _ : AlgebraicGeometry.Flat pU' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat.{u}) sqU inferInstance
+  have _ : AlgebraicGeometry.Flat pV' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat.{u}) sqV inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation pU' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @LocallyOfFinitePresentation.{u}) sqU inferInstance
-  have _ : LocallyOfFinitePresentation pV' :=
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) sqU inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation pV' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @LocallyOfFinitePresentation.{u}) sqV inferInstance
-  have hlftA' : LocallyOfFiniteType a' := by
-    have : LocallyOfFinitePresentation (a' ≫ pV') := by rw [hcV]; infer_instance
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) sqV inferInstance
+  have hlftA' : AlgebraicGeometry.LocallyOfFiniteType a' := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (a' ≫ pV') := by rw [hcV]; infer_instance
     exact locallyOfFiniteType_of_comp_of_locallyOfFinitePresentation a' pV'
-  set m : (Limits.pullback pU g : Scheme.{u}) ⟶ (Limits.pullback pV g : Scheme.{u}) :=
+  set m : (Limits.pullback pU g : AlgebraicGeometry.Scheme.{u}) ⟶ (Limits.pullback pV g : AlgebraicGeometry.Scheme.{u}) :=
     Limits.pullback.map pU g pV g a (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using hcomm.symm) (by simp) with hm
-  have hmlft : LocallyOfFiniteType m := by
+  have hmlft : AlgebraicGeometry.LocallyOfFiniteType m := by
     have hms : m ≫ Limits.pullback.snd pV g = Limits.pullback.snd pU g := by
       rw [hm, Limits.pullback.lift_snd, Category.comp_id]
-    have : LocallyOfFinitePresentation (m ≫ Limits.pullback.snd pV g) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (m ≫ Limits.pullback.snd pV g) := by
       rw [hms]; infer_instance
     exact locallyOfFiniteType_of_comp_of_locallyOfFinitePresentation m (Limits.pullback.snd pV g)
   have hUa : sqU.isoPullback.hom ≫ Limits.pullback.fst pU g = rU := sqU.isoPullback_hom_fst
@@ -188,7 +190,7 @@ theorem koszulAt_iff_of_isPullback {U V U' V' W W' : Scheme.{u}}
   have ha' : a' = sqU.isoPullback.hom ≫ m ≫ sqV.isoPullback.inv := by
     rw [← Category.assoc, ← hsq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [ha', koszulAt_iso_comp_iff, koszulAt_comp_iso_iff, koszulAt_baseChange_iff a pU pV hcomm g,
-    ← Scheme.Hom.comp_apply, hUa]
+    ← AlgebraicGeometry.Scheme.Hom.comp_apply, hUa]
 
 namespace MorphismOfGerms
 
@@ -199,8 +201,8 @@ morphisms of schemes which is étale local on the source and target, the germ pr
 A representative of the germ with `P` agrees with `g` on an open neighbourhood of `x`, and `P` is
 preserved by precomposition with the open immersion of that neighbourhood; conversely such a
 neighbourhood is itself a representative with `P`. -/
-theorem hasRepresentativeWithProperty_ofSchemeHom_iff (P : MorphismProperty Scheme.{u})
-    (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P) {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem hasRepresentativeWithProperty_ofSchemeHom_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P) {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (x : X) :
     HasRepresentativeWithProperty P (ofSchemeHom g x) ↔
       ∃ U : X.Opens, x ∈ U ∧ P (U.ι ≫ g) := by
@@ -227,7 +229,7 @@ end MorphismOfGerms
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being Koszul at a point of the source of a morphism of algebraic spaces over `S` is the
 pointed-chart condition of Tag 04NC for the germ property induced by the Koszul property of
@@ -239,20 +241,20 @@ into an open subspace of the source through the point on which the morphism is a
 intersection morphism, which is `AlgebraicGeometry.Space.KoszulAt`. -/
 theorem koszulAt_iff_holdsOnEveryEtaleChartAtPoint
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (x : points B S hS X) :
     KoszulAt B S hS f x ↔
       HoldsOnEveryEtaleChartAtPoint B S hS
         (MorphismOfGerms.HasRepresentativeWithProperty
-          (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-            MorphismProperty Scheme.{u})) f x := by
+          (@IsLocalCompleteIntersectionMorphism.{u} :
+            MorphismProperty AlgebraicGeometry.Scheme.{u})) f x := by
   rw [holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS
-    (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u})
+    (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
     (isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism hsrc) hX hY f x]
   constructor
   · rintro ⟨U, hU, y, hy, hlci⟩
@@ -270,26 +272,27 @@ only one chart has to be produced; part (2) of Tag 04RF supplies the open subspa
 and Tag 04NC the independence of the chart. -/
 theorem koszulAt_iff_koszulAt_chart
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (x : points B S hS X) (c : EtaleChartAtPoint B S hS f x)
     (hlft : _root_.AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map c.h)) :
     KoszulAt B S hS f x ↔
-      _root_.AlgebraicGeometry.KoszulAt ((BigFppfOver.toScheme B S hS).map c.h)
+      AlgebraicGeometry.KoszulAt ((BigFppfOver.toScheme B S hS).map c.h)
         (c.sourcePoint B S hS) := by
   have hP := isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism hsrc
   rw [koszulAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hsrc hX hY f x,
     holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _
       (MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _ hP) f x c,
     MorphismOfGerms.hasRepresentativeWithProperty_ofSchemeHom_iff _ hP,
-    _root_.AlgebraicGeometry.koszulAt_iff_exists_opens]
+    AlgebraicGeometry.koszulAt_iff_exists_opens]
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,9 +61,10 @@ general isomorphism at the concrete nested arguments of the final statement.
 * [Stacks Project, Tag 06UT](https://stacks.math.columbia.edu/tag/06UT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AdequateFunctor.LaurentDomain
@@ -204,3 +205,4 @@ end Representation
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

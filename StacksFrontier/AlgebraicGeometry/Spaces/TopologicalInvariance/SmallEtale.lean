@@ -49,17 +49,19 @@ Stacks 07VV from the source is proved here, unregistered, by the source's argume
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The implication of Stacks 07VV from the source -/
 
@@ -71,7 +73,7 @@ variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 private theorem exists_isAffine_isOpenImmersion_mem_range_pointsMap [F.IsRepresentable]
     (x : points B S hS F) :
     ∃ (V : BigFppfOver B S hS) (α : yoneda.obj V ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
         x ∈ Set.range (pointsMap B S hS (yoneda.obj V) α) := by
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
   obtain ⟨i, q, hq⟩ := exists_affineChart_pointsMap_eq B S hS (Functor.reprX F)
@@ -90,10 +92,10 @@ private theorem range_pointsMap_pullback_fst_eq (f : F ⟶ G)
     (hf : Function.Injective (pointsMap B S hS F f)) (W : Subfunctor G)
     {A : Set (points B S hS F)}
     (hW : Set.range (pointsMap B S hS W.toFunctor W.ι) = pointsMap B S hS F f '' A) :
-    Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) = A := by
+    Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) = A := by
   refine subset_antisymm ?_ fun z hz ↦ ?_
   · rintro z ⟨w, rfl⟩
-    obtain ⟨z', hz', hfz'⟩ : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+    obtain ⟨z', hz', hfz'⟩ : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
         (pullback.fst f W.ι) w) ∈ pointsMap B S hS F f '' A := by
       rw [← hW, pointsMap_apply_comm B S hS pullback.condition w]
       exact ⟨_, rfl⟩
@@ -120,7 +122,7 @@ private theorem isSurjective_pullback_snd_of_range_subset (f : F ⟶ G) (W : Sub
 of an open immersion from an affine scheme. -/
 private theorem isAffineSpace_of_range_pointsMap_eq {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hP : IsAlgebraicSpace B S hS P) {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (α : yoneda.obj V ⟶ F)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (α : yoneda.obj V ⟶ F)
     (hα : IsOpenImmersion B S hS α) (β : P ⟶ F) (hβ : IsOpenImmersion B S hS β)
     (h : Set.range (pointsMap B S hS P β) = Set.range (pointsMap B S hS (yoneda.obj V) α)) :
     IsAffineSpace B S hS P := by
@@ -174,7 +176,7 @@ theorem isRepresentable_target_of_isIntegralHom_of_bijective (hF : IsAlgebraicSp
     rw [hWpts]
     exact ⟨x, ⟨v, hv⟩, hx⟩
   -- The base change of the morphism along that open subspace.
-  have hQalg : IsAlgebraicSpace B S hS (pullback f W.ι) :=
+  have hQalg : IsAlgebraicSpace B S hS (Limits.pullback f W.ι) :=
     isAlgebraicSpace_pullback B S hS f W.ι hF hW.1 hG
   have hfstopen : IsOpenImmersion B S hS (pullback.fst f W.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -291,3 +293,4 @@ end Equivalences
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -152,7 +152,7 @@ namespace CategoryTheory.Adjunction
 componentwise: the original unit followed by the isomorphism.
 `CategoryTheory.Adjunction.ofNatIsoRight` is built from its hom-set bijection, and this reads
 that bijection at the identity. -/
-theorem unit_app_ofNatIsoRight {C : Type u} [Category.{v} C] {D : Type w} [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.Adjunction.unit_app_ofNatIsoRight {C : Type u} [Category.{v} C] {D : Type w} [Category.{v} D]
     {F : C ⥤ D} {G H : D ⥤ C} (adj : F ⊣ G) (iso : G ≅ H) (Z : C) :
     (adj.ofNatIsoRight iso).unit.app Z = adj.unit.app Z ≫ iso.hom.app (F.obj Z) := by
   rw [← Adjunction.homEquiv_id, Adjunction.homEquiv_ofNatIsoRight_apply,
@@ -175,7 +175,7 @@ theorem comp_val_app_apply {M₁ M₂ M₃ : SheafOfModules.{w} R} (a : M₁ ⟶
 act the same way on sections. -/
 theorem moduleSheafFunctor_map_hom_app {M₁ M₂ : SheafOfModules.{w} R} (a : M₁ ⟶ M₂)
     (W : Cᵒᵖ) (x : M₁.val.obj W) :
-    ((Sheaf.moduleSheafFunctor R).map a).hom.app W x = a.val.app W x :=
+    ((CategoryTheory.Sheaf.moduleSheafFunctor R).map a).hom.app W x = a.val.app W x :=
   rfl
 
 /-- The identity morphism of a sheaf of sets acts as the identity on sections. -/
@@ -217,10 +217,10 @@ into sheaves of modules is itself a transport.  Proved by `cases` on the equalit
 makes it cheap: both functors are variables. -/
 theorem moduleSheafFunctor_map_eqToIso_hom_app {A : Type u'} [Category.{v'} A]
     {P Q : A ⥤ SheafOfModules.{w} R} (h : P = Q) (N : A) :
-    (Sheaf.moduleSheafFunctor R).map ((eqToIso h).hom.app N)
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((eqToIso h).hom.app N)
       = eqToHom (congrArg
           (fun T : A ⥤ SheafOfModules.{w} R ↦
-            (Sheaf.moduleSheafFunctor R).obj (T.obj N)) h) := by
+            (CategoryTheory.Sheaf.moduleSheafFunctor R).obj (T.obj N)) h) := by
   cases h
   exact CategoryTheory.Functor.map_id _ _
 
@@ -230,22 +230,22 @@ namespace AlgebraicGeometry.RingedToposHom
 
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
-variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
-  {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat)]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat)]
   [X.J.HasSheafCompose (CategoryTheory.forget₂ CommRingCat RingCat)]
   [Y.J.HasSheafCompose (CategoryTheory.forget₂ CommRingCat RingCat)]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat)]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat)]
-  (f : AlgebraicGeometry.RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The comparison between the two spellings of the direct image of sheaves of modules splits
 into the whiskered comparison of inverse images and the transport along the equality of
 functors.  This is
 `Stacks.Sheaves.GradedAlgebraEssentiallySmall.pushforwardModulesIso_hom_app_eq` at arbitrary
 universes. -/
-theorem pushforwardModulesIso_hom_app_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_comp
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     f.pushforwardModulesIso.hom.app N
       = (CategoryTheory.Functor.isoWhiskerRight
@@ -258,66 +258,66 @@ theorem pushforwardModulesIso_hom_app_comp
 
 /-- The transport along the equality of the two direct images is the identity on underlying
 sheaves of sets. -/
-theorem moduleSheafFunctor_map_eqToIso_pushforwardModules_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_eqToIso_pushforwardModules_eq
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((eqToIso f.pushforwardModules_eq).hom.app N)
       = CategoryStruct.id
         (f.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
   (moduleSheafFunctor_map_eqToIso_hom_app f.pushforwardModules_eq N).trans
     (eqToHom_refl _ _)
 
 /-- The comparison, on underlying sheaves of sets, as a composite of its two factors. -/
-private theorem moduleSheafFunctor_map_pushforwardModulesIso_comp
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso_comp
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (f.pushforwardModulesIso.hom.app N)
-      = (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      = (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((CategoryTheory.Functor.isoWhiskerRight
             (pullbackRestrictScalarsIso f.toToposHom.pushforward f.ringFsharpInverseImage)
             (SheafOfModules.restrictScalars
               (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))).hom.app N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso f.pushforwardModules_eq).hom.app N) :=
-  (congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
-      (pushforwardModulesIso_hom_app_comp f N)).trans
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _)
+  (congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_comp f N)).trans
+    ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _)
 
 /-- The first factor of that composite is an identity. -/
-private theorem moduleSheafFunctor_map_whiskered_comp
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_whiskered_comp
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((CategoryTheory.Functor.isoWhiskerRight
             (pullbackRestrictScalarsIso f.toToposHom.pushforward f.ringFsharpInverseImage)
             (SheafOfModules.restrictScalars
               (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))).hom.app N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso f.pushforwardModules_eq).hom.app N)
       = CategoryStruct.id
           (f.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso f.pushforwardModules_eq).hom.app N) :=
   congrArg
-    (fun p ↦ p ≫ (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (fun p ↦ p ≫ (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((eqToIso f.pushforwardModules_eq).hom.app N))
     (moduleSheafFunctor_map_pullbackRestrictScalarsIso_hom_app
       f.toToposHom.pushforward f.ringFsharpInverseImage
       (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) N)
 
 /-- And so is the second. -/
-private theorem id_comp_moduleSheafFunctor_map_eqToIso
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.id_comp_moduleSheafFunctor_map_eqToIso
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     CategoryStruct.id
           (f.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso f.pushforwardModules_eq).hom.app N)
       = CategoryStruct.id
         (f.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
-  (Category.id_comp _).trans (moduleSheafFunctor_map_eqToIso_pushforwardModules_eq f N)
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
+  (Category.id_comp _).trans (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_eqToIso_pushforwardModules_eq f N)
 
 /-- **The comparison between the two spellings of the direct image of sheaves of modules is the
 identity on underlying sheaves of sets.**  Neither the comparison of inverse images nor the
@@ -329,40 +329,40 @@ This is
 site does not live in the universe of its structure rings — the small étale ringed topos of an
 algebraic space, for instance — needs; see
 this file's implementation notes. -/
-theorem moduleSheafFunctor_map_pushforwardModulesIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (f.pushforwardModulesIso.hom.app N)
       = CategoryStruct.id
         (f.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
-  ((moduleSheafFunctor_map_pushforwardModulesIso_comp f N).trans
-    (moduleSheafFunctor_map_whiskered_comp f N)).trans
-      (id_comp_moduleSheafFunctor_map_eqToIso f N)
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
+  ((Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso_comp f N).trans
+    (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_whiskered_comp f N)).trans
+      (Stacks.AlgebraicGeometry.RingedToposHom.id_comp_moduleSheafFunctor_map_eqToIso f N)
 
 /-- **The comparison drops out of a composite with a transport of its target, on underlying
 sheaves of sets**: only the transport survives.  The transport is along an arbitrary equality
 `f_* = P` of functors, so this reads the comparison composed with any renaming of the direct
 image it lands in. -/
-theorem moduleSheafFunctor_map_pushforwardModulesIso_trans_eqToIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso_trans_eqToIso
     {P : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
     (h : f.pushforwardModules = P)
     (N : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((f.pushforwardModulesIso ≪≫ eqToIso h).hom.app N)
       = CategoryStruct.id
           (f.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso h).hom.app N) :=
-  (congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+  (congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       (NatTrans.comp_app f.pushforwardModulesIso.hom (eqToIso h).hom N)).trans
-    (((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _).trans
+    (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _).trans
       (congrArg
-        (fun p ↦ p ≫ (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (fun p ↦ p ≫ (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((eqToIso h).hom.app N))
-        (moduleSheafFunctor_map_pushforwardModulesIso f N)))
+        (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso f N)))
 
 /-- `moduleSheafFunctor_map_pushforwardModulesIso_trans_eqToIso` for an isomorphism **given with
 its factorization** through the comparison and the transport, rather than spelled as that
@@ -375,25 +375,25 @@ a section* does not finish: the identification then has to be made under the imp
 arguments of the morphism and of the coercion to a function, where the two spellings of the
 direct image have to be reconciled.  Taking the isomorphism and its factorization as arguments
 spends that identification once, against an equation of isomorphisms, where it is affordable. -/
-theorem moduleSheafFunctor_map_hom_app_of_pushforwardModulesIso_trans_eqToIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_hom_app_of_pushforwardModulesIso_trans_eqToIso
     {P : SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))}
     (h : f.pushforwardModules = P)
     (e : Stacks.Sheaves.RingedToposModules.pushforwardModules f.toRingedToposModulesHom ≅ P)
     (he : e = f.pushforwardModulesIso ≪≫ eqToIso h)
     (N : SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map (e.hom.app N)
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map (e.hom.app N)
       = CategoryStruct.id
           (f.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) N)) ≫
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
+            (Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) N)) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           ((eqToIso h).hom.app N) :=
   (congrArg
       (fun t : Stacks.Sheaves.RingedToposModules.pushforwardModules
           f.toRingedToposModulesHom ≅ P ↦
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           (t.hom.app N)) he).trans
-    (moduleSheafFunctor_map_pushforwardModulesIso_trans_eqToIso f h N)
+    (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso_trans_eqToIso f h N)
 
 end AlgebraicGeometry.RingedToposHom
 
@@ -401,8 +401,8 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sheaves.RingedToposModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### The unit of the transported adjunction -/
 
@@ -411,13 +411,13 @@ untransported spelling followed by the comparison
 `AlgebraicGeometry.Space.modulePushforwardIso` of the two direct images.  This is
 `CategoryTheory.Adjunction.unit_app_ofNatIsoRight` at the transport
 `AlgebraicGeometry.Space.modulePullbackAdjunction` is defined by. -/
-theorem unit_modulePullbackAdjunction_app (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullbackAdjunction B S hS f).unit.app M
+theorem _root_.Stacks.AlgebraicGeometry.Space.unit_modulePullbackAdjunction_app (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app M
       = (pullbackAdjPushforwardModules
-            (smallEtaleRingedToposModulesHom B S hS f)).unit.app M ≫
-        (modulePushforwardIso B S hS f).hom.app ((modulePullback B S hS f).obj M) := by
-  rw [modulePullbackAdjunction]
-  exact Adjunction.unit_app_ofNatIsoRight _ _ M
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f)).unit.app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M) := by
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction]
+  exact Stacks.CategoryTheory.Adjunction.unit_app_ofNatIsoRight _ _ M
 
 /-! ### The comparison of the two direct images, on sections -/
 
@@ -425,10 +425,10 @@ theorem unit_modulePullbackAdjunction_app (M : Modules.{u, u} B S hS Y.obj Y.pro
 spellings for the morphism of ringed topoi, followed by the component-wise identification
 `AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward` of the two restrictions of
 scalars. -/
-theorem modulePushforwardIso_eq :
-    modulePushforwardIso B S hS f
-      = (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫
-        pushforwardModulesIsoModulePushforward B S hS f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIso_eq :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f
+      = (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫
+        Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward B S hS f :=
   rfl
 
 
@@ -436,27 +436,27 @@ theorem modulePushforwardIso_eq :
 spaces.  This is
 `AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso` read on a
 section. -/
-theorem pushforwardModulesIso_hom_app_val_app (N : Modules.{u, u} B S hS X.obj X.property)
-    (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (y : ((modulePushforward B S hS f).obj N).val.obj W) :
-    ((smallEtaleRingedToposHom B S hS f).pushforwardModulesIso.hom.app N).val.app W y = y :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardModulesIso_hom_app_val_app (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj N).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso.hom.app N).val.app W y = y :=
   (moduleSheafFunctor_map_hom_app
-      ((smallEtaleRingedToposHom B S hS f).pushforwardModulesIso.hom.app N) W y).symm.trans
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso.hom.app N) W y).symm.trans
     ((congrArg (fun m ↦ m.hom.app W y)
-        (AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
-          (smallEtaleRingedToposHom B S hS f) N)).trans
+        (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f) N)).trans
       (id_hom_app_apply
-        ((smallEtaleDirectImage B S hS f).obj (moduleSetSheaf B S hS X N)) W y))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X N)) W y))
 
 /-- **The transport along the equality of the two direct images of modules is the identity on
 sections.**  The two modules have the same underlying sheaf of sets, so the cast
 `Stacks.Sheaves.RingedToposModules.eqToIso_hom_app_val_app` produces is a cast along a proof of
 reflexivity. -/
-theorem eqToIso_pushforwardModules_hom_app_val_app (N : Modules.{u, u} B S hS X.obj X.property)
-    (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (y : ((modulePushforward B S hS f).obj N).val.obj W) :
-    ((eqToIso (pushforwardModules_eq_modulePushforward B S hS f)).hom.app N).val.app W y = y :=
-  (eqToIso_hom_app_val_app (pushforwardModules_eq_modulePushforward B S hS f) N W y).trans rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.eqToIso_pushforwardModules_hom_app_val_app (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj N).val.obj W) :
+    ((eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f)).hom.app N).val.app W y = y :=
+  (eqToIso_hom_app_val_app (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f) N W y).trans rfl
 
 /-- **The component-wise identification of the two direct images of modules is the transport
 along their equality.**  Both are isomorphisms between the same two functors and both are the
@@ -473,9 +473,9 @@ transport —
 `Stacks.Sheaves.GradedAlgebraEssentiallySmall.moduleSheafFunctor_map_ofNatIsoRight_unit_app`,
 whose factorization hypothesis is spelled with `CategoryTheory.eqToIso` — still be applied to
 `AlgebraicGeometry.Space.modulePushforwardIso`. -/
-theorem pushforwardModulesIsoModulePushforward_eq_eqToIso :
-    pushforwardModulesIsoModulePushforward B S hS f =
-      eqToIso (pushforwardModules_eq_modulePushforward B S hS f) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward_eq_eqToIso :
+    Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward B S hS f =
+      eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f) := by
   apply Iso.ext
   apply NatTrans.ext
   funext N
@@ -484,24 +484,24 @@ theorem pushforwardModulesIsoModulePushforward_eq_eqToIso :
   funext W
   apply ModuleCat.Hom.ext
   ext y
-  exact (pushforwardModulesIsoModulePushforward_hom_app_val_app B S hS f N W y).trans
-    (eqToIso_pushforwardModules_hom_app_val_app B S hS f N W y).symm
+  exact (Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward_hom_app_val_app B S hS f N W y).trans
+    (Stacks.AlgebraicGeometry.Space.eqToIso_pushforwardModules_hom_app_val_app B S hS f N W y).symm
 
 /-- `AlgebraicGeometry.Space.modulePushforwardIso_eq` with its second factor spelled as the
 transport along `AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward`, which is the
 shape the factorization hypothesis of
 `Stacks.Sheaves.GradedAlgebraEssentiallySmall.moduleSheafFunctor_map_ofNatIsoRight_unit_app`
 asks for. -/
-theorem modulePushforwardIso_eq_eqToIso :
-    modulePushforwardIso B S hS f
-      = (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫
-        eqToIso (pushforwardModules_eq_modulePushforward B S hS f) :=
-  (modulePushforwardIso_eq B S hS f).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIso_eq_eqToIso :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f
+      = (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫
+        eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f) :=
+  (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_eq B S hS f).trans
     (congrArg
-      (fun e : (smallEtaleRingedToposHom B S hS f).pushforwardModules ≅
-          modulePushforward B S hS f ↦
-        (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫ e)
-      (pushforwardModulesIsoModulePushforward_eq_eqToIso B S hS f))
+      (fun e : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModules ≅
+          Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ↦
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso ≪≫ e)
+      (Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward_eq_eqToIso B S hS f))
 
 /-- **The comparison of the two direct images of modules is the identity on sections**, for a
 morphism of algebraic spaces.  Both factors are: the comparison of the two spellings for the
@@ -512,31 +512,31 @@ identification of the two restrictions of scalars by
 the identity.
 
 This is what identifies the two spellings of the unit of the Stacks 03D7 adjunction. -/
-theorem modulePushforwardIso_hom_app_val_app (N : Modules.{u, u} B S hS X.obj X.property)
-    (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (y : ((modulePushforward B S hS f).obj N).val.obj W) :
-    ((modulePushforwardIso B S hS f).hom.app N).val.app W y = y :=
-  (isoTrans_hom_app_val_app (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso
-      (pushforwardModulesIsoModulePushforward B S hS f) N W y).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj N).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app N).val.app W y = y :=
+  (isoTrans_hom_app_val_app (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModulesIso
+      (Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward B S hS f) N W y).trans
     ((congrArg
-        (fun z ↦ ((pushforwardModulesIsoModulePushforward B S hS f).hom.app N).val.app W z)
-        (pushforwardModulesIso_hom_app_val_app B S hS f N W y)).trans
-      (pushforwardModulesIsoModulePushforward_hom_app_val_app B S hS f N W y))
+        (fun z ↦ ((Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward B S hS f).hom.app N).val.app W z)
+        (Stacks.AlgebraicGeometry.Space.pushforwardModulesIso_hom_app_val_app B S hS f N W y)).trans
+      (Stacks.AlgebraicGeometry.Space.pushforwardModulesIsoModulePushforward_hom_app_val_app B S hS f N W y))
 
 /-- **The comparison of the two direct images of modules of an algebraic space is the identity on
 underlying sheaves of sets.**  Neither the comparison of the two spellings of the direct image
 nor the identification of the two restrictions of scalars changes the underlying sheaf of sets,
 which both direct images present as `AlgebraicGeometry.Space.smallEtaleDirectImage`. -/
-theorem moduleSheafFunctor_map_modulePushforwardIso_hom_app
-    (N : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O)).map
-        ((modulePushforwardIso B S hS f).hom.app N)
-      = CategoryStruct.id ((smallEtaleDirectImage B S hS f).obj (moduleSetSheaf B S hS X N)) :=
-  Sheaf.hom_ext_sections fun W y ↦
-    (moduleSheafFunctor_map_hom_app ((modulePushforwardIso B S hS f).hom.app N) W y).trans
-      ((modulePushforwardIso_hom_app_val_app B S hS f N W y).trans
-        (id_hom_app_apply ((smallEtaleDirectImage B S hS f).obj (moduleSetSheaf B S hS X N))
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforwardIso_hom_app
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)).map
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app N)
+      = CategoryStruct.id ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X N)) :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun W y ↦
+    (moduleSheafFunctor_map_hom_app ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app N) W y).trans
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app B S hS f N W y).trans
+        (id_hom_app_apply ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X N))
           W y).symm)
 
 /-! ### The two spellings of the unit, and of the chart section -/
@@ -544,37 +544,37 @@ theorem moduleSheafFunctor_map_modulePushforwardIso_hom_app
 /-- Evaluating a composite of morphisms of `𝒪_Y`-modules on a section is evaluating the two
 factors in turn.  Stated at `AlgebraicGeometry.Space.Modules` rather than at the sheaves of
 modules of a ringed topos, which is what keeps the `rfl` affordable. -/
-private theorem comp_val_app_apply_modules {M₁ M₂ M₃ : Modules.{u, u} B S hS Y.obj Y.property}
-    (a : M₁ ⟶ M₂) (b : M₂ ⟶ M₃) (W : (SmallEtale B S hS Y.obj)ᵒᵖ) (s : M₁.val.obj W) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_val_app_apply_modules {M₁ M₂ M₃ : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property}
+    (a : M₁ ⟶ M₂) (b : M₂ ⟶ M₃) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (s : M₁.val.obj W) :
     (a ≫ b).val.app W s = b.val.app W (a.val.app W s) :=
   rfl
 
 /-- **The two spellings of the unit of the Stacks 03D7 adjunction agree on sections.**  The
 transported unit of `AlgebraicGeometry.Space.modulePullbackAdjunction` and the untransported one
 differ by the comparison of the two direct images, which is the identity on sections. -/
-theorem modulePullbackAdjunction_unit_val_app (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (W : (SmallEtale B S hS Y.obj)ᵒᵖ) (s : M.val.obj W) :
-    ((modulePullbackAdjunction B S hS f).unit.app M).val.app W s
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_val_app (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (s : M.val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app M).val.app W s
       = ((pullbackAdjPushforwardModules
-          (smallEtaleRingedToposModulesHom B S hS f)).unit.app M).val.app W s :=
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f)).unit.app M).val.app W s :=
   (congrArg
-    (fun m : M ⟶ (modulePushforward B S hS f).obj ((modulePullback B S hS f).obj M) ↦
+    (fun m : M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M) ↦
       m.val.app W s)
-    (unit_modulePullbackAdjunction_app B S hS f M)).trans
-    ((comp_val_app_apply_modules B S hS _ _ W s).trans
-      (modulePushforwardIso_hom_app_val_app B S hS f _ W _))
+    (Stacks.AlgebraicGeometry.Space.unit_modulePullbackAdjunction_app B S hS f M)).trans
+    ((Stacks.AlgebraicGeometry.Space.comp_val_app_apply_modules B S hS _ _ W s).trans
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app B S hS f _ W _))
 
 /-- **The two spellings of the chart component of the unit of the Stacks 03D7 adjunction are the
 same section.**  Both are the chart projection of the direct image applied to a value of the
 unit, and the two units agree on sections. -/
-theorem modulePullbackUnitSection_eq_modulePullbackChartSection
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection_eq_modulePullbackChartSection
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
     (s : M.val.obj (op d.V)) :
-    modulePullbackUnitSection B S hS f M d s = modulePullbackChartSection B S hS f M d s :=
+    Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS f M d s = Stacks.AlgebraicGeometry.Space.modulePullbackChartSection B S hS f M d s :=
   congrArg
-    ((moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d)).app
-      (moduleSetSheaf B S hS X ((modulePullback B S hS f).obj M)))
-    (modulePullbackAdjunction_unit_val_app B S hS f M (op d.V) s)
+    ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f d.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS f d)).app
+      (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M)))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_val_app B S hS f M (op d.V) s)
 
 end AlgebraicGeometry.Space
 

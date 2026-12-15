@@ -24,7 +24,7 @@ bound for lisse sheaves in dimension at most one; applied to `ℱ_ρ`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -40,6 +40,6 @@ public theorem weilIICurveBound_of_openAffineLine (h : WeilIICurveBoundOpenAffin
       _ _ hcard hℓ ι => by
     have : Nonempty U.obj := ConnectedSpace.toNonempty
     exact LAdicSheaf.satisfiesWeightBound_of_topologicalKrullDim_le_one (hcard := hcard) (ι := ι)
-      h hℓ U f (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+      h hℓ U f (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
 
 end Stacks.EtaleCohomology

@@ -78,15 +78,17 @@ Picard stack.
 * [Stacks Project, Tag 08K9](https://stacks.math.columbia.edu/tag/08K9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : PicardSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : PicardSituation B S hS)
 
 /-- A pullback square whose right-hand vertical leg is a representable morphism lets one lift
 compatible representable test objects. -/
@@ -116,7 +118,7 @@ test scheme, `v, w ∈ Pic(X_T)`, and `E` the equalizer of their images in `Pic_
 a quasi-compact `W` with a morphism `w₀ : W ⟶ T` lying in `E` such that every point of every
 `Q ⟶ T` lying in `E` is, after an arrow `V ⟶ Q` through it, the image of a point of `W`. -/
 private theorem exists_compact_cover_picardEqualizer
-    (hIsom : ∀ (T : s.SchemesOver), IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+    (hIsom : ∀ (T : s.SchemesOver), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
       ∀ (L N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property),
         IsInvertibleModule (s.baseChange T) L → IsInvertibleModule (s.baseChange T) N →
         ∃ (W : BigFppfOver B S hS) (w : W ⟶ T.left),
@@ -125,7 +127,7 @@ private theorem exists_compact_cover_picardEqualizer
             (∃ l : T'.left ⟶ W, l ≫ w = g.left) ↔
               Nonempty ((modulePullback B S hS (baseChangeMap s.f g)).obj L ≅
                 (modulePullback B S hS (baseChangeMap s.f g)).obj N))
-    (T : s.SchemesOver) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (T : s.SchemesOver) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (v w : s.picardAt T) :
     ∃ (W : BigFppfOver B S hS) (w₀ : W ⟶ T.left),
       CompactSpace ((BigFppfOver.toScheme B S hS).obj W) ∧
@@ -142,15 +144,15 @@ private theorem exists_compact_cover_picardEqualizer
   obtain ⟨W, w₀, hWc, hW⟩ := hIsom T hT L N hL hN
   refine ⟨W, w₀, hWc, ?_, fun Q k hk q => ?_⟩
   · -- `W` maps into the equalizer: over `W` the two modules are isomorphic
-    let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T w₀
+    let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T w₀
     refine (s.mem_picardEqualizer_iff _ _ m).2 ?_
     rw [← s.picardClassMap_picardMap, ← s.picardClassMap_picardMap]
     exact congrArg _ ((s.nonempty_iso_modulePullback_iff m L N hL hN).1
       ((hW m).1 ⟨𝟙 _, Category.id_comp _⟩))
   · -- a point of the equalizer: the two modules are isomorphic fppf locally around it
-    let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T k
+    let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T k
     have hR := (s.mem_picardEqualizer_picardClassMap_iff T _ _ k).1 hk
-    rw [CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
+    rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
     obtain ⟨c, r, hr, -, -, hq⟩ := BigFppfOver.exists_mem_of_mem_topology B S hS hR q
     obtain ⟨Z, n, h, hn, hfac⟩ := hr
     change s.picardMap n (s.picardMap m _) = s.picardMap n (s.picardMap m _) at hn
@@ -164,7 +166,7 @@ private theorem exists_compact_cover_picardEqualizer
 `T`**, given the Isom input `hIsom`. Here `j : P ⟶ T` is a monomorphism of the site through which
 exactly the morphisms of the equalizer factor. -/
 private theorem quasiCompact_of_represents_picardEqualizer_of_isom
-    (hIsom : ∀ (T : s.SchemesOver), IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+    (hIsom : ∀ (T : s.SchemesOver), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
       ∀ (L N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property),
         IsInvertibleModule (s.baseChange T) L → IsInvertibleModule (s.baseChange T) N →
         ∃ (W : BigFppfOver B S hS) (w : W ⟶ T.left),
@@ -177,10 +179,10 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
     {P : BigFppfOver B S hS} (j : P ⟶ T.left) [Mono j]
     (hj : ∀ ⦃W : BigFppfOver B S hS⦄ (k : W ⟶ T.left),
       k ∈ (s.picardEqualizer T x y).obj (Opposite.op W) ↔ ∃ l : W ⟶ P, l ≫ j = k) :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map j) := by
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map j) := by
   classical
   let E := s.picardEqualizer T x y
-  rw [quasiCompact_iff_forall_isAffineOpen]
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   intro Uo hUo
   obtain ⟨V, u, -, hurange, hVaff⟩ :=
     BigFppfOver.exists_affineOpen_restrict B S hS T.left ⟨Uo, hUo⟩
@@ -190,7 +192,7 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
   have hR : R ∈ s.fppfTopology T := s.fppfTopology.intersection_covering
     (Presheaf.imageSieve_mem s.fppfTopology s.toPicardFunctor x)
     (Presheaf.imageSieve_mem s.fppfTopology s.toPicardFunctor y)
-  rw [CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
+  rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
   obtain ⟨I, hI, Vi, vi, hViaff, hViR, hVicov⟩ :=
     Stack.exists_finite_affine_family_of_mem_topology B S hS hVaff
       ((BigFppfOver.topology B S hS).pullback_stable u hR)
@@ -204,9 +206,9 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
           e ∈ Set.range ((BigFppfOver.toScheme B S hS).map li) := by
     intro i
     let g : Vi i ⟶ T.left := vi i ≫ u
-    let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+    let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
     obtain ⟨⟨v, hv⟩, ⟨w, hw⟩⟩ :=
-      (CostructuredArrow.mem_functorPushforward_proj_iff _ _ R m).1 (hViR i)
+      (CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff _ _ R m).1 (hViR i)
     obtain ⟨Wi, wi, hWc, hwi, hsurj⟩ :=
       s.exists_compact_cover_picardEqualizer hIsom _ (hViaff i) v w
     have hEi : ∀ ⦃Q : BigFppfOver B S hS⦄ (k : Q ⟶ Vi i),
@@ -227,9 +229,9 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
       exact ⟨_, rfl⟩
     · obtain ⟨t, ht⟩ := he
       have hpbS := (IsPullback.of_hasPullback j g).map (BigFppfOver.toScheme B S hS)
-      obtain ⟨qpt, hq₁, -⟩ := Scheme.exists_preimage_of_isPullback hpbS e t ht.symm
+      obtain ⟨qpt, hq₁, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hpbS e t ht.symm
       have hk : pullback.snd j g ∈ (s.picardEqualizer _ (s.picardClassMap _ v)
-          (s.picardClassMap _ w)).obj (Opposite.op (pullback j g)) :=
+          (s.picardClassMap _ w)).obj (Opposite.op (Limits.pullback j g)) :=
         (hEi _).2 ((hj _).2 ⟨pullback.fst j g, pullback.condition⟩)
       obtain ⟨V', f, l, hl, hqf⟩ := hsurj _ hk qpt
       have hll : l ≫ li = f ≫ pullback.fst j g := by
@@ -237,8 +239,8 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
           Category.assoc, pullback.condition]
       obtain ⟨q', rfl⟩ := hqf
       refine ⟨(BigFppfOver.toScheme B S hS).map l q', ?_⟩
-      rw [← hq₁, ← Scheme.Hom.comp_apply, ← Functor.map_comp, hll, Functor.map_comp,
-        Scheme.Hom.comp_apply]
+      rw [← hq₁, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hll, Functor.map_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply]
   choose Wi li hWc hrange hcov using key
   have hset : ((BigFppfOver.toScheme B S hS).map j ⁻¹ᵁ Uo : Set _) =
       ⋃ i, Set.range ((BigFppfOver.toScheme B S hS).map (li i)) := by
@@ -248,7 +250,7 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
     obtain ⟨t, ht⟩ := he'
     obtain ⟨i, t', ht'⟩ := hVicov t
     refine Set.mem_iUnion.2 ⟨i, hcov i e ⟨t', ?_⟩⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, ht', ht]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ht', ht]
   rw [hset]
   have := hI
   exact isCompact_iUnion fun i =>
@@ -259,7 +261,7 @@ private theorem quasiCompact_of_represents_picardEqualizer_of_isom
 Isom input `hIsom`. Here `q : F ⟶ B` is a morphism from an algebraic space whose fibres are
 identified (`e`, naturally in the test scheme by `he`) with `Pic_{X/B}`. -/
 private theorem isQuasiCompact_diagonal_of_represents_of_isom
-    (hIsom : ∀ (T : s.SchemesOver), IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+    (hIsom : ∀ (T : s.SchemesOver), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
       ∀ (L N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property),
         IsInvertibleModule (s.baseChange T) L → IsInvertibleModule (s.baseChange T) N →
         ∃ (W : BigFppfOver B S hS) (w : W ⟶ T.left),
@@ -416,7 +418,7 @@ private theorem nonempty_isomFunctor_iff {T T' : s.SchemesOver} (g : T' ⟶ T)
 affine over an affine test scheme `T`, it is represented by an affine scheme `W ⟶ T`, through
 which a morphism of test schemes `g : T' ⟶ T` factors exactly when `g^*L ≅ g^*N`. -/
 private theorem exists_compact_isom_of_isAffineAlgebraicSpaceOver (T : s.SchemesOver)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (L N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property)
     (hL : IsInvertibleModule (s.baseChange T) L) (hN : IsInvertibleModule (s.baseChange T) N)
     (h : IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T.left)
@@ -431,9 +433,9 @@ private theorem exists_compact_isom_of_isAffineAlgebraicSpaceOver (T : s.Schemes
   obtain ⟨W, pW, qW, hpb⟩ := hp ⟨T.left, hT⟩ (𝟙 _)
   let W' : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj W
   have hWc : CompactSpace ((BigFppfOver.toScheme B S hS).obj W') :=
-    @Scheme.compactSpace_of_isAffine _ W.property
+    @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ W.property
   refine ⟨W', qW, hWc, fun T' g => ?_⟩
-  let T'' : _root_.AlgebraicGeometry.Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T.left) :=
+  let T'' : Space.SchemesOver ((schemeSpaceFunctor B S hS).obj T.left) :=
     CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g.left)
   have htp : testPoint T'' = yonedaEquiv (yoneda.map g.left) := rfl
   refine Iff.trans ?_ (s.nonempty_isomFunctor_iff g L N hL hN)
@@ -472,7 +474,7 @@ modules (Stacks 0DME), and there the equalizer is covered by the affine scheme r
 their `Isom`. Not registered: `hIsom` is not yet discharged. -/
 theorem isQuasiSeparated_of_represents_of_isAffineAlgebraicSpaceOver_isomFunctor
     (c : spacePointsOver p ⋙ uliftFunctor.{u + 1, u} ≅ s.picardFunctor)
-    (hIsom : ∀ (T : s.SchemesOver) (_hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hIsom : ∀ (T : s.SchemesOver) (_hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
       (L N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property)
       (hL : IsInvertibleModule (s.baseChange T) L) (hN : IsInvertibleModule (s.baseChange T) N),
       IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T.left)
@@ -503,3 +505,4 @@ theorem isQuasiSeparated_of_represents_of_isAffineAlgebraicSpaceOver_isomFunctor
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

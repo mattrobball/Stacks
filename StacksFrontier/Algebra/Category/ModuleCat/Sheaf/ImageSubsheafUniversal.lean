@@ -88,7 +88,7 @@ theorem exists_factorThru_iff_imageSubmodule_le (f : M ⟶ N) {P : N.Submodule} 
   · have : f.val.app X m = (g.val.app X m).val := by rw [← hg]; rfl
     exact this ▸ (g.val.app X m).property
   · have h' := (imageSubmodule_le_iff f).1 h
-    exact ⟨P.factorThru f h', P.factorThru_ι f h'⟩
+    exact ⟨(Submodule.factorThru P f h'), (Submodule.factorThru_ι P f h')⟩
 
 /-- The image subsheaf is the closure `Stacks.SheafOfModules.sheafifySubmodule` of the
 pointwise range: the least submodule with local membership containing the range. -/
@@ -165,7 +165,7 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf 
 /-- The image subsheaf commutes with restriction to a slice site: `(Im φ)|_V = Im (φ|_V)` as
 submodules of `ℱ|_V`. -/
 theorem over_imageSubmodule (f : M ⟶ N) (V : C) :
-    (imageSubmodule f).over V = imageSubmodule (f.over V) := by
+    (Submodule.over (imageSubmodule f) V) = imageSubmodule (f.over V) := by
   apply le_antisymm
   · intro W s hs
     refine (J.over V).superset_covering ?_ (J.overEquiv_symm_mem_over (unop W) _ hs)

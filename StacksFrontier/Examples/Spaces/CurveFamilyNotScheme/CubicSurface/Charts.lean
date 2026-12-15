@@ -102,7 +102,7 @@ theorem cubicSurfaceIso_inv_toLine :
 
 /-- The affine equation `1 + x³ + y³ - t x y` of each standard chart of the cubic surface. -/
 def cubicChartEquation : MvPolynomial (Fin 2) (Polynomial k) :=
-  1 + X 0 ^ 3 + X 1 ^ 3 - C Polynomial.X * (X 0 * X 1)
+  1 + MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 - C Polynomial.X * (MvPolynomial.X 0 * MvPolynomial.X 1)
 
 /-- The coordinate ring `k[t][x, y]/(1 + x³ + y³ - t x y)` of each standard chart of the cubic
 surface. -/
@@ -159,7 +159,7 @@ theorem dehomCoeff_cubicEquation (j : Fin 3) :
 
 /-- The coordinate `T₀` does not divide the cubic: `F(0, 1, 0) = 1`. -/
 theorem not_X_zero_dvd_cubicEquation :
-    ¬ (X 0 : MvPolynomial (Fin 3) (Polynomial k)) ∣ cubicEquation k :=
+    ¬ (MvPolynomial.X 0 : MvPolynomial (Fin 3) (Polynomial k)) ∣ cubicEquation k :=
   Stacks.Models.PlaneCurveModel.not_X_dvd_of_eval_ne_zero (cubicEquation k)
     (v := ![0, 1, 0]) rfl (by simp [cubicEquation])
 

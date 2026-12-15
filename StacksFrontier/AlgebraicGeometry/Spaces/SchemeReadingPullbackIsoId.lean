@@ -24,16 +24,18 @@ both `φ` (the comparison) and `λ` (the unitor) satisfy `(𝟙)^*x ≫ x = μ �
   unitor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) (hE : E.IsQuasicoherentOnSite)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 /-- The abstract shape: a morphism `φ : F a ⟶ a` with `F φ ≫ φ = F λ ≫ φ`, for a
 natural isomorphism `λ : F ≅ 𝟭`, is `λ_a`. -/
@@ -54,36 +56,37 @@ theorem schemeReadingPullbackIso_id_hom {T : BigFppfOver B S hS}
     {ψ : representedAlgebraicSpace B S hS T ⟶ X}
     (w : representedSpaceMap B S hS (𝟙 T) ≫ ψ = ψ) :
     (schemeReadingPullbackIso E hE (𝟙 T) w).hom =
-      (Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app
+      (AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app
         (schemeReading E ψ) := by
   have w'' : representedSpaceMap B S hS (𝟙 T ≫ 𝟙 T) ≫ ψ = ψ := by
     rw [Category.id_comp]; exact w
   have c := congrArg Iso.hom (schemeReadingPullbackIso_comp E hE (𝟙 T) (𝟙 T) w w w'')
   have hc := pullbackCongr_hom_app_schemeReadingPullbackIso E hE (Category.id_comp (𝟙 T)) w'' w
-  have hμ : (Scheme.Modules.pullbackComp
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+  have hμ : (AlgebraicGeometry.Scheme.Modules.pullbackComp
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (𝟙 T : T ⟶ T).left)
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (𝟙 T : T ⟶ T).left)).hom.app (schemeReading E ψ) =
-      (Scheme.Modules.pullback (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).map
-        ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app
+      (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app
           (schemeReading E ψ)) :=
     Scheme.Modules.pullbackComp_id_id_hom_app _ _
-  have hκ : (Scheme.Modules.pullbackCongr
+  have hκ : (AlgebraicGeometry.Scheme.Modules.pullbackCongr
         (congrArg (fun x : T ⟶ T =>
-          _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
+          SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
           (Category.id_comp (𝟙 T)))).hom.app (schemeReading E ψ) = 𝟙 _ := rfl
-  have hκφ : (Scheme.Modules.pullbackCongr
+  have hκφ : (AlgebraicGeometry.Scheme.Modules.pullbackCongr
         (congrArg (fun x : T ⟶ T =>
-          _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
+          SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
           (Category.id_comp (𝟙 T)))).hom.app (schemeReading E ψ) ≫
         (schemeReadingPullbackIso E hE (𝟙 T) w).hom = (schemeReadingPullbackIso E hE (𝟙 T) w).hom :=
     (congrArg (· ≫ (schemeReadingPullbackIso E hE (𝟙 T) w).hom) hκ).trans (Category.id_comp _)
   simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom] at c
   rw [← hc, hκφ, hμ] at c
-  exact eq_of_map_comp_eq_map_comp (Scheme.Modules.pullback (𝟙 _))
-    (Scheme.Modules.pullbackId _) _ c
+  exact eq_of_map_comp_eq_map_comp (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 _))
+    (AlgebraicGeometry.Scheme.Modules.pullbackId _) _ c
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

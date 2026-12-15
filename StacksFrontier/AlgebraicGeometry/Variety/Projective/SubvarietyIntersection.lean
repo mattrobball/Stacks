@@ -47,13 +47,15 @@ generality is lost, and `Module.finrank k V = n + 1` is what the coordinate comp
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k V : Type u} [Field k] [AddCommGroup V] [Module k V]
 
@@ -152,3 +154,4 @@ theorem add_le_topologicalKrullDim_inter_add_projectiveSpaceOfModule [FiniteDime
 end AlgebraicGeometry
 
 end
+end Stacks

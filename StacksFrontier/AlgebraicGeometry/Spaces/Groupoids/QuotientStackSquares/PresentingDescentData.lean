@@ -83,13 +83,15 @@ of the descent data of this file.
 * [Stacks Project, Tag 044X](https://stacks.math.columbia.edu/tag/044X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor.IsFibered
+open _root_.CategoryTheory _root_.CategoryTheory.Functor.IsFibered
 
 universe u w u₁ u₂ u₃ v₁ v₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /- The pullback pseudofunctor of a fibred category is built from the fibres and the chosen
 pullbacks, but none of the definitions involved is unfolded at `implicit` transparency, so the
@@ -117,7 +119,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Pseudofunctor.DescentData.pullFunctorObj
   CategoryTheory.Functor.FamilyDescentDatum.pull
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Naturality of the comparison with the chosen pullbacks -/
@@ -127,32 +129,32 @@ private lemma mapPullbackIso_naturality
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒮} {a b : q.Fiber U} (φ : a ⟶ b)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U : 𝒮} {a b : q.Fiber U} (φ : a ⟶ b)
     {V : 𝒮} (f : V ⟶ U) :
-    (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (Functor.pullbackFiberHom φ f) ≫
+    (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map (CategoryTheory.Functor.pullbackFiberHom φ f) ≫
         (hF.mapPullbackFiberIso b f).inv =
       (hF.mapPullbackFiberIso a f).inv ≫
-        Functor.pullbackFiberHom ((Functor.fiberFunctorOfCompEq hF.comp_eq U).map φ) f := by
-  refine Functor.fiber_hom_ext_of_cartesian f
+        CategoryTheory.Functor.pullbackFiberHom ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).map φ) f := by
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian f
     (Functor.IsPreFibered.pullbackMap
-      ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b).property f)
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b).property f)
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
   simp only [Functor.map_comp, Category.assoc,
-    Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
-    Functor.pullbackFiberHom_fac,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
-  rw [← Functor.map_comp, ← Functor.map_comp, Functor.pullbackFiberHom_fac]
+    CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
+    CategoryTheory.Functor.pullbackFiberHom_fac,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
+  rw [← Functor.map_comp, ← Functor.map_comp, CategoryTheory.Functor.pullbackFiberHom_fac]
 
 private lemma pullbackFiberHom_fiberFunctor_map
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒮} {a b : q.Fiber U} (φ : a ⟶ b)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U : 𝒮} {a b : q.Fiber U} (φ : a ⟶ b)
     {V : 𝒮} (f : V ⟶ U) :
-    Functor.pullbackFiberHom ((Functor.fiberFunctorOfCompEq hF.comp_eq U).map φ) f =
+    CategoryTheory.Functor.pullbackFiberHom ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).map φ) f =
       (hF.mapPullbackFiberIso a f).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (Functor.pullbackFiberHom φ f) ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map (CategoryTheory.Functor.pullbackFiberHom φ f) ≫
         (hF.mapPullbackFiberIso b f).inv := by
   rw [mapPullbackIso_naturality hF φ f]
   simp
@@ -168,25 +170,25 @@ private lemma fiberFunctor_map_comm_of_image_comm
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {W U₁ U₂ : 𝒮}
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {W U₁ U₂ : 𝒮}
     {d₁ e₁ : q.Fiber U₁} {d₂ e₂ : q.Fiber U₂}
     (ψ₁ : d₁ ⟶ e₁) (ψ₂ : d₂ ⟶ e₂) (a : W ⟶ U₁) (c : W ⟶ U₂)
-    (dh : Functor.pullbackFiber q d₁ a ⟶ Functor.pullbackFiber q d₂ c)
-    (eh : Functor.pullbackFiber q e₁ a ⟶ Functor.pullbackFiber q e₂ c)
-    (h : Functor.pullbackFiberHom
-          ((Functor.fiberFunctorOfCompEq hF.comp_eq U₁).map ψ₁) a ≫
+    (dh : CategoryTheory.Functor.pullbackFiber q d₁ a ⟶ CategoryTheory.Functor.pullbackFiber q d₂ c)
+    (eh : CategoryTheory.Functor.pullbackFiber q e₁ a ⟶ CategoryTheory.Functor.pullbackFiber q e₂ c)
+    (h : CategoryTheory.Functor.pullbackFiberHom
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U₁).map ψ₁) a ≫
             (hF.mapPullbackFiberIso e₁ a).hom ≫
-            (Functor.fiberFunctorOfCompEq hF.comp_eq W).map eh ≫
+            (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map eh ≫
             (hF.mapPullbackFiberIso e₂ c).inv =
         ((hF.mapPullbackFiberIso d₁ a).hom ≫
-            (Functor.fiberFunctorOfCompEq hF.comp_eq W).map dh ≫
+            (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map dh ≫
             (hF.mapPullbackFiberIso d₂ c).inv) ≫
-          Functor.pullbackFiberHom
-            ((Functor.fiberFunctorOfCompEq hF.comp_eq U₂).map ψ₂) c) :
-    (Functor.fiberFunctorOfCompEq hF.comp_eq W).map
-        (Functor.pullbackFiberHom ψ₁ a ≫ eh) =
-      (Functor.fiberFunctorOfCompEq hF.comp_eq W).map
-        (dh ≫ Functor.pullbackFiberHom ψ₂ c) := by
+          CategoryTheory.Functor.pullbackFiberHom
+            ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U₂).map ψ₂) c) :
+    (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map
+        (CategoryTheory.Functor.pullbackFiberHom ψ₁ a ≫ eh) =
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map
+        (dh ≫ CategoryTheory.Functor.pullbackFiberHom ψ₂ c) := by
   rw [pullbackFiberHom_fiberFunctor_map hF ψ₁ a,
     pullbackFiberHom_fiberFunctor_map hF ψ₂ c] at h
   simpa only [Functor.map_comp, Category.assoc, Iso.inv_hom_id_assoc,
@@ -197,77 +199,77 @@ private lemma mapPullbackIso_compIso_hom
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒮} (a : q.Fiber U)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U : 𝒮} (a : q.Fiber U)
     {V Z : 𝒮} (f : V ⟶ U) (γ : Z ⟶ V) :
-    (Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
-          (Functor.pullbackFiberCompIso a f γ).hom ≫
+    (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
+          (CategoryTheory.Functor.pullbackFiberCompIso a f γ).hom ≫
         (hF.mapPullbackFiberIso a (γ ≫ f)).inv =
-      (hF.mapPullbackFiberIso (Functor.pullbackFiber q a f) γ).inv ≫
-        Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).inv γ ≫
-        (Functor.pullbackFiberCompIso
-          ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom := by
-  refine Functor.fiber_hom_ext_of_cartesian (γ ≫ f)
+      (hF.mapPullbackFiberIso (CategoryTheory.Functor.pullbackFiber q a f) γ).inv ≫
+        CategoryTheory.Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).inv γ ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom := by
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian (γ ≫ f)
     (Functor.IsPreFibered.pullbackMap
-      ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a).property (γ ≫ f))
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a).property (γ ≫ f))
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
   simp only [CategoryTheory.Functor.map_comp, Category.assoc,
-    Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
-    Functor.pullbackFiberCompIso_hom_fac, Functor.pullbackFiberHom_fac_assoc,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
+    CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
+    CategoryTheory.Functor.pullbackFiberCompIso_hom_fac, CategoryTheory.Functor.pullbackFiberHom_fac_assoc,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp,
-    Functor.pullbackFiberCompIso_hom_fac]
+    CategoryTheory.Functor.pullbackFiberCompIso_hom_fac]
 
 @[reassoc]
 private lemma mapPullbackIso_compIso_inv
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒮} (a : q.Fiber U)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U : 𝒮} (a : q.Fiber U)
     {V Z : 𝒮} (f : V ⟶ U) (γ : Z ⟶ V) :
     (hF.mapPullbackFiberIso a (γ ≫ f)).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
-          (Functor.pullbackFiberCompIso a f γ).inv ≫
-        (hF.mapPullbackFiberIso (Functor.pullbackFiber q a f) γ).inv =
-      (Functor.pullbackFiberCompIso
-          ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).inv ≫
-        Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
+          (CategoryTheory.Functor.pullbackFiberCompIso a f γ).inv ≫
+        (hF.mapPullbackFiberIso (CategoryTheory.Functor.pullbackFiber q a f) γ).inv =
+      (CategoryTheory.Functor.pullbackFiberCompIso
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).inv ≫
+        CategoryTheory.Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ := by
   have hγ : r.IsCartesian γ (Functor.IsPreFibered.pullbackMap
-      ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj (Functor.pullbackFiber q a f)).property γ) :=
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj (CategoryTheory.Functor.pullbackFiber q a f)).property γ) :=
     Functor.IsPreFibered.pullbackMap.IsCartesian _ _
   have hf : r.IsCartesian f (F.map (Functor.IsPreFibered.pullbackMap a.property f)) :=
     hF.isCartesian_map_pullbackMap a f
-  refine Functor.fiber_hom_ext_of_cartesian (p := r) (γ ≫ f)
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian (p := r) (γ ≫ f)
     (Functor.IsPreFibered.pullbackMap
-      ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj (Functor.pullbackFiber q a f)).property γ ≫
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj (CategoryTheory.Functor.pullbackFiber q a f)).property γ ≫
       F.map (Functor.IsPreFibered.pullbackMap a.property f)) inferInstance _ _ ?_
   simp only [CategoryTheory.Functor.map_comp, Category.assoc,
-    Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac,
-    Functor.pullbackFiberHom_fac_assoc, Functor.pullbackFiberCompIso_inv_fac,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
+    CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac,
+    CategoryTheory.Functor.pullbackFiberHom_fac_assoc, CategoryTheory.Functor.pullbackFiberCompIso_inv_fac,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc]
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp,
-    Functor.pullbackFiberCompIso_inv_fac,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac hF a (γ ≫ f)]
+    CategoryTheory.Functor.pullbackFiberCompIso_inv_fac,
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac hF a (γ ≫ f)]
 
 @[reassoc]
 private lemma pullbackFiberHom_mapPullbackIso_hom
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒮} (a : q.Fiber U)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U : 𝒮} (a : q.Fiber U)
     {V Z : 𝒮} (f : V ⟶ U) (γ : Z ⟶ V) :
-    Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ ≫
-        (hF.mapPullbackFiberIso (Functor.pullbackFiber q a f) γ).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
-          (Functor.pullbackFiberCompIso a f γ).hom =
-      (Functor.pullbackFiberCompIso
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom ≫
+    CategoryTheory.Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ ≫
+        (hF.mapPullbackFiberIso (CategoryTheory.Functor.pullbackFiber q a f) γ).hom ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
+          (CategoryTheory.Functor.pullbackFiberCompIso a f γ).hom =
+      (CategoryTheory.Functor.pullbackFiberCompIso
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom ≫
         (hF.mapPullbackFiberIso a (γ ≫ f)).hom := by
   rw [← cancel_mono (hF.mapPullbackFiberIso a (γ ≫ f)).inv]
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id,
     mapPullbackIso_compIso_hom, Iso.hom_inv_id_assoc]
-  rw [← Functor.pullbackFiberHom_comp_assoc]
+  rw [← CategoryTheory.Functor.pullbackFiberHom_comp_assoc]
   simp
 
 /-! ### The functor on descent data induced by the quotient projection -/
@@ -307,65 +309,65 @@ hypothesis on the source; the content here is that its image is one for the quot
 noncomputable def presentingDescentFunctor
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T) :
-    Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰 ⥤
-      Functor.FamilyDescentDatum (quotientStack G).p 𝒰 := by
+    CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰 ⥤
+      CategoryTheory.Functor.FamilyDescentDatum (quotientStack G).p 𝒰 := by
   let q := (quotientPrestack G).p
   let r := (quotientStack G).p
   let hF := isFibredOneMorphism_toQuotientStack G
   let mapCat : ∀ (V : BigFppfOver C S hS),
-      (pullbackPseudofunctor q).obj ⟨Opposite.op V⟩ ⥤
-        (pullbackPseudofunctor r).obj ⟨Opposite.op V⟩ := fun V =>
-    Functor.fiberFunctorOfCompEq (p := q) (r := r)
+      (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor q).obj ⟨Opposite.op V⟩ ⥤
+        (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor r).obj ⟨Opposite.op V⟩ := fun V =>
+    CategoryTheory.Functor.fiberFunctorOfCompEq (p := q) (r := r)
       (F := toQuotientStack G) hF.comp_eq V
   have mapCat_map (V : BigFppfOver C S hS)
       {a b : q.Fiber V} (φ : a ⟶ b) :
       (mapCat V).map φ =
-        (Functor.fiberFunctorOfCompEq hF.comp_eq V).map φ := rfl
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map φ := rfl
   refine
     { obj := fun D =>
-        { obj := fun i => (Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (D.obj i)
+        { obj := fun i => (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (D.obj i)
           hom := fun Y b i₁ i₂ f₁ f₂ hf₁ hf₂ =>
-            show r.pullbackFiber
-                  ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₁)).obj (D.obj i₁)) f₁ ⟶
-                r.pullbackFiber
-                  ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₂)).obj (D.obj i₂)) f₂ from
+            show (CategoryTheory.Functor.pullbackFiber r)
+                  ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₁)).obj (D.obj i₁)) f₁ ⟶
+                (CategoryTheory.Functor.pullbackFiber r
+                  ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₂)).obj (D.obj i₂)) f₂) from
               (hF.mapPullbackFiberIso (D.obj i₁) f₁).hom ≫
-                (Functor.fiberFunctorOfCompEq hF.comp_eq Y).map
-                  (show q.pullbackFiber (D.obj i₁) f₁ ⟶ q.pullbackFiber (D.obj i₂) f₂ from
+                (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y).map
+                  (show (CategoryTheory.Functor.pullbackFiber q) (D.obj i₁) f₁ ⟶ (CategoryTheory.Functor.pullbackFiber q (D.obj i₂) f₂) from
                     D.hom b f₁ f₂ hf₁ hf₂) ≫
                 (hF.mapPullbackFiberIso (D.obj i₂) f₂).inv
           pullHom_hom := by
             intro Y' Y g b b' hb i₁ i₂ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂
             subst hb hgf₁ hgf₂
-            rw [Functor.pullHom_eq r
-              ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₁)).obj (D.obj i₁))
-              ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₂)).obj (D.obj i₂))
+            rw [CategoryTheory.Functor.pullHom_eq r
+              ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₁)).obj (D.obj i₁))
+              ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i₂)).obj (D.obj i₂))
               f₁ f₂ g
               ((hF.mapPullbackFiberIso (D.obj i₁) f₁).hom ≫
-                (Functor.fiberFunctorOfCompEq hF.comp_eq Y).map
-                  (show q.pullbackFiber (D.obj i₁) f₁ ⟶ q.pullbackFiber (D.obj i₂) f₂ from
+                (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y).map
+                  (show (CategoryTheory.Functor.pullbackFiber q) (D.obj i₁) f₁ ⟶ (CategoryTheory.Functor.pullbackFiber q (D.obj i₂) f₂) from
                     D.hom b f₁ f₂ hf₁ hf₂) ≫
                 (hF.mapPullbackFiberIso (D.obj i₂) f₂).inv)]
-            simp only [Functor.pullbackFiberHom_comp, Category.assoc]
+            simp only [CategoryTheory.Functor.pullbackFiberHom_comp, Category.assoc]
             rw [← D.pullHom_hom g b (g ≫ b) rfl f₁ f₂ hf₁ hf₂ (g ≫ f₁) (g ≫ f₂) rfl rfl,
-              Functor.pullHom_eq q (D.obj i₁) (D.obj i₂) f₁ f₂ g (D.hom b f₁ f₂ hf₁ hf₂)]
+              CategoryTheory.Functor.pullHom_eq q (D.obj i₁) (D.obj i₂) f₁ f₂ g (D.hom b f₁ f₂ hf₁ hf₂)]
             simp only [Functor.map_comp, Category.assoc,
               ← mapPullbackIso_compIso_inv_assoc hF (D.obj i₁) f₁ g]
             rw [← mapPullbackIso_naturality_assoc hF
-              (a := q.pullbackFiber (D.obj i₁) f₁)
-              (b := q.pullbackFiber (D.obj i₂) f₂)
+              (a := (CategoryTheory.Functor.pullbackFiber q (D.obj i₁) f₁))
+              (b := (CategoryTheory.Functor.pullbackFiber q (D.obj i₂) f₂))
               (D.hom b f₁ f₂ hf₁ hf₂) g,
               ← mapPullbackIso_compIso_hom hF (D.obj i₂) f₂ g]
           hom_self := by
             intro Y b i f hi
             rw [D.hom_self b f hi]
             change (hF.mapPullbackFiberIso (D.obj i) f).hom ≫
-              (Functor.fiberFunctorOfCompEq hF.comp_eq Y).map (𝟙 _) ≫
+              (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y).map (𝟙 _) ≫
               (hF.mapPullbackFiberIso (D.obj i) f).inv = 𝟙 _
             simp
           hom_comp := by
             intro Y b i₁ i₂ i₃ f₁ f₂ f₃ h₁ h₂ h₃
-            exact conjugate_comp (Functor.fiberFunctorOfCompEq hF.comp_eq Y)
+            exact conjugate_comp (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y)
               (hF.mapPullbackFiberIso (D.obj i₁) f₁) (hF.mapPullbackFiberIso (D.obj i₂) f₂)
               (hF.mapPullbackFiberIso (D.obj i₃) f₃) _ _ _
               (D.hom_comp b f₁ f₂ f₃ h₁ h₂ h₃) }
@@ -374,13 +376,13 @@ noncomputable def presentingDescentFunctor
           comm := by
             intro Y b i₁ i₂ f₁ f₂ hf₁ hf₂
             have hcomm := φ.comm b f₁ f₂ hf₁ hf₂
-            rw [Functor.pullbackPseudofunctor_map_map,
-              Functor.pullbackPseudofunctor_map_map] at hcomm
-            rw [Functor.pullbackPseudofunctor_map_map, Functor.pullbackPseudofunctor_map_map,
+            rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map,
+              CategoryTheory.Functor.pullbackPseudofunctor_map_map] at hcomm
+            rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map, CategoryTheory.Functor.pullbackPseudofunctor_map_map,
               mapCat_map (V := 𝒰.X i₁) (φ.hom i₁), mapCat_map (V := 𝒰.X i₂) (φ.hom i₂),
               pullbackFiberHom_fiberFunctor_map hF (φ.hom i₁) f₁,
               pullbackFiberHom_fiberFunctor_map hF (φ.hom i₂) f₂]
-            exact conjugate_comp_eq (Functor.fiberFunctorOfCompEq hF.comp_eq Y)
+            exact conjugate_comp_eq (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y)
               (hF.mapPullbackFiberIso (D.obj i₁) f₁) (hF.mapPullbackFiberIso (E.obj i₁) f₁)
               (hF.mapPullbackFiberIso (D.obj i₂) f₂) (hF.mapPullbackFiberIso (E.obj i₂) f₂)
               _ _ _ _ hcomm }
@@ -401,10 +403,10 @@ under `π` of the local points of the object space. -/
 theorem presentingDescentFunctor_obj
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
-    (D : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
+    (D : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
     (i : 𝒰.I₀) :
     ((presentingDescentFunctor G 𝒰).obj D).obj i =
-      (Functor.fiberFunctorOfCompEq
+      (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_toQuotientStack G).comp_eq
         (𝒰.X i)).obj (D.obj i) := rfl
 
@@ -416,14 +418,14 @@ pullbacks. -/
 theorem presentingDescentFunctor_hom
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
-    (D : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
+    (D : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
     {W : BigFppfOver C S hS} (q : W ⟶ T)
     {i j : 𝒰.I₀} (a : W ⟶ 𝒰.X i) (b : W ⟶ 𝒰.X j)
     (ha : a ≫ 𝒰.f i = q) (hb : b ≫ 𝒰.f j = q) :
     HEq (((presentingDescentFunctor G 𝒰).obj D).hom q a b ha hb)
       (((isFibredOneMorphism_toQuotientStack G).mapPullbackFiberIso
         (D.obj i) a).hom ≫
-      (Functor.fiberFunctorOfCompEq
+      (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_toQuotientStack G).comp_eq W).map
           (D.hom q a b ha hb) ≫
       ((isFibredOneMorphism_toQuotientStack G).mapPullbackFiberIso
@@ -436,10 +438,10 @@ the arrow space. -/
 theorem presentingDescentFunctor_map_hom
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
-    {D E : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰}
+    {D E : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰}
     (f : D ⟶ E) (i : 𝒰.I₀) :
     HEq (((presentingDescentFunctor G 𝒰).map f).hom i)
-      ((Functor.fiberFunctorOfCompEq
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_toQuotientStack G).comp_eq
         (𝒰.X i)).map (f.hom i)) := by
   rfl
@@ -450,12 +452,12 @@ private noncomputable def overlapHomEquiv
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (f : W ⟶ U) (g : W ⟶ V) :
-    (q.pullbackFiber a f ⟶ q.pullbackFiber b g) ≃
-      (r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f ⟶
-        r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g) :=
+    ((CategoryTheory.Functor.pullbackFiber q a f) ⟶ (CategoryTheory.Functor.pullbackFiber q b g)) ≃
+      ((CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f) ⟶
+        (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g)) :=
   (ff W).homEquiv.trans
     (Iso.homCongr (hF.mapPullbackFiberIso a f).symm (hF.mapPullbackFiberIso b g).symm)
 
@@ -463,25 +465,25 @@ private lemma overlapHomEquiv_apply
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (f : W ⟶ U) (g : W ⟶ V)
-    (φ : q.pullbackFiber a f ⟶ q.pullbackFiber b g) :
+    (φ : (CategoryTheory.Functor.pullbackFiber q a f) ⟶ (CategoryTheory.Functor.pullbackFiber q b g)) :
     overlapHomEquiv hF ff a b f g φ =
       (hF.mapPullbackFiberIso a f).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq W).map φ ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map φ ≫
         (hF.mapPullbackFiberIso b g).inv := rfl
 
 private lemma overlapHomEquiv_comp
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W Z : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (c : q.Fiber W)
     (f : Z ⟶ U) (g : Z ⟶ V) (h : Z ⟶ W)
-    (φ : q.pullbackFiber a f ⟶ q.pullbackFiber b g)
-    (ψ : q.pullbackFiber b g ⟶ q.pullbackFiber c h) :
+    (φ : (CategoryTheory.Functor.pullbackFiber q a f) ⟶ (CategoryTheory.Functor.pullbackFiber q b g))
+    (ψ : (CategoryTheory.Functor.pullbackFiber q b g) ⟶ (CategoryTheory.Functor.pullbackFiber q c h)) :
     overlapHomEquiv hF ff a c f h (φ ≫ ψ) =
       overlapHomEquiv hF ff a b f g φ ≫ overlapHomEquiv hF ff b c g h ψ := by
   simp only [overlapHomEquiv_apply, Functor.map_comp, Category.assoc,
@@ -491,33 +493,33 @@ private lemma overlapHomEquiv_pullHom
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W Z : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (f : W ⟶ U) (g : W ⟶ V)
-    (φ : q.pullbackFiber a f ⟶ q.pullbackFiber b g) (γ : Z ⟶ W) :
+    (φ : (CategoryTheory.Functor.pullbackFiber q a f) ⟶ (CategoryTheory.Functor.pullbackFiber q b g)) (γ : Z ⟶ W) :
     overlapHomEquiv hF ff a b (γ ≫ f) (γ ≫ g)
       (Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := pullbackPseudofunctor q) φ γ (γ ≫ f) (γ ≫ g) rfl rfl) =
+        (F := CategoryTheory.Functor.IsFibered.pullbackPseudofunctor q) φ γ (γ ≫ f) (γ ≫ g) rfl rfl) =
     Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-      (F := pullbackPseudofunctor r) (overlapHomEquiv hF ff a b f g φ)
+      (F := CategoryTheory.Functor.IsFibered.pullbackPseudofunctor r) (overlapHomEquiv hF ff a b f g φ)
         γ (γ ≫ f) (γ ≫ g) rfl rfl := by
   simp only [overlapHomEquiv_apply]
-  rw [Functor.pullHom_eq q, Functor.pullHom_eq r]
-  simp only [Functor.pullbackFiberHom_comp, Functor.map_comp, Category.assoc]
+  rw [CategoryTheory.Functor.pullHom_eq q, CategoryTheory.Functor.pullHom_eq r]
+  simp only [CategoryTheory.Functor.pullbackFiberHom_comp, Functor.map_comp, Category.assoc]
   rw [← mapPullbackIso_compIso_inv_assoc hF a f γ,
     ← mapPullbackIso_naturality_assoc hF
-      (a := q.pullbackFiber a f) (b := q.pullbackFiber b g) φ γ,
+      (a := (CategoryTheory.Functor.pullbackFiber q a f)) (b := (CategoryTheory.Functor.pullbackFiber q b g)) φ γ,
     ← mapPullbackIso_compIso_hom hF b g γ]
 
 private lemma overlapHomEquiv_id
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U W : 𝒮} (a : q.Fiber U) (f : W ⟶ U) :
-    overlapHomEquiv hF ff a a f f (𝟙 (q.pullbackFiber a f)) =
-      𝟙 (r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f) := by
+    overlapHomEquiv hF ff a a f f (𝟙 ((CategoryTheory.Functor.pullbackFiber q a f))) =
+      𝟙 ((CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f)) := by
   rw [overlapHomEquiv_apply]
   simp
 
@@ -525,15 +527,15 @@ private lemma overlapHomEquiv_symm_pullHom
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W Z : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (f : W ⟶ U) (g : W ⟶ V)
-    (ψ : r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f ⟶
-      r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g) (γ : Z ⟶ W) :
+    (ψ : (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f) ⟶
+      (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g)) (γ : Z ⟶ W) :
     (overlapHomEquiv hF ff a b (γ ≫ f) (γ ≫ g)).symm
         (Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-          (F := pullbackPseudofunctor r) ψ γ (γ ≫ f) (γ ≫ g) rfl rfl) =
-      Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := pullbackPseudofunctor q)
+          (F := CategoryTheory.Functor.IsFibered.pullbackPseudofunctor r) ψ γ (γ ≫ f) (γ ≫ g) rfl rfl) =
+      Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := CategoryTheory.Functor.IsFibered.pullbackPseudofunctor q)
         ((overlapHomEquiv hF ff a b f g).symm ψ) γ (γ ≫ f) (γ ≫ g) rfl rfl := by
   apply (overlapHomEquiv hF ff a b (γ ≫ f) (γ ≫ g)).injective
   rw [Equiv.apply_symm_apply, overlapHomEquiv_pullHom, Equiv.apply_symm_apply]
@@ -542,14 +544,14 @@ private lemma overlapHomEquiv_symm_comp
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F)
-    (ff : ∀ V, (Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F))
+    (ff : ∀ V, (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).FullyFaithful)
     {U V W Z : 𝒮} (a : q.Fiber U) (b : q.Fiber V) (c : q.Fiber W)
     (f : Z ⟶ U) (g : Z ⟶ V) (h : Z ⟶ W)
-    (φ : r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f ⟶
-      r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g)
-    (ψ : r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g ⟶
-      r.pullbackFiber ((Functor.fiberFunctorOfCompEq hF.comp_eq W).obj c) h) :
+    (φ : (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f) ⟶
+      (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g))
+    (ψ : (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g) ⟶
+      (CategoryTheory.Functor.pullbackFiber r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).obj c) h)) :
     (overlapHomEquiv hF ff a b f g).symm φ ≫ (overlapHomEquiv hF ff b c g h).symm ψ =
       (overlapHomEquiv hF ff a c f h).symm (φ ≫ ψ) := by
   apply (overlapHomEquiv hF ff a c f h).injective
@@ -564,24 +566,24 @@ private lemma mapPullbackIso_refinement
     {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₂} 𝒴]
     {q : 𝒳 ⥤ 𝒮} {r : 𝒴 ⥤ 𝒮} {F : 𝒳 ⥤ 𝒴} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U V Z Z' W : 𝒮}
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism q r F)) {U V Z Z' W : 𝒮}
     (a : q.Fiber U) (b : q.Fiber V) (f : Z ⟶ U) (g : Z' ⟶ V)
     (γ : W ⟶ Z) (δ : W ⟶ Z')
-    (ψ : q.pullbackFiber a (γ ≫ f) ⟶ q.pullbackFiber b (δ ≫ g)) :
-    Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ ≫
-        (hF.mapPullbackFiberIso (q.pullbackFiber a f) γ).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq W).map
-          ((Functor.pullbackFiberCompIso a f γ).hom ≫ ψ ≫
-            (Functor.pullbackFiberCompIso b g δ).inv) ≫
-        (hF.mapPullbackFiberIso (q.pullbackFiber b g) δ).inv =
-      ((Functor.pullbackFiberCompIso
-            ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom ≫
+    (ψ : (CategoryTheory.Functor.pullbackFiber q a (γ ≫ f)) ⟶ (CategoryTheory.Functor.pullbackFiber q b (δ ≫ g))) :
+    CategoryTheory.Functor.pullbackFiberHom (hF.mapPullbackFiberIso a f).hom γ ≫
+        (hF.mapPullbackFiberIso ((CategoryTheory.Functor.pullbackFiber q a f)) γ).hom ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map
+          ((CategoryTheory.Functor.pullbackFiberCompIso a f γ).hom ≫ ψ ≫
+            (CategoryTheory.Functor.pullbackFiberCompIso b g δ).inv) ≫
+        (hF.mapPullbackFiberIso ((CategoryTheory.Functor.pullbackFiber q b g)) δ).inv =
+      ((CategoryTheory.Functor.pullbackFiberCompIso
+            ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f γ).hom ≫
           ((hF.mapPullbackFiberIso a (γ ≫ f)).hom ≫
-            (Functor.fiberFunctorOfCompEq hF.comp_eq W).map ψ ≫
+            (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map ψ ≫
             (hF.mapPullbackFiberIso b (δ ≫ g)).inv) ≫
-          (Functor.pullbackFiberCompIso
-            ((Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g δ).inv) ≫
-        Functor.pullbackFiberHom (hF.mapPullbackFiberIso b g).hom δ := by
+          (CategoryTheory.Functor.pullbackFiberCompIso
+            ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).obj b) g δ).inv) ≫
+        CategoryTheory.Functor.pullbackFiberHom (hF.mapPullbackFiberIso b g).hom δ := by
   simp only [Functor.map_comp, Category.assoc]
   rw [pullbackFiberHom_mapPullbackIso_hom_assoc hF]
   rw [← mapPullbackIso_compIso_inv hF]
@@ -631,12 +633,12 @@ private noncomputable def replaceDescentObjectsIso
 private lemma exists_lift_descentDatum
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
-    (D : Functor.FamilyDescentDatum (quotientStack G).p 𝒰)
+    (D : CategoryTheory.Functor.FamilyDescentDatum (quotientStack G).p 𝒰)
     (a : ∀ i, (quotientPrestack G).p.Fiber (𝒰.X i))
-    (e : ∀ i, D.obj i ≅ (Functor.fiberFunctorOfCompEq
+    (e : ∀ i, D.obj i ≅ (CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_toQuotientStack G).comp_eq
         (𝒰.X i)).obj (a i)) :
-    ∃ E : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰,
+    ∃ E : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰,
       Nonempty (D ≅ (presentingDescentFunctor G 𝒰).obj E) := by
   classical
   let q := (quotientPrestack G).p
@@ -644,8 +646,8 @@ private lemma exists_lift_descentDatum
   let hF := isFibredOneMorphism_toQuotientStack G
   let ff := fun V => (fullyFaithful_fiberFunctor_toQuotientStack G V).some
   let M := replaceDescentObjects D
-    (fun i => (Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (a i)) e
-  let E : Functor.FamilyDescentDatum q 𝒰 := {
+    (fun i => (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (a i)) e
+  let E : CategoryTheory.Functor.FamilyDescentDatum q 𝒰 := {
     obj := a
     hom := fun W b i j f g hf hg =>
       (overlapHomEquiv hF ff (a i) (a j) f g).symm (M.hom b f g hf hg)
@@ -666,11 +668,11 @@ private lemma exists_lift_descentDatum
   refine ⟨E, ⟨replaceDescentObjectsIso D _ e ≪≫ ?_⟩⟩
   refine Pseudofunctor.DescentData.isoMk (fun i => Iso.refl (M.obj i)) ?_
   intro W b i j f g hf hg
-  rw [Functor.pullbackPseudofunctor_map_map, Functor.pullbackPseudofunctor_map_map]
-  change Functor.pullbackFiberHom (𝟙 (M.obj i)) f ≫
+  rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map, CategoryTheory.Functor.pullbackPseudofunctor_map_map]
+  change CategoryTheory.Functor.pullbackFiberHom (𝟙 (M.obj i)) f ≫
       ((presentingDescentFunctor G 𝒰).obj E).hom b f g hf hg =
-    M.hom b f g hf hg ≫ Functor.pullbackFiberHom (𝟙 (M.obj j)) g
-  rw [Functor.pullbackFiberHom_id, Functor.pullbackFiberHom_id]
+    M.hom b f g hf hg ≫ CategoryTheory.Functor.pullbackFiberHom (𝟙 (M.obj j)) g
+  rw [CategoryTheory.Functor.pullbackFiberHom_id, CategoryTheory.Functor.pullbackFiberHom_id]
   exact (Category.id_comp _).trans
     ((Equiv.apply_symm_apply (overlapHomEquiv hF ff (a i) (a j) f g)
       (M.hom b f g hf hg)).trans (Category.comp_id _).symm)
@@ -687,7 +689,7 @@ private lemma exists_small_covering
   have hsmall : Precoverage.Small.{u} C.precoverage := by
     rw [bigFppfPrecoverage_eq_comap C]
     change Precoverage.Small.{u}
-      ((Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)).comap C.inclusion)
+      ((AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).comap C.inclusion)
     infer_instance
   obtain ⟨E, hE, hER⟩ := BigFppfOver.exists_isCovering_of_mem_topology C S hS hR
   have hE₀ : (E.map (BigFppfOver.forget C S hS)).presieve₀ ∈ C.precoverage T.left :=
@@ -715,8 +717,8 @@ theorem exists_presentingDescentDatum
     (x : (quotientStack G).p.Fiber T) :
     ∃ (𝒰 : PreZeroHypercover.{u} T)
       (_ : 𝒰.sieve₀ ∈ BigFppfOver.topology C S hS T)
-      (D : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰),
-      Nonempty (((Functor.toFamilyDescentDatum
+      (D : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰),
+      Nonempty (((CategoryTheory.Functor.toFamilyDescentDatum
         (quotientStack G).p 𝒰).obj x) ≅
           (presentingDescentFunctor G 𝒰).obj D) := by
   classical
@@ -724,7 +726,7 @@ theorem exists_presentingDescentDatum
   obtain ⟨𝒰, h𝒰, h𝒰R⟩ := exists_small_covering R hR
   choose a ea using fun i : 𝒰.I₀ => hx (h𝒰R i)
   obtain ⟨E, hE⟩ := exists_lift_descentDatum G 𝒰
-    ((Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj x)
+    ((CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj x)
     a (fun i => (ea i).some.symm)
   exact ⟨𝒰, h𝒰, E, hE⟩
 
@@ -737,14 +739,14 @@ theorem effective_presentingDescentDatum
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
     (h𝒰 : 𝒰.sieve₀ ∈ BigFppfOver.topology C S hS T)
-    (D : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰) :
+    (D : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰) :
     ∃ x : (quotientStack G).p.Fiber T,
-      Nonempty (((Functor.toFamilyDescentDatum
+      Nonempty (((CategoryTheory.Functor.toFamilyDescentDatum
         (quotientStack G).p 𝒰).obj x) ≅
           (presentingDescentFunctor G 𝒰).obj D) := by
-  have : (Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).IsEquivalence :=
-    Functor.isEquivalence_toDescentData_of_isStack _ (isStack_quotientStack G) 𝒰.f h𝒰
-  exact ⟨_, ⟨(Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).objObjPreimageIso
+  have : (CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).IsEquivalence :=
+    CategoryTheory.Functor.isEquivalence_toDescentData_of_isStack _ (isStack_quotientStack G) 𝒰.f h𝒰
+  exact ⟨_, ⟨(CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).objObjPreimageIso
     ((presentingDescentFunctor G 𝒰).obj D)⟩⟩
 
 /-- **Stacks 044X**, part (5). For a fixed covering the projection is fully faithful on descent
@@ -763,18 +765,18 @@ theorem fullyFaithful_presentingDescentFunctor
       { hom := fun i => (ff (𝒰.X i)).preimage (φ.hom i)
         comm := by
           intro W b i j a c ha hc
-          rw [Functor.pullbackPseudofunctor_map_map,
-            Functor.pullbackPseudofunctor_map_map]
+          rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map,
+            CategoryTheory.Functor.pullbackPseudofunctor_map_map]
           apply (ff W).map_injective
           have h := φ.comm b a c ha hc
-          change Functor.pullbackFiberHom (φ.hom i) a ≫
+          change CategoryTheory.Functor.pullbackFiberHom (φ.hom i) a ≫
               (hF.mapPullbackFiberIso (E.obj i) a).hom ≫
-              (Functor.fiberFunctorOfCompEq hF.comp_eq W).map (E.hom b a c ha hc) ≫
+              (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map (E.hom b a c ha hc) ≫
               (hF.mapPullbackFiberIso (E.obj j) c).inv =
             ((hF.mapPullbackFiberIso (D.obj i) a).hom ≫
-              (Functor.fiberFunctorOfCompEq hF.comp_eq W).map (D.hom b a c ha hc) ≫
+              (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map (D.hom b a c ha hc) ≫
               (hF.mapPullbackFiberIso (D.obj j) c).inv) ≫
-              Functor.pullbackFiberHom (φ.hom j) c at h
+              CategoryTheory.Functor.pullbackFiberHom (φ.hom j) c at h
           rw [← (ff (𝒰.X i)).map_preimage (φ.hom i),
             ← (ff (𝒰.X j)).map_preimage (φ.hom j)] at h
           exact fiberFunctor_map_comm_of_image_comm hF _ _ a c _ _ h }
@@ -798,16 +800,16 @@ noncomputable def homEquiv_presentingDescentDatum
     {T : BigFppfOver C S hS} (𝒰 : PreZeroHypercover.{w} T)
     (h𝒰 : 𝒰.sieve₀ ∈ BigFppfOver.topology C S hS T)
     (x y : (quotientStack G).p.Fiber T)
-    (D E : Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
-    (δ : (Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj x ≅
+    (D E : CategoryTheory.Functor.FamilyDescentDatum (quotientPrestack G).p 𝒰)
+    (δ : (CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj x ≅
       (presentingDescentFunctor G 𝒰).obj D)
-    (ε : (Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj y ≅
+    (ε : (CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).obj y ≅
       (presentingDescentFunctor G 𝒰).obj E) :
     {e : (x ⟶ y) ≃ (D ⟶ E) //
       ∀ f, (presentingDescentFunctor G 𝒰).map (e f) = δ.inv ≫
-        (Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).map f ≫ ε.hom} := by
-  let L := Functor.toFamilyDescentDatum (quotientStack G).p 𝒰
-  have : L.IsEquivalence := Functor.isEquivalence_toDescentData_of_isStack _
+        (CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰).map f ≫ ε.hom} := by
+  let L := CategoryTheory.Functor.toFamilyDescentDatum (quotientStack G).p 𝒰
+  have : L.IsEquivalence := CategoryTheory.Functor.isEquivalence_toDescentData_of_isStack _
     (isStack_quotientStack G) 𝒰.f h𝒰
   let ff := (fullyFaithful_presentingDescentFunctor G 𝒰).some
   refine ⟨((Functor.FullyFaithful.ofFullyFaithful L).homEquiv.trans
@@ -819,23 +821,23 @@ private lemma pull_hom_eq
     {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {T T' : 𝒮}
     {𝒰 : PreZeroHypercover.{w} T} {𝒱 : PreZeroHypercover.{w} T'} {g : T' ⟶ T}
-    (Φ : 𝒱.HomOver 𝒰 g)
-    (D : Functor.FamilyDescentDatum p 𝒰) {W : 𝒮} (b : W ⟶ T')
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 g))
+    (D : CategoryTheory.Functor.FamilyDescentDatum p 𝒰) {W : 𝒮} (b : W ⟶ T')
     {i j : 𝒱.I₀} (a : W ⟶ 𝒱.X i) (c : W ⟶ 𝒱.X j)
     (ha : a ≫ 𝒱.f i = b) (hc : c ≫ 𝒱.f j = b) :
-    (Functor.FamilyDescentDatum.pull p Φ D).hom b a c ha hc =
-      (Functor.pullbackFiberCompIso (D.obj (Φ.s₀ i)) (Φ.h₀ i) a).hom ≫
+    (CategoryTheory.Functor.FamilyDescentDatum.pull p Φ D).hom b a c ha hc =
+      (CategoryTheory.Functor.pullbackFiberCompIso (D.obj (Φ.s₀ i)) (Φ.h₀ i) a).hom ≫
         D.hom (b ≫ g) (a ≫ Φ.h₀ i) (c ≫ Φ.h₀ j)
           (by rw [Category.assoc, Φ.w₀, reassoc_of% ha])
           (by rw [Category.assoc, Φ.w₀, reassoc_of% hc]) ≫
-        (Functor.pullbackFiberCompIso (D.obj (Φ.s₀ j)) (Φ.h₀ j) c).inv := by
-  rw [Functor.FamilyDescentDatum.pull_hom]
-  have h₁ := Functor.pullbackPseudofunctor_mapComp'_inv_app p
+        (CategoryTheory.Functor.pullbackFiberCompIso (D.obj (Φ.s₀ j)) (Φ.h₀ j) c).inv := by
+  rw [CategoryTheory.Functor.FamilyDescentDatum.pull_hom]
+  have h₁ := CategoryTheory.Functor.pullbackPseudofunctor_mapComp'_inv_app p
     (Φ.h₀ i) a (a ≫ Φ.h₀ i) rfl (D.obj (Φ.s₀ i))
-  have h₂ := Functor.pullbackPseudofunctor_mapComp'_hom_app p
+  have h₂ := CategoryTheory.Functor.pullbackPseudofunctor_mapComp'_hom_app p
     (Φ.h₀ j) c (c ≫ Φ.h₀ j) rfl (D.obj (Φ.s₀ j))
   simp only [op_comp, Quiver.Hom.comp_toLoc, Pseudofunctor.mapComp'_eq_mapComp] at h₁ h₂
-  rw [h₁, h₂, Functor.pullbackFiberCompIso'_rfl, Functor.pullbackFiberCompIso'_rfl]
+  rw [h₁, h₂, CategoryTheory.Functor.pullbackFiberCompIso'_rfl, CategoryTheory.Functor.pullbackFiberCompIso'_rfl]
   rfl
 
 /-- The compatibility of Stacks 044X, part (6), for a morphism of coverings lying over any
@@ -847,10 +849,10 @@ noncomputable def presentingDescentFunctor_refinementIsoOver
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T T' : BigFppfOver C S hS}
     {𝒰 : PreZeroHypercover.{w} T} {𝒱 : PreZeroHypercover.{w} T'} {g : T' ⟶ T}
-    (Φ : 𝒱.HomOver 𝒰 g) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 g)) :
     presentingDescentFunctor G 𝒰 ⋙
-        Functor.FamilyDescentDatum.pullFunctor (quotientStack G).p Φ ≅
-      Functor.FamilyDescentDatum.pullFunctor (quotientPrestack G).p Φ ⋙
+        CategoryTheory.Functor.FamilyDescentDatum.pullFunctor (quotientStack G).p Φ ≅
+      CategoryTheory.Functor.FamilyDescentDatum.pullFunctor (quotientPrestack G).p Φ ⋙
         presentingDescentFunctor G 𝒱 := by
   let q := (quotientPrestack G).p
   let r := (quotientStack G).p
@@ -858,28 +860,28 @@ noncomputable def presentingDescentFunctor_refinementIsoOver
   exact NatIso.ofComponents (fun D => Pseudofunctor.DescentData.isoMk
     (fun i => hF.mapPullbackFiberIso (D.obj (Φ.s₀ i)) (Φ.h₀ i)) (by
     intro W b i j a c ha hc
-    rw [Functor.pullbackPseudofunctor_map_map,
-      Functor.pullbackPseudofunctor_map_map]
-    change Functor.pullbackFiberHom
+    rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map,
+      CategoryTheory.Functor.pullbackPseudofunctor_map_map]
+    change CategoryTheory.Functor.pullbackFiberHom
         (hF.mapPullbackFiberIso (D.obj (Φ.s₀ i)) (Φ.h₀ i)).hom a ≫
-        (hF.mapPullbackFiberIso (q.pullbackFiber (D.obj (Φ.s₀ i)) (Φ.h₀ i)) a).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq W).map
-          ((Functor.FamilyDescentDatum.pull q Φ D).hom b a c ha hc) ≫
-        (hF.mapPullbackFiberIso (q.pullbackFiber (D.obj (Φ.s₀ j)) (Φ.h₀ j)) c).inv =
-      ((Functor.FamilyDescentDatum.pull r Φ
+        (hF.mapPullbackFiberIso ((CategoryTheory.Functor.pullbackFiber q (D.obj (Φ.s₀ i)) (Φ.h₀ i))) a).hom ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map
+          ((CategoryTheory.Functor.FamilyDescentDatum.pull q Φ D).hom b a c ha hc) ≫
+        (hF.mapPullbackFiberIso ((CategoryTheory.Functor.pullbackFiber q (D.obj (Φ.s₀ j)) (Φ.h₀ j))) c).inv =
+      ((CategoryTheory.Functor.FamilyDescentDatum.pull r Φ
         ((presentingDescentFunctor G 𝒰).obj D)).hom b a c ha hc) ≫
-        Functor.pullbackFiberHom
+        CategoryTheory.Functor.pullbackFiberHom
           (hF.mapPullbackFiberIso (D.obj (Φ.s₀ j)) (Φ.h₀ j)).hom c
     rw [pull_hom_eq q, pull_hom_eq r]
-    change _ = ((Functor.pullbackFiberCompIso
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ i))).obj
+    change _ = ((CategoryTheory.Functor.pullbackFiberCompIso
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ i))).obj
           (D.obj (Φ.s₀ i))) (Φ.h₀ i) a).hom ≫
         ((hF.mapPullbackFiberIso (D.obj (Φ.s₀ i)) (a ≫ Φ.h₀ i)).hom ≫
-          (Functor.fiberFunctorOfCompEq hF.comp_eq W).map
+          (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq W).map
             (D.hom (b ≫ g) (a ≫ Φ.h₀ i) (c ≫ Φ.h₀ j) _ _) ≫
           (hF.mapPullbackFiberIso (D.obj (Φ.s₀ j)) (c ≫ Φ.h₀ j)).inv) ≫
-        (Functor.pullbackFiberCompIso
-          ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ j))).obj
+        (CategoryTheory.Functor.pullbackFiberCompIso
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ j))).obj
             (D.obj (Φ.s₀ j))) (Φ.h₀ j) c).inv) ≫ _
     simp only [Functor.map_comp, Category.assoc]
     rw [pullbackFiberHom_mapPullbackIso_hom_assoc hF, ← mapPullbackIso_compIso_inv hF]
@@ -887,12 +889,12 @@ noncomputable def presentingDescentFunctor_refinementIsoOver
     rfl)) (by
     intro D E φ
     ext i
-    change Functor.pullbackFiberHom
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ i))).map (φ.hom (Φ.s₀ i)))
+    change CategoryTheory.Functor.pullbackFiberHom
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X (Φ.s₀ i))).map (φ.hom (Φ.s₀ i)))
         (Φ.h₀ i) ≫ (hF.mapPullbackFiberIso (E.obj (Φ.s₀ i)) (Φ.h₀ i)).hom =
       (hF.mapPullbackFiberIso (D.obj (Φ.s₀ i)) (Φ.h₀ i)).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq (𝒱.X i)).map
-          (Functor.pullbackFiberHom (φ.hom (Φ.s₀ i)) (Φ.h₀ i))
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒱.X i)).map
+          (CategoryTheory.Functor.pullbackFiberHom (φ.hom (Φ.s₀ i)) (Φ.h₀ i))
     rw [pullbackFiberHom_fiberFunctor_map hF]
     simp)
 
@@ -905,13 +907,14 @@ noncomputable def presentingDescentFunctor_refinementIso
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T : BigFppfOver C S hS}
     {𝒰 : PreZeroHypercover.{w} T} {𝒱 : PreZeroHypercover.{w} T}
-    (Φ : 𝒱.HomOver 𝒰 (𝟙 T)) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 T))) :
     presentingDescentFunctor G 𝒰 ⋙
-        Functor.FamilyDescentDatum.pullFunctor (quotientStack G).p Φ ≅
-      Functor.FamilyDescentDatum.pullFunctor (quotientPrestack G).p Φ ⋙
+        CategoryTheory.Functor.FamilyDescentDatum.pullFunctor (quotientStack G).p Φ ≅
+      CategoryTheory.Functor.FamilyDescentDatum.pullFunctor (quotientPrestack G).p Φ ⋙
         presentingDescentFunctor G 𝒱 :=
   presentingDescentFunctor_refinementIsoOver G Φ
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

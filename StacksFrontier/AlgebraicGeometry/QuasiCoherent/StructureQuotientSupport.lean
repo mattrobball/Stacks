@@ -106,7 +106,7 @@ private abbrev subGerm (J : (_root_.SheafOfModules.unit O).Submodule) (x : Y) (U
 /-- A point lies outside the support of a sheaf of modules exactly when every element of its
 stalk at that point vanishes. -/
 theorem notMem_supp_iff_forall_eq_zero (F : _root_.SheafOfModules.{u} O) (x : Y) :
-    x ∉ _root_.SheafOfModules.supp F ↔
+    x ∉ SheafOfModules.supp F ↔
       ∀ a : AlgebraicGeometry.SheafOfModules.stalkObj O x F, a = 0 :=
   ⟨fun h a => by_contra fun ha => h ⟨a, ha⟩, fun h ⟨a, ha⟩ => ha (h a)⟩
 
@@ -207,14 +207,14 @@ the restriction of `a` to `X.basicOpen a` is a unit, so the sections of `I` ther
 ideal. Conversely a neighbourhood on which `I` contains `1` may be shrunk to an affine open `W`,
 where `1` then lies in `I.ideal W`, so the point lies in `X.basicOpen 1 = W`. -/
 theorem one_mem_unitSubmodule_iff_notMem_support (I : X.IdealSheafData) (x : X) :
-    (∃ U : Opens X, ∃ _ : x ∈ U, (1 : Γ(X, U)) ∈ I.unitSubmodule.obj (op U)) ↔
+    (∃ U : Opens X, ∃ _ : x ∈ U, (1 : Γ(X, U)) ∈ (Scheme.IdealSheafData.unitSubmodule I).obj (op U)) ↔
       x ∉ I.support := by
   constructor
   · rintro ⟨U, hxU, h1⟩ hx
     obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset hxU
     have h1W : (1 : Γ(X, W)) ∈ I.ideal ⟨W, hW⟩ := by
-      rw [← I.unitSubmodule_obj_affine ⟨W, hW⟩]
-      exact one_mem_of_le I.unitSubmodule hWU h1
+      rw [← (Scheme.IdealSheafData.unitSubmodule_obj_affine I ⟨W, hW⟩)]
+      exact one_mem_of_le (Scheme.IdealSheafData.unitSubmodule I) hWU h1
     rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨W, hW⟩) hxW,
       X.mem_zeroLocus_iff] at hx
     exact hx 1 h1W (by simpa using hxW)
@@ -225,9 +225,9 @@ theorem one_mem_unitSubmodule_iff_notMem_support (I : X.IdealSheafData) (x : X) 
     obtain ⟨a, ha, hxa⟩ := by simpa using not_forall.mp hU
     refine ⟨X.basicOpen a, hxa, ?_⟩
     have hmem : (X.presheaf.map (homOfLE (X.basicOpen_le a)).op).hom a ∈
-        I.unitSubmodule.obj (op (X.basicOpen a)) :=
-      I.unitSubmodule.toSubmodule.map_mem (homOfLE (X.basicOpen_le a)).op
-        (show a ∈ I.unitSubmodule.obj (op U.val) from (I.unitSubmodule_obj_affine U).ge ha)
+        (Scheme.IdealSheafData.unitSubmodule I).obj (op (X.basicOpen a)) :=
+      (Scheme.IdealSheafData.unitSubmodule I).toSubmodule.map_mem (homOfLE (X.basicOpen_le a)).op
+        (show a ∈ (Scheme.IdealSheafData.unitSubmodule I).obj (op U.val) from ((Scheme.IdealSheafData.unitSubmodule_obj_affine I U)).ge ha)
     exact (Ideal.eq_top_iff_one _).mp
       (Ideal.eq_top_of_isUnit_mem _ hmem (X.toRingedSpace.isUnit_res_basicOpen a))
 
@@ -239,12 +239,12 @@ presentation half is
 `Stacks.AlgebraicGeometry.IdealSheafQuotient.isFinitePresentation_structureQuotient`. -/
 @[ega "I 4.1.2", ega "IV 8.9.1" "partial"]
 theorem supp_structureQuotient (I : X.IdealSheafData) :
-    _root_.SheafOfModules.supp (structureQuotient I) = (I.support : Set X) := by
+    SheafOfModules.supp (structureQuotient I) = (I.support : Set X) := by
   ext x
   rw [← not_iff_not]
   exact (notMem_supp_iff_forall_eq_zero (structureQuotient I) x).trans
-    ((forall_stalk_cokernel_eq_zero_iff I.unitSubmodule.ι inferInstance x).trans
-      ((surjective_stalkMap_ι_iff I.unitSubmodule x).trans
+    ((forall_stalk_cokernel_eq_zero_iff (Scheme.IdealSheafData.unitSubmodule I).ι inferInstance x).trans
+      ((surjective_stalkMap_ι_iff (Scheme.IdealSheafData.unitSubmodule I) x).trans
         (one_mem_unitSubmodule_iff_notMem_support I x)))
 
 end Scheme

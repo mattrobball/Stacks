@@ -75,13 +75,15 @@ morphisms of `D'`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Category Limits Preadditive ZeroObject
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive ZeroObject
 
-variable (D : Type u) [Category.{v} D]
+variable (D : Type u) [CategoryTheory.Category.{v} D]
 
 /-- An *additive subcategory* `D'` of a preadditive category `D`, not necessarily full: a set
 of objects `obj` and a set of morphisms `hom` forming a subcategory of `D`, such that `D'` is
@@ -89,11 +91,11 @@ an additive category and the inclusion `D' → D` is additive. Additivity of the
 makes each `Hom_{D'}(X, Y)` a subgroup of `Hom_D(X, Y)`; a zero object and binary direct sums
 of `D'` are then a zero object of `D` lying in `D'` and binary biproduct diagrams of `D` lying
 in `D'` (see the module docstring). -/
-structure AdditiveSubcategory [Preadditive D] where
+structure AdditiveSubcategory [CategoryTheory.Preadditive D] where
   /-- The objects of the subcategory. -/
-  obj : ObjectProperty D
+  obj : CategoryTheory.ObjectProperty D
   /-- The morphisms of the subcategory. -/
-  hom : MorphismProperty D
+  hom : CategoryTheory.MorphismProperty D
   /-- The source of a morphism of the subcategory is an object of the subcategory. -/
   obj_src : ∀ {X Y : D} {f : X ⟶ Y}, hom f → obj X
   /-- The target of a morphism of the subcategory is an object of the subcategory. -/
@@ -116,7 +118,7 @@ structure AdditiveSubcategory [Preadditive D] where
 
 namespace AdditiveSubcategory
 
-variable {D} [Preadditive D] (S : AdditiveSubcategory D)
+variable {D} [CategoryTheory.Preadditive D] (S : AdditiveSubcategory D)
 
 /-- The objects of the subcategory `S`, as a type. -/
 @[ext]
@@ -133,7 +135,7 @@ def homSubgroup (X Y : S.Carrier) : AddSubgroup (X.obj ⟶ Y.obj) where
   add_mem' := S.add_mem
   neg_mem' := S.neg_mem
 
-instance : Category.{v} S.Carrier where
+instance : CategoryTheory.Category.{v} S.Carrier where
   Hom X Y := S.homSubgroup X Y
   id X := ⟨𝟙 X.obj, S.id_mem X.property⟩
   comp f g := ⟨f.val ≫ g.val, S.comp_mem f.property g.property⟩
@@ -154,7 +156,7 @@ lemma comp_val {X Y Z : S.Carrier} (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).val =
 
 variable (S)
 
-instance : Preadditive S.Carrier where
+instance : CategoryTheory.Preadditive S.Carrier where
   homGroup X Y := inferInstanceAs (AddCommGroup (S.homSubgroup X Y))
   add_comp _ _ _ f f' g := Subtype.ext (add_comp _ _ _ f.val f'.val g.val)
   comp_add _ _ _ f g g' := Subtype.ext (comp_add _ _ _ f.val g.val g'.val)
@@ -200,7 +202,7 @@ instance hasBinaryBiproducts : HasBinaryBiproducts S.Carrier where
 /-- The subcategory `S` has finite biproducts: it is an additive category. -/
 instance hasFiniteBiproducts : HasFiniteBiproducts S.Carrier :=
   have : HasTerminal S.Carrier := inferInstance
-  have : HasFiniteProducts S.Carrier := hasFiniteProducts_of_has_binary_and_terminal
+  have : HasFiniteProducts S.Carrier := CategoryTheory.hasFiniteProducts_of_has_binary_and_terminal
   HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- The endofunctor of the subcategory `S` induced by an endofunctor `F` of `D` which
@@ -213,22 +215,22 @@ def restrict (F : D ⥤ D) (hobj : ∀ {X : D}, S.obj X → S.obj (F.obj X))
   map_id X := hom_ext (F.map_id X.obj)
   map_comp f g := hom_ext (F.map_comp f.val g.val)
 
-variable [HasShift D ℤ]
+variable [CategoryTheory.HasShift D ℤ]
 
 /-- A triangle of `D` is a *triangle of `S`* when its three objects and its three morphisms
 lie in `S`. -/
-def IsTriangle (T : Triangle D) : Prop :=
+def IsTriangle (T : CategoryTheory.Pretriangulated.Triangle D) : Prop :=
   S.obj T.obj₁ ∧ S.obj T.obj₂ ∧ S.obj T.obj₃ ∧ S.hom T.mor₁ ∧ S.hom T.mor₂ ∧ S.hom T.mor₃
 
 /-- A morphism of triangles of `D` is a *morphism of triangles of `S`* when its three
 components lie in `S`. -/
-def IsTriangleHom {T₁ T₂ : Triangle D} (φ : T₁ ⟶ T₂) : Prop :=
+def IsTriangleHom {T₁ T₂ : CategoryTheory.Pretriangulated.Triangle D} (φ : T₁ ⟶ T₂) : Prop :=
   S.hom φ.hom₁ ∧ S.hom φ.hom₂ ∧ S.hom φ.hom₃
 
 end AdditiveSubcategory
 
-variable [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D]
+variable [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D]
 
 /-- **Stacks 05QM.** A *pre-triangulated subcategory* of the pre-triangulated category
 `(D, [ ], T)`: a pair `(D', T')` where
@@ -251,27 +253,27 @@ structure PretriangulatedSubcategory extends AdditiveSubcategory D where
   shift_hom : ∀ {X Y : D} {f : X ⟶ Y}, hom f → hom (f⟦(1 : ℤ)⟧')
   /-- The induced functor `[1] : D' → D'` is an auto-equivalence. -/
   isEquivalence_shift :
-    (toAdditiveSubcategory.restrict (shiftFunctor D (1 : ℤ)) shift_obj shift_hom).IsEquivalence
+    (toAdditiveSubcategory.restrict (CategoryTheory.shiftFunctor D (1 : ℤ)) shift_obj shift_hom).IsEquivalence
   /-- The set `T'` of distinguished triangles of `D'`. -/
-  triangles : Set (Triangle D)
+  triangles : Set (CategoryTheory.Pretriangulated.Triangle D)
   /-- `T' ⊆ T`. -/
   triangles_subset : triangles ⊆ distTriang D
   /-- The objects and morphisms of every triangle in `T'` lie in `D'`. -/
   isTriangle_of_mem : ∀ T ∈ triangles, toAdditiveSubcategory.IsTriangle T
   /-- TR1: a triangle of `D'` isomorphic in `D'` to a triangle of `T'` lies in `T'`. -/
-  isomorphic_mem : ∀ T₁ ∈ triangles, ∀ T₂ : Triangle D, toAdditiveSubcategory.IsTriangle T₂ →
+  isomorphic_mem : ∀ T₁ ∈ triangles, ∀ T₂ : CategoryTheory.Pretriangulated.Triangle D, toAdditiveSubcategory.IsTriangle T₂ →
     ∀ e : T₂ ≅ T₁, toAdditiveSubcategory.IsTriangleHom e.hom →
       toAdditiveSubcategory.IsTriangleHom e.inv → T₂ ∈ triangles
   /-- TR1: for every object `X` of `D'` and zero object `Z` of `D'`, the triangle
   `(X, X, Z, id, 0, 0)` lies in `T'`. -/
   contractible_mem : ∀ {X Z : D}, obj X → obj Z → IsZero Z →
-    Triangle.mk (𝟙 X) (0 : X ⟶ Z) (0 : Z ⟶ X⟦(1 : ℤ)⟧) ∈ triangles
+    CategoryTheory.Pretriangulated.Triangle.mk (𝟙 X) (0 : X ⟶ Z) (0 : Z ⟶ X⟦(1 : ℤ)⟧) ∈ triangles
   /-- TR1: every morphism `f : X ⟶ Y` of `D'` is the first morphism of a triangle of `T'`. -/
   exists_mem : ∀ {X Y : D} {f : X ⟶ Y}, hom f →
-    ∃ (Z : D) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧), Triangle.mk f g h ∈ triangles
+    ∃ (Z : D) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧), CategoryTheory.Pretriangulated.Triangle.mk f g h ∈ triangles
   /-- TR2: a triangle `(X, Y, Z, f, g, h)` of `D'` lies in `T'` if and only if its rotation
   `(Y, Z, X[1], g, h, -f[1])` does. -/
-  rotate_mem_iff : ∀ T : Triangle D, toAdditiveSubcategory.IsTriangle T →
+  rotate_mem_iff : ∀ T : CategoryTheory.Pretriangulated.Triangle D, toAdditiveSubcategory.IsTriangle T →
     (T ∈ triangles ↔ T.rotate ∈ triangles)
   /-- TR3: given triangles `T₁, T₂` of `T'` and morphisms `a, b` of `D'` with
   `b ∘ f₁ = f₂ ∘ a`, there is a morphism `c` of `D'` such that `(a, b, c)` is a morphism of
@@ -291,14 +293,14 @@ triangles from the first to the second triangle, and `(f, id_Z, b)` is a morphis
 triangles from the second to the third. -/
 @[stacks 05QM "Triangulated subcategory; TR4 for `(D', [ ], T')` is stated internally to
 `D'`."]
-structure TriangulatedSubcategory [IsTriangulated D] extends PretriangulatedSubcategory D where
+structure TriangulatedSubcategory [CategoryTheory.IsTriangulated D] extends PretriangulatedSubcategory D where
   /-- TR4 for `(D', [ ], T')`. -/
   octahedron : ∀ {X Y Z Q₁ Q₂ Q₃ : D} {f : X ⟶ Y} {g : Y ⟶ Z} {p₁ : Y ⟶ Q₁}
     {d₁ : Q₁ ⟶ X⟦(1 : ℤ)⟧} {p₂ : Z ⟶ Q₂} {d₂ : Q₂ ⟶ X⟦(1 : ℤ)⟧} {p₃ : Z ⟶ Q₃}
-    {d₃ : Q₃ ⟶ Y⟦(1 : ℤ)⟧}, Triangle.mk f p₁ d₁ ∈ triangles →
-      Triangle.mk (f ≫ g) p₂ d₂ ∈ triangles → Triangle.mk g p₃ d₃ ∈ triangles →
+    {d₃ : Q₃ ⟶ Y⟦(1 : ℤ)⟧}, CategoryTheory.Pretriangulated.Triangle.mk f p₁ d₁ ∈ triangles →
+      CategoryTheory.Pretriangulated.Triangle.mk (f ≫ g) p₂ d₂ ∈ triangles → CategoryTheory.Pretriangulated.Triangle.mk g p₃ d₃ ∈ triangles →
         ∃ (a : Q₁ ⟶ Q₂) (b : Q₂ ⟶ Q₃), hom a ∧ hom b ∧
-          Triangle.mk a b (d₃ ≫ p₁⟦(1 : ℤ)⟧') ∈ triangles ∧
+          CategoryTheory.Pretriangulated.Triangle.mk a b (d₃ ≫ p₁⟦(1 : ℤ)⟧') ∈ triangles ∧
           p₁ ≫ a = g ≫ p₂ ∧ d₁ = a ≫ d₂ ∧
           p₂ ≫ b = p₃ ∧ d₂ ≫ f⟦(1 : ℤ)⟧' = b ≫ d₃
 
@@ -322,20 +324,20 @@ def top : AdditiveSubcategory D where
   exists_bicone {X Y} _ _ := ⟨_, ⟨BinaryBiproduct.isBilimit X Y⟩, trivial, trivial, trivial,
     trivial, trivial⟩
 
-lemma isTriangle_top (T : Triangle D) : top.IsTriangle T :=
+lemma isTriangle_top (T : CategoryTheory.Pretriangulated.Triangle D) : top.IsTriangle T :=
   ⟨trivial, trivial, trivial, trivial, trivial, trivial⟩
 
-lemma isTriangleHom_top {T₁ T₂ : Triangle D} (φ : T₁ ⟶ T₂) : top.IsTriangleHom φ :=
+lemma isTriangleHom_top {T₁ T₂ : CategoryTheory.Pretriangulated.Triangle D} (φ : T₁ ⟶ T₂) : top.IsTriangleHom φ :=
   ⟨trivial, trivial, trivial⟩
 
-instance : (top.restrict (shiftFunctor D (1 : ℤ)) (fun _ => trivial)
+instance : (top.restrict (CategoryTheory.shiftFunctor D (1 : ℤ)) (fun _ => trivial)
     (fun _ => trivial)).IsEquivalence where
   faithful.map_injective {X Y} f g h :=
-    hom_ext ((shiftFunctor D (1 : ℤ)).map_injective (congrArg Subtype.val h))
-  full.map_surjective {X Y} f := ⟨⟨(shiftFunctor D (1 : ℤ)).preimage f.val, trivial⟩,
-    hom_ext ((shiftFunctor D (1 : ℤ)).map_preimage f.val)⟩
+    hom_ext ((CategoryTheory.shiftFunctor D (1 : ℤ)).map_injective (congrArg Subtype.val h))
+  full.map_surjective {X Y} f := ⟨⟨(CategoryTheory.shiftFunctor D (1 : ℤ)).preimage f.val, trivial⟩,
+    hom_ext ((CategoryTheory.shiftFunctor D (1 : ℤ)).map_preimage f.val)⟩
   essSurj.mem_essImage Y := by
-    let e := (shiftFunctorCompIsoId D (-1 : ℤ) 1 (by omega)).app Y.obj
+    let e := (CategoryTheory.shiftFunctorCompIsoId D (-1 : ℤ) 1 (by omega)).app Y.obj
     exact ⟨⟨Y.obj⟦(-1 : ℤ)⟧, trivial⟩, ⟨⟨e.hom, trivial⟩, ⟨e.inv, trivial⟩,
       hom_ext e.hom_inv_id, hom_ext e.inv_hom_id⟩⟩
 
@@ -351,22 +353,23 @@ def PretriangulatedSubcategory.top : PretriangulatedSubcategory D where
   triangles := distTriang D
   triangles_subset := le_rfl
   isTriangle_of_mem T _ := isTriangle_top T
-  isomorphic_mem _ h₁ _ _ e _ _ := isomorphic_distinguished _ h₁ _ e
+  isomorphic_mem _ h₁ _ _ e _ _ := CategoryTheory.Pretriangulated.isomorphic_distinguished _ h₁ _ e
   contractible_mem {X Z} _ _ hZ := by
-    refine isomorphic_distinguished _ (contractible_distinguished X) _ ?_
-    exact Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (hZ.iso (isZero_zero D))
+    refine CategoryTheory.Pretriangulated.isomorphic_distinguished _ (CategoryTheory.Pretriangulated.contractible_distinguished X) _ ?_
+    exact CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (hZ.iso (isZero_zero D))
       (by rfl) ((isZero_zero D).eq_of_tgt _ _) (hZ.eq_of_src _ _)
-  exists_mem {_ _ f} _ := distinguished_cocone_triangle f
-  rotate_mem_iff T _ := rotate_distinguished_triangle T
+  exists_mem {_ _ f} _ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle f
+  rotate_mem_iff T _ := CategoryTheory.Pretriangulated.rotate_distinguished_triangle T
   complete T₁ h₁ T₂ h₂ a b _ _ comm := by
-    obtain ⟨c, hc₁, hc₂⟩ := complete_distinguished_triangle_morphism T₁ T₂ h₁ h₂ a b comm
+    obtain ⟨c, hc₁, hc₂⟩ := CategoryTheory.Pretriangulated.complete_distinguished_triangle_morphism T₁ T₂ h₁ h₂ a b comm
     exact ⟨c, trivial, hc₁, hc₂⟩
 
 /-- The triangulated category `(D, T)` is a triangulated subcategory of itself. -/
-def TriangulatedSubcategory.top [IsTriangulated D] : TriangulatedSubcategory D where
+def TriangulatedSubcategory.top [CategoryTheory.IsTriangulated D] : TriangulatedSubcategory D where
   toPretriangulatedSubcategory := PretriangulatedSubcategory.top D
   octahedron {X Y Z Q₁ Q₂ Q₃ f g p₁ d₁ p₂ d₂ p₃ d₃} h₁ h₂ h₃ := by
-    let o := Triangulated.someOctahedron rfl h₁ h₃ h₂
+    let o := CategoryTheory.Triangulated.someOctahedron rfl h₁ h₃ h₂
     exact ⟨o.m₁, o.m₃, trivial, trivial, o.mem, o.comm₁, o.comm₂.symm, o.comm₃, o.comm₄⟩
 
 end CategoryTheory.Pretriangulated
+end Stacks

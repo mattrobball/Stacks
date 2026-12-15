@@ -138,43 +138,43 @@ noncomputable def schemeConormalSheafIsoPushforwardUniversalConormalSheaf
     (hfac : e.hom ≫ j = t.inclusion) :
     schemeConormalSheaf j ≅
       (RingedSpaceModuleAdjunction.modulePushforward
-        (RingedSpace.ringedSpaceIso e).hom).obj (universalConormalSheaf h) :=
+        (AlgebraicGeometry.RingedSpace.ringedSpaceIso e).hom).obj (universalConormalSheaf h) :=
   (pushforwardSchemeConormalSheafIso e j t.inclusion hfac).symm ≪≫
     (RingedSpaceModuleAdjunction.modulePushforward
-      (RingedSpace.ringedSpaceIso e).hom).mapIso (universalConormalSheafIsoThickening h t).symm
+      (AlgebraicGeometry.RingedSpace.ringedSpaceIso e).hom).mapIso (universalConormalSheafIsoThickening h t).symm
 
 end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The scheme-level conormal sheaf of the representing closed immersion -/
 
-variable (T : BigFppfOver B S hS) (Z : ClosedSubspaces B S hS (yoneda.obj T))
+variable (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (yoneda.obj T))
 
 /-- **The conormal sheaf of the representing closed immersion of schemes is quasi-coherent.**  It
 is isomorphic to the Zariski pullback of the defining ideal sheaf of that immersion, which is
 quasi-coherent by `AlgebraicGeometry.Space.representedQuasicoherentSchemePullback`. -/
-theorem isQuasicoherent_schemeConormalSheaf_representingHom :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherent_schemeConormalSheaf_representingHom :
     SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj (representingObj B S hS T Z)).ringCatSheaf
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.representingObj B S hS T Z)).ringCatSheaf
       (Stacks.Thickenings.schemeConormalSheaf
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-          (representingHom B S hS T Z).left)) :=
-  have := isClosedImmersion_schemeHom_representingHom B S hS T Z
+        (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left)) :=
+  have := Stacks.AlgebraicGeometry.Space.isClosedImmersion_schemeHom_representingHom B S hS T Z
   (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj (representingObj B S hS T Z)).ringCatSheaf).prop_of_iso
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.representingObj B S hS T Z)).ringCatSheaf).prop_of_iso
     (Stacks.Thickenings.schemeConormalSheafIsoPullbackDefiningIdealOfHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (representingHom B S hS T Z).left))
-    (representedQuasicoherentSchemePullback B S hS (representingHom B S hS T Z)
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left))
+    (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemePullback B S hS (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z)
       ⟨(Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-            (representingHom B S hS T Z).left)).toSheafOfModules,
-        isQuasicoherent_definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-            (representingHom B S hS T Z).left)⟩).property
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left)).toSheafOfModules,
+        Stacks.AlgebraicGeometry.Space.isQuasicoherent_definingIdealOfHom
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left)⟩).property
 
 /-- `Stacks.Thickenings.schemeConormalSheafIsoPullbackDefiningIdealOfHom` at the representing
 closed immersion, read in the category of **quasi-coherent** modules on the representing scheme:
@@ -183,26 +183,26 @@ the small étale site of the algebraic space.
 
 The inclusion of a full subcategory is fully faithful, so the isomorphism of the underlying
 modules is the image of a unique isomorphism there. -/
-noncomputable def representedQuasicoherentSchemeConormalSheafIso :
-    representedQuasicoherentSchemePullback B S hS (representingHom B S hS T Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeConormalSheafIso :
+    Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemePullback B S hS (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z)
         ⟨(Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-              (representingHom B S hS T Z).left)).toSheafOfModules,
-          letI := isClosedImmersion_schemeHom_representingHom B S hS T Z
-          isQuasicoherent_definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-              (representingHom B S hS T Z).left)⟩ ≅
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left)).toSheafOfModules,
+          letI := Stacks.AlgebraicGeometry.Space.isClosedImmersion_schemeHom_representingHom B S hS T Z
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_definingIdealOfHom
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left)⟩ ≅
       (⟨Stacks.Thickenings.schemeConormalSheaf
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-              (representingHom B S hS T Z).left),
-          isQuasicoherent_schemeConormalSheaf_representingHom B S hS T Z⟩ :
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left),
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_schemeConormalSheaf_representingHom B S hS T Z⟩ :
         (SheafOfModules.isQuasicoherent
-          ((BigFppfOver.toScheme B S hS).obj
-            (representingObj B S hS T Z)).ringCatSheaf).FullSubcategory) :=
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.representingObj B S hS T Z)).ringCatSheaf).FullSubcategory) :=
   (ObjectProperty.ι _).preimageIso
     (Stacks.Thickenings.schemeConormalSheafIsoPullbackDefiningIdealOfHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (representingHom B S hS T Z).left))
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left))
 
 /-- **The conormal module of a closed subspace of a representable algebraic space is the
 `𝒪`-module that the scheme-level conormal sheaf of the representing closed immersion becomes.**
@@ -214,32 +214,32 @@ Stacks 04CN of `Z ⊆ yoneda.obj T` is the image of
 This is `AlgebraicGeometry.Space.conormalModuleIsoRepresentedQuasicoherent` followed by the
 transport of `AlgebraicGeometry.Space.representedQuasicoherentSchemeConormalSheafIso` across the
 equivalence. -/
-noncomputable def conormalModuleIsoRepresentedSchemeConormalSheaf :
-    (modulePullback B S hS (representedSubspaceIso B S hS T Z).hom).obj
-        (conormalModule B S hS (schemeSpace T) Z) ≅
-      ((representedQuasicoherentSchemeEquivalence B S hS
-          (representingObj B S hS T Z)).functor.obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalModuleIsoRepresentedSchemeConormalSheaf :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSubspaceIso B S hS T Z).hom).obj
+        (Stacks.AlgebraicGeometry.Space.conormalModule B S hS (Stacks.AlgebraicGeometry.schemeSpace T) Z) ≅
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.representingObj B S hS T Z)).functor.obj
         ⟨Stacks.Thickenings.schemeConormalSheaf
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-              (representingHom B S hS T Z).left),
-          isQuasicoherent_schemeConormalSheaf_representingHom B S hS T Z⟩).obj :=
-  conormalModuleIsoRepresentedQuasicoherent B S hS T Z ≪≫
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z).left),
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_schemeConormalSheaf_representingHom B S hS T Z⟩).obj :=
+  Stacks.AlgebraicGeometry.Space.conormalModuleIsoRepresentedQuasicoherent B S hS T Z ≪≫
     (ObjectProperty.ι _).mapIso
-      ((representedQuasicoherentSchemeEquivalence B S hS
-          (representingObj B S hS T Z)).functor.mapIso
-        (representedQuasicoherentSchemeConormalSheafIso B S hS T Z))
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.representingObj B S hS T Z)).functor.mapIso
+        (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeConormalSheafIso B S hS T Z))
 
 /-! ### The identification with the conormal sheaf of Stacks 04F4 -/
 
 section Thickening
 
-variable {V₀ W U₀ : BigFppfOver B S hS} (i : V₀ ⟶ W) (p : W ⟶ U₀)
-    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
-    (hcs : IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i)))
-    (h : (BigFppfOver.toScheme B S hS).obj V₀ ⟶ (BigFppfOver.toScheme B S hS).obj U₀)
+variable {V₀ W U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V₀ ⟶ W) (p : W ⟶ U₀)
+    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (hcs : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i)))
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀ ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀)
     [_root_.AlgebraicGeometry.FormallyUnramified h]
     (huS : Stacks.Thickenings.IsUniversalFirstOrderThickening h
-      ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map p))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p))
 
 /-- **The conormal sheaf of the representing closed immersion is the direct image of the conormal
 sheaf of Stacks 04F4.**  For a closed immersion `i : V₀ ⟶ W` of the site whose scheme image
@@ -251,66 +251,66 @@ along the isomorphism `AlgebraicGeometry.Space.representingObjIso` of the two so
 This is `Stacks.Thickenings.schemeConormalSheafIsoPushforwardUniversalConormalSheaf` at the
 thickening `V₀ ⊂ W ⟶ U₀` and the factorisation
 `AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom`. -/
-noncomputable def schemeConormalSheafRepresentingHomIsoPushforward :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.schemeConormalSheafRepresentingHomIsoPushforward :
     Stacks.Thickenings.schemeConormalSheaf
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-          (representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).left) ≅
-      (RingedSpaceModuleAdjunction.modulePushforward
-          (RingedSpace.ringedSpaceIso ((BigFppfOver.toScheme B S hS).mapIso
-            (representingObjIso B S hS i hci hcs))).hom).obj
+        (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).left) ≅
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward
+          (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
+            (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))).hom).obj
         (Stacks.Thickenings.universalConormalSheaf h) :=
   Stacks.Thickenings.schemeConormalSheafIsoPushforwardUniversalConormalSheaf h
-    { ambient := (BigFppfOver.toScheme B S hS).obj W
-      inclusion := (BigFppfOver.toScheme B S hS).map i
-      toBase := (BigFppfOver.toScheme B S hS).map p
+    { ambient := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W
+      inclusion := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i
+      toBase := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p
       isUniversal := huS }
-    ((BigFppfOver.toScheme B S hS).mapIso (representingObjIso B S hS i hci hcs))
-    ((BigFppfOver.toScheme B S hS).map
-      (representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩))
-    (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
-      (congrArg (BigFppfOver.toScheme B S hS).map
-        (representingObjIso_hom_comp_representingHom B S hS i hci hcs)))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (Stacks.AlgebraicGeometry.Space.representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩))
+    (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
+      (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom B S hS i hci hcs)))
 
 include p huS in
 /-- The direct image of `Stacks.Thickenings.universalConormalSheaf` along the isomorphism of the
 two sources is quasi-coherent, being isomorphic to the conormal sheaf of the representing closed
 immersion. -/
-theorem isQuasicoherent_pushforward_universalConormalSheaf :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherent_pushforward_universalConormalSheaf :
     SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj
-        (representingObj B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩)).ringCatSheaf
-      ((RingedSpaceModuleAdjunction.modulePushforward
-          (RingedSpace.ringedSpaceIso ((BigFppfOver.toScheme B S hS).mapIso
-            (representingObjIso B S hS i hci hcs))).hom).obj
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        (Stacks.AlgebraicGeometry.Space.representingObj B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩)).ringCatSheaf
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward
+          (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
+            (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))).hom).obj
         (Stacks.Thickenings.universalConormalSheaf h)) :=
   (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj
-        (representingObj B S hS W
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        (Stacks.AlgebraicGeometry.Space.representingObj B S hS W
           ⟨Subfunctor.range (yoneda.map i), hcs⟩)).ringCatSheaf).prop_of_iso
-    (schemeConormalSheafRepresentingHomIsoPushforward B S hS i p hci hcs h huS)
-    (isQuasicoherent_schemeConormalSheaf_representingHom B S hS W
+    (Stacks.AlgebraicGeometry.Space.schemeConormalSheafRepresentingHomIsoPushforward B S hS i p hci hcs h huS)
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherent_schemeConormalSheaf_representingHom B S hS W
       ⟨Subfunctor.range (yoneda.map i), hcs⟩)
 
 /-- `AlgebraicGeometry.Space.schemeConormalSheafRepresentingHomIsoPushforward` read in the
 category of **quasi-coherent** modules on the representing scheme, where
 `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence` can carry it. -/
-noncomputable def representedQuasicoherentPushforwardUniversalConormalSheafIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedQuasicoherentPushforwardUniversalConormalSheafIso :
     (⟨Stacks.Thickenings.schemeConormalSheaf
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-              (representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).left),
-          isQuasicoherent_schemeConormalSheaf_representingHom B S hS W
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).left),
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_schemeConormalSheaf_representingHom B S hS W
             ⟨Subfunctor.range (yoneda.map i), hcs⟩⟩ :
         (SheafOfModules.isQuasicoherent
-          ((BigFppfOver.toScheme B S hS).obj
-            (representingObj B S hS W
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.representingObj B S hS W
               ⟨Subfunctor.range (yoneda.map i), hcs⟩)).ringCatSheaf).FullSubcategory) ≅
-      ⟨(RingedSpaceModuleAdjunction.modulePushforward
-              (RingedSpace.ringedSpaceIso ((BigFppfOver.toScheme B S hS).mapIso
-                (representingObjIso B S hS i hci hcs))).hom).obj
+      ⟨(Stacks.RingedSpaceModuleAdjunction.modulePushforward
+              (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
+                (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))).hom).obj
             (Stacks.Thickenings.universalConormalSheaf h),
-          isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs h huS⟩ :=
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs h huS⟩ :=
   (ObjectProperty.ι _).preimageIso
-    (schemeConormalSheafRepresentingHomIsoPushforward B S hS i p hci hcs h huS)
+    (Stacks.AlgebraicGeometry.Space.schemeConormalSheafRepresentingHomIsoPushforward B S hS i p hci hcs h huS)
 
 /-- **The identification of item 2: the conormal module of Stacks 04CN of the closed subspace cut
 out by a closed immersion of the site is the `𝒪`-module that the conormal sheaf of Stacks 04F4 of
@@ -328,25 +328,25 @@ closed subspace of `yoneda.obj W` that `i` cuts out.  Then the conormal module o
 Nothing is assumed beyond the thickening datum.  The section *How the identification is
 assembled* of this file says out of what it is composed, and why the direct image cannot be
 removed. -/
-noncomputable def conormalModuleIsoRepresentedUniversalConormalSheaf :
-    (modulePullback B S hS
-          (representedSubspaceIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).hom).obj
-        (conormalModule B S hS (schemeSpace W) ⟨Subfunctor.range (yoneda.map i), hcs⟩) ≅
-      ((representedQuasicoherentSchemeEquivalence B S hS
-          (representingObj B S hS W
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalModuleIsoRepresentedUniversalConormalSheaf :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSubspaceIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).hom).obj
+        (Stacks.AlgebraicGeometry.Space.conormalModule B S hS (Stacks.AlgebraicGeometry.schemeSpace W) ⟨Subfunctor.range (yoneda.map i), hcs⟩) ≅
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.representingObj B S hS W
             ⟨Subfunctor.range (yoneda.map i), hcs⟩)).functor.obj
-        ⟨(RingedSpaceModuleAdjunction.modulePushforward
-              (RingedSpace.ringedSpaceIso ((BigFppfOver.toScheme B S hS).mapIso
-                (representingObjIso B S hS i hci hcs))).hom).obj
+        ⟨(Stacks.RingedSpaceModuleAdjunction.modulePushforward
+              (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
+                (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))).hom).obj
             (Stacks.Thickenings.universalConormalSheaf h),
-          isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs h huS⟩).obj :=
-  conormalModuleIsoRepresentedSchemeConormalSheaf B S hS W
+          Stacks.AlgebraicGeometry.Space.isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs h huS⟩).obj :=
+  Stacks.AlgebraicGeometry.Space.conormalModuleIsoRepresentedSchemeConormalSheaf B S hS W
       ⟨Subfunctor.range (yoneda.map i), hcs⟩ ≪≫
     (ObjectProperty.ι _).mapIso
-      ((representedQuasicoherentSchemeEquivalence B S hS
-          (representingObj B S hS W
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.representingObj B S hS W
             ⟨Subfunctor.range (yoneda.map i), hcs⟩)).functor.mapIso
-        (representedQuasicoherentPushforwardUniversalConormalSheafIso
+        (Stacks.AlgebraicGeometry.Space.representedQuasicoherentPushforwardUniversalConormalSheafIso
           B S hS i p hci hcs h huS))
 
 end Thickening
@@ -370,50 +370,50 @@ This is the form in which the identification of item 2 of the list of carried hy
 in `ConormalShortExact.lean` under
 `StacksFrontier/AlgebraicGeometry/Spaces/Morphisms/PseudoCoherent/LocalCompleteIntersection/`
 is consumed. -/
-theorem nonempty_conormalSheafIsoRepresentedUniversalConormalSheaf
-    {V U : AlgebraicSpaces B S hS} [V.obj.IsRepresentable] [U.obj.IsRepresentable]
-    {g : V ⟶ U} (s : UniversalFirstOrderThickening B S hS g)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_conormalSheafIsoRepresentedUniversalConormalSheaf
+    {V U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} [V.obj.IsRepresentable] [U.obj.IsRepresentable]
+    {g : V ⟶ U} (s : Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening B S hS g)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))] :
-    ∃ (W : BigFppfOver B S hS) (i : V.obj.reprX ⟶ W) (p : W ⟶ U.obj.reprX)
+    ∃ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (i : V.obj.reprX ⟶ W) (p : W ⟶ U.obj.reprX)
         (hci : _root_.AlgebraicGeometry.IsClosedImmersion
-          ((BigFppfOver.toScheme B S hS).map i))
-        (hcs : IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+        (hcs : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i)))
         (huS : Stacks.Thickenings.IsUniversalFirstOrderThickening
-          ((BigFppfOver.toScheme B S hS).map
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
             (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))
-          ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map p)),
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p)),
       i ≫ p = yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv) ∧
-      Nonempty (conormalSheaf B S hS s ≅
-        (modulePullback B S hS
+      Nonempty (Stacks.AlgebraicGeometry.Space.conormalSheaf B S hS s ≅
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS
             ((ObjectProperty.homMk (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)) :
                 V ⟶ (⟨(Subfunctor.range (yoneda.map i)).toFunctor, hcs.1⟩ :
-                  AlgebraicSpaces B S hS)) ≫
-              (representedSubspaceIso B S hS W
+                  Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) ≫
+              (Stacks.AlgebraicGeometry.Space.representedSubspaceIso B S hS W
                 ⟨Subfunctor.range (yoneda.map i), hcs⟩).inv)).obj
-          ((representedQuasicoherentSchemeEquivalence B S hS
-              (representingObj B S hS W
+          ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+              (Stacks.AlgebraicGeometry.Space.representingObj B S hS W
                 ⟨Subfunctor.range (yoneda.map i), hcs⟩)).functor.obj
-            ⟨(RingedSpaceModuleAdjunction.modulePushforward
-                  (RingedSpace.ringedSpaceIso ((BigFppfOver.toScheme B S hS).mapIso
-                    (representingObjIso B S hS i hci hcs))).hom).obj
+            ⟨(Stacks.RingedSpaceModuleAdjunction.modulePushforward
+                  (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
+                    (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))).hom).obj
                 (Stacks.Thickenings.universalConormalSheaf
-                  ((BigFppfOver.toScheme B S hS).map
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
                     (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))),
-              isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs
-                ((BigFppfOver.toScheme B S hS).map
+              Stacks.AlgebraicGeometry.Space.isQuasicoherent_pushforward_universalConormalSheaf B S hS i p hci hcs
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
                   (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))
                 huS⟩).obj) := by
   obtain ⟨W, i, p, hcs, hcomp, huS, ⟨eiso⟩⟩ :=
-    exists_schemeThickening_conormalSheafIso_of_isRepresentable B S hS s
-  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) :=
+    Stacks.AlgebraicGeometry.Space.exists_schemeThickening_conormalSheafIso_of_isRepresentable B S hS s
+  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) :=
     huS.isFirstOrderThickening.1
   refine ⟨W, i, p, hci, hcs, huS, hcomp, ⟨eiso ≪≫ ?_⟩⟩
-  refine modulePullbackObjIsoOfComp B S hS _ _ _ (by rw [Category.assoc, Iso.inv_hom_id,
+  refine Stacks.AlgebraicGeometry.Space.modulePullbackObjIsoOfComp B S hS _ _ _ (by rw [Category.assoc, Iso.inv_hom_id,
       Category.comp_id]) _ ≪≫
-    (modulePullback B S hS _).mapIso
-      (conormalModuleIsoRepresentedUniversalConormalSheaf B S hS i p hci hcs
-        ((BigFppfOver.toScheme B S hS).map
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS _).mapIso
+      (Stacks.AlgebraicGeometry.Space.conormalModuleIsoRepresentedUniversalConormalSheaf B S hS i p hci hcs
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv))) huS)
 
 end AlgebraicGeometry.Space

@@ -33,21 +33,23 @@ because `𝓖_t ⊗ L_t^{⊗ n} ≅ 𝓕_t ⊗ L_t ⊗ L_t^{⊗ n} ≅ 𝓕_t �
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Tensor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Z : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Z : AlgebraicSpaces B S hS)
 
 /-- The tensor product of two `𝒪_Z`-modules, `M ⊗_{𝒪_Z} N`. -/
 abbrev moduleTensor (M N : Modules.{u, u} B S hS Z.obj
@@ -113,7 +115,7 @@ namespace CoherentObject
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -126,13 +128,13 @@ include hL in
 `χ(X_t, 𝓖_t ⊗ L_t^{⊗ n}) = χ(X_t, 𝓕_t ⊗ L_t^{⊗ (n + 1)})`. -/
 theorem twistedEuler_mk_tensor (T : SchemesOver D.Y)
     (F F' : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (h₁ : F.IsQuasicoherentOnSite) (h₂ : F.IsFinitePresentationOnSite)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite F)) (h₂ : (SheafOfModules.IsFinitePresentationOnSite F))
     (h₃ : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
     (h₄ : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T F)),
       IsProperOver B S hS (D.space T).property ((schemeSpaceFunctor B S hS).obj T.left).property
         (D.projection T).hom hp (D.support T F) hU)
-    (h₁' : F'.IsQuasicoherentOnSite) (h₂' : F'.IsFinitePresentationOnSite)
+    (h₁' : (SheafOfModules.IsQuasicoherentOnSite F')) (h₂' : (SheafOfModules.IsFinitePresentationOnSite F'))
     (h₃' : IsFlatOver B S hS (D.space T).property (D.projection T).hom F')
     (h₄' : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T F')),
@@ -165,3 +167,4 @@ end CoherentObject
 end AlgebraicGeometry.Space
 
 end
+end Stacks

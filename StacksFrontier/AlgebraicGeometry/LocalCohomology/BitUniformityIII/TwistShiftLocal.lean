@@ -128,8 +128,9 @@ function carries the type of the morphism, never by `rw`.
 
 open CategoryTheory MonoidalCategory Opposite TopologicalSpace Polynomial
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading associatedModuleSheaf
-  ModuleFiber structureSheaf)
+open AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
+open Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
+  (twistingSheaf twistGrading associatedModuleSheaf ModuleFiber)
 open Stacks.GradedModule
 open Stacks.SheafOfModules.TensorStalkRingedSpace (JX)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap)
@@ -234,13 +235,13 @@ inside a `.val.app` is where the heartbeat budget goes, and the budget is per de
 statement writing it out twice leaves nothing for its proof. `appTwistShift_eq` is the way
 in. -/
 def appTwistShift (t : ℤ) (U : (Opens (ProjectiveSpectrum.top (reesGrading I)))ᵒᵖ)
-    (s : (twistingSheaf (reesGrading I) (t + 1)).val.obj U) :
-    (twistingSheaf (reesGrading I) t).val.obj U :=
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) (t + 1)).val.obj U) :
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj U :=
   (twistShiftMap I t).val.app U s
 
 /-- The defining equation of `appTwistShift`. -/
 theorem appTwistShift_eq (t : ℤ) (U : (Opens (ProjectiveSpectrum.top (reesGrading I)))ᵒᵖ)
-    (s : (twistingSheaf (reesGrading I) (t + 1)).val.obj U) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) (t + 1)).val.obj U) :
     appTwistShift I t U s = (twistShiftMap I t).val.app U s := rfl
 
 attribute [irreducible] appTwistShift
@@ -254,7 +255,7 @@ def shiftFractionSection (t : ℤ) {b : A} (hb : b ∈ I) {d : ℕ} (hd : -t ≤
     (hV : ∀ y : V, (σ : reesAlgebra I) ∈ y.val.asHomogeneousIdeal.toIdeal.primeCompl)
     (hVb : ∀ y : V,
       (reesDegOne I hb : reesAlgebra I) ∈ y.val.asHomogeneousIdeal.toIdeal.primeCompl) :
-    (twistingSheaf (reesGrading I) t).val.obj (op V) :=
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op V) :=
   ⟨fun y => LocalizedModule.mk ((m : reesAlgebra I))
       ⟨(reesDegOne I hb : reesAlgebra I) * (σ : reesAlgebra I),
         y.val.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem (hVb y) (hV y)⟩,
@@ -269,17 +270,17 @@ def shiftFractionSection (t : ℤ) {b : A} (hb : b ∈ I) {d : ℕ} (hd : -t ≤
 localization of `divX` applied to the value there. -/
 theorem appTwistShift_val_of_eq (t : ℤ)
     (U : Opens (ProjectiveSpectrum.top (reesGrading I)))
-    (s : (twistingSheaf (reesGrading I) (t + 1)).val.obj (op U))
-    (s' : (associatedModuleSheaf (reesGrading I) (reesTruncationGrading I t)).val.obj (op U))
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) (t + 1)).val.obj (op U))
+    (s' : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (reesGrading I) (reesTruncationGrading I t)).val.obj (op U))
     (hs' : appTwistShift I t (op U) s =
       (associatedModuleSheafMap (reesGrading I) (reesTruncationGrading I t)
-        (twistGrading (S := reesAlgebra I) (reesGrading I) t) (reesShift I t)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := reesAlgebra I) (reesGrading I) t) (reesShift I t)
         (reesShift_mem_twistGrading I t)).val.app (op U) s') (y : U) :
     (appTwistShift I t (op U) s).val y =
       LocalizedModule.map y.val.asHomogeneousIdeal.toIdeal.primeCompl (reesShift I t) (s'.val y) :=
-  (congrArg (fun z : (twistingSheaf (reesGrading I) t).val.obj (op U) => z.val y) hs').trans
+  (congrArg (fun z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op U) => z.val y) hs').trans
     (associatedModuleSheafMap_app_apply (reesGrading I) (reesTruncationGrading I t)
-      (twistGrading (S := reesAlgebra I) (reesGrading I) t) (reesShift I t)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := reesAlgebra I) (reesGrading I) t) (reesShift I t)
       (reesShift_mem_twistGrading I t) U s' y)
 
 /-- **`appTwistShift` is pointwise the localization of `divX`** applied to the values of some
@@ -295,8 +296,8 @@ instances for the truncation to be compared. Here that comparison happens agains
 *hypothesis* of `appTwistShift_val_of_eq` instead, where there is nothing to unify. -/
 theorem exists_forall_appTwistShift_val (t : ℤ)
     (U : Opens (ProjectiveSpectrum.top (reesGrading I)))
-    (s : (twistingSheaf (reesGrading I) (t + 1)).val.obj (op U)) :
-    ∃ s' : (associatedModuleSheaf (reesGrading I) (reesTruncationGrading I t)).val.obj (op U),
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) (t + 1)).val.obj (op U)) :
+    ∃ s' : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (reesGrading I) (reesTruncationGrading I t)).val.obj (op U),
       ∀ y : U, (appTwistShift I t (op U) s).val y =
         LocalizedModule.map y.val.asHomogeneousIdeal.toIdeal.primeCompl (reesShift I t)
           (s'.val y) :=
@@ -312,7 +313,7 @@ theorem map_reesShift_eq_zero (t : ℤ) (y : ProjectiveSpectrum.top (reesGrading
     (r : Localization y.asHomogeneousIdeal.toIdeal.primeCompl) :
     LocalizedModule.map y.asHomogeneousIdeal.toIdeal.primeCompl (reesShift I t)
         (LocalizedModule.mk m σ) =
-      r • (0 : ModuleFiber (M := reesAlgebra I) (reesGrading I) y) := by
+      r • (0 : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := reesAlgebra I) (reesGrading I) y) := by
   rw [hm0, LocalizedModule.zero_mk, LinearMap.map_zero, smul_zero]
 
 /-- **The fraction identity with the scalar read as a degree-zero fraction of the structure
@@ -341,11 +342,11 @@ theorem map_reesShift_eq_val_smul (t : ℤ) {b : A} (hb : b ∈ I)
 between their values: a section is a dependent function into the degree-zero localizations, and
 the scalar action is pointwise. -/
 theorem eq_smul_of_pointwise (t : ℤ) (V : Opens (ProjectiveSpectrum.top (reesGrading I)))
-    (ρ : (structureSheaf (reesGrading I)).obj.obj (op V))
-    (z c : (twistingSheaf (reesGrading I) t).val.obj (op V))
+    (ρ : (ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj.obj (op V))
+    (z c : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op V))
     (h : ∀ y : V, z.val y = HomogeneousLocalization.val (ρ.val y) • c.val y) :
     z = ρ • c :=
-  Subtype.ext (funext h)
+  Subtype.ext (_root_.funext h)
 
 /-- **A section restricted to a smaller open is a scalar multiple of another**, from the
 relation between their values. This is `Stacks.Blowup.eq_smul_of_pointwise` with the left-hand
@@ -359,14 +360,14 @@ section. That costs nothing here: the carriers are the same type and the proof i
 `Subtype.ext`. -/
 theorem map_eq_smul_of_pointwise (t : ℤ)
     {U V : Opens (ProjectiveSpectrum.top (reesGrading I))} (hVU : V ≤ U)
-    (z : (twistingSheaf (reesGrading I) t).val.obj (op U))
-    (ρ : (structureSheaf (reesGrading I)).obj.obj (op U))
-    (c : (twistingSheaf (reesGrading I) t).val.obj (op V))
+    (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op U))
+    (ρ : (ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj.obj (op U))
+    (c : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op V))
     (h : ∀ y : V, z.val ⟨y.val, hVU y.property⟩ =
       HomogeneousLocalization.val (ρ.val ⟨y.val, hVU y.property⟩) • c.val y) :
-    ((twistingSheaf (reesGrading I) t).val.map (homOfLE hVU).op).hom z =
-      ((structureSheaf (reesGrading I)).obj.map (homOfLE hVU).op ρ) • c :=
-  Subtype.ext (funext h)
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.map (homOfLE hVU).op).hom z =
+      ((ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj.map (homOfLE hVU).op ρ) • c :=
+  Subtype.ext (_root_.funext h)
 
 /-- **The local factorisation of `Stacks.Blowup.twistShiftMap` on sections.** Near any point of
 an open `U` at which the degree-one element `b⁽¹⁾` attached to `b ∈ I` is invertible, the image
@@ -396,19 +397,19 @@ truncation has no elements, so there the numerator vanishes and the factorisatio
 `c = 0` (`Stacks.Blowup.map_reesShift_eq_zero`). -/
 theorem exists_restrict_appTwistShift_eq_smul (t : ℤ)
     (U : Opens (ProjectiveSpectrum.top (reesGrading I)))
-    (s : (twistingSheaf (reesGrading I) (t + 1)).val.obj (op U))
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) (t + 1)).val.obj (op U))
     (x : ProjectiveSpectrum.top (reesGrading I)) (hx : x ∈ U)
     {b : A} (hb : b ∈ I)
     (hbx : (reesDegOne I hb : reesAlgebra I) ∈ x.asHomogeneousIdeal.toIdeal.primeCompl)
-    (ρ : (structureSheaf (reesGrading I)).obj.obj (op U))
+    (ρ : (ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj.obj (op U))
     (hρ : ∀ y : U, HomogeneousLocalization.val (ρ.val y) =
       algebraMap (reesAlgebra I) (Localization y.val.asHomogeneousIdeal.toIdeal.primeCompl)
         ((reesConst I b : reesAlgebra I))) :
     ∃ (V : Opens (ProjectiveSpectrum.top (reesGrading I))) (hVU : V ≤ U), x ∈ V ∧
-      ∃ c : (twistingSheaf (reesGrading I) t).val.obj (op V),
-        ((twistingSheaf (reesGrading I) t).val.map (homOfLE hVU).op).hom
+      ∃ c : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.obj (op V),
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) t).val.map (homOfLE hVU).op).hom
             (appTwistShift I t (op U) s) =
-          ((structureSheaf (reesGrading I)).obj.map (homOfLE hVU).op ρ) • c := by
+          ((ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj.map (homOfLE hVU).op ρ) • c := by
   refine (exists_forall_appTwistShift_val I t U s).elim fun s' hs' => ?_
   refine (s'.property ⟨x, hx⟩).elim fun V h => h.elim fun hxV h => h.elim fun iV h =>
     h.elim fun d h => h.elim fun m h => h.elim fun σ h => h.2.2.elim fun hnz hfrac => ?_
@@ -435,7 +436,7 @@ theorem exists_restrict_appTwistShift_eq_smul (t : ℤ)
   · refine ⟨0, map_eq_smul_of_pointwise I t _ _ ρ _ fun y => ?_⟩
     have hm0 : m = 0 := AddSubgroup.mem_bot.mp
       (truncationAboveGrading_eq_bot (reesGrading I)
-        (twistGrading (S := reesAlgebra I) (reesGrading I) (t + 1)) (-t) hd ▸ h.1)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := reesAlgebra I) (reesGrading I) (t + 1)) (-t) hd ▸ h.1)
     exact (hkey ⟨y.val, y.property.1⟩).trans (map_reesShift_eq_zero I t y.val hm0 ⟨σ, hWσ y⟩
       (HomogeneousLocalization.val (ρ.val ⟨y.val, leOfHom iV y.property.1⟩)))
 

@@ -38,13 +38,15 @@ form in which the homomorphism `ψ : π^*𝒜 ⟶ ⨁ 𝒪_P(n)` of Stacks 084D 
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The abstract shape of the compatibility in
 `AlgebraicGeometry.Space.existsUnique_presentationDescendedIntoHom`, at variables. -/
@@ -63,7 +65,7 @@ section Descent
 
 attribute [local irreducible] CategoryTheory.yoneda
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   {M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory}
@@ -220,3 +222,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,15 +84,17 @@ invertible module of `A` is carried into `Pic(X_T)` along that equality.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -110,7 +112,7 @@ local instance picardObjectCategory (s : PicardSituation B S hS) :
 groupoids**, at the pseudofunctoriality datum of Stacks 03LU proved by
 `AlgebraicGeometry.Space.modulePushforwardCoherence`. -/
 theorem isFiberedInGroupoids_picardProjection :
-    (picardProjection (modulePushforwardCoherence B S hS) s).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (picardProjection (modulePushforwardCoherence B S hS) s)) :=
   picardProjection_isFiberedInGroupoids_schemesOver (modulePushforwardCoherence B S hS)
     (picardCategoryData (modulePushforwardCoherence B S hS) s)
 
@@ -229,14 +231,14 @@ def fibreIsoClassEquiv (T : s.SchemesOver) :
         ((picardProjection (modulePushforwardCoherence B S hS) s).Fiber T)) ≃ s.picardAt T :=
   Equiv.ofBijective
     (_root_.Quotient.lift (fibrePicardClass s) fun _ _ hab ↦
-      fibrePicardClass_eq_of_hom s ((Functor.isIsomorphicSetoid_r_iff _ _).1 hab).some.hom)
+      fibrePicardClass_eq_of_hom s ((CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).1 hab).some.hom)
     ⟨by
       intro c d hcd
       induction c using _root_.Quotient.ind with
       | _ A =>
         induction d using _root_.Quotient.ind with
         | _ C =>
-          refine _root_.Quotient.sound ((Functor.isIsomorphicSetoid_r_iff _ _).2 ?_)
+          refine _root_.Quotient.sound ((CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).2 ?_)
           obtain ⟨m, hmb⟩ :=
             exists_hom_of_objectPicardClass_eq s A.val C.val A.property C.property hcd
           have : (picardProjection (modulePushforwardCoherence B S hS) s).IsHomLift (𝟙 T) m :=
@@ -265,7 +267,7 @@ theorem fibreIsoClassEquiv_naturality {U T : s.SchemesOver} (g : U ⟶ T)
     (c : _root_.Quotient (isIsomorphicSetoid
       ((picardProjection (modulePushforwardCoherence B S hS) s).Fiber T))) :
     s.fibreIsoClassEquiv U
-        ((picardProjection (modulePushforwardCoherence B S hS) s).isoClassPresheaf.map g.op c) =
+        ((CategoryTheory.Functor.isoClassPresheaf (picardProjection (modulePushforwardCoherence B S hS) s)).map g.op c) =
       s.picardMap g (s.fibreIsoClassEquiv T c) := by
   induction c using _root_.Quotient.ind with
   | _ A =>
@@ -279,7 +281,7 @@ theorem fibreIsoClassEquiv_naturality {U T : s.SchemesOver} (g : U ⟶ T)
         (pullbackHom (⟨TA, L, hL⟩ : PicardObject s) g)
       inferInstance
     exact (congrArg (s.fibreIsoClassEquiv U)
-      (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian g _
+      (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian g _
         (⟨pullbackObject (⟨TA, L, hL⟩ : PicardObject s) g, rfl⟩ :
           (picardProjection (modulePushforwardCoherence B S hS) s).Fiber U) _
         hlift hcart).symm).trans
@@ -293,7 +295,7 @@ test scheme it is `AlgebraicGeometry.Space.PicardSituation.fibreIsoClassEquiv`. 
 presheaf T ↦ Pic(X_T); the sheafification statement is \
 isIso_sheafifyLift_toPicardFunctorOfIsoClasses"]
 def isoClassPresheafIsoPicardPresheaf :
-    (picardProjection (modulePushforwardCoherence B S hS) s).isoClassPresheaf ≅
+    (CategoryTheory.Functor.isoClassPresheaf (picardProjection (modulePushforwardCoherence B S hS) s)) ≅
       s.picardPresheaf :=
   NatIso.ofComponents (fun T ↦ (s.fibreIsoClassEquiv T.unop).toIso) (by
     intro T T' g
@@ -305,7 +307,7 @@ def isoClassPresheafIsoPicardPresheaf :
 of objects of the fibres of the Picard stack to the relative Picard functor: the identification
 with `T ↦ Pic(X_T)`, followed by the unit of the sheafification. -/
 def toPicardFunctorOfIsoClasses :
-    (picardProjection (modulePushforwardCoherence B S hS) s).isoClassPresheaf ⟶ s.picardFunctor :=
+    (CategoryTheory.Functor.isoClassPresheaf (picardProjection (modulePushforwardCoherence B S hS) s)) ⟶ s.picardFunctor :=
   s.isoClassPresheafIsoPicardPresheaf.hom ≫ s.toPicardFunctor
 
 /-- In Situation 0D25 the relative Picard functor `Pic_{X/B}` is the fppf
@@ -330,3 +332,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

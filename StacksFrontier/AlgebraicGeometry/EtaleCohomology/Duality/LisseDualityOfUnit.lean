@@ -78,7 +78,7 @@ variable {S Sb T Tb : Scheme.{u}} (j : S ⟶ Sb) [IsOpenImmersion j] (jT : T ⟶
 /-- **The trace class of a cover, with compact supports**:
 `Γ : π̄_* j_{T!} π⁻¹ Λ_S ≅ j_! π_* π⁻¹ Λ_S → j_! Λ_S`, the trace of `π` extended by zero. -/
 def extensionByZeroCoverTraceClass :
-    Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) πb).obj
+    Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) πb).obj
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ))))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) 0 :=
@@ -91,7 +91,7 @@ def extensionByZeroCoverTraceClass :
 `Ext^q_{T̄}(j_{T!} G, j_{T!} π⁻¹Λ_S) ≅ Ext^q_{S̄}(π̄_* j_{T!} G, j_! Λ_S)`. -/
 theorem bijective_mapExactFunctor_comp_extensionByZeroCoverTraceClass
     (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ) :
-    Function.Bijective (fun y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj G)
+    Function.Bijective (fun y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj G)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ))) q =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) πb)).comp
@@ -107,7 +107,7 @@ theorem bijective_mapExactFunctor_comp_extensionByZeroCoverTraceClass
   have hT := Stacks.ExtAdjunction.mapExtAddHom_bijective
     (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) jT) G E q
   rw [← Function.Bijective.of_comp_iff _ hT]
-  have key : ∀ z : Ext G E q,
+  have key : ∀ z : Abelian.Ext G E q,
       ((z.mapExactFunctor jTS).mapExactFunctor πbS).comp
         (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) (add_zero q) =
       (Ext.mk₀ ((inv ε).app G)).comp
@@ -122,7 +122,7 @@ theorem bijective_mapExactFunctor_comp_extensionByZeroCoverTraceClass
       hnat.symm
     rw [h1, Ext.comp_assoc _ _ _ (zero_add q) (add_zero q) (by omega), Ext.mapExactFunctor_comp,
       Ext.mapExactFunctor_mk₀, Stacks.ExtFunctorial.mapExactFunctor_comp_functor πS jS G q z]
-  have hfun : (fun y : Ext (jTS.obj G) (jTS.obj E) q =>
+  have hfun : (fun y : Abelian.Ext (jTS.obj G) (jTS.obj E) q =>
         (y.mapExactFunctor πbS).comp (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq)
           (add_zero q)) ∘ ⇑(jTS.mapExtAddHom G E q) =
       (fun w => (Ext.mk₀ ((inv ε).app G)).comp w (zero_add q)) ∘
@@ -139,9 +139,9 @@ theorem bijective_mapExactFunctor_comp_extensionByZeroCoverTraceClass
 surjective and `Ext^{n+1}(A, -)` vanishes. -/
 private theorem exists_comp_extensionByZeroCoverTraceClass_eq [Surjective π]
     (A : EtaleModules.{u, 0} (ZMod ℓ) Sb) (n : ℕ)
-    (hA : ∀ K : EtaleModules.{u, 0} (ZMod ℓ) Sb, Subsingleton (Ext A K (n + 1)))
-    (z : Ext A ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n) :
-    ∃ x : Ext A ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) πb).obj
+    (hA : ∀ K : EtaleModules.{u, 0} (ZMod ℓ) Sb, Subsingleton (Abelian.Ext A K (n + 1)))
+    (z : Abelian.Ext A ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n) :
+    ∃ x : Abelian.Ext A ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) πb).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ)))) n,
       x.comp (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) (add_zero n) = z := by
@@ -153,7 +153,7 @@ private theorem exists_comp_extensionByZeroCoverTraceClass_eq [Surjective π]
   have : Epi g := inferInstance
   let SS := ShortComplex.mk (kernel.ι g) g (kernel.condition g)
   have hSS : SS.ShortExact := { exact := ShortComplex.exact_kernel g }
-  obtain ⟨x₂, hx₂⟩ := Ext.surjective_comp_mk₀_g_of_subsingleton hSS A n (hA _) z
+  obtain ⟨x₂, hx₂⟩ := CategoryTheory.Abelian.Ext.surjective_comp_mk₀_g_of_subsingleton hSS A n (hA _) z
   let ε := extensionByZeroDirectImageNatTrans (ZMod ℓ) j jT π πb sq
   have hε : ε.app E ≫ (inv ε).app E = 𝟙 _ := by
     rw [← NatTrans.comp_app, IsIso.hom_inv_id, NatTrans.id_app]
@@ -167,8 +167,8 @@ private theorem exists_comp_extensionByZeroCoverTraceClass_eq [Surjective π]
 injective, `Ext^{n+1}(Λ_{S̄}, -)` vanishes and both top groups have `ℓ` elements. -/
 private theorem injective_transportTrace_gysinTrace_extensionByZeroCoverTraceClass [Surjective π]
     (n : ℕ) (hvan : ∀ K : EtaleModules.{u, 0} (ZMod ℓ) Sb,
-      Subsingleton (Ext (unitSheaf (X := Sb) ℓ) K (n + 1)))
-    (τ : Ext (unitSheaf (X := Sb) ℓ)
+      Subsingleton (Abelian.Ext (unitSheaf (X := Sb) ℓ) K (n + 1)))
+    (τ : Abelian.Ext (unitSheaf (X := Sb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n →+ ZMod ℓ)
     (hτ : Function.Injective τ)
     (eO : (etaleModuleInverseImage.{u, 0} (ZMod ℓ) πb).obj (unitSheaf (X := Sb) ℓ) ≅
@@ -176,11 +176,11 @@ private theorem injective_transportTrace_gysinTrace_extensionByZeroCoverTraceCla
     (eE : (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ)) ≅
       (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj (unitSheaf (X := T) ℓ))
-    (hcardT : Nat.card (Ext (unitSheaf (X := Tb) ℓ)
+    (hcardT : Nat.card (Abelian.Ext (unitSheaf (X := Tb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj (unitSheaf (X := T) ℓ)) n) = ℓ)
-    (hcardS : Nat.card (Ext (unitSheaf (X := Sb) ℓ)
+    (hcardS : Nat.card (Abelian.Ext (unitSheaf (X := Sb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n) = ℓ) :
-    Function.Injective (Ext.transportTrace (Ext.gysinTrace
+    Function.Injective (CategoryTheory.Abelian.Ext.transportTrace (CategoryTheory.Abelian.Ext.gysinTrace
       (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) πb) (unitSheaf (X := Sb) ℓ) _ _ (add_zero n)
       (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) τ) eO eE) := by
   have hp : ℓ.Prime := Fact.out
@@ -188,34 +188,34 @@ private theorem injective_transportTrace_gysinTrace_extensionByZeroCoverTraceCla
   let jTS := etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT
   let E := (etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ)
   let adjb := etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) πb
-  have : Finite (Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
+  have : Finite (Abelian.Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
       (unitSheaf (X := S) ℓ)) n) :=
     Nat.finite_of_card_ne_zero (by rw [hcardS]; exact hp.ne_zero)
-  have : Nontrivial (Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
+  have : Nontrivial (Abelian.Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
       (unitSheaf (X := S) ℓ)) n) :=
     Finite.one_lt_card_iff_nontrivial.mp (by rw [hcardS]; exact hp.one_lt)
-  obtain ⟨z, hz⟩ := exists_ne (0 : Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
+  obtain ⟨z, hz⟩ := exists_ne (0 : Abelian.Ext ΛSb ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
     (unitSheaf (X := S) ℓ)) n)
   obtain ⟨x₁, hx₁⟩ := exists_comp_extensionByZeroCoverTraceClass_eq j jT π πb sq ΛSb n hvan z
-  have htg : Ext.gysinTrace adjb ΛSb _ _ (add_zero n)
+  have htg : CategoryTheory.Abelian.Ext.gysinTrace adjb ΛSb _ _ (add_zero n)
       (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) τ
       ((Stacks.ExtAdjunction.extMap adjb ΛSb (jTS.obj E) n x₁).comp
         (Ext.mk₀ (𝟙 (jTS.obj E))) (add_zero _)) ≠ 0 := by
-    rw [Ext.gysinTrace_comp_extMap, Ext.mapExactFunctor_mk₀, CategoryTheory.Functor.map_id,
+    rw [CategoryTheory.Abelian.Ext.gysinTrace_comp_extMap, Ext.mapExactFunctor_mk₀, CategoryTheory.Functor.map_id,
       Ext.mk₀_id_comp, hx₁]
     exact fun h0 => hz (hτ (h0.trans (map_zero τ).symm))
   refine injective_of_prime_card _ hcardT fun h0 => htg ?_
   have := DFunLike.congr_fun h0 (((Ext.mk₀ eO.inv).comp (Stacks.ExtAdjunction.extMap adjb ΛSb
     (jTS.obj E) n x₁) (zero_add _)).comp ((Ext.mk₀ (𝟙 (jTS.obj E))).comp
       (Ext.mk₀ eE.hom) (add_zero 0)) (add_zero _))
-  rwa [AddMonoidHom.zero_apply, Ext.transportTrace_comp] at this
+  rwa [AddMonoidHom.zero_apply, CategoryTheory.Abelian.Ext.transportTrace_comp] at this
 
 /-- **Duality on `S̄` at `j_! π_* G` from duality on `T̄` at `j_{T!} G`** for the transported
 Gysin trace, when `Ext^i(Λ_{S̄}, -)` vanishes above `n`. -/
 private theorem isDualityPerfect_extensionByZero_directImage_of_transportTrace (n : ℕ)
     (hvan : ∀ (K : EtaleModules.{u, 0} (ZMod ℓ) Sb) (i : ℕ), n < i →
-      Subsingleton (Ext (unitSheaf (X := Sb) ℓ) K i))
-    (τ : Ext (unitSheaf (X := Sb) ℓ)
+      Subsingleton (Abelian.Ext (unitSheaf (X := Sb) ℓ) K i))
+    (τ : Abelian.Ext (unitSheaf (X := Sb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n →+ ZMod ℓ)
     (eO : (etaleModuleInverseImage.{u, 0} (ZMod ℓ) πb).obj (unitSheaf (X := Sb) ℓ) ≅
       unitSheaf (X := Tb) ℓ)
@@ -223,32 +223,32 @@ private theorem isDualityPerfect_extensionByZero_directImage_of_transportTrace (
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := S) ℓ)) ≅
       (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj (unitSheaf (X := T) ℓ))
     (G : EtaleModules.{u, 0} (ZMod ℓ) T)
-    (hG : Ext.IsDualityPerfect (unitSheaf (X := Tb) ℓ)
+    (hG : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Tb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj (unitSheaf (X := T) ℓ)) n
-      (Ext.transportTrace (Ext.gysinTrace
+      (CategoryTheory.Abelian.Ext.transportTrace (CategoryTheory.Abelian.Ext.gysinTrace
         (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) πb) (unitSheaf (X := Sb) ℓ) _ _ (add_zero n)
         (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) τ) eO eE)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jT).obj G)) :
-    Ext.IsDualityPerfect (unitSheaf (X := Sb) ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Sb) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := S) ℓ)) n τ
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj G)) :=
-  Ext.isDualityPerfect_of_iso
+  CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso
     (asIso ((extensionByZeroDirectImageNatTrans (ZMod ℓ) j jT π πb sq).app G)).symm
-    ((Ext.isDualityPerfect_obj_iff_gysinTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) πb)
+    ((CategoryTheory.Abelian.Ext.isDualityPerfect_obj_iff_gysinTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) πb)
       (unitSheaf (X := Sb) ℓ) _ _ (add_zero n)
       (extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq) τ _
       (bijective_mapExactFunctor_comp_extensionByZeroCoverTraceClass (ℓ := ℓ) j jT π πb sq G)
       (hvan _) (fun i hi => absurd hi (Nat.not_lt_zero i))).2
-      ((Ext.isDualityPerfect_transport_iff _ eO eE _).2 hG))
+      ((CategoryTheory.Abelian.Ext.isDualityPerfect_transport_iff _ eO eE _).2 hG))
 
 /-- **The top compactly supported cohomology has `ℓ` elements**, from
 `Stacks.EtaleCohomology.TopCohomologyPointClass`. -/
 private theorem natCard_ext_unitSheaf_extensionByZero_of_topCohomologyPointClass {k : Type u}
     [Field k] [IsAlgClosed k] (h : TopCohomologyPointClass ℓ k) (d : ℕ) {W : Scheme.{u}}
     (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension d f] [TopologicalSpace.NoetherianSpace W]
-    [IrreducibleSpace W] (jc : CompactificationOf (Over.mk f)) :
-    Nat.card (Ext (unitSheaf (X := jc.space) ℓ)
+    [IrreducibleSpace W] (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
+    Nat.card (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * d)) = ℓ := by
   obtain ⟨e⟩ := (h d W f jc).1
@@ -269,14 +269,14 @@ theorem isDualityPerfect_extensionByZero_directImage_of_unitPoincareDualityUpTo
     (hℓ : IsUnit (ℓ : k)) (d : ℕ) (hUPD : UnitPoincareDualityUpTo ℓ k d)
     {S : Scheme.{u}} (q : S ⟶ Spec (.of k)) [SmoothOfRelativeDimension d q]
     [TopologicalSpace.NoetherianSpace S] [IrreducibleSpace S]
-    (jS : CompactificationOf (Over.mk q)) (hdim : topologicalKrullDim jS.space ≤ d)
-    (τ : Ext (unitSheaf (X := jS.space) ℓ)
+    (jS : AlgebraicGeometry.CompactificationOf (Over.mk q)) (hdim : topologicalKrullDim jS.space ≤ d)
+    (τ : Abelian.Ext (unitSheaf (X := jS.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj (unitSheaf (X := S) ℓ))
         (2 * d) →+ ZMod ℓ) (hτ : Function.Injective τ)
     {T : Scheme.{u}} (π : T ⟶ S) [IsFinite π] [Etale π] [ConnectedSpace T]
     (G : EtaleModules.{u, 0} (ZMod ℓ) T) (Xs : RelSeries (ConstantRankOneStep.{0} ℓ G))
     (hhead : IsZero (Subobject.underlying.obj Xs.head)) (hlast : IsIso Xs.last.arrow) :
-    Ext.IsDualityPerfect (unitSheaf (X := jS.space) ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jS.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj (unitSheaf (X := S) ℓ))
       (2 * d) τ ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj G)) := by
@@ -291,23 +291,23 @@ theorem isDualityPerfect_extensionByZero_directImage_of_unitPoincareDualityUpTo
   have := hπb
   have := hprop
   have : IsIntegralHom πb := inferInstance
-  have : IsIntegral T := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (π ≫ q)
-  have : IsNoetherian T := by
+  have : AlgebraicGeometry.IsIntegral T := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (π ≫ q)
+  have : AlgebraicGeometry.IsNoetherian T := by
     have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (π ≫ q)
     have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace π
     exact ⟨⟩
   have hTN : TopologicalSpace.NoetherianSpace T := IsNoetherian.noetherianSpace
   have hTI : IrreducibleSpace T := irreducibleSpace_of_isIntegral T
   have hw : jT ≫ πb ≫ jS.toBase = π ≫ q := by
-    rw [← Category.assoc, ← sq.w, Category.assoc, CompactificationOf.immersion_comp_toBase']
+    rw [← Category.assoc, ← sq.w, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_comp_toBase']
     rfl
-  let jc : CompactificationOf (Over.mk (π ≫ q)) :=
-    CompactificationOf.ofFactorization Tb jT (πb ≫ jS.toBase) hw
+  let jc : AlgebraicGeometry.CompactificationOf (Over.mk (π ≫ q)) :=
+    AlgebraicGeometry.CompactificationOf.ofFactorization Tb jT (πb ≫ jS.toBase) hw
   have hdimT : topologicalKrullDim Tb ≤ d := hdimTb.trans hdim
   have := IrreducibleSpace.connectedSpace S
   have : Surjective π := surjective_of_finiteEtale_of_connectedSpace π
   have hvanSb : ∀ (K : EtaleModules.{u, 0} (ZMod ℓ) jS.space) (i : ℕ), 2 * d < i →
-      Subsingleton (Ext (unitSheaf (X := jS.space) ℓ) K i) := fun K i hi =>
+      Subsingleton (Abelian.Ext (unitSheaf (X := jS.space) ℓ) K i) := fun K i hi =>
     subsingleton_ext_unitSheaf_of_proper jS.toBase d hdim K i hi
   let eO : (etaleModuleInverseImage.{u, 0} (ZMod ℓ) πb).obj (unitSheaf (X := jS.space) ℓ) ≅
       unitSheaf (X := Tb) ℓ :=
@@ -342,7 +342,7 @@ theorem lisseDualityOfUnitInput (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Field
   have hp : ℓ.Prime := Fact.out
   have := IrreducibleSpace.connectedSpace S
   let jSS := etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion
-  refine Ext.isDualityPerfect_of_resolution (unitSheaf (X := jS.space) ℓ)
+  refine CategoryTheory.Abelian.Ext.isDualityPerfect_of_resolution (unitSheaf (X := jS.space) ℓ)
     (jSS.obj (unitSheaf (X := S) ℓ)) (2 * d) τ
     (fun F => ∃ (H' : EtaleModules.{u, 0} (ZMod ℓ) S)
       (_ : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) S.smallEtaleTopology H'),

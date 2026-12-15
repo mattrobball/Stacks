@@ -25,10 +25,11 @@ which names no ideal over the base, as the three-site sequences of Stacks 08ML a
 * [Stacks Project, Tag 08MG](https://stacks.math.columbia.edu/tag/08MG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -91,3 +92,4 @@ noncomputable def trivializationOfSplittingOfEquivalence (i : RingedToposHom X Y
 end Deformation.ToposThickening
 
 end
+end Stacks

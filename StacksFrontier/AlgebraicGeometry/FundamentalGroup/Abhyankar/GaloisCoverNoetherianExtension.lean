@@ -26,13 +26,15 @@ group `G` whose restriction to `X_η` is `Z`.
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.FiniteEtaleGaloisCover
+open scoped _root_.AlgebraicGeometry
 
 /-- **Extending a Galois cover of the generic fibre.** Let `S` be an integral normal Noetherian
 scheme with generic point `η`, let `f : X ⟶ S` be a smooth morphism with geometrically connected
@@ -49,13 +51,13 @@ order invertible on `S` (`hG`: a unit in every residue field); a `κ(η)`-ration
 `Z` over `σ(η)` (`hz`). The conclusion is a finite étale Galois cover `Y` of `X` with group `G` \
 and a `G`-equivariant isomorphism `Y ×_X X_η ≅ Z` over `X_η`."]
 theorem exists_extension_of_genericFiber_of_isNoetherian
-    {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-    [Smooth f] [GeometricallyConnected f]
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type v) [Group G] [Finite G]
     (hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ) :
     ∃ (Y : FiniteEtaleGaloisCover X G)
       (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
@@ -68,3 +70,4 @@ theorem exists_extension_of_genericFiber_of_isNoetherian
 end AlgebraicGeometry.FiniteEtaleGaloisCover
 
 end
+end Stacks

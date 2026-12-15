@@ -41,9 +41,10 @@ finitely many stages produced by the summands are bounded above by directedness
   `ShiftedIsColim.shift` — the statement at `X⟦m⟧` gives the statement at `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v₁ u₁ v₂ u₂
 
@@ -190,3 +191,4 @@ end Shifted
 end CategoryTheory.PullbackData.LimitSystem
 
 end
+end Stacks

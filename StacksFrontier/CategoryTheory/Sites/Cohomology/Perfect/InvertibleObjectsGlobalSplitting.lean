@@ -26,9 +26,10 @@ result back to the sheaves by Stacks 0FPX.
 * [Stacks Project, Tag 0FPX](https://stacks.math.columbia.edu/tag/0FPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite Stacks.Cohomology.SiteModules Stacks.SheafOfModules.DerivedMonoidal
 open DerivedCategory.Invertible
 
@@ -51,8 +52,8 @@ def toGS (r : GammaRing X) : GlobalSection X where
 /-- **The ring-level splitting.** -/
 theorem exists_ring_splitting
     (E F : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i))
-    (hF : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (F.X i))
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i))
+    (hF : ∀ i, IsDirectSummandOfFiniteFree _ (F.X i))
     (a b a' b' : ℤ) (hEz : ∀ i, (i < a ∨ b < i) → IsZero (E.X i))
     (hFz : ∀ i, (i < a' ∨ b' < i) → IsZero (F.X i))
     (h : HomotopyEquiv (HomologicalComplex.mapBifunctor E F
@@ -109,7 +110,7 @@ open Stacks.Cohomology.InvertibleDerived in
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Global sections carry multiplication by a global section to multiplication by a
 scalar.** -/
-theorem gammaF_map_smulHom (F : Mod X.O) (r : GammaRing X) :
+theorem gammaF_map_smulHom (F : SheafOfModules.DerivedMonoidal.Mod X.O) (r : GammaRing X) :
     (gammaF X).map (smulHom (toGS r) F) = (scalarNatTrans r).app ((gammaF X).obj F) := by
   ext y
   rfl
@@ -127,8 +128,8 @@ theorem assocF_map_scalarNatTrans (N : ModuleCat.{u} (GammaRing X)) (r : GammaRi
 open Stacks.Cohomology.InvertibleDerived in
 /-- The cohomology of a complex of finite free summands whose global sections are homotopy
 equivalent to a complex with zero differentials. -/
-def homologyIsoOfZeroDiff (E : CochainComplex (Mod X.O) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i))
+def homologyIsoOfZeroDiff (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i))
     (H : ℤ → ModuleCat.{u} (GammaRing X))
     (eZ : HomotopyEquiv (((gammaF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)
       (CochainComplex.zeroDifferentialComplex H)) (k : ℤ) :
@@ -138,7 +139,7 @@ def homologyIsoOfZeroDiff (E : CochainComplex (Mod X.O) ℤ)
     homologyIsoXOfDEqZero _ (fun _ _ => (assocF X).map_zero _ _) k
 
 /-- Multiplication by a global section on a module isomorphic to an associated sheaf. -/
-theorem smulHom_eq_of_iso {G : Mod X.O} {N : ModuleCat.{u} (GammaRing X)}
+theorem smulHom_eq_of_iso {G : SheafOfModules.DerivedMonoidal.Mod X.O} {N : ModuleCat.{u} (GammaRing X)}
     (Θ : G ≅ (assocF X).obj N) {r : GammaRing X} {p : Prop} [Decidable p]
     (h : (scalarNatTrans r).app N = if p then 𝟙 _ else 0) :
     smulHom (toGS r) G = if p then 𝟙 _ else 0 := by
@@ -169,8 +170,8 @@ abbrev globalRes (r : GammaRing X) (W : X.C) : (X.O.obj.obj (op W) : Type u) := 
 open Stacks.Cohomology.InvertibleDerived in
 /-- **A linear form on a cohomology module produces a global section killed by every local
 section killing the cohomology sheaf.** -/
-theorem mul_globalRes_eq_zero (E : CochainComplex (Mod X.O) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i))
+theorem mul_globalRes_eq_zero (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i))
     (H : ℤ → ModuleCat.{u} (GammaRing X))
     (eZ : HomotopyEquiv (((gammaF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)
       (CochainComplex.zeroDifferentialComplex H)) (k : ℤ) (φ : H k →ₗ[GammaRing X] GammaRing X)
@@ -220,9 +221,9 @@ variable (X) in
 open Stacks.Cohomology.InvertibleDerived in
 /-- **A chain-level tensor pairing of finite free summands splits the cohomology sheaves.** -/
 theorem exists_sheaf_splitting
-    (E F : CochainComplex (Mod X.O) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i))
-    (hF : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (F.X i))
+    (E F : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i))
+    (hF : ∀ i, IsDirectSummandOfFiniteFree _ (F.X i))
     (a b a' b' : ℤ) (hEz : ∀ i, (i < a ∨ b < i) → IsZero (E.X i))
     (hFz : ∀ i, (i < a' ∨ b' < i) → IsZero (F.X i))
     (h : HomotopyEquiv (HomologicalComplex.mapBifunctor E F
@@ -236,7 +237,7 @@ theorem exists_sheaf_splitting
         (∀ k (m : (E.homology k).val.obj (op W)), ringSec t • m = 0) → t = 0) ∧
       ∀ n, Nonempty (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj
           (E.homology n)).obj (F.homology (-n)) ≅
-          splitObj (C := Mod X.O) (smulHom (toGS (f n)) (SheafOfModules.unit _))) := by
+          splitObj (C := SheafOfModules.DerivedMonoidal.Mod X.O) (smulHom (toGS (f n)) (SheafOfModules.unit _))) := by
   obtain ⟨S, f, fidem, fortho, fzero, fsum, fact, gact, ⟨eZ⟩, ⟨eZ'⟩, pair⟩ :=
     exists_ring_splitting X E F hE hF a b a' b' hEz hFz h
   let Θ := homologyIsoOfZeroDiff E hE _ eZ
@@ -278,3 +279,4 @@ theorem exists_sheaf_splitting
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

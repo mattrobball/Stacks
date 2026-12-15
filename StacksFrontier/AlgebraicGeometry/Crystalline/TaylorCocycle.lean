@@ -57,6 +57,7 @@ series (Hausdorffness of the `p`-adic topology of `B ⊗_D M`) and continuity of
 * [Stacks Project, Tag 07HM](https://stacks.math.columbia.edu/tag/07HM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 -- `antidiagonal` below is `Finset.HasAntidiagonal.antidiagonal`, not the additive form of
 -- `Finset.mulAntidiagonal`.
@@ -127,7 +128,7 @@ theorem taylorMonomial_add (xi eta : ι → (B : Type u)) (hxi : ∀ i, xi i ∈
     taylorMonomial B (xi + eta) K =
       ∑ L ∈ antidiagonal K, taylorMonomial B xi L.1 * taylorMonomial B eta L.2 := by
   simpa only [taylorMonomial, Pi.add_apply] using
-    B.dividedPowers.prod_dpow_add_support hxi heta K
+    (DividedPowers.prod_dpow_add_support B.dividedPowers hxi heta K)
 
 end Binomial
 
@@ -306,3 +307,4 @@ end Cocycle
 end Crystalline
 
 end
+end Stacks

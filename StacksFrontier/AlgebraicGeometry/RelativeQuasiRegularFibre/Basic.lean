@@ -63,7 +63,7 @@ namespace Stacks.AlgebraicGeometry.RelativeQuasiRegularFibre
 
 /-- Quasi-regularity of a sequence travels along a flat ring map. -/
 theorem isQuasiRegular_map_of_flat {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B)
-    (hφ : φ.Flat) {l : List A} (hl : IsQuasiRegular A l) : IsQuasiRegular B (l.map φ) := by
+    (hφ : φ.Flat) {l : List A} (hl : RingTheory.Sequence.IsQuasiRegular A l) : RingTheory.Sequence.IsQuasiRegular B (l.map φ) := by
   let := φ.toAlgebra
   have : Module.Flat A B := hφ
   exact hl.of_flat_of_isBaseChange (IsBaseChange.linearMap A B)
@@ -74,9 +74,9 @@ variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T] [IsLocalRing R]
 `R → R/𝔪_R`: if the quotient of `T` by a quasi-regular sequence is flat over `R`, the image of
 that sequence in the closed fibre `T/𝔪_R T` is quasi-regular. -/
 theorem isQuasiRegular_closedFibre {r : ℕ} (f : Fin r → T)
-    (hqr : IsQuasiRegular T (List.ofFn f))
+    (hqr : RingTheory.Sequence.IsQuasiRegular T (List.ofFn f))
     (hflat : Module.Flat R (T ⧸ Ideal.span (Set.range f))) :
-    IsQuasiRegular (T ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R T))
+    RingTheory.Sequence.IsQuasiRegular (T ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R T))
       (List.ofFn fun i =>
         Ideal.Quotient.mk ((IsLocalRing.maximalIdeal R).map (algebraMap R T)) (f i)) := by
   have h := (Koszul.quasiRegular_and_h1Regular_baseChange_of_quotient_flat
@@ -108,9 +108,9 @@ variable [IsLocalRing T] [IsLocalHom (algebraMap R T)] [Algebra.EssFiniteType R 
 is Noetherian because `T` is essentially of finite type over `R`. -/
 theorem isRegular_closedFibre {r : ℕ} (f : Fin r → T)
     (hmem : ∀ i, f i ∈ IsLocalRing.maximalIdeal T)
-    (hqr : IsQuasiRegular T (List.ofFn f))
+    (hqr : RingTheory.Sequence.IsQuasiRegular T (List.ofFn f))
     (hflat : Module.Flat R (T ⧸ Ideal.span (Set.range f))) :
-    IsRegular (T ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R T))
+    RingTheory.Sequence.IsRegular (T ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R T))
       (List.ofFn fun i =>
         Ideal.Quotient.mk ((IsLocalRing.maximalIdeal R).map (algebraMap R T)) (f i)) := by
   let : Field (R ⧸ IsLocalRing.maximalIdeal R) :=
@@ -125,7 +125,7 @@ theorem isRegular_closedFibre {r : ℕ} (f : Fin r → T)
   have : IsLocalHom
       (Ideal.Quotient.mk ((IsLocalRing.maximalIdeal R).map (algebraMap R T))) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
-  refine IsRegular.of_isQuasiRegular_of_mem_maximalIdeal (fun x hx => ?_)
+  refine RingTheory.Sequence.IsRegular.of_isQuasiRegular_of_mem_maximalIdeal (fun x hx => ?_)
     (isQuasiRegular_closedFibre f hqr hflat)
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
   exact IsLocalRing.map_maximalIdeal_le
@@ -140,11 +140,11 @@ essentially of finite presentation, with `T` flat over `R` and essentially of fi
 No Noetherian hypothesis appears: the Noetherian ring in the proof is the closed fibre, which is
 Noetherian for free. -/
 theorem isRegular_and_flat_quotient_of_isQuasiRegular [Module.Flat R T]
-    (hefp : (algebraMap R T).EssentiallyOfFinitePresentation) {r : ℕ} (f : Fin r → T)
+    (hefp : (RingHom.EssentiallyOfFinitePresentation (algebraMap R T))) {r : ℕ} (f : Fin r → T)
     (hmem : ∀ i, f i ∈ IsLocalRing.maximalIdeal T)
-    (hqr : IsQuasiRegular T (List.ofFn f))
+    (hqr : RingTheory.Sequence.IsQuasiRegular T (List.ofFn f))
     (hflat : Module.Flat R (T ⧸ Ideal.span (Set.range f))) :
-    IsRegular T (List.ofFn f) ∧
+    RingTheory.Sequence.IsRegular T (List.ofFn f) ∧
       ∀ i, Module.Flat R
         (T ⧸ (Ideal.ofList ((List.ofFn f).take i) • (⊤ : Submodule T T))) := by
   refine Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal

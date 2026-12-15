@@ -32,6 +32,7 @@ public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -124,6 +125,7 @@ adic completion, complete, finitely generated ideal
 -/
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- **Stacks 05GG**, the content of the concluding "in particular": for a finitely generated ideal
 `I` of a ring `R` and an `R`-module `M`, the map that the projection `M^∧ → M/IⁿM` out of the
@@ -131,11 +133,11 @@ namespace AdicCompletion
 public theorem bijective_liftQ_eval {R : Type*} [CommRing R] {I : Ideal R} (hI : I.FG)
     (M : Type*) [AddCommGroup M] [Module R M] (n : ℕ) :
     Function.Bijective
-      ((I ^ n • ⊤ : Submodule R (AdicCompletion I M)).liftQ (eval I M n)
-        (pow_smul_top_le_ker_eval I n)) := by
+      ((I ^ n • ⊤ : Submodule R (AdicCompletion I M)).liftQ (_root_.AdicCompletion.eval I M n)
+        (_root_.AdicCompletion.pow_smul_top_le_ker_eval I n)) := by
   refine ⟨LinearMap.ker_eq_bot.mp (Submodule.ker_liftQ_eq_bot _ _ _
-    (pow_smul_top_eq_ker_eval hI).ge), fun y ↦ ?_⟩
-  obtain ⟨x, rfl⟩ := eval_surjective I M n y
+    (_root_.AdicCompletion.pow_smul_top_eq_ker_eval hI).ge), fun y ↦ ?_⟩
+  obtain ⟨x, rfl⟩ := _root_.AdicCompletion.eval_surjective I M n y
   exact ⟨Submodule.Quotient.mk x, rfl⟩
 
 /-- **Stacks 05GG**, the concluding "in particular". Let `R` be a ring, `I` a finitely generated
@@ -162,9 +164,10 @@ public theorem quotPowSMulTopEquiv_mk {R : Type*} [CommRing R] {I : Ideal R} (hI
 theorem pow_smul_top_eq_restrictScalars_range_ofPowSMul {R : Type*} [CommRing R] {I : Ideal R}
     {M : Type*} [AddCommGroup M] [Module R M] (hI : I.FG) (n : ℕ) :
     (I ^ n • ⊤ : Submodule R (AdicCompletion I M))
-      = ((ofPowSMul I M n).range).restrictScalars R :=
-  (pow_smul_top_eq_ker_eval hI).trans (restrictScalars_range_ofPowSMul_eq_ker_eval I).symm
+      = ((_root_.AdicCompletion.ofPowSMul I M n).range).restrictScalars R :=
+  (_root_.AdicCompletion.pow_smul_top_eq_ker_eval hI).trans (_root_.AdicCompletion.restrictScalars_range_ofPowSMul_eq_ker_eval I).symm
 
 end AdicCompletion
 
 end
+end Stacks

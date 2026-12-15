@@ -35,9 +35,10 @@ spaces is formally smooth (Stacks 04AM).
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -50,15 +51,15 @@ algebraic spaces and smooth. Then for every finite type field `k` over `S` and e
 of `𝒳` over `Spec k` the induced functor of predeformation categories is smooth. -/
 @[stacks 07WK]
 theorem isSmoothOnPredeformationCategories_of_formallySmooth_or_smooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
-    (h : Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p ∨
-      (Stack.IsRepresentableByAlgebraicSpaces B S hS p.hom ∧
-        BigFppfOver.IsRelativelyFormallySmooth B S hS p) ∨
-      Stack.IsRelativelySmooth B S hS p) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    (h : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p ∨
+      (AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS p.hom ∧
+        AlgebraicGeometry.BigFppfOver.IsRelativelyFormallySmooth B S hS p) ∨
+      AlgebraicGeometry.Stack.IsRelativelySmooth B S hS p) :
     IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p)
-      (CatFiberedInGroupoids.homFunctor_comp_p p) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) := by
   rcases h with h | ⟨hrep, hform⟩ | h
   · exact isSmoothOnPredeformationCategories_of_isFormallySmoothOnObjects B S hS p h
   · exact isSmoothOnPredeformationCategories_of_isRelativelyFormallySmooth B S hS p hrep hform
@@ -67,3 +68,4 @@ theorem isSmoothOnPredeformationCategories_of_formallySmooth_or_smooth
 end Deformation.Artin
 
 end
+end Stacks

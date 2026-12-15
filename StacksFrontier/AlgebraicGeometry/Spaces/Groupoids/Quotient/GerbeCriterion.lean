@@ -49,13 +49,15 @@ from `a` to `b`. This is local surjectivity of the map from `R` to the fibre pro
 * [Stacks Project, Tag 06PE](https://stacks.math.columbia.edu/tag/06PE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u uP uX uY uC vP vX vY vC
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 set_option backward.isDefEq.respectTransparency false
 private theorem isGerbeOver_of_locallyEssentiallySurjective_precomp
@@ -66,8 +68,8 @@ private theorem isGerbeOver_of_locallyEssentiallySurjective_precomp
     (hA : ∀ {U : C0} (x : X0), (F ⋙ q).obj x = U →
       ∃ R ∈ J U, ∀ ⦃V : C0⦄ (i : V ⟶ U), R i →
         ∃ p : P0, ∃ ψ : A.obj p ⟶ x, (F ⋙ q).IsHomLift i ψ)
-    (hB : IsGerbeOver J q (A ⋙ F))
-    (hF : (F ⋙ q).IsFiberedInGroupoids) : IsGerbeOver J q F := by
+    (hB : CategoryTheory.IsGerbeOver J q (A ⋙ F))
+    (hF : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ q))) : CategoryTheory.IsGerbeOver J q F := by
   refine ⟨hB.base_isFiberedInGroupoids, hF, ?_, ?_⟩
   · intro U y hy
     obtain ⟨R, hR, hcov⟩ := hB.locally_essSurj y hy
@@ -79,14 +81,14 @@ private theorem isGerbeOver_of_locallyEssentiallySurjective_precomp
     have hx' : (F ⋙ q).obj x' = U := IsHomLift.codomain_eq q (𝟙 U) b
     obtain ⟨R, hR, hcov⟩ := hA x hx
     obtain ⟨R', hR', hcov'⟩ := hA x' hx'
-    refine J.exists_covering_of_refine (J.intersection_covering hR hR') ?_
+    refine (CategoryTheory.GrothendieckTopology.exists_covering_of_refine J (J.intersection_covering hR hR')) ?_
     intro V i hi
     obtain ⟨p, ψ, hψ⟩ := hcov i hi.1
     obtain ⟨p', ψ', hψ'⟩ := hcov' i hi.2
     have : q.IsHomLift i (F.map ψ) :=
-      (Functor.isHomLift_comp_iff F q i ψ).1 hψ
+      (CategoryTheory.Functor.isHomLift_comp_iff F q i ψ).1 hψ
     have : q.IsHomLift i (F.map ψ') :=
-      (Functor.isHomLift_comp_iff F q i ψ').1 hψ'
+      (CategoryTheory.Functor.isHomLift_comp_iff F q i ψ').1 hψ'
     have : q.IsHomLift (𝟙 U) b := hb
     have hpbase : q.obj (F.obj (A.obj p)) = V := IsHomLift.domain_eq q i (F.map ψ)
     have hp'base : q.obj (F.obj (A.obj p')) = V := IsHomLift.domain_eq q i (F.map ψ')
@@ -105,10 +107,10 @@ private theorem isGerbeOver_of_locallyEssentiallySurjective_precomp
     obtain ⟨R₂, hR₂, hloc⟩ := hB.locally_full β hβ
     refine ⟨R₂, hR₂, fun W j hj => ?_⟩
     obtain ⟨p₁, p₁', ξ, ξ', a, hξ, hξ', ha, hsquare⟩ := hloc j hj
-    have : (F ⋙ q).IsHomLift j (A.map ξ) := (Functor.isHomLift_comp_iff A (F ⋙ q) j ξ).1 hξ
-    have : (F ⋙ q).IsHomLift j (A.map ξ') := (Functor.isHomLift_comp_iff A (F ⋙ q) j ξ').1 hξ'
+    have : (F ⋙ q).IsHomLift j (A.map ξ) := (CategoryTheory.Functor.isHomLift_comp_iff A (F ⋙ q) j ξ).1 hξ
+    have : (F ⋙ q).IsHomLift j (A.map ξ') := (CategoryTheory.Functor.isHomLift_comp_iff A (F ⋙ q) j ξ').1 hξ'
     have haA : (F ⋙ q).IsHomLift (𝟙 W) (A.map a) :=
-      (Functor.isHomLift_comp_iff A (F ⋙ q) (𝟙 W) a).1 ha
+      (CategoryTheory.Functor.isHomLift_comp_iff A (F ⋙ q) (𝟙 W) a).1 ha
     refine ⟨A.obj p₁, A.obj p₁', A.map ξ ≫ ψ, A.map ξ' ≫ ψ', A.map a,
       IsHomLift.comp (F ⋙ q) j i (A.map ξ) ψ,
       IsHomLift.comp (F ⋙ q) j i (A.map ξ') ψ', haA, ?_⟩
@@ -132,7 +134,7 @@ private theorem isGerbeOver_of_verticalNatIso
     (q : Y0 ⥤ C0) (F F' : X0 ⥤ Y0) (hcomp : F ⋙ q = F' ⋙ q)
     (η : F ≅ F')
     (hvert : ∀ x, q.IsHomLift (𝟙 (q.obj (F.obj x))) (η.hom.app x))
-    (hF : IsGerbeOver J q F) : IsGerbeOver J q F' := by
+    (hF : CategoryTheory.IsGerbeOver J q F) : CategoryTheory.IsGerbeOver J q F' := by
   have hbase (x : X0) : q.obj (F.obj x) = q.obj (F'.obj x) :=
     congrArg (fun K : X0 ⥤ C0 => K.obj x) hcomp
   refine ⟨hF.base_isFiberedInGroupoids, ?_, ?_, ?_⟩
@@ -206,13 +208,13 @@ private theorem isGerbeOver_of_verticalNatIso
 open Opposite CategoryTheory.Pseudofunctor
 
 private noncomputable abbrev presentation
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :=
-  presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+  CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
 
 private noncomputable def arrowValue
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G : GroupoidInAlgebraicSpaces C S hS B}
     {x y : (presentation G).obj} (a : x ⟶ y) : G.arrows.obj.obj (op x.base) :=
@@ -236,7 +238,7 @@ private lemma arrow_conjugate_assoc
   cases ha; cases hb; cases hb'; simp
 
 private lemma arrowValue_ext
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G : GroupoidInAlgebraicSpaces C S hS B}
     {x y : (presentation G).obj} (a b : x ⟶ y)
@@ -251,7 +253,7 @@ private lemma arrowValue_ext
   rfl
 
 private lemma arrowValue_map
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
@@ -275,37 +277,37 @@ private lemma isGerbeOver_of_vertical_full
     {X : Type uX} [Category.{vX} X] {Y : Type uY} [Category.{vY} Y]
     {D : Type uC} [Category.{vC} D] (J : GrothendieckTopology D)
     (q : Y ⥤ D) (F : X ⥤ Y)
-    (hq : q.IsFiberedInGroupoids) (hp : (F ⋙ q).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ q)))
     (he : ∀ {U : D} (y : Y), q.obj y = U → ∃ R ∈ J U,
       ∀ ⦃V : D⦄ (i : V ⟶ U), R i → ∃ (x : X) (ψ : F.obj x ⟶ y), q.IsHomLift i ψ)
     (hf : ∀ {U : D} {x y : X} (b : F.obj x ⟶ F.obj y), q.IsHomLift (𝟙 U) b →
-      ∃ a : x ⟶ y, F.map a = b) : IsGerbeOver J q F := by
+      ∃ a : x ⟶ y, F.map a = b) : CategoryTheory.IsGerbeOver J q F := by
   refine ⟨hq, hp, he, ?_⟩
   intro U x y b hb
   obtain ⟨a, ha⟩ := hf b hb
   let p := F ⋙ q
   have : p.IsFibered := hp.isFibered
   have hxa : p.IsHomLift (𝟙 U) a := by
-    apply (Functor.isHomLift_comp_iff F q _ a).2
+    apply (CategoryTheory.Functor.isHomLift_comp_iff F q _ a).2
     rwa [ha]
   let x₀ : p.Fiber U := ⟨x, IsHomLift.domain_eq p (𝟙 U) a⟩
   let y₀ : p.Fiber U := ⟨y, IsHomLift.codomain_eq p (𝟙 U) a⟩
   let a₀ : x₀ ⟶ y₀ := ⟨a, hxa⟩
   refine ⟨⊤, J.top_mem U, fun V i _ => ?_⟩
-  refine ⟨(p.pullbackFiber x₀ i).val, (p.pullbackFiber y₀ i).val,
+  refine ⟨((CategoryTheory.Functor.pullbackFiber p x₀ i)).val, ((CategoryTheory.Functor.pullbackFiber p y₀ i)).val,
     Functor.IsPreFibered.pullbackMap x₀.property i,
     Functor.IsPreFibered.pullbackMap y₀.property i,
-    (Functor.pullbackFiberHom a₀ i).val, inferInstance, inferInstance,
-    (Functor.pullbackFiberHom a₀ i).property, ?_⟩
+    (CategoryTheory.Functor.pullbackFiberHom a₀ i).val, inferInstance, inferInstance,
+    (CategoryTheory.Functor.pullbackFiberHom a₀ i).property, ?_⟩
   calc
-    _ = F.map ((Functor.pullbackFiberHom a₀ i).val ≫
+    _ = F.map ((CategoryTheory.Functor.pullbackFiberHom a₀ i).val ≫
         Functor.IsPreFibered.pullbackMap y₀.property i) := (F.map_comp _ _).symm
     _ = F.map (Functor.IsPreFibered.pullbackMap x₀.property i ≫ a) :=
-      congrArg (fun m => F.map m) (Functor.pullbackFiberHom_fac a₀ i)
+      congrArg (fun m => F.map m) (CategoryTheory.Functor.pullbackFiberHom_fac a₀ i)
     _ = _ := by rw [F.map_comp, ha]
 
 private lemma locally_essSurj_presentation
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U : BigFppfOver C S hS} (x : (quotientStack G).obj)
@@ -326,15 +328,15 @@ private lemma locally_essSurj_presentation
     (Functor.IsPreFibered.pullbackMap x₀.property i)
 
 private lemma isGerbeOver_presentation
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    IsGerbeOver (BigFppfOver.topology C S hS)
+    CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (quotientStack G).p (pointwiseToQuotientStack G) := by
   apply isGerbeOver_of_vertical_full
   · exact isFiberedInGroupoids_quotientStack G
   · rw [(isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq]
-    exact isFiberedInGroupoids_presheafOfGroupoids _
+    exact CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
   · exact locally_essSurj_presentation G
   · intro U x y b hb
     let p := (quotientPrestack G).p
@@ -348,13 +350,13 @@ private lemma isGerbeOver_presentation
         (IsHomLift.codomain_eq q (𝟙 U) b)
     let x₀ : p.Fiber U := ⟨(quotientPrestackEquivalence G).functor.obj x, hx⟩
     let y₀ : p.Fiber U := ⟨(quotientPrestackEquivalence G).functor.obj y, hy⟩
-    let b₀ : (Functor.fiberFunctorOfCompEq c U).obj x₀ ⟶
-        (Functor.fiberFunctorOfCompEq c U).obj y₀ := ⟨b, hb⟩
+    let b₀ : (CategoryTheory.Functor.fiberFunctorOfCompEq c U).obj x₀ ⟶
+        (CategoryTheory.Functor.fiberFunctorOfCompEq c U).obj y₀ := ⟨b, hb⟩
     obtain ⟨a, ha⟩ := (fullyFaithful_fiberFunctor_toQuotientStack G U).some.map_surjective b₀
     exact ⟨(quotientPrestackEquivalence G).inverse.map a.val, congrArg Subtype.val ha⟩
 
 private lemma pointwiseMap_obj_fiber
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H) (x : (presentation G).obj) :
@@ -365,7 +367,7 @@ private lemma pointwiseMap_obj_fiber
   rfl
 
 private lemma arrowValue_map_cartesian_comp
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
@@ -395,7 +397,7 @@ private lemma arrowValue_map_cartesian_comp
   exact Deformation.evaluationMap_map_arrow _ _ _
 
 private lemma isGerbeOver_pointwise
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
@@ -411,15 +413,15 @@ private lemma isGerbeOver_pointwise
             G.source.hom.app (op V) r = G.objects.obj.map i.op a ∧
             G.target.hom.app (op V) r = G.objects.obj.map i.op b ∧
             f.toGroupoidHom.mapArrows.app (op V) r = H.arrows.obj.map i.op r') :
-    IsGerbeOver (BigFppfOver.topology C S hS)
+    CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (presentation H).p (quotientPointwiseMap f).toFunctor := by
   let F := quotientPointwiseMap f
   let p := (presentation G).p
   let q := (presentation H).p
-  have hp : (F.toFunctor ⋙ q).IsFiberedInGroupoids := by
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (F.toFunctor ⋙ q)) := by
     rw [F.w]
-    exact isFiberedInGroupoids_presheafOfGroupoids _
-  refine ⟨isFiberedInGroupoids_presheafOfGroupoids _, hp, ?_, ?_⟩
+    exact CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
+  refine ⟨CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _, hp, ?_, ?_⟩
   · intro U y hy
     change y.base = U at hy
     subst U
@@ -477,7 +479,7 @@ private lemma isGerbeOver_pointwise
     have := hb
     have := hξ
     obtain ⟨y₁, ξ', a, hξ', ha, he⟩ :=
-      (IsGerbeOver.exists_fiberHom_iff_mem_imageSieve (U := x.base) (V := V)
+      (CategoryTheory.IsGerbeOver.exists_fiberHom_iff_mem_imageSieve (U := x.base) (V := V)
         (f := i) (b := b) hp ξ).2 ⟨l, hl⟩
     exact ⟨x₁, y₁, ξ, ξ', a, hξ, hξ', ha, he⟩
 
@@ -488,7 +490,7 @@ hypothesis is local surjectivity of the map of object spaces, the second asks th
 `R` between those points. -/
 @[stacks 06PE]
 public theorem isGerbeOver_quotientStackMap
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
@@ -519,13 +521,13 @@ public theorem isGerbeOver_quotientStackMap
   let A := pointwiseToQuotientStackBased G
   let A' := pointwiseToQuotientStackBased H
   let P := quotientPointwiseMap f
-  have hP : IsGerbeOver (BigFppfOver.topology C S hS)
+  have hP : CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (A'.toFunctor ⋙ q) P.toFunctor := by
     rw [A'.w]
     exact isGerbeOver_pointwise f hobj harr
   have hPA := hP.comp (isGerbeOver_presentation H)
   let η := quotientStackMap_commutes f
-  have hAF : IsGerbeOver (BigFppfOver.topology C S hS)
+  have hAF : CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       q (A.toFunctor ⋙ F.toFunctor) := by
     apply isGerbeOver_of_verticalNatIso _ q (P.toFunctor ⋙ A'.toFunctor)
       (A.toFunctor ⋙ F.toFunctor)
@@ -551,7 +553,7 @@ The second canonical arrow of Stacks 044R, `[U/R] ⟶ B`, is a gerbe as soon as 
 joined by an arrow of `R`. -/
 
 private theorem toBase_obj_pointwise
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (x : (presentation G).obj) :
     (quotientStackToBase G).obj ((pointwiseToQuotientStack G).obj x) =
@@ -561,7 +563,7 @@ private theorem toBase_obj_pointwise
   rfl
 
 private theorem pointwiseToBase_comp_p
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) ⋙
@@ -570,7 +572,7 @@ private theorem pointwiseToBase_comp_p
     (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq]
 
 private theorem pointwiseToBase_p_obj
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (z : (presentation G).obj) :
     (fibredCategory C S hS B.obj).val.p.obj
@@ -578,7 +580,7 @@ private theorem pointwiseToBase_p_obj
   congrArg (fun k => k.obj z) (pointwiseToBase_comp_p G)
 
 private lemma locally_essSurj_pointwiseToBase
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hsurj : ∀ (T : BigFppfOver C S hS) (b : B.obj.obj (op T)),
@@ -613,7 +615,7 @@ become the source and the target of an arrow of the arrow space after an fppf co
 composite of the projection of Stacks 044R with the structure arrow satisfies the local fullness
 clause of Stacks 06P1 (2)(b). -/
 private lemma locally_vertical_full_pointwiseToBase
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hfull : ∀ (T : BigFppfOver C S hS) (a b : G.objects.obj.obj (op T)),
@@ -643,12 +645,12 @@ private lemma locally_vertical_full_pointwiseToBase
             (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map a ≫
                 (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map ξ' =
               (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map ξ ≫ b := by
-  have hp : ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) ⋙
-      (fibredCategory C S hS B.obj).val.p).IsFiberedInGroupoids := by
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) ⋙
+      (fibredCategory C S hS B.obj).val.p)) := by
     rw [pointwiseToBase_comp_p G]
-    exact isFiberedInGroupoids_presheafOfGroupoids _
-  have hfs : (fibredCategory C S hS B.obj).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection B.obj).IsFiberedInSets
+    exact CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
+  have hfs : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS B.obj).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection B.obj))
   have hx := toBase_obj_pointwise G (⟨T, xf⟩ : (presentation G).obj)
   have hy := toBase_obj_pointwise G (⟨T, yf⟩ : (presentation G).obj)
   set b' := eqToHom hx.symm ≫ b ≫ eqToHom hy with hb'def
@@ -684,12 +686,12 @@ private lemma locally_vertical_full_pointwiseToBase
     exact IsHomLift.map (presentation G).p ξ
   have hlq : (fibredCategory C S hS B.obj).val.p.IsHomLift (i ≫ b'.base)
       ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map l) := by
-    refine (Functor.isHomLift_comp_iff _ _ (i ≫ b'.base) _).1 ?_
+    refine (CategoryTheory.Functor.isHomLift_comp_iff _ _ (i ≫ b'.base) _).1 ?_
     rw [pointwiseToBase_comp_p G]
     exact IsHomLift.map (presentation G).p l
   have hξq : (fibredCategory C S hS B.obj).val.p.IsHomLift i
       ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map ξ) :=
-    (Functor.isHomLift_comp_iff _ _ i _).1 hξ
+    (CategoryTheory.Functor.isHomLift_comp_iff _ _ i _).1 hξ
   have hcompq : (fibredCategory C S hS B.obj).val.p.IsHomLift (i ≫ b'.base)
       ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map ξ ≫ b) := by
     rw [hbb, Category.comp_id]
@@ -702,18 +704,18 @@ private lemma locally_vertical_full_pointwiseToBase
       (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor).map ξ ≫ b := by
     have := hlq
     have := hcompq
-    exact Functor.IsFiberedInSets.hom_ext_of_isHomLift
+    exact CategoryTheory.Functor.IsFiberedInSets.hom_ext_of_isHomLift
       (fibredCategory C S hS B.obj).val.p (i ≫ b'.base) _ _
   have := hb
   have := hξ
   obtain ⟨y₁, ξ', a, hξ', ha, he⟩ :=
-    (IsGerbeOver.exists_fiberHom_iff_mem_imageSieve (U := T) (V := V)
+    (CategoryTheory.IsGerbeOver.exists_fiberHom_iff_mem_imageSieve (U := T) (V := V)
       (f := i) (b := b) hp ξ).2 ⟨l, hl⟩
   exact ⟨x₁, y₁, ξ, ξ', a, hξ, hξ', ha, he⟩
 
 /-- Local surjectivity of `U ⟶ B` and local fullness make `[U/R] ⟶ B` a gerbe over `B`. -/
 private theorem isGerbeOver_toBase_of_locallyFull
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hsurj : ∀ (T : BigFppfOver C S hS) (b : B.obj.obj (op T)),
@@ -730,13 +732,13 @@ private theorem isGerbeOver_toBase_of_locallyFull
             G.target.hom.app (op V) r = G.objects.obj.map i.op b) :
     CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (fibredCategory C S hS B.obj).val.p (quotientStackToBase G).toFunctor := by
-  have hB : IsGerbeOver (BigFppfOver.topology C S hS)
+  have hB : CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
       (fibredCategory C S hS B.obj).val.p
       (pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) := by
-    have hp : ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) ⋙
-        (fibredCategory C S hS B.obj).val.p).IsFiberedInGroupoids := by
+    have hp : (CategoryTheory.Functor.IsFiberedInGroupoids ((pointwiseToQuotientStack G ⋙ (quotientStackToBase G).toFunctor) ⋙
+        (fibredCategory C S hS B.obj).val.p)) := by
       rw [pointwiseToBase_comp_p G]
-      exact isFiberedInGroupoids_presheafOfGroupoids _
+      exact CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
     refine ⟨(fibredCategory C S hS B.obj).property, hp,
       locally_essSurj_pointwiseToBase G hsurj, ?_⟩
     intro U x y b hb
@@ -764,7 +766,7 @@ private theorem isGerbeOver_toBase_of_locallyFull
 as `U ⟶ B` is a surjective map of fppf sheaves and any two local points of `U` with the same
 image in `B` are the source and the target of an arrow of `R`. -/
 public theorem isGerbeOver_quotientStackToBase
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hsurj : ∀ (T : BigFppfOver C S hS) (b : B.obj.obj (op T)),
@@ -786,7 +788,7 @@ public theorem isGerbeOver_quotientStackToBase
 as `U ⟶ B` is a surjective map of fppf sheaves and any two local points of `U` with the same image
 in `B` become, after an fppf covering, the source and the target of an arrow of `R`. -/
 public theorem isGerbeOver_quotientStackToBase_of_locallyFull
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hsurj : ∀ (T : BigFppfOver C S hS) (b : B.obj.obj (op T)),
@@ -808,7 +810,7 @@ public theorem isGerbeOver_quotientStackToBase_of_locallyFull
 /-- If the structure morphism `U ⟶ B` of the object space is an isomorphism then the structure
 arrow `[U/R] ⟶ B` turns `[U/R]` into a gerbe over `B`. -/
 public theorem isGerbeOver_quotientStackToBase_of_isIso
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (h : IsIso G.objectsToBase.hom) :
     CategoryTheory.IsGerbeOver (BigFppfOver.topology C S hS)
@@ -828,3 +830,4 @@ public theorem isGerbeOver_quotientStackToBase_of_isIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,13 +41,15 @@ numbered statement of the source.
 * [Stacks Project, Tag 09BG](https://stacks.math.columbia.edu/tag/09BG)
 * [Stacks Project, Tag 09BH](https://stacks.math.columbia.edu/tag/09BH)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -66,7 +68,7 @@ omit [IsNoetherianRing Λ]
 scheme a sheaf locally constant of finite type is constant, with finitely generated value, on an
 object of the small étale site whose underlying scheme is irreducible. -/
 theorem exists_irreducible_trivializing_object (Z' : B.Scheme) [IrreducibleSpace Z'.obj]
-    [IsLocallyNoetherian Z'.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian Z'.obj]
     (F : Sheaf (SmallEtale.topology B Z'.obj Z'.property) (ModuleCat.{u + 1} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (SmallEtale.topology B Z'.obj Z'.property) F) :
@@ -96,3 +98,4 @@ theorem exists_irreducible_trivializing_object (Z' : B.Scheme) [IrreducibleSpace
 end AlgebraicGeometry
 
 end
+end Stacks

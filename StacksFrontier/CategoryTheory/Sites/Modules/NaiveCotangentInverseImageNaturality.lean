@@ -76,7 +76,7 @@ section NaiveCotangentZero
 
 universe uu vv ww
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 
 variable {C : Type uu} [Category.{vv} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{max uu vv ww}]
@@ -144,7 +144,7 @@ section InverseImageNaiveCotangentZero
 
 universe u v w u' v' w'
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
 

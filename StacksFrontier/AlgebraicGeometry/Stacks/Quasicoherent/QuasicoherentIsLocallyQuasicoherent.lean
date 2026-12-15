@@ -72,16 +72,18 @@ quasi-coherent module is cartesian:
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 open AffineCategory in
 /-- **A quasi-coherent module on `𝒳_{fppf}` satisfies condition (1) of Stacks 0H0F.** The
@@ -91,7 +93,7 @@ is cartesian over every arrow lying over an étale morphism: the restriction is 
 arrow. -/
 theorem isEtaleCartesian_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsEtaleCartesian B S hS p
       ((PresheafOfModules.pushforward₀ (AffineCategory.inclusion B S hS p) _).obj M.val) := by
   have := isDenseSubsite_inclusion_siteKind B S hS p hp .fppf
@@ -124,3 +126,4 @@ theorem forallQuasicoherentIsLocallyQuasicoherent :
     S hS p hp M.obj M.property
 
 end AlgebraicGeometry.Stack
+end Stacks

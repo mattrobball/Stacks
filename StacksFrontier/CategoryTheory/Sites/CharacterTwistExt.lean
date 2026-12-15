@@ -50,10 +50,11 @@ All names are in the namespace `CategoryTheory`.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
@@ -628,7 +629,7 @@ def characterTwistFunctorCompSelfIso :
 /-- **The twisting functor by a character is an equivalence**, being its own inverse. -/
 def characterTwistEquivalence :
     Sheaf J AddCommGrpCat.{u + 1} ≌ Sheaf J AddCommGrpCat.{u + 1} :=
-  Equivalence.mk (characterTwistFunctor W act χ J) (characterTwistFunctor W act χ J)
+  CategoryTheory.Equivalence.mk (characterTwistFunctor W act χ J) (characterTwistFunctor W act χ J)
     (h.characterTwistFunctorCompSelfIso χ).symm (h.characterTwistFunctorCompSelfIso χ)
 
 /-- The twisting functor by a character is an equivalence. -/
@@ -698,3 +699,4 @@ end Ext
 end CategoryTheory
 
 end
+end Stacks

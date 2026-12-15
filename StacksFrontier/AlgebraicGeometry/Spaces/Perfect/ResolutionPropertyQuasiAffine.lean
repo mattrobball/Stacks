@@ -95,15 +95,17 @@ free universe is carried through `hGUT` and the conclusions below unchanged.
 * [Stacks Project, Tag 03WL](https://stacks.math.columbia.edu/tag/03WL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -128,7 +130,7 @@ theorem isQuasiAffineHom_of_isAffineHom {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   obtain ⟨W, p, q, hsq⟩ := hf Z g
   refine ⟨(BigAffineFppf.inclusion B S hS).obj W, ?_,
     ⟨hsq.isoPullback ≪≫ pullbackSymmetry f g⟩⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)) :=
     W.property
   infer_instance
 
@@ -171,14 +173,14 @@ theorem exists_affine_etale_cover_hasResolutionProperty_of_isQuasiAffineHom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQuasiAffineHom B S hS f.hom)
     (hY : IsQuasiCompactSpace B S hS Y.obj) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsEtale B S hS g ∧
         ∃ (U : BigFppfOver B S hS) (q : U ⟶ V) (p : yoneda.obj U ⟶ X.obj),
           IsPullback p (yoneda.map q) f.hom g ∧
-            _root_.AlgebraicGeometry.HasResolutionProperty
+            AlgebraicGeometry.HasResolutionProperty
               ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨V, g, hVaff, hVsurj, hVet, U, q, p, hsq, -, hUres⟩ :=
     exists_affine_etale_cover_hasResolutionProperty_of_isRelativelyAmple
@@ -190,8 +192,8 @@ theorem exists_affine_etale_cover_hasResolutionProperty_of_isQuasiAffineHom
 /-- **The statement of Stacks 0GUT**, for algebraic spaces over the scheme `S`: a morphism of
 algebraic spaces carrying a relatively ample module whose target is quasi-compact,
 quasi-separated and has the resolution property has a source with the resolution property. -/
-def HasResolutionPropertyOfRelativelyAmple.{v, w} (B : BigFppfSite.{v}) (S : Scheme.{v})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{v})) : Prop :=
+def HasResolutionPropertyOfRelativelyAmple.{v, w} (B : BigFppfSite.{v}) (S : AlgebraicGeometry.Scheme.{v})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{v})) : Prop :=
   ∀ (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y) (L : Modules.{v, v} B S hS X.obj X.property),
     IsRelativelyAmple B S hS f L → IsQuasiCompactSpace B S hS Y.obj →
       IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
@@ -206,7 +208,7 @@ of `X`.
 By Stacks 0GUQ the structure sheaf of `X` is `f`-ample, which is the case `L = 𝒪_X` of
 Stacks 0GUT.  **No `stacks` attribute is carried**: `hGUT` is the statement of Stacks 0GUT,
 which this tree does not prove, so only the reduction is content here. -/
-theorem hasResolutionProperty_of_isQuasiAffineHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_of_isQuasiAffineHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hGUT : HasResolutionPropertyOfRelativelyAmple.{u, m} B S hS hZ)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQuasiAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -221,7 +223,7 @@ of `X`.
 
 An affine morphism is quasi-affine, so this is the previous theorem.  **No `stacks` attribute is
 carried**, for the same reason as there. -/
-theorem hasResolutionProperty_of_isAffineHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_of_isAffineHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hGUT : HasResolutionPropertyOfRelativelyAmple.{u, m} B S hS hZ)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -233,3 +235,4 @@ theorem hasResolutionProperty_of_isAffineHom (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

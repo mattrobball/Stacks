@@ -79,13 +79,15 @@ comes from the input of
 * [Stacks Project, Tag 0EMF](https://stacks.math.columbia.edu/tag/0EMF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Nonzerodivisors are invertible at the generic points of an affine open -/
 
@@ -98,10 +100,10 @@ total ring of fractions of `Γ(Z, V)` by the affine case of Stacks 0EMF, so a no
 becomes a unit there; a unit of a product has unit components, and the component at a generic
 point `y ∈ V` is the germ of `q` at `y`. -/
 @[ega "IV 20.1.3.1" "partial"]
-theorem mem_basicOpen_of_mem_nonZeroDivisors_of_mem_genericPoints {Z : Scheme.{u}}
+theorem mem_basicOpen_of_mem_nonZeroDivisors_of_mem_genericPoints {Z : AlgebraicGeometry.Scheme.{u}}
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints Z ⊆ genericPoints Z)
     (hfinite : ∀ V : Z.Opens, IsCompact (V : Set Z) → (irreducibleComponents V).Finite)
-    {V : Z.Opens} (hV : IsAffineOpen V) {q : Γ(Z, V)} (hq : q ∈ nonZeroDivisors Γ(Z, V))
+    {V : Z.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {q : Γ(Z, V)} (hq : q ∈ nonZeroDivisors Γ(Z, V))
     {y : Z} (hy : y ∈ genericPoints Z) (hyV : y ∈ V) :
     y ∈ Z.basicOpen q := by
   let : ∀ η : {η : genericPoints Z // η.val ∈ V}, Algebra Γ(Z, V) (Z.presheaf.stalk η.val.val) :=
@@ -110,14 +112,14 @@ theorem mem_basicOpen_of_mem_nonZeroDivisors_of_mem_genericPoints {Z : Scheme.{u
   have hunit : IsUnit (algebraMap Γ(Z, V)
       (∀ η : {η : genericPoints Z // η.val ∈ V}, Z.presheaf.stalk η.val.val) q) :=
     IsLocalization.map_units _ (⟨q, hq⟩ : nonZeroDivisors Γ(Z, V))
-  rw [Scheme.mem_basicOpen Z q y hyV]
+  rw [AlgebraicGeometry.Scheme.mem_basicOpen Z q y hyV]
   have h := Pi.isUnit_iff.mp hunit ⟨⟨y, hy⟩, hyV⟩
   rwa [Pi.algebraMap_apply,
     TopCat.Presheaf.stalk_open_algebraMap Z.presheaf (⟨y, hyV⟩ : V)] at h
 
 /-- An open subset of a scheme containing every generic point is dense: the generic points are
 dense by `genericPoints.closure`. -/
-theorem dense_of_genericPoints_subset {Z : Scheme.{u}} {Ω : Z.Opens}
+theorem dense_of_genericPoints_subset {Z : AlgebraicGeometry.Scheme.{u}} {Ω : Z.Opens}
     (h : genericPoints Z ⊆ (Ω : Set Z)) : Dense (Ω : Set Z) :=
   (dense_iff_closure_eq.mpr genericPoints.closure).mono h
 
@@ -129,7 +131,7 @@ attribute [local instance] pointTopology
 
 section Cover
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **A family of Zariski opens covering a Zariski open of a chart induces a covering sieve of
@@ -153,7 +155,7 @@ theorem ofArrows_openChartHomOfLE_mem_topology (A : SmallEtale B S hS F)
   let x' : (Ω : (chartScheme A).Opens).toScheme := x
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hΩ x'.property)
   have hmem : x' ∈ Set.range ((chartScheme A).homOfLE (hle i)) :=
-    ⟨⟨x'.val, hi⟩, Subtype.ext (Scheme.homOfLE_apply (hle i) ⟨x'.val, hi⟩)⟩
+    ⟨⟨x'.val, hi⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (hle i) ⟨x'.val, hi⟩)⟩
   exact ⟨i, hmem⟩
 
 /-- **A sheaf of commutative rings on the small étale site is separated for an arbitrary family
@@ -194,7 +196,7 @@ theorem openChartGlobalSectionsIso_inv_comp (A : SmallEtale B S hS F)
       ((chartScheme A).homOfLE h).appTop := rfl
   have e' : openChartGlobalSectionsIso A O = O.topIso := rfl
   have e'' : openChartGlobalSectionsIso A O' = O'.topIso := rfl
-  rw [e, e', e'', Scheme.homOfLE_appTop, Scheme.Opens.topIso_inv, Scheme.Opens.topIso_inv]
+  rw [e, e', e'', AlgebraicGeometry.Scheme.homOfLE_appTop, AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   change (chartScheme A).presheaf.map (eqToHom O'.ι_image_top).op ≫
       (chartScheme A).presheaf.map
         (homOfLE ((chartScheme A).ι_image_homOfLE_le_ι_image h ⊤)).op =
@@ -209,13 +211,13 @@ end Cover
 
 section Surjective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
 
 /-- The scheme of the chart presenting the schematic locus at the codimension-zero points. -/
-noncomputable abbrev schematicChartScheme : Scheme.{u} :=
+noncomputable abbrev schematicChartScheme : AlgebraicGeometry.Scheme.{u} :=
   chartScheme P.schematicChart
 
 /-- The étale chart of `X` cut out by a Zariski open of
@@ -326,7 +328,7 @@ theorem exists_openSection_of_affineOpen (m : MeromorphicFunction B S hS X.obj X
           m.val (op (schematicOpenChart P Ω)) := by
   obtain ⟨p, q, hq, hpq⟩ := exists_localFraction P hwa hfin m V
   have hDV : (schematicChartScheme P).basicOpen q ≤ V.val :=
-    Scheme.basicOpen_le (schematicChartScheme P) q
+    AlgebraicGeometry.Scheme.basicOpen_le (schematicChartScheme P) q
   have hu : IsUnit (((schematicChartScheme P).presheaf.map (homOfLE hDV).op).hom q) :=
     (schematicChartScheme P).toRingedSpace.isUnit_res_basicOpen q
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hu
@@ -418,7 +420,7 @@ theorem surjective_rationalToMeromorphic :
     obtain ⟨V, hV⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (show y ∈ ⨆ V : (schematicChartScheme P).affineOpens,
           (V : (schematicChartScheme P).Opens) from
-        (iSup_affineOpens_eq_top (schematicChartScheme P)).ge trivial)
+        (AlgebraicGeometry.iSup_affineOpens_eq_top (schematicChartScheme P)).ge trivial)
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨V, hgen V y hy hV⟩
   have hcompat : TopCat.Presheaf.IsCompatible (schematicChartScheme P).sheaf.obj
       (fun V : (schematicChartScheme P).affineOpens => Of V) sf := by
@@ -453,7 +455,7 @@ end Surjective
 
 section Final
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0ENA, the third conclusion.**  Let `X` be an algebraic space over a scheme `S`
 such that (a) every weakly associated point of `X` has codimension `0`, (b) the irreducible
@@ -499,3 +501,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

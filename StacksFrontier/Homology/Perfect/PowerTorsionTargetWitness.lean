@@ -34,9 +34,10 @@ a restatement of the conclusion would have to choose one.
 * [Stacks Project, Lemma 15.90.6 (Tag 0953)](https://stacks.math.columbia.edu/tag/0953)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.Perfect
 
@@ -95,3 +96,4 @@ example (α : koszulTwo ⟶ zmodTwoSingle) :=
 end StacksDraft.Perfect
 
 end
+end Stacks

@@ -31,7 +31,7 @@ that `N` is trivial over `A × A × U`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
   CartesianMonoidalCategory Opposite
-open RingedSpaceModuleAdjunction Stacks.CubeOpenAtUnit
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.CubeOpenAtUnit
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 open scoped CategoryTheory.MonObj
 
@@ -67,7 +67,7 @@ theorem openAtUnitStatement : OpenAtUnitStatement A := by
   intro N hN h₁ h₂ h₃
   have : IsSeparated A.hom := inferInstance
   have hAΓ : IsIso A.hom.appTop := by
-    have h := isIso_globalSections_of_geometricallyIntegral k A.hom
+    have h := AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k A.hom
     exact IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv A.hom.appTop
   set e := unitPt A
   obtain ⟨U, hU, heU, -⟩ := exists_isAffineOpen_mem_and_subset
@@ -186,16 +186,16 @@ faces is trivial over `A × A × U` for an open neighbourhood `U` of the unit of
 theorem exists_isTrivial_pullback_cubeProj₃_of_isTrivial_faces
     (N : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace))
     (hN : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N)
-    (h₁ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N)
+    (h₁ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
       (pullbackOver (cubeFace₁ A) N))
-    (h₂ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+    (h₂ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
       (pullbackOver (cubeFace₂ A) N))
-    (h₃ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+    (h₃ : Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
       (pullbackOver (cubeFace₃ A) N)) :
     ∃ U : A.left.Opens, η[A].left (IsLocalRing.closedPoint k) ∈ U ∧
-      Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left U.ι).presheaf
-        (pullback (cubeProj₃ A).left U.ι).ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left U.ι).presheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left U.ι))
         ((modulePullback (pullback.fst (cubeProj₃ A).left U.ι).toLRSHom.toShHom).obj N) :=
   openAtUnitStatement A N hN h₁ h₂ h₃
 

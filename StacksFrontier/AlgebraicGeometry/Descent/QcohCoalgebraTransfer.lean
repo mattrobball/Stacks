@@ -125,14 +125,14 @@ theorem bijective_toDescentData_map_specMap_of_isPushout {P : CommRingCat.{u}} {
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     {ι : Type t} [Unique ι] (M N : (Spec R).Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    Function.Bijective ((modulePullbackPseudofunctor.toDescentData
+    Function.Bijective ((AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
       (fun _ : ι ↦ Spec.map φ)).map : (M ⟶ N) → _) := by
-  have hq : ((modulePullbackPseudofunctor.map
+  have hq : ((AlgebraicGeometry.modulePullbackPseudofunctor.map
       (Spec.map φ).op.toLoc).toFunctor.obj N).IsQuasicoherent :=
     isQuasicoherent_pullback_specMap φ N
   have hiso := AlgebraicGeometry.ModuleDescentBaseChange.isIso_descentBaseChange_specMap hpc hp
-    ((modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj N)
-  exact Pseudofunctor.bijective_toDescentData_map_of_bijective_comparison_map
+    ((AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj N)
+  exact CategoryTheory.Pseudofunctor.bijective_toDescentData_map_of_bijective_comparison_map
     (AlgebraicGeometry.ModuleDescentBaseChange.specChosenPullback hpc)
     (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ))
     (Scheme.Modules.pullbackPushforwardAdjunction
@@ -144,7 +144,7 @@ and quasi-coherent modules `M`, `N` on `Spec R`, pulling a morphism `M ⟶ N` ba
 bijection onto the morphisms of the associated descent data. -/
 theorem bijective_toDescentData_map_specMap (hφ : φ.hom.FaithfullyFlat) {ι : Type t} [Unique ι]
     (M N : (Spec R).Modules) [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    Function.Bijective ((modulePullbackPseudofunctor.toDescentData
+    Function.Bijective ((AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
       (fun _ : ι ↦ Spec.map φ)).map : (M ⟶ N) → _) := by
   let _ : Algebra R S := φ.hom.toAlgebra
   have hpc : IsPushout φ φ

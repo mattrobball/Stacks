@@ -112,22 +112,24 @@ is closed and its composite with the projection is the given morphism on the nos
 * [The Stacks Project, Lemma 37.62.20 (069P)](https://stacks.math.columbia.edu/tag/069P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 069G without its hypothesis -/
 
 /-- **Stacks 069G**, unconditionally: an immersion over `S` of an open of the source of a local
 complete intersection morphism into a scheme smooth over `S` is Koszul-regular. -/
 @[stacks 069G, sga "6 VIII 1.2"]
-theorem isKoszulRegularImmersion_of_koszul {X S P : Scheme.{u}} (f : X ⟶ S) (π : P ⟶ S)
-    [Smooth π] (U : X.Opens) (i : U.toScheme ⟶ P) [IsImmersion i]
+theorem isKoszulRegularImmersion_of_koszul {X S P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (π : P ⟶ S)
+    [AlgebraicGeometry.Smooth π] (U : X.Opens) (i : U.toScheme ⟶ P) [AlgebraicGeometry.IsImmersion i]
     (hf : IsLocalCompleteIntersectionMorphism f) (hi : U.ι ≫ f = i ≫ π) :
     IsKoszulRegularImmersion i :=
   isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism koszulRegularCompSmooth f π U i
@@ -135,30 +137,30 @@ theorem isKoszulRegularImmersion_of_koszul {X S P : Scheme.{u}} (f : X ⟶ S) (�
 
 /-- A Koszul morphism factored as an immersion followed by a smooth morphism has Koszul-regular
 immersion part. This is Stacks 069G read at the whole source rather than at an open of it. -/
-theorem isKoszulRegularImmersion_of_koszul_comp_smooth {Z W Y : Scheme.{u}} (k : Z ⟶ W)
-    (π : W ⟶ Y) [IsImmersion k] [Smooth π]
+theorem isKoszulRegularImmersion_of_koszul_comp_smooth {Z W Y : AlgebraicGeometry.Scheme.{u}} (k : Z ⟶ W)
+    (π : W ⟶ Y) [AlgebraicGeometry.IsImmersion k] [AlgebraicGeometry.Smooth π]
     (hk : IsLocalCompleteIntersectionMorphism (k ≫ π)) : IsKoszulRegularImmersion k := by
   have htop : IsKoszulRegularImmersion ((⊤ : Z.Opens).ι ≫ k) :=
     isKoszulRegularImmersion_of_koszul (k ≫ π) π ⊤ ((⊤ : Z.Opens).ι ≫ k) hk
       (by simp only [Category.assoc])
-  have h := Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp (Scheme.topIso Z).inv
+  have h := Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp (AlgebraicGeometry.Scheme.topIso Z).inv
     ((⊤ : Z.Opens).ι ≫ k)
-    (isKoszulRegularImmersion_of_isOpenImmersion (Scheme.topIso Z).inv) htop
-  simpa only [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp] using h
+    (isKoszulRegularImmersion_of_isOpenImmersion (AlgebraicGeometry.Scheme.topIso Z).inv) htop
+  simpa only [← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp] using h
 
 /-! ### Charts into a relative affine space -/
 
 /-- A morphism of affine schemes locally of finite presentation is a closed immersion into a
 finite-dimensional relative affine space over its target, followed by the projection. -/
 @[sga "6 VIII 1.1" "more general"]
-theorem exists_closedImmersion_affineSpace_of_lfp {T V : Scheme.{u}} (g : T ⟶ V) [IsAffine T]
-    [IsAffine V] [LocallyOfFinitePresentation g] :
-    ∃ n : ℕ, ∃ h : T ⟶ AffineSpace (ULift.{u} (Fin n)) V,
-      IsClosedImmersion h ∧
-        h ≫ (AffineSpace (ULift.{u} (Fin n)) V ↘ V) = g := by
+theorem exists_closedImmersion_affineSpace_of_lfp {T V : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ V) [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.LocallyOfFinitePresentation g] :
+    ∃ n : ℕ, ∃ h : T ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V,
+      AlgebraicGeometry.IsClosedImmersion h ∧
+        h ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V ↘ V) = g := by
   let φ := (g.appTop).hom
   let _ : Algebra (↑(Γ(V, ⊤))) (↑(Γ(T, ⊤))) := φ.toAlgebra
-  have hfp : φ.FinitePresentation := Scheme.Hom.finitePresentation_appTop g
+  have hfp : φ.FinitePresentation := AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g
   have hft : RingHom.FiniteType φ := RingHom.FiniteType.of_finitePresentation hfp
   let _ : Algebra.FiniteType (↑(Γ(V, ⊤))) (↑(Γ(T, ⊤))) := hft
   obtain ⟨n, p, hp⟩ :=
@@ -178,58 +180,58 @@ theorem exists_closedImmersion_affineSpace_of_lfp {T V : Scheme.{u}} (g : T ⟶ 
     exact hy
   let η : CommRingCat.of (MvPolynomial (ULift.{u} (Fin n)) R) ⟶ CommRingCat.of A :=
     CommRingCat.ofHom p'.toRingHom
-  let h : T ⟶ AffineSpace (ULift.{u} (Fin n)) V :=
-    T.isoSpec.hom ≫ Spec.map η ≫ (AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
-      AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv
-  let _ : IsClosedImmersion (Spec.map η) := IsClosedImmersion.spec_of_surjective η hp'
-  let _ : IsIso (AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv) := by
-    change IsIso ((AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).map V.isoSpec.inv)
+  let h : T ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V :=
+    T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map η ≫ (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
+      AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv
+  let _ : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map η) := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective η hp'
+  let _ : IsIso (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv) := by
+    change IsIso ((AlgebraicGeometry.AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).map V.isoSpec.inv)
     infer_instance
-  have hh : IsClosedImmersion h := by
+  have hh : AlgebraicGeometry.IsClosedImmersion h := by
     dsimp only [h]
     infer_instance
   have hcoeff : CommRingCat.ofHom
       (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin n)) R) ≫ η = CommRingCat.ofHom φ := by
     ext r
     exact p'.commutes r
-  have hbase : h ≫ (AffineSpace (ULift.{u} (Fin n)) V ↘ V) = g := by
+  have hbase : h ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V ↘ V) = g := by
     dsimp only [h]
     calc
-      T.isoSpec.hom ≫ Spec.map η ≫ (AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
-          AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv ≫
-            (AffineSpace (ULift.{u} (Fin n)) V ↘ V) =
-        T.isoSpec.hom ≫ Spec.map η ≫ (AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
-          (AffineSpace (ULift.{u} (Fin n)) (Spec R) ↘ Spec R) ≫ V.isoSpec.inv := by
-            simp only [AffineSpace.map_over]
-      _ = T.isoSpec.hom ≫ Spec.map η ≫
-          ((AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
-            (AffineSpace (ULift.{u} (Fin n)) (Spec R) ↘ Spec R)) ≫ V.isoSpec.inv := by
+      T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map η ≫ (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
+          AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) V.isoSpec.inv ≫
+            (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V ↘ V) =
+        T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map η ≫ (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
+          (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (AlgebraicGeometry.Spec R) ↘ AlgebraicGeometry.Spec R) ≫ V.isoSpec.inv := by
+            simp only [AlgebraicGeometry.AffineSpace.map_over]
+      _ = T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map η ≫
+          ((AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin n)) R).inv ≫
+            (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (AlgebraicGeometry.Spec R) ↘ AlgebraicGeometry.Spec R)) ≫ V.isoSpec.inv := by
             simp only [Category.assoc]
-      _ = T.isoSpec.hom ≫ Spec.map η ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C) ≫
-          V.isoSpec.inv := by rw [AffineSpace.SpecIso_inv_over]
-      _ = T.isoSpec.hom ≫ Spec.map
+      _ = T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map η ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) ≫
+          V.isoSpec.inv := by rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_over]
+      _ = T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin n)) R) ≫ η) ≫
           V.isoSpec.inv := by
-            have hs := (Spec.map_comp
+            have hs := (AlgebraicGeometry.Spec.map_comp
               (CommRingCat.ofHom
                 (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin n)) R)) η).symm
             simpa only [Category.assoc] using
               congrArg (fun k => T.isoSpec.hom ≫ k ≫ V.isoSpec.inv) hs
-      _ = T.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ V.isoSpec.inv := by rw [hcoeff]
+      _ = T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ V.isoSpec.inv := by rw [hcoeff]
       _ = g := by
             have hphi : CommRingCat.ofHom φ = g.appTop := by ext; rfl
             rw [hphi]
-            change T.toSpecΓ ≫ Spec.map g.appTop ≫ V.isoSpec.inv = g
+            change T.toSpecΓ ≫ AlgebraicGeometry.Spec.map g.appTop ≫ V.isoSpec.inv = g
             calc
               _ = (g ≫ V.toSpecΓ) ≫ V.isoSpec.inv := by
                 exact (congrArg (fun k => k ≫ V.isoSpec.inv)
-                  (Scheme.toSpecΓ_naturality g)).symm
-              _ = g := by simp [Scheme.isoSpec]
+                  (AlgebraicGeometry.Scheme.toSpecΓ_naturality g)).symm
+              _ = g := by simp [AlgebraicGeometry.Scheme.isoSpec]
   exact ⟨n, h, hh, hbase⟩
 
 /-- An open immersion of schemes is a local complete intersection morphism, being Koszul-regular
 into its target. -/
-private theorem koszul_of_isOpenImmersion' {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] :
+private theorem koszul_of_isOpenImmersion' {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] :
     IsLocalCompleteIntersectionMorphism j := by
   intro x
   refine ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType j x, ⊤, by simp, X,
@@ -242,62 +244,62 @@ smooth `π : P ⟶ Y` makes `k ≫ q ≫ π` Koszul admits a closed immersion in
 space over `P` which is Koszul-regular, through which `q` factors, and for which `k` followed by
 it is Koszul-regular as well. -/
 @[sga "6 VIII 1.1" "more general"]
-theorem exists_koszulRegular_ambient_factorization {Z W P Y : Scheme.{u}} [IsAffine W]
-    [IsAffine P] (k : Z ⟶ W) [IsClosedImmersion k] (q : W ⟶ P) (π : P ⟶ Y) [Smooth π]
+theorem exists_koszulRegular_ambient_factorization {Z W P Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
+    [AlgebraicGeometry.IsAffine P] (k : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion k] (q : W ⟶ P) (π : P ⟶ Y) [AlgebraicGeometry.Smooth π]
     (hq : IsLocalCompleteIntersectionMorphism q)
     (hk : IsLocalCompleteIntersectionMorphism (k ≫ q ≫ π)) :
-    ∃ (m : ℕ) (j : W ⟶ AffineSpace (ULift.{u} (Fin m)) P) (_ : IsClosedImmersion j),
-      j ≫ (AffineSpace (ULift.{u} (Fin m)) P ↘ P) = q ∧
-      LocallyOfFinitePresentation j ∧
+    ∃ (m : ℕ) (j : W ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P) (_ : AlgebraicGeometry.IsClosedImmersion j),
+      j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) = q ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation j ∧
       IsKoszulRegularImmersion j ∧ IsKoszulRegularImmersion (k ≫ j) := by
-  have : LocallyOfFinitePresentation q :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q :=
     locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hq
   obtain ⟨m, j, hj, hbase⟩ := exists_closedImmersion_affineSpace_of_lfp q
-  let _ : IsClosedImmersion j := hj
-  have hρ : Smooth (AffineSpace (ULift.{u} (Fin m)) P ↘ P) := smooth_affineSpace_over _ _
+  let _ : AlgebraicGeometry.IsClosedImmersion j := hj
+  have hρ : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) := smooth_affineSpace_over _ _
   have hjq : IsLocalCompleteIntersectionMorphism
-      (j ≫ (AffineSpace (ULift.{u} (Fin m)) P ↘ P)) := by rw [hbase]; exact hq
+      (j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P)) := by rw [hbase]; exact hq
   have hjlci := isLocalCompleteIntersectionMorphism_of_comp_of_smooth j
-    (AffineSpace (ULift.{u} (Fin m)) P ↘ P) hjq
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) hjq
   refine ⟨m, j, hj, hbase,
     locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hjlci,
     isKoszulRegularImmersion_of_koszul_comp_smooth j
-      (AffineSpace (ULift.{u} (Fin m)) P ↘ P) hjq, ?_⟩
+      (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) hjq, ?_⟩
   apply isKoszulRegularImmersion_of_koszul_comp_smooth (k ≫ j)
-    ((AffineSpace (ULift.{u} (Fin m)) P ↘ P) ≫ π)
+    ((AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) ≫ π)
   change IsLocalCompleteIntersectionMorphism
-    (k ≫ j ≫ (AffineSpace (ULift.{u} (Fin m)) P ↘ P) ≫ π)
-  rw [← Category.assoc j (AffineSpace (ULift.{u} (Fin m)) P ↘ P) π, hbase]
+    (k ≫ j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) ≫ π)
+  rw [← Category.assoc j (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) P ↘ P) π, hbase]
   exact hk
 
 /-- A morphism of affine schemes locally of finite presentation which is a Koszul-regular closed
 immersion into a relative affine space over its target is a local complete intersection
 morphism. -/
 theorem isLocalCompleteIntersectionMorphism_of_koszulRegular_affineImmersion
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (n : ℕ)
-    (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) Y) [IsClosedImmersion i]
-    (hbase : i ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) = f)
-    [LocallyOfFiniteType f] (hreg : IsKoszulRegularImmersion i) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (n : ℕ)
+    (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y) [AlgebraicGeometry.IsClosedImmersion i]
+    (hbase : i ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) = f)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hreg : IsKoszulRegularImmersion i) :
     IsLocalCompleteIntersectionMorphism f := by
   intro x
-  have : Smooth (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) := smooth_affineSpace_over _ _
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) := smooth_affineSpace_over _ _
   have hreg' : IsKoszulRegularImmersion ((⊤ : X.Opens).ι ≫ i) :=
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp (⊤ : X.Opens).ι i
       (isKoszulRegularImmersion_of_isOpenImmersion (⊤ : X.Opens).ι) hreg
   refine ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType f x, ⊤, by simp,
-    AffineSpace (ULift.{u} (Fin n)) Y, (⊤ : X.Opens).ι ≫ i,
-    (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y), inferInstance, hreg', inferInstance, ?_⟩
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y, (⊤ : X.Opens).ι ≫ i,
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y), inferInstance, hreg', inferInstance, ?_⟩
   rw [Category.assoc, hbase]
 
 /-! ### Reading Koszul-regularity off a flat cover of the image -/
 
 /-- An immersion is Koszul-regular as soon as its base changes along the members of an fpqc
 covering are quasi-compact Koszul-regular immersions. -/
-private theorem isKoszulRegularImmersion_of_forall_pullbackSnd {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsImmersion f] {R : Presieve Y} (hR : R ∈ Scheme.fpqcPrecoverage Y)
-    (h : ∀ {U : Scheme.{u}} {g : U ⟶ Y} [HasPullback f g], R g →
-      (∃ hs : IsImmersion (pullback.snd f g), @IsKoszulRegularImmersion _ _ _ hs) ∧
-        QuasiCompact (pullback.snd f g)) :
+private theorem isKoszulRegularImmersion_of_forall_pullbackSnd {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsImmersion f] {R : Presieve Y} (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y)
+    (h : ∀ {U : AlgebraicGeometry.Scheme.{u}} {g : U ⟶ Y} [HasPullback f g], R g →
+      (∃ hs : AlgebraicGeometry.IsImmersion (pullback.snd f g), @IsKoszulRegularImmersion _ _ _ hs) ∧
+        AlgebraicGeometry.QuasiCompact (pullback.snd f g)) :
     IsKoszulRegularImmersion f :=
   (isLocalAtTarget_koszulRegularImmersion_inf_quasiCompact_fpqc.of_forall_pullbackSnd
     (f := f) hR fun hg => h hg).1.2
@@ -305,20 +307,20 @@ private theorem isKoszulRegularImmersion_of_forall_pullbackSnd {X Y : Scheme.{u}
 /-- **Stacks 0694 in the form the descent uses.** A closed immersion is Koszul-regular as soon
 as, for a family of flat morphisms locally of finite presentation whose images cover the closed
 subscheme, every base change of it along a member of the family is Koszul-regular. -/
-theorem isKoszulRegularImmersion_of_flat_covers_image {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] {ι : Type u} (Y : ι → Scheme.{u}) (q : ∀ j, Y j ⟶ X)
-    (hflat : ∀ j, Flat (q j)) (hlfp : ∀ j, LocallyOfFinitePresentation (q j))
+theorem isKoszulRegularImmersion_of_flat_covers_image {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) (q : ∀ j, Y j ⟶ X)
+    (hflat : ∀ j, AlgebraicGeometry.Flat (q j)) (hlfp : ∀ j, AlgebraicGeometry.LocallyOfFinitePresentation (q j))
     (hcover : ∀ z : Z, ∃ j, i.base z ∈ Set.range (q j).base)
     (hreg : ∀ j, IsKoszulRegularImmersion (pullback.snd i (q j))) :
     IsKoszulRegularImmersion i := by
   classical
   let U : X.Opens := ⟨(Set.range i.base)ᶜ, i.isClosedEmbedding.isClosed_range.isOpen_compl⟩
-  let V : Option ι → Scheme.{u} := fun j => j.elim U.toScheme Y
+  let V : Option ι → AlgebraicGeometry.Scheme.{u} := fun j => j.elim U.toScheme Y
   let p : ∀ j, V j ⟶ X := fun j => match j with
     | none => U.ι
     | some j => q j
-  have hcov : Presieve.ofArrows V p ∈ Scheme.fppfPrecoverage X := by
-    apply (Scheme.ofArrows_mem_precoverage_iff _).mpr
+  have hcov : Presieve.ofArrows V p ∈ AlgebraicGeometry.Scheme.fppfPrecoverage X := by
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
     constructor
     · intro x
       by_cases hx : x ∈ Set.range i.base
@@ -328,17 +330,17 @@ theorem isKoszulRegularImmersion_of_flat_covers_image {Z X : Scheme.{u}} (i : Z 
       · exact ⟨none, ⟨⟨x, hx⟩, rfl⟩⟩
     · intro j
       cases j with
-      | none => exact ⟨inferInstanceAs (Flat U.ι),
-          inferInstanceAs (LocallyOfFinitePresentation U.ι)⟩
+      | none => exact ⟨inferInstanceAs (AlgebraicGeometry.Flat U.ι),
+          inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation U.ι)⟩
       | some j => exact ⟨hflat j, hlfp j⟩
   refine isKoszulRegularImmersion_of_forall_pullbackSnd i
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hcov) ?_
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hcov) ?_
   rintro _ _ _ ⟨j⟩
   cases j with
   | some j => exact ⟨⟨inferInstance, hreg j⟩, inferInstance⟩
   | none =>
-    have : IsEmpty ↑(pullback i U.ι) := by
-      apply Scheme.isEmpty_pullback
+    have : IsEmpty ↑(Limits.pullback i U.ι) := by
+      apply AlgebraicGeometry.Scheme.isEmpty_pullback
       rw [Set.disjoint_left]
       intro x hx hy
       obtain ⟨y, rfl⟩ := hy
@@ -502,32 +504,32 @@ change of `i` along `q`, and let `j : W ⟶ T` be a closed immersion with `j ≫
 This is the whole of the splitting of the conormal sequence of Stacks 062S for this square:
 feeding `J ⊓ I ≤ I * J ⊔ J ^ 2` to `AlgebraicGeometry.exists_conormal_retraction_of_inf_le`
 produces the retraction of its left-hand map on global sections. -/
-theorem inf_map_eq_mul_ker_appTop_of_flat {Z W X P T : Scheme.{u}} [IsAffine P] [IsAffine W]
-    [IsAffine T] (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W) [IsClosedImmersion k]
-    (s : Z ⟶ X) (q : W ⟶ P) [Flat q] (hsq : IsPullback k s q i) (j : W ⟶ T)
-    [IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
+theorem inf_map_eq_mul_ker_appTop_of_flat {Z W X P T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine W]
+    [AlgebraicGeometry.IsAffine T] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion k]
+    (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q] (hsq : IsPullback k s q i) (j : W ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
     RingHom.ker (k ≫ j).appTop.hom =
         (RingHom.ker i.appTop.hom).map ρ.appTop.hom ⊔ RingHom.ker j.appTop.hom ∧
       RingHom.ker j.appTop.hom ⊓ (RingHom.ker i.appTop.hom).map ρ.appTop.hom =
         (RingHom.ker i.appTop.hom).map ρ.appTop.hom * RingHom.ker j.appTop.hom := by
-  have : IsAffine X := (IsClosedImmersion.isAffine_surjective_of_isAffine i).1
+  have : AlgebraicGeometry.IsAffine X := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).1
   set I₀ := RingHom.ker i.appTop.hom with hI₀
   set I := I₀.map ρ.appTop.hom with hI
   set J := RingHom.ker j.appTop.hom with hJ
   have hker : RingHom.ker (k ≫ j).appTop.hom = I ⊔ J := by
     have hk := ker_eq_map_of_isPushout i.appTop q.appTop s.appTop k.appTop
-      (isPushout_appTop_of_isPullback hsq).flip
-      (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
-    rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker, hk]
-    rw [← hbase, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← Ideal.map_map]
+      (AlgebraicGeometry.isPushout_appTop_of_isPullback hsq).flip
+      (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker, hk]
+    rw [← hbase, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← Ideal.map_map]
     exact Ideal.comap_map_of_surjective j.appTop.hom
-      (IsClosedImmersion.isAffine_surjective_of_isAffine j).2 I
+      (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2 I
   refine ⟨hker, ?_⟩
   have hf : (j.appTop.hom.comp ρ.appTop.hom).Flat := by
     have hh : (j ≫ ρ).appTop.hom.Flat := by rw [hbase]; exact q.flat_appTop
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hh
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hh
   exact ideal_inf_map_eq_mul_of_flat ρ.appTop.hom j.appTop.hom
-    (IsClosedImmersion.isAffine_surjective_of_isAffine j).2 hf I₀
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2 hf I₀
 
 /-! ### Koszul-regularity of a flat base change -/
 
@@ -553,9 +555,9 @@ theorem mem_smul_of_mem_smul_sup {R : Type*} [CommRing R] {m I J : Ideal R}
 
 /-- The germ at a point of an affine scheme is a flat ring map, being a localization of the ring
 of global sections at the prime of that point. -/
-private theorem flat_germ_top {X : Scheme.{u}} [IsAffine X] (x : X) :
+private theorem flat_germ_top {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (x : X) :
     (X.presheaf.germ (⊤ : X.Opens) x trivial).hom.Flat := by
-  have hU : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens) := AlgebraicGeometry.isAffineOpen_top X
   let _ : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
     X.presheaf.algebra_section_stalk (U := (⊤ : X.Opens)) ⟨x, trivial⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, trivial⟩).asIdeal :=
@@ -567,17 +569,17 @@ private theorem flat_germ_top {X : Scheme.{u}} [IsAffine X] (x : X) :
 /-- **The stalk of the defining ideal sheaf of a closed immersion of affine schemes.** It is the
 extension along the germ of the ideal cut out on global sections, the stalk map being the
 localization of the map on global sections at the prime of the point. -/
-theorem stalkIdeal_eq_map_germ_top {A B : Scheme.{u}} [IsAffine A] [IsAffine B] (f : A ⟶ B)
-    [IsClosedImmersion f] (a : A) {b : B} (hb : f a = b) :
+theorem stalkIdeal_eq_map_germ_top {A B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine B] (f : A ⟶ B)
+    [AlgebraicGeometry.IsClosedImmersion f] (a : A) {b : B} (hb : f a = b) :
     Stacks.RingedSpace.stalkIdeal (X := B.toLocallyRingedSpace) (definingIdealOfHom f) b =
       (RingHom.ker f.appTop.hom).map (B.presheaf.germ (⊤ : B.Opens) b trivial).hom := by
   subst hb
-  have happ : f.appLE (⊤ : B.Opens) (⊤ : A.Opens) le_top = f.appTop := Scheme.Hom.appLE_eq_app f
+  have happ : f.appLE (⊤ : B.Opens) (⊤ : A.Opens) le_top = f.appTop := AlgebraicGeometry.Scheme.Hom.appLE_eq_app f
   have hsurj : Function.Surjective (f.appLE (⊤ : B.Opens) (⊤ : A.Opens) le_top).hom := by
     rw [happ]
-    exact (IsClosedImmersion.isAffine_surjective_of_isAffine f).2
+    exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine f).2
   rw [stalkIdeal_definingIdealOfHom_eq_ker f a,
-    Stacks.Flatness.ker_stalkMap_eq_map_germ f (isAffineOpen_top B) (isAffineOpen_top A)
+    Stacks.Flatness.ker_stalkMap_eq_map_germ f (AlgebraicGeometry.isAffineOpen_top B) (AlgebraicGeometry.isAffineOpen_top A)
       le_top trivial trivial hsurj, happ]
 
 /-- **The conormal input of Stacks 068Z for the squares the proof of Stacks 069P produces,
@@ -597,14 +599,14 @@ the germ of `q` — says that the two extended ideals meet in their product ther
 extended from `P` is contained in the maximal ideal because it is contained in the ideal of
 `k ≫ j`, so `AlgebraicGeometry.mem_smul_of_mem_smul_sup` applies and
 `Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_comp_of_mem_smul_stalkIdeal` concludes. -/
-theorem isKoszulRegularImmersion_of_flat_pullback {Z W X P T : Scheme.{u}} [IsAffine P]
-    [IsAffine W] [IsAffine T] (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W)
-    [IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [Flat q] (hsq : IsPullback k s q i)
-    (j : W ⟶ T) [IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q)
+theorem isKoszulRegularImmersion_of_flat_pullback {Z W X P T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P]
+    [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine T] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q] (hsq : IsPullback k s q i)
+    (j : W ⟶ T) [AlgebraicGeometry.IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q)
     (hj : IsKoszulRegularImmersion j) (hkj : IsKoszulRegularImmersion (k ≫ j)) :
     IsKoszulRegularImmersion k := by
   obtain ⟨hker, -⟩ := inf_map_eq_mul_ker_appTop_of_flat i k s q hsq j ρ hbase
-  have hZ : IsAffine Z := (IsClosedImmersion.isAffine_surjective_of_isAffine (k ≫ j)).1
+  have hZ : AlgebraicGeometry.IsAffine Z := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (k ≫ j)).1
   refine Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_comp_of_mem_smul_stalkIdeal k j
     (fun z a ha hsmul => ?_) hj hkj
   have hpt : (k ≫ j) z = j (k z) := rfl
@@ -626,11 +628,11 @@ theorem isKoszulRegularImmersion_of_flat_pullback {Z W X P T : Scheme.{u}} [IsAf
       = (W.presheaf.germ (⊤ : W.Opens) (k z) trivial).hom.comp q.appTop.hom := by
     ext g
     change (j.stalkMap (k z)).hom (γ (ρ.appTop.hom g)) = _
-    rw [hγ, Scheme.Hom.germ_stalkMap_apply j (⊤ : T.Opens) (k z) trivial (ρ.appTop g)]
+    rw [hγ, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply j (⊤ : T.Opens) (k z) trivial (ρ.appTop g)]
     change (W.presheaf.germ (j ⁻¹ᵁ (⊤ : T.Opens)) (k z) trivial).hom
       (j.appTop.hom (ρ.appTop.hom g)) = _
     rw [show j.appTop.hom (ρ.appTop.hom g) = q.appTop.hom g from by
-      rw [← hbase, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]; rfl]
+      rw [← hbase, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]; rfl]
     rfl
   have hflat : ((j.stalkMap (k z)).hom.comp (γ.comp ρ.appTop.hom)).Flat := by
     rw [hcomp]
@@ -646,7 +648,7 @@ theorem isKoszulRegularImmersion_of_flat_pullback {Z W X P T : Scheme.{u}} [IsAf
 
 /-- Restriction of sections along an endomorphism of an open is the identity: the only morphism
 of opens from an open to itself is the identity. -/
-private theorem val_map_eq_self {Z : Scheme.{u}} (M : Z.Modules) {U : Z.Opens}
+private theorem val_map_eq_self {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) {U : Z.Opens}
     (f : op U ⟶ op U) (x : M.val.obj (op U)) : (M.val.map f).hom x = x := by
   rw [show f = 𝟙 (op U) from Subsingleton.elim _ _, PresheafOfModules.map_id]
   rfl
@@ -655,32 +657,32 @@ private theorem val_map_eq_self {Z : Scheme.{u}} (M : Z.Modules) {U : Z.Opens}
 the affine computation of Stacks 01R3 part (2) asks for: the scheme-theoretic intersection of
 the source with the whole of the target is the spectrum of the quotient by that kernel. -/
 private theorem exists_affine_quotient_presentation
-    {Z X : Scheme.{u}} [IsAffine X] (j : Z ⟶ X) [IsClosedImmersion j]
+    {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (j : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion j]
     (J : Ideal Γ(X, ⊤)) (hJ : J = RingHom.ker j.appTop.hom) :
-    ∃ e : pullback j (⊤ : X.Opens).ι ≅ Spec (.of (Γ(X, ⊤) ⧸ J)),
-      pullback.snd j (⊤ : X.Opens).ι ≫ (isAffineOpen_top X).isoSpec.hom =
-        e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) := by
+    ∃ e : Limits.pullback j (⊤ : X.Opens).ι ≅ AlgebraicGeometry.Spec (.of (Γ(X, ⊤) ⧸ J)),
+      pullback.snd j (⊤ : X.Opens).ι ≫ (AlgebraicGeometry.isAffineOpen_top X).isoSpec.hom =
+        e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) := by
   subst hJ
-  have : IsAffine Z := (IsClosedImmersion.isAffine_surjective_of_isAffine j).1
+  have : AlgebraicGeometry.IsAffine Z := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).1
   let er := RingHom.quotientKerEquivOfSurjective
-    (IsClosedImmersion.isAffine_surjective_of_isAffine j).2
-  let e : Z ≅ Spec (.of (Γ(X, ⊤) ⧸ RingHom.ker j.appTop.hom)) :=
-    Z.isoSpec ≪≫ Scheme.Spec.mapIso er.toCommRingCatIso.op
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2
+  let e : Z ≅ AlgebraicGeometry.Spec (.of (Γ(X, ⊤) ⧸ RingHom.ker j.appTop.hom)) :=
+    Z.isoSpec ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso er.toCommRingCatIso.op
   have : IsIso (⊤ : X.Opens).ι := by
-    change IsIso (Scheme.topIso X).hom
+    change IsIso (AlgebraicGeometry.Scheme.topIso X).hom
     infer_instance
   refine ⟨asIso (pullback.fst j (⊤ : X.Opens).ι) ≪≫ e, ?_⟩
-  have ht : (isAffineOpen_top X).isoSpec.hom = (⊤ : X.Opens).ι ≫ X.isoSpec.hom := by
-    apply (cancel_epi (isAffineOpen_top X).isoSpec.inv).mp
-    simp only [Iso.inv_hom_id, ← Category.assoc, IsAffineOpen.isoSpec_inv_ι,
-      IsAffineOpen.fromSpec_top]
+  have ht : (AlgebraicGeometry.isAffineOpen_top X).isoSpec.hom = (⊤ : X.Opens).ι ≫ X.isoSpec.hom := by
+    apply (cancel_epi (AlgebraicGeometry.isAffineOpen_top X).isoSpec.inv).mp
+    simp only [Iso.inv_hom_id, ← Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι,
+      AlgebraicGeometry.IsAffineOpen.fromSpec_top]
   rw [ht, ← Category.assoc, ← pullback.condition]
   simp only [Iso.trans_hom, asIso_hom, Category.assoc]
   congr 1
   dsimp [e]
-  rw [Category.assoc, ← Scheme.isoSpec_hom_naturality]
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
   congr 1
-  rw [← Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- **The transversality of two ideals retracts the left-hand map of the conormal sequence.**
@@ -701,24 +703,24 @@ on the generators `J.toCotangent a`, and two morphisms out of a quasi-coherent s
 scheme agreeing on global sections are equal. -/
 @[sga "6 VIII 1.3" "(iii)"]
 private theorem conormal_retraction_of_ideal_intersection
-    {Z W T : Scheme.{u}} [IsAffine T] (k : Z ⟶ W) (j : W ⟶ T)
-    [IsClosedImmersion k] [IsClosedImmersion j]
+    {Z W T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (k : Z ⟶ W) (j : W ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion k] [AlgebraicGeometry.IsClosedImmersion j]
     (I J : Ideal Γ(T, ⊤)) (hIJ : J ⊓ I ≤ I * J ⊔ J ^ 2)
     (hker : I ⊔ J ≤ RingHom.ker (k ≫ j).appTop.hom)
-    (eJ : pullback j (⊤ : T.Opens).ι ≅ Spec (.of (Γ(T, ⊤) ⧸ J)))
-    (heJ : pullback.snd j (⊤ : T.Opens).ι ≫ (isAffineOpen_top T).isoSpec.hom =
-      eJ.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
-    (eK : pullback (k ≫ j) (⊤ : T.Opens).ι ≅ Spec (.of (Γ(T, ⊤) ⧸ (I ⊔ J))))
-    (heK : pullback.snd (k ≫ j) (⊤ : T.Opens).ι ≫ (isAffineOpen_top T).isoSpec.hom =
-      eK.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ⊔ J)))) :
+    (eJ : Limits.pullback j (⊤ : T.Opens).ι ≅ AlgebraicGeometry.Spec (.of (Γ(T, ⊤) ⧸ J)))
+    (heJ : pullback.snd j (⊤ : T.Opens).ι ≫ (AlgebraicGeometry.isAffineOpen_top T).isoSpec.hom =
+      eJ.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+    (eK : Limits.pullback (k ≫ j) (⊤ : T.Opens).ι ≅ AlgebraicGeometry.Spec (.of (Γ(T, ⊤) ⧸ (I ⊔ J))))
+    (heK : pullback.snd (k ≫ j) (⊤ : T.Opens).ι ≫ (AlgebraicGeometry.isAffineOpen_top T).isoSpec.hom =
+      eK.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ⊔ J)))) :
     ∃ r : (Stacks.Conormal.conormalSheaf (k ≫ j) : Z.Modules) ⟶
-        (Scheme.Modules.pullback k).obj (Stacks.Conormal.conormalSheaf j),
+        (AlgebraicGeometry.Scheme.Modules.pullback k).obj (Stacks.Conormal.conormalSheaf j),
       Stacks.AlgebraicGeometry.conormalSequenceLeftMap k j ≫ r = 𝟙 _ := by
   classical
-  have : IsAffine W := (IsClosedImmersion.isAffine_surjective_of_isAffine j).1
-  have : IsAffine Z := (IsClosedImmersion.isAffine_surjective_of_isAffine k).1
+  have : AlgebraicGeometry.IsAffine W := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).1
+  have : AlgebraicGeometry.IsAffine Z := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine k).1
   let F : W.Modules := Stacks.Conormal.conormalSheaf j
-  let A : Z.Modules := (Scheme.Modules.pullback k).obj F
+  let A : Z.Modules := (AlgebraicGeometry.Scheme.Modules.pullback k).obj F
   let B : Z.Modules := Stacks.Conormal.conormalSheaf (k ≫ j)
   let α : A ⟶ B := Stacks.AlgebraicGeometry.conormalSequenceLeftMap k j
   have _ : F.IsQuasicoherent :=
@@ -731,10 +733,10 @@ private theorem conormal_retraction_of_ideal_intersection
   let _ : Module R Γ(F, ⊤) := Module.compHom Γ(F, ⊤) j.appTop.hom
   let _ : Module R Γ(A, ⊤) := Module.compHom Γ(A, ⊤) (k ≫ j).appTop.hom
   let _ : Module R Γ(B, ⊤) := Module.compHom Γ(B, ⊤) (k ≫ j).appTop.hom
-  let eF := Stacks.Conormal.affineConormalIsoCotangent j ⊤ (isAffineOpen_top T) J eJ heJ
-  let eB := Stacks.Conormal.affineConormalIsoCotangent (k ≫ j) ⊤ (isAffineOpen_top T)
+  let eF := Stacks.Conormal.affineConormalIsoCotangent j ⊤ (AlgebraicGeometry.isAffineOpen_top T) J eJ heJ
+  let eB := Stacks.Conormal.affineConormalIsoCotangent (k ≫ j) ⊤ (AlgebraicGeometry.isAffineOpen_top T)
     (I ⊔ J) eK heK
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction k
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k
   let η := adj.unit.app F
   let u0 : Γ(F, ⊤) →ₗ[R] Γ(A, ⊤) :=
     { toFun := η.app ⊤
@@ -743,7 +745,7 @@ private theorem conormal_retraction_of_ideal_intersection
         intro r x
         change η.app ⊤ (@SMul.smul Γ(W, ⊤) Γ(F, ⊤) _ (j.appTop r) x) =
           @SMul.smul Γ(Z, ⊤) Γ(A, ⊤) _ ((k ≫ j).appTop r) (η.app ⊤ x)
-        have hh := Scheme.Modules.Hom.app_smul η (U := ⊤) (j.appTop r) x
+        have hh := AlgebraicGeometry.Scheme.Modules.Hom.app_smul η (U := ⊤) (j.appTop r) x
         convert hh using 1; rfl }
   let u1 : J →ₗ[R] Γ(A, ⊤) := u0 ∘ₗ eF.inv.hom ∘ₗ J.toCotangent
   obtain ⟨v, hv⟩ := exists_cotangent_extension_of_inf_le I J hIJ u1 (by
@@ -756,7 +758,7 @@ private theorem conormal_retraction_of_ideal_intersection
       map_add' := map_add r0
       map_smul' := by
         intro c x
-        obtain ⟨a, rfl⟩ := (IsClosedImmersion.isAffine_surjective_of_isAffine (k ≫ j)).2 c
+        obtain ⟨a, rfl⟩ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (k ≫ j)).2 c
         exact r0.map_smul a x }
   obtain ⟨r, hr⟩ := Stacks.AlgebraicGeometry.ModuleLimits.exists_hom_app_top_eq
     (F := B) (G := A) r1
@@ -773,12 +775,12 @@ private theorem conormal_retraction_of_ideal_intersection
   have hx : eF.inv (J.toCotangent a) = x := by
     rw [ha]
     exact CategoryTheory.Iso.hom_inv_id_apply eF x
-  rw [← hx, Scheme.Modules.Hom.comp_app]
+  rw [← hx, AlgebraicGeometry.Scheme.Modules.Hom.comp_app]
   have hc := Stacks.Immersion.isInducedConormalSheafMap_immersionConormalSheafMap
-    (k ≫ j) j k (𝟙 T) (by simp) ⊤ (isAffineOpen_top T) ⊤ (isAffineOpen_top T) (by simp)
+    (k ≫ j) j k (𝟙 T) (by simp) ⊤ (AlgebraicGeometry.isAffineOpen_top T) ⊤ (AlgebraicGeometry.isAffineOpen_top T) (by simp)
     (I ⊔ J) J eK heK eJ heJ a (Submodule.inclusion le_sup_right a)
     (by
-      rw [Scheme.Hom.appLE]
+      rw [AlgebraicGeometry.Scheme.Hom.appLE]
       have h1 : T.presheaf.map
           (homOfLE (show (⊤ : T.Opens) ≤ (𝟙 T) ⁻¹ᵁ ⊤ from by simp)).op =
           𝟙 (T.presheaf.obj (op (⊤ : T.Opens))) := by
@@ -788,15 +790,15 @@ private theorem conormal_retraction_of_ideal_intersection
       rw [h1]
       simp)
   rw [Adjunction.homEquiv_unit] at hc
-  have hc' : (Scheme.Modules.Hom.app
-          (adj.unit.app F ≫ (Scheme.Modules.pushforward k).map α) ⊤)
+  have hc' : (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (adj.unit.app F ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map α) ⊤)
         (eF.inv (J.toCotangent a))
       = eB.inv ((I ⊔ J).toCotangent (Submodule.inclusion le_sup_right a)) :=
     (val_map_eq_self B _ _).symm.trans hc
-  change (Scheme.Modules.Hom.app ((Scheme.Modules.pushforward k).map r) ⊤)
-      ((Scheme.Modules.Hom.app (adj.unit.app F ≫ (Scheme.Modules.pushforward k).map α) ⊤)
+  change (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward k).map r) ⊤)
+      ((AlgebraicGeometry.Scheme.Modules.Hom.app (adj.unit.app F ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map α) ⊤)
         (eF.inv (J.toCotangent a))) =
-    (Scheme.Modules.Hom.app (adj.unit.app F) ⊤) (eF.inv (J.toCotangent a))
+    (AlgebraicGeometry.Scheme.Modules.Hom.app (adj.unit.app F) ⊤) (eF.inv (J.toCotangent a))
   rw [hc']
   refine (hr _).trans ?_
   change v (eB.hom (eB.inv ((I ⊔ J).toCotangent (Submodule.inclusion le_sup_right a)))) = _
@@ -812,12 +814,12 @@ The two ideals of `Γ(T, ⊤)` are the one cutting out `W` and the one extended 
 `X`; `AlgebraicGeometry.inf_map_eq_mul_ker_appTop_of_flat` says they cut out `Z` together and
 that they are transverse, and `AlgebraicGeometry.conormal_retraction_of_ideal_intersection` turns
 that into the retraction. -/
-theorem conormalRetraction_of_flat_pullback {Z W X P T : Scheme.{u}} [IsAffine P] [IsAffine W]
-    [IsAffine T] (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W) [IsClosedImmersion k]
-    (s : Z ⟶ X) (q : W ⟶ P) [Flat q] (hsq : IsPullback k s q i)
-    (j : W ⟶ T) [IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
+theorem conormalRetraction_of_flat_pullback {Z W X P T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine W]
+    [AlgebraicGeometry.IsAffine T] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion k]
+    (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q] (hsq : IsPullback k s q i)
+    (j : W ⟶ T) [AlgebraicGeometry.IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
     ∃ r : (Stacks.Conormal.conormalSheaf (k ≫ j) : Z.Modules) ⟶
-        (Scheme.Modules.pullback k).obj (Stacks.Conormal.conormalSheaf j),
+        (AlgebraicGeometry.Scheme.Modules.pullback k).obj (Stacks.Conormal.conormalSheaf j),
       Stacks.AlgebraicGeometry.conormalSequenceLeftMap k j ≫ r = 𝟙 _ := by
   obtain ⟨hker, hinf⟩ := inf_map_eq_mul_ker_appTop_of_flat i k s q hsq j ρ hbase
   obtain ⟨eJ, heJ⟩ := exists_affine_quotient_presentation j (RingHom.ker j.appTop.hom) rfl
@@ -836,10 +838,10 @@ scheme over `P`, the conormal sequence of Stacks 062S for `k` and `j` is exact a
 This used to be carried as a hypothesis; `AlgebraicGeometry.splitConormalOfFlatPullback` proves
 it. -/
 def SplitConormalOfFlatPullback : Prop :=
-  ∀ {Z W X P T : Scheme.{u}} [IsAffine P] [IsAffine W] [IsAffine T]
-    (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W) [IsClosedImmersion k]
-    (s : Z ⟶ X) (q : W ⟶ P) [Flat q], IsPullback k s q i →
-    ∀ (j : W ⟶ T) [IsClosedImmersion j] (ρ : T ⟶ P), j ≫ ρ = q →
+  ∀ {Z W X P T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine T]
+    (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion k]
+    (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q], IsPullback k s q i →
+    ∀ (j : W ⟶ T) [AlgebraicGeometry.IsClosedImmersion j] (ρ : T ⟶ P), j ≫ ρ = q →
       Stacks.AlgebraicGeometry.IsSplitExactConormalSequence k j
 
 /-- **The conormal input of Stacks 068Z for the squares the proof of Stacks 069P produces, with
@@ -863,9 +865,9 @@ theorem splitConormalOfFlatPullback : SplitConormalOfFlatPullback.{u} := by
     { comp_eq_zero := Stacks.Immersion.conormalSequence_comp_zero k j
       shortExact := hsplit.shortExact
       locallySplit := fun z =>
-        ⟨⊤, trivial, (Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map r,
-          ((Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map_comp _ r).symm.trans
-            ((congrArg (Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map hr).trans
+        ⟨⊤, trivial, (AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map r,
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map_comp _ r).symm.trans
+            ((congrArg (AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : Z.Opens).ι).map hr).trans
               (CategoryTheory.Functor.map_id _ _))⟩ }
 
 /-- **Part (3) of Stacks 068Z for the squares the proof of Stacks 069P produces, by Stacks' own
@@ -873,10 +875,10 @@ route.** This is `AlgebraicGeometry.isKoszulRegularImmersion_of_flat_pullback` a
 the way Stacks obtains it: from part (3) of Stacks 068Z fed with
 `AlgebraicGeometry.splitConormalOfFlatPullback`. It needs `j` locally of finite presentation,
 which the other proof does not. -/
-theorem isKoszulRegularImmersion_of_flat_pullback_of_splitConormal {Z W X P T : Scheme.{u}}
-    [IsAffine P] [IsAffine W] [IsAffine T] (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W)
-    [IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [Flat q] (hsq : IsPullback k s q i)
-    (j : W ⟶ T) [IsClosedImmersion j] [LocallyOfFinitePresentation j] (ρ : T ⟶ P)
+theorem isKoszulRegularImmersion_of_flat_pullback_of_splitConormal {Z W X P T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine T] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q] (hsq : IsPullback k s q i)
+    (j : W ⟶ T) [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.LocallyOfFinitePresentation j] (ρ : T ⟶ P)
     (hbase : j ≫ ρ = q) (hj : IsKoszulRegularImmersion j)
     (hkj : IsKoszulRegularImmersion (k ≫ j)) :
     IsKoszulRegularImmersion k :=
@@ -900,46 +902,46 @@ Koszul-regular closed immersions of Stacks 069G into a further relative affine s
 space back to the member of the cover is
 `AlgebraicGeometry.isKoszulRegularImmersion_of_flat_pullback`. -/
 theorem isLocalCompleteIntersectionMorphism_of_surjective_syntomic_of_isAffine
-    {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-    (g : X' ⟶ X) (f : X ⟶ Y) (hsurj : Surjective g) (hsyn : Syntomic g)
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X' ⟶ X) (f : X ⟶ Y) (hsurj : AlgebraicGeometry.Surjective g) (hsyn : Syntomic g)
     (hlci : IsLocalCompleteIntersectionMorphism (g ≫ f)) :
     IsLocalCompleteIntersectionMorphism f := by
   have hcompFP : ((g ≫ f).appTop).hom.FinitePresentation := by
-    have : LocallyOfFinitePresentation (g ≫ f) :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (g ≫ f) :=
       locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hlci
-    exact Scheme.Hom.finitePresentation_appTop (g ≫ f)
-  have hgFlat : Flat g := flat hsyn
+    exact AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop (g ≫ f)
+  have hgFlat : AlgebraicGeometry.Flat g := flat hsyn
   have hgFF : (g.appTop).hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨hgFlat, hsurj⟩
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨hgFlat, hsurj⟩
   have hgFP : (g.appTop).hom.FinitePresentation := by
-    have : LocallyOfFinitePresentation g := locallyOfFinitePresentation hsyn
-    exact Scheme.Hom.finitePresentation_appTop g
+    have : AlgebraicGeometry.LocallyOfFinitePresentation g := locallyOfFinitePresentation hsyn
+    exact AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g
   have hfFP : (f.appTop).hom.FinitePresentation :=
     RingHom.finitePresentation_of_comp_of_faithfullyFlat f.appTop.hom g.appTop.hom
-      (by simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hcompFP) hgFF hgFP
-  have hlfpF : LocallyOfFinitePresentation f := by
-    have hspec : LocallyOfFinitePresentation (Spec.map f.appTop) :=
-      (LocallyOfFinitePresentation.SpecMap_iff f.appTop).mpr hfFP
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using hcompFP) hgFF hgFP
+  have hlfpF : AlgebraicGeometry.LocallyOfFinitePresentation f := by
+    have hspec : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map f.appTop) :=
+      (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff f.appTop).mpr hfFP
     have : MorphismProperty.IsStableUnderComposition
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
     have : MorphismProperty.RespectsIso
-        (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.respectsIso_of_isStableUnderComposition (fun X Y f hf => by
         let _ : IsIso f := hf
         infer_instance)
     exact (MorphismProperty.arrow_mk_iso_iff
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
-      (arrowIsoSpecΓOfIsAffine f)).mpr hspec
-  let _ : LocallyOfFinitePresentation f := hlfpF
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f)).mpr hspec
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfpF
   obtain ⟨n, i, hi, hbase⟩ := exists_closedImmersion_affineSpace_of_lfp f
-  let _ : IsClosedImmersion i := hi
-  set π : AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y :=
-    AffineSpace (ULift.{u} (Fin n)) Y ↘ Y with hπ
-  have hπsm : Smooth π := smooth_affineSpace_over _ _
+  let _ : AlgebraicGeometry.IsClosedImmersion i := hi
+  set π : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y :=
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y with hπ
+  have hπsm : AlgebraicGeometry.Smooth π := smooth_affineSpace_over _ _
   have hreg : IsKoszulRegularImmersion i := by
     obtain ⟨J, W, q, t, hq, ht, hcover⟩ :=
       exists_syntomic_zariskiCover_baseChange_of_isClosedImmersion i g hsyn
-    have hcov := (Scheme.ofArrows_mem_precoverage_iff _).mp hcover
+    have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hcover
     apply isKoszulRegularImmersion_of_flat_covers_image i W q (fun a => flat (hq a))
       (fun a => locallyOfFinitePresentation (hq a))
     · intro z
@@ -950,15 +952,15 @@ theorem isLocalCompleteIntersectionMorphism_of_surjective_syntomic_of_isAffine
         rw [← ht a]
         change g.base ((t a).base w) = z
         rw [hw, hz']
-      have hc := congrArg (fun k : pullback (q a) i ⟶ _ => k.base w)
+      have hc := congrArg (fun k : Limits.pullback (q a) i ⟶ _ => k.base w)
         (pullback.condition (f := q a) (g := i))
       change (q a).base ((pullback.fst (q a) i).base w) =
         i.base ((pullback.snd (q a) i).base w) at hc
       exact hc.trans (congrArg i.base htw)
     · intro a
       let e := pullbackSymmetry i (q a)
-      have hta : IsOpenImmersion (t a) := hcov.2 a
-      let _ : IsOpenImmersion (t a) := hta
+      have hta : AlgebraicGeometry.IsOpenImmersion (t a) := hcov.2 a
+      let _ : AlgebraicGeometry.IsOpenImmersion (t a) := hta
       have hqLci : IsLocalCompleteIntersectionMorphism (q a) :=
         isLocalCompleteIntersectionMorphism_of_syntomic (hq a)
       have hlocal : IsLocalCompleteIntersectionMorphism (e.hom ≫ t a ≫ g ≫ f) := by
@@ -975,12 +977,12 @@ theorem isLocalCompleteIntersectionMorphism_of_surjective_syntomic_of_isAffine
           _ = _ := by rw [pullback.condition_assoc]
       rw [heq] at hlocal
       refine isKoszulRegularImmersion_of_forall_pullbackSnd (pullback.snd i (q a))
-        (Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ (W a).affineCover.mem₀) ?_
+        (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ (W a).affineCover.mem₀) ?_
       rintro _ _ _ ⟨b⟩
       let l := (W a).affineCover.f b
       let k := pullback.snd (pullback.snd i (q a)) l
-      have hqflat : Flat (q a) := flat (hq a)
-      let _ : Flat (q a) := hqflat
+      have hqflat : AlgebraicGeometry.Flat (q a) := flat (hq a)
+      let _ : AlgebraicGeometry.Flat (q a) := hqflat
       have hq' : IsLocalCompleteIntersectionMorphism (l ≫ q a) :=
         isLocalCompleteIntersectionMorphism_comp l (q a) (koszul_of_isOpenImmersion' l) hqLci
       have hk : IsLocalCompleteIntersectionMorphism (k ≫ (l ≫ q a) ≫ π) := by
@@ -990,8 +992,8 @@ theorem isLocalCompleteIntersectionMorphism_of_surjective_syntomic_of_isAffine
         simpa only [k, Category.assoc, pullback.condition_assoc] using hh
       obtain ⟨m, jW, hjW, hbaseW, hlfpW, hregW, hregkW⟩ :=
         exists_koszulRegular_ambient_factorization k (l ≫ q a) π hq' hk
-      let _ : IsClosedImmersion jW := hjW
-      let _ : LocallyOfFinitePresentation jW := hlfpW
+      let _ : AlgebraicGeometry.IsClosedImmersion jW := hjW
+      let _ : AlgebraicGeometry.LocallyOfFinitePresentation jW := hlfpW
       have hsq := (IsPullback.of_hasPullback (pullback.snd i (q a)) l).flip.paste_vert
         (IsPullback.of_hasPullback i (q a)).flip
       exact ⟨⟨inferInstance, isKoszulRegularImmersion_of_flat_pullback i k _ (l ≫ q a) hsq jW _
@@ -1009,10 +1011,10 @@ Stacks 069P produces, read on global sections.
 `AlgebraicGeometry.conormalRetraction_of_flat_pullback` is the same retraction read as a morphism
 of sheaves of modules, which is what
 `Stacks.AlgebraicGeometry.IsSplitExactConormalSequence.locallySplit` asks for. -/
-theorem exists_cotangent_retraction_of_flat_pullback {Z W X P T : Scheme.{u}} [IsAffine P]
-    [IsAffine W] [IsAffine T] (i : X ⟶ P) [IsClosedImmersion i] (k : Z ⟶ W)
-    [IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [Flat q] (hsq : IsPullback k s q i)
-    (j : W ⟶ T) [IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
+theorem exists_cotangent_retraction_of_flat_pullback {Z W X P T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P]
+    [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine T] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (k : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion k] (s : Z ⟶ X) (q : W ⟶ P) [AlgebraicGeometry.Flat q] (hsq : IsPullback k s q i)
+    (j : W ⟶ T) [AlgebraicGeometry.IsClosedImmersion j] (ρ : T ⟶ P) (hbase : j ≫ ρ = q) :
     RingHom.ker (k ≫ j).appTop.hom =
         (RingHom.ker i.appTop.hom).map ρ.appTop.hom ⊔ RingHom.ker j.appTop.hom ∧
       ∃ r : ((RingHom.ker i.appTop.hom).map ρ.appTop.hom ⊔
@@ -1043,10 +1045,10 @@ the affine descent is
 @[stacks 069P]
 theorem isLocalAtSource_syntomic_isLocalCompleteIntersectionMorphism :
     MorphismProperty.IsLocalAtSource
-      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Syntomic.{u})) :=
+      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) :=
   isLocalAtSource_syntomic_of_affine_descent
-    (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty Scheme.{u})
+    (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     fun g f hsurj hsyn hcomp =>
       isLocalCompleteIntersectionMorphism_of_surjective_syntomic_of_isAffine g f hsurj
         hsyn hcomp
@@ -1054,3 +1056,4 @@ theorem isLocalAtSource_syntomic_isLocalCompleteIntersectionMorphism :
 end AlgebraicGeometry
 
 end
+end Stacks

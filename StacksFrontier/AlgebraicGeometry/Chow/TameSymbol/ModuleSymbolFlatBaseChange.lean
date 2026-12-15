@@ -52,7 +52,7 @@ because the order of vanishing is multiplied by `length_{A'}(A'/𝔪A') = 1` (St
 
 noncomputable section
 
-open IsLocalRing Module.FiniteLength AlgebraicGeometry
+open IsLocalRing _root_.Stacks.Module.FiniteLength AlgebraicGeometry
 
 universe u v w w'
 
@@ -66,37 +66,37 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 the image `ψM / φψM` of the map induced by `ψ`. -/
 theorem length_range_periodicQuotientPhi (φ ψ : M →ₗ[R] M) (hφ : Function.Injective φ)
     (hcomm : LinearMap.range (φ ∘ₗ ψ) = LinearMap.range (ψ ∘ₗ φ)) :
-    Module.length R (LinearMap.range (periodicQuotientPhi φ ψ hcomm)) =
+    Module.length R (LinearMap.range (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm)) =
       Module.length R (M ⧸ LinearMap.range ψ) := by
-  have hker : LinearMap.ker (periodicQuotientPhi φ ψ hcomm) =
+  have hker : LinearMap.ker (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm) =
       (LinearMap.range ψ).map (LinearMap.range (φ ∘ₗ ψ)).mkQ := by
-    rw [(exact_periodicQuotient_psi_phi φ ψ hφ hcomm).linearMap_ker_eq,
-      ← LinearMap.range_comp_of_range_eq_top (periodicQuotientPsi φ ψ hcomm)
+    rw [(AlgebraicGeometry.exact_periodicQuotient_psi_phi φ ψ hφ hcomm).linearMap_ker_eq,
+      ← LinearMap.range_comp_of_range_eq_top (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm)
         (Submodule.range_mkQ _),
-      periodicQuotientPsi, Submodule.mapQ_mkQ]
+      AlgebraicGeometry.periodicQuotientPsi, Submodule.mapQ_mkQ]
     exact LinearMap.range_comp _ _
   have hle : LinearMap.range (φ ∘ₗ ψ) ≤ LinearMap.range ψ := by
     rw [hcomm]
     exact LinearMap.range_comp_le_range φ ψ
-  rw [← (periodicQuotientPhi φ ψ hcomm).quotKerEquivRange.length_eq,
+  rw [← (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm).quotKerEquivRange.length_eq,
     (Submodule.quotEquivOfEq _ _ hker).length_eq,
     (Submodule.quotientQuotientEquivQuotient _ _ hle).length_eq]
 
 /-- The image of the map induced by `ψ` on `M / φψM` has the length of `M / φM`. -/
 theorem length_range_periodicQuotientPsi (φ ψ : M →ₗ[R] M) (hψ : Function.Injective ψ)
     (hcomm : LinearMap.range (φ ∘ₗ ψ) = LinearMap.range (ψ ∘ₗ φ)) :
-    Module.length R (LinearMap.range (periodicQuotientPsi φ ψ hcomm)) =
+    Module.length R (LinearMap.range (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm)) =
       Module.length R (M ⧸ LinearMap.range φ) := by
-  have hker : LinearMap.ker (periodicQuotientPsi φ ψ hcomm) =
+  have hker : LinearMap.ker (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm) =
       (LinearMap.range φ).map (LinearMap.range (φ ∘ₗ ψ)).mkQ := by
-    rw [(exact_periodicQuotient_phi_psi φ ψ hψ hcomm).linearMap_ker_eq,
-      ← LinearMap.range_comp_of_range_eq_top (periodicQuotientPhi φ ψ hcomm)
+    rw [(AlgebraicGeometry.exact_periodicQuotient_phi_psi φ ψ hψ hcomm).linearMap_ker_eq,
+      ← LinearMap.range_comp_of_range_eq_top (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm)
         (Submodule.range_mkQ _),
-      periodicQuotientPhi, Submodule.mapQ_mkQ]
+      AlgebraicGeometry.periodicQuotientPhi, Submodule.mapQ_mkQ]
     exact LinearMap.range_comp _ _
   have hle : LinearMap.range (φ ∘ₗ ψ) ≤ LinearMap.range φ :=
     LinearMap.range_comp_le_range ψ φ
-  rw [← (periodicQuotientPsi φ ψ hcomm).quotKerEquivRange.length_eq,
+  rw [← (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm).quotKerEquivRange.length_eq,
     (Submodule.quotEquivOfEq _ _ hker).length_eq,
     (Submodule.quotientQuotientEquivQuotient _ _ hle).length_eq]
 
@@ -144,14 +144,14 @@ image of `a` on `A' / abA'`. -/
 theorem quotientLsmulMap_phi (a b : A) (n : A ⧸ LinearMap.range
     (LinearMap.lsmul A A a ∘ₗ LinearMap.lsmul A A b)) :
     quotientLsmulMap (A' := A') a b
-        (periodicQuotientPhi (LinearMap.lsmul A A a) (LinearMap.lsmul A A b)
+        (AlgebraicGeometry.periodicQuotientPhi (LinearMap.lsmul A A a) (LinearMap.lsmul A A b)
           (range_lsmul_comp_eq a b) n) =
-      periodicQuotientPhi (LinearMap.lsmul A' A' (algebraMap A A' a))
+      AlgebraicGeometry.periodicQuotientPhi (LinearMap.lsmul A' A' (algebraMap A A' a))
         (LinearMap.lsmul A' A' (algebraMap A A' b)) (range_lsmul_comp_eq _ _)
         (quotientLsmulMap (A' := A') a b n) := by
   obtain ⟨w, rfl⟩ := Submodule.mkQ_surjective _ n
-  rw [Submodule.mkQ_apply, periodicQuotientPhi, Submodule.mapQ_apply, quotientLsmulMap_mk,
-    quotientLsmulMap_mk, periodicQuotientPhi, Submodule.mapQ_apply]
+  rw [Submodule.mkQ_apply, AlgebraicGeometry.periodicQuotientPhi, Submodule.mapQ_apply, quotientLsmulMap_mk,
+    quotientLsmulMap_mk, AlgebraicGeometry.periodicQuotientPhi, Submodule.mapQ_apply]
   congr 1
   simp
 
@@ -160,14 +160,14 @@ image of `b` on `A' / abA'`. -/
 theorem quotientLsmulMap_psi (a b : A) (n : A ⧸ LinearMap.range
     (LinearMap.lsmul A A a ∘ₗ LinearMap.lsmul A A b)) :
     quotientLsmulMap (A' := A') a b
-        (periodicQuotientPsi (LinearMap.lsmul A A a) (LinearMap.lsmul A A b)
+        (AlgebraicGeometry.periodicQuotientPsi (LinearMap.lsmul A A a) (LinearMap.lsmul A A b)
           (range_lsmul_comp_eq a b) n) =
-      periodicQuotientPsi (LinearMap.lsmul A' A' (algebraMap A A' a))
+      AlgebraicGeometry.periodicQuotientPsi (LinearMap.lsmul A' A' (algebraMap A A' a))
         (LinearMap.lsmul A' A' (algebraMap A A' b)) (range_lsmul_comp_eq _ _)
         (quotientLsmulMap (A' := A') a b n) := by
   obtain ⟨w, rfl⟩ := Submodule.mkQ_surjective _ n
-  rw [Submodule.mkQ_apply, periodicQuotientPsi, Submodule.mapQ_apply, quotientLsmulMap_mk,
-    quotientLsmulMap_mk, periodicQuotientPsi, Submodule.mapQ_apply]
+  rw [Submodule.mkQ_apply, AlgebraicGeometry.periodicQuotientPsi, Submodule.mapQ_apply, quotientLsmulMap_mk,
+    quotientLsmulMap_mk, AlgebraicGeometry.periodicQuotientPsi, Submodule.mapQ_apply]
   congr 1
   simp
 
@@ -197,8 +197,8 @@ theorem map_moduleSymbol_of_flat
     (ha' : IsSMulRegular A' (algebraMap A A' a)) (hb' : IsSMulRegular A' (algebraMap A A' b))
     (hd : Module.supportDim A A = 1) (hd' : Module.supportDim A' A' = 1) :
     Units.map (ResidueField.map (algebraMap A A')).toMonoidHom
-        (moduleSymbol (M := A) (a : A) (b : A) ha hb hd) =
-      moduleSymbol (M := A') (algebraMap A A' a) (algebraMap A A' b) ha' hb' hd' := by
+        (AlgebraicGeometry.moduleSymbol (M := A) (a : A) (b : A) ha hb hd) =
+      AlgebraicGeometry.moduleSymbol (M := A') (algebraMap A A' a) (algebraMap A A' b) ha' hb' hd' := by
   have := krullDimLE_one_of_ringKrullDim_eq_one hdim
   have hord (x : nonZeroDivisors A) :
       moduleLength A' (A' ⧸ LinearMap.range (LinearMap.lsmul A' A' (algebraMap A A' x))) =

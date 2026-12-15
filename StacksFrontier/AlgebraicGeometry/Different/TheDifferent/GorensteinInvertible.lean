@@ -84,7 +84,7 @@ the charts.  Flatness in (4) globalizes because flatness is local on the source 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry TensorProduct
 
 universe u v w
@@ -156,7 +156,7 @@ theorem isGorensteinRing_fibers_of_dualizingModule_invertible {A : Type u} {B : 
 
 /-- The Noetherian, finite type and quasi-finite hypotheses on the ring map of a chart of `f`. -/
 private theorem chart_algebra_props {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsNoetherian X] [IsNoetherian Y] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     (U : X.affineOpens) (V : Y.affineOpens)
     (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
@@ -169,7 +169,7 @@ private theorem chart_algebra_props {X Y : Scheme.{u}} (f : Y ⟶ X)
 section Schemes
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
-  [IsNoetherian X] [IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   [LocallyOfFiniteType f] [LocallyQuasiFinite f]
 
 /-- The fibre ring of a chart of `f` over a prime of the base is Gorenstein as soon as the
@@ -231,21 +231,21 @@ Gorensteinness of the morphism is flatness together with Gorensteinness of the f
 [Stacks, Tag 0C05]. -/
 @[stacks 0C16 "(1) implies (3)"]
 theorem isInvertible_of_isGorenstein (hF : ∀ x : X, IsLocallyNoetherian (f.fiber x))
-    (hGor : Scheme.Hom.IsGorenstein f hF) (ω : RelativeDualizingModuleData f) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f hF).mp hGor).1
+    (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f hF) (ω : RelativeDualizingModuleData f) :
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f hF).mp hGor).1
     Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureSheafRing Y.toRingedSpace).property ω.sheaf := by
-  obtain ⟨hflat, hfib⟩ := (Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f hF).mp hGor
+  obtain ⟨hflat, hfib⟩ := (AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f hF).mp hGor
   let : Flat f := hflat
   exact isInvertible_of_isGorenstein_fiber f ω hfib
 
 /-- A quasi-finite Gorenstein morphism is flat, and its relative dualizing module is invertible. -/
 private theorem flat_and_isInvertible_of_isGorenstein
-    (hGor : Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
+    (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f (AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
     (ω : RelativeDualizingModuleData f) :
     Flat f ∧ Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureSheafRing Y.toRingedSpace).property ω.sheaf :=
-  ⟨((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1,
+  ⟨((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1,
     isInvertible_of_isGorenstein f _ hGor ω⟩
 
 /-- **[Stacks, Tag 0C16], (3) implies (2).** The fibres of a flat quasi-finite morphism of
@@ -259,7 +259,7 @@ theorem isGorenstein_fiber_of_isInvertible [Flat f] (ω : RelativeDualizingModul
       (structureSheafRing Y.toRingedSpace).property ω.sheaf]
     (x : X) : AlgebraicGeometry.IsGorenstein (f.fiber x) := by
   refine (AlgebraicGeometry.isGorenstein_iff _).mpr
-    ⟨isLocallyNoetherian_fiber_of_locallyOfFiniteType f x, fun z => ?_⟩
+    ⟨AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f x, fun z => ?_⟩
   have hz : f (f.fiberι x z) = x := (f.fiberHomeo x z).property
   obtain ⟨U, V, hVU, hyV⟩ := exists_chart (f := f) (f.fiberι x z)
   have hxU : x ∈ U.val := by
@@ -278,7 +278,7 @@ theorem isGorenstein_fiber_of_isInvertible [Flat f] (ω : RelativeDualizingModul
     ⟨f.fiberι (U.property.fromSpec p) ⁻¹ᵁ V.val,
       isAffineOpen_fiber_preimage f U V hVU _ (U.property.range_fromSpec.le ⟨p, rfl⟩)⟩
   let : IsLocallyNoetherian (f.fiber (U.property.fromSpec p)) :=
-    isLocallyNoetherian_fiber_of_locallyOfFiniteType f _
+    AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f _
   let : IsNoetherianRing Γ(f.fiber (U.property.fromSpec p), W.val) :=
     IsLocallyNoetherian.component_noetherian W
   let : Algebra Γ(Y, V.val) Γ(f.fiber (U.property.fromSpec p), W.val) :=
@@ -311,7 +311,7 @@ the algebraic relative dualizing module `ω_{B/A}` is computed from a finite-ope
 @[stacks 0C16]
 theorem isGorenstein_tfae :
     List.TFAE [
-      Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f),
+      AlgebraicGeometry.Scheme.Hom.IsGorenstein f (AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f),
       Flat f ∧ ∀ x : X, AlgebraicGeometry.IsGorenstein (f.fiber x),
       Flat f ∧ Stacks.SheafOfModules.IsInvertible Y.presheaf
         (structureSheafRing Y.toRingedSpace).property (relativeDualizingModuleData f).sheaf,
@@ -320,7 +320,7 @@ theorem isGorenstein_tfae :
         Module.Flat Γ(X, U.val) Γ(Y, V.val) ∧
           ∀ F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val),
             Module.Invertible Γ(Y, V.val) (dualizingModule F)] := by
-  tfae_have 1 ↔ 2 := Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _
+  tfae_have 1 ↔ 2 := AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _
   tfae_have 2 → 3 := fun ⟨hfl, hG⟩ =>
     ⟨hfl, let := hfl; isInvertible_of_isGorenstein_fiber f _ hG⟩
   tfae_have 3 → 2 := fun ⟨hfl, hinv⟩ =>
@@ -352,9 +352,9 @@ end Schemes
 section Different
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
-  [IsNoetherian X] [IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-  (hGor : Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
+  (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f (AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
 
 /-- **[Stacks, Tag 0C17 (1)].** The different of a quasi-finite Gorenstein morphism of Noetherian
 schemes is a locally principal ideal: every point of `Y` has an affine open neighbourhood
@@ -362,7 +362,7 @@ schemes is a locally principal ideal: every point of `Y` has an affine open neig
 @[stacks 0C17 "(1)"]
 theorem exists_affineOpens_different_isPrincipal_of_isGorenstein
     (ω : RelativeDualizingModuleData f) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     ∀ (τ : RelativeTraceSection ω) (y : Y),
       ∃ V : Y.affineOpens, y ∈ (V : Set Y) ∧
         (show Ideal Γ(Y, V.val) from (different ω τ).toSubmodule.obj (op V.val)).IsPrincipal := by
@@ -375,7 +375,7 @@ subscheme. -/
 @[stacks 0C17 "(2)"]
 theorem isLocallyPrincipal_differentIdealSheaf_of_isGorenstein
     (ω : RelativeDualizingModuleData f) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     ∀ τ : RelativeTraceSection ω,
       Stacks.Divisors.IsLocallyPrincipal (differentIdealSheaf ω τ) := by
   obtain ⟨_, _⟩ := flat_and_isInvertible_of_isGorenstein f hGor ω
@@ -388,7 +388,7 @@ Noether different of `B` over `A`. -/
 theorem different_sections_eq_noetherDifferent_of_isGorenstein
     (ω : RelativeDualizingModuleData f) (U : X.affineOpens) (V : Y.affineOpens)
     (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U V hVU).hom.toAlgebra
     letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     letI : IsNoetherianRing Γ(Y, V.val) := IsLocallyNoetherian.component_noetherian V
@@ -413,8 +413,8 @@ Gorensteinness makes `f` flat and `ω_{Y/X}` invertible, which is the situation 
 @[stacks 0C17 "(6)"]
 theorem isEffectiveCartierDivisor_and_invertibleSheafIso_of_isGorenstein
     (ω : RelativeDualizingModuleData f)
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     ∀ τ : RelativeTraceSection ω,
       Stacks.Divisors.IsEffectiveCartierDivisor (differentIdealSheaf ω τ) ∧
         ∃! e : Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ) ≅ ω.sheaf,
@@ -431,8 +431,8 @@ end Different
 
 section NormOfDifferent
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsNoetherian X] [IsNoetherian Y] [IsFinite f]
-  (hGor : Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
+variable {X Y : Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsFinite f]
+  (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f (AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
 
 /-- **[Stacks, Tag 0C17 (5)].** If a finite Gorenstein morphism of Noetherian schemes has
 relative dualizing module `ω_{Y/X}` and trace element `τ_{Y/X}`, then the norm of the closed
@@ -444,7 +444,7 @@ Gorensteinness makes `f` flat and `ω_{Y/X}` invertible, which is the situation 
 @[stacks 0C17 "(5)"]
 theorem discriminantIdeal_eq_normIdealSheaf_differentIdealSheaf_of_isGorenstein
     (ω : RelativeDualizingModuleData f) :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     letI : Stacks.Morphisms.IsFiniteLocallyFree f :=
       (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian f).mpr
         ⟨inferInstance, inferInstance⟩
@@ -460,9 +460,9 @@ end NormOfDifferent
 section BaseChangeGorenstein
 
 variable {X X' Y : Scheme.{u}} (f : Y ⟶ X) (g : X' ⟶ X)
-  [IsNoetherian X] [IsNoetherian X'] [IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian Y]
   [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-  (hGor : Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
+  (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f (AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f))
 
 /-- **[Stacks, Tag 0C17 (4)].** Formation of the closed subscheme `R ⊆ Y` cut out by the
 different of a quasi-finite Gorenstein morphism of Noetherian schemes commutes with base change
@@ -475,9 +475,9 @@ on `g`. -/
 @[stacks 0C17 "(4)"]
 theorem isIso_different_baseChange_of_isGorenstein {R R' : Scheme.{u}}
     (ω : RelativeDualizingModuleData f) (i : R ⟶ Y) [IsClosedImmersion i] :
-    letI : Flat f := ((Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
+    letI : Flat f := ((AlgebraicGeometry.Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f _).mp hGor).1
     ∀ (τ : RelativeTraceSection ω) (ω' : RelativeDualizingModuleData (pullback.snd f g))
-      (τ' : RelativeTraceSection ω') (i' : R' ⟶ pullback f g) [IsClosedImmersion i'],
+      (τ' : RelativeTraceSection ω') (i' : R' ⟶ Limits.pullback f g) [IsClosedImmersion i'],
       i.ker = differentIdealSheaf ω τ → i'.ker = differentIdealSheaf ω' τ' →
       ∀ (k : R' ⟶ R) (hk : k ≫ i = i' ≫ pullback.fst f g), IsIso (pullback.lift k i' hk) := by
   obtain ⟨_, _⟩ := flat_and_isInvertible_of_isGorenstein f hGor ω

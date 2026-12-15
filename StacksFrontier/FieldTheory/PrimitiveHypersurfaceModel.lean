@@ -38,11 +38,13 @@ single nonzero `g ∈ k[t]`. Hence a point of the hypersurface with `g ≠ 0` gi
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open Polynomial
+open _root_.Polynomial
 
 namespace Field
+open scoped _root_.Field
 
 /-- **A hypersurface model of a finitely generated extension of a perfect field.** Let `K/k` be a
 finitely generated field extension of a perfect field which is not algebraic. Then there are a
@@ -244,3 +246,4 @@ theorem exists_nonempty_algHom_of_hypersurface_model {k K : Type u} [Field k] [F
   exact ⟨ψT.comp toT⟩
 
 end Field
+end Stacks

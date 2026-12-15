@@ -49,10 +49,10 @@ namespace KZero
 
 /-- The comparison homomorphism `K₀ ⟶ GrothendieckGroup` is a left inverse of
 `KZero.ofGrothendieckGroup`. -/
-theorem toGrothendieckGroup_ofGrothendieckGroup {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
-    (y : GrothendieckGroup 𝒜) : toGrothendieckGroup (ofGrothendieckGroup y) = y :=
-  DFunLike.congr_fun (GrothendieckGroup.hom_ext
-    (φ := toGrothendieckGroup.comp ofGrothendieckGroup) (ψ := AddMonoidHom.id _)
+theorem _root_.Stacks.KZero.toGrothendieckGroup_ofGrothendieckGroup {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
+    (y : Stacks.CategoryTheory.GrothendieckGroup 𝒜) : Stacks.KZero.toGrothendieckGroup (Stacks.KZero.ofGrothendieckGroup y) = y :=
+  DFunLike.congr_fun (Stacks.CategoryTheory.GrothendieckGroup.hom_ext
+    (φ := Stacks.KZero.toGrothendieckGroup.comp Stacks.KZero.ofGrothendieckGroup) (ψ := AddMonoidHom.id _)
     fun X ↦ by simp) y
 
 end KZero

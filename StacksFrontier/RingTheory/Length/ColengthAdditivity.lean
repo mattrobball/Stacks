@@ -41,11 +41,13 @@ is `1` in the `i`-th factor and `0` elsewhere, then `a` or `1 - a` is a unit in 
 `i`-th, so both contradict nontriviality.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A]
 variable {M N P : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
@@ -100,6 +102,7 @@ public theorem length_quotient_range_pos (f : M →ₗ[A] N) (hf : ¬ Function.S
 end Module
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **A ring homomorphism from a local ring to a product with two nontrivial factors is not
 surjective.** -/
@@ -121,6 +124,7 @@ public theorem not_surjective_pi_of_isLocalRing {A : Type*} [CommRing A] [IsLoca
 end RingHom
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A]
 variable {M N P : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
@@ -144,3 +148,4 @@ public theorem length_quotient_range_eq_zero_of_length_comp_eq_one
 end Module
 
 end
+end Stacks

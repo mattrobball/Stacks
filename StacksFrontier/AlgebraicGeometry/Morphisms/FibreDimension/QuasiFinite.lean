@@ -39,11 +39,13 @@ fibre-isolation condition in the source's notion of a locally quasi-finite morph
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A fibre of a morphism locally of finite type is a locally Noetherian scheme. -/
 private alias fiber_isLocallyNoetherian := Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber
@@ -63,10 +65,10 @@ private lemma equidimensional_of_discreteTopology
 dimension of its fibre at that point is zero. -/
 @[stacks 0397 "pointwise characterization"]
 public theorem quasiFiniteAt_iff_fiberDimensionAt_eq_zero
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     quasiFiniteAt f x ↔
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 0 := by
-  let _ : IsLocallyNoetherian (f.fiber (f x)) := fiber_isLocallyNoetherian f (f x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := fiber_isLocallyNoetherian f (f x)
   simpa only [topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint] using
     (quasiFiniteAt_tfae f x).out 1 2
 
@@ -74,9 +76,9 @@ public theorem quasiFiniteAt_iff_fiberDimensionAt_eq_zero
 dimension zero. -/
 @[stacks 0397 "global characterization"]
 public theorem locallyQuasiFinite_iff_relativeDimension_zero
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] :
-    LocallyQuasiFinite f ↔ RelativeDimension f 0 := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.LocallyQuasiFinite f ↔ RelativeDimension f 0 := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   have key (s : S) : _root_.IsDiscrete (f ⁻¹' {s}) ↔ DiscreteTopology (f.fiber s) :=
     _root_.isDiscrete_iff_discreteTopology.trans (f.fiberHomeo s).discreteTopology_iff.symm
   constructor
@@ -89,9 +91,10 @@ public theorem locallyQuasiFinite_iff_relativeDimension_zero
     refine (key s).mpr ?_
     rcases isEmpty_or_nonempty (f.fiber s) with _ | hs
     · infer_instance
-    · have : IsLocallyNoetherian (f.fiber s) := fiber_isLocallyNoetherian f s
-      have : IsLocallyArtinian (f.fiber s) :=
-        IsLocallyArtinian.of_topologicalKrullDim_le_zero (hrel s hs).2.le
+    · have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := fiber_isLocallyNoetherian f s
+      have : AlgebraicGeometry.IsLocallyArtinian (f.fiber s) :=
+        AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (hrel s hs).2.le
       infer_instance
 
 end AlgebraicGeometry
+end Stacks

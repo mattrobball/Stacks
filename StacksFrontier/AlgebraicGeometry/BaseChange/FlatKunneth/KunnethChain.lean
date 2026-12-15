@@ -45,9 +45,10 @@ derived-to-ordinary comparison `Lq^*𝒢 ⟶ q^*𝒢` is, for `𝒢` flat over `
 * [Stacks Project, Tag 0FU4](https://stacks.math.columbia.edu/tag/0FU4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -332,3 +333,4 @@ end Geometry
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

@@ -135,7 +135,7 @@ def generalizedDifferentSituationOfDedekind [IsAffine X] [IsAffine Y]
       z ∈ Stacks.Divisors.schemeAssociatedPoints Z →
         ((isAffineOpen_top Z).primeIdealOf ⟨z, trivial⟩).asIdeal ∈
           associatedPrimes Γ(Z, ⊤) Γ(Z, ⊤) := fun {Z} _ _ z hz =>
-    haveI : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+    haveI : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Z
     haveI : (SheafOfModules.unit Z.ringCatSheaf).IsQuasicoherent :=
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent

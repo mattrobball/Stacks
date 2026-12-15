@@ -45,15 +45,17 @@ descent data for `{X ⟶ Y}`.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Effective descent of spaces-étale sheaves along every surjective proper morphism with target
 `Z`. -/
@@ -67,7 +69,7 @@ isomorphism of the target. -/
 theorem ProperSurjectiveDescentOver.of_iso {Z Z' : AlgebraicSpaces B S hS} (e : Z ≅ Z')
     (h : ProperSurjectiveDescentOver B S hS Z) : ProperSurjectiveDescentOver B S hS Z' := by
   intro X f hs hp
-  refine Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso _ (f ≫ e.inv) f
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso _ (f ≫ e.inv) f
     (Iso.refl X) e.symm (by simp) (h _ ?_ ?_)
   · exact isSurjective_comp B S hS hs (isSurjective_of_isIso B S hS e.inv.hom)
   · exact (isProper_comp_isIso_iff B S hS f.hom e.inv.hom).2 hp
@@ -75,7 +77,7 @@ theorem ProperSurjectiveDescentOver.of_iso {Z Z' : AlgebraicSpaces B S hS} (e : 
 /-- Spaces-étale sheaves descend effectively along every surjective proper morphism whose target is
 represented by an affine object of the site. -/
 theorem properSurjectiveDescentOver_of_isAffine (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     ProperSurjectiveDescentOver B S hS ((schemeSpaceFunctor B S hS).obj U) := by
   intro X f hs hp
   obtain ⟨V, ρ, hρp, hρs⟩ := exists_properSurjective_schemeCover_of_isProper_toAffine B S hS U hU
@@ -114,7 +116,7 @@ theorem properSurjectiveDescentOver_of_isEtaleCovering {I : Type u} {Y : Algebra
 site with common target is the algebraic space represented by their fibre product. -/
 def spacesChosenPullbackSchemeSpaceIso {V₁ V₂ W : BigFppfOver B S hS} (a : V₁ ⟶ W)
     (b : V₂ ⟶ W) :
-    (schemeSpaceFunctor B S hS).obj (pullback a b) ≅
+    (schemeSpaceFunctor B S hS).obj (Limits.pullback a b) ≅
       (spacesChosenPullback B S hS ((schemeSpaceFunctor B S hS).map a)
         ((schemeSpaceFunctor B S hS).map b)).pullback :=
   ObjectProperty.isoMk _ (PreservesPullback.iso yoneda a b)
@@ -123,7 +125,7 @@ def spacesChosenPullbackSchemeSpaceIso {V₁ V₂ W : BigFppfOver B S hS} (a : V
 the represented algebraic space by represented affine algebraic spaces along open immersions. -/
 theorem exists_affine_open_isEtaleCovering (W : BigFppfOver B S hS) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (π : ∀ i, V i ⟶ W),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (π i))) ∧
       IsEtaleCovering B S hS (fun i ↦ ((schemeSpaceFunctor B S hS).obj (V i)).obj)
@@ -136,10 +138,10 @@ theorem exists_affine_open_isEtaleCovering (W : BigFppfOver B S hS) :
 to the spaces represented by the pairwise fibre products of an affine open covering of `W`. -/
 private theorem properSurjectiveDescentOver_schemeSpace_of_pullbacks (W : BigFppfOver B S hS)
     (h : ∀ {V₁ V₂ : BigFppfOver B S hS} (a : V₁ ⟶ W) (b : V₂ ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₁) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₂) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₁) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₂) →
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map b) →
-      ProperSurjectiveDescentOver B S hS ((schemeSpaceFunctor B S hS).obj (pullback a b))) :
+      ProperSurjectiveDescentOver B S hS ((schemeSpaceFunctor B S hS).obj (Limits.pullback a b))) :
     ProperSurjectiveDescentOver B S hS ((schemeSpaceFunctor B S hS).obj W) := by
   obtain ⟨I, V, π, haff, hopen, hg⟩ := exists_affine_open_isEtaleCovering B S hS W
   exact properSurjectiveDescentOver_of_isEtaleCovering B S hS _
@@ -158,7 +160,7 @@ theorem properSurjectiveDescentOver_of_isSeparated (W : BigFppfOver B S hS)
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map b) :=
     _root_.AlgebraicGeometry.IsAffineHom.of_comp _
       (terminal.from ((BigFppfOver.toScheme B S hS).obj W))
-  exact IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
+  exact AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
 
 /-- Spaces-étale sheaves descend effectively along every surjective proper morphism whose target is
 represented by an object of the site. -/
@@ -171,7 +173,7 @@ theorem properSurjectiveDescentOver_schemeSpace (W : BigFppfOver B S hS) :
     rw [← PreservesPullback.iso_hom_fst (BigFppfOver.toScheme B S hS) a b]
     infer_instance
   refine ⟨?_⟩
-  rw [show terminal.from ((BigFppfOver.toScheme B S hS).obj (pullback a b)) =
+  rw [show terminal.from ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a b)) =
       (BigFppfOver.toScheme B S hS).map (pullback.fst a b) ≫
         terminal.from ((BigFppfOver.toScheme B S hS).obj _) from terminal.hom_ext _ _]
   infer_instance
@@ -190,7 +192,7 @@ theorem descentEffectiveAlongProperSurjective : DescentEffectiveAlongProperSurje
     (fun _ ↦ properSurjectiveDescentOver_schemeSpace B S hS T) (fun _ _ ↦ ?_) f hs hp
   have := isRepresentable_pullback_of_yoneda B S hS a a
   exact ProperSurjectiveDescentOver.of_iso B S hS
-    (ObjectProperty.isoMk _ (pullback a a).reprW)
+    (ObjectProperty.isoMk _ (Limits.pullback a a).reprW)
     (properSurjectiveDescentOver_schemeSpace B S hS _)
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is surjective and integral, or
@@ -215,3 +217,4 @@ theorem isEquivalence_toDescentData_singleton_of_isSurjectiveIntegralProperOrFla
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,7 +45,8 @@ no part of the functoriality data is assumed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u v u' v' w
@@ -385,3 +386,4 @@ public theorem surjective_inducedHom_tfae_of_fiberIso
     star star' hstar hstar' (isTerminalObjOfExactFunctor H hH hstar)
 
 end CategoryTheory
+end Stacks

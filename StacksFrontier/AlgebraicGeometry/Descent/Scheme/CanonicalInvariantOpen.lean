@@ -83,17 +83,19 @@ them at the domain `(DescentDatum.over ((canonicalFunctor f).obj U)).left`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentData
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The gluing isomorphism of a trivial descent datum -/
 
@@ -151,20 +153,20 @@ instance isIso_canonicalOverIso_hom_left (f : X ⟶ S) (U : Over S) :
   inferInstanceAs (IsIso ((Over.forget X).map (canonicalOverIso f U).hom))
 
 /-- The projection to `U` is surjective, being the base change of a surjective morphism. -/
-instance surjective_canonicalProj (f : X ⟶ S) [Surjective f] (U : Over S) :
-    Surjective (canonicalProj f U) :=
-  inferInstanceAs (Surjective (pullback.fst U.hom f))
+instance surjective_canonicalProj (f : X ⟶ S) [AlgebraicGeometry.Surjective f] (U : Over S) :
+    AlgebraicGeometry.Surjective (canonicalProj f U) :=
+  inferInstanceAs (AlgebraicGeometry.Surjective (pullback.fst U.hom f))
 
 /-- The projection to `U` is flat, being the base change of a flat morphism. -/
-instance flat_canonicalProj (f : X ⟶ S) [Flat f] (U : Over S) :
-    Flat (canonicalProj f U) :=
-  inferInstanceAs (Flat (pullback.fst U.hom f))
+instance flat_canonicalProj (f : X ⟶ S) [AlgebraicGeometry.Flat f] (U : Over S) :
+    AlgebraicGeometry.Flat (canonicalProj f U) :=
+  inferInstanceAs (AlgebraicGeometry.Flat (pullback.fst U.hom f))
 
 /-- The projection to `U` is quasi-compact, being the base change of a quasi-compact
 morphism. -/
-instance quasiCompact_canonicalProj (f : X ⟶ S) [QuasiCompact f] (U : Over S) :
-    QuasiCompact (canonicalProj f U) :=
-  inferInstanceAs (QuasiCompact (pullback.fst U.hom f))
+instance quasiCompact_canonicalProj (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] (U : Over S) :
+    AlgebraicGeometry.QuasiCompact (canonicalProj f U) :=
+  inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.fst U.hom f))
 
 /-! ### The gluing isomorphism of a canonical datum commutes with the projection -/
 
@@ -242,9 +244,9 @@ theorem isPullback_transition_canonicalProj (f : X ⟶ S) (U : Over S) :
 variable {f : X ⟶ S}
 
 /-- The preimage of a set under a composite of morphisms of schemes is the iterated preimage. -/
-private theorem preimage_comp_base {Y Z T : Scheme.{u}} (g : Y ⟶ Z) (h : Z ⟶ T) (A : Set T) :
+private theorem preimage_comp_base {Y Z T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) (h : Z ⟶ T) (A : Set T) :
     (g ≫ h).base ⁻¹' A = g.base ⁻¹' (h.base ⁻¹' A) := by
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
 
 /-- **Invariance of an open under the gluing isomorphism gives an equality of preimages.** For
 an arbitrary descent datum `(V, φ)`, if an open `W ⊆ V` is invariant then its preimage along `φ`
@@ -255,11 +257,11 @@ theorem preimage_transition_snd_eq_preimage_fst (D : DescentDatum f)
     (D.transitionPullbackIso.hom ≫ pullback.snd f (D.over.hom ≫ f)).base ⁻¹' (W : Set _) =
       (pullback.fst (D.over.hom ≫ f) f).base ⁻¹' (W : Set _) := by
   have hinj : Function.Injective D.transitionPullbackIso.hom.base :=
-    (Scheme.homeoOfIso D.transitionPullbackIso).injective
+    (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).injective
   have hset : D.transitionPullbackIso.hom.base ''
       ((pullback.fst (D.over.hom ≫ f) f).base ⁻¹' (W : Set _)) =
       (pullback.snd f (D.over.hom ≫ f)).base ⁻¹' (W : Set _) := by
-    simpa only [Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe] using
       TopologicalSpace.Opens.ext_iff.mp hW
   have h := congrArg (fun T ↦ D.transitionPullbackIso.hom.base ⁻¹' T) hset
   simp only [Set.preimage_image_eq _ hinj] at h
@@ -272,13 +274,13 @@ be surjective, flat and quasi-compact and let `U` be a scheme over `S`. An open 
 scheme `U ×_S X` underlying the canonical descent datum of `U` which is invariant under the
 canonical gluing isomorphism is the preimage of exactly one open of `U`. -/
 theorem existsUnique_opens_preimage_canonicalProj_eq (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] (U : Over S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (U : Over S)
     (W : (DescentDatum.over ((canonicalFunctor f).obj U)).left.Opens)
     (hW : DescentDatum.IsTransitionInvariant ((canonicalFunctor f).obj U) W) :
     ∃! W₀ : U.left.Opens, canonicalProj f U ⁻¹ᵁ W₀ = W := by
   have hpb := isPullback_transition_canonicalProj f U
   have hesurj : Function.Surjective hpb.isoPullback.hom.base :=
-    (Scheme.homeoOfIso hpb.isoPullback).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso hpb.isoPullback).surjective
   refine existsUnique_opens_preimage_eq_of_flat_of_quasiCompact_of_surjective
     (canonicalProj f U) W (hesurj.preimage_injective ?_)
   rw [← preimage_comp_base, ← preimage_comp_base, hpb.isoPullback_hom_fst,
@@ -338,8 +340,8 @@ theorem canonicalOpenSubHom_hom_left (f : X ⟶ S) (U : Over S) (W₀ : U.left.O
 /-- **The component of `AlgebraicGeometry.DescentData.canonicalOpenSubHom` is an open
 immersion.** -/
 instance isOpenImmersion_canonicalOpenSubHom (f : X ⟶ S) (U : Over S) (W₀ : U.left.Opens) :
-    IsOpenImmersion (((canonicalOpenSubHom f U W₀).hom ()).left) := by
-  have hoi : IsOpenImmersion
+    AlgebraicGeometry.IsOpenImmersion (((canonicalOpenSubHom f U W₀).hom ()).left) := by
+  have hoi : AlgebraicGeometry.IsOpenImmersion
       (pullback.map (W₀.ι ≫ U.hom) f U.hom f W₀.ι (𝟙 X) (𝟙 S) (by simp) (by simp)) := by
     have h := pullbackRightPullbackFstIso_hom_comp_pullbackMap W₀.ι U.hom f (by simp) (by simp)
     have h2 : pullback.map (W₀.ι ≫ U.hom) f U.hom f W₀.ι (𝟙 X) (𝟙 S) (by simp) (by simp) =
@@ -360,17 +362,17 @@ theorem range_canonicalOpenSubHom_hom_left (f : X ⟶ S) (U : Over S) (W₀ : U.
     (by simp) (by simp)
   have hsurj : Function.Surjective
       ((canonicalOverIso f (Over.mk (W₀.ι ≫ U.hom))).hom.left).base :=
-    (Scheme.homeoOfIso ((Over.forget X).mapIso
+    (AlgebraicGeometry.Scheme.homeoOfIso ((Over.forget X).mapIso
       (canonicalOverIso f (Over.mk (W₀.ι ≫ U.hom))))).surjective
   have himg : Set.image (((canonicalOverIso f U).inv.left).base) =
       Set.preimage (((canonicalOverIso f U).hom.left).base) := by
     refine Set.image_eq_preimage_of_inverse ?_ ?_
-    · exact (Scheme.homeoOfIso ((Over.forget X).mapIso (canonicalOverIso f U))).symm_apply_apply
-    · exact (Scheme.homeoOfIso ((Over.forget X).mapIso (canonicalOverIso f U))).apply_symm_apply
-  rw [canonicalOpenSubHom_hom_left, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Hom.comp_base, TopCat.coe_comp,
-    Set.range_comp, hrange, himg, Scheme.Opens.opensRange_ι, canonicalProj_eq,
-    Scheme.Hom.comp_preimage]
+    · exact (AlgebraicGeometry.Scheme.homeoOfIso ((Over.forget X).mapIso (canonicalOverIso f U))).symm_apply_apply
+    · exact (AlgebraicGeometry.Scheme.homeoOfIso ((Over.forget X).mapIso (canonicalOverIso f U))).apply_symm_apply
+  rw [canonicalOpenSubHom_hom_left, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    Set.range_eq_univ.mpr hsurj, Set.image_univ, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp,
+    Set.range_comp, hrange, himg, AlgebraicGeometry.Scheme.Opens.opensRange_ι, canonicalProj_eq,
+    AlgebraicGeometry.Scheme.Hom.comp_preimage]
   rfl
 
 /-- `AlgebraicGeometry.DescentData.range_canonicalOpenSubHom_hom_left` as an equality of open
@@ -416,7 +418,7 @@ def canonicalRestrictOpenPreimageIso (f : X ⟶ S) (U : Over S) (W₀ : U.left.O
 `U ×_S X` invariant under the canonical gluing isomorphism carries a descent datum which is
 the canonical datum of an open of `U`, hence is effective. -/
 theorem isEffective_restrictOpen_canonical (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] (U : Over S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (U : Over S)
     (W : (DescentDatum.over ((canonicalFunctor f).obj U)).left.Opens)
     (hW : DescentDatum.IsTransitionInvariant ((canonicalFunctor f).obj U) W) :
     IsEffective (DescentDatum.restrictOpen ((canonicalFunctor f).obj U) W hW) := by
@@ -430,7 +432,7 @@ theorem isEffective_restrictOpen_canonical (f : X ⟶ S)
 /-- **The canonical functor is faithful.** Two morphisms of schemes over `S` whose canonical
 descent data agree are equal. -/
 theorem canonicalFunctor_map_injective (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S} {a b : W ⟶ W'}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S} {a b : W ⟶ W'}
     (h : (canonicalFunctor f).map a = (canonicalFunctor f).map b) : a = b :=
   (existsUnique_canonicalFunctor_map_eq f ((canonicalFunctor f).map b)).unique h rfl
 
@@ -438,7 +440,7 @@ theorem canonicalFunctor_map_injective (f : X ⟶ S)
 `S` it comes from.** For `f : X ⟶ S` surjective, flat and quasi-compact and an isomorphism `e`
 of the canonical data of `W` and `W'`, this is the isomorphism `W ≅ W'` whose hom and inverse are
 the unique morphisms sent by the canonical functor to `e.hom` and `e.inv`. -/
-def descendIso (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S}
+def descendIso (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (e : (canonicalFunctor f).obj W ≅ (canonicalFunctor f).obj W') : W ≅ W' where
   hom := (existsUnique_canonicalFunctor_map_eq f e.hom).choose
   inv := (existsUnique_canonicalFunctor_map_eq f e.inv).choose
@@ -455,7 +457,7 @@ def descendIso (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] {W W' : Ov
 sends the descended isomorphism back to the one it was built from. -/
 @[simp]
 theorem canonicalFunctor_map_descendIso_hom (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (e : (canonicalFunctor f).obj W ≅ (canonicalFunctor f).obj W') :
     (canonicalFunctor f).map (descendIso f e).hom = e.hom :=
   (existsUnique_canonicalFunctor_map_eq f e.hom).choose_spec.1
@@ -464,14 +466,14 @@ theorem canonicalFunctor_map_descendIso_hom (f : X ⟶ S)
 the canonical functor sends it to the inverse of the given isomorphism. -/
 @[simp]
 theorem canonicalFunctor_map_descendIso_inv (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (e : (canonicalFunctor f).obj W ≅ (canonicalFunctor f).obj W') :
     (canonicalFunctor f).map (descendIso f e).inv = e.inv :=
   (existsUnique_canonicalFunctor_map_eq f e.inv).choose_spec.1
 
 /-- `AlgebraicGeometry.DescentData.descendIso` is the *only* isomorphism over `S` whose
 canonical datum is the given one, so any isomorphism with that property is it. -/
-theorem descendIso_eq (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S}
+theorem descendIso_eq (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     {e : (canonicalFunctor f).obj W ≅ (canonicalFunctor f).obj W'} (i : W ≅ W')
     (hi : (canonicalFunctor f).map i.hom = e.hom) : i = descendIso f e :=
   Iso.ext ((existsUnique_canonicalFunctor_map_eq f e.hom).unique hi
@@ -480,7 +482,7 @@ theorem descendIso_eq (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] {W 
 /-- Descending the canonical datum of an isomorphism of schemes over `S` returns that
 isomorphism. -/
 @[simp]
-theorem descendIso_mapIso (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] {W W' : Over S}
+theorem descendIso_mapIso (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (i : W ≅ W') : descendIso f ((canonicalFunctor f).mapIso i) = i :=
   (descendIso_eq f i rfl).symm
 
@@ -490,7 +492,7 @@ let `W₀ ⊆ U` and `W₀' ⊆ U'` be opens. An isomorphism of the restrictions
 `U` and `U'` to the preimages of `W₀` and `W₀'` gives an isomorphism, over `S`, of `W₀` and `W₀'`
 viewed as schemes over `S`. -/
 def opensIsoOfRestrictOpenPreimageIso (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] {U U' : Over S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {U U' : Over S}
     (W₀ : U.left.Opens) (W₀' : U'.left.Opens)
     (e : DescentDatum.restrictOpen ((canonicalFunctor f).obj U)
           (canonicalProj f U ⁻¹ᵁ W₀)
@@ -508,7 +510,7 @@ let `W`, `W'` be invariant opens of their canonical descent data. An isomorphism
 restricted descent data descends to an isomorphism, over `S`, of the two opens of `U` and `U'`
 that `W` and `W'` come from. -/
 theorem exists_opens_iso_of_restrictOpen_iso (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] {U U' : Over S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] {U U' : Over S}
     {W : (DescentDatum.over ((canonicalFunctor f).obj U)).left.Opens}
     {W' : (DescentDatum.over ((canonicalFunctor f).obj U')).left.Opens}
     (hW : DescentDatum.IsTransitionInvariant ((canonicalFunctor f).obj U) W)
@@ -529,7 +531,7 @@ morphism of the restrictions of the canonical data of `U` and `U'` to the preima
 `W₀'`, transported along `AlgebraicGeometry.DescentData.canonicalRestrictOpenPreimageIso`, is the
 image under the canonical functor of exactly one morphism of `W₀` to `W₀'` over `S`. -/
 theorem existsUnique_map_eq_of_restrictOpen_hom (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] (U U' : Over S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (U U' : Over S)
     (W₀ : U.left.Opens) (W₀' : U'.left.Opens)
     (g : DescentDatum.restrictOpen ((canonicalFunctor f).obj U) (canonicalProj f U ⁻¹ᵁ W₀)
           (isTransitionInvariant_canonicalProj_preimage f U W₀) ⟶
@@ -546,3 +548,4 @@ end DescentData
 end AlgebraicGeometry
 
 end
+end Stacks

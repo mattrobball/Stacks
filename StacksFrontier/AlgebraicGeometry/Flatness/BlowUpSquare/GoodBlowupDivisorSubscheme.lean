@@ -58,13 +58,15 @@ module documentation of
 * [Stacks Project, Tag 0GTZ](https://stacks.math.columbia.edu/tag/0GTZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -99,7 +101,7 @@ theorem locallyOfFinitePresentation_and_comap_eq_bot_goodBlowupToBase
         S.isGoodOver_goodBlowupToBase.pullbackDefined),
       (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) →
         T.ideal C.divisorAffineOpen = C.obstructionIdeal) :
-    LocallyOfFinitePresentation T.subschemeι ∧
+    AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
       T.comap ((S.pullback S.goodBlowupToBase
         S.isGoodOver_goodBlowupToBase.pullbackDefined).D.subschemeι ⁻¹ᵁ
           (S.goodBlowupToBase ⁻¹ᵁ S.locallyFreeLocus)).ι = ⊥ :=
@@ -109,3 +111,4 @@ theorem locallyOfFinitePresentation_and_comap_eq_bot_goodBlowupToBase
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

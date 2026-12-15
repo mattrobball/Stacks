@@ -44,14 +44,16 @@ Mathlib's `AlgebraicGeometry.Scheme.Hom.fiber`, which is the pullback along
 * [Stacks Project, Tag 0G0Q](https://stacks.math.columbia.edu/tag/0G0Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the diagonal
 -- kernel of [Stacks, Tag 0FYV] and the convolution kernel of [Stacks, Tag 0FYS] are read at.
@@ -59,15 +61,15 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section ConstantFamily
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **The fibre `Y_s = Y ×_S Spec k`** of `g : Y ⟶ S` at a `k`-rational point
 `s : Spec k ⟶ S`. -/
-abbrev fibreAtRationalPoint : Scheme.{u} := Limits.pullback g s
+abbrev fibreAtRationalPoint : AlgebraicGeometry.Scheme.{u} := Limits.pullback g s
 
 /-- The structure morphism `Y_s ⟶ Spec k` of the fibre at a `k`-rational point. -/
-abbrev fibreAtRationalPointπ : fibreAtRationalPoint g s ⟶ Spec (.of k) :=
+abbrev fibreAtRationalPointπ : fibreAtRationalPoint g s ⟶ AlgebraicGeometry.Spec (.of k) :=
   Limits.pullback.snd g s
 
 /-- The closed-point inclusion `Y_s ⟶ Y` of the fibre at a `k`-rational point. -/
@@ -75,7 +77,7 @@ abbrev fibreAtRationalPointι : fibreAtRationalPoint g s ⟶ Y := Limits.pullbac
 
 /-- **The constant family `Y_s ×_k S`** with fibre the fibre `Y_s = Y ×_S Spec k` of `g` at a
 `k`-rational point `s`. This is the scheme `X` of [Stacks, Tag 0G0R]. -/
-abbrev constantFamily : Scheme.{u} :=
+abbrev constantFamily : AlgebraicGeometry.Scheme.{u} :=
   Limits.pullback (fibreAtRationalPointπ g s) q
 
 /-- The structure morphism `Y_s ×_k S ⟶ S` of the constant family, the projection to the second
@@ -107,3 +109,4 @@ end ConstantFamily
 end AlgebraicGeometry
 
 end
+end Stacks

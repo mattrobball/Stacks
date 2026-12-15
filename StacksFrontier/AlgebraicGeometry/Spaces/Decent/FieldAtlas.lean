@@ -59,13 +59,15 @@ given atlas to the morphism of site objects induced by the field extension.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03IK.** Let `S` be a scheme, let `k` be a field and let `F` be an
 algebraic space over `S` admitting a surjective étale morphism from the spectrum of `k`. If `F`
@@ -74,22 +76,22 @@ separable extension of `k'`, and under that identification the given morphism is
 by the extension `k/k'`. -/
 @[stacks 03IK]
 theorem exists_iso_yoneda_spec_of_isDecentSpace_of_etale_fieldSpec
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hdecent : IsDecentSpace B S hS F)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (f : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ F)
     (hsurj : IsSurjective B S hS f)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k' k) (_ : Module.Finite k' k)
-      (_ : Algebra.IsSeparable k' k) (hk' : B.Contains (Spec (.of k')))
-      (b' : Spec (.of k') ⟶ S),
-      ∃ (hbase : Spec.map (CommRingCat.ofHom (algebraMap k' k)) ≫ b' = b)
+      (_ : Algebra.IsSeparable k' k) (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
+      (b' : AlgebraicGeometry.Spec (.of k') ⟶ S),
+      ∃ (hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' k)) ≫ b' = b)
         (e : F ≅ yoneda.obj (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS))),
         f ≫ e.hom = yoneda.map (Over.homMk
-          (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k' k))) :
+          (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' k))) :
             B.obj hk ⟶ B.obj hk') (by
               apply ObjectProperty.hom_ext
               simpa using hbase)) := by
@@ -115,15 +117,15 @@ theorem exists_iso_yoneda_spec_of_isDecentSpace_of_etale_fieldSpec
     hetale.property _ (𝟙 _) χ (IsPullback.of_horiz_isIso_mono ⟨Category.id_comp _⟩)
   have hχsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map χ) := by
     change AlgebraicGeometry.Surjective
-      (show Spec (.of k) ⟶ Spec (.of p.carrier) from (BigFppfOver.toScheme B S hS).map χ)
-    exact ⟨fun z ↦ ⟨Classical.arbitrary (Spec (CommRingCat.of k)), Subsingleton.elim _ z⟩⟩
+      (show AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of p.carrier) from (BigFppfOver.toScheme B S hS).map χ)
+    exact ⟨fun z ↦ ⟨Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of k)), Subsingleton.elim _ z⟩⟩
   -- Hence `k` is a finite separable extension of the field of the representative.
-  let α : p.carrier →+* k := (Spec.preimage ((BigFppfOver.toScheme B S hS).map χ)).hom
+  let α : p.carrier →+* k := (AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map χ)).hom
   let _ : Algebra p.carrier k := α.toAlgebra
-  have hα : Spec.map (CommRingCat.ofHom (algebraMap p.carrier k)) =
-      (BigFppfOver.toScheme B S hS).map χ := Spec.map_preimage _
+  have hα : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier k)) =
+      (BigFppfOver.toScheme B S hS).map χ := AlgebraicGeometry.Spec.map_preimage _
   have : Algebra.Etale p.carrier k :=
-    RingHom.etale_algebraMap.mp ((HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})
+    RingHom.etale_algebraMap.mp ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})
       (φ := CommRingCat.ofHom (algebraMap p.carrier k))).mp (by rwa [hα]))
   have : Module.Finite p.carrier k := Algebra.FormallyUnramified.finite_of_free _ _
   have : Algebra.IsSeparable p.carrier k := Algebra.FormallyUnramified.isSeparable _ _
@@ -137,7 +139,7 @@ theorem exists_iso_yoneda_spec_of_isDecentSpace_of_etale_fieldSpec
       (isEtale_of_presheaf_etale B S hS
         (etale_of_comp_surjective_etale B S hS hF χ (fieldMorphism B S hS F p) hetale))
       (universallyInjective_of_mono B S hS (fieldMorphism B S hS F p) hmono') hgSurj
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap p.carrier k)) ≫ p.toBase = b := by
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier k)) ≫ p.toBase = b := by
     rw [hα]
     exact congrArg (·.hom) (Over.w χ)
   refine ⟨p.carrier, p.field, inferInstance, inferInstance, inferInstance, p.contained, p.toBase,
@@ -157,3 +159,4 @@ add_to_stacks 03E0 "Stacks 03DZ holds for decent algebraic spaces"
   AlgebraicGeometry.Space.exists_iso_yoneda_spec_of_isDecentSpace_of_etale_fieldSpec
 
 end
+end Stacks

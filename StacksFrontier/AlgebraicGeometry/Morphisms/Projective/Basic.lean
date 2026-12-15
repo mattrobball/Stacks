@@ -150,16 +150,18 @@ the properness statement along it, which no result here does.
 * [Stacks Project, Tag 06E8](https://stacks.math.columbia.edu/tag/06E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SymGraded
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 01W8, first condition.** A morphism `f : X ⟶ S` is *projective* if
 `X` is isomorphic, as a scheme over `S`, to a closed subscheme of the projective bundle
@@ -170,7 +172,7 @@ if there is a closed immersion `i : X ⟶ 𝐏(ℰ)` with `i` followed by the pr
 def IsProjective (f : X ⟶ S) : Prop :=
   ∃ (E : S.Modules) (_ : E.IsQuasicoherent) (_ : E.IsFiniteType)
       (hqc : IsQuasicoherentPieces E) (i : X ⟶ (schemeProjectiveBundle E hqc).scheme),
-    IsClosedImmersion i ∧ i ≫ (schemeProjectiveBundle E hqc).toBase = f
+    AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (schemeProjectiveBundle E hqc).toBase = f
 
 /-- A closed immersion into the projective bundle of a quasi-coherent module of finite type,
 over the base, exhibits its target's projection as a projective morphism. This is the way to
@@ -179,12 +181,12 @@ produce a `AlgebraicGeometry.IsProjective`: the quasi-coherence of the homogeneo
 no consumer has to name it. -/
 theorem isProjective_of_isClosedImmersion (E : S.Modules) [E.IsQuasicoherent] [E.IsFiniteType]
     (i : X ⟶ (schemeProjectiveBundle E (isQuasicoherentPieces_of_isQuasicoherent E)).scheme)
-    [IsClosedImmersion i] {f : X ⟶ S}
+    [AlgebraicGeometry.IsClosedImmersion i] {f : X ⟶ S}
     (hf : i ≫ (schemeProjectiveBundle E
       (isQuasicoherentPieces_of_isQuasicoherent E)).toBase = f) :
     IsProjective f :=
   ⟨E, ‹E.IsQuasicoherent›, ‹E.IsFiniteType›, isQuasicoherentPieces_of_isQuasicoherent E, i,
-    ‹IsClosedImmersion i›, hf⟩
+    ‹AlgebraicGeometry.IsClosedImmersion i›, hf⟩
 
 /-- **The projection of a projective bundle is projective.** The identity of `𝐏(ℰ)` is a closed
 immersion over the base, so the condition of Tag 01W8 is satisfiable. -/
@@ -195,9 +197,9 @@ theorem isProjective_schemeProjectiveBundleToBase (E : S.Modules) [E.IsQuasicohe
 
 /-- **A projective morphism is separated.** The projection of a projective bundle is separated
 and a closed immersion is a monomorphism, hence separated, so the composite is. -/
-theorem IsProjective.isSeparated {f : X ⟶ S} (hf : IsProjective f) : IsSeparated f := by
+theorem IsProjective.isSeparated {f : X ⟶ S} (hf : IsProjective f) : AlgebraicGeometry.IsSeparated f := by
   obtain ⟨E, hq, hft, hqc, i, hi, rfl⟩ := hf
-  have hsep : IsSeparated (schemeProjectiveBundle E hqc).toBase :=
+  have hsep : AlgebraicGeometry.IsSeparated (schemeProjectiveBundle E hqc).toBase :=
     isSeparated_projectiveBundleToBase E
   infer_instance
 
@@ -209,7 +211,7 @@ non-vacuity of `AlgebraicGeometry.IsProjective`: the condition holds of somethin
 something, which a definition made vacuous by an unconstrained projective bundle could not
 do. -/
 theorem exists_not_isProjective (k : Type u) [Field k] :
-    ∃ (G : Scheme.{u}) (f : G ⟶ Spec (.of (Polynomial k))), ¬ IsProjective f := by
+    ∃ (G : AlgebraicGeometry.Scheme.{u}) (f : G ⟶ AlgebraicGeometry.Spec (.of (Polynomial k))), ¬ IsProjective f := by
   obtain ⟨G, -, -, -, -, hns⟩ :=
     Stacks.Examples.exists_flat_finiteType_groupScheme_not_isSeparated k
   exact ⟨G.left, G.hom, fun h => hns h.isSeparated⟩
@@ -224,3 +226,4 @@ def IsLocallyProjective (f : X ⟶ S) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

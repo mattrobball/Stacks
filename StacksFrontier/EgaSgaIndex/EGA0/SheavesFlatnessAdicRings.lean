@@ -384,7 +384,7 @@ add_to_ega "0 6.1.2" "free modules are flat" Module.Flat.of_free
 add_to_ega "0 6.1.2" "more general" Module.Flat.of_projective
 add_to_ega "0 6.1.2" "more general" lTensor_exact
 add_to_ega "0 6.1.4" "special case" Ideal.inf_eq_mul_of_pure
-add_to_ega "0 6.1.4" "special case" TensorProduct.submodule_tensor_inf_tensor_submodule
+add_to_ega "0 6.1.4" "special case" Stacks.TensorProduct.submodule_tensor_inf_tensor_submodule
 add_to_ega "0 6.2.1" "special case" Localization.flat
 add_to_ega "0 6.2.1" "more general" Module.Flat.instTensorProduct
 add_to_ega "0 6.2.1" ModuleCat.ExtendScalars.obj'

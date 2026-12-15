@@ -49,14 +49,16 @@ transports the order of vanishing along a branch between the two.
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The reading of a fraction at a point, along a morphism of affine schemes -/
 
@@ -65,23 +67,23 @@ the restriction along `π` of a fraction of `Γ(V, 𝒪_V)` is the image, along 
 `𝒪_{V, π t} → 𝒪_{T, t}`, of its reading at `π t`:
 
 `Q(Γ(V, 𝒪)) → Q(Γ(T, 𝒪)) → Q(𝒪_{T, t})` equals `Q(Γ(V, 𝒪)) → Q(𝒪_{V, π t}) → Q(𝒪_{T, t})`. -/
-theorem Scheme.totalFractionRingToStalkFractionRing_map_appTop {T V : Scheme.{u}} [IsAffine T]
-    [IsAffine V] (π : T ⟶ V) (t : T)
+theorem Scheme.totalFractionRingToStalkFractionRing_map_appTop {T V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsAffine V] (π : T ⟶ V) (t : T)
     (hj : (Γ(V, ⊤))⁰ ≤ ((Γ(T, ⊤))⁰).comap π.appTop.hom)
     (hst : (V.presheaf.stalk (π t))⁰ ≤ ((T.presheaf.stalk t)⁰).comap (π.stalkMap t).hom)
     (x : FractionRing Γ(V, ⊤)) :
-    T.totalFractionRingToStalkFractionRing t
-        (IsLocalization.map (FractionRing Γ(T, ⊤)) π.appTop.hom hj x) =
+    (totalFractionRingToStalkFractionRing T t
+        (IsLocalization.map (FractionRing Γ(T, ⊤)) π.appTop.hom hj x)) =
       IsLocalization.map (FractionRing (T.presheaf.stalk t)) (π.stalkMap t).hom hst
-        (V.totalFractionRingToStalkFractionRing (π t) x) := by
-  have key : (T.totalFractionRingToStalkFractionRing t).comp
+        ((totalFractionRingToStalkFractionRing V (π t) x)) := by
+  have key : ((totalFractionRingToStalkFractionRing T t)).comp
         (IsLocalization.map (FractionRing Γ(T, ⊤)) π.appTop.hom hj) =
       (IsLocalization.map (FractionRing (T.presheaf.stalk t)) (π.stalkMap t).hom hst).comp
-        (V.totalFractionRingToStalkFractionRing (π t)) := by
+        ((totalFractionRingToStalkFractionRing V (π t))) := by
     refine IsLocalization.ringHom_ext (Γ(V, ⊤))⁰ (RingHom.ext fun a => ?_)
     simp only [RingHom.coe_comp, Function.comp_apply, IsLocalization.map_eq,
       Scheme.totalFractionRingToStalkFractionRing_algebraMap]
-    exact congrArg (algebraMap _ _) (Scheme.Hom.germ_stalkMap_apply π ⊤ t trivial a).symm
+    exact congrArg (algebraMap _ _) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply π ⊤ t trivial a).symm
   exact congrFun (congrArg
     (fun φ : FractionRing Γ(V, ⊤) →+* FractionRing (T.presheaf.stalk t) => (φ : _ → _)) key) x
 
@@ -91,7 +93,7 @@ attribute [local instance] pointTopology
 
 section ComponentBranches
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (X' : Subfunctor X) (hX'cl : IsClosedSubspace B S hS X')
@@ -122,7 +124,7 @@ include hX hdec hX'comp in
 /-- For `X'` an irreducible component of `X` and the chart `W ×_X X'` reduced, the stalk map of
 the projection `W ×_X X' → W` carries nonzerodivisors to nonzerodivisors. -/
 theorem nonZeroDivisors_le_comap_stalkMap_closedSubspaceBaseChangeChartProj
-    [IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))] :
+    [AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))] :
     ((chartScheme W).presheaf.stalk
         (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W w'))⁰ ≤
       Submonoid.comap
@@ -175,7 +177,7 @@ end ComponentBranches
 
 section Sum
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (X' : Subfunctor X) (hX'cl : IsClosedSubspace B S hS X')
@@ -195,7 +197,7 @@ the right-hand sum being over the branches of `X` at the image of `w` which lie 
 `X'` (`AlgebraicGeometry.Space.componentOfBranch`) and the left-hand side being taken on the image
 of `f` under the stalk map. -/
 theorem finsum_minimalPrimeOrd_stalkMap_eq_finsum_branch_on_component
-    [IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))]
+    [AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))]
     [IsNoetherianRing ((chartScheme W).presheaf.stalk
       (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W w'))]
     [Ring.KrullDimLE 1 ((chartScheme W).presheaf.stalk
@@ -247,7 +249,7 @@ end Sum
 
 section ComponentChartStalkReading
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
@@ -262,17 +264,17 @@ a point of its scheme, the reading of `g ∈ R(Y)` at `v` on the chart
 `AlgebraicGeometry.Space.etaleChartComp` of `Y` is the reading of `g` in `Q(Γ(W, 𝒪_W))` followed
 by the germ at `v`. -/
 theorem chartPointRationalFunctionMap_etaleChartComp (W : SmallEtale B S hS X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
-    [IsAffine (etaleChartComp B S hS hetale W).obj.left.left.obj]
-    [IsReduced (etaleChartComp B S hS hetale W).obj.left.left.obj]
-    [IsLocallyNoetherian (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (etaleChartComp B S hS hetale W).obj.left.left.obj]
     (v : chartScheme W) (g : rationalFunctions B S hS hY) :
     chartPointRationalFunctionMap B S hS hY (etaleChartComp B S hS hetale W) v g =
-      (chartScheme W).totalFractionRingToStalkFractionRing v
+      (AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W) v
         (rationalFunctionsToTotalFractionRing B S hS hY W.obj.left (W.obj.hom ≫ f)
           (isEtale_comp B S hS
-            ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale) g) :=
+            ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale) g)) :=
   rfl
 
 include hX hdec hY hintY hetale hX'comp hintX' in
@@ -288,11 +290,11 @@ theorem chartPointRationalFunctionMap_rationalFunctionMap_componentChart
     (hgen : pointsMap B S hS X'.toFunctor (X'.ι ≫ f)
         (genericPoint B S hS hX'alg hintX') = genericPoint B S hS hY hintY)
     (W : SmallEtale B S hS X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
-    [IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsLocallyNoetherian (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
     (w' : chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))
     (hst : ((chartScheme W).presheaf.stalk
         (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W w'))⁰ ≤
@@ -306,19 +308,19 @@ theorem chartPointRationalFunctionMap_rationalFunctionMap_componentChart
       IsLocalization.map (FractionRing ((chartScheme
           (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)).presheaf.stalk w'))
         ((closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W).stalkMap w').hom hst
-        ((chartScheme W).totalFractionRingToStalkFractionRing
+        ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W)
           (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W w')
           (rationalFunctionsToTotalFractionRing B S hS hY W.obj.left (W.obj.hom ≫ f)
             (isEtale_comp B S hS
-              ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale) g)) := by
-  have : IsAffine (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)) :=
+              ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale) g))) := by
+  have : AlgebraicGeometry.IsAffine (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)) :=
     inferInstanceAs
-      (IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj)
+      (AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj)
   have key := rationalFunctionsToTotalFractionRing_rationalFunctionMap_componentChart
     B S hS hX hdec hY hintY hetale X' hX'cl hX'comp hX'alg hintX' hgen W g
-  exact (congrArg ((chartScheme
-      (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)).totalFractionRingToStalkFractionRing
-        w') key).trans
+  exact (congrArg ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme
+      (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))
+        w')) key).trans
     (Scheme.totalFractionRingToStalkFractionRing_map_appTop
       (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W) w'
       (nonZeroDivisors_le_comap_chartGlobalSectionsRestrict B S hS hX hdec X' hX'cl hX'comp W)
@@ -328,9 +330,9 @@ theorem chartPointRationalFunctionMap_rationalFunctionMap_componentChart
 
 variable (hdecX' : IsDecentSpace B S hS X'.toFunctor)
     (hNX' : HasEtaleLocalProperty B S hS X'.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdecY : IsDecentSpace B S hS Y)
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 include hX hdec hY hintY hetale hX'comp in
 /-- Let `f : X ⟶ Y` be an étale morphism of algebraic spaces with `Y` integral, let `X' ⊆ X` be a
@@ -348,11 +350,11 @@ theorem ord_rationalFunctionMap_eq_finsum_branch_on_component
     (hgen : pointsMap B S hS X'.toFunctor (X'.ι ≫ f)
         (genericPoint B S hS hX'alg hintX') = genericPoint B S hS hY hintY)
     (Z : PrimeDivisor B S hS X'.toFunctor) (W : SmallEtale B S hS X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
-    [IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsLocallyNoetherian (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
     (w' : chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W))
     (hw' : chartSchemeToPoints B S hS X'.toFunctor
       (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W) w' =
@@ -376,16 +378,16 @@ theorem ord_rationalFunctionMap_eq_finsum_branch_on_component
               ⟨⟨p.val, p.property.1.1⟩, p.property⟩).val :
             irreducibleComponents (points B S hS X)).val = subspacePointSet B S hS X X'},
         Ring.minimalPrimeOrd p.val
-          ((chartScheme W).totalFractionRingToStalkFractionRing
+          ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W)
             (closedSubspaceBaseChangeChartProj B S hS hX X' hX'cl W w')
             (rationalFunctionsToTotalFractionRing B S hS hY W.obj.left (W.obj.hom ≫ f)
               (isEtale_comp B S hS
                 ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale)
-              (g : rationalFunctions B S hS hY)))
+              (g : rationalFunctions B S hS hY))))
           (IsUnit.map _ (IsUnit.map _ g.isUnit)) := by
-  have : IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)) :=
+  have : AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W)) :=
     inferInstanceAs
-      (IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj)
+      (AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj)
   have := Z.krullDimLE_chartStalk B S hS hX'alg hdecX'
     (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W) w' hw'
   rw [Z.ord_eq_finsum_minimalPrimeOrd B S hS hX'alg hdecX' hintX' hNX'
@@ -406,11 +408,11 @@ a prime divisor `Z'` of the decent, locally Noetherian, integral `Y`,
 for `ĝ` the reading of `g` in `Q(𝒪_{W, v})`. -/
 theorem PrimeDivisor.ord_eq_finsum_minimalPrimeOrd_etaleChartComp
     (Z' : PrimeDivisor B S hS Y) (W : SmallEtale B S hS X)
-    [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj] [IsAffine (chartScheme W)]
-    [IsAffine (etaleChartComp B S hS hetale W).obj.left.left.obj]
-    [IsReduced (etaleChartComp B S hS hetale W).obj.left.left.obj]
-    [IsLocallyNoetherian (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj] [AlgebraicGeometry.IsAffine (chartScheme W)]
+    [AlgebraicGeometry.IsAffine (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (etaleChartComp B S hS hetale W).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (etaleChartComp B S hS hetale W).obj.left.left.obj]
     (v : chartScheme W)
     (hv : chartSchemeToPoints B S hS Y (etaleChartComp B S hS hetale W) v =
       Z'.genericPoint B S hS Y)
@@ -420,11 +422,11 @@ theorem PrimeDivisor.ord_eq_finsum_minimalPrimeOrd_etaleChartComp
     (genericFractionEmbedding B S hS hY hdecY hintY hNY).ord g Z' =
       ∑ᶠ p : minimalPrimes ((chartScheme W).presheaf.stalk v),
         Ring.minimalPrimeOrd p
-          ((chartScheme W).totalFractionRingToStalkFractionRing v
+          ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing (chartScheme W) v
             (rationalFunctionsToTotalFractionRing B S hS hY W.obj.left (W.obj.hom ≫ f)
               (isEtale_comp B S hS
                 ((isEtale_iff_presheaf_of_yoneda B S hS W.obj.hom).2 W.property) hetale)
-              (g : rationalFunctions B S hS hY)))
+              (g : rationalFunctions B S hS hY))))
           (IsUnit.map _ (IsUnit.map _ g.isUnit)) := by
   have := Z'.krullDimLE_chartStalk B S hS hY hdecY (etaleChartComp B S hS hetale W) v hv
   have : IsNoetherianRing
@@ -443,3 +445,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

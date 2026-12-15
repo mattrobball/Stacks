@@ -46,6 +46,7 @@ carries the second-order ring structure rather than the componentwise product on
 * [Stacks Project, Tag 07HI](https://stacks.math.columbia.edu/tag/07HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -1072,3 +1073,4 @@ end
 end Crystalline
 
 end
+end Stacks

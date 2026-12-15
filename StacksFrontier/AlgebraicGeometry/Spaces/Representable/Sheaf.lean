@@ -25,9 +25,10 @@ has a sheaf as its source whenever its target is a sheaf.
 * [Stacks Project, Tag 02WD](https://stacks.math.columbia.edu/tag/02WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u u₁ v₁
 
@@ -97,3 +98,4 @@ public theorem isSheaf_of_relativelyRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

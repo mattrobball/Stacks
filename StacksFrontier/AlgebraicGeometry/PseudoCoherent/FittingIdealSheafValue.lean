@@ -65,18 +65,20 @@ reduction is separated from them.
 * [Stacks Project, Tag 0ESP](https://stacks.math.columbia.edu/tag/0ESP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 noncomputable section
 
 universe u w
 
-variable {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
+variable {X : AlgebraicGeometry.Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
 /-- The family of ideals of minors whose largest quasi-coherent ideal sheaf is the Fitting ideal
 sheaf: on an affine open `U`, the infimum over every complex representing `E` and every
@@ -90,7 +92,7 @@ def fittingIdealFamily (E : DerivedCategory X.Modules) (p k : ℤ) (U : X.affine
 `fittingIdealFamily E p k`. -/
 theorem fittingIdealSheafOfDerivedModels_eq_ofIdeals (E : DerivedCategory X.Modules) (p k : ℤ) :
     fittingIdealSheafOfDerivedModels E p k =
-      Scheme.IdealSheafData.ofIdeals (fittingIdealFamily E p k) := rfl
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals (fittingIdealFamily E p k) := rfl
 
 /-- **For a family of models with the same ideal of minors, the defining family takes the value of
 any one of them.** -/
@@ -151,7 +153,7 @@ theorem fittingIdealSheafOfDerivedModels_eq_of_indep (E : DerivedCategory X.Modu
       (K₂ : CochainComplex X.Modules ℤ) (_ : Nonempty (DerivedCategory.Q.obj K₂ ≅ E))
       (M₂ : DerivedFreeModel K₂ V.val), M₁.fittingIdeal p k = M₂.fittingIdeal p k) :
     fittingIdealSheafOfDerivedModels E p k = fittingIdealSheafDataOfIndep E p k hex hindep :=
-  Scheme.IdealSheafData.ofIdeals_ideal (fittingIdealSheafDataOfIndep E p k hex hindep)
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals_ideal (fittingIdealSheafDataOfIndep E p k hex hindep)
 
 /-- The value of the Fitting ideal sheaf on an affine open, from existence and independence of
 the model. -/
@@ -197,7 +199,7 @@ theorem isFiniteType_fittingIdealSheafOfDerivedModels_of_indep
       (_ : Nonempty (DerivedCategory.Q.obj K₁ ≅ E)) (M₁ : DerivedFreeModel K₁ V.val)
       (K₂ : CochainComplex X.Modules ℤ) (_ : Nonempty (DerivedCategory.Q.obj K₂ ≅ E))
       (M₂ : DerivedFreeModel K₂ V.val), M₁.fittingIdeal p k = M₂.fittingIdeal p k) :
-    (fittingIdealSheafOfDerivedModels E p k).IsFiniteType := by
+    (Scheme.IdealSheafData.IsFiniteType (fittingIdealSheafOfDerivedModels E p k)) := by
   intro U
   obtain ⟨K, hK, ⟨M⟩⟩ := hex U
   rw [ideal_fittingIdealSheafOfDerivedModels_eq_minorIdeal_of_indep E p k hex hindep U K hK M]
@@ -208,3 +210,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

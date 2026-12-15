@@ -36,18 +36,20 @@ decomposed into such pieces together with a residual piece whose distinguished f
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Ideal IsLocalRing Localization
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.Ideal IsLocalRing Localization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped Topology
+open scoped _root_.Topology
 
 /-- The residue-field extension at a point of a locally quasi-finite morphism is algebraic, for
 any algebra structure equal to the one induced by the morphism. -/
-private theorem residueFieldMap_isAlgebraic {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] (x : X)
+private theorem residueFieldMap_isAlgebraic {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (x : X)
     [alg : Algebra (Y.residueField (f x)) (X.residueField x)]
     (halg : alg = (f.residueFieldMap x).hom.toAlgebra) :
     Algebra.IsAlgebraic (Y.residueField (f x)) (X.residueField x) := by
@@ -66,10 +68,10 @@ private theorem finSepDegree_tower_of_isAlgebraic
     [Algebra.IsAlgebraic E K] :
     Field.finSepDegree F K = Field.finSepDegree F E * Field.finSepDegree E K :=
   (Field.finSepDegree_mul_finSepDegree_of_isAlgebraic F E K).symm
-private theorem finSepDegree_residueField_tower {X Y Z : Scheme.{u}}
+private theorem finSepDegree_residueField_tower {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g] (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] (x : X)
     [algFK : Algebra (Z.residueField (g (f x))) (X.residueField x)]
     [algFE : Algebra (Z.residueField (g (f x))) (Y.residueField (f x))]
     [algEK : Algebra (Y.residueField (f x)) (X.residueField x)]
@@ -113,9 +115,9 @@ private theorem finsum_sigma_eq_iterated {α : Type*} (β : α → Type*)
   exact Finset.sum_congr rfl fun a _ ↦ (finsum_eq_sum_of_fintype _).symm
 
 private theorem weightedFiberSum_comp_finite
-    {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    [LocallyOfFiniteType a] [LocallyQuasiFinite a]
-    [LocallyOfFiniteType b] [LocallyQuasiFinite b]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyQuasiFinite a]
+    [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.LocallyQuasiFinite b]
     (ha : ∀ y, (a ⁻¹' {y}).Finite) (hb : ∀ z, (b ⁻¹' {z}).Finite)
     (w₁ : X → ℤ) (w₂ : Y → ℤ) (z : Z) :
     separableDegreeWeightedFiberSum (a ≫ b) (fun x ↦ w₁ x * w₂ (a x)) z =
@@ -141,10 +143,10 @@ private theorem weightedFiberSum_comp_finite
         have hyz : b p.1.val = z := by
           simpa only [Set.mem_preimage, Set.mem_singleton_iff] using p.1.property
         change (a ≫ b) p.2.val = z
-        rw [Scheme.Hom.comp_apply, hxy, hyz]⟩
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hxy, hyz]⟩
       invFun := fun x ↦ ⟨⟨a x.val, by
           have hx := x.property
-          have hx' : b (a x.val) = z := by simpa only [Scheme.Hom.comp_apply] using hx
+          have hx' : b (a x.val) = z := by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hx
           simpa only [Set.mem_preimage, Set.mem_singleton_iff] using hx'⟩, ⟨x.val, by simp⟩⟩
       left_inv := by
         rintro ⟨⟨y, hy⟩, ⟨x, hx⟩⟩
@@ -209,15 +211,15 @@ private theorem weightedFiberSum_comp_finite
         (X.residueField x.val) : ℤ))) = _
   exact (mul_finsum _ c).symm
 private theorem locallyConstant_weightedFiberSum_comp_branch
-    {X Y Z E D B : Scheme.{u}}
+    {X Y Z E D B : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (e : E ⟶ Z)
     (d : D ⟶ B) (b : B ⟶ E) (h : D ⟶ X) (k : B ⟶ Y)
     (commD : h ≫ f = d ≫ k) (commB : k ≫ g = b ≫ e)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g]
-    [Etale k] [Etale e] [IsFinite d] [IsFinite b]
-    [IsOpenImmersion (pullback.lift h d commD)]
-    [IsOpenImmersion (pullback.lift k b commB)]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g]
+    [AlgebraicGeometry.Etale k] [AlgebraicGeometry.Etale e] [AlgebraicGeometry.IsFinite d] [AlgebraicGeometry.IsFinite b]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h d commD)]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift k b commB)]
     {w_f : X → ℤ} {w_g : Y → ℤ}
     (hwf : IsWeighting f w_f)
     (hwg : IsWeighting g w_g)
@@ -281,17 +283,17 @@ private theorem locallyConstant_weightedFiberSum_comp_branch
   exact hEq ▸ hprodW
 
 private theorem locallyConstant_composite_branch_chart
-    {X Y Z U V E : Scheme.{u}}
+    {X Y Z U V E : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g]
     (h : U ⟶ X) (π : U ⟶ V) (q : V ⟶ Z)
     (comm : h ≫ (f ≫ g) = π ≫ q)
-    [Etale q] [IsFinite π]
-    [IsOpenImmersion (pullback.lift h π comm)]
-    (qE : E ⟶ V) [Etale qE]
+    [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsFinite π]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)]
+    (qE : E ⟶ V) [AlgebraicGeometry.Etale qE]
     (D : (pullback π qE).Opens) (a : D) (v : E)
-    [IsFinite (D.ι ≫ pullback.snd π qE)]
+    [AlgebraicGeometry.IsFinite (D.ι ≫ pullback.snd π qE)]
     (hv : (D.ι ≫ pullback.snd π qE) a = v)
     (hfiber : (D.ι ≫ pullback.snd π qE) ⁻¹' {v} = {a})
     (hpure : (((E.residueFieldCongr hv).inv ≫
@@ -338,14 +340,14 @@ private theorem locallyConstant_composite_branch_chart
           dsimp [cU]
           rw [baseChangedChartMap_snd]
         _ = (D.ι ≫ cU) ≫ pullback.snd F eOld := by simp [Category.assoc]
-  have : IsOpenImmersion c0 := by
+  have : AlgebraicGeometry.IsOpenImmersion c0 := by
     rw [hC0]
-    have : IsOpenImmersion cU := baseChangedChartMap_isOpenImmersion F q qE h π comm
+    have : AlgebraicGeometry.IsOpenImmersion cU := baseChangedChartMap_isOpenImmersion F q qE h π comm
     infer_instance
   let Q := pullback g eOld
   let gE : Q ⟶ E := pullback.snd g eOld
-  have : LocallyOfFiniteType gE := inferInstance
-  have : LocallyQuasiFinite gE := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType gE := inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite gE := inferInstance
   have commQ : h0 ≫ f ≫ g = p0 ≫ eOld := by
     simpa only [F, Category.assoc] using comm0
   let aD : D.toScheme := ⟨a.val, a.property⟩
@@ -379,7 +381,7 @@ private theorem locallyConstant_composite_branch_chart
     dsimp [qT0]
     exact pullback.lift_snd _ _ _
   have hNpoint : r0 N₀.point = v := N₀.map_point.trans hyE
-  obtain ⟨aT, haT, htT⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨aT, haT, htT⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := p0) (g := r0) aD N₀.point (hv.trans hNpoint.symm)
   have hTunique : ∀ z : T0, pT0 z = N₀.point → z = aT := by
     intro z hz
@@ -387,10 +389,10 @@ private theorem locallyConstant_composite_branch_chart
       p0 a v hv hfiber hpure r0 N₀.point hNpoint hz htT
   have hqT0fst : pullback.fst gE r0 (qT0 aT) = m aD := by
     change (qT0 ≫ pullback.fst gE r0) aT = m aD
-    simp only [hqT0fstHom, Scheme.Hom.comp_apply, haT]
+    simp only [hqT0fstHom, AlgebraicGeometry.Scheme.Hom.comp_apply, haT]
   have hqT0snd : pullback.snd gE r0 (qT0 aT) = N₀.point := by
     change (qT0 ≫ pullback.snd gE r0) aT = N₀.point
-    simpa only [hqT0sndHom, Scheme.Hom.comp_apply, htT]
+    simpa only [hqT0sndHom, AlgebraicGeometry.Scheme.Hom.comp_apply, htT]
   obtain ⟨j, hj⟩ := hcover (qT0 aT) hqT0snd hqT0fst
   let G := GN j
   let aG := aN j
@@ -425,7 +427,7 @@ private theorem locallyConstant_composite_branch_chart
     apply pullback.hom_ext
     · rw [pullback.lift_fst]
     · rw [pullback.lift_snd]
-  have : IsOpenImmersion
+  have : AlgebraicGeometry.IsOpenImmersion
       (pullback.lift (G.ι ≫ pullback.fst gE r0) bG commG0) := by
     rw [hliftG]
     infer_instance
@@ -460,9 +462,9 @@ private theorem locallyConstant_composite_branch_chart
     rintro _ ⟨z, rfl⟩
     exact ⟨⟨qT0 (uT z), huTG z⟩, rfl⟩
   let aGmap : T1 ⟶ G.toScheme :=
-    IsOpenImmersion.lift G.ι (uT ≫ qT0) hrangeG
+    AlgebraicGeometry.IsOpenImmersion.lift G.ι (uT ≫ qT0) hrangeG
   have haGmap : aGmap ≫ G.ι = uT ≫ qT0 :=
-    IsOpenImmersion.lift_fac G.ι (uT ≫ qT0) hrangeG
+    AlgebraicGeometry.IsOpenImmersion.lift_fac G.ι (uT ≫ qT0) hrangeG
   let Tchart := pullback bG W0.ι
   let B1 := Tchart
   let b1 : B1 ⟶ W0.toScheme := pullback.snd bG W0.ι
@@ -498,13 +500,13 @@ private theorem locallyConstant_composite_branch_chart
             simp only [Category.assoc]
   let iB1 := baseChangedChartMap gE r0 W0.ι
     (G.ι ≫ pullback.fst gE r0) bG commG0
-  have : IsOpenImmersion iB1 :=
+  have : AlgebraicGeometry.IsOpenImmersion iB1 :=
     baseChangedChartMap_isOpenImmersion gE r0 W0.ι
       (G.ι ≫ pullback.fst gE r0) bG commG0
   let Q1 := pullback g e1
   let isoQ := pullbackLeftPullbackSndIso g eOld r1
   let iB : B1 ⟶ Q1 := iB1 ≫ isoQ.hom
-  have : IsOpenImmersion iB := by
+  have : AlgebraicGeometry.IsOpenImmersion iB := by
     dsimp [iB]
     infer_instance
   have hchartB : pullback.lift k1 b1 commB1 = iB := by
@@ -534,7 +536,7 @@ private theorem locallyConstant_composite_branch_chart
           simp [F, Category.assoc]
         _ = pullback.snd F e1 ≫ e1 := pullback.condition)
   let cT := baseChangedChartMap F eOld r1 h0 p0 comm0
-  have : IsOpenImmersion cT := baseChangedChartMap_isOpenImmersion F eOld r1 h0 p0 comm0
+  have : AlgebraicGeometry.IsOpenImmersion cT := baseChangedChartMap_isOpenImmersion F eOld r1 h0 p0 comm0
   let comm1 : h1 ≫ F = pT1 ≫ e1 := by
     dsimp [h1, e1, F, r1]
     calc
@@ -550,18 +552,18 @@ private theorem locallyConstant_composite_branch_chart
   have hcTs : cT ≫ pullback.snd F e1 = pT1 := by
     dsimp [cT, pT1]
     rw [baseChangedChartMap_snd]
-  have : IsFinite pT1 := by dsimp [pT1]; infer_instance
-  have : IsFinite b1 := by
+  have : AlgebraicGeometry.IsFinite pT1 := by dsimp [pT1]; infer_instance
+  have : AlgebraicGeometry.IsFinite b1 := by
     dsimp [b1]
     infer_instance
-  have : IsFinite (d1 ≫ b1) := by rw [hd1b1]; infer_instance
-  have : IsFinite d1 := by
-    have : IsSeparated b1 := inferInstance
-    exact IsFinite.of_comp d1 b1
-  have : Etale e1 := by
+  have : AlgebraicGeometry.IsFinite (d1 ≫ b1) := by rw [hd1b1]; infer_instance
+  have : AlgebraicGeometry.IsFinite d1 := by
+    have : AlgebraicGeometry.IsSeparated b1 := inferInstance
+    exact AlgebraicGeometry.IsFinite.of_comp d1 b1
+  have : AlgebraicGeometry.Etale e1 := by
     dsimp [e1, r1]
     infer_instance
-  have : Etale k1 := by
+  have : AlgebraicGeometry.Etale k1 := by
     dsimp [k1, kG]
     infer_instance
   have hbase : k1 = iB ≫ pullback.fst g e1 := by
@@ -574,12 +576,12 @@ private theorem locallyConstant_composite_branch_chart
     (pullbackLeftPullbackSndIso f (pullback.fst g e1) iB).inv ≫
       pullback.fst (pullback.snd f (pullback.fst g e1)) iB
   let cSmall := eSmall.hom ≫ cSmall0
-  have : IsOpenImmersion cSmall := by
+  have : AlgebraicGeometry.IsOpenImmersion cSmall := by
     dsimp [cSmall]
     infer_instance
   let isoBig := pullbackRightPullbackFstIso g e1 f
   let jChart : pullback f k1 ⟶ C1 := cSmall ≫ isoBig.hom
-  have : IsOpenImmersion jChart := by
+  have : AlgebraicGeometry.IsOpenImmersion jChart := by
     dsimp [jChart]
     infer_instance
   have heSmallF : eSmall.hom ≫ pullback.fst f (iB ≫ pullback.fst g e1) =
@@ -706,17 +708,17 @@ private theorem locallyConstant_composite_branch_chart
           congrArg (fun l : T1 ⟶ B1 ↦ l ≫ b1) (pullback.lift_snd h1 d1 commD)
         _ = pT1 := hd1b1
         _ = cT ≫ pullback.snd F e1 := hcTs.symm
-  have : IsOpenImmersion (chartLift ≫ jChart) := by rw [hcompLift]; infer_instance
-  have : IsOpenImmersion chartLift := IsOpenImmersion.of_comp _ jChart
+  have : AlgebraicGeometry.IsOpenImmersion (chartLift ≫ jChart) := by rw [hcompLift]; infer_instance
+  have : AlgebraicGeometry.IsOpenImmersion chartLift := AlgebraicGeometry.IsOpenImmersion.of_comp _ jChart
   let wpoint : W0 := ⟨N₀.point, hW0⟩
-  obtain ⟨aB1, haB1, hbpointB⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨aB1, haB1, hbpointB⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := bG) (g := W0.ι) aG wpoint (hpointG.trans (show W0.ι wpoint = N₀.point from rfl).symm)
   have hB1unique : ∀ z : B1, b1 z = wpoint → z = aB1 := by
     intro z hz
     exact Scheme.Pullback.eq_of_snd_eq_of_isPurelyInseparable
       bG aG N₀.point hpointG hfiberG hpureG W0.ι wpoint rfl hz hbpointB
-  have : IsFinite bG := hfiniteG
-  have : IsOpenImmersion (pullback.lift k1 b1 commB1) := by
+  have : AlgebraicGeometry.IsFinite bG := hfiniteG
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.lift k1 b1 commB1) := by
     rw [hchartB]
     infer_instance
   obtain ⟨WM, hMW, hLCM⟩ := locallyConstant_weightedFiberSum_comp_branch
@@ -734,7 +736,7 @@ private theorem locallyConstant_composite_branch_chart
     funext x
     have hxk : k1 (d1 x) = f (h1 x) := by
       have hh := congrArg (fun m : T1 ⟶ Y ↦ m x) hd1k1
-      simpa only [Scheme.Hom.comp_apply] using hh
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
     simp only [Function.comp_apply, w0, w1]
     rw [show h0 (pullback.fst p0 r1 x) = h1 x by rfl, ← hxk]
   have hsumChange :
@@ -772,17 +774,17 @@ private theorem locallyConstant_composite_branch_chart
   simpa [F0, p0, w0, h0, Function.comp_assoc] using hLCN.comp_continuous
     ((⊤ : N.scheme.Opens).ι.continuous)
 private theorem locallyConstant_composite_branch_eventually
-    {X Y Z U V E : Scheme.{u}}
+    {X Y Z U V E : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g]
     (h : U ⟶ X) (π : U ⟶ V) (q : V ⟶ Z)
     (comm : h ≫ (f ≫ g) = π ≫ q)
-    [Etale q] [IsFinite π]
-    [IsOpenImmersion (pullback.lift h π comm)]
-    (qE : E ⟶ V) [Etale qE]
+    [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsFinite π]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)]
+    (qE : E ⟶ V) [AlgebraicGeometry.Etale qE]
     (D : (pullback π qE).Opens) (a : D) (v : E)
-    [IsFinite (D.ι ≫ pullback.snd π qE)]
+    [AlgebraicGeometry.IsFinite (D.ι ≫ pullback.snd π qE)]
     (hv : (D.ι ≫ pullback.snd π qE) a = v)
     (hfiber : (D.ι ≫ pullback.snd π qE) ⁻¹' {v} = {a})
     (hpure : (((E.residueFieldCongr hv).inv ≫
@@ -810,8 +812,8 @@ private theorem locallyConstant_composite_branch_eventually
   have hqpoint : qW Npoint = v := by
     change N.toBase N.point = v
     exact N.map_point
-  have : Etale N.toBase := inferInstance
-  have : IsOpenImmersion W.ι := inferInstance
+  have : AlgebraicGeometry.Etale N.toBase := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion W.ι := inferInstance
   have : IsOpenMap qW := by
     change IsOpenMap (N.toBase ∘ W.ι)
     exact N.toBase.isOpenMap.comp W.ι.isOpenMap
@@ -825,10 +827,10 @@ private theorem locallyConstant_composite_branch_eventually
 /-- The pointwise product of a weighting of `f` and the pullback of a weighting
 of `g` is a weighting of `f ≫ g`. -/
 @[stacks 0GK9, sga "4 XVII 6.2.4" "composite"]
-theorem IsWeighting.mul_comp {X Y Z : Scheme.{u}}
+theorem IsWeighting.mul_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {g : Y ⟶ Z}
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g]
     {w_f : X → ℤ} {w_g : Y → ℤ}
     (hw_f : IsWeighting f w_f)
     (hw_g : IsWeighting g w_g) :
@@ -838,11 +840,11 @@ theorem IsWeighting.mul_comp {X Y Z : Scheme.{u}}
     intro U V h π q comm hq hopen hfinite
     rw [IsLocallyConstant.iff_eventually_eq]
     intro v
-    have : IsFinite π := hfinite
+    have : AlgebraicGeometry.IsFinite π := hfinite
     have hfiniteπ : ∀ t, (π ⁻¹' {t}).Finite := fun t ↦ π.finite_preimage_singleton t
     obtain ⟨n, xs, hxs, hxsi⟩ := exists_fin_bijective_isolated_fiber π hfiniteπ v
-    have : LocallyOfFiniteType π := inferInstance
-    have : IsSeparated π := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType π := inferInstance
+    have : AlgebraicGeometry.IsSeparated π := inferInstance
     obtain ⟨E, m, D, d, hdisj, hcover, hclopen, hspec, hnone⟩ :=
       exists_etaleNeighborhood_purelyInseparable_decomposition
         π n v xs hxs.1 hxsi
@@ -870,7 +872,7 @@ theorem IsWeighting.mul_comp {X Y Z : Scheme.{u}}
       | some z =>
         obtain ⟨i, j⟩ := z
         obtain ⟨hfin, hfiber, _, ⟨hvu, hpure⟩⟩ := hspec i j
-        have : IsFinite ((D (some ⟨i, j⟩)).ι ≫ πP) := hfin
+        have : AlgebraicGeometry.IsFinite ((D (some ⟨i, j⟩)).ι ≫ πP) := hfin
         have hevent := locallyConstant_composite_branch_eventually
           f g h π q comm Ebase (D (some ⟨i, j⟩)) (d i j)
           E.point hvu hfiber hpure hw_f hw_g
@@ -884,7 +886,7 @@ theorem IsWeighting.mul_comp {X Y Z : Scheme.{u}}
       intro p
       have hp : p ∈ ⋃ i, (D i).carrier := by rw [hcover]; trivial
       exact Set.mem_iUnion.mp hp
-    have : IsFinite πP := by dsimp [πP]; infer_instance
+    have : AlgebraicGeometry.IsFinite πP := by dsimp [πP]; infer_instance
     have hpartition := separableDegreeWeightedFiberSum_eq_sum_opens
       πP wP D hdisj' hcover' (fun t ↦ πP.finite_preimage_singleton t)
     have hlocalSum := eventuallyEq_sum (s := Finset.univ) (f := F)
@@ -915,10 +917,11 @@ theorem IsWeighting.mul_comp {X Y Z : Scheme.{u}}
         _ = separableDegreeWeightedFiberSum π
             (fun x ↦ w_f (h x) * w_g (f (h x))) (Ebase E.point) :=
               (hpoint E.point).symm
-    have : Etale Ebase := inferInstance
+    have : AlgebraicGeometry.Etale Ebase := inferInstance
     have hlocalV := eventually_eq_of_openMap_comp Ebase Ebase.isOpenMap
       (separableDegreeWeightedFiberSum π
         (fun x ↦ w_f (h x) * w_g (f (h x)))) E.point hlocalComp
     simpa [Ebase, E.map_point, Function.comp_def] using hlocalV
 
 end AlgebraicGeometry
+end Stacks

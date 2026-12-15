@@ -33,6 +33,7 @@ The two faithful-flatness hypotheses are stated on the structure ring maps, as p
 * [Stacks Project, Tag 039Y](https://stacks.math.columbia.edu/tag/039Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -40,6 +41,7 @@ open TensorProduct
 universe u w x
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Stacks Project, Tag 039X.** Let `R → A` be a faithfully flat ring map and let `R → R'` be
 faithfully flat, and set `A' = R' ⊗[R] A`. If all descent data for `R' → A'` are effective,
@@ -59,3 +61,4 @@ public theorem all_isEffective_of_faithfullyFlat_baseChange
 end ModuleCat
 
 end
+end Stacks

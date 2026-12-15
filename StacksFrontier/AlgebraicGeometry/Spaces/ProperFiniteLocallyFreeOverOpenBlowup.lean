@@ -73,24 +73,26 @@ quasi-separatedness.
 * [Stacks Project, Tag 0868](https://stacks.math.columbia.edu/tag/0868)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A quasi-compact open subspace of a quasi-compact quasi-separated algebraic space is the
 complement of a closed subspace of finite presentation: by Stacks 0855 there is a finite type
 quasi-coherent sheaf of ideals with zero locus the complement, which defines a closed subspace
 (Stacks 03MB), of finite presentation by Stacks 084Q. -/
 private theorem exists_closedSubspace_isFinitePresentation_points_eq_compl_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {O : Subfunctor X.obj} (hO : IsOpenSubspace B S hS O)
     (hOqc : IsQuasiCompactSpace B S hS O.toFunctor) :
@@ -145,8 +147,8 @@ theorem exists_isPullback_pullbackSnd_strictTransformSpaceToBlowUp
     (Z : ClosedSubspaces B S hS A.obj) (hb : IsBlowupAlong B S hS Z b)
     (U : OpenSubspaces B S hS A.obj)
     (hUZ : Disjoint (subspacePointSet B S hS A.obj U.val) (subspacePointSet B S hS A.obj Z.val)) :
-    ∃ k : pullback (strictTransformSpaceToBlowUp B S hS f b (Z.val.preimage b.hom)).hom
-        (U.val.preimage b.hom).ι ⟶ pullback f.hom U.val.ι,
+    ∃ k : Limits.pullback (strictTransformSpaceToBlowUp B S hS f b (Z.val.preimage b.hom)).hom
+        (U.val.preimage b.hom).ι ⟶ Limits.pullback f.hom U.val.ι,
       IsPullback k (pullback.snd (strictTransformSpaceToBlowUp B S hS f b
           (Z.val.preimage b.hom)).hom (U.val.preimage b.hom).ι)
         (pullback.snd f.hom U.val.ι) (U.val.fromPreimage b.hom) := by
@@ -159,7 +161,7 @@ theorem exists_isPullback_pullbackSnd_strictTransformSpaceToBlowUp
   have sq2 : IsPullback (pullback.fst (pullback.snd f.hom b.hom) U'.ι)
       (pullback.snd (pullback.snd f.hom b.hom) U'.ι) (pullback.snd f.hom b.hom) U'.ι :=
     IsPullback.of_hasPullback _ _
-  have sq3 := Subfunctor.isPullback_preimage b.hom U.val
+  have sq3 := CategoryTheory.Subfunctor.isPullback_preimage b.hom U.val
   have sq4 : IsPullback (pullback.fst f.hom U.val.ι) (pullback.snd f.hom U.val.ι) f.hom U.val.ι :=
     IsPullback.of_hasPullback _ _
   have outer := sq2.paste_horiz sq1
@@ -180,10 +182,10 @@ theorem exists_isPullback_pullbackSnd_strictTransformSpaceToBlowUp
   set h := Subfunctor.lift (pullback.fst p U'.ι) hfac
   have hh : h ≫ i = pullback.fst p U'.ι := Subfunctor.lift_ι _ _
   have : Mono i := inferInstance
-  let φ : pullback (i ≫ p) U'.ι ⟶ pullback p U'.ι :=
+  let φ : Limits.pullback (i ≫ p) U'.ι ⟶ Limits.pullback p U'.ι :=
     pullback.lift (pullback.fst (i ≫ p) U'.ι ≫ i) (pullback.snd (i ≫ p) U'.ι)
       (by rw [Category.assoc, pullback.condition])
-  let ψ : pullback p U'.ι ⟶ pullback (i ≫ p) U'.ι :=
+  let ψ : Limits.pullback p U'.ι ⟶ Limits.pullback (i ≫ p) U'.ι :=
     pullback.lift h (pullback.snd p U'.ι) (by rw [reassoc_of% hh, pullback.condition])
   have hφψ : φ ≫ ψ = 𝟙 _ := by
     refine pullback.hom_ext ?_ ?_
@@ -236,7 +238,7 @@ locally free over `A'`.
 
 See the module documentation for the argument. -/
 theorem exists_isBlowupAlong_isFiniteLocallyFree_strictTransformSpaceToBlowUp_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (U : OpenSubspaces B S hS A.obj)
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -275,7 +277,7 @@ theorem exists_isBlowupAlong_isFiniteLocallyFree_strictTransformSpaceToBlowUp_of
     ⟨U.val.preimage b₁.hom,
         isOpenSubspace_preimage B S hS b₁.hom U.val A.property A₁.property U.property⟩
   have hU₁ι : IsQuasiCompact B S hS U₁.val.ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage b₁.hom U.val) hUι
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage b₁.hom U.val) hUι
   have hU₁dense : IsSchemeTheoreticallyDense B S hS U₁.val :=
     isSchemeTheoreticallyDense_preimage_of_isBlowupAlong U Z₀ hb₁ hZ₀pts
   have hU₁qc : IsQuasiCompactSpace B S hS U₁.val.toFunctor :=
@@ -356,3 +358,4 @@ theorem exists_isBlowupAlong_isFiniteLocallyFree_strictTransformSpaceToBlowUp_of
 end AlgebraicGeometry.Space
 
 end
+end Stacks

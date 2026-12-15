@@ -24,21 +24,23 @@ equivalence are in `StacksFrontier/AlgebraicGeometry/Spaces/Perfect/SmallEtalePe
 * [Stacks Project, Tag 08HG](https://stacks.math.columbia.edu/tag/08HG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
 /-- **The pseudo-coherence half of the converse of Stacks 08HG.**  If `ε^*E` is a perfect object
@@ -56,12 +58,12 @@ Stacks 08HE).  The second is read at the same termwise `ε^*` as clause (2) of t
 comparison of two pullbacks intervenes. -/
 public theorem isPseudoCoherentFromZariski_of_isPerfectSmallEtale
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
     (hE : IsPerfectSmallEtale B S hS E) (m : ℤ) :
     IsPseudoCoherentFromZariski S E m :=
   let : HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf) :=
     ‹HasDerivedCategory.{d} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))›
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))›
   associatedModuleToPseudoCoherent B S hS E m
     (AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isPerfect_general
       (smallEtaleRingedSite B S hS) hE m)
@@ -69,3 +71,4 @@ public theorem isPseudoCoherentFromZariski_of_isPerfectSmallEtale
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

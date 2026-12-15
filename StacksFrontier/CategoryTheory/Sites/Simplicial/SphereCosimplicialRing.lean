@@ -35,6 +35,7 @@ cosimplicial ideal of `2`-torsion elements.
 * `CategoryTheory.SphereCosimplicialRing.top_ne_zero`: the top element of `I₃` is nonzero.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -230,3 +231,4 @@ theorem top_ne_zero : top.{u} ≠ 0 := by
 end CategoryTheory.SphereCosimplicialRing
 
 end
+end Stacks

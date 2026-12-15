@@ -65,18 +65,20 @@ two.
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : SmallEtale B S hS X.obj)
 
 /-! ### Homological instances on the étale site at the morphism universe -/
@@ -134,7 +136,7 @@ abbrev chartZariskiPushforward :
 /-- An affine open of the chart's scheme cuts out an affine étale chart of `X`: the scheme of
 that chart is the open subscheme itself. -/
 theorem isAffineChart_openChartOfComparison {W : (chartScheme A).Opens}
-    (hW : IsAffineOpen W) : IsAffineChart B S hS X.obj (openChartOfComparison B S hS X A W) :=
+    (hW : AlgebraicGeometry.IsAffineOpen W) : IsAffineChart B S hS X.obj (openChartOfComparison B S hS X A W) :=
   hW
 
 /-- **The Ext universe of the cohomology of an abelian sheaf does not matter for its
@@ -152,17 +154,17 @@ module vanish.**  Every Zariski open of the chart's scheme is covered by affine 
 out affine étale charts of `X`, and the higher cohomology of a quasi-coherent module on an affine
 étale chart vanishes. -/
 theorem isZero_rightDerived_chartZariskiPushforward (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (q : ℕ) (hq : 0 < q) :
     IsZero (((chartZariskiPushforward B S hS X A).rightDerived q).obj
       ((SheafOfModules.toSheaf
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).obj M)) := by
   refine Stacks.Cohomology.HigherDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve
     (chartComparisonFunctor B S hS X A) q _ (fun V => ?_)
-  refine ⟨fun W (_ : W ⟶ V) => IsAffineOpen W, ?_, fun W g hW => ?_⟩
+  refine ⟨fun W (_ : W ⟶ V) => AlgebraicGeometry.IsAffineOpen W, ?_, fun W g hW => ?_⟩
   · intro x hx
     obtain ⟨W, hW, hxW, hWV⟩ :=
-      TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens (chartScheme A)) hx
+      TopologicalSpace.Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens (chartScheme A)) hx
     exact ⟨W, homOfLE hWV, ⟨W, 𝟙 W, homOfLE hWV, hW, Category.id_comp _⟩, hxW⟩
   · refine IsZero.of_iso ?_
       (Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections
@@ -183,7 +185,7 @@ on the Zariski site agrees with cohomology over `u W` on the étale site, by
 `Stacks.Cohomology.BiggerSite.rightDerivedSectionsCollapseIso`; the Zariski end is read on
 modules by the comparison of Stacks 01F1 for a small site. -/
 theorem isZero_sheafH'_openChartOfComparison_of_isZero_hgroup
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : (chartScheme A).Opens) (q : ℕ) (_hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme A).ringCatSheaf W q
       ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj M))) :
@@ -223,7 +225,7 @@ private theorem isZero_rightDerived_evaluation_of_isZero_sheafH'
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).obj M) q
         V)) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         (op V)).rightDerived q).obj M) := by
   obtain ⟨n, rfl⟩ : ∃ n, q = n + 1 := ⟨q - 1, by omega⟩
@@ -238,11 +240,11 @@ as soon as the Zariski cohomology of its chart restriction over that open does.*
 `AlgebraicGeometry.Space.isZero_sheafH'_openChartOfComparison_of_isZero_hgroup` read on modules,
 by `Stacks.Cohomology.ObjectSections.subsingleton_rightDerived_evaluation`. -/
 theorem isZero_rightDerived_evaluation_openChartOfComparison_of_isZero_hgroup
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : (chartScheme A).Opens) (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme A).ringCatSheaf W q
       ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj M))) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         (op (openChartOfComparison B S hS X A W))).rightDerived q).obj M) := by
   exact isZero_rightDerived_evaluation_of_isZero_sheafH' B S hS X M _ q hq
@@ -257,10 +259,10 @@ This is `AlgebraicGeometry.Space.isZero_sheafH'_openChartOfComparison_of_isZero_
 open `⊤`, whose chart is `A` itself by `AlgebraicGeometry.Space.openChartOfComparisonTopIso`,
 read on modules. -/
 theorem isZero_rightDerived_evaluation_of_isZero_hgroup (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme A).ringCatSheaf ⊤ q
       ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj M))) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         (op A)).rightDerived q).obj M) := by
   have h₃ := (isZero_sheafH'_openChartOfComparison_of_isZero_hgroup B S hS X A M hM ⊤ q hq
@@ -273,3 +275,4 @@ theorem isZero_rightDerived_evaluation_of_isZero_hgroup (M : Modules.{u, u} B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

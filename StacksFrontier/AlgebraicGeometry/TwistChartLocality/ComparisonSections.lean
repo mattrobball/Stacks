@@ -109,14 +109,14 @@ public theorem fibreMap_moduleToFiber_comparison (ψ : 𝒜 →+*ᵍ ℬ) (hψ :
     (hy : y.val ∈ ProjectiveSpectrum.basicOpen ℬ (ψ f))
     (w : LocalizedModule.Away (R := A) f A) :
     Stacks.ProjTwistComparison.fibreMap ψ hψ y.val
-        (moduleToFiber (M := A) 𝒜 f ⟨ProjectiveSpectrum.comapFun ψ hψ y.val, y.property⟩ w) =
-      moduleToFiber (M := B) ℬ (ψ f) ⟨y.val, hy⟩ (awayModuleMap 𝒜 ℬ ψ f w) := by
+        (ProjectiveSpectrum.Proj.moduleToFiber (M := A) 𝒜 f ⟨ProjectiveSpectrum.comapFun ψ hψ y.val, y.property⟩ w) =
+      ProjectiveSpectrum.Proj.moduleToFiber (M := B) ℬ (ψ f) ⟨y.val, hy⟩ (awayModuleMap 𝒜 ℬ ψ f w) := by
   induction w using LocalizedModule.induction_on with
   | h m s =>
     obtain ⟨k, hk⟩ := s.property
     have hs : ψ (s : A) ∈ Submonoid.powers (ψ f) := ⟨k, by rw [← hk, map_pow]⟩
-    rw [moduleToFiber_mk, Stacks.ProjTwistComparison.fibreMap_mk,
-      awayModuleMap_mk 𝒜 ℬ ψ f m s hs, moduleToFiber_mk]
+    rw [ProjectiveSpectrum.Proj.moduleToFiber_mk, Stacks.ProjTwistComparison.fibreMap_mk,
+      awayModuleMap_mk 𝒜 ℬ ψ f m s hs, ProjectiveSpectrum.Proj.moduleToFiber_mk]
 
 /-- **The chart formula for the comparison map the twist transport is about.**
 
@@ -129,12 +129,12 @@ numerator and a denominator.
 The identity holds for every `v`, not merely for a homogeneous fraction, and is stated pointwise
 at a point of the inverse image of `D₊(f)`, which needs no identification of opens. -/
 public theorem sectionsMap_degreeZeroToSection_val (ψ : 𝒜 →+*ᵍ ℬ) (hψ : ℬ₊ ≤ 𝒜₊.map ψ) (n : ℤ)
-    {f : A} (v : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f)
+    {f : A} (v : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f)
     (y : ↥((ProjectiveSpectrum.basicOpen 𝒜 f).comap (ProjectiveSpectrum.comap ψ hψ)))
     (hy : y.val ∈ ProjectiveSpectrum.basicOpen ℬ (ψ f)) :
     (Stacks.ProjTwistComparison.sectionsMap ψ hψ n (ProjectiveSpectrum.basicOpen 𝒜 f)
-        (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f v)).val y =
-      (degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
+        (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f v)).val y =
+      (ProjectiveSpectrum.Proj.degreeZeroToSection ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)
         (twistDegreeZeroMap 𝒜 ℬ ψ f n v)).val ⟨y.val, hy⟩ :=
   fibreMap_moduleToFiber_comparison 𝒜 ℬ ψ hψ y hy v.val
 

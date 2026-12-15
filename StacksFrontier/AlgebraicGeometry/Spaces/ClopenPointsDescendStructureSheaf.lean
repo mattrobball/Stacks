@@ -35,17 +35,19 @@ Stacks 0A1C uses `f'_*𝒪_X = 𝒪_{Y'}`.
 * `AlgebraicGeometry.Space.exists_eq_preimage_of_isClopen_of_isIso_fSharp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clopen sets of points descend along `f` when `f_*𝒪_X = 𝒪_Y` -/
 
@@ -80,7 +82,7 @@ theorem exists_eq_preimage_of_isClopen_of_isIso_fSharp (f : X ⟶ Y)
   refine (Iff.of_eq (congrArg
     (fun O : ((BigFppfOver.toScheme B S hS).obj c.obj.left).Opens =>
       pointsToScheme B S hS c.obj.left p ∈ O)
-    (Scheme.preimage_basicOpen_top _ r).symm)).trans ?_
+    (AlgebraicGeometry.Scheme.preimage_basicOpen_top _ r).symm)).trans ?_
   have heq : (BigFppfOver.toScheme B S hS).map
       (smallEtaleChartMapToBase B S hS (chartBaseChangeProjection B S hS f V).hom c)
       (pointsToScheme B S hS c.obj.left p) =
@@ -97,3 +99,4 @@ theorem exists_eq_preimage_of_isClopen_of_isIso_fSharp (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

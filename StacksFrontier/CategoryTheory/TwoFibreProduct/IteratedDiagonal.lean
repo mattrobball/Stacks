@@ -36,28 +36,30 @@ since the defining square reads `αᵢ = (ψᵢ)_X ≫ α₃ ≫ (ψᵢ)_Y⁻¹`
 @[expose] public section
 
 
+namespace Stacks
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
-variable {𝒞 : Type u₂} [Category.{v₂} 𝒞]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮]
+variable {𝒞 : Type u₂} [CategoryTheory.Category.{v₂} 𝒞]
 variable (G₁ G₂ : 𝒞 ⥤ 𝒮)
 
 /-- The combined projection `(p, q) : 𝒞 ×_𝒮 𝒞 ⥤ 𝒞 × 𝒞` of a 2-fibre product. -/
-abbrev projProd : CategoricalPullback G₁ G₂ ⥤ 𝒞 × 𝒞 :=
-  (π₁ G₁ G₂).prod' (π₂ G₁ G₂)
+abbrev projProd : CategoryTheory.Limits.CategoricalPullback G₁ G₂ ⥤ 𝒞 × 𝒞 :=
+  (CategoryTheory.Limits.CategoricalPullback.π₁ G₁ G₂).prod' (CategoryTheory.Limits.CategoricalPullback.π₂ G₁ G₂)
 
 /-- The source of the comparison functor of Stacks 02XF: `(𝒞 ×_𝒮 𝒞) ×_{𝒞 × 𝒞} 𝒞`, the 2-fibre
 product of `(p, q)` and the diagonal of `𝒞`. -/
 abbrev diagComparisonSource : Type _ :=
-  CategoricalPullback (projProd G₁ G₂) (Functor.diag 𝒞)
+  CategoryTheory.Limits.CategoricalPullback (projProd G₁ G₂) (CategoryTheory.Functor.diag 𝒞)
 
 /-- The target of the comparison functor of Stacks 02XF: the explicit model
 `𝒞 ×_{𝒮 × 𝒮} 𝒮` of the 2-fibre product of `G₁ × G₂` and the diagonal of `𝒮`. Its objects are
 triples `(c, s, φ)` with `φ : (G₁ c, G₂ c) ≅ (s, s)`. -/
 abbrev diagComparisonTarget : Type _ :=
-  CategoricalPullback (G₁.prod' G₂) (Functor.diag 𝒮)
+  CategoryTheory.Limits.CategoricalPullback (G₁.prod' G₂) (CategoryTheory.Functor.diag 𝒮)
 
 /-- The first structural isomorphism `ψ₁ : c₁ ≅ c₃` of an object of `diagComparisonSource`. -/
 def diagComparisonFstIso (X : diagComparisonSource G₁ G₂) : X.fst.fst ≅ X.snd :=
@@ -68,16 +70,16 @@ def diagComparisonSndIso (X : diagComparisonSource G₁ G₂) : X.fst.snd ≅ X.
   (CategoryTheory.Prod.snd 𝒞 𝒞).mapIso X.iso
 
 /-- Naturality of a family of isomorphisms, in terms of inverses. -/
-private theorem comp_inv_eq_inv_comp_of_comp_hom_eq {C : Type*} [Category C] {a b a' b' : C}
+private theorem comp_inv_eq_inv_comp_of_comp_hom_eq {C : Type*} [CategoryTheory.Category C] {a b a' b' : C}
     (eX : a ≅ b) (eY : a' ≅ b') {f : a ⟶ a'} {g : b ⟶ b'}
     (h : f ≫ eY.hom = eX.hom ≫ g) : g ≫ eY.inv = eX.inv ≫ f := by
-  rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq, h]
+  rw [CategoryTheory.Iso.eq_inv_comp, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.comp_inv_eq, h]
 
 /-- A morphism `k` is recovered from `g` and isomorphisms `eX`, `eY` as `eX ≫ g ≫ eY⁻¹`. -/
-private theorem eq_hom_comp_comp_inv_of_comp_inv_eq {C : Type*} [Category C] {a b a' b' : C}
+private theorem eq_hom_comp_comp_inv_of_comp_inv_eq {C : Type*} [CategoryTheory.Category C] {a b a' b' : C}
     (eX : a ≅ b) (eY : a' ≅ b') {g : a ⟶ a'} {k : b ⟶ b'}
     (h : k ≫ eY.inv = eX.inv ≫ g) : g = eX.hom ≫ k ≫ eY.inv := by
-  rw [h, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  rw [h, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.id_comp]
 
 /-- Naturality of `diagComparisonFstIso`, in terms of inverses. -/
 lemma diagComparisonFstIso_inv_naturality {X Y : diagComparisonSource G₁ G₂} (f : X ⟶ Y) :
@@ -106,22 +108,22 @@ def diagComparison : diagComparisonSource G₁ G₂ ⥤ diagComparisonTarget G�
       snd := G₁.map f.fst.fst
       w := by
         apply Prod.ext
-        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Iso.prod_hom,
-            Functor.mapIso_hom, Iso.symm_hom]
+        · simp only [CategoryTheory.Functor.prod'_map, CategoryTheory.Functor.diag_map, CategoryTheory.prod_comp, CategoryTheory.Iso.prod_hom,
+            CategoryTheory.Functor.mapIso_hom, CategoryTheory.Iso.symm_hom]
           rw [← G₁.map_comp, ← G₁.map_comp, diagComparisonFstIso_inv_naturality]
-        · simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Iso.prod_hom,
-            Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Category.assoc]
+        · simp only [CategoryTheory.Functor.prod'_map, CategoryTheory.Functor.diag_map, CategoryTheory.prod_comp, CategoryTheory.Iso.prod_hom,
+            CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Category.assoc]
           have hp : G₂.map f.fst.snd ≫ Y.fst.iso.inv
                   = X.fst.iso.inv ≫ G₁.map f.fst.fst := by
-            rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq]; exact f.fst.w.symm
+            rw [CategoryTheory.Iso.eq_inv_comp, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.comp_inv_eq]; exact f.fst.w.symm
           rw [← G₂.map_comp_assoc, diagComparisonSndIso_inv_naturality, G₂.map_comp,
-            Category.assoc, hp] }
+            CategoryTheory.Category.assoc, hp] }
   map_id := by
     intro X
-    apply hom_ext <;> simp
+    apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> simp
   map_comp := by
     intro X Y Z f g
-    apply hom_ext <;> simp
+    apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> simp
 
 /-- The `𝒮`-component of the comparison functor on a morphism is `G₁ α₁`. -/
 @[simp] lemma diagComparison_map_snd {X Y : diagComparisonSource G₁ G₂} (f : X ⟶ Y) :
@@ -145,8 +147,8 @@ lemma diagComparisonSource_hom_fst_snd {X Y : diagComparisonSource G₁ G₂} (f
 image, and it determines the two `P`-components. -/
 instance faithful_diagComparison : (diagComparison G₁ G₂).Faithful where
   map_injective {X Y f g} h := by
-    have hr : f.snd = g.snd := congrArg Hom.fst h
-    refine hom_ext (hom_ext ?_ ?_) hr
+    have hr : f.snd = g.snd := congrArg CategoryTheory.Limits.CategoricalPullback.Hom.fst h
+    refine CategoryTheory.Limits.CategoricalPullback.hom_ext (CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_) hr
     · rw [diagComparisonSource_hom_fst_fst, diagComparisonSource_hom_fst_fst, hr]
     · rw [diagComparisonSource_hom_fst_snd, diagComparisonSource_hom_fst_snd, hr]
 
@@ -158,7 +160,7 @@ instance full_diagComparison : (diagComparison G₁ G₂).Full where
   map_surjective {X Y} h := by
     have hw1 := congrArg (·.1) h.w
     have hw2 := congrArg (·.2) h.w
-    simp only [Functor.prod'_map, Functor.diag_map, prod_comp, Functor.diag_obj] at hw1 hw2
+    simp only [CategoryTheory.Functor.prod'_map, CategoryTheory.Functor.diag_map, CategoryTheory.prod_comp, CategoryTheory.Functor.diag_obj] at hw1 hw2
     have e1 : G₁.map h.fst ≫ G₁.map (diagComparisonFstIso G₁ G₂ Y).inv
             = G₁.map (diagComparisonFstIso G₁ G₂ X).inv ≫ h.snd := hw1
     have e2 : G₂.map h.fst ≫ (G₂.map (diagComparisonSndIso G₁ G₂ Y).inv ≫ Y.fst.iso.inv)
@@ -173,34 +175,34 @@ instance full_diagComparison : (diagComparison G₁ G₂).Full where
     · have hr : h.snd
               = G₁.map ((diagComparisonFstIso G₁ G₂ X).hom ≫ h.fst ≫
                   (diagComparisonFstIso G₁ G₂ Y).inv) := by
-        rw [G₁.map_comp, G₁.map_comp, e1, ← Category.assoc, ← G₁.map_comp, Iso.hom_inv_id,
-            G₁.map_id, Category.id_comp]
+        rw [G₁.map_comp, G₁.map_comp, e1, ← CategoryTheory.Category.assoc, ← G₁.map_comp, CategoryTheory.Iso.hom_inv_id,
+            G₁.map_id, CategoryTheory.Category.id_comp]
       have e2' : G₂.map h.fst ≫ G₂.map (diagComparisonSndIso G₁ G₂ Y).inv ≫ Y.fst.iso.inv
                = G₂.map (diagComparisonSndIso G₁ G₂ X).inv ≫ X.fst.iso.inv ≫ h.snd := by
-        simpa only [Category.assoc] using e2
+        simpa only [CategoryTheory.Category.assoc] using e2
       have key2 : G₂.map ((diagComparisonSndIso G₁ G₂ X).hom ≫ h.fst ≫
                     (diagComparisonSndIso G₁ G₂ Y).inv) ≫ Y.fst.iso.inv
                 = X.fst.iso.inv ≫ h.snd := by
         rw [G₂.map_comp, G₂.map_comp]
-        simp only [Category.assoc]
-        rw [e2', ← Category.assoc, ← G₂.map_comp, Iso.hom_inv_id, G₂.map_id, Category.id_comp]
+        simp only [CategoryTheory.Category.assoc]
+        rw [e2', ← CategoryTheory.Category.assoc, ← G₂.map_comp, CategoryTheory.Iso.hom_inv_id, G₂.map_id, CategoryTheory.Category.id_comp]
       rw [← hr]
-      rw [Iso.comp_inv_eq] at key2
-      rw [key2, ← Category.assoc, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+      rw [CategoryTheory.Iso.comp_inv_eq] at key2
+      rw [key2, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.id_comp]
     · apply Prod.ext
       -- The square is stated through `π₁`/`π₂` of `projProd`; restate it on `ψ₁`/`ψ₂`.
       · change ((diagComparisonFstIso G₁ G₂ X).hom ≫ h.fst ≫
               (diagComparisonFstIso G₁ G₂ Y).inv) ≫ (diagComparisonFstIso G₁ G₂ Y).hom
               = (diagComparisonFstIso G₁ G₂ X).hom ≫ h.fst
-        rw [Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+        rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
       · change ((diagComparisonSndIso G₁ G₂ X).hom ≫ h.fst ≫
               (diagComparisonSndIso G₁ G₂ Y).inv) ≫ (diagComparisonSndIso G₁ G₂ Y).hom
               = (diagComparisonSndIso G₁ G₂ X).hom ≫ h.fst
-        rw [Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-    · apply hom_ext
+        rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
+    · apply CategoryTheory.Limits.CategoricalPullback.hom_ext
       · rfl
-      · rw [diagComparison_map_snd, G₁.map_comp, G₁.map_comp, e1, ← Category.assoc,
-          ← G₁.map_comp, Iso.hom_inv_id, G₁.map_id, Category.id_comp]
+      · rw [diagComparison_map_snd, G₁.map_comp, G₁.map_comp, e1, ← CategoryTheory.Category.assoc,
+          ← G₁.map_comp, CategoryTheory.Iso.hom_inv_id, G₁.map_id, CategoryTheory.Category.id_comp]
 
 -- `(Y.fst, Y.fst)` is `(projProd G₁ G₂).obj ⟨…⟩` only past Mathlib's plain `def`s `π₁`, `π₂`.
 set_option backward.isDefEq.respectTransparency false in
@@ -217,8 +219,8 @@ instance essSurj_diagComparison : (diagComparison G₁ G₂).EssSurj where
               -- taken at is spelled `(projProd G₁ G₂).obj ⟨…⟩`, and then the `𝟙` that surfaces
               -- downstream is invisible to `Functor.map_id` (`rw`/`simp` unify at reducible
               -- transparency, which no longer unfolds the plain `def` `π₂`).
-              iso := Iso.refl (Y.fst, Y.fst) }, ⟨?_⟩⟩
-    refine mkIso (Iso.refl _) ((CategoryTheory.Prod.fst 𝒮 𝒮).mapIso Y.iso) ?_
+              iso := CategoryTheory.Iso.refl (Y.fst, Y.fst) }, ⟨?_⟩⟩
+    refine CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl _) ((CategoryTheory.Prod.fst 𝒮 𝒮).mapIso Y.iso) ?_
     apply Prod.ext
     · simp [diagComparison, diagComparisonFstIso, diagComparisonSndIso]
     · simp only [diagComparison, diagComparisonFstIso, diagComparisonSndIso]
@@ -234,3 +236,4 @@ theorem isEquivalence_diagComparison : (diagComparison G₁ G₂).IsEquivalence 
   { }
 
 end CategoryTheory.Limits.CategoricalPullback
+end Stacks

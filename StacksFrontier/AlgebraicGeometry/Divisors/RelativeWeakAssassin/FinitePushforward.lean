@@ -46,16 +46,18 @@ Stacks Tag 05EZ computes the weakly associated points of that direct image.
 * [Stacks Project, Tag 0CUD](https://stacks.math.columbia.edu/tag/0CUD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Isomorphic sheaves of modules on a scheme have the same weakly associated points. -/
-theorem weaklyAssociatedPoints_congr {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
+theorem weaklyAssociatedPoints_congr {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
     Stacks.Divisors.weaklyAssociatedPoints F = Stacks.Divisors.weaklyAssociatedPoints G :=
   Set.Subset.antisymm
     (weaklyAssociatedPoints_subset_of_mono e.hom)
@@ -65,9 +67,9 @@ theorem weaklyAssociatedPoints_congr {X : Scheme.{u}} {F G : X.Modules} (e : F �
 cartesian square of schemes whose right-hand edge `f` is affine and a quasi-coherent module
 `𝓕` on its upper-right corner, the canonical morphism `g^* f_* 𝓕 ⟶ f'_* (g')^* 𝓕` is an
 isomorphism. -/
-noncomputable def pullbackPushforwardFiberIso (d : BaseChangeDiagram.{u}) [IsAffineHom d.f] :
-    (Scheme.Modules.pullback d.g).obj ((Scheme.Modules.pushforward d.f).obj d.F) ≅
-      (Scheme.Modules.pushforward d.f').obj d.pulledBack :=
+noncomputable def pullbackPushforwardFiberIso (d : BaseChangeDiagram.{u}) [AlgebraicGeometry.IsAffineHom d.f] :
+    (AlgebraicGeometry.Scheme.Modules.pullback d.g).obj ((AlgebraicGeometry.Scheme.Modules.pushforward d.f).obj d.F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward d.f').obj d.pulledBack :=
   haveI := d.isQuasicoherent
   haveI := Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
     d.isPullback d.F
@@ -76,24 +78,24 @@ noncomputable def pullbackPushforwardFiberIso (d : BaseChangeDiagram.{u}) [IsAff
 /-- The weakly associated points of the restriction of a finite direct image to a fibre of the
 base. -/
 private theorem fiberWeaklyAssociatedPoints_pushforward_eq_image
-    {Z X S : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsFinite i]
+    {Z X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [AlgebraicGeometry.IsFinite i]
     (F : Z.Modules) [F.IsQuasicoherent] (s : S) :
     (f.fiberι s) ''
         Stacks.Divisors.weaklyAssociatedPoints
-          ((Scheme.Modules.pullback (f.fiberι s)).obj
-            ((Scheme.Modules.pushforward i).obj F)) =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F)) =
       i '' ((i ≫ f).fiberι s ''
         Stacks.Divisors.weaklyAssociatedPoints
-          ((Scheme.Modules.pullback ((i ≫ f).fiberι s)).obj F)) := by
-  have hpull := (f.isPullback_fiberMap i s).flip
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((i ≫ f).fiberι s)).obj F)) := by
+  have hpull := ((AlgebraicGeometry.Scheme.Hom.isPullback_fiberMap f i s)).flip
   let d : BaseChangeDiagram := {
     X' := (i ≫ f).fiber s, X := Z, S' := f.fiber s, S := X
-    g' := (i ≫ f).fiberι s, f' := f.fiberMap i s, f := i, g := f.fiberι s
+    g' := (i ≫ f).fiberι s, f' := (AlgebraicGeometry.Scheme.Hom.fiberMap f i s), f := i, g := f.fiberι s
     isPullback := hpull, F := F
   }
-  let : IsFinite d.f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpull ‹IsFinite i›
-  let : IsAffineHom d.f := by change IsAffineHom i; infer_instance
+  let : AlgebraicGeometry.IsFinite d.f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpull ‹AlgebraicGeometry.IsFinite i›
+  let : AlgebraicGeometry.IsAffineHom d.f := by change AlgebraicGeometry.IsAffineHom i; infer_instance
   let : d.F.IsQuasicoherent := by
     change F.IsQuasicoherent
     infer_instance
@@ -103,15 +105,15 @@ private theorem fiberWeaklyAssociatedPoints_pushforward_eq_image
     weaklyAssociatedPoints_pushforward_eq_image_of_isFinite d.f' d.pulledBack,
     Set.image_image, Set.image_image]
   refine Set.image_congr fun x _ ↦ ?_
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun g ↦ g x) hpull.w.symm
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun g ↦ g x) hpull.w.symm
 
 /-- **Stacks Project, Tag 0CUD.**  The relative weak assassin of a finite direct image is the
 image of the relative weak assassin on the source. -/
 @[stacks 0CUD]
 theorem relativeWeaklyAssociatedPoints_pushforward_eq_image
-    {Z X S : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsFinite i]
+    {Z X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [AlgebraicGeometry.IsFinite i]
     (F : Z.Modules) [F.IsQuasicoherent] :
-    relativeWeaklyAssociatedPoints f ((Scheme.Modules.pushforward i).obj F) =
+    relativeWeaklyAssociatedPoints f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F) =
       i '' relativeWeaklyAssociatedPoints (i ≫ f) F := by
   unfold relativeWeaklyAssociatedPoints
   rw [Set.image_iUnion]
@@ -121,3 +123,4 @@ theorem relativeWeaklyAssociatedPoints_pushforward_eq_image
 end AlgebraicGeometry
 
 end
+end Stacks

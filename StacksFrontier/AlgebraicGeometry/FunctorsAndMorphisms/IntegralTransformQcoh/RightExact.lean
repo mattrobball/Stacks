@@ -58,10 +58,11 @@ Discrete (Fin n)` rather than by instance search, which cannot cross that univer
 * [Stacks Project, Tag 01XC](https://stacks.math.columbia.edu/tag/01XC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +95,7 @@ theorem isAffineHom_pullback_snd [IsAffine X.left] :
     (IsPullback.of_hasPullback X.hom Y.hom) inferInstance
 
 variable (K : (SheafOfModules.isQuasicoherent
-  (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+  (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
 
 /-- Tensoring the pullback of a quasi-coherent module along the first projection with a
 quasi-coherent kernel gives a quasi-coherent module.  This is the middle stage of the
@@ -102,13 +103,13 @@ pullback--tensor--pushforward formula. -/
 theorem isQuasicoherent_tensorLeftFunctor_pullback
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) :
     (((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-      ⟨(pullback X.hom Y.hom).presheaf,
-        Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+      ⟨(Limits.pullback X.hom Y.hom).presheaf,
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+          (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
       (K.obj))).obj
       ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj))).IsQuasicoherent := by
-  change ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((pullback X.hom
-    Y.hom).toRingedSpace)).presheaf, (((pullback X.hom
+  change ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((Limits.pullback X.hom
+    Y.hom).toRingedSpace)).presheaf, (((Limits.pullback X.hom
     Y.hom).toRingedSpace)).IsSheaf⟩).obj (K.obj)).obj
     (((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj)))).IsQuasicoherent
   exact @AlgebraicGeometry.tensorSheaf_isQuasicoherent _ K.obj _ K.property
@@ -124,14 +125,14 @@ theorem preservesColimitsOfShape_walkingParallelPair_integralTransformFormula [I
   let P₁ := SheafOfModules.isQuasicoherent X.left.ringCatSheaf
   let ι₁ : P₁.FullSubcategory ⥤ X.left.Modules := ObjectProperty.ι P₁
   let PB := Scheme.Modules.pullback (pullback.fst X.hom Y.hom)
-  let J := Opens.grothendieckTopology (pullback X.hom Y.hom).carrier
+  let J := Opens.grothendieckTopology (Limits.pullback X.hom Y.hom).carrier
   let R' : Sheaf J CommRingCat :=
-    ⟨(pullback X.hom Y.hom).presheaf, (pullback X.hom Y.hom).IsSheaf⟩
-  let ten : (pullback X.hom Y.hom).Modules ⥤ (pullback X.hom Y.hom).Modules :=
+    ⟨(Limits.pullback X.hom Y.hom).presheaf, (Limits.pullback X.hom Y.hom).IsSheaf⟩
+  let ten : (Limits.pullback X.hom Y.hom).Modules ⥤ (Limits.pullback X.hom Y.hom).Modules :=
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-      ⟨(pullback X.hom Y.hom).presheaf,
-        Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+      ⟨(Limits.pullback X.hom Y.hom).presheaf,
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+          (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
       (K.obj))
   let pf := Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)
   let : P₁.IsClosedUnderColimitsOfShape WalkingParallelPair :=
@@ -207,3 +208,4 @@ theorem rightExactLinearCoproductFunctor_quasicoherentIntegralTransform [IsAffin
 end AlgebraicGeometry
 
 end
+end Stacks

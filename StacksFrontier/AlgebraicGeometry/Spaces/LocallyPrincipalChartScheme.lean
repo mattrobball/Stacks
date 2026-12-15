@@ -68,9 +68,10 @@ no finiteness of the index is needed, the index being the point set of the chart
 * [Stacks Project, Tag 0C3D](https://stacks.math.columbia.edu/tag/0C3D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u
 
@@ -128,7 +129,7 @@ theorem isLocallyPrincipal_ker_rep_snd_of_isLocallyPrincipal
   let T : SmallEtale B S hS X.obj :=
     ⟨CostructuredArrow.mk g, presheaf_etale_of_isEtale B S hS hg⟩
   let J := ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd g)).ker
-  let Mod := J.unitSubmodule.toSheafOfModules
+  let Mod := (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule J).toSheafOfModules
   choose W m hWaff y hy a ha using
     exists_affine_chart_definingIdealAt_eq_span B S hS X Z hZ T
   -- the chart morphisms on the underlying schemes
@@ -186,3 +187,4 @@ theorem isLocallyPrincipal_ker_rep_snd_of_isLocallyPrincipal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,19 +36,22 @@ This module formalizes part (1) and states the whole lemma.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 /-- The filtration on `X ⊞ X` of the Stacks 05SJ counterexample: `F^n = X ⊞ X` for `n < 0`,
 `F⁰ = X ⊞ 0`, the kernel of the second projection, and `F^n = 0` for `n > 0`. -/
-noncomputable def strictCompCounterexampleFiltration (X : C) : Filtration (X ⊞ X) ℤᵒᵖ :=
+noncomputable def strictCompCounterexampleFiltration (X : C) : CategoryTheory.Filtration (X ⊞ X) ℤᵒᵖ :=
   Filtration.ofAntitone
     (fun n => if n < 0 then ⊤ else if n = 0 then kernelSubobject (biprod.snd : X ⊞ X ⟶ X) else ⊥)
     (fun a b hab => by
@@ -58,45 +61,45 @@ noncomputable def strictCompCounterexampleFiltration (X : C) : Filtration (X ⊞
 /-- Stacks 05SJ (1) in any abelian category with a nonzero object: there are strict morphisms
 `f : A ⟶ B` and `g : B ⟶ D` of `ℤ`-filtered objects whose composite is not strict. -/
 theorem exists_isStrict_not_isStrict_comp {X : C} (hX : ¬ IsZero X) :
-    ∃ (A B D : FilteredObject C ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
+    ∃ (A B D : CategoryTheory.FilteredObject C ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
       IsStrict f ∧ IsStrict g ∧ ¬ IsStrict (f ≫ g) := by
-  have : Nontrivial (Subobject X) := Subobject.nontrivial_of_not_isZero hX
-  let B : FilteredObject C ℤᵒᵖ := ⟨X ⊞ X, strictCompCounterexampleFiltration X⟩
-  have : Mono (biprod.lift (𝟙 X) (𝟙 X)) := mono_of_mono_fac (biprod.lift_fst (𝟙 X) (𝟙 X))
+  have : Nontrivial (CategoryTheory.Subobject X) := CategoryTheory.Subobject.nontrivial_of_not_isZero hX
+  let B : CategoryTheory.FilteredObject C ℤᵒᵖ := ⟨X ⊞ X, strictCompCounterexampleFiltration X⟩
+  have : CategoryTheory.Mono (biprod.lift (𝟙 X) (𝟙 X)) := CategoryTheory.mono_of_mono_fac (biprod.lift_fst (𝟙 X) (𝟙 X))
   refine ⟨_, B, _, pullbackHom B (biprod.lift (𝟙 X) (𝟙 X)), pushforwardHom B biprod.fst,
     inferInstance, inferInstance, fun h => ?_⟩
-  have hB : B.subobject (op 0) = kernelSubobject (biprod.snd : X ⊞ X ⟶ X) := by
+  have hB : (subobject B (op 0)) = kernelSubobject (biprod.snd : X ⊞ X ⟶ X) := by
     exact (Filtration.subobject_ofAntitone _ _ 0).trans (by simp)
   -- `F⁰A = Δ⁻¹(X ⊞ 0) = 0`
-  have hA : (Subobject.pullback (biprod.lift (𝟙 X) (𝟙 X))).obj
+  have hA : (CategoryTheory.Subobject.pullback (biprod.lift (𝟙 X) (𝟙 X))).obj
       (kernelSubobject (biprod.snd : X ⊞ X ⟶ X)) = ⊥ := by
-    set P := (Subobject.pullback (biprod.lift (𝟙 X) (𝟙 X))).obj
+    set P := (CategoryTheory.Subobject.pullback (biprod.lift (𝟙 X) (𝟙 X))).obj
       (kernelSubobject (biprod.snd : X ⊞ X ⟶ X))
-    have hP : P.Factors P.arrow := Subobject.factors_self P
-    rw [Limits.pullback_factors_iff, kernelSubobject_factors_iff] at hP
-    simp only [Category.assoc, biprod.lift_snd, Category.comp_id] at hP
-    rw [← Subobject.mk_arrow P, Subobject.mk_eq_bot_iff_zero]
+    have hP : P.Factors P.arrow := CategoryTheory.Subobject.factors_self P
+    rw [pullback_factors_iff, kernelSubobject_factors_iff] at hP
+    simp only [CategoryTheory.Category.assoc, biprod.lift_snd, CategoryTheory.Category.comp_id] at hP
+    rw [← CategoryTheory.Subobject.mk_arrow P, CategoryTheory.Subobject.mk_eq_bot_iff_zero]
     exact hP
   -- `F⁰D = fst(X ⊞ 0) = X`
-  have hD : (Subobject.exists (biprod.fst : X ⊞ X ⟶ X)).obj
+  have hD : (CategoryTheory.Subobject.«exists» (biprod.fst : X ⊞ X ⟶ X)).obj
       (kernelSubobject (biprod.snd : X ⊞ X ⟶ X)) = ⊤ := by
-    refine top_le_iff.1 (le_trans ?_ ((Subobject.exists biprod.fst).monotone
-      (le_kernelSubobject _ (Subobject.mk (biprod.inl : X ⟶ X ⊞ X))
-        (by rw [← Subobject.underlyingIso_hom_comp_eq_mk, Category.assoc, biprod.inl_snd,
+    refine top_le_iff.1 (le_trans ?_ ((CategoryTheory.Subobject.«exists» biprod.fst).monotone
+      (le_kernelSubobject _ (CategoryTheory.Subobject.mk (biprod.inl : X ⟶ X ⊞ X))
+        (by rw [← CategoryTheory.Subobject.underlyingIso_hom_comp_eq_mk, CategoryTheory.Category.assoc, biprod.inl_snd,
           comp_zero]))))
-    rw [Subobject.exists_mk_eq_imageSubobject, biprod.inl_fst, imageSubobject_mono,
-      Subobject.mk_eq_top_of_isIso]
+    rw [CategoryTheory.Subobject.exists_mk_eq_imageSubobject, biprod.inl_fst, imageSubobject_mono,
+      CategoryTheory.Subobject.mk_eq_top_of_isIso]
   have h0 := (isStrict_iff_exists_eq _).1 h (op 0)
-  rw [pullbackObj_subobject, pushforwardObj_subobject, hB, hA, hD, inf_top_eq, comp_hom,
+  rw [pullbackObj_subobject, pushforwardObj_subobject, hB, hA, hD, inf_top_eq, CategoryTheory.FilteredObject.comp_hom,
     pullbackHom_hom, pushforwardHom_hom, biprod.lift_fst, imageSubobject_mono,
-    Subobject.mk_eq_top_of_isIso, Subobject.bot_eq_zero, Subobject.exists_mk_eq_imageSubobject,
+    CategoryTheory.Subobject.mk_eq_top_of_isIso, CategoryTheory.Subobject.bot_eq_zero, CategoryTheory.Subobject.exists_mk_eq_imageSubobject,
     zero_comp, imageSubobject_zero] at h0
   exact bot_ne_top h0
 
 /-- Stacks 05SJ (1) for vector spaces over a field `k`: there are strict morphisms of
 `ℤ`-filtered `k`-vector spaces whose composite is not strict. -/
 theorem exists_isStrict_not_isStrict_comp_moduleCat (k : Type u) [Field k] :
-    ∃ (A B D : FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
+    ∃ (A B D : CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
       IsStrict f ∧ IsStrict g ∧ ¬ IsStrict (f ≫ g) :=
   exists_isStrict_not_isStrict_comp (X := ModuleCat.of k k)
     (fun h => not_subsingleton k (ModuleCat.isZero_of_iff_subsingleton.1 h))
@@ -110,15 +113,16 @@ morphisms of `ℤ`-filtered vector spaces over any field `k` whose composite is 
 category with a nonzero object (`exists_isStrict_not_isStrict_comp`); (2) `g ∘ f` is strict for \
 `g` a monomorphism; (3) `g ∘ f` is strict for `f` an epimorphism"]
 theorem isStrict_comp_stacks_05SJ (k : Type u) [Field k] (I : Type*) [Category* I] :
-    (∃ (A B D : FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
+    (∃ (A B D : CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) (f : A ⟶ B) (g : B ⟶ D),
       IsStrict f ∧ IsStrict g ∧ ¬ IsStrict (f ≫ g)) ∧
-    (∀ {A B D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D), IsStrict f → IsStrict g →
-      Mono g.hom → IsStrict (f ≫ g)) ∧
-    (∀ {A B D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D), IsStrict f → IsStrict g →
-      Epi f.hom → IsStrict (f ≫ g)) :=
+    (∀ {A B D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D), IsStrict f → IsStrict g →
+      CategoryTheory.Mono g.hom → IsStrict (f ≫ g)) ∧
+    (∀ {A B D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D), IsStrict f → IsStrict g →
+      CategoryTheory.Epi f.hom → IsStrict (f ≫ g)) :=
   ⟨exists_isStrict_not_isStrict_comp_moduleCat k,
     fun f g _ _ _ => IsStrict.comp_of_mono f g, fun f g _ _ _ => IsStrict.comp_of_epi f g⟩
 
 end FilteredObject
 
 end CategoryTheory
+end Stacks

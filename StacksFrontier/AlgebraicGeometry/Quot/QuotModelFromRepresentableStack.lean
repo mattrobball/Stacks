@@ -98,15 +98,17 @@ between models, so it is a property of `F/X/B`.
 * [Stacks Project, Tag 0431](https://stacks.math.columbia.edu/tag/0431)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The converse of Stacks 04SV for the stack attached to a presheaf -/
 
@@ -127,11 +129,11 @@ theorem isAlgebraicSpace_of_isRepresentableByAlgebraicSpace_fibredCategory
   obtain ⟨G, hG, ⟨e⟩⟩ := h
   refine hG.of_iso (NatIso.ofComponents
     (fun U => Equiv.toIso
-      ((PresheafOfCategories.pointwiseEquivOfEquivalenceOver e).symm.equiv U)) ?_)
+      ((CategoryTheory.PresheafOfCategories.pointwiseEquivOfEquivalenceOver e).symm.equiv U)) ?_)
   intro U V g
   apply ConcreteCategory.hom_ext
   intro x
-  exact (PresheafOfCategories.pointwiseEquivOfEquivalenceOver e).symm.naturality g x
+  exact (CategoryTheory.PresheafOfCategories.pointwiseEquivOfEquivalenceOver e).symm.naturality g x
 
 /-- **Stacks 04SV for the stack attached to a presheaf, in both directions.** The category fibred
 in groupoids attached to a presheaf of sets on the big fppf site of `S` is representable by an
@@ -157,8 +159,8 @@ the attached category fibred in groupoids being the category of elements.
 It is the hypothesis of the implication (1) ⟹ (3) of Stacks 04SZ that is not algebraicity. -/
 theorem isStackInSetoids_fibredCategory (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) :
-    (fibredCategory B S hS F).val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
-  PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection F
+    (CategoryTheory.Functor.IsStackInSetoids (fibredCategory B S hS F).val.p (BigFppfOver.topology B S hS)) :=
+  CategoryTheory.PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection F
     (BigFppfOver.topology B S hS) hF (StacksRepresentableCFG.EquivalenceOver.refl _)
 
 end AlgebraicGeometry.Stack
@@ -166,8 +168,9 @@ end AlgebraicGeometry.Stack
 /-! ### The first geometric clause of Stacks 09TU -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : QuotSituation B S hS}
 
 namespace QuotSitePresheafModel
@@ -193,8 +196,8 @@ This is the hypothesis of the implication (1) ⟹ (3) of Stacks 04SZ that is not
 discharged for `Quot_{F/X/B}`. -/
 theorem isStackInSetoids_quotStack (N : QuotSitePresheafModel D)
     (h : Presheaf.IsSheaf (BigFppfOver.topology B S hS) D.quotSitePresheaf) :
-    (Stack.fibredCategory B S hS N.presheaf).val.p.IsStackInSetoids
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInSetoids (Stack.fibredCategory B S hS N.presheaf).val.p
+      (BigFppfOver.topology B S hS)) :=
   Stack.isStackInSetoids_fibredCategory B S hS N.presheaf (N.isSheaf_presheaf h)
 
 /-- **The first geometric clause of Stacks 09TU, reduced to representability of the Quot stack
@@ -220,8 +223,8 @@ theorem isAlgebraicSpace_of_isRepresentableByAlgebraicSpace (N : QuotSitePreshea
 assumed: the Quot presheaf is an fppf sheaf by Stacks 09TT
 (`AlgebraicGeometry.Space.QuotSituation.quotSitePresheaf_isSheaf_fppf`). -/
 theorem isStackInSetoids_quotStack_fppf (N : QuotSitePresheafModel D) :
-    (Stack.fibredCategory B S hS N.presheaf).val.p.IsStackInSetoids
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInSetoids (Stack.fibredCategory B S hS N.presheaf).val.p
+      (BigFppfOver.topology B S hS)) :=
   N.isStackInSetoids_quotStack D.quotSitePresheaf_isSheaf_fppf
 
 /-- **The first geometric clause of Stacks 09TU, reduced to algebraicity of the Quot stack.**  If
@@ -248,7 +251,7 @@ pointwise family of bijections. -/
 def equivalenceOverQuotCatFiberedInGroupoids (N : QuotSitePresheafModel D) :
     StacksRepresentableCFG.EquivalenceOver D.quotCatFiberedInGroupoids.val.p
       (Stack.fibredCategory B S hS N.presheaf).val.p :=
-  PresheafOfCategories.equivalenceOverOfPointwiseEquiv
+  CategoryTheory.PresheafOfCategories.equivalenceOverOfPointwiseEquiv
     { equiv := fun T => (N.iso.app T).toEquiv.symm.trans Equiv.ulift
       naturality := fun {_T _T'} g s => congrArg ULift.down
         (NatTrans.naturality_apply N.iso.inv g s) }
@@ -272,3 +275,4 @@ end QuotSitePresheafModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

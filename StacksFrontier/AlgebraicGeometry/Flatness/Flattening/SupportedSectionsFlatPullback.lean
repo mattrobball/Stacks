@@ -107,16 +107,16 @@ def submoduleIso {F G : X.Modules} (e : F ≅ G) (N : F.Submodule) (P : G.Submod
 /-- An isomorphism of sheaves of modules identifies their submodules of sections supported in a
 fixed subset. -/
 def supportedSectionsIso (Z : Set X) {F G : X.Modules} (e : F ≅ G) :
-    supportedSectionsObj Z F ≅ supportedSectionsObj Z G := by
-  refine submoduleIso e _ _ fun U s ↦ ⟨map_mem_supportedSectionsSubmodule Z e.hom U s, fun hs ↦ ?_⟩
+    AlgebraicGeometry.Scheme.Modules.supportedSectionsObj Z F ≅ AlgebraicGeometry.Scheme.Modules.supportedSectionsObj Z G := by
+  refine submoduleIso e _ _ fun U s ↦ ⟨AlgebraicGeometry.Scheme.Modules.map_mem_supportedSectionsSubmodule Z e.hom U s, fun hs ↦ ?_⟩
   have hcancel : e.inv.app U (e.hom.app U s) = s :=
     congrArg (fun k : F ⟶ F ↦ k.app U s) e.hom_inv_id
-  simpa only [hcancel] using map_mem_supportedSectionsSubmodule Z e.inv U (e.hom.app U s) hs
+  simpa only [hcancel] using AlgebraicGeometry.Scheme.Modules.map_mem_supportedSectionsSubmodule Z e.inv U (e.hom.app U s) hs
 
 /-- An isomorphism of sheaves of modules identifies their quotients by the sections supported in
 a fixed subset. -/
 def supportedSectionsCokernelIso (Z : Set X) {F G : X.Modules} (e : F ≅ G) :
-    cokernel (supportedSectionsι Z F) ≅ cokernel (supportedSectionsι Z G) :=
+    cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F) ≅ cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z G) :=
   cokernel.mapIso _ _ (supportedSectionsIso Z e) e
     (Scheme.Modules.hom_ext _ _ fun _ ↦ rfl)
 
@@ -164,15 +164,15 @@ lemma isIso_map_of_natIso {C D : Type*} [Category* C] [Category* D] {L R : C ⥤
 /-- The sections of `F` supported in the complement of an open `U` are the kernel of the unit of
 the pullback-pushforward adjunction along `U`, compatibly with the two inclusions. -/
 lemma exists_supportedSectionsPullbackKernelIso (U : X.Opens) (F : X.Modules) :
-    ∃ e : supportedSectionsObj (U : Set X)ᶜ F ≅
+    ∃ e : AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (U : Set X)ᶜ F ≅
         kernel ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F),
       e.hom ≫ kernel.ι ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) =
-        supportedSectionsι (U : Set X)ᶜ F := by
+        AlgebraicGeometry.Scheme.Modules.supportedSectionsι (U : Set X)ᶜ F := by
   let η := (Scheme.Modules.restrictAdjunction U.ι).unit.app F
   let θ := (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F
-  let e₀ : supportedSectionsObj (U : Set X)ᶜ F ≅ kernel η :=
-    (isLimit_kernelFork_supportedSectionsι_compl U F).conePointUniqueUpToIso (limit.isLimit _)
-  have he₀ : e₀.hom ≫ kernel.ι η = supportedSectionsι (U : Set X)ᶜ F :=
+  let e₀ : AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (U : Set X)ᶜ F ≅ kernel η :=
+    (AlgebraicGeometry.Scheme.Modules.isLimit_kernelFork_supportedSectionsι_compl U F).conePointUniqueUpToIso (limit.isLimit _)
+  have he₀ : e₀.hom ≫ kernel.ι η = AlgebraicGeometry.Scheme.Modules.supportedSectionsι (U : Set X)ᶜ F :=
     limit.conePointUniqueUpToIso_hom_comp _ WalkingParallelPair.zero
   let e := (Scheme.Modules.pushforward U.ι).mapIso
     ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F)
@@ -190,11 +190,11 @@ of `F` supported in `X ∖ U` is the submodule of sections of `j^* F` supported 
 compatibly with the two inclusions. -/
 lemma exists_pullbackSupportedSectionsIso_of_flat {Y : Scheme.{u}} (j : Y ⟶ X) [Flat j]
     (U : X.Opens) [IsAffineHom U.ι] (F : X.Modules) [F.IsQuasicoherent] :
-    ∃ e : (Scheme.Modules.pullback j).obj (supportedSectionsObj (U : Set X)ᶜ F) ≅
-        supportedSectionsObj (j.base ⁻¹' (U : Set X)ᶜ) ((Scheme.Modules.pullback j).obj F),
-      e.hom ≫ supportedSectionsι (j.base ⁻¹' (U : Set X)ᶜ)
+    ∃ e : (Scheme.Modules.pullback j).obj (AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (U : Set X)ᶜ F) ≅
+        AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (j.base ⁻¹' (U : Set X)ᶜ) ((Scheme.Modules.pullback j).obj F),
+      e.hom ≫ AlgebraicGeometry.Scheme.Modules.supportedSectionsι (j.base ⁻¹' (U : Set X)ᶜ)
           ((Scheme.Modules.pullback j).obj F) =
-        (Scheme.Modules.pullback j).map (supportedSectionsι (U : Set X)ᶜ F) := by
+        (Scheme.Modules.pullback j).map (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (U : Set X)ᶜ F) := by
   let P := Scheme.Modules.pullback j
   let V := j ⁻¹ᵁ U
   let L := Scheme.Modules.pullback V.ι
@@ -231,7 +231,7 @@ lemma exists_pullbackSupportedSectionsIso_of_flat {Y : Scheme.{u}} (j : Y ⟶ X)
   obtain ⟨e₂, h₂⟩ := exists_supportedSectionsPullbackKernelIso V (P.obj F)
   refine ⟨P.mapIso e₀ ≪≫ PreservesKernel.iso P η ≪≫ e₁ ≪≫ e₂.symm, ?_⟩
   change (P.mapIso e₀ ≪≫ PreservesKernel.iso P η ≪≫ e₁ ≪≫ e₂.symm).hom ≫
-    supportedSectionsι (V : Set Y)ᶜ (P.obj F) = _
+    AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set Y)ᶜ (P.obj F) = _
   rw [← h₂]
   simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc]
   rw [h₁, PreservesKernel.iso_hom]
@@ -244,8 +244,8 @@ quotient of `F` by the sections supported in `X ∖ U` is the quotient of `j^* F
 supported in `j⁻¹(X ∖ U)`. -/
 def flatPullbackSupportedSectionsCokernelIso {Y : Scheme.{u}} (j : Y ⟶ X) [Flat j] (U : X.Opens)
     [IsAffineHom U.ι] (F : X.Modules) [F.IsQuasicoherent] :
-    (Scheme.Modules.pullback j).obj (cokernel (supportedSectionsι (U : Set X)ᶜ F)) ≅
-      cokernel (supportedSectionsι (j.base ⁻¹' (U : Set X)ᶜ)
+    (Scheme.Modules.pullback j).obj (cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (U : Set X)ᶜ F)) ≅
+      cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (j.base ⁻¹' (U : Set X)ᶜ)
         ((Scheme.Modules.pullback j).obj F)) :=
   PreservesCokernel.iso (Scheme.Modules.pullback j) _ ≪≫
     cokernel.mapIso _ _ (exists_pullbackSupportedSectionsIso_of_flat j U F).choose (Iso.refl _)

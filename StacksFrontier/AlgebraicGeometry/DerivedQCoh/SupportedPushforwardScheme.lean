@@ -61,16 +61,17 @@ statement, and instance search does not cross the two spellings.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 -- `AlgebraicGeometry` also declares a `CohomologySupportedOn`; this file means the one of
 -- `Stacks.Cohomology.PushforwardRestriction`, opened selectively below, so the other is hidden.
-open AlgebraicGeometry hiding CohomologySupportedOn
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding CohomologySupportedOn
 open CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PushforwardRestriction (CohomologySupportedOn)
 
 universe u

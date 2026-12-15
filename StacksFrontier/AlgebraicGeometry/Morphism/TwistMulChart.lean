@@ -127,7 +127,7 @@ Two further things might seem to stand between those inputs and the hypothesis o
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjShared
 open Stacks.AlgebraicGeometry.ProjTwistChain
@@ -405,7 +405,7 @@ public theorem bundle_mult_twistMap_chart (ψ : SheafGradedAlgebraHom A B) (m n 
       ((Stacks.PullbackTensorIso.pullbackTensorIso
               (mapHom (A.grading U.val) (B.grading U.val)
                 (ψ.sectionHom U.val)).toLRSHom.toShHom).hom.app
-            (twistingSheaf (A.grading U.val) m, twistingSheaf (A.grading U.val) n) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) m, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n) ≫
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(((mapDomain (A.grading U.val) (B.grading U.val)
                 (ψ.sectionHom U.val)).toScheme.toRingedSpace)).presheaf,
@@ -417,7 +417,7 @@ public theorem bundle_mult_twistMap_chart (ψ : SheafGradedAlgebraHom A B) (m n 
             (Stacks.PullbackTensorIso.pullbackTensorIso
                 (mapDomain (A.grading U.val) (B.grading U.val)
                   (ψ.sectionHom U.val)).ι.toLRSHom.toShHom).inv.app
-              (twistingSheaf (B.grading U.val) m, twistingSheaf (B.grading U.val) n)) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) m, ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n)) ≫
         (Scheme.Modules.pullback
             (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι).map
           (twistMultiplicationMap (B.grading U.val) m n) :=
@@ -425,7 +425,7 @@ public theorem bundle_mult_twistMap_chart (ψ : SheafGradedAlgebraHom A B) (m n 
     (Iso.hom_inv_id_app
       (Stacks.PullbackTensorIso.pullbackTensorIso
         (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).toLRSHom.toShHom)
-      (twistingSheaf (A.grading U.val) m, twistingSheaf (A.grading U.val) n))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) m, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n))
     (ProjMapCard.twistMap_comp_pullbackTwistMultiplication
       (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) m n)
 

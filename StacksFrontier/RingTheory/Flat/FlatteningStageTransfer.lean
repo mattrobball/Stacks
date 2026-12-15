@@ -33,14 +33,16 @@ complete dévissage to the next.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v v' w w' x y
 
 namespace Module
+open scoped _root_.Module
 
 /-- `Module.IsFlatAtPrimesAbove` is invariant under an isomorphism of modules. -/
 theorem isFlatAtPrimesAbove_congr {A : Type u} [CommRing A] {C : Type v} [CommRing C]
@@ -202,3 +204,4 @@ theorem IsFlatAtPrimesAbove.of_isLocalHom {A : Type u} [CommRing A] [IsLocalRing
 end Module
 
 end
+end Stacks

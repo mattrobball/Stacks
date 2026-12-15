@@ -104,11 +104,13 @@ the one `CategoryTheory.Sheaf.sectionEquiv` attaches to that morphism.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ v₁ u₁
 
@@ -131,7 +133,7 @@ private theorem isLocallySurjective_terminal_from_of_exists_covering_section
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Every object of the site of Stacks 06TP at a topology in which a surjective smooth
@@ -157,7 +159,7 @@ theorem exists_isAffineObject_cover_nonempty_hom_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (x : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
               𝒳.val.val.p.IsHomLift k α) :
     ∃ x : 𝒳.val.val.obj, IsAffineObject B S hS 𝒳.val.val.p x ∧
       ∀ z : 𝒳.val.val.obj, ∃ T ∈ associatedTopology B S hS 𝒳.val.val.p τ z,
@@ -169,12 +171,12 @@ theorem exists_isAffineObject_cover_nonempty_hom_associatedTopology
   have hsm : AlgebraicStacks.IsSmooth B S hS f :=
     hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty.{u, w, u} B S hS
       (fun _ _ h => Space.IsSmooth B S hS h) 𝒳.property f.hom hfrep hrel
-  let F := CatFiberedInGroupoids.homFunctor f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   have hw : F ⋙ 𝒳.val.val.p = (schemeFibredCategory B S hS U₀).val.p := f.hom.hom.w
   refine ⟨F.obj (Over.mk (𝟙 U₀)), ?_, ?_⟩
   · have hproj : 𝒳.val.val.p.obj (F.obj (Over.mk (𝟙 U₀))) = U₀ :=
       Functor.congr_obj hw (Over.mk (𝟙 U₀))
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj (F.obj (Over.mk (𝟙 U₀)))))
     rwa [hproj]
   · intro z
@@ -185,9 +187,9 @@ theorem exists_isAffineObject_cover_nonempty_hom_associatedTopology
           𝒳.val.val.p.IsHomLift i.2.val φ := fun i => hlift i.2.property
     choose a φ hφ using hch
     refine ⟨Sieve.ofArrows (fun i => F.obj (a i)) φ, ?_, ?_⟩
-    · rw [associatedTopology, Functor.inheritedTopology_eq]
+    · rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
       refine Precoverage.generate_mem_toGrothendieck
-        ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+        ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
           𝒳.val.isFiberedInGroupoids q, ?_⟩
       rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
       refine (τ.over (B.obj hS)).superset_covering (fun V k hk => ?_) hR
@@ -214,7 +216,7 @@ private theorem exists_fppfCovering_fibre_lift_of_isSmooth
     (hsm : AlgebraicStacks.IsSmooth B S hS f) (U : BigFppfOver B S hS) (y : 𝒴.val.val.p.Fiber U) :
     ∃ R ∈ B.topology.over (B.obj hS) U,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-        ∃ (x : 𝒵.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+        ∃ (x : 𝒵.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
           𝒴.val.val.p.IsHomLift k α :=
   exists_fppfCovering_fibre_lift B S hS f hsurj
     (AlgebraicStacks.isFlat_of_isSmooth B S hS f hsm)
@@ -300,19 +302,19 @@ theorem exists_isAffineObject_isLocallySurjective_terminal_from_associatedTopolo
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (x : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
               𝒳.val.val.p.IsHomLift k α) :
     ∃ x : 𝒳.val.val.obj, IsAffineObject B S hS 𝒳.val.val.p x ∧
       Sheaf.IsLocallySurjective (terminal.from
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.val.p τ)).obj x)) := by
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.val.p τ)).obj x)) := by
   obtain ⟨x, hxaff, hcover⟩ :=
     exists_isAffineObject_cover_nonempty_hom_associatedTopology B S hS 𝒳 τ hqc h_lift
   refine ⟨x, hxaff, isLocallySurjective_terminal_from_of_exists_covering_section fun z => ?_⟩
   obtain ⟨T, hT, hhom⟩ := hcover z
   refine ⟨T, hT, fun V g hg => ?_⟩
   obtain ⟨m⟩ := hhom g hg
-  exact ⟨Sheaf.sectionEquiv (associatedTopology B S hS 𝒳.val.val.p τ)
-    ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.val.p τ)).map m)⟩
+  exact ⟨CategoryTheory.Sheaf.sectionEquiv (associatedTopology B S hS 𝒳.val.val.p τ)
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.val.p τ)).map m)⟩
 
 /-- **Condition (1) of Stacks 0GN4 for the fppf site of a quasi-compact algebraic stack, with one
 object.** There is an object `x` of the site lying over an affine scheme for which the
@@ -326,7 +328,7 @@ theorem exists_isAffineObject_isLocallySurjective_terminal_from
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property) :
     ∃ x : 𝒳.val.val.obj, IsAffineObject B S hS 𝒳.val.val.p x ∧
       Sheaf.IsLocallySurjective (terminal.from
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).obj x)) :=
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).obj x)) :=
   exists_isAffineObject_isLocallySurjective_terminal_from_associatedTopology B S hS 𝒳
     B.topology hqc
     fun _ f => exists_fppfCovering_fibre_lift_of_isSmooth B S hS f
@@ -351,7 +353,7 @@ theorem exists_isAffineObject_isLocallySurjective_terminal_from_etale
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property) :
     ∃ x : 𝒳.val.val.obj, IsAffineObject B S hS 𝒳.val.val.p x ∧
       Sheaf.IsLocallySurjective (terminal.from
-        ((Sheaf.sheafifiedYoneda
+        ((CategoryTheory.Sheaf.sheafifiedYoneda
           (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).obj x)) :=
   exists_isAffineObject_isLocallySurjective_terminal_from_associatedTopology B S hS 𝒳
     (etaleTopology B) hqc
@@ -360,3 +362,4 @@ theorem exists_isAffineObject_isLocallySurjective_terminal_from_etale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

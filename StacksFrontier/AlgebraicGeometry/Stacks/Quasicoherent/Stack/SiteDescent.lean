@@ -182,8 +182,8 @@ attribute [local instance] isFibered_rawProjection
 the chosen pullback of the fibre. -/
 private noncomputable def modulePullbackComparison
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (M : modulesOn U) :
-    ofModule ((modulePullback f).obj M) ≅ Functor.pullbackFiber rawProjection (ofModule M) f :=
-  Functor.fiberIsoOfCartesian f (moduleCartesianMap f M)
+    ofModule ((modulePullback f).obj M) ≅ CategoryTheory.Functor.pullbackFiber rawProjection (ofModule M) f :=
+  CategoryTheory.Functor.fiberIsoOfCartesian f (moduleCartesianMap f M)
     (Functor.IsPreFibered.pullbackMap (ofModule M).property f)
     (by have := moduleCartesianMap_isStronglyCartesian f M; infer_instance) inferInstance
 
@@ -197,13 +197,13 @@ private lemma modulePullbackComparison_hom_fac
     Functor.Fiber.fiberInclusion.map (modulePullbackComparison f M).hom ≫
       Functor.IsPreFibered.pullbackMap (ofModule M).property f = moduleCartesianMap f M := by
   dsimp only [modulePullbackComparison]
-  exact Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
+  exact CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 private lemma modulePullbackComparison_naturality
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) {M N : modulesOn U} (φ : N ⟶ M) :
     ofModuleMap ((modulePullback f).map φ) ≫ (modulePullbackComparison f N).hom =
-      (modulePullbackComparison f M).hom ≫ Functor.pullbackFiberHom (ofModuleMap φ) f := by
-  apply Functor.fiber_hom_ext_of_cartesian f (Functor.IsPreFibered.pullbackMap
+      (modulePullbackComparison f M).hom ≫ CategoryTheory.Functor.pullbackFiberHom (ofModuleMap φ) f := by
+  apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian f (Functor.IsPreFibered.pullbackMap
       (ofModule N).property f)
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
   -- The chosen pullback and the inclusion of a fibre are semireducible, so the goal is not
@@ -212,11 +212,11 @@ private lemma modulePullbackComparison_naturality
   -- rewriting is done at `default` transparency with those closed equations.
   have hN := modulePullbackComparison_hom_fac f N
   have hM := modulePullbackComparison_hom_fac f M
-  have hpf : Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberHom (ofModuleMap φ) f) ≫
+  have hpf : Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberHom (ofModuleMap φ) f) ≫
       Functor.IsPreFibered.pullbackMap (ofModule N).property f =
       Functor.IsPreFibered.pullbackMap (ofModule M).property f ≫
         Functor.Fiber.fiberInclusion.map (ofModuleMap φ) :=
-    Functor.pullbackFiberHom_fac (ofModuleMap φ) f
+    CategoryTheory.Functor.pullbackFiberHom_fac (ofModuleMap φ) f
   have hnat : Functor.Fiber.fiberInclusion.map (ofModuleMap ((modulePullback f).map φ)) ≫
       moduleCartesianMap f N =
       moduleCartesianMap f M ≫ Functor.Fiber.fiberInclusion.map (ofModuleMap φ) :=
@@ -255,9 +255,9 @@ private lemma modulePullbackComparison_comp
     ofModuleMap ((modulePullbackCompIso f g).app M).inv ≫
         (modulePullbackComparison (g ≫ f) M).hom =
       (modulePullbackComparison g ((modulePullback f).obj M)).hom ≫
-        Functor.pullbackFiberHom (modulePullbackComparison f M).hom g ≫
-          (Functor.pullbackFiberCompIso (ofModule M) f g).hom := by
-  apply Functor.fiber_hom_ext_of_cartesian (g ≫ f)
+        CategoryTheory.Functor.pullbackFiberHom (modulePullbackComparison f M).hom g ≫
+          (CategoryTheory.Functor.pullbackFiberCompIso (ofModule M) f g).hom := by
+  apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ f)
     (Functor.IsPreFibered.pullbackMap (ofModule M).property (g ≫ f))
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
   -- As in `modulePullbackComparison_naturality`.
@@ -265,21 +265,21 @@ private lemma modulePullbackComparison_comp
   have hg := modulePullbackComparison_hom_fac g ((modulePullback f).obj M)
   have hM := modulePullbackComparison_hom_fac f M
   have hpc : Functor.Fiber.fiberInclusion.map
-        (Functor.pullbackFiberCompIso (ofModule M) f g).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso (ofModule M) f g).hom ≫
       Functor.IsPreFibered.pullbackMap (ofModule M).property (g ≫ f) =
-      Functor.IsPreFibered.pullbackMap (Functor.pullbackFiber rawProjection (ofModule M)
+      Functor.IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber rawProjection (ofModule M)
           f).property g ≫
         Functor.IsPreFibered.pullbackMap (ofModule M).property f :=
-    Functor.pullbackFiberCompIso_hom_fac (ofModule M) f g
+    CategoryTheory.Functor.pullbackFiberCompIso_hom_fac (ofModule M) f g
   have hpfh : Functor.Fiber.fiberInclusion.map
-        (Functor.pullbackFiberHom (modulePullbackComparison f M).hom g) ≫
-      Functor.IsPreFibered.pullbackMap (Functor.pullbackFiber rawProjection (ofModule M)
+        (CategoryTheory.Functor.pullbackFiberHom (modulePullbackComparison f M).hom g) ≫
+      Functor.IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber rawProjection (ofModule M)
           f).property g ≫
         Functor.IsPreFibered.pullbackMap (ofModule M).property f =
       Functor.IsPreFibered.pullbackMap (ofModule ((modulePullback f).obj M)).property g ≫
         Functor.Fiber.fiberInclusion.map (modulePullbackComparison f M).hom ≫
           Functor.IsPreFibered.pullbackMap (ofModule M).property f :=
-    Functor.pullbackFiberHom_fac_assoc (modulePullbackComparison f M).hom g _
+    CategoryTheory.Functor.pullbackFiberHom_fac_assoc (modulePullbackComparison f M).hom g _
   have hcomp : Functor.Fiber.fiberInclusion.map
       (ofModuleMap ((modulePullbackCompIso f g).app M).inv) ≫
       moduleCartesianMap (g ≫ f) M =
@@ -296,8 +296,8 @@ private noncomputable def moduleTransition
     {U V W : AlgebraicGeometry.BigFppfOver B S hS} (M : modulesOn U) (N : modulesOn V)
     (f : W ⟶ U) (g : W ⟶ V)
     (φ : (modulePullback g).obj N ⟶ (modulePullback f).obj M) :
-    Functor.pullbackFiber rawProjection (ofModule M) f ⟶
-      Functor.pullbackFiber rawProjection (ofModule N) g :=
+    CategoryTheory.Functor.pullbackFiber rawProjection (ofModule M) f ⟶
+      CategoryTheory.Functor.pullbackFiber rawProjection (ofModule N) g :=
   (modulePullbackComparison f M).inv ≫ ofModuleMap φ ≫
     (modulePullbackComparison g N).hom
 
@@ -344,8 +344,8 @@ private lemma moduleTransition_naturality_iff
     (f : W ⟶ U) (g : W ⟶ V) (a : M' ⟶ M) (b : N' ⟶ N)
     (t : (modulePullback g).obj N ⟶ (modulePullback f).obj M)
     (t' : (modulePullback g).obj N' ⟶ (modulePullback f).obj M') :
-    (Functor.pullbackFiberHom (ofModuleMap a) f ≫ moduleTransition M' N' f g t' =
-      moduleTransition M N f g t ≫ Functor.pullbackFiberHom (ofModuleMap b) g) ↔
+    (CategoryTheory.Functor.pullbackFiberHom (ofModuleMap a) f ≫ moduleTransition M' N' f g t' =
+      moduleTransition M N f g t ≫ CategoryTheory.Functor.pullbackFiberHom (ofModuleMap b) g) ↔
       (modulePullback g).map b ≫ t = t' ≫ (modulePullback f).map a := by
   rw [← cancel_epi (modulePullbackComparison f M).hom]
   simp only [moduleTransition, Category.assoc, Iso.hom_inv_id_assoc]
@@ -389,22 +389,22 @@ private lemma moduleTransition_pullHom
         (((modulePullbackCompIso g k).app N).inv ≫ (modulePullback k).map φ ≫
           ((modulePullbackCompIso f k).app M).hom) =
       Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := Functor.IsFibered.pullbackPseudofunctor rawProjection)
+        (F := CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection)
         (M₁ := ofModule M) (M₂ := ofModule N) (f₁ := f) (f₂ := g)
         (moduleTransition M N f g φ) k (k ≫ f) (k ≫ g) rfl rfl := by
-  rw [Functor.pullHom_eq]
+  rw [CategoryTheory.Functor.pullHom_eq]
   have : IsIso (ofModuleMap ((modulePullbackCompIso f k).app M).inv) :=
     (ofModuleIso ((modulePullbackCompIso f k).app M)).isIso_inv
   apply (cancel_epi (ofModuleMap ((modulePullbackCompIso f k).app M).inv ≫
     (modulePullbackComparison (k ≫ f) M).hom)).mp
   conv_rhs => rw [modulePullbackComparison_comp]
   simp only [moduleTransition, ofModuleMap_comp, Category.assoc,
-    Iso.hom_inv_id_assoc, Functor.pullbackFiberHom_comp]
+    Iso.hom_inv_id_assoc, CategoryTheory.Functor.pullbackFiberHom_comp]
   rw [← Category.assoc, ofModuleMap_iso_inv_hom]
   simp only [Category.id_comp]
   rw [modulePullbackComparison_comp]
   rw [← Category.assoc, modulePullbackComparison_naturality]
-  simp only [Functor.comp_obj, Category.assoc, Functor.pullbackFiberHom_hom_inv_id_assoc]
+  simp only [Functor.comp_obj, Category.assoc, CategoryTheory.Functor.pullbackFiberHom_hom_inv_id_assoc]
 
 /-! ### Descent data on the site compared with the fibres -/
 
@@ -420,7 +420,7 @@ private noncomputable def moduleDescentToFiber
     {I : Type w} {U : AlgebraicGeometry.BigFppfOver B S hS}
     {X : I → AlgebraicGeometry.BigFppfOver B S hS} {f : ∀ i, X i ⟶ U}
     (D : restrictedQCohData f) :
-    (Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f where
+    (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f where
   obj i := ofModule ⟨D.obj.obj i, D.property i⟩
   hom Y q i j a b ha hb := moduleTransition ⟨D.obj.obj i, D.property i⟩
     ⟨D.obj.obj j, D.property j⟩ a b (ObjectProperty.homMk (D.obj.hom q b a hb ha))
@@ -457,7 +457,7 @@ private noncomputable def moduleDescentFunctor
     {I : Type w} {U : AlgebraicGeometry.BigFppfOver B S hS}
     {X : I → AlgebraicGeometry.BigFppfOver B S hS} (f : ∀ i, X i ⟶ U) :
     (restrictedQCohData f)ᵒᵖ ⥤
-      (Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f where
+      (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f where
   obj D := moduleDescentToFiber D.unop
   map φ := moduleDescentMap φ.unop
   map_id D := by
@@ -522,7 +522,7 @@ private lemma moduleDescentFunctor_essSurj
   rintro ⟨obj, hom, pull, self, comp⟩
   choose M hM using fun i => exists_module_of_fiber (obj i)
   obtain rfl : (fun i => ofModule (M i)) = obj := funext hM
-  let D : (Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f :=
+  let D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).DescentData f :=
     ⟨_, hom, pull, self, comp⟩
   let t : ∀ {Y : AlgebraicGeometry.BigFppfOver B S hS} (q : Y ⟶ U) {i j : I}
       (a : Y ⟶ X i) (b : Y ⟶ X j) (_ : a ≫ f i = q) (_ : b ≫ f j = q),
@@ -560,10 +560,10 @@ private lemma moduleDescentFunctor_essSurj
     }, fun i => (M i).property⟩
   refine ⟨Opposite.op E, ⟨Pseudofunctor.DescentData.isoMk (fun i => Iso.refl _) ?_⟩⟩
   intro Y q i j a b ha hb
-  change Functor.pullbackFiberHom (𝟙 (ofModule (M i))) a ≫ D.hom q a b ha hb =
+  change CategoryTheory.Functor.pullbackFiberHom (𝟙 (ofModule (M i))) a ≫ D.hom q a b ha hb =
     moduleTransition (M i) (M j) a b (t q b a hb ha) ≫
-      Functor.pullbackFiberHom (𝟙 (ofModule (M j))) b
-  simp only [Functor.pullbackFiberHom_id, Category.comp_id]
+      CategoryTheory.Functor.pullbackFiberHom (𝟙 (ofModule (M j))) b
+  simp only [CategoryTheory.Functor.pullbackFiberHom_id, Category.comp_id]
   exact (Category.id_comp _).trans (ht q b a hb ha).symm
 
 private lemma moduleDescentFunctor_isEquivalence
@@ -590,10 +590,10 @@ private lemma modulePullbackComparison_comp'
     ofModuleMap ((modulePullbackCompIso' f g q h).app M).inv ≫
         (modulePullbackComparison q M).hom =
       (modulePullbackComparison g ((modulePullback f).obj M)).hom ≫
-        Functor.pullbackFiberHom (modulePullbackComparison f M).hom g ≫
-          (Functor.pullbackFiberCompIso' (ofModule M) f g q h).hom := by
+        CategoryTheory.Functor.pullbackFiberHom (modulePullbackComparison f M).hom g ≫
+          (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) f g q h).hom := by
   subst q
-  simpa [modulePullbackCompIso', Functor.pullbackFiberCompIso'_rfl]
+  simpa [modulePullbackCompIso', CategoryTheory.Functor.pullbackFiberCompIso'_rfl]
     using modulePullbackComparison_comp f g M
 
 private lemma modulePullbackCompIso'_hom
@@ -637,13 +637,13 @@ private lemma moduleCanonicalComparison
     {U V W Z : AlgebraicGeometry.BigFppfOver B S hS}
     (M : modulesOn U) (f : V ⟶ U) (g : W ⟶ U) (a : Z ⟶ V) (b : Z ⟶ W)
     (q : Z ⟶ U) (ha : a ≫ f = q) (hb : b ≫ g = q) :
-    Functor.pullbackFiberHom (modulePullbackComparison f M).hom a ≫
-        (Functor.pullbackFiberCompIso' (ofModule M) f a q ha).hom ≫
-        (Functor.pullbackFiberCompIso' (ofModule M) g b q hb).inv =
+    CategoryTheory.Functor.pullbackFiberHom (modulePullbackComparison f M).hom a ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) f a q ha).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) g b q hb).inv =
       moduleTransition ((modulePullback f).obj M) ((modulePullback g).obj M) a b
         (((modulePullbackCompIso' g b q hb).app M).hom ≫
           ((modulePullbackCompIso' f a q ha).app M).inv) ≫
-        Functor.pullbackFiberHom (modulePullbackComparison g M).hom b := by
+        CategoryTheory.Functor.pullbackFiberHom (modulePullbackComparison g M).hom b := by
   apply (cancel_epi (modulePullbackComparison a ((modulePullback f).obj M)).hom).mp
   simp only [moduleTransition, ofModuleMap_comp, Category.assoc, Iso.hom_inv_id_assoc]
   have hf := modulePullbackComparison_comp' f a q ha M
@@ -652,7 +652,7 @@ private lemma moduleCanonicalComparison
   have : IsIso (ofModuleMap ((modulePullbackCompIso' f a q ha).app M).inv) :=
     (ofModuleIso ((modulePullbackCompIso' f a q ha).app M)).isIso_inv
   apply (cancel_epi (ofModuleMap ((modulePullbackCompIso' f a q ha).app M).inv)).mpr
-  apply (cancel_mono (Functor.pullbackFiberCompIso' (ofModule M) g b q hb).hom).mp
+  apply (cancel_mono (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) g b q hb).hom).mp
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [← hg, ← Category.assoc, ofModuleMap_iso_hom_inv, Category.id_comp]
 

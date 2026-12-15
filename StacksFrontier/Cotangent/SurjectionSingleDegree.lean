@@ -77,13 +77,15 @@ there (`CommAlgCat.cotangentComplex_isZero_pos`), so the homology does.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -193,3 +195,4 @@ end Surjective
 end CommAlgCat
 
 end
+end Stacks

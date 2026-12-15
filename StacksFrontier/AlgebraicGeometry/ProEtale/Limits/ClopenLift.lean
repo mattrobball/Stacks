@@ -56,9 +56,10 @@ constructed before the clopen criterion rather than after it.
 * [Stacks Project, Tag 0977](https://stacks.math.columbia.edu/tag/0977)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
@@ -90,7 +91,7 @@ theorem t1Space_closedPoints : T1Space (closedPoints X) :=
 closed in the constructible topology. -/
 theorem spectralSpace_closedPoints [WLocalSpace X] : SpectralSpace (closedPoints X) :=
   spectralSpace_of_isClosed_constructibleTopology _
-    WLocalSpace.isClosed_closedPoints.isClosed_constructibleTopology
+    (IsClosed.isClosed_constructibleTopology WLocalSpace.isClosed_closedPoints)
 
 /-- Every point of a w-local space is in the same connected component as any of its
 specializations. -/
@@ -416,7 +417,7 @@ theorem stratumIdempotent_mul_eq_of_clopen_subset (E₁ E₂ : Finset A)
 /-- The stratum clopens of a finite subset `E ⊆ A` partition `Spec B`. -/
 theorem stratumClopen_partition (E : Finset A) :
     (∀ x : PrimeSpectrum B, ∃ i : {E' : Finset A // E' ⊆ E}, x ∈ stratumClopen f E i) ∧
-      Pairwise fun i j : {E' : Finset A // E' ⊆ E} =>
+      _root_.Pairwise fun i j : {E' : Finset A // E' ⊆ E} =>
         Disjoint (stratumClopen f E i : Set (PrimeSpectrum B))
           (stratumClopen f E j : Set (PrimeSpectrum B)) := by
   refine ⟨fun x => ?_, fun i j hij => ?_⟩
@@ -535,3 +536,4 @@ end StratumClopen
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

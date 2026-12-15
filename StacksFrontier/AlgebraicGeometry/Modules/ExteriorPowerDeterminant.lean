@@ -37,19 +37,21 @@ of the exterior power, and applies it to the split sequence
 * [Stacks Project, Tag 0B38](https://stacks.math.columbia.edu/tag/0B38)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **[Stacks, Tag 0B38] on a scheme, in the constant-rank form.** For a short exact sequence
 `0 ⟶ ℰ' ⟶ ℰ ⟶ ℰ'' ⟶ 0` of `𝒪_X`-modules with `ℰ'` finite locally free of rank `r'` and `ℰ''`
 of rank `k + 1`, the canonical comparison `⋀^{r'} ℰ' ⊗ ⋀^{k+1} ℰ'' ⟶ ⋀^{r'+k+1} ℰ` is an
 isomorphism. -/
-def exteriorPowerTensorExteriorPowerIso {X : Scheme.{u}} {E' E E'' : X.Modules}
+def exteriorPowerTensorExteriorPowerIso {X : AlgebraicGeometry.Scheme.{u}} {E' E E'' : X.Modules}
     (f : E' ⟶ E) (g : E ⟶ E'') (w : f ≫ g = 0) (hS : (ShortComplex.mk f g w).ShortExact)
     (r' k : ℕ) [hE' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r']
     [hE'' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E'' (k + 1)] :
@@ -58,12 +60,12 @@ def exteriorPowerTensorExteriorPowerIso {X : Scheme.{u}} {E' E E'' : X.Modules}
           (exteriorPower E' (r' : ℤ))).obj (exteriorPower E'' ((k + 1 : ℕ) : ℤ))) ≅
       exteriorPower E ((r' + (k + 1) : ℕ) : ℤ) :=
   @asIso _ _ _ _ _ (@Stacks.SheafOfModules.TopWedge.isIso_detComparison _ X.sheaf E' E E''
-    (_root_.SheafOfModules.algebras _ E') (_root_.SheafOfModules.algebras _ E)
-    (_root_.SheafOfModules.algebras _ E'') f g w hS.exact hS.mono_f hS.epi_g r' k hE' hE'')
+    (SheafOfModules.algebras _ E') (SheafOfModules.algebras _ E)
+    (SheafOfModules.algebras _ E'') f g w hS.exact hS.mono_f hS.epi_g r' k hE' hE'')
 
 section Biproduct
 
-variable {X : Scheme.{u}} (L : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
 
 /-- A biproduct over `Fin 1` is its only summand. -/
 def biproductFinOneIso : (⨁ fun _ : Fin 1 => L) ≅ L where
@@ -146,3 +148,4 @@ end Biproduct
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

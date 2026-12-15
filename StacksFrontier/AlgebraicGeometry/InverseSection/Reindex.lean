@@ -44,7 +44,7 @@ monoidal instance is needed to use them; this is why `tensorPowAddIsoSheaf` is u
 universe v u w
 
 open CategoryTheory Opposite Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 namespace Stacks.InverseSection
 

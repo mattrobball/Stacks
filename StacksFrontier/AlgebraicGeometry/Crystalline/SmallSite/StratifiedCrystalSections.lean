@@ -43,6 +43,7 @@ This module does so.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -125,7 +126,7 @@ variable (hp M) in
 `Crystalline.uniformLevel` at which the levels `T(0)_e` are cut out. -/
 noncomputable abbrev stratLevelSubmodule (e : ℕ) : Submodule (envD S hp) M :=
   DividedPowers.pAdicIdeal (A := envD S hp) S.p ^
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) • ⊤
+    (uniformLevel (affineSituation S hp) + e) • ⊤
 
 /-! ### The sections over a level -/
 
@@ -162,7 +163,7 @@ theorem surjective_wholeSpaceDescentSystem_a (e : ℕ) :
 /-- The kernel of the structure map `D → Γ(T(0)_e, 𝒪)` of the system is `p^{N+e} D`. -/
 theorem wholeSpaceDescentSystem_a_eq_zero_iff (e : ℕ) (d : envD S hp) :
     (wholeSpaceDescentSystem S hp).a e d = 0 ↔ d ∈ DividedPowers.pAdicIdeal (A := envD S hp) S.p ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) :=
+      (uniformLevel (affineSituation S hp) + e) :=
   levelSectionsScalars_eq_zero_iff hp ⦋0⦌ e d
 
 /-- **The sections of the crystal of a stratified module over the level `T(0)_e` are
@@ -371,7 +372,7 @@ theorem surjective_stratToLimit (hM : IsPAdicallyComplete S.p (envD S hp) M) :
   refine (stratLevelEquiv_stratLevelMap E e L).trans ?_
   rw [← hmm e]
   exact ((hL _).symm.trans (hcompat (by omega : e ≤
-    _root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+    uniformLevel (affineSituation S hp) + e)))
 
 /-- **The limit module of the crystal of a `p`-adically complete stratified module is the
 module**: `lim_e Γ(T(0)_e, ℱ) ≅ M` for `ℱ = ...SmallSite.stratCrystal E`, the inverse of
@@ -473,3 +474,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

@@ -85,8 +85,8 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
-open CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_commShift)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_commShift)
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
@@ -179,7 +179,7 @@ theorem modelsComparisonCommShift₂_of_complexes
   let := kFlatQuotient_commShift (Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf)
   let := curryModelsPullbackOfTensor_commShift₂Int f
   let := curryModelsTensorOfPullbacks_commShift₂Int f
-  exact NatTrans.CommShift₂.of_essSurj _ _ (kFlatQuotientY (Y := Y)) (kFlatQuotientY (Y := Y))
+  exact CategoryTheory.NatTrans.CommShift₂.of_essSurj _ _ (kFlatQuotientY (Y := Y)) (kFlatQuotientY (Y := Y))
     h.1 h.2
 
 end Stacks.Cohomology.DerivedPullbackTensor

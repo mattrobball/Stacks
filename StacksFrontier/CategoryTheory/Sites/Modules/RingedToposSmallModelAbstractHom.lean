@@ -57,9 +57,10 @@ projected one, which is the spelling `AlgebraicGeometry.RingedToposHom.inverse` 
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v u
@@ -75,21 +76,21 @@ and the inverse of Mathlib's equivalence of sheaf categories
 `CategoryTheory.Equivalence.sheafCongr`, on the nose, so the adjunction is that equivalence read
 as an adjunction and the left exactness of the inverse image is unconditional. -/
 def smallModelToposMorphism :
-    MorphismOfTopoi (GrothendieckTopology.smallModel.{w} X.J X.O).Topos X.Topos where
+    MorphismOfTopoi (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O).Topos X.Topos where
   inverseImage := (equivSmallModel.{w} X.C).inverse.sheafPushforwardContinuous (Type w)
-    (GrothendieckTopology.smallModelTopology.{w} X.J) X.J
+    (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J) X.J
   pushforward := (equivSmallModel.{w} X.C).functor.sheafPushforwardContinuous (Type w)
-    X.J (GrothendieckTopology.smallModelTopology.{w} X.J)
-  adj := (Equivalence.sheafCongr X.J (GrothendieckTopology.smallModelTopology.{w} X.J)
+    X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J)
+  adj := (Equivalence.sheafCongr X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J)
     (equivSmallModel.{w} X.C) (Type w)).toAdjunction
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous
-    (GrothendieckTopology.smallModelTopology.{w} X.J) X.J (equivSmallModel.{w} X.C).inverse (Type w)
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
+    (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J) X.J (equivSmallModel.{w} X.C).inverse (Type w)
 
 /-- The direct image of sheaves of sets along the comparison is an equivalence of topoi, being
 the inverse of `CategoryTheory.Equivalence.sheafCongr`. -/
 theorem isEquivalence_smallModelToposMorphism_pushforward :
     (smallModelToposMorphism.{w} X).pushforward.IsEquivalence :=
-  inferInstanceAs ((Equivalence.sheafCongr X.J (GrothendieckTopology.smallModelTopology.{w} X.J)
+  inferInstanceAs ((Equivalence.sheafCongr X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J)
     (equivSmallModel.{w} X.C) (Type w)).inverse.IsEquivalence)
 
 attribute [local instance]
@@ -103,11 +104,11 @@ restriction along the comparison of sites.**  The identification is the identity
 def pushforwardCommRingIsoSmallModel :
     pushforwardCommRingFunctor.{w, w, w, w, v, u} (smallModelToposMorphism.{w} X) ≅
       (equivSmallModel.{w} X.C).functor.sheafPushforwardContinuous CommRingCat.{w}
-        X.J (GrothendieckTopology.smallModelTopology.{w} X.J) :=
+        X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J) :=
   NatIso.ofComponents
-    (fun O ↦ restrictionCommRingIso X.J (GrothendieckTopology.smallModelTopology.{w} X.J)
+    (fun O ↦ restrictionCommRingIso X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J)
       (equivSmallModel.{w} X.C).functor O)
-    (fun a ↦ restrictionCommRingIso_naturality X.J (GrothendieckTopology.smallModelTopology.{w} X.J)
+    (fun a ↦ restrictionCommRingIso_naturality X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J)
       (equivSmallModel.{w} X.C).functor a)
 
 /-- **The comparison of the model with the ringed topos it models, as an abstract morphism of
@@ -115,11 +116,11 @@ ringed topoi** `(model) ⟶ X`.  The geometric datum is
 `AlgebraicGeometry.RingedSite.smallModelToposMorphism` and the structure map is the unit
 isomorphism `CategoryTheory.GrothendieckTopology.smallModelStructureIso` read through
 `AlgebraicGeometry.RingedSite.pushforwardCommRingIsoSmallModel`. -/
-def toSmallModelAbstractHom : RingedToposHom (GrothendieckTopology.smallModel.{w} X.J X.O) X where
+def toSmallModelAbstractHom : RingedToposHom (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O) X where
   toToposHom := smallModelToposMorphism.{w} X
-  fSharp := (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom ≫
+  fSharp := (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom ≫
     ((pushforwardCommRingIsoSmallModel.{w} X).app
-      (GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).inv
+      (CategoryTheory.GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).inv
 
 /-- The morphism of topoi underlying `AlgebraicGeometry.RingedSite.toSmallModelAbstractHom` is
 `AlgebraicGeometry.RingedSite.smallModelToposMorphism`. -/
@@ -134,18 +135,18 @@ sheaf. -/
 @[simp]
 theorem toSmallModelAbstractHom_fSharp :
     (toSmallModelAbstractHom.{w} X).fSharp =
-      (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom ≫
+      (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom ≫
       ((pushforwardCommRingIsoSmallModel.{w} X).app
-        (GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).inv := rfl
+        (CategoryTheory.GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).inv := rfl
 
 /-- **The structure map of the comparison is an isomorphism**, being a composite of two
 isomorphisms.  With the direct image an equivalence of topoi, this says that the comparison is an
 equivalence of ringed topoi and not merely a morphism. -/
 theorem isIso_toSmallModelAbstractHom_fSharp :
     IsIso (toSmallModelAbstractHom.{w} X).fSharp :=
-  (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O ≪≫
+  (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O ≪≫
     ((pushforwardCommRingIsoSmallModel.{w} X).app
-      (GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).symm).isIso_hom
+      (CategoryTheory.GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O)).symm).isIso_hom
 
 attribute [local instance] AlgebraicGeometry.RingedSite.isIso_toSmallModelAbstractHom_fSharp
 
@@ -161,9 +162,10 @@ attribute [local instance]
 /-- **The inverse of the comparison**, an abstract morphism of ringed topoi `X ⟶ (model)`.  Its
 geometric datum is the comparison's read backwards and its structure map is the inverse of the
 inverse-image form of the comparison's. -/
-def fromSmallModelAbstractHom : RingedToposHom X (GrothendieckTopology.smallModel.{w} X.J X.O) :=
+def fromSmallModelAbstractHom : RingedToposHom X (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O) :=
   (toSmallModelAbstractHom.{w} X).inverse
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

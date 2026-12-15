@@ -47,33 +47,35 @@ version of this paragraph said that derivation is not in the library; that is fa
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules Stacks.SheafOfModules
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {F F' : X.Modules} (f : F ⟶ F')
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] {F F' : X.Modules} (f : F ⟶ F')
   (r s : ℕ)
-  [(exteriorPower F (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
-  [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F' (r : ℤ))).IsFinitePresentation]
+  [(AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)).IsFinitePresentation]
+  [(ReflexiveModules.dualSheaf (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))).IsFinitePresentation]
+  [(AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)).IsFinitePresentation]
+  [(ReflexiveModules.dualSheaf (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))).IsFinitePresentation]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-    (reflexiveHull (exteriorPower F (r : ℤ)))]
+    (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)))]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-    (reflexiveHull (exteriorPower F' (r : ℤ)))]
+    (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)))]
 
 /-- **The determinant comparison map of [Stacks, Tag 0B3T] twists by at most `min s r` copies of
 the divisor.** -/
 theorem exists_pow_le_min_tensorIso_detMap
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X))
     [IsDomain (ringStalk X.sheaf Z.genericPoint)]
@@ -90,17 +92,18 @@ theorem exists_pow_le_min_tensorIso_detMap
     (hr' : Module.finrank (ringStalk X.sheaf Z.genericPoint)
       (modStalk F' Z.genericPoint ⧸
         Submodule.torsion (ringStalk X.sheaf Z.genericPoint) (modStalk F' Z.genericPoint)) = r)
-    (hf : detMap f (r : ℤ) ≠ 0)
+    (hf : AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ) ≠ 0)
     (hoff : ∀ x : X, x ∉ D.supportSet →
-      Function.Surjective (Stacks.ModuleStalk.mapFun (detMap f (r : ℤ)) x)) :
+      Function.Surjective (Stacks.ModuleStalk.mapFun (AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ)) x)) :
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-          ((reflexiveHull (exteriorPower F (r : ℤ))))) ≅
-      reflexiveHull (exteriorPower F' (r : ℤ))) :=
+          ((reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))) :=
   exists_pow_le_tensorIso_of_surjective_stalk_off _ _ D hDint hD Z hZ hf (min s r)
     (length_quotient_range_map_detMap_le_min f r s Z.genericPoint e hr hr') hoff
 
 end AlgebraicGeometry
 
 end
+end Stacks

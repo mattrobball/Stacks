@@ -51,7 +51,7 @@ of the conormal sequence of [Stacks, Tag 067L].
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -95,15 +95,15 @@ of [Stacks, Tag 01R4] is nonzero. Then `i^* Ω_{X'/Y'}` is a zero object. -/
 public theorem isZero_pullback_relativeDifferentials_of_exceptionalCurvePair (k : Type u)
     [Field k] (hsec : ConormalSequenceSecondArrow.{u})
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (j : D.subscheme ⟶ Y') [IsImmersion j] (hj : g ≫ D'.subschemeι = j)
     (h : D.subschemeι ≫ f' = j)
     (hne : Stacks.Immersion.immersionConormalSheafMap D.subschemeι D'.subschemeι g f'
       (Stacks.Immersion.toShHom_square (h.trans hj.symm)) ≠ 0) :
     IsZero ((Scheme.Modules.pullback D.subschemeι).obj
-      (Scheme.Hom.relativeDifferentials f')) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) := by
   have := isIso_immersionConormalSheafMap_of_exceptionalCurvePair k f' hE hE' g he
     (h.trans hj.symm) hne
   exact isZero_pullback_relativeDifferentials_of_epi hsec D.subschemeι j f' h

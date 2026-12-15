@@ -215,7 +215,7 @@ theorem chowCohomologyRestriction_powerSumClassComplex_eq
             (ComplexShape.up ℤ)).obj P) a k p) :
     chowCohomologyRestriction C G (g ≫ sX) (pullback.fst g g) (p : ℤ) hgys
         (powerSumClassComplex C G (g ≫ sX) W P a k p) =
-      bivariantClassCongrBase C G (𝟙 (pullback g g))
+      bivariantClassCongrBase C G (𝟙 (Limits.pullback g g))
         (selfPullbackSnd_comp_structureMorphism_eq C sX g)
         (selfPullbackSnd_comp_structureMorphism_eq C sX g) (hv := Category.id_comp _)
         (hv' := Category.id_comp _) (p : ℤ)
@@ -232,7 +232,7 @@ theorem chowCohomologyRestriction_powerSumClassComplex_eq
 /-! ### Existence at a bare envelope -/
 
 variable (hgysP : G.IsNaturalUnderProperPushforward)
-  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : IsEnvelope g)
+  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : AlgebraicGeometry.IsEnvelope g)
 
 include hgysP hgysC hgE in
 /-- **Existence of the class `P_p` descending along an envelope, for a complex bounded in a range

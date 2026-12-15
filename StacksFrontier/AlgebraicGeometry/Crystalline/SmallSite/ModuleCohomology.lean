@@ -190,10 +190,11 @@ What is **not** proved here:
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -452,7 +453,7 @@ functor of the `A`-module-valued global sections, by definition of the latter. -
 theorem derivedModuleGlobalSections_comp_homologyFunctor (j : ℤ) :
     derivedModuleGlobalSections S ⋙
         DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) j =
-      (baseModuleGlobalSections S).rightDerivedPlus j :=
+      (CategoryTheory.Functor.rightDerivedPlus (baseModuleGlobalSections S) j) :=
   rfl
 
 /-- **The derived and the graded module-valued crystalline theories agree**:
@@ -480,7 +481,7 @@ theorem isZero_homology_derivedModuleGlobalSections_of_injective
     (M : ModuleSheaf S) [Injective M] (j : ℤ) (hj : j ≠ 0) :
     IsZero ((DerivedCategory.Plus.homologyFunctor
       (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) j).obj ((derivedModuleGlobalSections S).obj M)) :=
-  Functor.isZero_rightDerivedPlus_obj_injective (baseModuleGlobalSections S) j hj M
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (baseModuleGlobalSections S) j hj M
 
 end RGamma
 
@@ -489,3 +490,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

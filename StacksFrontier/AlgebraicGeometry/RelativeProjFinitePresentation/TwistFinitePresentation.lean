@@ -73,7 +73,7 @@ open, and the structure map lands in degree zero, which is the hypothesis of
 `Stacks.ProjTwistFinitePresentation.isFinitePresentation_twistingSheaf`. -/
 public theorem isFinitePresentation_twistingSheaf_grading (U : S.Opens)
     (hA : (A.strHom U).FinitePresentation) (t : ℤ) :
-    SheafOfModules.IsFinitePresentation.{u, u, u} (twistingSheaf (A.grading U) t) := by
+    SheafOfModules.IsFinitePresentation.{u, u, u} (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) t) := by
   let _ := A.sectionRingAlgebra U
   let _ : Algebra.FinitePresentation Γ(S, U) (A.sectionRing U) :=
     RingHom.finitePresentation_algebraMap.mp hA

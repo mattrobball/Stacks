@@ -50,28 +50,30 @@ index of minors is `n - r` for the number `n` of generators of the chosen presen
 * [Stacks Project, Tag 00RM](https://stacks.math.columbia.edu/tag/00RM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Algebra MvPolynomial
+open _root_.CategoryTheory _root_.Algebra _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of the source of a morphism of schemes lies in an affine open contained in the
 preimage of an affine open of the target. -/
-theorem exists_affineOpen_le_preimage {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∃ V : S.Opens, IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V := by
+theorem exists_affineOpen_le_preimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ ∃ V : S.Opens, AlgebraicGeometry.IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V := by
   obtain ⟨V, hV, hfxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := ⊤) trivial
   obtain ⟨U, hU, hxU, hUV⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hfxV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hfxV
   exact ⟨U, hU, hxU, V, hV, hUV⟩
 
 /-- For a morphism locally of finite type, the sections on an affine chart over an affine open of
 the target with Noetherian sections are a finitely presented algebra. -/
-theorem finitePresentation_appLE {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+theorem finitePresentation_appLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) [IsNoetherianRing Γ(S, V)] :
     letI := Stacks.Smooth.algebraAppLE f hUV
     Algebra.FinitePresentation Γ(S, V) Γ(X, U) := by
@@ -86,8 +88,8 @@ open `Spec R = V` with `R` Noetherian, and a presentation of `A` over `R` by `n`
 `m` relations `f_j`, the stalk at `x` of the `r`-th Fitting ideal sheaf of `Ω_{X/S}` is generated
 in `𝒪_{X,x}` by the `(n - r) × (n - r)` minors of `(∂f_j/∂x_i)`. -/
 theorem stalk_fittingIdeal_eq_map_minorIdeal_jacobian
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) (x : X)
-    (U : X.affineOpens) (hxU : x ∈ U.val) {V : S.Opens} (hV : IsAffineOpen V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℕ) (x : X)
+    (U : X.affineOpens) (hxU : x ∈ U.val) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V) [IsNoetherianRing Γ(S, V)] :
     letI := Stacks.Smooth.algebraAppLE f hUV
     letI := finitePresentation_appLE f U.property hV hUV
@@ -109,9 +111,9 @@ stalk at a closed point `x` of the `r`-th Fitting ideal sheaf of `Ω_{X/S}` is t
 of `𝒪_{X,x}` exactly when the Jacobian minors of a finite presentation of `Γ(X, U)` generate the
 prime of `x` modulo its square. -/
 theorem stalk_fittingIdeal_eq_maximalIdeal_iff
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℕ) (x : X)
     (U : X.affineOpens) (hxU : x ∈ U.val) (hx : IsClosed ({x} : Set X))
-    {V : S.Opens} (hV : IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
     [IsNoetherianRing Γ(S, V)] :
     letI := Stacks.Smooth.algebraAppLE f hUV
     letI := finitePresentation_appLE f U.property hV hUV
@@ -146,9 +148,9 @@ over presentations instead of using the arbitrary choice made by
 `Algebra.Presentation.ofFinitePresentation`; this is what allows a presentation centred at the
 point to be used. -/
 theorem stalk_fittingIdeal_eq_maximalIdeal_iff_of_presentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℕ) (x : X)
     (U : X.affineOpens) (hxU : x ∈ U.val) (hx : IsClosed ({x} : Set X))
-    {V : S.Opens} (hV : IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
     [IsNoetherianRing Γ(S, V)] :
     letI := Stacks.Smooth.algebraAppLE f hUV
     ∀ {n m : ℕ} (P : Algebra.Presentation Γ(S, V) Γ(X, U.val) (Fin n) (Fin m)),
@@ -183,9 +185,9 @@ the `r`-th Fitting ideal sheaf of `Ω_{X/S}` is the maximal ideal of `𝒪_{X,x}
 `(n - r)`-minors of the Jacobian of the transported relations generate the maximal ideal of
 `K[[x_1, …, x_n]] / (f)`. -/
 theorem stalk_fittingIdeal_eq_maximalIdeal_iff_jacobianMinorIdealModulo
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℕ) (x : X)
     (U : X.affineOpens) (hxU : x ∈ U.val) (hx : IsClosed ({x} : Set X))
-    {V : S.Opens} (hV : IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V)
     [IsNoetherianRing Γ(S, V)] (K : Type u) [Field K] (e : Γ(S, V) ≃+* K) :
     letI := Stacks.Smooth.algebraAppLE f hUV
     ∀ {n m : ℕ} (P : Algebra.Presentation Γ(S, V) Γ(X, U.val) (Fin n) (Fin m))
@@ -226,3 +228,4 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_iff_jacobianMinorIdealModulo
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,7 +56,7 @@ canonical identification of residue fields, and therefore
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry TopologicalSpace
 open scoped TensorProduct
 open scoped ChangeOfRings
 
@@ -511,9 +511,9 @@ theorem comp_fst_eq_id_of_representsIdentityOnPerfect
     (s : X ⟶ Limits.pullback f f) (hsnd : s ≫ Limits.pullback.snd f f = 𝟙 X)
     (eK : K ≅ (dpush s).obj (derivedUnitObject X)) :
     s ≫ Limits.pullback.fst f f = 𝟙 X := by
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   refine AlgebraicGeometry.comp_fst_eq_id_of_forall_closedPoint_fromSpecResidueField f s hsnd
     fun x hx ↦ ?_
   refine (nonempty_natIso_pullback_coherentObjects_of_representsIdentityOnPerfect

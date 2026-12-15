@@ -42,6 +42,7 @@ formulation is identified with the pointwise one by
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 
 universe u
@@ -93,3 +94,4 @@ public theorem etale_iff_forall_etaleAt (f : X ⟶ S) :
   · obtain ⟨U, hU, hx, V, hV, e, he⟩ := h x; exact ⟨⟨V, hV⟩, ⟨U, hU⟩, hx, e, he⟩
 
 end AlgebraicGeometry
+end Stacks

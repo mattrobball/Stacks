@@ -146,7 +146,7 @@ theorem hypercover_mem_grothendieckTopology (U : OpenCoverSet X) :
 /-- A refinement of open coverings, as a morphism of the associated covering families over the
 identity of the covered object. -/
 def homOver {U V : OpenCoverSet X} (f : U ⟶ V) :
-    (hypercover V).HomOver (hypercover U) (𝟙 (⊤ : Opens X)) where
+    (CategoryTheory.PreZeroHypercover.HomOver (hypercover V) (hypercover U) (𝟙 (⊤ : Opens X))) where
   s₀ j := f.index j
   h₀ j := homOfLE (f.le_index j)
   w₀ _ := Subsingleton.elim _ _
@@ -473,20 +473,20 @@ theorem cechToDerivedSections_refinement (J : InjectiveResolution G) :
     simpa only [DerivedCategory.Q.map_comp] using congrArg DerivedCategory.Q.map hβ
   have hmain : DerivedCategory.Q.map ((refinementComplexIntNat f).app G) ≫
         DerivedCategory.Q.map rV.β ≫ rV.αIso.inv ≫
-          J.toRightDerived ((sheafSections (Opens.grothendieckTopology X)
-            AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X))) =
+          (CategoryTheory.InjectiveResolution.toRightDerived (J := J) ((sheafSections (Opens.grothendieckTopology X)
+            AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X)))) =
       DerivedCategory.Q.map rU.β ≫ rU.αIso.inv ≫
-        J.toRightDerived ((sheafSections (Opens.grothendieckTopology X)
-          AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X))) := by
+        (CategoryTheory.InjectiveResolution.toRightDerived (J := J) ((sheafSections (Opens.grothendieckTopology X)
+          AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X)))) := by
     calc _ = (DerivedCategory.Q.map ((refinementComplexIntNat f).app G) ≫
           DerivedCategory.Q.map rV.β) ≫ rV.αIso.inv ≫
-            J.toRightDerived _ := by rw [← Category.assoc]
+            (CategoryTheory.InjectiveResolution.toRightDerived (J := J) _) := by rw [← Category.assoc]
       _ = (DerivedCategory.Q.map rU.β ≫
           DerivedCategory.Q.map (refinementTotalMap f J)) ≫ rV.αIso.inv ≫
-            J.toRightDerived _ := by rw [hβQ]
-      _ = DerivedCategory.Q.map rU.β ≫ rU.αIso.inv ≫ J.toRightDerived _ := by
+            (CategoryTheory.InjectiveResolution.toRightDerived (J := J) _) := by rw [hβQ]
+      _ = DerivedCategory.Q.map rU.β ≫ rU.αIso.inv ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := J) _) := by
         simpa only [Category.assoc] using congrArg
-          (fun k ↦ DerivedCategory.Q.map rU.β ≫ k ≫ J.toRightDerived _) hIso
+          (fun k ↦ DerivedCategory.Q.map rU.β ≫ k ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := J) _)) hIso
   rw [rU.comparison, rV.comparison]
   exact hmain
 

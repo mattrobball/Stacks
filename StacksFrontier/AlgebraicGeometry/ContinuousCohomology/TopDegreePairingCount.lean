@@ -33,7 +33,7 @@ universe v w
 namespace CochainComplex
 
 /-- **A cocycle of a complex of abelian groups with a prescribed underlying element.** -/
-theorem exists_iCycles_eq (K : CochainComplex AddCommGrpCat.{w} ℤ) (i : ℤ) (x : K.X i)
+theorem _root_.Stacks.CochainComplex.exists_iCycles_eq (K : CochainComplex AddCommGrpCat.{w} ℤ) (i : ℤ) (x : K.X i)
     (hx : K.d i (i + 1) x = 0) : ∃ c : K.cycles i, K.iCycles i c = x := by
   let k : AddCommGrpCat.of (ULift.{w} ℤ) ⟶ K.X i :=
     AddCommGrpCat.ofHom ((zmultiplesHom (K.X i) x).comp AddEquiv.ulift.toAddMonoidHom)
@@ -45,7 +45,7 @@ theorem exists_iCycles_eq (K : CochainComplex AddCommGrpCat.{w} ℤ) (i : ℤ) (
     (one_zsmul x)
 
 /-- **A cocycle of a complex of modules with a prescribed underlying element.** -/
-theorem exists_iCycles_eq_moduleCat {R : Type} [Ring R] (K : CochainComplex (ModuleCat.{w} R) ℤ)
+theorem _root_.Stacks.CochainComplex.exists_iCycles_eq_moduleCat {R : Type} [Ring R] (K : CochainComplex (ModuleCat.{w} R) ℤ)
     (i : ℤ) (x : K.X i) (hx : (K.d i (i + 1)).hom x = 0) :
     ∃ c : K.cycles i, (K.iCycles i).hom c = x := by
   let k : ModuleCat.of R (ULift.{w} R) ⟶ K.X i :=

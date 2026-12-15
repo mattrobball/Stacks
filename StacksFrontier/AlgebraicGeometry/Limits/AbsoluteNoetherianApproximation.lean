@@ -69,6 +69,7 @@ hypothesis, whereas the tag asserts the conclusion unconditionally.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -76,8 +77,10 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] indexPreorder indexNonempty indexDirected
 
@@ -101,25 +104,25 @@ transcendence degree over `ℚ` shows.  Consumers that descend a finitely presen
 stage need the finite-type hypothesis and cannot recover it from Noetherianity, so it is carried
 alongside the situation rather than dropped. -/
 theorem exists_limitNoetherianSituation_of_isOneAffineOpenStep
-    (hstep : IsOneAffineOpenStep.{u}) (S : Scheme.{u})
+    (hstep : IsOneAffineOpenStep.{u}) (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S] :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (D : LimitNoetherianSituation.{u, u} J), D.limitScheme = S ∧
-        ∀ i : J, LocallyOfFiniteType (terminal.from (D.system.obj (op i))) := by
-  have : IsEmpty ((⊥ : S.Opens) : Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
-  have : CompactSpace ((⊥ : S.Opens) : Scheme.{u}) := inferInstance
+        ∀ i : J, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.system.obj (op i))) := by
+  have : IsEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
+  have : CompactSpace ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstance
   have hAff : ∀ {i j : (PUnit.{u + 1})ᵒᵈ} (f : i ⟶ j),
-      IsAffineHom ((Scheme.botDiagram S).map f) :=
-    fun _ ↦ inferInstanceAs (IsAffineHom (𝟙 ((⊥ : S.Opens) : Scheme.{u})))
-  have hFT : ∀ i, LocallyOfFiniteType (terminal.from ((Scheme.botDiagram S).obj i)) :=
-    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
-  have hQC : ∀ i, QuasiCompact (terminal.from ((Scheme.botDiagram S).obj i)) :=
-    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
+      AlgebraicGeometry.IsAffineHom ((Scheme.botDiagram S).map f) :=
+    fun _ ↦ inferInstanceAs (AlgebraicGeometry.IsAffineHom (𝟙 ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})))
+  have hFT : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((Scheme.botDiagram S).obj i)) :=
+    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
+  have hQC : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from ((Scheme.botDiagram S).obj i)) :=
+    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
   obtain ⟨Q⟩ := exists_of_isOneAffineOpenStep (Scheme.botDiagram S) hstep S (⊥ : S.Opens)
-    (𝟙 _) (Scheme.isLimitConstConePUnit ((⊥ : S.Opens) : Scheme.{u}))
+    (𝟙 _) (Scheme.isLimitConstConePUnit ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}))
   let e : (Q.indexType)ᵒᵖ ≌ (Q.indexType)ᵒᵈ := (orderDualEquivalence Q.indexType).symm
   have hFT' : ∀ i : Q.indexType,
-      LocallyOfFiniteType (terminal.from (Q.ambient.obj (e.functor.obj (op i)))) :=
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Q.ambient.obj (e.functor.obj (op i)))) :=
     fun i ↦ Q.locallyOfFiniteType _
   refine ⟨Q.indexType, inferInstance, inferInstance, inferInstance,
     { system := e.functor ⋙ Q.ambient
@@ -137,3 +140,4 @@ end Scheme.FiniteTypeApproximation
 end AlgebraicGeometry
 
 end
+end Stacks

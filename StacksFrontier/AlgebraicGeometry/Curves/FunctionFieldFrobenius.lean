@@ -69,9 +69,10 @@ that is `AlgebraicGeometry.finiteDimensional_functionField_of_isCurve`.
 * [Stacks Project, Tag 02NY](https://stacks.math.columbia.edu/tag/02NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -101,27 +102,28 @@ theorem mem_compositumFrobenius_algEquiv_iff {k K K' : Type*} [Field k] [Field K
   exact Subfield.map_mem_map (e : K →+* K')
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
 /-- The top open of an integral scheme is nonempty, witnessed by the generic point. -/
-private instance nonempty_top_opens {X : Scheme.{u}} [IsIntegral X] : Nonempty (⊤ : X.Opens) :=
+private instance nonempty_top_opens {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] : Nonempty (⊤ : X.Opens) :=
   ⟨⟨genericPoint X, trivial⟩⟩
 
 /-- The function field of an integral scheme over a field of characteristic `p` has
 characteristic `p`: the global sections of the structure morphism followed by the germ at the
 generic point make it an extension field of the base. -/
-theorem charP_functionField (p : ℕ) [CharP k p] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    [IsIntegral X] : CharP X.functionField p := by
+theorem charP_functionField (p : ℕ) [CharP k p] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral X] : CharP X.functionField p := by
   let ι : k →+* X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom
   exact (ι.charP_iff_charP p).mp inferInstance
 
 /-- **Separability of the function field of a smooth variety, Tag 030O for `k(X)/k`.** A smooth
 variety over `k` is geometrically reduced, and by Tag 04KS geometric reducedness of an integral
 scheme over a field is separability of its function field over that field. -/
-theorem isTranscendentalSeparable_functionField_of_smooth {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    [IsVariety k pX] [Smooth pX] :
+theorem isTranscendentalSeparable_functionField_of_smooth {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsVariety k pX] [AlgebraicGeometry.Smooth pX] :
     letI : Algebra k X.functionField :=
       varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
     Algebra.IsTranscendentalSeparable k X.functionField := by
@@ -136,7 +138,7 @@ over a field `k` of characteristic `p` has degree `p` over the compositum of `k`
 powers: the extension is formally smooth because it is separable, so its degree over the
 compositum is `p` raised to the transcendence degree, which is one for a curve. -/
 theorem finrank_compositumFrobenius_functionField (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] :
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] :
     letI : Algebra k X.functionField :=
       varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
     Module.finrank (compositumFrobenius k X.functionField p) X.functionField = p := by
@@ -158,7 +160,7 @@ the `p`-th powers of the function field.** Properness makes the ring of global f
 point; an element of a separable extension that is integral over the base lies in the
 compositum. -/
 theorem germToFunctionField_mem_compositumFrobenius (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsVariety k pX] [Smooth pX] [IsProper pX] :
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] :
     letI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
     letI : Algebra k X.functionField :=
       varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
@@ -166,9 +168,9 @@ theorem germToFunctionField_mem_compositumFrobenius (p : ℕ) [Fact p.Prime] [Ch
       (X.germToFunctionField ⊤).hom a ∈ compositumFrobenius k X.functionField p := by
   let VX : Variety k := { toScheme := X, structureMap := pX }
   let : Algebra k X.functionField := varietyFunctionFieldAlgebra VX
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop).hom.toAlgebra
   have hmap : algebraMap k X.functionField =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.germToFunctionField ⊤).hom :=
     functionFieldAlgebraMap_eq_germToFunctionField VX
   have : IsScalarTower k Γ(X, ⊤) X.functionField :=
     IsScalarTower.of_algebraMap_eq' (by rw [hmap]; rfl)
@@ -177,12 +179,13 @@ theorem germToFunctionField_mem_compositumFrobenius (p : ℕ) [Fact p.Prime] [Ch
     isTranscendentalSeparable_functionField_of_smooth pX
   have : Module.Finite k Γ(X, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (finite_appTop_of_universallyClosed k pX).comp
-      (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom)
-        (fun x => ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
+    exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k pX).comp
+      (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom)
+        (fun x => ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
   exact fun a => mem_compositumFrobenius_of_isIntegral p _
     ((Algebra.IsIntegral.of_finite k Γ(X, ⊤)).isIntegral a).algebraMap
 
 end AlgebraicGeometry
 
 end
+end Stacks

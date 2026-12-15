@@ -30,15 +30,17 @@ particular the ideal is quasi-coherent.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The kernel of the structure map of a thickening of algebraic spaces is the defining ideal
 of its range.** -/
@@ -93,10 +95,11 @@ noncomputable def smallEtaleThickeningIdealIso :
 on the small étale site, being the defining ideal sheaf of the range (Stacks 03MB). -/
 theorem isQuasicoherentOnSite_smallEtaleThickeningIdeal :
     (smallEtaleRingedToposHomFirstOrderThickening B S hS i hiso hfo).idealOfThickening.I
-      |>.IsQuasicoherentOnSite :=
+      |>(SheafOfModules.IsQuasicoherentOnSite (M := ·)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (smallEtaleThickeningIdealIso B S hS i hiso hfo).symm
     (isQuasicoherentOnSite_definingIdealSheaf B S hS Z' _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

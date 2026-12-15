@@ -67,6 +67,7 @@ still unproved after this file, for every scheme `X`, affine or not.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -74,6 +75,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A]
 
@@ -87,7 +89,7 @@ private def seminormalizationPresentation :
 to `Spec A` is a universal homeomorphism. -/
 theorem seminormalization_universalHomeomorphism :
     UniversalHomeomorphism
-      (Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))) :=
   universalHomeomorphism_specMap_of_isColimit A (Algebra.seminormalizationDiagram A)
     (colimit.cocone _) (colimit.isColimit _) (fun i => i.property.1)
 
@@ -95,15 +97,15 @@ theorem seminormalization_universalHomeomorphism :
 to `Spec A` induces an isomorphism on the residue field at every point. -/
 theorem seminormalization_inducesResidueFieldIsomorphisms :
     Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))) :=
   isIso_residueFieldMap_specMap_of_colimitPresentation (seminormalizationPresentation A)
     (fun i x => i.property.2 x)
 
 /-- **Stacks 0EUS.** The seminormalization of `A` is a seminormalization candidate over
 `Spec A`. -/
 theorem isSeminormalizationCandidate_seminormalization :
-    IsSeminormalizationCandidate (Spec (CommRingCat.of A))
-      (Over.mk (Spec.map (CommRingCat.ofHom
+    IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))
+      (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (Algebra.seminormalization A))))) :=
   (isSeminormalizationCandidate_iff _).mpr
     ⟨seminormalization_universalHomeomorphism A,
@@ -111,10 +113,11 @@ theorem isSeminormalizationCandidate_seminormalization :
 
 /-- The seminormalization of `A`, as an object of the seminormalization category of
 `Spec A`. -/
-def seminormalizationObject : SeminormalizationCategory (Spec (CommRingCat.of A)) :=
-  ⟨Over.mk (Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))),
+def seminormalizationObject : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
+  ⟨Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.seminormalization A)))),
     isSeminormalizationCandidate_seminormalization A⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,10 +73,10 @@ nesting the value has.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
-open CochainComplex.ExtendScalars
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.ExtendScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -297,8 +297,8 @@ public theorem homEquiv_derivedHomRestrictScalarsNatIso_inv_app_tensorKFlat_spli
                       DerivedCategory.Q.map
                         ((𝟙 ((CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM,
                               max uR uA uM} f').obj Z) ⊗ₘ
-                            ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-                              f').mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K₀) ≫
+                            ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+                              f') (ComplexShape.up ℤ))).unit.app K₀) ≫
                           restrictScalarsLaxTensor f' Z
                               ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                                 max uR uA uM} f').obj K₀) ≫

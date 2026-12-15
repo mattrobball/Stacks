@@ -60,16 +60,18 @@ resp. of a tensor product, being the dual, resp. the tensor product, of the inve
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesMonoidalClosed
 
@@ -144,10 +146,10 @@ def HasIntertwiningSplittings : Prop :=
     ∃ (P : D.Ambient) (sP : P ⟶ D.space) (hP : D.IsGood sP) (π : P ⟶ Z)
       (g : chowHomology.{u, v} D sZ hZ →+ chowHomology.{u, v} D sP hP),
       Function.Injective g ∧
-      (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r₁
-        ((spaceModulePullback D hZ.1 hP.1 π).obj G₁) ∧
-      (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r₂
-        ((spaceModulePullback D hZ.1 hP.1 π).obj G₂) ∧
+      (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r₁
+        ((spaceModulePullback D hZ.1 hP.1 π).obj G₁)) ∧
+      (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r₂
+        ((spaceModulePullback D hZ.1 hP.1 π).obj G₂)) ∧
       ∀ (M : Modules.{u, u} D.site D.base D.base_mem Z hZ.1) (r : ℕ) hM hM' (n : ℕ)
         (α : chowHomology.{u, v} D sZ hZ),
         chernCap.{u, v} (hX := hP) ((spaceModulePullback D hZ.1 hP.1 π).obj M) r hM' n (g α) =
@@ -522,3 +524,4 @@ theorem exists_totalChernCap_tensorObj_eq_prod_of_chernCapProperties
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -26,18 +26,20 @@ section modules along `F`: this file gives the equivalence.
 * [Stacks Project, Section 24.33 (Tag 0GZ8)](https://stacks.math.columbia.edu/tag/0GZ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
-open DifferentialGradedModule (restrictScalars restrictScalarsHom restrictScalarsFunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
+open _root_.Stacks.DifferentialGradedModule (restrictScalars restrictScalarsHom restrictScalarsFunctor
   restrictScalarsAlongSquare)
-open DifferentialGraded.Bimodule (restrictScalarsInverseIso)
+open _root_.Stacks.DifferentialGraded.Bimodule (restrictScalarsInverseIso)
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -101,7 +103,7 @@ variable (X X' X'' : SectionSystem (A.restrict F))
 /-- A presheaf of section modules over `A'`, read along `F`: over `U'` it is `X(U')` read over
 `A(F U')`. -/
 def toAlongObj : AlongSystem F A where
-  obj U' := _root_.DifferentialGradedModule.restrictScalars (A.restrictSectionInv F U') (X.obj U')
+  obj U' := restrictScalars (A.restrictSectionInv F U') (X.obj U')
   restr {U' V'} a := restrictScalarsAlongSquare (A.restrictSectionInv F V')
     (A.restrictSectionInv F U') (A.sectionRestriction (F.op.map a))
     ((A.restrict F).sectionRestriction a)
@@ -130,7 +132,7 @@ variable {X X' X''}
 /-- A morphism of presheaves of section modules over `A'`, read along `F`. -/
 def toAlongMap (f : X ⟶ X') : toAlongObj X ⟶ toAlongObj X' where
   app U' :=
-    _root_.DifferentialGradedModule.restrictScalarsHom (A.restrictSectionInv F U') (f.app U')
+    restrictScalarsHom (A.restrictSectionInv F U') (f.app U')
   naturality {U' V'} a x :=
     DifferentialGradedModule.restrictScalarsAlongSquare_naturality
       (A.restrictSectionInv F V') (A.restrictSectionInv F U')
@@ -159,7 +161,7 @@ variable (Z Z' : AlongSystem F A)
 /-- A presheaf of section modules along `F`, read over `A'`: over `U'` it is `Z(U')` read over
 `A'(U')`. -/
 def ofAlongObj : SectionSystem (A.restrict F) where
-  obj U' := _root_.DifferentialGradedModule.restrictScalars (A.restrictSectionHom F U') (Z.obj U')
+  obj U' := restrictScalars (A.restrictSectionHom F U') (Z.obj U')
   restr {U' V'} a := restrictScalarsAlongSquare (A.restrictSectionHom F V')
     (A.restrictSectionHom F U') ((A.restrict F).sectionRestriction a)
     (A.sectionRestriction (F.op.map a))
@@ -188,7 +190,7 @@ variable {Z Z'}
 /-- A morphism of presheaves of section modules along `F`, read over `A'`. -/
 def ofAlongMap (f : Z ⟶ Z') : ofAlongObj Z ⟶ ofAlongObj Z' where
   app U' :=
-    _root_.DifferentialGradedModule.restrictScalarsHom (A.restrictSectionHom F U') (f.app U')
+    restrictScalarsHom (A.restrictSectionHom F U') (f.app U')
   naturality {U' V'} a x :=
     DifferentialGradedModule.restrictScalarsAlongSquare_naturality
       (A.restrictSectionHom F V') (A.restrictSectionHom F U')
@@ -232,9 +234,9 @@ along `F`.** -/
 def alongEquivalence : SectionSystem (A.restrict F) ≌ AlongSystem F A :=
   CategoryTheory.Equivalence.mk (toAlong F A) (ofAlong F A)
     (NatIso.ofComponents alongUnitIso fun _ =>
-      SectionSystem.hom_ext fun _ => _root_.DifferentialGradedModule.Hom.ext rfl)
+      SectionSystem.hom_ext fun _ => Stacks.DifferentialGradedModule.Hom.ext rfl)
     (NatIso.ofComponents alongCounitIso fun _ =>
-      AlongSystem.hom_ext fun _ => _root_.DifferentialGradedModule.Hom.ext
+      AlongSystem.hom_ext fun _ => Stacks.DifferentialGradedModule.Hom.ext
         (DFunLike.ext _ _ fun _ => rfl))
 
 end ChaoticExtension
@@ -244,3 +246,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

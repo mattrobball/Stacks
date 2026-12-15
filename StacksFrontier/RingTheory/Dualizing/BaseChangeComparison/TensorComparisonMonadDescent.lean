@@ -85,9 +85,10 @@ covers a tag.
 * [Stacks Project, Tag 06Y4](https://stacks.math.columbia.edu/tag/06Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 
 namespace Dualizing
@@ -232,3 +233,4 @@ theorem tensorComparisonCompatibility_of_kFlat_restrict_extend
 end Dualizing
 
 end
+end Stacks

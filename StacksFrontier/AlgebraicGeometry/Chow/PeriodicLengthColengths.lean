@@ -46,11 +46,13 @@ which bounds a whole group of the colengths involved.
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 /-- A submodule viewed inside a larger one is the preimage of the inclusion. -/
 private theorem submoduleOf_eq_comap_subtype {R : Type u} {M : Type v} [CommRing R]
@@ -277,3 +279,4 @@ theorem periodicLength_eq_toAdd_unzero_ordFrac_of_le_ker {R : Type u} [CommRing 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,14 +56,14 @@ namespace Stacks.Flatness
 /-- Over an *elementary* étale neighbourhood `U` of `s`, the fibre of the base change
 `X ×_S U ⟶ U` over the distinguished point is isomorphic to the fibre of `f` over `s`. -/
 def fiberAfterElementaryEtaleIso {X S : Scheme.{u}} (f : X ⟶ S)
-    (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
+    (s : S) (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary) :
     (pullback.snd f U.toBase).fiber U.point ≅ f.fiber s := by
   have : IsIso U.residueFieldMap := hU
   let eSpec := Scheme.Spec.mapIso (asIso U.residueFieldMap).op
   have hbase : U.scheme.fromSpecResidueField U.point ≫ U.toBase =
       eSpec.hom ≫ S.fromSpecResidueField s := by
     dsimp [eSpec]
-    simp [EtaleNeighborhood.residueFieldMap_def, Scheme.residueFieldCongr_fromSpecResidueField]
+    simp [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap_def, Scheme.residueFieldCongr_fromSpecResidueField]
   let e₁ := pullbackLeftPullbackSndIso f U.toBase (U.scheme.fromSpecResidueField U.point)
   let h₂ := pullback.map f (S.fromSpecResidueField s) f
       (eSpec.hom ≫ S.fromSpecResidueField s) (𝟙 X) eSpec.inv (𝟙 S) (by simp) (by simp)
@@ -76,7 +76,7 @@ def fiberAfterElementaryEtaleIso {X S : Scheme.{u}} (f : X ⟶ S)
 inclusions of the two fibres into `X`: it is covered by the first projection of the base
 change. -/
 lemma fiberAfterElementaryEtaleIso_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
-    (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
+    (s : S) (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary) :
     (fiberAfterElementaryEtaleIso f s U hU).hom ≫ f.fiberι s =
       (pullback.snd f U.toBase).fiberι U.point ≫ pullback.fst f U.toBase := by
   have : IsIso U.residueFieldMap := hU
@@ -84,7 +84,7 @@ lemma fiberAfterElementaryEtaleIso_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
   have hbase : U.scheme.fromSpecResidueField U.point ≫ U.toBase =
       eSpec.hom ≫ S.fromSpecResidueField s := by
     dsimp [eSpec]
-    simp [EtaleNeighborhood.residueFieldMap_def, Scheme.residueFieldCongr_fromSpecResidueField]
+    simp [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap_def, Scheme.residueFieldCongr_fromSpecResidueField]
   let e₁ := pullbackLeftPullbackSndIso f U.toBase (U.scheme.fromSpecResidueField U.point)
   let h₂ := pullback.map f (S.fromSpecResidueField s) f
       (eSpec.hom ≫ S.fromSpecResidueField s) (𝟙 X) eSpec.inv (𝟙 S) (by simp) (by simp)
@@ -146,7 +146,7 @@ private lemma isIso_residueFieldMap_of_isPullback {X Y Z U : Scheme.{u}} {i : Z 
   have hfst : pullback.fst b m (hpb.flip.isoPullback.hom z) = j z := by
     simpa only [Scheme.Hom.comp_apply] using
       congrArg (fun k : Z ⟶ U => k z) hpb.flip.isoPullback_hom_fst
-  have hSnd := pullback_snd_residueFieldMap_isIso b m (hpb.flip.isoPullback.hom z)
+  have hSnd := AlgebraicGeometry.pullback_snd_residueFieldMap_isIso b m (hpb.flip.isoPullback.hom z)
     (by rw [hfst]; exact h)
   have hcomp : IsIso ((hpb.flip.isoPullback.hom ≫ pullback.snd b m).residueFieldMap z) := by
     rw [Scheme.residueFieldMap_comp]
@@ -157,7 +157,7 @@ private lemma isIso_residueFieldMap_of_isPullback {X Y Z U : Scheme.{u}} {i : Z 
 isomorphism on residue fields at every point lying over the distinguished point. -/
 lemma pullback_fst_residueFieldMap_isIso_of_elementary
     {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
-    (U : EtaleNeighborhood S s) (hU : U.IsElementary)
+    (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary)
     (y : (pullback f U.toBase : Scheme).carrier)
     (hy : pullback.snd f U.toBase y = U.point) :
     IsIso ((pullback.fst f U.toBase).residueFieldMap y) := by
@@ -191,7 +191,7 @@ lemma pullbackMap_snd_isPullback {X S U Up : Scheme.{u}} (f : X ⟶ S)
 /-- If `y` is the only point of `X` over `y`, then after base change along an elementary étale
 neighbourhood of `y` there is again exactly one point over the distinguished point. -/
 lemma existsUnique_point_pullback_elementary {X Y : Scheme.{u}}
-    (m : X ⟶ Y) (y : Y) (U : EtaleNeighborhood Y y) (hU : U.IsElementary)
+    (m : X ⟶ Y) (y : Y) (U : AlgebraicGeometry.EtaleNeighborhood Y y) (hU : U.IsElementary)
     (huniq : ∃! x : X, m x = y) :
     ∃! z : (pullback m U.toBase : Scheme).carrier, pullback.snd m U.toBase z = U.point := by
   rcases huniq with ⟨x₀, hx₀, hxuniq⟩
@@ -230,7 +230,7 @@ lemma existsUnique_point_pullback_elementary {X Y : Scheme.{u}}
 pullback square rather than the chosen pullback. -/
 lemma existsUnique_point_of_isPullback_elementary {X Y Z : Scheme.{u}}
     {i : Z ⟶ X} (m : X ⟶ Y) (y : Y)
-    (U : EtaleNeighborhood Y y) (hU : U.IsElementary)
+    (U : AlgebraicGeometry.EtaleNeighborhood Y y) (hU : U.IsElementary)
     {j : Z ⟶ U.scheme} (hpb : IsPullback i j m U.toBase)
     (huniq : ∃! x : X, m x = y) :
     ∃! z : Z.carrier, j z = U.point := by
@@ -366,7 +366,7 @@ lemma isIso_residueFieldMap_specMap_of_bijective
 /-- An open in an étale base change that is finite over the new base and has exactly one
 point over the distinguished point, mapping to `x` with the same residue field. -/
 def IsFiniteNeighborhoodAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (U : EtaleNeighborhood S (f x))
+    (U : AlgebraicGeometry.EtaleNeighborhood S (f x))
     (V : (pullback f U.toBase).Opens) : Prop :=
   IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
     (∃! v : V, (V.ι ≫ pullback.snd f U.toBase) v = U.point) ∧
@@ -378,7 +378,7 @@ def IsFiniteNeighborhoodAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
 and residue-field specifications. -/
 structure FiniteNeighborhoodAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) where
   /-- The elementary étale neighbourhood of the image point to which we pass. -/
-  neighborhood : EtaleNeighborhood S (f x)
+  neighborhood : AlgebraicGeometry.EtaleNeighborhood S (f x)
   /-- The neighbourhood is elementary. -/
   elementary : neighborhood.IsElementary
   /-- The open subscheme of the base change which is finite over the new base. -/
@@ -478,7 +478,7 @@ theorem exists_etaleNeighborhood_finiteAt {X S : Scheme.{u}} (f : X ⟶ S)
           rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     rw [hcomp]
     exact (IsFinite.SpecMap_iff _).2 hAwayFinite
-  let U' : EtaleNeighborhood S (f x) :=
+  let U' : AlgebraicGeometry.EtaleNeighborhood S (f x) :=
     { scheme := Spec (CommRingCat.of R)
       point := ⟨P, hP⟩
       toBase := Spec.map φ ≫ hU.fromSpec
@@ -504,7 +504,7 @@ theorem exists_etaleNeighborhood_finiteAt {X S : Scheme.{u}} (f : X ⟶ S)
   have hfromres : IsIso (hU.fromSpec.residueFieldMap ((Spec.map φ) U'.point)) := inferInstance
   have hU'elem : U'.IsElementary :=
     U'.isElementary_iff.mpr
-      (isIso_residueFieldMap_comp (Spec.map φ) hU.fromSpec U'.point hspecres hfromres)
+      (AlgebraicGeometry.isIso_residueFieldMap_comp (Spec.map φ) hU.fromSpec U'.point hspecres hfromres)
   refine ⟨⟨U', hU'elem, W₁, ?_⟩⟩
   let ψ : CommRingCat.of R ⟶ CommRingCat.of (R ⊗[Γ(S, U)] Γ(X, V)) :=
     CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom
@@ -540,7 +540,7 @@ theorem exists_etaleNeighborhood_finiteAt {X S : Scheme.{u}} (f : X ⟶ S)
       _ = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
   have hιres : IsIso (W₁.ι.residueFieldMap v₀) := isIso_residueFieldMap_ι W₁ v₀
   have hv₀res : IsIso ((W₁.ι ≫ pullback.fst f U'.toBase).residueFieldMap v₀) :=
-    isIso_residueFieldMap_comp W₁.ι (pullback.fst f U'.toBase) v₀ hιres
+    AlgebraicGeometry.isIso_residueFieldMap_comp W₁.ι (pullback.fst f U'.toBase) v₀ hιres
       (pullback_fst_residueFieldMap_isIso_of_elementary f (f x) U' hU'elem v₀.val hv₀base)
   have huniq (z : W₁) (hz : (W₁.ι ≫ pullback.snd f U'.toBase) z = U'.point) : z = v₀ := by
     have hmem := z.property
@@ -576,9 +576,9 @@ again a finite neighbourhood: finite over the new base, with a unique distinguis
 having the same residue field as the original point. -/
 @[stacks 02LK "elementary étale refinement"]
 theorem isFiniteNeighborhoodAt_baseChange {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (U : EtaleNeighborhood S (f x))
+    (U : AlgebraicGeometry.EtaleNeighborhood S (f x))
     (V : (pullback f U.toBase).Opens) (hV : IsFiniteNeighborhoodAt f x U V)
-    (U' : EtaleNeighborhood U.scheme U.point) (hU' : U'.IsElementary) :
+    (U' : AlgebraicGeometry.EtaleNeighborhood U.scheme U.point) (hU' : U'.IsElementary) :
     IsFiniteNeighborhoodAt f x
       { scheme := U'.scheme
         point := U'.point

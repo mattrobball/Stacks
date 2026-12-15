@@ -35,14 +35,16 @@ number, which excludes infinite dimension; the empty scheme is allowed.
 * [Stacks Project, Tag 0F2X](https://stacks.math.columbia.edu/tag/0F2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If a closed subspace of a sober space of dimension at most `d + 1` misses the generic point
 of every irreducible component, then it has dimension at most `d`: a chain of irreducible
@@ -81,33 +83,33 @@ private lemma topologicalKrullDim_le_of_isClosedEmbedding_of_genericPoint_notMem
 
 /-- Inside any open set containing the generic points of finitely many distinct irreducible
 components of a quasi-separated scheme there is an affine open containing them. -/
-private lemma exists_affineOpen_le_mem_genericPoints {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma exists_affineOpen_le_mem_genericPoints {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     {n : ℕ} (Z : Fin n → Set X) (hZ : ∀ i, Z i ∈ irreducibleComponents X)
     (hZinj : Function.Injective Z) (η : Fin n → X) (hη : ∀ i, IsGenericPoint (η i) (Z i))
     (O : X.Opens) (hηO : ∀ i, η i ∈ O) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ U ≤ O ∧ ∀ i, η i ∈ U := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ U ≤ O ∧ ∀ i, η i ∈ U := by
   classical
   obtain ⟨A, hAaff, hηA, hAdisj, -⟩ :=
     exists_pairwise_disjoint_affine_opens_of_generic_points Z hZ hZinj η hη
-  have hbasis : ∀ i, ∃ V : X.Opens, IsAffineOpen V ∧ η i ∈ V ∧ V ≤ A i ⊓ O := by
+  have hbasis : ∀ i, ∃ V : X.Opens, AlgebraicGeometry.IsAffineOpen V ∧ η i ∈ V ∧ V ≤ A i ⊓ O := by
     intro i
     obtain ⟨-, ⟨V, hV, rfl⟩, hηV, hVle⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
       (show η i ∈ (A i ⊓ O : X.Opens) from ⟨hηA i, hηO i⟩) (A i ⊓ O).isOpen
     exact ⟨V, hV, hηV, hVle⟩
   choose V hVaff hηV hVle using hbasis
-  have hVdisj : Pairwise fun i j : Fin n => Disjoint (V i) (V j) := fun i j hij =>
+  have hVdisj : _root_.Pairwise fun i j : Fin n => Disjoint (V i) (V j) := fun i j hij =>
     Disjoint.mono ((hVle i).trans inf_le_left) ((hVle j).trans inf_le_left) (hAdisj hij)
-  exact ⟨⨆ i, V i, IsAffineOpen.iSup_of_disjoint hVaff hVdisj,
+  exact ⟨⨆ i, V i, AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint hVaff hVdisj,
     iSup_le fun i => (hVle i).trans inf_le_right, fun i => le_iSup V i (hηV i)⟩
 
 /-- **A Noetherian scheme has an affine open with affine inclusion containing the generic
 points of all its irreducible components.** The covering of the source constructed in
 [Stacks, Tag 0F2X]. -/
-theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : Scheme.{u}) [IsNoetherian X] :
-    ∃ U : X.Opens, IsAffineOpen U ∧ IsAffineHom U.ι ∧
+theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsAffineHom U.ι ∧
       ∀ C : irreducibleComponents X, C.property.1.genericPoint ∈ U := by
   classical
-  have : Finite (irreducibleComponents X) := finite_irreducibleComponents_of_isNoetherian
+  have : Finite (irreducibleComponents X) := AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   have : Fintype (irreducibleComponents X) := Fintype.ofFinite _
   let e : Fin (Fintype.card (irreducibleComponents X)) ≃ irreducibleComponents X :=
     (Fintype.equivFin _).symm
@@ -131,8 +133,8 @@ theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : Scheme.{u}) [IsNoet
     simp only [Opens.coe_finset_inf, Finset.inf_set_eq_iInter, Set.mem_iInter]
     exact fun j _ => hVη (eS j).val i
   obtain ⟨U, hUaff, hUO, hUη⟩ := exists_affineOpen_le_mem_genericPoints Z hZ hZinj η hη O hOη
-  have hUaffHom : IsAffineHom U.ι := by
-    apply isAffineHom_of_forall_exists_isAffineOpen
+  have hUaffHom : AlgebraicGeometry.IsAffineHom U.ι := by
+    apply AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen
     intro x
     obtain ⟨i, his, hx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
     let j := eS.symm ⟨i, his⟩
@@ -142,23 +144,23 @@ theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : Scheme.{u}) [IsNoet
       ext y
       exact ⟨fun _ => Set.mem_univ y, fun _ => hle y.property⟩
     rw [hpre]
-    have : IsAffine U.toScheme := hUaff
-    exact isAffineOpen_top U.toScheme
+    have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
+    exact AlgebraicGeometry.isAffineOpen_top U.toScheme
   exact ⟨U, hUaff, hUaffHom, fun C => by simpa [η] using hUη (e.symm C)⟩
 
 /-- Affineness of the reduced induced scheme on a locally closed subset, and of its inclusion,
 depends only on the subset. -/
-private lemma isAffine_reducedInduced_congr {X : Scheme.{u}} {T S : Set X}
+private lemma isAffine_reducedInduced_congr {X : AlgebraicGeometry.Scheme.{u}} {T S : Set X}
     (hT : IsLocallyClosed T) (hS : IsLocallyClosed S) (h : T = S) :
-    (IsAffine (reducedInducedScheme T hT) ∧ IsAffineHom (reducedInducedInclusion T hT)) ↔
-      (IsAffine (reducedInducedScheme S hS) ∧ IsAffineHom (reducedInducedInclusion S hS)) := by
+    (AlgebraicGeometry.IsAffine (reducedInducedScheme T hT) ∧ AlgebraicGeometry.IsAffineHom (reducedInducedInclusion T hT)) ↔
+      (AlgebraicGeometry.IsAffine (reducedInducedScheme S hS) ∧ AlgebraicGeometry.IsAffineHom (reducedInducedInclusion S hS)) := by
   subst h
   rfl
 
 /-- Adjoining an open as the top stratum to the image of a stratification of its closed
 complement covers the scheme. -/
 private lemma iUnion_lastCases_image_eq_univ
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsClosedImmersion f] (U : X.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion f] (U : X.Opens)
     (hRange : Set.range f = (U : Set X)ᶜ) {n : ℕ} (s : AffineStratification Y (Fin (n + 1))) :
     ⋃ i, (Fin.lastCases (U : Set X) fun i => f '' s.strata i : Fin (n + 2) → Set X) i =
       Set.univ := by
@@ -176,7 +178,7 @@ private lemma iUnion_lastCases_image_eq_univ
 /-- Adjoining an open as the top stratum to the image of a stratification of its closed
 complement gives a locally finite stratification. -/
 private lemma isLocallyFiniteStratification_lastCases_image
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsClosedImmersion f] (U : X.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion f] (U : X.Opens)
     (hRange : Set.range f = (U : Set X)ᶜ) {n : ℕ} (s : AffineStratification Y (Fin (n + 1))) :
     IsLocallyFiniteStratification
       (Fin.lastCases (U : Set X) fun i => f '' s.strata i : Fin (n + 2) → Set X) := by
@@ -229,17 +231,17 @@ private lemma isLocallyFiniteStratification_lastCases_image
 /-- Adjoining an affine open with affine inclusion as the top stratum to an affine
 stratification of its closed complement. -/
 private noncomputable def affineStratificationOfClosedComplement
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsClosedImmersion f]
-    (U : X.Opens) (hU : IsAffineOpen U) [IsAffineHom U.ι]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion f]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [AlgebraicGeometry.IsAffineHom U.ι]
     (hRange : Set.range f = (U : Set X)ᶜ) {n : ℕ}
     (s : AffineStratification Y (Fin (n + 1))) : AffineStratification X (Fin (n + 2)) := by
   classical
   let strata : Fin (n + 2) → Set X := Fin.lastCases (U : Set X) fun i => f '' s.strata i
   have hlf : IsLocallyFiniteStratification strata :=
     isLocallyFiniteStratification_lastCases_image f U hRange s
-  have hAff (i : Fin (n + 2)) : IsAffine (reducedInducedScheme (strata i)
+  have hAff (i : Fin (n + 2)) : AlgebraicGeometry.IsAffine (reducedInducedScheme (strata i)
       (hlf.isStratification.isPartition.locallyClosed i)) ∧
-      IsAffineHom (reducedInducedInclusion (strata i)
+      AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (strata i)
         (hlf.isStratification.isPartition.locallyClosed i)) := by
     induction i using Fin.lastCases with
     | last =>
@@ -250,10 +252,10 @@ private noncomputable def affineStratificationOfClosedComplement
     | cast i =>
       let hT := s.isLocallyFiniteStratification.isStratification.isPartition.locallyClosed i
       let g := reducedInducedInclusion (s.strata i) hT
-      have : IsAffine (reducedInducedScheme (s.strata i) hT) := s.isAffine i
-      have : IsAffineHom g := s.isAffineHom i
-      have : IsImmersion (g ≫ f) := inferInstance
-      have : IsAffineHom (g ≫ f) := inferInstance
+      have : AlgebraicGeometry.IsAffine (reducedInducedScheme (s.strata i) hT) := s.isAffine i
+      have : AlgebraicGeometry.IsAffineHom g := s.isAffineHom i
+      have : AlgebraicGeometry.IsImmersion (g ≫ f) := inferInstance
+      have : AlgebraicGeometry.IsAffineHom (g ≫ f) := inferInstance
       have hRangeComp : Set.range (g ≫ f) = strata i.castSucc := by
         change Set.range (f.base ∘ g.base) = _
         rw [Set.range_comp, range_reducedInducedInclusion]
@@ -266,27 +268,27 @@ private noncomputable def affineStratificationOfClosedComplement
 
 /-- A Noetherian scheme of dimension at most `d` has an affine stratification indexed by
 `Fin (d + 1)`. -/
-private lemma exists_affineStratification_of_topologicalKrullDim_le (d : ℕ) (X : Scheme.{u})
-    [IsNoetherian X] (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
+private lemma exists_affineStratification_of_topologicalKrullDim_le (d : ℕ) (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
     Nonempty (AffineStratification X (Fin (d + 1))) := by
   classical
   induction d generalizing X with
   | zero =>
-    have : IsLocallyArtinian X :=
-      IsLocallyArtinian.of_topologicalKrullDim_le_zero (by simpa using hdim)
+    have : AlgebraicGeometry.IsLocallyArtinian X :=
+      AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (by simpa using hdim)
     have : Finite X := finite_of_compact_of_discrete
     have : Subsingleton (Fin (0 + 1)) := inferInstanceAs (Subsingleton (Fin 1))
     exact ⟨AffineStratification.ofIsAffine X⟩
   | succ d ih =>
     obtain ⟨U, hU, _, hGeneric⟩ := exists_affineOpen_isAffineHom_mem_genericPoints X
     let C : Closeds X := ⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩
-    let K := Scheme.IdealSheafData.vanishingIdeal C
+    let K := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
     let f : K.subscheme ⟶ X := K.subschemeι
     have hRange : Set.range f = (U : Set X)ᶜ :=
       Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
-    have : IsLocallyNoetherian K.subscheme := LocallyOfFiniteType.isLocallyNoetherian f
+    have : AlgebraicGeometry.IsLocallyNoetherian K.subscheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     have : NoetherianSpace K.subscheme := f.isClosedEmbedding.isInducing.noetherianSpace
-    have : IsNoetherian K.subscheme := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian K.subscheme := ⟨⟩
     have hYdim : topologicalKrullDim K.subscheme ≤ (d : WithBot ℕ∞) :=
       topologicalKrullDim_le_of_isClosedEmbedding_of_genericPoint_notMem
         f.isClosedEmbedding d hdim fun c hmem => hRange.le hmem (hGeneric c)
@@ -296,7 +298,7 @@ private lemma exists_affineStratification_of_topologicalKrullDim_le (d : ℕ) (X
 /-- **[Stacks, Tag 0F2X].** A Noetherian scheme of finite dimension `d` has affine
 stratification number at most `d`. -/
 @[stacks 0F2X]
-theorem affineStratificationNumber_le_of_topologicalKrullDim (X : Scheme.{u}) [IsNoetherian X]
+theorem affineStratificationNumber_le_of_topologicalKrullDim (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (d : ℕ) (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
     affineStratificationNumber X ≤ d :=
   Nat.sInf_le (exists_affineStratification_of_topologicalKrullDim_le d X hdim)
@@ -304,3 +306,4 @@ theorem affineStratificationNumber_le_of_topologicalKrullDim (X : Scheme.{u}) [I
 end AlgebraicGeometry
 
 end
+end Stacks

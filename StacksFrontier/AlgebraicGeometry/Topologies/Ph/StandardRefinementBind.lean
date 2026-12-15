@@ -49,29 +49,31 @@ replacement rests on Chow's lemma (Stacks 0202) over the arbitrary affine base `
 * [Stacks Project, Tag 0DBF](https://stacks.math.columbia.edu/tag/0DBF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite affine open covering of the source of a *composite* of two proper surjections
 `W ⟶ U ⟶ T` with `T` affine is a standard ph covering of `T`. The intermediate scheme `U` is
 arbitrary.
 
 This is the last step of Stacks 0DBF part (2) and of the proof of Stacks 0ETR. -/
-theorem StandardPHCovering.of_comp_presentation {ι : Type v} {T U W : Scheme.{u}} [IsAffine T]
-    {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ T) [Finite ι] (hX : ∀ i, IsAffine (X i)) {p : U ⟶ T}
-    {q : W ⟶ U} (k : ∀ i, X i ⟶ W) (hp : IsProper p) (hp' : Surjective p) (hq : IsProper q)
-    (hq' : Surjective q) (hk : ∀ i, IsOpenImmersion (k i))
+theorem StandardPHCovering.of_comp_presentation {ι : Type v} {T U W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ T) [Finite ι] (hX : ∀ i, AlgebraicGeometry.IsAffine (X i)) {p : U ⟶ T}
+    {q : W ⟶ U} (k : ∀ i, X i ⟶ W) (hp : AlgebraicGeometry.IsProper p) (hp' : AlgebraicGeometry.Surjective p) (hq : AlgebraicGeometry.IsProper q)
+    (hq' : AlgebraicGeometry.Surjective q) (hk : ∀ i, AlgebraicGeometry.IsOpenImmersion (k i))
     (hcover : (⋃ i, Set.range (k i)) = Set.univ) (hcomp : ∀ i, k i ≫ q ≫ p = f i) :
     StandardPHCovering f := by
-  have : IsProper p := hp
-  have : IsProper q := hq
-  have : Surjective p := hp'
-  have : Surjective q := hq'
+  have : AlgebraicGeometry.IsProper p := hp
+  have : AlgebraicGeometry.IsProper q := hq
+  have : AlgebraicGeometry.Surjective p := hp'
+  have : AlgebraicGeometry.Surjective q := hq'
   exact StandardPHCovering.of_presentation f hX (q ≫ p) k inferInstance inferInstance hk hcover
     fun i ↦ (Category.assoc _ _ _).trans (hcomp i)
 
@@ -80,9 +82,9 @@ theorem StandardPHCovering.of_comp_presentation {ι : Type v} {T U W : Scheme.{u
 
 This is the case of Stacks 0DBF part (2) in which the first of the two standard ph coverings
 is presented by a proper surjection from an affine scheme. -/
-theorem StandardPHCovering.comp {ι : Type v} {T U : Scheme.{u}} [IsAffine T] [IsAffine U]
-    {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ U} (hf : StandardPHCovering f) {p : U ⟶ T}
-    (hp : IsProper p) (hp' : Surjective p) :
+theorem StandardPHCovering.comp {ι : Type v} {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine U]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ U} (hf : StandardPHCovering f) {p : U ⟶ T}
+    (hp : AlgebraicGeometry.IsProper p) (hp' : AlgebraicGeometry.Surjective p) :
     StandardPHCovering fun i ↦ f i ≫ p := by
   have : Finite ι := hf.finite
   obtain ⟨W, q, k, hq, hq', hk, hcover, hcomp⟩ := hf.exists_presentation
@@ -94,10 +96,10 @@ covering of that member gives again a standard ph covering.
 
 This is the case of Stacks 0DBF part (2) in which the second of the two standard ph coverings
 is a Zariski covering. -/
-theorem StandardPHCovering.bind {T : Scheme.{u}} [IsAffine T] {E : PreZeroHypercover.{v} T}
+theorem StandardPHCovering.bind {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {E : PreZeroHypercover.{v} T}
     (hE : StandardPHCovering E.f) (F : ∀ i, PreZeroHypercover.{w} (E.X i))
-    (hFfinite : ∀ i, Finite (F i).I₀) (hFaffine : ∀ i a, IsAffine ((F i).X a))
-    (hFopen : ∀ i a, IsOpenImmersion ((F i).f a))
+    (hFfinite : ∀ i, Finite (F i).I₀) (hFaffine : ∀ i a, AlgebraicGeometry.IsAffine ((F i).X a))
+    (hFopen : ∀ i a, AlgebraicGeometry.IsOpenImmersion ((F i).f a))
     (hFcover : ∀ i, (⋃ a, Set.range ((F i).f a)) = Set.univ) :
     StandardPHCovering (E.bind F).f := by
   have : Finite E.I₀ := hE.finite
@@ -112,9 +114,10 @@ theorem StandardPHCovering.bind {T : Scheme.{u}} [IsAffine T] {E : PreZeroHyperc
   · refine Set.eq_univ_iff_forall.mpr fun x ↦ ?_
     obtain ⟨i, y, rfl⟩ := Set.mem_iUnion.mp (hcover ▸ Set.mem_univ x)
     obtain ⟨a, z, rfl⟩ := Set.mem_iUnion.mp (hFcover i ▸ Set.mem_univ y)
-    exact Set.mem_iUnion.mpr ⟨⟨i, a⟩, z, Scheme.Hom.comp_apply _ _ _⟩
+    exact Set.mem_iUnion.mpr ⟨⟨i, a⟩, z, AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _⟩
   · rw [Category.assoc, hcomp s.1]
 
 end AlgebraicGeometry
 
 end
+end Stacks

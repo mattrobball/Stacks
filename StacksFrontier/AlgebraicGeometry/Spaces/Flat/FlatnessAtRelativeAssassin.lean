@@ -125,15 +125,17 @@ than a passage through the fibre.
 * [Stacks Project, Tag 03XF](https://stacks.math.columbia.edu/tag/03XF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] pointTopology
@@ -160,7 +162,7 @@ AlgebraicGeometry.isFlatOverAt_of_forall_mem_relativeAssassin_specializes, and t
 to a commuting square of etale scheme charts is proved here"]
 theorem isFlatOverAtPoint_of_forall_isRelativeWeaklyAssociatedPoint (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (x : points B S hS X.obj)
     (h2 : ∀ x' : points B S hS X.obj,
       pointsMap B S hS X.obj f.hom x' = pointsMap B S hS X.obj f.hom x →
@@ -169,7 +171,7 @@ theorem isFlatOverAtPoint_of_forall_isRelativeWeaklyAssociatedPoint (f : X ⟶ Y
     IsFlatOverAtPoint B S hS X.property f.hom F x := by
   obtain ⟨d, u, hu⟩ := exists_chartDiagram_pointOfEtaleChart B S hS X.property Y.property f.hom x
   subst hu
-  have hq : LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
+  have hq : AlgebraicGeometry.LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
     locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
   have hNqc : SheafOfModules.IsQuasicoherent (chartDiagramRestrictSource B S hS f F d) :=
     isQuasicoherent_restrictToChart B S hS X F hF d.U
@@ -215,7 +217,7 @@ lie in Ass_{X/Y}(F), it is not required to lie in the set-theoretic fibre throug
 of Y is not needed, and f locally of finite type and F of finite type are not needed and are \
 not hypotheses; quasi-coherence of F and decency of X are"]
 theorem isFlatOverAtPoint_of_specializes_of_isDecentSpace (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hXdec : IsDecentSpace B S hS X.obj)
     {x x' : points B S hS X.obj} (hflat : IsFlatOverAtPoint B S hS X.property f.hom F x)
     (hspec : x' ⤳ x) :
@@ -244,3 +246,4 @@ theorem isFlatOverAtPoint_of_specializes_of_isDecentSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

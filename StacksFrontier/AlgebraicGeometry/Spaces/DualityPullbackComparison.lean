@@ -113,14 +113,16 @@ along it.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -128,7 +130,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section StructureSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -136,7 +138,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- A quasi-coherent `𝒪_F`-module in degree zero lies in `D_QCoh(𝒪_F)`: its zeroth cohomology
 sheaf is the module itself and the others vanish, and a zero module is quasi-coherent. -/
 theorem derivedCategoryB_singleFunctor_obj (M : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
@@ -170,7 +172,7 @@ along a morphism `f : X ⟶ Y` of algebraic spaces: `f` is quasi-compact and qua
 quasi-coherent derived categories of `X` and of `Y` carry derived tensor products, derived
 pullback and derived pushforward along `f` act on them and are adjoint, and derived pullback is
 compatible with the two tensor products. -/
-structure PullbackComparisonData (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure PullbackComparisonData (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
     [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -216,7 +218,7 @@ private theorem adjunction_naturality_of_homEquiv_symm {C D : Type*} [Category C
 
 namespace PullbackComparisonData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -508,7 +510,7 @@ end PullbackComparisonData
 
 section Shift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -536,7 +538,7 @@ attribute [local instance]
 
 namespace PullbackComparisonData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -658,3 +660,4 @@ end PullbackComparisonData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

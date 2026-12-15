@@ -158,7 +158,7 @@ stage contributed, cancels, and the new complement `Q'⟦1⟧` is a shift of the
 construction just produced, hence one degree lower. Both halves of the conclusion matter: the
 object, because the next stage needs a splitting again, and the compatibility, because the
 remark's conclusion names the map `P ⟶ Z` and not only `Z`. -/
-theorem exists_iso_biprod_shift_of_distTriang_fst_comp_inr {P Q Q' S Y Z : D} {ρ : S ⟶ Y}
+theorem _root_.Stacks.CategoryTheory.Limits.Biprod.exists_iso_biprod_shift_of_distTriang_fst_comp_inr {P Q Q' S Y Z : D} {ρ : S ⟶ Y}
     {v : Y ⟶ Z} {w : Z ⟶ S⟦(1 : ℤ)⟧} (hT : Triangle.mk ρ v w ∈ distTriang D)
     (eS : S ≅ Q ⊞ Q') (eY : Y ≅ P ⊞ Q)
     (hρ : eS.inv ≫ ρ ≫ eY.hom =
@@ -181,7 +181,7 @@ theorem exists_iso_biprod_shift_of_distTriang_fst_comp_inr {P Q Q' S Y Z : D} {�
       ((biprod.fst : Q ⊞ Q' ⟶ Q) ≫ (biprod.inr : Q ⟶ P ⊞ Q)) ≫
         (biprod.fst : P ⊞ Q ⟶ P) = 0 from by simp]
     exact hT₀
-  obtain ⟨e₀, he₀⟩ := nonempty_iso_of_distTriang_biprod_inl_comp _ (by simp) hTc hT₀'
+  obtain ⟨e₀, he₀⟩ := Stacks.CategoryTheory.Limits.Biprod.nonempty_iso_of_distTriang_biprod_inl_comp _ (by simp) hTc hT₀'
   -- a cone of a zero morphism is the biproduct with the shift of its source; the rotated
   -- triangle is restated as a `Triangle.mk`, `Triangle.rotate` not being reducible at
   -- `implicit` transparency
@@ -438,7 +438,7 @@ The hypotheses are the ones the affine-cover induction of [Stacks, Tag 09IM] sup
   positive shifts of `P` and so with cohomology vanishing above `b - 1`.
 
 The conclusion is the same splitting datum with the bound lowered to `b - 1 - k`. -/
-theorem exists_biprod_iso_of_splitLiftOracle
+theorem _root_.Stacks.DerivedCategory.exists_biprod_iso_of_splitLiftOracle
     (hGshift : ∀ A : DerivedCategory C, G A → G (A⟦(1 : ℤ)⟧))
     (hcone : ∀ (A B : D) (f : A ⟶ B), GD A → GD B →
       ∃ (Z : D) (v : B ⟶ Z) (w : res.obj Z ⟶ (res.obj A)⟦(1 : ℤ)⟧),
@@ -467,10 +467,10 @@ theorem exists_biprod_iso_of_splitLiftOracle
       rw [← Category.assoc, hcompat]
       simp
     obtain ⟨ee, -⟩ :=
-      CategoryTheory.Limits.Biprod.exists_iso_biprod_shift_of_distTriang_fst_comp_inr
+      Stacks.CategoryTheory.Limits.Biprod.exists_iso_biprod_shift_of_distTriang_fst_comp_inr
         hTZ e' e hρ
     exact ⟨Z, Q'⟦(1 : ℤ)⟧, ee, hGDZ, hGshift _ hGQ', fun i hi =>
-      isZero_homology_shift_of_one_le Q' _ hQ' 1 le_rfl i (by push_cast at hi; lia)⟩
+      Stacks.DerivedCategory.isZero_homology_shift_of_one_le Q' _ hQ' 1 le_rfl i (by push_cast at hi; lia)⟩
 
 /-- **The degree clause of [Stacks, Tag 09IN].** Under the hypotheses of
 `DerivedCategory.exists_biprod_iso_of_splitLiftOracle`, for every degree `n` there is an object
@@ -481,7 +481,7 @@ theorem exists_biprod_iso_of_splitLiftOracle
 The degree is fixed first and `Y` depends on it; see the module docstring for why the other
 reading of the remark is false, and for the map to the ambient object that this does not
 provide. -/
-theorem exists_approximatesFrom_of_splitLiftOracle
+theorem _root_.Stacks.DerivedCategory.exists_approximatesFrom_of_splitLiftOracle
     (hGshift : ∀ A : DerivedCategory C, G A → G (A⟦(1 : ℤ)⟧))
     (hcone : ∀ (A B : D) (f : A ⟶ B), GD A → GD B →
       ∃ (Z : D) (v : B ⟶ Z) (w : res.obj Z ⟶ (res.obj A)⟦(1 : ℤ)⟧),
@@ -494,14 +494,14 @@ theorem exists_approximatesFrom_of_splitLiftOracle
     {P : DerivedCategory C} {b : ℤ} {R₁ : D} {Q₁ : DerivedCategory C}
     (hR₁ : GD R₁) (hQ₁ : G Q₁) (e₁ : res.obj R₁ ≅ P ⊞ Q₁)
     (hQ₁b : ∀ i : ℤ, b - 1 < i → IsZero ((homologyFunctor C i).obj Q₁)) (n : ℤ) :
-    ∃ (Y : D) (ν : P ⟶ res.obj Y), GD Y ∧ ApproximatesFrom ν n := by
-  obtain ⟨Y, Q, e, hGDY, -, hQ⟩ := exists_biprod_iso_of_splitLiftOracle res G GD hGshift hcone
+    ∃ (Y : D) (ν : P ⟶ res.obj Y), GD Y ∧ Stacks.DerivedCategory.ApproximatesFrom ν n := by
+  obtain ⟨Y, Q, e, hGDY, -, hQ⟩ := Stacks.DerivedCategory.exists_biprod_iso_of_splitLiftOracle res G GD hGshift hcone
     oracle hR₁ hQ₁ e₁ hQ₁b (b - n).toNat
   refine ⟨Y, (biprod.inl : P ⟶ P ⊞ Q) ≫ e.inv, hGDY, ?_⟩
   have hb : b - n ≤ ((b - n).toNat : ℤ) := Int.self_le_toNat _
-  have happrox : ApproximatesFrom (biprod.inl : P ⟶ P ⊞ Q) n :=
-    (approximatesFrom_biprod_inl_iff P Q n).2 fun i hi => hQ i (by lia)
-  simpa using approximatesFrom_comp_iso e.symm happrox
+  have happrox : Stacks.DerivedCategory.ApproximatesFrom (biprod.inl : P ⟶ P ⊞ Q) n :=
+    (Stacks.DerivedCategory.approximatesFrom_biprod_inl_iff P Q n).2 fun i hi => hQ i (by lia)
+  simpa using Stacks.DerivedCategory.approximatesFrom_comp_iso e.symm happrox
 
 /-! ### The fibre device iterated: the degree clause with the map to the ambient object -/
 
@@ -534,7 +534,7 @@ The conclusion is the full invariant at stage `k`: the lift, its map to `E`, the
 map, the splitting with the strengthened compatibility, the lift of the junk inclusion through the
 fibre, and the bound `b - 1 - 2k` on the junk — two degrees per stage, the oracle's complement
 contributing one and the cone's shift another. -/
-theorem exists_hom_biprod_iso_of_fibreOracle (res : A ⥤ DerivedCategory C) [res.CommShift ℤ]
+theorem _root_.Stacks.DerivedCategory.exists_hom_biprod_iso_of_fibreOracle (res : A ⥤ DerivedCategory C) [res.CommShift ℤ]
     [res.IsTriangulated] (Out Amb : A → Prop) (GQ : DerivedCategory C → Prop)
     (hOutAmb : ∀ Y : A, Out Y → Amb Y)
     (hOutCone : ∀ {Y₁ Y₂ Y₃ : A} (f : Y₁ ⟶ Y₂) (g : Y₂ ⟶ Y₃) (h : Y₃ ⟶ Y₁⟦(1 : ℤ)⟧),
@@ -577,7 +577,7 @@ theorem exists_hom_biprod_iso_of_fibreOracle (res : A ⥤ DerivedCategory C) [re
         α hR hF hR₂ hT e hcompat lam hlam e' hb₂
     exact ⟨R', F', u', β', w', N⟦(1 : ℤ)⟧, e₂, lam', hR', hF', hGQshift _ hGQN, hT', hcompat',
       hlam', fun i hi =>
-        isZero_homology_shift_of_one_le N _ hNb 1 le_rfl i (by push_cast at hi; lia)⟩
+        Stacks.DerivedCategory.isZero_homology_shift_of_one_le N _ hNb 1 le_rfl i (by push_cast at hi; lia)⟩
 
 /-- **The degree clause of [Stacks, Tag 09IN], with the map to the ambient object retained.**
 Under the hypotheses of `DerivedCategory.exists_hom_biprod_iso_of_fibreOracle`, for every degree
@@ -591,7 +591,7 @@ degree by two.
 
 The degree is fixed first and `R` depends on it; see the module docstring for why the other
 reading of the remark is false. -/
-theorem exists_hom_biprod_iso_isZero_homology_of_fibreOracle (res : A ⥤ DerivedCategory C)
+theorem _root_.Stacks.DerivedCategory.exists_hom_biprod_iso_isZero_homology_of_fibreOracle (res : A ⥤ DerivedCategory C)
     [res.CommShift ℤ] [res.IsTriangulated] (Out Amb : A → Prop) (GQ : DerivedCategory C → Prop)
     (hOutAmb : ∀ Y : A, Out Y → Amb Y)
     (hOutCone : ∀ {Y₁ Y₂ Y₃ : A} (f : Y₁ ⟶ Y₂) (g : Y₂ ⟶ Y₃) (h : Y₃ ⟶ Y₁⟦(1 : ℤ)⟧),
@@ -613,7 +613,7 @@ theorem exists_hom_biprod_iso_isZero_homology_of_fibreOracle (res : A ⥤ Derive
       Out R ∧ e.inv ≫ res.map β = (biprod.fst : P ⊞ J ⟶ P) ≫ α ∧
         ∀ i : ℤ, n ≤ i → IsZero ((homologyFunctor C i).obj J) := by
   obtain ⟨R, -, -, β, -, J, e, -, hR, -, -, -, hcompat, -, hbound⟩ :=
-    exists_hom_biprod_iso_of_fibreOracle res Out Amb GQ hOutAmb hOutCone hAmbCone hAmbFib
+    Stacks.DerivedCategory.exists_hom_biprod_iso_of_fibreOracle res Out Amb GQ hOutAmb hOutCone hAmbCone hAmbFib
       hGQshift oracle hE hP hPb α (b - n).toNat
   have hb : b - n ≤ ((b - n).toNat : ℤ) := Int.self_le_toNat _
   have hb0 : (0 : ℤ) ≤ ((b - n).toNat : ℤ) := Int.natCast_nonneg _

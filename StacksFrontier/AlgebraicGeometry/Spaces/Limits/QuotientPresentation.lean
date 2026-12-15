@@ -65,9 +65,10 @@ schemes rather than only as vertices of cartesian squares.
 * [Stacks Project, Tag 07SG](https://stacks.math.columbia.edu/tag/07SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -131,7 +132,7 @@ private theorem canonicalQuotientToLimit_isIso_of_locallyBijective
   let : Presheaf.IsLocallySurjective J θ := hθsurj
   let : Presheaf.IsLocallyInjective J θ := hθinj
   obtain ⟨g, hg, hgunique⟩ :=
-    Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
+    CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
   let inv : limit D ⟶ Q := ⟨g⟩
   let d : Q ⟶ Q := Stacks.Groupoids.quotientSheafDesc J F j Q
     (Stacks.Groupoids.toQuotientSheaf J F j)
@@ -154,7 +155,7 @@ private theorem canonicalQuotientToLimit_isIso_of_locallyBijective
   have hcinv : c.hom ≫ g = 𝟙 Q.obj := by
     simpa [inv] using congrArg (fun t : Q ⟶ Q => t.hom) (hcinvDesc.trans hidDesc.symm)
   obtain ⟨k, hk, hkunique⟩ :=
-    Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ (limit D).property
+    CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ (limit D).property
   have hgc : g ≫ c.hom = 𝟙 (limit D).obj :=
     (hkunique _ (by simp only [← Category.assoc, hg, hηc])).trans
       (hkunique _ (Category.comp_id θ)).symm
@@ -641,7 +642,7 @@ theorem exists_pullbackStages_of_affine_transition
       _root_.AlgebraicGeometry.IsAffineHom ((L ⋙ Over.forget S).map f) := hL
   let : HasLimit (L ⋙ Over.forget S) :=
     AlgebraicGeometry.hasLimit_of_isCofiltered_of_isAffineHom (L ⋙ Over.forget S)
-  let : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   exact ⟨E, e, hL, hasLimit_of_created L (Over.forget S), inferInstance⟩
 
 /-- The stagewise base changes of a chart of one stage form an inverse system of objects of the
@@ -1184,7 +1185,7 @@ private theorem exists_limit_chart_relation
     isLimitOfPreserves (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u)) (limit.isLimit D)
   let c : Cone H := (Over.forget (yoneda.obj V)).mapCone
     ((Over.pullback p).mapCone (cDP.overPost i₀))
-  let : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   have hc : IsLimit c := isLimitOfPreserves (Over.forget (yoneda.obj V))
     (isLimitOfPreserves (Over.pullback p) (hcDP.overPost i₀))
   let eU : Stacks.Groupoids.points F (limit L) ≅ pullback (limit.π D i₀).hom p :=
@@ -1437,3 +1438,4 @@ public theorem exists_quotient_presentation_of_affine_transition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

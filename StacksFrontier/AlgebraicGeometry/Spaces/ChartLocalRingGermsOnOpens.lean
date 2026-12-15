@@ -57,25 +57,27 @@ The scheme-level input to `AlgebraicGeometry.structureSheafStalkFromLocalRing_ge
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The stalk map of an open immersion of a Zariski open on ordinary germs.**  The germ at a
 point of the open of a function defined on the open, transported along the stalk map of the
 inclusion, is the germ of the same function read as a global function on the open subscheme. -/
-theorem germ_stalkMap_openTop (Z : Scheme.{u}) (W : Z.Opens) (p : W.toScheme)
+theorem germ_stalkMap_openTop (Z : AlgebraicGeometry.Scheme.{u}) (W : Z.Opens) (p : W.toScheme)
     (a : Γ(Z, W)) :
     (W.ι.stalkMap p).hom (Z.presheaf.germ W p.val p.property a) =
       W.toScheme.presheaf.germ ⊤ p trivial (W.topIso.inv a) := by
   have hmap : (W.topIso.inv : Γ(Z, W) ⟶ Γ(W.toScheme, ⊤)) =
       Z.presheaf.map (homOfLE (le_of_eq W.ι_image_top)).op := rfl
-  have h1 := Scheme.Opens.germ_stalkIso_inv W ⊤ p trivial
-  rw [Scheme.Opens.stalkIso_inv W p] at h1
+  have h1 := AlgebraicGeometry.Scheme.Opens.germ_stalkIso_inv W ⊤ p trivial
+  rw [AlgebraicGeometry.Scheme.Opens.stalkIso_inv W p] at h1
   have h3 := (ConcreteCategory.comp_apply
       (Z.presheaf.germ (W.ι ''ᵁ (⊤ : W.toScheme.Opens)) p.val ⟨p, trivial, rfl⟩)
       (W.ι.stalkMap p) (W.topIso.inv a)).symm.trans
@@ -87,14 +89,14 @@ theorem germ_stalkMap_openTop (Z : Scheme.{u}) (W : Z.Opens) (p : W.toScheme)
 
 /-- `AlgebraicGeometry.Space.germ_stalkMap_openTop` with the point of the ambient scheme given
 by an equation rather than as the image of the point of the open. -/
-theorem germ_stalkMap_openTop_of_eq (Z : Scheme.{u}) (W : Z.Opens) (p : W.toScheme)
+theorem germ_stalkMap_openTop_of_eq (Z : AlgebraicGeometry.Scheme.{u}) (W : Z.Opens) (p : W.toScheme)
     (y : Z) (hy : W.ι p = y) (hyW : y ∈ W) (a : Γ(Z, W)) :
     (W.ι.stalkMap p).hom (hy.symm ▸ Z.presheaf.germ W y hyW a) =
       W.toScheme.presheaf.germ ⊤ p trivial (W.topIso.inv a) := by
   subst y
   exact germ_stalkMap_openTop Z W p a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **The comparison map `𝒪_{U, u} → 𝒪_{X, x̄}` on germs of functions on an open of the
@@ -120,15 +122,15 @@ theorem chartLocalRingToEtaleLocalRing_germ_open {x : GeometricPoint B S hS X}
   let pt : g.source ⟶ W.toScheme := (chartGeometricPoint N).hom
   have hpt : pt ≫ W.ι = g.hom := chartOpenLift_comp B S hS V W hw
   have hWsize : E.Contains W.toScheme := (Scheme.size_coe_opens_le _ W).trans_lt hV
-  let W' : _root_.AlgebraicGeometry.SmallEtale E Y hV :=
+  let W' : AlgebraicGeometry.SmallEtale E Y hV :=
     ⟨Over.mk (ObjectProperty.homMk W.ι : E.obj W.toScheme hWsize ⟶ E.obj Y hV), by
-      change Etale W.ι
+      change AlgebraicGeometry.Etale W.ι
       infer_instance⟩
   let n : (geometricPointFiber E Y hV g).Elementsᵒᵖ :=
     op ((geometricPointFiber E Y hV g).elementsMk W' ⟨pt, hpt⟩)
   let pW : W.toScheme := pt (closedPoint g.residueField)
   have hpW : W.ι pW = chartPoint B S hS X V :=
-    (Scheme.Hom.comp_apply pt W.ι _).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.comp_apply pt W.ι _).symm.trans
       (congrArg (fun f : g.source ⟶ Y => f (closedPoint g.residueField)) hpt)
   let a' := W.topIso.inv a
   let e := etaleLocalRingEquivChart hX V E hV
@@ -169,3 +171,4 @@ theorem chartLocalRingToEtaleLocalRing_germ_open' {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

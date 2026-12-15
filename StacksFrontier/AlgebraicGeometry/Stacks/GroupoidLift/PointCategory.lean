@@ -16,6 +16,7 @@ of `G` are proved there, where the bookkeeping of sources and targets is done by
 * `AlgebraicGeometry.Stack.GroupoidLift.Groupoid.toHom`: an arrow with named endpoints.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -155,7 +156,7 @@ theorem Groupoid.comp_eq_of_comp_comp_inv {a b c : G.arr.obj C} (h : G.src a = G
 /-- **The cocycle identity of defects**, in any groupoid: for arrows `rᵢⱼ` between four objects,
 the defects of the faces `0, 2` compose to the defects of the faces `1, 3`, the last one
 conjugated back along `r₂₃`. -/
-theorem _root_.CategoryTheory.Groupoid.defect_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
+theorem _root_.Stacks.CategoryTheory.Groupoid.defect_word {𝒞 : Type*} [CategoryTheory.Groupoid 𝒞]
     {Y₀ Y₁ Y₂ Y₃ : 𝒞} (r₀₁ : Y₀ ⟶ Y₁) (r₀₂ : Y₀ ⟶ Y₂) (r₀₃ : Y₀ ⟶ Y₃) (r₁₂ : Y₁ ⟶ Y₂)
     (r₁₃ : Y₁ ⟶ Y₃) (r₂₃ : Y₂ ⟶ Y₃) :
     ((CategoryTheory.Groupoid.inv r₀₃ ≫ r₀₁) ≫ r₁₃) ≫
@@ -168,7 +169,7 @@ theorem _root_.CategoryTheory.Groupoid.defect_word {𝒞 : Type*} [CategoryTheor
 /-- **The defect after a change of the arrow**, in any groupoid: changing the three arrows by
 automorphisms of their targets changes the defect by those automorphisms, the one at the
 middle vertex conjugated along `p₀`. -/
-theorem _root_.CategoryTheory.Groupoid.defect_change_word {𝒞 : Type*}
+theorem _root_.Stacks.CategoryTheory.Groupoid.defect_change_word {𝒞 : Type*}
     [CategoryTheory.Groupoid 𝒞] {X₀ X₁ X₂ : 𝒞} (p₁ : X₀ ⟶ X₂) (p₂ : X₀ ⟶ X₁) (p₀ : X₁ ⟶ X₂)
     (b₁ : X₂ ⟶ X₂) (b₂ : X₁ ⟶ X₁) (b₀ : X₂ ⟶ X₂) :
     (CategoryTheory.Groupoid.inv (p₁ ≫ b₁) ≫ (p₂ ≫ b₂)) ≫ (p₀ ≫ b₀) =
@@ -177,7 +178,7 @@ theorem _root_.CategoryTheory.Groupoid.defect_change_word {𝒞 : Type*}
   simp
 
 /-- `defect_change_word` with the old defect and the conjugate named. -/
-theorem _root_.CategoryTheory.Groupoid.defect_change_word' {𝒞 : Type*}
+theorem _root_.Stacks.CategoryTheory.Groupoid.defect_change_word' {𝒞 : Type*}
     [CategoryTheory.Groupoid 𝒞] {X₀ X₁ X₂ : 𝒞} {p₁ : X₀ ⟶ X₂} {p₂ : X₀ ⟶ X₁} {p₀ : X₁ ⟶ X₂}
     {b₁ : X₂ ⟶ X₂} {b₂ : X₁ ⟶ X₁} {b₀ : X₂ ⟶ X₂} {δ c : X₂ ⟶ X₂}
     (hδ : (CategoryTheory.Groupoid.inv p₁ ≫ p₂) ≫ p₀ = δ)
@@ -189,3 +190,4 @@ theorem _root_.CategoryTheory.Groupoid.defect_change_word' {𝒞 : Type*}
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

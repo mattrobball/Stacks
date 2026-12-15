@@ -87,7 +87,7 @@ theorem connectedSpace_zeroScheme_of_isZero_negative_twists [ConnectedSpace X]
       IsZero ((secF X.ringCatSheaf ⊤).obj (tensorPowerModule' L m)))
     (h1 : ∃ a₁ : ℤ, ∀ m : ℤ, m ≤ a₁ →
       IsZero (Hgroup X.ringCatSheaf ⊤ 1 (tensorPowerModule' L m))) :
-    ConnectedSpace (zeroScheme X L (s.eval (op ⊤))).subscheme := by
+    ConnectedSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme := by
   obtain ⟨a₀, ha₀⟩ := h0
   obtain ⟨a₁, ha₁⟩ := h1
   obtain ⟨n, hn, hn₀, hn₁⟩ : ∃ n : ℕ, n ≠ 0 ∧ -((1 * n : ℕ) : ℤ) ≤ a₀ ∧ -((1 * n : ℕ) : ℤ) ≤ a₁ :=
@@ -96,7 +96,7 @@ theorem connectedSpace_zeroScheme_of_isZero_negative_twists [ConnectedSpace X]
   have ht : Mono ((tensorPowerModule' L ((1 * n : ℕ) : ℤ)).unitHomEquiv.symm t) :=
     isRegularSection_sectionPow' L s hs n
   set D : X.IdealSheafData :=
-    zeroScheme X (tensorPowerModule' L ((1 * n : ℕ) : ℤ)) (t.eval (op ⊤)) with hD_def
+    AlgebraicGeometry.zeroScheme X (tensorPowerModule' L ((1 * n : ℕ) : ℤ)) (t.eval (op ⊤)) with hD_def
   obtain ⟨hz, hSE⟩ := Stacks.IdealSheafSequence.divisorIdeal_shortExact D
   have hiso := idealSheafIsoTensorPowerNeg L (1 * n) t ht
   have h0' : IsZero ((secF X.ringCatSheaf ⊤).obj
@@ -127,7 +127,7 @@ theorem connectedSpace_zeroScheme_of_subsingleton_sections_of_iso [ConnectedSpac
     (pow : ℤ → X.Modules) (e : ∀ m : ℤ, pow m ≅ tensorPowerModule' L m)
     (h0 : ∃ a₀ : ℤ, ∀ m : ℤ, m ≤ a₀ → Subsingleton (pow m).sections)
     (h1 : ∃ a₁ : ℤ, ∀ m : ℤ, m ≤ a₁ → IsZero (Hgroup X.ringCatSheaf ⊤ 1 (pow m))) :
-    ConnectedSpace (zeroScheme X L (s.eval (op ⊤))).subscheme := by
+    ConnectedSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme := by
   obtain ⟨a₀, ha₀⟩ := h0
   obtain ⟨a₁, ha₁⟩ := h1
   exact connectedSpace_zeroScheme_of_isZero_negative_twists L s hs

@@ -64,13 +64,15 @@ at most `v`. So the `v`-smallness of the site is not an artefact of this route.
 * [Stacks: Grothendieck's AB conditions](https://stacks.math.columbia.edu/tag/079A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v w u u₁
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{w} C] (J : GrothendieckTopology C)
   (A : Type u₁) [Category.{v₁} A]
@@ -113,3 +115,4 @@ theorem enoughInjectives_of_small [Abelian A] [IsGrothendieckAbelian.{v} A]
 end CategoryTheory.Sheaf
 
 end
+end Stacks

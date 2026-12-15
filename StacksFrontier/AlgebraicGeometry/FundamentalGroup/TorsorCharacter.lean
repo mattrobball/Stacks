@@ -31,17 +31,19 @@ point of the fibre by the same element `χ(σ) ∈ K`.  This is a continuous hom
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
 
 /-- A finite étale cover `Y → X` with an action of an abelian group `K` by automorphisms over `X`
 which is simply transitive on every geometric fibre. -/
-public structure TorsorCover (X : Scheme.{u}) (K : Type*) [AddCommGroup K] where
+public structure TorsorCover (X : AlgebraicGeometry.Scheme.{u}) (K : Type*) [AddCommGroup K] where
   /-- The cover. -/
   cover : FiniteEtaleOver X
   /-- The action of `K` by endomorphisms over `X`. -/
@@ -162,13 +164,13 @@ public theorem isOpen_setOf_smul_eq (x : GeometricPoint X) (Y : FiniteEtaleOver 
   let (Z : FiniteEtaleOver X) : TopologicalSpace ((finiteEtaleFiberFunctor x).obj Z) := ⊥
   let (Z : FiniteEtaleOver X) : DiscreteTopology ((finiteEtaleFiberFunctor x).obj Z) := ⟨rfl⟩
   have h1 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      Stacks.FundamentalGroup.componentEmbedding (finiteEtaleFiberFunctor x) σ :=
+      CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ :=
     continuous_induced_dom
   have h2 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      Stacks.FundamentalGroup.componentEmbedding (finiteEtaleFiberFunctor x) σ Y :=
+      CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ Y :=
     (continuous_apply Y).comp h1
   have h3 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      ((Stacks.FundamentalGroup.componentEmbedding (finiteEtaleFiberFunctor x) σ Y :
+      ((CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ Y :
         Equiv.Perm ((finiteEtaleFiberFunctor x).obj Y)) :
         (finiteEtaleFiberFunctor x).obj Y → (finiteEtaleFiberFunctor x).obj Y) :=
     continuous_induced_dom.comp h2
@@ -195,3 +197,4 @@ public theorem continuous_character [TopologicalSpace (Multiplicative K)]
 end TorsorCover
 
 end AlgebraicGeometry
+end Stacks

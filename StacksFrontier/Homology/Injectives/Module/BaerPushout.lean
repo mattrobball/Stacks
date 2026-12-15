@@ -5,6 +5,7 @@ public import Mathlib.LinearAlgebra.FreeProduct.Basic
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -468,3 +469,4 @@ theorem baer_pushout_universal (f : M →ₗ[R] N) (g : BaerT R M →ₗ[R] N)
   · rw [hk.2, baerDesc_comp_v]
 
 end Pushout
+end Stacks

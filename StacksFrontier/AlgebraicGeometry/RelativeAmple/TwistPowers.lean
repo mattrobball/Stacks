@@ -115,7 +115,7 @@ theorem theta_chase (j : X ⟶ C) (ι : C ⟶ X) [IsOpenImmersion ι] (hj : j �
   have s2 : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp j gm).inv.app M)
       (j ⁻¹ᵁ gm ⁻¹ᵁ O) (unitApp (j ≫ gm) M O w) =
       unitApp j ((Scheme.Modules.pullback gm).obj M) (gm ⁻¹ᵁ O) (unitApp gm M O w) :=
-    Scheme.Modules.pullbackComp_inv_unit j gm M O w
+    AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit j gm M O w
   have s3 : Scheme.Modules.Hom.app ((Scheme.Modules.pullback j).map Θ) (j ⁻¹ᵁ gm ⁻¹ᵁ O)
       (unitApp j ((Scheme.Modules.pullback gm).obj M) (gm ⁻¹ᵁ O) (unitApp gm M O w)) =
       unitApp j (K.restrict ι) (gm ⁻¹ᵁ O) z :=

@@ -34,11 +34,12 @@ This is the dimension consequence of [Stacks, Tag 02KH] part (2) over a field.
 * [Stacks Project, Tag 08AB](https://stacks.math.columbia.edu/tag/08AB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.Cohomology.CechSheaf (cechComplex)
 open Stacks.AlgebraicGeometry.SectionsBaseChange (baseRestrictScalars baseExtendScalars
   flat_appLE_Spec_map preservesHomology_baseChange cechBaseChangeIsoOfPreimage
@@ -185,3 +186,4 @@ theorem finrank_cohomologyOverField_baseChange_field
 end AlgebraicGeometry
 
 end
+end Stacks

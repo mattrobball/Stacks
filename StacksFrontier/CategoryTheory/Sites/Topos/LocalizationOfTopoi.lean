@@ -175,12 +175,14 @@ inverse image `j^{-1}` of `j` to the inverse image `- × F` of `j_F`.
   `overEquivPresheafCostructuredArrow`.
 -/
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 section
 
 universe v u
-open CategoryTheory Opposite Presieve OverPresheafAux
+open CategoryTheory _root_.CategoryTheory Opposite Presieve OverPresheafAux
 variable {C : Type u} [Category.{v} C] (F : Cᵒᵖ ⥤ Type v) (J : GrothendieckTopology C)
 
 public section
@@ -802,12 +804,12 @@ private theorem app_sheafEquivalenceFibers_inv_comp_homEquiv
 construction, and the adjunction `shriekAdjunction` exhibiting its functor followed by
 `Over.forget` as `j_!`, all three for the same equivalence. -/
 public noncomputable def
-    _root_.CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda
+    _root_.Stacks.CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {F : Cᵒᵖ ⥤ Type v} (hF : Presheaf.IsSheaf J F)
     [(CostructuredArrow.proj yoneda F).IsContinuous
       ((CostructuredArrow.proj yoneda F).restrictedTopology J) J] :
-    hF.SheafEquivalenceCostructuredArrowYoneda where
+    (CategoryTheory.Presheaf.IsSheaf.SheafEquivalenceCostructuredArrowYoneda hF) where
   equivalence := sheafEquivalence F J hF
   fibers := sheafEquivalenceFibers F J hF
   shriek := shriekAdjunction F J hF
@@ -845,9 +847,9 @@ private theorem Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoned
   have hF' : Presieve.IsSheaf J F := (isSheaf_iff_isSheaf_of_type _ _).1 hF
   refine
     ⟨mem_restrictedTopology_iff F J, fun T => ⟨fun h => ?_, fun h => ?_⟩, inferInstance,
-      inferInstance, hF.sheafEquivalenceCostructuredArrowYoneda.equivalence,
-      ⟨hF.sheafEquivalenceCostructuredArrowYoneda.fibers⟩,
-      ⟨hF.sheafEquivalenceCostructuredArrowYoneda.shriek⟩⟩
+      inferInstance, (CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda hF).equivalence,
+      ⟨(CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda hF).fibers⟩,
+      ⟨(CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda hF).shriek⟩⟩
   · exact
       (isSheaf_iff_isSheaf_of_type _ _).2
         (isSheaf_of_isSheaf_restrictedYonedaObj F J hF' T.hom
@@ -884,18 +886,18 @@ theorem Presheaf.IsSheaf.app_fibers_inv_comp_unitInv {C : Type u} [Category.{v} 
     [(CostructuredArrow.proj yoneda F).IsContinuous
       ((CostructuredArrow.proj yoneda F).restrictedTopology J) J]
     (G : Sheaf J (Type v)) (X : CostructuredArrow yoneda F)
-    (p : OverArrows (hF.sheafEquivalenceCostructuredArrowYoneda.equivalence.functor.obj
+    (p : OverArrows ((sheafEquivalenceCostructuredArrowYoneda hF).equivalence.functor.obj
         (((CostructuredArrow.proj yoneda F).sheafPushforwardContinuous (Type v)
           ((CostructuredArrow.proj yoneda F).restrictedTopology J) J).obj G)).hom.hom X.hom) :
-    (hF.sheafEquivalenceCostructuredArrowYoneda.fibers.inv.app
-          (hF.sheafEquivalenceCostructuredArrowYoneda.equivalence.functor.obj
+    ((sheafEquivalenceCostructuredArrowYoneda hF).fibers.inv.app
+          ((sheafEquivalenceCostructuredArrowYoneda hF).equivalence.functor.obj
             (((CostructuredArrow.proj yoneda F).sheafPushforwardContinuous (Type v)
               ((CostructuredArrow.proj yoneda F).restrictedTopology J) J).obj G)) ≫
-        (hF.sheafEquivalenceCostructuredArrowYoneda.equivalence.unitInv.app
+        ((sheafEquivalenceCostructuredArrowYoneda hF).equivalence.unitInv.app
             (((CostructuredArrow.proj yoneda F).sheafPushforwardContinuous (Type v)
               ((CostructuredArrow.proj yoneda F).restrictedTopology J) J).obj G)).hom).app
         (op X) p =
-      (hF.sheafEquivalenceCostructuredArrowYoneda.shriek.counit.app G).hom.app (op X.left)
+      ((sheafEquivalenceCostructuredArrowYoneda hF).shriek.counit.app G).hom.app (op X.left)
         p.val :=
   app_sheafEquivalenceFibers_inv_comp_unitInv F J hF G X p
 
@@ -920,11 +922,11 @@ theorem Presheaf.IsSheaf.app_fibers_inv_comp_homEquiv_shriek {C : Type u} [Categ
       ((CostructuredArrow.proj yoneda F).restrictedTopology J) J]
     (T : Over (⟨F, hF⟩ : Sheaf J (Type v))) (G : Sheaf J (Type v)) (β : T.left ⟶ G)
     (X : CostructuredArrow yoneda F) (p : OverArrows T.hom.hom X.hom) :
-    (hF.sheafEquivalenceCostructuredArrowYoneda.fibers.inv.app T ≫
-        (hF.sheafEquivalenceCostructuredArrowYoneda.shriek.homEquiv
-            (hF.sheafEquivalenceCostructuredArrowYoneda.equivalence.inverse.obj T) G
+    ((sheafEquivalenceCostructuredArrowYoneda hF).fibers.inv.app T ≫
+        ((sheafEquivalenceCostructuredArrowYoneda hF).shriek.homEquiv
+            ((sheafEquivalenceCostructuredArrowYoneda hF).equivalence.inverse.obj T) G
             ((Over.forget (⟨F, hF⟩ : Sheaf J (Type v))).map
-              (hF.sheafEquivalenceCostructuredArrowYoneda.equivalence.counit.app T) ≫
+              ((sheafEquivalenceCostructuredArrowYoneda hF).equivalence.counit.app T) ≫
                 β)).hom).app
         (op X) p =
       β.hom.app (op X.left) p.val :=
@@ -989,3 +991,4 @@ end
 end
 
 end CategoryTheory
+end Stacks

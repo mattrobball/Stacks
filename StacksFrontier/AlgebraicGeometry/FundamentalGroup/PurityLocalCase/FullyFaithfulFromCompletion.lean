@@ -56,15 +56,17 @@ of `U₀ ⟶ U` along `U' ⟶ U`, which is the base change of `U₀` to `X'`.
 * [Stacks Project, Tag 0BLI](https://stacks.math.columbia.edu/tag/0BLI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.LocalLefschetzSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- The `𝔪`-adic completion of a Noetherian local ring is faithfully flat over it, because `𝔪`
 is contained in the Jacobson radical. -/
@@ -81,13 +83,13 @@ private lemma completionMap_faithfullyFlat
 spectrum of a faithfully flat ring map. -/
 private lemma completionMap_flat_surjective
     (S : LocalLefschetzSituation.{u}) :
-    Flat (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap S.A
           (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))) ∧
-      Surjective (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap S.A
           (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))) := by
-  rw [flat_and_surjective_SpecMap_iff]
+  rw [AlgebraicGeometry.flat_and_surjective_SpecMap_iff]
   change (algebraMap S.A
     (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)).FaithfullyFlat
   rw [RingHom.faithfullyFlat_algebraMap_iff]
@@ -98,37 +100,37 @@ private lemma completionMap_flat_surjective
 `U'₀ ⟶ U₀` is faithfully flat. -/
 private lemma finiteEtaleRestriction_faithful_of_completion
     (S : LocalLefschetzSituation.{u})
-    (h : let X' := Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
+    (h : let X' := AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
       let completionMap : X' ⟶ S.X :=
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap S.A (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))
       let U'ToU := pullback.fst S.UOpen.ι completionMap
       let U'₀ToU' := pullback.snd S.U₀ToU U'ToU
       Nonempty (MorphismProperty.Over.pullback
-        ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤ U'₀ToU').FullyFaithful) :
+        ((@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale) ⊤ U'₀ToU').FullyFaithful) :
     (MorphismProperty.Over.pullback
-      ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤ S.U₀ToU).Faithful := by
-  let X' := Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
+      ((@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale) ⊤ S.U₀ToU).Faithful := by
+  let X' := AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
   let completionMap : X' ⟶ S.X :=
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap S.A (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))
   let U'ToU := pullback.fst S.UOpen.ι completionMap
   let U'₀ToU' := pullback.snd S.U₀ToU U'ToU
-  let q : pullback S.U₀ToU U'ToU ⟶ S.U₀ :=
+  let q : Limits.pullback S.U₀ToU U'ToU ⟶ S.U₀ :=
     pullback.fst S.U₀ToU U'ToU
-  let P : MorphismProperty Scheme.{u} :=
-    (@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+    (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale
   let F := MorphismProperty.Over.pullback P ⊤ S.U₀ToU
   let G := MorphismProperty.Over.pullback P ⊤ U'ToU
   let H := MorphismProperty.Over.pullback P ⊤ U'₀ToU'
   let Q := MorphismProperty.Over.pullback P ⊤ q
   have hcompletion := completionMap_flat_surjective S
-  let : Flat completionMap := hcompletion.1
-  let : Surjective completionMap := hcompletion.2
-  let : Flat U'ToU := inferInstance
-  let : Surjective U'ToU := inferInstance
-  let : Flat q := inferInstance
-  let : Surjective q := inferInstance
+  let : AlgebraicGeometry.Flat completionMap := hcompletion.1
+  let : AlgebraicGeometry.Surjective completionMap := hcompletion.2
+  let : AlgebraicGeometry.Flat U'ToU := inferInstance
+  let : AlgebraicGeometry.Surjective U'ToU := inferInstance
+  let : AlgebraicGeometry.Flat q := inferInstance
+  let : AlgebraicGeometry.Surjective q := inferInstance
   let : MorphismProperty.IsStableUnderBaseChange P :=
     MorphismProperty.IsStableUnderBaseChange.inf
   let : P.IsStableUnderBaseChangeAlong U'ToU := inferInstance
@@ -151,41 +153,41 @@ private lemma finiteEtaleRestriction_faithful_of_completion
   exact Functor.Faithful.of_comp F Q
 
 /-- A section of an étale morphism is étale. -/
-private lemma etale_of_section {X Y : Scheme.{u}} (π : Y ⟶ X) [Etale π]
-    (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : Etale s := by
-  have h : Etale (s ≫ π) := by rw [hs]; infer_instance
-  exact MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale) s π inferInstance h
+private lemma etale_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) [AlgebraicGeometry.Etale π]
+    (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : AlgebraicGeometry.Etale s := by
+  have h : AlgebraicGeometry.Etale (s ≫ π) := by rw [hs]; infer_instance
+  exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale) (W' := @AlgebraicGeometry.Etale) s π inferInstance h
 
 /-- A section of an étale morphism is an open immersion: it is étale, hence flat, and split
 mono, hence mono. -/
 @[ega "IV 17.9.3"]
-private lemma isOpenImmersion_of_section {X Y : Scheme.{u}} (π : Y ⟶ X) [Etale π]
-    (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : IsOpenImmersion s := by
-  have : Etale s := etale_of_section π s hs
+private lemma isOpenImmersion_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) [AlgebraicGeometry.Etale π]
+    (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : AlgebraicGeometry.IsOpenImmersion s := by
+  have : AlgebraicGeometry.Etale s := etale_of_section π s hs
   have : IsSplitMono s := IsSplitMono.mk' ⟨π, hs⟩
-  exact IsOpenImmersion.of_flat_of_mono s
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono s
 
 /-- A section of a separated morphism is a closed immersion. -/
-private lemma isClosedImmersion_of_section {X Y : Scheme.{u}} (π : Y ⟶ X)
-    [IsSeparated π] (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : IsClosedImmersion s := by
-  have h : IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
-  exact IsClosedImmersion.of_comp s π
+private lemma isClosedImmersion_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X)
+    [AlgebraicGeometry.IsSeparated π] (s : X ⟶ Y) (hs : s ≫ π = 𝟙 X) : AlgebraicGeometry.IsClosedImmersion s := by
+  have h : AlgebraicGeometry.IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp s π
 
 /-- A finite morphism over a quasi-compact open of a quasi-compact quasi-separated scheme
 factors as a quasi-compact open immersion followed by a finite morphism. -/
-private lemma exists_open_finite_factorization {X U V : Scheme.{u}} (i : U ⟶ X)
-    [IsOpenImmersion i] [QuasiCompact i] (p : V ⟶ U) [IsFinite p]
+private lemma exists_open_finite_factorization {X U V : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.QuasiCompact i] (p : V ⟶ U) [AlgebraicGeometry.IsFinite p]
     [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (T : Scheme.{u}) (j : V ⟶ T) (π : T ⟶ X),
-      IsOpenImmersion j ∧ QuasiCompact j ∧ IsFinite π ∧ j ≫ π = p ≫ i := by
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ T) (π : T ⟶ X),
+      AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.QuasiCompact j ∧ AlgebraicGeometry.IsFinite π ∧ j ≫ π = p ≫ i := by
   obtain ⟨T, j, π, hj, hjqc, hπ, h⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization (p ≫ i)
   exact ⟨T, j, π, hj, hjqc, hπ, h.symm⟩
 
 /-- The complement of the image of a clopen section is an open subscheme, and the section
 together with the inclusion of that complement exhibits the target as a coproduct. -/
-private lemma exists_clopen_section_complement {X Y : Scheme.{u}} (s : X ⟶ Y)
-    [IsOpenImmersion s] [IsClosedImmersion s] :
+private lemma exists_clopen_section_complement {X Y : AlgebraicGeometry.Scheme.{u}} (s : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion s] [AlgebraicGeometry.IsClosedImmersion s] :
     ∃ W : Y.Opens, IsClosed (W : Set Y) ∧ IsCompl s.opensRange W ∧
       Nonempty (IsColimit (BinaryCofan.mk s W.ι)) := by
   have hsclosed : IsClosed (s.opensRange : Set Y) := by
@@ -198,66 +200,66 @@ private lemma exists_clopen_section_complement {X Y : Scheme.{u}} (s : X ⟶ Y)
   have hcompl : IsCompl s.opensRange W := by
     simp only [isCompl_iff, disjoint_iff, codisjoint_iff, ← TopologicalSpace.Opens.coe_inj]
     simp [W]
-  exact ⟨W, hWclosed, hcompl, nonempty_isColimit_binaryCofanMk_of_isCompl s W.ι
-    (by rwa [Scheme.Opens.opensRange_ι])⟩
+  exact ⟨W, hWclosed, hcompl, AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl s W.ι
+    (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι])⟩
 
 /-- Let `p : W ⟶ U` be finite over an open `U ⊆ X` and let it factor through a finite
 `π : Z ⟶ X` by an open immersion. Then the induced morphism `W ⟶ Z ×_X U` is a closed
 immersion, being both an open immersion and finite. -/
 private lemma finite_open_factorization_becomes_closed_over_open
-    {X U W Z : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i]
-    (p : W ⟶ U) [IsFinite p] (π : Z ⟶ X) [IsFinite π]
-    (j : W ⟶ Z) [IsOpenImmersion j] (h : j ≫ π = p ≫ i) :
-    IsClosedImmersion (pullback.lift j p h) := by
+    {X U W Z : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    (p : W ⟶ U) [AlgebraicGeometry.IsFinite p] (π : Z ⟶ X) [AlgebraicGeometry.IsFinite π]
+    (j : W ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] (h : j ≫ π = p ≫ i) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift j p h) := by
   let k := pullback.lift j p h
   have hk₁ : k ≫ pullback.fst π i = j := pullback.lift_fst _ _ _
   have hk₂ : k ≫ pullback.snd π i = p := pullback.lift_snd _ _ _
-  have hcompOpen : IsOpenImmersion (k ≫ pullback.fst π i) := by
+  have hcompOpen : AlgebraicGeometry.IsOpenImmersion (k ≫ pullback.fst π i) := by
     rw [hk₁]
     infer_instance
-  let : IsOpenImmersion (k ≫ pullback.fst π i) := hcompOpen
-  have : IsOpenImmersion (pullback.fst π i) := inferInstance
-  have hopen : IsOpenImmersion k := IsOpenImmersion.of_comp k (pullback.fst π i)
-  let : IsOpenImmersion k := hopen
-  have : IsFinite (pullback.snd π i) := by infer_instance
-  have : IsFinite (k ≫ pullback.snd π i) := by
+  let : AlgebraicGeometry.IsOpenImmersion (k ≫ pullback.fst π i) := hcompOpen
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.fst π i) := inferInstance
+  have hopen : AlgebraicGeometry.IsOpenImmersion k := AlgebraicGeometry.IsOpenImmersion.of_comp k (pullback.fst π i)
+  let : AlgebraicGeometry.IsOpenImmersion k := hopen
+  have : AlgebraicGeometry.IsFinite (pullback.snd π i) := by infer_instance
+  have : AlgebraicGeometry.IsFinite (k ≫ pullback.snd π i) := by
     rw [hk₂]
     infer_instance
-  have hfinite : IsFinite k := IsFinite.of_comp k (pullback.snd π i)
-  exact IsClosedImmersion.iff_isFinite_and_mono k |>.2 ⟨hfinite, inferInstance⟩
+  have hfinite : AlgebraicGeometry.IsFinite k := AlgebraicGeometry.IsFinite.of_comp k (pullback.snd π i)
+  exact AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono k |>.2 ⟨hfinite, inferInstance⟩
 
 /-- In such a factorization the scheme-theoretic image of the open immersion is finite over `X`
 and its base change along `U ⟶ X` is `p`. -/
 private lemma finite_open_factorization_image_isPullback
-    {X U W Z : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i]
-    (p : W ⟶ U) [IsFinite p] (π : Z ⟶ X) [IsFinite π]
-    (j : W ⟶ Z) [IsOpenImmersion j] [QuasiCompact j]
+    {X U W Z : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    (p : W ⟶ U) [AlgebraicGeometry.IsFinite p] (π : Z ⟶ X) [AlgebraicGeometry.IsFinite π]
+    (j : W ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (h : j ≫ π = p ≫ i) :
     IsPullback p j.toImage i (j.imageι ≫ π) := by
-  let k : W ⟶ pullback π i := pullback.lift j p h
-  let q : pullback π i ⟶ Z := pullback.fst π i
+  let k : W ⟶ Limits.pullback π i := pullback.lift j p h
+  let q : Limits.pullback π i ⟶ Z := pullback.fst π i
   have hk : k ≫ q = j := pullback.lift_fst _ _ _
-  have : IsClosedImmersion k :=
+  have : AlgebraicGeometry.IsClosedImmersion k :=
     finite_open_factorization_becomes_closed_over_open i p π j h
   have H : IsPullback (𝟙 W) k j q :=
     IsPullback.of_horiz_isIso_mono ⟨by simpa using hk.symm⟩
   have hker : j.ker.comap q = k.ker := by
     rw [← AlgebraicGeometry.ker_pullback_snd_eq_comap q j]
-    rw [← Scheme.Hom.ker_comp_of_isIso H.isoPullback.hom]
+    rw [← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso H.isoPullback.hom]
     congr 1
     exact H.isoPullback_hom_snd
   have Himage : IsPullback k j.toImage q j.imageι :=
-    isPullback_of_isClosedImmersion k j.imageι j.toImage q
+    AlgebraicGeometry.isPullback_of_isClosedImmersion k j.imageι j.toImage q
       (hk.trans j.toImage_imageι.symm) (by simpa using hker)
   simpa only [k, pullback.lift_snd] using Himage.paste_horiz (IsPullback.of_hasPullback π i).flip
 
 /-- A finite morphism over a quasi-compact open of a quasi-compact quasi-separated scheme is the
 base change of a finite morphism over the whole scheme. -/
 private lemma exists_finite_extension_of_finite_over_open
-    {X U W : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] [QuasiCompact i]
-    (p : W ⟶ U) [IsFinite p] [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (Z : Scheme.{u}) (π : Z ⟶ X) (j : W ⟶ Z),
-      IsFinite π ∧ IsOpenImmersion j ∧ IsPullback p j i π := by
+    {X U W : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.QuasiCompact i]
+    (p : W ⟶ U) [AlgebraicGeometry.IsFinite p] [CompactSpace X] [QuasiSeparatedSpace X] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (π : Z ⟶ X) (j : W ⟶ Z),
+      AlgebraicGeometry.IsFinite π ∧ AlgebraicGeometry.IsOpenImmersion j ∧ IsPullback p j i π := by
   obtain ⟨Z, j, π, hj, hjqc, hπ, h⟩ := exists_open_finite_factorization i p
   let := hj
   let := hjqc
@@ -268,42 +270,42 @@ private lemma exists_finite_extension_of_finite_over_open
 /-- If `p` is the base change of `π` along an open immersion `i`, then adjoining the identity of
 the base to both exhibits `id ⨿ p` as the base change of `id ⨿ π` along `i`. -/
 private lemma isPullback_coprodMap_desc
-    {X U W Z : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i]
-    (p : W ⟶ U) (π : Z ⟶ X) (j : W ⟶ Z) [IsOpenImmersion j]
+    {X U W Z : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    (p : W ⟶ U) (π : Z ⟶ X) (j : W ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j]
     (H : IsPullback p j i π) :
     IsPullback (coprod.desc (𝟙 U) p) (coprod.map i j) i
       (coprod.desc (𝟙 X) π) := by
   have hj : π ⁻¹ᵁ i.opensRange = j.opensRange := by
     simpa using
-      (IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H ⊤).symm
-  apply IsOpenImmersion.isPullback
+      (AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H ⊤).symm
+  apply AlgebraicGeometry.IsOpenImmersion.isPullback
   · apply coprod.hom_ext <;> simp [H.w]
   · ext z
-    obtain ⟨z, rfl⟩ := (coprodMk X Z).surjective z
+    obtain ⟨z, rfl⟩ := (AlgebraicGeometry.coprodMk X Z).surjective z
     have hmap (w : U ⊕ W) :
-        coprod.map i j (coprodMk U W w) = coprodMk X Z (Sum.map i j w) := by
+        coprod.map i j (AlgebraicGeometry.coprodMk U W w) = AlgebraicGeometry.coprodMk X Z (Sum.map i j w) := by
       cases w with
       | inl u =>
-        simpa only [coprodMk_inl, Sum.map_inl, Scheme.Hom.comp_apply] using
+        simpa only [AlgebraicGeometry.coprodMk_inl, Sum.map_inl, AlgebraicGeometry.Scheme.Hom.comp_apply] using
           congrArg (fun f : U ⟶ X ⨿ Z => f u) (coprod.inl_map i j)
       | inr w =>
-        simpa only [coprodMk_inr, Sum.map_inr, Scheme.Hom.comp_apply] using
+        simpa only [AlgebraicGeometry.coprodMk_inr, Sum.map_inr, AlgebraicGeometry.Scheme.Hom.comp_apply] using
           congrArg (fun f : W ⟶ X ⨿ Z => f w) (coprod.inr_map i j)
     have hrange (z : X ⊕ Z) :
-        (∃ w, coprod.map i j w = coprodMk X Z z) ↔
+        (∃ w, coprod.map i j w = AlgebraicGeometry.coprodMk X Z z) ↔
           ∃ w : U ⊕ W, Sum.map i j w = z := by
       constructor
       · rintro ⟨w, hw⟩
-        obtain ⟨w, rfl⟩ := (coprodMk U W).surjective w
-        exact ⟨w, (coprodMk X Z).injective ((hmap w).symm.trans hw)⟩
+        obtain ⟨w, rfl⟩ := (AlgebraicGeometry.coprodMk U W).surjective w
+        exact ⟨w, (AlgebraicGeometry.coprodMk X Z).injective ((hmap w).symm.trans hw)⟩
       · rintro ⟨w, rfl⟩
-        exact ⟨coprodMk U W w, hmap w⟩
-    change (coprod.desc (𝟙 X) π) (coprodMk X Z z) ∈ i.opensRange ↔
-      ∃ w, coprod.map i j w = coprodMk X Z z
+        exact ⟨AlgebraicGeometry.coprodMk U W w, hmap w⟩
+    change (coprod.desc (𝟙 X) π) (AlgebraicGeometry.coprodMk X Z z) ∈ i.opensRange ↔
+      ∃ w, coprod.map i j w = AlgebraicGeometry.coprodMk X Z z
     rw [hrange]
     cases z with
     | inl x =>
-      simp only [coprodMk_inl, ← Scheme.Hom.comp_apply, coprod.inl_desc]
+      simp only [AlgebraicGeometry.coprodMk_inl, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]
       change (∃ u, i u = x) ↔ ∃ w : U ⊕ W, Sum.map i j w = Sum.inl x
       constructor
       · rintro ⟨u, rfl⟩; exact ⟨Sum.inl u, rfl⟩
@@ -311,7 +313,7 @@ private lemma isPullback_coprodMap_desc
         · exact ⟨u, Sum.inl.inj h⟩
         · cases h
     | inr z =>
-      simp only [coprodMk_inr, ← Scheme.Hom.comp_apply, coprod.inr_desc]
+      simp only [AlgebraicGeometry.coprodMk_inr, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
       change z ∈ π ⁻¹ᵁ i.opensRange ↔ ∃ w : U ⊕ W, Sum.map i j w = Sum.inr z
       rw [hj]
       constructor
@@ -324,18 +326,18 @@ private lemma isPullback_coprodMap_desc
 morphism `Y ⟶ X` which carries a clopen section of its own, compatibly with the given one: the
 cover splits as the section and its complement, and the complement is compactified. -/
 private lemma exists_finite_compactification_with_section
-    {X U V : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] [QuasiCompact i]
-    (p : V ⟶ U) [IsFinite p] [Etale p] [CompactSpace X] [QuasiSeparatedSpace X]
+    {X U V : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.QuasiCompact i]
+    (p : V ⟶ U) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] [CompactSpace X] [QuasiSeparatedSpace X]
     (s : U ⟶ V) (hs : s ≫ p = 𝟙 U) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (j : V ⟶ Y) (t : X ⟶ Y),
-      IsFinite π ∧ IsPullback p j i π ∧
-      IsOpenImmersion t ∧ IsClosedImmersion t ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X) (j : V ⟶ Y) (t : X ⟶ Y),
+      AlgebraicGeometry.IsFinite π ∧ IsPullback p j i π ∧
+      AlgebraicGeometry.IsOpenImmersion t ∧ AlgebraicGeometry.IsClosedImmersion t ∧
       t ≫ π = 𝟙 X ∧ s ≫ j = i ≫ t := by
-  have : IsOpenImmersion s := isOpenImmersion_of_section p s hs
-  have : IsClosedImmersion s := isClosedImmersion_of_section p s hs
+  have : AlgebraicGeometry.IsOpenImmersion s := isOpenImmersion_of_section p s hs
+  have : AlgebraicGeometry.IsClosedImmersion s := isClosedImmersion_of_section p s hs
   obtain ⟨W, hWclosed, -, ⟨hc⟩⟩ := exists_clopen_section_complement s
-  have : IsClosedImmersion W.ι :=
-    IsClosedImmersion.of_isPreimmersion W.ι (by simpa using hWclosed)
+  have : AlgebraicGeometry.IsClosedImmersion W.ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion W.ι (by simpa using hWclosed)
   obtain ⟨Z, π, j, hπ, hj, H⟩ :=
     exists_finite_extension_of_finite_over_open i (W.ι ≫ p)
   have := hπ
@@ -355,9 +357,9 @@ private lemma exists_finite_compactification_with_section
     IsPullback.of_vert_isIso ⟨by simpa using hep'⟩
   have Htotal : IsPullback p (e.inv ≫ coprod.map i j) i (coprod.desc (𝟙 X) π) := by
     simpa only [Category.id_comp] using Hp.paste_vert (isPullback_coprodMap_desc i _ π j H)
-  have : IsClosedImmersion (coprod.inl : X ⟶ X ⨿ Z) := by
-    apply IsClosedImmersion.of_isPreimmersion
-    have hcompl := isCompl_range_inl_inr X Z
+  have : AlgebraicGeometry.IsClosedImmersion (coprod.inl : X ⟶ X ⨿ Z) := by
+    apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
+    have hcompl := AlgebraicGeometry.isCompl_range_inl_inr X Z
     rw [← hcompl.symm.compl_eq]
     exact (coprod.inr : Z ⟶ X ⨿ Z).isOpenEmbedding.isOpen_range.isClosed_compl
   refine ⟨X ⨿ Z, coprod.desc (𝟙 X) π, e.inv ≫ coprod.map i j,
@@ -369,19 +371,19 @@ of the punctured spectrum of `A` comes from a finite extension `Y ⟶ Spec A` of
 base change to `Spec Â` carries a clopen section. -/
 private lemma exists_finite_model_of_completed_section
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {V : Scheme.{u}} (p : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    [IsFinite p] [Etale p] :
-    let c := Spec.map (CommRingCat.ofHom
+    {V : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] :
+    let c := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A)))
     let q := pullback.fst (Stacks.Divisors.puncturedSpectrum A).ι c
     let i := pullback.snd (Stacks.Divisors.puncturedSpectrum A).ι c
-    ∀ (s : pullback (Stacks.Divisors.puncturedSpectrum A).ι c ⟶ pullback p q),
+    ∀ (s : Limits.pullback (Stacks.Divisors.puncturedSpectrum A).ι c ⟶ Limits.pullback p q),
       s ≫ pullback.snd p q = 𝟙 _ →
-        ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A))
-          (g : V ⟶ Y) (t : Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A)) ⟶
-            pullback f c),
-          IsFinite f ∧ IsPullback p g (Stacks.Divisors.puncturedSpectrum A).ι f ∧
-          IsOpenImmersion t ∧ IsClosedImmersion t ∧
+        ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A))
+          (g : V ⟶ Y) (t : AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A)) ⟶
+            Limits.pullback f c),
+          AlgebraicGeometry.IsFinite f ∧ IsPullback p g (Stacks.Divisors.puncturedSpectrum A).ι f ∧
+          AlgebraicGeometry.IsOpenImmersion t ∧ AlgebraicGeometry.IsClosedImmersion t ∧
           t ≫ pullback.snd f c = 𝟙 _ ∧
           s ≫ pullback.fst p q ≫ g = i ≫ t ≫ pullback.fst f c := by
   intro c q i s hs
@@ -392,7 +394,7 @@ private lemma exists_finite_model_of_completed_section
   have := ht'closed
   obtain ⟨Y, f, g, h, hf, HV, HY, hcomp⟩ :=
     exists_finite_extension_of_completion A V p Y' f' g' HV'
-  let e : Y' ≅ pullback f c := HY.flip.isoPullback
+  let e : Y' ≅ Limits.pullback f c := HY.flip.isoPullback
   have he₁ : e.hom ≫ pullback.fst f c = h := HY.flip.isoPullback_hom_fst
   have he₂ : e.hom ≫ pullback.snd f c = f' := HY.flip.isoPullback_hom_snd
   refine ⟨Y, f, g, t' ≫ e.hom, hf, HV, inferInstance, inferInstance, ?_, ?_⟩
@@ -452,16 +454,16 @@ private lemma isClopen_eq_of_eq_on_closedFiber
 /-- The preimage along a flat morphism of the closure of the image of a quasi-compact morphism is
 the closure of the image of the base change. -/
 private lemma preimage_closure_range_of_flat
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [Flat f] (g : V ⟶ Y) [QuasiCompact g] :
+    {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (g : V ⟶ Y) [AlgebraicGeometry.QuasiCompact g] :
     f ⁻¹' closure (Set.range g) = closure (Set.range (pullback.snd g f)) := by
   have h := congrArg (fun I : X.IdealSheafData => (I.support : Set X))
     (AlgebraicGeometry.ker_pullback_snd_eq_comap f g)
-  simpa only [Scheme.Hom.support_ker, Scheme.IdealSheafData.support_comap,
+  simpa only [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.IdealSheafData.support_comap,
     TopologicalSpace.Closeds.coe_preimage] using h.symm
 
 /-- The image of `Spec (B / J) ⟶ Spec B` is the zero locus of `J`. -/
 private lemma range_SpecMap_quotient (B : Type u) [CommRing B] (J : Ideal B) :
-    Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) =
+    Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) =
       PrimeSpectrum.zeroLocus J := by
   change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk J)) = _
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective,
@@ -474,23 +476,23 @@ preimage of a clopen subset of `Spec B`. -/
 private lemma exists_isClopen_preimage_of_henselianPair
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     (I : Ideal A) (hI : HenselianPair A I)
-    {T : Scheme.{u}} (q : T ⟶ Spec (.of B)) [Flat q] [Surjective q] [QuasiCompact q]
+    {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ AlgebraicGeometry.Spec (.of B)) [AlgebraicGeometry.Flat q] [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.QuasiCompact q]
     (R : Type u) [CommRing R] [IsLocalRing R]
-    (r : T ⟶ Spec (.of R)) [UniversallyClosed r]
+    (r : T ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed r]
     (D : Set T) (hD : IsClopen D) (E : Set (PrimeSpectrum B))
     (hE : q ⁻¹' E = D ∩ q ⁻¹' PrimeSpectrum.zeroLocus (I.map (algebraMap A B)))
     (hclosed : ∀ x, r x = IsLocalRing.closedPoint R →
       q x ∈ PrimeSpectrum.zeroLocus (I.map (algebraMap A B))) :
     ∃ C : Set (PrimeSpectrum B), IsClopen C ∧ q ⁻¹' C = D := by
   let J := I.map (algebraMap A B)
-  let p := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
   let q₀ := pullback.fst p q
   let v := pullback.snd p q
   have hp : Set.range p = PrimeSpectrum.zeroLocus J := range_SpecMap_quotient B J
   have hrel : q₀ ⁻¹' (p ⁻¹' E) = v ⁻¹' D := by
     ext x
     have hx : p (q₀ x) = q (v x) :=
-      congrArg (fun f : pullback p q ⟶ Spec (.of B) => f x) pullback.condition
+      congrArg (fun f : Limits.pullback p q ⟶ AlgebraicGeometry.Spec (.of B) => f x) pullback.condition
     have hJ : q (v x) ∈ PrimeSpectrum.zeroLocus J := by
       rw [← hp, ← hx]
       exact ⟨q₀ x, rfl⟩
@@ -499,7 +501,7 @@ private lemma exists_isClopen_preimage_of_henselianPair
     have hh := Set.ext_iff.mp hE (v x)
     exact hh.trans (and_iff_left hJ)
   have hE₀ : IsClopen (p ⁻¹' E) := by
-    have hquot := Flat.isQuotientMap_of_surjective q₀
+    have hquot := AlgebraicGeometry.Flat.isQuotientMap_of_surjective q₀
     have hpre : IsClopen (q₀ ⁻¹' (p ⁻¹' E)) := by
       rw [hrel]
       exact hD.preimage v.continuous
@@ -520,7 +522,7 @@ private lemma exists_isClopen_preimage_of_henselianPair
 /-- The preimage of the zero locus of `I` under `Spec B ⟶ Spec A` is the zero locus of `IB`. -/
 private lemma preimage_zeroLocus_algebraMap
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A) :
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))) ⁻¹' PrimeSpectrum.zeroLocus I =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) ⁻¹' PrimeSpectrum.zeroLocus I =
       PrimeSpectrum.zeroLocus (I.map (algebraMap A B)) := by
   ext x
   change I ≤ x.asIdeal.comap (algebraMap A B) ↔ I.map (algebraMap A B) ≤ x.asIdeal
@@ -531,30 +533,30 @@ private lemma preimage_zeroLocus_algebraMap
 private lemma exists_isClopen_preimage_of_finite_henselianPair
     (A : Type u) [CommRing A] [IsLocalRing A]
     (I : Ideal A) (hI : HenselianPair A I) (hIm : I ≤ IsLocalRing.maximalIdeal A)
-    {Y T : Scheme.{u}} (f : Y ⟶ Spec (.of A)) [IsFinite f]
-    (q : T ⟶ Y) [Flat q] [Surjective q] [QuasiCompact q]
+    {Y T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f]
+    (q : T ⟶ Y) [AlgebraicGeometry.Flat q] [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.QuasiCompact q]
     (R : Type u) [CommRing R] [IsLocalRing R] [Algebra A R]
     [IsLocalHom (algebraMap A R)]
-    (r : T ⟶ Spec (.of R)) [UniversallyClosed r]
-    (hqr : q ≫ f = r ≫ Spec.map (CommRingCat.ofHom (algebraMap A R)))
+    (r : T ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed r]
+    (hqr : q ≫ f = r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)))
     (D : Set T) (hD : IsClopen D) (E : Set Y)
     (hE : q ⁻¹' E = D ∩ (q ≫ f) ⁻¹' PrimeSpectrum.zeroLocus I) :
     ∃ C : Set Y, IsClopen C ∧ q ⁻¹' C = D := by
-  have : IsAffine Y := isAffine_of_isAffineHom f
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom f
   let B : Type u := Γ(Y, ⊤)
-  let e : Y ≅ Spec (.of B) := Y.isoSpec
-  let φ : A →+* B := (Spec.preimage (e.inv ≫ f)).hom
+  let e : Y ≅ AlgebraicGeometry.Spec (.of B) := Y.isoSpec
+  let φ : A →+* B := (AlgebraicGeometry.Spec.preimage (e.inv ≫ f)).hom
   let : Algebra A B := φ.toAlgebra
-  have hφ : Spec.map (CommRingCat.ofHom (algebraMap A B)) = e.inv ≫ f :=
-    Spec.map_preimage (e.inv ≫ f)
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) = e.inv ≫ f :=
+    AlgebraicGeometry.Spec.map_preimage (e.inv ≫ f)
   have : Module.Finite A B := by
     change φ.Finite
-    apply (IsFinite.SpecMap_iff (CommRingCat.ofHom φ)).mp
-    change IsFinite (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    apply (AlgebraicGeometry.IsFinite.SpecMap_iff (CommRingCat.ofHom φ)).mp
+    change AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
     rw [hφ]
     infer_instance
   let qB := q ≫ e.hom
-  have hqB : qB ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) = q ≫ f := by
+  have hqB : qB ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) = q ≫ f := by
     rw [hφ]
     simp [qB]
   have hJ : qB ⁻¹' PrimeSpectrum.zeroLocus (I.map (algebraMap A B)) =
@@ -567,7 +569,7 @@ private lemma exists_isClopen_preimage_of_finite_henselianPair
     convert hE using 1
     ext x
     change e.inv (e.hom (q x)) ∈ E ↔ q x ∈ E
-    rw [← Scheme.Hom.comp_apply, e.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]
     rfl
   have hclosed (x : T) (hx : r x = IsLocalRing.closedPoint R) :
       qB x ∈ PrimeSpectrum.zeroLocus (I.map (algebraMap A B)) := by
@@ -584,18 +586,18 @@ private lemma exists_isClopen_preimage_of_finite_henselianPair
 `X₀` is nonempty: otherwise the two coprojections `X ⟶ X ⨿ X`, which differ, would have equal
 base changes. -/
 private lemma nonempty_of_faithful_finiteEtale_pullback
-    {X X₀ : Scheme.{u}} (j : X₀ ⟶ X) [Nonempty X]
+    {X X₀ : AlgebraicGeometry.Scheme.{u}} (j : X₀ ⟶ X) [Nonempty X]
     (hF : (MorphismProperty.Over.pullback
-      ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤ j).Faithful) :
+      ((@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale) ⊤ j).Faithful) :
     Nonempty X₀ := by
   classical
   by_contra h
   have : IsEmpty X₀ := not_nonempty_iff.mp h
-  let P : MorphismProperty Scheme.{u} := (@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale
   let F := MorphismProperty.Over.pullback P ⊤ j
   let A : MorphismProperty.Over P ⊤ X :=
     MorphismProperty.Over.mk ⊤ (𝟙 X) ⟨inferInstance, inferInstance⟩
-  have : Etale (coprod.desc (𝟙 X) (𝟙 X)) :=
+  have : AlgebraicGeometry.Etale (coprod.desc (𝟙 X) (𝟙 X)) :=
     etale_coprod (𝟙 X) (𝟙 X) inferInstance inferInstance
   let B : MorphismProperty.Over P ⊤ X :=
     MorphismProperty.Over.mk ⊤ (coprod.desc (𝟙 X) (𝟙 X)) ⟨inferInstance, inferInstance⟩
@@ -605,28 +607,28 @@ private lemma nonempty_of_faithful_finiteEtale_pullback
     ⟨fun x => isEmptyElim ((pullback.snd (𝟙 X) j) x)⟩
   have hab : F.map a = F.map b := by
     apply MorphismProperty.Over.Hom.ext
-    exact isInitialOfIsEmpty.hom_ext _ _
+    exact AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _
   have : F.Faithful := hF
   have he : (coprod.inl : X ⟶ X ⨿ X) = coprod.inr :=
     congrArg (fun f : A ⟶ B => f.left) (F.map_injective hab)
   obtain ⟨x⟩ := ‹Nonempty X›
-  exact inl_ne_inr X X x x (congrArg (fun f : X ⟶ X ⨿ X => f x) he)
+  exact AlgebraicGeometry.inl_ne_inr X X x x (congrArg (fun f : X ⟶ X ⨿ X => f x) he)
 
 /-- If base change of finite étale covers along `j : X₀ ⟶ X` is full, then a section over `X₀`
 of a finite étale cover of `X` extends to a section over `X` restricting to it. -/
 private lemma exists_section_of_full_finiteEtale_pullback
-    {X X₀ V : Scheme.{u}} (j : X₀ ⟶ X) (p : V ⟶ X) [IsFinite p] [Etale p]
+    {X X₀ V : AlgebraicGeometry.Scheme.{u}} (j : X₀ ⟶ X) (p : V ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (hfull : (MorphismProperty.Over.pullback
-      ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤ j).Full)
+      ((@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale) ⊤ j).Full)
     (s : X₀ ⟶ V) (hs : s ≫ p = j) :
     ∃ t : X ⟶ V, t ≫ p = 𝟙 X ∧ j ≫ t = s := by
-  let P : MorphismProperty Scheme.{u} := (@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale
   let F := MorphismProperty.Over.pullback P ⊤ j
   let A : MorphismProperty.Over P ⊤ X :=
     MorphismProperty.Over.mk ⊤ (𝟙 X) ⟨inferInstance, inferInstance⟩
   let B : MorphismProperty.Over P ⊤ X :=
     MorphismProperty.Over.mk ⊤ p ⟨inferInstance, inferInstance⟩
-  let a : pullback (𝟙 X) j ⟶ pullback p j :=
+  let a : Limits.pullback (𝟙 X) j ⟶ Limits.pullback p j :=
     pullback.lift (pullback.snd (𝟙 X) j ≫ s) (pullback.snd (𝟙 X) j)
       (by rw [Category.assoc, hs])
   let k : F.obj A ⟶ F.obj B := MorphismProperty.Over.homMk a (by
@@ -642,7 +644,7 @@ private lemma exists_section_of_full_finiteEtale_pullback
     have h₂ : k.left ≫ pullback.fst p j
         = pullback.snd (𝟙 X) j ≫ s := pullback.lift_fst _ _ _
     exact h₁.symm.trans (hh.trans h₂)
-  let c : X₀ ⟶ pullback (𝟙 X) j := pullback.lift j (𝟙 X₀) (by simp)
+  let c : X₀ ⟶ Limits.pullback (𝟙 X) j := pullback.lift j (𝟙 X₀) (by simp)
   have hcfst : c ≫ pullback.fst (𝟙 X) j = j := pullback.lift_fst _ _ _
   have hcsnd : c ≫ pullback.snd (𝟙 X) j = 𝟙 X₀ := pullback.lift_snd _ _ _
   have e₁ : (c ≫ pullback.fst (𝟙 X) j) ≫ t.left
@@ -651,7 +653,7 @@ private lemma exists_section_of_full_finiteEtale_pullback
       = c ≫ pullback.snd (𝟙 X) j ≫ s := Category.assoc _ _ _
   have e₃ : c ≫ pullback.fst (𝟙 X) j ≫ t.left
       = c ≫ pullback.snd (𝟙 X) j ≫ s :=
-    congrArg (fun q : pullback (𝟙 X) j ⟶ V => c ≫ q) ht'
+    congrArg (fun q : Limits.pullback (𝟙 X) j ⟶ V => c ≫ q) ht'
   have hstart : j ≫ t.left = (c ≫ pullback.fst (𝟙 X) j) ≫ t.left := by
     rw [hcfst]
   have hend : (c ≫ pullback.snd (𝟙 X) j) ≫ s = s := by
@@ -663,31 +665,31 @@ over `X`, then base change along `j` is full: the internal Hom of two finite ét
 a morphism between their base changes into such a section. -/
 @[sga "4 XII 6.5" "(i)"]
 private lemma full_finiteEtale_pullback_of_sections
-    {X X₀ : Scheme.{u}} (j : X₀ ⟶ X)
-    (hsections : ∀ (W : Over X) [IsFinite W.hom] [Etale W.hom]
+    {X X₀ : AlgebraicGeometry.Scheme.{u}} (j : X₀ ⟶ X)
+    (hsections : ∀ (W : Over X) [AlgebraicGeometry.IsFinite W.hom] [AlgebraicGeometry.Etale W.hom]
       (s : X₀ ⟶ W.left), s ≫ W.hom = j →
         ∃ t : X ⟶ W.left, t ≫ W.hom = 𝟙 X ∧ j ≫ t = s) :
     (MorphismProperty.Over.pullback
-      ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤ j).Full := by
-  let P : MorphismProperty Scheme.{u} := (@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale
+      ((@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale) ⊤ j).Full := by
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale
   let F := MorphismProperty.Over.pullback P ⊤ j
   refine ⟨?_⟩
   intro Y Z h
   let Yo : Over X := Over.mk Y.hom
   let Zo : Over X := Over.mk Z.hom
-  let : IsFinite Yo.hom := Y.prop.1
-  let : Etale Yo.hom := Y.prop.2
-  let : IsFinite Zo.hom := Z.prop.1
-  let : Etale Zo.hom := Z.prop.2
+  let : AlgebraicGeometry.IsFinite Yo.hom := Y.prop.1
+  let : AlgebraicGeometry.Etale Yo.hom := Y.prop.2
+  let : AlgebraicGeometry.IsFinite Zo.hom := Z.prop.1
+  let : AlgebraicGeometry.Etale Zo.hom := Z.prop.2
   obtain ⟨W, hWfin, hWet, ⟨e⟩⟩ :=
     Stacks.FundamentalGroup.exists_finiteEtale_internalHom X Yo Zo
-  have : IsFinite W.hom := hWfin
-  have : Etale W.hom := hWet
+  have : AlgebraicGeometry.IsFinite W.hom := hWfin
+  have : AlgebraicGeometry.Etale W.hom := hWet
   let B : Over X := Over.mk j
   let T : Over X := Over.mk (𝟙 X)
   let i : B ⟶ T := Over.homMk j
   let P := Yo ⨯ B
-  let θ : P.left ⟶ pullback Y.hom j :=
+  let θ : P.left ⟶ Limits.pullback Y.hom j :=
     (Over.prodLeftIsoPullback Yo B).hom
   have hθiso : IsIso θ := by
     change IsIso (Over.prodLeftIsoPullback Yo B).hom
@@ -696,7 +698,7 @@ private lemma full_finiteEtale_pullback_of_sections
     Over.prodLeftIsoPullback_hom_fst Yo B
   have hθsnd : θ ≫ pullback.snd Y.hom j = (prod.snd (X := Yo)).left :=
     Over.prodLeftIsoPullback_hom_snd Yo B
-  let hl : pullback Y.hom j ⟶ pullback Z.hom j := h.left
+  let hl : Limits.pullback Y.hom j ⟶ Limits.pullback Z.hom j := h.left
   have hh : hl ≫ pullback.snd Z.hom j = pullback.snd Y.hom j :=
     MorphismProperty.Over.w h
   have hcondZ : pullback.fst Z.hom j ≫ Zo.hom = pullback.snd Z.hom j ≫ j :=
@@ -770,7 +772,7 @@ private lemma full_finiteEtale_pullback_of_sections
 
 /-- Precomposition with a surjective morphism does not change the image. -/
 private lemma range_comp_of_surjective
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) [Surjective f] (g : Y ⟶ Z) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Surjective f] (g : Y ⟶ Z) :
     Set.range (f ≫ g) = Set.range g := by
   change Set.range (g ∘ f) = Set.range g
   rw [Set.range_comp, f.surjective.range_eq, Set.image_univ]
@@ -779,8 +781,8 @@ private lemma range_comp_of_surjective
 the closure of the image of any cartesian square over it. -/
 @[sga "1 VIII 4.1"]
 private lemma preimage_closure_range_of_isPullback
-    {V' V Y' Y : Scheme.{u}} {a : V' ⟶ V} {b : V' ⟶ Y'}
-    {g : V ⟶ Y} {q : Y' ⟶ Y} [Flat q] [QuasiCompact g]
+    {V' V Y' Y : AlgebraicGeometry.Scheme.{u}} {a : V' ⟶ V} {b : V' ⟶ Y'}
+    {g : V ⟶ Y} {q : Y' ⟶ Y} [AlgebraicGeometry.Flat q] [AlgebraicGeometry.QuasiCompact g]
     (H : IsPullback a b g q) :
     q ⁻¹' closure (Set.range g) = closure (Set.range b) := by
   rw [preimage_closure_range_of_flat q g]
@@ -792,7 +794,7 @@ private lemma closure_range_puncturedSpectrum_ι
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Nonempty (Stacks.Divisors.puncturedSpectrum A).toScheme] :
     closure (Set.range (Stacks.Divisors.puncturedSpectrum A).ι) = Set.univ := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   apply Set.eq_univ_of_forall
   intro x
   by_cases hx : x = IsLocalRing.closedPoint A
@@ -808,8 +810,8 @@ private lemma closure_range_closedFiber_puncturedSpectrum
     (S : LocalLefschetzSituation.{u}) [Nonempty S.U₀] :
     closure (Set.range (S.U₀ToU ≫ S.UOpen.ι)) =
       PrimeSpectrum.zeroLocus S.principalIdeal := by
-  have : IsClosedImmersion S.X₀ToX := by
-    exact IsClosedImmersion.spec_of_surjective
+  have : AlgebraicGeometry.IsClosedImmersion S.X₀ToX := by
+    exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (Ideal.Quotient.mk S.principalIdeal)) Ideal.Quotient.mk_surjective
   rw [S.U₀ToU_comp_immersion]
   change closure (Set.range (S.X₀ToX ∘ S.U₀Open.ι)) = _
@@ -819,8 +821,8 @@ private lemma closure_range_closedFiber_puncturedSpectrum
     have : Nonempty (Stacks.Divisors.puncturedSpectrum S.quotientRing).toScheme := by
       rw [← he]
       infer_instance
-    rw [Scheme.Opens.range_ι, he]
-    simpa only [Scheme.Opens.range_ι] using closure_range_puncturedSpectrum_ι S.quotientRing
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, he]
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using closure_range_puncturedSpectrum_ι S.quotientRing
   rw [hd, Set.image_univ]
   exact range_SpecMap_quotient _ _
 
@@ -828,26 +830,26 @@ private lemma closure_range_closedFiber_puncturedSpectrum
 `X' ⟶ X`, and let the image of that section be the preimage of an open `C ⊆ Y`. Then `C` is an
 open subscheme isomorphic to `X`, so it is the image of a section of `Y ⟶ X`. -/
 private lemma exists_section_of_isOpen_preimage
-    {X X' Y : Scheme.{u}} (c : X' ⟶ X) [Flat c] [Surjective c] [QuasiCompact c]
-    (f : Y ⟶ X) (t : X' ⟶ pullback f c)
-    [IsOpenImmersion t] (ht : t ≫ pullback.snd f c = 𝟙 X')
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (c : X' ⟶ X) [AlgebraicGeometry.Flat c] [AlgebraicGeometry.Surjective c] [AlgebraicGeometry.QuasiCompact c]
+    (f : Y ⟶ X) (t : X' ⟶ Limits.pullback f c)
+    [AlgebraicGeometry.IsOpenImmersion t] (ht : t ≫ pullback.snd f c = 𝟙 X')
     (C : Set Y) (hC : IsOpen C)
     (hpre : (pullback.fst f c) ⁻¹' C = Set.range t) :
-    ∃ s : X ⟶ Y, IsOpenImmersion s ∧ s ≫ f = 𝟙 X ∧ Set.range s = C := by
+    ∃ s : X ⟶ Y, AlgebraicGeometry.IsOpenImmersion s ∧ s ≫ f = 𝟙 X ∧ Set.range s = C := by
   let O : Y.Opens := ⟨C, hC⟩
   let q := pullback.fst f c
   have hrange : Set.range (t ≫ q) ⊆ Set.range O.ι := by
     rintro y ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change t x ∈ q ⁻¹' C
     rw [hpre]
     exact ⟨x, rfl⟩
-  let v := IsOpenImmersion.lift O.ι (t ≫ q) hrange
-  have hv : v ≫ O.ι = t ≫ q := IsOpenImmersion.lift_fac ..
+  let v := AlgebraicGeometry.IsOpenImmersion.lift O.ι (t ≫ q) hrange
+  have hv : v ≫ O.ι = t ≫ q := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
   have H : IsPullback v t O.ι q := by
-    apply IsOpenImmersion.isPullback
+    apply AlgebraicGeometry.IsOpenImmersion.isPullback
     · exact hv.symm
-    · rw [Scheme.Opens.opensRange_ι]
+    · rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       ext x
       change q x ∈ C ↔ x ∈ Set.range t
       exact Set.ext_iff.mp hpre x
@@ -855,12 +857,12 @@ private lemma exists_section_of_isOpen_preimage
     simpa only [ht] using H.flip.paste_horiz (IsPullback.of_hasPullback f c).flip
   have : IsIso (O.ι ≫ f) :=
     MorphismProperty.of_isPullback_of_descendsAlong
-      (P := MorphismProperty.isomorphisms Scheme)
-      (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) H'
+      (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
+      (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) H'
       ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ (by infer_instance)
   refine ⟨inv (O.ι ≫ f) ≫ O.ι, inferInstance, ?_, ?_⟩
   · simp only [Category.assoc, IsIso.inv_hom_id]
-  · rw [range_comp_of_surjective, Scheme.Opens.range_ι]
+  · rw [range_comp_of_surjective, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
 
 /-- **Stacks Project, Tag 0BLI.** In the local Lefschetz situation assume that `A` is henselian,
@@ -871,15 +873,15 @@ restriction from `U` to `U₀` is fully faithful. -/
 theorem fullyFaithful_finiteEtaleRestriction_of_completion
     (S : LocalLefschetzSituation.{u})
     (hS : HenselianLocalRing S.A ∨ HenselianPair S.A S.principalIdeal)
-    (h : let X' := Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
+    (h : let X' := AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))
       let completionMap : X' ⟶ S.X :=
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap S.A (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))
       let U'ToU := pullback.fst S.UOpen.ι completionMap
       let U'₀ToU' := pullback.snd S.U₀ToU U'ToU
       Nonempty (finiteEtaleBaseChange U'₀ToU').FullyFaithful) :
     Nonempty (finiteEtaleBaseChange S.U₀ToU).FullyFaithful := by
-    let P : MorphismProperty Scheme.{u} := (@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale
+    let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.Etale
     let F := MorphismProperty.Over.pullback P ⊤ S.U₀ToU
     let : F.Faithful := finiteEtaleRestriction_faithful_of_completion S h
     have hfull : F.Full := by
@@ -898,13 +900,13 @@ theorem fullyFaithful_finiteEtaleRestriction_of_completion
             exact ((henselianPair_iff_of_le hI).mpr
               (henselianPair_maximalIdeal S.A)).1
           · exact hpair
-        let c := Spec.map (CommRingCat.ofHom
+        let c := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap S.A (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)))
         let q := pullback.fst S.UOpen.ι c
         let i := pullback.snd S.UOpen.ι c
         let r := pullback.snd S.U₀ToU q
         let b₀ := pullback.fst S.U₀ToU q
-        let s'₀ : pullback S.U₀ToU q ⟶ pullback W.hom q :=
+        let s'₀ : Limits.pullback S.U₀ToU q ⟶ Limits.pullback W.hom q :=
           pullback.lift (b₀ ≫ s₀) r (by
             rw [Category.assoc, hs₀]
             exact pullback.condition)
@@ -917,9 +919,9 @@ theorem fullyFaithful_finiteEtaleRestriction_of_completion
         have := htopen
         have := htclosed
         have hc := completionMap_flat_surjective S
-        have : Flat c := hc.1
-        have : Surjective c := hc.2
-        have : QuasiCompact c := inferInstance
+        have : AlgebraicGeometry.Flat c := hc.1
+        have : AlgebraicGeometry.Surjective c := hc.2
+        have : AlgebraicGeometry.QuasiCompact c := inferInstance
         let a := pullback.fst f c
         let d := pullback.snd f c
         change t ≫ d = 𝟙 _ at ht
@@ -988,9 +990,9 @@ theorem fullyFaithful_finiteEtaleRestriction_of_completion
             exact subset_closure hy
           rw [hE] at hxE
           exact hxE.1
-        have : IsOpenImmersion v := hvopen
-        let v₀ := IsOpenImmersion.lift v (s₀ ≫ g) (by simpa only [hvrange] using hsrange)
-        have hv₀ : v₀ ≫ v = s₀ ≫ g := IsOpenImmersion.lift_fac ..
+        have : AlgebraicGeometry.IsOpenImmersion v := hvopen
+        let v₀ := AlgebraicGeometry.IsOpenImmersion.lift v (s₀ ≫ g) (by simpa only [hvrange] using hsrange)
+        have hv₀ : v₀ ≫ v = s₀ ≫ g := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
         have hv₀base : v₀ = S.U₀ToU ≫ S.UOpen.ι := by
           calc
             v₀ = (v₀ ≫ v) ≫ f := by rw [Category.assoc, hv, Category.comp_id]
@@ -1005,8 +1007,8 @@ theorem fullyFaithful_finiteEtaleRestriction_of_completion
         · rw [Category.assoc, hsg, ← Category.assoc, ← hv₀base, hv₀]
       · have : IsEmpty S.U := not_nonempty_iff.mp hU
         have : IsEmpty S.U₀ := ⟨fun x => isEmptyElim (S.U₀ToU x)⟩
-        exact ⟨isInitialOfIsEmpty.to W.left, isInitialOfIsEmpty.hom_ext _ _,
-          isInitialOfIsEmpty.hom_ext _ _⟩
+        exact ⟨AlgebraicGeometry.isInitialOfIsEmpty.to W.left, AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _,
+          AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _⟩
     let : F.Full := hfull
     exact ⟨Functor.FullyFaithful.ofFullyFaithful F⟩
 end AlgebraicGeometry.LocalLefschetzSituation
@@ -1014,3 +1016,4 @@ end AlgebraicGeometry.LocalLefschetzSituation
 end
 
 end
+end Stacks

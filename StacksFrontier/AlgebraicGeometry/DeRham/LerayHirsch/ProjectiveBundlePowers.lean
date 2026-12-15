@@ -31,9 +31,10 @@ The computations of Remark 0FUN hold for any class and are in
 * [Stacks Project, Tag 0FUN](https://stacks.math.columbia.edu/tag/0FUN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.RelativeProj (projectiveBundle projectiveBundleToBase tautologicalDatumTwist
   isInvertible_tautologicalDatumTwist)
 open scoped Stacks.StandardDerivedModel
@@ -41,8 +42,9 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) (E : X.Modules) [E.IsQuasicoherent]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (E : X.Modules) [E.IsQuasicoherent]
 
 /-- **The de Rham first Chern class `c₁^{dR}(𝒪_P(1)) ∈ H^2_{dR}(P/S)`** of the tautological
 invertible module of the projective bundle `p : P = 𝐏(ℰ) ⟶ X`, relative to `S` through
@@ -69,3 +71,4 @@ abbrev projectiveBundleLerayHirschMorphism (r : ℕ) :
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

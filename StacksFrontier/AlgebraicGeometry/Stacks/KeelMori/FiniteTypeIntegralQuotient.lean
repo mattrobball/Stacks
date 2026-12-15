@@ -39,9 +39,10 @@ second map is injective and finite (integral and of finite type), so the first i
 * [Stacks Project, Tag 00IS](https://stacks.math.columbia.edu/tag/00IS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -65,75 +66,76 @@ theorem RingHom.FiniteType.of_comp_of_isIntegral_of_injective
   exact ⟨fg_of_fg_of_fg R C A Algebra.FiniteType.out (Module.Finite.fg_top (R := C) (M := A)) hg⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine statement.** Let `a : A ⟶ M` be an integral morphism of affine schemes which is
 injective on global sections, and `q : M ⟶ Y` a morphism to a Noetherian affine scheme with
 `a ≫ q` locally of finite type. Then `q` is locally of finite type. -/
 theorem locallyOfFiniteType_of_isIntegralHom_of_injective_appTop
-    {A M Y : Scheme.{u}} [IsAffine A] [IsAffine M] [IsAffine Y] [IsLocallyNoetherian Y]
-    (a : A ⟶ M) [IsIntegralHom a] (hinj : Function.Injective a.appTop.hom)
-    (q : M ⟶ Y) [LocallyOfFiniteType (a ≫ q)] : LocallyOfFiniteType q := by
+    {A M Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine M] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (a : A ⟶ M) [AlgebraicGeometry.IsIntegralHom a] (hinj : Function.Injective a.appTop.hom)
+    (q : M ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (a ≫ q)] : AlgebraicGeometry.LocallyOfFiniteType q := by
   have : IsNoetherianRing Γ(Y, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Y⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩
   have hint : RingHom.IsIntegral a.appTop.hom :=
-    ((@HasAffineProperty.iff_of_isAffine _ _ IsIntegralHom.hasAffineProperty.{u} _ _ a _).1
+    ((@AlgebraicGeometry.HasAffineProperty.iff_of_isAffine _ _ AlgebraicGeometry.IsIntegralHom.hasAffineProperty.{u} _ _ a _).1
       inferInstance).2
-  apply (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+  apply (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
   refine RingHom.FiniteType.of_comp_of_isIntegral_of_injective q.appTop.hom a.appTop.hom hinj
     hint ?_
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-    HasRingHomProperty.appTop (@LocallyOfFiniteType) (a ≫ q) inferInstance
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+    AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) (a ≫ q) inferInstance
 
 /-- **Injectivity on global sections survives flat base change of affine schemes.** -/
 theorem injective_appTop_of_isPullback_of_flat
-    {A M U P : Scheme.{u}} [IsAffine A] [IsAffine M] [IsAffine U]
+    {A M U P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine M] [AlgebraicGeometry.IsAffine U]
     {a : A ⟶ M} {b : U ⟶ M} {fst : P ⟶ A} {snd : P ⟶ U}
-    (h : IsPullback fst snd a b) [Flat b] (hinj : Function.Injective a.appTop.hom) :
+    (h : IsPullback fst snd a b) [AlgebraicGeometry.Flat b] (hinj : Function.Injective a.appTop.hom) :
     Function.Injective snd.appTop.hom := by
-  have hpush := isPushout_appTop_of_isPullback h
+  have hpush := AlgebraicGeometry.isPushout_appTop_of_isPullback h
   rw [← hpush.inr_isoPushout_inv]
   exact (ConcreteCategory.bijective_of_isIso hpush.isoPushout.inv).injective.comp
     (CommRingCat.inr_injective_of_flat a.appTop b.appTop hinj
-      (HasRingHomProperty.appTop (@Flat) b inferInstance))
+      (AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.Flat) b inferInstance))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local finite type may be tested on squares of affine étale charts.** -/
 theorem isLocallyOfFiniteType_of_affine_etale_charts
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : ∀ (U V : BigFppfOver B S hS)
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
       (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (g : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
-      (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
-      yoneda.map g ≫ b = a ≫ f → LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
+      yoneda.map g ≫ b = a ≫ f → AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
     IsLocallyOfFiniteType B S hS f := by
   intro U V a b g ha hb hcomm
-  let : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    ⟨fun sq h => MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
+    ⟨fun sq h => MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
       (sq.map (BigFppfOver.toScheme B S hS)) h⟩
-  let : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
-  let : IsZariskiLocalAtTarget @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget @LocallyOfFiniteType
-  let : MorphismProperty.RespectsRight (@LocallyOfFiniteType)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType)
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget @AlgebraicGeometry.LocallyOfFiniteType
+  let : MorphismProperty.RespectsRight (@AlgebraicGeometry.LocallyOfFiniteType)
       (@AlgebraicGeometry.IsOpenImmersion) :=
     ⟨fun _ _ _ _ => inferInstance⟩
-  apply (IsZariskiLocalAtSource.iff_exists_resLE (P := @LocallyOfFiniteType)).2
+  apply (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
   intro x
-  obtain ⟨V₀, hV₀, hxV₀, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V₀, hV₀, hxV₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := V.left.obj) (x := g.left.hom x) (U := ⊤) trivial
-  obtain ⟨U₀, hU₀, hxU₀, hUV⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U₀, hU₀, hxU₀, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := U.left.obj) (x := x) (U := g.left.hom ⁻¹ᵁ V₀) hxV₀
   refine ⟨V₀, U₀, hxU₀, hUV, ?_⟩
-  have : IsAffine U₀.toScheme := hU₀
-  have : IsAffine V₀.toScheme := hV₀
+  have : AlgebraicGeometry.IsAffine U₀.toScheme := hU₀
+  have : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀
   have hUm : B.Contains U₀.toScheme :=
     (Scheme.size_le_of_locallyOfFiniteType U₀.ι).trans_lt U.left.property
   have hVm : B.Contains V₀.toScheme :=
@@ -145,19 +147,19 @@ theorem isLocallyOfFiniteType_of_affine_etale_charts
   let g' : U' ⟶ V' := Over.homMk (ObjectProperty.homMk (g.left.hom.resLE V₀ U₀ hUV)) (by
     apply ObjectProperty.hom_ext
     change (g.left.hom.resLE V₀ U₀ hUV) ≫ V₀.ι ≫ V.hom.hom = U₀.ι ≫ U.hom.hom
-    rw [reassoc_of% (Scheme.Hom.resLE_comp_ι g.left.hom hUV)]
+    rw [reassoc_of% (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g.left.hom hUV)]
     exact congrArg (fun k => U₀.ι ≫ k.hom) g.w)
   apply hf U' V' hU₀ hV₀ (yoneda.map iU ≫ a) (yoneda.map iV ≫ b) g'
   · apply MorphismProperty.comp_mem _ _ _ _ ha
     apply MorphismProperty.relative_map
-    exact inferInstanceAs (Etale U₀.ι)
+    exact inferInstanceAs (AlgebraicGeometry.Etale U₀.ι)
   · apply MorphismProperty.comp_mem _ _ _ _ hb
     apply MorphismProperty.relative_map
-    exact inferInstanceAs (Etale V₀.ι)
+    exact inferInstanceAs (AlgebraicGeometry.Etale V₀.ι)
   · have hg' : g' ≫ iV = iU ≫ g := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact Scheme.Hom.resLE_comp_ι _ _
+      exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     rw [← Category.assoc, ← yoneda.map_comp, hg', yoneda.map_comp, Category.assoc, hcomm,
       Category.assoc]
 
@@ -166,31 +168,31 @@ fppf site between objects with affine underlying schemes which is integral and i
 sections, and let `q : h_M ⟶ Y` be a morphism to a locally Noetherian algebraic space such that
 `h_A ⟶ h_M ⟶ Y` is locally of finite type. Then `q` is locally of finite type. -/
 theorem isLocallyOfFiniteType_of_isIntegralHom_of_injective_appTop
-    (A M : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj M)] (a : A ⟶ M)
+    (A M : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj M)] (a : A ⟶ M)
     [AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map a)]
     (hinj : Function.Injective ((BigFppfOver.toScheme B S hS).map a).appTop.hom)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hYa : IsAlgebraicSpace B S hS Y)
-    (hY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (q : yoneda.obj M ⟶ Y) (hcomp : IsLocallyOfFiniteType B S hS (yoneda.map a ≫ q)) :
     IsLocallyOfFiniteType B S hS q := by
   apply isLocallyOfFiniteType_of_affine_etale_charts B S hS q
   intro U V hU hV c b g hc hb hcomm
   let T := BigFppfOver.toScheme B S hS
   let j : U ⟶ M := yoneda.preimage c
-  have hj : Etale (T.map j) := by
+  have hj : AlgebraicGeometry.Etale (T.map j) := by
     apply MorphismProperty.of_relative_map (F := yoneda)
-      (P := MorphismProperty.inverseImage (@Etale) T)
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) T)
     simpa only [j, Functor.map_preimage] using hc
   have hsq := (IsPullback.of_hasPullback a j).map T
-  have : Etale (T.map (pullback.fst a j)) :=
+  have : AlgebraicGeometry.Etale (T.map (pullback.fst a j)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip hj
   have : AlgebraicGeometry.IsIntegralHom (T.map (pullback.snd a j)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq
       (inferInstanceAs (AlgebraicGeometry.IsIntegralHom (T.map a)))
-  have : IsAffine (T.obj (pullback a j)) := isAffine_of_isAffineHom (T.map (pullback.snd a j))
-  have : IsLocallyNoetherian (T.obj V) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T)
+  have : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback a j)) := AlgebraicGeometry.isAffine_of_isAffineHom (T.map (pullback.snd a j))
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       hYa).1 hY V b hb
   have hft := isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS _)
     (isAlgebraicSpace_yoneda B S hS A) hYa (yoneda.map (pullback.fst a j)) (yoneda.map a ≫ q)
@@ -203,7 +205,7 @@ theorem isLocallyOfFiniteType_of_isIntegralHom_of_injective_appTop
   rw [heq] at hft
   have hg := isLocallyOfFiniteType_of_comp B S hS (isAlgebraicSpace_yoneda B S hS _)
     (isAlgebraicSpace_yoneda B S hS V) hYa (yoneda.map (pullback.snd a j ≫ g)) b hft
-  have : LocallyOfFiniteType (T.map (pullback.snd a j) ≫ T.map g) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map (pullback.snd a j) ≫ T.map g) := by
     rw [← T.map_comp]
     exact (isLocallyOfFiniteType_yoneda_map_iff B S hS _).1 hg
   exact locallyOfFiniteType_of_isIntegralHom_of_injective_appTop (T.map (pullback.snd a j))
@@ -214,3 +216,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

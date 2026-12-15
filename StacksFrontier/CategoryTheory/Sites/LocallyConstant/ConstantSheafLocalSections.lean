@@ -241,14 +241,14 @@ lemma finiteTypeLocallyConstant_over
 Serre class, so do those of the third. -/
 lemma weakSerre_homology_obj₃
     {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass]
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (T : Triangle (DerivedCategory A))
     (hT : T ∈ CategoryTheory.Pretriangulated.distinguishedTriangles)
     (h₁ : ∀ n, P ((DerivedCategory.homologyFunctor A n).obj T.obj₁))
     (h₂ : ∀ n, P ((DerivedCategory.homologyFunctor A n).obj T.obj₂)) :
     ∀ n, P ((DerivedCategory.homologyFunctor A n).obj T.obj₃) := by
   intro n
-  exact ObjectProperty.prop_mid_of_exact₄ (P.prop_obj₂_of_exact)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ ((CategoryTheory.ObjectProperty.prop_obj₂_of_exact P))
     (by rw [← Functor.map_comp, comp_distTriang_mor_zero₁₂ T hT, Functor.map_zero])
     (DerivedCategory.HomologySequence.comp_δ T hT n (n + 1) rfl)
     (DerivedCategory.HomologySequence.δ_comp T hT n (n + 1) rfl)

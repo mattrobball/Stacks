@@ -95,9 +95,9 @@ theorem rationalTotalChernCharacter_apply (E : X.Modules)
 /-- The Chern character of a module is that of its class in `K_0(Vect(X))`. -/
 theorem chernCharacterVectorBundle_classOf_eq (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    ofFamily (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X E)) =
+    ofFamily (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E)) =
       rationalTotalChernCharacter C sX E :=
-  ext fun p ↦ chernCharacterVectorBundle_classOf C sX E p
+  Chow.RationalTotalChowClass.ext fun p ↦ chernCharacterVectorBundle_classOf C sX E p
 
 /-- **Stacks 0F9C for the Chern character**: `ch(ℰ) = ch(ℰ₁) + ch(ℰ₂)` for a short exact
 sequence `0 ⟶ ℰ₁ ⟶ ℰ ⟶ ℰ₂ ⟶ 0` of finite locally free modules. -/
@@ -107,7 +107,7 @@ theorem rationalTotalChernCharacter_eq_add_of_shortExact (S : ShortComplex X.Mod
     haveI := GenuineChern.isFiniteLocallyFree_of_shortExact S hS h₁ h₃
     rationalTotalChernCharacter C sX S.X₂ =
       rationalTotalChernCharacter C sX S.X₁ + rationalTotalChernCharacter C sX S.X₃ :=
-  ext fun p ↦ chernCharacterOfFiniteLocallyFree_eq_add_of_shortExact C sX S hS p
+  Chow.RationalTotalChowClass.ext fun p ↦ chernCharacterOfFiniteLocallyFree_eq_add_of_shortExact C sX S hS p
 
 /-- A lift of `ch(ℰ)` to `𝐐 ⊗ ∏_q A^q(X)` correct up to degree `m`: `∑_{p ≤ m} P_p(ℰ)/p!`. -/
 theorem rationalComponent_sum_powerSum (E : X.Modules)
@@ -141,7 +141,7 @@ theorem rationalTotalChernCharacter_sheafTensor :
         isFiniteLocallyFree_tensor hE hF
     rationalTotalChernCharacter C sX (((sheafTensor X.sheaf).obj E).obj F) =
       rationalTotalChernCharacter C sX E * rationalTotalChernCharacter C sX F := by
-  refine ext fun m ↦ ?_
+  refine Chow.RationalTotalChowClass.ext fun m ↦ ?_
   rw [mul_apply_eq (fun k hk ↦ rationalComponent_sum_powerSum C sX E hk)
     (fun k hk ↦ rationalComponent_sum_powerSum C sX F hk), Finset.sum_mul_sum, map_sum]
   simp only [Algebra.TensorProduct.tmul_mul_tmul, map_sum,
@@ -171,7 +171,7 @@ theorem rationalTotalChernCharacter_of_iso_unit (M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M]
     (e : M ≅ SheafOfModules.unit X.ringCatSheaf) :
     rationalTotalChernCharacter C sX M = 1 := by
-  refine ext fun p ↦ ?_
+  refine Chow.RationalTotalChowClass.ext fun p ↦ ?_
   rw [rationalTotalChernCharacter_apply, chernCharacterOfFiniteLocallyFree,
     powerSumClassOfFiniteLocallyFree, RationalTotalChowClass.one_apply]
   rcases eq_or_ne p 0 with rfl | hp
@@ -195,7 +195,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 /-- The Chern character of a module, extended by zero off the finite locally free modules: the
 Chern character of its class in `K_0(Vect(X))`. -/
 def chernCharacterOfClass (M : X.Modules) : RationalTotalChowClass C sX :=
-  ofFamily (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X M))
+  ofFamily (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M))
 
 /-- On a finite locally free module, the Chern character of its class is its Chern character. -/
 theorem chernCharacterOfClass_eq (E : X.Modules)
@@ -208,27 +208,27 @@ theorem chernCharacterOfClass_eq (E : X.Modules)
 off the finite locally free modules, it is additive by Stacks 0F9C, multiplicative by
 Stacks 0F9D (`Stacks.Chow.rationalTotalChernCharacter_sheafTensor`), and `ch(𝒪_X) = 1`. -/
 theorem existsUnique_ringHom_chernCharacterOfClass :
-    ∃! φ : VectorBundleKZero X →+* RationalTotalChowClass C sX,
+    ∃! φ : AlgebraicGeometry.VectorBundleKZero X →+* RationalTotalChowClass C sX,
       ∀ M : X.Modules, Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u}
-        (R := X.ringCatSheaf) M → φ (VectorBundleKZero.classOf X M) =
+        (R := X.ringCatSheaf) M → φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
           chernCharacterOfClass C sX M := by
-  refine VectorBundleKZero.existsUnique_ringHom_of_tensorMultiplicative X
+  refine AlgebraicGeometry.VectorBundleKZero.existsUnique_ringHom_of_tensorMultiplicative X
     (chernCharacterOfClass C sX) (fun M hM ↦ ?_) (fun f g w hE hF hG hf hg hfg ↦ ?_)
     (fun M N hM hN ↦ ?_) ?_
-  · rw [chernCharacterOfClass, VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM,
+  · rw [chernCharacterOfClass, AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM,
       map_zero, map_zero]
   · rw [chernCharacterOfClass, chernCharacterOfClass, chernCharacterOfClass,
-      VectorBundleKZero.classOf_shortExact f g w hE hF hG hfg, map_add, map_add]
+      AlgebraicGeometry.VectorBundleKZero.classOf_shortExact f g w hE hF hG hfg, map_add, map_add]
   · have := hM
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := X.ringCatSheaf) _ :=
-        isFiniteLocallyFree_tensor (inferInstance : SheafOfModules.IsFiniteLocallyFree M)
-      (inferInstance : SheafOfModules.IsFiniteLocallyFree N)
+        isFiniteLocallyFree_tensor (inferInstance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M)
+      (inferInstance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree N)
     refine (chernCharacterOfClass_eq C sX (((sheafTensor X.sheaf).obj M).obj N)).trans
       ((rationalTotalChernCharacter_sheafTensor C sX M N).trans ?_)
     rw [chernCharacterOfClass_eq, chernCharacterOfClass_eq]
-  · have := SheafOfModules.isFiniteLocallyFreeOfRank_unit X
-    have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
+  · have := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X
+    have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       (SheafOfModules.unit X.ringCatSheaf) 1
     exact (chernCharacterOfClass_eq C sX _).trans
       (rationalTotalChernCharacter_of_iso_unit C sX _ (Iso.refl _))
@@ -236,18 +236,18 @@ theorem existsUnique_ringHom_chernCharacterOfClass :
 /-- The ring map of `Stacks.Chow.existsUnique_ringHom_chernCharacterOfClass` has the Chern
 character `Stacks.Chow.chernCharacterVectorBundle` as its underlying function. -/
 theorem exists_ringHom_eq_chernCharacterVectorBundle :
-    ∃ φ : VectorBundleKZero X →+* RationalTotalChowClass C sX,
+    ∃ φ : AlgebraicGeometry.VectorBundleKZero X →+* RationalTotalChowClass C sX,
       ∀ a, φ a = ofFamily (chernCharacterVectorBundle C sX a) := by
   obtain ⟨φ, hφ, -⟩ := existsUnique_ringHom_chernCharacterOfClass C sX
   have h : φ.toAddMonoidHom =
       (ofFamily (sX := sX)).toLinearMap.toAddMonoidHom.comp (chernCharacterVectorBundle C sX) :=
-    VectorBundleKZero.addHom_ext fun M hM ↦ hφ M hM
+    AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM ↦ hφ M hM
   exact ⟨φ, fun a ↦ DFunLike.congr_fun h a⟩
 
 /-- **The Chern character `ch : K_0(Vect(X)) ⟶ ∏_{p ≥ 0} A^p(X) ⊗ 𝐐`, as a ring map.** Its
 underlying function is `Stacks.Chow.chernCharacterVectorBundle`; it is multiplicative and unital
 because it is the ring map of `Stacks.Chow.existsUnique_ringHom_chernCharacterOfClass`. -/
-def rationalTotalChernCharacterRingHom : VectorBundleKZero X →+* RationalTotalChowClass C sX where
+def rationalTotalChernCharacterRingHom : AlgebraicGeometry.VectorBundleKZero X →+* RationalTotalChowClass C sX where
   toFun a := ofFamily (chernCharacterVectorBundle C sX a)
   map_zero' := by rw [map_zero, map_zero]
   map_add' a b := by rw [map_add, map_add]
@@ -260,14 +260,14 @@ def rationalTotalChernCharacterRingHom : VectorBundleKZero X →+* RationalTotal
 
 /-- The ring map `Stacks.Chow.rationalTotalChernCharacterRingHom` is the Chern character
 `Stacks.Chow.chernCharacterVectorBundle`. -/
-theorem rationalTotalChernCharacterRingHom_apply (a : VectorBundleKZero X) :
+theorem rationalTotalChernCharacterRingHom_apply (a : AlgebraicGeometry.VectorBundleKZero X) :
     rationalTotalChernCharacterRingHom C sX a = ofFamily (chernCharacterVectorBundle C sX a) :=
   rfl
 
 /-- `ch([ℰ]) = ch(ℰ)`. -/
 theorem rationalTotalChernCharacterRingHom_classOf (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    rationalTotalChernCharacterRingHom C sX (VectorBundleKZero.classOf X E) =
+    rationalTotalChernCharacterRingHom C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) =
       rationalTotalChernCharacter C sX E :=
   chernCharacterVectorBundle_classOf_eq C sX E
 
@@ -286,9 +286,9 @@ Stacks.Chow.rationalTotalChernCharacter (components P_p(E)/p!, E of arbitrary ra
 is Stacks.Chow.rationalTotalChernCharacterRingHom; additivity is Stacks 0F9C and multiplicativity \
 Stacks 0F9D, both proved"]
 theorem existsUnique_ringHom_chernCharacter :
-    ∃! φ : VectorBundleKZero X →+* RationalTotalChowClass C sX,
+    ∃! φ : AlgebraicGeometry.VectorBundleKZero X →+* RationalTotalChowClass C sX,
       ∀ (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E],
-        φ (VectorBundleKZero.classOf X E) = rationalTotalChernCharacter C sX E := by
+        φ (AlgebraicGeometry.VectorBundleKZero.classOf X E) = rationalTotalChernCharacter C sX E := by
   refine ⟨rationalTotalChernCharacterRingHom C sX,
     fun E _ ↦ rationalTotalChernCharacterRingHom_classOf C sX E, fun ψ hψ ↦ ?_⟩
   refine (existsUnique_ringHom_chernCharacterOfClass C sX).unique (fun M hM ↦ ?_)
@@ -437,7 +437,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 (`Stacks.Chow.totalRationalChowCap_mul`). -/
 theorem chernCharacterCap_mul (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x)
-    (a b : VectorBundleKZero X) :
+    (a b : AlgebraicGeometry.VectorBundleKZero X) :
     chernCharacterCap C sX (a * b) = chernCharacterCap C sX a * chernCharacterCap C sX b := by
   have h : ∀ a, chernCharacterCap C sX a = totalRationalChowCap C (gysinSystemOfInvertible C) sX
       (ofFamily.symm (rationalTotalChernCharacterRingHom C sX a)) := fun _ ↦ rfl
@@ -456,7 +456,7 @@ theorem totalRationalChowCap_one :
 `δ_{X/S}` bounded below by `lo`. -/
 theorem rationalChernCharacterCap_mul (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x)
-    (x y : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (x y : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterCap C sX (x * y) =
       rationalChernCharacterCap C sX x * rationalChernCharacterCap C sX y := by
   induction x using TensorProduct.inductionOn with

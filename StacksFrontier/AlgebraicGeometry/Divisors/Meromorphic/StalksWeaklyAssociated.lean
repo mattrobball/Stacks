@@ -42,8 +42,9 @@ specializes to the chosen point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -192,7 +193,7 @@ lemma stalk_totalQuotientPresheaf_isFractionRing_of_weaklyAssociatedPoints_subse
   let D : Stacks.Presheaf.PresheafLocalizationData :=
     ⟨X, X.presheaf, X.presheaf.submonoidPresheafOfStalk
       (fun y ↦ nonZeroDivisors (X.presheaf.stalk y))⟩
-  have hS : D.S.stalk x = nonZeroDivisors (X.presheaf.stalk x) :=
+  have hS : (Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x) = nonZeroDivisors (X.presheaf.stalk x) :=
     regularSectionGerms_eq_nonZeroDivisors_of_weaklyAssociatedPoints_subset_genericPoints
       X hass hfinite x
   convert Stacks.Presheaf.Localization.localizationPresheaf_stalk_isLocalization D x using 1
@@ -200,3 +201,4 @@ lemma stalk_totalQuotientPresheaf_isFractionRing_of_weaklyAssociatedPoints_subse
   rfl
 
 end AlgebraicGeometry
+end Stacks

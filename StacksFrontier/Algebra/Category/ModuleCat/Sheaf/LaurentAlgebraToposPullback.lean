@@ -61,10 +61,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The multiplication of the Laurent algebra is the coherent multiplication of Tag 01CU**, as
 a morphism out of the tensor product sheaf `L^{⊗ n} ⊗ L^{⊗ m}`. -/
 theorem mulSheaf_laurentAlgebra (n m : ℤ) :
-    _root_.SheafOfModules.GradedAlgebra.mulSheaf (laurentAlgebra Osharp.obj hO L) n m =
+    GradedAlgebra.mulSheaf (laurentAlgebra Osharp.obj hO L) n m =
       (coherentMulIso Osharp.obj hO L n m).hom :=
   PresheafOfModules.tensorSheaf_hom_ext fun U x y =>
-    (_root_.SheafOfModules.GradedAlgebra.mulSheaf_unit (laurentAlgebra Osharp.obj hO L)
+    (GradedAlgebra.mulSheaf_unit (laurentAlgebra Osharp.obj hO L)
       n m U x y).trans (mulBilinear_app Osharp.obj hO L n m U x y)
 
 end Stacks.SheafOfModules.TensorPower
@@ -91,7 +91,7 @@ algebra to the coherent multiplication of `f^*L`**:
 as morphisms `f^*(L^{⊗ i}) ⊗ f^*(L^{⊗ j}) ⟶ (f^*L)^{⊗ (i + j)}`, where `c_n` is
 `pullbackIntPowIso f L n`. -/
 theorem mulSheaf_laurentToposPullback_comp (i j : ℤ) :
-    _root_.SheafOfModules.GradedAlgebra.mulSheaf
+    GradedAlgebra.mulSheaf
           (toposPullbackGradedAlgebra f
             (laurentAlgebra Y.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property L)) i j ≫
         (pullbackIntPowIso f L (i + j)).hom =
@@ -118,14 +118,14 @@ def laurentToposPullbackIso :
         (laurentAlgebra Y.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property L) ≅
       laurentAlgebra X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
         (f.pullbackModules.obj L) :=
-  _root_.SheafOfModules.GradedAlgebra.isoOfPieceIso (fun n ↦ pullbackIntPowIso f L n)
+  GradedAlgebra.isoOfPieceIso (fun n ↦ pullbackIntPowIso f L n)
     fun i j U x y ↦ by
       have h := congrArg (fun m ↦ m.val.app U
           (Stacks.SheafOfModules.tensorSectionsAt X.O.obj
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property U _ _ x y))
         (mulSheaf_laurentToposPullback_comp f L i j)
       refine Eq.trans (congrArg ((pullbackIntPowIso f L (i + j)).hom.val.app U)
-        ((congrArg (fun z ↦ (_root_.SheafOfModules.GradedAlgebra.mulSheaf _ i j).val.app U z)
+        ((congrArg (fun z ↦ (GradedAlgebra.mulSheaf _ i j).val.app U z)
           (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply
             X.O (PresheafOfModules.tensorObj
               ((toposPullbackGradedAlgebra f (laurentAlgebra Y.O.obj
@@ -133,7 +133,7 @@ def laurentToposPullbackIso :
               ((toposPullbackGradedAlgebra f (laurentAlgebra Y.O.obj
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property L)).piece j).val)
             U (x ⊗ₜ[X.O.obj.obj U] y))).trans
-          (_root_.SheafOfModules.GradedAlgebra.mulSheaf_unit _ i j U x y)).symm) ?_
+          (GradedAlgebra.mulSheaf_unit _ i j U x y)).symm) ?_
       refine Eq.trans (CategoryTheory.comp_apply _ _ _).symm (h.trans ?_)
       refine Eq.trans (CategoryTheory.comp_apply _ _ _) ?_
       exact congrArg ((coherentMulIso X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property

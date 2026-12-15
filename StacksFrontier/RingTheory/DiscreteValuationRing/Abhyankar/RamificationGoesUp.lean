@@ -23,13 +23,15 @@ factor.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finite étale base change stays étale on every normalized generic factor.
 
@@ -814,3 +816,4 @@ theorem exists_algEquiv_pi_field_and_ramification_goes_up
 end
 
 end IsDiscreteValuationRing
+end Stacks

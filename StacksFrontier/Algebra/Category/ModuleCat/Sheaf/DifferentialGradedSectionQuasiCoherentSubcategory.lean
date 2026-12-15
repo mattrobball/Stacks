@@ -61,6 +61,7 @@ indexed by types of that universe.
 * [Stacks Project, Lemma 24.26.8 (Tag 0FT9)](https://stacks.math.columbia.edu/tag/0FT9)
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyHasShift
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyPretriangulated
 attribute [local instance]
@@ -72,19 +73,20 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 open Stacks.DerivedCategoryComparisons (isIso_app_of_retract isIso_app_colimit_of_preserves
   isIso_app_isClosedUnderColimitsOfShape)
 
 universe v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 attribute [local instance 10000]
-  _root_.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
+  Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-! ### A bookkeeping identity -/
 
@@ -108,10 +110,10 @@ theorem derivedRestrictionMap_app_derivedClass (M : DifferentialGradedModule.{u,
     {U V : Cᵒᵖ} (a : V ⟶ U) :
     (derivedRestrictionMap A a).app (derivedClass A M) =
       ((derivedSectionsIso A V).app M).hom ≫ derivedSectionRestriction M a ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
           ((derivedSectionsIso A U).app M).inv :=
   eq_comp_comp_of_eq_id _ _ _ _ _ _ (derivedRestrictionMap_app_eq A a M)
-    ((congrArg (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+    ((congrArg (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
       (CategoryTheory.Quotient.lift.isLift_inv _ _ _ _)).trans
         (CategoryTheory.Functor.map_id _ _))
 
@@ -121,15 +123,15 @@ the derived restriction map. -/
 theorem isIso_sectionComparison_iff (M : DifferentialGradedModule.{u, v, v} A) {U V : Cᵒᵖ}
     (a : V ⟶ U) :
     IsIso (sectionComparison M a) ↔
-      transposeLocus (derivedRestrictionMap A a) (derivedClass A M) := by
-  rw [sectionComparison, isIso_homEquiv_symm_iff (sectionBaseChangeAdj A a)]
-  exact (forall_bijective_iff_of_eq _ _ ((derivedSectionsIso A V).app M)
+      CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a) (derivedClass A M) := by
+  rw [sectionComparison, CategoryTheory.Pretriangulated.isIso_homEquiv_symm_iff (sectionBaseChangeAdj A a)]
+  exact (CategoryTheory.Pretriangulated.forall_bijective_iff_of_eq _ _ ((derivedSectionsIso A V).app M)
     ((derivedSectionsIso A U).app M) (derivedRestrictionMap_app_derivedClass A M a)).symm
 
 /-- **An object of `D(A, d)` lies in `QC(A, d)` exactly when it lies in the locus of every
 derived restriction map.** -/
 theorem qc_iff_forall_transposeLocus (X : derivedCategory.{u, v, v} A) :
-    QC A X ↔ ∀ ⦃U V : Cᵒᵖ⦄ (a : V ⟶ U), transposeLocus (derivedRestrictionMap A a) X := by
+    QC A X ↔ ∀ ⦃U V : Cᵒᵖ⦄ (a : V ⟶ U), CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a) X := by
   constructor
   · intro h U V a
     obtain ⟨M, rfl⟩ := exists_module_eq A X
@@ -139,10 +141,10 @@ theorem qc_iff_forall_transposeLocus (X : derivedCategory.{u, v, v} A) :
 
 /-- The locus of a derived restriction map is a triangulated subcategory. -/
 theorem transposeLocus_derivedRestrictionMap_isTriangulated {U V : Cᵒᵖ} (a : V ⟶ U) :
-    (transposeLocus (derivedRestrictionMap A a)).IsTriangulated :=
-  transposeLocus_isTriangulated _ (derivedSections_isWeaklyTriangulated A U)
+    (CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a)).IsTriangulated :=
+  CategoryTheory.Pretriangulated.transposeLocus_isTriangulated _ (derivedSections_isWeaklyTriangulated A U)
     (derivedSections_isWeaklyTriangulated A V)
-    (_root_.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
+    (Stacks.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
     fun X ↦ by
       obtain ⟨M, rfl⟩ := exists_module_eq A X
       exact ⟨_, ⟨Iso.refl _⟩, shiftSquare_derivedRestrictionMap A a M⟩
@@ -150,22 +152,22 @@ theorem transposeLocus_derivedRestrictionMap_isTriangulated {U V : Cᵒᵖ} (a :
 /-- **`QC(A, d)` is strictly full**: it is closed under isomorphisms. -/
 theorem qc_isClosedUnderIsomorphisms : (QC A).IsClosedUnderIsomorphisms where
   of_iso e h := (qc_iff_forall_transposeLocus A _).2 fun _ _ a ↦
-    (transposeLocus (derivedRestrictionMap A a)).prop_of_iso e
+    (CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a)).prop_of_iso e
       ((qc_iff_forall_transposeLocus A _).1 h a)
 
 /-- `QC(A, d)` is stable under retracts. -/
 theorem qc_isStableUnderRetracts : (QC A).IsStableUnderRetracts where
   of_retract rt h := (qc_iff_forall_transposeLocus A _).2 fun _ _ a ↦
-    (transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).2
+    (CategoryTheory.Pretriangulated.transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).2
       (isIso_app_of_retract _ rt
-        ((transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).1
+        ((CategoryTheory.Pretriangulated.transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).1
           ((qc_iff_forall_transposeLocus A _).1 h a)))
 
 attribute [local instance] SheafOfModules.DifferentialGradedModule.Chaotic.qc_isStableUnderRetracts
 
 /-- **`QC(A, d)` is saturated**: it is closed under direct summands. -/
-theorem qc_isSaturated : (QC A).IsSaturated :=
-  ObjectProperty.IsSaturated.of_isStableUnderRetracts _
+theorem qc_isSaturated : (CategoryTheory.ObjectProperty.IsSaturated (QC A)) :=
+  CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts _
 
 /-- **`QC(A, d)` is a triangulated subcategory of `D(A, d)`.** -/
 instance qc_isTriangulated : (QC A).IsTriangulated := by
@@ -174,15 +176,15 @@ instance qc_isTriangulated : (QC A).IsTriangulated := by
   refine
     { exists_zero := ⟨0, isZero_zero _, (qc_iff_forall_transposeLocus A _).2 fun _ _ a ↦
         have := hloc a
-        (transposeLocus (derivedRestrictionMap A a)).prop_of_isZero (isZero_zero _)⟩
+        (CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a)).prop_of_isZero (isZero_zero _)⟩
       isStableUnderShiftBy := fun n ↦ ⟨fun X hX ↦ (qc_iff_forall_transposeLocus A _).2 fun _ _ a ↦
         have := hloc a
-        (transposeLocus (derivedRestrictionMap A a)).le_shift n X
+        (CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a)).le_shift n X
           ((qc_iff_forall_transposeLocus A X).1 hX a)⟩
       ext₂' := fun T hT h₁ h₃ ↦ (QC A).le_isoClosure _
         ((qc_iff_forall_transposeLocus A _).2 fun _ _ a ↦
         have := hloc a
-        (transposeLocus (derivedRestrictionMap A a)).ext_of_isTriangulatedClosed₂ T hT
+        (CategoryTheory.Pretriangulated.transposeLocus (derivedRestrictionMap A a)).ext_of_isTriangulatedClosed₂ T hT
           ((qc_iff_forall_transposeLocus A _).1 h₁ a) ((qc_iff_forall_transposeLocus A _).1 h₃ a)) }
 
 end Chaotic
@@ -222,7 +224,7 @@ theorem derivedSections_preservesColimitsOfShape_discrete (U : Cᵒᵖ) (J : Typ
     intro M
     have : PreservesColimit (Discrete.functor M)
         (sectionModuleFunctor A U ⋙
-          _root_.DifferentialGradedModule.classFunctor (A.sectionAlgebra U)) :=
+          Stacks.DifferentialGradedModule.classFunctor (A.sectionAlgebra U)) :=
       comp_preservesColimit _ _
     have : PreservesColimit (Discrete.functor M)
         (HomotopyCategory.quotient A ⋙ toDerivedCategory A ⋙ derivedSections A U) :=
@@ -252,9 +254,9 @@ theorem qc_isClosedUnderColimitsOfShape_discrete (J : Type (max u v)) :
   rintro _ ⟨K, hK⟩
   refine (qc_iff_forall_transposeLocus A _).2 fun U V a ↦ ?_
   have : (sectionBaseChange A a).IsLeftAdjoint := (sectionBaseChangeAdj A a).isLeftAdjoint
-  refine (transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).2 ?_
+  refine (CategoryTheory.Pretriangulated.transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).2 ?_
   exact isIso_app_colimit_of_preserves _ _ _ K fun j ↦
-    (transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).1
+    (CategoryTheory.Pretriangulated.transposeLocus_iff_isIso _ (sectionBaseChangeAdj A a) _).1
       ((qc_iff_forall_transposeLocus A _).1 (hK j) a)
 
 attribute [local instance]
@@ -273,7 +275,7 @@ triangulatedness, and closure under the direct sums indexed by an arbitrary type
 of the modules. -/
 @[stacks 0GZA]
 theorem qc_isClosedUnderIsomorphisms_isSaturated_isTriangulated_isClosedUnderCoproducts :
-    (QC A).IsClosedUnderIsomorphisms ∧ (QC A).IsSaturated ∧ (QC A).IsTriangulated ∧
+    (QC A).IsClosedUnderIsomorphisms ∧ (CategoryTheory.ObjectProperty.IsSaturated (QC A)) ∧ (QC A).IsTriangulated ∧
       ∀ J : Type (max u v), (QC A).IsClosedUnderColimitsOfShape (Discrete J) :=
   ⟨inferInstance, qc_isSaturated A, inferInstance, fun _ ↦ inferInstance⟩
 
@@ -286,3 +288,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

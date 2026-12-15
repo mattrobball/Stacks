@@ -28,6 +28,7 @@ unit (characteristic zero), `v a > 1` would give `v u = v a > 1`. Hence `v a ≤
 
 @[expose] public section
 
+namespace Stacks
 open WithZero Polynomial
 
 namespace WithZero
@@ -62,16 +63,17 @@ theorem exp_neg_mul_lt {x : ℤᵐ⁰} (hx : x ≠ 0) {N : ℕ} (hN : 1 ≤ N) :
 end WithZero
 
 namespace IsDedekindDomain.HeightOneSpectrum
+open scoped _root_.IsDedekindDomain _root_.IsDedekindDomain.HeightOneSpectrum
 
 variable {O L k : Type*} [CommRing O] [IsDedekindDomain O] [Field L] [Algebra O L]
   [IsFractionRing O L] [Field k] [Algebra k O] [Algebra k L] [IsScalarTower k O L]
-  (v : HeightOneSpectrum O)
+  (v : IsDedekindDomain.HeightOneSpectrum O)
 
 /-- The image of a nonzero element of the coefficient field `k ⊆ O` has valuation `1`. -/
 theorem valuation_algebraMap_of_ne_zero {c : k} (hc : c ≠ 0) :
     v.valuation L (algebraMap k L c) = 1 := by
-  rw [IsScalarTower.algebraMap_apply k O L, valuation_of_algebraMap,
-    intValuation_eq_one_iff_mem_primeCompl]
+  rw [IsScalarTower.algebraMap_apply k O L, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
+    IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff_mem_primeCompl]
   intro h
   exact v.isPrime.ne_top
     (Ideal.eq_top_of_isUnit_mem _ h ((IsUnit.mk0 c hc).map (algebraMap k O)))
@@ -80,7 +82,7 @@ theorem valuation_algebraMap_of_ne_zero {c : k} (hc : c ≠ 0) :
 theorem valuation_natCast_of_ne_zero [CharZero k] {n : ℕ} (hn : n ≠ 0) :
     v.valuation L (n : L) = 1 := by
   rw [← map_natCast (algebraMap k L)]
-  exact v.valuation_algebraMap_of_ne_zero (Nat.cast_ne_zero.mpr hn)
+  exact (HeightOneSpectrum.valuation_algebraMap_of_ne_zero v (Nat.cast_ne_zero.mpr hn))
 
 /-- A natural number has valuation at most `1`. -/
 theorem valuation_natCast_le_one (n : ℕ) : v.valuation L (n : L) ≤ 1 := by
@@ -90,7 +92,7 @@ theorem valuation_natCast_le_one (n : ℕ) : v.valuation L (n : L) ≤ 1 := by
 /-- An element of the complement of `v` has valuation `1`. -/
 private theorem valuation_algebraMap_primeCompl (d : v.asIdeal.primeCompl) :
     v.valuation L (algebraMap O L d) = 1 := by
-  rw [valuation_of_algebraMap, intValuation_eq_one_iff_mem_primeCompl]
+  rw [IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff_mem_primeCompl]
   exact d.property
 
 /-- An element of valuation `exp (-1)` is nonzero. -/
@@ -129,7 +131,7 @@ theorem valuation_aeval_le_one {π : L} (hπ : v.valuation L π ≤ 1) (p : k[X]
     rw [aeval_monomial, map_mul, map_pow]
     rcases eq_or_ne c 0 with rfl | hc
     · simp
-    · rw [v.valuation_algebraMap_of_ne_zero hc, one_mul]
+    · rw [(HeightOneSpectrum.valuation_algebraMap_of_ne_zero v hc), one_mul]
       exact pow_le_one' hπ n
 
 /-- If `k` maps onto the residue field of `v`, every `v`-integral element of `L` is congruent to an
@@ -142,7 +144,7 @@ theorem exists_valuation_sub_lt_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
   have hcd0 : cd ≠ 0 := by
     rintro rfl
     exact d.property (by simpa using hcd)
-  have hd1 := v.valuation_algebraMap_primeCompl (L := L) d
+  have hd1 := (HeightOneSpectrum.valuation_algebraMap_primeCompl v (L := L) d)
   refine ⟨cn / cd, ?_⟩
   have hc : algebraMap k O (cn / cd) * algebraMap k O cd = algebraMap k O cn := by
     rw [← map_mul, div_mul_cancel₀ _ hcd0]
@@ -153,7 +155,7 @@ theorem exists_valuation_sub_lt_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
     congr 1
     linear_combination -hc
   have hlt : v.valuation L ((z - algebraMap k L (cn / cd)) * algebraMap O L d) < 1 := by
-    rw [key, valuation_of_algebraMap, intValuation_lt_one_iff_mem]
+    rw [key, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_mem]
     exact Ideal.sub_mem _ hcn (Ideal.mul_mem_left _ _ hcd)
   rwa [map_mul, hd1, mul_one] at hlt
 
@@ -167,8 +169,8 @@ theorem exists_eq_aeval_add_pow_mul (H : ∀ y : O, ∃ c : k, y - algebraMap k 
   | zero => exact ⟨0, z, hz, by simp⟩
   | succ N ih =>
     obtain ⟨p, y, hy, rfl⟩ := ih
-    obtain ⟨c, hc⟩ := v.exists_valuation_sub_lt_one H hy
-    have hπ0 := v.ne_zero_of_valuation_eq_exp_neg_one hπ
+    obtain ⟨c, hc⟩ := (HeightOneSpectrum.exists_valuation_sub_lt_one v H hy)
+    have hπ0 := (HeightOneSpectrum.ne_zero_of_valuation_eq_exp_neg_one v hπ)
     refine ⟨p + monomial N c, (y - algebraMap k L c) / π, ?_, ?_⟩
     · rw [map_div₀, hπ, div_le_one₀ exp_pos]
       exact WithZero.le_exp_neg_one_of_lt_one hc
@@ -182,7 +184,7 @@ theorem valuation_derivation_le_of_valuation_le_one {R : Type*} [CommRing R] [Al
     (δ : Derivation R L L) {M : ℤᵐ⁰} (hM : ∀ y : O, v.valuation L (δ (algebraMap O L y)) ≤ M)
     {z : L} (hz : v.valuation L z ≤ 1) : v.valuation L (δ z) ≤ M := by
   obtain ⟨n, d, hnd⟩ := v.exists_primeCompl_mul_eq_of_integer z hz
-  have hd1 := v.valuation_algebraMap_primeCompl (L := L) d
+  have hd1 := (HeightOneSpectrum.valuation_algebraMap_primeCompl v (L := L) d)
   have h := congrArg δ hnd
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul] at h
   have h' : δ z * algebraMap O L d = δ (algebraMap O L n) - z * δ (algebraMap O L d) := by
@@ -207,8 +209,8 @@ theorem valuation_derivation_le_max (H : ∀ y : O, ∃ c : k, y - algebraMap k 
     (hz : v.valuation L z ≤ 1) :
     v.valuation L (δ z) ≤ max (exp (-1) * v.valuation L a)
       (exp (-(N : ℤ)) * max (v.valuation L a) M) := by
-  obtain ⟨p, y, hy, rfl⟩ := v.exists_eq_aeval_add_pow_mul H hπ N hz
-  have hπN := v.valuation_pow_of_eq_exp_neg_one hπ N
+  obtain ⟨p, y, hy, rfl⟩ := (HeightOneSpectrum.exists_eq_aeval_add_pow_mul v H hπ N hz)
+  have hπN := (HeightOneSpectrum.valuation_pow_of_eq_exp_neg_one v hπ N)
   have e1 : δ (aeval π p) = aeval π (derivative p) * π * a := by
     rw [Derivation.map_aeval, smul_eq_mul, hδπ]
     ring
@@ -222,17 +224,17 @@ theorem valuation_derivation_le_max (H : ∀ y : O, ∃ c : k, y - algebraMap k 
   · refine le_max_of_le_left ?_
     rw [map_mul, map_mul, hπ]
     gcongr
-    exact mul_le_of_le_one_left' (v.valuation_aeval_le_one hπ1 _)
+    exact mul_le_of_le_one_left' ((HeightOneSpectrum.valuation_aeval_le_one v hπ1 _))
   · refine le_max_of_le_right ?_
     rw [map_mul, hπN]
     gcongr
-    exact (v.valuation_derivation_le_of_valuation_le_one δ hM hy).trans (le_max_right _ _)
+    exact ((HeightOneSpectrum.valuation_derivation_le_of_valuation_le_one v δ hM hy)).trans (le_max_right _ _)
   · refine le_max_of_le_right ?_
     rw [map_mul, map_mul, map_mul, hπN]
     calc v.valuation L (N : L) * exp (-(N : ℤ)) * v.valuation L a * v.valuation L y
         ≤ 1 * exp (-(N : ℤ)) * v.valuation L a * 1 := by
           gcongr
-          · exact v.valuation_natCast_le_one N
+          · exact (HeightOneSpectrum.valuation_natCast_le_one v N)
       _ ≤ exp (-(N : ℤ)) * max (v.valuation L a) M := by
           rw [one_mul, mul_one]
           gcongr
@@ -251,7 +253,7 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
   obtain ⟨π₀, hπ₀⟩ := v.valuation_exists_uniformizer' L
   set π : L := algebraMap O L π₀ with hπdef
   have hπ : v.valuation L π = exp (-1) := hπ₀
-  have hπ0 := v.ne_zero_of_valuation_eq_exp_neg_one hπ
+  have hπ0 := (HeightOneSpectrum.ne_zero_of_valuation_eq_exp_neg_one v hπ)
   set a : L := δ π / π with ha
   have hδπ : δ π = π * a := by rw [ha]; field_simp
   -- the valuation of `a` is at most `1`
@@ -266,7 +268,7 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
       exact hs0
     have hvs0 : v.valuation L sL ≠ 0 := (Valuation.ne_zero_iff _).mpr hsL0
     have hvs1 : v.valuation L sL < 1 := by
-      rw [valuation_of_algebraMap, intValuation_lt_one_iff_mem]
+      rw [IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_mem]
       exact hs
     set e : ℕ := (-log (v.valuation L sL)).toNat
     have hlog : log (v.valuation L sL) < 0 := by
@@ -280,7 +282,7 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
     set u : L := sL / π ^ e
     have hπe0 : π ^ e ≠ 0 := pow_ne_zero _ hπ0
     have hsu : sL = π ^ e * u := by simp only [u]; field_simp
-    have hπe := v.valuation_pow_of_eq_exp_neg_one hπ e
+    have hπe := (HeightOneSpectrum.valuation_pow_of_eq_exp_neg_one v hπ e)
     have hu1 : v.valuation L u = 1 := by
       have := congrArg (v.valuation L) hsu
       rw [map_mul, hπe, he] at this
@@ -294,7 +296,7 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
         ring
       exact mul_left_cancel₀ hπe0 (h1.symm.trans h2)
     -- estimate `δ u`
-    obtain ⟨N₀, hN₀⟩ := exists_exp_neg_mul_lt ha0 M
+    obtain ⟨N₀, hN₀⟩ := WithZero.exists_exp_neg_mul_lt ha0 M
     set N : ℕ := max N₀ 1
     have hN1 : 1 ≤ N := le_max_right _ _
     have hNM : exp (-(N : ℤ)) * M < v.valuation L a := by
@@ -305,19 +307,19 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
       exact lt_of_le_of_lt (by gcongr) hN₀
     have hδu : v.valuation L (δ u) < v.valuation L a := by
       refine lt_of_le_of_lt
-        (v.valuation_derivation_le_max H δ hM hπ hδπ N hu1.le) (max_lt ?_ ?_)
-      · simpa using exp_neg_mul_lt ha0 (N := 1) le_rfl
+        ((HeightOneSpectrum.valuation_derivation_le_max v H δ hM hπ hδπ N hu1.le)) (max_lt ?_ ?_)
+      · simpa using WithZero.exp_neg_mul_lt ha0 (N := 1) le_rfl
       · rw [mul_max]
-        exact max_lt (exp_neg_mul_lt ha0 hN1) hNM
+        exact max_lt (WithZero.exp_neg_mul_lt ha0 hN1) hNM
     have heau : v.valuation L ((e : L) * a * u) = v.valuation L a := by
-      simp only [map_mul, v.valuation_natCast_of_ne_zero (k := k) he1, hu1, one_mul, mul_one]
+      simp only [map_mul, (HeightOneSpectrum.valuation_natCast_of_ne_zero v (k := k) he1), hu1, one_mul, mul_one]
     have hsum : v.valuation L (δ u + (e : L) * a * u) = v.valuation L a := by
       rw [Valuation.map_add_eq_of_lt_right _ (heau ▸ hδu), heau]
     rw [hrel, Valuation.map_neg, hu1] at hsum
     exact (lt_irrefl _ (hsum ▸ hlt))
   -- conclusion
-  obtain ⟨N, hN⟩ := exists_exp_neg_mul_lt (one_ne_zero (α := ℤᵐ⁰)) (max 1 M)
-  refine (v.valuation_derivation_le_max H δ hM hπ hδπ N (v.valuation_le_one y)).trans
+  obtain ⟨N, hN⟩ := WithZero.exists_exp_neg_mul_lt (one_ne_zero (α := ℤᵐ⁰)) (max 1 M)
+  refine ((HeightOneSpectrum.valuation_derivation_le_max v H δ hM hπ hδπ N (v.valuation_le_one y))).trans
     (max_le ?_ ?_)
   · calc exp (-1) * v.valuation L a ≤ exp (-1) * 1 := by gcongr
       _ ≤ 1 := by rw [mul_one]; exact exp_le_one_iff.mpr (by norm_num)
@@ -326,3 +328,4 @@ theorem valuation_derivation_le_one (H : ∀ y : O, ∃ c : k, y - algebraMap k 
       _ ≤ 1 := hN.le
 
 end IsDedekindDomain.HeightOneSpectrum
+end Stacks

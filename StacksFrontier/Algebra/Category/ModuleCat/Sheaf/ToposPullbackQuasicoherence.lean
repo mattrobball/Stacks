@@ -110,7 +110,7 @@ each presentation becomes a global presentation by
 theorem isQuasicoherentOnSite_of_locally_presented (M : _root_.SheafOfModules.{u} R)
     (hM : ∀ U : C, ∃ T : J.Cover U, ∀ (V : C) (g : V ⟶ U), T g →
       Nonempty (M.over V).Presentation) :
-    M.IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite M) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨T, hT⟩ := hM U
   refine ⟨{h : Over U // (T : Sieve U) h.hom}, fun a => a.val.left, fun a => a.val.hom, ?_, ?_⟩
@@ -132,12 +132,12 @@ end Stacks.SheafOfModules
 
 namespace Stacks.Sheaves.Quasicoherence
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.FinitePresentation
 
 universe v u v' u' w
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -165,7 +165,7 @@ theorem isQuasicoherentOnSite_pullbackModules_of_inverseImage_local
     (hF : ∀ U : X.C, ∃ T : X.J.Cover U, ∀ (V : X.C) (g : V ⟶ U), T g →
       Nonempty ((((inverseImageModules f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F).over V).Presentation)) :
-    ((f.pullbackModules).obj F).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((f.pullbackModules).obj F)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_locally_presented _ fun U => ?_
   obtain ⟨T, hT⟩ := hF U
   refine ⟨T, fun V g hg => ?_⟩

@@ -20,9 +20,11 @@ and the edge patterns of four-vertex chains.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private lemma fin4_path_order (a b c d : Fin 4)
     (hinj : Function.Injective ![a, b, c, d])
@@ -428,3 +430,4 @@ lemma four_chain_edge_pattern (T : NumericalType)
       Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hp)))))]
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -110,10 +110,10 @@ description of `ε_X^{-1}`. -/
 theorem qcDerivedComparisonUnit_fac
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) (X : S.category) :
     Functor.whiskerLeft DerivedCategory.Plus.Qh (qcDerivedComparisonUnit.{u, w, v} S X) =
-      Functor.whiskerRight (Functor.mapHomotopyCategoryPlusIdComparison
+      Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison
             (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v}))
           DerivedCategory.Plus.Qh ≫
-        Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans
+        Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (qcAbelianComparisonAdjunction.{u, w, v} S X).unit) DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso
             (Iso.refl (qcAbelianInverseImage.{u, w, v} S X ⋙
@@ -121,7 +121,7 @@ theorem qcDerivedComparisonUnit_fac
         Functor.whiskerLeft (qcAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus
           (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlusUnith ≫
         Functor.whiskerRight
-          (qcAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlusFactorsh.inv
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (qcAbelianInverseImage.{u, w, v} S X)).inv
           (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus :=
   (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso
@@ -133,9 +133,9 @@ theorem qcDerivedComparisonUnit_app_Qh_obj
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) (X : S.category)
     (L : HomotopyCategory.Plus (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})) :
     (qcDerivedComparisonUnit.{u, w, v} S X).app (DerivedCategory.Plus.Qh.obj L) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusIdComparison
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison
           (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})).app L) ≫
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
           (qcAbelianComparisonAdjunction.{u, w, v} S X).unit).app L) ≫
         DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
             (Iso.refl (qcAbelianInverseImage.{u, w, v} S X ⋙
@@ -143,7 +143,7 @@ theorem qcDerivedComparisonUnit_app_Qh_obj
         (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlusUnith.app
           ((qcAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus.obj L) ≫
         (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus.map
-          ((qcAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlusFactorsh.inv.app L) := by
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (qcAbelianInverseImage.{u, w, v} S X)).inv.app L) := by
   simpa only [Functor.whiskerLeft_app, NatTrans.comp_app, Functor.whiskerRight_app] using
     NatTrans.congr_app (qcDerivedComparisonUnit_fac.{u, w, v} S X) L
 
@@ -152,13 +152,13 @@ invertible at a complex all of whose terms it is invertible at. -/
 theorem isIso_mapHomotopyCategoryPlusNatTrans_app {A B : Type*} [Category* A] [Category* B]
     [Preadditive A] [Preadditive B] {F G : A ⥤ B} [F.Additive] [G.Additive] (α : F ⟶ G)
     (K : HomotopyCategory.Plus A) (hK : ∀ n : ℤ, IsIso (α.app (K.obj.as.X n))) :
-    IsIso ((Functor.mapHomotopyCategoryPlusNatTrans α).app K) := by
+    IsIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app K) := by
   have : ∀ n : ℤ, IsIso (((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app
       K.obj.as).f n) := hK
   have : IsIso ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K.obj.as) :=
     HomologicalComplex.Hom.isIso_of_components _
   have hι : IsIso ((HomotopyCategory.Plus.ι B).map
-      ((Functor.mapHomotopyCategoryPlusNatTrans α).app K)) :=
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app K)) :=
     inferInstanceAs (IsIso ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
       ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K.obj.as)))
   exact (HomotopyCategory.Plus.fullyFaithfulι B).isIso_of_isIso_map _
@@ -172,7 +172,7 @@ theorem isIso_qcDerivedComparisonUnit_app_abelianComparisonInverseImage
     (K : DerivedCategory.Plus
       (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v})) :
     IsIso ((qcDerivedComparisonUnit.{u, w, v} S X).app
-      ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X)).obj
         K)) := by
   have hQh : ∀ L : HomotopyCategory.Plus
       (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}),
@@ -181,7 +181,7 @@ theorem isIso_qcDerivedComparisonUnit_app_abelianComparisonInverseImage
           X).mapHomotopyCategoryPlus.obj L))) := by
     intro L
     rw [qcDerivedComparisonUnit_app_Qh_obj]
-    have h₀ : (Functor.mapHomotopyCategoryPlusIdComparison
+    have h₀ : (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison
         (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})).app
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L) = 𝟙 _ := rfl
@@ -190,13 +190,13 @@ theorem isIso_qcDerivedComparisonUnit_app_abelianComparisonInverseImage
           qcAbelianDirectImage.{u, w, v} S X))).inv.app
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L) = 𝟙 _ := rfl
-    have i₀ : IsIso (DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusIdComparison
+    have i₀ : IsIso (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison
         (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})).app
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L))) := by
       rw [h₀]
       exact (DerivedCategory.Plus.Qh.mapIso (Iso.refl _)).isIso_hom
-    have i₁ : IsIso (DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+    have i₁ : IsIso (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (qcAbelianComparisonAdjunction.{u, w, v} S X).unit).app
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L))) := by
@@ -219,21 +219,21 @@ theorem isIso_qcDerivedComparisonUnit_app_abelianComparisonInverseImage
         ((qcAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus.obj
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L))) :=
-      Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
+      CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
         rightAcyclic_qcAbelianDirectImage_qcTopologicalInverseImage.{u, w, v} S X
           (L.obj.as.X n)
     have i₄ : IsIso ((qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus.map
-        ((qcAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlusFactorsh.inv.app
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (qcAbelianInverseImage.{u, w, v} S X)).inv.app
           ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
             X).mapHomotopyCategoryPlus.obj L))) := inferInstance
     exact IsIso.comp_isIso' i₀ (IsIso.comp_isIso' i₁ (IsIso.comp_isIso' i₂
       (IsIso.comp_isIso' i₃ i₄)))
   let e := DerivedCategory.Plus.Qh.objObjPreimageIso K
   refine (NatTrans.isIso_app_iff_of_iso (qcDerivedComparisonUnit.{u, w, v} S X)
-    ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).mapDerivedCategoryPlus.mapIso
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X)).mapIso
       e.symm ≪≫
-      (S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
-        X).mapDerivedCategoryPlusFactorsh.app _)).2 (hQh _)
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (S.abelianComparisonInverseImage.{u, w, max (u + 1) v}
+        X)).app _)).2 (hQh _)
 
 /-- A sheaf pulled back from the space along `π_X`, of an injective sheaf, is right acyclic for the
 Zariski direct image `f_{Zar,*}` of a proper `f`. -/
@@ -241,11 +241,11 @@ theorem rightAcyclic_sliceDirectImage_abelianComparisonInverseImage
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) {X Y : S.category} (f : X ⟶ Y)
     (hf : S.properMorphisms f)
     (I : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}) [Injective I] :
-    (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}).rightAcyclic
-      ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v})
+      ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).obj I)) := by
   have : PreservesFiniteLimits (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}) :=
     preservesFiniteLimits_zariskiSlicePushforward.{u, w, v} S f
-  refine (rightAcyclic_iff_isZero_rightDerived _ _).2 fun i hi ↦ ?_
+  refine (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun i hi ↦ ?_
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'
   exact ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} Y).map_isZero
     (Functor.isZero_rightDerived_obj_injective_succ _ j I)).of_iso
@@ -258,9 +258,9 @@ theorem rightAcyclic_qcAbelianSliceDirectImage_qcTopologicalInverseImage
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) {X Y : S.category} (f : X ⟶ Y)
     (hf : S.properMorphisms f)
     (I : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}) [Injective I] :
-    (qcAbelianSliceDirectImage.{u, w, v} S f).rightAcyclic
-      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj I) := by
-  refine (rightAcyclic_iff_isZero_rightDerived _ _).2 fun i hi ↦ ?_
+    (CategoryTheory.Functor.rightAcyclic (qcAbelianSliceDirectImage.{u, w, v} S f)
+      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj I)) := by
+  refine (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun i hi ↦ ?_
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'
   exact ((qcTopologicalAbelianInverseImage.{u, w, v} S Y).map_isZero
     (Functor.isZero_rightDerived_obj_injective_succ _ j I)).of_iso
@@ -304,32 +304,32 @@ right acyclic for `f_{qc,*}`. Then `ε_Y^{-1}Rf_{Zar,*}L ⟶ Rf_{qc,*}ε_X^{-1}L
 theorem isIso_qcDerivedComparisonBaseChangeMap_app_Qh_obj
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) {X Y : S.category} (f : X ⟶ Y)
     (L : HomotopyCategory.Plus (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v}))
-    (hZ : ∀ n : ℤ, (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}).rightAcyclic
-      (L.obj.as.X n))
+    (hZ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v})
+      (L.obj.as.X n)))
     (hβ : ∀ n : ℤ, IsIso ((qcAbelianComparisonBaseChange.{u, w, v} S f).app (L.obj.as.X n)))
-    (hqc : ∀ n : ℤ, (qcAbelianSliceDirectImage.{u, w, v} S f).rightAcyclic
-      ((qcAbelianInverseImage.{u, w, v} S X).obj (L.obj.as.X n))) :
+    (hqc : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (qcAbelianSliceDirectImage.{u, w, v} S f)
+      ((qcAbelianInverseImage.{u, w, v} S X).obj (L.obj.as.X n)))) :
     IsIso ((qcDerivedComparisonBaseChangeMap.{u, w, v} S f).app
       (DerivedCategory.Plus.Qh.obj L)) := by
   have hfac := NatTrans.congr_app (qcDerivedComparisonBaseChangeMap_fac.{u, w, v} S f) L
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at hfac
   have hu : IsIso ((sliceDirectImage S f
       AddCommGrpCat.{max (u + 1) v}).rightDerivedFunctorPlusUnith.app L) :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hZ
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hZ
   have hcomp : IsIso ((qcAbelianInverseImage.{u, w, v} S Y).rightDerivedFunctorPlus.map
         ((sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}).rightDerivedFunctorPlusUnith.app L) ≫
       (qcDerivedComparisonBaseChangeMap.{u, w, v} S f).app (DerivedCategory.Plus.Qh.obj L)) := by
     rw [hfac]
     dsimp only [qcDerivedComparisonBaseChangeOnHomotopy]
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
-    have i₃ : IsIso (DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+    have i₃ : IsIso (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (qcAbelianComparisonBaseChange.{u, w, v} S f)).app L)) := by
       have := isIso_mapHomotopyCategoryPlusNatTrans_app
         (qcAbelianComparisonBaseChange.{u, w, v} S f) L hβ
       infer_instance
     have i₅ : IsIso ((qcAbelianSliceDirectImage.{u, w, v} S f).rightDerivedFunctorPlusUnith.app
         ((qcAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus.obj L)) :=
-      Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hqc
+      CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hqc
     have i₆ : IsIso ((qcAbelianSliceDirectImage.{u, w, v} S f).rightDerivedFunctorPlus.map
         ((qcAbelianInverseImage.{u, w, v} S X).rightDerivedFunctorPlusUnith.app L)) := by
       have : IsIso ((qcAbelianInverseImage.{u, w, v} S X).rightDerivedFunctorPlusUnith.app L) :=

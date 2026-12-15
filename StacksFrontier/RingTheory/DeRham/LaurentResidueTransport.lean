@@ -52,7 +52,8 @@ zero are, uniquely, `ω' + dlog (e T) ∧ ω` with `ω'` and `ω` pulled back fr
 * [Stacks Project, Tag 0FU9](https://stacks.math.columbia.edu/tag/0FU9)
 -/
 
-open KaehlerDifferential LaurentPolynomial
+namespace Stacks
+open _root_.KaehlerDifferential _root_.LaurentPolynomial
 
 @[expose] public section
 
@@ -404,9 +405,9 @@ theorem mem_transportGrading {n : ℤ} {b : B} :
 /-- The pullback of forms along `A → B` is the transport of the pullback along
 `A → A[T;T⁻¹]`. -/
 theorem formsₛₗ_mapExteriorPower (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) p
-        (mapExteriorPower R A A[T;T⁻¹] p ω) = mapExteriorPower R A B p ω := by
-  have hΩ : ∀ y : Ω[A⁄R], mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)
+    KaehlerDifferential.formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) p
+        (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) = KaehlerDifferential.mapExteriorPower R A B p ω := by
+  have hΩ : ∀ y : Ω[A⁄R], KaehlerDifferential.mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)
       (map R R A A[T;T⁻¹] y) = map R R A B y := by
     intro y
     have hy : y ∈ (⊤ : Submodule A Ω[A⁄R]) := Submodule.mem_top
@@ -414,7 +415,7 @@ theorem formsₛₗ_mapExteriorPower (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
     induction hy using Submodule.span_induction with
     | mem w hw =>
         obtain ⟨a, rfl⟩ := hw
-        rw [map_D, map_D, mapₛₗ_D]
+        rw [map_D, map_D, KaehlerDifferential.mapₛₗ_D]
         congr 1
         exact e.commutes a
     | zero => rw [map_zero, map_zero, map_zero]
@@ -430,15 +431,15 @@ theorem formsₛₗ_mapExteriorPower (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
   induction hx using Submodule.span_induction with
   | mem y hy =>
       obtain ⟨v, rfl⟩ := hy
-      rw [mapExteriorPower_ιMulti, mapExteriorPower_ιMulti, formsₛₗ_ιMulti]
+      rw [KaehlerDifferential.mapExteriorPower_ιMulti, KaehlerDifferential.mapExteriorPower_ιMulti, KaehlerDifferential.formsₛₗ_ιMulti]
       simp only [hΩ]
   | zero => rw [map_zero, map_zero, map_zero]
   | add y z _ _ hy hz => rw [map_add, map_add, map_add, hy, hz]
   | smul a y _ hy =>
-      rw [LinearMap.map_smul (mapExteriorPower R A A[T;T⁻¹] p),
-        LinearMap.map_smul (mapExteriorPower R A B p),
-        ← algebraMap_smul A[T;T⁻¹] a (mapExteriorPower R A A[T;T⁻¹] p y), map_smulₛₗ, hy,
-        ← algebraMap_smul B a (mapExteriorPower R A B p y)]
+      rw [LinearMap.map_smul (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p),
+        LinearMap.map_smul (KaehlerDifferential.mapExteriorPower R A B p),
+        ← algebraMap_smul A[T;T⁻¹] a (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p y), map_smulₛₗ, hy,
+        ← algebraMap_smul B a (KaehlerDifferential.mapExteriorPower R A B p y)]
       congr 1
       exact e.commutes a
 
@@ -495,9 +496,9 @@ theorem transportUnitSymm_mem {v : Bˣ} (hv : (v : B) ∈ transportGrading (R :=
 
 /-- The transport of `dlog` of the unit `e.symm v` of `A[T;T⁻¹]` is `dlog v`. -/
 theorem mapₛₗ_dlogUnit_transportUnitSymm (v : Bˣ) :
-    mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)
+    KaehlerDifferential.mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)
         (Stacks.LogPoles.dlogUnit R (transportUnitSymm e v)) = Stacks.LogPoles.dlogUnit R v := by
-  rw [mapₛₗ_dlogUnit]
+  rw [KaehlerDifferential.mapₛₗ_dlogUnit]
   congr 1
   ext
   exact e.apply_symm_apply (v : B)
@@ -505,18 +506,18 @@ theorem mapₛₗ_dlogUnit_transportUnitSymm (v : Bˣ) :
 variable (R) in
 /-- A transported weight-zero form, read back on `A[T;T⁻¹]`, has weight zero. -/
 theorem formsₛₗ_symm_mem_weightComponent {g : ℤ} {p : ℕ} {x : ⋀[B]^p (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) p g) :
-    formsₛₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) p x ∈
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) p g) :
+    KaehlerDifferential.formsₛₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) p x ∈
       weightComponent R A g p :=
-  formsₛₗ_mem_gradedDifferentialFormComponent _
+  KaehlerDifferential.formsₛₗ_mem_gradedDifferentialFormComponent _
     (fun _ _ hb => transport_symm_mem_weightGrading e hb) hx
 
 /-- A form of weight `g` on `A[T;T⁻¹]` transports to a form of weight `g` on `B`. -/
 theorem formsₛₗ_mem_transport {g : ℤ} {p : ℕ} {x : ⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R])}
     (hx : x ∈ weightComponent R A g p) :
-    formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) p x ∈
-      gradedDifferentialFormComponent (transportGrading (R := R) e) p g :=
-  formsₛₗ_mem_gradedDifferentialFormComponent _ (fun _ _ hq => transport_mem_transportGrading e hq)
+    KaehlerDifferential.formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) p x ∈
+      KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) p g :=
+  KaehlerDifferential.formsₛₗ_mem_gradedDifferentialFormComponent _ (fun _ _ hq => transport_mem_transportGrading e hq)
     hx
 
 /-- **The logarithmic differential `dlog (e T)` of the coordinate of `B`.** -/
@@ -524,81 +525,81 @@ def transportDlog : Ω[B⁄R] := Stacks.LogPoles.dlogUnit R (transportUnit e)
 
 /-- The transport of `dlog T` is `dlog (e T)`. -/
 theorem mapₛₗ_dlogT :
-    mapₛₗ ((transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)) (dlogT R A) =
+    KaehlerDifferential.mapₛₗ ((transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B)) (dlogT R A) =
       transportDlog (R := R) e := by
-  rw [← dlogUnit_weightOneUnit_one, mapₛₗ_dlogUnit]
+  rw [← dlogUnit_weightOneUnit_one, KaehlerDifferential.mapₛₗ_dlogUnit]
   rfl
 
 /-- The transport of `ω' + ξ ∧ ω`, for forms `ω'` and `ω` pulled back from `A`. -/
 private theorem formsₛₗ_mapExteriorPower_add_wedgeLeft (ξ : Ω[A[T;T⁻¹]⁄R]) (p : ℕ)
     (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) (p + 1)
-        (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
-          exteriorPower.wedgeLeft ξ p (mapExteriorPower R A A[T;T⁻¹] p ω)) =
-      mapExteriorPower R A B (p + 1) ω' + exteriorPower.wedgeLeft
-        (mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) ξ) p
-        (mapExteriorPower R A B p ω) := by
-  rw [map_add, formsₛₗ_wedgeLeft, formsₛₗ_mapExteriorPower, formsₛₗ_mapExteriorPower]
+    KaehlerDifferential.formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) (p + 1)
+        (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+          exteriorPower.wedgeLeft ξ p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) =
+      KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' + exteriorPower.wedgeLeft
+        (KaehlerDifferential.mapₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) ξ) p
+        (KaehlerDifferential.mapExteriorPower R A B p ω) := by
+  rw [map_add, KaehlerDifferential.formsₛₗ_wedgeLeft, formsₛₗ_mapExteriorPower, formsₛₗ_mapExteriorPower]
 
 /-! ### The local computation on `B` -/
 
 /-- **A form pulled back from `A` has weight zero on `B`.** -/
 theorem transport_mapExteriorPower_mem (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    mapExteriorPower R A B p ω ∈
-      gradedDifferentialFormComponent (transportGrading (R := R) e) p 0 := by
+    KaehlerDifferential.mapExteriorPower R A B p ω ∈
+      KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) p 0 := by
   rw [← formsₛₗ_mapExteriorPower e]
   exact formsₛₗ_mem_transport e (mapExteriorPower_mem_weightComponent R A p ω)
 
 /-- **`dlog (e T)` wedged with a form pulled back from `A` has weight zero on `B`.** -/
 theorem transport_wedgeLeft_mem (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    exteriorPower.wedgeLeft (transportDlog (R := R) e) p (mapExteriorPower R A B p ω) ∈
-      gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0 := by
-  rw [← formsₛₗ_mapExteriorPower e, ← mapₛₗ_dlogT e, ← formsₛₗ_wedgeLeft]
+    exteriorPower.wedgeLeft (transportDlog (R := R) e) p (KaehlerDifferential.mapExteriorPower R A B p ω) ∈
+      KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0 := by
+  rw [← formsₛₗ_mapExteriorPower e, ← mapₛₗ_dlogT e, ← KaehlerDifferential.formsₛₗ_wedgeLeft]
   exact formsₛₗ_mem_transport e (wedgeLeft_dlogT_mem_weightComponent R A p ω)
 
 /-- **Every weight-zero `0`-form on `B` is pulled back from `A`.** -/
 theorem exists_of_mem_transport_zero {x : ⋀[B]^0 (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
-    ∃ ω' : ⋀[A]^0 (Ω[A⁄R]), x = mapExteriorPower R A B 0 ω' := by
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
+    ∃ ω' : ⋀[A]^0 (Ω[A⁄R]), x = KaehlerDifferential.mapExteriorPower R A B 0 ω' := by
   obtain ⟨ω', hω'⟩ := exists_of_mem_weightComponent_zero R A
     (formsₛₗ_symm_mem_weightComponent R e hx)
   refine ⟨ω', ?_⟩
   rw [← formsₛₗ_mapExteriorPower e, ← hω']
-  exact (formsₛₗ_apply_symm (transportEquiv (R := R) e) 0 x).symm
+  exact (KaehlerDifferential.formsₛₗ_apply_symm (transportEquiv (R := R) e) 0 x).symm
 
 /-- **Every weight-zero form of positive degree on `B` is `ω' + dlog (e T) ∧ ω`** with `ω'` and
 `ω` pulled back from `A`: the local computation of Stacks 0FUF, on `B`. -/
 theorem exists_of_mem_transport_succ {p : ℕ} {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
     ∃ (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])) (ω : ⋀[A]^p (Ω[A⁄R])),
-      x = mapExteriorPower R A B (p + 1) ω' +
-        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (mapExteriorPower R A B p ω) := by
+      x = KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (KaehlerDifferential.mapExteriorPower R A B p ω) := by
   obtain ⟨ω', ω, hω⟩ := exists_of_mem_weightComponent_succ R A
     (formsₛₗ_symm_mem_weightComponent R e hx)
   refine ⟨ω', ω, ?_⟩
   rw [← mapₛₗ_dlogT e, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e, ← hω]
-  exact (formsₛₗ_apply_symm (transportEquiv (R := R) e) (p + 1) x).symm
+  exact (KaehlerDifferential.formsₛₗ_apply_symm (transportEquiv (R := R) e) (p + 1) x).symm
 
 include e in
 /-- **The pullback of forms `Ω^p_{A/R} → Ω^p_{B/R}` is injective.** -/
 theorem injective_transport_mapExteriorPower (p : ℕ) :
-    Function.Injective (mapExteriorPower R A B p) := by
+    Function.Injective (KaehlerDifferential.mapExteriorPower R A B p) := by
   intro ω₁ ω₂ h
   rw [← formsₛₗ_mapExteriorPower e, ← formsₛₗ_mapExteriorPower e] at h
   exact ((pullbackRetract_mapExteriorPower R A p ω₁).symm.trans
-    (congrArg (pullbackRetract R A p) (formsₛₗ_injective (transportEquiv (R := R) e) p h))).trans
+    (congrArg (pullbackRetract R A p) (KaehlerDifferential.formsₛₗ_injective (transportEquiv (R := R) e) p h))).trans
     (pullbackRetract_mapExteriorPower R A p ω₂)
 
 /-- **The decomposition `ω' + dlog (e T) ∧ ω` is unique.** -/
 theorem eq_zero_of_transport_eq_zero {p : ℕ} {ω' : ⋀[A]^(p + 1) (Ω[A⁄R])}
     {ω : ⋀[A]^p (Ω[A⁄R])}
-    (h : mapExteriorPower R A B (p + 1) ω' +
-        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (mapExteriorPower R A B p ω) = 0) :
+    (h : KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (KaehlerDifferential.mapExteriorPower R A B p ω) = 0) :
     ω' = 0 ∧ ω = 0 := by
   rw [← mapₛₗ_dlogT e, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e,
     show (0 : ⋀[B]^(p + 1) (Ω[B⁄R])) =
-      formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) (p + 1) 0 from (map_zero _).symm] at h
-  have h' := formsₛₗ_injective (transportEquiv (R := R) e) (p + 1) h
+      KaehlerDifferential.formsₛₗ (transportEquiv (R := R) e : A[T;T⁻¹] →ₐ[R] B) (p + 1) 0 from (map_zero _).symm] at h
+  have h' := KaehlerDifferential.formsₛₗ_injective (transportEquiv (R := R) e) (p + 1) h
   have hω : ω = 0 := by
     have := congrArg (residue R A p) h'
     rwa [residue_mapExteriorPower_add_wedgeLeft, map_zero] at this
@@ -611,9 +612,9 @@ theorem eq_zero_of_transport_eq_zero {p : ℕ} {ω' : ⋀[A]^(p + 1) (Ω[A⁄R])
 `v` of `B` homogeneous of degree one. -/
 theorem transport_wedgeLeft_dlogUnit_mem {v : Bˣ} (hv : (v : B) ∈ transportGrading (R := R) e 1)
     (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (mapExteriorPower R A B p ω) ∈
-      gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0 := by
-  rw [← formsₛₗ_mapExteriorPower e, ← mapₛₗ_dlogUnit_transportUnitSymm e v, ← formsₛₗ_wedgeLeft]
+    exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (KaehlerDifferential.mapExteriorPower R A B p ω) ∈
+      KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0 := by
+  rw [← formsₛₗ_mapExteriorPower e, ← mapₛₗ_dlogUnit_transportUnitSymm e v, ← KaehlerDifferential.formsₛₗ_wedgeLeft]
   obtain ⟨a, ha⟩ := exists_weightOneUnit_eq R A (transportUnitSymm_mem e hv)
   rw [← ha]
   exact formsₛₗ_mem_transport e (wedgeLeft_dlogUnit_mem_weightComponent R A a p ω)
@@ -622,44 +623,44 @@ theorem transport_wedgeLeft_dlogUnit_mem {v : Bˣ} (hv : (v : B) ∈ transportGr
 of `B` homogeneous of degree one. -/
 theorem exists_of_mem_transport_succ_dlogUnit {v : Bˣ}
     (hv : (v : B) ∈ transportGrading (R := R) e 1) {p : ℕ} {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
     ∃ (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])) (ω : ⋀[A]^p (Ω[A⁄R])),
-      x = mapExteriorPower R A B (p + 1) ω' +
-        exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (mapExteriorPower R A B p ω) := by
+      x = KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+        exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (KaehlerDifferential.mapExteriorPower R A B p ω) := by
   obtain ⟨ω', ω, hω⟩ := exists_of_mem_weightComponent_succ_dlogUnit R A
     (transportUnitSymm_mem e hv) (formsₛₗ_symm_mem_weightComponent R e hx)
   refine ⟨ω', ω, ?_⟩
   rw [← mapₛₗ_dlogUnit_transportUnitSymm e v, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e, ← hω]
-  exact (formsₛₗ_apply_symm (transportEquiv (R := R) e) (p + 1) x).symm
+  exact (KaehlerDifferential.formsₛₗ_apply_symm (transportEquiv (R := R) e) (p + 1) x).symm
 
 /-- **The residue does not depend on the unit**: if a form on `B` is `ω₁' + dlog v ∧ ω₁` and
 `ω₂' + dlog w ∧ ω₂` for two units `v`, `w` homogeneous of degree one, then `ω₁ = ω₂`. -/
 theorem eq_of_transport_dlogUnit {v w : Bˣ} (hv : (v : B) ∈ transportGrading (R := R) e 1)
     (hw : (w : B) ∈ transportGrading (R := R) e 1) {p : ℕ}
     {ω₁' ω₂' : ⋀[A]^(p + 1) (Ω[A⁄R])} {ω₁ ω₂ : ⋀[A]^p (Ω[A⁄R])}
-    (h : mapExteriorPower R A B (p + 1) ω₁' +
-          exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (mapExteriorPower R A B p ω₁) =
-        mapExteriorPower R A B (p + 1) ω₂' +
+    (h : KaehlerDifferential.mapExteriorPower R A B (p + 1) ω₁' +
+          exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (KaehlerDifferential.mapExteriorPower R A B p ω₁) =
+        KaehlerDifferential.mapExteriorPower R A B (p + 1) ω₂' +
           exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R w) p
-            (mapExteriorPower R A B p ω₂)) :
+            (KaehlerDifferential.mapExteriorPower R A B p ω₂)) :
     ω₁ = ω₂ := by
   rw [← mapₛₗ_dlogUnit_transportUnitSymm e v, ← mapₛₗ_dlogUnit_transportUnitSymm e w,
     ← formsₛₗ_mapExteriorPower_add_wedgeLeft e, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e] at h
   exact eq_of_mapExteriorPower_add_wedgeLeft_dlogUnit R A (transportUnitSymm_mem e hv)
-    (transportUnitSymm_mem e hw) (formsₛₗ_injective (transportEquiv (R := R) e) (p + 1) h)
+    (transportUnitSymm_mem e hw) (KaehlerDifferential.formsₛₗ_injective (transportEquiv (R := R) e) (p + 1) h)
 
 /-- **The decomposition `ω' + dlog v ∧ ω` is unique**, for every unit `v` homogeneous of degree
 one. -/
 theorem eq_zero_of_transport_dlogUnit_eq_zero {v : Bˣ}
     (hv : (v : B) ∈ transportGrading (R := R) e 1) {p : ℕ} {ω' : ⋀[A]^(p + 1) (Ω[A⁄R])}
     {ω : ⋀[A]^p (Ω[A⁄R])}
-    (h : mapExteriorPower R A B (p + 1) ω' +
-        exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (mapExteriorPower R A B p ω) = 0) :
+    (h : KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+        exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (KaehlerDifferential.mapExteriorPower R A B p ω) = 0) :
     ω' = 0 ∧ ω = 0 := by
   have hω : ω = 0 := eq_of_transport_dlogUnit e hv (transportUnit_mem e)
     (h.trans (by rw [map_zero, map_zero, map_zero, add_zero]) :
-      _ = mapExteriorPower R A B (p + 1) 0 +
-        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (mapExteriorPower R A B p 0))
+      _ = KaehlerDifferential.mapExteriorPower R A B (p + 1) 0 +
+        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (KaehlerDifferential.mapExteriorPower R A B p 0))
   refine ⟨?_, hω⟩
   rw [hω, map_zero, map_zero, add_zero] at h
   exact injective_transport_mapExteriorPower e (p + 1) (h.trans (map_zero _).symm)
@@ -667,12 +668,12 @@ theorem eq_zero_of_transport_dlogUnit_eq_zero {v : Bˣ}
 /-- **The differential of `ω' + dlog (e T) ∧ ω` is `dω' − dlog (e T) ∧ dω`.** -/
 theorem deRhamDifferential_transport (p : ℕ) (ω' : ⋀[A]^(p + 1) (Ω[A⁄R]))
     (ω : ⋀[A]^p (Ω[A⁄R])) :
-    deRhamDifferential (A := R) (p + 1) (mapExteriorPower R A B (p + 1) ω' +
-        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (mapExteriorPower R A B p ω)) =
-      mapExteriorPower R A B (p + 2) (deRhamDifferential (A := R) (p + 1) ω') +
+    KaehlerDifferential.deRhamDifferential (A := R) (p + 1) (KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+        exteriorPower.wedgeLeft (transportDlog (R := R) e) p (KaehlerDifferential.mapExteriorPower R A B p ω)) =
+      KaehlerDifferential.mapExteriorPower R A B (p + 2) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) ω') +
         exteriorPower.wedgeLeft (transportDlog (R := R) e) (p + 1)
-          (mapExteriorPower R A B (p + 1) (-deRhamDifferential (A := R) p ω)) := by
-  rw [← mapₛₗ_dlogT e, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e, ← formsₛₗ_deRhamDifferential,
+          (KaehlerDifferential.mapExteriorPower R A B (p + 1) (-KaehlerDifferential.deRhamDifferential (A := R) p ω)) := by
+  rw [← mapₛₗ_dlogT e, ← formsₛₗ_mapExteriorPower_add_wedgeLeft e, ← KaehlerDifferential.formsₛₗ_deRhamDifferential,
     deRhamDifferential_mapExteriorPower_add_wedgeLeft, formsₛₗ_mapExteriorPower_add_wedgeLeft]
 
 /-! ### The residue on `B` -/
@@ -681,56 +682,56 @@ theorem deRhamDifferential_transport (p : ℕ) (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])
 weight-zero forms it sends `ω' + dlog v ∧ ω` to `ω`, for every unit `v` of degree one. -/
 def transportResidue (p : ℕ) : ⋀[B]^(p + 1) (Ω[B⁄R]) →ₗ[R] ⋀[A]^p (Ω[A⁄R]) :=
   (residue R A p).comp
-    (formsₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) (p + 1))
+    (KaehlerDifferential.formsₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) (p + 1))
 
 /-- The inverse transport of a form pulled back from `A` to `B` is its pullback to
 `A[T;T⁻¹]`. -/
 theorem formsₛₗ_symm_mapExteriorPower (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    formsₛₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) p
-        (mapExteriorPower R A B p ω) = mapExteriorPower R A A[T;T⁻¹] p ω := by
-  rw [← formsₛₗ_mapExteriorPower e, formsₛₗ_symm_apply]
+    KaehlerDifferential.formsₛₗ ((transportEquiv (R := R) e).symm : B →ₐ[R] A[T;T⁻¹]) p
+        (KaehlerDifferential.mapExteriorPower R A B p ω) = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω := by
+  rw [← formsₛₗ_mapExteriorPower e, KaehlerDifferential.formsₛₗ_symm_apply]
 
 /-- **The defining formula of the residue on `B`**, for every unit `v` homogeneous of degree
 one. -/
 theorem transportResidue_formula {v : Bˣ} (hv : (v : B) ∈ transportGrading (R := R) e 1) (p : ℕ)
     (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    transportResidue e p (mapExteriorPower R A B (p + 1) ω' +
-      exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (mapExteriorPower R A B p ω)) =
+    transportResidue e p (KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+      exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p (KaehlerDifferential.mapExteriorPower R A B p ω)) =
       ω := by
-  rw [transportResidue, LinearMap.comp_apply, formsₗ_apply, map_add, formsₛₗ_wedgeLeft,
-    formsₛₗ_symm_mapExteriorPower, formsₛₗ_symm_mapExteriorPower, mapₛₗ_dlogUnit]
+  rw [transportResidue, LinearMap.comp_apply, KaehlerDifferential.formsₗ_apply, map_add, KaehlerDifferential.formsₛₗ_wedgeLeft,
+    formsₛₗ_symm_mapExteriorPower, formsₛₗ_symm_mapExteriorPower, KaehlerDifferential.mapₛₗ_dlogUnit]
   exact residue_mapExteriorPower_add_wedgeLeft_dlogUnit R A (transportUnitSymm_mem e hv) p ω' ω
 
 /-- **The residue on `B` intertwines the de Rham differential with `−d`** on weight-zero
 forms. -/
 theorem transportResidue_deRhamDifferential (p : ℕ) {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
-    transportResidue e (p + 1) (deRhamDifferential (A := R) (p + 1) x) =
-      -deRhamDifferential (A := R) p (transportResidue e p x) := by
-  simp only [transportResidue, LinearMap.comp_apply, formsₗ_apply]
-  rw [formsₛₗ_deRhamDifferential (transportEquiv (R := R) e).symm]
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    transportResidue e (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) x) =
+      -KaehlerDifferential.deRhamDifferential (A := R) p (transportResidue e p x) := by
+  simp only [transportResidue, LinearMap.comp_apply, KaehlerDifferential.formsₗ_apply]
+  rw [KaehlerDifferential.formsₛₗ_deRhamDifferential (transportEquiv (R := R) e).symm]
   exact residue_deRhamDifferential R A p (formsₛₗ_symm_mem_weightComponent R e hx)
 
 /-- The residue on `B` of the differential of a weight-zero `0`-form vanishes. -/
 theorem transportResidue_deRhamDifferential_zero {x : ⋀[B]^0 (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
-    transportResidue e 0 (deRhamDifferential (A := R) 0 x) = 0 := by
-  rw [transportResidue, LinearMap.comp_apply, formsₗ_apply,
-    formsₛₗ_deRhamDifferential (transportEquiv (R := R) e).symm]
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
+    transportResidue e 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 x) = 0 := by
+  rw [transportResidue, LinearMap.comp_apply, KaehlerDifferential.formsₗ_apply,
+    KaehlerDifferential.formsₛₗ_deRhamDifferential (transportEquiv (R := R) e).symm]
   exact residue_deRhamDifferential_zero R A (formsₛₗ_symm_mem_weightComponent R e hx)
 
 /-- **The residue on `B` is linear over `A`** on weight-zero forms. -/
 theorem transportResidue_smul (p : ℕ) (a : A) {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
     transportResidue e p (algebraMap A B a • x) = a • transportResidue e p x := by
   obtain ⟨ω', ω, rfl⟩ := exists_of_mem_transport_succ e hx
-  have h1 : algebraMap A B a • mapExteriorPower R A B (p + 1) ω' =
-      mapExteriorPower R A B (p + 1) (a • ω') := by
+  have h1 : algebraMap A B a • KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' =
+      KaehlerDifferential.mapExteriorPower R A B (p + 1) (a • ω') := by
     rw [LinearMap.map_smul, algebraMap_smul]
   have h2 : algebraMap A B a • exteriorPower.wedgeLeft (transportDlog (R := R) e) p
-      (mapExteriorPower R A B p ω) = exteriorPower.wedgeLeft (transportDlog (R := R) e) p
-        (mapExteriorPower R A B p (a • ω)) := by
-    rw [← LinearMap.map_smul, LinearMap.map_smul (mapExteriorPower R A B p) a ω,
+      (KaehlerDifferential.mapExteriorPower R A B p ω) = exteriorPower.wedgeLeft (transportDlog (R := R) e) p
+        (KaehlerDifferential.mapExteriorPower R A B p (a • ω)) := by
+    rw [← LinearMap.map_smul, LinearMap.map_smul (KaehlerDifferential.mapExteriorPower R A B p) a ω,
       algebraMap_smul]
   rw [smul_add, h1, h2, transportDlog, transportResidue_formula e (transportUnit_mem e),
     transportResidue_formula e (transportUnit_mem e)]
@@ -752,32 +753,32 @@ theorem transportResidueRight_apply (p : ℕ) (x : ⋀[B]^(p + 1) (Ω[B⁄R])) :
 degree one. -/
 theorem transportResidueRight_formula {v : Bˣ} (hv : (v : B) ∈ transportGrading (R := R) e 1)
     (p : ℕ) (ω' : ⋀[A]^(p + 1) (Ω[A⁄R])) (ω : ⋀[A]^p (Ω[A⁄R])) :
-    transportResidueRight e p (mapExteriorPower R A B (p + 1) ω' +
-      exteriorPower.wedgeMul p 1 (mapExteriorPower R A B p ω)
+    transportResidueRight e p (KaehlerDifferential.mapExteriorPower R A B (p + 1) ω' +
+      exteriorPower.wedgeMul p 1 (KaehlerDifferential.mapExteriorPower R A B p ω)
         (exteriorPower.ιMulti B 1 fun _ => Stacks.LogPoles.dlogUnit R v)) = ω := by
-  rw [wedgeMul_ιMulti_one, ← map_zsmul, ← map_zsmul, transportResidueRight_apply,
+  rw [KaehlerDifferential.wedgeMul_ιMulti_one, ← map_zsmul, ← map_zsmul, transportResidueRight_apply,
     transportResidue_formula e hv, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow,
     one_smul]
 
 /-- **The right-wedge residue on `B` commutes with the de Rham differential** on weight-zero
 forms. -/
 theorem transportResidueRight_deRhamDifferential (p : ℕ) {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
-    transportResidueRight e (p + 1) (deRhamDifferential (A := R) (p + 1) x) =
-      deRhamDifferential (A := R) p (transportResidueRight e p x) := by
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    transportResidueRight e (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) x) =
+      KaehlerDifferential.deRhamDifferential (A := R) p (transportResidueRight e p x) := by
   rw [transportResidueRight_apply, transportResidueRight_apply,
     transportResidue_deRhamDifferential e p hx, map_zsmul, pow_succ, mul_neg_one, neg_smul,
     smul_neg, neg_neg]
 
 /-- The right-wedge residue on `B` of the differential of a weight-zero `0`-form vanishes. -/
 theorem transportResidueRight_deRhamDifferential_zero {x : ⋀[B]^0 (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
-    transportResidueRight e 0 (deRhamDifferential (A := R) 0 x) = 0 := by
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) 0 0) :
+    transportResidueRight e 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 x) = 0 := by
   rw [transportResidueRight_apply, transportResidue_deRhamDifferential_zero e hx, smul_zero]
 
 /-- **The right-wedge residue on `B` is linear over `A`** on weight-zero forms. -/
 theorem transportResidueRight_smul (p : ℕ) (a : A) {x : ⋀[B]^(p + 1) (Ω[B⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent (transportGrading (R := R) e) (p + 1) 0) :
     transportResidueRight e p (algebraMap A B a • x) = a • transportResidueRight e p x := by
   rw [transportResidueRight_apply, transportResidueRight_apply, transportResidue_smul e p a hx,
     smul_comm]
@@ -817,7 +818,7 @@ structure FormsModel where
   /-- The pullback `G p → F p`. -/
   pull : ∀ p, G p →+ F p
   /-- Under the identifications, the pullback is `mapExteriorPower R A B p`. -/
-  ψ_pull : ∀ p x, ψ p (pull p x) = mapExteriorPower R A B p (χ p x)
+  ψ_pull : ∀ p x, ψ p (pull p x) = KaehlerDifferential.mapExteriorPower R A B p (χ p x)
   /-- The product of a form by a one-form. -/
   wedge : ∀ p, F p → F 1 → F (p + 1)
   /-- Under the identifications, the product by a one-form is `exteriorPower.wedgeMul p 1`. -/
@@ -825,16 +826,16 @@ structure FormsModel where
   /-- The weight-zero forms. -/
   N : ∀ p, AddSubgroup (F p)
   /-- Under `ψ p`, the weight-zero forms are the transported weight-zero component. -/
-  mem_N : ∀ p x, x ∈ N p ↔ ψ p x ∈ gradedDifferentialFormComponent
+  mem_N : ∀ p x, x ∈ N p ↔ ψ p x ∈ KaehlerDifferential.gradedDifferentialFormComponent
     (transportGrading (R := R) equiv) p 0
   /-- The differential of `F`. -/
   dF : ∀ p, F p → F (p + 1)
   /-- Under the identifications, `dF` is the de Rham differential of `B`. -/
-  ψ_dF : ∀ p x, ψ (p + 1) (dF p x) = deRhamDifferential (A := R) p (ψ p x)
+  ψ_dF : ∀ p x, ψ (p + 1) (dF p x) = KaehlerDifferential.deRhamDifferential (A := R) p (ψ p x)
   /-- The differential of `G`. -/
   dG : ∀ p, G p → G (p + 1)
   /-- Under the identifications, `dG` is the de Rham differential of `A`. -/
-  χ_dG : ∀ p x, χ (p + 1) (dG p x) = deRhamDifferential (A := R) p (χ p x)
+  χ_dG : ∀ p x, χ (p + 1) (dG p x) = KaehlerDifferential.deRhamDifferential (A := R) p (χ p x)
 
 namespace FormsModel
 
@@ -855,8 +856,8 @@ def IsDlog (θ : M.F 1) (v : Bˣ) : Prop :=
 theorem ψ_decomposition (p : ℕ) (α : M.G (p + 1)) (β : M.G p) {θ : M.F 1} {v : Bˣ}
     (hθ : M.IsDlog θ v) :
     M.ψ (p + 1) (M.pull (p + 1) α + M.wedge p (M.pull p β) θ) =
-      mapExteriorPower R A B (p + 1) (M.χ (p + 1) α) +
-        exteriorPower.wedgeMul p 1 (mapExteriorPower R A B p (M.χ p β))
+      KaehlerDifferential.mapExteriorPower R A B (p + 1) (M.χ (p + 1) α) +
+        exteriorPower.wedgeMul p 1 (KaehlerDifferential.mapExteriorPower R A B p (M.χ p β))
           (exteriorPower.ιMulti B 1 fun _ => Stacks.LogPoles.dlogUnit R v) := by
   rw [map_add, M.ψ_pull, M.ψ_wedge, M.ψ_pull, show M.ψ 1 θ = _ from hθ]
 
@@ -871,7 +872,7 @@ theorem res_decomposition (p : ℕ) (α : M.G (p + 1)) (β : M.G p) {θ : M.F 1}
 theorem decomposition_mem (p : ℕ) (α : M.G (p + 1)) (β : M.G p) {θ : M.F 1} {v : Bˣ}
     (hθ : M.IsDlog θ v) (hv : (v : B) ∈ transportGrading (R := R) M.equiv 1) :
     M.pull (p + 1) α + M.wedge p (M.pull p β) θ ∈ M.N (p + 1) := by
-  rw [M.mem_N, M.ψ_decomposition p α β hθ, wedgeMul_ιMulti_one]
+  rw [M.mem_N, M.ψ_decomposition p α β hθ, KaehlerDifferential.wedgeMul_ιMulti_one]
   exact Submodule.add_mem _ (transport_mapExteriorPower_mem M.equiv (p + 1) _)
     (Submodule.smul_of_tower_mem _ _ (transport_wedgeLeft_dlogUnit_mem M.equiv hv p _))
 
@@ -889,10 +890,10 @@ theorem exists_decomposition {p : ℕ} {x : M.F (p + 1)} (hx : x ∈ M.N (p + 1)
   obtain ⟨ω', ω, h⟩ := exists_of_mem_transport_succ_dlogUnit M.equiv hv hx
   refine ⟨(M.χ (p + 1)).symm ω', (M.ψ (p + 1)).injective ?_⟩
   have hres : M.res p x = (M.χ p).symm (((-1 : ℤ) ^ p) • ω) := by
-    rw [res, h, ← smul_zsmul_wedgeMul_ιMulti_one, ← map_zsmul,
+    rw [res, h, ← KaehlerDifferential.smul_zsmul_wedgeMul_ιMulti_one, ← map_zsmul,
       transportResidueRight_formula M.equiv hv]
   rw [M.ψ_decomposition _ _ _ hθ, hres, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply,
-    map_zsmul, smul_zsmul_wedgeMul_ιMulti_one, h]
+    map_zsmul, KaehlerDifferential.smul_zsmul_wedgeMul_ιMulti_one, h]
 
 /-- **Every weight-zero form of degree zero is pulled back from `A`.** -/
 theorem exists_pull_zero {x : M.F 0} (hx : x ∈ M.N 0) : ∃ α : M.G 0, x = M.pull 0 α := by
@@ -915,7 +916,7 @@ theorem pull_smul (p : ℕ) (a : A) (α : M.G p) : M.pull p (a • α) = a • M
 /-- **The pullback commutes with the differentials.** -/
 theorem dF_pull (p : ℕ) (α : M.G p) : M.dF p (M.pull p α) = M.pull (p + 1) (M.dG p α) := by
   refine (M.ψ (p + 1)).injective ?_
-  rw [M.ψ_dF, M.ψ_pull, M.ψ_pull, M.χ_dG, mapExteriorPower_deRhamDifferential]
+  rw [M.ψ_dF, M.ψ_pull, M.ψ_pull, M.χ_dG, KaehlerDifferential.mapExteriorPower_deRhamDifferential]
 
 /-- **The differential of `G` commutes with integer multiples.** -/
 theorem dG_zsmul (p : ℕ) (n : ℤ) (α : M.G p) : M.dG p (n • α) = n • M.dG p α := by
@@ -997,3 +998,4 @@ end LaurentDeRham
 end
 
 end
+end Stacks

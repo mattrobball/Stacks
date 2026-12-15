@@ -102,9 +102,9 @@ universe u
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high)
-AlgebraicGeometry.GroupoidInAlgebraicSpaces.hasPullback_presheaf_groupoidSchemeRealizationComparison
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-    {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+_root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.hasPullback_presheaf_groupoidSchemeRealizationComparison
+    {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -114,16 +114,16 @@ open AlgebraicGeometry.Space
 
 section Compose
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
 
 /-- **The composite of a composable pair of generalized points of the realization is the
 composite of the two generalized arrows of the groupoid scheme they name.**  This is
 `Stacks.Groupoids.GroupoidScheme.realizationComp_app` phrased with
 `Deformation.GroupoidInFunctors.compose`, which is how each clause of a morphism of groupoids in
 algebraic spaces reads its two sides. -/
-theorem realization_compose (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_compose (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (G.realization C hS hU hR hP).arrows.obj.obj T)
     (h : (G.realization C hS hU hR hP).source.hom.app T a =
       (G.realization C hS hU hR hP).target.hom.app T b)
@@ -138,16 +138,16 @@ end Compose
 
 section Functoriality
 
-variable {S : Scheme.{u}} {G H : GroupoidScheme S} (f : Hom G H) (C : BigFppfSite.{u})
+variable {S : Scheme.{u}} {G H : GroupoidScheme S} (f : Hom G H) (C : AlgebraicGeometry.BigFppfSite.{u})
   (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   (hU' : C.Contains H.objects.left) (hR' : C.Contains H.arrows.left)
-  (hP' : C.Contains (pullback H.source H.target).left)
+  (hP' : C.Contains (Limits.pullback H.source H.target).left)
 
 /-- The Yoneda images of the maps of a morphism of groupoid schemes commute with the Yoneda images
 of any two structure morphisms that the morphism intertwines. -/
-private theorem yoneda_map_mapArrows_comm (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem yoneda_map_mapArrows_comm (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (yoneda.obj (schemeSiteObject C hS hR)).obj T)
     (g : G.arrows ⟶ G.objects) (g' : H.arrows ⟶ H.objects)
     (hg : f.mapArrows ≫ g' = g ≫ f.mapObjects) :
@@ -163,7 +163,7 @@ private theorem yoneda_map_mapArrows_comm (T : (BigFppfOver C S hS)ᵒᵖ)
 
 /-- The Yoneda images of the two maps of a morphism of groupoid schemes are compatible with the
 sources of the two realizations. -/
-theorem realizationHom_map_source (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realizationHom_map_source (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hU hR hP).arrows.obj.obj T) :
     (H.realization C hS hU' hR' hP').source.hom.app T
         ((yoneda.map (schemeSiteMap C hS hR hR' f.mapArrows)).app T a) =
@@ -173,7 +173,7 @@ theorem realizationHom_map_source (T : (BigFppfOver C S hS)ᵒᵖ)
 
 /-- The Yoneda images of the two maps of a morphism of groupoid schemes are compatible with the
 targets of the two realizations. -/
-theorem realizationHom_map_target (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realizationHom_map_target (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hU hR hP).arrows.obj.obj T) :
     (H.realization C hS hU' hR' hP').target.hom.app T
         ((yoneda.map (schemeSiteMap C hS hR hR' f.mapArrows)).app T a) =
@@ -185,7 +185,7 @@ theorem realizationHom_map_target (T : (BigFppfOver C S hS)ᵒᵖ)
 the compositions of the two realizations.**  Both sides are read as generalized arrows of the
 target groupoid scheme by `Stacks.Groupoids.GroupoidScheme.realization_compose`, where the
 equation is the composition clause of the morphism of groupoid schemes. -/
-theorem realizationHom_map_comp (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realizationHom_map_comp (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (G.realization C hS hU hR hP).arrows.obj.obj T)
     (h : (G.realization C hS hU hR hP).source.hom.app T a =
       (G.realization C hS hU hR hP).target.hom.app T b)
@@ -298,22 +298,22 @@ end Stacks.Groupoids.GroupoidScheme
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 namespace SchemePresentation
 
 section Dictionary
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
-  (P : SchemePresentation G)
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
+  (P : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation G)
 
 /-- **The composition of the groupoid scheme a presentation de-realizes is the de-realized
 composition.**  `Stacks.Groupoids.GroupoidScheme.ofGroupoidObject` pre-composes the composition
 of a groupoid object with the comparison of the chosen fibre product of its source and target
 with its object of composable pairs; here that object *is* the chosen fibre product, and the
 comparison is the identity because it commutes with both projections. -/
-theorem derealization_comp : P.derealization.comp = P.comp :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.derealization_comp : P.derealization.comp = P.comp :=
   have hid : (IsPullback.of_hasPullback P.source P.target).isoPullback.inv =
       𝟙 (pullback P.source P.target) :=
     pullback.hom_ext
@@ -325,7 +325,7 @@ theorem derealization_comp : P.derealization.comp = P.comp :=
 
 /-- The source of the realization of the de-realization is the source of the groupoid, read
 through the two identifications of the presentation. -/
-theorem realization_derealization_source_hom :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.realization_derealization_source_hom :
     (P.derealization.realization C hS P.containsObjects P.containsArrows
         P.containsPairs).source.hom =
       P.arrowsIso.inv ≫ G.source.hom ≫ P.objectsIso.hom :=
@@ -333,7 +333,7 @@ theorem realization_derealization_source_hom :
 
 /-- The target of the realization of the de-realization is the target of the groupoid, read
 through the two identifications of the presentation. -/
-theorem realization_derealization_target_hom :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.realization_derealization_target_hom :
     (P.derealization.realization C hS P.containsObjects P.containsArrows
         P.containsPairs).target.hom =
       P.arrowsIso.inv ≫ G.target.hom ≫ P.objectsIso.hom :=
@@ -344,7 +344,7 @@ It is the composition of the groupoid scheme the presentation de-realizes, read 
 fibre product through `AlgebraicGeometry.Space.yonedaSchemePullbackIso` — the de-realized
 composition rather than the composition of the groupoid object underlying it, which is
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.derealization_comp`. -/
-theorem realization_derealization_comp_hom :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.realization_derealization_comp_hom :
     (P.derealization.realization C hS P.containsObjects P.containsArrows
         P.containsPairs).comp.hom =
       (yonedaSchemePullbackIso C hS P.containsArrows P.containsArrows P.containsObjects
@@ -358,7 +358,7 @@ theorem realization_derealization_comp_hom :
 
 /-- The identification of the arrow space carries the source of the groupoid to the source of the
 de-realization, read on presheaves. -/
-theorem arrowsIso_hom_comp_yoneda_source :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.arrowsIso_hom_comp_yoneda_source :
     P.arrowsIso.hom ≫
         yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.source) =
       G.source.hom ≫ P.objectsIso.hom := by
@@ -366,7 +366,7 @@ theorem arrowsIso_hom_comp_yoneda_source :
 
 /-- The identification of the arrow space carries the target of the groupoid to the target of the
 de-realization, read on presheaves. -/
-theorem arrowsIso_hom_comp_yoneda_target :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.arrowsIso_hom_comp_yoneda_target :
     P.arrowsIso.hom ≫
         yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.target) =
       G.target.hom ≫ P.objectsIso.hom := by
@@ -376,11 +376,11 @@ theorem arrowsIso_hom_comp_yoneda_target :
 composable pairs with the presheaf fibre product.**  The de-realized composition was built by
 pre-composing with the inverse of that identification, so what is left is the comparison of
 fibre products followed by the composition of the groupoid itself. -/
-theorem yonedaSchemePullbackIso_hom_comp_yoneda_comp :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.yonedaSchemePullbackIso_hom_comp_yoneda_comp :
     (yonedaSchemePullbackIso C hS P.containsArrows P.containsArrows P.containsObjects
           P.source P.target P.containsPairs).hom ≫
         yoneda.map (schemeSiteMap C hS P.containsPairs P.containsArrows P.comp) =
-      P.pairComparison ≫ compOnPairs G ≫ P.arrowsIso.hom := by
+      P.pairComparison ≫ Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.compOnPairs G ≫ P.arrowsIso.hom := by
   rw [P.yoneda_comp, Iso.hom_inv_id_assoc]
 
 /-- **A generalized composable pair of the de-realization whose two projections are known is
@@ -388,7 +388,7 @@ composed by composing those projections in the groupoid itself.**  The compariso
 products carries the pair to the pair of its projections read through the inverse of the
 identification of the arrow space, so
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.comp_app_pair` applies. -/
-theorem yoneda_comp_app_of_projections (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.yoneda_comp_app_of_projections (T : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (q : (pullback (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.source))
       (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.target))).obj T)
     (a b : G.arrows.obj.obj T)
@@ -406,7 +406,7 @@ theorem yoneda_comp_app_of_projections (T : (BigFppfOver C S hS)ᵒᵖ)
           yoneda.map (schemeSiteMap C hS P.containsPairs P.containsArrows P.comp)).app T q =
       P.arrowsIso.hom.app T (G.toGroupoidInFunctors.compose T a b h) := by
   rw [P.yonedaSchemePullbackIso_hom_comp_yoneda_comp]
-  refine congrArg (P.arrowsIso.hom.app T) (comp_app_pair G P.pairComparison T q a b ?_ ?_ h)
+  refine congrArg (P.arrowsIso.hom.app T) (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.comp_app_pair G P.pairComparison T q a b ?_ ?_ h)
   · have hc : (pullback.fst G.source.hom G.target.hom).app T (P.pairComparison.app T q) =
         P.arrowsIso.inv.app T ((pullback.fst
           (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.source))
@@ -425,7 +425,7 @@ theorem yoneda_comp_app_of_projections (T : (BigFppfOver C S hS)ᵒᵖ)
 /-- **The identification of the arrow space carries the composition of the groupoid to the
 composition of the realization of the de-realization.**  This is the one clause of the comparison
 with content. -/
-theorem arrowsIso_hom_realization_compose (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.arrowsIso_hom_realization_compose (T : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : G.arrows.obj.obj T) (h : G.source.hom.app T a = G.target.hom.app T b)
     (h' : (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.source)).app T
         (P.arrowsIso.hom.app T a) =
@@ -437,7 +437,7 @@ theorem arrowsIso_hom_realization_compose (T : (BigFppfOver C S hS)ᵒᵖ)
       P.arrowsIso.hom.app T (G.toGroupoidInFunctors.compose T a b h) :=
   Eq.trans
     (congrArg (fun m => m.app T
-        ((composableToPullback
+        ((Stacks.AlgebraicGeometry.composableToPullback
             (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.source))
             (yoneda.map (schemeSiteMap C hS P.containsArrows P.containsObjects P.target))).app T
           ⟨(P.arrowsIso.hom.app T a, P.arrowsIso.hom.app T b), h'⟩))
@@ -450,9 +450,9 @@ end Dictionary
 
 section Comparison
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {G : GroupoidInAlgebraicSpaces C S hS (Space.terminalSpace C S hS)}
-  (P : SchemePresentation G)
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS (terminalSpace C S hS)}
+  (P : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation G)
   (hU : C.Contains P.derealization.objects.left)
   (hR : C.Contains P.derealization.arrows.left)
   (hP : C.Contains (pullback P.derealization.source P.derealization.target).left)
@@ -461,8 +461,8 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 realization of its de-realization.**  Its maps on the object and on the arrow space are the two
 identifications the presentation carries; being a morphism over the base is no condition, the
 base being the terminal algebraic space of the site over `S`. -/
-noncomputable def realizationHom : Hom G (P.derealization.realization C hS hU hR hP) :=
-  Hom.mk' P.objectsIso.hom P.arrowsIso.hom
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.realizationHom : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom G (P.derealization.realization C hS hU hR hP) :=
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.mk' P.objectsIso.hom P.arrowsIso.hom
     (fun T a => congrArg (fun m => m.app T a) P.arrowsIso_hom_comp_yoneda_source)
     (fun T a => congrArg (fun m => m.app T a) P.arrowsIso_hom_comp_yoneda_target)
     (fun T a b h => P.arrowsIso_hom_realization_compose T a b h _)
@@ -476,8 +476,8 @@ realization of its de-realization.**  This is the precise sense — missing unti
 inverse.  Only the forward morphism has to be built:
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.Iso.mk'` reconstructs the backward one from the
 inverses of the two identifications. -/
-noncomputable def realizationIso : Iso G (P.derealization.realization C hS hU hR hP) :=
-  Iso.mk' (P.realizationHom hU hR hP) P.objectsIso.inv P.arrowsIso.inv
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.realizationIso : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Iso G (P.derealization.realization C hS hU hR hP) :=
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Iso.mk' (P.realizationHom hU hR hP) P.objectsIso.inv P.arrowsIso.inv
     P.objectsIso.hom_inv_id P.objectsIso.inv_hom_id
     P.arrowsIso.hom_inv_id P.arrowsIso.inv_hom_id
 
@@ -487,21 +487,21 @@ end SchemePresentation
 
 section Representable
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 
 /-- **A groupoid in algebraic spaces whose object and arrow spaces are representable is
 isomorphic to the realization of its de-realization.**  No datum beyond representability of the
 two structure spaces is needed: the presentation is the one representability supplies, and the
 isomorphism on each space is the identification of that space with the presheaf its chosen
 representing scheme represents. -/
-noncomputable def realizationIso
-    (G : GroupoidInAlgebraicSpaces C S hS (Space.terminalSpace C S hS))
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.realizationIso
+    (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS (terminalSpace C S hS))
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable]
-    (hU : C.Contains (derealization G).objects.left)
-    (hR : C.Contains (derealization G).arrows.left)
-    (hP : C.Contains (pullback (derealization G).source (derealization G).target).left) :
-    Iso G ((derealization G).realization C hS hU hR hP) :=
-  (SchemePresentation.ofIsRepresentable G).realizationIso hU hR hP
+    (hU : C.Contains (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.derealization G).objects.left)
+    (hR : C.Contains (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.derealization G).arrows.left)
+    (hP : C.Contains (pullback (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.derealization G).source (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.derealization G).target).left) :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Iso G ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.derealization G).realization C hS hU hR hP) :=
+  (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.SchemePresentation.ofIsRepresentable G).realizationIso hU hR hP
 
 end Representable
 

@@ -37,20 +37,23 @@ confused with the regularity of a *scheme*.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks Project, Tag 07R7, part (1).** Regularity of a scheme morphism at a point. -/
 @[stacks 07R7 "part (1)", ega "IV 6.8.1"]
-public abbrev IsRegularAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
+public abbrev IsRegularAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
   IsFlatAt f.toLRSHom.toShHom x ∧
     IsGeometricallyRegularAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)
 
 /-- **Stacks Project, Tag 07R7, part (2).** Regularity at every source point. -/
 @[stacks 07R7 "part (2)", ega "IV 6.8.1"]
-public abbrev IsRegular {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop := ∀ x : X, IsRegularAt f x
+public abbrev IsRegular {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop := ∀ x : X, IsRegularAt f x
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

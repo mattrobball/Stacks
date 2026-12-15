@@ -44,6 +44,7 @@ along `q` computes the canonical connection of [Stacks, Tag 07J6] at `T_e`:
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,8 +54,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -94,7 +95,7 @@ end EnvelopeProduct
 
 section FirstOrderInr
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 variable (T : DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y)
   (W : (TopologicalSpace.Opens ↑T.scheme)ᵒᵖ)
@@ -113,11 +114,11 @@ theorem firstOrderThickeningDividedPowers_dpow_add_two_inr (k : ℕ)
       0 := by
   refine (firstOrderThickeningDividedPowers_dpow_succ T Y f W (k + 1)
     (firstOrderThickeningInr_mem T Y f W ω)).trans ?_
-  have hfst : sqZeroExtFst (firstOrderThickeningInr T Y f W ω) = 0 := rfl
-  refine sqZeroExt_ext ?_ ?_
-  · rw [sqZeroExtFst_mk, hfst]
+  have hfst : PresheafOfModules.sqZeroExtFst (firstOrderThickeningInr T Y f W ω) = 0 := rfl
+  refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+  · rw [PresheafOfModules.sqZeroExtFst_mk, hfst]
     exact DividedPowers.dpow_eval_zero _ (by omega)
-  · rw [sqZeroExtSnd_mk, hfst, DividedPowers.dpow_eval_zero _ (by omega), zero_smul]
+  · rw [PresheafOfModules.sqZeroExtSnd_mk, hfst, DividedPowers.dpow_eval_zero _ (by omega), zero_smul]
     rfl
 
 end FirstOrderInr
@@ -557,3 +558,5 @@ end Connection
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

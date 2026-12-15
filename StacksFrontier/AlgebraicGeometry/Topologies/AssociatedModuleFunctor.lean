@@ -117,10 +117,10 @@ Both sides are instances of `Stacks.Sites.topUnitMap`, so the statement reduces 
 naturality in the module of the comparison morphism `g.left⁺ (Y.hom⁺ F) ⟶ X.hom⁺ F`, which is
 the naturality of the composition isomorphism for pullbacks and of the congruence isomorphism
 for the triangle `CategoryTheory.Over.w g`. -/
-public theorem pullbackSectionsMap_naturality {S : Scheme.{u}} {F G : S.Modules} (φ : F ⟶ G)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsMap_naturality {S : Scheme.{u}} {F G : S.Modules} (φ : F ⟶ G)
     {X Y : Over S} (g : X ⟶ Y) :
-    pullbackSectionsMap F g ≫ ((Scheme.Modules.pullback X.hom).map φ).app ⊤ =
-      ((Scheme.Modules.pullback Y.hom).map φ).app ⊤ ≫ pullbackSectionsMap G g := by
+    Stacks.AlgebraicGeometry.pullbackSectionsMap F g ≫ ((Scheme.Modules.pullback X.hom).map φ).app ⊤ =
+      ((Scheme.Modules.pullback Y.hom).map φ).app ⊤ ≫ Stacks.AlgebraicGeometry.pullbackSectionsMap G g := by
   have hα : (Scheme.Modules.pullback g.left).map ((Scheme.Modules.pullback Y.hom).map φ) ≫
       ((Scheme.Modules.pullbackComp g.left Y.hom).hom.app G ≫
         (Scheme.Modules.pullbackCongr (Over.w g)).hom.app G) =
@@ -140,12 +140,12 @@ public theorem pullbackSectionsMap_naturality {S : Scheme.{u}} {F G : S.Modules}
 /-- **Tag 03DS as a functor in the module.**  A module on `S` is sent to the abelian presheaf
 of global sections of its pullbacks to the schemes over `S`, and a morphism of modules to the
 induced maps on those global sections. -/
-public noncomputable def pullbackSectionsFunctor (S : Scheme.{u}) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.pullbackSectionsFunctor (S : Scheme.{u}) :
     S.Modules ⥤ ((Over S)ᵒᵖ ⥤ AddCommGrpCat.{u}) where
-  obj F := (quasiCoherentPresheafConstruction S F).functor
+  obj F := (Stacks.AlgebraicGeometry.quasiCoherentPresheafConstruction S F).functor
   map {F G} φ :=
     { app := fun T => ((Scheme.Modules.pullback T.unop.hom).map φ).app ⊤
-      naturality := fun _ _ g => pullbackSectionsMap_naturality φ g.unop }
+      naturality := fun _ _ g => Stacks.AlgebraicGeometry.pullbackSectionsMap_naturality φ g.unop }
   map_id F := by
     ext T x
     simp
@@ -157,23 +157,23 @@ public noncomputable def pullbackSectionsFunctor (S : Scheme.{u}) :
 
 /-- On a quasi-coherent module the functor of Tag 03DS is the presheaf of Tag 03DS. -/
 @[simp]
-public theorem pullbackSectionsFunctor_obj (S : Scheme.{u}) (F : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsFunctor_obj (S : Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] :
-    (pullbackSectionsFunctor S).obj F = quasiCoherentPresheafFunctor S F := rfl
+    (Stacks.AlgebraicGeometry.pullbackSectionsFunctor S).obj F = Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor S F := rfl
 
 /-- The map of pullback-sections presheaves induced by a morphism of modules is the map on
 global sections of its pullback. -/
 @[simp]
-public theorem pullbackSectionsFunctor_map_app {S : Scheme.{u}} {F G : S.Modules} (φ : F ⟶ G)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsFunctor_map_app {S : Scheme.{u}} {F G : S.Modules} (φ : F ⟶ G)
     (T : (Over S)ᵒᵖ) :
-    ((pullbackSectionsFunctor S).map φ).app T =
+    ((Stacks.AlgebraicGeometry.pullbackSectionsFunctor S).map φ).app T =
       ((Scheme.Modules.pullback T.unop.hom).map φ).app ⊤ := rfl
 
 end AlgebraicGeometry
 
 namespace Stacks.Sites
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S)
 variable {F G H : S.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [H.IsQuasicoherent]
@@ -184,7 +184,7 @@ variable {F G H : S.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [H.IsQuasic
 on `S`: the functor of Tag 03DS applied to the morphism, restricted along `toOver`. -/
 public noncomputable def associatedPresheafMap (φ : F ⟶ G) :
     associatedPresheaf S F toOver ⟶ associatedPresheaf S G toOver :=
-  Functor.whiskerLeft toOver.op ((pullbackSectionsFunctor S).map φ)
+  Functor.whiskerLeft toOver.op ((AlgebraicGeometry.pullbackSectionsFunctor S).map φ)
 
 /-- On an object of the site, `Stacks.Sites.associatedPresheafMap` is the map on global
 sections of the pullback of the morphism. -/
@@ -316,45 +316,45 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.BigEtaleOver
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor `F ↦ Fᵃ` on the big étale site, from Tag 03DT alone.**  Given the fpqc sheaf
 condition for the pullback-sections presheaf on the schemes over `S` — which is Tag 03DT — the
 associated module of a quasi-coherent module on `S` is a sheaf of modules over the big étale
 structure sheaf, functorially in the module. -/
-public noncomputable def associatedSheafFunctor
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctor
     (h03DT : ∀ (M : S.Modules) [M.IsQuasicoherent],
       Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-        (quasiCoherentPresheafFunctor S M ⋙ CategoryTheory.forget AddCommGrpCat)) :
+        (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor S M ⋙ CategoryTheory.forget AddCommGrpCat)) :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  Stacks.Sites.associatedSheafFunctor (C := BigEtaleOver B S hS) S (Over.post B.inclusion)
-    (topology B S hS) (structure_isSheaf B S hS)
-    fun M hM => @isSheaf_associatedPresheaf B S hS M hM (@h03DT M hM)
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigEtaleOver.structureSheaf B S hS) :=
+  Stacks.Sites.associatedSheafFunctor (C := Stacks.AlgebraicGeometry.BigEtaleOver B S hS) S (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) (Stacks.AlgebraicGeometry.BigEtaleOver.structure_isSheaf B S hS)
+    fun M hM => @Stacks.AlgebraicGeometry.BigEtaleOver.isSheaf_associatedPresheaf B S hS M hM (@h03DT M hM)
 
 end AlgebraicGeometry.BigEtaleOver
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor `F ↦ Fᵃ` on the small étale site, from Tag 03DT alone.**  The small étale
 counterpart of `AlgebraicGeometry.BigEtaleOver.associatedSheafFunctor`. -/
-public noncomputable def associatedSheafFunctor
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctor
     (h03DT : ∀ (M : S.Modules) [M.IsQuasicoherent],
       Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-        (quasiCoherentPresheafFunctor S M ⋙ CategoryTheory.forget AddCommGrpCat)) :
+        (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor S M ⋙ CategoryTheory.forget AddCommGrpCat)) :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  Stacks.Sites.associatedSheafFunctor S (inclusion B S hS ⋙ Over.post B.inclusion)
-    (topology B S hS) (structure_isSheaf B S hS)
-    fun M hM => @isSheaf_associatedPresheaf B S hS M hM (@h03DT M hM)
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) :=
+  Stacks.Sites.associatedSheafFunctor S (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.structure_isSheaf B S hS)
+    fun M hM => @Stacks.AlgebraicGeometry.SmallEtale.isSheaf_associatedPresheaf B S hS M hM (@h03DT M hM)
 
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor `F ↦ Fᵃ` on the big fppf site.**  The sheaf condition for the associated
 presheaf is taken as an argument here because *this file's* route from Tag 03DT, through
@@ -362,15 +362,15 @@ presheaf is taken as an argument here because *this file's* route from Tag 03DT,
 families of the site to be stable under base change, which they are not known to be.  It is not
 an open input: `AlgebraicGeometry.isSheaf_overAssociatedPresheaf` at `τ = fppf` proves it
 unconditionally, through continuity of `AlgebraicGeometry.overToSlice` instead. -/
-public noncomputable def associatedSheafFunctor
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctor
     (hM : ∀ (M : S.Modules) (_ : M.IsQuasicoherent),
-      Presheaf.IsSheaf (topology B S hS)
-        (Stacks.Sites.associatedPresheaf (C := BigFppfOver B S hS) S M
+      Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+        (Stacks.Sites.associatedPresheaf (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS) S M
           (Over.post B.inclusion))) :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  Stacks.Sites.associatedSheafFunctor (C := BigFppfOver B S hS) S (Over.post B.inclusion)
-    (topology B S hS) (structure_isSheaf B S hS) hM
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) :=
+  Stacks.Sites.associatedSheafFunctor (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS) S (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.structure_isSheaf B S hS) hM
 
 end AlgebraicGeometry.BigFppfOver
 

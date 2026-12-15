@@ -30,13 +30,15 @@ map `Stacks.CategoryTheory.BaseChange.map`.
   algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -195,7 +197,7 @@ theorem isIso_squareDerivedComparison_comp_iff (K : DerivedCategory (ModuleCat.{
     infer_instance
   · unfold cohomologyComparisonMap at h
     exact IsIso.of_isIso_comp_right _
-      (((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso n).hom.app K')
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')) n)).hom.app K')
 
 
 /-- `RingTheory.TorIndependence.isIso_squareDerivedComparison_comp_iff` for a commutative square
@@ -231,3 +233,4 @@ end Algebra
 end RingTheory.TorIndependence
 
 end
+end Stacks

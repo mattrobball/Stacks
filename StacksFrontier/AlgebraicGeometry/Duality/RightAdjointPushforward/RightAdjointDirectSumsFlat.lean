@@ -22,7 +22,7 @@ adjoint `a` commutes with direct sums: [Stacks, Tag 0E4I].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -41,8 +41,8 @@ theorem isCompactObject_quasiCoherentDerivedPushforward_of_flat
     (hpush : ∀ (K : quasiCoherentDerivedCategory X) (i : ℤ),
       ((DerivedCategory.homologyFunctor Y.Modules i).obj
         ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
-    (E : quasiCoherentDerivedCategory X) (hE : IsCompactObject.{u} E) :
-    IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E) :=
+    (E : quasiCoherentDerivedCategory X) (hE : CategoryTheory.IsCompactObject.{u} E) :
+    CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E) :=
   isCompactObject_of_isPerfect _ (isPerfect_derivedPushforward_of_isCompactObject_of_flat f E hE)
 
 /-- Let `Y` be a quasi-compact and quasi-separated scheme, let `f : X ⟶ Y` be proper, flat and of

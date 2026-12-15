@@ -415,9 +415,9 @@ theorem ext_one_powQuot_map_eq_zero {f : ℕ} (hf : f + (1 + S.d) * c = n) (hq :
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⧸ I ^ n)) 0).obj K))
     (hann : ∀ (N : ModuleCat.{u} (A ⧸ I ^ n)), Module.Finite (A ⧸ I ^ n) N →
       ∀ a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c),
-      ∀ ξ : DerivedCategory.Ext K
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (A ⧸ I ^ n)) 0).obj N) 1, a • ξ = 0)
-    (ξ : DerivedCategory.Ext K
+    (ξ : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (A ⧸ I ^ n)) 0).obj (powQuotObj I n n)) 1) :
     ξ ≫ (CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{u} (A ⧸ I ^ n))) (1 : ℤ)).map
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (A ⧸ I ^ n)) 0).map

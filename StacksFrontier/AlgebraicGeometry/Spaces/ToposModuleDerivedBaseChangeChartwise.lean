@@ -95,6 +95,7 @@ a reduction and not the theorem.
 * [Stacks Project, Tag 03MO](https://stacks.math.columbia.edu/tag/03MO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -104,11 +105,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
@@ -131,7 +133,7 @@ private theorem isIso_second_of_isIso_comp_four {C : Type*} [Category C] {W X Y 
 
 section Paste
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y) (g' : X' ⟶ X) (h : Y'' ⟶ Y') (g'' : X'' ⟶ X')
     [PreservesFiniteLimits (modulePullback B S hS g)]
@@ -177,7 +179,7 @@ end Paste
 
 section Chartwise
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Exactness of the inverse image of `𝒪`-modules along the structure morphism of an étale chart,
 in the form the pasting law asks for.  An étale morphism is flat and the inverse image along a
@@ -248,3 +250,4 @@ end Chartwise
 end AlgebraicGeometry.Space
 
 end
+end Stacks

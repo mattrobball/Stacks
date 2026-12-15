@@ -40,9 +40,10 @@ in the affine coordinates with the endomorphism attached to `μ`.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace HomogeneousLocalization
+open _root_.AlgebraicGeometry CategoryTheory Limits TopologicalSpace HomogeneousLocalization
 
 universe u
 
@@ -175,3 +176,4 @@ public theorem apply_chartCoord_mul {w₀ : W} (χ : chartRing k W w₀ →ₐ[k
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

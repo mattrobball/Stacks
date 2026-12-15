@@ -180,9 +180,10 @@ not mention the tensor product at all.
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
@@ -293,16 +294,16 @@ theorem exists_etale_tensorProduct_chart
                 (∀ c : Γ(W, UW), e ((W.presheaf.germ UW w hw).hom c) =
                     algebraMap Γ(W, UW)
                       (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal) c) ∧
-                  (∀ a : Γ(X, UX), e (F.stalkHomAt hx ((X.presheaf.germ UX x hxU).hom a)) =
+                  (∀ a : Γ(X, UX), e ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hx ((X.presheaf.germ UX x hxU).hom a))) =
                     algebraMap Γ(W, UW)
                       (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal)
                       ((F.appLE UX UW hWX).hom a)) := by
   have hUZ : IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
-    isAffineOpen_preimage_pullback_fst_of_closedPoint_mem g b hWT ht hVY hVYW
+    AlgebraicGeometry.isAffineOpen_preimage_pullback_fst_of_closedPoint_mem g b hWT ht hVY hVYW
   have hzU : yσ ∈ pullback.fst g b ⁻¹ᵁ VY := hy
   -- The identification of the chart ring with the tensor product, with its two legs.
   obtain ⟨χ, hχl, hχr⟩ :=
-    exists_ringEquiv_tensorProduct_sections_pullback_fst g b hWT ht hVY hVYW hΛ hB
+    AlgebraicGeometry.exists_ringEquiv_tensorProduct_sections_pullback_fst g b hWT ht hVY hVYW hΛ hB
   -- Step two, on that chart.
   obtain ⟨UW, hUW, hw, hWZ, hWX, hetale, hcomap, hbij, e, hge, -, hFa⟩ :=
     exists_isAffineOpen_etale_appLE p F w hz hx hres hUZ hzU hxU
@@ -373,7 +374,7 @@ theorem exists_etale_tensorProduct_chart_comm
                 (∀ c : Γ(W, UW), e ((W.presheaf.germ UW w hw).hom c) =
                     algebraMap Γ(W, UW)
                       (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal) c) ∧
-                  (∀ a : Γ(X, UX), e (F.stalkHomAt hx ((X.presheaf.germ UX x hxU).hom a)) =
+                  (∀ a : Γ(X, UX), e ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hx ((X.presheaf.germ UX x hxU).hom a))) =
                     algebraMap Γ(W, UW)
                       (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal)
                       ((F.appLE UX UW hWX).hom a)) := by
@@ -396,3 +397,4 @@ theorem exists_etale_tensorProduct_chart_comm
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

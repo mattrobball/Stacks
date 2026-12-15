@@ -84,7 +84,7 @@ open AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u v' u' w'
 
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.AlgebraicGeometry.ProjAndSpec
@@ -183,10 +183,10 @@ direct sums sending the `m`-th summand to the `p m`-th one by `b m`, then multip
 `𝓕_U` becomes the morphism sending `𝓕(m)` to `𝓕(p m)` by `𝓕 ⊗ b m`. -/
 theorem puncturedConePushforwardPullbackCoproductIso_hom_smul
     (F : (AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent]
-    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m)
-    (a : A) (p : ℤ → ℤ) (b : ∀ m, twistingSheaf 𝒜 m ⟶ twistingSheaf 𝒜 (p m))
-    (φ : ∀ m, twistingSheaf 𝒜 m ⟶ puncturedConeStructurePushforward c)
-    (hι : ∀ m, Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫ h0.inv = φ m)
+    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)
+    (a : A) (p : ℤ → ℤ) (b : ∀ m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (p m))
+    (φ : ∀ m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ puncturedConeStructurePushforward c)
+    (hι : ∀ m, Sigma.ι (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) m ≫ h0.inv = φ m)
     (hφ : ∀ m, φ m ≫ (Scheme.Modules.pushforward (puncturedConeProj c)).map
           ((puncturedConeSmul c a).asHom.app
             (SheafOfModules.unit (openUInL c).toScheme.ringCatSheaf)) = b m ≫ φ (p m)) :
@@ -227,11 +227,11 @@ in the category of `𝒪_P`-modules. -/
 theorem derivedPushforwardPuncturedConeIso_hom_comp_proj [CompactSpace (AlgebraicGeometry.Proj 𝒜)]
     {F G : (AlgebraicGeometry.Proj 𝒜).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : (Scheme.Modules.pushforward (puncturedConeProj c)).obj
-        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m)
+        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)
     (hG : (Scheme.Modules.pushforward (puncturedConeProj c)).obj
-        (puncturedConePullback c G) ≅ ∐ fun m : ℤ => twistSheafOfModules 𝒜 G m)
+        (puncturedConePullback c G) ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G m)
     (α : puncturedConePullback c F ⟶ puncturedConePullback c G) (p : ℤ → ℤ)
-    (b : ∀ m, twistSheafOfModules 𝒜 F m ⟶ twistSheafOfModules 𝒜 G (p m))
+    (b : ∀ m, ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m ⟶ ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G (p m))
     (h : (Scheme.Modules.pushforward (puncturedConeProj c)).map α ≫ hG.hom =
       hF.hom ≫ Sigma.map' (C := (AlgebraicGeometry.Proj 𝒜).Modules) p b) :
     (derivedPushforward (puncturedConeProj c ≫ AlgebraicGeometry.Proj.toSpecZero 𝒜)).map
@@ -251,10 +251,10 @@ theorem derivedPushforwardPuncturedConeIso_hom_comp_proj [CompactSpace (Algebrai
 theorem derivedPushforwardPuncturedConeIsoOfStructureIso_hom_smul
     [CompactSpace (AlgebraicGeometry.Proj 𝒜)]
     (F : (AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent]
-    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m)
-    (a : A) (p : ℤ → ℤ) (b : ∀ m, twistingSheaf 𝒜 m ⟶ twistingSheaf 𝒜 (p m))
-    (φ : ∀ m, twistingSheaf 𝒜 m ⟶ puncturedConeStructurePushforward c)
-    (hι : ∀ m, Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫ h0.inv = φ m)
+    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)
+    (a : A) (p : ℤ → ℤ) (b : ∀ m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (p m))
+    (φ : ∀ m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ puncturedConeStructurePushforward c)
+    (hι : ∀ m, Sigma.ι (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) m ≫ h0.inv = φ m)
     (hφ : ∀ m, φ m ≫ (Scheme.Modules.pushforward (puncturedConeProj c)).map
           ((puncturedConeSmul c a).asHom.app
             (SheafOfModules.unit (openUInL c).toScheme.ringCatSheaf)) = b m ≫ φ (p m)) :
@@ -368,11 +368,11 @@ private theorem localizedModule_map_mulLeft {P : Submonoid A} (a : A) (z : Local
 /-- The comparison map `(B[1/σ f · ψ f])₀ → A[1/f]` sends the degree-zero fraction `σ a / 1` to
 `a / 1`. -/
 theorem puncturedToLocalization_fromZeroRingHom_sigma (a : A) :
-    puncturedToLocalization 𝒜 (f := f) (HomogeneousLocalization.fromZeroRingHom (grading 𝒜)
+    puncturedToLocalization 𝒜 (f := f) (HomogeneousLocalization.fromZeroRingHom (Truncation.grading 𝒜)
       (Submonoid.powers (sigmaMulPsi 𝒜 f)) (sigma 𝒜 a)) = Localization.mk a 1 := by
   rw [puncturedToLocalization, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply]
   change Localization.awayLift _ _ _
-      (Localization.mk ((sigma 𝒜 a : grading 𝒜 0) : TruncationRing 𝒜) 1) = _
+      (Localization.mk ((sigma 𝒜 a : Truncation.grading 𝒜 0) : TruncationRing 𝒜) 1) = _
   rw [Localization.mk_one_eq_algebraMap, IsLocalization.Away.lift_eq, RingHom.comp_apply,
     forgetDegree_coe_sigma, Localization.mk_one_eq_algebraMap]
 
@@ -380,16 +380,16 @@ theorem puncturedToLocalization_fromZeroRingHom_sigma (a : A) :
 multiplication by `σ a / 1`**, over a standard open `D₊(f)`. -/
 theorem puncturedConeTwistAwayHom_twistMulLeftInt (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) {k : ℕ}
     (a : A) (ha : a ∈ 𝒜 k) (m : ℤ)
-    (y : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     puncturedConeTwistAwayHom 𝒜 ((k : ℤ) + m) d hf hd
-        ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y) =
-      HomogeneousLocalization.fromZeroRingHom (grading 𝒜) (Submonoid.powers (sigmaMulPsi 𝒜 f))
+        ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y) =
+      HomogeneousLocalization.fromZeroRingHom (Truncation.grading 𝒜) (Submonoid.powers (sigmaMulPsi 𝒜 f))
           (sigma 𝒜 a) * puncturedConeTwistAwayHom 𝒜 m d hf hd y := by
   refine puncturedToLocalization_injective 𝒜 d hf ?_
   have h1 := puncturedToLocalization_puncturedGradingEquivSectionsTwist_symm 𝒜 d hf hd
-    ((k : ℤ) + m) ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
+    ((k : ℤ) + m) ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
   have h2 := puncturedToLocalization_puncturedGradingEquivSectionsTwist_symm 𝒜 d hf hd m y
-  have h3 := twistMulLeftInt_standardOpen 𝒜 ⟨a, ha⟩ m hf hd y
+  have h3 := ProjectiveSpectrum.Proj.twistMulLeftInt_standardOpen 𝒜 ⟨a, ha⟩ m hf hd y
   rw [map_mul, puncturedToLocalization_fromZeroRingHom_sigma]
   exact h1.trans (h3.trans ((localizedModule_map_mulLeft a _).trans (congrArg _ h2.symm)))
 
@@ -398,42 +398,42 @@ the degree-zero fraction `σ a / 1` of `(B[1/σ f · ψ f])₀`, as ring maps ou
 theorem puncturedConeFunction_restrict (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ ((openUInL 𝒜).ι ≫ toSpecA 𝒜).appTop ≫
         (openUInL 𝒜).toScheme.presheaf.map
-          (homOfLE (le_top : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ
+          (homOfLE (le_top : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ
             AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤ ⊤)).op =
       CommRingCat.ofHom (sigma 𝒜).toRingHom ≫
-        CommRingCat.ofHom (HomogeneousLocalization.fromZeroRingHom (grading 𝒜)
+        CommRingCat.ofHom (HomogeneousLocalization.fromZeroRingHom (Truncation.grading 𝒜)
           (Submonoid.powers (sigmaMulPsi 𝒜 f))) ≫
-        AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f) ≫
+        AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) ≫
         puncturedChartRestrict 𝒜 d hf hd := by
-  have hg : sigmaMulPsi 𝒜 f ∈ grading 𝒜 d := sigmaMulPsi_mem_grading 𝒜 d hf
+  have hg : sigmaMulPsi 𝒜 f ∈ Truncation.grading 𝒜 d := sigmaMulPsi_mem_grading 𝒜 d hf
   have e1 := Scheme.Hom.appLE_comp_appLE (openUInL 𝒜).ι (toSpecA 𝒜) ⊤
-    (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
-    (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+    (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
+    (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
     (Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.le_preimage_top _ _)
     (puncturedPi_preimage_basicOpen 𝒜 d hf hd).le
-  have e2 := Scheme.Hom.appLE_comp_appLE (AlgebraicGeometry.Proj.toSpecZero (grading 𝒜))
+  have e2 := Scheme.Hom.appLE_comp_appLE (AlgebraicGeometry.Proj.toSpecZero (Truncation.grading 𝒜))
     (Spec.map (CommRingCat.ofHom (sigma 𝒜).toRingHom)) ⊤ ⊤
-    (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f)) (by simp)
+    (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)) (by simp)
     (Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.le_preimage_top _ _)
   have e3 : (Spec.map (CommRingCat.ofHom (sigma 𝒜).toRingHom)).appLE ⊤ ⊤ (by simp) =
       (Spec.map (CommRingCat.ofHom (sigma 𝒜).toRingHom)).appTop :=
     Scheme.Hom.appLE_eq_app _
   have e4 := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (sigma 𝒜).toRingHom)
   have e5 := Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.toSpecZero_appLE
-    (grading 𝒜) hg hd
-  have e2' : (toSpecA 𝒜).appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
+    (Truncation.grading 𝒜) hg hd
+  have e2' : (toSpecA 𝒜).appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
       (Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.le_preimage_top _ _) =
       (Spec.map (CommRingCat.ofHom (sigma 𝒜).toRingHom)).appLE ⊤ ⊤ (by simp) ≫
-        (AlgebraicGeometry.Proj.toSpecZero (grading 𝒜)).appLE ⊤
-          (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
+        (AlgebraicGeometry.Proj.toSpecZero (Truncation.grading 𝒜)).appLE ⊤
+          (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
           (Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.le_preimage_top _ _) :=
     e2.symm
   have e0 : ((openUInL 𝒜).ι ≫ toSpecA 𝒜).appTop ≫
       (openUInL 𝒜).toScheme.presheaf.map
-        (homOfLE (le_top : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ
+        (homOfLE (le_top : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ
           AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤ ⊤)).op =
       ((openUInL 𝒜).ι ≫ toSpecA 𝒜).appLE ⊤
-        (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+        (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
         (Stacks.AlgebraicGeometry.ProjTripleStructureMorphism.le_preimage_top _ _) := rfl
   rw [e0, ← e1, e2', e3]
   simp only [Category.assoc]
@@ -444,21 +444,21 @@ theorem puncturedConeFunction_restrict (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d
 homogeneous `a ∈ A_k` to multiplication by the function of `a`.** -/
 theorem puncturedTwistHom_twistMulLeftInt_positiveBasicOpen (p : PositiveElem 𝒜) {k : ℕ}
     (a : A) (ha : a ∈ 𝒜 k) (m : ℤ)
-    (y : (twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p))) :
+    (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p))) :
     (show puncturedConeSections 𝒜 (positiveBasicOpen 𝒜 p) from
         (puncturedTwistHom 𝒜 ((k : ℤ) + m)).val.app (op (positiveBasicOpen 𝒜 p))
-          ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)) =
+          ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)) =
       (show puncturedConeSections 𝒜 (positiveBasicOpen 𝒜 p) from
           (openUInL 𝒜).toScheme.presheaf.map (homOfLE le_top).op
             (puncturedConeFunction (truncationConeData 𝒜) a)) *
         (show puncturedConeSections 𝒜 (positiveBasicOpen 𝒜 p) from
           (puncturedTwistHom 𝒜 m).val.app (op (positiveBasicOpen 𝒜 p)) y) := by
   have hA := ConcreteCategory.congr_hom (puncturedTwistHom_app 𝒜 ((k : ℤ) + m) p)
-    ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
+    ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
   have hB := ConcreteCategory.congr_hom (puncturedTwistHom_app 𝒜 m p) y
   have hC := puncturedConeTwistApp_apply 𝒜 ((k : ℤ) + m) (Classical.choose p.property)
     (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1
-    ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
+    ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
   have hD := puncturedConeTwistApp_apply 𝒜 m (Classical.choose p.property)
     (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1 y
   have hE := puncturedConeTwistAwayHom_twistMulLeftInt 𝒜 (Classical.choose p.property)
@@ -467,41 +467,41 @@ theorem puncturedTwistHom_twistMulLeftInt_positiveBasicOpen (p : PositiveElem �
       ConcreteCategory.congr_hom (puncturedConeFunction_restrict 𝒜 (Classical.choose p.property)
     (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1) a
   simp only [CategoryTheory.comp_apply] at hF
-  have hM : ∀ X Z : HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 p.val),
+  have hM : ∀ X Z : HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 p.val),
       (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
           (Classical.choose_spec p.property).1).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom (X * Z)) =
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom (X * Z)) =
       (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
           (Classical.choose_spec p.property).1).hom
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom X) *
+          ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom X) *
         (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
           (Classical.choose_spec p.property).1).hom
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom Z) := by
+          ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom Z) := by
     intro X Z
     rw [map_mul, map_mul]
   exact hA.trans (hC.trans ((congrArg (fun z =>
       (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
           (Classical.choose_spec p.property).1).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom z)) hE).trans
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom z)) hE).trans
     ((hM _ _).trans (congrArg₂ (· * ·) hF.symm (hD.symm.trans hB.symm)))))
 
 /-- **The punctured degreewise inclusion carries multiplication by a homogeneous `a ∈ A_k` to
 multiplication by the function of `a`**, over every open of `P`. -/
 theorem puncturedTwistHom_twistMulLeftInt_app {k : ℕ} (a : A) (ha : a ∈ 𝒜 k) (m : ℤ)
-    (V : Opens (ProjectiveSpectrum.top 𝒜)) (y : (twistingSheaf 𝒜 m).val.obj (op V)) :
+    (V : Opens (ProjectiveSpectrum.top 𝒜)) (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V)) :
     (show puncturedConeSections 𝒜 V from
         (puncturedTwistHom 𝒜 ((k : ℤ) + m)).val.app (op V)
-          ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)) =
+          ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)) =
       (show puncturedConeSections 𝒜 V from
           (openUInL 𝒜).toScheme.presheaf.map (homOfLE le_top).op
             (puncturedConeFunction (truncationConeData 𝒜) a)) *
         (show puncturedConeSections 𝒜 V from (puncturedTwistHom 𝒜 m).val.app (op V) y) := by
   refine Stacks.BasisRestriction.moduleSheafSection_ext_onBasis
-    (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)) (positiveBasicOpen 𝒜)
+    (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)) (positiveBasicOpen 𝒜)
     (isBasis_positiveBasicOpen 𝒜) _ _ fun p hle => ?_
   have h1 := PresheafOfModules.naturality_apply (puncturedTwistHom 𝒜 ((k : ℤ) + m)).val
-    (homOfLE hle).op ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
-  have h2 := PresheafOfModules.naturality_apply (twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val
+    (homOfLE hle).op ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
+  have h2 := PresheafOfModules.naturality_apply (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val
     (homOfLE hle).op y
   have h3 := PresheafOfModules.naturality_apply (puncturedTwistHom 𝒜 m).val (homOfLE hle).op y
   have h4 := puncturedPushforwardStructureSheaf_map_mul 𝒜 hle
@@ -509,11 +509,11 @@ theorem puncturedTwistHom_twistMulLeftInt_app {k : ℕ} (a : A) (ha : a ∈ 𝒜
       (puncturedConeFunction (truncationConeData 𝒜) a))
     ((puncturedTwistHom 𝒜 m).val.app (op V) y)
   have h5 := ConcreteCategory.congr_hom ((openUInL 𝒜).toScheme.presheaf.map_comp
-    (homOfLE (le_top : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ V ≤ ⊤)).op
-    ((Opens.map ((openUInL 𝒜).ι ≫ pi 𝒜).base).map (homOfLE hle)).op).symm
+    (homOfLE (le_top : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ V ≤ ⊤)).op
+    ((Opens.map ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hle)).op).symm
     (puncturedConeFunction (truncationConeData 𝒜) a)
   have h6 := puncturedTwistHom_twistMulLeftInt_positiveBasicOpen 𝒜 p a ha m
-    ((twistingSheaf 𝒜 m).val.map (homOfLE hle).op y)
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE hle).op y)
   exact h1.symm.trans ((congrArg _ h2).trans (h6.trans
     ((congrArg₂ (fun x y : puncturedConeSections 𝒜 (positiveBasicOpen 𝒜 p) => x * y) h5 h3).trans
       h4.symm)))
@@ -526,36 +526,36 @@ theorem puncturedTwistHom_comp_smul {k : ℕ} (a : A) (ha : a ∈ 𝒜 k) (m : �
         (puncturedConeProj (truncationConeData 𝒜))).map
         ((puncturedConeSmul (truncationConeData 𝒜) a).asHom.app
           (SheafOfModules.unit (openUInL 𝒜).toScheme.ringCatSheaf)) =
-      twistMulLeftInt 𝒜 ⟨a, ha⟩ m ≫ puncturedTwistHom 𝒜 ((k : ℤ) + m) := by
+      ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m ≫ puncturedTwistHom 𝒜 ((k : ℤ) + m) := by
   ext V y
   exact (puncturedTwistHom_twistMulLeftInt_app 𝒜 a ha m V.unop y).symm
 
 /-- On the `m`-th summand, the inverse of `(π|_U)_*𝒪_U ≅ ⨁_m 𝒪_P(m)` is the punctured degreewise
 inclusion of `𝒪_P(m)`. -/
 theorem ι_puncturedConeStructureCoproductIso_inv (m : ℤ) :
-    Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫ (puncturedConeStructureCoproductIso 𝒜).inv =
+    Sigma.ι (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) m ≫ (puncturedConeStructureCoproductIso 𝒜).inv =
       puncturedTwistHom 𝒜 m := by
   have h' : puncturedTwistDirectSumHom 𝒜 =
-      Stacks.directSumDesc (fun m : ℤ => (twistingSheaf 𝒜 m).val)
+      Stacks.directSumDesc (fun m : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val)
         fun m => (puncturedTwistHom 𝒜 m).val := rfl
   rw [puncturedConeStructureCoproductIso_inv, h']
   exact Stacks.ι_sheafifyDirectSumIso_inv_comp_sheafifyHomOfPresheafHom
-    (fun m : ℤ => twistingSheaf 𝒜 m) (fun m => puncturedTwistHom 𝒜 m) m
+    (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) (fun m => puncturedTwistHom 𝒜 m) m
 
 /-- `ι_puncturedConeStructureCoproductIso_inv`, for the identification
 `puncturedConeStructurePushforwardCoproductIso` in the form the decomposition consumes. -/
 theorem ι_puncturedConeStructurePushforwardCoproductIso_inv (m : ℤ) :
-    Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫
+    Sigma.ι (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) m ≫
         (puncturedConeStructurePushforwardCoproductIso 𝒜).inv =
       puncturedTwistHom 𝒜 m := by
   -- The two sources of the identification agree only up to unfolding, which the kernel does
   -- slowly inside a composite; transport along an equation of objects instead.
   have key : ∀ (Y : (AlgebraicGeometry.Proj 𝒜).Modules)
-      (hY : Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜) = Y),
-      Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫
-          (Eq.rec (motive := fun Y _ => Y ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m)
+      (hY : Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) = Y),
+      Sigma.ι (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) m ≫
+          (Eq.rec (motive := fun Y _ => Y ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)
             (puncturedConeStructureCoproductIso 𝒜) hY).inv =
-        Eq.rec (motive := fun Y _ => twistingSheaf 𝒜 m ⟶ Y) (puncturedTwistHom 𝒜 m) hY := by
+        Eq.rec (motive := fun Y _ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ Y) (puncturedTwistHom 𝒜 m) hY := by
     rintro _ rfl
     exact ι_puncturedConeStructureCoproductIso_inv 𝒜 m
   exact key ((Scheme.Modules.pushforward (puncturedConeProj (truncationConeData 𝒜))).obj
@@ -598,10 +598,10 @@ theorem derivedPushforwardPuncturedConeIsoTruncation_hom_smul
             ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0).map
               (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
                 (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).obj F).map
-                (twistMulLeftInt 𝒜 ⟨a, ha⟩ m)))) :=
+                (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m)))) :=
   derivedPushforwardPuncturedConeIsoOfStructureIso_hom_smul (truncationConeData 𝒜) F
     (Stacks.AlgebraicGeometry.ProjConeTwist.puncturedConeStructurePushforwardCoproductIso 𝒜) a
-    (fun m : ℤ => (k : ℤ) + m) (fun m => twistMulLeftInt 𝒜 ⟨a, ha⟩ m)
+    (fun m : ℤ => (k : ℤ) + m) (fun m => ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜 ⟨a, ha⟩ m)
     (fun m => Stacks.AlgebraicGeometry.ProjConeTwist.puncturedTwistHom 𝒜 m)
     (Stacks.AlgebraicGeometry.ProjConeTwist.ι_puncturedConeStructurePushforwardCoproductIso_inv 𝒜)
     fun m => by
@@ -615,16 +615,16 @@ over the degrees `k` of its homogeneous components `a_k`, of the morphisms sendi
 `RΓ(P, 𝓕(m))` to `RΓ(P, 𝓕(k + m))` by multiplication `𝓕(m) ⟶ 𝓕(k + m)` by `a_k`. -/
 def twistSumSmul (F : (AlgebraicGeometry.Proj 𝒜).Modules) (a : A) :
     (∐ fun m : ℤ => (derivedPushforward (AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistSheafOfModules 𝒜 F m))) ⟶
+        ((DerivedCategory.singleFunctor _ 0).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m))) ⟶
       ∐ fun m : ℤ => (derivedPushforward (AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistSheafOfModules 𝒜 F m)) :=
+        ((DerivedCategory.singleFunctor _ 0).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
   ∑ k ∈ (DirectSum.decompose 𝒜 a).support,
     Sigma.map' (fun m : ℤ => (k : ℤ) + m) (fun m =>
       (derivedPushforward (AlgebraicGeometry.Proj.toSpecZero 𝒜)).map
         ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0).map
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).obj F).map
-            (twistMulLeftInt 𝒜
+            (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒜
               ⟨(DirectSum.decompose 𝒜 a k : A), (DirectSum.decompose 𝒜 a k).property⟩ m))))
 
 open Classical in

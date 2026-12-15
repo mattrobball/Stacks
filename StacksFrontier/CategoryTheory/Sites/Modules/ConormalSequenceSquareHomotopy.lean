@@ -85,7 +85,7 @@ variable {C : Type u} [Category.{v} C]
 
 section Sheaves
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable (J : GrothendieckTopology C) [HasWeakSheafify J CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -320,7 +320,7 @@ end Const
 
 section ConstSheaves
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable (J : GrothendieckTopology C) [HasWeakSheafify J CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

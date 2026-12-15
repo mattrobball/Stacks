@@ -36,6 +36,7 @@ complete local ring of dimension one.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0C3V "completion_properties" AdicCompletion.isLocalRing_of_fg
 add_to_sga "3 VIIB 0.1.1" "special case" AdicCompletion.isLocalRing_of_fg
 add_to_sga "3 X 4.0" "partial" AdicCompletion.isLocalRing_of_fg
@@ -47,8 +48,9 @@ add_to_stacks 0C1R "completed_local_ring" AdicCompletion.isAdicComplete_of_fg
 add_to_ega "0 7.2.12" "special case" AdicCompletion.isAdicComplete_of_fg
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
-open IsLocalRing
+open IsLocalRing _root_.IsLocalRing
 
 /-- The maximal-ideal-adic completion of a reduced Nagata local ring is reduced. -/
 @[stacks 0C3V "completion_properties", ega "IV 7.6.1" "more general"]
@@ -70,7 +72,7 @@ public theorem isNagataRing_adicCompletion_maximalIdeal
 public theorem ringKrullDim_adicCompletion_maximalIdeal
     {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
     ringKrullDim (AdicCompletion (maximalIdeal A) A) = ringKrullDim A :=
-  (_root_.ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm
+  (Stacks.ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm
 
 end IsLocalRing
 
@@ -78,3 +80,4 @@ add_to_stacks 0C1R "completed_local_ring"
   IsLocalRing.isReduced_adicCompletion_maximalIdeal_of_isNagataRing
 add_to_stacks 0C1R "completed_local_ring"
   IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal
+end Stacks

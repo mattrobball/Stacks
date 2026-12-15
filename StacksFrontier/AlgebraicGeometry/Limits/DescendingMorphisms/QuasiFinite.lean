@@ -43,13 +43,15 @@ quasi-separated and that `X₀` is quasi-separated.
 * [Stacks Project, Tag 01TD](https://stacks.math.columbia.edu/tag/01TD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A fibre of a morphism locally of finite type is a locally Noetherian scheme. -/
 private alias fiber_isLocallyNoetherian' := Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber
@@ -57,7 +59,7 @@ private alias fiber_isLocallyNoetherian' := Stacks.AlgebraicGeometry.isLocallyNo
 /-- A locally quasi-finite morphism locally of finite type has fibres of dimension at
 most zero. -/
 private lemma topologicalKrullDim_fiber_le_zero_of_locallyQuasiFinite
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [LocallyQuasiFinite f] (s : S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (s : S) :
     topologicalKrullDim (f.fiber s) ≤ (0 : WithBot ℕ∞) := by
   have hrel : RelativeDimension f 0 :=
     (locallyQuasiFinite_iff_relativeDimension_zero f).mp inferInstance
@@ -68,15 +70,15 @@ private lemma topologicalKrullDim_fiber_le_zero_of_locallyQuasiFinite
 /-- A morphism locally of finite type all of whose fibres have dimension at most zero is
 locally quasi-finite. -/
 private lemma locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ (0 : WithBot ℕ∞)) :
-    LocallyQuasiFinite f := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro s
   have : DiscreteTopology (f.fiber s) := by
     by_cases hs : Nonempty (f.fiber s)
     · have := fiber_isLocallyNoetherian' f s
-      have := IsLocallyArtinian.of_topologicalKrullDim_le_zero (h s)
+      have := AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (h s)
       infer_instance
     · have := not_nonempty_iff.mp hs
       infer_instance
@@ -89,36 +91,36 @@ change of `f₀` to the limit is quasi-finite, then the base change of `f₀` to
 quasi-finite. -/
 @[stacks 094M]
 theorem exists_quasiFinite_baseChange_of_quasiFinite_limitBaseChange
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
-    [LocallyOfFiniteType ((Over.pullback (c.π.app i₀)).map f₀).left]
-    [QuasiCompact ((Over.pullback (c.π.app i₀)).map f₀).left]
-    [LocallyQuasiFinite ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.LocallyOfFiniteType ((Over.pullback (c.π.app i₀)).map f₀).left]
+    [AlgebraicGeometry.QuasiCompact ((Over.pullback (c.π.app i₀)).map f₀).left]
+    [AlgebraicGeometry.LocallyQuasiFinite ((Over.pullback (c.π.app i₀)).map f₀).left] :
     ∃ (i : I) (g : i ⟶ i₀),
-      (LocallyOfFiniteType ((Over.pullback (D.map g)).map f₀).left ∧
-          QuasiCompact ((Over.pullback (D.map g)).map f₀).left) ∧
-        LocallyQuasiFinite ((Over.pullback (D.map g)).map f₀).left := by
-  have hfqc : QuasiCompact f₀.left := inferInstance
+      (AlgebraicGeometry.LocallyOfFiniteType ((Over.pullback (D.map g)).map f₀).left ∧
+          AlgebraicGeometry.QuasiCompact ((Over.pullback (D.map g)).map f₀).left) ∧
+        AlgebraicGeometry.LocallyQuasiFinite ((Over.pullback (D.map g)).map f₀).left := by
+  have hfqc : AlgebraicGeometry.QuasiCompact f₀.left := inferInstance
   let : ∀ {a b : Over i₀} (g : a ⟶ b),
-      IsAffineHom ((baseChangeDiagram D i₀ Y₀).map g) := fun g =>
+      AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i₀ Y₀).map g) := fun g =>
     isAffineHom_baseChangeDiagram_map D i₀ Y₀ g
   let : ∀ a : Over i₀, CompactSpace ((baseChangeDiagram D i₀ Y₀).obj a) := fun a =>
     compactSpace_baseChangeDiagram_obj D i₀ Y₀ a
   let : ∀ a : Over i₀,
-      LocallyOfFiniteType ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+      AlgebraicGeometry.LocallyOfFiniteType ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (baseChangeMap_isPullback (D.map a.hom) X₀ Y₀ f₀).flip inferInstance
-  let : ∀ a : Over i₀, QuasiCompact ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
-    MorphismProperty.of_isPullback (P := @QuasiCompact)
+  let : ∀ a : Over i₀, AlgebraicGeometry.QuasiCompact ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
       (baseChangeMap_isPullback (D.map a.hom) X₀ Y₀ f₀).flip hfqc
   let : ∀ {a b : Over i₀} (g : a ⟶ b),
-      IsClosedImmersion (pullback.lift ((baseChangeDiagram D i₀ X₀).map g)
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift ((baseChangeDiagram D i₀ X₀).map g)
         ((baseChangeDiagramMap D i₀ f₀).app a)
         ((baseChangeDiagramMap D i₀ f₀).naturality g)) := by
     intro a b g
@@ -128,33 +130,34 @@ theorem exists_quasiFinite_baseChange_of_quasiFinite_limitBaseChange
       (baseChangeDiagramMap D i₀ f₀).app a =
       baseChangeMap (c.π.app i₀) X₀ Y₀ f₀ ≫ (baseChangeCone D c i₀ Y₀).π.app a := fun a =>
     (baseChangeCone_π_isPullback D i₀ f₀ c a).w
-  have hlim : ∀ a : Over i₀, IsClosedImmersion
+  have hlim : ∀ a : Over i₀, AlgebraicGeometry.IsClosedImmersion
       (pullback.lift ((baseChangeCone D c i₀ X₀).π.app a)
         (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) (hf a)) := by
     intro a
     have := isIso_pullback_lift_of_isPullback (baseChangeCone_π_isPullback D i₀ f₀ c a)
     infer_instance
-  let : LocallyOfFiniteType (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+  let : AlgebraicGeometry.LocallyOfFiniteType (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (baseChangeMap_isPullback (c.π.app i₀) X₀ Y₀ f₀).flip inferInstance
-  have hr : MorphismProperty.RespectsIso (@LocallyQuasiFinite) :=
+  have hr : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyQuasiFinite) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  let : LocallyQuasiFinite (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) :=
-    (baseChangeMap_prop_iff (@LocallyQuasiFinite) (c.π.app i₀) X₀ Y₀ f₀).mpr inferInstance
+  let : AlgebraicGeometry.LocallyQuasiFinite (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) :=
+    (baseChangeMap_prop_iff (@AlgebraicGeometry.LocallyQuasiFinite) (c.π.app i₀) X₀ Y₀ f₀).mpr inferInstance
   obtain ⟨j, hj⟩ := exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_cofiltered
     (I := Over i₀) (baseChangeDiagramMap D i₀ f₀)
     (baseChangeConeIsLimit D hc i₀ X₀) (baseChangeConeIsLimit D hc i₀ Y₀) hf hlim 0
     (fun s => topologicalKrullDim_fiber_le_zero_of_locallyQuasiFinite
       (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) s)
-  have hlqf : LocallyQuasiFinite ((baseChangeDiagramMap D i₀ f₀).app j) :=
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite ((baseChangeDiagramMap D i₀ f₀).app j) :=
     locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero _ hj
   refine ⟨j.left, j.hom, ⟨?_, ?_⟩, ?_⟩
-  · exact MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) (D.map j.hom) f₀
+  · exact MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) (D.map j.hom) f₀
       inferInstance
-  · exact MorphismProperty.overPullbackMap (P := @QuasiCompact) (D.map j.hom) f₀ hfqc
-  · exact (baseChangeMap_prop_iff (@LocallyQuasiFinite) (D.map j.hom) X₀ Y₀ f₀).mp hlqf
+  · exact MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.QuasiCompact) (D.map j.hom) f₀ hfqc
+  · exact (baseChangeMap_prop_iff (@AlgebraicGeometry.LocallyQuasiFinite) (D.map j.hom) X₀ Y₀ f₀).mp hlqf
 
 
 end AlgebraicGeometry
 
 end
+end Stacks

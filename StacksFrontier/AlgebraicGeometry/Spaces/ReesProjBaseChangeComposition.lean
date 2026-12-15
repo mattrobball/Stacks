@@ -100,13 +100,13 @@ theorem reesPieceAmbient_reesGradedPullbackHom_pullbackSection_le {Z X : Scheme.
     (a : (reesPiece I n).val.obj (op V)) :
     reesPieceAmbient (I.comap g) n W
         (((reesGradedPullbackHom g I).app n).val.app (op W)
-          (Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a))
       = (g.appLE V W hW) (reesPieceAmbient I n V a) := by
   have key : ((reesGradedPullbackHom g I).app n).val.app (op W)
-        (Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a)
       = (reesPiece (I.comap g) n).val.map (homOfLE hW).op
           (((reesGradedPullbackHom g I).app n).val.app (op (g ⁻¹ᵁ V))
-            (Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a)) := by
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a)) := by
     rw [← pullbackSection_shrink g (reesPiece I n) V (g ⁻¹ᵁ V) W le_rfl hW hW a]
     exact PresheafOfModules.naturality_apply ((reesGradedPullbackHom g I).app n).val
       (homOfLE hW).op _
@@ -122,7 +122,7 @@ theorem reesPieceAmbient_reesSituationTransportedPullbackHom_pullbackSection {Z 
     (V : X.Opens) (W : Z.Opens) (hW : W ≤ g ⁻¹ᵁ V) (a : (reesPiece I n).val.obj (op V)) :
     reesPieceAmbient J n W
         (((reesSituationTransportedPullbackHom g I h).app n).val.app (op W)
-          (Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V W hW a))
       = (g.appLE V W hW) (reesPieceAmbient I n V a) := by
   subst h
   exact reesPieceAmbient_reesGradedPullbackHom_pullbackSection_le g I n V W hW a
@@ -166,7 +166,7 @@ theorem reesSituationTransportedPullbackHom_id {X : Scheme.{u}} (I : X.IdealShea
   refine reesPieceAmbient_injective I n hn ((𝟙 X) ⁻¹ᵁ U) ?_
   have hL : reesPieceAmbient I n ((𝟙 X) ⁻¹ᵁ U)
         (((reesSituationTransportedPullbackHom (𝟙 X) I h).app n).val.app (op ((𝟙 X) ⁻¹ᵁ U))
-          (Scheme.Modules.pullbackSection (𝟙 X) (reesPiece I n) U ((𝟙 X) ⁻¹ᵁ U) le_rfl a))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 X) (reesPiece I n) U ((𝟙 X) ⁻¹ᵁ U) le_rfl a))
       = reesPieceAmbient I n U a :=
     (reesPieceAmbient_reesSituationTransportedPullbackHom_pullbackSection (𝟙 X) I h n U
         ((𝟙 X) ⁻¹ᵁ U) le_rfl a).trans
@@ -174,7 +174,7 @@ theorem reesSituationTransportedPullbackHom_id {X : Scheme.{u}} (I : X.IdealShea
   have hR : reesPieceAmbient I n ((𝟙 X) ⁻¹ᵁ U)
         (((Stacks.Conormal.gradedPullbackId (reesSituation I).algebra).app n).val.app
           (op ((𝟙 X) ⁻¹ᵁ U))
-          (Scheme.Modules.pullbackSection (𝟙 X) (reesPiece I n) U ((𝟙 X) ⁻¹ᵁ U) le_rfl a))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 X) (reesPiece I n) U ((𝟙 X) ⁻¹ᵁ U) le_rfl a))
       = reesPieceAmbient I n U a :=
     congrArg (reesPieceAmbient I n U)
       (pullbackIdHom_pullbackSection_self (reesPiece I n) U a)
@@ -222,7 +222,7 @@ theorem canHom_comp_reesSituationTransportedPullbackHom {Y Z X : Scheme.{u}} (q 
       = ((q ≫ g).appLE V (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl) (reesPieceAmbient I (n : ℤ) V a) := by
     have hcan : (canHom q g (q ≫ g) rfl (reesPiece I (n : ℤ))).val.app
           (op (q ⁻¹ᵁ (g ⁻¹ᵁ V))) (doublePullbackSection q g (reesPiece I (n : ℤ)) V a)
-        = Scheme.Modules.pullbackSection (q ≫ g) (reesPiece I (n : ℤ)) V
+        = AlgebraicGeometry.Scheme.Modules.pullbackSection (q ≫ g) (reesPiece I (n : ℤ)) V
             (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl a :=
       canHom_val_app_pullbackSection q g (q ≫ g) rfl (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V)
         (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl le_rfl le_rfl a
@@ -240,19 +240,19 @@ theorem canHom_comp_reesSituationTransportedPullbackHom {Y Z X : Scheme.{u}} (q 
     have hnat : ((Scheme.Modules.pullback q).map
             ((reesSituationTransportedPullbackHom g I hJ).app (n : ℤ))).val.app
           (op (q ⁻¹ᵁ (g ⁻¹ᵁ V))) (doublePullbackSection q g (reesPiece I (n : ℤ)) V a)
-        = Scheme.Modules.pullbackSection q (reesPiece J (n : ℤ)) (g ⁻¹ᵁ V)
+        = AlgebraicGeometry.Scheme.Modules.pullbackSection q (reesPiece J (n : ℤ)) (g ⁻¹ᵁ V)
             (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl
             (((reesSituationTransportedPullbackHom g I hJ).app (n : ℤ)).val.app (op (g ⁻¹ᵁ V))
-              (Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a)) :=
-      Scheme.Modules.pullbackSection_naturality q
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a)) :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality q
         ((reesSituationTransportedPullbackHom g I hJ).app (n : ℤ)) (g ⁻¹ᵁ V)
         (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl
-        (Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a)
     rw [hnat]
     refine (reesPieceAmbient_reesSituationTransportedPullbackHom_pullbackSection q J hK (n : ℤ)
         (g ⁻¹ᵁ V) (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl
         (((reesSituationTransportedPullbackHom g I hJ).app (n : ℤ)).val.app (op (g ⁻¹ᵁ V))
-          (Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a))).trans ?_
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I (n : ℤ)) V (g ⁻¹ᵁ V) le_rfl a))).trans ?_
     exact congrArg (fun z : Γ(Z, g ⁻¹ᵁ V) => (q.appLE (g ⁻¹ᵁ V) (q ⁻¹ᵁ (g ⁻¹ᵁ V)) le_rfl) z)
       (reesPieceAmbient_reesSituationTransportedPullbackHom_pullbackSection g I hJ (n : ℤ) V
         (g ⁻¹ᵁ V) le_rfl a)

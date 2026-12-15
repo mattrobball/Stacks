@@ -58,7 +58,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_isGenerated {Z : Scheme.{u}} {R :
     [CommRing R] [IsNoetherianRing R] (f : Z ⟶ Spec (CommRingCat.of R)) [IsProper f]
     (L : Z.Modules) [IsInvertibleModule Z L] (hL : IsAmple Z L) {r : ℕ}
     (G : CommutingFamily Z.Modules r) (hqc : ∀ n, (G.obj n).IsQuasicoherent)
-    (hcoh : ∀ n, _root_.SheafOfModules.IsCoherent (G.obj n)) (hG : G.IsGenerated) :
+    (hcoh : ∀ n, Root.SheafOfModules.IsCoherent (G.obj n)) (hG : G.IsGenerated) :
     ∃ d₀ : ℕ, ∀ d, d₀ ≤ d → ∀ n p, 0 < p →
       IsZero (Hgroup Z.ringCatSheaf ⊤ p (tensorModules Z (G.obj n) (tensorPowModule Z L d))) := by
   have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
@@ -84,7 +84,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_isGenerated {Z : Scheme.{u}} {R :
       Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂ hS _ p h₁ h₃)
     Φ (fun d A hA => Functor.map_isZero _ hA)
     (fun d S hS => ⟨_, hS.map_of_exact (Φ d), rfl, rfl, rfl⟩)
-    (fun M => M.IsQuasicoherent ∧ _root_.SheafOfModules.IsCoherent M)
+    (fun M => M.IsQuasicoherent ∧ Root.SheafOfModules.IsCoherent M)
     (fun A B φ hA hB => by
       have := hA.1; have := hB.1
       exact ⟨Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel φ,

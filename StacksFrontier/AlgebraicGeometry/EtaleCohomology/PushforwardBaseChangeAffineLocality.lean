@@ -201,11 +201,11 @@ def affineOpenBaseChangeData (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T �
   etale_v _ := inferInstance
   f_i i := ((i : X.Opens)).ι ≫ f
   factorization _ := Category.comp_id _
-  Y_i i := pullback ((i : X.Opens)).ι h
+  Y_i i := Limits.pullback ((i : X.Opens)).ι h
   h_i _ := pullback.fst _ _
   toY_i _ := pullback.snd _ _
   upper_cartesian _ := IsPullback.of_hasPullback _ _
-  T_i _ := pullback (𝟙 S) g
+  T_i _ := Limits.pullback (𝟙 S) g
   g_i _ := pullback.fst _ _
   toT_i _ := pullback.snd _ _
   lower_cartesian _ := IsPullback.of_hasPullback _ _

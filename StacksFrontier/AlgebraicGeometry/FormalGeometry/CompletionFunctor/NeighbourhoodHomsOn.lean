@@ -110,7 +110,7 @@ theorem IsCompletionOfSection.unique {O : X.Opens} (hO : (J.support : Set X) ⊆
     (((completionFunctor X J).obj F).obj.obj n)
     (((completionFunctor X J).obj F).property.2.1 n.unop)
     O' disjoint_compl_left
-  have hinj := (Scheme.Modules.bijective_restrictFunctor_map_of_isZero_restrict O O' hcov
+  have hinj := (AlgebraicGeometry.Scheme.Modules.bijective_restrictFunctor_map_of_isZero_restrict O O' hcov
     G.obj _ hz).1
   refine (@cancel_epi _ _ _ _ _ (completionProjection X J G n.unop)
     (epi_completionProjection X J G n.unop) _ _).1 (hinj ?_)

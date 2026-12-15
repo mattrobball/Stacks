@@ -40,6 +40,7 @@ The ring isomorphism of completions is `UniformSpace.Completion.mapRingEquiv` ap
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -125,3 +126,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

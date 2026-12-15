@@ -65,11 +65,13 @@ projection along the composite.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +93,7 @@ private theorem eq_hom_comp_of_inv_comp {D : Type*} [Category D] {A A' T : D} (e
 
 end Abstract
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The chart projection, carried abstractly -/
@@ -397,3 +399,4 @@ theorem modulePushforwardCounitApp_modulePushforwardCompIsoSection_chartDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

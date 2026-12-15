@@ -76,13 +76,14 @@ Equation 08GU.
 * [Stacks Project, Tag 0152](https://stacks.math.columbia.edu/tag/0152)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w w' v v' u u'
 
@@ -128,7 +129,7 @@ private lemma map_biprod_lift_eq_comp_inv {P Q : Type*} [Category* P] [Category*
     [Preadditive Q] [HasBinaryBiproducts P] [HasBinaryBiproducts Q] (F : P ⥤ Q) [F.Additive]
     {X Y Z : P} (f : Z ⟶ X) (g : Z ⟶ Y) :
     F.map (biprod.lift f g) =
-      biprod.lift (F.map f) (F.map g) ≫ (F.biprodIsoOfAdditive X Y).inv := by
+      biprod.lift (F.map f) (F.map g) ≫ ((Functor.biprodIsoOfAdditive F X Y)).inv := by
   rw [Iso.eq_comp_inv, Functor.biprodIsoOfAdditive_hom_map_lift]
 
 /-- An additive functor carries `biprod.desc f (-g)` to the `biprod.desc` of the images, up to the
@@ -136,7 +137,7 @@ canonical isomorphism. -/
 private lemma biprodIsoOfAdditive_inv_comp_map_desc {P Q : Type*} [Category* P] [Category* Q]
     [Preadditive P] [Preadditive Q] [HasBinaryBiproducts P] [HasBinaryBiproducts Q]
     (F : P ⥤ Q) [F.Additive] {X Y Z : P} (f : X ⟶ Z) (g : Y ⟶ Z) :
-    (F.biprodIsoOfAdditive X Y).inv ≫ F.map (biprod.desc f (-g)) =
+    ((Functor.biprodIsoOfAdditive F X Y)).inv ≫ F.map (biprod.desc f (-g)) =
       biprod.desc (F.map f) (-F.map g) := by
   rw [Functor.biprodIsoOfAdditive_inv_map_desc, F.map_neg]
 
@@ -183,9 +184,9 @@ lemma shortExact_mapMayerVietorisShortComplex
     (shortExact_map_mayerVietoris_at_injective ηU ηV dU dV hzero G (K.X n) (hinj n)
       (hMV (K.X n) (hinj n)))
   refine ShortComplex.isoMk (Iso.refl _)
-    ((evAt (C := C) n).biprodIsoOfAdditive
+    ((Functor.biprodIsoOfAdditive (evAt (C := C) n)
       (((ΦU ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
-      (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm (Iso.refl _) ?_ ?_
+      (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).symm (Iso.refl _) ?_ ?_
   · dsimp
     rw [id_comp]
     exact map_biprod_lift_eq_comp_inv (evAt (C := C) n) _ _
@@ -243,9 +244,9 @@ theorem mem_distTriang_mapMayerVietorisTriangle (K : CochainComplex A ℤ)
         (DerivedCategory.triangleOfSESδ hS) ∈ distTriang (DerivedCategory C) := by
   refine isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished hS) _
     (Triangle.isoMk _ _ (Iso.refl _)
-      (DerivedCategory.Q.biprodIsoOfAdditive
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q
         (((ΦU ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
-        (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm
+        (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).symm
       (Iso.refl _) ?_ ?_ ?_)
   · exact ((map_biprod_lift_eq_comp_inv (DerivedCategory.Q (C := C)) _ _).symm.trans
       (id_comp _).symm :)
@@ -506,10 +507,11 @@ end Functorial
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -759,3 +761,4 @@ end Unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

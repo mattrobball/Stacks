@@ -61,13 +61,13 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 `H⁰(X, 𝒪_X) = k` and of genus `g`, and `n` invertible in `k`, the `n`-torsion of the Picard group
 of the base change to an algebraic closure is free of rank `2g` over `ℤ/nℤ`: `X_{k̄}` is a smooth
 projective curve of genus `g`, and Tag 0C1Z applies. -/
-theorem nonempty_torsionBy_algebraicClosure_addEquiv_pi_zmod [IsCurve k f] [Smooth f]
+theorem nonempty_torsionBy_algebraicClosure_addEquiv_pi_zmod [AlgebraicGeometry.IsCurve k f] [Smooth f]
     [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] {n : ℕ} (hn : (n : k) ≠ 0) :
     Nonempty (Submodule.torsionBy ℤ
-      (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-      (n : ℤ) ≃+ (Fin (2 * genus f) → ZMod n)) := by
+      (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+      (n : ℤ) ≃+ (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)) := by
   obtain ⟨hcurve, hproj, hgenus⟩ :=
-    isCurve_isProjectiveVariety_genus_pullback f (AlgebraicClosure k)
+    AlgebraicGeometry.isCurve_isProjectiveVariety_genus_pullback f (AlgebraicClosure k)
   have hn1 : 1 ≤ n := Nat.one_le_iff_ne_zero.2 fun h => hn (by rw [h, Nat.cast_zero])
   have hnK : IsUnit (n : AlgebraicClosure k) := by
     refine Ne.isUnit ?_
@@ -82,7 +82,7 @@ with `H⁰(X, 𝒪_X) = k` and of genus `g`, and let `n` be prime to the charact
 `x ∈ X` has a residue field `κ(x)` finite separable over `k` of degree at most `d`, then there is a
 finite separable extension `k'/k` with `[k' : k] ≤ d · (n^{2g})!` such that `X_{k'}` has a
 `k'`-rational point and `Pic(X_{k'})[n] ≅ (ℤ/nℤ)^{⊕2g}`. -/
-theorem exists_finite_separable_torsionBy_of_closedPoint [IsCurve k f] [Smooth f] [IsProper f]
+theorem exists_finite_separable_torsionBy_of_closedPoint [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] {n : ℕ} (hn : (n : k) ≠ 0) (x : X)
     (hfin : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.Finite k (X.residueField x))
@@ -91,12 +91,12 @@ theorem exists_finite_separable_torsionBy_of_closedPoint [IsCurve k f] [Smooth f
     (hd : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.finrank k (X.residueField x) ≤ d) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
-      Algebra.IsSeparable k k' ∧ Module.finrank k k' ≤ d * (n ^ (2 * genus f)).factorial ∧
-      (∃ t : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+      Algebra.IsSeparable k k' ∧ Module.finrank k k' ≤ d * (n ^ (2 * AlgebraicGeometry.genus f)).factorial ∧
+      (∃ t : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
         t ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _) ∧
       Nonempty (Submodule.torsionBy ℤ
-        (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
-        (Fin (2 * genus f) → ZMod n)) := by
+        (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+        (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨e⟩ := nonempty_torsionBy_algebraicClosure_addEquiv_pi_zmod f hn
@@ -109,19 +109,19 @@ and `Pic(X_{k'})[n] ≅ (ℤ/nℤ)^{⊕2}`.
 
 The point is a closed point with finite separable residue field, which exists by Tag 056U. -/
 @[stacks 0CDU "(1)"]
-theorem exists_finite_separable_torsionBy_of_genus_eq_one [IsCurve k f] [Smooth f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hg : genus f = 1) {n : ℕ}
+theorem exists_finite_separable_torsionBy_of_genus_eq_one [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
+    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hg : AlgebraicGeometry.genus f = 1) {n : ℕ}
     (hn : (n : k) ≠ 0) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
       Algebra.IsSeparable k k' ∧
-      (∃ t : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+      (∃ t : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
         t ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _) ∧
       Nonempty (Submodule.torsionBy ℤ
-        (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+        (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
         (Fin 2 → ZMod n)) := by
   have : Nonempty X := inferInstance
   obtain ⟨x, ⟨-, hfin, hsep⟩⟩ :=
-    (dense_closedPoints_with_finite_separable_residueField_of_smooth f).nonempty
+    (AlgebraicGeometry.dense_closedPoints_with_finite_separable_residueField_of_smooth f).nonempty
   obtain ⟨k', _, _, h1, h2, -, h4, h5⟩ :=
     exists_finite_separable_torsionBy_of_closedPoint f hn x hfin hsep le_rfl
   rw [hg] at h5
@@ -134,19 +134,19 @@ such that `X_{k'}` has a `k'`-rational point and `Pic(X_{k'})[n] ≅ (ℤ/nℤ)^
 
 The closed point of degree at most `2g - 2` with separable residue field is Tag 0CD4. -/
 @[stacks 0CDU "(2)"]
-theorem exists_finite_separable_torsionBy_of_two_le_genus [IsCurve k f] [Smooth f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hg : 2 ≤ genus f) {n : ℕ}
+theorem exists_finite_separable_torsionBy_of_two_le_genus [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
+    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus f) {n : ℕ}
     (hn : (n : k) ≠ 0) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
       Algebra.IsSeparable k k' ∧
-      Module.finrank k k' ≤ (2 * genus f - 2) * (n ^ (2 * genus f)).factorial ∧
-      (∃ t : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+      Module.finrank k k' ≤ (2 * AlgebraicGeometry.genus f - 2) * (n ^ (2 * AlgebraicGeometry.genus f)).factorial ∧
+      (∃ t : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
         t ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _) ∧
       Nonempty (Submodule.torsionBy ℤ
-        (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
-        (Fin (2 * genus f) → ZMod n)) := by
+        (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+        (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)) := by
   obtain ⟨x, -, hfin, hsep, hd⟩ :=
-    exists_isClosed_isSeparable_finrank_residueField_le_two_mul_genus_sub_two k f hg
+    AlgebraicGeometry.exists_isClosed_isSeparable_finrank_residueField_le_two_mul_genus_sub_two k f hg
   exact exists_finite_separable_torsionBy_of_closedPoint f hn x hfin hsep hd
 
 end Stacks.Picard

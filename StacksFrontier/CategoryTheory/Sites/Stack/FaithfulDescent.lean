@@ -74,20 +74,23 @@ restated; it is already stated for independent universes.
 -- declaration below that needs this carries
 -- `set_option backward.isDefEq.respectTransparency false in`.
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v v₂ v₃ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞]
 
 /-! ### Base change along a 1-morphism of fibred categories -/
 
 section MapPullbackFiber
 
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 variable {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} [p.IsFibered] [q.IsFibered] {G : 𝒳 ⥤ 𝒴}
 variable (hG : IsFibredOneMorphism p q G)
 
@@ -100,8 +103,8 @@ noncomputable def mapPullbackFiberIso' {U : 𝒞} (y : p.Fiber U) {V : 𝒞} (f 
     pullbackFiber q ((Fiber.mapOfComp p q G hG.comp_eq U).obj y) f ≅
       (Fiber.mapOfComp p q G hG.comp_eq V).obj (pullbackFiber p y f) :=
   fiberIsoOfCartesian f
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q G hG.comp_eq U).obj y).property f)
-    (G.map (IsPreFibered.pullbackMap y.property f)) inferInstance
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q G hG.comp_eq U).obj y).property f)
+    (G.map (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f)) inferInstance
     (hG.isCartesian_map_pullbackMap y f)
 
 /-- The comparison isomorphism `CategoryTheory.Functor.mapPullbackFiberIso'` is natural in the
@@ -112,14 +115,14 @@ lemma mapPullbackFiberIso'_naturality {U : 𝒞} {y y' : p.Fiber U} (m : y ⟶ y
         (Fiber.mapOfComp p q G hG.comp_eq V).map (pullbackFiberHom m f) =
       pullbackFiberHom ((Fiber.mapOfComp p q G hG.comp_eq U).map m) f ≫
         (mapPullbackFiberIso' hG y' f).hom := by
-  refine fiber_hom_ext_of_cartesian f (G.map (IsPreFibered.pullbackMap y'.property f))
+  refine fiber_hom_ext_of_cartesian f (G.map (CategoryTheory.Functor.IsPreFibered.pullbackMap y'.property f))
     (hG.isCartesian_map_pullbackMap y' f) _ _ ?_
-  have hy : Fiber.fiberInclusion.map ((Fiber.mapOfComp p q G hG.comp_eq V).map
-      (pullbackFiberHom m f)) = G.map (Fiber.fiberInclusion.map (pullbackFiberHom m f)) := rfl
-  have hm : Fiber.fiberInclusion.map ((Fiber.mapOfComp p q G hG.comp_eq U).map m) =
-      G.map (Fiber.fiberInclusion.map m) := rfl
-  rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, hy,
-    ← Functor.map_comp G, pullbackFiberHom_fac, Functor.map_comp G, mapPullbackFiberIso',
+  have hy : CategoryTheory.Functor.Fiber.fiberInclusion.map ((Fiber.mapOfComp p q G hG.comp_eq V).map
+      (pullbackFiberHom m f)) = G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom m f)) := rfl
+  have hm : CategoryTheory.Functor.Fiber.fiberInclusion.map ((Fiber.mapOfComp p q G hG.comp_eq U).map m) =
+      G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map m) := rfl
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hy,
+    ← CategoryTheory.Functor.map_comp G, pullbackFiberHom_fac, CategoryTheory.Functor.map_comp G, mapPullbackFiberIso',
     mapPullbackFiberIso', fiberIsoOfCartesian_hom_fac_assoc, fiberIsoOfCartesian_hom_fac,
     pullbackFiberHom_fac, hm]
 
@@ -135,9 +138,9 @@ over `V`.
 The base change refers to the chosen pullbacks of `q`, which is why fibredness of `q` is an
 argument rather than an instance, as it is for condition (2) of
 `CategoryTheory.Functor.IsStack`. -/
-def LocallyEssSurjOnFibers {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+def LocallyEssSurjOnFibers {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
     {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} (hq : q.IsFibered) {F : 𝒳 ⥤ 𝒴} (hF : F ⋙ q = p)
-    (J : GrothendieckTopology 𝒞) : Prop :=
+    (J : CategoryTheory.GrothendieckTopology 𝒞) : Prop :=
   haveI : q.IsFibered := hq
   ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), R f →
     ∃ z : p.Fiber V, Nonempty ((Fiber.mapOfComp p q F hF V).obj z ≅ pullbackFiber q x f)
@@ -146,12 +149,12 @@ def LocallyEssSurjOnFibers {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Typ
 
 /-- The local step of Stacks 06DV, with independent morphism universes. -/
 private theorem eq_id_of_map_eq_id_of_locallyEssSurj_aux
-    {𝒮₁ : Type u₂} [Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v₂} 𝒮₂]
-    {𝒯₁ : Type u₄} [Category.{v₂} 𝒯₁]
+    {𝒮₁ : Type u₂} [CategoryTheory.Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v₂} 𝒮₂]
+    {𝒯₁ : Type u₄} [CategoryTheory.Category.{v₂} 𝒯₁]
     {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
     (hFeq : F ⋙ p𝒮₁ = p𝒮₂) (hGeq : G ⋙ p𝒮₁ = p𝒯₁)
-    (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞}
-    (hstack : p𝒯₁.IsStack J) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
+    (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hstack : (IsStack p𝒯₁ J)) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful)
     {U : 𝒞} {y : p𝒯₁.Fiber U} (γ : y ⟶ y)
     (hγ : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq U).map γ = 𝟙 _) :
@@ -166,62 +169,62 @@ private theorem eq_id_of_map_eq_id_of_locallyEssSurj_aux
   obtain ⟨z, ⟨e⟩⟩ := hRess f hf
   have hGγV : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq V).map (pullbackFiberHom γ f) = 𝟙 _ := by
     have h := mapPullbackFiberIso'_naturality hG γ f
-    rw [hγ, pullbackFiberHom_id, Category.id_comp] at h
-    exact (Iso.cancel_iso_hom_left (mapPullbackFiberIso' hG y f) _ _).1
-      (h.trans (Category.comp_id _).symm)
-  have hGmap : G.map (Fiber.fiberInclusion.map (pullbackFiberHom γ f)) =
-      𝟙 (G.obj (pullbackFiber p𝒯₁ y f).val) := congrArg Fiber.fiberInclusion.map hGγV
+    rw [hγ, pullbackFiberHom_id, CategoryTheory.Category.id_comp] at h
+    exact (CategoryTheory.Iso.cancel_iso_hom_left (mapPullbackFiberIso' hG y f) _ _).1
+      (h.trans (CategoryTheory.Category.comp_id _).symm)
+  have hGmap : G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)) =
+      𝟙 (G.obj (pullbackFiber p𝒯₁ y f).val) := congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map hGγV
   have hw : F.map (𝟙 z.val) ≫
-        (Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom =
-      (Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom ≫
-        G.map (Fiber.fiberInclusion.map (pullbackFiberHom γ f)) := by
-    rw [hGmap, Functor.map_id, Category.id_comp]
-    exact (Category.comp_id _).symm
-  refine Fiber.hom_ext ?_
+        (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom =
+      (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom ≫
+        G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)) := by
+    rw [hGmap, CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
+    exact (CategoryTheory.Category.comp_id _).symm
+  refine CategoryTheory.Functor.Fiber.hom_ext ?_
   let P : TwoFibreProductOver p𝒮₂ p𝒯₁ p𝒮₁ F G :=
     { base := V
       x := z.val
       y := (pullbackFiber p𝒯₁ y f).val
       hx := z.property
       hy := (pullbackFiber p𝒯₁ y f).property
-      iso := Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)
+      iso := CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)
       vertical := (e ≪≫ mapPullbackFiberIso' hG y f).hom.property }
   let Φ : P ⟶ P :=
     { hbase := 𝟙 V
       a := 𝟙 z.val
-      b := Fiber.fiberInclusion.map (pullbackFiberHom γ f)
-      ha := IsHomLift.id z.property
+      b := CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)
+      ha := CategoryTheory.IsHomLift.id z.property
       hb := (pullbackFiberHom γ f).property
       w := hw }
   exact congrArg TwoFibreProductOver.Hom.b
-    (show Φ = 𝟙 P from Functor.map_injective (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G) rfl)
+    (show Φ = 𝟙 P from CategoryTheory.Functor.map_injective (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G) rfl)
 
 /-- Stacks 06DV, with independent morphism universes. -/
 private theorem faithful_of_faithful_fst_aux
-    {𝒮₁ : Type u₂} [Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v₂} 𝒮₂]
-    {𝒯₁ : Type u₄} [Category.{v₂} 𝒯₁]
+    {𝒮₁ : Type u₂} [CategoryTheory.Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v₂} 𝒮₂]
+    {𝒯₁ : Type u₄} [CategoryTheory.Category.{v₂} 𝒯₁]
     {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
     (hFeq : F ⋙ p𝒮₁ = p𝒮₂) (hGeq : G ⋙ p𝒮₁ = p𝒯₁)
-    (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) (hgpdT : p𝒯₁.IsFiberedInGroupoids)
-    {J : GrothendieckTopology 𝒞} (hstack : p𝒯₁.IsStack J)
+    (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) (hgpdT : (IsFiberedInGroupoids p𝒯₁))
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful) :
     G.Faithful := by
   rw [IsFiberedInGroupoids.faithful_iff_forall_fiber p𝒯₁ p𝒮₁ hgpdT hgpd₁ G hGeq]
   intro U
   refine ⟨fun {y y'} α β hab ↦ ?_⟩
-  have : IsGroupoid (p𝒯₁.Fiber U) := hgpdT.fiber_isGroupoid U
-  have hα : IsIso α := IsGroupoid.all_isIso α
+  have : CategoryTheory.IsGroupoid (p𝒯₁.Fiber U) := hgpdT.fiber_isGroupoid U
+  have hα : CategoryTheory.IsIso α := CategoryTheory.IsGroupoid.all_isIso α
   have hγ : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq U).map (β ≫ CategoryTheory.inv α) = 𝟙 _ := by
-    rw [Functor.map_comp, Functor.map_inv, ← hab, IsIso.hom_inv_id]
-  rw [← Category.id_comp α,
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv, ← hab, CategoryTheory.IsIso.hom_inv_id]
+  rw [← CategoryTheory.Category.id_comp α,
     ← eq_id_of_map_eq_id_of_locallyEssSurj_aux hFeq hGeq hgpd₁ hstack hloc hfst _ hγ,
-    Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+    CategoryTheory.Category.assoc, CategoryTheory.IsIso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 section Faithful
 
-variable {𝒮₁ : Type u₂} [Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v} 𝒮₂]
-  {𝒯₁ : Type u₄} [Category.{v} 𝒯₁]
+variable {𝒮₁ : Type u₂} [CategoryTheory.Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v} 𝒮₂]
+  {𝒯₁ : Type u₄} [CategoryTheory.Category.{v} 𝒯₁]
   {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
 
 /-- The local step of Stacks 06DV: an endomorphism `γ` of an object `y` of a fibre of `𝒯₁` that `G`
@@ -234,8 +237,8 @@ endomorphism of it whose first projection is the identity. Faithfulness of that 
 the endomorphism itself the identity, so `f^* γ` is the identity; and the presheaf `Mor(y, y)` of
 `𝒯₁` being a sheaf, `γ` itself is. -/
 theorem eq_id_of_map_eq_id_of_locallyEssSurj (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
-    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞}
-    (hstack : p𝒯₁.IsStack J) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
+    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hstack : (IsStack p𝒯₁ J)) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful)
     {U : 𝒞} {y : p𝒯₁.Fiber U} (γ : y ⟶ y)
     (hγ : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq U).map γ = 𝟙 _) :
@@ -253,8 +256,8 @@ which `G` sends to the identity and which is therefore the identity by
 `CategoryTheory.Functor.eq_id_of_map_eq_id_of_locallyEssSurj`. -/
 @[stacks 06DV]
 theorem faithful_of_faithful_fst (hFeq : F ⋙ p𝒮₁ = p𝒮₂) (hGeq : G ⋙ p𝒮₁ = p𝒯₁)
-    (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) (hgpdT : p𝒯₁.IsFiberedInGroupoids)
-    {J : GrothendieckTopology 𝒞} (hstack : p𝒯₁.IsStack J)
+    (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) (hgpdT : (IsFiberedInGroupoids p𝒯₁))
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful) :
     G.Faithful :=
@@ -264,8 +267,8 @@ end Faithful
 
 section FaithfulUniv
 
-variable {𝒮₁ : Type u₂} [Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v₂} 𝒮₂]
-  {𝒯₁ : Type u₄} [Category.{v₂} 𝒯₁]
+variable {𝒮₁ : Type u₂} [CategoryTheory.Category.{v₂} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v₂} 𝒮₂]
+  {𝒯₁ : Type u₄} [CategoryTheory.Category.{v₂} 𝒯₁]
   {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
 
 /-- The local step of Stacks 06DV, with the morphism universe of `𝒮₁`, `𝒮₂` and `𝒯₁` independent
@@ -279,8 +282,8 @@ endomorphism of it whose first projection is the identity. Faithfulness of that 
 the endomorphism itself the identity, so `f^* γ` is the identity; and the presheaf `Mor(y, y)` of
 `𝒯₁` being a sheaf, `γ` itself is. -/
 theorem eq_id_of_map_eq_id_of_locallyEssSurj_univ (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
-    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞}
-    (hstack : p𝒯₁.IsStack J) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
+    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hstack : (IsStack p𝒯₁ J)) (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful)
     {U : 𝒞} {y : p𝒯₁.Fiber U} (γ : y ⟶ y)
     (hγ : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq U).map γ = 𝟙 _) :
@@ -298,8 +301,8 @@ so two morphisms `α`, `β : y ⟶ y'` with `G α = G β` differ by the endomorp
 which `G` sends to the identity and which is therefore the identity by
 `CategoryTheory.Functor.eq_id_of_map_eq_id_of_locallyEssSurj_univ`. -/
 theorem faithful_of_faithful_fst_univ (hFeq : F ⋙ p𝒮₁ = p𝒮₂) (hGeq : G ⋙ p𝒮₁ = p𝒯₁)
-    (hgpd₁ : p𝒮₁.IsFiberedInGroupoids) (hgpdT : p𝒯₁.IsFiberedInGroupoids)
-    {J : GrothendieckTopology 𝒞} (hstack : p𝒯₁.IsStack J)
+    (hgpd₁ : (IsFiberedInGroupoids p𝒮₁)) (hgpdT : (IsFiberedInGroupoids p𝒯₁))
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfst : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful) :
     G.Faithful :=
@@ -311,3 +314,4 @@ end Functor
 
 end CategoryTheory
 
+end Stacks

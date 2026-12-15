@@ -76,7 +76,8 @@ positive powers, so index `n` corresponds to exponent `n + 1`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -554,3 +555,4 @@ public theorem exists_injective_to_pi_injectiveHull
 end EmbedIntoHull
 
 end Dualizing
+end Stacks

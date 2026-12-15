@@ -42,6 +42,7 @@ of that degree — `Crystalline.CompletedDeRham.complex` at the ring `D̂(b)`, t
 * [Stacks Project, Equation 60.17.3, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
-open DividedPowers
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
+open _root_.DividedPowers
 
 universe u v w uC
 
@@ -200,3 +201,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

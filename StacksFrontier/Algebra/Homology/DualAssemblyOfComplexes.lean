@@ -35,15 +35,17 @@ graded pairing conjugated by the structure maps `η`, `ε`, `μ`, `δ` of
 * [Stacks Project, Tag 0FFV](https://stacks.math.columbia.edu/tag/0FFV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
-open CategoryTheory.GradedObject.Monoidal
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory.GradedObject.Monoidal
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [HasZeroObject C]
@@ -73,7 +75,7 @@ noncomputable def exactPairingOfDegreewiseOfChainMaps
     (hcoev :
       letI := forgetMonoidal (C := C)
       letI : ExactPairing ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) :=
-        exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
+        CategoryTheory.GradedObject.Monoidal.exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
       (forgetGraded (C := C)).map coeval =
         η (forgetGraded (C := C)) ≫
           η_ ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) ≫
@@ -81,7 +83,7 @@ noncomputable def exactPairingOfDegreewiseOfChainMaps
     (heval :
       letI := forgetMonoidal (C := C)
       letI : ExactPairing ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) :=
-        exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
+        CategoryTheory.GradedObject.Monoidal.exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
       (forgetGraded (C := C)).map eval =
         δ (forgetGraded (C := C)) L K ≫
           ε_ ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) ≫
@@ -89,9 +91,10 @@ noncomputable def exactPairingOfDegreewiseOfChainMaps
     ExactPairing K L :=
   letI := forgetMonoidal (C := C)
   letI : ExactPairing ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) :=
-    exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
+    CategoryTheory.GradedObject.Monoidal.exactPairingOfDegreewiseOfIsZero (toGradedObject K) (toGradedObject L) s p hbd
   ExactPairing.ofFaithful (forgetGraded (C := C)) eval coeval heval hcoev
 
 end CochainComplex
 
 end
+end Stacks

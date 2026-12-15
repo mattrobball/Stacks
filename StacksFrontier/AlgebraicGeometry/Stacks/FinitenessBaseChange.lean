@@ -65,15 +65,17 @@ round trip because Stacks 075U is defined over the existential criterion.
 * [Stacks Project, Tag 06FU](https://stacks.math.columbia.edu/tag/06FU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06FU**, the local assertion. A base change of a 1-morphism of algebraic stacks over
 `S` which is locally of finite type is locally of finite type: if `P` is a 2-fibre product of the
@@ -88,8 +90,8 @@ under base change by **Stacks 03XH**. -/
 @[stacks 06FU "locally of finite type"]
 theorem isLocallyOfFiniteType_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyOfFiniteType B S hS P.fst :=
   let : (Stack.spaceProperty B S hS
@@ -116,8 +118,8 @@ second by **Stacks 050V**. -/
 @[stacks 06FU "finite type"]
 theorem isFiniteType_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsFiniteType B S hS f) :
     IsFiniteType B S hS P.fst :=
   ⟨isLocallyOfFiniteType_baseChange B S hS f g P hP hf.1,
@@ -126,3 +128,4 @@ theorem isFiniteType_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

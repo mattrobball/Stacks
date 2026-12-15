@@ -88,7 +88,7 @@ open Filter
 
 /-- Two rational polynomials agreeing at all large natural numbers are equal: their difference
 has infinitely many roots. -/
-theorem eq_of_eventually_eval_natCast_eq {p q : ℚ[X]}
+theorem _root_.Stacks.Polynomial.eq_of_eventually_eval_natCast_eq {p q : ℚ[X]}
     (h : ∀ᶠ n : ℕ in atTop, p.eval (n : ℚ) = q.eval (n : ℚ)) : p = q := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp h
   exact eq_of_infinite_eval_eq p q (Set.infinite_of_injective_forall_mem
@@ -111,7 +111,7 @@ rational polynomial `X choose i`, and `binomSum r a` is the combination
 
 section BinomialPoly
 
-open Polynomial
+open _root_.Polynomial
 
 /-- The rational polynomial `X choose i`, of degree `i`, whose value at a natural number `n` is
 the binomial coefficient `n.choose i`. -/
@@ -1204,7 +1204,7 @@ function `n ↦ length_R (I ^ n • M / I ^ (n + 1) • M)` and the function
 for all `n ≫ 0`, are given by a `ℤ`-linear combination of the binomial coefficients
 `n choose 0, …, n choose r`. -/
 @[stacks 00K8, ega "0 16.2.1" "local case"]
-public theorem Ideal.exists_eventually_length_quotient_smul_pow_eq_sum_choose_mul
+public theorem _root_.Stacks.Ideal.exists_eventually_length_quotient_smul_pow_eq_sum_choose_mul
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (I : Ideal R)
     (hI : I.radical = IsLocalRing.maximalIdeal R)
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] :

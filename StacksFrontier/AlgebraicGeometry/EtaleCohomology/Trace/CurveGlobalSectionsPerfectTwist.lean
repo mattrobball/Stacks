@@ -36,7 +36,7 @@ sections. They are the sheaves `N ⊗[Λ] K` of the projection formula in the pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe w v u r
 

@@ -73,8 +73,9 @@ a plain `rw`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
-open scoped TensorProduct DirectSum
+open scoped TensorProduct _root_.DirectSum
 open CochainComplex.HomComplex
 
 namespace DifferentialGraded.Bimodule
@@ -1298,3 +1299,4 @@ noncomputable def tensorCompFunctor_quotient (N : Bimodule A B) :
     (toHomotopyCategory A ⋙ tensorHomotopyFunctor N)) from ⟨tensorQuotientIso N⟩)
 
 end DifferentialGraded.Bimodule
+end Stacks

@@ -65,7 +65,7 @@ public theorem fibreMap_comp_apply (φ : 𝒜 →+*ᵍ ℬ) (χ : ℬ →+*ᵍ �
     (hyz : y.asHomogeneousIdeal = z.asHomogeneousIdeal.comap χ)
     (hxz : x.asHomogeneousIdeal = z.asHomogeneousIdeal.comap (χ.comp φ))
     {T : (AlgebraicGeometry.Proj 𝒜).Opens}
-    (a : (twistingSheaf 𝒜 n).val.obj (op T)) (hx : x ∈ T) (hx' : x' ∈ T) :
+    (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T)) (hx : x ∈ T) (hx' : x' ∈ T) :
     fibreMap 𝒜 𝒞 (χ.comp φ) x z hxz (a.val ⟨x, hx⟩)
       = fibreMap ℬ 𝒞 χ y z hyz (fibreMap 𝒜 ℬ φ x' y hxy' (a.val ⟨x', hx'⟩)) := by
   refine Eq.trans (DFunLike.congr_fun

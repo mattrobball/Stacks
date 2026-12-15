@@ -367,7 +367,7 @@ theorem homogeneousSection_gOne : homogeneousSection 𝒢 (gOne 𝒢) = (specGra
 section named by any element with the same image in `S`. -/
 theorem castHom_pieceCmp {d d' : ℤ} (h : d = d') (U : ((Spec R).Opens)ᵒᵖ)
     (a : Γ(Spec R, U.unop)) (x : ↥(𝒢 d)) (y : ↥(𝒢 d')) (hxy : (x : S) = (y : S)) :
-    _root_.SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
+    SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
         (PresheafOfModules.Hom.app (pieceCmp 𝒢 d) U (a ⊗ₜ[R] x)) =
       PresheafOfModules.Hom.app (pieceCmp 𝒢 d') U (a ⊗ₜ[R] y) := by
   subst h
@@ -379,17 +379,17 @@ identification. The resulting element of `S` is specified only by its image, whi
 the two factors be read in either order. -/
 theorem castHom_homogeneousSection_mul {i j m : ℤ} (h : i + j = m) (b : ↥(𝒢 i)) (b' : ↥(𝒢 j))
     (c : ↥(𝒢 m)) (hc : (c : S) = (b : S) * (b' : S)) (U : ((Spec R).Opens)ᵒᵖ) :
-    _root_.SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
+    SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
         (((specGradedAlgebra 𝒢).mul i j).app U
           ((homogeneousSection 𝒢 b).eval U) ((homogeneousSection 𝒢 b').eval U)) =
       (homogeneousSection 𝒢 c).eval U := by
-  refine Eq.trans (congrArg (_root_.SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U)
+  refine Eq.trans (congrArg (SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U)
     (specGradedAlgebra_mul_toTilde 𝒢 i j U ((1 : Γ(Spec R, U.unop)) ⊗ₜ[R] b)
       ((1 : Γ(Spec R, U.unop)) ⊗ₜ[R] b'))) ?_
-  refine Eq.trans (congrArg (fun z => _root_.SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
+  refine Eq.trans (congrArg (fun z => SheafOfModules.castHom (specGradedAlgebra 𝒢).piece h U
     (PresheafOfModules.Hom.app (pieceCmp 𝒢 (i + j)) U z))
     (mulSec_tmul 𝒢 U i j 1 1 b b')) ?_
-  refine Eq.trans (congrArg (fun a => _root_.SheafOfModules.castHom
+  refine Eq.trans (congrArg (fun a => SheafOfModules.castHom
       (specGradedAlgebra 𝒢).piece h U
       (PresheafOfModules.Hom.app (pieceCmp 𝒢 (i + j)) U (a ⊗ₜ[R] mulₗ 𝒢 i j b b')))
     (_root_.one_mul (1 : Γ(Spec R, U.unop)))) ?_

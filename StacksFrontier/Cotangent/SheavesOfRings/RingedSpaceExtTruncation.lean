@@ -89,7 +89,7 @@ noncomputable abbrev truncCotangentComplexDerived :
 
 /-- The extension group `Ext^i_{𝒪_X}(τ_{≥ -1}L_{X/S}, 𝒢)`. -/
 noncomputable abbrev truncCotangentExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (truncCotangentComplexDerived f)
+  CategoryTheory.DerivedCategory.Ext (truncCotangentComplexDerived f)
     ((DerivedCategory.singleFunctor _ 0).obj G) i
 
 /-- The complex `𝒢[0]⟦i⟧`, which computes `Ext^i` out of any object, lies in cohomological

@@ -66,28 +66,30 @@ surjective, flat and locally of finite presentation.
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.QuotientAtlas
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The arrow space of a groupoid in algebraic spaces, as a category fibred in groupoids in the
 morphism universe of the quotient stack. -/
 def liftedArrowSpace (G : GroupoidInAlgebraicSpaces C S hS B) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
-  CatFiberedInGroupoids.mk (liftedFibredCategory G.arrows)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (liftedFibredCategory G.arrows)
     (isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS G.arrows.obj).property)
 
 /-- The source-target square of a groupoid over its quotient stack, in the 2-category of
 categories fibred in groupoids. -/
 noncomputable def arrowSelfSquare (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) := by
+    CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) := by
   let α := liftedQuotientStackTwoArrow G
   haveI (x : (liftedFibredCategory G.arrows).obj) : IsIso (α.app x) := by
     have hα := α.isHomLift' x
@@ -116,10 +118,10 @@ noncomputable def arrowSelfSquare (G : GroupoidInAlgebraicSpaces C S hS B) :
 of the groupoid *is* `S_U ×_{[U/R]} S_U`, with first leg the source map `s`. -/
 noncomputable def isTwoFibreProduct_arrowSelfSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (arrowSelfSquare G) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    CategoryTheory.Bicategory.IsTwoFibreProduct (arrowSelfSquare G) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
     (isTwoFibreProduct_quotientStackProjectionSelfSquare G)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
       (arrowSelfSquare G))
     (isEquivalence_arrowToRelativeProduct G)
 
@@ -290,3 +292,4 @@ theorem surjective_flat_lfp_quotientStackProjectionHom
 end AlgebraicGeometry.Stack.QuotientAtlas
 
 end
+end Stacks

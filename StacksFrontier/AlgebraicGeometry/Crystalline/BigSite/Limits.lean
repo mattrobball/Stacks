@@ -67,10 +67,11 @@ underlying schemes.
 * [Stacks Project, Tag 07ME](https://stacks.math.columbia.edu/tag/07ME)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe v₁ u₁ u
@@ -340,3 +341,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

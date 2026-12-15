@@ -35,7 +35,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.LimitClosedImmersion
 public import StacksFrontier.AlgebraicGeometry.Spaces.Points
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmoothFormallySmooth
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -49,20 +51,21 @@ site, in the form the absolute Noetherian approximation of Stacks 07SU consumes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Separatedness over an affine base is absolute separatedness -/
 
 section AbsoluteOverAffine
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 end AbsoluteOverAffine
 
@@ -84,18 +87,18 @@ end ChartSystem
 
 section ProductDiagrams
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : IsAffine S)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : AlgebraicGeometry.IsAffine S)
   (V : K ⥤ BigFppfOver B S hS)
-  (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hK : #K < B.cutoff.ord.cof)
 
 end ProductDiagrams
 
 section ProductDiagramsSiteSmall
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : IsAffine S)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : AlgebraicGeometry.IsAffine S)
   (V : K ⥤ BigFppfOver B S hS)
-  (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hK : BigFppfOver.IsSiteSmallDiagram V)
 
 /-- A site-small cofiltered diagram of charts whose image under a monomorphism-preserving
@@ -103,7 +106,7 @@ endofunctor is affine has a limit preserved by the underlying scheme functor. -/
 private theorem preservesLimit_toScheme_comp_of_isSiteSmallDiagram
     (Φ : BigFppfOver B S hS ⥤ BigFppfOver B S hS) [Φ.PreservesMonomorphisms]
     (hK : BigFppfOver.IsSiteSmallDiagram V)
-    (hpaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj ((V ⋙ Φ).obj j))) :
+    (hpaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((V ⋙ Φ).obj j))) :
     PreservesLimit (V ⋙ Φ) (BigFppfOver.toScheme B S hS) :=
   BigFppfOver.preservesLimit_toScheme_of_isSiteSmallDiagram (V ⋙ Φ) hpaff (hK.comp Φ)
 
@@ -112,7 +115,7 @@ include hSaff hVaff hK in
 preserves the limit of the products of the charts with a fixed affine object on the right, the
 input of `AlgebraicGeometry.Space.exists_isClosedImmersion_comp_prodMap_π_of_preservesLimit`. -/
 theorem C1573.preservesLimit_toScheme_prod_left_of_isSiteSmallDiagram {Z : BigFppfOver B S hS}
-    (hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
+    (hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
     PreservesLimit (V ⋙ prod.functor.obj Z) (BigFppfOver.toScheme B S hS) := by
   have _ : (prod.functor.obj Z).PreservesMonomorphisms :=
     ⟨fun f _ => prod.map_mono (𝟙 Z) f⟩
@@ -125,7 +128,7 @@ preserves the limit of the products of the charts with a fixed affine object on 
 input of `AlgebraicGeometry.Space.exists_isClosedImmersion_pullback_snd_prodMap_of_preservesLimit`.
 -/
 theorem C1573.preservesLimit_toScheme_prod_right_of_isSiteSmallDiagram {Z : BigFppfOver B S hS}
-    (hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
+    (hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) :
     PreservesLimit (V ⋙ prod.functor.flip.obj Z) (BigFppfOver.toScheme B S hS) := by
   have _ : (prod.functor.flip.obj Z).PreservesMonomorphisms :=
     ⟨fun f _ => prod.map_mono f (𝟙 Z)⟩
@@ -138,7 +141,7 @@ end ProductDiagramsSiteSmall
 
 section Relocalize
 
-variable {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 end Relocalize
 
@@ -146,7 +149,7 @@ end Relocalize
 
 section OverIntegers
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 end OverIntegers
 
@@ -154,7 +157,7 @@ end OverIntegers
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 namespace DescentSituation
 
@@ -166,7 +169,7 @@ end Descent
 
 section SeparatedOverBase
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 variable {I : Type u} [Preorder I]
 
@@ -176,7 +179,7 @@ variable [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
   (hY : IsAlgebraicSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
   (t : D.system ⟶ (Functor.const Iᵒᵖ).obj Y) (g : D.limitCone.pt ⟶ Y)
   (hg : ∀ j, D.limitCone.π.app j ≫ t.app j = g) (U : BigFppfOver B S hS)
-  (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
+  (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
 
 end BaseChangeOver
 
@@ -185,3 +188,4 @@ end SeparatedOverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

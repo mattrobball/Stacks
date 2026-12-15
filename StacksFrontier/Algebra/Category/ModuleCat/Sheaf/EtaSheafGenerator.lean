@@ -140,7 +140,7 @@ public theorem isSMulRegular_of_stalk_linearEquiv {M : SheafOfModules.{u} Oₓ} 
 
 section
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **The zeroth ideal-power inclusion at a stalk is multiplication by the trivializing
 element.**  Through the stalk comparison of Tag 01CB for a tensor product and a trivialization
 `eI` of `I_x`, the stalk of `I^{⊗ 1} ⊗ M ⟶ I^{⊗ 0} ⊗ M` is the action of

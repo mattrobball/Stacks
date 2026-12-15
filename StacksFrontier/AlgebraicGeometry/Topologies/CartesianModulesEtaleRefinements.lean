@@ -37,7 +37,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u v w r m i
 
 /-- Étaleness of morphisms of schemes, as a `MorphismProperty`. -/
-private abbrev AlgebraicGeometry.etalePropertyOfSchemes : MorphismProperty Scheme.{u} := @Etale
+private abbrev _root_.Stacks.AlgebraicGeometry.etalePropertyOfSchemes : MorphismProperty Scheme.{u} := @Etale
 
 namespace Stacks.PresheafOfModules
 
@@ -67,10 +67,10 @@ theorem isSheaf_of_isIso_restrictionBaseChange_of_etale_refinements
   let _ := hfin
   apply Presieve.isSheafFor_subsieve _ hES
   intro V f
-  let K := (Scheme.precoverage etalePropertyOfSchemes.{u}).comap L
+  let K := (Scheme.precoverage AlgebraicGeometry.etalePropertyOfSchemes.{u}).comap L
   let _ : K.IsStableUnderBaseChange :=
     inferInstanceAs (Precoverage.IsStableUnderBaseChange
-      ((Scheme.precoverage etalePropertyOfSchemes.{u}).comap L))
+      ((Scheme.precoverage AlgebraicGeometry.etalePropertyOfSchemes.{u}).comap L))
   have he : E.presieve₀ ∈ K U := by
     change E.presieve₀.map L ∈ (Scheme.precoverage @Etale) (L.obj U)
     simpa only [PreZeroHypercover.presieve₀_map] using hE
@@ -92,7 +92,7 @@ theorem isSheaf_of_isIso_restrictionBaseChange_of_etale_refinements
       (fun i j => hpo (IsPullback.of_hasPullback (E'.f i) (E'.f j)))
       (fun k => hM _ (het k)) (fun i j => hM _ ?_)
     have : Etale (L.map (pullback.fst (E'.f i) (E'.f j))) :=
-      MorphismProperty.of_isPullback (P := etalePropertyOfSchemes.{u})
+      MorphismProperty.of_isPullback (P := AlgebraicGeometry.etalePropertyOfSchemes.{u})
         ((IsPullback.of_hasPullback (E'.f i) (E'.f j)).map L).flip (het j)
     rw [L.map_comp]
     have := het i

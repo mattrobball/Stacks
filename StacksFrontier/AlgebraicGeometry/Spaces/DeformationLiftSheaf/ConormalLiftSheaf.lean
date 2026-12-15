@@ -12,16 +12,18 @@ arbitrary closed subspaces together with its restriction stability, defines the 
 is vacuous when the conormal module of `Y ⊂ Y'` vanishes ([Stacks, Tag 061D]).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-! ### Locality of the equality of condition (3) along an étale covering -/
 
@@ -502,3 +504,4 @@ end ConormalLiftRule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

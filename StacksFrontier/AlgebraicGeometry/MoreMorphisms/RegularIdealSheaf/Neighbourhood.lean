@@ -87,7 +87,7 @@ theorem exists_span_eq_stalkIdeal_isQuasiRegular_of_nhd (J : X.IdealSheafData) (
     (h : IsQuasiRegularImmersion (J.comap U.ι).subschemeι) :
     ∃ (r : ℕ) (g : Fin r → X.presheaf.stalk x),
       stalkIdeal J x hx = Ideal.span (Set.range g) ∧
-        IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g) := by
+        RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g) := by
   have hy : (⟨x, hxU⟩ : U) ∈ (J.comap U.ι).support := by
     rwa [Scheme.IdealSheafData.support_comap]
   exact exists_span_eq_stalkIdeal_of_isOpenImmersion J U.ι (⟨x, hxU⟩ : U) x rfl hy hx h

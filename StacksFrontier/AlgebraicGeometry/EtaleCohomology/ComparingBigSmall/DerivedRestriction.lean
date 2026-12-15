@@ -60,14 +60,16 @@ available.
 * [Stacks Project, Tag 021I](https://stacks.math.columbia.edu/tag/021I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.Localization
 
 universe u wTb wSb wTs wSs
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -97,17 +99,17 @@ public instance smallEtaleRestriction_preservesFiniteColimits (X : B.Scheme)
         (SmallEtale.topology B X.obj X.property)
         (BigEtaleOver.topology B X.obj X.property)) := by
   have := smallEtaleInclusion_isCocontinuous B X.obj X.property
-  have adj := (SmallEtale.inclusion B X.obj X.property).sheafAdjunctionPullbackCocontinuous
-    Ab.{u + 1} (SmallEtale.topology B X.obj X.property)
+  have adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (SmallEtale.inclusion B X.obj X.property)
+    Ab.{u + 1}) (SmallEtale.topology B X.obj X.property)
     (BigEtaleOver.topology B X.obj X.property)
   have : PreservesFiniteColimits
-      ((SmallEtale.inclusion B X.obj X.property).sheafPullbackCocontinuous Ab.{u + 1}
+      ((CategoryTheory.Functor.sheafPullbackCocontinuous (SmallEtale.inclusion B X.obj X.property) Ab.{u + 1})
         (SmallEtale.topology B X.obj X.property)
         (BigEtaleOver.topology B X.obj X.property)) :=
     (adj.leftAdjoint_preservesColimits.{u + 1, u + 1}).preservesFiniteColimits
   exact preservesFiniteColimits_of_natIso
-    ((SmallEtale.inclusion B X.obj X.property
-        ).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (SmallEtale.inclusion B X.obj X.property
+        ))
       Ab.{u + 1} (SmallEtale.topology B X.obj X.property)
       (BigEtaleOver.topology B X.obj X.property))
 
@@ -145,7 +147,7 @@ public def bigSmallEtalePushforwardRestrictionIso (T S : B.Scheme) (f : T ⟶ S)
       (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B T.obj T.property)
   exact Functor.isoWhiskerRight
-      ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1})
+      ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1}))
       ((SmallEtale.inclusion B S.obj S.property).sheafPushforwardContinuous Ab.{u + 1}
         (SmallEtale.topology B S.obj S.property)
         (BigEtaleOver.topology B S.obj S.property)) ≪≫
@@ -282,3 +284,4 @@ public def bigSmallEtaleDerivedPushforwardIso
 end AlgebraicGeometry
 
 end
+end Stacks

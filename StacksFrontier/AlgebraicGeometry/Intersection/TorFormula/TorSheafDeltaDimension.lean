@@ -30,9 +30,10 @@ of dimensions `s` and `r` which intersect properly, the hypothesis is the source
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -48,7 +49,7 @@ is supported inside that intersection (Tag 0AZT). This is how
 `AlgebraicGeometry.TorFormula.intersectionProductCycle`. -/
 theorem torSheafDeltaDimension_le_of_forall_mem_inter (C : Stacks.Chow.ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (n : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (n : ℤ)
     (hn : ∀ w ∈ SheafOfModules.supp F ∩ SheafOfModules.supp G,
       Stacks.Chow.relativeDimension C.dimensionFunction f w ≤ n) (i : ℕ) :
     haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
@@ -61,3 +62,4 @@ theorem torSheafDeltaDimension_le_of_forall_mem_inter (C : Stacks.Chow.ChowSitua
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

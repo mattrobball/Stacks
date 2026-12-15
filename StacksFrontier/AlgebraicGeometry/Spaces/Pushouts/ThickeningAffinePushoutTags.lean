@@ -41,17 +41,19 @@ the compatible charts of a thickening-and-affine span that follow from it
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Pushout
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
   (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
 
@@ -76,10 +78,10 @@ theorem pushout_spec_of_isThickeningHom :
         IsPullback (schemeSpaceMap cY) pY w (pushout.inr i f) →
         IsPullback (schemeSpaceMap jY) pX pY f → schemeSpaceMap jX' ≫ pX' = pX ≫ i →
         jY ≫ cY = jX' ≫ cX' →
-        IsPullback (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op)) :=
+        IsPullback (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op)) :=
   pushout_spec_of_chartLift (hasEtaleChartLifts B S hS) i f hi hf
 
 /-- **[Stacks Project, Tag 07VY].** Let `i : X ⟶ X'` be a thickening of algebraic spaces over
@@ -179,7 +181,7 @@ theorem isIso_pushoutGluingAdjunction_unit_of_isThickeningHom :
 
 end Pushout
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **[Stacks Project, Tag 07W1]**, equation 81.6.5.1 of the proof of Stacks 07W0. Let
 `i : X ⟶ X'` be a thickening of algebraic spaces over `S` and `f : X ⟶ Y` an affine morphism.
@@ -226,7 +228,7 @@ theorem exists_etaleChartCube_gluingData
     ∃ (U₁ U₁' V₁ G₁ : BigFppfOver B S hS) (G : AlgebraicSpaces B S hS)
       (aG : T.obj.right.left ⟶ G) (bG : T.obj.left.left ⟶ G) (k : U₁ ⟶ U₁') (g : U₁ ⟶ V₁)
       (aG₁ : U₁' ⟶ G₁) (bG₁ : V₁ ⟶ G₁)
-      (p : yoneda.obj U₁ ⟶ (pullback T.obj.right.hom i).obj)
+      (p : yoneda.obj U₁ ⟶ (Limits.pullback T.obj.right.hom i).obj)
       (p' : yoneda.obj U₁' ⟶ T.obj.right.left.obj)
       (q : yoneda.obj V₁ ⟶ T.obj.left.left.obj) (r : yoneda.obj G₁ ⟶ G.obj),
       IsPushout (pullback.fst T.obj.right.hom i)
@@ -250,3 +252,4 @@ theorem exists_etaleChartCube_gluingData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

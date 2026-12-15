@@ -67,15 +67,17 @@ for a morphism between affine schemes is an instance, through
 * [Stacks Project, Tag 023W](https://stacks.math.columbia.edu/tag/023W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
@@ -83,8 +85,8 @@ namespace DescentDatum
 Every descent datum relative to a surjective flat morphism of affine schemes whose scheme over the
 source is ind-quasi-affine is effective. -/
 @[sga "1 VIII 7.9" "special case", sga "3 X 5.4" "special case"]
-theorem isEffective_of_isIndQuasiAffineHom {T T' : Scheme.{u}} [IsAffine T] [IsAffine T']
-    (g : T' ⟶ T) (hsurj : Surjective g) (hflat : Flat g) (D : DescentDatum g)
+theorem isEffective_of_isIndQuasiAffineHom {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T']
+    (g : T' ⟶ T) (hsurj : AlgebraicGeometry.Surjective g) (hflat : AlgebraicGeometry.Flat g) (D : DescentDatum g)
     (hiqa : IsIndQuasiAffineHom (D.obj ()).hom) :
     DescentData.IsEffective D := by
   refine isEffective_of_legs_of_restrictOpen_of_isAffine ?_ ?_ g hsurj hflat D hiqa
@@ -116,9 +118,9 @@ the statement to the case of a surjective flat morphism of affine schemes, which
   sga "3 X 5.4" "more general",
   sga "3 XI 4.2" "partial",
   sga "3 XXIV 3.11.2" "partial"]
-theorem isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex {ι : Type v} {S : Scheme.{u}}
-    {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+theorem isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData f) (hP : ∀ i, IsIndQuasiAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
   isFamilyEffective_fpqc_of_affineSingleton_of_anyIndex (P := @IsIndQuasiAffineHom)
@@ -141,9 +143,9 @@ for the consumers taking this shape. -/
   sga "3 VIII 1.7.2" "(ii), special case",
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "partial"]
-theorem isFamilyEffective_of_forall_isIndQuasiAffineHom {ι : Type u} {S : Scheme.{u}} [IsAffine S]
-    {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+theorem isFamilyEffective_of_forall_isIndQuasiAffineHom {ι : Type u} {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData f) (hP : ∀ i, IsIndQuasiAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
   isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex f hf D hP
@@ -155,3 +157,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

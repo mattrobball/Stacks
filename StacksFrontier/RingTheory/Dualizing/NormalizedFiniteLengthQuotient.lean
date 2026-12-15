@@ -43,9 +43,10 @@ hull. The four maps and objects of the displayed triangle are retained explicitl
 * [Stacks Project, Tag 0A7N](https://stacks.math.columbia.edu/tag/0A7N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated MonoidalCategory
 open StacksDraft.Perfect
 
 attribute [local instance] HasDerivedCategory.standard
@@ -426,3 +427,4 @@ theorem exists_distTriang_normalizedDualizing_quotient_finiteLengthIdeal
 end Dualizing
 
 end
+end Stacks

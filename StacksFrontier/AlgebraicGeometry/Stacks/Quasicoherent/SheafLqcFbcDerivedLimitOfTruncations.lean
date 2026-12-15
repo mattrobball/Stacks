@@ -48,9 +48,10 @@ The proof is the source's.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe u w
 
@@ -100,7 +101,7 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcohSheafFbc_algebraicStack
         (fppfSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) i).obj K).val) :
     ∃ _ : HasProduct fun n : ℕ ↦
         (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K) K := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K) K := by
   have hprod := Stacks.Cohomology.HypercohomologyEdge.hasProduct_truncGETower
     (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) K
   refine ⟨hprod, ?_⟩
@@ -124,3 +125,4 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcohSheafFbc_algebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -110,17 +110,19 @@ quasi-finiteness at the generic point
 * [Stacks Project, Tag 0EMW](https://stacks.math.columbia.edu/tag/0EMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -238,9 +240,9 @@ private theorem isIntegral_chart
     (C : BigFppfOver B S hS) (β : yoneda.obj C ⟶ X) (hβ : IsOpenImmersion B S hS β)
     (u : (BigFppfOver.toScheme B S hS).obj C)
     (hu : chartPt B S hS C β u = genericPoint B S hS hX hInt) :
-    IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := by
-  have hred : IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Z : Scheme.{u} ↦ IsReduced Z) hX).1 hInt.1 C β
+    AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C) := by
+  have hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj C) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Z) hX).1 hInt.1 C β
       (presheaf_etale_of_isOpenImmersion B S hS hβ)
   have hirr : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj C) := by
     refine (irreducibleSpace_def _).2 ?_
@@ -250,14 +252,14 @@ private theorem isIntegral_chart
       rw [h]; rfl
     rw [this]
     exact isIrreducible_singleton.closure
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 private theorem eq_genericPoint_of_chartPt
     (hX : IsAlgebraicSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
     (C : BigFppfOver B S hS) (β : yoneda.obj C ⟶ X) (hβ : IsOpenImmersion B S hS β)
     (u : (BigFppfOver.toScheme B S hS).obj C)
     (hu : chartPt B S hS C β u = genericPoint B S hS hX hInt)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj C)] :
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj C)] :
     u = _root_.genericPoint ((BigFppfOver.toScheme B S hS).obj C) := by
   have h : IsGenericPoint u (Set.univ : Set ((BigFppfOver.toScheme B S hS).obj C)) :=
     closure_singleton_eq_univ_of_chartPt B S hS hX hInt C β hβ u hu
@@ -271,15 +273,15 @@ private theorem isQuasiFiniteAt_of_chart (hX : IsAlgebraicSpace B S hS X)
     (hc : quasiFiniteAt ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS)) :
     IsQuasiFiniteAt B S hS f x := by
   have hQ := MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget.{u}
-  have hcl : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have hcl : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
     hlft c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   have hall := (holdsOnEveryEtaleChartAtPoint_iff_some B S hS _ hQ hX hY f x).2
     ⟨c, (quasiFiniteAt_iff_hasRepresentativeWithProperty _ _).1 hc⟩
   refine (isQuasiFiniteAt_iff_forall_quasiFiniteAt_chart B S hS hX hY f hlft x).2 fun d ↦ ?_
-  have hdl : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.h) :=
+  have hdl : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.h) :=
     hlft d.U d.V d.a d.b d.h d.a_etale d.b_etale d.comm
   exact (quasiFiniteAt_iff_hasRepresentativeWithProperty _ _).2 (hall d)
 
@@ -369,7 +371,7 @@ private theorem exists_ringEquiv_residueFieldHom_chart
       ((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v :=
     toScheme_map_siteHom_schemePointRepresentative B S hS CY v
   have hghspec : B.inclusion.map gh.left =
-      Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) := by
+      AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) := by
     have k1 : (BigFppfOver.toScheme B S hS).map gh ≫
           (BigFppfOver.toScheme B S hS).map qv.siteHom =
         (BigFppfOver.toScheme B S hS).map qu.siteHom ≫
@@ -385,11 +387,11 @@ private theorem exists_ringEquiv_residueFieldHom_chart
       rw [← e2, ← e1]
       exact k1
     have hsqScheme :
-        Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
             ((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v =
           ((BigFppfOver.toScheme B S hS).obj CX).fromSpecResidueField u ≫
             (BigFppfOver.toScheme B S hS).map h :=
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u
     change (BigFppfOver.toScheme B S hS).map gh = _
     exact (cancel_mono
       (((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v)).1
@@ -431,18 +433,18 @@ private theorem exists_ringEquiv_residueFieldHom_chart
       B.inclusion.map k.left) hm
     exact ((B.inclusion.map_comp gX.left g₀.left).symm.trans e).trans
       (B.inclusion.map_comp gh.left gY.left)
-  have hA2 : Spec.map (CommRingCat.ofHom φX) ≫
-        Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
-      Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
-        Spec.map (CommRingCat.ofHom φY) := by
-    have eL : Spec.map (CommRingCat.ofHom φX) ≫
-        Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
+  have hA2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φX) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
+      AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φY) := by
+    have eL : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φX) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
         B.inclusion.map gX.left ≫ B.inclusion.map g₀.left := by
       rw [hgXspec, hg₀spec]
-    have eR : Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
-        Spec.map (CommRingCat.ofHom φY) =
+    have eR : AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φY) =
         B.inclusion.map gh.left ≫ B.inclusion.map gY.left :=
-      (congrArg (fun k ↦ Spec.map
+      (congrArg (fun k ↦ AlgebraicGeometry.Spec.map
           ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫ k)
           hgYspec.symm).trans
         (congrArg (fun k ↦ k ≫ B.inclusion.map gY.left) hghspec.symm)
@@ -451,8 +453,8 @@ private theorem exists_ringEquiv_residueFieldHom_chart
         CommRingCat.ofHom φX =
       CommRingCat.ofHom φY ≫
         (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) :=
-    Spec.map_injective
-      ((Spec.map_comp _ _).trans (hA2.trans (Spec.map_comp _ _).symm))
+    AlgebraicGeometry.Spec.map_injective
+      ((AlgebraicGeometry.Spec.map_comp _ _).trans (hA2.trans (AlgebraicGeometry.Spec.map_comp _ _).symm))
   have hpt : ∀ a, φX (residueFieldHom B S hS X Y hY hXdec hYdec f x a) =
       ((((BigFppfOver.toScheme B S hS).map h).residueFieldMap u).hom) (φY a) := fun a ↦
     RingHom.congr_fun (congrArg CommRingCat.Hom.hom h0) a
@@ -464,7 +466,7 @@ private theorem isOpenImmersion_comp' {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     {a : F ⟶ G} {b : G ⟶ H} (ha : IsOpenImmersion B S hS a) (hb : IsOpenImmersion B S hS b) :
     IsOpenImmersion B S hS (a ≫ b) := by
   set P := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hP
   have _hP1 : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
@@ -486,7 +488,7 @@ private theorem chartPt_map (f : X ⟶ Y) (CX CY : BigFppfOver B S hS)
 
 /-! ### Opens of the scheme of an object of the site -/
 
-private theorem inclusion_map_hom_openSubobject (T : BigFppfOver B S hS) {A : Scheme.{u}}
+private theorem inclusion_map_hom_openSubobject (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : _root_.AlgebraicGeometry.IsOpenImmersion j) :
     B.inclusion.map (openSubobject B S hS T j hj).hom = j ≫ B.inclusion.map T.hom := by
@@ -507,9 +509,9 @@ object of the site whose scheme is affine, and the restriction of `f` is a morph
 making the square of the two open immersions commute. -/
 def ExistsAffineOpenFiniteRestriction (f : X ⟶ Y) : Prop :=
   ∃ (U V : BigFppfOver B S hS) (iU : yoneda.obj U ⟶ X) (iV : yoneda.obj V ⟶ Y) (g : U ⟶ V),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       Nonempty ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       Nonempty ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsOpenImmersion B S hS iU ∧ IsOpenImmersion B S hS iV ∧
       yoneda.map g ≫ iV = iU ≫ f ∧
@@ -520,7 +522,7 @@ that `f^{-1}(V) ⟶ V` is a finite morphism, the inverse image being the fibre p
 along the open immersion presenting `V`. -/
 def IsFiniteOverAffineOpen (f : X ⟶ Y) : Prop :=
   ∃ (V : BigFppfOver B S hS) (iV : yoneda.obj V ⟶ Y),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       Nonempty ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsOpenImmersion B S hS iV ∧
       IsFinite B S hS (Limits.pullback.snd f iV)
@@ -570,7 +572,7 @@ theorem isQuasiFiniteAt_genericPoint_of_existsAffineOpenFiniteRestriction
   rw [hsource]
   have hgf : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map g) := hgfin
   exact ⟨finiteTypeAt_of_locallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) u,
-    Scheme.Hom.quasiFiniteAt ((BigFppfOver.toScheme B S hS).map g) u⟩
+    AlgebraicGeometry.Scheme.Hom.quasiFiniteAt ((BigFppfOver.toScheme B S hS).map g) u⟩
 
 /-! ### Condition (3) from a pair of affine opens of a pair of charts -/
 
@@ -605,7 +607,7 @@ private theorem existsAffineOpenFiniteRestriction_of_chart (f : X ⟶ Y)
       B.inclusion.map (openSubobject B S hS CY V₀.val.ι hjV).hom =
       B.inclusion.map (openSubobject B S hS CX U₀.val.ι hjU).hom := by
     rw [inclusion_map_hom_openSubobject, inclusion_map_hom_openSubobject,
-      ← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, inclusion_map_hom_comp]
+      ← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, inclusion_map_hom_comp]
   set g := siteHomOfSchemeHom B S hS (openSubobject B S hS CX U₀.val.ι hjU)
     (openSubobject B S hS CY V₀.val.ι hjV)
     (((BigFppfOver.toScheme B S hS).map h).resLE V₀.val U₀.val hUV) hw with hgdef
@@ -617,7 +619,7 @@ private theorem existsAffineOpenFiniteRestriction_of_chart (f : X ⟶ Y)
     change (BigFppfOver.toScheme B S hS).map (g ≫ jV) =
       (BigFppfOver.toScheme B S hS).map (jU ≫ h)
     rw [Functor.map_comp, Functor.map_comp, hmg, hmjU, hmjV]
-    exact Scheme.Hom.resLE_comp_ι ..
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ..
   refine ⟨openSubobject B S hS CX U₀.val.ι hjU, openSubobject B S hS CY V₀.val.ι hjV,
     yoneda.map jU ≫ α, yoneda.map jV ≫ β, g, U₀.property, hUne.to_subtype, V₀.property,
         hVne.to_subtype,
@@ -666,7 +668,7 @@ private theorem exists_affine_open_le_of_dense
     (hV₀dense : Dense (Set.range (pointsMap B S hS V₀.toFunctor V₀.ι))) :
     ∃ (VA : BigFppfOver B S hS) (iVA : yoneda.obj VA ⟶ Y)
       (k : yoneda.obj VA ⟶ V₀.toFunctor),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj VA) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj VA) ∧
         Nonempty ((BigFppfOver.toScheme B S hS).obj VA) ∧
         IsOpenImmersion B S hS iVA ∧ k ≫ V₀.ι = iVA := by
   obtain ⟨H, hH, hHle, hHrep⟩ :=
@@ -778,7 +780,7 @@ theorem isQuasiFiniteAt_genericPoint_of_isFiniteOverAffineOpen
   set e := rangeIsoOfIsOpenImmersion V iV hiV with hedef
   have hefac : e.hom ≫ W.ι = iV := Subfunctor.toRange_ι iV
   have hPre : IsPullback (W.fromPreimage f) ((W.preimage f).ι) W.ι f :=
-    Subfunctor.isPullback_fromPreimage W f
+    CategoryTheory.Subfunctor.isPullback_fromPreimage W f
   have sqQ : IsPullback (pullback.fst f iV) (pullback.snd f iV ≫ e.hom) f W.ι := by
     refine (IsPullback.of_hasPullback f iV).of_iso (Iso.refl _) (Iso.refl _) e (Iso.refl _)
       ?_ ?_ ?_ ?_
@@ -786,7 +788,7 @@ theorem isQuasiFiniteAt_genericPoint_of_isFiniteOverAffineOpen
     · simp
     · simp
     · simpa using hefac.symm
-  set eQ : pullback f iV ≅ (W.preimage f).toFunctor :=
+  set eQ : Limits.pullback f iV ≅ (W.preimage f).toFunctor :=
     sqQ.isoIsPullback _ _ hPre.flip with heQdef
   have hEsnd : eQ.hom ≫ W.fromPreimage f = pullback.snd f iV ≫ e.hom :=
     sqQ.isoIsPullback_hom_snd _ _ hPre.flip
@@ -835,19 +837,19 @@ theorem existsAffineOpenFiniteRestriction_of_hasFiniteResidueFieldExtensionAt
   obtain ⟨CX, α, h, u, hα, hcomm, hu⟩ :=
     exists_openImmersion_chart_of_mem_range B S hS hX hY hXInt f CY β hβ hmem
   have huchart : chartPt B S hS CX α u = genericPoint B S hS hX hXInt := hu
-  have hIX : IsIntegral ((BigFppfOver.toScheme B S hS).obj CX) :=
+  have hIX : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj CX) :=
     isIntegral_chart B S hS hX hXInt CX α hα u huchart
   have hvchart : chartPt B S hS CY β ((BigFppfOver.toScheme B S hS).map h u) =
       genericPoint B S hS hY hYInt := by
     rw [chartPt_map B S hS f CX CY α β h hcomm u, huchart, hgen]
-  have hIY : IsIntegral ((BigFppfOver.toScheme B S hS).obj CY) :=
+  have hIY : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj CY) :=
     isIntegral_chart B S hS hY hYInt CY β hβ _ hvchart
   have hugen : u = _root_.genericPoint ((BigFppfOver.toScheme B S hS).obj CX) :=
     eq_genericPoint_of_chartPt B S hS hX hXInt CX α hα u huchart
   have hvgen : (BigFppfOver.toScheme B S hS).map h u =
       _root_.genericPoint ((BigFppfOver.toScheme B S hS).obj CY) :=
     eq_genericPoint_of_chartPt B S hS hY hYInt CY β hβ _ hvchart
-  have hplft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hplft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hlft CX CY α β h (presheaf_etale_of_isOpenImmersion B S hS hα)
       (presheaf_etale_of_isOpenImmersion B S hS hβ) hcomm
   have hpdom : _root_.AlgebraicGeometry.IsDominant
@@ -994,3 +996,4 @@ theorem tfae_hasTranscendenceDegreeAt_eq_zero_and_isFiniteOverAffineOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -97,7 +97,7 @@ restricting along the second projection of the product. The two agree. -/
 public theorem comparisonComp_starIteratedSliceForwardIsoPullback :
     Sheaf.toPushforwardOverPullback R f ≫
         (@Functor.sheafPushforwardContinuousNatTrans (Over U) _ (Over V) _ _ _
-          (starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
+          (CategoryTheory.starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
           (isContinuous_starIteratedSliceForward f)
           (isContinuous_overPullback f)).app (R.over V) =
       @SheafOfModules.comparisonComp (Over U) _ (Over (Over.mk f)) _ (Over V) _
@@ -111,11 +111,11 @@ public theorem comparisonComp_starIteratedSliceForwardIsoPullback :
   funext Z
   change R.obj.map (Quiver.Hom.op (pullback.fst (Over.hom Z.unop) f)) ≫
       R.obj.map (Quiver.Hom.op
-        ((starIteratedSliceForwardIsoPullback f).hom.app Z.unop).left) =
+        ((CategoryTheory.starIteratedSliceForwardIsoPullback f).hom.app Z.unop).left) =
     R.obj.map (Quiver.Hom.op (prod.snd : Over.mk f ⨯ Z.unop ⟶ Z.unop).left) ≫ 𝟙 _
   refine Eq.trans (R.obj.map_comp _ _).symm ?_
   refine Eq.trans (congrArg (fun k => R.obj.map (Quiver.Hom.op k))
-    (starIteratedSliceForwardIsoPullback_hom_app_left_comp_fst f Z.unop)) ?_
+    (CategoryTheory.starIteratedSliceForwardIsoPullback_hom_app_left_comp_fst f Z.unop)) ?_
   exact (Category.comp_id _).symm
 
 /-- **The reindexing equivalence of [Stacks, Tag 06WI] along an arrow of a site**: modules on the
@@ -160,19 +160,19 @@ namespace AlgebraicGeometry.BigFppfOver
 
 open Stacks.SheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The comparison of the two right adjoints of restriction to an object of the big fppf site is
 a comparison of two adjunctions of `SheafOfModules.overMap`.**
 `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso` is
 `CategoryTheory.Adjunction.rightAdjointUniq` of `Stacks.SheafOfModules.overMapStarAdjunction` and
 `SheafOfModules.overMapPushforwardAdj`, both along the structure morphism of `T`. -/
-public theorem objRestrictRightAdjointIso_eq_rightAdjointUniq_overMap :
-    objRestrictRightAdjointIso B S hS T =
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_rightAdjointUniq_overMap :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T =
       Adjunction.rightAdjointUniq
         (overMapStarAdjunction (J := B.topology) T.hom B.structureSheaf)
         (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom) :=
-  objRestrictRightAdjointIso_eq_rightAdjointUniq B S hS T
+  Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_rightAdjointUniq B S hS T
     (heq_overMapStarAdjunction T.hom B.structureSheaf)
 
 end AlgebraicGeometry.BigFppfOver

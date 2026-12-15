@@ -252,7 +252,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_moduleFinite [IsNoetherianRing A
   let := cohomologyGradedModule I X M p
   let := gradedCohomologyModule (reesHomogeneousSections I X) M p
   have := h
-  have : IsNoetherian ↥(reesAlgebra I) (gradedCohomologySum M p) := inferInstance
+  have : _root_.IsNoetherian ↥(reesAlgebra I) (gradedCohomologySum M p) := inferInstance
   have := RingHomInvPair.of_ringEquiv (reesSumRingEquiv I)
   have := RingHomInvPair.of_ringEquiv_symm (reesSumRingEquiv I)
   exact Module.Finite.of_injective
@@ -278,7 +278,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_properBaseChange [IsNoetherianRi
     (hqc : ∀ n : ℤ, (M.piece n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine M)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of ↥(reesAlgebra I))) (hf' : IsProper f')
-    (F' : X'.Modules) (hF' : F'.IsCoherent)
+    (F' : X'.Modules) (hF' : (Root.SheafOfModules.IsCoherent F'))
     (cmp : letI := gradedCohomologyModule (reesHomogeneousSections I X) M p
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]
         ↥((ModuleCat.restrictScalars (specAlgebraRingHom ↥(reesAlgebra I) f')).obj
@@ -320,9 +320,9 @@ the affine predicate it does ask for is proved from the affine description of `�
 The last step is the one of `isCohomologyReesFinite_of_isCoherent`: the surjection
 `Stacks.Cohomology.FormalFunctions.transferLinear` between the two models of `ℐⁿℱ`. -/
 theorem isCohomologyReesFinite_of_properBaseChange [IsNoetherianRing A]
-    (hX : AlgebraicGeometry.IsProper X.hom) (F : X.left.Modules) [F.IsCoherent] (p : ℕ)
+    (hX : AlgebraicGeometry.IsProper X.hom) (F : X.left.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℕ)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of ↥(reesAlgebra I))) (hf' : IsProper f')
-    (F' : X'.Modules) (hF' : F'.IsCoherent)
+    (F' : X'.Modules) (hF' : (Root.SheafOfModules.IsCoherent F'))
     (cmp :
       letI := gradedCohomologyModule (reesHomogeneousSections I X)
         (reesFiltrationModule I X F) p
@@ -330,8 +330,8 @@ theorem isCohomologyReesFinite_of_properBaseChange [IsNoetherianRing A]
         ↥((ModuleCat.restrictScalars (specAlgebraRingHom ↥(reesAlgebra I) f')).obj
           (cohomologyOf X' p F'))) :
     IsCohomologyReesFinite I X F p := by
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have : F.IsFiniteType := ‹F.IsCoherent›.isFiniteType
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have : F.IsFiniteType := ‹(Root.SheafOfModules.IsCoherent F)›.isFiniteType
   have hfin : Module.Finite (⨁ n, ↥(reesGrading I n))
       (⨁ n, gradedCohomologyPiece I X (reesFiltrationModule I X F) p n) :=
     isCohomologyReesFiniteOfGradedModule_of_properBaseChange I X (reesFiltrationModule I X F) p hX

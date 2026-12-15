@@ -72,24 +72,26 @@ trivial, and to place the image of `u` in `D.obj j'` on the slice.
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FactorComparison
 
-variable {Y T Dj C : Scheme.{u}} (f : Y ⟶ T) (q : Dj ⟶ T) (k : C ⟶ Dj) (n : C ⟶ T)
+variable {Y T Dj C : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ T) (q : Dj ⟶ T) (k : C ⟶ Dj) (n : C ⟶ T)
   (hn : k ≫ q = n)
 
 /-- The comparison morphism `Y ×_T C ⟶ Y ×_T Dj` attached to a factorization of `n : C ⟶ T` as
 `k : C ⟶ Dj` followed by `q : Dj ⟶ T`. Unlike
 `AlgebraicGeometry.pullbackComparison` the factorization is given as an equation of morphisms, so
 that the source is the fibre product along `n` on the nose. -/
-public def pullbackFactorComparison : pullback f n ⟶ pullback f q :=
+public def pullbackFactorComparison : Limits.pullback f n ⟶ Limits.pullback f q :=
   pullback.lift (pullback.fst f n) (pullback.snd f n ≫ k)
     (by rw [Category.assoc, hn]; exact pullback.condition)
 
@@ -118,7 +120,7 @@ public theorem pullbackFactorComparison_eq :
 
 /-- **The comparison morphism is trivial on residue fields above a point of `C` at which the
 factor `k` is.** -/
-public theorem isIso_residueFieldMap_pullbackFactorComparison (w : ↥(pullback f n)) (ζ : C)
+public theorem isIso_residueFieldMap_pullbackFactorComparison (w : ↥(Limits.pullback f n)) (ζ : C)
     (hw : pullback.snd f n w = ζ) (hk : IsIso (k.residueFieldMap ζ)) :
     IsIso ((pullbackFactorComparison f q k n hn).residueFieldMap w) := by
   set ee := (pullbackSndPullbackIso f q k n hn).inv with hee
@@ -131,7 +133,7 @@ public theorem isIso_residueFieldMap_pullbackFactorComparison (w : ↥(pullback 
     Scheme.Pullback.isIso_residueFieldMap_fst_of_isIso_residueFieldMap (pullback.snd f q) k _ ζ
       hk (ee w) rfl hpt
   have hee' : IsIso (ee.residueFieldMap w) := by rw [hee]; infer_instance
-  rw [pullbackFactorComparison_eq, Scheme.residueFieldMap_comp]
+  rw [pullbackFactorComparison_eq, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' hmain hee'
 
 include hn in
@@ -140,8 +142,8 @@ include hn in
 makes them agree on the projections to `Y` and to the bases, then triviality of the residue field
 extension of `al` at a point `uu` of `U` over a point `ζ` of `C` at which `k` is trivial on
 residue fields implies triviality of the residue field extension of `a'` at `psi uu`. -/
-public theorem isIso_residueFieldMap_of_pullbackFactorComparison_eq {U U' : Scheme.{u}}
-    (pU : U ⟶ C) (pU' : U' ⟶ Dj) (al : U ⟶ pullback f n) (a' : U' ⟶ pullback f q) (psi : U ⟶ U')
+public theorem isIso_residueFieldMap_of_pullbackFactorComparison_eq {U U' : AlgebraicGeometry.Scheme.{u}}
+    (pU : U ⟶ C) (pU' : U' ⟶ Dj) (al : U ⟶ Limits.pullback f n) (a' : U' ⟶ Limits.pullback f q) (psi : U ⟶ U')
     (hal : al ≫ pullback.snd f n = pU) (ha' : a' ≫ pullback.snd f q = pU')
     (hpsiU : psi ≫ pU' = pU ≫ k)
     (hpsia : psi ≫ a' ≫ pullback.fst f q = al ≫ pullback.fst f n)
@@ -160,7 +162,7 @@ public theorem isIso_residueFieldMap_of_pullbackFactorComparison_eq {U U' : Sche
     · rw [Category.assoc, Category.assoc, pullbackFactorComparison_snd, ha', hpsiU,
         ← Category.assoc, hal]
   refine isIso_residueFieldMap_of_isIso_residueFieldMap_comp psi a' uu ?_
-  rw [heq, Scheme.residueFieldMap_comp]
+  rw [heq, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' hcmp hres
 
 end FactorComparison
@@ -168,11 +170,11 @@ end FactorComparison
 /-- Base change of a descended étale morphism `a' : U' ⟶ Y ×_B Dj` over `Dj` along a slice
 `i : V ⟶ Dj` is an étale morphism `U' ×_Dj V ⟶ Y ×_B V` that is trivial on residue fields above
 points where `a'` is. -/
-private theorem exists_etale_pullback_slice_morphism {Y B Dj U' V : Scheme.{u}} (f : Y ⟶ B)
-    (q : Dj ⟶ B) (pU' : U' ⟶ Dj) (a' : U' ⟶ pullback f q) (he : Etale a')
-    (ha : a' ≫ pullback.snd f q = pU') (i : V ⟶ Dj) (uu : U') (w : ↥(pullback pU' i))
+private theorem exists_etale_pullback_slice_morphism {Y B Dj U' V : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ B)
+    (q : Dj ⟶ B) (pU' : U' ⟶ Dj) (a' : U' ⟶ Limits.pullback f q) (he : AlgebraicGeometry.Etale a')
+    (ha : a' ≫ pullback.snd f q = pU') (i : V ⟶ Dj) (uu : U') (w : ↥(Limits.pullback pU' i))
     (hw : pullback.fst pU' i w = uu) (hres : IsIso (a'.residueFieldMap uu)) :
-    ∃ F : pullback pU' i ⟶ pullback f (i ≫ q), Etale F ∧ IsIso (F.residueFieldMap w) ∧
+    ∃ F : Limits.pullback pU' i ⟶ Limits.pullback f (i ≫ q), AlgebraicGeometry.Etale F ∧ IsIso (F.residueFieldMap w) ∧
       F ≫ pullback.snd f (i ≫ q) = pullback.snd pU' i ∧
       pullback.fst f (i ≫ q) (F w) = pullback.fst f q (a' uu) := by
   refine ⟨pullbackMapOver (pullback.snd f q) pU' a' ha i ≫
@@ -182,9 +184,9 @@ private theorem exists_etale_pullback_slice_morphism {Y B Dj U' V : Scheme.{u}} 
   · exact isIso_residueFieldMap_comp_isOpenImmersion _ _ w
       (isIso_residueFieldMap_pullbackMapOver (pullback.snd f q) pU' a' ha i uu w hw hres)
   · rw [Category.assoc, pullbackLeftPullbackSndIso_hom_snd, pullbackMapOver_snd]
-  · rw [← Scheme.Hom.comp_apply, Category.assoc, pullbackLeftPullbackSndIso_hom_fst,
-      ← Category.assoc, pullbackMapOver_fst, Category.assoc, Scheme.Hom.comp_apply,
-      Scheme.Hom.comp_apply, hw]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, pullbackLeftPullbackSndIso_hom_fst,
+      ← Category.assoc, pullbackMapOver_fst, Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
 
 /-- **Tag 0GDX, clauses (1)–(4), with the two morphisms `Spec κ(s) ⟶ T` identified.** From a
 smooth limit presentation of `Spec(𝒪^∧_{S,s})` over `S` and a common étale neighbourhood over that
@@ -192,32 +194,32 @@ limit, the slice `V`, the morphism `tau : V ⟶ T` and the scheme `W` with its p
 the identity of the composite of the canonical section `Spec κ(s) ⟶ c.pt` with `bT` and of the
 canonical section `Spec κ(s) ⟶ V` with `tau`. -/
 public theorem exists_slice_etale_pair_of_common_neighborhood_section
-    {S T X Y : Scheme.{u}} [IsLocallyNoetherian S]
-    (fX : X ⟶ S) (gY : Y ⟶ T) [LocallyOfFiniteType fX] [LocallyOfFiniteType gY]
+    {S T X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (fX : X ⟶ S) (gY : Y ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType fX] [AlgebraicGeometry.LocallyOfFiniteType gY]
     (hfp : FinitePresentation fX) (hgp : FinitePresentation gY)
-    (hT : LocallyOfFiniteType (specULiftZIsTerminal.{u}.from T))
+    (hT : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.specULiftZIsTerminal.{u}.from T))
     (x : X) (s : S) (t : T)
     {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
-    (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
-    (hsm : ∀ i, Smooth (p.app i))
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
+    (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    (hsm : ∀ i, AlgebraicGeometry.Smooth (p.app i))
     (m : c.pt ⟶ S) (hm : ∀ i, c.π.app i ≫ p.app i = m)
     (z : c.pt) (hz : m z = s) (hzres : IsIso (m.residueFieldMap z))
     (bT : c.pt ⟶ T) (hbT : bT z = t)
-    (Usch : Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU) (u : Usch)
+    (Usch : AlgebraicGeometry.Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU) (u : Usch)
     (hpUz : pU u = z)
-    (al : Usch ⟶ pullback fX m) (be : Usch ⟶ pullback gY bT)
-    (hale : Etale al) (hbee : Etale be)
+    (al : Usch ⟶ Limits.pullback fX m) (be : Usch ⟶ Limits.pullback gY bT)
+    (hale : AlgebraicGeometry.Etale al) (hbee : AlgebraicGeometry.Etale be)
     (hal : al ≫ pullback.snd fX m = pU) (hbe : be ≫ pullback.snd gY bT = pU)
     (halres : IsIso (al.residueFieldMap u)) (hberes : IsIso (be.residueFieldMap u))
     (halx : pullback.fst fX m (al u) = x) :
-    ∃ (V : Scheme.{u}) (v : V) (pV : V ⟶ S) (tau : V ⟶ T), Etale pV ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (v : V) (pV : V ⟶ S) (tau : V ⟶ T), AlgebraicGeometry.Etale pV ∧
       ∃ (hpVres : IsIso (pV.residueFieldMap v)) (hpVs : pV v = s),
       tau v = t ∧
       specResidueFieldSection m hz hzres ≫ bT =
         specResidueFieldSection pV hpVs hpVres ≫ tau ∧
-      ∃ (W : Scheme.{u}) (w : W) (FX : W ⟶ pullback fX pV) (FY : W ⟶ pullback gY tau),
-        Etale FX ∧ Etale FY ∧
+      ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W) (FX : W ⟶ Limits.pullback fX pV) (FY : W ⟶ Limits.pullback gY tau),
+        AlgebraicGeometry.Etale FX ∧ AlgebraicGeometry.Etale FY ∧
           IsIso (FX.residueFieldMap w) ∧ IsIso (FY.residueFieldMap w) ∧
             FX ≫ pullback.snd fX pV = FY ≫ pullback.snd gY tau ∧
               pullback.snd fX pV (FX w) = v ∧
@@ -240,7 +242,7 @@ public theorem exists_slice_etale_pair_of_common_neighborhood_section
   -- Step 3: the descended point and its residue fields.
   have hpU'u : pU' (psi u) = c.π.app j' z := by
     have h1 : pU' (psi u) = (psi ≫ pU') u := rfl
-    rw [h1, hpsiU, Scheme.Hom.comp_apply, hpUz]
+    rw [h1, hpsiU, AlgebraicGeometry.Scheme.Hom.comp_apply, hpUz]
   have ha'res : IsIso (a'.residueFieldMap (psi u)) :=
     isIso_residueFieldMap_of_pullbackFactorComparison_eq fX (p.app j') (c.π.app j') m (hm j')
       pU pU' al a' psi hal ha'sn hpsiU hpsia u z hpUz (hkz j') halres
@@ -281,7 +283,7 @@ public theorem exists_slice_etale_pair_of_common_neighborhood_section
     rw [specResidueFieldSection_congr_hom (hm j') hα hz hα' hzres, hbTfac] at h2
     exact h2
   refine ⟨V, v, i ≫ p.app j', i ≫ D.map e ≫ tj, het, hresv, hvs, htauv, hsec,
-    pullback pU' i, w, FX, FY, hFXe, hFYe, hFXres, hFYres, hFXsn.trans hFYsn.symm, ?_,
+    Limits.pullback pU' i, w, FX, FY, hFXe, hFYe, hFXres, hFYres, hFXsn.trans hFYsn.symm, ?_,
     (hFXx.trans (congrArg (· u) hpsia)).trans halx, hFYx.trans (congrArg (· u) hpsib)⟩
   have h1 : pullback.snd fX (i ≫ p.app j') (FX w) =
       (FX ≫ pullback.snd fX (i ≫ p.app j')) w := rfl
@@ -295,29 +297,29 @@ the scheme `W` with its point.
 This is `AlgebraicGeometry.exists_slice_etale_pair_of_common_neighborhood_section` with the
 identity of the two morphisms `Spec κ(s) ⟶ T` dropped. -/
 public theorem exists_slice_etale_pair_of_common_neighborhood
-    {S T X Y : Scheme.{u}} [IsLocallyNoetherian S]
-    (fX : X ⟶ S) (gY : Y ⟶ T) [LocallyOfFiniteType fX] [LocallyOfFiniteType gY]
+    {S T X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (fX : X ⟶ S) (gY : Y ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType fX] [AlgebraicGeometry.LocallyOfFiniteType gY]
     (hfp : FinitePresentation fX) (hgp : FinitePresentation gY)
-    (hT : LocallyOfFiniteType (specULiftZIsTerminal.{u}.from T))
+    (hT : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.specULiftZIsTerminal.{u}.from T))
     (x : X) (s : S) (t : T)
     {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
-    (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
-    (hsm : ∀ i, Smooth (p.app i))
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (p : D ⟶ (Functor.const I).obj S)
+    (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    (hsm : ∀ i, AlgebraicGeometry.Smooth (p.app i))
     (m : c.pt ⟶ S) (hm : ∀ i, c.π.app i ≫ p.app i = m)
     (z : c.pt) (hz : m z = s) (hzres : IsIso (m.residueFieldMap z))
     (bT : c.pt ⟶ T) (hbT : bT z = t)
-    (Usch : Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU) (u : Usch)
+    (Usch : AlgebraicGeometry.Scheme.{u}) (pU : Usch ⟶ c.pt) (hUfp : FinitePresentation pU) (u : Usch)
     (hpUz : pU u = z)
-    (al : Usch ⟶ pullback fX m) (be : Usch ⟶ pullback gY bT)
-    (hale : Etale al) (hbee : Etale be)
+    (al : Usch ⟶ Limits.pullback fX m) (be : Usch ⟶ Limits.pullback gY bT)
+    (hale : AlgebraicGeometry.Etale al) (hbee : AlgebraicGeometry.Etale be)
     (hal : al ≫ pullback.snd fX m = pU) (hbe : be ≫ pullback.snd gY bT = pU)
     (halres : IsIso (al.residueFieldMap u)) (hberes : IsIso (be.residueFieldMap u))
     (halx : pullback.fst fX m (al u) = x) :
-    ∃ (V : Scheme.{u}) (v : V) (pV : V ⟶ S) (tau : V ⟶ T),
-      Etale pV ∧ IsIso (pV.residueFieldMap v) ∧ pV v = s ∧ tau v = t ∧
-      ∃ (W : Scheme.{u}) (w : W) (FX : W ⟶ pullback fX pV) (FY : W ⟶ pullback gY tau),
-        Etale FX ∧ Etale FY ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (v : V) (pV : V ⟶ S) (tau : V ⟶ T),
+      AlgebraicGeometry.Etale pV ∧ IsIso (pV.residueFieldMap v) ∧ pV v = s ∧ tau v = t ∧
+      ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W) (FX : W ⟶ Limits.pullback fX pV) (FY : W ⟶ Limits.pullback gY tau),
+        AlgebraicGeometry.Etale FX ∧ AlgebraicGeometry.Etale FY ∧
           IsIso (FX.residueFieldMap w) ∧ IsIso (FY.residueFieldMap w) ∧
             FX ≫ pullback.snd fX pV = FY ≫ pullback.snd gY tau ∧
               pullback.snd fX pV (FX w) = v ∧
@@ -331,3 +333,4 @@ public theorem exists_slice_etale_pair_of_common_neighborhood
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,7 +51,7 @@ namespace DerivedCategory
 `D^{≥ n}` is the right orthogonal of `D^{≤ n - 1}`, and a morphism from an object `L` of
 `D^{≤ n - 1}` into `G E` is adjoint to a morphism `F L ⟶ E` with `F L` again in `D^{≤ n - 1}`,
 hence zero. -/
-theorem isGE_obj_rightAdjoint_of_isLE_boundednessOfToposHom {𝒞 𝒞' : Type*} [Category* 𝒞] [Abelian 𝒞]
+theorem _root_.Stacks.DerivedCategory.isGE_obj_rightAdjoint_of_isLE_boundednessOfToposHom {𝒞 𝒞' : Type*} [Category* 𝒞] [Abelian 𝒞]
     [HasDerivedCategory 𝒞] [Category* 𝒞'] [Abelian 𝒞'] [HasDerivedCategory 𝒞']
     {F : DerivedCategory 𝒞' ⥤ DerivedCategory 𝒞} {G : DerivedCategory 𝒞 ⥤ DerivedCategory 𝒞'}
     (adj : F ⊣ G) [F.PreservesZeroMorphisms]
@@ -74,7 +74,7 @@ namespace Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -82,7 +82,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The derived pullback along a morphism of ringed topoi preserves boundedness above.** If the
 cohomology of `E` vanishes in degrees `> n`, so does that of `Lf^*E`. -/
@@ -144,7 +144,7 @@ open Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -152,18 +152,18 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The derived direct image along a morphism of ringed topoi preserves boundedness below.**
 `D^{≥ n}` is the right orthogonal of `D^{≤ n - 1}`, and a morphism from an object `L` of
 `D^{≤ n - 1}` into `Rf_*E` is adjoint to a morphism `Lf^*L ⟶ E` with `Lf^*L` again in
 `D^{≤ n - 1}`, hence zero. -/
-theorem isGE_derivedPushforward_obj_unconditional_boundednessOfToposHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPushforward_obj_unconditional_boundednessOfToposHom
     (M : DerivedCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))) (n : ℤ)
     (hM : M.IsGE n) : ((derivedPushforward (X := X) (Y := Y) f).obj M).IsGE n :=
   have := Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback_isTriangulated_general f
-  DerivedCategory.isGE_obj_rightAdjoint_of_isLE_boundednessOfToposHom
+  Stacks.DerivedCategory.isGE_obj_rightAdjoint_of_isLE_boundednessOfToposHom
     (derivedPullbackPushforwardAdjunctionOfToposHom f)
     (isLE_derivedPullbackOfToposHom_obj_boundednessOfToposHom f) M n hM
 

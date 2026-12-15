@@ -60,15 +60,17 @@ augmented ones.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Iterated base change -/
 
@@ -354,8 +356,8 @@ theorem precoverage_le_comap_mapFunctor (h : A ⟶ A') (n : SimplexCategory) :
 
 /-- **Base change along `h_n` is a morphism of sites** (Stacks 03G2). -/
 theorem mapFunctor_isMorphismOfSites (h : A ⟶ A') (n : SimplexCategory) :
-    (mapFunctor h n).IsMorphismOfSites (precoverage (A := A') n).toGrothendieck
-      (precoverage (A := A) n).toGrothendieck :=
+    (CategoryTheory.Functor.IsMorphismOfSites (mapFunctor h n) (precoverage (A := A') n).toGrothendieck
+      (precoverage (A := A) n).toGrothendieck) :=
   have : (mapFunctor h n).IsContinuous (precoverage (A := A') n).toGrothendieck
       (precoverage (A := A) n).toGrothendieck :=
     Stacks.Sites.isContinuous_toGrothendieck_of_le_comap _ _ _
@@ -365,7 +367,7 @@ theorem mapFunctor_isMorphismOfSites (h : A ⟶ A') (n : SimplexCategory) :
       (SpacesEtale.idObj B S hS (A'.left.obj (op n)))).obj.hom :=
     ((spacesBaseChange B S hS (h.left.app (op n))).isPullback _).isIso_snd_of_isIso
       (inferInstanceAs (IsIso (𝟙 _)))
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminalFinal n)
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminalFinal n)
     (IsTerminal.isTerminalOfObj (realizeFunctor n) _
       (SpacesEtale.isTerminal_of_isIso B S hS _
         (((spacesBaseChange B S hS _).isPullback _).isIso_snd_of_isIso)))
@@ -392,7 +394,7 @@ simplicial algebraic spaces gives the morphisms of sites `(h_n)_{spaces, étale}
 base change along `h_n`, commuting strictly with the transitions: a morphism of simplicial sites
 in case (A) of Stacks 09WE. -/
 def etaleSimplicialSiteMorphism (h : A ⟶ A') :
-    SimplicialSite.Morphism (etaleSimplicialSite A) (etaleSimplicialSite A') where
+    CategoryTheory.SimplicialSite.Morphism (etaleSimplicialSite A) (etaleSimplicialSite A') where
   hom :=
     { app := fun n => (mapFunctor h n).toCatHom
       naturality := fun _ _ ψ => Cat.Hom.ext (transition_comp_mapFunctor h ψ) }
@@ -414,7 +416,7 @@ abbrev etaleMorphismOfTopoi (h : A ⟶ A') :
 (Stacks 03G2). -/
 def etaleMorphismComponentPushforwardIso (h : A ⟶ A') (n : SimplexCategory) :
     (sheafEquiv (A := A) n (Type (u + 1))).inverse ⋙
-        ((SimplicialSiteMorphism.ofMorphismOfSites
+        ((CategoryTheory.SimplicialSiteMorphism.ofMorphismOfSites
           (etaleSimplicialSiteMorphism h)).componentMorphism n).pushforward ≅
       (spacesBaseChange_isMorphismOfSites B S hS (h.left.app (op n))).morphismOfTopoi.pushforward ⋙
         (sheafEquiv (A := A') n (Type (u + 1))).inverse :=
@@ -532,3 +534,4 @@ abbrev simplicialEtaleRingedHom {X Y : SimplicialObject (AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

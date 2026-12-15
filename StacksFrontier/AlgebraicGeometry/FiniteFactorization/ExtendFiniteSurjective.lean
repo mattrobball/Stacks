@@ -50,7 +50,7 @@ theorem exists_finite_surjective_extension {S V : Scheme.{u}}
     (f : V ⟶ U.toScheme) [IsFinite f] [Surjective f] :
     ∃ (Vbar : Scheme.{u}) (g : Vbar ⟶ S),
       IsFinite g ∧ Surjective g ∧
-        ∃ e : pullback g U.ι ≅ V,
+        ∃ e : Limits.pullback g U.ι ≅ V,
           e.hom ≫ f = pullback.snd g U.ι := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace f
@@ -136,7 +136,7 @@ theorem exists_finite_surjective_extension {S V : Scheme.{u}}
       (Arrow.isoMk' (eA.inv ≫ jr) jr eA.symm (Iso.refl W.toScheme) (by simp))]
     exact hjrclosed
   let jRestrImageIso := AlgebraicGeometry.imageMorphismRestrictIso j W
-  let jOverUIso : V ≅ pullback W.ι j.imageι :=
+  let jOverUIso : V ≅ Limits.pullback W.ι j.imageι :=
     eA.symm ≪≫ asIso jr.toImage ≪≫ jRestrImageIso
   have hJhom : jOverUIso.hom = eA.inv ≫ jr.toImage ≫ jRestrImageIso.hom := by
     simp [jOverUIso]
@@ -199,7 +199,7 @@ theorem exists_finite_surjective_extension {S V : Scheme.{u}}
   have hrange : Set.range (pullback.fst g U.ι) =
       Set.range (j.toImage ≫ Sigma.ι Y (.up true)) := hpullbackRange.trans hrangeRestr.symm
   have : IsOpenImmersion (j.toImage ≫ Sigma.ι Y (.up true)) := inferInstance
-  let e : pullback g U.ι ≅ V :=
+  let e : Limits.pullback g U.ι ≅ V :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst g U.ι) (j.toImage ≫ Sigma.ι Y (.up true)) hrange
   have hef : e.hom ≫ (j.toImage ≫ Sigma.ι Y (.up true)) = pullback.fst g U.ι :=
     IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange

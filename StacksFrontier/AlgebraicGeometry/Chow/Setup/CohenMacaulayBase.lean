@@ -57,7 +57,8 @@ over itself.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 universe u
 
@@ -87,33 +88,34 @@ theorem Ring.IsUniversallyCatenary.of_isCohenMacaulayLocalRing {R : Type u} [Com
       PrimeSpectrum.zeroLocus_bot]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The negative of the dimension of the local ring of a scheme at a point, as an integer. -/
 @[stacks 0F91 "the function"]
-noncomputable def negativeLocalRingDimension (S : Scheme.{u}) (s : S) : ℤ :=
+noncomputable def negativeLocalRingDimension (S : AlgebraicGeometry.Scheme.{u}) (s : S) : ℤ :=
   -(((ringKrullDim (S.presheaf.stalk s)).unbotD 0).toNat : ℤ)
 
 /-! ### The base data of a Cohen--Macaulay scheme -/
 
 /-- **Stacks Project, Tag 0F91.** A Cohen--Macaulay scheme is locally Noetherian. -/
 @[stacks 0F91 "local Noetherianity"]
-theorem IsCohenMacaulay.isLocallyNoetherian {S : Scheme.{u}} (hS : IsCohenMacaulay S) :
-    IsLocallyNoetherian S :=
+theorem IsCohenMacaulay.isLocallyNoetherian {S : AlgebraicGeometry.Scheme.{u}} (hS : IsCohenMacaulay S) :
+    AlgebraicGeometry.IsLocallyNoetherian S :=
   (((isCohenMacaulay_tfae_stalk S).out 1 2 rfl rfl).mp hS).1
 
 /-- **Stacks Project, Tag 0F91.** A Cohen--Macaulay scheme is universally catenary: each of its
 local rings is a Noetherian Cohen--Macaulay local ring, hence universally catenary, and
 universal catenarity of a locally Noetherian scheme is a condition on its local rings. -/
 @[stacks 0F91 "universal catenarity", ega "IV 5.2.5" "more general", sga "6 X 1.5" "special case"]
-theorem IsCohenMacaulay.isUniversallyCatenary {S : Scheme.{u}} (hS : IsCohenMacaulay S)
-    [IsLocallyNoetherian S] : Scheme.IsUniversallyCatenary S := by
+theorem IsCohenMacaulay.isUniversallyCatenary {S : AlgebraicGeometry.Scheme.{u}} (hS : IsCohenMacaulay S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] : Scheme.IsUniversallyCatenary S := by
   refine (Scheme.isUniversallyCatenary_iff_stalk_isUniversallyCatenary S).mpr fun s => ?_
   obtain ⟨hNs, hCMs⟩ := (((isCohenMacaulay_tfae_stalk S).out 1 2 rfl rfl).mp hS).2 s
   have : IsNoetherianRing (S.presheaf.stalk s) := hNs
   exact Ring.IsUniversallyCatenary.of_isCohenMacaulayLocalRing hCMs
 
 /-- The local rings of a Cohen--Macaulay scheme are Noetherian. -/
-private theorem IsCohenMacaulay.isNoetherianRing_stalk {S : Scheme.{u}} (hS : IsCohenMacaulay S)
+private theorem IsCohenMacaulay.isNoetherianRing_stalk {S : AlgebraicGeometry.Scheme.{u}} (hS : IsCohenMacaulay S)
     (s : S) : IsNoetherianRing (S.presheaf.stalk s) :=
   ((((isCohenMacaulay_tfae_stalk S).out 1 2 rfl rfl).mp hS).2 s).1
 
@@ -150,25 +152,25 @@ private theorem exists_nat_eq_ringKrullDim {R : Type u} [CommSemiring R]
 
 /-- A specialization between two points of an affine open gives an inclusion between the
 corresponding primes of its ring of sections. -/
-private theorem IsAffineOpen.primeIdealOf_le_of_specializes {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x y : X} (hx : x ∈ U) (hy : y ∈ U) (h : x ⤳ y) :
+private theorem IsAffineOpen.primeIdealOf_le_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x y : X} (hx : x ∈ U) (hy : y ∈ U) (h : x ⤳ y) :
     hU.primeIdealOf ⟨x, hx⟩ ≤ hU.primeIdealOf ⟨y, hy⟩ :=
   (PrimeSpectrum.le_iff_specializes _ _).2
     (hU.isoSpec.hom.base.hom.map_specializes ((subtype_specializes_iff ⟨x, hx⟩ ⟨y, hy⟩).2 h))
 
 /-- An immediate specialization between two points of an affine open gives a covering relation
 between the corresponding primes of its ring of sections. -/
-private theorem IsAffineOpen.primeIdealOf_covBy_of_isImmediateSpecialization {X : Scheme.{u}}
-    {U : X.Opens} (hU : IsAffineOpen U) {x y : X} (hx : x ∈ U) (hy : y ∈ U)
-    (h : IsImmediateSpecialization x y) :
+private theorem IsAffineOpen.primeIdealOf_covBy_of_isImmediateSpecialization {X : AlgebraicGeometry.Scheme.{u}}
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x y : X} (hx : x ∈ U) (hy : y ∈ U)
+    (h : TopologicalSpace.IsImmediateSpecialization x y) :
     hU.primeIdealOf ⟨x, hx⟩ ⋖ hU.primeIdealOf ⟨y, hy⟩ := by
   have hxQ : hU.fromSpec (hU.primeIdealOf ⟨x, hx⟩) = x := hU.fromSpec_primeIdealOf ⟨x, hx⟩
   have hyP : hU.fromSpec (hU.primeIdealOf ⟨y, hy⟩) = y := hU.fromSpec_primeIdealOf ⟨y, hy⟩
   have hsp : ∀ {A B : PrimeSpectrum Γ(X, U)}, A ≤ B → hU.fromSpec A ⤳ hU.fromSpec B := fun hAB =>
     hU.fromSpec.base.hom.map_specializes ((PrimeSpectrum.le_iff_specializes _ _).mp hAB)
-  let : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   have hinj : Function.Injective hU.fromSpec := hU.fromSpec.isOpenEmbedding.injective
-  refine ⟨lt_of_le_of_ne (hU.primeIdealOf_le_of_specializes hx hy h.1) fun heq =>
+  refine ⟨lt_of_le_of_ne ((primeIdealOf_le_of_specializes hU hx hy h.1)) fun heq =>
     h.2.1 (by rw [← hxQ, ← hyP, heq]), fun Z hQZ hZP => ?_⟩
   rcases h.2.2 _ (hxQ ▸ hsp hQZ.le) (hyP ▸ hsp hZP.le) with heq | heq
   · exact (ne_of_lt hQZ) (hinj (heq.trans hxQ.symm)).symm
@@ -179,13 +181,13 @@ there is a prime `𝔭` of the local ring at `y` — the one cut out by `x` in a
 neighbourhood of `y` — with `dim 𝒪_y = height 𝔭 + dim (𝒪_y / 𝔭)` and `dim 𝒪_x = height 𝔭`.
 The prime is proper for a nontrivial specialization, and covered by the maximal ideal for an
 immediate one. -/
-private theorem stalk_dimension_formula_of_specializes {S : Scheme.{u}} (hS : IsCohenMacaulay S)
+private theorem stalk_dimension_formula_of_specializes {S : AlgebraicGeometry.Scheme.{u}} (hS : IsCohenMacaulay S)
     {x y : S} (hxy : x ⤳ y) :
     ∃ p : Ideal (S.presheaf.stalk y), p.IsPrime ∧
       (x ≠ y → p ≠ IsLocalRing.maximalIdeal (S.presheaf.stalk y)) ∧
       ringKrullDim (S.presheaf.stalk y) = p.height + ringKrullDim (S.presheaf.stalk y ⧸ p) ∧
       ringKrullDim (S.presheaf.stalk x) = p.height ∧
-      (∀ (hp : p.IsPrime) (_ : IsImmediateSpecialization x y),
+      (∀ (hp : p.IsPrime) (_ : TopologicalSpace.IsImmediateSpecialization x y),
         (⟨p, hp⟩ : PrimeSpectrum (S.presheaf.stalk y)) ⋖ ⊤) := by
   classical
   obtain ⟨U, hyU, _, _⟩ := hS.exists_affineOpen y
@@ -194,7 +196,7 @@ private theorem stalk_dimension_formula_of_specializes {S : Scheme.{u}} (hS : Is
   let yU : U.val := ⟨y, hyU⟩
   let Q : PrimeSpectrum Γ(S, U.val) := U.property.primeIdealOf xU
   let P : PrimeSpectrum Γ(S, U.val) := U.property.primeIdealOf yU
-  have hQP : Q.asIdeal ≤ P.asIdeal := U.property.primeIdealOf_le_of_specializes hxU hyU hxy
+  have hQP : Q.asIdeal ≤ P.asIdeal := (AlgebraicGeometry.IsAffineOpen.primeIdealOf_le_of_specializes U.property hxU hyU hxy)
   obtain ⟨_, hCM⟩ := ((isCohenMacaulay_tfae_stalk S).out 1 2 rfl rfl).mp hS
   obtain ⟨hN, hCMloc⟩ := hCM y
   let R := S.presheaf.stalk y
@@ -235,12 +237,12 @@ private theorem stalk_dimension_formula_of_specializes {S : Scheme.{u}} (hS : Is
         ⟨P, Set.mem_Iic.mpr le_rfl⟩ from
       Subtype.ext (PrimeSpectrum.ext hunderP)]
   exact covBy_top_iff.2 (Set.Iic.isCoatom_iff.2
-    (U.property.primeIdealOf_covBy_of_isImmediateSpecialization hxU hyU h))
+    ((AlgebraicGeometry.IsAffineOpen.primeIdealOf_covBy_of_isImmediateSpecialization U.property hxU hyU h)))
 
 /-- Along a specialization `x ⤳ y` on a Cohen--Macaulay scheme, given the local dimension
 formula at a prime `𝔭` of the local ring at `y`, the negative local-ring dimension at `x` exceeds
 the one at `y` by the dimension of `𝒪_y / 𝔭`. -/
-private theorem negativeLocalRingDimension_eq_add_of_dimension_formula {S : Scheme.{u}}
+private theorem negativeLocalRingDimension_eq_add_of_dimension_formula {S : AlgebraicGeometry.Scheme.{u}}
     (hS : IsCohenMacaulay S) {x y : S} (p : Ideal (S.presheaf.stalk y)) [p.IsPrime]
     (hformula : ringKrullDim (S.presheaf.stalk y) =
       p.height + ringKrullDim (S.presheaf.stalk y ⧸ p))
@@ -264,9 +266,9 @@ private theorem negativeLocalRingDimension_eq_add_of_dimension_formula {S : Sche
 the local ring is a dimension function: it strictly increases along a nontrivial generization,
 and drops by exactly one along an immediate specialization. -/
 @[stacks 0F91 "the dimension function", sga "6 X 1.5" "CM S, (1.5.1) on S"]
-theorem IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction {S : Scheme.{u}}
+theorem IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction {S : AlgebraicGeometry.Scheme.{u}}
     (hS : IsCohenMacaulay S) :
-    ∃ d : DimensionFunction S, ∀ s : S, d s = negativeLocalRingDimension S s := by
+    ∃ d : TopologicalSpace.DimensionFunction S, ∀ s : S, d s = negativeLocalRingDimension S s := by
   refine (TopologicalSpace.exists_dimensionFunction_iff (negativeLocalRingDimension S)).2
     ⟨fun x y hxy hne => ?_, fun x y hxy => ?_⟩
   · obtain ⟨p, hp, hpne, hformula, hdimx, _⟩ := stalk_dimension_formula_of_specializes hS hxy
@@ -292,3 +294,4 @@ theorem IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction {S : Sche
     omega
 
 end AlgebraicGeometry
+end Stacks

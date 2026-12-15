@@ -42,14 +42,16 @@ it, compatibly with the comparison maps, with the derived tensor product
 * [Stacks Project, Tag 0FTE](https://stacks.math.columbia.edu/tag/0FTE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -69,12 +71,12 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
 
 variable (f : RingedToposHom X X)
-  (e : toposDirectImageModules (X := X) (Y := X) f ≅ 𝟭 (SheafOfModules.{u} (toRingCat X.J X.O)))
+  (e : toposDirectImageModules (X := X) (Y := X) f ≅ 𝟭 (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
   [NatTrans.IsMonoidal e.hom]
 
 include e in
 /-- The inverse comparison `𝟭 ≅ f_*` carries the tensorator of `f_*` to the identity. -/
-theorem tensorHom_inv_comp_μ_of_iso (M N : SheafOfModules.{u} (toRingCat X.J X.O)) :
+theorem tensorHom_inv_comp_μ_of_iso (M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     (e.inv.app M ⊗ₘ e.inv.app N) ≫
         Functor.LaxMonoidal.μ (toposDirectImageModules (X := X) (Y := X) f) M N =
       e.inv.app (M ⊗ N) :=
@@ -83,17 +85,17 @@ theorem tensorHom_inv_comp_μ_of_iso (M N : SheafOfModules.{u} (toRingCat X.J X.
 include e in
 /-- The inverse comparison `𝟭 ≅ f_*` at the unit is the unit of the lax structure of `f_*`. -/
 theorem inv_app_unit_of_iso :
-    e.inv.app (𝟙_ (SheafOfModules.{u} (toRingCat X.J X.O))) =
+    e.inv.app (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) =
       Functor.LaxMonoidal.ε (toposDirectImageModules (X := X) (Y := X) f) :=
   (Category.id_comp _).symm.trans (NatTrans.IsMonoidal.unit (τ := e.inv))
 
-variable (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+variable (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 include e in
 /-- The image of a multiplication under `f_*`, after the comparisons, is the multiplication
 followed by the comparison. -/
 theorem mapMul_comp_inv_app_of_iso
-    {P Q R : SheafOfModules.{u} (toRingCat X.J X.O)} (μ' : P ⊗ Q ⟶ R) :
+    {P Q R : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)} (μ' : P ⊗ Q ⟶ R) :
     μ' ≫ e.inv.app R =
       (e.inv.app P ⊗ₘ e.inv.app Q) ≫
         Stacks.MonoidalGraded.mapMul (toposDirectImageModules (X := X) (Y := X) f) μ' := by
@@ -105,7 +107,7 @@ include e in
 /-- An action `P ⊗ Q ⟶ R` restricted along the comparison in the second factor and transported
 along `f_*`, after the comparison in the first factor, is the action followed by the comparison. -/
 theorem whiskerLeft_comp_mapMul_comp_inv_app_of_iso
-    {P Q R : SheafOfModules.{u} (toRingCat X.J X.O)} (s : P ⊗ Q ⟶ R) :
+    {P Q R : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)} (s : P ⊗ Q ⟶ R) :
     s ≫ e.inv.app R =
       (e.inv.app P ⊗ₘ 𝟙 Q) ≫ ((toposDirectImageModules (X := X) (Y := X) f).obj P ◁ e.inv.app Q ≫
         Stacks.MonoidalGraded.mapMul (toposDirectImageModules (X := X) (Y := X) f) s) := by
@@ -208,7 +210,7 @@ def toposDGPullbackIsoOfIso :
     (isUnital_toposAlgebraHomOfIso f e A)).leftAdjointUniq
       (Adjunction.id.ofNatIsoRight (toposPushforwardIsoOfIso f e A))
 
-variable {A} {A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A} {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
 /-- The functor `M ↦ f^*M ⊗_A N` of Tag 0FTE along `(f, A ⟶ f_*A)` is `M ↦ M ⊗_A N`. -/
@@ -290,7 +292,7 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
 identity functor, at the `toRingCat` spelling of the structure sheaf. -/
 abbrev toposDirectImageIdIso :
     toposDirectImageModules (X := X) (Y := X) (RingedToposHom.id X) ≅
-      𝟭 (SheafOfModules.{u} (toRingCat X.J X.O)) :=
+      𝟭 (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :=
   pushforwardModulesIdIso X
 
 /-- The comparison `id_* ≅ 𝟭` is monoidal, at the `toRingCat` spelling. -/
@@ -298,7 +300,7 @@ instance isMonoidal_toposDirectImageIdIso_hom :
     NatTrans.IsMonoidal (toposDirectImageIdIso (X := X)).hom :=
   isMonoidal_pushforwardModulesIdIso_hom X
 
-variable (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+variable (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- **The identity homomorphism `A ⟶ id_*A`** of sheaves of differential graded algebras along
 the identity morphism of a ringed topos: in degree `n` it is the comparison `A^n ≅ id_*A^n`, the
@@ -313,7 +315,7 @@ theorem isUnital_toposIdAlgebraHom : (toposIdAlgebraHom A).IsUnital :=
   isUnital_toposAlgebraHomOfIso _ _ A
 
 
-variable {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
 /-- The functor `M ↦ id^*M ⊗_A N` of Tag 0FTE at the identity is `M ↦ M ⊗_A N`, on homotopy
@@ -375,3 +377,4 @@ end Tags
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

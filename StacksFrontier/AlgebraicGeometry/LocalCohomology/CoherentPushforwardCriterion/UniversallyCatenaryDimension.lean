@@ -47,33 +47,35 @@ the criterion rewrites the goal with no bridging lemma.
 * [Stacks Project, Tag 0AW6](https://stacks.math.columbia.edu/tag/0AW6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 open Stacks.LocalCohomology (isCoherent_pushforward_iff_forall_two_le_ringKrullDim)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of the reduced closure of a point of a locally Noetherian, universally
 catenary scheme is a Noetherian local domain, and it is again universally catenary because it is
 a quotient of the local ring of the ambient scheme. -/
 theorem isDomain_isNoetherianRing_isUniversallyCatenary_stalk_vanishingIdeal_closure
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (hX : Scheme.IsUniversallyCatenary X) (x : X)
-    (y : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme) :
-    IsDomain ((Scheme.IdealSheafData.vanishingIdeal
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (hX : Scheme.IsUniversallyCatenary X) (x : X)
+    (y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme) :
+    IsDomain ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk y) ∧
-      IsNoetherianRing ((Scheme.IdealSheafData.vanishingIdeal
+      IsNoetherianRing ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk y) ∧
       Ring.IsUniversallyCatenary (X.presheaf.stalk
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set X))).subschemeι y)) := by
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure _
-  have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
   exact ⟨inferInstance, inferInstance,
@@ -85,34 +87,34 @@ of `{x}` whose local ring in `X` has `(S₁)` formal fibres. Then every associat
 completion `𝒪^∧_{closure {x}, y}` satisfies `dim(𝒪^∧_{closure {x}, y} / 𝔭) ≥ 2` exactly when
 `dim(𝒪_{closure {x}, y}) ≥ 2`. -/
 theorem two_le_ringKrullDim_quotient_completedStalk_iff_two_le_ringKrullDim_stalk
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (hX : Scheme.IsUniversallyCatenary X) (x : X)
-    (y : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (hX : Scheme.IsUniversallyCatenary X) (x : X)
+    (y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme)
     (hFibres : ∀ q : PrimeSpectrum (X.presheaf.stalk
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set X))).subschemeι y)),
-      HasSerreCondition (X.completedLocalRing ((Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set X))).subschemeι y)
-        ⊗[X.presheaf.stalk ((Scheme.IdealSheafData.vanishingIdeal
+      HasSerreCondition ((AlgebraicGeometry.Scheme.completedLocalRing X ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+            (Closeds.closure ({x} : Set X))).subschemeι y))
+        ⊗[X.presheaf.stalk ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({x} : Set X))).subschemeι y)]
           q.asIdeal.ResidueField) 1) :
-    (∀ p : Ideal ((Scheme.IdealSheafData.vanishingIdeal
-        (Closeds.closure ({x} : Set X))).subscheme.completedLocalRing y),
-      IsAssociatedPrimeStacks ((Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set X))).subscheme.completedLocalRing y)
-        ((Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set X))).subscheme.completedLocalRing y) p →
-        2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set X))).subscheme.completedLocalRing y ⧸ p)) ↔
-      2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+    (∀ p : Ideal ((AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (Closeds.closure ({x} : Set X))).subscheme y)),
+      IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (Closeds.closure ({x} : Set X))).subscheme y))
+        ((AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (Closeds.closure ({x} : Set X))).subscheme y)) p →
+        2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (Closeds.closure ({x} : Set X))).subscheme y) ⧸ p)) ↔
+      2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk y) := by
   obtain ⟨hDom, hNoeth, hUC⟩ :=
     isDomain_isNoetherianRing_isUniversallyCatenary_stalk_vanishingIdeal_closure hX x y
   have := hDom
   have := hNoeth
   exact le_ringKrullDim_quotient_adicCompletion_iff_of_surjective
-    (((Scheme.IdealSheafData.vanishingIdeal
+    (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι.stalkMap y).hom)
-    ((Scheme.IdealSheafData.vanishingIdeal
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι.stalkMap_surjective y) hUC hFibres 2
 
 /-- **[Stacks, Tag 0AWB].** Let `j : U ⟶ X` be an open immersion with `X` locally Noetherian and
@@ -127,20 +129,20 @@ The associated-prime criterion of [Stacks, Tag 0BK3] is supplied by
 condition pointwise to the dimension of the local ring itself. -/
 @[stacks 0AWB, ega "IV 5.11.4" "(ii)"]
 theorem isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure
-    {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
-    {F : U.Modules} [F.IsCoherent]
+    {U X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    {F : U.Modules} [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∉ j.opensRange →
       ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
-    ((Scheme.Modules.pushforward j).obj F).IsCoherent ↔
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F)) ↔
       ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
-        ∀ y : (Scheme.IdealSheafData.vanishingIdeal
+        ∀ y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({j x} : Set X))).subscheme,
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({j x} : Set X))).subschemeι y ∉ j.opensRange →
-          2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+          2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({j x} : Set X))).subscheme.presheaf.stalk y) := by
   rw [isCoherent_pushforward_iff_forall_two_le_ringKrullDim j F]
   refine forall_congr' fun x => forall_congr' fun _ => forall_congr' fun y =>
@@ -151,3 +153,4 @@ theorem isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure
 end AlgebraicGeometry
 
 end
+end Stacks

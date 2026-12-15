@@ -24,9 +24,10 @@ properties `HasLocalEdgesTotalSiteDescent` and `HasLocalTrianglesTotalSiteDescen
 * [Stacks Project, Tag 09VU](https://stacks.math.columbia.edu/tag/09VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -339,3 +340,4 @@ end Hypercovering
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

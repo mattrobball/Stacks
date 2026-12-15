@@ -16,6 +16,7 @@ public import StacksFrontier.RingTheory.Koszul.Regular
 public import StacksFrontier.RingTheory.Koszul.Relations
 public import StacksFrontier.RingTheory.Koszul.Augmentation
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -76,7 +77,7 @@ namespace Koszul
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ## Shared infrastructure
 
@@ -105,7 +106,7 @@ translated) to land in the cochain setting.
 
 section Reindex
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C] [HasCountableCoproducts C]
 
@@ -714,3 +715,4 @@ end Append
 end Koszul
 
 end
+end Stacks

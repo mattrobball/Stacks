@@ -36,6 +36,7 @@ definition up for the whole file.
 * [Stacks Project, Tag 0DZ8](https://stacks.math.columbia.edu/tag/0DZ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uk uB uN
@@ -667,3 +668,4 @@ private theorem exists_cotangentSpaceMap_of_lift_difference
 end Deformation.Examples
 
 end
+end Stacks

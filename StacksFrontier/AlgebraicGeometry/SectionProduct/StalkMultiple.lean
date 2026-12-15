@@ -268,40 +268,40 @@ sheafification, on stalks. -/
 theorem pstalkHom_sheafify_map_toSheafify
     {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q) (x : X)
     (v : TopCat.Presheaf.stalk (C := Ab.{u}) P.presheaf x) :
-    pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x
-        (pstalkHom (toSheafify X.presheaf (hStruct X) P) x v) =
-      pstalkHom (toSheafify X.presheaf (hStruct X) Q) x (pstalkHom φ x v) := by
-  have hnat : φ ≫ toSheafify X.presheaf (hStruct X) Q =
-      toSheafify X.presheaf (hStruct X) P ≫
-        (forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ) :=
+    pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x
+        (pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x v) =
+      pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x (pstalkHom φ x v) := by
+  have hnat : φ ≫ SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q =
+      SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P ≫
+        (forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) :=
     (sheafifyAdjunction X.presheaf (hStruct X)).unit.naturality φ
-  have l := pstalkHom_comp (toSheafify X.presheaf (hStruct X) P)
-    ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x v
-  have r := pstalkHom_comp φ (toSheafify X.presheaf (hStruct X) Q) x v
+  have l := pstalkHom_comp (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P)
+    ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x v
+  have r := pstalkHom_comp φ (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x v
   have e := congrArg
-    (fun α : P ⟶ (forgetFun X).obj ((sheafify X.presheaf (hStruct X)).obj Q) =>
+    (fun α : P ⟶ (forgetFun X).obj ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q) =>
       pstalkHom α x v) hnat
   exact l.symm.trans (e.symm.trans r)
 
 /-- **Sheafification preserves "every value is an `r`-multiple".** -/
 theorem PStalkMulLE.sheafify_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} {φ : P ⟶ Q}
     {x : X} {r : X.presheaf.stalk x} (h : PStalkMulLE φ x r) :
-    PStalkMulLE ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x r := by
+    PStalkMulLE ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x r := by
   intro w
   obtain ⟨v, rfl⟩ := (pstalkHom_toSheafify_bijective P x).2 w
   obtain ⟨z, hz⟩ := h v
-  exact ⟨pstalkHom (toSheafify X.presheaf (hStruct X) Q) x z,
+  exact ⟨pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x z,
     (pstalkHom_sheafify_map_toSheafify φ x v).trans
       ((congrArg _ hz).trans (pstalkHom_smul _ x r z))⟩
 
 /-- **Sheafification preserves "every `r`-multiple is a value".** -/
 theorem PStalkMulGE.sheafify_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} {φ : P ⟶ Q}
     {x : X} {r : X.presheaf.stalk x} (h : PStalkMulGE φ x r) :
-    PStalkMulGE ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x r := by
+    PStalkMulGE ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x r := by
   intro z'
   obtain ⟨z, rfl⟩ := (pstalkHom_toSheafify_bijective Q x).2 z'
   obtain ⟨v, hv⟩ := h z
-  exact ⟨pstalkHom (toSheafify X.presheaf (hStruct X) P) x v,
+  exact ⟨pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x v,
     (pstalkHom_sheafify_map_toSheafify φ x v).trans
       ((congrArg _ hv).trans (pstalkHom_smul _ x r z))⟩
 
@@ -471,18 +471,18 @@ theorem stalkMulGE_iso_comp_iff (e : K ≅ M) {φ : M ⟶ N} :
 spelling. -/
 theorem stalkMulLE_sheafify_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q)
     (h : PStalkMulLE φ x r) :
-    StalkMulLE (M := (sheafify X.presheaf (hStruct X)).obj P)
-      (N := (sheafify X.presheaf (hStruct X)).obj Q)
-      ((sheafify X.presheaf (hStruct X)).map φ) x r :=
+    StalkMulLE (M := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj P)
+      (N := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q)
+      ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) x r :=
   (stalkMulLE_iff_pStalkMulLE _).2 h.sheafify_map
 
 /-- **Sheafification preserves "every `r`-multiple is a value"**, in the `Scheme.Modules`
 spelling. -/
 theorem stalkMulGE_sheafify_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q)
     (h : PStalkMulGE φ x r) :
-    StalkMulGE (M := (sheafify X.presheaf (hStruct X)).obj P)
-      (N := (sheafify X.presheaf (hStruct X)).obj Q)
-      ((sheafify X.presheaf (hStruct X)).map φ) x r :=
+    StalkMulGE (M := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj P)
+      (N := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q)
+      ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) x r :=
   (stalkMulGE_iff_pStalkMulGE _).2 h.sheafify_map
 
 /-- The sheaf of rings `𝒪_X` in the form taken by `Stacks.SheafOfModules.Tensor.sheafTensor`. -/
@@ -497,9 +497,9 @@ open Stacks.SheafOfModules.Tensor in
 the isomorphism `Stacks.SheafOfModules.Tensor.sheafificationIso`. -/
 private theorem stalkMulLE_sheafification_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf}
     (φ : P ⟶ Q) (h : PStalkMulLE φ x r) :
-    StalkMulLE (M := (sheafification (commRingSheaf X)).obj P)
-      (N := (sheafification (commRingSheaf X)).obj Q)
-      ((sheafification (commRingSheaf X)).map φ) x r :=
+    StalkMulLE (M := (SheafOfModules.Tensor.sheafification (commRingSheaf X)).obj P)
+      (N := (SheafOfModules.Tensor.sheafification (commRingSheaf X)).obj Q)
+      ((SheafOfModules.Tensor.sheafification (commRingSheaf X)).map φ) x r :=
   (stalkMulLE_iso_comp_iff ((SheafOfModules.Tensor.sheafificationIso (commRingSheaf X)).app P)).1
     (stalkMulLE_congr ((SheafOfModules.Tensor.sheafificationIso (commRingSheaf X)).hom.naturality φ)
       ((stalkMulLE_comp_iso_iff
@@ -511,9 +511,9 @@ open Stacks.SheafOfModules.Tensor in
 `Stacks.SectionProduct.stalkMulLE_sheafification_map`. -/
 private theorem stalkMulGE_sheafification_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf}
     (φ : P ⟶ Q) (h : PStalkMulGE φ x r) :
-    StalkMulGE (M := (sheafification (commRingSheaf X)).obj P)
-      (N := (sheafification (commRingSheaf X)).obj Q)
-      ((sheafification (commRingSheaf X)).map φ) x r :=
+    StalkMulGE (M := (SheafOfModules.Tensor.sheafification (commRingSheaf X)).obj P)
+      (N := (SheafOfModules.Tensor.sheafification (commRingSheaf X)).obj Q)
+      ((SheafOfModules.Tensor.sheafification (commRingSheaf X)).map φ) x r :=
   (stalkMulGE_iso_comp_iff ((SheafOfModules.Tensor.sheafificationIso (commRingSheaf X)).app P)).1
     (stalkMulGE_congr ((SheafOfModules.Tensor.sheafificationIso (commRingSheaf X)).hom.naturality φ)
       ((stalkMulGE_comp_iso_iff

@@ -42,15 +42,17 @@ many irreducible components.
 * [Stacks Project, Section 0GJ2](https://stacks.math.columbia.edu/tag/0GJ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The strict henselization of an object `U` of the small étale site of `S` at a geometric point
 `s` is the strict henselization of `S` at the image of `s`: the canonical morphism of strict
@@ -62,14 +64,14 @@ public theorem strictHenselizationSquareMap_comp_strictHenselizationEtaleFactor
         strictHenselizationEtaleFactor B S hS (s.map (B.inclusion.map U.obj.hom)) U
           ⟨s.hom, rfl⟩ =
       strictHenselizationToBase B U.obj.left.obj U.obj.left.property s := by
-  have hetale : Etale (B.inclusion.map U.obj.hom) := U.property
+  have hetale : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
   have hp : (geometricPointToStrictHenselization B U.obj.left.obj U.obj.left.property s)
         (closedPoint s.residueField) =
       closedPoint (CommRingCat.of ↥(etaleLocalRing B U.obj.left.obj U.obj.left.property s)) := by
     have : IsLocalHom (CommRingCat.ofHom
         (structureSheafStalkToGeometricField B U.obj.left.obj U.obj.left.property s)).hom :=
       isLocalHom_structureSheafStalkToGeometricField B U.obj.left.obj U.obj.left.property s
-    exact Spec_closedPoint
+    exact AlgebraicGeometry.Spec_closedPoint
   have huniq := exists_lift_of_strictlyHenselian_of_weaklyEtale
     (B.inclusion.map U.obj.hom)
     (strictHenselizationToBase B U.obj.left.obj U.obj.left.property s ≫
@@ -170,7 +172,7 @@ public theorem bijective_germ_iff_of_specializes (U : SmallEtale B S hS)
 /-- A property of geometric points of a scheme which is invariant along specializations cuts out
 an open subset, provided every quasi-compact open of the scheme has finitely many irreducible
 components. -/
-public theorem exists_opens_of_geometricPoint_specialization_invariant {X : Scheme.{u}}
+public theorem exists_opens_of_geometricPoint_specialization_invariant {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (P : GeometricPoint X → Prop)
     (hP : ∀ s t : GeometricPoint X, t.hom default ⤳ s.hom default → (P s ↔ P t)) :
@@ -202,3 +204,4 @@ public theorem exists_opens_of_geometricPoint_specialization_invariant {X : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

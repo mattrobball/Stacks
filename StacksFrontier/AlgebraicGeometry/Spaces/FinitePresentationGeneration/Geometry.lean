@@ -64,6 +64,7 @@ such a square.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -77,14 +78,15 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The direct sum of two `𝒪_X`-modules of finite presentation is of finite presentation. -/
 theorem isFinitePresentation_biprod {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -235,7 +237,7 @@ theorem nonempty_finiteAffineChartCover_edsInter (hV : IsAffineSpace B S hS V)
   refine nonempty_finiteAffineChartCover_of_iso B S hS _ eP
     (compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS (hqc.of_iso B S hS eP)) ?_
   intro U' V' hU' hV'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
   have h1 : terminal.from ((BigFppfOver.toScheme B S hS).obj
       (hq.rep.pullback (𝟙 (yoneda.obj A)))) =
       (BigFppfOver.toScheme B S hS).map (hq.rep.snd (𝟙 (yoneda.obj A))) ≫
@@ -251,7 +253,7 @@ of a quasi-coherent module over any chart is, locally on the chart, a finite lin
 restrictions of global sections (Descent 03DX(2) over affine charts). -/
 theorem generatedByGlobalSections_of_isAffineSpace {V : AlgebraicSpaces B S hS}
     (hV : IsAffineSpace B S hS V.obj) (F : Modules.{u, u} B S hS V.obj V.property)
-    (hF : F.IsQuasicoherentOnSite) (T : SmallEtale B S hS V.obj) (s : F.val.obj (op T)) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (T : SmallEtale B S hS V.obj) (s : F.val.obj (op T)) :
     Sieve.mk (fun T' (g : T' ⟶ T) => ∃ (n : ℕ) (m : Fin n → F.val.sections)
         (a : Fin n → (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS V.obj V.property).O).obj.obj (op T')),
@@ -280,7 +282,7 @@ a combination of restrictions of global sections (Descent 03DX(2)), and finitely
 sections define a map from a finite free module. -/
 theorem isLocallyFpGenerated_of_isAffineSpace {V : AlgebraicSpaces B S hS}
     (hV : IsAffineSpace B S hS V.obj) (F : Modules.{u, u} B S hS V.obj V.property)
-    (hF : F.IsQuasicoherentOnSite) : IsLocallyFpGenerated B S hS V.property F := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : IsLocallyFpGenerated B S hS V.property F := by
   intro T s
   refine (SmallEtale.topology B S hS V.obj).superset_covering ?_
     (generatedByGlobalSections_of_isAffineSpace B S hS hV F hF T s)
@@ -302,3 +304,4 @@ theorem isLocallyFpGenerated_of_isAffineSpace {V : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

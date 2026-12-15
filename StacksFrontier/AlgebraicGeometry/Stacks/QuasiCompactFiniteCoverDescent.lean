@@ -37,35 +37,37 @@ fppf site of a scheme `S`:
 * [Stacks Project, Tag 0DQK](https://stacks.math.columbia.edu/tag/0DQK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering sieve of an affine object of the big fppf site of `S` contains a finite family of
 arrows with affine sources whose images cover the base. -/
 theorem exists_finite_affine_family_of_mem_topology {A : BigFppfOver B S hS}
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     {R : Sieve A} (hR : R ∈ BigFppfOver.topology B S hS A) :
     ∃ (I : Type u) (_ : Finite I) (V : I → BigFppfOver B S hS) (v : ∀ i, V i ⟶ A),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧ (∀ i, R.arrows (v i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧ (∀ i, R.arrows (v i)) ∧
         ∀ x : (BigFppfOver.toScheme B S hS).obj A,
           ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (v i)).base := by
   classical
   choose V v hVaff hVR hVflat hVlfp hVmem using fun x =>
     BigFppfOver.exists_affine_mem_of_mem_topology B S hS hR x
   let _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj A) :=
-    @Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj A) hA
+    @AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj A) hA
   have hopen : ∀ x, IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map (v x)).base) := by
     intro x
     have _ := hVflat x
     have _ := hVlfp x
-    exact (Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map (v x))).isOpen_range
+    exact (AlgebraicGeometry.Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map (v x))).isOpen_range
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
     (fun x => Set.range ((BigFppfOver.toScheme B S hS).map (v x)).base) hopen
     (fun x _ => Set.mem_iUnion.2 ⟨x, hVmem x⟩)
@@ -79,7 +81,7 @@ stack of a single affine object of the big fppf site of `S`. -/
 theorem exists_affine_isSurjective_of_isQuasiCompactStack (𝒯 : AlgebraicStacks.{u, w} B S hS)
     (h𝒯 : IsQuasiCompactStack.{u, w} B S hS 𝒯.val 𝒯.property) :
     ∃ (A : BigFppfOver B S hS) (α : schemeStack.{u, w} B S hS A ⟶ 𝒯),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧ IsSurjective B S hS α := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧ IsSurjective B S hS α := by
   classical
   obtain ⟨U, a₁, ha₁sm, ha₁su⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
   let _ := pointTopology B S hS (schemeStack.{u, w} B S hS U).val
@@ -160,7 +162,7 @@ theorem isQuasiCompactStack_twoFibreProduct_of_finite_cover
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd (a i)).property := by
     intro i
     have h1 := isQuasiCompactStack_of_isTwoFibreProduct B S hS
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (a i ≫ g) f))
       (isTwoFibreProduct_cancelSndSquareAlgebraicStacks B S hS f g (a i) (a i ≫ g)
         (Iso.refl _))
@@ -199,9 +201,10 @@ theorem isQuasiCompactStack_twoFibreProduct_of_finite_cover
       (twoFibreProductAlgebraicStack B S hS f g).val
       (twoFibreProductAlgebraicStack B S hS f g).property := ⟨hcompact⟩
   exact isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap hQ)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f) hmain
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

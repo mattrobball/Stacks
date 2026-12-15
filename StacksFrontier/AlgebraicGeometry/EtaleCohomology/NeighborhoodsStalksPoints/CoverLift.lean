@@ -29,11 +29,13 @@ the algebraically closed fields of Stacks 03PO.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Scheme.Cover
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Cover
 
 /-- Let `s : Spec Ω ⟶ S` be a geometric point of `S`, with `Ω` separably closed, and let
 `(U, u)` be an étale neighborhood of `s`, that is `f : U ⟶ S` is étale and `u ≫ f = s`. Then
@@ -41,22 +43,23 @@ for every étale covering `𝒰` of `U` there are an index `i` and a lift `uᵢ`
 so that `(𝒰.X i, uᵢ)` is an étale neighborhood of `s` and `𝒰.f i` is a morphism of étale
 neighborhoods `(𝒰.X i, uᵢ) ⟶ (U, u)`. -/
 @[stacks 03PR]
-theorem exists_etaleNeighborhood_lift {S U : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
-    (s : Spec (.of Ω) ⟶ S) (f : U ⟶ S) [Etale f] (u : Spec (.of Ω) ⟶ U) (hu : u ≫ f = s)
-    (𝒰 : U.Cover.{v} etalePrecoverage) :
-    ∃ (i : 𝒰.I₀) (uᵢ : Spec (.of Ω) ⟶ 𝒰.X i),
-      Etale (𝒰.f i ≫ f) ∧ uᵢ ≫ 𝒰.f i ≫ f = s ∧ uᵢ ≫ 𝒰.f i = u := by
-  have : JointlySurjective etalePrecoverage := by
+theorem exists_etaleNeighborhood_lift {S U : AlgebraicGeometry.Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ S) (f : U ⟶ S) [AlgebraicGeometry.Etale f] (u : AlgebraicGeometry.Spec (.of Ω) ⟶ U) (hu : u ≫ f = s)
+    (𝒰 : U.Cover.{v} AlgebraicGeometry.Scheme.etalePrecoverage) :
+    ∃ (i : 𝒰.I₀) (uᵢ : AlgebraicGeometry.Spec (.of Ω) ⟶ 𝒰.X i),
+      AlgebraicGeometry.Etale (𝒰.f i ≫ f) ∧ uᵢ ≫ 𝒰.f i ≫ f = s ∧ uᵢ ≫ 𝒰.f i = u := by
+  have : AlgebraicGeometry.Scheme.JointlySurjective AlgebraicGeometry.Scheme.etalePrecoverage := by
     refine ⟨fun R hR x => ?_⟩
-    change R ∈ Scheme.precoverage @Etale _ at hR
+    change R ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale _ at hR
     rcases hR with ⟨hJ, -⟩
-    change R ∈ Scheme.jointlySurjectivePrecoverage _ at hJ
-    rw [Scheme.jointlySurjectivePrecoverage,
+    change R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage _ at hJ
+    rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
       Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hJ
     exact hJ x
   obtain ⟨i, y, hy⟩ := 𝒰.exists_eq (u default)
-  have : Etale (𝒰.f i) := 𝒰.map_prop i
-  obtain ⟨uᵢ, huᵢ, -⟩ := exists_fac_of_etale_of_isSepClosed (𝒰.f i) u y hy
+  have : AlgebraicGeometry.Etale (𝒰.f i) := 𝒰.map_prop i
+  obtain ⟨uᵢ, huᵢ, -⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed (𝒰.f i) u y hy
   exact ⟨i, uᵢ, inferInstance, by rw [← Category.assoc, huᵢ, hu], huᵢ⟩
 
 end AlgebraicGeometry.Scheme.Cover
+end Stacks

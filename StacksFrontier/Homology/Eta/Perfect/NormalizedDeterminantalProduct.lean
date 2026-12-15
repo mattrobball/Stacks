@@ -96,48 +96,48 @@ variable {A : Type u} [CommRing A]
 
 /-- The exponent `q - χ_i(M^•)` normalizing the `i`-th determinantal ideal, where
 `χ_i(M^•) = ∑_{j ≥ i} (-1)^{j-i} rk(M^j)` is the tail Euler characteristic. -/
-def normalizedExponent (M : BoundedComplex A) (q : ℕ) (i : ℤ) : ℕ :=
+def _root_.Stacks.BoundedComplex.normalizedExponent (M : Stacks.BoundedComplex A) (q : ℕ) (i : ℤ) : ℕ :=
   ((q : ℤ) - M.tailEulerCharacteristic i).toNat
 
 /-- If `χ_i(M^•) ≤ q`, then `(q - χ_i(M^•)) + χ_i(M^•) = q`. -/
-theorem normalizedExponent_add (M : BoundedComplex A) {q : ℕ} {i : ℤ}
+theorem _root_.Stacks.BoundedComplex.normalizedExponent_add (M : Stacks.BoundedComplex A) {q : ℕ} {i : ℤ}
     (h : M.tailEulerCharacteristic i ≤ (q : ℤ)) :
     ((M.normalizedExponent q i : ℕ) : ℤ) + M.tailEulerCharacteristic i = q := by
-  rw [normalizedExponent, Int.toNat_of_nonneg (sub_nonneg.mpr h)]
+  rw [Stacks.BoundedComplex.normalizedExponent, Int.toNat_of_nonneg (sub_nonneg.mpr h)]
   ring
 
 /-- The **normalized determinantal product** `∏_{i ∈ s} f^{q - χ_i(M^•)} I_i(M^•, f)` over a
 finite set `s` of degrees and a bound `q` on the tail Euler characteristics. -/
-def normalizedProduct (M : BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) : Ideal A :=
-  ∏ i ∈ s, Ideal.span {f ^ M.normalizedExponent q i} * idealI M f i
+def _root_.Stacks.BoundedComplex.normalizedProduct (M : Stacks.BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) : Ideal A :=
+  ∏ i ∈ s, Ideal.span {f ^ M.normalizedExponent q i} * Stacks.idealI M f i
 
 /-- The normalizing factors come out of the product as a single power of `f`. -/
-theorem normalizedProduct_eq_pow_mul (M : BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
+theorem _root_.Stacks.BoundedComplex.normalizedProduct_eq_pow_mul (M : Stacks.BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
     M.normalizedProduct f s q
-      = Ideal.span {f ^ (∑ i ∈ s, M.normalizedExponent q i)} * ∏ i ∈ s, idealI M f i :=
+      = Ideal.span {f ^ (∑ i ∈ s, M.normalizedExponent q i)} * ∏ i ∈ s, Stacks.idealI M f i :=
   prod_pow_mul_idealI_eq_pow_mul f M s (M.normalizedExponent q)
 
 /-- A power of `f` lies in the normalized product, since `f^{r_i} ∈ I_i(M^•, f)`. -/
-theorem pow_mem_normalizedProduct (M : BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
+theorem _root_.Stacks.BoundedComplex.pow_mem_normalizedProduct (M : Stacks.BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
     f ^ (∑ i ∈ s, (M.normalizedExponent q i + M.rank i)) ∈ M.normalizedProduct f s q :=
   pow_mem_prod_pow_mul_idealI f M s (M.normalizedExponent q)
 
 /-- The normalized product is finitely generated. -/
-theorem normalizedProduct_fg (M : BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
+theorem _root_.Stacks.BoundedComplex.normalizedProduct_fg (M : Stacks.BoundedComplex A) (f : A) (s : Finset ℤ) (q : ℕ) :
     (M.normalizedProduct f s q).FG :=
   fg_prod_pow_mul_idealI f M s (M.normalizedExponent q)
 
 /-- The normalized product commutes with base change, the tail Euler characteristics and hence
 the normalizing exponents being unchanged. -/
-theorem map_normalizedProduct {B : Type u} [CommRing B] (φ : A →+* B) (M : BoundedComplex A)
+theorem _root_.Stacks.BoundedComplex.map_normalizedProduct {B : Type u} [CommRing B] (φ : A →+* B) (M : Stacks.BoundedComplex A)
     (f : A) (s : Finset ℤ) (q : ℕ) :
     Ideal.map φ (M.normalizedProduct f s q) = (M.baseChange φ).normalizedProduct (φ f) s q :=
   map_prod_pow_mul_idealI φ f M s (M.normalizedExponent q)
 
 /-- **Two complexes representing isomorphic objects have the same normalized product**, even
 after replacing the nonzerodivisor by a unit multiple of it. -/
-theorem normalizedProduct_eq_of_derived_iso_unit (f : A) (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
-    (M N : BoundedComplex A) (s : Finset ℤ) (q : ℕ)
+theorem _root_.Stacks.BoundedComplex.normalizedProduct_eq_of_derived_iso_unit (f : A) (hf : f ∈ nonZeroDivisors A) (u : Aˣ)
+    (M N : Stacks.BoundedComplex A) (s : Finset ℤ) (q : ℕ)
     (hMN : Nonempty ((DerivedCategory.Q).obj M.toCochainComplex ≅
       (DerivedCategory.Q).obj N.toCochainComplex))
     (hM : ∀ i ∈ s, M.tailEulerCharacteristic i ≤ (q : ℤ))
@@ -149,15 +149,15 @@ theorem normalizedProduct_eq_of_derived_iso_unit (f : A) (hf : f ∈ nonZeroDivi
       = Ideal.span {f ^ N.normalizedExponent q i} := by
     rw [mul_pow]
     exact Ideal.span_singleton_mul_left_unit (u.isUnit.pow _) _
-  rw [hspan, ← idealI_unit_mul_eq N f u i]
+  rw [hspan, ← Stacks.idealI_unit_mul_eq N f u i]
   exact pow_mul_idealI_eq_of_derived_iso f hf M N i _ _ hMN
     ((M.normalizedExponent_add (hM i hi)).trans (N.normalizedExponent_add (hN i hi)).symm)
 
 /-- **The normalized products of two complexes over different rings agree after base change to a
 common ring**, when the base-changed complexes represent isomorphic objects there and the two
 nonzerodivisors become unit multiples of one another. -/
-theorem map_normalizedProduct_eq_of_derived_iso_unit {B R : Type u} [CommRing B] [CommRing R]
-    (φ : A →+* R) (ψ : B →+* R) (f : A) (g : B) (M : BoundedComplex A) (N : BoundedComplex B)
+theorem _root_.Stacks.BoundedComplex.map_normalizedProduct_eq_of_derived_iso_unit {B R : Type u} [CommRing B] [CommRing R]
+    (φ : A →+* R) (ψ : B →+* R) (f : A) (g : B) (M : Stacks.BoundedComplex A) (N : Stacks.BoundedComplex B)
     (u : Rˣ) (s : Finset ℤ) (q : ℕ) (hfR : φ f ∈ nonZeroDivisors R)
     (hMN : Nonempty ((DerivedCategory.Q).obj (M.baseChange φ).toCochainComplex ≅
       (DerivedCategory.Q).obj (N.baseChange ψ).toCochainComplex))
@@ -165,8 +165,8 @@ theorem map_normalizedProduct_eq_of_derived_iso_unit {B R : Type u} [CommRing B]
     (hM : ∀ i ∈ s, M.tailEulerCharacteristic i ≤ (q : ℤ))
     (hN : ∀ i ∈ s, N.tailEulerCharacteristic i ≤ (q : ℤ)) :
     Ideal.map φ (M.normalizedProduct f s q) = Ideal.map ψ (N.normalizedProduct g s q) := by
-  rw [map_normalizedProduct, map_normalizedProduct, heq]
-  exact normalizedProduct_eq_of_derived_iso_unit (φ f) hfR u (M.baseChange φ) (N.baseChange ψ)
+  rw [Stacks.BoundedComplex.map_normalizedProduct, Stacks.BoundedComplex.map_normalizedProduct, heq]
+  exact Stacks.BoundedComplex.normalizedProduct_eq_of_derived_iso_unit (φ f) hfR u (M.baseChange φ) (N.baseChange ψ)
     s q hMN hM hN
 
 end BoundedComplex

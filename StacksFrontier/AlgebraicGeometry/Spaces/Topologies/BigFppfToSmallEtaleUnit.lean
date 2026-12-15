@@ -30,15 +30,17 @@ sheaf `G` such that `π_X⁻¹G` is an fppf sheaf; this is the formal part of th
 * [Stacks Project, Tag 0DGF](https://stacks.math.columbia.edu/tag/0DGF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
 
 /-- **The unit of `π_X⁻¹ ⊣ π_{X,*}` is an isomorphism.** -/
 theorem isIso_bigToSmallEtaleMorphism_unit : IsIso (T.bigToSmallEtaleMorphism X).adj.unit := by
@@ -50,6 +52,7 @@ theorem isIso_bigToSmallEtaleMorphism_unit : IsIso (T.bigToSmallEtaleMorphism X)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The unit of the adjunction attached to the identity functor, for two topologies on a
 category with arbitrary morphism universe, is invertible at a sheaf for the coarser topology
@@ -66,7 +69,7 @@ private theorem isIso_sheafAdjunctionContinuousId_unit_app_of_isSheaf {C : Type*
   rw [Adjunction.isIso_unit_app_iff_mem_essImage]
   exact ⟨⟨G.obj, hG⟩, ⟨Iso.refl _⟩⟩
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- **The unit of `ε_X⁻¹ ⊣ ε_{X,*}` at an fppf sheaf.** Let `K` be a big étale sheaf on `X`
@@ -113,3 +116,4 @@ theorem isIso_fppfToSmallEtaleMorphism_unit_app_of_isSheaf (X : T.Spaces)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

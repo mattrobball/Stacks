@@ -62,15 +62,17 @@ Of the other conditions of Stacks 0CG1, (b) is the locality field of Stacks 0CFZ
 * [Stacks Project, Tag 0CG1](https://stacks.math.columbia.edu/tag/0CG1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CG1, (c) ⇒ (a).** Let `P` be étale-smooth local on the source-and-target. If there
 is one diagram over `f : X ⟶ Y` with smooth right-hand vertical morphism `b : V ⟶ Y`, étale
@@ -161,3 +163,4 @@ theorem prop_etale_smooth_diagram_of_prop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

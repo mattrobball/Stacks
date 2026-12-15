@@ -38,9 +38,10 @@ Nothing here is registered: Stacks 07SK is registered on the forms bounded by th
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -180,7 +181,7 @@ public theorem exists_morphism_after_baseChange
   let d := e ≫ j.hom
   let η := iteratedBaseChangeIso (D.map j.hom) (D.map e) (D.map d)
     (D.map_comp e j.hom).symm Yᵢ
-  let raw : pullback Yᵢ.hom (D.map d) ⟶ Zᵢ.left := η.inv.left ≫ gK
+  let raw : Limits.pullback Yᵢ.hom (D.map d) ⟶ Zᵢ.left := η.inv.left ≫ gK
   have hrawa : raw ≫ Zᵢ.hom = pullback.snd Yᵢ.hom (D.map d) ≫ D.map d := by
     dsimp only [raw]
     rw [Category.assoc, hgKa]
@@ -190,20 +191,20 @@ public theorem exists_morphism_after_baseChange
     Over.homMk (pullback.lift raw (pullback.snd Yᵢ.hom (D.map d)) hrawa) (by simp)
   let α := iteratedBaseChangeIso (D.map d) (limit.π D k) (limit.π D i) (limit.w D d) Yᵢ
   let β := iteratedBaseChangeIso (D.map d) (limit.π D k) (limit.π D i) (limit.w D d) Zᵢ
-  let m : pullback Yᵢ.hom (limit.π D i) ⟶ pullback Yᵢ.hom (D.map d) :=
+  let m : Limits.pullback Yᵢ.hom (limit.π D i) ⟶ Limits.pullback Yᵢ.hom (D.map d) :=
     pullback.lift (pullback.fst Yᵢ.hom (limit.π D i))
       (pullback.snd Yᵢ.hom (limit.π D i) ≫ limit.π D k)
       (by rw [Category.assoc, limit.w]; exact pullback.condition)
   have hraw : m ≫ raw = f₀ := by
     let A := iteratedBaseChangeIso (D.map j.hom) (limit.π D j.left) (limit.π D i)
       (limit.w D j.hom) Yᵢ
-    let q : pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ pullback Yj.hom (limit.π D j.left) :=
+    let q : Limits.pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ Limits.pullback Yj.hom (limit.π D j.left) :=
       pullback.lift (pullback.fst _ _ ≫ p) (pullback.snd _ _)
         (by simp only [Category.assoc, pullback.condition])
     have hq : IsPullback (pullback.fst (p ≫ Yj.hom) (limit.π D j.left)) q p
         (pullback.fst Yj.hom (limit.π D j.left)) :=
       isPullback_lift_of_comp p Yj.hom (limit.π D j.left) (IsPullback.of_hasPullback _ _)
-    let l : pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ yoneda.obj K.U.obj :=
+    let l : Limits.pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ yoneda.obj K.U.obj :=
       K.isPullback.lift (pullback.snd _ _ ≫ limit.π D k) (pullback.fst _ _)
         (by rw [Category.assoc, limit.w]; exact pullback.condition.symm)
     have hl : q ≫ A.hom.left ≫ m ≫ η.inv.left = l ≫ pK := by
@@ -288,7 +289,7 @@ public theorem eventually_eq_of_baseChange_eq
     (precomp_eq_of_baseChange_eq (limit.π D i) Yᵢ Zᵢ f g hfg q₀)
   refine ⟨j.left, j.hom, ?_⟩
   let C := affineStageChart B S hS D i U (q₀ ≫ Yᵢ.hom) hAffine j
-  let p : yoneda.obj C.U.obj ⟶ pullback Yᵢ.hom (D.map j.hom) :=
+  let p : yoneda.obj C.U.obj ⟶ Limits.pullback Yᵢ.hom (D.map j.hom) :=
     pullback.lift (yoneda.map C.toChart ≫ q₀) C.toStage
       (by simpa only [Category.assoc] using C.isPullback.w.symm)
   have hp : IsPullback (yoneda.map C.toChart) p q₀ (pullback.fst Yᵢ.hom (D.map j.hom)) :=
@@ -429,3 +430,4 @@ end IsCutoffBoundedSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

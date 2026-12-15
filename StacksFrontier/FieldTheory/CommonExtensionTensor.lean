@@ -16,6 +16,7 @@ extension lies in the same universe as `K` and `K'`.
 * `exists_field_isScalarTower_isScalarTower`: a common extension field `Ω` of `K/k` and `K'/k`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -43,3 +44,4 @@ theorem exists_field_isScalarTower_isScalarTower (k K K' : Type u) [Field k] [Fi
       congrArg (Ideal.Quotient.mk m) (Algebra.TensorProduct.algebraMap_apply' a)
 
 end
+end Stacks

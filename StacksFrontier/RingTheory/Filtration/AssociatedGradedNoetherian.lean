@@ -45,6 +45,7 @@ Surjectivity is a direct-sum induction: a homogeneous element of degree `n` is t
 two spellings meet by `Subtype.ext` on the underlying element of `A` and never by a transport.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -167,3 +168,4 @@ theorem isNoetherianRing_gradedRing [IsNoetherianRing A] : IsNoetherianRing (gra
 end AssociatedGraded
 
 end
+end Stacks

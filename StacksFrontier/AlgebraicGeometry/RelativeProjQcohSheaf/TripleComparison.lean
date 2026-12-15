@@ -90,7 +90,7 @@ with the pullback-unit image of the global unit of `𝒜`.
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace Stacks.PullbackTensorCoherence
-open Stacks.SheafOfModules.TensorPower RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules.TensorPower _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 

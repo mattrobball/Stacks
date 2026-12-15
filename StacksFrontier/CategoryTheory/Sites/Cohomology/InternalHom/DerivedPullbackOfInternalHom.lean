@@ -88,9 +88,10 @@ The derived categories' own hom universe is the standard one.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -141,7 +142,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy h).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : h.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites h.u Y.J X.J))
   (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
 
 /-- The map `Lh^* RSheafHom(K, L) ⊗^L_O Lh^* K ⟶ Lh^* L` of Stacks 08JF: the derived pullback of
@@ -188,3 +189,4 @@ def derivedPullbackSheafHomMap :
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

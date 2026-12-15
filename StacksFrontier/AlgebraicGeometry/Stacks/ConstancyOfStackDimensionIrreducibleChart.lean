@@ -49,15 +49,17 @@ irreducibility of the chart that supplies it, through Stacks 0DRT directly.
 * [Stacks Project, Tag 0DRX](https://stacks.math.columbia.edu/tag/0DRX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -106,3 +108,4 @@ theorem isConstant_dimensionAtPoint_of_irreducible_chart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

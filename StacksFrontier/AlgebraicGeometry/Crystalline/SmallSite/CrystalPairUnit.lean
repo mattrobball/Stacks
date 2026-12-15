@@ -28,6 +28,7 @@ coefficients of `1` vanish in positive degree, so `∇ 1 = 0`; and by the Leibni
 * `...SmallSite.pairConnection_unit_pairUnitEquiv` — `∇ (r · 1) = 1 ⊗ d r`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,16 +38,17 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline
+open Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -170,3 +172,5 @@ theorem pairConnection_unit_pairUnitEquiv (r : pairRing hp) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

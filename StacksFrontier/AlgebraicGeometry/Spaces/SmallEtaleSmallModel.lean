@@ -61,15 +61,17 @@ transparency.
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU), the Comparison Lemma
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.DenseSubsiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.DenseSubsiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The model site -/
 
@@ -221,3 +223,4 @@ theorem smallEtaleModelModulesEquiv_functor :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

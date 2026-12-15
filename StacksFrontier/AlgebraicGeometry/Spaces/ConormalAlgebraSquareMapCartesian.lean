@@ -65,14 +65,16 @@ immersion is one, so the statements specialise to the source's.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -89,8 +91,9 @@ theorem isIso_of_forall_isIso_app {A D : GradedAlgebra.{t, a} R} (φ : A ⟶ D)
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' Z' : AlgebraicSpaces B S hS}
 
 /-! ### The degreewise components of the ambient homomorphism -/
@@ -317,3 +320,4 @@ theorem isIso_conormalAlgebraSquareMap_of_isPullback_of_isFlat (sq : IsPullback 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

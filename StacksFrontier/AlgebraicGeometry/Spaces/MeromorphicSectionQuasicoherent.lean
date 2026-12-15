@@ -170,80 +170,80 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **Descent, Proposition 03DX (2) read on the chart rings of the small étale site**: a
 quasi-coherent `𝒪_X`-module is cartesian over a morphism of affine étale charts, in the shape of
 the base-change comparison of `Stacks.PresheafOfModules.restrictionBaseChange`. -/
-theorem isIso_restrictionBaseChange_structurePresheaf_of_isQuasicoherentOnSite
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
-    {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U))
-    (hV : IsAffine (smallEtaleScheme B S hS X.obj V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrictionBaseChange_structurePresheaf_of_isQuasicoherentOnSite
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (f : V ⟶ U)
+    (hU : IsAffine (Stacks.AlgebraicGeometry.Space.smallEtaleScheme B S hS X.obj U))
+    (hV : IsAffine (Stacks.AlgebraicGeometry.Space.smallEtaleScheme B S hS X.obj V)) :
     IsIso (restrictionBaseChange.{u + 1, u, u, u}
-      (R := structurePresheaf B S hS X.obj) G.val f.op) := by
+      (R := Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj) G.val f.op) := by
   have hb :=
-    bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS X.obj X.property G hG hU hV f
-  let _ := chartAlgebra (hF := X.property) f
-  let _ := chartSectionsModule G f
-  have key : ∀ z, sectionsBaseChange G f z =
+    Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS X.obj X.property G hG hU hV f
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) f
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsModule G f
+  have key : ∀ z, Stacks.AlgebraicGeometry.Space.sectionsBaseChange G f z =
       restrictionBaseChange.{u + 1, u, u, u}
-        (R := structurePresheaf B S hS X.obj) G.val f.op z :=
+        (R := Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj) G.val f.op z :=
     tensor_funext _ _ fun b x =>
-      (chartBaseChange_tmul G f b x).trans (restrictionBaseChange_tmul G.val f.op b x).symm
-  rw [show (sectionsBaseChange G f : _ → _) = _ from funext key] at hb
+      (Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul G f b x).trans (restrictionBaseChange_tmul G.val f.op b x).symm
+  rw [show (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G f : _ → _) = _ from funext key] at hb
   exact (ConcreteCategory.isIso_iff_bijective _).mpr hb
 
 /-- The presheaf `𝒦_X ⊗_{𝒪_X} L` of meromorphic sections of a sheaf of `𝒪_X`-modules, read as a
 presheaf of `𝒪_X`-modules by restriction of scalars along `𝒪_X ⟶ 𝒦_X`. -/
-noncomputable abbrev meromorphicSectionStructureModule (L : Modules.{u, u} B S hS X.obj
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.meromorphicSectionStructureModule (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) :
     PresheafOfModules.{u}
-      (structurePresheaf B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
-  (ChangeOfRings.restrictScalars (toMeromorphicFunctionSheaf B S hS X.obj X.property).hom).obj
-    (meromorphicSectionModule B S hS X.obj X.property L)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
+  (ChangeOfRings.restrictScalars (Stacks.AlgebraicGeometry.Space.toMeromorphicFunctionSheaf B S hS X.obj X.property).hom).obj
+    (Stacks.AlgebraicGeometry.Space.meromorphicSectionModule B S hS X.obj X.property L)
 
 /-- **The presheaf of meromorphic sections of a quasi-coherent module is cartesian over a
 morphism of affine étale charts.**  Over an affine chart the meromorphic functions are the total
 ring of fractions (Stacks 0EN6, part (2)) and the module is cartesian by Stacks 03DX (2), so the
 extension of scalars of the module along `𝒪_X ⟶ 𝒦_X` is cartesian too. -/
-theorem isIso_restrictionBaseChange_meromorphicSectionStructureModule
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : L.IsQuasicoherentOnSite)
-    (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
-    (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U))
-    (hV : IsAffine (smallEtaleScheme B S hS X.obj V)) :
-    IsIso (restrictionBaseChange.{u + 1, u, u, u} (R := structurePresheaf B S hS X.obj)
-      (meromorphicSectionStructureModule B S hS X L) f.op) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrictionBaseChange_meromorphicSectionStructureModule
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hL : (Stacks.SheafOfModules.IsQuasicoherentOnSite L))
+    (hwa : ∀ z ∈ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X, Stacks.AlgebraicGeometry.Space.localRingDimension B S hS z = 0)
+    (hfin : Stacks.AlgebraicGeometry.Space.HasLocallyFiniteIrreducibleComponents B S hS X.obj)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (f : V ⟶ U)
+    (hU : IsAffine (Stacks.AlgebraicGeometry.Space.smallEtaleScheme B S hS X.obj U))
+    (hV : IsAffine (Stacks.AlgebraicGeometry.Space.smallEtaleScheme B S hS X.obj V)) :
+    IsIso (restrictionBaseChange.{u + 1, u, u, u} (R := Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.meromorphicSectionStructureModule B S hS X L) f.op) :=
   isIso_restrictionBaseChange_changeOfRings _ L.val f.op
-    (isIso_restrictionBaseChange_meromorphic B S hS X hwa hfin f hU hV)
-    (isIso_restrictionBaseChange_structurePresheaf_of_isQuasicoherentOnSite B S hS X L hL f hU hV)
+    (Stacks.AlgebraicGeometry.Space.isIso_restrictionBaseChange_meromorphic B S hS X hwa hfin f hU hV)
+    (Stacks.AlgebraicGeometry.Space.isIso_restrictionBaseChange_structurePresheaf_of_isQuasicoherentOnSite B S hS X L hL f hU hV)
 
 /-- **The presheaf of meromorphic sections of a quasi-coherent module is a sheaf on the affine
 étale charts.** -/
-theorem isSheaf_affineEtale_meromorphicSectionModuleUp
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : L.IsQuasicoherentOnSite)
-    (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
-    (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) :
-    Presheaf.IsSheaf (AffineEtale.topology B S hS X.obj)
-      ((AffineEtale.inclusion B S hS X.obj).op ⋙
-        meromorphicSectionModuleUp B S hS X.obj X.property L) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_affineEtale_meromorphicSectionModuleUp
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hL : (Stacks.SheafOfModules.IsQuasicoherentOnSite L))
+    (hwa : ∀ z ∈ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X, Stacks.AlgebraicGeometry.Space.localRingDimension B S hS z = 0)
+    (hfin : Stacks.AlgebraicGeometry.Space.HasLocallyFiniteIrreducibleComponents B S hS X.obj) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS X.obj)
+      ((Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS X.obj).op ⋙
+        Stacks.AlgebraicGeometry.Space.meromorphicSectionModuleUp B S hS X.obj X.property L) := by
   set PAff : PresheafOfModules.{u}
-      (affineEtaleChartRings B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
-    (PresheafOfModules.pushforward₀ (AffineEtale.inclusion B S hS X.obj)
-      (structurePresheaf B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})).obj
-        (meromorphicSectionStructureModule B S hS X L) with hPAff
-  have hcart : ∀ {Z W : (AffineEtale B S hS X.obj)ᵒᵖ} (g : Z ⟶ W),
+      (Stacks.AlgebraicGeometry.Space.affineEtaleChartRings B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
+    (PresheafOfModules.pushforward₀ (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.meromorphicSectionStructureModule B S hS X L) with hPAff
+  have hcart : ∀ {Z W : (Stacks.AlgebraicGeometry.Space.AffineEtale B S hS X.obj)ᵒᵖ} (g : Z ⟶ W),
       IsIso (restrictionBaseChange.{u + 1, u, u, u + 1}
-        (R := affineEtaleChartRings B S hS X.obj) (PAff.uliftSections.{u + 1}) g) := by
+        (R := Stacks.AlgebraicGeometry.Space.affineEtaleChartRings B S hS X.obj) ((uliftSections.{u + 1} PAff)) g) := by
     intro Z W g
     refine isIso_restrictionBaseChange_uliftSections.{u + 1, u + 1, u, u, u}
-      (R := affineEtaleChartRings B S hS X.obj) _ g ?_
-    exact isIso_restrictionBaseChange_meromorphicSectionStructureModule B S hS X L hL hwa hfin
-      ((AffineEtale.inclusion B S hS X.obj).map g.unop) Z.unop.property W.unop.property
-  have hsheaf := isSheaf_of_cartesian_affineEtaleChart.{u, u} B S hS X.obj
-    (PAff.uliftSections.{u + 1}) hcart
+      (R := Stacks.AlgebraicGeometry.Space.affineEtaleChartRings B S hS X.obj) _ g ?_
+    exact Stacks.AlgebraicGeometry.Space.isIso_restrictionBaseChange_meromorphicSectionStructureModule B S hS X L hL hwa hfin
+      ((Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS X.obj).map g.unop) Z.unop.property W.unop.property
+  have hsheaf := Stacks.AlgebraicGeometry.Space.isSheaf_of_cartesian_affineEtaleChart.{u, u} B S hS X.obj
+    ((uliftSections.{u + 1} PAff)) hcart
   refine (Presheaf.isSheaf_of_iso_iff
     (NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl))).mp hsheaf
 
@@ -251,14 +251,14 @@ theorem isSheaf_affineEtale_meromorphicSectionModuleUp
 étale site of an algebraic space `X` satisfying hypotheses (a) and (b) of Stacks 0EN6, and a
 quasi-coherent `𝒪_X`-module `L`, the sections of the sheaf `𝒦_X(L)` of meromorphic sections of
 Stacks 0EN5 over `U` are exactly the meromorphic sections `𝒦_X(U) ⊗_{𝒪_X(U)} L(U)`. -/
-theorem bijective_toMeromorphicSectionSheaf_of_isQuasicoherentOnSite
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : L.IsQuasicoherentOnSite)
-    (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
-    (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
-    Function.Bijective (toMeromorphicSectionSheaf B S hS X.obj X.property L U) :=
-  bijective_toMeromorphicSectionSheaf_of_isAffine B S hS X.obj X.property L
-    (isSheaf_affineEtale_meromorphicSectionModuleUp B S hS X L hL hwa hfin) U hU
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_toMeromorphicSectionSheaf_of_isQuasicoherentOnSite
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hL : (Stacks.SheafOfModules.IsQuasicoherentOnSite L))
+    (hwa : ∀ z ∈ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X, Stacks.AlgebraicGeometry.Space.localRingDimension B S hS z = 0)
+    (hfin : Stacks.AlgebraicGeometry.Space.HasLocallyFiniteIrreducibleComponents B S hS X.obj)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (hU : IsAffine (Stacks.AlgebraicGeometry.Space.smallEtaleScheme B S hS X.obj U)) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.toMeromorphicSectionSheaf B S hS X.obj X.property L U) :=
+  Stacks.AlgebraicGeometry.Space.bijective_toMeromorphicSectionSheaf_of_isAffine B S hS X.obj X.property L
+    (Stacks.AlgebraicGeometry.Space.isSheaf_affineEtale_meromorphicSectionModuleUp B S hS X L hL hwa hfin) U hU
 
 end AlgebraicGeometry.Space
 

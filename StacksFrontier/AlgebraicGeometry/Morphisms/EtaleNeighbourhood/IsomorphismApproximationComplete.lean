@@ -44,9 +44,10 @@ shape of Tag 07PS; separatedness is not needed.
 * [Stacks Project, Tag 07PV](https://stacks.math.columbia.edu/tag/07PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing AdicCompletion
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -95,7 +96,7 @@ public theorem exists_common_elementaryEtaleNeighborhood_over_spec_complete
       (algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
           (f.stalkMap x).hom) :
-    ∃ (U : EtaleNeighborhood X x) (q : U.scheme ⟶ Y) (hqEt : Etale q) (hq : q U.point = y),
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood X x) (q : U.scheme ⟶ Y) (hqEt : Etale q) (hq : q U.point = y),
       U.IsElementary ∧ (U.along q hqEt hq).IsElementary ∧ q ≫ g = U.toBase ≫ f ∧
         ∀ z : AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y),
           @HSub.hSub _ _ _ instHSub (U.completionMap (Φ z))
@@ -110,3 +111,4 @@ public theorem exists_common_elementaryEtaleNeighborhood_over_spec_complete
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

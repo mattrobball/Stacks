@@ -48,15 +48,17 @@ holds here:
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS}
 
 /-- **The base-change clause of Stacks 07U8 along the test schemes.**  For an affine morphism
@@ -67,7 +69,7 @@ The square formed by `X'_T ⟶ X_T`, `i` and the two projections is cartesian, a
 change applies to it. -/
 theorem testSchemePushforwardBaseChange_of_isAffineHom (p : X ⟶ Y) (i : X' ⟶ X)
     (hi : IsAffineHom B S hS i.hom) (G' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hG' : G'.IsQuasicoherentOnSite) :
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) :
     TestSchemePushforwardBaseChange p i G' := fun T ↦
   nonempty_modulePullbackModulePushforwardIso_of_isAffineHom
     (isPullback_baseChangeSourceMap p i T).flip hi G' hG'
@@ -89,8 +91,8 @@ the affine morphism `i`. -/
 @[stacks 08K5 "The whole statement, under exactly the source's hypotheses."]
 def homFunctorClosedImmersionIso_of_isQuasicoherentOnSite (p : X ⟶ Y) (i : X' ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (G' : Modules.{u, u} B S hS X'.obj X'.property) (hF : F.IsQuasicoherentOnSite)
-    (hG' : G'.IsQuasicoherentOnSite) :
+    (G' : Modules.{u, u} B S hS X'.obj X'.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) :
     (pushforwardHomSituation p i F G' hF
         (isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion B S hS i hi G'
           hG')).homFunctor (modulePushforwardCoherence B S hS) ≅
@@ -104,3 +106,4 @@ def homFunctorClosedImmersionIso_of_isQuasicoherentOnSite (p : X ⟶ Y) (i : X' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,15 +41,17 @@ sections.
   `𝒪 ⊗_R - ≅ (-)^~`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- An endomorphism of the structure sheaf of a represented algebraic space is multiplication by
 a function `r`, which is its value on the section `1` over the identity chart. -/
@@ -83,31 +85,31 @@ theorem unitModule_endo_ext_selfChart
 
 section Affine
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The endomorphism of `𝒪_T` obtained by pulling back `(a ·)^~` along `T ≅ Spec Γ(T, ⊤)` takes the
 section `1` to `a`. -/
 theorem pullbackUnitIso_conj_tilde_toSpanSingleton_val_app_top
     (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     ((Scheme.Modules.pullbackUnitIso ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).map
-          ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).map
+          ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).map
             (ModuleCat.ofHom (LinearMap.toSpanSingleton _ _ a))) ≫
         (Scheme.Modules.pullbackUnitIso
           ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).hom).val.app (op ⊤)
       (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) = a := by
   let X := (BigFppfOver.toScheme B S hS).obj U
   have : IsIso (SheafOfModules.pullbackObjUnitToUnit
-      (Scheme.Hom.toRingCatSheafHom X.isoSpec.hom)) :=
+      (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom X.isoSpec.hom)) :=
     (Scheme.Modules.pullbackUnitIso X.isoSpec.hom).isIso_hom
   have h1 := pullbackObjUnitToUnit_conj_val_app_one
-    (Scheme.Hom.toRingCatSheafHom X.isoSpec.hom)
-    ((tilde.functor Γ(X, ⊤)).map (ModuleCat.ofHom (LinearMap.toSpanSingleton _ _ a))) (op ⊤)
+    (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom X.isoSpec.hom)
+    ((AlgebraicGeometry.tilde.functor Γ(X, ⊤)).map (ModuleCat.ofHom (LinearMap.toSpanSingleton _ _ a))) (op ⊤)
   have h2 := tilde_map_toSpanSingleton_val_app_top_one Γ(X, ⊤) a
   refine h1.trans ((congrArg (ConcreteCategory.hom
-    ((Scheme.Hom.toRingCatSheafHom X.isoSpec.hom).hom.app (op ⊤))) h2).trans ?_)
-  change X.isoSpec.hom.appTop ((Scheme.ΓSpecIso Γ(X, ⊤)).inv a) = a
-  rw [show X.isoSpec.hom = X.toSpecΓ from rfl, Scheme.toSpecΓ_appTop]
+    ((AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom X.isoSpec.hom).hom.app (op ⊤))) h2).trans ?_)
+  change X.isoSpec.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv a) = a
+  rw [show X.isoSpec.hom = X.toSpecΓ from rfl, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
   simp
 
 /-- **`(a ·)^~`, read on `𝒪` through `R^~ ≅ 𝒪`, is multiplication by the function `a`.** -/
@@ -123,13 +125,13 @@ theorem representedAffineAssociatedObjUnitIso_conj_toSpanSingleton (a : baseRing
   refine Eq.trans ?_ (globalFunctionsOfMap_id_selfChart U a).symm
   let X := (BigFppfOver.toScheme B S hS).obj U
   let a' : Γ(X, ⊤) := a
-  let κ : (Scheme.Modules.pullback X.isoSpec.hom).obj ((tilde.functor Γ(X, ⊤)).obj
+  let κ : (AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).obj ((AlgebraicGeometry.tilde.functor Γ(X, ⊤)).obj
       (ModuleCat.of Γ(X, ⊤) Γ(X, ⊤))) ≅ SheafOfModules.unit X.ringCatSheaf :=
-    (Scheme.Modules.pullback X.isoSpec.hom).mapIso tildeSelf ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).mapIso AlgebraicGeometry.tildeSelf ≪≫
       Scheme.Modules.pullbackUnitIso X.isoSpec.hom
   let G := representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)
-  let m := (Scheme.Modules.pullback X.isoSpec.hom).map
-    ((tilde.functor Γ(X, ⊤)).map (ModuleCat.ofHom (LinearMap.toSpanSingleton _ _ a')))
+  let m := (AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).map
+    ((AlgebraicGeometry.tilde.functor Γ(X, ⊤)).map (ModuleCat.ofHom (LinearMap.toSpanSingleton _ _ a')))
   let t := κ.inv ≫ m ≫ κ.hom
   let ε := representedAssociatedModuleObjUnitIso B S hS U (isAlgebraicSpace_yoneda B S hS U)
   have hG : G.map t = G.map κ.inv ≫ G.map m ≫ G.map κ.hom :=
@@ -141,14 +143,14 @@ theorem representedAffineAssociatedObjUnitIso_conj_toSpanSingleton (a : baseRing
       ε.inv ≫ (G.map κ.inv ≫ G.map m ≫ G.map κ.hom) ≫ ε.hom := rfl
   rw [e1, ← hG]
   refine (representedAssociatedModuleObjUnitIso_conj_val_app_selfChart B S hS U t).trans ?_
-  have hid : ∀ (M : (Spec Γ(X, ⊤)).Modules) y,
-      ((Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 M)).val.app (op ⊤) y = y :=
+  have hid : ∀ (M : (AlgebraicGeometry.Spec Γ(X, ⊤)).Modules) y,
+      ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 M)).val.app (op ⊤) y = y :=
     fun _ y => congrArg (fun φ => φ.val.app (op ⊤) y)
-      ((Scheme.Modules.pullback X.isoSpec.hom).map_id _)
+      ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).map_id _)
   have e2 : t.val.app (op ⊤) (1 : Γ(X, ⊤)) =
       (Scheme.Modules.pullbackUnitIso X.isoSpec.hom).hom.val.app (op ⊤)
-        (((Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 _)).val.app (op ⊤)
-          (m.val.app (op ⊤) (((Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 _)).val.app (op ⊤)
+        (((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 _)).val.app (op ⊤)
+          (m.val.app (op ⊤) (((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom).map (𝟙 _)).val.app (op ⊤)
             ((Scheme.Modules.pullbackUnitIso X.isoSpec.hom).inv.val.app (op ⊤)
               (1 : Γ(X, ⊤)))))) := rfl
   refine e2.trans (Eq.trans ?_ (pullbackUnitIso_conj_tilde_toSpanSingleton_val_app_top B S hS U a'))
@@ -363,3 +365,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -76,28 +76,30 @@ derived instances are those equalities followed by that lemma.
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stability of the immersion properties, feeding Stacks 03XG and Stacks 04XY -/
 
 /-- Being a closed immersion of schemes is stable under composition. -/
 theorem closedImmersion_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   ⟨fun _f _g hf hg => have := hf; have := hg; inferInstance⟩
 
 /-- Being an immersion of schemes is stable under composition. -/
 theorem immersion_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   ⟨fun _f _g hf hg => have := hf; have := hg; inferInstance⟩
 
 /-- Being a closed immersion of algebraic spaces over `S` is stable under composition, as being
@@ -106,7 +108,7 @@ a closed immersion of schemes is. This is the companion of
 theorem isClosedImmersion_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
   have _ := inverseImage_isStableUnderComposition B S hS
     closedImmersion_isStableUnderComposition.{u}
@@ -117,7 +119,7 @@ immersion of schemes is. -/
 theorem isImmersion_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
   have _ := inverseImage_isStableUnderComposition B S hS
     immersion_isStableUnderComposition.{u}
@@ -128,7 +130,7 @@ immersion of schemes is. -/
 theorem isImmersion_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -180,3 +182,4 @@ instance properProperty_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

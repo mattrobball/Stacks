@@ -103,17 +103,17 @@ theorem mem_schemeAssociatedPoints_of_isAssociatedPoint_of_free {X : Scheme.{u}}
     {F : X.Modules} {x : X}
     [Module.Free (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)]
     (h : IsAssociatedPoint F x) : x ∈ schemeAssociatedPoints X :=
-  IsAssociatedPrimeStacks.of_linearEquiv (structureSheafStalkLinearEquiv X x).symm
+  IsAssociatedPrimeStacks.of_linearEquiv (AlgebraicGeometry.structureSheafStalkLinearEquiv X x).symm
     (IsAssociatedPrimeStacks.of_free h)
 
 /-- **The associated points of a finite locally free module are associated points of the
 scheme**: `Ass(ℰ) ⊆ Ass(X)`. The stalks of `ℰ` are free over the local rings. -/
 theorem associatedPoints_subset_schemeAssociatedPoints_of_isFiniteLocallyFree {X : Scheme.{u}}
-    (F : X.Modules) (hF : Scheme.Modules.IsFiniteLocallyFree F) :
+    (F : X.Modules) (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
     associatedPoints F ⊆ schemeAssociatedPoints X := by
   intro x hx
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
-    (Scheme.Modules.isFiniteLocallyFree_iff F).1 hF
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).1 hF
   have : Module.Free (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
     (Stacks.StalkFreeBridge.freeAndFinite_stalk_of_isFiniteLocallyFree F x).1
@@ -134,7 +134,7 @@ theorem isAssociatedPrimeStacks_of_mem_schemeAssociatedPoints {A : Type u} [Comm
     ((asIso (j.stalkMap x)).symm ≪≫ eqToIso (by rw [hy]) ≪≫
       Spec.stalkIso (CommRingCat.of A) y).commRingCatIsoToRingEquiv
   have h₁ := isAssociatedPrimeStacks_map_ringEquiv e
-    (IsAssociatedPrimeStacks.of_linearEquiv (structureSheafStalkLinearEquiv X x) hx)
+    (IsAssociatedPrimeStacks.of_linearEquiv (AlgebraicGeometry.structureSheafStalkLinearEquiv X x) hx)
   have hmax : Ideal.map e.toRingHom (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) =
       IsLocalRing.maximalIdeal (Localization.AtPrime y.asIdeal) :=
     IsLocalRing.map_ringEquiv_maximalIdeal e
@@ -157,7 +157,7 @@ associated points of a finite locally free module. -/
 theorem isAssociatedPrimeStacks_of_mem_associatedPoints_complementZeroLocus (A : Type u)
     [CommRing A] [IsNoetherianRing A] (a : Ideal A)
     (F : (complementZeroLocus A a : Scheme).Modules)
-    (hF : Scheme.Modules.IsFiniteLocallyFree F) {x : complementZeroLocus A a}
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) {x : complementZeroLocus A a}
     (hx : x ∈ associatedPoints F) : IsAssociatedPrimeStacks A A x.val.asIdeal :=
   isAssociatedPrimeStacks_of_mem_schemeAssociatedPoints (complementZeroLocus A a).ι
     (associatedPoints_subset_schemeAssociatedPoints_of_isFiniteLocallyFree F hF hx)

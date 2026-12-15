@@ -70,7 +70,7 @@ open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.GradedPowerMap (psiU Otw twD
   chartIso_inv_mul chartIso_inv_degreeSection chart_image_le)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 open Stacks.AlgebraicGeometry.Tag07ZGTwist
 open Stacks.AlgebraicGeometry.SectionRingBaseChange (unitApp unitApp_map hom_app_map
   map_map_homOfLE)

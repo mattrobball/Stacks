@@ -123,15 +123,17 @@ Stacks 03DN on the opens of `S` wants, and does by replacing the family with the
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite free cofan of `𝓕|_V` gives a finite free cofan of `(𝓕^a)|_{V_Zar}`.**  The
 localized associated-module functor of the small Zariski site preserves colimits, being a left
@@ -179,7 +181,7 @@ public theorem isFiniteLocallyFreeOnSite_associatedModule_of_isFiniteLocallyFree
       ((AlgebraicGeometry.SmallZariski.associatedModule B S hS).obj 𝓕) := by
   obtain ⟨I, V, hV, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      S.zariskiRingedSite 𝓕).1 h
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕).1 h
   exact (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
     (smallZariskiRingedSite B S hS) ((associatedModule B S hS).obj 𝓕)).2
       ⟨ULift.{u + 1} I, fun i => (opensToSmallZariski B S hS).obj (V i.down),
@@ -317,10 +319,10 @@ public theorem isFiniteLocallyFreeOnSite_of_associatedModule (𝓕 : S.Modules)
       ((smallZariskiSiteEquiv B S hS).unitIso.inv.app (Z i)) 𝓕 (hfree i)
   have hcov : (Opens.grothendieckTopology ↥S).CoversTop
       (fun i : I => (smallZariskiToOpens B S hS).obj (Z i)) :=
-    GrothendieckTopology.coversTop_inverse_obj (opensSiteEquiv B S hS) hZ
+    CategoryTheory.GrothendieckTopology.coversTop_inverse_obj (opensSiteEquiv B S hS) hZ
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-    S.zariskiRingedSite 𝓕).2 ⟨{W : S.Opens // P W}, Subtype.val, ?_, fun W => W.property⟩
-  exact hcov.of_exists_hom fun i => ⟨⟨_, hP i⟩, ⟨𝟙 _⟩⟩
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕).2 ⟨{W : S.Opens // P W}, Subtype.val, ?_, fun W => W.property⟩
+  exact (CategoryTheory.GrothendieckTopology.CoversTop.of_exists_hom hcov) fun i => ⟨⟨_, hP i⟩, ⟨𝟙 _⟩⟩
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (2), at the small Zariski site,
 as an equivalence.**  An `𝒪_S`-module `𝓕` is finite locally free on the small Zariski site of `S`
@@ -352,3 +354,4 @@ public theorem isFiniteLocallyFreeOnSite_associatedModule_iff (𝓕 : S.Modules)
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

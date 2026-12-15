@@ -43,21 +43,23 @@ respect rational equivalence.
 * [Stacks Project, Tag 0EQK](https://stacks.math.columbia.edu/tag/0EQK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
 /-- **The tautological surjection `π^*ℒ ⟶ 𝒪_P(1)` of the projective bundle of an invertible
 module is an isomorphism**, a surjection of invertible modules. -/
-theorem isIso_projectiveBundleTautological {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isIso_projectiveBundleTautological {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Z : AlgebraicSpaces B S hS} (L : Modules.{u, u} B S hS Z.obj Z.property)
-    [L.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L)
+    [(SheafOfModules.IsQuasicoherentOnSite L)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L)
     (hL : IsInvertibleModule Z L) : IsIso (projectiveBundleTautological L hfree).hom :=
   @isIso_of_epi_of_isInvertibleModule _ _ _ _ _ _
     (modulePullbackInvertible (projectiveBundleProj L hfree) L hL)
@@ -137,3 +139,4 @@ theorem chernCap_one_tensorUnit {P : D.Ambient} {sP : P ⟶ D.space} (hP : D.IsG
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

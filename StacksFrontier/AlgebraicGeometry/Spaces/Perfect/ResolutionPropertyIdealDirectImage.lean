@@ -84,20 +84,22 @@ case, and none of the steps of that reduction is available:
 * [Stacks Project, Tag 060Z](https://stacks.math.columbia.edu/tag/060Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     {hqc : IsQuasiCompactSpace B S hS X.obj}
     {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
 
@@ -120,7 +122,7 @@ abbrev idealDirectImage : Modules.{u, u} B S hS X.obj X.property :=
 /-- **`π_*ℐ` is quasi-coherent.**  The direct image along the finite morphism `π` of the
 situation of its ideal sheaf `ℐ` is a quasi-coherent `𝒪_X`-module. -/
 theorem isQuasicoherentOnSite_idealDirectImage :
-    (idealDirectImage B S hS hZ sit).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (idealDirectImage B S hS hZ sit)) :=
   isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS sit.πHom sit.isFinite_π
     sit.I.toSheafOfModules sit.isFiniteTypeQuasicoherent_I.1
 
@@ -128,7 +130,7 @@ theorem isQuasicoherentOnSite_idealDirectImage :
 situation of its ideal sheaf `ℐ` is an `𝒪_X`-module of finite type in the sense of
 `SheafOfModules.IsFiniteTypeOnSite` (Stacks 03DL(5)); this is an instance of Stacks 060Z. -/
 theorem isFiniteTypeOnSite_idealDirectImage :
-    (idealDirectImage B S hS hZ sit).IsFiniteTypeOnSite :=
+    (SheafOfModules.IsFiniteTypeOnSite (idealDirectImage B S hS hZ sit)) :=
   Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType _
     ((isFiniteType_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite B S hS sit.πHom
         sit.isFinite_π sit.I.toSheafOfModules sit.isFiniteTypeQuasicoherent_I.1).1
@@ -157,3 +159,4 @@ end ResolutionPropertyDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

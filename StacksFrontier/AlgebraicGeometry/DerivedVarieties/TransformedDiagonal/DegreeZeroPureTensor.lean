@@ -7,6 +7,7 @@ public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.Kunn
 # The pure-tensor law of the degree-zero Künneth chain
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -18,12 +19,13 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -35,20 +37,20 @@ variable (k : Type u) [Field k]
 
 section Law
 
-variable (X Y : Over (Spec (.of k)))
+variable (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- The morphism `u ≫ (Lp^*t_K ⊗ Lq^*t_M) ≫ boxSheafHomMap : 𝒪_W ⟶ R𝓗om(K ⊠ M, K ⊠ M)`, with `u`
 the unit of the degree-zero Künneth map on classes and `t_K`, `t_M` the transposes of the
 identities. -/
 abbrev pureTensorUnit (K : DerivedCategory X.left.Modules) (M : DerivedCategory Y.left.Modules) :
     structureSheafObj k (fibreProductOver k X Y) ⟶
-      sheafHomObj (pullback X.hom Y.hom).toRingedSpace
+      sheafHomObj (Limits.pullback X.hom Y.hom).toRingedSpace
         (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M)
         (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M) :=
   degreeZeroKunnethUnit k X Y ≫
-    tensorMap (pullback X.hom Y.hom).toRingedSpace
+    Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback X.hom Y.hom).toRingedSpace
         ((derivedPullbackFunctor (pullback.fst X.hom Y.hom).toLRSHom.toShHom).map
           (homTranspose k X K K (𝟙 K)))
         ((derivedPullbackFunctor (pullback.snd X.hom Y.hom).toLRSHom.toShHom).map
@@ -70,7 +72,7 @@ def pureTensorPostcomp (K K' : DerivedCategory X.left.Modules)
           (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
             (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M'))) :=
   AddMonoidHom.mk' (fun χ => pureTensorUnit k X Y K M ≫
-      ((Stacks.SheafOfModules.derivedSheafHom (pullback X.hom Y.hom).toRingedSpace.sheaf).obj
+      ((Stacks.SheafOfModules.derivedSheafHom (Limits.pullback X.hom Y.hom).toRingedSpace.sheaf).obj
         (op (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M))).map χ) (fun χ χ' =>
     Stacks.Cohomology.DerivedKunnethExt.comp_map_add _ (pureTensorUnit k X Y K M) χ χ')
@@ -84,7 +86,7 @@ def pureTensorReading (K K' : DerivedCategory X.left.Modules)
       (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
         (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M')) →+
       degreeZeroSectionsField k (pullback.fst X.hom Y.hom ≫ X.hom)
-        (sheafHomObj (pullback X.hom Y.hom).toRingedSpace
+        (sheafHomObj (Limits.pullback X.hom Y.hom).toRingedSpace
           (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
             (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M)
           (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
@@ -112,7 +114,7 @@ theorem pureTensorReading_apply (K K' : DerivedCategory X.left.Modules)
         (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M')))
       (pureTensorUnit k X Y K M ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (pullback X.hom Y.hom).toRingedSpace.sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (Limits.pullback X.hom Y.hom).toRingedSpace.sheaf).obj
           (op (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
             (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M))).map χ) :=
   rfl
@@ -132,13 +134,13 @@ quasi-separated: the unit `u` is then invertible (`AlgebraicGeometry.isIso_degre
 the transposes are bijections, and
 `Stacks.Cohomology.DerivedKunnethExt.injective_comp_map_boxSheafHomMap` applies. -/
 theorem injective_pureTensorUnit_comp_map
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (K K' : DerivedCategory X.left.Modules) (M M' : DerivedCategory Y.left.Modules) :
     Function.Injective (fun χ : (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
         (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M) ⟶
       (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
         (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M') => pureTensorUnit k X Y K M ≫
-      ((Stacks.SheafOfModules.derivedSheafHom (pullback X.hom Y.hom).toRingedSpace.sheaf).obj
+      ((Stacks.SheafOfModules.derivedSheafHom (Limits.pullback X.hom Y.hom).toRingedSpace.sheaf).obj
         (op (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M))).map χ) :=
   Stacks.Cohomology.DerivedKunnethExt.injective_comp_map_boxSheafHomMap
@@ -152,7 +154,7 @@ theorem injective_pureTensorUnit_comp_map
 /-- `pureTensorPostcomp` is injective when `X` and `Y` are quasi-compact and
 quasi-separated. -/
 theorem pureTensorPostcomp_injective
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (K K' : DerivedCategory X.left.Modules) (M M' : DerivedCategory Y.left.Modules) :
     Function.Injective (pureTensorPostcomp k X Y K K' M M') :=
   injective_pureTensorUnit_comp_map k X Y K K' M M'
@@ -160,7 +162,7 @@ theorem pureTensorPostcomp_injective
 /-- **The reading `pureTensorReading` is injective** when `X` and `Y` are quasi-compact and
 quasi-separated. -/
 theorem pureTensorReading_injective
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (K K' : DerivedCategory X.left.Modules) (M M' : DerivedCategory Y.left.Modules) :
     Function.Injective (pureTensorReading k X Y K K' M M') := by
   intro χ χ' h
@@ -180,10 +182,10 @@ transposes in their targets. -/
 theorem pureTensorUnit_comp_map (K K' : DerivedCategory X.left.Modules)
     (M M' : DerivedCategory Y.left.Modules) (φ : K ⟶ K') (ψ : M ⟶ M') :
     pureTensorUnit k X Y K M ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (pullback X.hom Y.hom).toRingedSpace.sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (Limits.pullback X.hom Y.hom).toRingedSpace.sheaf).obj
           (op (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
             (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M))).map
-          (tensorMap (pullback X.hom Y.hom).toRingedSpace
+          (Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback X.hom Y.hom).toRingedSpace
             ((derivedPullbackFunctor (pullback.fst X.hom Y.hom).toLRSHom.toShHom).map φ)
             ((derivedPullbackFunctor (pullback.snd X.hom Y.hom).toLRSHom.toShHom).map ψ)) =
       (degreeZeroKunnethUnit k X Y ≫
@@ -202,7 +204,7 @@ theorem pureTensorUnit_comp_map (K K' : DerivedCategory X.left.Modules)
 theorem pureTensorReading_tensorMap (K K' : DerivedCategory X.left.Modules)
     (M M' : DerivedCategory Y.left.Modules) (φ : K ⟶ K') (ψ : M ⟶ M') :
     pureTensorReading k X Y K K' M M'
-        (tensorMap (pullback X.hom Y.hom).toRingedSpace
+        (Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback X.hom Y.hom).toRingedSpace
           ((derivedPullbackFunctor (pullback.fst X.hom Y.hom).toLRSHom.toShHom).map φ)
           ((derivedPullbackFunctor (pullback.snd X.hom Y.hom).toLRSHom.toShHom).map ψ)) =
       (degreeZeroBoxSheafHomMap k X.hom Y.hom K K' M M').hom
@@ -235,20 +237,20 @@ under which `φ ⊠ ψ` is the image of `[φ] ⊗ [ψ]` under the degree-zero K�
 `AlgebraicGeometry.DegreeZeroPureTensorTransposeLaw`, and it uses no coherence between the unit
 constraints of the several tensor products involved. -/
 theorem exists_injective_degreeZeroPureTensor_of_qcqs
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (K K' : DerivedCategory X.left.Modules) (M M' : DerivedCategory Y.left.Modules) :
     ∃ D : ((boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
         (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M) ⟶
       (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
         (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M')) →+
         degreeZeroSectionsField k (pullback.fst X.hom Y.hom ≫ X.hom)
-          (sheafHomObj (pullback X.hom Y.hom).toRingedSpace
+          (sheafHomObj (Limits.pullback X.hom Y.hom).toRingedSpace
             (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
               (pullback.snd X.hom Y.hom).toLRSHom.toShHom K M)
             (boxProd (pullback.fst X.hom Y.hom).toLRSHom.toShHom
               (pullback.snd X.hom Y.hom).toLRSHom.toShHom K' M')),
       Function.Injective D ∧ ∀ (φ : K ⟶ K') (ψ : M ⟶ M'),
-        D (tensorMap (pullback X.hom Y.hom).toRingedSpace
+        D (Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback X.hom Y.hom).toRingedSpace
             ((derivedPullbackFunctor (pullback.fst X.hom Y.hom).toLRSHom.toShHom).map φ)
             ((derivedPullbackFunctor (pullback.snd X.hom Y.hom).toLRSHom.toShHom).map ψ)) =
           (degreeZeroBoxSheafHomMap k X.hom Y.hom K K' M M').hom
@@ -269,7 +271,7 @@ quasi-compact and quasi-separated over `k`: the pairing `(a, c) ↦ a ⊠ c` exh
 with the injective reading supplied by
 `AlgebraicGeometry.exists_injective_degreeZeroPureTensor_of_qcqs` instead of the transpose law. -/
 theorem DiagonalResolution.isTensorPairing_transformedImagePairingStd_of_qcqs
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (R : DiagonalResolution X.hom)
     (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] (hff : F.FullyFaithful)
     (i j : ℕ) :
@@ -312,7 +314,7 @@ attribute [-instance] HasDerivedCategory.standard
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
 
-variable (X Y : Over (Spec (.of k)))
+variable (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **`himage` of [Stacks, Tag 0G0A] at the standard model, at the hypotheses of Situation
 [Stacks, Tag 0G08]**: `k` a field, `X` and `Y` smooth and proper over `k`, and `F` a `k`-linear,
@@ -320,7 +322,7 @@ exact, fully faithful functor between the perfect derived categories.  (Smoothne
 `k`-linearity of `F` are not used; properness is used only through quasi-compactness and
 quasi-separatedness.) -/
 theorem DiagonalResolution.isTensorPairing_transformedImagePairingStd
-    [Smooth X.hom] [Smooth Y.hom] [IsProper X.hom] [IsProper Y.hom] :
+    [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.Smooth Y.hom] [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] :
     letI : Linear k X.left.Modules := modulesLinear k X
     letI : Linear k Y.left.Modules := modulesLinear k Y
     ∀ (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] [F.IsTriangulated],
@@ -337,3 +339,4 @@ end Situation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,34 +52,36 @@ residue field extension is algebraic, which is all that the lift requires.
 * [Stacks Project, Tag 0E0D](https://stacks.math.columbia.edu/tag/0E0D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 /-- Composing `Spec ρ ≫ fromSpecResidueField x` with `Q` factors through `κ(Q x)`. -/
-private theorem comp_fromSpecResidueField_comp {X Y : Scheme.{u}} (Q : X ⟶ Y) (x : X) {K : Type u}
+private theorem comp_fromSpecResidueField_comp {X Y : AlgebraicGeometry.Scheme.{u}} (Q : X ⟶ Y) (x : X) {K : Type u}
     [Field K] (ρ : X.residueField x ⟶ .of K) :
-    (Spec.map ρ ≫ X.fromSpecResidueField x) ≫ Q =
-      Spec.map (Q.residueFieldMap x ≫ ρ) ≫ Y.fromSpecResidueField (Q x) := by
-  rw [Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
-    ← Category.assoc, ← Spec.map_comp]
+    (AlgebraicGeometry.Spec.map ρ ≫ X.fromSpecResidueField x) ≫ Q =
+      AlgebraicGeometry.Spec.map (Q.residueFieldMap x ≫ ρ) ≫ Y.fromSpecResidueField (Q x) := by
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+    ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
 
 /-- Two morphisms from the spectrum of a field into `X`, both with image the point `x`, agree as
 soon as they agree after composing with `Q : X ⟶ Y`, provided `κ(x)` is purely inseparable over
 `κ(Q x)`: both factor through `Spec κ(x)`, and a purely inseparable extension has at most one
 embedding into a field over the base. -/
-theorem specField_hom_ext_of_isPurelyInseparable {X Y : Scheme.{u}} (Q : X ⟶ Y) (x : X)
+theorem specField_hom_ext_of_isPurelyInseparable {X Y : AlgebraicGeometry.Scheme.{u}} (Q : X ⟶ Y) (x : X)
     (hx : (Q.residueFieldMap x).hom.IsPurelyInseparable) {K : Type u} [Field K]
-    (α β : Spec (.of K) ⟶ X) (hα : ∀ z, α z = x) (hβ : ∀ z, β z = x) (h : α ≫ Q = β ≫ Q) :
+    (α β : AlgebraicGeometry.Spec (.of K) ⟶ X) (hα : ∀ z, α z = x) (hβ : ∀ z, β z = x) (h : α ≫ Q = β ≫ Q) :
     α = β := by
   obtain ⟨ρα, rfl⟩ := exists_residueFieldHom_comp_fromSpecResidueField α x hα
   obtain ⟨ρβ, rfl⟩ := exists_residueFieldHom_comp_fromSpecResidueField β x hβ
   rw [comp_fromSpecResidueField_comp, comp_fromSpecResidueField_comp, cancel_mono,
-    Spec.map_inj] at h
+    AlgebraicGeometry.Spec.map_inj] at h
   algebraize [(Q.residueFieldMap x).hom]
   have hρ : ρα = ρβ := CommRingCat.hom_ext
     (IsPurelyInseparable.injective_comp_algebraMap (Y.residueField (Q x)) (X.residueField x) K
@@ -89,30 +91,31 @@ theorem specField_hom_ext_of_isPurelyInseparable {X Y : Scheme.{u}} (Q : X ⟶ Y
 /-- A morphism from the spectrum of an algebraically closed field into `Y` with image the point
 `Q x` lifts through `Q : X ⟶ Y` to a morphism with image `x`, provided `κ(x)` is purely
 inseparable, hence algebraic, over `κ(Q x)`: embed `κ(x)` into the field over `κ(Q x)`. -/
-theorem exists_specField_lift_of_isPurelyInseparable {X Y : Scheme.{u}} (Q : X ⟶ Y) (x : X)
+theorem exists_specField_lift_of_isPurelyInseparable {X Y : AlgebraicGeometry.Scheme.{u}} (Q : X ⟶ Y) (x : X)
     (hx : (Q.residueFieldMap x).hom.IsPurelyInseparable) {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
-    (φ : Spec (.of Ω) ⟶ Y) (hφ : ∀ z, φ z = Q x) :
-    ∃ ℓ : Spec (.of Ω) ⟶ X, ℓ ≫ Q = φ ∧ ∀ z, ℓ z = x := by
+    (φ : AlgebraicGeometry.Spec (.of Ω) ⟶ Y) (hφ : ∀ z, φ z = Q x) :
+    ∃ ℓ : AlgebraicGeometry.Spec (.of Ω) ⟶ X, ℓ ≫ Q = φ ∧ ∀ z, ℓ z = x := by
   obtain ⟨ρ, rfl⟩ := exists_residueFieldHom_comp_fromSpecResidueField φ (Q x) hφ
   algebraize [(Q.residueFieldMap x).hom]
   let : Algebra (Y.residueField (Q x)) Ω := ρ.hom.toAlgebra
   let σ : X.residueField x →ₐ[Y.residueField (Q x)] Ω := IsAlgClosed.lift
-  refine ⟨Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ X.fromSpecResidueField x, ?_, fun z ↦ ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ X.fromSpecResidueField x, ?_, fun z ↦ ?_⟩
   · rw [comp_fromSpecResidueField_comp]
     congr 2
     ext a
     exact σ.commutes a
-  · rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 end AlgebraicGeometry.ProperFlatStein
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.ProperFlatStein
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A geometric point `p` of `h_U` whose underlying morphism lands at `u` lifts through `q : V ⟶ U`
 to a morphism landing at `v`, when `v` is the only point over `u` and `κ(v)/κ(u)` is purely
@@ -166,11 +169,11 @@ theorem surjective_pointsMap_of_isPurelyInseparable {U V W : BigFppfOver B S hS}
     have hmem : (BigFppfOver.toScheme B S hS).map a z ∈
         (BigFppfOver.toScheme B S hS).map q ⁻¹' {u} := by
       change (BigFppfOver.toScheme B S hS).map q ((BigFppfOver.toScheme B S hS).map a z) = u
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hab, Functor.map_comp,
-        Scheme.Hom.comp_apply, hφ]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hab, Functor.map_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply, hφ]
     rwa [hv] at hmem
   have hpb : ∀ z, (BigFppfOver.toScheme B S hS).map (b ≫ ℓ) z = v := fun z ↦ by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hℓ]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hℓ]
   have haeq : a = b ≫ ℓ := (BigFppfOver.toScheme B S hS).map_injective
     (specField_hom_ext_of_isPurelyInseparable ((BigFppfOver.toScheme B S hS).map q) v hinsep
       (K := K) _ _ hpa hpb (by
@@ -202,7 +205,7 @@ theorem geometricFiberComponentCount_eq_one
   have hφ : ∀ z, (BigFppfOver.toScheme B S hS).map φ z = u := by
     intro z
     have : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.val.siteObject) :=
-      inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.val.carrier)))
+      inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.val.carrier)))
     rw [← hp]
     exact congrArg ((BigFppfOver.toScheme B S hS).map φ) (Subsingleton.elim _ _)
   obtain ⟨ℓ, hℓq, hℓpt⟩ := exists_value_lift_of_isPurelyInseparable B S hS q u v hv hinsep p hφ
@@ -272,3 +275,4 @@ theorem numberGeometricConnectedComponents_eq_one
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

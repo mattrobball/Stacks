@@ -5,9 +5,12 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import StacksFrontier.RingTheory.C1573Port.Descent.EqualizerNilpotentLift
 
+namespace Stacks
 namespace CommRingCat.C1573
+open scoped _root_.CommRingCat
 end CommRingCat.C1573
 namespace AlgebraicGeometry.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.C1573
 
 /-!
@@ -43,8 +46,9 @@ open scoped TensorProduct
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
-open _root_.CommRingCat.C1573
+open _root_.Stacks.CommRingCat.C1573
 /-- **The pushout of a surjection is the quotient by the extended kernel.** In a pushout square
 of commutative rings `B' → B`, `B' → C'`, `B → C`, `C' → C` whose first map is surjective, the
 map `C' → C` is surjective with kernel the extension of the kernel of `B' → B`. -/
@@ -100,8 +104,9 @@ theorem C1573.surjective_and_ker_eq_map_of_isPushout {B' B C' C : CommRingCat.{u
 end CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573
 /-- **Lifting a regular function along a nilpotent thickening of an affine Čech nerve.** Consider
 affine schemes and morphisms
 
@@ -116,13 +121,13 @@ affine schemes and morphisms
 
 Then for every regular function `x` on `T` there is a regular function `y` on `W'` with
 `a₀^* y = a₁^* y` and `j^* y = π^* x`. -/
-theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme.{u}}
-    [IsAffine T] [IsAffine W'] [IsAffine W] [IsAffine R'] [IsAffine R] [IsAffine R'']
-    [IsAffine R₂]
-    (j : W ⟶ W') [IsClosedImmersion j]
-    (a₀ a₁ : R' ⟶ W') [Flat a₀]
+theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine W'] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine R'] [AlgebraicGeometry.IsAffine R] [AlgebraicGeometry.IsAffine R'']
+    [AlgebraicGeometry.IsAffine R₂]
+    (j : W ⟶ W') [AlgebraicGeometry.IsClosedImmersion j]
+    (a₀ a₁ : R' ⟶ W') [AlgebraicGeometry.Flat a₀]
     (r : R ⟶ R') (b₀ b₁ : R ⟶ W) (hR : IsPullback r b₀ a₀ j) (hb₁ : b₁ ≫ j = r ≫ a₁)
-    (π : W ⟶ T) [Flat π] [Surjective π] (hRT : IsPullback b₀ b₁ π π)
+    (π : W ⟶ T) [AlgebraicGeometry.Flat π] [AlgebraicGeometry.Surjective π] (hRT : IsPullback b₀ b₁ π π)
     (c₀₁ c₀₂ c₁₂ : R'' ⟶ R') (hR'' : IsPullback c₀₁ c₁₂ a₁ a₀)
     (h₀₂₀ : c₀₂ ≫ a₀ = c₀₁ ≫ a₀) (h₀₂₁ : c₀₂ ≫ a₁ = c₁₂ ≫ a₁)
     (r₂ : R₂ ⟶ R'') (e₀₁ e₀₂ e₁₂ : R₂ ⟶ R) (hR₂ : IsPullback r₂ e₀₁ c₀₁ r)
@@ -136,15 +141,15 @@ theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme
   have : Module.FaithfullyFlat Γ(T, ⊤) Γ(W, ⊤) :=
     RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mpr <|
       RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mp
-        ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine π).1
+        ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine π).1
           ⟨inferInstance, inferInstance⟩)
   have hρ := CommRingCat.C1573.surjective_and_ker_eq_map_of_isPushout
-    (isPushout_appTop_of_isPullback hR).flip
-    (IsClosedImmersion.isAffine_surjective_of_isAffine j).2
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback hR).flip
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2
   have hσ := CommRingCat.C1573.surjective_and_ker_eq_map_of_isPushout
-    (isPushout_appTop_of_isPullback hR₂).flip hρ.1
-  have hflat : Flat c₀₁ := MorphismProperty.of_isPullback hR''.flip inferInstance
-  have hpush := isPushout_appTop_of_isPullback hR₂T
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback hR₂).flip hρ.1
+  have hflat : AlgebraicGeometry.Flat c₀₁ := MorphismProperty.of_isPullback hR''.flip inferInstance
+  have hpush := AlgebraicGeometry.isPushout_appTop_of_isPullback hR₂T
   have hw : π.appTop ≫ CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
       Γ(W, ⊤) →+* Γ(W, ⊤) ⊗[Γ(T, ⊤)] Γ(R, ⊤)) = (b₀ ≫ π).appTop ≫
         CommRingCat.ofHom (Algebra.TensorProduct.includeRight.toRingHom :
@@ -154,16 +159,16 @@ theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme
       (1 : Γ(W, ⊤)) ⊗ₜ[Γ(T, ⊤)] (algebraMap Γ(T, ⊤) Γ(R, ⊤) z)
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
       TensorProduct.smul_tmul]
-  have key : ∀ {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (f' : A ⟶ D) (g' : D ⟶ C),
+  have key : ∀ {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (f' : A ⟶ D) (g' : D ⟶ C),
       f ≫ g = f' ≫ g' → f.appTop.hom.comp g.appTop.hom = f'.appTop.hom.comp g'.appTop.hom := by
     intro A B C D f g f' g' h
-    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop,
-      ← Scheme.Hom.comp_appTop, h]
+    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, h]
   let τ := hpush.desc _ _ hw
   let E : Stacks.Descent.C1573.EqualizerLiftData Γ(T, ⊤) Γ(W, ⊤) Γ(W', ⊤) Γ(R', ⊤) Γ(R'', ⊤)
       Γ(R, ⊤) Γ(R₂, ⊤) :=
     { π := j.appTop.hom
-      surjective_π := (IsClosedImmersion.isAffine_surjective_of_isAffine j).2
+      surjective_π := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2
       s := a₀.appTop.hom
       t := a₁.appTop.hom
       ρ := r.appTop.hom
@@ -175,20 +180,20 @@ theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme
       ρ_comp_t := key _ _ _ _ hb₁.symm
       sb_comp_algebraMap := by
         change _ = (b₀ ≫ π).appTop.hom
-        rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
         rfl
       tb_comp_algebraMap := by
         change _ = (b₀ ≫ π).appTop.hom
-        rw [hRT.w, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+        rw [hRT.w, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
         rfl
       closure_range := CommRingCat.closure_range_union_range_eq_top_of_isPushout
-        (isPushout_appTop_of_isPullback hRT)
+        (AlgebraicGeometry.isPushout_appTop_of_isPullback hRT)
       p₀₂ := c₀₂.appTop.hom
       p₁₂ := c₁₂.appTop.hom
       p₀₁_comp_s := key _ _ _ _ h₀₂₀.symm
       p₀₁_comp_t := key _ _ _ _ hR''.w
       p₀₂_comp_t := key _ _ _ _ h₀₂₁
-      flat := (Scheme.Hom.flat_appTop c₀₁ :)
+      flat := (AlgebraicGeometry.Scheme.Hom.flat_appTop c₀₁ :)
       σ := r₂.appTop.hom
       surjective_σ := hσ.1
       ker_σ := hσ.2
@@ -203,7 +208,7 @@ theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme
         rw [← CommRingCat.hom_comp]
         exact congrArg CommRingCat.Hom.hom (hpush.inr_desc _ _ hw)
       τ_comp_e₂ := by
-        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop]
+        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop]
         exact congrArg CommRingCat.Hom.hom (hpush.inl_desc _ _ hw) }
   obtain ⟨y, hy, hy'⟩ := E.exists_eq_of_isNilpotent hJ x
   exact ⟨y, hy, hy'⟩
@@ -211,3 +216,4 @@ theorem C1573.exists_appTop_eq_of_isNilpotent_ker {T W' W R' R R'' R₂ : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

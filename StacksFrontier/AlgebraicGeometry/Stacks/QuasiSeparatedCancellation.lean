@@ -103,15 +103,17 @@ and neither formalized in the library.
 * [Stacks Project, Tag 050N](https://stacks.math.columbia.edu/tag/050N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050M, part (4).** If a composite `f ≫ g` of 1-morphisms of algebraic stacks over `S`
 is quasi-separated and the relative diagonal of `g` is quasi-separated, then `f` is
@@ -148,14 +150,14 @@ theorem isQuasiSeparated_of_isQuasiSeparated_comp
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴)).snd :=
     isQuasiSeparated_comp B S hS _ _ hk hq
   have hQ := Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴)
-  let d : Bicategory.TwoCommSq.PreHom (Bicategory.trivialBaseChangeSquare f)
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom (CategoryTheory.Bicategory.trivialBaseChangeSquare f)
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴)) :=
-    _root_.Quotient.out (hQ.from (Bicategory.trivialBaseChangeSquare f))
+    _root_.Quotient.out (hQ.from (CategoryTheory.Bicategory.trivialBaseChangeSquare f))
   exact isQuasiSeparated_of_equivalence B S hS
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴)).snd f d.hom.hom.hom
     (Stack.algStackHomHomIso B S hS d.isoSnd.symm)
     (Stack.isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS
-      (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f hQ) hQ d) hp
+      (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f hQ) hQ d) hp
 
 /-- **Stacks 050N, part (8).** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` whose source
 is quasi-separated over `S` and whose target has quasi-separated relative diagonal over `S` is
@@ -180,3 +182,4 @@ theorem isQuasiSeparated_of_isQuasiSeparatedOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -35,9 +35,10 @@ and [Stacks, Tag 08FT] on covering sieves of the site of opens. The site used he
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -45,6 +46,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
@@ -63,3 +65,4 @@ theorem isPseudoCoherentSite_pushforward_derivedStructureSheaf (hi : PseudoCoher
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

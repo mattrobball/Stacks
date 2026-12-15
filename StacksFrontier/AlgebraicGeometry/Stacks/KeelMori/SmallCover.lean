@@ -44,24 +44,26 @@ of finite type is covered, through the smooth surjective projection of a smooth 
   (Stacks 0DUT) from a cover as in Stacks 0DUE.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Stack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A surjective 1-morphism of represented algebraic stacks comes from a surjective morphism of
 schemes.** -/
 theorem surjective_siteMap_of_isSurjective {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V)
     (hc : IsSurjective B S hS c) :
-    Surjective ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := ⟨fun t => by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := ⟨fun t => by
   let := pointTopology B S hS (schemeFibredCategory B S hS U)
   let := pointTopology B S hS (schemeFibredCategory B S hS V)
   obtain ⟨w, hw⟩ := hc ((pointsHomeomorphScheme B S hS V).symm t)
@@ -83,18 +85,18 @@ theorem size_le_of_isLocallyOfFiniteType_of_smooth_surjective (𝒳 : AlgebraicS
     (ha₀ : AlgebraicStacks.IsSmooth B S hS a₀) (ha₀s : IsSurjective B S hS a₀)
     {Z : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj Z)]
     (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳) (hc : AlgebraicStacks.IsLocallyOfFiniteType B S hS c) :
-    ((BigFppfOver.toScheme B S hS).obj Z).size ≤
-      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
+      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   let P := twoFibreProductSquareAlgebraicStacks B S hS c a₀
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS c a₀
   have hPfst : AlgebraicStacks.IsSmooth B S hS P.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS a₀ c P hP ha₀
   have hPfsts : IsSurjective B S hS P.fst :=
-    isSurjective_of_isTwoFibreProduct B S hS P.swap (Bicategory.isTwoFibreProduct_swap hP) ha₀s
+    isSurjective_of_isTwoFibreProduct B S hS P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) ha₀s
   have hPsnd : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS c a₀ P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hc
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hc
   obtain ⟨Q, q, hq, hqs⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
   have := smooth_siteMap_of_isSmooth B S hS (q ≫ P.fst)
     (AlgebraicStacks.isSmooth_comp B S hS q P.fst hq hPfst)
@@ -161,11 +163,11 @@ theorem exists_keelMoriCover_isSmall (𝒳 : AlgebraicStacks.{u, w} B S hS) {ι 
       rep := fun v => hrep (idx v)
       separated := fun v => hsep (idx v)
       etale := fun v => het (idx v) }
-  have hT₀ : T₀.size < B.cutoff := U₀.left.property
-  refine ⟨C, (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ T₀.size,
-    T₀.aleph0_le_size.trans ((cantor _).le.trans (cantor _).le),
+  have hT₀ : (AlgebraicGeometry.Scheme.size T₀) < B.cutoff := U₀.left.property
+  refine ⟨C, (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size T₀),
+    (AlgebraicGeometry.Scheme.aleph0_le_size T₀).trans ((cantor _).le.trans (cantor _).le),
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hT₀),
-    T₀.mk_le_two_pow_size.trans (power_le_power_left two_ne_zero (cantor _).le), fun v => ?_⟩
+    (AlgebraicGeometry.Scheme.mk_le_two_pow_size T₀).trans (power_le_power_left two_ne_zero (cantor _).le), fun v => ?_⟩
   let K := C.chart v
   have := K.isAffine_U
   exact size_le_of_isLocallyOfFiniteType_of_smooth_surjective B S hS 𝒳 a₀ ha₀ ha₀s
@@ -200,3 +202,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

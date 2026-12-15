@@ -40,15 +40,17 @@ its identification with direct image is the identity isomorphism.
 * [Stacks Project, Tag 01SA](https://stacks.math.columbia.edu/tag/01SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Essential surjectivity of the direct-image functor is the existence of the relative
 spectrum.**  The functor `f ↦ f_* 𝒪_Y` from the algebraic spaces affine over `X` to the
@@ -121,3 +123,4 @@ def affineAlgebraAntiEquivalenceOfPushforwardProperties
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,6 +45,7 @@ obtained from the action of `A'` by composing with the homomorphism to `A'`.
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TensorProduct
@@ -101,3 +102,4 @@ theorem ModuleCat.flat_iff_of_iso {R A' : Type w} [CommRing R] [CommRing A'] (δ
   exact Module.Flat.equiv_iff (e.toLinearEquiv.restrictScalars R)
 
 end
+end Stacks

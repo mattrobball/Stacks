@@ -97,7 +97,7 @@ one exists.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -113,53 +113,53 @@ variable {R : Type u} [CommRing R]
 /-- The comparison map from the (lifted) universal carrier `B_d` to the algebra `B_c` of the
 table of a ring map `c : A_d → R`: coordinatewise application of `c`. -/
 def universalCarrierLift (c : universalRing d →+* R) :
-    letI := (universalAlgebraStructure d).ring
-    ULift.{u} (UniversalFiniteFreeModule d) →+* Carrier (tableOfHom c) :=
-  letI := (universalAlgebraStructure d).ring
-  (universalCarrierClassify d (universalAlgebraStructure d) (tableOfHom c)).comp
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+    ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d) →+* Carrier (tableOfHom c) :=
+  letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+  (AlgebraicGeometry.universalCarrierClassify d (AlgebraicGeometry.universalAlgebraStructure d) (tableOfHom c)).comp
     ULift.ringEquiv.toRingHom
 
 /-- **The algebra of the table of `c` is the base change of the universal carrier along `c`.**
 The square formed by `A_d → B_d`, `c : A_d → R`, the comparison map `B_d → B_c` and
 `R → B_c` is a pushout of commutative rings. -/
 theorem isPushout_universalCarrier (c : universalRing d →+* R) :
-    letI := (universalAlgebraStructure d).ring
-    letI := (universalAlgebraStructure d).algebra
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).algebra
     IsPushout (CommRingCat.ofHom (RingHom.ulift
-        (algebraMap (universalRing d) (UniversalFiniteFreeModule d))))
+        (algebraMap (universalRing d) (AlgebraicGeometry.UniversalFiniteFreeModule d))))
       (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
         ULift.{u} (universalRing d) →+* universalRing d)))
       (CommRingCat.ofHom (universalCarrierLift c))
       (CommRingCat.ofHom (algebraMap R (Carrier (tableOfHom c)))) := by
   classical
-  let s := universalAlgebraStructure d
+  let s := AlgebraicGeometry.universalAlgebraStructure d
   let := s.ring
   let := s.algebra
-  let : Algebra (ULift.{u} (universalRing d)) (ULift.{u} (UniversalFiniteFreeModule d)) :=
-    (RingHom.ulift (algebraMap (universalRing d) (UniversalFiniteFreeModule d))).toAlgebra
-  let : Module (ULift.{u} (universalRing d)) (ULift.{u} (UniversalFiniteFreeModule d)) :=
+  let : Algebra (ULift.{u} (universalRing d)) (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) :=
+    (RingHom.ulift (algebraMap (universalRing d) (AlgebraicGeometry.UniversalFiniteFreeModule d))).toAlgebra
+  let : Module (ULift.{u} (universalRing d)) (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) :=
     Algebra.toModule
-  let : SMul (ULift.{u} (universalRing d)) (ULift.{u} (UniversalFiniteFreeModule d)) :=
+  let : SMul (ULift.{u} (universalRing d)) (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) :=
     Algebra.toSMul
   let : Algebra (ULift.{u} (universalRing d)) R := (c.comp ULift.ringEquiv.toRingHom).toAlgebra
-  let : Algebra (ULift.{u} (UniversalFiniteFreeModule d)) (Carrier (tableOfHom c)) :=
+  let : Algebra (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) (Carrier (tableOfHom c)) :=
       (universalCarrierLift c).toAlgebra
   let : Algebra (ULift.{u} (universalRing d)) (Carrier (tableOfHom c)) := ((algebraMap R (Carrier
       (tableOfHom c))).comp (algebraMap (ULift.{u} (universalRing d)) R)).toAlgebra
   have : IsScalarTower (ULift.{u} (universalRing d)) R (Carrier (tableOfHom c)) :=
       IsScalarTower.of_algebraMap_eq' rfl
   have := IsScalarTower.of_algebraMap_eq (R := ULift.{u} (universalRing d))
-    (S := ULift.{u} (UniversalFiniteFreeModule d)) (A := Carrier (tableOfHom c)) fun a => by
+    (S := ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) (A := Carrier (tableOfHom c)) fun a => by
     change algebraMap R (Carrier (tableOfHom c)) (c a.down) =
-      universalCarrierClassify d s (tableOfHom c) (algebraMap _ _ a.down)
-    rw [universalCarrierClassify_algebraMap, classify_tableOfHom]
-  have hsmul : ∀ (a : (ULift.{u} (universalRing d))) (x : (ULift.{u} (UniversalFiniteFreeModule
+      AlgebraicGeometry.universalCarrierClassify d s (tableOfHom c) (algebraMap _ _ a.down)
+    rw [AlgebraicGeometry.universalCarrierClassify_algebraMap, classify_tableOfHom]
+  have hsmul : ∀ (a : (ULift.{u} (universalRing d))) (x : (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule
       d))) (i : Fin d),
       (a • x).down.coeff i = a.down * x.down.coeff i := by
     intro a x i
-    have h := congrFun ((universalCarrierLinearEquiv d).map_smul a.down x.down) i
+    have h := congrFun ((AlgebraicGeometry.universalCarrierLinearEquiv d).map_smul a.down x.down) i
     rwa [Algebra.smul_def] at h
-  let eS : (ULift.{u} (UniversalFiniteFreeModule d)) ≃ₗ[(ULift.{u} (universalRing d))] (Fin d →
+  let eS : (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d)) ≃ₗ[(ULift.{u} (universalRing d))] (Fin d →
       (ULift.{u} (universalRing d))) :=
     { toFun := fun x i => ULift.up (x.down.coeff i)
       invFun := fun y => ULift.up ⟨fun i => (y i).down⟩
@@ -172,11 +172,11 @@ theorem isPushout_universalCarrier (c : universalRing d →+* R) :
         rw [hsmul]
       left_inv := fun x => rfl
       right_inv := fun y => rfl }
-  let bU : Module.Basis (Fin d) (ULift.{u} (universalRing d)) (ULift.{u} (UniversalFiniteFreeModule
+  let bU : Module.Basis (Fin d) (ULift.{u} (universalRing d)) (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule
       d)) := Module.Basis.ofEquivFun eS
-  have : Algebra.IsPushout (ULift.{u} (universalRing d)) (ULift.{u} (UniversalFiniteFreeModule d))
+  have : Algebra.IsPushout (ULift.{u} (universalRing d)) (ULift.{u} (AlgebraicGeometry.UniversalFiniteFreeModule d))
       R (Carrier (tableOfHom c)) := by
-    refine isPushout_of_bases_one bU (Carrier.basis (tableOfHom c)) fun x => ?_
+    refine AlgebraicGeometry.isPushout_of_bases_one bU (Carrier.basis (tableOfHom c)) fun x => ?_
     refine Carrier.ext fun k => ?_
     change (tableOfHom c).classify (x.down.coeff k) = _
     rw [classify_tableOfHom, Carrier.sum_apply (s := Finset.univ)]
@@ -193,7 +193,7 @@ theorem isPushout_universalCarrier (c : universalRing d →+* R) :
         (absurd (Finset.mem_univ k))]
     simp
   exact CommRingCat.isPushout_of_isPushout (ULift.{u} (universalRing d)) (ULift.{u}
-      (UniversalFiniteFreeModule d)) R (Carrier (tableOfHom c))
+      (AlgebraicGeometry.UniversalFiniteFreeModule d)) R (Carrier (tableOfHom c))
 
 /-- **The base change of the universal family along `c`, read on rings.** For a property `P` of
 morphisms of schemes given affine-locally by a property `Q` of ring maps, the base change of the
@@ -201,16 +201,16 @@ universal family along `Spec(R) → X_d` has `P` exactly when `R → B_c` has `Q
 theorem universalFamily_pullback_snd_iff (P : MorphismProperty Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q]
     (c : universalRing d →+* R) :
-    P (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d))
+    P (pullback.snd (AlgebraicGeometry.universalFamily.{u} d (AlgebraicGeometry.universalAlgebraStructure d))
       (Spec.map (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
         ULift.{u} (universalRing d) →+* universalRing d))))) ↔
       Q (algebraMap R (Carrier (tableOfHom c))) := by
-  let := (universalAlgebraStructure d).ring
-  let := (universalAlgebraStructure d).algebra
+  let := (AlgebraicGeometry.universalAlgebraStructure d).ring
+  let := (AlgebraicGeometry.universalAlgebraStructure d).algebra
   have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_universalCarrier c)
   have h2 : P (Spec.map (CommRingCat.ofHom (algebraMap R (Carrier (tableOfHom c))))) ↔
       P (pullback.snd (Spec.map (CommRingCat.ofHom (RingHom.ulift
-        (algebraMap (universalRing d) (UniversalFiniteFreeModule d)))))
+        (algebraMap (universalRing d) (AlgebraicGeometry.UniversalFiniteFreeModule d)))))
         (Spec.map (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
           ULift.{u} (universalRing d) →+* universalRing d))))) := by
     rw [← hpb.isoPullback_hom_snd]
@@ -250,9 +250,9 @@ theorem syntomic_tableOfHom_iff (c : universalRing d →+* R) :
     Algebra.Syntomic R (Carrier (tableOfHom c)) ↔
       ∀ t : Spec (.of R), Spec.map (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
         ULift.{u} (universalRing d) →+* universalRing d))) t ∈
-          (universalSyntomicOpen.{u} d : Set (scheme.{u} d)) := by
-  rw [← factorsThrough_iff_range (T := Spec (.of R)), factorsThrough_universalSyntomicOpen_iff,
-    universalFamily_pullback_snd_iff (P := @Syntomic), RingHom.syntomic_iff, toAlgebra_algebraMap]
+          (AlgebraicGeometry.universalSyntomicOpen.{u} d : Set (scheme.{u} d)) := by
+  rw [← factorsThrough_iff_range (T := Spec (.of R)), AlgebraicGeometry.factorsThrough_universalSyntomicOpen_iff,
+    universalFamily_pullback_snd_iff (P := @AlgebraicGeometry.Syntomic), RingHom.syntomic_iff, toAlgebra_algebraMap]
 
 /-- **Bridge, étale case** (Tag 0FL2 on rings). The algebra `B_c` of the table of a ring map
 `c : A_d → R` is étale over `R` exactly when every point of `Spec(R)` maps into the étale locus
@@ -261,8 +261,8 @@ theorem etale_tableOfHom_iff (c : universalRing d →+* R) :
     Algebra.Etale R (Carrier (tableOfHom c)) ↔
       ∀ t : Spec (.of R), Spec.map (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
         ULift.{u} (universalRing d) →+* universalRing d))) t ∈
-          (universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
-  rw [← factorsThrough_iff_range (T := Spec (.of R)), factorsThrough_universalEtaleOpen_iff,
+          (AlgebraicGeometry.universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
+  rw [← factorsThrough_iff_range (T := Spec (.of R)), AlgebraicGeometry.factorsThrough_universalEtaleOpen_iff,
     universalFamily_pullback_snd_iff (P := @Etale), RingHom.etale_algebraMap]
 
 end Bridge
@@ -277,38 +277,38 @@ def universalDiscr : universalRing d :=
 
 /-- The basis of the universal carrier `B_d` given by its coordinates. -/
 private def universalCarrierBasis :
-    letI := (universalAlgebraStructure d).ring
-    letI := (universalAlgebraStructure d).algebra
-    Module.Basis (Fin d) (universalRing d) (UniversalFiniteFreeModule d) :=
-  letI := (universalAlgebraStructure d).ring
-  letI := (universalAlgebraStructure d).algebra
-  Module.Basis.ofEquivFun (universalCarrierLinearEquiv d)
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).algebra
+    Module.Basis (Fin d) (universalRing d) (AlgebraicGeometry.UniversalFiniteFreeModule d) :=
+  letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+  letI := (AlgebraicGeometry.universalAlgebraStructure d).algebra
+  Module.Basis.ofEquivFun (AlgebraicGeometry.universalCarrierLinearEquiv d)
 
 /-- The coordinate basis of `B_d` is the family of distinguished basis vectors. -/
 private theorem universalCarrierBasis_apply (i : Fin d) :
-    letI := (universalAlgebraStructure d).ring
-    letI := (universalAlgebraStructure d).algebra
-    universalCarrierBasis i = universalBasisVector d i := by
-  let := (universalAlgebraStructure d).ring
-  let := (universalAlgebraStructure d).algebra
-  refine universalCarrier_ext fun j => ?_
-  simp [universalCarrierBasis, Module.Basis.coe_ofEquivFun, universalCarrierLinearEquiv,
-    universalBasisVector, Pi.single_apply, eq_comm]
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).algebra
+    universalCarrierBasis i = AlgebraicGeometry.universalBasisVector d i := by
+  let := (AlgebraicGeometry.universalAlgebraStructure d).ring
+  let := (AlgebraicGeometry.universalAlgebraStructure d).algebra
+  refine AlgebraicGeometry.universalCarrier_ext fun j => ?_
+  simp [universalCarrierBasis, Module.Basis.coe_ofEquivFun, AlgebraicGeometry.universalCarrierLinearEquiv,
+    AlgebraicGeometry.universalBasisVector, Pi.single_apply, eq_comm]
 
 /-- The discriminant of the universal carrier `B_d`, and its image under a ring map. -/
 private theorem discr_tableOfHom_aux {R : Type*} [CommRing R] (c : universalRing d →+* R) :
-    letI := (universalAlgebraStructure d).ring
-    letI := (universalAlgebraStructure d).algebra
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).ring
+    letI := (AlgebraicGeometry.universalAlgebraStructure d).algebra
     Algebra.discr R (Carrier.basis (tableOfHom c)) =
       c (Algebra.discr (universalRing d) (universalCarrierBasis (d := d))) := by
   classical
-  let := (universalAlgebraStructure d).ring
-  let := (universalAlgebraStructure d).algebra
-  refine discr_map_of_basis c (universalCarrierClassify d (universalAlgebraStructure d)
+  let := (AlgebraicGeometry.universalAlgebraStructure d).ring
+  let := (AlgebraicGeometry.universalAlgebraStructure d).algebra
+  refine discr_map_of_basis c (AlgebraicGeometry.universalCarrierClassify d (AlgebraicGeometry.universalAlgebraStructure d)
     (tableOfHom c)) (fun r => ?_) universalCarrierBasis (Carrier.basis (tableOfHom c))
     (fun i => ?_)
-  · rw [universalCarrierClassify_algebraMap, classify_tableOfHom]
-  · rw [universalCarrierBasis_apply, universalCarrierClassify_basisVector, Carrier.basis_apply]
+  · rw [AlgebraicGeometry.universalCarrierClassify_algebraMap, classify_tableOfHom]
+  · rw [universalCarrierBasis_apply, AlgebraicGeometry.universalCarrierClassify_basisVector, Carrier.basis_apply]
 
 /-- **The discriminant of the base change of the universal family.** For a ring map
 `c : A_d → R`, the discriminant of the distinguished basis of `B_c` is the image under `c` of the
@@ -320,7 +320,7 @@ theorem discr_tableOfHom {R : Type*} [CommRing R] (c : universalRing d →+* R) 
 
 /-- Tables of ring maps are compatible with extension of scalars. -/
 theorem map_tableOfHom {R S : Type*} [CommRing R] [CommRing S] (c : universalRing d →+* R)
-    (φ : R →+* S) : FiniteFreeAlgebra.map φ (tableOfHom c) = tableOfHom (φ.comp c) :=
+    (φ : R →+* S) : AlgebraicGeometry.FiniteFreeAlgebra.map φ (tableOfHom c) = tableOfHom (φ.comp c) :=
   ext_coeff fun _ _ _ => rfl
 
 /-- **Over a field, an étale finite free algebra has nonzero discriminant**: its trace form is
@@ -341,7 +341,7 @@ section Algebra
 
 /-- **A reduced ring in which `D(a)` is dense**: `a` is a nonzerodivisor. If `a x = 0`, every
 prime avoiding `x` would meet `D(a)` in a prime containing neither `a` nor `x`. -/
-theorem mem_nonZeroDivisors_of_dense_basicOpen {A : Type*} [CommRing A] [IsReduced A] {a : A}
+theorem mem_nonZeroDivisors_of_dense_basicOpen {A : Type*} [CommRing A] [_root_.IsReduced A] {a : A}
     (h : Dense (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum A))) : a ∈ A⁰ := by
   rw [mem_nonZeroDivisors_iff_right]
   intro x hx
@@ -364,7 +364,7 @@ universe `u` of the final rings, as it is to form `X_d`.) -/
 def IsSyntomicGood (g : universalRing d) : Prop :=
   ∀ x : PrimeSpectrum (ULift.{u} (universalRing d)),
     x ∈ (PrimeSpectrum.basicOpen (ULift.up g) : Set (PrimeSpectrum (ULift.{u} (universalRing d)))) →
-      (x : scheme.{u} d) ∈ (universalSyntomicOpen.{u} d : Set (scheme.{u} d))
+      (x : scheme.{u} d) ∈ (AlgebraicGeometry.universalSyntomicOpen.{u} d : Set (scheme.{u} d))
 
 variable (g : universalRing d)
 
@@ -423,23 +423,23 @@ theorem isSyntomicGood_iff :
 
 /-- For a good element, `D(g) = Spec(N_g) → X_d` factors through `U_d` by an open immersion. -/
 private theorem exists_isOpenImmersion_universalChartBase_lift (hg : IsSyntomicGood.{u} d g) :
-    ∃ ĝ : Spec (.of (universalChartBase.{u} g)) ⟶ (universalSyntomicOpen.{u} d).toScheme,
-      IsOpenImmersion ĝ ∧ ĝ ≫ (universalSyntomicOpen.{u} d).ι =
+    ∃ ĝ : Spec (.of (universalChartBase.{u} g)) ⟶ (AlgebraicGeometry.universalSyntomicOpen.{u} d).toScheme,
+      IsOpenImmersion ĝ ∧ ĝ ≫ (AlgebraicGeometry.universalSyntomicOpen.{u} d).ι =
         Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} (universalRing d))
             (universalChartBase.{u} g))) := by
   have h := (syntomic_tableOfHom_iff (universalChartBaseClassify.{u} g)).mp ((isSyntomicGood_iff
       g).mp hg)
   rw [specMap_chartBaseClassify] at h
   obtain ⟨ĝ, hĝ⟩ := (factorsThrough_iff_range _ _).mpr h
-  have : IsOpenImmersion (ĝ ≫ (universalSyntomicOpen.{u} d).ι) := by
+  have : IsOpenImmersion (ĝ ≫ (AlgebraicGeometry.universalSyntomicOpen.{u} d).ι) := by
     rw [hĝ]
     exact IsOpenImmersion.of_isLocalization (ULift.up.{u} g)
-  exact ⟨ĝ, IsOpenImmersion.of_comp ĝ (universalSyntomicOpen.{u} d).ι, hĝ⟩
+  exact ⟨ĝ, IsOpenImmersion.of_comp ĝ (AlgebraicGeometry.universalSyntomicOpen.{u} d).ι, hĝ⟩
 
 /-- For a good element, `D(g) = Spec(N_g) → X_d` factors through `U_d`. -/
 theorem exists_universalChartBase_lift (hg : IsSyntomicGood.{u} d g) :
-    ∃ ĝ : Spec (.of (universalChartBase.{u} g)) ⟶ (universalSyntomicOpen.{u} d).toScheme,
-      ĝ ≫ (universalSyntomicOpen.{u} d).ι =
+    ∃ ĝ : Spec (.of (universalChartBase.{u} g)) ⟶ (AlgebraicGeometry.universalSyntomicOpen.{u} d).toScheme,
+      ĝ ≫ (AlgebraicGeometry.universalSyntomicOpen.{u} d).ι =
         Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} (universalRing d))
             (universalChartBase.{u} g))) :=
   let ⟨ĝ, _, hĝ⟩ := exists_isOpenImmersion_universalChartBase_lift g hg
@@ -450,10 +450,10 @@ subscheme of `U_d`, which is smooth over `Spec(ℤ)`. -/
 theorem smooth_universalChartBase (hg : IsSyntomicGood.{u} d g) :
     Algebra.Smooth ℤ (universalChartBase.{u} g) := by
   obtain ⟨ĝ, _, hĝ⟩ := exists_isOpenImmersion_universalChartBase_lift g hg
-  have hS : Smooth (ĝ ≫ specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme) :=
+  have hS : Smooth (ĝ ≫ specULiftZIsTerminal.from (AlgebraicGeometry.universalSyntomicOpen.{u} d).toScheme) :=
     inferInstance
   let ι0 : ULift.{u} ℤ →+* ℤ := ULift.ringEquiv.toRingHom
-  rw [show ĝ ≫ specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme =
+  rw [show ĝ ≫ specULiftZIsTerminal.from (AlgebraicGeometry.universalSyntomicOpen.{u} d).toScheme =
       Spec.map (CommRingCat.ofHom ((algebraMap ℤ (universalChartBase.{u} g)).comp ι0)) from
     specULiftZIsTerminal.hom_ext _ _] at hS
   have h1 : ((algebraMap ℤ (universalChartBase.{u} g)).comp ι0).Smooth :=
@@ -468,7 +468,7 @@ theorem smooth_universalChartBase (hg : IsSyntomicGood.{u} d g) :
 
 /-- **`N_g` is reduced** for a good element `g`, being smooth over `ℤ`. -/
 theorem isReduced_universalChartBase (hg : IsSyntomicGood.{u} d g) :
-    IsReduced (universalChartBase.{u} g) := by
+    _root_.IsReduced (universalChartBase.{u} g) := by
   have := smooth_universalChartBase g hg
   exact Algebra.isReduced_of_smooth ℤ (universalChartBase.{u} g)
 
@@ -485,15 +485,15 @@ theorem dense_basicOpen_discr_universalChartBase (hg : IsSyntomicGood.{u} d g) :
       Set (PrimeSpectrum (universalChartBase.{u} g))) := by
   classical
   obtain ⟨ĝ, _, hĝ⟩ := exists_isOpenImmersion_universalChartBase_lift g hg
-  have hdense : Dense (ĝ ⁻¹' ((universalSyntomicOpen.{u} d).ι ⁻¹'
-      (universalEtaleOpen.{u} d : Set (scheme.{u} d)))) :=
-    (dense_universalEtaleOpen_in_universalSyntomicOpen.{u} d).preimage
+  have hdense : Dense (ĝ ⁻¹' ((AlgebraicGeometry.universalSyntomicOpen.{u} d).ι ⁻¹'
+      (AlgebraicGeometry.universalEtaleOpen.{u} d : Set (scheme.{u} d)))) :=
+    (AlgebraicGeometry.dense_universalEtaleOpen_in_universalSyntomicOpen.{u} d).preimage
       ĝ.isOpenEmbedding.isOpenMap
   refine hdense.mono fun q hq => ?_
   let q0 : Spec (.of (universalChartBase.{u} g)) := q
   let p : PrimeSpectrum (universalChartBase.{u} g) := q
   have hjq : Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} (universalRing d))
-      (universalChartBase.{u} g))) q0 ∈ (universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
+      (universalChartBase.{u} g))) q0 ∈ (AlgebraicGeometry.universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
     rw [← hĝ, Scheme.Hom.comp_apply]
     exact hq
   let K := p.asIdeal.ResidueField

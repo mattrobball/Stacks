@@ -42,6 +42,7 @@ determinant maps are isomorphisms, this is equivalent to the composition in the 
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open scoped TensorProduct
@@ -49,6 +50,7 @@ open scoped TensorProduct
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -193,3 +195,4 @@ theorem eq_periodicDeterminant
 end AlgebraicGeometry
 
 end
+end Stacks

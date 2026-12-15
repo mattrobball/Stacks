@@ -56,7 +56,7 @@ attribute [local instance] isDominant_of_flat
 delta-dimension `n` has delta-dimension `n + r`. -/
 theorem schemeDeltaDimension_eq_add_of_flat (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IrreducibleSpace X] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [IrreducibleSpace X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {n : ℤ}
     (hY : schemeDeltaDimension C sY = (n : EInt)) :
     schemeDeltaDimension C sX = ((n + (r : ℤ) : ℤ) : EInt) := by
@@ -81,13 +81,13 @@ fields induced by `f`. -/
 @[stacks 02RR]
 theorem flatPullback_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {n : ℤ}
     (hY : schemeDeltaDimension C sY = (n : EInt)) (g : Y.functionField) (hg : g ≠ 0) :
     (flatPullback C sX sY f hbase r hf (n - 1) (principalDivisorCycle C sY hY g)).val =
       (principalDivisorCycle C sX
         (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)
-        (dominantFunctionFieldMap f g)).val := by
+        (AlgebraicGeometry.dominantFunctionFieldMap f g)).val := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have hgen := relativeDimension_genericPoint_irreducibleComponent C sX sY f hbase r hf hY
@@ -95,7 +95,7 @@ theorem flatPullback_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme
   intro x
   change (flatPullback C sX sY f hbase r hf (n - 1) (principalDivisorCycle C sY hY g)).val x =
     (principalDivisorCycle C sX (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)
-      (dominantFunctionFieldMap f g)).val x
+      (AlgebraicGeometry.dominantFunctionFieldMap f g)).val x
   by_cases hx : relativeDimension C.dimensionFunction sX x = n + (r : ℤ) - 1
   · have hcoh : coheight x = 1 :=
       coheight_eq_one_of_relativeDimension_eq_sub_one C sX hgen (n := n + (r : ℤ)) (by omega)
@@ -112,7 +112,7 @@ theorem flatPullback_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme
                 (by decide : ¬ (0 : ℕ∞) = 1)) g, zero_mul]
       have hrhs : (principalDivisorCycle C sX
           (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)
-          (dominantFunctionFieldMap f g)).val x = 0 := by
+          (AlgebraicGeometry.dominantFunctionFieldMap f g)).val x = 0 := by
         rw [principalDivisorCycle_apply]
         exact ord_dominantFunctionFieldMap_eq_zero_of_map_eq_genericPoint f hcoh hy hg
       rw [hlhs, hrhs]
@@ -145,7 +145,7 @@ theorem flatPullback_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme
                 extendedMaximalIdeal (Y.presheaf.stalk (f.base x))
                   (X.presheaf.stalk x))).toNat : ℤ) := by
         intro v
-        rw [← halg, length_quotient_span_algebraMap v, ENat.toNat_mul, Nat.cast_mul]
+        rw [← halg, AlgebraicGeometry.length_quotient_span_algebraMap v, ENat.toNat_mul, Nat.cast_mul]
       rw [flatPullback_apply, principalDivisorCycle_apply, principalDivisorCycle_apply,
         hweight, ← hrep, ord_div_algebraMap_eq_length_sub hycoh ha hb,
         ord_dominantFunctionFieldMap_eq_length_sub f hcoh ha hb, hlen a, hlen b, sub_mul]
@@ -157,7 +157,7 @@ theorem flatPullback_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme
         (principalDivisorCycle C sY hY g)).property (by ring),
       hzero _ _ (principalDivisorCycle C sX
         (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)
-        (dominantFunctionFieldMap f g)).property rfl]
+        (AlgebraicGeometry.dominantFunctionFieldMap f g)).property rfl]
 
 end Stacks.Chow
 

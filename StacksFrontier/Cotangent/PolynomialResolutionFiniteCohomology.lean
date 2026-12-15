@@ -60,14 +60,16 @@ the small model with the unrestricted site, and finiteness of type is transporte
 * [Stacks Project, Tag 08PR](https://stacks.math.columbia.edu/tag/08PR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The homology of a complex of modules over a Noetherian ring is finite in a degree in which
 the complex itself is finite: the cycles are a submodule of a finite module over a Noetherian
@@ -173,3 +175,4 @@ theorem finite_moduleLeftDerivedPointLowerShriek (κ : Cardinal.{u})
 end CommAlgCat
 
 end
+end Stacks

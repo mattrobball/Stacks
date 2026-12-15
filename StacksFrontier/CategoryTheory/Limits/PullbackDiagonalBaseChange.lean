@@ -41,6 +41,7 @@ the specialised square, so neither its corners nor its edges match. Both squares
 produced here from the universal property of the pullback directly.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -186,3 +187,4 @@ theorem isPullback_diagonal_pullbackSnd :
 end CategoryTheory.Limits
 
 end
+end Stacks

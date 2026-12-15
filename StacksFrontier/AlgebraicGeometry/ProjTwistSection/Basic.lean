@@ -65,21 +65,21 @@ variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClas
 
 /-- The twisting sheaf `𝒪_{Proj 𝒮}(d)`, ascribed as a module on the scheme `Proj 𝒮`. -/
 noncomputable abbrev twistingModule (d : ℤ) : (AlgebraicGeometry.Proj 𝒮).Modules :=
-  twistingSheaf 𝒮 d
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d
 
 /-- The global section `f / 1` of `𝒪_{Proj 𝒮}(d)` determined by a homogeneous element `f` of
 degree `d`. -/
 noncomputable def homogeneousSection {d : ℕ} (f : S) (hf : f ∈ 𝒮 d) :
     (twistingModule 𝒮 (d : ℤ)).sections :=
   Stacks.SheafOfModules.sectionsOfTop (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-    (twistingModule 𝒮 (d : ℤ)) (degreeSection 𝒮 d ⟨f, hf⟩)
+    (twistingModule 𝒮 (d : ℤ)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 d ⟨f, hf⟩)
 
 /-- **On an open contained in `D₊(f)` the section `f / 1` of `𝒪(1)` is the trivializing section
 of [Stacks, Tag 01MS].** -/
 theorem homogeneousSection_eval_eq_trivializingSection (f : S) (hf : f ∈ 𝒮 1)
     {V : Opens (ProjectiveSpectrum.top 𝒮)} (hV : V ≤ ProjectiveSpectrum.basicOpen 𝒮 f) :
     (((homogeneousSection 𝒮 f hf).eval (op V) : _) :
-        ↥(moduleSections 𝒮 (twistGrading 𝒮 (1 * ((1 : ℕ) : ℤ))) V))
+        ↥(AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒮 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒮 (1 * ((1 : ℕ) : ℤ))) V))
       = Stacks.AlgebraicGeometry.ProjTrivialization.trivializingSection 𝒮 hf 1 hV := by
   apply Subtype.ext
   funext x

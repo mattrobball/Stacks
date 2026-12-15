@@ -21,6 +21,7 @@ vanishing on the punctured part of `Spec Â` back as an element of the ring of a
 * `AdicCompletion.exists_algebraMap_eq_of_pow_smul_eq_zero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -28,6 +29,7 @@ open TensorProduct
 universe u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
 
@@ -80,3 +82,4 @@ theorem exists_algebraMap_eq_of_pow_smul_eq_zero {m : ℕ} {x : AdicCompletion I
 end AdicCompletion
 
 end
+end Stacks

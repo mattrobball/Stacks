@@ -30,28 +30,30 @@ supported on the image of `i`.
 * [Stacks Project, Tag 08DA](https://stacks.math.columbia.edu/tag/08DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open ExtensionByZeroModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {Z T : Scheme.{u}} (i : Z ⟶ T)
+variable {Z T : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ T)
 
 /-! ### Pseudo-coherence -/
 
 /-- For a closed immersion `i : Z ⟶ T` into a locally Noetherian scheme, the complex with
 `i_* 𝒪_Z` in degree zero is a pseudo-coherent object of `D(𝒪_T)`. -/
 theorem isPseudoCoherent_singleFunctor_pushforward_unit_of_isClosedImmersion
-    [IsClosedImmersion i] [IsLocallyNoetherian T] :
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian T] :
     RingedSpace.IsPseudoCoherent (X := T.toRingedSpace)
       ((DerivedCategory.singleFunctor T.Modules 0).obj
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) :=
   (RingedSpace.isPseudoCoherent_iff_forall (X := T.toRingedSpace) _).2 fun m =>
     isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent T _
       (Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent
@@ -61,10 +63,10 @@ theorem isPseudoCoherent_singleFunctor_pushforward_unit_of_isClosedImmersion
 
 /-- For a closed immersion `i : Z ⟶ T`, the cohomology of the complex with `i_* 𝒪_Z` in degree zero
 is supported on the image of `i`. -/
-theorem cohomologySupportedOn_singleFunctor_pushforward_unit [IsClosedImmersion i] :
+theorem cohomologySupportedOn_singleFunctor_pushforward_unit [AlgebraicGeometry.IsClosedImmersion i] :
     CohomologySupportedOn T.ringCatSheaf (Set.range i.base)
       ((DerivedCategory.singleFunctor T.Modules 0).obj
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) := by
   intro n x hx
   rcases eq_or_ne n 0 with rfl | hn
   · refine (Stacks.AlgebraicGeometry.Tag01YMHigherRank.isZero_stalk_pushforward_of_notMem_range
@@ -81,3 +83,4 @@ theorem cohomologySupportedOn_singleFunctor_pushforward_unit [IsClosedImmersion 
 end AlgebraicGeometry
 
 end
+end Stacks

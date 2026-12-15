@@ -34,6 +34,7 @@ injective and locally surjective.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
@@ -139,3 +140,4 @@ lemma sectionsHomologyIso_naturality {U V : Cᵒᵖ} (f : U ⟶ V) :
   exact (Iso.hom_inv_id_assoc _ _).symm
 
 end AlgebraicGeometry.AffineExt
+end Stacks

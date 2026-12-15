@@ -49,7 +49,8 @@ all the cohomology modules ([stacks 066E]).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -167,3 +168,4 @@ theorem isGE_and_isLE_of_localizations (hspan : Ideal.span (Set.range f) = ⊤)
 end Cover
 
 end Dualizing
+end Stacks

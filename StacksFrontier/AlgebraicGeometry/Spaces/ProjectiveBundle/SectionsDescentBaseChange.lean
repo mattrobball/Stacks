@@ -31,15 +31,17 @@ invertible quotient the latter corresponds to.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property)
   {P P' : AlgebraicSpaces B S hS} (π : P ⟶ X) (π' : P' ⟶ X')
   (e : ∀ (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj),
@@ -341,3 +343,4 @@ end Cartesian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

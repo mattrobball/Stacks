@@ -71,9 +71,10 @@ is why it is written out. Unifying them is a dedup target.
 * [The Stacks Project, Lemma 15.85.4 (0DHV)](https://stacks.math.columbia.edu/tag/0DHV)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence
 
@@ -377,3 +378,4 @@ theorem isRelativelyPerfect_iff_exists_bounded_flat_finitePresentation
 end Main
 
 end PseudoCoherence
+end Stacks

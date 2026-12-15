@@ -78,11 +78,13 @@ object is not unique, and no statement here depends on which one is taken.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -152,3 +154,4 @@ public noncomputable def injectiveResolutionSingle [EnoughInjectives C] (F : C) 
     ((CochainComplex.singleFunctor C 0).obj F)).choose
 
 end CochainComplex
+end Stacks

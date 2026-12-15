@@ -106,15 +106,17 @@ not have to rebuild the bridge.
 * [Stacks Project, Tag 0GW2](https://stacks.math.columbia.edu/tag/0GW2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050T at a relative diagonal.** Quasi-compactness of the relative diagonal of a
 1-morphism of algebraic stacks over `S` in the sense of Stacks 050U — every base change by a
@@ -266,3 +268,4 @@ theorem isQuasiCompactMorphism_of_comp_of_isQuasiCompact_relativeDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

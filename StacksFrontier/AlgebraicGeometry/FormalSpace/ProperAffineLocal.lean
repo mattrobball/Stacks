@@ -56,32 +56,34 @@ form of Stacks 0422). The family form is what avoids a second coproduct: propern
 * [Stacks Project, Tag 0ART](https://stacks.math.columbia.edu/tag/0ART)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine opens of an object of the big fppf site of `S`, as a family of objects of the
 site covering it by open immersions, together with the bound on the index type and on the
 members by the size of the object. -/
 private theorem exists_affineOpens_cover_site (T : BigFppfOver B S hS) :
     ∃ (I : Type u) (X : I → BigFppfOver B S hS) (g : ∀ i, X i ⟶ T),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (X i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (X i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj T,
         ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i))) ∧
-      #I ≤ ((BigFppfOver.toScheme B S hS).obj T).size ∧
-      ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T).size := by
+      #I ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ∧
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
   classical
-  set W : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T
-  let hU (i : W.affineOpens) : B.Contains (i.val : Scheme.{u}) :=
+  set W : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T
+  let hU (i : W.affineOpens) : B.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let fO (i : W.affineOpens) : B.obj (hU i) ⟶ T.left :=
     B.inclusion.preimage
@@ -95,7 +97,7 @@ private theorem exists_affineOpens_cover_site (T : BigFppfOver B S hS) :
   · rw [hfmap i]
     infer_instance
   · obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
     refine ⟨i, ⟨x, hxi⟩, ?_⟩
     rw [hfmap i]
     rfl
@@ -121,16 +123,16 @@ coproduct of the base changes over the affine opens by van Kampen, and Stacks 02
 universe `Type (u + 1)` applies: the affine atlases of the members have sizes bounded uniformly
 by that of the point, properness over an affine being what bounds them. -/
 theorem isAlgebraicSpaceULift_pullback_sigma_affineOpens {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (halg : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (halg : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : (uliftYoneda.{u + 1}).obj Z ⟶ Y.obj,
-        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g f.hom) ∧
+        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g f.hom) ∧
         Space.IsProperULift.{u + 1} B S hS (pullback.fst g f.hom))
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Y.obj) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-        (pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) := by
+        (Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) := by
   classical
   let J := BigFppfOver.topology B S hS
   obtain ⟨I, Xf, gX, haff, hopen, hcovT, hIsize, hXsize⟩ :=
@@ -145,7 +147,7 @@ theorem isAlgebraicSpaceULift_pullback_sigma_affineOpens {X Y : FppfSheaf B S hS
     fun i => J.uliftYoneda.{u + 1}.map (gX i) ≫ ξs
   have hApb : IsPullback (pullback.fst ζ f) (pullback.snd ζ f) ζ f :=
     IsPullback.of_hasPullback ζ f
-  have hAcofan := Sheaf.isColimitCofanMkPullback J
+  have hAcofan := CategoryTheory.Sheaf.isColimitCofanMkPullback J
     (fun i => J.uliftYoneda.{u + 1}.map (j i)) hcofanV (pullback.fst ζ f)
   -- the base change over `V` decomposes as the coproduct of the base changes over the
   -- affine opens
@@ -160,17 +162,17 @@ theorem isAlgebraicSpaceULift_pullback_sigma_affineOpens {X Y : FppfSheaf B S hS
   -- each summand is an algebraic space with an affine atlas of size at most that of the point
   have key : ∀ i, ∃ (Ti : BigFppfOver B S hS)
       (ai : (uliftYoneda.{u + 1}).obj Ti ⟶
-        (pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj),
+        (Limits.pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj),
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-        (pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj ∧
+        (Limits.pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj ∧
       (Space.surjectiveOnSite B S hS).relative (uliftYoneda.{u + 1}) ai ∧
       (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1}) ai ∧
-      ((BigFppfOver.toScheme B S hS).obj Ti).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Ti)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
     intro i
     obtain ⟨halgi, hpropi⟩ := halg (Xf i) (haff i) (fam i).hom
-    let e : (pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj ≅
-        pullback (fam i).hom f.hom :=
+    let e : (Limits.pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f)).obj ≅
+        Limits.pullback (fam i).hom f.hom :=
       ((hpaste i).flip.map (sheafToPresheaf J (Type (u + 1)))).isoPullback
     obtain ⟨hAi, hp⟩ := isAlgebraicSpaceULift_and_isProperULift_precomp B S hS e _ halgi
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS (Xf i)) hpropi
@@ -179,7 +181,7 @@ theorem isAlgebraicSpaceULift_pullback_sigma_affineOpens {X Y : FppfSheaf B S hS
     exact ⟨Ti, ai, hAi, hs, het, hsz.trans (hXsize i)⟩
   choose Ti ai hAi hs het hsz using key
   -- Stacks 02WQ in the value universe of a formal algebraic space
-  have hGalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ζ f).obj :=
+  have hGalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ζ f).obj :=
     Space.isAlgebraicSpaceULift_coproduct_of_size_le B S hS hAi
       (fun i => pullback.snd (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ f))
       hAcofan Ti ai hs het
@@ -197,9 +199,9 @@ Representability by algebraic spaces is read off
 the target, and properness then descends along the family of affine opens of each point, which
 is an fppf covering family of it by **Stacks 0DFC**. -/
 theorem isProper_of_affine_base_changes {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (halg : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (halg : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : (uliftYoneda.{u + 1}).obj Z ⟶ Y.obj,
-        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g f.hom) ∧
+        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g f.hom) ∧
         Space.IsProperULift.{u + 1} B S hS (pullback.fst g f.hom)) :
     IsProper B S hS f := by
   have hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom :=
@@ -247,3 +249,4 @@ theorem isProper_iff_isProperOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

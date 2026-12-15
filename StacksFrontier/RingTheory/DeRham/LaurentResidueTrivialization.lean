@@ -57,7 +57,8 @@ of `A`, so the inverse of a weight-one unit is automatically homogeneous of weig
 * [Stacks Project, Tag 0FUF](https://stacks.math.columbia.edu/tag/0FUF)
 -/
 
-open KaehlerDifferential LaurentPolynomial
+namespace Stacks
+open _root_.KaehlerDifferential _root_.LaurentPolynomial
 
 @[expose] public section
 
@@ -163,18 +164,18 @@ theorem dlogUnit_weightOneUnit_one :
 /-- Rewriting `dlog (a T) ∧ ω` as the pullback of `dlog a ∧ ω` plus `dlog T ∧ ω`. -/
 private theorem wedgeLeft_dlogUnit_weightOneUnit (a : Aˣ) (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R (weightOneUnit a)) p
-        (mapExteriorPower R A A[T;T⁻¹] p ω) =
-      mapExteriorPower R A A[T;T⁻¹] (p + 1)
+        (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) =
+      KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1)
           (exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R a) p ω) +
-        exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω) := by
+        exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) := by
   rw [dlogUnit_weightOneUnit, exteriorPower.wedgeLeft_add, LinearMap.add_apply,
-    ← mapExteriorPower_wedgeLeft]
+    ← KaehlerDifferential.mapExteriorPower_wedgeLeft]
 
 /-- `dlog u ∧ ω` is a weight-zero form for every coordinate `u` and every `ω` pulled back from
 `A`. -/
 theorem wedgeLeft_dlogUnit_mem_weightComponent (a : Aˣ) (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R (weightOneUnit a)) p
-        (mapExteriorPower R A A[T;T⁻¹] p ω) ∈ weightComponent R A 0 (p + 1) := by
+        (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) ∈ weightComponent R A 0 (p + 1) := by
   rw [wedgeLeft_dlogUnit_weightOneUnit]
   exact Submodule.add_mem _ (mapExteriorPower_mem_weightComponent R A (p + 1) _)
     (wedgeLeft_dlogT_mem_weightComponent R A p ω)
@@ -186,9 +187,9 @@ only for the coordinate T"]
 theorem residue_mapExteriorPower_add_wedgeLeft_dlogUnit {v : A[T;T⁻¹]ˣ}
     (hv : (v : A[T;T⁻¹]) ∈ weightGrading R A 1) (p : ℕ)
     (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    residue R A p (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+    residue R A p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
         exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p
-          (mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
+          (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
   obtain ⟨a, rfl⟩ := exists_weightOneUnit_eq R A hv
   rw [wedgeLeft_dlogUnit_weightOneUnit, ← add_assoc, ← map_add,
     residue_mapExteriorPower_add_wedgeLeft]
@@ -201,9 +202,9 @@ theorem exists_of_mem_weightComponent_succ_dlogUnit {v : A[T;T⁻¹]ˣ}
     (hv : (v : A[T;T⁻¹]) ∈ weightGrading R A 1) {p : ℕ}
     {x : ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R]))} (hx : x ∈ weightComponent R A 0 (p + 1)) :
     ∃ (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (ω : ↥(⋀[A]^p (Ω[A⁄R]))),
-      x = mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+      x = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
         exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p
-          (mapExteriorPower R A A[T;T⁻¹] p ω) := by
+          (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) := by
   obtain ⟨a, rfl⟩ := exists_weightOneUnit_eq R A hv
   obtain ⟨ω', ω, hx⟩ := exists_of_mem_weightComponent_succ R A hx
   refine ⟨ω' - exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R a) p ω, ω, ?_⟩
@@ -218,12 +219,12 @@ theorem eq_of_mapExteriorPower_add_wedgeLeft_dlogUnit {v w : A[T;T⁻¹]ˣ}
     (hv : (v : A[T;T⁻¹]) ∈ weightGrading R A 1)
     (hw : (w : A[T;T⁻¹]) ∈ weightGrading R A 1) {p : ℕ}
     {ω₁' ω₂' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))} {ω₁ ω₂ : ↥(⋀[A]^p (Ω[A⁄R]))}
-    (h : mapExteriorPower R A A[T;T⁻¹] (p + 1) ω₁' +
+    (h : KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω₁' +
           exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p
-            (mapExteriorPower R A A[T;T⁻¹] p ω₁) =
-        mapExteriorPower R A A[T;T⁻¹] (p + 1) ω₂' +
+            (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω₁) =
+        KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω₂' +
           exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R w) p
-            (mapExteriorPower R A A[T;T⁻¹] p ω₂)) :
+            (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω₂)) :
     ω₁ = ω₂ :=
   ((residue_mapExteriorPower_add_wedgeLeft_dlogUnit R A hv p ω₁' ω₁).symm.trans
       (congrArg (residue R A p) h)).trans
@@ -237,9 +238,9 @@ theorem residueHom_f_succ_apply_of_dlogUnit {v : A[T;T⁻¹]ˣ}
     (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (ω : ↥(⋀[A]^p (Ω[A⁄R])))
     (x : ↥(weightComponent R A 0 (p + 1)))
     (hx : (x : ⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R])) =
-      mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+      KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
         exteriorPower.wedgeLeft (Stacks.LogPoles.dlogUnit R v) p
-          (mapExteriorPower R A A[T;T⁻¹] p ω)) :
+          (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) :
     ((residueHom R A).f (p + 1)).hom x = ω := by
   rw [residueHom_f_succ_apply, hx]
   exact residue_mapExteriorPower_add_wedgeLeft_dlogUnit R A hv p ω' ω
@@ -249,3 +250,4 @@ end LaurentDeRham
 end
 
 end
+end Stacks

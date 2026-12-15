@@ -51,9 +51,9 @@ type-correct and every rewrite on the concrete equation fails.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
-open StacksDraft.DerivedRingIso
-open StacksDraft.DerivedExtensionScalarsComp
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.StacksDraft.DerivedRingIso
+open _root_.Stacks.StacksDraft.DerivedExtensionScalarsComp
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -68,7 +68,7 @@ extension of scalars along the germ map of `i'`, `Tps` as the same along the ger
 image point, `Tcp`, `Tce` and `Tgh` as derived extension of scalars along the composite of the two
 germ maps, along that composite precomposed with the germ comparison, and along the composite of
 the germ maps of `g` and `i`, and `Lgg` as the functor Stacks 0661 is stated at. -/
-theorem transportReduce (Tch : Mp ⥤ A) (Tps : Mb ⥤ Mp) (Rst : Ma ⥤ Mb)
+theorem _root_.Stacks.StacksDraft.DerivedStalkMergeCoherenceChase.transportReduce (Tch : Mp ⥤ A) (Tps : Mb ⥤ Mp) (Rst : Ma ⥤ Mb)
     (Tcp : Mb ⥤ A) (Tce : Ma ⥤ A) (Tgh : Ma ⥤ A) (Lgg : Ma ⥤ Mp)
     {t₀ : Mb} {s₀ s₁ s₂ : Ma} {y₀ : Mp} {x₁ x₂ : A}
     (pq : s₀ ⟶ s₁) (G₂ : s₁ ⟶ s₂) (B : t₀ ⟶ Rst.obj s₀) (τ : t₀ ⟶ Rst.obj s₂)
@@ -116,7 +116,7 @@ as the transport of the derived stalk functor and the absorption of the germ com
 five equalities of objects as the transports the two sides are composites of. If the untransported
 merge is the transported one followed by `eqToHom pu`, and the residue is `eqToHom pv`, then the
 two sides agree. -/
-theorem transportCollapse {𝒞 : Type*} [Category 𝒞] {Xo Y₁ Y₂ Y₃ Z₁ Z₂ Z₃ : 𝒞}
+theorem _root_.Stacks.StacksDraft.DerivedStalkMergeCoherenceChase.transportCollapse {𝒞 : Type*} [Category 𝒞] {Xo Y₁ Y₂ Y₃ Z₁ Z₂ Z₃ : 𝒞}
     (mh : Xo ⟶ Y₁) (c : Xo ⟶ Z₁) (m : Z₁ ⟶ Z₂) (r : Z₂ ⟶ Z₃)
     (p₂ : Y₁ = Y₂) (p₃ : Y₂ = Y₃) (pu : Y₁ = Z₁) (pv : Z₁ = Z₃) (p₄ : Z₃ = Y₃)
     (hc : c = mh ≫ eqToHom pu) (hr : m ≫ r = eqToHom pv) :
@@ -190,27 +190,27 @@ abbrev TransportCoherenceAt (sq : IsPullback i' g f i)
                   ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P))))
             (stalkMap_ringHom_square sq w (ptEq sq w)).symm)
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkMergeCoherenceChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkMergeCoherenceChase in
 /-- **The transport of the image point.**  `TransportCoherenceAt` holds: the transport spelled as
 `eqToHom` and the same transport spelled geometrically agree. -/
 theorem transportCoherenceAt (sq : IsPullback i' g f i)
     [AlgebraicGeometry.IsClosedImmersion i] (w : Z')
     (P : CochainComplex Z.Modules ℤ) : TransportCoherenceAt sq w P := by
   have := isClosedImmersion_of_isPullback sq
-  exact transportCollapse _ _ _ _ _ _ _ _ _
+  exact StacksDraft.DerivedStalkMergeCoherenceChase.transportCollapse _ _ _ _ _ _ _ _ _
     (AlgebraicGeometry.derivedExtensionScalarsCompIso_hom_app_eq i' f w _)
     (transportResidue (ptEq sq w) (ptEq sq w).symm _
       (stalkCongr_symm_hom_hom_apply (ptEq sq w))
       (stalkCongr_hom_symm_hom_apply (ptEq sq w)) _)
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkMergeCoherenceChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkMergeCoherenceChase in
 /-- **The transport of the image point implies the merge coherence `MergeCoherenceAt`.** -/
 theorem mergeCoherenceAt_of_transport (sq : IsPullback i' g f i)
     [AlgebraicGeometry.IsClosedImmersion i] (w : Z')
     (P : CochainComplex Z.Modules ℤ) (ht : TransportCoherenceAt sq w P) :
     MergeCoherenceAt sq w P := by
   have := isClosedImmersion_of_isPullback sq
-  exact transportReduce
+  exact StacksDraft.DerivedStalkMergeCoherenceChase.transportReduce
     (Tch := (totalDerivedExtensionScalars.{u, u, u} (i'.stalkMap w).hom).functor)
     (Tps := (totalDerivedExtensionScalars.{u, u, u} (f.stalkMap (i' w)).hom).functor)
     (Rst := (ModuleCat.restrictScalars.{u, u, u}

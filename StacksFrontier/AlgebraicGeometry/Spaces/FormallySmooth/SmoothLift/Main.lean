@@ -31,15 +31,17 @@ The equivalence of [Stacks Project, Tag 04AM] itself is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
 
 /-- For `v : yoneda.obj V ⟶ Fu`, the value of `v` at `g ≫ h` is the restriction along `g` of its
 value at `h`. -/
@@ -53,16 +55,16 @@ theorem yoneda_app_comp {Fu : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFpp
 section Family
 
 variable (𝔓 : Problem D) {U : BigFppfOver B S hS}
-  [hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   (j : U ⟶ O (baseAlg D)) {W V : BigFppfOver B S hS}
-  [hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-  [hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+  [hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (w : yoneda.obj W ⟶ 𝔓.X) (v : yoneda.obj V ⟶ 𝔓.Y) (κ : W ⟶ V) (ℓ : U ⟶ W)
-  (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf w)
-  (hv : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hv : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v)
-  (hκ : yoneda.map κ ≫ v = w ≫ 𝔓.f) (hsm : Smooth ((BigFppfOver.toScheme B S hS).map κ))
+  (hκ : yoneda.map κ ≫ v = w ≫ 𝔓.f) (hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map κ))
   (hy : v.app (op U) (ℓ ≫ κ) = 𝔓.Y.map j.op 𝔓.y)
   (hl : ∀ (Z : BigFppfOver B S hS) (p : Z ⟶ O₀ (baseAlg D)) (q : Z ⟶ U),
     p ≫ incl (baseAlg D) = q ≫ j → 𝔓.X.map p.op 𝔓.x = w.app (op Z) (q ≫ ℓ))
@@ -114,8 +116,8 @@ end Family
 /-! ### Separatedness along the closed fibres of a covering family -/
 
 /-- If `mO (toBase R)` is étale, then so is its base change `mO₀ (toBase R)`. -/
-theorem etale_mO₀ (R : Alg D) (h : Etale ((BigFppfOver.toScheme B S hS).map (mO (toBase R)))) :
-    Etale ((BigFppfOver.toScheme B S hS).map (mO₀ (toBase R))) :=
+theorem etale_mO₀ (R : Alg D) (h : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (mO (toBase R)))) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (mO₀ (toBase R))) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_incl_scheme R) h
 
 /-- If the morphisms `mO (toBase (Rk k))` are jointly surjective onto `O (baseAlg D)`, then the
@@ -128,9 +130,9 @@ theorem exists_mO₀ {ι : Type u} (Rk : ι → Alg D)
     ∃ k, ∃ u : (BigFppfOver.toScheme B S hS).obj (O₀ (Rk k)),
       ((BigFppfOver.toScheme B S hS).map (mO₀ (toBase (Rk k)))).base u = t := by
   obtain ⟨k, u, hu⟩ := h (((BigFppfOver.toScheme B S hS).map (incl (baseAlg D))).base t)
-  obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback u t hu
+  obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback u t hu
   refine ⟨k, ((isPullback_incl_scheme (Rk k)).isoPullback.inv).base z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd, hz2]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd, hz2]
 
 /-! ### The lifting problem has a solution -/
 
@@ -138,7 +140,7 @@ theorem exists_mO₀ {ι : Type u} (Rk : ι → Alg D)
 theorem eq_of_forall_map_eq {Fu : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hFu : IsAlgebraicSpace B S hS Fu) {T' : BigFppfOver B S hS} {ι : Type u}
     (U : ι → BigFppfOver B S hS) (j : ∀ k, U k ⟶ T')
-    (hjet : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k)))
+    (hjet : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k)))
     (hjsurj : ∀ t' : (BigFppfOver.toScheme B S hS).obj T',
       ∃ (k : ι) (u : (BigFppfOver.toScheme B S hS).obj (U k)),
         ((BigFppfOver.toScheme B S hS).map (j k)).base u = t')
@@ -149,8 +151,8 @@ theorem eq_of_forall_map_eq {Fu : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The square formed by `j`, `j'` and the two structure morphisms from `O` of the tensor product
 of `algOf D j` and `algOf D j'`, transported along `eU D j` and `eU D j'`, is a pullback. -/
-theorem isPullback_eU {U U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (j : U ⟶ O (baseAlg D))
+theorem isPullback_eU {U U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (j : U ⟶ O (baseAlg D))
     (j' : U' ⟶ O (baseAlg D)) :
     IsPullback (mO (incl₁ (R := algOf D j) (algOf D j')) ≫ (eU D j).hom)
       (mO (incl₂ (R := algOf D j) (algOf D j')) ≫ (eU D j').hom) j j' := by
@@ -164,7 +166,7 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
   classical
   obtain ⟨ι, hfin, U, j, W, V, w, v, κ, ℓ, hU, hj, hsurj, hW, hV, hw, hv, hκ, hy, hl⟩ :=
     exists_finite_chartLift_of_isSmooth B S hS 𝔓.hX 𝔓.hY hf
-      (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj (O (baseAlg D))))
+      (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (O (baseAlg D))))
       (incl (baseAlg D)) (isSquareZero_incl _) 𝔓.x 𝔓.y 𝔓.hxy
   have : Fintype ι := Fintype.ofFinite ι
   have := hU
@@ -174,9 +176,9 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
     refine faithfullyFlat_pi (fun k => (Bk k).R) fun p => ?_
     obtain ⟨k, u, hu⟩ := hsurj p
     refine ⟨k, ((BigFppfOver.toScheme B S hS).obj (U k)).isoSpec.hom.base u, ?_⟩
-    have h : (Spec.map (structOf D (j k))).base
+    have h : (AlgebraicGeometry.Spec.map (structOf D (j k))).base
         (((BigFppfOver.toScheme B S hS).obj (U k)).isoSpec.hom.base u) = (jS D (j k)).base u := by
-      rw [← isoSpec_inv_j D (j k), ← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
+      rw [← isoSpec_inv_j D (j k), ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
     exact h.trans hu
   let Fk : ι → Frame 𝔓 := fun k =>
     frameOf 𝔓 (w k) (v k) (κ k) (hw k) (hv k) (hκ k)
@@ -186,7 +188,7 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
   obtain ⟨z', hz'⟩ := exists_compatible_lifts Bk Frk fun k =>
     liftOf 𝔓 (j k) (w k) (v k) (κ k) (ℓ k) (hκ k) (hy k) (hl k)
   let mk : ∀ k, O (Bk k) ⟶ O (baseAlg D) := fun k => mO (toBase (Bk k))
-  have hmet : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (mk k)) := fun k =>
+  have hmet : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (mk k)) := fun k =>
     etale_mO_toBase D (j k) (hj k)
   have hmsurj : ∀ t : (BigFppfOver.toScheme B S hS).obj (O (baseAlg D)),
       ∃ k, ∃ u : (BigFppfOver.toScheme B S hS).obj (O (Bk k)),
@@ -194,7 +196,7 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
     intro t
     obtain ⟨k, u, hu⟩ := hsurj t
     refine ⟨k, ((BigFppfOver.toScheme B S hS).map (eU D (j k)).inv).base u, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, eU_inv_mO, hu]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, eU_inv_mO, hu]
   obtain ⟨z, hz, -⟩ := existsUnique_map_eq_of_etale_of_jointlySurjective B S hS 𝔓.hX
     (fun k => O (Bk k)) mk hmet hmsurj (fun k => (z' k).val) (fun k l => by
       have P := isPullback_tensor (Bk k) (Bk l)
@@ -213,10 +215,11 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
 end AlgebraicGeometry.Space.SmoothLift
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open SmoothLift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04AM, (1) implies (2), formal smoothness.** A smooth morphism of algebraic spaces
 over `S` is formally smooth. -/
@@ -243,3 +246,4 @@ theorem formallySmooth_of_isSmooth_of_isAlgebraicSpace {X Y : (BigFppfOver B S h
       Functor.map_id_apply]
 
 end AlgebraicGeometry.Space
+end Stacks

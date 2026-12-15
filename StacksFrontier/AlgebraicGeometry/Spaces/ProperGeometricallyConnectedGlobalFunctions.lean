@@ -71,17 +71,19 @@ every proper `X`), and Tag 0E0S is the relative statement this feeds.
 * [Stacks Project, Tag 0E0S](https://stacks.math.columbia.edu/tag/0E0S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -130,7 +132,7 @@ end Chart
 /-- The ring of global functions of an algebraic space with connected point space is
 nontrivial. -/
 private theorem nontrivial_globalFunctions_of_connectedPoints (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hconn : ConnectedPoints B S hS F) :
     Nontrivial (globalFunctions B S hS F) := by
   let := pointTopology B S hS F
@@ -138,17 +140,17 @@ private theorem nontrivial_globalFunctions_of_connectedPoints (B : BigFppfSite.{
 
 section Base
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- Pullback of global functions to a scheme over the base is a homomorphism of `A`-algebras,
 for the `A`-algebra structure on the scheme's functions given by its structure morphism. -/
-theorem globalFunctionsToChart_algebraMap {T : BigFppfOver B (Spec (.of A)) hA}
+theorem globalFunctionsToChart_algebraMap {T : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (p : yoneda.obj T ⟶ X) (a : A) :
-    globalFunctionsToChart B (Spec (.of A)) hA ⟨X, hX⟩ p
-        (algebraMap A (globalFunctions B (Spec (.of A)) hA X) a) =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T.hom).appTop).hom a := by
-  change ((globalFunctionsChartEquiv B (Spec (.of A)) hA ⟨X, hX⟩).val _).val _ = _
+    globalFunctionsToChart B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ p
+        (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) a) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T.hom).appTop).hom a := by
+  change ((globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩).val _).val _ = _
   rw [globalFunctionsChartEquiv_algebraMap B A hA ⟨X, hX⟩]
   rfl
 
@@ -158,7 +160,7 @@ end Base
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS') (X : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
 
 /-- **Base change along a morphism of base schemes preserves properness over the base.**
@@ -169,22 +171,22 @@ theorem isProper_toBase_relocalizeRestrict (hX : IsAlgebraicSpace B S' hS' X)
     (z : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS')) : BigFppfOver B S' hS'))
     (hz : IsProper B S' hS' z) :
     IsProper B S hS
-      ((isTerminal_yoneda_obj_base B S hS).from ((OverShriek.relocalizeRestrict g).obj X)) := by
-  set XS := (OverShriek.relocalizeRestrict g).obj X with hXS
+      ((isTerminal_yoneda_obj_base B S hS).from ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X)) := by
+  set XS := (CategoryTheory.OverShriek.relocalizeRestrict g).obj X with hXS
   have hXS' : IsAlgebraicSpace B S hS XS :=
     isAlgebraicSpace_relocalizeRestrict B S S' hS hS' g X hX
-  set π : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))) := OverShriek.toYonedaMkId X with hπ
+  set π : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))) := CategoryTheory.OverShriek.toYonedaMkId X with hπ
   set τ : yoneda.obj (Over.mk g) ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))) :=
-    OverShriek.toYonedaMkId (yoneda.obj (Over.mk g)) with hτ
-  have hsq : IsPullback (OverShriek.relocalizeRestrictCounit g X)
-      (OverShriek.relocalizeToYoneda g XS) π τ :=
-    OverShriek.isPullback_relocalizeRestrictCounit g X
-      (fun W ↦ OverShriek.subsingleton_yoneda_obj_mkId W) π τ
+    CategoryTheory.OverShriek.toYonedaMkId (yoneda.obj (Over.mk g)) with hτ
+  have hsq : IsPullback (CategoryTheory.OverShriek.relocalizeRestrictCounit g X)
+      (CategoryTheory.OverShriek.relocalizeToYoneda g XS) π τ :=
+    CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit g X
+      (fun W ↦ CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId W) π τ
   have hπz : π = z := (isTerminal_yoneda_obj_base B S' hS').hom_ext _ _
   have hP : IsAlgebraicSpace B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj XS) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj XS) :=
     isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hS') g XS hXS'
-  have hrel : IsProper B S' hS' (OverShriek.relocalizeToYoneda g XS) :=
+  have hrel : IsProper B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda g XS) :=
     (isProper_isStableUnderBaseChange B S' hS').of_isPullback
       (isPullback_homMk B S' hS' hX (isAlgebraicSpace_yoneda B S' hS' _)
         (isAlgebraicSpace_yoneda B S' hS' _) hP hsq) (hπz ▸ hz)
@@ -223,23 +225,23 @@ theorem exists_algebraMap_eq_of_isPushout {k R A P : Type*} [Field k] [CommRing 
 affine scheme over a field `k`, `K/k` a field extension and `P = U ×_k K`. A function on `U`
 whose pullback to `P` is the pullback of a constant of `K` is a constant of `k`. -/
 theorem exists_eq_of_isPullback_spec {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {U P : Scheme.{u}} [IsAffine U] {f : U ⟶ Spec (.of k)} {fst : P ⟶ U}
-    {snd : P ⟶ Spec (.of K)}
-    (h : IsPullback fst snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    {U P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] {f : U ⟶ AlgebraicGeometry.Spec (.of k)} {fst : P ⟶ U}
+    {snd : P ⟶ AlgebraicGeometry.Spec (.of K)}
+    (h : IsPullback fst snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (r : Γ(U, ⊤)) (a : K)
-    (hr : fst.appTop r = snd.appTop ((Scheme.ΓSpecIso (.of K)).inv a)) :
-    ∃ c : k, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) c = r := by
-  have hpo := isPushout_appTop_of_isPullback h
-  have hpo' : IsPushout ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)
+    (hr : fst.appTop r = snd.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv a)) :
+    ∃ c : k, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) c = r := by
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback h
+  have hpo' : IsPushout ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)
       (CommRingCat.ofHom (algebraMap k K)) fst.appTop
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop) :=
-    hpo.of_iso (Scheme.ΓSpecIso (.of k)) (Iso.refl _) (Scheme.ΓSpecIso (.of K)) (Iso.refl _)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop) :=
+    hpo.of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)) (Iso.refl _) (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)) (Iso.refl _)
       (by simp) (by simp) (by simp) (by simp)
-  let : Algebra k Γ(U, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(U, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let : Algebra Γ(U, ⊤) Γ(P, ⊤) := fst.appTop.hom.toAlgebra
-  let : Algebra K Γ(P, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
+  let : Algebra K Γ(P, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
   let : Algebra k Γ(P, ⊤) := (CommRingCat.ofHom (algebraMap k K) ≫
-    (Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
   have : IsScalarTower k K Γ(P, ⊤) := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower k Γ(U, ⊤) Γ(P, ⊤) := IsScalarTower.of_algebraMap_eq'
     (congrArg CommRingCat.Hom.hom hpo'.w).symm
@@ -251,16 +253,16 @@ theorem exists_eq_of_isPullback_spec {k K : Type u} [Field k] [Field K] [Algebra
 section ChangeOfBase
 
 
-variable {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+variable {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
   (g : B.obj hS ⟶ B.obj hS') (X : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
 
 /-- `CategoryTheory.OverShriek.restrictYonedaEquiv` is natural in the representing object. -/
 theorem restrictYonedaEquiv_yoneda_map_comp {A A' : Over (B.obj hS)} (j : A' ⟶ A)
-    (t : yoneda.obj A ⟶ (OverShriek.relocalizeRestrict g).obj X) :
-    OverShriek.restrictYonedaEquiv g A' X (yoneda.map j ≫ t) =
-      yoneda.map ((Over.map g).map j) ≫ OverShriek.restrictYonedaEquiv g A X t := by
+    (t : yoneda.obj A ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X) :
+    CategoryTheory.OverShriek.restrictYonedaEquiv g A' X (yoneda.map j ≫ t) =
+      yoneda.map ((Over.map g).map j) ≫ CategoryTheory.OverShriek.restrictYonedaEquiv g A X t := by
   apply yonedaEquiv.injective
-  simp only [OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
+  simp only [CategoryTheory.OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
     yonedaEquiv_comp, yonedaEquiv_yoneda_map]
   have := yonedaEquiv_naturality t j
   rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map] at this
@@ -269,12 +271,12 @@ theorem restrictYonedaEquiv_yoneda_map_comp {A A' : Over (B.obj hS)} (j : A' ⟶
 /-- A scheme chart of the base change `X_S` of `X` along `g : S ⟶ S'` is a scheme chart of `X`
 on the same scheme, viewed over `S'`. -/
 noncomputable def chartChangeOfBase :
-    CostructuredArrow yoneda ((OverShriek.relocalizeRestrict g).obj X) ⥤
+    CostructuredArrow yoneda ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) ⥤
       CostructuredArrow yoneda X where
-  obj j := CostructuredArrow.mk (OverShriek.restrictYonedaEquiv g j.left X j.hom)
+  obj j := CostructuredArrow.mk (CategoryTheory.OverShriek.restrictYonedaEquiv g j.left X j.hom)
   map {j j'} h := CostructuredArrow.homMk ((Over.map g).map h.left) (by
-    change _ ≫ OverShriek.restrictYonedaEquiv g j'.left X j'.hom =
-      OverShriek.restrictYonedaEquiv g j.left X j.hom
+    change _ ≫ CategoryTheory.OverShriek.restrictYonedaEquiv g j'.left X j'.hom =
+      CategoryTheory.OverShriek.restrictYonedaEquiv g j.left X j.hom
     rw [← restrictYonedaEquiv_yoneda_map_comp, CostructuredArrow.w])
   map_id j := CostructuredArrow.hom_ext _ _ (by simp)
   map_comp f f' := CostructuredArrow.hom_ext _ _ (by simp)
@@ -283,7 +285,7 @@ noncomputable def chartChangeOfBase :
 `AlgebraicGeometry.Space.chartChangeOfBase`, which does not change the scheme of a chart. -/
 noncomputable def chartFunctionsChangeOfBase :
     chartFunctions B S' hS' X →+*
-      chartFunctions B S hS ((OverShriek.relocalizeRestrict g).obj X) where
+      chartFunctions B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) where
   toFun s := ⟨fun j => s.val (op ((chartChangeOfBase g X).obj j.unop)),
     fun {_ _} h => s.property ((chartChangeOfBase g X).map h.unop).op⟩
   map_one' := rfl
@@ -292,23 +294,23 @@ noncomputable def chartFunctionsChangeOfBase :
   map_add' _ _ := rfl
 
 variable (hX : IsAlgebraicSpace B S' hS' X)
-  (hXS : IsAlgebraicSpace B S hS ((OverShriek.relocalizeRestrict g).obj X))
+  (hXS : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))
 
 /-- **Pullback of global functions along the base change `X_S ⟶ X`** of an algebraic space along a
 morphism of base schemes `g : S ⟶ S'`: a function is extended to all scheme charts of `X`, and
 read on the charts of `X_S`, which are scheme charts of `X` on the same schemes. -/
 noncomputable def globalFunctionsChangeOfBase :
     globalFunctions B S' hS' X →+*
-      globalFunctions B S hS ((OverShriek.relocalizeRestrict g).obj X) :=
+      globalFunctions B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) :=
   (chartFunctionsToSmall B S hS _).comp ((chartFunctionsChangeOfBase g X).comp
     (globalFunctionsChartEquiv B S' hS' ⟨X, hX⟩).val.toRingHom)
 
 /-- The pullback of a global function to the base change, read on a scheme chart `p` of the base
 change, is the function read on `p` viewed as a chart of `X`. -/
 theorem globalFunctionsToChart_globalFunctionsChangeOfBase {T : BigFppfOver B S hS}
-    (p : yoneda.obj T ⟶ (OverShriek.relocalizeRestrict g).obj X) (s : globalFunctions B S' hS' X) :
+    (p : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X) (s : globalFunctions B S' hS' X) :
     globalFunctionsToChart B S hS ⟨_, hXS⟩ p (globalFunctionsChangeOfBase g X hX s) =
-      globalFunctionsToChart B S' hS' ⟨X, hX⟩ (OverShriek.restrictYonedaEquiv g T X p) s := by
+      globalFunctionsToChart B S' hS' ⟨X, hX⟩ (CategoryTheory.OverShriek.restrictYonedaEquiv g T X p) s := by
   have h : (globalFunctionsChartEquiv B S hS ⟨_, hXS⟩).val (globalFunctionsChangeOfBase g X hX s) =
       chartFunctionsChangeOfBase g X ((globalFunctionsChartEquiv B S' hS' ⟨X, hX⟩).val s) := by
     apply chartFunctionsToSmall_injective B S hS _ hXS
@@ -322,7 +324,7 @@ end ChangeOfBase
 
 section ChartMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Pullback of global functions to a scheme chart is compatible with morphisms of charts. -/
@@ -345,23 +347,23 @@ end ChartMap
 
 section FieldDescent
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K)))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- The chart of a base change obtained by base changing a chart `c : W ⟶ X`, viewed as a chart
 of `X`, factors through `c` along the projection `W ×_k K ⟶ W`. -/
-theorem restrictYonedaEquiv_restrictYonedaIso {S S' : Scheme.{u}} {hS : B.Contains S}
+theorem restrictYonedaEquiv_restrictYonedaIso {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {hS' : B.Contains S'} (g : B.obj hS ⟶ B.obj hS') {Y : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
     (W : BigFppfOver B S' hS') (c : yoneda.obj W ⟶ Y) :
-    OverShriek.restrictYonedaEquiv g ((Over.pullback g).obj W) Y
-        ((OverShriek.restrictYonedaIso g W).hom ≫ (OverShriek.relocalizeRestrict g).map c) =
+    CategoryTheory.OverShriek.restrictYonedaEquiv g ((Over.pullback g).obj W) Y
+        ((CategoryTheory.OverShriek.restrictYonedaIso g W).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map c) =
       yoneda.map (Over.homMk (pullback.fst W.hom g) (by simp [pullback.condition]) :
         (Over.map g).obj ((Over.pullback g).obj W) ⟶ W) ≫ c := by
   apply yonedaEquiv.injective
-  simp only [OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
+  simp only [CategoryTheory.OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
     yonedaEquiv_comp, yonedaEquiv_yoneda_map]
-  change c.app _ ((OverShriek.restrictYonedaIso g W).hom.app _ (𝟙 _)) = c.app _ _
+  change c.app _ ((CategoryTheory.OverShriek.restrictYonedaIso g W).hom.app _ (𝟙 _)) = c.app _ _
   congr 1
 
 include hX in
@@ -371,33 +373,33 @@ a constant of `K` is a constant of `k`. Read on an affine surjective étale char
 its base change `W_K = W ×_k K`, this is the statement that an element `a` of `A = Γ(W)` with
 `a ⊗ 1 ∈ 1 ⊗ K` inside `A ⊗_k K` lies in `k`. -/
 theorem exists_algebraMap_eq_of_globalFunctionsChangeOfBase
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsQuasiCompact B (Spec (.of k)) hk f)
-    (hXK : IsAlgebraicSpace B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK))
-    (s : globalFunctions B (Spec (.of k)) hk X) (a : K)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsQuasiCompact B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (hXK : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK))
+    (s : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X) (a : K)
     (hs : globalFunctionsChangeOfBase (specMapOfExtension B k hk K hK) X hX s =
-      algebraMap K (globalFunctions B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) a) :
-    ∃ c : k, algebraMap k (globalFunctions B (Spec (.of k)) hk X) c = s := by
+      algebraMap K (globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) a) :
+    ∃ c : k, algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X) c = s := by
   set g := specMapOfExtension B k hk K hK with hg
   obtain ⟨W, c, hWaff, hcs, hce⟩ :=
-    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (Spec (.of k)) hk hX f hf
-  let V : SmallEtale B (Spec (.of k)) hk X :=
-    ⟨CostructuredArrow.mk c, presheaf_etale_of_isEtale B (Spec (.of k)) hk hce⟩
-  have hinj := injective_globalFunctions_val_of_isSurjective B (Spec (.of k)) hk X hX V
-    (isSurjective_of_presheafSurjective B (Spec (.of k)) hk c hcs)
+    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (AlgebraicGeometry.Spec (.of k)) hk hX f hf
+  let V : SmallEtale B (AlgebraicGeometry.Spec (.of k)) hk X :=
+    ⟨CostructuredArrow.mk c, presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of k)) hk hce⟩
+  have hinj := injective_globalFunctions_val_of_isSurjective B (AlgebraicGeometry.Spec (.of k)) hk X hX V
+    (isSurjective_of_presheafSurjective B (AlgebraicGeometry.Spec (.of k)) hk c hcs)
   let q : yoneda.obj ((Over.pullback g).obj W) ⟶ fieldBaseChange B k hk X K hK :=
-    (OverShriek.restrictYonedaIso g W).hom ≫ (OverShriek.relocalizeRestrict g).map c
-  have h1 := congrArg (globalFunctionsToChart B (Spec (.of K)) hK ⟨_, hXK⟩ q) hs
+    (CategoryTheory.OverShriek.restrictYonedaIso g W).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map c
+  have h1 := congrArg (globalFunctionsToChart B (AlgebraicGeometry.Spec (.of K)) hK ⟨_, hXK⟩ q) hs
   rw [globalFunctionsToChart_globalFunctionsChangeOfBase g X hX hXK q s,
     globalFunctionsToChart_algebraMap K B hK _ hXK q a,
     restrictYonedaEquiv_restrictYonedaIso B g W c,
-    globalFunctionsToChart_yoneda_map_comp B (Spec (.of k)) hk X hX _ c s] at h1
-  have hV : globalFunctionsToChart B (Spec (.of k)) hk ⟨X, hX⟩ c s = s.val (op V) :=
-    globalFunctionsToChart_etale B (Spec (.of k)) hk X hX V s
+    globalFunctionsToChart_yoneda_map_comp B (AlgebraicGeometry.Spec (.of k)) hk X hX _ c s] at h1
+  have hV : globalFunctionsToChart B (AlgebraicGeometry.Spec (.of k)) hk ⟨X, hX⟩ c s = s.val (op V) :=
+    globalFunctionsToChart_etale B (AlgebraicGeometry.Spec (.of k)) hk X hX V s
   rw [hV] at h1
   have hpb : IsPullback (B.inclusion.map (pullback.fst W.hom g))
       (B.inclusion.map (pullback.snd W.hom g)) (B.inclusion.map W.hom) (B.inclusion.map g) :=
     (IsPullback.of_hasPullback W.hom g).map B.inclusion
-  have : IsAffine (B.inclusion.obj W.left) := hWaff
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj W.left) := hWaff
   obtain ⟨c₀, hc₀⟩ := exists_eq_of_isPullback_spec (k := k) (K := K) hpb (s.val (op V)) a h1
   exact ⟨c₀, hinj (hc₀.trans rfl)⟩
 
@@ -407,23 +409,23 @@ end FieldDescent
 
 section AlgClosed
 
-variable (B : BigFppfSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-    (X : (BigFppfOver B (Spec (.of K)) hK)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of K)) hK X)
+variable (B : BigFppfSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hK X)
 
 /-- A morphism of the site whose Yoneda image is a proper morphism of algebraic spaces is a
 proper morphism of schemes: read properness on the base change along the identity. -/
-theorem isProper_of_isProper_yoneda_map {S : Scheme.{u}} {hS : B.Contains S}
+theorem isProper_of_isProper_yoneda_map {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V : BigFppfOver B S hS} (f : U ⟶ V) (hf : IsProper B S hS (yoneda.map f)) :
     _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map f) := by
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsProper)
       (hsq.map (BigFppfOver.toScheme B S hS)) hg⟩
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).mp
     ((presheaf_isProper_iff B S hS (yoneda.map f)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
@@ -436,29 +438,29 @@ surjection from a scheme proper over the field, whose ring of global functions i
 dimensional (Stacks 0BUG (1)), and pullback along a surjection is injective on a reduced
 space. -/
 theorem moduleFinite_globalFunctions_of_isProper_of_isReduced
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK)))) (hf : IsProper B (Spec (.of K)) hK f)
-    (hred : HasEtaleLocalProperty B (Spec (.of K)) hK X
-      (fun Y : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Y)) :
-    Module.Finite K (globalFunctions B (Spec (.of K)) hK X) := by
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK)))) (hf : IsProper B (AlgebraicGeometry.Spec (.of K)) hK f)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of K)) hK X
+      (fun Y : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Y)) :
+    Module.Finite K (globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK X) := by
   obtain ⟨X', p, hpp, hps, -⟩ :=
     hasChowSchemeCover_of_isSeparated_isFiniteType B (CommRingCat.of K) hK X hX f hf.1 hf.2.1
   let φ : X' ⟶ Over.mk (𝟙 (B.obj hK)) := Over.homMk X'.hom (by simp)
   have hcomp : p ≫ f = yoneda.map φ := (isTerminal_yoneda_obj_base B _ hK).hom_ext _ _
-  have hφ : IsProper B (Spec (.of K)) hK (yoneda.map φ) :=
+  have hφ : IsProper B (AlgebraicGeometry.Spec (.of K)) hK (yoneda.map φ) :=
     hcomp ▸ isProper_comp' B _ hK p f hX (isAlgebraicSpace_yoneda B _ hK _) hpp hf
   have hφs := isProper_of_isProper_yoneda_map B φ hφ
-  let : Algebra K Γ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj X', ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫
-      ((BigFppfOver.toScheme B (Spec (.of K)) hK).map φ).appTop).hom.toAlgebra
-  have hfin : Module.Finite K Γ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj X', ⊤) :=
+  let : Algebra K Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj X', ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map φ).appTop).hom.toAlgebra
+  have hfin : Module.Finite K Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj X', ⊤) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper K
-      ((BigFppfOver.toScheme B (Spec (.of K)) hK).map φ)
-  let ψ : globalFunctions B (Spec (.of K)) hK X →ₐ[K]
-      Γ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj X', ⊤) :=
-    { globalFunctionsToChart B (Spec (.of K)) hK ⟨X, hX⟩ p with
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map φ)
+  let ψ : globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK X →ₐ[K]
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj X', ⊤) :=
+    { globalFunctionsToChart B (AlgebraicGeometry.Spec (.of K)) hK ⟨X, hX⟩ p with
       commutes' := globalFunctionsToChart_algebraMap K B hK X hX p }
   exact Module.Finite.of_injective ψ.toLinearMap
-    (injective_globalFunctionsToChart_of_isSurjective B (Spec (.of K)) hK ⟨X, hX⟩ hred p hps)
+    (injective_globalFunctionsToChart_of_isSurjective B (AlgebraicGeometry.Spec (.of K)) hK ⟨X, hX⟩ hred p hps)
 
 include hX in
 /-- **The global functions of a proper, reduced, connected algebraic space over an
@@ -467,12 +469,12 @@ algebraically closed field are the constants.** The ring is finite dimensional
 the trivial idempotents because the space is connected, so it is a finite field extension of
 `K`, hence `K` itself. -/
 theorem bijective_algebraMap_globalFunctions_of_isAlgClosed [IsAlgClosed K]
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK)))) (hf : IsProper B (Spec (.of K)) hK f)
-    (hred : HasEtaleLocalProperty B (Spec (.of K)) hK X
-      (fun Y : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Y))
-    (hconn : ConnectedPoints B (Spec (.of K)) hK X) :
-    Function.Bijective (algebraMap K (globalFunctions B (Spec (.of K)) hK X)) := by
-  set R := globalFunctions B (Spec (.of K)) hK X
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK)))) (hf : IsProper B (AlgebraicGeometry.Spec (.of K)) hK f)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of K)) hK X
+      (fun Y : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Y))
+    (hconn : ConnectedPoints B (AlgebraicGeometry.Spec (.of K)) hK X) :
+    Function.Bijective (algebraMap K (globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK X)) := by
+  set R := globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK X
   have hfin : Module.Finite K R :=
     moduleFinite_globalFunctions_of_isProper_of_isReduced B K hK X hX f hf hred
   have : Nontrivial R := nontrivial_globalFunctions_of_connectedPoints B _ hK X hX hconn
@@ -490,8 +492,8 @@ end AlgClosed
 
 section Field
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
 
 include hX in
 /-- **The global functions of a proper algebraic space over a field `k` which is geometrically
@@ -507,28 +509,28 @@ becomes a constant of `K` on `X_K` is a constant of `k`, read on an affine étal
 (`exists_algebraMap_eq_of_globalFunctionsChangeOfBase`). No finiteness theorem for the
 cohomology of `X` itself is used. -/
 theorem bijective_algebraMap_globalFunctions_of_isProper
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsProper B (Spec (.of k)) hk f)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
     (hred : ∀ (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K]
-      (hK : B.Contains (Spec (.of K))),
-      HasEtaleLocalProperty B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+      (hK : B.Contains (AlgebraicGeometry.Spec (.of K))),
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK)
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (hconn : ∀ (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K]
-      (hK : B.Contains (Spec (.of K))),
-      ConnectedPoints B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) :
-    Function.Bijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X)) := by
+      (hK : B.Contains (AlgebraicGeometry.Spec (.of K))),
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) :
+    Function.Bijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)) := by
   set K := AlgebraicClosure k
-  have hK : B.Contains (Spec (.of K)) := B.contains_spec_algebraicClosure k hk
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := B.contains_spec_algebraicClosure k hk
   set g := specMapOfExtension B k hk K hK with hg
-  have hXK : IsAlgebraicSpace B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK) :=
+  have hXK : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK) :=
     isAlgebraicSpace_fieldBaseChange B k hk X hX K hK
-  have hfK : IsProper B (Spec (.of K)) hK
-      ((isTerminal_yoneda_obj_base B (Spec (.of K)) hK).from (fieldBaseChange B k hk X K hK)) :=
-    isProper_toBase_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk g X hX f hf
+  have hfK : IsProper B (AlgebraicGeometry.Spec (.of K)) hK
+      ((isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of K)) hK).from (fieldBaseChange B k hk X K hK)) :=
+    isProper_toBase_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g X hX f hf
   have hbij := bijective_algebraMap_globalFunctions_of_isAlgClosed B K hK _ hXK _ hfK
     (hred K hK) (hconn K hK)
-  have : Nontrivial (globalFunctions B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) :=
+  have : Nontrivial (globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK)) :=
     nontrivial_globalFunctions_of_connectedPoints B _ hK _ hXK (hconn K hK)
-  have : Nontrivial (globalFunctions B (Spec (.of k)) hk X) :=
+  have : Nontrivial (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X) :=
     (globalFunctionsChangeOfBase g X hX).domain_nontrivial
   refine ⟨(algebraMap k _).injective, fun s => ?_⟩
   obtain ⟨a, ha⟩ := hbij.2 (globalFunctionsChangeOfBase g X hX s)
@@ -540,9 +542,9 @@ connected (Stacks 0A0Z) algebraic space over a field `k`.** This is
 `bijective_algebraMap_globalFunctions_of_isProper`, the base change `X_K` to an algebraically
 closed field being reduced by Stacks 0E04 and connected by definition. -/
 theorem bijective_algebraMap_globalFunctions_of_isGeometricallyReduced
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsProper B (Spec (.of k)) hk f)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
     (hgr : IsGeometricallyReduced k B hk X hX) (hgc : IsGeometricallyConnected B k hk X) :
-    Function.Bijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X)) := by
+    Function.Bijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)) := by
   refine bijective_algebraMap_globalFunctions_of_isProper B k hk X hX f hf
     (fun K _ _ _ hK => ?_) (fun K _ _ _ hK => ?_)
   · exact hasEtaleLocalProperty_isReduced_of_isGeometricallyReduced K B hK _
@@ -557,3 +559,4 @@ end Field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,6 +28,7 @@ the preimage of every compact open is compact) and `IsRetrocompact`, both regist
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 add_to_stacks 005A "(1): a quasi-compact topological space is `CompactSpace`; see
@@ -54,3 +55,4 @@ theorem compactSpace_iff_finite_subcover {X : Type*} [TopologicalSpace X] :
       fun P hP hs => ?_
     obtain ⟨Q, hQ, hfin, hQs⟩ := h P hP (univ_subset_iff.1 hs)
     exact ⟨Q, hQ, hfin, hQs.ge⟩
+end Stacks

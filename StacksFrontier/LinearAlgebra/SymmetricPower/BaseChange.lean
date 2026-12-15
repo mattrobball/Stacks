@@ -70,9 +70,11 @@ than from the algebra structure, and instance search does not see through the di
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct Pointwise
 
 namespace Submodule
+open scoped _root_.Submodule
 
 section BaseChangeMul
 
@@ -85,14 +87,14 @@ theorem baseChange_mul : (p * q).baseChange A = p.baseChange A * q.baseChange A 
   have himg : TensorProduct.mk R A S 1 '' ((p : Set S) * (q : Set S)) =
       TensorProduct.mk R A S 1 '' (p : Set S) * TensorProduct.mk R A S 1 '' (q : Set S) :=
     Set.image_mul (Algebra.TensorProduct.includeRight : S →ₐ[R] A ⊗[R] S)
-  rw [mul_eq_span_mul_set, baseChange_span, baseChange_eq_span, map_coe, baseChange_eq_span,
-    map_coe, span_mul_span, himg]
+  rw [Submodule.mul_eq_span_mul_set, Submodule.baseChange_span, Submodule.baseChange_eq_span, Submodule.map_coe, Submodule.baseChange_eq_span,
+    Submodule.map_coe, Submodule.span_mul_span, himg]
 
 /-- Base change of submodules of an `R`-algebra sends the unit submodule to the unit
 submodule. -/
 @[simp]
 theorem baseChange_one : (1 : Submodule R S).baseChange A = 1 := by
-  rw [one_eq_span, baseChange_span, one_eq_span]
+  rw [Submodule.one_eq_span, Submodule.baseChange_span, Submodule.one_eq_span]
   simp [Algebra.TensorProduct.one_def]
 
 /-- Base change of submodules of an `R`-algebra commutes with taking powers. -/
@@ -280,6 +282,7 @@ theorem baseChangeEquiv_tmul (n : ℕ) (b : B) (x : symmetricPower n A M) :
 end SymPow
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable (R : Type*) [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
   (M : Type*) [AddCommGroup M] [Module R M]
@@ -316,21 +319,21 @@ noncomputable def symmetricAlgebraBaseChange :
 
 /-- The specification of `symmetricAlgebraBaseChange` on degree-one generators. -/
 theorem symmetricAlgebraBaseChange_ι (m : M) :
-    symmetricAlgebraBaseChange R A M (ι A (A ⊗[R] M) (1 ⊗ₜ[R] m)) =
-      1 ⊗ₜ[R] ι R M m :=
+    symmetricAlgebraBaseChange R A M (_root_.SymmetricAlgebra.ι A (A ⊗[R] M) (1 ⊗ₜ[R] m)) =
+      1 ⊗ₜ[R] _root_.SymmetricAlgebra.ι R M m :=
   (SymPow.symAlgBaseChangeInv_ι A M (1 ⊗ₜ[R] m)).trans (LinearMap.baseChange_tmul _ _ _)
 
 /-- The inverse of `symmetricAlgebraBaseChange` sends `1 ⊗ ι m` to `ι (1 ⊗ m)`. -/
 theorem symmetricAlgebraBaseChange_symm_tmul_ι (m : M) :
-    (symmetricAlgebraBaseChange R A M).symm (1 ⊗ₜ[R] ι R M m) =
-      ι A (A ⊗[R] M) (1 ⊗ₜ[R] m) :=
+    (symmetricAlgebraBaseChange R A M).symm (1 ⊗ₜ[R] _root_.SymmetricAlgebra.ι R M m) =
+      _root_.SymmetricAlgebra.ι A (A ⊗[R] M) (1 ⊗ₜ[R] m) :=
   (AlgEquiv.symm_apply_eq _).2 (symmetricAlgebraBaseChange_ι R A M m).symm
 
 /-- The base-change comparison carries the base change of the degree-one generator to the
 degree-one generator of the base-changed module. -/
 theorem symmetricAlgebraBaseChange_symm_baseChange_ι (z : A ⊗[R] M) :
     (symmetricAlgebraBaseChange R A M).symm
-        (LinearMap.baseChange A (ι R M) z) = ι A (A ⊗[R] M) z := by
+        (LinearMap.baseChange A (_root_.SymmetricAlgebra.ι R M) z) = _root_.SymmetricAlgebra.ι A (A ⊗[R] M) z := by
   induction z using TensorProduct.inductionOn with
   | add z w hz hw => rw [map_add, map_add, hz, hw, map_add]
   | tmul a m =>
@@ -340,10 +343,10 @@ theorem symmetricAlgebraBaseChange_symm_baseChange_ι (z : A ⊗[R] M) :
 /-- The base-change comparison carries `1 ⊗ (ι m₁ ⋯ ι mₙ)` to `ι (1 ⊗ m₁) ⋯ ι (1 ⊗ mₙ)`. -/
 theorem symmetricAlgebraBaseChange_symm_one_tmul_prod_ι (n : ℕ) (s : Fin n → M) :
     (symmetricAlgebraBaseChange R A M).symm
-        (1 ⊗ₜ[R] ∏ i : Fin n, ι R M (s i)) =
-      ∏ i : Fin n, ι A (A ⊗[R] M) (1 ⊗ₜ[R] s i) := by
-  have h : (1 : A) ⊗ₜ[R] (∏ i : Fin n, ι R M (s i)) =
-      ∏ i : Fin n, ((1 : A) ⊗ₜ[R] ι R M (s i) : A ⊗[R] SymmetricAlgebra R M) :=
+        (1 ⊗ₜ[R] ∏ i : Fin n, _root_.SymmetricAlgebra.ι R M (s i)) =
+      ∏ i : Fin n, _root_.SymmetricAlgebra.ι A (A ⊗[R] M) (1 ⊗ₜ[R] s i) := by
+  have h : (1 : A) ⊗ₜ[R] (∏ i : Fin n, _root_.SymmetricAlgebra.ι R M (s i)) =
+      ∏ i : Fin n, ((1 : A) ⊗ₜ[R] _root_.SymmetricAlgebra.ι R M (s i) : A ⊗[R] SymmetricAlgebra R M) :=
     map_prod (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := SymmetricAlgebra R M))
       _ _
   rw [h, map_prod]
@@ -377,7 +380,7 @@ theorem injective_symmetricPowerBaseChangeIncl (n : ℕ) :
 /-- Multiplying by the base change of a degree-one generator raises the degree by one. -/
 theorem baseChange_ι_mul_mem_range (i : ℕ) (z : A ⊗[R] M)
     (y : A ⊗[R] SymPow.symmetricPower i R M) :
-    LinearMap.baseChange A (ι R M) z * symmetricPowerBaseChangeIncl R A M i y ∈
+    LinearMap.baseChange A (_root_.SymmetricAlgebra.ι R M) z * symmetricPowerBaseChangeIncl R A M i y ∈
       LinearMap.range (symmetricPowerBaseChangeIncl R A M (i + 1)) := by
   induction z using TensorProduct.inductionOn with
   | add z w hz hw =>
@@ -389,7 +392,7 @@ theorem baseChange_ι_mul_mem_range (i : ℕ) (z : A ⊗[R] M)
           rw [map_add, mul_add]
           exact Submodule.add_mem _ h₁ h₂
       | tmul b x =>
-          refine ⟨(a * b) ⊗ₜ[R] ⟨(ι R M m : SymmetricAlgebra R M) * (x : SymmetricAlgebra R M),
+          refine ⟨(a * b) ⊗ₜ[R] ⟨(_root_.SymmetricAlgebra.ι R M m : SymmetricAlgebra R M) * (x : SymmetricAlgebra R M),
             SymPow.mul_mem_succ i m x⟩, ?_⟩
           rw [symmetricPowerBaseChangeIncl_tmul, symmetricPowerBaseChangeIncl_tmul,
             LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
@@ -407,7 +410,7 @@ theorem symmetricAlgebraBaseChange_symm_one_tmul_mem :
           (algebraMap R A r) ⊗ₜ[R] (1 : SymmetricAlgebra R M) := by
         rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
           TensorProduct.smul_tmul]
-      change _ ∈ (LinearMap.range (ι A (A ⊗[R] M))) ^ 0
+      change _ ∈ (LinearMap.range (_root_.SymmetricAlgebra.ι A (A ⊗[R] M))) ^ 0
       rw [h1, TensorProduct.tmul_eq_smul_one_tmul,
         ← Algebra.TensorProduct.one_def, map_smul, map_one, pow_zero]
       exact Submodule.smul_mem _ _ (Submodule.one_le.1 le_rfl)
@@ -416,10 +419,10 @@ theorem symmetricAlgebraBaseChange_symm_one_tmul_mem :
       exact Submodule.add_mem _ ihx ihy
   | mem_mul w hw k x hx ih =>
       obtain ⟨m, rfl⟩ := hw
-      have h2 : (1 : A) ⊗ₜ[R] ((ι R M m : SymmetricAlgebra R M) * x) =
-          ((1 : A) ⊗ₜ[R] (ι R M m : SymmetricAlgebra R M)) * ((1 : A) ⊗ₜ[R] x) := by
+      have h2 : (1 : A) ⊗ₜ[R] ((_root_.SymmetricAlgebra.ι R M m : SymmetricAlgebra R M) * x) =
+          ((1 : A) ⊗ₜ[R] (_root_.SymmetricAlgebra.ι R M m : SymmetricAlgebra R M)) * ((1 : A) ⊗ₜ[R] x) := by
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-      change _ ∈ (LinearMap.range (ι A (A ⊗[R] M))) ^ (k + 1)
+      change _ ∈ (LinearMap.range (_root_.SymmetricAlgebra.ι A (A ⊗[R] M))) ^ (k + 1)
       rw [h2, map_mul, symmetricAlgebraBaseChange_symm_tmul_ι, pow_succ']
       exact Submodule.mul_mem_mul (LinearMap.mem_range_self _ _) ih
 
@@ -449,7 +452,7 @@ theorem exists_eq_symmetricAlgebraBaseChange_symm_incl :
   induction hw using Submodule.pow_induction_on_left' with
   | algebraMap a =>
       refine ⟨a ⊗ₜ[R] ⟨1, ?_⟩, ?_⟩
-      · change (1 : SymmetricAlgebra R M) ∈ (LinearMap.range (ι R M)) ^ 0
+      · change (1 : SymmetricAlgebra R M) ∈ (LinearMap.range (_root_.SymmetricAlgebra.ι R M)) ^ 0
         rw [pow_zero]
         exact Submodule.one_le.1 le_rfl
       · rw [symmetricPowerBaseChangeIncl_tmul]
@@ -496,11 +499,12 @@ theorem symmetricPowerBaseChange_apply_coe (n : ℕ)
 `a • (ι (1 ⊗ m₁) ⋯ ι (1 ⊗ mₙ))`. -/
 theorem symmetricPowerBaseChange_tmul_prod_ι (n : ℕ) (a : A) (s : Fin n → M) :
     (symmetricPowerBaseChange R A M n
-          (a ⊗ₜ[R] ⟨∏ i : Fin n, ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩) :
+          (a ⊗ₜ[R] ⟨∏ i : Fin n, _root_.SymmetricAlgebra.ι R M (s i), SymmetricAlgebra.prod_ι_mem R s⟩) :
         SymmetricAlgebra A (A ⊗[R] M)) =
-      a • ∏ i : Fin n, ι A (A ⊗[R] M) (1 ⊗ₜ[R] s i) := by
+      a • ∏ i : Fin n, _root_.SymmetricAlgebra.ι A (A ⊗[R] M) (1 ⊗ₜ[R] s i) := by
   rw [symmetricPowerBaseChange_apply_coe, symmetricPowerBaseChangeIncl_tmul,
     TensorProduct.tmul_eq_smul_one_tmul, map_smul,
     symmetricAlgebraBaseChange_symm_one_tmul_prod_ι]
 
 end SymmetricAlgebra
+end Stacks

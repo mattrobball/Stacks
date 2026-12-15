@@ -55,17 +55,19 @@ the sections themselves are identified by `AlgebraicGeometry.affineSectionsLinea
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A sheaf of modules on a scheme that is finite locally free of rank `d` in the
 local-generators sense of Stacks Tag 01C6 (3) is pointwise finite locally free of rank `d`. -/
-theorem isFiniteLocallyFreeOfRank_of_sheaf {X : Scheme.{u}} (M : X.Modules) (d : ℕ)
+theorem isFiniteLocallyFreeOfRank_of_sheaf {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (d : ℕ)
     [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M d] :
     IsFiniteLocallyFreeOfRank M d := by
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
@@ -74,16 +76,16 @@ theorem isFiniteLocallyFreeOfRank_of_sheaf {X : Scheme.{u}} (M : X.Modules) (d :
   let U : X.Opens := q.X i
   let I := (q.generators i).I
   refine ⟨U, hi, ⟨?_⟩⟩
-  have hdisc : PreservesColimitsOfShape (Discrete I) (overEquiv (X := X) U).functor :=
+  have hdisc : PreservesColimitsOfShape (Discrete I) (AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U).functor :=
     preservesColimitsOfShape_of_discrete _
   have hunit : SheafOfModules.unit (U.toScheme).ringCatSheaf ≅
-      (overEquiv (X := X) U).functor.obj
+      (AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U).functor.obj
         (SheafOfModules.unit (X.ringCatSheaf.over U)) := Iso.refl _
   have hπ : IsIso (q.generators i).π := hfree.isIso i
   let eFree := @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _
-    (overEquiv (X := X) U).functor I hdisc hunit
-  let eM := ((overEquiv (X := X) U).functor.mapIso (@asIso _ _ _ _ _ hπ)) ≪≫
-    (overFunctorEquiv (X := X) U).app M |>.symm
+    (AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U).functor I hdisc hunit
+  let eM := ((AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U).functor.mapIso (@asIso _ _ _ _ _ hπ)) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv (X := X) U).app M |>.symm
   exact eM ≪≫ eFree.symm ≪≫
     (SheafOfModules.freeFunctor (R := (U.toScheme).ringCatSheaf)).mapIso
       ((hrank i).some.trans Equiv.ulift.symm).toIso
@@ -91,38 +93,40 @@ theorem isFiniteLocallyFreeOfRank_of_sheaf {X : Scheme.{u}} (M : X.Modules) (d :
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The global sections of a quasi-coherent sheaf of modules on `Spec R` that is pointwise finite
 locally free form a finite projective `R`-module. -/
 theorem moduleSpecΓ_finite_and_projective_of_isFiniteLocallyFree
-    {R : Type u} [CommRing R] (F : (Spec (CommRingCat.of R)).Modules)
+    {R : Type u} [CommRing R] (F : (AlgebraicGeometry.Spec (CommRingCat.of R)).Modules)
     [F.IsQuasicoherent] (hF : Scheme.Modules.IsFiniteLocallyFree F) :
     Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) ∧
       Module.Projective R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) := by
   let M := AlgebraicGeometry.moduleSpecΓFunctor.obj F
   have hfrom : IsIso (F.fromTildeΓ) :=
-    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of R) F
+    AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of R) F
   let e : AlgebraicGeometry.tilde (R := CommRingCat.of R)
       (ModuleCat.of R (AlgebraicGeometry.moduleSpecΓFunctor.obj F)) ≅ F :=
     @asIso _ _ _ _ F.fromTildeΓ hfrom
-  have htilde : (AlgebraicGeometry.tilde (R := CommRingCat.of R)
-      (ModuleCat.of R (AlgebraicGeometry.moduleSpecΓFunctor.obj F))).IsFiniteLocallyFree := by
+  have htilde : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R)
+      (ModuleCat.of R (AlgebraicGeometry.moduleSpecΓFunctor.obj F)))) := by
     intro x
     obtain ⟨U, hx, I, hI, ⟨eU⟩⟩ := hF x
-    exact ⟨U, hx, I, hI, ⟨(Scheme.Modules.restrictFunctor (Scheme.Opens.ι U)).mapIso e ≪≫ eU⟩⟩
+    exact ⟨U, hx, I, hI, ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι U)).mapIso e ≪≫ eU⟩⟩
   exact Module.finite_and_projective_of_isFiniteLocallyFree
     ((tilde_isFiniteLocallyFree_iff R M).mp htilde)
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections over an affine open of a quasi-coherent finite locally free sheaf of modules
 form a finite projective module over the ring of functions on that open. -/
-theorem module_finite_and_projective_sections {X : Scheme.{u}} (F : X.Modules)
+theorem module_finite_and_projective_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] [IsFiniteLocallyFree.{u, u, u} F] (U : X.affineOpens) :
     Module.Finite Γ(X, U.val) Γ(F, U.val) ∧ Module.Projective Γ(X, U.val) Γ(F, U.val) := by
-  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   let G := F.restrict U.property.fromSpec
   have hG : Scheme.Modules.IsFiniteLocallyFree G :=
     Scheme.Modules.IsFiniteLocallyFree.restrict U.property.fromSpec
@@ -135,18 +139,18 @@ theorem module_finite_and_projective_sections {X : Scheme.{u}} (F : X.Modules)
 
 /-- The sections over an affine open of a quasi-coherent sheaf of modules that is finite locally
 free of rank `d` form a module of rank `d` at every prime. -/
-theorem rankAtStalk_sections {X : Scheme.{u}} (F : X.Modules)
+theorem rankAtStalk_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] (d : ℕ) [IsFiniteLocallyFreeOfRank.{u, u, u} F d]
     (U : X.affineOpens) :
     ∀ p : PrimeSpectrum Γ(X, U.val), Module.rankAtStalk Γ(F, U.val) p = d := by
-  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   let G := F.restrict U.property.fromSpec
   have hG : Scheme.Modules.IsFiniteLocallyFreeOfRank G d :=
     Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict U.property.fromSpec
       (Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf F d)
   have hfrom : IsIso G.fromTildeΓ :=
-    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of Γ(X, U.val)) G
-  have hM : Module.IsFiniteLocallyFreeOfRank Γ(X, U.val) (moduleSpecΓFunctor.obj G) d :=
+    AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of Γ(X, U.val)) G
+  have hM : Module.IsFiniteLocallyFreeOfRank Γ(X, U.val) (AlgebraicGeometry.moduleSpecΓFunctor.obj G) d :=
     (tilde_isFiniteLocallyFreeOfRank_iff _ _ d).mp
       (Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso (@asIso _ _ _ _ _ hfrom).symm hG)
   exact fun p ↦
@@ -157,3 +161,4 @@ theorem rankAtStalk_sections {X : Scheme.{u}} (F : X.Modules)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

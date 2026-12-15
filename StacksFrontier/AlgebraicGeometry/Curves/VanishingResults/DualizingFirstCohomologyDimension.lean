@@ -82,12 +82,13 @@ is not affine does the same work, and it is available.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite AlgebraicGeometry
-  TopologicalSpace CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+  _root_.TopologicalSpace _root_.CategoryTheory.Triangulated
 open Stacks.Duality.DerivedPushforward (derivedStructureSheaf)
 
 universe u
@@ -143,7 +144,7 @@ theorem exists_injective_firstCohomology_to_hom_dualizingComplex :
   let := Scheme.Modules.linearOverBase S.f
   let : Functor.Linear S.k (globalSectionsOver S.f) := globalSectionsOver_linear_linearOverBase S.f
   have hiso := Stacks.Duality.singleShiftOneIsoTruncLE S.f S.dimension_one.le
-  let Ψ : Abelian.zExt (Stacks.Ample.unitModule S.X)
+  let Ψ : CategoryTheory.Abelian.zExt (Stacks.Ample.unitModule S.X)
       (Stacks.Duality.dualizingSheafOverField S.f) (1 : ℤ) →ₗ[S.k]
       ((derivedStructureSheaf S.X).obj ⟶ (Stacks.Duality.dualizingComplexOverField S.f).obj) :=
     Linear.rightComp S.k ((derivedStructureSheaf S.X).obj)
@@ -278,3 +279,4 @@ theorem finrank_cohomologyOverField_one_dualizingSheafOverField_eq_one :
 end AlgebraicGeometry.CohenMacaulayCurveSituation
 
 end
+end Stacks

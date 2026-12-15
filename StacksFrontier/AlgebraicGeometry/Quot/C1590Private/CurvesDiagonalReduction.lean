@@ -58,13 +58,15 @@ functors, which the source proves, as an argument.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- **The converse of Stacks 03I5 part (2).** If the lower-shriek extension of a presheaf `F` on
 the big fppf site of `T` along `g : T ⟶ S` is an algebraic space over `S`, then `F` is an
@@ -73,18 +75,18 @@ fibre product of the restriction of the extension with the representable preshea
 the restriction of the representable presheaf of `g`, all three algebraic spaces over `T` by
 Stacks 03I5 part (1). -/
 theorem isAlgebraicSpace_of_isAlgebraicSpace_relocalizePresheaf (B : BigFppfSite.{u})
-    {S : Scheme.{u}} {hS : B.Contains S} (T : Scheme.{u}) (hT : B.Contains T)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
     (g : B.obj hT ⟶ B.obj hS) (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+    (hF : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     IsAlgebraicSpace B T hT F := by
   have hH : IsAlgebraicSpace B T hT
-      ((OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
     isAlgebraicSpace_relocalizeRestrict B T S hT hS g (yoneda.obj (Over.mk g))
       (isAlgebraicSpace_yoneda B S hS (Over.mk g))
   exact isAlgebraicSpace_of_isPullback
     (isAlgebraicSpace_relocalizeRestrict B T S hT hS g _ hF)
     (isAlgebraicSpace_yoneda B T hT (Over.mk (𝟙 (B.obj hT))))
-    hH.isSheaf hH.diagonal_representable (OverShriek.isPullback_relocalizeUnit g F)
+    hH.isSheaf hH.diagonal_representable (CategoryTheory.OverShriek.isPullback_relocalizeUnit g F)
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -132,7 +134,7 @@ theorem hasRepresentableDiagonal_curvesFiberedCategory_of_curvesSmall
   rw [Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf,
     Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes] at h ⊢
   exact Stack.isRepresentableFromSchemes_of_equivalenceOver B integerBase hZ
-    (curvesSmallEquivalenceOver B hZ).symm.toBasedEquivalence h
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (curvesSmallEquivalenceOver B hZ).symm) h
 
 variable {B hZ} in
 /-- **The isomorphism sheaf of two objects of the small model of `Curves` is an algebraic space**
@@ -166,3 +168,4 @@ theorem hasRepresentableDiagonal_curvesFiberedCategory_of_curveIsomFunctorsAlgeb
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

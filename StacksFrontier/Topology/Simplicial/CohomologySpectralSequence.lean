@@ -186,7 +186,7 @@ lemma isZero_homology_cohomologyDoubleComplexFunctor_X
     IsZero ((((cohomologyDoubleComplexFunctor.{u, w} X).obj Z).homology q).X p) := by
   rcases h with hp | hq
   · refine (Iso.isZero_iff ((HomologicalComplex.eval Ab.{w} (ComplexShape.up ℤ) p).mapIso
-      ((Functor.mapHomologicalComplexHomologyIso
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso
         (ComplexShape.embeddingUpNat.extendFunctor Ab.{w}) (ComplexShape.up ℤ) q).app
           ((cohomologyDoubleComplexNatFunctor.{u, w} X).obj Z)))).2 ?_
     exact HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat p
@@ -276,7 +276,7 @@ noncomputable def cohomologySpectralSequenceZ :
     Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w} ⥤
       CohomologicalSpectralSequence Ab.{w} 1 where
   obj F := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 1 by omega)).obj
-    (cohomologyDoubleComplex.{u, w} X F).spectralSequence₂
+    (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
   map f := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 1 by omega)).map
     (HomologicalComplex₂.spectralSequenceMap₂ (cohomologyDoubleComplexMap.{u, w} X f))
   map_id F := by
@@ -414,7 +414,7 @@ lemma isZero_rightDerived_componentRestriction
   obtain ⟨m, rfl⟩ : ∃ m, q = m + 1 := ⟨q - 1, by omega⟩
   refine (Iso.isZero_iff ((injectiveResolution F).isoRightDerivedObj
     (componentRestriction.{u, w} X n) (m + 1) ≪≫
-      (Functor.mapHomologicalComplexHomologyIso (componentRestriction.{u, w} X n)
+      (CategoryTheory.Functor.mapHomologicalComplexHomologyIso (componentRestriction.{u, w} X n)
         (ComplexShape.up ℕ) (m + 1)).app (injectiveResolution F).cocomplex)).2 ?_
   refine Functor.map_isZero (componentRestriction.{u, w} X n) ?_
   refine (HomologicalComplex.exactAt_iff_isZero_homology _ (m + 1)).1 ?_
@@ -444,13 +444,13 @@ noncomputable def extendEvalHomologyNatIso (n q : ℕ) :
           (ComplexShape.up ℤ) ⋙
         HomologicalComplex.homologyFunctor Ab.{w} (ComplexShape.up ℤ) (q : ℤ) :=
   Functor.isoWhiskerRight
-      (Functor.mapHomologicalComplexHomologyIso
+      (CategoryTheory.Functor.mapHomologicalComplexHomologyIso
         (ComplexShape.embeddingUpNat.extendFunctor Ab.{w}) (ComplexShape.up ℤ) (q : ℤ))
       (HomologicalComplex.eval Ab.{w} (ComplexShape.up ℤ) (n : ℤ)) ≪≫
     Functor.isoWhiskerLeft
       (HomologicalComplex.homologyFunctor (CochainComplex Ab.{w} ℕ) (ComplexShape.up ℤ) (q : ℤ))
       (ComplexShape.embeddingUpNat.extendFunctorCompEvalIso Ab.{w} (i := n) rfl) ≪≫
-    (Functor.mapHomologicalComplexHomologyIso
+    (CategoryTheory.Functor.mapHomologicalComplexHomologyIso
       (HomologicalComplex.eval Ab.{w} (ComplexShape.up ℕ) n) (ComplexShape.up ℤ) (q : ℤ)).symm
 
 
@@ -611,7 +611,7 @@ noncomputable def cohomologySpectralSequence_pageOneIso (q : ℕ) :
     pageOneFunctor.{u, w} X n q ≅ componentCohomologyFunctor.{u, w} X n q :=
   NatIso.ofComponents (pageOneIsoComponentCohomology.{u, w} X n q) (fun {F F'} f => by
     rw [pageOneIsoComponentCohomology_hom_eq, pageOneIsoComponentCohomology_hom_eq]
-    exact square_comp₃
+    exact CategoryTheory.square_comp₃
       (pageOneIsoColumnHomology_hom_naturality.{u, w} X n q f)
       (InjectiveResolution.isoRightDerivedObj_inv_naturality f (injectiveResolution F)
         (injectiveResolution F') _

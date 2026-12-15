@@ -65,15 +65,17 @@ shrunk is `hasEnoughObjects_isAffine`.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (X : B.Scheme)
 
@@ -90,7 +92,7 @@ It is the hypothesis `hB` of
 `Stacks.Cohomology.HypercohomologyEdge.isIso_hypercohomologyEdge_app_of_acyclic_cover`,
 Stacks 0BKZ, at the object property over whose members Stacks 0F1F supplies acyclicity. -/
 public theorem SmallEtale.hasEnoughObjects_isQCQSEtaleObject :
-    (SmallEtale.topology B X.obj X.property).HasEnoughObjects (IsQCQSEtaleObject B X) :=
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B X.obj X.property) (IsQCQSEtaleObject B X)) :=
   (SmallEtale.hasEnoughObjects_isAffine B X.obj X.property).mono fun U hU =>
     have : _root_.AlgebraicGeometry.IsAffine
       ((SmallEtale.toScheme B X.obj X.property).obj U) := hU
@@ -99,3 +101,4 @@ public theorem SmallEtale.hasEnoughObjects_isQCQSEtaleObject :
 end AlgebraicGeometry
 
 end
+end Stacks

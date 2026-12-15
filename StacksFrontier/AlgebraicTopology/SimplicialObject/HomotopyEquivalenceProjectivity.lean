@@ -49,14 +49,16 @@ the Moore complex under the Dold–Kan equivalence.
 * [Stacks Project, Tag 019S](https://stacks.math.columbia.edu/tag/019S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open scoped Simplicial
 
 universe v u v' u'
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
@@ -121,6 +123,7 @@ lemma enoughProjectives_of_isSeparating_projective {ι : Type v} (S : ι → C)
 end CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {ι : Type*} {c : ComplexShape ι}
 
@@ -150,6 +153,7 @@ lemma projective_of_homotopyEquiv (K P : HomologicalComplex A c)
 end HomologicalComplex
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -159,22 +163,23 @@ attribute [local instance] CategoryTheory.Abelian.hasFiniteColimits
 of `(single₀ A).obj P` is its component in degree zero, by
 `ChainComplex.fromSingle₀Equiv`, so the lifting problem is the lifting problem for `P` against
 the degree-zero component of the epimorphism. -/
-lemma projective_single₀ (P : A) [Projective P] : Projective ((single₀ A).obj P) := by
+lemma projective_single₀ (P : A) [Projective P] : Projective ((ChainComplex.single₀ A).obj P) := by
   constructor
   intro E Y f e _
   -- the rewrite below leaves the lift typed at `((single₀ A).obj P).X 0`, where instance search
   -- does not see `P`; the instance is supplied by name
-  have : Projective (((single₀ A).obj P).X 0) := inferInstanceAs (Projective P)
-  refine ⟨(fromSingle₀Equiv E P).symm
-    (Projective.factorThru ((fromSingle₀Equiv Y P) f) (e.f 0)), ?_⟩
-  apply (fromSingle₀Equiv Y P).injective
-  change ((fromSingle₀Equiv E P).symm _).f 0 ≫ e.f 0 = f.f 0
-  rw [fromSingle₀Equiv_symm_apply_f_zero]
+  have : Projective (((ChainComplex.single₀ A).obj P).X 0) := inferInstanceAs (Projective P)
+  refine ⟨(ChainComplex.fromSingle₀Equiv E P).symm
+    (Projective.factorThru ((ChainComplex.fromSingle₀Equiv Y P) f) (e.f 0)), ?_⟩
+  apply (ChainComplex.fromSingle₀Equiv Y P).injective
+  change ((ChainComplex.fromSingle₀Equiv E P).symm _).f 0 ≫ e.f 0 = f.f 0
+  rw [ChainComplex.fromSingle₀Equiv_symm_apply_f_zero]
   exact Projective.factorThru_comp _ _
 
 end ChainComplex
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -195,7 +200,7 @@ projective. The normalized Moore complex is a retract of it
 (`AlgebraicTopology.DoldKan.splitMonoInclusionOfMooreComplexMap`), hence projective, and the
 Dold–Kan equivalence carries it back to `X`. -/
 lemma projective_of_homotopyEquivalence_const (X : SimplicialObject A)
-    [∀ n, Projective (X.obj n)] (P : A) [Projective P] (a : X ⟶ (const A).obj P)
+    [∀ n, Projective (X.obj n)] (P : A) [Projective P] (a : X ⟶ (CategoryTheory.SimplicialObject.const A).obj P)
     (ha : homotopyEquivalences A a) : Projective X := by
   have hterm (n : ℕ) : Projective (((alternatingFaceMapComplex A).obj X).X n) :=
     inferInstanceAs (Projective (X.obj (op ⦋n⦌)))
@@ -203,7 +208,7 @@ lemma projective_of_homotopyEquivalence_const (X : SimplicialObject A)
   have := ChainComplex.projective_single₀ P
   have hK : Projective ((alternatingFaceMapComplex A).obj X) :=
     HomologicalComplex.projective_of_homotopyEquiv _ ((ChainComplex.single₀ A).obj P)
-      (e.trans (Augmented.ExtraDegeneracy.const P).homotopyEquiv)
+      (e.trans (CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.const P).homotopyEquiv)
   have hR : Projective ((normalizedMooreComplex A).obj X) :=
     (Retract.mk (inclusionOfMooreComplexMap X)
       (AlgebraicTopology.DoldKan.splitMonoInclusionOfMooreComplexMap X).retraction
@@ -215,3 +220,4 @@ lemma projective_of_homotopyEquivalence_const (X : SimplicialObject A)
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

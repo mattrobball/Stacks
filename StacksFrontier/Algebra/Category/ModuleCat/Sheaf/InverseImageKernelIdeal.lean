@@ -125,7 +125,7 @@ def structureSharpModuleMap [IsIso η] :
       (transport J Φ η).obj ((_root_.SheafOfModules.restrictScalars α).obj
         (_root_.SheafOfModules.unit Q)) :=
   (unitTransportIso J Φ η).hom ≫
-    (transport J Φ η).map (_root_.SheafOfModules.unitToRestrictScalarsObjUnit α)
+    (transport J Φ η).map (unitToRestrictScalarsObjUnit α)
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
   [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{ww})] in
@@ -133,7 +133,7 @@ omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
 theorem structureSharpModuleMap_eq [IsIso η] :
     structureSharpModuleMap J Φ α η =
       (unitTransportIso J Φ η).hom ≫
-        (transport J Φ η).map (_root_.SheafOfModules.unitToRestrictScalarsObjUnit α) :=
+        (transport J Φ η).map (unitToRestrictScalarsObjUnit α) :=
   rfl
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
@@ -155,16 +155,16 @@ omit [K.HasSheafCompose (CategoryTheory.forget RingCat.{ww'})]
 /-- The inclusion of the kernel ideal of a morphism of sheaves of rings is killed by that
 morphism read as a morphism of modules. -/
 theorem kerIdeal_ι_comp_unitToRestrictScalarsObjUnit :
-    (_root_.SheafOfModules.kerIdeal α).ι ≫
-        _root_.SheafOfModules.unitToRestrictScalarsObjUnit α = 0 :=
-  _root_.SheafOfModules.kerIota_comp (_root_.SheafOfModules.unitToRestrictScalarsObjUnit α)
+    (kerIdeal α).ι ≫
+        unitToRestrictScalarsObjUnit α = 0 :=
+  kerIota_comp (unitToRestrictScalarsObjUnit α)
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
   [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{ww})] in
 /-- The inclusion of the kernel ideal of `α`, transported and read in `R`, is killed by the
 morphism `structureSharpModuleMap`. -/
 theorem transport_kerIdeal_ι_comp [IsIso η] :
-    ((transport J Φ η).map (_root_.SheafOfModules.kerIdeal α).ι ≫
+    ((transport J Φ η).map (kerIdeal α).ι ≫
           (unitTransportIso J Φ η).inv) ≫
         structureSharpModuleMap J Φ α η = 0 := by
   rw [structureSharpModuleMap_eq, Category.assoc, Iso.inv_hom_id_assoc,
@@ -190,10 +190,10 @@ omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
 kills it. -/
 theorem mem_kerIdeal_iff [IsIso η] (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) (V : Cᵒᵖ)
     (a : R.obj.obj V) :
-    a ∈ (_root_.SheafOfModules.kerIdeal σ).obj V ↔
+    a ∈ (kerIdeal σ).obj V ↔
       (structureSharpModuleMap J Φ α η).val.app V a = 0 := by
   rw [structureSharpModuleMap_val_app_apply_of_eq J Φ α η σ hσ V a]
-  exact (_root_.SheafOfModules.mem_kerIdeal σ V a).trans RingHom.mem_ker
+  exact (mem_kerIdeal σ V a).trans RingHom.mem_ker
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
   [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{ww})] in
@@ -201,7 +201,7 @@ omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
 `structureSharpModuleMap`. -/
 theorem kerIdeal_ι_comp_structureSharpModuleMap [IsIso η]
     (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
-    (_root_.SheafOfModules.kerIdeal σ).ι ≫ structureSharpModuleMap J Φ α η = 0 :=
+    (kerIdeal σ).ι ≫ structureSharpModuleMap J Φ α η = 0 :=
   _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V ↦
     ModuleCat.hom_ext (LinearMap.ext fun z ↦
       (mem_kerIdeal_iff J Φ α η σ hσ V z.val).1 z.property))
@@ -213,17 +213,17 @@ kernel ideal of `σ`. -/
 theorem transport_kerIdeal_ι_mem [IsIso η] (hσ : η ≫ pullbackRingSheafMap J Φ α = σ)
     (V : Cᵒᵖ)
     (m : ((transport J Φ η).obj
-      (_root_.SheafOfModules.kerIdeal α).toSheafOfModules).val.obj V) :
-    ((transport J Φ η).map (_root_.SheafOfModules.kerIdeal α).ι ≫
+      (kerIdeal α).toSheafOfModules).val.obj V) :
+    ((transport J Φ η).map (kerIdeal α).ι ≫
         (unitTransportIso J Φ η).inv).val.app V m ∈
-      (_root_.SheafOfModules.kerIdeal σ).obj V :=
+      (kerIdeal σ).obj V :=
   (mem_kerIdeal_iff J Φ α η σ hσ V _).2
     (val_app_apply_congr (transport_kerIdeal_ι_comp J Φ α η) V m)
 
 /-! ### The ideal read on the smaller site -/
 
 variable {N : _root_.SheafOfModules.{ww'} Q}
-  (μ : (_root_.SheafOfModules.kerIdeal σ).toSheafOfModules ≅
+  (μ : (kerIdeal σ).toSheafOfModules ≅
     (transport J Φ η).obj ((_root_.SheafOfModules.restrictScalars α).obj N))
 
 section Ideal
@@ -237,14 +237,14 @@ that ideal with the transport of `N`. -/
 def transportedIdealι :
     (transport J Φ η).obj ((_root_.SheafOfModules.restrictScalars α).obj N) ⟶
       (transport J Φ η).obj (_root_.SheafOfModules.unit Λ) :=
-  μ.inv ≫ (_root_.SheafOfModules.kerIdeal σ).ι ≫ (unitTransportIso J Φ η).hom
+  μ.inv ≫ (kerIdeal σ).ι ≫ (unitTransportIso J Φ η).hom
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{ww})]
   [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{ww})] [Φ.Full] [Φ.Faithful] in
 /-- The defining equation of `Stacks.SheafOfModules.IdealTransport.transportedIdealι`. -/
 theorem transportedIdealι_eq :
     transportedIdealι J Φ α η σ μ =
-      μ.inv ≫ (_root_.SheafOfModules.kerIdeal σ).ι ≫ (unitTransportIso J Φ η).hom :=
+      μ.inv ≫ (kerIdeal σ).ι ≫ (unitTransportIso J Φ η).hom :=
   rfl
 
 /-- **The inclusion `ι : N ⟶ Λ` of the ideal read on the smaller site**: the morphism of sheaves
@@ -268,13 +268,13 @@ theorem exists_mem_kerIdeal_map_idealι_val_app (V : Cᵒᵖ)
       ((transport J Φ η).map (idealι J Φ α η σ μ)).val.app V t = (η.hom.app V) r := by
   refine ⟨(μ.inv.val.app V t).val, ?_, ?_⟩
   · exact RingHom.mem_ker.1
-      ((_root_.SheafOfModules.mem_kerIdeal σ V _).1 (μ.inv.val.app V t).property)
+      ((mem_kerIdeal σ V _).1 (μ.inv.val.app V t).property)
   · exact val_app_apply_congr
       ((map_idealι J Φ α η σ μ).trans (transportedIdealι_eq J Φ α η σ μ)) V t
 
 /-- **The inclusion lands in the kernel of `α`.** -/
 theorem idealι_comp_eq_zero (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
-    idealι J Φ α η σ μ ≫ _root_.SheafOfModules.unitToRestrictScalarsObjUnit α = 0 := by
+    idealι J Φ α η σ μ ≫ unitToRestrictScalarsObjUnit α = 0 := by
   refine (fullyFaithfulTransport J Φ η).map_injective ?_
   rw [(transport J Φ η).map_comp, map_idealι, (transport J Φ η).map_zero,
     transportedIdealι_eq, Category.assoc, Category.assoc,
@@ -290,25 +290,25 @@ theorem app_idealι_eq_zero (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) (V 
 /-- The factorization of the inclusion through the kernel ideal of `α`. -/
 def idealKernelLift (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
     (_root_.SheafOfModules.restrictScalars α).obj N ⟶
-      (_root_.SheafOfModules.kerIdeal α).toSheafOfModules :=
-  _root_.SheafOfModules.kerLift (idealι J Φ α η σ μ) (idealι_comp_eq_zero J Φ α η σ μ hσ)
+      (kerIdeal α).toSheafOfModules :=
+  kerLift (idealι J Φ α η σ μ) (idealι_comp_eq_zero J Φ α η σ μ hσ)
 
 /-- The factorization through the kernel ideal of `α`, composed with the inclusion of that
 kernel ideal, is `ι`. -/
 theorem idealKernelLift_comp (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
-    idealKernelLift J Φ α η σ μ hσ ≫ (_root_.SheafOfModules.kerIdeal α).ι =
+    idealKernelLift J Φ α η σ μ hσ ≫ (kerIdeal α).ι =
       idealι J Φ α η σ μ :=
-  _root_.SheafOfModules.kerLift_comp _ _
+  kerLift_comp _ _
 
 /-- **The inverse of the factorization through the kernel ideal of `α`.** -/
 def idealKernelSection (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
-    (_root_.SheafOfModules.kerIdeal α).toSheafOfModules ⟶
+    (kerIdeal α).toSheafOfModules ⟶
       (_root_.SheafOfModules.restrictScalars α).obj N :=
   (fullyFaithfulTransport J Φ η).preimage
     (Stacks.SheafOfModules.sheafFactorThruSubmodule
-        ((transport J Φ η).map (_root_.SheafOfModules.kerIdeal α).ι ≫
+        ((transport J Φ η).map (kerIdeal α).ι ≫
           (unitTransportIso J Φ η).inv)
-        (_root_.SheafOfModules.kerIdeal σ)
+        (kerIdeal σ)
         (transport_kerIdeal_ι_mem J Φ α η σ hσ) ≫
       μ.hom)
 
@@ -317,9 +317,9 @@ theorem idealKernelSection_eq (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
     idealKernelSection J Φ α η σ μ hσ =
       (fullyFaithfulTransport J Φ η).preimage
         (Stacks.SheafOfModules.sheafFactorThruSubmodule
-            ((transport J Φ η).map (_root_.SheafOfModules.kerIdeal α).ι ≫
+            ((transport J Φ η).map (kerIdeal α).ι ≫
               (unitTransportIso J Φ η).inv)
-            (_root_.SheafOfModules.kerIdeal σ)
+            (kerIdeal σ)
             (transport_kerIdeal_ι_mem J Φ α η σ hσ) ≫
           μ.hom) :=
   rfl
@@ -328,7 +328,7 @@ theorem idealKernelSection_eq (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
 the inclusion of the kernel ideal of `α`. -/
 theorem idealKernelSection_comp_idealι (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
     idealKernelSection J Φ α η σ μ hσ ≫ idealι J Φ α η σ μ =
-      (_root_.SheafOfModules.kerIdeal α).ι := by
+      (kerIdeal α).ι := by
   refine (fullyFaithfulTransport J Φ η).map_injective ?_
   rw [(transport J Φ η).map_comp, map_idealι, idealKernelSection_eq,
     (fullyFaithfulTransport J Φ η).map_preimage, transportedIdealι_eq, Category.assoc,
@@ -342,7 +342,7 @@ theorem exists_idealι_eq (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) (V : 
     ∃ m : ((_root_.SheafOfModules.restrictScalars α).obj N).val.obj V,
       (idealι J Φ α η σ μ).val.app V m = s :=
   ⟨(idealKernelSection J Φ α η σ μ hσ).val.app V
-      ⟨s, (_root_.SheafOfModules.mem_kerIdeal α V s).2 (RingHom.mem_ker.2 hs)⟩,
+      ⟨s, (mem_kerIdeal α V s).2 (RingHom.mem_ker.2 hs)⟩,
     val_app_apply_congr (idealKernelSection_comp_idealι J Φ α η σ μ hσ) V _⟩
 
 /-- The inclusion `ι` is a monomorphism. -/
@@ -357,23 +357,23 @@ theorem mono_idealι : Mono (idealι J Φ α η σ μ) := by
 theorem idealι_injective (V : Dᵒᵖ) :
     Function.Injective ((idealι J Φ α η σ μ).val.app V) := by
   have := mono_idealι J Φ α η σ μ
-  have h0 : (_root_.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).ι ≫
+  have h0 : (Root.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).ι ≫
       idealι J Φ α η σ μ = 0 :=
-    _root_.SheafOfModules.kerIota_comp (idealι J Φ α η σ μ)
-  have hker : (_root_.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).ι = 0 :=
+    kerIota_comp (idealι J Φ α η σ μ)
+  have hker : (Root.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).ι = 0 :=
     (cancel_mono (idealι J Φ α η σ μ)).1 (h0.trans Limits.zero_comp.symm)
   intro x y hxy
   have hzero : (idealι J Φ α η σ μ).val.app V (x - y) = 0 := by
     rw [map_sub, hxy, sub_self]
-  have hmem : (x - y) ∈ (_root_.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).obj V :=
-    (_root_.SheafOfModules.mem_kerSubmodule (idealι J Φ α η σ μ) V (x - y)).2 hzero
+  have hmem : (x - y) ∈ (Root.SheafOfModules.kerSubmodule (idealι J Φ α η σ μ)).obj V :=
+    (mem_kerSubmodule (idealι J Φ α η σ μ) V (x - y)).2 hzero
   exact sub_eq_zero.1 (val_app_apply_congr hker V ⟨x - y, hmem⟩)
 
 /-- **The isomorphism `N ≅ ker(α)`**, given by the factorization of `ι` through the kernel ideal
 of `α`. -/
 def idealKernelIso (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
     (_root_.SheafOfModules.restrictScalars α).obj N ≅
-      (_root_.SheafOfModules.kerIdeal α).toSheafOfModules where
+      (kerIdeal α).toSheafOfModules where
   hom := idealKernelLift J Φ α η σ μ hσ
   inv := idealKernelSection J Φ α η σ μ hσ
   hom_inv_id := by
@@ -382,14 +382,14 @@ def idealKernelIso (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
     rw [Category.assoc, idealKernelSection_comp_idealι, idealKernelLift_comp,
       Category.id_comp]
   inv_hom_id := by
-    refine (cancel_mono (_root_.SheafOfModules.kerIdeal α).ι).1 ?_
+    refine (cancel_mono (kerIdeal α).ι).1 ?_
     rw [Category.assoc, idealKernelLift_comp, idealKernelSection_comp_idealι,
       Category.id_comp]
 
 /-- The isomorphism `N ≅ ker(α)` composed with the inclusion of the kernel ideal is the
 inclusion `ι`. -/
 theorem idealKernelIso_hom_comp_ι (hσ : η ≫ pullbackRingSheafMap J Φ α = σ) :
-    (idealKernelIso J Φ α η σ μ hσ).hom ≫ (_root_.SheafOfModules.kerIdeal α).ι =
+    (idealKernelIso J Φ α η σ μ hσ).hom ≫ (kerIdeal α).ι =
       idealι J Φ α η σ μ :=
   idealKernelLift_comp J Φ α η σ μ hσ
 

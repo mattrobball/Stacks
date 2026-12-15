@@ -55,11 +55,13 @@ the one used by that equalizer.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat.DescentData
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 
@@ -521,3 +523,5 @@ theorem isSplitCoequalizer_characterModule_descentComparison
   characterDual_isSplitCoequalizer (Classical.choice (isSplitEqualizer_descentComparison R A D))
 
 end ModuleCat.DescentData
+end
+end Stacks

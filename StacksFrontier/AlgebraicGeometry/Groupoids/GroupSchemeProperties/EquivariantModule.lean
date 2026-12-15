@@ -134,27 +134,27 @@ variable {S : Scheme.{u}} (Y : Over S) (G X : Over Y.left) [GrpObj G] [ModObj G 
 
 omit [ModObj G X] in
 /-- The unit section of an action is a section of the projection. -/
-theorem actionIdentity_source : Stacks.Groupoids.ActionGroupoid.identity G X ≫ snd G X = 𝟙 X :=
+theorem _root_.Stacks.AlgebraicGeometry.actionIdentity_source : Stacks.Groupoids.ActionGroupoid.identity G X ≫ snd G X = 𝟙 X :=
   Stacks.Groupoids.ActionGroupoid.identity_source G X
 
 /-- The unit section of an action is a section of the action map. -/
-theorem actionIdentity_target : Stacks.Groupoids.ActionGroupoid.identity G X ≫ γ[G,X] = 𝟙 X :=
+theorem _root_.Stacks.AlgebraicGeometry.actionIdentity_target : Stacks.Groupoids.ActionGroupoid.identity G X ≫ γ[G,X] = 𝟙 X :=
   Stacks.Groupoids.ActionGroupoid.identity_target G X
 
 omit [ModObj G X] in
 /-- The unit section of an action is a section of the projection, on underlying schemes. -/
-theorem actionIdentity_source_left :
+theorem _root_.Stacks.AlgebraicGeometry.actionIdentity_source_left :
     (Stacks.Groupoids.ActionGroupoid.identity G X).left ≫ (snd G X).left = 𝟙 X.left :=
-  congrArg Over.Hom.left (actionIdentity_source Y G X)
+  congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionIdentity_source Y G X)
 
 /-- The unit section of an action is a section of the action map, on underlying schemes. -/
-theorem actionIdentity_target_left :
+theorem _root_.Stacks.AlgebraicGeometry.actionIdentity_target_left :
     (Stacks.Groupoids.ActionGroupoid.identity G X).left ≫ γ[G,X].left = 𝟙 X.left :=
-  congrArg Over.Hom.left (actionIdentity_target Y G X)
+  congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionIdentity_target Y G X)
 
 /-- Applying a descent morphism for an action to the two arrows of a composable pair in
 succession. -/
-noncomputable def successiveAction {F : X.left.Modules}
+noncomputable def _root_.Stacks.AlgebraicGeometry.successiveAction {F : X.left.Modules}
     (α : (Scheme.Modules.pullback γ[G,X].left).obj F ⟶
       (Scheme.Modules.pullback (snd G X).left).obj F) :
     (Scheme.Modules.pullback
@@ -162,24 +162,24 @@ noncomputable def successiveAction {F : X.left.Modules}
       (Scheme.Modules.pullback
         ((Stacks.Groupoids.ActionGroupoid.composition G X ≫ snd G X).left)).obj F :=
   (Scheme.Modules.pullbackCongr
-      (congrArg Over.Hom.left (actionComposition_target Y G X))).hom.app F ≫
+      (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionComposition_target Y G X))).hom.app F ≫
     reindexHom (pullback.fst (snd G X) γ[G,X]).left α ≫
     (Scheme.Modules.pullbackCongr (congrArg Over.Hom.left
       (pullback.condition : pullback.fst (snd G X) γ[G,X] ≫ snd G X =
         pullback.snd (snd G X) γ[G,X] ≫ γ[G,X]))).hom.app F ≫
     reindexHom (pullback.snd (snd G X) γ[G,X]).left α ≫
     (Scheme.Modules.pullbackCongr
-      (congrArg Over.Hom.left (actionComposition_source Y G X).symm)).hom.app F
+      (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionComposition_source Y G X).symm)).hom.app F
 
 /-- The endomorphism obtained by restricting a descent morphism for an action to the unit
 section. -/
-noncomputable def identityAction {F : X.left.Modules}
+noncomputable def _root_.Stacks.AlgebraicGeometry.identityAction {F : X.left.Modules}
     (α : (Scheme.Modules.pullback γ[G,X].left).obj F ⟶
       (Scheme.Modules.pullback (snd G X).left).obj F) : F ⟶ F :=
   (Scheme.Modules.pullbackId X.left).inv.app F ≫
-    (Scheme.Modules.pullbackCongr (actionIdentity_target_left Y G X).symm).hom.app F ≫
+    (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.actionIdentity_target_left Y G X).symm).hom.app F ≫
     reindexHom (Stacks.Groupoids.ActionGroupoid.identity G X).left α ≫
-    (Scheme.Modules.pullbackCongr (actionIdentity_source_left Y G X)).hom.app F ≫
+    (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.actionIdentity_source_left Y G X)).hom.app F ≫
     (Scheme.Modules.pullbackId X.left).hom.app F
 
 /-- A quasi-coherent module on `X` equivariant for a given action of `G`, with its cocycle
@@ -190,7 +190,7 @@ Stacks' own notion (Tag 03LF), with its cocycle on `G ×_Y G ×_Y X`, is
 `AlgebraicGeometry.EquivariantQuasicoherentModule`, and
 `AlgebraicGeometry.equivariantQuasicoherentModuleEquivEquivariantModule` identifies the two. -/
 @[sga "3 I 6.5"]
-structure EquivariantModule where
+structure _root_.Stacks.AlgebraicGeometry.EquivariantModule where
   /-- The underlying module on the scheme acted on. -/
   module : X.left.Modules
   /-- The underlying module is quasi-coherent. -/
@@ -201,10 +201,10 @@ structure EquivariantModule where
     (Scheme.Modules.pullback (snd G X).left).obj module
   /-- Applying the descent morphism to two composable arrows in succession is the same as
   applying it to their composite. -/
-  cocycle : successiveAction Y G X alpha =
+  cocycle : Stacks.AlgebraicGeometry.successiveAction Y G X alpha =
     reindexHom (Stacks.Groupoids.ActionGroupoid.composition G X).left alpha
   /-- The descent morphism restricts to the identity along the unit section. -/
-  identity : identityAction Y G X alpha = 𝟙 module
+  identity : Stacks.AlgebraicGeometry.identityAction Y G X alpha = 𝟙 module
 
 namespace EquivariantModule
 
@@ -212,12 +212,12 @@ variable {Y G X}
 
 /-- The quasicoherence witness carried by an equivariant module is available to typeclass
 inference. -/
-instance (M : EquivariantModule Y G X) : M.module.IsQuasicoherent := M.isQuasicoherent
+instance _root_.Stacks.AlgebraicGeometry.EquivariantModule.instIsQuasicoherentOpensCarrierCarrierCommRingCatLeftSchemeModule (M : Stacks.AlgebraicGeometry.EquivariantModule Y G X) : M.module.IsQuasicoherent := M.isQuasicoherent
 
 /-- A morphism of equivariant modules is a morphism of the underlying modules which
 intertwines the two descent morphisms. -/
 @[ext]
-structure Hom (M N : EquivariantModule Y G X) where
+structure _root_.Stacks.AlgebraicGeometry.EquivariantModule.Hom (M N : Stacks.AlgebraicGeometry.EquivariantModule Y G X) where
   /-- The underlying morphism of modules. -/
   hom : M.module ⟶ N.module
   /-- Compatibility with the descent morphisms. -/
@@ -225,8 +225,8 @@ structure Hom (M N : EquivariantModule Y G X) where
     (Scheme.Modules.pullback γ[G,X].left).map hom ≫ N.alpha
 
 /-- Equivariant quasi-coherent modules and their equivariant morphisms form a category. -/
-instance : Category (EquivariantModule Y G X) where
-  Hom := Hom
+instance _root_.Stacks.AlgebraicGeometry.EquivariantModule.instCategory : Category (Stacks.AlgebraicGeometry.EquivariantModule Y G X) where
+  Hom := Stacks.AlgebraicGeometry.EquivariantModule.Hom
   id M :=
     { hom := 𝟙 M.module
       comm := by
@@ -245,24 +245,24 @@ end EquivariantModule
 /-- The cocycle condition for a descent morphism on an action is the general cocycle condition
 for the span formed by the action map and the projection, read on the scheme of composable
 pairs of the action. -/
-theorem isDescentCocycle_iff_successiveAction_eq {F : X.left.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.isDescentCocycle_iff_successiveAction_eq {F : X.left.Modules}
     (α : (Scheme.Modules.pullback γ[G,X].left).obj F ⟶
       (Scheme.Modules.pullback (snd G X).left).obj F) :
     IsDescentCocycle (pullback.fst (snd G X) γ[G,X]).left
         (pullback.snd (snd G X) γ[G,X]).left (Stacks.Groupoids.ActionGroupoid.composition G X).left
         γ[G,X].left (snd G X).left
-        (congrArg Over.Hom.left (actionComposition_target Y G X))
+        (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionComposition_target Y G X))
         (congrArg Over.Hom.left (pullback.condition :
           pullback.fst (snd G X) γ[G,X] ≫ snd G X =
             pullback.snd (snd G X) γ[G,X] ≫ γ[G,X]))
-        (congrArg Over.Hom.left (actionComposition_source Y G X)) α ↔
-      successiveAction Y G X α =
+        (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionComposition_source Y G X)) α ↔
+      Stacks.AlgebraicGeometry.successiveAction Y G X α =
         reindexHom (Stacks.Groupoids.ActionGroupoid.composition G X).left α :=
   Iff.rfl
 
 /-- The cocycle condition for a descent morphism on a groupoid scheme is the general cocycle
 condition for the span formed by its target and source. -/
-theorem isDescentCocycle_iff_successiveDescent_eq (H : GroupoidScheme S)
+theorem _root_.Stacks.AlgebraicGeometry.isDescentCocycle_iff_successiveDescent_eq (H : GroupoidScheme S)
     {F : H.objects.left.Modules}
     (α : (Scheme.Modules.pullback H.target.left).obj F ⟶
       (Scheme.Modules.pullback H.source.left).obj F) :
@@ -279,47 +279,47 @@ theorem isDescentCocycle_iff_successiveDescent_eq (H : GroupoidScheme S)
 /-- The cocycle condition for an action and the cocycle condition on the associated action
 groupoid scheme are the same condition: the two schemes of composable pairs are canonically
 isomorphic, compatibly with the two arrows and their composite. -/
-theorem successiveAction_eq_iff_successiveDescent_eq {F : X.left.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.successiveAction_eq_iff_successiveDescent_eq {F : X.left.Modules}
     (α : (Scheme.Modules.pullback γ[G,X].left).obj F ⟶
       (Scheme.Modules.pullback (snd G X).left).obj F) :
-    successiveAction Y G X α = reindexHom (Stacks.Groupoids.ActionGroupoid.composition G X).left α ↔
-      GroupoidScheme.successiveDescent (groupoidSchemeOfAction Y G X).groupoid α =
-        reindexHom (groupoidSchemeOfAction Y G X).groupoid.comp.left α := by
+    Stacks.AlgebraicGeometry.successiveAction Y G X α = reindexHom (Stacks.Groupoids.ActionGroupoid.composition G X).left α ↔
+      GroupoidScheme.successiveDescent (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid α =
+        reindexHom (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid.comp.left α := by
   have hc : ((Over.forget S).mapIso
-        (groupoidSchemeOfAction Y G X).compositionDomainIso).hom ≫
+        (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).compositionDomainIso).hom ≫
       (Stacks.Groupoids.ActionGroupoid.composition G X).left =
-        (groupoidSchemeOfAction Y G X).groupoid.comp.left :=
-    (congrArg Over.Hom.left (eq_of_heq (groupoidSchemeOfAction Y G X).comp_eq)).symm
-  refine (isDescentCocycle_iff_successiveAction_eq Y G X α).symm.trans (Iff.trans ?_
-    (isDescentCocycle_iff_successiveDescent_eq (groupoidSchemeOfAction Y G X).groupoid α))
+        (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid.comp.left :=
+    (congrArg Over.Hom.left (eq_of_heq (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).comp_eq)).symm
+  refine (Stacks.AlgebraicGeometry.isDescentCocycle_iff_successiveAction_eq Y G X α).symm.trans (Iff.trans ?_
+    (Stacks.AlgebraicGeometry.isDescentCocycle_iff_successiveDescent_eq (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid α))
   exact isDescentCocycle_iff_of_iso
-    ((Over.forget S).mapIso (groupoidSchemeOfAction Y G X).compositionDomainIso)
+    ((Over.forget S).mapIso (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).compositionDomainIso)
     _ _ _ _ _ _ _ _ α _ _ _
-    (congrArg Over.Hom.left (groupoidSchemeOfAction Y G X).compositionDomainIso_fst)
-    (congrArg Over.Hom.left (groupoidSchemeOfAction Y G X).compositionDomainIso_snd) hc _ _ _
+    (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).compositionDomainIso_fst)
+    (congrArg Over.Hom.left (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).compositionDomainIso_snd) hc _ _ _
 
 /-- Restricting a descent morphism to the unit section of an action is restricting it to the
 identity section of the action groupoid scheme. -/
-theorem identityAction_eq_identityDescent {F : X.left.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.identityAction_eq_identityDescent {F : X.left.Modules}
     (α : (Scheme.Modules.pullback γ[G,X].left).obj F ⟶
       (Scheme.Modules.pullback (snd G X).left).obj F) :
-    identityAction Y G X α =
-      GroupoidScheme.identityDescent (groupoidSchemeOfAction Y G X).groupoid α :=
+    Stacks.AlgebraicGeometry.identityAction Y G X α =
+      GroupoidScheme.identityDescent (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid α :=
   rfl
 
 /-- An equivariant module for an action is a quasi-coherent module on the action groupoid
 scheme. -/
 @[simps obj_module obj_alpha map_hom]
-noncomputable def toActionGroupoidModule :
-    EquivariantModule Y G X ⥤
-      GroupoidScheme.QuasicoherentModule (groupoidSchemeOfAction Y G X).groupoid where
+noncomputable def _root_.Stacks.AlgebraicGeometry.toActionGroupoidModule :
+    Stacks.AlgebraicGeometry.EquivariantModule Y G X ⥤
+      GroupoidScheme.QuasicoherentModule (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid where
   obj M :=
     { module := M.module
       isQuasicoherent := M.isQuasicoherent
       alpha := M.alpha
-      cocycle := (successiveAction_eq_iff_successiveDescent_eq Y G X M.alpha).mp M.cocycle
+      cocycle := (Stacks.AlgebraicGeometry.successiveAction_eq_iff_successiveDescent_eq Y G X M.alpha).mp M.cocycle
       identity :=
-        (identityAction_eq_identityDescent Y G X M.alpha).symm.trans M.identity }
+        (Stacks.AlgebraicGeometry.identityAction_eq_identityDescent Y G X M.alpha).symm.trans M.identity }
   map f := { hom := f.hom, comm := f.comm }
   map_id _ := GroupoidScheme.QuasicoherentModule.Hom.ext rfl
   map_comp _ _ := GroupoidScheme.QuasicoherentModule.Hom.ext rfl
@@ -327,55 +327,55 @@ noncomputable def toActionGroupoidModule :
 /-- A quasi-coherent module on the action groupoid scheme is an equivariant module for the
 action. -/
 @[simps obj_module obj_alpha map_hom]
-noncomputable def ofActionGroupoidModule :
-    GroupoidScheme.QuasicoherentModule (groupoidSchemeOfAction Y G X).groupoid ⥤
-      EquivariantModule Y G X where
+noncomputable def _root_.Stacks.AlgebraicGeometry.ofActionGroupoidModule :
+    GroupoidScheme.QuasicoherentModule (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid ⥤
+      Stacks.AlgebraicGeometry.EquivariantModule Y G X where
   obj M :=
     { module := M.module
       isQuasicoherent := M.isQuasicoherent
       alpha := M.alpha
-      cocycle := (successiveAction_eq_iff_successiveDescent_eq Y G X M.alpha).mpr M.cocycle
-      identity := (identityAction_eq_identityDescent Y G X M.alpha).trans M.identity }
+      cocycle := (Stacks.AlgebraicGeometry.successiveAction_eq_iff_successiveDescent_eq Y G X M.alpha).mpr M.cocycle
+      identity := (Stacks.AlgebraicGeometry.identityAction_eq_identityDescent Y G X M.alpha).trans M.identity }
   map f := { hom := f.hom, comm := f.comm }
-  map_id _ := EquivariantModule.Hom.ext rfl
-  map_comp _ _ := EquivariantModule.Hom.ext rfl
+  map_id _ := Stacks.AlgebraicGeometry.EquivariantModule.Hom.ext rfl
+  map_comp _ _ := Stacks.AlgebraicGeometry.EquivariantModule.Hom.ext rfl
 
 /-- Equivariant modules for an action of a group scheme, with the cocycle read on composable
 pairs, are the same as quasi-coherent modules on the associated action groupoid scheme.  The two
 cocycle conditions are read on isomorphic presentations of the same scheme of composable pairs,
 so this is close to definitional; Stacks 03LL, starting from the cocycle on `G ×_Y G ×_Y X`, is
 `AlgebraicGeometry.equivariantQuasicoherentModuleEquivalence`. -/
-noncomputable def equivariantModuleEquivalence :
-    EquivariantModule Y G X ≌
-      GroupoidScheme.QuasicoherentModule (groupoidSchemeOfAction Y G X).groupoid :=
-  CategoryTheory.Equivalence.mk (toActionGroupoidModule Y G X) (ofActionGroupoidModule Y G X)
+noncomputable def _root_.Stacks.AlgebraicGeometry.equivariantModuleEquivalence :
+    Stacks.AlgebraicGeometry.EquivariantModule Y G X ≌
+      GroupoidScheme.QuasicoherentModule (Stacks.AlgebraicGeometry.groupoidSchemeOfAction Y G X).groupoid :=
+  CategoryTheory.Equivalence.mk (Stacks.AlgebraicGeometry.toActionGroupoidModule Y G X) (Stacks.AlgebraicGeometry.ofActionGroupoidModule Y G X)
     (NatIso.ofComponents (fun _ => Iso.refl _) fun f =>
-      EquivariantModule.Hom.ext ((Category.comp_id f.hom).trans (Category.id_comp f.hom).symm))
+      Stacks.AlgebraicGeometry.EquivariantModule.Hom.ext ((Category.comp_id f.hom).trans (Category.id_comp f.hom).symm))
     (NatIso.ofComponents (fun _ => Iso.refl _) fun f =>
       GroupoidScheme.QuasicoherentModule.Hom.ext
         ((Category.comp_id f.hom).trans (Category.id_comp f.hom).symm))
 
 /-- The functor underlying the canonical comparison is the comparison written out on objects
 and morphisms. -/
-theorem equivariantModuleEquivalence_functor :
-    (equivariantModuleEquivalence Y G X).functor = toActionGroupoidModule Y G X :=
+theorem _root_.Stacks.AlgebraicGeometry.equivariantModuleEquivalence_functor :
+    (Stacks.AlgebraicGeometry.equivariantModuleEquivalence Y G X).functor = Stacks.AlgebraicGeometry.toActionGroupoidModule Y G X :=
   rfl
 
 /-- The canonical comparison leaves the underlying quasi-coherent module unchanged. -/
-theorem equivariantModuleEquivalence_functor_obj_module (M : EquivariantModule Y G X) :
-    ((toActionGroupoidModule Y G X).obj M).module = M.module :=
+theorem _root_.Stacks.AlgebraicGeometry.equivariantModuleEquivalence_functor_obj_module (M : Stacks.AlgebraicGeometry.EquivariantModule Y G X) :
+    ((Stacks.AlgebraicGeometry.toActionGroupoidModule Y G X).obj M).module = M.module :=
   rfl
 
 /-- The canonical comparison leaves the descent morphism unchanged. -/
-theorem equivariantModuleEquivalence_functor_obj_alpha (M : EquivariantModule Y G X) :
-    ((toActionGroupoidModule Y G X).obj M).alpha = M.alpha :=
+theorem _root_.Stacks.AlgebraicGeometry.equivariantModuleEquivalence_functor_obj_alpha (M : Stacks.AlgebraicGeometry.EquivariantModule Y G X) :
+    ((Stacks.AlgebraicGeometry.toActionGroupoidModule Y G X).obj M).alpha = M.alpha :=
   rfl
 
 /-- On morphisms the canonical comparison is the identity on the underlying morphism of
 modules. -/
-theorem equivariantModuleEquivalence_functor_map_hom {M N : EquivariantModule Y G X}
+theorem _root_.Stacks.AlgebraicGeometry.equivariantModuleEquivalence_functor_map_hom {M N : Stacks.AlgebraicGeometry.EquivariantModule Y G X}
     (f : M ⟶ N) :
-    ((toActionGroupoidModule Y G X).map f).hom = f.hom :=
+    ((Stacks.AlgebraicGeometry.toActionGroupoidModule Y G X).map f).hom = f.hom :=
   rfl
 
 end AlgebraicGeometry

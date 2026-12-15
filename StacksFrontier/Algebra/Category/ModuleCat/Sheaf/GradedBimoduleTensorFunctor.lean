@@ -60,17 +60,19 @@ the shift `(M' ⊗_A N)⟨n⟩` (`SheafOfModules.GradedHomOfDegree.shiftHomEquiv
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe t z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A B : GradedAlgebra.{t, max u v z} (toRingCat J Osharp)}
+  {A B : GradedAlgebra.{t, max u v z} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (N : GradedBimodule.{t, max u v z, max u v z} A B)
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v z}]
   [HasWeakSheafify J AddCommGrpCat.{max u v z}]
@@ -79,7 +81,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The rings of sections of the sheaf of rings underlying a sheaf of commutative rings are
 commutative. -/
 local instance isMulCommutative_toRingCat_obj (U : Cᵒᵖ) :
-    IsMulCommutative ((toRingCat J Osharp).obj.obj U) :=
+    IsMulCommutative ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
   inferInstanceAs (IsMulCommutative (Osharp.obj.obj U))
 
 open GradedHomOfDegree in
@@ -87,20 +89,20 @@ open GradedHomOfDegree in
 action of `Γ(C, O)`, at the sheaf of rings `toRingCat J Osharp`. -/
 noncomputable local instance smulGlobalSectionRing
     (P Q : GradedModule.{t, max u v z, max u v z} A) (n : ℤ) :
-    SMul (Stacks.Cohomology.SiteModules.GlobalSectionRing (toRingCat J Osharp))
+    SMul (Stacks.Cohomology.SiteModules.GlobalSectionRing (CategoryTheory.Sheaf.toRingCat J Osharp))
       (GradedHomOfDegree P Q n) :=
   instSMulSubtypeForallCarrierObjOppositeRingCatObjFunctorIsSheafMemSubringGlobalSectionRing
-    (R := toRingCat J Osharp)
+    (R := CategoryTheory.Sheaf.toRingCat J Osharp)
 
 open GradedHomOfDegree in
 /-- The homogeneous homomorphisms of degree `n` between right graded `A`-modules form a
 `Γ(C, O)`-module, at the sheaf of rings `toRingCat J Osharp`. -/
 noncomputable local instance moduleGlobalSectionRing
     (P Q : GradedModule.{t, max u v z, max u v z} A) (n : ℤ) :
-    Module (Stacks.Cohomology.SiteModules.GlobalSectionRing (toRingCat J Osharp))
+    Module (Stacks.Cohomology.SiteModules.GlobalSectionRing (CategoryTheory.Sheaf.toRingCat J Osharp))
       (GradedHomOfDegree P Q n) :=
   instModuleSubtypeForallCarrierObjOppositeRingCatObjFunctorIsSheafMemSubringGlobalSectionRing
-    (R := toRingCat J Osharp)
+    (R := CategoryTheory.Sheaf.toRingCat J Osharp)
 
 /-! ### Index bookkeeping for local sections `x ⊗ y` -/
 
@@ -116,7 +118,7 @@ theorem tmul_congr_left {P : GradedModule.{t, max u v z, max u v z} A}
 
 /-- Two morphisms out of degree `n` of `M ⊗_A N` which agree on all local sections `x ⊗ y` are
 equal. -/
-theorem gradedTensorRight_piece_hom_ext {K : SheafOfModules.{max u v z} (toRingCat J Osharp)}
+theorem gradedTensorRight_piece_hom_ext {K : SheafOfModules.{max u v z} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {n : ℤ} {φ ψ : (gradedTensorRight M N).piece n ⟶ K}
     (h : ∀ (p : TensorIndex n) (X : Cᵒᵖ) (x : (M.piece p.val.1).val.obj X)
         (y : (N.toLeftGradedModule.piece p.val.2).val.obj X),
@@ -162,7 +164,7 @@ theorem gradedTensorRightHomOfDegree_tmul (f : GradedHomOfDegree M M' n) (k j : 
         (tmul M N.toLeftGradedModule k p X x y) =
       tmul M' N.toLeftGradedModule j ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X
         ((f.app p.val.1 (p.val.1 + n) rfl).val.app X x) y := by
-  change homSections (degCastHom (gradedTensorRight M' N).piece hkj) X
+  change Root.SheafOfModules.homSections (degCastHom (gradedTensorRight M' N).piece hkj) X
       (((homOfDegreeBalancedRight N f).descRight.app k).val.app X
         (tmul M N.toLeftGradedModule k p X x y)) = _
   rw [homSections_degCastHom, BalancedRight.descRight_tmul]
@@ -214,7 +216,7 @@ theorem gradedTensorRightHomOfDegree_add (f f' : GradedHomOfDegree M M' n) :
 /-- `- ⊗_A N` is linear over the global sections `Γ(C, O)` on homogeneous homomorphisms of
 degree `n`. -/
 theorem gradedTensorRightHomOfDegree_smul
-    (c : Stacks.Cohomology.SiteModules.GlobalSectionRing (toRingCat J Osharp))
+    (c : Stacks.Cohomology.SiteModules.GlobalSectionRing (CategoryTheory.Sheaf.toRingCat J Osharp))
     (f : GradedHomOfDegree M M' n) :
     gradedTensorRightHomOfDegree N (c • f) = c • gradedTensorRightHomOfDegree N f := by
   refine GradedHomOfDegree.ext fun i j hij => ?_
@@ -239,7 +241,7 @@ compatibility with composition is
 noncomputable def gradedTensorRightHomOfDegreeLinear
     (M M' : GradedModule.{t, max u v z, max u v z} A) (n : ℤ) :
     GradedHomOfDegree M M' n →ₗ[Stacks.Cohomology.SiteModules.GlobalSectionRing
-        (toRingCat J Osharp)]
+        (CategoryTheory.Sheaf.toRingCat J Osharp)]
       GradedHomOfDegree (gradedTensorRight M N) (gradedTensorRight M' N) n where
   toFun := gradedTensorRightHomOfDegree N
   map_add' := gradedTensorRightHomOfDegree_add N
@@ -263,3 +265,4 @@ theorem gradedTensorRightHomOfDegree_ofHom (h : M ⟶ M') :
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

@@ -125,16 +125,18 @@ nose — this is why Mathlib defines `CategoryTheory.ObjectProperty.liftCompιIs
 * [Stacks Project, Tag 0D7W](https://stacks.math.columbia.edu/tag/0D7W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.CompareTopologies
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -158,7 +160,7 @@ abbrev etaleTopologyLeFppf :
 two agree on the nose. -/
 theorem fppfToEtaleModules_eq_pushforward :
     fppfToEtaleModules B S hS 𝒳 =
-      pushforward (etaleTopologyLeFppf B S hS 𝒳)
+      Cohomology.CompareTopologies.pushforward (etaleTopologyLeFppf B S hS 𝒳)
         (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids .fppf) :=
   rfl
@@ -211,7 +213,7 @@ Stacks 07B8.**  It is fppf sheafification of the underlying presheaf of modules,
 adjoint of the restriction `AlgebraicGeometry.Stack.fppfToEtaleModules`; as such it is the
 instance for `𝒳` of the `ε^*` of **Stacks 07A8**. -/
 def epsilonPullback : etaleModules B S hS 𝒳 ⥤ fppfModules B S hS 𝒳 :=
-  pullback (etaleTopologyLeFppf B S hS 𝒳)
+  Cohomology.CompareTopologies.pullback (etaleTopologyLeFppf B S hS 𝒳)
     (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)
 
 /-- `ε^* ⊣ ε_*`. -/
@@ -343,7 +345,7 @@ def epsilonPullbackDerivedHomologyIso (n : ℤ) :
     epsilonPullbackDerived B S hS 𝒳 ⋙
         DerivedCategory.homologyFunctor (fppfModules B S hS 𝒳) n ≅
       DerivedCategory.homologyFunctor (etaleModules B S hS 𝒳) n ⋙ epsilonPullback B S hS 𝒳 :=
-  (epsilonPullback B S hS 𝒳).mapDerivedCategoryHomologyIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (epsilonPullback B S hS 𝒳) n)
 
 /-- If `ε^*` carries `P` into `Q` on modules, it carries the cohomologically `P` complexes into the
 cohomologically `Q` ones. -/
@@ -559,3 +561,4 @@ end Derived
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

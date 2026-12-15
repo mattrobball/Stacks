@@ -97,7 +97,7 @@ namespace AlgebraicGeometry
 /-- **In a cartesian square whose two vertical maps are open immersions, the image of one is the
 preimage of the image of the other.** This is the `W = ⊤` case of
 `AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback`. -/
-theorem IsOpenImmersion.opensRange_eq_preimage_opensRange {X Y U V : Scheme.{u}} {g : X ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.IsOpenImmersion.opensRange_eq_preimage_opensRange {X Y U V : Scheme.{u}} {g : X ⟶ Y}
     {g' : U ⟶ V} {iU : U ⟶ X} {iV : V ⟶ Y} [IsOpenImmersion iU] [IsOpenImmersion iV]
     (H : IsPullback g' iU iV g) : iU.opensRange = g ⁻¹ᵁ iV.opensRange := by
   simpa using IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H ⊤
@@ -111,13 +111,13 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
 /-- **The chart base-change square commutes.** On the chart of a homogeneous `s`, the comparison
 `Spec (Away ℬ (f s)) ⟶ Spec (Away 𝒜 s)` is a morphism over `Spec (ℬ 0) ⟶ Spec (𝒜 0)`. This is
 `AlgebraicGeometry.Proj.awayMap_comp_fromZeroRingHom` read through `Spec`. -/
-theorem SpecMap_awayMap_fromZeroRingHom (f : 𝒜 →+*ᵍ ℬ) (s : A) :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.SpecMap_awayMap_fromZeroRingHom (f : 𝒜 →+*ᵍ ℬ) (s : A) :
     Spec.map (CommRingCat.ofHom (Away.map f s)) ≫
         Spec.map (CommRingCat.ofHom (fromZeroRingHom 𝒜 (Submonoid.powers s))) =
       Spec.map (CommRingCat.ofHom (fromZeroRingHom ℬ (Submonoid.powers (f s)))) ≫
         Spec.map (CommRingCat.ofHom f.gradedZeroRingHom) := by
   rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
-    awayMap_comp_fromZeroRingHom]
+    Stacks.AlgebraicGeometry.Proj.awayMap_comp_fromZeroRingHom]
 
 end Proj
 
@@ -125,7 +125,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Proj
 
-open AlgebraicGeometry AlgebraicGeometry.Proj
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
@@ -168,7 +168,7 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
 
 /-- Under the chart hypothesis, the comparison of charts is an open immersion: it is the base
 change of `Spec (ℬ 0) ⟶ Spec (𝒜 0)`. -/
-theorem isOpenImmersion_SpecMap_awayMap
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isOpenImmersion_SpecMap_awayMap
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom))]
     (H : IsBaseChangeOnCharts f) {i : ℕ} (hi : 0 < i) (s : A) (hs : s ∈ 𝒜 i) :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (Away.map f s))) :=
@@ -176,7 +176,7 @@ theorem isOpenImmersion_SpecMap_awayMap
 
 /-- A morphism property respecting isomorphisms holds for `pullback.snd` as soon as it holds for
 the second projection of any pullback square on the same cospan. -/
-private theorem prop_pullback_snd_of_isPullback {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
+private theorem _root_.Stacks.AlgebraicGeometry.Proj.prop_pullback_snd_of_isPullback {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
     {X Y Z T : Scheme.{u}} {f : X ⟶ Z} {g : Y ⟶ Z} {fst : T ⟶ X} {snd : T ⟶ Y}
     (h : IsPullback fst snd f g) [HasPullback f g] (H : P snd) : P (pullback.snd f g) := by
   rwa [← h.isoPullback_hom_snd, P.cancel_left_of_respectsIso] at H
@@ -185,39 +185,39 @@ private theorem prop_pullback_snd_of_isPullback {P : MorphismProperty Scheme.{u}
 the standard affine charts `Spec (Away 𝒜 s)` cover `Proj 𝒜`, and over each of them `Proj.map f`
 is the chart comparison `Spec (Away ℬ (f s)) ⟶ Spec (Away 𝒜 s)` by
 `AlgebraicGeometry.Proj.isPullback_awayι_map`. -/
-theorem isOpenImmersion_map (hf : ℬ₊ ≤ 𝒜₊.map f)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isOpenImmersion_map (hf : ℬ₊ ≤ 𝒜₊.map f)
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom))]
     (H : IsBaseChangeOnCharts f) : IsOpenImmersion (Proj.map f hf) := by
   refine IsZariskiLocalAtTarget.of_openCover (affineOpenCover 𝒜).openCover ?_
   rintro ⟨i, a⟩
-  have hsq := (isPullback_awayι_map f hf i.property (a : A) a.property).flip
+  have hsq := (Stacks.AlgebraicGeometry.Proj.isPullback_awayι_map f hf i.property (a : A) a.property).flip
   change IsOpenImmersion (pullback.snd (Proj.map f hf) (awayι 𝒜 (a : A) a.property i.property))
-  exact prop_pullback_snd_of_isPullback (P := @IsOpenImmersion) hsq
-    (isOpenImmersion_SpecMap_awayMap H i.property (a : A) a.property)
+  exact Stacks.AlgebraicGeometry.Proj.prop_pullback_snd_of_isPullback (P := @IsOpenImmersion) hsq
+    (Stacks.AlgebraicGeometry.Proj.isOpenImmersion_SpecMap_awayMap H i.property (a : A) a.property)
 
 /-- The part of the image of `Proj.map f` visible in the standard affine chart of a homogeneous
 `s` is the image of the chart comparison. This is unconditional once `Proj.map f` is known to be
 an open immersion. -/
-theorem awayι_preimage_opensRange_map (hf : ℬ₊ ≤ 𝒜₊.map f) [IsOpenImmersion (Proj.map f hf)]
+theorem _root_.Stacks.AlgebraicGeometry.Proj.awayι_preimage_opensRange_map (hf : ℬ₊ ≤ 𝒜₊.map f) [IsOpenImmersion (Proj.map f hf)]
     {i : ℕ} (hi : 0 < i) (s : A) (hs : s ∈ 𝒜 i)
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom (Away.map f s)))] :
     awayι 𝒜 s hs hi ⁻¹ᵁ (Proj.map f hf).opensRange =
       (Spec.map (CommRingCat.ofHom (Away.map f s))).opensRange :=
-  (IsOpenImmersion.opensRange_eq_preimage_opensRange
-    (isPullback_awayι_map f hf hi s hs).flip).symm
+  (Stacks.AlgebraicGeometry.IsOpenImmersion.opensRange_eq_preimage_opensRange
+    (Stacks.AlgebraicGeometry.Proj.isPullback_awayι_map f hf hi s hs).flip).symm
 
 /-- **The image of `Proj.map f` is the part of `Proj 𝒜` over the image of
 `Spec (ℬ 0) ⟶ Spec (𝒜 0)`.** Both sides are opens of `Proj 𝒜`, so they may be compared on the
 standard affine charts, where the statement is the chart hypothesis. -/
-theorem opensRange_map (hf : ℬ₊ ≤ 𝒜₊.map f)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.opensRange_map (hf : ℬ₊ ≤ 𝒜₊.map f)
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom))]
     [IsOpenImmersion (Proj.map f hf)] (H : IsBaseChangeOnCharts f) :
     (Proj.map f hf).opensRange =
       toSpecZero 𝒜 ⁻¹ᵁ (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom)).opensRange := by
-  refine opens_eq_of_awayι_preimage_eq 𝒜 fun hi s hs ↦ ?_
-  have := isOpenImmersion_SpecMap_awayMap H hi s hs
-  rw [awayι_preimage_opensRange_map hf hi s hs,
-    IsOpenImmersion.opensRange_eq_preimage_opensRange (H hi s hs).flip,
+  refine Stacks.AlgebraicGeometry.Proj.opens_eq_of_awayι_preimage_eq 𝒜 fun hi s hs ↦ ?_
+  have := Stacks.AlgebraicGeometry.Proj.isOpenImmersion_SpecMap_awayMap H hi s hs
+  rw [Stacks.AlgebraicGeometry.Proj.awayι_preimage_opensRange_map hf hi s hs,
+    Stacks.AlgebraicGeometry.IsOpenImmersion.opensRange_eq_preimage_opensRange (H hi s hs).flip,
     ← Scheme.Hom.comp_preimage, awayι_toSpecZero]
 
 /-- **The cartesian square of Stacks tag 01N2.** If the chart squares are cartesian, then
@@ -238,11 +238,11 @@ over the chart of a homogeneous `s`, the part of `Proj ℬ` lying over it is `Sp
 by `AlgebraicGeometry.Proj.isPullback_awayι_map`, the corresponding piece of the fibre product is
 `Spec (Away 𝒜 s) ×_{Spec (𝒜 0)} Spec (ℬ 0)`, and the chart hypothesis says exactly that the
 comparison between them is an isomorphism. -/
-theorem isPullback_toSpecZero_map (hf : ℬ₊ ≤ 𝒜₊.map f) (H : IsBaseChangeOnCharts f) :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isPullback_toSpecZero_map (hf : ℬ₊ ≤ 𝒜₊.map f) (H : IsBaseChangeOnCharts f) :
     IsPullback (toSpecZero ℬ) (Proj.map f hf)
       (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom)) (toSpecZero 𝒜) := by
   have comm : toSpecZero ℬ ≫ Spec.map (CommRingCat.ofHom f.gradedZeroRingHom) =
-      Proj.map f hf ≫ toSpecZero 𝒜 := (map_toSpecZero f hf).symm
+      Proj.map f hf ≫ toSpecZero 𝒜 := (Stacks.AlgebraicGeometry.Proj.map_toSpecZero f hf).symm
   have HQ := IsPullback.of_hasPullback
     (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom)) (toSpecZero 𝒜)
   set c := pullback.lift (toSpecZero ℬ) (Proj.map f hf) comm with hcdef
@@ -260,7 +260,7 @@ theorem isPullback_toSpecZero_map (hf : ℬ₊ ≤ 𝒜₊.map f) (H : IsBaseCha
       (pullback.snd c (pullback.fst (pullback.snd
         (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom)) (toSpecZero 𝒜))
         (awayι 𝒜 (a : A) a.property i.property)))
-    have S2 := (isPullback_awayι_map f hf i.property (a : A) a.property).flip
+    have S2 := (Stacks.AlgebraicGeometry.Proj.isPullback_awayι_map f hf i.property (a : A) a.property).flip
     have B := IsPullback.of_hasPullback (pullback.snd
       (Spec.map (CommRingCat.ofHom f.gradedZeroRingHom)) (toSpecZero 𝒜))
       (awayι 𝒜 (a : A) a.property i.property)
@@ -313,7 +313,7 @@ theorem isPullback_toSpecZero_map (hf : ℬ₊ ≤ 𝒜₊.map f) (H : IsBaseCha
           exact awayι_toSpecZero ℬ (f (a : A)) (map_mem f a.property) i.property
       rw [he]
       infer_instance
-    exact prop_pullback_snd_of_isPullback (P := MorphismProperty.isomorphisms Scheme) T hγiso
+    exact Stacks.AlgebraicGeometry.Proj.prop_pullback_snd_of_isPullback (P := MorphismProperty.isomorphisms Scheme) T hγiso
   exact IsPullback.of_iso_pullback ⟨comm⟩ (asIso c) hcfst hcsnd
 
 end AlgebraicGeometry.Proj

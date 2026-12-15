@@ -860,7 +860,7 @@ algebra is a ring map, and `A ≅ A_λ ⊗_{R_λ} R` is `IsPushout`, so no tenso
 constructed. Items (2) and (3) are transposed along that pushout, which is Mathlib's spelling
 and drops the source's finite presentation of `B_λ`; item (3) needs `A_λ` of finite type only.
 See the module docstring."]
-public theorem exists_isPushout_and_exists_eq_comp_and_exists_comp_eq_of_isColimit
+public theorem _root_.Stacks.CommRingCat.exists_isPushout_and_exists_eq_comp_and_exists_comp_eq_of_isColimit
     {J : Type v} [Category.{w} J] [IsFiltered J] {F : J ⥤ CommRingCat.{u}} {c : Cocone F}
     (hc : IsColimit c) [PreservesColimit F (forget CommRingCat.{u})] :
     (∀ (A : CommRingCat.{u}) (f : c.pt ⟶ A), f.hom.FinitePresentation →

@@ -63,9 +63,10 @@ homomorphisms out of `R`, of which there is only one (`AlgHom.subsingleton_id`).
   and its derived functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -179,3 +180,4 @@ def degreeZeroBaseChangeEquivalence :
 end DifferentialGradedModule
 
 end
+end Stacks

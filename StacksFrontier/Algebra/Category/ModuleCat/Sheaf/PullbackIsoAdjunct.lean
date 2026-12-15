@@ -23,13 +23,15 @@ adjunction; the two answers agree.
   `SheafOfModules.pullbackIso` is the transpose across the sheaf-level adjunction.**
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v v₁ v₂ u₁ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -39,7 +41,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [(SheafOfModules.pushforward.{v} φ).IsRightAdjoint]
   [HasWeakSheafify K AddCommGrpCat.{v}] [K.WEqualsLocallyBijective AddCommGrpCat.{v}]
 
-omit [(pushforward φ).IsRightAdjoint] in
+omit [(_root_.SheafOfModules.pushforward φ).IsRightAdjoint] in
 /-- **The transpose across `SheafOfModules.PullbackConstruction.adjunction`, read on underlying
 presheaves of modules.** It is the transpose across the sheafification adjunction followed by the
 transpose across the presheaf-level pullback--pushforward adjunction. -/
@@ -72,8 +74,9 @@ public theorem homEquiv_sheafificationAdjunction_unit_comp_pullbackIso_inv_app
   rw [← Adjunction.homEquiv_unit,
     ← forget_map_homEquiv_pullbackConstruction_adjunction φ X G]
   exact congrArg (SheafOfModules.forget S).map
-    (Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ X ν)
+    (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ X ν)
 
 end SheafOfModules
 
 end
+end Stacks

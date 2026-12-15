@@ -408,7 +408,7 @@ only if the canonical map `K ⊗_k Ω_{k/𝐙} → Ω_{K/𝐙}` is injective. -/
 source's `𝐅_p`, and the characteristic hypothesis is dropped: both conditions hold outright in
 characteristic zero, and the consumers (Lemmas 031Y, 0321 and Proposition 0322) are stated for all
 characteristics. See the module docstring.", ega "0 20.6.3"]
-public theorem Algebra.isTranscendentalSeparable_iff_injective_mapBaseChange (k K : Type*) [Field k]
+public theorem _root_.Stacks.Algebra.isTranscendentalSeparable_iff_injective_mapBaseChange (k K : Type*) [Field k]
     [Field K] [Algebra k K] :
     Algebra.IsTranscendentalSeparable k K ↔
       Function.Injective (KaehlerDifferential.mapBaseChange ℤ k K) :=

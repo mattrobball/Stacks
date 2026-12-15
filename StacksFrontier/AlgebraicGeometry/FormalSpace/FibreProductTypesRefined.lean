@@ -35,15 +35,17 @@ statement here strengthens the unprimed declaration of the same name in
   `isLocallyWeaklyAdic_pullback'`, `isLocallyAdicStar_pullback'`,
   `isLocallyNoetherian_pullback'`: the five clauses of Stacks 0GBB.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AKX, condition (2) implies condition (1)**, for a property `P` of fppf sheaves:
 if a formal algebraic space has an atlas as in Definition 0AIM all of whose members satisfy
@@ -73,7 +75,7 @@ theorem hasAffineEtaleAtlasWithProperty_pullback' (P : FppfSheaf B S hS → Prop
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas' B S hS P)
     (hPaff : AffineChartFibreProductStable B S hS P)
     (hcover : HasChartPullbackCover B S hS f g) :
-    HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P := by
+    HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, J, V, v, hVaff, hVet, hVsurj⟩ := id hY
@@ -84,7 +86,7 @@ theorem hasAffineEtaleAtlasWithProperty_pullback' (P : FppfSheaf B S hS → Prop
     (isFormalAlgebraicSpace_pullback_chart_of_isFormalAlgebraicSpace B S hS (v j) g hY
       (hVaff j) hZ).2
   refine ⟨Σ j, I j × K j,
-    fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+    fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     fun p ↦ ?_, fun p ↦ ?_, ?_, fun p ↦ ?_⟩
@@ -98,7 +100,7 @@ theorem hasAffineEtaleAtlasWithProperty_pullback' (P : FppfSheaf B S hS → Prop
       fun j ↦ ⟨hWaff j, hWet j, hWsurj j⟩
   · have key : ∀ {T : FppfSheaf B S hS} (h : T ⟶ Y), IsFormalAlgebraicSpace B S hS T →
         HasAffineEtaleAtlasWithProperty B S hS T P → ∀ {U : FppfSheaf B S hS}
-        (c : U ⟶ pullback (v p.1) h), IsAffineFormalAlgebraicSpace B S hS U →
+        (c : U ⟶ Limits.pullback (v p.1) h), IsAffineFormalAlgebraicSpace B S hS U →
         IsRepresentableEtale B S hS c → P U := fun {_} h hT hat {_} c hU hc ↦
       h0AKX _ hT hat _ (c ≫ pullback.snd (v p.1) h) hU
         (IsRepresentableEtale.comp B S hS hc
@@ -117,8 +119,8 @@ private theorem isFormalAlgebraicSpace_and_atlas_pullback (P : FppfSheaf B S hS 
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas' B S hS P)
     (hPaff : AffineChartFibreProductStable B S hS P)
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsFormalAlgebraicSpace B S hS (pullback f g) ∧
-      HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback f g) ∧
+      HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P :=
   ⟨isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS f g hY hX.1 hZ.1,
     hasAffineEtaleAtlasWithProperty_pullback' B S hS P f g hX.1 hY hZ.1 hX.2 hZ.2 h0AKX hPaff
       hcover⟩
@@ -135,7 +137,7 @@ theorem isLocallyCountablyIndexed_pullback' {X Y Z : FppfSheaf B S hS} (f : X �
     (hZ : IsLocallyCountablyIndexed B S hS Z)
     (hPaff : AffineChartFibreProductStable B S hS (IsCountablyIndexed B S hS))
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) :=
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) :=
   isFormalAlgebraicSpace_and_atlas_pullback B S hS (IsCountablyIndexed B S hS) f g hX hY hZ
     (fun T hT hatlas U a hU ha ↦
       isCountablyIndexed_of_isRepresentableEtale_of_isLocallyCountablyIndexed B S hS T
@@ -154,7 +156,7 @@ theorem isLocallyCountablyIndexedAndClassical_pullback' {X Y Z : FppfSheaf B S h
     (hPaff : AffineChartFibreProductStable B S hS
       fun T ↦ IsCountablyIndexed B S hS T ∧ IsClassical B S hS T)
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsLocallyCountablyIndexedAndClassical B S hS (pullback f g) :=
+    IsLocallyCountablyIndexedAndClassical B S hS (Limits.pullback f g) :=
   isFormalAlgebraicSpace_and_atlas_pullback B S hS
     (fun T ↦ IsCountablyIndexed B S hS T ∧ IsClassical B S hS T) f g hX hY hZ h0AKX hPaff hcover
 
@@ -167,7 +169,7 @@ theorem isLocallyWeaklyAdic_pullback' {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas' B S hS (IsWeaklyAdic B S hS))
     (hPaff : AffineChartFibreProductStable B S hS (IsWeaklyAdic B S hS))
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsLocallyWeaklyAdic B S hS (pullback f g) :=
+    IsLocallyWeaklyAdic B S hS (Limits.pullback f g) :=
   isFormalAlgebraicSpace_and_atlas_pullback B S hS _ f g hX hY hZ h0AKX hPaff hcover
 
 /-- **Stacks 0GBB, clause (4).** If `X` and `Z` are locally adic\*, then so is `X ×_Y Z`. The
@@ -179,7 +181,7 @@ theorem isLocallyAdicStar_pullback' {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g 
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas' B S hS (IsAdicStar B S hS))
     (hPaff : AffineChartFibreProductStable B S hS (IsAdicStar B S hS))
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsLocallyAdicStar B S hS (pullback f g) :=
+    IsLocallyAdicStar B S hS (Limits.pullback f g) :=
   isFormalAlgebraicSpace_and_atlas_pullback B S hS _ f g hX hY hZ h0AKX hPaff hcover
 
 /-- **Stacks 0GBB, clause (5).** If `X` and `Z` are locally Noetherian and `X_red ⟶ Y_red` is
@@ -194,10 +196,11 @@ theorem isLocallyNoetherian_pullback' {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (
     (hPaff : HasLocallyOfFiniteTypeReduction B S hS f →
       AffineChartFibreProductStable B S hS (IsNoetherian B S hS))
     (hcover : HasChartPullbackCover B S hS f g) :
-    IsLocallyNoetherian B S hS (pullback f g) :=
+    IsLocallyNoetherian B S hS (Limits.pullback f g) :=
   isFormalAlgebraicSpace_and_atlas_pullback B S hS (IsNoetherian B S hS) f g hX hY hZ h0AKX
     (hPaff hfin) hcover
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

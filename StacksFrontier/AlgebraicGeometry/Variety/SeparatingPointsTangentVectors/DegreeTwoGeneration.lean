@@ -82,24 +82,26 @@ morphism, its twist isomorphism and its completeness hypothesis.
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Ample (IsInvertibleModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Nonvanishing at a point and vanishing along the residue-field point -/
 
 /-- **The local ring of the spectrum of a field has zero maximal ideal**, being the field. -/
-theorem maximalIdeal_stalk_eq_bot_of_field (K : Type u) [Field K] (z : Spec (.of K)) :
-    IsLocalRing.maximalIdeal ((Spec (.of K)).presheaf.stalk z) = ⊥ := by
-  let e : (Spec (.of K)).presheaf.stalk z ≅ CommRingCat.of K :=
-    (Spec (.of K)).presheaf.stalkCongr
+theorem maximalIdeal_stalk_eq_bot_of_field (K : Type u) [Field K] (z : AlgebraicGeometry.Spec (.of K)) :
+    IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk z) = ⊥ := by
+  let e : (AlgebraicGeometry.Spec (.of K)).presheaf.stalk z ≅ CommRingCat.of K :=
+    (AlgebraicGeometry.Spec (.of K)).presheaf.stalkCongr
       (by rw [show z = IsLocalRing.closedPoint K from Subsingleton.elim _ _]; rfl) ≪≫
-      stalkClosedPointIso (.of K)
+      AlgebraicGeometry.stalkClosedPointIso (.of K)
   exact (Ideal.map_eq_bot_iff_of_injective (ConcreteCategory.bijective_of_isIso e.hom).1).mp
     ((IsLocalRing.map_maximalIdeal_of_surjective e.hom.hom
       (ConcreteCategory.bijective_of_isIso e.hom).2).trans IsLocalRing.maximalIdeal_eq_bot)
@@ -108,15 +110,15 @@ theorem maximalIdeal_stalk_eq_bot_of_field (K : Type u) [Field K] (z : Spec (.of
 local ring is the field, so `𝔪 · M` is the zero submodule, and the germ of a nonzero global
 section on a one-point space is nonzero. -/
 theorem mem_nonvanishingLocus_of_ne_zero_of_field (K : Type u) [Field K]
-    (M : (Spec (.of K)).Modules) (t : Γ(M, ⊤)) (ht : t ≠ 0) (z : Spec (.of K)) :
+    (M : (AlgebraicGeometry.Spec (.of K)).Modules) (t : Γ(M, ⊤)) (ht : t ≠ 0) (z : AlgebraicGeometry.Spec (.of K)) :
     z ∈ Stacks.Ample.nonvanishingLocus M t := by
   have hbot : Stacks.ModuleStalk.maximalSmul M z = ⊥ := by
-    change IsLocalRing.maximalIdeal ((Spec (.of K)).presheaf.stalk z) • (⊤ : Submodule _ _) = ⊥
+    change IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk z) • (⊤ : Submodule _ _) = ⊥
     rw [maximalIdeal_stalk_eq_bot_of_field, Submodule.bot_smul]
   intro hmem
   rw [hbot, Submodule.mem_bot] at hmem
   refine ht ?_
-  let F : TopCat.Sheaf AddCommGrpCat.{u} (Spec (.of K)) := ⟨M.presheaf, M.isSheaf⟩
+  let F : TopCat.Sheaf AddCommGrpCat.{u} (AlgebraicGeometry.Spec (.of K)) := ⟨M.presheaf, M.isSheaf⟩
   refine TopCat.Presheaf.section_ext F ⊤ t 0 fun y _ => ?_
   rw [Subsingleton.elim y z, map_zero]
   exact hmem
@@ -126,11 +128,11 @@ means that the pullback of the section to `Spec κ(x)` is zero; the nonvanishing
 pullback is the preimage of the nonvanishing locus by [Stacks, Tag
 0H78](https://stacks.math.columbia.edu/tag/0H78), and over a field a nonzero section is
 nonvanishing. -/
-theorem mem_nonvanishingLocus_of_not_vanishesAlong {X : Scheme.{u}} (L : X.Modules) (x : X)
+theorem mem_nonvanishingLocus_of_not_vanishesAlong {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) (x : X)
     (s : Γ(L, ⊤)) (hs : ¬ VanishesAlong (X.fromSpecResidueField x) s) :
     x ∈ Stacks.Ample.nonvanishingLocus L s := by
   have hz := mem_nonvanishingLocus_of_ne_zero_of_field (X.residueField x)
-    ((Scheme.Modules.pullback (X.fromSpecResidueField x)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecResidueField x)).obj L)
     (Stacks.NonvanishingPullback.pullbackGlobalSection (X.fromSpecResidueField x) L s) hs
     (IsLocalRing.closedPoint (X.residueField x))
   have h := (Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff
@@ -145,7 +147,7 @@ theorem mem_nonvanishingLocus_of_not_vanishesAlong {X : Scheme.{u}} (L : X.Modul
 /-- **A family of global sections of an invertible module, one of which is nonvanishing at every
 point, generates the stalks.** At a point where `tᵢ` does not vanish its germ already spans the
 stalk, by Nakayama at a rank-one stalk. -/
-theorem generatesStalks_of_forall_exists_mem_nonvanishingLocus {X : Scheme.{u}} (M : X.Modules)
+theorem generatesStalks_of_forall_exists_mem_nonvanishingLocus {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [IsInvertibleModule X M] {ι : Type u} (t : ι → Γ(M, ⊤))
     (h : ∀ x : X, ∃ i, x ∈ Stacks.Ample.nonvanishingLocus M (t i)) :
     Stacks.ProjectiveFromSections.GeneratesStalks t :=
@@ -155,7 +157,7 @@ theorem generatesStalks_of_forall_exists_mem_nonvanishingLocus {X : Scheme.{u}} 
 /-- **On a one-point scheme an invertible module has a global section nonvanishing at that
 point.** Some element of the stalk avoids `𝔪 · M`, every stalk element is the germ of a section
 over an open neighbourhood, and the only open neighbourhood is the whole space. -/
-theorem exists_mem_nonvanishingLocus_of_subsingleton {X : Scheme.{u}} [Subsingleton X]
+theorem exists_mem_nonvanishingLocus_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}} [Subsingleton X]
     (M : X.Modules) [IsInvertibleModule X M] (x : X) :
     ∃ s : Γ(M, ⊤), x ∈ Stacks.Ample.nonvanishingLocus M s := by
   obtain ⟨w, hw⟩ := Stacks.SectionProduct.exists_notMem_maximalSmul M x
@@ -168,7 +170,7 @@ theorem exists_mem_nonvanishingLocus_of_subsingleton {X : Scheme.{u}} [Subsingle
 /-- A scheme which is not a single point has, beside any given closed point, another one: the
 closed points are dense, so they cannot all equal one of them unless the space is a
 subsingleton. -/
-theorem exists_isClosed_singleton_ne {X : Scheme.{u}} [JacobsonSpace X] (hX : ¬ Subsingleton X)
+theorem exists_isClosed_singleton_ne {X : AlgebraicGeometry.Scheme.{u}} [JacobsonSpace X] (hX : ¬ Subsingleton X)
     (y : X) (hy : IsClosed ({y} : Set X)) :
     ∃ x : X, IsClosed ({x} : Set X) ∧ x ≠ y := by
   by_contra! h
@@ -178,19 +180,19 @@ theorem exists_isClosed_singleton_ne {X : Scheme.{u}} [JacobsonSpace X] (hX : ¬
     exact closure_minimal hc hy
   exact hX ⟨fun a b => (hu (Set.mem_univ a)).trans (hu (Set.mem_univ b)).symm⟩
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **At a closed point some global section of `ℒ` is nonvanishing.** If `X` has another closed
 point, the degree-two hypothesis separates the two and the separating section does not vanish at
 the second; and if it has not, `X` is a single point and an invertible module there has a
 nonvanishing global section outright. -/
-theorem exists_mem_nonvanishingLocus_of_isClosed (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem exists_mem_nonvanishingLocus_of_isClosed (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (L : X.Modules) [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L)
     (x : X) (hx : IsClosed ({x} : Set X)) :
     ∃ s : Γ(L, ⊤), x ∈ Stacks.Ample.nonvanishingLocus L s := by
   by_cases hsub : Subsingleton X
   · exact exists_mem_nonvanishingLocus_of_subsingleton L x
-  · let : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
+  · let : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace p
     obtain ⟨y, hy, hyx⟩ := exists_isClosed_singleton_ne hsub x hx
     obtain ⟨s, -, hns⟩ := separatesClosedPoints_of_surjectsOnDegreeTwo p hsurj
       (hasDegreeTwoPointPairs p L) (ψ := id) Function.surjective_id y x hy hx hyx
@@ -203,10 +205,10 @@ being dense in every closed subset of a scheme locally of finite type over a fie
 This is the step of [Stacks, Tag 0E8T](https://stacks.math.columbia.edu/tag/0E8T) which cannot be
 routed through separation of closed points alone: on a scheme with a single closed point
 separation is vacuous and generation can fail, so the hypothesis is consumed directly. -/
-theorem generatesStalks_id_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem generatesStalks_id_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (L : X.Modules) [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) :
     Stacks.ProjectiveFromSections.GeneratesStalks (id : Γ(L, ⊤) → Γ(L, ⊤)) := by
-  let : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
+  let : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace p
   refine generatesStalks_of_forall_exists_mem_nonvanishingLocus L id fun z => ?_
   by_contra hz
   push Not at hz
@@ -228,7 +230,7 @@ theorem generatesStalks_id_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.of k)) [IsPr
 
 /-- **At every point some global section of `ℒ` is nonvanishing**, the degree-two hypothesis
 holding. This is `AlgebraicGeometry.generatesStalks_id_of_surjectsOnDegreeTwo` read pointwise. -/
-theorem exists_mem_nonvanishingLocus_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem exists_mem_nonvanishingLocus_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (L : X.Modules) [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) (z : X) :
     ∃ s : Γ(L, ⊤), z ∈ Stacks.Ample.nonvanishingLocus L s :=
   Stacks.ProjectiveFromSections.exists_mem_nvCover_of_generatesStalks _
@@ -239,11 +241,11 @@ complete linear system cover `X`, which is quasi-compact over the field, so fini
 them do; the family is indexed by `Fin (n + 1)` with the zero section in the last slot, which is
 the shape the morphism to `ℙⁿ` of [Stacks, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 consumes. -/
-theorem exists_fin_generatesStalks_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem exists_fin_generatesStalks_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (L : X.Modules) [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) :
     ∃ (n : ℕ) (t : Fin (n + 1) → Γ(L, ⊤)), Stacks.ProjectiveFromSections.GeneratesStalks t := by
   classical
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
   have hcov : (Set.univ : Set X) ⊆
       ⋃ s : Γ(L, ⊤), (Stacks.NonvanishingOpen.nonvanishingOpen X L s : Set X) := by
     intro z _
@@ -272,17 +274,17 @@ homogeneous coordinate to the `i`-th section.
 The twist is pulled back along the morphism to the integral model underlying `φ`, which is the
 shape `Stacks.TwistPullbackPinned.exists_hom_over_and_iso_pullback_twistingSheafAtUniverse`
 provides. -/
-theorem exists_hom_projectiveSpaceOver_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem exists_hom_projectiveSpaceOver_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (L : X.Modules) [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) :
-    ∃ (n : ℕ) (φ : X ⟶ projectiveSpaceOver n (Spec (.of k)))
+    ∃ (n : ℕ) (φ : X ⟶ projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)))
       (t : Fin (n + 1) → Γ(L, ⊤)),
-      φ ≫ Limits.pullback.fst (Limits.terminal.from (Spec (.of k)))
+      φ ≫ Limits.pullback.fst (Limits.terminal.from (AlgebraicGeometry.Spec (.of k)))
           (Limits.terminal.from (projectiveSpaceAtUniverse.{u} n)) = p ∧
-      ∃ α : (Scheme.Modules.pullback (φ ≫
-          projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))).obj
+      ∃ α : (AlgebraicGeometry.Scheme.Modules.pullback (φ ≫
+          projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k)))).obj
             (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} n) ⟶ L,
         IsIso α ∧ ∀ i, α.app ⊤ (Stacks.TwistPullbackPinned.pullbackCoordSection.{u}
-          (φ ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) i) = t i := by
+          (φ ≫ projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k))) i) = t i := by
   obtain ⟨n, t, ht⟩ := exists_fin_generatesStalks_of_surjectsOnDegreeTwo p L hsurj
   obtain ⟨φ, hφ, α, hiso, hα⟩ :=
     Stacks.TwistPullbackPinned.exists_hom_over_and_iso_pullback_twistingSheafAtUniverse t ht p
@@ -291,3 +293,4 @@ theorem exists_hom_projectiveSpaceOver_of_surjectsOnDegreeTwo (p : X ⟶ Spec (.
 end AlgebraicGeometry
 
 end
+end Stacks

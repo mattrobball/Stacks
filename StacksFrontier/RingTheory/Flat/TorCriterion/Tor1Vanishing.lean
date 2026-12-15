@@ -34,7 +34,8 @@ Let `R` be a commutative ring, `I ⊆ R` an ideal and `M` an `R`-module such tha
 
 @[expose] public section
 
-open CategoryTheory TensorProduct
+namespace Stacks
+open _root_.CategoryTheory TensorProduct
 
 universe u
 
@@ -165,7 +166,7 @@ open Tor1VanishesAux in
 theorem tor1_isZero_of_subsingleton (N : Type u) [AddCommGroup N] [Module R N]
     [Subsingleton N] : Tor1Vanishes R N M := by
   let Pr : ProjectiveResolution (ModuleCat.of R M) := ProjectiveResolution.of (ModuleCat.of R M)
-  refine Limits.IsZero.of_iso ?_ (torIsoHomology Pr N)
+  refine Limits.IsZero.of_iso ?_ (Tor1VanishesAux.torIsoHomology Pr N)
   have hsub : Subsingleton (((MonoidalCategory.tensoringLeft (ModuleCat.{u} R)).obj
       (ModuleCat.of R N)).obj (Pr.complex.X 1)) := by
     change Subsingleton (TensorProduct R N (Pr.complex.X 1)); infer_instance
@@ -188,12 +189,12 @@ theorem tor1_vanishes_of_submodule (N : Type u) [AddCommGroup N] [Module R N]
   have hSE := mappedSES_shortExact P Pr
   have hexact := hSE.homology_exact₂ 1
   have h1 : Limits.IsZero (((shortCx P).map (torPhi Pr.complex)).X₁.homology 1) :=
-    Limits.IsZero.of_iso hP (torIsoHomology Pr (P : Type u)).symm
+    Limits.IsZero.of_iso hP (Tor1VanishesAux.torIsoHomology Pr (P : Type u)).symm
   have h3 : Limits.IsZero (((shortCx P).map (torPhi Pr.complex)).X₃.homology 1) :=
-    Limits.IsZero.of_iso hQ (torIsoHomology Pr (N ⧸ P)).symm
+    Limits.IsZero.of_iso hQ (Tor1VanishesAux.torIsoHomology Pr (N ⧸ P)).symm
   have hmid : Limits.IsZero (((shortCx P).map (torPhi Pr.complex)).X₂.homology 1) :=
     middle_zero _ hexact h1 h3
-  exact Limits.IsZero.of_iso hmid (torIsoHomology Pr N)
+  exact Limits.IsZero.of_iso hmid (Tor1VanishesAux.torIsoHomology Pr N)
 
 end TorPrimitives
 
@@ -220,7 +221,7 @@ theorem tor1_vanishes_of_quotient_rTensor_injective
   have hS : S.ShortExact := mappedSES_shortExact P Pr
   have hrel : (ComplexShape.down ℕ).Rel 1 0 := by simp [ComplexShape.down]
   have hX2 : Limits.IsZero (S.X₂.homology 1) :=
-    Limits.IsZero.of_iso hF (torIsoHomology Pr Fr).symm
+    Limits.IsZero.of_iso hF (Tor1VanishesAux.torIsoHomology Pr Fr).symm
   have e3 := hS.homology_exact₃ 1 0 hrel
   have hg0 : HomologicalComplex.homologyMap S.g 1 = 0 := hX2.eq_of_src _ _
   have hδmono : Mono (hS.δ 1 0 hrel) := e3.mono_g hg0
@@ -231,7 +232,7 @@ theorem tor1_vanishes_of_quotient_rTensor_injective
   have hX3 : Limits.IsZero (S.X₃.homology 1) := by
     rw [Limits.IsZero.iff_id_eq_zero, ← cancel_mono (hS.δ 1 0 hrel)]
     simp [hδ0]
-  exact Limits.IsZero.of_iso hX3 (torIsoHomology Pr (Fr ⧸ P))
+  exact Limits.IsZero.of_iso hX3 (Tor1VanishesAux.torIsoHomology Pr (Fr ⧸ P))
 
 namespace Tor1VanishesAux
 
@@ -613,7 +614,7 @@ theorem tor1_vanishes_finsupp (ι : Type u) (H2 : Tor1Vanishes R (R ⧸ I) M) :
   classical
   let Pr : ProjectiveResolution (ModuleCat.of R M) := ProjectiveResolution.of (ModuleCat.of R M)
   have hC : Limits.IsZero (((torPhi Pr.complex).obj (ModuleCat.of R (R ⧸ I))).homology 1) :=
-    Limits.IsZero.of_iso H2 (torIsoHomology Pr (R ⧸ I)).symm
+    Limits.IsZero.of_iso H2 (Tor1VanishesAux.torIsoHomology Pr (R ⧸ I)).symm
   have hCexact : ((torPhi Pr.complex).obj (ModuleCat.of R (R ⧸ I))).ExactAt 1 := by
     rw [HomologicalComplex.exactAt_iff_isZero_homology]; exact hC
   have hDexact : ((torPhi Pr.complex).obj (ModuleCat.of R (ι →₀ (R ⧸ I)))).ExactAt 1 :=
@@ -621,7 +622,7 @@ theorem tor1_vanishes_finsupp (ι : Type u) (H2 : Tor1Vanishes R (R ⧸ I) M) :
   have hD :
       Limits.IsZero (((torPhi Pr.complex).obj (ModuleCat.of R (ι →₀ (R ⧸ I)))).homology 1) := by
     rw [← HomologicalComplex.exactAt_iff_isZero_homology]; exact hDexact
-  exact Limits.IsZero.of_iso hD (torIsoHomology Pr (ι →₀ (R ⧸ I)))
+  exact Limits.IsZero.of_iso hD (Tor1VanishesAux.torIsoHomology Pr (ι →₀ (R ⧸ I)))
 
 /-- If `M/IM` is flat over `R/I`, `Tor₁^R(R/I, M) = 0` and `N` is annihilated by `I`, then there
 is a short exact sequence of `R`-modules `0 → K →[ι] F →[π] N → 0` with `Tor₁^R(F, M) = 0` and
@@ -679,3 +680,4 @@ theorem tor1_vanishes_of_smul_eq_bot
   exact tor1_vanishes_of_shortExact_rTensor_injective ι π hι hπ hex hF hrt
 
 end ChangeOfRings
+end Stacks

@@ -190,16 +190,18 @@ hypotheses whatever, in `AlgebraicGeometry.Space.formallyEtale_tfae_unconditiona
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Formal étaleness from unique dotted arrows out of representable presheaves -/
 
@@ -787,3 +789,4 @@ theorem formallyEtale_iff_isZero_sheafOfDifferentials_and_exists_isZero_conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

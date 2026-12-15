@@ -35,6 +35,7 @@ finite ring reduces to its local factors.
 * [Stacks Project, Tag 03UZ](https://stacks.math.columbia.edu/tag/03UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -65,20 +66,20 @@ public def IsIdempotentElem.quotientSection : (Λ ⧸ Ideal.span {1 - e}) →ₗ
 
 /-- The section `Λ ⧸ (1 - e) → Λ` sends the class of `a` to `a * e`. -/
 public theorem IsIdempotentElem.quotientSection_mk (a : Λ) :
-    he.quotientSection (Ideal.Quotient.mk _ a) = a * e :=
+    (quotientSection he (Ideal.Quotient.mk _ a)) = a * e :=
   rfl
 
 /-- The section is a section. -/
 public theorem IsIdempotentElem.mk_quotientSection (x : Λ ⧸ Ideal.span {1 - e}) :
-    Ideal.Quotient.mk _ (he.quotientSection x) = x := by
+    Ideal.Quotient.mk _ ((quotientSection he x)) = x := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [he.quotientSection_mk, map_mul, Ideal.Quotient.mk_span_one_sub_self, mul_one]
+  rw [(quotientSection_mk he), map_mul, Ideal.Quotient.mk_span_one_sub_self, mul_one]
 
 /-- **`Λ ⧸ (1 - e)` is a projective `Λ`-module**, a direct summand of `Λ`. -/
 public theorem IsIdempotentElem.projective_quotient :
     Module.Projective Λ (Λ ⧸ Ideal.span {1 - e}) :=
-  Module.Projective.of_split he.quotientSection (Ideal.span {1 - e}).mkQ
-    (LinearMap.ext fun x => he.mk_quotientSection x)
+  Module.Projective.of_split (quotientSection he) (Ideal.span {1 - e}).mkQ
+    (LinearMap.ext fun x => (mk_quotientSection he x))
 
 end Quotient
 
@@ -234,3 +235,4 @@ public theorem exists_isIdempotentElem_ne_zero_ne_one (R : Type u) [CommRing R]
     exact hne (congrArg PrimeSpectrum.asIdeal this)
 
 end
+end Stacks

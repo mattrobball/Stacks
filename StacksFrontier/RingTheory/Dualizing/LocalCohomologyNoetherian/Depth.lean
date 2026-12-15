@@ -49,7 +49,7 @@ cohomology.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
-open Dualizing (localCohomology quotientPowerSucc extPowers)
+open _root_.Stacks.Dualizing (localCohomology quotientPowerSucc extPowers)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,7 +71,7 @@ theorem subsingleton_localCohomologyWithSupportIn_of_lt_depth (R : Type u) [Comm
   let eM : Shrink.{u} (M : Type (max u v)) ≃ₗ[R] (M : Type (max u v)) :=
     Shrink.linearEquiv R (M : Type (max u v))
   have : Module.Finite R (Shrink.{u} (M : Type (max u v))) := Module.Finite.equiv eM.symm
-  have hIM₀ : I • (⊤ : Submodule R M₀) ≠ ⊤ := fun h => hIM ((eM.smul_top_eq_top_iff I).mp h)
+  have hIM₀ : I • (⊤ : Submodule R M₀) ≠ ⊤ := fun h => hIM (((LinearEquiv.smul_top_eq_top_iff eM I)).mp h)
   have hi₀ : (i : ℕ∞) < Module.depth R I (Shrink.{u} (M : Type (max u v))) := by
     simpa [Module.depth_eq_depth_of_linearEquiv I eM] using hi
   let K₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M₀
@@ -83,11 +83,11 @@ theorem subsingleton_localCohomologyWithSupportIn_of_lt_depth (R : Type u) [Comm
     have hExt : Subsingleton (Ext Nₙ M₀ i) :=
       ModuleCat.subsingleton_ext_of_lt_ideal_depth I M₀ Nₙ hIM₀ (k := n)
         (by rw [Ideal.annihilator_quotient]) hi₀
-    have hDerived : Subsingleton (DerivedCategory.Ext
+    have hDerived : Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj Nₙ) K₀ (i : ℤ)) :=
       ⟨fun x y => (Ext.homEquiv (X := Nₙ) (Y := M₀) (n := i)).symm.injective
         (hExt.elim _ _)⟩
-    simpa [extPowers, Nₙ, DerivedCategory.Ext] using hDerived
+    simpa [extPowers, Nₙ, CategoryTheory.DerivedCategory.Ext] using hDerived
   have hLift : IsZero ((ModuleCat.uliftFunctor.{u + 1} R).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) (i : ℤ)).obj
         (localCohomology R I K₀))) :=

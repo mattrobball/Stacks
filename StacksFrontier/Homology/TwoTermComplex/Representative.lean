@@ -63,7 +63,8 @@ convention that rings are commutative.
 * [Stacks Project, Tag 0G9F](https://stacks.math.columbia.edu/tag/0G9F)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplex
 
@@ -279,7 +280,7 @@ private lemma factorization_of_ext_annihilated {R : Type u} [CommRing R] [Small.
     (K : DerivedCategory (ModuleCat.{v} R)) (L : CochainComplex (ModuleCat.{v} R) ℤ)
     [L.IsStrictlyGE (-1)] [L.IsStrictlyLE 0] (hL0 : Module.Projective R (L.X 0))
     (e : DerivedCategory.Q.obj L ≅ K) (a : R)
-    (h : ∀ ξ : DerivedCategory.Ext K
+    (h : ∀ ξ : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj (L.X (-1))) 1, a • ξ = 0) :
     ∃ h0 : L.X 0 ⟶ L.X (-1), L.d (-1) 0 ≫ h0 = a • 𝟙 (L.X (-1)) := by
   have hProj : Projective (L.X 0) := (IsProjective.iff_projective (R := R) (L.X 0)).mp hL0
@@ -310,7 +311,7 @@ private lemma criterion_for_representative
     (hLge : L.IsStrictlyGE (-1)) (hLle : L.IsStrictlyLE 0)
     (hL0 : Module.Projective R (L.X 0)) (e : DerivedCategory.Q.obj L ≅ K) :
     (∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-      ∀ ξ : DerivedCategory.Ext K
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0) ↔
       ∀ (a : R), a ∈ I → ∃ h : L.X 0 ⟶ L.X (-1),
         L.d (-1) 0 ≫ h = a • 𝟙 (L.X (-1)) := by
@@ -361,7 +362,7 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
     let moduleObject := fun N : ModuleCat.{v} R ↦
       (DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N
     let extAnnihilated := ∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-      ∀ ξ : DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
     let hasFreeRepresentative := ∃ L : CochainComplex (ModuleCat.{v} R) ℤ,
       L.IsStrictlyGE (-1) ∧ L.IsStrictlyLE 0 ∧ Module.Free R (L.X 0) ∧
         Nonempty (DerivedCategory.Q.obj L ≅ K) ∧
@@ -373,7 +374,7 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
         ∀ (a : R), a ∈ I → ∃ h : L.X 0 ⟶ L.X (-1),
           L.d (-1) 0 ≫ h = a • 𝟙 (L.X (-1))
     let finiteExtAnnihilated := ∀ (N : ModuleCat.{v} R), Module.Finite R N →
-      ∀ (a : R), a ∈ I → ∀ ξ : DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
+      ∀ (a : R), a ∈ I → ∀ ξ : CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
     let hasFiniteFreeRepresentative := ∃ L : CochainComplex (ModuleCat.{v} R) ℤ,
       L.IsStrictlyGE (-1) ∧ L.IsStrictlyLE 0 ∧ Module.Finite R (L.X (-1)) ∧
         Module.Finite R (L.X 0) ∧ Module.Free R (L.X 0) ∧
@@ -397,7 +398,7 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
     infer_instance
   have A_to_C :
       (∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-        ∀ ξ : DerivedCategory.Ext K
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0) →
       ∀ L : CochainComplex (ModuleCat.{v} R) ℤ,
         L.IsStrictlyGE (-1) → L.IsStrictlyLE 0 → Module.Projective R (L.X 0) →
@@ -427,7 +428,7 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
           ∀ (a : R), a ∈ I → ∃ h : L.X 0 ⟶ L.X (-1),
             L.d (-1) 0 ≫ h = a • 𝟙 (L.X (-1))) →
       ∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-        ∀ ξ : DerivedCategory.Ext K
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0 := by
     rintro ⟨L, hge, hle, hf, ⟨e⟩, hfac⟩
     exact (criterion_for_representative I K L hge hle (free_projective _ hf) e).mpr hfac
@@ -437,7 +438,7 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
   have finiteRep := reps.2 hnoeth hm1 hm0
   have finite_to_B :
       (∀ (N : ModuleCat.{v} R), Module.Finite R N → ∀ (a : R), a ∈ I →
-        ∀ ξ : DerivedCategory.Ext K
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0) →
       ∃ L : CochainComplex (ModuleCat.{v} R) ℤ,
         L.IsStrictlyGE (-1) ∧ L.IsStrictlyLE 0 ∧ Module.Free R (L.X 0) ∧
@@ -463,3 +464,4 @@ public theorem ext_one_annihilated_iff_twoTerm_factorization
 end Factorization
 
 end TwoTermComplex
+end Stacks

@@ -95,11 +95,13 @@ work on it.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 -- `checkUnivs` reads only the type: the value uses `v₂` and `u₂` separately (its objects
 -- are categories `BasedCategory.{v₂, u₂} 𝒞`), as for Mathlib's `Cat`.
@@ -115,42 +117,42 @@ in groupoids. Explicitly:
 3. its 2-morphisms `t : G ⟶ H` are the morphisms of functors with `p'(t_x) = 𝟙 (p x)` for every
    object `x` of `𝒮`. -/
 @[stacks 02XS]
-abbrev CatFiberedInGroupoids (𝒞 : Type u₁) [Category.{v₁} 𝒞] :=
-  Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞)
-    (Subtype.val (p := fun 𝒳 : BasedCategory.{v₂, u₂} 𝒞 ↦ 𝒳.p.IsFiberedInGroupoids))
+abbrev CatFiberedInGroupoids (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] :=
+  CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞)
+    (Subtype.val (p := fun 𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 ↦ (Functor.IsFiberedInGroupoids 𝒳.p)))
 
 namespace CatFiberedInGroupoids
 
 /-- A category over `𝒞` whose structure functor is fibred in groupoids, viewed as an object of
 the 2-category of categories fibred in groupoids over `𝒞`. -/
-abbrev mk (𝒳 : BasedCategory.{v₂, u₂} 𝒞) (h : 𝒳.p.IsFiberedInGroupoids) :
+abbrev mk (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (h : (Functor.IsFiberedInGroupoids 𝒳.p)) :
     CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞 :=
   ⟨𝒳, h⟩
 
 /-- The structure functor of an object of the 2-category of categories fibred in groupoids over `𝒞`
 is fibred in groupoids. -/
 lemma isFiberedInGroupoids (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞) :
-    𝒳.val.p.IsFiberedInGroupoids :=
+    (Functor.IsFiberedInGroupoids 𝒳.val.p) :=
   𝒳.property
 
 /-- The underlying category over `𝒞` of an object of the 2-category of categories fibred in
 groupoids. -/
 @[reducible]
-def based (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞) : BasedCategory.{v₂, u₂} 𝒞 :=
+def based (𝒳 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞) : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 :=
   𝒳.val
 
 section
 
-variable {P : BasedCategory.{v₂, u₂} 𝒞 → Prop}
-  {𝒳 𝒴 : Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P))}
+variable {P : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 → Prop}
+  {𝒳 𝒴 : CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P))}
 
 /-- A 1-morphism `𝒳 ⟶ 𝒴` is precisely a functor `G` between the underlying categories with
 `p' ∘ G = p`. -/
 def homEquivBasedFunctor
-    (𝒳 𝒴 : Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P))) :
+    (𝒳 𝒴 : CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P))) :
     (𝒳 ⟶ 𝒴) ≃ (𝒳.val ⥤ᵇ 𝒴.val) where
   toFun G := G.hom
-  invFun G := Bicategory.InducedBicategory.mkHom G
+  invFun G := CategoryTheory.Bicategory.InducedBicategory.mkHom G
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -164,9 +166,9 @@ lemma homFunctor_comp_p (G : 𝒳 ⟶ 𝒴) : homFunctor G ⋙ 𝒴.val.p = 𝒳
 
 /-- A 2-morphism `G ⟶ H` is precisely a morphism of the underlying functors all of whose components
 lie over an identity of `𝒞`. -/
-def homEquivBasedNatTrans (G H : 𝒳 ⟶ 𝒴) : (G ⟶ H) ≃ BasedNatTrans G.hom H.hom where
+def homEquivBasedNatTrans (G H : 𝒳 ⟶ 𝒴) : (G ⟶ H) ≃ CategoryTheory.BasedNatTrans G.hom H.hom where
   toFun t := t.hom
-  invFun t := Bicategory.InducedBicategory.Hom₂.mk t
+  invFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -179,33 +181,33 @@ instance isHomLift_app {G H : 𝒳 ⟶ 𝒴} (t : G ⟶ H) (x : 𝒳.val.obj) :
 transported along the equalities `p'(G x) = p x` and `p'(H x) = p x`. -/
 lemma map_app {G H : 𝒳 ⟶ 𝒴} (t : G ⟶ H) (x : 𝒳.val.obj) :
     𝒴.val.p.map (t.hom.toNatTrans.app x) =
-      eqToHom (BasedFunctor.w_obj G.hom x) ≫ eqToHom (BasedFunctor.w_obj H.hom x).symm := by
-  simpa using IsHomLift.fac' 𝒴.val.p (𝟙 (𝒳.val.p.obj x)) (t.hom.toNatTrans.app x)
+      CategoryTheory.eqToHom (CategoryTheory.BasedFunctor.w_obj G.hom x) ≫ CategoryTheory.eqToHom (CategoryTheory.BasedFunctor.w_obj H.hom x).symm := by
+  simpa using CategoryTheory.IsHomLift.fac' 𝒴.val.p (𝟙 (𝒳.val.p.obj x)) (t.hom.toNatTrans.app x)
 
 end
 
 section
 
-variable {P Q : BasedCategory.{v₂, u₂} 𝒞 → Prop}
+variable {P Q : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 → Prop}
 
 /-- The inclusion of one full sub-2-category of the 2-category `BasedCategory 𝒞` of categories over
 `𝒞` (Stacks 003Y) into another, along an implication `h` between the two predicates cutting them
 out, as a functor on the underlying 1-categories of the two strict bicategories. It is the identity
 on the underlying categories over `𝒞` and on the underlying 1-morphisms. -/
 @[simps]
-def inclusion (h : ∀ 𝒳 : BasedCategory.{v₂, u₂} 𝒞, P 𝒳 → Q 𝒳) :
-    Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P)) ⥤
-      Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := Q)) where
+def inclusion (h : ∀ 𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞, P 𝒳 → Q 𝒳) :
+    CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := P)) ⥤
+      CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (Subtype.val (p := Q)) where
   obj 𝒳 := ⟨𝒳.val, h 𝒳.val 𝒳.property⟩
-  map G := Bicategory.InducedBicategory.mkHom G.hom
+  map G := CategoryTheory.Bicategory.InducedBicategory.mkHom G.hom
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The inclusion of one full sub-2-category of the 2-category of categories over `𝒞` into another
 is fully faithful on 1-morphisms. -/
-def inclusionFullyFaithful (h : ∀ 𝒳 : BasedCategory.{v₂, u₂} 𝒞, P 𝒳 → Q 𝒳) :
-    Functor.FullyFaithful (inclusion h) where
-  preimage G := Bicategory.InducedBicategory.mkHom G.hom
+def inclusionFullyFaithful (h : ∀ 𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞, P 𝒳 → Q 𝒳) :
+    CategoryTheory.Functor.FullyFaithful (inclusion h) where
+  preimage G := CategoryTheory.Bicategory.InducedBicategory.mkHom G.hom
   map_preimage _ := rfl
   preimage_map _ := rfl
 
@@ -221,7 +223,7 @@ morphisms to strongly cartesian morphisms. -/
 lemma isStronglyCartesian_map (G : 𝒳 ⟶ 𝒴) {R S : 𝒞} {a b : 𝒳.val.obj} (f : R ⟶ S) (φ : a ⟶ b)
     [𝒳.val.p.IsHomLift f φ] : 𝒴.val.p.IsStronglyCartesian f ((homFunctor G).map φ) :=
   have : 𝒴.val.p.IsHomLift f ((homFunctor G).map φ) :=
-    BasedFunctor.preserves_isHomLift G.hom f φ
+    CategoryTheory.BasedFunctor.preserves_isHomLift G.hom f φ
   𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift f _
 
 end
@@ -229,3 +231,4 @@ end
 end CatFiberedInGroupoids
 
 end CategoryTheory
+end Stacks

@@ -78,6 +78,7 @@ not in this file.
 * [Stacks Project, Tag 05HR](https://stacks.math.columbia.edu/tag/05HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -85,6 +86,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A finite module has a finite family of elements whose fibre at a prime is a basis.**
 
@@ -232,3 +234,4 @@ end DevissageStage
 end Module
 
 end
+end Stacks

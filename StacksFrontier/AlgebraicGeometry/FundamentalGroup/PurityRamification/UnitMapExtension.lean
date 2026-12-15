@@ -111,7 +111,7 @@ The proof is [Stacks, Tag 0E9I]: the depth hypothesis makes `G` the pushforward 
 of that identification; the restriction of the result is the transpose back of the transpose of
 `ψ`, that is `ψ`. -/
 theorem exists_hom_restrict_eq_of_two_le_depth [IsLocallyNoetherian X] {F G : X.Modules}
-    [G.IsCoherent] (V : X.Opens)
+    [(Root.SheafOfModules.IsCoherent G)] (V : X.Opens)
     (hdepth : ∀ y : X, y ∉ (V : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf y))
@@ -160,7 +160,7 @@ This is what the proof of [Stacks, Tag 0EA3] needs the `(S₂)` property of
 [Stacks, Tag 0E9V] for, and it supersedes it there: `ω_{X/Y} = H⁰(f^!𝒪_Y)` is the cohomology of
 a dualizing complex concentrated in degree zero, so the `(S₂)` property is already available
 from the dualizing complex itself. -/
-theorem two_le_depth_stalk_of_isDualizingComplex_single {G : X.Modules} [G.IsCoherent]
+theorem two_le_depth_stalk_of_isDualizingComplex_single {G : X.Modules} [(Root.SheafOfModules.IsCoherent G)]
     (hdual : Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor X.Modules 0).obj G)) (y : X)
     (hsupp : (2 : WithBot ℕ∞) ≤ Module.supportDim (X.presheaf.stalk y) (G.presheaf.stalk y)) :
@@ -173,7 +173,7 @@ theorem two_le_depth_stalk_of_isDualizingComplex_single {G : X.Modules} [G.IsCoh
     · exact DerivedCategory.isZero_of_isGE _ 0 i hlt
     · exact DerivedCategory.isZero_of_isLE _ 0 i hgt
   have hcm := Stacks.Duality.sheafIsCohenMacaulay_homology_of_concentrated _ hdual 0 hn
-  have hcoh : _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules 0).obj
+  have hcoh : Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules 0).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj G)) :=
     Stacks.Duality.isCoherent_homology_of_isDualizingComplex hdual 0
   have hfin := AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent
@@ -189,7 +189,7 @@ theorem two_le_depth_stalk_of_isDualizingComplex_single {G : X.Modules} [G.IsCoh
     Stacks.AlgebraicGeometry.ReflexiveModules.min_supportDim_le_depth_of_sheafHasPropertySk
       ((DerivedCategory.homologyFunctor X.Modules 0).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj G)) 2 (hcm 2) y
-  rw [_root_.supportDim_eq_of_linearEquiv elin,
+  rw [supportDim_eq_of_linearEquiv elin,
     Module.depth_eq_depth_of_linearEquiv _ elin] at hpt
   exact WithBot.coe_le_coe.mp (le_trans (le_min (by norm_num) hsupp) hpt)
 
@@ -215,8 +215,8 @@ Unlike `Stacks.PurityRamification.isGorenstein_of_isIso_restrict_of_notSpecializ
 takes no map `𝒪_X ⟶ ω` as data: the map is produced from the isomorphism over `V` by
 `Stacks.PurityRamification.exists_hom_restrict_eq_of_two_le_depth`, which is the extension step
 of [Stacks, Tag 0EA0]. -/
-theorem isGorenstein_of_restrictIso_unit_of_notSpecializes_mem [IsNormal X] {x : X}
-    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+theorem isGorenstein_of_restrictIso_unit_of_notSpecializes_mem [AlgebraicGeometry.IsNormal X] {x : X}
+    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (V : X.Opens) (hV : ∀ y : X, ¬ x ⤳ y → y ∈ V)
     (e : (Scheme.Modules.restrictFunctor V.ι).obj (Stacks.Ample.unitModule X) ≅
       (Scheme.Modules.restrictFunctor V.ι).obj G)
@@ -243,9 +243,9 @@ source's shape: `𝒪_{X, x}` is normal — here `X` is normal — of dimension 
 
 The dimension is read as the Krull dimension of the local ring, which is the codimension of `x`
 on the space by [Stacks, Tag 02IZ]. -/
-theorem isGorensteinLocalRing_stalk_of_restrictIso_unit [IsNormal X] {x : X}
+theorem isGorensteinLocalRing_stalk_of_restrictIso_unit [AlgebraicGeometry.IsNormal X] {x : X}
     (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x))
-    {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+    {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (V : X.Opens) (hV : ∀ y : X, ¬ x ⤳ y → y ∈ V)
     (e : (Scheme.Modules.restrictFunctor V.ι).obj (Stacks.Ample.unitModule X) ≅
       (Scheme.Modules.restrictFunctor V.ι).obj G)

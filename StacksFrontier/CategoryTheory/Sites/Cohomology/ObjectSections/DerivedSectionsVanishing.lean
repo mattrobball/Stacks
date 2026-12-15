@@ -73,7 +73,7 @@ namespace CategoryTheory.SheafOfModules
 
 /-- Sections over an object of the site are an additive functor on sheaves of modules: both the
 module structure on the sections and the addition of morphisms are computed sectionwise. -/
-public instance evaluation_additive {C : Type u'} [Category.{u} C]
+public instance _root_.Stacks.CategoryTheory.SheafOfModules.evaluation_additive {C : Type u'} [Category.{u} C]
     {J : GrothendieckTopology C} (R : Sheaf J RingCat.{v}) (U : Cᵒᵖ) :
     (SheafOfModules.evaluation R U).Additive where
   map_add := rfl

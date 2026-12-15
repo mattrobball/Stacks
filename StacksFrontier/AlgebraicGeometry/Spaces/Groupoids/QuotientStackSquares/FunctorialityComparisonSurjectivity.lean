@@ -116,17 +116,19 @@ rewrites the types of hypotheses, but a `let`-bound body is not a type and would
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### Generic helpers -/
@@ -134,7 +136,7 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 /- A morphism of a category fibred in groupoids lying over an identity is an isomorphism, and its
 inverse is again vertical. -/
 private theorem exists_inv_of_vertical {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Category* 𝒳]
-    (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {U : 𝒞} {a b : 𝒳} (α : a ⟶ b)
+    (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : 𝒞} {a b : 𝒳} (α : a ⟶ b)
     (hα : p.IsHomLift (𝟙 U) α) :
     ∃ αinv : b ⟶ a, p.IsHomLift (𝟙 U) αinv ∧ αinv ≫ α = 𝟙 b := by
   have := hα
@@ -152,7 +154,7 @@ private theorem domain_eq_of_isHomLift {𝒞 : Type*} [Category* 𝒞] {𝒳 : T
 
 /- Every morphism of a category fibred in groupoids lying over `f` is cartesian over `f`. -/
 private theorem isCartesian_of_isHomLift {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Category* 𝒳]
-    (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {U V : 𝒞} (f : V ⟶ U) {a b : 𝒳} (α : a ⟶ b)
+    (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U V : 𝒞} (f : V ⟶ U) {a b : 𝒳} (α : a ⟶ b)
     (hα : p.IsHomLift f α) : p.IsCartesian f α := by
   have := hα
   have := hp.isStronglyCartesian_homLift f α
@@ -171,16 +173,16 @@ private theorem isCartesian_pullbackMap {𝒞 : Type*} [Category* 𝒞] {𝒳 : 
 /- Two morphisms over `f` into the same object of a category fibred in groupoids are related by a
 vertical morphism. -/
 private theorem exists_vertical_comp_eq {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Category* 𝒳]
-    (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {U V : 𝒞} (f : V ⟶ U) {x x' y : 𝒳}
+    (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U V : 𝒞} (f : V ⟶ U) {x x' y : 𝒳}
     (Φ : x ⟶ y) (Φ' : x' ⟶ y) (hΦ : p.IsHomLift f Φ) (hΦ' : p.IsHomLift f Φ') :
     ∃ m : x ⟶ x', p.IsHomLift (𝟙 V) m ∧ m ≫ Φ' = Φ := by
   have hc := isCartesian_of_isHomLift p hp f Φ hΦ
   have hc' := isCartesian_of_isHomLift p hp f Φ' hΦ'
   have hx := domain_eq_of_isHomLift p f Φ hΦ
   have hx' := domain_eq_of_isHomLift p f Φ' hΦ'
-  exact ⟨_, (Functor.fiberIsoOfCartesian (z := (⟨x, hx⟩ : p.Fiber V))
+  exact ⟨_, (CategoryTheory.Functor.fiberIsoOfCartesian (z := (⟨x, hx⟩ : p.Fiber V))
     (z' := (⟨x', hx'⟩ : p.Fiber V)) f Φ Φ' hc hc').hom.property,
-    Functor.fiberIsoOfCartesian_hom_fac (z := (⟨x, hx⟩ : p.Fiber V))
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (z := (⟨x, hx⟩ : p.Fiber V))
     (z' := (⟨x', hx'⟩ : p.Fiber V)) f Φ Φ' hc hc'⟩
 
 /- A vertical morphism followed by one over `f` lies over `f`. -/
@@ -233,9 +235,9 @@ private theorem nonempty_iso_pullbackFiber {𝒞 : Type*} [Category* 𝒞] {𝒳
     {𝒴 : Type*} [Category* 𝒴] (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) [q.IsPreFibered] (F : 𝒳 ⥤ 𝒴)
     (hF : F ⋙ q = p) {U V : 𝒞} (x : q.Fiber U) (f : V ⟶ U) (z : p.Fiber V)
     (Φ : F.obj z.val ⟶ x.val) (hΦ : q.IsCartesian f Φ) :
-    Nonempty ((Functor.Fiber.mapOfComp p q F hF V).obj z ≅ Functor.pullbackFiber q x f) :=
-  ⟨Functor.fiberIsoOfCartesian (p := q) (z := (Functor.Fiber.mapOfComp p q F hF V).obj z)
-    (z' := Functor.pullbackFiber q x f) f Φ (Functor.IsPreFibered.pullbackMap x.property f) hΦ
+    Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp p q F hF V).obj z ≅ CategoryTheory.Functor.pullbackFiber q x f) :=
+  ⟨CategoryTheory.Functor.fiberIsoOfCartesian (p := q) (z := (CategoryTheory.Functor.Fiber.mapOfComp p q F hF V).obj z)
+    (z' := CategoryTheory.Functor.pullbackFiber q x f) f Φ (Functor.IsPreFibered.pullbackMap x.property f) hΦ
     (isCartesian_pullbackMap q x.property f)⟩
 
 /- The commuting square of the morphism of the 2-fibre product that local essential surjectivity
@@ -262,7 +264,7 @@ private theorem square_aux {D : Type*} [Category* D] {A₁ A₂ B₁ B₂ Z : D}
 /-- The components of the inverse and of the 2-isomorphism of Stacks 046Q compose to the
 identity. -/
 theorem quotientStackMap_commutes_inv_hom_app (φ : Hom G G')
-    (z : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
+    (z : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
     (quotientStackMap_commutes φ).inv.toNatTrans.app z ≫
         (quotientStackMap_commutes φ).hom.toNatTrans.app z = 𝟙 _ :=
   NatTrans.congr_app
@@ -318,7 +320,7 @@ private theorem exists_hom_of_presented (φ : Hom G G')
       (Φ : (functorialityComparison φ).obj (enlargedPoint G V ũ) ⟶ P),
       (functorialityTwoFibreProduct φ).IsHomLift f Φ := by
   -- the cartesian lift of `f` at the `𝒮_{U'}`-component of `P`
-  have hgpdY : (liftedFibredCategory G'.objects).p.IsFiberedInGroupoids :=
+  have hgpdY : (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory G'.objects).p) :=
     isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS G'.objects.obj).property
   obtain ⟨y₀, β, hβ⟩ := hgpdY.exists_lift f P.y P.hy
   obtain ⟨Vc, dpt⟩ := y₀
@@ -329,7 +331,7 @@ private theorem exists_hom_of_presented (φ : Hom G G')
   -- the two legs over `f` into `π'(P.y)` in the quotient stack `[U'/R']`
   have hmapξ : (quotientStack G').p.IsHomLift f ((quotientStackMap φ).map ξ) := by
     have := hξ
-    exact Functor.isHomLift_map_of_comp_eq (quotientStackMap φ).w f ξ
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (quotientStackMap φ).w f ξ
   have hcell : (quotientStack G').p.IsHomLift (𝟙 V)
       ((functorialityComparison φ).obj (enlargedPoint G V u)).iso.hom :=
     functorialityProjectionCellLifted_isHomLift φ (enlargedPoint G V u)
@@ -347,7 +349,7 @@ private theorem exists_hom_of_presented (φ : Hom G G')
         hmapξ P.vertical)
   have hβ' : (quotientStack G').p.IsHomLift f ((liftedQuotientStackProjection G').map β) := by
     have := hβ
-    exact Functor.isHomLift_map_of_comp_eq (liftedQuotientStackProjection G').w f β
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (liftedQuotientStackProjection G').w f β
   -- Stacks 044X (2): the comparison of the two cartesian lifts is induced by an arrow of `R'`
   obtain ⟨arr', hstar⟩ : ∃ arr' : (show G'.toGroupoidInFunctors.Evaluation (op V) from
         φ.toGroupoidHom.mapObjects.app (op V) u) ⟶ v',
@@ -394,13 +396,13 @@ private theorem exists_hom_of_presented (φ : Hom G G')
       ((pointwiseToQuotientStack G).map ((CoGrothendieck.ι
         (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor' V).map arr)) := by
-    have h₀ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+    have h₀ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
         (𝟙 V) ((CoGrothendieck.ι (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor' V).map arr) :=
-      CoGrothendieck.isHomLift_of_base_eq_id V ((CoGrothendieck.ι
+      CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id V ((CoGrothendieck.ι
         (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor' V).map arr) rfl
-    exact Functor.isHomLift_map_of_comp_eq
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq (𝟙 V) _
   obtain ⟨ρinv, hρinv, hρinvcomp⟩ := exists_inv_of_vertical (quotientStack G).p
     (isFiberedInGroupoids_quotientStack G) _ hρ
@@ -457,7 +459,7 @@ is the declaration that carries the tag. -/
 theorem locallyEssSurjOnFibers_functorialityComparison (φ : Hom G G')
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects) :
-    Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
+    CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
       (isFibredOneMorphism_functorialityComparison φ).comp_eq
       (BigFppfOver.topology C S hS) := by
   intro T x
@@ -523,10 +525,11 @@ surjectivity on fibres. The reduction of the 2-fibre product property to those t
 noncomputable def isTwoFibreProduct_functorialitySquare_of_isPullback (φ : Hom G G')
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects) :
-    Bicategory.IsTwoFibreProduct (functorialitySquare φ) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (functorialitySquare φ) :=
   isTwoFibreProduct_functorialitySquare φ (functorialityComparison_full φ hφ)
     (locallyEssSurjOnFibers_functorialityComparison φ hφ)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -54,7 +54,7 @@ All in the namespace `Stacks.Duality`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -151,7 +151,7 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_iff (K : quasiCoherentDerived
 morphism over a Noetherian scheme and an open immersion of the base.** This is
 [Stacks, Tag 0A9P] (2), `Stacks.Duality.isIso_twistedInverseImageRestrictionMap_app_of_isProper`,
 read through `isIso_twistedInverseImageBaseChangeMap_app_iff`. -/
-theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper [IsNoetherian Y] [IsProper f]
+theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso ((twistedInverseImageBaseChangeMap j' f' f j hpushj' hpushf hpushf' hpushj sq).app K) :=
   (isIso_twistedInverseImageBaseChangeMap_app_iff j' f' f j hpushj' hpushf hpushf' hpushj sq

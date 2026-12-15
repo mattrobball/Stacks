@@ -36,13 +36,15 @@ orientation its consumers rewrite with.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- On a section of a fibre product of algebraic spaces over a test object the two structure
@@ -79,3 +81,4 @@ target lift. -/
 alias restrictionArrowsToArrows_comp_target := restriction_condition'
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

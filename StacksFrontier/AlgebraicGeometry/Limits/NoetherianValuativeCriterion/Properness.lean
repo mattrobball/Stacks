@@ -40,6 +40,7 @@ implication from Chow's lemma.
 * [Stacks Project, Tag 0208](https://stacks.math.columbia.edu/tag/0208)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -47,6 +48,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0208, conditions (1), (2) and (3).** For a morphism of finite type to a
 locally Noetherian scheme, properness, the existence of exactly one dotted arrow in every
@@ -55,34 +57,35 @@ discrete valuation ring are equivalent. -/
 @[stacks 0208 "conditions (1), (2) and (3)",
   ega "II 7.3.3" "Noetherian, finite type",
   ega "II 7.3.8" "proper/DVR case", ega "I 3.7.3" "more general"]
-theorem isProper_tfae_of_isFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem isProper_tfae_of_isFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     List.TFAE
-      [ IsProper f,
-        ValuativeCriterion f,
-        ∀ D : ValuativeCommSq f,
+      [ AlgebraicGeometry.IsProper f,
+        AlgebraicGeometry.ValuativeCriterion f,
+        ∀ D : AlgebraicGeometry.ValuativeCommSq f,
           IsDiscreteValuationRing D.R → Nonempty (Unique D.commSq.LiftStruct) ] := by
   tfae_have 1 → 2 := by
     intro hf
-    let : IsProper f := hf
-    have huc : UniversallyClosed f := inferInstance
-    rw [UniversallyClosed.eq_valuativeCriterion] at huc
-    exact ValuativeCriterion.iff.2 ⟨huc.1, fun D ↦ IsSeparated.valuativeCriterion f D⟩
+    let : AlgebraicGeometry.IsProper f := hf
+    have huc : AlgebraicGeometry.UniversallyClosed f := inferInstance
+    rw [AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion] at huc
+    exact AlgebraicGeometry.ValuativeCriterion.iff.2 ⟨huc.1, fun D ↦ AlgebraicGeometry.IsSeparated.valuativeCriterion f D⟩
   tfae_have 2 → 3 := fun hf D _ ↦ hf D
   tfae_have 3 → 1 := by
     intro h
-    have hsn : ∀ D : ValuativeCommSq f, IsDiscreteValuationRing D.R →
+    have hsn : ∀ D : AlgebraicGeometry.ValuativeCommSq f, IsDiscreteValuationRing D.R →
         Subsingleton D.commSq.LiftStruct ∧ Nonempty D.commSq.LiftStruct :=
       fun D hD ↦ (unique_iff_subsingleton_and_nonempty _).mp (h D hD)
-    have hsep : IsSeparated f :=
+    have hsep : AlgebraicGeometry.IsSeparated f :=
       ((isSeparated_tfae_of_locallyOfFiniteType f).out 3 1).mp
         fun D hD ↦ (hsn D hD).1
-    have hclosed : UniversallyClosed f :=
+    have hclosed : AlgebraicGeometry.UniversallyClosed f :=
       ((universallyClosed_tfae_valuative f).out 4 1).mp
         fun D hD ↦ (CommSq.HasLift.iff _).2 (hsn D hD).2
-    exact IsProper.mk
+    exact AlgebraicGeometry.IsProper.mk
   tfae_finish
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -101,7 +101,7 @@ noncomputable section
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 open Stacks.RelativeDifferentialStalk (algebraStalk)
 
 section Linear

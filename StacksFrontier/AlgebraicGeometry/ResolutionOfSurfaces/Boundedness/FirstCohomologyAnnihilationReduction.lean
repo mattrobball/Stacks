@@ -119,15 +119,15 @@ the dimension hypothesis is used. -/
 public theorem isReductionToRationalSingularitiesPossible_of_forall_smul_firstCohomology_eq_zero
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A]
     (hdim : ringKrullDim A = 2) (d : A) (hd : d ≠ 0)
-    (hkill : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
-      ∀ x : firstCohomologyAsBaseModule X f, d • x = 0) :
-    IsReductionToRationalSingularitiesPossible A := by
-  obtain ⟨N, hN⟩ := exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdim hd
+    (hkill : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
+      ∀ x : AlgebraicGeometry.firstCohomologyAsBaseModule X f, d • x = 0) :
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A := by
+  obtain ⟨N, hN⟩ := AlgebraicGeometry.exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdim hd
   refine ⟨N, fun X _ f hf => ?_⟩
-  have htop : Submodule.torsionBy A (firstCohomologyAsBaseModule X f) d = ⊤ :=
+  have htop : Submodule.torsionBy A (AlgebraicGeometry.firstCohomologyAsBaseModule X f) d = ⊤ :=
     eq_top_iff.mpr fun x _ => (Submodule.mem_torsionBy_iff _ _).mpr (hkill X f hf x)
   have hb := hN X f hf
-  rwa [length_quotient_baseToZeroSchemeSections_eq X f hf hd, htop, Module.length_top] at hb
+  rwa [AlgebraicGeometry.length_quotient_baseToZeroSchemeSections_eq X f hf hd, htop, Module.length_top] at hb
 
 /-- **A module annihilated by `d` which covers a Matlis dual of `M` makes `d` annihilate `M`.**
 Let `(A, 𝔪, κ)` be local, let `M` be an `A`-module and let `C` be an `A`-module annihilated by
@@ -181,19 +181,19 @@ public theorem isReductionToRationalSingularitiesPossible_of_traceCokernel_matli
     (hdim : ringKrullDim A = 2) (ωA : ModuleCat.{u} A)
     (ω : (X : Scheme.{u}) → (X ⟶ Spec (.of A)) → X.Modules)
     (T : (X : Scheme.{u}) → (f : X ⟶ Spec (.of A)) →
-      (globalSectionsAsBaseModule X f (ω X f) ⟶ ωA))
+      (AlgebraicGeometry.globalSectionsAsBaseModule X f (ω X f) ⟶ ωA))
     (d : A) (hd : d ≠ 0)
-    (hcoker : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (hcoker : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
       ∀ z : ↥ωA ⧸ LinearMap.range (T X f).hom, d • z = 0)
-    (hduality : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (hduality : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
       ∀ (E : ModuleCat.{u} A) (i : Dualizing.residueFieldModule.{u, u} A ⟶ E) (_ : Mono i),
       Module.IsInjectiveHull i →
       ∃ ψ : (↥ωA ⧸ LinearMap.range (T X f).hom) →ₗ[A]
-        ↥(ModuleCat.of A (firstCohomologyAsBaseModule X f ⟶ E)), Function.Surjective ψ) :
-    IsReductionToRationalSingularitiesPossible A :=
+        ↥(ModuleCat.of A (AlgebraicGeometry.firstCohomologyAsBaseModule X f ⟶ E)), Function.Surjective ψ) :
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A :=
   isReductionToRationalSingularitiesPossible_of_forall_smul_firstCohomology_eq_zero A hdim d hd
     fun X _ f hf =>
-      smul_eq_zero_of_exists_surjective_matlisDual A (firstCohomologyAsBaseModule X f)
+      smul_eq_zero_of_exists_surjective_matlisDual A (AlgebraicGeometry.firstCohomologyAsBaseModule X f)
         (↥ωA ⧸ LinearMap.range (T X f).hom) d (hcoker X f hf) (hduality X f hf)
 
 end Stacks.ResolutionOfSurfaces

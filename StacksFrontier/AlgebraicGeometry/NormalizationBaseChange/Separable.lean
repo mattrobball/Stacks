@@ -36,9 +36,10 @@ morphism of Tag 0C3N is built in
 * [Stacks Project, Tag 0C3N](https://stacks.math.columbia.edu/tag/0C3N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -142,3 +143,4 @@ theorem includeRight_mem_nonZeroDivisors_tensorProduct
   exact mem_nonZeroDivisors_iff.mpr ⟨hz0, fun z hz ↦ hz0 z (by rw [mul_comm]; exact hz)⟩
 
 end
+end Stacks

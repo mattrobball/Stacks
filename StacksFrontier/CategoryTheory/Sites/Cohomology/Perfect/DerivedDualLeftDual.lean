@@ -135,9 +135,10 @@ carries `ev` in the same way.
 * [Stacks Project, Tag 0FPC](https://stacks.math.columbia.edu/tag/0FPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DualityDescent
@@ -468,7 +469,7 @@ closed structure of `D(O)` supplies. -/
 def derivedDualExactPairing
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hK : X.IsPerfect K) : ExactPairing K (derivedDual X K) :=
-  ExactPairing.ofEvaluationCoevaluation (monoidalCoevaluation X K hK) (monoidalEvaluation X K)
+  CategoryTheory.ExactPairing.ofEvaluationCoevaluation (monoidalCoevaluation X K hK) (monoidalEvaluation X K)
     (evaluation_coevaluation X K hK) fun c hc =>
       eq_id_of_whiskerRight_comp_derivedDualEvaluation X K c hc
 
@@ -553,3 +554,4 @@ end ArbitraryRingedSite
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

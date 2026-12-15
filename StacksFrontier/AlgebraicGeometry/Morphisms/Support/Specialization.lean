@@ -27,13 +27,15 @@ gives the monotonicity in the prime.
 * [Stacks Project, Tag 05AC](https://stacks.math.columbia.edu/tag/05AC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The support of a quasi-coherent sheaf of modules on a scheme is stable under
 specialization. -/
@@ -54,3 +56,4 @@ public lemma stableUnderSpecialization_supp (X : Scheme.{u}) (F : X.Modules)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

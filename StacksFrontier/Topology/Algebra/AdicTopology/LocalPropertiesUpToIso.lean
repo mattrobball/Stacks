@@ -50,6 +50,7 @@ ring being its own completion.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -175,3 +176,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -66,10 +66,10 @@ morphisms are locally of finite type, the sheaf of relative differentials `Ω_{X
 and only if `Ω_{X'/Y'}` is zero. -/
 @[stacks 0BPG "vanishing_differentials"]
 theorem isZero_relativeDifferentials_iff (S : CartesianFiniteTypeMorphism.{u}) :
-    IsZero S.f.relativeDifferentials ↔ IsZero S.f'.relativeDifferentials := by
+    IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials S.f) ↔ IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials S.f') := by
   have h := S.unramified_iff
-  rw [unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials,
-    unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials] at h
+  rw [AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials,
+    AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials] at h
   exact ⟨fun hf ↦ (h.mp ⟨inferInstance, hf⟩).2, fun hf ↦ (h.mpr ⟨inferInstance, hf⟩).2⟩
 
 /-- If the morphism `f` between the closed subschemes of a cartesian, locally finite type
@@ -78,12 +78,12 @@ schemes. -/
 theorem mono_right_of_mono_left (S : CartesianFiniteTypeMorphism.{u}) [Mono S.f] :
     Mono S.f' := by
   have : IsClosedImmersion S.j := S.targetThickening.1
-  have : Unramified S.f :=
-    (unramified_iff_locallyOfFiniteType_and_formallyUnramified S.f).mpr
+  have : AlgebraicGeometry.Unramified S.f :=
+    (AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified S.f).mpr
       ⟨inferInstance, inferInstance⟩
-  have : Unramified S.f' := S.unramified_iff.mp this
+  have : AlgebraicGeometry.Unramified S.f' := S.unramified_iff.mp this
   have : FormallyUnramified S.f' :=
-    ((unramified_iff_locallyOfFiniteType_and_formallyUnramified S.f').mp this).2
+    ((AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified S.f').mp this).2
   have : IsIso (pullback.diagonal S.f) := (pullback.isIso_diagonal_iff S.f).mpr inferInstance
   let φ := pullback.map S.f S.f S.f' S.f' S.i S.i S.j S.cartesian.w S.cartesian.w
   have hφ : Function.Surjective φ := by

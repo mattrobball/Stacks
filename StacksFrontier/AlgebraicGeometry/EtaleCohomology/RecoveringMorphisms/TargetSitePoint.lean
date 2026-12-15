@@ -68,11 +68,13 @@ to the morphism of sheaves — and the two are identified by
 * [Stacks Project, Tag 05V1](https://stacks.math.columbia.edu/tag/05V1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe w v u v' u'
 
@@ -87,7 +89,7 @@ point `Φ` of the site `(C, J)` defines (Stacks 00YA (1)) with the morphism of t
 `f`. -/
 def toposPointComp (f : RingedToposHom X Y) (Φ : X.J.Point.{w}) :
     PointOfTopos.{w, v', u'} Y.J :=
-  MorphismOfTopoi.comp f.toToposHom Φ.pointOfTopos
+  MorphismOfTopoi.comp f.toToposHom (CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)
 
 omit [LocallySmall.{w} Y.C] in
 /-- The inverse image of `AlgebraicGeometry.RingedToposHom.toposPointComp` is the inverse image
@@ -165,6 +167,7 @@ end AlgebraicGeometry.RingedToposHom
 /-! ### The small étale ringed topoi of two schemes -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -172,7 +175,7 @@ variable (B : BigEtaleSite.{u})
 
 /-- Sheafification of sheaves of abelian groups on the small étale site: the site is essentially
 small at the universe of the sections. -/
-instance hasSheafify_smallEtale_addCommGrpCat (S : Scheme.{u}) (hS : B.Contains S) :
+instance hasSheafify_smallEtale_addCommGrpCat (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasSheafify (SmallEtale.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite _ _
 
@@ -181,7 +184,7 @@ bijective maps: again because the site is essentially small.
 
 Not an instance (Mathlib's plus construction is the one sheafification route): the files that
 need it install it with `attribute [local instance]`, as this file does below. -/
-theorem wEqualsLocallyBijective_smallEtale_addCommGrpCat (S : Scheme.{u})
+theorem wEqualsLocallyBijective_smallEtale_addCommGrpCat (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (SmallEtale.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
@@ -195,7 +198,7 @@ spelling `Stacks.ringFiber` which the stalk maps of `Stacks.Sheaves.StalkPullbac
 `Stacks.ringFiber` that of the underlying *presheaf*; the two are the same ring, but only after
 unfolding `CategoryTheory.GrothendieckTopology.Point.sheafFiber`, which is not reducible, so
 instance search does not find the one at the other's spelling. -/
-theorem strictlyHenselianLocalRing_ringFiber_smallEtale (S : Scheme.{u}) (hS : B.Contains S)
+theorem strictlyHenselianLocalRing_ringFiber_smallEtale (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (p : (SmallEtale.topology B S hS).Point.{u}) :
     StrictlyHenselianLocalRing
       ↥(Stacks.ringFiber p (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)).O.obj) :=
@@ -239,3 +242,4 @@ theorem bijective_homOverMap_targetStalkRingMap
 end AlgebraicGeometry
 
 end
+end Stacks

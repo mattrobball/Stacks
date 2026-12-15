@@ -76,13 +76,15 @@ comparison morphism `p(x ×_z y) ⟶ p x ×_{p z} p y` is invertible, which is t
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮)
@@ -94,7 +96,7 @@ def cartesianArrows {X : 𝒳} (S : Sieve X) : Presieve X :=
   fun _ f => S.arrows f ∧ p.IsStronglyCartesian (p.map f) f
 
 /-- The strongly cartesian morphisms of a sieve are arrows of that sieve. -/
-lemma cartesianArrows_le {X : 𝒳} (S : Sieve X) : p.cartesianArrows S ≤ S.arrows :=
+lemma cartesianArrows_le {X : 𝒳} (S : Sieve X) : (Functor.cartesianArrows p S) ≤ S.arrows :=
   fun _ _ hf => hf.1
 
 variable [p.IsFibered] [HasPullbacks 𝒮]
@@ -114,7 +116,7 @@ of a product category there is an argument with no hypothesis on the base at all
 which uses the section `d ↦ (d, U)` instead. That statement is the specialised keeper for
 `Prod.snd`; this one is the general statement for an arbitrary fibred category, which nothing
 else provides, and the two are at different generality rather than duplicates. -/
-instance isContinuous_inheritedTopology : p.IsContinuous (p.inheritedTopology J) J := by
+instance isContinuous_inheritedTopology : p.IsContinuous ((inheritedTopology p J)) J := by
   have : (𝟭 𝒮).IsFibered := (CategoryTheory.Functor.isFiberedInGroupoids_id (𝒞 := 𝒮)).isFibered
   have h := ((CategoryTheory.Functor.isFibredOneMorphism_id
     p).isContinuous_and_isCocontinuous_inheritedTopology J).1
@@ -123,7 +125,7 @@ instance isContinuous_inheritedTopology : p.IsContinuous (p.inheritedTopology J)
 /-- **The structure functor of a fibred category is cocontinuous** from the topology `𝒳`
 inherits from `(𝒮, J)` to `J`, the other half of Stacks 06NW. Cocontinuity is what makes
 restriction along `p` exact, and so is a standing hypothesis of Stacks 07AC. -/
-instance isCocontinuous_inheritedTopology : p.IsCocontinuous (p.inheritedTopology J) J := by
+instance isCocontinuous_inheritedTopology : p.IsCocontinuous ((inheritedTopology p J)) J := by
   have : (𝟭 𝒮).IsFibered := (CategoryTheory.Functor.isFiberedInGroupoids_id (𝒞 := 𝒮)).isFibered
   have h := ((CategoryTheory.Functor.isFibredOneMorphism_id
     p).isContinuous_and_isCocontinuous_inheritedTopology J).2
@@ -135,23 +137,23 @@ generate is again a covering sieve for the topology inherited from `(𝒮, J)`.
 The proof is an induction over `CategoryTheory.Precoverage.Saturate`; see the module
 docstring. -/
 theorem generate_cartesianArrows_mem_inheritedTopology {X : 𝒳} (S : Sieve X)
-    (hS : S ∈ p.inheritedTopology J X) :
-    Sieve.generate (p.cartesianArrows S) ∈ p.inheritedTopology J X := by
+    (hS : S ∈ (inheritedTopology p J X)) :
+    Sieve.generate ((Functor.cartesianArrows p S)) ∈ (inheritedTopology p J X) := by
   rw [Functor.inheritedTopology_eq, Precoverage.mem_toGrothendieck_iff] at hS
   induction hS with
   | of X R hR =>
-    refine (p.inheritedTopology J).superset_covering ?_
+    refine ((inheritedTopology p J)).superset_covering ?_
       (Precoverage.generate_mem_toGrothendieck hR)
     refine Sieve.giGenerate.gc.monotone_l fun Y f hf => ?_
     exact ⟨⟨Y, 𝟙 Y, f, hf, by simp⟩, hR.1 f hf⟩
   | top X =>
-    have hid : Sieve.generate (p.cartesianArrows (⊤ : Sieve X)) = ⊤ :=
+    have hid : Sieve.generate ((Functor.cartesianArrows p (⊤ : Sieve X))) = ⊤ :=
       Sieve.id_mem_iff_eq_top.mp ⟨X, 𝟙 X, 𝟙 X, ⟨trivial, inferInstance⟩, by simp⟩
     rw [hid]
-    exact (p.inheritedTopology J).top_mem X
+    exact ((inheritedTopology p J)).top_mem X
   | pullback X S _ Y f ih =>
-    refine (p.inheritedTopology J).superset_covering ?_
-      ((p.inheritedTopology J).pullback_stable f ih)
+    refine ((inheritedTopology p J)).superset_covering ?_
+      (((inheritedTopology p J)).pullback_stable f ih)
     rintro W h ⟨Z, a, g, ⟨hgS, hgc⟩, hfac⟩
     have := hgc
     have : HasPullback g f := IsFibered.hasPullback_of_isStronglyCartesian p g f
@@ -164,18 +166,18 @@ theorem generate_cartesianArrows_mem_inheritedTopology {X : 𝒳} (S : Sieve X)
     exact ⟨pullback g f, pullback.lift a h hfac, pullback.snd g f, ⟨hmem, hcart⟩,
       pullback.lift_snd _ _ _⟩
   | transitive X S R _ hSR ihS ihR =>
-    refine (p.inheritedTopology J).transitive ihS _ ?_
+    refine ((inheritedTopology p J)).transitive ihS _ ?_
     rintro Z g ⟨W, a, g₀, ⟨hg₀S, hg₀c⟩, rfl⟩
     have := hg₀c
-    refine (p.inheritedTopology J).superset_covering ?_
-      ((p.inheritedTopology J).pullback_stable a (ihR hg₀S))
+    refine ((inheritedTopology p J)).superset_covering ?_
+      (((inheritedTopology p J)).pullback_stable a (ihR hg₀S))
     rw [Sieve.pullback_comp]
     refine Sieve.pullback_monotone a ?_
     rintro V h ⟨T, b, c, ⟨hcS, hcc⟩, rfl⟩
     have := hcc
     refine ⟨T, b, c ≫ g₀, ⟨hcS, ?_⟩, by simp⟩
     rw [p.map_comp]
-    exact IsStronglyCartesian.comp p
+    exact Functor.IsStronglyCartesian.comp p
 
 /-- **The inherited topology satisfies the covering-pullback clause of Stacks continuity**,
 clause (2) of Sites Definition 00WV for the structure functor `p` of a fibred category. The
@@ -183,10 +185,10 @@ cofinal covering families are the strongly cartesian morphisms of the covering s
 `generate_cartesianArrows_mem_inheritedTopology`; their pullbacks along arbitrary morphisms
 exist and are preserved by `p`, both halves being Stacks 06N5. -/
 instance preservesCoveringPullbacks_inheritedTopology :
-    Stacks.Sites.PreservesCoveringPullbacks (p.inheritedTopology J) p where
+    Stacks.Sites.PreservesCoveringPullbacks ((inheritedTopology p J)) p where
   exists_cover X S hS := by
-    refine ⟨p.cartesianArrows S, p.generate_cartesianArrows_mem_inheritedTopology J S hS,
-      p.cartesianArrows_le S, ?_⟩
+    refine ⟨(Functor.cartesianArrows p S), (Functor.generate_cartesianArrows_mem_inheritedTopology p J S hS),
+      (Functor.cartesianArrows_le p S), ?_⟩
     intro Y f hf W g
     have := hf.2
     have hpb : HasPullback f g := IsFibered.hasPullback_of_isStronglyCartesian p f g
@@ -200,3 +202,4 @@ instance preservesCoveringPullbacks_inheritedTopology :
 end CategoryTheory.Functor
 
 end
+end Stacks

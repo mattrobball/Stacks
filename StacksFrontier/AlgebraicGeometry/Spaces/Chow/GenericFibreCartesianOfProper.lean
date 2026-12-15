@@ -13,13 +13,15 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Surjective
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -150,7 +152,7 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint_of_isProper {p : X �
   -- Step 2: the restriction `pW : X ×_Y W ⟶ W` and its properties.
   have hsq : IsPullback (pullback.fst p W.ι) (pullback.snd p W.ι) p W.ι :=
     IsPullback.of_hasPullback p W.ι
-  have hXW : IsAlgebraicSpace D.site D.base D.base_mem (pullback p W.ι) :=
+  have hXW : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback p W.ι) :=
     isAlgebraicSpace_pullback D.site D.base D.base_mem p W.ι hX.1 hWopen.1 hY.1
   have hrep : yoneda.relativelyRepresentable (pullback.snd p W.ι) :=
     relativelyRepresentable_of_isFinite D.site D.base D.base_mem hXW.isSheaf hWopen.1.isSheaf
@@ -160,14 +162,14 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint_of_isProper {p : X �
     isEtale_pullback_fst D.site D.base D.base_mem hX.1 hY.1 hWopen.1 p W.ι hetW
   have hdecW : IsDecentSpace D.site D.base D.base_mem W.toFunctor :=
     isDecentSpace_of_isOpenSubspace D.site D.base D.base_mem hY.1 hintY.2.1 hWopen
-  have hdecXW : IsDecentSpace D.site D.base D.base_mem (pullback p W.ι) :=
+  have hdecXW : IsDecentSpace D.site D.base D.base_mem (Limits.pullback p W.ι) :=
     isDecentSpace_of_isEtale D.site D.base D.base_mem (pullback.fst p W.ι) hXW hX.1 hetfst
       hintX.2.1
-  have hredXW : HasEtaleLocalProperty D.site D.base D.base_mem (pullback p W.ι)
-      (fun T : Scheme.{u} => IsReduced T) :=
+  have hredXW : HasEtaleLocalProperty D.site D.base D.base_mem (Limits.pullback p W.ι)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_isEtale D.site D.base D.base_mem hXW hX.1 hetfst hintX.1
   have hredW : HasEtaleLocalProperty D.site D.base D.base_mem W.toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_isEtale D.site D.base D.base_mem hWopen.1 hY.1 hetW hintY.1
   -- Step 3: the point of `X ×_Y W` over the generic points.
   obtain ⟨xW, hxW1, hxW2⟩ := exists_points_of_isPullback D.site D.base D.base_mem hsq
@@ -176,12 +178,12 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint_of_isProper {p : X �
       (pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) xW) = 0 := by
     rw [hxW2, ← localRingDimension_pointsMap_of_etale D.site D.base D.base_mem hWopen.1 hY.1
       W.ι hetW w, hw, hld]
-  have hfib : ∀ y y' : points D.site D.base D.base_mem (pullback p W.ι),
+  have hfib : ∀ y y' : points D.site D.base D.base_mem (Limits.pullback p W.ι),
       pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) y =
           pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) xW →
         pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) y' =
           pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) xW → y = y' := by
-    have hfst : ∀ y : points D.site D.base D.base_mem (pullback p W.ι),
+    have hfst : ∀ y : points D.site D.base D.base_mem (Limits.pullback p W.ι),
         pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) y =
           pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) xW →
         pointsMap D.site D.base D.base_mem _ (pullback.fst p W.ι) y =
@@ -199,7 +201,7 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint_of_isProper {p : X �
     hXW hWopen.1 hdecXW hdecW hredXW hredW xW hdimW hfib
   have hpaste := hgW.paste_horiz hsq
   -- Step 5: transport to the chosen residue-field points of `X` and `Y`.
-  let rX := (residueFieldRepresentative D.site D.base D.base_mem (pullback p W.ι) hdecXW xW).val
+  let rX := (residueFieldRepresentative D.site D.base D.base_mem (Limits.pullback p W.ι) hdecXW xW).val
   let rY := (residueFieldRepresentative D.site D.base D.base_mem W.toFunctor hdecW
     (pointsMap D.site D.base D.base_mem _ (pullback.snd p W.ι) xW)).val
   let qX := FieldValuedPoint.map D.site D.base D.base_mem _ (pullback.fst p W.ι) rX
@@ -233,3 +235,4 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint_of_isProper {p : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

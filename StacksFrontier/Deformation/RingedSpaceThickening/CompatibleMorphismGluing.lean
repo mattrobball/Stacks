@@ -29,9 +29,10 @@ difference `Δ` of the two conormal homomorphisms, `c ∘ g^*(𝒥_X/𝒥_X² �
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal conormalClass tensorDifferential)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
@@ -452,3 +453,4 @@ end Difference
 end AlgebraicGeometry.RingedSpaceThickening.LiftGluing
 
 end
+end Stacks

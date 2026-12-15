@@ -117,13 +117,13 @@ namespace AlgebraicGeometry
 /-- **A morphism locally of finite type all of whose fibres have dimension at most `0` is
 locally quasi-finite.** Each fibre is locally Noetherian, hence locally Artinian by its
 dimension bound, hence discrete. -/
-theorem locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero {X Y : Scheme.{u}}
     (f : X ⟶ Y) [LocallyOfFiniteType f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞)) :
     LocallyQuasiFinite f := by
   rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro y
-  have := isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
+  have := Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
   have : IsLocallyArtinian (f.fiber y) :=
     IsLocallyArtinian.of_topologicalKrullDim_le_zero (by simpa using hdim y)
   exact _root_.isDiscrete_iff_discreteTopology.mpr
@@ -133,12 +133,12 @@ theorem locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero {X Y : Sc
 Zariski's main theorem, [Stacks, Tag 02OH], in Mathlib's form
 `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`. -/
 @[ega "III 4.4.5" "special case", ega "IV 18.12.4"]
-theorem isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞)) :
     IsFinite f :=
   have : LocallyQuasiFinite f :=
-    locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero f hdim
+    Stacks.AlgebraicGeometry.locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero f hdim
   IsFinite.of_isProper_of_locallyQuasiFinite f
 
 end AlgebraicGeometry

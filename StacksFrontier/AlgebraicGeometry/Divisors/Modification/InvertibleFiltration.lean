@@ -55,7 +55,7 @@ birational. -/
 theorem isBirational_of_isOpenImmersion_factorization
     {U X Y : Scheme.{u}} [IrreducibleSpace U] [IrreducibleSpace X] [IrreducibleSpace Y]
     (i : U ⟶ X) (j : U ⟶ Y) (f : X ⟶ Y) [IsOpenImmersion i] [IsDominant i]
-    [IsOpenImmersion j] [IsDominant j] (h : i ≫ f = j) : IsBirational f := by
+    [IsOpenImmersion j] [IsDominant j] (h : i ≫ f = j) : AlgebraicGeometry.IsBirational f := by
   have hmap {A B : Scheme.{u}} [IrreducibleSpace A] [IrreducibleSpace B] (g : A ⟶ B)
       [IsDominant g] : g (genericPoint A) = genericPoint B := by
     refine IsGenericPoint.eq ?_ (genericPoint_spec B)
@@ -79,16 +79,16 @@ theorem isBirational_of_isOpenImmersion_factorization
 
 /-- Let `X` be integral, `p : P ⟶ X` proper and `s` a section of `p` over a nonempty open
 `U ⊆ X`. The projection to `X` of the scheme-theoretic image of `s` is a modification of `X`. -/
-theorem isModification_imageι_comp {X P : Scheme.{u}} [IsIntegral X] (p : P ⟶ X) [IsProper p]
+theorem isModification_imageι_comp {X P : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (p : P ⟶ X) [IsProper p]
     (U : X.Opens) [Nonempty U] (s : U.toScheme ⟶ P) (hs : s ≫ p = U.ι) :
-    IsModification (s.imageι ≫ p) := by
-  have : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
+    AlgebraicGeometry.IsModification (s.imageι ≫ p) := by
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
   have : IrreducibleSpace U.toScheme := inferInstance
   have : IsImmersion (s ≫ p) := by rw [hs]; infer_instance
   have : IsImmersion s := IsImmersion.of_comp s p
-  have : IsOpenImmersion s.toImage := isOpenImmersion_toImage s (.inr inferInstance)
-  have : IsDominant s.toImage := isDominant_toImage s (.inr inferInstance)
-  have : IsReduced s.image := inferInstance
+  have : IsOpenImmersion s.toImage := AlgebraicGeometry.isOpenImmersion_toImage s (.inr inferInstance)
+  have : IsDominant s.toImage := AlgebraicGeometry.isDominant_toImage s (.inr inferInstance)
+  have : AlgebraicGeometry.IsReduced s.image := inferInstance
   have : IrreducibleSpace s.image := by
     refine (irreducibleSpace_def _).mpr ?_
     change IsIrreducible (Set.univ : Set s.image)
@@ -150,17 +150,17 @@ finite locally free `𝒪_X`-module of rank `r`. There is a modification `f : X'
 `f^*ℰ` has a filtration of length `r` whose successive quotients are invertible
 `𝒪_{X'}`-modules. -/
 theorem exists_modification_hasInvertibleFiltration
-    (hdatum : ∀ (Y : Scheme.{u}) [IsIntegral Y] (F : Y.Modules) (m : ℕ),
+    (hdatum : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (F : Y.Modules) (m : ℕ),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (m + 2) →
         Nonempty (BundleSplittingDatum Y F (m + 1)))
-    (r : ℕ) (X : Scheme.{u}) [IsIntegral X] (E : X.Modules)
+    (r : ℕ) (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), IsModification f ∧
+    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), AlgebraicGeometry.IsModification f ∧
       HasInvertibleFiltration X' ((Scheme.Modules.pullback f).obj E) r := by
   induction r using Nat.strong_induction_on generalizing X with
   | ind r ih =>
     by_cases hr : r ≤ 1
-    · exact ⟨X, 𝟙 X, isModification_id X,
+    · exact ⟨X, 𝟙 X, AlgebraicGeometry.isModification_id X,
         HasInvertibleFiltration.of_iso ((Scheme.Modules.pullbackId X).app E).symm
           (Stacks.WeilCohomology.hasInvertibleFiltration_of_rank_le_one E r hE hr)⟩
     obtain ⟨m, hm⟩ : ∃ m, r = m + 2 := ⟨r - 2, by omega⟩
@@ -169,7 +169,7 @@ theorem exists_modification_hasInvertibleFiltration
     have := D.isProper_proj
     have := D.nonempty_trivialOpen
     have hmod := isModification_imageι_comp D.proj D.trivialOpen D.sect D.sect_comp_proj
-    have : IsIntegral D.sect.image := hmod.2.2
+    have : AlgebraicGeometry.IsIntegral D.sect.image := hmod.2.2
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.sub (m + 1) :=
       D.sub_rank
     obtain ⟨Z, g, hg, hfilt⟩ := ih (m + 1) (by omega) D.sect.image

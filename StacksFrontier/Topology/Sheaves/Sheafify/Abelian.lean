@@ -50,6 +50,7 @@ the underlying presheaf of sets. Part 2 records the resulting adjunction.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -404,3 +405,4 @@ theorem sheafifyAb_unit_underlying_set (F : AbelianPresheafCat X) :
         toSetSheafify X (underlyingSetPresheaf X F) :=
   ⟨canonicalSetIso X F, canonicalSetIso_hom_fac X F⟩
 
+end Stacks

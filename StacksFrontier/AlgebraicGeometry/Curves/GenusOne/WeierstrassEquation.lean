@@ -36,9 +36,10 @@ infinity. Finally the plane cubic is smooth over `k`, being isomorphic to `X`, s
 is a unit.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.Divisors (modulesInvertibleSheaf)
@@ -47,6 +48,7 @@ open AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -62,32 +64,32 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.sectionAlgebra
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **A curve of genus one with a rational point has a Weierstrass equation.** Let `X` be proper
 and smooth of relative dimension one over a field `k`, with `dim_k H⁰(X, 𝒪_X) = 1` and genus one,
 and let `p` be a section of `X ⟶ Spec k`. Then there are a Weierstrass curve `C` over `k` with
 invertible discriminant and an isomorphism of `X` with its plane cubic over `k` carrying `p` to the
 point `(0 : 1 : 0)`. -/
-theorem exists_weierstrassCurve_iso [IsProper f] [SmoothOfRelativeDimension 1 f]
+theorem exists_weierstrassCurve_iso [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (hg : genus f = 1)
-    (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) :
+    (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) :
     ∃ (C : WeierstrassCurve k) (_ : C.IsElliptic) (e : X ≅ projOf C),
       e.hom ≫ projectionOf C = f ∧ p ≫ e.hom = zeroOf C := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   have := isIntegral f h0
   have := isCurve f h0
   have := isDiscreteValuationRing_stalk f h0 p hp
   have hx := isClosed_point f p hp
   have := isEffectiveCartierDivisor_pow f h0 p hp 3
   set L := modulesInvertibleSheaf
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, hx⟩ : Closeds X) ^ 3) with hLdef
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, hx⟩ : Closeds X) ^ 3) with hLdef
   have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   have hdeg : invertibleCurveDegree k f hdim L = (3 : ℕ) :=
     invertibleCurveDegree_vanishingIdeal_point_pow f h0 hdim p hp 3
   -- the abstract data
   have hfin : ∀ m, FiniteDimensional k (gradingK L k m) := fun m =>
-    have : FiniteDimensional k (cohomologyOverField k (X ↘ Spec (.of k)) (natTensorPow L m) 0) :=
+    have : FiniteDimensional k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k)) (natTensorPow L m) 0) :=
       finiteDimensional_cohomologyOverField_natTensorPow f L m 0
     finiteDimensional_gradingK L k m
   have : Nontrivial (sectionRing L) := by
@@ -128,7 +130,7 @@ theorem exists_weierstrassCurve_iso [IsProper f] [SmoothOfRelativeDimension 1 f]
   have hL : Stacks.Ample.IsAmple X L :=
     Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple X L
       ((isAmple_iff_invertibleCurveDegree_pos k f hdim L).mpr (by rw [hdeg]; norm_num))
-  have hUC : UniversallyClosed X.toSpecΓ :=
+  have hUC : AlgebraicGeometry.UniversallyClosed X.toSpecΓ :=
     Stacks.SectionRingProjMorphism.ToSpecZero.universallyClosed_toSpecΓ f
   have := isIso_weierstrassModelHom L k hL C φ hker hv hsurj hUC
   set e := asIso (weierstrassModelHom L k hL C φ hker hv hsurj) with he
@@ -136,19 +138,19 @@ theorem exists_weierstrassCurve_iso [IsProper f] [SmoothOfRelativeDimension 1 f]
     hsurj
   refine ⟨C, ?_, e, hover, ?_⟩
   · -- the discriminant is a unit
-    have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+    have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
     have hproj : projectionOf C = e.inv ≫ f := by rw [← hover, Iso.inv_hom_id_assoc]
-    have : Smooth (projectionOf C) := by rw [hproj]; infer_instance
+    have : AlgebraicGeometry.Smooth (projectionOf C) := by rw [hproj]; infer_instance
     exact isElliptic_of_smooth C
   · -- the point goes to infinity
     refine eq_zeroOf_of_notMem_basicOpenOf C _ (by rw [Category.assoc, hover, hp]) ?_
     intro hmem
     have hpre : point p ∈ e.hom ⁻¹ᵁ basicOpenOf C (coordOf C 2) := hmem
     change point p ∈ Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ
-      (Proj.map _ (Proj.irrelevant_le_map_of_surjective _
+      (AlgebraicGeometry.Proj.map _ (Proj.irrelevant_le_map_of_surjective _
         (bijective_weierstrassRingHom C φ hker hsurj).2) ⁻¹ᵁ
-          Proj.basicOpen (gradingOf C) (coordOf C 2)) at hpre
-    rw [Proj.map_preimage_basicOpen] at hpre
+          AlgebraicGeometry.Proj.basicOpen (gradingOf C) (coordOf C 2)) at hpre
+    rw [AlgebraicGeometry.Proj.map_preimage_basicOpen] at hpre
     have hz : (weierstrassGradedHom (Stacks.AmpleFiniteAvoidance.grading L) C φ hker
         (algebraMap_mem_grading_zero L k) hv) (coordOf C 2) =
         DirectSum.of (powSections L) 1 (pointSection hx 3) := by
@@ -162,3 +164,4 @@ theorem exists_weierstrassCurve_iso [IsProper f] [SmoothOfRelativeDimension 1 f]
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

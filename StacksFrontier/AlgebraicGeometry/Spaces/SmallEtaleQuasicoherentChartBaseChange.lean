@@ -60,15 +60,17 @@ The base-change property proved here is the affine-chart case of Stacks 03DX.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **A quasi-coherent `𝒪_F`-module has a global presentation after restriction to a chart whose
@@ -83,9 +85,9 @@ the slice definitionally, and the presentation obtained there is brought back do
 theorem hasGlobalPresentation_over_of_isQuasicoherentOnSite
     (M : SheafOfModules.{m}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hM : M.IsQuasicoherentOnSite) (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
-    (M.over V).HasGlobalPresentation :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (V : (smallEtaleRingedSite B S hS F hF).C)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
+    (SheafOfModules.HasGlobalPresentation (M.over V)) :=
   SheafOfModules.HasGlobalPresentation.of_uliftForPresentation'.{u + 1, u, u, m, u + 1}
     (hasAffineChartPresentations B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
@@ -107,10 +109,10 @@ covering family. -/
 theorem bijective_liftBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{m}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {TL WL : (smallEtaleRingedSite B S hS F hF).C} (hl : WL ⟶ TL)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj TL)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj WL)))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj TL)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj WL)))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [algAB : Algebra A Bc]
     [Module A (M.val.obj (op TL))] [Module A (M.val.obj (op WL))] [Module Bc (M.val.obj (op WL))]
     [IsScalarTower A Bc (M.val.obj (op WL))]
@@ -149,10 +151,10 @@ chart itself. -/
 theorem hasSectionBaseChangeAt_of_isQuasicoherentOnSite
     (M : SheafOfModules.{m}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hM : M.IsQuasicoherentOnSite) {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {V : (smallEtaleRingedSite B S hS F hF).C}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
     HasSectionBaseChangeAt B S hS F hF (M.over V) W :=
   bijective_liftBaseChange_gamma_of_hasGlobalPresentation_overChart B S hS F hF M
@@ -164,3 +166,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

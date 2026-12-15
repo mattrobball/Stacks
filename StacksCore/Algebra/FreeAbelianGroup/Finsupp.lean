@@ -22,29 +22,32 @@ isomorphism between their biproducts.
 
 @[expose] public section
 
+namespace Stacks
 namespace FreeAddCommGroup
+open scoped _root_.FreeAddCommGroup
 
 variable {X : Type*}
 
 /-- The coefficient of `x` in the sum of the generators along a list `l` is the number of
 occurrences of `x` in `l`. -/
 theorem coeff_list_sum_map_of [BEq X] [LawfulBEq X] (x : X) (l : List X) :
-    coeff x (l.map of).sum = l.count x := by
+    FreeAddCommGroup.coeff x (l.map FreeAddCommGroup.of).sum = l.count x := by
   classical
   induction l with
   | nil => simp
   | cons y l ih =>
-    rw [List.map_cons, List.sum_cons, map_add, ih, List.count_cons, coeff_of]
+    rw [List.map_cons, List.sum_cons, map_add, ih, List.count_cons, FreeAddCommGroup.coeff_of]
     simp [eq_comm (a := x), add_comm]
 
 /-- Two lists have the same sum of generators in `FreeAddCommGroup X` if and only if one is a
 permutation of the other. -/
 theorem list_sum_map_of_eq_list_sum_map_of_iff_perm {l l' : List X} :
-    (l.map of).sum = (l'.map of).sum ↔ l.Perm l' := by
+    (l.map FreeAddCommGroup.of).sum = (l'.map FreeAddCommGroup.of).sum ↔ l.Perm l' := by
   refine ⟨fun h ↦ ?_, fun h ↦ (h.map _).sum_eq⟩
   classical
   refine List.perm_iff_count.2 fun x ↦ ?_
-  have := congrArg (coeff x) h
+  have := congrArg (FreeAddCommGroup.coeff x) h
   rwa [coeff_list_sum_map_of, coeff_list_sum_map_of, Nat.cast_inj] at this
 
 end FreeAddCommGroup
+end Stacks

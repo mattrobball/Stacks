@@ -70,15 +70,17 @@ to `Q`, hence reduced when `Q` is, with the image of the points of `Q` as point 
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restricting a chart to a monomorphism into its scheme -/
 
@@ -103,14 +105,14 @@ def restrictedChart :
     schemeStack.{u, w} B S hS V ⟶ fullSubcategoryAlgebraicStack 𝒳 P hP :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     { toFunctor := ObjectProperty.lift _
-        (CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS i).hom ⋙
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS i).hom ⋙
           a.hom.hom.toFunctor)
         (prop_obj_overMap_of_forall_iff B S hS a P i hmem)
       w := by
         have hw : a.hom.hom.toFunctor ⋙ 𝒳.val.val.p =
             (schemeStack.{u, w} B S hS U).val.val.p :=
           a.hom.hom.w
-        exact (congrArg (fun G => CatFiberedInGroupoids.homFunctor
+        exact (congrArg (fun G => CategoryTheory.CatFiberedInGroupoids.homFunctor
           (schemeStackMap.{u, w} B S hS i).hom ⋙ G) hw).trans
             (schemeStackMap.{u, w} B S hS i).hom.hom.w })
 
@@ -145,12 +147,12 @@ theorem nonempty_equivalenceOver_restrictedChart_baseChange [P.IsClosedUnderIsom
     (y : BigFppfOver B T.left.obj T.left.property ⥤ (fullSubcategoryBased 𝒳 P).obj)
     (hy : y ⋙ (fullSubcategoryBased 𝒳 P).p = Over.map T.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
         (schemeStack.{u, w} B S hS V).val.val.p (fullSubcategoryBased 𝒳 P).p y
-        (CatFiberedInGroupoids.homFunctor (restrictedChart B S hS a P hP i hmem).hom))
-      (TwoFibreProductOver.fst (Over.map T.hom) (schemeStack.{u, w} B S hS U).val.val.p
-        𝒳.val.val.p (y ⋙ P.ι) (CatFiberedInGroupoids.homFunctor a.hom))) := by
-  let ιF := CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS i).hom
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictedChart B S hS a P hP i hmem).hom))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) (schemeStack.{u, w} B S hS U).val.val.p
+        𝒳.val.val.p (y ⋙ P.ι) (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom))) := by
+  let ιF := CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS i).hom
   have hA : ιF ⋙ (schemeStack.{u, w} B S hS U).val.val.p =
       (schemeStack.{u, w} B S hS V).val.val.p :=
     (schemeStackMap.{u, w} B S hS i).hom.hom.w
@@ -158,7 +160,7 @@ theorem nonempty_equivalenceOver_restrictedChart_baseChange [P.IsClosedUnderIsom
   have hfaith := faithful_homFunctor_schemeStackMap.{u, w} B S hS i
   have hw : a.hom.hom.toFunctor ⋙ 𝒳.val.val.p = (schemeStack.{u, w} B S hS U).val.val.p :=
     a.hom.hom.w
-  have hlift : ∀ Q : TwoFibreProductOver (Over.map T.hom)
+  have hlift : ∀ Q : CategoryTheory.TwoFibreProductOver (Over.map T.hom)
       (schemeStack.{u, w} B S hS U).val.val.p 𝒳.val.val.p (y ⋙ P.ι) a.hom.hom.toFunctor,
       ∃ (x' : (schemeStack.{u, w} B S hS V).val.val.obj)
       (_ : (schemeStack.{u, w} B S hS V).val.val.p.obj x' =
@@ -174,7 +176,7 @@ theorem nonempty_equivalenceOver_restrictedChart_baseChange [P.IsClosedUnderIsom
       rw [Category.id_comp]
       exact hg
     · exact IsHomLift.of_fac' _ _ _ rfl rfl rfl
-  have hK := TwoFibreProductOver.isEquivalence_precomposeSnd_of_full_of_faithful
+  have hK := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd_of_full_of_faithful
     (pT := Over.map T.hom) (pℬ := 𝒳.val.val.p)
     (G := y ⋙ P.ι) (F := a.hom.hom.toFunctor)
     (a := ιF) (overMap_isFiberedInGroupoids T.hom)
@@ -188,10 +190,10 @@ theorem nonempty_equivalenceOver_restrictedChart_baseChange [P.IsClosedUnderIsom
     𝒳.val.val.p (y ⋙ P.ι) a.hom.hom.toFunctor (schemeStack.{u, w} B S hS U).val.property
     𝒳.val.property hy hw
   obtain ⟨E₂⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h₁ h₂
-    (TwoFibreProductOver.precomposeSnd (pT := Over.map T.hom) (pℬ := 𝒳.val.val.p)
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd (pT := Over.map T.hom) (pℬ := 𝒳.val.val.p)
       (y ⋙ P.ι) a.hom.hom.toFunctor ιF hA)
-    (TwoFibreProductOver.precomposeSnd_comp_fst _ _ _ _) hK
-  exact ⟨(TwoFibreProductOver.mapBaseFstEquivalenceOver (b := P.ι) rfl).trans E₂⟩
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd_comp_fst _ _ _ _) hK
+  exact ⟨(CategoryTheory.TwoFibreProductOver.mapBaseFstEquivalenceOver (b := P.ι) rfl).trans E₂⟩
 
 variable (hrep : IsRepresentableByAlgebraicSpaces B S hS a.hom.hom)
 
@@ -264,7 +266,7 @@ include hmem hsmooth hsurj in
 /-- **The substack is reduced when `V` is**: the restricted chart is a smooth surjective chart
 of it by the scheme `V`. -/
 theorem isReducedStack_of_restrictedChart [P.IsClosedUnderIsomorphisms] (hi : Mono i)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)] :
     IsReducedStack B S hS (fullSubcategoryAlgebraicStack 𝒳 P hP) := by
   obtain ⟨hsm, hs⟩ := isSmooth_and_isSurjective_restrictedChart B S hS a P hP i hmem hrep
     hsmooth hsurj hi
@@ -336,7 +338,7 @@ private theorem isHomLift_map_overHomMk (a : schemeStack.{u, w} B S hS U ⟶ �
     𝒳.val.val.p.IsHomLift g
       (a.hom.hom.toFunctor.map (Over.homMk g rfl : Over.mk (g ≫ h) ⟶ Over.mk h)) :=
   have hw : a.hom.hom.toFunctor ⋙ 𝒳.val.val.p = Over.forget U := a.hom.hom.w
-  PresheafOfCategories.isHomLift_map_of_comp hw g _ (IsHomLift.of_fac' _ _ _ rfl rfl (by simp))
+  CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw g _ (IsHomLift.of_fac' _ _ _ rfl rfl (by simp))
 
 /-- A morphism out of the image under a chart of `h : W ⟶ U` lies over some `j : W ⟶ W'`. -/
 private theorem exists_isHomLift_of_hom (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
@@ -475,13 +477,13 @@ theorem nonempty_equivalenceOver_invariantSubschemeChart_baseChange (T : BigFppf
     (hy : y ⋙ (fullSubcategoryBased 𝒳 (invariantSubschemeProperty B S hS a Z)).p =
       Over.map T.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
         (schemeStack.{u, w} B S hS (Space.subschemeObject B S hS Z hZ)).val.val.p
         (fullSubcategoryBased 𝒳 (invariantSubschemeProperty B S hS a Z)).p y
-        (CatFiberedInGroupoids.homFunctor (invariantSubschemeChart B S hS hinv hZ hP).hom))
-      (TwoFibreProductOver.fst (Over.map T.hom) (schemeStack.{u, w} B S hS U).val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (invariantSubschemeChart B S hS hinv hZ hP).hom))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) (schemeStack.{u, w} B S hS U).val.val.p
         𝒳.val.val.p (y ⋙ (invariantSubschemeProperty B S hS a Z).ι)
-        (CatFiberedInGroupoids.homFunctor a.hom))) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom))) :=
   nonempty_equivalenceOver_restrictedChart_baseChange B S hS a _ hP _ _
     (mono_subschemeι B S hS hZ) T y hy
 
@@ -519,11 +521,11 @@ theorem range_pointsMap_invariantSubschemeProperty :
 
 include hinv hZ hsmooth hsurj in
 /-- **The substack is reduced when `Z` is.** -/
-theorem isReducedStack_invariantSubschemeProperty [IsReduced (Z : Scheme.{u})] :
+theorem isReducedStack_invariantSubschemeProperty [AlgebraicGeometry.IsReduced (Z : AlgebraicGeometry.Scheme.{u})] :
     IsReducedStack B S hS
       (fullSubcategoryAlgebraicStack 𝒳 (invariantSubschemeProperty B S hS a Z) hP) :=
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj (Space.subschemeObject B S hS Z hZ)) :=
-    inferInstanceAs (IsReduced (Z : Scheme.{u}))
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (Space.subschemeObject B S hS Z hZ)) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (Z : AlgebraicGeometry.Scheme.{u}))
   isReducedStack_of_restrictedChart B S hS a _ hP _
     (invariantSubschemeProperty_obj_iff B S hS hinv hZ) hrep hsmooth hsurj
     (mono_subschemeι B S hS hZ)
@@ -607,7 +609,7 @@ theorem pointsWithin_obj_iff_exists_comp (W : BigFppfOver B S hS) (h : W ⟶ U) 
   rw [pointsWithin_obj_iff_range_subset B S hS a Ω h, hΩ]
   refine ⟨Space.exists_factorization_of_isOpenImmersion j hj h, ?_⟩
   rintro ⟨g, rfl⟩
-  rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   exact Set.image_subset_range _ _
 
 include hj in
@@ -704,13 +706,13 @@ theorem openClosedComparison_comp :
 faithful, both sides having the morphisms of `𝒳`, and surjective on objects. -/
 theorem isEquivalence_openClosedComparison :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom) := by
-  have hfaith : (CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).Faithful :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom) := by
+  have hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).Faithful :=
     ⟨fun {_ _} f g hfg => ObjectProperty.hom_ext _ (ObjectProperty.hom_ext _
       (congrArg (fun k => k.hom) hfg))⟩
-  have hfull : (CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).Full :=
+  have hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).Full :=
     ⟨fun {_ _} f => ⟨ObjectProperty.homMk (ObjectProperty.homMk f.hom), rfl⟩⟩
-  have hess : (CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).EssSurj :=
+  have hess : (CategoryTheory.CatFiberedInGroupoids.homFunctor (openClosedComparison O Q hQ hP).hom).EssSurj :=
     ⟨fun x => ⟨⟨⟨x.obj, x.property.1⟩, x.property.2⟩, ⟨Iso.refl _⟩⟩⟩
   exact Functor.IsEquivalence.mk
 
@@ -732,10 +734,10 @@ include hQ hP in
 the iterated full subcategory**: the comparison has underlying functor an equivalence, and a
 quasi-inverse over the site with vertical unit and counit is supplied by **Stacks 003Z**. -/
 theorem nonempty_equivalence_openClosedProperty :
-    Nonempty (BasedCategory.Equivalence
+    Nonempty (CategoryTheory.BasedCategory.Equivalence
       (fullSubcategoryBased (fullSubcategoryAlgebraicStack 𝒳 O.property O.isAlgebraic) Q)
       (fullSubcategoryBased 𝒳 (openClosedProperty O Q))) := by
-  obtain ⟨G, hG, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨G, hG, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (fullSubcategoryAlgebraicStack _ Q hQ).val.val.p
     (fullSubcategoryAlgebraicStack 𝒳 (openClosedProperty O Q) hP).val.val.p
     (fullSubcategoryAlgebraicStack _ Q hQ).val.property
@@ -785,7 +787,7 @@ theorem isLocallyClosedSubstack_openClosedProperty
       (AlgebraicStacks.isImmersion_of_isClosedImmersion B S hS _ hQci)
       ⟨O.isOpenImmersion.1, fun U y hy F hF he =>
         Space.isImmersion_of_isOpenImmersion B S hS (O.isOpenImmersion.2 U y hy F hF he)⟩
-  have heq : openClosedProperty O Q = (CatFiberedInGroupoids.homFunctor i.hom).essImage := by
+  have heq : openClosedProperty O Q = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage := by
     ext x
     constructor
     · rintro ⟨hx, hq⟩
@@ -801,3 +803,4 @@ end OpenClosed
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

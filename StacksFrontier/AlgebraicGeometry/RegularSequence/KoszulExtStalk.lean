@@ -113,7 +113,7 @@ def ringedSpace : RingedSpace.{u, u} where
 uses. -/
 theorem ringSheaf_ringedSpace :
     structureSheafRing (ringedSpace Rc) =
-      toRingCat (Opens.grothendieckTopology ↥X) Rc :=
+      CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc :=
   rfl
 
 /-- **An isomorphism of sheaves of modules is a linear isomorphism on every stalk.** The
@@ -147,13 +147,13 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
 
 /-- **The free sheaf on `r` generators is of finite presentation.** It is free on a finite index
 type, so it is its own presentation with no relations. -/
 theorem isFinitePresentation_koszulFreeSheaf : (koszulFreeSheaf Rc r).IsFinitePresentation :=
   Stacks.Tag01PJFiniteColimits.isFinitePresentation_free
-    (R := toRingCat (Opens.grothendieckTopology ↥X) Rc) (ULift.{u} (Fin r))
+    (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) (ULift.{u} (Fin r))
 
 /-- **The exterior powers of `(O♯)ʳ` are of finite presentation.** The free sheaf on `r`
 generators is of finite presentation, and the exterior powers of a sheaf of modules of finite
@@ -201,11 +201,11 @@ homomorphism `s : ⋀ᵐ((O♯)ʳ)|_U ⟶ (O♯/I)|_U`, evaluated on the basis w
 the exterior power. -/
 theorem extStalkEquiv_germ (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation] (m : ℕ)
     (x : X) (U : Opens X) (hxU : x ∈ U)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
       (quotient Rc (φ := φ))).val.obj (op U)) (i : Fin m → Fin r) :
     extStalkEquiv Rc K m x
         ((modStalkEquivOfIso Rc (extIsoInternalHomExteriorPower Rc K m) x).symm
-          (germAt (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
+          (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
             (quotient Rc (φ := φ))) U x hxU s))
         (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Rc.obj x) m fun j => Pi.single (i j) 1)
       = germAt (quotient Rc (φ := φ)) U x hxU
@@ -253,11 +253,11 @@ the value of `s` on the `j`-th generator of the first exterior power. So the ide
 carries the `j`-th basis section to the `j`-th coordinate functional. -/
 theorem ext1StalkEquiv_germ (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
     (x : X) (U : Opens X) (hxU : x ∈ U)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower 1)
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower 1)
       (quotient Rc (φ := φ))).val.obj (op U)) (j : Fin r) :
     ext1StalkEquiv Rc K x
         ((modStalkEquivOfIso Rc (extIsoInternalHomExteriorPower Rc K 1) x).symm
-          (germAt (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower 1)
+          (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower 1)
             (quotient Rc (φ := φ))) U x hxU s))
         (Pi.single j 1)
       = germAt (quotient Rc (φ := φ)) U x hxU

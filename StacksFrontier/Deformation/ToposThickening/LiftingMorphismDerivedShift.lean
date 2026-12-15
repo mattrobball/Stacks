@@ -32,10 +32,11 @@ chain map followed by the shift isomorphism of the single functors, is computed.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u v' u' w'
@@ -304,3 +305,4 @@ end Single
 end Deformation.ToposThickening.LiftingMorphismDerived
 
 end
+end Stacks

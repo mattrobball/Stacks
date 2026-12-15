@@ -50,18 +50,20 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 0CTJ](https://stacks.math.columbia.edu/tag/0CTJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} in
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} in
 /-- **Compatibility is preserved by changing the module along a map that is invertible on the
 two subspaces.** If `b'` and `b` are compatible with `φ` and `u : H ⟶ G` becomes invertible after
 restriction to `X''` and to `X'`, then `b' ∘ (i'^* u)⁻¹` and `b ∘ (i^* u)⁻¹` are compatible with
@@ -88,9 +90,9 @@ theorem ModulePullbackCompatible.of_isIso_map {X X' X'' : AlgebraicSpaces B S hS
 
 /-- Flatness over the base of a quasi-coherent module is detected after pullback along an
 isomorphism. -/
-private theorem isFlatOver_modulePullback_iff_of_iso {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem isFlatOver_modulePullback_iff_of_iso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
-    (e : X ≅ Y) (g : Y ⟶ Z) (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite] :
+    (e : X ≅ Y) (g : Y ⟶ Z) (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsFlatOver B S hS Y.property g.hom G ↔
       IsFlatOver B S hS X.property (e.hom ≫ g).hom ((modulePullback B S hS e.hom).obj G) :=
   isFlatOver_modulePullback_iff_of_isSurjective_of_isFlat _ _ _ e.hom g G
@@ -100,7 +102,7 @@ private theorem isFlatOver_modulePullback_iff_of_iso {B : BigFppfSite.{u}} {S : 
 /-- In a pre-pure situation, if the support of the module is proper over the target, then so is
 the scheme-theoretic support of the module. -/
 theorem PrePureSituation.isProper_supportSubspace_of_hasProperSupport {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (P : PrePureSituation.{u, u} B S hS)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (P : PrePureSituation.{u, u} B S hS)
     (hprop : HasProperSupport B S hS P.hX P.hY P.f P.finiteType.1
       ((SheafOfModules.toSheaf _).obj P.F)) :
     IsProper B S hS ((closedSubspaceInclusion B S hS P.sourceSpace P.supportSubspace).hom ≫ P.f) :=
@@ -120,7 +122,7 @@ abbrev baseSpace : AlgebraicSpaces D.B D.S D.containsLimitBase :=
 /-- The flatness situation of Stacks 0CWX of a quasi-coherent `𝒪_X`-module over `Spec A`. -/
 def moduleFlatnessSituation (G : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj
     D.X.left.property)
-    (hG : G.IsQuasicoherentOnSite) : FlatnessSituation.{u} D.B D.S D.containsLimitBase where
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) : FlatnessSituation.{u} D.B D.S D.containsLimitBase where
   X := D.X.left
   Y := D.baseSpace
   f := D.X.hom
@@ -137,7 +139,7 @@ abbrev baseTestScheme : SchemesOver D.baseSpace :=
 (Stacks 0CVI). -/
 theorem isPureAbove_of_hasProperSupport
     (G : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property)
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (hprop : HasProperSupport D.B D.S D.containsLimitBase D.X.left.property D.baseSpace.property
         D.X.hom.hom
       D.isLocallyOfFiniteType_structureMorphism ((SheafOfModules.toSheaf _).obj G))
@@ -159,7 +161,7 @@ abbrev stageTestScheme (n : ℕ) : SchemesOver D.baseSpace :=
 `G|_{Xₙ} ≅ Fₙ`, the base change of `G` to `Spec Aₙ` is flat over `Spec Aₙ`. -/
 theorem isFlatAfterBaseChange_stageTestScheme (n : ℕ)
     (G : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (α : (modulePullback D.B D.S D.containsLimitBase (D.closedImmersion n)).obj G ≅ D.F n) :
     (D.moduleFlatnessSituation G hG).IsFlatAfterBaseChange (D.stageTestScheme n) := by
   have hb : IsPullback (baseChangeProjection D.X.hom (D.stageTestScheme n))
@@ -180,8 +182,8 @@ theorem isFlatAfterBaseChange_stageTestScheme (n : ℕ)
   have hF : IsFlatOver D.B D.S D.containsLimitBase (D.stage n).property (D.stageToBase n).hom
       ((modulePullback D.B D.S D.containsLimitBase (D.closedImmersion n)).obj G) :=
     IsFlatOver.of_iso _ _ _ _ α.symm (D.flat n)
-  have : ((modulePullback D.B D.S D.containsLimitBase (D.closedImmersion n)).obj
-      G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback D.B D.S D.containsLimitBase (D.closedImmersion n)).obj
+      G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite _ _ _ _ G hG
   have h := (isFlatOver_modulePullback_iff_of_iso e (D.stageToBase n) _).1 hF
   rw [he₂] at h
@@ -193,7 +195,7 @@ an `𝒪_X`-module of finite presentation whose support is proper over `A` and `
 every `n`, then `G` is flat over `A`. -/
 theorem isFlatOver_of_hasProperSupport
     (G : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property)
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (hprop : HasProperSupport D.B D.S D.containsLimitBase D.X.left.property D.baseSpace.property
         D.X.hom.hom
       D.isLocallyOfFiniteType_structureMorphism ((SheafOfModules.toSheaf _).obj G))
@@ -201,7 +203,7 @@ theorem isFlatOver_of_hasProperSupport
       (modulePullback D.B D.S D.containsLimitBase (D.closedImmersion n)).obj G ≅ D.F n) :
     IsFlatOver D.B D.S D.containsLimitBase D.X.left.property D.X.hom.hom G := by
   have := hG
-  have hqc : G.IsQuasicoherentOnSite := inferInstance
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite G) := inferInstance
   let D₀ := D.moduleFlatnessSituation G hqc
   let D₁ := D₀.toFlatDimensionSituation D.finitePresentation hG
   have hpure := D.isPureAbove_of_hasProperSupport G hG hprop
@@ -241,7 +243,7 @@ theorem isFlatOver_of_hasProperSupport
         nilradical (D.system.obj (op (n + 1))) := fun n ↦
     ⟨D.transition_surjective n, fun x hx ↦ mem_nilradical.2 (D.transition_locallyNilpotent n x hx)⟩
   have : Mono ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).map z) := hzm
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).map z) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).map z) :=
     hzfp.1
   have hiso : IsIso ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).map z) :=
     isIso_of_forall_spec_factors_of_isLimit D.system (limit.cone D.system) (limit.isLimit _) hF'
@@ -306,7 +308,7 @@ theorem exists_algebraization_of_isExistenceNeighbourhood
     {W : Subfunctor D.X.left.obj} {hW : IsOpenSubspace D.B D.S D.containsLimitBase W}
     (hN : D.IsExistenceNeighbourhood K π W hW) :
     ∃ (G : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property)
-      (_ : G.IsFinitePresentationOnSite),
+      (_ : (SheafOfModules.IsFinitePresentationOnSite G)),
       IsFlatOver D.B D.S D.containsLimitBase D.X.left.property D.X.hom.hom G ∧
       HasProperSupport D.B D.S D.containsLimitBase D.X.left.property D.baseSpace.property
         D.X.hom.hom D.isLocallyOfFiniteType_structureMorphism ((SheafOfModules.toSheaf _).obj G) ∧
@@ -320,7 +322,7 @@ theorem exists_algebraization_of_isExistenceNeighbourhood
   have hj : IsOpenImmersion D.B D.S D.containsLimitBase j.hom := hW'.2
   let H₀ := (spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj K
   let Q := (modulePullback D.B D.S D.containsLimitBase j).obj H₀
-  have hQfp : Q.IsFinitePresentationOnSite := hN'.isFinitePresentation
+  have hQfp : (SheafOfModules.IsFinitePresentationOnSite Q) := hN'.isFinitePresentation
   have hjg : IsLocallyOfFiniteType D.B D.S D.containsLimitBase (j ≫ D.X.hom).hom := hlft
   have hQprop : HasProperSupport D.B D.S D.containsLimitBase
       (openSubspaceSpace D.B D.S D.containsLimitBase W' hW').property D.baseSpace.property (j ≫
@@ -336,7 +338,7 @@ theorem exists_algebraization_of_isExistenceNeighbourhood
       D.X.left.property D.baseSpace.property j.hom (j ≫ D.X.hom).hom D.X.hom.hom rfl hjg
       D.isLocallyOfFiniteType_structureMorphism D.separated _ hQprop.1 hQprop.2
   let G := (modulePushforward D.B D.S D.containsLimitBase j).obj Q
-  have hGfp : G.IsFinitePresentationOnSite :=
+  have hGfp : (SheafOfModules.IsFinitePresentationOnSite G) :=
     isFinitePresentationOnSite_modulePushforward_of_isOpenImmersion _ _ _ j hj Q hQfp hcl
   have hGprop := hasProperSupport_modulePushforward_of_isOpenImmersion _ _ _ j hj D.X.hom
     D.isLocallyOfFiniteType_structureMorphism hjg D.separated Q hQprop
@@ -376,3 +378,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

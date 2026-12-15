@@ -92,13 +92,13 @@ This is the sentence "a nonvanishing section of an invertible module on an integ
 regular section" of the proof of [Stacks, Tag 0FD6]: the inverse image of the zero scheme is the
 zero scheme of the pulled-back section ([Stacks, Tag 0B6Y]), and on an integral scheme a nonzero
 section of an invertible module is a nonzerodivisor. -/
-public theorem isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero {X Y : Scheme.{u}}
     (g : Y ⟶ X) [IsIntegral Y] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤))
-    (hs : pullbackGlobalSections g L s ≠ 0) :
-    IsEffectiveCartierDivisor ((zeroScheme X L s).comap g) := by
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤))
+    (hs : Stacks.AlgebraicGeometry.pullbackGlobalSections g L s ≠ 0) :
+    IsEffectiveCartierDivisor ((Stacks.AlgebraicGeometry.zeroScheme X L s).comap g) := by
   rw [← Stacks.Divisors.zeroScheme_pullback g L s]
-  exact isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _ hs
+  exact Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _ hs
 
 end AlgebraicGeometry
 
@@ -137,7 +137,7 @@ public theorem isLocallyPrincipal_restrictedUniversalDivisor :
     IsLocallyPrincipal (D.restrictedUniversalDivisor U) := by
   rw [restrictedUniversalDivisor, universalDivisor,
     ← Stacks.Divisors.zeroScheme_pullback (D.restrictedParameterSpace U).ι _ D.universalSection]
-  exact isLocallyPrincipal_zeroScheme _ _ _
+  exact AlgebraicGeometry.isLocallyPrincipal_zeroScheme _ _ _
 
 /-- **`q^{-1}(U) → U` is flat** when every fibre of `𝔸^r_X|_U → U` meets the universal divisor
 in an effective Cartier divisor.
@@ -189,20 +189,20 @@ the fibre of the universal divisor is the zero scheme of the restricted universa
 ([Stacks, Tag 0B6Y]), and a nonvanishing section of an invertible module on an integral scheme
 is a regular section. -/
 public theorem isEffectiveCartierDivisor_fibre_restrictedUniversalDivisor (u : U)
-    [IsIntegral ((D.parameterBaseMap ∣_ U).fiber u)]
-    (hne : pullbackGlobalSections
+    [AlgebraicGeometry.IsIntegral ((D.parameterBaseMap ∣_ U).fiber u)]
+    (hne : AlgebraicGeometry.pullbackGlobalSections
       ((D.parameterBaseMap ∣_ U).fiberι u ≫ (D.restrictedParameterSpace U).ι)
       ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection ≠ 0) :
     IsEffectiveCartierDivisor ((D.restrictedUniversalDivisor U).comap
       ((D.parameterBaseMap ∣_ U).fiberι u)) := by
   rw [restrictedUniversalDivisor, ← Scheme.IdealSheafData.comap_comp]
-  exact isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero _ _ _ hne
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero _ _ _ hne
 
 /-- **`q^{-1}(U) → U` is flat** when the fibres of `𝔸^r_X|_U → U` are integral and the universal
 section vanishes identically on none of them. -/
 public theorem flat_universalDivisor_restrict_of_fibres_isIntegral [Smooth D.toBase]
-    (hint : ∀ u : U, IsIntegral ((D.parameterBaseMap ∣_ U).fiber u))
-    (hne : ∀ u : U, pullbackGlobalSections
+    (hint : ∀ u : U, AlgebraicGeometry.IsIntegral ((D.parameterBaseMap ∣_ U).fiber u))
+    (hne : ∀ u : U, AlgebraicGeometry.pullbackGlobalSections
         ((D.parameterBaseMap ∣_ U).fiberι u ≫ (D.restrictedParameterSpace U).ι)
         ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection ≠ 0) :
     Flat ((D.universalDivisor.subschemeι ∣_ D.restrictedParameterSpace U) ≫

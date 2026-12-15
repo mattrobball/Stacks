@@ -144,7 +144,7 @@ surjective on points. -/
 universal first-order thickening Z' there is a left inverse Z' ⟶ Z over S"]
 theorem exists_localRetraction_of_formallySmooth {Z' : Scheme.{u}} {h : Z ⟶ X} {i : Z ⟶ Z'}
     {h' : Z' ⟶ X} (hi : Stacks.Thickenings.IsUniversalFirstOrderThickening h i h') (p : X ⟶ S)
-    (hZ : FormallySmooth (h ≫ p)) (z : Z) :
+    (hZ : AlgebraicGeometry.FormallySmooth (h ≫ p)) (z : Z) :
     ∃ (V : Z.Opens) (W : Z'.Opens) (j : V.toScheme ⟶ W.toScheme)
       (g : W.toScheme ⟶ V.toScheme), z ∈ V ∧ V.ι ≫ i = j ≫ W.ι ∧
         j ≫ g = 𝟙 V.toScheme ∧ g ≫ (V.ι ≫ (h ≫ p)) = W.ι ≫ (h' ≫ p) := by
@@ -189,13 +189,13 @@ up to the comparison isomorphisms. -/
 private theorem relativeDifferentialsMap_comp_id {X' X'' : Scheme.{u}} (f : X' ⟶ X)
     (f' : X'' ⟶ X') {k : X'' ⟶ X} (hk : f' ≫ f = k) (p : X ⟶ S) (p' : X' ⟶ S) (p'' : X'' ⟶ S)
     (h : f ≫ p = p' ≫ 𝟙 S) (h' : f' ≫ p' = p'' ≫ 𝟙 S) (h'' : k ≫ p = p'' ≫ 𝟙 S) :
-    relativeDifferentialsMap k p p'' (𝟙 S) h'' =
-      (Scheme.Modules.pullbackCongr hk).inv.app (relativeDifferentials p) ≫
-        (Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
-          (Scheme.Modules.pullback f').map (relativeDifferentialsMap f p p' (𝟙 S) h) ≫
-            relativeDifferentialsMap f' p' p'' (𝟙 S) h' :=
-  ((((isRelativeDifferentialsMap_relativeDifferentialsMap f p p' (𝟙 S) h).comp
-    (isRelativeDifferentialsMap_relativeDifferentialsMap f' p' p'' (𝟙 S) h')).congr_left
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k p p'' (𝟙 S) h'' =
+      (Scheme.Modules.pullbackCongr hk).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≫
+        (Scheme.Modules.pullbackComp f' f).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≫
+          (Scheme.Modules.pullback f').map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f p p' (𝟙 S) h) ≫
+            AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f' p' p'' (𝟙 S) h' :=
+  ((((AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap f p p' (𝟙 S) h).comp
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap f' p' p'' (𝟙 S) h')).congr_left
       hk).eq_relativeDifferentialsMap (𝟙 S) h'').symm
 
 /-- **A left inverse of `i` over an open splits the canonical map `i^*Ω_{Z'/S} ⟶ Ω_{Z/S}` over
@@ -216,14 +216,14 @@ theorem isSplitEpi_restrict_of_localRetraction {Z' : Scheme.{u}} (i : Z ⟶ Z') 
     (j : V.toScheme ⟶ W.toScheme) (hfac : V.ι ≫ i = j ≫ W.ι) (g : W.toScheme ⟶ V.toScheme)
     (hg : j ≫ g = 𝟙 V.toScheme) (hgS : g ≫ (V.ι ≫ pz) = W.ι ≫ q) :
     IsSplitEpi ((Scheme.Modules.pullback V.ι).map
-      (relativeDifferentialsMap i q pz (𝟙 S) (hpz.trans (Category.comp_id pz).symm))) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q pz (𝟙 S) (hpz.trans (Category.comp_id pz).symm))) := by
   have hq' : j ≫ (W.ι ≫ q) = V.ι ≫ pz := by
     rw [← Category.assoc, ← hfac, Category.assoc, hpz]
   have hj := Stacks.ConormalSequenceSplit.isSplitEpi_relativeDifferentialsMap_of_retraction
     j (W.ι ≫ q) (V.ι ≫ pz) hq' g hg hgS
   have hVi : (V.ι ≫ i) ≫ q = (V.ι ≫ pz) ≫ 𝟙 S := by
     rw [Category.assoc, hpz, Category.comp_id]
-  have hA : IsSplitEpi (relativeDifferentialsMap (V.ι ≫ i) q (V.ι ≫ pz) (𝟙 S) hVi) := by
+  have hA : IsSplitEpi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (V.ι ≫ i) q (V.ι ≫ pz) (𝟙 S) hVi) := by
     rw [relativeDifferentialsMap_comp_id W.ι j hfac.symm q (W.ι ≫ q) (V.ι ≫ pz) (by simp)
       (hq'.trans (Category.comp_id _).symm) hVi]
     infer_instance
@@ -249,9 +249,9 @@ neighbourhood of every point of Z. Left exactness, the assertion of the tag, is 
 declaration: it is conormalShortComplex_shortExact of
 StacksFrontier.AlgebraicGeometry.MoreMorphisms.FormallySmooth.UnramifiedConormalShortExact"]
 theorem forall_exists_isSplitEpi_restrict_relativeDifferentialsMap (h : Z ⟶ X)
-    [FormallyUnramified h] (p : X ⟶ S) (hZ : FormallySmooth (h ≫ p)) (z : Z) :
+    [FormallyUnramified h] (p : X ⟶ S) (hZ : AlgebraicGeometry.FormallySmooth (h ≫ p)) (z : Z) :
     ∃ V : Z.Opens, z ∈ V ∧ IsSplitEpi ((Scheme.Modules.pullback V.ι).map
-      (relativeDifferentialsMap h p (h ≫ p) (𝟙 S)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S)
         (show h ≫ p = (h ≫ p) ≫ 𝟙 S by simp))) := by
   obtain ⟨V, W, j, g, hzV, hfac, hg, hgS⟩ := exists_localRetraction_of_formallySmooth
     (universalFirstOrderThickening h).isUniversal p hZ z
@@ -267,7 +267,7 @@ theorem forall_exists_isSplitEpi_restrict_relativeDifferentialsMap (h : Z ⟶ X)
     ((universalFirstOrderThickening h).toBase ≫ p) (h ≫ p) (by simp)
     (hpz.trans (Category.comp_id _).symm) (by simp)
   have hiso : IsIso ((Scheme.Modules.pullback (universalFirstOrderThickening h).inclusion).map
-      (relativeDifferentialsMap (universalFirstOrderThickening h).toBase p
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).toBase p
         ((universalFirstOrderThickening h).toBase ≫ p) (𝟙 S)
         (show (universalFirstOrderThickening h).toBase ≫ p =
           ((universalFirstOrderThickening h).toBase ≫ p) ≫ 𝟙 S by simp))) :=

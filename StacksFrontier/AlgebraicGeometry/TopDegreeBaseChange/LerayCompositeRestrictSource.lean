@@ -98,7 +98,7 @@ the declarations themselves belong to the Leray family and are named in it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 open Stacks.EdgeCompat (preimageRestrictScalars preimageSectionsRestrictSource
   preimageSectionsRestrictSourceCompUnit preimageSectionsModelComparison

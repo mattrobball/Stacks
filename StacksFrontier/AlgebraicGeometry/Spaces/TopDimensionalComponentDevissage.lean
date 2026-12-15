@@ -49,6 +49,7 @@ The total degree bound uses the convention of
 every bound, in particular `< d` for every `d`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 /-! ### Polynomials of total degree below a bound -/
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {σ : Type*}
 
@@ -78,14 +80,14 @@ private theorem eq_zero_or_totalDegree_lt_add {P Q : MvPolynomial σ ℚ} {d : W
   · simpa using Or.inr hP
   refine Or.inr ?_
   rcases le_total P.totalDegree Q.totalDegree with h | h
-  · exact lt_of_le_of_lt (by exact_mod_cast (totalDegree_add P Q).trans (max_eq_right h).le) hQ
-  · exact lt_of_le_of_lt (by exact_mod_cast (totalDegree_add P Q).trans (max_eq_left h).le) hP
+  · exact lt_of_le_of_lt (by exact_mod_cast (_root_.MvPolynomial.totalDegree_add P Q).trans (max_eq_right h).le) hQ
+  · exact lt_of_le_of_lt (by exact_mod_cast (_root_.MvPolynomial.totalDegree_add P Q).trans (max_eq_left h).le) hP
 
 /-- Being zero or of total degree `< d` is stable under negation. -/
 private theorem eq_zero_or_totalDegree_lt_neg {P : MvPolynomial σ ℚ} {d : WithBot ℕ∞}
     (hP : P = 0 ∨ (P.totalDegree : WithBot ℕ∞) < d) :
     -P = 0 ∨ ((-P).totalDegree : WithBot ℕ∞) < d := by
-  simpa [totalDegree_neg] using hP
+  simpa [_root_.MvPolynomial.totalDegree_neg] using hP
 
 /-- From a bound `≤ s` to a bound `< d`, when `s ≤ d` and `s < d` whenever `d` is finite. -/
 private theorem eq_zero_or_totalDegree_lt_of_le {P : MvPolynomial σ ℚ} {s d : WithBot ℕ∞}
@@ -105,10 +107,11 @@ private theorem eq_zero_or_totalDegree_lt_of_le {P : MvPolynomial σ ℚ} {s d :
 end MvPolynomial
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The direct image `i_*𝒪_Z` of the structure sheaf of the reduced closed subspace `Z` on an
 irreducible component of a closed set `T` of points of `X`. -/
@@ -193,7 +196,7 @@ theorem exists_polynomial_sub_finsum_toNat_geometricLength_mul
     rw [finsum_mem_add_distrib hfin]
     ring
   -- a component whose generic point is off the support of `H` contributes nothing to `E H`
-  have hterm : ∀ (H : Modules.{u, u} B S hS X.obj X.property) [H.IsQuasicoherentOnSite]
+  have hterm : ∀ (H : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite H)]
       (C : irreducibleComponents T), (x C).image ∉ moduleSupportSet B S hS X H → ∀ n,
       ((geometricLength B S hS X (x C) H).toNat : ℚ) *
         χ (componentStructureSheaf B S hS X hT C) n = 0 := by
@@ -201,7 +204,7 @@ theorem exists_polynomial_sub_finsum_toNat_geometricLength_mul
     rw [geometricLength_eq_zero_of_image_notMem B S hS X H (x C) hC]
     simp
   -- `E` is `χ` on a module missing every generic point of a top-dimensional component
-  have hEχ : ∀ H : Modules.{u, u} B S hS X.obj X.property, H.IsQuasicoherentOnSite →
+  have hEχ : ∀ H : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite H) →
       (∀ C ∈ top, (x C).image ∉ moduleSupportSet B S hS X H) → ∀ n, E H n = χ H n := by
     intro H hq hgen n
     simp only [hE, finsum_mem_eq_zero_of_forall_eq_zero fun C hC => hterm H C (hgen C hC) n,
@@ -384,3 +387,5 @@ theorem exists_polynomial_sub_finsum_toNat_geometricLength_mul
     P hzero hext hideal F hF hF hFT
 
 end AlgebraicGeometry.Space
+end
+end Stacks

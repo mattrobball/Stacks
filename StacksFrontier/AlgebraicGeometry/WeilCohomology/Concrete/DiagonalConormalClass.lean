@@ -52,22 +52,22 @@ variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- **`Ω_{X/k} ≅ 𝒞_{X/X×X}`** (Stacks 08S2): the sheaf of differentials of `X` over `k` is the
 conormal sheaf of the diagonal, in the presentation `centreConormal`. -/
 def relativeDifferentialsIsoCentreConormalDiag :
-    Scheme.Hom.relativeDifferentials X.obj.hom ≅ centreConormal (diag X) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.obj.hom ≅ centreConormal (diag X) :=
   Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal X.obj.hom
 
 /-- **`Δ^*(p₁^*[Ω_{X/k}]) = [𝒞_{X/X×X}]`** in `K₀(Vect(X))`: pullback is functorial, `p₁ ∘ Δ` is
 the identity, and `Ω_{X/k}` is the conormal sheaf of `Δ` (Stacks 08S2). -/
 theorem pullback_diag_pullback_fst_classOf :
-    VectorBundleKZero.pullback (diag X).hom.left
-        (VectorBundleKZero.pullback (fst X X).hom.left
-          (classOf X.obj.left (Scheme.Hom.relativeDifferentials X.obj.hom))) =
+    AlgebraicGeometry.VectorBundleKZero.pullback (diag X).hom.left
+        (AlgebraicGeometry.VectorBundleKZero.pullback (fst X X).hom.left
+          (classOf X.obj.left (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.obj.hom))) =
       classOf X.obj.left (centreConormal (diag X)) := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Hom.relativeDifferentials X.obj.hom) :=
-    Scheme.Hom.isFiniteLocallyFree_relativeDifferentials X.obj.hom
-  rw [← VectorBundleKZero.pullback_comp,
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.obj.hom) :=
+    AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials X.obj.hom
+  rw [← AlgebraicGeometry.VectorBundleKZero.pullback_comp,
     show (diag X).hom.left ≫ (fst X X).hom.left = 𝟙 X.obj.left from pullback.diagonal_fst _,
-    VectorBundleKZero.pullback_classOf]
+    pullback_classOf]
   exact (Stacks.Perfect.BoundedLocallyFreeComplexes.classOf_eq_of_iso' _
     ((Scheme.Modules.pullbackId X.obj.left).app _)).trans
     (Stacks.Perfect.BoundedLocallyFreeComplexes.classOf_eq_of_iso' _
@@ -76,8 +76,8 @@ theorem pullback_diag_pullback_fst_classOf :
 /-- **The class of the conormal sheaf of the diagonal extends to `X × X`**: some
 `α ∈ K₀(Vect(X × X))`, namely `p₁^*[Ω_{X/k}]`, has `Δ^*α = [𝒞_{X/X×X}]`. -/
 theorem exists_pullback_diag_eq_classOf_centreConormal :
-    ∃ α : VectorBundleKZero (prod X X).obj.left,
-      VectorBundleKZero.pullback (diag X).hom.left α =
+    ∃ α : AlgebraicGeometry.VectorBundleKZero (prod X X).obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback (diag X).hom.left α =
         classOf X.obj.left (centreConormal (diag X)) :=
   ⟨_, pullback_diag_pullback_fst_classOf X⟩
 
@@ -85,7 +85,7 @@ theorem exists_pullback_diag_eq_classOf_centreConormal :
 `X × X`. It is closed, and an open subset `U ⊆ Δ(X)` of `X × X` would be homeomorphic, through
 `Δ`, to the open subset `Δ⁻¹(U)` of `X`; at a point of `U` the local dimension of `X × X` is
 `2d` and that of `X` is `d`, so `U` is empty. -/
-theorem isNowhereDense_range_diag {d : ℕ} (hX : RelativeDimension X.obj.hom d) (hd : 1 ≤ d) :
+theorem isNowhereDense_range_diag {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hd : 1 ≤ d) :
     IsNowhereDense (Set.range (diag X).hom.left.base) := by
   set Δ := (diag X).hom.left
   have hemb : IsClosedEmbedding Δ.base := Δ.isClosedEmbedding
@@ -103,8 +103,8 @@ theorem isNowhereDense_range_diag {d : ℕ} (hX : RelativeDimension X.obj.hom d)
       exact v.property
     · obtain ⟨w, rfl⟩ := interior_subset hz
       exact ⟨⟨w, hz⟩, rfl⟩
-  have h1 := hf.topologicalKrullDimAt_eq (⟨x, hy⟩ : V)
-  have h2 := hVo.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq (⟨x, hy⟩ : V)
+  have h1 := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hf (⟨x, hy⟩ : V))
+  have h2 := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hVo.isOpenEmbedding_subtypeVal (⟨x, hy⟩ : V))
   have hXX := (relativeDimension_iff_forall_topologicalKrullDimAt_of_field
     (prod X X).obj.hom (d + d)).1 (relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX)
     (Δ.base x)

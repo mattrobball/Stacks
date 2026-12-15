@@ -44,6 +44,7 @@ the quotient rings is expressed as bijectivity of their canonical ring homomorph
 
 /-! ### The glueing complex for a module -/
 
+namespace Stacks
 section
 
 
@@ -53,7 +54,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open Cech
+open Cech _root_.Stacks.Root.Cech
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R) (M : Type w) [AddCommGroup M] [Module R M]
@@ -121,7 +122,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open Cech
+open Cech _root_.Stacks.Root.Cech
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R) (M : Type w) [AddCommGroup M] [Module R M]
@@ -186,3 +187,4 @@ end FormalGlueing
 
 
 end
+end Stacks

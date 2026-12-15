@@ -99,13 +99,13 @@ variable (C : ChowSituation.{u}) {U X : Scheme.{u}} (sU : U ⟶ C.S) [LocallyOfF
 /-- The restriction `U_a ⟶ X_b` of an open immersion `j : U ⟶ X` to a connected component `U_a`
 of `U` and the connected component `X_b` of `X` containing its image is an open immersion. -/
 instance isOpenImmersion_resConnectedComponent (a : _root_.ConnectedComponents U) :
-    IsOpenImmersion (j.resConnectedComponent a) := by
-  have : IsOpenImmersion (j.resConnectedComponent a ≫
-      (X.connectedComponentOpens (j.continuous.connectedComponentsMap a)).ι) := by
-    rw [Scheme.Hom.resConnectedComponent_comp_ι]
+    IsOpenImmersion ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) := by
+  have : IsOpenImmersion ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a) ≫
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap a))).ι) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
     infer_instance
   exact IsOpenImmersion.of_comp _
-    (X.connectedComponentOpens (j.continuous.connectedComponentsMap a)).ι
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap a))).ι
 
 /-- **The restriction of `j^*` to a connected component is `j^*` of the restricted open
 immersion.** Restricting the flat-pullback class of an open immersion `j : U ⟶ X` to a connected
@@ -118,17 +118,17 @@ theorem bivariantConnectedComponentRestriction_flatPullbackBivariantClassOfIsOpe
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (flatPullbackBivariantClassOfIsOpenImmersionOfInvertible C sU sX j hj) a =
       flatPullbackBivariantClassOfIsOpenImmersionOfInvertible C
-        ((U.connectedComponentOpens a).ι ≫ sU)
-        ((X.connectedComponentOpens (j.continuous.connectedComponentsMap a)).ι ≫ sX)
-        (j.resConnectedComponent a) (j.resConnectedComponent_comp_ι_comp hj a) := by
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens U a)).ι ≫ sU)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap a))).ι ≫ sX)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj a) := by
   refine BivariantClass.ext C _ _ _ _ _ _ fun {T} g _ k β ↦ ?_
   change bivariantPieceRestrictionCap C _ sU sX j hj _ _ _ _ _ a _ g k β = _
   rw [bivariantPieceRestrictionCap_apply]
-  have : LocallyOfFiniteType (pullback.fst (j.resConnectedComponent a) g) :=
-    MorphismProperty.of_isPullback (IsPullback.of_hasPullback (j.resConnectedComponent a) g).flip
+  have : LocallyOfFiniteType (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) g) :=
+    MorphismProperty.of_isPullback (IsPullback.of_hasPullback ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) g).flip
       (P := @LocallyOfFiniteType) ‹_›
   refine eq_of_heq (HEq.trans ?_ (flatPullbackBivariantCap_heq_chowGroupRestrict C _ _
-    (j.resConnectedComponent a) (j.resConnectedComponent_comp_ι_comp hj a) g k β).symm)
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj a) g k β).symm)
   refine (chowGroupRestrict_heq_of_heq C _ _ _ _ (hk := by simp) _ _
     (flatPullbackBivariantCap_heq_chowGroupRestrict C sU sX j hj _ k _)).trans ?_
   rw [chowGroupRestrict_comp, chowGroupRestrict_chowGroupCongr]
@@ -136,7 +136,7 @@ theorem bivariantConnectedComponentRestriction_flatPullbackBivariantClassOfIsOpe
     simp only [opensPullbackComparison_snd]
     rfl
   · rw [opensPullbackComparison_snd]
-    exact pullbackSnd_comp_structureMorphism (j.resConnectedComponent_comp_ι_comp hj a) g
+    exact pullbackSnd_comp_structureMorphism ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj a) g
 
 /-- **`j^* ∈ A^*(U ⟶ X)^∧`.** The flat-pullback class of an open immersion (Stacks 0B78), viewed in
 the completed bivariant group of Stacks 0FE0: on each connected component of `U` it is the
@@ -154,9 +154,9 @@ theorem completedFlatPullbackOfIsOpenImmersion_apply (a : _root_.ConnectedCompon
     completedFlatPullbackOfIsOpenImmersion C sU sX j hj a =
       DirectSum.of _ (-((0 : ℕ) : ℤ))
         (flatPullbackBivariantClassOfIsOpenImmersionOfInvertible C
-          ((U.connectedComponentOpens a).ι ≫ sU)
-          ((X.connectedComponentOpens (j.continuous.connectedComponentsMap a)).ι ≫ sX)
-          (j.resConnectedComponent a) (j.resConnectedComponent_comp_ι_comp hj a)) := by
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens U a)).ι ≫ sU)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap a))).ι ≫ sX)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj a)) := by
   rw [completedFlatPullbackOfIsOpenImmersion,
     bivariantConnectedComponentRestriction_flatPullbackBivariantClassOfIsOpenImmersion]
 
@@ -186,11 +186,11 @@ omit [IsLocallyNoetherian Z] [IsLocallyNoetherian U] [IsLocallyNoetherian X] in
 theorem bivariantClassComponentCongr_heq {G : GysinSystem C} {W Y : Scheme.{u}} (sW : W ⟶ C.S)
     [LocallyOfFiniteType sW] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [LocallyConnectedSpace Y]
     {j₁ j₂ : _root_.ConnectedComponents Y} (hj : j₁ = j₂)
-    (u₁ : W ⟶ (Y.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType u₁]
-    (u₂ : W ⟶ (Y.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType u₂]
-    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ ((Y.connectedComponentOpens j₁).ι ≫ sY) = sW)
-    (h₂ : u₂ ≫ ((Y.connectedComponentOpens j₂).ι ≫ sY) = sW) (n : ℤ)
-    (x : BivariantClass C G sW ((Y.connectedComponentOpens j₁).ι ≫ sY) u₁ h₁ n) :
+    (u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁) : Scheme.{u})) [LocallyOfFiniteType u₁]
+    (u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂) : Scheme.{u})) [LocallyOfFiniteType u₂]
+    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) = sW)
+    (h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂)).ι ≫ sY) = sW) (n : ℤ)
+    (x : BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) u₁ h₁ n) :
     bivariantClassComponentCongr C G sW sY hj u₁ u₂ hu h₁ h₂ n x ≍ x := by
   subst hj
   obtain rfl := eq_of_heq hu
@@ -204,14 +204,14 @@ theorem completedOpenImmersionComposite_apply_heq
     (c : completedBivariantGroup C (gysinSystemOfInvertible C) sZ sU i hi)
     (z : _root_.ConnectedComponents Z) (n : ℤ) :
     completedOpenImmersionComposite C sZ sU sX i j hi hj c z n ≍
-      openImmersionComposite C ((Z.connectedComponentOpens z).ι ≫ sZ)
-        ((U.connectedComponentOpens (i.continuous.connectedComponentsMap z)).ι ≫ sU)
-        ((X.connectedComponentOpens (j.continuous.connectedComponentsMap
-          (i.continuous.connectedComponentsMap z))).ι ≫ sX)
-        (i.resConnectedComponent z)
-        (j.resConnectedComponent (i.continuous.connectedComponentsMap z))
-        (i.resConnectedComponent_comp_ι_comp hi z)
-        (j.resConnectedComponent_comp_ι_comp hj (i.continuous.connectedComponentsMap z))
+      openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z))).ι ≫ sU)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap
+          (i.continuous.connectedComponentsMap z)))).ι ≫ sX)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i z))
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j (i.continuous.connectedComponentsMap z)))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi z)
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj (i.continuous.connectedComponentsMap z))
         (n - -((0 : ℕ) : ℤ)) (c z (n - -((0 : ℕ) : ℤ))) := by
   rw [completedOpenImmersionComposite, completedBivariantCompositeOfInvertible,
     completedBivariantComposite_apply, DFinsupp.mapRange.addEquiv_apply, DFinsupp.mapRange_apply,
@@ -240,28 +240,28 @@ include hιi in
 /-- The connected component of `V` that a connected component `Z_z` of `Z` lands in is carried by
 `ι` into the connected component of `U` that `Z_z` lands in. -/
 theorem connectedComponentOpens_le_preimage_of_comp_eq (z : _root_.ConnectedComponents Z) :
-    V.connectedComponentOpens (iV.continuous.connectedComponentsMap z) ≤
-      ι ⁻¹ᵁ U.connectedComponentOpens (i.continuous.connectedComponentsMap z) := by
+    (AlgebraicGeometry.Scheme.connectedComponentOpens V (iV.continuous.connectedComponentsMap z)) ≤
+      ι ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens U) (i.continuous.connectedComponentsMap z) := by
   have e : ι.continuous.connectedComponentsMap (iV.continuous.connectedComponentsMap z) =
       i.continuous.connectedComponentsMap z := by
-    rw [← Scheme.Hom.connectedComponentsMap_comp, hιi]
-  exact e ▸ ι.connectedComponentOpens_le_preimage _
+    rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, hιi]
+  exact e ▸ (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage ι _)
 
 /-- The open immersion `V_{a'} ⟶ U_a` of the connected components of `V` and of `U` that a
 connected component `Z_z` of `Z` lands in, induced by `ι : V ⟶ U`. -/
 abbrev componentShrinkMap (z : _root_.ConnectedComponents Z) :
-    (V.connectedComponentOpens (iV.continuous.connectedComponentsMap z) : Scheme.{u}) ⟶
-      (U.connectedComponentOpens (i.continuous.connectedComponentsMap z) : Scheme.{u}) :=
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens V (iV.continuous.connectedComponentsMap z)) : Scheme.{u}) ⟶
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z)) : Scheme.{u}) :=
   ι.resLE _ _ (connectedComponentOpens_le_preimage_of_comp_eq i iV ι hιi z)
 
 /-- The morphism `Stacks.Chow.componentShrinkMap` of connected components is an open immersion. -/
 instance isOpenImmersion_componentShrinkMap (z : _root_.ConnectedComponents Z) :
     IsOpenImmersion (componentShrinkMap i iV ι hιi z) := by
   have : IsOpenImmersion (componentShrinkMap i iV ι hιi z ≫
-      (U.connectedComponentOpens (i.continuous.connectedComponentsMap z)).ι) := by
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z))).ι) := by
     rw [Scheme.Hom.resLE_comp_ι]
     infer_instance
-  exact IsOpenImmersion.of_comp _ (U.connectedComponentOpens _).ι
+  exact IsOpenImmersion.of_comp _ ((AlgebraicGeometry.Scheme.connectedComponentOpens U _)).ι
 
 omit [LocallyOfFiniteType sU] [LocallyOfFiniteType sV] [LocallyOfFiniteType i]
   [LocallyOfFiniteType iV] [IsOpenImmersion ι] [IsLocallyNoetherian Z] in
@@ -270,18 +270,18 @@ include hι in
 morphisms of `V_{a'}` and `U_a` to `S`. -/
 theorem componentShrinkMap_comp_structureMorphism (z : _root_.ConnectedComponents Z) :
     componentShrinkMap i iV ι hιi z ≫
-        ((U.connectedComponentOpens (i.continuous.connectedComponentsMap z)).ι ≫ sU) =
-      (V.connectedComponentOpens (iV.continuous.connectedComponentsMap z)).ι ≫ sV := by
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z))).ι ≫ sU) =
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens V (iV.continuous.connectedComponentsMap z))).ι ≫ sV := by
   rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hι]
 
 omit [LocallyOfFiniteType i] [LocallyOfFiniteType iV] [IsOpenImmersion ι] in
 /-- On a connected component `Z_z` of `Z`, the restriction `Z_z ⟶ V_{a'}` of `iV` followed by the
 open immersion `V_{a'} ⟶ U_a` is the restriction `Z_z ⟶ U_a` of `i`. -/
 theorem resConnectedComponent_comp_componentShrinkMap (z : _root_.ConnectedComponents Z) :
-    iV.resConnectedComponent z ≫ componentShrinkMap i iV ι hιi z = i.resConnectedComponent z := by
-  rw [← cancel_mono (U.connectedComponentOpens (i.continuous.connectedComponentsMap z)).ι,
-    Category.assoc, Scheme.Hom.resLE_comp_ι, Scheme.Hom.resConnectedComponent_comp_ι_assoc,
-    hιi, Scheme.Hom.resConnectedComponent_comp_ι]
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent iV z) ≫ componentShrinkMap i iV ι hιi z = (AlgebraicGeometry.Scheme.Hom.resConnectedComponent i z) := by
+  rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z))).ι,
+    Category.assoc, Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_assoc,
+    hιi, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
 
 /-- **`c_V` is the restriction of `c_U` on completions.** On every connected component `Z_z` of
 `Z` and in every degree `p`, the part of `c_V` on `Z_z ⟶ V_{a'}` is the restriction, in the sense
@@ -291,11 +291,11 @@ def IsCompletedOpenRestriction
     (cU : completedBivariantGroup C (gysinSystemOfInvertible C) sZ sU i hi)
     (cV : completedBivariantGroup C (gysinSystemOfInvertible C) sZ sV iV hiV) : Prop :=
   ∀ (z : _root_.ConnectedComponents Z) (p : ℤ),
-    IsOpenRestriction C ((Z.connectedComponentOpens z).ι ≫ sZ)
-      ((U.connectedComponentOpens (i.continuous.connectedComponentsMap z)).ι ≫ sU)
-      ((V.connectedComponentOpens (iV.continuous.connectedComponentsMap z)).ι ≫ sV)
-      (i.resConnectedComponent z) (iV.resConnectedComponent z) (componentShrinkMap i iV ι hιi z)
-      (i.resConnectedComponent_comp_ι_comp hi z) (iV.resConnectedComponent_comp_ι_comp hiV z)
+    IsOpenRestriction C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap z))).ι ≫ sU)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens V (iV.continuous.connectedComponentsMap z))).ι ≫ sV)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i z)) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent iV z)) (componentShrinkMap i iV ι hιi z)
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi z) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp iV) hiV z)
       (componentShrinkMap_comp_structureMorphism C sU sV i iV ι hι hιi z)
       (resConnectedComponent_comp_componentShrinkMap i iV ι hιi z) p (cU z p) (cV z p)
 
@@ -319,14 +319,14 @@ theorem openImmersionComposite_heq_of_component {W V' Y : Scheme.{u}} (sW : W �
     [LocallyOfFiniteType sW] (sV' : V' ⟶ C.S) [LocallyOfFiniteType sV'] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] [LocallyConnectedSpace Y] (w : W ⟶ V') [LocallyOfFiniteType w]
     (hw : w ≫ sV' = sW) {b b' : _root_.ConnectedComponents Y} (hb : b = b')
-    (u : V' ⟶ (Y.connectedComponentOpens b : Scheme.{u})) [IsOpenImmersion u]
-    (u' : V' ⟶ (Y.connectedComponentOpens b' : Scheme.{u})) [IsOpenImmersion u']
-    (hu : u ≫ (Y.connectedComponentOpens b).ι = u' ≫ (Y.connectedComponentOpens b').ι)
-    (hu₁ : u ≫ ((Y.connectedComponentOpens b).ι ≫ sY) = sV')
-    (hu₂ : u' ≫ ((Y.connectedComponentOpens b').ι ≫ sY) = sV') (p : ℤ)
+    (u : V' ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u})) [IsOpenImmersion u]
+    (u' : V' ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b') : Scheme.{u})) [IsOpenImmersion u']
+    (hu : u ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι = u' ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b')).ι)
+    (hu₁ : u ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY) = sV')
+    (hu₂ : u' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b')).ι ≫ sY) = sV') (p : ℤ)
     (c : BivariantClass C (gysinSystemOfInvertible C) sW sV' w hw p) :
-    openImmersionComposite C sW sV' ((Y.connectedComponentOpens b).ι ≫ sY) w u hw hu₁ p c ≍
-      openImmersionComposite C sW sV' ((Y.connectedComponentOpens b').ι ≫ sY) w u' hw hu₂ p c := by
+    openImmersionComposite C sW sV' (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY) w u hw hu₁ p c ≍
+      openImmersionComposite C sW sV' (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b')).ι ≫ sY) w u' hw hu₂ p c := by
   subst hb
   obtain rfl : u = u' := (cancel_mono _).1 hu
   rfl
@@ -350,23 +350,23 @@ theorem completedOpenImmersionComposite_heq_of_isCompletedOpenRestriction (hιj 
     (completedOpenImmersionComposite_apply_heq C sZ sV sX iV jV hiV hjV cV z n).symm
   have hb : j.continuous.connectedComponentsMap (i.continuous.connectedComponentsMap z) =
       jV.continuous.connectedComponentsMap (iV.continuous.connectedComponentsMap z) := by
-    rw [← Scheme.Hom.connectedComponentsMap_comp, ← Scheme.Hom.connectedComponentsMap_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, ← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp,
       hcomp]
   set a := i.continuous.connectedComponentsMap z
   set a' := iV.continuous.connectedComponentsMap z
-  have hsj : componentShrinkMap i iV ι hιi z ≫ j.resConnectedComponent a ≫
-      ((X.connectedComponentOpens (j.continuous.connectedComponentsMap a)).ι ≫ sX) =
-      (V.connectedComponentOpens a').ι ≫ sV := by
-    rw [j.resConnectedComponent_comp_ι_comp hj a,
+  have hsj : componentShrinkMap i iV ι hιi z ≫ (AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a) ≫
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X (j.continuous.connectedComponentsMap a))).ι ≫ sX) =
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens V a')).ι ≫ sV := by
+    rw [(_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj a,
       componentShrinkMap_comp_structureMorphism C sU sV i iV ι hι hιi z]
   refine (openImmersionComposite_heq_of_isOpenRestriction C _ _ _ _ _ _
-    (j.resConnectedComponent a) (componentShrinkMap i iV ι hιi z ≫ j.resConnectedComponent a)
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a)) (componentShrinkMap i iV ι hιi z ≫ (AlgebraicGeometry.Scheme.Hom.resConnectedComponent j a))
     (componentShrinkMap i iV ι hιi z) _ _ _ hsj
     (componentShrinkMap_comp_structureMorphism C sU sV i iV ι hι hιi z)
     (resConnectedComponent_comp_componentShrinkMap i iV ι hιi z) _ rfl _ _ (H z _)).trans ?_
   refine openImmersionComposite_heq_of_component C _ _ sX _ _ hb _ _ ?_ _ _ _ _
-  rw [Category.assoc, Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.resLE_comp_ι_assoc,
-    hιj, Scheme.Hom.resConnectedComponent_comp_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.resLE_comp_ι_assoc,
+    hιj, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
 
 /-- Completed bivariant classes for two equal morphisms `f = f'` are the same group. -/
 def completedBivariantGroup.copy {G : GysinSystem C} {W Y : Scheme.{u}} {sW : W ⟶ C.S}

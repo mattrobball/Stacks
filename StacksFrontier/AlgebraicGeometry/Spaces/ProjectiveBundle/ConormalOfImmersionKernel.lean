@@ -20,15 +20,17 @@ algebra of `i` itself.
 * `AlgebraicGeometry.Space.conormalModuleOfImmersionIso`: `𝒞_{Z/X} ≅ i^*Ker(i^♯)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z₀ X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The conormal module of an immersion is `i^*Ker(i^♯)`**: Stacks 09RR in degree one along
@@ -50,3 +52,4 @@ def conormalModuleOfImmersionIso (hX : IsAlgebraicSpace B S hS X₀)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

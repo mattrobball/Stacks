@@ -63,19 +63,21 @@ on each set of sections.
 * [Stacks Project, Tag 0469](https://stacks.math.columbia.edu/tag/0469)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A one-member fppf covering of algebraic spaces is surjective as a map of fppf sheaves: the
 coproduct of a family indexed by a one-element type is the single member, with the identity as
 its inclusion, so **Stacks 0469** applies to the member itself. -/
 theorem isLocallySurjective_of_isFppfCovering_singleton (site : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : site.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     {X F : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} (φ : X ⟶ F)
     (hφ : IsFppfCovering site S hS (fun _ : PUnit ↦ X) (fun _ ↦ φ)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology site S hS) φ := by
@@ -92,7 +94,7 @@ theorem isLocallySurjective_of_isFppfCovering_singleton (site : BigFppfSite.{u})
     (hc.desc (Cofan.mk F' (fun _ : PUnit ↦ (⟨φ⟩ : A ⟶ F')))) at hs
   rwa [he] at hs
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
 
@@ -118,8 +120,9 @@ theorem epi_toQuotientSheaf (j : PreRelation R U)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} [HasSheafify (BigFppfOver.topology C S hS) (Type u)]
 
 /-- **Stacks 044N.** The *saturation map* of a restriction: the morphism `U' ×_{g, U, t} R ⟶ U`
@@ -248,3 +251,4 @@ theorem isIso_restrictionQuotientSheafMap_of_isFppfCovering
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

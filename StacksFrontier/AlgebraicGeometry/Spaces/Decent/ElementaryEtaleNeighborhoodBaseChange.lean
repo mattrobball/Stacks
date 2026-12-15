@@ -30,13 +30,15 @@ which hold for any morphism of algebraic spaces.
 * [Stacks Project, Tag 0EPL](https://stacks.math.columbia.edu/tag/0EPL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0EPL "the fibre product is an algebraic space"
   AlgebraicGeometry.isAlgebraicSpace_pullback
@@ -48,7 +50,7 @@ of `X` and let `V` be an elementary étale neighborhood of the image of `x`. The
 `V ×_Y X` has exactly one point lying above the distinguished point of `V` and above `x`. -/
 @[stacks 0EPL "the unique point above the two distinguished points"]
 theorem existsUnique_point_over_elementaryEtaleNeighborhood
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hX : IsDecentSpace B S hS X.obj)
     (x : points B S hS X.obj)
     (V : ElementaryEtaleNeighborhood B S hS Y.obj Y.property
@@ -257,3 +259,4 @@ theorem existsUnique_point_over_elementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

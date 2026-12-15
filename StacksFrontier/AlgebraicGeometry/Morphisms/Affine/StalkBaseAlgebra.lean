@@ -36,20 +36,22 @@ does not see through `Spec` to find `PrimeSpectrum.isPrime`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R) (x : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) (x : X)
   [(f.base x).asIdeal.IsPrime]
 
 /-- The stalk map of `f : X ⟶ Spec R` at `x`, read through `AlgebraicGeometry.Spec.stalkIso`:
 a ring map from `R` localized at the image of `x` to the local ring of `X` at `x`. -/
 noncomputable def localizationAtPrimeToStalk :
     CommRingCat.of (Localization.AtPrime (f.base x).asIdeal) ⟶ X.presheaf.stalk x :=
-  (Spec.stalkIso R (f.base x)).inv ≫ f.stalkMap x
+  (AlgebraicGeometry.Spec.stalkIso R (f.base x)).inv ≫ f.stalkMap x
 
 /-- The local ring of `X` at `x` is an algebra over `R` localized at the image of `x`. -/
 @[instance_reducible]
@@ -60,8 +62,8 @@ noncomputable def stalkAlgebraOfSpecHom :
 /-- The map `R_{f x} ⟶ 𝒪_{X, x}` is a local homomorphism. -/
 instance isLocalHom_localizationAtPrimeToStalk :
     IsLocalHom (localizationAtPrimeToStalk f x).hom := by
-  have : IsLocalHom (Spec.stalkIso R (f.base x)).inv.hom :=
-    isLocalHom_toRingHom (f := (Spec.stalkIso R (f.base x)).symm.commRingCatIsoToRingEquiv)
+  have : IsLocalHom (AlgebraicGeometry.Spec.stalkIso R (f.base x)).inv.hom :=
+    isLocalHom_toRingHom (f := (AlgebraicGeometry.Spec.stalkIso R (f.base x)).symm.commRingCatIsoToRingEquiv)
   exact CommRingCat.isLocalHom_comp _ _
 
 /-- The structure map of `AlgebraicGeometry.stalkAlgebraOfSpecHom` is
@@ -79,16 +81,16 @@ lemma isLocalHom_algebraMap_stalkAlgebraOfSpecHom :
   isLocalHom_localizationAtPrimeToStalk f x
 
 /-- For `f` flat the map `R_{f x} ⟶ 𝒪_{X, x}` is flat. -/
-lemma flat_localizationAtPrimeToStalk [Flat f] :
+lemma flat_localizationAtPrimeToStalk [AlgebraicGeometry.Flat f] :
     (localizationAtPrimeToStalk f x).hom.Flat := by
   rw [localizationAtPrimeToStalk, CommRingCat.hom_comp]
   exact (RingHom.Flat.of_bijective
-    (Spec.stalkIso R (f.base x)).symm.commRingCatIsoToRingEquiv.bijective).comp
-      (Flat.stalkMap f x)
+    (AlgebraicGeometry.Spec.stalkIso R (f.base x)).symm.commRingCatIsoToRingEquiv.bijective).comp
+      (AlgebraicGeometry.Flat.stalkMap f x)
 
 /-- For `f` flat the local ring `𝒪_{X, x}` is faithfully flat over `R_{f x}`, both being
 local rings. -/
-lemma faithfullyFlat_stalkAlgebraOfSpecHom [Flat f] :
+lemma faithfullyFlat_stalkAlgebraOfSpecHom [AlgebraicGeometry.Flat f] :
     letI := stalkAlgebraOfSpecHom f x
     Module.FaithfullyFlat (Localization.AtPrime (f.base x).asIdeal) (X.presheaf.stalk x) := by
   let := stalkAlgebraOfSpecHom f x
@@ -99,7 +101,7 @@ lemma faithfullyFlat_stalkAlgebraOfSpecHom [Flat f] :
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
 
 /-- For `f` flat the map `R_{f x} ⟶ 𝒪_{X, x}` is injective. -/
-lemma faithfulSMul_stalkAlgebraOfSpecHom [Flat f] :
+lemma faithfulSMul_stalkAlgebraOfSpecHom [AlgebraicGeometry.Flat f] :
     letI := stalkAlgebraOfSpecHom f x
     FaithfulSMul (Localization.AtPrime (f.base x).asIdeal) (X.presheaf.stalk x) := by
   let := stalkAlgebraOfSpecHom f x
@@ -108,7 +110,7 @@ lemma faithfulSMul_stalkAlgebraOfSpecHom [Flat f] :
 
 /-- If `f` is flat and both local rings are discrete valuation rings, then `𝒪_{X, x}` is an
 extension of discrete valuation rings over the localization of `R` at the image of `x`. -/
-lemma isExtension_stalkAlgebraOfSpecHom [Flat f]
+lemma isExtension_stalkAlgebraOfSpecHom [AlgebraicGeometry.Flat f]
     [IsDomain (Localization.AtPrime (f.base x).asIdeal)]
     [IsDiscreteValuationRing (Localization.AtPrime (f.base x).asIdeal)]
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)] :
@@ -121,3 +123,4 @@ lemma isExtension_stalkAlgebraOfSpecHom [Flat f]
   exact ⟨⟩
 
 end AlgebraicGeometry
+end Stacks

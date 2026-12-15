@@ -31,15 +31,17 @@ Zariski covering, those being fppf coverings by Stacks 0DFC.
 * [Stacks Project, Tag 0DBT](https://stacks.math.columbia.edu/tag/0DBT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -63,14 +65,14 @@ theorem isPHCovering_of_isFppfCovering {I : Type v}
       (hf.locallyOfFinitePresentation i), ?_⟩
   intro U hU a
   set toSch := BigFppfOver.toScheme B S hS
-  have : IsAffine (toSch.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (toSch.obj U) := hU
   set Atgt : AlgebraicSpaces B S hS := ⟨F, hf.target_isAlgebraicSpace⟩ with hAtgt
   set Apt : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ with hApt
   set Asrc : I → AlgebraicSpaces B S hS :=
     fun i ↦ ⟨X i, hf.source_isAlgebraicSpace i⟩ with hAsrc
   set aA : Apt ⟶ Atgt := ObjectProperty.homMk a with haA
   set fA : ∀ i, Asrc i ⟶ Atgt := fun i ↦ ObjectProperty.homMk (f i) with hfA
-  have hbc : IsFppfCovering B S hS (fun i ↦ pullback a (f i))
+  have hbc : IsFppfCovering B S hS (fun i ↦ Limits.pullback a (f i))
       (fun i ↦ pullback.fst a (f i)) :=
     isFppfCovering_fibreProduct B S hS Asrc fA aA hf
   obtain ⟨V, β, hcov⟩ := exists_fppfCovering_scheme_refinement B S hS _ _ hbc
@@ -80,9 +82,9 @@ theorem isPHCovering_of_isFppfCovering {I : Type v}
       (fun i ↦ yoneda.map (v i)) := by
     simpa only [hvmap] using hcov
   have hmem := yoneda_fppfCovering_mem_fppfPrecoverage B S hS V U v hcov'
-  have hph : _root_.AlgebraicGeometry.IsPHCovering
+  have hph : AlgebraicGeometry.IsPHCovering
       (fun i ↦ toSch.obj (V i)) (fun i ↦ toSch.map (v i)) :=
-    _root_.AlgebraicGeometry.IsPHCovering.of_mem_fppfPrecoverage _ _ hmem
+    IsPHCovering.of_mem_fppfPrecoverage _ _ hmem
   obtain ⟨A, hA, ⟨H⟩⟩ := exists_standardPHCovering_homOver_of_isAffine hph
   have hsmall (j : A.I₀) : B.Contains (A.X j) := by
     let := hA.isAffine j
@@ -144,3 +146,4 @@ theorem isPHCovering_of_isZariskiCovering {I : Type v}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

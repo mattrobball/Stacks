@@ -22,6 +22,7 @@ the input of `StacksDraft.Perfect.exists_away_homotopyEquiv_single_of_finrank_ho
 * `AlgebraicGeometry.Space.exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -30,15 +31,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- **A perfect complex whose geometric fibre has cohomology in one degree is free in that degree
 near the point.** Let `E` be perfect on `X`, let `p` be a geometric point of an algebraic space,
@@ -52,7 +54,7 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
     (p : GeometricPoint B S hS F)
     (c : (⟨yoneda.obj p.val.siteObject, isAlgebraicSpace_yoneda B S hS p.val.siteObject⟩ :
       AlgebraicSpaces B S hS) ⟶ X)
-    (hz : ∀ j, j ≠ i → IsZero ((homModule (SheafOfModules.unit _)
+    (hz : ∀ j, j ≠ i → IsZero ((CategoryTheory.homModule (SheafOfModules.unit _)
       (Stacks.SheafOfModules.unitEndRingHom.{u}
         (structureSheaf B S hS (yoneda.obj p.val.siteObject)
           (isAlgebraicSpace_yoneda B S hS p.val.siteObject))
@@ -96,12 +98,12 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
   let hTK := isTerminal_idChart B S hS K
   let ρK := Stacks.SheafOfModules.unitEndRingHom.{u} OK hTK
   have hρK := Stacks.SheafOfModules.bijective_unitEndRingHom.{u} OK hTK
-  let L := ((homModule _ ρV).mapHomologicalComplex (ComplexShape.up ℤ)).obj A
+  let L := ((CategoryTheory.homModule _ ρV).mapHomologicalComplex (ComplexShape.up ℤ)).obj A
   have : CochainComplex.IsStrictlyGE L a := (CochainComplex.isStrictlyGE_iff L a).2
-    fun j hj ↦ (homModule _ ρV).map_isZero (A.isZero_of_isStrictlyGE a j hj)
+    fun j hj ↦ (CategoryTheory.homModule _ ρV).map_isZero (A.isZero_of_isStrictlyGE a j hj)
   have : CochainComplex.IsStrictlyLE L b := (CochainComplex.isStrictlyLE_iff L b).2
-    fun j hj ↦ (homModule _ ρV).map_isZero (A.isZero_of_isStrictlyLE b j hj)
-  let ψ := baseChangeRingHom.{u}
+    fun j hj ↦ (CategoryTheory.homModule _ ρV).map_isZero (A.isZero_of_isStrictlyLE b j hj)
+  let ψ := CategoryTheory.baseChangeRingHom.{u}
       (C := Modules.{u, u} B S hS (yoneda.obj TV) (isAlgebraicSpace_yoneda B S hS TV))
       (D := Modules.{u, u} B S hS (yoneda.obj K) (isAlgebraicSpace_yoneda B S hS K))
       (ρ := ρV) ρK hρK (modulePullback B S hS bm) (hF := modulePullback_additive bm)
@@ -110,7 +112,7 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
     baseChangeRingHom_representedSpaceMap B S hS (T' := K) (T := TV) N.point
   let : Field (OK.obj.obj (op (idChart B S hS K))) :=
     (isField_structureSheaf_idChart B S hS p.val).toField
-  let ebc := homModuleBaseChangeComplexIso (ρ := ρV) ρK hρK (modulePullback B S hS bm)
+  let ebc := CategoryTheory.homModuleBaseChangeComplexIso (ρ := ρV) ρK hρK (modulePullback B S hS bm)
     (hF := modulePullback_additive bm) (modulePullbackUnitIso B S hS bm) hρV A hAret
   let n : ℕ := Module.finrank (OK.obj.obj (op (idChart B S hS K)))
     ((((ModuleCat.extendScalars.{u, u, u + 1} ψ).mapHomologicalComplex
@@ -122,7 +124,7 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
     · rw [hj]
     · have := Stacks.SheafOfModules.projective_unit_of_mem OK hTK
         (fun _ hR ↦ idChart_mem_of_mem_geometricPoint B S hS p hR)
-      let G := homModule (SheafOfModules.unit _) ρK
+      let G := CategoryTheory.homModule (SheafOfModules.unit _) ρK
       let eH := (HomologicalComplex.homologyFunctor _ _ j).mapIso ebc ≪≫
         (StacksDraft.DerivedCategoryHomology.mapHomologicalComplexHomologyIso G
           (ComplexShape.up ℤ) j).app _ ≪≫
@@ -134,13 +136,13 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
       exact Module.finrank_zero_of_subsingleton
   obtain ⟨g, hg, ⟨eg⟩⟩ :=
     StacksDraft.Perfect.exists_away_homotopyEquiv_single_of_finrank_homology.{u, u + 1} ψ L a b
-      (fun j ↦ (homModule_finite_projective hρV (hAret j)).1)
-      (fun j ↦ (homModule_finite_projective hρV (hAret j)).2) i n hdim
+      (fun j ↦ (CategoryTheory.homModule_finite_projective hρV (hAret j)).1)
+      (fun j ↦ (CategoryTheory.homModule_finite_projective hρV (hAret j)).2) i n hdim
   let g' : Γ(chartScheme V, ⊤) := g
   let W : (chartScheme V).Opens := (chartScheme V).basicOpen g'
   have hpre : (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W = ⊤ :=
-    (Scheme.preimage_basicOpen_top _ g').trans
-      ((congrArg _ (hψ g).symm).trans (Scheme.basicOpen_of_isUnit _ (isUnit_iff_ne_zero.2 hg)))
+    (AlgebraicGeometry.Scheme.preimage_basicOpen_top _ g').trans
+      ((congrArg _ (hψ g).symm).trans (AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ (isUnit_iff_ne_zero.2 hg)))
   have hw : chartPoint B S hS X.obj N ∈ W :=
     show IsLocalRing.closedPoint p.val.carrier ∈ (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W
       from hpre ▸ trivial
@@ -156,3 +158,4 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

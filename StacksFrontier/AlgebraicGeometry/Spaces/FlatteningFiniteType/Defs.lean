@@ -23,15 +23,17 @@ and quasi-separated.
 * [Stacks Project, Tag 087E](https://stacks.math.columbia.edu/tag/087E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `f : X ⟶ A` is flattened over the open subspace `U ⊆ A` by a `U`-admissible blowup: there
 are a finitely presented closed subspace `Z ⊆ A` disjoint from `U` and a blowup `b : A' ⟶ A` in
@@ -50,3 +52,4 @@ abbrev FlattensByBlowup {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

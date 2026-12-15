@@ -85,7 +85,7 @@ this the module structure on the lifted sections is not found.
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
-open AlgebraicGeometry.SheafOfModules (sheafULift IsFlatMapULift)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafULift IsFlatMapULift)
 
 universe v u v' u' w z
 
@@ -296,7 +296,7 @@ lemma extendScalars_preservesFiniteLimits
       (Stacks.SheafOfModules.Tensor.ringSheaf O₁).property
       (Stacks.SheafOfModules.Tensor.ringSheaf O₂).property) := by
   let : HasSheafify J AddCommGrpCat.{max w u v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max w u v, u, v} J
   let : J.PreservesSheafification AddCommGrpCat.uliftFunctor.{max u v, w} :=
@@ -356,9 +356,9 @@ end ChangeOfRings
 
 section FlatPullback
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

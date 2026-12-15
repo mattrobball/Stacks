@@ -39,15 +39,17 @@ side of `U₂`, after the blowup of Stacks 0F48 applied to the closure of `V₁ 
 * [B. Conrad, M. Lieblich, M. Olsson, *Nagata compactification for algebraic spaces*][CLO]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -105,7 +107,7 @@ theorem denseRange_of_isAdmissibleBlowup {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
   rwa [Set.preimage_image_eq _ hemb.injective] at this
 
 /-- **An open subspace of a Noetherian algebraic space is of finite type over it.** -/
-theorem isFiniteType_ι_of_isNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFiniteType_ι_of_isNoetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hN : IsNoetherian B S hS hZ X) {O : Subfunctor X} (hO : IsOpenSubspace B S hS O) :
     IsFiniteType B S hS O.ι :=
@@ -117,7 +119,7 @@ theorem isFiniteType_ι_of_isNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
 `h : N ⟶ W` over `Y`, if `U ⟶ Y` is of finite type and `N` is an open subspace of a Noetherian `X`
 of finite type over `Y`, then `W ⟶ Y` is of finite type. -/
 theorem isFiniteType_of_isElementaryDistinguishedSquare_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {Y W X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y W X : AlgebraicSpaces B S hS}
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     {Uw : Subfunctor W.obj} (ε : U ≅
@@ -152,7 +154,7 @@ finite type, `U₂ ⊆ U` open with closed complement `Z`, and:
   `e₂ : U₂ ⟶ V₂`.
 
 Then `U` has a compactification over `Y`. -/
-theorem hasCompactification_of_isProper_extensions (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCompactification_of_isProper_extensions (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : AlgebraicSpaces B S hS} (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hYN : IsNoetherian B S hS hZ Y.obj)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U) {p : U ⟶ Y.obj}
@@ -283,7 +285,7 @@ The proof is the repaired one of
 separated; X₁ is modified by three more admissible blowups (0F46 twice, and a blowup in I + J^M \
 from the Nullstellensatz on the closure of the off-diagonal of U₁ ×_U U₁), and W₁ is glued from \
 the chart N = X₁ ∖ (closure (V₁ ∖ U₁) ∪ closure (∂ ∖ Q))"]
-theorem hasCompactification_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem hasCompactification_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     Stmt0F4B (B := B) (S := S) (hS := hS) hZ := by
   intro U Y hU hY hYqc hYqs hYft p hpsep hpft U₂ U₁ f₁ hsq hc₁ hc₂ _
   have hYN : IsNoetherian B S hS hZ Y :=
@@ -333,3 +335,4 @@ theorem hasCompactification_of_isElementaryDistinguishedSquare (hZ : B.Contains 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

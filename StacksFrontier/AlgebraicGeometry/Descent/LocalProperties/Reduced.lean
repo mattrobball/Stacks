@@ -30,42 +30,45 @@ off the global sections of the affine schemes involved.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private instance isReduced_isLocal_zariski :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsReduced X) Scheme.zariskiPrecoverage :=
-  ObjectProperty.IsLocal.mk_of_zeroHypercover fun X 𝒰 => IsReduced.iff_of_openCover X 𝒰
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+  ObjectProperty.IsLocal.mk_of_zeroHypercover fun X 𝒰 => AlgebraicGeometry.IsReduced.iff_of_openCover X 𝒰
 
 /-- **Stacks Project, Tag 034E.** Reducedness of schemes is local for the smooth
 precoverage. -/
 @[stacks 034E]
 instance isReduced_isLocal_smooth :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsReduced X)
-      (Scheme.precoverage @Smooth) := by
-  refine isLocal_smoothPrecoverage_of_affine (fun X : Scheme.{u} => IsReduced X) ?_ ?_
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)
+      (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := by
+  refine isLocal_smoothPrecoverage_of_affine (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) ?_ ?_
   · intro X S hX hS f hsm hred
-    let : IsAffine X := hX
-    let : IsAffine S := hS
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
     have hmap : (f.appTop).hom.Smooth := by
-      simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-        hsm.smooth_appLE (isAffineOpen_top S) (isAffineOpen_top X) le_rfl
+      simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+        hsm.smooth_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_rfl
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
     let : Algebra.Smooth Γ(S, ⊤) Γ(X, ⊤) := RingHom.smooth_algebraMap.mp hmap
     let : _root_.IsReduced Γ(S, ⊤) := hred.component_reduced ⊤
     let : _root_.IsReduced Γ(X, ⊤) := Algebra.isReduced_of_smooth Γ(S, ⊤) Γ(X, ⊤)
-    exact isReduced_of_isAffine_isReduced X
+    exact AlgebraicGeometry.isReduced_of_isAffine_isReduced X
   · intro X S hX hS f hsm hsurj hred
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : Smooth f := hsm
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.Smooth f := hsm
     have hff : (f.appTop).hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
     let : _root_.IsReduced Γ(X, ⊤) := hred.component_reduced ⊤
     let : _root_.IsReduced Γ(S, ⊤) := RingHom.FaithfullyFlat.isReduced hff
-    exact isReduced_of_isAffine_isReduced S
+    exact AlgebraicGeometry.isReduced_of_isAffine_isReduced S
 
 end AlgebraicGeometry
+end Stacks

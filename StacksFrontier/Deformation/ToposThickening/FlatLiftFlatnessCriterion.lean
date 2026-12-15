@@ -67,10 +67,11 @@ structure maps rewrites as `f^♯` of the reduction of `j` — and the reduction
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit
   unitToRestrictScalarsUnit_val_app)
@@ -246,3 +247,4 @@ end Canonical
 end Deformation.ToposThickening
 
 end
+end Stacks

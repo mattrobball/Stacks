@@ -64,15 +64,17 @@ applied to `𝒲 ⟶ V ⟶ Y`, the gerbe being a universal homeomorphism (Stacks
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base of the gerbe locus, in the proof of Stacks 0CQ8.** Let `Y` be a Noetherian
 algebraic space, `f : 𝒳 ⟶ Y` a separated 1-morphism of finite type from an algebraic stack and
@@ -104,14 +106,14 @@ theorem exists_gerbeBase_isFinitePresentation_isSeparated
   obtain ⟨hgflat, hglfp⟩ := isFlat_and_isLocallyOfFinitePresentation_of_isGerbeOver B S hS g hg
   have hgsurj : Stack.IsSurjective B S hS g := isSurjective_of_isGerbeOver B S hS g hg
   -- the algebraic stack of `Y` and `𝒳` are locally Noetherian
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hYat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
     (Stack.scheme_atlas_iff_etaleLocalProperty B S hS _ Y hY).2 hYN.2.2
   have hXat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳 :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳 :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS f hft.1 hYat
   -- local finite presentation
   have hιflfp : IsLocallyOfFinitePresentation B S hS (ι ≫ f) :=
@@ -196,7 +198,7 @@ theorem exists_gerbe_isImmersion_isProper_of_isGerbe
   -- the base change of the gerbe to `W`
   let a := algebraicSpaceStackMap.{u, w} B S hS hWalg hV W.ι
   let sq := twoFibreProductSquareAlgebraicStacks B S hS a g
-  have hsq : Bicategory.IsTwoFibreProduct sq :=
+  have hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a g
   have ha : IsOpenImmersion B S hS a :=
     isOpenImmersion_of_isOpenImmersion_representingMap B S hS a W.toFunctor V hWalg hV
@@ -205,7 +207,7 @@ theorem exists_gerbe_isImmersion_isProper_of_isGerbe
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (by rw [representingMap_associatedMap]; exact hW.2)
   have hg₁ : IsGerbeOver B S hS sq.fst :=
-    isGerbeOver_of_isTwoFibreProduct B S hS sq.swap (Bicategory.isTwoFibreProduct_swap hsq) hg
+    isGerbeOver_of_isTwoFibreProduct B S hS sq.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hsq) hg
   have hsnd : IsOpenImmersion B S hS sq.snd :=
     isOpenImmersion_baseChange_snd B S hS sq hsq ha
   -- density
@@ -274,3 +276,4 @@ theorem exists_gerbe_isImmersion_isProper_of_isReducedStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

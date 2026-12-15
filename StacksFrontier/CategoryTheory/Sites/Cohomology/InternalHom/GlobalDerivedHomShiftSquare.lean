@@ -51,10 +51,11 @@ at the start of the proof is what makes the chase go through; this is the reason
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.Cohomology.ModuleSections CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open Stacks.Cohomology.ModuleSections _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -104,7 +105,7 @@ the two statements above about the universe comparison. -/
 theorem globalSectionsIso_inv_shift
     (F G : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (n : ℤ) :
-    (homComplexTargetShiftIso F G n).hom ≫
+    (Stacks.CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
         ((uliftComplexSelfIso (F.HomComplex (G⟦n⟧))).inv ≫
           (sheafHomComplex X F (G⟦n⟧)).globalSectionsIso.inv) =
       (CategoryTheory.shiftFunctor (CochainComplex AddCommGrpCat.{u} ℤ) n).map
@@ -146,7 +147,7 @@ derived internal Hom by
 theorem homComplexToGlobalDerivedHom_shift
     (F G : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     [G.IsKInjective] (n : ℤ) :
-    DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom ≫
+    DerivedCategory.Q.map (Stacks.CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
         homComplexToGlobalDerivedHom X F (G⟦n⟧) ≫
           (derivedModuleGlobalSections X).map
               (derivedSheafHomTargetShiftIsoOfKInjective X F G n).hom ≫
@@ -163,7 +164,7 @@ theorem homComplexToGlobalDerivedHom_shift
               (sheafHomComplex X F M).globalSectionsIso.inv) ≫
             globalSectionsDerivedUnit X (sheafHomComplex X F M).obj ≫
               (derivedModuleGlobalSections X).map (sheafHomComplexUnit X F M) := fun _ => rfl
-  have h1 : DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom ≫
+  have h1 : DerivedCategory.Q.map (Stacks.CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
         DerivedCategory.Q.map ((uliftComplexSelfIso (F.HomComplex (G⟦n⟧))).inv ≫
           (sheafHomComplex X F (G⟦n⟧)).globalSectionsIso.inv) =
       DerivedCategory.Q.map
@@ -219,3 +220,4 @@ theorem homComplexToGlobalDerivedHom_shift
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -97,7 +97,7 @@ variable (F : J ⥤ TopCat.{max v u})
 
 omit [IsCofiltered J] in
 /-- The comparison homeomorphism commutes with the projections. -/
-private theorem homeo_proj (c : Cone F) (hc : IsLimit c) (i : J) (x : ↥c.pt) :
+private theorem _root_.Stacks.SpectralLimits.homeo_proj (c : Cone F) (hc : IsLimit c) (i : J) (x : ↥c.pt) :
     limit.π F i (TopCat.homeoOfIso (hc.conePointUniqueUpToIso (limit.isLimit F)) x) =
       c.π.app i x :=
   ConcreteCategory.congr_hom (hc.conePointUniqueUpToIso_hom_comp (limit.isLimit F) i) x
@@ -105,16 +105,16 @@ private theorem homeo_proj (c : Cone F) (hc : IsLimit c) (i : J) (x : ↥c.pt) :
 omit [IsCofiltered J] in
 /-- A preimage along a projection of an abstract limiting cone is the preimage, along the
 comparison homeomorphism with the chosen limit, of the corresponding preimage there. -/
-private theorem preimage_proj_eq (c : Cone F) (hc : IsLimit c) (i : J) (V : Set (F.obj i)) :
+private theorem _root_.Stacks.SpectralLimits.preimage_proj_eq (c : Cone F) (hc : IsLimit c) (i : J) (V : Set (F.obj i)) :
     c.π.app i ⁻¹' V =
       TopCat.homeoOfIso (hc.conePointUniqueUpToIso (limit.isLimit F)) ⁻¹' (limit.π F i ⁻¹' V) := by
   ext x
-  simp only [Set.mem_preimage, homeo_proj F c hc i x]
+  simp only [Set.mem_preimage, Stacks.SpectralLimits.homeo_proj F c hc i x]
 
 omit [IsCofiltered J] in
 /-- Pulling back along a transition map and then a projection is pulling back along the
 other projection. -/
-theorem preimage_proj_preimage_map (c : Cone F) {m k : J} (f : m ⟶ k) (X : Set (F.obj k)) :
+theorem _root_.Stacks.SpectralLimits.preimage_proj_preimage_map (c : Cone F) {m k : J} (f : m ⟶ k) (X : Set (F.obj k)) :
     c.π.app m ⁻¹' ((F.map f) ⁻¹' X) = c.π.app k ⁻¹' X := by
   rw [← Set.preimage_comp,
     show (ConcreteCategory.hom (F.map f)) ∘ (ConcreteCategory.hom (c.π.app m)) =
@@ -122,7 +122,7 @@ theorem preimage_proj_preimage_map (c : Cone F) {m k : J} (f : m ⟶ k) (X : Set
       funext fun x => ConcreteCategory.congr_hom (c.w f) x]
 
 /-- The preimage of a quasi-compact open under a spectral map is a quasi-compact open. -/
-private theorem isOpen_and_isCompact_preimage {X Y : Type*} [TopologicalSpace X]
+private theorem _root_.Stacks.SpectralLimits.isOpen_and_isCompact_preimage {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsSpectralMap f) {V : Set Y} (ho : IsOpen V)
     (hc : IsCompact V) : IsOpen (f ⁻¹' V) ∧ IsCompact (f ⁻¹' V) :=
   ⟨hf.toContinuous.isOpen_preimage _ ho, hf.isCompact_preimage_of_isOpen ho hc⟩
@@ -135,17 +135,17 @@ This is `SpectralLimits.descent_of_quasiCompact_opens` read through the comparis
 with the chosen limit: the open transported to the chosen limit stays open and quasi-compact, and
 pulling the resulting equality of preimages back along the homeomorphism gives the equality
 asserted here. -/
-theorem descent_of_quasiCompact_opens_of_isLimit [∀ i, SpectralSpace (F.obj i)]
+theorem _root_.Stacks.SpectralLimits.descent_of_quasiCompact_opens_of_isLimit [∀ i, SpectralSpace (F.obj i)]
     (hF : ∀ ⦃i j : J⦄ (a : i ⟶ j), IsSpectralMap (F.map a))
     (c : Cone F) (hc : IsLimit c)
     (V : Set ↥c.pt) (hVopen : IsOpen V) (hVcpt : IsCompact V) :
     ∃ (i : J) (Vi : Set (F.obj i)), IsOpen Vi ∧ IsCompact Vi ∧ c.π.app i ⁻¹' Vi = V := by
   set e := TopCat.homeoOfIso (hc.conePointUniqueUpToIso (limit.isLimit F))
   obtain ⟨i, Vi, hVio, hVic, hVieq⟩ :=
-    descent_of_quasiCompact_opens F hF (e.symm ⁻¹' V)
+    Stacks.SpectralLimits.descent_of_quasiCompact_opens F hF (e.symm ⁻¹' V)
       (e.symm.continuous.isOpen_preimage _ hVopen) (e.symm.isCompact_preimage.2 hVcpt)
   refine ⟨i, Vi, hVio, hVic, ?_⟩
-  rw [preimage_proj_eq F c hc i Vi, hVieq]
+  rw [Stacks.SpectralLimits.preimage_proj_eq F c hc i Vi, hVieq]
   ext x
   simp only [Set.mem_preimage, e, Homeomorph.symm_apply_apply]
 
@@ -158,7 +158,7 @@ Both the hypothesis and the conclusion only involve preimages along the projecti
 `SpectralLimits.descent_of_finite_unions` with every preimage along `c.π.app i` rewritten as a
 preimage along `limit.π F i` followed by the comparison homeomorphism; taking preimages along a
 surjection is injective on subsets, which is what lets the hypothesis be transported. -/
-theorem descent_of_finite_unions_of_isLimit [∀ i, SpectralSpace (F.obj i)]
+theorem _root_.Stacks.SpectralLimits.descent_of_finite_unions_of_isLimit [∀ i, SpectralSpace (F.obj i)]
     (hF : ∀ ⦃i j : J⦄ (a : i ⟶ j), IsSpectralMap (F.map a))
     (c : Cone F) (hc : IsLimit c)
     (i : J) (n : ℕ) (Ui : Set (F.obj i)) (U : Fin n → Set (F.obj i))
@@ -166,11 +166,11 @@ theorem descent_of_finite_unions_of_isLimit [∀ i, SpectralSpace (F.obj i)]
     (hU : ∀ s, IsOpen (U s) ∧ IsCompact (U s))
     (h : c.π.app i ⁻¹' Ui = ⋃ s, c.π.app i ⁻¹' (U s)) :
     ∃ (j : J) (a : j ⟶ i), (F.map a) ⁻¹' Ui = ⋃ s, (F.map a) ⁻¹' (U s) := by
-  refine descent_of_finite_unions F hF i n Ui U hUi_open hUi_cpt hU ?_
+  refine Stacks.SpectralLimits.descent_of_finite_unions F hF i n Ui U hUi_open hUi_cpt hU ?_
   apply Set.preimage_injective.2
     (TopCat.homeoOfIso (hc.conePointUniqueUpToIso (limit.isLimit F))).surjective
   rw [Set.preimage_iUnion]
-  simpa only [preimage_proj_eq F c hc i] using h
+  simpa only [Stacks.SpectralLimits.preimage_proj_eq F c hc i] using h
 
 /-- **A finite quasi-compact cover of the inverse image of a quasi-compact open descends to a
 stage.**  Let `c` be a limiting cone of a cofiltered diagram of spectral spaces with spectral
@@ -184,7 +184,7 @@ Each `V t` descends to some stage by `descent_of_quasiCompact_opens_of_isLimit`;
 to `i`, and pulling back there keeps the opens quasi-compact because the transition maps are
 spectral.  The union equation then holds at that stage only after taking preimages in the vertex,
 and `descent_of_finite_unions_of_isLimit` descends it one further stage. -/
-theorem exists_stage_cover_of_isLimit [∀ i, SpectralSpace (F.obj i)]
+theorem _root_.Stacks.SpectralLimits.exists_stage_cover_of_isLimit [∀ i, SpectralSpace (F.obj i)]
     (hF : ∀ ⦃i j : J⦄ (a : i ⟶ j), IsSpectralMap (F.map a))
     (c : Cone F) (hc : IsLimit c) (i : J) (U : Set (F.obj i))
     (hUopen : IsOpen U) (hUcpt : IsCompact U) (n : ℕ)
@@ -196,28 +196,28 @@ theorem exists_stage_cover_of_isLimit [∀ i, SpectralSpace (F.obj i)]
         (F.map a) ⁻¹' U = ⋃ t, W t := by
   classical
   choose k Vk hVko hVkc hVkeq using fun t =>
-    descent_of_quasiCompact_opens_of_isLimit F hF c hc (V t) (hVopen t) (hVcpt t)
+    Stacks.SpectralLimits.descent_of_quasiCompact_opens_of_isLimit F hF c hc (V t) (hVopen t) (hVcpt t)
   obtain ⟨m, hm⟩ := IsCofiltered.inf_objs_exists (Finset.image k Finset.univ ∪ {i})
   obtain ⟨b⟩ := hm (Finset.mem_union_right _ (Finset.mem_singleton_self i))
   let bk : ∀ t, m ⟶ k t := fun t =>
     (hm (Finset.mem_union_left ({i} : Finset J)
       (Finset.mem_image.2 ⟨t, Finset.mem_univ t, rfl⟩))).some
   have hW : ∀ t, IsOpen ((F.map (bk t)) ⁻¹' (Vk t)) ∧ IsCompact ((F.map (bk t)) ⁻¹' (Vk t)) :=
-    fun t => isOpen_and_isCompact_preimage (hF (bk t)) (hVko t) (hVkc t)
+    fun t => Stacks.SpectralLimits.isOpen_and_isCompact_preimage (hF (bk t)) (hVko t) (hVkc t)
   have hWpre : ∀ t, c.π.app m ⁻¹' ((F.map (bk t)) ⁻¹' (Vk t)) = V t := fun t =>
-    (preimage_proj_preimage_map F c (bk t) (Vk t)).trans (hVkeq t)
+    (Stacks.SpectralLimits.preimage_proj_preimage_map F c (bk t) (Vk t)).trans (hVkeq t)
   have hcovm : c.π.app m ⁻¹' ((F.map b) ⁻¹' U) =
       ⋃ t, c.π.app m ⁻¹' ((F.map (bk t)) ⁻¹' (Vk t)) := by
-    rw [preimage_proj_preimage_map F c b U, hcov]
+    rw [Stacks.SpectralLimits.preimage_proj_preimage_map F c b U, hcov]
     exact (Set.iUnion_congr hWpre).symm
-  obtain ⟨j, a, haeq⟩ := descent_of_finite_unions_of_isLimit F hF c hc m n
+  obtain ⟨j, a, haeq⟩ := Stacks.SpectralLimits.descent_of_finite_unions_of_isLimit F hF c hc m n
     ((F.map b) ⁻¹' U) (fun t => (F.map (bk t)) ⁻¹' (Vk t))
-    (isOpen_and_isCompact_preimage (hF b) hUopen hUcpt).1
-    (isOpen_and_isCompact_preimage (hF b) hUopen hUcpt).2 hW hcovm
+    (Stacks.SpectralLimits.isOpen_and_isCompact_preimage (hF b) hUopen hUcpt).1
+    (Stacks.SpectralLimits.isOpen_and_isCompact_preimage (hF b) hUopen hUcpt).2 hW hcovm
   refine ⟨j, a ≫ b, fun t => (F.map a) ⁻¹' ((F.map (bk t)) ⁻¹' (Vk t)),
-    fun t => (isOpen_and_isCompact_preimage (hF a) (hW t).1 (hW t).2).1,
-    fun t => (isOpen_and_isCompact_preimage (hF a) (hW t).1 (hW t).2).2,
-    fun t => (preimage_proj_preimage_map F c a _).trans (hWpre t), ?_⟩
+    fun t => (Stacks.SpectralLimits.isOpen_and_isCompact_preimage (hF a) (hW t).1 (hW t).2).1,
+    fun t => (Stacks.SpectralLimits.isOpen_and_isCompact_preimage (hF a) (hW t).1 (hW t).2).2,
+    fun t => (Stacks.SpectralLimits.preimage_proj_preimage_map F c a _).trans (hWpre t), ?_⟩
   rw [F.map_comp]
   simpa only [TopCat.coe_comp, Set.preimage_comp, Set.preimage_iUnion] using haeq
 

@@ -99,12 +99,12 @@ theorem ΓRes_relativeGlobalSectionsMap {X Y Z : Scheme.{u}} (f : Y ⟶ X) (g : 
       ((isTerminalEtaleMkId Y).from (terminal Y.Etale)).op) σ
   rw [ConcreteCategory.comp_apply] at e2 e3
   rw [← e2, e1, smallEtaleGlobalSectionsMapAt_apply,
-    ← Sheaf.ΓNatIsoSheafSections_hom_app _ _ terminalIsTerminal
+    ← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app _ _ terminalIsTerminal
       ((smallEtaleInverseImage.{u, v} g).obj ((smallEtaleInverseImage.{u, v} f).obj F)),
     ← ConcreteCategory.comp_apply
       ((Sheaf.ΓNatIsoSheafSections _ (Type (max (u + 1) v)) terminalIsTerminal).inv.app _),
     Iso.inv_hom_id_app, ConcreteCategory.id_apply,
-    Sheaf.ΓNatIsoSheafSections_hom_app Y.smallEtaleTopology (terminal Y.Etale)
+    CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app Y.smallEtaleTopology (terminal Y.Etale)
       terminalIsTerminal ((smallEtaleInverseImage.{u, v} f).obj F),
     ← e3,
     smallEtaleGlobalSectionPullback_eq_map_smallEtaleSectionPullback,
@@ -119,7 +119,7 @@ small étale site is bijective. -/
 theorem bijective_ΓRes_of_isTerminal {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v))) {T : X.Etale} (hT : IsTerminal T) :
     Function.Bijective (Sheaf.ΓRes F (op T)) := by
-  rw [← Sheaf.ΓNatIsoSheafSections_hom_app _ _ hT]
+  rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app _ _ hT]
   exact ((Sheaf.ΓNatIsoSheafSections _ _ hT).app F).toEquiv.bijective
 
 /-- **Pulling a restricted section back along a composite.** For `p = g ≫ f`, the pullback along
@@ -184,7 +184,7 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 /-- **The canonical geometric point of the strict henselization maps to the chosen lift in every
 affine étale neighbourhood.** The leg of the limit cone at a member `(V, v̄)` of the small affine
@@ -192,19 +192,19 @@ family, precomposed with the canonical geometric point of the strict henselizati
 are morphisms into an affine scheme, and on global functions both evaluate a function at the
 geometric point through `v̄` (`structureSheafStalkToGeometricField_ι` and
 `strictHenselizationCone_π_appTop_affine`). -/
-theorem geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app
-    (a : etaleNeighborhoodAffineIndex B S hS s) :
-    geometricPointToStrictHenselization B S hS s ≫
-        (strictHenselizationAffineCone B S hS s).π.app a =
-      ((etaleNeighborhoodAffineInclusion B S hS s).obj a).val.val := by
+theorem _root_.Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B S hS s) :
+    Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS s ≫
+        (Stacks.AlgebraicGeometry.strictHenselizationAffineCone B S hS s).π.app a =
+      ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B S hS s).obj a).val.val := by
   refine ext_of_isAffine ((Scheme.Hom.comp_appTop _ _).trans ?_)
   rw [← cancel_mono (Scheme.ΓSpecIso (CommRingCat.of s.residueField)).hom,
-    Category.assoc, geometricPointToStrictHenselization, Scheme.ΓSpecIso_naturality]
+    Category.assoc, Stacks.AlgebraicGeometry.geometricPointToStrictHenselization, Scheme.ΓSpecIso_naturality]
   ext b
-  have h1 := strictHenselizationCone_π_appTop_affine B S hS s a b
-  have h2 := congrArg (fun φ => φ b) (structureSheafStalkToGeometricField_ι B S hS s
-    (op ((etaleNeighborhoodAffineInclusion B S hS s).obj a)))
-  exact (congrArg (structureSheafStalkToGeometricField B S hS s) h1).trans h2
+  have h1 := Stacks.AlgebraicGeometry.strictHenselizationCone_π_appTop_affine B S hS s a b
+  have h2 := congrArg (fun φ => φ b) (Stacks.AlgebraicGeometry.structureSheafStalkToGeometricField_ι B S hS s
+    (op ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B S hS s).obj a)))
+  exact (congrArg (Stacks.AlgebraicGeometry.structureSheafStalkToGeometricField B S hS s) h1).trans h2
 
 end AlgebraicGeometry
 
@@ -214,115 +214,115 @@ open Stacks.EtaleCohomology
 
 attribute [local instance] CategoryTheory.IsCofiltered.isConnected
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (y : GeometricPoint Y.obj)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (y : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
 
 /-- The system of base changes `X_V = V ×_Y X` of `X` over the small cofinal family of affine
 étale neighbourhoods `(V, v̄)` of `ȳ`, as étale schemes over `X` (in Mathlib's small étale site of
 the underlying scheme of `X`). -/
-abbrev neighborhoodBaseChangeSystem :
-    etaleNeighborhoodAffineIndex B Y.obj Y.property y ⥤ X.obj.Etale :=
-  etaleNeighborhoodAffineInclusion B Y.obj Y.property y ⋙
-    Functor.Elements.π (geometricPointFiber B Y.obj Y.property y) ⋙
-      toEtaleSite B Y.obj Y.property ⋙
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem :
+    Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y ⥤ X.obj.Etale :=
+  Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y ⋙
+    Functor.Elements.π (Stacks.AlgebraicGeometry.geometricPointFiber B Y.obj Y.property y) ⋙
+      Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property ⋙
         Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)
 
 /-- The affine étale neighbourhoods of `ȳ`, as schemes over `Y`. -/
-abbrev neighborhoodOverDiagram :
-    etaleNeighborhoodAffineIndex B Y.obj Y.property y ⥤ Over Y.obj :=
-  etaleNeighborhoodAffineInclusion B Y.obj Y.property y ⋙
-    Functor.Elements.π (geometricPointFiber B Y.obj Y.property y) ⋙
-      toEtaleSite B Y.obj Y.property ⋙ Scheme.Etale.forget Y.obj
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodOverDiagram :
+    Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y ⥤ Over Y.obj :=
+  Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y ⋙
+    Functor.Elements.π (Stacks.AlgebraicGeometry.geometricPointFiber B Y.obj Y.property y) ⋙
+      Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property ⋙ Scheme.Etale.forget Y.obj
 
 /-- The strict henselization of `Y` at `ȳ`, over `Y`, as a cone on the affine étale
 neighbourhoods of `ȳ`. -/
-def strictHenselizationOverCone : Cone (neighborhoodOverDiagram B y) where
-  pt := Over.mk (strictHenselizationToBase B Y.obj Y.property y)
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverCone : Cone (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodOverDiagram B y) where
+  pt := Over.mk (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y)
   π :=
-    { app a := Over.homMk ((strictHenselizationAffineCone B Y.obj Y.property y).π.app a)
-        (strictHenselizationAffineCone_π_comp_hom_eq B Y.obj Y.property y a)
+    { app a := Over.homMk ((Stacks.AlgebraicGeometry.strictHenselizationAffineCone B Y.obj Y.property y).π.app a)
+        (Stacks.AlgebraicGeometry.strictHenselizationAffineCone_π_comp_hom_eq B Y.obj Y.property y a)
       naturality a b h := by
         ext
-        exact ((strictHenselizationAffineCone B Y.obj Y.property y).w h).symm.trans
+        exact ((Stacks.AlgebraicGeometry.strictHenselizationAffineCone B Y.obj Y.property y).w h).symm.trans
           (Category.id_comp _).symm }
 
 /-- **The strict henselization is the limit of the affine étale neighbourhoods over `Y`.** -/
-def strictHenselizationOverConeIsLimit : IsLimit (strictHenselizationOverCone B y) :=
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverConeIsLimit : IsLimit (Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverCone B y) :=
   isLimitOfReflects (Over.forget Y.obj)
-    (strictHenselizationAffineConeIsLimit B Y.obj Y.property y)
+    (Stacks.AlgebraicGeometry.strictHenselizationAffineConeIsLimit B Y.obj Y.property y)
 
 /-- The base change `X ×_Y Spec(𝒪^{sh}_{Y,ȳ})` of `X` to the strict henselization, as a cone on
 the system of base changes of `X` to the affine étale neighbourhoods of `ȳ`. -/
-def neighborhoodBaseChangeCone :
-    Cone (neighborhoodBaseChangeSystem B f y ⋙ Scheme.Etale.forget X.obj ⋙ Over.forget X.obj) :=
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone :
+    Cone (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y ⋙ Scheme.Etale.forget X.obj ⋙ Over.forget X.obj) :=
   ((Over.pullback (B.inclusion.map f) ⋙ Over.forget X.obj).mapCone
-    (strictHenselizationOverCone B y)).extend
-      (pullbackSymmetry (B.inclusion.map f) (strictHenselizationToBase B Y.obj Y.property y)).hom
+    (Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverCone B y)).extend
+      (pullbackSymmetry (B.inclusion.map f) (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y)).hom
 
 /-- **The base change of `X` to the strict henselization is the limit of the base changes of `X`
 to the affine étale neighbourhoods of `ȳ`**: pulling back along `X ⟶ Y` preserves limits and the
 forgetful functor of the slice preserves connected limits. -/
-def neighborhoodBaseChangeConeIsLimit : IsLimit (neighborhoodBaseChangeCone B f y) :=
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeConeIsLimit : IsLimit (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y) :=
   IsLimit.ofIsoLimit
     (isLimitOfPreserves (Over.pullback (B.inclusion.map f) ⋙ Over.forget X.obj)
-      (strictHenselizationOverConeIsLimit B y))
+      (Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverConeIsLimit B y))
     (Cone.extendIso ((Over.pullback (B.inclusion.map f) ⋙ Over.forget X.obj).mapCone
-      (strictHenselizationOverCone B y))
+      (Stacks.AlgebraicGeometry.SmallEtale.strictHenselizationOverCone B y))
       (pullbackSymmetry (B.inclusion.map f)
-        (strictHenselizationToBase B Y.obj Y.property y)).symm)
+        (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y)).symm)
 
 /-- A component of `neighborhoodBaseChangeCone` followed by the first projection of the stage
 `V ×_Y X` is the projection to the strict henselization followed by its morphism to `V`. -/
 @[reassoc]
-theorem neighborhoodBaseChangeCone_π_app_fst
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    (neighborhoodBaseChangeCone B f y).π.app a ≫ pullback.fst (B.inclusion.map
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj.obj.hom)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_fst
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y).π.app a ≫ pullback.fst (B.inclusion.map
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj.obj.hom)
         (B.inclusion.map f) =
-      pullback.snd (B.inclusion.map f) (strictHenselizationToBase B Y.obj Y.property y) ≫
-        (strictHenselizationAffineCone B Y.obj Y.property y).π.app a :=
+      pullback.snd (B.inclusion.map f) (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y) ≫
+        (Stacks.AlgebraicGeometry.strictHenselizationAffineCone B Y.obj Y.property y).π.app a :=
   (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (pullback.lift_fst _ _ _)).trans
     (pullbackSymmetry_hom_comp_fst_assoc _ _ _))
 
 /-- A component of `neighborhoodBaseChangeCone` followed by the second projection of the stage
 `V ×_Y X` is the projection of `X ×_Y Spec(𝒪^{sh}_{Y,ȳ})` to `X`. -/
 @[reassoc]
-theorem neighborhoodBaseChangeCone_π_app_snd
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    (neighborhoodBaseChangeCone B f y).π.app a ≫ pullback.snd (B.inclusion.map
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj.obj.hom)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_snd
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y).π.app a ≫ pullback.snd (B.inclusion.map
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj.obj.hom)
         (B.inclusion.map f) =
-      pullback.fst (B.inclusion.map f) (strictHenselizationToBase B Y.obj Y.property y) :=
+      pullback.fst (B.inclusion.map f) (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y) :=
   (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (pullback.lift_snd _ _ _)).trans
     (pullbackSymmetry_hom_comp_snd _ _))
 
 /-- The components of `neighborhoodBaseChangeCone` lie over `X`: followed by the structure
 morphism of the stage, each is the projection of the base change to the strict henselization
 to `X`. -/
-theorem neighborhoodBaseChangeCone_π_app_hom
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    (neighborhoodBaseChangeCone B f y).π.app a ≫ ((neighborhoodBaseChangeSystem B f y).obj a).hom =
-      strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y :=
-  neighborhoodBaseChangeCone_π_app_snd B f y a
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_hom
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y).π.app a ≫ ((Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y).obj a).hom =
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y :=
+  Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_snd B f y a
 
 /-- The transition morphisms of the system of base changes of `X` to the affine étale
 neighbourhoods of `ȳ` are affine: they are base changes of morphisms between affine schemes. -/
-instance isAffineHom_neighborhoodBaseChangeSystem_map
-    {a b : etaleNeighborhoodAffineIndex B Y.obj Y.property y} (e : a ⟶ b) :
-    IsAffineHom ((neighborhoodBaseChangeSystem B f y).map e).left := by
-  let m := ((toEtaleSite B Y.obj Y.property).map
-    ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).map e).hom)
-  have hsq := baseChange_square m.left
-    ((toEtaleSite B Y.obj Y.property).obj ((etaleNeighborhoodAffineInclusion B Y.obj
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isAffineHom_neighborhoodBaseChangeSystem_map
+    {a b : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y} (e : a ⟶ b) :
+    IsAffineHom ((Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y).map e).left := by
+  let m := ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).map
+    ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).map e).hom)
+  have hsq := Stacks.CategoryTheory.baseChange_square m.left
+    ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj
       Y.property y).obj b).obj).hom
-    ((toEtaleSite B Y.obj Y.property).obj ((etaleNeighborhoodAffineInclusion B Y.obj
+    ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj
       Y.property y).obj a).obj).hom (B.inclusion.map f) (MorphismProperty.Over.w m)
   have hm : IsAffineHom m.left := by
-    have : AlgebraicGeometry.IsAffine ((toEtaleSite B Y.obj Y.property).obj
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj).left :=
-      isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
-    have : AlgebraicGeometry.IsAffine ((toEtaleSite B Y.obj Y.property).obj
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj b).obj).left :=
-      isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y b
+    have : AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj).left :=
+      Stacks.AlgebraicGeometry.isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
+    have : AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj b).obj).left :=
+      Stacks.AlgebraicGeometry.isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y b
     exact isAffineHom_of_isAffine _
   exact MorphismProperty.of_isPullback hsq.flip hm
 
@@ -330,13 +330,13 @@ variable [IsProper (B.inclusion.map f)]
 
 /-- For `X ⟶ Y` proper, the base change of `X` to an affine étale neighbourhood of `ȳ` is
 quasi-compact. -/
-instance compactSpace_neighborhoodBaseChangeSystem_obj
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    CompactSpace ((neighborhoodBaseChangeSystem B f y).obj a).left := by
-  let V := (toEtaleSite B Y.obj Y.property).obj
-    ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.compactSpace_neighborhoodBaseChangeSystem_obj
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y).obj a).left := by
+  let V := (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj
+    ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj
   have : AlgebraicGeometry.IsAffine ((𝟭 Scheme).obj V.left) :=
-    isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
+    Stacks.AlgebraicGeometry.isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
   have : QuasiCompact (pullback.fst V.hom (B.inclusion.map f)) :=
     MorphismProperty.of_isPullback (P := @QuasiCompact)
       (IsPullback.of_hasPullback V.hom (B.inclusion.map f)).flip inferInstance
@@ -345,13 +345,13 @@ instance compactSpace_neighborhoodBaseChangeSystem_obj
 
 /-- For `X ⟶ Y` proper, the base change of `X` to an affine étale neighbourhood of `ȳ` is
 quasi-separated. -/
-instance quasiSeparatedSpace_neighborhoodBaseChangeSystem_obj
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    QuasiSeparatedSpace ((neighborhoodBaseChangeSystem B f y).obj a).left := by
-  let V := (toEtaleSite B Y.obj Y.property).obj
-    ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.quasiSeparatedSpace_neighborhoodBaseChangeSystem_obj
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y).obj a).left := by
+  let V := (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Y.obj Y.property).obj
+    ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj
   have : AlgebraicGeometry.IsAffine ((𝟭 Scheme).obj V.left) :=
-    isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
+    Stacks.AlgebraicGeometry.isAffine_etaleNeighborhoodAffineDiagram_obj B Y.obj Y.property y a
   have : QuasiSeparated (pullback.fst V.hom (B.inclusion.map f)) :=
     MorphismProperty.of_isPullback (P := @QuasiSeparated)
       (IsPullback.of_hasPullback V.hom (B.inclusion.map f)).flip inferInstance
@@ -362,36 +362,36 @@ variable (hy : B.Contains y.source)
 
 /-- The geometric fibre of the big étale site, pushed into all schemes, is Mathlib's geometric
 fibre of the underlying morphism: the inclusion preserves fibre products (Stacks 021D). -/
-abbrev geometricFibreObjIso :
-    B.inclusion.obj (geometricFibreObj B f y hy) ≅ geometricFibre (B.inclusion.map f) y :=
-  PreservesPullback.iso B.inclusion f (geometricPointHom B y hy)
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObjIso :
+    B.inclusion.obj (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObj B f y hy) ≅ Stacks.AlgebraicGeometry.geometricFibre (B.inclusion.map f) y :=
+  PreservesPullback.iso B.inclusion f (Stacks.AlgebraicGeometry.SmallEtale.geometricPointHom B y hy)
 
 /-- The morphism from the geometric fibre to the base change of `X` to the strict henselization:
 the identification with Mathlib's geometric fibre followed by its canonical morphism there. -/
-abbrev geometricFibreToNeighborhoodLimit :
-    B.inclusion.obj (geometricFibreObj B f y hy) ⟶
-      strictHenselizationBaseChange B Y.property (B.inclusion.map f) y :=
-  (geometricFibreObjIso B f y hy).hom ≫
-    geometricFibreToStrictHenselizationBaseChange B Y.property (B.inclusion.map f) y
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit :
+    B.inclusion.obj (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObj B f y hy) ⟶
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChange B Y.property (B.inclusion.map f) y :=
+  (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObjIso B f y hy).hom ≫
+    Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B Y.property (B.inclusion.map f) y
 
 omit [IsProper (B.inclusion.map f)] in
 /-- The projection of the geometric fibre to `X` factors through the base change of `X` to the
 strict henselization. -/
-theorem geometricFibreToNeighborhoodLimit_comp :
-    B.inclusion.map (geometricFibreProj B f y hy) =
-      geometricFibreToNeighborhoodLimit B f y hy ≫
-        strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y := by
-  rw [Category.assoc, geometricFibreToStrictHenselizationBaseChange_comp_toSource]
-  exact (PreservesPullback.iso_hom_fst B.inclusion f (geometricPointHom B y hy)).symm
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit_comp :
+    B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy) =
+      Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit B f y hy ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y := by
+  rw [Category.assoc, Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource]
+  exact (PreservesPullback.iso_hom_fst B.inclusion f (Stacks.AlgebraicGeometry.SmallEtale.geometricPointHom B y hy)).symm
 
 /-- The comparison of the base change of a stage over `Y` in the two models of the small étale
 site, as a morphism of Mathlib's small étale site of `X`. -/
-abbrev neighborhoodBaseChangeComparison
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    (toEtaleSite B X.obj X.property).obj ((smallEtaleBaseChange B f).obj
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj) ⟶
-      (neighborhoodBaseChangeSystem B f y).obj a :=
-  (toEtaleSiteBaseChangeComponent B f ((etaleNeighborhoodAffineInclusion B Y.obj Y.property
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a).obj) ⟶
+      (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y).obj a :=
+  (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeComponent B f ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property
     y).obj a).obj).hom
 
 omit [IsProper (B.inclusion.map f)] in
@@ -400,19 +400,19 @@ omit [IsProper (B.inclusion.map f)] in
 over `Y` carrying its canonical geometric point to `v̄`: through `X_ȳ ⟶ X_V` in the big étale
 site, or through the base change of `X` to the strict henselization followed by the base change
 of `ℓ`. -/
-theorem geometricFibre_lift_comp_preservesPullbackIso (V : SmallEtale B Y.obj Y.property)
-    (pt : B.obj y.source hy ⟶ V.obj.left) (hpt : pt ≫ V.obj.hom = geometricPointHom B y hy)
-    (ℓ : strictHenselization B Y.obj Y.property y ⟶ B.inclusion.obj V.obj.left)
-    (hℓ : ℓ ≫ B.inclusion.map V.obj.hom = strictHenselizationToBase B Y.obj Y.property y)
-    (hgℓ : geometricPointToStrictHenselization B Y.obj Y.property y ≫ ℓ = B.inclusion.map pt) :
-    B.inclusion.map (pullback.lift (geometricFibreStruct B f y hy ≫ pt)
-        (geometricFibreProj B f y hy) (by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.geometricFibre_lift_comp_preservesPullbackIso (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+    (pt : B.obj y.source hy ⟶ V.obj.left) (hpt : pt ≫ V.obj.hom = Stacks.AlgebraicGeometry.SmallEtale.geometricPointHom B y hy)
+    (ℓ : Stacks.AlgebraicGeometry.strictHenselization B Y.obj Y.property y ⟶ B.inclusion.obj V.obj.left)
+    (hℓ : ℓ ≫ B.inclusion.map V.obj.hom = Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y)
+    (hgℓ : Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B Y.obj Y.property y ≫ ℓ = B.inclusion.map pt) :
+    B.inclusion.map (pullback.lift (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreStruct B f y hy ≫ pt)
+        (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy) (by
           rw [Category.assoc, hpt]
           exact pullback.condition.symm)) ≫
         (PreservesPullback.iso B.inclusion V.obj.hom f).hom =
-      geometricFibreToNeighborhoodLimit B f y hy ≫
+      Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit B f y hy ≫
         (pullbackSymmetry (B.inclusion.map f)
-          (strictHenselizationToBase B Y.obj Y.property y)).hom ≫
+          (Stacks.AlgebraicGeometry.strictHenselizationToBase B Y.obj Y.property y)).hom ≫
           pullback.lift (pullback.fst _ _ ≫ ℓ) (pullback.snd _ _) (by
             rw [Category.assoc, hℓ]
             exact pullback.condition) := by
@@ -420,28 +420,28 @@ theorem geometricFibre_lift_comp_preservesPullbackIso (V : SmallEtale B Y.obj Y.
   · rw [Category.assoc, PreservesPullback.iso_hom_fst, ← B.inclusion.map_comp, pullback.lift_fst,
       B.inclusion.map_comp]
     simp only [Category.assoc, pullback.lift_fst, pullbackSymmetry_hom_comp_fst_assoc,
-      geometricFibreToStrictHenselizationBaseChange, pullback.lift_snd_assoc]
-    rw [← hgℓ, ← PreservesPullback.iso_hom_snd B.inclusion f (geometricPointHom B y hy),
+      Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange, pullback.lift_snd_assoc]
+    rw [← hgℓ, ← PreservesPullback.iso_hom_snd B.inclusion f (Stacks.AlgebraicGeometry.SmallEtale.geometricPointHom B y hy),
       Category.assoc]
     rfl
   · rw [Category.assoc, PreservesPullback.iso_hom_snd, ← B.inclusion.map_comp, pullback.lift_snd]
     simp only [Category.assoc, pullback.lift_snd, pullbackSymmetry_hom_comp_snd]
-    exact geometricFibreToNeighborhoodLimit_comp B f y hy
+    exact Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit_comp B f y hy
 
 omit [IsProper (B.inclusion.map f)] in
 /-- The two routes from the geometric fibre into a stage of the system agree: through the lift
 `X_ȳ ⟶ X_V` of the neighbourhood and the comparison of the two models of `X_V`, or through the
 base change of `X` to the strict henselization and the limit projection. -/
-theorem geometricFibreToNeighborhood_comp_comparison
-    (a : etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
-    B.inclusion.map (geometricFibreToNeighborhood B f y hy
-        ((etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a)) ≫
-        (neighborhoodBaseChangeComparison B f y a).left =
-      geometricFibreToNeighborhoodLimit B f y hy ≫ (neighborhoodBaseChangeCone B f y).π.app a :=
-  (geometricFibre_lift_comp_preservesPullbackIso B f y hy _ _
-    (neighborhoodPointHom_comp B y hy _) _
-    (strictHenselizationAffineCone_π_comp_hom_eq B Y.obj Y.property y a)
-    (geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhood_comp_comparison
+    (a : Stacks.AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y.obj Y.property y) :
+    B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhood B f y hy
+        ((Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj a)) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison B f y a).left =
+      Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit B f y hy ≫ (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y).π.app a :=
+  (Stacks.AlgebraicGeometry.SmallEtale.geometricFibre_lift_comp_preservesPullbackIso B f y hy _ _
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodPointHom_comp B y hy _) _
+    (Stacks.AlgebraicGeometry.strictHenselizationAffineCone_π_comp_hom_eq B Y.obj Y.property y a)
+    (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app
       B Y.obj Y.property y a)).trans (Category.assoc _ _ _).symm
 
 /-- **Proper base change for `H⁰` on the geometric fibre, sheaves of sets on Mathlib's small
@@ -460,38 +460,38 @@ of `ȳ`, so the extension comes from a section over some `X_V` (Stacks 03Q9,
 `X_ȳ ⟶ X ×_Y Spec(𝒪^{sh}_{Y,ȳ}) ⟶ X_V`, which is `X_ȳ ⟶ X_V`, is the composite of the two
 pullbacks. -/
 @[sga "4 XII 5.2" "(i)"]
-theorem exists_smallEtaleSectionPullback_eq_of_isProper
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_smallEtaleSectionPullback_eq_of_isProper
     (H : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)))
     (t : ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v}
-        (B.inclusion.map (geometricFibreProj B f y hy))).obj H).obj.obj
-          (op (Scheme.Etale.mk (𝟙 (geometricFibreObj B f y hy).obj)))) :
-    ∃ (N : (geometricPointFiber B Y.obj Y.property y).Elements)
-      (s : H.obj.obj (op ((toEtaleSite B X.obj X.property).obj
-        ((smallEtaleBaseChange B f).obj N.obj)))),
+        (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy))).obj H).obj.obj
+          (op (Scheme.Etale.mk (𝟙 (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObj B f y hy).obj)))) :
+    ∃ (N : (Stacks.AlgebraicGeometry.geometricPointFiber B Y.obj Y.property y).Elements)
+      (s : H.obj.obj (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj
+        ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj)))),
       ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v}
-          (B.inclusion.map (geometricFibreProj B f y hy))).obj H).obj.map
+          (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy))).obj H).obj.map
         (Stacks.EtaleCohomology.smallEtaleBaseChangeLift
-          (B.inclusion.map (geometricFibreProj B f y hy))
-          ((toEtaleSite B X.obj X.property).obj ((smallEtaleBaseChange B f).obj N.obj))
-          (B.inclusion.map ((geometricFibreLift B f y hy N).hom.left ≫
-            baseChangeObjProjection B (geometricFibreProj B f y hy)
-              ((smallEtaleBaseChange B f).obj N.obj)))
-          (baseChangeLift_condition B (geometricFibreProj B f y hy)
-            ((smallEtaleBaseChange B f).obj N.obj) (geometricFibreLift B f y hy N))).op
+          (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy))
+          ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj))
+          (B.inclusion.map ((Stacks.AlgebraicGeometry.SmallEtale.geometricFibreLift B f y hy N).hom.left ≫
+            Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)
+              ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj)))
+          (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)
+            ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj) (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreLift B f y hy N))).op
         (Stacks.EtaleCohomology.smallEtaleSectionPullback.{u, v}
-          (B.inclusion.map (geometricFibreProj B f y hy)) H _ s) = t := by
-  let p := B.inclusion.map (geometricFibreProj B f y hy)
-  let e := geometricFibreObjIso B f y hy
-  let π := strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y
-  let g := geometricFibreToStrictHenselizationBaseChange B Y.property (B.inclusion.map f) y
-  let q := geometricFibreToSource (B.inclusion.map f) y
-  let g' := geometricFibreToNeighborhoodLimit B f y hy
+          (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)) H _ s) = t := by
+  let p := B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)
+  let e := Stacks.AlgebraicGeometry.SmallEtale.geometricFibreObjIso B f y hy
+  let π := Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B Y.property (B.inclusion.map f) y
+  let g := Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B Y.property (B.inclusion.map f) y
+  let q := Stacks.AlgebraicGeometry.geometricFibreToSource (B.inclusion.map f) y
+  let g' := Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit B f y hy
   have hq : q = g ≫ π :=
-    (geometricFibreToStrictHenselizationBaseChange_comp_toSource B Y.property
+    (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B Y.property
       (B.inclusion.map f) y).symm
   have he : p = e.hom ≫ q := (PreservesPullback.iso_hom_fst B.inclusion f
-    (geometricPointHom B y hy)).symm
-  have hp : p = g' ≫ π := geometricFibreToNeighborhoodLimit_comp B f y hy
+    (Stacks.AlgebraicGeometry.SmallEtale.geometricPointHom B y hy)).symm
+  have hp : p = g' ≫ π := Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhoodLimit_comp B f y hy
   -- global sections over the geometric fibre extend to the strict henselization
   have hsurj : Function.Surjective (relativeGlobalSectionsMap.{u, v} π g' p hp H) := by
     intro x
@@ -508,37 +508,37 @@ theorem exists_smallEtaleSectionPullback_eq_of_isProper
     (isTerminalEtaleMkId _)).2 t
   obtain ⟨σ, rfl⟩ := hsurj τ
   -- the extension comes from a stage of the system of neighbourhoods
-  obtain ⟨i, s₀, hs₀⟩ := exists_limitStagePullback_eq (neighborhoodBaseChangeSystem B f y)
-    (neighborhoodBaseChangeCone B f y) π (neighborhoodBaseChangeCone_π_app_hom B f y) H
-    (neighborhoodBaseChangeConeIsLimit B f y)
+  obtain ⟨i, s₀, hs₀⟩ := exists_limitStagePullback_eq (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y)
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y) π (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_hom B f y) H
+    (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeConeIsLimit B f y)
     (Sheaf.ΓRes ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v} π).obj H)
-      (op (Scheme.Etale.mk (𝟙 (strictHenselizationBaseChange B Y.property
+      (op (Scheme.Etale.mk (𝟙 (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B Y.property
         (B.inclusion.map f) y)))) σ)
-  let N := (etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj i
-  refine ⟨N, H.obj.map (neighborhoodBaseChangeComparison B f y i).op s₀, ?_⟩
+  let N := (Stacks.AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y.obj Y.property y).obj i
+  refine ⟨N, H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison B f y i).op s₀, ?_⟩
   let k := Stacks.EtaleCohomology.smallEtaleBaseChangeLift g' (Scheme.Etale.mk (𝟙 _)) g'
     (Category.comp_id g')
-  let W := (toEtaleSite B X.obj X.property).obj ((smallEtaleBaseChange B f).obj N.obj)
+  let W := (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj)
   let lift := Stacks.EtaleCohomology.smallEtaleBaseChangeLift p W
-    (B.inclusion.map ((geometricFibreLift B f y hy N).hom.left ≫
-      baseChangeObjProjection B (geometricFibreProj B f y hy)
-        ((smallEtaleBaseChange B f).obj N.obj)))
-    (baseChangeLift_condition B (geometricFibreProj B f y hy)
-      ((smallEtaleBaseChange B f).obj N.obj) (geometricFibreLift B f y hy N))
-  let L := limitStageLift (neighborhoodBaseChangeSystem B f y) (neighborhoodBaseChangeCone B f y)
-    π (neighborhoodBaseChangeCone_π_app_hom B f y) i
+    (B.inclusion.map ((Stacks.AlgebraicGeometry.SmallEtale.geometricFibreLift B f y hy N).hom.left ≫
+      Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)
+        ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj)))
+    (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreProj B f y hy)
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj) (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreLift B f y hy N))
+  let L := limitStageLift (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeSystem B f y) (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone B f y)
+    π (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeCone_π_app_hom B f y) i
   have key : lift ≫ (Stacks.EtaleCohomology.smallEtaleBaseChange p).map
-        (neighborhoodBaseChangeComparison B f y i) =
+        (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison B f y i) =
       k ≫ (Stacks.EtaleCohomology.smallEtaleBaseChange g').map L ≫
         (etaleBaseChangeCompIso π g' p hp).inv.app _ :=
     smallEtaleBaseChangeLift_comp_map g' π p hp _ _ _ _ _
-      ((congrArg (· ≫ (neighborhoodBaseChangeComparison B f y i).left)
-        (congrArg B.inclusion.map (geometricFibreLift_proj B f y hy N))).trans
-          (geometricFibreToNeighborhood_comp_comparison B f y hy i))
+      ((congrArg (· ≫ (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison B f y i).left)
+        (congrArg B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreLift_proj B f y hy N))).trans
+          (Stacks.AlgebraicGeometry.SmallEtale.geometricFibreToNeighborhood_comp_comparison B f y hy i))
   rw [← hτ, ΓRes_relativeGlobalSectionsMap π g' p hp H _ k σ, ← hs₀]
   refine Eq.trans ?_
     (etalePullbackCompIso_hom_map_smallEtaleSectionPullback.{u, v} g' π p hp H k L s₀).symm
-  rw [← smallEtaleSectionPullback_map.{u, v} p H (neighborhoodBaseChangeComparison B f y i) s₀,
+  rw [← smallEtaleSectionPullback_map.{u, v} p H (Stacks.AlgebraicGeometry.SmallEtale.neighborhoodBaseChangeComparison B f y i) s₀,
     ← Functor.map_comp_apply, ← op_comp]
   exact congrArg (fun m => ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v} p).obj H).obj.map
     m.op (smallEtaleSectionPullback.{u, v} p H _ s₀)) key
@@ -553,13 +553,13 @@ section of `F|_{X_ȳ}` is the pullback, along `X_ȳ ⟶ X_V`, of a section of `F
 This is `AlgebraicGeometry.SmallEtale.exists_geometricFibreRestriction_eq_of_isProper_of_sets`
 with its hypothesis discharged by
 `AlgebraicGeometry.SmallEtale.exists_smallEtaleSectionPullback_eq_of_isProper`. -/
-theorem exists_geometricFibreRestriction_eq_of_isProper
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
-    (t : geometricFibreSections B f y hy F) :
-    ∃ (N : (geometricPointFiber B Y.obj Y.property y).Elements)
-      (s : F.obj.obj (op ((smallEtaleBaseChange B f).obj N.obj))),
-      geometricFibreRestriction B f y hy F N s = t :=
-  exists_geometricFibreRestriction_eq_of_isProper_of_sets B f y hy
-    (exists_smallEtaleSectionPullback_eq_of_isProper B f y hy) F t
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_geometricFibreRestriction_eq_of_isProper
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
+    (t : Stacks.AlgebraicGeometry.SmallEtale.geometricFibreSections B f y hy F) :
+    ∃ (N : (Stacks.AlgebraicGeometry.geometricPointFiber B Y.obj Y.property y).Elements)
+      (s : F.obj.obj (op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj N.obj))),
+      Stacks.AlgebraicGeometry.SmallEtale.geometricFibreRestriction B f y hy F N s = t :=
+  Stacks.AlgebraicGeometry.SmallEtale.exists_geometricFibreRestriction_eq_of_isProper_of_sets B f y hy
+    (Stacks.AlgebraicGeometry.SmallEtale.exists_smallEtaleSectionPullback_eq_of_isProper B f y hy) F t
 
 end AlgebraicGeometry.SmallEtale

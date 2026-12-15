@@ -47,7 +47,7 @@ generate the latter on `V` and in particular generate its stalk at `x`.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -354,7 +354,7 @@ theorem exists_adapted_local_generators (i : Z ⟶ Y) (j : Y ⟶ X)
   -- Nakayama turns the chosen basis into generators of the stalk, which spread to an open.
   have hjid : Stacks.RingedSpace.stalkIdeal (X := X.toLocallyRingedSpace)
       (definingIdealOfHom j) (j (i z))
-      = _root_.Jid (germFamily X.toRingedSpace U₃ f₂ (j (i z)) hxU₃) := by
+      = Jid (germFamily X.toRingedSpace U₃ f₂ (j (i z)) hxU₃) := by
     have hfun : (fun a => (v a : X.presheaf.stalk (j (i z))))
         = germFamily X.toRingedSpace U₃ f₂ (j (i z)) hxU₃ := funext fun a => (hgf₂ a).symm
     rw [hspanI]

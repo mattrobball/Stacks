@@ -109,7 +109,7 @@ theorem esymm_map_add_const {R : Type*} [CommRing R] (s : Multiset R) (t : R) {i
 namespace IsTotalChernClassOnLocallyFree
 
 variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}} {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-  {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+  {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
 
 /-- **The total Chern class of a sum of classes of invertible modules is the product of the
 `1 + c₁^A(ℒ_j)`**: its components are the elementary symmetric functions of the first Chern
@@ -122,7 +122,7 @@ theorem apply_sum_classOf_invertible (hc : IsTotalChernClassOnLocallyFree 𝔄 c
     (x : ι → Subring.center (𝔄.A P))
     (hx : ∀ j, (x j : 𝔄.A P) = 𝔄.c₁ P (picardClassOf (S.obj P) (L j) (hL j)))
     (s : Finset ι) (n : ℕ) :
-    c P (∑ j ∈ s, VectorBundleKZero.classOf (S.obj P) (L j)) n =
+    c P (∑ j ∈ s, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n =
       ((s.val.map x).esymm n : Subring.center (𝔄.A P)) := by
   classical
   induction s using Finset.induction_on generalizing n with
@@ -136,7 +136,7 @@ theorem apply_sum_classOf_invertible (hc : IsTotalChernClassOnLocallyFree 𝔄 c
   | insert a s ha ih =>
       have hval : ((insert a s).val.map x) = x a ::ₘ (s.val.map x) := by
         rw [Finset.insert_val_of_notMem ha, Multiset.map_cons]
-      have hexp : c P (∑ j ∈ insert a s, VectorBundleKZero.classOf (S.obj P) (L j)) n =
+      have hexp : c P (∑ j ∈ insert a s, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n =
           ∑ k ∈ Finset.range (n + 1),
             (if k = 0 then (1 : 𝔄.A P) else if k = 1 then (x a : 𝔄.A P) else 0) *
               (((s.val.map x).esymm (n - k) : Subring.center (𝔄.A P)) : 𝔄.A P) := by
@@ -182,10 +182,10 @@ theorem apply_classOf_tensorObj_invertible (hc : IsTotalChernClassOnLocallyFree 
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (i : ℕ) (hi : i ≤ r) :
-    c X (VectorBundleKZero.classOf (S.obj X)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i =
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i =
       ∑ j ∈ Finset.range (i + 1), (r - i + j).choose j •
-        (c X (VectorBundleKZero.classOf (S.obj X) E) (i - j) *
+        (c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) (i - j) *
           𝔄.c₁ X (picardClassOf (S.obj X) L hL) ^ j) := by
   classical
   obtain ⟨P, p, hpflat, hinj, hfil⟩ :=
@@ -195,7 +195,7 @@ theorem apply_classOf_tensorObj_invertible (hc : IsTotalChernClassOnLocallyFree 
   have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
       (S.obj P).ringCatSheaf.property L' := isInvertible_pullback_obj (S.map p) L hL
   have hLkL' : ∀ k, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
-      (S.obj P).ringCatSheaf.property (Scheme.Modules.tensorObjRingedSpace (S.obj P) (Lk k) L') :=
+      (S.obj P).ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj P) (Lk k) L') :=
     fun k => isInvertible_tensorObjRingedSpace _ _ (hLk k) hL'
   have stacksFlf : ∀ {Z : Scheme.{u}} (M : Z.Modules) (m : ℕ),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M m →
@@ -212,42 +212,42 @@ theorem apply_classOf_tensorObj_invertible (hc : IsTotalChernClassOnLocallyFree 
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     rankOne L hL
   have hEL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r * 1) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r * 1) :=
     AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf (S.obj X) E L r 1
   have hpull : ∀ M m,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M m →
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (S.map p)).obj M) m := fun M m h =>
     @AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ (S.map p) M m h
-  have hclassP : VectorBundleKZero.classOf (S.obj P)
+  have hclassP : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj
-          (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) =
-      ∑ k, VectorBundleKZero.classOf (S.obj P)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj P) (Lk k) L') := by
-    rw [VectorBundleKZero.classOf_eq_of_iso (pullbackTensorObjRingedSpaceIso (S.map p) E L)
+          (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) =
+      ∑ k, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj P) (Lk k) L') := by
+    rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso (pullbackTensorObjRingedSpaceIso (S.map p) E L)
       (stacksFlf _ _ (hpull _ _ hEL)),
-      ← VectorBundleKZero.classOf_mul _ _ (stacksFlf _ _ (hpull E r hE))
+      ← AlgebraicGeometry.VectorBundleKZero.classOf_mul _ _ (stacksFlf _ _ (hpull E r hE))
         (stacksFlf _ _ (rankOne _ hL')),
       hsum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun k _ =>
-      VectorBundleKZero.classOf_mul _ _ (stacksFlf _ _ (rankOne _ (hLk k)))
+      AlgebraicGeometry.VectorBundleKZero.classOf_mul _ _ (stacksFlf _ _ (rankOne _ (hLk k)))
         (stacksFlf _ _ (rankOne _ hL'))
-  let central : (S.obj P).picardGroup → Subring.center (𝔄.A P) := fun N =>
+  let central : (AlgebraicGeometry.Scheme.picardGroup (S.obj P)) → Subring.center (𝔄.A P) := fun N =>
     ⟨𝔄.c₁ P N, Subring.mem_center_iff.mpr fun b => (𝔄.c₁_central P N b).symm⟩
   let x : Fin r → Subring.center (𝔄.A P) := fun k =>
     central (picardClassOf (S.obj P) (Lk k) (hLk k))
   let t : Subring.center (𝔄.A P) := central (picardClassOf (S.obj P) L' hL')
   have hpullc₁ : 𝔄.pull p (𝔄.c₁ X (picardClassOf (S.obj X) L hL)) = (t : 𝔄.A P) := by
     have hc₁ : ∀ Y M hM,
-        c Y (VectorBundleKZero.classOf (S.obj Y) M) 1 = 𝔄.c₁ Y (picardClassOf (S.obj Y) M hM) :=
+        c Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) M) 1 = 𝔄.c₁ Y (picardClassOf (S.obj Y) M hM) :=
       fun Y M hM => by rw [hc.invertible Y M hM 1]; simp
     rw [← hc₁ X L hL, hc.map_pull p L (rankOne L hL).isFiniteLocallyFree 1, hc₁ P L' hL']
-  have hpullE : ∀ n, 𝔄.pull p (c X (VectorBundleKZero.classOf (S.obj X) E) n) =
+  have hpullE : ∀ n, 𝔄.pull p (c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n) =
       ((Finset.univ.val.map x).esymm n : Subring.center (𝔄.A P)) := fun n => by
     rw [hc.map_pull p E hE.isFiniteLocallyFree n, hsum,
       hc.apply_sum_classOf_invertible P Lk hLk x (fun k => rfl) Finset.univ n]
-  have hpullEL : 𝔄.pull p (c X (VectorBundleKZero.classOf (S.obj X)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i) =
+  have hpullEL : 𝔄.pull p (c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i) =
       (((Finset.univ.val.map x).map (· + t)).esymm i : Subring.center (𝔄.A P)) := by
     rw [hc.map_pull p _ hEL.isFiniteLocallyFree i, hclassP,
       hc.apply_sum_classOf_invertible P _ hLkL' (fun k => x k + t) (fun k => ?_) Finset.univ i,

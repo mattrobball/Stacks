@@ -45,6 +45,7 @@ pointwise rather than merely asserting that some homotopy exists.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace DifferentialGradedModule
@@ -130,3 +131,4 @@ structure HomotopyCommutativeSquare (A : DifferentialGradedAlgebra.{u, v} R) whe
   h : Homotopy (b.comp f) (g.comp a)
 
 end DifferentialGradedModule
+end Stacks

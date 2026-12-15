@@ -31,12 +31,13 @@ commutes.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 open Stacks.DeRhamDirectImage
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.PullbackUnitGenerators
@@ -75,7 +76,7 @@ private theorem pullback_toInverseImageModules_map_restrict_pullbackUnitSection
 section**: it is the restriction of the pullback-unit section of the image. -/
 theorem leftRelativeInverseImage_map_restrict_pullbackUnitSection
     {F F' : FiniteOrderDifferentialOperatorCategory a} (D : F ⟶ F')
-    (U' : X.Opens) (s : Γ(F.module, U')) (W₀ : (pullback a b).Opens)
+    (U' : X.Opens) (s : Γ(F.module, U')) (W₀ : (Limits.pullback a b).Opens)
     (i₁ : (opensMap (relativeInverseImageProjection (pullback.fst a b) a)).op.obj (op U') ⟶
       op W₀) :
     (((leftRelativeInverseImage a b).map D).val.app (op W₀)).hom
@@ -92,7 +93,7 @@ theorem leftRelativeInverseImage_map_restrict_pullbackUnitSection
 pullback-unit section.** -/
 theorem rightRelativeInverseImage_map_restrict_pullbackUnitSection
     {G G' : FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G')
-    (V' : Y.Opens) (t : Γ(G.module, V')) (W₀ : (pullback a b).Opens)
+    (V' : Y.Opens) (t : Γ(G.module, V')) (W₀ : (Limits.pullback a b).Opens)
     (i₂ : (opensMap (sndRelativeInverseImageProjection a b)).op.obj (op V') ⟶ op W₀) :
     (((rightRelativeInverseImage a b).map E).val.app (op W₀)).hom
         ((((rightRelativeInverseImage a b).obj G).val.map i₂).hom
@@ -112,7 +113,7 @@ theorem boxProductRelative_map_externalTensorSection
     {F F' : FiniteOrderDifferentialOperatorCategory a}
     {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G')
     (U' : X.Opens) (s : Γ(F.module, U')) (V' : Y.Opens) (t : Γ(G.module, V'))
-    (W₀ : (pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
+    (W₀ : (Limits.pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
     (h₂ : W₀ ≤ pullback.snd a b ⁻¹ᵁ V')
     (w : ((boxProductRelative a b).obj (F, G)).val.obj (op W₀))
     (hw : HEq (externalTensorSection a b F.module G.module s t W₀ h₁ h₂) w)
@@ -136,7 +137,7 @@ theorem relativeBoxComparison_map_tmul
     {F F' : FiniteOrderDifferentialOperatorCategory a}
     {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G')
     (U' : X.Opens) (s : Γ(F.module, U')) (V' : Y.Opens) (t : Γ(G.module, V'))
-    (W₀ : (pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
+    (W₀ : (Limits.pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
     (h₂ : W₀ ≤ pullback.snd a b ⁻¹ᵁ V')
     (i₂ : (opensMap (sndRelativeInverseImageProjection a b)).op.obj (op V') ⟶ op W₀)
     (w' : ((boxProductRelative a b).obj (F', G')).val.obj (op W₀))
@@ -177,7 +178,7 @@ theorem relativeBoxComparison_tmul_map
     {F F' : FiniteOrderDifferentialOperatorCategory a}
     {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G')
     (U' : X.Opens) (s : Γ(F.module, U')) (V' : Y.Opens) (t : Γ(G.module, V'))
-    (W₀ : (pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
+    (W₀ : (Limits.pullback a b).Opens) (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U')
     (h₂ : W₀ ≤ pullback.snd a b ⁻¹ᵁ V')
     (i₂ : (opensMap (sndRelativeInverseImageProjection a b)).op.obj (op V') ⟶ op W₀)
     (w : ((boxProductRelative a b).obj (F, G)).val.obj (op W₀))
@@ -242,3 +243,4 @@ theorem relativeBoxComparison_naturality
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

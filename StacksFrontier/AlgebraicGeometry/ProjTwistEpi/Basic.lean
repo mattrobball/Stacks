@@ -64,15 +64,15 @@ variable {A B : Type u} {σ : Type w} {τ : Type w'}
 denominator does not vanish, given by one homogeneous fraction `β / c` with `β` of twisted
 degree `K` and `c` of degree `K`. -/
 public def fractionSection (n : ℤ) {K : ℕ} {β c : A}
-    (hβ : β ∈ twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
+    (hβ : β ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
     {V : Opens (ProjectiveSpectrum.top 𝒜)} (hV : ∀ w : V, c ∉ w.val.asHomogeneousIdeal) :
-    (twistingSheaf 𝒜 n).val.obj (.op V) :=
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op V) :=
   ⟨fun w => LocalizedModule.mk β ⟨c, hV w⟩,
     fun w => ⟨V, w.property, 𝟙 _, K, β, c, hβ, hc, hV, fun _ => rfl⟩⟩
 
 /-- The value of `fractionSection` at a point is the fraction it was built from. -/
 public theorem fractionSection_val (n : ℤ) {K : ℕ} {β c : A}
-    (hβ : β ∈ twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
+    (hβ : β ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
     {V : Opens (ProjectiveSpectrum.top 𝒜)} (hV : ∀ w : V, c ∉ w.val.asHomogeneousIdeal)
     (w : V) :
     (fractionSection 𝒜 n hβ hc hV).val w = LocalizedModule.mk β ⟨c, hV w⟩ := rfl
@@ -87,11 +87,11 @@ public theorem exists_fractionSection_eq (ψ : 𝒜 →+*ᵍ ℬ) {N : ℕ}
     (hN : ∀ d, N ≤ d → Function.Surjective (GradedRingHom.gradedAddHom ψ d))
     (hind : Topology.IsInducing (mapHom 𝒜 ℬ ψ).base) (n : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf ℬ n).val.obj
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
       (.op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))))
     (y : (mapDomain 𝒜 ℬ ψ).toScheme) (hyU : y ∈ mapHom 𝒜 ℬ ψ ⁻¹ᵁ U) :
     ∃ V : Opens (ProjectiveSpectrum.top 𝒜), V ≤ U ∧ (mapHom 𝒜 ℬ ψ).base y ∈ V ∧
-      ∃ s : (twistingSheaf 𝒜 n).val.obj (.op V),
+      ∃ s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op V),
         ∀ (z : ↥((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V)))
           (hz : (z.val : ProjectiveSpectrum ℬ) ∈
             (mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)),
@@ -155,7 +155,7 @@ public theorem isLocallySurjective_twistPushforwardMap (ψ : 𝒜 →+*ᵍ ℬ) 
   · obtain ⟨y, hy⟩ := hxim
     have hyU : y ∈ mapHom 𝒜 ℬ ψ ⁻¹ᵁ U := show (mapHom 𝒜 ℬ ψ).base y ∈ U from hy ▸ hx
     obtain ⟨V, hVU, hyV, s, hs⟩ := exists_fractionSection_eq 𝒜 ℬ ψ hN hind n U
-      (show (twistingSheaf ℬ n).val.obj
+      (show (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
         (.op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) from t) y hyU
     refine ⟨V, hVU, ⟨s, ?_⟩, hy ▸ hyV⟩
     exact Subtype.ext (funext fun z => hs z _)
@@ -184,14 +184,14 @@ public theorem epi_twistMap_of_eventually_surjective (ψ : 𝒜 →+*ᵍ ℬ)
   have hfaith : (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).Faithful :=
     faithful_pushforward (mapHom 𝒜 ℬ ψ) (exists_preimage_opens_of_isInducing _ hind)
   have h1 : Epi (((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv
-      (twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) :=
     epi_homEquiv_symm_of_epi _ _ hepi
   have hiso : IsIso ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ n)) := NatIso.isIso_app_of_isIso _ _
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := NatIso.isIso_app_of_isIso _ _
   have h2 : Epi ((((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv
-        (twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) ≫
       (Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-        (twistingSheaf ℬ n)) := epi_comp _ _
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := epi_comp _ _
   exact h2
 
 /-- If `ψ` is surjective on homogeneous components of all sufficiently large degree, then the

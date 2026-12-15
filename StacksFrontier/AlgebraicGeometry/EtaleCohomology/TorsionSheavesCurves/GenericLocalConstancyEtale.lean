@@ -36,8 +36,8 @@ sheaf of sets back to the abelian sheaf
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -51,18 +51,18 @@ namespace Stacks.EtaleCohomology
 /-- Passing to the underlying sheaf of sets commutes with the restriction of an abelian sheaf on
 Mathlib's small étale site to the site of Tag 021B: both are precomposition and postcomposition
 with fixed functors. -/
-def toBoundedSiteForgetIso {X : Scheme.{u}} (B : BigEtaleSite.{u}) (hX : B.Contains X)
+def toBoundedSiteForgetIso {X : Scheme.{u}} (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    (smallEtaleUnderlyingSetSheaf B (B.obj X hX)).obj ((toBoundedSiteAb B hX).obj F) ≅
-      (SmallEtale.sheafEquiv B X hX (Type (u + 1))).inverse.obj ((etaleForget X).obj F) :=
+    (AlgebraicGeometry.smallEtaleUnderlyingSetSheaf B (B.obj X hX)).obj ((toBoundedSiteAb B hX).obj F) ≅
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B X hX (Type (u + 1))).inverse.obj ((etaleForget X).obj F) :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso (Iso.refl _)
 
 /-- **Generic local constancy on Mathlib's small étale site.** On a reduced Noetherian scheme, a
 constructible abelian sheaf is finite locally constant on an open neighbourhood of the generic
 point of any irreducible component, contained in the closure of that point and in any prescribed
 open neighbourhood of it. -/
-theorem exists_opens_isFiniteLocallyConstant_etaleRestriction (Y : Scheme.{u}) [IsNoetherian Y]
-    [IsReduced Y] (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+theorem exists_opens_isFiniteLocallyConstant_etaleRestriction (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsReduced Y] (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : IsConstructibleSmallEtaleSheaf G) (η : Y) (hη : closure {η} ∈ irreducibleComponents Y)
     (N : Set Y) (hN : IsOpen N) (hηN : η ∈ N) :
     ∃ U : Y.Opens, η ∈ U ∧ (U : Set Y) ⊆ closure {η} ∧ (U : Set Y) ⊆ N ∧
@@ -70,19 +70,19 @@ theorem exists_opens_isFiniteLocallyConstant_etaleRestriction (Y : Scheme.{u}) [
         ((etaleRestriction.{u, u + 1} U.ι).obj G) := by
   obtain ⟨B, hY, hB⟩ := hG
   let W : B.Scheme := B.obj Y hY
-  have : IsReduced W.obj := ‹IsReduced Y›
+  have : AlgebraicGeometry.IsReduced W.obj := ‹AlgebraicGeometry.IsReduced Y›
   have : CompactSpace W.obj := (inferInstance : CompactSpace Y)
   have : QuasiSeparatedSpace W.obj := (inferInstance : QuasiSeparatedSpace Y)
   have : NoetherianSpace W.obj := (inferInstance : NoetherianSpace Y)
-  let F := (smallEtaleUnderlyingSetSheaf B W).obj ((toBoundedSiteAb B hY).obj G)
-  have hF : IsConstructibleSetSheaf B W F :=
-    isConstructibleSetSheaf_underlying B W (smallEtaleUnderlyingSetCommutes B W) hB
+  let F := (AlgebraicGeometry.smallEtaleUnderlyingSetSheaf B W).obj ((toBoundedSiteAb B hY).obj G)
+  have hF : AlgebraicGeometry.IsConstructibleSetSheaf B W F :=
+    AlgebraicGeometry.isConstructibleSetSheaf_underlying B W (AlgebraicGeometry.smallEtaleUnderlyingSetCommutes B W) hB
   obtain ⟨O, o, ho, hηo, hcl, hNo, hlc⟩ :=
-    exists_opens_isFiniteLocallyConstant_of_mem_irreducibleComponents B W F hF hη N hN hηN
+    AlgebraicGeometry.exists_opens_isFiniteLocallyConstant_of_mem_irreducibleComponents B W F hF hη N hN hηN
   let φ : O.obj ⟶ Y := B.inclusion.map o
   let U : Y.Opens := φ.opensRange
   have hU : B.Contains U :=
-    (Scheme.size_le_of_mono_quasiCompact φ.isoOpensRange.inv).trans_lt O.property
+    (AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact φ.isoOpensRange.inv).trans_lt O.property
   let WU : B.Scheme := B.obj U hU
   let a : WU ⟶ O := ObjectProperty.homMk φ.isoOpensRange.inv
   let b : WU ⟶ W := ObjectProperty.homMk U.ι
@@ -90,20 +90,20 @@ theorem exists_opens_isFiniteLocallyConstant_etaleRestriction (Y : Scheme.{u}) [
     ext1
     exact φ.isoOpensRange_inv_comp
   have h1 : Stacks.ConstantSheaf.IsFiniteLocallyConstant
-      (SmallEtale.topology B WU.obj WU.property)
-      ((smallEtaleSheafPullback B (Type (u + 1)) b).obj F) := by
-    have := isFiniteLocallyConstant_smallEtaleSheafPullback_comp B (Type (u + 1)) o a F hlc
+      (AlgebraicGeometry.SmallEtale.topology B WU.obj WU.property)
+      ((AlgebraicGeometry.smallEtaleSheafPullback B (Type (u + 1)) b).obj F) := by
+    have := AlgebraicGeometry.isFiniteLocallyConstant_smallEtaleSheafPullback_comp B (Type (u + 1)) o a F hlc
     rwa [hab] at this
-  have h2 := (SmallEtale.isFiniteLocallyConstant_sheafEquiv_functor_iff B WU _).mpr h1
+  have h2 := (AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_functor_iff B WU _).mpr h1
   let adjU := smallEtaleInverseImageAdjunction.{u, 0} U.ι
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B b
   let adjB := Functor.sheafAdjunctionContinuous (AlgebraicGeometry.smallEtaleBaseChange B b)
-    (Type (u + 1)) (SmallEtale.topology B W.obj W.property)
-    (SmallEtale.topology B WU.obj WU.property)
-  let e1 := (SmallEtale.sheafEquivPullbackBaseChangeIso B b (Type (u + 1)) adjU adjB).app F
-  let e2 : (SmallEtale.sheafEquiv B Y hY (Type (u + 1))).functor.obj F ≅ (etaleForget Y).obj G :=
-    (SmallEtale.sheafEquiv B Y hY (Type (u + 1))).functor.mapIso (toBoundedSiteForgetIso B hY G) ≪≫
-      (SmallEtale.sheafEquiv B Y hY (Type (u + 1))).counitIso.app _
+    (Type (u + 1)) (AlgebraicGeometry.SmallEtale.topology B W.obj W.property)
+    (AlgebraicGeometry.SmallEtale.topology B WU.obj WU.property)
+  let e1 := (AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B b (Type (u + 1)) adjU adjB).app F
+  let e2 : (AlgebraicGeometry.SmallEtale.sheafEquiv B Y hY (Type (u + 1))).functor.obj F ≅ (etaleForget Y).obj G :=
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B Y hY (Type (u + 1))).functor.mapIso (toBoundedSiteForgetIso B hY G) ≪≫
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B Y hY (Type (u + 1))).counitIso.app _
   have := isIso_inverseImageForgetComparison U.ι G
   have h5 : Stacks.ConstantSheaf.IsFiniteLocallyConstant (U : Scheme.{u}).smallEtaleTopology
       ((etaleForget U).obj ((etaleRestriction.{u, u + 1} U.ι).obj G)) :=

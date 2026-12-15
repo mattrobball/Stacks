@@ -84,11 +84,13 @@ pieces are independent; a ringed site `X` is the case `R := X.ringSheaf`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -241,17 +243,17 @@ def asBimodule (φ : A ⟶ B) (hφ : φ.IsUnital) : DifferentialGradedBimodule.{
   complex := B.complex
   rightMul := B.mul
   leftMul n i :=
-    { app := fun U => ((B.mul n i).app U).comp (homSections (φ.toHomologicalComplex.f n) U)
+    { app := fun U => ((B.mul n i).app U).comp (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f n) U)
       map_smul_left := fun U r x y => by
         change (B.mul n i).app U
-            (homSections (φ.toHomologicalComplex.f n) U (r • x)) y = _
+            (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f n) U (r • x)) y = _
         rw [homSections_smul]
         exact (B.mul n i).map_smul_left U r _ y
       map_smul_right := fun U r x y =>
         (B.mul n i).map_smul_right U r _ y
       naturality := fun {U V} f x y => by
         change (B.complex.X (n + i)).val.map f
-            ((B.mul n i).app U (homSections (φ.toHomologicalComplex.f n) U x) y) = _
+            ((B.mul n i).app U (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f n) U x) y) = _
         rw [(B.mul n i).naturality f _ y, homSections_naturality]
         rfl }
   left_assoc i j n U a a' x := by
@@ -303,17 +305,17 @@ def restrictScalarsObj (φ : A ⟶ B) (hφ : φ.IsUnital)
   complex := M.complex
   mul n i :=
     { app := fun U =>
-        (AddMonoidHom.compHom' (homSections (φ.toHomologicalComplex.f i) U)).comp
+        (AddMonoidHom.compHom' (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f i) U)).comp
           ((M.mul n i).app U)
       map_smul_left := fun U r x y => (M.mul n i).map_smul_left U r x _
       map_smul_right := fun U r x y => by
         change (M.mul n i).app U x
-            (homSections (φ.toHomologicalComplex.f i) U (r • y)) = _
+            (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f i) U (r • y)) = _
         rw [homSections_smul]
         exact (M.mul n i).map_smul_right U r x _
       naturality := fun {U V} f x y => by
         change (M.complex.X (n + i)).val.map f
-            ((M.mul n i).app U x (homSections (φ.toHomologicalComplex.f i) U y)) = _
+            ((M.mul n i).app U x (Root.SheafOfModules.homSections (φ.toHomologicalComplex.f i) U y)) = _
         rw [(M.mul n i).naturality f x _, homSections_naturality]
         rfl }
   mul_assoc n i j U x y z := by
@@ -379,3 +381,4 @@ theorem restrictScalars_map_f (φ : A ⟶ B) (hφ : φ.IsUnital)
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

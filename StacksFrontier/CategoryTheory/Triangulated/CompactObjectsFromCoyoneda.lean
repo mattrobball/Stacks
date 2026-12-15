@@ -28,30 +28,33 @@ subgroup of it containing every coprojection's image, hence everything.
 * [Stacks project, Tag 07LS](https://stacks.math.columbia.edu/tag/07LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite Preadditive
+open _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Preadditive
 
 /-- An object of a preadditive category is compact as soon as the additive functor it
 corepresents preserves coproducts indexed by the relevant types. This is the converse of
 `CategoryTheory.preservesColimitsOfShape_discrete_of_isCompactObject`. -/
 theorem isCompactObject_of_preservesColimitsOfShape_preadditiveCoyoneda
-    {C : Type u} [Category.{v} C] [Preadditive C] (P : C)
-    (h : ∀ I : Type w, PreservesColimitsOfShape (Discrete I)
-      (preadditiveCoyoneda.obj (op P))) :
+    {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] (P : C)
+    (h : ∀ I : Type w, PreservesColimitsOfShape (CategoryTheory.Discrete I)
+      (CategoryTheory.preadditiveCoyoneda.obj (op P))) :
     IsCompactObject.{w} P := by
   refine ⟨@fun I _ E _ => ?_⟩
   let := h I
-  exact ⟨injective_cofanMap P (Limits.Sigma.ι E) (coproductIsCoproduct E), fun f =>
+  exact ⟨injective_cofanMap P (Sigma.ι E) (coproductIsCoproduct E), fun f =>
     Pretriangulated.mem_of_isColimit
-      (isColimitOfPreserves (preadditiveCoyoneda.obj (op P)) (coproductIsCoproduct E))
-      (cofanMap P (Limits.Sigma.ι E)).range
-      (fun ⟨i⟩ x => ⟨DirectSum.of _ i x, cofanMap_of P (Limits.Sigma.ι E) i x⟩) f⟩
+      (isColimitOfPreserves (CategoryTheory.preadditiveCoyoneda.obj (op P)) (coproductIsCoproduct E))
+      (cofanMap P (Sigma.ι E)).range
+      (fun ⟨i⟩ x => ⟨DirectSum.of _ i x, cofanMap_of P (Sigma.ι E) i x⟩) f⟩
 
 end CategoryTheory
 
 end
+end Stacks

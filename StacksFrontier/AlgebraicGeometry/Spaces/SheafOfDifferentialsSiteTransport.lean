@@ -45,15 +45,17 @@ space it represents.
   across the small Zariski and small étale sites of a scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of Stacks 04CS transports finite local freeness across the two sites, with
 no hypothesis.**  For a morphism `ψ : U ⟶ V` of schemes of the big fppf site over `S`, finite
@@ -78,7 +80,7 @@ theorem sheafOfDifferentialsSchemeSiteComparison :
   obtain ⟨e⟩ := sheafOfDifferentialsSchemeComparison B S hS U V ψ
   refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso e.symm ?_
   exact (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS U _).2
-    (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
+    (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property _
       (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite _ h))
 
@@ -102,3 +104,4 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

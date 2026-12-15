@@ -43,15 +43,17 @@ quasi-separated scheme.
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every closed subspace of the algebraic space of a scheme of the site is the closed subspace
 cut out by an ideal sheaf on the scheme: the kernel of its base change to the identity chart. -/
@@ -68,7 +70,7 @@ theorem exists_eq_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
     rw [hj]; exact h.trans (Subfunctor.preimage_id (W.val : Subfunctor (yoneda.obj T)))
   have hq : ((BigFppfOver.toScheme B S hS).map (closedSubschemeOverι B S hS T K)).ker = K := by
     rw [toScheme_map_closedSubschemeOverι]
-    exact Scheme.IdealSheafData.ker_subschemeι K
+    exact AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι K
   have hqc : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (closedSubschemeOverι B S hS T K)) := by
     rw [toScheme_map_closedSubschemeOverι]
@@ -132,3 +134,4 @@ theorem exists_iso_schemeSpace_blowUpObj_of_isBlowupAlong (V : BigFppfOver B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

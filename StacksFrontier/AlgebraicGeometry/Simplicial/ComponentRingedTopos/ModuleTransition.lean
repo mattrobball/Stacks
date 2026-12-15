@@ -88,9 +88,10 @@ their morphisms and the pullback of modules, where the source says "sheaf of rin
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -304,3 +305,4 @@ abbrev IsCartesianModule (O : Sheaf S.totalTopology CommRingCat.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

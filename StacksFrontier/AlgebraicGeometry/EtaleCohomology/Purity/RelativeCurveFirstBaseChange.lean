@@ -101,7 +101,7 @@ theorem purityFirstBaseChangeIso_of_relativeCurve : PurityFirstBaseChangeIso N j
   have : Etale (i' ≫ g') :=
     MorphismProperty.of_isPullback (P := @Etale) (hZ.paste_vert hU) inferInstance
   have hj' : Set.range j'.base = (Set.range i'.base)ᶜ := by
-    rw [range_snd_of_isPullback sq, range_snd_of_isPullback hZ, hj, Set.preimage_compl]
+    rw [AlgebraicGeometry.range_snd_of_isPullback sq, AlgebraicGeometry.range_snd_of_isPullback hZ, hj, Set.preimage_compl]
   -- `(P0)` and `(P2)` on `U` and on `U'`
   have hH' := lccModules_etaleModuleInverseImage N u' H hH
   have hP0 := purityUnitIso_of_affineLine k N hN (affineLineConstantUnitIso k) pW g i j hj H hH

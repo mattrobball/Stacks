@@ -141,15 +141,17 @@ spaces of the source's hypotheses.
 * [Stacks Project, Tag 01KJ](https://stacks.math.columbia.edu/tag/01KJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Separatedness of a morphism of algebraic spaces over `S` is invariant under an
 isomorphism in the arrow category.** Separatedness is the relative diagonal form of a
@@ -160,7 +162,7 @@ theorem isSeparated_arrow_mk_iso_iff {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤
     IsSeparated B S hS p ↔ IsSeparated B S hS p' :=
   MorphismProperty.arrow_mk_iso_iff
     (MorphismProperty.diagonal (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))) e
 
 /-- **Local separatedness of a morphism of algebraic spaces over `S` is invariant under an
@@ -172,7 +174,7 @@ theorem isLocallySeparated_arrow_mk_iso_iff {F G F' G' : (BigFppfOver B S hS)ᵒ
     IsLocallySeparated B S hS p ↔ IsLocallySeparated B S hS p' :=
   MorphismProperty.arrow_mk_iso_iff
     (MorphismProperty.diagonal (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))) e
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -197,10 +199,10 @@ theorem isSeparated_iff_presheaf (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
     (_hY : IsAlgebraicSpace B S hS Y) (hf : yoneda.relativelyRepresentable f) :
     IsSeparated B S hS f ↔
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f := by
   let _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   rw [isSeparated_iff_forall_pullback B S hS hX f]
@@ -221,26 +223,26 @@ theorem isLocallySeparated_yoneda_map {a b : BigFppfOver B S hS} (m : a ⟶ b) :
     IsLocallySeparated B S hS (yoneda.map m) := by
   have hyoneda : IsLocallySeparated B S hS (yoneda.map m) ↔
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (pullback.diagonal m)) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf _
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) m m).hom,
       Stacks.SeparationLocal.map_pullback_diagonal]
   have _ : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hscheme : _root_.AlgebraicGeometry.IsImmersion
       ((BigFppfOver.toScheme B S hS).map (pullback.diagonal m)) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) _
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _
       (PreservesPullback.iso (BigFppfOver.toScheme B S hS) m m).hom,
       Stacks.SeparationLocal.map_pullback_diagonal]
     infer_instance
   exact hyoneda.2 ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (pullback.diagonal m)).2 hscheme)
 
 /-- **Stacks 03KY, part (1).** A representable morphism of algebraic spaces over `S` is
@@ -298,13 +300,13 @@ theorem isQuasiSeparated_iff_presheaf (f : X ⟶ Y) (_hX : IsAlgebraicSpace B S 
     (_hY : IsAlgebraicSpace B S hS Y) (hf : yoneda.relativelyRepresentable f) :
     IsQuasiSeparated B S hS f ↔
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f := by
   let _ : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   rw [isQuasiSeparated_iff_forall_pullback B S hS f]
@@ -355,7 +357,7 @@ algebraic total space is a morphism of schemes which is locally of finite type. 
 theorem locallyOfFiniteType_presheaf_section (p : P ⟶ V)
     (hP : IsAlgebraicSpace B S hS P) (s : V ⟶ P) (hs : s ≫ p = 𝟙 V) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) s :=
   (MorphismProperty.arrow_mk_iso_iff _ (arrowIsoMapDescSection B S hS p s hs)).1
     (locallyOfFiniteType_presheaf_mapDesc B S hS s (𝟙 P) p hP)
@@ -366,8 +368,8 @@ quasi-finite. -/
 theorem locallyQuasiFinite_presheaf_section (p : P ⟶ V)
     (hP : IsAlgebraicSpace B S hS P) (s : V ⟶ P) (hs : s ≫ p = 𝟙 V) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS))) s :=
   (MorphismProperty.arrow_mk_iso_iff _ (arrowIsoMapDescSection B S hS p s hs)).1
     (locallyQuasiFinite_presheaf_mapDesc B S hS s (𝟙 P) p hP)
@@ -541,3 +543,4 @@ end Graph
 end AlgebraicGeometry.Space
 
 end
+end Stacks

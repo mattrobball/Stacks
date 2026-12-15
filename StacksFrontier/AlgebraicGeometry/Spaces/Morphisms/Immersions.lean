@@ -170,9 +170,10 @@ then upgrades the lift from an immersion with closed image to a closed immersion
 * [Stacks Project, Tag 0AGC](https://stacks.math.columbia.edu/tag/0AGC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -245,8 +246,9 @@ theorem Limits.pullback.diagonal_comp_isPullback {C : Type u} [Category.{v} C] [
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site times out;
@@ -270,13 +272,13 @@ representable. -/
 theorem relativelyRepresentable_of_comp (hY : yoneda.relativelyRepresentable (diag Y))
     (g : Z ⟶ Y) (f : Y ⟶ X) (hgf : yoneda.relativelyRepresentable (g ≫ f)) :
     yoneda.relativelyRepresentable g := by
-  refine (yoneda_relativelyRepresentable_iff_pullback_representable g).2 fun T ξ ↦ ?_
+  refine (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable g).2 fun T ξ ↦ ?_
   set y := yonedaEquiv.symm ξ with hy
   obtain ⟨V, vT, vZ, hp⟩ := hgf (y ≫ f)
   obtain ⟨W, wV, wY, hd⟩ := hY (prod.lift (vZ ≫ g) (yoneda.map vT ≫ y))
   refine Functor.IsRepresentable.mk' (X := W) ?_
   have hpb : IsPullback (yoneda.map wV ≫ vZ) (yoneda.map wV ≫ yoneda.map vT) g y := by
-    simpa using IsPullback.of_isPullback_diag g f y vZ (yoneda.map vT) hp _ wY
+    simpa using CategoryTheory.IsPullback.of_isPullback_diag g f y vZ (yoneda.map vT) hp _ wY
       (yoneda.map wV) hd (by simp) (by simp)
   simpa using hpb.flip.isoIsPullback _ _ (IsPullback.of_hasPullback y g)
 
@@ -294,13 +296,13 @@ theorem isSeparated_of_comp (g : Z ⟶ Y) (f : Y ⟶ X)
     IsSeparated B S hS g := by
   let P : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have _ : P.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
   change IsClosedImmersion B S hS (pullback.diagonal (g ≫ f)) at hgf
   change IsClosedImmersion B S hS (pullback.diagonal g)
-  exact MorphismProperty.of_isPullback (pullback.diagonal_comp_isPullback g f) hgf
+  exact MorphismProperty.of_isPullback (CategoryTheory.Limits.pullback.diagonal_comp_isPullback g f) hgf
 
 /-! ### Monomorphisms -/
 
@@ -322,7 +324,7 @@ theorem mono_of_comp (g : Z ⟶ Y) (f : Y ⟶ X) (hgf : Mono (g ≫ f)) : Mono g
 /-- For a multiplicative property `R` of schemes stable under base change, the property of
 morphisms of presheaves induced by `R` can be cancelled against a second factor whose diagonal
 has it. -/
-private theorem hasOfPostcompProperty_inverseImage_toScheme (R : MorphismProperty Scheme.{u})
+private theorem hasOfPostcompProperty_inverseImage_toScheme (R : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [R.IsMultiplicative] [R.IsStableUnderBaseChange] :
     (R.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.HasOfPostcompProperty
       (R.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.diagonal := by
@@ -347,7 +349,7 @@ theorem isImmersion_of_comp_of_isLocallySeparated (g : Z ⟶ Y) (f : Y ⟶ X)
     (hgf : IsImmersion B S hS (g ≫ f)) (hf : IsLocallySeparated B S hS f) :
     IsImmersion B S hS g :=
   (hasOfPostcompProperty_inverseImage_toScheme B S hS
-    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})).of_postcomp
+    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).of_postcomp
       g f hf hgf
 
 /-- **Stacks 0AGC, part (3).** If a composite of morphisms of algebraic spaces over `S` is a
@@ -358,16 +360,17 @@ theorem isClosedImmersion_of_comp_of_isSeparated (g : Z ⟶ Y) (f : Y ⟶ X)
     (hgf : IsClosedImmersion B S hS (g ≫ f)) (hf : IsSeparated B S hS f) :
     IsClosedImmersion B S hS g :=
   (hasOfPostcompProperty_inverseImage_toScheme B S hS
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})).of_postcomp
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).of_postcomp
       g f hf hgf
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site times out;
@@ -484,12 +487,12 @@ no hypothesis beyond local closedness and carries the Stacks tag. This form is s
 arbitrary open subspace `U` whose point set is the coborder of `T`. -/
 theorem existsUnique_reducedInducedSubspace
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {U : Subfunctor X} (hU : IsOpenSubspace B S hS U) {T : Set (points B S hS X)}
     (hUT : Set.range (pointsMap B S hS U.toFunctor U.ι) = coborder T) :
     ∃! W : Subfunctor U.toFunctor,
       IsClosedSubspace B S hS W ∧
-        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
           Set.range (pointsMap B S hS W.toFunctor (W.ι ≫ U.ι)) = T ∧
             IsImmersion B S hS (W.ι ≫ U.ι) := by
   have himage := image_preimage_of_range_eq_coborder B S hS hUT
@@ -515,12 +518,12 @@ The hypothesis is not needed: the same statement without it is
 carries the Stacks tag. -/
 theorem existsUnique_reducedInducedSubspace_boundaryComplement
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) {T : Set (points B S hS X)}
     (hT : IsLocallyClosed T) :
     ∃! W : Subfunctor (boundaryComplement B S hS X T).toFunctor,
       IsClosedSubspace B S hS W ∧
-        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
           Set.range (pointsMap B S hS W.toFunctor
             (W.ι ≫ (boundaryComplement B S hS X T).ι)) = T ∧
             IsImmersion B S hS (W.ι ≫ (boundaryComplement B S hS X T).ι) :=
@@ -581,7 +584,7 @@ of Stacks 03E6. -/
 theorem hasEtaleLocalProperty_isReduced_reducedInducedSubspace
     (hX : IsAlgebraicSpace B S hS X) {T : Set (points B S hS X)} (hT : IsLocallyClosed T) :
     HasEtaleLocalProperty B S hS (reducedInducedSubspace B S hS hX hT).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS _ _ _ _
 
 /-- The point set of the reduced induced subspace on `T`, as a subset of the points of the
@@ -628,7 +631,7 @@ theorem eq_reducedInducedSubspace (hX : IsAlgebraicSpace B S hS X)
     (hWc : IsClosedSubspace B S hS W)
     (hWT : Set.range (pointsMap B S hS W.toFunctor
       (W.ι ≫ (boundaryComplement B S hS X T).ι)) = T)
-    (hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y)) :
+    (hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
     W = reducedInducedSubspace B S hS hX hT := by
   refine eq_reducedClosedSubspace B S hS _ _ _ _ W hWc ?_ hWr
   refine (pointsMap_injective_of_mono B S hS
@@ -647,7 +650,7 @@ theorem existsUnique_reducedInducedSubspace_of_isLocallyClosed
     (hX : IsAlgebraicSpace B S hS X) {T : Set (points B S hS X)} (hT : IsLocallyClosed T) :
     ∃! W : Subfunctor (boundaryComplement B S hS X T).toFunctor,
       IsClosedSubspace B S hS W ∧
-        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y) ∧
+        HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
           Set.range (pointsMap B S hS W.toFunctor
             (W.ι ≫ (boundaryComplement B S hS X T).ι)) = T ∧
             IsImmersion B S hS (W.ι ≫ (boundaryComplement B S hS X T).ι) :=
@@ -690,7 +693,7 @@ sense of Stacks 03E6. -/
 theorem hasEtaleLocalProperty_isReduced_boundarySubspace (hX : IsAlgebraicSpace B S hS X)
     (i : Z ⟶ X) (hi : IsImmersion B S hS i) :
     HasEtaleLocalProperty B S hS (boundarySubspace B S hS hX i hi).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX _ _
 
 /-- **Stacks 04CE.** The open subspace through which an immersion is to be factored is the
@@ -764,7 +767,7 @@ theorem exists_isClosedImmersion_comp_ι_boundaryComplement
     (range_pointsMap_ι_boundaryComplement_superset B S hS X _)
   have _ : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hgi : IsImmersion B S hS g :=
@@ -778,3 +781,4 @@ theorem exists_isClosedImmersion_comp_ι_boundaryComplement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

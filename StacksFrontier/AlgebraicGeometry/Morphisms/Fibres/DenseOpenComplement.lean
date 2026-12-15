@@ -27,9 +27,10 @@ Two facts about the fibres of a morphism used in the proof of Stacks 0GKX.
   geometrically connected fibres of dimension at most `1` is again such a morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
@@ -69,23 +70,24 @@ theorem topologicalKrullDim_nonpos_of_isInducing_of_range_subset {X Z : Type*} [
   · exact hmax A h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The complement of a fibrewise dense open is quasi-finite.** Let `g : X ⟶ S` be locally of
 finite type with all fibres of dimension at most `1`, let `O ⊆ X` be open and dense in every
 fibre of `g`, and let `i : Z ⟶ X` be a closed immersion whose image misses `O`. Then `i ≫ g` is
 locally quasi-finite: each fibre of `i ≫ g` sits in the fibre of `g` away from an open containing
 all its generic points, so it has dimension `0`. -/
-theorem locallyQuasiFinite_comp_of_dense_fiber_of_isClosedImmersion {X S Z : Scheme.{u}} (g : X ⟶ S)
-    [LocallyOfFiniteType g] (hdim : ∀ s, topologicalKrullDim (g.fiber s) ≤ 1) {O : Set X}
-    (hO : IsOpen O) (hd : ∀ s, Dense ((g.fiberι s) ⁻¹' O)) (i : Z ⟶ X) [IsClosedImmersion i]
-    (hi : Set.range i ⊆ Oᶜ) : LocallyQuasiFinite (i ≫ g) := by
+theorem locallyQuasiFinite_comp_of_dense_fiber_of_isClosedImmersion {X S Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType g] (hdim : ∀ s, topologicalKrullDim (g.fiber s) ≤ 1) {O : Set X}
+    (hO : IsOpen O) (hd : ∀ s, Dense ((g.fiberι s) ⁻¹' O)) (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : Set.range i ⊆ Oᶜ) : AlgebraicGeometry.LocallyQuasiFinite (i ≫ g) := by
   refine locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero (i ≫ g) fun s => ?_
   have := isLocallyNoetherian_fiber_of_locallyOfFiniteType g s
   have hO' : IsOpen ((g.fiberι s) ⁻¹' O) := hO.preimage (g.fiberι s).continuous
   have hgen : genericPoints (g.fiber s) ⊆ (g.fiberι s) ⁻¹' O := fun x hx =>
     Scheme.mem_of_mem_genericPoints_of_dense (g.fiber s) hO' (hd s) hx
   have h := topologicalKrullDim_nonpos_of_isInducing_of_range_subset (hdim s) hO' hgen
-    (g.fiberMap i s).isEmbedding.isInducing (by
+    ((AlgebraicGeometry.Scheme.Hom.fiberMap g i s)).isEmbedding.isInducing (by
       rintro _ ⟨z, rfl⟩ hz
       exact hi ⟨_, rfl⟩ (by simpa only [Set.mem_preimage, Scheme.Hom.fiberι_fiberMap] using hz))
   simpa using h
@@ -95,26 +97,26 @@ compactification.** Let `q̄ : Ȳ ⟶ T` be smooth with geometrically connected 
 `j : Y ⟶ Ȳ` an open immersion with `j ≫ q̄` surjective. If `D ⊆ Y` is dense in every fibre of
 `j ≫ q̄`, then `j(D)` is dense in every fibre of `q̄`: a fibre of `q̄` is smooth and connected over
 a field, hence irreducible, and it meets `Y` in a nonempty open, which is therefore dense. -/
-theorem dense_fiber_image_of_isOpenImmersion {Y Ybar T : Scheme.{u}} (j : Y ⟶ Ybar)
-    [IsOpenImmersion j] (qbar : Ybar ⟶ T) [Smooth qbar] [Surjective (j ≫ qbar)]
-    (hc : ∀ s, GeometricallyConnected (qbar.fiberToSpecResidueField s)) {D : Set Y}
+theorem dense_fiber_image_of_isOpenImmersion {Y Ybar T : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ Ybar)
+    [AlgebraicGeometry.IsOpenImmersion j] (qbar : Ybar ⟶ T) [AlgebraicGeometry.Smooth qbar] [AlgebraicGeometry.Surjective (j ≫ qbar)]
+    (hc : ∀ s, AlgebraicGeometry.GeometricallyConnected (qbar.fiberToSpecResidueField s)) {D : Set Y}
     (hD : ∀ s, Dense (((j ≫ qbar).fiberι s) ⁻¹' D)) (s : T) :
     Dense ((qbar.fiberι s) ⁻¹' (j '' D)) := by
   have : ConnectedSpace (qbar.fiber s) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (f := qbar.fiberToSpecResidueField s)
-  have : Smooth (qbar.fiberToSpecResidueField s) :=
-    inferInstanceAs (Smooth (pullback.snd qbar (T.fromSpecResidueField s)))
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (f := qbar.fiberToSpecResidueField s)
+  have : AlgebraicGeometry.Smooth (qbar.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd qbar (T.fromSpecResidueField s)))
   have : IrreducibleSpace (qbar.fiber s) :=
     Abhyankar.irreducibleSpace_of_smooth_of_connectedSpace (k := T.residueField s)
       (qbar.fiberToSpecResidueField s)
   obtain ⟨y, hy⟩ := (j ≫ qbar).surjective s
   have hy' : y ∈ Set.range ((j ≫ qbar).fiberι s) := by
-    rw [Scheme.Hom.range_fiberι]
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     exact hy
   obtain ⟨z, -⟩ := hy'
-  have hdense : DenseRange (qbar.fiberMap j s) :=
-    (qbar.fiberMap j s).isOpenEmbedding.isOpenMap.isOpen_range.dense ⟨_, z, rfl⟩
-  refine ((hdense.dense_image (qbar.fiberMap j s).continuous (hD s))).mono ?_
+  have hdense : DenseRange ((AlgebraicGeometry.Scheme.Hom.fiberMap qbar j s)) :=
+    ((AlgebraicGeometry.Scheme.Hom.fiberMap qbar j s)).isOpenEmbedding.isOpenMap.isOpen_range.dense ⟨_, z, rfl⟩
+  refine ((hdense.dense_image ((AlgebraicGeometry.Scheme.Hom.fiberMap qbar j s)).continuous (hD s))).mono ?_
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨_, hw, (Scheme.Hom.fiberι_fiberMap qbar j s w).symm⟩
 
@@ -123,30 +125,31 @@ is proper and smooth with geometrically connected fibres of dimension at most `1
 `∐ q̄ᵢ : ∐ Ȳᵢ ⟶ ∐ Tᵢ`: the first three properties are local on the target, and the fibre of
 `∐ q̄ᵢ` over a point of `Tₖ` is the fibre of `q̄ₖ`, as `q̄ₖ` is the base change of `∐ q̄ᵢ` along
 `Tₖ ⟶ ∐ Tᵢ`. -/
-theorem sigmaMap_curveFamily {ι : Type} [Finite ι] {T Ybar : ι → Scheme.{u}}
+theorem sigmaMap_curveFamily {ι : Type} [Finite ι] {T Ybar : ι → AlgebraicGeometry.Scheme.{u}}
     (qbar : ∀ i, Ybar i ⟶ T i)
-    (h : ∀ i, IsProper (qbar i) ∧ Smooth (qbar i) ∧
-      (∀ s, GeometricallyConnected ((qbar i).fiberToSpecResidueField s)) ∧
+    (h : ∀ i, AlgebraicGeometry.IsProper (qbar i) ∧ AlgebraicGeometry.Smooth (qbar i) ∧
+      (∀ s, AlgebraicGeometry.GeometricallyConnected ((qbar i).fiberToSpecResidueField s)) ∧
       ∀ s, topologicalKrullDim ((qbar i).fiber s) ≤ 1) :
-    IsProper (Limits.Sigma.map qbar) ∧ Smooth (Limits.Sigma.map qbar) ∧
-      GeometricallyConnected (Limits.Sigma.map qbar) ∧
+    AlgebraicGeometry.IsProper (Limits.Sigma.map qbar) ∧ AlgebraicGeometry.Smooth (Limits.Sigma.map qbar) ∧
+      AlgebraicGeometry.GeometricallyConnected (Limits.Sigma.map qbar) ∧
       ∀ s, topologicalKrullDim ((Limits.Sigma.map qbar).fiber s) ≤ 1 := by
-  have hp : IsProper (Limits.Sigma.map qbar) :=
-    IsZariskiLocalAtTarget.sigmaMap (P := @IsProper) qbar fun i => (h i).1
-  have hgc : ∀ i, GeometricallyConnected (qbar i) := fun i =>
-    (GeometricallyConnected.iff_geometricallyConnected_fiber (f := qbar i)).mpr (h i).2.2.1
-  have : IsZariskiLocalAtTarget @Smooth.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth)
-  refine ⟨hp, IsZariskiLocalAtTarget.sigmaMap (P := @Smooth) qbar fun i => (h i).2.1, ?_, ?_⟩
-  · have := IsZariskiLocalAtTarget.sigmaMap (P := geometrically (ConnectedSpace ·)) qbar
-      fun i => by rw [← GeometricallyConnected.eq_geometrically]; exact hgc i
-    rwa [← GeometricallyConnected.eq_geometrically] at this
+  have hp : AlgebraicGeometry.IsProper (Limits.Sigma.map qbar) :=
+    IsZariskiLocalAtTarget.sigmaMap (P := @AlgebraicGeometry.IsProper) qbar fun i => (h i).1
+  have hgc : ∀ i, AlgebraicGeometry.GeometricallyConnected (qbar i) := fun i =>
+    (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber (f := qbar i)).mpr (h i).2.2.1
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.Smooth.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth)
+  refine ⟨hp, IsZariskiLocalAtTarget.sigmaMap (P := @AlgebraicGeometry.Smooth) qbar fun i => (h i).2.1, ?_, ?_⟩
+  · have := IsZariskiLocalAtTarget.sigmaMap (P := AlgebraicGeometry.geometrically (ConnectedSpace ·)) qbar
+      fun i => by rw [← AlgebraicGeometry.GeometricallyConnected.eq_geometrically]; exact hgc i
+    rwa [← AlgebraicGeometry.GeometricallyConnected.eq_geometrically] at this
   · intro s
-    obtain ⟨k, t, rfl⟩ := (sigmaOpenCover T).exists_eq s
+    obtain ⟨k, t, rfl⟩ := (AlgebraicGeometry.sigmaOpenCover T).exists_eq s
     have e := congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback (isPullback_sigmaMap qbar k)) t
-    change (Limits.Sigma.map qbar).fiberDimension (Sigma.ι T k t) ≤ 1
+    change (AlgebraicGeometry.Scheme.Hom.fiberDimension (Limits.Sigma.map qbar) (Sigma.ι T k t)) ≤ 1
     exact (e.symm.trans_le ((h k).2.2.2 t) : _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

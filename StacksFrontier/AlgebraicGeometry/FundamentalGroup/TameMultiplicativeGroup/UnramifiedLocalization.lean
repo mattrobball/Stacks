@@ -18,6 +18,7 @@ is formally unramified over `R_f`, then `B` is unramified over `D` at every prim
   `B` is unramified over `D` at every prime not meeting `M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
@@ -96,3 +97,4 @@ theorem isUnramifiedAt_of_isLocalization_integralClosure (M : Submonoid D)
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

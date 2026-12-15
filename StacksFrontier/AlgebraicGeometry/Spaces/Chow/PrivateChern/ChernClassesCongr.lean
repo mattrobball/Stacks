@@ -31,13 +31,15 @@ bundle. Two consequences of this description are recorded here.
 * [Stacks Project, Tag 0ES1](https://stacks.math.columbia.edu/tag/0ES1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -102,3 +104,4 @@ theorem chernCap_eq_of_isPullback_projectiveBundle
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

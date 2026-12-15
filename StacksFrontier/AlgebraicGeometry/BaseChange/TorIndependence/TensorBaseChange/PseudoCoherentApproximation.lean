@@ -27,11 +27,13 @@ in degrees `> m + 1` and a surjection in degree `m + 1`; its cone has cohomology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedInternalHomPullback
 
@@ -43,7 +45,7 @@ attribute [local implicit_reducible] structureSheafRing
 `E ∈ D(𝒪_X)`, a point `x` and an integer `m`, there are an open neighbourhood `U` of `x` and a
 distinguished triangle `P ⟶ L(U.ι)^*E ⟶ C ⟶ P[1]` in `D(𝒪_U)` with `P` perfect and `C` in degrees
 `≤ m`. -/
-theorem exists_isPerfect_distTriang_derivedPullback_ι {X : Scheme.{u}}
+theorem exists_isPerfect_distTriang_derivedPullback_ι {X : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory X.Modules)
     (hE : AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent (X := X.toRingedSpace) E)
     (x : X) (m : ℤ) :
@@ -83,3 +85,4 @@ theorem exists_isPerfect_distTriang_derivedPullback_ι {X : Scheme.{u}}
   exact ⟨U, hxU, T, hTd, hPP, rfl, hT₃⟩
 
 end AlgebraicGeometry
+end Stacks

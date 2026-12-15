@@ -60,15 +60,17 @@ theorem's own clauses are proved in
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (R : Sheaf (SmallEtale.topology B S hS X) RingCat.{u})
 
@@ -127,3 +129,4 @@ theorem epi_of_epi_geometricModuleStalk {M N : SheafOfModules.{u} R} (f : M ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

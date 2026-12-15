@@ -28,15 +28,17 @@ closed subspace `W ⊇ C` of finite presentation over which it is étale off `W'
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance] pointTopology
@@ -46,7 +48,7 @@ subset lying in a cover-stratified closed subspace of finite presentation, and l
 finite and of finite presentation, with image containing `C`, whose base change to `C` is étale
 over an open set `O` meeting `C`.  Then `C` lies in a cover-stratified closed subspace of finite
 presentation. -/
-theorem exists_isCoverStratified_of_spreadCover (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isCoverStratified_of_spreadCover (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) {C₀ : Subfunctor X}
     (hC₀ : IsClosedSubspace B S hS C₀)
@@ -57,7 +59,7 @@ theorem exists_isCoverStratified_of_spreadCover (hZ : B.Contains (⊤_ Scheme.{u
     (hgfp : IsFinitePresentation B S hS g) {O : Set (points B S hS X)} (hO : IsOpen O)
     (hOC : (O ∩ subspacePointSet B S hS X C₀).Nonempty)
     (hrange : subspacePointSet B S hS X C₀ ⊆ Set.range (pointsMap B S hS _ g))
-    (hét : ∀ t : points B S hS (pullback C₀.ι g),
+    (hét : ∀ t : points B S hS (Limits.pullback C₀.ι g),
       pointsMap B S hS _ (pullback.fst C₀.ι g ≫ C₀.ι) t ∈ O →
         IsEtaleAt B S hS (pullback.fst C₀.ι g) t) :
     ∃ W : Subfunctor X, IsClosedSubspace B S hS W ∧ IsFinitePresentation B S hS W.ι ∧
@@ -68,7 +70,7 @@ theorem exists_isCoverStratified_of_spreadCover (hZ : B.Contains (⊤_ Scheme.{u
     (hCcl.sdiff hO) ⟨Set.sdiff_subset, fun h => by
       obtain ⟨x, hxO, hxC⟩ := hOC
       exact (h hxC).2 hxO⟩
-  have hét' : ∀ t : points B S hS (pullback C₀.ι g),
+  have hét' : ∀ t : points B S hS (Limits.pullback C₀.ι g),
       pointsMap B S hS _ (pullback.fst C₀.ι g ≫ C₀.ι) t ∉ subspacePointSet B S hS X W' →
         IsEtaleAt B S hS (pullback.fst C₀.ι g) t := by
     intro t ht
@@ -130,3 +132,4 @@ theorem exists_finiteEtaleCoverStratification_of_isCoverStratified
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,6 +68,7 @@ appear in the type of any declaration below.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -148,7 +149,7 @@ variable {k : Type w} [CommRing k] {A : Type u} [CommRing A] [Algebra k A] [Alge
 /-- A base change along a retraction onto `k` is surjective. -/
 theorem surjective_of_isBaseChange (hret : ∀ r : k, algebraMap A k (algebraMap k A r) = r)
     (hf : IsBaseChange k f) : Function.Surjective f :=
-  hf.surjective_of_surjective_algebraMap (surjective_algebraMap hret)
+  (Stacks.IsBaseChange.surjective_of_surjective_algebraMap hf (surjective_algebraMap hret))
 
 omit [Algebra k A] in
 /-- A multiple of an element of `M` by an element of the square-zero ideal lies in the kernel:
@@ -168,7 +169,7 @@ noncomputable def kerEquiv (hret : ∀ r : k, algebraMap A k (algebraMap k A r) 
     (hf : IsBaseChange k f) :
     ↥(RingHom.ker (algebraMap A k)) ⊗[k] N ≃ₗ[k] ↥(LinearMap.ker f) :=
   (idealTensorEquivBase N hret hsq).trans
-    ((hf.idealTensorEquivKer (surjective_algebraMap hret) hsq).restrictScalars k)
+    (((Stacks.IsBaseChange.idealTensorEquivKer hf (surjective_algebraMap hret) hsq)).restrictScalars k)
 
 /-- The identification of the kernel with `I ⊗[k] N` sends `i ⊗ f m` to `i • m`. This is the
 characterisation used at every call site: it holds for *every* preimage `m` of the second
@@ -177,7 +178,7 @@ theorem coe_kerEquiv_tmul (hret : ∀ r : k, algebraMap A k (algebraMap k A r) =
     (hsq : RingHom.ker (algebraMap A k) * RingHom.ker (algebraMap A k) = ⊥)
     (hf : IsBaseChange k f) (i : ↥(RingHom.ker (algebraMap A k))) (m : M) :
     ((kerEquiv hret hsq hf (i ⊗ₜ[k] f m) : ↥(LinearMap.ker f)) : M) = (i : A) • m :=
-  hf.coe_idealTensorEquivKer_tmul (surjective_algebraMap hret) hsq i m
+  (Stacks.IsBaseChange.coe_idealTensorEquivKer_tmul hf (surjective_algebraMap hret) hsq i m)
 
 /-- The first-order part of an element of the kernel of a flat base change along a square-zero
 retraction onto `k`: the element of `I ⊗[k] N` corresponding to it. -/
@@ -309,3 +310,4 @@ end Transport
 end SquareZeroRetraction
 
 end
+end Stacks

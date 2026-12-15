@@ -110,7 +110,7 @@ namespace Stacks.Chow
 /-- The dimension function propagated along the identity morphism is the dimension function
 itself: the residue-field extension at a point is trivial, so its transcendence degree is
 zero. -/
-theorem relativeDimension_id {S : Scheme.{u}} (δ : DimensionFunction S) (s : S) :
+theorem relativeDimension_id {S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S) (s : S) :
     relativeDimension δ (𝟙 S) s = δ s := by
   let _ : Algebra ↑(S.residueField (((𝟙 S) : S ⟶ S) s)) ↑(S.residueField s) :=
     (Scheme.Hom.residueFieldMap (𝟙 S) s).hom.toAlgebra
@@ -134,20 +134,20 @@ scheme `X` with structure morphism `c : X ⟶ S`:
 
 the displayed sum of Stacks 02RU. For a proper curve over a field the points contributing are
 the closed points, and the weight there is `[κ(x) : K]`. -/
-def principalDivisorDegree {X S : Scheme.{u}} (c : X ⟶ S) [IsIntegral X]
+def principalDivisorDegree {X S : Scheme.{u}} (c : X ⟶ S) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (f : X.functionField) : ℤ :=
   ∑ᶠ x : X, X.ord f x * (c.residueDegree x : ℤ)
 
 /-- On a compact scheme the prime divisors of a rational function are finite in number: local
 finiteness of the support of `ord(f)`, which is Stacks 02RL, upgrades to finiteness. -/
-theorem finite_support_ord {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem finite_support_ord {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     [CompactSpace X] (f : X.functionField) : (Function.support (X.ord f)).Finite := by
   simpa using (locallyFiniteSupport_ord X f).finite_inter_support_of_isCompact
     (W := (Set.univ : Set X)) isCompact_univ
 
 /-- The degree of the principal divisor of `1` is zero. -/
 @[simp]
-theorem principalDivisorDegree_one {X S : Scheme.{u}} (c : X ⟶ S) [IsIntegral X]
+theorem principalDivisorDegree_one {X S : Scheme.{u}} (c : X ⟶ S) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] : principalDivisorDegree c (1 : X.functionField) = 0 := by
   simp [principalDivisorDegree]
 
@@ -155,7 +155,7 @@ theorem principalDivisorDegree_one {X S : Scheme.{u}} (c : X ⟶ S) [IsIntegral 
 function: `deg div(fg) = deg div(f) + deg div(g)`. So the rational functions whose principal
 divisor has degree zero form a subgroup of `R(X)^*`, and Stacks 02RU need only be checked on a
 generating set of that group. -/
-theorem principalDivisorDegree_mul {X S : Scheme.{u}} (c : X ⟶ S) [IsIntegral X]
+theorem principalDivisorDegree_mul {X S : Scheme.{u}} (c : X ⟶ S) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [CompactSpace X] {f g : X.functionField} (hf : f ≠ 0) (hg : g ≠ 0) :
     principalDivisorDegree c (f * g) =
       principalDivisorDegree c f + principalDivisorDegree c g := by
@@ -179,7 +179,7 @@ This is the computation behind the "in other words" of Stacks 02RU: the fibre of
 is the delta-dimension of the base point, so the pushforward weight there is the residue-field
 degree rather than zero. -/
 theorem properPushforward_principalDivisorCycle_apply [Subsingleton C.S]
-    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (hdim : schemeDeltaDimension C c = ((1 : ℤ) : EInt))
     (f : X.functionField) (y : C.S) :
     (properPushforward C c (𝟙 C.S) c (by simp) 0
@@ -188,7 +188,7 @@ theorem properPushforward_principalDivisorCycle_apply [Subsingleton C.S]
   change AlgebraicCycle.map c (relativeDimension C.dimensionFunction c)
       (relativeDimension C.dimensionFunction (𝟙 C.S))
       (principalDivisorCycle C c hdim f).val y = _
-  rw [AlgebraicCycle.map_apply_of_subsingleton, principalDivisorDegree]
+  rw [AlgebraicGeometry.AlgebraicCycle.map_apply_of_subsingleton, principalDivisorDegree]
   refine finsum_congr fun x ↦ ?_
   rw [principalDivisorCycle_apply]
   by_cases hx : coheight x = 1
@@ -205,7 +205,7 @@ function, the proper pushforward `c_*div(f)` of the principal divisor of a ratio
 a curve vanishes exactly when the weighted sum `∑_x ord_x(f) · [κ(x) : K]` of Stacks 02RU
 vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_iff [Subsingleton C.S] [Nonempty C.S]
-    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (hdim : schemeDeltaDimension C c = ((1 : ℤ) : EInt))
     (f : X.functionField) :
     properPushforward C c (𝟙 C.S) c (by simp) 0 (principalDivisorCycle C c hdim f) = 0 ↔
@@ -229,7 +229,7 @@ Stacks 02RQ, see the implementation notes of
 theorem properPushforward_principalDivisorCycle_eq_zero_iff_of_eq_spec (k : Type u) [Field k]
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (c : X ⟶ C.S)
-    [IsProper c] [IsIntegral X] [IsLocallyNoetherian X]
+    [IsProper c] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdim : schemeDeltaDimension C c = (1 : EInt)) (f : X.functionField) :
     properPushforward C c (𝟙 C.S) c (by simp) 0 (principalDivisorCycle C c hdim f) = 0 ↔
       principalDivisorDegree c f = 0 := by
@@ -252,15 +252,15 @@ This is the step `c_*div_X(f) = c'_*p_*div_X(f) = c'_*div_Y(Nm(f))` of the proof
 and it combines the norm formula of Stacks 02RT with the functoriality of proper pushforward
 (Stacks 02R5). -/
 theorem principalDivisorDegree_norm [Subsingleton C.S] [Nonempty C.S]
-    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (sY : Y ⟶ C.S) [IsProper sY] [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y) [IsProper p]
+    (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (sY : Y ⟶ C.S) [IsProper sY] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y) [IsProper p]
     [IsDominant p] (hnX : schemeDeltaDimension C (p ≫ sY) = ((1 : ℤ) : EInt))
     (hnY : schemeDeltaDimension C sY = ((1 : ℤ) : EInt))
     (f : X.functionField) (hf : f ≠ 0) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
     principalDivisorDegree (p ≫ sY) f =
       principalDivisorDegree sY (Algebra.norm Y.functionField f) := by
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
   obtain ⟨y⟩ := ‹Nonempty C.S›
   -- Stacks 02RT, read at the cycle index `0 = 1 - 1`
   have hnorm : properPushforward C (p ≫ sY) sY p rfl 0
@@ -281,14 +281,14 @@ projective line, and the projective-line case
 `Stacks.Chow.finsum_ordAt_mul_natDegree_add_ordAtInfty_eq_zero`, this proves Stacks 02RU. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_properDominant [Subsingleton C.S]
     [Nonempty C.S] (hδ : ∀ s : C.S, C.dimensionFunction s = 0) (sY : Y ⟶ C.S) [IsProper sY]
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y)
     [IsProper p] [IsDominant p] (hnX : schemeDeltaDimension C (p ≫ sY) = ((1 : ℤ) : EInt))
     (hnY : schemeDeltaDimension C sY = ((1 : ℤ) : EInt))
     (hY : ∀ g : Y.functionField, g ≠ 0 → principalDivisorDegree sY g = 0)
     (f : X.functionField) (hf : f ≠ 0) :
     properPushforward C (p ≫ sY) (𝟙 C.S) (p ≫ sY) (by simp) 0
       (principalDivisorCycle C (p ≫ sY) hnX f) = 0 := by
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
   rw [properPushforward_principalDivisorCycle_eq_zero_iff C hδ (p ≫ sY) hnX f,
     principalDivisorDegree_norm C hδ sY p hnX hnY f hf]
   exact hY _ ((isUnit_iff_ne_zero.mpr hf).map (Algebra.norm Y.functionField)).ne_zero

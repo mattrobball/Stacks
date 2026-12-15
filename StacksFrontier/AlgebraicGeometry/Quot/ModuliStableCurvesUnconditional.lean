@@ -36,13 +36,15 @@ algebraic by `AlgebraicGeometry.curvesFiberedCategory_isAlgebraicStack` (Stacks 
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -85,3 +87,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_unconditional (g : â„•) (hg : 2 â‰
 end AlgebraicGeometry
 
 end
+end Stacks

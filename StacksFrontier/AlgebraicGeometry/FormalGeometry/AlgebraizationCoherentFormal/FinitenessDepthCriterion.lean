@@ -162,10 +162,10 @@ public def AffineDepthDimensionCriterion : Prop :=
         (Localization.AtPrime q.asIdeal) n) →
     (HasDepthDimensionAt S N n ↔
       ∀ m : ℕ, m < n →
-        (((Scheme.Modules.pushforward
-              (zeroLocusCompl (A := CommRingCat.of S.A) S.a).ι).rightDerived m).obj
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward
+              (AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of S.A) S.a).ι).rightDerived m).obj
             ((tilde N).restrict
-              (zeroLocusCompl (A := CommRingCat.of S.A) S.a).ι)).IsCoherent)
+              (AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of S.A) S.a).ι))))
 
 /-- The criterion of Stacks 0BJY holds over the affine base of an algebraization situation:
 this is `forall_lt_depth_add_height_iff_forall_isCoherent_rightDerived` with `I := 𝔞`. -/
@@ -231,9 +231,9 @@ The components of `Y` and of `Z` are the minimal primes of `I` and of `𝔞`, an
 image of `𝔮` in `A ⧸ 𝔭`. The bound is the source's `≥ 3`. -/
 public def HasLocallyFreeCodimensionThreeCondition
     (N : ModuleCat.{u} (CommRingCat.of (S.A ⧸ S.I))) : Prop :=
-  Scheme.Modules.IsFiniteLocallyFree
+  AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       ((tilde N).restrict
-        (zeroLocusCompl (A := CommRingCat.of (S.A ⧸ S.I))
+        (AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of (S.A ⧸ S.I))
           (S.a.map (Ideal.Quotient.mk S.I))).ι) ∧
     PropertySkRing (S.A ⧸ S.I) 2 ∧
       ∀ p ∈ S.I.minimalPrimes, ∀ q ∈ S.a.minimalPrimes, p ≤ q →

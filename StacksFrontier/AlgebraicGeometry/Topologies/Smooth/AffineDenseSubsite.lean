@@ -37,11 +37,13 @@ carries both conclusions of the source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every covering sieve of a big smooth site contains a chosen covering family. -/
 private theorem exists_covering_refining_sieve (B : BigSmoothSite.{u})
@@ -80,24 +82,24 @@ private theorem exists_covering_refining_sieve (B : BigSmoothSite.{u})
 /-- Over an affine object of a big smooth site, every covering sieve contains a finite chosen
 covering family whose members are affine and standard smooth over the target. -/
 private theorem exists_affine_covering_refining_sieve (B : BigSmoothSite.{u})
-    {T : B.category} [IsAffine ((ObjectProperty.ι _).obj T)] {R : Sieve T}
+    {T : B.category} [AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj T)] {R : Sieve T}
     (hR : R ∈ B.grothendieckTopology T) :
     ∃ P : PreZeroHypercover T, Finite P.I₀ ∧
-      ∃ hPaff : ∀ i, IsAffine ((ObjectProperty.ι _).obj (P.X i)),
+      ∃ hPaff : ∀ i, AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj (P.X i)),
       ∃ _hPstandard : ∀ i, letI := hPaff i
         IsStandardSmooth ((ObjectProperty.ι _).map (P.f i)),
       B.IsCovering ⟨T, P⟩ ∧ P.presieve₀ ≤ R := by
   obtain ⟨E, hE, hER⟩ := exists_covering_refining_sieve B hR
-  let U : ((ObjectProperty.ι _).obj T).Cover (Scheme.precoverage (@Smooth)) :=
+  let U : ((ObjectProperty.ι _).obj T).Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth)) :=
     ⟨E.map (ObjectProperty.ι _), hE.1⟩
   obtain ⟨V, hVref, hVfinite, hVstandard, _⟩ :=
     exists_finite_affine_standardSmooth_refinement U
   let Q := V.cover.toPreZeroHypercover
   have : Finite Q.I₀ := hVfinite
-  have : ∀ i, IsAffine (Q.X i) := fun i ↦ isAffine_Spec (V.X i)
+  have : ∀ i, AlgebraicGeometry.IsAffine (Q.X i) := fun i ↦ AlgebraicGeometry.isAffine_Spec (V.X i)
   have hQstandard : IsStandardSmoothCovering Q.X Q.f :=
     ⟨hVstandard, Set.iUnion_eq_univ_iff.mpr
-      ((Scheme.presieve₀_mem_precoverage_iff Q).mp V.cover.mem₀).1⟩
+      ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff Q).mp V.cover.mem₀).1⟩
   obtain ⟨W, hW, hWQ⟩ :=
     exists_covering_tautologicallyEquivalent_standardSmoothCover B Q hQstandard
   rcases hWQ with ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩
@@ -116,15 +118,15 @@ private theorem exists_affine_covering_refining_sieve (B : BigSmoothSite.{u})
     { I₀ := I
       X := fun i => W.X i.val
       f := fun i => W.f i.val }
-  have hPaff : ∀ i, IsAffine ((ObjectProperty.ι _).obj (P.X i)) := by
+  have hPaff : ∀ i, AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj (P.X i)) := by
     intro i
     obtain ⟨e, _⟩ := hβ' i.val
-    have : IsAffine (Q.X (β' i.val)) := isAffine_Spec _
-    exact IsAffine.of_isIso e.hom
+    have : AlgebraicGeometry.IsAffine (Q.X (β' i.val)) := AlgebraicGeometry.isAffine_Spec _
+    exact AlgebraicGeometry.IsAffine.of_isIso e.hom
   have hPstandard : ∀ i, IsStandardSmooth ((ObjectProperty.ι _).map (P.f i)) := by
     intro i
     obtain ⟨e, he⟩ := hβ' i.val
-    have : IsAffine ((ObjectProperty.ι _).obj (P.X i)) := hPaff i
+    have : AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj (P.X i)) := hPaff i
     let e' : Arrow.mk ((ObjectProperty.ι _).map (P.f i)) ≅
         Arrow.mk (Q.f (β' i.val)) := Arrow.isoMk e (Iso.refl _) he
     exact (isStandardSmooth_iff_of_arrow_iso _ _ e').2 (hVstandard (β' i.val))
@@ -132,12 +134,12 @@ private theorem exists_affine_covering_refining_sieve (B : BigSmoothSite.{u})
     change SmoothCovering B.cutoff ⟨T, P⟩ ∧ Cardinal.mk P.I₀ ≤ B.coveringBound
     constructor
     · change (P.map (ObjectProperty.ι _)).presieve₀ ∈
-        Scheme.precoverage (@Smooth.{u}) ((ObjectProperty.ι _).obj T)
-      apply (Scheme.presieve₀_mem_precoverage_iff (P.map (ObjectProperty.ι _))).2
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) ((ObjectProperty.ι _).obj T)
+      apply (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P.map (ObjectProperty.ι _))).2
       constructor
       · intro x
         obtain ⟨i, y, hy⟩ :=
-          ((Scheme.presieve₀_mem_precoverage_iff Q).mp V.cover.mem₀).1 x
+          ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff Q).mp V.cover.mem₀).1 x
         obtain ⟨e, he⟩ := hα' i
         let j : I := ⟨α' i, ⟨i, rfl⟩⟩
         refine ⟨j, e.hom y, ?_⟩
@@ -145,8 +147,8 @@ private theorem exists_affine_covering_refining_sieve (B : BigSmoothSite.{u})
         rwa [he]
       · intro j
         obtain ⟨e, he⟩ := hβ' j.val
-        have : Smooth (Q.f (β' j.val)) := V.cover.map_prop (β' j.val)
-        change Smooth ((ObjectProperty.ι _).map (W.f j.val))
+        have : AlgebraicGeometry.Smooth (Q.f (β' j.val)) := V.cover.map_prop (β' j.val)
+        change AlgebraicGeometry.Smooth ((ObjectProperty.ι _).map (W.f j.val))
         rw [← he]
         infer_instance
     · exact (Cardinal.mk_le_of_injective (f := fun i : I => (i.val : W.I₀))
@@ -173,8 +175,8 @@ private theorem exists_affine_covering_refining_sieve (B : BigSmoothSite.{u})
     exact R.downward_closed (hER _ _ ⟨hVref.s₀ k⟩) g
   exact ⟨P, inferInstance, hPaff, hPstandard, hPcover, hPR⟩
 
-private theorem inclusion_isCoverDense (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+private theorem inclusion_isCoverDense (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (BigAffineSmooth.inclusion B S hS).IsCoverDense
       (BigSmoothOver.topology B S hS) := by
   classical
@@ -186,13 +188,13 @@ private theorem inclusion_isCoverDense (B : BigSmoothSite.{u}) (S : Scheme.{u})
   obtain ⟨W, hW, hWU⟩ :=
     exists_covering_tautologicallyEquivalent_openCover B T U
   rcases hWU with ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩
-  have hWaff : ∀ j, IsAffine ((ObjectProperty.ι _).obj (W.X j)) := by
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj (W.X j)) := by
     intro j
     obtain ⟨e, _⟩ := hβ j
-    have : IsAffine (U.X (β j)) := by
-      change IsAffine (Spec (O.affineOpenCover.X (β j)))
-      exact isAffine_Spec _
-    exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
+    have : AlgebraicGeometry.IsAffine (U.X (β j)) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (O.affineOpenCover.X (β j)))
+      exact AlgebraicGeometry.isAffine_Spec _
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
   let Vobj (j : W.I₀) : BigAffineSmooth B S hS :=
     { obj := Over.mk (W.f j ≫ X.hom), property := hWaff j }
   let vmap (j : W.I₀) :
@@ -209,8 +211,8 @@ private theorem inclusion_isCoverDense (B : BigSmoothSite.{u}) (S : Scheme.{u})
   intro j
   exact Presieve.in_coverByImage (BigAffineSmooth.inclusion B S hS) (vmap j)
 
-private theorem inclusion_isCocontinuous (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+private theorem inclusion_isCocontinuous (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (BigAffineSmooth.inclusion B S hS).IsCocontinuous
       (BigAffineSmooth.topology B S hS)
       (BigSmoothOver.topology B S hS) := by
@@ -220,7 +222,7 @@ private theorem inclusion_isCocontinuous (B : BigSmoothSite.{u}) (S : Scheme.{u}
   let u := BigAffineSmooth.inclusion B S hS
   let Y := u.obj X
   let T : B.category := Y.left
-  have : IsAffine ((ObjectProperty.ι _).obj T) := X.property
+  have : AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj T) := X.property
   have hRB : (Sieve.overEquiv Y) R ∈ B.grothendieckTopology T := by
     rwa [BigSmoothOver.topology, GrothendieckTopology.mem_over_iff] at hR
   obtain ⟨P, hPfinite, hPaff, hPstandard, hPcover, hPR⟩ :=
@@ -237,13 +239,13 @@ private theorem inclusion_isCocontinuous (B : BigSmoothSite.{u}) (S : Scheme.{u}
     constructor
     · exact hPcover
     · refine ⟨hPfinite, ?_⟩
-      have : ∀ i, IsAffine ((ObjectProperty.ι _).obj (P.X i)) := hPaff
+      have : ∀ i, AlgebraicGeometry.IsAffine ((ObjectProperty.ι _).obj (P.X i)) := hPaff
       refine ⟨hPstandard, ?_⟩
       change (⋃ i : P.I₀, Set.range ((ObjectProperty.ι _).map (P.f i))) = Set.univ
       refine Set.eq_univ_iff_forall.mpr fun x => ?_
       have hmem : (P.map (ObjectProperty.ι _)).presieve₀ ∈
-          Scheme.precoverage (@Smooth.{u}) ((ObjectProperty.ι _).obj T) := hPcover.1
-      obtain ⟨hsurj, _⟩ := (Scheme.presieve₀_mem_precoverage_iff
+          AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) ((ObjectProperty.ι _).obj T) := hPcover.1
+      obtain ⟨hsurj, _⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
         (P.map (ObjectProperty.ι _))).mp hmem
       obtain ⟨i, y, hy⟩ := hsurj x
       change ((ObjectProperty.ι _).map (P.f i)) y = x at hy
@@ -263,7 +265,7 @@ private theorem inclusion_isCocontinuous (B : BigSmoothSite.{u}) (S : Scheme.{u}
   exact hPR _ _ ⟨i⟩
 
 private theorem inclusion_isCoverPreserving (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     CoverPreserving (BigAffineSmooth.topology B S hS)
       (BigSmoothOver.topology B S hS)
       (BigAffineSmooth.inclusion B S hS) := by
@@ -281,32 +283,32 @@ private theorem inclusion_isCoverPreserving (B : BigSmoothSite.{u})
           | left => exact WalkingCospan.Hom.inl
           | right => exact WalkingCospan.Hom.inr)
       (fun _ _ => Subsingleton.elim _ _)
-  have : IsConnected WalkingCospan :=
+  have : CategoryTheory.IsConnected WalkingCospan :=
     CategoryTheory.isConnected_of_isTerminal WalkingCospan hterm
   have : PreservesLimitsOfShape WalkingCospan (ObjectProperty.ι
-      (fun X : Scheme ↦ X.size < B.cutoff)) := inferInstance
+      (fun X : AlgebraicGeometry.Scheme ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)) := inferInstance
   have : PreservesLimitsOfShape WalkingCospan (Over.forget (B.base S hS)) :=
     inferInstance
   have : PreservesLimitsOfShape WalkingCospan (BigSmoothOver.toScheme B S hS) :=
     inferInstance
   let P := BigSmoothOver.IsAffineOver B S hS
   have : P.IsClosedUnderIsomorphisms := ⟨fun e h => by
-    change IsAffine ((BigSmoothOver.toScheme B S hS).obj _) at h ⊢
-    exact IsAffine.of_isIso ((BigSmoothOver.toScheme B S hS).map e.inv)⟩
+    change AlgebraicGeometry.IsAffine ((BigSmoothOver.toScheme B S hS).obj _) at h ⊢
+    exact AlgebraicGeometry.IsAffine.of_isIso ((BigSmoothOver.toScheme B S hS).map e.inv)⟩
   have : P.IsClosedUnderLimitsOfShape WalkingCospan := by
     apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
     rintro X ⟨F, hF⟩
     let G := F ⋙ BigSmoothOver.toScheme B S hS
-    have : IsAffine (G.obj WalkingCospan.left) := hF WalkingCospan.left
-    have : IsAffine (G.obj WalkingCospan.right) := hF WalkingCospan.right
-    have : IsAffine (G.obj WalkingCospan.one) := hF WalkingCospan.one
-    have : IsAffine (limit G) :=
-      IsAffine.of_isIso (HasLimit.isoOfNatIso (diagramIsoCospan G)).hom
-    exact IsAffine.of_isIso (preservesLimitIso
+    have : AlgebraicGeometry.IsAffine (G.obj WalkingCospan.left) := hF WalkingCospan.left
+    have : AlgebraicGeometry.IsAffine (G.obj WalkingCospan.right) := hF WalkingCospan.right
+    have : AlgebraicGeometry.IsAffine (G.obj WalkingCospan.one) := hF WalkingCospan.one
+    have : AlgebraicGeometry.IsAffine (limit G) :=
+      AlgebraicGeometry.IsAffine.of_isIso (HasLimit.isoOfNatIso (diagramIsoCospan G)).hom
+    exact AlgebraicGeometry.IsAffine.of_isIso (preservesLimitIso
       (BigSmoothOver.toScheme B S hS) F).hom
   have : HasPullbacks (BigAffineSmooth B S hS) := inferInstance
   have : PreservesLimitsOfShape WalkingCospan u := inferInstance
-  apply coverPreserving_of_generators u
+  apply CategoryTheory.coverPreserving_of_generators u
     (BigAffineSmooth.precoverage B S hS) K
   intro X R hR
   obtain ⟨E, hEeq, hE⟩ := hR
@@ -331,7 +333,7 @@ into its big smooth site is special cocontinuous. Its dense-subsite component
 is precisely the datum which gives the induced equivalence of topoi. -/
 @[stacks 06VC]
 public theorem BigAffineSmooth.inclusion_isSpecialCocontinuous
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     IsSpecialCocontinuous
       (BigAffineSmooth.topology B S hS)
       (BigSmoothOver.topology B S hS)
@@ -353,6 +355,7 @@ public theorem BigAffineSmooth.inclusion_isSpecialCocontinuous
     exact J.top_mem U'
   have : u.IsCocontinuous J K := inclusion_isCocontinuous B S hS
   have : u.IsCoverDense K := inclusion_isCoverDense B S hS
-  exact Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
 
 end AlgebraicGeometry
+end Stacks

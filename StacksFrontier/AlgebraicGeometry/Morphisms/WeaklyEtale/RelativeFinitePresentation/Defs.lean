@@ -45,21 +45,23 @@ denoted by `F'`, `F`, and `F''` in the source, respectively.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of modules `M` on `X` is finitely presented relative to `S` if there is an affine
 open cover of `S` and, over each member, an affine open cover of its inverse image such that
 the corresponding module of sections of `M` is finitely presented relative to the ring of
 functions on the base open. -/
 @[stacks 05H1]
-abbrev IsFinitelyPresentedRelative {X S : Scheme.{u}} (f : X ⟶ S) (M : X.Modules) : Prop :=
-  ∃ (J : Type u) (V : J → S.Opens), IsOpenCover V ∧ (∀ j, IsAffineOpen (V j)) ∧
+abbrev IsFinitelyPresentedRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M : X.Modules) : Prop :=
+  ∃ (J : Type u) (V : J → S.Opens), IsOpenCover V ∧ (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
     ∀ j, ∃ (I : Type u) (U : I → X.Opens) (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-      (∀ i, IsAffineOpen (U i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
         ∀ i,
           letI : Algebra Γ(S, V j) Γ(X, U i) :=
             (f.appLE (V j) (U i) ((le_iSup U i).trans hU.le)).hom.toAlgebra;
@@ -69,13 +71,13 @@ abbrev IsFinitelyPresentedRelative {X S : Scheme.{u}} (f : X ⟶ S) (M : X.Modul
 sequence `0 ⟶ F' ⟶ F ⟶ F'' ⟶ 0` of quasi-coherent modules on `X`. -/
 structure RelativeFinitePresentationExactSequenceSituation where
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The morphism from the source to the base. -/
   f : X ⟶ S
   /-- The morphism is locally of finite type. -/
-  [locallyOfFiniteType : LocallyOfFiniteType f]
+  [locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType f]
   /-- The three-term complex `F' ⟶ F ⟶ F''`. -/
   sequence : ShortComplex X.Modules
   /-- The complex `sequence` is short exact. -/
@@ -94,3 +96,4 @@ attribute [instance]
   RelativeFinitePresentationExactSequenceSituation.rightQuasicoherent
 
 end AlgebraicGeometry
+end Stacks

@@ -57,6 +57,7 @@ the clauses of that tag, and Stacks 08FZ where it is proved.
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -69,9 +70,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -99,7 +101,7 @@ section Etale
 
 open Stacks.SheafOfModules.DerivedTensorProduct.FreeModuleUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
 
 include hf in
@@ -137,7 +139,7 @@ Stacks 09RI: the tag's own, finite Tor dimension of `K₀` on the small étale r
 and the one Stacks 0DKV carries, locally finite Tor dimension along the structure morphism, read
 at the identity. -/
 theorem hasLocallyFiniteTorDimensionAlong_id_of_hasFiniteTorDimension
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (T : Stacks.SheafOfModules.DerivedTensorProduct (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (h : Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K) :
@@ -148,3 +150,4 @@ theorem hasLocallyFiniteTorDimensionAlong_id_of_hasFiniteTorDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

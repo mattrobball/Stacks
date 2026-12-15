@@ -40,10 +40,11 @@ conormal map of the identity lift, and the two constructions read a conormal map
 * [Stacks Project, Tag 0GQ5](https://stacks.math.columbia.edu/tag/0GQ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.FreeAlgebra Stacks.Sheaves.Differentials
 
@@ -203,7 +204,7 @@ end CompatibleFirstOrderThickening
 attribute [local instance]
   CompatibleFirstOrderThickening.isLocallySurjective_sectionsPairDatum_presentation
 
-variable [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+variable [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 omit [X.J.HasSheafCompose (forget CommRingCat)] [(forget CommRingCat).ReflectsIsomorphisms] in
 /-- **The class of a solution is minus the class of its extension of algebras.** For a solution
@@ -228,3 +229,4 @@ theorem solutionNaiveClass_eq_neg_extClass (P : S.CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

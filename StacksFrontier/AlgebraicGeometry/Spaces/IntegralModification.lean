@@ -64,17 +64,19 @@ inclusion of a subspace is a monomorphism.
 * [Stacks Project, Tag 0BBE](https://stacks.math.columbia.edu/tag/0BBE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AD8.** A *modification* of an integral algebraic space `X` over `S` is a
 birational proper morphism `f : X' ⟶ X` of algebraic spaces over `S` with `X'` integral.
@@ -200,7 +202,7 @@ theorem IsIntegralModification.exists_isIso_fromPreimage
   refine ⟨U, hU, ⟨hxU.choose⟩, ?_⟩
   -- The inverse image of `U` sits inside `U₁`, and `U` inside `V₁`.
   have hsq : IsPullback (U.fromPreimage f) (U.preimage f).ι U.ι f :=
-    Subfunctor.isPullback_preimage f U
+    CategoryTheory.Subfunctor.isPullback_preimage f U
   have hUV : U ≤ V₁ :=
     le_of_range_pointsMap_ι_subset B S hS hV₁ (by rw [hUpts]; exact Set.inter_subset_left)
   have hPU₁ : U.preimage f ≤ U₁ := by
@@ -247,3 +249,4 @@ theorem IsIntegralModification.exists_isIso_fromPreimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

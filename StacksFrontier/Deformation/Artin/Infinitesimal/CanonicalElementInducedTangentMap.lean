@@ -66,7 +66,8 @@ conditions on the site, as elsewhere in this development.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -77,7 +78,7 @@ namespace Deformation.Artin
 section ResiduePoint
 
 variable (A k : Type u) [CommRing A] [Field k] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
 
 /-- The point `u₀ : Spec k ⟶ U = Spec A` determined by the `A`-algebra structure of `k`, as an
@@ -116,7 +117,7 @@ section RingHomPoint
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -145,7 +146,7 @@ public def ringHomArrow :
 omit [Algebra Λ k] [IsScalarTower Λ A k] in
 /-- The morphism `ringHomArrow` is the spectrum of its ring map. -/
 public theorem ringHomArrow_spec :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (ringHomArrow Λ A k B S hS toS hA baseMap baseFactorization M r hr) =
       Spec.map (CommRingCat.ofHom r) :=
   rfl
@@ -195,7 +196,7 @@ section DerivationPoint
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -345,7 +346,7 @@ attribute [local instance] PredeformationConstruction.category
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -360,7 +361,7 @@ public theorem residueDeformations_isCofiberedInGroupoids :
   (predeformationCategory_isPredeformationCategory B hS baseMap
     (Over.forget (algebraOver A B S hS toS hA)) (residuePoint A k B S hS toS hA hAk)
     (residuePoint_base A k B S hS toS hA hAk Λ baseMap baseFactorization)
-    (Functor.IsFiberedInGroupoids.over_forget _)).cofibered
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _)).cofibered
 
 /-- The deformation category `𝓕_{U,k,u₀}` of the residue point of `U`, as a category over
 `𝒞_Λ`. -/
@@ -544,7 +545,7 @@ public theorem derivationTangentVector_surjective [IsOpenImmersion baseMap] :
       exact (eqToHom_refl _ _).symm)
   exact classOf_eq_of_isIsomorphic 𝓕 h𝓕
     (⟨a', rfl⟩ : 𝓕.p.Fiber ((artinianSquareZeroExtensionFunctor Λ k).obj (FGModuleCat.of k k)))
-    ⟨d, rfl⟩ ⟨Functor.Fiber.isoMk (isoOfIsHomLiftId h𝓕 m' hlift) hlift⟩
+    ⟨d, rfl⟩ ⟨CategoryTheory.Functor.Fiber.isoMk (isoOfIsHomLiftId h𝓕 m' hlift) hlift⟩
 
 include baseFactorization in
 /-- **Stacks Example 06IC at the residue point of `U`.** The tangent space of the deformation
@@ -577,18 +578,18 @@ attribute [local instance] PredeformationConstruction.category
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The `1`-morphism `(Sch/U) ⟶ 𝒳` over the site determined by the object `x` over
 `U = Spec A` (Stacks 004B): a morphism `T ⟶ U` goes to the chosen pullback of `x` to `T`. -/
 public abbrev familyMorphism : Over (algebraOver A B S hS toS hA) ⥤ X :=
   letI : p.IsFibered := hp.isFibered
-  Functor.FiberedMor.OfFiberObj.pullbackFunctor p (algebraOver A B S hS toS hA) hx
+  CategoryTheory.Functor.FiberedMor.OfFiberObj.pullbackFunctor p (algebraOver A B S hS toS hA) hx
 
 /-- The `1`-morphism determined by `x` commutes with the functors to schemes over `S`. -/
 public theorem familyMorphism_comp :
@@ -597,7 +598,7 @@ public theorem familyMorphism_comp :
   let : p.IsFibered := hp.isFibered
   rw [← Functor.assoc]
   exact congrArg (· ⋙ Over.post B.inclusion)
-    (Functor.FiberedMor.OfFiberObj.pullbackFunctor_comp p (algebraOver A B S hS toS hA) hx)
+    (CategoryTheory.Functor.FiberedMor.OfFiberObj.pullbackFunctor_comp p (algebraOver A B S hS toS hA) hx)
 
 include baseFactorization in
 /-- The image `x₀ = x|_{u₀}` of the residue point under the `1`-morphism determined by `x`
@@ -668,12 +669,12 @@ attribute [local instance] PredeformationConstruction.category
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
@@ -848,8 +849,9 @@ public theorem canonicalTangentMap_eq_familyTangentMap [IsLocallyNoetherian S]
       hRS hΩ hkk baseMap baseFactorization θ (F.obj τ.point) φ hφ).symm
     rw [← Category.assoc, hyη, harr, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
       Category.id_comp]
-    exact Functor.FiberedMor.OfFiberObj.pullbackFunctor_map_fac p _ hx τ.arrow
+    exact CategoryTheory.Functor.FiberedMor.OfFiberObj.pullbackFunctor_map_fac p _ hx τ.arrow
 
 end Comparison
 
 end Deformation.Artin
+end Stacks

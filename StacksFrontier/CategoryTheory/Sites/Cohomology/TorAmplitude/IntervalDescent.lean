@@ -63,27 +63,27 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -91,11 +91,11 @@ attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMa
   OfEssentiallySmall.sliceTensorAdditive OfEssentiallySmall.sliceTensorObjAdditive
   OfEssentiallySmall.sliceHasMapBifunctor
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
   OfEssentiallySmall.sliceHasDerivedCategory
 
 /-- **Tor amplitude in a fixed interval descends along a covering family.** Let `V : ι → C` be a
@@ -108,9 +108,9 @@ theorem hasTorAmplitude_of_coversTop
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (T' : ∀ U : X.C, DerivedTensorProduct.{max c u, u, u, d} (X.over U))
     {ι : Type t} {V : ι → X.C} (hV : X.J.CoversTop V)
-    (E : RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
     (hamp : ∀ i, HasTorAmplitude (T' (V i))
-      ((RingedSite.derivedRestriction.{c, u, u, d} X (V i)).obj E) a b) :
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (V i)).obj E) a b) :
     HasTorAmplitude T E a b := by
   intro G n hn
   refine Stacks.SheafOfModules.isZero_of_coversTop hV _ fun i => ?_
@@ -127,9 +127,9 @@ finite Tor dimension, then `E` has finite Tor dimension. -/
 theorem hasFiniteTorDimension_of_locallyHasFiniteTorDimension
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (T' : ∀ U : X.C, DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (E : RingedSite.DerivedModules.{c, u, u, d} X)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
     (hE : LocallyHasFiniteTorDimension T' E)
-    (U : X.C) (hU : IsTerminal U) (hqc : X.J.IsQuasiCompactObject U) :
+    (U : X.C) (hU : IsTerminal U) (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) :
     HasFiniteTorDimension T E := by
   obtain ⟨ι, -, V, f, a, b, hcov, hamp⟩ :=
     exists_finite_covering_hasTorAmplitude_of_locallyHasFiniteTorDimension T' E hE U hqc

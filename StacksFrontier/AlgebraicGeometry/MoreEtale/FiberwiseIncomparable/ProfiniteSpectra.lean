@@ -57,6 +57,7 @@ the Stacks Project's definition of a quasi-finite map.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
@@ -111,3 +112,4 @@ theorem isProfiniteStacks_primeSpectrum_of_etale
         (RingHom.etale_algebraMap.mpr (inferInstance : Algebra.Etale A B)))) hA
 
 end AlgebraicGeometry.ProEtale
+end Stacks

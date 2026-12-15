@@ -89,9 +89,10 @@ about monomorphisms are in
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
@@ -117,10 +118,11 @@ lemma subsingleton_relVertHom_of_faithful (hF : F ⋙ q = p) (a : 𝒯)
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A property of morphisms of the big fppf site of `S` which holds for all isomorphisms is
 inherited, in the sense of `CategoryTheory.MorphismProperty.presheaf`, by any isomorphism of
@@ -224,7 +226,7 @@ The square 04XT identifies `F` with the presheaf of vertical morphisms between t
 components of `y` lying over the comparison isomorphism of `y`, and two such morphisms have the
 same image under `f`, so they agree by the faithfulness clause of Stacks 02ZY. -/
 theorem subsingleton_representing_of_relativeDiagonal
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤
@@ -232,14 +234,14 @@ theorem subsingleton_representing_of_relativeDiagonal
     (hy : y ⋙ (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom).val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
         (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom).val.p y
         (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f.hom).toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     ∀ V, Subsingleton (F.obj V) := by
   have hfib : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   have hfaith := ((AlgebraicGeometry.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS f
-    𝒴.val.p.chosenPullbacks).1 hf).1
+    (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)).1 hf).1
   have hsubRel : ∀ a : BigFppfOver B U.left.obj U.left.property,
       Subsingleton (RelVertHom (Over.map U.hom) y a) := fun a =>
     subsingleton_relVertHom_of_faithful f.hom.w a (hfaith _)
@@ -273,10 +275,10 @@ theorem mono_relativeDiagonal_of_isRepresentableByAlgebraicSpaces
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
             (relativeDiagonalBasedFunctor B S hS 𝒳.val 𝒴.val f.hom.hom).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Mono (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
@@ -306,10 +308,10 @@ theorem isSeparated_relativeDiagonal_of_isRepresentableByAlgebraicSpaces
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
             (relativeDiagonalBasedFunctor B S hS 𝒳.val 𝒴.val f.hom.hom).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsSeparated B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)).hom := by
@@ -324,3 +326,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

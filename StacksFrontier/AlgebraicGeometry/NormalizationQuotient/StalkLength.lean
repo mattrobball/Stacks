@@ -439,7 +439,7 @@ Neither the Nagata hypothesis, nor the dimension of `X`, nor closedness of the p
 needed. -/
 @[stacks 0C1R "delta_length"]
 public theorem normalizationQuotientStalk_linearEquiv_quotient_range
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
@@ -549,7 +549,7 @@ public theorem normalizationQuotientStalk_linearEquiv_quotient_range
 0C3B(2) the normalization stalk is the integral closure of the local ring in its total ring of
 fractions. -/
 private theorem normalizationQuotientStalkEquiv_deltaQuotient
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     Nonempty (normalizationQuotientStalk X hX x ≃ₗ[X.presheaf.stalk x]
       (↑(integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x))) ⧸
@@ -579,7 +579,7 @@ delta invariant of the local ring.
 Neither the Nagata hypothesis, nor the dimension of `X`, nor closedness of the point is needed;
 without them both sides may be infinite. -/
 @[stacks 0C1R "delta_length"]
-public theorem length_normalizationQuotientStalk (X : Scheme.{u}) [IsReduced X]
+public theorem length_normalizationQuotientStalk (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     Module.length (X.presheaf.stalk x) (normalizationQuotientStalk X hX x) =
       Ring.deltaInvariant (X.presheaf.stalk x) :=
@@ -622,7 +622,7 @@ normalization quotient has finite length.
 Closedness of the point is not needed, and the dimension hypothesis is used only through the
 dimension of the local ring at `x`. -/
 @[stacks 0C1R "delta_length"]
-public theorem isFiniteLength_normalizationQuotientStalk (X : Scheme.{u}) [IsReduced X]
+public theorem isFiniteLength_normalizationQuotientStalk (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     IsFiniteLength (X.presheaf.stalk x) (normalizationQuotientStalk X hX x) := by

@@ -77,9 +77,10 @@ That file should be refactored onto these public names.
 * [Stacks Project, Tag 003Z](https://stacks.math.columbia.edu/tag/003Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -99,11 +100,11 @@ as the structure `CategoryTheory.Functor.IsEquivalenceOver`, whose verticality c
 base object at the source of each component. -/
 theorem nonempty_isEquivalenceOver_of_isEquivalence {𝒞 : Type u₁} [Category.{v₁} 𝒞]
     {D₁ : Type u₂} [Category.{v₂} D₁] {D₂ : Type u₃} [Category.{v₃} D₂]
-    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : p₁.IsFiberedInGroupoids)
-    (h₂ : p₂.IsFiberedInGroupoids) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
-    (hKe : K.IsEquivalence) : Nonempty (Functor.IsEquivalenceOver p₁ p₂ K) := by
+    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁))
+    (h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
+    (hKe : K.IsEquivalence) : Nonempty (CategoryTheory.Functor.IsEquivalenceOver p₁ p₂ K) := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over p₁ p₂ h₁ h₂ K hK hKe
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over p₁ p₂ h₁ h₂ K hK hKe
   refine ⟨{ inv := F, inv_over := hF, unitIso := η, counitIso := ε,
             unit_vertical := fun X => ?_, counit_vertical := fun Y => ?_ }⟩
   · rw [obj_comp_eq hK hF X]
@@ -124,8 +125,8 @@ one reading a section of a representing presheaf off an object through
 1-morphism, so that an equivalence known only to exist names no section at all. -/
 noncomputable def equivalenceOverOfIsEquivalence {𝒞 : Type u₁} [Category.{v₁} 𝒞]
     {D₁ : Type u₂} [Category.{v₂} D₁] {D₂ : Type u₃} [Category.{v₃} D₂]
-    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : p₁.IsFiberedInGroupoids)
-    (h₂ : p₂.IsFiberedInGroupoids) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
+    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁))
+    (h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
     (hKe : K.IsEquivalence) : EquivalenceOver p₁ p₂ :=
   EquivalenceOver.ofFunctorIsEquivalenceOver hK
     (nonempty_isEquivalenceOver_of_isEquivalence h₁ h₂ K hK hKe).some
@@ -134,8 +135,8 @@ noncomputable def equivalenceOverOfIsEquivalence {𝒞 : Type u₁} [Category.{v
 given one. -/
 @[simp] theorem equivalenceOverOfIsEquivalence_hom {𝒞 : Type u₁} [Category.{v₁} 𝒞]
     {D₁ : Type u₂} [Category.{v₂} D₁] {D₂ : Type u₃} [Category.{v₃} D₂]
-    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : p₁.IsFiberedInGroupoids)
-    (h₂ : p₂.IsFiberedInGroupoids) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
+    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁))
+    (h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
     (hKe : K.IsEquivalence) :
     (equivalenceOverOfIsEquivalence h₁ h₂ K hK hKe).hom.functor = K := rfl
 
@@ -151,8 +152,8 @@ forward 1-morphism has to be named, use
 `StacksRepresentableCFG.equivalenceOverOfIsEquivalence`. -/
 theorem nonempty_equivalenceOver_of_isEquivalence {𝒞 : Type u₁} [Category.{v₁} 𝒞]
     {D₁ : Type u₂} [Category.{v₂} D₁] {D₂ : Type u₃} [Category.{v₃} D₂]
-    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : p₁.IsFiberedInGroupoids)
-    (h₂ : p₂.IsFiberedInGroupoids) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
+    {p₁ : D₁ ⥤ 𝒞} {p₂ : D₂ ⥤ 𝒞} (h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁))
+    (h₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) (K : D₁ ⥤ D₂) (hK : K ⋙ p₂ = p₁)
     (hKe : K.IsEquivalence) : Nonempty (EquivalenceOver p₁ p₂) :=
   ⟨equivalenceOverOfIsEquivalence h₁ h₂ K hK hKe⟩
 
@@ -321,7 +322,7 @@ recorded at `CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst`: at
 categories involved are typically total categories of `CategoryTheory.BasedCategory.ofFunctor`,
 whose `Category` instance is not the one instance search finds for the same type. -/
 theorem isEquivalence_precomposeSnd_of_full_of_faithful {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {a : 𝒜' ⥤ 𝒜}
-    (hpT : pT.IsFiberedInGroupoids) (hp𝒜 : p𝒜.IsFiberedInGroupoids) (hA : a ⋙ p𝒜 = p𝒜')
+    (hpT : (Functor.IsFiberedInGroupoids pT)) (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜)) (hA : a ⋙ p𝒜 = p𝒜')
     (hfull : a.Full) (hfaith : a.Faithful) (hF : F ⋙ pℬ = p𝒜)
     (hlift : ∀ P : TwoFibreProductOver pT p𝒜 pℬ G F, ∃ (x' : 𝒜') (_ : p𝒜'.obj x' = p𝒜.obj P.y)
       (e : P.y ≅ a.obj x'), p𝒜.IsHomLift (𝟙 (p𝒜.obj P.y)) e.hom) :
@@ -381,8 +382,8 @@ theorem isEquivalence_precomposeSnd_of_full_of_faithful {G : T ⥤ ℬ} {F : �
 an equivalence: an equivalence between categories fibred in groupoids reaches every object up to a
 vertical isomorphism. -/
 theorem isEquivalence_precomposeSnd {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {a : 𝒜' ⥤ 𝒜}
-    (hpT : pT.IsFiberedInGroupoids) (hp𝒜' : p𝒜'.IsFiberedInGroupoids)
-    (hp𝒜 : p𝒜.IsFiberedInGroupoids) (hA : a ⋙ p𝒜 = p𝒜') [Functor.IsEquivalence a]
+    (hpT : (Functor.IsFiberedInGroupoids pT)) (hp𝒜' : (Functor.IsFiberedInGroupoids p𝒜'))
+    (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜)) (hA : a ⋙ p𝒜 = p𝒜') [Functor.IsEquivalence a]
     (hF : F ⋙ pℬ = p𝒜) :
     (precomposeSnd (pT := pT) (pℬ := pℬ) G F a hA).IsEquivalence :=
   isEquivalence_precomposeSnd_of_full_of_faithful hpT hp𝒜 hA inferInstance inferInstance hF
@@ -394,3 +395,4 @@ end PrecomposeSnd
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

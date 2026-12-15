@@ -55,9 +55,9 @@ variable (X : Scheme.{u}) [h : HasDerivedCategory.{w} X.Modules]
 
 /-- `𝒪_X[0]` is perfect, at every model. -/
 theorem isPerfect_derivedUnitObject :
-    @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (derivedUnitObject X) :=
+    @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (AlgebraicGeometry.derivedUnitObject X) :=
   ⟨(CochainComplex.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf),
-    isPerfectComplex_single_of_isFiniteLocallyFree X _ (isFiniteLocallyFree_unit X),
+    AlgebraicGeometry.isPerfectComplex_single_of_isFiniteLocallyFree X _ (AlgebraicGeometry.isFiniteLocallyFree_unit X),
     ⟨((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _).symm⟩⟩
 
 /-- A property of modules invariant under isomorphism, holding for `𝒪_X` and for zero modules,
@@ -65,7 +65,7 @@ holds for every cohomology sheaf of `𝒪_X[0]`. -/
 private theorem prop_homology_derivedUnitObject (P : X.Modules → Prop)
     (hiso : ∀ {M N : X.Modules}, (M ≅ N) → P M → P N) (hzero : ∀ M : X.Modules, IsZero M → P M)
     (hunit : P (SheafOfModules.unit X.ringCatSheaf)) (i : ℤ) :
-    P ((DerivedCategory.homologyFunctor X.Modules i).obj (derivedUnitObject X)) := by
+    P ((DerivedCategory.homologyFunctor X.Modules i).obj (AlgebraicGeometry.derivedUnitObject X)) := by
   by_cases hi : i = 0
   · subst hi
     exact hiso ((DerivedCategory.singleFunctorCompHomologyFunctorIso X.Modules 0).app _).symm hunit
@@ -74,7 +74,7 @@ private theorem prop_homology_derivedUnitObject (P : X.Modules → Prop)
 /-- The cohomology sheaves of `𝒪_X[0]` are quasi-coherent: `𝒪_X` in degree zero and zero
 elsewhere. -/
 theorem isQuasicoherent_homology_derivedUnitObject (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj (derivedUnitObject X)).IsQuasicoherent := by
+    ((DerivedCategory.homologyFunctor X.Modules i).obj (AlgebraicGeometry.derivedUnitObject X)).IsQuasicoherent := by
   have : (SheafOfModules.isQuasicoherent X.ringCatSheaf).ContainsZero :=
     ⟨SheafOfModules.free (R := X.ringCatSheaf) (PEmpty : Type u),
       (IsZero.iff_id_eq_zero _).2 (Sigma.hom_ext _ _ fun n => n.elim), inferInstance⟩
@@ -88,7 +88,7 @@ does. -/
 theorem countable_sections_homology_derivedUnitObject
     (hO : ∀ V : X.Opens, IsAffineOpen V → Countable Γ(X, V)) (V : X.Opens) (hV : IsAffineOpen V)
     (i : ℤ) :
-    Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj (derivedUnitObject X), V) := by
+    Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj (AlgebraicGeometry.derivedUnitObject X), V) := by
   have := hO V hV
   refine prop_homology_derivedUnitObject X (fun M => Countable Γ(M, V))
     (fun e => countable_sections_of_iso e V) (fun M hz => ?_) this i
@@ -113,18 +113,18 @@ theorem exists_isHomotopyColimit_derivedPushforward_unit_of_countable {X U : Sch
     (f : U ⟶ X) [QuasiCompact f] [QuasiSeparated f] :
     ∃ F : ℕ ⥤ DerivedCategory X.Modules,
       (∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (F.obj n)) ∧
-        IsHomotopyColimit F
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-            f.toLRSHom.toShHom).obj (derivedUnitObject U)) := by
+            f.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U)) := by
   let adj := Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction
     f.toLRSHom.toShHom
   refine exists_isHomotopyColimit_isPerfect_of_countable_hom hOX _
     (fun i => AlgebraicGeometry.isQuasicoherent_derivedPushforward f
-      ⟨derivedUnitObject U, isQuasicoherent_homology_derivedUnitObject U⟩ i) ?_
+      ⟨AlgebraicGeometry.derivedUnitObject U, isQuasicoherent_homology_derivedUnitObject U⟩ i) ?_
   intro G hG m
   have hG' := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     f.toLRSHom.toShHom G hG
-  have hc := countable_hom_shift_of_isPerfect _ (derivedUnitObject U) hG'
+  have hc := countable_hom_shift_of_isPerfect _ (AlgebraicGeometry.derivedUnitObject U) hG'
     (isQuasicoherent_homology_derivedUnitObject U)
     (countable_sections_homology_derivedUnitObject U hOU) m
   exact @Countable.of_equiv _ _ hc ((Iso.homCongr

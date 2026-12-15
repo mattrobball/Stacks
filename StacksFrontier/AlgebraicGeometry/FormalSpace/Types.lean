@@ -65,15 +65,17 @@ quantifiers without an unfolding lemma.
 * [Stacks Project, Tag 0AKY](https://stacks.math.columbia.edu/tag/0AKY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AKX, condition (2).** An fppf sheaf on the big fppf site of `S` admits an
 *affine étale atlas with property `P`* when there is a family of maps into it as in Definition
@@ -88,7 +90,7 @@ abbrev HasAffineEtaleAtlasWithProperty (X : FppfSheaf B S hS)
     (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc f) ∧
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) ∧
     ∀ i, P (Xi i)
 
 /-- **Stacks 0AKY, locally countably indexed.** A formal algebraic space over `S` is *locally
@@ -135,3 +137,4 @@ abbrev IsLocallyNoetherian (X : FppfSheaf B S hS) : Prop :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

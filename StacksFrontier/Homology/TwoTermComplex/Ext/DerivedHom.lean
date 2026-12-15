@@ -94,6 +94,7 @@ This file holds the vocabulary that all four parts of the lemma share.
   quasi-isomorphism — on which the degreewise descent arguments of every part rest.
 -/
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace TwoTermComplexExt
@@ -327,3 +328,4 @@ lemma exists_d_apply_eq_of_isIso_homologyMap
   exact ⟨b, by rw [← iCycles_toCycles_apply, hb, hcx]⟩
 
 end TwoTermComplexExt
+end Stacks

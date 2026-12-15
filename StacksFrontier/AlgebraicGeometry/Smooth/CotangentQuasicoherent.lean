@@ -147,7 +147,7 @@ theorem isQuasicoherent_of_splitMono {T : Scheme.{u}} [IsAffine T] {M N : T.Modu
     simp only [Category.assoc, cokernel.π_desc, h]
   exact Stacks.Descent.isQuasicoherent_of_iso
     ⟨cokernel.desc _ χ hp, φ ≫ cokernel.π _, h1, h2⟩
-    (Scheme.Modules.isQuasicoherent_cokernel _)
+    (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_cokernel _)
 
 end Stacks.Modules
 

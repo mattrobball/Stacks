@@ -68,17 +68,19 @@ are the ones Mathlib's `Localization.AtPrime.IsLiesOverAlgebra` supplies.
 * [The Stacks Project, Lemma 15.83.1 (068X)](https://stacks.math.columbia.edu/tag/068X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section Localization
 
@@ -443,7 +445,7 @@ over the polynomial algebra through *that* presentation, by [stacks 065H]. Then
 over the polynomial algebra, and [stacks 068Y] turns that into perfectness of the ring map, whose
 Tor-dimension half is the conclusion. -/
 public theorem hasFiniteTorDimensionRingHom_of_forall_localizationAtPrime {A B : Type u}
-    [CommRing A] [CommRing B] (φ : A →+* B) (hφ : φ.PseudoCoherent)
+    [CommRing A] [CommRing B] (φ : A →+* B) (hφ : (PseudoCoherent φ))
     (h : letI : Algebra A B := φ.toAlgebra
       ∀ (q : Ideal B) (_ : q.IsPrime),
         letI : Algebra (Localization.AtPrime (Ideal.under A q)) (Localization.AtPrime q) :=
@@ -496,3 +498,4 @@ end RingHom
 
 end
 
+end Stacks

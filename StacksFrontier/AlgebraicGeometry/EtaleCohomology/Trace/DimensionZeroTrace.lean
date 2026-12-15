@@ -39,7 +39,7 @@ It rests on two exactness statements.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 open Stacks.Frobenius
 
@@ -127,7 +127,7 @@ abbrev frobeniusRestrictionSectionsEndo
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left)) :
     frobeniusRestrictionSectionsComplex Λ Y kbar C ⟶
       frobeniusRestrictionSectionsComplex Λ Y kbar C :=
-  Functor.twistChainEndo
+  CategoryTheory.Functor.twistChainEndo
     (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -150,7 +150,7 @@ lemma isPerfect_frobeniusRestrictionSectionsComplex_iff
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)))) ↔
       StacksDraft.Perfect.IsPerfect
         (DerivedCategory.Q.obj (frobeniusRestrictionSectionsComplex Λ Y kbar C).obj) :=
-  Functor.isPerfect_twist_iff_of_exact _ _ _
+  CategoryTheory.Functor.isPerfect_twist_iff_of_exact _ _ _
 
 /-- **For `Y` finite over `k` the trace of `π_Y^*` on `RΓ(Y_k̄, C|_{Y_k̄})` is computed on global
 sections.**  Direct image to `Spec k̄` and global sections over `Spec k̄` are exact, so the derived
@@ -168,7 +168,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_of_isFinite
         ⟨_, (isPerfect_frobeniusRestrictionSectionsComplex_iff Λ Y kbar C).1 hperf⟩
         (DerivedCategory.Q.map (frobeniusRestrictionSectionsEndo Λ Y kbar p q hcard C).hom) := by
   rw [frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
-  exact Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_exact _ _ _ _ _ _ hperf
+  exact CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_exact _ _ _ _ _ _ hperf
 
 end Finite
 

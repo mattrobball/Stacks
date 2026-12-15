@@ -63,15 +63,17 @@ for all three sit on their own statements.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A predicate on a category stable under isomorphism holds for one object iff for the other. -/
 private theorem iff_of_iso_of_forall {C : Type*} [Category C] {P : C → Prop}
@@ -79,6 +81,7 @@ private theorem iff_of_iso_of_forall {C : Type*} [Category C] {P : C → Prop}
   ⟨fun h => hP h e, fun h => hP h e.symm⟩
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **Stacks 08E7 at an object of `D(R)`, in a fixed degree.**  An object of `D(R)` is
 `m`-pseudo-coherent exactly when its derived sheafification on `Spec R` is.
@@ -90,19 +93,19 @@ complex representing the object carries the statement to
 the isomorphism class of their object. -/
 public theorem isPseudoCoherentFrom_derivedTilde_iff (R : CommRingCat.{u})
     (L : DerivedCategory (ModuleCat.{u} R)) (m : ℤ) :
-    IsPseudoCoherentFrom (X := (Spec R).toRingedSpace)
-        ((tilde.functor R).mapDerivedCategory.obj L) m ↔
+    IsPseudoCoherentFrom (X := (AlgebraicGeometry.Spec R).toRingedSpace)
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom L m := by
   obtain ⟨M, eQ⟩ : Σ' M : CochainComplex (ModuleCat.{u} R) ℤ,
       DerivedCategory.Q.obj M ≅ L :=
     ⟨DerivedCategory.Q.objPreimage L, DerivedCategory.Q.objObjPreimageIso L⟩
-  have eT : (tilde.functor R).mapDerivedCategory.obj L ≅
+  have eT : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L ≅
       DerivedCategory.Q.obj
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) :=
-    (tilde.functor R).mapDerivedCategory.mapIso eQ.symm ≪≫
-      (tilde.functor R).mapDerivedCategoryFactors.app M
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) :=
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso eQ.symm ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app M
   exact (iff_of_iso_of_forall
-      (IsPseudoCoherentFrom.of_iso (X := (Spec R).toRingedSpace)) eT).trans
+      (IsPseudoCoherentFrom.of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)) eT).trans
     ((isPseudoCoherentFrom_tilde_iff M m).trans
       (iff_of_iso_of_forall StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.ofIso eQ))
 
@@ -117,14 +120,14 @@ Pushforward along an isomorphism neither creates nor destroys `m`-pseudo-coheren
 (`AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFrom_pushforward_isIso_iff`, Stacks 09VA at an
 isomorphism), and on `Spec R` the condition on `K^~` is
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_derivedTilde_iff`. -/
-public theorem isPseudoCoherentFrom_pushforwardTilde_iff {Y : Scheme.{u}} {R : CommRingCat.{u}}
-    (k : Spec R ⟶ Y) [IsIso k] (K : DerivedCategory (ModuleCat.{u} R)) (m : ℤ) :
+public theorem isPseudoCoherentFrom_pushforwardTilde_iff {Y : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (k : AlgebraicGeometry.Spec R ⟶ Y) [IsIso k] (K : DerivedCategory (ModuleCat.{u} R)) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
-        ((Scheme.Modules.pushforward k).mapDerivedCategory.obj
-          ((tilde.functor R).mapDerivedCategory.obj K)) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K)) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom K m :=
   (Scheme.Modules.isPseudoCoherentFrom_pushforward_isIso_iff k
-      ((tilde.functor R).mapDerivedCategory.obj K) m).trans
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K) m).trans
     (RingedSpace.isPseudoCoherentFrom_derivedTilde_iff R K m)
 
 /-- **Stacks 08E7 at an affine open, in a fixed degree.**  Let `E` be an object of the derived
@@ -136,12 +139,12 @@ The fixed-degree companion of
 `AlgebraicGeometry.isPseudoCoherent_restrictFunctor_iff_derivedSectionsUnbounded`.  See "How it is
 proved" in the module documentation; the only quasi-coherence used is the hypothesis `hE`, which
 is what Stacks 06Z0 consumes, and the presentation it supplies carries no degree. -/
-public theorem isPseudoCoherentFrom_restrictFunctor_iff_derivedSectionsUnbounded {X : Scheme.{u}}
+public theorem isPseudoCoherentFrom_restrictFunctor_iff_derivedSectionsUnbounded {X : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) (m : ℤ) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := U.toScheme.toRingedSpace)
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((derivedSectionsUnbounded X U).obj E) m := by
   obtain ⟨K, ⟨hEK⟩, ⟨hKΓ⟩⟩ := affineDerivedSectionsPresentation E hE U hU
@@ -153,3 +156,4 @@ public theorem isPseudoCoherentFrom_restrictFunctor_iff_derivedSectionsUnbounded
 end AlgebraicGeometry
 
 end
+end Stacks

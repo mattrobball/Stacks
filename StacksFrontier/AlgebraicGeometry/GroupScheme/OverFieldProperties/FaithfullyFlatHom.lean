@@ -32,7 +32,8 @@ points (`mem_irreducibleComponents_closure_of_generalizingMap`), and `F` is none
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory MonObj GrpObj
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory MonObj GrpObj
 
 universe u
 
@@ -54,12 +55,13 @@ theorem mem_irreducibleComponents_closure_of_generalizingMap {X Y : Type*} [Topo
   rwa [subset_antisymm hsub hZsub]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GroupSchemeDifferentials
 
 section Shear
 
-variable {S G : Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)]
+variable {S G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)]
 
 /-- **The second shearing automorphism** `(g, h) ↦ (gh, g)` of `G ×_S G`, with inverse
 `(a, g) ↦ (g, g⁻¹ a)`. -/
@@ -73,8 +75,8 @@ noncomputable def shearFstIso : (Over.mk f ⊗ Over.mk f) ≅ (Over.mk f ⊗ Ove
 /-- **Multiplication and the first projection exhibit `G ×_S G` as a fibre product of `f` with
 itself**, through the shearing automorphism `(g, h) ↦ (gh, g)`. -/
 @[sga "3 VIA 0.1" "partial"]
-lemma isPullback_mul_fst : IsPullback (mul f) (pullback.fst f f) f f := by
-  refine IsPullback.of_iso_pullback ⟨(mul_comp f).trans pullback.condition.symm⟩
+lemma isPullback_mul_fst : IsPullback (GroupSchemeDifferentials.mul f) (pullback.fst f f) f f := by
+  refine IsPullback.of_iso_pullback ⟨(GroupSchemeDifferentials.mul_comp f).trans pullback.condition.symm⟩
     ((Over.forget S).mapIso (shearFstIso f)) ?_ ?_
   · change ((shearFstIso f).hom ≫ fst (Over.mk f) (Over.mk f)).left = _
     simp [shearFstIso]
@@ -84,7 +86,7 @@ lemma isPullback_mul_fst : IsPullback (mul f) (pullback.fst f f) f f := by
 
 end Shear
 
-variable (k : Type u) [Field k] (G : Grp (Over (Spec (CommRingCat.of k))))
+variable (k : Type u) [Field k] (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
 
 /-- **Every point of a group scheme over a field is a product of two maximal points**
 ([SGA3, Exp. VI_A, 6.1]; Perrin, II 1.1): for every point `x` of `G` there is a point `u` of
@@ -99,31 +101,32 @@ theorem exists_mul_eq_of_maximal (x : G.X.left) :
   let : GrpObj (Over.mk f) := G.grp
   let xm := G.X.left.fromSpecResidueField x
   -- the fibre of the multiplication over `x` is nonempty
-  obtain ⟨p, -⟩ : unitSection f x ∈ Set.range (pullback.fst (mul f) xm) := by
-    rw [Scheme.Pullback.range_fst]
-    let pt : Spec (G.X.left.residueField x) := IsLocalRing.closedPoint (G.X.left.residueField x)
+  obtain ⟨p, -⟩ : unitSection f x ∈ Set.range (pullback.fst (GroupSchemeDifferentials.mul f) xm) := by
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
+    let pt : AlgebraicGeometry.Spec (G.X.left.residueField x) := IsLocalRing.closedPoint (G.X.left.residueField x)
     refine ⟨pt, ?_⟩
     change G.X.left.fromSpecResidueField x pt = _
-    rw [Scheme.fromSpecResidueField_apply, ← Scheme.Hom.comp_apply, unitSection_mul]
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, unitSection_mul]
     rfl
   -- a maximal point of the fibre
   obtain ⟨Z, hZ, -⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible {p}
     isIrreducible_singleton
   let v := hZ.1.genericPoint
-  have hv : closure {v} ∈ irreducibleComponents (pullback (mul f) xm : Scheme.{u}) := by
+  have hv : closure {v} ∈ irreducibleComponents (Limits.pullback (GroupSchemeDifferentials.mul f) xm : AlgebraicGeometry.Scheme.{u}) := by
     rwa [(hZ.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents Z hZ)).def]
   -- both projections of the fibre to `G` are flat
-  have : Subsingleton (Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
-  have hflat : Flat (xm ≫ f) := inferInstance
-  have key : ∀ q : pullback f f ⟶ G.X.left, IsPullback (mul f) q f f →
-      closure {(pullback.fst (mul f) xm ≫ q) v} ∈ irreducibleComponents G.X.left := fun q hq => by
-    have : Flat (pullback.fst (mul f) xm ≫ q) :=
+  have : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+  have hflat : AlgebraicGeometry.Flat (xm ≫ f) := inferInstance
+  have key : ∀ q : Limits.pullback f f ⟶ G.X.left, IsPullback (GroupSchemeDifferentials.mul f) q f f →
+      closure {(pullback.fst (GroupSchemeDifferentials.mul f) xm ≫ q) v} ∈ irreducibleComponents G.X.left := fun q hq => by
+    have : AlgebraicGeometry.Flat (pullback.fst (GroupSchemeDifferentials.mul f) xm ≫ q) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        ((IsPullback.of_hasPullback (mul f) xm).paste_horiz hq.flip).flip hflat
+        ((IsPullback.of_hasPullback (GroupSchemeDifferentials.mul f) xm).paste_horiz hq.flip).flip hflat
     exact mem_irreducibleComponents_closure_of_generalizingMap
-      (pullback.fst (mul f) xm ≫ q).continuous (Flat.generalizingMap _) hv
-  refine ⟨pullback.fst (mul f) xm v, ?_, key _ (isPullback_mul_fst f), key _ (isPullback_mul f)⟩
-  change (pullback.fst (mul f) xm ≫ mul f) v = x
-  rw [pullback.condition, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+      (pullback.fst (GroupSchemeDifferentials.mul f) xm ≫ q).continuous (AlgebraicGeometry.Flat.generalizingMap _) hv
+  refine ⟨pullback.fst (GroupSchemeDifferentials.mul f) xm v, ?_, key _ (isPullback_mul_fst f), key _ (isPullback_mul f)⟩
+  change (pullback.fst (GroupSchemeDifferentials.mul f) xm ≫ GroupSchemeDifferentials.mul f) v = x
+  rw [pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 end AlgebraicGeometry
+end Stacks

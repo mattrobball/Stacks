@@ -30,15 +30,17 @@ the small étale site.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the small étale site of `S` can be sheafified with coefficients in
 `AddCommGrpCat.{max (u + 1) w}`. -/
@@ -60,10 +62,11 @@ attribute [local instance] hasSheafify_addCommGrp hasSheafifyOver_addCommGrp
 coefficients in `AddCommGrpCat.{max (u + 1) w}`, form a weak Serre subcategory of all abelian
 sheaves on that site. -/
 public theorem isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf :
-    (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf.{u, u + 1, w}
-      (topology B S hS)).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf.{u, u + 1, w}
+      (topology B S hS))) :=
   Stacks.ConstantSheaf.isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf.{u, u + 1, w} _
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

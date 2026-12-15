@@ -28,6 +28,7 @@ The proof works at the left homology data `S.homologyData.left` rather than thro
 `implicit` transparency after rewriting.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -99,3 +100,4 @@ end Complexes
 end StacksDraft.DerivedCategoryHomology
 
 end
+end Stacks

@@ -59,15 +59,17 @@ and the forgetful functor of the slice both reflect it, and jointly surjective b
 * [Stacks Project, Tag 03G0](https://stacks.math.columbia.edu/tag/03G0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- The property of an algebraic space over `X` that its structure morphism to `X` is
@@ -369,3 +371,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

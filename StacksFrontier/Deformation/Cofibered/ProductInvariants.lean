@@ -69,11 +69,12 @@ field requires.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁ u₂ v₂ u₃ v₃
 
@@ -135,9 +136,9 @@ def cofiberedProductFiberIso (W₁ W₂ : (cofiberedProduct 𝓕 𝓖).p.Fiber A
       (fiberFunctor (cofiberedProductSnd 𝓕 𝓖) A).obj W₂) : W₁ ≅ W₂ where
   hom := cofiberedProductFiberHom W₁ W₂ a.hom b.hom
   inv := cofiberedProductFiberHom W₂ W₁ a.inv b.inv
-  hom_inv_id := Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext'
+  hom_inv_id := Functor.Fiber.hom_ext (CategoryTheory.TwoFibreProductOver.Hom.ext'
     (by exact congrArg Subtype.val a.hom_inv_id) (by exact congrArg Subtype.val b.hom_inv_id))
-  inv_hom_id := Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext'
+  inv_hom_id := Functor.Fiber.hom_ext (CategoryTheory.TwoFibreProductOver.Hom.ext'
     (by exact congrArg Subtype.val a.inv_hom_id) (by exact congrArg Subtype.val b.inv_hom_id))
 
 end Fiber
@@ -345,7 +346,7 @@ theorem bijective_cofiberedProductInfPair :
     (cofiberedProductFst 𝓕 𝓖).toFunctor (cofiberedProductSnd 𝓕 𝓖).toFunctor
     (cofiberedProductFst 𝓕 𝓖).w (cofiberedProductSnd 𝓕 𝓖).w hP.satisfiesRS
     h𝓕.satisfiesRS h𝓖.satisfiesRS PW QF QG
-    (fun _ _ h₁ h₂ => TwoFibreProductOver.Hom.ext' h₁ h₂), ?_⟩
+    (fun _ _ h₁ h₂ => CategoryTheory.TwoFibreProductOver.Hom.ext' h₁ h₂), ?_⟩
   rintro ⟨s, t⟩
   obtain ⟨H₁, hH₁, -, hconj₁⟩ := inducedInfinitesimalLinearMapOfEq_spec_iso
     (cofiberedProductFst 𝓕 𝓖).toFunctor (cofiberedProductFst 𝓕 𝓖).w hP.satisfiesRS
@@ -491,3 +492,4 @@ end Infinitesimal
 end Deformation
 
 end
+end Stacks

@@ -79,34 +79,36 @@ does need it, since Tag 02NW is a statement about a generic point of an irreduci
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 /-! ### Two generalities about restriction to an open of the target -/
 
 /-- A property local at the target which holds after restriction to an open of the target holds
 after restriction to any smaller open. -/
-theorem morphismRestrict_of_le (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {V Ω : Y.Opens} (hle : V ≤ Ω) (h : P (f ∣_ Ω)) :
+theorem morphismRestrict_of_le (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {V Ω : Y.Opens} (hle : V ≤ Ω) (h : P (f ∣_ Ω)) :
     P (f ∣_ V) :=
   (P.arrow_mk_iso_iff (Stacks.RestrictIso.morphismRestrictRestrictLE f hle)).mp
-    (IsZariskiLocalAtTarget.restrict h _)
+    (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict h _)
 
 /-- Transport of a property of a base-changed morphism along an equality of the morphism being
 base changed along. -/
-theorem pullback_snd_congr (P : MorphismProperty Scheme.{u}) {A B C : Scheme.{u}} (g : A ⟶ C)
+theorem pullback_snd_congr (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {A B C : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C)
     {q q' : B ⟶ C} (h : q = q') (hq : P (pullback.snd g q)) : P (pullback.snd g q') := by
   subst h
   exact hq
 
 /-- The intersection of an open set with the complement of an open set is locally closed. -/
-theorem isLocallyClosed_inter_compl {X : Scheme.{u}} (A B : X.Opens) :
+theorem isLocallyClosed_inter_compl {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Opens) :
     IsLocallyClosed ((A : Set X) ∩ (B : Set X)ᶜ) :=
   ⟨(A : Set X), (B : Set X)ᶜ, A.isOpen, B.isOpen.isClosed_compl, rfl⟩
 
@@ -125,18 +127,18 @@ part by
 factors through it. The canonical morphisms to `X` are monomorphisms, so the two factorizations
 are mutually inverse and the comparison morphism is an isomorphism followed by an open
 immersion. -/
-theorem isOpenImmersion_reducedInducedComparison_of_eq_inter {X : Scheme.{u}} (Z₀ Z₁ : Set X)
+theorem isOpenImmersion_reducedInducedComparison_of_eq_inter {X : AlgebraicGeometry.Scheme.{u}} (Z₀ Z₁ : Set X)
     (hZ₀ : IsLocallyClosed Z₀) (hZ₁ : IsLocallyClosed Z₁) (O : X.Opens)
     (hZ₁eq : Z₁ = Z₀ ∩ (O : Set X)) (hsub : Z₁ ⊆ Z₀) :
-    IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub) := by
+    AlgebraicGeometry.IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub) := by
   have hrangeP : Set.range ((reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).ι ≫
       reducedInducedInclusion Z₀ hZ₀) ⊆ Z₁ := by
     rintro y ⟨x, rfl⟩
-    rw [hZ₁eq, Scheme.Hom.comp_apply]
+    rw [hZ₁eq, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ⟨(range_inclusion Z₀ hZ₀).le ⟨_, rfl⟩, x.property⟩
   have hrangec : Set.range (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub) ⊆
       Set.range (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).ι := by
-    rw [range_reducedInducedComparison, Scheme.Opens.range_ι]
+    rw [range_reducedInducedComparison, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact fun y hy ↦ (hZ₁eq ▸ hy : reducedInducedInclusion Z₀ hZ₀ y ∈ Z₀ ∩ (O : Set X)).2
   let a : (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).toScheme ⟶ reducedInducedScheme Z₁ hZ₁ :=
     reducedInducedLift Z₁ hZ₁ _ hrangeP
@@ -144,10 +146,10 @@ theorem isOpenImmersion_reducedInducedComparison_of_eq_inter {X : Scheme.{u}} (Z
       (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).ι ≫ reducedInducedInclusion Z₀ hZ₀ :=
     reducedInducedLift_inclusion Z₁ hZ₁ _ hrangeP
   let b : reducedInducedScheme Z₁ hZ₁ ⟶ (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).toScheme :=
-    IsOpenImmersion.lift _ _ hrangec
+    AlgebraicGeometry.IsOpenImmersion.lift _ _ hrangec
   have hb : b ≫ (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O).ι =
       reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub :=
-    IsOpenImmersion.lift_fac _ _ hrangec
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrangec
   have hci : reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub ≫ reducedInducedInclusion Z₀ hZ₀ =
       reducedInducedInclusion Z₁ hZ₁ :=
     reducedInducedComparison_inclusion Z₁ Z₀ hZ₁ hZ₀ hsub
@@ -185,14 +187,14 @@ theorem isOpenImmersion_reducedInducedComparison_of_eq_inter {X : Scheme.{u}} (Z
 /-- A property local at the target that holds for a morphism to the reduced induced scheme on `Z₀`
 restricted over an open containing the image of the comparison morphism holds for its base change
 along the comparison morphism. -/
-theorem pullback_snd_reducedInducedComparison_of_le (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] {X : Scheme.{u}} (Z₀ Z₁ : Set X) (hZ₀ : IsLocallyClosed Z₀)
+theorem pullback_snd_reducedInducedComparison_of_le (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {X : AlgebraicGeometry.Scheme.{u}} (Z₀ Z₁ : Set X) (hZ₀ : IsLocallyClosed Z₀)
     (hZ₁ : IsLocallyClosed Z₁) (hsub : Z₁ ⊆ Z₀)
-    [IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub)] {E : Scheme.{u}}
+    [AlgebraicGeometry.IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub)] {E : AlgebraicGeometry.Scheme.{u}}
     (h : E ⟶ reducedInducedScheme Z₀ hZ₀) (Ω : (reducedInducedScheme Z₀ hZ₀).Opens)
     (hΩ : (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub).opensRange ≤ Ω) (hP : P (h ∣_ Ω)) :
     P (pullback.snd h (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub)) :=
-  (P.arrow_mk_iso_iff (morphismRestrictOpensRange h _)).mp
+  (P.arrow_mk_iso_iff (AlgebraicGeometry.morphismRestrictOpensRange h _)).mp
     (morphismRestrict_of_le P h hΩ hP)
 
 /-- A property local at the target that holds for the base change to the reduced induced scheme on
@@ -202,10 +204,10 @@ comparison morphism, holds for the base change of that morphism to the reduced i
 
 The base change to `Z₁` is the base change along the comparison morphism of the base change to
 `Z₀`, by `CategoryTheory.Limits.pullbackLeftPullbackSndIso`. -/
-theorem pullback_snd_reducedInducedInclusion_of_le (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] {X Y : Scheme.{u}} (g : Y ⟶ X) (Z₀ Z₁ : Set X)
+theorem pullback_snd_reducedInducedInclusion_of_le (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (Z₀ Z₁ : Set X)
     (hZ₀ : IsLocallyClosed Z₀) (hZ₁ : IsLocallyClosed Z₁) (hsub : Z₁ ⊆ Z₀)
-    [IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub)]
+    [AlgebraicGeometry.IsOpenImmersion (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub)]
     (Ω : (reducedInducedScheme Z₀ hZ₀).Opens)
     (hΩ : (reducedInducedComparison Z₁ Z₀ hZ₁ hZ₀ hsub).opensRange ≤ Ω)
     (hP : P (pullback.snd g (reducedInducedInclusion Z₀ hZ₀) ∣_ Ω)) :
@@ -227,7 +229,7 @@ closure of a point `ξ` is the preimage of an open of the ambient scheme through
 
 The canonical morphism is an embedding, so the open is the preimage of some ambient open; that
 ambient open meets the subset, hence meets the closure of `ξ`, hence contains `ξ`. -/
-theorem exists_isOpen_preimage_eq_of_subset_closure {X : Scheme.{u}} (Z₀ : Set X)
+theorem exists_isOpen_preimage_eq_of_subset_closure {X : AlgebraicGeometry.Scheme.{u}} (Z₀ : Set X)
     (hZ₀ : IsLocallyClosed Z₀) {ξ : X} (hclos : Z₀ ⊆ closure {ξ})
     (V : (reducedInducedScheme Z₀ hZ₀).Opens)
     (hV : (V : Set (reducedInducedScheme Z₀ hZ₀)).Nonempty) :
@@ -248,10 +250,10 @@ for `g` finite and `Z₀` a locally closed subset contained in the closure of on
 `ξ`, there is an open `O` of the ambient scheme through `ξ` over which the base change of `g` to
 the reduced induced scheme on `Z₀` is flat. -/
 theorem exists_isOpen_flat_morphismRestrict_pullback_snd_reducedInducedInclusion
-    {X Y : Scheme.{u}} (g : Y ⟶ X) [IsFinite g] (Z₀ : Set X) (hZ₀ : IsLocallyClosed Z₀) {ξ : X}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.IsFinite g] (Z₀ : Set X) (hZ₀ : IsLocallyClosed Z₀) {ξ : X}
     (hξ : ξ ∈ Z₀) (hclos : Z₀ ⊆ closure {ξ}) :
     ∃ O : X.Opens, ξ ∈ O ∧
-      Flat (pullback.snd g (reducedInducedInclusion Z₀ hZ₀) ∣_
+      AlgebraicGeometry.Flat (pullback.snd g (reducedInducedInclusion Z₀ hZ₀) ∣_
         (reducedInducedInclusion Z₀ hZ₀ ⁻¹ᵁ O)) := by
   have hne : Nonempty (reducedInducedScheme Z₀ hZ₀) := by
     obtain ⟨x, -⟩ := (range_inclusion Z₀ hZ₀).ge hξ
@@ -261,7 +263,7 @@ theorem exists_isOpen_flat_morphismRestrict_pullback_snd_reducedInducedInclusion
   obtain ⟨O, hξO, hOV⟩ :=
     exists_isOpen_preimage_eq_of_subset_closure Z₀ hZ₀ hclos V hVdense.nonempty
   refine ⟨O, hξO, ?_⟩
-  rw [hOV, ← Scheme.Hom.resLE_eq_morphismRestrict]
+  rw [hOV, ← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
   exact hVflat
 
 /-- **The affine chart can be shrunk around `ξ` until a finite morphism to the ambient scheme
@@ -275,11 +277,11 @@ scheme on `(W : Set T) ∩ (U₀ : Set T)ᶜ`; that open is the preimage of an a
 `ξ`, and an affine open `W'` of `T` through `ξ` inside it cuts the complement down to a piece
 whose reduced induced scheme sits inside the flat locus as an open subscheme, by
 `AlgebraicGeometry.isOpenImmersion_reducedInducedComparison_of_eq_inter`. -/
-theorem exists_isAffineOpen_flat_pullback_snd_reducedInducedInclusion {T Y : Scheme.{u}}
-    (g : Y ⟶ T) [IsFinite g] (U₀ W : T.Opens) (ξ : T) (hξW : ξ ∈ W) (hξU₀ : ξ ∉ U₀)
+theorem exists_isAffineOpen_flat_pullback_snd_reducedInducedInclusion {T Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ T) [AlgebraicGeometry.IsFinite g] (U₀ W : T.Opens) (ξ : T) (hξW : ξ ∈ W) (hξU₀ : ξ ∉ U₀)
     (hclos : (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ}) :
-    ∃ (W' : T.Opens) (_ : (W' : Set T) ⊆ (W : Set T)), ξ ∈ W' ∧ IsAffineOpen W' ∧
-      Flat (pullback.snd g (reducedInducedInclusion ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
+    ∃ (W' : T.Opens) (_ : (W' : Set T) ⊆ (W : Set T)), ξ ∈ W' ∧ AlgebraicGeometry.IsAffineOpen W' ∧
+      AlgebraicGeometry.Flat (pullback.snd g (reducedInducedInclusion ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
         (isLocallyClosed_inter_compl W' U₀))) := by
   obtain ⟨O, hξO, hflat⟩ := exists_isOpen_flat_morphismRestrict_pullback_snd_reducedInducedInclusion
     g ((W : Set T) ∩ (U₀ : Set T)ᶜ) (isLocallyClosed_inter_compl W U₀) ⟨hξW, hξU₀⟩ hclos
@@ -292,15 +294,15 @@ theorem exists_isAffineOpen_flat_pullback_snd_reducedInducedInclusion {T Y : Sch
   have hinter : (W' : Set T) ∩ (U₀ : Set T)ᶜ =
       ((W : Set T) ∩ (U₀ : Set T)ᶜ) ∩ (W' : Set T) :=
     Set.Subset.antisymm (fun y hy ↦ ⟨⟨hW'W hy.1, hy.2⟩, hy.1⟩) fun y hy ↦ ⟨hy.2, hy.1.2⟩
-  have hOI : IsOpenImmersion (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
+  have hOI : AlgebraicGeometry.IsOpenImmersion (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
       ((W : Set T) ∩ (U₀ : Set T)ᶜ) (isLocallyClosed_inter_compl W' U₀)
       (isLocallyClosed_inter_compl W U₀) hsub) :=
     isOpenImmersion_reducedInducedComparison_of_eq_inter _ _ (isLocallyClosed_inter_compl W U₀)
       (isLocallyClosed_inter_compl W' U₀) W' hinter hsub
-  have hzl : IsZariskiLocalAtTarget (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Flat)
+  have hzl : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Flat)
   refine ⟨W', hW'W, hξW', hW'aff, ?_⟩
-  refine pullback_snd_reducedInducedInclusion_of_le (@Flat) g _ _
+  refine pullback_snd_reducedInducedInclusion_of_le (@AlgebraicGeometry.Flat) g _ _
     (isLocallyClosed_inter_compl W U₀) (isLocallyClosed_inter_compl W' U₀) hsub _ ?_ hflat
   intro y hy
   have hmem : reducedInducedInclusion ((W : Set T) ∩ (U₀ : Set T)ᶜ)
@@ -318,10 +320,10 @@ of a generic point of an irreducible component of its target.
 The fibre over such a point is finite because the morphism is étale and quasi-compact,
 `AlgebraicGeometry.finite_preimage_singleton_of_etale_of_quasiCompact`, and Tag 02NW turns a
 finite fibre over a generic point into finiteness over an affine neighbourhood. -/
-theorem exists_isAffineOpen_isFinite_morphismRestrict_of_etale {E S : Scheme.{u}} (h : E ⟶ S)
-    [Etale h] [QuasiCompact h] [QuasiSeparated h] (η : S) (hη : η ∈ genericPoints S) :
-    ∃ V : S.Opens, η ∈ V ∧ IsAffineOpen V ∧ IsFinite (h ∣_ V) := by
-  have : LocallyOfFiniteType h := inferInstance
+theorem exists_isAffineOpen_isFinite_morphismRestrict_of_etale {E S : AlgebraicGeometry.Scheme.{u}} (h : E ⟶ S)
+    [AlgebraicGeometry.Etale h] [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h] (η : S) (hη : η ∈ genericPoints S) :
+    ∃ V : S.Opens, η ∈ V ∧ AlgebraicGeometry.IsAffineOpen V ∧ AlgebraicGeometry.IsFinite (h ∣_ V) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType h := inferInstance
   obtain ⟨V, hηV, hfin⟩ :=
     (finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict h η hη).mp
       (finite_preimage_singleton_of_etale_of_quasiCompact h η)
@@ -338,15 +340,15 @@ is irreducible and `h` is finite over an affine open neighbourhood of its generi
 `AlgebraicGeometry.exists_isAffineOpen_isFinite_morphismRestrict_of_etale`; that neighbourhood is
 the preimage of an ambient open through `ξ`, and an affine open `W'` of `T` through `ξ` inside it
 cuts the complement down to a piece sitting inside it as an open subscheme. -/
-theorem exists_isAffineOpen_isFinite_pullback_snd_reducedInducedComparison {T : Scheme.{u}}
+theorem exists_isAffineOpen_isFinite_pullback_snd_reducedInducedComparison {T : AlgebraicGeometry.Scheme.{u}}
     (U₀ W : T.Opens) (ξ : T) (hξW : ξ ∈ W)
     (hirr : IsIrreducible ((W : Set T) ∩ (U₀ : Set T)ᶜ))
-    (hclos : (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ}) {E : Scheme.{u}}
+    (hclos : (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ}) {E : AlgebraicGeometry.Scheme.{u}}
     (h : E ⟶ reducedInducedScheme ((W : Set T) ∩ (U₀ : Set T)ᶜ)
       (isLocallyClosed_inter_compl W U₀))
-    [Etale h] [QuasiCompact h] [QuasiSeparated h] :
-    ∃ (W' : T.Opens) (hW'W : (W' : Set T) ⊆ (W : Set T)), ξ ∈ W' ∧ IsAffineOpen W' ∧
-      IsFinite (pullback.snd h (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
+    [AlgebraicGeometry.Etale h] [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h] :
+    ∃ (W' : T.Opens) (hW'W : (W' : Set T) ⊆ (W : Set T)), ξ ∈ W' ∧ AlgebraicGeometry.IsAffineOpen W' ∧
+      AlgebraicGeometry.IsFinite (pullback.snd h (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
         ((W : Set T) ∩ (U₀ : Set T)ᶜ) (isLocallyClosed_inter_compl W' U₀)
         (isLocallyClosed_inter_compl W U₀) (Set.inter_subset_inter_left _ hW'W))) := by
   have hirrsp : IrreducibleSpace (reducedInducedScheme ((W : Set T) ∩ (U₀ : Set T)ᶜ)
@@ -370,20 +372,20 @@ theorem exists_isAffineOpen_isFinite_pullback_snd_reducedInducedComparison {T : 
   have hinter : (W' : Set T) ∩ (U₀ : Set T)ᶜ =
       ((W : Set T) ∩ (U₀ : Set T)ᶜ) ∩ (W' : Set T) :=
     Set.Subset.antisymm (fun y hy ↦ ⟨⟨hW'W hy.1, hy.2⟩, hy.1⟩) fun y hy ↦ ⟨hy.2, hy.1.2⟩
-  have hOI : IsOpenImmersion (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
+  have hOI : AlgebraicGeometry.IsOpenImmersion (reducedInducedComparison ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
       ((W : Set T) ∩ (U₀ : Set T)ᶜ) (isLocallyClosed_inter_compl W' U₀)
       (isLocallyClosed_inter_compl W U₀) hsub) :=
     isOpenImmersion_reducedInducedComparison_of_eq_inter _ _ (isLocallyClosed_inter_compl W U₀)
       (isLocallyClosed_inter_compl W' U₀) W' hinter hsub
-  have hzl : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) := by
-    have hint : IsZariskiLocalAtTarget (@IsIntegralHom : MorphismProperty Scheme.{u}) :=
-      @HasAffineProperty.instIsZariskiLocalAtTarget _ _ IsIntegralHom.hasAffineProperty
-    have hft : IsZariskiLocalAtTarget (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
-    rw [IsFinite.eq_inf]
-    exact @MorphismProperty.IsLocalAtTarget.inf _ _ Scheme.zariskiPrecoverage _ _ hint hft
+  have hzl : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
+    have hint : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsIntegralHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.IsIntegralHom.hasAffineProperty
+    have hft : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
+    rw [AlgebraicGeometry.IsFinite.eq_inf]
+    exact @MorphismProperty.IsLocalAtTarget.inf _ _ AlgebraicGeometry.Scheme.zariskiPrecoverage _ _ hint hft
   refine ⟨W', hW'W, hξW', hW'aff, ?_⟩
-  refine pullback_snd_reducedInducedComparison_of_le (@IsFinite) _ _
+  refine pullback_snd_reducedInducedComparison_of_le (@AlgebraicGeometry.IsFinite) _ _
     (isLocallyClosed_inter_compl W U₀) (isLocallyClosed_inter_compl W' U₀) hsub h V ?_ hVfin
   rw [← hOV]
   intro y hy
@@ -397,3 +399,4 @@ theorem exists_isAffineOpen_isFinite_pullback_snd_reducedInducedComparison {T : 
 end AlgebraicGeometry
 
 end
+end Stacks

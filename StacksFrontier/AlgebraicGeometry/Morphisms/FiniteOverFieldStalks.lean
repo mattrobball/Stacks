@@ -104,7 +104,7 @@ variable (k : Type u) [Field k] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k))
 /-- The ring of global sections of a scheme finite over a field is a finite module over that
 field: the morphism being finite and the target affine, the map on global sections is finite,
 and the isomorphism `k ≅ Γ(Spec(k), 𝒪)` is surjective. -/
-theorem finite_globalSections_of_isFinite_over_field [IsFinite g] :
+theorem _root_.Stacks.AlgebraicGeometry.finite_globalSections_of_isFinite_over_field [IsFinite g] :
     letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.Finite k Γ(Y, ⊤) := by
   let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
@@ -114,23 +114,23 @@ theorem finite_globalSections_of_isFinite_over_field [IsFinite g] :
   exact RingHom.Finite.comp htop hΓ
 
 /-- The ring of global sections of a scheme finite over a field is an Artinian ring. -/
-theorem isArtinianRing_globalSections_of_isFinite_over_field [IsFinite g] :
+theorem _root_.Stacks.AlgebraicGeometry.isArtinianRing_globalSections_of_isFinite_over_field [IsFinite g] :
     IsArtinianRing Γ(Y, ⊤) :=
   let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
-  have : Module.Finite k Γ(Y, ⊤) := finite_globalSections_of_isFinite_over_field k g
+  have : Module.Finite k Γ(Y, ⊤) := Stacks.AlgebraicGeometry.finite_globalSections_of_isFinite_over_field k g
   IsArtinianRing.of_finite k _
 
 /-- A scheme finite over a field has finitely many points: it is the spectrum of an Artinian
 ring. -/
-theorem finite_of_isFinite_over_field [IsFinite g] : Finite Y := by
+theorem _root_.Stacks.AlgebraicGeometry.finite_of_isFinite_over_field [IsFinite g] : Finite Y := by
   have : IsAffine Y := isAffine_of_isAffineHom g
-  have := isArtinianRing_globalSections_of_isFinite_over_field k g
+  have := Stacks.AlgebraicGeometry.isArtinianRing_globalSections_of_isFinite_over_field k g
   exact Finite.of_equiv (PrimeSpectrum Γ(Y, ⊤)) (Scheme.homeoOfIso Y.isoSpec.symm).toEquiv
 
 /-- A stalk of a scheme finite over a field is a finite module over that field: it is a
 localization of the ring of global sections, which is Artinian, so the localization map is
 surjective. -/
-theorem finite_stalk_of_isFinite_over_field [IsFinite g] (y : Y) :
+theorem _root_.Stacks.AlgebraicGeometry.finite_stalk_of_isFinite_over_field [IsFinite g] (y : Y) :
     letI : Algebra k (Y.presheaf.stalk y) :=
       ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
         ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
@@ -140,8 +140,8 @@ theorem finite_stalk_of_isFinite_over_field [IsFinite g] (y : Y) :
     ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
   have : IsAffine Y := isAffine_of_isAffineHom g
-  have : Module.Finite k Γ(Y, ⊤) := finite_globalSections_of_isFinite_over_field k g
-  have := isArtinianRing_globalSections_of_isFinite_over_field k g
+  have : Module.Finite k Γ(Y, ⊤) := Stacks.AlgebraicGeometry.finite_globalSections_of_isFinite_over_field k g
+  have := Stacks.AlgebraicGeometry.isArtinianRing_globalSections_of_isFinite_over_field k g
   let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk y) := (Y.presheaf.germ ⊤ y (by simp)).hom.toAlgebra
   have : IsScalarTower k Γ(Y, ⊤) (Y.presheaf.stalk y) := IsScalarTower.of_algebraMap_eq' rfl
   let q := (isAffineOpen_top Y).primeIdealOf ⟨y, by simp⟩
@@ -154,7 +154,7 @@ theorem finite_stalk_of_isFinite_over_field [IsFinite g] (y : Y) :
 /-- **The ring of global sections of a scheme finite over a field is the product of its
 stalks**, read as an equality of dimensions: an Artinian ring is the product of its
 localizations at its maximal ideals, and those localizations are the stalks. -/
-private theorem finrank_globalSections_eq_sum_finrank_stalk [IsAffine Y] [IsFinite g]
+private theorem _root_.Stacks.AlgebraicGeometry.finrank_globalSections_eq_sum_finrank_stalk [IsAffine Y] [IsFinite g]
     [Fintype (MaximalSpectrum Γ(Y, ⊤))] :
     letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Y, ⊤) =
@@ -164,8 +164,8 @@ private theorem finrank_globalSections_eq_sum_finrank_stalk [IsAffine Y] [IsFini
             ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
         Module.finrank k (Y.presheaf.stalk ((isAffineOpen_top Y).fromSpec m.toPrimeSpectrum)) := by
   let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
-  have : Module.Finite k Γ(Y, ⊤) := finite_globalSections_of_isFinite_over_field k g
-  have := isArtinianRing_globalSections_of_isFinite_over_field k g
+  have : Module.Finite k Γ(Y, ⊤) := Stacks.AlgebraicGeometry.finite_globalSections_of_isFinite_over_field k g
+  have := Stacks.AlgebraicGeometry.isArtinianRing_globalSections_of_isFinite_over_field k g
   let A := Γ(Y, ⊤)
   let x (m : MaximalSpectrum A) := (isAffineOpen_top Y).fromSpec m.toPrimeSpectrum
   let R (m : MaximalSpectrum A) : Type u := Y.presheaf.stalk (x m)
@@ -179,9 +179,9 @@ private theorem finrank_globalSections_eq_sum_finrank_stalk [IsAffine Y] [IsFini
     (isAffineOpen_top Y).isLocalization_stalk' m.toPrimeSpectrum (by simp)
   let e : A ≃ₐ[A] (∀ m : MaximalSpectrum A, R m) :=
     AlgEquiv.ofBijective (Algebra.ofId A (∀ m : MaximalSpectrum A, R m))
-      (MaximalSpectrum.algebraMap_pi_bijective A R)
+      (Stacks.MaximalSpectrum.algebraMap_pi_bijective A R)
   have : ∀ m : MaximalSpectrum A, Module.Finite k (R m) := fun m ↦
-    finite_stalk_of_isFinite_over_field k g (x m)
+    Stacks.AlgebraicGeometry.finite_stalk_of_isFinite_over_field k g (x m)
   change Module.finrank k A = ∑ m : MaximalSpectrum A, Module.finrank k (R m)
   calc Module.finrank k A = Module.finrank k (∀ m : MaximalSpectrum A, R m) :=
         (e.toLinearEquiv.restrictScalars k).finrank_eq
@@ -191,7 +191,7 @@ private theorem finrank_globalSections_eq_sum_finrank_stalk [IsAffine Y] [IsFini
 the dimensions of its stalks.** This is
 `AlgebraicGeometry.finrank_globalSections_eq_sum_finrank_stalk` reindexed along the bijection
 between the maximal ideals of the ring of global sections and the points of the space. -/
-theorem finrank_globalSections_eq_finsum_finrank_stalk [IsFinite g] :
+theorem _root_.Stacks.AlgebraicGeometry.finrank_globalSections_eq_finsum_finrank_stalk [IsFinite g] :
     letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Y, ⊤) =
       ∑ᶠ y : Y,
@@ -202,8 +202,8 @@ theorem finrank_globalSections_eq_finsum_finrank_stalk [IsFinite g] :
   classical
   have : IsAffine Y := isAffine_of_isAffineHom g
   let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
-  have : Module.Finite k Γ(Y, ⊤) := finite_globalSections_of_isFinite_over_field k g
-  have := isArtinianRing_globalSections_of_isFinite_over_field k g
+  have : Module.Finite k Γ(Y, ⊤) := Stacks.AlgebraicGeometry.finite_globalSections_of_isFinite_over_field k g
+  have := Stacks.AlgebraicGeometry.isArtinianRing_globalSections_of_isFinite_over_field k g
   let : Fintype (MaximalSpectrum Γ(Y, ⊤)) := Fintype.ofFinite _
   have hb : Function.Bijective ((isAffineOpen_top Y).fromSpec) := by
     rw [IsAffineOpen.fromSpec_top]
@@ -211,7 +211,7 @@ theorem finrank_globalSections_eq_finsum_finrank_stalk [IsFinite g] :
   let e : MaximalSpectrum Γ(Y, ⊤) ≃ Y := Equiv.ofBijective
     (fun m ↦ (isAffineOpen_top Y).fromSpec m.toPrimeSpectrum)
     (hb.comp IsArtinianRing.primeSpectrumEquivMaximalSpectrum.symm.bijective)
-  rw [finrank_globalSections_eq_sum_finrank_stalk k g, ← finsum_comp_equiv e,
+  rw [Stacks.AlgebraicGeometry.finrank_globalSections_eq_sum_finrank_stalk k g, ← finsum_comp_equiv e,
     finsum_eq_sum_of_fintype]
   rfl
 
@@ -219,7 +219,7 @@ theorem finrank_globalSections_eq_finsum_finrank_stalk [IsFinite g] :
 the degree of the residue field there.** This is
 `Stacks.RingTheory.finrank_eq_length_mul_finrank_residueField` at the stalk, which is a local
 ring finite over the field. -/
-theorem finrank_stalk_eq_length_mul_finrank_residueField [IsFinite g] (y : Y) :
+theorem _root_.Stacks.AlgebraicGeometry.finrank_stalk_eq_length_mul_finrank_residueField [IsFinite g] (y : Y) :
     letI : Algebra k (Y.presheaf.stalk y) :=
       ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
         ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
@@ -229,7 +229,7 @@ theorem finrank_stalk_eq_length_mul_finrank_residueField [IsFinite g] (y : Y) :
   let : Algebra k (Y.presheaf.stalk y) :=
     ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
-  have : Module.Finite k (Y.presheaf.stalk y) := finite_stalk_of_isFinite_over_field k g y
+  have : Module.Finite k (Y.presheaf.stalk y) := Stacks.AlgebraicGeometry.finite_stalk_of_isFinite_over_field k g y
   Stacks.RingTheory.finrank_eq_length_mul_finrank_residueField k (Y.presheaf.stalk y)
 
 end AlgebraicGeometry

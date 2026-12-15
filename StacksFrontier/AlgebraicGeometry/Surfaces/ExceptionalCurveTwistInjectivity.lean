@@ -92,7 +92,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open TopologicalSpace Opposite
 open Stacks.Divisors
 open Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover (DegreeOneCover twistMultiplicationIso)
-open RingedSpaceModuleAdjunction (modulePullback modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback modulePushforward)
 open Stacks.SheafOfModules (sheafTensorMonoidal sheafTensorSymmetric)
 
 universe u
@@ -120,7 +120,7 @@ noncomputable local instance schemeModulesSymmetric (X : Scheme.{u}) :
 δ-functor. This is the dual of `Stacks.AmpleCohomologicalCriterion.epi_map_g_of_isZero`, read off
 `exact_δ₂`: the connecting morphism leaves a zero object, hence is zero. -/
 theorem mono_map_f_of_isZero {A B : Type*} [Category A] [Category B] [Abelian A] [Abelian B]
-    (F : DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
+    (F : CategoryTheory.DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
     (h : IsZero ((F.functor n).obj S.X₃)) : Mono ((F.functor (n + 1)).map S.f) :=
   (ShortComplex.exact_iff_mono _ (h.eq_of_src _ 0)).1 (F.exact_δ₂ hS n)
 
@@ -132,10 +132,10 @@ of `𝒪_X`-modules. Degree zero of the long exact sequence is identified with g
 theorem mono_rightDerived_one_map_f
     {S : ShortComplex (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)))} (hS : S.ShortExact)
-    (h : IsZero ((moduleGlobalSections X).obj S.X₃)) :
-    Mono (((moduleGlobalSections X).rightDerived 1).map S.f) :=
+    (h : IsZero ((AlgebraicGeometry.moduleGlobalSections X).obj S.X₃)) :
+    Mono (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).map S.f) :=
   mono_map_f_of_isZero (Stacks.AmpleCohomologicalCriterion.sectionsDeltaFunctor X ⊤) hS 0
-    (h.of_iso ((Functor.rightDerivedZeroIsoSelf (moduleGlobalSections X)).app S.X₃))
+    (h.of_iso ((Functor.rightDerivedZeroIsoSelf (AlgebraicGeometry.moduleGlobalSections X)).app S.X₃))
 
 /-- Tensoring on the left by `𝓜` lands on the monoidal tensor product: the two spellings of
 `𝓜 ⊗ ℱ` are the same object. -/
@@ -156,11 +156,11 @@ theorem mono_rightDerived_one_map_map_tensorLeft (M : _root_.SheafOfModules.{u}
       (structureSheafRing X.toRingedSpace).property M]
     (S : ShortComplex (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)))) (hS : S.ShortExact)
-    (h : IsZero ((moduleGlobalSections X).obj
+    (h : IsZero ((AlgebraicGeometry.moduleGlobalSections X).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj M).obj S.X₃))) :
     letI : ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj M).Additive :=
       Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive X.sheaf M
-    Mono (((moduleGlobalSections X).rightDerived 1).map
+    Mono (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).map
       ((S.map ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj M)).f)) := by
   let : ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj M).Additive :=
     Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive X.sheaf M
@@ -319,26 +319,26 @@ projective line.** The module is `i_*(i^*𝓜)` by the projection formula, its s
 sections of `i^*𝓜` on `E`, and along `e` those are the sections of `𝒪(d)` on `𝐏¹`, which vanish
 for `d < 0`. -/
 theorem isZero_sections_tensorPushforwardUnit (E : X.IdealSheafData) (k : Type u) [Field k]
-    (e : projectiveLineProj k ≅ E.subscheme)
+    (e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme)
     (M : _root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf))) {d : ℤ} (hd : d < 0)
     (hiso : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj M) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) d) :
-    IsZero ((moduleGlobalSections X).obj
+    IsZero ((AlgebraicGeometry.moduleGlobalSections X).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj M).obj
         ((modulePushforward E.subschemeι.toLRSHom.toShHom).obj
           (𝟙_ (_root_.SheafOfModules.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (E.subscheme).sheaf))))))) := by
-  change IsZero ((moduleGlobalSections X).obj
+  change IsZero ((AlgebraicGeometry.moduleGlobalSections X).obj
     (MonoidalCategory.tensorObj (C := _root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) M
       ((modulePushforward E.subschemeι.toLRSHom.toShHom).obj
       (𝟙_ (_root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf E.subscheme.sheaf))))))
   refine IsZero.of_iso ?_
-    ((moduleGlobalSections X).mapIso (tensorPushforwardUnitIso E.subschemeι M))
+    ((AlgebraicGeometry.moduleGlobalSections X).mapIso (tensorPushforwardUnitIso E.subschemeι M))
   refine IsZero.of_iso ?_ ((Stacks.Cohomology.AffineBase.pushforwardSectionsIso
     E.subschemeι).app ((modulePullback E.subschemeι.toLRSHom.toShHom).obj M))
   refine isZero_restrictScalars _ ?_
@@ -346,10 +346,10 @@ theorem isZero_sections_tensorPushforwardUnit (E : X.IdealSheafData) (k : Type u
     ((modulePullback E.subschemeι.toLRSHom.toShHom).obj M))
   refine isZero_restrictScalars _ ?_
   refine IsZero.of_iso ?_
-    ((Stacks.Cohomology.sectionsFunctor (projectiveLineProj k) ⊤).mapIso hiso)
+    ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.projectiveLineProj k) ⊤).mapIso hiso)
   exact IsZero.of_iso (Stacks.ProjectiveSpace.Cohomology.isZero_lineCohomology_zero_of_neg k hd)
     ((Functor.rightDerivedZeroIsoSelf
-      (Stacks.Cohomology.sectionsFunctor (projectiveLineProj k) ⊤)).app _).symm
+      (Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.projectiveLineProj k) ⊤)).app _).symm
 
 /-! ### The twist of an exceptional curve -/
 
@@ -368,11 +368,11 @@ clause of [Stacks, Tag 0B3P] identifies `i^*𝒪_X(E)` with the normal sheaf of 
 being an exceptional curve of the first kind says exactly that the normal sheaf pulls back to
 `𝒪(-1)` along `e`. -/
 def pullbackInvertibleSheafIso (E : X.IdealSheafData) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ E.subscheme}
-    (hE : E.IsExceptionalCurveOfFirstKind k e) :
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind E k e)) :
     (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj (invertibleSheaf' E)) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (-1) :=
   haveI := hE.isEffectiveCartierDivisor
   (modulePullback e.hom.toLRSHom.toShHom).mapIso
@@ -383,18 +383,18 @@ def pullbackInvertibleSheafIso (E : X.IdealSheafData) (k : Type u) [Field k]
 tensor product unconditionally ([Stacks, Tag 01CD]), and the two twists multiply by
 [Stacks, Tag 01MT]. -/
 def pullbackTwistIso (E : X.IdealSheafData) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ E.subscheme} (hE : E.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind E k e))
     (L : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf))) {n : ℤ}
     (hdeg : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj L) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) n) :
     (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj
           (MonoidalCategory.tensorObj (C := _root_.SheafOfModules.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)))
             L (invertibleSheaf' E))) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (n + -1) :=
   (modulePullback e.hom.toLRSHom.toShHom).mapIso
       ((Stacks.RingedSpace.comparisonBifunctorIso
@@ -404,7 +404,7 @@ def pullbackTwistIso (E : X.IdealSheafData) (k : Type u) [Field k]
         (modulePullback E.subschemeι.toLRSHom.toShHom).obj (invertibleSheaf' E)) ≪≫
     MonoidalCategory.tensorIso
       (C := _root_.SheafOfModules.{u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf ((projectiveLineProj k)).sheaf)))
+        ((Stacks.SheafOfModules.Tensor.ringSheaf ((AlgebraicGeometry.projectiveLineProj k)).sheaf)))
       hdeg (pullbackInvertibleSheafIso E k hE) ≪≫
     twistMultiplicationIso (MvPolynomial.homogeneousSubmodule (Fin 2) k)
       (degreeOneCover_homogeneousSubmodule k 1) n (-1)
@@ -420,17 +420,17 @@ The map is `Stacks.Divisors.tensorCanonicalSection`, the canonical map `ℒ ⟶ 
 multiplication by `1_E`, and not merely some isomorphic copy of it. -/
 @[stacks 0C2J "assertion (2): injectivity on H^1 when the degree is non-positive"]
 theorem mono_rightDerived_one_map_tensorCanonicalSection (E : X.IdealSheafData) (k : Type u)
-    [Field k] {e : projectiveLineProj k ≅ E.subscheme}
-    (hE : E.IsExceptionalCurveOfFirstKind k e)
+    [Field k] {e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind E k e))
     (L : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)))
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
     {n : ℤ} (hn : n ≤ 0)
     (hdeg : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj L) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) n) :
-    Mono (((moduleGlobalSections X).rightDerived 1).map (tensorCanonicalSection E L)) := by
+    Mono (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).map (tensorCanonicalSection E L)) := by
   have _hcartier := hE.isEffectiveCartierDivisor
   have hMinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
@@ -472,8 +472,8 @@ theorem mono_rightDerived_one_map_tensorCanonicalSection (E : X.IdealSheafData) 
       (twistedIdealIso_hom_comp_tensorCanonicalSection E L)
   rw [hfac]
   exact mono_map_comp_of_isIso _ _ _ _
-    (((moduleGlobalSections X).rightDerived 1).mapIso (twistedIdealIso E L)).isIso_inv hmono
-    (((moduleGlobalSections X).rightDerived 1).mapIso (MonoidalCategoryStruct.rightUnitor
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso (twistedIdealIso E L)).isIso_inv hmono
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso (MonoidalCategoryStruct.rightUnitor
       (C := _root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) _)).isIso_hom
 

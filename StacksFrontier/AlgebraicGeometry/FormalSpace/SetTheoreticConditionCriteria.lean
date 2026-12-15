@@ -54,15 +54,17 @@ map from a represented sheaf.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The set-theoretic condition of Stacks 0AIS provides a surjection onto the sheaf from the
 sheaf represented by an object of the site. -/
@@ -116,13 +118,13 @@ theorem satisfiesSetTheoreticCondition_of_epi_of_relativelyRepresentable_diag
     {X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} {U : BigFppfOver B S hS}
     (t : letI : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
       (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X) [Epi t]
-    (hdiag : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hdiag : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (diag X)) :
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let G := Sheaf.sheafifiedYoneda J
-  let eG : G ≅ J.uliftYoneda.{u + 1} := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let eG : G ≅ J.uliftYoneda.{u + 1} := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   let : PreservesLimitsOfShape (Discrete WalkingPair)
       (J.uliftYoneda.{u + 1} ⋙ sheafToPresheaf J (Type (u + 1))) :=
     preservesLimitsOfShape_of_natIso J.uliftYonedaCompSheafToPresheaf.{u + 1}.symm
@@ -156,7 +158,7 @@ theorem satisfiesSetTheoreticCondition_of_jointlyEpi_of_relativelyRepresentable_
       (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (U i) ⟶ X)
     (hf : ∀ ⦃Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))⦄ (g g' : X ⟶ Z),
       (∀ i, f i ≫ g = f i ≫ g') → g = g')
-    (hdiag : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hdiag : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (diag X)) :
     SatisfiesSetTheoreticCondition B S hS X := by
   obtain ⟨t, ht, -⟩ := exists_epi_uliftYoneda_sigmaObj B S hS U f hf
@@ -165,3 +167,4 @@ theorem satisfiesSetTheoreticCondition_of_jointlyEpi_of_relativelyRepresentable_
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

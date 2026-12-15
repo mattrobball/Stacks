@@ -24,15 +24,17 @@ space of finite presentation over `X` inherits the charts on which the cover is 
 * `AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor_eq_range_of_isClosedImmersion`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -52,13 +54,13 @@ theorem preimage_le_range_diagonal_of_mono_pullback_snd
   rw [range_pointsMap_preimage_ι, range_pointsMap_ι_range]
   intro β hβ
   obtain ⟨y, hy⟩ := hCf hβ
-  let ρ : pullback g g ⟶ P := pullback.fst g g ≫ g
+  let ρ : Limits.pullback g g ⟶ P := pullback.fst g g ≫ g
   obtain ⟨β', hβ', -⟩ := exists_points_of_isPullback B S hS (IsPullback.of_hasPullback ρ f) β y
     hy.symm
-  let m₁ : pullback ρ f ⟶ pullback g f :=
+  let m₁ : Limits.pullback ρ f ⟶ Limits.pullback g f :=
     pullback.lift (pullback.fst ρ f ≫ pullback.fst g g) (pullback.snd ρ f)
       (by rw [Category.assoc, ← pullback.condition])
-  let m₂ : pullback ρ f ⟶ pullback g f :=
+  let m₂ : Limits.pullback ρ f ⟶ Limits.pullback g f :=
     pullback.lift (pullback.fst ρ f ≫ pullback.snd g g) (pullback.snd ρ f)
       (by rw [Category.assoc, ← pullback.condition, ← pullback.condition])
   have hm : m₁ = m₂ := by
@@ -87,3 +89,4 @@ theorem schemeTheoreticImageSubfunctor_eq_range_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,6 +40,7 @@ latter.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -47,10 +48,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite local freeness only depends on the isomorphism class of a sheaf of modules: the
 local free presentations are transported along the isomorphism, keeping their index types. -/
-theorem SheafOfModules.IsFiniteLocallyFree.of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+theorem SheafOfModules.IsFiniteLocallyFree.of_iso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     [h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} N := by
   obtain ⟨q, hfree, hfin⟩ := h.exists_isFiniteLocallyFreeData
@@ -77,18 +79,18 @@ theorem SheafOfModules.IsFiniteLocallyFree.of_iso {X : Scheme.{u}} {M N : X.Modu
 
 /-- An isomorphism of the restriction of a sheaf of modules to an open with a free sheaf on a
 finite index type gives a finite free presentation of the sheaf over that open. -/
-private theorem exists_generatingSections_of_restrict_iso {X : Scheme.{u}} (M : X.Modules)
+private theorem exists_generatingSections_of_restrict_iso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (V : X.Opens) (I : Type u) (hI : Finite I)
     (e : M.restrict V.ι ≅ SheafOfModules.free.{u} I) :
     ∃ σ : (M.over V).GeneratingSections, IsIso σ.π ∧ σ.IsFiniteType := by
-  let F := Scheme.Modules.overEquiv (X := X) V
+  let F := AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) V
   have hdisc : Limits.PreservesColimitsOfShape (Discrete I) F.functor :=
     Limits.preservesColimitsOfShape_of_discrete F.functor
   have hunit : SheafOfModules.unit (V.toScheme).ringCatSheaf ≅
       F.functor.obj (SheafOfModules.unit (X.ringCatSheaf.over V)) := Iso.refl _
   let eFree := @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ F.functor I hdisc hunit
   let e' : F.functor.obj (M.over V) ≅ F.functor.obj (SheafOfModules.free.{u} I) :=
-    (Scheme.Modules.overFunctorEquiv (X := X) V).app M ≪≫ e ≪≫ eFree
+    (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv (X := X) V).app M ≪≫ e ≪≫ eFree
   let e'' : M.over V ≅ SheafOfModules.free.{u} I := F.fullyFaithfulFunctor.preimageIso e'
   refine ⟨(SheafOfModules.free.generatingSections I).ofEpi e''.inv, ?_, ⟨hI⟩⟩
   have h₀ : IsIso (SheafOfModules.free.generatingSections (R := X.ringCatSheaf.over V) I).π := by
@@ -100,7 +102,7 @@ private theorem exists_generatingSections_of_restrict_iso {X : Scheme.{u}} (M : 
 /-- A sheaf of modules on a scheme is finite locally free at every point, in the sense of
 `AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree`, exactly when there is a single datum
 consisting of a cover of the whole space and a finite free presentation over each member. -/
-theorem Scheme.Modules.isFiniteLocallyFree_iff {X : Scheme.{u}} (M : X.Modules) :
+theorem Scheme.Modules.isFiniteLocallyFree_iff {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     Scheme.Modules.IsFiniteLocallyFree M ↔ SheafOfModules.IsFiniteLocallyFree.{u, u, u} M := by
   refine ⟨fun h ↦ ?_, fun h x ↦ ?_⟩
   · choose U hU I hIfin hiso using h
@@ -127,7 +129,7 @@ theorem Scheme.Modules.isFiniteLocallyFree_iff {X : Scheme.{u}} (M : X.Modules) 
     let U : X.Opens := q.X i
     let I := (q.generators i).I
     have hIfin : Finite I := (hfin.isFiniteType i).finite
-    let F := Scheme.Modules.overEquiv (X := X) U
+    let F := AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U
     have hdisc : Limits.PreservesColimitsOfShape (Discrete I) F.functor :=
       Limits.preservesColimitsOfShape_of_discrete F.functor
     have hunit : SheafOfModules.unit (U.toScheme).ringCatSheaf ≅
@@ -135,9 +137,10 @@ theorem Scheme.Modules.isFiniteLocallyFree_iff {X : Scheme.{u}} (M : X.Modules) 
     have hπ : IsIso (q.generators i).π := hfree.isIso i
     let eFree := @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ F.functor I hdisc hunit
     let eM := (F.functor.mapIso (@asIso _ _ _ _ _ hπ)) ≪≫
-      (Scheme.Modules.overFunctorEquiv (X := X) U).app M |>.symm
+      (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv (X := X) U).app M |>.symm
     exact ⟨U, hi, I, hIfin, ⟨eM ≪≫ eFree.symm⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

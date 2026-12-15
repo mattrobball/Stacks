@@ -43,7 +43,7 @@ nonvanishing locus.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.AmpleFiniteAvoidance Stacks.GradedSections
 
 universe u

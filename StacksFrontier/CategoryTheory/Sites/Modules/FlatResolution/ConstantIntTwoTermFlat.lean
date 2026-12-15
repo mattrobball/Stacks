@@ -32,13 +32,15 @@ exact, keeps flatness (Stacks 03ET), and gives back `G`.
 * [Stacks Project, Tag 03ET](https://stacks.math.columbia.edu/tag/03ET)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
 
@@ -140,3 +142,4 @@ theorem hasTwoTermFlatResolutions_constant_int :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

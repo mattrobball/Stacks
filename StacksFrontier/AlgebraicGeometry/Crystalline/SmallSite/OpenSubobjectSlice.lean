@@ -56,6 +56,7 @@ only when the divided power structure of `S'` is induced from that of `S`.
 * [Stacks Project, Tag 04H1](https://stacks.math.columbia.edu/tag/04H1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -65,7 +66,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +95,7 @@ makes, read at the level of topoi. -/
 def smallChangeBaseSliceEquivalence [IsOpenImmersion f.hom]
     (hf : DividedPowerScheme.IsInducedOpen f) :
     smallTopos S ≌ Over (openSubobjectSheaf S S' g) :=
-  Stacks.Topos.Subterminal.sliceEquivalence
+  CategoryTheory.Stacks.Topos.Subterminal.sliceEquivalence
     (j := smallChangeBase S S' f g h)
     (fun B hB ↦ (nonempty_forgetToOpensOpCompOpensRepr_iff_essImage (h := h) hf B).mp hB)
     (nonempty_forgetToOpensOpCompOpensRepr_smallChangeBase (h := h))
@@ -121,7 +122,7 @@ def opensSliceEquivalence :
   haveI hg : IsOpenMap g.base := hgemb.isOpenMap
   haveI := StacksOpenMapSite.full_functor hgemb
   haveI := hgemb.functor_isContinuous
-  Stacks.Topos.Subterminal.sliceEquivalence
+  CategoryTheory.Stacks.Topos.Subterminal.sliceEquivalence
     (j := IsOpenMap.functor hg)
     (fun V hV ↦ (StacksOpenMapSite.essImage_functor_iff hg V).mpr
       ((nonempty_opensRepr_obj_iff (S := S') g.opensRange V).mp hV))
@@ -143,3 +144,4 @@ def zariskiInverseImageOpenSubobjectSheafIso :
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

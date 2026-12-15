@@ -38,11 +38,13 @@ the comparison respects that, but the left-hand side is presented as a quotient 
 so `R`-linearity is the common ground; `restrictScalars` records the step.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 universe u v
 
@@ -59,3 +61,4 @@ noncomputable def quotSmulTopEquiv (I : Ideal R) (n : ℕ) :
 end exteriorPower
 
 end
+end Stacks

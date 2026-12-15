@@ -70,9 +70,10 @@ agree.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
 
@@ -91,7 +92,7 @@ theorem derivedAssociatedModuleAdjunction_unit_app
         (derivedRestrictModule.{w, w} B S hS).map
           ((associatedModuleOfSheaf B S hS).mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
             (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M) ≫
         (derivedRestrictModuleUnit.{w, w} B S hS).app
@@ -113,7 +114,7 @@ theorem derivedAssociatedModuleAdjunction_counit_app
       (associatedModuleOfSheaf B S hS).mapDerivedCategoryFactorsh.hom.app
           (((restrictModuleOfSheaf B S hS).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
             (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app K) :=
   Stacks.DerivedFunctor.derivedAdjunction_counit_app
@@ -125,3 +126,4 @@ theorem derivedAssociatedModuleAdjunction_counit_app
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

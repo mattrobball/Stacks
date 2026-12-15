@@ -79,15 +79,17 @@ belonging to the affine development.
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The ambient space `X` of a formal glueing situation, as an object of the category of
 algebraic spaces over `S`. -/
@@ -210,3 +212,4 @@ theorem isFinite_iff_restrictions (D : FormalGlueingSituation B S hS)
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

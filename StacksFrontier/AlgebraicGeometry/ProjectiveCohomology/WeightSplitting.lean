@@ -291,7 +291,7 @@ degree `d`.** The sections of `𝒪(d)` over the intersection `D₊(T_{i₀} ⋯
 coordinate charts of `Proj R[T₀, …, Tₙ]` are, as an additive group, the sum of the weight pieces
 of the localization whose weight has total degree `d`. -/
 def sectionsTwistProdXEquivISupChartWeight (d : ℤ) :
-    ((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
         (op (ProjectiveSpectrum.basicOpen _ (∏ j, MvPolynomial.X (s j))))) ≃+
       (⨆ e : DegreeWeight n d, chartWeight R s e.val : Submodule R (chartRing R s)) :=
   (sectionsTwistProdXEquivWeightSpan R s d).trans

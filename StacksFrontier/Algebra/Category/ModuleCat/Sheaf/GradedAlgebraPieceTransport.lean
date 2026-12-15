@@ -40,13 +40,15 @@ structure, obtained by conjugating the multiplication and the unit of `A` throug
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u t a
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -57,7 +59,7 @@ variable {M N : SheafOfModules.{a} R}
 /-- An isomorphism of sheaves of modules cancels its inverse, on local sections. -/
 theorem iso_hom_val_app_inv_val_app (f : M ≅ N) (U : Cᵒᵖ) (x : N.val.obj U) :
     f.hom.val.app U (f.inv.val.app U x) = x :=
-  congrFun (congrArg (fun g : N ⟶ N => ⇑(ConcreteCategory.hom ((Hom.val g).app U)))
+  congrFun (congrArg (fun g : N ⟶ N => ⇑(ConcreteCategory.hom ((_root_.SheafOfModules.Hom.val g).app U)))
     f.inv_hom_id) x
 
 /-- An isomorphism of sheaves of modules is cancelled by its inverse, on local sections. -/
@@ -216,3 +218,4 @@ end GradedAlgebra
 end SheafOfModules
 
 end
+end Stacks

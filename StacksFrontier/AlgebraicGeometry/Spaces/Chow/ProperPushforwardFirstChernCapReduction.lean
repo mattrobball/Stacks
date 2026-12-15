@@ -144,13 +144,15 @@ residue fields of `W` and `W'`, while the degree here is that of the ambient `X`
 * [Stacks Project, Tag 0EQS](https://stacks.math.columbia.edu/tag/0EQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -396,3 +398,4 @@ end Canonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

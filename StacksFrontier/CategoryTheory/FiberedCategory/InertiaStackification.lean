@@ -82,9 +82,10 @@ application that needs it, the identification of the inertia of a quotient stack
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe vb v u₁ u₂ u₃
 
@@ -240,7 +241,7 @@ private lemma isStronglyCartesian_hom [p.IsFibered] {A B : RelativeInertia p} {R
 
 /-- The forgetful functor `π : I_𝒴 ⥤ 𝒴` is a 1-morphism of fibred categories over `𝒞`. -/
 lemma isFibredOneMorphism_π (p : 𝒴 ⥤ 𝒞) [p.IsFibered] :
-    (RelativeInertia.toBase p).IsFibredOneMorphism p (RelativeInertia.π p) where
+    (Functor.IsFibredOneMorphism (RelativeInertia.toBase p) p (RelativeInertia.π p)) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro _ _ f _ _ ψ h
@@ -252,9 +253,9 @@ it is strictly over `𝒞` by `RelativeInertia.functoriality_comp_toBase`, and i
 cartesian morphisms because a morphism of the inertia is strongly cartesian exactly when its
 underlying morphism is. -/
 private lemma isFibredOneMorphism_functoriality {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {G : 𝒳 ⥤ 𝒳'}
-    [p.IsFibered] [p'.IsFibered] (hG : p.IsFibredOneMorphism p' G) :
-    (RelativeInertia.toBase p).IsFibredOneMorphism (RelativeInertia.toBase p')
-      (RelativeInertia.functoriality p p' G hG.comp_eq) where
+    [p.IsFibered] [p'.IsFibered] (hG : (Functor.IsFibredOneMorphism p p' G)) :
+    (Functor.IsFibredOneMorphism (RelativeInertia.toBase p) (RelativeInertia.toBase p')
+      (RelativeInertia.functoriality p p' G hG.comp_eq)) where
   comp_eq := RelativeInertia.functoriality_comp_toBase p p' G hG.comp_eq
   map_isStronglyCartesian := by
     intro _ _ f _ _ ψ h
@@ -522,7 +523,7 @@ composite: both carry the image of the chosen cartesian lift to the chosen carte
 private lemma mapPullbackFiberIso_comp {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {𝒟 : Type u₈} [Category.{v} 𝒟] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {t : 𝒟 ⥤ 𝒞}
     {F : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒟} [q.IsFibered] [r.IsFibered] [t.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) (hH : r.IsFibredOneMorphism t H) {U : 𝒞} (a : q.Fiber U)
+    (hF : (Functor.IsFibredOneMorphism q r F)) (hH : (Functor.IsFibredOneMorphism r t H)) {U : 𝒞} (a : q.Fiber U)
     {V : 𝒞} (f : V ⟶ U) :
     ((hF.comp hH).mapPullbackFiberIso a f).hom =
       (hH.mapPullbackFiberIso ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a) f).hom ≫
@@ -544,7 +545,7 @@ private lemma mapPullbackFiberIso_comp {𝒜 : Type u₆} [Category.{v} 𝒜] {�
 private lemma mapPullbackFiberIso_comp_inv {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {𝒟 : Type u₈} [Category.{v} 𝒟] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {t : 𝒟 ⥤ 𝒞}
     {F : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒟} [q.IsFibered] [r.IsFibered] [t.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) (hH : r.IsFibredOneMorphism t H) {U : 𝒞} (a : q.Fiber U)
+    (hF : (Functor.IsFibredOneMorphism q r F)) (hH : (Functor.IsFibredOneMorphism r t H)) {U : 𝒞} (a : q.Fiber U)
     {V : 𝒞} (f : V ⟶ U) :
     ((hF.comp hH).mapPullbackFiberIso a f).inv =
       (Functor.fiberFunctorOfCompEq hH.comp_eq V).map (hF.mapPullbackFiberIso a f).inv ≫
@@ -553,13 +554,13 @@ private lemma mapPullbackFiberIso_comp_inv {𝒜 : Type u₆} [Category.{v} 𝒜
     mapPullbackFiberIso_comp hF hH a f]
   simp only [Category.assoc]
   rw [← Category.assoc ((Functor.fiberFunctorOfCompEq hH.comp_eq V).map
-    (hF.mapPullbackFiberIso a f).hom), ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id,
+    (hF.mapPullbackFiberIso a f).hom), ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
     Category.id_comp, Iso.hom_inv_id]
 
 /-- The functor induced on fibres by a composite is the composite of the induced functors. -/
 private lemma fiberFunctorOfCompEq_comp_map {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {𝒟 : Type u₈} [Category.{v} 𝒟] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {t : 𝒟 ⥤ 𝒞}
-    {F : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒟} (hF : q.IsFibredOneMorphism r F) (hH : r.IsFibredOneMorphism t H)
+    {F : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒟} (hF : (Functor.IsFibredOneMorphism q r F)) (hH : (Functor.IsFibredOneMorphism r t H))
     {V : 𝒞} {x y : q.Fiber V} (m : x ⟶ y) :
     (Functor.fiberFunctorOfCompEq (hF.comp hH).comp_eq V).map m =
       (Functor.fiberFunctorOfCompEq hH.comp_eq V).map
@@ -570,7 +571,7 @@ private lemma fiberFunctorOfCompEq_comp_map {𝒜 : Type u₆} [Category.{v} �
 private lemma morPresheafMap_comp {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {𝒟 : Type u₈} [Category.{v} 𝒟] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {t : 𝒟 ⥤ 𝒞}
     {F : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒟} [q.IsFibered] [r.IsFibered] [t.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) (hH : r.IsFibredOneMorphism t H) {U : 𝒞} (a b : q.Fiber U) :
+    (hF : (Functor.IsFibredOneMorphism q r F)) (hH : (Functor.IsFibredOneMorphism r t H)) {U : 𝒞} (a b : q.Fiber U) :
     hF.morPresheafMap a b ≫
         hH.morPresheafMap ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a)
           ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b) =
@@ -587,7 +588,7 @@ private lemma morPresheafMap_comp {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : 
 @[reassoc]
 private lemma mapPullbackFiberIso_naturality {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} {a b : q.Fiber U} (φ : a ⟶ b) {V : 𝒞} (f : V ⟶ U) :
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} {a b : q.Fiber U} (φ : a ⟶ b) {V : 𝒞} (f : V ⟶ U) :
     (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (Functor.pullbackFiberHom φ f) ≫
         (hF.mapPullbackFiberIso b f).inv =
       (hF.mapPullbackFiberIso a f).inv ≫
@@ -607,7 +608,7 @@ private lemma mapPullbackFiberIso_naturality {𝒜 : Type u₆} [Category.{v} �
 isomorphisms, of the image of its base change. -/
 private lemma pullbackFiberHom_map_eq {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} {a b : q.Fiber U} (φ : a ⟶ b) {V : 𝒞} (f : V ⟶ U) :
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} {a b : q.Fiber U} (φ : a ⟶ b) {V : 𝒞} (f : V ⟶ U) :
     Functor.pullbackFiberHom ((Functor.fiberFunctorOfCompEq hF.comp_eq U).map φ) f =
       (hF.mapPullbackFiberIso a f).hom ≫
         (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (Functor.pullbackFiberHom φ f) ≫
@@ -619,7 +620,7 @@ private lemma pullbackFiberHom_map_eq {𝒜 : Type u₆} [Category.{v} 𝒜] {�
 @[reassoc]
 private lemma mapPullbackFiberIso_comp' {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} (a : q.Fiber U) {V Z : 𝒞} (f : V ⟶ U) (γ : Z ⟶ V) :
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} (a : q.Fiber U) {V Z : 𝒞} (f : V ⟶ U) (γ : Z ⟶ V) :
     (Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
           (Functor.pullbackFiberCompIso a f γ).hom ≫
         (hF.mapPullbackFiberIso a (γ ≫ f)).inv =
@@ -644,7 +645,7 @@ compatibility of the transported descent datum uses. -/
 @[reassoc]
 private lemma mapPullbackFiberIso_comp_inv' {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} (a : q.Fiber U) {V Z : 𝒞} (f : V ⟶ U) (γ : Z ⟶ V) :
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} (a : q.Fiber U) {V Z : 𝒞} (f : V ⟶ U) (γ : Z ⟶ V) :
     (hF.mapPullbackFiberIso a (γ ≫ f)).hom ≫
         (Functor.fiberFunctorOfCompEq hF.comp_eq Z).map
           (Functor.pullbackFiberCompIso a f γ).inv ≫
@@ -674,7 +675,7 @@ private lemma mapPullbackFiberIso_comp_inv' {𝒜 : Type u₆} [Category.{v} �
 induced on fibres and its gluing isomorphisms are conjugated by the comparison isomorphisms. -/
 private noncomputable def sieveDescentDatumMap {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} {R : Sieve U}
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} {R : Sieve U}
     (D : Functor.SieveDescentDatum q R) : Functor.SieveDescentDatum r R where
   obj {V} f hf := (Functor.fiberFunctorOfCompEq hF.comp_eq V).obj (D.obj f hf)
   iso {V W Z} {f} hf {g} hg ε ε' heq :=
@@ -698,7 +699,7 @@ private noncomputable def sieveDescentDatumMap {𝒜 : Type u₆} [Category.{v} 
 `Mor(x, y)` in the two objects of the fibre. -/
 private lemma morPresheafMap_conj {𝒜 : Type u₆} [Category.{v} 𝒜] {ℬ : Type u₇}
     [Category.{v} ℬ] {q : 𝒜 ⥤ 𝒞} {r : ℬ ⥤ 𝒞} {F : 𝒜 ⥤ ℬ} [q.IsFibered] [r.IsFibered]
-    (hF : q.IsFibredOneMorphism r F) {U : 𝒞} {x x' y y' : q.Fiber U} (e : x' ⟶ x) (e' : y ⟶ y') :
+    (hF : (Functor.IsFibredOneMorphism q r F)) {U : 𝒞} {x x' y y' : q.Fiber U} (e : x' ⟶ x) (e' : y ⟶ y') :
     hF.morPresheafMap x y ≫ Functor.morPresheafMap r
         ((Functor.fiberFunctorOfCompEq hF.comp_eq U).map e)
         ((Functor.fiberFunctorOfCompEq hF.comp_eq U).map e') =
@@ -717,7 +718,7 @@ private lemma functoriality_comp_π {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {G
 the composite 1-morphism `I_G ⋙ π = π ⋙ G`, `Functor.IsFibredOneMorphism` being a proposition. -/
 private lemma morPresheafMap_square {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {G : 𝒳 ⥤ 𝒳'}
     [p.IsFibered] [p'.IsFibered] [(RelativeInertia.toBase p).IsFibered]
-    [(RelativeInertia.toBase p').IsFibered] (hG : p.IsFibredOneMorphism p' G)
+    [(RelativeInertia.toBase p').IsFibered] (hG : (Functor.IsFibredOneMorphism p p' G))
     {U : 𝒞} (A B : (RelativeInertia.toBase p).Fiber U) :
     (isFibredOneMorphism_functoriality hG).morPresheafMap A B ≫
         (isFibredOneMorphism_π p').morPresheafMap
@@ -973,7 +974,7 @@ variable {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {G : 𝒳 ⥤ 𝒳'} {J : Gro
 
 omit [(toBase p).IsFibered] [(toBase p').IsFibered] in
 /-- The automorphism of `I_G A` is the image under `G` of the automorphism of `A`. -/
-private lemma autoHom_functoriality (hG : p.IsFibredOneMorphism p' G) {U : 𝒞}
+private lemma autoHom_functoriality (hG : (Functor.IsFibredOneMorphism p p' G)) {U : 𝒞}
     (A : (RelativeInertia.toBase p).Fiber U) :
     autoHom (p := p')
         ((Functor.fiberFunctorOfCompEq (isFibredOneMorphism_functoriality hG).comp_eq U).obj A) =
@@ -982,7 +983,7 @@ private lemma autoHom_functoriality (hG : p.IsFibredOneMorphism p' G) {U : 𝒞}
 
 /-- **Local injectivity for `I_G`.** The map induced by `I_G` followed by the injective map induced
 by `π` is the map induced by `π` followed by the locally injective map induced by `G`. -/
-private lemma isLocallyInjective_functoriality (hG : p.IsFibredOneMorphism p' G) {U : 𝒞}
+private lemma isLocallyInjective_functoriality (hG : (Functor.IsFibredOneMorphism p p' G)) {U : 𝒞}
     (A B : (RelativeInertia.toBase p).Fiber U)
     (hli : Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap
       ((Functor.fiberFunctorOfCompEq (isFibredOneMorphism_π p).comp_eq U).obj A)
@@ -1002,7 +1003,7 @@ image under `G` of a section of `Mor(π A, π B)`; that section need not commute
 automorphisms, but its two composites with them have the same image under `G`, so by local
 injectivity they agree on a further covering, where the section becomes a section of
 `Mor(A, B)` for the inertia. -/
-private lemma isLocallySurjective_functoriality (hG : p.IsFibredOneMorphism p' G) {U : 𝒞}
+private lemma isLocallySurjective_functoriality (hG : (Functor.IsFibredOneMorphism p p' G)) {U : 𝒞}
     (A B : (RelativeInertia.toBase p).Fiber U)
     (hli : Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap
       ((Functor.fiberFunctorOfCompEq (isFibredOneMorphism_π p).comp_eq U).obj A)
@@ -1027,10 +1028,10 @@ private lemma isLocallySurjective_functoriality (hG : p.IsFibredOneMorphism p' G
   have hsq : ν ≫ ν' = μ ≫ ρ := morPresheafMap_square hG A B
   have hconjA : ρ ≫ autoPre (p := p') A'' B'' = autoPre (p := p) A B ≫ ρ := by
     have h := morPresheafMap_conj hG (autoHom (p := p) A) (𝟙 πB)
-    rwa [Functor.map_id, ← autoHom_functoriality hG A] at h
+    rwa [CategoryTheory.Functor.map_id, ← autoHom_functoriality hG A] at h
   have hconjB : ρ ≫ autoPost (p := p') A'' B'' = autoPost (p := p) A B ≫ ρ := by
     have h := morPresheafMap_conj hG (𝟙 πA) (autoHom (p := p) B)
-    rwa [Functor.map_id, ← autoHom_functoriality hG B] at h
+    rwa [CategoryTheory.Functor.map_id, ← autoHom_functoriality hG B] at h
   constructor
   intro g n
   have hsqapp : ∀ (h : (Over U)ᵒᵖ)
@@ -1106,7 +1107,7 @@ omit [(toBase p).IsFibered] [(toBase p').IsFibered] in
 `V` is, locally on `V`, the image under `G` of a morphism between the chosen pullbacks of `x` and
 `y`. This is local surjectivity of the map of Stacks 042V read through the chosen cartesian
 lifts. -/
-private lemma exists_locally_descends (hG : p.IsFibredOneMorphism p' G) {V : 𝒞} (x y : p.Fiber V)
+private lemma exists_locally_descends (hG : (Functor.IsFibredOneMorphism p p' G)) {V : 𝒞} (x y : p.Fiber V)
     (hls : Presheaf.IsLocallySurjective (J.over V) (hG.morPresheafMap x y))
     (β : (Functor.fiberFunctorOfCompEq hG.comp_eq V).obj x ⟶
       (Functor.fiberFunctorOfCompEq hG.comp_eq V).obj y) :
@@ -1170,7 +1171,7 @@ morphism from an object of the form `I_G A`. Locally on the base `x'` is `G y` b
 transports through the cartesian lift to an automorphism `β` of `G y`; `β` descends to the chosen
 pullback of `y` on a further covering, and the descended morphism becomes invertible on a third,
 which produces the object `A` of `I_𝒳`. -/
-private lemma exists_covering_functoriality (hG : p.IsFibredOneMorphism p' G)
+private lemma exists_covering_functoriality (hG : (Functor.IsFibredOneMorphism p p' G))
     (hmor : ∀ (V : 𝒞) (x y : p.Fiber V),
       Presheaf.IsLocallyInjective (J.over V) (hG.morPresheafMap x y) ∧
         Presheaf.IsLocallySurjective (J.over V) (hG.morPresheafMap x y))
@@ -1258,7 +1259,7 @@ private lemma exists_covering_functoriality (hG : p.IsFibredOneMorphism p' G)
             (Functor.fiberFunctorOfCompEq hG.comp_eq (Over.mk g : Over V).left).map
               (𝟙 (Functor.pullbackFiber p ŷ g)) :=
           Functor.Fiber.hom_ext (by
-            simp only [Functor.fiberInclusion_map_fiberFunctorOfCompEq_map, Functor.map_id]
+            simp only [Functor.fiberInclusion_map_fiberFunctorOfCompEq_map, CategoryTheory.Functor.map_id]
             exact hab)
         rw [Functor.IsFibredOneMorphism.morPresheafMap_app,
           Functor.IsFibredOneMorphism.morPresheafMap_app, hFG]
@@ -1344,7 +1345,7 @@ Then the inertia `I_{𝒳'}` is a stack over `𝒞`, and the functoriality 1-mor
 @[stacks 06NS]
 public theorem RelativeInertia.isStackification_functoriality
     {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {G : 𝒳 ⥤ 𝒳'} {J : GrothendieckTopology 𝒞} [p.IsFibered]
-    (hG : p.IsFibredOneMorphism p' G) (hp' : p'.IsStack J)
+    (hG : (Functor.IsFibredOneMorphism p p' G)) (hp' : (Functor.IsStack p' J))
     (hmor : haveI : p'.IsFibered := hp'.isFibered
       ∀ (U : 𝒞) (x y : p.Fiber U),
         Presheaf.IsLocallyInjective (J.over U)
@@ -1358,9 +1359,9 @@ public theorem RelativeInertia.isStackification_functoriality
       RelativeInertia.isFibered p p (𝟭 𝒞) inferInstance (Functor.isFibredOneMorphism_id p)
     haveI : (RelativeInertia.toBase p').IsFibered :=
       RelativeInertia.isFibered p' p' (𝟭 𝒞) hp'.isFibered (Functor.isFibredOneMorphism_id p')
-    (RelativeInertia.toBase p').IsStack J ∧
-      ∃ hIG : (RelativeInertia.toBase p).IsFibredOneMorphism (RelativeInertia.toBase p')
-          (RelativeInertia.functoriality p p' G hG.comp_eq),
+    (Functor.IsStack (RelativeInertia.toBase p')) J ∧
+      ∃ hIG : (Functor.IsFibredOneMorphism (RelativeInertia.toBase p) (RelativeInertia.toBase p')
+          (RelativeInertia.functoriality p p' G hG.comp_eq)),
         (∀ (U : 𝒞) (A B : (RelativeInertia.toBase p).Fiber U),
             Presheaf.IsLocallyInjective (J.over U)
                 (Functor.IsFibredOneMorphism.morPresheafMap hIG A B) ∧
@@ -1386,3 +1387,4 @@ public theorem RelativeInertia.isStackification_functoriality
 end CategoryTheory
 
 end
+end Stacks

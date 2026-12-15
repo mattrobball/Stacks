@@ -185,8 +185,8 @@ the equation that evaluates the derived comparison at a class.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory
-open StacksDraft.DerivedHom
-open StacksDraft.DerivedExtensionScalarsModelComp
+open _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.StacksDraft.DerivedExtensionScalarsModelComp
 
 universe w u₁ u₂ v uR uA uS uT uSp uTp
 
@@ -365,7 +365,7 @@ end Stacks.CategoryTheory
 
 namespace Dualizing
 
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 /-- **Extension of scalars along a ring isomorphism is restriction of scalars along its
 inverse.**  Both are left adjoint to restriction of scalars along the isomorphism itself —
@@ -375,7 +375,7 @@ them.
 
 This is what lets the two universe-lift restrictions be absorbed into extensions of scalars, and
 hence `StacksDraft.DerivedExtensionScalarsModelComp.extendScalarsComp` be applied to them. -/
-def extendScalarsIsoRestrictScalarsSymm {R₀ : Type u₁} {R : Type u₂} [CommRing R₀] [CommRing R]
+def _root_.Stacks.Dualizing.extendScalarsIsoRestrictScalarsSymm {R₀ : Type u₁} {R : Type u₂} [CommRing R₀] [CommRing R]
     (e : R₀ ≃+* R) :
     ModuleCat.extendScalars.{u₁, u₂, max w u₁ u₂} (e : R₀ →+* R) ≅
       ModuleCat.restrictScalars.{max w u₁ u₂} (e.symm : R →+* R₀) :=
@@ -388,7 +388,7 @@ isomorphism itself, rather than its inverse, labels the restriction; it is the o
 universe lift is spelled with, since `Dualizing.derivedAlgebraSingleLiftIso` and
 `CategoryTheory.Functor.mapDerivedCategoryFactors` carry a complex over the base ring to one over
 the lifted ring by restricting along `ULift.ringEquiv` itself. -/
-def extendScalarsSymmIsoRestrictScalars {R₀ : Type u₁} {R : Type u₂} [CommRing R₀] [CommRing R]
+def _root_.Stacks.Dualizing.extendScalarsSymmIsoRestrictScalars {R₀ : Type u₁} {R : Type u₂} [CommRing R₀] [CommRing R]
     (e : R₀ ≃+* R) :
     ModuleCat.extendScalars.{u₂, u₁, max w u₁ u₂} (e.symm : R →+* R₀) ≅
       ModuleCat.restrictScalars.{max w u₁ u₂} e.toRingHom :=
@@ -398,7 +398,7 @@ def extendScalarsSymmIsoRestrictScalars {R₀ : Type u₁} {R : Type u₂} [Comm
 
 section Pushout
 
-private lemma isPushout_of_bijective_base {R₀ R A B C : Type*}
+private lemma _root_.Stacks.Dualizing.isPushout_of_bijective_base {R₀ R A B C : Type*}
     [CommRing R₀] [CommRing R] [CommRing A] [CommRing B] [CommRing C]
     [Algebra R₀ R] [Algebra R₀ A] [Algebra R A] [Algebra R₀ B] [Algebra R B]
     [Algebra R₀ C] [Algebra R C] [Algebra A C] [Algebra B C]
@@ -410,7 +410,7 @@ private lemma isPushout_of_bijective_base {R₀ R A B C : Type*}
     Algebra.IsPushout.symm (Algebra.IsPushout.of_bijective_left _ _ hbij)
   exact (Algebra.IsPushout.comp_iff R₀ R B (S' := B) (T := A) (T' := C)).mpr H
 
-private lemma isPushout_of_bijective_leg {R A B₀ B C : Type*}
+private lemma _root_.Stacks.Dualizing.isPushout_of_bijective_leg {R A B₀ B C : Type*}
     [CommRing R] [CommRing A] [CommRing B₀] [CommRing B] [CommRing C]
     [Algebra R A] [Algebra R B₀] [Algebra R B] [Algebra B₀ B]
     [Algebra R C] [Algebra A C] [Algebra B C] [Algebra B₀ C]
@@ -423,7 +423,7 @@ private lemma isPushout_of_bijective_leg {R A B₀ B C : Type*}
   exact (Algebra.IsPushout.comp_iff R R B₀ (S' := B) (T := A) (T' := C)).mpr H
 
 /-- The universe lifts of a commuting square of commutative rings commute. -/
-theorem uliftSquareComm {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : Type uTp}
+theorem _root_.Stacks.Dualizing.uliftSquareComm {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : Type uTp}
     [CommRing S] [CommRing T] [CommRing S'] [CommRing T']
     (g : S →+* T) (p : S →+* S') (w : T →+* T') (h : S' →+* T')
     (comm : w.comp g = h.comp p) :
@@ -440,10 +440,10 @@ theorem uliftSquareComm {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : Type u
 
 /-- A pushout square of commutative rings stays a pushout square after lifting all four
 corners into one universe. -/
-theorem uliftIsPushoutSquare {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : Type uTp}
+theorem _root_.Stacks.Dualizing.uliftIsPushoutSquare {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : Type uTp}
     [CommRing S] [CommRing T] [CommRing S'] [CommRing T']
     (g : S →+* T) (p : S →+* S') (w : T →+* T') (h : S' →+* T')
-    (comm : w.comp g = h.comp p) (hp : MilnorPatching.IsPushoutSquare g p w h comm)
+    (comm : w.comp g = h.comp p) (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm)
     (comm' :
       (((ULift.ringEquiv.symm.toRingHom.comp w).comp ULift.ringEquiv.toRingHom :
           ULift.{max v uS uT uSp uTp} T →+* ULift.{max v uS uT uSp uTp} T')).comp
@@ -453,7 +453,7 @@ theorem uliftIsPushoutSquare {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : T
           ULift.{max v uS uT uSp uTp} S' →+* ULift.{max v uS uT uSp uTp} T')).comp
         ((ULift.ringEquiv.symm.toRingHom.comp p).comp ULift.ringEquiv.toRingHom :
           ULift.{max v uS uT uSp uTp} S →+* ULift.{max v uS uT uSp uTp} S')) :
-    MilnorPatching.IsPushoutSquare
+    Stacks.MilnorPatching.IsPushoutSquare
       ((ULift.ringEquiv.symm.toRingHom.comp g).comp ULift.ringEquiv.toRingHom :
         ULift.{max v uS uT uSp uTp} S →+* ULift.{max v uS uT uSp uTp} T)
       ((ULift.ringEquiv.symm.toRingHom.comp p).comp ULift.ringEquiv.toRingHom :
@@ -548,14 +548,14 @@ theorem uliftIsPushoutSquare {S : Type uS} {T : Type uT} {S' : Type uSp} {T' : T
       (RingHom.ext fun _ => rfl)
   have step2 : Algebra.IsPushout S S' (ULift.{max v uS uT uSp uTp} T)
       (ULift.{max v uS uT uSp uTp} T') :=
-    isPushout_of_bijective_leg (B₀ := ULift.{max v uS uT uSp uTp} T) (B := T)
+    Stacks.Dualizing.isPushout_of_bijective_leg (B₀ := ULift.{max v uS uT uSp uTp} T) (B := T)
       ULift.ringEquiv.bijective step1
   have step3 : Algebra.IsPushout S (ULift.{max v uS uT uSp uTp} T)
       (ULift.{max v uS uT uSp uTp} S') (ULift.{max v uS uT uSp uTp} T') :=
-    isPushout_of_bijective_leg (B₀ := ULift.{max v uS uT uSp uTp} S') (B := S')
+    Stacks.Dualizing.isPushout_of_bijective_leg (B₀ := ULift.{max v uS uT uSp uTp} S') (B := S')
       ULift.ringEquiv.bijective (Algebra.IsPushout.symm step2)
   exact ⟨hsLift, htLift,
-    isPushout_of_bijective_base (R₀ := ULift.{max v uS uT uSp uTp} S) (R := S)
+    Stacks.Dualizing.isPushout_of_bijective_base (R₀ := ULift.{max v uS uT uSp uTp} S) (R := S)
       ULift.ringEquiv.bijective (Algebra.IsPushout.symm step3)⟩
 
 end Pushout
@@ -570,7 +570,7 @@ extension of scalars along the lifted map.**  On modules: the lifted map `p'` is
 along that one ring map, by
 `StacksDraft.DerivedExtensionScalarsModelComp.extendScalarsComp` at three independent ring
 universes. -/
-def uliftExtendScalarsComm :
+def _root_.Stacks.Dualizing.uliftExtendScalarsComm :
     ModuleCat.restrictScalars.{max v uS uSp}
           ((ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).symm :
             S →+* ULift.{max v uS uSp} S) ⋙
@@ -582,7 +582,7 @@ def uliftExtendScalarsComm :
         ModuleCat.restrictScalars.{max v uS uSp}
           ((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm :
             S' →+* ULift.{max v uS uSp} S') :=
-  isoWhiskerRight (extendScalarsIsoRestrictScalarsSymm.{v}
+  isoWhiskerRight (Stacks.Dualizing.extendScalarsIsoRestrictScalarsSymm.{v}
       (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S)).symm
     (ModuleCat.extendScalars.{uS, uSp, max v uS uSp} p) ≪≫
   (extendScalarsComp.{max v uS uSp, uS, uSp, v}
@@ -595,11 +595,11 @@ def uliftExtendScalarsComm :
       (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).toRingHom :
         ULift.{max v uS uSp} S →+* ULift.{max v uS uSp} S'))
     (ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').toRingHom ≪≫
-  isoWhiskerLeft _ (extendScalarsIsoRestrictScalarsSymm.{v}
+  isoWhiskerLeft _ (Stacks.Dualizing.extendScalarsIsoRestrictScalarsSymm.{v}
     (ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S'))
 
 /-- `Dualizing.uliftExtendScalarsComm` applied degreewise to cochain complexes. -/
-def uliftExtendScalarsCommComplex :
+def _root_.Stacks.Dualizing.uliftExtendScalarsCommComplex :
     (ModuleCat.restrictScalars.{max v uS uSp}
             ((ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).symm :
               S →+* ULift.{max v uS uSp} S)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -614,7 +614,7 @@ def uliftExtendScalarsCommComplex :
             ((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm :
               S' →+* ULift.{max v uS uSp} S')).mapHomologicalComplex (ComplexShape.up ℤ) :=
   Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ) ≪≫
-    NatIso.mapHomologicalComplex (uliftExtendScalarsComm.{v} p) (ComplexShape.up ℤ) ≪≫
+    NatIso.mapHomologicalComplex (Stacks.Dualizing.uliftExtendScalarsComm.{v} p) (ComplexShape.up ℤ) ≪≫
     (Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).symm
 
 /-- **The upward reading of `Dualizing.uliftExtendScalarsComm`.**  Extension of scalars along `p`
@@ -625,7 +625,7 @@ universes.
 This is the direction in which the lift of a complex of `S`-modules is compared with the
 extension of scalars of its lift, which is what reads the projection formula at `h` on the
 extension of scalars along `p` of a complex. -/
-def uliftExtendScalarsCommUp :
+def _root_.Stacks.Dualizing.uliftExtendScalarsCommUp :
     ModuleCat.restrictScalars.{max v uS uSp}
           (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).toRingHom ⋙
         ModuleCat.extendScalars.{max v uS uSp, max v uS uSp, max v uS uSp}
@@ -635,7 +635,7 @@ def uliftExtendScalarsCommUp :
       ModuleCat.extendScalars.{uS, uSp, max v uS uSp} p ⋙
         ModuleCat.restrictScalars.{max v uS uSp}
           (ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').toRingHom :=
-  isoWhiskerRight (extendScalarsSymmIsoRestrictScalars.{v}
+  isoWhiskerRight (Stacks.Dualizing.extendScalarsSymmIsoRestrictScalars.{v}
       (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S)).symm
     (ModuleCat.extendScalars.{max v uS uSp, max v uS uSp, max v uS uSp}
       ((((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm.toRingHom.comp p).comp
@@ -651,11 +651,11 @@ def uliftExtendScalarsCommUp :
     (RingHom.ext fun _ => rfl)) ≪≫
   extendScalarsComp.{uS, uSp, max v uS uSp, v} p
     ((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm : S' →+* ULift.{max v uS uSp} S') ≪≫
-  isoWhiskerLeft _ (extendScalarsSymmIsoRestrictScalars.{v}
+  isoWhiskerLeft _ (Stacks.Dualizing.extendScalarsSymmIsoRestrictScalars.{v}
     (ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S'))
 
 /-- `Dualizing.uliftExtendScalarsCommUp` applied degreewise to cochain complexes. -/
-def uliftExtendScalarsCommUpComplex :
+def _root_.Stacks.Dualizing.uliftExtendScalarsCommUpComplex :
     (ModuleCat.restrictScalars.{max v uS uSp}
             (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+*
               S).toRingHom).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -670,14 +670,14 @@ def uliftExtendScalarsCommUpComplex :
             (ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+*
               S').toRingHom).mapHomologicalComplex (ComplexShape.up ℤ) :=
   Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ) ≪≫
-    NatIso.mapHomologicalComplex (uliftExtendScalarsCommUp.{v} p) (ComplexShape.up ℤ) ≪≫
+    NatIso.mapHomologicalComplex (Stacks.Dualizing.uliftExtendScalarsCommUp.{v} p) (ComplexShape.up ℤ) ≪≫
     (Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).symm
 
 /-- `Dualizing.uliftExtendScalarsCommUpComplex` at a single complex, with both objects written
 out: the lifted extension of scalars along the lifted map, applied to the lift of `K`, is the
 lift of the extension of scalars along `p` applied to `K`.  Stated separately so that a consumer
 mentioning both objects crosses no `CategoryTheory.Functor.comp`. -/
-def uliftExtendScalarsCommUpApp (K : CochainComplex (ModuleCat.{max v uS uSp} S) ℤ) :
+def _root_.Stacks.Dualizing.uliftExtendScalarsCommUpApp (K : CochainComplex (ModuleCat.{max v uS uSp} S) ℤ) :
     ((ModuleCat.extendScalars.{max v uS uSp, max v uS uSp, max v uS uSp}
           ((((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm.toRingHom.comp p).comp
             (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).toRingHom :
@@ -691,7 +691,7 @@ def uliftExtendScalarsCommUpApp (K : CochainComplex (ModuleCat.{max v uS uSp} S)
             S').toRingHom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((ModuleCat.extendScalars.{uS, uSp, max v uS uSp} p).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) :=
-  (uliftExtendScalarsCommUpComplex.{v} p).app K
+  (Stacks.Dualizing.uliftExtendScalarsCommUpComplex.{v} p).app K
 
 end Lift
 
@@ -705,7 +705,7 @@ built by localizing the equivalence of module categories induced by `ULift.ringE
 inverse is `CategoryTheory.Functor.mapDerivedCategory` of restriction of scalars along
 `ULift.ringEquiv.symm`, and the factorization is that functor's own
 `CategoryTheory.Functor.mapDerivedCategoryFactors`. -/
-def scalarLiftInverseFactors (S : Type uS) [CommRing S] :
+def _root_.Stacks.Dualizing.scalarLiftInverseFactors (S : Type uS) [CommRing S] :
     DerivedCategory.Q ⋙
         (Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{uS,
           max v uS} S).inverse ≅
@@ -734,7 +734,7 @@ It is the composite of `Dualizing.scalarLiftInverseFactors` at `S`, the given co
 `Dualizing.scalarLiftInverseFactors` at `S'` inverted.  No universal property of `Bp` is used:
 this is exactly the datum that `Stacks.CategoryTheory.comp_eq_of_chain_pairing` asks of the edge
 it base changes along, and it is a natural transformation, so its naturality is free. -/
-def liftedBaseChangeComparison :
+def _root_.Stacks.Dualizing.liftedBaseChangeComparison :
     (DerivedCategory.Q ⋙
           (Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{uS,
             max v uS uSp} S).inverse) ⋙ Bp ⟶
@@ -746,19 +746,19 @@ def liftedBaseChangeComparison :
         (DerivedCategory.Q ⋙
           (Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{uSp,
             max v uS uSp} S').inverse) :=
-  Functor.whiskerRight (scalarLiftInverseFactors.{max v uSp, uS} S).hom Bp ≫
+  Functor.whiskerRight (Stacks.Dualizing.scalarLiftInverseFactors.{max v uSp, uS} S).hom Bp ≫
     Functor.whiskerLeft
       ((ModuleCat.restrictScalars.{max v uS uSp}
         ((ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).symm :
           S →+* ULift.{max v uS uSp} S)).mapHomologicalComplex (ComplexShape.up ℤ)) betaP ≫
-    Functor.whiskerRight (uliftExtendScalarsCommComplex.{v} p).hom DerivedCategory.Q ≫
+    Functor.whiskerRight (Stacks.Dualizing.uliftExtendScalarsCommComplex.{v} p).hom DerivedCategory.Q ≫
     Functor.whiskerLeft
       ((ModuleCat.extendScalars.{max v uS uSp, max v uS uSp, max v uS uSp}
             ((((ULift.ringEquiv : ULift.{max v uS uSp} S' ≃+* S').symm.toRingHom.comp p).comp
               (ULift.ringEquiv : ULift.{max v uS uSp} S ≃+* S).toRingHom :
                 ULift.{max v uS uSp} S →+* ULift.{max v uS uSp} S'))).mapHomologicalComplex
           (ComplexShape.up ℤ))
-      (scalarLiftInverseFactors.{max v uS, uSp} S').inv
+      (Stacks.Dualizing.scalarLiftInverseFactors.{max v uS, uSp} S').inv
 
 end Derived
 

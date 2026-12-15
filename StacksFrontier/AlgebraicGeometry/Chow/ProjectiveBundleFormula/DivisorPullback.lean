@@ -67,7 +67,7 @@ include hD in
 /-- **Stacks 02TR on an integral component, as an identity of cycles.** The Gysin cycle of
 `p^*[W]` is the cycle `(p|_D)^*[W]`. -/
 theorem gysinRule_extendCycleGroup_flatPullback_primeCycle (W : Y.IdealSheafData)
-    (hWint : IsIntegral W.subscheme)
+    (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hWdim : schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
     (gysinRule C sX (k + 1 + (r : ℤ)) L (s.eval (.op ⊤))
         (firstChernComponentClass C sX (k + 1 + (r : ℤ)) L)).extendCycleGroup

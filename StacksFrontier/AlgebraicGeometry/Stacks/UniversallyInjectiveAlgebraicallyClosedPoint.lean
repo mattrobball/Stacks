@@ -75,15 +75,16 @@ hypothesis that `y` is in the image of `|𝒳| → |𝒴|` is membership of its 
 * [Stacks Project, Tag 0DTM](https://stacks.math.columbia.edu/tag/0DTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.Stack
 
 universe u w vC
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
@@ -96,19 +97,19 @@ private lemma algebraicClosure_residueField_in_site
         (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).residueField z)))) := by
   let X := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T
   let K := X.residueField z
-  have hX : X.size < B.cutoff := T.left.property
-  have hK : Cardinal.mk K ≤ X.size := by
-    have hs : (Spec (X.residueField z)).size ≤ X.size :=
+  have hX : (AlgebraicGeometry.Scheme.size X) < B.cutoff := T.left.property
+  have hK : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size X) := by
+    have hs : (AlgebraicGeometry.Scheme.size (Spec (X.residueField z))) ≤ (AlgebraicGeometry.Scheme.size X) :=
       Scheme.size_le_of_mono_quasiCompact (X.fromSpecResidueField z)
     rw [Scheme.size_Spec] at hs
     exact (le_max_right _ _).trans hs
-  have hL : Cardinal.mk (AlgebraicClosure K) ≤ X.size := by
+  have hL : Cardinal.mk (AlgebraicClosure K) ≤ (AlgebraicGeometry.Scheme.size X) := by
     calc
       Cardinal.mk (AlgebraicClosure K) ≤ max (Cardinal.mk K) Cardinal.aleph0 :=
         Algebra.IsAlgebraic.cardinalMk_le_max _ _
       _ = max Cardinal.aleph0 (Cardinal.mk K) := max_comm _ _
-      _ ≤ X.size := max_le (Scheme.aleph0_le_size X) hK
-  change (Spec (.of (AlgebraicClosure K))).size < B.cutoff
+      _ ≤ (AlgebraicGeometry.Scheme.size X) := max_le (Scheme.aleph0_le_size X) hK
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (AlgebraicClosure K)))) < B.cutoff
   rw [Scheme.size_Spec]
   exact (max_le (Scheme.aleph0_le_size X) hL).trans_lt hX
 
@@ -122,7 +123,7 @@ private lemma tensorProduct_spec_in_site
   have hbound :
       max Cardinal.aleph0 (max (Cardinal.mk A) (Cardinal.mk A)) < B.cutoff :=
     max_lt B.aleph0_lt_cutoff (max_lt hAcard hAcard)
-  change (Spec (.of (A ⊗[R] A))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (A ⊗[R] A)))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_tensorProduct_le.trans_lt hbound)
 
@@ -187,7 +188,7 @@ private lemma isIntegralElem_of_isIntegralElem_baseField (K : Type u) [Field K] 
 
 private lemma algebraMap_surjective_of_dominant_to_tensorProduct
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsAlgClosed k]
-    [IsDomain (K ⊗[k] K)] (U : Scheme.{u}) [IsReduced U] [ConnectedSpace U]
+    [IsDomain (K ⊗[k] K)] (U : Scheme.{u}) [AlgebraicGeometry.IsReduced U] [ConnectedSpace U]
     (f : U ⟶ Spec (.of (K ⊗[k] K))) [IsDominant f] [QuasiCompact f]
     [LocallyOfFiniteType
       (f ≫ Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom))]
@@ -216,11 +217,11 @@ private lemma algebraMap_surjective_of_dominant_to_tensorProduct
 private lemma exists_fiber_lift_of_split_base
     {C X Y : Type*} [Category C] [Category X] [Category Y]
     (pX : X ⥤ C) (pY : Y ⥤ C) (F : X ⥤ Y) (hw : F ⋙ pY = pX)
-    (hX : pX.IsFiberedInGroupoids) (hY : pY.IsFiberedInGroupoids)
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     {U V : C} (b : V ⟶ U) (s : U ⟶ V) (hs : s ≫ b = 𝟙 U)
     (x : X) (hx : pX.obj x = V) (y : pY.Fiber U)
     (e : F.obj x ⟶ y.val) (he : pY.IsHomLift b e) :
-    ∃ z : pX.Fiber U, Nonempty ((Functor.fiberMap pX pY F hw U).obj z ≅ y) := by
+    ∃ z : pX.Fiber U, Nonempty ((CategoryTheory.Functor.fiberMap pX pY F hw U).obj z ≅ y) := by
   obtain ⟨z, l, hl⟩ := hX.exists_lift s x hx
   let z' : pX.Fiber U := ⟨z, IsHomLift.domain_eq pX s l⟩
   have hlF : pY.IsHomLift s (F.map l) := by
@@ -233,7 +234,7 @@ private lemma exists_fiber_lift_of_split_base
     rw [← hs]
     exact IsHomLift.comp pY s b (F.map l) e
   have := hY.fiber_isGroupoid U
-  let α : (Functor.fiberMap pX pY F hw U).obj z' ⟶ y := ⟨F.map l ≫ e, hcomp⟩
+  let α : (CategoryTheory.Functor.fiberMap pX pY F hw U).obj z' ⟶ y := ⟨F.map l ≫ e, hcomp⟩
   exact ⟨z', ⟨asIso α⟩⟩
 
 private lemma isIso_of_surjective_spec_preimage
@@ -286,7 +287,7 @@ private lemma overFunctor_verticalIso_of_equal_comp
 private lemma exists_reduced_connected_affine_through_point
     (V : Scheme.{u}) (v : V) :
     ∃ (U : Scheme.{u}) (i : U ⟶ V),
-      IsReduced U ∧ ConnectedSpace U ∧ IsAffine U ∧
+      AlgebraicGeometry.IsReduced U ∧ ConnectedSpace U ∧ IsAffine U ∧
       LocallyOfFiniteType i ∧ v ∈ Set.range i := by
   obtain ⟨n, a, ha⟩ := V.affineCover.exists_eq v
   let A := V.affineCover.X n
@@ -299,7 +300,7 @@ private lemma exists_reduced_connected_affine_through_point
     apply Subtype.irreducibleSpace
     rw [hI]
     exact (isIrreducible_singleton (x := a)).closure
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have : IsAffine I.subscheme := isAffine_of_isAffineHom I.subschemeι
   refine ⟨I.subscheme, I.subschemeι ≫ j, inferInstance, inferInstance,
@@ -311,7 +312,7 @@ private lemma exists_reduced_connected_dominant_of_generic_point
     (V Y : Scheme.{u}) [QuasiSeparatedSpace Y] (a : V ⟶ Y)
     (v : V) (hv : IsGenericPoint (a v) Set.univ) :
     ∃ (U : Scheme.{u}) (i : U ⟶ V),
-      IsReduced U ∧ ConnectedSpace U ∧ LocallyOfFiniteType i ∧
+      AlgebraicGeometry.IsReduced U ∧ ConnectedSpace U ∧ LocallyOfFiniteType i ∧
       IsDominant (i ≫ a) ∧ QuasiCompact (i ≫ a) := by
   obtain ⟨U, i, hred, hconn, haff, hlft, z, hz⟩ :=
     exists_reduced_connected_affine_through_point V v
@@ -354,7 +355,7 @@ section
 
 private abbrev schemePresheafTotalCategory {C : Type u} [Category.{vC} C]
     (X : C) :=
-  (presheafOfCategories (yoneda.obj X ⋙ typeToCat)).obj
+  (CategoryTheory.presheafOfCategories (CategoryTheory.yoneda.obj X ⋙ typeToCat)).obj
 
 private theorem schemePresheafHom_ext {C : Type u} [Category.{vC} C] (X : C)
     {A B : schemePresheafTotalCategory X} (f g : A ⟶ B)
@@ -373,7 +374,7 @@ private theorem schemePresheafHom_ext {C : Type u} [Category.{vC} C] (X : C)
           dsimp at h
           cases h
           congr 1
-          dsimp [schemePresheafTotalCategory, presheafOfCategories,
+          dsimp [schemePresheafTotalCategory, CategoryTheory.presheafOfCategories,
             Functor.toPseudofunctor', pseudofunctorOfIsLocallyDiscrete, typeToCat]
           change afiber ⟶ Discrete.mk (fb ≫ bfiber.as) at ff
           change afiber ⟶ Discrete.mk (fb ≫ bfiber.as) at gf
@@ -385,8 +386,8 @@ private noncomputable def overToSchemePresheaf
     Over X ⥤ schemePresheafTotalCategory X where
   obj A := ⟨A.left, Discrete.mk A.hom⟩
   map {A B} f := ⟨f.left, Discrete.eqToHom (by
-    change A.hom = ((yoneda.obj X).map f.left.op) B.hom
-    rw [show ((yoneda.obj X).map f.left.op) B.hom = f.left ≫ B.hom from rfl]
+    change A.hom = ((CategoryTheory.yoneda.obj X).map f.left.op) B.hom
+    rw [show ((CategoryTheory.yoneda.obj X).map f.left.op) B.hom = f.left ≫ B.hom from rfl]
     exact f.w.symm)⟩
   map_id := by
     intro A
@@ -405,8 +406,8 @@ private noncomputable def schemePresheafToOver
   obj A := Over.mk A.fiber.as
   map {A B} f := Over.homMk f.base (by
     have hf := Discrete.eq_of_hom f.fiber
-    change A.fiber.as = ((yoneda.obj X).map f.base.op) B.fiber.as at hf
-    rw [show ((yoneda.obj X).map f.base.op) B.fiber.as = f.base ≫ B.fiber.as from rfl] at hf
+    change A.fiber.as = ((CategoryTheory.yoneda.obj X).map f.base.op) B.fiber.as at hf
+    rw [show ((CategoryTheory.yoneda.obj X).map f.base.op) B.fiber.as = f.base ≫ B.fiber.as from rfl] at hf
     exact hf.symm)
   map_id := by
     intro A
@@ -440,7 +441,7 @@ private noncomputable def schemePresheafEquivalence
 private noncomputable def schemePresheafEquivalenceOver
     {C : Type u} [Category.{vC} C] (X : C) :
     StacksRepresentableCFG.EquivalenceOver (Over.forget X)
-      (presheafOfCategories (yoneda.obj X ⋙ typeToCat)).p := by
+      (CategoryTheory.presheafOfCategories (CategoryTheory.yoneda.obj X ⋙ typeToCat)).p := by
   let e := schemePresheafEquivalence X
   refine ⟨⟨e.functor, rfl⟩, ⟨e.inverse, rfl⟩, e.unitIso, e.counitIso, ?_, ?_⟩
   · ext a; rfl
@@ -465,28 +466,28 @@ private lemma eqToHom_comp_hom_eq_of_mk {C : Type*} [Category C] {W T : C}
 
 private lemma morphismSpaceEquiv_to_scheme_apply
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (T : AlgebraicGeometry.BigFppfOver B S hS)
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (H : 𝒳.val.obj ⥤ Over T) (hH : H ⋙ Over.forget T = 𝒳.val.p)
     (W : AlgebraicGeometry.BigFppfOver B S hS) (a : F.obj (op W)) :
     (AlgebraicGeometry.Stack.morphismSpaceEquiv B S hS 𝒳
       (AlgebraicGeometry.Stack.schemeFibredCategory B S hS T)
-      F (yoneda.obj T) eF (schemePresheafEquivalenceOver T)
+      F (CategoryTheory.yoneda.obj T) eF (schemePresheafEquivalenceOver T)
       (Quotient.mk _ ⟨H, hH⟩)).app (op W) a =
       eqToHom ((Functor.congr_obj hH _).trans (Functor.congr_obj eF.inv.w _)).symm ≫
         (H.obj (eF.inv.functor.obj ⟨W, Discrete.mk a⟩)).hom := by
-  let 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+  let 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS) :=
     AlgebraicGeometry.Stack.schemeFibredCategory B S hS T
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  have hh := AlgebraicGeometry.Stack.morphismSpaceEquiv_map B S hS 𝒳 𝒴 F (yoneda.obj T)
+  have hh := AlgebraicGeometry.Stack.morphismSpaceEquiv_map B S hS 𝒳 𝒴 F (CategoryTheory.yoneda.obj T)
     eF (schemePresheafEquivalenceOver T) ⟨H, hH⟩ W a
-  rw [Functor.isoClassMap_app_isoClassMk] at hh
-  obtain ⟨α⟩ := Functor.exists_iso_of_isoClassMk_eq hh
+  rw [CategoryTheory.Functor.isoClassMap_app_isoClassMk] at hh
+  obtain ⟨α⟩ := CategoryTheory.Functor.exists_iso_of_isoClassMk_eq hh
   have ha := α.hom.val.w
   have hα : (Over.forget T).IsHomLift (𝟙 W) α.hom.val := α.hom.property
   have hb := IsHomLift.fac' (Over.forget T) (𝟙 W) α.hom.val
@@ -517,7 +518,7 @@ private lemma overFunctor_comp_eq_of_vertical
 private def swapFibreProduct
     {C X Y Z : Type*} [Category C] [Category X] [Category Y] [Category Z]
     (pX : X ⥤ C) (pY : Y ⥤ C) (pZ : Z ⥤ C) (F : X ⥤ Z) (G : Y ⥤ Z) :
-    TwoFibreProductOver pX pY pZ F G ⥤ TwoFibreProductOver pY pX pZ G F where
+    CategoryTheory.TwoFibreProductOver pX pY pZ F G ⥤ CategoryTheory.TwoFibreProductOver pY pX pZ G F where
   obj P :=
     { base := P.base
       x := P.y
@@ -525,7 +526,7 @@ private def swapFibreProduct
       hx := P.hy
       hy := P.hx
       iso := P.iso.symm
-      vertical := TwoFibreProductOver.psiIso_inv_vertical P }
+      vertical := CategoryTheory.TwoFibreProductOver.psiIso_inv_vertical P }
   map {P Q} f :=
     { hbase := f.hbase
       a := f.b
@@ -536,15 +537,15 @@ private def swapFibreProduct
         change G.map f.b ≫ Q.iso.inv = P.iso.inv ≫ F.map f.a
         simpa [Category.assoc] using
           congrArg (fun z => P.iso.inv ≫ z ≫ Q.iso.inv) f.w.symm }
-  map_id P := by apply TwoFibreProductOver.Hom.ext <;> rfl
-  map_comp f g := by apply TwoFibreProductOver.Hom.ext <;> rfl
+  map_id P := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
+  map_comp f g := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
 
 private def swapFibreProductEquivalenceOver
     {C X Y Z : Type*} [Category C] [Category X] [Category Y] [Category Z]
     (pX : X ⥤ C) (pY : Y ⥤ C) (pZ : Z ⥤ C) (F : X ⥤ Z) (G : Y ⥤ Z) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor pX pY pZ F G)
-      (TwoFibreProductOver.structureFunctor pY pX pZ G F) where
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pZ F G)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pY pX pZ G F) where
   hom := ⟨swapFibreProduct pX pY pZ F G, rfl⟩
   inv := ⟨swapFibreProduct pY pX pZ G F, rfl⟩
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by
@@ -568,9 +569,9 @@ private lemma isLocallyOfFiniteType_morphismSpaceEquiv
     (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F)
     (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS
       (AlgebraicGeometry.Stack.morphismSpaceEquiv B S hS 𝒳.val 𝒴.val F G eF eG
         (Quotient.mk _ ⟨f.hom.hom.toFunctor, f.hom.hom.w⟩)) :=
@@ -602,13 +603,13 @@ private lemma locallyOfFiniteType_etale_chart
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (T V : AlgebraicGeometry.BigFppfOver B S hS)
-    (d : F ⟶ yoneda.obj T) (hd : AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS d)
-    (p : yoneda.obj V ⟶ F)
+    (d : F ⟶ CategoryTheory.yoneda.obj T) (hd : AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS d)
+    (p : CategoryTheory.yoneda.obj V ⟶ F)
     (hp : (MorphismProperty.inverseImage (@Etale.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p) :
     LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
-      (yoneda.preimage (p ≫ d))) := by
-  apply hd V T p (𝟙 _) (yoneda.preimage (p ≫ d)) hp
+      (CategoryTheory.yoneda.preimage (p ≫ d))) := by
+  apply hd V T p (𝟙 _) (CategoryTheory.yoneda.preimage (p ≫ d)) hp
   · let : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
       MorphismProperty.RespectsIso.mk _
         (fun e g hg => (inferInstance : MorphismProperty.IsMultiplicative
@@ -630,7 +631,7 @@ private lemma locallyOfFiniteType_etale_chart
 
 private lemma presheafObject_eq_of_base_eq
     {C : Type vC} [Category.{u} C] (F : Cᵒᵖ ⥤ Type u)
-    (x : (presheafOfCategories (F ⋙ typeToCat)).obj) {U : C}
+    (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) {U : C}
     (h : x.base = U) :
     x = ⟨U, Discrete.mk
       (cast (congrArg (fun V => F.obj (op V)) h) x.fiber.as)⟩ := by
@@ -646,7 +647,7 @@ private lemma overFunctor_obj_hom_eq_of_vertical
     eqToHom ((Functor.congr_obj hF x).trans hx).symm ≫ (F.obj x).hom =
       eqToHom ((Functor.congr_obj hF y).trans hy).symm ≫ (F.obj y).hom := by
   have hα' : (Over.forget T).IsHomLift (𝟙 U) (F.map α) :=
-    Functor.isHomLift_map_of_comp_eq hF (𝟙 U) α
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hF (𝟙 U) α
   have hw := (F.map α).w
   have hfac := IsHomLift.fac' (Over.forget T) (𝟙 U) (F.map α)
   dsimp at hw hfac
@@ -659,8 +660,8 @@ end
 
 /-- The Yoneda preimage of a map between representables is the corresponding Yoneda element. -/
 private lemma yoneda_preimage_eq_yonedaEquiv {C : Type*} [Category C] {X Y : C}
-    (g : yoneda.obj X ⟶ yoneda.obj Y) : yoneda.preimage g = yonedaEquiv g := by
-  simpa only [yonedaEquiv_yoneda_map] using congrArg yonedaEquiv (yoneda.map_preimage g)
+    (g : CategoryTheory.yoneda.obj X ⟶ CategoryTheory.yoneda.obj Y) : CategoryTheory.yoneda.preimage g = yonedaEquiv g := by
+  simpa only [yonedaEquiv_yoneda_map] using congrArg yonedaEquiv (CategoryTheory.yoneda.map_preimage g)
 
 private def baseFieldPointOfFieldPoint
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -693,7 +694,7 @@ theorem exists_fiber_lift_of_universallyInjective
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom)) :
     ∃ x : 𝒳.val.val.p.Fiber y.base,
       Nonempty
-        (((Functor.fiberMap 𝒳.val.val.p 𝒴.val.val.p
+        (((CategoryTheory.Functor.fiberMap 𝒳.val.val.p 𝒴.val.val.p
           f.hom.hom.toFunctor f.hom.hom.w y.base).obj x) ≅
           (⟨y.obj, y.over⟩ : 𝒴.val.val.p.Fiber y.base)) := by
   classical
@@ -712,7 +713,7 @@ theorem exists_fiber_lift_of_universallyInjective
     baseFieldPointOfFieldPoint B S hS y
   let gInner : AlgebraicGeometry.Stack.schemeFibredCategory B S hS y.base ⟶ 𝒴.val :=
     Bicategory.InducedBicategory.mkHom
-      (Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
         y.base (Functor.Fiber.mk (a := y.obj) y.over))
   let g : Z ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom gInner
   have hbasePoint :
@@ -724,7 +725,7 @@ theorem exists_fiber_lift_of_universallyInjective
     apply (AlgebraicGeometry.Stack.class_eq_class_iff_hasCommonExtension B S hS
       𝒴.val.val 𝒴.val.isFiberedInGroupoids _ _).2
     let mapped := AlgebraicGeometry.Stack.fieldValuedPointMap B S hS Z.val.val g.hom.hom z
-    let L := Functor.TwoYoneda.chosenLift 𝒴.val.val.p
+    let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids y.base (Functor.Fiber.mk (a := y.obj) y.over)
       (Over.mk (𝟙 y.base))
     refine ⟨mapped, ⟨𝟙 mapped.obj⟩, ?_⟩
@@ -732,7 +733,7 @@ theorem exists_fiber_lift_of_universallyInjective
     change Nonempty (L.y ⟶ y.obj)
     exact ⟨L.φ⟩
   let P := AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare.{u, w} B S hS g f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare.{u, w}
       B S hS g f
   have hcompat :
@@ -770,8 +771,8 @@ theorem exists_fiber_lift_of_universallyInjective
   let := hPsub
   obtain ⟨R, inc, hincFull, hincFaithful, hincSurj, hRred⟩ :
       ∃ (ℛ : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (inc : ℛ ⟶ P.pt),
-        Functor.Full (CatFiberedInGroupoids.homFunctor inc.hom) ∧
-          Functor.Faithful (CatFiberedInGroupoids.homFunctor inc.hom) ∧
+        Functor.Full (CategoryTheory.CatFiberedInGroupoids.homFunctor inc.hom) ∧
+          Functor.Faithful (CategoryTheory.CatFiberedInGroupoids.homFunctor inc.hom) ∧
           Function.Surjective (AlgebraicGeometry.Stack.pointsMap B S hS ℛ.val.val
             (Classical.choose ℛ.property) (Classical.choose P.pt.property) inc.hom.hom) ∧
           AlgebraicGeometry.Stack.IsReducedStack B S hS ℛ := by
@@ -803,7 +804,7 @@ theorem exists_fiber_lift_of_universallyInjective
   let r := cover.hom.hom.toFunctor.obj (Over.mk (𝟙 T))
   let q := inc.hom.hom.toFunctor.obj r
   let b : q.x.left ⟶ y.base := q.x.hom
-  let L := Functor.TwoYoneda.chosenLift 𝒴.val.val.p
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids y.base (Functor.Fiber.mk (a := y.obj) y.over) q.x
   let e : f.hom.hom.toFunctor.obj q.y ⟶ y.obj := q.iso.inv ≫ L.φ
   have he : 𝒴.val.val.p.IsHomLift b e := by
@@ -888,26 +889,26 @@ theorem exists_fiber_lift_of_universallyInjective
   have hQsndLft : AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFiniteType B S hS Q.snd :=
     AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyOfFiniteType_baseChange.{u, w}
       B S hS cover cover Q.swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare.{u, w}
           B S hS cover cover)) hcoverLft
-  let d (G : Q.pt ⟶ AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS T) : F ⟶ yoneda.obj T :=
+  let d (G : Q.pt ⟶ AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS T) : F ⟶ CategoryTheory.yoneda.obj T :=
     AlgebraicGeometry.Stack.morphismSpaceEquiv.{u, u + 1} B S hS Q.pt.val
       (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS T).val
-      F (yoneda.obj T) eF (schemePresheafEquivalenceOver T)
+      F (CategoryTheory.yoneda.obj T) eF (schemePresheafEquivalenceOver T)
       (Quotient.mk _ ⟨G.hom.hom.toFunctor, G.hom.hom.w⟩)
   have hlft (G : Q.pt ⟶ AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS T)
       (hG : AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFiniteType B S hS G)
-      (a' : V ⟶ T) (ha : yoneda.preimage (pV ≫ d G) = a') :
+      (a' : V ⟶ T) (ha : CategoryTheory.yoneda.preimage (pV ≫ d G) = a') :
       LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a') := by
     rw [← ha]
     exact locallyOfFiniteType_etale_chart B S hS T V (d G)
       (isLocallyOfFiniteType_morphismSpaceEquiv.{u, w} B S hS
         (AlgebraicGeometry.Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType
-          B S hS) G hG F (yoneda.obj T) hF
+          B S hS) G hG F (CategoryTheory.yoneda.obj T) hF
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) eF
         (schemePresheafEquivalenceOver T)) pV hpVEtale
-  have ha₁ : yoneda.preimage (pV ≫ d Q.fst) = a₁ := by
+  have ha₁ : CategoryTheory.yoneda.preimage (pV ≫ d Q.fst) = a₁ := by
     rw [yoneda_preimage_eq_yonedaEquiv, yonedaEquiv_comp]
     convert
       morphismSpaceEquiv_to_scheme_apply B S hS Q.pt.val T F eF
@@ -915,7 +916,7 @@ theorem exists_fiber_lift_of_universallyInjective
     simp [a₁, d, relPoint, Q,
       AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare]
     rfl
-  have ha₂ : yoneda.preimage (pV ≫ d Q.snd) = a₂ := by
+  have ha₂ : CategoryTheory.yoneda.preimage (pV ≫ d Q.snd) = a₂ := by
     rw [yoneda_preimage_eq_yonedaEquiv, yonedaEquiv_comp]
     convert
       morphismSpaceEquiv_to_scheme_apply B S hS Q.pt.val T F eF
@@ -1009,7 +1010,7 @@ theorem exists_fiber_lift_of_universallyInjective
       IsGenericPoint (a v) Set.univ by
     exact ⟨V.left.obj, a, hl, har.symm ▸ hr, hrest⟩
   have hk'Site : B.Contains (Spec (.of k')) := by
-    change (Spec (.of k')).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of k'))) < B.cutoff
     rw [← Scheme.size_congr hkIso.some]
     exact T.left.property
   have hTensorSite : B.Contains (Spec (.of (k' ⊗[y.carrier] k'))) :=
@@ -1168,21 +1169,21 @@ theorem exists_fiber_lift_of_universallyInjective
     cast (congrArg (fun W => F.obj (op W))
       (Functor.congr_obj eF.hom.w relLift))
       (eF.hom.functor.obj relLift).fiber.as
-  let gs : yoneda.obj U ⟶ F := (yonedaEquiv (X := U) (F := F)).symm s
+  let gs : CategoryTheory.yoneda.obj U ⟶ F := (yonedaEquiv (X := U) (F := F)).symm s
   let W := hpVSurj.1.pullback gs
   let tW : W ⟶ U := hpVSurj.1.snd gs
-  let vW : yoneda.obj W ⟶ yoneda.obj V := hpVSurj.1.fst gs
+  let vW : CategoryTheory.yoneda.obj W ⟶ CategoryTheory.yoneda.obj V := hpVSurj.1.fst gs
   have htW : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map tW) :=
     hpVSurj.2 gs vW tW (hpVSurj.1.isPullback gs)
-  have hsections : yoneda.preimage (gs ≫ d Q.fst) = uL ∧
-      yoneda.preimage (gs ≫ d Q.snd) = uR := by
+  have hsections : CategoryTheory.yoneda.preimage (gs ≫ d Q.fst) = uL ∧
+      CategoryTheory.yoneda.preimage (gs ≫ d Q.snd) = uR := by
     have henc : eF.hom.functor.obj relLift = ⟨U, Discrete.mk s⟩ :=
       presheafObject_eq_of_base_eq F _
         (Functor.congr_obj eF.hom.w relLift)
     let z := eF.inv.functor.obj ⟨U, Discrete.mk s⟩
     let δ : relLift ⟶ z := eF.unitIso.hom.app relLift ≫
       eF.inv.functor.map (eqToHom henc)
-    have hEq : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift
+    have hEq : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift
         (𝟙 U) (eqToHom henc) :=
       IsHomLift.eqToHom_codomain_lift_id _ rfl
     have hδ : Q.pt.val.val.p.IsHomLift (𝟙 U) δ := by
@@ -1190,7 +1191,7 @@ theorem exists_fiber_lift_of_universallyInjective
           (eF.unitIso.hom.app relLift) := eF.isHomLift_unitIso_hom_app relLift
       have hmap : Q.pt.val.val.p.IsHomLift (𝟙 U)
           (eF.inv.functor.map (eqToHom henc)) :=
-        Functor.isHomLift_map_of_comp_eq eF.inv.w (𝟙 U) (eqToHom henc)
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq eF.inv.w (𝟙 U) (eqToHom henc)
       simpa [δ] using IsHomLift.comp Q.pt.val.val.p (𝟙 U) (𝟙 U)
         (eF.unitIso.hom.app relLift) (eF.inv.functor.map (eqToHom henc))
     have hz : Q.pt.val.val.p.obj z = U :=
@@ -1208,8 +1209,8 @@ theorem exists_fiber_lift_of_universallyInjective
         Q.fst.hom.hom.toFunctor Q.fst.hom.hom.w U s]
       have hfin := hvia₁.symm
       simp only [z, Q, AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare,
-        CatFiberedInGroupoids.twoFibreProductSquare, relLift, oL,
-        TwoFibreProductOver.fst, TwoFibreProductOver.structureFunctor,
+        CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare, relLift, oL,
+        CategoryTheory.TwoFibreProductOver.fst, CategoryTheory.TwoFibreProductOver.structureFunctor,
         CategoryTheory.BasedCategory.ofFunctor, Over.mk_hom] at hfin
       exact hfin
     · rw [yoneda_preimage_eq_yonedaEquiv, yonedaEquiv_comp]
@@ -1220,23 +1221,23 @@ theorem exists_fiber_lift_of_universallyInjective
         Q.snd.hom.hom.toFunctor Q.snd.hom.hom.w U s]
       have hfin := hvia₂.symm
       simp only [z, Q, AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare,
-        CatFiberedInGroupoids.twoFibreProductSquare, relLift, oR,
-        TwoFibreProductOver.snd, TwoFibreProductOver.structureFunctor,
+        CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare, relLift, oR,
+        CategoryTheory.TwoFibreProductOver.snd, CategoryTheory.TwoFibreProductOver.structureFunctor,
         CategoryTheory.BasedCategory.ofFunctor, Over.mk_hom] at hfin
       exact hfin
-  let vSite : W ⟶ V := yoneda.preimage vW
-  have hproj (a' : V ⟶ T) (u : U ⟶ T) (d : F ⟶ yoneda.obj T)
-      (ha : yoneda.preimage (pV ≫ d) = a') (hu : yoneda.preimage (gs ≫ d) = u) :
+  let vSite : W ⟶ V := CategoryTheory.yoneda.preimage vW
+  have hproj (a' : V ⟶ T) (u : U ⟶ T) (d : F ⟶ CategoryTheory.yoneda.obj T)
+      (ha : CategoryTheory.yoneda.preimage (pV ≫ d) = a') (hu : CategoryTheory.yoneda.preimage (gs ≫ d) = u) :
       vSite ≫ a' = tW ≫ u := by
-    apply yoneda.map_injective
-    have hv : yoneda.map vSite = vW := yoneda.map_preimage vW
-    have ha' : yoneda.map a' = pV ≫ d := by
+    apply CategoryTheory.yoneda.map_injective
+    have hv : CategoryTheory.yoneda.map vSite = vW := CategoryTheory.yoneda.map_preimage vW
+    have ha' : CategoryTheory.yoneda.map a' = pV ≫ d := by
       rw [← ha]
-      exact yoneda.map_preimage _
-    have hu' : yoneda.map u = gs ≫ d := by
+      exact CategoryTheory.yoneda.map_preimage _
+    have hu' : CategoryTheory.yoneda.map u = gs ≫ d := by
       rw [← hu]
-      exact yoneda.map_preimage _
-    simp only [yoneda.map_comp, hv, ha', hu']
+      exact CategoryTheory.yoneda.map_preimage _
+    simp only [CategoryTheory.yoneda.map_comp, hv, ha', hu']
     simpa only [Category.assoc] using
       congrArg (fun z => z ≫ d) (hpVSurj.1.isPullback gs).w
   let tSch := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map tW
@@ -1291,3 +1292,4 @@ theorem exists_fiber_lift_of_universallyInjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

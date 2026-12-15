@@ -76,9 +76,10 @@ sheaves of the spaces-étale site.
 * [Stacks Project, Tag 04IQ](https://stacks.math.columbia.edu/tag/04IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -99,12 +100,13 @@ noncomputable def toOverMapIso {C : Type*} [Category C] [CartesianMonoidalCatego
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
   AlgebraicGeometry.hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-! ### The sheafification of a representable chart -/
@@ -505,3 +507,4 @@ theorem isLocallyRinged_chartLocalizationRingedToposInverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

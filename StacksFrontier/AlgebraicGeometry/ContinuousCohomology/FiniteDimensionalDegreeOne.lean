@@ -298,7 +298,7 @@ theorem cocyclesToExt_surjective :
   let K := trivialModule.{u, v, w} k G
   let F := continuousModuleUnderlying.{u, v, max u v w} k G
   obtain ⟨E, i, p, hz, hE, hξ⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (Stacks.Injectives.ContinuousModule.{u, v, max u v w} k G) K V).1 ξ
   have hMapped : ((ShortComplex.mk i p hz).map F).ShortExact := hE.map_of_exact F
   have hp : Function.Surjective (F.map p).hom :=

@@ -34,7 +34,7 @@ universe u v w z
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Local criterion at a prime.** A finite module over the target which is flat over the base
 becomes free after localizing at a prime `q` as soon as its fibre `T ⊗ M_q` over
@@ -104,7 +104,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 section Fibres
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
-  [IsNoetherian X] [IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f] [Flat f]
 
 end Fibres

@@ -34,18 +34,20 @@ closed immersion, with its ideal computed.
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Z : AlgebraicSpaces B S hS} {T T' : BigFppfOver B S hS}
   (π : X ⟶ schemeSpace T) (ι : T' ⟶ T) (i : Z ⟶ X) (p : Z ⟶ schemeSpace T')
   (hpb : IsPullback i p π (schemeSpaceMap ι))
@@ -100,7 +102,7 @@ def targetScalars :
         ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map g.unop)).appTop).hom
           a = _
-    rw [← Scheme.Hom.comp_appTop, ← Functor.map_comp, hp]⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hp]⟩
   map_one' := Subtype.ext (funext fun _ => map_one _)
   map_mul' a b := Subtype.ext (funext fun _ => map_mul _ a b)
   map_zero' := Subtype.ext (funext fun _ => map_zero _)
@@ -120,8 +122,8 @@ private theorem relativelyRepresentable_of_isPullback
   MorphismProperty.of_isPullback ((AlgebraicSpaces.isPullback_hom B S hS hpb).flip)
     (Functor.relativelyRepresentable.map yoneda _)
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 include hpb in
 /-- **The ideal of the base change on an affine chart.** On an affine étale chart `V` of `X` the
@@ -130,24 +132,24 @@ kernel of the structure map of `i` is the extension of `J = ker(Γ(T) ⟶ Γ(T')
 theorem ker_structureSharp_obj_of_isAffine_of_isPullback
     (hsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map ι).appTop.hom)
     (V : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     RingHom.ker ((structureSharp B S hS i).hom.app (op V)).hom =
       Ideal.map ((BigFppfOver.toScheme B S hS).map (chartToTarget B S hS π V)).appTop.hom
         (siteMapKer B S hS ι) := by
   have hf := relativelyRepresentable_of_isPullback B S hS π ι i p hpb
   rw [ker_structureSharp_eq B S hS _ hf V, chartPullbackRingHom_chartBaseChangeArrow,
-    Scheme.Γ_map_op]
+    AlgebraicGeometry.Scheme.Γ_map_op]
   exact GoodDiagramKer.ker_eq_map_of_isPushout_of_surjective
     ((BigFppfOver.toScheme B S hS).map ι).appTop.hom
     ((BigFppfOver.toScheme B S hS).map (chartToTarget B S hS π V)).appTop.hom
     ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (hf.fst V.obj.hom ≫ p.hom))).appTop.hom
     ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).appTop.hom
-    (isPushout_appTop_of_isPullback ((isPullback_chart_of_isPullback B S hS π ι i p hpb hf V).map
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback ((isPullback_chart_of_isPullback B S hS π ι i p hpb hf V).map
       (BigFppfOver.toScheme B S hS))) hsurj
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 include hpb in
 /-- **The elements of `J` lie in the ideal of the base change on every chart**: the base change
 of `Z` to a chart lies over `T'`, on which `J` vanishes. -/
@@ -157,16 +159,16 @@ theorem mem_ker_structureSharp_of_isPullback (V : SmallEtale B S hS X.obj)
       RingHom.ker ((structureSharp B S hS i).hom.app (op V)).hom := by
   have hf := relativelyRepresentable_of_isPullback B S hS π ι i p hpb
   rw [ker_structureSharp_eq B S hS _ hf V, chartPullbackRingHom_chartBaseChangeArrow,
-    Scheme.Γ_map_op]
+    AlgebraicGeometry.Scheme.Γ_map_op]
   have hw := congrArg (fun q => ((BigFppfOver.toScheme B S hS).map q).appTop)
     (isPullback_chart_of_isPullback B S hS π ι i p hpb hf V).w
-  simp only [Functor.map_comp, Scheme.Hom.comp_appTop] at hw
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop] at hw
   refine RingHom.mem_ker.mpr ((congrArg (fun f => f.hom a) hw.symm).trans ?_)
   rw [CommRingCat.hom_comp, RingHom.comp_apply, RingHom.mem_ker.mp ha]
   exact map_zero _
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 include hpb in
 /-- **`J` kills every direct image along the base change.** -/
 theorem globalSmul_modulePushforward_of_isPullback
@@ -201,7 +203,7 @@ theorem annihilatedByKerIdeal_idealQuotient_of_isPullback
   rw [map_zero]
   refine (PresheafOfModules.map_smul
     (idealQuotient (targetScalars B S hS π) M (siteMapKer B S hS ι ^ 1)).val g.op r y).trans ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
   have hrW : (structureRingSheaf B S hS X).obj.map g.op r ∈
       Ideal.map (ringHomChartHom X.obj X.property (targetScalars B S hS π) W) (siteMapKer B S
           hS ι) := by
@@ -230,8 +232,8 @@ def baseChangeQuotientUnitMap (M : Modules.{u, u} B S hS X.obj X.property) :
       ← Stacks.Cohomology.SiteModules.comp_globalSmul,
       globalSmul_modulePushforward_of_isPullback B S hS π ι i p hpb ha, comp_zero])
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- Precomposed with the quotient map `M ⟶ M / J M`, `baseChangeQuotientUnitMap` is the unit
 `M ⟶ i_* i^* M`. -/
 @[reassoc (attr := simp)]
@@ -301,3 +303,4 @@ theorem idealQuotientπ_baseChangeQuotientIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

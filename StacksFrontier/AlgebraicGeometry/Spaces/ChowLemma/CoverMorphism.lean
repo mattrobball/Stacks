@@ -67,15 +67,17 @@ needs the induction on the fibre degree. Neither is here.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism from the complement of the diagonals into the `(n+1)`-fold fibre power of the
 compactification over the base.** All the factors are the same object `Y` of the site and all the
@@ -171,7 +173,7 @@ theorem toSchemeImageObj_comp_chowProj (i : Fin (n + 1)) :
       (BigFppfOver.toScheme B S hS).map
         (SpacesEtale.diagonalComplementProj B S hS X Wch c hc hsep (n + 1) V e i) ≫
       (BigFppfOver.toScheme B S hS).map j := by
-    rw [← Category.assoc, Scheme.Hom.toImage_imageι, h1]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, h1]
   exact h2
 
 /-! ### The open `W ⊆ Y` and the members of the covering of `X'` -/
@@ -190,7 +192,7 @@ immersion has range inside the preimage of its image.** -/
 theorem range_subset_preimage_chartOpensRange {A D : BigFppfOver B S hS} (k : A ⟶ D)
     (hk : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map k))
-    {T A' : Scheme.{u}} (gg : T ⟶ (BigFppfOver.toScheme B S hS).obj D) (a : A' ⟶ T)
+    {T A' : AlgebraicGeometry.Scheme.{u}} (gg : T ⟶ (BigFppfOver.toScheme B S hS).obj D) (a : A' ⟶ T)
     (b : A' ⟶ (BigFppfOver.toScheme B S hS).obj A)
     (h : a ≫ gg = b ≫ (BigFppfOver.toScheme B S hS).map k) :
     Set.range ⇑a ⊆ (gg ⁻¹ᵁ chartOpensRange B S hS k hk : Set T) := by
@@ -207,7 +209,7 @@ inside that image.** -/
 theorem range_ι_comp_subset_chartOpensRange {A D : BigFppfOver B S hS} (k : A ⟶ D)
     (hk : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map k))
-    {T : Scheme.{u}} (gg : T ⟶ (BigFppfOver.toScheme B S hS).obj D) :
+    {T : AlgebraicGeometry.Scheme.{u}} (gg : T ⟶ (BigFppfOver.toScheme B S hS).obj D) :
     Set.range ⇑((gg ⁻¹ᵁ chartOpensRange B S hS k hk).ι ≫ gg) ⊆
       Set.range ⇑((BigFppfOver.toScheme B S hS).map k) := by
   have := hk
@@ -303,15 +305,15 @@ theorem exists_chowCoverHom (q : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))
             (chowToOverProd B S hS X Wch c hc hsep Yo j n V e)).toImage ≫
           ((BigFppfOver.toScheme B S hS).map
             (chowToOverProd B S hS X Wch c hc hsep Yo j n V e)).imageι) := by
-      rw [Scheme.Hom.toImage_imageι]
+      rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact hVqc
     have := h0
-    exact QuasiCompact.of_comp
+    exact AlgebraicGeometry.QuasiCompact.of_comp
       (((BigFppfOver.toScheme B S hS).map
         (chowToOverProd B S hS X Wch c hc hsep Yo j n V e)).toImage)
       (((BigFppfOver.toScheme B S hS).map
         (chowToOverProd B S hS X Wch c hc hsep Yo j n V e)).imageι)
-  have hvdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map
+  have hvdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map
       (toSchemeImageObj B S hS (chowToOverProd B S hS X Wch c hc hsep Yo j n V e))) := by
     rw [toSchemeImageObj_toScheme]
     exact @Scheme.Hom.isSchemeTheoreticallyDominant_toImage _ _ _ hVqc
@@ -386,3 +388,4 @@ theorem exists_chowCoverHom (q : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

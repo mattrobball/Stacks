@@ -26,13 +26,15 @@ since `d` kills the image of `R`, so they glue to a cocycle `c ∈ Γ(T, I¹)`. 
 * `AlgebraicGeometry.PuncturedRestriction.exists_eq_sub_of_cocycle`: the vanishing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.PuncturedRestriction
+open scoped _root_.AlgebraicGeometry
 
 section CechOne
 
@@ -284,3 +286,4 @@ end CechOne
 end AlgebraicGeometry.PuncturedRestriction
 
 end
+end Stacks

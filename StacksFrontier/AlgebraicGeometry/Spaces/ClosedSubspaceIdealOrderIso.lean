@@ -83,15 +83,17 @@ between them; `AlgebraicGeometry.Space.ker_fSharp_app` records this.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure map of the ringed topos has the same kernel on sections -/
 
@@ -125,7 +127,7 @@ associated sheaf of modules is quasi-coherent in the sense of Stacks 03DL(6).  T
 right-hand side of the correspondence of Stacks 03MB. -/
 abbrev QuasicoherentIdeals (X : AlgebraicSpaces B S hS) :=
   {I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule //
-    I.toSheafOfModules.IsQuasicoherentOnSite}
+    (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)}
 
 variable (X : AlgebraicSpaces B S hS)
 
@@ -138,9 +140,9 @@ Injectivity is not a hypothesis: it is
 `AlgebraicGeometry.Space.definingIdealSheaf_injective`. -/
 theorem toDual_definingIdealSheaf_bijective
     (hq : ∀ Z : ClosedSubspaces B S hS X.obj,
-      (definingIdealSheaf B S hS X Z).toSheafOfModules.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules))
     (hr : ∀ I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) →
         ∃ Z : ClosedSubspaces B S hS X.obj, definingIdealSheaf B S hS X Z = I) :
     Function.Bijective (fun Z : ClosedSubspaces B S hS X.obj =>
       OrderDual.toDual (α := QuasicoherentIdeals B S hS X)
@@ -157,7 +159,7 @@ unconditional: the forward implication is
 `AlgebraicGeometry.Space.le_of_definingIdealSheaf_le`. -/
 theorem toDual_definingIdealSheaf_le_toDual_iff
     (hq : ∀ Z : ClosedSubspaces B S hS X.obj,
-      (definingIdealSheaf B S hS X Z).toSheafOfModules.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules))
     (Z W : ClosedSubspaces B S hS X.obj) :
     (OrderDual.toDual (α := QuasicoherentIdeals B S hS X)
         ⟨definingIdealSheaf B S hS X Z, hq Z⟩) ≤
@@ -179,9 +181,9 @@ beyond `AlgebraicGeometry.Space.definingIdealOrderEmbedding`, and neither is
 available.  See the module documentation. -/
 noncomputable def closedSubspaceIdealOrderIso
     (hq : ∀ Z : ClosedSubspaces B S hS X.obj,
-      (definingIdealSheaf B S hS X Z).toSheafOfModules.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules))
     (hr : ∀ I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) →
         ∃ Z : ClosedSubspaces B S hS X.obj, definingIdealSheaf B S hS X Z = I) :
     {e : ClosedSubspaces B S hS X.obj ≃o (QuasicoherentIdeals B S hS X)ᵒᵈ //
       ∀ (Z : ClosedSubspaces B S hS X.obj) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
@@ -197,3 +199,4 @@ noncomputable def closedSubspaceIdealOrderIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

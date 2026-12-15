@@ -183,7 +183,7 @@ and the finiteness of the support of `f_*𝒪_{X'}/𝒪_X` is
 `Stacks.GlueSquishFactor.finite_supp_cokernel_structureUnitHom`. -/
 theorem sumSheafMultiplicity_cokernel_lt_of_mem_supp_right {k : Type u} [Field k]
     {X' X : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    (hcoh : (cokernel (structureUnitHom f)).IsCoherent) (U : X.Opens) [IsIso (f ∣_ U)]
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f)))) (U : X.Opens) [IsIso (f ∣_ U)]
     (hUfin : Set.Finite ((U : Set X)ᶜ)) {A : X.Modules} (a : unitModule X ⟶ A)
     (b : A ⟶ (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules)) [Mono a]
     [Mono b] (hab : a ≫ b = structureUnitHom f) {x₀ : X}
@@ -201,7 +201,7 @@ theorem sumSheafMultiplicity_cokernel_lt_of_mem_supp_right {k : Type u} [Field k
 `f`. -/
 theorem sumSheafMultiplicity_cokernel_lt_of_mem_supp_left {k : Type u} [Field k]
     {X' X : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    (hcoh : (cokernel (structureUnitHom f)).IsCoherent) (U : X.Opens) [IsIso (f ∣_ U)]
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f)))) (U : X.Opens) [IsIso (f ∣_ U)]
     (hUfin : Set.Finite ((U : Set X)ᶜ)) {A : X.Modules} (a : unitModule X ⟶ A)
     (b : A ⟶ (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules)) [Mono a]
     [Mono b] (hab : a ≫ b = structureUnitHom f) {x₀ : X}

@@ -290,8 +290,8 @@ exterior powers of a sheaf of modules, in the group of series with constant term
 def altExteriorChernProduct (D : TotalChernClassSeries C G sX R) (E : X.Modules) (r : ℕ) :
     UnitalSeries R :=
   ∏ n ∈ Finset.range (r + 1),
-    (⟨D.ch (Scheme.Modules.exteriorPower E (n : ℤ)),
-        D.ch_apply_zero (Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R) ^ ((-1 : ℤ) ^ n)
+    (⟨D.ch (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ)),
+        D.ch_apply_zero (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R) ^ ((-1 : ℤ) ^ n)
 
 /-! ### Stacks 0FEE -/
 
@@ -307,7 +307,7 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
     {r : ℕ} [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     (hr : r ≠ 0) (t : Fin r → chowCohomologyComponent C G sX 1)
     (hE : D.ch E = (∏ i, oneAddDegreeOne R (t i) : UnitalSeries R).val)
-    (hwedge : ∀ n ≤ r, D.ch (Scheme.Modules.exteriorPower E (n : ℤ))
+    (hwedge : ∀ n ≤ r, D.ch (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ))
       = (rootTotalChern R t ((Finset.univ : Finset (Fin r)).powersetCard n)).val) :
     (∀ n, 0 < n → n < r → (altExteriorChernProduct D E r).val n = 0) ∧
       (altExteriorChernProduct D E r).val r
@@ -369,8 +369,8 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
       omega
     rw [Finset.powersetCard_eq_empty.mpr hlt, Finset.sum_empty]
   -- the two halves of the alternating product
-  set Qe : UnitalSeries R := rootTotalChern R t (evenCardSubsets r) with hQe
-  set Qo : UnitalSeries R := rootTotalChern R t (oddCardSubsets r) with hQo
+  set Qe : UnitalSeries R := rootTotalChern R t (AlgebraicGeometry.evenCardSubsets r) with hQe
+  set Qo : UnitalSeries R := rootTotalChern R t (AlgebraicGeometry.oddCardSubsets r) with hQo
   have hzpowProd : ∀ (z : ℤ) {κ : Type} (q : Finset κ) (f : κ → UnitalSeries R),
       (∏ k ∈ q, f k) ^ z = ∏ k ∈ q, f k ^ z := fun z κ q f =>
     map_prod (zpowGroupHom z) f q
@@ -378,15 +378,15 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
   -- regrouping the alternating product over all subsets
   have hregroup : altExteriorChernProduct D E r = Qe * Qo⁻¹ := by
     have hfac : ∀ n ∈ Finset.range (r + 1),
-        (⟨D.ch (Scheme.Modules.exteriorPower E (n : ℤ)),
-            D.ch_apply_zero (Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R)
+        (⟨D.ch (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ)),
+            D.ch_apply_zero (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R)
               ^ ((-1 : ℤ) ^ n)
           = ∏ I ∈ (Finset.univ : Finset (Fin r)).powersetCard n,
               oneAddDegreeOne R (∑ i ∈ I, t i) ^ ((-1 : ℤ) ^ #I) := by
       intro n hn
       have hn' : n ≤ r := by have := Finset.mem_range.mp hn; omega
-      rw [show (⟨D.ch (Scheme.Modules.exteriorPower E (n : ℤ)),
-            D.ch_apply_zero (Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R)
+      rw [show (⟨D.ch (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ)),
+            D.ch_apply_zero (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ))⟩ : UnitalSeries R)
           = rootTotalChern R t ((Finset.univ : Finset (Fin r)).powersetCard n) from
         Subtype.ext (hwedge n hn'), rootTotalChern, hzpowProd]
       refine Finset.prod_congr rfl fun I hI => ?_
@@ -400,12 +400,12 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
       rw [← h, Finset.powerset_univ]
     have heven : ∏ I ∈ Finset.univ.filter (fun I : Finset (Fin r) => Even #I),
         oneAddDegreeOne R (∑ i ∈ I, t i) ^ ((-1 : ℤ) ^ #I) = Qe := by
-      rw [hQe, rootTotalChern, evenCardSubsets]
+      rw [hQe, rootTotalChern, AlgebraicGeometry.evenCardSubsets]
       refine Finset.prod_congr rfl fun I hI => ?_
       rw [Even.neg_one_pow (Finset.mem_filter.mp hI).2, zpow_one]
     have hodd : ∏ I ∈ Finset.univ.filter (fun I : Finset (Fin r) => ¬ Even #I),
         oneAddDegreeOne R (∑ i ∈ I, t i) ^ ((-1 : ℤ) ^ #I) = Qo⁻¹ := by
-      rw [hQo, rootTotalChern, oddCardSubsets, ← Finset.prod_inv_distrib]
+      rw [hQo, rootTotalChern, AlgebraicGeometry.oddCardSubsets, ← Finset.prod_inv_distrib]
       refine Finset.prod_congr rfl fun I hI => ?_
       rw [Odd.neg_one_pow (Nat.not_even_iff_odd.mp (Finset.mem_filter.mp hI).2), zpow_neg_one]
     rw [altExteriorChernProduct, Finset.prod_congr rfl hfac, hpow,
@@ -418,7 +418,7 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
     calc #p ≤ #(Finset.univ : Finset (Finset (Fin r))) := Finset.card_le_card (Finset.subset_univ p)
       _ = 2 ^ r := by simp
   have hhalf : ∀ p : Finset (Finset (Fin r)), (rootTotalChern R t p).val
-      = ∑ j ∈ Finset.range (2 ^ r + 1), subsetSumEsymm v p j := by
+      = ∑ j ∈ Finset.range (2 ^ r + 1), AlgebraicGeometry.subsetSumEsymm v p j := by
     intro p
     rw [rootTotalChern, hvalProd, Finset.prod_congr rfl fun I _ => honeAdd I,
       hexpand p (fun I => ∑ i ∈ I, v i) (2 ^ r) (hbound p)]
@@ -426,20 +426,20 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
   -- the difference of the two halves, degreewise
   set Δ : chowCohomologySeries C G sX := Qe.val - Qo.val with hΔdef
   have hΔsum : Δ = ∑ j ∈ Finset.range (2 ^ r + 1),
-      (subsetSumEsymm v (evenCardSubsets r) j - subsetSumEsymm v (oddCardSubsets r) j) := by
+      (AlgebraicGeometry.subsetSumEsymm v (AlgebraicGeometry.evenCardSubsets r) j - AlgebraicGeometry.subsetSumEsymm v (AlgebraicGeometry.oddCardSubsets r) j) := by
     rw [hΔdef, hQe, hQo, hhalf, hhalf, ← Finset.sum_sub_distrib]
   have hrM : r < 2 ^ r + 1 := by have := Nat.lt_two_pow_self (n := r); omega
   have hΔapply : ∀ n ≤ r, Δ n
-      = (subsetSumEsymm v (evenCardSubsets r) n - subsetSumEsymm v (oddCardSubsets r) n) n := by
+      = (AlgebraicGeometry.subsetSumEsymm v (AlgebraicGeometry.evenCardSubsets r) n - AlgebraicGeometry.subsetSumEsymm v (AlgebraicGeometry.oddCardSubsets r) n) n := by
     intro n hn
     rw [hΔsum, Finset.sum_apply,
       Finset.sum_eq_single_of_mem n (Finset.mem_range.mpr (by omega))]
     intro b _ hb
-    exact ((hconcEsymm (evenCardSubsets r) (fun I => ∑ i ∈ I, v i) hvsum b).sub
-      (hconcEsymm (oddCardSubsets r) (fun I => ∑ i ∈ I, v i) hvsum b)) n (Ne.symm hb)
+    exact ((hconcEsymm (AlgebraicGeometry.evenCardSubsets r) (fun I => ∑ i ∈ I, v i) hvsum b).sub
+      (hconcEsymm (AlgebraicGeometry.oddCardSubsets r) (fun I => ∑ i ∈ I, v i) hvsum b)) n (Ne.symm hb)
   have hΔzero : ∀ n < r, Δ n = 0 := by
     intro n hn
-    rw [hΔapply n hn.le, subsetSumEsymm_even_eq_odd v hn, sub_self]
+    rw [hΔapply n hn.le, AlgebraicGeometry.subsetSumEsymm_even_eq_odd v hn, sub_self]
     rfl
   -- the degree-`r` Chern class, from the roots
   have hcr : D.ch E r = (∏ i, v i) r := by
@@ -456,7 +456,7 @@ theorem altExteriorChernProduct_apply (D : TotalChernClassSeries C G sX R) (E : 
     · intro b _ hb
       exact hconcEsymm (Finset.univ : Finset (Fin r)) v hvconc b r (Ne.symm hb)
   have hΔtop : Δ r = -(Nat.factorial (r - 1) • D.ch E r) := by
-    rw [hΔapply r le_rfl, subsetSumEsymm_even_sub_odd v hr, Pi.neg_apply, Pi.smul_apply, hcr]
+    rw [hΔapply r le_rfl, AlgebraicGeometry.subsetSumEsymm_even_sub_odd v hr, Pi.neg_apply, Pi.smul_apply, hcr]
   -- transporting the difference to the alternating product
   set W : chowCohomologySeries C G sX := (altExteriorChernProduct D E r).val - 1 with hW
   have hprodEq : Δ = chowSeriesMul R.gradedMul Qo.val W := by

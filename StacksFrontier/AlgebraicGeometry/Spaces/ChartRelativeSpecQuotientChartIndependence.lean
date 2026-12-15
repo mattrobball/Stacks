@@ -120,25 +120,27 @@ atlas" into "the relative spectrum".
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The atlas of the quotient at a second chart -/
 
 section ChartAtlas
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (hsq : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₂)) V₂.obj.hom V₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hV' : B.Contains (chartRelativeSpec B S hS X A hA V'))
     (hV₂ : B.Contains (chartRelativeSpec B S hS X A hA V₂))
@@ -221,10 +223,10 @@ include hsq hsurj hV'' in
 along `ν`. -/
 theorem presheafSurjective_chartRelativeSpecQuotientChartAtlas
     (hW₂surj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W₂.obj.hom) :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (chartRelativeSpecQuotientChartAtlas B S hS X A hA pr₁ pr₂ hV' hV₂ hW₂ m) := by
   exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
     (isPullback_chartRelativeSpecQuotientChartAtlas B S hS X A hA pr₁ pr₂ hsq hsurj hV' hV₂ hV''
@@ -237,7 +239,7 @@ include hsq hsurj hV'' in
 site. -/
 theorem presheafEtale_chartRelativeSpecQuotientChartAtlas :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (chartRelativeSpecQuotientChartAtlas B S hS X A hA pr₁ pr₂ hV' hV₂ hW₂ m) := by
   exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
     (isPullback_chartRelativeSpecQuotientChartAtlas B S hS X A hA pr₁ pr₂ hsq hsurj hV' hV₂ hV''
@@ -305,7 +307,7 @@ representable, surjective and étale, and its kernel pair is the relation of the
 The uniqueness clause is what makes the comparison of two relative spectra canonical. -/
 theorem existsUnique_desc_chartRelativeSpecQuotientChartAtlas
     (hW₂surj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W₂.obj.hom)
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
@@ -331,7 +333,7 @@ end ChartAtlas
 
 section Comparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V₂ W' W₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (qr₁ qr₂ : W' ⟶ W₂)
@@ -340,10 +342,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hsq' : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₂)) W₂.obj.hom W₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hsurj' : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W₂.obj.hom)
     (hV' : B.Contains (chartRelativeSpec B S hS X A hA V'))
     (hV₂ : B.Contains (chartRelativeSpec B S hS X A hA V₂))
@@ -419,7 +421,7 @@ variable {Z' Z : SmallEtale B S hS X.obj} (zr₁ zr₂ : Z' ⟶ Z)
     (hsqz : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map zr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map zr₂)) Z.obj.hom Z.obj.hom)
     (hsurjz : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       Z.obj.hom)
     (hZ' : B.Contains (chartRelativeSpec B S hS X A hA Z'))
     (hZ : B.Contains (chartRelativeSpec B S hS X A hA Z))
@@ -463,7 +465,7 @@ end Comparison
 
 section Refinement
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The binary product of two étale charts is their fibre product over the presheaf.**  The
 product of `AlgebraicGeometry.Space.SmallEtale.prodObj` is built from the representability of
@@ -484,10 +486,10 @@ variable (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.pr
     (hsq' : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₂)) W₂.obj.hom W₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hsurj' : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W₂.obj.hom)
 
 include hsurj hsurj' in
@@ -496,18 +498,18 @@ structure morphism is by construction the second projection followed by the seco
 the second projection is the base change of the first chart along the second. -/
 theorem presheafSurjective_prodObj_hom :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (SmallEtale.prodObj B S hS X.obj V₂ W₂).obj.hom := by
   have := surjective_isStableUnderComposition.{u}
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hsnd : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map
         (SmallEtale.prodSnd B S hS X.obj V₂ W₂))) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -601,3 +603,4 @@ end Refinement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

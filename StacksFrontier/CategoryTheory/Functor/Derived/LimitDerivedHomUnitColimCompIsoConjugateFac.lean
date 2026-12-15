@@ -23,11 +23,13 @@ nothing can be proved about how it interacts with anything else.
   second derived functor with its underived functor, is the image of the comparison of the first.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section
 
@@ -56,11 +58,11 @@ theorem rightKanExtensionConjugateIso_hom_app_comp [LF₁.IsRightKanExtension α
         LF₂.map (iso.inv.app M) ≫ α₂.app (G.obj M) ≫ β.inv.app M =
       E.map (α₁.app M) := by
   have : (LF₁ ⋙ E).IsRightKanExtension
-      ((associator _ _ _).inv ≫ whiskerRight α₁ E) :=
-    (isRightKanExtension_postcompose₂_iff LF₁ α₁ E).2 inferInstance
+      ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight α₁ E) :=
+    (Functor.isRightKanExtension_postcompose₂_iff LF₁ α₁ E).2 inferInstance
   have := isRightKanExtension_rightKanExtensionConjugateCounit LF₂ α₂ E iso β
   rw [← rightKanExtensionConjugateCounit_app LF₂ α₂ E iso β M]
-  simp [rightKanExtensionConjugateIso, rightKanExtensionUnique]
+  simp [rightKanExtensionConjugateIso, Functor.rightKanExtensionUnique]
 
 end
 
@@ -83,9 +85,9 @@ theorem totalLeftDerivedConjugateIso_hom_app_comp (L₁ : C₁ ⥤ D₁) (L₂ :
         (F₂.totalLeftDerived L₂ W₂).map (iso.inv.app M) ≫
           (F₂.totalLeftDerivedCounit L₂ W₂).app (G.obj M) ≫ β.inv.app M =
       E.map ((F₁.totalLeftDerivedCounit L₁ W₁).app M) :=
-  have := IsLeftDerivedFunctor.isRightKanExtension (F₁.totalLeftDerived L₁ W₁)
+  have := Functor.IsLeftDerivedFunctor.isRightKanExtension (F₁.totalLeftDerived L₁ W₁)
     (F₁.totalLeftDerivedCounit L₁ W₁) W₁
-  have := IsLeftDerivedFunctor.isRightKanExtension (F₂.totalLeftDerived L₂ W₂)
+  have := Functor.IsLeftDerivedFunctor.isRightKanExtension (F₂.totalLeftDerived L₂ W₂)
     (F₂.totalLeftDerivedCounit L₂ W₂) W₂
   rightKanExtensionConjugateIso_hom_app_comp _ (F₁.totalLeftDerivedCounit L₁ W₁) _
     (F₂.totalLeftDerivedCounit L₂ W₂) E iso β M
@@ -95,3 +97,4 @@ end
 end CategoryTheory.Functor
 
 end
+end Stacks

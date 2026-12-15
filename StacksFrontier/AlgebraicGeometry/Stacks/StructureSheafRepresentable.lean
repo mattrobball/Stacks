@@ -48,16 +48,18 @@ equivalence of categories, and the identification of the structure sheaves.
 * [Stacks Project, Tag 06TW](https://stacks.math.columbia.edu/tag/06TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (X : BigFppfOver B S hS) (e : StacksRepresentableCFG.RepresentableBy p X)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -75,8 +77,8 @@ theorem representableBy_isContinuous_and_isCocontinuous :
         (associatedTopology B S hS (Over.forget X) τ) :=
   have : p.IsFibered := hp.isFibered
   have : (Over.forget X).IsFibered :=
-    (Functor.IsFiberedInGroupoids.over_forget X).isFibered
-  ((Functor.IsFiberedInGroupoids.over_forget X).isFibredOneMorphism e.hom.w
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X).isFibered
+  ((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X).isFibredOneMorphism e.hom.w
     (p𝒳 := p)).isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))
 
 include hτ
@@ -92,10 +94,10 @@ theorem structureSheaf_representableBy
           (associatedTopology B S hS p τ)
           (associatedTopology B S hS (Over.forget X) τ)).obj
         (structureSheaf B S hS (Over.forget X)
-          (Functor.IsFiberedInGroupoids.over_forget X) τ hτ) =
+          (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) τ hτ) =
       structureSheaf B S hS p hp τ hτ :=
   sheafPushforwardContinuous_structureSheaf B S hS p (Over.forget X) e.hom.functor hp
-    (Functor.IsFiberedInGroupoids.over_forget X) τ hτ e.hom.w
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) τ hτ e.hom.w
 
 /-- The underlying presheaf of commutative rings of the structure sheaf of `𝒳` is the
 restriction along the representing equivalence of that of the slice `(Sch/S)/X`: the ring of
@@ -103,7 +105,7 @@ sections over an object of `𝒳` is the ring of sections over its image. -/
 theorem structureSheaf_obj_representableBy :
     (structureSheaf B S hS p hp τ hτ).obj =
       e.hom.functor.op ⋙ (structureSheaf B S hS (Over.forget X)
-        (Functor.IsFiberedInGroupoids.over_forget X) τ hτ).obj := by
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) τ hτ).obj := by
   have h : p.op = e.hom.functor.op ⋙ (Over.forget X).op :=
     (congrArg (fun G : 𝒳 ⥤ BigFppfOver B S hS => G.op) e.hom.w).symm
   rw [structureSheaf_obj, structureSheaf_obj, h, Functor.assoc]
@@ -119,10 +121,11 @@ noncomputable def structureSheafRepresentableByIso
           (associatedTopology B S hS p τ)
           (associatedTopology B S hS (Over.forget X) τ)).obj
         (structureSheaf B S hS (Over.forget X)
-          (Functor.IsFiberedInGroupoids.over_forget X) τ hτ) ≅
+          (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) τ hτ) ≅
       structureSheaf B S hS p hp τ hτ :=
   eqToIso (structureSheaf_representableBy B S hS p hp X e τ hτ)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

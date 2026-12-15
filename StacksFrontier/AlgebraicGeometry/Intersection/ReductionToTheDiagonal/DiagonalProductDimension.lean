@@ -82,13 +82,13 @@ variable {k : Type u} [Field k] {X V W : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- The morphism `V ×ₖ W ⟶ X ×ₖ X` induced by a pair of morphisms `V ⟶ X`, `W ⟶ X` over
 `Spec k`. When both are closed immersions it exhibits `V × W` as a closed subscheme of the
 product. -/
-noncomputable def prodMap : (pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) ⟶ pullback f f :=
+noncomputable def prodMap : (Limits.pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) ⟶ Limits.pullback f f :=
   pullback.map (iV ≫ f) (iW ≫ f) f f iV iW (𝟙 _)
     ((Category.comp_id _).trans rfl) ((Category.comp_id _).trans rfl)
 
 /-- The morphism `V ×_X W ⟶ V ×ₖ W` from the scheme-theoretic intersection of two subschemes of
 `X` to their product over the base. -/
-noncomputable def interToProd : (pullback iV iW : Scheme.{u}) ⟶ pullback (iV ≫ f) (iW ≫ f) :=
+noncomputable def interToProd : (Limits.pullback iV iW : Scheme.{u}) ⟶ Limits.pullback (iV ≫ f) (iW ≫ f) :=
   pullback.map iV iW (iV ≫ f) (iW ≫ f) (𝟙 V) (𝟙 W) f (by simp) (by simp)
 
 /-- Closed immersions are stable under composition. -/
@@ -143,7 +143,7 @@ theorem prodMap_comp_interToProd :
 
 /-- The point of `V ×ₖ W` determined by a point of the scheme-theoretic intersection `V ×_X W`
 lies over the image of that point under the diagonal of `X`. -/
-theorem prodMap_interToProd_apply (ζ : ↑(pullback iV iW)) :
+theorem prodMap_interToProd_apply (ζ : ↑(Limits.pullback iV iW)) :
     prodMap f iV iW (interToProd f iV iW ζ) =
       pullback.diagonal f (iV (pullback.fst iV iW ζ)) := by
   rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, prodMap_comp_interToProd,
@@ -172,14 +172,14 @@ With `Z` the closure of `ξ` this is
 the half of the numerical hypothesis of the reduction to the diagonal that concerns the local
 ideal of `V × W`; the other half, concerning the ideal of the diagonal, is
 `Stacks.Intersection.Diagonal.ringKrullDim_stalk_pullback_diagonal`. -/
-theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [IsVariety k f]
-    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(pullback iV iW)) :
-    ringKrullDim ((pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk (interToProd f iV iW ζ)) +
+theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [AlgebraicGeometry.IsVariety k f]
+    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(Limits.pullback iV iW)) :
+    ringKrullDim ((Limits.pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk (interToProd f iV iW ζ)) +
         ringKrullDim (X.presheaf.stalk (iV (pullback.fst iV iW ζ))) =
       ringKrullDim (V.presheaf.stalk (pullback.fst iV iW ζ)) +
         ringKrullDim (W.presheaf.stalk (pullback.snd iV iW ζ)) + topologicalKrullDim X := by
-  set P := (pullback f f : Scheme.{u}) with hP
-  set Q := (pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) with hQ
+  set P := (Limits.pullback f f : Scheme.{u}) with hP
+  set Q := (Limits.pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) with hQ
   set m : Q ⟶ P := prodMap f iV iW with hm
   set v : V := pullback.fst iV iW ζ with hv
   set w : W := pullback.snd iV iW ζ with hw
@@ -201,7 +201,7 @@ theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [IsVariety k f]
   have hptsnd : pullback.snd (iV ≫ f) (iW ≫ f) pt = w := by
     rw [hpt, hw, ← AlgebraicGeometry.Scheme.Hom.comp_apply, interToProd_comp_snd]
   have hmpt : m pt = pullback.diagonal f ξ := by
-    have := congrArg (fun n : (pullback iV iW : Scheme.{u}) ⟶ P => n ζ)
+    have := congrArg (fun n : (Limits.pullback iV iW : Scheme.{u}) ⟶ P => n ζ)
       (prodMap_comp_interToProd f iV iW)
     simpa [hpt, hm, hξ, hv] using this
   let : Algebra k (X.residueField ξ) :=
@@ -230,14 +230,14 @@ theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [IsVariety k f]
     have h1 := trdeg_residueField_eq_of_isClosedImmersion_of_eq pr m pt hmpt
     have h2 := trdeg_residueField_eq_of_isClosedImmersion_of_eq pr (pullback.diagonal f) ξ rfl
     exact h1.symm.trans h2
-  have hformQ := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Q q pt
-  have hformV := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k V gV v
-  have hformW := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k W gW w
-  have hformX := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X gX ξ
-  have hB2M := topologicalKrullDimAt_pullback k (iV ≫ f) (iW ≫ f) pt
+  have hformQ := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Q q pt
+  have hformV := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k V gV v
+  have hformW := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k W gW w
+  have hformX := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X gX ξ
+  have hB2M := AlgebraicGeometry.topologicalKrullDimAt_pullback k (iV ≫ f) (iW ≫ f) pt
   rw [hptfst, hptsnd] at hB2M
   have hdimX : topologicalKrullDim X = topologicalKrullDimAt X ξ :=
-    topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X gX ξ
+    AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X gX ξ
   rw [htQ] at hformQ
   rw [htV] at hformV
   rw [htW] at hformW
@@ -262,12 +262,12 @@ theorem ringKrullDim_stalk_prod_add_ringKrullDim_stalk [IsVariety k f]
 local ring map that the closed immersion `V ×ₖ W ⟶ X ×ₖ X` induces at the point of `V ×ₖ W`
 over `Δ(ξ)`, so the quotient of `𝒪_{X ×ₖ X, Δ(ξ)}` by it is the local ring of `V ×ₖ W` there. -/
 theorem ringKrullDim_quotient_stalk_ker_prodMap [IsClosedImmersion iV] [IsClosedImmersion iW]
-    (ζ : ↑(pullback iV iW)) :
-    ringKrullDim ((pullback f f).presheaf.stalk
+    (ζ : ↑(Limits.pullback iV iW)) :
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk
           (pullback.diagonal f (iV (pullback.fst iV iW ζ))) ⧸
         AlgebraicGeometry.IdealSheafData.stalk (prodMap f iV iW).ker
           (pullback.diagonal f (iV (pullback.fst iV iW ζ)))) =
-      ringKrullDim ((pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk (interToProd f iV iW ζ)) := by
+      ringKrullDim ((Limits.pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk (interToProd f iV iW ζ)) := by
   rw [← prodMap_interToProd_apply, AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion]
   exact ringKrullDim_eq_of_ringEquiv (RingHom.quotientKerEquivOfSurjective
     ((prodMap f iV iW).stalkMap_surjective (interToProd f iV iW ζ)))
@@ -283,9 +283,9 @@ scheme-theoretic intersection, with images `v`, `w` and `ξ`. Writing `J'` for t
 Together with `dim 𝒪_{X ×ₖ X, Δ(ξ)} = dim X + dim 𝒪_{X, ξ}`
 (`Stacks.Intersection.Diagonal.ringKrullDim_stalk_pullback_diagonal`) this is what transfers the
 dimension deficit of the pair `V`, `W` on `X` to the pair `Δ`, `V × W` on `X ×ₖ X`. -/
-theorem ringKrullDim_quotient_stalk_ker_prodMap_add [IsVariety k f]
-    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(pullback iV iW)) :
-    ringKrullDim ((pullback f f).presheaf.stalk
+theorem ringKrullDim_quotient_stalk_ker_prodMap_add [AlgebraicGeometry.IsVariety k f]
+    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(Limits.pullback iV iW)) :
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk
           (pullback.diagonal f (iV (pullback.fst iV iW ζ))) ⧸
         AlgebraicGeometry.IdealSheafData.stalk (prodMap f iV iW).ker
           (pullback.diagonal f (iV (pullback.fst iV iW ζ)))) +

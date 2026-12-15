@@ -93,7 +93,7 @@ universe x a v u v₂ u₂ r
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian Opposite
 
 section Coverings
 

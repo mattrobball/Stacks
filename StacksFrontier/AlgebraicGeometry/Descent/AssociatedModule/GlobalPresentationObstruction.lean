@@ -61,13 +61,15 @@ Nothing here is tagged: these are obstructions, not clauses of a source statemen
 * [Stacks Project, Tag 01B4](https://stacks.math.columbia.edu/tag/01B4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w₁ w₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {D : Type w₁} [Category.{w₂} D] {K : GrothendieckTopology D} {A : Sheaf K RingCat.{u}}
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -76,7 +78,7 @@ variable {D : Type w₁} [Category.{w₂} D] {K : GrothendieckTopology D} {A : S
 `free I ⟶ M` is the datum of a family `I → M.sections` of global sections of `M`, so if `M` has
 only the zero global section there is only the zero morphism. -/
 public theorem eq_zero_of_subsingleton_sections {I : Type u} {M : SheafOfModules.{u} A}
-    (hs : Subsingleton M.sections) (f : free (R := A) I ⟶ M) : f = 0 :=
+    (hs : Subsingleton M.sections) (f : _root_.SheafOfModules.free (R := A) I ⟶ M) : f = 0 :=
   M.freeHomEquiv.injective (funext fun _ ↦ hs.elim _ _)
 
 /-- **A module with no global sections presented by free modules is zero.**  The second map of a
@@ -84,8 +86,8 @@ presentation `free I₂ ⟶ free I₁ ⟶ M` is an epimorphism, being a cokernel
 zero by `SheafOfModules.eq_zero_of_subsingleton_sections`; an epimorphism which is zero has a
 zero target. -/
 public theorem isZero_of_isColimit_cokernelCofork_free {I₁ I₂ : Type u}
-    (α : free (R := A) I₂ ⟶ free I₁) {M : SheafOfModules.{u} A}
-    {π : free (R := A) I₁ ⟶ M} (hπ : α ≫ π = 0)
+    (α : _root_.SheafOfModules.free (R := A) I₂ ⟶ _root_.SheafOfModules.free I₁) {M : SheafOfModules.{u} A}
+    {π : _root_.SheafOfModules.free (R := A) I₁ ⟶ M} (hπ : α ≫ π = 0)
     (hc : IsColimit (CokernelCofork.ofπ π hπ)) (hs : Subsingleton M.sections) : IsZero M :=
   have : Epi π := by simpa using epi_of_isColimit_cofork hc
   IsZero.of_epi_eq_zero π (eq_zero_of_subsingleton_sections hs π)
@@ -93,8 +95,9 @@ public theorem isZero_of_isColimit_cokernelCofork_free {I₁ I₂ : Type u}
 end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {G : SheafOfModules.{u} (structureSheaf B S hS)}
 
 /-- **A module on the big fppf site of `S` with no global sections presented by free modules is
@@ -161,3 +164,4 @@ public abbrev HasLocalFreePresentations (G : SheafOfModules.{u} (structureSheaf 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

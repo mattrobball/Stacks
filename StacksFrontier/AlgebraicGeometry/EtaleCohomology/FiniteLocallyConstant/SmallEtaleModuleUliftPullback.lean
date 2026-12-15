@@ -33,17 +33,19 @@ inverse image, and identifies the Kan-extension inverse image of
 * [Stacks Project, Tag 00WX](https://stacks.math.columbia.edu/tag/00WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Exactness
 
-variable (X : Scheme.{u}) (Λ : Type r) [Ring Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [Ring Λ]
 
 /-- **Raising the module universe of a sheaf on a small étale site preserves finite limits.** -/
 theorem preservesFiniteLimits_sheafCompose_smallEtale_moduleUliftFunctor :
@@ -76,14 +78,14 @@ theorem preservesFiniteColimits_sheafCompose_smallEtale_moduleUliftFunctor :
   refine ⟨fun I _ _ ↦ ?_⟩
   let _ : PreservesColimitsOfShape I (ModuleCat.uliftFunctor.{v, u + 1} Λ) :=
     ModuleCat.uliftFunctor_preservesColimitsOfShape.{v, u + 1, 0, 0, r} Λ I
-  exact preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
+  exact CategoryTheory.preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
     (ModuleCat.uliftFunctor.{v, u + 1} Λ) I
 
 end Exactness
 
 section Pullback
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type r) [Ring Λ]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (Λ : Type r) [Ring Λ]
 
 /-- The universe lift of modules preserves the colimits computing the presheaf-level left Kan
 extension along base change of small étale sites. -/
@@ -108,7 +110,7 @@ def smallEtaleSheafPullbackModuleUliftIso
       (CostructuredArrow (Stacks.EtaleCohomology.smallEtaleBaseChange f).op Z)
       (ModuleCat.uliftFunctor.{v, u + 1} Λ) :=
     preservesColimitsOfShape_costructuredArrow_moduleUliftFunctor.{v} f Λ
-  (Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPullbackSheafComposeIso
+  (CategoryTheory.Functor.sheafPullbackSheafComposeIso (Stacks.EtaleCohomology.smallEtaleBaseChange f))
     (ModuleCat.{u + 1} Λ) Y.smallEtaleTopology X.smallEtaleTopology
     (ModuleCat.uliftFunctor.{v, u + 1} Λ) F
 
@@ -133,3 +135,4 @@ end KanComparison
 end AlgebraicGeometry
 
 end
+end Stacks

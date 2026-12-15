@@ -99,31 +99,31 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The module underlying an algebra on the small étale site -/
 
 /-- The structure morphism of a sheaf of commutative algebras on the small étale site of `S`,
 read as a morphism of sheaves of rings out of the structure sheaf of Stacks 03DU. -/
-def algebraStructureMap (A : Under (ringedTopos B S hS).O) :
-    structureSheaf B S hS ⟶ Stacks.SheafOfModules.Tensor.ringSheaf A.right :=
-  letI := Stacks.hasSheafCompose_forget₂_commRingCat.{u, u, u + 1} (topology B S hS)
-  (sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).map A.hom
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.algebraStructureMap (A : Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O) :
+    Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS ⟶ Stacks.SheafOfModules.Tensor.ringSheaf A.right :=
+  letI := Stacks.hasSheafCompose_forget₂_commRingCat.{u, u, u + 1} (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+  (sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).map A.hom
 
 /-- The module underlying a sheaf of commutative algebras on the small étale site of `S`: its own
 sheaf of rings, viewed as a module over itself and restricted along the structure morphism.  This
 is the same construction as `Stacks.RelativeSpec.AlgebraSheaf.underlyingModule`, read on the
 small étale site rather than on the Zariski site. -/
-def algebraUnderlyingModule (A : Under (ringedTopos B S hS).O) :
-    SheafOfModules.{u} (structureSheaf B S hS) :=
-  (SheafOfModules.restrictScalars.{u} (algebraStructureMap B S hS A)).obj
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.algebraUnderlyingModule (A : Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O) :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) :=
+  (SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SmallEtale.algebraStructureMap B S hS A)).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf A.right))
 
 /-- Quasi-coherence of a sheaf of commutative algebras on the small étale site of `S`:
 quasi-coherence on the site of its underlying module.  This is the condition
 `Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent` imposes, read on the small étale site. -/
-abbrev AlgebraIsQuasicoherent : ObjectProperty (Under (ringedTopos B S hS).O) :=
-  fun A => (algebraUnderlyingModule B S hS A).IsQuasicoherentOnSite
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent : ObjectProperty (Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O) :=
+  fun A => (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.SmallEtale.algebraUnderlyingModule B S hS A))
 
 /-! ### Restriction to the Zariski site -/
 
@@ -132,21 +132,21 @@ Zariski site.**  This is `ε_*` on algebras for the morphism of ringed sites
 `ε : (S_étale, 𝒪) ⟶ (S_Zar, 𝒪_S)` of Stacks 070R: restriction of the underlying sheaf of
 commutative rings along the inclusion of the small Zariski site, with the structure morphism
 composed with `AlgebraicGeometry.SmallEtale.commRingStructureMap`. -/
-def restrictAlgebraToZariski :
-    Under (ringedTopos B S hS).O ⥤ Stacks.RelativeSpec.AlgebraSheaf S :=
-  Under.post ((opensToSmallEtale B S hS).sheafPushforwardContinuous CommRingCat.{u}
-      (Opens.grothendieckTopology ↥S) (topology B S hS)) ⋙
-    Under.map (commRingStructureMap B S hS)
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictAlgebraToZariski :
+    Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O ⥤ Stacks.RelativeSpec.AlgebraSheaf S :=
+  Under.post ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).sheafPushforwardContinuous CommRingCat.{u}
+      (Opens.grothendieckTopology ↥S) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)) ⋙
+    Under.map (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureMap B S hS)
 
 /-- **The module underlying the restriction of an algebra is the restriction of the module
 underlying it.**  Both are the algebra's sections over the Zariski opens of `S`, with scalars
 restricted along the structure morphism: restriction along the inclusion of the small Zariski
 site is precomposition on underlying presheaves, and that is the same operation whether the
 sections are read as a ring or as a module. -/
-theorem underlyingModule_restrictAlgebraToZariski (A : Under (ringedTopos B S hS).O) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.underlyingModule_restrictAlgebraToZariski (A : Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O) :
     Stacks.RelativeSpec.AlgebraSheaf.underlyingModule
-        ((restrictAlgebraToZariski B S hS).obj A) =
-      (restrictModule B S hS).obj (algebraUnderlyingModule B S hS A) :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.restrictAlgebraToZariski B S hS).obj A) =
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj (Stacks.AlgebraicGeometry.SmallEtale.algebraUnderlyingModule B S hS A) :=
   rfl
 
 /-- **The Zariski restriction of a quasi-coherent algebra on the small étale site of `S` is a
@@ -155,13 +155,13 @@ quasi-coherent `𝒪_S`-algebra.**
 This is `AlgebraicGeometry.SmallEtale.underlyingModule_restrictAlgebraToZariski` together with
 `AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule`, the module statement of Descent,
 Proposition 03DX (2) at `τ = étale`, which is proved with no hypothesis. -/
-theorem isQuasicoherent_restrictAlgebraToZariski (A : Under (ringedTopos B S hS).O)
-    (hA : AlgebraIsQuasicoherent B S hS A) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictAlgebraToZariski (A : Under (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O)
+    (hA : Stacks.AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent B S hS A) :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
-      ((restrictAlgebraToZariski B S hS).obj A) := by
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictAlgebraToZariski B S hS).obj A) := by
   rw [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent,
-    underlyingModule_restrictAlgebraToZariski]
-  exact isQuasicoherent_restrictModule B S hS (algebraUnderlyingModule B S hS A) hA
+    Stacks.AlgebraicGeometry.SmallEtale.underlyingModule_restrictAlgebraToZariski]
+  exact Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule B S hS (Stacks.AlgebraicGeometry.SmallEtale.algebraUnderlyingModule B S hS A) hA
 
 /-- **Restriction carries the quasi-coherent algebras on the small étale site of `S` to the
 quasi-coherent `𝒪_S`-algebras**, i.e. into the category in which the scheme-level Stacks 01SA
@@ -169,12 +169,12 @@ states its anti-equivalence.
 
 This is the functor the construction of Stacks 081V applies 01SA through.  It is not asserted to
 be an equivalence; see the implementation notes for the two statements that would be needed. -/
-def restrictQuasicoherentAlgebraToZariski :
-    (AlgebraIsQuasicoherent B S hS).FullSubcategory ⥤
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictQuasicoherentAlgebraToZariski :
+    (Stacks.AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent B S hS).FullSubcategory ⥤
       Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra S :=
   ObjectProperty.lift _
-    ((AlgebraIsQuasicoherent B S hS).ι ⋙ restrictAlgebraToZariski B S hS)
-    fun A => isQuasicoherent_restrictAlgebraToZariski B S hS A.obj A.property
+    ((Stacks.AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent B S hS).ι ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictAlgebraToZariski B S hS)
+    fun A => Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictAlgebraToZariski B S hS A.obj A.property
 
 end AlgebraicGeometry.SmallEtale
 

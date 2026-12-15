@@ -46,11 +46,12 @@ general linear group notation) and cannot be a field name.
 * [Stacks Project, Tag 0D4W](https://stacks.math.columbia.edu/tag/0D4W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite)
-open Deformation.ToposThickening (RingedToposExtensionProblem)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
+open _root_.Stacks.Deformation.ToposThickening (RingedToposExtensionProblem)
 
 universe v u w v' u' w'
 
@@ -144,3 +145,4 @@ end PairExtensionProblem
 end Deformation.PairDeformation
 
 end
+end Stacks

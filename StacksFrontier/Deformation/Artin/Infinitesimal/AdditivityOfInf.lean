@@ -56,20 +56,21 @@ two agree.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 /-! ### Restriction of endomorphisms is a homomorphism of automorphism monoids -/
 
 section FiberEndHom
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {Y : Type u₂} [Category.{v₂} Y]
-  (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
+  (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 include hq in
 /-- Restriction of endomorphisms along an arrow is multiplicative. -/
@@ -101,13 +102,13 @@ end FiberEndHom
 /-! ### The transition maps of `Inf_x`, as maps of automorphism sets -/
 
 section Restrict
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The transition map of the infinitesimal automorphisms along a module map**, named at
 the spelling in which its source and target are the automorphism sets of the two trivial
@@ -339,3 +340,4 @@ end Restrict
 end Deformation.Artin
 
 end
+end Stacks

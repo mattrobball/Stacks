@@ -51,13 +51,15 @@ the source proof.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe uA uB uC uK uL uM uK₁ uE uL₁ uA₁ uB₁ uM₁ uA₂ uC₁ uN₁ uB₂ uC₂ u v w t u₅ u₆
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section Comparison
 variable
@@ -196,7 +198,7 @@ lemma targetClosureMap_commutes (x : DAB.A₁) :
 
 end Comparison
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **Ramification index one is weak unramifiedness.**
 
@@ -1257,3 +1259,4 @@ theorem weakSolutions_and_solutions_go_down_and_compose
 end
 
 end IsDiscreteValuationRing
+end Stacks

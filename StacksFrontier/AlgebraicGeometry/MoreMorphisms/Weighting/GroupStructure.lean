@@ -58,19 +58,21 @@ to chart data in which the finiteness of `π` is not yet known.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In the chart data defining a weighting, the morphism `h : U ⟶ X` is étale: it factors as the
 open immersion `U ⟶ X ×_Y V` followed by the first projection, which is a base change of the
 étale morphism `g`. -/
-theorem etale_of_openImmersion_pullback_lift {X Y U V : Scheme.{u}} {f : X ⟶ Y}
+theorem etale_of_openImmersion_pullback_lift {X Y U V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
-    (hg : Etale g) (hU : IsOpenImmersion (pullback.lift h π comm)) :
-    Etale h := by
+    (hg : AlgebraicGeometry.Etale g) (hU : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)) :
+    AlgebraicGeometry.Etale h := by
   have := hg
   have := hU
   have hfac : h = pullback.lift h π comm ≫ pullback.fst f g :=
@@ -81,10 +83,10 @@ theorem etale_of_openImmersion_pullback_lift {X Y U V : Scheme.{u}} {f : X ⟶ Y
 /-- In the chart data defining a weighting of a locally quasi-finite morphism, the morphism
 `π : U ⟶ V` is locally quasi-finite: it factors as the open immersion `U ⟶ X ×_Y V` followed by
 the second projection, which is a base change of `f`. -/
-theorem locallyQuasiFinite_of_isWeighting_data {X Y U V : Scheme.{u}} {f : X ⟶ Y}
-    [LocallyQuasiFinite f] (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
-    (hU : IsOpenImmersion (pullback.lift h π comm)) :
-    LocallyQuasiFinite π := by
+theorem locallyQuasiFinite_of_isWeighting_data {X Y U V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    [AlgebraicGeometry.LocallyQuasiFinite f] (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
+    (hU : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)) :
+    AlgebraicGeometry.LocallyQuasiFinite π := by
   have := hU
   have hfac : π = pullback.lift h π comm ≫ pullback.snd f g :=
     (pullback.lift_snd h π comm).symm
@@ -92,14 +94,14 @@ theorem locallyQuasiFinite_of_isWeighting_data {X Y U V : Scheme.{u}} {f : X ⟶
   infer_instance
 
 /-- The separable-degree weighted fibre sum of the zero weight is identically zero. -/
-theorem separableDegreeWeightedFiberSum_zero {U V : Scheme.{u}} (π : U ⟶ V) :
+theorem separableDegreeWeightedFiberSum_zero {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) :
     separableDegreeWeightedFiberSum π 0 = 0 := by
   funext v
   simp [separableDegreeWeightedFiberSum]
 
 /-- The zero function is a weighting of every morphism of schemes: all of its weighted fibre
 sums vanish, hence are locally constant. -/
-theorem isWeighting_zero {X Y : Scheme.{u}} (f : X ⟶ Y) : IsWeighting f 0 := by
+theorem isWeighting_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : IsWeighting f 0 := by
   intro U V h π g comm _ _ _
   have hzero : separableDegreeWeightedFiberSum π ((0 : X → ℤ) ∘ h) = 0 :=
     separableDegreeWeightedFiberSum_zero π
@@ -109,7 +111,7 @@ theorem isWeighting_zero {X Y : Scheme.{u}} (f : X ⟶ Y) : IsWeighting f 0 := b
 /-- The sum of two weightings of a morphism is a weighting: on every chart the weighted fibre sum
 of the sum is the sum of the weighted fibre sums, the chart's finiteness making the two fibre
 sums genuinely finite. -/
-theorem IsWeighting.add {X Y : Scheme.{u}} {f : X ⟶ Y} {w₁ w₂ : X → ℤ}
+theorem IsWeighting.add {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w₁ w₂ : X → ℤ}
     (h₁ : IsWeighting f w₁) (h₂ : IsWeighting f w₂) : IsWeighting f (w₁ + w₂) := by
   intro U V h π g comm hg hU hπ
   have := hπ
@@ -129,7 +131,7 @@ theorem IsWeighting.add {X Y : Scheme.{u}} {f : X ⟶ Y} {w₁ w₂ : X → ℤ}
 
 /-- An integer multiple of a weighting of a morphism is a weighting: scaling the weight scales
 every weighted fibre sum, and this needs no finiteness hypothesis. -/
-theorem IsWeighting.const_mul {X Y : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (c : ℤ)
+theorem IsWeighting.const_mul {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (c : ℤ)
     (hw : IsWeighting f w) : IsWeighting f (fun x ↦ c * w x) := by
   intro U V h π g comm hg hU hπ
   have key : separableDegreeWeightedFiberSum π ((fun x ↦ c * w x) ∘ h) =
@@ -140,7 +142,7 @@ theorem IsWeighting.const_mul {X Y : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (
   exact (hw h π g comm hg hU hπ).comp fun n ↦ c * n
 
 /-- The negative of a weighting of a morphism is a weighting. -/
-theorem IsWeighting.neg {X Y : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ}
+theorem IsWeighting.neg {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ}
     (hw : IsWeighting f w) : IsWeighting f (-w) := by
   intro U V h π g comm hg hU hπ
   have key : separableDegreeWeightedFiberSum π ((-w) ∘ h) =
@@ -155,9 +157,10 @@ theorem IsWeighting.neg {X Y : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ}
   exact (hw h π g comm hg hU hπ).comp fun n ↦ -n
 
 /-- The difference of two weightings of a morphism is a weighting. -/
-theorem IsWeighting.sub {X Y : Scheme.{u}} {f : X ⟶ Y} {w₁ w₂ : X → ℤ}
+theorem IsWeighting.sub {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w₁ w₂ : X → ℤ}
     (h₁ : IsWeighting f w₁) (h₂ : IsWeighting f w₂) : IsWeighting f (w₁ - w₂) := by
   rw [sub_eq_add_neg]
   exact h₁.add h₂.neg
 
 end AlgebraicGeometry
+end Stacks

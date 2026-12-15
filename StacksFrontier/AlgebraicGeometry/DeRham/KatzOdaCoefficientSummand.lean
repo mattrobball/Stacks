@@ -28,12 +28,12 @@ are the inputs of the step-square compatibility of the Katz–Oda description of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceCotangent (baseStructureMap)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRhamSmooth
@@ -52,12 +52,12 @@ def coefficientPulledBackLeg (M : Modules Y.toRingedSpace) :
     (pushforward (toInverseImageBase g)).obj M ⟶
       (pushforward (relativeBase f g)).obj
         ((coefficientRestriction f g).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)) :=
+          ((pullback (inverseImageBaseProjection f)).obj M)) :=
   (pushforward (toInverseImageBase g)).map
-      ((_root_.pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M) ≫
+      ((pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M) ≫
     (pushforwardComp (inverseImageBaseProjection f) (toInverseImageBase g)).inv.app _ ≫
     eqToHom (congrArg (fun m : inverseImageBase f ⟶ inverseImageBase g =>
-      (pushforward m).obj ((_root_.pullback (inverseImageBaseProjection f)).obj M))
+      (pushforward m).obj ((pullback (inverseImageBaseProjection f)).obj M))
       (inverseImageBaseProjection_comp_toInverseImageBase f g)) ≫
     (pushforwardComp (coefficientRingChange f g) (relativeBase f g)).hom.app _
 
@@ -66,9 +66,9 @@ def coefficientPulledBackLeg (M : Modules Y.toRingedSpace) :
 `(X, f^{-1}𝒪_Y) ⟶ (Y, 𝒪_Y)`, read over `(f∘g)^{-1}𝒪_S`. At `M = Ω^k_{Y/S}` it is
 `Stacks.DeRhamSmooth.pulledBackFormsToTarget`. -/
 def coefficientPulledBackComparison (M : Modules Y.toRingedSpace) :
-    (_root_.pullback (relativeBase f g)).obj ((pushforward (toInverseImageBase g)).obj M) ⟶
-      (coefficientRestriction f g).obj ((_root_.pullback (inverseImageBaseProjection f)).obj M) :=
-  ((_root_.pullbackPushforwardAdjunction (relativeBase f g)).homEquiv _ _).symm
+    (pullback (relativeBase f g)).obj ((pushforward (toInverseImageBase g)).obj M) ⟶
+      (coefficientRestriction f g).obj ((pullback (inverseImageBaseProjection f)).obj M) :=
+  ((pullbackPushforwardAdjunction (relativeBase f g)).homEquiv _ _).symm
     (coefficientPulledBackLeg f g M)
 
 /-- At `Ω^k_{Y/S}` the comparison is `Stacks.DeRhamSmooth.pulledBackFormsToTarget`. -/
@@ -82,18 +82,18 @@ theorem coefficientPulledBackComparison_relativeDifferentialForms (k : ℕ) :
 theorem coefficientPulledBackLeg_val_app_heq (M : Modules Y.toRingedSpace)
     (V : (Opens Y.carrier)ᵒᵖ) (s : ((pushforward (toInverseImageBase g)).obj M).val.obj V) :
     (coefficientPulledBackLeg f g M).val.app V s ≍
-      ((_root_.pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
+      ((pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
         V s :=
   eqToHom_val_app_heq (Z := inverseImageBase g)
     (congrArg (fun m : inverseImageBase f ⟶ inverseImageBase g =>
-      (pushforward m).obj ((_root_.pullback (inverseImageBaseProjection f)).obj M))
+      (pushforward m).obj ((pullback (inverseImageBaseProjection f)).obj M))
       (inverseImageBaseProjection_comp_toInverseImageBase f g)) V _
 
 /-- The transpose of the comparison is the pullback unit on sections. -/
 theorem coefficientPulledBackLeg_val_app (M : Modules Y.toRingedSpace)
-    (V : (Opens Y.carrier)ᵒᵖ) (s : ((_root_.pushforward (toInverseImageBase g)).obj M).val.obj V) :
+    (V : (Opens Y.carrier)ᵒᵖ) (s : ((Stacks.pushforward (toInverseImageBase g)).obj M).val.obj V) :
     (coefficientPulledBackLeg f g M).val.app V s =
-      ((_root_.pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
+      ((pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
         V s :=
   eq_of_heq (coefficientPulledBackLeg_val_app_heq f g M V s)
 
@@ -101,16 +101,16 @@ theorem coefficientPulledBackLeg_val_app (M : Modules Y.toRingedSpace)
 theorem coefficientPulledBackComparison_naturality {M M' : Modules Y.toRingedSpace}
     (φ : M ⟶ M') :
     coefficientPulledBackComparison f g M ≫
-        (coefficientRestriction f g).map ((_root_.pullback (inverseImageBaseProjection f)).map φ) =
-      (_root_.pullback (relativeBase f g)).map ((_root_.pushforward (toInverseImageBase g)).map φ) ≫
+        (coefficientRestriction f g).map ((pullback (inverseImageBaseProjection f)).map φ) =
+      (pullback (relativeBase f g)).map ((Stacks.pushforward (toInverseImageBase g)).map φ) ≫
         coefficientPulledBackComparison f g M' := by
-  apply ((_root_.pullbackPushforwardAdjunction (relativeBase f g)).homEquiv _ _).injective
+  apply ((pullbackPushforwardAdjunction (relativeBase f g)).homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_left,
     coefficientPulledBackComparison, coefficientPulledBackComparison, Equiv.apply_symm_apply,
     Equiv.apply_symm_apply]
   ext V s
   refine Eq.trans
-    (congrArg (fun t => ((_root_.pullback (inverseImageBaseProjection f)).map φ).val.app
+    (congrArg (fun t => ((pullback (inverseImageBaseProjection f)).map φ).val.app
       (op ((Opens.map (inverseImageBaseProjection f).hom.base).obj V.unop)) t)
       (coefficientPulledBackLeg_val_app f g M V s)) ?_
   exact (pullback_map_unit_apply (inverseImageBaseProjection f) φ V.unop s).trans
@@ -119,18 +119,18 @@ theorem coefficientPulledBackComparison_naturality {M M' : Modules Y.toRingedSpa
 /-- The comparison carries the pullback-unit section of `s` to the pullback-unit section of `s`. -/
 theorem coefficientPulledBackComparison_unit_apply (M : Modules Y.toRingedSpace)
     (V : Opens Y.carrier)
-    (s : ((_root_.pushforward (toInverseImageBase g)).obj M).val.obj (op V)) :
+    (s : ((Stacks.pushforward (toInverseImageBase g)).obj M).val.obj (op V)) :
     (coefficientPulledBackComparison f g M).val.app
         (op ((Opens.map (relativeBase f g).hom.base).obj V))
-      (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((_root_.pushforward (toInverseImageBase g)).obj M)).val.app (op V) s) =
-      ((_root_.pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
+      (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((Stacks.pushforward (toInverseImageBase g)).obj M)).val.app (op V) s) =
+      ((pullbackPushforwardAdjunction (inverseImageBaseProjection f)).unit.app M).val.app
         (op V) s := by
-  have h : (_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-        ((_root_.pushforward (toInverseImageBase g)).obj M) ≫
-      (_root_.pushforward (relativeBase f g)).map (coefficientPulledBackComparison f g M) =
+  have h : (pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+        ((Stacks.pushforward (toInverseImageBase g)).obj M) ≫
+      (Stacks.pushforward (relativeBase f g)).map (coefficientPulledBackComparison f g M) =
       coefficientPulledBackLeg f g M :=
-    ((_root_.pullbackPushforwardAdjunction (relativeBase f g)).homEquiv_unit _ _ _).symm.trans
+    ((pullbackPushforwardAdjunction (relativeBase f g)).homEquiv_unit _ _ _).symm.trans
       (Equiv.apply_symm_apply _ _)
   exact (congrArg (fun φ => φ.val.app (op V) s) h).trans
     (coefficientPulledBackLeg_val_app f g M (op V) s)
@@ -143,7 +143,7 @@ theorem coefficientTargetComplex_X (c : ℕ) (M : Modules Y.toRingedSpace) (n : 
     ((coefficientTargetComplex f g c).obj M).X n =
       (coefficientRestriction f g).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).obj
+          ((pullback (inverseImageBaseProjection f)).obj M)).obj
           ((deRhamCochainComplex f).X (n + -(c : ℤ)))) :=
   rfl
 
@@ -154,13 +154,13 @@ def coefficientTargetXIso (c : ℕ) (M : Modules Y.toRingedSpace) (q : ℕ) (n :
     ((coefficientTargetComplex f g c).obj M).X n ≅
       (coefficientRestriction f g).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).obj
-          ((_root_.pushforward (toInverseImageBase f)).obj
+          ((pullback (inverseImageBaseProjection f)).obj M)).obj
+          ((Stacks.pushforward (toInverseImageBase f)).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((q : ℕ) : ℤ)))) :=
   eqToIso (coefficientTargetComplex_X f g c M n) ≪≫
     (coefficientRestriction f g).mapIso
       (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).mapIso
+          ((pullback (inverseImageBaseProjection f)).obj M)).mapIso
         ((deRhamCochainComplex f).XIsoOfEq h ≪≫ deRhamCochainXIso f q))
 
 /-- At `Ω^c_{Y/S}` it is `Stacks.DeRhamSmooth.gradedTargetXIso`. -/
@@ -179,9 +179,9 @@ def coefficientSummandToTarget (c : ℕ) (M : Modules Y.toRingedSpace) (q : ℕ)
     (h : n + -(c : ℤ) = (q : ℤ)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).obj
-          ((_root_.pullback (relativeBase f g)).obj
-            ((_root_.pushforward (toInverseImageBase g)).obj M))).obj
-        ((_root_.pushforward (toInverseImageBase (f ≫ g))).obj
+          ((pullback (relativeBase f g)).obj
+            ((Stacks.pushforward (toInverseImageBase g)).obj M))).obj
+        ((Stacks.pushforward (toInverseImageBase (f ≫ g))).obj
           (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) ⟶
       ((coefficientTargetComplex f g c).obj M).X n :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -190,18 +190,18 @@ def coefficientSummandToTarget (c : ℕ) (M : Modules Y.toRingedSpace) (q : ℕ)
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).obj
         ((coefficientRestriction f g).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M))).map
+          ((pullback (inverseImageBaseProjection f)).obj M))).map
       ((coefficientRestrictionToInverseImageBaseIso f g).inv.app
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) ≫
     Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
       (inverseImageBase f).sheaf (baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom)
-      ((_root_.pullback (inverseImageBaseProjection f)).obj M)
-      ((_root_.pushforward (toInverseImageBase f)).obj
+      ((pullback (inverseImageBaseProjection f)).obj M)
+      ((Stacks.pushforward (toInverseImageBase f)).obj
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) ≫
     (coefficientRestriction f g).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-        ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map
+        ((pullback (inverseImageBaseProjection f)).obj M)).map
           (formsToRelativeCochain f g q)) ≫
     (coefficientTargetXIso f g c M q n h).inv
 
@@ -237,7 +237,7 @@ theorem coefficientTargetXIso_inv_eq (c : ℕ) (M : Modules Y.toRingedSpace) (q 
     (coefficientTargetXIso f g c M q n h).inv =
       (coefficientRestriction f g).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map
+          ((pullback (inverseImageBaseProjection f)).obj M)).map
           (((deRhamCochainComplex f).XIsoOfEq h ≪≫ deRhamCochainXIso f q).inv)) :=
   Category.comp_id _
 
@@ -247,14 +247,14 @@ theorem coefficientTargetXIso_inv_naturality (c : ℕ) {M M' : Modules Y.toRinge
     (coefficientTargetXIso f g c M q n h).inv ≫ ((coefficientTargetComplex f g c).map φ).f n =
       (coefficientRestriction f g).map
           (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).map
-            ((_root_.pullback (inverseImageBaseProjection f)).map φ)).app
-            ((_root_.pushforward (toInverseImageBase f)).obj
+            ((pullback (inverseImageBaseProjection f)).map φ)).app
+            ((Stacks.pushforward (toInverseImageBase f)).obj
               (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((q : ℕ) : ℤ)))) ≫
         (coefficientTargetXIso f g c M' q n h).inv := by
   rw [coefficientTargetXIso_inv_eq, coefficientTargetXIso_inv_eq]
   exact map_comp_naturality_app (coefficientRestriction f g)
     ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).map
-      ((_root_.pullback (inverseImageBaseProjection f)).map φ)) _
+      ((pullback (inverseImageBaseProjection f)).map φ)) _
 
 /-- The change of coefficients `Stacks.DeRhamDirectImage.coefficientRestriction` on morphisms is
 the restriction of scalars of sheaves of commutative rings along the structure map, by
@@ -330,30 +330,30 @@ theorem coefficientSummandToTarget_naturality (c : ℕ) {M M' : Modules Y.toRing
     coefficientSummandToTarget f g c M q n h ≫ ((coefficientTargetComplex f g c).map φ).f n =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
-          ((_root_.pullback (relativeBase f g)).map
-            ((_root_.pushforward (toInverseImageBase g)).map φ))).app _ ≫
+          ((pullback (relativeBase f g)).map
+            ((Stacks.pushforward (toInverseImageBase g)).map φ))).app _ ≫
         coefficientSummandToTarget f g c M' q n h := by
   have h₁ : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
         (coefficientPulledBackComparison f g M)).app
-          ((_root_.pushforward (toInverseImageBase (f ≫ g))).obj
+          ((Stacks.pushforward (toInverseImageBase (f ≫ g))).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
         ((coefficientRestriction f g).map
-          ((_root_.pullback (inverseImageBaseProjection f)).map φ))).app
-          ((_root_.pushforward (toInverseImageBase (f ≫ g))).obj
+          ((pullback (inverseImageBaseProjection f)).map φ))).app
+          ((Stacks.pushforward (toInverseImageBase (f ≫ g))).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
-          ((_root_.pullback (relativeBase f g)).map
-            ((_root_.pushforward (toInverseImageBase g)).map φ))).app
-          ((_root_.pushforward (toInverseImageBase (f ≫ g))).obj
+          ((pullback (relativeBase f g)).map
+            ((Stacks.pushforward (toInverseImageBase g)).map φ))).app
+          ((Stacks.pushforward (toInverseImageBase (f ≫ g))).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
         (coefficientPulledBackComparison f g M')).app
-          ((_root_.pushforward (toInverseImageBase (f ≫ g))).obj
+          ((Stacks.pushforward (toInverseImageBase (f ≫ g))).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))) :=
     (NatTrans.comp_app _ _ _).symm.trans ((congrArg (fun t => NatTrans.app t _)
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -369,17 +369,17 @@ theorem coefficientSummandToTarget_naturality (c : ℕ) {M M' : Modules Y.toRing
   have h₂ := ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
         ((coefficientRestriction f g).map
-          ((_root_.pullback (inverseImageBaseProjection f)).map φ))).naturality
+          ((pullback (inverseImageBaseProjection f)).map φ))).naturality
       ((coefficientRestrictionToInverseImageBaseIso f g).inv.app
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ)))
   have h₃ := (laxComparison_coefficientRestriction_naturality_left f g
-    ((_root_.pullback (inverseImageBaseProjection f)).map φ)
-    ((_root_.pushforward (toInverseImageBase f)).obj
+    ((pullback (inverseImageBaseProjection f)).map φ)
+    ((Stacks.pushforward (toInverseImageBase f)).obj
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ)))).symm
   exact comp5_naturality_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂ h₃
     (map_comp_naturality_app (coefficientRestriction f g)
       ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).map
-        ((_root_.pullback (inverseImageBaseProjection f)).map φ)) (formsToRelativeCochain f g q))
+        ((pullback (inverseImageBaseProjection f)).map φ)) (formsToRelativeCochain f g q))
     (coefficientTargetXIso_inv_naturality f g c φ q n h)
 
 /-! ### The summands are an epimorphism -/
@@ -390,33 +390,33 @@ inverse images: the pullback-unit sections generate it locally
 (`Stacks.DeRhamSmooth.coefficientPulledBackComparison_unit_apply`). -/
 theorem mem_localSpan_comparisonSections_coefficientPulledBackComparison
     (M : Modules Y.toRingedSpace) (V : (Opens X.carrier)ᵒᵖ)
-    (x : ((_root_.pullback (inverseImageBaseProjection f)).obj M).val.obj V) :
-    x ∈ (Stacks.SheafOfModules.localSpan ((_root_.pullback (inverseImageBaseProjection f)).obj M)
+    (x : ((pullback (inverseImageBaseProjection f)).obj M).val.obj V) :
+    x ∈ (Stacks.SheafOfModules.localSpan ((pullback (inverseImageBaseProjection f)).obj M)
       (AlgebraicGeometry.SheafOfModules.comparisonSections (X := inverseImageBase f)
         (A := (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
         (φ := baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom)
-        (M := (_root_.pullback (inverseImageBaseProjection f)).obj M)
+        (M := (pullback (inverseImageBaseProjection f)).obj M)
         (coefficientPulledBackComparison f g M))).obj V := by
   have hT : ∀ (W : (Opens X.carrier)ᵒᵖ)
-      (y : ((_root_.pullback (inverseImageBaseProjection f)).obj M).val.obj W),
+      (y : ((pullback (inverseImageBaseProjection f)).obj M).val.obj W),
       y ∈ Stacks.PullbackUnitGenerators.unitSections (inverseImageBaseProjection f) M W →
       y ∈ AlgebraicGeometry.SheafOfModules.comparisonSections (X := inverseImageBase f)
           (A := (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
           (φ := baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom)
-          (M := (_root_.pullback (inverseImageBaseProjection f)).obj M)
+          (M := (pullback (inverseImageBaseProjection f)).obj M)
           (coefficientPulledBackComparison f g M) W := by
     intro W y hy
     obtain ⟨V₁, k, s, rfl⟩ := hy
-    refine ⟨((_root_.pullback (relativeBase f g)).obj
-      ((_root_.pushforward (toInverseImageBase g)).obj M)).val.map k
-        (((_root_.pullbackPushforwardAdjunction (relativeBase f g)).unit.app
-          ((_root_.pushforward (toInverseImageBase g)).obj M)).val.app V₁ s), ?_⟩
+    refine ⟨((pullback (relativeBase f g)).obj
+      ((Stacks.pushforward (toInverseImageBase g)).obj M)).val.map k
+        (((pullbackPushforwardAdjunction (relativeBase f g)).unit.app
+          ((Stacks.pushforward (toInverseImageBase g)).obj M)).val.app V₁ s), ?_⟩
     refine Eq.trans (PresheafOfModules.naturality_apply
       (coefficientPulledBackComparison f g M).val k _) ?_
-    exact congrArg (fun t => ((_root_.pullback (inverseImageBaseProjection f)).obj M).val.map k t)
+    exact congrArg (fun t => ((pullback (inverseImageBaseProjection f)).obj M).val.map k t)
       (coefficientPulledBackComparison_unit_apply f g M V₁.unop s)
   exact AlgebraicGeometry.SheafOfModules.mem_localSpan_map
-    (𝟙 ((_root_.pullback (inverseImageBaseProjection f)).obj M)) hT
+    (𝟙 ((pullback (inverseImageBaseProjection f)).obj M)) hT
     (Stacks.PullbackUnitGenerators.mem_localUnitSpan (inverseImageBaseProjection f) M V x)
 
 /-- `q : Ω^m_{X/S} ⟶ Ω^m_{X/Y}` is an epimorphism: it is the `m`-th exterior power of the
@@ -424,9 +424,9 @@ epimorphism `Ω_{X/S} ⟶ Ω_{X/Y}` (Tag 01CJ). -/
 theorem epi_deRhamFormsToRelativeHom_app (m : ℕ) :
     Epi ((AlgebraicGeometry.Scheme.Hom.deRhamFormsToRelativeHom f g).app (m : ℤ)) :=
   @SheafOfModules.ExtPresentation.epi_extDesc_app _ _ _ _ _ _ _ _
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ g)))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
     (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g)
     (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_epi f g) m
@@ -464,45 +464,45 @@ theorem epi_coefficientSummandToTarget (c : ℕ) (M : Modules Y.toRingedSpace) (
   have hL : Epi (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).map
       (coefficientPulledBackComparison f g M)).app
-        ((coefficientRestriction f g).obj ((_root_.pushforward (toInverseImageBase f)).obj
+        ((coefficientRestriction f g).obj ((Stacks.pushforward (toInverseImageBase f)).obj
           (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ)))) ≫
       Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
         (inverseImageBase f).sheaf (baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom)
-        ((_root_.pullback (inverseImageBaseProjection f)).obj M)
-        ((_root_.pushforward (toInverseImageBase f)).obj
+        ((pullback (inverseImageBaseProjection f)).obj M)
+        ((Stacks.pushforward (toInverseImageBase f)).obj
           (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ)))) := by
     refine Eq.mpr ?_ (AlgebraicGeometry.SheafOfModules.epi_tensorFunctor_map_comp_laxComparison
       (X := inverseImageBase f)
       (A := ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf))
       (φ := (baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom))
-      (Q := (_root_.pullback (relativeBase f g)).obj
-        ((_root_.pushforward (toInverseImageBase g)).obj M))
-      (M := (_root_.pullback (inverseImageBaseProjection f)).obj M)
-      (coefficientPulledBackComparison f g M) ((_root_.pushforward (toInverseImageBase f)).obj
+      (Q := (pullback (relativeBase f g)).obj
+        ((Stacks.pushforward (toInverseImageBase g)).obj M))
+      (M := (pullback (inverseImageBaseProjection f)).obj M)
+      (coefficientPulledBackComparison f g M) ((Stacks.pushforward (toInverseImageBase f)).obj
           (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ)))
       (mem_localSpan_comparisonSections_coefficientPulledBackComparison f g M))
     kernel_rfl
   have hq : Epi (formsToRelativeCochain f g q) := by
     have := epi_deRhamFormsToRelativeHom_app f g q
-    exact Functor.map_epi (_root_.pushforward (toInverseImageBase f)) _
+    exact Functor.map_epi (Stacks.pushforward (toInverseImageBase f)) _
   have h₄ : Epi ((coefficientRestriction f g).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-        ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map
+        ((pullback (inverseImageBaseProjection f)).obj M)).map
           (formsToRelativeCochain f g q))) := by
     have h0 := @Stacks.SheafOfModules.TensorEncodings.epi_tensorSheafBifunctor_map _ _
       (Opens.grothendieckTopology X.carrier) _ _ _ (inverseImageBase f).sheaf _ _ _ _
-      (𝟙 ((_root_.pullback (inverseImageBaseProjection f)).obj M)) (formsToRelativeCochain f g q)
+      (𝟙 ((pullback (inverseImageBaseProjection f)).obj M)) (formsToRelativeCochain f g q)
       (@IsIso.epi_of_iso _ _ _ _ _ (IsIso.id _)) hq
     have : Epi (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-        ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map
+        ((pullback (inverseImageBaseProjection f)).obj M)).map
           (formsToRelativeCochain f g q)) := @epi_of_epi _ _ _ _ _ _ _ h0
     exact Functor.map_epi (coefficientRestriction f g) _
   exact epi_comp5_of_square _ _ _ _ _ _ _ e₁.symm
     (Iso.isIso_hom (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)).obj
-        ((_root_.pullback (relativeBase f g)).obj
-          ((_root_.pushforward (toInverseImageBase g)).obj M))).mapIso
+        ((pullback (relativeBase f g)).obj
+          ((Stacks.pushforward (toInverseImageBase g)).obj M))).mapIso
       ((coefficientRestrictionToInverseImageBaseIso f g).app
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((q : ℕ) : ℤ))).symm))
     hL h₄
@@ -526,13 +526,13 @@ theorem coefficientTargetXIso_inv_comp_shiftHom_f (k p : ℕ) (M : Modules Y.toR
       (HomologicalComplex.XIsoOfEq (V := Modules (inverseImageBase f))
         ((coefficientTargetTensor f).obj M) e).hom =
         ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map
+          ((pullback (inverseImageBaseProjection f)).obj M)).map
           ((deRhamCochainComplex f).XIsoOfEq e).hom := by
     intro a b e
     subst e
     simp only [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
     exact (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map_id
+          ((pullback (inverseImageBaseProjection f)).obj M)).map_id
             ((deRhamCochainComplex f).X a)).symm
   refine Eq.trans (congrArg (fun t => _ ≫ (coefficientRestriction f g).map t ≫ 𝟙 _)
     (L1 (show n + -(k : ℤ) = n + (p : ℤ) + -((k + p : ℕ) : ℤ) by push_cast; ring))) ?_
@@ -540,9 +540,9 @@ theorem coefficientTargetXIso_inv_comp_shiftHom_f (k p : ℕ) (M : Modules Y.toR
   refine Eq.trans ((coefficientRestriction f g).map_comp _ _).symm ?_
   refine congrArg (coefficientRestriction f g).map ?_
   refine Eq.trans (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map_comp _ _).symm ?_
+          ((pullback (inverseImageBaseProjection f)).obj M)).map_comp _ _).symm ?_
   refine congrArg ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-          ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map ?_
+          ((pullback (inverseImageBaseProjection f)).obj M)).map ?_
   simp only [Iso.trans_inv, Category.assoc]
   rw [HomologicalComplex.XIsoOfEq_inv_comp_XIsoOfEq_hom]
   rfl
@@ -568,7 +568,7 @@ theorem isZero_coefficientTargetComplex_X (c : ℕ) (M : Modules Y.toRingedSpace
     (hn : n < (c : ℤ)) : IsZero (((coefficientTargetComplex f g c).obj M).X n) :=
   (coefficientRestriction f g).map_isZero
     (((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-        ((_root_.pullback (inverseImageBaseProjection f)).obj M)).map_isZero
+        ((pullback (inverseImageBaseProjection f)).obj M)).map_isZero
       (CochainComplex.isZero_of_isStrictlyGE (deRhamCochainComplex f) 0 (n + -(c : ℤ))
         (by omega)))
 

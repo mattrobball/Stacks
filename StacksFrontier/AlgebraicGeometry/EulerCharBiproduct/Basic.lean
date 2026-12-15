@@ -80,15 +80,17 @@ derived from assumes it for the outer two terms of its sequence.
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### A binary biproduct -/
 
@@ -113,8 +115,9 @@ Unlike `AlgebraicGeometry.eulerCharacteristic_biprodPow`, this is **not** uncond
 module docstring for the counterexample that rules the hypotheses out.
 
 The tag of [Stacks, Tag 08AA] is not attached: this is an instance of it, not a proof of it. -/
-theorem eulerCharacteristic_biprod [IsProper f] (A B : X.Modules)
-    [hA : A.IsCoherent] [hB : B.IsCoherent] (hAB : (A ⊞ B).IsCoherent) (N : ℕ)
+theorem eulerCharacteristic_biprod [AlgebraicGeometry.IsProper f] (A B : X.Modules)
+    [hA : (Root.SheafOfModules.IsCoherent A)] [hB : (Root.SheafOfModules.IsCoherent B)]
+    (hAB : Root.SheafOfModules.IsCoherent (A ⊞ B : X.Modules)) (N : ℕ)
     (hfinA : ∀ n < N, FiniteDimensional k (cohomologyOverField k f A n))
     (hfinB : ∀ n < N, FiniteDimensional k (cohomologyOverField k f B n))
     (hvanA : ∀ n, N ≤ n → IsZero (cohomologyOverField k f A n))
@@ -151,7 +154,8 @@ private theorem shortExact_kernelSequence_biproduct_π {J : Type} (E : J → X.M
 summands. -/
 private theorem isCoherent_biproduct_aux :
     ∀ (N : ℕ) {J : Type} [Fintype J] (E : J → X.Modules), Fintype.card J = N →
-      (∀ j, (E j).IsCoherent) → (⨁ E).IsCoherent := by
+      (∀ j, (Root.SheafOfModules.IsCoherent (E j))) →
+        Root.SheafOfModules.IsCoherent (⨁ E : X.Modules) := by
   classical
   intro N
   induction N with
@@ -166,8 +170,8 @@ private theorem isCoherent_biproduct_aux :
     have hcard' := card_subtype_ne_eq i hcard
     have hSE := shortExact_kernelSequence_biproduct_π E i
     have hrest := ih (Subtype.restrict (fun j => j ≠ i) E) hcard' fun j => h j.val
-    let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-    let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+    let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
     exact P.prop_X₂_of_shortExact hSE
       (P.prop_of_iso (kernelBiproductπIso E i).symm hrest) (h i)
 
@@ -175,7 +179,8 @@ private theorem isCoherent_biproduct_aux :
 class ([Stacks, Tag 01BY]), so they contain the zero object and are closed under extensions; the
 induction splits off one summand through the kernel sequence of its projection. -/
 theorem SheafOfModules.isCoherent_biproduct {J : Type} [Finite J] (E : J → X.Modules)
-    [HasBiproduct E] (h : ∀ j, (E j).IsCoherent) : (⨁ E).IsCoherent := by
+    [HasBiproduct E] (h : ∀ j, (Root.SheafOfModules.IsCoherent (E j))) :
+      Root.SheafOfModules.IsCoherent (⨁ E : X.Modules) := by
   let _ := Fintype.ofFinite J
   exact isCoherent_biproduct_aux _ E rfl h
 
@@ -213,9 +218,10 @@ theorem isZero_cohomologyOverField_biproduct {J : Type} [Finite J] (E : J → X.
 summands. The two cited inputs are carried uniformly in a single bound `N`, which is what makes
 the induction go through: the inductive hypothesis is applied to the biproduct over the
 complement of an index, whose bound must be the same one. -/
-private theorem eulerCharacteristic_biproduct_aux [IsProper f] (N : ℕ) :
+private theorem eulerCharacteristic_biproduct_aux [AlgebraicGeometry.IsProper f] (N : ℕ) :
     ∀ (m : ℕ) {J : Type} [Fintype J] (E : J → X.Modules), Fintype.card J = m →
-      ∀ (hE : ∀ j, (E j).IsCoherent) (hEb : (⨁ E).IsCoherent),
+      ∀ (hE : ∀ j, Root.SheafOfModules.IsCoherent (E j))
+        (hEb : Root.SheafOfModules.IsCoherent (⨁ E : X.Modules)),
       (∀ (j : J) (n : ℕ), n < N → FiniteDimensional k (cohomologyOverField k f (E j) n)) →
       (∀ (j : J) (n : ℕ), N ≤ n → IsZero (cohomologyOverField k f (E j) n)) →
       @eulerCharacteristic k _ X f _ (⨁ E) hEb =
@@ -234,13 +240,14 @@ private theorem eulerCharacteristic_biproduct_aux [IsProper f] (N : ℕ) :
     obtain ⟨i⟩ : Nonempty J := Fintype.card_pos_iff.mp (by omega)
     have hcard' := card_subtype_ne_eq i hcard
     have hSE := shortExact_kernelSequence_biproduct_π E i
-    have hE' : ∀ j : {j // j ≠ i}, (Subtype.restrict (fun j => j ≠ i) E j).IsCoherent :=
+    have hE' : ∀ j : {j // j ≠ i}, (Root.SheafOfModules.IsCoherent (Subtype.restrict (fun j => j ≠ i) E j)) :=
       fun j => hE j.val
-    have hE'b : (⨁ Subtype.restrict (fun j => j ≠ i) E).IsCoherent :=
+    have hE'b : Root.SheafOfModules.IsCoherent
+        (⨁ Subtype.restrict (fun j => j ≠ i) E : X.Modules) :=
       isCoherent_biproduct_aux _ _ hcard' hE'
-    have hkerC : (kernel (biproduct.π E i)).IsCoherent := by
-      let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-      let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    have hkerC : (Root.SheafOfModules.IsCoherent (kernel (biproduct.π E i))) := by
+      let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+      let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
       exact P.prop_of_iso (kernelBiproductπIso E i).symm hE'b
     have hkerfin : ∀ n < N,
         FiniteDimensional k (cohomologyOverField k f (kernel (biproduct.π E i)) n) := by
@@ -285,8 +292,9 @@ The `[HasBiproduct ℰ]` binder is discharged at a use site by
 `CategoryTheory.Limits.HasBiproduct.of_hasProduct ℰ`; see the implementation notes.
 
 The tag of [Stacks, Tag 08AA] is not attached: this is an instance of it, not a proof of it. -/
-theorem eulerCharacteristic_biproduct [IsProper f] {J : Type} [Fintype J] (E : J → X.Modules)
-    [HasBiproduct E] (hE : ∀ j, (E j).IsCoherent) (hEb : (⨁ E).IsCoherent) (N : ℕ)
+theorem eulerCharacteristic_biproduct [AlgebraicGeometry.IsProper f] {J : Type} [Fintype J] (E : J → X.Modules)
+    [HasBiproduct E] (hE : ∀ j, Root.SheafOfModules.IsCoherent (E j))
+    (hEb : Root.SheafOfModules.IsCoherent (⨁ E : X.Modules)) (N : ℕ)
     (hfin : ∀ (j : J) (n : ℕ), n < N → FiniteDimensional k (cohomologyOverField k f (E j) n))
     (hvan : ∀ (j : J) (n : ℕ), N ≤ n → IsZero (cohomologyOverField k f (E j) n)) :
     @eulerCharacteristic k _ X f _ (⨁ E) hEb =
@@ -296,3 +304,4 @@ theorem eulerCharacteristic_biproduct [IsProper f] {J : Type} [Fintype J] (E : J
 end AlgebraicGeometry
 
 end
+end Stacks

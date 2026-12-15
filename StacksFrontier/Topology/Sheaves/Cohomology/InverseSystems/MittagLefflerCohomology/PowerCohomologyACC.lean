@@ -54,7 +54,7 @@ attribute [local implicit_reducible] CategoryTheory.SingleFunctors.lift
   DerivedCategory.Plus.singleFunctors
 attribute [local implicit_reducible] DerivedCategory.Plus.homologyFunctor
 attribute [local implicit_reducible] CategoryTheory.InjectiveResolution.cochainComplex
-attribute [local implicit_reducible] CategoryTheory.Functor.rightDerivedPlus
+attribute [local implicit_reducible] Stacks.CategoryTheory.Functor.rightDerivedPlus
 
 universe u v w
 

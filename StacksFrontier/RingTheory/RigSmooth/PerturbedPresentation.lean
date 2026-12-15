@@ -123,6 +123,7 @@ theorem or by completeness.
 * [Stacks Project, Tag 06RN](https://stacks.math.columbia.edu/tag/06RN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -383,3 +384,4 @@ end CompletedPolynomial
 end Rig.PerturbedPresentation
 
 end
+end Stacks

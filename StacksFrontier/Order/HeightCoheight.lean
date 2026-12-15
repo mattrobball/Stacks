@@ -18,7 +18,9 @@ single point, which is the form consumers apply.
 
 @[expose] public section
 
+namespace Stacks
 namespace Order
+open scoped _root_.Order
 
 /-- In a preorder the height and the coheight of a point add up to at most the Krull dimension:
 a chain below `x` and a chain above `x` splice at `x`. -/
@@ -29,3 +31,4 @@ theorem height_add_coheight_le_krullDim {α : Type*} [Preorder α] (x : α) :
   exact WithBot.coe_le_coe.mpr (le_iSup (fun a => Order.height a + Order.coheight a) x)
 
 end Order
+end Stacks

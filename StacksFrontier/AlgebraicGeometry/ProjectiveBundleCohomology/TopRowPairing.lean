@@ -23,7 +23,7 @@ For `E` finite locally free of constant rank `n + 1` on `S`, `n ≥ 1`, and `d �
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -114,17 +114,17 @@ variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
 include hfree in
 /-- The projection formula for the twisted dual of `Sym^k(E)`. -/
 def higherDirectImageTensorDualIso (k : ℕ) (L : (bundle E hqc).Modules) :
-    ((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (n : ℤ))).obj (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(bundle E hqc).toRingedSpace.presheaf, (bundle E hqc).toRingedSpace.IsSheaf⟩).obj L).obj
         ((Scheme.Modules.pullback
           (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).obj
           (dualSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ))))) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          ⟨S.toRingedSpace.presheaf, S.toRingedSpace.IsSheaf⟩).obj (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-          (n : ℤ)).obj L)).obj
+          ⟨S.toRingedSpace.presheaf, S.toRingedSpace.IsSheaf⟩).obj (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+          (n : ℤ))).obj L)).obj
         (dualSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ))) :=
   haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (dualSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ))) :=
@@ -174,18 +174,18 @@ include hn hfree in
 /-- **`Rⁿ π_* SheafHom(π^* Sym^k(E), 𝒪(-n-1)) ≅ SheafHom(Sym^k(E) ⊗ ⋀ⁿ⁺¹ E, 𝒪_S)`**, by the
 projection formula and `Rⁿ π_* 𝒪(-n-1) ≅ (⋀ⁿ⁺¹ E)^∨`. -/
 def higherDirectImageSheafHomIso (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -(n : ℤ) - 1) :
-    ((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (Stacks.SheafOfModules.sheafHomSpace (bundle E hqc).toRingedSpace
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (n : ℤ))).obj (Stacks.SheafOfModules.sheafHomSpace (bundle E hqc).toRingedSpace
         ((Scheme.Modules.pullback
           (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).obj
           ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ)))
         (D.algebra.piece (-(n : ℤ) - 1))) ≅
       topRowTarget E hqc n d :=
   haveI hG := isFiniteLocallyFree_piece E hqc hfree k
-  ((Scheme.Modules.pushforward
-      (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (n : ℤ)).mapIso
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (n : ℤ))).mapIso
       (sheafHomIsoTensorDual _ _ ≪≫ Stacks.Tag01VSPullbackTensor.tensorSheafMapIso (Iso.refl _)
         (Stacks.FundamentalGroup.pullbackDualSheafIso _ _ hG).symm) ≪≫
     ((Stacks.DerivedIndexing.rightDerivedIso _ n).app _).symm ≪≫
@@ -206,12 +206,12 @@ integer `d`. For `d ≤ -n - 1` it is the multiplication pairing
 `𝒪(d) ⟶ SheafHom(π^* Sym^{-n-1-d}(E), 𝒪(-n-1))` on `Rⁿ π_*` followed by
 `higherDirectImageSheafHomIso`; for `d ≥ -n` both sides vanish. -/
 def topRowIso (d : ℤ) :
-    ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).obj (D.algebra.piece d) ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).obj (D.algebra.piece d) ≅
       topRowTarget E hqc n d :=
   if h : d ≤ -(n : ℤ) - 1 then
     haveI := isIso_rightDerivedPlus_twistPairingCurry E hqc D hn hfree (-(n : ℤ) - 1 - d).toNat
       d (-(n : ℤ) - 1) (by omega) (by omega)
-    asIso (((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).map
+    asIso (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).map
         (twistPairingCurry E hqc D (-(n : ℤ) - 1 - d).toNat d (-(n : ℤ) - 1) (by omega))) ≪≫
       higherDirectImageSheafHomIso E hqc D hn hfree _ d (by omega)
   else

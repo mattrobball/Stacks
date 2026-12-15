@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import StacksFrontier.Homology.KFlat.LargeUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
@@ -64,6 +65,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe uR uA v
 
 namespace CochainComplex.KFlat.ScalarBaseChange
+open scoped _root_.CochainComplex
 
 /-- Left tensoring by a fixed complex acts on the antidiagonal summand `N^i ⊗ K^j` by the
 identity on `N^i` and the given map on `K^j`. -/
@@ -101,7 +103,7 @@ lemma quasiIso_restrictScalars_iff {R : Type uR} {A : Type uA}
 
 section ProjectionFormula
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open scoped TensorProduct
 
 variable {R : Type uR} {R' : Type uA} [CommRing R] [CommRing R']
@@ -706,3 +708,4 @@ end ProjectionFormula
 end CochainComplex.KFlat.ScalarBaseChange
 
 end
+end Stacks

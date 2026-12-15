@@ -95,17 +95,17 @@ All derived categories are taken at the standard model, fixed by the scope
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase singleD)
 open Stacks.Cohomology.DerivedSectionsLeray
   (preimageSections homotopyPreimageSections derivedPreimageSectionsUnit)
-open StacksDraft.PseudoCoherence (localizationAwayFunctorAux extendScalarsDerived)
+open _root_.Stacks.StacksDraft.PseudoCoherence (localizationAwayFunctorAux extendScalarsDerived)
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
   (exists_nhds_globalFunctions_finiteEtale_and_split)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -269,7 +269,7 @@ theorem hasProjectiveAmplitude_of_localizationSpan {B : Type u} [CommRing B] {ι
     K).1.mp hperf).1
   obtain ⟨E, a', b', hGE, hLE, hfin, hproj, ⟨eE⟩⟩ := hperf
   have : ∀ n, Module.Flat B (E.X n) := fun n => by have := hproj n; infer_instance
-  have hKE : E.KFlat := CochainComplex.KFlat.kFlat_of_flat.{u, u} E b'
+  have hKE : (Stacks.CochainComplex.KFlat E) := CochainComplex.KFlat.kFlat_of_flat.{u, u} E b'
   have hbdd : ∃ n : ℤ, ∀ i : ℤ, n < i → IsZero (E.X i) :=
     ⟨b', fun i hi => CochainComplex.isZero_of_isStrictlyLE E b' i hi⟩
   have hloc : StacksDraft.TorAmplitude.FaithfullyFlat.HasTorAmplitude E a b := by
@@ -289,7 +289,7 @@ theorem hasProjectiveAmplitude_of_localizationSpan {B : Type u} [CommRing B] {ι
       intro n hn
       exact F.map_isZero (CochainComplex.isZero_of_isStrictlyLE E b' n hn)
     have := hflat'
-    have hKE' : E'.KFlat := CochainComplex.KFlat.kFlat_of_flat.{u, u} E' b'
+    have hKE' : (Stacks.CochainComplex.KFlat E') := CochainComplex.KFlat.kFlat_of_flat.{u, u} E' b'
     have hbdd' : ∃ n : ℤ, ∀ m : ℤ, n < m → IsZero (E'.X m) :=
       ⟨b', fun m hm => CochainComplex.isZero_of_isStrictlyLE E' b' m hm⟩
     have e : (localizationAwayFunctorAux.{u, u} (g i)).obj K ≅ DerivedCategory.Q.obj E' :=
@@ -562,20 +562,20 @@ theorem nonempty_extendScalarsDerived_derivedGlobalSectionsOver_unit_iso {A A' :
     (hsq : IsPullback q h' h (Spec.map (CommRingCat.ofHom φ))) [QuasiCompact h]
     [IsSeparated h] [Flat h] :
     Nonempty ((extendScalarsDerived φ).obj
-        ((derivedGlobalSectionsOver h).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver h).obj
           ((DerivedCategory.singleFunctor W.Modules 0).obj (SheafOfModules.unit W.ringCatSheaf))) ≅
-      (derivedGlobalSectionsOver h').obj
+      (AlgebraicGeometry.derivedGlobalSectionsOver h').obj
         ((DerivedCategory.singleFunctor W'.Modules 0).obj
           (SheafOfModules.unit W'.ringCatSheaf))) := by
   let K := (DerivedCategory.singleFunctor W.Modules 0).obj (SheafOfModules.unit W.ringCatSheaf)
-  obtain ⟨e⟩ := nonempty_derivedPullback_derivedPushforwardModules_unit_iso hsq
-  have hqc := fun i : ℤ => isQuasicoherent_homology_derivedPushforward_single_zero h
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_derivedPullback_derivedPushforwardModules_unit_iso hsq
+  have hqc := fun i : ℤ => AlgebraicGeometry.isQuasicoherent_homology_derivedPushforward_single_zero h
     (SheafOfModules.unit W.ringCatSheaf)
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit W) i
-  exact ⟨(extendScalarsDerived φ).mapIso ((derivedGlobalSectionsOverPushforwardIso h).app K) ≪≫
-    (derivedGlobalSectionsSpecPullbackIso φ _ hqc).symm ≪≫
-    (derivedGlobalSectionsOver (𝟙 (Spec (.of A')))).mapIso e ≪≫
-    ((derivedGlobalSectionsOverPushforwardIso h').app _).symm⟩
+  exact ⟨(extendScalarsDerived φ).mapIso ((AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso h).app K) ≪≫
+    (AlgebraicGeometry.derivedGlobalSectionsSpecPullbackIso φ _ hqc).symm ≪≫
+    (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (.of A')))).mapIso e ≪≫
+    ((AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso h').app _).symm⟩
 
 /-! ### The local splitting of `RΓ(X, 𝒪_X)` -/
 
@@ -597,7 +597,7 @@ theorem exists_localizationAway_derivedGlobalSectionsOver_iso_biprod {A : Type u
       ∃ (N P : DerivedCategory (ModuleCat.{u} (Localization.Away g))) (b : ℤ),
         N.IsGE 0 ∧ N.IsLE 0 ∧ StacksDraft.Perfect.IsPerfect P ∧
         StacksDraft.Perfect.HasFlatRepresentative P 1 b ∧
-        Nonempty ((localizationAwayFunctorAux.{u, u} g).obj ((derivedGlobalSectionsOver f).obj
+        Nonempty ((localizationAwayFunctorAux.{u, u} g).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf))) ≅
             N ⊞ P) := by
   obtain ⟨G, hpG, r, b, H⟩ := exists_nhds_globalFunctions_finiteEtale_and_split f p
@@ -644,7 +644,7 @@ theorem exists_localizationAway_derivedGlobalSectionsOver_iso_biprod {A : Type u
   have := StacksDraft.PseudoCoherence.preservesFiniteColimits_extendScalars.{u, u, u}
     (algebraMap A (Localization.Away g))
   obtain ⟨cmp⟩ := nonempty_mapDerivedCategory_obj_iso_extendScalarsDerived
-    (algebraMap A (Localization.Away g)) ((derivedGlobalSectionsOver f).obj
+    (algebraMap A (Localization.Away g)) ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)))
   exact ⟨g, hpg, N, P, b, hN0, hN0', hP, hPb,
     ⟨cmp ≪≫ bc₁ ≪≫ bc₂.symm ≪≫ (extendScalarsDerived ψ).mapIso eR ≪≫ eNP⟩⟩
@@ -661,14 +661,14 @@ over the base are computed by K-injective resolutions, so the composite is a rig
 functor of `A`-linear global sections, and so is `AlgebraicGeometry.derivedGlobalSectionsOver f`.
 -/
 theorem nonempty_derivedGlobalSectionsOver_iso_restrictScalars (E : DerivedCategory X.Modules) :
-    Nonempty ((derivedGlobalSectionsOver f).obj E ≅
+    Nonempty ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj E ≅
       (ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (.of A)).inv.hom).mapDerivedCategory.obj
         ((sectionsOverBase f.toLRSHom.toShHom).obj E)) := by
   let G := ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (.of A)).inv.hom
   let RF : DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
     sectionsOverBase f.toLRSHom.toShHom ⋙ G.mapDerivedCategory
   have : (preimageSections f.toLRSHom.toShHom ⊤).Additive := ⟨rfl⟩
-  let e : homotopyGlobalSectionsOver f ≅
+  let e : AlgebraicGeometry.homotopyGlobalSectionsOver f ≅
       homotopyPreimageSections f.toLRSHom.toShHom ⊤ ⋙ G.mapDerivedCategory :=
     Functor.isoWhiskerRight
         (Functor.mapHomotopyCategoryCompIso (F := preimageSections f.toLRSHom.toShHom ⊤)
@@ -683,7 +683,7 @@ theorem nonempty_derivedGlobalSectionsOver_iso_restrictScalars (E : DerivedCateg
       (Functor.associator
         ((preimageSections f.toLRSHom.toShHom ⊤).mapHomotopyCategory (ComplexShape.up ℤ))
         DerivedCategory.Qh G.mapDerivedCategory).symm
-  let α : homotopyGlobalSectionsOver f ⟶ DerivedCategory.Qh ⋙ RF :=
+  let α : AlgebraicGeometry.homotopyGlobalSectionsOver f ⟶ DerivedCategory.Qh ⋙ RF :=
     e.hom ≫ Functor.whiskerRight (derivedPreimageSectionsUnit f.toLRSHom.toShHom ⊤)
         G.mapDerivedCategory ≫
       (Functor.associator DerivedCategory.Qh (sectionsOverBase f.toLRSHom.toShHom)
@@ -703,7 +703,7 @@ theorem nonempty_derivedGlobalSectionsOver_iso_restrictScalars (E : DerivedCateg
     · exact Functor.map_isIso G.mapDerivedCategory _
     · infer_instance
   have hiso := (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc _
-    (derivedGlobalSectionsOverUnit f) (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
+    (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
     RF α).1 inferInstance
   exact ⟨(@asIso _ _ _ _ _ hiso).app E⟩
 
@@ -712,14 +712,14 @@ degree-zero cohomology of `RΓ(X, 𝒪_X)` is `Γ(X, 𝒪_X)`, with `A` acting t
 `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`. -/
 theorem nonempty_homologyFunctor_zero_derivedGlobalSectionsOver_iso [IsIso f.appTop] :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj
-      ((derivedGlobalSectionsOver f).obj
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf))) ≅
       ModuleCat.of A A) := by
   let G := ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (.of A)).inv.hom
   have : PreservesFiniteLimits (preimageSections f.toLRSHom.toShHom ⊤) := by
     have h₁ : PreservesFiniteLimits
         (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace
-          ((opensMap f.toLRSHom.toShHom).obj ⊤)) :=
+          ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).obj ⊤)) :=
       ⟨fun _ _ _ ↦ SheafOfModules.evaluationPreservesLimitsOfShape _ _ _⟩
     have h₂ : PreservesFiniteLimits (ModuleCat.restrictScalars.{u}
         ((structureSheafHom f.toLRSHom.toShHom).hom.app (Opposite.op ⊤)).hom) :=

@@ -25,17 +25,19 @@ presenting chart in the category of schemes over `S`.
 * `jointlyMono₂_thick`: The thickened target and source legs are jointly monic.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SquareZeroExtension
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
   (C : ChartedPresentation B S hS f)
 
@@ -56,7 +58,7 @@ def thickTarget : thickR E C ⟶ thickU E C :=
 
 /-- Two morphisms into the relation chart of `C.P` are equal if they agree after composing with
 the structure morphism of `C.P.R`, with the source leg and with the target leg. -/
-theorem presentationRelation_eq {Z : Scheme.{u}}
+theorem presentationRelation_eq {Z : AlgebraicGeometry.Scheme.{u}}
     (a b : Z ⟶ chartScheme (presentationRelationChart C.P))
     (hp : a ≫ B.inclusion.map C.P.R.hom = b ≫ B.inclusion.map C.P.R.hom)
     (hs : a ≫ chartSchemeMap (presentationRelationSourceHom C.P) =
@@ -232,3 +234,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

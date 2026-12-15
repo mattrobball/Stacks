@@ -64,11 +64,12 @@ restricted form is strictly weaker.
 * [Stacks Project, Tag 0E2D](https://stacks.math.columbia.edu/tag/0E2D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -159,7 +160,7 @@ theorem nonempty_tensor_diagonalObject_iso_restrictScalars_lmul (R A : Type u) [
   set p₁ : A →+* A ⊗[R] A := Algebra.TensorProduct.includeLeftRingHom with hp₁
   set Δ : A ⊗[R] A →+* A :=
     (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom with hΔ
-  have hEP : ((CochainComplex.extendScalars p₁).obj P).KFlat := kFlat_baseChange p₁ P hP
+  have hEP : (Stacks.CochainComplex.KFlat ((CochainComplex.extendScalars p₁).obj P)) := kFlat_baseChange p₁ P hP
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} p₁
   have hcomp : IsIso (D.comparison.app P) := D.comparison_isIso_of_kFlat P hP
   let eE : (diagonalDerivedExtension R A).obj M ≅
@@ -184,3 +185,4 @@ end
 end Dualizing
 
 end
+end Stacks

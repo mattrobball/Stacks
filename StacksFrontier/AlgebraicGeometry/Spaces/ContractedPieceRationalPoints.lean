@@ -62,18 +62,20 @@ closed subset has an infinite irreducible piece.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (K : Type u) [Field K] [IsAlgClosed K]
-  (hK : B.Contains (Spec (CommRingCat.of K)))
+  (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
 
 /-! ### A closed point of a scheme of the site as a rational point -/
 
@@ -82,33 +84,33 @@ as a `K`-rational point of the corresponding object of the big fppf site**: a se
 structure morphism, the site being a full subcategory of schemes so that a morphism of schemes
 over `Spec K` is a morphism of the site. -/
 noncomputable def sitePointOfClosedPoint
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
-    (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (Spec (CommRingCat.of K)) hK) ⟶ U :=
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
+    (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK) ⟶ U :=
   letI := hft
-  Over.homMk (ObjectProperty.homMk (pointOfClosedPoint (B.inclusion.map U.hom) x hx))
-    (ObjectProperty.hom_ext _ (pointOfClosedPoint_comp (B.inclusion.map U.hom) x hx))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.pointOfClosedPoint (B.inclusion.map U.hom) x hx))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.pointOfClosedPoint_comp (B.inclusion.map U.hom) x hx))
 
 /-- The morphism of schemes underlying
 `AlgebraicGeometry.Space.sitePointOfClosedPoint` is Mathlib's rational point attached to a
 closed point. -/
 theorem toScheme_map_sitePointOfClosedPoint
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
-    (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).map
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).map
         (sitePointOfClosedPoint B K hK U hft x hx) =
-      (letI := hft; pointOfClosedPoint (B.inclusion.map U.hom) x hx) := rfl
+      (letI := hft; AlgebraicGeometry.pointOfClosedPoint (B.inclusion.map U.hom) x hx) := rfl
 
 /-- **A closed point of a scheme of the site, as a morphism from the terminal presheaf to the
 functor of points.**  This is the `K`-rational point the contraction step of
 [Stacks, Tag 0AEM] argues with. -/
 noncomputable def rationalPointOfClosedPoint
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
-    yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (Spec (CommRingCat.of K)) hK) ⟶
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
+    yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK) ⟶
       yoneda.obj U :=
   yoneda.map (sitePointOfClosedPoint B K hK U hft x hx)
 
@@ -116,47 +118,47 @@ noncomputable def rationalPointOfClosedPoint
 are read through the identification of the point space of a represented presheaf with the
 representing scheme, clause (1) of Stacks 03BX. -/
 theorem pointsMap_rationalPointOfClosedPoint
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x})
-    (ξ : points B (Spec (CommRingCat.of K)) hK
-      (yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (Spec (CommRingCat.of K)) hK))) :
-    pointsMap B (Spec (CommRingCat.of K)) hK _ (rationalPointOfClosedPoint B K hK U hft x hx) ξ =
-      (schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK U).symm x := by
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x})
+    (ξ : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
+      (yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK))) :
+    pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ (rationalPointOfClosedPoint B K hK U hft x hx) ξ =
+      (schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U).symm x := by
   let := hft
   obtain ⟨z, rfl⟩ :=
-    (schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK
+    (schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (Over.mk (𝟙 (B.obj hK)))).symm.surjective ξ
   rw [rationalPointOfClosedPoint, schemePointsHomeomorph_symm_naturality,
-    toScheme_map_sitePointOfClosedPoint, pointOfClosedPoint_apply]
+    toScheme_map_sitePointOfClosedPoint, AlgebraicGeometry.pointOfClosedPoint_apply]
 
 /-- The rational point attached to a closed point has that closed point as its whole image on
 points. -/
 theorem range_pointsMap_rationalPointOfClosedPoint
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
-    Set.range (pointsMap B (Spec (CommRingCat.of K)) hK _
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U) (hx : IsClosed {x}) :
+    Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _
         (rationalPointOfClosedPoint B K hK U hft x hx)) ⊆
-      {(schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK U).symm x} :=
+      {(schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U).symm x} :=
   Set.range_subset_iff.2 (pointsMap_rationalPointOfClosedPoint B K hK U hft x hx)
 
 /-- **Distinct closed points give distinct rational points.**  The functor of points is
 faithful, and the underlying morphism of schemes takes every point of `Spec K` to the closed
 point it was built from. -/
 theorem rationalPointOfClosedPoint_ne
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
-    (hft : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (x₁ x₂ : (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj U)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (x₁ x₂ : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj U)
     (hx₁ : IsClosed {x₁}) (hx₂ : IsClosed {x₂}) (hne : x₁ ≠ x₂) :
     rationalPointOfClosedPoint B K hK U hft x₁ hx₁ ≠
       rationalPointOfClosedPoint B K hK U hft x₂ hx₂ := by
   intro h
   have h₁ := pointsMap_rationalPointOfClosedPoint B K hK U hft x₁ hx₁
-    ((schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK (Over.mk (𝟙 (B.obj hK)))).symm
+    ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (Over.mk (𝟙 (B.obj hK)))).symm
       (IsLocalRing.closedPoint K))
   rw [h, pointsMap_rationalPointOfClosedPoint] at h₁
-  exact hne ((schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK U).symm.injective h₁).symm
+  exact hne ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U).symm.injective h₁).symm
 
 /-! ### The extraction -/
 
@@ -164,12 +166,12 @@ omit [IsAlgClosed K] in
 /-- The terminal presheaf on the big fppf site over `Spec K` is étale-locally reduced: it is
 represented by the identity of `Spec K`, and the spectrum of a field is reduced. -/
 theorem hasEtaleLocalProperty_isReduced_base :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of K)) hK
-      (yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (Spec (CommRingCat.of K)) hK))
-      (fun W : Scheme.{u} => IsReduced W) :=
-  hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of K)) hK _ _
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
+      (yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK))
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _
     (Over.mk (𝟙 (B.obj hK))) (Iso.refl _)
-    (inferInstanceAs (IsReduced (Spec (CommRingCat.of K))))
+    (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of K))))
 
 /-- **The contracted-curve extraction step of [Stacks, Tag 0AEM].**  Let `K` be an algebraically
 closed field, let `X` be an algebraic space over `Spec K` isomorphic to the functor of points of
@@ -186,64 +188,64 @@ finite type it makes `|X|` Jacobson, so that `C` has closed points at all, and w
 quasi-compactness it makes `|X|` Noetherian, so that an infinite closed subset has an infinite
 irreducible piece. -/
 theorem exists_reducedClosedSubspace_pair_ne_of_infinite_fibre
-    (U : BigFppfOver B (Spec (CommRingCat.of K)) hK)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)
     (hproper : _root_.AlgebraicGeometry.IsProper (B.inclusion.map U.hom))
-    {X Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK X) (e : X ≅ yoneda.obj U)
-    (g : X ⟶ Z) (y : points B (Spec (CommRingCat.of K)) hK Z) (hy : IsClosed {y})
-    (hinf : {x : points B (Spec (CommRingCat.of K)) hK X |
-      pointsMap B (Spec (CommRingCat.of K)) hK X g x = y}.Infinite) :
-    ∃ (C : Set (points B (Spec (CommRingCat.of K)) hK X)) (hC : IsClosed C)
+    {X Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X) (e : X ≅ yoneda.obj U)
+    (g : X ⟶ Z) (y : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z) (hy : IsClosed {y})
+    (hinf : {x : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X |
+      pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X g x = y}.Infinite) :
+    ∃ (C : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X)) (hC : IsClosed C)
       (xi1 xi2 : yoneda.obj (Over.mk (𝟙 (B.obj hK)) :
-        BigFppfOver B (Spec (CommRingCat.of K)) hK) ⟶ X),
+        BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK) ⟶ X),
       IsIrreducible C ∧
-        Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
-          (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK X hX C hC).toFunctor
-          ((reducedClosedSubspace B (Spec (CommRingCat.of K)) hK X hX C hC).ι ≫ g)) ⊆ {y} ∧
-        (∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK X hX C hC).ι = xi1) ∧
-        (∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK X hX C hC).ι = xi2) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
+          (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hC).toFunctor
+          ((reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hC).ι ≫ g)) ⊆ {y} ∧
+        (∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hC).ι = xi1) ∧
+        (∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hC).ι = xi2) ∧
         xi1 ≠ xi2 := by
   let := hproper
-  have hft : LocallyOfFiniteType (B.inclusion.map U.hom) := inferInstance
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := inferInstance
   -- the point space of `X` is that of the representing scheme, a Noetherian Jacobson space
-  set E := (pointsHomeomorphOfIso B (Spec (CommRingCat.of K)) hK e).trans
-    (schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK U)
-  have hnoeth := noetherianSpace_points_of_iso B (Spec (CommRingCat.of K)) hK e
-    (noetherianSpace_points_yoneda B (Spec (CommRingCat.of K)) hK U
+  set E := (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK e).trans
+    (schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U)
+  have hnoeth := noetherianSpace_points_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK e
+    (noetherianSpace_points_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U
       (noetherianSpace_of_isProper_over_field (B.inclusion.map U.hom)))
-  have hjac := jacobsonSpace_points_of_iso B (Spec (CommRingCat.of K)) hK e
-    (jacobsonSpace_points_yoneda B (Spec (CommRingCat.of K)) hK U
+  have hjac := jacobsonSpace_points_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK e
+    (jacobsonSpace_points_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U
       (jacobsonSpace_of_locallyOfFiniteType_over_field (B.inclusion.map U.hom)))
   obtain ⟨C, p₁, p₂, hCclosed, hCirr, hCy, hp₁, hp₂, hp₁c, hp₂c, hne⟩ :=
-    exists_isIrreducible_mapsTo_of_infinite_fibre B (Spec (CommRingCat.of K)) hK hnoeth hjac g y
+    exists_isIrreducible_mapsTo_of_infinite_fibre B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK hnoeth hjac g y
       hy hinf
-  have hclosed : ∀ p : points B (Spec (CommRingCat.of K)) hK X, IsClosed {p} →
+  have hclosed : ∀ p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X, IsClosed {p} →
       IsClosed {E p} := fun p hp ↦ by
     rw [← Set.image_singleton]
     exact E.isClosedMap _ hp
   -- the rational point of `X` at a closed point of `|X|`, read on the representing scheme
-  have hpoint : ∀ (p : points B (Spec (CommRingCat.of K)) hK X) (hp : IsClosed {p}),
-      Set.range (pointsMap B (Spec (CommRingCat.of K)) hK _
+  have hpoint : ∀ (p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X) (hp : IsClosed {p}),
+      Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _
         (rationalPointOfClosedPoint B K hK U hft (E p) (hclosed p hp) ≫ e.inv)) ⊆ {p} := by
     rintro p hp w ⟨ζ, rfl⟩
-    rw [pointsMap_comp B (Spec (CommRingCat.of K)) hK _
+    rw [pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _
       (rationalPointOfClosedPoint B K hK U hft (E p) (hclosed p hp)) e.inv, Function.comp_apply,
       pointsMap_rationalPointOfClosedPoint]
-    change (pointsHomeomorphOfIso B (Spec (CommRingCat.of K)) hK e).symm
-      ((schemePointsHomeomorph B (Spec (CommRingCat.of K)) hK U).symm (E p)) ∈ ({p} : Set _)
+    change (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK e).symm
+      ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U).symm (E p)) ∈ ({p} : Set _)
     exact E.symm_apply_apply p
-  have hlift : ∀ (p : points B (Spec (CommRingCat.of K)) hK X) (hp : IsClosed {p}), p ∈ C →
-      ∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK X hX C hCclosed).ι =
+  have hlift : ∀ (p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X) (hp : IsClosed {p}), p ∈ C →
+      ∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hCclosed).ι =
         rationalPointOfClosedPoint B K hK U hft (E p) (hclosed p hp) ≫ e.inv :=
     fun p hp hpC ↦ (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B
-      (Spec (CommRingCat.of K)) hK X hX C hCclosed
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of K)) hK _)
+      (AlgebraicGeometry.Spec (CommRingCat.of K)) hK X hX C hCclosed
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _)
       (hasEtaleLocalProperty_isReduced_base B K hK) _).2
       ((hpoint p hp).trans (Set.singleton_subset_iff.2 hpC))
   exact ⟨C, hCclosed,
     rationalPointOfClosedPoint B K hK U hft (E p₁) (hclosed p₁ hp₁c) ≫ e.inv,
     rationalPointOfClosedPoint B K hK U hft (E p₂) (hclosed p₂ hp₂c) ≫ e.inv, hCirr,
-    range_pointsMap_reducedClosedSubspace_comp_subset B (Spec (CommRingCat.of K)) hK hX g y C
+    range_pointsMap_reducedClosedSubspace_comp_subset B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK hX g y C
       hCclosed hCy, hlift p₁ hp₁c hp₁, hlift p₂ hp₂c hp₂,
     fun h ↦ rationalPointOfClosedPoint_ne B K hK U hft (E p₁) (E p₂) (hclosed p₁ hp₁c)
       (hclosed p₂ hp₂c) (fun h' ↦ hne (E.injective h')) ((Iso.cancel_iso_inv_right _ _ e).1 h)⟩
@@ -268,28 +270,28 @@ This is
 `AlgebraicGeometry.Space.exists_reducedClosedSubspace_pair_ne_of_infinite_fibre` at the object
 of the site representing `(ℙ¹_K)^n`, which is proper over `Spec K`. -/
 theorem exists_reducedClosedSubspace_pair_ne_of_infinite_fibre_projectiveLinePower (n : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
     (g : projectiveLinePower K B hK (Fin n) ⟶ Z)
-    (y : points B (Spec (CommRingCat.of K)) hK Z) (hy : IsClosed {y})
-    (hinf : {x : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n)) |
-      pointsMap B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n)) g x =
+    (y : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z) (hy : IsClosed {y})
+    (hinf : {x : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n)) |
+      pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n)) g x =
         y}.Infinite) :
-    ∃ (C : Set (points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n))))
+    ∃ (C : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin n))))
       (hC : IsClosed C)
       (xi1 xi2 : yoneda.obj (Over.mk (𝟙 (B.obj hK)) :
-        BigFppfOver B (Spec (CommRingCat.of K)) hK) ⟶ projectiveLinePower K B hK (Fin n)),
+        BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK) ⟶ projectiveLinePower K B hK (Fin n)),
       IsIrreducible C ∧
-        Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
-          (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
+          (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
             (projectiveLinePower K B hK (Fin n))
             (isAlgebraicSpace_projectiveLinePowerFin K B hK n) C hC).toFunctor
-          ((reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+          ((reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
             (projectiveLinePower K B hK (Fin n))
             (isAlgebraicSpace_projectiveLinePowerFin K B hK n) C hC).ι ≫ g)) ⊆ {y} ∧
-        (∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+        (∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (projectiveLinePower K B hK (Fin n))
           (isAlgebraicSpace_projectiveLinePowerFin K B hK n) C hC).ι = xi1) ∧
-        (∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+        (∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (projectiveLinePower K B hK (Fin n))
           (isAlgebraicSpace_projectiveLinePowerFin K B hK n) C hC).ι = xi2) ∧
         xi1 ≠ xi2 :=
@@ -301,3 +303,4 @@ theorem exists_reducedClosedSubspace_pair_ne_of_infinite_fibre_projectiveLinePow
 end AlgebraicGeometry.Space
 
 end
+end Stacks

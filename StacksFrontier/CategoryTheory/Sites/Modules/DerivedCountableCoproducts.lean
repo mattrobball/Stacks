@@ -30,9 +30,9 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 /-- A Grothendieck abelian category has exact countable direct sums. -/
-theorem hasExactCountableDirectSums_of_isGrothendieckAbelian (A : Type u) [Category.{v} A]
+theorem _root_.Stacks.hasExactCountableDirectSums_of_isGrothendieckAbelian (A : Type u) [Category.{v} A]
     [Abelian A] [IsGrothendieckAbelian.{w} A] :
-    HasExactCountableDirectSums A := by
+    Stacks.HasExactCountableDirectSums A := by
   let : HasCoproducts.{0} A := hasCoproducts_shrink
   let : AB4OfSize.{0} A := AB4OfSize_shrink A
   refine ⟨inferInstance, fun J hJ => ?_⟩

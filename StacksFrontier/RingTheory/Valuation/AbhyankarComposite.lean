@@ -41,7 +41,7 @@ than value groups, together with the linear algebra that splits a family of inde
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section PowDvd
 

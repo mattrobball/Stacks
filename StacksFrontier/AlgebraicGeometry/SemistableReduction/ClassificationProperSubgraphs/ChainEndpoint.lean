@@ -42,9 +42,11 @@ five indices while the long-chain classification is stated up to reversal only.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- The endpoint pattern at the start of a chain of more than five minus-two
 indices, read off from the long-chain classification applied to the chain and
@@ -196,3 +198,4 @@ public lemma chain_endpoint_pattern {s : ℕ} (T : NumericalType)
       (fun j => hadj j.castSucc j.succ (by simp)) w (hknown 1 (by decide) (by decide))
 
 end AlgebraicGeometry.NumericalType
+end Stacks

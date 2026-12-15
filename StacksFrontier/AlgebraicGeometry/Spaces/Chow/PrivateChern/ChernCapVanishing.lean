@@ -34,15 +34,17 @@ polynomial of degree at most `r`. Since `π^* : CH_*(X) ⟶ CH_*(P)` is injectiv
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -60,7 +62,7 @@ theorem chernCap_eq_zero_of_lt_of_hasFiltrationOfLength {P : D.Ambient} {sP : P 
           chernCap.{u, v} T.X₁ 1 (isFiniteLocallyFreeOfRank_one_of_isInvertibleModule
             (goodSpace hP) h₁) 1 * chernCap.{u, v} T.X₃ r h₃ n)
     {r : ℕ} {E : Modules.{u, u} D.site D.base D.base_mem P hP.1}
-    (hE : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r E)
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r E))
     (h : IsFiniteLocallyFreeOfRank D sP hP E r) {n : ℕ} (hn : r < n) :
     chernCap.{u, v} E r h n = 0 := by
   have := isClosedUnderIsomorphisms_invertibleModules D.site D.base D.base_mem (goodSpace hP)
@@ -110,3 +112,4 @@ theorem chernCap_eq_zero_of_lt_of_hasIntertwiningSplittings
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

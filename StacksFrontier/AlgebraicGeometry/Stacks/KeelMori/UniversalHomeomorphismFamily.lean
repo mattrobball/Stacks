@@ -17,15 +17,17 @@ family; injectivity is read off the pieces directly.
 * `AlgebraicGeometry.Stack.universalHomeomorphism_of_flatFamily`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Openness descends along a jointly surjective family of open maps through fibre squares.** -/
 theorem isOpenMap_of_openSurjectiveFamily {J : Type*} {A Z : Type*} [TopologicalSpace A]
@@ -62,7 +64,7 @@ theorem universalHomeomorphism_of_flatFamily {𝒳 𝒴 : AlgebraicStacks.{u, w}
       ∃ j, ∃ w : AlgebraicStacks.points B S hS (𝒲 j), AlgebraicStacks.pointsMap B S hS (g j) w = y)
     (hgFlat : ∀ j, AlgebraicStacks.IsFlat B S hS (g j))
     (hgLfp : ∀ j, AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (g j))
-    (K : ∀ j, Bicategory.TwoCommSq (g j) f) (hK : ∀ j, Bicategory.IsTwoFibreProduct (K j))
+    (K : ∀ j, CategoryTheory.Bicategory.TwoCommSq (g j) f) (hK : ∀ j, CategoryTheory.Bicategory.IsTwoFibreProduct (K j))
     (hgf : ∀ j, UniversalHomeomorphism B S hS (K j).fst) :
     UniversalHomeomorphism B S hS f := by
   classical
@@ -96,9 +98,9 @@ theorem universalHomeomorphism_of_flatFamily {𝒳 𝒴 : AlgebraicStacks.{u, w}
     intro j
     -- stated at the reindexed pasted square, whose apex and first projection are those of `E j`
     have hEpaste := isHomeomorph_pointsMap_fst_of_isTwoFibreProduct B S hS
-      (Bicategory.isTwoFibreProduct_reindexFst (C j).iso
-        (Bicategory.isTwoFibreProduct_pasteFst Q hQ (E j) (hE j)))
-      (Bicategory.isTwoFibreProduct_pasteFst (K j) (hK j) (D j) (hD j))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst (C j).iso
+        (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ (E j) (hE j)))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst (K j) (hK j) (D j) (hD j))
       (hgf j (C j).pt (C j).snd (D j) (hD j))
     exact hEpaste
   have hcomm : ∀ j e, AlgebraicStacks.pointsMap B S hS Q.fst
@@ -138,3 +140,4 @@ theorem universalHomeomorphism_of_flatFamily {𝒳 𝒴 : AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

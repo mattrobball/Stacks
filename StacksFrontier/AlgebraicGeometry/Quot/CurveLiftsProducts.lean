@@ -13,9 +13,11 @@ public import StacksFrontier.AlgebraicGeometry.Pushout.SchemePushout
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -34,7 +36,7 @@ theorem isPushout_toScheme_totalSiteMap {b₀ b₁ b₂ c : CurveFamily B hZ}
     (ψ₁ : b₀ ⟶ b₁) (ψ₂ : b₀ ⟶ b₂) (φ₁ : b₁ ⟶ c) (φ₂ : b₂ ⟶ c) (hcomm : ψ₁ ≫ φ₁ = ψ₂ ≫ φ₂)
     (hthick : Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B integerBase hZ).map ψ₂.baseMap))
-    [IsAffineHom ((BigFppfOver.toScheme B integerBase hZ).map ψ₁.baseMap)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B integerBase hZ).map ψ₁.baseMap)]
     (hpo : IsPushout ((BigFppfOver.toScheme B integerBase hZ).map ψ₂.baseMap)
       ((BigFppfOver.toScheme B integerBase hZ).map ψ₁.baseMap)
       ((BigFppfOver.toScheme B integerBase hZ).map φ₂.baseMap)
@@ -130,8 +132,8 @@ end CurveFamily
 thickening. -/
 theorem isThickening_specMap_of_surjective_of_ker_le_nilradical {R K : Type u} [CommRing R]
     [Field K] (f : R →+* K) (hf : Function.Surjective f) (hker : RingHom.ker f ≤ nilradical R) :
-    Stacks.Thickenings.IsThickening (Spec.map (CommRingCat.ofHom f)) := by
-  refine ⟨IsClosedImmersion.spec_of_surjective _ hf, ?_⟩
+    Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) := by
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hf, ?_⟩
   have hmax : (RingHom.ker f).IsMaximal := RingHom.ker_isMaximal_of_surjective f hf
   intro (q : PrimeSpectrum R)
   obtain ⟨t⟩ : Nonempty (PrimeSpectrum K) := inferInstance
@@ -153,8 +155,8 @@ namespace CurveLift
 
 open Deformation.Artin
 
-variable {k : Type u} [Field k] {toS : Spec (.of k) ⟶ integerBase}
-  {hk : B.Contains (Spec (.of k))} (x : CurveFamily B hZ)
+variable {k : Type u} [Field k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} (x : CurveFamily B hZ)
   (hx : (curvesProjectionOver B hZ).obj x = algebraOver k B integerBase hZ toS hk)
 
 /-- The square-zero arrow `Spec k ⟶ Spec k[M]` out of the base of `x`. -/
@@ -693,7 +695,7 @@ theorem fiberEndRestrict_pair_bijective {c : Lift x hx (siteModuleProd k B hk M 
 /-- **The infinitesimal automorphisms of a family of curves over a field turn products of
 modules into products of sets.** -/
 theorem infinitesimalAutomorphismSetFunctor_product_bijective
-    (hp : (curvesProjectionOver B hZ).IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ))) :
     Function.Bijective (fun θ : (infinitesimalAutomorphismSetFunctor k B integerBase hZ toS hk
         (curvesProjectionOver B hZ) x hx hp).obj (siteModuleProd k B hk M N) =>
       ((infinitesimalAutomorphismSetFunctor k B integerBase hZ toS hk
@@ -701,11 +703,11 @@ theorem infinitesimalAutomorphismSetFunctor_product_bijective
         (infinitesimalAutomorphismSetFunctor k B integerBase hZ toS hk
           (curvesProjectionOver B hZ) x hx hp).map (siteModuleSnd k B hk M N) θ)) := by
   let := underPost_isFibered (curvesProjectionOver B hZ) hp x
-  have hφ₁ := Functor.pullbackFiberMap_isHomLift (Under.post (curvesProjectionOver B hZ))
+  have hφ₁ := CategoryTheory.Functor.pullbackFiberMap_isHomLift (Under.post (curvesProjectionOver B hZ))
     (liftId k B integerBase hZ toS hk (curvesProjectionOver B hZ) x hx)
     (liftBaseOverMap k B integerBase hZ toS hk (curvesProjectionOver B hZ) x hx
       (siteModuleFst k B hk M N))
-  have hφ₂ := Functor.pullbackFiberMap_isHomLift (Under.post (curvesProjectionOver B hZ))
+  have hφ₂ := CategoryTheory.Functor.pullbackFiberMap_isHomLift (Under.post (curvesProjectionOver B hZ))
     (liftId k B integerBase hZ toS hk (curvesProjectionOver B hZ) x hx)
     (liftBaseOverMap k B integerBase hZ toS hk (curvesProjectionOver B hZ) x hx
       (siteModuleSnd k B hk M N))
@@ -732,3 +734,4 @@ end Product
 end CurveLift
 
 end AlgebraicGeometry
+end Stacks

@@ -20,6 +20,7 @@ is principal together with `I ⊆ J`.
 
 @[expose] public section
 
+namespace Stacks
 open Ideal Submodule
 
 /-- For a commutative ring `R`, a principal ideal `J` and an ideal `I` with
@@ -36,3 +37,4 @@ theorem ideal_eq_mul_colon_of_isPrincipal {R : Type*} [CommRing R]
   refine ⟨fun i hi => ?_, fun z hz => by rwa [mul_comm]⟩
   obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.1 (hIJ hi)
   exact ⟨a, hi, mul_comm f a⟩
+end Stacks

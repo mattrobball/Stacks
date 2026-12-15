@@ -243,29 +243,29 @@ variable (X : Scheme.{u})
 /-- The canonical ring map from the local ring of an irreducible scheme at a point to the residue
 field at the generic point: specialization to the generic point, followed by the residue map
 there. -/
-def stalkToGenericResidueField [IrreducibleSpace X] (x : X) :
+def _root_.Stacks.AlgebraicGeometry.stalkToGenericResidueField [IrreducibleSpace X] (x : X) :
     X.presheaf.stalk x ⟶ X.residueField (genericPoint X) :=
   X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes (Set.mem_univ x)) ≫
     X.residue (genericPoint X)
 
 /-- The residue field at the generic point of an irreducible scheme is an algebra over every
 local ring, through `AlgebraicGeometry.stalkToGenericResidueField`. -/
-instance stalkGenericResidueFieldAlgebra [IrreducibleSpace X] (x : X) :
+instance _root_.Stacks.AlgebraicGeometry.stalkGenericResidueFieldAlgebra [IrreducibleSpace X] (x : X) :
     Algebra (X.presheaf.stalk x) (X.residueField (genericPoint X)) :=
-  (stalkToGenericResidueField X x).hom.toAlgebra
+  (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x).hom.toAlgebra
 
 /-- The structure map of `AlgebraicGeometry.stalkGenericResidueFieldAlgebra` is
 `AlgebraicGeometry.stalkToGenericResidueField`. -/
-theorem ofHom_algebraMap_stalk_genericResidueField [IrreducibleSpace X] (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.ofHom_algebraMap_stalk_genericResidueField [IrreducibleSpace X] (x : X) :
     CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) (X.residueField (genericPoint X)))
-      = stalkToGenericResidueField X x :=
+      = Stacks.AlgebraicGeometry.stalkToGenericResidueField X x :=
   rfl
 
 /-- **The inclusion of the generic point factors through the spectrum of any local ring.** -/
-theorem Spec_map_stalkToGenericResidueField_fromSpecStalk [IrreducibleSpace X] (x : X) :
-    Spec.map (stalkToGenericResidueField X x) ≫ X.fromSpecStalk x =
+theorem _root_.Stacks.AlgebraicGeometry.Spec_map_stalkToGenericResidueField_fromSpecStalk [IrreducibleSpace X] (x : X) :
+    Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x) ≫ X.fromSpecStalk x =
       X.fromSpecResidueField (genericPoint X) := by
-  rw [stalkToGenericResidueField, Spec.map_comp, Category.assoc,
+  rw [Stacks.AlgebraicGeometry.stalkToGenericResidueField, Spec.map_comp, Category.assoc,
     Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
   rfl
 
@@ -273,9 +273,9 @@ theorem Spec_map_stalkToGenericResidueField_fromSpecStalk [IrreducibleSpace X] (
 local ring.** It is the function field up to the residue isomorphism at the generic point, and
 the function field is a fraction field of every local ring. -/
 @[ega "I 8.2.1"]
-instance isFractionRing_stalk_genericResidueField [IsIntegral X] (x : X) :
+instance _root_.Stacks.AlgebraicGeometry.isFractionRing_stalk_genericResidueField [IsIntegral X] (x : X) :
     IsFractionRing (X.presheaf.stalk x) (X.residueField (genericPoint X)) := by
-  have := isIso_residue_genericPoint X
+  have := Stacks.AlgebraicGeometry.isIso_residue_genericPoint X
   let e : X.functionField ≃ₐ[X.presheaf.stalk x] X.residueField (genericPoint X) :=
     AlgEquiv.ofCommutes (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv
       fun _ => rfl
@@ -285,36 +285,36 @@ instance isFractionRing_stalk_genericResidueField [IsIntegral X] (x : X) :
 
 /-- A class killed by a morphism of étale fundamental groups is killed by any morphism it
 factors through. -/
-private theorem etaleFundamentalGroupMap_comp_eq_one {Y W Z : Scheme.{u}} [ConnectedSpace Y]
-    [ConnectedSpace W] [ConnectedSpace Z] (g : Y ⟶ W) (k : W ⟶ Z) (y : GeometricPoint Y)
-    (σ : EtaleFundamentalGroup Y y) (hσ : etaleFundamentalGroupMap g y σ = 1) :
-    etaleFundamentalGroupMap (g ≫ k) y σ = 1 := by
-  cases GeometricPoint.map_map g k y
-  have hc := eq_of_heq (etaleFundamentalGroupMap_comp g k y σ)
+private theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_comp_eq_one {Y W Z : Scheme.{u}} [ConnectedSpace Y]
+    [ConnectedSpace W] [ConnectedSpace Z] (g : Y ⟶ W) (k : W ⟶ Z) (y : Stacks.AlgebraicGeometry.GeometricPoint Y)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y y) (hσ : Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g y σ = 1) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (g ≫ k) y σ = 1 := by
+  cases Stacks.AlgebraicGeometry.GeometricPoint.map_map g k y
+  have hc := eq_of_heq (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_comp g k y σ)
   rw [← hc, hσ]
   exact map_one _
 
 /-- **The kernel of `π₁(Spec K) → π₁(Spec 𝒪_{X,x})` is contained in the kernel of
 `π₁(Spec K) → π₁(X)`.** The inclusion of the generic point factors through the spectrum of the
 local ring at `x`, so the second homomorphism factors through the first. -/
-theorem ker_etaleFundamentalGroupMap_stalk_le_ker [IsIntegral X] (x : X)
-    (p : GeometricPoint (Spec (X.residueField (genericPoint X)))) :
-    (etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x)) p).toMonoidHom.ker ≤
-      (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
+theorem _root_.Stacks.AlgebraicGeometry.ker_etaleFundamentalGroupMap_stalk_le_ker [IsIntegral X] (x : X)
+    (p : Stacks.AlgebraicGeometry.GeometricPoint (Spec (X.residueField (genericPoint X)))) :
+    (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x)) p).toMonoidHom.ker ≤
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
         p).toMonoidHom.ker := by
   intro σ hσ
   rw [MonoidHom.mem_ker] at hσ ⊢
-  rw [← Spec_map_stalkToGenericResidueField_fromSpecStalk X x]
-  exact etaleFundamentalGroupMap_comp_eq_one _ _ p σ hσ
+  rw [← Stacks.AlgebraicGeometry.Spec_map_stalkToGenericResidueField_fromSpecStalk X x]
+  exact Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_comp_eq_one _ _ p σ hσ
 
 /-- The kernel of a continuous homomorphism of étale fundamental groups is closed. -/
-private theorem isClosed_ker_etaleFundamentalGroupMap {Y Z : Scheme.{u}} [ConnectedSpace Y]
-    [ConnectedSpace Z] (g : Y ⟶ Z) (y : GeometricPoint Y) :
-    IsClosed (((etaleFundamentalGroupMap g y).toMonoidHom.ker) :
-      Set (EtaleFundamentalGroup Y y)) := by
-  have : T2Space (EtaleFundamentalGroup Z (y.map g)) := t2Space_etaleFundamentalGroup Z (y.map g)
+private theorem _root_.Stacks.AlgebraicGeometry.isClosed_ker_etaleFundamentalGroupMap {Y Z : Scheme.{u}} [ConnectedSpace Y]
+    [ConnectedSpace Z] (g : Y ⟶ Z) (y : Stacks.AlgebraicGeometry.GeometricPoint Y) :
+    IsClosed (((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g y).toMonoidHom.ker) :
+      Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y y)) := by
+  have : T2Space (Stacks.AlgebraicGeometry.EtaleFundamentalGroup Z (y.map g)) := Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup Z (y.map g)
   rw [MonoidHom.coe_ker]
-  exact isClosed_singleton.preimage (etaleFundamentalGroupMap g y).continuous
+  exact isClosed_singleton.preimage (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g y).continuous
 
 /-- **Stacks Project, Tag 0BTD, the inclusion of subgroup (3) in subgroup (1).** Let `X` be an
 integral scheme with function field `K`. The smallest closed normal subgroup of `π₁(Spec K)`
@@ -332,17 +332,17 @@ is the third subgroup of the source and the one on the right is the first. -/
 subextension, so no Noetherian hypothesis is needed, and subgroup (3) is written with the \
 kernels of π₁(Spec K) → π₁(Spec 𝒪_{X,x}) as generators; subgroup (2) is \
 AlgebraicGeometry.inertiaClosedNormalSubgroup below"]
-theorem normalClosure_iUnion_ker_topologicalClosure_le_ker [IsIntegral X]
-    (p : GeometricPoint (Spec (X.residueField (genericPoint X)))) :
+theorem _root_.Stacks.AlgebraicGeometry.normalClosure_iUnion_ker_topologicalClosure_le_ker [IsIntegral X]
+    (p : Stacks.AlgebraicGeometry.GeometricPoint (Spec (X.residueField (genericPoint X)))) :
     (Subgroup.normalClosure (⋃ x : X,
-          (((etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x))
-            p).toMonoidHom.ker : Subgroup (EtaleFundamentalGroup
+          (((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x))
+            p).toMonoidHom.ker : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup
               (Spec (X.residueField (genericPoint X))) p)) : Set _))).topologicalClosure ≤
-      (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
         p).toMonoidHom.ker :=
   (Stacks.FundamentalGroup.normalClosure_iUnion_topologicalClosure_le_iff _
-    (isClosed_ker_etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X)) p)).mpr
-    fun x => ker_etaleFundamentalGroupMap_stalk_le_ker X x p
+    (Stacks.AlgebraicGeometry.isClosed_ker_etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X)) p)).mpr
+    fun x => Stacks.AlgebraicGeometry.ker_etaleFundamentalGroupMap_stalk_le_ker X x p
 
 /-! ### The generators of subgroup (3) -/
 
@@ -359,26 +359,26 @@ fraction field is the function field of `X` by
 π₁(Spec K) → π₁(Spec 𝒪_{X,x}) — is the smallest closed normal subgroup containing the image of \
 π₁(Spec K_x^sh) = Gal(K^sep/K_x^sh), which is how the source presents subgroup (3); this is Tag \
 0BSM applied to the local rings of X"]
-theorem ker_etaleFundamentalGroupMap_stalk_eq_normalClosure_topologicalClosure
-    [IsIntegral X] [IsNormal X] (x : X) (κsep Ash Ksh : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.ker_etaleFundamentalGroupMap_stalk_eq_normalClosure_topologicalClosure
+    [IsIntegral X] [Stacks.AlgebraicGeometry.IsNormal X] (x : X) (κsep Ash Ksh : Type u)
     [CommRing Ash] [IsLocalRing Ash] [Algebra (X.presheaf.stalk x) Ash]
     [Field κsep] [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) κsep]
-    [IsHenselization (X.presheaf.stalk x) κsep Ash]
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep Ash]
     [Field Ksh] [Algebra Ash Ksh] [IsFractionRing Ash Ksh]
     [Algebra (X.presheaf.stalk x) Ksh]
     [Algebra (X.residueField (genericPoint X)) Ksh]
     [IsScalarTower (X.presheaf.stalk x) (X.residueField (genericPoint X)) Ksh]
     [IsScalarTower (X.presheaf.stalk x) Ash Ksh]
-    (q : GeometricPoint (Spec (.of Ksh))) :
-    (etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x))
+    (q : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of Ksh))) :
+    (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x))
         (q.map (Spec.map (CommRingCat.ofHom
           (algebraMap (X.residueField (genericPoint X)) Ksh))))).toMonoidHom.ker =
-      (Subgroup.normalClosure (Set.range (etaleFundamentalGroupMap
+      (Subgroup.normalClosure (Set.range (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap
         (Spec.map (CommRingCat.ofHom
           (algebraMap (X.residueField (genericPoint X)) Ksh))) q))).topologicalClosure := by
-  have : IsIntegrallyClosed (X.presheaf.stalk x) := IsNormal.stalk_normal x
-  exact (isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization
+  have : IsIntegrallyClosed (X.presheaf.stalk x) := Stacks.AlgebraicGeometry.IsNormal.stalk_normal x
+  exact (Stacks.AlgebraicGeometry.isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization
     (X.presheaf.stalk x) Ash κsep (X.residueField (genericPoint X)) Ksh q).2.2
 
 /-- **Stacks Project, Tag 0BTD, one generator of subgroup (3) lies in subgroup (1).** Let `X` be
@@ -394,26 +394,26 @@ killed already by `π₁(Spec K) → π₁(Spec 𝒪_{X,x})`, by the local exact
 subgroup contained in subgroup (1), one point x of X at a time; subgroup (1) is the kernel of \
 π₁(Spec K) → π₁(X), so no Noetherian hypothesis is needed; subgroup (2) is \
 AlgebraicGeometry.inertiaClosedNormalSubgroup below"]
-theorem normalClosure_range_topologicalClosure_le_ker
-    [IsIntegral X] [IsNormal X] (x : X) (κsep Ash Ksh : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.normalClosure_range_topologicalClosure_le_ker
+    [IsIntegral X] [Stacks.AlgebraicGeometry.IsNormal X] (x : X) (κsep Ash Ksh : Type u)
     [CommRing Ash] [IsLocalRing Ash] [Algebra (X.presheaf.stalk x) Ash]
     [Field κsep] [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) κsep]
-    [IsHenselization (X.presheaf.stalk x) κsep Ash]
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep Ash]
     [Field Ksh] [Algebra Ash Ksh] [IsFractionRing Ash Ksh]
     [Algebra (X.presheaf.stalk x) Ksh]
     [Algebra (X.residueField (genericPoint X)) Ksh]
     [IsScalarTower (X.presheaf.stalk x) (X.residueField (genericPoint X)) Ksh]
     [IsScalarTower (X.presheaf.stalk x) Ash Ksh]
-    (q : GeometricPoint (Spec (.of Ksh))) :
-    (Subgroup.normalClosure (Set.range (etaleFundamentalGroupMap
+    (q : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of Ksh))) :
+    (Subgroup.normalClosure (Set.range (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap
           (Spec.map (CommRingCat.ofHom
             (algebraMap (X.residueField (genericPoint X)) Ksh))) q))).topologicalClosure ≤
-      (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
         (q.map (Spec.map (CommRingCat.ofHom
           (algebraMap (X.residueField (genericPoint X)) Ksh))))).toMonoidHom.ker := by
-  rw [← ker_etaleFundamentalGroupMap_stalk_eq_normalClosure_topologicalClosure X x κsep Ash Ksh q]
-  exact ker_etaleFundamentalGroupMap_stalk_le_ker X x _
+  rw [← Stacks.AlgebraicGeometry.ker_etaleFundamentalGroupMap_stalk_eq_normalClosure_topologicalClosure X x κsep Ash Ksh q]
+  exact Stacks.AlgebraicGeometry.ker_etaleFundamentalGroupMap_stalk_le_ker X x _
 
 /-! ### The inclusion inside the absolute Galois group of the function field -/
 
@@ -428,12 +428,12 @@ variable (X : Scheme.{u}) [IsIntegral X] (L Ω : Type u) [Field L] [Field Ω]
 
 /-- The kernel of the generic-point homomorphism `Gal(K^sep/K) → π₁(X)` is the preimage of the
 kernel of `π₁(Spec K) → π₁(X)` under the identification of Stacks Tag 0BNE. -/
-theorem ker_galoisToFundamentalGroup_eq_comap :
-    (galoisToFundamentalGroup X L Ω).toMonoidHom.ker =
-      Subgroup.comap (galoisEquivEtaleFundamentalGroup
+theorem _root_.Stacks.AlgebraicGeometry.ker_galoisToFundamentalGroup_eq_comap :
+    (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker =
+      Subgroup.comap (Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup
           (X.residueField (genericPoint X)) L Ω).toMonoidHom
-        (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
-          (algebraicClosureGeometricPoint
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X))
+          (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
             (X.residueField (genericPoint X)) Ω)).toMonoidHom.ker :=
   rfl
 
@@ -446,19 +446,19 @@ theorem ker_galoisToFundamentalGroup_eq_comap :
 the identification of Tag 0BNE; subgroup (3) is written with the kernels of \
 π₁(Spec K) → π₁(Spec 𝒪_{X,x}) as generators; subgroup (2) is \
 AlgebraicGeometry.inertiaClosedNormalSubgroup below"]
-theorem comap_normalClosure_iUnion_ker_le_ker_galoisToFundamentalGroup :
-    Subgroup.comap (galoisEquivEtaleFundamentalGroup
+theorem _root_.Stacks.AlgebraicGeometry.comap_normalClosure_iUnion_ker_le_ker_galoisToFundamentalGroup :
+    Subgroup.comap (Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup
         (X.residueField (genericPoint X)) L Ω).toMonoidHom
       ((Subgroup.normalClosure (⋃ x : X,
-          (((etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x))
-            (algebraicClosureGeometricPoint
+          (((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x))
+            (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
               (X.residueField (genericPoint X)) Ω)).toMonoidHom.ker : Subgroup
-                (EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
-                  (algebraicClosureGeometricPoint
+                (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
+                  (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
                     (X.residueField (genericPoint X)) Ω))) : Set _))).topologicalClosure) ≤
-      (galoisToFundamentalGroup X L Ω).toMonoidHom.ker := by
-  rw [ker_galoisToFundamentalGroup_eq_comap X L Ω]
-  exact Subgroup.comap_mono (normalClosure_iUnion_ker_topologicalClosure_le_ker X _)
+      (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker := by
+  rw [Stacks.AlgebraicGeometry.ker_galoisToFundamentalGroup_eq_comap X L Ω]
+  exact Subgroup.comap_mono (Stacks.AlgebraicGeometry.normalClosure_iUnion_ker_topologicalClosure_le_ker X _)
 
 end AbsoluteGaloisGroup
 
@@ -474,20 +474,20 @@ variable (X : Scheme.{u}) [IsIntegral X] (E : Type u) [Field E]
 /-- The sections on a nonempty open act on any extension `E` of the function field: restrict a
 section to the generic point, pass to the residue field there, and extend scalars to `E`. -/
 @[instance_reducible]
-def sectionsFunctionFieldExtAlgebra (U : X.Opens) [Nonempty U] : Algebra Γ(X, U) E :=
+def _root_.Stacks.AlgebraicGeometry.sectionsFunctionFieldExtAlgebra (U : X.Opens) [Nonempty U] : Algebra Γ(X, U) E :=
   ((algebraMap (X.residueField (genericPoint X)) E).comp
     (X.germToFunctionField U ≫ X.residue (genericPoint X)).hom).toAlgebra
 
-attribute [local instance] sectionsFunctionFieldExtAlgebra
+attribute [local instance] Stacks.AlgebraicGeometry.sectionsFunctionFieldExtAlgebra
 
 /-- The function field sits between the sections on a nonempty open and any extension of it. -/
-local instance isScalarTower_sectionsFunctionFieldExtAlgebra (U : X.Opens) [Nonempty U] :
+local instance _root_.Stacks.AlgebraicGeometry.isScalarTower_sectionsFunctionFieldExtAlgebra (U : X.Opens) [Nonempty U] :
     IsScalarTower Γ(X, U) (X.residueField (genericPoint X)) E :=
   .of_algebraMap_eq' rfl
 
 /-- A tower of extensions of the function field is a tower over the sections on any nonempty
 open. -/
-local instance isScalarTower_sections_tower (U : X.Opens) [Nonempty U] (E' : Type u) [Field E']
+local instance _root_.Stacks.AlgebraicGeometry.isScalarTower_sections_tower (U : X.Opens) [Nonempty U] (E' : Type u) [Field E']
     [Algebra (X.residueField (genericPoint X)) E'] [Algebra E E']
     [IsScalarTower (X.residueField (genericPoint X)) E E'] :
     IsScalarTower Γ(X, U) E E' :=
@@ -498,9 +498,9 @@ local instance isScalarTower_sections_tower (U : X.Opens) [Nonempty U] (E' : Typ
 /-- **The residue field at the generic point is a fraction field of the sections on a nonempty
 affine open.** This is the fraction-field property of the function field, read through the
 residue isomorphism at the generic point. -/
-theorem isFractionRing_sections_genericResidueField (U : X.Opens) (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField (U : X.Opens) (hU : IsAffineOpen U)
     [Nonempty U] : IsFractionRing Γ(X, U) (X.residueField (genericPoint X)) := by
-  have := isIso_residue_genericPoint X
+  have := Stacks.AlgebraicGeometry.isIso_residue_genericPoint X
   have := functionField_isFractionRing_of_isAffineOpen X U hU
   let e : X.functionField ≃ₐ[Γ(X, U)] X.residueField (genericPoint X) :=
     AlgEquiv.ofCommutes (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv
@@ -508,24 +508,24 @@ theorem isFractionRing_sections_genericResidueField (U : X.Opens) (hU : IsAffine
   exact IsLocalization.isLocalization_of_algEquiv _ e
 
 /-- The sections of a normal scheme on an affine open form an integrally closed domain. -/
-theorem isIntegrallyClosed_sections [IsNormal X] (U : X.Opens) (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.isIntegrallyClosed_sections [Stacks.AlgebraicGeometry.IsNormal X] (U : X.Opens) (hU : IsAffineOpen U)
     [Nonempty U] : IsIntegrallyClosed Γ(X, U) :=
-  (AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨U, hU⟩
+  (Stacks.AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨U, hU⟩
     inferInstance
 
 /-- An algebraic extension of the function field is algebraic over the sections on a nonempty
 affine open. -/
-theorem isAlgebraic_sections (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
+theorem _root_.Stacks.AlgebraicGeometry.isAlgebraic_sections (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
     [Algebra.IsAlgebraic (X.residueField (genericPoint X)) E] :
     Algebra.IsAlgebraic Γ(X, U) E := by
-  let := isFractionRing_sections_genericResidueField X U hU
+  let := Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField X U hU
   exact (IsFractionRing.comap_isAlgebraic_iff (A := Γ(X, U))
     (K := X.residueField (genericPoint X)) (C := E)).mpr inferInstance
 
 /-- An extension of the function field receives the sections on a nonempty open injectively. -/
-theorem algebraMap_sections_injective (U : X.Opens) [Nonempty U] :
+theorem _root_.Stacks.AlgebraicGeometry.algebraMap_sections_injective (U : X.Opens) [Nonempty U] :
     Function.Injective (algebraMap Γ(X, U) E) := by
-  have hiso := isIso_residue_genericPoint X
+  have hiso := Stacks.AlgebraicGeometry.isIso_residue_genericPoint X
   have h1 : Function.Injective (algebraMap (X.residueField (genericPoint X)) E) :=
     (algebraMap (X.residueField (genericPoint X)) E).injective
   have h2 : Function.Injective (X.residue (genericPoint X)) :=
@@ -536,15 +536,15 @@ theorem algebraMap_sections_injective (U : X.Opens) [Nonempty U] :
 
 /-- **The integral closure of the sections on a nonempty affine open in an algebraic extension
 of the function field has that extension as its fraction field.** -/
-theorem isFractionRing_integralClosure_sections (U : X.Opens) (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.isFractionRing_integralClosure_sections (U : X.Opens) (hU : IsAffineOpen U)
     [Nonempty U] [Algebra.IsAlgebraic (X.residueField (genericPoint X)) E] :
     IsFractionRing (integralClosure Γ(X, U) E) E := by
-  let := isFractionRing_sections_genericResidueField X U hU
-  let := isAlgebraic_sections X E U hU
+  let := Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField X U hU
+  let := Stacks.AlgebraicGeometry.isAlgebraic_sections X E U hU
   exact integralClosure.isFractionRing_of_algebraic (A := Γ(X, U)) (L := E)
-    fun _ hx => algebraMap_sections_injective X E U (hx.trans (map_zero _).symm)
+    fun _ hx => Stacks.AlgebraicGeometry.algebraMap_sections_injective X E U (hx.trans (map_zero _).symm)
 
-variable [IsNormal X] (L : Type u) [Field L]
+variable [Stacks.AlgebraicGeometry.IsNormal X] (L : Type u) [Field L]
   [Algebra (X.residueField (genericPoint X)) L]
   [IsSepClosure (X.residueField (genericPoint X)) L]
 
@@ -553,12 +553,12 @@ points of the normalization `X^sep` of `X` in `K^sep` lying over a nonempty affi
 `X` are the primes of the integral closure `C` of `Γ(X, U)` in `K^sep`, and `Gal(K^sep/K)` acts
 on `C`; the inertia group `I_y` at the point `y` given by a prime `r` of `C` is the subgroup of
 elements acting as the identity on `C / r`. -/
-def inertiaOverAffineOpen (U : X.Opens) (hU : IsAffineOpen U) (hne : Nonempty U) :
+def _root_.Stacks.AlgebraicGeometry.inertiaOverAffineOpen (U : X.Opens) (hU : IsAffineOpen U) (hne : Nonempty U) :
     Set Gal(L / X.residueField (genericPoint X)) :=
   letI := hne
-  letI := isFractionRing_sections_genericResidueField X U hU
-  letI := isIntegrallyClosed_sections X U hU
-  letI := isFractionRing_integralClosure_sections X L U hU
+  letI := Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField X U hU
+  letI := Stacks.AlgebraicGeometry.isIntegrallyClosed_sections X U hU
+  letI := Stacks.AlgebraicGeometry.isFractionRing_integralClosure_sections X L U hU
   letI := IsIntegralClosure.MulSemiringAction Γ(X, U)
     (X.residueField (genericPoint X)) L (integralClosure Γ(X, U) L)
   {σ | ∃ r : Ideal (integralClosure Γ(X, U) L), r.IsPrime ∧
@@ -566,18 +566,18 @@ def inertiaOverAffineOpen (U : X.Opens) (hU : IsAffineOpen U) (hne : Nonempty U)
 
 /-- **The generators of subgroup (2) of Stacks Tag 0BTD.** The union of the inertia groups `I_y`
 over all points `y` of `X^sep`: every such point lies over some nonempty affine open of `X`. -/
-def inertiaGenerators : Set Gal(L / X.residueField (genericPoint X)) :=
+def _root_.Stacks.AlgebraicGeometry.inertiaGenerators : Set Gal(L / X.residueField (genericPoint X)) :=
   ⋃ (U : X.Opens) (hU : IsAffineOpen U) (hne : Nonempty U),
-    inertiaOverAffineOpen X L U hU hne
+    Stacks.AlgebraicGeometry.inertiaOverAffineOpen X L U hU hne
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- The inertia groups at the points of `X^sep` over a nonempty affine open `U` are contained in
 `inertiaGenerators X L`. -/
-theorem inertiaOverAffineOpen_subset_inertiaGenerators (U : X.Opens) (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.inertiaOverAffineOpen_subset_inertiaGenerators (U : X.Opens) (hU : IsAffineOpen U)
     (hne : Nonempty U) :
-    inertiaOverAffineOpen X L U hU hne ⊆ inertiaGenerators X L :=
+    Stacks.AlgebraicGeometry.inertiaOverAffineOpen X L U hU hne ⊆ Stacks.AlgebraicGeometry.inertiaGenerators X L :=
   Set.subset_iUnion_of_subset U <| Set.subset_iUnion_of_subset hU <|
-    Set.subset_iUnion (fun hne => inertiaOverAffineOpen X L U hU hne) hne
+    Set.subset_iUnion (fun hne => Stacks.AlgebraicGeometry.inertiaOverAffineOpen X L U hU hne) hne
 
 /-- **Subgroup (2) of Stacks Tag 0BTD.** The smallest closed normal subgroup of
 `Gal(K^sep/K) = π₁(Spec K)` containing the inertia group `I_y` for every point `y` of the
@@ -586,35 +586,35 @@ normalization `X^sep` of `X` in `K^sep`. -/
 the inertia group I_y for every point y of the normalization X^sep of X in K^sep, with the \
 points of X^sep over a nonempty affine open U of X presented as the primes of the integral \
 closure of Γ(X, U) in K^sep"]
-def inertiaClosedNormalSubgroup : Subgroup Gal(L / X.residueField (genericPoint X)) :=
-  (Subgroup.normalClosure (inertiaGenerators X L)).topologicalClosure
+def _root_.Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup : Subgroup Gal(L / X.residueField (genericPoint X)) :=
+  (Subgroup.normalClosure (Stacks.AlgebraicGeometry.inertiaGenerators X L)).topologicalClosure
 
 /-- `inertiaClosedNormalSubgroup X L` is a normal subgroup. -/
-instance : (inertiaClosedNormalSubgroup X L).Normal :=
+instance _root_.Stacks.AlgebraicGeometry.instNormalAlgEquivCarrierResidueFieldGenericPointCarrierCarrierCommRingCatInertiaClosedNormalSubgroup : (Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L).Normal :=
   Subgroup.is_normal_topologicalClosure _
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- `inertiaClosedNormalSubgroup X L` is closed in `Gal(K^sep/K)`. -/
-theorem isClosed_inertiaClosedNormalSubgroup :
-    IsClosed ((inertiaClosedNormalSubgroup X L : Subgroup _) :
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_inertiaClosedNormalSubgroup :
+    IsClosed ((Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L : Subgroup _) :
       Set Gal(L / X.residueField (genericPoint X))) :=
   Subgroup.isClosed_topologicalClosure _
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- Every inertia group `I_y` is contained in `inertiaClosedNormalSubgroup X L`. -/
-theorem inertiaGenerators_subset_inertiaClosedNormalSubgroup :
-    inertiaGenerators X L ⊆
-      ((inertiaClosedNormalSubgroup X L : Subgroup _) :
+theorem _root_.Stacks.AlgebraicGeometry.inertiaGenerators_subset_inertiaClosedNormalSubgroup :
+    Stacks.AlgebraicGeometry.inertiaGenerators X L ⊆
+      ((Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L : Subgroup _) :
         Set Gal(L / X.residueField (genericPoint X))) :=
   Stacks.FundamentalGroup.subset_normalClosure_topologicalClosure _
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- Subgroup (2) is contained in a closed normal subgroup exactly when every inertia group is. -/
-theorem inertiaClosedNormalSubgroup_le_iff
+theorem _root_.Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup_le_iff
     {N : Subgroup Gal(L/X.residueField (genericPoint X))} [N.Normal]
     (hN : IsClosed (N : Set Gal(L/X.residueField (genericPoint X)))) :
-    inertiaClosedNormalSubgroup X L ≤ N ↔
-      inertiaGenerators X L ⊆ (N : Set Gal(L / X.residueField (genericPoint X))) :=
+    Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L ≤ N ↔
+      Stacks.AlgebraicGeometry.inertiaGenerators X L ⊆ (N : Set Gal(L / X.residueField (genericPoint X))) :=
   Stacks.FundamentalGroup.normalClosure_topologicalClosure_le_iff hN
 
 /-! #### The reverse inclusion `(1) ⊆ (2)` -/
@@ -623,25 +623,25 @@ theorem inertiaClosedNormalSubgroup_le_iff
 the residue map there; for an integral scheme that map is an isomorphism, so this presents the
 same extension over the function field. -/
 @[instance_reducible]
-def functionFieldExtAlgebra : Algebra X.functionField E :=
+def _root_.Stacks.AlgebraicGeometry.functionFieldExtAlgebra : Algebra X.functionField E :=
   ((algebraMap (X.residueField (genericPoint X)) E).comp
     (X.residue (genericPoint X)).hom).toAlgebra
 
-attribute [local instance] functionFieldExtAlgebra
+attribute [local instance] Stacks.AlgebraicGeometry.functionFieldExtAlgebra
 
 /-- The function field, the residue field at the generic point and `E` form a scalar tower. -/
-local instance isScalarTower_functionFieldExtAlgebra :
+local instance _root_.Stacks.AlgebraicGeometry.isScalarTower_functionFieldExtAlgebra :
     IsScalarTower X.functionField (X.residueField (genericPoint X)) E :=
   .of_algebraMap_eq' rfl
 
 /-- The sections over a nonempty open `U`, the function field and `E` form a scalar tower. -/
-local instance isScalarTower_sections_functionField (U : X.Opens) [Nonempty U] :
+local instance _root_.Stacks.AlgebraicGeometry.isScalarTower_sections_functionField (U : X.Opens) [Nonempty U] :
     IsScalarTower Γ(X, U) X.functionField E :=
   .of_algebraMap_eq' rfl
 
 /-- The inclusion of an extension of the function field into a larger one carries the integral
 closure of the sections on an open into the integral closure there. -/
-def integralClosureInclusion (U : X.Opens) [Nonempty U]
+def _root_.Stacks.AlgebraicGeometry.integralClosureInclusion (U : X.Opens) [Nonempty U]
     (F : IntermediateField (X.residueField (genericPoint X)) L) :
     integralClosure Γ(X, U) F →+* integralClosure Γ(X, U) L where
   toFun b := ⟨algebraMap F L b.val,
@@ -654,48 +654,48 @@ def integralClosureInclusion (U : X.Opens) [Nonempty U]
 /-- The residue map at the generic point of an integral scheme, as an isomorphism of the function
 field with the residue field there. -/
 @[sga "3 VIB 10.10" "identification O_{X"]
-def functionFieldEquivGenericResidueField :
+def _root_.Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField :
     X.functionField ≃+* X.residueField (genericPoint X) :=
-  have := isIso_residue_genericPoint X
+  have := Stacks.AlgebraicGeometry.isIso_residue_genericPoint X
   (asIso (X.residue (genericPoint X))).commRingCatIsoToRingEquiv
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- `functionFieldEquivGenericResidueField X` is the residue map at the generic point. -/
-theorem functionFieldEquivGenericResidueField_apply (a : X.functionField) :
-    functionFieldEquivGenericResidueField X a = X.residue (genericPoint X) a := rfl
+theorem _root_.Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField_apply (a : X.functionField) :
+    Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField X a = X.residue (genericPoint X) a := rfl
 
 /-- The residue field at the generic point is finite-dimensional over the function field: the two
 are isomorphic. -/
-local instance finiteDimensional_functionField_genericResidueField :
+local instance _root_.Stacks.AlgebraicGeometry.finiteDimensional_functionField_genericResidueField :
     FiniteDimensional X.functionField (X.residueField (genericPoint X)) :=
   Module.Finite.of_surjective
     (Algebra.linearMap X.functionField (X.residueField (genericPoint X)))
-    (functionFieldEquivGenericResidueField X).surjective
+    (Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField X).surjective
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- A finite extension of the residue field at the generic point is finite over the function
 field. -/
-theorem finiteDimensional_functionField
+theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_functionField
     [FiniteDimensional (X.residueField (genericPoint X)) E] :
     FiniteDimensional X.functionField E :=
   .trans X.functionField (X.residueField (genericPoint X)) E
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- A Galois extension of the residue field at the generic point is Galois over the function
 field. -/
-theorem isGalois_functionField [IsGalois (X.residueField (genericPoint X)) E] :
+theorem _root_.Stacks.AlgebraicGeometry.isGalois_functionField [IsGalois (X.residueField (genericPoint X)) E] :
     IsGalois X.functionField E :=
   IsGalois.of_equiv_equiv (F := X.residueField (genericPoint X)) (E := E)
-    (f := (functionFieldEquivGenericResidueField X).symm) (g := RingEquiv.refl E)
+    (f := (Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField X).symm) (g := RingEquiv.refl E)
     (by
       ext a
       exact congrArg (algebraMap (X.residueField (genericPoint X)) E)
-        ((functionFieldEquivGenericResidueField X).apply_symm_apply a))
+        ((Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField X).apply_symm_apply a))
 
-omit [IsNormal X] in
+omit [Stacks.AlgebraicGeometry.IsNormal X] in
 /-- The generic-point morphism of an extension of the function field, written through the
 function field rather than through the residue field at the generic point. -/
-theorem specMap_algebraMap_fromSpecResidueField_eq :
+theorem _root_.Stacks.AlgebraicGeometry.specMap_algebraMap_fromSpecResidueField_eq :
     Spec.map (CommRingCat.ofHom (algebraMap (X.residueField (genericPoint X)) E)) ≫
         X.fromSpecResidueField (genericPoint X) =
       Spec.map (CommRingCat.ofHom (algebraMap X.functionField E)) ≫
@@ -720,34 +720,34 @@ all the latter are trivial and the normalization is unramified by Stacks Tag 0BT
 finite Galois subextension F of K^sep/K makes X unramified in F",
   sga "1 V 2.2" "(ii)",
   sga "1 V 2.3" "special case"]
-theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_etale_fromNormalization_of_inertiaGenerators_subset
     (F : IntermediateField (X.residueField (genericPoint X)) L)
     [FiniteDimensional (X.residueField (genericPoint X)) F]
     [IsGalois (X.residueField (genericPoint X)) F]
-    (hF : inertiaGenerators X L ⊆
+    (hF : Stacks.AlgebraicGeometry.inertiaGenerators X L ⊆
       (F.fixingSubgroup : Set Gal(L/X.residueField (genericPoint X)))) :
     let f : Spec (.of (F : Type u)) ⟶ X :=
       Spec.map (CommRingCat.ofHom
         (algebraMap (X.residueField (genericPoint X)) (F : Type u))) ≫
         X.fromSpecResidueField (genericPoint X)
     IsFinite f.fromNormalization ∧ Etale f.fromNormalization := by
-  let := finiteDimensional_functionField X (F : Type u)
-  let := isGalois_functionField X (F : Type u)
+  let := Stacks.AlgebraicGeometry.finiteDimensional_functionField X (F : Type u)
+  let := Stacks.AlgebraicGeometry.isGalois_functionField X (F : Type u)
   intro f
   have hi : f = Spec.map (CommRingCat.ofHom (algebraMap X.functionField (F : Type u))) ≫
       X.fromSpecStalk (genericPoint X) :=
-    specMap_algebraMap_fromSpecResidueField_eq X (F : Type u)
-  have hunram : Unramified f.fromNormalization := by
-    refine (normalization_unramified_iff_trivialInertia X (F : Type u) f hi).mpr ?_
+    Stacks.AlgebraicGeometry.specMap_algebraMap_fromSpecResidueField_eq X (F : Type u)
+  have hunram : Stacks.AlgebraicGeometry.Unramified f.fromNormalization := by
+    refine (Stacks.AlgebraicGeometry.normalization_unramified_iff_trivialInertia X (F : Type u) f hi).mpr ?_
     intro U hU hne q hq σ hσ
     let := hne
-    let := isFractionRing_sections_genericResidueField X U hU
-    let := isIntegrallyClosed_sections X U hU
+    let := Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField X U hU
+    let := Stacks.AlgebraicGeometry.isIntegrallyClosed_sections X U hU
     let := functionField_isFractionRing_of_isAffineOpen X U hU
-    let := isFractionRing_integralClosure_sections X L U hU
-    let := isFractionRing_integralClosure_sections X (F : Type u) U hU
+    let := Stacks.AlgebraicGeometry.isFractionRing_integralClosure_sections X L U hU
+    let := Stacks.AlgebraicGeometry.isFractionRing_integralClosure_sections X (F : Type u) U hU
     let algBC : Algebra (integralClosure Γ(X, U) (F : Type u)) (integralClosure Γ(X, U) L) :=
-      (integralClosureInclusion X L U F).toAlgebra
+      (Stacks.AlgebraicGeometry.integralClosureInclusion X L U F).toAlgebra
     let algBL : Algebra (integralClosure Γ(X, U) (F : Type u)) L :=
       ((algebraMap (F : Type u) L).comp
         (algebraMap (integralClosure Γ(X, U) (F : Type u)) (F : Type u))).toAlgebra
@@ -774,7 +774,7 @@ theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
     let := hrprime
     -- Stacks Tag 0BSX, with its instances supplied by hand: searching for the scalar towers
     -- between the two integral closures exhausts the typeclass heartbeat budget.
-    have h0BSX := @IsIntegralClosure.image_stabilizer_and_inertia_restrictNormalHom
+    have h0BSX := @Stacks.IsIntegralClosure.image_stabilizer_and_inertia_restrictNormalHom
       Γ(X, U) (X.residueField (genericPoint X)) (F : Type u) L
       (integralClosure Γ(X, U) (F : Type u)) (integralClosure Γ(X, U) L)
       inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
@@ -793,7 +793,7 @@ theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
       (X.residueField (genericPoint X)) (F : Type u) (integralClosure Γ(X, U) (F : Type u))
     let σK : Gal((F : Type u) / X.residueField (genericPoint X)) :=
       AlgEquiv.ofCommutes σ.toRingEquiv fun a => by
-        obtain ⟨b, rfl⟩ := (functionFieldEquivGenericResidueField X).surjective a
+        obtain ⟨b, rfl⟩ := (Stacks.AlgebraicGeometry.functionFieldEquivGenericResidueField X).surjective a
         exact σ.commutes b
     have hσK : σK ∈ q.inertia Gal((F : Type u) / X.residueField (genericPoint X)) := by
       rw [Ideal.mem_inertia]
@@ -816,8 +816,8 @@ theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
         Set Gal((F : Type u) / X.residueField (genericPoint X))) := hσK
     rw [← hrunder, ← h0BSX.2] at hmem
     obtain ⟨τ, hτ, hres⟩ := hmem
-    have hτgen : τ ∈ inertiaGenerators X L :=
-      inertiaOverAffineOpen_subset_inertiaGenerators X L U hU hne ⟨r, hrprime, hτ⟩
+    have hτgen : τ ∈ Stacks.AlgebraicGeometry.inertiaGenerators X L :=
+      Stacks.AlgebraicGeometry.inertiaOverAffineOpen_subset_inertiaGenerators X L U hU hne ⟨r, hrprime, hτ⟩
     have hτker : τ ∈ (AlgEquiv.restrictNormalHom (F : Type u) :
         Gal(L / X.residueField (genericPoint X)) →*
           Gal((F : Type u) / X.residueField (genericPoint X))).ker := by
@@ -827,7 +827,7 @@ theorem isFinite_etale_fromNormalization_of_inertiaGenerators_subset
     exact AlgEquiv.ext fun x => by
       have := AlgEquiv.ext_iff.mp hσK1 x
       exact this
-  exact ((normalization_unramified_tfae X (F : Type u) f hi).out 1 3).mp hunram
+  exact ((Stacks.AlgebraicGeometry.normalization_unramified_tfae X (F : Type u) f hi).out 1 3).mp hunram
 
 /-- **Stacks Tag 0BTD, the reverse inclusion `(1) ⊆ (2)`.** Let `X` be a normal integral scheme
 with function field `K`. The kernel of the surjection `Gal(K^sep/K) → π₁(X)` is contained in the
@@ -847,45 +847,45 @@ subgroup (1) is the kernel of Gal(K^sep/K) → π₁(X) and subgroup (2) is the 
 subgroup generated by the inertia groups I_y; the reverse inclusion (2) ⊆ (3) needs the \
 conjugacy of I_y with Gal(K^sep/K_x^sh) from Tag 0BSW, is \
 AlgebraicGeometry.inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup below"]
-theorem ker_galoisToFundamentalGroup_le_inertiaClosedNormalSubgroup
+theorem _root_.Stacks.AlgebraicGeometry.ker_galoisToFundamentalGroup_le_inertiaClosedNormalSubgroup
     (Ω : Type u) [Field Ω] [Algebra L Ω] [Algebra (X.residueField (genericPoint X)) Ω]
     [IsScalarTower (X.residueField (genericPoint X)) L Ω]
     [IsAlgClosed Ω] [Algebra.IsAlgebraic (X.residueField (genericPoint X)) Ω] :
-    (galoisToFundamentalGroup X L Ω).toMonoidHom.ker ≤ inertiaClosedNormalSubgroup X L := by
+    (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker ≤ Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L := by
   intro σ hσ
   rw [MonoidHom.mem_ker] at hσ
-  have hclosed := isClosed_inertiaClosedNormalSubgroup X L
-  have hfix : (IntermediateField.fixedField (inertiaClosedNormalSubgroup X L)).fixingSubgroup =
-      inertiaClosedNormalSubgroup X L :=
-    InfiniteGalois.fixingSubgroup_fixedField ⟨inertiaClosedNormalSubgroup X L, hclosed⟩
+  have hclosed := Stacks.AlgebraicGeometry.isClosed_inertiaClosedNormalSubgroup X L
+  have hfix : (IntermediateField.fixedField (Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L)).fixingSubgroup =
+      Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L :=
+    InfiniteGalois.fixingSubgroup_fixedField ⟨Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L, hclosed⟩
   rw [← hfix]
   refine (IntermediateField.mem_fixingSubgroup_iff _ σ).2 fun x hx => ?_
   -- the fixed field of subgroup (2) is normal over `K`
   have hnormalF : Normal (X.residueField (genericPoint X))
-      (IntermediateField.fixedField (inertiaClosedNormalSubgroup X L)) := by
-    exact (IsGalois.of_fixedField_normal_subgroup (inertiaClosedNormalSubgroup X L)).to_normal
+      (IntermediateField.fixedField (Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L)) := by
+    exact (IsGalois.of_fixedField_normal_subgroup (Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L)).to_normal
   -- the finite Galois subextension generated by `x`
   set Fx := FiniteGaloisIntermediateField.adjoin (X.residueField (genericPoint X))
     ({x} : Set L) with hFxdef
   have hxFx : x ∈ Fx.toIntermediateField :=
     FiniteGaloisIntermediateField.subset_adjoin _ _ rfl
   have hFxle : Fx.toIntermediateField ≤
-      IntermediateField.fixedField (inertiaClosedNormalSubgroup X L) := by
+      IntermediateField.fixedField (Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L) := by
     rw [hFxdef, FiniteGaloisIntermediateField.adjoin_val,
       IntermediateField.normalClosure_le_iff_of_normal]
     exact IntermediateField.adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr hx)
   -- every inertia group restricts to the identity on it
-  have hgen : inertiaGenerators X L ⊆
+  have hgen : Stacks.AlgebraicGeometry.inertiaGenerators X L ⊆
       (Fx.toIntermediateField.fixingSubgroup :
         Set Gal(L / X.residueField (genericPoint X))) := by
     intro g hg
     refine IntermediateField.fixingSubgroup_antitone hFxle ?_
     rw [hfix]
-    exact inertiaGenerators_subset_inertiaClosedNormalSubgroup X L hg
+    exact Stacks.AlgebraicGeometry.inertiaGenerators_subset_inertiaClosedNormalSubgroup X L hg
   -- so `X` is unramified in it, and the kernel fixes it
-  have hfe := isFinite_etale_fromNormalization_of_inertiaGenerators_subset X L
+  have hfe := Stacks.AlgebraicGeometry.isFinite_etale_fromNormalization_of_inertiaGenerators_subset X L
     Fx.toIntermediateField hgen
-  have hfixed := mem_fixingSubgroup_of_galoisToFundamentalGroup_eq_one X L Ω
+  have hfixed := Stacks.AlgebraicGeometry.mem_fixingSubgroup_of_galoisToFundamentalGroup_eq_one X L Ω
     Fx.toIntermediateField hfe σ hσ
   exact (IntermediateField.mem_fixingSubgroup_iff _ σ).1 hfixed x hxFx
 
@@ -904,41 +904,41 @@ subgroup of `π₁(Spec K)` containing the kernel of `π₁(Spec K) → π₁(Sp
 `x` of `X`, pulled back along the identification `Gal(K^sep/K) = π₁(Spec K)` of Stacks Tag 0BNE.
 This is the subgroup appearing in
 `AlgebraicGeometry.comap_normalClosure_iUnion_ker_le_ker_galoisToFundamentalGroup`. -/
-def stalkKerClosedNormalSubgroup : Subgroup Gal(L / X.residueField (genericPoint X)) :=
-  Subgroup.comap (galoisEquivEtaleFundamentalGroup
+def _root_.Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup : Subgroup Gal(L / X.residueField (genericPoint X)) :=
+  Subgroup.comap (Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup
       (X.residueField (genericPoint X)) L Ω).toMonoidHom
     ((Subgroup.normalClosure (⋃ x : X,
-      (((etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x))
-        (algebraicClosureGeometricPoint
+      (((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x))
+        (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
           (X.residueField (genericPoint X)) Ω)).toMonoidHom.ker : Subgroup
-            (EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
-              (algebraicClosureGeometricPoint
+            (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
+              (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
                 (X.residueField (genericPoint X)) Ω))) : Set _))).topologicalClosure)
 
 /-- `stalkKerClosedNormalSubgroup X L Ω` is a normal subgroup. -/
-instance : (stalkKerClosedNormalSubgroup X L Ω).Normal :=
+instance _root_.Stacks.AlgebraicGeometry.instNormalAlgEquivCarrierResidueFieldGenericPointCarrierCarrierCommRingCatStalkKerClosedNormalSubgroup : (Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω).Normal :=
   (Subgroup.is_normal_topologicalClosure _).comap _
 
 /-- `stalkKerClosedNormalSubgroup X L Ω` is closed in `Gal(K^sep/K)`. -/
-theorem isClosed_stalkKerClosedNormalSubgroup :
-    IsClosed ((stalkKerClosedNormalSubgroup X L Ω : Subgroup _) :
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_stalkKerClosedNormalSubgroup :
+    IsClosed ((Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω : Subgroup _) :
       Set Gal(L / X.residueField (genericPoint X))) := by
-  rw [stalkKerClosedNormalSubgroup, Subgroup.coe_comap]
+  rw [Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup, Subgroup.coe_comap]
   exact (Subgroup.isClosed_topologicalClosure _).preimage
-    (galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω).continuous
+    (Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω).continuous
 
 /-- Membership in subgroup (3) is being carried into the closed normal subgroup generated by the
 kernels of `π₁(Spec K) → π₁(Spec 𝒪_{X,x})`. -/
-theorem mem_stalkKerClosedNormalSubgroup_iff
+theorem _root_.Stacks.AlgebraicGeometry.mem_stalkKerClosedNormalSubgroup_iff
     (σ : Gal(L/X.residueField (genericPoint X))) :
-    σ ∈ stalkKerClosedNormalSubgroup X L Ω ↔
-      galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω σ ∈
+    σ ∈ Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω ↔
+      Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω σ ∈
         (Subgroup.normalClosure (⋃ x : X,
-          (((etaleFundamentalGroupMap (Spec.map (stalkToGenericResidueField X x))
-            (algebraicClosureGeometricPoint
+          (((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X x))
+            (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
               (X.residueField (genericPoint X)) Ω)).toMonoidHom.ker : Subgroup
-                (EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
-                  (algebraicClosureGeometricPoint
+                (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Spec (X.residueField (genericPoint X)))
+                  (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
                     (X.residueField (genericPoint X)) Ω))) :
             Set _))).topologicalClosure := Iff.rfl
 
@@ -965,16 +965,16 @@ cycle `(3) ⊆ (1) ⊆ (2) ⊆ (3)`, so the three subgroups of the source are eq
 inclusions (3) ⊆ (1) and (1) ⊆ (2) above gives the equality of the three subgroups; subgroup (3) \
 is written with the kernels of π₁(Spec K) → π₁(Spec 𝒪_{X,x}) as generators and is read inside \
 Gal(K^sep/K) through the identification of Tag 0BNE"]
-theorem inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
-    inertiaClosedNormalSubgroup X L ≤ stalkKerClosedNormalSubgroup X L Ω := by
-  rw [inertiaClosedNormalSubgroup_le_iff X L (isClosed_stalkKerClosedNormalSubgroup X L Ω)]
+theorem _root_.Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
+    Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L ≤ Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω := by
+  rw [Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup_le_iff X L (Stacks.AlgebraicGeometry.isClosed_stalkKerClosedNormalSubgroup X L Ω)]
   intro σ hσ
-  simp only [inertiaGenerators, Set.mem_iUnion] at hσ
+  simp only [Stacks.AlgebraicGeometry.inertiaGenerators, Set.mem_iUnion] at hσ
   obtain ⟨U, hU, hne, hr⟩ := hσ
   let := hne
-  let := isFractionRing_sections_genericResidueField X U hU
-  let := isIntegrallyClosed_sections X U hU
-  let := isFractionRing_integralClosure_sections X L U hU
+  let := Stacks.AlgebraicGeometry.isFractionRing_sections_genericResidueField X U hU
+  let := Stacks.AlgebraicGeometry.isIntegrallyClosed_sections X U hU
+  let := Stacks.AlgebraicGeometry.isFractionRing_integralClosure_sections X L U hU
   let := IsIntegralClosure.MulSemiringAction Γ(X, U)
     (X.residueField (genericPoint X)) L (integralClosure Γ(X, U) L)
   obtain ⟨r, hrprime, hrmem⟩ := hr
@@ -1002,7 +1002,7 @@ theorem inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
       (X.residueField (genericPoint X)) L := .of_algebraMap_eq' rfl
   -- the sections, the local ring and the function field form a tower
   have hcomp : X.presheaf.germ U (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩) hx ≫
-      stalkToGenericResidueField X (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩) =
+      Stacks.AlgebraicGeometry.stalkToGenericResidueField X (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩) =
       X.germToFunctionField U ≫ X.residue (genericPoint X) := by
     change X.presheaf.germ U _ hx ≫
       (X.presheaf.stalkSpecializes _ ≫ X.residue (genericPoint X)) = _
@@ -1012,7 +1012,7 @@ theorem inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
       (X.residueField (genericPoint X)) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     change _ = RingHom.comp (CommRingCat.Hom.hom
-        (stalkToGenericResidueField X (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩)))
+        (Stacks.AlgebraicGeometry.stalkToGenericResidueField X (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩)))
       (CommRingCat.Hom.hom
         (X.presheaf.germ U (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩) hx))
     rw [← CommRingCat.hom_comp, hcomp]
@@ -1029,10 +1029,10 @@ theorem inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
           (X.residueField (genericPoint X)) L]
   let : IsIntegrallyClosed
       (X.presheaf.stalk (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩)) :=
-    IsNormal.stalk_normal _
+    Stacks.AlgebraicGeometry.IsNormal.stalk_normal _
   -- the inertia group at `r` is an inertia group at a maximal ideal over the local ring
   obtain ⟨Q, hQmax, hQover, hQin⟩ :=
-    IsIntegralClosure.exists_isMaximal_inertia_eq_of_isLocalization Γ(X, U)
+    Stacks.IsIntegralClosure.exists_isMaximal_inertia_eq_of_isLocalization Γ(X, U)
       (X.presheaf.stalk (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩))
       (X.residueField (genericPoint X)) L (r.under Γ(X, U)) r
   have := hQmax.isPrime
@@ -1041,15 +1041,15 @@ theorem inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup :
     Stacks.RamificationTheory.comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia
     (X.presheaf.stalk (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩))
     (X.residueField (genericPoint X)) L Ω Q
-  have hmem : galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω σ ∈
-      MonoidHom.ker (etaleFundamentalGroupMap
-        (Spec.map (stalkToGenericResidueField X
+  have hmem : Stacks.AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (X.residueField (genericPoint X)) L Ω σ ∈
+      MonoidHom.ker (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap
+        (Spec.map (Stacks.AlgebraicGeometry.stalkToGenericResidueField X
           (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩)))
-        (algebraicClosureGeometricPoint
+        (Stacks.AlgebraicGeometry.algebraicClosureGeometricPoint
           (X.residueField (genericPoint X)) Ω)).toMonoidHom :=
     hker.ge (Stacks.FundamentalGroup.subset_normalClosure_topologicalClosure _
       (hQin.ge hrmem))
-  exact (mem_stalkKerClosedNormalSubgroup_iff X L Ω σ).mpr
+  exact (Stacks.AlgebraicGeometry.mem_stalkKerClosedNormalSubgroup_iff X L Ω σ).mpr
     (Stacks.FundamentalGroup.subset_normalClosure_topologicalClosure _
       (Set.mem_iUnion_of_mem (hU.fromSpec ⟨r.under Γ(X, U), inferInstance⟩) hmem))
 
@@ -1064,15 +1064,15 @@ The three inclusions `(3) ⊆ (1)`, `(1) ⊆ (2)` and `(2) ⊆ (3)` proved above
 (3) ⊆ (1) ⊆ (2) ⊆ (3); subgroup (1) is the kernel of Gal(K^sep/K) → π₁(X) rather than the \
 subgroup fixing the maximal unramified subextension, so no Noetherian hypothesis is needed, and \
 subgroup (3) is written with the kernels of π₁(Spec K) → π₁(Spec 𝒪_{X,x}) as generators"]
-theorem ker_galoisToFundamentalGroup_eq_inertiaClosedNormalSubgroup_and_stalkKer :
-    (galoisToFundamentalGroup X L Ω).toMonoidHom.ker = inertiaClosedNormalSubgroup X L ∧
-      (galoisToFundamentalGroup X L Ω).toMonoidHom.ker =
-        stalkKerClosedNormalSubgroup X L Ω := by
-  have h12 := ker_galoisToFundamentalGroup_le_inertiaClosedNormalSubgroup X L Ω
-  have h23 := inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup X L Ω
-  have h31 : stalkKerClosedNormalSubgroup X L Ω ≤
-      (galoisToFundamentalGroup X L Ω).toMonoidHom.ker :=
-    comap_normalClosure_iUnion_ker_le_ker_galoisToFundamentalGroup X L Ω
+theorem _root_.Stacks.AlgebraicGeometry.ker_galoisToFundamentalGroup_eq_inertiaClosedNormalSubgroup_and_stalkKer :
+    (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker = Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup X L ∧
+      (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker =
+        Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω := by
+  have h12 := Stacks.AlgebraicGeometry.ker_galoisToFundamentalGroup_le_inertiaClosedNormalSubgroup X L Ω
+  have h23 := Stacks.AlgebraicGeometry.inertiaClosedNormalSubgroup_le_stalkKerClosedNormalSubgroup X L Ω
+  have h31 : Stacks.AlgebraicGeometry.stalkKerClosedNormalSubgroup X L Ω ≤
+      (Stacks.AlgebraicGeometry.galoisToFundamentalGroup X L Ω).toMonoidHom.ker :=
+    Stacks.AlgebraicGeometry.comap_normalClosure_iUnion_ker_le_ker_galoisToFundamentalGroup X L Ω
   exact ⟨le_antisymm h12 (h23.trans h31), le_antisymm (h12.trans h23) h31⟩
 
 end SubgroupThree

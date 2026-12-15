@@ -50,22 +50,24 @@ for the scheme universe `u`; at `v = 0` this is `AddCommGrpCat.{u + 1}`, the uni
 * [Stacks Project, Tag 06UM](https://stacks.math.columbia.edu/tag/06UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] in
 include sq in
 /-- The base change of a separated morphism along a cartesian square is separated. -/
-theorem isSeparated_of_isPullback : IsSeparated (B.inclusion.map f') :=
+theorem isSeparated_of_isPullback : AlgebraicGeometry.IsSeparated (B.inclusion.map f') :=
   MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
 
 /-- **Stacks 0F55.** For a cartesian square of a big étale site with horizontal morphisms
@@ -103,3 +105,4 @@ public theorem properSupportBaseChangeIso_hom_app
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

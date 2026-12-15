@@ -60,8 +60,8 @@ theorem relativeDimension_sub_le_of_specializes {n : ℕ} (hn : topologicalKrull
     relativeDimension_isDimensionFunction C.isUniversallyCatenary C.dimensionFunction sX
   have hcodim := (isCatenarySpace_and_topCodim_eq_of_isDimensionFunction X
     d d.isDimensionFunctionForCatenary).2 ξ x h
-  have hle : IrreducibleClosedsCodim.topCodim (IrreducibleCloseds.closureSingleton x)
-      (IrreducibleCloseds.closureSingleton ξ) ≤ n := by
+  have hle : IrreducibleClosedsCodim.topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton x)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) ≤ n := by
     refine iSup_le fun p ↦ ?_
     have h1 := (p.val.length_le_krullDim).trans hn
     exact_mod_cast h1
@@ -74,7 +74,7 @@ theorem relativeDimension_sub_le_of_specializes {n : ℕ} (hn : topologicalKrull
 above on any Noetherian scheme (`Stacks.Chow.exists_relativeDimension_le`), and below because every
 point specializes from one of the finitely many generic points of `X`, along a specialization on
 which it drops by at most `dim X`. -/
-theorem exists_bounds_relativeDimension [IsNoetherian X] (hdim : topologicalKrullDim X ≠ ⊤) :
+theorem exists_bounds_relativeDimension [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≠ ⊤) :
     ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi := by
   classical

@@ -66,7 +66,7 @@ does.
 
 open CategoryTheory TopologicalSpace Opposite HomogeneousLocalization
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading)
 
 universe u w
 
@@ -187,31 +187,31 @@ multiplying by the pullback of `a'`.
 The cross identity is `AlgebraicGeometry.sectionRingBaseMap_mul_reesDegreeOne_comm` and the two
 pullbacks are read as constant fractions by
 `Stacks.RelativeProj.Situation.chartBaseSection_val`. -/
-theorem twistOneCoeff_mul_chartBaseSectionRes_comm (a a' : ℐ.ideal U)
-    {W : Opens (ProjectiveSpectrum.top ((reesSituation ℐ).sectionRingGrading U.val))}
-    (hWa : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation ℐ).sectionRingGrading U.val)
-      (reesDegreeOne ℐ U a).val)
-    (hWa' : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation ℐ).sectionRingGrading U.val)
-      (reesDegreeOne ℐ U a').val)
-    (t : moduleSections ((reesSituation ℐ).sectionRingGrading U.val)
-      (twistGrading ((reesSituation ℐ).sectionRingGrading U.val) 1) W) :
-    twistOneCoeff ((reesSituation ℐ).sectionRingGrading U.val)
-        (reesDegreeOne ℐ U a).property hWa t *
-        (reesSituation ℐ).chartBaseSectionRes U.val U.property (a : Γ(X, U.val)) W
-      = twistOneCoeff ((reesSituation ℐ).sectionRingGrading U.val)
-          (reesDegreeOne ℐ U a').property hWa' t *
-        (reesSituation ℐ).chartBaseSectionRes U.val U.property (a' : Γ(X, U.val)) W := by
-  refine twistOneCoeff_mul_comm _ (reesDegreeOne ℐ U a).property
-      (reesDegreeOne ℐ U a').property hWa hWa'
+theorem _root_.Stacks.AlgebraicGeometry.twistOneCoeff_mul_chartBaseSectionRes_comm (a a' : ℐ.ideal U)
+    {W : Opens (ProjectiveSpectrum.top ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val))}
+    (hWa : W ≤ ProjectiveSpectrum.basicOpen ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val)
+      (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a).val)
+    (hWa' : W ≤ ProjectiveSpectrum.basicOpen ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val)
+      (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a').val)
+    (t : moduleSections ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val)
+      (twistGrading ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val) 1) W) :
+    twistOneCoeff ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val)
+        (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a).property hWa t *
+        (Stacks.AlgebraicGeometry.reesSituation ℐ).chartBaseSectionRes U.val U.property (a : Γ(X, U.val)) W
+      = twistOneCoeff ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val)
+          (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a').property hWa' t *
+        (Stacks.AlgebraicGeometry.reesSituation ℐ).chartBaseSectionRes U.val U.property (a' : Γ(X, U.val)) W := by
+  refine twistOneCoeff_mul_comm _ (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a).property
+      (Stacks.AlgebraicGeometry.reesDegreeOne ℐ U a').property hWa hWa'
     _ _ (fun x => ?_) t
   refine Eq.trans (congrArg
-    (fun y => y * trivializingFun ((reesSituation ℐ).sectionRingGrading U.val) 1 hWa' x)
-    ((reesSituation ℐ).chartBaseSectionRes_val_eq U.val U.property (a : Γ(X, U.val)) x)) ?_
+    (fun y => y * trivializingFun ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val) 1 hWa' x)
+    ((Stacks.AlgebraicGeometry.reesSituation ℐ).chartBaseSectionRes_val_eq U.val U.property (a : Γ(X, U.val)) x)) ?_
   refine Eq.trans ?_ (congrArg
-    (fun y => y * trivializingFun ((reesSituation ℐ).sectionRingGrading U.val) 1 hWa x)
-    ((reesSituation ℐ).chartBaseSectionRes_val_eq U.val U.property (a' : Γ(X, U.val)) x)).symm
+    (fun y => y * trivializingFun ((Stacks.AlgebraicGeometry.reesSituation ℐ).sectionRingGrading U.val) 1 hWa x)
+    ((Stacks.AlgebraicGeometry.reesSituation ℐ).chartBaseSectionRes_val_eq U.val U.property (a' : Γ(X, U.val)) x)).symm
   exact algebraMap_mul_trivializingFun_comm _ hWa hWa'
-    (sectionRingBaseMap_mul_reesDegreeOne_comm ℐ U (a : Γ(X, U.val)) (a' : Γ(X, U.val)) a
+    (Stacks.AlgebraicGeometry.sectionRingBaseMap_mul_reesDegreeOne_comm ℐ U (a : Γ(X, U.val)) (a' : Γ(X, U.val)) a
         a' rfl rfl)
     x
 

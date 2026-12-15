@@ -44,15 +44,17 @@ the hypothesis `h : T.schemeSite = E.fppfSite`. For a morphism `f : Y ⟶ X` of 
 * [Stacks Project, Tag 0DGI](https://stacks.math.columbia.edu/tag/0DGI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- The identification of the category of algebraic spaces a big fppf site of algebraic spaces is
@@ -113,7 +115,7 @@ instance fppfToBigEtale_isContinuous (X : T.Spaces) :
             rcases hCE with ⟨hU, hCE'⟩
             change U = E₁.1 at hU
             subst hU
-            have hpres := PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
+            have hpres := CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE'
             have hpre : E₁.2.presieve₀ ∈ T'.precoverage E₁.1 := by
               rw [BigFppfSpaceSite.mem_precoverage_iff]
               exact ⟨E₁.2, rfl, hE₁⟩
@@ -124,7 +126,7 @@ instance fppfToBigEtale_isContinuous (X : T.Spaces) :
         | transitive U R R' _ _ ihR ihT =>
             exact T'.topology.transitive ihR _ fun V g hg => ihT hg
       change (𝟭 (Over X)).IsContinuous (E'.topology.over X) (T'.topology.over X)
-      refine Functor.isContinuous_id_of_le _ _ fun Z R hR => ?_
+      refine CategoryTheory.Functor.isContinuous_id_of_le _ _ fun Z R hR => ?_
       rw [GrothendieckTopology.mem_over_iff] at hR ⊢
       exact htop Z.left hR
 
@@ -135,7 +137,7 @@ def fppfToBigEtaleMorphism (X : T.Spaces) :
     MorphismOfTopoi (Sheaf (BigFppfSpaceOver.topology T X) (Type (u + 1)))
       (Sheaf (E.bigEtaleTopology (etaleSpace T E h X)) (Type (u + 1))) :=
   letI := fppfToBigEtale_isContinuous T E h X
-  (Functor.isMorphismOfSites_of_representablyFlat
+  (CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat
     ((Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse)
     (E.bigEtaleTopology (etaleSpace T E h X))
     (BigFppfSpaceOver.topology T X)).morphismOfTopoi
@@ -275,3 +277,4 @@ def bigFppfSmallEtale_pushforwardCommIso {X Y : T.Spaces} (f : Y ⟶ X) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

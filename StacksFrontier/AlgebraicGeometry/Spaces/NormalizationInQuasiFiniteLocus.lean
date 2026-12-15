@@ -77,15 +77,17 @@ Tag 0A4X.
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {ν : Y' ⟶ Y} {f' : X ⟶ Y'}
 
 /-- **Stacks 0825, in the form of the characterization of Tag 0823.** An integral morphism
@@ -164,3 +166,4 @@ theorem exists_isOpenSubspace_isIso_fromPreimage_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,10 +70,11 @@ because ideals of a finite product of rings are products of ideals (`Ideal.piOrd
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Filter TopologicalRing Rig.CompletedPolynomialPresentation
-open scoped Topology TensorProduct
+open _root_.CategoryTheory Filter TopologicalRing Rig.CompletedPolynomialPresentation
+open scoped _root_.Topology _root_.TensorProduct
 
 namespace Rig
 
@@ -459,3 +460,4 @@ public theorem rigSmooth_isLocalNoetherian :
 end Rig
 
 end
+end Stacks

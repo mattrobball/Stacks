@@ -71,15 +71,17 @@ of a 1-morphism of *algebraic* stacks is representable by algebraic spaces autom
 * [Stacks Project, Tag 050L](https://stacks.math.columbia.edu/tag/050L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The relative quasi-compact-and-quasi-separated condition passes to a larger base along
@@ -93,16 +95,16 @@ it is over `S`. That is
 `AlgebraicGeometry.Space.isQuasiCompact_spacesOverSmallerBaseFunctor` together with
 `AlgebraicGeometry.Space.isQuasiSeparated_spacesOverSmallerBaseFunctor`. -/
 theorem quasiSeparatedRelativeProperty_changeBaseHom
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hsmall : ∀ (U : BigFppfOver B S hS)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
         (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsQuasiCompact B S hS
             (algebraicSpaceMap B S hS U
               ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -118,11 +120,11 @@ theorem quasiSeparatedRelativeProperty_changeBaseHom
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
           (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴).val.p y
-          (CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsQuasiCompact B S' hS'
           (algebraicSpaceMap B S' hS' U
             ((spacesOverSmallerBaseFunctor B U.left.obj S' U.left.property hS' U.hom).obj
@@ -136,7 +138,7 @@ theorem quasiSeparatedRelativeProperty_changeBaseHom
   obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
   rw [← hg, Over.mapComp_eq] at E'
   have key := hsmall (Over.mk h₀) y hy F hF
-    ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+    ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
   exact ⟨Space.isQuasiCompact_spacesOverSmallerBaseFunctor B U'.left.obj S U'.left.property hS h₀
       S' hS' g U'.hom hg F hF key.1,
     Space.isQuasiSeparated_spacesOverSmallerBaseFunctor B U'.left.obj S U'.left.property hS h₀
@@ -169,3 +171,4 @@ theorem AlgebraicStacks.isQuasiSeparated_changeBase {𝒳 𝒴 : AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

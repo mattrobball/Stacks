@@ -48,15 +48,17 @@ Stacks 08W5 proved unconditionally. The product `𝒳 × 𝒳` is
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 08W6.** In Situation 08KB, with `𝒳 = Coh_{X/Y}` the stack of coherent sheaves with
 proper support of a morphism `f : X ⟶ Y` of finite presentation of algebraic spaces over `S`,
@@ -74,3 +76,4 @@ theorem coherentCFG_diagonal_isRepresentableByAlgebraicSpaces (D : CoherentSitua
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

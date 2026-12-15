@@ -38,9 +38,10 @@ motive, the two spellings are then compared without it (cheap), and `c₂` is ge
 * [Stacks Project, Tag 08VW](https://stacks.math.columbia.edu/tag/08VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -51,6 +52,7 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe vX uX vY₁ uY₁ vY₂ uY₂ w u vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism followed by `eqToIso` of a self-equality has the same components. -/
 theorem trans_eqToIso_hom_app_of_eq_self {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] {F G : 𝒞 ⥤ 𝒟}
@@ -125,7 +127,7 @@ end AlgebraicGeometry.Space.CoherentSituation
 
 namespace Deformation.ToposThickening.ThickeningTargetMorphism
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 variable {X : RingedSite.{uX, vX, w}} {Y₁ : RingedSite.{uY₁, vY₁, w}}
   {Y₂ : RingedSite.{uY₂, vY₂, w}}
@@ -146,9 +148,9 @@ variable {X : RingedSite.{uX, vX, w}} {Y₁ : RingedSite.{uY₁, vY₁, w}}
   (θ : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).toToposHom.pushforward ≅
     (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward)
   (hE : ∀ M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
         (E.hom.app M) =
-      θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+      θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
 
 /-- The kernel identification `I ⊗ i_*F ≅ i_*J ⊗ i_*F ≅ i_*(J ⊗ F)` of a thickening from an
 identification `e : i_*J ≅ I` (Stacks 08MQ and the projection formula). -/
@@ -289,8 +291,9 @@ end IdealSquare
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 -- Local priority 10000: these searches through `smallEtaleRingedTopos` are slow otherwise.
 attribute [local instance 10000] smallEtaleRingedTopos_hasSheafCompose_forget_ringCat
@@ -596,10 +599,11 @@ theorem thickenedPushforwardRetractionIso_hom_app_eq_comp_inv_of_eqToHom
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂} {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T}
 
@@ -641,3 +645,4 @@ theorem thickenedModule_eq (h : ξ.T ⟶ T') :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

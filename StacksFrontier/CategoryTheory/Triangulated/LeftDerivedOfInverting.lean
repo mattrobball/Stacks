@@ -44,27 +44,29 @@ is invertible everywhere by
 by completing an arbitrary preimage of `f` under `L.mapArrow` to a distinguished triangle.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u₁} {D : Type u₂} {H : Type u₃}
-  [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} H]
+  [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D] [CategoryTheory.Category.{v₃} H]
   (LF : H ⥤ D) {F : C ⥤ D} {L : C ⥤ H}
-  (α : L ⋙ LF ⟶ F) (W : MorphismProperty C) [L.IsLocalization W]
+  (α : L ⋙ LF ⟶ F) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
   [LF.IsLeftDerivedFunctor α W]
-  [HasShift C ℤ] [HasShift D ℤ] [HasShift H ℤ]
+  [CategoryTheory.HasShift C ℤ] [CategoryTheory.HasShift D ℤ] [CategoryTheory.HasShift H ℤ]
   [HasZeroObject C] [HasZeroObject D] [HasZeroObject H]
-  [Preadditive C] [Preadditive D] [Preadditive H]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive]
-  [∀ (n : ℤ), (shiftFunctor H n).Additive]
-  [Pretriangulated C] [Pretriangulated D] [Pretriangulated H]
-  [F.CommShift ℤ] [L.CommShift ℤ] [LF.CommShift ℤ] [NatTrans.CommShift α ℤ]
+  [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive H]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor H n).Additive]
+  [CategoryTheory.Pretriangulated C] [CategoryTheory.Pretriangulated D] [CategoryTheory.Pretriangulated H]
+  [F.CommShift ℤ] [L.CommShift ℤ] [LF.CommShift ℤ] [CategoryTheory.NatTrans.CommShift α ℤ]
   [F.IsTriangulated] [L.IsTriangulated] [L.mapArrow.EssSurj]
 
 include α in
@@ -78,13 +80,14 @@ The hypothesis `L.mapArrow.EssSurj` says that every morphism of `H` is, up to is
 image of a morphism of `C`; it holds for `CategoryTheory.DerivedCategory.Qh`. -/
 lemma isTriangulated_of_isLeftDerivedFunctor_of_inverts (hF : W.IsInvertedBy F) :
     LF.IsTriangulated := by
-  have : IsIso α := isIso_of_isLeftDerivedFunctor_of_inverts LF α hF
-  refine isTriangulated_of_rightExtension LF α (fun {X Y} f ↦ ?_)
+  have : CategoryTheory.IsIso α := CategoryTheory.Functor.isIso_of_isLeftDerivedFunctor_of_inverts LF α hF
+  refine CategoryTheory.Functor.isTriangulated_of_rightExtension LF α (fun {X Y} f ↦ ?_)
   obtain ⟨Z, g, h, hT⟩ :=
-    distinguished_cocone_triangle (L.mapArrow.objPreimage (Arrow.mk f)).hom
+    distinguished_cocone_triangle (L.mapArrow.objPreimage (CategoryTheory.Arrow.mk f)).hom
   exact ⟨_, hT, inferInstance, inferInstance, inferInstance,
-    ⟨L.mapArrow.objObjPreimageIso (Arrow.mk f)⟩⟩
+    ⟨L.mapArrow.objObjPreimageIso (CategoryTheory.Arrow.mk f)⟩⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

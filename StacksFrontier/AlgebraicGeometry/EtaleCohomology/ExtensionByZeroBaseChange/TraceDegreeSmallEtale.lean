@@ -51,9 +51,9 @@ theorem exists_unit_comp_eq_nsmul_of_finiteEtale {S T : Scheme.{u}} (f : T ⟶ S
     ∃ r : (etaleAbelianDirectImage.{u, 0} f).obj ((etaleAbelianInverseImage.{u, 0} f).obj G) ⟶ G,
       (etaleAbelianInverseImageDirectImageAdj.{u, 0} f).unit.app G ≫ r = d • 𝟙 G := by
   let S₀ : Set Scheme.{u} := {S, T}
-  let B := BigEtaleSite.ofSet S₀
-  have hS : B.Contains S := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
-  have hT : B.Contains T := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet S₀
+  have hS : B.Contains S := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  have hT : B.Contains T := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
   let f₀ : B.obj T hT ⟶ B.obj S hS := ObjectProperty.homMk f
   have : IsFinite (B.inclusion.map f₀) := ‹IsFinite f›
   have : Etale (B.inclusion.map f₀) := ‹Etale f›
@@ -61,24 +61,24 @@ theorem exists_unit_comp_eq_nsmul_of_finiteEtale {S T : Scheme.{u}} (f : T ⟶ S
     ‹Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d›
   let A := AddCommGrpCat.{u + 1}
   let adjU := etaleAbelianInverseImageDirectImageAdj.{u, 0} f
-  let adjB := smallEtalePostcomposePushforwardAdjunction B f₀ A
-  let ρS := (SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous A
-    (SmallEtale.topology B S hS) S.smallEtaleTopology
+  let adjB := AlgebraicGeometry.smallEtalePostcomposePushforwardAdjunction B f₀ A
+  let ρS := (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous A
+    (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology
   have hff : ρS.FullyFaithful :=
-    (SmallEtale.sheafEquiv B S hS A).fullyFaithfulInverse
-  let α := SmallEtale.restrictionPullbackBaseChangeIso B A f₀ adjU adjB
-  let β := SmallEtale.toEtaleSitePushforwardBaseChangeIso B f₀ A
-  have hmate := SmallEtale.mateEquiv_restrictionPullbackBaseChange B A f₀ adjU adjB
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS A).fullyFaithfulInverse
+  let α := AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B A f₀ adjU adjB
+  let β := AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f₀ A
+  have hmate := AlgebraicGeometry.SmallEtale.mateEquiv_restrictionPullbackBaseChange B A f₀ adjU adjB
   have hunit := unit_mateEquiv adjU adjB
-    (SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB) G
-  have hβ : (mateEquiv adjU adjB (SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB)).app
+    (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB) G
+  have hβ : (mateEquiv adjU adjB (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB)).app
       ((etaleAbelianInverseImage.{u, 0} f).obj G) =
       β.hom.app ((etaleAbelianInverseImage.{u, 0} f).obj G) :=
     congrArg (fun t ↦ t.app ((etaleAbelianInverseImage.{u, 0} f).obj G)) hmate
   rw [hβ] at hunit
-  let rB := (abelianTrace B S hS (SmallEtale.ofEtaleHom B f₀)).app (ρS.obj G)
-  have htr := unit_comp_abelianTrace_eq_nsmul B f₀ d (ρS.obj G)
-  have hαα : (SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB).app G ≫ α.inv.app G =
+  let rB := (AlgebraicGeometry.abelianTrace B S hS (AlgebraicGeometry.SmallEtale.ofEtaleHom B f₀)).app (ρS.obj G)
+  have htr := AlgebraicGeometry.unit_comp_abelianTrace_eq_nsmul B f₀ d (ρS.obj G)
+  have hαα : (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f₀ adjU adjB).app G ≫ α.inv.app G =
       𝟙 _ := α.hom_inv_id_app G
   have h1 : ρS.map (adjU.unit.app G) ≫ β.hom.app ((etaleAbelianInverseImage.{u, 0} f).obj G) ≫
       (B.smallPushforward f₀ A).map (α.inv.app G) ≫ rB = d • 𝟙 _ := by

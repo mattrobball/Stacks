@@ -86,7 +86,7 @@ private theorem compactSpace_and_quasiSeparatedSpace_of_isProper {Z : Scheme.{u}
 omit [IsSepClosed k] in
 /-- A proper scheme over a field is Noetherian. -/
 theorem isNoetherian_of_isProper {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π] :
-    IsNoetherian X := by
+    AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have := (compactSpace_and_quasiSeparatedSpace_of_isProper π).1
   exact AlgebraicGeometry.IsNoetherian.mk
@@ -97,13 +97,13 @@ and killed by the prime `ℓ`. Then restriction to the scalar extension is surje
 on `h_* h^{-1} G`, given the base case in degree `q`, injectivity everywhere, and surjectivity in
 degree `q - 1` for sheaves killed by `ℓ` on proper `k`-schemes of dimension at most one. -/
 theorem surjective_etaleCohomologyRestrictionMap_directImage_inverseImage_of_etale
-    {X V : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π] [IsReduced X]
+    {X V : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (h : V ⟶ X) [Etale h] [IsAffine V]
     (ℓ : ℕ) [Fact ℓ.Prime] (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (M : AddCommGrpCat.{u + 1}) [Finite M] (hM : (ℓ : ℤ) • 𝟙 M = 0)
     (e : (etaleAbelianInverseImage.{u, 0} h).obj G ≅
       (constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) (q : ℕ)
-    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
@@ -118,17 +118,17 @@ theorem surjective_etaleCohomologyRestrictionMap_directImage_inverseImage_of_eta
           (scalarExtensionFst k k' πY) G m)) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} (scalarExtensionFst k k' π)
       ((etaleAbelianDirectImage.{u, 0} h).obj ((etaleAbelianInverseImage.{u, 0} h).obj G)) q) := by
-  have : IsNoetherian X := isNoetherian_of_isProper k π
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper k π
   obtain ⟨Y, t, ν, ht, hν, htν, hgen⟩ :=
-    exists_isOpenImmersion_isFinite_factorization_of_etale k π h
+    AlgebraicGeometry.exists_isOpenImmersion_isFinite_factorization_of_etale k π h
   refine surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse.{u, u + 1} _
     ((etaleAbelianDirectImage.{u, 0} h).mapIso e.symm) q ?_
   rw [surjective_etaleCohomologyRestrictionMap_directImage_comp_iff.{u, u + 1} k k' π t ν h
     htν.symm]
   have : IsProper (ν ≫ π) := inferInstance
   have hdimY : topologicalKrullDim Y ≤ 1 :=
-    (topologicalKrullDim_le_of_locallyQuasiFinite ν).trans hdim
-  have : IsNoetherian Y := isNoetherian_of_isProper k (ν ≫ π)
+    (AlgebraicGeometry.topologicalKrullDim_le_of_locallyQuasiFinite ν).trans hdim
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper k (ν ≫ π)
   exact surjective_etaleCohomologyRestrictionMap_directImage_constant k k' (ν ≫ π) hdimY t hgen M q
     (surjective_etaleCohomologyRestrictionMap_constant_of_normal k k' (ν ≫ π) hdimY ℓ M hM q hbase
       (fun G _ => hinj Y _ inferInstance hdimY G q)
@@ -141,14 +141,14 @@ every generic point lies in the image of an étale `h : V ⟶ X` from an affine 
 becomes constant on a finite group killed by `ℓ`. Then restriction is surjective in degree `q` on
 `G`, given the base case in degree `q`, injectivity everywhere, and the degree `q - 1`. -/
 theorem surjective_etaleCohomologyRestrictionMap_of_constant_near_genericPoints
-    {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π] [IsReduced X]
+    {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime]
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hG : (ℓ : ℤ) • 𝟙 G = 0)
     (hloc : ∀ η ∈ genericPoints X, ∃ (V : Scheme.{u}) (h : V ⟶ X), Etale h ∧ IsAffine V ∧
       η ∈ Set.range h.base ∧ ∃ M : AddCommGrpCat.{u + 1}, Finite M ∧ (ℓ : ℤ) • 𝟙 M = 0 ∧
         Nonempty ((etaleAbelianInverseImage.{u, 0} h).obj G ≅
           (constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M)) (q : ℕ)
-    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
@@ -163,19 +163,19 @@ theorem surjective_etaleCohomologyRestrictionMap_of_constant_near_genericPoints
           (scalarExtensionFst k k' πY) G m)) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} (scalarExtensionFst k k' π)
       G q) := by
-  have : IsNoetherian X := isNoetherian_of_isProper k π
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper k π
   have : Finite (genericPoints X) :=
     (genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
   let σ := (Finite.equivFin (genericPoints X)).symm
   choose V h hh hV hηV M hMfin hMℓ he using fun a : Fin (Nat.card (genericPoints X)) =>
     hloc (σ a).val (σ a).property
   let W : X.Opens := ⟨⋃ a, Set.range (h a).base,
-    isOpen_iUnion fun a => (isOpenMap_of_etale (h a) (hh a)).isOpen_range⟩
+    isOpen_iUnion fun a => (AlgebraicGeometry.isOpenMap_of_etale (h a) (hh a)).isOpen_range⟩
   have hW : genericPoints X ⊆ W := fun η hη => by
     refine Set.mem_iUnion.2 ⟨σ.symm ⟨η, hη⟩, ?_⟩
     have := hηV (σ.symm ⟨η, hη⟩)
     rwa [Equiv.apply_symm_apply] at this
-  obtain ⟨Z, i, hi, hZfin, hZ⟩ := exists_isClosedImmersion_isFinite_range_eq_compl k π hdim W hW
+  obtain ⟨Z, i, hi, hZfin, hZ⟩ := AlgebraicGeometry.exists_isClosedImmersion_isFinite_range_eq_compl k π hdim W hW
   let T : Option (Fin (Nat.card (genericPoints X))) → Scheme.{u} := fun o => o.elim Z V
   let g : ∀ o, T o ⟶ X := fun o => Option.rec (motive := fun o => T o ⟶ X) i h o
   have hg : ⋃ o, Set.range (g o).base = Set.univ := by
@@ -225,7 +225,7 @@ theorem surjective_etaleCohomologyRestrictionMap_of_zsmul_id_eq_zero_step
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsProper π]
     (hdim : topologicalKrullDim X ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hF : (ℓ : ℤ) • 𝟙 F = 0) (q : ℕ)
-    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
@@ -241,11 +241,11 @@ theorem surjective_etaleCohomologyRestrictionMap_of_zsmul_id_eq_zero_step
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} (scalarExtensionFst k k' π)
       F q) := by
   rw [surjective_etaleCohomologyRestrictionMap_iff_reduction.{u, u + 1} k k' π F q]
-  let π₀ := X.reductionι ≫ π
+  let π₀ := (AlgebraicGeometry.Scheme.reductionι X) ≫ π
   have : IsProper π₀ := inferInstance
-  have hdim₀ : topologicalKrullDim X.reduction ≤ 1 :=
-    (topologicalKrullDim_le_of_locallyQuasiFinite X.reductionι).trans hdim
-  let F₀ := (etaleAbelianInverseImage.{u, 0} X.reductionι).obj F
+  have hdim₀ : topologicalKrullDim (AlgebraicGeometry.Scheme.reduction X) ≤ 1 :=
+    (AlgebraicGeometry.topologicalKrullDim_le_of_locallyQuasiFinite (AlgebraicGeometry.Scheme.reductionι X)).trans hdim
+  let F₀ := (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).obj F
   have hF₀ : (ℓ : ℤ) • 𝟙 F₀ = 0 := zsmul_id_map_eq_zero _ hF
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_of_isProper π₀
   have : IsProper (pullback.snd π₀ (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
@@ -254,8 +254,8 @@ theorem surjective_etaleCohomologyRestrictionMap_of_zsmul_id_eq_zero_step
     (pullback.snd π₀ (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ :=
-    exists_isColimit_isConstant_near_genericPoints X.reduction ℓ F₀ hF₀
-  refine surjective_etaleCohomologyRestrictionMap_of_isColimit_of_qcqs X.reduction
+    AlgebraicGeometry.exists_isColimit_isConstant_near_genericPoints (AlgebraicGeometry.Scheme.reduction X) ℓ F₀ hF₀
+  refine surjective_etaleCohomologyRestrictionMap_of_isColimit_of_qcqs (AlgebraicGeometry.Scheme.reduction X)
     (scalarExtensionFst k k' π₀) hc q
     fun j => ?_
   exact surjective_etaleCohomologyRestrictionMap_of_constant_near_genericPoints k k' π₀ hdim₀ ℓ
@@ -269,7 +269,7 @@ most one. Then it is surjective in every degree for every sheaf killed by `ℓ` 
 `k`-scheme of dimension at most one. -/
 theorem surjective_etaleCohomologyRestrictionMap_of_zsmul_id_eq_zero_of_curve
     (ℓ : ℕ) [Fact ℓ.Prime]
-    (hbase : ∀ (q : ℕ) (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (q : ℕ) (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology

@@ -47,6 +47,7 @@ differentials, which is why that is part of the data rather than derived.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedAlgebra
@@ -163,3 +164,4 @@ theorem exists_primitive (ρ : HomotopyRetract ε) (n : ℤ) {a : A.A} (ha : a �
 end HomotopyRetract
 
 end DifferentialGradedAlgebra
+end Stacks

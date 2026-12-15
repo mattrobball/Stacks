@@ -144,9 +144,10 @@ and belong to the tags of the morphisms they are about.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
 
@@ -590,3 +591,4 @@ end ProjectionFormula
 end Dualizing
 
 end
+end Stacks

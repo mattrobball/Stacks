@@ -81,7 +81,7 @@ theorem awayToLocalization_map_psi (d : ℕ) (hf : f ∈ 𝒜 d)
 standard-open description of the section it starts from. -/
 theorem awayToLocalization_awayGradingEquivSectionsTwist_symm (d : ℕ) (hf : f ∈ 𝒜 d)
     (hd : 0 < d) (m : ℕ)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     awayToLocalization 𝒜
         (((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
           HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f))) =
@@ -103,7 +103,7 @@ is homogeneous. -/
 on the cone depends only on the standard open, not on the degree of f"]
 theorem awayGradingEquivSectionsTwist_symm_degree_indep {d d' : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (hf' : f ∈ 𝒜 d') (hd' : 0 < d') (m : ℕ)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
         HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f))) =
       (((awayGradingEquivSectionsTwist 𝒜 d' hf' hd' m).symm s :
@@ -113,7 +113,7 @@ theorem awayGradingEquivSectionsTwist_symm_degree_indep {d d' : ℕ} (hf : f ∈
     awayToLocalization_awayGradingEquivSectionsTwist_symm,
     Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading,
     Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading,
-    associatedModuleSheafStandardOpenEquiv_degree_indep 𝒜 (twistGrading 𝒜 (m : ℤ))
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_degree_indep 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 (m : ℤ))
       hf hd hf' hd' s]
 
 /-- The degreewise inclusion `Γ(D₊(f), 𝒪_P(m)) → (B[1/ψ f])₀` is semilinear for the map
@@ -123,7 +123,7 @@ theorem awayGradingEquivSectionsTwist_symm_degree_indep {d d' : ℕ} (hf : f ∈
 attached to psi, over one standard open D+(f)"]
 theorem awayGradingEquivSectionsTwist_symm_smul (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) (m : ℕ)
     (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm
           ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s) :
         HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f))) =
@@ -156,8 +156,8 @@ local instance instTwistSectionsModule (m : ℤ) (U : (TopologicalSpace.Opens
       (ProjectiveSpectrum.top 𝒜))ᵒᵖ) :
     Module (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj U)
-      ((ProjectiveSpectrum.Proj.modulePresheaf 𝒜 (twistGrading 𝒜 m)).obj U) :=
-  ((twistingSheaf 𝒜 m).val.obj U).isModule
+      ((ProjectiveSpectrum.Proj.modulePresheaf 𝒜 (ProjectiveSpectrum.Proj.twistGrading 𝒜 m)).obj U) :=
+  ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj U).isModule
 
 /-- The graded ring homomorphism of the truncation cone data is `ψ`. -/
 theorem truncationConeData_psi : (truncationConeData 𝒜).psi = psi 𝒜 := rfl
@@ -180,12 +180,12 @@ theorem awayToSection_surjective {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
 /-- Transporting the sections over `D₊(ψ f)` back along `π⁻¹(D₊(f)) = D₊(ψ f)` undoes the
 inequality of opens that `AlgebraicGeometry.Scheme.Hom.appLE` carries. -/
 theorem pi_app_eq (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 f))
+    (ProjAndSpecTruncation.pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))
         (pi_preimage_basicOpen 𝒜 f d hf hd).ge ≫
-      (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+      (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op =
-      (pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) := by
+      (ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) := by
   rw [Scheme.Hom.appLE, Category.assoc, ← Functor.map_comp,
     show ((homOfLE (pi_preimage_basicOpen 𝒜 f d hf hd).ge).op ≫
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op) =
@@ -199,18 +199,18 @@ the pullback of that fraction along `π`. -/
 D+(psi f) transported along the identity of opens pi^{-1}(D+(f)) = D+(psi f)"]
 theorem awayToSection_pi_app (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (r : HomogeneousLocalization.Away 𝒜 f) :
-    (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+    (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
           (HomogeneousLocalization.Away.map (psi 𝒜) f r)) =
-      ((pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f)).hom
+      ((ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f)).hom
         ((AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom r) := by
   have h := Stacks.AlgebraicGeometry.ProjAndSpec.awayToSection_comp_pi_appLE
     (truncationConeData 𝒜) hd hf
-  have h1 : (AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+  have h1 : (AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
         (HomogeneousLocalization.Away.map (psi 𝒜) f r) =
-      ((pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 f))
+      ((ProjAndSpecTruncation.pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))
         (pi_preimage_basicOpen 𝒜 f d hf hd).ge).hom
         ((AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom r) := by
     have h2 := ConcreteCategory.congr_hom h.symm r
@@ -224,18 +224,18 @@ degree-`m` summand. -/
 @[stacks 0EKG "the degreewise inclusion of the sections of O_P(m) over D+(f) into the \
 degree-zero localization of the truncation algebra, as an additive map"]
 def coneTwistAwayHom (m d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    ((twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →+
-      HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f) :=
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →+
+      HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f) :=
   (AddSubgroup.subtype (awayGrading 𝒜 d hf m)).comp
     (awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm.toAddMonoidHom
 
 /-- `coneTwistAwayHom 𝒜 m d hf hd s` is the inverse of
 `Stacks.Truncation.awayGradingEquivSectionsTwist` applied to `s`, read in `(B[1/ψ f])₀`. -/
 @[simp] theorem coneTwistAwayHom_apply (m d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     coneTwistAwayHom 𝒜 m d hf hd s =
       (((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
-        HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f))) :=
+        HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f))) :=
   rfl
 
 /-- The local degreewise inclusion `Γ(D₊(f), 𝒪_P(m)) ⟶ Γ(D₊(f), π_* 𝒪_L)`, as a morphism of
@@ -243,41 +243,41 @@ modules over the sections of `𝒪_P` on `D₊(f)`. -/
 @[stacks 0EKG "the degreewise inclusion O_P(m) to pi_* O_L over one standard open D+(f), as a \
 map of modules over the sections of O_P there"]
 def coneTwistApp (m d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f)) := by
   letI iN : Module (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
-      ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+      ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
-    ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+    ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
       (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))).isModule
-  let L : ((twistingSheaf 𝒜 (m : ℤ)).val.obj
+  let L : ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →ₗ[
       (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))]
-      ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+      ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
-    { toFun := fun s => (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+    { toFun := fun s => (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
           (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+          ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
             (coneTwistAwayHom 𝒜 m d hf hd s))
       map_add' := by
         intro s t
-        refine Eq.trans (congrArg (fun z => (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+        refine Eq.trans (congrArg (fun z => (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
             (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-            ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom z))
+            ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom z))
           (map_add (coneTwistAwayHom 𝒜 m d hf hd) s t)) ?_
         rw [map_add, map_add]
         rfl
       map_smul' := by
         intro r s
         obtain ⟨a, rfl⟩ := awayToSection_surjective 𝒜 hf hd r
-        refine Eq.trans (congrArg (fun z => (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+        refine Eq.trans (congrArg (fun z => (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
             (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-            ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom z))
+            ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom z))
           (awayGradingEquivSectionsTwist_symm_smul 𝒜 d hf hd m a s)) ?_
         rw [map_mul, map_mul, awayToSection_pi_app 𝒜 d hf hd]
         rfl }
@@ -287,11 +287,11 @@ def coneTwistApp (m d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
 inclusion into `(B[1/ψ f])₀`, read as a function on `D₊(ψ f)` and transported along
 `π⁻¹(D₊(f)) = D₊(ψ f)`. -/
 theorem coneTwistApp_apply (m d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (coneTwistApp 𝒜 m d hf hd).hom s =
-      (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+      (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
           (coneTwistAwayHom 𝒜 m d hf hd s)) :=
   rfl
 

@@ -123,6 +123,7 @@ condition is open, as is the weak link it replaces.
 * [Stacks Project, Tag 08S7](https://stacks.math.columbia.edu/tag/08S7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -311,3 +312,4 @@ end StagedIndependence
 end Deformation.Examples.CoprimeCover
 
 end
+end Stacks

@@ -19,17 +19,19 @@ biproduct of the pushforwards of its restrictions to `U` and to `V`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The pushforward of a module from an open `V` restricts to zero on an open disjoint from `V`. -/
 theorem isZero_restrict_pushforward_of_disjoint {U V : X.Opens} (h : U ⊓ V = ⊥)
-    (G : V.toScheme.Modules) : IsZero (((pushforward V.ι).obj G).restrict U.ι) := by
+    (G : V.toScheme.Modules) : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj G).restrict U.ι) := by
   refine Stacks.AlgebraicGeometry.GenericPointCoproduct.isZero_of_subsingleton_sections _
     fun W => ?_
   refine AddCommGrpCat.subsingleton_of_isZero (TopCat.Sheaf.isTerminalOfEqEmpty
@@ -37,7 +39,7 @@ theorem isZero_restrict_pushforward_of_disjoint {U V : X.Opens} (h : U ⊓ V = �
   ext x
   simp only [Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hx
-  have : (V.ι x : X) ∈ (U ⊓ V : X.Opens) := ⟨Scheme.Opens.ι_image_le U W hx, x.property⟩
+  have : (V.ι x : X) ∈ (U ⊓ V : X.Opens) := ⟨AlgebraicGeometry.Scheme.Opens.ι_image_le U W hx, x.property⟩
   rwa [h] at this
 
 variable (U V : X.Opens)
@@ -45,24 +47,24 @@ variable (U V : X.Opens)
 /-- The map `F ⟶ j_{U*}(F|_U) ⊞ j_{V*}(F|_V)` whose components are the units of the
 restriction–pushforward adjunctions of the two open immersions. -/
 def clopenSplitting (F : X.Modules) :
-    F ⟶ (pushforward U.ι).obj (F.restrict U.ι) ⊞ (pushforward V.ι).obj (F.restrict V.ι) :=
-  biprod.lift ((restrictAdjunction U.ι).unit.app F) ((restrictAdjunction V.ι).unit.app F)
+    F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) ⊞ (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (F.restrict V.ι) :=
+  biprod.lift ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F) ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).unit.app F)
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBinaryCoproducts
 
 /-- Restriction of modules along an open immersion is an additive functor. -/
-instance (W : X.Opens) : (restrictFunctor W.ι).Additive :=
+instance (W : X.Opens) : (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).Additive :=
   Functor.additive_of_preservesBinaryBiproducts _
 
 /-- Restricting the unit of the restriction–pushforward adjunction of an open immersion gives an
 isomorphism. -/
 instance isIso_restrict_map_unit (W : X.Opens) (F : X.Modules) :
-    IsIso ((restrictFunctor W.ι).map ((restrictAdjunction W.ι).unit.app F)) := by
-  have : IsIso ((restrictFunctor W.ι).map ((restrictAdjunction W.ι).unit.app F) ≫
-      (restrictAdjunction W.ι).counit.app ((restrictFunctor W.ι).obj F)) := by
-    rw [(restrictAdjunction W.ι).left_triangle_components F]
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).unit.app F)) := by
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).unit.app F) ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).counit.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F)) := by
+    rw [(AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).left_triangle_components F]
     infer_instance
-  exact IsIso.of_isIso_comp_right _ ((restrictAdjunction W.ι).counit.app _)
+  exact IsIso.of_isIso_comp_right _ ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).counit.app _)
 
 omit U V in
 /-- In a preadditive category, `biprod.lift a b` is an isomorphism when `a` is and the target of
@@ -92,7 +94,7 @@ theorem isIso_clopenSplitting (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤) (F 
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _
     (fun b : Bool => cond b U V) (by rwa [IsOpenCover, iSup_bool_eq]) fun b => ?_
   cases b <;> dsimp only [cond] <;>
-    rw [← isIso_comp_right_iff _ ((restrictFunctor _).mapBiprod _ _).hom, clopenSplitting,
+    rw [← isIso_comp_right_iff _ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor _).mapBiprod _ _).hom, clopenSplitting,
       biprod.map_lift_mapBiprod]
   · exact isIso_biprod_lift_of_isZero_left _ _
       (isZero_restrict_pushforward_of_disjoint (by rw [inf_comm, hdisj]) _)
@@ -101,18 +103,18 @@ theorem isIso_clopenSplitting (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤) (F 
 /-- The unit `F ⟶ j_{U*}(F|_U)` is the first component of the splitting. -/
 @[reassoc (attr := simp)]
 theorem clopenSplitting_fst (F : X.Modules) :
-    clopenSplitting U V F ≫ biprod.fst = (restrictAdjunction U.ι).unit.app F :=
+    clopenSplitting U V F ≫ biprod.fst = (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F :=
   biprod.lift_fst _ _
 
 /-- **A module vanishing on `V` is the pushforward of its restriction to the complement `U`**:
 the unit `F ⟶ j_{U*}(F|_U)` is an isomorphism when `F|_V = 0`. -/
 theorem isIso_restrictAdjunction_unit_app_of_isZero (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤)
     (F : X.Modules) (hF : IsZero (F.restrict V.ι)) :
-    IsIso ((restrictAdjunction U.ι).unit.app F) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F) := by
   have := isIso_clopenSplitting hdisj hcov F
-  have : IsIso (biprod.fst : (pushforward U.ι).obj (F.restrict U.ι) ⊞
-      (pushforward V.ι).obj (F.restrict V.ι) ⟶ _) :=
-    (isoBiprodZero (Functor.map_isZero (pushforward V.ι) hF)).isIso_inv
+  have : IsIso (biprod.fst : (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) ⊞
+      (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (F.restrict V.ι) ⟶ _) :=
+    (isoBiprodZero (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.pushforward V.ι) hF)).isIso_inv
   rw [← clopenSplitting_fst (U := U) (V := V) F]
   infer_instance
 
@@ -121,8 +123,8 @@ theorem isIso_restrictAdjunction_unit_app_of_isZero (hdisj : U ⊓ V = ⊥) (hco
 summand of the splitting. -/
 theorem exists_comp_restrictAdjunction_unit_app_eq_id (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤)
     (F : X.Modules) :
-    ∃ s : (pushforward U.ι).obj (F.restrict U.ι) ⟶ F,
-      s ≫ (restrictAdjunction U.ι).unit.app F = 𝟙 _ := by
+    ∃ s : (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) ⟶ F,
+      s ≫ (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F = 𝟙 _ := by
   have := isIso_clopenSplitting hdisj hcov F
   exact ⟨biprod.inl ≫ inv (clopenSplitting U V F), by
     rw [← clopenSplitting_fst (U := U) (V := V) F, Category.assoc, IsIso.inv_hom_id_assoc,
@@ -131,17 +133,17 @@ theorem exists_comp_restrictAdjunction_unit_app_eq_id (hdisj : U ⊓ V = ⊥) (h
 /-- A right adjoint of the pushforward from `U` kills the pushforward of any module from the
 disjoint open `V`. -/
 theorem isZero_rightAdjoint_obj_pushforward (hdisj : U ⊓ V = ⊥) {R : X.Modules ⥤ U.toScheme.Modules}
-    (adj : pushforward U.ι ⊣ R) (G : V.toScheme.Modules) :
-    IsZero (R.obj ((pushforward V.ι).obj G)) := by
+    (adj : AlgebraicGeometry.Scheme.Modules.pushforward U.ι ⊣ R) (G : V.toScheme.Modules) :
+    IsZero (R.obj ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj G)) := by
   rw [IsZero.iff_id_eq_zero]
   apply (adj.homEquiv _ _).symm.injective
-  apply ((restrictAdjunction V.ι).homEquiv _ _).symm.injective
+  apply ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).homEquiv _ _).symm.injective
   exact (isZero_restrict_pushforward_of_disjoint (by rw [inf_comm, hdisj]) _).eq_of_src _ _
 
 /-- **A right adjoint of the pushforward from an open and closed piece is restriction**: if
 `j_{U*} ⊣ R` for `U` with complement `V`, then `R(F) ≅ F|_U`. -/
 def rightAdjointObjIsoRestrict (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤)
-    {R : X.Modules ⥤ U.toScheme.Modules} (adj : pushforward U.ι ⊣ R) (F : X.Modules) :
+    {R : X.Modules ⥤ U.toScheme.Modules} (adj : AlgebraicGeometry.Scheme.Modules.pushforward U.ι ⊣ R) (F : X.Modules) :
     R.obj F ≅ F.restrict U.ι :=
   haveI := isIso_clopenSplitting hdisj hcov F
   haveI := adj.right_adjoint_additive
@@ -154,7 +156,8 @@ omit U V in
 open. -/
 def generatingSectionsRestrict {F : X.Modules} (σ : F.GeneratingSections) (W : X.Opens) :
     (F.restrict W.ι).GeneratingSections :=
-  @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _ σ (restrictFunctor W.ι)
-    (restrictAdjunction W.ι).leftAdjoint_preservesColimits (restrictUnitIso W.ι).symm
+  @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _ σ (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι)
+    (AlgebraicGeometry.Scheme.Modules.restrictAdjunction W.ι).leftAdjoint_preservesColimits (AlgebraicGeometry.Scheme.Modules.restrictUnitIso W.ι).symm
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

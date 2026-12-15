@@ -41,13 +41,15 @@ K-flat ones.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor CochainComplex.DerivedTensor.ToTotal
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -58,7 +60,7 @@ abbrev singleR (i : ℤ) : CochainComplex (ModuleCat.{u} R) ℤ :=
   (CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj (ModuleCat.of R R)
 
 /-- `R[-i]` is K-flat. -/
-theorem kFlat_singleR (i : ℤ) : (singleR R i).KFlat := by
+theorem kFlat_singleR (i : ℤ) : (Stacks.CochainComplex.KFlat (singleR R i)) := by
   have h (k : ℤ) : Module.Flat R ((singleR R i).X k) := by
     by_cases hk : k = i
     · exact Module.Flat.of_linearEquiv
@@ -374,5 +376,7 @@ theorem tensor_cycleClass_naturality {X Y : CochainComplex (ModuleCat.{u} R) ℤ
   simp only [Category.assoc]
 
 end TorProducts
+open scoped _root_.RingTheory
 
 end RingTheory
+end Stacks

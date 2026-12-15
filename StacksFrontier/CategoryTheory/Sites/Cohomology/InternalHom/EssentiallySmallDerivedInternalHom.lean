@@ -64,13 +64,15 @@ derived internal Hom is consumed.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
 
@@ -360,3 +362,4 @@ theorem derivedSheafHomSmallComparison_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

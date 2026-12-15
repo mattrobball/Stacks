@@ -40,6 +40,7 @@ derived direct image of a module is its direct image, and the module case applie
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -48,25 +49,26 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {W Y : AlgebraicSpaces B S hS}
 
 /-- **A quasi-coherent module with zero direct image along an affine morphism is zero.** -/
 theorem isZero_of_isZero_modulePushforward_of_isAffineHom (g : W ⟶ Y)
     (hg : IsAffineHom B S hS g.hom) (F : Modules.{u, u} B S hS W.obj W.property)
-    (hF : F.IsQuasicoherentOnSite) (h : IsZero ((modulePushforward B S hS g).obj F)) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (h : IsZero ((modulePushforward B S hS g).obj F)) :
     IsZero F := by
   have hrep := relativelyRepresentable_of_isAffineHom B S hS g hg
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS W.obj W.property F hF
@@ -119,8 +121,8 @@ include α in
 private theorem isIso_homologyMap_rightDerived_truncGEπ_of_isAffineHom
     (hg : IsAffineHom B S hS g.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS W.obj W.property) q).obj E).IsQuasicoherentOnSite) (i : ℤ) :
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS W.obj W.property) q).obj E))) (i : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor _ i).map
       (RF.map ((DerivedCategory.TStructure.t.truncGEπ i).app E))) := by
   let PW := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -181,8 +183,8 @@ derived functor `Rg_*` of the direct image along an affine `g`. -/
 theorem isZero_of_isZero_rightDerived_modulePushforward_of_isAffineHom
     (hg : IsAffineHom B S hS g.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS W.obj W.property) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS W.obj W.property) q).obj E)))
     (hE : IsZero (RF.obj E)) : IsZero E := by
   let PW := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS W.obj W.property).O))
@@ -205,7 +207,7 @@ theorem isZero_of_isZero_rightDerived_modulePushforward_of_isAffineHom
         (Stacks.TruncationLevel.isIso_homologyMap_truncLEι_app i i le_rfl E₁)) ≪≫
       (@asIso _ _ _ _ ((DerivedCategory.homologyFunctor _ i).map
         ((DerivedCategory.TStructure.t.truncGEπ i).app E))
-        (DerivedCategory.isIso_homologyMap_truncGEπ_app i i le_rfl E)).symm
+        (Root.DerivedCategory.isIso_homologyMap_truncGEπ_app i i le_rfl E)).symm
   refine IsZero.of_iso (isZero_of_isZero_modulePushforward_of_isAffineHom B S hS g hg M
     (PW.prop_of_iso eM.symm (hqc i)) ?_) eM.symm
   have hzE₂ : IsZero ((DerivedCategory.homologyFunctor _ i).obj (RF.obj E₂)) :=
@@ -234,3 +236,4 @@ theorem isZero_of_isZero_derivedModulePushforward_of_isAffineHom (g : W ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

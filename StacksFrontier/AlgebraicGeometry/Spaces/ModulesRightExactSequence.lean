@@ -35,22 +35,24 @@ adjunction, resolves the instances once; their consumers then apply a lemma with
 argument left to find.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] preservesZeroMorphisms_modulePullback
   preservesFiniteColimits_modulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-- A short complex of `𝒪_X`-modules whose first map is a kernel of its second is exact. -/
@@ -102,3 +104,4 @@ theorem exact_mk_of_exact_map (f : X' ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

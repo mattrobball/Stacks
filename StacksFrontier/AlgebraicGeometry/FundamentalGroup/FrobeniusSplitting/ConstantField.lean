@@ -26,13 +26,15 @@ two degrees are `N` and `N - 1`.
 * `AlgebraicGeometry.FrobeniusSplitting.isCurve_comp_of_coprime`: the conclusion above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FrobeniusSplitting
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -64,29 +66,29 @@ theorem exists_finrank_eq (k : Type u) [Field k] [Finite k] {n : ℕ} (hn : n �
   exact Nat.pow_right_injective (Fintype.one_lt_card (α := k))
     ((Module.card_eq_pow_finrank (K := k) (V := ULift.{u} K₀)).symm.trans hcardK₀)
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 omit [Finite k] in
 /-- A `K`-valued point of a scheme `Z` over a field `κ` over `k`, lying over `Spec k`, gives a
 `k`-embedding `κ → K`. -/
-theorem nonempty_algHom_of_fieldValuedPoints {Z : Scheme.{u}} {κ : Type u} [Field κ]
-    [Algebra k κ] (r : Z ⟶ Spec (.of κ)) (K : Type u) [Field K] [Algebra k K]
-    (t : fieldValuedPoints (r ≫ Spec.map (CommRingCat.ofHom (algebraMap k κ))) K) :
+theorem nonempty_algHom_of_fieldValuedPoints {Z : AlgebraicGeometry.Scheme.{u}} {κ : Type u} [Field κ]
+    [Algebra k κ] (r : Z ⟶ AlgebraicGeometry.Spec (.of κ)) (K : Type u) [Field K] [Algebra k K]
+    (t : fieldValuedPoints (r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ))) K) :
     Nonempty (κ →ₐ[k] K) := by
-  set ψ := Spec.preimage (t.val ≫ r)
-  have hψ : Spec.map ψ = t.val ≫ r := Spec.map_preimage _
+  set ψ := AlgebraicGeometry.Spec.preimage (t.val ≫ r)
+  have hψ : AlgebraicGeometry.Spec.map ψ = t.val ≫ r := AlgebraicGeometry.Spec.map_preimage _
   have h := t.property
-  rw [← Category.assoc, ← hψ, ← Spec.map_comp, Spec.map_inj] at h
+  rw [← Category.assoc, ← hψ, ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj] at h
   exact ⟨{ toRingHom := ψ.hom, commutes' := fun c => congrArg (fun φ => φ.hom c) h }⟩
 
 /-- **A connected cover with points over extensions of coprime degrees is a smooth proper
 geometrically irreducible curve over `k`.** -/
-theorem isCurve_comp_of_coprime [IsProper f] [Smooth f] [IsCurve k f] [ConnectedSpace X]
+theorem isCurve_comp_of_coprime [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [IsCurve k f] [ConnectedSpace X]
     (Z : FiniteEtaleOver X) [ConnectedSpace Z.left] (K₁ K₂ : Type u) [Field K₁] [Finite K₁]
     [Algebra k K₁] [Field K₂] [Finite K₂] [Algebra k K₂]
     (hcop : Nat.Coprime (Module.finrank k K₁) (Module.finrank k K₂))
     (t₁ : fieldValuedPoints (Z.hom ≫ f) K₁) (t₂ : fieldValuedPoints (Z.hom ≫ f) K₂) :
-    IsProper (Z.hom ≫ f) ∧ Smooth (Z.hom ≫ f) ∧ GeometricallyIrreducible (Z.hom ≫ f) ∧
+    AlgebraicGeometry.IsProper (Z.hom ≫ f) ∧ AlgebraicGeometry.Smooth (Z.hom ≫ f) ∧ AlgebraicGeometry.GeometricallyIrreducible (Z.hom ≫ f) ∧
       IsCurve k (Z.hom ≫ f) := by
   obtain ⟨κ, _, _, _, r, hr, hP, hS, hG, hC⟩ := exists_constantField_of_finiteEtale k f Z
   let : Fintype k := Fintype.ofFinite k
@@ -102,7 +104,7 @@ theorem isCurve_comp_of_coprime [IsProper f] [Smooth f] [IsCurve k f] [Connected
   have hbij : Function.Bijective (algebraMap k κ) := by
     refine (Fintype.bijective_iff_injective_and_card _).2 ⟨(algebraMap k κ).injective, ?_⟩
     rw [Module.card_eq_pow_finrank (K := k) (V := κ), h1, pow_one]
-  set e := Spec.map (CommRingCat.ofHom (algebraMap k κ))
+  set e := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ))
   have : IsIso (CommRingCat.ofHom (algebraMap k κ)) :=
     (RingEquiv.ofBijective (algebraMap k κ) hbij).toCommRingCatIso.isIso_hom
   have : IsIso e := inferInstance
@@ -117,3 +119,4 @@ theorem isCurve_comp_of_coprime [IsProper f] [Smooth f] [IsCurve k f] [Connected
 end AlgebraicGeometry.FrobeniusSplitting
 
 end
+end Stacks

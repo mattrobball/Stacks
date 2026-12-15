@@ -41,13 +41,15 @@ an equivalence by Stacks 02XB (3).
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback _root_.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 
 variable {X A B C X₁ A₁ B₁ C₁ : Type*}
-  [Category X] [Category A] [Category B] [Category C]
-  [Category X₁] [Category A₁] [Category B₁] [Category C₁]
-  {F : A ⥤ B} {G : C ⥤ B} (S : CatCommSqOver F G X)
-  {F₁ : A₁ ⥤ B₁} {G₁ : C₁ ⥤ B₁} (S₁ : CatCommSqOver F₁ G₁ X₁)
+  [CategoryTheory.Category X] [CategoryTheory.Category A] [CategoryTheory.Category B] [CategoryTheory.Category C]
+  [CategoryTheory.Category X₁] [CategoryTheory.Category A₁] [CategoryTheory.Category B₁] [CategoryTheory.Category C₁]
+  {F : A ⥤ B} {G : C ⥤ B} (S : CategoryTheory.Limits.CategoricalPullback.CatCommSqOver F G X)
+  {F₁ : A₁ ⥤ B₁} {G₁ : C₁ ⥤ B₁} (S₁ : CategoryTheory.Limits.CategoricalPullback.CatCommSqOver F₁ G₁ X₁)
   (ΦX : X ⥤ X₁) (ΦA : A ⥤ A₁) (ΦB : B ⥤ B₁) (ΦC : C ⥤ C₁)
   (θfst : S.fst ⋙ ΦA ≅ ΦX ⋙ S₁.fst) (θsnd : S.snd ⋙ ΦC ≅ ΦX ⋙ S₁.snd)
   (θF : F ⋙ ΦB ≅ ΦA ⋙ F₁) (θG : G ⋙ ΦB ≅ ΦC ⋙ G₁)
@@ -59,18 +61,18 @@ noncomputable def comparisonCubeIso
     (h : ∀ x : X, ΦB.map (S.iso.hom.app x) ≫ θG.hom.app (S.snd.obj x) ≫
         G₁.map (θsnd.hom.app x) =
       θF.hom.app (S.fst.obj x) ≫ F₁.map (θfst.hom.app x) ≫ S₁.iso.hom.app (ΦX.obj x)) :
-    (toFunctorToCategoricalPullback F G X).obj S ⋙
+    (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F G X).obj S ⋙
         CategoricalPullback.map F G ΦA ΦC ΦB F₁ G₁ θG.symm θF ≅
-      ΦX ⋙ (toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁ :=
-  NatIso.ofComponents
-    (fun x => CategoricalPullback.mkIso (θfst.app x) (θsnd.app x) (by
-      refine (cancel_epi (θF.hom.app (S.fst.obj x))).1 ?_
+      ΦX ⋙ (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁ :=
+  CategoryTheory.NatIso.ofComponents
+    (fun x => CategoryTheory.Limits.CategoricalPullback.mkIso (θfst.app x) (θsnd.app x) (by
+      refine (CategoryTheory.cancel_epi (θF.hom.app (S.fst.obj x))).1 ?_
       change θF.hom.app (S.fst.obj x) ≫ F₁.map (θfst.hom.app x) ≫ S₁.iso.hom.app (ΦX.obj x) =
         θF.hom.app (S.fst.obj x) ≫ (θF.inv.app (S.fst.obj x) ≫ ΦB.map (S.iso.hom.app x) ≫
           θG.hom.app (S.snd.obj x)) ≫ G₁.map (θsnd.hom.app x)
       simpa using (h x).symm))
     (fun {x y} u => by
-      refine CategoricalPullback.hom_ext ?_ ?_
+      refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_
       · exact θfst.hom.naturality u
       · exact θsnd.hom.naturality u)
 
@@ -83,13 +85,14 @@ theorem isEquivalence_of_cube
         G₁.map (θsnd.hom.app x) =
       θF.hom.app (S.fst.obj x) ≫ F₁.map (θfst.hom.app x) ≫ S₁.iso.hom.app (ΦX.obj x))
     [ΦX.IsEquivalence] [ΦA.IsEquivalence] [ΦC.IsEquivalence] [ΦB.Full] [ΦB.Faithful]
-    (hS : ((toFunctorToCategoricalPullback F G X).obj S).IsEquivalence) :
-    ((toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence := by
+    (hS : ((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F G X).obj S).IsEquivalence) :
+    ((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence := by
   have := hS
   have : (CategoricalPullback.map F G ΦA ΦC ΦB F₁ G₁ θG.symm θF).IsEquivalence :=
     induced_isEquivalence_of_isEquivalence _ _ _ _ _
-  have : (ΦX ⋙ (toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence :=
-    Functor.isEquivalence_of_iso (comparisonCubeIso S S₁ ΦX ΦA ΦB ΦC θfst θsnd θF θG h)
-  exact Functor.isEquivalence_of_comp_left ΦX _
+  have : (ΦX ⋙ (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback F₁ G₁ X₁).obj S₁).IsEquivalence :=
+    CategoryTheory.Functor.isEquivalence_of_iso (comparisonCubeIso S S₁ ΦX ΦA ΦB ΦC θfst θsnd θF θG h)
+  exact CategoryTheory.Functor.isEquivalence_of_comp_left ΦX _
 
 end CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+end Stacks

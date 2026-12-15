@@ -43,11 +43,12 @@ displayed generation equality `J = I ⊔ span (range f)`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u w
 
@@ -60,29 +61,29 @@ public noncomputable def surjectiveDividedPowerPolynomialMap
     (f : T → B) (hf : J = B.ideal ⊔ Ideal.span (Set.range f))
     (D : DividedPowerEnvelope B (RingHom.id B) J hJ) :
     { ψ : DividedPowers.DPMorphism
-        (setIndexedDividedPowerPolynomialDividedPowers B T)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T)
         D.object.dividedPowers //
-      ψ.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism B T) =
+      ψ.comp (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B T) =
           D.structureMap ∧
-        (∀ t : T, ψ (dividedPowerPolynomialVariable B t) =
+        (∀ t : T, ψ (DividedPowers.dividedPowerPolynomialVariable B t) =
           D.algebraMap.toRingHom (f t)) ∧
         Function.Surjective ψ } := by
   classical
-  let P := setIndexedDividedPowerPolynomialAlgebra B T
-  let δ := setIndexedDividedPowerPolynomialDividedPowers B T
-  let Ipoly := dividedPowerPolynomialIdeal B.ideal T
-  let coeff := setIndexedDividedPowerPolynomialCoefficientDPMorphism B T
+  let P := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T
+  let δ := DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B T
+  let Ipoly := DividedPowers.dividedPowerPolynomialIdeal B.ideal T
+  let coeff := DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B T
   have hf_mem (t : T) : f t ∈ J := by
     rw [hf]
     exact Ideal.mem_sup_right (Ideal.subset_span ⟨t, rfl⟩)
   let k : T → D.object.ideal := fun t =>
     ⟨D.algebraMap.toRingHom (f t),
       D.algebraMap.ideal_comp (Ideal.mem_map_of_mem _ (hf_mem t))⟩
-  let e := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B T
+  let e := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B T
     D.object D.structureMap k
   let φ := Classical.choose e.exists
   have hφ : φ.comp coeff = D.structureMap ∧
-      ∀ t : T, φ (dividedPowerPolynomialVariable B t) =
+      ∀ t : T, φ (DividedPowers.dividedPowerPolynomialVariable B t) =
         D.algebraMap.toRingHom (f t) := Classical.choose_spec e.exists
   let K : Ideal P := RingHom.ker φ.toRingHom
   have hK : DividedPowers.IsSubDPIdeal δ (K ⊓ Ipoly) :=
@@ -130,14 +131,14 @@ public noncomputable def surjectiveDividedPowerPolynomialMap
     change (RingHom.quotientKerEquivRange φ.toRingHom)
       (Ideal.Quotient.mk (RingHom.ker φ.toRingHom) x) = φ x
     dsimp [RingHom.quotientKerEquivRange]
-  have hrel (t : T) : b (f t) = q (dividedPowerPolynomialVariable B t) := by
+  have hrel (t : T) : b (f t) = q (DividedPowers.dividedPowerPolynomialVariable B t) := by
     have hc : φ (coeff.toRingHom (f t)) = D.algebraMap.toRingHom (f t) := by
       have hh := congrArg
         (fun g : DividedPowers.DPMorphism B.dividedPowers D.object.dividedPowers => g (f t)) hφ.1
       change φ (coeff.toRingHom (f t)) = D.structureMap (f t) at hh
       have hd := congrArg (fun g : B →+* D.object.carrier => g (f t)) D.algebraMap_comp
       simpa [RingHom.comp_apply] using hh.trans hd.symm
-    change q (coeff.toRingHom (f t)) = q (dividedPowerPolynomialVariable B t)
+    change q (coeff.toRingHom (f t)) = q (DividedPowers.dividedPowerPolynomialVariable B t)
     rw [hqValue, hqValue]
     exact Subtype.ext (hc.trans (hφ.2 t).symm)
   have hbSpan : (Ideal.span (Set.range f)).map b ≤ Q.ideal := by
@@ -145,7 +146,7 @@ public noncomputable def surjectiveDividedPowerPolynomialMap
     rintro _ ⟨t, rfl⟩
     change b (f t) ∈ Q.ideal
     rw [hrel t]
-    exact q.ideal_comp (Ideal.mem_map_of_mem _ (variable_mem_polynomialIdeal B t))
+    exact q.ideal_comp (Ideal.mem_map_of_mem _ (DividedPowers.variable_mem_polynomialIdeal B t))
   have hbJ : J.map b ≤ Q.ideal := by
     refine (Ideal.map_mono hf.le).trans ?_
     rw [Ideal.map_sup]
@@ -224,3 +225,4 @@ public noncomputable def surjectiveDividedPowerPolynomialMap
 end Crystalline
 
 end
+end Stacks

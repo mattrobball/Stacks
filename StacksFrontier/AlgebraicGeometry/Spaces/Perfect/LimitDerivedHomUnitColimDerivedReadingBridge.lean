@@ -58,16 +58,16 @@ stated at both.  Two things make the passage affordable, and neither is optional
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance]
-  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
-attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+  Stacks.AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_additive
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pullbackModules_additive
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_pullbackModules_additive
 
 @[expose] public noncomputable section
 
@@ -105,30 +105,30 @@ end Stacks.CategoryTheory.ModelComparison
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y Z : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- `AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_inv_app_comp_α` with the
 composition isomorphism of degreewise pullbacks written as the one of the datum
 `AlgebraicGeometry.Space.modulePullbackDataTopos` on homotopy categories. -/
-theorem smallEtaleDerivedPullbackData_compIso_inv_app_comp_α_mapHomotopyCategory (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_inv_app_comp_α_mapHomotopyCategory (f : X ⟶ Y)
     (g : Y ⟶
-        Z) (N : HomotopyCategory (Modules.{u, u} B S hS Z.obj Z.property) (ComplexShape.up ℤ)) :
-    ((smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app (DerivedCategory.Qh.obj N) ≫
-        ((derivedModulePullbackLeftDerived B S hS).α (f ≫ g)).app N =
-      ((smallEtaleDerivedPullbackData B S hS).pull f).map
-          (((derivedModulePullbackLeftDerived B S hS).α g).app N) ≫
-        ((derivedModulePullbackLeftDerived B S hS).α f).app
-            (((modulePullbackDataTopos B S hS).mapHomotopyCategory.pull g).obj N) ≫
-          ((derivedModulePullbackLeftDerived B S hS).Q X).map
-            (((modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm.hom.app
+        Z) (N : HomotopyCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) (ComplexShape.up ℤ)) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app (DerivedCategory.Qh.obj N) ≫
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α (f ≫ g)).app N =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).pull f).map
+          (((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α g).app N) ≫
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α f).app
+            (((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.pull g).obj N) ≫
+          ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).Q X).map
+            (((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm.hom.app
               N) := by
-  rw [modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq]
-  exact smallEtaleDerivedPullbackData_compIso_inv_app_comp_α B S hS f g N
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq]
+  exact Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_inv_app_comp_α B S hS f g N
 
 /-- **The underived cocycle of the identification of the two degreewise inverse images of
 `𝒪`-modules**, as an equation of isomorphisms of functors on homotopy categories: for composable
@@ -141,20 +141,20 @@ degreewise inverse images on the spaces-étale models followed by the identifica
 This is the homotopy-category form of the composition law
 `AlgebraicGeometry.Space.spacesEtaleModelModulesPullbackHom_comp` of the comparison of the
 underived inverse images. -/
-abbrev SpacesEtaleModelPullbackHomotopyIsoCocycle (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
-  Functor.isoWhiskerLeft ((spacesEtaleModelHom B S hS g).pullbackTopos.mapHomotopyCategory
-            (ComplexShape.up ℤ)) (spacesEtaleModelPullbackHomotopyIso B S hS f) ≪≫
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SpacesEtaleModelPullbackHomotopyIsoCocycle (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  Functor.isoWhiskerLeft ((Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g).pullbackTopos.mapHomotopyCategory
+            (ComplexShape.up ℤ)) (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackHomotopyIso B S hS f) ≪≫
         (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (spacesEtaleModelPullbackHomotopyIso B S hS g)
-          ((modulePullbackDataTopos B S hS).mapHomotopyCategory.pull f) ≪≫
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackHomotopyIso B S hS g)
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.pull f) ≪≫
         Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft (spacesEtaleModelModulesHomotopyFunctor B S hS Z)
-          ((modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
+        Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesHomotopyFunctor B S hS Z)
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
       (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (Functor.mapHomotopyCategoryCompIso
-            (spacesEtaleModelPullbackComp B S hS f g) (ComplexShape.up ℤ))
-          (spacesEtaleModelModulesHomotopyFunctor B S hS X) ≪≫
-        spacesEtaleModelPullbackHomotopyIso B S hS (f ≫ g)
+            (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackComp B S hS f g) (ComplexShape.up ℤ))
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesHomotopyFunctor B S hS X) ≪≫
+        Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackHomotopyIso B S hS (f ≫ g)
 
 /-- **The hypothesis `h₂` of
 `AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso_comp`**: at a complex of
@@ -162,31 +162,31 @@ abbrev SpacesEtaleModelPullbackHomotopyIsoCocycle (f : X ⟶ Y) (g : Y ⟶ Z) : 
 `AlgebraicGeometry.Space.smallEtaleDerivedPullbackData` followed by the transported comparison
 for `f ≫ g` is the transported comparison for `g`, then the one for `f`, then the image of the
 composition comparison of the degreewise inverse images on the models. -/
-theorem spacesEtaleModelTransportedPullbackComparison_comp (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hχ : SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g)
-    (M : HomotopyCategory (spacesEtaleModelRingedTopos B S hS Z).Modules
+theorem _root_.Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_comp (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hχ : Stacks.AlgebraicGeometry.Space.SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS Z).Modules
       (ComplexShape.up ℤ)) :
-    ((smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app
-          ((spacesEtaleModelModulesDerivedFunctor B S hS Z).obj (DerivedCategory.Qh.obj M)) ≫
-        (spacesEtaleModelTransportedPullbackComparison B S hS (f ≫ g)).app M =
-      ((smallEtaleDerivedPullbackData B S hS).pull f).map
-          ((spacesEtaleModelTransportedPullbackComparison B S hS g).app M) ≫
-        (spacesEtaleModelTransportedPullbackComparison B S hS f).app
-            (((spacesEtaleModelHom B S hS g).pullbackTopos.mapHomotopyCategory
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app
+          ((Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesDerivedFunctor B S hS Z).obj (DerivedCategory.Qh.obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison B S hS (f ≫ g)).app M =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).pull f).map
+          ((Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison B S hS g).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison B S hS f).app
+            (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g).pullbackTopos.mapHomotopyCategory
               (ComplexShape.up ℤ)).obj M) ≫
-          (spacesEtaleModelModulesDerivedFunctor B S hS X).map (DerivedCategory.Qh.map
-            ((Functor.mapHomotopyCategoryCompIso (spacesEtaleModelPullbackComp B S hS f g)
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesDerivedFunctor B S hS X).map (DerivedCategory.Qh.map
+            ((Functor.mapHomotopyCategoryCompIso (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackComp B S hS f g)
               (ComplexShape.up ℤ)).hom.app M)) := by
-  have := hasDerivedModulePullbacks B S hS f
-  have := hasDerivedModulePullbacks B S hS g
-  have := hasDerivedModulePullbacks B S hS (f ≫ g)
+  have := Stacks.AlgebraicGeometry.Space.hasDerivedModulePullbacks B S hS f
+  have := Stacks.AlgebraicGeometry.Space.hasDerivedModulePullbacks B S hS g
+  have := Stacks.AlgebraicGeometry.Space.hasDerivedModulePullbacks B S hS (f ≫ g)
   have key := Stacks.CategoryTheory.ModelComparison.comp_comm_transported_app
-    (e := Functor.mapHomotopyCategoryCompIso (spacesEtaleModelPullbackComp B S hS f g)
+    (e := Functor.mapHomotopyCategoryCompIso (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPullbackComp B S hS f g)
       (ComplexShape.up ℤ))
-    (htf := spacesEtaleModelTransportedPullbackComparison_app B S hS f)
-    (htg := spacesEtaleModelTransportedPullbackComparison_app B S hS g)
-    (htc := spacesEtaleModelTransportedPullbackComparison_app B S hS (f ≫ g))
-    (h' := smallEtaleDerivedPullbackData_compIso_inv_app_comp_α_mapHomotopyCategory B S hS f g)
+    (htf := Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_app B S hS f)
+    (htg := Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_app B S hS g)
+    (htc := Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_app B S hS (f ≫ g))
+    (h' := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_inv_app_comp_α_mapHomotopyCategory B S hS f g)
     (Stacks.CategoryTheory.ModelComparison.underived_comp_app_of_iso hχ) M
   convert key using 1
 
@@ -196,22 +196,22 @@ the underived cocycle of the degreewise inverse images as the only hypothesis.
 This is `AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso_comp` with its hypothesis
 `h₂` discharged by
 `AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_comp`. -/
-theorem smallEtaleDerivedPullbackDataModelIso_comp_of_underivedCocycle (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hχ : SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g)
-    (K : DerivedCategory (spacesEtaleModelRingedTopos B S hS Z).Modules) :
-    ((smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app
-          ((spacesEtaleModelModulesDerivedFunctor B S hS Z).obj K) ≫
-        (smallEtaleDerivedPullbackDataModelIso B S hS (f ≫ g)).inv.app K =
-      ((smallEtaleDerivedPullbackData B S hS).pull f).map
-          ((smallEtaleDerivedPullbackDataModelIso B S hS g).inv.app K) ≫
-        (smallEtaleDerivedPullbackDataModelIso B S hS f).inv.app
-            ((derivedPullback (X := spacesEtaleModelRingedTopos B S hS Y)
-              (Y := spacesEtaleModelRingedTopos B S hS Z)
-              (spacesEtaleModelHom B S hS g)).obj K) ≫
-          (spacesEtaleModelModulesDerivedFunctor B S hS X).map
-            ((spacesEtaleModelDerivedPullbackCompIso B S hS f g).hom.app K) := by
-  refine smallEtaleDerivedPullbackDataModelIso_comp B S hS f g (fun M => ?_) K
-  convert spacesEtaleModelTransportedPullbackComparison_comp B S hS f g hχ M using 1
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso_comp_of_underivedCocycle (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hχ : Stacks.AlgebraicGeometry.Space.SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g)
+    (K : DerivedCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS Z).Modules) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).compIso f g).inv.app
+          ((Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesDerivedFunctor B S hS Z).obj K) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso B S hS (f ≫ g)).inv.app K =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).pull f).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso B S hS g).inv.app K) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso B S hS f).inv.app
+            ((derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS Y)
+              (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS Z)
+              (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g)).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelModulesDerivedFunctor B S hS X).map
+            ((Stacks.AlgebraicGeometry.Space.spacesEtaleModelDerivedPullbackCompIso B S hS f g).hom.app K) := by
+  refine Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataModelIso_comp B S hS f g (fun M => ?_) K
+  convert Stacks.AlgebraicGeometry.Space.spacesEtaleModelTransportedPullbackComparison_comp B S hS f g hχ M using 1
 
 end AlgebraicGeometry.Space
 

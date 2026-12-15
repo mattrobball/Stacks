@@ -84,15 +84,17 @@ a map of sheaves of modules vanishing on a covering vanishes.
 * [Stacks Project, Tag 0CWA](https://stacks.math.columbia.edu/tag/0CWA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `Γ(S, ⊤)`-algebra of global functions on an object of the big fppf category over `S`,
 through the pullback of functions by its structure morphism.  Not an instance: it depends on the
@@ -112,7 +114,7 @@ theorem algebraMap_testSchemeBaseAlgebra (T : BigFppfOver B S hS) :
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- **A finitely generated ideal of the functions on the base which kills the image of `u` over a
 fixed affine chart.**
@@ -126,7 +128,7 @@ of `u` over `Z₀` lies in `J · 𝒢(Z₀)`.
 The hypothesis is the vanishing of the base change of the map on sections to the test algebra. -/
 theorem exists_fg_ideal_mem_smul_top_chart
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F) (Z₀ : SmallEtale B S hS D.X.obj)
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (R' : Type u) [CommRing R'] [Algebra Γ(S, ⊤) R'] :
     letI := chartBaseAlgebra B S hS D.X Z₀
     letI : Module Γ(S, ⊤) (D.F.val.obj (op Z₀) : Type u) :=
@@ -165,8 +167,8 @@ This is `AlgebraicGeometry.Space.val_app_mem_smul_top_of_forall_mem_smul_top`, w
 cartesian-ness hypothesis on the source module is supplied by quasi-coherence through
 Stacks 03DX(2). -/
 theorem val_app_mem_smul_top_of_hom {Z₀ V : SmallEtale B S hS D.X.obj}
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
-    (hV : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ Z₀) (J : Ideal Γ(S, ⊤)) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
       Module.compHom _ (chartToBaseRingHom B S hS D.X Z₀)
@@ -196,7 +198,7 @@ The hypothesis is the vanishing of the base change of the map on sections over `
 of global functions on `T`. -/
 theorem exists_fg_ideal_specQuotient
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F) (Z₀ : SmallEtale B S hS D.X.obj)
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (T : BigFppfOver B S hS) :
     letI := chartBaseAlgebra B S hS D.X Z₀
     letI := testSchemeBaseAlgebra B S hS T
@@ -209,7 +211,7 @@ theorem exists_fg_ideal_specQuotient
     LinearMap.rTensor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
         ((D.u.val.app (op Z₀)).hom.restrictScalars Γ(S, ⊤)) = 0 →
       ∃ J : Ideal Γ(S, ⊤), J.FG ∧
-        LocallyOfFinitePresentation (specQuotientToBase S J) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientToBase S J) ∧
         Nonempty (T ⟶ specQuotientOver B S hS J) ∧
         ∀ z : D.F.val.obj (op Z₀), D.u.val.app (op Z₀) z ∈
           J • (⊤ : Submodule Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u)) := by
@@ -242,15 +244,15 @@ zero on the functions of the chart of `X ×_S Z` by
 concludes. -/
 theorem modulePullback_map_val_app_specQuotient_eq_zero (J : Ideal Γ(S, ⊤))
     {Z₀ : SmallEtale B S hS D.X.obj}
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (d : ChartDiagram B S hS
       ((D.toModuleMapSituation B S hS).baseChangeSpace (D.specQuotientTest B S hS J)).obj
       D.X.obj ((D.toModuleMapSituation B S hS).baseChangeProjection
         (D.specQuotientTest B S hS J)).hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS
       ((D.toModuleMapSituation B S hS).baseChangeSpace
         (D.specQuotientTest B S hS J)).obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (φ : d.V ⟶ Z₀) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
       Module.compHom _ (chartToBaseRingHom B S hS D.X Z₀)
@@ -273,10 +275,10 @@ theorem modulePullback_map_val_app_specQuotient_eq_zero_of_subsingleton (J : Ide
       ((D.toModuleMapSituation B S hS).baseChangeSpace (D.specQuotientTest B S hS J)).obj
       D.X.obj ((D.toModuleMapSituation B S hS).baseChangeProjection
         (D.specQuotientTest B S hS J)).hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS
       ((D.toModuleMapSituation B S hS).baseChangeSpace
         (D.specQuotientTest B S hS J)).obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (h : Subsingleton (D.F.val.obj (op d.V))) :
     ((modulePullback B S hS ((D.toModuleMapSituation B S hS).baseChangeProjection
         (D.specQuotientTest B S hS J))).map D.u).val.app (op d.U) = 0 :=
@@ -290,3 +292,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

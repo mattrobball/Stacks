@@ -30,11 +30,13 @@ that Stacks 0AIW uses to read Remark 0AIV for formal schemes à la EGA.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,7 +75,7 @@ noncomputable def spfIsoSpfw (hA : IsPreAdmissible A) : Spf A ≅ Spfw A := by
     NatIso.ofComponents (fun I => Iso.refl _) (by intros; rfl)
   let presheafIso : spfPresheafOn A IsIdealOfDefinition ≅ spfPresheafOn A IsWeakIdealOfDefinition :=
     HasLimit.isoOfNatIso diagramIso ≪≫ Functor.Initial.limitIso (idealsOfDefinitionToWeak A) _
-  exact PresheafedSpace.isoOfComponents (Iso.refl _) presheafIso
+  exact AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _) presheafIso
 
 /-- An affine formal open subscheme is a weak affine formal open subscheme: an admissible ring is
 weakly admissible, and its formal spectrum is its McQuillan formal spectrum. -/
@@ -95,3 +97,4 @@ theorem IsFormalScheme.isMcQuillanFormalScheme {X : LTRS.{u}} (hX : IsFormalSche
 end AlgebraicGeometry
 
 end
+end Stacks

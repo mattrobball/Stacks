@@ -33,13 +33,15 @@ is the Weil divisor of a regular meromorphic section of `ℒ|_W`.
 * [Stacks Project, Tag 0EQF](https://stacks.math.columbia.edu/tag/0EQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -126,3 +128,4 @@ theorem closedSubspaceCyclePushforward_gysinCycleMap_sectionGysinRule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

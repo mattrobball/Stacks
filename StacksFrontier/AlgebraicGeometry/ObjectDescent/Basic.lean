@@ -62,15 +62,17 @@ being the lifts of the source cone.
 * [Stacks Project, Tag 02FV](https://stacks.math.columbia.edu/tag/02FV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.LimitFPObjectDescent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite presentation over the terminal scheme -/
 
@@ -78,13 +80,13 @@ namespace AlgebraicGeometry.LimitFPObjectDescent
 The terminal scheme is `Spec ℤ`, which is Noetherian, so both schemes are locally Noetherian and
 the structure morphism of the source is of finite presentation; tag 02FV then factors it. -/
 @[sga "3 VIB 10.8" "special case"]
-theorem finitePresentation_of_finiteType_over_terminal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType (terminal.from X)] [QuasiCompact (terminal.from X)]
-    [LocallyOfFiniteType (terminal.from Y)] [QuasiCompact (terminal.from Y)] :
+theorem finitePresentation_of_finiteType_over_terminal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from X)] [AlgebraicGeometry.QuasiCompact (terminal.from X)]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y)] [AlgebraicGeometry.QuasiCompact (terminal.from Y)] :
     FinitePresentation f := by
   obtain ⟨_, _⟩ := finiteTypeStage_compact_qs X
   obtain ⟨_, _⟩ := finiteTypeStage_compact_qs Y
-  have : LocallyOfFinitePresentation (terminal.from X) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from X) :=
     finiteTypeStage_locallyFinitePresentation X
   have hX : FinitePresentation (f ≫ terminal.from Y) := by
     rw [terminal.comp_from]
@@ -93,16 +95,16 @@ theorem finitePresentation_of_finiteType_over_terminal {X Y : Scheme.{u}} (f : X
 
 /-- The source of a quasi-compact quasi-separated morphism to a compact quasi-separated space is
 compact and quasi-separated. -/
-private theorem compactSpace_and_quasiSeparatedSpace_of_hom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (h : QuasiCompact f ∧ QuasiSeparated f) [CompactSpace Y] [QuasiSeparatedSpace Y] :
+private theorem compactSpace_and_quasiSeparatedSpace_of_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (h : AlgebraicGeometry.QuasiCompact f ∧ AlgebraicGeometry.QuasiSeparated f) [CompactSpace Y] [QuasiSeparatedSpace Y] :
     CompactSpace X ∧ QuasiSeparatedSpace X := by
   obtain ⟨_, _⟩ := h
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace f, quasiSeparatedSpace_of_quasiSeparated f⟩
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f⟩
 
 /-! ### The two projections of a limiting cone of arrows -/
 
 /-- The source and target cones of a limiting cone in the arrow category are limiting. -/
-def arrowConeProjectionsIsLimit {J : Type u} [Category.{u} J] (A : J ⥤ Arrow Scheme.{u})
+def arrowConeProjectionsIsLimit {J : Type u} [Category.{u} J] (A : J ⥤ Arrow AlgebraicGeometry.Scheme.{u})
     (c : Cone A) (hc : IsLimit c) [HasLimit (A ⋙ Arrow.leftFunc)]
     [HasLimit (A ⋙ Arrow.rightFunc)] :
     IsLimit (Arrow.leftFunc.mapCone c) × IsLimit (Arrow.rightFunc.mapCone c) := by
@@ -118,7 +120,7 @@ def arrowConeProjectionsIsLimit {J : Type u} [Category.{u} J] (A : J ⥤ Arrow S
 
 section Diagram
 
-variable {J : Type u} [Category.{u} J] (A : J ⥤ Arrow Scheme.{u}) (c : Cone A)
+variable {J : Type u} [Category.{u} J] (A : J ⥤ Arrow AlgebraicGeometry.Scheme.{u}) (c : Cone A)
 
 /-- The transition morphism of the base-changed system: the base change of the transition
 morphism `A.map e` of the system of arrows along the target components of the two cone legs. -/
@@ -190,17 +192,17 @@ noncomputable abbrev pullbackArrowCone : Cone (pullbackArrowDiagram A c) where
 
 /-- The transition morphisms of the base-changed system are affine when those of the sources and
 the target components of the cone legs are. -/
-lemma isAffineHom_pullbackArrowDiagram_map [∀ j, IsAffineHom (c.π.app j).right] {j k : J}
-    (e : j ⟶ k) [IsAffineHom (A.map e).left] :
-    IsAffineHom ((pullbackArrowDiagram A c ⋙ Over.forget c.pt.right).map e) := by
-  have (l : J) : IsAffineHom (pullback.fst (A.obj l).hom (c.π.app l).right) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
+lemma isAffineHom_pullbackArrowDiagram_map [∀ j, AlgebraicGeometry.IsAffineHom (c.π.app j).right] {j k : J}
+    (e : j ⟶ k) [AlgebraicGeometry.IsAffineHom (A.map e).left] :
+    AlgebraicGeometry.IsAffineHom ((pullbackArrowDiagram A c ⋙ Over.forget c.pt.right).map e) := by
+  have (l : J) : AlgebraicGeometry.IsAffineHom (pullback.fst (A.obj l).hom (c.π.app l).right) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsAffineHom)
       (IsPullback.of_hasPullback (A.obj l).hom (c.π.app l).right).flip inferInstance
-  have : IsAffineHom ((pullbackArrowDiagram A c ⋙ Over.forget c.pt.right).map e ≫
+  have : AlgebraicGeometry.IsAffineHom ((pullbackArrowDiagram A c ⋙ Over.forget c.pt.right).map e ≫
       pullback.fst (A.obj k).hom (c.π.app k).right) := by
     simpa [pullbackArrowDiagram] using inferInstanceAs
-      (IsAffineHom (pullback.fst (A.obj j).hom (c.π.app j).right ≫ (A.map e).left))
-  exact IsAffineHom.of_comp _ (pullback.fst (A.obj k).hom (c.π.app k).right)
+      (AlgebraicGeometry.IsAffineHom (pullback.fst (A.obj j).hom (c.π.app j).right ≫ (A.map e).left))
+  exact AlgebraicGeometry.IsAffineHom.of_comp _ (pullback.fst (A.obj k).hom (c.π.app k).right)
 
 /-! ### Clean-typed steps of the universal property
 
@@ -213,7 +215,7 @@ the diagram is made once, by `exact`. -/
 
 section Steps
 
-variable {W : Scheme.{u}}
+variable {W : AlgebraicGeometry.Scheme.{u}}
 
 /-- Naturality of the first projection, which is what makes the induced cone on the sources a
 cone. -/
@@ -263,15 +265,15 @@ end Diagram
 /-- The cone over the base-changed system is limiting whenever the two projections of the given
 cone of arrows are. A lift is the lift of the induced cone on the sources; its two pullback
 components are that lift and the structure morphism of the test object. -/
-def pullbackArrowConeIsLimit {J : Type u} [Category.{u} J] (A : J ⥤ Arrow Scheme.{u})
+def pullbackArrowConeIsLimit {J : Type u} [Category.{u} J] (A : J ⥤ Arrow AlgebraicGeometry.Scheme.{u})
     (c : Cone A) (hl : IsLimit (Arrow.leftFunc.mapCone c))
     (hr : IsLimit (Arrow.rightFunc.mapCone c)) : IsLimit (pullbackArrowCone A c) := by
   -- The two limit hypotheses are restated with the arrow projections written out; each
   -- restatement holds by definitional unfolding, which `exact` performs and `rw` does not.
-  have extL : ∀ {W : Scheme.{u}} (m₁ m₂ : W ⟶ c.pt.left),
+  have extL : ∀ {W : AlgebraicGeometry.Scheme.{u}} (m₁ m₂ : W ⟶ c.pt.left),
       (∀ j, m₁ ≫ (c.π.app j).left = m₂ ≫ (c.π.app j).left) → m₁ = m₂ :=
     fun _ _ h => hl.hom_ext h
-  have extR : ∀ {W : Scheme.{u}} (m₁ m₂ : W ⟶ c.pt.right),
+  have extR : ∀ {W : AlgebraicGeometry.Scheme.{u}} (m₁ m₂ : W ⟶ c.pt.right),
       (∀ j, m₁ ≫ (c.π.app j).right = m₂ ≫ (c.π.app j).right) → m₁ = m₂ :=
     fun _ _ h => hr.hom_ext h
   -- The cone on the sources induced by a test cone.
@@ -303,11 +305,11 @@ a retract of a stage of the base-changed system, when the arrows of the system a
 presentation, the vertex is of finite presentation with quasi-compact quasi-separated target, and
 the transition morphisms of the sources and the target legs are affine. -/
 theorem exists_retract_pullbackArrowDiagram {J : Type u} [Category.{u} J] [IsCofiltered J]
-    [EssentiallySmall.{u} J] (A : J ⥤ Arrow Scheme.{u}) (c : Cone A)
+    [EssentiallySmall.{u} J] (A : J ⥤ Arrow AlgebraicGeometry.Scheme.{u}) (c : Cone A)
     (hl : IsLimit (Arrow.leftFunc.mapCone c)) (hr : IsLimit (Arrow.rightFunc.mapCone c))
-    (hA : ∀ j, FinitePresentation (A.obj j).hom) [LocallyOfFinitePresentation c.pt.hom]
+    (hA : ∀ j, FinitePresentation (A.obj j).hom) [AlgebraicGeometry.LocallyOfFinitePresentation c.pt.hom]
     [CompactSpace c.pt.right] [QuasiSeparatedSpace c.pt.right]
-    [∀ j, IsAffineHom (c.π.app j).right] [∀ {j k : J} (e : j ⟶ k), IsAffineHom (A.map e).left] :
+    [∀ j, AlgebraicGeometry.IsAffineHom (c.π.app j).right] [∀ {j k : J} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (A.map e).left] :
     ∃ (j : J) (s : Over.mk c.pt.hom ⟶ (pullbackArrowDiagram A c).obj j)
       (r : (pullbackArrowDiagram A c).obj j ⟶ Over.mk c.pt.hom), s ≫ r = 𝟙 _ := by
   let E := pullbackArrowDiagram A c
@@ -317,7 +319,7 @@ theorem exists_retract_pullbackArrowDiagram {J : Type u} [Category.{u} J] [IsCof
   have hB (j : J) := compactSpace_and_quasiSeparatedSpace_of_hom (E.obj j).hom (hE j).2
   have (j : J) : CompactSpace (B.obj j) := (hB j).1
   have (j : J) : QuasiSeparatedSpace (B.obj j) := (hB j).2
-  have {j k : J} (e : j ⟶ k) : IsAffineHom (B.map e) := isAffineHom_pullbackArrowDiagram_map A c e
+  have {j k : J} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom (B.map e) := isAffineHom_pullbackArrowDiagram_map A c e
   have : InitiallySmall.{u} J := initiallySmall_of_essentiallySmall J
   let t : B ⟶ (Functor.const _).obj c.pt.right := {
     app j := (E.obj j).hom
@@ -335,17 +337,17 @@ theorem exists_retract_pullbackArrowDiagram {J : Type u} [Category.{u} J] [IsCof
 of a morphism between schemes of finite type over the terminal scheme is the base change of a
 scheme of finite presentation over some stage. -/
 theorem exists_model_of_retract_of_finiteType {I : Type v} [Category.{w} I] [IsCofiltered I]
-    [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
-    [∀ i : I, QuasiSeparatedSpace (D.obj i)] (X : Over c.pt) {Z T : Scheme.{u}} (h : Z ⟶ T)
-    [LocallyOfFiniteType (terminal.from Z)] [QuasiCompact (terminal.from Z)]
-    [LocallyOfFiniteType (terminal.from T)] [QuasiCompact (terminal.from T)] (a : c.pt ⟶ T)
+    [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
+    [∀ i : I, QuasiSeparatedSpace (D.obj i)] (X : Over c.pt) {Z T : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ T)
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from Z)] [AlgebraicGeometry.QuasiCompact (terminal.from Z)]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] [AlgebraicGeometry.QuasiCompact (terminal.from T)] (a : c.pt ⟶ T)
     (s : X ⟶ (Over.pullback a).obj (Over.mk h)) (r : (Over.pullback a).obj (Over.mk h) ⟶ X)
     (hsr : s ≫ r = 𝟙 X) :
     ∃ (i : I) (Xᵢ : Over (D.obj i)),
       FinitePresentation Xᵢ.hom ∧ Nonempty (X ≅ (Over.pullback (c.π.app i)).obj Xᵢ) := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  have : LocallyOfFinitePresentation (terminal.from T) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from T) :=
     finiteTypeStage_locallyFinitePresentation _
   obtain ⟨i, f, hf, -⟩ :=
     Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_initiallySmall D c
@@ -365,17 +367,17 @@ obtained by base change from some stage. -/
   sga "4 VII 5.2" "(b)",
   sga "4 VII 5.3" "essential surjectivity"]
 theorem exists_model_of_finitePresentation {I : Type v} [Category.{w} I] [IsCofiltered I]
-    [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
+    [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)] (X : Over c.pt) (hX : FinitePresentation X.hom) :
     ∃ (i : I) (Xᵢ : Over (D.obj i)),
       FinitePresentation Xᵢ.hom ∧ Nonempty (X ≅ (Over.pullback (c.π.app i)).obj Xᵢ) := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  have (i : I) : IsAffineHom (c.π.app i) := isAffineHom_π_app_of_initiallySmall D c hc i
+  have (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app i) := isAffineHom_π_app_of_initiallySmall D c hc i
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
   obtain ⟨hc₁, hc₂⟩ : CompactSpace c.pt ∧ QuasiSeparatedSpace c.pt :=
     compactSpace_and_quasiSeparatedSpace_of_hom (c.π.app i₀) ⟨inferInstance, inferInstance⟩
-  have : LocallyOfFinitePresentation X.hom := hX.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX.1
   obtain ⟨hX₁, hX₂⟩ := compactSpace_and_quasiSeparatedSpace_of_hom X.hom hX.2
   -- Tag 0GS1: approximate `X.hom` by morphisms between schemes of finite type over `Spec ℤ`.
   obtain ⟨J, hJ, hJn, hJd, A, d, hlft, hrft, haff, ⟨hd⟩, ⟨ε⟩⟩ :=
@@ -385,20 +387,20 @@ theorem exists_model_of_finitePresentation {I : Type v} [Category.{w} I] [IsCofi
   have hd' : IsLimit d' := hd.ofIsoLimit (Cone.ext ε fun j => by simp [d'])
   have : CompactSpace d'.pt.right := inferInstanceAs (CompactSpace c.pt)
   have : QuasiSeparatedSpace d'.pt.right := inferInstanceAs (QuasiSeparatedSpace c.pt)
-  have (j : Jᵒᵖ) : LocallyOfFiniteType (terminal.from (A.obj j).left) := (hlft j).1
-  have (j : Jᵒᵖ) : QuasiCompact (terminal.from (A.obj j).left) := (hlft j).2
-  have (j : Jᵒᵖ) : LocallyOfFiniteType (terminal.from (A.obj j).right) := (hrft j).1
-  have (j : Jᵒᵖ) : QuasiCompact (terminal.from (A.obj j).right) := (hrft j).2
-  have {j k : Jᵒᵖ} (e : j ⟶ k) : IsAffineHom ((A ⋙ Arrow.leftFunc).map e) := (haff e).1
-  have {j k : Jᵒᵖ} (e : j ⟶ k) : IsAffineHom ((A ⋙ Arrow.rightFunc).map e) := (haff e).2
+  have (j : Jᵒᵖ) : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (A.obj j).left) := (hlft j).1
+  have (j : Jᵒᵖ) : AlgebraicGeometry.QuasiCompact (terminal.from (A.obj j).left) := (hlft j).2
+  have (j : Jᵒᵖ) : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (A.obj j).right) := (hrft j).1
+  have (j : Jᵒᵖ) : AlgebraicGeometry.QuasiCompact (terminal.from (A.obj j).right) := (hrft j).2
+  have {j k : Jᵒᵖ} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((A ⋙ Arrow.leftFunc).map e) := (haff e).1
+  have {j k : Jᵒᵖ} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((A ⋙ Arrow.rightFunc).map e) := (haff e).2
   -- Tag 01YX: both projected systems have limits, so both projections of `d'` are limiting.
   have : HasLimit (A ⋙ Arrow.leftFunc) := hasLimit_of_isCofiltered_of_isAffineHom _
   have : HasLimit (A ⋙ Arrow.rightFunc) := hasLimit_of_isCofiltered_of_isAffineHom _
   obtain ⟨hl, hr⟩ := arrowConeProjectionsIsLimit A d' hd'
-  have (j : Jᵒᵖ) : IsAffineHom (d'.π.app j).right :=
-    isAffineHom_π_app (A ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCone d') hr j
-  have : LocallyOfFinitePresentation d'.pt.hom := hX.1
-  have {j k : Jᵒᵖ} (e : j ⟶ k) : IsAffineHom (A.map e).left := (haff e).1
+  have (j : Jᵒᵖ) : AlgebraicGeometry.IsAffineHom (d'.π.app j).right :=
+    AlgebraicGeometry.isAffineHom_π_app (A ⋙ Arrow.rightFunc) (Arrow.rightFunc.mapCone d') hr j
+  have : AlgebraicGeometry.LocallyOfFinitePresentation d'.pt.hom := hX.1
+  have {j k : Jᵒᵖ} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom (A.map e).left := (haff e).1
   -- Base change the system of arrows along the projections of its own target cone; finite
   -- presentation of `X` factors the identity through a stage: `X` is a retract.
   obtain ⟨j, s, r, hsr⟩ := exists_retract_pullbackArrowDiagram A d' hl hr fun j =>
@@ -411,3 +413,4 @@ end AlgebraicGeometry.LimitFPObjectDescent
 end
 
 end
+end Stacks

@@ -47,9 +47,10 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0ED6](https://stacks.math.columbia.edu/tag/0ED6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -80,10 +81,11 @@ private theorem isCatenarySpace_of_forall_exists_mem_isOpen {α : Type*} [Topolo
       fun x ↦ (h x).choose_spec.2.2⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -104,22 +106,22 @@ private theorem exists_comp_eq_of_range_subset
       Set.range (pointsMap B S hS (yoneda.obj V) (yoneda.map ιV))) :
     ∃ q : Z ⟶ yoneda.obj V, q ≫ yoneda.map ιV = p := by
   have _hst := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have _hbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hopenV : IsOpenImmersion B S hS (yoneda.map ιV) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ιV).2 hιV
   have sq : IsPullback (pullback.fst p (yoneda.map ιV)) (pullback.snd p (yoneda.map ιV)) p
       (yoneda.map ιV) := IsPullback.of_hasPullback _ _
-  have hPalg : IsAlgebraicSpace B S hS (pullback p (yoneda.map ιV)) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback p (yoneda.map ιV)) :=
     isAlgebraicSpace_pullback B S hS p (yoneda.map ιV) hZ (isAlgebraicSpace_yoneda B S hS V)
       (isAlgebraicSpace_yoneda B S hS T)
   have hfstopen : IsOpenImmersion B S hS (pullback.fst p (yoneda.map ιV)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip hopenV
   have hfstsurj : Function.Surjective
-      (pointsMap B S hS (pullback p (yoneda.map ιV)) (pullback.fst p (yoneda.map ιV))) := by
+      (pointsMap B S hS (Limits.pullback p (yoneda.map ιV)) (pullback.fst p (yoneda.map ιV))) := by
     have hpre := preimage_image_pointsMap_of_isPullback B S hS sq.flip (Set.univ)
     rw [Set.image_univ, Set.preimage_univ, Set.image_univ] at hpre
     intro z
@@ -145,10 +147,10 @@ private theorem range_pointsMap_yoneda_map_openObjHom {T : BigFppfOver B S hS}
   ext y
   constructor
   · rintro ⟨a, rfl⟩
-    rw [Set.mem_preimage, pointsToScheme_pointsMap, ← Scheme.Opens.range_ι (U := O)]
+    rw [Set.mem_preimage, pointsToScheme_pointsMap, ← AlgebraicGeometry.Scheme.Opens.range_ι (U := O)]
     exact Set.mem_range_self _
   · intro hy
-    rw [Set.mem_preimage, ← Scheme.Opens.range_ι (U := O)] at hy
+    rw [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Opens.range_ι (U := O)] at hy
     obtain ⟨w, hw⟩ := hy
     let a : points B S hS (yoneda.obj (Stacks.SeparationLocal.openObj B S hS T O.ι)) :=
       (schemePointsHomeomorph B S hS (Stacks.SeparationLocal.openObj B S hS T O.ι)).symm w
@@ -164,7 +166,7 @@ private theorem range_pointsMap_yoneda_map_openObjHom {T : BigFppfOver B S hS}
 site whose scheme is locally Noetherian, universally catenary and carries a dimension function
 is catenary. -/
 theorem isCatenary_of_dimensionFunction {T : BigFppfOver B S hS}
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (hcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj T))
     (δ : TopologicalSpace.DimensionFunction ((BigFppfOver.toScheme B S hS).obj T))
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
@@ -179,7 +181,7 @@ theorem isCatenary_of_dimensionFunction {T : BigFppfOver B S hS}
 object of the site whose scheme is locally Noetherian and universally catenary is catenary. -/
 @[stacks 0ED6]
 theorem isCatenary_of_isDecentSpace {T : BigFppfOver B S hS}
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (hcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj T))
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
@@ -194,8 +196,8 @@ theorem isCatenary_of_isDecentSpace {T : BigFppfOver B S hS}
   let ιV : V ⟶ T := Stacks.SeparationLocal.openObjHom B S hS T O.ι
   have hιVopen : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ιV) :=
     (inferInstance : AlgebraicGeometry.IsOpenImmersion O.ι)
-  have _hVnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    (inferInstance : IsLocallyNoetherian O.toScheme)
+  have _hVnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    (inferInstance : AlgebraicGeometry.IsLocallyNoetherian O.toScheme)
   have _hVlft : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map ιV) :=
     (inferInstance : AlgebraicGeometry.LocallyOfFiniteType O.ι)
@@ -242,3 +244,4 @@ theorem isCatenary_of_isDecentSpace {T : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

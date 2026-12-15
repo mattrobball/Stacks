@@ -19,6 +19,7 @@ argument used in the proof that the integral closure of a graded ring is graded.
 
 @[expose] public section
 
+namespace Stacks
 universe u_1 u_2
 variable {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S]
 variable (ℛ : ℕ → AddSubgroup R) (𝒮 : ℕ → AddSubgroup S)
@@ -698,3 +699,4 @@ theorem mqod_inner
     e₀ f'₀ ι₀ π₀ target h1 h2 h3 h4 h5 hf'tgt
   exact ⟨ULift.{u_2} (AddMonoidAlgebra Atil ℤ), ULift.{u_1} (AddMonoidAlgebra Btil ℤ),
     inferInstance, inferInstance, e, f', ι, π, hb⟩
+end Stacks

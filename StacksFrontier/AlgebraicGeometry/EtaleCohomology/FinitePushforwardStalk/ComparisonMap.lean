@@ -25,9 +25,10 @@ the stalks over the lifts: its components, its values on germs, its naturality i
 the product decomposition of the stalk assuming the comparison map is bijective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -425,3 +426,4 @@ end Lifts
 end AlgebraicGeometry
 
 end
+end Stacks

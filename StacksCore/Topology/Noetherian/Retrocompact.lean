@@ -20,6 +20,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 04ZA "(1)" TopologicalSpace.NoetherianSpace.compactSpace
 add_to_ega "0 2.2.4" "first assertion" TopologicalSpace.NoetherianSpace.compactSpace
 
@@ -29,3 +30,4 @@ its intersection with any quasi-compact open is quasi-compact. -/
 theorem noetherianSpace_isRetrocompact (X : Type*) [TopologicalSpace X]
     [TopologicalSpace.NoetherianSpace X] (E : Set X) : IsRetrocompact E :=
   fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _
+end Stacks

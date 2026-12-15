@@ -73,6 +73,7 @@ arithmetic kernels are isolated as `homog_witness`, `cross_witness` and `add_pow
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum
 
 variable {σ : Type*} {S : Type*} [CommRing S] [SetLike σ S] [AddSubmonoidClass σ S]
@@ -262,3 +263,4 @@ theorem graded_silly
   obtain ⟨x, hxI, hxd, hxavoid⟩ :=
     graded_silly_finset 𝒜 p I hI Finset.univ (fun i _ => hp i) (fun i _ => hIp i)
   exact ⟨x, hxI, hxd, fun i => hxavoid i (Finset.mem_univ i)⟩
+end Stacks

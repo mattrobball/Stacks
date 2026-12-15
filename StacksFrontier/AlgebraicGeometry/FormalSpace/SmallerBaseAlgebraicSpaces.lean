@@ -53,15 +53,17 @@ the quasi-inverse (`AlgebraicGeometry.isAlgebraicSpace_smallerBasePresheafEquiva
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-! ### The attached presheaf -/
@@ -328,3 +330,4 @@ theorem exists_smallerBaseChart {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

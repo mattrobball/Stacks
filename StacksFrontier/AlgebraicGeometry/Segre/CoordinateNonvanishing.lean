@@ -55,14 +55,16 @@ are statements about this repository's `segreMorphism` and not about any tag eit
 * [Stacks Project, Tag 01WD](https://stacks.math.columbia.edu/tag/01WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits TopologicalSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory Opposite Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
 namespace AlgebraicGeometry.Segre
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -74,7 +76,7 @@ theorem exists_mem_basicOpen_coordinate (n : ℕ)
       x ∈ ProjectiveSpectrum.basicOpen (coordinateGrading.{u} n) g := by
   have h := Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top (ULift.{u} ℤ) n
   have hx : x ∈ (⨆ i : Fin (n + 1),
-      Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i)) := by
+      AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i)) := by
     rw [h]; trivial
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   exact ⟨MvPolynomial.X i, Stacks.ProjectiveChart.X_mem_degree_one _ i, hi⟩
@@ -87,7 +89,7 @@ theorem nonvanishingOpen_coordinateSection_eq_basicOpen (n : ℕ) (i : Fin (n + 
     Stacks.SheafOfModules.nonvanishingOpen
         (X := (projectiveSpaceAtUniverse.{u} n).toRingedSpace)
         (projectiveSpaceAtUniverseTwistingSheaf.{u} n 1) (coordinateSection.{u} n i)
-      = Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i) := by
+      = AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i) := by
   have hinv : Stacks.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (coordinateGrading.{u} n)).presheaf
       (structureSheafRing
@@ -105,8 +107,8 @@ theorem nonvanishingOpen_segreSection_eq_inf_basicOpen (n m : ℕ) (i : Fin (n +
     (j : Fin (m + 1)) :
     Stacks.SheafOfModules.nonvanishingOpen (X := (segreProduct.{u} n m).toRingedSpace)
         (segreModule.{u} n m) (segreSection.{u} n m i j)
-      = (segreFst.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i))
-        ⊓ (segreSnd.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} m)
+      = (segreFst.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i))
+        ⊓ (segreSnd.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} m)
             (MvPolynomial.X j)) := by
   rw [nonvanishingOpen_segreSection.{u} n m i j,
     nonvanishingOpen_coordinateSection_eq_basicOpen.{u} n i,
@@ -119,9 +121,9 @@ theorem nonvanishingChart_segreSections_eq_inf_basicOpen (n m : ℕ)
     (k : Fin (n * m + n + m + 1)) :
     Stacks.ProjectiveSpaceSections.nonvanishingChart (segreModule.{u} n m)
         (segreSections.{u} n m k)
-      = (segreFst.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} n)
+      = (segreFst.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} n)
             (MvPolynomial.X (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).1))
-        ⊓ (segreSnd.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} m)
+        ⊓ (segreSnd.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} m)
             (MvPolynomial.X (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).2)) :=
   nonvanishingOpen_segreSection_eq_inf_basicOpen.{u} n m _ _
 
@@ -131,9 +133,9 @@ theorem segreMorphism_preimage_standardOpen_eq_inf_basicOpen (n m : ℕ)
     (k : Fin (n * m + n + m + 1)) :
     segreMorphism.{u} n m ⁻¹ᵁ
         Stacks.ProjectiveSpaceSections.standardOpen.{u} (n * m + n + m) k
-      = (segreFst.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} n)
+      = (segreFst.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} n)
             (MvPolynomial.X (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).1))
-        ⊓ (segreSnd.{u} n m ⁻¹ᵁ Proj.basicOpen (coordinateGrading.{u} m)
+        ⊓ (segreSnd.{u} n m ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordinateGrading.{u} m)
             (MvPolynomial.X (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).2)) := by
   rw [segreMorphism_preimage_standardOpen.{u} n m k,
     ← nonvanishingOpen_segreSection.{u} n m]
@@ -142,3 +144,4 @@ theorem segreMorphism_preimage_standardOpen_eq_inf_basicOpen (n m : ℕ)
 end AlgebraicGeometry.Segre
 
 end
+end Stacks

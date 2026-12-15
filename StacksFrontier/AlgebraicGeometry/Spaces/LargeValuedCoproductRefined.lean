@@ -17,15 +17,17 @@ statement was strengthened keeps its original statement there; its strengthened 
 under a primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descent of a coproduct cofan to the value universe of the site -/
 
@@ -138,3 +140,4 @@ theorem exists_shrink_isColimit_cofan {I : Type v} [Small.{u} I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

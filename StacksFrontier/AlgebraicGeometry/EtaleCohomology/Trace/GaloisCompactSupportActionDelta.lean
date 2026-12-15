@@ -48,8 +48,8 @@ section Twist
 
 attribute [local instance high] etaleModules_hasSheafify
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ] (σ : kbar ≃ₐ[k] kbar)
 
 /-- **The Galois twist of `j_{C!}(F|_{X_k̄})`**: the linearization along `s̃_σ` of the pullback of
@@ -104,7 +104,7 @@ theorem geometricSmoothModelGaloisTwistApp_naturality {F F' : EtaleModules.{u, 0
 
 section Derived
 
-attribute [local instance] HasDerivedCategory.standard Functor.commShiftRightDerivedFunctorPlus
+attribute [local instance] HasDerivedCategory.standard DerivedIndexing.commShiftRightDerivedFunctorPlus
 
 /-- Enough injectives for sheaves of `Λ`-modules at coefficient universe `0`, pinned. -/
 local instance (priority := 3000) etaleModulesEnoughInjectivesGaloisDelta (Λ : Type) [Ring Λ]
@@ -425,65 +425,65 @@ open Stacks.GroupCohomology Stacks.EtaleCohomology
 
 attribute [local instance high] etaleModules_hasSheafify
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
-  (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
+  (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
+  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (σ : kbar ≃ₐ[k] kbar)
 
 /-- **The Galois twist of `ρ ↦ j_{C!}(ℱ_ρ|_{X_k̄})`**
 (`Stacks.EtaleCohomology.geometricSmoothModelGaloisTwistApp` at `ℱ_ρ`), natural in `ρ`. -/
-def compactSupportRepresentationGaloisTwist :
-    compactSupportRepresentationSheaf B X x Λ f j kbar ⟶
-      compactSupportRepresentationSheaf B X x Λ f j kbar ⋙
+def _root_.Stacks.AlgebraicGeometry.compactSupportRepresentationGaloisTwist :
+    Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar ⟶
+      Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar ⋙
         etaleModuleDirectImage.{u, 0} Λ (geometricSmoothModelGaloisAut f j kbar σ) where
-  app ρ := geometricSmoothModelGaloisTwistApp f j kbar Λ σ ((representationSheaf B X x Λ).obj ρ)
+  app ρ := geometricSmoothModelGaloisTwistApp f j kbar Λ σ ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj ρ)
   naturality _ _ v := geometricSmoothModelGaloisTwistApp_naturality f j kbar Λ σ
-    ((representationSheaf B X x Λ).map v)
+    ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map v)
 
 section Action
 
-attribute [local instance] HasDerivedCategory.standard Functor.commShiftRightDerivedFunctorPlus
+attribute [local instance] HasDerivedCategory.standard Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 
 /-- Enough injectives for sheaves of `Λ`-modules at coefficient universe `0`, pinned. -/
-local instance (priority := 3000) etaleModulesEnoughInjectivesGaloisDeltaRep (Λ : Type) [Ring Λ]
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModulesEnoughInjectivesGaloisDeltaRep (Λ : Type) [Ring Λ]
     (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 /-- **The action of `σ ∈ Aut_k(k̄)` on `ρ ↦ H^q(C, j_{C!}(ℱ_ρ|_{X_k̄})) = H^q_c(X_k̄, ℱ_ρ)` as an
 endomorphism of cohomological δ-functors**: it commutes with the connecting morphisms. -/
-def compactSupportRepresentationCohomologyGalois :
-    compactSupportRepresentationCohomology B X x Λ f j kbar ⟶
-      compactSupportRepresentationCohomology B X x Λ f j kbar :=
-  have := preservesFiniteLimits_compactSupportRepresentationSheaf B X x Λ f j kbar
-  have := preservesFiniteColimits_compactSupportRepresentationSheaf B X x Λ f j kbar
+def _root_.Stacks.AlgebraicGeometry.compactSupportRepresentationCohomologyGalois :
+    Stacks.AlgebraicGeometry.compactSupportRepresentationCohomology B X x Λ f j kbar ⟶
+      Stacks.AlgebraicGeometry.compactSupportRepresentationCohomology B X x Λ f j kbar :=
+  have := Stacks.AlgebraicGeometry.preservesFiniteLimits_compactSupportRepresentationSheaf B X x Λ f j kbar
+  have := Stacks.AlgebraicGeometry.preservesFiniteColimits_compactSupportRepresentationSheaf B X x Λ f j kbar
   Stacks.DerivedIndexing.twistDeltaHom
     (etaleModuleDirectImage.{u, 0} Λ (geometricSmoothModelGaloisAut f j kbar σ))
     (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
     (geometricSmoothModelGaloisDerivedComparison f j kbar Λ σ)
-    (compactSupportRepresentationSheaf B X x Λ f j kbar)
-    (compactSupportRepresentationGaloisTwist B X x Λ f j kbar σ)
+    (Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar)
+    (Stacks.AlgebraicGeometry.compactSupportRepresentationGaloisTwist B X x Λ f j kbar σ)
 
 /-- **In degree `q` the action of `σ` is the pullback action of `s̃_σ` on the smooth model**,
 read through the two indexings of the right derived functors. -/
-theorem compactSupportRepresentationCohomologyGalois_app_app (q : ℕ)
-    (ρ : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    ((compactSupportRepresentationCohomologyGalois B X x Λ f j kbar σ).app q).app ρ =
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportRepresentationCohomologyGalois_app_app (q : ℕ)
+    (ρ : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
+    ((Stacks.AlgebraicGeometry.compactSupportRepresentationCohomologyGalois B X x Λ f j kbar σ).app q).app ρ =
       (Stacks.DerivedIndexing.rightDerivedIso
           (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb) q).hom.app
-          ((compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) ≫
-        geometricSmoothModelGaloisAction f j kbar Λ σ ((representationSheaf B X x Λ).obj ρ) q ≫
+          ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) ≫
+        geometricSmoothModelGaloisAction f j kbar Λ σ ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj ρ) q ≫
         (Stacks.DerivedIndexing.rightDerivedIso
           (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb) q).inv.app
-          ((compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) :=
+          ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) :=
   congrArg (fun z ↦ (Stacks.DerivedIndexing.rightDerivedIso
       (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb) q).hom.app
-        ((compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) ≫ z ≫
+        ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ) ≫ z ≫
       (Stacks.DerivedIndexing.rightDerivedIso
         (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb) q).inv.app
-        ((compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ))
+        ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).obj ρ))
     (homologyFunctor_map_derivedPairMap_geometricSmoothModelGaloisTwistApp f j kbar Λ σ
-      ((representationSheaf B X x Λ).obj ρ) q)
+      ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj ρ) q)
 
 end Action
 

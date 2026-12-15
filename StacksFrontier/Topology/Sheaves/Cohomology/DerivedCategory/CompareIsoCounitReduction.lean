@@ -92,7 +92,7 @@ Tags covered: none.  Everything here is a step of a proof, not a clause of a tag
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -237,7 +237,7 @@ theorem star_eq {O : Opens X.carrier} (K : OpenDerivedCategory X O) {T W : Opens
     ((jStar T (underlyingRingSheaf X)).mapDerivedCategory.map
           ((derivedCompToId (jStar W (underlyingRingSheaf X))
               (jShriek W (underlyingRingSheaf X))
-              (jShriekAdjunction W (underlyingRingSheaf X)).counit).app
+              (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit).app
             ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)) ≫
         (mapDerivedCategoryCompIso (jShriek O (underlyingRingSheaf X))
           (jStar T (underlyingRingSheaf X))).hom.app K ≫
@@ -254,7 +254,7 @@ theorem star_eq {O : Opens X.carrier} (K : OpenDerivedCategory X O) {T W : Opens
   have hcoh := NatTrans.congr_app (compIso_comp_coherence
       (jShriek O (underlyingRingSheaf X)) (jStar W (underlyingRingSheaf X))
       (jShriek W (underlyingRingSheaf X)) (jStar T (underlyingRingSheaf X))
-      (jShriekAdjunction W (underlyingRingSheaf X)).counit
+      (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit
       (asIso (openModuleRestrictionComparison X T W O hTW hWO) :
         openModuleRestriction X W O hWO ⋙ openModuleRestriction X T W hTW ≅
           openModuleRestriction X T O (hTW.trans hWO)) rfl) K
@@ -302,10 +302,10 @@ def SliceCounitCoherence (X : RingedSpace.{u, u}) {T W : Opens X.carrier} (hTW :
           (jStar T (underlyingRingSheaf X)).mapDerivedCategory.map
               ((derivedCompToId (jStar W (underlyingRingSheaf X))
                   (jShriek W (underlyingRingSheaf X))
-                  (jShriekAdjunction W (underlyingRingSheaf X)).counit).app Y) ≫
+                  (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit).app Y) ≫
             (sliceCompJStarIso T).inv.app Y ≫
               (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.map
-                ((RingedSite.overMapDerivedCategoryRestrictIso
+                ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
                   (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).inv.app Y)
 
 /-- The transport identifying the two spellings of restriction from `O` to `U` is the one
@@ -734,12 +734,12 @@ variable {Z : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology Z) RingCat.{u})
 exhibits the restriction of the counit as a right inverse of the unit at a restricted module,
 exhibits it as a left inverse too. -/
 theorem map_counit_comp_unit (U : Opens Z) (A : SheafOfModules.{u} O) :
-    (jStar U O).map ((jShriekAdjunction U O).counit.app A) ≫
-        (jShriekAdjunction U O).unit.app ((jStar U O).obj A) =
+    (jStar U O).map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app A) ≫
+        (ExtensionByZeroModules.jShriekAdjunction U O).unit.app ((jStar U O).obj A) =
       𝟙 ((jStar U O ⋙ jShriek U O ⋙ jStar U O).obj A) := by
   have := isIso_jShriekAdjunction_unit U O
   rw [← IsIso.inv_eq_of_hom_inv_id
-    ((jShriekAdjunction U O).right_triangle_components (Y := A))]
+    ((ExtensionByZeroModules.jShriekAdjunction U O).right_triangle_components (Y := A))]
   exact IsIso.inv_hom_id _
 
 /-- The two spellings of the restriction of a module to `U`, carried under extension by zero and
@@ -766,7 +766,7 @@ right-triangle identity. -/
 theorem sliceExtendOverIso_hom_app_over (U : Opens Z) (A : SheafOfModules.{u} O) :
     (sliceExtendOverIso O U).hom.app ((SheafOfModules.overFunctor.{u} O U).obj A) =
       eqToHom (overFunctor_jShriek_obj_eq O U A) ≫
-        (SheafOfModules.overFunctor.{u} O U).map ((jShriekAdjunction U O).counit.app A) := by
+        (SheafOfModules.overFunctor.{u} O U).map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app A) := by
   have := sliceToSubspace_faithful O U
   refine (sliceToSubspace O U).map_injective ?_
   rw [sliceToSubspace_map_sliceExtendOverIso_hom_app]
@@ -775,9 +775,9 @@ theorem sliceExtendOverIso_hom_app_over (U : Opens Z) (A : SheafOfModules.{u} O)
     Functor.map_comp, eqToHom_map]
   rw [← Functor.comp_map (SheafOfModules.overFunctor.{u} O U) (sliceToSubspace O U),
     Functor.congr_hom (overFunctor_comp_sliceToSubspace O U)
-      ((jShriekAdjunction U O).counit.app A), NatIso.isIso_inv_app, IsIso.comp_inv_eq]
+      ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app A), NatIso.isIso_inv_app, IsIso.comp_inv_eq]
   simp only [Category.assoc]
-  have hnat := (jShriekAdjunction U O).unit.naturality
+  have hnat := (ExtensionByZeroModules.jShriekAdjunction U O).unit.naturality
       (eqToHom (Functor.congr_obj (overFunctor_comp_sliceToSubspace O U) A).symm)
   simp only [Functor.id_map, eqToHom_map, Functor.comp_obj] at hnat
   rw [hnat, ← Category.assoc ((jStar U O).map _), map_counit_comp_unit]
@@ -829,7 +829,7 @@ theorem whiskerLeft_sliceRestrictOverIso {T W : Opens X.carrier} (hTW : T ≤ W)
         Functor.whiskerLeft (SheafOfModules.overFunctor.{u} (underlyingRingSheaf X) W)
           (eqToIso (slice_comp_jShriek_jStar_eq (underlyingRingSheaf X) hTW).symm ≪≫
             sliceRestrictOverIso (underlyingRingSheaf X) hTW).hom =
-      Functor.whiskerRight (jShriekAdjunction W (underlyingRingSheaf X)).counit
+      Functor.whiskerRight (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit
           (jStar T (underlyingRingSheaf X)) ≫
         (eqToIso (overFunctor_comp_sliceToSubspace (underlyingRingSheaf X) T)).inv ≫
           Functor.whiskerRight
@@ -843,7 +843,7 @@ theorem whiskerLeft_sliceRestrictOverIso {T W : Opens X.carrier} (hTW : T ≤ W)
             ((SheafOfModules.overFunctor.{u} (underlyingRingSheaf X) W).obj N)).symm.trans
           (slice_jShriek_jStar_source_eq (T := T) (W := W) N)) ≫
         (jStar T (underlyingRingSheaf X)).map
-            ((jShriekAdjunction W (underlyingRingSheaf X)).counit.app N) ≫
+            ((ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit.app N) ≫
           eqToHom (jStar_obj_eq_overMap_obj hTW N) := by
     rw [sliceRestrictOverIso_hom_app, sliceExtendOverIso_hom_app_over, Functor.map_comp,
       eqToHom_map, overMap_sliceToSubspace_map_overFunctor_map]
@@ -903,7 +903,7 @@ def sliceCounitRight (X : RingedSpace.{u, u}) {T W : Opens X.carrier} (hTW : T �
           (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory) :=
   Functor.whiskerRight
       (derivedCompToId (jStar W (underlyingRingSheaf X)) (jShriek W (underlyingRingSheaf X))
-        (jShriekAdjunction W (underlyingRingSheaf X)).counit)
+        (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit)
       (jStar T (underlyingRingSheaf X)).mapDerivedCategory ≫
     (mapDerivedCategoryCompIso (SheafOfModules.overFunctor.{u} (underlyingRingSheaf X) T)
           (sliceToSubspace (underlyingRingSheaf X) T) ≪≫
@@ -943,10 +943,10 @@ theorem sliceCounitRight_app (X : RingedSpace.{u, u}) {T W : Opens X.carrier} (h
       (jStar T (underlyingRingSheaf X)).mapDerivedCategory.map
             ((derivedCompToId (jStar W (underlyingRingSheaf X))
                 (jShriek W (underlyingRingSheaf X))
-                (jShriekAdjunction W (underlyingRingSheaf X)).counit).app Y) ≫
+                (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit).app Y) ≫
           (sliceCompJStarIso T).inv.app Y ≫
             (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.map
-              ((RingedSite.overMapDerivedCategoryRestrictIso
+              ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
                 (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).inv.app Y) :=
   rfl
 
@@ -967,8 +967,8 @@ theorem sliceCounitLeft_eq_sliceCounitRight (X : RingedSpace.{u, u}) {T W : Open
     (eqToIso (slice_comp_jShriek_jStar_eq (underlyingRingSheaf X) hTW).symm ≪≫
       sliceRestrictOverIso (underlyingRingSheaf X) hTW)
     (SheafOfModules.overFunctorMap.{u} (underlyingRingSheaf X) hTW.hom)
-    (jShriekAdjunction W (underlyingRingSheaf X)).counit
-    (Functor.whiskerRight (jShriekAdjunction W (underlyingRingSheaf X)).counit
+    (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit
+    (Functor.whiskerRight (ExtensionByZeroModules.jShriekAdjunction W (underlyingRingSheaf X)).counit
       (jStar T (underlyingRingSheaf X))) rfl
     (whiskerLeft_sliceRestrictOverIso hTW)
 
@@ -1004,7 +1004,7 @@ theorem restrictHomBelow_eq_restrictDerivedHom (S : LocallyGiven X) {O : Opens X
     (K L : OpenDerivedCategory X O) {T W : Opens X.carrier} (hTW : T ≤ W) (hWO : W ≤ O)
     (phi : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L) :
     homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO phi) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
         (homEquivSlice S K L hWO phi) :=

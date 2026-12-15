@@ -30,18 +30,20 @@ does not use infinitude.
 * [Stacks Project, Tag 077T](https://stacks.math.columbia.edu/tag/077T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.ObjectProperty Stacks.Groupoids
 open Stacks.Groupoids.GroupoidScheme
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Over a fixed module on the object scheme, the quasi-coherent modules with descent data whose
 underlying module is isomorphic to it form an essentially small class. -/
-private theorem essentiallySmall_fiber {S : Scheme.{u}}
+private theorem essentiallySmall_fiber {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (Y : G.objects.left.Modules) :
     ObjectProperty.EssentiallySmall.{u}
       (fun M : QuasicoherentModule G =>
@@ -49,10 +51,10 @@ private theorem essentiallySmall_fiber {S : Scheme.{u}}
   classical
   let C := QuasicoherentModule G
   let αAt := fun (M : C) (e : M.module ≅ Y) =>
-    (Scheme.Modules.pullback G.target.left).map e.inv ≫ M.alpha ≫
-      (Scheme.Modules.pullback G.source.left).map e.hom
-  let A := {a : (Scheme.Modules.pullback G.target.left).obj Y ⟶
-        (Scheme.Modules.pullback G.source.left).obj Y //
+    (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map e.inv ≫ M.alpha ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map e.hom
+  let A := {a : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj Y ⟶
+        (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj Y //
       ∃ (M : C) (e : M.module ≅ Y), αAt M e = a}
   refine ⟨ObjectProperty.ofObj (fun a : A => Classical.choose a.property), inferInstance, ?_⟩
   rintro M ⟨e⟩
@@ -62,11 +64,11 @@ private theorem essentiallySmall_fiber {S : Scheme.{u}}
   change αAt M₀ e₀ = αAt M e at hα
   have compat (N N' : C) (d : N.module ≅ Y) (d' : N'.module ≅ Y)
       (h : αAt N' d' = αAt N d) :
-      N.alpha ≫ (Scheme.Modules.pullback G.source.left).map (d.hom ≫ d'.inv) =
-        (Scheme.Modules.pullback G.target.left).map (d.hom ≫ d'.inv) ≫ N'.alpha := by
+      N.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (d.hom ≫ d'.inv) =
+        (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (d.hom ≫ d'.inv) ≫ N'.alpha := by
     simpa [αAt, Functor.map_comp, Category.assoc] using
-      (congrArg (fun z => (Scheme.Modules.pullback G.target.left).map d.hom ≫ z ≫
-        (Scheme.Modules.pullback G.source.left).map d'.inv) h).symm
+      (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map d.hom ≫ z ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map d'.inv) h).symm
   let f : M.module ≅ M₀.module := e.trans e₀.symm
   let i : M ≅ M₀ :=
     { hom := ⟨f.hom, compat M M₀ e e₀ hα⟩
@@ -84,17 +86,17 @@ private theorem essentiallySmall_fiber {S : Scheme.{u}}
 /-- The `κ`-generated quasi-coherent modules on a groupoid scheme have only a set of
 isomorphism classes. -/
 @[stacks 077T]
-theorem essentiallySmall_isCardinalGenerated {S : Scheme.{u}}
+theorem essentiallySmall_isCardinalGenerated {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (κ : Cardinal.{u}) :
     ObjectProperty.EssentiallySmall.{u}
       (fun M : QuasicoherentModule G ↦
-        Stacks.AlgebraicGeometry.CardinalGeneration.IsCardinalGenerated M.module κ) := by
+        SheafOfModules.IsCardinalGenerated M.module κ) := by
   classical
   let F := QuasicoherentModule.forget G
   let P : ObjectProperty (QuasicoherentModule G) :=
-    fun M => Stacks.AlgebraicGeometry.CardinalGeneration.IsCardinalGenerated M.module κ
+    fun M => SheafOfModules.IsCardinalGenerated M.module κ
   let Q : ObjectProperty G.objects.left.Modules :=
-    fun M => Stacks.AlgebraicGeometry.CardinalGeneration.IsCardinalGenerated M κ
+    fun M => SheafOfModules.IsCardinalGenerated M κ
   let _ : ObjectProperty.EssentiallySmall.{u} Q :=
     AlgebraicGeometry.CardinalGenerated.essentiallySmall_isCardinalGenerated
       (X := G.objects.left.toRingedSpace) κ
@@ -112,3 +114,4 @@ theorem essentiallySmall_isCardinalGenerated {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,11 +44,13 @@ of curves is algebraic, so the statement has no hypothesis beyond the site `B` c
 * [Stacks Project, Tag 0D55](https://stacks.math.columbia.edu/tag/0D55)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -74,3 +76,4 @@ theorem isSmoothOverIntegers_isSmoothFamily :
 end AlgebraicGeometry
 
 end
+end Stacks

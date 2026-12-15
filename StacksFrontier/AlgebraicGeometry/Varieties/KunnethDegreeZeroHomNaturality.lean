@@ -18,19 +18,21 @@ public import StacksFrontier.AlgebraicGeometry.Varieties.KunnethDegreeZeroHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.AlgebraicGeometry.ProperSupportCoherent
 
-variable (k : Type u) [Field k] (X : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **[Stacks, Tag 08DK], additively, is natural in the target.** -/
 theorem degreeZeroSectionsHomAddEquiv_naturality_target (N : DerivedCategory X.left.Modules)
@@ -38,13 +40,13 @@ theorem degreeZeroSectionsHomAddEquiv_naturality_target (N : DerivedCategory X.l
     (x : degreeZeroSectionsField k X.hom (derivedSheafHomObj k X N N')) :
     degreeZeroSectionsHomAddEquiv k X N N''
         (((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+            (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase X.hom.toLRSHom.toShHom).map ((sheafHomOutOf k X N).map χ))).hom x) =
       degreeZeroSectionsHomAddEquiv k X N N' x ≫ χ := by
   set y := (homologyZeroGlobalSectionsOverIso k X (derivedSheafHomObj k X N N')).inv.hom x
   have hy : (homologyZeroGlobalSectionsOverIso k X (derivedSheafHomObj k X N N'')).inv.hom
       (((DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
           ((sectionsOverBase X.hom.toLRSHom.toShHom).map ((sheafHomOutOf k X N).map χ))).hom x) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
         ((derivedGlobalSectionsOver X.hom).map ((sheafHomOutOf k X N).map χ))).hom y :=
@@ -82,7 +84,7 @@ theorem homLinearEquivDegreeZeroSections_eq_map {N N' : DerivedCategory X.left.M
     (φ : N ⟶ N') :
     homLinearEquivDegreeZeroSections k X N N' φ =
       ((DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).map
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).map
         ((sectionsOverBase X.hom.toLRSHom.toShHom).map ((sheafHomOutOf k X N).map φ))).hom
         (homLinearEquivDegreeZeroSections k X N N (𝟙 N)) := by
   have h := homLinearEquivDegreeZeroSections_comp k X N N N' (𝟙 N) φ
@@ -90,3 +92,4 @@ theorem homLinearEquivDegreeZeroSections_eq_map {N N' : DerivedCategory X.left.M
   exact h
 
 end AlgebraicGeometry
+end Stacks

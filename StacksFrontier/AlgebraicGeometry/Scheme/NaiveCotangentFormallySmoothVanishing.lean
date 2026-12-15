@@ -117,7 +117,7 @@ converse's file assembles that bijection with the flatness of `𝒪_{X,x}` over 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 
 universe u
 
@@ -148,7 +148,7 @@ theorem formallySmooth_stalk_inverseImageStructureMap (hf : FormallySmoothScheme
   exact RingHom.FormallySmooth.comp
     (RingHom.FormallySmooth.of_bijective (ConcreteCategory.bijective_of_isIso
       (Stacks.SheafifyStalk.stalkInverseImageStructureSheafIso f x).hom))
-    (Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hf x)
+    (AlgebraicGeometry.Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hf x)
 
 /-- **For a formally smooth algebra the cotangent complex of the canonical presentation is
 injective.** If `A` is a formally smooth `R`-algebra, the `A`-linear map `I/I² ⟶ Ω` attached to
@@ -179,7 +179,7 @@ theorem injective_stalkFunctor_map_naiveCotangentComplex_d (hf : FormallySmoothS
     Function.Injective ((stalkFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X.toRingedSpace.carrier) X.toRingedSpace.sheaf) x).map
-      ((Scheme.naiveCotangentComplex f).d (-1) 0)) := by
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).d (-1) 0)) := by
   let A := inverseImageSheaf f.toLRSHom.toShHom
   let B := X.toRingedSpace.sheaf
   let a := inverseImageStructureMap f.toLRSHom.toShHom
@@ -201,7 +201,7 @@ Exactness is stalkwise ([Stacks, Tag 01AG]); the complex has no term in degree `
 exactness of a stalk complex in degree `-1` is injectivity of its one nonzero differential,
 which is `Stacks.Smooth.injective_stalkFunctor_map_naiveCotangentComplex_d`. -/
 theorem exactAt_negOne_naiveCotangentComplex_of_formallySmooth (hf : FormallySmoothScheme f) :
-    (Scheme.naiveCotangentComplex f).ExactAt (-1) := by
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f).ExactAt (-1) := by
   rw [AlgebraicGeometry.SheafOfModules.exactAt_iff_forall_stalk_exactAt]
   intro x
   rw [HomologicalComplex.exactAt_iff' _ (-2) (-1) 0 (by simp) (by simp)]
@@ -209,7 +209,7 @@ theorem exactAt_negOne_naiveCotangentComplex_of_formallySmooth (hf : FormallySmo
   · have := AlgebraicGeometry.SheafOfModules.stalkFunctor_additive
       (Stacks.SheafOfModules.Tensor.ringSheaf X.toRingedSpace.sheaf) x
     exact ((stalkFunctor _ x).map_isZero
-      (Scheme.naiveCotangentComplex_isZero_X f (-2) (by decide) (by decide))).eq_zero_of_src _
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f (-2) (by decide) (by decide))).eq_zero_of_src _
   · exact (ModuleCat.mono_iff_injective _).mpr
       (injective_stalkFunctor_map_naiveCotangentComplex_d f hf x)
 
@@ -226,7 +226,7 @@ hypothesis; the equivalence itself is
 and the `Scope` section of this file sets out how its converse half is proved. -/
 theorem isZero_homology_negOne_naiveCotangentComplex_of_formallySmooth
     (hf : FormallySmoothScheme f) :
-    IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) :=
+    IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) :=
   (exactAt_negOne_naiveCotangentComplex_of_formallySmooth f hf).isZero_homology
 
 /-- **`NL_{X/S}` is exact outside degree `0` for a formally smooth morphism.** For a formally
@@ -236,11 +236,11 @@ degree other than `0`.
 In degrees other than `-1` and `0` the complex has no term at all; in degree `-1` this is
 `Stacks.Smooth.exactAt_negOne_naiveCotangentComplex_of_formallySmooth`. -/
 theorem exactAt_naiveCotangentComplex_of_formallySmooth (hf : FormallySmoothScheme f) (n : ℤ)
-    (hn : n ≠ 0) : (Scheme.naiveCotangentComplex f).ExactAt n := by
+    (hn : n ≠ 0) : (AlgebraicGeometry.Scheme.naiveCotangentComplex f).ExactAt n := by
   by_cases hneg : n = -1
   · exact hneg ▸ exactAt_negOne_naiveCotangentComplex_of_formallySmooth f hf
   · exact HomologicalComplex.ExactAt.of_isZero
-      (Scheme.naiveCotangentComplex_isZero_X f n hneg hn)
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f n hneg hn)
 
 /-- **`NL_{X/S}` is concentrated in degree `0` for a formally smooth morphism.** For a formally
 smooth morphism of schemes `f : X ⟶ S` every cohomology sheaf of `NL_{X/S}` outside degree `0`
@@ -255,7 +255,7 @@ those of `Ω_{X/S}` placed in degree `0`.
 No morphism of complexes to `Ω_{X/S}` placed in degree `0` is constructed, and no object of
 `D(𝒪_X)` appears, so this is a statement about cohomology sheaves only. -/
 theorem isZero_homology_naiveCotangentComplex_of_formallySmooth (hf : FormallySmoothScheme f)
-    (n : ℤ) (hn : n ≠ 0) : IsZero ((Scheme.naiveCotangentComplex f).homology n) :=
+    (n : ℤ) (hn : n ≠ 0) : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology n) :=
   (exactAt_naiveCotangentComplex_of_formallySmooth f hf n hn).isZero_homology
 
 end Stacks.Smooth

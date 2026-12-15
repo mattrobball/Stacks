@@ -15,9 +15,11 @@ map `f : M →ₛₗ[σ] N` along a ring isomorphism `σ : R ≃+* R'` is biject
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-- **The exterior power of a semilinear bijection along a ring isomorphism is bijective.** -/
 theorem bijective_powMapₛₗ {R R' : Type*} [CommRing R] [CommRing R'] {M N : Type*}
@@ -49,3 +51,4 @@ theorem bijective_powMapₛₗ {R R' : Type*} [CommRing R] [CommRing R'] {M N : 
 end ExteriorAlgebra
 
 end
+end Stacks

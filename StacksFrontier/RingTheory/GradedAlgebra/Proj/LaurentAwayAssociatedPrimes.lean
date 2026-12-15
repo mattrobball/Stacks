@@ -64,7 +64,7 @@ import error under the module system and that namespace is being extended concur
 
 namespace Stacks.GradedLaurentAssociatedPrimes
 
-open HomogeneousLocalization Stacks.GradedLaurent Stacks.LaurentAssociatedPrimes TensorProduct
+open _root_.HomogeneousLocalization Stacks.GradedLaurent Stacks.LaurentAssociatedPrimes TensorProduct
 
 universe u v
 

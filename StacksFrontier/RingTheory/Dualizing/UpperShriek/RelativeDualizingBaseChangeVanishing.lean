@@ -60,9 +60,10 @@ fibres have dimension at most `d`.
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -70,7 +71,7 @@ universe u
 
 namespace StacksDraft.RelativelyPerfect
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The canonical map `B ⊗_A Hom_A(X, N) → Hom_B(B ⊗_A X, B ⊗_A N)` is natural in `X`. -/
 private lemma liftBaseChange_baseChangeHom_lcomp
@@ -357,7 +358,7 @@ theorem subsingleton_ext_baseChange_poly
     (p : PolynomialPresentation (algebraMap R A)) (d : ℕ)
     (hd : ∀ q : PrimeSpectrum A, Algebra.relativeDimensionAt R q.asIdeal ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : i < -(d : ℤ)) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (p.baseChange (R' := R')).Poly) 0).obj
         ((ModuleCat.restrictScalars (p.baseChange (R' := R')).toRingHom).obj
           (ModuleCat.of (TensorProduct R R' A) (ULift.{u} (TensorProduct R R' A)))))
@@ -754,3 +755,4 @@ theorem isZero_homology_totalDerivedExtensionScalars_upperShriekFunctor_of_lt
 end Dualizing
 
 end
+end Stacks

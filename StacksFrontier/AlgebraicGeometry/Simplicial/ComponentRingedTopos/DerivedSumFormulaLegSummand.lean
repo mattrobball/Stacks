@@ -114,9 +114,10 @@ No choice of exactness witnesses, and no type ascription on the conclusion, avoi
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u w
@@ -289,3 +290,4 @@ theorem biproduct_ι_moduleSumFormulaBiproduct_inv (hleg : S.ModuleSumFormulaLeg
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

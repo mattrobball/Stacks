@@ -69,11 +69,12 @@ the inverse image functors.
 * [Stacks Project, Tag 04W3](https://stacks.math.columbia.edu/tag/04W3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe w v u
 
@@ -130,10 +131,11 @@ theorem Functor.forget_map_conjGrpHom_eq_app {C D₁ D₂ : Type*} [Category.{w}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison `r^*M ≅ p^*(k^*M)` of Stacks 03LU at a factorization `p ≫ k = r`, in the
 spelling of the descent library, is the comparison `AlgebraicGeometry.Space.modulePullbackTriangle`
@@ -212,7 +214,7 @@ theorem associatedPresheaf_forget_map_apply {X : AlgebraicSpaces B S hS}
         (pullbackComparison B S hS (A := X) m.left Z.hom Z'.hom (Over.w m) F).inv := by
   rw [pullbackComparison_eq_modulePullbackTriangle_app,
     pullbackComparison_eq_modulePullbackTriangle_app]
-  exact Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS (Over.w m))
+  exact CategoryTheory.Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS (Over.w m))
     (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) F α
 
 /-- `AlgebraicGeometry.Space.associatedPresheaf_forget_map_apply` for a morphism out of
@@ -233,7 +235,7 @@ theorem associatedPresheaf_forget_map_apply_of_eq {X : AlgebraicSpaces B S hS}
   subst hp
   rw [pullbackComparison_eq_modulePullbackTriangle_app,
     pullbackComparison_eq_modulePullbackTriangle_app]
-  exact Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS hr)
+  exact CategoryTheory.Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS hr)
     (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) F α
 
 /-- The conjugation identity behind
@@ -262,10 +264,10 @@ theorem modulePullback_conj_eq_of_conj_eq {P Ai Aj Y₀ X : AlgebraicSpaces B S 
           ((pullbackComparison B S hS fj q kj hj) F).hom) ≫
       ((pullbackComparison B S hS p₂ kj r hrj) F ≪≫
       (modulePullback B S hS p₂).mapIso ((pullbackComparison B S hS fj q kj hj) F)).inv :=
-   ((Iso.trans_mapIso_conj (modulePullback B S hS p₁) ((pullbackComparison B S hS p₁ ki r hri) O)
+   ((CategoryTheory.Iso.trans_mapIso_conj (modulePullback B S hS p₁) ((pullbackComparison B S hS p₁ ki r hri) O)
         ((pullbackComparison B S hS p₁ ki r hri) F) ((pullbackComparison B S hS fi q ki hi) O)
         ((pullbackComparison B S hS fi q ki hi) F) xi).trans
-      (hc.trans (Iso.trans_mapIso_conj (modulePullback B S hS p₂)
+      (hc.trans (CategoryTheory.Iso.trans_mapIso_conj (modulePullback B S hS p₂)
         ((pullbackComparison B S hS p₂ kj r hrj) O) ((pullbackComparison B S hS p₂ kj r hrj) F)
         ((pullbackComparison B S hS fj q kj hj) O) ((pullbackComparison B S hS fj q kj hj) F)
         xj).symm))
@@ -295,7 +297,7 @@ theorem descent_square_of_conj_eq {P Ai Aj Y₀ X : AlgebraicSpaces B S hS} (p�
           ((modulePullback B S hS q).obj O)).hom ≫
         (modulePullback B S hS p₂).map (((pullbackComparison B S hS fj q kj hj) O).inv ≫ xj ≫
           ((pullbackComparison B S hS fj q kj hj) F).hom) :=
-  comp_hom_eq_hom_comp_of_conj
+  CategoryTheory.comp_hom_eq_hom_comp_of_conj
     ((pullbackComparison B S hS p₁ ki r hri) O ≪≫
       (modulePullback B S hS p₁).mapIso ((pullbackComparison B S hS fi q ki hi) O))
     ((pullbackComparison B S hS p₁ ki r hri) F ≪≫
@@ -317,7 +319,7 @@ their pairwise isomorphisms, as a morphism of descent data. -/
 def descentDatumHomOfFamily {Y₀ : AlgebraicSpaces B S hS} {I : Type v}
     (A : I → AlgebraicSpaces B S hS) (f : ∀ i,
         A i ⟶ Y₀) (M N : Modules.{u, u} B S hS Y₀.obj Y₀.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (β : ∀ i, (canonicalDescentDatum' B S hS A f M hM).F i ⟶
       (canonicalDescentDatum' B S hS A f N hN).F i)
     (hβ : ∀ i j, (modulePullback B S hS (pairFst B S hS A f i j)).map (β i) ≫
@@ -335,7 +337,7 @@ exactly one morphism `M ⟶ N`. -/
 theorem existsUnique_hom_of_isFpqcCovering {Y₀ : AlgebraicSpaces B S hS} {I : Type v}
     (A : I → AlgebraicSpaces B S hS) (f : ∀ i, A i ⟶ Y₀)
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom) (M N : Modules.{u, u} B S hS Y₀.obj Y₀.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (β : ∀ i, (modulePullback B S hS (f i)).obj M ⟶ (modulePullback B S hS (f i)).obj N)
     (hβ : ∀ i j, (modulePullback B S hS (pairFst B S hS A f i j)).map (β i) ≫
         (canonicalComparison (pairFst B S hS A f i j) (pairSnd B S hS A f i j) (f i) (f j)
@@ -382,8 +384,8 @@ quasi-coherent `𝒪_X`-modules.  A family `x i : (k i)^*O ⟶ (k i)^*F` whose r
 theorem existsUnique_of_restrictions_eq {Y₀ : AlgebraicSpaces B S hS}
     (A : I → AlgebraicSpaces B S hS) (f : ∀ i, A i ⟶ Y₀) (q : Y₀ ⟶ X) (k : ∀ i, A i ⟶ X)
     (hk : ∀ i, f i ≫ q = k i) (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
-    (O F : Modules.{u, u} B S hS X.obj X.property) (hO : O.IsQuasicoherentOnSite)
-    (hF : F.IsQuasicoherentOnSite)
+    (O F : Modules.{u, u} B S hS X.obj X.property) (hO : (SheafOfModules.IsQuasicoherentOnSite O))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (x : ∀ i, (modulePullback B S hS (k i)).obj O ⟶ (modulePullback B S hS (k i)).obj F)
     (hx : ∀ i j,
       (pullbackComparison B S hS (A := X) (pairFst B S hS A f i j) (k i)
@@ -410,8 +412,8 @@ theorem existsUnique_of_restrictions_eq {Y₀ : AlgebraicSpaces B S hS}
     (fun i j ↦ descent_square_of_conj_eq B S hS (X := X) _ _ (f i) (f j) q (k i) (k j)
       (pairFst B S hS A f i j ≫ k i) (pair_condition B S hS A f i j) (hk i) (hk j) rfl
       (pairSnd_comp_eq_pairFst_comp B S hS A f q k hk i j) O F (x i) (x j) (hx i j))
-  exact ⟨t, fun i ↦ (Iso.hom_comp_comp_inv_eq_iff _ _ _ _).2 (ht i),
-    fun t' ht' ↦ hu t' fun i ↦ (Iso.hom_comp_comp_inv_eq_iff _ _ _ _).1 (ht' i)⟩
+  exact ⟨t, fun i ↦ (CategoryTheory.Iso.hom_comp_comp_inv_eq_iff _ _ _ _).2 (ht i),
+    fun t' ht' ↦ hu t' fun i ↦ (CategoryTheory.Iso.hom_comp_comp_inv_eq_iff _ _ _ _).1 (ht' i)⟩
 
 /-- `AlgebraicGeometry.Space.associatedPresheaf_forget_map_apply_of_eq` for a morphism
 `m : Over.mk r ⟶ Over.mk s` between two objects given by their structure morphisms, with the
@@ -430,7 +432,7 @@ theorem associatedPresheaf_forget_map_overMk_apply (F : Modules.{u, u} B S hS X.
   subst hp
   rw [pullbackComparison_eq_modulePullbackTriangle_app,
     pullbackComparison_eq_modulePullbackTriangle_app]
-  exact Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS hr)
+  exact CategoryTheory.Functor.forget_map_conjGrpHom_eq_app (modulePullbackTriangle B S hS hr)
     (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) F α
 
 /-- **A compatible family of sections of `𝓕ᵃ` has equal restrictions to the pairwise fibre
@@ -479,7 +481,7 @@ Stacks 03LU, a morphism of the canonical descent data, and it descends uniquely 
 full-faithfulness clause of Stacks 04W8
 (`AlgebraicGeometry.Space.existsUnique_of_restrictions_eq`). -/
 theorem isSheafFor_associatedPresheaf_ofArrows_overMk {Y : Over X}
-    (F : Modules.{u, u} B S hS X.obj X.property) [hF : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
     (A : I → AlgebraicSpaces B S hS) (f : ∀ i, A i ⟶ Y.left) (k : ∀ i, A i ⟶ X)
     (hk : ∀ i, f i ≫ Y.hom = k i) (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom) :
     (Presieve.ofArrows (fun i ↦ Over.mk (k i))
@@ -491,7 +493,7 @@ theorem isSheafFor_associatedPresheaf_ofArrows_overMk {Y : Over X}
       (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) ⟶
       (modulePullback B S hS (k i)).obj F := x
   obtain ⟨t, ht, hu⟩ := existsUnique_of_restrictions_eq A f Y.hom k hk hf
-    (SheafOfModules.unit _) F (SheafOfModules.isQuasicoherentOnSite_unit _) hF x'
+    (SheafOfModules.unit _) F (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hF x'
     (conj_eq_of_compatible A f k hk F x' hx)
   refine ⟨t, fun i ↦ ?_, fun t' ht' ↦ hu t' fun i ↦ ?_⟩
   · exact (associatedPresheaf_forget_map_apply_of_eq B S hS F (k i) (Over.homMk (f i) (hk i))
@@ -511,7 +513,7 @@ every fpqc covering {U_i → U} of an object of (Spaces/X)_étale; the fppf and 
 isSheafFor_associatedPresheaf_of_isFppfCovering and \
 isSheafFor_associatedPresheaf_of_isEtaleCovering"]
 theorem isSheafFor_associatedPresheaf_of_isFpqcCovering {Y : Over X} {Yi : I → Over X}
-    (g : ∀ i, Yi i ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (g : ∀ i, Yi i ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hg : IsFpqcCovering B S hS fun i ↦ (g i).left.hom) :
     (Presieve.ofArrows Yi g).IsSheafFor (associatedPresheaf F ⋙ forget AddCommGrpCat) :=
   isSheafFor_associatedPresheaf_ofArrows_overMk F (fun i ↦ (Yi i).left) (fun i ↦ (g i).left)
@@ -522,7 +524,7 @@ end FpqcSheaf
 /-- **Stacks 0DGN, clause (1), fppf coverings**: the rule `𝓕ᵃ` satisfies the sheaf condition
 for every fppf covering of an algebraic space over `X`. -/
 theorem isSheafFor_associatedPresheaf_of_isFppfCovering {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (Y : Over X) {I : Type v} {Yi : I → Over X} (g : ∀ i, Yi i ⟶ Y)
     (hg : IsFppfCovering B S hS (fun i ↦ (Yi i).left.obj) fun i ↦ (g i).left.hom) :
     (Presieve.ofArrows Yi g).IsSheafFor (associatedPresheaf F ⋙ forget AddCommGrpCat) :=
@@ -532,7 +534,7 @@ theorem isSheafFor_associatedPresheaf_of_isFppfCovering {X : AlgebraicSpaces B S
 /-- **Stacks 0DGN, clause (1), étale coverings**: the rule `𝓕ᵃ` satisfies the sheaf condition
 for every étale covering of an algebraic space over `X`. -/
 theorem isSheafFor_associatedPresheaf_of_isEtaleCovering {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (Y : Over X) {I : Type v} {Yi : I → Over X} (g : ∀ i, Yi i ⟶ Y)
     (hg : IsEtaleCovering B S hS (fun i ↦ (Yi i).left.obj) fun i ↦ (g i).left.hom) :
     (Presieve.ofArrows Yi g).IsSheafFor (associatedPresheaf F ⋙ forget AddCommGrpCat) :=
@@ -542,3 +544,4 @@ theorem isSheafFor_associatedPresheaf_of_isEtaleCovering {X : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

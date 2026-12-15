@@ -32,16 +32,18 @@ relative diagonal factors as a closed immersion `Δ : X ⟶ W`. The ring `Γ(X, 
 * [Stacks Project, Lemma 48.28.5 (Tag 0E2W)](https://stacks.math.columbia.edu/tag/0E2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
-  AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
+  _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,7 +66,7 @@ instance isLocallySurjective_structureMap :
   rw [TopCat.Presheaf.isLocallySurjective_iff]
   intro U t x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    (isBasis_affineOpens D.W).exists_subset_of_mem_open hx U.isOpen
+    (AlgebraicGeometry.Scheme.isBasis_affineOpens D.W).exists_subset_of_mem_open hx U.isOpen
   obtain ⟨s, hs⟩ := D.diag.app_surjective V hV (TopCat.Presheaf.restrictOpen t V hVU)
   exact ⟨V, hVU, ⟨s, hs⟩, hxV⟩
 
@@ -81,11 +83,11 @@ abbrev diagonalScalar (a : Γ(X, ⊤)) :
 /-- **A scalar of `Γ(X, 𝒪_X)` acting on `Δ_*𝒪_X` in `D(𝒪_W)` is the image of its action on the
 module.** -/
 theorem smul_id_diagonalObject (a : Γ(X, ⊤)) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     (a • 𝟙 D.diagonalObject : D.diagonalObject ⟶ D.diagonalObject) =
       DerivedCategory.Q.map ((CochainComplex.singleFunctor
         (SheafOfModules.{u} D.W.ringCatSheaf) 0).map (D.diagonalScalar a)) := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   have h1 : 𝟙 D.diagonalObject = (DerivedCategory.singleFunctor
       (Stacks.SheafOfModules.StructureSheafModules D.W.sheaf) 0).map
         (𝟙 D.diagonalAlgebra.moduleOfAlgebra) :=
@@ -98,11 +100,11 @@ theorem smul_id_diagonalObject (a : Γ(X, ⊤)) :
 /-- **Scalars commute with the derived multiplication of `Δ_*𝒪_X`**, acting on the first
 factor. -/
 theorem derivedTensor_map_smul_app_comp_derivedMul (a : Γ(X, ⊤)) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     ((Stacks.SheafOfModules.derivedTensor D.W.sheaf).map (a • 𝟙 D.diagonalObject)).app
         D.diagonalObject ≫ D.diagonalAlgebra.derivedMul =
       D.diagonalAlgebra.derivedMul ≫ (a • 𝟙 D.diagonalObject) := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   rw [D.smul_id_diagonalObject a]
   exact Stacks.RelativeSpec.AlgebraSheaf.derivedTensor_map_single_app_comp_derivedMul
     (D.diagonalScalar a)
@@ -111,12 +113,12 @@ theorem derivedTensor_map_smul_app_comp_derivedMul (a : Γ(X, ⊤)) :
 /-- **The section of the derived multiplication of `Δ_*𝒪_X` commutes with scalars**, acting on
 the first factor. -/
 theorem derivedMulSection_comp_derivedTensor_map_smul_app (a : Γ(X, ⊤)) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     D.diagonalAlgebra.derivedMulSection ≫
         ((Stacks.SheafOfModules.derivedTensor D.W.sheaf).map (a • 𝟙 D.diagonalObject)).app
           D.diagonalObject =
       (a • 𝟙 D.diagonalObject) ≫ D.diagonalAlgebra.derivedMulSection := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   rw [D.smul_id_diagonalObject a]
   exact Stacks.RelativeSpec.AlgebraSheaf.derivedMulSection_comp_derivedTensor_map_single_app
     (D.diagonalScalar a)
@@ -125,9 +127,9 @@ theorem derivedMulSection_comp_derivedTensor_map_smul_app (a : Γ(X, ⊤)) :
 /-- A scalar multiple is the composite with the scalar acting on the source. -/
 theorem smul_eq_smul_id_comp {P Q : DerivedCategory (Stacks.SheafOfModules.StructureSheafModules
       D.W.sheaf)} (a : Γ(X, ⊤)) (f : P ⟶ Q) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     a • f = (a • 𝟙 P) ≫ f := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   rw [Linear.smul_comp, Category.id_comp]
 
 /-- `Stacks.SheafOfModules.derivedSheafHomTensorEquiv` is natural in the source: precomposing with
@@ -149,7 +151,7 @@ theorem derivedSheafHomTensorEquiv_comp_diagonalObject
 theorem derivedSheafHomTensorEquiv_diagonalAction_smul
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (a : Γ(X, ⊤))
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf D.diagonalObject
       D.diagonalObject (D.derivedPullbackProj K) (D.diagonalAction K (a • ζ)) =
       ((Stacks.SheafOfModules.derivedTensor D.W.sheaf).map (a • 𝟙 D.diagonalObject)).app
@@ -167,7 +169,7 @@ theorem derivedSheafHomTensorEquiv_diagonalAction_smul
 by `ζ` precomposed with the scalar `a` of `Δ_*𝒪_X`. -/
 theorem diagonalAction_smul {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (a : Γ(X, ⊤))
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     D.diagonalAction K (a • ζ) = (a • 𝟙 D.diagonalObject) ≫ D.diagonalAction K ζ :=
   (Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf D.diagonalObject
       D.diagonalObject (D.derivedPullbackProj K)).injective
@@ -179,7 +181,7 @@ theorem derivedMulSection_comp_derivedTensor_map_smul_app_comp
     {Z : DerivedCategory (Stacks.SheafOfModules.StructureSheafModules D.W.sheaf)} (a : Γ(X, ⊤))
     (g : ((Stacks.SheafOfModules.derivedTensor D.W.sheaf).obj D.diagonalObject).obj
       D.diagonalObject ⟶ Z) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     D.diagonalAlgebra.derivedMulSection ≫
       (((Stacks.SheafOfModules.derivedTensor D.W.sheaf).map (a • 𝟙 D.diagonalObject)).app
         D.diagonalObject ≫ g) =
@@ -264,9 +266,9 @@ theorem diagonalScalar_app_top_one (a : Γ(X, ⊤)) :
 
 /-- **Every endomorphism of `Δ_*𝒪_X` in `D(𝒪_W)` is a scalar of `Γ(X, 𝒪_X)`.** -/
 theorem exists_eq_smul_id_diagonalObject (c : D.diagonalObject ⟶ D.diagonalObject) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     ∃ a : Γ(X, ⊤), c = a • 𝟙 D.diagonalObject := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   let c₀ := (DerivedCategory.singleFunctor
     (Stacks.SheafOfModules.StructureSheafModules D.W.sheaf) 0).preimage c
   have hc : (DerivedCategory.singleFunctor
@@ -280,10 +282,10 @@ theorem exists_eq_smul_id_diagonalObject (c : D.diagonalObject ⟶ D.diagonalObj
 
 /-- **Scalars act faithfully on `Δ_*𝒪_X`.** -/
 theorem smul_id_diagonalObject_injective :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     Function.Injective (fun a : Γ(X, ⊤) => (a • 𝟙 D.diagonalObject :
       D.diagonalObject ⟶ D.diagonalObject)) := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   intro a b h
   have h' : D.diagonalScalar a = D.diagonalScalar b := by
     apply (DerivedCategory.singleFunctor
@@ -299,7 +301,7 @@ theorem existsUnique_eq_smul_of_isIso_diagonalAction
     {L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     {η : D.diagonalObject ⟶ D.derivedPullbackProj L} (hη : IsIso (D.diagonalAction L η))
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj L) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     ∃! a : Γ(X, ⊤), ζ = a • η := by
   obtain ⟨a, ha⟩ := D.exists_eq_smul_id_diagonalObject
     (D.diagonalAction L ζ ≫ inv (D.diagonalAction L η))
@@ -313,3 +315,4 @@ theorem existsUnique_eq_smul_of_isIso_diagonalAction
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

@@ -25,23 +25,25 @@ points of `(X ×_K Y)_{K^{sep}}` lying over closed points of `X ×_K Y` are clos
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point of a base change to a one-point scheme over a closed point is closed.** Let `K` be
 a field, `sX : X ⟶ Spec K` locally of finite type and `φ : T ⟶ Spec K` a morphism from a scheme
 with one point. A point `w` of `T ×_K X` whose image in `X` is closed is closed. -/
-theorem isClosed_singleton_of_isClosed_singleton_snd {K : Type u} [Field K] {T X : Scheme.{u}}
-    [Subsingleton T] (φ : T ⟶ Spec (.of K)) (sX : X ⟶ Spec (.of K)) [LocallyOfFiniteType sX]
+theorem isClosed_singleton_of_isClosed_singleton_snd {K : Type u} [Field K] {T X : AlgebraicGeometry.Scheme.{u}}
+    [Subsingleton T] (φ : T ⟶ AlgebraicGeometry.Spec (.of K)) (sX : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType sX]
     (w : ↥(pullback φ sX)) (hw : IsClosed ({pullback.snd φ sX w} : Set X)) :
     IsClosed ({w} : Set ↥(pullback φ sX)) := by
   let x := pullback.snd φ sX w
   let ix := X.fromSpecResidueField x
-  have : IsClosedImmersion ix := isClosed_singleton_iff_isClosedImmersion.mp hw
-  have : IsFinite (ix ≫ sX) := isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion ix := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hw
+  have : AlgebraicGeometry.IsFinite (ix ≫ sX) := AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
   let m : pullback φ (ix ≫ sX) ⟶ pullback φ sX :=
     pullback.map φ (ix ≫ sX) φ sX (𝟙 T) ix (𝟙 _) (by simp) (by simp)
   have hm : IsPullback (pullback.snd φ (ix ≫ sX)) m ix (pullback.snd φ sX) := by
@@ -49,18 +51,19 @@ theorem isClosed_singleton_of_isClosed_singleton_snd {K : Type u} [Field K] {T X
     rw [show m ≫ pullback.fst φ sX = pullback.fst φ (ix ≫ sX) from
       (pullback.lift_fst _ _ _).trans (Category.comp_id _)]
     exact IsPullback.of_hasPullback φ (ix ≫ sX)
-  have : IsClosedImmersion m := MorphismProperty.of_isPullback hm ‹_›
-  have : IsFinite (pullback.fst φ (ix ≫ sX)) :=
+  have : AlgebraicGeometry.IsClosedImmersion m := MorphismProperty.of_isPullback hm ‹_›
+  have : AlgebraicGeometry.IsFinite (pullback.fst φ (ix ≫ sX)) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback φ (ix ≫ sX)).flip
-      (inferInstanceAs (IsFinite (ix ≫ sX)))
+      (inferInstanceAs (AlgebraicGeometry.IsFinite (ix ≫ sX)))
   obtain ⟨t, htw⟩ : w ∈ Set.range m := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     refine ⟨⟨pullback.fst φ sX w, rfl⟩, ?_⟩
     change x ∈ Set.range ix
-    rw [Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     rfl
   rw [← htw]
   simpa using m.isClosedEmbedding.isClosedMap _
     (isClosed_singleton_of_isFinite_of_subsingleton (pullback.fst φ (ix ≫ sX)) t)
 
 end AlgebraicGeometry
+end Stacks

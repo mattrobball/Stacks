@@ -51,15 +51,17 @@ neighbourhood of `v` by Morphisms 05LW.
 * [Stacks Project, Tag 05LW](https://stacks.math.columbia.edu/tag/05LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -98,7 +100,7 @@ abbrev fpPrePureSituation (hf : IsFinitePresentation B S hS D.f.hom)
 /-- The base change `X_T` as the fibre product `T ×_Y X` of the impurity diagrams of Stacks 0CV7:
 the symmetry isomorphism of fibre products. -/
 def baseChangeIsoImpurity (T : SchemesOver D.Y) :
-    (baseChangeSpace D.f T).obj ≅ pullback T.hom.hom D.f.hom :=
+    (baseChangeSpace D.f T).obj ≅ Limits.pullback T.hom.hom D.f.hom :=
   pullbackSymmetry D.f.hom T.hom.hom
 
 /-- The isomorphism `baseChangeIsoImpurity` followed by the projection `T ×_Y X ⟶ T` is the
@@ -225,8 +227,8 @@ theorem isOpenMap_chartSchemeToPoints (X : AlgebraicSpaces B S hS)
 
 /-- A quasi-compact open between the fibre of a quasi-compact morphism over a point and a given
 open containing it. -/
-theorem _root_.AlgebraicGeometry.exists_isCompact_isOpen_fibre_subset {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [QuasiCompact f] (y : Y) {O : Set X} (hO : IsOpen O) (h : f ⁻¹' {y} ⊆ O) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isCompact_isOpen_fibre_subset {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] (y : Y) {O : Set X} (hO : IsOpen O) (h : f ⁻¹' {y} ⊆ O) :
     ∃ K : Set X, IsCompact K ∧ IsOpen K ∧ f ⁻¹' {y} ⊆ K ∧ K ⊆ O := by
   have hKO : Set.range (f.fiberι y) ⊆ O := by rwa [f.range_fiberι]
   obtain ⟨K, hKc, hKo, hfibK, hKO'⟩ :=
@@ -237,12 +239,12 @@ theorem _root_.AlgebraicGeometry.exists_isCompact_isOpen_fibre_subset {X Y : Sch
 
 /-- In a quasi-separated scheme, a quasi-compact open meets the preimage of a quasi-compact open
 under a quasi-compact morphism in a quasi-compact set. -/
-theorem _root_.AlgebraicGeometry.isCompact_inter_preimage {X Y : Scheme.{u}}
-    [QuasiSeparatedSpace X] (f : X ⟶ Y) [QuasiCompact f] {K : Set X} (hKo : IsOpen K)
+theorem _root_.Stacks.AlgebraicGeometry.isCompact_inter_preimage {X Y : AlgebraicGeometry.Scheme.{u}}
+    [QuasiSeparatedSpace X] (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] {K : Set X} (hKo : IsOpen K)
     (hKc : IsCompact K) {A : Set Y} (hAo : IsOpen A) (hAc : IsCompact A) :
     IsCompact (K ∩ f ⁻¹' A) :=
   QuasiSeparatedSpace.inter_isCompact _ _ hKo hKc (hAo.preimage f.continuous)
-    (QuasiCompact.isCompact_preimage _ hAo hAc)
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ hAo hAc)
 
 /-- **The containment of the relative assassin spreads out, by purity.** Let `T` be an affine
 test scheme whose structure morphism to `Y` is locally quasi-finite, `U` an affine surjective
@@ -260,19 +262,19 @@ neighbourhood of `v` by Stacks 05LW. A point of the relative assassin of the cha
 theorem exists_isOpen_relativeAssassin_subset_image (hf : IsFinitePresentation B S hS D.f.hom)
     (hF : SheafOfModules.IsFinitePresentationOnSite D.F)
     (hpure : ∀ y, IsPureAbove (D.fpPrePureSituation hf y)) (n : ℕ) (T : SchemesOver D.Y)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (hqf : IsLocallyQuasiFinite B S hS T.hom.hom)
     (U : SmallEtale B S hS (baseChangeSpace D.f T).obj) (hU : IsSurjective B S hS U.obj.hom)
-    (hUaff : IsAffine (chartScheme U)) (v : (BigFppfOver.toScheme B S hS).obj T.left)
+    (hUaff : AlgebraicGeometry.IsAffine (chartScheme U)) (v : (BigFppfOver.toScheme B S hS).obj T.left)
     (O : Set (chartScheme U)) (hO : IsOpen O)
     (hvO : (D.stageSituation B S hS n T U).f ⁻¹' {v} ⊆ O) :
     ∃ W : Set ((BigFppfOver.toScheme B S hS).obj T.left), IsOpen W ∧ v ∈ W ∧
       ∀ x ∈ Stacks.Divisors.relativeAssassin (D.stageSituation B S hS n T U).f
           (D.stageSituation B S hS n T U).F, (D.stageSituation B S hS n T U).f x ∈ W →
         ∃ a ∈ O, chartSchemeToPoints B S hS _ U a = chartSchemeToPoints B S hS _ U x := by
-  have hqcE : QuasiCompact (D.stageSituation B S hS n T U).f :=
+  have hqcE : AlgebraicGeometry.QuasiCompact (D.stageSituation B S hS n T U).f :=
     D.quasiCompact_stageSituation_f B S hS n T hTaff U hUaff
-  have : IsAffine (D.stageSituation B S hS n T U).X := hUaff
+  have : AlgebraicGeometry.IsAffine (D.stageSituation B S hS n T U).X := hUaff
   obtain ⟨K, hKc, hKo, hfibK, hKO'⟩ :=
     exists_isCompact_isOpen_fibre_subset (D.stageSituation B S hS n T U).f v hO hvO
   set ψ := chartSchemeToPoints B S hS _ U
@@ -343,3 +345,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

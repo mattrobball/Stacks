@@ -100,19 +100,19 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
           (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a)))
           (algebraMap Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Blowup I a) (f.appTop.hom a)) r
           (Ideal.map Algebra.TensorProduct.includeRight q')) :
-    AlgebraicGeometry.FreeNearFibreGeneric (pullback.snd f (blowUpToBase ℐ))
-      (sheaf f (blowUpToBase ℐ) (exceptionalIdeal ℐ) F) := by
+    AlgebraicGeometry.FreeNearFibreGeneric (pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ))
+      (sheaf f (AlgebraicGeometry.blowUpToBase ℐ) (AlgebraicGeometry.exceptionalIdeal ℐ) F) := by
   subst hid
   obtain rfl : RingHom.toAlgebra f.appTop.hom = ‹Algebra Γ(S, ⊤) Γ(X, ⊤)› :=
     halg ▸ toAlgebra_algebraMap
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
-  have : IsAffineHom (Scheme.Opens.ι (exceptionalIdeal ℐ).support.compl) :=
+  have : IsAffineHom (Scheme.Opens.ι (AlgebraicGeometry.exceptionalIdeal ℐ).support.compl) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal ℐ)
   intro z hz
   -- Step 1: a blowup chart through the image of `z`.
   obtain ⟨a, t', ht'⟩ := exists_blowUpQuotientChartOfIdeal_preimage ℐ
-    (pullback.snd f (blowUpToBase ℐ) z)
+    (pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ) z)
   let : Fact ((a : Γ(S, ⊤)) ∈ ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) := ⟨a.property⟩
   set T := Blowup (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) (a : Γ(S, ⊤))
   set B := Γ(X, ⊤) ⊗[Γ(S, ⊤)] T
@@ -120,9 +120,9 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
   set j := blowUpQuotientBaseChangeChart f ℐ (a : Γ(S, ⊤))
   have : IsOpenImmersion j := isOpenImmersion_blowUpQuotientBaseChangeChart f ℐ (a : Γ(S, ⊤))
   -- Step 2: `z` is in the range of the chart of the base change over it.
-  have hrange : Set.range j.base = (pullback.snd f (blowUpToBase ℐ)).base ⁻¹'
+  have hrange : Set.range j.base = (pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ)).base ⁻¹'
       Set.range (blowUpQuotientChartOfIdeal ℐ (a : Γ(S, ⊤))).base :=
-    range_affineBaseChangeChartMap f (blowUpToBase ℐ) T (blowUpQuotientChartOfIdeal ℐ _) _
+    range_affineBaseChangeChartMap f (AlgebraicGeometry.blowUpToBase ℐ) T (blowUpQuotientChartOfIdeal ℐ _) _
   obtain ⟨w, hw⟩ : z ∈ Set.range j.base := by
     rw [hrange]
     exact ⟨t', ht'⟩
@@ -131,9 +131,9 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
   set ι : T →ₐ[Γ(S, ⊤)] B := Algebra.TensorProduct.includeRight
   set φ : CommRingCat.of T ⟶ CommRingCat.of B := CommRingCat.ofHom ι.toRingHom
   have hover : ∀ v : Spec (CommRingCat.of B),
-      pullback.snd f (blowUpToBase ℐ) (j v) =
+      pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ) (j v) =
         blowUpQuotientChartOfIdeal ℐ (a : Γ(S, ⊤)) (Spec.map φ v) := fun v ↦ by
-    have := congrArg (fun m : Spec (CommRingCat.of B) ⟶ blowUp ℐ => m v) hsnd
+    have := congrArg (fun m : Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.blowUp ℐ => m v) hsnd
     simpa only [Scheme.Hom.comp_apply] using this
   have hmapw : Spec.map φ w = t' :=
     (blowUpQuotientChartOfIdeal ℐ (a : Γ(S, ⊤))).isOpenEmbedding.injective <| by
@@ -151,35 +151,35 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
     ⟨Ideal.map ι t'.asIdeal, hQ⟩
   have hmapv₂ : Spec.map φ v₂ = t' := PrimeSpectrum.ext
     (Ideal.comap_map_includeRight_of_geometricallyIntegral_fibres hfibre t'.asIdeal)
-  have hfibrev₂ : pullback.snd f (blowUpToBase ℐ) (j v₂) =
-      pullback.snd f (blowUpToBase ℐ) z := by
+  have hfibrev₂ : pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ) (j v₂) =
+      pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ) z := by
     rw [hover v₂, hmapv₂, ht']
-  have hclos : j v₂ ∈ closure ({z} : Set (baseChange f (blowUpToBase ℐ))) := hz hfibrev₂
-  have hpre : (j.base : Spec (CommRingCat.of B) → baseChange f (blowUpToBase ℐ)) ⁻¹'
-      ({j.base w} : Set (baseChange f (blowUpToBase ℐ))) = {w} := by
+  have hclos : j v₂ ∈ closure ({z} : Set (baseChange f (AlgebraicGeometry.blowUpToBase ℐ))) := hz hfibrev₂
+  have hpre : (j.base : Spec (CommRingCat.of B) → baseChange f (AlgebraicGeometry.blowUpToBase ℐ)) ⁻¹'
+      ({j.base w} : Set (baseChange f (AlgebraicGeometry.blowUpToBase ℐ))) = {w} := by
     ext v
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     exact ⟨fun hv ↦ j.isOpenEmbedding.injective hv, fun hv ↦ by rw [hv]⟩
   have hclos' : v₂ ∈ closure ({w} : Set (Spec (CommRingCat.of B))) := by
     rw [← hpre, ← j.isOpenEmbedding.isOpenMap.preimage_closure_eq_closure_preimage
       j.base.hom.continuous]
-    change j v₂ ∈ closure ({j.base w} : Set (baseChange f (blowUpToBase ℐ)))
+    change j v₂ ∈ closure ({j.base w} : Set (baseChange f (AlgebraicGeometry.blowUpToBase ℐ)))
     rwa [hw]
   have hge : w.asIdeal ≤ Ideal.map ι t'.asIdeal :=
     (PrimeSpectrum.le_iff_mem_closure (R := B) w v₂).mpr hclos'
   have hPQ : Ideal.map ι t'.asIdeal =
       w.asIdeal := le_antisymm hle hge
   -- Step 6: the trivialisation of [Stacks, Tag 0810] at that prime.
-  obtain ⟨g, hg, ⟨etriv⟩⟩ := hchart (a : Γ(S, ⊤)) a.property t'.asIdeal hq' (blowUpToBase ℐ)
-    (exceptionalIdeal ℐ) j (blowUpQuotientBaseChangeChart_fst f ℐ (a : Γ(S, ⊤)))
+  obtain ⟨g, hg, ⟨etriv⟩⟩ := hchart (a : Γ(S, ⊤)) a.property t'.asIdeal hq' (AlgebraicGeometry.blowUpToBase ℐ)
+    (AlgebraicGeometry.exceptionalIdeal ℐ) j (blowUpQuotientBaseChangeChart_fst f ℐ (a : Γ(S, ⊤)))
     (preimage_exceptionalPreimage_blowUpQuotientBaseChangeChart f ℐ (a : Γ(S, ⊤)))
   rw [hPQ] at hg
   -- Step 7: transport it to an open of the base change containing `z`.
   refine ⟨j ''ᵁ specBasicOpen B g, r, ?_, ?_⟩
   · rw [← hw]
     exact (Scheme.Hom.apply_mem_image_iff j).mpr hg
-  · exact nonempty_over_image_iso_free_of_pullback_restrict_iso_free j
-      (sheaf f (blowUpToBase ℐ) (exceptionalIdeal ℐ) F) (specBasicOpen B g) _ etriv
+  · exact AlgebraicGeometry.nonempty_over_image_iso_free_of_pullback_restrict_iso_free j
+      (sheaf f (AlgebraicGeometry.blowUpToBase ℐ) (AlgebraicGeometry.exceptionalIdeal ℐ) F) (specBasicOpen B g) _ etriv
 
 /-- **The affine case of the blowup half of [Stacks, Tag 0811].** Let `S` be an affine scheme,
 `X` an affine scheme over it with `Γ(S, ⊤) ⟶ Γ(X, ⊤)` flat and of finite presentation with
@@ -216,11 +216,11 @@ public theorem freeNearFibreGeneric_blowUp_of_affine
         letI := h𝔮
         Nonempty (LocalizedModule 𝔮.primeCompl M ≃ₗ[Localization 𝔮.primeCompl]
           (Fin r → Localization 𝔮.primeCompl))) :
-    ∃ ℐ : S.IdealSheafData, Scheme.IdealSheafData.IsFiniteType ℐ ∧
+    ∃ ℐ : S.IdealSheafData, AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ℐ ∧
       (∀ q : Ideal Γ(S, ⊤), q.IsPrime →
         (t ∈ q ↔ ℐ.ideal ⟨⊤, isAffineOpen_top S⟩ ≤ q)) ∧
-      AlgebraicGeometry.FreeNearFibreGeneric (Limits.pullback.snd f (blowUpToBase ℐ))
-        (Stacks.StrictTransform.sheaf f (blowUpToBase ℐ) (exceptionalIdeal ℐ) F) := by
+      AlgebraicGeometry.FreeNearFibreGeneric (Limits.pullback.snd f (AlgebraicGeometry.blowUpToBase ℐ))
+        (Stacks.StrictTransform.sheaf f (AlgebraicGeometry.blowUpToBase ℐ) (AlgebraicGeometry.exceptionalIdeal ℐ) F) := by
   obtain ⟨I, hIfg, hIsupp, hchart⟩ :=
     exists_fg_ideal_forall_chartFreeOfRank f F M e halg t r hfibre hfp hrank
   have hid : (Scheme.IdealSheafData.ofIdealTop I).ideal ⟨⊤, isAffineOpen_top S⟩ = I := by

@@ -26,16 +26,18 @@ This is how the pairwise fibre products of the descent data of Stacks 04W8 are r
   `a ⊓ b` is the fibre product of the base changes along `a` and `b`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 variable {B : BigFppfSite.{u}} {T : AlgebraicSpaces B integerBase (hZ B)}
@@ -150,3 +152,4 @@ end Fibre
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

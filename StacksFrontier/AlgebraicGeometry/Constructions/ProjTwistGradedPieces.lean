@@ -44,6 +44,7 @@ of them are `n +ᵥ i = n + i`, so `SetLike.GradedSMul 𝒜 𝒨` means the same
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w t
@@ -111,6 +112,7 @@ theorem GradedModuleDegreeZeroLocalization_eq_gradedPiece_zero {f : S} {d : ℕ}
   Set.ext fun y => mem_degreeZeroLocalization_iff_mem_gradedPiece_zero 𝒜 𝒨 hf y
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 /-- The degree-zero localization of the ring shifted by `n`, which by part (1) of
 [Stacks, Tag 01MN] together with [Stacks, Tag 01M6] is the module of sections of `𝒪(n)` over
@@ -126,3 +128,4 @@ theorem degreeZeroLocalization_twistGrading_eq {f : S} {d : ℕ} (hf : f ∈ �
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

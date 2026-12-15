@@ -41,32 +41,34 @@ the specialization is immediate.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 open CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0A21.** For an immediate specialization in a scheme locally of finite
 type over a field, the transcendence degree of the residue field at the more general point is
 one greater than that at the more special point. -/
 @[stacks 0A21 "immediate_specialization_trdeg"]
 theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] {x x' : X} (h : IsImmediateSpecialization x x') :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] {x x' : X} (h : TopologicalSpace.IsImmediateSpecialization x x') :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     letI : Algebra k (X.residueField x') :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
     Algebra.trdeg k (X.residueField x) = Algebra.trdeg k (X.residueField x') + 1 := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Algebra k (X.residueField x') :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
-  let I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
   let Y := I.subscheme
   let y : Y := ⟨x, subset_closure (Set.mem_singleton x)⟩
   have hy' : x' ∈ I.support := by
@@ -87,21 +89,21 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
     exact iff_of_true
       (Topology.IsInducing.subtypeVal.specializes_iff.mp
         (show x ⤳ z.val from specializes_iff_mem_closure.mpr z.property)) (Set.mem_univ z)
-  let g : Y ⟶ Spec (.of k) := i ≫ f
-  let : LocallyOfFiniteType g := by
-    let : LocallyOfFiniteType i := inferInstance
+  let g : Y ⟶ AlgebraicGeometry.Spec (.of k) := i ≫ f
+  let : AlgebraicGeometry.LocallyOfFiniteType g := by
+    let : AlgebraicGeometry.LocallyOfFiniteType i := inferInstance
     exact AlgebraicGeometry.locallyOfFiniteType_comp i f
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   let : Algebra k (Y.residueField y') :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y').hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y').hom.toAlgebra
   have htrdegY := topologicalKrullDim_eq_trdeg_residueField k Y g y hy
   have htrdegYx := trdeg_residueField_of_surjectiveOnStalks k f i y
   have htrdegYx' := trdeg_residueField_of_surjectiveOnStalks k f i y'
   have hdimAt := topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Y g y'
   have hformula := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Y g y'
   obtain ⟨U, hU, hy'U, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show y' ∈ (⊤ : Y.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show y' ∈ (⊤ : Y.Opens) from trivial)
   have hyU : y ∈ U := hyy'.mem_open U.is_open' hy'U
   let p : PrimeSpectrum Γ(Y, U) := hU.primeIdealOf ⟨y, hyU⟩
   let q : PrimeSpectrum Γ(Y, U) := hU.primeIdealOf ⟨y', hy'U⟩
@@ -117,10 +119,10 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
     have hyzU : yU ⤳ z := Topology.IsInducing.subtypeVal.specializes_iff.mp hyzY
     have hspec := e.continuous.specialization_monotone hyzU
     have hs : p ≤ r := by
-      have hdual := (specOrderIsoPrimeSpectrum (Γ(Y, U))).map_rel_iff.mpr hspec
+      have hdual := (AlgebraicGeometry.specOrderIsoPrimeSpectrum (Γ(Y, U))).map_rel_iff.mpr hspec
       change OrderDual.toDual r ≤ OrderDual.toDual p
       rw [← hzr]
-      simpa [p, e, IsAffineOpen.primeIdealOf] using hdual
+      simpa [p, e, AlgebraicGeometry.IsAffineOpen.primeIdealOf] using hdual
     exact (not_lt_of_ge hs) hr
   have hp : hU.fromSpec p = y := hU.fromSpec_primeIdealOf yU
   have hq : hU.fromSpec q = y' := hU.fromSpec_primeIdealOf y'U
@@ -145,7 +147,7 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
       have hrq : r ⤳ q := (PrimeSpectrum.le_iff_specializes _ _).mp (le_of_lt hr)
       have hmapped := hU.fromSpec.continuous.specialization_monotone hrq
       have horder : hU.fromSpec q ≤ hU.fromSpec r := hmapped
-      have hspec : hU.fromSpec r ⤳ hU.fromSpec q := (Scheme.le_iff_specializes).mp horder
+      have hspec : hU.fromSpec r ⤳ hU.fromSpec q := (AlgebraicGeometry.Scheme.le_iff_specializes).mp horder
       rwa [hq] at hspec
     have hyzX : x ⤳ i z := by
       have hz := i.isClosedEmbedding.isInducing.specializes_iff.mpr hyzY
@@ -183,7 +185,7 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
     apply le_antisymm hheightle
     simpa [Order.height_eq_zero.mpr hpmin] using Order.height_add_one_le hpq
   have hstalk : ringKrullDim (Y.presheaf.stalk y') = 1 := by
-    rw [hU.ringKrullDim_stalk_eq_height y' hy'U, PrimeSpectrum.height_eq_orderHeight]
+    rw [(IsAffineOpen.ringKrullDim_stalk_eq_height hU y' hy'U), PrimeSpectrum.height_eq_orderHeight]
     exact_mod_cast hheight
   have hENatY :
       (Cardinal.toENat (Algebra.trdeg k (Y.residueField y)) : WithBot ℕ∞) =
@@ -201,10 +203,10 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
     rw [hiy, hiy'] at hENatY
     exact_mod_cast hENatY
   have hfin : ∀ z : X, letI : Algebra k (X.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation z).hom.toAlgebra
       Algebra.trdeg k (X.residueField z) < Cardinal.aleph0 := fun z => by
     let : Algebra k (X.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation z).hom.toAlgebra
     let : FinTrdeg k (X.residueField z) := residueField_finTrdeg k f z
     exact trdeg_lt_aleph0 k _
   have hcard : Algebra.trdeg k (X.residueField x) =
@@ -220,8 +222,8 @@ theorem trdeg_residueField_eq_add_one_of_isImmediateSpecialization
 dimension increases by one under an immediate specialization. -/
 @[stacks 0A21 "immediate_specialization_local_ring"]
 theorem krullDimOfRing_stalk_eq_add_one_of_isImmediateSpecialization
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (x x' : X) (hxx' : IsImmediateSpecialization x x')
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X) (hxx' : TopologicalSpace.IsImmediateSpecialization x x')
     (hX : IrreducibleSpace X ∨ TopologicalSpace.Equidimensional X) :
     ringKrullDim (X.presheaf.stalk x') =
       ringKrullDim (X.presheaf.stalk x) + 1 := by
@@ -236,9 +238,9 @@ theorem krullDimOfRing_stalk_eq_add_one_of_isImmediateSpecialization
         exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X f x'
       exact hZdim.symm.trans ((hX Z hZ W hW).trans hWdim)
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Algebra k (X.residueField x') :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
   have hx := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x
   have hx' := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x'
   have ht := trdeg_residueField_eq_add_one_of_isImmediateSpecialization k X f hxx'
@@ -268,3 +270,4 @@ theorem krullDimOfRing_stalk_eq_add_one_of_isImmediateSpecialization
 end AlgebraicGeometry
 
 end
+end Stacks

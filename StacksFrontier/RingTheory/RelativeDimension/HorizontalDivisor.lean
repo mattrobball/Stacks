@@ -63,11 +63,13 @@ formula `IsLocalRing.localKrullDim_eq_ringKrullDim_add_trdeg` are taken from
 * [Stacks Project, Tag 053T](https://stacks.math.columbia.edu/tag/053T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 universe u
 
@@ -77,7 +79,7 @@ private theorem exists_finiteType_subalgebra_localization
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     [IsLocalRing B] [Algebra.EssFiniteType A B] (s : Finset B) :
     ∃ C : Subalgebra A B, (↑s : Set B) ⊆ C ∧ Algebra.FiniteType A C ∧
-      IsLocalization.AtPrime B ((maximalIdeal B).comap C.val) := by
+      IsLocalization.AtPrime B ((_root_.IsLocalRing.maximalIdeal B).comap C.val) := by
   classical
   obtain ⟨t, ht⟩ := (Algebra.essFiniteType_iff A B).mp inferInstance
   let C := Algebra.adjoin A (↑(t ∪ s) : Set B)
@@ -89,10 +91,10 @@ private theorem exists_finiteType_subalgebra_localization
       exact ⟨d, hle hd, hunit, hle hbd⟩
   refine ⟨C, fun b hb ↦ Algebra.subset_adjoin (Finset.mem_union_right t hb),
     (Subalgebra.fg_iff_finiteType C).mp (Subalgebra.fg_adjoin_finset (t ∪ s)), ?_⟩
-  have heq : ((maximalIdeal B).comap C.val).primeCompl =
+  have heq : ((_root_.IsLocalRing.maximalIdeal B).comap C.val).primeCompl =
       (IsUnit.submonoid B).comap (algebraMap C B) := by
     ext b
-    exact notMem_maximalIdeal
+    exact _root_.IsLocalRing.notMem_maximalIdeal
   change IsLocalization _ B
   rwa [heq]
 
@@ -187,15 +189,15 @@ the closed point of the local ring `A`. -/
 private theorem range_comap_quotient_closedFiber
     {A C : Type u} [CommRing A] [CommRing C] [IsLocalRing A] [Algebra A C] :
     Set.range (PrimeSpectrum.comap
-      (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A C)))) =
-        (PrimeSpectrum.comap (algebraMap A C)) ⁻¹' {closedPoint A} := by
+      (Ideal.Quotient.mk ((_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)))) =
+        (PrimeSpectrum.comap (algebraMap A C)) ⁻¹' {_root_.IsLocalRing.closedPoint A} := by
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
   ext q
-  change (maximalIdeal A).map (algebraMap A C) ≤ q.asIdeal ↔
-    PrimeSpectrum.comap (algebraMap A C) q = closedPoint A
+  change (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C) ≤ q.asIdeal ↔
+    PrimeSpectrum.comap (algebraMap A C) q = _root_.IsLocalRing.closedPoint A
   rw [Ideal.map_le_iff_le_comap]
   exact ⟨fun h ↦ PrimeSpectrum.ext
-    ((maximalIdeal.isMaximal A).eq_of_le (Ideal.IsPrime.ne_top inferInstance) h).symm,
+    ((_root_.IsLocalRing.maximalIdeal.isMaximal A).eq_of_le (Ideal.IsPrime.ne_top inferInstance) h).symm,
     fun h ↦ (congrArg PrimeSpectrum.asIdeal h).ge⟩
 
 /-- A prime of `C` is the contraction of a prime of the closed fibre ring `C/𝔪_A C` exactly when
@@ -203,31 +205,31 @@ it lies over the closed point of `A`. -/
 private theorem exists_comap_quotient_eq_iff
     {A C : Type u} [CommRing A] [CommRing C] [IsLocalRing A] [Algebra A C]
     (q : Ideal C) [q.IsPrime] :
-    (∃ x : PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C)),
-      x.asIdeal.comap (Ideal.Quotient.mk _) = q) ↔ q.comap (algebraMap A C) = maximalIdeal A := by
-  simpa [PrimeSpectrum.ext_iff, closedPoint] using
+    (∃ x : PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)),
+      x.asIdeal.comap (Ideal.Quotient.mk _) = q) ↔ q.comap (algebraMap A C) = _root_.IsLocalRing.maximalIdeal A := by
+  simpa [PrimeSpectrum.ext_iff, _root_.IsLocalRing.closedPoint] using
     Set.ext_iff.mp (range_comap_quotient_closedFiber (A := A) (C := C)) ⟨q, inferInstance⟩
 
 /-- The spectrum of the closed fibre ring of `Spec C ⟶ Spec A` is the closed fibre. -/
 private noncomputable def closedFiberHomeomorph
     (A C : Type u) [CommRing A] [CommRing C] [IsLocalRing A] [Algebra A C] :
-    PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C)) ≃ₜ
-      (Spec.map (CommRingCat.ofHom (algebraMap A C))).fiber (closedPoint A) :=
+    PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)) ≃ₜ
+      (Spec.map (CommRingCat.ofHom (algebraMap A C))).fiber (_root_.IsLocalRing.closedPoint A) :=
   ((PrimeSpectrum.isClosedEmbedding_comap_of_surjective _ _
     Ideal.Quotient.mk_surjective).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr range_comap_quotient_closedFiber)).trans
     (Scheme.Hom.fiberHomeo (Spec.map (CommRingCat.ofHom (algebraMap A C)))
-      (closedPoint A)).symm
+      (_root_.IsLocalRing.closedPoint A)).symm
 
 /-- `closedFiberHomeomorph` is the contraction map along `C → C/𝔪_A C`. -/
 private theorem closedFiberHomeomorph_apply
     {A C : Type u} [CommRing A] [CommRing C] [IsLocalRing A] [Algebra A C]
-    (x : PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C))) :
-    (Spec.map (CommRingCat.ofHom (algebraMap A C))).fiberι (closedPoint A)
+    (x : PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C))) :
+    (Spec.map (CommRingCat.ofHom (algebraMap A C))).fiberι (_root_.IsLocalRing.closedPoint A)
       (closedFiberHomeomorph A C x) =
         PrimeSpectrum.comap (Ideal.Quotient.mk _) x :=
   Scheme.Hom.fiberι_fiberHomeo_symm
-    (Spec.map (CommRingCat.ofHom (algebraMap A C))) (closedPoint A) _
+    (Spec.map (CommRingCat.ofHom (algebraMap A C))) (_root_.IsLocalRing.closedPoint A) _
 
 /-- **Stacks 053R** at `Spec C ⟶ Spec A` for the locally principal closed subscheme cut out by a
 factor `c` of a nonzero element of `A`: the zero locus of `c` in the fibre over `s` is a union of
@@ -246,8 +248,8 @@ private theorem fiber_zeroLocus_eq_union_irreducibleComponents
     Z = ⋃₀ {D | D ∈ irreducibleComponents (f.fiber s) ∧ D ⊆ Z} := by
   have : FaithfulSMul A C := (faithfulSMul_iff_algebraMap_injective A C).mpr hinj
   have h3 : ringKrullDim (s.asIdeal.Fiber C) ≤ ringKrullDim ((⊥ : Ideal A).Fiber C) := by
-    rw [← topologicalKrullDim_fiber_specMap_eq A C s,
-      ← topologicalKrullDim_fiber_specMap_genericPoint_eq A C]
+    rw [← AlgebraicGeometry.topologicalKrullDim_fiber_specMap_eq A C s,
+      ← AlgebraicGeometry.topologicalKrullDim_fiber_specMap_genericPoint_eq A C]
     exact hdim
   exact Stacks.Divisors.fiber_zeroLocus_specMap_eq_sUnion_irreducibleComponents c s
     (Stacks.Divisors.isUnit_fiber_bot_of_mul_eq_algebraMap c d a ha heq.symm) h3
@@ -259,24 +261,24 @@ private theorem exists_minimalPrime_of_vertical
     [IsLocalRing A] [Algebra A C] [Algebra.FiniteType A C]
     (hinj : Function.Injective (algebraMap A C))
     (c d : C) (a : A) (ha : a ≠ 0) (heq : algebraMap A C a = c * d)
-    (q : Ideal C) [q.IsPrime] (hq : q.comap (algebraMap A C) = maximalIdeal A)
+    (q : Ideal C) [q.IsPrime] (hq : q.comap (algebraMap A C) = _root_.IsLocalRing.maximalIdeal A)
     (hc : c ∈ q)
     (hdim : let f := Spec.map (CommRingCat.ofHom (algebraMap A C));
-      topologicalKrullDim (f.fiber (closedPoint A)) ≤
+      topologicalKrullDim (f.fiber (_root_.IsLocalRing.closedPoint A)) ≤
         topologicalKrullDim (f.fiber (genericPoint (Spec (CommRingCat.of A))))) :
-    ∃ p ∈ ((maximalIdeal A).map (algebraMap A C)).minimalPrimes, p ≤ q ∧ c ∈ p := by
-  let J := (maximalIdeal A).map (algebraMap A C)
+    ∃ p ∈ ((_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)).minimalPrimes, p ≤ q ∧ c ∈ p := by
+  let J := (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)
   let f := Spec.map (CommRingCat.ofHom (algebraMap A C))
   let e := closedFiberHomeomorph A C
   obtain ⟨x, hx⟩ := (exists_comap_quotient_eq_iff q).mpr hq
-  have hex : f.fiberι (closedPoint A) (e x) = (⟨q, ‹_›⟩ : PrimeSpectrum C) :=
+  have hex : f.fiberι (_root_.IsLocalRing.closedPoint A) (e x) = (⟨q, ‹_›⟩ : PrimeSpectrum C) :=
     (closedFiberHomeomorph_apply x).trans (PrimeSpectrum.ext hx)
-  have hxc : e x ∈ (f.fiberι (closedPoint A)) ⁻¹' PrimeSpectrum.zeroLocus {c} := by
+  have hxc : e x ∈ (f.fiberι (_root_.IsLocalRing.closedPoint A)) ⁻¹' PrimeSpectrum.zeroLocus {c} := by
     intro z hz
     rcases Set.mem_singleton_iff.mp hz with rfl
     exact (congrArg PrimeSpectrum.asIdeal hex).symm ▸ hc
   rw [fiber_zeroLocus_eq_union_irreducibleComponents hinj c d a ha heq
-    (closedPoint A) hdim] at hxc
+    (_root_.IsLocalRing.closedPoint A) hdim] at hxc
   obtain ⟨D, ⟨hD, hDc⟩, hxD⟩ := hxc
   have hpre : e ⁻¹' D ∈ irreducibleComponents (PrimeSpectrum (C ⧸ J)) :=
     preimage_mem_irreducibleComponents hD e.isOpenEmbedding ⟨e x, hxD, x, rfl⟩
@@ -306,14 +308,14 @@ private theorem exists_minimalPrime_of_vertical_of_local_dimension
     [IsLocalRing A] [Algebra A C] [Algebra.FiniteType A C]
     (hinj : Function.Injective (algebraMap A C))
     (c d : C) (a : A) (ha : a ≠ 0) (heq : algebraMap A C a = c * d)
-    (x : PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C)))
+    (x : PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)))
     (hc : Ideal.Quotient.mk _ c ∈ x.asIdeal)
     (hdim : TopologicalSpace.localKrullDim
-      (PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C))) x ≤
+      (PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C))) x ≤
         (Cardinal.toENat (Algebra.trdeg A C) : WithBot ℕ∞)) :
-    ∃ p ∈ ((maximalIdeal A).map (algebraMap A C)).minimalPrimes,
+    ∃ p ∈ ((_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)).minimalPrimes,
       p ≤ x.asIdeal.comap (Ideal.Quotient.mk _) ∧ c ∈ p := by
-  let J := (maximalIdeal A).map (algebraMap A C)
+  let J := (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)
   obtain ⟨hbar, hhbar, hbound⟩ := exists_notMem_ringKrullDim_localization_le x
   obtain ⟨h, rfl⟩ := Ideal.Quotient.mk_surjective hbar
   let D := Localization.Away h
@@ -332,10 +334,10 @@ private theorem exists_minimalPrime_of_vertical_of_local_dimension
     exact hhbar
   have hqy : q = y.asIdeal.comap (algebraMap C D) :=
     (congrArg PrimeSpectrum.asIdeal hy).symm
-  have hqA : q.comap (algebraMap A C) = maximalIdeal A :=
+  have hqA : q.comap (algebraMap A C) = _root_.IsLocalRing.maximalIdeal A :=
     (exists_comap_quotient_eq_iff q).mp ⟨x, rfl⟩
   let E := D ⧸ J.map (algebraMap C D)
-  have hJD : J.map (algebraMap C D) = (maximalIdeal A).map (algebraMap A D) := by
+  have hJD : J.map (algebraMap C D) = (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A D) := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   have : IsLocalization.Away (Ideal.Quotient.mk J h) E := by
     have := (inferInstance : IsLocalization
@@ -348,7 +350,7 @@ private theorem exists_minimalPrime_of_vertical_of_local_dimension
   have htr : Algebra.trdeg A C = Algebra.trdeg A D :=
     trdeg_eq_of_isLocalization (Submonoid.powers h) hinj hM
   have hdimD : topologicalKrullDim
-      ((Spec.map (CommRingCat.ofHom (algebraMap A D))).fiber (closedPoint A)) ≤
+      ((Spec.map (CommRingCat.ofHom (algebraMap A D))).fiber (_root_.IsLocalRing.closedPoint A)) ≤
         topologicalKrullDim ((Spec.map (CommRingCat.ofHom (algebraMap A D))).fiber
           (genericPoint (Spec (CommRingCat.of A)))) := by
     rw [genericFiber_dimension_eq_trdeg hAD, ← htr,
@@ -396,31 +398,31 @@ private theorem closedFiber_localKrullDim_eq
     [Algebra A C] [Algebra A B] [Algebra C B] [IsScalarTower A C B]
     [IsLocalHom (algebraMap A B)] [Algebra.FiniteType A C]
     (q : Ideal C) [q.IsPrime] [IsLocalization.AtPrime B q]
-    (x : PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C)))
+    (x : PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)))
     (hx : x.asIdeal.comap (Ideal.Quotient.mk _) = q) :
-    let := (ResidueField.map (algebraMap A B)).toAlgebra
+    let := (_root_.IsLocalRing.ResidueField.map (algebraMap A B)).toAlgebra
     TopologicalSpace.localKrullDim
-      (PrimeSpectrum (C ⧸ (maximalIdeal A).map (algebraMap A C))) x =
-      ringKrullDim (B ⧸ (maximalIdeal A).map (algebraMap A B)) +
-        (Cardinal.toENat (Algebra.trdeg (ResidueField A) (ResidueField B)) :
+      (PrimeSpectrum (C ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C))) x =
+      ringKrullDim (B ⧸ (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A B)) +
+        (Cardinal.toENat (Algebra.trdeg (_root_.IsLocalRing.ResidueField A) (_root_.IsLocalRing.ResidueField B)) :
           WithBot ℕ∞) := by
-  let := (ResidueField.map (algebraMap A B)).toAlgebra
-  let J := (maximalIdeal A).map (algebraMap A C)
+  let := (_root_.IsLocalRing.ResidueField.map (algebraMap A B)).toAlgebra
+  let J := (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)
   let D := C ⧸ J
   let E := B ⧸ J.map (algebraMap C B)
-  let k := ResidueField A
-  have hJB : J.map (algebraMap C B) = (maximalIdeal A).map (algebraMap A B) := by
+  let k := _root_.IsLocalRing.ResidueField A
+  have hJB : J.map (algebraMap C B) = (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A B) := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
-  have hle : J.map (algebraMap C B) ≤ maximalIdeal B := by
-    rw [hJB, Ideal.map_le_iff_le_comap, maximalIdeal_comap]
+  have hle : J.map (algebraMap C B) ≤ _root_.IsLocalRing.maximalIdeal B := by
+    rw [hJB, Ideal.map_le_iff_le_comap, _root_.IsLocalRing.maximalIdeal_comap]
   have : Nontrivial E := Ideal.Quotient.nontrivial_iff.mpr
-    (ne_top_of_le_ne_top (maximalIdeal.isMaximal B).ne_top hle)
+    (ne_top_of_le_ne_top (_root_.IsLocalRing.maximalIdeal.isMaximal B).ne_top hle)
   have : IsLocalRing E := IsLocalRing.of_surjective'
     (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
   have : IsLocalHom (Ideal.Quotient.mk (J.map (algebraMap C B))) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
   let : Algebra k D := Ideal.Quotient.algebraQuotientOfLEComap
-    (Ideal.le_comap_map : maximalIdeal A ≤ J.comap (algebraMap A C))
+    (Ideal.le_comap_map : _root_.IsLocalRing.maximalIdeal A ≤ J.comap (algebraMap A C))
   have : IsScalarTower A k D := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : Algebra.FiniteType k D := Algebra.FiniteType.of_restrictScalars_finiteType A k D
   let : Algebra k E := ((algebraMap D E).comp (algebraMap k D)).toAlgebra
@@ -441,26 +443,26 @@ private theorem closedFiber_localKrullDim_eq
     have h := (inferInstance : IsLocalization
       (Algebra.algebraMapSubmonoid D q.primeCompl) E)
     rwa [hsub] at h
-  let f : ResidueField B →ₐ[k] ResidueField E :=
-    { ResidueField.map (Ideal.Quotient.mk (J.map (algebraMap C B))) with
+  let f : _root_.IsLocalRing.ResidueField B →ₐ[k] _root_.IsLocalRing.ResidueField E :=
+    { _root_.IsLocalRing.ResidueField.map (Ideal.Quotient.mk (J.map (algebraMap C B))) with
       commutes' z := by
-        obtain ⟨a, rfl⟩ := residue_surjective (R := A) z
-        change ResidueField.map _ (ResidueField.map (algebraMap A B) (residue A a)) = _
-        rw [ResidueField.map_residue, ResidueField.map_residue]
-        change residue E (Ideal.Quotient.mk _ (algebraMap A B a)) =
-          residue E (Ideal.Quotient.mk _ (algebraMap C B (algebraMap A C a)))
+        obtain ⟨a, rfl⟩ := _root_.IsLocalRing.residue_surjective (R := A) z
+        change _root_.IsLocalRing.ResidueField.map _ (_root_.IsLocalRing.ResidueField.map (algebraMap A B) (_root_.IsLocalRing.residue A a)) = _
+        rw [_root_.IsLocalRing.ResidueField.map_residue, _root_.IsLocalRing.ResidueField.map_residue]
+        change _root_.IsLocalRing.residue E (Ideal.Quotient.mk _ (algebraMap A B a)) =
+          _root_.IsLocalRing.residue E (Ideal.Quotient.mk _ (algebraMap C B (algebraMap A C a)))
         rw [← IsScalarTower.algebraMap_apply] }
   have hf : Function.Bijective f := by
     refine ⟨f.injective, fun z ↦ ?_⟩
-    obtain ⟨bbar, rfl⟩ := residue_surjective (R := E) z
+    obtain ⟨bbar, rfl⟩ := _root_.IsLocalRing.residue_surjective (R := E) z
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective bbar
-    exact ⟨residue B b, rfl⟩
+    exact ⟨_root_.IsLocalRing.residue B b, rfl⟩
   have ht := (AlgEquiv.ofBijective f hf).trdeg_eq
   have hd := IsLocalRing.localKrullDim_eq_ringKrullDim_add_trdeg k D E x.asIdeal
   rw [← ht] at hd
   change TopologicalSpace.localKrullDim (PrimeSpectrum D) x =
     ringKrullDim (B ⧸ J.map (algebraMap C B)) +
-      (Cardinal.toENat (Algebra.trdeg k (ResidueField B)) : WithBot ℕ∞) at hd
+      (Cardinal.toENat (Algebra.trdeg k (_root_.IsLocalRing.ResidueField B)) : WithBot ℕ∞) at hd
   rwa [hJB] at hd
 
 /-- **Stacks 053S.** Let `A ⊆ B` be an injective local homomorphism of local domains with `B`
@@ -474,11 +476,11 @@ public theorem injective_quotient_of_dimension_add_trdeg_eq
     [IsLocalHom (algebraMap A B)]
     (hinj : Function.Injective (algebraMap A B))
     (hB : IsEssentiallyOfFiniteType A B (algebraMap A B))
-    (g : B) (hg : g ∈ maximalIdeal B)
-    (hnot : ∀ q ∈ (Ideal.map (algebraMap A B) (maximalIdeal A)).minimalPrimes, g ∉ q)
-    (hdim : letI := (ResidueField.map (algebraMap A B)).toAlgebra;
-      ringKrullDim (B ⧸ Ideal.map (algebraMap A B) (maximalIdeal A)) +
-        (Cardinal.toENat (Algebra.trdeg (ResidueField A) (ResidueField B)) :
+    (g : B) (hg : g ∈ _root_.IsLocalRing.maximalIdeal B)
+    (hnot : ∀ q ∈ (Ideal.map (algebraMap A B) (_root_.IsLocalRing.maximalIdeal A)).minimalPrimes, g ∉ q)
+    (hdim : letI := (_root_.IsLocalRing.ResidueField.map (algebraMap A B)).toAlgebra;
+      ringKrullDim (B ⧸ Ideal.map (algebraMap A B) (_root_.IsLocalRing.maximalIdeal A)) +
+        (Cardinal.toENat (Algebra.trdeg (_root_.IsLocalRing.ResidueField A) (_root_.IsLocalRing.ResidueField B)) :
           WithBot ℕ∞) =
       (Cardinal.toENat (Algebra.trdeg A B) : WithBot ℕ∞)) :
     Function.Injective ((Ideal.Quotient.mk (Ideal.span {g})).comp (algebraMap A B)) := by
@@ -491,14 +493,14 @@ public theorem injective_quotient_of_dimension_add_trdeg_eq
   obtain ⟨C, hC, hft, hloc⟩ := exists_finiteType_subalgebra_localization
     (A := A) (B := B) {g, b}
   have : Algebra.FiniteType A C := hft
-  let q := (maximalIdeal B).comap C.val
+  let q := (_root_.IsLocalRing.maximalIdeal B).comap C.val
   have : IsLocalization.AtPrime B q := hloc
   let c : C := ⟨g, hC (by simp)⟩
   let d : C := ⟨b, hC (by simp)⟩
   have hAC : Function.Injective (algebraMap A C) := fun x y hxy ↦
     hinj (congrArg Subtype.val hxy)
-  let J := (maximalIdeal A).map (algebraMap A C)
-  obtain ⟨x, hxq⟩ := (exists_comap_quotient_eq_iff q).mpr (maximalIdeal_comap (algebraMap A B))
+  let J := (_root_.IsLocalRing.maximalIdeal A).map (algebraMap A C)
+  obtain ⟨x, hxq⟩ := (exists_comap_quotient_eq_iff q).mpr (_root_.IsLocalRing.maximalIdeal_comap (algebraMap A B))
   have hM : q.primeCompl ≤ nonZeroDivisors C := fun z hz ↦
     mem_nonZeroDivisors_of_ne_zero (fun h ↦ hz (h ▸ q.zero_mem))
   have htr : Algebra.trdeg A C = Algebra.trdeg A B :=
@@ -509,8 +511,9 @@ public theorem injective_quotient_of_dimension_add_trdeg_eq
   obtain ⟨p, hp, hpq, hcp⟩ := exists_minimalPrime_of_vertical_of_local_dimension
     hAC c d a ha0 (Subtype.ext hb) x
     (show c ∈ x.asIdeal.comap (Ideal.Quotient.mk J) by rw [hxq]; exact hg) hlocal
-  exact notMem_minimalPrime_of_localization q (maximalIdeal A) c hnot hp (hpq.trans_eq hxq) hcp
+  exact notMem_minimalPrime_of_localization q (_root_.IsLocalRing.maximalIdeal A) c hnot hp (hpq.trans_eq hxq) hcp
 
 end IsLocalRing
 
 end
+end Stacks

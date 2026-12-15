@@ -73,13 +73,15 @@ factorization as well.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P Q R : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -136,13 +138,14 @@ theorem chartRingHom_smallEtaleComp (W : SmallEtale B S hS R.obj) (V : SmallEtal
 `R` and `V` of `Q`, the morphism of schemes attached to the composite section
 `AlgebraicGeometry.Space.chartSectionComp` is the composite `U ⟶ V ⟶ W` of the two chart
 morphisms. -/
-theorem chartSchemeHom_smallEtaleComp (W : SmallEtale B S hS R.obj) [IsAffine (chartSch W)]
-    (V : SmallEtale B S hS Q.obj) [IsAffine (chartSch V)] (U : SmallEtale B S hS P.obj)
+theorem chartSchemeHom_smallEtaleComp (W : SmallEtale B S hS R.obj) [AlgebraicGeometry.IsAffine (chartSch W)]
+    (V : SmallEtale B S hS Q.obj) [AlgebraicGeometry.IsAffine (chartSch V)] (U : SmallEtale B S hS P.obj)
     (t : (invRep χ W).obj.obj (op V)) (s : (invRep ψ V).obj.obj (op U)) :
     chartSchemeHom (smallEtaleComp B S hS χ ψ) W U (chartSectionComp χ ψ W V U t s) =
       chartSchemeHom ψ V U s ≫ chartSchemeHom χ W V t := by
-  apply ext_of_isAffine
-  rw [chartSchemeHom_appTop, Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [chartSchemeHom_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop,
     chartRingHom_smallEtaleComp, ← chartSchemeHom_appTop ψ V U s]
 
 end AlgebraicGeometry.Space
+end Stacks

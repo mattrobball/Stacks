@@ -71,8 +71,8 @@ are carried across the comparison of the two models.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -90,11 +90,11 @@ variable {X : Scheme.{u}}
 [Stacks, Tag 0FPD] for the monoidal structure of [Stacks, Tag 0FPT], of which
 `AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal` is a re-seating. -/
 theorem isPerfect_of_exactPairing_canonical (M N : DerivedCategory X.Modules)
-    (p : letI := Scheme.Modules.canonicalDerivedMonoidal X; ExactPairing M N) :
+    (p : letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X; ExactPairing M N) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) M := by
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf
   exact Stacks.Cohomology.LeftDualPerfect.isPerfect_of_exactPairing X.toRingedSpace M N
-    (exactPairingOfReseat (Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso X.sheaf)
+    (CategoryTheory.MonoidalCategory.exactPairingOfReseat (Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso X.sheaf)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.sheaf) M N p)
 
 /-- **A perfect object has a right dual** for the re-seated derived tensor product: its derived
@@ -102,11 +102,11 @@ dual ([Stacks, Tag 0FPC]), carried from the standard model. -/
 @[instance_reducible]
 def hasRightDualOfIsPerfect (A : DerivedCategory X.Modules)
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) A) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     HasRightDual A :=
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   @HasRightDual.mk _ _ _ A (Stacks.SheafOfModules.derivedDual X.sheaf A)
-    (Scheme.Modules.exactPairingOfStandard X A _
+    (AlgebraicGeometry.Scheme.Modules.exactPairingOfStandard X A _
       (exactPairingDerivedDualStandard A
         ((AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff A).2 hA)))
 
@@ -115,10 +115,10 @@ exact pairings is one. -/
 theorem isPerfect_tensorObj_canonical {A B : DerivedCategory X.Modules}
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) A)
     (hB : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) B) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       (show DerivedCategory X.Modules from A ⊗ B) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let : HasRightDual A := hasRightDualOfIsPerfect A hA
   let : HasRightDual B := hasRightDualOfIsPerfect B hB
   exact isPerfect_of_exactPairing_canonical _ _ (ExactPairing.tensor (Y₁ := Aᘁ) (Y₂ := Bᘁ))
@@ -127,11 +127,11 @@ theorem isPerfect_tensorObj_canonical {A B : DerivedCategory X.Modules}
 exact pairing of `A` with `Aᘁ` swaps to one of `Aᘁ` with `A`. -/
 theorem isPerfect_rightDual_canonical (A : DerivedCategory X.Modules)
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) A) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     letI : HasRightDual A := hasRightDualOfIsPerfect A hA
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       (show DerivedCategory X.Modules from Aᘁ) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let : BraidedCategory (DerivedCategory X.Modules) :=
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf).toBraidedCategory
   let : HasRightDual A := hasRightDualOfIsPerfect A hA
@@ -140,14 +140,14 @@ theorem isPerfect_rightDual_canonical (A : DerivedCategory X.Modules)
 /-- **Twisting by an invertible object preserves and reflects perfectness.** An invertible object
 and its inverse are perfect, having exact pairings with each other, and `A ≅ (A ⊗ Z) ⊗ Z⁻¹`. -/
 theorem inverseImage_tensorRight_isPerfect (Z : DerivedCategory X.Modules)
-    (hZ : letI := Scheme.Modules.canonicalDerivedMonoidal X; HasInverse Z) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    (hZ : letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X; CategoryTheory.MonoidalCategory.HasInverse Z) :
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     (show ObjectProperty (DerivedCategory X.Modules) from
       fun K => Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K).inverseImage
         (MonoidalCategory.tensorRight Z) =
       fun K : DerivedCategory X.Modules =>
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let : BraidedCategory (DerivedCategory X.Modules) :=
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf).toBraidedCategory
   let p : ExactPairing Z hZ.inv := hZ.exactPairing
@@ -167,9 +167,9 @@ theorem inverseImage_tensorRight_isPerfect (Z : DerivedCategory X.Modules)
 /-- **The re-seated derived tensor product is additive in each variable**: fixing either argument
 gives a triangulated functor ([Stacks, Tag 06YU]). -/
 theorem monoidalPreadditive_canonicalDerivedMonoidal :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     MonoidalPreadditive (DerivedCategory X.Modules) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let T := Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.sheaf
   have hl : ∀ K, (T.tensor.flip.obj K).Additive := fun K => by
     let := T.commShift_left K
@@ -199,35 +199,35 @@ theorem isDualizingComplex_standard_dualizingComplexOverField :
       (dualizingComplexOverField Y.hom).obj := by
   have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
   refine (isDualizingComplex_modelEquiv_iff (HasDerivedCategory.standard _)
-    (Scheme.Modules.hasDerivedCategory Y.left) _).1 ?_
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y.left) _).1 ?_
   exact isDualizingComplex_of_iso
-    ((Scheme.Modules.schemeModulesComparisonFunctorIso Y.left).app _)
+    ((AlgebraicGeometry.Scheme.Modules.schemeModulesComparisonFunctorIso Y.left).app _)
     (isDualizingComplex_relativeDualizingComplex_of_isProper Y.hom)
 
 /-- **`ω_X^•` is invertible**, for the re-seated derived tensor product, when `X` is
 Gorenstein: [Stacks, Tag 0BFQ] at the standard model, carried to the locally small model along the
 monoidal comparison of the two models and then to the re-seating. -/
 theorem isInvertible_dualizingComplexOverField [AlgebraicGeometry.IsGorenstein Y.left] :
-    letI := Scheme.Modules.canonicalDerivedMonoidal Y.left
-    IsInvertible (dualizingComplexOverField Y.hom).obj := by
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left
+    CategoryTheory.MonoidalCategory.IsInvertible (dualizingComplexOverField Y.hom).obj := by
   have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
   have h₀ := (isGorenstein_iff_isInvertible_dualizingComplex (X := Y.left) _
     (isDualizingComplex_standard_dualizingComplexOverField Y)).1 inferInstance
   let G := (StacksDraft.DerivedModel.schemeModulesComparison Y.left).functor
   let hstd : MonoidalCategory (@DerivedCategory Y.left.Modules _ _
       (HasDerivedCategory.standard _)) :=
-    @Scheme.Modules.derivedMonoidal Y.left (HasDerivedCategory.standard _)
+    @AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y.left (HasDerivedCategory.standard _)
   let hls : MonoidalCategory (DerivedCategory Y.left.Modules) :=
-    Scheme.Modules.derivedMonoidal Y.left
+    AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y.left
   let : G.Monoidal :=
     Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidalModelComparison Y.left.sheaf
       (HasDerivedCategory.standard _) inferInstance G
       (StacksDraft.DerivedModel.shrinkComparisonQhIso Y.left.Modules).symm
-  have h₁ : IsInvertible (G.obj (dualizingComplexOverField Y.hom).obj) :=
-    IsInvertible.mapOfTensorIsos G h₀ (Functor.Monoidal.εIso G)
+  have h₁ : CategoryTheory.MonoidalCategory.IsInvertible (G.obj (dualizingComplexOverField Y.hom).obj) :=
+    CategoryTheory.MonoidalCategory.IsInvertible.mapOfTensorIsos G h₀ (Functor.Monoidal.εIso G)
       (fun A B => Functor.Monoidal.μIso G A B)
-  exact @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
-    (Scheme.Modules.derivedMonoidal Y.left) _ _ (Scheme.Modules.canonicalDerivedMonoidal Y.left)
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+    (AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y.left) _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left)
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Y.left.sheaf).toBraidedCategory
     (𝟭 _) (fun A B => ((Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso
       Y.left.sheaf).app A).app B)
@@ -236,9 +236,9 @@ theorem isInvertible_dualizingComplexOverField [AlgebraicGeometry.IsGorenstein Y
 /-- **The trace pairing is perfect**, read for the re-seated derived tensor product, whose unit is
 `𝒪_X[0]`: `Stacks.Duality.bijective_structureSheafTrace_comp`. -/
 theorem bijective_traceDual_structureSheafTrace (E : quasiCoherentDerivedCategory Y.left) :
-    letI := modulesLinear k Y
-    letI := Scheme.Modules.canonicalDerivedMonoidal Y.left
-    Function.Bijective (SerreTrace.traceDual (dualizingComplexOverField Y.hom).obj
+    letI := AlgebraicGeometry.modulesLinear k Y
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left
+    Function.Bijective (CategoryTheory.SerreTrace.traceDual (dualizingComplexOverField Y.hom).obj
       (structureSheafTrace Y) E.obj) :=
   bijective_structureSheafTrace_comp Y E
 
@@ -247,12 +247,12 @@ theorem bijective_traceDual_structureSheafTrace (E : quasiCoherentDerivedCategor
 ([Stacks, Tag 0FXU]). -/
 theorem finiteDimensional_hom_unit (E : DerivedCategory Y.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) E) :
-    letI := modulesLinear k Y
-    letI := Scheme.Modules.canonicalDerivedMonoidal Y.left
+    letI := AlgebraicGeometry.modulesLinear k Y
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left
     FiniteDimensional k (𝟙_ (DerivedCategory Y.left.Modules) ⟶ E) := by
-  let := modulesLinear k Y
-  let := Scheme.Modules.canonicalDerivedMonoidal Y.left
-  have : IsNoetherian Y.left :=
+  let := AlgebraicGeometry.modulesLinear k Y
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left
+  have : AlgebraicGeometry.IsNoetherian Y.left :=
     Stacks.AlgebraicGeometry.ProperSupportCoherent.isNoetherian_of_isProper_over_field Y
   have hO : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace)
       (𝟙_ (DerivedCategory Y.left.Modules)) :=
@@ -260,7 +260,7 @@ theorem finiteDimensional_hom_unit (E : DerivedCategory Y.left.Modules)
   have hb := fun F
       (hF : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) F) =>
     @Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect Y.left _
-      (HasDerivedCategory.standard _) _ ((PerfectApproximation.isPerfect_standard_iff _).2 hF)
+      (HasDerivedCategory.standard _) _ ((AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff _).2 hF)
   have bO := hb _ hO
   have bE := hb _ hE
   let G := StacksDraft.DerivedModel.schemeModulesComparison Y.left
@@ -288,13 +288,13 @@ the derived category (the K-flat comparison of [Stacks, Tag 06YU]), and a functo
 linear localization is linear (`CategoryTheory.Localization.functor_linear_iff`). The other
 variable follows by the symmetry. -/
 theorem monoidalLinear_canonicalDerivedMonoidal (Z : Over (Spec (CommRingCat.of k))) :
-    letI : Linear k Z.left.Modules := modulesLinear k Z
-    letI := Scheme.Modules.canonicalDerivedMonoidal Z.left
+    letI : Linear k Z.left.Modules := AlgebraicGeometry.modulesLinear k Z
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z.left
     haveI := monoidalPreadditive_canonicalDerivedMonoidal (X := Z.left)
     MonoidalLinear k (DerivedCategory Z.left.Modules) := by
-  let : Linear k Z.left.Modules := modulesLinear k Z
-  let : Linear k (Stacks.DerivedTensor.RingedSite.Modules Z.left.sheaf) := modulesLinear k Z
-  let := Scheme.Modules.canonicalDerivedMonoidal Z.left
+  let : Linear k Z.left.Modules := AlgebraicGeometry.modulesLinear k Z
+  let : Linear k (Stacks.DerivedTensor.RingedSite.Modules Z.left.sheaf) := AlgebraicGeometry.modulesLinear k Z
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z.left
   let : BraidedCategory (DerivedCategory Z.left.Modules) :=
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Z.left.sheaf).toBraidedCategory
   have := monoidalPreadditive_canonicalDerivedMonoidal (X := Z.left)
@@ -303,7 +303,7 @@ theorem monoidalLinear_canonicalDerivedMonoidal (Z : Over (Spec (CommRingCat.of 
   let Q : CochainComplex Z.left.Modules ℤ ⥤ DerivedCategory Z.left.Modules := DerivedCategory.Q
   -- tensoring sheaves of modules on the right is `k`-linear
   have hmod : ∀ M, (F.flip.obj M).Linear k := fun M => by
-    have : (F.obj M).Linear k := tensorLeft_linear k Z M
+    have : (F.obj M).Linear k := AlgebraicGeometry.tensorLeft_linear k Z M
     exact Functor.linear_of_iso _
       ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding Z.left.sheaf).app M)
   -- every object is the class of a K-flat complex
@@ -364,13 +364,13 @@ on `D_perf(𝒪_X)`: there is a Serre equivalence of `D_perf(𝒪_X)` (`Category
 whose functor is derived tensoring with `ω_X^•`. -/
 @[stacks 0FY8]
 def serreEquivalenceOfIsGorenstein [AlgebraicGeometry.IsGorenstein Y.left] :
-    letI : Linear k Y.left.Modules := modulesLinear k Y
-    { E : SerreEquivalence k (C := perfectDerived Y.left) //
+    letI : Linear k Y.left.Modules := AlgebraicGeometry.modulesLinear k Y
+    { E : CategoryTheory.SerreEquivalence k (C := AlgebraicGeometry.perfectDerived Y.left) //
       Nonempty (E.equivalence.functor ⋙ ObjectProperty.ι _ ≅ ObjectProperty.ι _ ⋙
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
           Y.left.toRingedSpace.sheaf).flip.obj (dualizingComplexOverField Y.hom).obj) } := by
-  let : Linear k Y.left.Modules := modulesLinear k Y
-  let := Scheme.Modules.canonicalDerivedMonoidal Y.left
+  let : Linear k Y.left.Modules := AlgebraicGeometry.modulesLinear k Y
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y.left
   let : BraidedCategory (DerivedCategory Y.left.Modules) :=
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Y.left.sheaf).toBraidedCategory
   have : MonoidalPreadditive (DerivedCategory Y.left.Modules) :=
@@ -381,7 +381,7 @@ def serreEquivalenceOfIsGorenstein [AlgebraicGeometry.IsGorenstein Y.left] :
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) K) :=
     @Stacks.Cohomology.PerfectComplexes.isClosedUnderIsomorphisms_isPerfect.{u, u, u}
       Y.left.toRingedSpace inferInstance
-  refine ⟨SerreEquivalence.ofTensorInvertible
+  refine ⟨CategoryTheory.SerreEquivalence.ofTensorInvertible
     (fun K : DerivedCategory Y.left.Modules =>
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) K)
     (fun A hA => hasRightDualOfIsPerfect A hA) (dualizingComplexOverField Y.hom).obj
@@ -393,11 +393,11 @@ def serreEquivalenceOfIsGorenstein [AlgebraicGeometry.IsGorenstein Y.left] :
     (fun A B hA hB => isPerfect_tensorObj_canonical (isPerfect_rightDual_canonical A hA) hB)
     (fun E hE => finiteDimensional_hom_unit Y E hE)
     (fun E hE => bijective_traceDual_structureSheafTrace Y
-      ⟨E, isQuasicoherentDerived_of_isPseudoCoherent Y.left E
+      ⟨E, AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent Y.left E
         (AlgebraicGeometry.RingedSpace.IsPerfect.isPseudoCoherent hE)⟩),
     ⟨eqToIso ?_⟩⟩
   change ObjectProperty.ι _ ⋙ (curriedTensor (DerivedCategory Y.left.Modules)).flip.obj _ = _
-  rw [Scheme.Modules.curriedTensor_canonicalDerivedMonoidal]
+  rw [AlgebraicGeometry.Scheme.Modules.curriedTensor_canonicalDerivedMonoidal]
   rfl
 
 end Stacks.Duality

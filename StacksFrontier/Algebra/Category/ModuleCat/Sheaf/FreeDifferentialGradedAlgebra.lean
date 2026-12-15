@@ -121,13 +121,15 @@ its uniqueness; the tower is `DifferentialGradedAlgebraResolutionTower.lean`.
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -486,7 +488,7 @@ noncomputable def algDAdd (n : ℤ) (U : Cᵒᵖ) :
 sheafification of the Leibniz extension of `δ`. -/
 noncomputable def algD (n : ℤ) :
     algPiece (Osharp := Osharp) 𝒮 n ⟶ algPiece (Osharp := Osharp) 𝒮 (n + 1) :=
-  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (toRingCat J Osharp).obj)
+  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (algPres (Osharp := Osharp) 𝒮 n).presheaf)
       (algPiece (Osharp := Osharp) 𝒮 (n + 1)).isSheaf).symm (algDHom 𝒮 δ n)⟩
 
@@ -496,7 +498,7 @@ theorem algD_toSheaf (n : ℤ) (U : Cᵒᵖ) (a : algSections Osharp 𝒮 n U) :
   congrArg (fun φ : (algPres (Osharp := Osharp) 𝒮 n).presheaf ⟶
       (algPiece (Osharp := Osharp) 𝒮 (n + 1)).val.presheaf => φ.app U a)
     (PresheafOfModules.comp_toPresheaf_map_sheafifyHomEquiv'_symm_hom
-      (𝟙 (toRingCat J Osharp).obj)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (algPres (Osharp := Osharp) 𝒮 n).presheaf)
       (algPiece (Osharp := Osharp) 𝒮 (n + 1)).isSheaf (algDHom 𝒮 δ n))
 
@@ -923,7 +925,7 @@ theorem algD_comp_algD (n : ℤ) : algD 𝒮 δ n ≫ algD 𝒮 δ (n + 1) = 0 :
 
 /-- The cochain complex of the pieces of `O⟨S⟩` with the Leibniz extension of `δ` as its
 differential. -/
-noncomputable def algComplex : CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ where
+noncomputable def algComplex : CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ where
   X := algPiece (Osharp := Osharp) 𝒮
   d := algDRel 𝒮 δ
   shape _ _ h := algDRel_eq_zero 𝒮 δ h
@@ -948,7 +950,7 @@ noncomputable def algComplex : CochainComplex (SheafOfModules.{t} (toRingCat J O
 closed derivation datum `δ` as its differential. This is the stage `Aᵢ₊₁ = O⟨S₀ ⨿ … ⨿ Sᵢ₊₁⟩` of the
 source's tower: the generators are free, the differential is prescribed on them and extended by the
 Leibniz rule. -/
-noncomputable def freeDGAlgebra : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp) where
+noncomputable def freeDGAlgebra : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   complex := algComplex 𝒮 δ hδ
   mul n i := algMul 𝒮 n i
   one := algOne 𝒮
@@ -983,3 +985,4 @@ theorem freeDGAlgebra_toGradedAlgebra :
 end SheafOfModules
 
 end
+end Stacks

@@ -91,14 +91,16 @@ far.  Nor is the pentagon transported to the derived category here.
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   {L : C ⥤ D} {U : D ⥤ C}
@@ -122,7 +124,7 @@ def laxTensorOfMonoidalIso (adj : L ⊣ U)
 adjunction gives the inverse monoidality comparison followed by the tensor of the two counits. -/
 theorem map_laxTensorOfMonoidalIso_comp_counit (adj : L ⊣ U)
     (m : ∀ K M : C, L.obj K ⊗ L.obj M ≅ L.obj (K ⊗ M)) (X Y : D) :
-    L.map (adj.laxTensorOfMonoidalIso m X Y) ≫ adj.counit.app (X ⊗ Y) =
+    L.map ((Adjunction.laxTensorOfMonoidalIso adj m X Y)) ≫ adj.counit.app (X ⊗ Y) =
       (m (U.obj X) (U.obj Y)).inv ≫ (adj.counit.app X ⊗ₘ adj.counit.app Y) :=
   (adj.homEquiv (U.obj X ⊗ U.obj Y) (X ⊗ Y)).symm_apply_apply _
 
@@ -151,28 +153,28 @@ theorem laxTensorOfMonoidalIso_associativity (adj : L ⊣ U)
           (α_ (L.obj K) (L.obj M) (L.obj N)).hom =
         L.map (α_ K M N).hom ≫ (m K (M ⊗ N)).inv ≫ (𝟙 (L.obj K) ⊗ₘ (m M N).inv))
     (X Y Z : D) :
-    (adj.laxTensorOfMonoidalIso m X Y ⊗ₘ 𝟙 (U.obj Z)) ≫
-        adj.laxTensorOfMonoidalIso m (X ⊗ Y) Z ≫ U.map (α_ X Y Z).hom =
+    ((Adjunction.laxTensorOfMonoidalIso adj m X Y) ⊗ₘ 𝟙 (U.obj Z)) ≫
+        (Adjunction.laxTensorOfMonoidalIso adj m (X ⊗ Y) Z) ≫ U.map (α_ X Y Z).hom =
       (α_ (U.obj X) (U.obj Y) (U.obj Z)).hom ≫
-        (𝟙 (U.obj X) ⊗ₘ adj.laxTensorOfMonoidalIso m Y Z) ≫
-          adj.laxTensorOfMonoidalIso m X (Y ⊗ Z) := by
-  have hXY := adj.map_laxTensorOfMonoidalIso_comp_counit m X Y
-  have hYZ := adj.map_laxTensorOfMonoidalIso_comp_counit m Y Z
-  have h1 : (L.map (adj.laxTensorOfMonoidalIso m X Y) ⊗ₘ L.map (𝟙 (U.obj Z))) ≫
+        (𝟙 (U.obj X) ⊗ₘ (Adjunction.laxTensorOfMonoidalIso adj) m Y Z) ≫
+          (Adjunction.laxTensorOfMonoidalIso adj m X (Y ⊗ Z)) := by
+  have hXY := (Adjunction.map_laxTensorOfMonoidalIso_comp_counit adj m X Y)
+  have hYZ := (Adjunction.map_laxTensorOfMonoidalIso_comp_counit adj m Y Z)
+  have h1 : (L.map ((Adjunction.laxTensorOfMonoidalIso adj m X Y)) ⊗ₘ L.map (𝟙 (U.obj Z))) ≫
         (adj.counit.app (X ⊗ Y) ⊗ₘ adj.counit.app Z) =
       ((m (U.obj X) (U.obj Y)).inv ⊗ₘ 𝟙 (L.obj (U.obj Z))) ≫
         ((adj.counit.app X ⊗ₘ adj.counit.app Y) ⊗ₘ adj.counit.app Z) := by
-    rw [tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, hXY, Functor.map_id]
-  have h2 : (L.map (𝟙 (U.obj X)) ⊗ₘ L.map (adj.laxTensorOfMonoidalIso m Y Z)) ≫
+    rw [tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, hXY, CategoryTheory.Functor.map_id]
+  have h2 : (L.map (𝟙 (U.obj X)) ⊗ₘ L.map ((Adjunction.laxTensorOfMonoidalIso adj m Y Z))) ≫
         (adj.counit.app X ⊗ₘ adj.counit.app (Y ⊗ Z)) =
       (𝟙 (L.obj (U.obj X)) ⊗ₘ (m (U.obj Y) (U.obj Z)).inv) ≫
         (adj.counit.app X ⊗ₘ (adj.counit.app Y ⊗ₘ adj.counit.app Z)) := by
-    rw [tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, hYZ, Functor.map_id]
-  have hstar : L.map (adj.laxTensorOfMonoidalIso m X Y ⊗ₘ 𝟙 (U.obj Z)) ≫
+    rw [tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, hYZ, CategoryTheory.Functor.map_id]
+  have hstar : L.map ((Adjunction.laxTensorOfMonoidalIso adj m X Y) ⊗ₘ 𝟙 (U.obj Z)) ≫
         ((m (U.obj (X ⊗ Y)) (U.obj Z)).inv ≫
           (adj.counit.app (X ⊗ Y) ⊗ₘ adj.counit.app Z)) ≫ (α_ X Y Z).hom =
       L.map (α_ (U.obj X) (U.obj Y) (U.obj Z)).hom ≫
-        L.map (𝟙 (U.obj X) ⊗ₘ adj.laxTensorOfMonoidalIso m Y Z) ≫
+        L.map (𝟙 (U.obj X) ⊗ₘ (Adjunction.laxTensorOfMonoidalIso adj) m Y Z) ≫
           ((m (U.obj X) (U.obj (Y ⊗ Z))).inv ≫
             (adj.counit.app X ⊗ₘ adj.counit.app (Y ⊗ Z))) := by
     have hα : ((adj.counit.app X ⊗ₘ adj.counit.app Y) ⊗ₘ adj.counit.app Z) ≫
@@ -181,19 +183,20 @@ theorem laxTensorOfMonoidalIso_associativity (adj : L ⊣ U)
           (adj.counit.app X ⊗ₘ (adj.counit.app Y ⊗ₘ adj.counit.app Z)) :=
       associator_naturality _ _ _
     simp only [Category.assoc]
-    rw [reassoc_of% (hnat (adj.laxTensorOfMonoidalIso m X Y) (𝟙 (U.obj Z))),
+    rw [reassoc_of% (hnat ((Adjunction.laxTensorOfMonoidalIso adj m X Y)) (𝟙 (U.obj Z))),
       reassoc_of% h1, hα,
       reassoc_of% (hpent (U.obj X) (U.obj Y) (U.obj Z)),
-      reassoc_of% (hnat (𝟙 (U.obj X)) (adj.laxTensorOfMonoidalIso m Y Z)), h2]
+      reassoc_of% (hnat (𝟙 (U.obj X)) ((Adjunction.laxTensorOfMonoidalIso adj m Y Z))), h2]
   apply (adj.homEquiv _ _).symm.injective
-  simp only [homEquiv_counit, Functor.map_comp, Category.assoc, counit_naturality]
-  rw [reassoc_of% (adj.map_laxTensorOfMonoidalIso_comp_counit m (X ⊗ Y) Z),
-    adj.map_laxTensorOfMonoidalIso_comp_counit m X (Y ⊗ Z)]
+  simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc, Adjunction.counit_naturality]
+  rw [reassoc_of% ((Adjunction.map_laxTensorOfMonoidalIso_comp_counit adj m (X ⊗ Y) Z)),
+    (Adjunction.map_laxTensorOfMonoidalIso_comp_counit adj m X (Y ⊗ Z))]
   simpa only [Category.assoc] using hstar
 
 end CategoryTheory.Adjunction
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -238,8 +241,8 @@ same transpose, written once concretely and once generically. -/
 public theorem restrictScalarsLaxTensor_eq_laxTensorOfMonoidalIso
     (X Y : CochainComplex (ModuleCat.{u} S) ℤ) :
     restrictScalarsLaxTensor f X Y =
-      (extendRestrictScalarsComplexAdj f).laxTensorOfMonoidalIso
-        (extendScalarsMonoidalIso f) X Y :=
+      (CategoryTheory.Adjunction.laxTensorOfMonoidalIso (extendRestrictScalarsComplexAdj f)
+        (extendScalarsMonoidalIso f) X Y) :=
   rfl
 
 /-- **The pentagon of the lax monoidal structure map of restriction of scalars.**
@@ -268,7 +271,7 @@ public theorem restrictScalarsLaxTensor_associativity
         (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj X) ⊗ₘ
             restrictScalarsLaxTensor f Y Z) ≫
           restrictScalarsLaxTensor f X (Y ⊗ Z) :=
-  Adjunction.laxTensorOfMonoidalIso_associativity (extendRestrictScalarsComplexAdj f)
+  CategoryTheory.Adjunction.laxTensorOfMonoidalIso_associativity (extendRestrictScalarsComplexAdj f)
     (extendScalarsMonoidalIso f)
     (fun a b => extendScalarsMonoidalIso_inv_naturality f a b)
     (extendScalarsMonoidalIso_inv_pentagon f) X Y Z
@@ -276,3 +279,4 @@ public theorem restrictScalarsLaxTensor_associativity
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

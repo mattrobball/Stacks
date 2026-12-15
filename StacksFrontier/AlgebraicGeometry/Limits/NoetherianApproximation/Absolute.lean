@@ -49,25 +49,27 @@ morphisms out of it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme of finite type over the terminal scheme is Noetherian: the terminal scheme is the
 spectrum of a universe lift of `ℤ`, which is Noetherian, and both finite type and
 quasi-compactness of the structural morphism pass to the source. -/
 @[ega "IV 1.3.3" "special case"]
-public lemma isNoetherian_of_locallyOfFiniteType_terminalFrom (Y : Scheme.{u})
-    (hft : LocallyOfFiniteType (terminal.from Y))
-    (hqc : QuasiCompact (terminal.from Y)) : IsNoetherian Y := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (.of (ULift.{u} ℤ)) :=
+public lemma isNoetherian_of_locallyOfFiniteType_terminalFrom (Y : AlgebraicGeometry.Scheme.{u})
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y))
+    (hqc : AlgebraicGeometry.QuasiCompact (terminal.from Y)) : AlgebraicGeometry.IsNoetherian Y := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) :=
     terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal
-  have : LocallyOfFiniteType (terminal.from Y) := hft
-  have : QuasiCompact (terminal.from Y) := hqc
-  have : LocallyOfFiniteType (terminal.from Y ≫ e.hom) := inferInstance
-  have : QuasiCompact (terminal.from Y ≫ e.hom) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y) := hft
+  have : AlgebraicGeometry.QuasiCompact (terminal.from Y) := hqc
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y ≫ e.hom) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (terminal.from Y ≫ e.hom) := inferInstance
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   exact isNoetherian_of_locallyOfFiniteType (terminal.from Y ≫ e.hom)
@@ -76,23 +78,23 @@ public lemma isNoetherian_of_locallyOfFiniteType_terminalFrom (Y : Scheme.{u})
 limit of a directed system of schemes of finite type over the integers with affine transition
 morphisms. -/
 @[stacks 01ZA]
-public theorem exists_isLimit_finiteType (S : Scheme.{u}) [CompactSpace S]
+public theorem exists_isLimit_finiteType (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S]
     [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D),
-      (∀ {i j : Iᵒᵖ} (v : i ⟶ j), IsAffineHom (D.map v)) ∧
-      (∀ i, LocallyOfFiniteType (terminal.from (D.obj i))) ∧
-      (∀ i, QuasiCompact (terminal.from (D.obj i))) ∧
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D),
+      (∀ {i j : Iᵒᵖ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)) ∧
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))) ∧
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))) ∧
       Nonempty (IsLimit c) ∧ c.pt = S := by
-  let E : Scheme.{u} := ((⊥ : S.Opens) : Scheme.{u})
+  let E : AlgebraicGeometry.Scheme.{u} := ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
   have : IsEmpty E := Subtype.isEmpty_false
-  let D₀ : PUnit.{u + 1}ᵒᵈ ⥤ Scheme.{u} := (Functor.const _).obj E
-  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (v : i ⟶ j), IsAffineHom (D₀.map v) := fun _ =>
-    (inferInstance : IsAffineHom (𝟙 E))
-  have : ∀ i, LocallyOfFiniteType (terminal.from (D₀.obj i)) := fun _ =>
-    (inferInstance : LocallyOfFiniteType (terminal.from E))
-  have : ∀ i, QuasiCompact (terminal.from (D₀.obj i)) := fun _ =>
-    (inferInstance : QuasiCompact (terminal.from E))
+  let D₀ : PUnit.{u + 1}ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} := (Functor.const _).obj E
+  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D₀.map v) := fun _ =>
+    (inferInstance : AlgebraicGeometry.IsAffineHom (𝟙 E))
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D₀.obj i)) := fun _ =>
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (terminal.from E))
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D₀.obj i)) := fun _ =>
+    (inferInstance : AlgebraicGeometry.QuasiCompact (terminal.from E))
   let p : (Functor.const PUnit.{u + 1}ᵒᵈ).obj E ⟶ D₀ := { app := fun _ => 𝟙 E }
   have hp : IsLimit (Cone.mk E p) := by
     refine { lift := fun s => s.π.app (OrderDual.toDual PUnit.unit), fac := ?_, uniq := ?_ }
@@ -101,7 +103,7 @@ public theorem exists_isLimit_finiteType (S : Scheme.{u}) [CompactSpace S]
       exact Category.comp_id _
     · intro s m hm
       simpa [p] using hm (OrderDual.toDual PUnit.unit)
-  have : CompactSpace ((⊥ : S.Opens) : Scheme.{u}) := inferInstanceAs (CompactSpace E)
+  have : CompactSpace ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (CompactSpace E)
   obtain ⟨A⟩ := exists_finiteTypeApproximation D₀ S ⊥ p hp
   let _ : Preorder A.indexType := A.indexPreorder
   let e : A.indexTypeᵒᵖ ≌ A.indexTypeᵒᵈ := (orderDualEquivalence A.indexType).symm
@@ -129,26 +131,27 @@ No `@[stacks 01ZA]` attribute is attached: Stacks 01ZA is registered on
 `AlgebraicGeometry.exists_isLimit_finiteType` above, whose conclusion is the tag's, and the
 clauses added here are not part of the tag's statement. -/
 @[ega "IV 8.13.5" "partial", sga "3 VIB 10.10" "partial", sga "3 XI 4.3" "Base approximation"]
-public theorem exists_isLimit_finiteType_isNoetherian (S : Scheme.{u}) [CompactSpace S]
+public theorem exists_isLimit_finiteType_isNoetherian (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S]
     [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D),
-      (∀ {i j : Iᵒᵖ} (v : i ⟶ j), IsAffineHom (D.map v)) ∧
-      (∀ i, LocallyOfFiniteType (terminal.from (D.obj i))) ∧
-      (∀ i, QuasiCompact (terminal.from (D.obj i))) ∧
-      (∀ i, IsNoetherian (D.obj i)) ∧
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D),
+      (∀ {i j : Iᵒᵖ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)) ∧
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))) ∧
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))) ∧
+      (∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)) ∧
       (∀ i, CompactSpace (D.obj i)) ∧
       (∀ i, QuasiSeparatedSpace (D.obj i)) ∧
       Nonempty (IsLimit c) ∧ c.pt = S := by
   obtain ⟨I, hI, hne, hdir, D, c, haffine, hft, hqc, hlim, hpt⟩ := exists_isLimit_finiteType S
-  have hnoetherian : ∀ i, IsNoetherian (D.obj i) := fun i =>
+  have hnoetherian : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i =>
     isNoetherian_of_locallyOfFiniteType_terminalFrom (D.obj i) (hft i) (hqc i)
   refine ⟨I, hI, hne, hdir, D, c, haffine, hft, hqc, hnoetherian, fun i => ?_, fun i => ?_,
     hlim, hpt⟩
   · have := hnoetherian i
     infer_instance
   · have := hnoetherian i
-    have : TopologicalSpace.NoetherianSpace (D.obj i) := IsNoetherian.noetherianSpace
+    have : TopologicalSpace.NoetherianSpace (D.obj i) := AlgebraicGeometry.IsNoetherian.noetherianSpace
     infer_instance
 
 end AlgebraicGeometry
+end Stacks

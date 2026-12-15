@@ -83,8 +83,8 @@ theorem specMap_frobeniusOfNatCastEqZero (A : Type u) [CommRing A] (p : ℕ) [Fa
     (hp0 : (p : A) = 0) :
     Spec.map (CommRingCat.ofHom
         (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0)) =
-      absoluteFrobenius (Spec (.of A)) p (isInCharacteristic_spec A p hp0) := by
-  refine (specMap_eq_absoluteFrobeniusPow _ p 1 (isInCharacteristic_spec A p hp0)
+      absoluteFrobenius (Spec (.of A)) p (AlgebraicGeometry.isInCharacteristic_spec A p hp0) := by
+  refine (AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p 1 (AlgebraicGeometry.isInCharacteristic_spec A p hp0)
     (fun a => by simp)).trans ?_
   change End.asHom ((End.of (absoluteFrobenius (Spec (.of A)) p _)) ^ 1) = _
   rw [pow_one]
@@ -92,13 +92,13 @@ theorem specMap_frobeniusOfNatCastEqZero (A : Type u) [CommRing A] (p : ℕ) [Fa
 /-- The absolute Frobenius of a scheme over `Spec A` lies over the spectrum of the Frobenius
 of `A`. -/
 theorem absoluteFrobenius_comp :
-    absoluteFrobenius V p (isInCharacteristic_of_hom f p (isInCharacteristic_spec A p hp0)) ≫ f =
+    absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p (AlgebraicGeometry.isInCharacteristic_spec A p hp0)) ≫ f =
       f ≫ Spec.map (CommRingCat.ofHom
         (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0)) := by
   rw [specMap_frobeniusOfNatCastEqZero]
   exact absoluteFrobenius_naturality f p
-    (isInCharacteristic_of_hom f p (isInCharacteristic_spec A p hp0))
-    (isInCharacteristic_spec A p hp0)
+    (AlgebraicGeometry.isInCharacteristic_of_hom f p (AlgebraicGeometry.isInCharacteristic_spec A p hp0))
+    (AlgebraicGeometry.isInCharacteristic_spec A p hp0)
 
 /-- **The relative Frobenius of a scheme over a ring in which `p` vanishes.** The canonical
 morphism from `V` to its Frobenius twist `V ×_{Spec A, Spec F} Spec A`: its first projection is
@@ -111,14 +111,14 @@ def frobeniusTwistComparison :
     V ⟶ pullback f (Spec.map (CommRingCat.ofHom
       (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0))) :=
   pullback.lift
-    (absoluteFrobenius V p (isInCharacteristic_of_hom f p (isInCharacteristic_spec A p hp0))) f
+    (absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p (AlgebraicGeometry.isInCharacteristic_spec A p hp0))) f
     (absoluteFrobenius_comp p hp0 f)
 
 /-- The first projection of the relative Frobenius is the absolute Frobenius of `V`. -/
 @[simp, reassoc]
 theorem frobeniusTwistComparison_fst :
     frobeniusTwistComparison p hp0 f ≫ pullback.fst _ _ =
-      absoluteFrobenius V p (isInCharacteristic_of_hom f p (isInCharacteristic_spec A p hp0)) :=
+      absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p (AlgebraicGeometry.isInCharacteristic_spec A p hp0)) :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of the relative Frobenius is the structure morphism of `V`. -/
@@ -132,21 +132,21 @@ theorem frobeniusTwistComparison_snd :
 @[sga "4½ Fonctions_L 3.4" "special case"]
 instance isIso_frobeniusTwistComparison [Etale f] :
     IsIso (frobeniusTwistComparison p hp0 f) := by
-  have hS := isInCharacteristic_spec A p hp0
+  have hS := AlgebraicGeometry.isInCharacteristic_spec A p hp0
   have hEtale : Etale (CategoryTheory.Over.mk f).hom := by change Etale f; infer_instance
   have key : ∀ g : Spec (.of A) ⟶ Spec (.of A), g = absoluteFrobenius (Spec (.of A)) p hS →
       ∀ c : V ⟶ pullback f g,
         c ≫ pullback.fst _ _ =
-          absoluteFrobenius V p (isInCharacteristic_of_hom f p hS) →
+          absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p hS) →
         c ≫ pullback.snd _ _ = f → IsIso c := by
     intro g hg c h₁ h₂
     subst hg
     have hrel : IsIso ((CategoryTheory.Over.forget (Spec (.of A))).map
-        (relativeFrobenius (Spec (.of A)) p hS (CategoryTheory.Over.mk f))) := inferInstance
-    have hc : c = (relativeFrobenius (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).left :=
+        (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS (CategoryTheory.Over.mk f))) := inferInstance
+    have hc : c = (AlgebraicGeometry.relativeFrobenius (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).left :=
       pullback.hom_ext
-        (h₁.trans (relativeFrobenius_fst (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).symm)
-        (h₂.trans (relativeFrobenius_snd (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).symm)
+        (h₁.trans (AlgebraicGeometry.relativeFrobenius_fst (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).symm)
+        (h₂.trans (AlgebraicGeometry.relativeFrobenius_snd (Spec (.of A)) p hS (CategoryTheory.Over.mk f)).symm)
     rw [hc]
     exact hrel
   exact key _ (specMap_frobeniusOfNatCastEqZero A p hp0) _
@@ -183,7 +183,7 @@ theorem frobeniusTwistIso_hom_left [Etale f] :
 @[sga "4½ Rapport 1.2" "special case"]
 theorem isPullback_absoluteFrobenius [Etale f] :
     IsPullback
-      (absoluteFrobenius V p (isInCharacteristic_of_hom f p (isInCharacteristic_spec A p hp0)))
+      (absoluteFrobenius V p (AlgebraicGeometry.isInCharacteristic_of_hom f p (AlgebraicGeometry.isInCharacteristic_spec A p hp0)))
       f f
       (Spec.map (CommRingCat.ofHom
         (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0))) :=
@@ -207,8 +207,8 @@ abbrev DerivedGlobalSectionsBaseChange (A : Type u) [CommRing A] : Prop :=
     IsPullback q h' h (Spec.map (CommRingCat.ofHom φ)) →
     QuasiCompact h → QuasiSeparated h → Flat h →
     Nonempty ((StacksDraft.PseudoCoherence.extendScalarsDerived φ).obj
-        ((derivedGlobalSectionsOver h).obj (derivedStructureSheaf W)) ≅
-      (derivedGlobalSectionsOver h').obj (derivedStructureSheaf W'))
+        ((AlgebraicGeometry.derivedGlobalSectionsOver h).obj (derivedStructureSheaf W)) ≅
+      (AlgebraicGeometry.derivedGlobalSectionsOver h').obj (derivedStructureSheaf W'))
 
 /-- Let `p` be a prime number, let `A` be a commutative ring in which `p` vanishes and let
 `F : A → A`, `a ↦ aᵖ`, be its Frobenius endomorphism. Assuming cohomology and base change
@@ -232,8 +232,8 @@ theorem nonempty_extendScalarsDerived_derivedGlobalSections_iso
     (hbc : DerivedGlobalSectionsBaseChange A) :
     Nonempty ((StacksDraft.PseudoCoherence.extendScalarsDerived
         (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0)).obj
-        ((derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) ≅
-      (derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) :=
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) ≅
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) :=
   hbc A _ f f _ (isPullback_absoluteFrobenius p hp0 f) inferInstance inferInstance inferInstance
 
 end Stacks.EtaleFrobenius

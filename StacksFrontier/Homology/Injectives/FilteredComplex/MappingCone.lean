@@ -54,7 +54,7 @@ variable {A : Type u} [Category.{v} A] [Preadditive A] [HasBinaryBiproducts A]
 
 /-- The morphism of mapping cones induced by a commutative square depends only on the two
 vertical maps of that square. -/
-lemma map_congr {a' : K₁ ⟶ K₂} {b' : L₁ ⟶ L₂} (ha : a = a') (hb : b = b')
+lemma _root_.Stacks.CochainComplex.mappingCone.map_congr {a' : K₁ ⟶ K₂} {b' : L₁ ⟶ L₂} (ha : a = a') (hb : b = b')
     (comm' : φ₁ ≫ b' = a' ≫ φ₂) :
     map φ₁ φ₂ a b comm = map φ₁ φ₂ a' b' comm' := by
   subst ha hb
@@ -62,7 +62,7 @@ lemma map_congr {a' : K₁ ⟶ K₂} {b' : L₁ ⟶ L₂} (ha : a = a') (hb : b 
 
 /-- The first component of the morphism of mapping cones induced by a commutative square is the
 first component composed with the map of sources. -/
-lemma map_f_fst_v (n : ℤ) :
+lemma _root_.Stacks.CochainComplex.mappingCone.map_f_fst_v (n : ℤ) :
     (map φ₁ φ₂ a b comm).f n ≫ (fst φ₂).val.v n (n + 1) rfl =
       (fst φ₁).val.v n (n + 1) rfl ≫ a.f (n + 1) := by
   apply ext_from φ₁ (n + 1) n rfl <;> simp [map]
@@ -70,32 +70,32 @@ lemma map_f_fst_v (n : ℤ) :
 /-- The canonical morphism into a mapping cone commutes with the morphism of mapping cones
 induced by a commutative square. -/
 @[reassoc]
-lemma inr_map : inr φ₁ ≫ map φ₁ φ₂ a b comm = b ≫ inr φ₂ := by
+lemma _root_.Stacks.CochainComplex.mappingCone.inr_map : inr φ₁ ≫ map φ₁ φ₂ a b comm = b ≫ inr φ₂ := by
   simp [map]
 
 /-- The second component of the morphism of mapping cones induced by a commutative square is the
 second component composed with the map of targets. -/
-lemma map_f_snd_v (n : ℤ) :
+lemma _root_.Stacks.CochainComplex.mappingCone.map_f_snd_v (n : ℤ) :
     (map φ₁ φ₂ a b comm).f n ≫ (snd φ₂).v n n (add_zero n) =
       (snd φ₁).v n n (add_zero n) ≫ b.f n := by
   apply ext_from φ₁ (n + 1) n rfl <;> simp [map]
 
 /-- The canonical inclusion of the shifted source into a mapping cone commutes with the morphism
 of mapping cones induced by a commutative square. -/
-lemma inl_v_map_f (n : ℤ) :
+lemma _root_.Stacks.CochainComplex.mappingCone.inl_v_map_f (n : ℤ) :
     (inl φ₁).v (n + 1) n (by omega) ≫ (map φ₁ φ₂ a b comm).f n =
       a.f (n + 1) ≫ (inl φ₂).v (n + 1) n (by omega) := by
   simp [map, inl_v_desc_f]
 
 /-- The canonical morphism into a mapping cone commutes degreewise with the morphism of mapping
 cones induced by a commutative square. -/
-lemma inr_f_map_f (n : ℤ) :
+lemma _root_.Stacks.CochainComplex.mappingCone.inr_f_map_f (n : ℤ) :
     (inr φ₁).f n ≫ (map φ₁ φ₂ a b comm).f n = b.f n ≫ (inr φ₂).f n := by
-  rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, inr_map]
+  rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, Stacks.CochainComplex.mappingCone.inr_map]
 
 /-- A morphism of mapping cones induced by a square whose vertical maps are monomorphisms in the
 relevant degrees is a monomorphism in that degree. -/
-lemma mono_map_f (n : ℤ) (ha : Mono (a.f (n + 1))) (hb : Mono (b.f n)) :
+lemma _root_.Stacks.CochainComplex.mappingCone.mono_map_f (n : ℤ) (ha : Mono (a.f (n + 1))) (hb : Mono (b.f n)) :
     Mono ((map φ₁ φ₂ a b comm).f n) := by
   have := ha
   have := hb
@@ -103,12 +103,12 @@ lemma mono_map_f (n : ℤ) (ha : Mono (a.f (n + 1))) (hb : Mono (b.f n)) :
   intro Z g h e
   rw [ext_to_iff φ₁ n (n + 1) rfl]
   refine ⟨(cancel_mono (a.f (n + 1))).1 ?_, (cancel_mono (b.f n)).1 ?_⟩
-  · rw [Category.assoc, Category.assoc, ← map_f_fst_v, reassoc_of% e]
-  · rw [Category.assoc, Category.assoc, ← map_f_snd_v, reassoc_of% e]
+  · rw [Category.assoc, Category.assoc, ← Stacks.CochainComplex.mappingCone.map_f_fst_v, reassoc_of% e]
+  · rw [Category.assoc, Category.assoc, ← Stacks.CochainComplex.mappingCone.map_f_snd_v, reassoc_of% e]
 
 /-- A morphism of mapping cones induced by a square whose vertical maps are epimorphisms in the
 relevant degrees is an epimorphism in that degree. -/
-lemma epi_map_f (n : ℤ) (ha : Epi (a.f (n + 1))) (hb : Epi (b.f n)) :
+lemma _root_.Stacks.CochainComplex.mappingCone.epi_map_f (n : ℤ) (ha : Epi (a.f (n + 1))) (hb : Epi (b.f n)) :
     Epi ((map φ₁ φ₂ a b comm).f n) := by
   have := ha
   have := hb
@@ -116,8 +116,8 @@ lemma epi_map_f (n : ℤ) (ha : Epi (a.f (n + 1))) (hb : Epi (b.f n)) :
   intro Z g h e
   rw [ext_from_iff _ (n + 1) n rfl]
   refine ⟨(cancel_epi (a.f (n + 1))).1 ?_, (cancel_epi (b.f n)).1 ?_⟩
-  · rw [← reassoc_of% inl_v_map_f φ₁ φ₂ a b comm n, e, reassoc_of% inl_v_map_f φ₁ φ₂ a b comm n]
-  · rw [← reassoc_of% inr_f_map_f φ₁ φ₂ a b comm n, e, reassoc_of% inr_f_map_f φ₁ φ₂ a b comm n]
+  · rw [← reassoc_of% Stacks.CochainComplex.mappingCone.inl_v_map_f φ₁ φ₂ a b comm n, e, reassoc_of% Stacks.CochainComplex.mappingCone.inl_v_map_f φ₁ φ₂ a b comm n]
+  · rw [← reassoc_of% Stacks.CochainComplex.mappingCone.inr_f_map_f φ₁ φ₂ a b comm n, e, reassoc_of% Stacks.CochainComplex.mappingCone.inr_f_map_f φ₁ φ₂ a b comm n]
 
 /-- **The morphism of mapping cones induced by a commutative square with monomorphic vertical
 maps is a monomorphism.**  A map into a mapping cone is determined by its two components, and each
@@ -125,11 +125,11 @@ of them may be cancelled against the corresponding vertical map.
 
 Unlike the lemmas above, this needs `A` abelian: it is where a monomorphism of complexes is
 turned into a monomorphism in each degree. -/
-lemma mono_map {B : Type u} [Category.{v} B] [Abelian B] {K₁ L₁ K₂ L₂ : CochainComplex B ℤ}
+lemma _root_.Stacks.CochainComplex.mappingCone.mono_map {B : Type u} [Category.{v} B] [Abelian B] {K₁ L₁ K₂ L₂ : CochainComplex B ℤ}
     (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂) (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (comm : φ₁ ≫ b = a ≫ φ₂)
     [Mono a] [Mono b] : Mono (map φ₁ φ₂ a b comm) :=
   HomologicalComplex.mono_of_mono_f _ fun n =>
-    mono_map_f φ₁ φ₂ a b comm n inferInstance inferInstance
+    Stacks.CochainComplex.mappingCone.mono_map_f φ₁ φ₂ a b comm n inferInstance inferInstance
 
 end CochainComplex.mappingCone
 
@@ -166,8 +166,8 @@ def filteredMappingConeInclusion :
         (w.natTrans.naturality α).symm
         (P.filtration.ι.app j) (Q.filtration.ι.app j) (w.comm j)).symm).trans
       (CochainComplex.mappingCone.map_congr _ _ _ _ _
-        (P.filtration.diagram_map_comp_ι_app α)
-        (Q.filtration.diagram_map_comp_ι_app α) _)).trans (Category.comp_id _).symm
+        ((CategoryTheory.Filtration.diagram_map_comp_ι_app P.filtration α))
+        ((CategoryTheory.Filtration.diagram_map_comp_ι_app Q.filtration α)) _)).trans (Category.comp_id _).symm
 
 /-- The `p`-th component of `filteredMappingConeInclusion w` is the morphism of mapping cones
 induced by the inclusions of the `p`-th filtration steps of `P` and `Q`. -/
@@ -187,7 +187,7 @@ and its `p`-th filtration step is the mapping cone `C(F^pw)` of the `p`-th filtr
 of `w`. -/
 def filteredMappingCone : CochainComplex.Filtered A where
   X := CochainComplex.mappingCone w.hom
-  filtration := Filtration.ofDiagram _ (filteredMappingConeInclusion w)
+  filtration := CategoryTheory.Filtration.ofDiagram _ (filteredMappingConeInclusion w)
 
 /-- The underlying complex of `filteredMappingCone w` is the mapping cone of `w.hom`. -/
 @[simp] lemma filteredMappingCone_X :

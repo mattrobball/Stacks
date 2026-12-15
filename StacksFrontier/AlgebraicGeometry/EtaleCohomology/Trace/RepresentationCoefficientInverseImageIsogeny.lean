@@ -24,7 +24,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -32,19 +32,19 @@ namespace Stacks.EtaleCohomology
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
   [ConnectedSpace Y.obj]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj] (y : GeometricPoint Y.obj)
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (y : AlgebraicGeometry.GeometricPoint Y.obj)
 
 /-- Conjugating `P₁⁻¹ A P₁` by `P₁⁻¹ P₂` gives `P₂⁻¹ A P₂`. -/
 public theorem conj_inv_mul_conj {r : ℕ} (P₁ P₂ : GL (Fin r) ℚ_[ℓ])
@@ -55,12 +55,12 @@ public theorem conj_inv_mul_conj {r : ℕ} (P₁ P₂ : GL (Fin r) ℚ_[ℓ])
 
 section Commutant
 
-variable {r : ℕ} (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℚ_[ℓ])
+variable {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℚ_[ℓ])
   (hρ : Continuous ρ) {E : Type} [Field E] [Algebra ℚ_[ℓ] E]
   (α : E →ₐ[ℚ_[ℓ]] Matrix (Fin r) (Fin r) ℚ_[ℓ])
   (hα : ∀ e g, α e * (ρ g).val = (ρ g).val * α e)
-  (hα' : ∀ e g, α e * ((ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom) g).val =
-    ((ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom) g).val * α e)
+  (hα' : ∀ e g, α e * ((ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom) g).val =
+    ((ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom) g).val * α e)
 
 /-- **`f⁻¹ℱ_ρ` is isogenous to `ℱ_{ρ ∘ f_*}`, compatibly with the actions of the integral parts
 of `E`**, for the commutant sheaves of `ρ` and of `ρ ∘ f_*`. -/
@@ -68,40 +68,40 @@ public theorem exists_inverseImage_representationSheafCommutantCoefficientSheaf_
     ∃ (φ : (LAdicSheaf.CoefficientSheaf.inverseImage f
           (representationSheafCommutantCoefficientSheaf B X (y.map f.hom) ρ hρ α hα)).toLAdicSheaf ⟶
         (representationSheafCommutantCoefficientSheaf B Y y
-          (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) α hα').toLAdicSheaf)
+          (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) α hα').toLAdicSheaf)
       (ψ : (representationSheafCommutantCoefficientSheaf B Y y
-          (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) α hα').toLAdicSheaf ⟶
+          (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) α hα').toLAdicSheaf ⟶
         (LAdicSheaf.CoefficientSheaf.inverseImage f
           (representationSheafCommutantCoefficientSheaf B X (y.map f.hom) ρ hρ α hα)).toLAdicSheaf)
       (N : ℕ), φ ≫ ψ = (ℓ ^ N) • 𝟙 _ ∧ ψ ≫ φ = (ℓ ^ N) • 𝟙 _ ∧
       ∀ (o₁ : conjIntegralSubring (representationSheafConj B X (y.map f.hom) ρ hρ) α)
         (o₂ : conjIntegralSubring (representationSheafConj B Y y
-          (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous)) α),
+          (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous)) α),
         algebraMap _ E o₁ = algebraMap _ E o₂ →
         φ ≫ ((representationSheafCommutantCoefficientSheaf B Y y
-          (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-          (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) α hα').act o₂).asHom =
+          (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+          (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) α hα').act o₂).asHom =
           ((LAdicSheaf.CoefficientSheaf.inverseImage f
             (representationSheafCommutantCoefficientSheaf B X (y.map f.hom) ρ hρ α hα)).act
               o₁).asHom ≫ φ := by
-  have := compactSpace_etaleFundamentalGroup X.obj (y.map f.hom)
-  have := compactSpace_etaleFundamentalGroup Y.obj y
-  set φ₀ := (etaleFundamentalGroupMap f.hom y).toMonoidHom
-  have hφ₀ : Continuous φ₀ := (etaleFundamentalGroupMap f.hom y).continuous
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj (y.map f.hom)
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup Y.obj y
+  set φ₀ := (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom
+  have hφ₀ : Continuous φ₀ := (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous
   set ρ' := ρ.comp φ₀
   have hρ' : Continuous ρ' := hρ.comp hφ₀
   set P := representationSheafConj B X (y.map f.hom) ρ hρ
   set P' := representationSheafConj B Y y ρ' hρ'
-  have hP : ∀ {Z : B.Scheme} [ConnectedSpace Z.obj] (z : GeometricPoint Z.obj)
-      (τ : EtaleFundamentalGroup Z.obj z →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ) g,
-      have := compactSpace_etaleFundamentalGroup Z.obj z
+  have hP : ∀ {Z : B.Scheme} [ConnectedSpace Z.obj] (z : AlgebraicGeometry.GeometricPoint Z.obj)
+      (τ : AlgebraicGeometry.EtaleFundamentalGroup Z.obj z →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ) g,
+      have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup Z.obj z
       (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (integralModel τ hτ g).val =
         (representationSheafConj B Z z τ hτ)⁻¹.val * (τ g).val *
           (representationSheafConj B Z z τ hτ).val := fun z τ hτ g => by
-    have := compactSpace_etaleFundamentalGroup _ z
+    have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup _ z
     have h := congrArg Units.val (map_integralModel τ hτ g)
     simp only [Units.val_mul] at h
     exact h
@@ -147,9 +147,9 @@ end Commutant
 section RestrictScalars
 
 variable {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E)
-  {m : ℕ} (σ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin m) E)
+  {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin m) E)
   (hσ : Continuous (restrictScalarsRep b σ))
-  (hσ' : Continuous (restrictScalarsRep b (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)))
+  (hσ' : Continuous (restrictScalarsRep b (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)))
 
 /-- **`f⁻¹ℱ_{Res_b σ}` is isogenous to `ℱ_{Res_b (σ ∘ f_*)}`, compatibly with the actions of the
 two integral parts of `E`.** -/
@@ -157,9 +157,9 @@ public theorem exists_inverseImage_restrictScalarsRepCoefficientSheaf_isogeny :
     ∃ (φ : (LAdicSheaf.CoefficientSheaf.inverseImage f
           (restrictScalarsRepCoefficientSheaf B X (y.map f.hom) b σ hσ)).toLAdicSheaf ⟶
         (restrictScalarsRepCoefficientSheaf B Y y b
-          (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').toLAdicSheaf)
+          (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').toLAdicSheaf)
       (ψ : (restrictScalarsRepCoefficientSheaf B Y y b
-          (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').toLAdicSheaf ⟶
+          (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').toLAdicSheaf ⟶
         (LAdicSheaf.CoefficientSheaf.inverseImage f
           (restrictScalarsRepCoefficientSheaf B X (y.map f.hom) b σ hσ)).toLAdicSheaf)
       (N : ℕ), φ ≫ ψ = (ℓ ^ N) • 𝟙 _ ∧ ψ ≫ φ = (ℓ ^ N) • 𝟙 _ ∧
@@ -168,17 +168,17 @@ public theorem exists_inverseImage_restrictScalarsRepCoefficientSheaf_isogeny :
           (restrictScalarsScalarAlgHom b m))
         (o₂ : conjIntegralSubring
           (representationSheafConj B Y y
-            (restrictScalarsRep b (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)) hσ')
+            (restrictScalarsRep b (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)) hσ')
           (restrictScalarsScalarAlgHom b m)),
         algebraMap _ E o₁ = algebraMap _ E o₂ →
         φ ≫ ((restrictScalarsRepCoefficientSheaf B Y y b
-          (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').act o₂).asHom =
+          (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom) hσ').act o₂).asHom =
           ((LAdicSheaf.CoefficientSheaf.inverseImage f
             (restrictScalarsRepCoefficientSheaf B X (y.map f.hom) b σ hσ)).act o₁).asHom ≫ φ :=
   exists_inverseImage_representationSheafCommutantCoefficientSheaf_isogeny B f y
     (restrictScalarsRep b σ) hσ (restrictScalarsScalarAlgHom b m)
     (restrictScalarsScalarAlgHom_commute b σ)
-    (restrictScalarsScalarAlgHom_commute b (σ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom))
+    (restrictScalarsScalarAlgHom_commute b (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom))
 
 end RestrictScalars
 

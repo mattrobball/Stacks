@@ -36,6 +36,7 @@ of a section killed by `r` on a smaller open, hence zero there.
 * [Stacks Project, Tag 0DM0](https://stacks.math.columbia.edu/tag/0DM0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -43,6 +44,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : AlgebraicGeometry.RingedSpace.{u}}
 
@@ -169,7 +171,7 @@ theorem isTorsionFreeOverAt_of_forall_dvd_germ (F : SheafOfModules.{u}
   let m'' : MF.obj (op U) := MF.map iU₀.op m'
   have hgerm : (f.hom.stalkMap x).hom (Y.presheaf.germ V (f.hom.base x) hV r) =
       X.presheaf.germ U x hxU s := by
-    rw [PresheafedSpace.stalkMap_germ_apply]
+    rw [AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply]
     exact (TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE hUV) x hxU _).symm
   have hm'' : TopCat.Presheaf.germ MF.presheaf U₀ x hxU₀ m' =
       TopCat.Presheaf.germ MF.presheaf U x hxU m'' :=
@@ -196,3 +198,4 @@ theorem isTorsionFreeOverAt_of_forall_dvd_germ (F : SheafOfModules.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

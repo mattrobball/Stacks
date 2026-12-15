@@ -26,12 +26,13 @@ round strengthened keeps its original statement there; its strengthened form liv
 primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped Topology TensorProduct
+open scoped _root_.Topology _root_.TensorProduct
 
 universe u
 
@@ -73,7 +74,7 @@ private theorem propertyIsLocalNoetherian_of_propertyIsLocal'
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### The tower of stagewise completions -/
 
@@ -195,3 +196,4 @@ public theorem flatAdicFiniteType_isStableUnderBaseChange' :
 end TopologicalRing
 
 end
+end Stacks

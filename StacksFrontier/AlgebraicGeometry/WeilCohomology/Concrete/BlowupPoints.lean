@@ -100,7 +100,7 @@ theorem isIso_blowupHom_restrict :
   rw [h, morphismRestrict_comp]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _
     (instIsIsoSchemeMorphismRestrict (AlgebraicGeometry.blowUpIso i.hom.left.ker).inv _)
-    (isIso_blowUp_restrict_compl_support i.hom.left.ker)
+    (AlgebraicGeometry.isIso_blowUp_restrict_compl_support i.hom.left.ker)
 
 /-- The support of the ideal of the centre is the centre. -/
 theorem mem_support_ker_iff (x : X.obj.left) :
@@ -130,8 +130,8 @@ theorem exists_separablePoints_blowup :
     rw [Scheme.IdealSheafData.support_comap]
     exact (mem_support_ker_iff i _).mpr hrange
   obtain ⟨ι, hι, x, hx, hinj⟩ :=
-    exists_separableClosedPoints_injective_Γevaluation (blowupObj i).obj.hom U
-      (dense_of_isSchemeTheoreticallyDense _
+    AlgebraicGeometry.exists_separableClosedPoints_injective_Γevaluation (blowupObj i).obj.hom U
+      (AlgebraicGeometry.dense_of_isSchemeTheoreticallyDense _
         (Stacks.Blowup.isSchemeTheoreticallyDense_compl_support_exceptionalIdeal I))
   exact ⟨ι, hι, x, fun j => ⟨hmem _ (hx j).1, (hx j).2.2⟩, hinj⟩
 

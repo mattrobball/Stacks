@@ -37,9 +37,10 @@ cohomology of `Γ^Gal(ℋom^•(I, K))` outside `[0, 2]`, and coeffacements of t
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.Frobenius
 open Stacks.GroupCohomology Stacks.EtaleCohomology
 
 universe u
@@ -296,7 +297,7 @@ lemma poincarePairing_step (i : PoincareIndex B X x Λ f j) (m : ℤ)
   have hS' := hS.map_of_exact (representationSheaf B X x Λ ⋙
     etaleModuleExtensionByZero.{u, 0} Λ j.immersion)
   obtain ⟨T₁, T₂, fh, gh, w, ι₁, ι₂, hge₁, hge₂, hinj₁, hinj₂, hq₁, hq₂, hse, hc₁, hc₂, hsplit⟩ :=
-    hS'.exists_horseshoe_of_resolution i.I.cocomplex i.I.ι
+    (CategoryTheory.ShortComplex.ShortExact.exists_horseshoe_of_resolution hS' i.I.cocomplex i.I.ι)
   have := hge₁; have := hge₂; have := hinj₁; have := hinj₂; have := hq₁; have := hq₂
   have hSE := shortExact_galoisHomOp_of_splitting (Over.mk j.toBase) kbar Kc
     (ShortComplex.mk fh gh w) hsplit
@@ -366,3 +367,4 @@ theorem quasiIso_poincarePairing
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -97,15 +97,17 @@ isomorphism.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The index functor of the chart restriction -/
@@ -226,10 +228,10 @@ def restrictToChartSchemeIsoChartComparison (M : SheafOfModules.{u} (structureRi
 the small Zariski site of the chart scheme, of its reading on the small étale site of that
 scheme.** -/
 def restrictToChartSchemeIsoRestrictModule
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (A : SmallEtale B S hS X.obj) :
     restrictToChartScheme B S hS X.obj X.property M A ≅
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A) :=
   restrictToChartSchemeIsoChartComparison B S hS X M A ≪≫
@@ -244,12 +246,12 @@ The chart restriction is the restriction along the inclusion of the small Zarisk
 chart scheme of a module which is quasi-coherent on the small étale site of that scheme, and that
 restriction preserves quasi-coherence by Descent, Proposition 03DX. -/
 theorem isQuasicoherent_restrictToChartScheme
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (A : SmallEtale B S hS X.obj) :
     (restrictToChartScheme B S hS X.obj X.property M A).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (chartScheme A).ringCatSheaf).prop_of_iso
     (restrictToChartSchemeIsoRestrictModule B S hS X M hM A).symm
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
+    (AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
       (associatedBigEtaleSite B) (chartScheme A)
       (chartFppfObject B S hS X A).left.property (chartSchemeEtaleModule B S hS X M hM A)
       (chartSchemeEtaleQcoh B S hS X M hM A).property)
@@ -284,7 +286,7 @@ def chartSmallEtaleRestrictionPullbackIso
 chart of the algebraic space represented by the chart's own object of the big fppf category, of
 the reading of `M` on the small étale site of that represented space. -/
 def restrictToChartSchemeIsoIdEtaleChart
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (A : SmallEtale B S hS X.obj) :
     restrictToChartScheme B S hS X.obj X.property M A ≅
       restrictToChartScheme B S hS (yoneda.obj (chartFppfObject B S hS X A))
@@ -304,15 +306,15 @@ space, where the base-change statement is
 `AlgebraicGeometry.Space.nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent`; the
 inverse image of the restriction of `M` to `A` is its restriction to `A'` by Stacks 03LY. -/
 theorem nonempty_pullback_restrictToChartScheme
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     {A' A : SmallEtale B S hS X.obj} (g : A' ⟶ A) :
-    Nonempty ((Scheme.Modules.pullback (chartSchemeMap g)).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
         (restrictToChartScheme B S hS X.obj X.property M A) ≅
       restrictToChartScheme B S hS X.obj X.property M A') := by
   obtain ⟨e⟩ := nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent
     ((SmallEtale.toOver B S hS X.obj).map g) (chartSmallEtaleRestriction B S hS X M A)
     (isQuasicoherentOnSite_chartSmallEtaleRestriction B S hS X M hM A)
-  refine ⟨(Scheme.Modules.pullback (chartSchemeMap g)).mapIso
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).mapIso
       (restrictToChartSchemeIsoIdEtaleChart B S hS X M hM A) ≪≫ e.symm ≪≫ ?_ ≪≫
     (restrictToChartSchemeIsoIdEtaleChart B S hS X M hM A').symm⟩
   exact (restrictToChartSchemeFunctor B S hS
@@ -324,3 +326,4 @@ theorem nonempty_pullback_restrictToChartScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

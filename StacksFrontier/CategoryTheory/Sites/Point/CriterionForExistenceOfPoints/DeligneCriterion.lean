@@ -146,7 +146,7 @@ private theorem exists_refines [HasPullbacks C] [Small.{w} C] [LocallySmall.{w} 
       Sieve.ofArrows Y g ∈ J W → ∀ (Z : C) (h : Z ⟶ W) (k : ι), HasPullback h (g k) :=
     fun _ _ _ _ _ ↦ inferInstance
   obtain ⟨M, hM, hcof, hess, q, e, _, _, ε, hgerm, hcov⟩ :=
-    GrothendieckTopology.exists_refinement_forall_covering_of_ne J
+    CategoryTheory.GrothendieckTopology.exists_refinement_forall_covering_of_ne J
       (classifier_isSheaf J).isSeparated hpb A.q A.base (closeSection J S A.θ)
       (topSection J (A.q.obj A.base)) fun j φ hEq ↦
       A.notMem j φ ((map_closeSection_eq_map_topSection_iff J S A.θ _).1 hEq)
@@ -732,7 +732,7 @@ covering along an arbitrary morphism are used, whence `HasPullbacks C`. -/
   sga "4 VI 9.0",
   sga "4 VI 9.5" "existence of points",
   sga "2 XIV 1.9" "special case"]
-public theorem hasEnoughPoints_of_exists_finite_refinement {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement {C : Type u} [Category.{v} C]
     [HasPullbacks C] [Small.{w} C] [LocallySmall.{w} C] (J : GrothendieckTopology C)
     [HasSheafify J (Type w)]
     (h :
@@ -870,7 +870,7 @@ private theorem hasEnoughPoints_of_exists_finite_refinement' {D : Type u} [Categ
             Sieve.ofArrows Y g ≤ S ∧ Sieve.ofArrows Y g ∈ K X) :
     GrothendieckTopology.HasEnoughPoints.{w} K :=
   have : HasSheafify K (Type w) := hasSheafifyEssentiallySmallSite K (Type w)
-  GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement K h
+  CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement K h
 
 end
 
@@ -894,7 +894,7 @@ admits a finite refinement can still have enough points, as soon as it is covere
 localizations are coherent in Deligne's sense. -/
 @[stacks 0DW0 "A site covered by objects whose localizations satisfy Deligne's criterion has
   enough points.", sga "2 XIV 1.9" "special case", sga "4 VI 4.12" "more general", sga "4 VI 9.0"]
-public theorem hasEnoughPoints_of_coversTop_of_exists_finite_refinement {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_coversTop_of_exists_finite_refinement {C : Type u}
     [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C} {I : Type*} [Small.{w} I]
     {U : I → C} [∀ i, HasPullbacks (Over (U i))] [∀ i, Small.{w} (Over (U i))] (hU : J.CoversTop U)
     (h :
@@ -905,7 +905,7 @@ public theorem hasEnoughPoints_of_coversTop_of_exists_finite_refinement {C : Typ
     HasEnoughPoints.{w} J :=
   have : ∀ i, GrothendieckTopology.HasEnoughPoints.{w} (J.over (U i)) := fun i =>
     hasEnoughPoints_of_exists_finite_refinement' (J.over (U i)) (h i)
-  GrothendieckTopology.hasEnoughPoints_of_coversTop U hU
+  Stacks.CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_coversTop U hU
 
 end
 

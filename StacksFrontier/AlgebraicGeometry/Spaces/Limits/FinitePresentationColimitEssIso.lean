@@ -38,15 +38,17 @@ for exactly this purpose.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {W : I ⥤ BigFppfOver B S hS}
   {M : BigFppfOver B S hS} (p : (i : I) → (M ⟶ W.obj i))
   (hp : ∀ {i j : I} (e : j ⟶ i), p j ≫ W.map e = p i)
@@ -200,3 +202,4 @@ theorem essIso_of_full_of_faithful
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

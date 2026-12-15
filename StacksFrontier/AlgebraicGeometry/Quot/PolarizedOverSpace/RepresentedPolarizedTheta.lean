@@ -33,17 +33,19 @@ modules, which is unaffordable. The inverse images, the equivalence of small ét
 restriction to the Zariski site are irreducible for elaboration here for the same reason.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 -- Elaboration compares arguments of the large functors below rather than unfolding them.
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
-        Scheme.Modules.pullback
+        AlgebraicGeometry.Scheme.Modules.pullback
   Space.representedSmallEtaleModuleEquivalence SmallEtale.restrictModule
 
 /-- **The composition law of a comparison of pullbacks with restrictions**, at variable
@@ -51,7 +53,7 @@ categories. Let `c` be a comparison `P(R M) ≅ R(Q M)` of pullbacks `P` with re
 natural (`nat`) and compatible with the contractions `pc` of the `P`'s and `qhom` of the `Q`'s
 (`law`). Then the comparison at a composite, followed by the restriction of the composite of the
 comparisons of modules, is the contraction followed by the two comparisons. -/
-theorem _root_.CategoryTheory.comparison_comp_law {DZ DY DX GZ GY GX EZ EY EX : Type*}
+theorem _root_.Stacks.CategoryTheory.comparison_comp_law {DZ DY DX GZ GY GX EZ EY EX : Type*}
     [Category DZ] [Category DY] [Category DX] [Category GZ] [Category GY] [Category GX]
     [Category EZ] [Category EY] [Category EX]
     (Pa : DY ⥤ DX) (Pb : DZ ⥤ DY) (Pab : DZ ⥤ DX) (pc : Pb ⋙ Pa ≅ Pab)
@@ -83,7 +85,7 @@ theorem _root_.CategoryTheory.comparison_comp_law {DZ DY DX GZ GY GX EZ EY EX : 
 
 /-- The cancellation `(a ≫ L b ≫ e) ≫ e' ≫ L b⁻¹ ≫ a⁻¹ = 𝟙` given `e ≫ e' = 𝟙`, at variable
 categories. -/
-theorem _root_.CategoryTheory.comp_inv_cancel_aux {C D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.comp_inv_cancel_aux {C D : Type*} [Category C] [Category D]
     (L : C ⥤ D) {X : D} {Y W : C} {V : D} (a : X ⟶ L.obj Y) (ha : IsIso a) (b : Y ⟶ W)
     (hb : IsIso b) (e : L.obj W ⟶ V) (e' : V ⟶ L.obj W) (he : e ≫ e' = 𝟙 _) :
     (a ≫ L.map b ≫ e) ≫ e' ≫ L.map (inv b) ≫ inv a = 𝟙 X := by
@@ -104,7 +106,7 @@ theorem inv_fiber_comp_eq : inv (I := isIso_fiber (f ≫ g)) (f ≫ g).hom.hom.f
   have := isIso_fiber (f ≫ g)
   apply IsIso.inv_eq_of_hom_inv_id
   refine (congrArg (fun x => x ≫ _) (fiber_comp f g)).trans ?_
-  exact _root_.CategoryTheory.comp_inv_cancel_aux
+  exact CategoryTheory.comp_inv_cancel_aux
     ((arrowModules B).map f.hom.hom.base.op.toLoc).toFunctor
     f.hom.hom.fiber (isIso_fiber f) g.hom.hom.fiber (isIso_fiber g) _ _
     (Cat.Hom.inv_hom_id_toNatTrans_app _ _)
@@ -115,11 +117,11 @@ abbrev etaleInverse (A : Arrow (Site B)) :=
 
 /-- Restriction from the small étale site of `Z` to its Zariski site. -/
 abbrev zariskiRestriction (A : Arrow (Site B)) :=
-  _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  SmallEtale.restrictModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B integerBase (hZ B)).obj A.left) A.left.left.property
 
 /-- Naturality of the comparison at the inverse of the comparison of modules of `g`. -/
-theorem toPolarizedNaturalityModules : (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedNaturalityModules : (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         ((zariskiRestriction Y.obj.obj.base).map ((etaleInverse Y.obj.obj.base).map
           (inv (I := isIso_fiber g) g.hom.hom.fiber :
             (Space.modulePullback B integerBase (hZ B)
@@ -148,7 +150,7 @@ theorem toPolarizedNaturalityModules : (Scheme.Modules.pullback (sch B f.hom.hom
     Y.obj.property.quasicoherent (inv (I := isIso_fiber g) g.hom.hom.fiber)
 
 /-- `toPolarizedNaturalityModules`, with the inverse image of the fibre category. -/
-theorem toPolarizedNaturalityFibre : (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedNaturalityFibre : (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         ((zariskiRestriction Y.obj.obj.base).map ((etaleInverse Y.obj.obj.base).map
           (inv (I := isIso_fiber g) g.hom.hom.fiber))) ≫
         (Space.representedZariskiModulePullbackIso B integerBase (hZ B) f.hom.hom.base.left
@@ -167,7 +169,7 @@ theorem toPolarizedNaturalityFibre : (Scheme.Modules.pullback (sch B f.hom.hom.b
     (arrowModules_map_map B f.hom.hom.base (inv (I := isIso_fiber g) g.hom.hom.fiber)).symm)
 
 /-- The composition law of the comparison at the module of `Z`. -/
-theorem toPolarizedCompLawFibre : (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedCompLawFibre : (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         (Space.representedZariskiModulePullbackIso B integerBase (hZ B) g.hom.hom.base.left
           (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B) _) Z.obj.obj.fiber
           Z.obj.property.quasicoherent).hom ≫
@@ -183,7 +185,7 @@ theorem toPolarizedCompLawFibre : (Scheme.Modules.pullback (sch B f.hom.hom.base
           (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber) ⟶
         ((arrowModules B).map (g.hom.hom.base.op.toLoc ≫ f.hom.hom.base.op.toLoc)).toFunctor.obj
           Z.obj.obj.fiber)) =
-      (Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left)
           (sch B g.hom.hom.base.left)).hom.app ((zariskiRestriction Z.obj.obj.base).obj
             ((etaleInverse Z.obj.obj.base).obj Z.obj.obj.fiber)) ≫
         (Space.representedZariskiModulePullbackIso B integerBase (hZ B)
@@ -208,17 +210,17 @@ theorem toPolarizedLineBundleIso_hom_eq (f : X ⟶ Y) :
           (inv (I := isIso_fiber f) f.hom.hom.fiber)) := rfl
 
 /-- `toPolarizedNaturalityFibre` in the form `CategoryTheory.comparison_comp_law` takes. -/
-theorem toPolarizedNaturality : ((Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedNaturality : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         ((zariskiRestriction Y.obj.obj.base).map ((etaleInverse Y.obj.obj.base).map (inv (I :=
         isIso_fiber g) g.hom.hom.fiber))) :
-        (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj ((zariskiRestriction
+        (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj ((zariskiRestriction
         Y.obj.obj.base).obj ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
-        g.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber))) ⟶ (Scheme.Modules.pullback (sch B
+        g.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber))) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj Y.obj.obj.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) f.hom.hom.base.left
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj Y.obj.obj.fiber)) ⟶ ((zariskiRestriction X.obj.obj.base).obj
         ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
@@ -227,7 +229,7 @@ theorem toPolarizedNaturality : ((Scheme.Modules.pullback (sch B f.hom.hom.base.
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
         _) _ (Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase (hZ
         B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj
         Z.obj.obj.fiber))) ⟶ ((zariskiRestriction X.obj.obj.base).obj ((etaleInverse
@@ -241,10 +243,10 @@ theorem toPolarizedNaturality : ((Scheme.Modules.pullback (sch B f.hom.hom.base.
   toPolarizedNaturalityFibre f g
 
 /-- `toPolarizedCompLawFibre` with the objects of `CategoryTheory.comparison_comp_law`. -/
-theorem toPolarizedCompLawAux : ((Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedCompLawAux : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) g.hom.hom.base.left
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         g.hom.hom.base.left)).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction Y.obj.obj.base).obj
         ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
@@ -253,7 +255,7 @@ theorem toPolarizedCompLawAux : ((Scheme.Modules.pullback (sch B f.hom.hom.base.
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
         _) _ (Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase (hZ
         B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj
         Z.obj.obj.fiber))) ⟶ ((zariskiRestriction X.obj.obj.base).obj ((etaleInverse
@@ -265,17 +267,17 @@ theorem toPolarizedCompLawAux : ((Scheme.Modules.pullback (sch B f.hom.hom.base.
         B).map g.hom.hom.base.op.toLoc ≫ (arrowModules B).map
         f.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber) ⟶ (((arrowModules B).map
         (g.hom.hom.base.op.toLoc ≫ f.hom.hom.base.op.toLoc)).toFunctor.obj Z.obj.obj.fiber))) =
-    ((Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) : ((Scheme.Modules.pullback (sch B
-        g.hom.hom.base.left)) ⋙ (Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
+        Z.obj.obj.fiber)) : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B
+        g.hom.hom.base.left)) ⋙ (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) ⟶ (Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
+        Z.obj.obj.fiber)) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
         g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) (f.hom.hom.base.left ≫
         g.hom.hom.base.left) (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         (f.hom.hom.base.left ≫ g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj
         ((etaleInverse Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction
         X.obj.obj.base).obj ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
@@ -284,10 +286,10 @@ theorem toPolarizedCompLawAux : ((Scheme.Modules.pullback (sch B f.hom.hom.base.
 
 /-- The composition law of the comparison, through the composition comparison of
 `arrowModules`, in the form `CategoryTheory.comparison_comp_law` takes. -/
-theorem toPolarizedCompLaw : ((Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+theorem toPolarizedCompLaw : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
         ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) g.hom.hom.base.left
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         g.hom.hom.base.left)).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction Y.obj.obj.base).obj
         ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
@@ -296,7 +298,7 @@ theorem toPolarizedCompLaw : ((Scheme.Modules.pullback (sch B f.hom.hom.base.lef
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
         _) _ (Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase (hZ
         B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj
         Z.obj.obj.fiber))) ⟶ ((zariskiRestriction X.obj.obj.base).obj ((etaleInverse
@@ -305,17 +307,17 @@ theorem toPolarizedCompLaw : ((Scheme.Modules.pullback (sch B f.hom.hom.base.lef
       (zariskiRestriction X.obj.obj.base).map ((etaleInverse X.obj.obj.base).map (((arrowModules
         B).mapComp g.hom.hom.base.op.toLoc f.hom.hom.base.op.toLoc).inv.toNatTrans.app
         Z.obj.obj.fiber)) =
-    ((Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) : ((Scheme.Modules.pullback (sch B
-        g.hom.hom.base.left)) ⋙ (Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
+        Z.obj.obj.fiber)) : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B
+        g.hom.hom.base.left)) ⋙ (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) ⟶ (Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
+        Z.obj.obj.fiber)) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
         g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) (f.hom.hom.base.left ≫
         g.hom.hom.base.left) (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         (f.hom.hom.base.left ≫ g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj
         ((etaleInverse Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction
         X.obj.obj.base).obj ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
@@ -325,17 +327,17 @@ theorem toPolarizedCompLaw : ((Scheme.Modules.pullback (sch B f.hom.hom.base.lef
   exact law
 
 /-- `CategoryTheory.comparison_comp_law` at a composite of `RepresentedPolarized`. -/
-theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch B
+theorem toPolarizedLineBundleIso_comp_key (nat : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).map ((zariskiRestriction Y.obj.obj.base).map ((etaleInverse
         Y.obj.obj.base).map (inv (I := isIso_fiber g) g.hom.hom.fiber))) :
-        (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj ((zariskiRestriction
+        (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj ((zariskiRestriction
         Y.obj.obj.base).obj ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
-        g.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber))) ⟶ (Scheme.Modules.pullback (sch B
+        g.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber))) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj Y.obj.obj.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) f.hom.hom.base.left
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj Y.obj.obj.fiber)) ⟶ ((zariskiRestriction X.obj.obj.base).obj
         ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
@@ -344,7 +346,7 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
         _) _ (Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase (hZ
         B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj
         Z.obj.obj.fiber))) ⟶ ((zariskiRestriction X.obj.obj.base).obj ((etaleInverse
@@ -354,10 +356,10 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
         B).map f.hom.hom.base.op.toLoc).toFunctor.map (inv (I := isIso_fiber g) g.hom.hom.fiber) :
         (((arrowModules B).map g.hom.hom.base.op.toLoc ≫ (arrowModules B).map
         f.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber) ⟶ (((arrowModules B).map
-        f.hom.hom.base.op.toLoc).toFunctor.obj Y.obj.obj.fiber)))) (law : ((Scheme.Modules.pullback
+        f.hom.hom.base.op.toLoc).toFunctor.obj Y.obj.obj.fiber)))) (law : ((AlgebraicGeometry.Scheme.Modules.pullback
         (sch B f.hom.hom.base.left)).map ((Space.representedZariskiModulePullbackIso B integerBase
         (hZ B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         g.hom.hom.base.left)).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction Y.obj.obj.base).obj
         ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
@@ -366,7 +368,7 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
         _) _ (Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase (hZ
         B) g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent)).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj (((arrowModules B).map g.hom.hom.base.op.toLoc).toFunctor.obj
         Z.obj.obj.fiber))) ⟶ ((zariskiRestriction X.obj.obj.base).obj ((etaleInverse
@@ -375,24 +377,24 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
       (zariskiRestriction X.obj.obj.base).map ((etaleInverse X.obj.obj.base).map (((arrowModules
         B).mapComp g.hom.hom.base.op.toLoc f.hom.hom.base.op.toLoc).inv.toNatTrans.app
         Z.obj.obj.fiber)) =
-    ((Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).hom.app
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) : ((Scheme.Modules.pullback (sch B
-        g.hom.hom.base.left)) ⋙ (Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
+        Z.obj.obj.fiber)) : ((AlgebraicGeometry.Scheme.Modules.pullback (sch B
+        g.hom.hom.base.left)) ⋙ (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) ⟶ (Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
+        Z.obj.obj.fiber)) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
         g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) (f.hom.hom.base.left ≫
         g.hom.hom.base.left) (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         (f.hom.hom.base.left ≫ g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj
         ((etaleInverse Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction
         X.obj.obj.base).obj ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
         (g.hom.hom.base.op.toLoc ≫ f.hom.hom.base.op.toLoc)).toFunctor.obj Z.obj.obj.fiber))))) :
     ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) (f.hom.hom.base.left ≫
         g.hom.hom.base.left) (Space.relativelyRepresentable_yoneda_map B integerBase (hZ
-        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        B) _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         (f.hom.hom.base.left ≫ g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj
         ((etaleInverse Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction
         X.obj.obj.base).obj ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
@@ -404,18 +406,18 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
         (arrowModules B).map f.hom.hom.base.op.toLoc).toFunctor.obj Z.obj.obj.fiber) ⟶
         (((arrowModules B).map f.hom.hom.base.op.toLoc).toFunctor.obj Y.obj.obj.fiber)) ≫ (inv (I
         := isIso_fiber f) f.hom.hom.fiber))) =
-    ((Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).inv.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).inv.app
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
-        Z.obj.obj.fiber)) : (Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
+        Z.obj.obj.fiber)) : (AlgebraicGeometry.Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫
         g.hom.hom.base.left))).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
-        Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((Scheme.Modules.pullback (sch B
-        g.hom.hom.base.left)) ⋙ (Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
+        Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((AlgebraicGeometry.Scheme.Modules.pullback (sch B
+        g.hom.hom.base.left)) ⋙ (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left))).obj
         ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse Z.obj.obj.base).obj
         Z.obj.obj.fiber))) ≫
-      (Scheme.Modules.pullback (sch B
+      (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).map (((Space.representedZariskiModulePullbackIso B integerBase (hZ B)
         g.hom.hom.base.left (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Z.obj.obj.fiber Z.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         g.hom.hom.base.left)).obj ((zariskiRestriction Z.obj.obj.base).obj ((etaleInverse
         Z.obj.obj.base).obj Z.obj.obj.fiber)) ⟶ ((zariskiRestriction Y.obj.obj.base).obj
         ((etaleInverse Y.obj.obj.base).obj (((arrowModules B).map
@@ -424,17 +426,17 @@ theorem toPolarizedLineBundleIso_comp_key (nat : ((Scheme.Modules.pullback (sch 
         isIso_fiber g) g.hom.hom.fiber))) ≫
       ((Space.representedZariskiModulePullbackIso B integerBase (hZ B) f.hom.hom.base.left
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B)
-        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (Scheme.Modules.pullback (sch B
+        _) Y.obj.obj.fiber Y.obj.property.quasicoherent).hom : (AlgebraicGeometry.Scheme.Modules.pullback (sch B
         f.hom.hom.base.left)).obj ((zariskiRestriction Y.obj.obj.base).obj ((etaleInverse
         Y.obj.obj.base).obj Y.obj.obj.fiber)) ⟶ ((zariskiRestriction X.obj.obj.base).obj
         ((etaleInverse X.obj.obj.base).obj (((arrowModules B).map
         f.hom.hom.base.op.toLoc).toFunctor.obj Y.obj.obj.fiber)))) ≫
       (zariskiRestriction X.obj.obj.base).map ((etaleInverse X.obj.obj.base).map (inv (I :=
         isIso_fiber f) f.hom.hom.fiber)) :=
-  _root_.CategoryTheory.comparison_comp_law (Scheme.Modules.pullback (sch B
-        f.hom.hom.base.left)) (Scheme.Modules.pullback (sch B g.hom.hom.base.left))
-        (Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫ g.hom.hom.base.left)))
-        (Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left))
+  CategoryTheory.comparison_comp_law (AlgebraicGeometry.Scheme.Modules.pullback (sch B
+        f.hom.hom.base.left)) (AlgebraicGeometry.Scheme.Modules.pullback (sch B g.hom.hom.base.left))
+        (AlgebraicGeometry.Scheme.Modules.pullback (sch B (f.hom.hom.base.left ≫ g.hom.hom.base.left)))
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left))
         ((arrowModules B).map f.hom.hom.base.op.toLoc).toFunctor ((arrowModules B).map
         g.hom.hom.base.op.toLoc).toFunctor ((arrowModules B).map g.hom.hom.base.op.toLoc ≫
         (arrowModules B).map f.hom.hom.base.op.toLoc).toFunctor ((arrowModules B).map
@@ -495,9 +497,9 @@ theorem zariskiPullbackIso_comp_base : Space.representedZariskiModulePullbackIso
 /-- **The composition law of the comparisons of polarizations.** -/
 theorem toPolarizedLineBundleIso_comp_hom :
     (toPolarizedLineBundleIso B (f ≫ g)).hom =
-      (Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).inv.app
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (sch B f.hom.hom.base.left) (sch B g.hom.hom.base.left)).inv.app
           (zariskiPolarization B Z.obj.obj) ≫
-        (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).map
           (toPolarizedLineBundleIso B g).hom ≫ (toPolarizedLineBundleIso B f).hom := by
   rw [toPolarizedLineBundleIso_comp_hom_eq f g, toPolarizedLineBundleIso_hom_eq g,
     toPolarizedLineBundleIso_hom_eq f, zariskiPullbackIso_comp_base f g]
@@ -555,3 +557,4 @@ end Functor
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

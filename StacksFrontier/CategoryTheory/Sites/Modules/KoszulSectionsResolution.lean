@@ -69,7 +69,7 @@ variable {C : Type w} [Category.{u} C]
 
 /-- The trace of the free abelian presheaf on the representable presheaf of `U`: the sum of the
 coefficients of a formal integral combination of morphisms into `U`. -/
-def freeYonedaTrace (U : C) : yoneda.obj U ⋙ AddCommGrpCat.free ⟶ constantInt.{u} C where
+def _root_.Stacks.AddCommGrpCat.freeYonedaTrace (U : C) : yoneda.obj U ⋙ AddCommGrpCat.free ⟶ Stacks.AddCommGrpCat.constantInt.{u} C where
   app V := AddCommGrpCat.ofHom (FreeAddCommGroup.lift fun _ => (ULift.up 1 : ULift.{u} ℤ))
   naturality {V W} f := by
     ext x
@@ -84,8 +84,8 @@ def freeYonedaTrace (U : C) : yoneda.obj U ⋙ AddCommGrpCat.free ⟶ constantIn
 
 /-- The trace of `ℤ[h_U]` takes the value `1` on the generator given by a morphism `V ⟶ U`. -/
 @[simp]
-theorem presheafDual_freeYonedaTrace_of (U : C) (V : Cᵒᵖ) (φ : V.unop ⟶ U) :
-    presheafDual (freeYonedaTrace U) V (FreeAddCommGroup.of φ) = 1 := by
+theorem _root_.Stacks.AddCommGrpCat.presheafDual_freeYonedaTrace_of (U : C) (V : Cᵒᵖ) (φ : V.unop ⟶ U) :
+    Stacks.AddCommGrpCat.presheafDual (Stacks.AddCommGrpCat.freeYonedaTrace U) V (FreeAddCommGroup.of φ) = 1 := by
   change (ULift.moduleEquiv (R := ℤ) (M := ℤ))
       (FreeAddCommGroup.lift (fun _ => (ULift.up 1 : ULift.{u} ℤ)) (FreeAddCommGroup.of φ)) = 1
   rw [FreeAddCommGroup.lift_apply_of]
@@ -94,51 +94,51 @@ theorem presheafDual_freeYonedaTrace_of (U : C) (V : Cᵒᵖ) (φ : V.unop ⟶ U
 /-- Over every object the Koszul complex of the trace of `ℤ[h_U]` is exact in positive
 degrees: either the object admits a morphism to `U`, and the trace takes the value `1`, or it
 does not, and the free abelian presheaf has no nonzero section. -/
-theorem presheafKoszulDiff_freeYonedaTrace_exact_app (U : C) (V : Cᵒᵖ) (n : ℕ) :
-    Function.Exact ((presheafKoszulDiff (freeYonedaTrace U) (n + 1)).app V)
-      ((presheafKoszulDiff (freeYonedaTrace U) n).app V) := by
+theorem _root_.Stacks.AddCommGrpCat.presheafKoszulDiff_freeYonedaTrace_exact_app (U : C) (V : Cᵒᵖ) (n : ℕ) :
+    Function.Exact ((Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) (n + 1)).app V)
+      ((Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) n).app V) := by
   rcases isEmpty_or_nonempty (V.unop ⟶ U) with h | h
-  · exact presheafKoszulDiff_exact_app_of_subsingleton _ V
+  · exact Stacks.AddCommGrpCat.presheafKoszulDiff_exact_app_of_subsingleton _ V
       (inferInstanceAs (Subsingleton (FreeAddCommGroup (V.unop ⟶ U)))) n
   · obtain ⟨φ⟩ := h
-    exact presheafKoszulDiff_exact_app_of_apply_eq_one _ V
-      (presheafDual_freeYonedaTrace_of U V φ) n
+    exact Stacks.AddCommGrpCat.presheafKoszulDiff_exact_app_of_apply_eq_one _ V
+      (Stacks.AddCommGrpCat.presheafDual_freeYonedaTrace_of U V φ) n
 
 /-- Over every object the augmented Koszul complex of the trace of `ℤ[h_U]` is exact at the
 first exterior power. -/
-theorem presheafKoszulAugmentation_freeYonedaTrace_exact_app (U : C) (V : Cᵒᵖ) :
-    Function.Exact ((presheafKoszulDiff (freeYonedaTrace U) 1).app V)
-      ((presheafKoszulAugmentation (freeYonedaTrace U)).app V) := by
+theorem _root_.Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact_app (U : C) (V : Cᵒᵖ) :
+    Function.Exact ((Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) 1).app V)
+      ((Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U)).app V) := by
   rcases isEmpty_or_nonempty (V.unop ⟶ U) with h | h
-  · exact presheafKoszulAugmentation_exact_app_of_subsingleton _ V
+  · exact Stacks.AddCommGrpCat.presheafKoszulAugmentation_exact_app_of_subsingleton _ V
       (inferInstanceAs (Subsingleton (FreeAddCommGroup (V.unop ⟶ U))))
   · obtain ⟨φ⟩ := h
-    exact presheafKoszulAugmentation_exact_app_of_apply_eq_one _ V
-      (presheafDual_freeYonedaTrace_of U V φ)
+    exact Stacks.AddCommGrpCat.presheafKoszulAugmentation_exact_app_of_apply_eq_one _ V
+      (Stacks.AddCommGrpCat.presheafDual_freeYonedaTrace_of U V φ)
 
 /-- The Koszul complex of the trace of `ℤ[h_U]` is exact in positive degrees. -/
-theorem presheafKoszul_freeYonedaTrace_exact (U : C) (n : ℕ) :
-    (ShortComplex.mk (presheafKoszulDiff (freeYonedaTrace U) (n + 1))
-      (presheafKoszulDiff (freeYonedaTrace U) n)
-      (presheafKoszulDiff_comp (freeYonedaTrace U) n)).Exact :=
-  shortComplex_exact_of_evaluation _ fun V =>
+theorem _root_.Stacks.AddCommGrpCat.presheafKoszul_freeYonedaTrace_exact (U : C) (n : ℕ) :
+    (ShortComplex.mk (Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) (n + 1))
+      (Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) n)
+      (Stacks.AddCommGrpCat.presheafKoszulDiff_comp (Stacks.AddCommGrpCat.freeYonedaTrace U) n)).Exact :=
+  Stacks.AddCommGrpCat.shortComplex_exact_of_evaluation _ fun V =>
     (ShortComplex.ab_exact_iff_function_exact _).2
-      (presheafKoszulDiff_freeYonedaTrace_exact_app U V n)
+      (Stacks.AddCommGrpCat.presheafKoszulDiff_freeYonedaTrace_exact_app U V n)
 
 /-- The first Koszul differential and the augmentation form an exact sequence. -/
-theorem presheafKoszulAugmentation_freeYonedaTrace_exact (U : C) :
-    (ShortComplex.mk (presheafKoszulDiff (freeYonedaTrace U) 1)
-      (presheafKoszulAugmentation (freeYonedaTrace U))
-      (presheafKoszulDiff_comp_presheafKoszulAugmentation (freeYonedaTrace U))).Exact :=
-  shortComplex_exact_of_evaluation _ fun V =>
+theorem _root_.Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact (U : C) :
+    (ShortComplex.mk (Stacks.AddCommGrpCat.presheafKoszulDiff (Stacks.AddCommGrpCat.freeYonedaTrace U) 1)
+      (Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U))
+      (Stacks.AddCommGrpCat.presheafKoszulDiff_comp_presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U))).Exact :=
+  Stacks.AddCommGrpCat.shortComplex_exact_of_evaluation _ fun V =>
     (ShortComplex.ab_exact_iff_function_exact _).2
-      (presheafKoszulAugmentation_freeYonedaTrace_exact_app U V)
+      (Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact_app U V)
 
 /-- The exterior powers of the free abelian presheaf on a representable presheaf are objectwise
 torsion free. -/
-instance isTorsionFree_presheafExteriorPower_freeYoneda (U : C) (n : ℕ) (V : Cᵒᵖ) :
+instance _root_.Stacks.AddCommGrpCat.isTorsionFree_presheafExteriorPower_freeYoneda (U : C) (n : ℕ) (V : Cᵒᵖ) :
     Module.IsTorsionFree ℤ
-      ((presheafExteriorPower (yoneda.obj U ⋙ AddCommGrpCat.free) n).obj V) := by
+      ((Stacks.AddCommGrpCat.presheafExteriorPower (yoneda.obj U ⋙ AddCommGrpCat.free) n).obj V) := by
   change Module.IsTorsionFree ℤ (⋀[ℤ]^n (FreeAddCommGroup (V.unop ⟶ U)))
   infer_instance
 
@@ -146,7 +146,7 @@ end AddCommGrpCat
 
 namespace Stacks.SheafOfModules
 
-open AddCommGrpCat
+open _root_.AddCommGrpCat
 
 variable {C : Type w} [Category.{u} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{u})
 
@@ -204,7 +204,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open AddCommGrpCat
+open _root_.AddCommGrpCat
 
 variable {C : Type w} [Category.{u} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{u})
   (U : C)
@@ -219,7 +219,7 @@ abbrev underlyingPresheaf : SheafOfModules.{u} R ⥤ Cᵒᵖ ⥤ AddCommGrpCat.{
 /-- The Koszul complex `Q_• = ∧^{•+1} ℤ[h_U]` of the trace of the free abelian presheaf on the
 representable presheaf of `U`. -/
 abbrev koszulPresheafComplex : ChainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ℕ :=
-  presheafKoszul (freeYonedaTrace U)
+  Stacks.AddCommGrpCat.presheafKoszul (Stacks.AddCommGrpCat.freeYonedaTrace U)
 
 /-- The functor `Hom(Q_p, -)` on sheaves of modules, the term in degree `p` of the Koszul
 complex of sections. -/
@@ -275,19 +275,19 @@ instance koszulSections_component_preservesFiniteLimits [HasSheafify J AddCommGr
 
 /-- The first Koszul differential of `Q_•` followed by the augmentation is zero. -/
 private theorem koszulPresheafComplex_d_comp_augmentation :
-    (koszulPresheafComplex U).d 1 0 ≫ presheafKoszulAugmentation (freeYonedaTrace U) = 0 := by
-  rw [presheafKoszul_d]
-  exact presheafKoszulDiff_comp_presheafKoszulAugmentation _
+    (koszulPresheafComplex U).d 1 0 ≫ Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U) = 0 := by
+  rw [Stacks.AddCommGrpCat.presheafKoszul_d]
+  exact Stacks.AddCommGrpCat.presheafKoszulDiff_comp_presheafKoszulAugmentation _
 
 /-- Two consecutive Koszul differentials of `Q_•` form an exact sequence. -/
 private theorem exact_koszulPresheafComplex_d_comp_d (n : ℕ) :
     (ShortComplex.mk ((koszulPresheafComplex U).d (n + 2) (n + 1))
       ((koszulPresheafComplex U).d (n + 1) n)
       ((koszulPresheafComplex U).d_comp_d _ _ _)).Exact := by
-  refine (ShortComplex.exact_iff_of_iso ?_).1 (presheafKoszul_freeYonedaTrace_exact U (n + 1))
+  refine (ShortComplex.exact_iff_of_iso ?_).1 (Stacks.AddCommGrpCat.presheafKoszul_freeYonedaTrace_exact U (n + 1))
   exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    ((Category.id_comp _).trans ((presheafKoszul_d _ _).trans (Category.comp_id _).symm))
-    ((Category.id_comp _).trans ((presheafKoszul_d _ _).trans (Category.comp_id _).symm))
+    ((Category.id_comp _).trans ((Stacks.AddCommGrpCat.presheafKoszul_d _ _).trans (Category.comp_id _).symm))
+    ((Category.id_comp _).trans ((Stacks.AddCommGrpCat.presheafKoszul_d _ _).trans (Category.comp_id _).symm))
 
 /-- The Koszul complex of presheaves is followed, in each degree, by an exact sequence into an
 objectwise torsion-free presheaf: the next Koszul differential, or the augmentation in degree
@@ -297,21 +297,21 @@ theorem exists_exact_koszulPresheafComplex_d (m : ℕ) :
       (w : (koszulPresheafComplex U).d (m + 1) m ≫ g = 0),
       (∀ V, Module.IsTorsionFree ℤ (N.obj V)) ∧ (ShortComplex.mk _ _ w).Exact := by
   rcases m with _ | k
-  · refine ⟨constantInt.{u} C, presheafKoszulAugmentation (freeYonedaTrace U),
+  · refine ⟨Stacks.AddCommGrpCat.constantInt.{u} C, Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U),
       koszulPresheafComplex_d_comp_augmentation U, ?_, ?_⟩
     · intro V
       change Module.IsTorsionFree ℤ (ULift.{u} ℤ)
       exact Module.Flat.isTorsionFree
     · refine (ShortComplex.exact_iff_of_iso ?_).1
-        (presheafKoszulAugmentation_freeYonedaTrace_exact U)
+        (Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact U)
       exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
-        ((Category.id_comp _).trans ((presheafKoszul_d _ 0).trans (Category.comp_id _).symm))
+        ((Category.id_comp _).trans ((Stacks.AddCommGrpCat.presheafKoszul_d _ 0).trans (Category.comp_id _).symm))
         ((Category.id_comp _).trans (Category.comp_id _).symm)
   · refine ⟨(koszulPresheafComplex U).X k, (koszulPresheafComplex U).d (k + 1) k,
       (koszulPresheafComplex U).d_comp_d _ _ _, ?_, ?_⟩
     · intro V
       change Module.IsTorsionFree ℤ
-        ((presheafExteriorPower (yoneda.obj U ⋙ AddCommGrpCat.free) (k + 1)).obj V)
+        ((Stacks.AddCommGrpCat.presheafExteriorPower (yoneda.obj U ⋙ AddCommGrpCat.free) (k + 1)).obj V)
       infer_instance
     · exact exact_koszulPresheafComplex_d_comp_d U k
 
@@ -404,7 +404,7 @@ theorem sheafHom_exact [HasSheafify J AddCommGrpCat.{u}]
 
 /-- Global sections of a sheaf of modules, as maps out of the constant presheaf `ℤ`. -/
 abbrev globalSectionsHom : SheafOfModules.{u} R ⥤ AddCommGrpCat.{max w u} :=
-  underlyingPresheaf R ⋙ preadditiveCoyoneda.obj (op (constantInt.{u} C))
+  underlyingPresheaf R ⋙ preadditiveCoyoneda.obj (op (Stacks.AddCommGrpCat.constantInt.{u} C))
 
 /-- **The augmentation of the Koszul complex of sections by the global sections**: a global
 section `s : ℤ ⟶ M` goes to its composite with the augmentation `Q_0 ⟶ ℤ`. -/
@@ -412,15 +412,15 @@ def koszulSectionsAugmentation :
     globalSectionsHom R ⟶
       Stacks.Cohomology.RightDerivedCoEdge.component (koszulSections R U) 0 :=
   Functor.whiskerLeft (underlyingPresheaf R)
-      (preadditiveCoyoneda.map (presheafKoszulAugmentation (freeYonedaTrace U)).op) ≫
+      (preadditiveCoyoneda.map (Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U)).op) ≫
     (koszulSectionsComponentIso R U 0).inv
 
 /-- The augmentation sends a global section `s : ℤ ⟶ M` to its composite with the augmentation
 `Q_0 ⟶ ℤ`. -/
 theorem koszulSectionsAugmentation_app_apply (M : SheafOfModules.{u} R)
-    (s : constantInt.{u} C ⟶ (underlyingPresheaf R).obj M) :
+    (s : Stacks.AddCommGrpCat.constantInt.{u} C ⟶ (underlyingPresheaf R).obj M) :
     (koszulSectionsAugmentation R U).app M s =
-      presheafKoszulAugmentation (freeYonedaTrace U) ≫ s :=
+      Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U) ≫ s :=
   rfl
 
 /-- The augmentation by global sections followed by the first differential of the Koszul complex
@@ -428,8 +428,8 @@ of sections is zero. -/
 theorem koszulSectionsAugmentation_comp_d (M : SheafOfModules.{u} R) :
     (koszulSectionsAugmentation R U).app M ≫ ((koszulSections R U).obj M).d 0 1 = 0 := by
   rw [koszulSections_obj_d]
-  ext (s : constantInt.{u} C ⟶ (underlyingPresheaf R).obj M)
-  change ((koszulPresheafComplex U).d 1 0 ≫ presheafKoszulAugmentation (freeYonedaTrace U)) ≫ s
+  ext (s : Stacks.AddCommGrpCat.constantInt.{u} C ⟶ (underlyingPresheaf R).obj M)
+  change ((koszulPresheafComplex U).d 1 0 ≫ Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U)) ≫ s
     = 0
   rw [koszulPresheafComplex_d_comp_augmentation, zero_comp]
 
@@ -439,7 +439,7 @@ variable {U}
 `Q_0 ⟶ ℤ` is locally surjective. -/
 theorem isLocallySurjective_presheafKoszulAugmentation
     {ι : Type*} (hU : J.CoversTop fun _ : ι => U) :
-    Presheaf.IsLocallySurjective J (presheafKoszulAugmentation (freeYonedaTrace U)) where
+    Presheaf.IsLocallySurjective J (Stacks.AddCommGrpCat.presheafKoszulAugmentation (Stacks.AddCommGrpCat.freeYonedaTrace U)) where
   imageSieve_mem {V} x := by
     refine J.superset_covering ?_ (hU V)
     intro W g hg
@@ -448,7 +448,7 @@ theorem isLocallySurjective_presheafKoszulAugmentation
     let M := (yoneda.obj U ⋙ AddCommGrpCat.free).obj (op W)
     let y : M := x.down • (FreeAddCommGroup.of a : FreeAddCommGroup (W ⟶ U))
     refine ⟨(exteriorPower.oneEquiv ℤ M).symm y, ?_⟩
-    change (freeYonedaTrace U).app (op W) ((exteriorPower.oneEquiv ℤ M)
+    change (Stacks.AddCommGrpCat.freeYonedaTrace U).app (op W) ((exteriorPower.oneEquiv ℤ M)
       ((exteriorPower.oneEquiv ℤ M).symm y)) = x
     rw [LinearEquiv.apply_symm_apply]
     change FreeAddCommGroup.lift (fun _ => (ULift.up 1 : ULift.{u} ℤ))
@@ -464,7 +464,7 @@ theorem mono_koszulSectionsAugmentation_app {ι : Type*} (hU : J.CoversTop fun _
     (M : SheafOfModules.{u} R) : Mono ((koszulSectionsAugmentation R U).app M) := by
   rw [AddCommGrpCat.mono_iff_injective]
   exact (injective_iff_map_eq_zero _).2 fun s hs =>
-    (sheafHom_exact (presheafKoszulAugmentation_freeYonedaTrace_exact U)
+    (sheafHom_exact (Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact U)
       (isLocallySurjective_presheafKoszulAugmentation hU) ((SheafOfModules.toSheaf R).obj M)).1 s hs
 
 /-- `Γ(M)` is the kernel of `Φ_0(M) ⟶ Φ_1(M)`. -/
@@ -477,8 +477,8 @@ theorem exact_koszulSectionsAugmentation {ι : Type*} (hU : J.CoversTop fun _ : 
   change ((koszulSections R U).obj M).d 0 1 f = 0 at hf
   rw [koszulSections_obj_d] at hf
   change (koszulPresheafComplex U).d 1 0 ≫ f = 0 at hf
-  rw [presheafKoszul_d] at hf
-  exact (sheafHom_exact (presheafKoszulAugmentation_freeYonedaTrace_exact U)
+  rw [Stacks.AddCommGrpCat.presheafKoszul_d] at hf
+  exact (sheafHom_exact (Stacks.AddCommGrpCat.presheafKoszulAugmentation_freeYonedaTrace_exact U)
     (isLocallySurjective_presheafKoszulAugmentation hU) ((SheafOfModules.toSheaf R).obj M)).2 f hf
 
 /-! ### Global sections through the Koszul complex of sections -/

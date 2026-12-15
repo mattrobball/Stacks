@@ -35,17 +35,19 @@ below say is that those objects are the only ones carrying a section.
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The subfunctor cut out by the whole space of points is the whole presheaf: the condition on
@@ -112,3 +114,4 @@ theorem range_pointsMap_ι_eq_empty_iff_eq_sheafify_bot (hF : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

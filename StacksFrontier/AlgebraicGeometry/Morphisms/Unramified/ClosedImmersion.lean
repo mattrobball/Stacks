@@ -37,26 +37,29 @@ which is equivalent to finite type of the ideal sheaf.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed immersion of schemes is unramified. -/
 @[stacks 02GC "unramified", ega "IV 17.3.3" "(i), special case"]
-instance unramified_of_isClosedImmersion {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] : Unramified i :=
+instance unramified_of_isClosedImmersion {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] : Unramified i :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified i).2 ⟨inferInstance, inferInstance⟩
 
 /-- A closed immersion of schemes is G-unramified exactly when its ideal sheaf is of finite
 type. -/
 @[stacks 02GC "G-unramified iff finite-type ideal sheaf"]
-theorem gUnramified_iff_isFiniteType_idealSheaf {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] :
+theorem gUnramified_iff_isFiniteType_idealSheaf {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] :
     GUnramified i ↔ (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsFiniteType := by
   rw [gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified,
     ← finitePresentation_iff_isFiniteType_idealSheaf i]
   exact ⟨fun h => ⟨h.1, inferInstance, inferInstance⟩, fun h => ⟨h.1, inferInstance⟩⟩
 
 end AlgebraicGeometry
+end Stacks

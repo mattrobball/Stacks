@@ -29,15 +29,17 @@ directly.
 * [Stacks Project, Tag 04HQ](https://stacks.math.columbia.edu/tag/04HQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04HQ, part (1).** The small étale topos of `S` is the category of set-valued
 sheaves on the small étale site of `S`. -/
@@ -52,3 +54,4 @@ public abbrev bigEtaleTopos := Sheaf (BigEtaleOver.topology B S hS) (Type v)
 end AlgebraicGeometry
 
 end
+end Stacks

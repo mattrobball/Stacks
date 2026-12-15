@@ -48,13 +48,15 @@ comparison of three right derived functors at once, which does not fit the heart
 * [Stacks, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- As in `StacksFrontier.Algebra.Homology.DerivedCategory.CompositionComparisonIso`:
 -- `HomotopyCategory.Plus.hasPointwiseRightDerivedFunctorAt_of_injective` applies to an arbitrary
@@ -78,10 +80,10 @@ under which the right derived functor of the composite collapses, so
 theorem rightAcyclic_comp_of_exact_of_preservesInjectiveObjects
     (F : C ⥤ D) (G : D ⥤ E) [F.Additive] [G.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] [F.PreservesInjectiveObjects]
-    [PreservesFiniteLimits G] (M : C) (hG : G.rightAcyclic (F.obj M)) :
-    (F ⋙ G).rightAcyclic M := by
-  have hF : F.rightAcyclic M := F.rightAcyclic_of_exact M
-  have hFG : ∀ I : C, Injective I → G.rightAcyclic (F.obj I) := fun I hI =>
+    [PreservesFiniteLimits G] (M : C) (hG : (rightAcyclic G (F.obj M))) :
+    (rightAcyclic (F ⋙ G) M) := by
+  have hF : (rightAcyclic F M) := (rightAcyclic_of_exact F M)
+  have hFG : ∀ I : C, Injective I → (rightAcyclic G (F.obj I)) := fun I hI =>
     rightAcyclic_obj_of_preservesInjectiveObjects F G I hI
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
@@ -92,3 +94,4 @@ theorem rightAcyclic_comp_of_exact_of_preservesInjectiveObjects
 end CategoryTheory.Functor
 
 end
+end Stacks

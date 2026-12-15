@@ -19,26 +19,28 @@ No associativity of the derived tensor product is used.
 * `AlgebraicGeometry.Space.isGE_smallEtaleDerivedTensor_tensor_of_strictlyPerfect`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- An additive functor vanishing at `O` vanishes at every retract of a finite free object. -/
 theorem isZero_obj_of_isRetractOfFiniteFree {C E : Type*} [Category C] [Preadditive C]
     [HasFiniteBiproducts C] [Category E] [Preadditive E] (G : C ⥤ E) [G.Additive] {O M : C}
-    (hO : IsZero (G.obj O)) (hM : IsRetractOfFiniteFree O M) : IsZero (G.obj M) := by
+    (hO : IsZero (G.obj O)) (hM : CategoryTheory.IsRetractOfFiniteFree O M) : IsZero (G.obj M) := by
   obtain ⟨n, i, p, hip⟩ := hM
   have hB : IsZero (G.obj (⨁ fun _ : Fin n => O)) := by
     refine (IsZero.iff_id_eq_zero _).2 ?_
@@ -53,7 +55,7 @@ theorem isZero_obj_of_isRetractOfFiniteFree {C E : Type*} [Category C] [Preaddit
 direct sums and to retracts. -/
 theorem isGE_smallEtaleDerivedTensor_tensor_single_of_isRetractOfFiniteFree
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (hM : IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)) M)
+    (hM : CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)) M)
     (H L : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (a : ℤ) (hHL : (((smallEtaleDerivedTensor B S hS X).obj H).obj L).IsGE a) :
     (((smallEtaleDerivedTensor B S hS X).obj
@@ -107,7 +109,7 @@ theorem isGE_smallEtaleDerivedTensor_tensor_single_of_isRetractOfFiniteFree
 `H ⊗^L L ∈ D^{≥ a}`.** -/
 theorem isGE_smallEtaleDerivedTensor_tensor_of_strictlyPerfect
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)) (P.X j))
     (hPb : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (c : ℤ) (hPc : ∀ i, i < c → IsZero (P.X i))
     (H L : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
@@ -133,3 +135,4 @@ theorem isGE_smallEtaleDerivedTensor_tensor_of_strictlyPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

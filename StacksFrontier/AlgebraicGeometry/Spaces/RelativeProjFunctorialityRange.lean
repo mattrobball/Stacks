@@ -23,8 +23,9 @@ subspace of `P` chart by chart.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
@@ -135,3 +136,4 @@ theorem mem_range_relativeMapSpaceHom_iff (T : BigFppfOver B S hS) (f : yoneda.o
 end RelativeProjHomPoints
 
 end AlgebraicGeometry.Space
+end Stacks

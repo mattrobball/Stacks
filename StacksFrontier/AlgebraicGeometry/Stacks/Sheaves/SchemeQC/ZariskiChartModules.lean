@@ -58,14 +58,16 @@ coefficient rings raised to the module universe), so the module itself is quasi-
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.ModulesOnACategory.ChaoticComparison (IsCartesianPresheaf)
 
 universe u m
 
 namespace AlgebraicGeometry.ZariskiCharts
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The small Zariski ringed site of `S`, read in the big Zariski site carried by `B`. -/
 noncomputable abbrev zariskiSmallRingedSite : RingedSite.{u + 1, u, u} :=
@@ -96,7 +98,7 @@ noncomputable def zariskiChartModulesEquivalence :
     SheafOfModules.{max (u + 1) m} S.ringCatSheaf ≌
       SheafOfModules.{max (u + 1) m}
         (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiChartLiftedSite.{u, m} B S hS).O) :=
-  haveI := essentiallySmall_lift.{max (u + 1) m, u}
+  haveI := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
       (zariskiContains B S hS)).symm.trans
@@ -137,9 +139,9 @@ theorem smallZariskiModuleEquiv_inverse_obj
 /-- **A quasi-coherent `O_S`-module, read on the small Zariski site, is quasi-coherent there**:
 quasi-coherence is carried along the restriction of Descent, Remark 03FG. -/
 theorem isQuasicoherentOnSite_smallZariskiModuleEquiv_inverse
-    (G : SheafOfModules.{max (u + 1) m} S.ringCatSheaf) (hG : G.IsQuasicoherentOnSite) :
-    ((smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
-        (zariskiContains B S hS)).inverse.obj G).IsQuasicoherentOnSite := by
+    (G : SheafOfModules.{max (u + 1) m} S.ringCatSheaf) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
+        (zariskiContains B S hS)).inverse.obj G)) := by
   rw [smallZariskiModuleEquiv_inverse_obj B S hS]
   have : ∀ X : SmallZariski B.toBigZariskiSite S (zariskiContains B S hS),
       (Over.post (X := X) (smallZariskiSiteEquiv B.toBigZariskiSite S
@@ -147,7 +149,7 @@ theorem isQuasicoherentOnSite_smallZariskiModuleEquiv_inverse
         ((SmallZariski.topology B.toBigZariskiSite S (zariskiContains B S hS)).over X)
         ((Opens.grothendieckTopology S.carrier).over
           ((smallZariskiSiteEquiv B.toBigZariskiSite S (zariskiContains B S hS)).functor.obj X)) :=
-    fun X => Functor.isContinuous_overPost _ _ _ X
+    fun X => CategoryTheory.Functor.isContinuous_overPost _ _ _ X
   exact Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_pushforward_ofUniv.{u, u, u + 1,
     u, u, m} (smallZariskiSiteEquiv B.toBigZariskiSite S (zariskiContains B S hS)).functor
     (smallZariskiRingComparison B S hS) inferInstance G hG
@@ -159,12 +161,12 @@ descent along their finite flat coverings makes it cartesian there. -/
 theorem isUniversalArrow_of_isQuasicoherentOnSite_smallZariski
     (G : SheafOfModules.{max (u + 1) m}
       (SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)))
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     ⦃U V : (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))ᵒᵖ⦄ (a : V ⟶ U) :
-    (ModuleCat.restrictScalars.{max (u + 1) m}
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max (u + 1) m}
       ((SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)).obj.map
         ((SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS)).op.map
-          a)).hom).IsUniversalArrow
+          a)).hom))
       (G.val.map ((SmallAffineZariski.inclusion B.toBigZariskiSite S
         (zariskiContains B S hS)).op.map a)) := by
   have h₁ := Stacks.SheafOfModules.isQuasicoherentOnSite_restriction
@@ -172,7 +174,7 @@ theorem isUniversalArrow_of_isQuasicoherentOnSite_smallZariski
     (K := SmallAffineZariski.topology B.toBigZariskiSite S (zariskiContains B S hS))
     (SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS))
     (SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)) G hG
-  exact (Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj
+  exact (CategoryTheory.Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj
     ((SmallAffineZariski.affineChartRings B.toBigZariskiSite S (zariskiContains B S hS)).map
       a).hom) _).2
     (SmallAffineZariski.isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, m}
@@ -222,13 +224,13 @@ theorem isQuasicoherentOnSite_of_isUniversalArrow_smallZariski
       (SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)))
     (hG : ∀ ⦃U V : (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))ᵒᵖ⦄
       (a : V ⟶ U),
-      (ModuleCat.restrictScalars.{max (u + 1) m}
+      (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max (u + 1) m}
         ((SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)).obj.map
           ((SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS)).op.map
-            a)).hom).IsUniversalArrow
+            a)).hom)
         (G.val.map ((SmallAffineZariski.inclusion B.toBigZariskiSite S
-          (zariskiContains B S hS)).op.map a))) :
-    G.IsQuasicoherentOnSite := by
+          (zariskiContains B S hS)).op.map a)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := by
   let X := zariskiSmallRingedSite B S hS
   let ι := SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS)
   let T := Stacks.UniverseLift.uliftRingTransport.{max (u + 1) m} X.O.obj
@@ -238,8 +240,8 @@ theorem isQuasicoherentOnSite_of_isUniversalArrow_smallZariski
     (R' := R')).functor.obj G
   have hN : ∀ ⦃U V : (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))ᵒᵖ⦄
       (a : V ⟶ U),
-      (ModuleCat.restrictScalars.{max (u + 1) m} (R'.obj.map (ι.op.map a)).hom).IsUniversalArrow
-        (N.val.map (ι.op.map a)) :=
+      (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max (u + 1) m} (R'.obj.map (ι.op.map a)).hom)
+        (N.val.map (ι.op.map a))) :=
     fun _ _ a => (T.isUniversalArrow_functor_obj_map_iff_of_refl G.val (ι.op.map a)).2 (hG a)
   let Y : RingedSite.{u + 1, u, max (u + 1) m} :=
     affineRingedSite (SmallAffineZariski.topology B.toBigZariskiSite S (zariskiContains B S hS))
@@ -247,9 +249,9 @@ theorem isQuasicoherentOnSite_of_isUniversalArrow_smallZariski
   let P : SheafOfModules.{max (u + 1) m} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
     (Stacks.DenseSubsiteModules.moduleRestriction
       (SmallAffineZariski.topology B.toBigZariskiSite S (zariskiContains B S hS)) X.J ι R').obj N
-  have hP : P.IsQuasicoherentOnSite :=
+  have hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso Y P fun _ _ f =>
-      (Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj _) _).1 (hN f.op)
+      (CategoryTheory.Functor.isUniversalArrow_iff_isIso (ModuleCat.extendRestrictScalarsAdj _) _).1 (hN f.op)
   have : ∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{max (u + 1) m} := fun V =>
     Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m} (X.J.over V)
   have : ∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} :=
@@ -263,7 +265,7 @@ theorem isQuasicoherentOnSite_of_isUniversalArrow_smallZariski
       ((SmallAffineZariski.topology B.toBigZariskiSite S (zariskiContains B S hS)).over
         U).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} := fun _ =>
     Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m} _
-  have hNq : N.IsQuasicoherentOnSite :=
+  have hNq : (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
     (Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff
       (SmallAffineZariski.topology B.toBigZariskiSite S (zariskiContains B S hS)) X.J ι R' N).2 hP
   have h𝒪 : Presheaf.IsSheaf X.J
@@ -312,9 +314,9 @@ under Descent, Remark 03FG. -/
 theorem isQuasicoherentOnSite_smallZariskiModuleEquiv_functor
     (G : SheafOfModules.{max (u + 1) m}
       (SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)))
-    (hG : G.IsQuasicoherentOnSite) :
-    ((smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
-        (zariskiContains B S hS)).functor.obj G).IsQuasicoherentOnSite := by
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
+        (zariskiContains B S hS)).functor.obj G)) := by
   rw [smallZariskiModuleEquiv_functor_obj B S hS]
   have : ∀ X : S.Opens,
       (Over.post (X := X) (smallZariskiSiteEquiv B.toBigZariskiSite S
@@ -322,7 +324,7 @@ theorem isQuasicoherentOnSite_smallZariskiModuleEquiv_functor
         ((Opens.grothendieckTopology S.carrier).over X)
         ((SmallZariski.topology B.toBigZariskiSite S (zariskiContains B S hS)).over
           ((smallZariskiSiteEquiv B.toBigZariskiSite S (zariskiContains B S hS)).inverse.obj X)) :=
-    fun X => Functor.isContinuous_overPost _ _ _ X
+    fun X => CategoryTheory.Functor.isContinuous_overPost _ _ _ X
   exact Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_pushforward_ofUniv.{u + 1, u,
     u, u, u, m} (smallZariskiSiteEquiv B.toBigZariskiSite S (zariskiContains B S hS)).inverse
     (smallZariskiRingComparisonInv B S hS) (isIso_smallZariskiRingComparisonInv B S hS) G hG
@@ -331,13 +333,13 @@ theorem isQuasicoherentOnSite_smallZariskiModuleEquiv_functor
 restriction maps between affine opens are base changes.** -/
 theorem isQuasicoherentOnSite_iff_isUniversalArrow
     (G : SheafOfModules.{max (u + 1) m} S.ringCatSheaf) :
-    G.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔
       ∀ ⦃U V : (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))ᵒᵖ⦄
         (a : V ⟶ U),
-        (ModuleCat.restrictScalars.{max (u + 1) m}
+        (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max (u + 1) m}
           ((SmallZariski.structureSheaf B.toBigZariskiSite S (zariskiContains B S hS)).obj.map
             ((SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS)).op.map
-              a)).hom).IsUniversalArrow
+              a)).hom))
           (((smallZariskiModuleEquiv.{u, max (u + 1) m} B.toBigZariskiSite S
             (zariskiContains B S hS)).inverse.obj G).val.map
             ((SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS)).op.map
@@ -357,8 +359,8 @@ affine opens of `S` are base changes, which is quasi-coherence by
 theorem isCartesianPresheaf_zariskiChartModulesEquivalence_iff
     (G : SheafOfModules.{max (u + 1) m} S.ringCatSheaf) :
     IsCartesianPresheaf ((zariskiChartModulesEquivalence.{u, m} B S hS).functor.obj G).val ↔
-      G.IsQuasicoherentOnSite := by
-  have := essentiallySmall_lift.{max (u + 1) m, u}
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := by
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   refine (((zariskiChartRingedSite B S hS).transportRingTransport.{max (u + 1) m}
       (equivSmallModel.{max (u + 1) m}
@@ -373,3 +375,4 @@ theorem isCartesianPresheaf_zariskiChartModulesEquivalence_iff
   exact (isQuasicoherentOnSite_iff_isUniversalArrow B S hS G).symm
 
 end AlgebraicGeometry.ZariskiCharts
+end Stacks

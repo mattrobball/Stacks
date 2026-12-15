@@ -44,13 +44,15 @@ its component over `X` is the required object.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v' u' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-open LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
   {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
@@ -65,7 +67,7 @@ lemma toDescentData_obj_hom {ι : Type*} {S : C} {Xi : ι → C} (fi : ∀ i, Xi
           (by rw [← hf₁]; rfl)).inv.toNatTrans.app M ≫
         (F.mapComp' (fi i₂).op.toLoc f₂.op.toLoc q.op.toLoc
           (by rw [← hf₂]; rfl)).hom.toNatTrans.app M :=
-  DescentData.ofObj_hom _ _ _ _ _ _ _ _ _
+  Pseudofunctor.DescentData.ofObj_hom _ _ _ _ _ _ _ _ _
 
 omit [HasPullbacks C] in
 /-- **Morphisms out of an inverse image are detected after a base change with invertible
@@ -119,7 +121,7 @@ abbrev a₂ (f : X ⟶ Y) (g : Z ⟶ Y) :
 `{X ×_Y Z ⟶ Z}`. -/
 abbrev restr (f : X ⟶ Y) (g : Z ⟶ Y) :
     F.DescentData (fun _ : Unit ↦ f) ⥤ F.DescentData (fun _ : Unit ↦ pullback.snd f g) :=
-  DescentData.pullFunctor F (p := g) (α := fun _ ↦ ()) (p' := fun _ ↦ pullback.fst f g)
+  Pseudofunctor.DescentData.pullFunctor F (p := g) (α := fun _ ↦ ()) (p' := fun _ ↦ pullback.fst f g)
     (fun _ ↦ pullback.condition)
 
 /-- The composite of `a₁` with the first projection is the first projection. -/
@@ -160,7 +162,7 @@ lemma restr_hom {W : C} (q : W ⟶ Z) (c d : W ⟶ pullback f g)
           pullback.condition]) ≫
         (F.mapComp' (pullback.fst f g).op.toLoc d.op.toLoc x₂.op.toLoc
           (by rw [← h₂]; rfl)).hom.toNatTrans.app _ := by
-  exact DescentData.pullFunctorObjHom_eq (p := g) (α := fun _ ↦ ())
+  exact Pseudofunctor.DescentData.pullFunctorObjHom_eq (p := g) (α := fun _ ↦ ())
       (p' := fun _ ↦ pullback.fst f g) (fun _ : Unit ↦
       (pullback.condition : pullback.fst f g ≫ f = pullback.snd f g ≫ g)) D
       (c ≫ pullback.snd f g) (j₁ := ()) (j₂ := ()) c d (q ≫ g) x₁ x₂ rfl (hd.trans hc.symm)
@@ -184,12 +186,12 @@ def eInv : (F.map (pullback.fst f g).op.toLoc).toFunctor.obj (D.obj ()) ⟶
 /-- `eInv` is a right inverse of `eHom`. -/
 @[reassoc (attr := simp)]
 lemma eHom_eInv : eHom e ≫ eInv e = 𝟙 _ :=
-  congrArg (fun φ ↦ DescentData.Hom.hom φ ()) e.hom_inv_id
+  congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ ()) e.hom_inv_id
 
 /-- `eInv` is a left inverse of `eHom`. -/
 @[reassoc (attr := simp)]
 lemma eInv_eHom : eInv e ≫ eHom e = 𝟙 _ :=
-  congrArg (fun φ ↦ DescentData.Hom.hom φ ()) e.inv_hom_id
+  congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ ()) e.inv_hom_id
 
 /-- The compatibility of `eHom` with the two descent data, at two maps to `X ×_Y Z` over the same
 map to `Z`. -/
@@ -237,14 +239,14 @@ lemma pullHom_eHom_comp_hom {W : C} (q : W ⟶ Z) (c d : W ⟶ pullback f g)
 lemma pullHom_eInv_comp_pullHom_eHom {W : C} (c : W ⟶ pullback f g) (t : W ⟶ Z) (x : W ⟶ X)
     (hc : c ≫ pullback.snd f g = t) (hx : c ≫ pullback.fst f g = x) :
     pullHom (eInv e) c x t hx hc ≫ pullHom (eHom e) c t x hc hx = 𝟙 _ := by
-  rw [pullHom_comp, eInv_eHom, pullHom_id_self]
+  rw [LocallyDiscreteOpToCat.pullHom_comp, eInv_eHom, LocallyDiscreteOpToCat.pullHom_id_self]
 
 /-- `eHom` is inverse to `eInv` after any base change. -/
 @[reassoc]
 lemma pullHom_eHom_comp_pullHom_eInv {W : C} (c : W ⟶ pullback f g) (t : W ⟶ Z) (x : W ⟶ X)
     (hc : c ≫ pullback.snd f g = t) (hx : c ≫ pullback.fst f g = x) :
     pullHom (eHom e) c t x hc hx ≫ pullHom (eInv e) c x t hx hc = 𝟙 _ := by
-  rw [pullHom_comp, eHom_eInv, pullHom_id_self]
+  rw [LocallyDiscreteOpToCat.pullHom_comp, eHom_eInv, LocallyDiscreteOpToCat.pullHom_id_self]
 
 /-- The inverse comparison, pulled back along two maps to `X ×_Y Z` over the same map to `Z`,
 intertwines the descent datum. -/
@@ -287,8 +289,8 @@ lemma pullHom_sZZ {W : C} (k : W ⟶ pullback f (pullback.fst g g ≫ g)) (t₁ 
       pullHom (eHom e) c t₁ x hcz hcx ≫ pullHom (eInv e) d x t₂ hdx hdz := by
   have hx : k ≫ pullback.fst f (pullback.fst g g ≫ g) = x := by
     rw [← hcx, ← hc, Category.assoc, pullback.lift_fst]
-  rw [sZZ, ← pullHom_comp _ _ k t₁ x t₂ ht₁ hx ht₂, pullHom_pullHom, pullHom_pullHom]
-  exact congrArg₂ (· ≫ ·) (pullHom_congr _ hc _ _ _ _ _ _) (pullHom_congr _ hd _ _ _ _ _ _)
+  rw [sZZ, ← LocallyDiscreteOpToCat.pullHom_comp _ _ k t₁ x t₂ ht₁ hx ht₂, pullHom_pullHom, pullHom_pullHom]
+  exact congrArg₂ (· ≫ ·) (LocallyDiscreteOpToCat.pullHom_congr _ hc _ _ _ _ _ _) (LocallyDiscreteOpToCat.pullHom_congr _ hd _ _ _ _ _ _)
 
 variable (hZZ : (F.toDescentData (fun _ : Unit ↦
   pullback.snd f (pullback.fst g g ≫ g))).FullyFaithful)
@@ -360,7 +362,7 @@ lemma pullHom_ψ_diag :
     pullHom (ψ e hZZ) (pullback.lift (𝟙 Z) (𝟙 Z) rfl) (𝟙 Z) (𝟙 Z)
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _) = 𝟙 _ := by
   refine eq_of_pullHom_eq_of_faithful (fun _ : Unit ↦ pullback.snd f g) _ _ (fun _ ↦ ?_)
-  rw [pullHom_pullHom, pullHom_id_self]
+  rw [pullHom_pullHom, LocallyDiscreteOpToCat.pullHom_id_self]
   let k : pullback f g ⟶ pullback f (pullback.fst g g ≫ g) :=
     pullback.lift (pullback.fst f g) (pullback.snd f g ≫ pullback.lift (𝟙 Z) (𝟙 Z) rfl)
       (by rw [Category.assoc, pullback.lift_fst_assoc, Category.id_comp, pullback.condition])
@@ -458,7 +460,7 @@ lemma ψ_cocycle :
       pullHom (pullHom (ψ e hZZ) (l₁₃ g) _ (pullback.snd _ _) (pullback.lift_fst _ _ _)
           (pullback.lift_snd _ _ _)) i (i ≫ r ≫ pullback.fst g g) (i ≫ pullback.snd _ _)
           rfl rfl := by
-    rw [← pullHom_comp _ _ i _ (i ≫ r ≫ pullback.snd g g) _ rfl rfl rfl,
+    rw [← LocallyDiscreteOpToCat.pullHom_comp _ _ i _ (i ≫ r ≫ pullback.snd g g) _ rfl rfl rfl,
       pullHom_pullHom, pullHom_pullHom, pullHom_pullHom,
       pullHom_ψ_of_lift e hZZ (i ≫ r) x (by rw [hx, Category.assoc]),
       pullHom_ψ_of_lift e hZZ (i ≫ l₂₃ g) x
@@ -522,7 +524,7 @@ lemma tHom_pullHom {T T' : C} (k : T' ⟶ T) (q : T ⟶ Y) (q' : T' ⟶ Y) (hq :
   cases b₁ <;> cases b₂ <;> first
     | simp only [tHom]
       rw [pullHom_pullHom]
-      exact pullHom_congr _ (pullback.hom_ext
+      exact LocallyDiscreteOpToCat.pullHom_congr _ (pullback.hom_ext
         (by rw [Category.assoc, pullback.lift_fst, pullback.lift_fst])
         (by rw [Category.assoc, pullback.lift_snd, pullback.lift_snd])) _ _ _ _ _ _
     | exact D.pullHom_hom _ _ _ rfl (i₁ := ()) (i₂ := ()) _ _ h₁ h₂ _ _ rfl rfl
@@ -533,7 +535,7 @@ lemma tHom_self {T : C} (q : T ⟶ Y) (b : Bool) (t : T ⟶ famObj X Z b)
     (h : t ≫ fam f g b = q) : tHom e hZZ q b b t t h h = 𝟙 _ := by
   cases b
   · simp only [tHom]
-    rw [pullHom_congr _ (show pullback.lift t t (h.trans h.symm) =
+    rw [LocallyDiscreteOpToCat.pullHom_congr _ (show pullback.lift t t (h.trans h.symm) =
         t ≫ pullback.lift (𝟙 Z) (𝟙 Z) rfl from pullback.hom_ext
           (by rw [pullback.lift_fst, Category.assoc, pullback.lift_fst, Category.comp_id])
           (by rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, Category.comp_id]))
@@ -541,7 +543,7 @@ lemma tHom_self {T : C} (q : T ⟶ Y) (b : Bool) (t : T ⟶ famObj X Z b)
         (by rw [Category.assoc, pullback.lift_snd, Category.comp_id]),
       ← pullHom_pullHom (ψ e hZZ) (pullback.lift (𝟙 Z) (𝟙 Z) rfl) (𝟙 Z) (𝟙 Z) t t t
         (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _) (Category.comp_id _)
-        (Category.comp_id _), pullHom_ψ_diag e hZZ hZ, pullHom_id_self]
+        (Category.comp_id _), pullHom_ψ_diag e hZZ hZ, LocallyDiscreteOpToCat.pullHom_id_self]
   · exact D.hom_self _ (i := ()) _ h
 
 include hZZZ in
@@ -563,7 +565,7 @@ lemma ψ_cocycle_of_eq {T : C} (m : T ⟶ pullback (pullback.fst g g ≫ g) g)
     ← pullHom_pullHom (ψ e hZZ) (l₁₃ g) _ _ m t₁ t₃ (pullback.lift_fst _ _ _)
       (pullback.lift_snd _ _ _) (by rw [← ht₁₃, Category.assoc, pullback.lift_fst])
       (by rw [← ht₃₁, Category.assoc, pullback.lift_snd]),
-    pullHom_comp, ψ_cocycle e hZZ hZZZ]
+    LocallyDiscreteOpToCat.pullHom_comp, ψ_cocycle e hZZ hZZZ]
 
 include hZZZ in
 /-- The gluing morphisms `tHom` satisfy the cocycle condition. -/
@@ -641,7 +643,7 @@ theorem isEquivalence_toDescentData_of_baseChange {X Y Z : C} (f : X ⟶ Y) (g :
       u = v) :
     (F.toDescentData (fun _ : Unit ↦ f)).IsEquivalence := by
   have hpre : F.IsPrestackFor (Sieve.ofArrows _ (fun _ : Unit ↦ f)).arrows :=
-    isPrestackFor_of_cover F (fun _ : Unit ↦ g) (fun _ _ ↦ .ofHasPullback g g) _
+    isPrestackFor_of_cover F (fun _ : Unit ↦ g) (fun _ _ ↦ Limits.ChosenPullback.ofHasPullback g g) _
       (isPrestackFor_of_equivalence F _ hg) (fun t ↦ hgT t)
       (fun _ ↦ isPrestackFor_pullback_of_equivalence F (fun _ : Unit ↦ f) g
         (fun _ ↦ pullback f g) (fun _ ↦ pullback.snd f g) (fun _ ↦ pullback.fst f g)
@@ -663,26 +665,27 @@ theorem isEquivalence_toDescentData_of_baseChange {X Y Z : C} (f : X ⟶ Y) (g :
     obtain ⟨hΨ⟩ := DescentData.nonempty_fullyFaithful_pullFunctor (F := F) (f := fam f g)
       (f' := fun _ : Unit ↦ g) (α := fun _ ↦ false) (p' := fun _ ↦ 𝟙 Z) hw
       (fun _ _ i ↦ (F.isPrestackFor_iff_isSheafFor' _).1 (hgT (fam f g i)) _ _ _)
-      (fun _ _ ↦ .ofHasPullback _ _)
+      (fun _ _ ↦ Limits.ChosenPullback.ofHasPullback _ _)
       (fun _ _ i₁ i₂ ↦ ((F.isPrestackFor_iff_isSheafFor' _).1
-        (hgT (ChosenPullback.ofHasPullback (fam f g i₁) (fam f g i₂)).p) _ _ _).isSeparatedFor)
+        (hgT (Limits.ChosenPullback.ofHasPullback (fam f g i₁) (fam f g i₂)).p) _ _ _).isSeparatedFor)
     have w' := DescentData.w_comp_id (f := fam f g) (f' := fun _ : Unit ↦ g)
       (α := fun _ ↦ false) (p' := fun _ ↦ 𝟙 Z) hw
-    let Ψ := DescentData.pullFunctor F (f := fam f g) (f' := fun _ : Unit ↦ g)
+    let Ψ := Pseudofunctor.DescentData.pullFunctor F (f := fam f g) (f' := fun _ : Unit ↦ g)
       (α := fun _ ↦ false) (p' := fun _ ↦ 𝟙 Z) (p := 𝟙 Y) w'
     let D' := glued e hZZ' inferInstance hZZZ
     let E := (F.toDescentData (fun _ : Unit ↦ g)).objPreimage (Ψ.obj D')
     let ι : F.toDescentData (fam f g) ⋙ Ψ ≅ F.toDescentData (fun _ : Unit ↦ g) :=
-      DescentData.toDescentDataCompPullFunctorIso F w' ≪≫
+      Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso F w' ≪≫
         Functor.isoWhiskerRight (Cat.Hom.toNatIso (F.mapId _)) _ ≪≫ Functor.leftUnitor _
     let θ := hΨ.preimageIso (ι.app E ≪≫
       (F.toDescentData (fun _ : Unit ↦ g)).objObjPreimageIso (Ψ.obj D'))
-    exact ⟨E, ⟨DescentData.isoMk (fun _ ↦
+    exact ⟨E, ⟨Pseudofunctor.DescentData.isoMk (fun _ ↦
       { hom := θ.hom.hom true
         inv := θ.inv.hom true
-        hom_inv_id := congrArg (fun φ ↦ DescentData.Hom.hom φ true) θ.hom_inv_id
-        inv_hom_id := congrArg (fun φ ↦ DescentData.Hom.hom φ true) θ.inv_hom_id })
+        hom_inv_id := congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ true) θ.hom_inv_id
+        inv_hom_id := congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ true) θ.inv_hom_id })
       (fun W q _ _ f₁ f₂ hf₁ hf₂ ↦ θ.hom.comm q (i₁ := true) (i₂ := true) f₁ f₂ hf₁ hf₂)⟩⟩⟩
   exact { }
 
 end CategoryTheory.Pseudofunctor
+end Stacks

@@ -254,7 +254,7 @@ has length `height 𝔮 - height 𝔭`, stated as `height 𝔮 = length + height
 many variables over a field is an instance (the source's ring, via Proposition 00OQ); a maximal
 chain between `𝔭` and `𝔮` is a `RelSeries` for the covering relation `⋖` on `PrimeSpectrum R`
 with the given head and last, and the formula is stated additively. See the module docstring."]
-public theorem IsRegularRing.height_last_eq_length_add_height_head {R : Type*} [CommRing R]
+public theorem _root_.Stacks.IsRegularRing.height_last_eq_length_add_height_head {R : Type*} [CommRing R]
     [IsRegularRing R] (s : RelSeries {(p, q) : PrimeSpectrum R × PrimeSpectrum R | p ⋖ q}) :
     s.last.asIdeal.height = s.length + s.head.asIdeal.height :=
   Stacks.RegularRing.MaximalChains.solution s

@@ -16,6 +16,7 @@ This is used in the proof of Stacks 07SU to compute the limit of the relations `
 charts `Vᵢ` over a system of algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -130,3 +131,4 @@ end Stage
 end CategoryTheory.Limits
 
 end
+end Stacks

@@ -89,7 +89,7 @@ is proved, without Stacks 08MQ, by
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' vS uS wS vS' uS' wS'
@@ -139,7 +139,7 @@ variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   [S.J.HasSheafCompose (forget AddCommGrpCat.{wS})]
   [S'.J.HasSheafCompose (forget AddCommGrpCat.{wS'})]
   (i : RingedToposHom X X') (t : RingedToposHom S S') (f : RingedToposHom X S)
-  (f' : RingedToposHom X' S') (hi : FirstOrderThickening i) (ht : FirstOrderThickening t)
+  (f' : RingedToposHom X' S') (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i) (ht : Stacks.Deformation.ToposThickening.FirstOrderThickening t)
   (comm : f'.comp i = t.comp f)
   (F : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O)))
@@ -148,20 +148,20 @@ variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
 thickenings the first factor `f^*J ⊗ ℱ ⟶ I ⊗ ℱ` of the canonical map is surjective: strictness
 is surjectivity of the induced map of defining ideals `f^*J ⟶ I` of Stacks 08M7, and tensoring
 with `ℱ` is right exact. -/
-theorem epi_idealTensorComparison
-    (hstrict : (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict) :
-    Epi (idealTensorComparison i t f f' hi ht comm F) := by
-  let : Epi (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).idealMap :=
+theorem _root_.Stacks.Deformation.ToposThickening.epi_idealTensorComparison
+    (hstrict : (Stacks.Deformation.ToposThickening.MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict) :
+    Epi (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) := by
+  let : Epi (Stacks.Deformation.ToposThickening.MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).idealMap :=
     hstrict
   let : PreservesFiniteColimits ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
-      ((structureRestrict i).obj F)) :=
+      ((Stacks.Deformation.ToposThickening.structureRestrict i).obj F)) :=
     Stacks.SheafOfModules.FlatSquareZero.tensorRight_preservesFiniteColimits X'.O _
   let : ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
-      ((structureRestrict i).obj F)).PreservesEpimorphisms :=
+      ((Stacks.Deformation.ToposThickening.structureRestrict i).obj F)).PreservesEpimorphisms :=
     CategoryTheory.preservesEpimorphisms_of_preservesColimitsOfShape _
   exact inferInstanceAs (Epi (((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
-    ((structureRestrict i).obj F)).map
-      (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).idealMap))
+    ((Stacks.Deformation.ToposThickening.structureRestrict i).obj F)).map
+      (Stacks.Deformation.ToposThickening.MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).idealMap))
 
 variable [HasSheafify X'.J AddCommGrpCat.{w}]
 
@@ -171,20 +171,20 @@ thickenings, if the canonical map of clause (2) — the composite of the first f
 factor is one.
 
 The second factor is a parameter; see the implementation notes. -/
-theorem isIso_idealTensorComparison_of_isIso_comp
+theorem _root_.Stacks.Deformation.ToposThickening.isIso_idealTensorComparison_of_isIso_comp
     {P : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)}
     (β : ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
-          ((structureRestrict i).obj F)).obj
+          ((Stacks.Deformation.ToposThickening.structureRestrict i).obj F)).obj
         hi.idealOfThickening.I ⟶ P)
-    (hstrict : (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict)
-    (hiso : IsIso (idealTensorComparison i t f f' hi ht comm F ≫ β)) :
-    IsIso (idealTensorComparison i t f f' hi ht comm F) := by
-  let : Epi (idealTensorComparison i t f f' hi ht comm F) :=
-    epi_idealTensorComparison i t f f' hi ht comm F hstrict
+    (hstrict : (Stacks.Deformation.ToposThickening.MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict)
+    (hiso : IsIso (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F ≫ β)) :
+    IsIso (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) := by
+  let : Epi (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) :=
+    Stacks.Deformation.ToposThickening.epi_idealTensorComparison i t f f' hi ht comm F hstrict
   let := hiso
-  let : Mono (idealTensorComparison i t f f' hi ht comm F ≫ β) := inferInstance
-  let : Mono (idealTensorComparison i t f f' hi ht comm F) :=
-    mono_of_mono (idealTensorComparison i t f f' hi ht comm F) β
+  let : Mono (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F ≫ β) := inferInstance
+  let : Mono (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) :=
+    mono_of_mono (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) β
   exact isIso_of_mono_of_epi _
 
 /-- **Stacks 08MQ, the second half of the final statement.** For a strict morphism of first order
@@ -192,19 +192,19 @@ thickenings, if the canonical map of clause (2) is an isomorphism then so is its
 multiplication `I ⊗ ℱ ⟶ I·ℱ'`: the first factor is invertible by
 `Deformation.ToposThickening.isIso_idealTensorComparison_of_isIso_comp`, and the second factor
 is the composite of its inverse with the canonical map. -/
-theorem isIso_of_isIso_idealTensorComparison_comp
+theorem _root_.Stacks.Deformation.ToposThickening.isIso_of_isIso_idealTensorComparison_comp
     {P : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)}
     (β : ((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
-          ((structureRestrict i).obj F)).obj
+          ((Stacks.Deformation.ToposThickening.structureRestrict i).obj F)).obj
         hi.idealOfThickening.I ⟶ P)
-    (hstrict : (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict)
-    (hiso : IsIso (idealTensorComparison i t f f' hi ht comm F ≫ β)) :
+    (hstrict : (Stacks.Deformation.ToposThickening.MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict)
+    (hiso : IsIso (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F ≫ β)) :
     IsIso β := by
   let := hiso
-  let : IsIso (idealTensorComparison i t f f' hi ht comm F) :=
-    isIso_idealTensorComparison_of_isIso_comp i t f f' hi ht comm F β hstrict hiso
-  have h : inv (idealTensorComparison i t f f' hi ht comm F) ≫
-      (idealTensorComparison i t f f' hi ht comm F ≫ β) = β := by
+  let : IsIso (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) :=
+    Stacks.Deformation.ToposThickening.isIso_idealTensorComparison_of_isIso_comp i t f f' hi ht comm F β hstrict hiso
+  have h : inv (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F) ≫
+      (Stacks.Deformation.ToposThickening.idealTensorComparison i t f f' hi ht comm F ≫ β) = β := by
     rw [← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   rw [← h]
   infer_instance

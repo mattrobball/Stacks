@@ -32,34 +32,36 @@ the Fourier family on `𝔸¹_{k'}` in the purity half of
 * `AlgebraicGeometry.smooth_affineLineProjectiveCompactification_fieldBaseChange`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- **`ℙ¹_k` as a compactification of `𝔸¹_k ⟶ Spec k`**, through the chart with coordinate
 `x`. -/
 public def affineLineProjectiveCompactification :
-    CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))) :=
-  CompactificationOf.ofFactor (X₀ := Over.mk (𝟙 (Spec (.of (Polynomial k)))))
-    (projectiveLineXChart k) (projectiveLine k ↘ Spec (.of k))
-    (Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
+    CompactificationOf (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))) :=
+  CompactificationOf.ofFactor (X₀ := Over.mk (𝟙 (AlgebraicGeometry.Spec (.of (Polynomial k)))))
+    (projectiveLineXChart k) (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
     (projectiveLineChart_comp_structureMorphism_algebraMap k (projectiveLineXIndex k))
 
 /-- **The projective line is geometrically irreducible**: the affine line `Spec k[x]` is, and it
 is a dense open of `ℙ¹_k`. -/
 public theorem geometricallyIrreducible_projectiveLine :
-    GeometricallyIrreducible (projectiveLine k ↘ Spec (.of k)) := by
-  have h0 : projectiveLineXChart k ≫ (projectiveLine k ↘ Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
+    AlgebraicGeometry.GeometricallyIrreducible (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
+  have h0 : projectiveLineXChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
     projectiveLineChart_comp_structureMorphism_algebraMap k (projectiveLineXIndex k)
-  have h : GeometricallyIrreducible
-      (projectiveLineXChart k ≫ (projectiveLine k ↘ Spec (.of k))) := by
+  have h : AlgebraicGeometry.GeometricallyIrreducible
+      (projectiveLineXChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))) := by
     rw [h0]
     exact Algebra.isGeometricallyIrreducible_polynomial k
   exact geometricallyIrreducible_of_dense_isOpenImmersion (projectiveLineXChart k) _
@@ -72,14 +74,15 @@ public instance isCurve_affineLineProjectiveCompactification_fieldBaseChange :
     IsCurve K (pullback.snd (Over.mk (affineLineProjectiveCompactification k).toBase).hom
       (specAlgebraMap k K)) :=
   haveI := geometricallyIrreducible_projectiveLine k
-  isCurve_pullback_snd k K (projectiveLine k ↘ Spec (.of k))
+  isCurve_pullback_snd k K (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
 
 /-- **The base change of `ℙ¹_k` to an extension `K` is smooth over `K`.** -/
 public instance smooth_affineLineProjectiveCompactification_fieldBaseChange :
-    Smooth (pullback.snd (Over.mk (affineLineProjectiveCompactification k).toBase).hom
+    AlgebraicGeometry.Smooth (pullback.snd (Over.mk (affineLineProjectiveCompactification k).toBase).hom
       (specAlgebraMap k K)) :=
-  inferInstanceAs (Smooth (pullback.snd (projectiveLine k ↘ Spec (.of k)) (specAlgebraMap k K)))
+  inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) (specAlgebraMap k K)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

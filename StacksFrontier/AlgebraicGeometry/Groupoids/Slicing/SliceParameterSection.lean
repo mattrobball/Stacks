@@ -42,13 +42,15 @@ used.
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Stacks.Groupoids
+open _root_.CategoryTheory _root_.IsLocalRing Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An element of the maximal ideal is a unit multiple of the germ of a section.** Let `V` be an
 affine open of a scheme `X` containing a point `x`. Every element of the maximal ideal of
@@ -57,8 +59,8 @@ affine open of a scheme `X` containing a point `x`. Every element of the maximal
 
 The local ring at `x` is the localization of `Γ(X, V)` at that prime, so the element is `b/s` with
 `b` in the prime and `s` outside it, and the germ of `s` is then a unit. -/
-public theorem IsAffineOpen.exists_mem_primeIdealOf_germ_eq_unit_mul {X : Scheme.{u}}
-    {V : X.Opens} (hV : IsAffineOpen V) {x : X} (hx : x ∈ V)
+public theorem IsAffineOpen.exists_mem_primeIdealOf_germ_eq_unit_mul {X : AlgebraicGeometry.Scheme.{u}}
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {x : X} (hx : x ∈ V)
     {f : X.presheaf.stalk x} (hf : f ∈ maximalIdeal (X.presheaf.stalk x)) :
     ∃ b ∈ (hV.primeIdealOf ⟨x, hx⟩).asIdeal, ∃ v : (X.presheaf.stalk x)ˣ,
       X.presheaf.germ V x hx b = (v : X.presheaf.stalk x) * f := by
@@ -90,8 +92,8 @@ while the engine produces an element of the maximal ideal of the local ring. The
 reconciled by `IsAffineOpen.exists_mem_primeIdealOf_germ_eq_unit_mul`: a unit multiple of the
 parameter generates the same ideal and is a nonzerodivisor exactly when the parameter is. -/
 public theorem exists_mem_primeIdealOf_isSMulRegular_cohenMacaulay_quotient
-    {S : Scheme.{u}} (G : GroupoidScheme S) [LocallyOfFiniteType G.source.left]
-    [LocallyOfFiniteType G.target.left] (u : G.objects.left) (hu : IsFiniteTypePoint u)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) [AlgebraicGeometry.LocallyOfFiniteType G.source.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.target.left] (u : G.objects.left) (hu : IsFiniteTypePoint u)
     (A : G.objects.left.affineOpens) (huA : u ∈ A.val)
     [IsNoetherianRing ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))]
     (hCM : Module.IsMaximalCohenMacaulay
@@ -117,7 +119,7 @@ public theorem exists_mem_primeIdealOf_isSMulRegular_cohenMacaulay_quotient
                 ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u)) := by
   obtain ⟨f, hfmem, hfreg, hloc, hCMq, hdrop⟩ :=
     exists_mem_maximalIdeal_isSMulRegular_cohenMacaulay_quotient G u hu hCM hlt
-  obtain ⟨b, hb, v, hv⟩ := A.property.exists_mem_primeIdealOf_germ_eq_unit_mul huA hfmem
+  obtain ⟨b, hb, v, hv⟩ := (AlgebraicGeometry.IsAffineOpen.exists_mem_primeIdealOf_germ_eq_unit_mul A.property huA hfmem)
   set τ := (targetSourceFiberStalkMap G u).hom with hτ
   set w : ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))ˣ :=
     (Units.map (τ : _ →* _) v) with hw
@@ -139,3 +141,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

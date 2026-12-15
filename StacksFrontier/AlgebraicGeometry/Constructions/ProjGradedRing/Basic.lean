@@ -61,9 +61,11 @@ without it.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry DirectSum
+open AlgebraicGeometry _root_.AlgebraicGeometry DirectSum
 open CategoryTheory
 open Stacks.GradedModule
 
@@ -500,3 +502,4 @@ theorem associatedModuleSheafULift_isQuasicoherent
   associatedModuleSheaf_isQuasicoherent _ _
 
 end AlgebraicGeometry
+end Stacks

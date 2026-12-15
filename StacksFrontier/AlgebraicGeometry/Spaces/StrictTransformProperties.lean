@@ -106,6 +106,7 @@ quotient map is invertible, that two modules are isomorphic — and the work of 
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -113,13 +114,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The whole of an algebraic space as a closed subspace -/
 
@@ -147,7 +149,7 @@ Stacks 03MB, `AlgebraicGeometry.Space.le_of_forall_definingIdealAt_le`; so the i
 `⊤`. -/
 theorem strictTransformSubfunctor_eq_top_of_forall_definingIdealAt_eq_bot (E : Subfunctor A'.obj)
     (h : ∀ U : SmallEtale B S hS (strictTransformPullback B S hS f b).obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
       (strictTransformIdealSubmodule B S hS f b E).toSubmodule.obj (op U) = ⊥) :
     strictTransformSubfunctor B S hS f b E = ⊤ := by
   refine le_antisymm le_top (le_sInf ?_)
@@ -205,7 +207,7 @@ theorem strictTransformSubfunctor_eq_top_of_isFlatAt (Z : ClosedSubspaces B S hS
         pointsMap B S hS X.obj f.hom x ∈ Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι) →
           IsFlatAt B S hS f.hom x) →
       ∀ U : SmallEtale B S hS (strictTransformPullback B S hS f b).obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         (strictTransformIdealSubmodule B S hS f b
           (Z.val.preimage b.hom)).toSubmodule.obj (op U) = ⊥)
     (hb : IsBlowupAlong B S hS Z b)
@@ -482,3 +484,4 @@ end Composition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

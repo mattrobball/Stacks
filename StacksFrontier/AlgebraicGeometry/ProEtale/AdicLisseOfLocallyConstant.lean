@@ -69,6 +69,7 @@ locally the constant complex attached to one bounded complex of finite projectiv
 * [Stacks Project, Tag 099M](https://stacks.math.columbia.edu/tag/099M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
@@ -79,15 +80,16 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits NoetherianAdicCompletion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits NoetherianAdicCompletion
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
 
 /-- The functor of the equivalence `constantCoefficientModuleEquiv X Λ` is additive. -/
 theorem constantCoefficientModuleEquiv_functor_additive :
@@ -122,7 +124,7 @@ def overRestrictionDerived_commShift (V : X.ProEt) :
   letI : PreservesFiniteLimits (SheafOfModules.overFunctor.{max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V) :=
-    SheafOfModules.preservesFiniteLimits_pushforward _
+    Root.SheafOfModules.preservesFiniteLimits_pushforward _
   letI : PreservesFiniteColimits (SheafOfModules.overFunctor.{max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V) :=
@@ -141,7 +143,7 @@ theorem overRestrictionDerived_isTriangulated (V : X.ProEt) :
   letI : PreservesFiniteLimits (SheafOfModules.overFunctor.{max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V) :=
-    SheafOfModules.preservesFiniteLimits_pushforward _
+    Root.SheafOfModules.preservesFiniteLimits_pushforward _
   letI : PreservesFiniteColimits (SheafOfModules.overFunctor.{max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V) :=
@@ -182,7 +184,7 @@ theorem nonempty_overRestrictionDerived_iso_of_reductionTower_iso [IsNoetherianR
   have := preservesLimitsOfShape_overRestrictionDerived.{u, max (u + 1) w, w} X Λ V
   have h₁ :=
     (Stacks.ModuleSheaf.isDerivedComplete_iff_isDerivedLimitWithProjections_derivedReductionTower
-      (Scheme.ProEt.topology X) Λ I K').mp (isDerivedComplete_derivedModuleEquiv_inverse_obj X I hK)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I K').mp (isDerivedComplete_derivedModuleEquiv_inverse_obj X I hK)
   have h₂ := (h₁.map (constantCoefficientModuleEquiv.{u, max (u + 1) w, w}
     X Λ).functor.mapDerivedCategory).map (overRestrictionDerived.{u, max (u + 1) w, w} X Λ V)
   have h₃ := ((isDerivedLimitWithProjections_completedConstantCoefficientComplex.{u, w}
@@ -218,18 +220,18 @@ sheaf of `K ⊗_Λ^L \underline{Λ/𝔞}`, an object of `D(X_proét, Λ/𝔞)`, 
 finite type over `Λ/𝔞` exactly when the cohomology sheaf of the derived tensor product
 `K ⊗_Λ^L \underline{Λ/𝔞}` in `D(X_proét, Λ)` is so over `Λ`. -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_homology_derivedExtendScalars_iff (𝔞 : Ideal Λ)
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) (i : ℤ) :
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) (i : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-        (Scheme.ProEt.topology X) (Λ ⧸ 𝔞)
+        (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ 𝔞)
         ((DerivedCategory.homologyFunctor _ i).obj
-          ((Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+          ((Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
             (Ideal.Quotient.mk 𝔞)).obj K)) ↔
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-        (Scheme.ProEt.topology X) Λ
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
         ((DerivedCategory.homologyFunctor _ i).obj
-          (Stacks.ConstantSheaf.derivedTensorConstant (Scheme.ProEt.topology X) Λ
+          (Stacks.ConstantSheaf.derivedTensorConstant (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
             (curriedTensor _) K (ModuleCat.of Λ (Λ ⧸ 𝔞)))) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let f := Ideal.Quotient.mk 𝔞
   let F := Stacks.ModuleSheaf.restrictScalars J f
   rw [← Stacks.ModuleSheaf.isFiniteTypeLocallyConstantModuleSheaf_restrictScalars_iff J
@@ -240,7 +242,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_homology_derivedExtendScalars_iff
       (DerivedCategory.homologyFunctor _ i).obj
         (Stacks.ConstantSheaf.derivedTensorConstant J Λ (curriedTensor _) K
           (ModuleCat.of Λ (Λ ⧸ 𝔞))) :=
-    ((F.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso (e ≪≫
         ((DerivedCategory.singleFunctor _ 0).mapIso
           ((constantSheaf J (ModuleCat.{max (u + 1) w} Λ)).mapIso
@@ -252,20 +254,20 @@ If the cohomology sheaves of `K ⊗_Λ^L Λ/I` are locally constant of finite ty
 `K ⊗_Λ^L Λ/Iⁿ` for every `n ≥ 1`. -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_homology_derivedExtendScalars_pow
     [IsNoetherianRing Λ]
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (b : ℤ) [K.IsLE b]
     (hbase : ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
-        w} (Scheme.ProEt.topology X) (Λ ⧸ I)
+        w} (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ I)
       ((DerivedCategory.homologyFunctor _ i).obj
-        ((Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+        ((Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
           (Ideal.Quotient.mk I)).obj K)))
     (n : ℕ) (hn : 1 ≤ n) (i : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology X) (Λ ⧸ I ^ n)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ I ^ n)
       ((DerivedCategory.homologyFunctor _ i).obj
-        ((Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+        ((Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
           (Ideal.Quotient.mk (I ^ n))).obj K)) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let : ∀ L : DerivedCategory (Sheaf J (ModuleCat.{max (u + 1) w} Λ)),
       ((curriedTensor (DerivedCategory (Sheaf J (ModuleCat.{max (u + 1) w} Λ)))).obj
         L).CommShift ℤ :=
@@ -295,7 +297,7 @@ variable {X Λ I}
 /-- A covering sieve generated by a presieve contains a member of the presieve whose source has a
 point. -/
 private theorem exists_mem_presieve_nonempty_left {U : X.ProEt} {R : Presieve U}
-    (hR : Sieve.generate R ∈ Scheme.ProEt.topology X U) (y : U.left) :
+    (hR : Sieve.generate R ∈ AlgebraicGeometry.Scheme.ProEt.topology X U) (y : U.left) :
     ∃ (V : X.ProEt) (f : V ⟶ U), R f ∧ Nonempty V.left := by
   obtain ⟨Z, g, hg, z, -⟩ := AlgebraicGeometry.Scheme.ProEt.exists_mem_range_of_mem_topology hR y
   obtain ⟨V, h, f, hf, -⟩ := hg
@@ -304,12 +306,12 @@ private theorem exists_mem_presieve_nonempty_left {U : X.ProEt} {R : Presieve U}
 /-- The constant sheaf functor to a slice of `X_proét` is additive on module categories. -/
 private instance additive_constantSheaf_moduleCat (R : Type (max (u + 1) w)) [CommRing R]
     (V : X.ProEt) :
-    (constantSheaf ((Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) w} R)).Additive :=
+    (constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) w} R)).Additive :=
   have : PreservesFiniteColimits
-      (constantSheaf ((Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) w} R)) := by
+      (constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) w} R)) := by
     unfold constantSheaf; infer_instance
   have := Stacks.ModuleSheaf.preservesFiniteLimits_constantSheaf
-    ((Scheme.ProEt.topology X).over V) R
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) R
   Functor.additive_of_preserves_binary_products _
 
 /-- The cohomology sheaves of the first reduction of a constructible object which are locally
@@ -317,11 +319,11 @@ constant are locally constant of finite type, for `Λ` Noetherian. -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_homology_derivedReduction [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)))
     (i : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology X) (Λ ⧸ I)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ I)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)) :=
   isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant.{w, max (u + 1) w, u} (Λ ⧸ I) _
     (hl := hloc i) (hK.2.1 i)
@@ -334,13 +336,13 @@ theorem exists_isGE_isLE_derivedReduction_of_connectedSpace [ConnectedSpace X] [
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
     (hlc : ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology X) (Λ ⧸ I)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ I)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) :
     ∃ a b : ℤ, ((derivedReduction.{u, w} X Λ I).obj K).IsGE a ∧
       ((derivedReduction.{u, w} X Λ I).obj K).IsLE b := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let L := (derivedReduction.{u, w} X Λ I).obj K
-  obtain ⟨S, hS, hS'⟩ := hK.2.2 (Scheme.ProEt.mk (𝟙 X))
+  obtain ⟨S, hS, hS'⟩ := hK.2.2 (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨V₀, f₀, hf₀, ⟨v₀⟩⟩ := exists_mem_presieve_nonempty_left hS x₀
   let := Stacks.ModuleSheaf.preservesFiniteLimits_overPullback J (Λ ⧸ I) V₀
@@ -355,7 +357,7 @@ theorem exists_isGE_isLE_derivedReduction_of_connectedSpace [ConnectedSpace X] [
     open Stacks.ConstantSheaf in
     isZero_of_isZero_overPullback_of_connectedSpace.{w, max (u + 1) w, u} (Λ ⧸ I) _
       ((isFinitePresentationLocallyConstantModuleSheaf_iff_isFiniteTypeLocallyConstantModuleSheaf
-        _ _ _).2 (hlc i)) v₀ (hi.of_iso ((G.mapDerivedCategoryHomologyIso i).app L).symm)
+        _ _ _).2 (hlc i)) v₀ (hi.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app L).symm)
   exact ⟨a, b, (DerivedCategory.isGE_iff _ _).2 fun i hi => hzero i
     ((DerivedCategory.isGE_iff _ _).1 hGE i hi), (DerivedCategory.isLE_iff _ _).2 fun i hi =>
       hzero i ((DerivedCategory.isLE_iff _ _).1 hLE i hi)⟩
@@ -367,19 +369,19 @@ constructible object of `D(X_proét, Λ)`, `Λ` Noetherian, and suppose that ove
 theorem isPerfect_of_overPullback_iso_constantSheaf [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    {T : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) ℤ}
+    {T : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) ℤ}
     (e : (derivedReduction.{u, w} X Λ I).obj K ≅ DerivedCategory.Q.obj T)
     (P : CochainComplex (ModuleCat.{max (u + 1) w} (Λ ⧸ I)) ℤ) (a b : ℤ)
     (hPv : ∀ n, n ∉ Set.Icc a b → IsZero (P.X n)) (hPfg : ∀ n, ModuleCat.isFG (Λ ⧸ I) (P.X n))
     {W : X.ProEt} (y : W.left)
     (eW : Nonempty (DerivedCategory.Q.obj
-      ((((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I))
+      ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I))
         W).mapHomologicalComplex (ComplexShape.up ℤ)).obj T) ≅
-      DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over W)
+      DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over W)
         (ModuleCat.{max (u + 1) w} (Λ ⧸ I))).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P) := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let R := Λ ⧸ I
   let A := ModuleCat.{max (u + 1) w} R
   let L := (derivedReduction.{u, w} X Λ I).obj K
@@ -424,12 +426,12 @@ theorem exists_hasTorAmplitude_derivedReduction_of_connectedSpace [ConnectedSpac
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
     (hlc : ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology X) (Λ ⧸ I)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (Λ ⧸ I)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) :
-    ∃ a b : ℤ, Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    ∃ a b : ℤ, Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedReduction.{u, w} X Λ I).obj K) (Set.Icc a b) := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let R := Λ ⧸ I
   let A := ModuleCat.{max (u + 1) w} R
   let L := (derivedReduction.{u, w} X Λ I).obj K
@@ -437,7 +439,7 @@ theorem exists_hasTorAmplitude_derivedReduction_of_connectedSpace [ConnectedSpac
   let KB : DerivedCategory.Bounded (Sheaf J A) := ⟨L, ⟨⟨a₀, hGE⟩, ⟨b₀, hLE⟩⟩⟩
   obtain ⟨T, e, P, a, b, hPv, hPfg, hcov⟩ :=
     Scheme.ProEt.exists_uniform_constantComplex_representation_of_connectedSpace.{u, w} R KB hlc
-  obtain ⟨ι, W, g, hW, hWm⟩ := hcov (Scheme.ProEt.mk (𝟙 X))
+  obtain ⟨ι, W, g, hW, hWm⟩ := hcov (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨_, _, ⟨j₀⟩, ⟨w₀⟩⟩ := exists_mem_presieve_nonempty_left hW x₀
   have hperf := isPerfect_of_overPullback_iso_constantSheaf hK e P a b hPv hPfg w₀ (hWm j₀).2
@@ -466,8 +468,8 @@ theorem exists_hasTorAmplitude_derivedReduction_of_connectedSpace [ConnectedSpac
 
 /-- Restriction of sheaves of modules to a slice of `X_proét` is additive. -/
 theorem additive_overPullback_moduleCat (R : Type (max (u + 1) w)) [CommRing R] (V : X.ProEt) :
-    ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R) V).Additive :=
-  let := Stacks.ModuleSheaf.preservesFiniteLimits_overPullback (Scheme.ProEt.topology X) R V
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R) V).Additive :=
+  let := Stacks.ModuleSheaf.preservesFiniteLimits_overPullback (AlgebraicGeometry.Scheme.ProEt.topology X) R V
   Functor.additive_of_preserves_binary_products _
 
 /-- **The coefficients of a uniform constant model of a reduction are the reduction of a
@@ -478,28 +480,28 @@ the members `W j` of a covering of the final object of `X_proét` the reduction
 `P` at any point `p` of `X_proét` with nonempty fibre at the final object. -/
 theorem nonempty_iso_extendScalars_sheafFiber_of_cover (𝔞 : Ideal Λ)
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : CochainComplex.KFlatBifunctor.KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
-    (p : (Scheme.ProEt.topology X).Point.{max (u + 1) w})
-    (hp : Nonempty (p.fiber.obj (Scheme.ProEt.mk (𝟙 X))))
-    {T : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞))) ℤ}
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
+    (p : (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w})
+    (hp : Nonempty (p.fiber.obj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))))
+    {T : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞))) ℤ}
     (eT : (derivedReduction.{u, w} X Λ 𝔞).obj K ≅ DerivedCategory.Q.obj T)
     (E : CochainComplex (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞)) ℤ)
-    {ι : Type*} (W : ι → X.ProEt) (g : ∀ j, W j ⟶ Scheme.ProEt.mk (𝟙 X))
-    (hW : Sieve.ofArrows W g ∈ Scheme.ProEt.topology X (Scheme.ProEt.mk (𝟙 X)))
+    {ι : Type*} (W : ι → X.ProEt) (g : ∀ j, W j ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
+    (hW : Sieve.ofArrows W g ∈ AlgebraicGeometry.Scheme.ProEt.topology X (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))
     (hWm : ∀ j, Nonempty (DerivedCategory.Q.obj
-      ((((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞))
+      ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞))
         (W j)).mapHomologicalComplex (ComplexShape.up ℤ)).obj T) ≅
-      DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over (W j))
+      DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
         (ModuleCat.{max (u + 1) w} (Λ ⧸ 𝔞))).mapHomologicalComplex (ComplexShape.up ℤ)).obj E))) :
     Nonempty (DerivedCategory.Q.obj E ≅ DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{max (u + 1) w, max (u + 1) w, max (u + 1) w}
         (Ideal.Quotient.mk 𝔞)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((Stacks.ModuleSheaf.moduleSheafFiber Λ p).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P))) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let R := Λ ⧸ 𝔞
   let A := ModuleCat.{max (u + 1) w} R
   let f : Λ →+* R := Ideal.Quotient.mk 𝔞
@@ -510,7 +512,7 @@ theorem nonempty_iso_extendScalars_sheafFiber_of_cover (𝔞 : Ideal Λ)
   have : (ModuleCat.extendScalars.{max (u + 1) w, max (u + 1) w, max (u + 1) w} f).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{max (u + 1) w} f).left_adjoint_additive
   obtain ⟨x₀⟩ := hp
-  obtain ⟨j, x, -⟩ := p.fiber_jointly_surjective_of_ofArrows g hW x₀
+  obtain ⟨j, x, -⟩ := (CategoryTheory.GrothendieckTopology.Point.fiber_jointly_surjective_of_ofArrows p g hW x₀)
   obtain ⟨eW⟩ := hWm j
   let G := J.overPullback A (W j)
   have := additive_overPullback_moduleCat R (W j)
@@ -522,7 +524,7 @@ theorem nonempty_iso_extendScalars_sheafFiber_of_cover (𝔞 : Ideal Λ)
     (eW ≪≫ (c.mapDerivedCategoryFactors.app E).symm)
   let St := Stacks.ModuleSheaf.moduleSheafFiber R p
   let St' := Stacks.ModuleSheaf.moduleSheafFiber R (p.over x)
-  let eOver : G ⋙ St' ≅ St := p.sheafFiberOverIso x A
+  let eOver : G ⋙ St' ≅ St := (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso p x A)
   exact ⟨e₁ ≪≫ DerivedCategory.Q.mapIso
     (((Functor.mapHomologicalComplexCompIso (Iso.refl (G ⋙ St')) (ComplexShape.up ℤ)).app T).symm ≪≫
       (NatIso.mapHomologicalComplex eOver (ComplexShape.up ℤ)).app T) ≪≫
@@ -540,20 +542,20 @@ object. Then `Λ/I ⊗_Λ N` is a perfect object of `D(Λ/I)`, for `N` the fibre
 theorem isPerfect_extendScalars_sheafFiber [ConnectedSpace X] [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)))
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : CochainComplex.KFlatBifunctor.KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
-    (p : (Scheme.ProEt.topology X).Point.{max (u + 1) w})
-    (hp : Nonempty (p.fiber.obj (Scheme.ProEt.mk (𝟙 X)))) :
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
+    (p : (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w})
+    (hp : Nonempty (p.fiber.obj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{max (u + 1) w, max (u + 1) w, max (u + 1) w}
         (Ideal.Quotient.mk I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((Stacks.ModuleSheaf.moduleSheafFiber Λ p).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P))) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) w} (Λ ⧸ I)
   let L := (derivedReduction.{u, w} X Λ I).obj K
   have hlc := isFiniteTypeLocallyConstantModuleSheaf_homology_derivedReduction hK hloc
@@ -562,7 +564,7 @@ theorem isPerfect_extendScalars_sheafFiber [ConnectedSpace X] [IsNoetherianRing 
   obtain ⟨T, e, E, a, b, hEv, hEfg, hcov⟩ :=
     Scheme.ProEt.exists_uniform_constantComplex_representation_of_connectedSpace.{u, w} (Λ ⧸ I)
       KB hlc
-  obtain ⟨ι, W, g, hW, hWm⟩ := hcov (Scheme.ProEt.mk (𝟙 X))
+  obtain ⟨ι, W, g, hW, hWm⟩ := hcov (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨_, _, ⟨j₀⟩, ⟨w₀⟩⟩ := exists_mem_presieve_nonempty_left hW x₀
   obtain ⟨eN⟩ := nonempty_iso_extendScalars_sheafFiber_of_cover I eP hP p hp e E W g hW
@@ -579,22 +581,22 @@ the fibre of `P` at `p`. -/
 theorem exists_cover_reduction_iso_constantSheaf_sheafFiber [ConnectedSpace X] [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)))
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : CochainComplex.KFlatBifunctor.KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
-    (p : (Scheme.ProEt.topology X).Point.{max (u + 1) w})
-    (hp : Nonempty (p.fiber.obj (Scheme.ProEt.mk (𝟙 X)))) (n : ℕ) (U : X.ProEt) :
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
+    (p : (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w})
+    (hp : Nonempty (p.fiber.obj (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) (n : ℕ) (U : X.ProEt) :
     ∃ (ι : Type (u + 1)) (W : ι → X.ProEt) (g : ∀ j, W j ⟶ U),
-      Sieve.ofArrows W g ∈ Scheme.ProEt.topology X U ∧ ∀ j, Nonempty (DerivedCategory.Q.obj
-        ((((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))
+      Sieve.ofArrows W g ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧ ∀ j, Nonempty (DerivedCategory.Q.obj
+        ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))
           (W j)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-            (((Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+            (((Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
               (Ideal.Quotient.mk (I ^ (n + 1)))).mapHomologicalComplex (ComplexShape.up ℤ)).obj
                 P)) ≅
-        DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over (W j))
+        DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
           (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
           (((ModuleCat.extendScalars.{max (u + 1) w, max (u + 1) w, max (u + 1) w}
@@ -602,7 +604,7 @@ theorem exists_cover_reduction_iso_constantSheaf_sheafFiber [ConnectedSpace X] [
             (((Stacks.ModuleSheaf.moduleSheafFiber Λ p).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj P)))) := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let Rn := Λ ⧸ I ^ (n + 1)
   let A := ModuleCat.{max (u + 1) w} Rn
   let f : Λ →+* Rn := Ideal.Quotient.mk (I ^ (n + 1))
@@ -621,7 +623,7 @@ theorem exists_cover_reduction_iso_constantSheaf_sheafFiber [ConnectedSpace X] [
       (hzero i fun h => hi.not_ge h.2).of_iso
         ((DerivedCategory.homologyFunctor _ i).mapIso (E.counitIso.app K))
     have h₂ : IsZero (Ec.functor.obj ((DerivedCategory.homologyFunctor _ i).obj K')) :=
-      h₁.of_iso ((Ec.functor.mapDerivedCategoryHomologyIso i).app K').symm
+      h₁.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ec.functor i)).app K').symm
     exact (Ec.inverse.map_isZero h₂).of_iso (Ec.unitIso.app _)
   let Ln := (derivedReduction.{u, w} X Λ (I ^ (n + 1))).obj K
   have hlcn : ∀ i : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
@@ -636,7 +638,7 @@ theorem exists_cover_reduction_iso_constantSheaf_sheafFiber [ConnectedSpace X] [
   let eTP : DerivedCategory.Q.obj T ≅ DerivedCategory.Q.obj PE :=
     eT.symm ≪≫ (Stacks.ModuleSheaf.derivedExtendScalars J f).mapIso eP.symm ≪≫
       Stacks.ModuleSheaf.derivedExtendScalarsObjIso J f hP
-  obtain ⟨ι₀, W₀, g₀, hW₀, hWm₀⟩ := hcov (Scheme.ProEt.mk (𝟙 X))
+  obtain ⟨ι₀, W₀, g₀, hW₀, hWm₀⟩ := hcov (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
   obtain ⟨ePN⟩ := nonempty_iso_extendScalars_sheafFiber_of_cover (I ^ (n + 1)) eP hP p hp eT Pn
     W₀ g₀ hW₀ fun j => (hWm₀ j).2
   obtain ⟨ι, W, g, hW, hWm⟩ := hcov U
@@ -660,24 +662,24 @@ theorem exists_adicModel_cover_reduction_iso_of_connectedSpace [ConnectedSpace X
     [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)))
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : CochainComplex.KFlatBifunctor.KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P) :
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P) :
     ∃ (a b : ℤ) (M : CochainComplex (ModuleCat.{max (u + 1) w} (AdicCompletion I Λ)) ℤ),
       M.IsStrictlyGE a ∧ M.IsStrictlyLE b ∧
       (∀ k : ℤ, Module.Finite (AdicCompletion I Λ) (M.X k) ∧
         Module.Projective (AdicCompletion I Λ) (M.X k)) ∧
       ∀ (n : ℕ) (U : X.ProEt), ∃ (ι : Type (u + 1)) (W : ι → X.ProEt) (g : ∀ j, W j ⟶ U),
-        Sieve.ofArrows W g ∈ Scheme.ProEt.topology X U ∧ ∀ j, Nonempty (DerivedCategory.Q.obj
-          ((((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))
+        Sieve.ofArrows W g ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧ ∀ j, Nonempty (DerivedCategory.Q.obj
+          ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))
             (W j)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              (((Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+              (((Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
                 (Ideal.Quotient.mk (I ^ (n + 1)))).mapHomologicalComplex (ComplexShape.up ℤ)).obj
                   P)) ≅
-          DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over (W j))
+          DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
             (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj
             (((ModuleCat.extendScalars.{max (u + 1) w, max (u + 1) w, max (u + 1) w}
@@ -685,7 +687,7 @@ theorem exists_adicModel_cover_reduction_iso_of_connectedSpace [ConnectedSpace X
                 (ComplexShape.up ℤ)).obj M))) := by
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨p, hp⟩ := Scheme.ProEt.exists_point_nonempty_fiber_obj.{u, w}
-    (show (Scheme.ProEt.mk (𝟙 X)).left from x₀)
+    (show (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)).left from x₀)
   let N := ((Stacks.ModuleSheaf.moduleSheafFiber Λ p).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj P
   have hN : ∀ n : ℕ, CochainComplex.KFlat.{max (u + 1) w, max (u + 1) w}
@@ -704,7 +706,7 @@ theorem exists_adicModel_cover_reduction_iso_of_connectedSpace [ConnectedSpace X
   obtain ⟨ι, W, g, hW, hWm⟩ :=
     exists_cover_reduction_iso_constantSheaf_sheafFiber hK hloc eP hP p hp n U
   refine ⟨ι, W, g, hW, fun j => ?_⟩
-  let c := constantSheaf ((Scheme.ProEt.topology X).over (W j))
+  let c := constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
     (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1)))
   exact ⟨(hWm j).some ≪≫ (c.mapDerivedCategoryFactors.app _).symm ≪≫
     c.mapDerivedCategory.mapIso (hMN n).some.symm ≪≫ c.mapDerivedCategoryFactors.app _⟩
@@ -717,11 +719,11 @@ locally constant cohomology sheaves is adic lisse"]
 theorem isAdicLisseDerivedSheaf_of_isLocallyConstant [ConnectedSpace X] [IsNoetherianRing Λ]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) :
     IsAdicLisseDerivedSheaf.{u, max (u + 1) w, w} X Λ I K := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := AdicCompletion I Λ
   let K' := (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K
   obtain ⟨P, p, hP, hp⟩ :=
@@ -733,13 +735,13 @@ theorem isAdicLisseDerivedSheaf_of_isLocallyConstant [ConnectedSpace X] [IsNoeth
   refine ⟨a, b, M, hMa, hMb, hM, fun U => ?_⟩
   obtain ⟨ι, V, g, hV, hVc⟩ := Scheme.ProEt.hasEnoughObjects_isAffineWContractible U
   refine ⟨ULift.{u + 1} ι, fun j => V j.down, fun j => g j.down, ?_, fun j => ?_⟩
-  · refine (Scheme.ProEt.topology X).superset_covering ?_ hV
+  · refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ hV
     rintro Z f ⟨Y, h, k, hk, rfl⟩
     rcases hk with ⟨i⟩
     exact ⟨_, h, _, Presieve.ofArrows.mk (ULift.up i), rfl⟩
   · let W := V j.down
     have hW := hVc j.down
-    have : IsAffine W.left := hW.1
+    have : AlgebraicGeometry.IsAffine W.left := hW.1
     have : CochainComplex.IsStrictlyGE M a := hMa
     have : CochainComplex.IsStrictlyLE M b := hMb
     let PW := ((J.overPullback (ModuleCat.{max (u + 1) w} Λ) W).mapHomologicalComplex
@@ -803,3 +805,4 @@ end Connected
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

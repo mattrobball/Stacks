@@ -44,6 +44,7 @@ producing it are stated here.
 * [Stacks Project, Tag 088I](https://stacks.math.columbia.edu/tag/088I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -303,3 +304,4 @@ lemma closure_iUnion_range_residuePairMap_meets_diagonal (_hp : Function.Injecti
 end AlgebraicGeometry.Space.Decent
 
 end
+end Stacks

@@ -39,7 +39,8 @@ for `𝒳` is a hypothesis: for an algebraic stack it is Stacks 07WQ.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -69,11 +70,11 @@ theorem locallyOfFiniteType_quasiCompact_of_finite {S : Scheme.{u}} {Λ k l : Ty
   rw [he]
   exact ⟨inferInstance, inferInstance⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The tangent space of a point of a scheme locally of finite type over `S`, read in the tangent
 module `Deformation.tangentModuleAt`, is finite-dimensional. -/
-theorem finiteDimensional_tangentModuleAt_slice (V : BigFppfOver B S hS)
+theorem finiteDimensional_tangentModuleAt_slice (V : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map V.hom)]
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] (iΛ : Spec (.of Λ) ⟶ S)
     [IsOpenImmersion iΛ] (u₀ : Over V)
@@ -84,11 +85,11 @@ theorem finiteDimensional_tangentModuleAt_slice (V : BigFppfOver B S hS)
     FiniteDimensional l ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
       (predeformationCategory iΛ (Over.forget V ⋙ Over.post B.inclusion) u₀ hu₀).projection)
       (isDeformationCategory_predeformationCategory B S hS (Over.forget V)
-        (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀
         hu₀ hfin.1 hfin.2)
       (FGModuleCat.of l l)) := by
   have hp := isDeformationCategory_predeformationCategory B S hS (Over.forget V)
-    (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀
     hu₀ hfin.1 hfin.2
   exact (finiteDimensional_artinianTangentSpace_iff_tangentModuleAt hp).mp
     (SliceTangent.finiteDimensional_artinianTangentSpace_sliceBased hp.predeformation
@@ -100,22 +101,22 @@ spaces whose base changes are surjective and smooth. Then the tangent space of `
 finite-dimensional, for every field `k` of finite type over `S` and every affine open
 `Spec Λ ⊆ S` through which `Spec k ⟶ S` factors with `Λ → k` finite. -/
 theorem finiteDimensional_tangentModuleAt_of_smoothChart [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
-    (V : BigFppfOver B S hS) (f : Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
-    (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hprop : ∀ (W : BigFppfOver B S hS)
-      (yv : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
+    (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    (hprop : ∀ (W : AlgebraicGeometry.BigFppfOver B S hS)
+      (yv : AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
       (_hyv : yv ⋙ 𝒳.val.p = Over.map W.hom)
-      (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B W.left.obj W.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B W.left.obj W.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom) (Stack.schemeFibredCategory B S hS V).val.p
-          𝒳.val.p yv (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      (let h := (algebraicSpaceMap B S hS W
-        ((spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
-       Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.p
+          𝒳.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      (let h := (AlgebraicGeometry.algebraicSpaceMap B S hS W
+        ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
+       AlgebraicGeometry.Space.IsSurjective B S hS h ∧ AlgebraicGeometry.Space.IsSmooth B S hS h))
     [LocallyOfFiniteType (B.inclusion.map V.hom)]
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : 𝒳.val.obj)
@@ -139,13 +140,13 @@ theorem finiteDimensional_tangentModuleAt_of_smoothChart [IsLocallyNoetherian S]
   have hfinl := locallyOfFiniteType_quasiCompact_of_finite (k := k) (l := l) iΛ hfinite
   let q := 𝒳.val.p ⋙ Over.post B.inclusion
   let D₀ := predeformationCategory iΛ q x₀ hx₀
-  let Dₗ := predeformationCategory iΛ q ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ
+  let Dₗ := predeformationCategory iΛ q ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ
   let := D₀.category
   let := Dₗ.category
   have hD₀ := isDeformationCategory_predeformationCategory B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids
     hRS iΛ x₀ hx₀ hfinite.1 hfinite.2
   have hDₗ := isDeformationCategory_predeformationCategory B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids
-    hRS iΛ ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ hfinl.1 hfinl.2
+    hRS iΛ ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ hfinl.1 hfinl.2
   have hcart : 𝒳.val.p.IsCartesian (𝒳.val.p.map η) η := by
     have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift (𝒳.val.p.map η) η
     infer_instance
@@ -159,12 +160,12 @@ theorem finiteDimensional_tangentModuleAt_of_smoothChart [IsLocallyNoetherian S]
     ⟨changeOfFieldsProjection_isPredeformationCategory T D₀.projection hD₀.predeformation,
       changeOfFieldsProjection_satisfiesRS T D₀.projection hD₀.satisfiesRS⟩
   have hDU := isDeformationCategory_predeformationCategory B S hS (Over.forget V)
-    (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀ hu₀
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ u₀ hu₀
     hfinl.1 hfinl.2
   have hUfin := finiteDimensional_tangentModuleAt_slice V iΛ u₀ hu₀ hfinl
   have hsm : IsSmoothOnPredeformationCategories B S hS
-      (Stack.schemeFibredCategory B S hS V).val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f) :=
+      (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.p 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) :=
     Deformation.Artin.isSmoothOnPredeformationCategories_of_isRelativelySmooth' B S hS f
       ⟨hf, fun W y hy F hF he => (hprop W y hy F hF he).2⟩
   have hsmooth := hsm iΛ u₀ hu₀ hfinl.1 hfinl.2 hiΛ
@@ -180,3 +181,4 @@ theorem finiteDimensional_tangentModuleAt_of_smoothChart [IsLocallyNoetherian S]
     (BasedCategory.ofFunctor D₀.projection) hD₀ hG hGfin
 
 end Deformation.Artin
+end Stacks

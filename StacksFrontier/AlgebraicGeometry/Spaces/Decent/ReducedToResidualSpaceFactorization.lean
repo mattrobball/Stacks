@@ -41,13 +41,15 @@ a point of `|X|`. If the image of `|Y| → |X|` is contained in `{x}`, if `Y` is
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Factoring through a monomorphism of sheaves -/
 
@@ -111,7 +113,7 @@ end Descent
 
 /-! ### Opens of an object of the site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object of the big fppf site over `S` cut out by an open of the scheme underlying an
 object `U`: the open subscheme, with the structure morphism inherited from `U`. It lies in the
@@ -148,7 +150,7 @@ private theorem generate_residualOpenSiteInclusion_mem_topology (U : BigFppfOver
   refine BigFppfOver.sieve_generate_ofArrows_mem_topology
     (fun j => residualOpenSiteObject B S hS U (W j))
     (fun j => residualOpenSiteInclusion B S hS U (W j)) ?_
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun z => ?_, fun j => ?_⟩
   · have hz : z ∈ (⨆ j, W j : ((BigFppfOver.toScheme B S hS).obj U).Opens) := by
       rw [hW]; trivial
@@ -158,8 +160,8 @@ private theorem generate_residualOpenSiteInclusion_mem_topology (U : BigFppfOver
     rfl
   · rw [residualOpenSiteInclusion_map]
     constructor
-    · exact inferInstanceAs (Flat (W j).ι)
-    · exact inferInstanceAs (LocallyOfFinitePresentation (W j).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.Flat (W j).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (W j).ι)
 
 /-! ### Factoring a field-valued point through a residual space -/
 
@@ -223,11 +225,11 @@ points above `x`, factors through a residual space of `X` at `x`.** -/
 private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
     (hX : IsAlgebraicSpace B S hS X) (x : points B S hS X) (i : Z ⟶ X)
     (hi : IsResidualSpaceAt B S hS X x i)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (b : V ⟶ U) (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (b : V ⟶ U) (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
     (hb : ∀ w : points B S hS (yoneda.obj V),
       pointsMap B S hS (yoneda.obj V) (yoneda.map b ≫ a) w = x) :
     ∃ g : yoneda.obj V ⟶ Z, g ≫ i = yoneda.map b ≫ a := by
@@ -235,10 +237,10 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
   have hZalg := hi.1
   have _ : Mono i := hi.2.1
   let L := BigFppfOver.toScheme B S hS
-  have _ : IsLocallyNoetherian (L.obj U) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (L.obj U) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hN U a ha
-  have _ : IsReduced (L.obj V) := hV
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hN U a ha
+  have _ : AlgebraicGeometry.IsReduced (L.obj V) := hV
   let E : Set (L.obj U) := {z | pointsMap B S hS (yoneda.obj U) a
     ((schemePointRepresentative B S hS U z).class B S hS (yoneda.obj U)) = x}
   have hE : ∀ z z' : E, z.val ⤳ z'.val → z.val = z'.val := by
@@ -263,18 +265,18 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
       ((schemePointRepresentative B S hS U (L.map b w)).class B S hS (yoneda.obj U)) = x
     rw [← hq, hcanon, ← pointsMap_class, ← pointsMap_comp_apply]
     exact hb _
-  let family : E → Scheme.{u} := fun z => Spec (.of ((L.obj U).residueField z.val))
+  let family : E → AlgebraicGeometry.Scheme.{u} := fun z => AlgebraicGeometry.Spec (.of ((L.obj U).residueField z.val))
   let fam : (z : E) → family z ⟶ L.obj U := fun z => (L.obj U).fromSpecResidueField z.val
   obtain ⟨c₀, hc₀⟩ := exists_factorization_through_residueFields (L.map b) E hE himage
   let c : L.obj V ⟶ ∐ family := c₀
-  let d : (∐ family) ⟶ L.obj U := Sigma.desc fam
+  let d : (∐ family) ⟶ L.obj U := Limits.Sigma.desc fam
   have hc : c ≫ d = L.map b := hc₀
   let W : E → (L.obj V).Opens := fun z => c ⁻¹ᵁ (Sigma.ι family z).opensRange
   have hsig : ⨆ z, (Sigma.ι family z).opensRange = ⊤ :=
-    (sigmaOpenCover family).iSup_opensRange
+    (AlgebraicGeometry.sigmaOpenCover family).iSup_opensRange
   have hW : ⨆ z, W z = ⊤ := by
     change ⨆ z, c ⁻¹ᵁ (Sigma.ι family z).opensRange = ⊤
-    rw [← Scheme.Hom.preimage_iSup, hsig]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hsig]
     simp
   let R := Subfunctor.range i
   let e : Z ≅ R.toFunctor := asIso (Subfunctor.toRange i)
@@ -300,14 +302,14 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
       rw [hincl]
       change (c.resLE (Sigma.ι family z).opensRange (W z) le_rfl ≫
         (Sigma.ι family z).isoOpensRange.inv) ≫ Sigma.ι family z = (W z).ι ≫ c
-      rw [Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
-      exact Scheme.Hom.resLE_comp_ι c le_rfl
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
+      exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι c le_rfl
     have hqval : L.map q.value = (L.obj U).fromSpecResidueField z.val :=
       toScheme_map_siteHom_schemePointRepresentative B S hS U z.val
     have hιd : ι' ≫ d = L.map q.value := by
       rw [hqval]
-      change Sigma.ι family z ≫ Sigma.desc fam = (L.obj U).fromSpecResidueField z.val
-      have hd : Sigma.ι family z ≫ Sigma.desc fam = fam z := by simp
+      change Sigma.ι family z ≫ Limits.Sigma.desc fam = (L.obj U).fromSpecResidueField z.val
+      have hd : Sigma.ι family z ≫ Limits.Sigma.desc fam = fam z := by simp
       exact hd
     have hk : k ≫ L.map q.value = L.map incl ≫ L.map b := by
       rw [← hιd, ← Category.assoc, hkι, Category.assoc, hc]
@@ -353,18 +355,18 @@ theorem existsUnique_comp_eq_of_isResidualSpaceAt
     (f : Y ⟶ X) (x : points B S hS X) (i : Z ⟶ X)
     (hi : IsResidualSpaceAt B S hS X x i)
     (himage : Set.range (pointsMap B S hS Y f) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     ∃! g : Y ⟶ Z, g ≫ i = f := by
   classical
   have hZalg := hi.1
   have _ : Mono i := hi.2.1
-  let PEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let PEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let PSurjective := MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have _ : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have _ : PEtale.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -374,7 +376,7 @@ theorem existsUnique_comp_eq_of_isResidualSpaceAt
   have hf : ∀ w : points B S hS Y, pointsMap B S hS Y f w = x :=
     fun w => himage ⟨w, rfl⟩
   have hallReduced := (exists_atlas_iff_forall_etale B S hS Y
-    (fun T : Scheme.{u} => IsReduced T) hY).mp hred
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hY).mp hred
   obtain ⟨V, v, hvSurjective, hvEtale, -⟩ := hred
   obtain ⟨U, a, haSurjective, haEtale⟩ := hX.exists_atlas
   let rep := haSurjective.1
@@ -389,7 +391,7 @@ theorem existsUnique_comp_eq_of_isResidualSpaceAt
     MorphismProperty.of_isPullback hsq haEtale
   have hqvEtale : PEtale.presheaf (yoneda.map q ≫ v) :=
     MorphismProperty.comp_mem _ _ _ hqEtale hvEtale
-  have hPReduced : IsReduced ((BigFppfOver.toScheme B S hS).obj P) :=
+  have hPReduced : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj P) :=
     hallReduced P (yoneda.map q ≫ v) hqvEtale
   have hbPoints : ∀ w : points B S hS (yoneda.obj P),
       pointsMap B S hS (yoneda.obj P) (yoneda.map b ≫ a) w = x := by
@@ -416,8 +418,8 @@ theorem exists_isResidualSpaceAt_and_existsUnique_comp_eq
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : Y ⟶ X) (x : points B S hS X)
     (himage : Set.range (pointsMap B S hS Y f) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     ∃ (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i : Z ⟶ X),
       IsResidualSpaceAt B S hS X x i ∧ ∃! g : Y ⟶ Z, g ≫ i = f := by
   obtain ⟨Z, i, hi⟩ := exists_isResidualSpaceAt B S hS hX x
@@ -426,3 +428,4 @@ theorem exists_isResidualSpaceAt_and_existsUnique_comp_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

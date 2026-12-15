@@ -56,7 +56,7 @@ local notation "𝔸f" => affineLineStructureMap k
 antidiagonal `Q_Δ = {x + u = 0}`, through the compactification of `Q_Δ` induced by one of the
 triple product. -/
 abbrev fourierAntidiagonalTransform
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f))) :
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f))) :
     DerivedCategory.Plus (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) ⥤
       DerivedCategory.Plus (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) :=
   etaleModuleDerivedInverseImagePlus.{u, 0} Λ
@@ -68,8 +68,8 @@ abbrev fourierAntidiagonalTransform
 omit [Fintype k] in
 /-- **`D(F) ≅ R pr_!(pr⁻¹(ν⁻¹ F))`**, for `pr : Q_Δ → 𝔸¹_u` the projection and `ν` the negation
 of the affine line. -/
-theorem nonempty_fourierAntidiagonalTransform_iso (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+theorem nonempty_fourierAntidiagonalTransform_iso (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) :
     Nonempty ((fourierAntidiagonalTransform k Λ jQ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F) ≅
@@ -80,7 +80,7 @@ theorem nonempty_fourierAntidiagonalTransform_iso (j : CompactificationOf (Over.
             (affineLineNeg k)).obj F)))) := by
   let sq := isPullback_fourierAntidiagonal k
   let a := fourierAntidiagonalProjU k
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType a :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated a := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
@@ -117,8 +117,8 @@ theorem finite_globalSections_inverseImage_affineLineNeg
 
 /-- **`Hⁱ(D(F)) = 0` for `i ≠ 2`**, for a sheaf `F` on `𝔸¹_k` with finite geometric stalks. -/
 theorem isZero_homology_fourierAntidiagonalTransform (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -133,8 +133,8 @@ theorem isZero_homology_fourierAntidiagonalTransform (hq : IsUnit (Fintype.card 
 
 /-- **`H²(D(F)) = 0` only for `F = 0`**, for a sheaf `F` on `𝔸¹_k` with finite geometric stalks. -/
 theorem isZero_of_isZero_homology_two_fourierAntidiagonalTransform
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -151,14 +151,14 @@ theorem isZero_of_isZero_homology_two_fourierAntidiagonalTransform
     (fun _ ↦ affineLineNeg k) (Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2
       ⟨PUnit.unit, (Scheme.homeoOfIso (asIso (affineLineNeg k))).surjective x⟩) F fun _ ↦ hG
 
-variable (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`Hⁱ(Φ(Φ(F))) = 0` for `i ≠ 2`**, for a sheaf `F` on `𝔸¹_k` with finite geometric stalks:
 the composite of two Fourier transforms of a sheaf is a sheaf placed in degree two. -/
 theorem isZero_homology_fourierTransform_comp (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -173,8 +173,8 @@ theorem isZero_homology_fourierTransform_comp (hψ : ∑ a : k, ψ a = 0)
 /-- **`H²(Φ(Φ(F))) = 0` only for `F = 0`**, for a sheaf `F` on `𝔸¹_k` with finite geometric
 stalks: the composite of two Fourier transforms reflects zero sheaves. -/
 theorem isZero_of_isZero_homology_two_fourierTransform_comp (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj

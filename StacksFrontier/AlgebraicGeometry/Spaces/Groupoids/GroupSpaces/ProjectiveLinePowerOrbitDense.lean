@@ -65,13 +65,15 @@ of a fibre product.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A property of the structure morphism of a product in a slice category -/
 
@@ -82,8 +84,8 @@ morphism. -/
 @[ega "I 3.5.1" "(ii) ⇒ (i), special case",
   ega "I 5.5.12" "(iv)",
   ega "II 5.4.2" "(iv), special case"]
-theorem property_overProd (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    [P.IsStableUnderComposition] {S : Scheme.{u}} (X Y : Over S) [HasBinaryProduct X Y]
+theorem property_overProd (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    [P.IsStableUnderComposition] {S : AlgebraicGeometry.Scheme.{u}} (X Y : Over S) [HasBinaryProduct X Y]
     (hX : P X.hom) (hY : P Y.hom) :
     P (X ⨯ Y).hom := by
   have hpb := Over.isPullback_of_binaryFan_isLimit _ (prodIsProd X Y)
@@ -102,24 +104,24 @@ empty power is `Spec K`, and a power with one more factor is a binary product of
 `ℙ¹_K`; over a separably closed field a product of irreducibles is irreducible. -/
 theorem irreducibleSpace_projectiveSpacePowerOver [IsSepClosed K] (m : ℕ) :
     IrreducibleSpace ↥(projectiveSpacePowerOver K 1 m).left := by
-  have hiso : ∀ {A B : Over (Spec (CommRingCat.of K))}, (A ≅ B) →
+  have hiso : ∀ {A B : Over (AlgebraicGeometry.Spec (CommRingCat.of K))}, (A ≅ B) →
       IrreducibleSpace ↥A.left → IrreducibleSpace ↥B.left := fun e h =>
-    ObjectProperty.prop_of_iso (P := fun W : Scheme.{u} => IrreducibleSpace ↥W)
-      ((Over.forget (Spec (CommRingCat.of K))).mapIso e) h
+    ObjectProperty.prop_of_iso (P := fun W : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace ↥W)
+      ((Over.forget (AlgebraicGeometry.Spec (CommRingCat.of K))).mapIso e) h
   induction m with
   | zero =>
     have ht : IsTerminal (projectiveSpacePowerOver K 1 0) :=
       IsTerminal.ofUniqueHom (fun _ => Pi.lift fun i => Fin.elim0 i)
         (fun _ _ => Pi.hom_ext _ _ fun i => Fin.elim0 i)
     exact hiso (IsTerminal.uniqueUpToIso Over.mkIdTerminal ht)
-      (inferInstance : IrreducibleSpace ↥(Spec (CommRingCat.of K)))
+      (inferInstance : IrreducibleSpace ↥(AlgebraicGeometry.Spec (CommRingCat.of K)))
   | succ p ih =>
     have hline : IrreducibleSpace
         ↥((projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver
-          (Spec (CommRingCat.of K))).left :=
+          (AlgebraicGeometry.Spec (CommRingCat.of K))).left :=
       (inferInstance : IrreducibleSpace ↥(projectiveSpaceOverRing 1 (CommRingCat.of K)))
     exact hiso (Space.piFinSuccIso ((projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver
-      (Spec (CommRingCat.of K))) p).symm (irreducibleSpace_prod_left K _ _)
+      (AlgebraicGeometry.Spec (CommRingCat.of K))) p).symm (irreducibleSpace_prod_left K _ _)
 
 /-- **The square of a finite power of the projective line is irreducible** over a separably closed
 field. -/
@@ -170,22 +172,22 @@ The proof is the two halves meeting: every rational point off `Z` is in the orbi
 dense, by `AlgebraicGeometry.dense_setOf_rationalPoint_notMem` applied to the square of the power,
 which is irreducible and proper over `Spec K`. -/
 theorem dense_setOf_exists_powerMatrixAut
-    (x y : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K 1 m)
+    (x y : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K 1 m)
     (hxy : x ≠ y)
     (Z : Set ↥(projectiveSpacePowerOver K 1 m ⨯ projectiveSpacePowerOver K 1 m).left)
     (hZ : IsClosed Z) (hZ' : ∃ v, v ∉ Z)
-    (hpat : ∀ p q : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K 1 m,
+    (hpat : ∀ p q : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K 1 m,
       (prod.lift p q).left (IsLocalRing.closedPoint K) ∉ Z →
       ∀ i : Fin m,
         (p ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver
-              (Spec (CommRingCat.of K))) i =
+              (AlgebraicGeometry.Spec (CommRingCat.of K))) i =
             q ≫ Pi.π (fun _ : Fin m =>
-              (projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver (Spec (CommRingCat.of K))) i) ↔
+              (projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver (AlgebraicGeometry.Spec (CommRingCat.of K))) i) ↔
           (x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver
-              (Spec (CommRingCat.of K))) i =
+              (AlgebraicGeometry.Spec (CommRingCat.of K))) i =
             y ≫ Pi.π (fun _ : Fin m =>
               (projectiveSpaceOverRing 1 (CommRingCat.of K)).asOver
-                (Spec (CommRingCat.of K))) i)) :
+                (AlgebraicGeometry.Spec (CommRingCat.of K))) i)) :
     Dense {v : ↥(projectiveSpacePowerOver K 1 m ⨯ projectiveSpacePowerOver K 1 m).left |
       ∃ M : Fin m → Matrix.GeneralLinearGroup (Fin 2) K,
         (prod.lift (x ≫ (projectiveSpacePowerMatrixAut K 1 m M).asIso.hom)
@@ -193,13 +195,13 @@ theorem dense_setOf_exists_powerMatrixAut
           (IsLocalRing.closedPoint K) = v} := by
   have hproper := isProper_projectiveSpacePowerOver_prod K m
   have hirr := irreducibleSpace_projectiveSpacePowerOver_prod K m
-  have hft : LocallyOfFiniteType
+  have hft : AlgebraicGeometry.LocallyOfFiniteType
       (projectiveSpacePowerOver K 1 m ⨯ projectiveSpacePowerOver K 1 m).hom :=
     have := hproper
     inferInstance
   refine Dense.mono ?_ (dense_setOf_rationalPoint_notMem K
     (projectiveSpacePowerOver K 1 m ⨯ projectiveSpacePowerOver K 1 m).hom hZ hZ')
-  have key : ∀ w : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶
+  have key : ∀ w : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶
         projectiveSpacePowerOver K 1 m ⨯ projectiveSpacePowerOver K 1 m,
       w.left (IsLocalRing.closedPoint K) ∉ Z →
       ∃ M : Fin m → Matrix.GeneralLinearGroup (Fin 2) K,
@@ -222,3 +224,4 @@ end Orbit
 end AlgebraicGeometry
 
 end
+end Stacks

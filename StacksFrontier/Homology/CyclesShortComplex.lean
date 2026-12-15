@@ -78,6 +78,7 @@ the second from `c.next`, and the acyclicity theorem below instantiates it at th
 between `(n - 1) + 1` and `n` at every use.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -87,6 +88,7 @@ noncomputable section
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -115,6 +117,7 @@ lemma exact_of_epi_of_isKernel {S : ShortComplex C} {A : C}
 end CategoryTheory.ShortComplex
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
 
@@ -153,7 +156,7 @@ private theorem map_d_eq_map_toCycles_comp_map_iCycles {D : Type*} [Category* D]
     (F : C ⥤ D) [F.PreservesZeroMorphisms]
     (K : HomologicalComplex C c) (p q : ι) :
     ((F.mapHomologicalComplex c).obj K).d p q = F.map (K.toCycles p q) ≫ F.map (K.iCycles q) := by
-  rw [Functor.mapHomologicalComplex_obj_d, ← F.map_comp, toCycles_i]
+  rw [Functor.mapHomologicalComplex_obj_d, ← F.map_comp, _root_.HomologicalComplex.toCycles_i]
 
 /-- If `F` keeps the cycles sequences at `(i, j)` and `(j, k)` short exact, and `F(Z^k(K)) ⟶ F(K^k)`
 is a monomorphism, then `F(K^i) ⟶ F(K^j) ⟶ F(K^k)` is exact. -/
@@ -164,17 +167,18 @@ private theorem exact_sc'_map_of_cyclesShortExact {D : Type*} [Category* D] [Abe
     (h₁ : ((cyclesShortComplex K i j).map F).ShortExact)
     (h₂ : ((cyclesShortComplex K j k).map F).ShortExact) :
     (((F.mapHomologicalComplex c).obj K).sc' i j k).Exact :=
-  ShortComplex.exact_of_epi_of_isKernel (F.map (K.toCycles i j)) (F.map (K.iCycles j))
+  CategoryTheory.ShortComplex.exact_of_epi_of_isKernel (F.map (K.toCycles i j)) (F.map (K.iCycles j))
     h₁.epi_g (map_d_eq_map_toCycles_comp_map_iCycles F K i j).symm
     (by
       change F.map (K.iCycles j) ≫ ((F.mapHomologicalComplex c).obj K).d j k = 0
-      rw [Functor.mapHomologicalComplex_obj_d, ← F.map_comp, iCycles_d, F.map_zero])
+      rw [Functor.mapHomologicalComplex_obj_d, ← F.map_comp, _root_.HomologicalComplex.iCycles_d, F.map_zero])
     (isKernelCompMono (hg := hk) h₂.fIsKernel (F.map (K.iCycles k))
       (map_d_eq_map_toCycles_comp_map_iCycles F K j k))
 
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type*} [Category* D] [Abelian D]
 
@@ -204,6 +208,7 @@ theorem acyclic_mapHomologicalComplex_of_cyclesShortExact
 end CochainComplex
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 open ZeroObject
 
@@ -233,7 +238,7 @@ theorem prop_cycles_of_acyclic (P : C → Prop)
             mono_f := inferInstanceAs (Mono (K.iCycles 0))
             epi_g := ⟨fun _ _ _ ↦ (isZero_zero C).eq_of_src _ _⟩ }
   | succ m ih =>
-    exact hP _ (K.cyclesShortComplex_shortExact (i := m + 1) (j := m) rfl (hK m))
+    exact hP _ ((Stacks.HomologicalComplex.cyclesShortComplex_shortExact K (i := m + 1) (j := m) rfl (hK m)))
       (hX (m + 1)) ih
 
 /-- **A functor which keeps the cycles sequences of an `ℕ`-indexed chain complex short exact
@@ -289,7 +294,7 @@ theorem acyclic_mapHomologicalComplex_of_prop (P : C → Prop)
     (K : ChainComplex C ℕ) (hK : K.Acyclic) (hX : ∀ i, P (K.X i)) :
     ((F.mapHomologicalComplex (ComplexShape.down ℕ)).obj K).Acyclic :=
   acyclic_mapHomologicalComplex_of_cyclesShortExact F K fun n ↦
-    hF _ (K.cyclesShortComplex_shortExact (i := n + 1) (j := n) rfl (hK n))
+    hF _ ((Stacks.HomologicalComplex.cyclesShortComplex_shortExact K (i := n + 1) (j := n) rfl (hK n)))
       (prop_cycles_of_acyclic P hP K hK hX n)
 
 end ChainComplex
@@ -297,3 +302,4 @@ end ChainComplex
 end
 
 end
+end Stacks

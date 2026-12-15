@@ -42,10 +42,11 @@ own order:
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory MonoidalCategory _root_.AlgebraicGeometry _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe v u
 
@@ -64,14 +65,15 @@ alias reseatSymmetric_braiding_hom := CategoryTheory.MonoidalCategory.reseatSymm
 end CategoryTheory.MonoidalCategory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
 attribute [local instance] Stacks.SheafOfModules.Tensor.ringSheafPresheafMonoidalCategory
-  _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.sheafification_monoidal _root_.SheafOfModules.symmetricCategory
+  Root.SheafOfModules.monoidalCategory
+  sheafification_monoidal Root.SheafOfModules.symmetricCategory
 
 /-- The braiding of presheaves of modules at the ring-sheaf spelling. -/
 @[instance_reducible]
@@ -92,40 +94,40 @@ theorem sheafTensorIso_inv_braiding_hom_sheafTensorIso_hom
     ((PresheafOfModules.sheafification
       (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).map
-      (β_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
+      (β_ ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
   let : (J.W.inverseImage (PresheafOfModules.toPresheaf
       (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).IsMonoidal :=
     Stacks.SheafOfModules.isMonoidal_localIso (𝒪 := R.obj)
   have hb : (β_ (((PresheafOfModules.sheafification
           (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).obj
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M))
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M))
       (((PresheafOfModules.sheafification
           (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).obj
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N))).hom =
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N))).hom =
       Functor.LaxMonoidal.μ ((PresheafOfModules.sheafification
           (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj)))
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) ≫
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) ≫
         ((PresheafOfModules.sheafification
           (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).map
-          (β_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom ≫
+          (β_ ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+            ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom ≫
         Functor.OplaxMonoidal.δ ((PresheafOfModules.sheafification
           (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj)))
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) :=
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) :=
     Localization.Monoidal.β_hom_app
       (L := PresheafOfModules.sheafification (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj))
       (W := J.W.inverseImage (PresheafOfModules.toPresheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)) (ε := Iso.refl _)
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)
   have hn := BraidedCategory.braiding_naturality (counitIso R M).inv (counitIso R N).inv
   simp only [sheafTensorIso, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
     tensorIso_hom, tensorIso_inv, Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv,
@@ -143,15 +145,15 @@ theorem braiding_hom_comp_sheafTensorIso_hom_comp_sheafificationIso_hom
     (M N : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (β_ M N).hom ≫ (sheafTensorIso R N M).hom ≫
         (Stacks.SheafOfModules.Tensor.sheafificationIso R).hom.app
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N ⊗
-            (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) =
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N ⊗
+            (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) =
       (sheafTensorIso R M N).hom ≫
         (Stacks.SheafOfModules.Tensor.sheafificationIso R).hom.app
-          ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ⊗
-            (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) ≫
+          ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ⊗
+            (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) ≫
         (Stacks.SheafOfModules.Tensor.sheafification R).map
-          (β_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
+          (β_ ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+            ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
   rw [← NatTrans.naturality, reassoc_of% (Iso.inv_comp_eq _).1
     (sheafTensorIso_inv_braiding_hom_sheafTensorIso_hom R M N)]
 
@@ -167,9 +169,9 @@ theorem sheafTensor_braiding_hom
     (@BraidedCategory.braiding _ _ (monoidalCategorySheafTensor R)
       (symmetricCategorySheafTensor R).toBraidedCategory M N).hom =
     (Stacks.SheafOfModules.Tensor.sheafification R).map
-      (β_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
-  rw [symmetricCategorySheafTensor, reseatSymmetric_braiding_hom]
+      (β_ ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M)
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N)).hom := by
+  rw [symmetricCategorySheafTensor, CategoryTheory.MonoidalCategory.reseatSymmetric_braiding_hom]
   exact (Iso.inv_comp_eq _).2
     (braiding_hom_comp_sheafTensorIso_hom_comp_sheafificationIso_hom R M N)
 
@@ -244,3 +246,4 @@ theorem secondOrderThickeningTensorTopInr_projectionFormulaMap_tmul (W : (Opens 
 end Crystalline
 
 end
+end Stacks

@@ -79,20 +79,22 @@ statement is false.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical point of the presheaf represented by the spectrum of a field in the site.**
 It is the class of the field-valued point whose section is the identity. -/
-def fieldSpecPoint {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
-    (b : Spec (.of K) ⟶ S) :
+def fieldSpecPoint {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (b : AlgebraicGeometry.Spec (.of K) ⟶ S) :
     points B S hS (yoneda.obj (siteObject B S hS hK b)) :=
   FieldValuedPoint.class B S hS _
     { carrier := K, contained := hK, toBase := b, value := 𝟙 (siteObject B S hS hK b) }
@@ -214,7 +216,7 @@ diagonal. -/
 theorem isEmpty_points_diagonalComplement_of_forall_le (W : BigFppfOver B S hS)
     (c : yoneda.obj W ⟶ X.obj) (hc : IsEtale B S hS c) (hsep : IsSeparated B S hS c) (d : ℕ)
     (hd : ∀ (K : Type u) (_ : Field K) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
       (ξ : yoneda.obj T ⟶ X.obj) (n : ℕ) (w : Fin n → (T ⟶ W)),
         (∀ k, yoneda.map (w k) ≫ c = ξ) → Function.Injective w → n ≤ d)
     (n : ℕ) (hn : d < n) :
@@ -275,3 +277,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

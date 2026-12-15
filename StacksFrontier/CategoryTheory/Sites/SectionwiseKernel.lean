@@ -29,11 +29,13 @@ elaborating the chosen `kernel` of a morphism of sheaves is slow.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -232,3 +234,4 @@ def isLimitFanOfBijective {n : ℕ} {P F : Sheaf J AddCommGrpCat.{v}}
 
 end Fan
 end CategoryTheory.Sheaf
+end Stacks

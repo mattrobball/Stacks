@@ -21,82 +21,87 @@ the image of `I` along the structure morphism `C ⟶ Spec A`.
   of scalars carries `I 𝒪_C` onto `I 𝒪_X` over every affine Zariski open of the chart scheme.
 -/
 
+namespace Stacks
 namespace AlgebraicGeometry.Scheme.Opens.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 end AlgebraicGeometry.Scheme.Opens.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Global functions pulled back along `U.ι ≫ g` and read on `U` through `U.topIso` are the
 restrictions to `U` of the global functions pulled back along `g`. -/
-theorem Scheme.Opens.C1573.comp_appTop_topIso_hom {Y Z : Scheme.{u}} (U : Y.Opens) (g : Y ⟶ Z) :
+theorem Scheme.Opens.C1573.comp_appTop_topIso_hom {Y Z : AlgebraicGeometry.Scheme.{u}} (U : Y.Opens) (g : Y ⟶ Z) :
     (U.ι ≫ g).appTop ≫ U.topIso.hom = g.appTop ≫ Y.presheaf.map (homOfLE le_top).op := by
-  rw [Scheme.Hom.comp_appTop, Category.assoc, Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.Opens.ι_appTop, AlgebraicGeometry.Scheme.Opens.topIso_hom]
   congr 1
   exact (Y.presheaf.map_comp _ _).symm
 
 namespace Space
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **`I 𝒪_X` read on an étale chart is `I 𝒪_C`.** -/
-theorem C1573.idealSheafDataOfChart_baseIdealSheaf (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (I : Ideal A) (C : SmallEtale B (Spec (.of A)) hA X.obj) :
-    idealSheafDataOfChart B (Spec (.of A)) hA X (baseIdealSubmodule X.obj X.property I)
-        (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (Spec (.of A)) hA X.obj X.property _
+theorem C1573.idealSheafDataOfChart_baseIdealSheaf (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (I : Ideal A) (C : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj) :
+    idealSheafDataOfChart B (AlgebraicGeometry.Spec (.of A)) hA X (baseIdealSubmodule X.obj X.property I)
+        (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property _
           (isQuasicoherentOnSite_baseIdealSubmodule (X := X.obj) (hX := X.property) I)) C =
       Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I
-        (B.inclusion.map ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj C).hom) := by
-  refine Scheme.IdealSheafData.ext (funext fun W => ?_)
-  have h1 : (idealSheafDataOfChart B (Spec (.of A)) hA X (baseIdealSubmodule X.obj X.property I)
-      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (Spec (.of A)) hA X.obj X.property _
+        (B.inclusion.map ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj C).hom) := by
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun W => ?_)
+  have h1 : (idealSheafDataOfChart B (AlgebraicGeometry.Spec (.of A)) hA X (baseIdealSubmodule X.obj X.property I)
+      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property _
         (isQuasicoherentOnSite_baseIdealSubmodule (X := X.obj) (hX := X.property) I)) C).ideal W =
-      Ideal.map ((openChartTopRingHom B (Spec (.of A)) hA X C W.val).comp
-        (specBaseChartHom X.obj X.property (openChart B (Spec (.of A)) hA X.obj C W.val))) I :=
-    (congrArg (Ideal.map (openChartTopRingHom B (Spec (.of A)) hA X C W.val))
+      Ideal.map ((openChartTopRingHom B (AlgebraicGeometry.Spec (.of A)) hA X C W.val).comp
+        (specBaseChartHom X.obj X.property (openChart B (AlgebraicGeometry.Spec (.of A)) hA X.obj C W.val))) I :=
+    (congrArg (Ideal.map (openChartTopRingHom B (AlgebraicGeometry.Spec (.of A)) hA X C W.val))
       (chartIdeal_baseIdealSubmodule_of_isAffine I _ W.property)).trans (Ideal.map_map _ _)
   refine h1.trans
     (Eq.trans ?_ (Stacks.Cohomology.FormalFunctions.baseIdealSheaf_ideal A I _ W).symm)
   refine Eq.trans ?_ (Ideal.map_map _ _).symm
   congr 1
   refine RingHom.ext fun a => ?_
-  have h2 := inclusion_map_openSub_hom B (Spec (.of A)) hA
-    ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj C) W.val
+  have h2 := inclusion_map_openSub_hom B (AlgebraicGeometry.Spec (.of A)) hA
+    ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj C) W.val
   have h3 := Scheme.Opens.C1573.comp_appTop_topIso_hom W.val
-    (B.inclusion.map ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj C).hom)
-  have h4 := congrArg (fun k => k.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a)) h3
+    (B.inclusion.map ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj C).hom)
+  have h4 := congrArg (fun k => k.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a)) h3
   refine Eq.trans ?_ h4
-  change W.val.topIso.hom.hom ((B.inclusion.map ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj
-    (openChart B (Spec (.of A)) hA X.obj C W.val)).hom).appTop.hom
-      ((Scheme.ΓSpecIso (.of A)).inv.hom a)) = _
+  change W.val.topIso.hom.hom ((B.inclusion.map ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj
+    (openChart B (AlgebraicGeometry.Spec (.of A)) hA X.obj C W.val)).hom).appTop.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a)) = _
   exact congrArg (fun k =>
-      W.val.topIso.hom.hom (k.appTop.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a)))
+      W.val.topIso.hom.hom (k.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a)))
     h2
 
 /-- **The chart comparison of scalars carries `I 𝒪_C` onto `I 𝒪_X`** over the comparison chart
 of every affine Zariski open of the chart scheme. -/
-theorem C1573.map_chartSectionsRingHom_baseIdealSheaf (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (I : Ideal A) (C : SmallEtale B (Spec (.of A)) hA X.obj) (W : (chartScheme C).Opens)
-    (hW : IsAffineOpen W) :
-    Ideal.map (chartSectionsRingHom B (Spec (.of A)) hA X C W)
+theorem C1573.map_chartSectionsRingHom_baseIdealSheaf (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (I : Ideal A) (C : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj) (W : (chartScheme C).Opens)
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
+    Ideal.map (chartSectionsRingHom B (AlgebraicGeometry.Spec (.of A)) hA X C W)
         ((Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I
-          (B.inclusion.map ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj C).hom)).ideal
+          (B.inclusion.map ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj C).hom)).ideal
             ⟨W, hW⟩) =
-      chartSectionIdeal B (Spec (.of A)) hA X.obj X.property (baseIdealSubmodule X.obj X.property I)
-        (openChartOfComparison B (Spec (.of A)) hA X C W) := by
+      chartSectionIdeal B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (baseIdealSubmodule X.obj X.property I)
+        (openChartOfComparison B (AlgebraicGeometry.Spec (.of A)) hA X C W) := by
   rw [← idealSheafDataOfChart_baseIdealSheaf X I C]
-  exact map_chartSectionsRingHom_openChartIdeal B (Spec (.of A)) hA X _ C W
+  exact map_chartSectionsRingHom_openChartIdeal B (AlgebraicGeometry.Spec (.of A)) hA X _ C W
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

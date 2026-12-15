@@ -24,15 +24,17 @@ lifts of a morphism to `T` through `π` form a `G`-torsor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 section Torsor
 
-variable {G : Type v} [Group G] [Finite G] {P T W : Scheme.{u}} (π : P ⟶ T)
+variable {G : Type v} [Group G] [Finite G] {P T W : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ T)
   (a : Gᵐᵒᵖ →* Aut (Over.mk π)) (s : W ⟶ P)
 
 omit [Finite G] in
@@ -106,7 +108,7 @@ If `π` is a `G`-torsor over `T`, `i : T ⟶ X` is a monomorphism and `w : W ⟶
 then `W ×_X P` is a disjoint union of copies of `W`, indexed by a type in the universe of the
 schemes. -/
 theorem exists_iso_sigma_of_lift [IsIso (Stacks.Descent.galoisCoverComparison π a)]
-    {X : Scheme.{u}} (i : T ⟶ X) [Mono i] (w : W ⟶ X) (hs : s ≫ π ≫ i = w) :
+    {X : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ X) [Mono i] (w : W ⟶ X) (hs : s ≫ π ≫ i = w) :
     ∃ (J : Type u) (eJ : pullback w (π ≫ i) ≅ ∐ fun _ : J ↦ W),
       eJ.hom ≫ Limits.Sigma.desc (fun _ ↦ 𝟙 W) = pullback.fst _ _ := by
   classical
@@ -151,13 +153,13 @@ theorem existsUnique_comp_twist [IsIso (Stacks.Descent.galoisCoverComparison π 
     exact pullback.lift_fst _ _ _
   obtain ⟨w0⟩ := (inferInstance : Nonempty W)
   obtain ⟨σ, w1, hσ⟩ : ∃ (σ : G) (w1 : W), Sigma.ι (fun _ : G ↦ W) σ w1 = u' w0 :=
-    (sigmaOpenCover (fun _ : G ↦ W)).exists_eq (u' w0)
+    (AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ W)).exists_eq (u' w0)
   have hrange : Set.range u' ⊆ Set.range (Sigma.ι (fun _ : G ↦ W) σ) := by
     rintro _ ⟨w, rfl⟩
     rw [Subsingleton.elim w w0]
     exact ⟨w1, hσ⟩
-  let l := IsOpenImmersion.lift (Sigma.ι (fun _ : G ↦ W) σ) u' hrange
-  have hl : l ≫ Sigma.ι (fun _ : G ↦ W) σ = u' := IsOpenImmersion.lift_fac _ _ _
+  let l := AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι (fun _ : G ↦ W) σ) u' hrange
+  have hl : l ≫ Sigma.ι (fun _ : G ↦ W) σ = u' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hl1 : l = 𝟙 W := by
     simpa [hu'] using hl =≫ Limits.Sigma.desc (fun _ : G ↦ 𝟙 W)
   have hu : u = translateSection π a s σ := by
@@ -179,9 +181,10 @@ theorem existsUnique_comp_twist [IsIso (Stacks.Descent.galoisCoverComparison π 
     have hι := (cancel_mono E.hom).mp hιE
     have := congrArg (fun g ↦ g w0) hι
     simp only at this
-    have := (sigmaι_eq_iff (fun _ : G ↦ W) τ σ w0 w0).mp this
+    have := (AlgebraicGeometry.sigmaι_eq_iff (fun _ : G ↦ W) τ σ w0 w0).mp this
     exact (Sigma.mk.inj_iff.mp this).1
 
 end Torsor
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

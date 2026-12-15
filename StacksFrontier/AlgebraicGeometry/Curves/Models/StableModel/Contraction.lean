@@ -37,18 +37,18 @@ theorem exists_model_of_isStableContraction
     (hc₀ : Stacks.Curves.StableModel.IsStableContraction S.specialFiberToSpec g₀ c₀)
     (L₀ : Y₀.Modules) [SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
       (structureSheafRing Y₀.toRingedSpace).property L₀]
-    (hL₀ : Scheme.Modules.IsAmple Y₀ L₀)
+    (hL₀ : AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀)
     {P : Scheme.{u}} (q : P ⟶ Spec (.of S.R)) [IsProper q] [IsLocallyNoetherian P]
     (φ : S.X ⟶ P) (hφ : φ ≫ q = S.X_to_R)
     (A : P.Modules) [SheafOfModules.IsInvertible P.toRingedSpace.presheaf
       (structureSheafRing P.toRingedSpace).property A]
-    (hA : Scheme.Modules.IsAmple P A)
+    (hA : AlgebraicGeometry.Scheme.Modules.IsAmple P A)
     (α : (Scheme.Modules.pullback c₀).obj L₀ ≅
       (Scheme.Modules.pullback S.specialFiberι).obj ((Scheme.Modules.pullback φ).obj A)) :
     ∃ (Y : Scheme.{u}) (pY : Y ⟶ Spec (.of S.R))
-      (eK : S.C ≅ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))),
+      (eK : S.C ≅ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))),
       IsModel S.C_to_K pY eK ∧ IsProper pY ∧
-        ∃ e₀ : pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) ≅ Y₀,
+        ∃ e₀ : Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) ≅ Y₀,
           e₀.hom ≫ g₀ = pullback.snd _ _ := by
   obtain ⟨Y, c, π, hcπ, hcp, hπ, hsurj, hO, -, hflat⟩ :=
     S.exists_steinFactorization_model q φ hφ

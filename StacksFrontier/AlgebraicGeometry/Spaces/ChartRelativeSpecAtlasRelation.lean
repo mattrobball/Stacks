@@ -121,17 +121,19 @@ not constructed, so nothing here may carry `0822`.  The implementation notes of
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent)
 
@@ -152,21 +154,21 @@ base-change-stable property across the cartesian square of
 This is the étaleness of the source and target maps that
 `Stacks.Groupoids.IsEtaleEquivalenceRelation` asks for. -/
 theorem etale_chartRelativeSpecChartMap :
-    Etale (chartRelativeSpecChartMap B S hS X A hA h) :=
+    AlgebraicGeometry.Etale (chartRelativeSpecChartMap B S hS X A hA h) :=
   have : MorphismProperty.IsStableUnderBaseChange
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-    Etale.etale_isStableUnderBaseChange
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   chartRelativeSpecChartMap_of_isStableUnderBaseChange B S hS X A hA h
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (etale_chartSchemeMap h)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (etale_chartSchemeMap h)
 
 /-- **The morphism of relative spectra induced by a morphism of étale charts is surjective
 whenever the morphism of chart schemes is.**  Surjectivity is stable under base change, so this
 is again the cartesian square of
 `AlgebraicGeometry.Space.isPullback_chartRelativeSpecChartMap`. -/
-theorem surjective_chartRelativeSpecChartMap (hsurj : Surjective (chartSchemeMap h)) :
-    Surjective (chartRelativeSpecChartMap B S hS X A hA h) :=
+theorem surjective_chartRelativeSpecChartMap (hsurj : AlgebraicGeometry.Surjective (chartSchemeMap h)) :
+    AlgebraicGeometry.Surjective (chartRelativeSpecChartMap B S hS X A hA h) :=
   chartRelativeSpecChartMap_of_isStableUnderBaseChange B S hS X A hA h
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) hsurj
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) hsurj
 
 variable {B S hS X A hA} in
 /-- The structure morphism to `S` of a chart of `X` is unchanged by a morphism of charts: the
@@ -239,14 +241,14 @@ theorem toScheme_map_chartRelativeSpecSiteMap :
 `AlgebraicGeometry.Space.etale_chartRelativeSpecChartMap` read through
 `AlgebraicGeometry.BigFppfOver.toScheme`. -/
 theorem etale_toScheme_map_chartRelativeSpecSiteMap :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (chartRelativeSpecSiteMap B S hS X A hA h hV' hV)) :=
   etale_chartRelativeSpecChartMap B S hS X A hA h
 
 /-- The morphism of site objects lies in the inverse image of the class of étale morphisms under
 `AlgebraicGeometry.BigFppfOver.toScheme`. -/
 theorem inverseImage_etale_chartRelativeSpecSiteMap :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (chartRelativeSpecSiteMap B S hS X A hA h hV' hV) :=
   etale_chartRelativeSpecChartMap B S hS X A hA h
 
@@ -318,3 +320,4 @@ end Relation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,7 +79,7 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
 /-- **Multiplication by an invertible integer on an abelian variety is unramified.** -/
 theorem unramified_zpow_id_left_of_isUnit_of_isAbelianVariety
     [AlgebraicGeometry.IsAbelianVariety k A] (d : ℤ)
-    (hd : IsUnit (d : k)) : Unramified ((𝟙 A : A ⟶ A) ^ d).left := by
+    (hd : IsUnit (d : k)) : AlgebraicGeometry.Unramified ((𝟙 A : A ⟶ A) ^ d).left := by
   have : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
   exact unramified_zpow_id_left_of_isUnit k A d hd
 
@@ -94,13 +94,13 @@ theorem flat_stalkMap_zpow_id_left_unit [AlgebraicGeometry.IsAbelianVariety k A]
   have hfix : f e = e := zpow_id_left_apply_unit k A (IsLocalRing.closedPoint k) d
   have := smooth_hom A
   have := locallyOfFinitePresentation_zpow_id_left A d
-  have hunram : UnramifiedAt f e :=
+  have hunram : AlgebraicGeometry.UnramifiedAt f e :=
     (unramified_zpow_id_left_of_isUnit_of_isAbelianVariety A d hd).unramifiedAt e
-  have hR : IsRegular A.left := isRegular_of_smooth_over_field A.hom
+  have hR : AlgebraicGeometry.IsRegular A.left := AlgebraicGeometry.isRegular_of_smooth_over_field A.hom
   have hreg : ∀ x : A.left, IsRegularLocalRing (A.left.presheaf.stalk x) :=
     have h2 : IsLocallyNoetherian A.left ∧
         ∀ x : A.left, IsRegularLocalRing (A.left.presheaf.stalk x) :=
-      ((isRegular_tfae A.left).out 1 2).mp hR
+      ((AlgebraicGeometry.isRegular_tfae A.left).out 1 2).mp hR
     h2.2
   let : IsRegularLocalRing (A.left.presheaf.stalk (f e)) := hreg (f e)
   let : IsRegularLocalRing (A.left.presheaf.stalk e) := hreg e
@@ -114,7 +114,7 @@ theorem flat_stalkMap_zpow_id_left_unit [AlgebraicGeometry.IsAbelianVariety k A]
     have h7 : Ideal.map (f.stalkMap e).hom
           (IsLocalRing.maximalIdeal (A.left.presheaf.stalk (f e))) =
         IsLocalRing.maximalIdeal (A.left.presheaf.stalk e) ∧ _ :=
-      ((unramifiedAt_tfae f e).out 1 7).mp hunram
+      ((AlgebraicGeometry.unramifiedAt_tfae f e).out 1 7).mp hunram
     h7.1
   have hdimeq : ringKrullDim (A.left.presheaf.stalk (f e)) =
       ringKrullDim (A.left.presheaf.stalk e) := by
@@ -134,15 +134,15 @@ identity**: its stalk map there is flat (`Stacks.Groupoids.flat_stalkMap_zpow_id
 it is unramified there (Tag 02GU). -/
 theorem etaleAt_zpow_id_left_unit_of_isUnit [AlgebraicGeometry.IsAbelianVariety k A] (d : ℤ)
     (hd : IsUnit (d : k)) :
-    EtaleAt ((𝟙 A : A ⟶ A) ^ d).left ((η[A]).left (IsLocalRing.closedPoint k)) := by
+    AlgebraicGeometry.EtaleAt ((𝟙 A : A ⟶ A) ^ d).left ((η[A]).left (IsLocalRing.closedPoint k)) := by
   have := locallyOfFinitePresentation_zpow_id_left A d
   have hunram := (unramified_zpow_id_left_of_isUnit_of_isAbelianVariety A d hd).unramifiedAt
     ((η[A]).left (IsLocalRing.closedPoint k))
   have h3 : Subsingleton (Stacks.SmoothAtJacobian.relativeDifferentialStalk
       ((𝟙 A : A ⟶ A) ^ d).left ((η[A]).left (IsLocalRing.closedPoint k))) :=
-    ((unramifiedAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
+    ((AlgebraicGeometry.unramifiedAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
       ((η[A]).left (IsLocalRing.closedPoint k))).out 1 3).mp hunram
-  have h4 := ((etaleAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
+  have h4 := ((AlgebraicGeometry.etaleAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
     ((η[A]).left (IsLocalRing.closedPoint k))).out 1 4).mpr
   exact h4 (And.intro (flat_stalkMap_zpow_id_left_unit A d hd) h3)
 
@@ -154,7 +154,7 @@ theorem zpow_id_left_genericPoint_of_isUnit [AlgebraicGeometry.IsAbelianVariety 
     (hd : IsUnit (d : k)) :
     ((𝟙 A : A ⟶ A) ^ d).left (genericPoint A.left) = genericPoint A.left := by
   set f : A.left ⟶ A.left := ((𝟙 A : A ⟶ A) ^ d).left with hfdef
-  obtain ⟨U, -, heU, hEt⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt f _
+  obtain ⟨U, -, heU, hEt⟩ := AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt f _
     (etaleAt_zpow_id_left_unit_of_isUnit A d hd)
   have hopen : IsOpen (Set.range (U.ι ≫ f)) := (U.ι ≫ f).isOpenMap.isOpen_range
   have hmem : genericPoint A.left ∈ Set.range (U.ι ≫ f) :=
@@ -179,12 +179,12 @@ theorem etale_zpow_id_left_iff_isUnit_intCast [AlgebraicGeometry.IsAbelianVariet
     Etale ((𝟙 A : A ⟶ A) ^ d).left ↔ IsUnit (d : k) := by
   refine ⟨fun h => ?_, etale_zpow_id_left_of_isUnit A d⟩
   have := locallyOfFinitePresentation_zpow_id_left A d
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
-  have h4 := ((etaleAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have h4 := ((AlgebraicGeometry.etaleAt_tfae ((𝟙 A : A ⟶ A) ^ d).left
     ((η[A]).left (IsLocalRing.closedPoint k))).out 1 4).mp
-    ((etale_iff_forall_etaleAt _).mp h _)
+    ((AlgebraicGeometry.etale_iff_forall_etaleAt _).mp h _)
   exact isUnit_of_unramifiedAt_zpow_id_left_unit k A hA (IsLocalRing.closedPoint k) d
-    (((unramifiedAt_tfae _ _).out 1 3).mpr h4.2)
+    (((AlgebraicGeometry.unramifiedAt_tfae _ _).out 1 3).mpr h4.2)
 
 end Stacks.Groupoids
 

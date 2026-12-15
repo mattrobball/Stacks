@@ -47,17 +47,19 @@ whatever abelian structure `C` is later given.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 universe vC uC vD uD
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type uC} [Category.{vC} C] [Preadditive C]
-  {D : Type uD} [Category.{vD} D] [Abelian D]
+variable {C : Type uC} [CategoryTheory.Category.{vC} C] [CategoryTheory.Preadditive C]
+  {D : Type uD} [CategoryTheory.Category.{vD} D] [CategoryTheory.Abelian D]
   {i : C ⥤ D} {Q : D ⥤ C} (adj : i ⊣ Q) [i.Full] [i.Faithful] [PreservesFiniteColimits Q]
 
-omit [Preadditive C] in
+omit [CategoryTheory.Preadditive C] in
 include adj in
 /-- A right exact coreflector makes the coreflective subcategory finitely cocomplete: the
 coreflector carries a colimit of `K ⋙ i` in `D` to a colimit of `K ⋙ i ⋙ Q ≅ K`. -/
@@ -65,30 +67,31 @@ theorem hasFiniteColimits_of_coreflection : HasFiniteColimits C where
   out _J _ _ := ⟨fun K =>
     have : HasColimit (K ⋙ i ⋙ Q) :=
       ⟨⟨⟨_, isColimitOfPreserves Q (colimit.isColimit (K ⋙ i))⟩⟩⟩
-    hasColimit_of_iso (K.rightUnitor.symm ≪≫ Functor.isoWhiskerLeft K (asIso adj.unit))⟩
+    hasColimit_of_iso (K.rightUnitor.symm ≪≫ CategoryTheory.Functor.isoWhiskerLeft K (CategoryTheory.asIso adj.unit))⟩
 
 /-- **A coreflective subcategory of an abelian category with a right exact coreflector is
 abelian.**  This is `CategoryTheory.abelianOfAdjunction` applied to the opposite categories,
 where `Q.op` is a left exact reflector onto `Cᵒᵖ`. -/
 @[instance_reducible]
-def abelianOfCoreflection : Abelian C :=
+def abelianOfCoreflection : CategoryTheory.Abelian C :=
   haveI := hasFiniteColimits_of_coreflection adj
   haveI : HasFiniteBiproducts C := HasFiniteBiproducts.of_hasFiniteCoproducts
   haveI := adj.op.isLeftAdjoint
   haveI : PreservesFiniteLimits Q.op := preservesFiniteLimits_op Q
-  haveI : Abelian Cᵒᵖ := abelianOfAdjunction i.op Q.op
-    (NatIso.op (asIso adj.unit)) adj.op
-  abelianOfEquivalence (opOp C)
+  haveI : CategoryTheory.Abelian Cᵒᵖ := CategoryTheory.abelianOfAdjunction i.op Q.op
+    (CategoryTheory.NatIso.op (CategoryTheory.asIso adj.unit)) adj.op
+  CategoryTheory.abelianOfEquivalence (CategoryTheory.opOp C)
 
 namespace Abelian
+open scoped _root_.CategoryTheory.Abelian
 
-variable {P : ObjectProperty D}
+variable {P : CategoryTheory.ObjectProperty D}
 
 /-- A property of objects of `D` which holds exactly for the objects `Q` sends to zero is the
 kernel of `Q`, for some abelian structure on `C` making `Q` a right adjoint. -/
 private theorem exists_abelian_eq_kernel (adj : i ⊣ Q)
     (hP : ∀ X, P X ↔ IsZero (Q.obj X)) :
-    ∃ (_ : Abelian C) (_ : Q.IsRightAdjoint), P = Q.kernel :=
+    ∃ (_ : CategoryTheory.Abelian C) (_ : Q.IsRightAdjoint), P = Q.kernel :=
   ⟨abelianOfCoreflection adj, adj.isRightAdjoint, funext fun X => propext (hP X)⟩
 
 include adj in
@@ -104,9 +107,9 @@ its kernel.**  It is stated for any Serre class `P` of `D` which holds exactly f
 `Q` sends to zero. -/
 theorem isoModSerre_eq_inverseImage_isomorphisms_of_rightAdjoint [P.IsSerreClass]
     (hP : ∀ X, P X ↔ IsZero (Q.obj X)) :
-    P.isoModSerre = (MorphismProperty.isomorphisms C).inverseImage Q := by
+    P.isoModSerre = (CategoryTheory.MorphismProperty.isomorphisms C).inverseImage Q := by
   obtain ⟨_, _, rfl⟩ := exists_abelian_eq_kernel adj hP
-  exact isoModSerre_kernel_eq_inverseImage_isomorphisms Q
+  exact CategoryTheory.Abelian.isoModSerre_kernel_eq_inverseImage_isomorphisms Q
 
 include adj in
 /-- **A right exact coreflector is the Serre quotient by its kernel**: `Q` is a localization
@@ -121,3 +124,4 @@ theorem isLocalization_isoModSerre_of_rightAdjoint [P.IsSerreClass]
 end Abelian
 
 end CategoryTheory
+end Stacks

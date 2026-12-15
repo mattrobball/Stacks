@@ -84,9 +84,10 @@ closed immersion carries closed points to closed points.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -446,7 +447,7 @@ public theorem mem_badParameterLocus_of_mem_linearSubspace_hyperplaneTransportSu
       hSne.to_subtype
     have : Nonempty (IrreducibleCloseds
         (endProjectionImage k V g (linearSubspace k V (Submodule.span k {a})))) :=
-      ⟨IrreducibleCloseds.closureSingleton (Classical.arbitrary _)⟩
+      ⟨TopologicalSpace.IrreducibleCloseds.closureSingleton (Classical.arbitrary _)⟩
     exact Order.krullDim_nonneg
   exact not_add_two_le_add_one hA0 hA2 hdim
 
@@ -653,3 +654,4 @@ public theorem exists_intersectProperly_not_exists_irreducible_badParameterLocus
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

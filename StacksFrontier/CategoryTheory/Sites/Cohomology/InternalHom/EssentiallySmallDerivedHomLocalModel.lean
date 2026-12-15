@@ -43,13 +43,15 @@ quasi-isomorphism `𝒢|_V ⟶ I|_V` gives a quasi-isomorphism from `SheafHom^�
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -69,7 +71,7 @@ groups in universe `u`. -/
 local instance sliceSliceHasSheafify (U : X.C) (W : (X.over U).C) :
     HasWeakSheafify ((X.over U).J.over W) AddCommGrpCat.{u} :=
   have := Stacks.essentiallySmall_over.{u} (C := (X.over U).C) W
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
     ((X.over U).J.over W)
   inferInstance
 
@@ -84,13 +86,13 @@ local instance sliceSliceWEq (U : X.C) (W : (X.over U).C) :
 `max c u`. -/
 local instance sliceHasSheafifyMax (U : X.C) :
     HasSheafify (X.over U).J AddCommGrpCat.{max c u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max c u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max c u} _
 
 /-- For the topology of `X.over U`, the weak equivalences of sheaves of abelian groups in universe
 `max c u` are the locally bijective morphisms. -/
 local instance sliceWEqMax (U : X.C) :
     (X.over U).J.WEqualsLocallyBijective AddCommGrpCat.{max c u} :=
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{max c u} _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{max c u} _
 
 variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [hSliceDerived : ∀ U : X.C,
@@ -118,7 +120,7 @@ def restrictDerivedSheafHomSmallIsoOfModel
   let I := (kInjectiveResolutionSmall X).obj G
   let ι : G ⟶ I := (kInjectiveAugmentationSmall X).app G
   have : (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-      V).Additive := SheafOfModules.overFunctor_additive _ V
+      V).Additive := Root.SheafOfModules.overFunctor_additive _ V
   have : PreservesFiniteLimits (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits V
@@ -160,3 +162,4 @@ def restrictDerivedSheafHomSmallIsoOfModel
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

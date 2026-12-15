@@ -90,7 +90,7 @@ isomorphic by exactly one isomorphism compatible with their chosen pro-isomorphi
 pro-object are isomorphic by exactly one isomorphism compatible with the pro-isomorphisms"]
 public theorem existsUnique_compatibleIso
     (S : AlgebraizationSituation.{u})
-    (P : (Ind (Scheme.QuasicoherentModules S.X)ᵒᵖ)ᵒᵖ)
+    (P : (Ind (AlgebraicGeometry.Scheme.QuasicoherentModules S.X)ᵒᵖ)ᵒᵖ)
     (G H : Stacks.Coherent.CoherentAdicSystems (idealOnX S))
     (φ : P ≅ (Stacks.Coherent.coherentAdicToPro S.X (idealOnX S)).obj G)
     (ψ : P ≅ (Stacks.Coherent.coherentAdicToPro S.X (idealOnX S)).obj H) :
@@ -113,7 +113,7 @@ public theorem existsUnique_compatibleIso
 
 section ExtensionToX
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 variable (S : AlgebraizationSituation.{u})
   (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S))

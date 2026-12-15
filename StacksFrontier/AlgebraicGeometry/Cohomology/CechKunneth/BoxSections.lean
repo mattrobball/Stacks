@@ -59,7 +59,7 @@ theorem app_map_baseRingHom {Z W : Scheme.{u}} (g : Z ⟶ W) (π : W ⟶ S) (V :
 variable {X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The open `pr₁⁻¹A ∩ pr₂⁻¹B` of `X ×_S Y`**, as a functor on pairs of opens. -/
-def boxOpen : LatProd X.Opens Y.Opens ⥤ (pullback a b).Opens :=
+def boxOpen : LatProd X.Opens Y.Opens ⥤ (Limits.pullback a b).Opens :=
   Monotone.functor (f := fun Z => pullback.fst a b ⁻¹ᵁ Z.fst ⊓ pullback.snd a b ⁻¹ᵁ Z.snd)
     fun _ _ h => inf_le_inf (Scheme.Hom.preimage_mono _ (LatProd.fst_mono h))
       (Scheme.Hom.preimage_mono _ (LatProd.snd_mono h))
@@ -83,12 +83,12 @@ variable (F : X.Modules) (G : Y.Modules)
 
 /-- **The presheaf `(A, B) ↦ Γ(pr₁⁻¹A ∩ pr₂⁻¹B, ℱ ⊠ 𝒢)` of `k`-modules.** -/
 def boxPresheaf : (LatProd X.Opens Y.Opens)ᵒᵖ ⥤ ModuleCat.{u} k :=
-  (boxOpen a b).op ⋙ sectionsK (pullback a b) (baseRingHom ψ (pullback.fst a b ≫ a))
-    (externalTensorProduct a b F G)
+  (boxOpen a b).op ⋙ sectionsK (Limits.pullback a b) (baseRingHom ψ (pullback.fst a b ≫ a))
+    (AlgebraicGeometry.externalTensorProduct a b F G)
 
 /-- The section `s ⊠ t` of `ℱ ⊠ 𝒢` over `pr₁⁻¹A ∩ pr₂⁻¹B`. -/
 def boxSection (Z : LatProd X.Opens Y.Opens) (s : Γ(F, Z.fst)) (t : Γ(G, Z.snd)) :
-    Γ(externalTensorProduct a b F G, (boxOpen a b).obj Z) :=
+    Γ(AlgebraicGeometry.externalTensorProduct a b F G, (boxOpen a b).obj Z) :=
   externalTensorSection a b F G s t ((boxOpen a b).obj Z) (boxOpen_le_fst a b Z)
     (boxOpen_le_snd a b Z)
 
@@ -118,38 +118,38 @@ private theorem restrict_modulesPullbackUnit_smul {W Z : Scheme.{u}} (f : W ⟶ 
 theorem boxSection_smul_left (Z : LatProd X.Opens Y.Opens) (r : Γ(X, Z.fst)) (s : Γ(F, Z.fst))
     (t : Γ(G, Z.snd)) :
     boxSection a b F G Z (r • s) t =
-      ((pullback a b).presheaf.map (homOfLE (boxOpen_le_fst a b Z)).op).hom
+      ((Limits.pullback a b).presheaf.map (homOfLE (boxOpen_le_fst a b Z)).op).hom
         ((pullback.fst a b).app Z.fst r) • boxSection a b F G Z s t := by
-  refine (congrArg (fun z ↦ toTensorSheafSection (pullback a b).toRingedSpace
+  refine (congrArg (fun z ↦ toTensorSheafSection (Limits.pullback a b).toRingedSpace
       ((Scheme.Modules.pullback (pullback.fst a b)).obj F)
       ((Scheme.Modules.pullback (pullback.snd a b)).obj G) (op ((boxOpen a b).obj Z))
       (z ⊗ₜ (((Scheme.Modules.pullback (pullback.snd a b)).obj G).presheaf.map
         (homOfLE (boxOpen_le_snd a b Z)).op)
         (modulesPullbackUnit (pullback.snd a b) G Z.snd t)))
     (restrict_modulesPullbackUnit_smul _ _ _ r s)).trans ?_
-  exact AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_smul_tmul (pullback a b).toRingedSpace
+  exact AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_smul_tmul (Limits.pullback a b).toRingedSpace
     _ _ (op ((boxOpen a b).obj Z)) _ _ _
 
 /-- For a function `r` on `B`, `s ⊠ (r • t) = pr₂^*r • (s ⊠ t)`. -/
 theorem boxSection_smul_right (Z : LatProd X.Opens Y.Opens) (s : Γ(F, Z.fst)) (r : Γ(Y, Z.snd))
     (t : Γ(G, Z.snd)) :
     boxSection a b F G Z s (r • t) =
-      ((pullback a b).presheaf.map (homOfLE (boxOpen_le_snd a b Z)).op).hom
+      ((Limits.pullback a b).presheaf.map (homOfLE (boxOpen_le_snd a b Z)).op).hom
         ((pullback.snd a b).app Z.snd r) • boxSection a b F G Z s t := by
-  refine (congrArg (fun z ↦ toTensorSheafSection (pullback a b).toRingedSpace
+  refine (congrArg (fun z ↦ toTensorSheafSection (Limits.pullback a b).toRingedSpace
       ((Scheme.Modules.pullback (pullback.fst a b)).obj F)
       ((Scheme.Modules.pullback (pullback.snd a b)).obj G) (op ((boxOpen a b).obj Z))
       ((((Scheme.Modules.pullback (pullback.fst a b)).obj F).presheaf.map
         (homOfLE (boxOpen_le_fst a b Z)).op)
         (modulesPullbackUnit (pullback.fst a b) F Z.fst s) ⊗ₜ z))
     (restrict_modulesPullbackUnit_smul _ _ _ r t)).trans ?_
-  exact AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_tmul_smul (pullback a b).toRingedSpace
+  exact AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_tmul_smul (Limits.pullback a b).toRingedSpace
     _ _ (op ((boxOpen a b).obj Z)) _ _ _
 
 /-- The section of `ℱ ⊠ 𝒢` attached to restrictions of two local sections is the one attached to
 the two sections. -/
 theorem externalTensorSection_res {U U' : X.Opens} {V V' : Y.Opens} (hU : U' ≤ U) (hV : V' ≤ V)
-    (s : Γ(F, U)) (t : Γ(G, V)) (W : (pullback a b).Opens) (h₁ : W ≤ pullback.fst a b ⁻¹ᵁ U')
+    (s : Γ(F, U)) (t : Γ(G, V)) (W : (Limits.pullback a b).Opens) (h₁ : W ≤ pullback.fst a b ⁻¹ᵁ U')
     (h₂ : W ≤ pullback.snd a b ⁻¹ᵁ V') :
     externalTensorSection a b F G (F.presheaf.map (homOfLE hU).op s)
         (G.presheaf.map (homOfLE hV).op t) W h₁ h₂ =
@@ -161,7 +161,7 @@ theorem externalTensorSection_res {U U' : X.Opens} {V V' : Y.Opens} (hU : U' ≤
 /-- The section `s ⊠ t` is compatible with restriction of the two sections. -/
 theorem boxSection_map {Z Z' : LatProd X.Opens Y.Opens} (h : Z' ≤ Z) (s : Γ(F, Z.fst))
     (t : Γ(G, Z.snd)) :
-    (externalTensorProduct a b F G).presheaf.map (homOfLE ((boxOpen a b).monotone h)).op
+    (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE ((boxOpen a b).monotone h)).op
         (boxSection a b F G Z s t) =
       boxSection a b F G Z' (F.presheaf.map (homOfLE (LatProd.fst_mono h)).op s)
         (G.presheaf.map (homOfLE (LatProd.snd_mono h)).op t) :=

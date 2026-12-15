@@ -102,6 +102,7 @@ the derived arrow is pinned to `Crystalline.FCrystal.sectionsFrobenius_val` belo
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -113,8 +114,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -266,3 +267,4 @@ end Crystalline
 end
 
 end
+end Stacks

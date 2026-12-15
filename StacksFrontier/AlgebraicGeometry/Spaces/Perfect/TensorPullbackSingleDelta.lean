@@ -18,18 +18,20 @@ the same term.
 * `AlgebraicGeometry.Space.tensorPullbackSingleDelta`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The boundary `𝒢^• ⊗ f^*ℱ₃ ⟶ (𝒢^• ⊗ f^*ℱ₁)[1]`** of a short exact sequence
 `0 → ℱ₁ → ℱ₂ → ℱ₃ → 0` of `𝒪_Y`-modules, for `𝒢^•` as in Stacks 08JR. -/
@@ -49,3 +51,4 @@ def tensorPullbackSingleDelta (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -95,7 +95,7 @@ public def idealPowerMultipleMapOfIdealLE {I J : X.IdealSheafData} (h : I ≤ J)
     (M : X.Modules) :
     (idealPowerMultiple I n M).toSheafOfModules ⟶
       (idealPowerMultiple J n M).toSheafOfModules :=
-  SheafOfModules.Submodule.homOfLE (idealPowerMultiple_mono h n M)
+  Root.SheafOfModules.Submodule.homOfLE (idealPowerMultiple_mono h n M)
 
 /-- The inclusion `𝓘'^n • M ⟶ 𝓘^n • M`, followed by the inclusion of `𝓘^n • M` into `M`, is the
 inclusion of `𝓘'^n • M` into `M`. -/
@@ -119,7 +119,7 @@ namespace IdealPowerComplexSystem
 /-- A morphism into the term of `𝓘^n 𝓕^•` in one degree is determined by its composite with the
 inclusion into `𝓕^•`: that inclusion is the inclusion of a subsheaf, read through an
 isomorphism. -/
-public lemma cancel_inclusion_f (S : IdealPowerComplexSystem J F) (n : ℕ) (i : ℤ)
+public lemma _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.cancel_inclusion_f (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F) (n : ℕ) (i : ℤ)
     {A : X.Modules} (f g : A ⟶ (S.complex n).X i)
     (hfg : f ≫ (S.inclusion n).f i = g ≫ (S.inclusion n).f i) : f = g :=
   have key : (f ≫ (S.termIso n i).hom) ≫ (idealPowerMultiple J n (F.X i)).ι =
@@ -134,18 +134,18 @@ public lemma cancel_inclusion_f (S : IdealPowerComplexSystem J F) (n : ℕ) (i :
       _ = (g ≫ (S.termIso n i).hom) ≫ (idealPowerMultiple J n (F.X i)).ι :=
           (Category.assoc _ _ _).symm
   (Iso.cancel_iso_hom_right _ _ (S.termIso n i)).mp
-    (cancel_sheafSubmodule_ι (idealPowerMultiple J n (F.X i)) _ _ key)
+    (Stacks.AlgebraicGeometry.cancel_sheafSubmodule_ι (idealPowerMultiple J n (F.X i)) _ _ key)
 
 /-- The term in degree `i` of the comparison map `(𝓘')^n 𝓕^• ⟶ 𝓘^n 𝓕^•`: the inclusion
 `(𝓘')^n • 𝓕^i ⟶ 𝓘^n • 𝓕^i`, read through the identifications of the two presentations. -/
-public def compareFun (S' : IdealPowerComplexSystem I F) (S : IdealPowerComplexSystem J F)
+public def _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.compareFun (S' : Stacks.AlgebraicGeometry.IdealPowerComplexSystem I F) (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F)
     (h : I ≤ J) (n : ℕ) (i : ℤ) : (S'.complex n).X i ⟶ (S.complex n).X i :=
   (S'.termIso n i).hom ≫ idealPowerMultipleMapOfIdealLE h n (F.X i) ≫ (S.termIso n i).inv
 
 /-- The comparison map in degree `i`, followed by the inclusion of `𝓘^n 𝓕^•` into `𝓕^•`, is the
 inclusion of `(𝓘')^n 𝓕^•`. -/
-public lemma compareFun_comp_inclusion (S' : IdealPowerComplexSystem I F)
-    (S : IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) (i : ℤ) :
+public lemma _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.compareFun_comp_inclusion (S' : Stacks.AlgebraicGeometry.IdealPowerComplexSystem I F)
+    (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) (i : ℤ) :
     S'.compareFun S h n i ≫ (S.inclusion n).f i = (S'.inclusion n).f i :=
   have hJ : (S.termIso n i).inv ≫ (S.inclusion n).f i =
       (idealPowerMultiple J n (F.X i)).ι :=
@@ -174,7 +174,7 @@ The source writes `K'_n = (𝓘')^n 𝓕^•` and `K_n = 𝓘^n 𝓕^•` and de
 `Rj'_!(K|_{U'}) ⟶ Rj_! K` as being given by these maps. -/
 @[stacks 0G4Y "the maps K'_n = (𝓘')^n 𝓕^• ⟶ 𝓘^n 𝓕^• = K_n of the explicit construction, induced \
 by the inclusions (𝓘')^n ⊆ 𝓘^n"]
-public def compareHom (S' : IdealPowerComplexSystem I F) (S : IdealPowerComplexSystem J F)
+public def _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.compareHom (S' : Stacks.AlgebraicGeometry.IdealPowerComplexSystem I F) (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F)
     (h : I ≤ J) (n : ℕ) : S'.complex n ⟶ S.complex n where
   f i := S'.compareFun S h n i
   comm' i j _ := by
@@ -200,8 +200,8 @@ public def compareHom (S' : IdealPowerComplexSystem I F) (S : IdealPowerComplexS
 inclusions are termwise monomorphisms, this characterises the comparison map. -/
 @[stacks 0G4Y "the maps K'_n ⟶ K_n of the explicit construction are the inclusions read inside \
 𝓕^•, which is what pins them down"]
-public lemma compareHom_comp_inclusion (S' : IdealPowerComplexSystem I F)
-    (S : IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) :
+public lemma _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.compareHom_comp_inclusion (S' : Stacks.AlgebraicGeometry.IdealPowerComplexSystem I F)
+    (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) :
     S'.compareHom S h n ≫ S.inclusion n = S'.inclusion n :=
   HomologicalComplex.Hom.ext (funext (S'.compareFun_comp_inclusion S h n))
 
@@ -210,8 +210,8 @@ with the transitions `K'_{n+1} ⟶ K'_n` and `K_{n+1} ⟶ K_n` of the two ideal-
 filtrations. -/
 @[stacks 0G4Y "the maps K'_n ⟶ K_n of the explicit construction commute with the transitions, so \
 they are a map of the inverse systems (K'_n) ⟶ (K_n)"]
-public lemma compareHom_comp_transition (S' : IdealPowerComplexSystem I F)
-    (S : IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) :
+public lemma _root_.Stacks.AlgebraicGeometry.IdealPowerComplexSystem.compareHom_comp_transition (S' : Stacks.AlgebraicGeometry.IdealPowerComplexSystem I F)
+    (S : Stacks.AlgebraicGeometry.IdealPowerComplexSystem J F) (h : I ≤ J) (n : ℕ) :
     S'.transition n ≫ S'.compareHom S h n = S'.compareHom S h (n + 1) ≫ S.transition n := by
   apply HomologicalComplex.Hom.ext
   funext i

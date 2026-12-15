@@ -30,11 +30,13 @@ differentials do not vanish.
 
 public section
 
+namespace Stacks
 universe u
 
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -56,10 +58,10 @@ theorem finrank_residueField_tensor_kaehlerDifferential_of_locally {n : ℕ}
     exact htq
   have : Nontrivial (Localization.Away t) := (IsLocalization.Away.lift t hu).domain_nontrivial
   have := hst
-  have : IsStandardSmooth A (Localization.Away t) := hst.isStandardSmooth
+  have : _root_.Algebra.IsStandardSmooth A (Localization.Away t) := hst.isStandardSmooth
   have : Module.Free (Localization.Away t) Ω[Localization.Away t⁄A] := inferInstance
   have hrank : Module.finrank (Localization.Away t) Ω[Localization.Away t⁄A] = n := by
-    rw [Module.finrank, IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n,
+    rw [Module.finrank, _root_.Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n,
       Cardinal.toNat_natCast]
   -- `κ(q)` is a `B_t`-algebra
   let : Algebra (Localization.Away t) q.ResidueField :=
@@ -93,3 +95,4 @@ theorem RingHom.locally_isStandardSmoothOfRelativeDimension_tensorProduct {A B :
       (algebraMap A' (A' ⊗[A] B)) :=
   (RingHom.locally_isStableUnderBaseChange RingHom.isStandardSmoothOfRelativeDimension_respectsIso
     (RingHom.isStandardSmoothOfRelativeDimension_isStableUnderBaseChange n)).tensorProduct A' h
+end Stacks

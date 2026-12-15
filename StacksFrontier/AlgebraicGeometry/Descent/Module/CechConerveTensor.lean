@@ -78,10 +78,10 @@ noncomputable def cechTensorMap {n m : SimplexCategory} (g : n ⟶ m) :
 zeroth Čech coprojection, and the remaining factors are the Čech coprojections of `(A/R)ₙ`. -/
 noncomputable def cechShiftFwd (n : ℕ) :
     (algebraArrow R A).cechConerve.obj (.mk (n + 1)) ⟶ cechTensorObj R A (.mk n) :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow R A) (.mk (n + 1)))
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow R A) (.mk (n + 1)))
     (ConcreteCategory.ofHom (Algebra.ofId R _))
     (fun i => i.cases (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft)
-      (fun j => cechι (f := algebraArrow R A) (.mk n) j ≫
+      (fun j => CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) j ≫
         ConcreteCategory.ofHom Algebra.TensorProduct.includeRight))
     (fun _ => algebraArrow_left_hom_ext R A _ _)
 
@@ -89,7 +89,7 @@ noncomputable def cechShiftFwd (n : ℕ) :
 noncomputable def cechShiftBwd (n : ℕ) :
     cechTensorObj R A (.mk n) ⟶ (algebraArrow R A).cechConerve.obj (.mk (n + 1)) :=
   ConcreteCategory.ofHom (Algebra.TensorProduct.lift
-    (cechι (f := algebraArrow R A) (.mk (n + 1)) 0).hom
+    (CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk (n + 1)) 0).hom
     ((algebraArrow R A).cechConerve.map (SimplexCategory.δ (0 : Fin (n + 2)))).hom
     (fun _ _ => Commute.all _ _))
 
@@ -101,15 +101,15 @@ lemma delta_zero_toOrderHom (n : ℕ) (j : Fin (n + 1)) :
 /-- `cechShiftFwd` sends the zeroth Čech coprojection to the leading tensor factor. -/
 @[simp]
 lemma cechι_zero_comp_cechShiftFwd (n : ℕ) :
-    cechι (f := algebraArrow R A) (.mk (n + 1)) 0 ≫ cechShiftFwd R A n =
+    CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk (n + 1)) 0 ≫ cechShiftFwd R A n =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :=
   WidePushout.ι_desc _ _ _ _ 0
 
 /-- `cechShiftFwd` sends the `(j + 1)`-st Čech coprojection to the `j`-th one of `(A/R)ₙ`. -/
 @[simp]
 lemma cechι_succ_comp_cechShiftFwd (n : ℕ) (j : Fin (n + 1)) :
-    cechι (f := algebraArrow R A) (.mk (n + 1)) j.succ ≫ cechShiftFwd R A n =
-      cechι (f := algebraArrow R A) (.mk n) j ≫
+    CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk (n + 1)) j.succ ≫ cechShiftFwd R A n =
+      CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) j ≫
         ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :=
   WidePushout.ι_desc _ _ _ _ j.succ
 
@@ -118,7 +118,7 @@ lemma cechι_succ_comp_cechShiftFwd (n : ℕ) (j : Fin (n + 1)) :
 lemma includeLeft_comp_cechShiftBwd (n : ℕ) :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :
         CommAlgCat.of R A ⟶ cechTensorObj R A (.mk n)) ≫ cechShiftBwd R A n =
-      cechι (f := algebraArrow R A) (.mk (n + 1)) 0 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk (n + 1)) 0 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeLeft _ _ (fun _ _ => Commute.all _ _))
 
@@ -135,7 +135,7 @@ lemma includeRight_comp_cechShiftBwd (n : ℕ) :
 /-- `cechShiftFwd` is a split monomorphism with retraction `cechShiftBwd`. -/
 lemma cechShiftFwd_cechShiftBwd (n : ℕ) :
     cechShiftFwd R A n ≫ cechShiftBwd R A n = 𝟙 _ := by
-  apply cech_hom_ext (f := algebraArrow R A)
+  apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow R A)
   intro i
   rw [← Category.assoc]
   induction i using Fin.cases with
@@ -143,16 +143,16 @@ lemma cechShiftFwd_cechShiftBwd (n : ℕ) :
     rw [cechι_zero_comp_cechShiftFwd, Category.comp_id, includeLeft_comp_cechShiftBwd]
   | succ j =>
     rw [cechι_succ_comp_cechShiftFwd, Category.assoc, includeRight_comp_cechShiftBwd,
-      cechι_comp_map, Category.comp_id, delta_zero_toOrderHom]
+      CategoryTheory.Arrow.cechι_comp_map, Category.comp_id, delta_zero_toOrderHom]
 
 /-- The zeroth coface map of `(A/R)•` is the inclusion of the non-leading tensor factors. -/
 lemma map_delta_zero_comp_cechShiftFwd (n : ℕ) :
     (algebraArrow R A).cechConerve.map (SimplexCategory.δ (0 : Fin (n + 2))) ≫
         cechShiftFwd R A n =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeRight := by
-  apply cech_hom_ext (f := algebraArrow R A)
+  apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow R A)
   intro j
-  rw [← Category.assoc, cechι_comp_map, delta_zero_toOrderHom, cechι_succ_comp_cechShiftFwd]
+  rw [← Category.assoc, CategoryTheory.Arrow.cechι_comp_map, delta_zero_toOrderHom, cechι_succ_comp_cechShiftFwd]
 
 /-- Two morphisms out of `A ⊗[R] (A/R)ₙ` agree if they agree on both tensor factors. -/
 private theorem cechTensorObj_hom_ext {n : SimplexCategory} {X : CommAlgCat.{u} R}
@@ -211,23 +211,23 @@ lemma cechShiftFwd_naturality {n m : ℕ} (g : SimplexCategory.mk n ⟶ .mk m)
     (hs : ∀ j : Fin (n + 1), h.toOrderHom j.succ = (g.toOrderHom j).succ) :
     (algebraArrow R A).cechConerve.map h ≫ cechShiftFwd R A m =
       cechShiftFwd R A n ≫ cechTensorMap R A g := by
-  apply cech_hom_ext (f := algebraArrow R A)
+  apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow R A)
   intro i
-  rw [← Category.assoc, ← Category.assoc, cechι_comp_map]
+  rw [← Category.assoc, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map]
   induction i using Fin.cases with
   | zero =>
     rw [h₀, cechι_zero_comp_cechShiftFwd, cechι_zero_comp_cechShiftFwd,
       includeLeft_comp_cechTensorMap]
   | succ j =>
     rw [hs j, cechι_succ_comp_cechShiftFwd, cechι_succ_comp_cechShiftFwd, Category.assoc,
-      includeRight_comp_cechTensorMap, ← Category.assoc, cechι_comp_map]
+      includeRight_comp_cechTensorMap, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map]
 
 /-- Multiplication of the leading tensor factor of `A ⊗[R] (A/R)ₙ` into `(A/R)ₙ`, along the
 zeroth Čech coprojection. -/
 noncomputable def cechTensorMul (n : ℕ) :
     cechTensorObj R A (.mk n) ⟶ (algebraArrow R A).cechConerve.obj (.mk n) :=
   ConcreteCategory.ofHom (Algebra.TensorProduct.lift
-    (cechι (f := algebraArrow R A) (.mk n) 0).hom (AlgHom.id R _)
+    (CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) 0).hom (AlgHom.id R _)
     (fun _ _ => Commute.all _ _))
 
 /-- The zeroth codegeneracy of `SimplexCategory` fixes `0`. -/
@@ -242,7 +242,7 @@ lemma cechShiftBwd_comp_sigma (n : ℕ) :
         (algebraArrow R A).cechConerve.map (SimplexCategory.σ (0 : Fin (n + 1))) =
       cechTensorMul R A n := by
   apply cechTensorObj_hom_ext
-  · rw [← Category.assoc, includeLeft_comp_cechShiftBwd, cechι_comp_map,
+  · rw [← Category.assoc, includeLeft_comp_cechShiftBwd, CategoryTheory.Arrow.cechι_comp_map,
       sigma_zero_toOrderHom_zero]
     exact (CommAlgCat.hom_ext
       (Algebra.TensorProduct.lift_comp_includeLeft _ _ (fun _ _ => Commute.all _ _))).symm

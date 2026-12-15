@@ -223,7 +223,7 @@ def finiteTypeGroupHomology :
   have := preservesFiniteColimits_finiteTypeContinuousModuleRes (Λ := Λ) φ
   have := preservesFiniteLimits_finiteTypeCompletedModule Λ G
   have := preservesFiniteColimits_finiteTypeCompletedModule Λ G
-  (coinvariantsFunctor (ULift.{v} Λ) G).leftDerivedHomologicalDeltaFunctor.precomp
+  (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor (coinvariantsFunctor (ULift.{v} Λ) G)).precomp
     (finiteTypeContinuousModuleRes.{0, v, v} Λ φ ⋙ finiteTypeCompletedModule Λ G)
 
 omit [CompactSpace G] [IsTopologicalGroup Γ] [CompactSpace Γ] in

@@ -39,6 +39,7 @@ What is added is the passage to a separably closed base, which is
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,8 +49,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] (x : X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (x : X)
 
 /-- **The residue field map of an étale morphism at a point whose image has separably closed
 residue field is bijective.**
@@ -73,3 +75,4 @@ end AlgebraicGeometry.Scheme.Hom
 end
 
 end
+end Stacks

@@ -50,6 +50,7 @@ The derived category is `HasDerivedCategory.standard`, the model in which
 `AlgebraicGeometry.Space.QuasicoherentDerivedCategory` is formed.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
 attribute [local instance]
@@ -64,16 +65,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.FiniteTypeKernel (sectionsEquivOfTerminal)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
@@ -128,7 +130,7 @@ theorem hasRightDerivedFunctor_chartSections_and_isIso (T : SmallEtale B S hS X)
           (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X hX) (ComplexShape.up ℤ))).app
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) := by
   obtain ⟨h₁, h₂⟩ :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((chartSections (hX := hX) T).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_modules B S hS X hX)
   exact ⟨Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _,
@@ -138,8 +140,8 @@ theorem hasRightDerivedFunctor_chartSections_and_isIso (T : SmallEtale B S hS X)
 cohomology in degrees `≤ -1` is exact in degree zero. -/
 theorem exactAt_chartSections_of_isLE (T : SmallEtale B S hS X) (hTa : IsAffineChart B S hS X T)
     (I : CochainComplex (Modules.{u, u} B S hS X hX) ℤ) (hI : I.IsKInjective)
-    (hQqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) q).obj
-      (DerivedCategory.Q.obj I)).IsQuasicoherentOnSite)
+    (hQqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) q).obj
+      (DerivedCategory.Q.obj I))))
     (hle : (DerivedCategory.Q.obj I).IsLE (-1)) :
     (((chartSections (hX := hX) T).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).ExactAt 0 := by
   let qI := (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I
@@ -176,8 +178,8 @@ cohomology of a quasi-coherent module on an affine chart vanishes; so that cocyc
 coboundary, and the map of complexes is null-homotopic. -/
 theorem homFromUnit_eq_zero_of_isLE (T : SmallEtale B S hS X) (hT : IsTerminal T)
     (hTa : IsAffineChart B S hS X T) (F : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hF : ∀ q : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) q).obj
-      F).IsQuasicoherentOnSite)
+    (hF : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) q).obj
+      F)))
     (hle : F.IsLE (-1))
     (f : (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X hX) 0).obj
       (structureModule ⟨X, hX⟩) ⟶ F) : f = 0 := by
@@ -249,7 +251,7 @@ theorem bijective_homologyFunctor_map_fromUnit (T : SmallEtale B S hS X) (hT : I
 its sections over `T`. -/
 theorem isZero_of_subsingleton_sections_terminal (T : SmallEtale B S hS X) (hT : IsTerminal T)
     (hTa : IsAffineChart B S hS X T) (M : Modules.{u, u} B S hS X hX)
-    (hM : M.IsQuasicoherentOnSite) (h0 : Subsingleton (M.val.obj (op T))) : IsZero M := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (h0 : Subsingleton (M.val.obj (op T))) : IsZero M := by
   rw [IsZero.iff_id_eq_zero]
   refine Modules.eq_zero_of_forall_app_isAffine_eq_zero (X := ⟨X, hX⟩) B S hS (𝟙 M)
     fun U hU => ?_
@@ -316,8 +318,8 @@ theorem qcohDerived_singleFunctor_structureModule :
       (DerivedCategory.isZero_of_isGE _ 0 i hi)
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _).symm
-      (SheafOfModules.isQuasicoherentOnSite_unit _ :
-        (structureModule ⟨X, hX⟩).IsQuasicoherentOnSite)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _ :
+        (SheafOfModules.IsQuasicoherentOnSite (structureModule ⟨X, hX⟩)))
   · exact SheafOfModules.IsQuasicoherentOnSite.of_isZero
       (DerivedCategory.isZero_of_isLE _ 0 i hi)
 
@@ -389,7 +391,7 @@ zeroth cohomology sheaf, cohomology commutes with direct sums, and so do the sec
 quasi-compact object `T`. -/
 theorem isCompactObject_unitQuasicoherent (T : SmallEtale B S hS X) (hT : IsTerminal T)
     (hTa : IsAffineChart B S hS X T) :
-    IsCompactObject.{u} (unitQuasicoherent hX) := by
+    CategoryTheory.IsCompactObject.{u} (unitQuasicoherent hX) := by
   constructor
   intro I _ E _
   classical
@@ -439,12 +441,12 @@ theorem isCompactObject_unitQuasicoherent (T : SmallEtale B S hS X) (hT : IsTerm
 object with affine underlying scheme. -/
 theorem isWeakTriangulatedGenerator_unitQuasicoherent (T : SmallEtale B S hS X)
     (hT : IsTerminal T) (hTa : IsAffineChart B S hS X T) :
-    (ObjectProperty.singleton (unitQuasicoherent hX)).IsWeakTriangulatedGenerator := by
-  rw [ObjectProperty.isWeakTriangulatedGenerator_iff]
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (unitQuasicoherent hX))) := by
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff]
   intro K hK
   by_contra hcon
   push Not at hcon
-  refine hK (ObjectProperty.isZero_fullSubcategory_of_isZero_obj ?_)
+  refine hK (CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj ?_)
   refine isZero_of_forall_homFromUnit_eq_zero T hT hTa K.obj K.property fun q g => ?_
   let P := QcohDerived B S hS ⟨X, hX⟩
   let e := (P.ι.commShiftIso q).app K
@@ -481,8 +483,8 @@ def isTerminalChartOfIso {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (T₀ : Big
 /-- **`𝒪_X[0]` is a compact generator of `D_QCoh(𝒪_X)` for an affine algebraic space `X`.** -/
 theorem isCompactObject_and_isWeakTriangulatedGenerator_unitQuasicoherent
     (hXa : IsAffineSpace B S hS X) :
-    IsCompactObject.{u} (unitQuasicoherent hX) ∧
-      (ObjectProperty.singleton (unitQuasicoherent hX)).IsWeakTriangulatedGenerator := by
+    CategoryTheory.IsCompactObject.{u} (unitQuasicoherent hX) ∧
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (unitQuasicoherent hX))) := by
   obtain ⟨T₀, hT₀, ⟨i⟩⟩ := hXa
   have hT := isTerminalChartOfIso T₀ i
   have hTa : IsAffineChart B S hS X (chartOfIso B S hS T₀ i) := hT₀
@@ -492,3 +494,4 @@ theorem isCompactObject_and_isWeakTriangulatedGenerator_unitQuasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

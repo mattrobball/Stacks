@@ -38,7 +38,7 @@ namespace CategoryTheory.GrothendieckTopology
 /-- Presheaves of abelian groups with sections in `Type w` on a site which is essentially small
 at `w` admit a sheafification, and it is left exact. Neither the universe of the objects of the
 site nor that of its morphisms need be contained in `w`. -/
-theorem hasSheafify_addCommGrpCat_of_essentiallySmall.{w, v, u} {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{w, v, u} {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) [EssentiallySmall.{w} C] :
     HasSheafify J AddCommGrpCat.{w} :=
   have : HasSheafify ((equivSmallModel.{w} C).inverse.inducedTopology J) AddCommGrpCat.{w} :=
@@ -60,7 +60,7 @@ admit sheafification on it. -/
 theorem hasSheafify_addCommGrpCat.{u, v, t} {E : Type u} [Category.{v} E]
     (K : GrothendieckTopology E) [UnivLE.{u, t}] [UnivLE.{v, t}] :
     HasSheafify K AddCommGrpCat.{t} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall K
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall K
 
 end Stacks.Sites.FibredCategory
 
@@ -118,7 +118,7 @@ costs about 700 heartbeats through Mathlib's instance (686 for a small site, 858
 a space) and 18 with this theorem as an instance (38 for the opens of a space);
 `Abelian (SheafOfModules R)` costs 770 to 950 heartbeats without the two theorems of this section
 as instances and 41 to 66 with them. Not a global instance: see the section docstring. -/
-theorem hasSheafify_addCommGrpCat_diagonal : HasSheafify J AddCommGrpCat.{max u v} :=
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal : HasSheafify J AddCommGrpCat.{max u v} :=
   inferInstance
 
 /-- **Morphisms of abelian presheaves become isomorphisms after sheafification exactly when they
@@ -128,7 +128,7 @@ files to install with `attribute [local instance high]`.
 Measured on Mathlib `6c9a0a07` (PR #1623, wave 6): a declaration whose statement is this goal
 costs 800 to 970 heartbeats through Mathlib's instance and 95 to 111 with this theorem as an
 instance. Not a global instance: see the section docstring. -/
-theorem wEqualsLocallyBijective_addCommGrpCat_diagonal :
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal :
     J.WEqualsLocallyBijective AddCommGrpCat.{max u v} :=
   inferInstance
 

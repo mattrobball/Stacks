@@ -34,15 +34,17 @@ Nothing here carries a Stacks tag: the two inputs are the content of [Stacks, Ta
 system of étale neighbourhoods of `s`, and they are discharged elsewhere.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type*} [Category* C₁] [Abelian C₁] {C₂ : Type*} [Category* C₂] [Abelian C₂]
   [HasDerivedCategory C₁] [HasDerivedCategory C₂]
@@ -51,14 +53,14 @@ variable {C₁ : Type*} [Category* C₁] [Abelian C₁] {C₂ : Type*} [Category
 /-- An exact functor commutes with the homology of the bounded below derived category:
 `Hⁿ(G(K)) ≅ G(Hⁿ(K))`, naturally in `K : D⁺(C₁)`. -/
 def mapDerivedCategoryPlusHomologyIso (n : ℤ) :
-    G.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.homologyFunctor C₂ n ≅
+    (mapDerivedCategoryPlus G) ⋙ DerivedCategory.Plus.homologyFunctor C₂ n ≅
       DerivedCategory.Plus.homologyFunctor C₁ n ⋙ G :=
-  isoWhiskerLeft DerivedCategory.Plus.ι (G.mapDerivedCategoryHomologyIso n)
+  Functor.isoWhiskerLeft DerivedCategory.Plus.ι ((mapDerivedCategoryHomologyIso G n))
 
 /-- An exact functor commutes with the single functors into the bounded below derived
 categories: `G(M[n]) ≅ G(M)[n]`. -/
 def mapDerivedCategoryPlusSingleFunctorIso (n : ℤ) :
-    DerivedCategory.Plus.singleFunctor C₁ n ⋙ G.mapDerivedCategoryPlus ≅
+    DerivedCategory.Plus.singleFunctor C₁ n ⋙ (mapDerivedCategoryPlus G) ≅
       G ⋙ DerivedCategory.Plus.singleFunctor C₂ n :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (show DerivedCategory.singleFunctor C₁ n ⋙ G.mapDerivedCategory ≅
@@ -67,6 +69,7 @@ def mapDerivedCategoryPlusSingleFunctorIso (n : ℤ) :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -74,7 +77,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
   (s : GeometricPoint S)
 
 /-- **The stalk of a derived direct image is the derived sections on the base change to the strict
@@ -91,15 +94,15 @@ def strictHenselizationStalkPlusIsoOfRightAcyclic
         Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
     [IsIso φ]
     (hacyclic : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-        Ab.{u + 1}).rightAcyclic
-          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I)) :
-    (smallEtalePullbackAb
-        (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+        Ab.{u + 1})
+          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I))) :
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+        (strictHenselizationBaseChangeToSource B hS f s))) ⋙
         (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus ≅
       (smallEtalePushforwardAb f).rightDerivedFunctorPlus ⋙
-        (smallEtaleStalkAb s.hom).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtaleStalkAb s.hom)) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso _ _ _ _
     (asIso φ).symm hacyclic
 
@@ -112,18 +115,18 @@ def strictHenselizationStalkHomologyIsoOfRightAcyclic
         Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
     [IsIso φ]
     (hacyclic : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-        Ab.{u + 1}).rightAcyclic
-          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+        Ab.{u + 1})
+          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I)))
     (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1})) (n : ℤ) :
     (smallEtaleStalkAb s.hom).obj ((DerivedCategory.Plus.homologyFunctor _ n).obj
         ((smallEtalePushforwardAb f).rightDerivedFunctorPlus.obj K)) ≅
       (DerivedCategory.Plus.homologyFunctor Ab.{u + 1} n).obj
         ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus.obj
-          ((smallEtalePullbackAb
-            (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus.obj K)) :=
-  (((smallEtaleStalkAb s.hom).mapDerivedCategoryPlusHomologyIso n).app
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+            (strictHenselizationBaseChangeToSource B hS f s))).obj K)) :=
+  (((CategoryTheory.Functor.mapDerivedCategoryPlusHomologyIso (smallEtaleStalkAb s.hom) n)).app
       ((smallEtalePushforwardAb f).rightDerivedFunctorPlus.obj K)).symm ≪≫
     (DerivedCategory.Plus.homologyFunctor Ab.{u + 1} n).mapIso
       ((strictHenselizationStalkPlusIsoOfRightAcyclic B hS f s φ hacyclic).app K).symm
@@ -137,22 +140,23 @@ def strictHenselizationStalkRightDerivedIsoOfRightAcyclic
         Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
     [IsIso φ]
     (hacyclic : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-        Ab.{u + 1}).rightAcyclic
-          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+        Ab.{u + 1})
+          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I)))
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (n : ℤ) :
-    (smallEtaleStalkAb s.hom).obj (((smallEtalePushforwardAb f).rightDerivedPlus n).obj F) ≅
-      ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-          Ab.{u + 1}).rightDerivedPlus n).obj
+    (smallEtaleStalkAb s.hom).obj (((CategoryTheory.Functor.rightDerivedPlus (smallEtalePushforwardAb f) n)).obj F) ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+          Ab.{u + 1}) n)).obj
         ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) :=
   strictHenselizationStalkHomologyIsoOfRightAcyclic B hS f s φ hacyclic
       ((DerivedCategory.Plus.singleFunctor _ 0).obj F) n ≪≫
     (DerivedCategory.Plus.homologyFunctor Ab.{u + 1} n).mapIso
       ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus.mapIso
-        (((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)
-          ).mapDerivedCategoryPlusSingleFunctorIso 0).app F))
+        (((CategoryTheory.Functor.mapDerivedCategoryPlusSingleFunctorIso (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)
+          ) 0)).app F))
 
 end AlgebraicGeometry
 
 end
+end Stacks

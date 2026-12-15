@@ -31,11 +31,13 @@ underived map and proves it is an isomorphism, `a_X^*𝓕` being right acyclic f
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y Z : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -55,8 +57,9 @@ noncomputable def pullbackToposIsoOfCompEq (g : RingedToposSiteHom Y Z)
 end AlgebraicGeometry.RingedToposSiteHom
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
 
 /-- **`a_X^* ≅ ε_X^* ∘ π_X^*`**: the comparison of pullbacks along the factorization
@@ -128,12 +131,12 @@ theorem isIso_bigEtalePullbackToPushforwardPullback
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] :
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso (bigEtalePullbackToPushforwardPullback T E h X F) ∧
-      Functor.rightAcyclic.{u + 2, u + 2}
+      CategoryTheory.Functor.rightAcyclic.{u + 2, u + 2}
         (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F) := by
-  have : ((toEtaleSpaceModules T E h X).obj F).IsQuasicoherentOnSite := by
+  have : (SheafOfModules.IsQuasicoherentOnSite ((toEtaleSpaceModules T E h X).obj F)) := by
     cases E
     cases h
     exact hF
@@ -141,3 +144,4 @@ theorem isIso_bigEtalePullbackToPushforwardPullback
   exact ⟨inferInstanceAs (IsIso (_ ≫ _)), rightAcyclic_fppfToBigEtale_pushforward_pullback E h F⟩
 
 end AlgebraicGeometry.BigFppfSpaceSite
+end Stacks

@@ -46,11 +46,13 @@ proof of [Stacks, Tag 0FUM] uses (its facts (6)(d) and (6)(e)).
 * [Stacks Project, Tag 0FUM](https://stacks.math.columbia.edu/tag/0FUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {B : Type*} [CommRing B] {E : Type*} [AddCommGroup E] [Module B E]
   {H : Type*} [AddCommGroup H] [Module B H]
@@ -135,8 +137,8 @@ variable {G : Type*} [AddCommGroup G] [Module B G]
 /-- The second projection `⋀ᵐ (E × G) ⟶ ⋀ᵐ G` is a left inverse of `⋀ᵐ` of the second
 inclusion `G ⟶ E × G`. -/
 theorem sndPower_map_inr (m : ℕ) (b : ⋀[B]^m G) :
-    sndPower B E G m (map m (LinearMap.inr B E G) b) = b := by
-  rw [← LinearMap.comp_apply, ← map_comp, LinearMap.snd_comp_inr, map_id, LinearMap.id_apply]
+    sndPower B E G m (exteriorPower.map m (LinearMap.inr B E G) b) = b := by
+  rw [← LinearMap.comp_apply, ← exteriorPower.map_comp, LinearMap.snd_comp_inr, exteriorPower.map_id, LinearMap.id_apply]
 
 /-- The second projection `⋀ᵐ (E × G) ⟶ ⋀ᵐ G` is surjective. -/
 theorem sndPower_surjective (m : ℕ) : Function.Surjective (sndPower B E G m) :=
@@ -190,12 +192,12 @@ variable {H' : Type*} [AddCommGroup H'] [Module B H'] (ι' : E →ₗ[B] H') (e 
 
 /-- `⋀ⁿ e` for a linear isomorphism `e`, as a linear isomorphism. -/
 noncomputable def powerEquiv (e : H ≃ₗ[B] H') (n : ℕ) : ⋀[B]^n H ≃ₗ[B] ⋀[B]^n H' :=
-  LinearEquiv.ofLinearMap (map n e.toLinearMap) (map n e.symm.toLinearMap)
-    (by rw [← map_comp]; simp [map_id]) (by rw [← map_comp]; simp [map_id])
+  LinearEquiv.ofLinearMap (exteriorPower.map n e.toLinearMap) (exteriorPower.map n e.symm.toLinearMap)
+    (by rw [← exteriorPower.map_comp]; simp [exteriorPower.map_id]) (by rw [← exteriorPower.map_comp]; simp [exteriorPower.map_id])
 
 /-- `powerEquiv e n` acts as `⋀ⁿ e`. -/
 @[simp]
-theorem powerEquiv_apply (n : ℕ) (y : ⋀[B]^n H) : powerEquiv e n y = map n e.toLinearMap y :=
+theorem powerEquiv_apply (n : ℕ) (y : ⋀[B]^n H) : powerEquiv e n y = exteriorPower.map n e.toLinearMap y :=
   rfl
 
 include he in
@@ -217,7 +219,7 @@ noncomputable def stepEquiv (k n : ℕ) : wedgeStep ι k n ≃ₗ[B] wedgeStep �
 /-- `stepEquiv` acts as `⋀ⁿ e` on the underlying elements of `⋀ⁿ H`. -/
 @[simp]
 theorem coe_stepEquiv_apply (k n : ℕ) (z : wedgeStep ι k n) :
-    (stepEquiv ι ι' e he k n z : ⋀[B]^n H') = map n e.toLinearMap z :=
+    (stepEquiv ι ι' e he k n z : ⋀[B]^n H') = exteriorPower.map n e.toLinearMap z :=
   rfl
 
 /-- `stepEquiv` carries `F^{k+1}`, viewed inside `F^k`, for `ι` onto the same submodule for
@@ -271,6 +273,7 @@ end Transport
 end exteriorPower
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R A B : Type*) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
   [Algebra R B] [IsScalarTower R A B] [Algebra.FormallySmooth A B]
@@ -282,20 +285,20 @@ noncomputable def towerRetraction : Ω[B⁄R] →ₗ[B] B ⊗[A] Ω[A⁄R] :=
 
 /-- `towerRetraction` is a left inverse of `B ⊗_A Ω_{A/R} ⟶ Ω_{B/R}`. -/
 theorem towerRetraction_comp_mapBaseChange :
-    towerRetraction R A B ∘ₗ mapBaseChange R A B = LinearMap.id :=
+    towerRetraction R A B ∘ₗ KaehlerDifferential.mapBaseChange R A B = LinearMap.id :=
   Classical.choose_spec (exists_retraction_mapBaseChange R A B)
 
 /-- `towerRetraction` sends the image of `y ∈ B ⊗_A Ω_{A/R}` in `Ω_{B/R}` back to `y`. -/
 theorem towerRetraction_mapBaseChange (y : B ⊗[A] Ω[A⁄R]) :
-    towerRetraction R A B (mapBaseChange R A B y) = y :=
+    towerRetraction R A B (KaehlerDifferential.mapBaseChange R A B y) = y :=
   LinearMap.congr_fun (towerRetraction_comp_mapBaseChange R A B) y
 
 /-- **The splitting `Ω_{B/R} ≅ (B ⊗_A Ω_{A/R}) × Ω_{B/A}`** of the sequence of a tower with
 `A → B` formally smooth: a retraction of the first map and the second map. -/
 @[ega "0 20.7.2" "special case"]
 noncomputable def towerSplitEquiv : Ω[B⁄R] ≃ₗ[B] (B ⊗[A] Ω[A⁄R]) × Ω[B⁄A] :=
-  LinearEquiv.ofBijective ((towerRetraction R A B).prod (map R A B B)) <| by
-    have hex := exact_mapBaseChange_map R A B
+  LinearEquiv.ofBijective ((towerRetraction R A B).prod (KaehlerDifferential.map R A B B)) <| by
+    have hex := KaehlerDifferential.exact_mapBaseChange_map R A B
     constructor
     · refine (injective_iff_map_eq_zero _).2 fun x hx => ?_
       have h1 : towerRetraction R A B x = 0 := congrArg Prod.fst hx
@@ -303,51 +306,51 @@ noncomputable def towerSplitEquiv : Ω[B⁄R] ≃ₗ[B] (B ⊗[A] Ω[A⁄R]) × 
       rw [towerRetraction_mapBaseChange] at h1
       rw [h1, map_zero]
     · rintro ⟨u, v⟩
-      obtain ⟨x₀, hx₀⟩ := map_surjective R A B v
-      refine ⟨x₀ + mapBaseChange R A B (u - towerRetraction R A B x₀), Prod.ext ?_ ?_⟩
+      obtain ⟨x₀, hx₀⟩ := KaehlerDifferential.map_surjective R A B v
+      refine ⟨x₀ + KaehlerDifferential.mapBaseChange R A B (u - towerRetraction R A B x₀), Prod.ext ?_ ?_⟩
       · simp [towerRetraction_mapBaseChange]
       · simp [hx₀, hex.apply_apply_eq_zero]
 
 /-- Under `towerSplitEquiv`, the map `B ⊗_A Ω_{A/R} ⟶ Ω_{B/R}` becomes the first inclusion. -/
 theorem towerSplitEquiv_comp_mapBaseChange :
-    (towerSplitEquiv R A B).toLinearMap ∘ₗ mapBaseChange R A B = LinearMap.inl B _ _ :=
+    (towerSplitEquiv R A B).toLinearMap ∘ₗ KaehlerDifferential.mapBaseChange R A B = LinearMap.inl B _ _ :=
   LinearMap.ext fun y => Prod.ext (towerRetraction_mapBaseChange R A B y)
-    ((exact_mapBaseChange_map R A B).apply_apply_eq_zero y)
+    ((KaehlerDifferential.exact_mapBaseChange_map R A B).apply_apply_eq_zero y)
 
 /-- Under `towerSplitEquiv`, the map `Ω_{B/R} ⟶ Ω_{B/A}` becomes the second projection. -/
 theorem snd_comp_towerSplitEquiv :
-    LinearMap.snd B _ _ ∘ₗ (towerSplitEquiv R A B).toLinearMap = map R A B B :=
+    LinearMap.snd B _ _ ∘ₗ (towerSplitEquiv R A B).toLinearMap = KaehlerDifferential.map R A B B :=
   rfl
 
 /-- **The kernel of `⋀ⁿ Ω_{B/R} ⟶ ⋀ⁿ Ω_{B/A}` is the first step of the filtration by the forms
 pulled back from `A`**, for `A → B` formally smooth. -/
 theorem ker_map_exteriorPower_eq_wedgeStep_one (n : ℕ) :
-    LinearMap.ker (exteriorPower.map n (map R A B B)) =
-      exteriorPower.wedgeStep (mapBaseChange R A B) 1 n := by
+    LinearMap.ker (exteriorPower.map n (KaehlerDifferential.map R A B B)) =
+      exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) 1 n := by
   rw [← snd_comp_towerSplitEquiv, exteriorPower.map_comp, LinearMap.ker_comp,
     exteriorPower.ker_sndPower,
     exteriorPower.wedgeStep_comap_map_of_comp_eq _ _ _ (towerSplitEquiv_comp_mapBaseChange R A B)]
 
 /-- **`⋀ⁿ Ω_{B/R} / F^1 ≅ ⋀ⁿ Ω_{B/A}`** for `A → B` formally smooth. -/
 noncomputable def wedgeZeroGradedEquiv (n : ℕ) :
-    exteriorPower.wedgeZeroGraded (mapBaseChange R A B) n ≃ₗ[B] ⋀[B]^n Ω[B⁄A] :=
+    exteriorPower.wedgeZeroGraded (KaehlerDifferential.mapBaseChange R A B) n ≃ₗ[B] ⋀[B]^n Ω[B⁄A] :=
   (Submodule.quotEquivOfEq _ _ (ker_map_exteriorPower_eq_wedgeStep_one R A B n).symm).trans
-    ((exteriorPower.map n (map R A B B)).quotKerEquivOfSurjective
-      (exteriorPower.map_surjective (map_surjective R A B)))
+    ((exteriorPower.map n (KaehlerDifferential.map R A B B)).quotKerEquivOfSurjective
+      (exteriorPower.map_surjective (KaehlerDifferential.map_surjective R A B)))
 
 /-- `wedgeZeroGradedEquiv` sends the class of `y` to its image under
 `⋀ⁿ Ω_{B/R} ⟶ ⋀ⁿ Ω_{B/A}`. -/
 @[simp]
 theorem wedgeZeroGradedEquiv_mk (n : ℕ) (y : ⋀[B]^n Ω[B⁄R]) :
-    wedgeZeroGradedEquiv R A B n (Submodule.Quotient.mk y) = exteriorPower.map n (map R A B B) y :=
+    wedgeZeroGradedEquiv R A B n (Submodule.Quotient.mk y) = exteriorPower.map n (KaehlerDifferential.map R A B B) y :=
   rfl
 
 /-- **The graded pieces of the filtration of `⋀^• Ω_{B/R}` by the forms pulled back from `A`**:
 for `A → B` formally smooth and `k + m = n`, left multiplication induces an isomorphism
 `⋀ᵏ(B ⊗_A Ω_{A/R}) ⊗_B (⋀ᵐ Ω_{B/R} / F^1) ≅ F^k ⋀ⁿ Ω_{B/R} / F^{k+1}`. -/
 theorem gradedLeftMul_bijective {k m n : ℕ} (h : k + m = n) :
-    Function.Bijective (exteriorPower.gradedLeftMul (mapBaseChange R A B) h) :=
-  exteriorPower.gradedLeftMul_bijective_of_equiv (mapBaseChange R A B)
+    Function.Bijective (exteriorPower.gradedLeftMul (KaehlerDifferential.mapBaseChange R A B) h) :=
+  exteriorPower.gradedLeftMul_bijective_of_equiv (KaehlerDifferential.mapBaseChange R A B)
     (LinearMap.inl B (B ⊗[A] Ω[A⁄R]) Ω[B⁄A]) (towerSplitEquiv R A B)
     (towerSplitEquiv_comp_mapBaseChange R A B) h
     (exteriorPower.gradedLeftMul_inl_bijective (B := B) (E := B ⊗[A] Ω[A⁄R]) (G := Ω[B⁄A]) h)
@@ -355,3 +358,4 @@ theorem gradedLeftMul_bijective {k m n : ℕ} (h : k + m = n) :
 end KaehlerDifferential
 
 end
+end Stacks

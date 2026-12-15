@@ -45,9 +45,10 @@ implications from clause (1) to clause (2) of Stacks 09YB and of Stacks 09YC.
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -357,3 +358,4 @@ theorem exists_finiteSurjectiveSchemeCover_refining_of_clause_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

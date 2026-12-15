@@ -91,9 +91,10 @@ affine opens of the base; see `ph_isCoverPreserving`.
 
 * [Stacks Project, Tag 0DFV](https://stacks.math.columbia.edu/tag/0DFV)
 -/
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -270,7 +271,7 @@ private theorem exists_siteCover_refining_sieve
       change Q ((G i).f j ≫ E.f i)
       exact hGle i _ _ ⟨j⟩
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- A chosen fppf covering of the underlying scheme of an object of the big fppf site of `S`
 becomes an fppf covering of algebraic spaces over `S` under the Yoneda embedding. -/
@@ -320,7 +321,7 @@ private theorem generate_mem_toGrothendieck_of_representative
   obtain ⟨E', hE', hX, hcomb⟩ := hrep ⟨X, E⟩ hE
   cases hX
   apply Precoverage.generate_mem_toGrothendieck
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
   exact hP E'.2 hE'
 
 /-- An fppf covering family of algebraic spaces generates a covering sieve of a big fppf
@@ -627,7 +628,7 @@ private theorem etale_scheme_cover_mem
     exact ⟨Esite, rfl, hV⟩
   have heq : Ebase.presieve₀ = V.presieve₀ := by
     rw [← PreZeroHypercover.presieve₀_shrink Ebase]
-    exact PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc
+    exact CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc
   have hs : Sieve.generate Esite.presieve₀ = Sieve.generate E.presieve₀ := by
     apply (Sieve.overEquiv Y).injective
     rw [Sieve.overEquiv_generate, Sieve.overEquiv_generate,
@@ -1034,7 +1035,7 @@ private theorem yoneda_standardPHCovering_isPHCovering
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback ((D.map toSch).f j) (toSch.map g))
       (hD.locallyOfFiniteType j)
-  have hsmall (j : D.I₀) : B.Contains (pullback ((D.map toSch).f j) (toSch.map g)) := by
+  have hsmall (j : D.I₀) : B.Contains (Limits.pullback ((D.map toSch).f j) (toSch.map g)) := by
     have : IsAffine ((D.map toSch).X j) := hD.isAffine j
     have := hlft j
     exact (Scheme.size_le_of_locallyOfFiniteType
@@ -1203,7 +1204,7 @@ private theorem specialCocontinuous_of_full_coverDense
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     [F.IsCocontinuous J K] [F.IsCoverDense K] [F.Full] [F.Faithful]
     (h : CoverPreserving J K F) : IsSpecialCocontinuous J K F :=
-  ⟨inferInstance, Functor.isDenseSubsite_of_isCocontinuous F J K h
+  ⟨inferInstance, CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous F J K h
     (fun _ _ f g heq => by obtain rfl := F.map_injective heq; simp)
     (fun _ _ f => by
       obtain ⟨g, rfl⟩ := F.map_surjective f
@@ -1309,3 +1310,4 @@ public noncomputable def phSchemeToSpaceSheafEquiv {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

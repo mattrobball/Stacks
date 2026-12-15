@@ -35,9 +35,10 @@ regular local ring `depth(A) = dim(A)`, so the two inequalities meet and `-m = d
 * [Stacks Project, Tag 0G02](https://stacks.math.columbia.edu/tag/0G02)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -65,7 +66,7 @@ private theorem id_single_self_ne_zero (A : Type u) [CommRing A] [Nontrivial A] 
 degree `-n`, is nontrivial: the isomorphism undoing the shift is a nonzero element of it. -/
 public theorem nontrivial_ext_single_self_shift (A : Type u) [CommRing A] [Nontrivial A]
     (n : ℤ) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A))
       (((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A))⟦n⟧)
       (-n)) := by
@@ -96,13 +97,13 @@ public theorem exists_ringKrullDim_eq_and_isNormalizedDualizingComplex_single_se
   have hsupp : Module.supportDim A A = ((delta : ℕ) : WithBot ℕ∞) := by
     rw [Module.supportDim_self_eq_ringKrullDim, hkrull]
     rfl
-  have hnt : Nontrivial (DerivedCategory.Ext S (S⟦-m⟧) m) := by
+  have hnt : Nontrivial (CategoryTheory.DerivedCategory.Ext S (S⟦-m⟧) m) := by
     simpa using nontrivial_ext_single_self_shift A (-m)
   have hIcc := ext_degree_mem_Icc_of_nontrivial.{u, 0} (A := A) (M := A) (S⟦-m⟧) hm delta hsupp
     m hnt
   have hupper : m ≤ 0 := hIcc.2
   have hlower : -(delta : ℤ) ≤ m := hIcc.1
-  have hmem : Nontrivial (DerivedCategory.Ext S (S⟦-m⟧) (-(((-m).toNat : ℕ) : ℤ))) := by
+  have hmem : Nontrivial (CategoryTheory.DerivedCategory.Ext S (S⟦-m⟧) (-(((-m).toNat : ℕ) : ℤ))) := by
     rwa [show -(((-m).toNat : ℕ) : ℤ) = m by omega]
   have hd : ((delta : ℕ) : ℤ) = -m := by
     have := hleast.2 hmem
@@ -112,3 +113,4 @@ public theorem exists_ringKrullDim_eq_and_isNormalizedDualizingComplex_single_se
 end Dualizing
 
 end
+end Stacks

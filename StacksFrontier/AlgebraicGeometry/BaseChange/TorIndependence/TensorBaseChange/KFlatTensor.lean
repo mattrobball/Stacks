@@ -21,8 +21,9 @@ every point and in every degree, the map of Stacks 0DJ7 at the base-change compa
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 open RingTheory.TorIndependence
 
 universe u
@@ -30,12 +31,13 @@ universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper Stacks.Cohomology.DerivedPullbackTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- If two maps `φ₁ = φ₂ : L(g')^*K ⟶ K'` are equal and the base-change cohomology map of `φ₂`
 at `x'` in degree `n` is an isomorphism, then so is that of `φ₁`. -/
@@ -139,3 +141,4 @@ theorem isIso_baseChangeCohomologyMap_tensor_of_kFlat (hpb : IsPullback g' f' f 
       _ x' n).2 key)
 
 end AlgebraicGeometry
+end Stacks

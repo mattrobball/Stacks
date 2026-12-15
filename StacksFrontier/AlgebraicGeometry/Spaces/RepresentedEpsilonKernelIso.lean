@@ -60,43 +60,43 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- **Local injectivity of the model over the chart of an affine Zariski square.** -/
-theorem isLocallyInjective_representedEpsilonKernelModel_over
-    {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    {W : ((BigFppfOver.toScheme B S hS).obj V).Opens}
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) (hZ : IsAffineOpen Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyInjective_representedEpsilonKernelModel_over
+    {Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens}
+    {W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens}
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) (hZ : IsAffineOpen Z)
     (hW : IsAffineOpen W) :
-    Presheaf.IsLocallyInjective ((SmallEtale.topology B S hS
-        (representedAlgebraicSpace B S hS U).obj).over
-          (representedEpsilonChartDiagram B S hS φ hZW).U)
-      (Functor.whiskerLeft (Over.forget (representedEpsilonChartDiagram B S hS φ hZW).U).op
-        ((PresheafOfModules.toPresheaf _).map (representedEpsilonKernelModel B S hS φ))) := by
+    Presheaf.IsLocallyInjective ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+        (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U).obj).over
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+      (Functor.whiskerLeft (Over.forget (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U).op
+        ((PresheafOfModules.toPresheaf _).map (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ))) := by
   refine Stacks.PresheafOfModules.isLocallyInjective_whiskerLeft_over_of_forall_eq_zero
-    (C := SmallEtale B S hS (representedAlgebraicSpace B S hS U).obj)
-    (representedEpsilonKernelModel B S hS φ) _ fun V' w hw => ?_
+    (C := Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U).obj)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ) _ fun V' w hw => ?_
   with_reducible exact
-    exists_covering_representedEpsilonKernelPullbackModel_map_eq_zero B S hS φ hZW hZ hW V' w hw
+    Stacks.AlgebraicGeometry.Space.exists_covering_representedEpsilonKernelPullbackModel_map_eq_zero B S hS φ hZW hZ hW V' w hw
 
 /-- **Local injectivity of the model of the adjunct of `κ_{-1}`.** -/
-theorem representedEpsilonKernelModel_isLocallyInjective :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_isLocallyInjective :
     PresheafOfModules.IsLocallyInjective
-      (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
-      (representedEpsilonKernelModel B S hS φ) :=
-  Presheaf.isLocallyInjective_of_coversTop _ _
-    (coversTop_representedEpsilonFunctor_affineSquare B S hS φ) fun ⟨⟨_, _⟩, hZ, hW, hZW⟩ =>
-      isLocallyInjective_representedEpsilonKernelModel_over B S hS φ hZW hZ hW
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).J
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ) :=
+  Stacks.CategoryTheory.Presheaf.isLocallyInjective_of_coversTop _ _
+    (Stacks.AlgebraicGeometry.Space.coversTop_representedEpsilonFunctor_affineSquare B S hS φ) fun ⟨⟨_, _⟩, hZ, hW, hZW⟩ =>
+      Stacks.AlgebraicGeometry.Space.isLocallyInjective_representedEpsilonKernelModel_over B S hS φ hZW hZ hW
 
 /-- **The adjunct `ε^*𝒦₀ ⟶ 𝒦` of `κ_{-1}` is an isomorphism**: the model of the adjunct is
 locally injective and locally surjective. -/
-theorem isIso_representedEpsilonKernelHom_adjunct :
-    IsIso (((representedEpsilonModuleAdjunction B S hS U).homEquiv _ _).symm
-      (representedEpsilonKernelHom B S hS φ)) :=
-  isIso_representedEpsilonModuleAdjunction_homEquiv_symm B S hS U _
-    (representedEpsilonKernelModel_isLocallyInjective B S hS φ)
-    (representedEpsilonKernelModel_isLocallySurjective B S hS φ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedEpsilonKernelHom_adjunct :
+    IsIso (((Stacks.AlgebraicGeometry.Space.representedEpsilonModuleAdjunction B S hS U).homEquiv _ _).symm
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelHom B S hS φ)) :=
+  Stacks.AlgebraicGeometry.Space.isIso_representedEpsilonModuleAdjunction_homEquiv_symm B S hS U _
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_isLocallyInjective B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_isLocallySurjective B S hS φ)
 
 end AlgebraicGeometry.Space
 

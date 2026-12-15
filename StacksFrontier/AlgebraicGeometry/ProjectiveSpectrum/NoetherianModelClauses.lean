@@ -54,7 +54,7 @@ variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 /-- The projective spectrum of a Noetherian graded algebra is locally Noetherian. -/
 public theorem isLocallyNoetherian_proj [IsNoetherianRing A] :
     IsLocallyNoetherian (AlgebraicGeometry.Proj 𝒜) := by
-  have : IsNoetherian (AlgebraicGeometry.Proj 𝒜) := isNoetherian_proj 𝒜
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Proj 𝒜) := isNoetherian_proj 𝒜
   infer_instance
 
 /-- The structural morphism `Proj 𝒜 ⟶ Spec R` of a Noetherian graded algebra is

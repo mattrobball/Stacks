@@ -101,7 +101,7 @@ with finitely many irreducible components and `φ : Y ⟶ ℙⁿ_ℤ` there are 
 sections `s₀, …, sₙ ∈ Γ(Y, U)` spanning the unit ideal with `U.ι ≫ φ` the morphism attached to
 them. -/
 theorem C1573.exists_dense_eq_toProjectiveSpaceAtUniverse {Y : Scheme.{u}}
-    [Finite (irreducibleComponents Y)] (φ : Y ⟶ projectiveSpaceAtUniverse.{u} n) :
+    [Finite (irreducibleComponents Y)] (φ : Y ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     ∃ (U : Y.Opens) (s : Fin (n + 1) → Γ(Y, U))
       (hs : Ideal.span (Set.range fun l => U.topIso.inv (s l)) = ⊤),
       Dense (U : Set Y) ∧

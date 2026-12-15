@@ -64,11 +64,12 @@ in `bijective_trace`. Nothing beyond it is assumed.
 * [Stacks Project, Tag 0B4R](https://stacks.math.columbia.edu/tag/0B4R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -76,6 +77,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -85,20 +87,20 @@ variable (S : RationalSingularitySituation.{u})
 affine comparison `~ ⊣ Γ` of [Stacks, Tag 01I8] composed with the pullback–pushforward
 adjunction for sheaves of modules. -/
 public def globalSectionsAdjunction :
-    tilde.functor (CommRingCat.of S.A) ⋙ Scheme.Modules.pullback S.f ⊣
-      Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor :=
-  tilde.adjunction.comp (Scheme.Modules.pullbackPushforwardAdjunction S.f)
+    AlgebraicGeometry.tilde.functor (CommRingCat.of S.A) ⋙ AlgebraicGeometry.Scheme.Modules.pullback S.f ⊣
+      AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor :=
+  AlgebraicGeometry.tilde.adjunction.comp (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction S.f)
 
 /-- **The right adjoint of `globalSectionsAdjunction` is `H⁰(X, -)`.** The global sections of
 the pushforward over `Spec(A)` are the global sections upstairs, and the `A`-module structure
 through `Γ(Spec A, 𝒪) ≅ A` is the one through `f`. -/
 public def globalSectionsModuleIso (F : S.X.Modules) :
-    (Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).obj F ≅ S.globalSectionsModule F :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).obj F ≅ S.globalSectionsModule F :=
   Iso.refl _
 
 /-! ### The canonical map -/
 
-variable [IsLocallyNoetherian S.X]
+variable [AlgebraicGeometry.IsLocallyNoetherian S.X]
 
 /-- **[Stacks, Tag 0BBU] as an isomorphism.** The trace `H⁰(X, ω_X) ⟶ ω_A` is bijective, hence
 invertible in the category of `A`-modules. -/
@@ -118,7 +120,7 @@ The source introduces this map immediately after the trace isomorphism, as "the 
 public def dualizingPullbackMap (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) (ωX : S.X.Modules)
     (hωX : Stacks.Duality.IsDualizingModule ωX) (D : S.DualizingTraceSequence ωA ωX) :
-    (Scheme.Modules.pullback S.f).obj (tilde ωA) ⟶ ωX :=
+    (AlgebraicGeometry.Scheme.Modules.pullback S.f).obj (AlgebraicGeometry.tilde ωA) ⟶ ωX :=
   (S.globalSectionsAdjunction.homEquiv ωA ωX).symm
     ((S.traceIso ωA hωA ωX hωX D).inv ≫ (S.globalSectionsModuleIso ωX).inv)
 
@@ -126,7 +128,7 @@ public def dualizingPullbackMap (ωA : ModuleCat.{u} S.A)
 public def traceInvHom (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) (ωX : S.X.Modules)
     (hωX : Stacks.Duality.IsDualizingModule ωX) (D : S.DualizingTraceSequence ωA ωX) :
-    ωA ⟶ (Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).obj ωX :=
+    ωA ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).obj ωX :=
   (S.traceIso ωA hωA ωX hωX D).inv ≫ (S.globalSectionsModuleIso ωX).inv
 
 variable (ωA : ModuleCat.{u} S.A)
@@ -147,7 +149,7 @@ public theorem dualizingPullbackMap_eq_homEquiv_symm :
 the counit at `ω_X` precomposed with the image of the inverse trace. -/
 public theorem dualizingPullbackMap_eq :
     S.dualizingPullbackMap ωA hωA ωX hωX D =
-      (tilde.functor (CommRingCat.of S.A) ⋙ Scheme.Modules.pullback S.f).map
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of S.A) ⋙ AlgebraicGeometry.Scheme.Modules.pullback S.f).map
           (S.traceInvHom ωA hωA ωX hωX D) ≫
         S.globalSectionsAdjunction.counit.app ωX :=
   S.globalSectionsAdjunction.homEquiv_counit ωA ωX _
@@ -158,7 +160,7 @@ isomorphism. -/
 public theorem epi_dualizingPullbackMap_of_epi_counit
     (h : Epi (S.globalSectionsAdjunction.counit.app ωX)) :
     Epi (S.dualizingPullbackMap ωA hωA ωX hωX D) := by
-  have h₁ : Epi ((tilde.functor (CommRingCat.of S.A) ⋙ Scheme.Modules.pullback S.f).map
+  have h₁ : Epi ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A) ⋙ AlgebraicGeometry.Scheme.Modules.pullback S.f).map
       (S.traceInvHom ωA hωA ωX hωX D)) := inferInstance
   rw [S.dualizingPullbackMap_eq ωA hωA ωX hωX D]
   exact @epi_comp _ _ _ _ _ _ h₁ _ h
@@ -168,9 +170,9 @@ preceded by the trace, splits `H⁰(X, f^*ω_A) ⟶ H⁰(X, ω_X)`: the adjunct 
 the unit is the map itself, and here that map is the invertible inverse trace. -/
 public theorem globalSections_dualizingPullbackMap_split :
     (inv (S.traceInvHom ωA hωA ωX hωX D) ≫ S.globalSectionsAdjunction.unit.app ωA) ≫
-        (Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).map
           (S.dualizingPullbackMap ωA hωA ωX hωX D) =
-      𝟙 ((Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).obj ωX) := by
+      𝟙 ((AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).obj ωX) := by
   rw [Category.assoc, S.dualizingPullbackMap_eq_homEquiv_symm ωA hωA ωX hωX D,
     ← Adjunction.homEquiv_unit, Equiv.apply_symm_apply, IsIso.inv_hom_id]
 
@@ -186,3 +188,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

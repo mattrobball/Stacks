@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.Henselian
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Henselian.Pair.Operations
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -51,7 +52,7 @@ explicitly.
 -/
 
 open CategoryTheory CategoryTheory.Limits Polynomial
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -1096,7 +1097,7 @@ theorem exists_greatest_henselianPair (A : Type u) [CommRing A] :
     le_sup_right := fun I J => (le_sup_right : J.val ≤ I.val ⊔ J.val)
     sup_le := fun I J K hI hJ => (sup_le hI hJ : I.val ⊔ J.val ≤ K.val) }
   let : Nonempty (HenselianIdeal A) := ⟨⟨⊥, henselianPair_bot A⟩⟩
-  let : IsConnected (HenselianIdeal A) := IsFiltered.isConnected _
+  let : CategoryTheory.IsConnected (HenselianIdeal A) := IsFiltered.isConnected _
   let F : HenselianIdeal A ⥤ CommRingCat.{u} :=
     (Functor.const (HenselianIdeal A)).obj (CommRingCat.of A)
   have hc : IsColimit (constCocone (HenselianIdeal A) (CommRingCat.of A)) :=
@@ -1118,3 +1119,4 @@ theorem exists_greatest_henselianPair (A : Type u) [CommRing A] :
 end
 
 end
+end Stacks

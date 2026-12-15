@@ -29,13 +29,15 @@ taken in `ℙⁿ_Y` are proper over `Y`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `ℙⁿ_X = X × ℙⁿ_S` is isomorphic to the product of the presheaf represented by the object
 `ℙⁿ_S` of the site with `X`, the factors swapped. -/
@@ -88,3 +90,4 @@ theorem exists_isOpenImmersion_affineSpaceOver_isProper
     affineSpaceOverToProjectiveSpaceOver_fst B S hS X n⟩
 
 end AlgebraicGeometry.Space
+end Stacks

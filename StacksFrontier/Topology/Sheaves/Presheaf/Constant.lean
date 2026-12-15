@@ -47,6 +47,7 @@ one of its restriction maps with the identity.
 
 @[expose] public section
 
+namespace Stacks
 /-- The constant presheaf on a topological space `X` with value the set `A`: the constant
 functor `(Opens X)ᵒᵖ ⥤ Type` at `A`. -/
 @[stacks 006F,
@@ -67,3 +68,4 @@ theorem constantPresheaf_map (X : TopCat) (A : Type)
     (U V : (TopologicalSpace.Opens X)ᵒᵖ) (f : U ⟶ V) :
     (constantPresheaf X A).map f = CategoryTheory.CategoryStruct.id _ := rfl
 
+end Stacks

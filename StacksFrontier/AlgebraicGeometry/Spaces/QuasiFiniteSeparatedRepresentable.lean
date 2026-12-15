@@ -70,28 +70,30 @@ of that subspace with the given set.
 * [Stacks Project, Tag 0418](https://stacks.math.columbia.edu/tag/0418)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
-private instance hasPullbacks_presheaf_qfSepRep (B : BigFppfSite.{u}) (S : Scheme.{u})
+private instance hasPullbacks_presheaf_qfSepRep (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_qfSepRep
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- The map on points of a composite of morphisms of presheaves, applied to a point. -/
 private theorem pointsMap_comp_apply_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (α : F ⟶ G) (β : G ⟶ H)
     (x : points B S hS F) :
     pointsMap B S hS F (α ≫ β) x = pointsMap B S hS G β (pointsMap B S hS F α x) :=
@@ -100,16 +102,16 @@ private theorem pointsMap_comp_apply_eq
 /-- The inverse image along the forgetful functor of a base-change-stable property of
 morphisms of schemes is stable under base change. -/
 local instance property_inverseImage_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange where
   of_isPullback hp hf := P.of_isPullback (hp.map (BigFppfOver.toScheme B S hS)) hf
 
 /-- A morphism of the big fppf site over `S` satisfying a base-change-stable property of
 schemes satisfies it after every represented base change. -/
 private theorem presheaf_yoneda_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     {U V : BigFppfOver B S hS} (i : U ⟶ V) (hi : P ((BigFppfOver.toScheme B S hS).map i)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i) :=
   let _ := property_inverseImage_baseChange B S hS P
@@ -118,7 +120,7 @@ private theorem presheaf_yoneda_map
 /-- An open immersion of the big fppf site over `S` is an open immersion of algebraic
 spaces. -/
 private theorem openImmersion_yoneda_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS} (i : U ⟶ V)
     (hi : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i)) :
     IsOpenImmersion B S hS (yoneda.map i) :=
@@ -127,18 +129,18 @@ private theorem openImmersion_yoneda_map
 /-- Every point of a representable algebraic space over `S` is hit by an affine open of the
 representing object. -/
 private theorem exists_affine_open_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) (x : points B S hS (yoneda.obj U)) :
     ∃ (A : BigFppfOver B S hS) (i : A ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
       ∃ a : points B S hS (yoneda.obj A),
         pointsMap B S hS (yoneda.obj A) (yoneda.map i) a = x := by
   classical
   induction x using Quot.inductionOn with | h x =>
   let P := BigFppfOver.toScheme B S hS
-  let p : Spec (.of x.carrier) ⟶ P.obj U := P.map x.value
-  obtain ⟨O, hO, hxO, _⟩ := exists_isAffineOpen_mem_and_subset
+  let p : AlgebraicGeometry.Spec (.of x.carrier) ⟶ P.obj U := P.map x.value
+  obtain ⟨O, hO, hxO, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := P.obj U) (x := p (IsLocalRing.closedPoint x.carrier)) (U := ⊤) trivial
   let A₀ : B.Schemes := ⟨O.toScheme, (Scheme.size_coe_opens_le _ O).trans_lt U.left.property⟩
   let i₀ : A₀ ⟶ U.left := ObjectProperty.homMk O.ι
@@ -146,7 +148,7 @@ private theorem exists_affine_open_chart
   let i : A ⟶ U := Over.homMk i₀
   have hr : Set.range p ⊆ Set.range O.ι := by
     rintro _ ⟨z, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     have hz : z = IsLocalRing.closedPoint x.carrier := Subsingleton.elim _ _
     change p z ∈ O
     rw [hz]
@@ -174,13 +176,13 @@ private theorem exists_affine_open_chart
 /-- Every point of an algebraic space over `S` is hit by an étale chart with affine
 underlying scheme. -/
 private theorem exists_affine_etale_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X) :
     ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       ∃ p : points B S hS (yoneda.obj A),
         pointsMap B S hS (yoneda.obj A) a p = x := by
@@ -190,10 +192,10 @@ private theorem exists_affine_etale_chart
   obtain ⟨A, i, hA, hi, p, hp⟩ := exists_affine_open_chart B S hS U u
   have hiEt := presheaf_yoneda_map B S hS (@_root_.AlgebraicGeometry.Etale.{u}) i inferInstance
   let Q := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : MorphismProperty.IsStableUnderComposition
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   let _ : Q.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   let _ : Q.presheaf.IsStableUnderComposition :=
@@ -203,7 +205,7 @@ private theorem exists_affine_etale_chart
 
 /-- A finite morphism of algebraic spaces over `S` is quasi-affine. -/
 private theorem isQuasiAffineHom_of_isFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsFinite B S hS f) : IsQuasiAffineHom B S hS f := by
   intro Z g
@@ -213,13 +215,13 @@ private theorem isQuasiAffineHom_of_isFinite
 /-- A base change of an open immersion of presheaves on the big fppf site of `S` is an open
 immersion. -/
 private theorem isOpenImmersion_of_isPullback_presheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X A Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {i : W ⟶ X} {p : W ⟶ A} {f : X ⟶ Y} {g : A ⟶ Y}
     (hp : IsPullback i p f g) (hf : IsOpenImmersion B S hS f) :
     IsOpenImmersion B S hS p := by
   let Q := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : Q.presheaf.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange Q
   exact MorphismProperty.of_isPullback hp hf
@@ -228,12 +230,12 @@ private theorem isOpenImmersion_of_isPullback_presheaf
 spaces over `S` there is an étale neighbourhood of the target with a clopen part of the base
 change which is finite over it. -/
 private theorem exists_etale_finite_neighborhood
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyQuasiFinite B S hS f) (hs : IsSeparated B S hS f)
     (x : points B S hS X) :
-    ∃ (U : AlgebraicSpaces B S hS) (g : U.obj ⟶ Y) (V : Subfunctor (pullback g f)),
+    ∃ (U : AlgebraicSpaces B S hS) (g : U.obj ⟶ Y) (V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧ IsOpenSubspace B S hS V ∧
       IsFinite B S hS (V.ι ≫ pullback.fst g f) ∧
       ∃ v : points B S hS V.toFunctor,
@@ -250,17 +252,17 @@ private theorem exists_etale_finite_neighborhood
 spaces over `S` there is an affine étale chart of the target and an affine open of the base
 change along it which is finite over the chart. -/
 private theorem exists_finite_affine_open_after_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyQuasiFinite B S hS f) (hs : IsSeparated B S hS f)
     (x : points B S hS X) :
     ∃ (A C : BigFppfOver B S hS) (a : yoneda.obj A ⟶ Y) (p : C ⟶ A)
-      (j : yoneda.obj C ⟶ pullback a f),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj C) ∧
+      (j : yoneda.obj C ⟶ Limits.pullback a f),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C) ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       IsOpenImmersion B S hS j ∧
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p) ∧
@@ -272,7 +274,7 @@ private theorem exists_finite_affine_open_after_etale
   obtain ⟨A, a, hA, ha, z, hz⟩ := exists_affine_etale_chart B S hS U.obj U.property
     (pointsMap B S hS V.toFunctor (V.ι ≫ pullback.fst g f) v)
   obtain ⟨C, p, i, hC, hpfin, hp⟩ := hfin A hA a
-  let r : pullback (a ≫ g) f ⟶ pullback g f :=
+  let r : Limits.pullback (a ≫ g) f ⟶ Limits.pullback g f :=
     pullback.lift (pullback.fst (a ≫ g) f ≫ a) (pullback.snd (a ≫ g) f)
       (by simp only [Category.assoc, pullback.condition])
   have hr : IsPullback r (pullback.fst (a ≫ g) f) (pullback.fst g f) a := by
@@ -281,7 +283,7 @@ private theorem exists_finite_affine_open_after_etale
       simpa only [r, pullback.lift_snd] using (IsPullback.of_hasPullback (a ≫ g) f).flip
     exact houter.of_right (by simp only [r, pullback.lift_fst])
       (IsPullback.of_hasPullback g f).flip
-  let j : yoneda.obj C ⟶ pullback (a ≫ g) f := hr.lift (i ≫ V.ι) (yoneda.map p) hp.w
+  let j : yoneda.obj C ⟶ Limits.pullback (a ≫ g) f := hr.lift (i ≫ V.ι) (yoneda.map p) hp.w
   have hjr : j ≫ r = i ≫ V.ι := hr.lift_fst _ _ _
   have hjsnd : j ≫ pullback.snd (a ≫ g) f = i ≫ V.ι ≫ pullback.snd g f := by
     simpa only [r, Category.assoc, pullback.lift_snd] using
@@ -295,7 +297,7 @@ private theorem exists_finite_affine_open_after_etale
 /-- An algebraic space over `S` each of whose points lies in a representable open subspace is
 representable: its schematic locus is the whole of it. -/
 private theorem isRepresentable_of_schematic_neighborhoods
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (h : ∀ x : points B S hS X, ∃ V : Subfunctor X,
       IsOpenSubspace B S hS V ∧ V.toFunctor.IsRepresentable ∧
@@ -331,7 +333,7 @@ private theorem isRepresentable_of_schematic_neighborhoods
 
 /-- The range of an open immersion into an algebraic space over `S` is an open subspace. -/
 private theorem isOpenSubspace_range
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsOpenImmersion B S hS f) :
     IsOpenSubspace B S hS (Subfunctor.range f) := by
@@ -344,12 +346,12 @@ private theorem isOpenSubspace_range
 /-- A finite morphism of the big fppf site over `S` is finite as a morphism of algebraic
 spaces. -/
 private theorem isFinite_yoneda_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {C A : BigFppfOver B S hS} (p : C ⟶ A)
     (hp : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p)) :
     IsFinite B S hS (yoneda.map p) := by
   let Q := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have h : Q.presheaf (yoneda.map p) :=
     presheaf_yoneda_map B S hS (@_root_.AlgebraicGeometry.IsFinite.{u}) p hp
@@ -357,14 +359,14 @@ private theorem isFinite_yoneda_map
   obtain ⟨V, q, i, hs⟩ := h.rep a
   have hq : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map q) :=
     h.property a i q hs
-  exact ⟨V, q, i, isAffine_of_isAffineHom
+  exact ⟨V, q, i, AlgebraicGeometry.isAffine_of_isAffineHom
     ((BigFppfOver.toScheme B S hS).map q), hq, hs⟩
 
 /-- A separated, locally quasi-finite algebraic space over an affine object of the big fppf
 site over `S` is representable. -/
 private theorem isRepresentable_over_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (f : X ⟶ yoneda.obj T) (hlqf : IsLocallyQuasiFinite B S hS f)
     (hsep : IsSeparated B S hS f) : X.IsRepresentable := by
@@ -377,7 +379,7 @@ private theorem isRepresentable_over_affine
   have ht : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) :=
     MorphismProperty.of_relative_map
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ha
   have _ := mono_of_isOpenImmersion B S hS j hj
   have hV : IsOpenSubspace B S hS (Subfunctor.range j) :=
@@ -410,7 +412,7 @@ private theorem isRepresentable_over_affine
 algebraic space over `S` is representable. -/
 @[stacks 03XX]
 theorem isRepresentable_of_locallyQuasiFinite_separated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (hT : IsAlgebraicSpace B S hS T)
@@ -431,7 +433,7 @@ theorem isRepresentable_of_locallyQuasiFinite_separated
   have hga : pointsMap B S hS (yoneda.obj A) (yoneda.map i ≫ T.reprW.hom) a =
       pointsMap B S hS X f x := by
     rw [pointsMap_comp_apply_eq, ha, hy]
-  have hP : IsAlgebraicSpace B S hS (pullback f (yoneda.map i ≫ T.reprW.hom)) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f (yoneda.map i ≫ T.reprW.hom)) :=
     isAlgebraicSpace_pullback B S hS f (yoneda.map i ≫ T.reprW.hom) hX
       (isAlgebraicSpace_yoneda B S hS A) hT
   have hlqf' : IsLocallyQuasiFinite B S hS
@@ -440,7 +442,7 @@ theorem isRepresentable_of_locallyQuasiFinite_separated
       (IsPullback.of_hasPullback f (yoneda.map i ≫ T.reprW.hom)).flip hX hT hlqf
   have hsep' : IsSeparated B S hS (pullback.snd f (yoneda.map i ≫ T.reprW.hom)) :=
     isSeparated_pullback B S hS f (yoneda.map i ≫ T.reprW.hom) hsep
-  have _ : (pullback f (yoneda.map i ≫ T.reprW.hom)).IsRepresentable :=
+  have _ : (Limits.pullback f (yoneda.map i ≫ T.reprW.hom)).IsRepresentable :=
     isRepresentable_over_affine B S hS A hA _ hP
       (pullback.snd f (yoneda.map i ≫ T.reprW.hom)) hlqf' hsep'
   have hfst : IsOpenImmersion B S hS (pullback.fst f (yoneda.map i ≫ T.reprW.hom)) :=
@@ -454,7 +456,7 @@ theorem isRepresentable_of_locallyQuasiFinite_separated
       (asIso (Subfunctor.toRange (pullback.fst f (yoneda.map i ≫ T.reprW.hom)))), ?_⟩
   obtain ⟨z, hz, _⟩ := exists_point_of_isPullback_presheaf B S hS
     (IsPullback.of_hasPullback f (yoneda.map i ≫ T.reprW.hom)) x a hga.symm
-  refine ⟨pointsMap B S hS (pullback f (yoneda.map i ≫ T.reprW.hom))
+  refine ⟨pointsMap B S hS (Limits.pullback f (yoneda.map i ≫ T.reprW.hom))
     (Subfunctor.toRange (pullback.fst f (yoneda.map i ≫ T.reprW.hom))) z, ?_⟩
   rwa [← pointsMap_comp_apply_eq, Subfunctor.toRange_ι]
 
@@ -462,7 +464,7 @@ theorem isRepresentable_of_locallyQuasiFinite_separated
 is relatively representable along the Yoneda embedding of the big fppf site. -/
 @[stacks 0418]
 theorem relativelyRepresentable_of_isLocallyQuasiFinite_isSeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X)
@@ -470,20 +472,21 @@ theorem relativelyRepresentable_of_isLocallyQuasiFinite_isSeparated
     (hf : IsLocallyQuasiFinite B S hS f)
     (hs : IsSeparated B S hS f) :
     yoneda.relativelyRepresentable f := by
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro U ξ
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  have hP : IsAlgebraicSpace B S hS (pullback f (yonedaEquiv.symm ξ)) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f (yonedaEquiv.symm ξ)) :=
     isAlgebraicSpace_pullback B S hS f (yonedaEquiv.symm ξ) hX hU hY
-  have hrep : (pullback f (yonedaEquiv.symm ξ)).IsRepresentable :=
+  have hrep : (Limits.pullback f (yonedaEquiv.symm ξ)).IsRepresentable :=
     isRepresentable_of_locallyQuasiFinite_separated B S hS _ (yoneda.obj U) hP hU
       (pullback.snd f (yonedaEquiv.symm ξ)) inferInstance
       (IsLocallyQuasiFinite.of_isPullback B S hS
         (IsPullback.of_hasPullback f (yonedaEquiv.symm ξ)).flip hX hY hf)
       (isSeparated_pullback B S hS f (yonedaEquiv.symm ξ) hs)
-  exact isRepresentable_of_natIso (pullback f (yonedaEquiv.symm ξ))
+  exact isRepresentable_of_natIso (Limits.pullback f (yonedaEquiv.symm ξ))
     (pullbackSymmetry f (yonedaEquiv.symm ξ))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

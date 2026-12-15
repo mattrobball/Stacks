@@ -35,41 +35,44 @@ directly. The coefficient universe may be any universe containing the site.
 * [Stacks Project, Tag 09AE](https://stacks.math.columbia.edu/tag/09AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale.Sets
+open scoped _root_.AlgebraicGeometry
 
 /-- Restriction of sheaves of sets along a weakly étale morphism. -/
-abbrev proetaleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Sheaf (Scheme.ProEt.topology X) (Type (max (u + 1) v)) ⥤
-      Sheaf (Scheme.ProEt.topology U) (Type (max (u + 1) v)) := by
+abbrev proetaleRestriction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type (max (u + 1) v)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (Type (max (u + 1) v)) := by
   letI := proetalePostcompose_isContinuous j
   exact (proetalePostcompose j).sheafPushforwardContinuous (Type (max (u + 1) v))
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- Extension by zero of sheaves of sets along a weakly étale morphism. -/
 @[implicit_reducible, stacks 09AE "extension_by_zero_sets"]
-def extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
-    Sheaf (Scheme.ProEt.topology U) (Type (max (u + 1) v)) ⥤
-      Sheaf (Scheme.ProEt.topology X) (Type (max (u + 1) v)) := by
+def extensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (Type (max (u + 1) v)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type (max (u + 1) v)) := by
   letI := proetalePostcompose_isContinuous j
   exact Functor.sheafPullbackConstruction.sheafPullback
     (proetalePostcompose j) (Type (max (u + 1) v))
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- Extension by zero is left adjoint to restriction. -/
 @[stacks 09AE "extension_by_zero_sets"]
-def extensionByZeroAdjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def extensionByZeroAdjunction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     extensionByZero.{u, v} j ⊣ proetaleRestriction.{u, v} j := by
   letI := proetalePostcompose_isContinuous j
   exact Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (proetalePostcompose j) (Type (max (u + 1) v))
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 end AlgebraicGeometry.ProEtale.Sets
 
 end
+end Stacks

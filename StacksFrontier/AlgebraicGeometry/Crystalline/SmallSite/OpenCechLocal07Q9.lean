@@ -38,6 +38,7 @@ morphism is the morphism wanted.  The object `U` need not be all of `W`: only a 
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,7 +48,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -68,7 +69,7 @@ the inverse equivalence attaches to it is isomorphic to `Spec L`, the object
 `specWholeSpaceThickening` of `𝒞`: the two have isomorphic images under the equivalence, by
 `wholeThickeningToAffineSpecIso`. -/
 def specIsoInverseObj
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
     ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop ≅
       specWholeSpaceThickening hp L.obj L.property :=
   haveI : IsIso (specThickeningOfAffine hp L.obj).toX := isIso_specToX hp L.obj L.property
@@ -83,7 +84,7 @@ morphism into the object attached to it by the inverse equivalence.**  For an ob
 `CRIS(Γ(X, ⊤)/Γ(S, ⊤))`, the morphism `B ⟶ Spec L` of `homOfAffineHom` followed by
 `specIsoInverseObj`. -/
 def homToInverseObj (B : CrystallineThickening S) [IsAffine B.obj.thickening.source]
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))
     (φ : L.obj ⟶ wholeThickeningToAffine hp B.obj) :
     B ⟶ (wholeι S).obj ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop :=
   ObjectProperty.homMk (homOfAffineHom hp B.obj L.obj φ L.property) ≫
@@ -151,3 +152,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

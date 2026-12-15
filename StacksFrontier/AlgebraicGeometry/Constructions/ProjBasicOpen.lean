@@ -74,7 +74,9 @@ scalar multiple because that is the form in which `HomogeneousLocalization.Away.
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 universe u v w
 
@@ -297,6 +299,7 @@ end AddSubgroupClass
 end ProjectiveSpectrum
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 open HomogeneousLocalization
 
@@ -381,8 +384,9 @@ public theorem exists_homogeneous_awayι_preimage_basicOpen_eq {f : A} {m : ℕ}
     rw [AlgebraicGeometry.Proj.awayι_preimage_basicOpen 𝒜 hf hm hdeg hpos,
       isLocalizationElem_eq_mk_pow 𝒜 hf hdeg, hmk, PrimeSpectrum.basicOpen_pow _ m hm]
   refine ⟨n + 1, a * f, hdeg, hpos, hmk, hle, hpre, ?_⟩
-  rw [← hpre, Scheme.Hom.image_preimage_eq_opensRange_inf,
+  rw [← hpre, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf,
     AlgebraicGeometry.Proj.opensRange_awayι 𝒜 f hf hm]
   exact inf_eq_right.mpr hle
 
 end AlgebraicGeometry.Proj
+end Stacks

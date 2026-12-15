@@ -69,7 +69,7 @@ theorem isEmpty_pullback_of_forall_not_isZeroDimensionalBasePoint {X T : Scheme.
     (sX : X ⟶ C.S) (hX : ∀ x : X, ¬ IsZeroDimensionalBasePoint C (sX.base x)) [IrreducibleSpace T]
     (t : T ⟶ C.S) (hgen : t.base (genericPoint T) ∈ genericPoints C.S)
     (hne : C.dimensionFunction (t.base (genericPoint T)) ≠ 1) :
-    IsEmpty (pullback sX t : Scheme.{u}) := by
+    IsEmpty (Limits.pullback sX t : Scheme.{u}) := by
   have hcl : IsClosed ({t.base (genericPoint T)} : Set C.S) := by
     by_contra h
     exact hne (hS.2.2 _ h)
@@ -103,7 +103,7 @@ theorem cap_fundamentalChowClass_eq_zero_of_forall_not_isZeroDimensionalBasePoin
     (hS : IsDedekindChowBase C) (hX : ∀ x : X, ¬ IsZeroDimensionalBasePoint C (sX.base x))
     (c : BivariantClass C (gysinSystemOfInvertible C) sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ) :
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
   by_cases h : g.base (genericPoint T) ∈ genericPoints C.S →
       C.dimensionFunction (g.base (genericPoint T)) = 1
@@ -168,20 +168,20 @@ theorem exists_cycle_mem_range_of_mem_genericPoints_of_dimensionFunction_eq_one
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, p = -(r : ℤ) := ⟨(-p).toNat, by omega⟩
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hflat : ∀ j, Flat (v j ≫ sX) := fun j ↦ by
     have _ := isIntegral_integralComponentAt (y j)
     refine hS.flat_of_mem_genericPoints _ ?_
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_integralComponentAt]
     exact hgen j
-  have hdesc : Sigma.desc v ≫ sX = Sigma.desc fun j ↦ v j ≫ sX := by
+  have hdesc : Limits.Sigma.desc v ≫ sX = Limits.Sigma.desc fun j ↦ v j ≫ sX := by
     refine Sigma.hom_ext _ _ fun j ↦ ?_
     simp
-  have _ : Flat (Sigma.desc v ≫ sX) := by
+  have _ : Flat (Limits.Sigma.desc v ≫ sX) := by
     have := hflat
     rw [hdesc]
     infer_instance
-  have hr : AlgebraicGeometry.RelativeDimension (Sigma.desc v ≫ sX) r := by
+  have hr : AlgebraicGeometry.RelativeDimension (Limits.Sigma.desc v ≫ sX) r := by
     refine AlgebraicGeometry.RelativeDimension.of_sigmaι_comp Zs _ fun j ↦ ?_
     have _ := hflat j
     have h := hS.relativeDimension_integralComponentAt_comp sX (y j) (hgen j)
@@ -192,11 +192,11 @@ theorem exists_cycle_mem_range_of_mem_genericPoints_of_dimensionFunction_eq_one
     rw [e] at h
     exact AlgebraicGeometry.RelativeDimension.of_eq (Sigma.ι_comp_desc_assoc _ _ _).symm h
   exact exists_cycle_mem_range_of_sigma C sX (-(r : ℤ)) y hδ
-    (flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX) (𝟙 C.S) (Sigma.desc v ≫ sX)
+    (flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX) (𝟙 C.S) (Limits.Sigma.desc v ≫ sX)
         (Category.comp_id _) r hr)
     (bivariantCapBaseFundamentalClass_flatPullbackBivariantClass C _ _ r hr _
-      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX)
-        (𝟙 C.S) (Sigma.desc v ≫ sX) (Category.comp_id _) r hr)
+      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX)
+        (𝟙 C.S) (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr)
       (hS.schemeDeltaDimension_le_one (𝟙 C.S ≫ 𝟙 C.S)))
 
 

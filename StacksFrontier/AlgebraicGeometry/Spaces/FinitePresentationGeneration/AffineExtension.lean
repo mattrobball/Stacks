@@ -57,6 +57,7 @@ proof of Stacks 07V9.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -66,13 +67,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Along an open immersion `j : P ⟶ V` with `P` quasi-compact and `V` affine, the graph kernel of
 `ψ : G_P ⟶ F|_P` is quasi-coherent when `F` is quasi-coherent and `G_P` is of finite
@@ -80,12 +82,12 @@ presentation. -/
 theorem isQuasicoherentOnSite_graphKernel_of_isAffineSpace
     {V P : AlgebraicSpaces B S hS} (hV : IsAffineSpace B S hS V.obj) (j : P ⟶ V)
     (hj : IsOpenImmersion B S hS j.hom) (hP : IsQuasiCompactSpace B S hS P.obj)
-    (F : Modules.{u, u} B S hS V.obj V.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS V.obj V.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (GP : Modules.{u, u} B S hS P.obj P.property) (hGP : GP.IsFinitePresentation)
     (ψ : GP ⟶ (etaleModulePullback.{u, u} B S hS j (isEtale_of_isOpenImmersion B S hS hj)).obj F) :
-    (Stacks.GraphKernel.graphKernel
+    (SheafOfModules.IsQuasicoherentOnSite (Stacks.GraphKernel.graphKernel
       (etaleModulePullbackAdjunction B S hS j (isEtale_of_isOpenImmersion B S hS hj)) F ψ
-      ).IsQuasicoherentOnSite := by
+      )) := by
   have hje : IsEtale B S hS j.hom := isEtale_of_isOpenImmersion B S hS hj
   have hjqc : IsQuasiCompact B S hS j.hom :=
     AffineExtension.isQuasiCompact_of_isAffineSpace B S hS P.property hP hV j.hom
@@ -192,7 +194,7 @@ Then there is an `𝒪_V`-module `H` of finite presentation with `ψ_V : H ⟶ F
 theorem exists_isFinitePresentation_extension_of_isAffineSpace
     {V P : AlgebraicSpaces B S hS} (hV : IsAffineSpace B S hS V.obj) (j : P ⟶ V)
     (hj : IsOpenImmersion B S hS j.hom) (hP : IsQuasiCompactSpace B S hS P.obj)
-    (F : Modules.{u, u} B S hS V.obj V.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS V.obj V.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (GP : Modules.{u, u} B S hS P.obj P.property) (hGP : GP.IsFinitePresentation)
     (ψ : GP ⟶ (etaleModulePullback.{u, u} B S hS j (isEtale_of_isOpenImmersion B S hS hj)).obj F)
     (m : F.val.sections) (g : GP.val.sections)
@@ -217,7 +219,7 @@ theorem exists_isFinitePresentation_extension_of_isAffineSpace
   let p : Q ⟶ F := Stacks.GraphKernel.graphKernelProjection adj F ψ
   let e₀ : L.obj Q ≅ GP := Stacks.GraphKernel.graphKernelPullbackIso adj F ψ
   have he₀ : e₀.hom ≫ ψ = L.map p := Stacks.GraphKernel.graphKernelPullbackIso_hom_comp adj F ψ
-  have hQqc : Q.IsQuasicoherentOnSite :=
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite Q) :=
     isQuasicoherentOnSite_graphKernel_of_isAffineSpace B S hS hV j hj hP F hF GP hGP ψ
   obtain ⟨q, hq⟩ := exists_graphKernel_sections_lift B S hS j hj hP F GP ψ m g hg
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
@@ -226,7 +228,7 @@ theorem exists_isFinitePresentation_extension_of_isAffineSpace
   have hWcov := SmallEtale.coversTop_of_isSurjective B S hS P.obj P.property W
     (isSurjective_of_presheafSurjective B S hS a hasurj)
   let Φ := smallEtalePostcomp B S hS j hje
-  have hW'a : IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hW'a : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
     (Φ.obj W)) := hUaff
   have hLQfp : (L.obj Q).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation _).prop_of_iso e₀.symm hGP
@@ -237,7 +239,7 @@ theorem exists_isFinitePresentation_extension_of_isAffineSpace
       (AffineExtension.isFinitePresentationOnSite_of_isFinitePresentation B S hS P.property _ hLQfp)
       W hUaff
   obtain ⟨T, hTaff, ⟨e⟩⟩ := hV
-  have hT₀a : IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hT₀a : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
     (AffineExtension.affineChart B S hS e)) := hTaff
   obtain ⟨H, hH, ψQ, h, hh, hbij⟩ :=
     AffineExtension.exists_isFinitePresentation_bijective_of_isTerminal B S hS V.property
@@ -253,3 +255,4 @@ theorem exists_isFinitePresentation_extension_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

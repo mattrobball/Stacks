@@ -60,28 +60,30 @@ with its two hypotheses discharged geometrically.
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The stalk map of a composite, read through the transport along an equality of points.**
 For `k : F ⟶ R`, `a : R ⟶ U`, a point `v` of `F` and a point `q` of `R` with `k v = q`, the stalk
 map of `k ≫ a` at `v` is the stalk map of `a` at `q` followed by that of `k` at `v`, both
 transported along the equality. -/
-theorem comp_stalkMap_cast {F R U : Scheme.{u}} (k : F ⟶ R) (a : R ⟶ U) (v : F) {q : R}
+theorem comp_stalkMap_cast {F R U : AlgebraicGeometry.Scheme.{u}} (k : F ⟶ R) (a : R ⟶ U) (v : F) {q : R}
     (h : k v = q) (x : U.presheaf.stalk (a (k v))) :
     (k.stalkMap v).hom (h.symm ▸ (a.stalkMap q).hom ((congrArg a h) ▸ x))
       = ((k ≫ a).stalkMap v).hom x := by
   subst h
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- Membership in the maximal ideal of a stalk is carried along an equality of points. -/
-theorem mem_maximalIdeal_stalk_cast {X : Scheme.{u}} {p q : X} (h : p = q)
+theorem mem_maximalIdeal_stalk_cast {X : AlgebraicGeometry.Scheme.{u}} {p q : X} (h : p = q)
     {s : X.presheaf.stalk p} (hs : s ∈ maximalIdeal (X.presheaf.stalk p)) :
     (h ▸ s) ∈ maximalIdeal (X.presheaf.stalk q) := by
   subst h
@@ -104,8 +106,8 @@ The length of the sequence is part of the conclusion of Stacks 06LC and is carri
 it is what makes the quotient of `𝒪_{b.fiber (b r₀), r₀}` by the sequence zero-dimensional
 (`Stacks.AlgebraicGeometry.ringKrullDim_quotient_eq_zero_of_isRegular`), which is the local
 statement behind the quasi-finiteness of the slice of **Stacks 06MF**. -/
-theorem exists_mem_maximalIdeal_isRegular_fiberStalk_of_smooth {R U : Scheme.{u}} (a b : R ⟶ U)
-    [Smooth b] (r₀ : R)
+theorem exists_mem_maximalIdeal_isRegular_fiberStalk_of_smooth {R U : AlgebraicGeometry.Scheme.{u}} (a b : R ⟶ U)
+    [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hiso : IsIsolatedPoint ((b.fiberι (b r₀) ≫ a).asFiber (b.asFiber r₀))) :
     ∃ (d : ℕ) (t : Fin d → U.presheaf.stalk (a r₀)),
       (∀ i, t i ∈ maximalIdeal (U.presheaf.stalk (a r₀))) ∧
@@ -145,3 +147,4 @@ theorem exists_mem_maximalIdeal_isRegular_fiberStalk_of_smooth {R U : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

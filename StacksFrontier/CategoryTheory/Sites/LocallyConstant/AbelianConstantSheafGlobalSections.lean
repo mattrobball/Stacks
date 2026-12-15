@@ -32,9 +32,10 @@ the constant sheaf functor. These are the forms of `MorphismOfTopoi.abelianConst
 * [Stacks Project, Tag 093R](https://stacks.math.columbia.edu/tag/093R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf
 open Stacks.ConstantSheaf Stacks.Sites.AbelianPullback Stacks.Topos.Skyscraper
 
@@ -83,3 +84,4 @@ public def abelianPushforwardGammaIsoOfSmallSites :
 end MorphismOfTopoi
 
 end
+end Stacks

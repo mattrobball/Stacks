@@ -50,11 +50,13 @@ pieces are independent, matching `GradedForgetColimits`; a ringed site `X` is th
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -158,3 +160,4 @@ theorem comp_f {M N P : LeftDifferentialGradedModule.{t, a, m} A} (f : M ⟶ N) 
 end LeftDifferentialGradedModule
 
 end SheafOfModules
+end Stacks

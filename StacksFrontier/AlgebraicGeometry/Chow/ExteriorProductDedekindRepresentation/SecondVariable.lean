@@ -79,7 +79,7 @@ theorem comap_exteriorProductIdeal_testBaseChangeMapOfEq (x : X) (y : T')
 /-- **The exterior product multiplicity along the base change of an open immersion in the second
 factor.** -/
 theorem exteriorProductWeight_testBaseChangeMapOfEq_of_isOpenImmersion [IsOpenImmersion v]
-    (j : ℤ) (x : X) (y : T') (w : (pullback f m : Scheme.{u})) :
+    (j : ℤ) (x : X) (y : T') (w : (Limits.pullback f m : Scheme.{u})) :
     exteriorProductWeight C f g j x (v.base y) ((testBaseChangeMapOfEq f g v m hm).base w) =
       exteriorProductWeight C f m j x y w := by
   unfold exteriorProductWeight
@@ -92,7 +92,7 @@ theorem exteriorProductWeight_testBaseChangeMapOfEq_of_isOpenImmersion [IsOpenIm
 /-- **The exterior product multiplicity along the base change of a closed immersion in the second
 factor.** -/
 theorem exteriorProductWeight_testBaseChangeMapOfEq_of_isClosedImmersion [IsClosedImmersion v]
-    (j : ℤ) (x : X) (y : T') (w : (pullback f m : Scheme.{u})) :
+    (j : ℤ) (x : X) (y : T') (w : (Limits.pullback f m : Scheme.{u})) :
     exteriorProductWeight C f g j x (v.base y) ((testBaseChangeMapOfEq f g v m hm).base w) =
       exteriorProductWeight C f m j x y w := by
   set B := testBaseChangeMapOfEq f g v m hm with hB
@@ -110,7 +110,7 @@ theorem exteriorProductWeight_testBaseChangeMapOfEq_of_isClosedImmersion [IsClos
   rw [← closedSubschemeCycleCoeff_congr C (pullback.fst f m ≫ f)
     (comap_exteriorProductIdeal_testBaseChangeMapOfEq C f g v m hm x y
       (comap_integralComponentAt_of_isClosedImmersion v y)) j w]
-  have key : ∀ (q : (pullback f m : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType q],
+  have key : ∀ (q : (Limits.pullback f m : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType q],
       q = B ≫ pullback.fst f g ≫ f →
       closedSubschemeCycleCoeff C q ((exteriorProductIdeal f g x (v.base y)).comap B).subschemeι
           j w =
@@ -132,7 +132,7 @@ theorem dominatesBaseComponent_comp_iff (y : T') :
 
 omit [LocallyOfFiniteType f] [LocallyOfFiniteType g] [LocallyOfFiniteType m] in
 /-- The second projection of the base change `1 × v`. -/
-theorem snd_testBaseChangeMapOfEq_apply (w : (pullback f m : Scheme.{u})) :
+theorem snd_testBaseChangeMapOfEq_apply (w : (Limits.pullback f m : Scheme.{u})) :
     (pullback.snd f g).base ((testBaseChangeMapOfEq f g v m hm).base w) =
       v.base ((pullback.snd f m).base w) := by
   rw [← Scheme.Hom.comp_apply, testBaseChangeMapOfEq_snd, Scheme.Hom.comp_apply]
@@ -181,9 +181,9 @@ theorem cycleGroupRestrict_exteriorProductDedekindCycles [IsOpenImmersion v] (n 
 omit [LocallyOfFiniteType f] [LocallyOfFiniteType g] [LocallyOfFiniteType m] in
 /-- The range of the base change `1 × v` of a morphism `v` of the second factor is the inverse
 image of the range of `v` under the second projection. -/
-theorem mem_range_testBaseChangeMapOfEq {z : (pullback f g : Scheme.{u})} {y : T'}
+theorem mem_range_testBaseChangeMapOfEq {z : (Limits.pullback f g : Scheme.{u})} {y : T'}
     (hz : (pullback.snd f g).base z = v.base y) :
-    ∃ w : (pullback f m : Scheme.{u}), (testBaseChangeMapOfEq f g v m hm).base w = z ∧
+    ∃ w : (Limits.pullback f m : Scheme.{u}), (testBaseChangeMapOfEq f g v m hm).base w = z ∧
       (pullback.snd f m).base w = y := by
   have hsq := (isPullback_testBaseChangeMapOfEq f g v m hm).flip
   obtain ⟨t, ht1, ht2⟩ := Scheme.Pullback.exists_preimage_pullback z y hz
@@ -206,7 +206,7 @@ theorem properPushforward_exteriorProductDedekindCycles_of_isClosedImmersion
   have hinj : Function.Injective (Prod.map (id : X → X) v.base) :=
     Function.injective_id.prodMap v.isClosedEmbedding.injective
   -- a contributing pair has its second entry in the range of `v`
-  have hsnd : ∀ (z : (pullback f g : Scheme.{u})) (q : X × T),
+  have hsnd : ∀ (z : (Limits.pullback f g : Scheme.{u})) (q : X × T),
       exteriorProductDedekindTerm C f g n k a (properPushforward C m g v hm k b) z q ≠ 0 →
         q.2 ∈ Set.range v.base := by
     intro z q hq
@@ -254,7 +254,7 @@ omit [LocallyOfFiniteType f] in
 coproduct. -/
 theorem exists_mem_range_testBaseChangeMapOfEq_sigmaι {I : Type u} (Z : I → Scheme.{u})
     (h : (∐ Z : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType h]
-    [∀ i, LocallyOfFiniteType (Sigma.ι Z i ≫ h)] (x : (pullback f h : Scheme.{u})) :
+    [∀ i, LocallyOfFiniteType (Sigma.ι Z i ≫ h)] (x : (Limits.pullback f h : Scheme.{u})) :
     ∃ i, x ∈ Set.range (testBaseChangeMapOfEq f h (Sigma.ι Z i) (Sigma.ι Z i ≫ h) rfl) := by
   obtain ⟨i, t, ht⟩ := exists_mem_range_sigmaι Z ((pullback.snd f h).base x)
   obtain ⟨w, hw, -⟩ := mem_range_testBaseChangeMapOfEq C f h (Sigma.ι Z i) (Sigma.ι Z i ≫ h) rfl
@@ -266,7 +266,7 @@ omit [LocallyOfFiniteType f] in
 theorem pairwise_disjoint_range_testBaseChangeMapOfEq_sigmaι {I : Type u} (Z : I → Scheme.{u})
     (h : (∐ Z : Scheme.{u}) ⟶ C.S) [LocallyOfFiniteType h]
     [∀ i, LocallyOfFiniteType (Sigma.ι Z i ≫ h)] :
-    Pairwise fun i l ↦
+    _root_.Pairwise fun i l ↦
       Disjoint (Set.range (testBaseChangeMapOfEq f h (Sigma.ι Z i) (Sigma.ι Z i ≫ h) rfl))
         (Set.range (testBaseChangeMapOfEq f h (Sigma.ι Z l) (Sigma.ι Z l ≫ h) rfl)) := by
   intro i l hil
@@ -295,7 +295,7 @@ theorem properPushforward_apply_eq_finsum_of_pieces (C : ChowSituation.{u}) {W T
     (π : W ⟶ T) [IsProper π] [SurjectiveOnStalks π] (hπ : π ≫ sT = sW) {I : Type*}
     {P : I → Scheme.{u}} (e : ∀ i, P i ⟶ W) [∀ i, IsOpenImmersion (e i)]
     [∀ i, IsClosedImmersion (e i ≫ π)] (hcover : ∀ x : W, ∃ i, x ∈ Set.range (e i))
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (e i)) (Set.range (e l))) (k : ℤ)
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (e i)) (Set.range (e l))) (k : ℤ)
     (γ : CycleGroup C sW k) (y : T) :
     (properPushforward C sW sT π hπ k γ).val y = ∑ᶠ i, (properPushforward C (e i ≫ sW) sT (e i ≫ π)
       (by rw [Category.assoc, hπ]) k (cycleGroupRestrict C sW (e i ≫ sW) (e i) rfl k γ)).val y := by
@@ -379,7 +379,7 @@ theorem exteriorProductDedekindCycles_apply_eq_finsum_of_points (a : CycleGroup 
     (b : CycleGroup C u k) {I : Type*} (pt : I → U) (hpt : Function.Injective pt)
     (hb : Function.support (b.val : U → ℤ) ⊆ Set.range pt) (β : I → CycleGroup C u k)
     (hβ : ∀ i y, (β i).val y = open Classical in if y = pt i then b.val (pt i) else 0)
-    (z : (pullback sX u : Scheme.{u})) :
+    (z : (Limits.pullback sX u : Scheme.{u})) :
     (exteriorProductDedekindCycles C sX u n k a b).val z =
       ∑ᶠ i, (exteriorProductDedekindCycles C sX u n k a (β i)).val z := by
   classical
@@ -433,18 +433,18 @@ the sum over `i` of `a × vᵢ_*(γ|_{Zᵢ})`: on the piece `X ×_S Zᵢ` the mo
 closed immersion `1 × vᵢ`. -/
 theorem properPushforward_exteriorProductDedekindCycles_sigmaDesc_apply {I : Type u}
     (Z : I → Scheme.{u}) (v : ∀ i, Z i ⟶ U) [∀ i, IsClosedImmersion (v i)]
-    [IsProper (Sigma.desc v)] (a : CycleGroup C sX n) (γ : CycleGroup C (Sigma.desc v ≫ u) k)
-    (z : (pullback sX u : Scheme.{u})) :
-    (properPushforward C (pullback.fst sX (Sigma.desc v ≫ u) ≫ sX) (pullback.fst sX u ≫ sX)
-        (testBaseChangeMapOfEq sX u (Sigma.desc v) (Sigma.desc v ≫ u) rfl)
+    [IsProper (Limits.Sigma.desc v)] (a : CycleGroup C sX n) (γ : CycleGroup C (Limits.Sigma.desc v ≫ u) k)
+    (z : (Limits.pullback sX u : Scheme.{u})) :
+    (properPushforward C (pullback.fst sX (Limits.Sigma.desc v ≫ u) ≫ sX) (pullback.fst sX u ≫ sX)
+        (testBaseChangeMapOfEq sX u (Limits.Sigma.desc v) (Limits.Sigma.desc v ≫ u) rfl)
         (by rw [testBaseChangeMapOfEq_fst_assoc]) (n + k - 1)
-        (exteriorProductDedekindCycles C sX (Sigma.desc v ≫ u) n k a γ)).val z =
+        (exteriorProductDedekindCycles C sX (Limits.Sigma.desc v ≫ u) n k a γ)).val z =
       ∑ᶠ i, (exteriorProductDedekindCycles C sX u n k a
-        (properPushforward C (Sigma.ι Z i ≫ Sigma.desc v ≫ u) u (v i)
+        (properPushforward C (Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u) u (v i)
           (by rw [← Category.assoc, Sigma.ι_comp_desc]) k
-          (cycleGroupRestrict C (Sigma.desc v ≫ u) (Sigma.ι Z i ≫ Sigma.desc v ≫ u) (Sigma.ι Z i)
+          (cycleGroupRestrict C (Limits.Sigma.desc v ≫ u) (Sigma.ι Z i ≫ Limits.Sigma.desc v ≫ u) (Sigma.ι Z i)
             rfl k γ))).val z := by
-  set π := Sigma.desc v with hπdef
+  set π := Limits.Sigma.desc v with hπdef
   set π' := testBaseChangeMapOfEq sX u π (π ≫ u) rfl with hπ'
   have hvi : ∀ i, v i ≫ u = Sigma.ι Z i ≫ π ≫ u := fun i ↦ by
     rw [← Category.assoc, hπdef, Sigma.ι_comp_desc]

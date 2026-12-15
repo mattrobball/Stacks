@@ -147,16 +147,16 @@ theorem etaleModuleExtensionByZeroRestrictScalars_naturality {U X : Scheme.{u}} 
           ((etaleModuleExtensionByZero.{u, 0} Λ' j).obj N) :=
   map_comp_app_eq_app_comp_of_unit
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
-      (Scheme.Etale.smallEtaleCompose j) (ModuleCat.{u + 1} Λ') U.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (ModuleCat.{u + 1} Λ') U.smallEtaleTopology
       X.smallEtaleTopology)
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
-      (Scheme.Etale.smallEtaleCompose j) (ModuleCat.{u + 1} Λ) U.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (ModuleCat.{u + 1} Λ) U.smallEtaleTopology
       X.smallEtaleTopology)
-    (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+    (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
       X.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} ρ))
-    (coefficientPushforwardTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+    (coefficientPushforwardTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
       X.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} ρ))
-    (fun c => (Stacks.Sites.coefficientPullbackTwoSquare_unit (Scheme.Etale.smallEtaleCompose j)
+    (fun c => (Stacks.Sites.coefficientPullbackTwoSquare_unit (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       U.smallEtaleTopology X.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} ρ) c).trans
         (Category.comp_id _).symm)
     (etaleModuleRestrictScalarsNatTrans ρ θ U) (etaleModuleRestrictScalarsNatTrans ρ θ X)
@@ -180,7 +180,7 @@ theorem etaleModuleDerivedDirectImageRestrictScalars_naturality {X Y : Scheme.{u
       (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app K ≫
         (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
           ((mapDerivedCategoryPlusNatTrans (etaleModuleRestrictScalarsNatTrans ρ θ X)).app K) :=
-  Functor.rightDerivedRestrictionIso_hom_naturality _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.rightDerivedRestrictionIso_hom_naturality _ _ _ _ _ _ _ _
     (etaleModuleDirectImageRestrictScalars_naturality ρ θ f) K
 
 open Stacks.DerivedFunctor in
@@ -193,7 +193,7 @@ theorem etaleModuleDerivedGlobalSectionsRestrictScalars_naturality (X : Scheme.{
       (etaleModuleDerivedGlobalSectionsRestrictScalars ρ X).hom.app K ≫
         (etaleModuleDerivedGlobalSections.{u, 0} Λ X).map
           ((mapDerivedCategoryPlusNatTrans (etaleModuleRestrictScalarsNatTrans ρ θ X)).app K) :=
-  Functor.rightDerivedRestrictionIso_hom_naturality _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.rightDerivedRestrictionIso_hom_naturality _ _ _ _ _ _ _ _
     (etaleModuleGlobalSectionsRestrictScalars_naturality ρ θ X) K
 
 /-- `Θ` applied degreewise to a bounded below complex of sheaves of `Λ'`-modules, viewed over
@@ -222,7 +222,7 @@ theorem fieldBaseChangeRestrictionRestrictScalarsIso_naturality
         (fieldBaseChangeRestrictionFunctor.{u, 0} Λ Y kbar).map
           (etaleModuleRestrictScalarsComplexEndo ρ θ N) := by
   rw [fieldBaseChangeRestrictionRestrictScalarsIso_hom,
-    reassoc_of% (Functor.mapDerivedCategoryPlusNatTrans_app_Q_comp_mapDerivedCategoryPlusQIso
+    reassoc_of% (CategoryTheory.Functor.mapDerivedCategoryPlusNatTrans_app_Q_comp_mapDerivedCategoryPlusQIso
       (etaleModuleRestrictScalarsNatTrans ρ θ (fieldBaseChange Y kbar))
       ((etaleModuleInverseImage.{u, 0} Λ'
         (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)),
@@ -252,7 +252,7 @@ theorem comp_eq_of_four_squares_map_map {C₁ C₂ C₃ : Type*} [Category* C₁
 section CompactSupport
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] in
 open Stacks.DerivedFunctor in

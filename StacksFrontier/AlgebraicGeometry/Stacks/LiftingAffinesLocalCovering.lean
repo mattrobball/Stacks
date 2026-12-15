@@ -11,15 +11,17 @@ each of its points, an open on which a smooth lift along the thickening exists, 
 smooth lifts form an étale covering of `W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The covering from pointwise local lifts.** -/
 theorem exists_etaleCovering_etaleSmoothLift_of_local
@@ -80,3 +82,4 @@ theorem exists_etaleCovering_etaleSmoothLift_of_local
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

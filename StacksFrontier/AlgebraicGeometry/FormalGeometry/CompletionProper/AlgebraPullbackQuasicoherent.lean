@@ -71,10 +71,11 @@ So the hypothesis `AlgebraSheaf.IsQuasicoherent E` carried by the type of `hpull
 * [Stacks Project, Tag 0899](https://stacks.math.columbia.edu/tag/0899)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.AffineAlgebraEquivalence
 open Stacks.FundamentalGroup (algebraPullbackModuleComparison)
@@ -189,7 +190,7 @@ theorem adicFiniteAlgebraAlgebraization_of_h088F_of_hdata (A : Type u) [CommRing
       (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
       (hBtrans : ∀ n, Nonempty
         ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-      (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+      (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
       (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
         (AlgebraSheaf.underlyingModule (B 0)))
       (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -205,3 +206,4 @@ theorem adicFiniteAlgebraAlgebraization_of_h088F_of_hdata (A : Type u) [CommRing
 end AlgebraicGeometry
 
 end
+end Stacks

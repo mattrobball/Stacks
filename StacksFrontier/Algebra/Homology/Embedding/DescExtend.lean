@@ -23,13 +23,15 @@ terms of `K.extend e` are zero. Mathlib provides the dual construction,
   `φ.f i`, read through the canonical identifications of the terms.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits
 
 namespace ComplexShape.Embedding
+open scoped _root_.ComplexShape _root_.ComplexShape.Embedding
 
-variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} (e : Embedding c c')
+variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} (e : _root_.ComplexShape.Embedding c c')
   {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
 
 open HomologicalComplex
@@ -91,9 +93,10 @@ variable {e} in
 /-- In a degree `e.f i`, the component of `descExtend e φ` is `φ.f i`, read through the
 identifications of the terms. -/
 lemma descExtend_f {i' : ι'} {i : ι} (hi : e.f i = i') :
-    (e.descExtend φ).f i' = (K.extendXIso e hi).hom ≫ φ.f i ≫ (L.restrictionXIso e hi).hom :=
+    ((Embedding.descExtend e φ)).f i' = (K.extendXIso e hi).hom ≫ φ.f i ≫ (L.restrictionXIso e hi).hom :=
   descExtend.f_eq φ hi
 
 end ComplexShape.Embedding
 
 end
+end Stacks

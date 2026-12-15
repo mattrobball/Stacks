@@ -53,9 +53,10 @@ functors `F.rightDerivedPlus p` and `F.rightDerived p`.
   sequence.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -261,8 +262,8 @@ public lemma preservesProduct_Q_of_isKInjective {A : Type*} [Category A] [Abelia
 limit projections and whose second map is `1 - shift`. -/
 public noncomputable def inverseLimitSequence {A : Type*} [Category A] [Preadditive A]
     (F : ℕᵒᵖ ⥤ A) [HasProduct fun n : ℕ => F.obj ⟨n⟩] [HasLimit F] : ShortComplex A :=
-  ShortComplex.mk (inverseSystemLimitKernelFork F).ι _
-    (inverseSystemLimitKernelFork F).condition
+  ShortComplex.mk (Limits.inverseSystemLimitKernelFork F).ι _
+    (Limits.inverseSystemLimitKernelFork F).condition
 
 /-- In an abelian category the short complex of a tower is exact and its first map is a
 monomorphism. -/
@@ -270,7 +271,7 @@ public lemma inverseLimitSequence_exact_and_mono {A : Type*} [Category A] [Abeli
     (F : ℕᵒᵖ ⥤ A) [HasProduct fun n : ℕ => F.obj ⟨n⟩] [HasLimit F] :
     (inverseLimitSequence F).Exact ∧ Mono (inverseLimitSequence F).f :=
   (ShortComplex.exact_and_mono_f_iff_f_is_kernel _).mpr
-    ⟨inverseSystemLimitKernelForkIsLimit F⟩
+    ⟨Limits.inverseSystemLimitKernelForkIsLimit F⟩
 
 /-- The image under an additive functor `G` of the second map of the short complex of a tower `F`,
 followed by the product comparison of `G`, is the product comparison followed by `1 - shift` of
@@ -304,7 +305,7 @@ derived category is isomorphic to that of the classical right derived functor
 noncomputable def rightDerivedPlusObjIso {A B : Type*} [Category A] [Category B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B]
     [EnoughInjectives A] (F : A ⥤ B) [F.Additive] (M : A) (p : ℕ) :
-    (F.rightDerivedPlus (p : ℤ)).obj M ≅ (F.rightDerived p).obj M := by
+    ((Functor.rightDerivedPlus F (p : ℤ))).obj M ≅ (F.rightDerived p).obj M := by
   let I := InjectiveResolution.of M
   let L : HomotopyCategory.Plus A := (HomotopyCategory.Plus.quotient A).obj
     ⟨I.cochainComplex, ⟨0, inferInstance⟩⟩
@@ -338,8 +339,8 @@ noncomputable def rightDerivedPlusObjIso {A B : Type*} [Category A] [Category B]
 lemma rightAcyclic_iff_isZero_rightDerived {A B : Type*} [Category A] [Category B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B]
     [EnoughInjectives A] (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] (M : A) :
-    F.rightAcyclic M ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
-  rw [(F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus M).2 inferInstance]
+    (Functor.rightAcyclic F M) ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
+  rw [((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M)).2 inferInstance]
   refine ⟨fun h p hp => (h (p : ℤ) (by exact_mod_cast hp)).of_iso
     (rightDerivedPlusObjIso F M p).symm, fun h i hi => ?_⟩
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
@@ -355,7 +356,7 @@ lemma isZero_rightDerived_kernel {A B : Type*} [Category A] [Category B]
     (h₂ : ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj S.X₂))
     (h₃ : ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj S.X₃))
     (p : ℕ) (hp : 0 < p) : IsZero ((F.rightDerived p).obj S.X₁) := by
-  have h := (F.rightAcyclic_and_shortExact_map_of_shortExact S hS).2.2
+  have h := ((Functor.rightAcyclic_and_shortExact_map_of_shortExact F S hS)).2.2
     ((rightAcyclic_iff_isZero_rightDerived F S.X₂).2 h₂)
     ((rightAcyclic_iff_isZero_rightDerived F S.X₃).2 h₃) hg
   exact (rightAcyclic_iff_isZero_rightDerived F S.X₁).1 h.1 p hp
@@ -365,3 +366,4 @@ end RightDerived
 end CategoryTheory
 
 end
+end Stacks

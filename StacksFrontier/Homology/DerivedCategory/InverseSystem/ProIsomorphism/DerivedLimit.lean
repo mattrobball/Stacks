@@ -23,11 +23,12 @@ for maps out of every object.
 -/
 
 
+namespace Stacks
 section
 
 noncomputable section
 
-open CategoryTheory Limits Opposite Pretriangulated
+open _root_.CategoryTheory Limits Opposite Pretriangulated
 
 namespace Rlim.Pro
 
@@ -252,7 +253,7 @@ public theorem nonempty_iso_of_isDerivedLimit_of_pro_isomorphism
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (F G : CategoryTheory.Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj (op n)]
     [HasProduct fun n : ℕ => G.obj (op n)] (K M : D)
-    (hK : Pretriangulated.IsDerivedLimit F K) (hM : Pretriangulated.IsDerivedLimit G M)
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hM : CategoryTheory.Pretriangulated.IsDerivedLimit G M)
     (a : InverseSequence.ProIso F G) : Nonempty (K ≅ M) := by
   obtain ⟨pK, dK, htK⟩ := hK
   obtain ⟨pM, dM, htM⟩ := hM
@@ -297,3 +298,4 @@ end Rlim.Pro
 end
 
 end
+end Stacks

@@ -55,7 +55,7 @@ needed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.SpaceInverseSystems
 
@@ -63,7 +63,7 @@ universe u
 
 /-- The ringed site attached to a ringed space: the site of opens with its canonical topology
 and the structure sheaf of the space. -/
-abbrev ringedSiteOfSpace (X : RingedSpace.{u, u}) : RingedSite.{u, u, u} where
+abbrev ringedSiteOfSpace (X : RingedSpace.{u, u}) : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Opens X.carrier
   J := Opens.grothendieckTopology X.carrier
   O := X.sheaf
@@ -78,7 +78,7 @@ lemma ringedSiteOfSpace_ringSheaf (X : RingedSpace.{u, u}) :
 enough objects: every open is covered by members of the basis contained in it. -/
 lemma basis_hasEnoughObjects (X : RingedSpace.{u, u})
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B) :
-    (Opens.grothendieckTopology X.carrier).HasEnoughObjects (fun U => U ∈ B) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (Opens.grothendieckTopology X.carrier) (fun U => U ∈ B)) := by
   change ∀ U : Opens X.carrier, ∃ (I : Type u) (Ui : I → Opens X.carrier)
     (f : ∀ i, Ui i ⟶ U),
       Sieve.ofArrows Ui f ∈ Opens.grothendieckTopology X.carrier U ∧ ∀ i, Ui i ∈ B

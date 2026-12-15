@@ -50,11 +50,13 @@ quotient stack of a smooth groupoid, is
 * [Stacks Project, Tag 04TK](https://stacks.math.columbia.edu/tag/04TK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -62,7 +64,7 @@ universe u w
 
 section SmoothGroupoid
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
 
 /-- An algebraic stack over `S` at the universes the quotient stack of a groupoid in algebraic
 spaces lives at: a category fibred in groupoids over the big fppf site of `S` together with the
@@ -71,8 +73,8 @@ proof that it is an algebraic stack in the sense of Stacks 026O.
 The 2-category `AlgebraicGeometry.Stack.AlgebraicStacks` of Stacks 03YP is this subtype at the
 object and morphism universes `u` and `u + 1`; a quotient stack is a stackification, so its hom
 sets are not small and it lives one universe up. -/
-abbrev LargeAlgebraicStack (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :=
-  { 𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) //
+abbrev LargeAlgebraicStack (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :=
+  { 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) //
     IsAlgebraicStack.{u, w} C S hS 𝒳.val }
 
 /-- **Stacks 04TJ.** The algebraic stack associated to a smooth groupoid in algebraic spaces
@@ -90,7 +92,7 @@ noncomputable def smoothGroupoidAlgebraicStack
     {G : GroupoidInAlgebraicSpaces C S hS A}
     (hG : GroupoidInAlgebraicSpaces.IsSmooth C S hS G) :
     LargeAlgebraicStack.{u, w} C S hS :=
-  ⟨CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G),
+  ⟨CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G),
     isAlgebraicStack_quotientStack_of_isSmooth.{u, w} hG⟩
 
 /-- The category over the site underlying the algebraic stack of a smooth groupoid is the
@@ -108,10 +110,10 @@ algebraic stack of `AlgebraicGeometry.Stack.smoothGroupoidAlgebraicStack`. -/
 theorem isStackInGroupoids_quotientStack_of_isSmooth
     {G : GroupoidInAlgebraicSpaces C S hS A}
     (hG : GroupoidInAlgebraicSpaces.IsSmooth C S hS G) :
-    (quotientStack G).p.IsStackInGroupoids.{w} (BigFppfOver.topology C S hS) ∧
-      ∃ h : (quotientStack G).p.IsFiberedInGroupoids,
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (quotientStack G).p (BigFppfOver.topology C S hS)) ∧
+      ∃ h : (CategoryTheory.Functor.IsFiberedInGroupoids (quotientStack G).p),
         IsRepresentableByAlgebraicSpaces C S hS
-          (diagonalBasedFunctor C S hS (CatFiberedInGroupoids.mk (quotientStack G) h)) := by
+          (diagonalBasedFunctor C S hS (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) h)) := by
   obtain ⟨h, hst, hd, -⟩ := isAlgebraicStack_quotientStack_of_isSmooth.{u, w} hG
   exact ⟨hst.2, h, hd⟩
 
@@ -121,7 +123,7 @@ end SmoothGroupoid
 
 section EtaleCriterion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale stack in groupoids `𝒳` over the big fppf site of `S`, with diagonal representable by
 algebraic spaces and a surjective smooth scheme atlas `f : (Sch/U) ⟶ 𝒳`, is an algebraic stack,
@@ -136,9 +138,9 @@ constructs the self-intersection groupoid itself (Stacks 04T4 (1) is
 `AlgebraicGeometry.Stack.SelfIntersection.isRepresentableByAlgebraicSpace_relation`). -/
 theorem isAlgebraicStack_of_isStackInGroupoids_etale
     (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (hstack : 𝒳.p.IsStackInGroupoids.{w} ((etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p ((etaleTopology B).over (B.obj hS))))
     (hdiag : IsRepresentableByAlgebraicSpaces B S hS
-      (diagonalBasedFunctor B S hS (CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids)))
+      (diagonalBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids)))
     (U : BigFppfOver B S hS)
     (f : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳)
     (hfrep : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -148,22 +150,22 @@ theorem isAlgebraicStack_of_isStackInGroupoids_etale
         (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map V.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
             (schemeFibredCategory B S hS U).val.p 𝒳.p y f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         (let g := (algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
          Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g))
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (_eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS U)
-        (CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids) f).val.p
-      (presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p)
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids) f).val.p
+      (CategoryTheory.presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p)
     (_hobjects : G.objects = Space.representedAlgebraicSpace B S hS U)
-    (e : BasedCategory.Equivalence (quotientStack G) 𝒳) :
+    (e : CategoryTheory.BasedCategory.Equivalence (quotientStack G) 𝒳) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 := by
-  have hX : 𝒳.p.IsStack (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).mp
+  have hX : (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).mp
       (isStack_quotientStack G)
   exact ⟨hstack.isFiberedInGroupoids,
     ⟨hX, hX.isStackInGroupoids hstack.isFiberedInGroupoids⟩, hdiag, U, f, hfrep, hfprop⟩
@@ -173,3 +175,4 @@ end EtaleCriterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

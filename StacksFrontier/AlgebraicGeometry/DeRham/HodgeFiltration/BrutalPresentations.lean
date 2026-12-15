@@ -82,10 +82,11 @@ and `AlgebraicGeometry.SheafOfModules.gradedPieceProjectionCohomologyMap_hodgeFi
 * [Stacks Project, Tag 0FME](https://stacks.math.columbia.edu/tag/0FME)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape
-open HomologicalComplex StacksDraft.StupidTruncation
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits ComplexShape
+open _root_.HomologicalComplex StacksDraft.StupidTruncation
 
 universe v u
 
@@ -103,7 +104,7 @@ end HomologicalComplex
 
 namespace StacksDraft.StupidTruncation
 
-open HomologicalComplex ComplexShape
+open HomologicalComplex _root_.HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
@@ -153,6 +154,7 @@ lemma isIso_stupidTruncGEMapLE (K : CochainComplex C ℤ) {a b : ℤ} (h : a ≤
 end StacksDraft.StupidTruncation
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -237,6 +239,7 @@ def brutalExtendIso (L : CochainComplex C ℕ) (k : ℕ) :
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {E : Type*} [Category* E] [Abelian E]
   (F : C ⥤ E) [F.Additive]
@@ -342,7 +345,7 @@ end CochainComplex
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -434,3 +437,4 @@ theorem hodgeFiltrationWedgeAbelian_ι (i j : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

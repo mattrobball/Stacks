@@ -92,7 +92,7 @@ is literally their difference.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -169,7 +169,7 @@ from an open subspace is left adjoint to restriction, degreewise; both functors 
 the adjunction descends through the homotopy categories to the derived categories. -/
 def derivedJShriekRestrictionAdjunction :
     (jShriek U O).mapDerivedCategory ⊣ derivedRestriction O U :=
-  (Adjunction.mapHomotopyCategoryAdjunction (jShriekAdjunction U O)
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (ExtensionByZeroModules.jShriekAdjunction U O)
       (ComplexShape.up ℤ)).localization
     DerivedCategory.Qh
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (resRing U O)) (ComplexShape.up ℤ))
@@ -196,17 +196,17 @@ private lemma factorsh_hom_comp_homotopyCounit
         (jShriek U O).mapDerivedCategoryFactorsh.hom.app
             (((jStar U O).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
           DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction (jShriekAdjunction U O)
+            ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (ExtensionByZeroModules.jShriekAdjunction U O)
               (ComplexShape.up ℤ)).counit.app K) :=
     Adjunction.localization_counit_app _ _ _ _ _ _ _ K
-  have e1 : (NatTrans.mapHomotopyCategory (jShriekAdjunction U O).counit
+  have e1 : (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U O).counit
           (ComplexShape.up ℤ)).app K ≫ (homotopyIdentityComparison O).app K =
-      (Adjunction.mapHomotopyCategoryAdjunction (jShriekAdjunction U O)
+      (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (ExtensionByZeroModules.jShriekAdjunction U O)
         (ComplexShape.up ℤ)).counit.app K :=
     Category.comp_id _
   have e2 : (homotopyExtensionRestrictionCounit O U).app K =
       DerivedCategory.Qh.map
-        ((Adjunction.mapHomotopyCategoryAdjunction (jShriekAdjunction U O)
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (ExtensionByZeroModules.jShriekAdjunction U O)
           (ComplexShape.up ℤ)).counit.app K) :=
     congrArg DerivedCategory.Qh.map e1
   have hstep : DerivedCategory.Qh.map
@@ -214,7 +214,7 @@ private lemma factorsh_hom_comp_homotopyCounit
           (ComplexShape.up ℤ)).hom.app K) ≫
       (homotopyExtensionRestrictionCounit O U).app K =
     DerivedCategory.Qh.map
-      ((Adjunction.mapHomotopyCategoryAdjunction (jShriekAdjunction U O)
+      ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (ExtensionByZeroModules.jShriekAdjunction U O)
         (ComplexShape.up ℤ)).counit.app K) :=
     (congrArg (fun t => DerivedCategory.Qh.map
         ((Functor.mapHomotopyCategoryCompIso (Iso.refl (jStar U O ⋙ jShriek U O))
@@ -327,7 +327,7 @@ def mvRestriction (U V : Opens X) (E F : DerivedCategory (SheafOfModules.{u} O))
       (ShiftedHom ((derivedRestriction O U).obj E) ((derivedRestriction O U).obj F) n ×
         ShiftedHom ((derivedRestriction O V).obj E) ((derivedRestriction O V).obj F) n) :=
   (mvPairEquiv O U V E F n : _ →+ _).comp
-    (shiftedHomRestriction (mvCounitApp O U E) (mvCounitApp O V E) F n)
+    (CategoryTheory.Pretriangulated.shiftedHomRestriction (mvCounitApp O U E) (mvCounitApp O V E) F n)
 
 /-- **The restriction map of the Mayer--Vietoris sequence is the pair of the two
 restrictions.** -/
@@ -348,7 +348,7 @@ def mvToOverlap (U W : Opens X)
     ShiftedHom ((derivedRestriction O U).obj E) ((derivedRestriction O U).obj F) n →+
       ShiftedHom ((derivedRestriction O W).obj E) ((derivedRestriction O W).obj F) n :=
   (extensionRestrictionShiftedHomEquiv O W E F n : _ →+ _).comp
-    ((shiftedHomPrecomp (i.app E) F n).comp
+    ((CategoryTheory.Pretriangulated.shiftedHomPrecomp (i.app E) F n).comp
       ((extensionRestrictionShiftedHomEquiv O U E F n).symm : _ →+ _))
 
 /-- `mvToOverlap` sends `y` to the image under the identification for `W` of `i` precomposed with
@@ -407,7 +407,7 @@ def mvDifference (U V : Opens X)
       ShiftedHom ((derivedRestriction O (U ⊓ V)).obj E)
         ((derivedRestriction O (U ⊓ V)).obj F) n :=
   (extensionRestrictionShiftedHomEquiv O (U ⊓ V) E F n : _ →+ _).comp
-    ((shiftedHomDifference (iU.app E) (iV.app E) F n).comp
+    ((CategoryTheory.Pretriangulated.shiftedHomDifference (iU.app E) (iV.app E) F n).comp
       ((mvPairEquiv O U V E F n).symm : _ →+ _))
 
 /-- **The difference map is the difference of the two restrictions to the overlap.** -/
@@ -436,7 +436,7 @@ private lemma symm_comp_comp_addEquiv {M N P : Type*} [AddZeroClass M] [AddZeroC
 Stacks 08BU. -/
 theorem mvRestriction_ladder (U V : Opens X)
     (E F : DerivedCategory (SheafOfModules.{u} O)) (n : ℤ) :
-    (shiftedHomRestriction (mvCounitApp O U E) (mvCounitApp O V E) F n).comp
+    (CategoryTheory.Pretriangulated.shiftedHomRestriction (mvCounitApp O U E) (mvCounitApp O V E) F n).comp
         (AddEquiv.refl (E ⟶ F⟦n⟧)) =
       ((mvPairEquiv O U V E F n).symm : _ →+ _).comp (mvRestriction O U V E F n) :=
   (symm_comp_comp_addEquiv _ _).symm
@@ -447,7 +447,7 @@ theorem mvDifference_ladder (U V : Opens X)
     (iU : derivedExtensionRestriction O (U ⊓ V) ⟶ derivedExtensionRestriction O U)
     (iV : derivedExtensionRestriction O (U ⊓ V) ⟶ derivedExtensionRestriction O V)
     (E F : DerivedCategory (SheafOfModules.{u} O)) (n : ℤ) :
-    (shiftedHomDifference (iU.app E) (iV.app E) F n).comp
+    (CategoryTheory.Pretriangulated.shiftedHomDifference (iU.app E) (iV.app E) F n).comp
         ((mvPairEquiv O U V E F n).symm : _ →+ _) =
       ((extensionRestrictionShiftedHomEquiv O (U ⊓ V) E F n).symm : _ →+ _).comp
         (mvDifference O U V iU iV E F n) :=

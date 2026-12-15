@@ -44,7 +44,7 @@ universe t a w v u
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C] {X : C} (E : PreZeroHypercover.{w} X)
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun j ↦ Over.mk (E.f (i j)))]

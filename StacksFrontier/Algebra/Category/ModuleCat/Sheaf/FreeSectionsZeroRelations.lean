@@ -62,11 +62,11 @@ def isColimitCofanReindex {D : Type*} [Category D] {β γ : Type*} {A P : D} (q 
 
 /-- A section of a sheaf of rings which restricts to zero along every member of a covering is
 zero. -/
-theorem ringSection_eq_zero_of_cover [J.HasSheafCompose (forget RingCat.{u})]
+theorem ringSection_eq_zero_of_cover [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
     (R : Sheaf J RingCat.{u}) {U : C} (S : Sieve U) (hS : S ∈ J U)
     {a : R.obj.obj (op U)}
     (h : ∀ (V : C) (f : V ⟶ U), S f → R.obj.map f.op a = 0) : a = 0 := by
-  have hA := (isSheaf_iff_isSheaf_of_type J _).1 (Sheaf.ringSheaf R).property S hS
+  have hA := (isSheaf_iff_isSheaf_of_type J _).1 (CategoryTheory.Sheaf.ringSheaf R).property S hS
   refine hA.isSeparatedFor.ext fun V f hf => ?_
   change (R.obj.map f.op a : R.obj.obj (op V)) = R.obj.map f.op (0 : R.obj.obj (op U))
   rw [h V f hf, map_zero]
@@ -86,12 +86,12 @@ private theorem coordsOver_zero {U : C} {ι : Type u} [DecidableEq ι] (V : Over
 /-- **A finite free restriction `M.over V` is presentation data for `M` over `V` with no
 relations.** -/
 theorem exists_isPresentationData_of_isFiniteFree (M : SheafOfModules.{u} R) (V : C)
-    (h : _root_.SheafOfModules.IsFiniteFree (R.over V) (M.over V)) :
+    (h : IsFiniteFree (R.over V) (M.over V)) :
     ∃ (n : ℕ) (s : Fin n → M.val.obj (op V))
       (t : Fin 0 → Fin n → R.obj.obj (op V)), IsPresentationData M s t := by
   classical
   obtain ⟨n, ι, ⟨hc⟩⟩ :=
-    (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit (R.over V) (M.over V)).1 h
+    (isFiniteFree_iff_exists_isColimit (R.over V) (M.over V)).1 h
   have hc' : IsColimit (Cofan.mk
       (f := fun _ : ULift.{u} (Fin n) => _root_.SheafOfModules.unit (R.over V))
       (M.over V) fun i => ι (Equiv.ulift i)) :=
@@ -145,14 +145,14 @@ section Decode
 
 variable [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [J.HasSheafCompose (forget RingCat.{u})]
+  [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
 
 /-- **Presentation data with no relation tuples makes the restriction finite free.** This is
 Stacks 03DE(2) for `M.over V` out of the section-level data of Stacks 03DL at `m = 0`. -/
 theorem isFiniteFree_of_isPresentationData_zero (M : SheafOfModules.{u} R) {V : C} {n : ℕ}
     (s : Fin n → M.val.obj (op V)) (t : Fin 0 → Fin n → R.obj.obj (op V))
     (h : IsPresentationData M s t) :
-    _root_.SheafOfModules.IsFiniteFree (R.over V) (M.over V) := by
+    IsFiniteFree (R.over V) (M.over V) := by
   classical
   let _ : ∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{u} :=
     fun _ => AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
@@ -197,7 +197,7 @@ theorem isFiniteFree_of_isPresentationData_zero (M : SheafOfModules.{u} R) {V : 
         freeToOver M (fun i : ULift.{u} (Fin n) => s i.down)) :=
     IsColimit.ofIsoColimit (isColimitFreeCofan (R := R.over V) (ULift.{u} (Fin n)))
       (Cocone.ext (@asIso _ _ _ _ _ hiso) (by rintro ⟨k⟩; rfl))
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit (R.over V) (M.over V)).2
+  exact (isFiniteFree_iff_exists_isColimit (R.over V) (M.over V)).2
     ⟨n, _, ⟨isColimitCofanReindex Equiv.ulift.symm _ hcofan⟩⟩
 
 end Decode
@@ -206,7 +206,7 @@ end Decode
 
 section Joint
 
-variable [J.HasSheafCompose (forget RingCat.{u})] [J.HasSheafCompose (forget AddCommGrpCat.{u})]
+variable [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -214,7 +214,7 @@ variable [J.HasSheafCompose (forget RingCat.{u})] [J.HasSheafCompose (forget Add
 locally inhabited**: every object of the site is covered by objects over which `M` has, for some
 `n`, a presentation by `n` sections and no relation tuples. -/
 theorem jointlyLocallyInhabited_presDataSheaf_zero (M : SheafOfModules.{u} R)
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    (hM : IsFiniteLocallyFreeOnSite M) :
     Stacks.Topos.JointlyLocallyInhabited J (fun n : ℕ => presDataSheaf M n 0) := by
   intro U
   obtain ⟨I, V, f, hcov, hfree⟩ := hM U

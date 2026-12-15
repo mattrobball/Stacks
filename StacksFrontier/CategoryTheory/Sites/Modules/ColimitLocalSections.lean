@@ -27,13 +27,15 @@ which is locally in the image of a *monomorphism* `ι : N ⟶ M` is in its image
   monomorphism is in its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -176,3 +178,4 @@ theorem exists_eq_of_mono_of_imageSieve_mem {N M : SheafOfModules.{u} R} (ι : N
 end SheafOfModules
 
 end
+end Stacks

@@ -65,17 +65,17 @@ alias smoothOfRelativeDimension_one_of_isCurve :=
 reduced, hence carries an ample invertible sheaf (Tag 09NX), and Remark 0B9B, case (5),
 applies. -/
 theorem hasAffineFinitePointsInFibres_of_isCurve {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] : HasAffineFinitePointsInFibres f := by
-  have : IsReduced X := isReduced_of_smooth f
+    [AlgebraicGeometry.IsCurve k f] [Smooth f] : AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
+  have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_smooth f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : X.IsSeparated := ⟨by
     rw [← terminal.comp_from f]
     infer_instance⟩
   obtain ⟨L, hL, hA⟩ :=
-    InvertibleSheafGeneral.exists_isAmple_of_isReduced_of_topologicalKrullDim_le_one
-      X (by rw [IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)])
+    AlgebraicGeometry.InvertibleSheafGeneral.exists_isAmple_of_isReduced_of_topologicalKrullDim_le_one
+      X (by rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)])
   exact Stacks.HilbertFibreAffineOpen.hasAffineFinitePointsInFibres_of_isAmple f L hA
 
 variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
@@ -87,28 +87,28 @@ theorem topologicalKrullDim_eq_of_smoothOfRelativeDimension {H : Scheme.{u}}
     topologicalKrullDim H = (d : WithBot ℕ∞) := by
   have := SmoothOfRelativeDimension.smooth d h
   obtain ⟨x⟩ := (inferInstance : Nonempty H)
-  rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k H h x,
-    ← topologicalKrullDimAt_fiber_eq h x, fiberDimensionAt_eq_of_smoothOfRelativeDimension h d x]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k H h x,
+    ← topologicalKrullDimAt_fiber_eq h x, AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension h d x]
 
 /-- Any scheme representing the degree-`d` Hilbert functor of a geometrically irreducible smooth
 proper curve is smooth of relative dimension `d`, proper and integral. -/
-private theorem smoothOfRelativeDimension_and_isProper_of_represents [IsCurve k f]
-    [GeometricallyIrreducible f] [Smooth f] [IsProper f] (d : ℕ) (H : Over (Spec (.of k)))
+private theorem smoothOfRelativeDimension_and_isProper_of_represents [AlgebraicGeometry.IsCurve k f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
-    SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧ IsIntegral H.left := by
+    SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧ AlgebraicGeometry.IsIntegral H.left := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
-  have : GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (GeometricallyIrreducible f)
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.GeometricallyIrreducible f)
   have : IsProper (Over.mk f).hom := inferInstanceAs (IsProper f)
-  have hX : HasAffineFinitePointsInFibres (Over.mk f).hom :=
+  have hX : AlgebraicGeometry.HasAffineFinitePointsInFibres (Over.mk f).hom :=
     hasAffineFinitePointsInFibres_of_isCurve f
   let H₀ := scheme (Over.mk f) hX d
   have : SmoothOfRelativeDimension d H₀.hom := smoothOfRelativeDimension_scheme (Over.mk f) hX d
   have : IsProper H₀.hom := isProper_scheme (Over.mk f) hX d
   have : IrreducibleSpace H₀.left := irreducibleSpace_scheme (Over.mk f) hX d
   have := SmoothOfRelativeDimension.smooth d H₀.hom
-  have : IsReduced H₀.left := isReduced_of_smooth H₀.hom
-  have : IsIntegral H₀.left := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsReduced H₀.left := AlgebraicGeometry.isReduced_of_smooth H₀.hom
+  have : AlgebraicGeometry.IsIntegral H₀.left := isIntegral_of_irreducibleSpace_of_isReduced _
   let e : H₀ ≅ H := RepresentsHilbertFunctorOfRank.isoOver (represents (Over.mk f) hX d) hH
   have : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget _).mapIso e).inv)
   have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso e).hom)
@@ -122,18 +122,18 @@ curve over a field `k` and `d ≥ 0`. The degree-`d` Hilbert functor of points o
 representable, and every scheme representing it is a smooth proper variety of dimension `d`
 over `k`. -/
 @[stacks 0B9I "(1)", sga "4 XVII 6.3.8" "special case"]
-theorem hilbertScheme_geometry [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+theorem hilbertScheme_geometry [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
     (d : ℕ) :
     Nonempty (Σ H : Over (Spec (.of k)), RepresentsHilbertFunctorOfRank (Over.mk f) H d) ∧
     ∀ (H : Over (Spec (.of k))), RepresentsHilbertFunctorOfRank (Over.mk f) H d →
-      Smooth H.hom ∧ IsProper H.hom ∧ IsVariety k H.hom ∧
+      Smooth H.hom ∧ IsProper H.hom ∧ AlgebraicGeometry.IsVariety k H.hom ∧
         topologicalKrullDim H.left = (d : WithBot ℕ∞) := by
   refine ⟨?_, fun H hH ↦ ?_⟩
   · have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
       smoothOfRelativeDimension_one_of_isCurve f
     have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
-    have : GeometricallyIrreducible (Over.mk f).hom :=
-      inferInstanceAs (GeometricallyIrreducible f)
+    have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom :=
+      inferInstanceAs (AlgebraicGeometry.GeometricallyIrreducible f)
     have : IsProper (Over.mk f).hom := inferInstanceAs (IsProper f)
     exact exists_represents (Over.mk f) (hasAffineFinitePointsInFibres_of_isCurve f) d
   obtain ⟨hd, hpr, hint⟩ := smoothOfRelativeDimension_and_isProper_of_represents f d H hH
@@ -142,7 +142,7 @@ theorem hilbertScheme_geometry [IsCurve k f] [GeometricallyIrreducible f] [Smoot
 
 /-- **Every scheme representing the degree-`d` Hilbert functor of a geometrically irreducible
 smooth proper curve is smooth of relative dimension `d`.** -/
-theorem smoothOfRelativeDimension_of_represents [IsCurve k f] [GeometricallyIrreducible f]
+theorem smoothOfRelativeDimension_of_represents [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f]
     [Smooth f] [IsProper f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) : SmoothOfRelativeDimension d H.hom :=
   (smoothOfRelativeDimension_and_isProper_of_represents f d H hH).1
@@ -153,8 +153,8 @@ extension. The `k'`-rational points of `H` are in bijection with the effective C
 degree `d` on `X_{k'}`: the closed subschemes of `X_{k'}` which are effective Cartier divisors and
 finite locally free of degree `d` over `k'`. -/
 @[stacks 0B9I "(2)"]
-def rationalPointsEquiv {k' : Type u} [Field k'] [Algebra k k'] [IsCurve k f]
-    [GeometricallyIrreducible f] [Smooth f] [IsProper f] (d : ℕ) (H : Over (Spec (.of k)))
+def rationalPointsEquiv {k' : Type u} [Field k'] [Algebra k k'] [AlgebraicGeometry.IsCurve k f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k k'))) ⟶ H) ≃
     {I : ((Over.pullback (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k k')))).hom).obj
@@ -177,7 +177,7 @@ def rationalPointsEquiv {k' : Type u} [Field k'] [Algebra k k'] [IsCurve k f]
       right_inv := fun I ↦ rfl }
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (F.ideal.subschemeι ≫ f') d :=
     F.isFiniteLocallyFreeOfRank
-  exact ((isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper f' F.ideal).mp
+  exact ((AlgebraicGeometry.isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper f' F.ideal).mp
     (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d)).1
 
 end Stacks.Hilbert.Curve

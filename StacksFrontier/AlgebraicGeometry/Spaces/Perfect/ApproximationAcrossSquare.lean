@@ -59,6 +59,7 @@ closedness is not used, so this only strengthens the statement.
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -70,13 +71,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -132,15 +134,17 @@ theorem approximationHolds_of_isElementaryDistinguishedSquare
         (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq) T P hPsupp) le_rfl,
     shriek.mapDerivedCategory.map α ≫ (edsEtaleDerivedAdjunction B S hS hsq).counit.app E.obj,
     fun i hi => ?_, ?_⟩
-  · have h₁ := shriek.isIso_homologyFunctor_map_mapDerivedCategory_map α i (hαiso i hi)
+  · have h₁ := (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map shriek α i (hαiso i hi))
     have h₂ := isIso_homologyFunctor_map_edsEtaleDerivedAdjunction_counit_app B S hS hsq E.obj i
       ((hsupp i hi.le).trans hTU)
     exact (congrArg IsIso ((DerivedCategory.homologyFunctor _ i).map_comp _ _)).mpr
       (@IsIso.comp_isIso _ _ _ _ _ _ _ h₁ h₂)
-  · have h₁ := shriek.epi_homologyFunctor_map_mapDerivedCategory_map α m hαepi
+  · have h₁ := (CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map shriek α m hαepi)
     have h₂ := isIso_homologyFunctor_map_edsEtaleDerivedAdjunction_counit_app B S hS hsq E.obj m
       ((hsupp m le_rfl).trans hTU)
     exact (congrArg Epi ((DerivedCategory.homologyFunctor _ m).map_comp _ _)).mpr
       (@epi_comp _ _ _ _ _ _ h₁ _ (@IsIso.epi_of_iso _ _ _ _ _ h₂))
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -182,7 +182,7 @@ end Invariance
 namespace TorsionCurveAssertions
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (r : Y ⟶ X)
-  [UniversalHomeomorphism r] [IsClosedImmersion r]
+  [AlgebraicGeometry.UniversalHomeomorphism r] [IsClosedImmersion r]
   [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 
@@ -192,7 +192,7 @@ abbrev scalarExtensionMap (k' : Type u) [Field k'] [Algebra k k'] :
   pullback.map (r ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f
     (Spec.map (CommRingCat.ofHom (algebraMap k k'))) r (𝟙 _) (𝟙 _) (by simp) (by simp)
 
-omit [UniversalHomeomorphism r] [IsClosedImmersion r]
+omit [AlgebraicGeometry.UniversalHomeomorphism r] [IsClosedImmersion r]
   [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- The base change of `r` to the scalar extensions commutes with `r` and the projections of the
@@ -202,7 +202,7 @@ theorem scalarExtensionMap_fst (k' : Type u) [Field k'] [Algebra k k'] :
       scalarExtensionFst k k' (r ≫ f) ≫ r :=
   (isPullback_scalarExtension k' r f).w.symm
 
-omit [UniversalHomeomorphism r] [IsClosedImmersion r]
+omit [AlgebraicGeometry.UniversalHomeomorphism r] [IsClosedImmersion r]
   [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- The base change of `r` to the scalar extensions is a pullback of `r`. -/
@@ -213,17 +213,17 @@ theorem isPullback_scalarExtensionMap (k' : Type u) [Field k'] [Algebra k k'] :
 
 /-- The base change of `r` to the scalar extensions is a universal homeomorphism. -/
 instance universalHomeomorphism_scalarExtensionMap (k' : Type u) [Field k'] [Algebra k k'] :
-    UniversalHomeomorphism (scalarExtensionMap f r k') :=
+    AlgebraicGeometry.UniversalHomeomorphism (scalarExtensionMap f r k') :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_scalarExtensionMap f r k').flip
-    (UniversalHomeomorphism.universally_isHomeomorph (f := r))⟩
+    (AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph (f := r))⟩
 
 /-- The restriction `r ∣_ U` of `r` over an open `U` of `X` is a universal homeomorphism. -/
 instance universalHomeomorphism_morphismRestrict (U : X.Opens) :
-    UniversalHomeomorphism (r ∣_ U) :=
+    AlgebraicGeometry.UniversalHomeomorphism (r ∣_ U) :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_morphismRestrict r U).flip
-    (UniversalHomeomorphism.universally_isHomeomorph (f := r))⟩
+    (AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph (f := r))⟩
 
 omit [IsClosedImmersion r] in
 /-- Restriction along `r` is bijective in every degree, by Stacks Tag 03SI. -/
@@ -232,7 +232,7 @@ theorem bijective_restriction (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u +
   etaleCohomologyRestrictionMap_bijective_of_universalHomeomorphism.{u, u + 1, u + 1} r F q
 
 /-- Transfers bijectivity of restriction from `Y_{k'}` to `X_{k'}`, given that along `r`. -/
-private theorem bijective_restriction_scalarExtension (r : Y ⟶ X) [UniversalHomeomorphism r]
+private theorem bijective_restriction_scalarExtension (r : Y ⟶ X) [AlgebraicGeometry.UniversalHomeomorphism r]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (k' : Type u) [Field k'] [Algebra k k']
     [HasExt.{u + 1} (Sheaf (scalarExtension k k' f).smallEtaleTopology AddCommGrpCat.{u + 1})]
     (q : ℕ)
@@ -295,12 +295,12 @@ theorem of_universalHomeomorphism (F : Sheaf X.smallEtaleTopology AddCommGrpCat.
           (bijective_restriction (r ∣_ U) _ 2) }
 
 /-- **Reduction of Stacks Tag 03SC to the reduction of `X` (Tag 03SI).** -/
-theorem of_reduction [HasExt.{u + 1} (Sheaf X.reduction.smallEtaleTopology AddCommGrpCat.{u + 1})]
+theorem of_reduction [HasExt.{u + 1} (Sheaf (AlgebraicGeometry.Scheme.reduction X).smallEtaleTopology AddCommGrpCat.{u + 1})]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (h : TorsionCurveAssertions (X.reductionι ≫ f)
-      ((etaleAbelianInverseImage.{u, u + 1} X.reductionι).obj F)) :
+    (h : TorsionCurveAssertions ((AlgebraicGeometry.Scheme.reductionι X) ≫ f)
+      ((etaleAbelianInverseImage.{u, u + 1} (AlgebraicGeometry.Scheme.reductionι X)).obj F)) :
     TorsionCurveAssertions f F :=
-  of_universalHomeomorphism f X.reductionι F h
+  of_universalHomeomorphism f (AlgebraicGeometry.Scheme.reductionι X) F h
 
 end TorsionCurveAssertions
 

@@ -17,7 +17,7 @@ For a commutative square of schemes this file constructs the canonical maps
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u
 
@@ -45,83 +45,83 @@ theorem toRingCatSheafHom_square :
 /-- The identification of the two composite pushforward functors of the square
 `toInverseImageBase_comp_inverseImageBaseMap`. -/
 def pushforwardSquareIso :
-    _root_.pushforward (toInverseImageBase f') ⋙
-        _root_.pushforward (inverseImageBaseMap g' f' f g w) ≅
-      _root_.pushforward g'.toLRSHom.toShHom ⋙ _root_.pushforward (toInverseImageBase f) :=
-  (_root_.pushforwardComp (toInverseImageBase f') (inverseImageBaseMap g' f' f g w)).symm ≪≫
+    pushforward (toInverseImageBase f') ⋙
+        pushforward (inverseImageBaseMap g' f' f g w) ≅
+      pushforward g'.toLRSHom.toShHom ⋙ pushforward (toInverseImageBase f) :=
+  (pushforwardComp (toInverseImageBase f') (inverseImageBaseMap g' f' f g w)).symm ≪≫
     SheafOfModules.pushforwardCongr (toRingCatSheafHom_square g' f' f g w) ≪≫
-      _root_.pushforwardComp g'.toLRSHom.toShHom (toInverseImageBase f)
+      pushforwardComp g'.toLRSHom.toShHom (toInverseImageBase f)
 
 /-- The identification of the two composite pushforwards is the identity on sections. -/
 theorem pushforwardSquareIso_inv_val_app (M : Modules X'.toRingedSpace)
     (U : (Opens X.carrier)ᵒᵖ)
-    (x : (((_root_.pushforward g'.toLRSHom.toShHom ⋙
-      _root_.pushforward (toInverseImageBase f)).obj M)).val.obj U) :
+    (x : (((pushforward g'.toLRSHom.toShHom ⋙
+      pushforward (toInverseImageBase f)).obj M)).val.obj U) :
     ((pushforwardSquareIso g' f' f g w).inv.app M).val.app U x = x :=
   rfl
 
 /-- The adjoint `Ω^p_{X/S} ⟶ (g')_*Ω^p_{X'/S'}` of the canonical map
 `(g')^*Ω^p_{X/S} ⟶ Ω^p_{X'/S'}` of Stacks 07HX. -/
 def formsAdjoint (p : ℕ) :
-    Scheme.Hom.relativeDifferentialForms f (p : ℤ) ⟶
-      (Scheme.Modules.pushforward g').obj (Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ) ⟶
+      (Scheme.Modules.pushforward g').obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) :=
   (Scheme.Modules.pullbackPushforwardAdjunction g').unit.app _ ≫
-    (Scheme.Modules.pushforward g').map (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p)
+    (Scheme.Modules.pushforward g').map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p)
 
 /-- On sections the adjoint of the canonical map is the pullback of differential forms. -/
 theorem formsAdjoint_app (p : ℕ) (U : X.Opens)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), U)) :
     (formsAdjoint g' f' f g w p).val.app (op U) ω =
-      Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U ω :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U ω :=
   rfl
 
 /-- The degreewise maps `Ω^p_{X/S} ⟶ (g₀)_*Ω^p_{X'/S'}` of `f^{-1}𝒪_S`-modules. -/
 def formsPushforward (p : ℕ) :
-    (Scheme.Hom.deRhamComplex f).X p ⟶
-      (_root_.pushforward (inverseImageBaseMap g' f' f g w)).obj
-        ((Scheme.Hom.deRhamComplex f').X p) :=
-  (_root_.pushforward (toInverseImageBase f)).map (formsAdjoint g' f' f g w p) ≫
-    (pushforwardSquareIso g' f' f g w).inv.app (Scheme.Hom.relativeDifferentialForms f' (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p ⟶
+      (pushforward (inverseImageBaseMap g' f' f g w)).obj
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p) :=
+  (pushforward (toInverseImageBase f)).map (formsAdjoint g' f' f g w p) ≫
+    (pushforwardSquareIso g' f' f g w).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))
 
 /-- **The canonical map of de Rham complexes `Ω^•_{X/S} ⟶ (g₀)_*Ω^•_{X'/S'}`** of a commutative
 square, as a morphism of complexes of `f^{-1}𝒪_S`-modules. -/
 def deRhamPushforwardChain :
-    Scheme.Hom.deRhamComplex f ⟶
-      ((_root_.pushforward (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (Scheme.Hom.deRhamComplex f') where
+    AlgebraicGeometry.Scheme.Hom.deRhamComplex f ⟶
+      ((pushforward (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
+        (ComplexShape.up ℕ)).obj (AlgebraicGeometry.Scheme.Hom.deRhamComplex f') where
   f := formsPushforward g' f' f g w
   comm' := by
     rintro n m rfl
     ext U x
-    change ((Scheme.Hom.deRhamComplex f').d n (n + 1)).val.app
+    change ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').d n (n + 1)).val.app
           ((opensMap g'.toLRSHom.toShHom).op.obj U)
           (((pushforwardSquareIso g' f' f g w).inv.app
-              (Scheme.Hom.relativeDifferentialForms f' (n : ℤ))).val.app U
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (n : ℤ))).val.app U
             ((formsAdjoint g' f' f g w n).val.app U x)) =
         ((pushforwardSquareIso g' f' f g w).inv.app
-            (Scheme.Hom.relativeDifferentialForms f' ((n + 1 : ℕ) : ℤ))).val.app U
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' ((n + 1 : ℕ) : ℤ))).val.app U
           ((formsAdjoint g' f' f g w (n + 1)).val.app U
-            (((Scheme.Hom.deRhamComplex f).d n (n + 1)).val.app U x))
-    refine Eq.trans (congrArg (fun z => (((Scheme.Hom.deRhamComplex f').d n (n + 1)).val.app
+            (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d n (n + 1)).val.app U x))
+    refine Eq.trans (congrArg (fun z => (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').d n (n + 1)).val.app
         ((opensMap g'.toLRSHom.toShHom).op.obj U)) z)
       (pushforwardSquareIso_inv_val_app g' f' f g w
-        (Scheme.Hom.relativeDifferentialForms f' (n : ℤ)) U
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (n : ℤ)) U
         ((formsAdjoint g' f' f g w n).val.app U x))) ?_
-    exact (Scheme.Hom.deRhamComplex_d_relativeDifferentialFormsPullback g' f f' g w n U.unop
+    exact (AlgebraicGeometry.Scheme.Hom.deRhamComplex_d_relativeDifferentialFormsPullback g' f f' g w n U.unop
       x).trans (pushforwardSquareIso_inv_val_app g' f' f g w
-        (Scheme.Hom.relativeDifferentialForms f' ((n + 1 : ℕ) : ℤ)) U
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' ((n + 1 : ℕ) : ℤ)) U
         ((formsAdjoint g' f' f g w (n + 1)).val.app U
-          (((Scheme.Hom.deRhamComplex f).d n (n + 1)).val.app U x))).symm
+          (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d n (n + 1)).val.app U x))).symm
 
 /-- **The canonical morphism of complexes `g₀^*Ω^•_{X/S} ⟶ Ω^•_{X'/S'}`** of
 `f'^{-1}𝒪_{S'}`-modules attached to a commutative square, adjoint to
 `deRhamPushforwardChain`. -/
 def deRhamPullbackChain :
-    ((_root_.pullback (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (Scheme.Hom.deRhamComplex f) ⟶
-      Scheme.Hom.deRhamComplex f' :=
-  (((_root_.pullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
-    (ComplexShape.up ℕ)).homEquiv _ _).symm (deRhamPushforwardChain g' f' f g w)
+    ((pullback (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
+        (ComplexShape.up ℕ)).obj (AlgebraicGeometry.Scheme.Hom.deRhamComplex f) ⟶
+      AlgebraicGeometry.Scheme.Hom.deRhamComplex f' :=
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (pullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w))
+    (ComplexShape.up ℕ))).homEquiv _ _).symm (deRhamPushforwardChain g' f' f g w)
 
 end Stacks.DeRhamBaseChange
 

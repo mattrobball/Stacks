@@ -33,23 +33,25 @@ over the constant presheaf `U ↦ Λ` at any `φ : Λ̲_X ⟶ 𝒪_X` restrictin
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-- `cotangentToChart` carries the alternating sum of the faces of the cotangent simplicial module
 to the differential of the complex `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(𝐀_{•,U})`. -/
-theorem cotangentToChart_objD (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : ℕ)
+theorem cotangentToChart_objD (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : ℕ)
     (z : CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op ⦋n + 1⦌)) :
     cotangentToChart Λ B hS X hX U ⦋n⦌
@@ -193,7 +195,7 @@ and the universe lift of the standard resolution. -/
 def chartBaseChangePresheafMooreCochainIso :
     (modulePointMooreCochain (fibredCategorySituation Λ B hS X hX)
         (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-        (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj).obj (chartBaseChangePresheaf Λ B hS X hX) ≅
       chartSectionwiseCotangentComplex Λ B hS X hX :=
   (asIso (chartSectionwiseToMooreCochain Λ B hS X hX)).symm
@@ -203,10 +205,10 @@ variable {Λ B hS X hX} in
 presheaf `U ↦ Λ` to the structure maps `Λ → 𝒪_X(U)` of the structure morphisms `U ⟶ Spec Λ`, the
 complex `U ↦ L_{𝒪_X(U)/Λ}` of Tag 08SX at `φ` is the one of the charts. -/
 theorem chartSectionwiseCotangentComplex_eq
-    (φ : (constantSheaf (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (φ : (constantSheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
       CommRingCat.{u}).obj (CommRingCat.of Λ) ⟶
-        (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
-    (hφ : toSheafify (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+        (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
+    (hφ : toSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
         ((Functor.const _).obj (CommRingCat.of Λ)) ≫ φ.hom =
       etaleConstantStructurePresheafMap Λ B hS X) :
     chartSectionwiseCotangentComplex Λ B hS X hX = sectionwiseCotangentComplexConstant φ := by
@@ -214,7 +216,7 @@ theorem chartSectionwiseCotangentComplex_eq
   refine CategoryTheory.Sheaf.hom_ext ?_
   change Functor.whiskerRight (etaleConstantStructurePresheafMap Λ B hS X)
       AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} =
-    Functor.whiskerRight (toSheafify (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    Functor.whiskerRight (toSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
         ((Functor.const _).obj (CommRingCat.of Λ)))
       AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} ≫
       Functor.whiskerRight φ.hom AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}
@@ -231,18 +233,19 @@ Moore complex of `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(𝐀_{•,U})`, place
 degreewise sheafification is `L_{𝒪_X/Λ̲_X}`
 (`AlgebraicGeometry.Space.sheafifiedSectionwiseCotangentComplexConstantIso`). -/
 def chartBaseChangePresheafMooreCochainIsoConstant
-    (φ : (constantSheaf (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (φ : (constantSheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
       CommRingCat.{u}).obj (CommRingCat.of Λ) ⟶
-        (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
-    (hφ : toSheafify (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+        (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
+    (hφ : toSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
         ((Functor.const _).obj (CommRingCat.of Λ)) ≫ φ.hom =
       etaleConstantStructurePresheafMap Λ B hS X) :
     (modulePointMooreCochain (fibredCategorySituation Λ B hS X hX)
         (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-        (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj).obj (chartBaseChangePresheaf Λ B hS X hX) ≅
       sectionwiseCotangentComplexConstant φ :=
   chartBaseChangePresheafMooreCochainIso Λ B hS X hX ≪≫
     eqToIso (chartSectionwiseCotangentComplex_eq φ hφ)
 
 end AlgebraicGeometry.Space.PolynomialChart
+end Stacks

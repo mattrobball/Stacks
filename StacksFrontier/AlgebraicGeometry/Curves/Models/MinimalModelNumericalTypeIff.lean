@@ -69,13 +69,13 @@ theorem exists_iso_projectiveLineProj_specialFiberComponentIdeal
     (Z : irreducibleComponents S.specialFiber) (hg : S.specialFiberComponentGenus Z = 0)
     (hN : S.specialFiberIntersectionMatrix Z Z = -(S.specialFiberComponentWeight Z : ℤ)) :
     ∃ (κ : Type u) (_ : Field κ),
-      Nonempty (projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme) := by
+      Nonempty (AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme) := by
   obtain ⟨hκC, -⟩ := S.isField_and_finite_globalSections_specialFiberComponent Z
   let : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) := hκC.toField
   have : IsProper (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ
       (S.specialFiberComponentToSpec Z)
-  have : IsIntegral (S.specialFiberComponentIdeal Z).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (S.specialFiberComponentIdeal Z).subscheme :=
     S.toRegularModelSituation.isIntegral_specialFiberComponentIdeal Z
   have : IsIso ((Scheme.ΓSpecIso (.of Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤))).inv ≫
       (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ.appTop) := by
@@ -104,17 +104,17 @@ theorem exists_iso_projectiveLineProj_specialFiberComponentIdeal
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1 hMs
   -- the degree of `𝒪_X(C_Z)|_{C_Z}` over `κ_Z` is `-1`
   have h1 : S.specialFiberIntersectionMatrix Z Z =
-      invertibleCurveDegree S.k (S.specialFiberComponentToSpec Z) hdimC M := by
+      AlgebraicGeometry.invertibleCurveDegree S.k (S.specialFiberComponentToSpec Z) hdimC M := by
     rw [S.specialFiberIntersectionMatrix_eq_componentDegree Z Z]
     rfl
-  have h2 : invertibleCurveDegree S.k (S.specialFiberComponentToSpec Z) hdimC M =
+  have h2 : AlgebraicGeometry.invertibleCurveDegree S.k (S.specialFiberComponentToSpec Z) hdimC M =
       (S.specialFiberComponentWeight Z : ℤ) *
-        invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
+        AlgebraicGeometry.invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
           (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdimC M :=
-    invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ S.k
+    AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ S.k
       (S.specialFiberComponentToSpec Z) hdimC hκC M
   have hw := S.specialFiberComponentWeight_pos Z
-  have hdegM : invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
+  have hdegM : AlgebraicGeometry.invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
       (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdimC M = -1 := by
     rw [h1, h2] at hN
     exact mul_left_cancel₀ (a := (S.specialFiberComponentWeight Z : ℤ)) (by omega) (by linarith)
@@ -126,14 +126,14 @@ theorem exists_iso_projectiveLineProj_specialFiberComponentIdeal
     Stacks.SheafOfModules.Invertible.tensorPower_isInvertible
       (S.specialFiberComponentIdeal Z).subscheme.toRingedSpace.presheaf
       (structureSheafRing (S.specialFiberComponentIdeal Z).subscheme.toRingedSpace).property M (-1)
-  have hdegL : invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
+  have hdegL : AlgebraicGeometry.invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
       (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdim.le
         (tensorPowerModule M (-1)) = 1 := by
-    rw [invertibleCurveDegree_tensorPowerModule_neg_one_of_topologicalKrullDim_le_one]
+    rw [AlgebraicGeometry.invertibleCurveDegree_tensorPowerModule_neg_one_of_topologicalKrullDim_le_one]
     rw [show hdim.le = hdimC from rfl, hdegM]
     norm_num
   -- [Stacks, Tag 0C6U], (6) ⇒ (1)
-  obtain ⟨e⟩ := ProjectiveLineCriterion.exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one
+  obtain ⟨e⟩ := AlgebraicGeometry.ProjectiveLineCriterion.exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one
     (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdim.le hg (tensorPowerModule M (-1))
     hdegL
   exact ⟨Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤), inferInstance,
@@ -171,7 +171,7 @@ theorem isMinimalModel_iff_isMinimal_associatedNumericalType
 /-- The numerical type associated to a regular proper model without exceptional curves of the
 first kind is minimal ([Stacks, Tag 0CA6], (1) ⇒ (2)). -/
 theorem isMinimal_associatedNumericalType_of_not_hasExceptionalCurveOfFirstKind
-    (hS : ¬ S.X.HasExceptionalCurveOfFirstKind)
+    (hS : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X))
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber) :
     (S.associatedNumericalType n e).IsMinimal :=
   S.isMinimal_associatedNumericalType_of_isMinimalModel n e (S.isMinimalModel hS)
@@ -188,12 +188,12 @@ theorem surjective_and_not_injective_of_isMinimalModel
     (hmin : IsMinimalModel S.C_to_K S.X_to_R S.genericFiberIso)
     (hgcd : Finset.univ.gcd S.specialFiberMultiplicity = 1)
     (hred : IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫
-      (S.specialFiber.reductionι ≫ S.specialFiberToSpec).appTop)) :
-    Function.Surjective (cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
-        S.specialFiber.reductionι 1) ∧
-      (¬ IsReduced S.specialFiber →
-        ¬ Function.Injective (cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
-          S.specialFiber.reductionι 1)) := by
+      ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec).appTop)) :
+    Function.Surjective (AlgebraicGeometry.cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
+        (AlgebraicGeometry.Scheme.reductionι S.specialFiber) 1) ∧
+      (¬ AlgebraicGeometry.IsReduced S.specialFiber →
+        ¬ Function.Injective (AlgebraicGeometry.cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
+          (AlgebraicGeometry.Scheme.reductionι S.specialFiber) 1)) := by
   classical
   exact S.surjective_and_not_injective_of_isMinimal_associatedNumericalType _
     (Fintype.equivFin _).symm
@@ -204,31 +204,31 @@ omit [DecidableEq (irreducibleComponents S.specialFiber)] in
 of the first kind, with `gcd(m₁, …, mₙ) = 1` and `H⁰((X_k)_red, 𝒪) = k`,
 `dim H¹((X_k)_red, 𝒪) ≤ dim H¹(X_k, 𝒪)`, strictly when `X_k` is not reduced. -/
 theorem genus_reduction_le_and_lt_of_not_hasExceptionalCurveOfFirstKind
-    (hS : ¬ S.X.HasExceptionalCurveOfFirstKind)
+    (hS : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X))
     (hgcd : Finset.univ.gcd S.specialFiberMultiplicity = 1)
     (hred : IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫
-      (S.specialFiber.reductionι ≫ S.specialFiberToSpec).appTop)) :
-    genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) ≤ genus S.specialFiberToSpec ∧
-      (¬ IsReduced S.specialFiber →
-        genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) <
-          genus S.specialFiberToSpec) := by
+      ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec).appTop)) :
+    AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) ≤ AlgebraicGeometry.genus S.specialFiberToSpec ∧
+      (¬ AlgebraicGeometry.IsReduced S.specialFiber →
+        AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) <
+          AlgebraicGeometry.genus S.specialFiberToSpec) := by
   have hdimk : topologicalKrullDim S.specialFiber ≤ 1 :=
     (S.toRegularModelSituation.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le
-  have hle := genus_comp_le_of_isClosedImmersion S.k S.specialFiberToSpec hdimk
-    S.specialFiber.reductionι
+  have hle := AlgebraicGeometry.genus_comp_le_of_isClosedImmersion S.k S.specialFiberToSpec hdimk
+    (AlgebraicGeometry.Scheme.reductionι S.specialFiber)
   refine ⟨hle, fun hnr => lt_of_le_of_ne hle fun heq => ?_⟩
   obtain ⟨hsurj, hninj⟩ := S.surjective_and_not_injective_of_isMinimalModel
     (S.isMinimalModel hS) hgcd hred
   apply hninj hnr
   have key {Y : Scheme.{u}} (f : Y ⟶ Spec (.of S.k)) [IsProper f] :
-      FiniteDimensional S.k (cohomologyOverField S.k f (structureSheafModule Y) 1) ∧
-        genus f = Module.finrank S.k (cohomologyOverField S.k f (structureSheafModule Y) 1) := by
+      FiniteDimensional S.k (AlgebraicGeometry.cohomologyOverField S.k f (AlgebraicGeometry.structureSheafModule Y) 1) ∧
+        AlgebraicGeometry.genus f = Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k f (AlgebraicGeometry.structureSheafModule Y) 1) := by
     have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k f
-    have := finiteDimensional_cohomologyOverField_of_isProper S.k f (structureSheafModule Y) 1
-    exact ⟨this, by rw [genus_eq_finrank_structureSheafCohomology,
-      (structureSheafCohomologyIsoCohomologyOverField S.k f 1).toLinearEquiv.finrank_eq]⟩
+    have := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper S.k f (AlgebraicGeometry.structureSheafModule Y) 1
+    exact ⟨this, by rw [AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology,
+      (AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField S.k f 1).toLinearEquiv.finrank_eq]⟩
   obtain ⟨_, h₁⟩ := key S.specialFiberToSpec
-  obtain ⟨_, h₂⟩ := key (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
+  obtain ⟨_, h₂⟩ := key ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (h₁.symm.trans (heq.symm.trans h₂))).2 hsurj
 

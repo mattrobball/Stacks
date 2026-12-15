@@ -72,15 +72,17 @@ of the subpresheaf `Isom(x, y) ⊆ Mor(x, y)`, then the inclusion of the fibre i
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 open Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-! ### The 2-fibre product `𝒮 ×_{𝒮 × 𝒮, (x, y)} 𝒞/U`
 
@@ -97,7 +99,7 @@ namespace IsomPresheafTwoFibreProduct
 -- carries `set_option backward.isDefEq.respectTransparency false in`.
 
 set_option backward.isDefEq.respectTransparency false
-attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
   TwoFibreProductOver.snd Functor.ChoiceOfPullbacks.sliceFunctor
 
 noncomputable section
@@ -123,10 +125,10 @@ private lemma isHomLift_prod_snd {R S : 𝒞 × 𝒞} {u v : 𝒮 × 𝒮} {f : 
 /-- A pair of morphisms lifting a pair of morphisms lifts the pair through `p × p`. -/
 private lemma isHomLift_prod_mk {R S R' S' : 𝒞} {u v u' v' : 𝒮} {f : R ⟶ S} {g : R' ⟶ S'}
     {φ : u ⟶ v} {ψ : u' ⟶ v'} (hf : p.IsHomLift f φ) (hg : p.IsHomLift g ψ) :
-    (p.prod p).IsHomLift (Prod.mkHom f g) (Prod.mkHom φ ψ) := by
+    (p.prod p).IsHomLift (CategoryTheory.Prod.mkHom f g) (CategoryTheory.Prod.mkHom φ ψ) := by
   obtain ⟨⟩ := hf
   obtain ⟨⟩ := hg
-  exact .map (Prod.mkHom φ ψ)
+  exact .map (CategoryTheory.Prod.mkHom φ ψ)
 
 /-! #### The 2-fibre product and its projection -/
 
@@ -134,20 +136,20 @@ variable [p.IsFibered] {U : 𝒞} (x y : p.Fiber U)
 
 /-- The 2-fibre product `𝒮 ×_{𝒮 × 𝒮, (x, y)} 𝒞/U` of Stacks 04SI. -/
 noncomputable abbrev Tot :=
-  TwoFibreProductOver (p.prod' p) ((Over.forget U).prod' (Over.forget U)) (p.prod p)
-    (Functor.diag 𝒮)
-    ((p.chosenPullbacks.sliceFunctor x).prod' (p.chosenPullbacks.sliceFunctor y))
+  TwoFibreProductOver (p.prod' p) ((CategoryTheory.Over.forget U).prod' (CategoryTheory.Over.forget U)) (p.prod p)
+    (CategoryTheory.Functor.diag 𝒮)
+    (((chosenPullbacks p).sliceFunctor x).prod' ((chosenPullbacks p).sliceFunctor y))
 
 /-- The projection of the 2-fibre product of Stacks 04SI to the slice `𝒞/U`. -/
-noncomputable abbrev proj : Tot p x y ⥤ Over U :=
-  TwoFibreProductOver.snd (p.prod' p) ((Over.forget U).prod' (Over.forget U)) (p.prod p)
-    (Functor.diag 𝒮)
-    ((p.chosenPullbacks.sliceFunctor x).prod' (p.chosenPullbacks.sliceFunctor y))
+noncomputable abbrev proj : Tot p x y ⥤ CategoryTheory.Over U :=
+  TwoFibreProductOver.snd (p.prod' p) ((CategoryTheory.Over.forget U).prod' (CategoryTheory.Over.forget U)) (p.prod p)
+    (CategoryTheory.Functor.diag 𝒮)
+    (((chosenPullbacks p).sliceFunctor x).prod' ((chosenPullbacks p).sliceFunctor y))
 
 /-- The transition maps of the 1-morphism `𝒞/U ⥤ 𝒮` attached to `z` are the restriction maps of
 the chosen pullbacks of `z`. -/
-private lemma sliceFunctor_map_eq (z : p.Fiber U) {a b : Over U} (h : a ⟶ b) :
-    (p.chosenPullbacks.sliceFunctor z).map h = pullbackFiberMap p z h := rfl
+private lemma sliceFunctor_map_eq (z : p.Fiber U) {a b : CategoryTheory.Over U} (h : a ⟶ b) :
+    ((chosenPullbacks p).sliceFunctor z).map h = pullbackFiberMap p z h := rfl
 
 /-! #### The two components of the comparison isomorphism of an object -/
 
@@ -174,12 +176,12 @@ private lemma isHomLift_isoSnd_hom (P : Tot p x y) : p.IsHomLift (𝟙 P.y.left)
 private lemma isHomLift_isoFst_inv (P : Tot p x y) : p.IsHomLift (𝟙 P.y.left) (isoFst P).inv := by
   obtain ⟨base, z, a, hx', hy', i, v⟩ := P
   subst hy'
-  exact isHomLift_prod_fst p (@IsHomLift.lift_id_inv _ _ _ _ (p.prod p) _ _ _ i v)
+  exact isHomLift_prod_fst p (@CategoryTheory.IsHomLift.lift_id_inv _ _ _ _ (p.prod p) _ _ _ i v)
 
 private lemma isHomLift_isoSnd_inv (P : Tot p x y) : p.IsHomLift (𝟙 P.y.left) (isoSnd P).inv := by
   obtain ⟨base, z, a, hx', hy', i, v⟩ := P
   subst hy'
-  exact isHomLift_prod_snd p (@IsHomLift.lift_id_inv _ _ _ _ (p.prod p) _ _ _ i v)
+  exact isHomLift_prod_snd p (@CategoryTheory.IsHomLift.lift_id_inv _ _ _ _ (p.prod p) _ _ _ i v)
 
 /-! #### The section of `Isom(x, y)` attached to an object -/
 
@@ -197,34 +199,34 @@ private def thetaFibIso (P : Tot p x y) :
   Fiber.isoMk ((isoFst P).symm ≪≫ isoSnd P) (isHomLift_theta P)
 
 /-- The section of `Isom(x, y)` over `a` attached to an object of the 2-fibre product over `a`. -/
-private def sect (P : Tot p x y) : (p.isomPresheaf x y).obj (op P.y) :=
-  ⟨(thetaFibIso P).hom, inferInstanceAs (IsIso (thetaFibIso P).hom)⟩
+private def sect (P : Tot p x y) : ((isomPresheaf p x y)).obj (op P.y) :=
+  ⟨(thetaFibIso P).hom, inferInstanceAs (CategoryTheory.IsIso (thetaFibIso P).hom)⟩
 
 @[simp] private lemma sect_val_val (P : Tot p x y) :
     (sect P).val.val = (isoFst P).inv ≫ (isoSnd P).hom := rfl
 
-private lemma isomPresheaf_map_val {a b : Over U} (h : a ⟶ b)
-    (m : (p.isomPresheaf x y).obj (op b)) :
-    ((p.isomPresheaf x y).map h.op m).val = morRestrict p x y h m.val := rfl
+private lemma isomPresheaf_map_val {a b : CategoryTheory.Over U} (h : a ⟶ b)
+    (m : ((isomPresheaf p x y)).obj (op b)) :
+    (((isomPresheaf p x y)).map h.op m).val = morRestrict p x y h m.val := rfl
 
 /-! #### Morphisms of the 2-fibre product -/
 
 private lemma base_compat {P Q : Tot p x y} (χ : P.x ⟶ Q.x) (k : P.y ⟶ Q.y)
     (hχ : p.IsHomLift k.left χ) :
-    eqToHom P.hy.symm ≫ ((Over.forget U).prod' (Over.forget U)).map k ≫ eqToHom Q.hy
-      = eqToHom P.hx.symm ≫ (p.prod' p).map χ ≫ eqToHom Q.hx := by
+    CategoryTheory.eqToHom P.hy.symm ≫ ((CategoryTheory.Over.forget U).prod' (CategoryTheory.Over.forget U)).map k ≫ CategoryTheory.eqToHom Q.hy
+      = CategoryTheory.eqToHom P.hx.symm ≫ (p.prod' p).map χ ≫ CategoryTheory.eqToHom Q.hx := by
   have := hχ
-  have hfac := IsHomLift.fac' p k.left χ
-  refine Prod.hom_ext ?_ ?_ <;>
+  have hfac := CategoryTheory.IsHomLift.fac' p k.left χ
+  refine CategoryTheory.Prod.hom_ext ?_ ?_ <;>
     simp [hfac]
 
 /-- A morphism of the 2-fibre product built from its two components. -/
 private def homMk {P Q : Tot p x y} (χ : P.x ⟶ Q.x) (k : P.y ⟶ Q.y) (hχ : p.IsHomLift k.left χ)
     (w₁ : χ ≫ (isoFst Q).hom
-      = (isoFst P).hom ≫ (p.chosenPullbacks.sliceFunctor x).map k)
+      = (isoFst P).hom ≫ ((chosenPullbacks p).sliceFunctor x).map k)
     (w₂ : χ ≫ (isoSnd Q).hom
-      = (isoSnd P).hom ≫ (p.chosenPullbacks.sliceFunctor y).map k) : P ⟶ Q :=
-  TwoFibreProductOver.Hom.mk' χ k (base_compat χ k hχ) (Prod.hom_ext w₁ w₂)
+      = (isoSnd P).hom ≫ ((chosenPullbacks p).sliceFunctor y).map k) : P ⟶ Q :=
+  TwoFibreProductOver.Hom.mk' χ k (base_compat χ k hχ) (CategoryTheory.Prod.hom_ext w₁ w₂)
 
 @[simp] private lemma homMk_a {P Q : Tot p x y} (χ : P.x ⟶ Q.x) (k : P.y ⟶ Q.y) (hχ) (w₁) (w₂) :
     (homMk χ k hχ w₁ w₂).a = χ := rfl
@@ -234,27 +236,27 @@ private def homMk {P Q : Tot p x y} (χ : P.x ⟶ Q.x) (k : P.y ⟶ Q.y) (hχ : 
 
 private lemma isHomLift_homMk {P Q : Tot p x y} (χ : P.x ⟶ Q.x) (k : P.y ⟶ Q.y) (hχ) (w₁) (w₂) :
     (proj p x y).IsHomLift k (homMk χ k hχ w₁ w₂) :=
-  IsHomLift.of_fac' (proj p x y) k _ rfl rfl (by simp)
+  CategoryTheory.IsHomLift.of_fac' (proj p x y) k _ rfl rfl (by simp)
 
 private lemma w_fst {P Q : Tot p x y} (Φ : P ⟶ Q) :
     Φ.a ≫ (isoFst Q).hom
-      = (isoFst P).hom ≫ (p.chosenPullbacks.sliceFunctor x).map Φ.b := by
+      = (isoFst P).hom ≫ ((chosenPullbacks p).sliceFunctor x).map Φ.b := by
   simpa [isoFst] using congr_arg _root_.Prod.fst Φ.w
 
 private lemma w_snd {P Q : Tot p x y} (Φ : P ⟶ Q) :
     Φ.a ≫ (isoSnd Q).hom
-      = (isoSnd P).hom ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b := by
+      = (isoSnd P).hom ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b := by
   simpa [isoSnd] using congr_arg _root_.Prod.snd Φ.w
 
 /-- The `𝒮`-component of a morphism of the 2-fibre product is determined by its `𝒞/U`-component. -/
 private lemma hom_a_eq {P Q : Tot p x y} (Φ : P ⟶ Q) :
-    Φ.a = (isoFst P).hom ≫ (p.chosenPullbacks.sliceFunctor x).map Φ.b ≫ (isoFst Q).inv := by
-  rw [← Category.assoc, ← w_fst Φ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+    Φ.a = (isoFst P).hom ≫ ((chosenPullbacks p).sliceFunctor x).map Φ.b ≫ (isoFst Q).inv := by
+  rw [← CategoryTheory.Category.assoc, ← w_fst Φ, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 private lemma inv_comp_a {P Q : Tot p x y} (Φ : P ⟶ Q) :
     (isoFst P).inv ≫ Φ.a
-      = (p.chosenPullbacks.sliceFunctor x).map Φ.b ≫ (isoFst Q).inv := by
-  rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
+      = ((chosenPullbacks p).sliceFunctor x).map Φ.b ≫ (isoFst Q).inv := by
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_comp_inv]
   exact w_fst Φ
 
 /-! #### Objects of the 2-fibre product from sections of `Isom(x, y)` -/
@@ -262,66 +264,66 @@ private lemma inv_comp_a {P Q : Tot p x y} (Φ : P ⟶ Q) :
 variable (p x y)
 
 /-- The isomorphism `a^* x ≅ a^* y` of `𝒮` underlying a section of `Isom(x, y)` over `a`. -/
-private def sectIso (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) :
+private def sectIso (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) :
     (pullbackFiber p x a.hom).val ≅ (pullbackFiber p y a.hom).val :=
-  haveI : IsIso m.val := m.property
-  Fiber.fiberInclusion.mapIso (asIso m.val)
+  haveI : CategoryTheory.IsIso m.val := m.property
+  CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (CategoryTheory.asIso m.val)
 
 /-- The object `(a^* x, 𝟙, m)` of the 2-fibre product attached to a section `m` of `Isom(x, y)`
 over `a`. -/
-private def obj' (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) : Tot p x y where
-  base := ((Over.forget U).prod' (Over.forget U)).obj a
+private def obj' (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) : Tot p x y where
+  base := ((CategoryTheory.Over.forget U).prod' (CategoryTheory.Over.forget U)).obj a
   x := (pullbackFiber p x a.hom).val
   y := a
   hx := congrArg (fun t : 𝒞 => (t, t)) (pullbackFiber p x a.hom).property
   hy := rfl
-  iso := Iso.prod (Iso.refl _) (sectIso p x y a m)
-  vertical := isHomLift_prod_mk p (IsHomLift.id (pullbackFiber p x a.hom).property) m.val.property
+  iso := CategoryTheory.Iso.prod (CategoryTheory.Iso.refl _) (sectIso p x y a m)
+  vertical := isHomLift_prod_mk p (CategoryTheory.IsHomLift.id (pullbackFiber p x a.hom).property) m.val.property
 
-@[simp] private lemma obj'_y (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) :
+@[simp] private lemma obj'_y (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) :
     (obj' p x y a m).y = a := rfl
 
-@[simp] private lemma isoFst_obj' (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) :
-    isoFst (obj' p x y a m) = Iso.refl _ := rfl
+@[simp] private lemma isoFst_obj' (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) :
+    isoFst (obj' p x y a m) = CategoryTheory.Iso.refl _ := rfl
 
-@[simp] private lemma isoSnd_obj'_hom (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) :
+@[simp] private lemma isoSnd_obj'_hom (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) :
     (isoSnd (obj' p x y a m)).hom = m.val.val := rfl
 
-private lemma sect_obj' (a : Over U) (m : (p.isomPresheaf x y).obj (op a)) :
+private lemma sect_obj' (a : CategoryTheory.Over U) (m : ((isomPresheaf p x y)).obj (op a)) :
     sect (obj' p x y a m) = m :=
-  Subtype.ext (Subtype.ext (Category.id_comp _))
+  Subtype.ext (Subtype.ext (CategoryTheory.Category.id_comp _))
 
 /-- A morphism `obj' a m ⟶ P` over `h : a ⟶ P.y`, given that `m` is compatible with the section
 attached to `P`. -/
-private def liftHom (P : Tot p x y) {a : Over U} (h : a ⟶ P.y)
-    (m : (p.isomPresheaf x y).obj (op a))
-    (hm : m.val.val ≫ (p.chosenPullbacks.sliceFunctor y).map h
-      = (p.chosenPullbacks.sliceFunctor x).map h ≫ theta P) :
+private def liftHom (P : Tot p x y) {a : CategoryTheory.Over U} (h : a ⟶ P.y)
+    (m : ((isomPresheaf p x y)).obj (op a))
+    (hm : m.val.val ≫ ((chosenPullbacks p).sliceFunctor y).map h
+      = ((chosenPullbacks p).sliceFunctor x).map h ≫ theta P) :
     obj' p x y a m ⟶ P :=
-  homMk ((p.chosenPullbacks.sliceFunctor x).map h ≫ (isoFst P).inv) h
+  homMk (((chosenPullbacks p).sliceFunctor x).map h ≫ (isoFst P).inv) h
     (by
       have := isHomLift_isoFst_inv P
-      exact IsHomLift.comp_lift_id_right' p h.left _ P.y.left (isoFst P).inv)
+      exact CategoryTheory.IsHomLift.comp_lift_id_right' p h.left _ P.y.left (isoFst P).inv)
     (by simp)
-    (by rw [Category.assoc]; exact hm.symm)
+    (by rw [CategoryTheory.Category.assoc]; exact hm.symm)
 
-private lemma isHomLift_liftHom (P : Tot p x y) {a : Over U} (h : a ⟶ P.y)
-    (m : (p.isomPresheaf x y).obj (op a))
-    (hm : m.val.val ≫ (p.chosenPullbacks.sliceFunctor y).map h
-      = (p.chosenPullbacks.sliceFunctor x).map h ≫ theta P) :
+private lemma isHomLift_liftHom (P : Tot p x y) {a : CategoryTheory.Over U} (h : a ⟶ P.y)
+    (m : ((isomPresheaf p x y)).obj (op a))
+    (hm : m.val.val ≫ ((chosenPullbacks p).sliceFunctor y).map h
+      = ((chosenPullbacks p).sliceFunctor x).map h ≫ theta P) :
     (proj p x y).IsHomLift h (liftHom p x y P h m hm) :=
-  IsHomLift.of_fac' (proj p x y) h _ rfl rfl (by simp [liftHom])
+  CategoryTheory.IsHomLift.of_fac' (proj p x y) h _ rfl rfl (by simp [liftHom])
 
 /-- The object of the 2-fibre product over `a` obtained by restricting `P` along `h : a ⟶ P.y`. -/
-private def restrictObj (P : Tot p x y) {a : Over U} (h : a ⟶ P.y) : Tot p x y :=
-  obj' p x y a ((p.isomPresheaf x y).map h.op (sect P))
+private def restrictObj (P : Tot p x y) {a : CategoryTheory.Over U} (h : a ⟶ P.y) : Tot p x y :=
+  obj' p x y a (((isomPresheaf p x y)).map h.op (sect P))
 
 /-- The cartesian morphism `restrictObj P h ⟶ P` over `h`. -/
-private def restrictHom (P : Tot p x y) {a : Over U} (h : a ⟶ P.y) : restrictObj p x y P h ⟶ P :=
-  liftHom p x y P h ((p.isomPresheaf x y).map h.op (sect P))
+private def restrictHom (P : Tot p x y) {a : CategoryTheory.Over U} (h : a ⟶ P.y) : restrictObj p x y P h ⟶ P :=
+  liftHom p x y P h (((isomPresheaf p x y)).map h.op (sect P))
     (Functor.fiberInclusion_map_morRestrict_comp_pullbackFiberMap p x y h (sect P).val)
 
-private lemma isHomLift_restrictHom (P : Tot p x y) {a : Over U} (h : a ⟶ P.y) :
+private lemma isHomLift_restrictHom (P : Tot p x y) {a : CategoryTheory.Over U} (h : a ⟶ P.y) :
     (proj p x y).IsHomLift h (restrictHom p x y P h) :=
   isHomLift_liftHom p x y P h _ _
 
@@ -333,75 +335,75 @@ variable {p x y}
 `f.left`. -/
 private lemma isHomLift_isoFst_transition {Q R : Tot p x y} (f : R.y ⟶ Q.y) :
     p.IsHomLift f.left
-      ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv) := by
+      ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv) := by
   have hR := isHomLift_isoFst_hom R
   have hQ := isHomLift_isoFst_inv Q
   exact isHomLift_comp_of_isHomLift_id p _ _ f.left hR
-    (IsHomLift.comp_lift_id_right' p f.left _ Q.y.left (isoFst Q).inv)
+    (CategoryTheory.IsHomLift.comp_lift_id_right' p f.left _ Q.y.left (isoFst Q).inv)
 
 private lemma comp_a_eq {P Q R : Tot p x y} (Φ : Q ⟶ P) (Ψ : R ⟶ P) (f : R.y ⟶ Q.y)
     (hf : f ≫ Φ.b = Ψ.b) :
-    ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv) ≫ Φ.a
+    ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv) ≫ Φ.a
       = Ψ.a := by
-  rw [Category.assoc, Category.assoc, inv_comp_a Φ, ← Category.assoc
-    ((p.chosenPullbacks.sliceFunctor x).map f), ← Functor.map_comp, hf, ← Category.assoc,
-    ← w_fst Ψ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, inv_comp_a Φ, ← CategoryTheory.Category.assoc
+    (((chosenPullbacks p).sliceFunctor x).map f), ← CategoryTheory.Functor.map_comp, hf, ← CategoryTheory.Category.assoc,
+    ← w_fst Ψ, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 private lemma w_snd_lift {P Q R : Tot p x y} (Φ : Q ⟶ P) (Ψ : R ⟶ P) (f : R.y ⟶ Q.y)
     (hf : f ≫ Φ.b = Ψ.b) :
-    ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
+    ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
         ≫ (isoSnd Q).hom
-      = (isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map f := by
+      = (isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map f := by
   -- Both sides become equal after composing with the transition map along `Φ.b`.
-  have key : (((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
-        ≫ (isoSnd Q).hom) ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b
-      = ((isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map f)
-        ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b :=
-    calc (((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
-            ≫ (isoSnd Q).hom) ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b
-        = ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
-            ≫ ((isoSnd Q).hom ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b) :=
-          Category.assoc _ _ _
-      _ = ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
+  have key : (((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
+        ≫ (isoSnd Q).hom) ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b
+      = ((isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map f)
+        ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b :=
+    calc (((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
+            ≫ (isoSnd Q).hom) ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b
+        = ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
+            ≫ ((isoSnd Q).hom ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b) :=
+          CategoryTheory.Category.assoc _ _ _
+      _ = ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
             ≫ (Φ.a ≫ (isoSnd P).hom) := by rw [w_snd Φ]
-      _ = (((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
-            ≫ Φ.a) ≫ (isoSnd P).hom := (Category.assoc _ _ _).symm
+      _ = (((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
+            ≫ Φ.a) ≫ (isoSnd P).hom := (CategoryTheory.Category.assoc _ _ _).symm
       _ = Ψ.a ≫ (isoSnd P).hom := by rw [comp_a_eq Φ Ψ f hf]
-      _ = (isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map Ψ.b := w_snd Ψ
-      _ = (isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map (f ≫ Φ.b) := by rw [hf]
-      _ = ((isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map f)
-            ≫ (p.chosenPullbacks.sliceFunctor y).map Φ.b := by
-          rw [Functor.map_comp, Category.assoc]
+      _ = (isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map Ψ.b := w_snd Ψ
+      _ = (isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map (f ≫ Φ.b) := by rw [hf]
+      _ = ((isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map f)
+            ≫ ((chosenPullbacks p).sliceFunctor y).map Φ.b := by
+          rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   -- Both sides lie over `f.left`, so the strongly cartesian chosen lift separates them.
   have hSR := isHomLift_isoSnd_hom R
   have hSQ := isHomLift_isoSnd_hom Q
   have hχ := isHomLift_isoFst_transition f
   have hleft : p.IsHomLift f.left
-      (((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
+      (((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
         ≫ (isoSnd Q).hom) :=
-    IsHomLift.comp_lift_id_right' p f.left _ Q.y.left (isoSnd Q).hom
+    CategoryTheory.IsHomLift.comp_lift_id_right' p f.left _ Q.y.left (isoSnd Q).hom
   have hright : p.IsHomLift f.left
-      ((isoSnd R).hom ≫ (p.chosenPullbacks.sliceFunctor y).map f) :=
+      ((isoSnd R).hom ≫ ((chosenPullbacks p).sliceFunctor y).map f) :=
     isHomLift_comp_of_isHomLift_id p _ _ f.left hSR inferInstance
-  refine IsStronglyCartesian.ext p Q.y.hom (IsPreFibered.pullbackMap y.property Q.y.hom) f.left ?_
-  have hfac : (p.chosenPullbacks.sliceFunctor y).map Φ.b
-      ≫ IsPreFibered.pullbackMap y.property P.y.hom = IsPreFibered.pullbackMap y.property Q.y.hom :=
-    Functor.ChoiceOfPullbacks.sliceFunctor_map_fac p.chosenPullbacks y Φ.b
+  refine CategoryTheory.Functor.IsStronglyCartesian.ext p Q.y.hom (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property Q.y.hom) f.left ?_
+  have hfac : ((chosenPullbacks p).sliceFunctor y).map Φ.b
+      ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap y.property P.y.hom = CategoryTheory.Functor.IsPreFibered.pullbackMap y.property Q.y.hom :=
+    Functor.ChoiceOfPullbacks.sliceFunctor_map_fac (chosenPullbacks p) y Φ.b
   rw [← hfac,
-    ← Category.assoc _ ((p.chosenPullbacks.sliceFunctor y).map Φ.b)
-      (IsPreFibered.pullbackMap y.property P.y.hom),
-    ← Category.assoc _ ((p.chosenPullbacks.sliceFunctor y).map Φ.b)
-      (IsPreFibered.pullbackMap y.property P.y.hom), key]
+    ← CategoryTheory.Category.assoc _ (((chosenPullbacks p).sliceFunctor y).map Φ.b)
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property P.y.hom),
+    ← CategoryTheory.Category.assoc _ (((chosenPullbacks p).sliceFunctor y).map Φ.b)
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property P.y.hom), key]
 
 private lemma proj_isFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : 𝒞} (x y : p.Fiber U) :
-    (proj p x y).IsFiberedInGroupoids := by
+    (IsFiberedInGroupoids (proj p x y)) := by
   constructor
   · rintro V W f P rfl
     exact ⟨restrictObj p x y P f, restrictHom p x y P f, isHomLift_restrictHom p x y P f⟩
   · intro P Q R Φ Ψ f hf
     have hf' : f ≫ Φ.b = Ψ.b := hf
     have hχ := isHomLift_isoFst_transition f
-    refine ⟨homMk ((isoFst R).hom ≫ (p.chosenPullbacks.sliceFunctor x).map f ≫ (isoFst Q).inv)
+    refine ⟨homMk ((isoFst R).hom ≫ ((chosenPullbacks p).sliceFunctor x).map f ≫ (isoFst Q).inv)
       f hχ (by simp) (w_snd_lift Φ Ψ f hf'), ⟨rfl, ?_⟩, ?_⟩
     · exact TwoFibreProductOver.Hom.ext' (comp_a_eq Φ Ψ f hf') hf'
     · rintro X ⟨hX₁, hX₂⟩
@@ -409,20 +411,20 @@ private lemma proj_isFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : �
       refine TwoFibreProductOver.Hom.ext' ?_ hXb
       rw [hom_a_eq X, hXb, homMk_a]
 
-private lemma proj_fiber_isThin (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : 𝒞} (x y : p.Fiber U) (a : Over U) :
+private lemma proj_fiber_isThin (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : 𝒞} (x y : p.Fiber U) (a : CategoryTheory.Over U) :
     Quiver.IsThin ((proj p x y).Fiber a) := by
   intro A B
   refine ⟨fun X X' => ?_⟩
-  have hb : (Fiber.fiberInclusion.map X).b = (Fiber.fiberInclusion.map X').b :=
-    (IsHomLift.fac' (proj p x y) (𝟙 a) (Fiber.fiberInclusion.map X)).trans
-      (IsHomLift.fac' (proj p x y) (𝟙 a) (Fiber.fiberInclusion.map X')).symm
-  refine Fiber.hom_ext (TwoFibreProductOver.Hom.ext' ?_ hb)
-  rw [hom_a_eq (Fiber.fiberInclusion.map X), hom_a_eq (Fiber.fiberInclusion.map X'), hb]
+  have hb : (CategoryTheory.Functor.Fiber.fiberInclusion.map X).b = (CategoryTheory.Functor.Fiber.fiberInclusion.map X').b :=
+    (CategoryTheory.IsHomLift.fac' (proj p x y) (𝟙 a) (CategoryTheory.Functor.Fiber.fiberInclusion.map X)).trans
+      (CategoryTheory.IsHomLift.fac' (proj p x y) (𝟙 a) (CategoryTheory.Functor.Fiber.fiberInclusion.map X')).symm
+  refine CategoryTheory.Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext' ?_ hb)
+  rw [hom_a_eq (CategoryTheory.Functor.Fiber.fiberInclusion.map X), hom_a_eq (CategoryTheory.Functor.Fiber.fiberInclusion.map X'), hb]
 
 /-- **Stacks 04SI (1).** The projection `𝒮 ×_{𝒮 × 𝒮, (x, y)} 𝒞/U ⥤ 𝒞/U` is a category fibred in
 setoids over the slice `𝒞/U`. -/
 theorem proj_isFiberedInSetoids (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : 𝒞} (x y : p.Fiber U) :
-    (proj p x y).IsFiberedInSetoids where
+    (IsFiberedInSetoids (proj p x y)) where
   isFiberedInGroupoids := proj_isFiberedInGroupoids p x y
   fiber_isThin := proj_fiber_isThin p x y
 
@@ -447,8 +449,8 @@ private def objSectInv (P : Tot p x y) : P ⟶ obj' p x y P.y (sect P) :=
 
 private lemma isHomLift_objSectHom (P : Tot p x y) :
     (proj p x y).IsHomLift (𝟙 P.y) (objSectHom p x y P) :=
-  IsHomLift.of_fac' (proj p x y) (𝟙 P.y) _ rfl rfl (by
-    simp only [objSectHom, TwoFibreProductOver.snd_map, eqToHom_refl, Category.comp_id]
+  CategoryTheory.IsHomLift.of_fac' (proj p x y) (𝟙 P.y) _ rfl rfl (by
+    simp only [objSectHom, TwoFibreProductOver.snd_map, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
     rfl)
 
 /-- The standard object attached to the section of `Isom(x, y)` of `P` is isomorphic to `P`. -/
@@ -469,41 +471,41 @@ private lemma isoClassMk_obj'_sect (P : Tot p x y) :
       = isoClassMk (proj p x y) (⟨P, rfl⟩ : (proj p x y).Fiber P.y) :=
   isoClassMk_eq_of_iso (Fiber.isoMk (objSectIso p x y P) (isHomLift_objSectHom p x y P))
 
-@[simp] private lemma fiberInclusion_obj_mk {a : Over U} (Q : Tot p x y)
+@[simp] private lemma fiberInclusion_obj_mk {a : CategoryTheory.Over U} (Q : Tot p x y)
     (hQ : (proj p x y).obj Q = a) :
-    Fiber.fiberInclusion.obj (⟨Q, hQ⟩ : (proj p x y).Fiber a) = Q := rfl
+    CategoryTheory.Functor.Fiber.fiberInclusion.obj (⟨Q, hQ⟩ : (proj p x y).Fiber a) = Q := rfl
 
 /-- The map from sections of `Isom(x, y)` over `a` to isomorphism classes of objects of the fibre
 of the 2-fibre product over `a`. -/
-private def toClass (a : Over U) (m : ULift.{max u₁ v₁ u₂} ((p.isomPresheaf x y).obj (op a))) :
-    (proj p x y).isoClassPresheaf.obj (op a) :=
+private def toClass (a : CategoryTheory.Over U) (m : ULift.{max u₁ v₁ u₂} (((isomPresheaf p x y)).obj (op a))) :
+    (isoClassPresheaf (proj p x y)).obj (op a) :=
   isoClassMk (proj p x y) ⟨obj' p x y a m.down, rfl⟩
 
-private lemma toClass_bijective (a : Over U) : Function.Bijective (toClass p x y a) := by
+private lemma toClass_bijective (a : CategoryTheory.Over U) : Function.Bijective (toClass p x y a) := by
   constructor
   · intro m m' hmm
     obtain ⟨ι⟩ := exists_iso_of_isoClassMk_eq hmm
-    have hinst : (proj p x y).IsHomLift (𝟙 a) (Fiber.fiberInclusion.map ι.hom) := ι.hom.property
-    have hb : (Fiber.fiberInclusion.map ι.hom).b = 𝟙 a :=
-      (IsHomLift.eq_of_isHomLift (proj p x y) _ (Fiber.fiberInclusion.map ι.hom)).symm
-    have hIdx : (p.chosenPullbacks.sliceFunctor x).map (𝟙 a)
-        = 𝟙 ((p.chosenPullbacks.sliceFunctor x).obj a) :=
-      (p.chosenPullbacks.sliceFunctor x).map_id a
-    have hIdy : (p.chosenPullbacks.sliceFunctor y).map (𝟙 a)
-        = 𝟙 ((p.chosenPullbacks.sliceFunctor y).obj a) :=
-      (p.chosenPullbacks.sliceFunctor y).map_id a
-    have h1 := w_fst (Fiber.fiberInclusion.map ι.hom)
-    have h2 := w_snd (Fiber.fiberInclusion.map ι.hom)
+    have hinst : (proj p x y).IsHomLift (𝟙 a) (CategoryTheory.Functor.Fiber.fiberInclusion.map ι.hom) := ι.hom.property
+    have hb : (CategoryTheory.Functor.Fiber.fiberInclusion.map ι.hom).b = 𝟙 a :=
+      (CategoryTheory.IsHomLift.eq_of_isHomLift (proj p x y) _ (CategoryTheory.Functor.Fiber.fiberInclusion.map ι.hom)).symm
+    have hIdx : ((chosenPullbacks p).sliceFunctor x).map (𝟙 a)
+        = 𝟙 (((chosenPullbacks p).sliceFunctor x).obj a) :=
+      ((chosenPullbacks p).sliceFunctor x).map_id a
+    have hIdy : ((chosenPullbacks p).sliceFunctor y).map (𝟙 a)
+        = 𝟙 (((chosenPullbacks p).sliceFunctor y).obj a) :=
+      ((chosenPullbacks p).sliceFunctor y).map_id a
+    have h1 := w_fst (CategoryTheory.Functor.Fiber.fiberInclusion.map ι.hom)
+    have h2 := w_snd (CategoryTheory.Functor.Fiber.fiberInclusion.map ι.hom)
     rw [hb, hIdx] at h1
     rw [hb, hIdy] at h2
-    simp only [fiberInclusion_obj_mk, isoFst_obj', Iso.refl_hom, Category.comp_id,
-      Category.id_comp] at h1
+    simp only [fiberInclusion_obj_mk, isoFst_obj', CategoryTheory.Iso.refl_hom, CategoryTheory.Category.comp_id,
+      CategoryTheory.Category.id_comp] at h1
     simp only [fiberInclusion_obj_mk, isoSnd_obj'_hom, h1] at h2
-    have e1 : (m.down).val.val ≫ 𝟙 ((p.chosenPullbacks.sliceFunctor y).obj a) = (m.down).val.val :=
-      Category.comp_id _
-    have e2 : 𝟙 ((p.chosenPullbacks.sliceFunctor x).obj
+    have e1 : (m.down).val.val ≫ 𝟙 (((chosenPullbacks p).sliceFunctor y).obj a) = (m.down).val.val :=
+      CategoryTheory.Category.comp_id _
+    have e2 : 𝟙 (((chosenPullbacks p).sliceFunctor x).obj
         a) ≫ (m'.down).val.val = (m'.down).val.val :=
-      Category.id_comp _
+      CategoryTheory.Category.id_comp _
     refine ULift.ext (Subtype.ext (Subtype.ext ?_))
     rw [← e1, ← h2, e2]
   · intro c
@@ -513,9 +515,9 @@ private lemma toClass_bijective (a : Over U) : Function.Bijective (toClass p x y
 
 /-- The bijection between sections of `Isom(x, y)` over `a` and isomorphism classes of objects of
 the fibre of the 2-fibre product over `a`. -/
-private noncomputable def equivAt (a : Over U) :
-    ULift.{max u₁ v₁ u₂} ((p.isomPresheaf x y).obj (op a)) ≃
-      (proj p x y).isoClassPresheaf.obj (op a) :=
+private noncomputable def equivAt (a : CategoryTheory.Over U) :
+    ULift.{max u₁ v₁ u₂} (((isomPresheaf p x y)).obj (op a)) ≃
+      (isoClassPresheaf (proj p x y)).obj (op a) :=
   Equiv.ofBijective _ (toClass_bijective p x y a)
 
 private lemma equivAt_symm_isoClassMk (P : Tot p x y) :
@@ -525,17 +527,17 @@ private lemma equivAt_symm_isoClassMk (P : Tot p x y) :
   rw [Equiv.symm_apply_eq]
   exact (isoClassMk_obj'_sect p x y P).symm
 
-private lemma equivAt_naturality {a a' : Over U} (h : a' ⟶ a)
-    (c : (proj p x y).isoClassPresheaf.obj (op a)) :
-    (equivAt p x y a').symm ((proj p x y).isoClassPresheaf.map h.op c)
-      = ULift.up ((p.isomPresheaf x y).map h.op ((equivAt p x y a).symm c).down) := by
+private lemma equivAt_naturality {a a' : CategoryTheory.Over U} (h : a' ⟶ a)
+    (c : (isoClassPresheaf (proj p x y)).obj (op a)) :
+    (equivAt p x y a').symm ((isoClassPresheaf (proj p x y)).map h.op c)
+      = ULift.up (((isomPresheaf p x y)).map h.op ((equivAt p x y a).symm c).down) := by
   obtain ⟨A, rfl⟩ := isoClassMk_surjective (U := a) c
   obtain ⟨P, rfl⟩ := A
   rw [equivAt_symm_isoClassMk]
   have hlift := isHomLift_restrictHom p x y P h
   have hsc : (proj p x y).IsStronglyCartesian h (restrictHom p x y P h) :=
     (proj_isFiberedInGroupoids p x y).isStronglyCartesian_homLift h _
-  have hstep : (proj p x y).isoClassPresheaf.map h.op
+  have hstep : (isoClassPresheaf (proj p x y)).map h.op
         (isoClassMk (proj p x y) (⟨P, rfl⟩ : (proj p x y).Fiber ((proj p x y).obj P)))
       = isoClassMk (proj p x y) ⟨restrictObj p x y P h, rfl⟩ :=
     (isoClassMk_eq_pullbackFiber_of_isCartesian h ⟨P, rfl⟩ ⟨restrictObj p x y P h, rfl⟩
@@ -550,8 +552,8 @@ fibred in setoids — is `Isom(x, y)`. The identification sends the class of an 
 `CategoryTheory.Functor.isFiberedInSetoids_and_isoClassPresheaf_iso_isomPresheaf`. -/
 @[no_expose]
 noncomputable def presheafIso :
-    (proj p x y).isoClassPresheaf ≅ p.isomPresheaf x y ⋙ uliftFunctor.{max u₁ v₁ u₂, v₂} :=
-  NatIso.ofComponents (fun a => (Equiv.toIso (equivAt p x y a.unop)).symm)
+    (isoClassPresheaf (proj p x y)) ≅ (isomPresheaf p x y) ⋙ CategoryTheory.uliftFunctor.{max u₁ v₁ u₂, v₂} :=
+  CategoryTheory.NatIso.ofComponents (fun a => (Equiv.toIso (equivAt p x y a.unop)).symm)
     (fun {_ _} f => by
       ext c
       exact equivAt_naturality p x y f.unop c)
@@ -583,9 +585,9 @@ of such a triple. -/
 @[no_expose, stacks 04SI]
 noncomputable def isFiberedInSetoids_and_isoClassPresheaf_iso_isomPresheaf
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {U : 𝒞} (x y : p.Fiber U) :
-    PProd (IsomPresheafTwoFibreProduct.proj p x y).IsFiberedInSetoids
-      { e : (IsomPresheafTwoFibreProduct.proj p x y).isoClassPresheaf ≅
-          p.isomPresheaf x y ⋙ uliftFunctor.{max u₁ v₁ u₂, v₂} //
+    PProd (IsFiberedInSetoids (IsomPresheafTwoFibreProduct.proj p x y))
+      { e : (isoClassPresheaf (IsomPresheafTwoFibreProduct.proj p x y)) ≅
+          (isomPresheaf p x y) ⋙ CategoryTheory.uliftFunctor.{max u₁ v₁ u₂, v₂} //
         ∀ P : IsomPresheafTwoFibreProduct.Tot p x y,
           (e.hom.app (op P.y) (isoClassMk _ ⟨P, rfl⟩)).down.val.val = P.iso.inv.1 ≫ P.iso.hom.2 } :=
   ⟨IsomPresheafTwoFibreProduct.proj_isFiberedInSetoids p x y,
@@ -596,3 +598,4 @@ noncomputable def isFiberedInSetoids_and_isoClassPresheaf_iso_isomPresheaf
 end CategoryTheory.Functor
 
 end
+end Stacks

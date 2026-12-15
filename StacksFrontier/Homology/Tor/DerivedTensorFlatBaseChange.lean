@@ -47,14 +47,16 @@ testing vanishing of a morphism into the obstruction target uses only invertibil
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -271,3 +273,4 @@ theorem nonempty_derivedTensor_single_extendScalars_iso_single (φ : A →+* P) 
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

@@ -87,6 +87,7 @@ The rank-`r` variant is included as well.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 
@@ -163,7 +164,7 @@ over `R_{f i}`, i.e. has a basis indexed by `Fin r`. -/
 def Module.IsFiniteLocallyFreeOfRank (R : Type u) [CommRing R] (M : Type v)
     [AddCommGroup M] [Module R M] (r : ℕ) : Prop :=
   ∃ (ι : Type u) (f : ι → R), Ideal.span (Set.range f) = ⊤ ∧
-    ∀ i, Nonempty (Basis (Fin r) (Localization.Away (f i))
+    ∀ i, Nonempty (_root_.Module.Basis (Fin r) (Localization.Away (f i))
       (LocalizedModule (Submonoid.powers (f i)) M))
 
 /-!
@@ -1468,7 +1469,7 @@ immersion factorisation `D(f) ⟶ U`; transport the iso through `restrictFunctor
 with the coproduct defining `free`, sending `unit ↦ unit`). -/
 theorem isLocallyFree_iff_basicOpen
     (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M] :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsLocallyFree ↔
+    (AlgebraicGeometry.Scheme.Modules.IsLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))) ↔
       ∀ x : PrimeSpectrum R, ∃ (f : R) (_ : x ∈ PrimeSpectrum.basicOpen f) (I : Type u),
         Nonempty
           ((AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).restrict
@@ -1555,7 +1556,7 @@ finite index set `I`, since the index is unchanged by restriction of the free
 sheaf. -/
 theorem isFiniteLocallyFree_iff_basicOpen
     (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M] :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsFiniteLocallyFree ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))) ↔
       ∀ x : PrimeSpectrum R, ∃ (f : R) (_ : x ∈ PrimeSpectrum.basicOpen f) (I : Type u)
         (_ : Finite I),
         Nonempty
@@ -1596,8 +1597,8 @@ of `M~` is equivalent to a rank-`r` witness on standard opens.  INFORMAL PROOF:
 identical to Helper 2 with the fixed index set `ULift (Fin r)`. -/
 theorem isFiniteLocallyFreeOfRank_iff_basicOpen
     (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M] (r : ℕ) :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsFiniteLocallyFreeOfRank
-        r ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))
+        r) ↔
       ∀ x : PrimeSpectrum R, ∃ (f : R) (_ : x ∈ PrimeSpectrum.basicOpen f),
         Nonempty
           ((AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).restrict
@@ -1640,7 +1641,7 @@ PROOF (complete modulo the two helper lemmas): rewrite the sheaf side via
 @[stacks 05JM]
 theorem tilde_isLocallyFree_iff (R : Type u) [CommRing R] (M : Type u)
     [AddCommGroup M] [Module R M] :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsLocallyFree ↔
+    (AlgebraicGeometry.Scheme.Modules.IsLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))) ↔
       Module.IsLocallyFree R M := by
   rw [isLocallyFree_iff_basicOpen]
   constructor
@@ -1666,7 +1667,7 @@ Statement 1, now carrying the finiteness witness `Finite I` through the helpers.
 @[stacks 05JM, ega "III 7.9.1" "M proj f.t. <=> M~ l.f."]
 theorem tilde_isFiniteLocallyFree_iff (R : Type u) [CommRing R] (M : Type u)
     [AddCommGroup M] [Module R M] :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsFiniteLocallyFree ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))) ↔
       Module.IsFiniteLocallyFree R M := by
   rw [isFiniteLocallyFree_iff_basicOpen]
   constructor
@@ -1692,8 +1693,8 @@ PROOF (complete modulo `isFiniteLocallyFreeOfRank_iff_basicOpen` and
 index set `ULift (Fin r)` carried through the helpers. -/
 theorem tilde_isFiniteLocallyFreeOfRank_iff (R : Type u) [CommRing R] (M : Type u)
     [AddCommGroup M] [Module R M] (r : ℕ) :
-    (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M)).IsFiniteLocallyFreeOfRank
-        r ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R M))
+        r) ↔
       Module.IsFiniteLocallyFreeOfRank R M r := by
   rw [isFiniteLocallyFreeOfRank_iff_basicOpen]
   constructor
@@ -1708,3 +1709,4 @@ theorem tilde_isFiniteLocallyFreeOfRank_iff (R : Type u) [CommRing R] (M : Type 
     rintro ⟨ι, f, hspan, hbasis⟩ x
     obtain ⟨i, hi⟩ := exists_mem_basicOpen_of_span_eq_top hspan x
     exact ⟨f i, hi, (tilde_restrict_basicOpen_rank_iff R M (f i) r).mpr (hbasis i)⟩
+end Stacks

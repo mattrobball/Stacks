@@ -30,13 +30,15 @@ sections of the inverse image along the small pro-étale morphism induced by `f`
 * [Stacks Project, Tag 0F65](https://stacks.math.columbia.edu/tag/0F65)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -89,7 +91,7 @@ public noncomputable def smallProetale_inverseImageSectionsIso :
           cases hobj
           exact congrArg (fun k => k x) (α.hom.naturality hFU.inv.op).symm)
     exact Functor.isoWhiskerRight
-      (F.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1)) J K)
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous F (Type (u + 1)) J K))
       sectionsU ≪≫ hEval
   exact Functor.isoWhiskerLeft I.inverseImage
       (Sheaf.ΓNatIsoSheafSections J (Type (u + 1)) hU) ≪≫ hsections
@@ -125,3 +127,4 @@ public noncomputable def bigProetaleInverseImageSectionsIso :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

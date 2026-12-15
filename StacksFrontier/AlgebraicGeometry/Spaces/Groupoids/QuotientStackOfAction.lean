@@ -64,17 +64,19 @@ repackaging intervenes between the source's data and the groupoid.
 * [Stacks Project, Tag 02ZP](https://stacks.math.columbia.edu/tag/02ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **Stacks 044Q, part (2).** The quotient stack `[X/G]` of an action of a group algebraic
 space `G` over `B` on an algebraic space `X` over `B`, as a category over the big fppf site: the
@@ -91,14 +93,14 @@ noncomputable abbrev quotientStackOfAction
 theorem isStack_quotientStackOfAction
     (B : AlgebraicSpaces C S hS) (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left) :
-    (quotientStackOfAction B G X hG hX).p.IsStack (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStack (quotientStackOfAction B G X hG hX).p (BigFppfOver.topology C S hS)) :=
   isStack_quotientStack _
 
 /-- The quotient stack of an action is fibred in groupoids. -/
 theorem isFiberedInGroupoids_quotientStackOfAction
     (B : AlgebraicSpaces C S hS) (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left) :
-    (quotientStackOfAction B G X hG hX).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (quotientStackOfAction B G X hG hX).p) :=
   isFiberedInGroupoids_quotientStack _
 
 /-- The quotient stack of an action is a stack in groupoids over the big fppf site, in the sense
@@ -106,10 +108,11 @@ of Stacks 02ZI: the two clauses above together. -/
 theorem isStackInGroupoids_quotientStackOfAction
     (B : AlgebraicSpaces C S hS) (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left) :
-    Functor.IsStackInGroupoids (quotientStackOfAction B G X hG hX).p
+    CategoryTheory.Functor.IsStackInGroupoids (quotientStackOfAction B G X hG hX).p
       (BigFppfOver.topology C S hS) :=
   isStackInGroupoids_quotientStack _
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

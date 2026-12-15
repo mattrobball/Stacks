@@ -67,15 +67,17 @@ point of the base change back down.
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace IsThickening
 
@@ -171,3 +173,4 @@ theorem mem_spacesEtaleTopology_iff_functorPushforward_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

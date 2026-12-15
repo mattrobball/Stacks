@@ -72,13 +72,15 @@ Tag 03TT reaches the hypothesis here.
 * [Stacks Project, Tag 04H2](https://stacks.math.columbia.edu/tag/04H2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -91,7 +93,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceHasSheafify
@@ -114,11 +116,11 @@ public theorem isConservativeFamilyOfPoints_uliftGeometricSitePointOver
     ObjectProperty.IsConservativeFamilyOfPoints
       (ObjectProperty.ofObj (fun (ψ : Σ (Φ :
           (ObjectProperty.ofObj (fun x : ↥X.obj =>
-            (geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) w})).FullSubcategory),
+            (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w} (geometricSitePoint B X (.ofPoint X.obj x))))).FullSubcategory),
           Φ.obj.fiber.obj V) => ψ.1.obj.over ψ.2)) := by
   have h₁ : (SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (max (u + 1) w)) :=
-    GrothendieckTopology.wEqualsLocallyBijective_type _
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type _
   have h₂ : HasSheafify (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) w)) :=
     Stacks.Sites.SheafSection.hasSheafify_type_of_essentiallySmall _
   have h₃ : HasSheafify ((SmallEtale.topology B X.obj X.property).over V)
@@ -140,14 +142,14 @@ the same two pieces: the collapse of the universe lift at a geometric point and 
 of the stalk with the fibre, here on the slice. -/
 public def etaleModuleStalkOverFiberIso (s : GeometricPoint X.obj)
     {V : SmallEtale B X.obj X.property}
-    (x : ((geometricSitePoint B X s).ulift.{max (u + 1) w r}).fiber.obj V)
+    (x : ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))).fiber.obj V)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) :
     (ModuleCat.uliftFunctor.{max (u + 1) r} Λ).obj
         ((etaleModuleStalkFunctor B X Λ s).obj F) ≅
       (ModuleCat.restrictScalars
           (constantCoefficientRingOverFiberEquiv.{u, w, r} B X Λ
-            ((geometricSitePoint B X s).ulift.{max (u + 1) w r}) x).toRingHom).obj
-        (Stacks.moduleStalk (((geometricSitePoint B X s).ulift.{max (u + 1) w r}).over x)
+            ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))) x).toRingHom).obj
+        (Stacks.moduleStalk (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))).over x)
           ((constantCoefficientRingedSite.{u, w, r} B X Λ).over V).O
           ((SheafOfModules.overFunctor
               (Stacks.commRingSheafToRingSheaf.{u, u + 1, max (u + 1) w r}
@@ -155,7 +157,7 @@ public def etaleModuleStalkOverFiberIso (s : GeometricPoint X.obj)
             ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).obj F))) :=
   (upliftedEtaleFiberIso.{u, w, r} B X Λ s F).symm ≪≫
     moduleSheafOverConstantCoefficientsOverFiberIso.{u, w, r} B X Λ
-      ((geometricSitePoint B X s).ulift.{max (u + 1) w r}) x F
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))) x F
 
 omit [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
@@ -171,9 +173,9 @@ restricted constant coefficient ring sheaf with `Λ`. -/
 public theorem isFlatModuleStalk_over_of_flat_etaleModuleStalk
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
     (s : GeometricPoint X.obj) {V : SmallEtale B X.obj X.property}
-    (x : ((geometricSitePoint B X s).ulift.{max (u + 1) w r}).fiber.obj V)
+    (x : ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))).fiber.obj V)
     (hflat : Module.Flat Λ ((etaleModuleStalkFunctor B X Λ s).obj F)) :
-    Stacks.IsFlatModuleStalk (((geometricSitePoint B X s).ulift.{max (u + 1) w r}).over x)
+    Stacks.IsFlatModuleStalk (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))).over x)
       ((constantCoefficientRingedSite.{u, w, r} B X Λ).over V).O
       ((SheafOfModules.overFunctor
           (Stacks.commRingSheafToRingSheaf.{u, u + 1, max (u + 1) w r}
@@ -184,7 +186,7 @@ public theorem isFlatModuleStalk_over_of_flat_etaleModuleStalk
     have := hflat
     Module.Flat.ulift (R := Λ) (M := ((etaleModuleStalkFunctor B X Λ s).obj F))
   set e := constantCoefficientRingOverFiberEquiv.{u, w, r} B X Λ
-    ((geometricSitePoint B X s).ulift.{max (u + 1) w r}) x with he
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))) x with he
   set g := (etaleModuleStalkOverFiberIso.{u, w, r} B X Λ s x F).symm.toLinearEquiv with hg
   refine flat_of_semilinear_equiv e.symm g.toAddEquiv (fun c m => ?_)
   exact (congrArg g (congrArg (· • m) (e.apply_symm_apply c).symm)).trans
@@ -225,7 +227,7 @@ public theorem isFlat_over_moduleSheafOverConstantCoefficients_of_forall_flat
   refine Stacks.isFlat_of_forall_isFlatModuleStalk
     ((constantCoefficientRingedSite.{u, w, r} B X Λ).over V).O _
     (fun (ψ : Σ (Φ : (ObjectProperty.ofObj (fun y : ↥X.obj =>
-        (geometricSitePoint B X (.ofPoint X.obj y)).ulift.{max (u + 1) w r})).FullSubcategory),
+        (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X (.ofPoint X.obj y))))).FullSubcategory),
         Φ.obj.fiber.obj V) => ψ.1.obj.over ψ.2)
     (isConservativeFamilyOfPoints_uliftGeometricSitePointOver.{u, max w r} B X V) (fun ψ => ?_)
   obtain ⟨⟨Φ, hΦ⟩, y⟩ := ψ
@@ -237,3 +239,4 @@ public theorem isFlat_over_moduleSheafOverConstantCoefficients_of_forall_flat
 end AlgebraicGeometry
 
 end
+end Stacks

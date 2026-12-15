@@ -12,15 +12,17 @@ sends the section of `(π ∘ ι)^*𝒪_X` given by the unit function to `1` ove
 admitting chart diagrams over `ι` and `π`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U P X : AlgebraicSpaces B S hS} (ι : U ⟶ P) (π : P ⟶ X)
 
 /-- The identification `ι^*𝒪_P ≅ (π ∘ ι)^*𝒪_X` of the unit identification along `π` and the
@@ -97,3 +99,4 @@ theorem modulePullbackUnitCompIso_inv_comp_unitIso_unit {Uc : SmallEtale B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

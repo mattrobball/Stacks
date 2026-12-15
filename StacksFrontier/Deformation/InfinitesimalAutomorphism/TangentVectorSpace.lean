@@ -71,11 +71,12 @@ of `k[ε] ×_k k[ε]` is used.
 * [Stacks Project, Tag 06JV](https://stacks.math.columbia.edu/tag/06JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing CategoryTheory.Limits
+open _root_.CategoryTheory _root_.IsLocalRing _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁
 
@@ -1491,3 +1492,4 @@ end Compare
 end Deformation
 
 end
+end Stacks

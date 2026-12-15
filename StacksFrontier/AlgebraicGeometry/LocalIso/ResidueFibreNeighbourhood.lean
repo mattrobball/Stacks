@@ -93,7 +93,7 @@ This is the local-to-global form of the residue fibre criterion: the pointwise c
 every point of `Z` in the stalkwise isomorphism locus, that locus is open because the target is
 coherent, and a morphism restricts to an isomorphism over any open contained in it. -/
 theorem exists_isIso_restrictFunctor_map_of_forall_isIso_residuePullback {F G : X.Modules}
-    [F.IsFiniteType] [hG : _root_.SheafOfModules.IsCoherent G]
+    [F.IsFiniteType] [hG : Root.SheafOfModules.IsCoherent G]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) F]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G]
     (α : F ⟶ G) (Z : Set X)

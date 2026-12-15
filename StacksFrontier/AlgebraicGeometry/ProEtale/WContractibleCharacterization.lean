@@ -42,6 +42,7 @@ condition (2) specializes to the hypothesis of Lemma 097V
 * [Stacks Project, Tag 097V](https://stacks.math.columbia.edu/tag/097V)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 @[expose] public section
@@ -49,6 +50,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **Lemma 0982, (1) ⇒ (2).** A w-contractible ring retracts every faithfully flat ind-étale
 algebra over it, ind-étaleness being taken in the categorical form
@@ -79,3 +81,4 @@ theorem strictlyHenselian_atPrime_of_ind_etale_retraction (A : Type u) [CommRing
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

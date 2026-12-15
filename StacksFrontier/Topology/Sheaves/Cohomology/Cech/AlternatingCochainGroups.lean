@@ -12,6 +12,7 @@ public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -863,3 +864,4 @@ theorem c_chainMap (p : ℕ) (s : OrdCochain U ℱ p) :
   rw [c_on_ord U ℱ s ⟨i ∘ j.succAbove, strictMono_omit hi j⟩]
 
 end CechCochains
+end Stacks

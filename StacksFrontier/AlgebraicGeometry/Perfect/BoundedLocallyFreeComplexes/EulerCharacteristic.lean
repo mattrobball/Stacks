@@ -42,7 +42,7 @@ mapping cones and vanishes on acyclic complexes whose modules of cycles are fini
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open Stacks.FiniteLocallyFree StrictlyPerfect
+open Stacks.FiniteLocallyFree _root_.Stacks.StrictlyPerfect
 open CategoryTheory.Pretriangulated
 
 universe u
@@ -56,17 +56,17 @@ variable (X : Scheme.{u})
 /-- Isomorphic `𝒪_X`-modules have the same class in `K₀(Vect(X))`; no finite local freeness is
 assumed. -/
 theorem classOf_eq_of_iso' {M N : X.Modules} (e : M ≅ N) :
-    VectorBundleKZero.classOf X M = VectorBundleKZero.classOf X N := by
+    AlgebraicGeometry.VectorBundleKZero.classOf X M = AlgebraicGeometry.VectorBundleKZero.classOf X N := by
   by_cases hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M
-  · exact VectorBundleKZero.classOf_eq_of_iso e hM
-  · rw [VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM,
-      VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree N
+  · exact AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso e hM
+  · rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM,
+      AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree N
         (fun hN => hM (@IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _ e.symm hN))]
 
 /-- The class of a zero `𝒪_X`-module in `K₀(Vect(X))` is zero. -/
 theorem classOf_eq_zero_of_isZero {M : X.Modules} (hM : IsZero M) :
-    VectorBundleKZero.classOf X M = 0 :=
-  (classOf_eq_of_iso' X (hM.iso (isZero_zero _))).trans (VectorBundleKZero.classOf_zero X)
+    AlgebraicGeometry.VectorBundleKZero.classOf X M = 0 :=
+  (classOf_eq_of_iso' X (hM.iso (isZero_zero _))).trans (AlgebraicGeometry.VectorBundleKZero.classOf_zero X)
 
 /-! ### Mapping cones -/
 
@@ -101,8 +101,8 @@ theorem mappingCone_mem {K L : CochainComplex X.Modules ℤ} (f : K ⟶ L)
 theorem classOf_mappingCone_X {K L : CochainComplex X.Modules ℤ} (f : K ⟶ L)
     (hK : boundedFiniteLocallyFreeComplex X K) (hL : boundedFiniteLocallyFreeComplex X L)
     (i : ℤ) :
-    VectorBundleKZero.classOf X ((CochainComplex.mappingCone f).X i) =
-      VectorBundleKZero.classOf X (K.X (i + 1)) + VectorBundleKZero.classOf X (L.X i) := by
+    AlgebraicGeometry.VectorBundleKZero.classOf X ((CochainComplex.mappingCone f).X i) =
+      AlgebraicGeometry.VectorBundleKZero.classOf X (K.X (i + 1)) + AlgebraicGeometry.VectorBundleKZero.classOf X (L.X i) := by
   have hcone := (mappingCone_mem X f hK hL).2 i
   let Y : RingedSpace.{u, u} := X.toRingedSpace
   let M : OXMod.{u} Y := K.X (i + 1)
@@ -114,8 +114,8 @@ theorem classOf_mappingCone_X {K L : CochainComplex X.Modules ℤ} (f : K ⟶ L)
   have hw : ι ≫ π = 0 := biprod.inl_snd
   have hmono : Mono ι := inferInstanceAs (Mono (biprod.inl : M ⟶ M ⊞ N))
   have hepi : Epi π := inferInstanceAs (Epi (biprod.snd : M ⊞ N ⟶ N))
-  exact (VectorBundleKZero.classOf_eq_of_iso e hcone).trans
-    (@VectorBundleKZero.classOf_shortExact X M _ N ι π hmono hepi hw (hK.2 (i + 1))
+  exact (AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso e hcone).trans
+    (@AlgebraicGeometry.VectorBundleKZero.classOf_shortExact X M _ N ι π hmono hepi hw (hK.2 (i + 1))
       (@IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _ e hcone) (hL.2 i)
       (ShortComplex.Splitting.ofHasBinaryBiproduct M N).exact)
 
@@ -126,14 +126,14 @@ alternating sum `Σᵢ (-1)ⁱ [ℰⁱ]` of the classes of its terms. The sum is
 no boundedness hypothesis enters the definition; for a bounded complex it is the finite sum over
 any interval containing the degrees where the complex is nonzero. -/
 @[sga "6 0 3.1" "partial"]
-def eulerCharComplex (E : CochainComplex X.Modules ℤ) : VectorBundleKZero X :=
-  ∑ᶠ i : ℤ, (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i)
+def eulerCharComplex (E : CochainComplex X.Modules ℤ) : AlgebraicGeometry.VectorBundleKZero X :=
+  ∑ᶠ i : ℤ, (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i)
 
 /-- On a complex strictly supported in the degrees `a ≤ i ≤ b`, the summands of the Euler
 characteristic vanish outside `Finset.Icc a b`. -/
 theorem eulerCharComplex_support_subset (E : CochainComplex X.Modules ℤ) (a b : ℤ)
     (hge : E.IsStrictlyGE a) (hle : E.IsStrictlyLE b) :
-    (Function.support fun i : ℤ => (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i)) ⊆
+    (Function.support fun i : ℤ => (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i)) ⊆
       (Finset.Icc a b : Set ℤ) := by
   intro i hi
   by_contra hnot
@@ -149,7 +149,7 @@ finite sum over `Finset.Icc a b`. -/
 theorem eulerCharComplex_eq_sum (E : CochainComplex X.Modules ℤ) (a b : ℤ)
     (hge : E.IsStrictlyGE a) (hle : E.IsStrictlyLE b) :
     eulerCharComplex X E =
-      ∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i) :=
+      ∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i) :=
   finsum_eq_sum_of_support_subset _ (eulerCharComplex_support_subset X E a b hge hle)
 
 /-- Isomorphic complexes have the same Euler characteristic. -/
@@ -163,7 +163,7 @@ modules have finite support. -/
 theorem eulerCharComplex_support_finite (E : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) :
     (Function.support fun i : ℤ =>
-      (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i)).Finite := by
+      (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i)).Finite := by
   obtain ⟨a, ha⟩ := (CochainComplex.plus_iff X.Modules E).mp hE.1.1
   obtain ⟨b, hb⟩ := (CochainComplex.minus_iff _ E).mp hE.1.2
   exact (Finset.finite_toSet (Finset.Icc a b)).subset
@@ -180,10 +180,10 @@ theorem eulerCharComplex_mappingCone {K L : CochainComplex X.Modules ℤ} (f : K
     (hK : boundedFiniteLocallyFreeComplex X K) (hL : boundedFiniteLocallyFreeComplex X L) :
     eulerCharComplex X (CochainComplex.mappingCone f) =
       -eulerCharComplex X K + eulerCharComplex X L := by
-  let x : ℤ → VectorBundleKZero X := fun i =>
-    (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (K.X i)
-  let y : ℤ → VectorBundleKZero X := fun i =>
-    (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (L.X i)
+  let x : ℤ → AlgebraicGeometry.VectorBundleKZero X := fun i =>
+    (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (K.X i)
+  let y : ℤ → AlgebraicGeometry.VectorBundleKZero X := fun i =>
+    (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (L.X i)
   have hxshift : (Function.support fun i : ℤ => -x (i + 1)).Finite :=
     ((eulerCharComplex_support_finite X K hK).preimage (f := fun i : ℤ => i + 1)
       (Set.injOn_of_injective (add_left_injective 1))).subset fun i hi => by simpa [x] using hi
@@ -228,13 +228,13 @@ theorem classOf_term_eq_classOf_cycles (E : CochainComplex X.Modules ℤ)
     (hterms : ∀ i : ℤ, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) (E.X i))
     (hcyc : ∀ i : ℤ, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) (E.cycles i))
     (hE : E.Acyclic) (i : ℤ) :
-    VectorBundleKZero.classOf X (E.X i) =
-      VectorBundleKZero.classOf X (E.cycles i) +
-        VectorBundleKZero.classOf X (E.cycles (i + 1)) := by
+    AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i) =
+      AlgebraicGeometry.VectorBundleKZero.classOf X (E.cycles i) +
+        AlgebraicGeometry.VectorBundleKZero.classOf X (E.cycles (i + 1)) := by
   have hS := cycles_shortExact_of_acyclic X E hE i
   have := hS.mono_f
   have := hS.epi_g
-  exact VectorBundleKZero.classOf_shortExact (E.iCycles i) (E.toCycles i (i + 1))
+  exact AlgebraicGeometry.VectorBundleKZero.classOf_shortExact (E.iCycles i) (E.toCycles i (i + 1))
     (by simp [← cancel_mono (E.iCycles (i + 1))]) (hcyc i) (hterms i) (hcyc (i + 1)) hS.exact
 
 private theorem sum_Icc_eq_zero_of_telescope {A : Type*} [AddCommGroup A]
@@ -274,24 +274,24 @@ theorem eulerCharComplex_eq_zero_of_acyclic (E : CochainComplex X.Modules ℤ)
     have hhi : IsZero (E.cycles (b + 1)) := by
       have hterm : IsZero (E.X (b + 1)) := E.isZero_of_isStrictlyLE b (b + 1) (by omega)
       exact IsZero.of_mono (E.iCycles (b + 1)) hterm
-    let z : ℤ → VectorBundleKZero X := fun i => VectorBundleKZero.classOf X (E.cycles i)
-    let g : ℤ → VectorBundleKZero X := fun i => ((i - 1).negOnePow : ℤ) • z i
+    let z : ℤ → AlgebraicGeometry.VectorBundleKZero X := fun i => AlgebraicGeometry.VectorBundleKZero.classOf X (E.cycles i)
+    let g : ℤ → AlgebraicGeometry.VectorBundleKZero X := fun i => ((i - 1).negOnePow : ℤ) • z i
     have hsign (i : ℤ) : ((i - 1).negOnePow : ℤ) = -((i.negOnePow : ℤ)) := by
       have : ((i - 1) + 1).negOnePow = -(i - 1).negOnePow := Int.negOnePow_succ (i - 1)
       rw [show (i - 1) + 1 = i from by omega] at this
       rw [this, Units.val_neg, neg_neg]
     have hstep (i : ℤ) :
-        (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i) = g (i + 1) - g i := by
+        (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i) = g (i + 1) - g i := by
       rw [classOf_term_eq_classOf_cycles X E hE.2 hcyc hac i, smul_add]
       change (i.negOnePow : ℤ) • z i + (i.negOnePow : ℤ) • z (i + 1) =
         (((i + 1) - 1).negOnePow : ℤ) • z (i + 1) - ((i - 1).negOnePow : ℤ) • z i
       rw [show (i + 1) - 1 = i from by omega, hsign i, neg_smul, sub_neg_eq_add]
       abel
     refine sum_Icc_eq_zero_of_telescope _ g a b (by omega) hstep ?_ ?_
-    · change ((a - 1).negOnePow : ℤ) • VectorBundleKZero.classOf X (E.cycles a) = 0
+    · change ((a - 1).negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.cycles a) = 0
       rw [classOf_eq_zero_of_isZero X hlo, smul_zero]
     · change (((b + 1) - 1).negOnePow : ℤ) •
-        VectorBundleKZero.classOf X (E.cycles (b + 1)) = 0
+        AlgebraicGeometry.VectorBundleKZero.classOf X (E.cycles (b + 1)) = 0
       rw [classOf_eq_zero_of_isZero X hhi, smul_zero]
   · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
 

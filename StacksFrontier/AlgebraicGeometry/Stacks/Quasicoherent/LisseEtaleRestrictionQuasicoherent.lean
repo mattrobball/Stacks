@@ -29,7 +29,8 @@ scheme below `y`, which is quasi-coherent (Stacks 03DV).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 universe u w
@@ -96,7 +97,7 @@ instance isContinuous_sliceFunctor :
       ((inclusionTopology.{u, w} B S hS 𝒳).over y)
       (BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.obj
         (𝒳.val.val.p.obj y.obj).left.property .etale) :=
-  Functor.isContinuous_overPost (inclusionTopology.{u, w} B S hS 𝒳) (etaleTopology B)
+  CategoryTheory.Functor.isContinuous_overPost (inclusionTopology.{u, w} B S hS 𝒳) (etaleTopology B)
     (baseFunctor B S hS 𝒳) y
 
 /-- The slice functor is cocontinuous for the étale topologies. -/
@@ -116,7 +117,7 @@ instance isContinuous_overPost_sliceFunctor (X : Over y) :
       ((BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.obj
         (𝒳.val.val.p.obj y.obj).left.property .etale).over
           ((subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y).obj X)) :=
-  Functor.isContinuous_overPost _ _ (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y) X
+  CategoryTheory.Functor.isContinuous_overPost _ _ (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y) X
 
 /-- The structure sheaf of the lisse-étale site, localized at `y`, is the restriction of the
 structure sheaf of the big étale site of the scheme below `y` along the slice functor. -/
@@ -133,13 +134,13 @@ theorem ringSheaf_over_obj_eq :
 module on the scheme below `y` is quasi-coherent**, for the étale topologies. -/
 theorem isQuasicoherentOnSite_sliceRestriction (𝓕 : (𝒳.val.val.p.obj y.obj).left.obj.Modules)
     [𝓕.IsQuasicoherent] :
-    ((SheafOfModules.restrictAlongContinuous
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictAlongContinuous
       (J := (inclusionTopology.{u, w} B S hS 𝒳).over y)
       (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y)
       (FibredSite.baseRingStructureSheaf B
         (𝒳.val.val.p.obj y.obj).left.obj (𝒳.val.val.p.obj y.obj).left.property .etale)).obj
       (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.obj
-        (𝒳.val.val.p.obj y.obj).left.property .etale 𝓕)).IsQuasicoherentOnSite :=
+        (𝒳.val.val.p.obj y.obj).left.property .etale 𝓕))) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restriction
     (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y) _ _
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -159,7 +160,7 @@ variable {B E h S hS 𝒳} (F : SheafOfModules.{u} (lisseAmbientRing B S hS 𝒳
 include hF in
 /-- **Stacks 07B1 (1)(b), localized at a smooth object.** -/
 theorem isQuasicoherentOnSite_over_moduleRestriction :
-    (((lisseRestriction B S hS 𝒳).obj F).over y).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (((lisseRestriction B S hS 𝒳).obj F).over y)) := by
   obtain ⟨d⟩ := nonempty_quasicoherentBelow B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     F.val hF.1 y.obj
   have := d.isQuasicoherent
@@ -170,7 +171,7 @@ theorem isQuasicoherentOnSite_over_moduleRestriction :
       (𝒳.val.val.p.obj y.obj).left.property .etale) _ (ringSheaf_over_obj_eq B S hS 𝒳 y)
     (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.obj
       (𝒳.val.val.p.obj y.obj).left.property .etale d.val) _
-    ((SheafOfModules.pushforwardPushforwardValIso (Over.forget y)
+    ((CategoryTheory.SheafOfModules.pushforwardPushforwardValIso (Over.forget y)
       (smoothObject.{u, w} B S hS 𝒳).ι F) ≪≫
       subcategorySliceModuleIso (smoothObject.{u, w} B S hS 𝒳)
         (fun _ hx => flatObject_of_smoothObject B S hS 𝒳 hx) F.val hF y d)
@@ -188,7 +189,7 @@ include hF in
 read with the pullback of sheaves.  Then the restriction `g^{-1}F` of `F` to the lisse-étale site
 is a quasi-coherent module on that ringed site. -/
 theorem isQuasicoherentOnSite_moduleRestriction :
-    ((lisseRestriction B S hS 𝒳).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((lisseRestriction B S hS 𝒳).obj F)) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite _).2
     ⟨LisseEtale.{u, w} B S hS 𝒳, fun y => y, fun Y =>
       (inclusionTopology.{u, w} B S hS 𝒳).superset_covering
@@ -199,3 +200,4 @@ end Restriction
 
 end AlgebraicGeometry.Stack.LisseEtale
 
+end Stacks

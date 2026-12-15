@@ -36,11 +36,13 @@ checked with the equational criterion `Module.Flat.iff_forall_isTrivialRelation`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {Λ : Type u} [CommRing Λ] (G : ModuleCat.{u} Λ ⥤ ModuleCat.{u} Λ) [G.Additive]
   [G.Linear Λ] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
@@ -72,28 +74,28 @@ private theorem surjective_map_of_surjective {R : Type u} [CommRing R]
   have : Epi f := (ModuleCat.epi_iff_surjective _).2 hf
   exact (ModuleCat.epi_iff_surjective _).1 (F.map_epi _)
 
-omit [Linear Λ G] in
+omit [Functor.Linear Λ G] in
 /-- An element of `G(M)` killed by `G(M → M/N)` comes from `G(N)`. -/
 theorem exists_map_subtype_apply {M : ModuleCat.{u} Λ} (N : Submodule Λ M) (x : G.obj M)
     (hx : (G.map (ModuleCat.ofHom N.mkQ)).hom x = 0) :
     ∃ y, (G.map (ModuleCat.ofHom N.subtype)).hom y = x :=
-  G.exists_map_apply_of_forall_exists (ModuleCat.ofHom N.subtype) (ModuleCat.ofHom N.mkQ)
+  (Functor.exists_map_apply_of_forall_exists G (ModuleCat.ofHom N.subtype) (ModuleCat.ofHom N.mkQ)
     (by ext; simp)
-    (fun y hy => ⟨⟨y, (Submodule.Quotient.mk_eq_zero N).1 hy⟩, rfl⟩) x hx
+    (fun y hy => ⟨⟨y, (Submodule.Quotient.mk_eq_zero N).1 hy⟩, rfl⟩) x hx)
 
-omit [Linear Λ G] in
+omit [Functor.Linear Λ G] in
 /-- An element of `G(M)` killed by `G(g)` comes from `G(ker g)`. -/
 theorem exists_map_subtype_apply_of_ker {M M' : ModuleCat.{u} Λ} (g : M ⟶ M') (x : G.obj M)
     (hx : (G.map g).hom x = 0) :
     ∃ y, (G.map (ModuleCat.ofHom (LinearMap.ker g.hom).subtype)).hom y = x :=
-  G.exists_map_apply_of_forall_exists (ModuleCat.ofHom (LinearMap.ker g.hom).subtype) g
-    (by ext ⟨y, hy⟩; exact hy) (fun y hy => ⟨⟨y, hy⟩, rfl⟩) x hx
+  (Functor.exists_map_apply_of_forall_exists G (ModuleCat.ofHom (LinearMap.ker g.hom).subtype) g
+    (by ext ⟨y, hy⟩; exact hy) (fun y hy => ⟨⟨y, hy⟩, rfl⟩) x hx)
 
-omit [Linear Λ G] in
+omit [Functor.Linear Λ G] in
 /-- **`G` is surjective on the quotient map by a submodule.** -/
 theorem surjective_map_mkQ {M : ModuleCat.{u} Λ} (N : Submodule Λ M) :
     Function.Surjective (G.map (ModuleCat.ofHom N.mkQ)).hom :=
-  G.surjective_map_of_surjective _ (Submodule.mkQ_surjective N)
+  (Functor.surjective_map_of_surjective G _ (Submodule.mkQ_surjective N))
 
 /-- The surjection `Λᵏ → N` given by a finite family `v` spanning a submodule `N`. -/
 def linearCombinationOfSpanEq {M : Type u} [AddCommGroup M] [Module Λ M] {k : ℕ} (v : Fin k → M)
@@ -115,12 +117,12 @@ theorem surjective_linearCombinationOfSpanEq {M : Type u} [AddCommGroup M] [Modu
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun Λ).1 hx
   exact ⟨c, Subtype.ext (subtype_linearCombinationOfSpanEq_apply v hv c)⟩
 
-omit [Linear Λ G] in
+omit [Functor.Linear Λ G] in
 /-- **`G` is surjective on a surjection from a finite free module.** -/
 theorem surjective_map_linearCombinationOfSpanEq {M : ModuleCat.{u} Λ} {k : ℕ} (v : Fin k → M)
     {N : Submodule Λ M} (hv : Submodule.span Λ (Set.range v) = N) :
     Function.Surjective (G.map (ModuleCat.ofHom (linearCombinationOfSpanEq v hv))).hom :=
-  G.surjective_map_of_surjective _ (surjective_linearCombinationOfSpanEq v hv)
+  (Functor.surjective_map_of_surjective G _ (surjective_linearCombinationOfSpanEq v hv))
 
 /-- The projection `Λᵏ → Λ` onto a coordinate. -/
 abbrev coordProj (k : ℕ) (i : Fin k) : ModuleCat.of Λ (Fin k → Λ) ⟶ unitModule Λ :=
@@ -156,13 +158,13 @@ theorem ker_map_mkQ (N : Ideal Λ) (hN : N.FG) :
       (N • ⊤ : Submodule Λ (G.obj (unitModule Λ))) := by
   apply le_antisymm
   · intro x hx
-    obtain ⟨y, rfl⟩ := G.exists_map_subtype_apply _ x hx
+    obtain ⟨y, rfl⟩ := (Functor.exists_map_subtype_apply G _ x hx)
     obtain ⟨k, v, hv⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hN
     have hv' : Submodule.span Λ (Set.range (v : Fin k → unitModule Λ)) =
         (N • ⊤ : Submodule Λ (unitModule Λ)) := by
       rw [smul_top_unitModule]
       exact hv
-    obtain ⟨w, rfl⟩ := G.surjective_map_linearCombinationOfSpanEq v hv' y
+    obtain ⟨w, rfl⟩ := (Functor.surjective_map_linearCombinationOfSpanEq G v hv' y)
     rw [← ModuleCat.comp_apply, ← G.map_comp, map_apply_eq_sum]
     refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul ?_ trivial
     have h : ((linearCombinationOfSpanEq v hv' (Pi.single i 1) : _) : Λ) ∈
@@ -171,7 +173,7 @@ theorem ker_map_mkQ (N : Ideal Λ) (hN : N.FG) :
     exact (smul_top_unitModule N).le h
   · rw [Submodule.smul_le]
     intro r hr a _
-    rw [LinearMap.mem_ker, LinearMap.map_smul_of_tower, ← G.map_smul_id_apply r,
+    rw [LinearMap.mem_ker, LinearMap.map_smul_of_tower, ← (Functor.map_smul_id_apply G r),
       ← ModuleCat.comp_apply, ← G.map_comp]
     have : ModuleCat.ofHom (N • ⊤ : Submodule Λ (unitModule Λ)).mkQ ≫
         (r • 𝟙 (ModuleCat.of Λ (unitModule Λ ⧸ (N • ⊤ : Submodule Λ (unitModule Λ))))) = 0 := by
@@ -184,7 +186,7 @@ theorem ker_map_mkQ (N : Ideal Λ) (hN : N.FG) :
     rw [this, G.map_zero]
     rfl
 
-omit [Linear Λ G] [PreservesFiniteLimits G] [PreservesFiniteColimits G] in
+omit [Functor.Linear Λ G] [PreservesFiniteLimits G] [PreservesFiniteColimits G] in
 /-- The `j`-th coordinate projection under `G` of `∑ i, G(coordSingle l i)(x i)` is `x j`. -/
 theorem map_coordProj_sum_map_coordSingle {l : ℕ} (x : Fin l → G.obj (unitModule Λ)) (j : Fin l) :
     (G.map (coordProj l j)).hom (∑ i, (G.map (coordSingle l i)).hom (x i)) = x j := by
@@ -217,9 +219,9 @@ theorem flat_obj_unitModule [IsNoetherianRing Λ] : Module.Flat Λ (G.obj (unitM
   let Kf : Submodule Λ (Fin l → Λ) := LinearMap.ker (Fintype.linearCombination Λ f)
   obtain ⟨k, w, hw⟩ := Submodule.fg_iff_exists_fin_generating_family.mp
     (IsNoetherian.noetherian Kf)
-  obtain ⟨y, hy⟩ := G.exists_map_subtype_apply_of_ker F z hz
-  obtain ⟨t, rfl⟩ := G.surjective_map_linearCombinationOfSpanEq
-    (M := ModuleCat.of Λ (Fin l → Λ)) w (N := LinearMap.ker F.hom) hw y
+  obtain ⟨y, hy⟩ := (Functor.exists_map_subtype_apply_of_ker G F z hz)
+  obtain ⟨t, rfl⟩ := (Functor.surjective_map_linearCombinationOfSpanEq G
+    (M := ModuleCat.of Λ (Fin l → Λ)) w (N := LinearMap.ker F.hom) hw y)
   refine ⟨k, fun i j => w j i, fun j => (G.map (coordProj k j)).hom t, fun i => ?_, fun j => ?_⟩
   · have hx : x i = (G.map (coordProj l i)).hom z := by
       rw [hzdef, map_coordProj_sum_map_coordSingle]
@@ -236,3 +238,4 @@ theorem flat_obj_unitModule [IsNoetherianRing Λ] : Module.Flat Λ (G.obj (unitM
     simpa [mul_comm] using hwj
 
 end CategoryTheory.Functor
+end Stacks

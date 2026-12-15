@@ -52,13 +52,15 @@ The fibrewise ampleness is
 * [Stacks Project, Tag 0E97](https://stacks.math.columbia.edu/tag/0E97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -71,7 +73,7 @@ target `S` is a scheme (Stacks 0D32). -/
 theorem exists_iso_schemeSpace_total_of_isRelativelyAmple (F : CurveFamily B hZ)
     {L : Space.Modules.{u, u} B integerBase hZ F.total.obj F.total.property}
     (hL : Space.IsRelativelyAmple B integerBase hZ F.toBase L) :
-    ∃ (X : Scheme.{u}) (hX : B.Contains X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X),
       Nonempty (F.total ≅ schemeSpace (integerSiteObject B hZ hX)) := by
   have : (schemeSpace F.base).obj.IsRepresentable :=
     inferInstanceAs (yoneda.obj F.base).IsRepresentable
@@ -79,8 +81,8 @@ theorem exists_iso_schemeSpace_total_of_isRelativelyAmple (F : CurveFamily B hZ)
   obtain ⟨T, ⟨e⟩⟩ : ∃ T : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace T) :=
     ⟨F.total.obj.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso F.total.obj.reprW.symm⟩⟩
   obtain ⟨⟨T, hT⟩, ⟨⟨⟩⟩, tHom⟩ := T
-  obtain rfl : tHom = ObjectProperty.homMk (specULiftZIsTerminal.from _) :=
-    ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _)
+  obtain rfl : tHom = ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from _) :=
+    ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   exact ⟨T, hT, ⟨e⟩⟩
 
 /-- **The relative dualizing sheaf of a stable family of curves is relatively ample** (Stacks
@@ -116,7 +118,7 @@ theorem exists_iso_schemeSpace_total_of_isStableCurveFamily {F : CurveFamily B h
     (hω : ∀ X : CurveFamily B hZ, IsPrestableCurveFamily B hZ X →
       ∃ ω : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property,
         X.IsRelativeDualizingSheaf B hZ ω) :
-    ∃ (X : Scheme.{u}) (hX : B.Contains X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X),
       Nonempty (F.total ≅ schemeSpace (integerSiteObject B hZ hX)) := by
   obtain ⟨ω, hωF⟩ := hω F hF.1
   exact F.exists_iso_schemeSpace_total_of_isRelativelyAmple
@@ -141,3 +143,4 @@ theorem stableFamilyTotalIsScheme_of (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

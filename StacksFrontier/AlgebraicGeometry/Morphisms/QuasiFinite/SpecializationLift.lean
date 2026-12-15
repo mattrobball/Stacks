@@ -40,6 +40,7 @@ field of `w` is algebraic over the residue field of `b w`, then the two points c
 * [Stacks Project, Tag 06UC](https://stacks.math.columbia.edu/tag/06UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -47,10 +48,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At a point where a morphism is quasi-finite on stalks the residue field extension is
 finite. -/
-public theorem residueField_finite_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+public theorem residueField_finite_of_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (hx : (f.stalkMap x).hom.QuasiFinite) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (Y.residueField (f x)) (X.residueField x) := by
@@ -97,16 +99,16 @@ public theorem residueField_finite_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X �
   exact Module.finite_of_finrank_pos hpos
 
 /-- At every point of a locally quasi-finite morphism the residue field extension is finite. -/
-public theorem residueField_finite_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] (x : X) :
+public theorem residueField_finite_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (Y.residueField (f x)) (X.residueField x) :=
-  residueField_finite_of_quasiFiniteAt f x (Scheme.Hom.quasiFiniteAt f x)
+  residueField_finite_of_quasiFiniteAt f x (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt f x)
 
 /-- A morphism surjective on stalks induces a surjective, hence finite, extension of residue
 fields. -/
-public theorem residueFieldMap_finite_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [SurjectiveOnStalks f] (x : X) :
+public theorem residueFieldMap_finite_of_surjectiveOnStalks {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.SurjectiveOnStalks f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (Y.residueField (f x)) (X.residueField x) := by
   let : Algebra (Y.residueField (f x)) (X.residueField x) :=
@@ -118,32 +120,32 @@ public theorem residueFieldMap_finite_of_surjectiveOnStalks {X Y : Scheme.{u}} (
   refine ⟨(Y.residue (f x)).hom b, ?_⟩
   simpa only [CommRingCat.comp_apply, hb] using
     congrArg (fun φ : Y.presheaf.stalk (f x) ⟶ X.residueField x ↦ φ.hom b)
-      (Scheme.residue_residueFieldMap f x)
+      (AlgebraicGeometry.Scheme.residue_residueFieldMap f x)
 
 /-- The `k`-algebra structure on the residue field at `v` of a scheme over `Spec k`. -/
-private noncomputable abbrev resAlg {V : Scheme.{u}} {k : Type u} [Field k]
-    (g : V ⟶ Spec (.of k)) (v : V) : Algebra k (V.residueField v) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation v).hom.toAlgebra
+private noncomputable abbrev resAlg {V : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (g : V ⟶ AlgebraicGeometry.Spec (.of k)) (v : V) : Algebra k (V.residueField v) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation v).hom.toAlgebra
 
 /-- Along a morphism over `Spec k`, the induced residue-field map is a `k`-algebra map. -/
-private theorem residueFieldMap_algebraMap {W V : Scheme.{u}} {k : Type u} [Field k]
-    (a : W ⟶ V) (g : V ⟶ Spec (.of k)) (w : W) :
+private theorem residueFieldMap_algebraMap {W V : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (a : W ⟶ V) (g : V ⟶ AlgebraicGeometry.Spec (.of k)) (w : W) :
     letI := resAlg g (a w)
     letI := resAlg (a ≫ g) w
     ∀ z : k, (a.residueFieldMap w).hom (algebraMap k (V.residueField (a w)) z) =
       algebraMap k (W.residueField w) z := by
   intro z
-  have h : (Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation (a w) ≫
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation (a w) ≫
       a.residueFieldMap w =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (a ≫ g).appTop ≫ W.Γevaluation w := by
-    rw [Scheme.Γevaluation_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (a ≫ g).appTop ≫ W.Γevaluation w := by
+    rw [AlgebraicGeometry.Scheme.Γevaluation_naturality]
     rfl
   exact congrArg (fun φ : CommRingCat.of k ⟶ W.residueField w ↦ φ.hom z) h
 
 /-- The residue field at a point of the source is at least as transcendental over `k` as the
 residue field at its image. -/
-private theorem trdeg_residueField_le_of_lift {W V : Scheme.{u}} {k : Type u} [Field k]
-    (a : W ⟶ V) (g : V ⟶ Spec (.of k)) (w : W) :
+private theorem trdeg_residueField_le_of_lift {W V : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (a : W ⟶ V) (g : V ⟶ AlgebraicGeometry.Spec (.of k)) (w : W) :
     letI := resAlg g (a w)
     letI := resAlg (a ≫ g) w
     Algebra.trdeg k (V.residueField (a w)) ≤ Algebra.trdeg k (W.residueField w) := by
@@ -156,8 +158,8 @@ private theorem trdeg_residueField_le_of_lift {W V : Scheme.{u}} {k : Type u} [F
 
 /-- An algebraic residue-field extension along a morphism over `k` leaves the transcendence
 degree over `k` unchanged. -/
-private theorem trdeg_residueField_eq_of_isAlgebraic {W V : Scheme.{u}} {k : Type u} [Field k]
-    (b : W ⟶ V) (g : V ⟶ Spec (.of k)) (w : W)
+private theorem trdeg_residueField_eq_of_isAlgebraic {W V : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (b : W ⟶ V) (g : V ⟶ AlgebraicGeometry.Spec (.of k)) (w : W)
     (hAlg : letI := (b.residueFieldMap w).hom.toAlgebra
       Algebra.IsAlgebraic (V.residueField (b w)) (W.residueField w)) :
     letI := resAlg g (b w)
@@ -185,8 +187,8 @@ private theorem trdeg_residueField_eq_of_isAlgebraic {W V : Scheme.{u}} {k : Typ
 /-- Let `g : V ⟶ Spec k` be locally of finite type over a field and let `a, b : W ⟶ V` have the
 same composite to `Spec k`. If the residue-field extension induced by `b` at `w` is algebraic
 and `a w` specializes to `b w`, then the two points coincide. -/
-public theorem eq_of_specialization_of_common_lift_of_isAlgebraic {W V : Scheme.{u}}
-    {k : Type u} [Field k] (a b : W ⟶ V) (g : V ⟶ Spec (.of k)) [LocallyOfFiniteType g]
+public theorem eq_of_specialization_of_common_lift_of_isAlgebraic {W V : AlgebraicGeometry.Scheme.{u}}
+    {k : Type u} [Field k] (a b : W ⟶ V) (g : V ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g]
     (hcomp : a ≫ g = b ≫ g) (w : W)
     (hAlg : letI := (b.residueFieldMap w).hom.toAlgebra
       Algebra.IsAlgebraic (V.residueField (b w)) (W.residueField w))
@@ -203,9 +205,9 @@ public theorem eq_of_specialization_of_common_lift_of_isAlgebraic {W V : Scheme.
 
 /-- The locally quasi-finite case of
 `AlgebraicGeometry.eq_of_specialization_of_common_lift_of_isAlgebraic`. -/
-public theorem eq_of_specialization_of_common_lift_over_field {W V : Scheme.{u}} {k : Type u}
-    [Field k] (a b : W ⟶ V) (g : V ⟶ Spec (.of k)) [LocallyOfFiniteType g]
-    [LocallyQuasiFinite b] (hcomp : a ≫ g = b ≫ g) (w : W) (hsp : a w ⤳ b w) : a w = b w := by
+public theorem eq_of_specialization_of_common_lift_over_field {W V : AlgebraicGeometry.Scheme.{u}} {k : Type u}
+    [Field k] (a b : W ⟶ V) (g : V ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.LocallyQuasiFinite b] (hcomp : a ≫ g = b ≫ g) (w : W) (hsp : a w ⤳ b w) : a w = b w := by
   refine eq_of_specialization_of_common_lift_of_isAlgebraic a b g hcomp w ?_ hsp
   let : Algebra (V.residueField (b w)) (W.residueField w) :=
     (b.residueFieldMap w).hom.toAlgebra
@@ -215,8 +217,8 @@ public theorem eq_of_specialization_of_common_lift_over_field {W V : Scheme.{u}}
 
 /-- A morphism locally of finite type whose source has no nontrivial specialization is
 quasi-finite at every point. -/
-public theorem forall_quasiFiniteAt_of_specialization_eq {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (h : ∀ x y : X, x ⤳ y → x = y) : ∀ x : X, quasiFiniteAt f x := by
+public theorem forall_quasiFiniteAt_of_specialization_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (h : ∀ x y : X, x ⤳ y → x = y) : ∀ x : X, quasiFiniteAt f x := by
   have : T1Space X := t1Space_iff_specializes_imp_eq.mpr fun {x y} ↦ h x y
   intro x
   have : T1Space (f.fiber (f x)) := (f.fiberι (f x)).isEmbedding.t1Space
@@ -226,3 +228,4 @@ public theorem forall_quasiFiniteAt_of_specialization_eq {X S : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

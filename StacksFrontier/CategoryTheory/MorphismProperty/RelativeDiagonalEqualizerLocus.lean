@@ -28,6 +28,7 @@ proves by exhibiting the equalizer locus of two families as a closed subscheme.
   monomorphism of presheaves, through the loci where a section lies in its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -35,6 +36,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type u} [Category.{v} C]
 
@@ -199,3 +201,4 @@ theorem relative_of_injective_of_imageLoci (P : MorphismProperty C) [P.RespectsI
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

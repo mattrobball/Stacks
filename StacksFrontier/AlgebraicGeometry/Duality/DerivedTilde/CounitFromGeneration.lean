@@ -49,17 +49,19 @@ conservativity of `RΓ(Spec R, -)` on `D_QCoh(𝒪_{Spec R})`. When `derivedTild
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -67,8 +69,8 @@ variable (R : CommRingCat.{u})
 
 /-- If `RΓ(Spec R, Y)` is zero, then every morphism `derivedTilde R M ⟶ Y` is zero. -/
 theorem eq_zero_of_isZero_derivedGlobalSectionsQuasicoherent
-    {Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory}
+    {Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory}
     (h : IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y))
     {M : DerivedCategory (ModuleCat.{u} R)} (s : (derivedTilde R).obj M ⟶ Y) : s = 0 :=
   ((derivedTildeQuasicoherentAdjunction R).homEquiv M Y).injective (h.eq_of_tgt _ _)
@@ -76,8 +78,8 @@ theorem eq_zero_of_isZero_derivedGlobalSectionsQuasicoherent
 /-- An object `Y` of `D_QCoh(𝒪_{Spec R})` receives only zero morphisms from the shifts of
 `derivedTilde R (R[0]) = 𝒪_{Spec R}[0]` if and only if `RΓ(Spec R, Y) = 0`. -/
 theorem rightOrthogonal_shiftClosure_derivedTildeUnit_iff_isZero
-    (Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :
+    (Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory) :
     ((ofObj fun _ : PUnit.{u + 1} => (derivedTilde R).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           (ModuleCat.of R R))).shiftClosure ℤ).rightOrthogonal Y ↔
@@ -101,8 +103,8 @@ theorem rightOrthogonal_shiftClosure_derivedTildeUnit_iff_isZero
 /-- If the counit of `AlgebraicGeometry.derivedTildeQuasicoherentAdjunction` is invertible at `Y`
 and `RΓ(Spec R, Y) = 0`, then `Y = 0`. -/
 theorem isZero_of_isZero_derivedGlobalSectionsQuasicoherent_of_isIso_counit
-    (Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
+    (Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
     (hc : IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app Y))
     (h : IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y)) :
     IsZero Y :=
@@ -115,14 +117,14 @@ derived global sections vanishes, then the counit of
 `AlgebraicGeometry.derivedTildeQuasicoherentAdjunction` is invertible at every object. -/
 theorem isIso_derivedTildeQuasicoherentAdjunction_counit_app_of_isZero
     [(derivedTilde R).Full] [(derivedTilde R).Faithful]
-    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y) → IsZero Y)
-    (E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :
+    (E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory) :
     IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app E) := by
   obtain ⟨T, g, δ, hT⟩ :=
-    distinguished_cocone_triangle ((derivedTildeQuasicoherentAdjunction R).counit.app E)
+    Pretriangulated.distinguished_cocone_triangle ((derivedTildeQuasicoherentAdjunction R).counit.app E)
   refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 (hcons T ?_)
   refine Triangle.isZero₃_of_isIso₁ _
     ((derivedGlobalSectionsQuasicoherent R).map_distinguished _ hT) ?_
@@ -134,11 +136,11 @@ theorem isIso_derivedTildeQuasicoherentAdjunction_counit_app_of_isZero
 if every object of `D_QCoh(𝒪_{Spec R})` with vanishing derived global sections vanishes. -/
 theorem isIso_derivedTildeQuasicoherentAdjunction_counit_iff_isZero
     [(derivedTilde R).Full] [(derivedTilde R).Faithful] :
-    (∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app E)) ↔
-    ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y) → IsZero Y :=
   ⟨fun hc Y h =>
     isZero_of_isZero_derivedGlobalSectionsQuasicoherent_of_isIso_counit R Y (hc Y) h,
@@ -150,11 +152,11 @@ if every object of `D_QCoh(𝒪_{Spec R})` receiving only zero morphisms from th
 `derivedTilde R (R[0]) = 𝒪_{Spec R}[0]` is zero. -/
 theorem isIso_derivedTildeQuasicoherentAdjunction_counit_iff_rightOrthogonal
     [(derivedTilde R).Full] [(derivedTilde R).Faithful] :
-    (∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app E)) ↔
-    ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       ((ofObj fun _ : PUnit.{u + 1} => (derivedTilde R).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
             (ModuleCat.of R R))).shiftClosure ℤ).rightOrthogonal Y → IsZero Y := by
@@ -166,8 +168,8 @@ theorem isIso_derivedTildeQuasicoherentAdjunction_counit_iff_rightOrthogonal
 derived global sections vanishes, then `derivedTilde R` is essentially surjective. -/
 theorem essSurj_derivedTilde_of_isZero
     [(derivedTilde R).Full] [(derivedTilde R).Faithful]
-    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y) → IsZero Y) :
     (derivedTilde R).EssSurj where
   mem_essImage E :=
@@ -180,8 +182,8 @@ object of `D_QCoh(𝒪_{Spec R})` with vanishing derived global sections vanishe
 theorem derivedTilde_isEquivalence_of_isIso_unit_of_isZero
     (hu : ∀ M : DerivedCategory (ModuleCat.{u} R),
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M))
-    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (hcons : ∀ Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsZero ((derivedGlobalSectionsQuasicoherent R).obj Y) → IsZero Y) :
     (derivedTilde R).IsEquivalence :=
   have hff := derivedTildeFullyFaithfulOfIsIsoUnit R hu
@@ -192,3 +194,4 @@ theorem derivedTilde_isEquivalence_of_isIso_unit_of_isZero
 end AlgebraicGeometry
 
 end
+end Stacks

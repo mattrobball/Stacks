@@ -66,7 +66,7 @@ needs.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RingedSpace

@@ -149,12 +149,12 @@ theorem homologyπ_tensorComplexHomology
 /-- The chosen K-flat representative of an object of `D(O_X)` does represent it. -/
 def kFlatRepresentativeIso (K : DerivedCategory (StructureSheafModules Rc)) :
     DerivedCategory.Q.obj (kFlatRepresentative Rc K) ≅ K :=
-  RingedSite.kFlatModelIso (ringedSite Rc) K
+  AlgebraicGeometry.RingedSite.kFlatModelIso (ringedSite Rc) K
 
 /-- The chosen K-flat representative is K-flat. -/
 theorem isKFlat_kFlatRepresentative (K : DerivedCategory (StructureSheafModules Rc)) :
     IsKFlat (ringedSite Rc).O (kFlatRepresentative Rc K) :=
-  RingedSite.isKFlat_kFlatModel (ringedSite Rc) K
+  AlgebraicGeometry.RingedSite.isKFlat_kFlatModel (ringedSite Rc) K
 
 /-- The comparison identifying the derived tensor product of two objects of `D(O_X)` with the
 class of the total tensor complex of their chosen K-flat representatives. -/

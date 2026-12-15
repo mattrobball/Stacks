@@ -38,8 +38,9 @@ graph kernel `AlgebraicGeometry.graphKernel j F G φ` is a submodule of `F` whos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -79,45 +80,47 @@ lemma isSplitEpi_map_kernel_ι_comp_fst {A B T : C} (η : A ⟶ T) (ψ : B ⟶ T
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of modules on a scheme which is bijective on sections over every open is an
 isomorphism. -/
-lemma isIso_of_isIso_app {X : Scheme.{u}} {M N : X.Modules} (ψ : M ⟶ N)
+lemma isIso_of_isIso_app {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (ψ : M ⟶ N)
     (h : ∀ U : X.Opens, IsIso (ψ.app U)) : IsIso ψ := by
-  have h2 : IsIso ((Scheme.Modules.toPresheaf X).map ψ) :=
+  have h2 : IsIso ((toPresheaf X).map ψ) :=
     @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ (fun U => h U.unop)
-  exact isIso_of_reflects_iso ψ (Scheme.Modules.toPresheaf X)
+  exact isIso_of_reflects_iso ψ (toPresheaf X)
 
 /-- An isomorphism of modules on a scheme is bijective on sections over every open. -/
-lemma isIso_app_of_isIso {X : Scheme.{u}} {M N : X.Modules} (ψ : M ⟶ N) [IsIso ψ]
+lemma isIso_app_of_isIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (ψ : M ⟶ N) [IsIso ψ]
     (U : X.Opens) : IsIso (ψ.app U) := by
-  exact NatIso.isIso_app_of_isIso ((Scheme.Modules.toPresheaf X).map ψ) (.op U)
+  exact NatIso.isIso_app_of_isIso ((toPresheaf X).map ψ) (.op U)
 
 /-- If a morphism of modules on the open subscheme `Y` is bijective on sections over every open
 whose image lies in `V`, then its pushforward to the ambient scheme restricts to an isomorphism
 over `V`. -/
-lemma isIso_restrict_pushforward_map {X : Scheme.{u}} (Y V : X.Opens)
+lemma isIso_restrict_pushforward_map {X : AlgebraicGeometry.Scheme.{u}} (Y V : X.Opens)
     {B N : Y.toScheme.Modules} (φ : B ⟶ N)
     (h : ∀ W : Y.toScheme.Opens, Y.ι ''ᵁ W ≤ V → IsIso (φ.app W)) :
-    IsIso ((Scheme.Modules.restrictFunctor V.ι).map
-      ((Scheme.Modules.pushforward Y.ι).map φ)) :=
+    IsIso ((restrictFunctor V.ι).map
+      ((pushforward Y.ι).map φ)) :=
   isIso_of_isIso_app _ fun W => h _ ((Y.ι.image_preimage_le _).trans (V.ι_image_le W))
 
 /-- The projection of the graph kernel to `F` is an isomorphism over any open `V` of `X` on which
 `φ` has already become an isomorphism after pushforward. -/
-lemma graphKernelProjection_restrict_isIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (F : X.Modules) (G : U.Modules) (φ : G ⟶ (Scheme.Modules.pullback j).obj F) [Mono φ]
+lemma graphKernelProjection_restrict_isIso {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (F : X.Modules) (G : U.Modules) (φ : G ⟶ (AlgebraicGeometry.Scheme.Modules.pullback j).obj F) [Mono φ]
     (V : X.Opens)
-    [IsIso ((Scheme.Modules.restrictFunctor V.ι).map ((Scheme.Modules.pushforward j).map φ))] :
-    IsIso ((Scheme.Modules.restrictFunctor V.ι).map (graphKernelProjection j F G φ)) := by
-  have hp : Mono (graphKernelProjection j F G φ) := graphKernelProjection_mono j F G φ
-  have hmono : Mono ((Scheme.Modules.restrictFunctor V.ι).map (graphKernelProjection j F G φ)) :=
+    [IsIso ((restrictFunctor V.ι).map ((pushforward j).map φ))] :
+    IsIso ((restrictFunctor V.ι).map (AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G φ)) := by
+  have hp : Mono (AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G φ) := AlgebraicGeometry.Scheme.Modules.graphKernelProjection_mono j F G φ
+  have hmono : Mono ((restrictFunctor V.ι).map (AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G φ)) :=
     CategoryTheory.preserves_mono_of_preservesLimit _ _
-  have hsplit : IsSplitEpi ((Scheme.Modules.restrictFunctor V.ι).map
-      (graphKernelProjection j F G φ)) :=
-    isSplitEpi_map_kernel_ι_comp_fst (Scheme.Modules.restrictFunctor V.ι)
-      ((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app F)
-      ((Scheme.Modules.pushforward j).map φ)
+  have hsplit : IsSplitEpi ((restrictFunctor V.ι).map
+      (AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G φ)) :=
+    CategoryTheory.Limits.isSplitEpi_map_kernel_ι_comp_fst (restrictFunctor V.ι)
+      ((pullbackPushforwardAdjunction j).unit.app F)
+      ((pushforward j).map φ)
   exact isIso_of_mono_of_epi _
 
 end AlgebraicGeometry
+end Stacks

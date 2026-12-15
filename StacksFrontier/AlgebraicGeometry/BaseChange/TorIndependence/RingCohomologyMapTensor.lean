@@ -34,13 +34,15 @@ for `P` and for `E ⊗_A P`, as in the proof of Stacks 0DKI (1).
 * [Stacks Project, Tag 0DKI](https://stacks.math.columbia.edu/tag/0DKI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -74,13 +76,13 @@ instance {S T : Type u} [CommRing S] [CommRing T] (φ : S →+* T) :
 /-- For a K-flat complex `P`, the component of `extensionComparison φ` at `P` is an
 isomorphism. -/
 theorem isIso_extensionComparison_app {S T : Type u} [CommRing S] [CommRing T] (φ : S →+* T)
-    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     IsIso ((extensionComparison φ).app P) :=
   CochainComplex.DerivedExtensionScalars.isIso_comparison_app_of_kFlat.{u, u, u} φ _
     (extensionComparison φ) P hP
 
 variable (f : R →+* A) (g : R →+* R') (h : A →+* A') (i : R' →+* A') (sq : h.comp f = i.comp g)
-  (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat)
+  (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F))
   (q : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
     ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of R' R')))
 
@@ -98,7 +100,7 @@ abbrev underivedSquareComparison :
 of `(P|_R ⊗ᴸ_R R')|_R` with the descent of `- ⊗_R F`, is the comparison induced by `F → R'`,
 followed by the underived comparison and the inverse of the K-flat comparison of `P ⊗ᴸ_A A'`. -/
 theorem resolutionTensorToDerived_comp_ringHomSquareComparison
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     haveI := isIso_extensionComparison_app h P hP
     (resolutionTensorToDerived g F hF q).app
           ((ModuleCat.restrictScalars.{u} f).mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
@@ -145,7 +147,7 @@ theorem resolutionTensorToDerived_comp_ringHomSquareComparison
 exactly when its chain-level model over `R`, the comparison induced by `F → R'` followed by the
 underived comparison, the inverse K-flat comparison and `φ`, is invertible. -/
 theorem isIso_ringHomSquareComparison_comp_iff [QuasiIso q]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     {N : DerivedCategory (ModuleCat.{u} A')}
     (φ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       h).functor.obj (DerivedCategory.Q.obj P) ⟶ N) :
@@ -644,9 +646,9 @@ theorem comp_map_eq_of_chain {C C' D D' : Type*} [Category C] [Category C'] [Cat
 the class of the `A`-linear model `P ⊗_A (A ⊗_R F) ⟶ (A' ⊗_A P)|_A`, followed by `φ` restricted
 to `A`, is invertible in `D(A)`. -/
 theorem isIso_ringHomSquareComparison_comp_iff_model (F : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hF : F.KFlat) (q : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
+    (hF : (Stacks.CochainComplex.KFlat F)) (q : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of R' R'))) [QuasiIso q]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     {N : DerivedCategory (ModuleCat.{u} A')}
     (φ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       h).functor.obj (DerivedCategory.Q.obj P) ⟶ N) :
@@ -707,3 +709,4 @@ end Criterion
 end RingTheory.TorIndependence
 
 end
+end Stacks

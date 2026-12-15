@@ -70,17 +70,19 @@ Stacks 03MD, and therefore so is `f^{-1}(W) ⟶ W`.
 * [Stacks Project, Tag 0BBE](https://stacks.math.columbia.edu/tag/0BBE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre over a generic point -/
 
@@ -111,7 +113,7 @@ private theorem exists_pointsMap_fromGenericStalk_eq
         (yoneda.obj (schematicScheme B S hS hY)) := by
     apply injective_pointsToScheme B S hS (schematicScheme B S hS hY)
     rw [pointsToScheme_pointsMap, hz, toScheme_map_genericStalkInclusion]
-    exact Scheme.fromSpecStalk_closedPoint
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   rw [hfac, pointsMap_comp_apply, hpt]
   exact (exists_schematicRepresentative B S hS hY hdenseY hfiniteY y hy).choose_spec
 
@@ -206,7 +208,7 @@ private theorem isIso_pullback_snd_of_isIso_restriction
       _ = Subfunctor.homOfLe hWV ≫ inv ψ ≫ (ψ ≫ V.ι) := by rw [hψ]
       _ = Subfunctor.homOfLe hWV ≫ V.ι := by simp
       _ = 𝟙 W.toFunctor ≫ W.ι := by rw [hal, Category.id_comp]
-  obtain ⟨t, ht, htj⟩ : ∃ t : W.toFunctor ⟶ pullback f W.ι,
+  obtain ⟨t, ht, htj⟩ : ∃ t : W.toFunctor ⟶ Limits.pullback f W.ι,
       t ≫ pullback.snd f W.ι = 𝟙 _ ∧
         t ≫ pullback.fst f W.ι = Subfunctor.homOfLe hWV ≫ inv ψ ≫ U.ι :=
     ⟨_, pullback.lift_snd _ _ hcond, pullback.lift_fst _ _ hcond⟩
@@ -215,11 +217,11 @@ private theorem isIso_pullback_snd_of_isIso_restriction
       (IsPullback.of_hasPullback f W.ι).flip hW.2
   have : Mono (pullback.fst f W.ι) := mono_of_presheaf_isOpenImmersion hfst
   have ha : IsOpenImmersion B S hS (Subfunctor.homOfLe hWV) := by
-    refine MorphismProperty.presheaf_of_comp_mono _ (m := V.ι) ?_
+    refine CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (m := V.ι) ?_
     rw [hal]
     exact hW.2
   have htopen : IsOpenImmersion B S hS t := by
-    refine MorphismProperty.presheaf_of_comp_mono _ (m := pullback.fst f W.ι) ?_
+    refine CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (m := pullback.fst f W.ι) ?_
     rw [htj]
     exact isOpenImmersion_comp B S hS _ _ ha
       (MorphismProperty.RespectsIso.precomp _ (inv ψ) U.ι hU.2)
@@ -235,7 +237,7 @@ private theorem isIso_pullback_snd_of_isIso_restriction
     · simpa only [Category.assoc] using htj.symm
     · exact IsPullback.of_hasPullback f W.ι
   have hrange : Set.range (pointsMap B S hS W.toFunctor t) =
-      (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) ⁻¹'
+      (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) ⁻¹'
         Set.range (pointsMap B S hS U.toFunctor U.ι) := by
     simpa only [Set.image_univ, Set.preimage_univ] using
       (preimage_image_pointsMap_of_isPullback B S hS sq Set.univ).symm
@@ -272,7 +274,7 @@ theorem exists_isDenseOpenSubspace_isIso_pullback_snd_of_isBirational
     (hqc_or_sep : IsQuasiCompact B S hS f ∨ IsSeparated B S hS f)
     (hfin : (IsLocallyOfFiniteType B S hS f ∧
         HasEtaleLocalProperty B S hS Y
-          (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) ∨
+          (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) ∨
       IsLocallyOfFinitePresentation B S hS f) :
     ∃ V : Subfunctor Y,
       IsOpenSubspace B S hS V ∧
@@ -330,3 +332,4 @@ theorem exists_isDenseOpenSubspace_isIso_pullback_snd_of_isBirational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

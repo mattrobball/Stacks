@@ -43,15 +43,17 @@ small étale topoi of Stacks 03G2, part (3), and of the set-valued stalk functor
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i.hom)
 
@@ -125,3 +127,4 @@ def stalkPushforwardIsoOfIsClosedImmersion (hci : IsClosedImmersion B S hS i.hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

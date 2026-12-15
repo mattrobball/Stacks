@@ -102,13 +102,13 @@ theorem isLocallyPrincipal_ker_zeroSection :
 
 /-- For reduced `W` the zero divisor of `W` is cut out by the scheme-theoretic image of the zero
 section, not merely by its reduced structure. -/
-theorem zeroDivisor_eq_comap_ker [IsReduced W.subscheme] :
+theorem zeroDivisor_eq_comap_ker [AlgebraicGeometry.IsReduced W.subscheme] :
     zeroDivisor f W = (zeroSection f).ker.comap W.subschemeι :=
   Stacks.IdealSheaf.comap_vanishingIdeal_closure_range_of_split (zeroSection f)
     (pullback.fst f (relativeProjectiveLine S ↘ S)) (zeroSection_comp_fst f) W.subschemeι
 
 /-- For reduced `W` the zero divisor of `W` is locally principal. -/
-theorem isLocallyPrincipal_zeroDivisor [IsReduced W.subscheme] :
+theorem isLocallyPrincipal_zeroDivisor [AlgebraicGeometry.IsReduced W.subscheme] :
     Stacks.Divisors.IsLocallyPrincipal (zeroDivisor f W) := by
   rw [zeroDivisor_eq_comap_ker f W]
   exact Stacks.Divisors.isLocallyPrincipal_comap _ _ (isLocallyPrincipal_ker_zeroSection f)
@@ -117,7 +117,7 @@ theorem isLocallyPrincipal_zeroDivisor [IsReduced W.subscheme] :
 contained in the image of the zero section, then the zero divisor of `W` is an effective Cartier
 divisor on `W`. -/
 @[stacks 02S4 "part (1): zero divisor"]
-theorem zeroDivisor_isEffectiveCartierDivisor [IsIntegral W.subscheme]
+theorem zeroDivisor_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (zeroDivisor f W) :=
   zeroDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal f W h
@@ -152,13 +152,13 @@ theorem isLocallyPrincipal_ker_infinitySection :
 
 /-- For reduced `W` the infinity divisor of `W` is cut out by the scheme-theoretic image of the
 infinity section, not merely by its reduced structure. -/
-theorem infinityDivisor_eq_comap_ker [IsReduced W.subscheme] :
+theorem infinityDivisor_eq_comap_ker [AlgebraicGeometry.IsReduced W.subscheme] :
     infinityDivisor f W = (infinitySection f).ker.comap W.subschemeι :=
   Stacks.IdealSheaf.comap_vanishingIdeal_closure_range_of_split (infinitySection f)
     (pullback.fst f (relativeProjectiveLine S ↘ S)) (infinitySection_comp_fst f) W.subschemeι
 
 /-- For reduced `W` the infinity divisor of `W` is locally principal. -/
-theorem isLocallyPrincipal_infinityDivisor [IsReduced W.subscheme] :
+theorem isLocallyPrincipal_infinityDivisor [AlgebraicGeometry.IsReduced W.subscheme] :
     Stacks.Divisors.IsLocallyPrincipal (infinityDivisor f W) := by
   rw [infinityDivisor_eq_comap_ker f W]
   exact Stacks.Divisors.isLocallyPrincipal_comap _ _ (isLocallyPrincipal_ker_infinitySection f)
@@ -167,7 +167,7 @@ theorem isLocallyPrincipal_infinityDivisor [IsReduced W.subscheme] :
 not contained in the image of the infinity section, then the infinity divisor of `W` is an
 effective Cartier divisor on `W`. -/
 @[stacks 02S4 "part (1): infinity divisor"]
-theorem infinityDivisor_isEffectiveCartierDivisor [IsIntegral W.subscheme]
+theorem infinityDivisor_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (infinityDivisor f W) :=
   infinityDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal f W h

@@ -19,16 +19,18 @@ images, since on a good chart a comparison of representables is available.
 * [Stacks Project, Tag 04I7](https://stacks.math.columbia.edu/tag/04I7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of `T` has an affine open neighbourhood mapping into an affine open of `S`. -/
-lemma exists_affineOpens_mem_le_preimage {T S : Scheme.{u}} (f : T ⟶ S) (x : T) :
+lemma exists_affineOpens_mem_le_preimage {T S : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (x : T) :
     ∃ (V : S.affineOpens) (W : T.affineOpens), x ∈ (W : T.Opens) ∧
       (W : T.Opens) ≤ f ⁻¹ᵁ (V : S.Opens) := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
@@ -40,8 +42,9 @@ lemma exists_affineOpens_mem_le_preimage {T S : Scheme.{u}} (f : T ⟶ S) (x : T
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the small étale site is a *good chart* when it is affine and lies over an affine
 open of `S`. -/
@@ -67,9 +70,9 @@ theorem exists_isCovering_isGoodChart (X : SmallEtale B S hS) :
     X i := (Wx i.down : T.Opens).toScheme
     f i := (Wx i.down : T.Opens).ι
     mem₀ := by
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       exact ⟨fun x ↦ ⟨ULift.up x, ⟨x, hxW x⟩, rfl⟩,
-        fun i ↦ inferInstanceAs (IsOpenImmersion (Wx i.down : T.Opens).ι)⟩ }
+        fun i ↦ inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Wx i.down : T.Opens).ι)⟩ }
   obtain ⟨V, hV, hEq⟩ :=
     AlgebraicGeometry.BigEtaleSite.exists_isCovering_tautologicallyEquivalent_openCover
       B X.obj.left U
@@ -77,18 +80,18 @@ theorem exists_isCovering_isGoodChart (X : SmallEtale B S hS) :
   have hfac (i : V.I₀) :
       (e i).hom ≫ (Wx (β i).down : T.Opens).ι = B.inclusion.map (V.f i) := by
     simpa [PreZeroHypercover.map] using he i
-  have hEt (i : V.I₀) : Etale (B.inclusion.map (V.f i)) := by
+  have hEt (i : V.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (V.f i)) := by
     rw [← hfac i]
     let : IsIso (e i).hom := (e i).isIso_hom
-    exact Etale.etale_comp (e i).hom (Wx (β i).down : T.Opens).ι
+    exact AlgebraicGeometry.Etale.etale_comp (e i).hom (Wx (β i).down : T.Opens).ι
   let E : PreZeroHypercover X := {
     I₀ := V.I₀
     X i := by
-      let : Etale (B.inclusion.map X.obj.hom) := X.property
+      let : AlgebraicGeometry.Etale (B.inclusion.map X.obj.hom) := X.property
       have := hEt i
       exact ⟨Over.mk (V.f i ≫ X.obj.hom), by
-        change Etale (B.inclusion.map (V.f i) ≫ B.inclusion.map X.obj.hom)
-        exact Etale.etale_comp (B.inclusion.map (V.f i)) (B.inclusion.map X.obj.hom)⟩
+        change AlgebraicGeometry.Etale (B.inclusion.map (V.f i) ≫ B.inclusion.map X.obj.hom)
+        exact AlgebraicGeometry.Etale.etale_comp (B.inclusion.map (V.f i)) (B.inclusion.map X.obj.hom)⟩
     f i := ObjectProperty.homMk (Over.homMk (V.f i) (by simp)) }
   have hmap : E.map (SmallEtale.inclusion B S hS ⋙ BigEtaleOver.forget B S hS) = V := by
     ext <;> rfl
@@ -98,13 +101,13 @@ theorem exists_isCovering_isGoodChart (X : SmallEtale B S hS) :
     rwa [hmap]
   refine ⟨E, hE, fun i ↦ ⟨?_, Vx (β i).down, ?_⟩⟩
   · change AlgebraicGeometry.IsAffine ((V.map B.inclusion).X i)
-    exact IsAffine.of_isIso (e i).hom
+    exact AlgebraicGeometry.IsAffine.of_isIso (e i).hom
   rw [nonempty_hom_opensToBoundedEtale_iff]
   rintro _ ⟨z, rfl⟩
   change pX (B.inclusion.map (V.f i) z) ∈ (Vx (β i).down : S.Opens)
   rw [← hfac i]
   refine hWV (β i).down ?_
-  rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]
+  rw [← SetLike.mem_coe, ← AlgebraicGeometry.Scheme.Opens.range_ι]
   exact ⟨(e i).hom z, rfl⟩
 
 /-- **Good charts are cover-dense.** -/
@@ -127,3 +130,4 @@ theorem goodChartInclusion_isCoverDense :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

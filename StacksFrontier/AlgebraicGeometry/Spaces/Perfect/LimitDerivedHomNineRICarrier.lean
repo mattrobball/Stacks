@@ -31,6 +31,7 @@ sheaf over the affine objects étale over `X₀`.
 * [Stacks Project, Lemma 0DKV](https://stacks.math.columbia.edu/tag/0DKV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -43,9 +44,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,8 +55,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
   (E₀ K₀ : derivedModules B S hS (D.stage D.base))
 
@@ -73,7 +75,7 @@ theorem isHomColimit_canonicalDerivedPullbackSystem_of_isPerfect_or_isPseudoCohe
     (hI : Cardinal.mk I < B.cutoff.ord.cof)
     (hunit : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (_hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
-        PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+        CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
           (smallEtaleDerivedPullbackData B S hS)
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
             (SheafOfModules.unit _))
@@ -83,14 +85,14 @@ theorem isHomColimit_canonicalDerivedPullbackSystem_of_isPerfect_or_isPseudoCohe
     (hcase :
       ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPerfect E₀ ∧
-          ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∨
+              n).obj K₀))) ∨
         ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-          (∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∧
+              n).obj K₀))) ∧
           Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀)) :
     IsHomColimit D.canonicalDerivedPullbackSystem E₀ K₀ :=
   hcase.elim
@@ -104,3 +106,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

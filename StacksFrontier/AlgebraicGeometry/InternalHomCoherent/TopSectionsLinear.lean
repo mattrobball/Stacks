@@ -86,13 +86,13 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 
 /-- **`Hom_{𝒪_X}(G, ℳ) ≃ₗ[A] Γ(X, 𝓗om(G, ℳ))`** on a scheme over `A`: the comparison of
 [Stacks, Tag 0882] at `U = ⊤`, read `A`-linearly. -/
-public def internalHomSectionsTopLinearEquivGlobalSections (G M : X.Modules) :
+public def _root_.Stacks.AlgebraicGeometry.internalHomSectionsTopLinearEquivGlobalSections (G M : X.Modules) :
     letI : Linear A X.Modules :=
-      Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
-    (G ⟶ M) ≃ₗ[A] (globalSectionsOver f).obj
+      Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
+    (G ⟶ M) ≃ₗ[A] (Stacks.AlgebraicGeometry.globalSectionsOver f).obj
       ((Stacks.Algebraization.sheafHomFunctor X G).obj M) :=
   letI : Linear A X.Modules :=
-      Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
+      Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
   { __ := Stacks.Algebraization.internalHomSectionsTopMapAddEquiv G M
     map_smul' := fun a g =>
       (Stacks.Algebraization.internalHomSectionsTopMapAddEquiv_smul X A
@@ -104,15 +104,15 @@ public def internalHomSectionsTopLinearEquivGlobalSections (G M : X.Modules) :
             ((Scheme.ΓSpecIso (.of A)).inv ≫ m).hom a) (Scheme.Hom.appLE_eq_app f (U := ⊤))) }
 
 /-- **`dim_A Hom_{𝒪_X}(G, ℳ) = dim_A Γ(X, 𝓗om(G, ℳ))`.** -/
-public theorem finrank_hom_eq_finrank_globalSectionsOver_sheafHom (G M : X.Modules) :
+public theorem _root_.Stacks.AlgebraicGeometry.finrank_hom_eq_finrank_globalSectionsOver_sheafHom (G M : X.Modules) :
     letI : Linear A X.Modules :=
-      Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
+      Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
     Module.finrank A (G ⟶ M) =
-      Module.finrank A ((globalSectionsOver f).obj
+      Module.finrank A ((Stacks.AlgebraicGeometry.globalSectionsOver f).obj
         ((Stacks.Algebraization.sheafHomFunctor X G).obj M)) :=
   let : Linear A X.Modules :=
-      Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
-  (internalHomSectionsTopLinearEquivGlobalSections f G M).finrank_eq
+      Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
+  (Stacks.AlgebraicGeometry.internalHomSectionsTopLinearEquivGlobalSections f G M).finrank_eq
 
 end AlgebraicGeometry
 

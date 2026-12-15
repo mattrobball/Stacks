@@ -71,7 +71,7 @@ namespace Stacks.PrincipalParts.Representability
 
 open TensorProduct
 
-open LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
+open _root_.Stacks.LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
   isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero)
 
 /-! ### `S`-linear maps out of the base change `S ⊗[R] M` -/
@@ -147,7 +147,7 @@ private noncomputable def relations (R : Type u) (S : Type v) (M : Type w) [Comm
 `S`-linear map `α : S ⊗[R] M → N` is of order at most `k` if and only if `α` annihilates
 `relations R S M k`. This is the content of Stacks 09CK; what follows it is bookkeeping. -/
 private lemma isDifferentialOperatorOfOrderLE_iff (k : ℕ) (α : (S ⊗[R] M) →ₗ[S] N) :
-    (α.restrictScalars R ∘ₗ incl).IsDifferentialOperatorOfOrderLE S k
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (α.restrictScalars R ∘ₗ incl)) S k)
       ↔ relations R S M k ≤ LinearMap.ker α := by
   induction k generalizing α with
   | zero =>
@@ -188,7 +188,7 @@ private lemma isDifferentialOperatorOfOrderLE_universalOperator (k : ℕ) :
 differential operator of order at most `k`. -/
 private lemma isDifferentialOperatorOfOrderLE_comp_universalOperator (k : ℕ)
     (α : ((S ⊗[R] M) ⧸ relations R S M k) →ₗ[S] N) :
-    (α.restrictScalars R ∘ₗ universalOperator k).IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (α.restrictScalars R ∘ₗ universalOperator k)) S k) := by
   rw [comp_universalOperator, isDifferentialOperatorOfOrderLE_iff]
   exact (relations R S M k).ker_mkQ.ge.trans (LinearMap.ker_le_ker_comp _ α)
 
@@ -207,7 +207,7 @@ universal operator with an `S`-linear map out of `Pᵏ_{S/R}(M)`. -/
 private lemma range_comp_universalOperator (k : ℕ) :
     Set.range (fun α : ((S ⊗[R] M) ⧸ relations R S M k) →ₗ[S] N =>
         α.restrictScalars R ∘ₗ universalOperator k)
-      = {D : M →ₗ[R] N | D.IsDifferentialOperatorOfOrderLE S k} := by
+      = {D : M →ₗ[R] N | (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)} := by
   refine Set.ext fun D => ⟨?_, fun hD => ?_⟩
   · rintro ⟨α, rfl⟩
     exact isDifferentialOperatorOfOrderLE_comp_universalOperator k α
@@ -226,11 +226,11 @@ public theorem solution {R : Type u} {S : Type v} {M : Type w} [CommSemiring R] 
     [Algebra R S] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (k : ℕ) :
     ∃ (P : Type (max v w)) (_ : AddCommGroup P) (_ : Module R P) (_ : Module S P)
       (_ : IsScalarTower R S P) (Duniv : M →ₗ[R] P),
-      Duniv.IsDifferentialOperatorOfOrderLE S k ∧
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := Duniv) S k) ∧
         ∀ (N : Type x) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N],
           Function.Injective (fun α : P →ₗ[S] N => α.restrictScalars R ∘ₗ Duniv) ∧
             Set.range (fun α : P →ₗ[S] N => α.restrictScalars R ∘ₗ Duniv) =
-              {D : M →ₗ[R] N | D.IsDifferentialOperatorOfOrderLE S k} :=
+              {D : M →ₗ[R] N | (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)} :=
   ⟨(S ⊗[R] M) ⧸ relations R S M k, inferInstance, inferInstance, inferInstance, inferInstance,
     universalOperator k, isDifferentialOperatorOfOrderLE_universalOperator k,
     fun _ => ⟨comp_universalOperator_injective k, range_comp_universalOperator k⟩⟩
@@ -332,14 +332,14 @@ universal operator is pinned and functoriality in `N` is automatic. See the modu
   ega "IV 16.8.3" "affine case",
   sga "6 II AppII.1.2.3" "affine (module) case",
   sga "6 II AppII.1.2.2" "affine case"]
-public theorem exists_universal_isDifferentialOperatorOfOrderLE (k : ℕ) :
+public theorem _root_.Stacks.LinearMap.exists_universal_isDifferentialOperatorOfOrderLE (k : ℕ) :
     ∃ (P : Type (max v w)) (_ : AddCommGroup P) (_ : Module R P) (_ : Module S P)
       (_ : IsScalarTower R S P) (Duniv : M →ₗ[R] P),
-      Duniv.IsDifferentialOperatorOfOrderLE S k ∧
+      (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := Duniv) S k) ∧
         ∀ (N : Type x) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N],
           Function.Injective (fun α : P →ₗ[S] N => α.restrictScalars R ∘ₗ Duniv) ∧
             Set.range (fun α : P →ₗ[S] N => α.restrictScalars R ∘ₗ Duniv) =
-              {D : M →ₗ[R] N | D.IsDifferentialOperatorOfOrderLE S k} :=
+              {D : M →ₗ[R] N | (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)} :=
     by apply Stacks.PrincipalParts.Representability.solution
 
 end LinearMap
@@ -413,7 +413,7 @@ open TensorProduct
 
 namespace Stacks.PrincipalParts.ShortExactSequence
 
-open LinearMap (isDifferentialOperatorOfOrderLE_succ isDifferentialOperatorOfOrderLE_postcomp)
+open _root_.Stacks.LinearMap (isDifferentialOperatorOfOrderLE_succ isDifferentialOperatorOfOrderLE_postcomp)
 
 /-! ### Maps out of `Ω[S⁄R] ⊗[S] M` -/
 
@@ -448,7 +448,7 @@ variable {R : Type*} {S : Type*} {M : Type*} {N : Type*} {N' : Type*}
 
 /-- The commutator `m ↦ E (b • m) - b • E m` of an operator of order at most `1` with `b : S`,
 as an `S`-linear map: its `S`-linearity is the definition of order at most `1`. -/
-private def commutator (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) (b : S) :
+private def commutator (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) (b : S) :
     M →ₗ[S] N where
   toFun m := E (b • m) - b • E m
   map_add' x y := by simp [smul_add, sub_add_sub_comm]
@@ -456,7 +456,7 @@ private def commutator (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrder
 
 /-- For an operator `E` of order at most `1`, the map `b ↦ (m ↦ E (b • m) - b • E m)` is an
 `R`-derivation `S → Hom_S(M, N)`; the Leibniz rule is the order-`≤ 1` condition. -/
-private def symbolDerivation (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) :
+private def symbolDerivation (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) :
     Derivation R S (M →ₗ[S] N) where
   toFun := commutator E hE
   map_add' b b' := by
@@ -478,20 +478,20 @@ private def symbolDerivation (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorO
 
 /-- The *symbol* of an operator `E : M → N` of order at most `1`: the `S`-linear map
 `Ω[S⁄R] ⊗[S] M → N` with `d b ⊗ₜ m ↦ E (b • m) - b • E m`. -/
-private noncomputable def symbol (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) :
+private noncomputable def symbol (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) :
     Ω[S⁄R] ⊗[S] M →ₗ[S] N :=
   TensorProduct.lift (symbolDerivation E hE).liftKaehlerDifferential
 
 @[local simp]
-private lemma symbol_tmul_D (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) (b : S)
+private lemma symbol_tmul_D (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) (b : S)
     (m : M) : symbol E hE (KaehlerDifferential.D R S b ⊗ₜ[S] m) = E (b • m) - b • E m := by
   simp [symbol, Derivation.liftKaehlerDifferential_comp_D, symbolDerivation, commutator]
 
 /-- The symbol is natural: an `S`-linear `α` with `α ∘ D = E` carries the symbol of `D` to the
 symbol of `E`. -/
 private lemma symbol_comp {P : Type*} [AddCommGroup P] [Module R P] [Module S P]
-    [IsScalarTower R S P] (D : M →ₗ[R] P) (hD : D.IsDifferentialOperatorOfOrderLE S 1)
-    (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) (α : P →ₗ[S] N)
+    [IsScalarTower R S P] (D : M →ₗ[R] P) (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 1))
+    (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) (α : P →ₗ[S] N)
     (hα : ∀ m : M, α (D m) = E m) : symbol E hE = α ∘ₗ symbol D hD :=
   tensor_ext fun b m => by simp [hα]
 
@@ -500,10 +500,10 @@ modules in any smaller universe, by passing through `ULift`. -/
 private lemma existsUnique_comp_eq_of_ulift {P : Type*} [AddCommGroup P] [Module R P]
     [Module S P] {D : M →ₗ[R] P}
     (huniv : ∀ (N : Type (max x t)) [AddCommGroup N] [Module R N] [Module S N]
-      [IsScalarTower R S N] (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S 1 →
+      [IsScalarTower R S N] (E : M →ₗ[R] N), (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1) →
       ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m)
     {N : Type x} [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
-    (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) :
+    (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) :
     ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m := by
   obtain ⟨α, hα, huq⟩ := huniv (ULift.{t} N)
     ((ULift.moduleEquiv (R := S)).symm.toLinearMap.restrictScalars R ∘ₗ E)
@@ -680,7 +680,7 @@ omit [IsScalarTower R S M] in
 private lemma Jet.D_snd (m : M) : (Jet.D (R := R) (S := S) m).2 = m := rfl
 
 private lemma Jet.isDifferentialOperatorOfOrderLE :
-    (Jet.D (R := R) (S := S) (M := M)).IsDifferentialOperatorOfOrderLE S 1 := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (Jet.D (R := R) (S := S) (M := M))) S 1) := by
   intro b g m
   refine Jet.ext' ?_ ?_
   · simp only [LinearMap.sub_apply, LinearMap.comp_apply, Algebra.lsmul_coe, Jet.fst_sub,
@@ -719,7 +719,7 @@ attribute [local instance] Jet.instAddCommGroup Jet.instModuleR Jet.instModuleS
 @[ega "IV 16.3.8" "Affine case with n = 1"]
 private lemma span_range_eq_top (D : M →ₗ[R] P)
     (huniv : ∀ (N : Type (max u v w)) [AddCommGroup N] [Module R N] [Module S N]
-      [IsScalarTower R S N] (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S 1 →
+      [IsScalarTower R S N] (E : M →ₗ[R] N), (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1) →
       ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m) :
     Submodule.span S (Set.range D) = ⊤ := by
   set T := Submodule.span S (Set.range D)
@@ -743,9 +743,9 @@ public theorem solution {R : Type*} {S : Type u} {M : Type v} {P : Type w}
     [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup P] [Module R P] [Module S P] [IsScalarTower R S P]
-    (D : M →ₗ[R] P) (hD : D.IsDifferentialOperatorOfOrderLE S 1)
+    (D : M →ₗ[R] P) (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 1))
     (huniv : ∀ (N : Type (max u v w)) [AddCommGroup N] [Module R N] [Module S N]
-      [IsScalarTower R S N] (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S 1 →
+      [IsScalarTower R S N] (E : M →ₗ[R] N), (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1) →
       ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m) :
     ∃ (ι : Ω[S⁄R] ⊗[S] M →ₗ[S] P) (π : P →ₗ[S] M),
       (∀ (b : S) (m : M), ι (KaehlerDifferential.D R S b ⊗ₜ[S] m) = D (b • m) - b • D m) ∧
@@ -895,13 +895,13 @@ a short exact sequence `0 → Ω[S⁄R] ⊗[S] M → P → M → 0`, the *sequen
 first map sends `d b ⊗ₜ m` to `D (b • m) - b • D m` and whose second map is the retraction of
 `D`. -/
 @[sga "6 II AppII.1.2.4" "n = 1, ring setting"]
-public theorem exists_shortExact_principalParts {R : Type*} {S : Type u} {M : Type v} {P : Type w}
+public theorem _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.exists_shortExact_principalParts {R : Type*} {S : Type u} {M : Type v} {P : Type w}
     [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup P] [Module R P] [Module S P] [IsScalarTower R S P]
-    (D : M →ₗ[R] P) (hD : D.IsDifferentialOperatorOfOrderLE S 1)
+    (D : M →ₗ[R] P) (hD : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 1))
     (huniv : ∀ (N : Type (max u v w)) [AddCommGroup N] [Module R N] [Module S N]
-      [IsScalarTower R S N] (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S 1 →
+      [IsScalarTower R S N] (E : M →ₗ[R] N), (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1) →
       ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m) :
     ∃ (ι : Ω[S⁄R] ⊗[S] M →ₗ[S] P) (π : P →ₗ[S] M),
       (∀ (b : S) (m : M), ι (KaehlerDifferential.D R S b ⊗ₜ[S] m) = D (b • m) - b • D m) ∧
@@ -984,7 +984,7 @@ open scoped TensorProduct
 
 namespace Stacks.PrincipalParts.DiagonalQuotient
 
-open LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
+open _root_.Stacks.LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
   isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero)
 
 /-! ### A product of ideals inside an ideal -/
@@ -1161,7 +1161,7 @@ by those elements. Both implications of the source are this one induction, whose
   sga "3 VIIA 1.4.2" "d'' clause"]
 private lemma pow_ideal_le_ann_iff (n : ℕ) (D : M →ₗ[R] N) :
     KaehlerDifferential.ideal R S ^ (n + 1) ≤ ann (D.liftBaseChange S) ↔
-      D.IsDifferentialOperatorOfOrderLE S n := by
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S n) := by
   induction n generalizing D with
   | zero =>
     rw [pow_one, ideal_le_iff, isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero]
@@ -1178,7 +1178,7 @@ private lemma pow_smul_top_le_ker_iff (k : ℕ) (D : M →ₗ[R] N) :
     ((KaehlerDifferential.ideal R S ^ (k + 1) •
         (⊤ : Submodule (S ⊗[R] S) (S ⊗[R] M))).restrictScalars S)
         ≤ LinearMap.ker (D.liftBaseChange S) ↔
-      D.IsDifferentialOperatorOfOrderLE S k :=
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) :=
   (smul_top_le_ker_iff _ _).trans (pow_ideal_le_ann_iff hsmul k D)
 
 end Key
@@ -1220,9 +1220,9 @@ variable {R : Type u} {S : Type v} {M : Type w} [CommRing R] [CommRing S] [Algeb
 the `R`-linear map `m ↦ class of 1 ⊗ₜ m`, is a module of principal parts of order `k` of `M`. -/
 public theorem solution [Module (S ⊗[R] S) (S ⊗[R] M)] [IsScalarTower S (S ⊗[R] S) (S ⊗[R] M)]
     (hsmul : ∀ (a b t : S) (m : M), (a ⊗ₜ[R] b) • (t ⊗ₜ[R] m) = (a * t) ⊗ₜ[R] (b • m)) (k : ℕ) :
-    (((KaehlerDifferential.ideal R S ^ (k + 1) •
+    (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := (((KaehlerDifferential.ideal R S ^ (k + 1) •
           (⊤ : Submodule (S ⊗[R] S) (S ⊗[R] M))).restrictScalars S).mkQ.restrictScalars R ∘ₗ
-        TensorProduct.mk R S M 1).IsUniversalDifferentialOperatorOfOrderLE S k := by
+        TensorProduct.mk R S M 1)) S k) := by
   set p : Submodule S (S ⊗[R] M) :=
     (KaehlerDifferential.ideal R S ^ (k + 1) •
       (⊤ : Submodule (S ⊗[R] S) (S ⊗[R] M))).restrictScalars S with hp
@@ -1350,12 +1350,12 @@ operator of order `k` to `m ↦ class of 1 ⊗ₜ m`. -/
 @[ega "IV 16.8.2" "factorization of D",
   sga "3 VIIA 1.4.1" "affine case",
   ega "IV 16.8.1" "special case"]
-public theorem isUniversalDifferentialOperatorOfOrderLE_mkQ_comp_mk_one
+public theorem _root_.Stacks.LinearMap.isUniversalDifferentialOperatorOfOrderLE_mkQ_comp_mk_one
     [Module (S ⊗[R] S) (S ⊗[R] M)] [IsScalarTower S (S ⊗[R] S) (S ⊗[R] M)]
     (hsmul : ∀ (a b t : S) (m : M), (a ⊗ₜ[R] b) • (t ⊗ₜ[R] m) = (a * t) ⊗ₜ[R] (b • m)) (k : ℕ) :
-    (((KaehlerDifferential.ideal R S ^ (k + 1) •
+    (Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := (((KaehlerDifferential.ideal R S ^ (k + 1) •
           (⊤ : Submodule (S ⊗[R] S) (S ⊗[R] M))).restrictScalars S).mkQ.restrictScalars R ∘ₗ
-        TensorProduct.mk R S M 1).IsUniversalDifferentialOperatorOfOrderLE S k :=
+        TensorProduct.mk R S M 1)) S k) :=
     by exact Stacks.PrincipalParts.DiagonalQuotient.solution hsmul k
 
 end LinearMap
@@ -1367,7 +1367,7 @@ variable (R : Type u) (S : Type v) (M : Type w) [CommRing R] [CommRing S] [Algeb
 
 /-- The `R`-algebra map `S ⊗[R] S → End_R(S ⊗[R] M)` sending `a ⊗ₜ b` to
 `t ⊗ₜ m ↦ (a * t) ⊗ₜ (b • m)`: the left factor acts on `S`, the right factor on `M`. -/
-noncomputable def diagonalActionHom : S ⊗[R] S →ₐ[R] Module.End R (S ⊗[R] M) :=
+noncomputable def _root_.Stacks.TensorProduct.diagonalActionHom : S ⊗[R] S →ₐ[R] Module.End R (S ⊗[R] M) :=
   Algebra.TensorProduct.lift (Algebra.lsmul R R (S ⊗[R] M))
     ((Module.End.lTensorAlgHom R M S).comp (Algebra.lsmul R R M)) fun a b => by
       refine LinearMap.ext fun e => ?_
@@ -1381,8 +1381,8 @@ noncomputable def diagonalActionHom : S ⊗[R] S →ₐ[R] Module.End R (S ⊗[R
         simp only [mul_apply_eq_comp, map_add] at hx hy ⊢
         rw [hx, hy]
 
-theorem diagonalActionHom_tmul_tmul (a b t : S) (m : M) :
-    diagonalActionHom R S M (a ⊗ₜ[R] b) (t ⊗ₜ[R] m) = (a * t) ⊗ₜ[R] (b • m) := by
+theorem _root_.Stacks.TensorProduct.diagonalActionHom_tmul_tmul (a b t : S) (m : M) :
+    Stacks.TensorProduct.diagonalActionHom R S M (a ⊗ₜ[R] b) (t ⊗ₜ[R] m) = (a * t) ⊗ₜ[R] (b • m) := by
   change a • (t ⊗ₜ[R] (b • m)) = _
   rw [smul_tmul', smul_eq_mul]
 
@@ -1390,26 +1390,26 @@ theorem diagonalActionHom_tmul_tmul (a b t : S) (m : M) :
 It is not an instance: its restrictions along the two factors are the two different
 `S`-module structures on `S ⊗[R] M`, through `S` and through `M`. -/
 @[instance_reducible]
-noncomputable def diagonalModule : Module (S ⊗[R] S) (S ⊗[R] M) :=
-  Module.compHom (S ⊗[R] M) (diagonalActionHom R S M).toRingHom
+noncomputable def _root_.Stacks.TensorProduct.diagonalModule : Module (S ⊗[R] S) (S ⊗[R] M) :=
+  Module.compHom (S ⊗[R] M) (Stacks.TensorProduct.diagonalActionHom R S M).toRingHom
 
-theorem diagonalModule_tmul_smul_tmul (a b t : S) (m : M) :
-    letI := diagonalModule R S M
+theorem _root_.Stacks.TensorProduct.diagonalModule_tmul_smul_tmul (a b t : S) (m : M) :
+    letI := Stacks.TensorProduct.diagonalModule R S M
     (a ⊗ₜ[R] b) • (t ⊗ₜ[R] m) = (a * t) ⊗ₜ[R] (b • m) :=
-  diagonalActionHom_tmul_tmul R S M a b t m
+  Stacks.TensorProduct.diagonalActionHom_tmul_tmul R S M a b t m
 
 /-- Under `TensorProduct.diagonalModule`, the left-factor action of `S` on `S ⊗[R] M` is the
 action through `S ⊗[R] S`. -/
-theorem diagonalModule_isScalarTower :
-    letI := diagonalModule R S M
+theorem _root_.Stacks.TensorProduct.diagonalModule_isScalarTower :
+    letI := Stacks.TensorProduct.diagonalModule R S M
     IsScalarTower S (S ⊗[R] S) (S ⊗[R] M) := by
-  let this := diagonalModule R S M
+  let this := Stacks.TensorProduct.diagonalModule R S M
   refine ⟨fun s x e => ?_⟩
-  change diagonalActionHom R S M (s • x) e = s • diagonalActionHom R S M x e
+  change Stacks.TensorProduct.diagonalActionHom R S M (s • x) e = s • Stacks.TensorProduct.diagonalActionHom R S M x e
   rw [_root_.Algebra.smul_def, map_mul, mul_apply_eq_comp,
     _root_.Algebra.TensorProduct.algebraMap_apply, _root_.Algebra.algebraMap_self,
     RingHom.id_apply]
-  conv_lhs => rw [diagonalActionHom, _root_.Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+  conv_lhs => rw [Stacks.TensorProduct.diagonalActionHom, _root_.Algebra.TensorProduct.lift_tmul, map_one, mul_one]
   rfl
 
 end TensorProduct
@@ -1432,16 +1432,16 @@ universal differential operator of order `k` to `m ↦ class of 1 ⊗ₜ m`. -/
 `m ↦ class of 1 ⊗ₜ m`, is a module of principal parts of order `k` (Definition 09CL), which gives
 the source's canonical isomorphism with `Pᵏ_{S/R}(M)` by uniqueness of a representing pair and
 pins the map. The `S ⊗[R] S`-action on `S ⊗[R] M` is the explicit `TensorProduct.diagonalModule`."]
-public theorem isUniversalDifferentialOperatorOfOrderLE_diagonalQuotient (k : ℕ) :
-    letI := TensorProduct.diagonalModule R S M
-    haveI := TensorProduct.diagonalModule_isScalarTower R S M
-    (((KaehlerDifferential.ideal R S ^ (k + 1) •
+public theorem _root_.Stacks.LinearMap.isUniversalDifferentialOperatorOfOrderLE_diagonalQuotient (k : ℕ) :
+    letI := Stacks.TensorProduct.diagonalModule R S M
+    haveI := Stacks.TensorProduct.diagonalModule_isScalarTower R S M
+    (Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := (((KaehlerDifferential.ideal R S ^ (k + 1) •
           (⊤ : Submodule (S ⊗[R] S) (S ⊗[R] M))).restrictScalars S).mkQ.restrictScalars R ∘ₗ
-        TensorProduct.mk R S M 1).IsUniversalDifferentialOperatorOfOrderLE S k :=
-  letI := TensorProduct.diagonalModule R S M
-  haveI := TensorProduct.diagonalModule_isScalarTower R S M
-  isUniversalDifferentialOperatorOfOrderLE_mkQ_comp_mk_one
-    (TensorProduct.diagonalModule_tmul_smul_tmul R S M) k
+        TensorProduct.mk R S M 1)) S k) :=
+  letI := Stacks.TensorProduct.diagonalModule R S M
+  haveI := Stacks.TensorProduct.diagonalModule_isScalarTower R S M
+  Stacks.LinearMap.isUniversalDifferentialOperatorOfOrderLE_mkQ_comp_mk_one
+    (Stacks.TensorProduct.diagonalModule_tmul_smul_tmul R S M) k
 
 end LinearMap
 

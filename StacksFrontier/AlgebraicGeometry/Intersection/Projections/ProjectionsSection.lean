@@ -40,7 +40,7 @@ The labelled items of the section are formalized elsewhere and carry their own t
 
 @[expose] public section
 
-open AlgebraicGeometry.ProjectiveSpaceOfModule
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 
 -- Tag 0B1N is the section tag of `\section{Projections}`; these four declarations are its
 -- covering set, one for each convention the section introduces.

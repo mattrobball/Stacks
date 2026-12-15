@@ -100,7 +100,7 @@ because `A ↠ κ` is surjective (`Module.length_eq_of_surjective`).
 
 @[expose] public noncomputable section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 namespace Stacks.Blowup
@@ -398,7 +398,7 @@ end Assembly
 
 section MaximalIdeal
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **Stacks Project, Tag 0AGS part (5).** Let `(A, 𝔪, κ)` be a regular local ring of dimension
 two and let `f : X ⟶ S = Spec A` be the blowing up of `A` in `𝔪`. Then for every `n < 0`

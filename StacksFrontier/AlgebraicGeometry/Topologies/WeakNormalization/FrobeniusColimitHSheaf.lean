@@ -95,13 +95,15 @@ statement needs.
 * [Stacks Project, Tag 0EU4](https://stacks.math.columbia.edu/tag/0EU4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- The Frobenius `a ↦ a ^ p` of the presheaf of sets underlying a presheaf of commutative
 rings.  It is a morphism of presheaves of sets for every `p`, and a morphism of presheaves of
@@ -121,6 +123,7 @@ public theorem frobeniusForget_app {C : Type*} [Category* C] (G : Cᵒᵖ ⥤ Co
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Frobenius in characteristic `p` -/
 
@@ -183,8 +186,8 @@ end Frobenius
 section AbsoluteWeakNormalization
 
 /-- The absolute weak normalization of a scheme is absolutely weakly normal. -/
-private theorem isAbsolutelyWeaklyNormal_absoluteWeakNormalization (X : Scheme.{u}) :
-    IsAbsolutelyWeaklyNormal X.absoluteWeakNormalization := by
+private theorem isAbsolutelyWeaklyNormal_absoluteWeakNormalization (X : AlgebraicGeometry.Scheme.{u}) :
+    IsAbsolutelyWeaklyNormal (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := by
   let awn : UniversalHomeomorphismOver X := initial (UniversalHomeomorphismOver X)
   refine (isIso_initialTo_iff_isAbsolutelyWeaklyNormal X awn).mp ?_
   rw [show initial.to awn = 𝟙 awn from Subsingleton.elim _ _]
@@ -215,10 +218,10 @@ of global functions is bijective.
 It is injective because the scheme is reduced, and surjective because the ring of functions on
 every affine open is absolutely weakly normal, hence perfect (Stacks 0EVV), so `p`-th roots exist
 locally and glue by injectivity on the overlaps. -/
-private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : Scheme.{u}}
+private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : AlgebraicGeometry.Scheme.{u}}
     (hY : IsAbsolutelyWeaklyNormal Y) (hpY : (p : Γ(Y, ⊤)) = 0) :
     Function.Bijective (fun s : Γ(Y, ⊤) => s ^ p) := by
-  have _ : IsReduced Y := absolutelyWeaklyNormal_isReduced hY
+  have _ : AlgebraicGeometry.IsReduced Y := absolutelyWeaklyNormal_isReduced hY
   have hpU (U : Y.Opens) : (p : Γ(Y, U)) = 0 :=
     Stacks.Frobenius.cast_eq_zero_of_isInCharacteristic hpY U
   have hinj (U : Y.Opens) : Function.Injective (fun s : Γ(Y, U) => s ^ p) :=
@@ -232,7 +235,7 @@ private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : Scheme.{u}}
     exact ((isAbsolutelyWeaklyNormalRing_iff_perfectRing p hp.out _).mp hawn).bijective_frobenius.2
   refine ⟨hinj ⊤, fun s => ?_⟩
   let U : Y.affineOpens → Y.Opens := fun V => V.val
-  have hcov : (⊤ : Y.Opens) ≤ iSup U := by rw [iSup_affineOpens_eq_top Y]
+  have hcov : (⊤ : Y.Opens) ≤ iSup U := by rw [AlgebraicGeometry.iSup_affineOpens_eq_top Y]
   choose r hr using fun V : Y.affineOpens =>
     hsurj V (Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op s)
   have hr' (V : Y.affineOpens) : r V ^ p = Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op s :=
@@ -253,26 +256,26 @@ private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : Scheme.{u}}
 
 /-- On the absolute weak normalization of a scheme in which the prime `p` vanishes, taking
 `p`-th powers of global functions is bijective. -/
-private theorem pow_bijective_absoluteWeakNormalization (X : Scheme.{u})
+private theorem pow_bijective_absoluteWeakNormalization (X : AlgebraicGeometry.Scheme.{u})
     (hX : (p : Γ(X, ⊤)) = 0) :
-    Function.Bijective (fun s : Γ(X.absoluteWeakNormalization, ⊤) => s ^ p) :=
+    Function.Bijective (fun s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ⊤) => s ^ p) :=
   pow_bijective_of_isAbsolutelyWeaklyNormal p
     (isAbsolutelyWeaklyNormal_absoluteWeakNormalization X)
-    (by simpa using congrArg X.absoluteWeakNormalizationHom.appTop.hom hX)
+    (by simpa using congrArg (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X).appTop.hom hX)
 
 /-- A section over a quasi-compact open whose pullback to the absolute weak normalization
 vanishes is nilpotent: the absolute weak normalization maps onto the scheme, so the basic open
 of the section is empty. -/
-private theorem isNilpotent_of_absoluteWeakNormalizationHom_app_eq_zero {X : Scheme.{u}}
+private theorem isNilpotent_of_absoluteWeakNormalizationHom_app_eq_zero {X : AlgebraicGeometry.Scheme.{u}}
     {W : X.Opens} (hW : IsCompact (W : Set X)) (a : Γ(X, W))
-    (ha : X.absoluteWeakNormalizationHom.app W a = 0) : IsNilpotent a := by
-  refine (Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hW a).mpr ?_
-  have hpre : X.absoluteWeakNormalizationHom ⁻¹ᵁ X.basicOpen a = ⊥ := by
-    rw [Scheme.preimage_basicOpen, ha, Scheme.basicOpen_zero]
+    (ha : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X).app W a = 0) : IsNilpotent a := by
+  refine (AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hW a).mpr ?_
+  have hpre : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ⁻¹ᵁ X.basicOpen a = ⊥ := by
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen, ha, AlgebraicGeometry.Scheme.basicOpen_zero]
   have hsurj := (surjective_absoluteWeakNormalizationHom X).surj
   refine eq_bot_iff.mpr fun x hx => ?_
   obtain ⟨y, rfl⟩ := hsurj x
-  have hy : y ∈ X.absoluteWeakNormalizationHom ⁻¹ᵁ X.basicOpen a := hx
+  have hy : y ∈ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ⁻¹ᵁ X.basicOpen a := hx
   rw [hpre] at hy
   exact hy
 
@@ -316,7 +319,7 @@ pulled back from `Z`.
 The morphism is the absolute weak normalization of `Z` (Stacks 0EUS), which over an affine scheme
 is the spectrum of the absolute weak normalization of the ring of functions (Stacks 0EUR); this
 reduces the claim to `exists_pow_eq_algebraMap_absoluteWeakNormalization`. -/
-private theorem exists_pow_eq_appTop_of_universalHomeomorphism {Y Z : Scheme.{u}} [IsAffine Z]
+private theorem exists_pow_eq_appTop_of_universalHomeomorphism {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
     (q : Y ⟶ Z) (hq : UniversalHomeomorphism q) (hY : IsAbsolutelyWeaklyNormal Y)
     (hZ : (p : Γ(Z, ⊤)) = 0) (g : Γ(Y, ⊤)) :
     ∃ (n : ℕ) (a : Γ(Z, ⊤)), g ^ p ^ n = q.appTop a := by
@@ -324,7 +327,7 @@ private theorem exists_pow_eq_appTop_of_universalHomeomorphism {Y Z : Scheme.{u}
   let A := Γ(Z, ⊤)
   let R := Algebra.AbsoluteWeakNormalization A
   let φ : CommRingCat.of A ⟶ CommRingCat.of R := CommRingCat.ofHom (algebraMap A R)
-  let q' : Spec (.of R) ⟶ Z := Spec.map φ ≫ Z.isoSpec.inv
+  let q' : AlgebraicGeometry.Spec (.of R) ⟶ Z := AlgebraicGeometry.Spec.map φ ≫ Z.isoSpec.inv
   have hiso : UniversalHomeomorphism Z.isoSpec.inv :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
       ⟨inferInstance, inferInstance, inferInstance⟩
@@ -338,39 +341,39 @@ private theorem exists_pow_eq_appTop_of_universalHomeomorphism {Y Z : Scheme.{u}
       (Algebra.absoluteWeakNormalizationCandidate_isTerminal A)
   have hY₂ : IsAbsolutelyWeaklyNormal Y₂.obj.left := by
     intro x
-    refine ⟨⟨⊤, isAffineOpen_top (Spec (.of R))⟩, Set.mem_univ _, ?_⟩
-    change IsAbsolutelyWeaklyNormalRing Γ(Spec (.of R), ⊤)
+    refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))⟩, Set.mem_univ _, ?_⟩
+    change IsAbsolutelyWeaklyNormalRing Γ(AlgebraicGeometry.Spec (.of R), ⊤)
     exact absolutelyWeaklyNormalRing_of_ringEquiv
-      ((Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hRawn
-  let i₁ : Z.absoluteWeakNormalization ⟶ Y := (initial.to Y₁).hom.left
-  let i₂ : Z.absoluteWeakNormalization ⟶ Spec (.of R) := (initial.to Y₂).hom.left
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hRawn
+  let i₁ : (AlgebraicGeometry.Scheme.absoluteWeakNormalization Z) ⟶ Y := (initial.to Y₁).hom.left
+  let i₂ : (AlgebraicGeometry.Scheme.absoluteWeakNormalization Z) ⟶ AlgebraicGeometry.Spec (.of R) := (initial.to Y₂).hom.left
   have hi₁ : IsIso i₁ := (isIso_initialTo_iff_isAbsolutelyWeaklyNormal Z Y₁).mpr hY
   have hi₂ : IsIso i₂ := (isIso_initialTo_iff_isAbsolutelyWeaklyNormal Z Y₂).mpr hY₂
-  have hw₁ : i₁ ≫ q = Z.absoluteWeakNormalizationHom := (initial.to Y₁).hom.w
-  have hw₂ : i₂ ≫ q' = Z.absoluteWeakNormalizationHom := (initial.to Y₂).hom.w
+  have hw₁ : i₁ ≫ q = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) := (initial.to Y₁).hom.w
+  have hw₂ : i₂ ≫ q' = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) := (initial.to Y₂).hom.w
   -- the comparison `j : Y ⟶ Spec R` over `Z`
-  let j : Y ⟶ Spec (.of R) := inv i₁ ≫ i₂
+  let j : Y ⟶ AlgebraicGeometry.Spec (.of R) := inv i₁ ≫ i₂
   have hj : j ≫ q' = q := by
     rw [Category.assoc, hw₂, ← hw₁, IsIso.inv_hom_id_assoc]
   have hjiso : IsIso j := inferInstance
   -- transport `g` to `R`
-  let r : R := (Scheme.ΓSpecIso (.of R)).hom ((inv j).appTop g)
+  let r : R := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom ((inv j).appTop g)
   obtain ⟨n, a, hra⟩ := exists_pow_eq_algebraMap_absoluteWeakNormalization p A r
   refine ⟨n, a, ?_⟩
-  have hinvSpec : Z.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
-    rw [← cancel_epi (Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.hom_inv_id, ← Scheme.toSpecΓ_appTop,
-      ← Scheme.Hom.comp_appTop, Scheme.isoSpec_inv_toSpecΓ]
+  have hinvSpec : Z.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
+    rw [← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.hom_inv_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_inv_toSpecΓ]
     rfl
-  have hqa : q.appTop a = j.appTop ((Scheme.ΓSpecIso (.of R)).inv (algebraMap A R a)) := by
-    rw [← hj, Scheme.Hom.comp_appTop]
-    change j.appTop ((Spec.map φ).appTop (Z.isoSpec.inv.appTop a)) = _
+  have hqa : q.appTop a = j.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv (algebraMap A R a)) := by
+    rw [← hj, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+    change j.appTop ((AlgebraicGeometry.Spec.map φ).appTop (Z.isoSpec.inv.appTop a)) = _
     rw [hinvSpec]
     congr 1
-    exact (ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality φ) a).symm
+    exact (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ) a).symm
   rw [hqa, ← hra, map_pow, map_pow]
-  change g ^ p ^ n = (j.appTop ((Scheme.ΓSpecIso (.of R)).inv
-    ((Scheme.ΓSpecIso (.of R)).hom ((inv j).appTop g)))) ^ p ^ n
-  rw [Iso.hom_inv_id_apply, ← ConcreteCategory.comp_apply, ← Scheme.Hom.comp_appTop,
+  change g ^ p ^ n = (j.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom ((inv j).appTop g)))) ^ p ^ n
+  rw [Iso.hom_inv_id_apply, ← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
     IsIso.hom_inv_id]
   rfl
 
@@ -383,7 +386,7 @@ section QcqsRoots
 variable (p : ℕ) [hp : Fact p.Prime]
 
 /-- Pulling back along a morphism of schemes commutes with restriction. -/
-private theorem app_map_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {U V : Y.Opens} (h : U ≤ V)
+private theorem app_map_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U V : Y.Opens} (h : U ≤ V)
     (x : Γ(Y, V)) :
     f.app U (Y.presheaf.map (homOfLE h).op x) =
       X.presheaf.map ((TopologicalSpace.Opens.map f.base).map (homOfLE h)).op (f.app V x) :=
@@ -392,42 +395,42 @@ private theorem app_map_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {U V : Y.Opens} (
 /-- Over an affine open `U` of a scheme in which the prime `p` vanishes, every function on the
 inverse image of `U` in the absolute weak normalization has a `pⁿ`-th power pulled back from
 `U`. -/
-private theorem exists_pow_eq_app_of_isAffineOpen {Z : Scheme.{u}} (hZ : (p : Γ(Z, ⊤)) = 0)
-    {U : Z.Opens} (hU : IsAffineOpen U)
-    (s : Γ(Z.absoluteWeakNormalization, Z.absoluteWeakNormalizationHom ⁻¹ᵁ U)) :
-    ∃ (n : ℕ) (a : Γ(Z, U)), s ^ p ^ n = Z.absoluteWeakNormalizationHom.app U a := by
-  have _ : IsAffine U.toScheme := hU
-  have hq : UniversalHomeomorphism (Z.absoluteWeakNormalizationHom ∣_ U) := by
+private theorem exists_pow_eq_app_of_isAffineOpen {Z : AlgebraicGeometry.Scheme.{u}} (hZ : (p : Γ(Z, ⊤)) = 0)
+    {U : Z.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Z), (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U)) :
+    ∃ (n : ℕ) (a : Γ(Z, U)), s ^ p ^ n = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).app U a := by
+  have _ : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have hq : UniversalHomeomorphism ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ∣_ U) := by
     have hπ := universalHomeomorphism_absoluteWeakNormalizationHom Z
     rw [universalHomeomorphism_iff] at hπ ⊢
     exact MorphismProperty.of_isPullback
-      (isPullback_morphismRestrict Z.absoluteWeakNormalizationHom U).flip hπ
+      (AlgebraicGeometry.isPullback_morphismRestrict (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) U).flip hπ
   have hUp : (p : Γ(U.toScheme, ⊤)) = 0 := by
     simpa using congrArg (fun t => U.topIso.inv t)
       (Stacks.Frobenius.cast_eq_zero_of_isInCharacteristic hZ U)
   obtain ⟨n, a', ha'⟩ := exists_pow_eq_appTop_of_universalHomeomorphism p
-    (Z.absoluteWeakNormalizationHom ∣_ U) hq
+    ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ∣_ U) hq
     (isAbsolutelyWeaklyNormal_open (isAbsolutelyWeaklyNormal_absoluteWeakNormalization Z) _) hUp
-    ((Z.absoluteWeakNormalizationHom ⁻¹ᵁ U).topIso.inv s)
+    (((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U).topIso.inv s)
   refine ⟨n, U.topIso.hom a', ?_⟩
-  have key : U.topIso.hom ≫ Z.absoluteWeakNormalizationHom.appLE U
-        (Z.absoluteWeakNormalizationHom ⁻¹ᵁ U) le_rfl =
-      (Z.absoluteWeakNormalizationHom.resLE U (Z.absoluteWeakNormalizationHom ⁻¹ᵁ U)
-        le_rfl).appTop ≫ (Z.absoluteWeakNormalizationHom ⁻¹ᵁ U).topIso.hom :=
-    Arrow.w (arrowResLEAppIso Z.absoluteWeakNormalizationHom U
-      (Z.absoluteWeakNormalizationHom ⁻¹ᵁ U) le_rfl).hom
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at key
-  have h := congrArg (fun t => (Z.absoluteWeakNormalizationHom ⁻¹ᵁ U).topIso.hom t) ha'
+  have key : U.topIso.hom ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appLE U
+        ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U) le_rfl =
+      ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).resLE U ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U)
+        le_rfl).appTop ≫ ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U).topIso.hom :=
+    Arrow.w (AlgebraicGeometry.arrowResLEAppIso (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) U
+      ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U) le_rfl).hom
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at key
+  have h := congrArg (fun t => ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ U).topIso.hom t) ha'
   simp only [map_pow, Iso.inv_hom_id_apply] at h
-  rw [h, Scheme.Hom.app_eq_appLE, ← ConcreteCategory.comp_apply, ← key]
+  rw [h, AlgebraicGeometry.Scheme.Hom.app_eq_appLE, ← ConcreteCategory.comp_apply, ← key]
   rfl
 
 /-- A quasi-compact scheme is covered by finitely many affine opens. -/
-private theorem exists_finset_affineOpens_top_le (Z : Scheme.{u}) [CompactSpace Z] :
+private theorem exists_finset_affineOpens_top_le (Z : AlgebraicGeometry.Scheme.{u}) [CompactSpace Z] :
     ∃ t : Finset Z.affineOpens, (⊤ : Z.Opens) ≤ ⨆ i : { V // V ∈ t }, i.val.val := by
   have hmem (x : Z) : ∃ V : Z.affineOpens, x ∈ (V : Z.Opens) := by
     have hx : x ∈ (⨆ V : Z.affineOpens, (V : Z.Opens)) := by
-      rw [iSup_affineOpens_eq_top Z]
+      rw [AlgebraicGeometry.iSup_affineOpens_eq_top Z]
       trivial
     exact TopologicalSpace.Opens.mem_iSup.mp hx
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
@@ -439,7 +442,7 @@ private theorem exists_finset_affineOpens_top_le (Z : Scheme.{u}) [CompactSpace 
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V, hV⟩, hx⟩
 
 /-- The preimages of a covering family of opens cover the source. -/
-private theorem top_le_iSup_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
+private theorem top_le_iSup_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
     {U : ι → Y.Opens} (hU : (⊤ : Y.Opens) ≤ iSup U) : (⊤ : X.Opens) ≤ ⨆ i, f ⁻¹ᵁ U i := by
   intro y _
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hU (Set.mem_univ (f y)))
@@ -451,12 +454,12 @@ prime `p` vanishes, every global function has a `pⁿ`-th power pulled back from
 The affine case is glued along a finite affine open covering: the local preimages agree on the
 pairwise intersections up to a nilpotent section, which a further `pᵏ`-th power kills because
 the intersections are quasi-compact. -/
-private theorem exists_pow_eq_appTop_of_compactSpace (Z : Scheme.{u}) [CompactSpace Z]
-    [QuasiSeparatedSpace Z] (hZ : (p : Γ(Z, ⊤)) = 0) (g : Γ(Z.absoluteWeakNormalization, ⊤)) :
-    ∃ (n : ℕ) (a : Γ(Z, ⊤)), g ^ p ^ n = Z.absoluteWeakNormalizationHom.appTop a := by
+private theorem exists_pow_eq_appTop_of_compactSpace (Z : AlgebraicGeometry.Scheme.{u}) [CompactSpace Z]
+    [QuasiSeparatedSpace Z] (hZ : (p : Γ(Z, ⊤)) = 0) (g : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Z), ⊤)) :
+    ∃ (n : ℕ) (a : Γ(Z, ⊤)), g ^ p ^ n = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appTop a := by
   classical
-  let π := Z.absoluteWeakNormalizationHom
-  let Y := Z.absoluteWeakNormalization
+  let π := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z)
+  let Y := (AlgebraicGeometry.Scheme.absoluteWeakNormalization Z)
   obtain ⟨t, hcov⟩ := exists_finset_affineOpens_top_le Z
   let U : { V // V ∈ t } → Z.Opens := fun i => i.val.val
   choose n a ha using fun i : { V // V ∈ t } =>
@@ -509,19 +512,19 @@ end QcqsRoots
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The presheaf `colim_F Γ(-, 𝒪)` -/
 
 /-- The presheaf of rings of global functions on the big h category over `S`. -/
 public abbrev sectionsRingPresheaf : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ
+  (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The Frobenius `a ↦ a ^ p` of the presheaf of global functions.  Over `𝔽_p` this is pullback
 of functions along the absolute Frobenius. -/
 public def frobeniusSectionsHom (p : ℕ) :
     globalFunctions B S hS ⟶ globalFunctions B S hS :=
-  Presheaf.frobeniusForget (sectionsRingPresheaf B S hS) p
+  CategoryTheory.Presheaf.frobeniusForget (sectionsRingPresheaf B S hS) p
 
 /-- The Frobenius of the presheaf of global functions raises a global function to its `p`-th
 power. -/
@@ -574,7 +577,7 @@ variable {B S hS}
 affine underlying scheme is locally injective for the h topology. -/
 public theorem isLocallyInjective_of_injective_isAffine
     {P F : (BigHOver B S hS)ᵒᵖ ⥤ Type u} (φ : P ⟶ F)
-    (h : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (h : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Injective (φ.app (op X))) :
     Presheaf.IsLocallyInjective (BigHOver.topology B S hS) φ := by
   have := isCoverDense_inclusion B S hS
@@ -595,7 +598,7 @@ public theorem isLocallyInjective_of_injective_isAffine
 affine underlying scheme is locally surjective for the h topology. -/
 public theorem isLocallySurjective_of_surjective_isAffine
     {P F : (BigHOver B S hS)ᵒᵖ ⥤ Type u} (φ : P ⟶ F)
-    (h : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (h : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Surjective (φ.app (op X))) :
     Presheaf.IsLocallySurjective (BigHOver.topology B S hS) φ := by
   have := isCoverDense_inclusion B S hS
@@ -619,7 +622,7 @@ private theorem comp_eq_id_of_isLocallyBijective {C : Type*} [Category* C]
     [Presheaf.IsLocallyInjective J φ] [Presheaf.IsLocallySurjective J φ]
     (hF : Presheaf.IsSheaf J F) (χ : F ⟶ G) (χ' : G ⟶ F) (hχ : φ ≫ χ = ψ) (hχ' : ψ ≫ χ' = φ) :
     χ ≫ χ' = 𝟙 F := by
-  obtain ⟨_, -, hu⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J φ φ hF
+  obtain ⟨_, -, hu⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J φ φ hF
   exact (hu _ (by change φ ≫ χ ≫ χ' = φ; rw [← Category.assoc, hχ, hχ'])).trans
     (hu (𝟙 F) (Category.comp_id φ)).symm
 
@@ -631,18 +634,18 @@ public theorem existsUnique_iso_of_bijective_isAffine
     (hF : Presheaf.IsSheaf (BigHOver.topology B S hS) F)
     (hG : Presheaf.IsSheaf (BigHOver.topology B S hS) G)
     (φ : P ⟶ F) (ψ : P ⟶ G)
-    (hφ : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (hφ : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Bijective (φ.app (op X)))
-    (hψ : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (hψ : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Bijective (ψ.app (op X))) :
     ∃! e : F ≅ G, φ ≫ e.hom = ψ := by
   have := isLocallyInjective_of_injective_isAffine φ fun X hX ↦ (hφ X hX).1
   have := isLocallySurjective_of_surjective_isAffine φ fun X hX ↦ (hφ X hX).2
   have := isLocallyInjective_of_injective_isAffine ψ fun X hX ↦ (hψ X hX).1
   have := isLocallySurjective_of_surjective_isAffine ψ fun X hX ↦ (hψ X hX).2
-  obtain ⟨χ, hχ, hχu⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective
+  obtain ⟨χ, hχ, hχu⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective
     (BigHOver.topology B S hS) φ ψ hG
-  obtain ⟨χ', hχ', -⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective
+  obtain ⟨χ', hχ', -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective
     (BigHOver.topology B S hS) ψ φ hF
   have hFF := comp_eq_id_of_isLocallyBijective _ φ ψ hF χ χ' hχ hχ'
   have hGG := comp_eq_id_of_isLocallyBijective _ ψ φ hG χ' χ hχ' hχ
@@ -676,9 +679,9 @@ public theorem isSheaf_awnSections :
   refine (isSheaf_iff_isZariskiSheaf_and_isProperFinitePresentationSheaf B S hS _).mpr
     ⟨hz, isProperFinitePresentationSheaf_of_affine hz ?_⟩
   intro X Y f hX hf hsurj _
-  have _ : IsAffine ((BigHOver.toScheme B S hS).obj X) := hX
-  have _ : IsProper ((BigHOver.toScheme B S hS).map f) := hf
-  have _ : Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
+  have _ : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) := hX
+  have _ : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) := hf
+  have _ : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
   rw [hP, Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks (BigHOver.toScheme B S hS)
     absoluteWeakNormalizationSectionTypes, Presieve.map_singleton,
     ← Presieve.ofArrows_pUnit.{0}]
@@ -692,16 +695,16 @@ public def awnUnit : globalFunctions B S hS ⟶ awnSections B S hS :=
 /-- The canonical map pulls a function back along the absolute weak normalization. -/
 public theorem awnUnit_app (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)) :
     (awnUnit B S hS).app (op X) a =
-      ((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalizationHom.appTop a :=
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom ((BigHOver.toScheme B S hS).obj X)).appTop a :=
   rfl
 
 /-- The Frobenius `a ↦ a ^ p` of the presheaf `X ↦ Γ(Xᵃʷⁿ, 𝒪)`. -/
 public def awnFrobenius (p : ℕ) : awnSections B S hS ⟶ awnSections B S hS :=
-  Presheaf.frobeniusForget (absoluteWeakNormalizationSectionsOver (BigHOver.toScheme B S hS)) p
+  CategoryTheory.Presheaf.frobeniusForget (absoluteWeakNormalizationSectionsOver (BigHOver.toScheme B S hS)) p
 
 /-- The Frobenius of `X ↦ Γ(Xᵃʷⁿ, 𝒪)` raises a function to its `p`-th power. -/
 public theorem awnFrobenius_app (p : ℕ) (X : BigHOver B S hS)
-    (a : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
+    (a : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤)) :
     (awnFrobenius B S hS p).app (op X) a = a ^ p :=
   rfl
 
@@ -709,7 +712,7 @@ public theorem awnFrobenius_app (p : ℕ) (X : BigHOver B S hS)
 public theorem frobeniusSectionsHom_comp_awnUnit (p : ℕ) :
     frobeniusSectionsHom B S hS p ≫ awnUnit B S hS = awnUnit B S hS ≫ awnFrobenius B S hS p := by
   ext X a
-  exact map_pow ((BigHOver.toScheme B S hS).obj X.unop).absoluteWeakNormalizationHom.appTop.hom
+  exact map_pow (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom ((BigHOver.toScheme B S hS).obj X.unop)).appTop.hom
     (show Γ((BigHOver.toScheme B S hS).obj X.unop, ⊤) from a) p
 
 variable {B S hS}
@@ -746,8 +749,8 @@ public def awnFrobeniusInv : awnSections B S hS ⟶ awnSections B S hS :=
 
 /-- Taking the `p`-th power of a `p`-th root gives back the function. -/
 public theorem awnFrobeniusInv_pow (X : BigHOver B S hS)
-    (a : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
-    (show Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤) from
+    (a : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤)) :
+    (show Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤) from
       (awnFrobeniusInv B S hS p hSp).app (op X) a) ^ p = a := by
   have := isIso_awnFrobenius B S hS p hSp
   exact ConcreteCategory.congr_hom (congr_app (IsIso.inv_hom_id (awnFrobenius B S hS p)) (op X)) a
@@ -761,14 +764,14 @@ public def awnStage : ℕ → (globalFunctions B S hS ⟶ awnSections B S hS)
 /-- The stage `n` image of a global function, as a global function on the absolute weak
 normalization. -/
 public def awnStageFun (n : ℕ) (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)) :
-    Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤) :=
+    Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤) :=
   (awnStage B S hS p hSp n).app (op X) a
 
 /-- The `pⁿ`-th power of the stage `n` image of `a` is the pullback of `a`. -/
 public theorem awnStageFun_pow (n : ℕ) (X : BigHOver B S hS)
     (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)) :
     awnStageFun B S hS p hSp n X a ^ p ^ n =
-      ((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalizationHom.appTop a := by
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom ((BigHOver.toScheme B S hS).obj X)).appTop a := by
   induction n with
   | zero => exact pow_one _
   | succ n ih =>
@@ -868,9 +871,9 @@ public theorem bijective_awnComparison_app (X : BigHOver B S hS)
     Function.Bijective ((awnComparison B S hS p hSp).app (op X)) := by
   let Z := (BigHOver.toScheme B S hS).obj X
   have hZ : (p : Γ(Z, ⊤)) = 0 := natCast_eq_zero_of_isInCharacteristic hSp X
-  let c : (frobeniusColimitSections B S hS p).obj (op X) → Γ(Z.absoluteWeakNormalization, ⊤) :=
+  let c : (frobeniusColimitSections B S hS p).obj (op X) → Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Z), ⊤) :=
     fun x => (awnComparison B S hS p hSp).app (op X) x
-  have hpow (k : ℕ) : Function.Injective (fun s : Γ(Z.absoluteWeakNormalization, ⊤) =>
+  have hpow (k : ℕ) : Function.Injective (fun s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Z), ⊤) =>
       s ^ p ^ k) := by
     induction k with
     | zero => exact fun s t hst => by simpa using hst
@@ -890,13 +893,13 @@ public theorem bijective_awnComparison_app (X : BigHOver B S hS)
       rw [← awnComparison_colimitStage, ← awnComparison_colimitStage, ← colimitStage_add,
         Nat.add_comm n m, ← colimitStage_add]
       exact hxy
-    have hpull : Z.absoluteWeakNormalizationHom.appTop (a ^ p ^ m) =
-        Z.absoluteWeakNormalizationHom.appTop (b ^ p ^ n) := by
+    have hpull : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appTop (a ^ p ^ m) =
+        (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appTop (b ^ p ^ n) := by
       rw [← awnStageFun_pow B S hS p hSp (n + m), ← awnStageFun_pow B S hS p hSp (n + m), hxy']
     have hnil : IsNilpotent (a ^ p ^ m - b ^ p ^ n) := by
       refine isNilpotent_of_absoluteWeakNormalizationHom_app_eq_zero
         (W := ⊤) isCompact_univ (a ^ p ^ m - b ^ p ^ n) ?_
-      have h0 : Z.absoluteWeakNormalizationHom.appTop (a ^ p ^ m - b ^ p ^ n) = 0 := by
+      have h0 : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appTop (a ^ p ^ m - b ^ p ^ n) = 0 := by
         rw [map_sub, hpull, sub_self]
       exact h0
     obtain ⟨k, hk⟩ := exists_pow_prime_pow_eq_zero p hnil
@@ -983,3 +986,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

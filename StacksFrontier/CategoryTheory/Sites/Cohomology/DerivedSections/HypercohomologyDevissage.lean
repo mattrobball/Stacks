@@ -85,7 +85,7 @@ theorem isIso_hypercohomologyFunctor_map_of_isIso_homologyFunctor_map
       IsIso ((DerivedCategory.Plus.homologyFunctor (Sheaf J Ab.{max u v}) i).map f))
     (i : ℤ) (hi : i ≤ n) :
     IsIso ((hypercohomologyFunctor J U i).map f) := by
-  obtain ⟨M, g, h, hT⟩ := distinguished_cocone_triangle f
+  obtain ⟨M, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle f
   have : M.IsGE (n + 1) :=
     DerivedCategory.Plus.isGE_three_of_isIso_homologyMap_mor₁ _ hT n hf
   exact isIso_hypercohomologyFunctor_map_of_isGE_cone J U f hT n i hi
@@ -109,7 +109,7 @@ theorem isIso_hypercohomologyFunctor_map_of_isIso_of_mono_homologyFunctor_map
     (hf' : Mono ((DerivedCategory.Plus.homologyFunctor (Sheaf J Ab.{max u v}) (n + 1)).map f))
     (i : ℤ) (hi : i ≤ n) :
     IsIso ((hypercohomologyFunctor J U i).map f) := by
-  obtain ⟨M, g, h, hT⟩ := distinguished_cocone_triangle f
+  obtain ⟨M, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle f
   have hepiH : ∀ j : ℤ, j ≤ n →
       Epi ((DerivedCategory.Plus.homologyFunctor (Sheaf J Ab.{max u v}) j).map f) := by
     intro j hj

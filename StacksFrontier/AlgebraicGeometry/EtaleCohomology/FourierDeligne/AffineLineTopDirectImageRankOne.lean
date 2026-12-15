@@ -51,14 +51,14 @@ local notation "𝔸f" => affineLineStructureMap k
 /-- **The global sections of `H²(R f_! Λ)` at a geometric point are `Λ`**: for an algebraically
 closed extension `Ω` of `k`, `Γ(Spec Ω, H²(R f_! Λ)|_Ω) ≅ H²_c(𝔸¹_Ω, Λ) ≅ Λ`. -/
 theorem nonempty_linearEquiv_globalSections_inverseImage_homology_two_derivedLowerShriek_tensorUnit
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f)) (Ω : Type u) [Field Ω]
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (Ω : Type u) [Field Ω]
     [IsAlgClosed Ω] [Algebra k Ω] :
     Nonempty ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
       ((etaleModuleInverseImage.{u, 0} Λ (Stacks.Frobenius.specAlgebraMap k Ω)).obj
         ((DerivedCategory.Plus.homologyFunctor _ 2).obj ((derivedLowerShriek.{u, 0} 𝔸f j Λ).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             (𝟙_ (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))))))) ≃ₗ[Λ] Λ) := by
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   let g := Stacks.Frobenius.specAlgebraMap k Ω
   let K := (derivedLowerShriek.{u, 0} 𝔸f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
     (𝟙_ (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))))
@@ -82,7 +82,7 @@ theorem nonempty_linearEquiv_globalSections_inverseImage_homology_two_derivedLow
 /-- **`H²(R f_! Λ)` on `Spec k` is étale-locally constant with value `Λ`**, `#k` invertible in
 `Λ`. -/
 theorem isLocallyConstantWith_homology_two_derivedLowerShriek_tensorUnit
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f)) :
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ (Spec (.of k)).smallEtaleTopology
       (fun E => Nonempty (E ≃ₗ[Λ] Λ))
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj ((derivedLowerShriek.{u, 0} 𝔸f j Λ).obj
@@ -101,7 +101,7 @@ theorem isLocallyConstantWith_homology_two_derivedLowerShriek_tensorUnit
     exact Set.mem_iUnion.2 ⟨⟨i, ⟨w⟩⟩, w, hw⟩
   · obtain ⟨E, -, ⟨e⟩⟩ := htriv i.val
     obtain ⟨w⟩ := i.property
-    let s := GeometricPoint.ofPoint (V i.val).left w
+    let s := AlgebraicGeometry.GeometricPoint.ofPoint (V i.val).left w
     let g : Spec (.of s.residueField) ⟶ Spec (.of k) := s.hom ≫ (V i.val).hom
     let : Algebra k s.residueField := (Spec.preimage g).hom.toAlgebra
     have hg : Stacks.Frobenius.specAlgebraMap k s.residueField = g := Spec.map_preimage g
@@ -128,7 +128,7 @@ theorem isLocallyConstantWith_homology_two_derivedLowerShriek_tensorUnit
 
 /-- **`H²(R f_! Λ)` on `Spec k` is étale-locally free of finite rank**, `#k` invertible in `Λ`. -/
 theorem isLocallyFreeEtaleModule_homology_two_derivedLowerShriek_tensorUnit
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f)) :
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     IsLocallyFreeEtaleModule Λ
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj ((derivedLowerShriek.{u, 0} 𝔸f j Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -140,7 +140,7 @@ theorem isLocallyFreeEtaleModule_homology_two_derivedLowerShriek_tensorUnit
 /-- **`H²(R f_! Λ)` on `Spec k` is invertible**, `#k` invertible in `Λ`: it is étale-locally free,
 and so is its dual `T'`, with `H²(R f_! Λ) ⊗ T' ≅ Λ` and `T' ⊗ H²(R f_! Λ) ≅ Λ`. -/
 theorem exists_invertible_homology_two_derivedLowerShriek_tensorUnit
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f)) :
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     IsLocallyFreeEtaleModule Λ
         ((DerivedCategory.Plus.homologyFunctor _ 2).obj ((derivedLowerShriek.{u, 0} 𝔸f j Λ).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj

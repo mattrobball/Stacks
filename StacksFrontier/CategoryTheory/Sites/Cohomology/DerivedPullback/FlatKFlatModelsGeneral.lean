@@ -38,7 +38,7 @@ universe v₂ u₂ w₂
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Y : RingedSite.{u₂, v₂, w₂})
+variable (Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w₂})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
   [HasSheafify Y.J AddCommGrpCat.{w₂}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w₂}]
 
@@ -61,18 +61,18 @@ complex receives a quasi-isomorphism from such a complex, by Stacks 06YS, so the
 the class into the homotopy category is a localized equivalence. -/
 theorem flatKFlatModelsQGeneral_isLocalization :
     (flatKFlatModelsQGeneral Y).IsLocalization (flatKFlatModelsWGeneral Y) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso
         (SheafOfModules.{w₂} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))
       (IsKFlat (Y := Y))).HasLeftResolutions := fun M => by
     obtain ⟨K, hK, s, hs⟩ := hasResolutions_isKFlat (Y := Y) M
     exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso
       (SheafOfModules.{w₂} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))
     (IsKFlat (Y := Y))
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
     DerivedCategory.Qh
 
 /-- Pairs of K-flat complexes with flat terms, as a localization of pairs of objects of

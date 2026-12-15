@@ -25,11 +25,12 @@ kernels of a morphism of split thickenings of algebraic spaces through the retra
   identifications along a morphism of split thickenings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -113,12 +114,12 @@ theorem f_comp_eq_restrictIdealTensorMapOver_comp
     {F₁ : SheafOfModules.{wM} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))}
     {F₂ : SheafOfModules.{wM} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₂))}
     (θ : F₁ ⟶ D.basePushforward.obj F₂)
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i₁).obj F₁)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₁).obj F₁)
       ((structureRestrict i₁).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I)) 0)
     (hE₁ : (extensionActionMap hi₁ E₁).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I))
-    (E₂ : Abelian.YonedaExtension ((structureRestrict i₂).obj F₂)
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₂).obj F₂)
       ((structureRestrict i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F₂).obj hi₂.I)) 0)
     (hE₂ : (extensionActionMap hi₂ E₂).val =
@@ -134,6 +135,7 @@ end IdealTensorMapOver
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The kernel map of a morphism of split thickenings read through the retractions, in an
 arbitrary diagram of categories: if `kk ≫ Ψ(x₂) ≫ E = x₁ ≫ T_k(φ)`, then `c_*` of `kk` followed by
@@ -170,7 +172,7 @@ private theorem map_comp_comp_eq_of_comp_map_comp_eq {𝒦 𝒜 𝒳 𝒴₁ �
   rw [e₁]
   simp only [Functor.map_comp, Category.assoc, hC, reassoc_of% hR', reassoc_of% hRk]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Naturality
 
@@ -306,3 +308,4 @@ theorem pushforwardModules_map_restrictIso_inv_comp_eq_of_comp_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

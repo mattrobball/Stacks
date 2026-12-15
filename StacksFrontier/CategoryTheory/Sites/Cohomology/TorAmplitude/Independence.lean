@@ -20,7 +20,7 @@ a K-flat representative of `E` as the total tensor complex. In particular Tor am
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe c u d
 

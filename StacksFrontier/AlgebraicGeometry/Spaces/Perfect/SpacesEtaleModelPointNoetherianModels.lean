@@ -36,6 +36,7 @@ Both inputs are intermediate steps of the formalization of Stacks 0CTM; nothing 
 registered.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -55,6 +56,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -69,9 +71,9 @@ cartesian square `X = X₀ ×_{T₀} T` over a morphism `j : T ⟶ T₀` of affi
 change `g_*(𝒪_X ⊗_R M) ≅ 𝒪_{X₀} ⊗_{R₀} M` holds naturally in `M` on the models (`hbc`). Then the
 image of `Rf_*E` in `D(R)` is pseudo-coherent for every perfect `E`. -/
 theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_noetherianModels
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdescent : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -84,10 +86,10 @@ theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_noetherianModel
             (ObjectProperty.homMk (D.limitCone.π.app (op i)) :
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩))).obj Eᵢ ≅ E))
-    (hbc : ∀ (X X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ) (T T₀ : BigFppfOver B _ hZ)
+    (hbc : ∀ (X X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (T T₀ : BigFppfOver B _ hZ)
       (f : X ⟶ schemeSpace T) (f₀ : X₀ ⟶ schemeSpace T₀) (g : X ⟶ X₀) (j : T ⟶ T₀),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj T) →
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) →
       IsPullback g.hom f.hom f₀.hom (yoneda.map j) →
       Nonempty (((baseRingPointModulesEquiv (R := baseRing B _ hZ T)).inverse ⋙
           (spacesEtaleModelToBaseRing B _ hZ X (baseRingHomOfMap f)).pullbackTopos) ⋙
@@ -95,8 +97,8 @@ theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_noetherianModel
         (ModuleCat.restrictScalars.{u} (baseRingMapOfHom T j) ⋙
           (baseRingPointModulesEquiv (R := baseRing B _ hZ T₀)).inverse) ⋙
           (spacesEtaleModelToBaseRing B _ hZ X₀ (baseRingHomOfMap f₀)).pullbackTopos))
-    {X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ} {T : BigFppfOver B _ hZ}
-    (f : X ⟶ schemeSpace T) (hT : IsAffine ((BigFppfOver.toScheme B _ hZ).obj T))
+    {X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} {T : BigFppfOver B _ hZ}
+    (f : X ⟶ schemeSpace T) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T))
     (hf : IsProper B _ hZ f.hom) (hflat : IsFlat B _ hZ f.hom)
     (hfp : IsFinitePresentation B _ hZ f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ X).Modules)
@@ -126,10 +128,10 @@ theorem isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_noetherianModel
     obtain ⟨i, -, Eᵢ, hEᵢ, eP⟩ := hdescent I D hb E hE
     exact ⟨i, Eᵢ, hEᵢ, eP⟩
   obtain ⟨i, Eᵢ, hEᵢ, ⟨eP⟩⟩ := key _ hlim X.property P hP
-  let T₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ := (BigAffineFppf.inclusion B _ _).obj (Tsys.obj (op i))
+  let T₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (BigAffineFppf.inclusion B _ _).obj (Tsys.obj (op i))
   let j : T ⟶ T₀ := (BigAffineFppf.inclusion B _ _).map (tπ.app (op i))
-  have hT₀ : IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) := (Tsys.obj (op i)).property
-  let X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨D.system.obj (op i), D.algebraicSpace i⟩
+  have hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) := (Tsys.obj (op i)).property
+  let X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨D.system.obj (op i), D.algebraicSpace i⟩
   let f₀ : X₀ ⟶ schemeSpace T₀ := ObjectProperty.homMk (fsys.app (op i))
   let g : X ⟶ X₀ := ObjectProperty.homMk (π.app (op i))
   obtain ⟨hfp₀, hflat₀, hpr₀⟩ := hprops i
@@ -158,9 +160,9 @@ and apply
 `AlgebraicGeometry.Space.isPseudoCoherent_pointDerivedEquiv_derivedPushforward_of_noetherianModels`
 there. -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_noetherianModels
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdescent : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -173,10 +175,10 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_noetherianMod
             (ObjectProperty.homMk (D.limitCone.π.app (op i)) :
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩))).obj Eᵢ ≅ E))
-    (hbc : ∀ (X X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ) (T T₀ : BigFppfOver B _ hZ)
+    (hbc : ∀ (X X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (T T₀ : BigFppfOver B _ hZ)
       (f : X ⟶ schemeSpace T) (f₀ : X₀ ⟶ schemeSpace T₀) (g : X ⟶ X₀) (j : T ⟶ T₀),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj T) →
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T₀) →
       IsPullback g.hom f.hom f₀.hom (yoneda.map j) →
       Nonempty (((baseRingPointModulesEquiv (R := baseRing B _ hZ T)).inverse ⋙
           (spacesEtaleModelToBaseRing B _ hZ X (baseRingHomOfMap f)).pullbackTopos) ⋙
@@ -184,8 +186,8 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_noetherianMod
         (ModuleCat.restrictScalars.{u} (baseRingMapOfHom T j) ⋙
           (baseRingPointModulesEquiv (R := baseRing B _ hZ T₀)).inverse) ⋙
           (spacesEtaleModelToBaseRing B _ hZ X₀ (baseRingHomOfMap f₀)).pullbackTopos))
-    {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -200,3 +202,4 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_noetherianMod
 end AlgebraicGeometry.Space
 
 end
+end Stacks

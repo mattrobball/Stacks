@@ -17,6 +17,7 @@ module, which is free (`exteriorPower.instFree`).
 * `exteriorPower.instProjective`: the exterior powers of a projective module are projective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- The exterior powers of a projective module are projective: they are direct summands of the
@@ -30,3 +31,4 @@ instance exteriorPower.instProjective {R : Type*} [CommRing R] {P : Type*} [AddC
     (by rw [← exteriorPower.map_comp, hs, exteriorPower.map_id])
 
 end
+end Stacks

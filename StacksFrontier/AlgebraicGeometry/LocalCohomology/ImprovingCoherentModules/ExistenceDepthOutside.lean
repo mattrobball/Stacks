@@ -30,20 +30,22 @@ across the subset as a coherent module.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0EY0] part (3), for an open immersion.** A coherent module on a Noetherian
 scheme which is canonically the pushforward of its restriction to an open has depth at least two
 at every point outside that open. -/
-public theorem two_le_depth_stalk_of_isIso_unit_outside (X : Scheme.{u}) [IsNoetherian X]
-    (V : X.Opens) (H : X.Modules) (hH : H.IsCoherent)
-    (hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H))
+public theorem two_le_depth_stalk_of_isIso_unit_outside (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (V : X.Opens) (H : X.Modules) (hH : (Root.SheafOfModules.IsCoherent H))
+    (hunit : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H))
     (y : X) (hy : y ∉ (V : Set X)) :
     letI : Module (X.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf y) :=
@@ -53,7 +55,7 @@ public theorem two_le_depth_stalk_of_isIso_unit_outside (X : Scheme.{u}) [IsNoet
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf y) := by
   have _ := hH
-  have _ : H.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have _ : H.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   exact Stacks.AlgebraicGeometry.PushforwardRegularity.two_le_depth_stalk_of_isIso_unit_of_notMem
     V H hunit y hy
 
@@ -62,8 +64,8 @@ isomorphism on the stalks away from a specialization-stable subset and whose sta
 subset have depth at least two, as soon as the depth-one quotient has a stabilized open
 extension across the subset. -/
 public theorem exists_isDepthTwoExtension_of_isStabilizedOpenExtension
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hext : ∃ (G : X.Modules) (ψ : depthOneQuotient X T hT F ⟶ G),
       IsStabilizedOpenExtension T ψ) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ :=
@@ -74,8 +76,8 @@ public theorem exists_isDepthTwoExtension_of_isStabilizedOpenExtension
 of subsets stable under specialization, as soon as the depth-one quotient along `T` has a
 stabilized open extension across `T'`. -/
 public theorem exists_isNestedImprovement_of_isStabilizedOpenExtension
-    (X : Scheme.{u}) [IsNoetherian X] (T T' : Set X) (hTT' : T' ⊆ T)
-    (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T T' : Set X) (hTT' : T' ⊆ T)
+    (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hext : ∃ (G : X.Modules) (ψ : depthOneQuotient X T hT F ⟶ G),
       IsStabilizedOpenExtension T' ψ) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsNestedImprovement T T' φ :=
@@ -85,3 +87,4 @@ public theorem exists_isNestedImprovement_of_isStabilizedOpenExtension
 end AlgebraicGeometry
 
 end
+end Stacks

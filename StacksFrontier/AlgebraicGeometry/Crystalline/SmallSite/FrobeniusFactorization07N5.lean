@@ -49,6 +49,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 05T2](https://stacks.math.columbia.edu/tag/05T2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,8 +62,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA
 
@@ -87,8 +88,8 @@ theorem derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap (f : S.S ⟶ S
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber)
     (N : BigModuleSheaf S') :
     derivedChangeBaseBigGlobalSectionsMap f g h N =
-      Functor.derivedSquareMap (changeBaseBigBaseGlobalSectionsTrans f g h) N := by
-  rw [Functor.derivedSquareMap_eq]
+      CategoryTheory.Functor.derivedSquareMap (changeBaseBigBaseGlobalSectionsTrans f g h) N := by
+  rw [CategoryTheory.Functor.derivedSquareMap_eq]
   rfl
 
 variable {S₁ S₂ : GlobalCrystallineSituation.{u}}
@@ -117,21 +118,21 @@ theorem derivedChangeBaseBigGlobalSectionsMap_comp
     (ρ₀ : ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₁₂) ⋙
         ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁) ⟶
       ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))
-    (ρ : (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₁₂)).mapDerivedCategoryPlus ⋙
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁)).mapDerivedCategoryPlus ⟶
-      (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus)
+    (ρ : (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₁₂))) ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁))) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))))
     (hρ : ∀ L : HomotopyCategory.Plus (ModuleCat.{u + 1} Γ(S₁.S.scheme, ⊤)),
-      (ModuleCat.restrictScalars.{u + 1}
-          (baseChangeRingHom f₂₁)).mapDerivedCategoryPlusFactorsh.inv.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{u + 1}
+          (baseChangeRingHom f₂₁))).inv.app
           ((ModuleCat.restrictScalars.{u + 1}
             (baseChangeRingHom f₁₂)).mapHomotopyCategoryPlus.obj L) ≫
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁)).mapDerivedCategoryPlus.map
-          ((ModuleCat.restrictScalars.{u + 1}
-            (baseChangeRingHom f₁₂)).mapDerivedCategoryPlusFactorsh.inv.app L) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁))).map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{u + 1}
+            (baseChangeRingHom f₁₂))).inv.app L) ≫
           ρ.app (DerivedCategory.Plus.Qh.obj L) =
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans ρ₀).app L) ≫
-          (ModuleCat.restrictScalars.{u + 1}
-            (baseChangeRingHom f)).mapDerivedCategoryPlusFactorsh.inv.app L)
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans ρ₀).app L) ≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{u + 1}
+            (baseChangeRingHom f))).inv.app L)
     (hα : ∀ M : BigModuleSheaf S₁,
       (changeBaseBigBaseGlobalSectionsTrans f₂₁ g₂₁ h₂₁).app M ≫
           (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁)).map
@@ -143,17 +144,17 @@ theorem derivedChangeBaseBigGlobalSectionsMap_comp
             ((bigBaseModuleGlobalSections S₁).map (e.inv.app M)))
     (N : BigModuleSheaf S₁) :
     derivedChangeBaseBigGlobalSectionsMap f₂₁ g₂₁ h₂₁ N ≫
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁)).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f₂₁))).map
           (derivedChangeBaseBigGlobalSectionsMap f₁₂ g₁₂ h₁₂
             ((changeBaseBigModulePullback S₂ S₁ f₂₁ g₂₁ h₂₁).obj N)) ≫
         ρ.app _ =
       derivedChangeBaseBigGlobalSectionsMap f g h N ≫
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).map
           ((derivedBigModuleGlobalSections S₁).map (e.inv.app N)) := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap,
     derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap,
     derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  exact Functor.derivedSquareMap_comp _ _ _ e.inv ρ₀ ρ hρ hα N
+  exact CategoryTheory.Functor.derivedSquareMap_comp _ _ _ e.inv ρ₀ ρ hρ hα N
 
 end ChangeBase
 
@@ -249,7 +250,7 @@ theorem derivedChangeBaseBigGlobalSectionsMap_frobenius_eq (N : BigModuleSheaf T
             (restrictScalarsIdDerivedPlusIso T.global).hom.app _ ≫
             (derivedBigModuleGlobalSections T.global).map
               ((frobeniusBigModulePullbackIso T).hom.app N)) := by
-  have hρ := fun L => Functor.idIso_compatible
+  have hρ := fun L => CategoryTheory.Functor.idIso_compatible
       (hM₀ := (inferInstance : HasDerivedCategory.{wA}
         (ModuleCat.{u + 1} Γ(T.global.S.scheme, ⊤))))
       (hM₁ := (inferInstance : HasDerivedCategory.{wA}
@@ -381,3 +382,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

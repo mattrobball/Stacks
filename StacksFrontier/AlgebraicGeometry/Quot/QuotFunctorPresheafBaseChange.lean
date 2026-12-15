@@ -54,21 +54,23 @@ fibre product of the Quot presheaf of `F/X/B` and of `B'` over `B`.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two coherences of the comparisons of inverse images -/
 
@@ -80,9 +82,9 @@ theorem transportEquiv_modulePullbackSquare_eq_conjSubobject
     {l : W ⟶ Z} {r : V ⟶ X} {q : X ⟶ Z} {k : V ⟶ Z} (hk : ε.hom ≫ l = k)
     (hk' : r ≫ q = k) (F : Modules.{u, u} B S hS Z.obj Z.property)
     (K : Subobject ((modulePullback B S hS l).obj F)) :
-    Subobject.transportEquiv (hc.modulePullbackEquivalence ε)
+    CategoryTheory.Subobject.transportEquiv (hc.modulePullbackEquivalence ε)
         ((modulePullbackSquare B S hS hk hk').app F) K =
-      Functor.conjSubobject (modulePullbackSquare B S hS hk hk').symm K := by
+      CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS hk hk').symm K := by
   have : PreservesColimitsOfSize.{0, 0} (modulePullback B S hS ε.hom) :=
     (modulePullbackAdjunction B S hS ε.hom).leftAdjoint_preservesColimits
   have : (hc.modulePullbackEquivalence ε).functor.PreservesMonomorphisms :=
@@ -91,9 +93,9 @@ theorem transportEquiv_modulePullbackSquare_eq_conjSubobject
       ((modulePullbackSquare B S hS hk hk').app F).hom) :=
     mono_comp' (Functor.map_mono (hc.modulePullbackEquivalence ε).functor K.arrow)
       (IsIso.mono_of_iso _)
-  refine (Subobject.transportEquiv_eq_mk _ _ K).trans ?_
+  refine (CategoryTheory.Subobject.transportEquiv_eq_mk _ _ K).trans ?_
   symm
-  refine Functor.conjSubobject_eq_mk_of_epi (modulePullbackSquare B S hS hk hk').symm (M := F) K
+  refine CategoryTheory.Functor.conjSubobject_eq_mk_of_epi (modulePullbackSquare B S hS hk hk').symm (M := F) K
     ((modulePullback B S hS ε.hom).map K.arrow ≫ ((modulePullbackSquare B S hS hk hk').app F).hom)
     hm (𝟙 _) (IsIso.epi_of_iso _) ?_
   simp only [Iso.app_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_app, Category.id_comp]
@@ -113,11 +115,11 @@ theorem conjSubobject_modulePullbackTriangle_conjSubobject_modulePullbackSquare
     (hρ : ρ ≫ sT = sU) (hρ' : ρ' ≫ sT' = sU') (hsq : eU ≫ ρ = ρ' ≫ eT)
     (F : Modules.{u, u} B S hS X.obj X.property) (K : Subobject
         ((modulePullback B S hS sT).obj F)) :
-    Functor.conjSubobject (modulePullbackTriangle B S hS hρ')
+    CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS hρ')
         (M := (modulePullback B S hS q).obj F)
-        (Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) =
-      Functor.conjSubobject (modulePullbackSquare B S hS h1U h2U).symm
-        (Functor.conjSubobject (modulePullbackTriangle B S hS hρ) K) := by
+        (CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) =
+      CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS h1U h2U).symm
+        (CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS hρ) K) := by
   have hc := modulePushforwardCoherence B S hS
   have hG : (ρ' ≫ eT) ≫ sT = kU := by
     rw [Category.assoc, h1T, ← h2T, ← Category.assoc, hρ', h2U]
@@ -173,23 +175,23 @@ theorem conjSubobject_modulePullbackTriangle_conjSubobject_modulePullbackSquare
     rw [Iso.app_hom, Iso.hom_inv_id_app_assoc, ← Category.assoc, ← hIII, Category.assoc,
       Iso.hom_inv_id_app]
     exact (Category.comp_id _).symm
-  have hLeft := Functor.conjSubobject_comp (modulePullbackSquare B S hS h1T h2T).symm
+  have hLeft := CategoryTheory.Functor.conjSubobject_comp (modulePullbackSquare B S hS h1T h2T).symm
     (Functor.isoWhiskerLeft (modulePullback B S hS q) (modulePullbackTriangle B S hS hρ') ≪≫
       (Functor.associator (modulePullback B S hS q) (modulePullback B S hS sT')
         (modulePullback B S hS ρ')).symm)
     _ (modulePullbackTriangle B S hS (rfl : ρ' ≫ eT = ρ' ≫ eT)) hfacL K
-  have hRight := Functor.conjSubobject_comp (modulePullbackTriangle B S hS hρ)
+  have hRight := CategoryTheory.Functor.conjSubobject_comp (modulePullbackTriangle B S hS hρ)
     (modulePullbackSquare B S hS h1U h2U).symm _ (modulePullbackTriangle B S hS hsq) hfacR K
-  have hw : Functor.conjSubobject (P₁ := modulePullback B S hS q ⋙ modulePullback B S hS sT')
+  have hw : CategoryTheory.Functor.conjSubobject (P₁ := modulePullback B S hS q ⋙ modulePullback B S hS sT')
       (L := modulePullback B S hS ρ')
       (Functor.isoWhiskerLeft (modulePullback B S hS q) (modulePullbackTriangle B S hS hρ') ≪≫
         (Functor.associator (modulePullback B S hS q) (modulePullback B S hS sT')
           (modulePullback B S hS ρ')).symm) (M := F)
-        (Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) =
-      Functor.conjSubobject (modulePullbackTriangle B S hS hρ')
+        (CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) =
+      CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS hρ')
         (M := (modulePullback B S hS q).obj F)
-        (Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) := by
-    simp only [Functor.conjSubobject, Functor.conjQuotientProjection, Iso.trans_hom,
+        (CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS h1T h2T).symm K) := by
+    simp only [CategoryTheory.Functor.conjSubobject, CategoryTheory.Functor.conjQuotientProjection, Iso.trans_hom,
       Iso.symm_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
       Functor.associator_inv_app, Category.comp_id]
   rw [← hw, ← hLeft, hRight]
@@ -199,7 +201,7 @@ theorem conjSubobject_modulePullbackTriangle_conjSubobject_modulePullbackSquare
 namespace QuotientSituation
 
 variable (D : QuotientSituation B S hS) {Y' : AlgebraicSpaces B S hS} (p : Y' ⟶ D.Y)
-  (hF : (D.baseChangedSourceModule p).IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangedSourceModule p)))
 
 /-- The identification `X'_T ≅ X_T` is compatible with the morphisms of base changes induced by a
 morphism `U ⟶ T` of test schemes over `B'`. -/
@@ -229,7 +231,7 @@ theorem baseChangeSubobjectEquiv_eq_conjSubobject (hc : ModulePushforwardCoheren
     (T : SchemesOver Y')
     (K : Subobject (D.baseChangeModule ((CostructuredArrow.map p).obj T))) :
     D.baseChangeSubobjectEquiv p hF hc T K =
-      Functor.conjSubobject (modulePullbackSquare B S hS
+      CategoryTheory.Functor.conjSubobject (modulePullbackSquare B S hS
         (D.baseChangeFiberIso_hom_comp_sourceProjection p hF T) rfl).symm K :=
   transportEquiv_modulePullbackSquare_eq_conjSubobject hc (D.baseChangeFiberIso p hF T) _ _ D.F K
 
@@ -378,17 +380,17 @@ theorem isProperlySupportedOver_canonicalBaseChanged_iff (T : SchemesOver Y')
   have hπ' : e.symm.hom ≫ (D.canonicalBaseChanged p).projection T =
       D.projection ((CostructuredArrow.map p).obj T) := by
     rw [← hπ, Iso.symm_hom, Iso.inv_hom_id_assoc]
-  have hqc : (D.quotientModule ((CostructuredArrow.map p).obj T) K).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule ((CostructuredArrow.map p).obj T) K)) :=
     hK.1.1
   let := hK.2
-  have hft : (D.quotientModule ((CostructuredArrow.map p).obj T) K).IsFiniteTypeOnSite :=
+  have hft : (SheafOfModules.IsFiniteTypeOnSite (D.quotientModule ((CostructuredArrow.map p).obj T) K)) :=
     inferInstance
-  have hqc' : ((modulePullback B S hS e.hom).obj
-      (D.quotientModule ((CostructuredArrow.map p).obj T) K)).IsQuasicoherentOnSite :=
+  have hqc' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS e.hom).obj
+      (D.quotientModule ((CostructuredArrow.map p).obj T) K))) :=
     (isQuasicoherentOnSite_modulePullback_iso_iff (modulePushforwardCoherence B S hS) e _).2 hqc
   let := isFinitePresentationOnSite_modulePullback B S hS e.hom _ hK.2
-  have hft' : ((modulePullback B S hS e.hom).obj
-      (D.quotientModule ((CostructuredArrow.map p).obj T) K)).IsFiniteTypeOnSite :=
+  have hft' : (SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS e.hom).obj
+      (D.quotientModule ((CostructuredArrow.map p).obj T) K))) :=
     inferInstance
   constructor
   · intro h
@@ -717,3 +719,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

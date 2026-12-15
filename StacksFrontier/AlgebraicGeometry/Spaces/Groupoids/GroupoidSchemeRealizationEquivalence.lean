@@ -73,9 +73,9 @@ namespace AlgebraicGeometry.Stack
 /-- **A criterion for an evaluation of a morphism of groupoids in presheaves to be faithful.**
 It suffices that two generalized arrows with the same source, the same target and the same image
 be equal. -/
-theorem faithful_evaluation_of_injective_arrows {D : Type u₁} [Category.{v₁} D]
-    {G H : Deformation.GroupoidInFunctors.{u₁, v₁, w₁} Dᵒᵖ}
-    (Φ : Deformation.GroupoidInFunctors.Hom G H) (T : Dᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.faithful_evaluation_of_injective_arrows {D : Type u₁} [Category.{v₁} D]
+    {G H : Stacks.Deformation.GroupoidInFunctors.{u₁, v₁, w₁} Dᵒᵖ}
+    (Φ : Stacks.Deformation.GroupoidInFunctors.Hom G H) (T : Dᵒᵖ)
     (hinj : ∀ a b : G.arrows.obj T, G.source.app T a = G.source.app T b →
       G.target.app T a = G.target.app T b →
       Φ.mapArrows.app T a = Φ.mapArrows.app T b → a = b) :
@@ -88,17 +88,17 @@ theorem faithful_evaluation_of_injective_arrows {D : Type u₁} [Category.{v₁}
       ((G.evaluationArrowEquiv T x y ψ).property.1).symm
   · exact ((G.evaluationArrowEquiv T x y φ).property.2).trans
       ((G.evaluationArrowEquiv T x y ψ).property.2).symm
-  · exact ((Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T φ).symm.trans
+  · exact ((Stacks.Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T φ).symm.trans
       (congrArg (fun m => (H.evaluationArrowEquiv T (Φ.mapObjects.app T x)
         (Φ.mapObjects.app T y) m).val) hφψ)).trans
-      (Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T ψ)
+      (Stacks.Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T ψ)
 
 /-- **A criterion for an evaluation of a morphism of groupoids in presheaves to be full.** It
 suffices that every generalized arrow of the target whose source and target are the images of
 prescribed generalized points be the image of a generalized arrow with those endpoints. -/
-theorem full_evaluation_of_exists_arrow {D : Type u₁} [Category.{v₁} D]
-    {G H : Deformation.GroupoidInFunctors.{u₁, v₁, w₁} Dᵒᵖ}
-    (Φ : Deformation.GroupoidInFunctors.Hom G H) (T : Dᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.full_evaluation_of_exists_arrow {D : Type u₁} [Category.{v₁} D]
+    {G H : Stacks.Deformation.GroupoidInFunctors.{u₁, v₁, w₁} Dᵒᵖ}
+    (Φ : Stacks.Deformation.GroupoidInFunctors.Hom G H) (T : Dᵒᵖ)
     (hsurj : ∀ (x y : G.objects.obj T) (b : H.arrows.obj T),
       H.source.app T b = Φ.mapObjects.app T x →
       H.target.app T b = Φ.mapObjects.app T y →
@@ -114,7 +114,7 @@ theorem full_evaluation_of_exists_arrow {D : Type u₁} [Category.{v₁} D]
   refine ⟨(G.evaluationArrowEquiv T x y).symm ⟨a, hsa, hta⟩, ?_⟩
   refine (H.evaluationArrowEquiv T (Φ.mapObjects.app T x)
     (Φ.mapObjects.app T y)).injective (Subtype.ext ?_)
-  refine (Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T _).trans ?_
+  refine (Stacks.Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow Φ T _).trans ?_
   refine Eq.trans (congrArg (fun z => Φ.mapArrows.app T z)
     (congrArg Subtype.val ((G.evaluationArrowEquiv T x y).apply_symm_apply _))) ?_
   exact hma
@@ -127,9 +127,9 @@ open AlgebraicGeometry.Space
 
 section Dictionary
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) (T : (BigFppfOver C S hS)ᵒᵖ)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
 
 /-- A generalized arrow of the realization has, as its own source, the generalized point of the
 object scheme named by the source of the realization. -/
@@ -153,16 +153,16 @@ end Dictionary
 
 section Realization
 
-variable {S : Scheme.{u}} {G H : GroupoidScheme S} (f : Hom G H) (C : BigFppfSite.{u})
+variable {S : Scheme.{u}} {G H : GroupoidScheme S} (f : Hom G H) (C : AlgebraicGeometry.BigFppfSite.{u})
   (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   (hU' : C.Contains H.objects.left) (hR' : C.Contains H.arrows.left)
-  (hP' : C.Contains (pullback H.source H.target).left)
+  (hP' : C.Contains (Limits.pullback H.source H.target).left)
 
 /-- The generalized arrow of `H` named by the image of a generalized arrow of `G` under the
 realization of `f` is the composite with the map on arrow schemes. -/
-theorem yonedaSchemePointEquiv_realizationHom_mapArrows (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem yonedaSchemePointEquiv_realizationHom_mapArrows (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hU hR hP).arrows.obj.obj T) :
     yonedaSchemePointEquiv C hS hR' T
         ((realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.mapArrows.app T a) =
@@ -172,7 +172,7 @@ theorem yonedaSchemePointEquiv_realizationHom_mapArrows (T : (BigFppfOver C S hS
 /-- The generalized point of the object scheme of `H` named by the image of a generalized point
 of the object scheme of `G` under the realization of `f` is the composite with the map on object
 schemes. -/
-theorem yonedaSchemePointEquiv_realizationHom_mapObjects (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem yonedaSchemePointEquiv_realizationHom_mapObjects (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (x : (G.realization C hS hU hR hP).objects.obj.obj T) :
     yonedaSchemePointEquiv C hS hU' T
         ((realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.mapObjects.app T x) =
@@ -187,7 +187,7 @@ include hf
 
 /-- The evaluation of the realization of a morphism of groupoid schemes which is fully faithful on
 generalized points is faithful. -/
-theorem faithful_realizationHom_evaluation (T : (BigFppfOver C S hS)ᵒᵖ) :
+theorem faithful_realizationHom_evaluation (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :
     ((realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.evaluation T).Faithful := by
   classical
   refine AlgebraicGeometry.Stack.faithful_evaluation_of_injective_arrows _ T ?_
@@ -216,7 +216,7 @@ theorem faithful_realizationHom_evaluation (T : (BigFppfOver C S hS)ᵒᵖ) :
 
 /-- The evaluation of the realization of a morphism of groupoid schemes which is fully faithful on
 generalized points is full. -/
-theorem full_realizationHom_evaluation (T : (BigFppfOver C S hS)ᵒᵖ) :
+theorem full_realizationHom_evaluation (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :
     ((realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.evaluation T).Full := by
   classical
   refine AlgebraicGeometry.Stack.full_evaluation_of_exists_arrow _ T ?_
@@ -254,7 +254,7 @@ theorem full_realizationHom_evaluation (T : (BigFppfOver C S hS)ᵒᵖ) :
 
 /-- **The evaluation of the realization of a morphism of groupoid schemes which is fully faithful
 on generalized points is fully faithful.** -/
-noncomputable def fullyFaithful_realizationHom_evaluation (T : (BigFppfOver C S hS)ᵒᵖ) :
+noncomputable def fullyFaithful_realizationHom_evaluation (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :
     ((realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.evaluation T).FullyFaithful :=
   letI := full_realizationHom_evaluation f C hS hU hR hP hU' hR' hP' hf T
   letI := faithful_realizationHom_evaluation f C hS hU hR hP hU' hR' hP' hf T
@@ -290,8 +290,8 @@ theorem isLocallySurjective_saturation_realizationHom
     (hflat : Flat f.mapObjects.left)
     (hlfp : LocallyOfFinitePresentation f.mapObjects.left)
     (hsurj : Surjective f.mapObjects.left) :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
-      ((GroupoidInAlgebraicSpaces.fiberProductSnd
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology C S hS)
+      ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.fiberProductSnd
           (ObjectProperty.homMk
             (realizationHom f C hS hU hR hP hU' hR' hP').toGroupoidHom.mapObjects :
               (G.realization C hS hU hR hP).objects ⟶
@@ -328,7 +328,7 @@ theorem nonempty_isEquivalenceOver_quotientStackMap_realizationHom
     (hflat : Flat f.mapObjects.left)
     (hlfp : LocallyOfFinitePresentation f.mapObjects.left)
     (hsurj : Surjective f.mapObjects.left) :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (AlgebraicGeometry.Stack.quotientStack (G.realization C hS hU hR hP)).p
       (AlgebraicGeometry.Stack.quotientStack (H.realization C hS hU' hR' hP')).p
       (AlgebraicGeometry.Stack.quotientStackMap

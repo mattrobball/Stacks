@@ -23,6 +23,7 @@ into the finite product `∏ κ(𝔭)` over its minimal primes because `R` is re
 minimal primes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -46,3 +47,4 @@ theorem isReduced_of_flat_of_isNoetherianRing_of_isReduced_minimalFibres {R : Ty
     (fun i => @hfibre i.val (Ideal.IsMinimalPrime.isPrime i.property) i.property)
 
 end
+end Stacks

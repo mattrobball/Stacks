@@ -54,8 +54,9 @@ presentation descends to each factor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,23 +65,23 @@ namespace AlgebraicGeometry
 /-- **Stacks Project, Tag 09TC.** Relative finite presentation of a quasi-coherent
 module passes through a locally finitely presented intermediate scheme. -/
 @[stacks 09TC]
-theorem isFinitelyPresentedRelative_comp {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] [LocallyOfFinitePresentation g]
+theorem isFinitelyPresentedRelative_comp {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (M : X.Modules) [M.IsQuasicoherent]
     (hM : IsFinitelyPresentedRelative f M) :
     IsFinitelyPresentedRelative (f ≫ g) M := by
   classical
-  refine ⟨S.affineOpens, fun V : S.affineOpens => V.val, iSup_affineOpens_eq_top S,
+  refine ⟨S.affineOpens, fun V : S.affineOpens => V.val, AlgebraicGeometry.iSup_affineOpens_eq_top S,
     fun V => V.property, fun V => ?_⟩
   let I := {p : Y.affineOpens × X.affineOpens // p.1.val ≤ g ⁻¹ᵁ V.val ∧ p.2.val ≤ f ⁻¹ᵁ p.1.val}
   let U : I → X.Opens := fun i => i.val.2.val
   have hcover : (⨆ i, U i) = (f ≫ g) ⁻¹ᵁ V.val := by
     apply le_antisymm
-    · rw [Scheme.Hom.comp_preimage]
+    · rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
       exact iSup_le fun i => i.property.2.trans (f.preimage_mono i.property.1)
     · intro x hx
-      rw [Scheme.Hom.comp_preimage] at hx
+      rw [AlgebraicGeometry.Scheme.Hom.comp_preimage] at hx
       obtain ⟨_, ⟨W : Y.Opens, hW, rfl⟩, hyW, hWV⟩ :=
         Y.isBasis_affineOpens.exists_subset_of_mem_open hx (g ⁻¹ᵁ V.val).is_open'
       obtain ⟨_, ⟨U₀ : X.Opens, hU₀, rfl⟩, hxU, hUW⟩ :=
@@ -92,14 +93,14 @@ theorem isFinitelyPresentedRelative_comp {X Y S : Scheme.{u}}
   have hWV : W.val ≤ g ⁻¹ᵁ V.val := i.property.1
   have hUW : U₀.val ≤ f ⁻¹ᵁ W.val := i.property.2
   have hUV : U₀.val ≤ (f ≫ g) ⁻¹ᵁ V.val := by
-    rw [Scheme.Hom.comp_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
     exact hUW.trans (f.preimage_mono hWV)
   let : Algebra Γ(S, V.val) Γ(Y, W.val) := (g.appLE V.val W.val hWV).hom.toAlgebra
   let : Algebra Γ(Y, W.val) Γ(X, U₀.val) := (f.appLE W.val U₀.val hUW).hom.toAlgebra
   let : Algebra Γ(S, V.val) Γ(X, U₀.val) := ((f ≫ g).appLE V.val U₀.val hUV).hom.toAlgebra
   have : IsScalarTower Γ(S, V.val) Γ(Y, W.val) Γ(X, U₀.val) :=
     .of_algebraMap_eq' (by simp only [RingHom.algebraMap_toAlgebra,
-      ← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE])
+      ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE])
   let : Module Γ(Y, W.val) Γ(M, U₀.val) :=
     Module.compHom Γ(M, U₀.val) (algebraMap Γ(Y, W.val) Γ(X, U₀.val))
   have : IsScalarTower Γ(Y, W.val) Γ(X, U₀.val) Γ(M, U₀.val) := IsScalarTower.of_compHom _ _ _
@@ -108,13 +109,13 @@ theorem isFinitelyPresentedRelative_comp {X Y S : Scheme.{u}}
   exact Module.finitePresentationRel_comp
     ((isFinitelyPresentedRelative_iff_affine f M).mp hM U₀.val U₀.property W.val W.property hUW)
 
-private theorem epi_app_of_isAffineOpen {X : Scheme.{u}} {M N : X.Modules}
+private theorem epi_app_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) [Epi φ]
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Surjective (φ.app U) := by
   let f := hU.fromSpec
-  let φ₂ := (Scheme.Modules.restrictFunctor f).map φ
-  let P := SheafOfModules.isQuasicoherent (Spec (CommRingCat.of Γ(X, U))).ringCatSheaf
+  let φ₂ := (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ
+  let P := SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U))).ringCatSheaf
   let qM : P.FullSubcategory := ⟨M.restrict f, by infer_instance⟩
   let qN : P.FullSubcategory := ⟨N.restrict f, by infer_instance⟩
   let φq : qM ⟶ qN := ⟨φ₂⟩
@@ -145,11 +146,11 @@ private theorem epi_app_of_isAffineOpen {X : Scheme.{u}} {M N : X.Modules}
 exact sequence of modules. -/
 private theorem shortExact_sections_exact
     (s : RelativeFinitePresentationExactSequenceSituation.{u}) (U : s.X.Opens)
-    (hU : IsAffineOpen U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ (i : Γ(s.sequence.X₁, U) →ₗ[Γ(s.X, U)] Γ(s.sequence.X₂, U))
       (p : Γ(s.sequence.X₂, U) →ₗ[Γ(s.X, U)] Γ(s.sequence.X₃, U)),
       Function.Injective i ∧ Function.Surjective p ∧ LinearMap.range i = LinearMap.ker p := by
-  let F := Scheme.Modules.toPresheafOfModules s.X ⋙
+  let F := AlgebraicGeometry.Scheme.Modules.toPresheafOfModules s.X ⋙
     PresheafOfModules.evaluation s.X.ringCatSheaf.obj (Opposite.op U)
   have hExactF : (s.sequence.map F).Exact :=
     ShortComplex.exact_of_f_is_kernel _ (KernelFork.mapIsLimit _ s.shortExact.fIsKernel F)
@@ -161,7 +162,7 @@ private theorem shortExact_sections_exact
     exact (ModuleCat.mono_iff_injective _).mp inferInstance
   · change LinearMap.range ((s.sequence.map F).f).hom =
       LinearMap.ker ((s.sequence.map F).g).hom
-    simpa [F, Scheme.Modules.toPresheafOfModules] using hExactF.moduleCat_range_eq_ker
+    simpa [F, AlgebraicGeometry.Scheme.Modules.toPresheafOfModules] using hExactF.moduleCat_range_eq_ker
 
 /-- In a short exact sequence of quasi-coherent modules over a locally finite type
 morphism, relative finite presentation of the two end terms implies that of the middle
@@ -203,14 +204,14 @@ theorem isFinitelyPresentedRelative_of_shortExact_of_isFiniteType
 
 noncomputable section
 
-private def sectionProdMap {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
+private def sectionProdMap {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
     (Γ(M ⊞ N, U) : Type _) →ₗ[Γ(X, U)] (Γ(M, U) : Type _) × Γ(N, U) :=
   { toFun := fun x => ((Limits.biprod.fst : M ⊞ N ⟶ M).app U x,
       (Limits.biprod.snd : M ⊞ N ⟶ N).app U x)
     map_add' := by simp
     map_smul' := by simp }
 
-private def sectionProdInv {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
+private def sectionProdInv {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
     ((Γ(M, U) : Type _) × Γ(N, U)) →ₗ[Γ(X, U)] Γ(M ⊞ N, U) where
   toFun := fun p => (Limits.biprod.inl : M ⟶ M ⊞ N).app U p.1 +
     (Limits.biprod.inr : N ⟶ M ⊞ N).app U p.2
@@ -221,12 +222,12 @@ private def sectionProdInv {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
     intro r p
     simp [smul_add]
 
-private theorem sectionProdMap_inv {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens)
+private theorem sectionProdMap_inv {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules) (U : X.Opens)
     (x : Γ(M ⊞ N, U)) : sectionProdInv M N U (sectionProdMap M N U x) = x :=
   congrArg (fun f : M ⊞ N ⟶ M ⊞ N => (f.app U).hom x)
     (Limits.biprod.total (X := M) (Y := N))
 
-private theorem sectionProd_inv_map {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens)
+private theorem sectionProd_inv_map {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules) (U : X.Opens)
     (x : (Γ(M, U) : Type _) × Γ(N, U)) : sectionProdMap M N U (sectionProdInv M N U x) = x := by
   apply Prod.ext
   · change (Limits.biprod.fst : M ⊞ N ⟶ M).app U
@@ -258,7 +259,7 @@ private theorem sectionProd_inv_map {X : Scheme.{u}} (M N : X.Modules) (U : X.Op
     rw [h₁, h₂]
     simp
 
-private def sectionProdEquiv {X : Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
+private def sectionProdEquiv {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules) (U : X.Opens) :
     (Γ(M ⊞ N, U) : Type _) ≃ₗ[Γ(X, U)] ((Γ(M, U) : Type _) × Γ(N, U)) :=
   LinearEquiv.ofBijective (sectionProdMap M N U) ⟨
     fun x y h => by
@@ -285,7 +286,7 @@ private theorem relative_finitePresentation_prod_of_equiv
   have : Module.FinitePresentation P C := hfp
   exact ⟨n, α, hα, .of_equiv (e.restrictScalars P)⟩
 
-private theorem relative_of_biprod {X S : Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
+private theorem relative_of_biprod {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
     (h : IsFinitelyPresentedRelative f (M ⊞ N)) :
     IsFinitelyPresentedRelative f M ∧
       IsFinitelyPresentedRelative f N := by
@@ -308,7 +309,7 @@ private theorem relative_of_biprod {X S : Scheme.{u}} (f : X ⟶ S) (M N : X.Mod
 sum is relatively finitely presented. -/
 @[stacks 09TE "first summand"]
 theorem isFinitelyPresentedRelative_left_of_biprod
-    {X S : Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
     (h : IsFinitelyPresentedRelative f (M ⊞ N)) :
     IsFinitelyPresentedRelative f M := (relative_of_biprod f M N h).1
 
@@ -316,8 +317,9 @@ theorem isFinitelyPresentedRelative_left_of_biprod
 sum is relatively finitely presented. -/
 @[stacks 09TE "second summand"]
 theorem isFinitelyPresentedRelative_right_of_biprod
-    {X S : Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M N : X.Modules)
     (h : IsFinitelyPresentedRelative f (M ⊞ N)) :
     IsFinitelyPresentedRelative f N := (relative_of_biprod f M N h).2
 
 end AlgebraicGeometry
+end Stacks

@@ -83,10 +83,11 @@ goes through local surjectivity of that unit,
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
+open _root_.Stacks (ringPresheaf)
 
 universe v u w w'
 
@@ -540,3 +541,4 @@ end Tensor
 end Deformation.ToposThickening
 
 end
+end Stacks

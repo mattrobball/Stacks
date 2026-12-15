@@ -45,6 +45,7 @@ where the witnesses built in the proof (a subtype of `Finset (Set X)`, or `PUnit
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace SpectralSubset
@@ -139,7 +140,7 @@ lemma isStableCompact_of_isDirectedInterCompactOpen [SpectralSpace X] (W : Set X
   rintro ⟨I, -, U, hU, rfl, -⟩
   exact ⟨(@isClosed_iInter X I (constructibleTopology X) U fun i =>
       ((hU i).2.isClopen_constructibleTopology_of_isOpen (hU i).1).1)
-        |>.isCompact_of_constructibleTopology,
+        |>(Stacks.IsClosed.isCompact_of_constructibleTopology (hs := ·)),
     stableUnderGeneralization_iInter U fun i => (hU i).1.stableUnderGeneralization⟩
 
 /-- A set stable under generalization is its own set of generalizations. -/
@@ -220,11 +221,11 @@ lemma quasiSeparated_of_stableUnderGeneralization [SpectralSpace X]
     QuasiSeparatedSpace W := by
   refine ⟨fun U V hUo hUc hVo hVc => ?_⟩
   rw [Subtype.isCompact_iff, Set.image_inter Subtype.val_injective]
-  exact (@IsClosed.inter X _ _ (constructibleTopology X)
+  exact (Stacks.IsClosed.isCompact_of_constructibleTopology (@IsClosed.inter X _ _ (constructibleTopology X)
     (isClosed_constructibleTopology_of_isStableCompact _ (Subtype.isCompact_iff.mp hUc)
       (stableUnderGeneralization_image_val hW_gen hUo))
     (isClosed_constructibleTopology_of_isStableCompact _ (Subtype.isCompact_iff.mp hVc)
-      (stableUnderGeneralization_image_val hW_gen hVo))).isCompact_of_constructibleTopology
+      (stableUnderGeneralization_image_val hW_gen hVo))))
 
 /-- A quasi-compact subspace `W` of a spectral space that is stable under generalization is
 prespectral: the inclusion is a spectral map, since for a quasi-compact open `V` of `X` the set
@@ -235,9 +236,9 @@ lemma prespectral_of_stableUnderGeneralization [SpectralSpace X]
   .of_isInducing Subtype.val Topology.IsInducing.subtypeVal
     ⟨continuous_subtypeVal, fun V hVo hVc => by
       rw [Subtype.isCompact_iff, Subtype.image_preimage_coe]
-      exact (@IsClosed.inter X W V (constructibleTopology X)
+      exact (Stacks.IsClosed.isCompact_of_constructibleTopology (@IsClosed.inter X W V (constructibleTopology X)
         (isClosed_constructibleTopology_of_isStableCompact W hW_compact hW_gen)
-        (hVc.isClopen_constructibleTopology_of_isOpen hVo).1).isCompact_of_constructibleTopology⟩
+        (hVc.isClopen_constructibleTopology_of_isOpen hVo).1))⟩
 
 /-- The sets clopen in the constructible topology form a Boolean subalgebra of `Set X`. -/
 private def clopenConstructibleSubalgebra [SpectralSpace X] : BooleanSubalgebra (Set X) where
@@ -386,12 +387,12 @@ lemma nonempty_iInter_inter_of_directed [SpectralSpace X]
     (⋂ i, U i ∩ C).Nonempty := by
   have hclosed : ∀ i, @IsClosed X (constructibleTopology X) (U i ∩ C) := fun i =>
     @IsClosed.inter X (U i) C (constructibleTopology X)
-      ((hUc i).isClopen_constructibleTopology_of_isOpen (hUo i)).1 hC.isClosed_constructibleTopology
+      ((hUc i).isClopen_constructibleTopology_of_isOpen (hUo i)).1 (Stacks.IsClosed.isClosed_constructibleTopology hC)
   exact @IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
     X (constructibleTopology X) I _ (fun i => U i ∩ C)
     (fun i j => (hdir i j).imp fun _ ⟨hki, hkj⟩ =>
       ⟨Set.inter_subset_inter_left C hki, Set.inter_subset_inter_left C hkj⟩) hne
-    (fun i => (hclosed i).isCompact_constructibleTopology) hclosed
+    (fun i => (Stacks.IsClosed.isCompact_constructibleTopology (hclosed i))) hclosed
 
 /-- Conclusion (c): with the family `U_i` from condition (5), every open
 subset `V` of `X` containing `W` contains some `U_i`. -/
@@ -412,3 +413,4 @@ theorem exists_subset_of_subset_isOpen [SpectralSpace X]
   exact (hx' (Classical.arbitrary I)).2 (hWV (Set.mem_iInter.2 fun i => (hx' i).1))
 
 end SpectralSubset
+end Stacks

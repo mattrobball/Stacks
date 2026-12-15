@@ -101,11 +101,11 @@ of a zero object, and two morphisms out of a zero object are equal.
 
 No hypothesis is placed on the morphism or on either module. -/
 theorem isHigherDirectImageTensorMap_of_isZero_pushforward (n : ℕ)
-    (hz : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))
+    (hz : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (((Scheme.Modules.pullback f).obj G))))) :
     IsHigherDirectImageTensorMap f F G n c := fun V _ =>
@@ -117,13 +117,13 @@ theorem isHigherDirectImageTensorMap_of_isZero_pushforward (n : ℕ)
 This is `isHigherDirectImageTensorMap_of_isAffineHom` with its affineness and quasi-coherence
 hypotheses removed: those were used only to produce this vanishing, through [Stacks, Tag 01XC]. -/
 theorem isHigherDirectImageTensorMap_of_isZero_tensorPullback (n : ℕ)
-    (hz : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    (hz : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (((Scheme.Modules.pullback f).obj G))))))
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (((Scheme.Modules.pullback f).obj G))))) :
     IsHigherDirectImageTensorMap f F G n c := fun V _ =>
@@ -138,16 +138,16 @@ degree; the vanishing is kept in the signature so that the reach of the statemen
 def topDirectImageTensorComparison_of_isZero (n : ℕ)
     (hzl : IsZero ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G))))
-    (hzr : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G))))
+    (hzr : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (((Scheme.Modules.pullback f).obj G)))))) :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (((Scheme.Modules.pullback f).obj G)))) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
             ((Y.toRingedSpace)).IsSheaf⟩).obj
-            ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) //
+            ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) //
       IsHigherDirectImageTensorMap f F G n e.inv } :=
   haveI : IsIso ((hzl.iso hzr).hom) := Iso.isIso_hom _
   topDirectImageTensorComparisonOfIsIso f F G n ((hzl.iso hzr).hom)
@@ -170,7 +170,7 @@ theorem isZero_tensorSheaf_rightDerivedPlus_of_lt (F' : S.X'.Modules) [F'.IsQuas
     (G' : S.Y'.Modules) (n : ℕ) (hn : S.d < n) :
     IsZero ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.Y'.toRingedSpace)).presheaf,
         ((S.Y'.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward S.f').rightDerivedPlus (n : ℤ)).obj F'))).obj (G'))) :=
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (n : ℤ))).obj F'))).obj (G'))) :=
   isZero_tensorSheaf_of_isZero_left
     (isZero_rightDerivedPlus_pushforward_baseChange S (n : ℤ) (by exact_mod_cast hn) F')
 
@@ -178,7 +178,7 @@ theorem isZero_tensorSheaf_rightDerivedPlus_of_lt (F' : S.X'.Modules) [F'.IsQuas
 `F' ⊗_{𝒪_{X'}} (f')^* G'` is quasi-coherent, so conclusion (a) applies to it directly. -/
 theorem isZero_rightDerivedPlus_tensorPullback_of_lt (F' : S.X'.Modules) [F'.IsQuasicoherent]
     (G' : S.Y'.Modules) [G'.IsQuasicoherent] (n : ℕ) (hn : S.d < n) :
-    IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus (n : ℤ)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (n : ℤ))).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.X'.toRingedSpace)).presheaf,
           ((S.X'.toRingedSpace)).IsSheaf⟩).obj (F')).obj (((Scheme.Modules.pullback S.f').obj
           G'))))) :=
@@ -201,13 +201,13 @@ tag's own conclusion rather than a hypothesis. Conclusion (b) at the degree `d` 
 proved here and is not implied by anything here. -/
 def topDirectImageTensorComparison_of_lt (F' : S.X'.Modules) [F'.IsQuasicoherent]
     (G' : S.Y'.Modules) [G'.IsQuasicoherent] (n : ℕ) (hn : S.d < n) :
-    { e : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (n : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (n : ℤ))).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.X'.toRingedSpace)).presheaf,
               ((S.X'.toRingedSpace)).IsSheaf⟩).obj (F')).obj
               (((Scheme.Modules.pullback S.f').obj G')))) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.Y'.toRingedSpace)).presheaf,
             ((S.Y'.toRingedSpace)).IsSheaf⟩).obj
-            ((((Scheme.Modules.pushforward S.f').rightDerivedPlus (n : ℤ)).obj F'))).obj (G')) //
+            ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (n : ℤ))).obj F'))).obj (G')) //
       IsHigherDirectImageTensorMap S.f' F' G' n e.inv } :=
   topDirectImageTensorComparison_of_isZero S.f' F' G' n
     (isZero_tensorSheaf_rightDerivedPlus_of_lt S F' G' n hn)

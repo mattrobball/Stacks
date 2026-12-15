@@ -51,11 +51,13 @@ No `@[stacks]` attribute is carried: these are tools.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {R : Type u} [CommRing R] (S : ShortComplex (ModuleCat.{v} R))
 
@@ -64,7 +66,7 @@ variable {R : Type u} [CommRing R] (S : ShortComplex (ModuleCat.{v} R))
 lemma moduleCat_length_eq_add_of_shortExact (hS : S.ShortExact) :
     Module.length R S.X₂ = Module.length R S.X₁ + Module.length R S.X₃ :=
   Module.length_eq_add_of_exact S.f.hom S.g.hom hS.moduleCat_injective_f
-    hS.moduleCat_surjective_g ((ShortExact.moduleCat_exact_iff_function_exact S).1 hS.exact)
+    hS.moduleCat_surjective_g ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact S).1 hS.exact)
 
 /-- `ℓ(Z(S)) = ℓ(im S.f) + ℓ(H(S))`, where `Z(S)` is the module of cycles. -/
 lemma moduleCat_length_cycles_eq :
@@ -132,7 +134,7 @@ length is finite, then both maps vanish.** -/
 lemma moduleCat_f_eq_zero_and_g_eq_zero_of_length_eq
     (h : Module.length R S.homology = Module.length R S.X₂)
     (htop : Module.length R S.X₂ ≠ ⊤) : S.f = 0 ∧ S.g = 0 := by
-  have e := S.moduleCat_length_X₂_eq
+  have e := (ShortComplex.moduleCat_length_X₂_eq S)
   set a := Module.length R (LinearMap.range S.toCycles.hom)
   set c := Module.length R (LinearMap.range S.g.hom)
   set b := Module.length R S.homology
@@ -161,11 +163,12 @@ lemma moduleCat_length_homology_eq_of_f_eq_zero_of_g_eq_zero (hf : S.f = 0) (hg 
 end CategoryTheory.ShortComplex
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [CommRing R]
 
 /-- Isomorphic modules have the same length, in any universe of module objects. -/
-lemma _root_.CategoryTheory.Iso.moduleCat_length_eq {M N : ModuleCat.{v} R} (e : M ≅ N) :
+lemma _root_.Stacks.CategoryTheory.Iso.moduleCat_length_eq {M N : ModuleCat.{v} R} (e : M ≅ N) :
     Module.length R M = Module.length R N :=
   e.toLinearEquiv.length_eq
 
@@ -182,7 +185,7 @@ private lemma isZero_of_length_le {M N : ModuleCat.{v} R}
 
 /-- In a finite family of lengths that is termwise bounded by a second one with a finite sum no
 larger than the first one's, the two families agree. -/
-lemma _root_.ENat.eq_of_sum_le_sum_of_le {ι : Type*} (s : Finset ι) (a b : ι → ℕ∞)
+lemma _root_.Stacks.ENat.eq_of_sum_le_sum_of_le {ι : Type*} (s : Finset ι) (a b : ι → ℕ∞)
     (hab : ∀ i ∈ s, a i ≤ b i) (hsum : ∑ i ∈ s, b i ≤ ∑ i ∈ s, a i)
     (htop : ∑ i ∈ s, b i ≠ ⊤) : ∀ i ∈ s, a i = b i := by
   classical
@@ -200,6 +203,7 @@ lemma _root_.ENat.eq_of_sum_le_sum_of_le {ι : Type*} (s : Finset ι) (a b : ι 
 end ModuleCat
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory.Subobject
 
 variable {R : Type u} [CommRing R] {M : ModuleCat.{v} R}
 
@@ -207,22 +211,22 @@ variable {R : Type u} [CommRing R] {M : ModuleCat.{v} R}
 lemma moduleCat_length_eq_add_length_cokernel (X Y : Subobject M) (h : X ≤ Y) :
     Module.length R (Y : ModuleCat.{v} R) =
       Module.length R (X : ModuleCat.{v} R) +
-        Module.length R (cokernel (C := ModuleCat.{v} R) (ofLE X Y h)) :=
+        Module.length R (cokernel (C := ModuleCat.{v} R) (CategoryTheory.Subobject.ofLE X Y h)) :=
   ShortComplex.moduleCat_length_eq_add_of_shortExact
-    (ShortComplex.mk (ofLE X Y h) (cokernel.π _) (cokernel.condition _))
+    (ShortComplex.mk (CategoryTheory.Subobject.ofLE X Y h) (cokernel.π _) (cokernel.condition _))
     { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _) }
 
 /-- The bottom subobject of a module has length zero. -/
 lemma moduleCat_length_eq_zero_of_eq_bot (X : Subobject M) (h : X = ⊥) :
     Module.length R (X : ModuleCat.{v} R) = 0 := by
   rw [ModuleCat.length_eq_zero_iff_isZero]
-  exact IsZero.of_iso (isZero_zero _) (isoOfEq _ _ h ≪≫ botCoeIsoZero)
+  exact IsZero.of_iso (isZero_zero _) (CategoryTheory.Subobject.isoOfEq _ _ h ≪≫ CategoryTheory.Subobject.botCoeIsoZero)
 
 /-- The top subobject of a module `M` has the same length as `M`. -/
 lemma moduleCat_length_eq_of_eq_top (X : Subobject M) (h : X = ⊤) :
     Module.length R (X : ModuleCat.{v} R) = Module.length R M :=
   CategoryTheory.Iso.moduleCat_length_eq
-    (isoOfEq _ _ (h.trans (top_eq_id M)) ≪≫ underlyingIso (𝟙 M))
+    (CategoryTheory.Subobject.isoOfEq _ _ (h.trans (CategoryTheory.Subobject.top_eq_id M)) ≪≫ CategoryTheory.Subobject.underlyingIso (𝟙 M))
 
 variable (F : ℤ → Subobject M) (hF : Antitone F)
 include hF
@@ -231,7 +235,7 @@ include hF
 lemma moduleCat_length_eq_sum_cokernel (a : ℤ) (k : ℕ) :
     Module.length R (F a : ModuleCat.{v} R) =
       (∑ i ∈ Finset.range k, Module.length R
-        (cokernel (C := ModuleCat.{v} R) (ofLE (F (a + i + 1)) (F (a + i)) (hF (by omega))))) +
+        (cokernel (C := ModuleCat.{v} R) (CategoryTheory.Subobject.ofLE (F (a + i + 1)) (F (a + i)) (hF (by omega))))) +
         Module.length R (F (a + k) : ModuleCat.{v} R) := by
   induction k with
   | zero =>
@@ -251,13 +255,13 @@ lemma moduleCat_length_eq_sum_of_filtration (a b : ℤ) (hab : a ≤ b) (ha : F 
     (hb : F b = ⊥) (s : Finset ℤ) (hs : ∀ p, a ≤ p → p < b → p ∈ s) :
     Module.length R M =
       ∑ p ∈ s, Module.length R
-        (cokernel (C := ModuleCat.{v} R) (ofLE (F (p + 1)) (F p) (hF (by omega)))) := by
+        (cokernel (C := ModuleCat.{v} R) (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega)))) := by
   classical
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, b = a + k := ⟨(b - a).toNat, by omega⟩
   rw [← moduleCat_length_eq_of_eq_top (F a) ha, moduleCat_length_eq_sum_cokernel F hF a k,
     moduleCat_length_eq_zero_of_eq_bot _ hb, add_zero]
   let g : ℤ → ℕ∞ := fun p =>
-    Module.length R (cokernel (C := ModuleCat.{v} R) (ofLE (F (p + 1)) (F p) (hF (by omega))))
+    Module.length R (cokernel (C := ModuleCat.{v} R) (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))))
   change ∑ i ∈ Finset.range k, g (a + i) = ∑ p ∈ s, g p
   rw [← Finset.sum_image (s := Finset.range k) (g := fun i : ℕ => a + (i : ℤ)) (f := g)
     (fun i _ j _ hij => by simpa using hij)]
@@ -272,20 +276,21 @@ lemma moduleCat_length_eq_sum_of_filtration (a b : ℤ) (hab : a ≤ b) (ha : F 
     rcases hout with hlt | hge
     · have h1 : F (p + 1) = ⊤ := top_le_iff.1 (ha ▸ hF (by omega))
       have h2 : F p = ⊤ := top_le_iff.1 (ha ▸ hF (by omega))
-      have : IsIso (ofLE (F (p + 1)) (F p) (hF (by omega))) := by
+      have : IsIso (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))) := by
         have e : F (p + 1) = F p := h1.trans h2.symm
-        refine ⟨ofLE _ _ e.ge, ?_, ?_⟩ <;> simp [ofLE_comp_ofLE, ofLE_refl]
+        refine ⟨CategoryTheory.Subobject.ofLE _ _ e.ge, ?_, ?_⟩ <;> simp [CategoryTheory.Subobject.ofLE_comp_ofLE, CategoryTheory.Subobject.ofLE_refl]
       exact (ModuleCat.length_eq_zero_iff_isZero _).2 (isZero_cokernel_of_epi _)
     · refine le_antisymm ?_ zero_le
       calc g p ≤ Module.length R (F p : ModuleCat.{v} R) :=
             Module.length_le_of_surjective
-              (cokernel.π (C := ModuleCat.{v} R) (ofLE (F (p + 1)) (F p) (hF (by omega)))).hom
+              (cokernel.π (C := ModuleCat.{v} R) (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega)))).hom
               ((ModuleCat.epi_iff_surjective _).1 inferInstance)
         _ = 0 := moduleCat_length_eq_zero_of_eq_bot _ (le_bot_iff.1 (hb ▸ hF hge))
 
 end CategoryTheory.Subobject
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{v} R) c)
@@ -293,14 +298,14 @@ variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
 /-- The homology of a complex of modules is no longer than the term it is computed at. -/
 lemma moduleCat_length_homology_le (i : ι) :
     Module.length R (K.homology i) ≤ Module.length R (K.X i) :=
-  (K.sc i).moduleCat_length_homology_le
+  (CategoryTheory.ShortComplex.moduleCat_length_homology_le (K.sc i))
 
 /-- If the homology of a complex of modules at `i` is as long as `K.X i`, and that length is
 finite, then the differentials into and out of `i` vanish. -/
 lemma moduleCat_d_eq_zero_of_length_homology_eq (i : ι)
     (h : Module.length R (K.homology i) = Module.length R (K.X i))
     (htop : Module.length R (K.X i) ≠ ⊤) (j : ι) : K.d i j = 0 ∧ K.d j i = 0 := by
-  obtain ⟨hf, hg⟩ := (K.sc i).moduleCat_f_eq_zero_and_g_eq_zero_of_length_eq h htop
+  obtain ⟨hf, hg⟩ := (CategoryTheory.ShortComplex.moduleCat_f_eq_zero_and_g_eq_zero_of_length_eq (K.sc i) h htop)
   constructor
   · by_cases hrel : c.Rel i j
     · obtain rfl := c.next_eq' hrel
@@ -314,6 +319,7 @@ lemma moduleCat_d_eq_zero_of_length_homology_eq (i : ι)
 end HomologicalComplex
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {R : Type u} [CommRing R] {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (E : SpectralSequence (ModuleCat.{v} R) c r₀)
@@ -323,14 +329,14 @@ variable {R : Type u} [CommRing R] {κ : Type*} {c : ℤ → ComplexShape κ} {r
 lemma length_page_succ_le (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq : κ) :
     Module.length R ((E.page r' (by omega)).X pq) ≤ Module.length R ((E.page r hr).X pq) := by
   rw [← CategoryTheory.Iso.moduleCat_length_eq (E.iso r r' pq hrr' hr)]
-  exact (E.page r hr).moduleCat_length_homology_le pq
+  exact (HomologicalComplex.moduleCat_length_homology_le (E.page r hr) pq)
 
 /-- **Lengths decrease along the pages.** -/
 lemma length_page_le (pq : κ) (r r' : ℤ) (hrr' : r ≤ r') (hr : r₀ ≤ r) :
     Module.length R ((E.page r' (by omega)).X pq) ≤ Module.length R ((E.page r hr).X pq) := by
   induction r', hrr' using Int.leInduction with
   | base => exact le_rfl
-  | succ r' hr' ih => exact (E.length_page_succ_le r' (r' + 1) rfl (by omega) pq).trans ih
+  | succ r' hr' ih => exact ((SpectralSequence.length_page_succ_le E r' (r' + 1) rfl (by omega) pq)).trans ih
 
 /-- If `E_{r+1}^{pq}` is as long as `E_r^{pq}`, and that length is finite, then the
 differentials of `E_r` into and out of `pq` vanish. -/
@@ -339,27 +345,28 @@ lemma d_eq_zero_of_length_page_succ_eq (r r' : ℤ) (hrr' : r + 1 = r') (hr : r�
     (htop : Module.length R ((E.page r hr).X pq) ≠ ⊤) (pq' : κ) :
     (E.page r hr).d pq pq' = 0 ∧ (E.page r hr).d pq' pq = 0 := by
   rw [← CategoryTheory.Iso.moduleCat_length_eq (E.iso r r' pq hrr' hr)] at h
-  exact (E.page r hr).moduleCat_d_eq_zero_of_length_homology_eq pq h htop pq'
+  exact (HomologicalComplex.moduleCat_d_eq_zero_of_length_homology_eq (E.page r hr) pq h htop pq')
 
 /-- The infinity page is no longer than any page. -/
-lemma length_pageInfinity_le (pq : κ) [E.HasPageInfinityAt pq] (r : ℤ) (hr : r₀ ≤ r) :
-    Module.length R (E.pageInfinity pq) ≤ Module.length R ((E.page r hr).X pq) := by
-  have : E.HasEdgeMonoAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rToMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  have : E.HasEdgeEpiAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rFromMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  rw [CategoryTheory.Iso.moduleCat_length_eq (E.pageInfinityIso pq (max r (E.rMin pq)))]
-  exact E.length_page_le pq r _ (le_max_left _ _) hr
+lemma length_pageInfinity_le (pq : κ) [(HasPageInfinityAt E pq)] (r : ℤ) (hr : r₀ ≤ r) :
+    Module.length R ((pageInfinity (C := ModuleCat R) E pq)) ≤ Module.length R ((E.page r hr).X pq) := by
+  have : (HasEdgeMonoAtFrom E pq (max r ((rMin E pq)))) :=
+    ⟨((rToMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  have : (HasEdgeEpiAtFrom E pq (max r ((rMin E pq)))) :=
+    ⟨((rFromMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  rw [CategoryTheory.Iso.moduleCat_length_eq ((pageInfinityIso E pq (max r ((rMin E pq)))))]
+  exact (SpectralSequence.length_page_le E pq r _ (le_max_left _ _) hr)
 
 /-- Under degeneration at `E_r`, the infinity page is as long as `E_r`. -/
-lemma length_pageInfinity_eq_of_degeneratesAt {r : ℤ} {hr : r₀ ≤ r} (h : E.DegeneratesAt r hr)
+lemma length_pageInfinity_eq_of_degeneratesAt {r : ℤ} {hr : r₀ ≤ r} (h : (DegeneratesAt E r hr))
     (pq : κ) :
-    Module.length R (E.pageInfinity pq) = Module.length R ((E.page r hr).X pq) :=
+    Module.length R ((pageInfinity (C := ModuleCat R) E pq)) = Module.length R ((E.page r hr).X pq) :=
   CategoryTheory.Iso.moduleCat_length_eq (h.pageInfinityIso pq r le_rfl)
 
 end CategoryTheory.SpectralSequence
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {R : Type u} [CommRing R] {r₀ : ℤ}
   {E : CohomologicalSpectralSequence (ModuleCat.{v} R) r₀} {H : ℤ → ModuleCat.{v} R}
@@ -368,8 +375,8 @@ variable {R : Type u} [CommRing R] {r₀ : ℤ}
 abuts to `H` and `s` contains every `p` with `E_∞^{p, n - p} ≠ 0`, then
 `ℓ(H^n) = ∑_{p ∈ s} ℓ(E_∞^{p, n - p})`. -/
 theorem length_abutment_eq_sum_pageInfinity (hE : AbutsTo E H) (n : ℤ) (s : Finset ℤ)
-    (hs : ∀ p ∉ s, IsZero (E.pageInfinity (p, n - p))) :
-    Module.length R (H n) = ∑ p ∈ s, Module.length R (E.pageInfinity (p, n - p)) := by
+    (hs : ∀ p ∉ s, IsZero ((pageInfinity (C := ModuleCat R) E (p, n - p)))) :
+    Module.length R (H n) = ∑ p ∈ s, Module.length R ((pageInfinity (C := ModuleCat R) E (p, n - p))) := by
   classical
   obtain ⟨-, F, hF, hbounds, hgr⟩ := hE
   obtain ⟨a, b, hab, ha, hb⟩ := hbounds n
@@ -380,7 +387,7 @@ theorem length_abutment_eq_sum_pageInfinity (hE : AbutsTo E H) (n : ℤ) (s : Fi
         (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega)))) := by
     rintro m rfl p
     rfl
-  have hgr' : ∀ p : ℤ, Module.length R (E.pageInfinity (p, n - p)) =
+  have hgr' : ∀ p : ℤ, Module.length R ((pageInfinity (C := ModuleCat R) E (p, n - p))) =
       Module.length R (cokernel (C := ModuleCat.{v} R)
         (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega)))) := fun p =>
     (CategoryTheory.Iso.moduleCat_length_eq (hgr p (n - p)).some).trans (key _ (by omega) p)
@@ -397,10 +404,10 @@ theorem length_abutment_le_sum (hE : AbutsTo E H) (n r : ℤ) (hr : r₀ ≤ r) 
     (hs : ∀ p ∉ s, IsZero ((E.page r hr).X (p, n - p))) :
     Module.length R (H n) ≤ ∑ p ∈ s, Module.length R ((E.page r hr).X (p, n - p)) := by
   have := hE.1
-  have hs' : ∀ p ∉ s, IsZero (E.pageInfinity (p, n - p)) := fun p hp =>
-    ModuleCat.isZero_of_length_le (E.length_pageInfinity_le _ r hr) (hs p hp)
+  have hs' : ∀ p ∉ s, IsZero ((pageInfinity (C := ModuleCat R) E (p, n - p))) := fun p hp =>
+    ModuleCat.isZero_of_length_le ((SpectralSequence.length_pageInfinity_le E _ r hr)) (hs p hp)
   rw [length_abutment_eq_sum_pageInfinity hE n s hs']
-  exact Finset.sum_le_sum fun p _ => E.length_pageInfinity_le _ r hr
+  exact Finset.sum_le_sum fun p _ => (SpectralSequence.length_pageInfinity_le E _ r hr)
 
 /-- **The numerical criterion for degeneration.** Let `E` be a spectral sequence of modules
 abutting to `H`, and let `r` be a page all of whose terms have finite length; for each total
@@ -409,15 +416,15 @@ degenerates at `E_r` if and only if `ℓ(H^n) = ∑_{p ∈ s n} ℓ(E_r^{p, n - 
 theorem degeneratesAt_iff_length_eq (hE : AbutsTo E H) (r : ℤ) (hr : r₀ ≤ r)
     (s : ℤ → Finset ℤ) (hs : ∀ n p, p ∉ s n → IsZero ((E.page r hr).X (p, n - p)))
     (hfin : ∀ pq, Module.length R ((E.page r hr).X pq) ≠ ⊤) :
-    E.DegeneratesAt r hr ↔
+    (DegeneratesAt E r hr) ↔
       ∀ n, Module.length R (H n) = ∑ p ∈ s n, Module.length R ((E.page r hr).X (p, n - p)) := by
   have hinf := hE.1
-  have hzeroInf : ∀ n p, p ∉ s n → IsZero (E.pageInfinity (p, n - p)) := fun n p hp =>
-    ModuleCat.isZero_of_length_le (E.length_pageInfinity_le _ r hr) (hs n p hp)
+  have hzeroInf : ∀ n p, p ∉ s n → IsZero ((pageInfinity (C := ModuleCat R) E (p, n - p))) := fun n p hp =>
+    ModuleCat.isZero_of_length_le ((SpectralSequence.length_pageInfinity_le E _ r hr)) (hs n p hp)
   constructor
   · intro h n
     rw [length_abutment_eq_sum_pageInfinity hE n (s n) (hzeroInf n)]
-    exact Finset.sum_congr rfl fun p _ => E.length_pageInfinity_eq_of_degeneratesAt h _
+    exact Finset.sum_congr rfl fun p _ => (SpectralSequence.length_pageInfinity_eq_of_degeneratesAt E h _)
   · intro heq r' hr' pq pq'
     obtain ⟨p, q⟩ := pq
     obtain ⟨n, rfl⟩ : ∃ n, q = n - p := ⟨p + q, by omega⟩
@@ -425,24 +432,25 @@ theorem degeneratesAt_iff_length_eq (hE : AbutsTo E H) (r : ℤ) (hr : r₀ ≤ 
     · -- the squeeze `∑ ℓ(E_∞) ≤ ∑ ℓ(E_{r'+1}) ≤ ∑ ℓ(E_{r'}) ≤ ∑ ℓ(E_r) = ℓ(H^n) = ∑ ℓ(E_∞)`
       have h2 : ∑ p ∈ s n, Module.length R ((E.page r' (by omega)).X (p, n - p)) ≤
           ∑ p ∈ s n, Module.length R ((E.page r hr).X (p, n - p)) :=
-        Finset.sum_le_sum fun p _ => E.length_page_le _ r r' hr' hr
+        Finset.sum_le_sum fun p _ => (SpectralSequence.length_page_le E _ r r' hr' hr)
       have h3 : ∑ p ∈ s n, Module.length R ((E.page r hr).X (p, n - p)) ≤
           ∑ p ∈ s n, Module.length R ((E.page (r' + 1) (by omega)).X (p, n - p)) := by
         rw [← heq n, length_abutment_eq_sum_pageInfinity hE n (s n) (hzeroInf n)]
-        exact Finset.sum_le_sum fun p _ => E.length_pageInfinity_le _ (r' + 1) (by omega)
+        exact Finset.sum_le_sum fun p _ => (SpectralSequence.length_pageInfinity_le E _ (r' + 1) (by omega))
       have htop : ∑ p ∈ s n, Module.length R ((E.page r' (by omega)).X (p, n - p)) ≠ ⊤ :=
         ne_top_of_le_ne_top (WithTop.sum_ne_top.2 fun p _ => hfin _) h2
       have hterm := ENat.eq_of_sum_le_sum_of_le (s n) _ _
-        (fun p _ => E.length_page_succ_le r' (r' + 1) rfl (by omega) (p, n - p))
+        (fun p _ => (SpectralSequence.length_page_succ_le E r' (r' + 1) rfl (by omega) (p, n - p)))
         (h2.trans h3) htop p hp
-      refine (E.d_eq_zero_of_length_page_succ_eq r' (r' + 1) rfl (by omega) _ hterm ?_ pq').1
-      exact ne_top_of_le_ne_top (hfin _) (E.length_page_le _ r r' hr' hr)
-    · exact (ModuleCat.isZero_of_length_le (E.length_page_le _ r r' hr' hr) (hs n p hp)).eq_of_src
+      refine ((SpectralSequence.d_eq_zero_of_length_page_succ_eq E r' (r' + 1) rfl (by omega) _ hterm) ?_ pq').1
+      exact ne_top_of_le_ne_top (hfin _) ((SpectralSequence.length_page_le E _ r r' hr' hr))
+    · exact (ModuleCat.isZero_of_length_le ((SpectralSequence.length_page_le E _ r r' hr' hr)) (hs n p hp)).eq_of_src
         _ _
 
 end CategoryTheory.SpectralSequence
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {R : Type u} [CommRing R] {r₀ : ℤ}
   {E : CohomologicalSpectralSequence (ModuleCat.{v} R) r₀} {H : ℤ → ModuleCat.{v} R}
@@ -462,7 +470,7 @@ theorem degeneratesAt_and_length_eq_of_sum_le (hE : AbutsTo E H) (r : ℤ) (hr :
     (b : ℤ → ℤ → ℕ∞) (hb : ∀ p q, Module.length R ((E.page r hr).X (p, q)) ≤ b p q)
     (hsum : ∀ n, ∑ p ∈ s n, b p (n - p) ≤ Module.length R (H n))
     (htop : ∀ n, Module.length R (H n) ≠ ⊤) :
-    E.DegeneratesAt r hr ∧
+    (DegeneratesAt E r hr) ∧
       ∀ n, ∀ p ∈ s n, Module.length R ((E.page r hr).X (p, n - p)) = b p (n - p) := by
   have hle : ∀ n, Module.length R (H n) ≤
       ∑ p ∈ s n, Module.length R ((E.page r hr).X (p, n - p)) := fun n =>
@@ -485,3 +493,4 @@ theorem degeneratesAt_and_length_eq_of_sum_le (hE : AbutsTo E H) (r : ℤ) (hr :
   exact le_antisymm (hle n) ((Finset.sum_le_sum fun p _ => hb p (n - p)).trans (hsum n))
 
 end CategoryTheory.SpectralSequence
+end Stacks

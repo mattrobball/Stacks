@@ -169,7 +169,7 @@ that every `s ∈ S` is a nonzerodivisor on `M`. Then `M` and its localization `
 weakly associated primes: `WeakAss(M) = WeakAss(S⁻¹M)`, where `WeakAss(N)` is the set of primes of
 `R` minimal over the annihilator of an element of `N`. -/
 @[stacks 05CA]
-public theorem Module.weaklyAssociatedPrimes_eq_of_isSMulRegular_of_isLocalizedModule
+public theorem _root_.Stacks.Module.weaklyAssociatedPrimes_eq_of_isSMulRegular_of_isLocalizedModule
     {R : Type*} [CommSemiring R] {M M' : Type*}
     [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
     (S : Submonoid R) (f : M →ₗ[R] M') [IsLocalizedModule S f]

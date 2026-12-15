@@ -68,11 +68,11 @@ end Stacks.SheafOfModules.Strict
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-open AlgebraicGeometry Stacks.Sheaves.RingedToposModules
+open _root_.AlgebraicGeometry Stacks.Sheaves.RingedToposModules
 
 universe v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

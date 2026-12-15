@@ -35,7 +35,7 @@ K-injective complex of modules to a quasi-isomorphism.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -124,7 +124,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_additive
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 end Pushforward
 

@@ -62,9 +62,10 @@ restriction of scalars along that isomorphism, which carries quasi-coherence by
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -104,9 +105,9 @@ of `𝒪_{X/S}` to that scheme, is quasi-coherent.**  This is the change of scal
 direction. -/
 theorem isQuasicoherentOnSite_ofAmbient (A : Thickening S)
     (N : SheafOfModules.{u} A.thickening.target.scheme.ringCatSheaf)
-    (hN : N.IsQuasicoherentOnSite) :
-    ((SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso A).hom).obj
-      N).IsQuasicoherentOnSite :=
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso A).hom).obj
+      N)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictScalars_of_isIso _ N hN
 
 end Thickening
@@ -118,14 +119,14 @@ modules it produces is
 `Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf`. -/
 theorem isQuasicoherentOnSite_moduleRestrictionSheaf
     {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsLocallyQuasiCoherent M)
-    (A : Thickening S) : (Thickening.moduleRestrictionSheaf M A).IsQuasicoherentOnSite :=
+    (A : Thickening S) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Thickening.moduleRestrictionSheaf M A)) :=
   (hM A).choose_spec
 
 /-- **The restriction of a locally quasi-coherent sheaf of `𝒪_{X/S}`-modules to the ambient scheme
 of an object is a quasi-coherent module over the structure sheaf of that scheme.** -/
 theorem isQuasicoherentOnSite_ambientModuleRestriction
     {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsLocallyQuasiCoherent M)
-    (A : Thickening S) : (Thickening.ambientModuleRestriction M A).IsQuasicoherentOnSite :=
+    (A : Thickening S) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Thickening.ambientModuleRestriction M A)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictScalars_of_isIso _ _
     (isQuasicoherentOnSite_moduleRestrictionSheaf hM A)
 
@@ -143,10 +144,11 @@ module documentation. -/
 theorem hasGlobalPresentation_ambientModuleRestriction
     {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsLocallyQuasiCoherent M)
     (A : Thickening S) [IsAffine A.thickening.target.scheme] :
-    (Thickening.ambientModuleRestriction M A).HasGlobalPresentation :=
+    (Stacks.SheafOfModules.HasGlobalPresentation (Thickening.ambientModuleRestriction M A)) :=
   Stacks.AlgebraicGeometry.AffinePresentation.hasGlobalPresentation_of_isQuasicoherentOnSite
     _ _ (isQuasicoherentOnSite_ambientModuleRestriction hM A)
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

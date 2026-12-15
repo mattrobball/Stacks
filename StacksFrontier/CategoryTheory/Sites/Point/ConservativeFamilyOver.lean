@@ -47,45 +47,47 @@ condition on the family.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u t
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{w} C]
-  [HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C} [CategoryTheory.LocallySmall.{w} C]
+  [CategoryTheory.HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
 
 /-- Let `{p_i}` be a conservative family of points of a site `(C, J)`, with fibre functors
 `u_i`. A sieve `S` on `X` such that, for every `i`, every element of `u_i(X)` is the image of an
 element of `u_i(Y)` along some arrow `Y ⟶ X` of `S`, is a covering sieve. -/
-theorem _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.mem_of_forall_exists
-    {ι : Type t} {p : ι → Point.{w} J}
-    (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) {X : C} (S : Sieve X)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.mem_of_forall_exists
+    {ι : Type t} {p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J}
+    (hp : (CategoryTheory.ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) {X : C} (S : CategoryTheory.Sieve X)
     (hS : ∀ (i : ι) (x : (p i).fiber.obj X), ∃ (Y : C) (g : Y ⟶ X) (_ : S g)
       (y : (p i).fiber.obj Y), (p i).fiber.map g y = x) :
     S ∈ J X := by
-  have : Presheaf.IsLocallySurjective J (Sieve.shrinkFunctor.{w} S).ι := by
+  have : CategoryTheory.Presheaf.IsLocallySurjective J (CategoryTheory.Sieve.shrinkFunctor.{w} S).ι := by
     refine hp.jointly_reflect_isLocallySurjective _ (fun Φ ξ ↦ ?_)
     obtain ⟨_, ⟨i⟩⟩ := Φ
     obtain ⟨x, rfl⟩ :=
       ((p i).shrinkYonedaCompPresheafFiberIso.app X).toEquiv.symm.surjective ξ
     obtain ⟨Y, g, hg, y, rfl⟩ := hS i x
-    let s : (Sieve.shrinkFunctor.{w} S).toFunctor.obj (op Y) :=
-      ⟨shrinkYonedaObjObjEquiv.symm g, by simpa using hg⟩
-    refine ⟨(p i).toPresheafFiber Y y (Sieve.shrinkFunctor.{w} S).toFunctor s, ?_⟩
-    have h₂ := Point.toPresheafFiber_w_apply (p i) g y (shrinkYoneda.{w}.obj X)
-      (shrinkYonedaObjObjEquiv.symm (𝟙 X))
-    rw [shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm, Quiver.Hom.unop_op,
-      Category.comp_id] at h₂
-    exact (Point.toPresheafFiber_naturality_apply (p i) (Sieve.shrinkFunctor.{w} S).ι Y y s).trans
-      (h₂.trans (Point.shrinkYonedaCompPresheafFiberIso_inv_app_toPresheafFiber (p i) _).symm)
+    let s : (CategoryTheory.Sieve.shrinkFunctor.{w} S).toFunctor.obj (op Y) :=
+      ⟨CategoryTheory.shrinkYonedaObjObjEquiv.symm g, by simpa using hg⟩
+    refine ⟨(p i).toPresheafFiber Y y (CategoryTheory.Sieve.shrinkFunctor.{w} S).toFunctor s, ?_⟩
+    have h₂ := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply (p i) g y (CategoryTheory.shrinkYoneda.{w}.obj X)
+      (CategoryTheory.shrinkYonedaObjObjEquiv.symm (𝟙 X))
+    rw [CategoryTheory.shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm, Quiver.Hom.unop_op,
+      CategoryTheory.Category.comp_id] at h₂
+    exact (CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_naturality_apply (p i) (CategoryTheory.Sieve.shrinkFunctor.{w} S).ι Y y s).trans
+      (h₂.trans (CategoryTheory.GrothendieckTopology.Point.shrinkYonedaCompPresheafFiberIso_inv_app_toPresheafFiber (p i) _).symm)
   refine J.superset_covering ?_
-    (Presheaf.imageSieve_mem J (Sieve.shrinkFunctor.{w} S).ι
-      (shrinkYonedaObjObjEquiv.symm (𝟙 X)))
+    (CategoryTheory.Presheaf.imageSieve_mem J (CategoryTheory.Sieve.shrinkFunctor.{w} S).ι
+      (CategoryTheory.shrinkYonedaObjObjEquiv.symm (𝟙 X)))
   rintro Y g ⟨⟨t, ht⟩, h⟩
   dsimp at h
-  rw [shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm] at h
+  rw [CategoryTheory.shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm] at h
   subst h
   simpa using ht
 
@@ -94,29 +96,30 @@ with fibre functors `u_i`, and let `X` be an object of `C`. Then the points
 `q_{i,x} = (p i).over x` of the localized site `C/X` of Stacks 04H2, for `i ∈ I` and
 `x ∈ u_i(X)`, form a conservative family of points of `C/X`. -/
 @[stacks 04H6]
-theorem _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_over
-    {ι : Type t} {p : ι → Point.{w} J}
-    (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) (X : C)
-    [HasSheafify (J.over X) (Type w)] :
-    (ObjectProperty.ofObj (fun ix : Σ i, (p i).fiber.obj X ↦
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_over
+    {ι : Type t} {p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J}
+    (hp : (CategoryTheory.ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) (X : C)
+    [CategoryTheory.HasSheafify (J.over X) (Type w)] :
+    (CategoryTheory.ObjectProperty.ofObj (fun ix : Σ i, (p i).fiber.obj X ↦
       (p ix.1).over ix.2)).IsConservativeFamilyOfPoints := by
-  refine ObjectProperty.IsConservativeFamilyOfPoints.mk' (fun Y S hS ↦ ?_)
-  obtain ⟨Y, f, rfl⟩ := Over.mk_surjective Y
-  obtain ⟨S, rfl⟩ := (Sieve.overEquiv _).symm.surjective S
-  rw [mem_over_iff, OrderIso.apply_symm_apply]
-  refine hp.mem_of_forall_exists S (fun i y ↦ ?_)
+  refine CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.mk' (fun Y S hS ↦ ?_)
+  obtain ⟨Y, f, rfl⟩ := CategoryTheory.Over.mk_surjective Y
+  obtain ⟨S, rfl⟩ := (CategoryTheory.Sieve.overEquiv _).symm.surjective S
+  rw [CategoryTheory.GrothendieckTopology.mem_over_iff, OrderIso.apply_symm_apply]
+  refine (ObjectProperty.IsConservativeFamilyOfPoints.mem_of_forall_exists hp S (fun i y ↦ ?_))
   obtain ⟨T, a, ha, ⟨z, hz₁⟩, hz₂⟩ :=
-    hS ⟨_, ObjectProperty.ofObj_apply _ ⟨i, (p i).fiber.map f y⟩⟩
-      ⟨by exact y, by rw [FunctorToTypes.mem_fromOverSubfunctor_iff]; rfl⟩
-  exact ⟨T.left, a.left, (Sieve.overEquiv_symm_iff _ _).1 ha, z, congrArg Subtype.val hz₂⟩
+    hS ⟨_, CategoryTheory.ObjectProperty.ofObj_apply _ ⟨i, (p i).fiber.map f y⟩⟩
+      ⟨by exact y, by rw [CategoryTheory.FunctorToTypes.mem_fromOverSubfunctor_iff]; rfl⟩
+  exact ⟨T.left, a.left, (CategoryTheory.Sieve.overEquiv_symm_iff _ _).1 ha, z, congrArg Subtype.val hz₂⟩
 
 /-- **Stacks 04H6**, the "in particular": if a site `(C, J)` has enough points, i.e. a
 conservative family of points (Stacks 00YK (2)), then so does every localization `C/X`. -/
 @[stacks 04H6 "in particular"]
 theorem HasConservativeFamily.over (h : HasConservativeFamily.{w} J) (X : C)
-    [HasSheafify (J.over X) (Type w)] : HasConservativeFamily.{w} (J.over X) := by
+    [CategoryTheory.HasSheafify (J.over X) (Type w)] : HasConservativeFamily.{w} (J.over X) := by
   obtain ⟨P, hP⟩ := h
   have hP' := (isConservativeFamilyOfPoints_ofObj_subtypeVal_iff P).2 hP
-  exact (hP'.ofObj_over X).hasConservativeFamily
+  exact (ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily ((ObjectProperty.IsConservativeFamilyOfPoints.ofObj_over hP' X)))
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

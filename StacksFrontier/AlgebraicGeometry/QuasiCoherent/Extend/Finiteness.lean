@@ -33,25 +33,27 @@ to the zero module and the zero morphism.
 * [Stacks Project, Tag 0G41](https://stacks.math.columbia.edu/tag/0G41)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-coherent module of finite type on a quasi-compact open of a quasi-compact and
 quasi-separated scheme extends to a quasi-coherent module of finite type on the whole scheme. -/
 @[stacks 0G41 "part (1)", ega "I 9.4.8", ega "I 9.4.5"]
-lemma exists_extension_of_isQuasicoherent_isFiniteType {X : Scheme.{u}} [CompactSpace X]
+lemma exists_extension_of_isQuasicoherent_isFiniteType {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact U.carrier)
     (G : U.toScheme.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
     ∃ (G' : X.Modules) (_ : G'.IsQuasicoherent) (_ : G'.IsFiniteType),
       Nonempty (G'.restrict U.ι ≅ G) := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
-  have : QuasiCompact U.ι := inferInstance
+  have : AlgebraicGeometry.QuasiCompact U.ι := inferInstance
   obtain ⟨F, hF, ⟨e⟩⟩ := exists_quasicoherent_restrict_iso U.ι G
   have : F.IsQuasicoherent := hF
   let G₀ : Subobject (F.restrict U.ι) := Subobject.mk e.inv
@@ -67,13 +69,13 @@ lemma exists_extension_of_isQuasicoherent_isFiniteType {X : Scheme.{u}} [Compact
 /-- A finitely presented module on a quasi-compact open of a quasi-compact and quasi-separated
 scheme extends to a finitely presented module on the whole scheme. -/
 @[stacks 0G41 "part (2)", ega "I 9.4.8" "special case"]
-lemma exists_extension_of_isFinitePresentation {X : Scheme.{u}} [CompactSpace X]
+lemma exists_extension_of_isFinitePresentation {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact U.carrier)
     (G : U.toScheme.Modules) [G.IsFinitePresentation] :
     ∃ (G' : X.Modules) (_ : G'.IsFinitePresentation), Nonempty (G'.restrict U.ι ≅ G) := by
   have : (0 : X.Modules).IsFinitePresentation := isFinitePresentation_zero X
   have : (0 : X.Modules).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isFinitePresentation (0 : X.Modules)
+    isQuasicoherent_of_isFinitePresentation (0 : X.Modules)
   obtain ⟨G', hG', _, e, _⟩ :=
     exists_finitePresentation_extension_of_hom (F := (0 : X.Modules)) U hU G 0
   exact ⟨G', hG', ⟨e⟩⟩
@@ -81,3 +83,4 @@ lemma exists_extension_of_isFinitePresentation {X : Scheme.{u}} [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

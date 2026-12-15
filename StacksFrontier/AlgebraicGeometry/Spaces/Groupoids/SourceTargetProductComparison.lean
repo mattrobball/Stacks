@@ -46,15 +46,17 @@ properties the division consumes across the comparison.
 * [Stacks Project, Tag 04S4](https://stacks.math.columbia.edu/tag/04S4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hB : IsTerminal B.obj)
 
@@ -124,7 +126,7 @@ private theorem prodLift_of_sourceTarget_of_respectsIso
 include hB in
 /-- **A property étale local on the source and the target transfers from the pre-relation at the
 fibre product of the object space to the pre-relation at the binary product.** -/
-theorem holdsOnEveryEtaleChart_prodLift_of_sourceTarget {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_prodLift_of_sourceTarget {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (h : Space.HoldsOnEveryEtaleChart C S hS P (sourceTarget G).hom) :
     Space.HoldsOnEveryEtaleChart C S hS P (prod.lift G.target.hom G.source.hom) := by
   let : MorphismProperty.RespectsIso
@@ -175,3 +177,4 @@ theorem isSeparated_prodLift_of_sourceTarget
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -48,9 +48,10 @@ with `PGL(V)` as its last factor is not proper, `PGL(V)` not being closed in `ù
 * [Stacks Project, Tag 0B2T](https://stacks.math.columbia.edu/tag/0B2T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -130,3 +131,4 @@ public theorem isClosed_image_transitionVarietyToPar [Nontrivial (ParameterModul
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

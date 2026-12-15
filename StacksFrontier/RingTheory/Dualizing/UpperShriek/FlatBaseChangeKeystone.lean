@@ -45,9 +45,10 @@ another route, as `Dualizing.kFlatAlgebraActionEq` in
 * [Stacks Project, Tag 06Y4](https://stacks.math.columbia.edu/tag/06Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -113,3 +114,4 @@ theorem kFlatAlgebraActionEq_of_tensorComparisonCompatibility_kFlat
 end Dualizing
 
 end
+end Stacks

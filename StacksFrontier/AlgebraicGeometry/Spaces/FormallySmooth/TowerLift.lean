@@ -25,15 +25,17 @@ is intended for, with `a` an étale atlas of an algebraic space.
 * [Stacks Project, Tag 04GC](https://stacks.math.columbia.edu/tag/04GC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A formally étale transformation lifts a compatible family of sections along a tower of
 square-zero thickenings of affines.** Given a compatible family `x n` of sections of `G` over
@@ -46,7 +48,7 @@ determined by `z₀`. -/
 theorem exists_compatible_lifts_of_formallyEtale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) (ha : FormallyEtale a)
     (T : ℕ → BigFppfOver B S hS) (i : ∀ n, T n ⟶ T (n + 1))
-    (hAff : ∀ n, IsAffine ((BigFppfOver.toScheme B S hS).obj (T n)))
+    (hAff : ∀ n, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T n)))
     (hSq : ∀ n, IsSquareZeroClosedImmersion B S hS (i n))
     (x : ∀ n, G.obj (op (T n)))
     (hx : ∀ n, G.map (i n).op (x (n + 1)) = x n)
@@ -71,3 +73,4 @@ theorem exists_compatible_lifts_of_formallyEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,9 +48,10 @@ restricted structure sheaf, and that `La^*` is fully faithful.
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -98,7 +99,7 @@ def pullbackToSheafIso [IsIso A.totalRingedHom.fSharpInverseImage] :
     ⟨fun {_ _ f g} => ((Augmentation.totalInverseImageAb S D K a).congr_map
       ((SheafOfModules.toSheaf _).map_add (f := f) (g := g))).trans
         ((Augmentation.totalInverseImageAb S D K a).map_add)⟩
-    (RingedToposHom.pullbackUnderlyingIsoOfIsIso A.totalRingedHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso A.totalRingedHom)
 
 /-- **`a^*` of a K-injective complex computes `Ra_*`, for any ringed augmentation with invertible
 structure map**, granted the two abelian facts: the underlying abelian complex of a K-injective
@@ -114,7 +115,7 @@ theorem pullbackComputesDerivedPushforward_of_isIso [IsIso A.totalRingedHom.fSha
       IsIso ((Augmentation.derivedTotalPushforwardUnit S D K a).app
         (((Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj M))) :
-    RingedToposHom.PullbackComputesDerivedPushforward.{u} A.totalRingedHom := by
+    AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward.{u} A.totalRingedHom := by
   intro I hI
   let UT := SheafOfModules.toSheaf.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (S.totalRingedTopos A.O).O)
@@ -166,8 +167,8 @@ variable {C : Type u} [SmallCategory C] [HasEqualizers C] [HasPullbacks C] {P : 
 /-- **Stacks 0DA0 for any ringed augmentation of a hypercovering with invertible structure
 map**: `E ⟶ Ra_*La^*E` is an isomorphism for every `E` in `D(O_C)`. -/
 theorem isIso_derivedPullbackPushforwardUnit_of_hypercovering :
-    IsIso (RingedToposHom.derivedPullbackPushforwardUnit B.totalRingedHom) :=
-  RingedToposHom.isIso_derivedPullbackPushforwardUnit B.totalRingedHom
+    IsIso (AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit B.totalRingedHom) :=
+  AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackPushforwardUnit B.totalRingedHom
     (isIso_pullbackAdjPushforwardModules_unit H B)
     (pullbackComputesDerivedPushforward_of_isIso B
       (isIso_derivedTotalPushforwardUnit_app_underlying_of_isKInjective P.toGrothendieck
@@ -177,9 +178,9 @@ theorem isIso_derivedPullbackPushforwardUnit_of_hypercovering :
 /-- **`La^*` is fully faithful** on `D(O_C)`, for a ringed augmentation of a hypercovering with
 invertible structure map: its unit is invertible (Stacks 0DA0). -/
 def derivedPullbackFullyFaithfulOfHypercovering :
-    (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp B.totalRingedHom).functor.FullyFaithful :=
+    (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp B.totalRingedHom).functor.FullyFaithful :=
   have := isIso_derivedPullbackPushforwardUnit_of_hypercovering H B
-  (RingedToposHom.derivedAdjunctionOfIsIsoFSharp B.totalRingedHom).fullyFaithfulLOfIsIsoUnit
+  (AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp B.totalRingedHom).fullyFaithfulLOfIsIsoUnit
 
 /-- **The counit `La^*Ra_*E ⟶ E` is invertible on `D⁺_𝒜(O)`**, `𝒜` the cartesian `O`-modules,
 for a ringed augmentation of a hypercovering with invertible structure map: the
@@ -187,13 +188,13 @@ essential-surjectivity half of Stacks 0DA2. -/
 theorem isIso_derivedCounit_app_of_hypercovering
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       ((situation P.toGrothendieck H.toSimplicialObject).totalRingedTopos B.O).O)))
-    (hE : RingedToposHom.derivedPlusProperty
+    (hE : AlgebraicGeometry.RingedToposHom.derivedPlusProperty
       (X := (situation P.toGrothendieck H.toSimplicialObject).totalRingedTopos B.O)
       ((situation P.toGrothendieck H.toSimplicialObject).IsModuleFiberTransitionIso B.O) E) :
-    IsIso ((RingedToposHom.derivedAdjunctionOfIsIsoFSharp B.totalRingedHom).counit.app E) :=
+    IsIso ((AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp B.totalRingedHom).counit.app E) :=
   have _hunit := isIso_derivedPullbackPushforwardUnit_of_hypercovering H B
-  RingedToposHom.isIso_derivedCounit_app_of_property B.totalRingedHom _
-    (fun M => inferInstanceAs (IsIso ((RingedToposHom.derivedPullbackPushforwardUnit
+  AlgebraicGeometry.RingedToposHom.isIso_derivedCounit_app_of_property B.totalRingedHom _
+    (fun M => inferInstanceAs (IsIso ((AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit
       B.totalRingedHom).app M)))
     (fun _ hM => essImage_pullbackModules H B hM) E hE
 
@@ -205,7 +206,7 @@ namespace CategoryTheory.SimplicialSemiRepresentable
 
 open CategoryTheory.SimplicialSiteSituation
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- The comparison of Stacks 0D8B: the inverse image of the morphism of topoi of the
@@ -272,7 +273,7 @@ theorem structureAugmentation_OD : (structureAugmentation X K).OD = X.O := rfl
 theorem structureAugmentation_fSharpInverseImage :
     (structureAugmentation X K).totalRingedHom.fSharpInverseImage =
       (structureSheafInverseImageIso X K).hom := by
-  unfold RingedToposHom.fSharpInverseImage
+  unfold AlgebraicGeometry.RingedToposHom.fSharpInverseImage
   exact (Equiv.symm_apply_eq _).2 (Adjunction.homEquiv_unit _ _ _ _).symm
 
 /-- The structure map of `structureAugmentation`, in inverse-image form, is an isomorphism. -/
@@ -283,7 +284,7 @@ instance isIso_structureAugmentation_fSharpInverseImage :
 
 /-- The ringed site `(C, O_C)` with the topology generated by a pretopology. -/
 abbrev pretopologyRingedSite {C : Type u} [SmallCategory C] [HasPullbacks C] (P : Pretopology C)
-    (OC : Sheaf P.toGrothendieck CommRingCat.{u}) : RingedSite.{u, u, u} where
+    (OC : Sheaf P.toGrothendieck CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := C
   J := P.toGrothendieck
   O := OC
@@ -300,3 +301,4 @@ theorem isIso_structureAugmentation_fSharpInverseImage_pretopology {C : Type u}
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

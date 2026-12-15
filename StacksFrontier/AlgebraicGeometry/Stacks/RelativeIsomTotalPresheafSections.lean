@@ -20,17 +20,19 @@ components of `α`: that is, a 2-morphism `x₁ ⟶ x₂` whose image under `f` 
   `Isom^α_{𝒳/𝒴}(x₁, x₂) ⟶ Z` are natural families of vertical morphisms over `α`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
+open _root_.CategoryTheory CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -43,15 +45,16 @@ families
 noncomputable def relativeIsomorphismSectionEquiv (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     {s : Z ⟶ relativeIsomorphismTotalPresheaf B S hS Z hZ f x₁ x₂ α //
-      s ≫ PresheafOfCategories.elementsTotalProj Z
+      s ≫ CategoryTheory.PresheafOfCategories.elementsTotalProj Z
         (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w) = 𝟙 Z} ≃
       RelVertFamily (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p
         (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).toFunctor :=
-  (PresheafOfCategories.elementsTotalSectionEquiv Z _).trans
+  (CategoryTheory.PresheafOfCategories.elementsTotalSectionEquiv Z _).trans
     (relVertHomGlobalSectionEquiv 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

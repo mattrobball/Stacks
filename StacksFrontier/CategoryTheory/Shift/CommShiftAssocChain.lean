@@ -46,9 +46,11 @@ instance search would not match against `CommShift.comp q A` and `CommShift.comp
 explicit arguments they are checked by `isDefEq` instead.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans
 
 /-- **A chain of two whiskerings, with the two reassociations they need written out, is
 compatible with the shifts.**  The chain goes
@@ -62,14 +64,14 @@ associators by `CategoryTheory.NatTrans.CommShift.associator` and
 `CategoryTheory.NatTrans.CommShift.whiskerRight` and `whiskerLeft` — and every junction joins two
 syntactically identical commutation data, which is what the associators are written out for. -/
 theorem commShift_assocChain {C D D' D'' E : Type*} [Category* C] [Category* D] [Category* D']
-    [Category* D''] [Category* E] {M : Type*} [AddMonoid M] [HasShift C M] [HasShift D M]
-    [HasShift D' M] [HasShift D'' M] [HasShift E M]
+    [Category* D''] [Category* E] {M : Type*} [AddMonoid M] [CategoryTheory.HasShift C M] [CategoryTheory.HasShift D M]
+    [CategoryTheory.HasShift D' M] [CategoryTheory.HasShift D'' M] [CategoryTheory.HasShift E M]
     (q : C ⥤ D) [q.CommShift M] (A : D ⥤ D') [A.CommShift M] (h : D' ⥤ E) [h.CommShift M]
     (B : C ⥤ D'') [B.CommShift M] (q' : D'' ⥤ D') [q'.CommShift M] (p : D'' ⥤ E) [p.CommShift M]
     (θ : q ⋙ A ⟶ B ⋙ q') (leg : q' ⋙ h ⟶ p)
-    (hθ : NatTrans.CommShift θ M) (hleg : NatTrans.CommShift leg M) :
-    NatTrans.CommShift ((Functor.associator q A h).inv ≫ Functor.whiskerRight θ h ≫
-      (Functor.associator B q' h).hom ≫ Functor.whiskerLeft B leg) M := by
+    (hθ : CategoryTheory.NatTrans.CommShift θ M) (hleg : CategoryTheory.NatTrans.CommShift leg M) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.Functor.associator q A h).inv ≫ CategoryTheory.Functor.whiskerRight θ h ≫
+      (CategoryTheory.Functor.associator B q' h).hom ≫ CategoryTheory.Functor.whiskerLeft B leg) M := by
   have := hθ
   have := hleg
   infer_instance
@@ -96,20 +98,20 @@ identified.  Taking `ν` and `θ` apart keeps that search *inside this lemma*, w
 a variable, the only instance available is the intended one and `infer_instance` is immediate. -/
 theorem commShift_assocChain₄ {C₀ C₁ D₀ D₁ : Type*} [Category* C₀] [Category* C₁]
     [Category* D₀] [Category* D₁] {M : Type*} [AddMonoid M]
-    [HasShift C₀ M] [HasShift C₁ M] [HasShift D₀ M] [HasShift D₁ M]
+    [CategoryTheory.HasShift C₀ M] [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift D₀ M] [CategoryTheory.HasShift D₁ M]
     (q : C₀ ⥤ D₀) [q.CommShift M] (A : D₀ ⥤ D₁) [A.CommShift M]
     (h₁ h₂ : D₁ ⥤ D₁) [h₁.CommShift M] [h₂.CommShift M]
     (B : C₀ ⥤ C₁) [B.CommShift M] (q' : C₁ ⥤ D₁) [q'.CommShift M]
     (u : C₁ ⥤ C₁) [u.CommShift M] (t : C₀ ⥤ C₀) [t.CommShift M]
     (ν : h₁ ⟶ h₂) (θ : q ⋙ A ⟶ B ⋙ q') (leg : q' ⋙ h₂ ⟶ u ⋙ q')
-    (rho : B ⋙ u ⟶ t ⋙ B) (hν : NatTrans.CommShift ν M)
-    (hθ : NatTrans.CommShift θ M) (hleg : NatTrans.CommShift leg M)
-    (hrho : NatTrans.CommShift rho M) :
-    NatTrans.CommShift ((Functor.associator q A h₁).inv ≫
-      (Functor.whiskerLeft (q ⋙ A) ν ≫ Functor.whiskerRight θ h₂) ≫
-      (Functor.associator B q' h₂).hom ≫ Functor.whiskerLeft B leg ≫
-      (Functor.associator B u q').inv ≫ Functor.whiskerRight rho q' ≫
-      (Functor.associator t B q').hom) M := by
+    (rho : B ⋙ u ⟶ t ⋙ B) (hν : CategoryTheory.NatTrans.CommShift ν M)
+    (hθ : CategoryTheory.NatTrans.CommShift θ M) (hleg : CategoryTheory.NatTrans.CommShift leg M)
+    (hrho : CategoryTheory.NatTrans.CommShift rho M) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.Functor.associator q A h₁).inv ≫
+      (CategoryTheory.Functor.whiskerLeft (q ⋙ A) ν ≫ CategoryTheory.Functor.whiskerRight θ h₂) ≫
+      (CategoryTheory.Functor.associator B q' h₂).hom ≫ CategoryTheory.Functor.whiskerLeft B leg ≫
+      (CategoryTheory.Functor.associator B u q').inv ≫ CategoryTheory.Functor.whiskerRight rho q' ≫
+      (CategoryTheory.Functor.associator t B q').hom) M := by
   have := hν
   have := hθ
   have := hleg
@@ -122,20 +124,20 @@ and the action `ν` on the fixed variable follows it, whiskered by `B ⋙ q'` in
 Everything from `leg` on is unchanged. -/
 theorem commShift_assocChain₄' {C₀ C₁ D₀ D₁ : Type*} [Category* C₀] [Category* C₁]
     [Category* D₀] [Category* D₁] {M : Type*} [AddMonoid M]
-    [HasShift C₀ M] [HasShift C₁ M] [HasShift D₀ M] [HasShift D₁ M]
+    [CategoryTheory.HasShift C₀ M] [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift D₀ M] [CategoryTheory.HasShift D₁ M]
     (q : C₀ ⥤ D₀) [q.CommShift M] (A : D₀ ⥤ D₁) [A.CommShift M]
     (h₁ h₂ : D₁ ⥤ D₁) [h₁.CommShift M] [h₂.CommShift M]
     (B : C₀ ⥤ C₁) [B.CommShift M] (q' : C₁ ⥤ D₁) [q'.CommShift M]
     (u : C₁ ⥤ C₁) [u.CommShift M] (t : C₀ ⥤ C₀) [t.CommShift M]
     (ν : h₁ ⟶ h₂) (θ : q ⋙ A ⟶ B ⋙ q') (leg : q' ⋙ h₂ ⟶ u ⋙ q')
-    (rho : B ⋙ u ⟶ t ⋙ B) (hν : NatTrans.CommShift ν M)
-    (hθ : NatTrans.CommShift θ M) (hleg : NatTrans.CommShift leg M)
-    (hrho : NatTrans.CommShift rho M) :
-    NatTrans.CommShift ((Functor.associator q A h₁).inv ≫
-      (Functor.whiskerRight θ h₁ ≫ Functor.whiskerLeft (B ⋙ q') ν) ≫
-      (Functor.associator B q' h₂).hom ≫ Functor.whiskerLeft B leg ≫
-      (Functor.associator B u q').inv ≫ Functor.whiskerRight rho q' ≫
-      (Functor.associator t B q').hom) M := by
+    (rho : B ⋙ u ⟶ t ⋙ B) (hν : CategoryTheory.NatTrans.CommShift ν M)
+    (hθ : CategoryTheory.NatTrans.CommShift θ M) (hleg : CategoryTheory.NatTrans.CommShift leg M)
+    (hrho : CategoryTheory.NatTrans.CommShift rho M) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.Functor.associator q A h₁).inv ≫
+      (CategoryTheory.Functor.whiskerRight θ h₁ ≫ CategoryTheory.Functor.whiskerLeft (B ⋙ q') ν) ≫
+      (CategoryTheory.Functor.associator B q' h₂).hom ≫ CategoryTheory.Functor.whiskerLeft B leg ≫
+      (CategoryTheory.Functor.associator B u q').inv ≫ CategoryTheory.Functor.whiskerRight rho q' ≫
+      (CategoryTheory.Functor.associator t B q').hom) M := by
   have := hν
   have := hθ
   have := hleg
@@ -145,3 +147,4 @@ theorem commShift_assocChain₄' {C₀ C₁ D₀ D₁ : Type*} [Category* C₀] 
 end CategoryTheory.NatTrans
 
 end
+end Stacks

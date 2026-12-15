@@ -34,15 +34,17 @@ invertible quotients on the étale charts of `X`, which glues (Stacks 03LY).
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section HomOfPoints
 
@@ -318,3 +320,4 @@ theorem sectionsEquivOfPointsEquiv_eq_iff (σ : { σ : X ⟶ P // σ ≫ π = �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

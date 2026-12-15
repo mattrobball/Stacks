@@ -36,17 +36,19 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] CategoryTheory.yoneda
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   {G H : QuasicoherentSheaves.{u, u} B S hS X.obj X.property}
   (χ : (modulePullback B S hS (presentationAtlas P)).obj G.obj ⟶
@@ -104,3 +106,4 @@ theorem existsUnique_presentationAtlasDescendedHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

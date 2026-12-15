@@ -23,20 +23,22 @@ affine. By the third remark after Stacks 0E5X, the relative dualizing complex of
 * [Stacks Project, Tag 0E6Q](https://stacks.math.columbia.edu/tag/0E6Q)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- For `f : X ⟶ Y` of finite presentation with `Y` affine, the object `a(𝒪_Y)`, where `a` is the
 right adjoint of `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` (Stacks 0E55). When `f` is moreover proper
@@ -62,3 +64,4 @@ def affineRelativeDualizingSheaf {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria.ProductDecomposition
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -698,3 +699,4 @@ public theorem henselianPair_of_henselianRing (A : Type u) [CommRing A] (I : Ide
 end
 
 end
+end Stacks

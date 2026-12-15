@@ -42,17 +42,19 @@ locus of an invariant section of a power of an ample sheaf is quasi-affine and s
 * [Stacks Project, Tag 0D40](https://stacks.math.columbia.edu/tag/0D40)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -75,15 +77,15 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     {u a c V D : BigFppfOver B S hS} (π : G ⟶ yoneda.obj u) (w : a ⟶ u) (q : c ⟶ a)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map w)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj a)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [Flat ((BigFppfOver.toScheme B S hS).map q)]
-    [Surjective ((BigFppfOver.toScheme B S hS).map q)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q)]
     (g : yoneda.obj V ⟶ G) (ρ : V ⟶ c)
     (sqg : IsPullback g (yoneda.map ρ) π (yoneda.map (q ≫ w)))
     (π₁ π₂ : D ⟶ V) (sq : IsPullback (yoneda.map π₁) (yoneda.map π₂) g g)
-    (T : ((BigFppfOver.toScheme B S hS).obj V).Opens) [(T : Scheme.{u}).IsQuasiAffine]
+    (T : ((BigFppfOver.toScheme B S hS).obj V).Opens) [(T : AlgebraicGeometry.Scheme.{u}).IsQuasiAffine]
     (hT : (BigFppfOver.toScheme B S hS).map π₁ ⁻¹ᵁ T =
       (BigFppfOver.toScheme B S hS).map π₂ ⁻¹ᵁ T) :
     pointsMap B S hS (yoneda.obj V) g '' (pointsToScheme B S hS V ⁻¹' (T : Set _)) ⊆
@@ -95,7 +97,7 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
       ((BigFppfOver.toScheme B S hS).map (q ≫ w)) := by
     rw [Functor.map_comp]
     infer_instance
-  have hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+  have hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqg.flip
       (presheafIsOpenMap_yoneda_map_of_universallyOpen B S hS (q ≫ w) huo)
@@ -116,19 +118,19 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
     exact hy'
   have _hi := hi
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map i) = Set.range T.ι := by
-    rw [hirange, hsat, Scheme.Opens.range_ι]
+    rw [hirange, hsat, AlgebraicGeometry.Scheme.Opens.range_ι]
   generalize hWdef :
     pointsMap B S hS (yoneda.obj V) g '' (pointsToScheme B S hS V ⁻¹' (T : Set _)) = W
     at hWopen k hsqb ⊢
   -- so `b` is a quasi-affine scheme, and quasi-affine over the affine `c`
-  have hbqa : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj b) :=
-    Scheme.IsQuasiAffine.of_isAffineHom
-      (IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map i) T.ι hrange).hom
-  have hQA : _root_.AlgebraicGeometry.IsQuasiAffineHom
+  have hbqa : AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj b) :=
+    AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map i) T.ι hrange).hom
+  have hQA : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map (i ≫ ρ)) :=
     isQuasiAffineHom_of_isQuasiAffine _ hbqa inferInstance
   have hr : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i ≫ yoneda.map ρ) := by
     rw [← Functor.map_comp]
     exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (i ≫ ρ)).2 hQA
@@ -149,7 +151,7 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
     inferInstance inferInstance inferInstance inferInstance sqF hr
   have _hrep : (Limits.pullback ((openSubspaceOfPoints B S hS G W).ι ≫ π)
       (yoneda.map w)).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hpb.rep
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hpb.rep
   -- the open immersion of the base change to `h_a` into `G`
   have hwoi : IsOpenImmersion B S hS (yoneda.map w) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 inferInstance
@@ -159,7 +161,7 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
       (IsPullback.of_hasPullback ((openSubspaceOfPoints B S hS G W).ι ≫ π)
         (yoneda.map w)).flip hwoi
   have _hcomp : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hj : IsOpenImmersion B S hS
@@ -190,3 +192,4 @@ theorem image_pointsMap_subset_schematicLocus_of_isQuasiAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

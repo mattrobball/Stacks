@@ -83,22 +83,24 @@ isomorphisms, and with it the `inv` field, which is what the reversed pair
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Realize
 
-variable {𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (e : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (β : F ≅ F')
 
 /-- **The comparison isomorphism of two presentations of one category fibred in groupoids takes
@@ -114,16 +116,16 @@ over the presentation of a chart in the conditions of Stacks 0DS9 — see the mo
 documentation. -/
 theorem representingIso_trans_equivalenceOverOfIso :
     representingIso B S hS F F' e
-        (e.trans (PresheafOfCategories.equivalenceOverOfIso β)) = β :=
+        (e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso β)) = β :=
   Iso.ext
     (morphismSpaceEquiv_eq_of_comp_eq B S hS 𝒲 𝒲 F F' e
-      (e.trans (PresheafOfCategories.equivalenceOverOfIso β)) _ β.hom rfl)
+      (e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso β)) _ β.hom rfl)
 
 /-- The comparison isomorphism of the same two presentations read in the other order: it is the
 inverse of `AlgebraicGeometry.Stack.representingIso_trans_equivalenceOverOfIso`, the two being
 the same term by the definition of `AlgebraicGeometry.Stack.representingIso`. -/
 theorem representingIso_trans_equivalenceOverOfIso_symm :
-    (representingIso B S hS F' F (e.trans (PresheafOfCategories.equivalenceOverOfIso β)) e).hom =
+    (representingIso B S hS F' F (e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso β)) e).hom =
       β.inv :=
   congrArg Iso.inv (representingIso_trans_equivalenceOverOfIso B S hS F F' e β)
 
@@ -132,3 +134,4 @@ end Realize
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

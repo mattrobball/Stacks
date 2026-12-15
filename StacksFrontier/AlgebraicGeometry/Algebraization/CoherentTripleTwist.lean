@@ -194,10 +194,10 @@ public noncomputable def CoherentTriple.twistZ {A : Type u} [CommRing A] [IsLoca
       (tensorPowScheme (Stacks.Divisors.puncturedSpectrum A).toScheme L.F n)
     F₀ := tensorModules (closedFibre A f) T.F₀ (tensorPowScheme (closedFibre A f) L.F₀ n)
     coherent_F :=
-      have : _root_.SheafOfModules.IsCoherent T.F := T.coherent_F
+      have : Root.SheafOfModules.IsCoherent T.F := T.coherent_F
       AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible _ T.F _
     coherent_F₀ :=
-      have : _root_.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
+      have : Root.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
       AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible _ T.F₀ _
     torsionFree := isFTorsionFree_tensorModules A f T.F _ T.torsionFree
     alpha :=

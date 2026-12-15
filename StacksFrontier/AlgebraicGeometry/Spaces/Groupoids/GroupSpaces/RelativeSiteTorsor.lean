@@ -98,9 +98,10 @@ of the restriction over that member is carried back by composition.
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u
@@ -116,7 +117,7 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
 representable presheaf of `U`: its sections over a test object `(V, a)` are the sections of
 the underlying presheaf over `V` whose image in the representable presheaf of `U` is `a`. -/
 abbrev sliceSection (F : Over (yoneda.obj U)) : (Over U)ᵒᵖ ⥤ Type u :=
-  OverShriek.fiber (𝟙 (yoneda.obj U)) F.hom
+  CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) F.hom
 
 variable (𝒞 S hS) in
 /-- **The fibre over the tautological section is a sheaf on the localized site.** A compatible
@@ -127,7 +128,7 @@ theorem isSheaf_sliceSection (F : Over (yoneda.obj U))
     (hF : Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) F.left) :
     Presheaf.IsSheaf ((BigFppfOver.topology 𝒞 S hS).over U) (sliceSection F) := by
   rw [isSheaf_iff_isSheaf_of_type]
-  refine OverShriek.isSheaf_fiber _ _ ?_ ?_
+  refine CategoryTheory.OverShriek.isSheaf_fiber _ _ ?_ ?_
   · exact (isSheaf_iff_isSheaf_of_type _ _).1
       (((BigFppfOver.topology 𝒞 S hS).overPullback (Type u) U).obj ⟨F.left, hF⟩).property
   · exact ((isSheaf_iff_isSheaf_of_type _ _).1
@@ -509,7 +510,7 @@ theorem isRelativeSiteTorsor_of_isSheafTorsor {ℬ : (BigFppfOver 𝒞 S hS)ᵒ�
     @IsRelativeSiteTorsor 𝒞 S hS U (sheafPullbackGroup G U b).X F _ act := by
   have hGb : Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS)
       (sheafPullbackGroup G U b).X.left :=
-    Presheaf.isSheaf_pullback _ G.X.hom b hG (isAlgebraicSpace_yoneda 𝒞 S hS U).isSheaf hℬ
+    CategoryTheory.Presheaf.isSheaf_pullback _ G.X.hom b hG (isAlgebraicSpace_yoneda 𝒞 S hS U).isSheaf hℬ
   exact ⟨sliceSheafOfGroups _ hGb, slicePseudoTorsor _ F hGb hT.1 hT.2.1, Iso.refl _,
     Iso.refl _,
     isTorsor_slicePseudoTorsor_of_isLocallySurjective 𝒞 S hS _ F hGb hT.1 hT.2.1 hT.2.2,
@@ -554,3 +555,4 @@ theorem isSheaf_overYonedaObj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

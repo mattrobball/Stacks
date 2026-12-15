@@ -29,15 +29,17 @@ isomorphism of the two fibre products.
 * [Stacks Project, Tag 03FS](https://stacks.math.columbia.edu/tag/03FS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The scheme-point criterion for étaleness of a morphism of algebraic spaces over `S`.** If
 the first projection of `h_V ×_G F` is étale for every morphism `h_V ⟶ G` from a representable
@@ -58,3 +60,4 @@ theorem isEtale_of_forall_pullback_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

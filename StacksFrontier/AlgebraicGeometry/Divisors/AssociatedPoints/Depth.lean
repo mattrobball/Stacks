@@ -34,14 +34,16 @@ sheaves whose stalk maps are all bijective is an isomorphism.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map on sections over an open induced by a map of `𝒪_X`-modules, as a linear map. -/
-private noncomputable def affineSectionsMapLinear {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
+private noncomputable def affineSectionsMapLinear {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
     (U : X.Opens) :
     letI : Module Γ(X, U) Γ(F, U) := (F.val.obj (op U)).isModule
     letI : Module Γ(X, U) Γ(G, U) := (G.val.obj (op U)).isModule
@@ -51,7 +53,7 @@ private noncomputable def affineSectionsMapLinear {X : Scheme.{u}} {F G : X.Modu
   map_smul' := fun r s => map_smul _ r s
 
 /-- The map on stalks induced by a map of `𝒪_X`-modules, as a linear map over the local ring. -/
-public noncomputable def schemeStalkLinearMap {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
+public noncomputable def schemeStalkLinearMap {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
     (x : X) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -87,7 +89,7 @@ public noncomputable def schemeStalkLinearMap {X : Scheme.{u}} {F G : X.Modules}
       ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map f.mapPresheaf)
           (F.presheaf.germ W x hxW t) =
         G.presheaf.germ W x hxW (f.app W t) := by
-    simpa only [TopCat.Presheaf.stalkFunctor_obj, Scheme.Modules.mapPresheaf_app] using
+    simpa only [TopCat.Presheaf.stalkFunctor_obj, AlgebraicGeometry.Scheme.Modules.mapPresheaf_app] using
       TopCat.Presheaf.stalkFunctor_map_germ_apply W x hxW f.mapPresheaf t
   rw [hnat, f.app_smul]
   have hG : G.presheaf.germ W x hxW (rW • f.app W sW) =
@@ -104,25 +106,25 @@ public noncomputable def schemeStalkLinearMap {X : Scheme.{u}} {F G : X.Modules}
 ring at the point. The stalk functor is a functor, so it takes the isomorphism to an isomorphism
 of abelian groups, which is a bijection; `AlgebraicGeometry.schemeStalkLinearMap` supplies the
 linearity. -/
-public noncomputable def schemeStalkLinearEquiv {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
+public noncomputable def schemeStalkLinearEquiv {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
     (x : X) :
     F.presheaf.stalk x ≃ₗ[X.presheaf.stalk x] G.presheaf.stalk x :=
   haveI : IsIso e.hom.mapPresheaf := by
-    change IsIso ((Scheme.Modules.toPresheaf X).map e.hom)
+    change IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map e.hom)
     infer_instance
   LinearEquiv.ofBijective (schemeStalkLinearMap e.hom x)
     (ConcreteCategory.bijective_of_isIso
       ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map e.hom.mapPresheaf))
 
 /-- The stalk map sends the germ of a section to the germ of its image. -/
-private lemma schemeStalkLinearMap_germ {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) (x : X)
+private lemma schemeStalkLinearMap_germ {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) (x : X)
     (U : X.Opens) (hx : x ∈ U) (s : Γ(F, U)) :
     (schemeStalkLinearMap f x).toFun (F.presheaf.germ U x hx s) =
       G.presheaf.germ U x hx (ConcreteCategory.hom (f.val.app (op U)) s) :=
   TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx f.mapPresheaf s
 
 /-- The germ map intertwines the map on sections with the map on stalks. -/
-private lemma affineGerm_map {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) (U : X.Opens)
+private lemma affineGerm_map {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) (U : X.Opens)
     (s : Γ(F, U)) (x : X) (hx : x ∈ U) :
     letI : Module Γ(X, U) Γ(F, U) := (F.val.obj (op U)).isModule
     letI : Module Γ(X, U) Γ(G, U) := (G.val.obj (op U)).isModule
@@ -134,7 +136,7 @@ private lemma affineGerm_map {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) (U
 
 /-- The stalk map of a map of `𝒪_X`-modules is bijective iff it is an isomorphism of abelian
 groups. -/
-private lemma isIso_stalkFunctor_map_iff_bijective_schemeStalkLinearMap {X : Scheme.{u}}
+private lemma isIso_stalkFunctor_map_iff_bijective_schemeStalkLinearMap {X : AlgebraicGeometry.Scheme.{u}}
     {F G : X.Modules} (f : F ⟶ G) (x : X) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map f.val)) ↔
@@ -144,9 +146,9 @@ private lemma isIso_stalkFunctor_map_iff_bijective_schemeStalkLinearMap {X : Sch
 
 /-- On an affine open, bijectivity of the localized map on sections at the prime of `x` is
 bijectivity of the map on stalks at `x`. -/
-private lemma localized_section_map_bijective_of_stalk_map_bijective {X : Scheme.{u}}
+private lemma localized_section_map_bijective_of_stalk_map_bijective {X : AlgebraicGeometry.Scheme.{u}}
     {F G : X.Modules} (f : F ⟶ G) [F.IsQuasicoherent] [G.IsQuasicoherent] (U : X.Opens)
-    (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     letI : Module Γ(X, U) Γ(F, U) := (F.val.obj (op U)).isModule
     letI : Module Γ(X, U) Γ(G, U) := (G.val.obj (op U)).isModule
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -226,8 +228,8 @@ private lemma localized_section_map_bijective_of_stalk_map_bijective {X : Scheme
 
 /-- On an affine open, depth at least two of the stalk at `x` is depth at least two of the
 localization of the module of sections at the prime of `x`. -/
-private lemma affine_depth_two_iff_localized {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) (x : X)
+private lemma affine_depth_two_iff_localized {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (x : X)
     (hx : x ∈ U) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
@@ -288,8 +290,8 @@ private lemma affine_depth_two_iff_localized {X : Scheme.{u}} [IsLocallyNoetheri
 /-- On an affine open `U`, the hypothesis of
 `AlgebraicGeometry.isIso_of_stalk_isIso_or_depth_two_and_not_associated` gives, at every prime of
 `Γ(X, U)`, the module-theoretic alternative for the map on sections. -/
-private lemma bijective_localized_or_depth_two_of_affine {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
+private lemma bijective_localized_or_depth_two_of_affine {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (f : F ⟶ G)
     (hf : ∀ x : X,
       letI : Module (X.presheaf.stalk x)
@@ -302,12 +304,12 @@ private lemma bijective_localized_or_depth_two_of_affine {X : Scheme.{u}}
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) ∧
         x ∉ Stacks.Divisors.associatedPoints G))
-    (U : X.Opens) (hU : IsAffineOpen U) (q : Ideal Γ(X, U)) (hq : q.IsPrime) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (q : Ideal Γ(X, U)) (hq : q.IsPrime) :
     Function.Bijective (LocalizedModule.map q.primeCompl (affineSectionsMapLinear f U)) ∨
       2 ≤ Module.depth (Localization.AtPrime q)
         (IsLocalRing.maximalIdeal (Localization.AtPrime q))
         (LocalizedModule q.primeCompl Γ(F, U)) ∧ q ∉ associatedPrimes Γ(X, U) Γ(G, U) := by
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let qs : PrimeSpectrum Γ(X, U) := ⟨q, hq⟩
   let y : X := hU.fromSpec qs
   have hyU : y ∈ U := by
@@ -350,11 +352,11 @@ private lemma bijective_localized_or_depth_two_of_affine {X : Scheme.{u}}
         G U hU hyU).mp ((isAssociatedPrimeStacks_iff_mem_associatedPrimes _).2 hmem'))
 
 /-- A map of `𝒪_X`-modules whose maps on stalks are all bijective is an isomorphism. -/
-private theorem isIso_of_bijective_schemeStalkLinearMap {X : Scheme.{u}} {F G : X.Modules}
+private theorem isIso_of_bijective_schemeStalkLinearMap {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (f : F ⟶ G)
     (h : ∀ x : X, Function.Bijective (schemeStalkLinearMap f x).toFun) : IsIso f := by
   have hstalkIso : ∀ x : X, IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((Scheme.Modules.toPresheaf X).map f)) := fun x =>
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f)) := fun x =>
     (isIso_stalkFunctor_map_iff_bijective_schemeStalkLinearMap f x).2 (h x)
   let Fs : TopCat.Sheaf AddCommGrpCat.{u} X := ⟨F.presheaf, F.isSheaf⟩
   let Gs : TopCat.Sheaf AddCommGrpCat.{u} X := ⟨G.presheaf, G.isSheaf⟩
@@ -367,8 +369,8 @@ private theorem isIso_of_bijective_schemeStalkLinearMap {X : Scheme.{u}} {F G : 
   have hmap : IsIso f.mapPresheaf := by
     change IsIso ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).map fs)
     infer_instance
-  exact (isIso_iff_of_reflects_iso f (Scheme.Modules.toPresheaf X)).mp (by
-    simpa only [Scheme.Modules.toPresheaf_map, Scheme.Modules.toPresheaf_obj] using hmap)
+  exact (isIso_iff_of_reflects_iso f (AlgebraicGeometry.Scheme.Modules.toPresheaf X)).mp (by
+    simpa only [AlgebraicGeometry.Scheme.Modules.toPresheaf_map, AlgebraicGeometry.Scheme.Modules.toPresheaf_obj] using hmap)
 
 /-- **Stacks Project, Tag 0AVM.** A map from a coherent sheaf to a quasi-coherent sheaf is an
 isomorphism if, at every point, it is an isomorphism on stalks, or the source stalk has depth at
@@ -381,9 +383,9 @@ Tag 00LI sets `depth_I(M) = ∞` when `IM = M`, hence `⊤` for `M = 0`
 `AlgebraicGeometry.isIso_of_stalk_isIso_or_depth_two_and_not_associated_of_isTorsionFree`, which
 is the integral, torsion-free case of Tag 0AVS, and the counterexample recorded alongside it. -/
 @[stacks 0AVM]
-theorem isIso_of_stalk_isIso_or_depth_two_and_not_associated {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
-    [F.IsCoherent] (f : F ⟶ G)
+theorem isIso_of_stalk_isIso_or_depth_two_and_not_associated {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
+    [(Root.SheafOfModules.IsCoherent F)] (f : F ⟶ G)
     (hf : ∀ x : X,
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
@@ -400,12 +402,12 @@ theorem isIso_of_stalk_isIso_or_depth_two_and_not_associated {X : Scheme.{u}}
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).2
   refine isIso_of_bijective_schemeStalkLinearMap f fun x => ?_
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by simp)
   let R : Type u := Γ(X, U)
   let M : Type u := Γ(F, U)
   let N : Type u := Γ(G, U)
   let φ : M →ₗ[R] N := affineSectionsMapLinear f U
-  have hnoeth : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have hnoeth : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hfinM : Module.Finite R M := moduleFinite_sections_on_affine F U hU
   have hφbij : Function.Bijective φ :=
     bijective_of_bijective_localized_or_depth_two_and_notMem_associatedPrimes φ
@@ -414,3 +416,4 @@ theorem isIso_of_stalk_isIso_or_depth_two_and_not_associated {X : Scheme.{u}}
     ⟨LocalizedModule.map_injective _ φ hφbij.1, LocalizedModule.map_surjective _ φ hφbij.2⟩
 
 end AlgebraicGeometry
+end Stacks

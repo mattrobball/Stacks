@@ -32,8 +32,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 attribute [-instance] hasSheafifyEtale
@@ -54,9 +54,9 @@ also assumes `S` affine of finite dimension, which is not needed. -/
 @[stacks 0GKX "S Noetherian (affine and finite-dimensional not needed); Rf_! through any \
 compactification j of f; Λ torsion as m = 0 in Λ for some m > 0"]
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_constantSheaf
-    (B : BigEtaleSite.{u}) (S : B.Scheme) [IsNoetherian S.obj] {X : Scheme.{u}}
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsNoetherian S.obj] {X : Scheme.{u}}
     (f : X ⟶ S.obj) [IsSeparated f] [IsAffineHom f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) (M : ModuleCat.{u + 1} Λ) (hM : Module.Finite Λ M)
     (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B S Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -68,7 +68,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_constantSheaf
   have : QuasiCompact f := inferInstance
   exact isConstructibleEtaleModule_homology_derivedLowerShriek_of_fiberDimension_le_one B S f
     ⟨‹_›, ‹_›, ‹_›⟩
-    (fun s => topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s) j Λ m hm hΛ M hM
+    (fun s => AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s) j Λ m hm hΛ M hM
     h0GKV% _ ⟨Iso.refl _⟩ k
 
 end Stacks.EtaleCohomology

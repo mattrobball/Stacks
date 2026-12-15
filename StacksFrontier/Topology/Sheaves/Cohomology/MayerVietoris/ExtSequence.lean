@@ -98,7 +98,7 @@ sequence with all of its maps described is
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -108,18 +108,18 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasShift C ℤ]
 
 /-- Precomposition with `f : X ⟶ Y`, as a homomorphism of the groups of morphisms into a
 shift of `F`: the map `Ext^n(Y, F) ⟶ Ext^n(X, F)` induced by `f`. -/
-public def shiftedHomPrecomp {X Y : C} (f : X ⟶ Y) (F : C) (n : ℤ) :
+public def _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomPrecomp {X Y : C} (f : X ⟶ Y) (F : C) (n : ℤ) :
     (Y ⟶ F⟦n⟧) →+ (X ⟶ F⟦n⟧) :=
   AddMonoidHom.mk' (fun x => f ≫ x) fun _ _ => by simp
 
 /-- `shiftedHomPrecomp f F n` sends `x` to `f ≫ x`. -/
 @[simp]
-public lemma shiftedHomPrecomp_apply {X Y : C} (f : X ⟶ Y) (F : C) (n : ℤ) (x : Y ⟶ F⟦n⟧) :
-    shiftedHomPrecomp f F n x = f ≫ x := rfl
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomPrecomp_apply {X Y : C} (f : X ⟶ Y) (F : C) (n : ℤ) (x : Y ⟶ F⟦n⟧) :
+    Stacks.CategoryTheory.Pretriangulated.shiftedHomPrecomp f F n x = f ≫ x := rfl
 
 /-- The group of morphisms out of a binary biproduct is the product of the groups of
 morphisms out of the two summands. -/
-public def shiftedHomBiprodEquiv (A B Z : C) [HasBinaryBiproduct A B] :
+public def _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv (A B Z : C) [HasBinaryBiproduct A B] :
     (A ⊞ B ⟶ Z) ≃+ ((A ⟶ Z) × (B ⟶ Z)) where
   toFun z := (biprod.inl ≫ z, biprod.inr ≫ z)
   invFun w := biprod.desc w.1 w.2
@@ -129,18 +129,18 @@ public def shiftedHomBiprodEquiv (A B Z : C) [HasBinaryBiproduct A B] :
 
 /-- The pair of the two restrictions `Ext^n(Z, F) ⟶ Ext^n(A, F) × Ext^n(B, F)` along
 `r : A ⟶ Z` and `s : B ⟶ Z`. -/
-public def shiftedHomRestriction {A B Z : C} (r : A ⟶ Z) (s : B ⟶ Z) (F : C) (n : ℤ) :
+public def _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction {A B Z : C} (r : A ⟶ Z) (s : B ⟶ Z) (F : C) (n : ℤ) :
     (Z ⟶ F⟦n⟧) →+ ((A ⟶ F⟦n⟧) × (B ⟶ F⟦n⟧)) :=
   AddMonoidHom.mk' (fun x => (r ≫ x, s ≫ x)) fun _ _ => by simp
 
 /-- `shiftedHomRestriction r s F n` sends `x` to the pair `(r ≫ x, s ≫ x)`. -/
 @[simp]
-public lemma shiftedHomRestriction_apply {A B Z : C} (r : A ⟶ Z) (s : B ⟶ Z) (F : C) (n : ℤ)
-    (x : Z ⟶ F⟦n⟧) : shiftedHomRestriction r s F n x = (r ≫ x, s ≫ x) := rfl
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction_apply {A B Z : C} (r : A ⟶ Z) (s : B ⟶ Z) (F : C) (n : ℤ)
+    (x : Z ⟶ F⟦n⟧) : Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n x = (r ≫ x, s ≫ x) := rfl
 
 /-- The sum `Ext^n(A, F) × Ext^n(B, F) ⟶ Ext^n(Y, F)` of the maps induced by `p : Y ⟶ A` and
 `q : Y ⟶ B`; it is a difference when `q` carries the Mayer--Vietoris sign. -/
-public def shiftedHomDifference {A B Y : C} (p : Y ⟶ A) (q : Y ⟶ B) (F : C) (n : ℤ) :
+public def _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference {A B Y : C} (p : Y ⟶ A) (q : Y ⟶ B) (F : C) (n : ℤ) :
     ((A ⟶ F⟦n⟧) × (B ⟶ F⟦n⟧)) →+ (Y ⟶ F⟦n⟧) :=
   AddMonoidHom.mk' (fun w => p ≫ w.1 + q ≫ w.2) fun _ _ => by
     simp only [Prod.fst_add, Prod.snd_add, Preadditive.comp_add]
@@ -148,24 +148,24 @@ public def shiftedHomDifference {A B Y : C} (p : Y ⟶ A) (q : Y ⟶ B) (F : C) 
 
 /-- `shiftedHomDifference p q F n` sends a pair `w` to `p ≫ w.1 + q ≫ w.2`. -/
 @[simp]
-public lemma shiftedHomDifference_apply {A B Y : C} (p : Y ⟶ A) (q : Y ⟶ B) (F : C) (n : ℤ)
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference_apply {A B Y : C} (p : Y ⟶ A) (q : Y ⟶ B) (F : C) (n : ℤ)
     (w : (A ⟶ F⟦n⟧) × (B ⟶ F⟦n⟧)) :
-    shiftedHomDifference p q F n w = p ≫ w.1 + q ≫ w.2 := rfl
+    Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n w = p ≫ w.1 + q ≫ w.2 := rfl
 
-private lemma shiftedHomRestriction_ladder {A B Z : C} [HasBinaryBiproduct A B]
+private lemma _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction_ladder {A B Z : C} [HasBinaryBiproduct A B]
     (r : A ⟶ Z) (s : B ⟶ Z) (F : C) (n : ℤ) :
-    (shiftedHomPrecomp (biprod.desc r s) F n).comp (AddEquiv.refl (Z ⟶ F⟦n⟧)) =
-      ((shiftedHomBiprodEquiv A B (F⟦n⟧)).symm : _ →+ _).comp (shiftedHomRestriction r s F n) := by
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomPrecomp (biprod.desc r s) F n).comp (AddEquiv.refl (Z ⟶ F⟦n⟧)) =
+      ((Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv A B (F⟦n⟧)).symm : _ →+ _).comp (Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n) := by
   refine AddMonoidHom.ext fun _ => ?_
-  apply biprod.hom_ext' <;> simp [shiftedHomRestriction, shiftedHomBiprodEquiv]
+  apply biprod.hom_ext' <;> simp [Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction, Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv]
 
-private lemma shiftedHomDifference_ladder {A B Y : C} [HasBinaryBiproduct A B]
+private lemma _root_.Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference_ladder {A B Y : C} [HasBinaryBiproduct A B]
     (p : Y ⟶ A) (q : Y ⟶ B) (F : C) (n : ℤ) :
-    (shiftedHomPrecomp (biprod.lift p q) F n).comp
-        ((shiftedHomBiprodEquiv A B (F⟦n⟧)).symm : _ →+ _) =
-      (AddEquiv.refl (Y ⟶ F⟦n⟧) : _ →+ _).comp (shiftedHomDifference p q F n) := by
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomPrecomp (biprod.lift p q) F n).comp
+        ((Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv A B (F⟦n⟧)).symm : _ →+ _) =
+      (AddEquiv.refl (Y ⟶ F⟦n⟧) : _ →+ _).comp (Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n) := by
   refine AddMonoidHom.ext fun _ => ?_
-  simp [shiftedHomDifference, shiftedHomBiprodEquiv]
+  simp [Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference, Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv]
 
 section
 
@@ -173,34 +173,34 @@ variable [∀ n : ℤ, (shiftFunctor C n).Additive]
 
 /-- The connecting homomorphism `Ext^{n₀}(T.obj₁, F) ⟶ Ext^{n₁}(T.obj₃, F)` of the
 contravariant long exact sequence of shifted morphism groups attached to a triangle `T`. -/
-public def triangleShiftedHomδ (T : Triangle C) (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
+public def _root_.Stacks.CategoryTheory.Pretriangulated.triangleShiftedHomδ (T : Triangle C) (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (T.obj₁ ⟶ F⟦n₀⟧) →+ (T.obj₃ ⟶ F⟦n₁⟧) :=
   ((preadditiveYoneda.obj F).homologySequenceδ
     ((triangleOpEquivalence C).functor.obj (op T)) n₀ n₁ h).hom
 
 /-- The connecting homomorphism is given by composition with the third map of the triangle. -/
-public lemma triangleShiftedHomδ_apply (T : Triangle C) (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.triangleShiftedHomδ_apply (T : Triangle C) (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
     (x : T.obj₁ ⟶ F⟦n₀⟧) :
-    triangleShiftedHomδ T F n₀ n₁ h x =
+    Stacks.CategoryTheory.Pretriangulated.triangleShiftedHomδ T F n₀ n₁ h x =
       T.mor₃ ≫ x⟦(1 : ℤ)⟧' ≫ (shiftFunctorAdd' C n₀ 1 n₁ h).inv.app F :=
   preadditiveYoneda_homologySequenceδ_apply T n₀ n₁ h x
 
 /-- The connecting homomorphism `Ext^{n₀}(Y, F) ⟶ Ext^{n₁}(Z, F)` of the contravariant
 sequence attached to a triangle `Y ⟶ A ⊞ B ⟶ Z ⟶ Y⟦1⟧` whose middle term is a binary
 biproduct and whose first two maps are a lift and a description. -/
-public def biprodTriangleShiftedHomδ {A B Y Z : C} [HasBinaryBiproduct A B]
+public def _root_.Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ {A B Y Z : C} [HasBinaryBiproduct A B]
     (p : Y ⟶ A) (q : Y ⟶ B) (r : A ⟶ Z) (s : B ⟶ Z) (d : Z ⟶ Y⟦(1 : ℤ)⟧)
     (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) : (Y ⟶ F⟦n₀⟧) →+ (Z ⟶ F⟦n₁⟧) :=
-  triangleShiftedHomδ (Triangle.mk (biprod.lift p q) (biprod.desc r s) d) F n₀ n₁ h
+  Stacks.CategoryTheory.Pretriangulated.triangleShiftedHomδ (Triangle.mk (biprod.lift p q) (biprod.desc r s) d) F n₀ n₁ h
 
 /-- The connecting homomorphism of a biproduct triangle is given by composition with the
 third map of the triangle. -/
-public lemma biprodTriangleShiftedHomδ_apply {A B Y Z : C} [HasBinaryBiproduct A B]
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ_apply {A B Y Z : C} [HasBinaryBiproduct A B]
     (p : Y ⟶ A) (q : Y ⟶ B) (r : A ⟶ Z) (s : B ⟶ Z) (d : Z ⟶ Y⟦(1 : ℤ)⟧)
     (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (x : Y ⟶ F⟦n₀⟧) :
-    biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h x =
+    Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h x =
       d ≫ x⟦(1 : ℤ)⟧' ≫ (shiftFunctorAdd' C n₀ 1 n₁ h).inv.app F :=
-  triangleShiftedHomδ_apply (Triangle.mk (biprod.lift p q) (biprod.desc r s) d) F n₀ n₁ h x
+  Stacks.CategoryTheory.Pretriangulated.triangleShiftedHomδ_apply (Triangle.mk (biprod.lift p q) (biprod.desc r s) d) F n₀ n₁ h x
 
 variable [HasZeroObject C] [Pretriangulated C]
 
@@ -208,7 +208,7 @@ variable [HasZeroObject C] [Pretriangulated C]
 distinguished triangle with biproduct middle term, at the product term: a pair of morphisms
 out of the two summands whose combination vanishes consists of the two restrictions of a
 morphism out of the third term of the triangle. -/
-public lemma exact_restriction_difference_of_distTriang {A B Y Z : C} [HasBinaryBiproduct A B]
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_restriction_difference_of_distTriang {A B Y Z : C} [HasBinaryBiproduct A B]
     (p : Y ⟶ A) (q : Y ⟶ B) (r : A ⟶ Z) (s : B ⟶ Z) (d : Z ⟶ Y⟦(1 : ℤ)⟧)
     (hT : Triangle.mk (biprod.lift p q) (biprod.desc r s) d ∈ distTriang C)
     (F : C) (n : ℤ) :
@@ -218,44 +218,44 @@ public lemma exact_restriction_difference_of_distTriang {A B Y Z : C} [HasBinary
     ((triangleOpEquivalence C).functor.obj (op _)) (op_distinguished _ hT) n
   rw [ShortComplex.ab_exact_iff_function_exact] at h
   exact Function.Exact.of_ladder_addEquiv_of_exact' (AddEquiv.refl _)
-    (shiftedHomBiprodEquiv A B (F⟦n⟧)).symm (AddEquiv.refl _)
-    (f₁₂ := shiftedHomRestriction r s F n) (f₂₃ := shiftedHomDifference p q F n)
-    (shiftedHomRestriction_ladder r s F n) (shiftedHomDifference_ladder p q F n) h
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv A B (F⟦n⟧)).symm (AddEquiv.refl _)
+    (f₁₂ := Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n) (f₂₃ := Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n)
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction_ladder r s F n) (Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference_ladder p q F n) h
 
 /-- Exactness of the contravariant sequence of shifted morphism groups attached to a
 distinguished triangle with biproduct middle term, at the term of the first vertex. -/
-public lemma exact_difference_biprodTriangleShiftedHomδ_of_distTriang {A B Y Z : C}
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_difference_biprodTriangleShiftedHomδ_of_distTriang {A B Y Z : C}
     [HasBinaryBiproduct A B] (p : Y ⟶ A) (q : Y ⟶ B) (r : A ⟶ Z) (s : B ⟶ Z)
     (d : Z ⟶ Y⟦(1 : ℤ)⟧)
     (hT : Triangle.mk (biprod.lift p q) (biprod.desc r s) d ∈ distTriang C)
     (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     Function.Exact (fun w : (A ⟶ F⟦n₀⟧) × (B ⟶ F⟦n₀⟧) => p ≫ w.1 + q ≫ w.2)
-      (biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h) := by
+      (Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h) := by
   have hh := (preadditiveYoneda.obj F).homologySequence_exact₃
     ((triangleOpEquivalence C).functor.obj (op _)) (op_distinguished _ hT) n₀ n₁ h
   rw [ShortComplex.ab_exact_iff_function_exact] at hh
   exact Function.Exact.of_ladder_addEquiv_of_exact'
-    (shiftedHomBiprodEquiv A B (F⟦n₀⟧)).symm (AddEquiv.refl _) (AddEquiv.refl _)
-    (f₁₂ := shiftedHomDifference p q F n₀)
-    (f₂₃ := biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
-    (shiftedHomDifference_ladder p q F n₀) rfl hh
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv A B (F⟦n₀⟧)).symm (AddEquiv.refl _) (AddEquiv.refl _)
+    (f₁₂ := Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n₀)
+    (f₂₃ := Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference_ladder p q F n₀) rfl hh
 
 /-- Exactness of the contravariant sequence of shifted morphism groups attached to a
 distinguished triangle with biproduct middle term, at the term of the third vertex. -/
-public lemma exact_biprodTriangleShiftedHomδ_restriction_of_distTriang {A B Y Z : C}
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_restriction_of_distTriang {A B Y Z : C}
     [HasBinaryBiproduct A B] (p : Y ⟶ A) (q : Y ⟶ B) (r : A ⟶ Z) (s : B ⟶ Z)
     (d : Z ⟶ Y⟦(1 : ℤ)⟧)
     (hT : Triangle.mk (biprod.lift p q) (biprod.desc r s) d ∈ distTriang C)
     (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
-    Function.Exact (biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
+    Function.Exact (Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
       (fun x : Z ⟶ F⟦n₁⟧ => (r ≫ x, s ≫ x)) := by
   have hh := (preadditiveYoneda.obj F).homologySequence_exact₁
     ((triangleOpEquivalence C).functor.obj (op _)) (op_distinguished _ hT) n₀ n₁ h
   rw [ShortComplex.ab_exact_iff_function_exact] at hh
   exact Function.Exact.of_ladder_addEquiv_of_exact' (AddEquiv.refl _) (AddEquiv.refl _)
-    (shiftedHomBiprodEquiv A B (F⟦n₁⟧)).symm
-    (f₁₂ := biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
-    (f₂₃ := shiftedHomRestriction r s F n₁) rfl (shiftedHomRestriction_ladder r s F n₁) hh
+    (Stacks.CategoryTheory.Pretriangulated.shiftedHomBiprodEquiv A B (F⟦n₁⟧)).symm
+    (f₁₂ := Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
+    (f₂₃ := Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n₁) rfl (Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction_ladder r s F n₁) hh
 
 section Hom
 
@@ -267,25 +267,25 @@ include hT
 
 /-- `exact_restriction_difference_of_distTriang`, with the two maps as group
 homomorphisms. -/
-public lemma exact_shiftedHomRestriction_shiftedHomDifference (n : ℤ) :
-    Function.Exact (shiftedHomRestriction r s F n) (shiftedHomDifference p q F n) :=
-  exact_restriction_difference_of_distTriang p q r s d hT F n
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_shiftedHomRestriction_shiftedHomDifference (n : ℤ) :
+    Function.Exact (Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n) (Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n) :=
+  Stacks.CategoryTheory.Pretriangulated.exact_restriction_difference_of_distTriang p q r s d hT F n
 
 /-- `exact_difference_biprodTriangleShiftedHomδ_of_distTriang`, with the first map as a group
 homomorphism. -/
-public lemma exact_shiftedHomDifference_biprodTriangleShiftedHomδ (n₀ n₁ : ℤ)
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_shiftedHomDifference_biprodTriangleShiftedHomδ (n₀ n₁ : ℤ)
     (h : n₀ + 1 = n₁) :
-    Function.Exact (shiftedHomDifference p q F n₀)
-      (biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h) :=
-  exact_difference_biprodTriangleShiftedHomδ_of_distTriang p q r s d hT F n₀ n₁ h
+    Function.Exact (Stacks.CategoryTheory.Pretriangulated.shiftedHomDifference p q F n₀)
+      (Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h) :=
+  Stacks.CategoryTheory.Pretriangulated.exact_difference_biprodTriangleShiftedHomδ_of_distTriang p q r s d hT F n₀ n₁ h
 
 /-- `exact_biprodTriangleShiftedHomδ_restriction_of_distTriang`, with the second map as a
 group homomorphism. -/
-public lemma exact_biprodTriangleShiftedHomδ_shiftedHomRestriction (n₀ n₁ : ℤ)
+public lemma _root_.Stacks.CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_shiftedHomRestriction (n₀ n₁ : ℤ)
     (h : n₀ + 1 = n₁) :
-    Function.Exact (biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
-      (shiftedHomRestriction r s F n₁) :=
-  exact_biprodTriangleShiftedHomδ_restriction_of_distTriang p q r s d hT F n₀ n₁ h
+    Function.Exact (Stacks.CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h)
+      (Stacks.CategoryTheory.Pretriangulated.shiftedHomRestriction r s F n₁) :=
+  Stacks.CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_restriction_of_distTriang p q r s d hT F n₀ n₁ h
 
 end Hom
 
@@ -329,7 +329,7 @@ public def extensionRestrictionExtEquiv
     (E F : DerivedCategory (SheafOfModules.{u} O)) (n : ℤ) :
     ((derivedExtensionRestriction O U).obj E ⟶ F⟦n⟧) ≃+
       ((derivedRestriction O U).obj E ⟶ ((derivedRestriction O U).obj F)⟦n⟧) :=
-  ((jShriekAdjunction U O).mapDerivedCategory.homAddEquiv
+  ((CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U O)).homAddEquiv
       ((derivedRestriction O U).obj E) (F⟦n⟧)).trans
     (postcompAddEquiv _ (((derivedRestriction O U).commShiftIso n).app F))
 
@@ -448,12 +448,12 @@ public theorem exists_mayerVietoris_ext_longExactSequence {X : TopCat.{u}}
       (derivedExtensionRestrictionFactorsh O (U ⊓ V)).inv).elim
     fun iU hiU => hiU.elim fun iV hiV => hiV.elim fun δ h => by
       refine ⟨fun n => (extensionRestrictionExtPairEquiv O U V E F n : _ →+ _).comp
-          (shiftedHomRestriction (derivedExtensionRestrictionCanonicalCounit O U |>.app E)
+          (CategoryTheory.Pretriangulated.shiftedHomRestriction (derivedExtensionRestrictionCanonicalCounit O U |>.app E)
             (derivedExtensionRestrictionCanonicalCounit O V |>.app E) F n),
         fun n => (extensionRestrictionExtEquiv O (U ⊓ V) E F n : _ →+ _).comp
-          ((shiftedHomDifference (iU.app E) (iV.app E) F n).comp
+          ((CategoryTheory.Pretriangulated.shiftedHomDifference (iU.app E) (iV.app E) F n).comp
             ((extensionRestrictionExtPairEquiv O U V E F n).symm : _ →+ _)),
-        fun n => (biprodTriangleShiftedHomδ (iU.app E) (iV.app E)
+        fun n => (CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ (iU.app E) (iV.app E)
             (derivedExtensionRestrictionCanonicalCounit O U |>.app E)
             (derivedExtensionRestrictionCanonicalCounit O V |>.app E) (δ.app E)
             F n (n + 1) rfl).comp
@@ -462,18 +462,18 @@ public theorem exists_mayerVietoris_ext_longExactSequence {X : TopCat.{u}}
       · refine Function.Exact.of_ladder_addEquiv_of_exact' (AddEquiv.refl _)
           (extensionRestrictionExtPairEquiv O U V E F n).symm
           (extensionRestrictionExtEquiv O (U ⊓ V) E F n).symm ?_ ?_
-          (exact_shiftedHomRestriction_shiftedHomDifference _ _ _ _ _ (h.2.2 E) F n) <;>
+          (CategoryTheory.Pretriangulated.exact_shiftedHomRestriction_shiftedHomDifference _ _ _ _ _ (h.2.2 E) F n) <;>
         exact AddMonoidHom.ext fun _ => by simp [derivedExtensionRestrictionCanonicalCounit]
       · refine Function.Exact.of_ladder_addEquiv_of_exact'
           (extensionRestrictionExtPairEquiv O U V E F n).symm
           (extensionRestrictionExtEquiv O (U ⊓ V) E F n).symm (AddEquiv.refl _) ?_ ?_
-          (exact_shiftedHomDifference_biprodTriangleShiftedHomδ _ _ _ _ _ (h.2.2 E) F n
+          (CategoryTheory.Pretriangulated.exact_shiftedHomDifference_biprodTriangleShiftedHomδ _ _ _ _ _ (h.2.2 E) F n
             (n + 1) rfl) <;>
         exact AddMonoidHom.ext fun _ => by simp [derivedExtensionRestrictionCanonicalCounit]
       · refine Function.Exact.of_ladder_addEquiv_of_exact'
           (extensionRestrictionExtEquiv O (U ⊓ V) E F n).symm (AddEquiv.refl _)
           (extensionRestrictionExtPairEquiv O U V E F (n + 1)).symm ?_ ?_
-          (exact_biprodTriangleShiftedHomδ_shiftedHomRestriction _ _ _ _ _ (h.2.2 E) F n
+          (CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_shiftedHomRestriction _ _ _ _ _ (h.2.2 E) F n
             (n + 1) rfl) <;>
         exact AddMonoidHom.ext fun _ => by simp [derivedExtensionRestrictionCanonicalCounit]
 
@@ -526,14 +526,14 @@ public theorem exists_mayerVietoris_hom_longExactSequence {X : TopCat.{u}}
                 (derivedExtensionRestrictionCounit O V DV aV).app E ≫ x)) :=
   (distinguished_extensionRestriction_triangle O U V hUV DU DV DUV aU aV aUV).elim
     fun iU hiU => hiU.elim fun iV hiV => hiV.elim fun δ h =>
-      ⟨iU, iV, fun E F n => biprodTriangleShiftedHomδ (iU.app E) (iV.app E)
+      ⟨iU, iV, fun E F n => CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ (iU.app E) (iV.app E)
           ((derivedExtensionRestrictionCounit O U DU aU).app E)
           ((derivedExtensionRestrictionCounit O V DV aV).app E) (δ.app E) F n (n + 1) rfl,
         h.1, h.2.1, fun E F n =>
-          ⟨exact_restriction_difference_of_distTriang _ _ _ _ _ (h.2.2 E) F n,
-            exact_difference_biprodTriangleShiftedHomδ_of_distTriang _ _ _ _ _ (h.2.2 E) F n
+          ⟨CategoryTheory.Pretriangulated.exact_restriction_difference_of_distTriang _ _ _ _ _ (h.2.2 E) F n,
+            CategoryTheory.Pretriangulated.exact_difference_biprodTriangleShiftedHomδ_of_distTriang _ _ _ _ _ (h.2.2 E) F n
               (n + 1) rfl,
-            exact_biprodTriangleShiftedHomδ_restriction_of_distTriang _ _ _ _ _ (h.2.2 E) F n
+            CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_restriction_of_distTriang _ _ _ _ _ (h.2.2 E) F n
               (n + 1) rfl⟩⟩
 
 end Stacks.ExtensionByZero

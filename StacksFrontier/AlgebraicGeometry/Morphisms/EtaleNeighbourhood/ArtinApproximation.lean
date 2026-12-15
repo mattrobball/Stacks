@@ -49,11 +49,13 @@ the relations recording the approximation. Its universal property is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! The only completion input needed below is that every element is congruent, to any fixed
 order, to an element of the original local ring. -/
@@ -230,8 +232,8 @@ private theorem clear_local_denominators_for_bridge
       ring
 
 private lemma section_comp_stalk_map
-    {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens) (_hU : IsAffineOpen U)
-    (V : T.Opens) (_hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens) (_hU : AlgebraicGeometry.IsAffineOpen U)
+    (V : T.Opens) (_hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     (s : S) (t : T) (ht : f t = s) (hsU : s ∈ U) (htV : t ∈ V)
     (D : Type u) [CommRing D] [Algebra (S.presheaf.stalk s) D]
     (sigma : T.presheaf.stalk t →+* D)
@@ -254,7 +256,7 @@ private lemma section_comp_stalk_map
   have hrestrict :
       f.appLE U V hVU ≫ T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma =
       f.app U ≫ T.presheaf.germ (f ⁻¹ᵁ U) t hpre ≫ CommRingCat.ofHom sigma := by
-    rw [Scheme.Hom.appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE]
     calc
       f.app U ≫ T.presheaf.map (homOfLE hVU).op ≫
             T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma =
@@ -267,7 +269,7 @@ private lemma section_comp_stalk_map
     f.appLE U V hVU ≫ T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma =
         f.app U ≫ T.presheaf.germ (f ⁻¹ᵁ U) t hpre ≫ CommRingCat.ofHom sigma := hrestrict
     _ = S.presheaf.germ U (f t) hsU ≫ f.stalkMap t ≫ CommRingCat.ofHom sigma :=
-      congrArg (fun k => k ≫ CommRingCat.ofHom sigma) (Scheme.Hom.germ_stalkMap f U t hsU).symm
+      congrArg (fun k => k ≫ CommRingCat.ofHom sigma) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f U t hsU).symm
     _ = S.presheaf.germ U (f t) hsU ≫
         CommRingCat.ofHom (algebraMap (S.presheaf.stalk (f t)) D) :=
       congrArg (fun k => S.presheaf.germ U (f t) hsU ≫ k) hbaseCat
@@ -397,14 +399,14 @@ This is the geometric step of
 `AlgebraicGeometry.exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow`, stated for an
 arbitrary finite type `E` rather than only for the one Stacks 0CAX manufactures. -/
 theorem exists_pointed_extension_of_finiteType_chartAlgebra
-    {T : Scheme.{u}} [IsNoetherian T] (t : T) {V : T.Opens} (hV : IsAffineOpen V) (htV : t ∈ V)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] (t : T) {V : T.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (htV : t ∈ V)
     {D : Type u} [CommRing D] [IsLocalRing D]
     (sigma : T.presheaf.stalk t →+* D) (hsigma : IsLocalHom sigma)
     (E : Type u) [CommRing E] [Algebra Γ(T, V) E] [Algebra.FiniteType Γ(T, V) E]
     (rho : E →+* D)
     (hrho : rho.comp (algebraMap Γ(T, V) E) = sigma.comp (T.presheaf.germ V t htV).hom) :
-    ∃ (T' : Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
-      (_ : LocallyOfFiniteType g) (_ : QuasiCompact g) (_ : IsNoetherian T')
+    ∃ (T' : AlgebraicGeometry.Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
+      (_ : AlgebraicGeometry.LocallyOfFiniteType g) (_ : AlgebraicGeometry.QuasiCompact g) (_ : AlgebraicGeometry.IsNoetherian T')
       (tau : T'.presheaf.stalk t' →+* D) (iota : E →+* T'.presheaf.stalk t'),
       IsLocalHom tau ∧
       sigma = tau.comp ((g.stalkMap t').hom.comp
@@ -419,33 +421,33 @@ theorem exists_pointed_extension_of_finiteType_chartAlgebra
   let C := Γ(T, V)
   let : IsLocalHom sigma := hsigma
   let γT : C →+* T.presheaf.stalk t := (T.presheaf.germ V t htV).hom
-  let T' := Spec (CommRingCat.of E)
-  let g : T' ⟶ T := Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec
-  let mD : Spec (CommRingCat.of D) ⟶ T' := Spec.map (CommRingCat.ofHom rho)
+  let T' := AlgebraicGeometry.Spec (CommRingCat.of E)
+  let g : T' ⟶ T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec
+  let mD : AlgebraicGeometry.Spec (CommRingCat.of D) ⟶ T' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom rho)
   let t' : T' := mD (closedPoint (CommRingCat.of D))
-  let tau : T'.presheaf.stalk t' →+* D := (Scheme.stalkClosedPointTo mD).hom
+  let tau : T'.presheaf.stalk t' →+* D := (AlgebraicGeometry.Scheme.stalkClosedPointTo mD).hom
   let iota : E →+* T'.presheaf.stalk t' :=
-    ((Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫ T'.presheaf.germ ⊤ t' trivial).hom
-  let : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap C E))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫ T'.presheaf.germ ⊤ t' trivial).hom
+  let : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  let : LocallyOfFiniteType g := by
+  let : AlgebraicGeometry.LocallyOfFiniteType g := by
     dsimp only [g]
     infer_instance
-  let : QuasiCompact g := by
+  let : AlgebraicGeometry.QuasiCompact g := by
     dsimp only [g]
     infer_instance
-  have hnoethC : IsNoetherianRing C := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have hnoethC : IsNoetherianRing C := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   have hnoethE : IsNoetherianRing E := Algebra.FiniteType.isNoetherianRing C E
-  let : IsNoetherian T' := by
+  let : AlgebraicGeometry.IsNoetherian T' := by
     dsimp only [T']
     infer_instance
   have hchart : hV.fromSpecStalk htV = T.fromSpecStalk t := by
-    rw [Scheme.fromSpecStalk]
-    exact IsAffineOpen.fromSpecStalk_eq hV
-      (isAffineOpen_opensRange (T.affineCover.f (T.affineCover.idx t))) t htV
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk]
+    exact AlgebraicGeometry.IsAffineOpen.fromSpecStalk_eq hV
+      (AlgebraicGeometry.isAffineOpen_opensRange (T.affineCover.f (T.affineCover.idx t))) t htV
       (T.affineCover.covers t)
-  have hmap : mD ≫ g = Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t := by
+  have hmap : mD ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t := by
     dsimp only [mD, g]
     have hring : CommRingCat.ofHom (algebraMap C E) ≫ CommRingCat.ofHom rho =
         CommRingCat.ofHom (sigma.comp γT) := by
@@ -456,46 +458,46 @@ theorem exists_pointed_extension_of_finiteType_chartAlgebra
               rfl
         _ = CommRingCat.ofHom (sigma.comp γT) := congrArg CommRingCat.ofHom hrho
     calc
-      Spec.map (CommRingCat.ofHom rho) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec =
-        Spec.map (CommRingCat.ofHom (algebraMap C E) ≫ CommRingCat.ofHom rho) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom rho) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E) ≫ CommRingCat.ofHom rho) ≫
           hV.fromSpec :=
-            (Spec.map_comp_assoc (CommRingCat.ofHom (algebraMap C E))
+            (AlgebraicGeometry.Spec.map_comp_assoc (CommRingCat.ofHom (algebraMap C E))
               (CommRingCat.ofHom rho) hV.fromSpec).symm
-      _ = Spec.map (CommRingCat.ofHom (sigma.comp γT)) ≫ hV.fromSpec := by rw [hring]
-      _ = Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sigma.comp γT)) ≫ hV.fromSpec := by rw [hring]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t := by
         have hφcat : T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma =
             CommRingCat.ofHom (sigma.comp γT) := by
           ext x
           rfl
         rw [← hφcat, ← hchart]
-        change Spec.map (T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma) ≫ hV.fromSpec =
-          Spec.map (CommRingCat.ofHom sigma) ≫
-            (Spec.map (T.presheaf.germ V t htV) ≫ hV.fromSpec)
-        exact Spec.map_comp_assoc (T.presheaf.germ V t htV)
+        change AlgebraicGeometry.Spec.map (T.presheaf.germ V t htV ≫ CommRingCat.ofHom sigma) ≫ hV.fromSpec =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom sigma) ≫
+            (AlgebraicGeometry.Spec.map (T.presheaf.germ V t htV) ≫ hV.fromSpec)
+        exact AlgebraicGeometry.Spec.map_comp_assoc (T.presheaf.germ V t htV)
           (CommRingCat.ofHom sigma) hV.fromSpec
-  let e := SpecToEquivOfLocalRing T (CommRingCat.of D)
-  have heK : e (Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t) =
+  let e := AlgebraicGeometry.SpecToEquivOfLocalRing T (CommRingCat.of D)
+  have heK : e (AlgebraicGeometry.Spec.map (CommRingCat.ofHom sigma) ≫ T.fromSpecStalk t) =
       ⟨t, ⟨CommRingCat.ofHom sigma, hsigma⟩⟩ := by
     change e (e.symm ⟨t, ⟨CommRingCat.ofHom sigma, hsigma⟩⟩) = _
     exact e.apply_symm_apply _
   have he : e (mD ≫ g) = ⟨t, ⟨CommRingCat.ofHom sigma, hsigma⟩⟩ :=
     (congrArg e hmap).trans heK
-  obtain ⟨hgt, hstalk⟩ := (SpecToEquivOfLocalRing_eq_iff).mp he
+  obtain ⟨hgt, hstalk⟩ := (AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff).mp he
   change g t' = t at hgt
-  have hcomp : Scheme.stalkClosedPointTo (mD ≫ g) =
-      g.stalkMap t' ≫ Scheme.stalkClosedPointTo mD := by
-    simpa [t', mD] using Scheme.stalkClosedPointTo_comp mD g
+  have hcomp : AlgebraicGeometry.Scheme.stalkClosedPointTo (mD ≫ g) =
+      g.stalkMap t' ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo mD := by
+    simpa [t', mD] using AlgebraicGeometry.Scheme.stalkClosedPointTo_comp mD g
   have hcast : (T.presheaf.stalkCongr (Inseparable.of_eq hgt)).hom =
       eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt) := by
     cases hgt
     simp [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
-  have hstalk' : Scheme.stalkClosedPointTo (mD ≫ g) =
+  have hstalk' : AlgebraicGeometry.Scheme.stalkClosedPointTo (mD ≫ g) =
       eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt) ≫ CommRingCat.ofHom sigma := by
     calc
       _ = (T.presheaf.stalkCongr (Inseparable.of_eq hgt)).hom ≫
           CommRingCat.ofHom sigma := by
-            change Scheme.stalkClosedPointTo (mD ≫ g) =
+            change AlgebraicGeometry.Scheme.stalkClosedPointTo (mD ≫ g) =
               (T.presheaf.stalkCongr (Inseparable.of_eq hgt)).hom ≫
                 CommRingCat.ofHom sigma at hstalk
             exact hstalk
@@ -507,13 +509,13 @@ theorem exists_pointed_extension_of_finiteType_chartAlgebra
     simp
   have hfacCat :
       eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt).symm ≫
-        g.stalkMap t' ≫ Scheme.stalkClosedPointTo mD = CommRingCat.ofHom sigma := by
+        g.stalkMap t' ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo mD = CommRingCat.ofHom sigma := by
     calc
       _ = eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt).symm ≫
-          (g.stalkMap t' ≫ Scheme.stalkClosedPointTo mD) :=
+          (g.stalkMap t' ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo mD) :=
             CategoryTheory.Category.assoc _ _ _
       _ = eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt).symm ≫
-          Scheme.stalkClosedPointTo (mD ≫ g) := by rw [← hcomp]
+          AlgebraicGeometry.Scheme.stalkClosedPointTo (mD ≫ g) := by rw [← hcomp]
       _ = eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt).symm ≫
           (eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt) ≫
             CommRingCat.ofHom sigma) := by rw [hstalk']
@@ -530,75 +532,75 @@ theorem exists_pointed_extension_of_finiteType_chartAlgebra
   have hr : Set.range hV.fromSpec ⊆ (V : Set T) := by rw [hV.range_fromSpec]
   have htop : (⊤ : T'.Opens) ≤ g ⁻¹ᵁ V := by
     intro x hx
-    change (Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec) x ∈ (V : Set T)
-    rw [Scheme.Hom.comp_apply]
-    exact hr ⟨Spec.map (CommRingCat.ofHom (algebraMap C E)) x, rfl⟩
-  have hj : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := by
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E)) ≫ hV.fromSpec) x ∈ (V : Set T)
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
+    exact hr ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E)) x, rfl⟩
+  have hj : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of C)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := by
     intro x hx
     change hV.fromSpec x ∈ (V : Set T)
     exact hr ⟨x, rfl⟩
-  have hq : (⊤ : (Spec (CommRingCat.of E)).Opens) ≤
-      (Spec.map (CommRingCat.ofHom (algebraMap C E))) ⁻¹ᵁ
-        (⊤ : (Spec (CommRingCat.of C)).Opens) := by simp
+  have hq : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of E)).Opens) ≤
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))) ⁻¹ᵁ
+        (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of C)).Opens) := by simp
   have happ : hV.fromSpec.appLE V ⊤ hj ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq =
       g.appLE V ⊤ htop := by
-    simpa [g] using Scheme.Hom.appLE_comp_appLE
-      (Spec.map (CommRingCat.ofHom (algebraMap C E))) hV.fromSpec V ⊤ ⊤ hj hq
-  have hjapp : hV.fromSpec.appLE V ⊤ hj = (Scheme.ΓSpecIso C).inv := by
-    have hmapcomp : (Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op ≫
-        (Spec C).presheaf.map (homOfLE hj).op = 𝟙 _ := by
+    simpa [g] using AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))) hV.fromSpec V ⊤ ⊤ hj hq
+  have hjapp : hV.fromSpec.appLE V ⊤ hj = (AlgebraicGeometry.Scheme.ΓSpecIso C).inv := by
+    have hmapcomp : (AlgebraicGeometry.Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op ≫
+        (AlgebraicGeometry.Spec C).presheaf.map (homOfLE hj).op = 𝟙 _ := by
       rw [← Functor.map_comp]
       have hinc : (eqToHom hV.fromSpec_preimage_self).op ≫ (homOfLE hj).op = 𝟙 _ :=
         Subsingleton.elim _ _
       rw [hinc]
       simp
-    apply (cancel_epi (Scheme.ΓSpecIso C).hom).1
-    have hspecIso : (Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.app V =
-        (Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op := by
+    apply (cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso C).hom).1
+    have hspecIso : (AlgebraicGeometry.Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.app V =
+        (AlgebraicGeometry.Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op := by
       simpa [C] using hV.ΓSpecIso_hom_fromSpec_app
     calc
-      (Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.appLE V ⊤ hj =
-          (Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.app V ≫
-          (Spec C).presheaf.map (homOfLE hj).op := rfl
-      _ = (Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op ≫
-            (Spec C).presheaf.map (homOfLE hj).op :=
-          congrArg (fun q => q ≫ (Spec C).presheaf.map (homOfLE hj).op) hspecIso
+      (AlgebraicGeometry.Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.appLE V ⊤ hj =
+          (AlgebraicGeometry.Scheme.ΓSpecIso C).hom ≫ hV.fromSpec.app V ≫
+          (AlgebraicGeometry.Spec C).presheaf.map (homOfLE hj).op := rfl
+      _ = (AlgebraicGeometry.Spec C).presheaf.map (eqToHom hV.fromSpec_preimage_self).op ≫
+            (AlgebraicGeometry.Spec C).presheaf.map (homOfLE hj).op :=
+          congrArg (fun q => q ≫ (AlgebraicGeometry.Spec C).presheaf.map (homOfLE hj).op) hspecIso
       _ = 𝟙 _ := hmapcomp
-      _ = (Scheme.ΓSpecIso C).hom ≫ (Scheme.ΓSpecIso C).inv := by simp
-  have hqapp : (Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq =
-      (Spec.map (CommRingCat.ofHom (algebraMap C E))).appTop := by
-    rw [Scheme.Hom.appLE]
-    have hqmap : homOfLE hq = 𝟙 (⊤ : (Spec (CommRingCat.of E)).Opens) :=
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso C).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso C).inv := by simp
+  have hqapp : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).appTop := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE]
+    have hqmap : homOfLE hq = 𝟙 (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of E)).Opens) :=
       Subsingleton.elim _ _
     rw [hqmap]
-    change (Spec.map (CommRingCat.ofHom (algebraMap C E))).app ⊤ ≫ 𝟙 _ = _
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).app ⊤ ≫ 𝟙 _ = _
     rw [CategoryTheory.Category.comp_id]
-  have hCE : g.appLE V ⊤ htop ≫ (Scheme.ΓSpecIso (CommRingCat.of E)).hom =
+  have hCE : g.appLE V ⊤ htop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom =
       CommRingCat.ofHom (algebraMap C E) := by
     calc
       _ = hV.fromSpec.appLE V ⊤ hj ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq ≫
-            (Scheme.ΓSpecIso (CommRingCat.of E)).hom := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).appLE ⊤ ⊤ hq ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom := by
         rw [← happ]
         exact CategoryTheory.Category.assoc _ _ _
-      _ = (Scheme.ΓSpecIso C).inv ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap C E))).appTop ≫
-            (Scheme.ΓSpecIso (CommRingCat.of E)).hom := by rw [hjapp, hqapp]
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso C).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C E))).appTop ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom := by rw [hjapp, hqapp]
       _ = CommRingCat.ofHom (algebraMap C E) := by
-        simp only [Scheme.ΓSpecIso_naturality]
-        have hIso : Scheme.ΓSpecIso C = Scheme.ΓSpecIso (CommRingCat.of (↑C)) := rfl
+        simp only [AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
+        have hIso : AlgebraicGeometry.Scheme.ΓSpecIso C = AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (↑C)) := rfl
         rw [← hIso]
         simp
   refine ⟨T', g, t', hgt, inferInstance, inferInstance, inferInstance, tau, iota,
-    Scheme.isLocalHom_stalkClosedPointTo' mD, hfactor, ?_, ?_⟩
+    AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo' mD, hfactor, ?_, ?_⟩
   · -- `rho = tau ∘ iota`
-    have hgerm := Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom rho)
-    have hcat : (Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫
-        T'.presheaf.germ ⊤ t' trivial ≫ Scheme.stalkClosedPointTo mD =
+    have hgerm := AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom rho)
+    have hcat : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫
+        T'.presheaf.germ ⊤ t' trivial ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo mD =
         CommRingCat.ofHom rho := by
-      rw [show T'.presheaf.germ ⊤ t' trivial ≫ Scheme.stalkClosedPointTo mD =
-        (Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ CommRingCat.ofHom rho from hgerm,
+      rw [show T'.presheaf.germ ⊤ t' trivial ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo mD =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ CommRingCat.ofHom rho from hgerm,
         Iso.inv_hom_id_assoc]
     exact (congrArg CommRingCat.Hom.hom hcat).symm
   · -- the composed clause
@@ -609,10 +611,10 @@ theorem exists_pointed_extension_of_finiteType_chartAlgebra
     have hbaseTau' : tau'.comp ((g.stalkMap t').hom.comp
         (eqToHom (congrArg (fun z => T.presheaf.stalk z) hgt).symm).hom) =
           algebraMap (T.presheaf.stalk t) D := rfl
-    have hsectTau' := section_comp_stalk_map g V hV ⊤ (isAffineOpen_top T') htop
+    have hsectTau' := section_comp_stalk_map g V hV ⊤ (AlgebraicGeometry.isAffineOpen_top T') htop
       t t' hgt htV (by trivial) D tau' hbaseTau'
     have hcat : CommRingCat.ofHom (algebraMap C E) ≫
-        ((Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).inv ≫
           T'.presheaf.germ ⊤ t' trivial ≫ CommRingCat.ofHom tau') =
         T.presheaf.germ V t htV ≫
           CommRingCat.ofHom (algebraMap (T.presheaf.stalk t) D) := by
@@ -645,9 +647,9 @@ factorisation of `σ'`: see
 `Stacks.ConormalApproximation`), where the inner application of 0CAX is made to
 `τ' ∘ (𝒪_{T,t} → 𝒪_{T₁,t₁})`, a map whose locality is exactly what the source does not assume. -/
 theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow_of_factors
-    {S T : Scheme.{u}} (f : T ⟶ S)
-    [IsNoetherian S] [IsNoetherian T]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (s : S) (t : T) (ht : f t = s)
     (sigma : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
@@ -658,8 +660,8 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow_of_factor
         algebraMap (S.presheaf.stalk s)
           (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (N : ℕ) (hN : 1 ≤ N) :
-    ∃ (T' : Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
-      (_ : LocallyOfFiniteType g) (_ : QuasiCompact g),
+    ∃ (T' : AlgebraicGeometry.Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
+      (_ : AlgebraicGeometry.LocallyOfFiniteType g) (_ : AlgebraicGeometry.QuasiCompact g),
       ∃ tau : T'.presheaf.stalk t' →+*
           AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s),
         IsLocalHom tau ∧
@@ -698,8 +700,8 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow_of_factor
   let beta : A →+* D := algebraMap A D
   let : IsLocalHom sigma := hsigma
   obtain ⟨U, hU, hsU, hsubU⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := s) (by simp)
-  obtain ⟨V, hV, htV, hsubV⟩ := exists_isAffineOpen_mem_and_subset
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := s) (by simp)
+  obtain ⟨V, hV, htV, hsubV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := f ⁻¹ᵁ U) (x := t) (show f t ∈ U from ht ▸ hsU)
   have hVU : V ≤ f ⁻¹ᵁ U := SetLike.coe_subset_coe.mp hsubV
   let R := Γ(S, U)
@@ -712,7 +714,7 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow_of_factor
   let : IsLocalization.AtPrime A p := hU.isLocalization_stalk ⟨s, hsU⟩
   let : IsNoetherianRing A :=
     IsLocalization.isNoetherianRing M A
-      (IsLocallyNoetherian.component_noetherian ⟨U, hU⟩)
+      (AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩)
   let : Algebra A D := inferInstance
   let γS : R →+* A := (S.presheaf.germ U s hsU).hom
   let γT : C →+* T.presheaf.stalk t := (T.presheaf.germ V t htV).hom
@@ -799,7 +801,7 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow_of_factor
     let : Algebra C (T.presheaf.stalk t) :=
       T.presheaf.algebra_section_stalk ⟨t, htV⟩
     let : IsLocalization.AtPrime (T.presheaf.stalk t) pT :=
-      IsAffineOpen.isLocalization_stalk hV ⟨t, htV⟩
+      AlgebraicGeometry.IsAffineOpen.isLocalization_stalk hV ⟨t, htV⟩
     have hstalk := agreement_mod_ideal_of_localization MT K sigma sigma' hsections
     simpa [K, beta] using hstalk a₀
 
@@ -812,9 +814,9 @@ This is the source's statement, in which the comparison maps `σ'` are required 
 which proves the agreement clause for every `σ'` factoring through the extension. -/
 @[stacks 0CAX]
 theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow
-    {S T : Scheme.{u}} (f : T ⟶ S)
-    [IsNoetherian S] [IsNoetherian T]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (s : S) (t : T) (ht : f t = s)
     (sigma : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
@@ -825,8 +827,8 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow
         algebraMap (S.presheaf.stalk s)
           (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (N : ℕ) (hN : 1 ≤ N) :
-    ∃ (T' : Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
-      (_ : LocallyOfFiniteType g) (_ : QuasiCompact g),
+    ∃ (T' : AlgebraicGeometry.Scheme.{u}) (g : T' ⟶ T) (t' : T') (hgt : g t' = t)
+      (_ : AlgebraicGeometry.LocallyOfFiniteType g) (_ : AlgebraicGeometry.QuasiCompact g),
       ∃ tau : T'.presheaf.stalk t' →+*
           AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s),
         IsLocalHom tau ∧
@@ -863,3 +865,4 @@ theorem exists_finiteType_pointed_extension_agree_mod_maximalIdeal_pow
   exact ⟨T', g, t', hgt, hft, hqc, tau, hloc, hfac, hbase, fun sigma' _ => hagree sigma'⟩
 
 end AlgebraicGeometry
+end Stacks

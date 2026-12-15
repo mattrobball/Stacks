@@ -79,15 +79,17 @@ unfolding that definition, which instance search does not do.
 * [Stacks Project, Tag 044F](https://stacks.math.columbia.edu/tag/044F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
   (G : GroupoidInAlgebraicSpaces C S hS B) (Z : Subfunctor G.objects.obj)
   (hZ : IsAlgebraicSpace C S hS Z.toFunctor)
@@ -168,3 +170,4 @@ theorem isPullback_restrictionTarget_of_isInvariantLocallyClosed
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

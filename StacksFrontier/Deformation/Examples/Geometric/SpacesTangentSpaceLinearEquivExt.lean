@@ -39,6 +39,7 @@ makes the bijection `k`-linear for the vector-space structure of Stacks 06IH
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,7 +54,7 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe w u
@@ -61,10 +62,10 @@ universe w u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- **The class map at `V = k` is bijective**: injective by Stacks 05YZ and 05Z1, surjective by
@@ -147,7 +148,7 @@ structure of 06IH) onto Ext^1_{O_X}(NL_{X/k}, O_X) of the naive cotangent comple
 acting through the structure morphism X -> Spec k; a deformation goes to the 0GQ5 class of the \
 extension 0 -> O_X -> O_X' -> O_X -> 0. The first display is registered separately"]
 def spaceTangentSpaceLinearEquivExt
-    [HasDerivedCategory.{w} (Space.NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))] :
+    [HasDerivedCategory.{w} (NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))] :
     letI : Fact (IsPredeformationCategory
         (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK)).p) :=
       ⟨(isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK).predeformation⟩
@@ -158,17 +159,17 @@ def spaceTangentSpaceLinearEquivExt
       ⟨Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
         (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
         (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK)⟩
-    letI := Space.naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+    letI := naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
       (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
     artinianTangentSpace Λ k (isomorphismClasses
         (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
         (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX
           toK).predeformation.cofibered) ≃ₗ[k]
-      DerivedCategory.Ext
-        (DerivedCategory.Q.obj (Space.naiveCotangentComplex B (Spec (.of Λ)) hΛ
+      CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj (naiveCotangentComplex B (Spec (.of Λ)) hΛ
           (spaceStructureMap B hΛ hSpec X hX toK)))
         ((DerivedCategory.singleFunctor _ 0).obj
-          (Space.naiveCotangentCoefficient B (Spec (.of Λ)) hΛ
+          (naiveCotangentCoefficient B (Spec (.of Λ)) hΛ
             (spaceStructureModule B hΛ (spaceOf B hΛ X hX)))) 1 :=
   letI : Fact (IsPredeformationCategory
       (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK)).p) :=
@@ -180,7 +181,7 @@ def spaceTangentSpaceLinearEquivExt
     ⟨Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
       (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
       (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK)⟩
-  letI := Space.naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+  letI := naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
     (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
   (spaceTangentSpaceLinearEquivExtModel B hΛ hSpec X hX toK).trans
     (spaceTangentExtRankOneLinearEquiv B hΛ hSpec X hX toK)
@@ -188,7 +189,7 @@ def spaceTangentSpaceLinearEquivExt
 /-- The second display is the class map followed by the comparison of `Ext¹` on the model with
 `Ext¹` of Stacks 0D0V. -/
 theorem spaceTangentSpaceLinearEquivExt_apply
-    [HasDerivedCategory.{w} (Space.NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))]
+    [HasDerivedCategory.{w} (NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))]
     (z : (associatedTangentSpaceSetFunctor (spaceDeformationBased B hΛ hSpec X hX toK)
       (spaceDeformation_cofibered B hΛ hSpec X hX toK)).obj (FGModuleCat.of k k)) :
     letI : Fact (IsPredeformationCategory
@@ -201,7 +202,7 @@ theorem spaceTangentSpaceLinearEquivExt_apply
       ⟨Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
         (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
         (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK)⟩
-    letI := Space.naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+    letI := naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
       (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
     spaceTangentSpaceLinearEquivExt B hΛ hSpec X hX toK z =
       spaceTangentExtRankOneLinearEquiv B hΛ hSpec X hX toK
@@ -212,3 +213,4 @@ theorem spaceTangentSpaceLinearEquivExt_apply
 end Deformation.Examples
 
 end
+end Stacks

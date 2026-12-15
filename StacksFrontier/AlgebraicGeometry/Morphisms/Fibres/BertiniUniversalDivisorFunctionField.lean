@@ -83,14 +83,14 @@ theorem isFractionRing_residueField_chartDivisorRing (c : D.Chart)
             D.universalDivisorScheme.evaluation (D.chartDivisorOpen c.U)
               (genericPoint D.universalDivisorScheme)
               (D.genericPoint_mem_chartDivisorOpen c) a := by
-  have : IsReduced (reducedChartDivisorRing c) := isReduced_of_noZeroDivisors
+  have : _root_.IsReduced (reducedChartDivisorRing c) := isReduced_of_noZeroDivisors
   obtain ⟨_, hfr, hcomp⟩ :=
-    (D.isAffineOpen_chartDivisorOpen c.U).exists_isFractionRing_residueField_genericPoint
-      (D.genericPoint_mem_chartDivisorOpen c)
+    (AlgebraicGeometry.IsAffineOpen.exists_isFractionRing_residueField_genericPoint (D.isAffineOpen_chartDivisorOpen c.U)
+      (D.genericPoint_mem_chartDivisorOpen c))
   let e : (Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) ⧸
         nilradical Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U)) ≃+*
       reducedChartDivisorRing c :=
-    (D.chartSubschemeΓEquiv c.U c.triv).quotientNilradical.trans
+    (RingEquiv.quotientNilradical (D.chartSubschemeΓEquiv c.U c.triv)).trans
       (nilradicalQuotEquivReducedChartDivisorRing c)
   refine ⟨_, (IsFractionRing.isFractionRing_iff_of_base_ringEquiv
     (S := D.universalDivisorScheme.residueField (genericPoint D.universalDivisorScheme)) e).mp

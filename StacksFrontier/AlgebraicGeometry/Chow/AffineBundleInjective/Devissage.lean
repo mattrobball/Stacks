@@ -86,7 +86,7 @@ private theorem fibreRestrict_apply_of_base_ne {m : ℤ} {n : ℕ} (a : MilnorCh
 it is the value of the chain over `f w`. -/
 def FibreFamily.sum {m : ℤ} {n : ℕ} (F : FibreFamily C sX f m n) : MilnorChainGroup C sX m n :=
   ⟨fun w ↦ (F.chain (f.base w.val)).val w, fun U hU ↦ by
-    obtain ⟨V, hV, hUV⟩ := exists_isCompact_opens_superset (hU.image f.continuous)
+    obtain ⟨V, hV, hUV⟩ := AlgebraicGeometry.exists_isCompact_opens_superset (hU.image f.continuous)
     refine ((F.finite V hV).biUnion fun y _ ↦ (F.chain y).property U hU).subset ?_
     rintro w ⟨hwU, hw⟩
     refine Set.mem_biUnion (x := f.base w.val) ⟨hUV ⟨w.val, hwU, rfl⟩, fun h ↦ hw ?_⟩ ⟨hwU, hw⟩
@@ -143,7 +143,7 @@ every quasi-compact open in a finite set. -/
 theorem finite_inter_image_support [QuasiCompact f] {m : ℤ} {n : ℕ}
     (a : MilnorChainGroup C sX m n) (W : Y.Opens) (hW : IsCompact (W : Set Y)) :
     {y : Y | y ∈ W ∧ ∃ ξ : pointsOfDimension C sX m, f.base ξ.val = y ∧ a.val ξ ≠ 0}.Finite := by
-  obtain ⟨V, hV, hWV⟩ := exists_isCompact_opens_superset
+  obtain ⟨V, hV, hWV⟩ := AlgebraicGeometry.exists_isCompact_opens_superset
     (QuasiCompact.isCompact_preimage (f := f) _ W.is_open' hW)
   refine ((a.property V hV).image fun ξ : pointsOfDimension C sX m ↦ f.base ξ.val).subset ?_
   rintro y ⟨hyW, ξ, rfl, hξ⟩

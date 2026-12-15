@@ -76,17 +76,19 @@ which carries the tag.
 * [Stacks Project, Tag 078F](https://stacks.math.columbia.edu/tag/078F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section InterEqualizer
 
-variable {ι : Type*} {T P : Scheme.{u}} [P.IsSeparated] (f g : ι → (T ⟶ P))
+variable {ι : Type*} {T P : AlgebraicGeometry.Scheme.{u}} [P.IsSeparated] (f g : ι → (T ⟶ P))
 
 /-- The ideal sheaf on `T` cutting out the common equalizer of the pairs `f i`, `g i`: the
 supremum of the ideal sheaves of the individual equalizers. -/
@@ -95,14 +97,14 @@ def interEqualizerIdeal : T.IdealSheafData :=
 
 /-- The scheme-theoretic intersection of the equalizers of `f i` and `g i`, as a closed
 subscheme of `T`. -/
-def interEqualizer : Scheme.{u} := (interEqualizerIdeal f g).subscheme
+def interEqualizer : AlgebraicGeometry.Scheme.{u} := (interEqualizerIdeal f g).subscheme
 
 /-- The closed immersion of the common equalizer of the families `f` and `g` into `T`. -/
 def interEqualizerι : interEqualizer f g ⟶ T := (interEqualizerIdeal f g).subschemeι
 
 /-- The inclusion of the intersection of the equalizers into `T` is a closed immersion. -/
-instance : IsClosedImmersion (interEqualizerι f g) :=
-  inferInstanceAs (IsClosedImmersion (interEqualizerIdeal f g).subschemeι)
+instance : AlgebraicGeometry.IsClosedImmersion (interEqualizerι f g) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (interEqualizerIdeal f g).subschemeι)
 
 /-- The inclusion of the intersection of the equalizers into `T` is a monomorphism. -/
 instance : Mono (interEqualizerι f g) :=
@@ -113,30 +115,30 @@ omit [P.IsSeparated] in
 cuts it out. -/
 @[simp]
 lemma ker_interEqualizerι : (interEqualizerι f g).ker = interEqualizerIdeal f g :=
-  Scheme.IdealSheafData.ker_subschemeι _
+  AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _
 
 omit [P.IsSeparated] in
 /-- A morphism equalizing every pair `f i`, `g i` kills the ideal sheaf of the intersection of
 the equalizers. -/
-lemma interEqualizerIdeal_le_ker {W : Scheme.{u}} (α : W ⟶ T)
+lemma interEqualizerIdeal_le_ker {W : AlgebraicGeometry.Scheme.{u}} (α : W ⟶ T)
     (h : ∀ i, α ≫ f i = α ≫ g i) : interEqualizerIdeal f g ≤ α.ker := by
   refine iSup_le fun i ↦ ?_
   rw [← equalizer.lift_ι α (h i)]
-  exact Scheme.Hom.le_ker_comp _ _
+  exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 /-- The factorization of a morphism equalizing every pair `f i`, `g i` through the
 intersection of the equalizers. -/
-def interEqualizerLift {W : Scheme.{u}} (α : W ⟶ T) (h : ∀ i, α ≫ f i = α ≫ g i) :
+def interEqualizerLift {W : AlgebraicGeometry.Scheme.{u}} (α : W ⟶ T) (h : ∀ i, α ≫ f i = α ≫ g i) :
     W ⟶ interEqualizer f g :=
-  IsClosedImmersion.lift (interEqualizerι f g) α
+  AlgebraicGeometry.IsClosedImmersion.lift (interEqualizerι f g) α
     (by rw [ker_interEqualizerι]; exact interEqualizerIdeal_le_ker f g α h)
 
 omit [P.IsSeparated] in
 /-- The factorization through the intersection of the equalizers recovers the morphism. -/
 @[reassoc (attr := simp)]
-lemma interEqualizerLift_ι {W : Scheme.{u}} (α : W ⟶ T) (h : ∀ i, α ≫ f i = α ≫ g i) :
+lemma interEqualizerLift_ι {W : AlgebraicGeometry.Scheme.{u}} (α : W ⟶ T) (h : ∀ i, α ≫ f i = α ≫ g i) :
     interEqualizerLift f g α h ≫ interEqualizerι f g = α :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The intersection of the equalizers does equalize every pair `f i`, `g i`. -/
 lemma interEqualizerι_comp (i : ι) :
@@ -144,9 +146,9 @@ lemma interEqualizerι_comp (i : ι) :
   have H : (equalizer.ι (f i) (g i)).ker ≤ (interEqualizerι f g).ker := by
     rw [ker_interEqualizerι]
     exact le_iSup (fun j ↦ (equalizer.ι (f j) (g j)).ker) i
-  have hfac : IsClosedImmersion.lift (equalizer.ι (f i) (g i)) (interEqualizerι f g) H ≫
+  have hfac : AlgebraicGeometry.IsClosedImmersion.lift (equalizer.ι (f i) (g i)) (interEqualizerι f g) H ≫
       equalizer.ι (f i) (g i) = interEqualizerι f g :=
-    IsClosedImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   rw [← hfac, Category.assoc, Category.assoc, equalizer.condition]
 
 end InterEqualizer
@@ -154,26 +156,26 @@ end InterEqualizer
 /-- The functor of `ι`-indexed tuples of morphisms to a scheme `P`: the `ι`-fold product of the
 functor of points of `P`. -/
 @[simps]
-def powPresheaf (ι : Type u) (P : Scheme.{u}) : Scheme.{u}ᵒᵖ ⥤ Type u where
+def powPresheaf (ι : Type u) (P : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u where
   obj T := ι → (T.unop ⟶ P)
   map φ := ↾fun x i ↦ φ.unop ≫ x i
 
 /-- Unification hint for `(powPresheaf ι P).obj (op W) = (ι → (W ⟶ P))`. -/
-unif_hint powPresheaf_obj_eq_pi (ι ι' : Type u) (P P' W W' : Scheme.{u}) where
+unif_hint powPresheaf_obj_eq_pi (ι ι' : Type u) (P P' W W' : AlgebraicGeometry.Scheme.{u}) where
   ι ≟ ι'
   P ≟ P'
   W ≟ W' ⊢
   (powPresheaf ι P).obj (op W) ≟ (ι' → (W' ⟶ P'))
 
 /-- A scheme-valued point of `powPresheaf ι P` is the tuple of its components. -/
-lemma powPresheaf_app_eq {ι : Type u} {P V : Scheme.{u}} {W : Scheme.{u}ᵒᵖ}
+lemma powPresheaf_app_eq {ι : Type u} {P V : AlgebraicGeometry.Scheme.{u}} {W : AlgebraicGeometry.Scheme.{u}ᵒᵖ}
     (G : yoneda.obj V ⟶ powPresheaf ι P) (β : W.unop ⟶ V) :
     G.app W β = fun i ↦ β ≫ yonedaEquiv G i := by
   simpa [yonedaEquiv_apply, TypeCat.ofHom_apply] using G.naturality_apply β.op (𝟙 V)
 
 /-- A tuple of compatible families of morphisms to `P` glues whenever each single family
 does. -/
-lemma isSheafFor_powPresheaf {ι : Type u} {P X : Scheme.{u}} {R : Presieve X}
+lemma isSheafFor_powPresheaf {ι : Type u} {P X : AlgebraicGeometry.Scheme.{u}} {R : Presieve X}
     (h : Presieve.IsSheafFor (yoneda.obj P) R) :
     Presieve.IsSheafFor (powPresheaf ι P) R := by
   classical
@@ -192,8 +194,8 @@ lemma isSheafFor_powPresheaf {ι : Type u} {P X : Scheme.{u}} {R : Presieve X}
     exact ht' i (s i) fun Y p hp ↦ by simpa [y] using congrFun (hs p hp) i
 
 /-- Tuples of morphisms to a scheme form a sheaf for every subcanonical topology. -/
-lemma isSheaf_powPresheaf {ι : Type u} {P : Scheme.{u}}
-    (J : GrothendieckTopology Scheme.{u}) [J.Subcanonical] :
+lemma isSheaf_powPresheaf {ι : Type u} {P : AlgebraicGeometry.Scheme.{u}}
+    (J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}) [J.Subcanonical] :
     Presheaf.IsSheaf J (powPresheaf ι P) := by
   rw [isSheaf_iff_isSheaf_of_type]
   intro X S hS
@@ -202,12 +204,12 @@ lemma isSheaf_powPresheaf {ι : Type u} {P : Scheme.{u}}
 
 namespace powPresheaf
 
-variable {ι : Type u} {P : Scheme.{u}} [P.IsSeparated] {U V : Scheme.{u}}
+variable {ι : Type u} {P : AlgebraicGeometry.Scheme.{u}} [P.IsSeparated] {U V : AlgebraicGeometry.Scheme.{u}}
   (A : yoneda.obj U ⟶ powPresheaf ι P) (B : yoneda.obj V ⟶ powPresheaf ι P)
 
 /-- The fibre product of two scheme-valued points of `powPresheaf ι P`: the intersection,
 inside `U × V`, of the equalizers of the two component families. -/
-def fibre : Scheme.{u} :=
+def fibre : AlgebraicGeometry.Scheme.{u} :=
   interEqualizer (fun i ↦ (prod.fst : U ⨯ V ⟶ U) ≫ yonedaEquiv A i)
     (fun i ↦ (prod.snd : U ⨯ V ⟶ V) ≫ yonedaEquiv B i)
 
@@ -223,14 +225,14 @@ lemma fibreι_comp (i : ι) :
   interEqualizerι_comp _ _ i
 
 /-- A pair of morphisms whose component families agree factors through the fibre product. -/
-def fibreLift {W : Scheme.{u}} (α : W ⟶ U) (β : W ⟶ V)
+def fibreLift {W : AlgebraicGeometry.Scheme.{u}} (α : W ⟶ U) (β : W ⟶ V)
     (h : ∀ i, α ≫ yonedaEquiv A i = β ≫ yonedaEquiv B i) : W ⟶ fibre A B :=
   interEqualizerLift _ _ (prod.lift α β) fun i ↦ by simpa using h i
 
 omit [P.IsSeparated] in
 /-- The factorization through the fibre product recovers the pair of morphisms. -/
 @[reassoc (attr := simp)]
-lemma fibreLift_ι {W : Scheme.{u}} (α : W ⟶ U) (β : W ⟶ V)
+lemma fibreLift_ι {W : AlgebraicGeometry.Scheme.{u}} (α : W ⟶ U) (β : W ⟶ V)
     (h : ∀ i, α ≫ yonedaEquiv A i = β ≫ yonedaEquiv B i) :
     fibreLift A B α β h ≫ fibreι A B = prod.lift α β :=
   interEqualizerLift_ι ..
@@ -245,7 +247,7 @@ lemma comm_fibre :
 
 omit [P.IsSeparated] in
 /-- The component families of a pullback cone over `A` and `B` agree pointwise. -/
-lemma coneCondition (s : PullbackCone A B) (W : Scheme.{u}ᵒᵖ) (z : s.pt.obj W) (i : ι) :
+lemma coneCondition (s : PullbackCone A B) (W : AlgebraicGeometry.Scheme.{u}ᵒᵖ) (z : s.pt.obj W) (i : ι) :
     s.fst.app W z ≫ yonedaEquiv A i = s.snd.app W z ≫ yonedaEquiv B i := by
   have h₁ : A.app W (s.fst.app W z) = fun j ↦ s.fst.app W z ≫ yonedaEquiv A j :=
     powPresheaf_app_eq A _
@@ -273,22 +275,22 @@ def coneLift (s : PullbackCone A B) : s.pt ⟶ yoneda.obj (fibre A B) where
 omit [P.IsSeparated] in
 /-- The components of the morphism induced by a pullback cone. -/
 @[simp]
-lemma coneLift_app (s : PullbackCone A B) (W : Scheme.{u}ᵒᵖ) (z : s.pt.obj W) :
+lemma coneLift_app (s : PullbackCone A B) (W : AlgebraicGeometry.Scheme.{u}ᵒᵖ) (z : s.pt.obj W) :
     (coneLift A B s).app W z =
       fibreLift A B (s.fst.app W z) (s.snd.app W z) (coneCondition A B s W z) :=
   rfl
 
 /-- Morphisms of presheaves are equal if they agree on all sections. -/
-private lemma ext_of_app_apply {F G : Scheme.{u}ᵒᵖ ⥤ Type u} {a b : F ⟶ G}
+private lemma ext_of_app_apply {F G : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u} {a b : F ⟶ G}
     (h : ∀ W z, a.app W z = b.app W z) : a = b :=
   NatTrans.ext (funext fun W ↦ ConcreteCategory.hom_ext _ _ (h W))
 
 /-- Composing the morphism induced by a pullback cone with a morphism out of the fibre product
 and evaluating at a section. -/
-private lemma coneLift_comp_app {ι : Type u} {P U V : Scheme.{u}}
+private lemma coneLift_comp_app {ι : Type u} {P U V : AlgebraicGeometry.Scheme.{u}}
     (A : yoneda.obj U ⟶ powPresheaf ι P) (B : yoneda.obj V ⟶ powPresheaf ι P)
-    (s : PullbackCone A B) {X : Scheme.{u}} (q : U ⨯ V ⟶ X)
-    (W : Scheme.{u}ᵒᵖ) (z : s.pt.obj W) :
+    (s : PullbackCone A B) {X : AlgebraicGeometry.Scheme.{u}} (q : U ⨯ V ⟶ X)
+    (W : AlgebraicGeometry.Scheme.{u}ᵒᵖ) (z : s.pt.obj W) :
     (coneLift A B s ≫ yoneda.map (fibreι A B ≫ q)).app W z =
       prod.lift (s.fst.app W z) (s.snd.app W z) ≫ q := by
   simp only [NatTrans.comp_app, CategoryTheory.comp_apply, yoneda_map_app, TypeCat.ofHom_apply,
@@ -337,11 +339,11 @@ lemma isPullback_fibre :
 
 end powPresheaf
 
-variable {ι : Type u} {P : Scheme.{u}} [P.IsSeparated]
+variable {ι : Type u} {P : AlgebraicGeometry.Scheme.{u}} [P.IsSeparated]
 
 /-- Every scheme-valued point of `powPresheaf ι P` is a representable morphism of presheaves,
 when `P` is separated. -/
-theorem relativelyRepresentable_yonedaEquiv_symm_powPresheaf (U : Scheme.{u})
+theorem relativelyRepresentable_yonedaEquiv_symm_powPresheaf (U : AlgebraicGeometry.Scheme.{u})
     (ξ : (powPresheaf ι P).obj (op U)) :
     yoneda.relativelyRepresentable (yonedaEquiv.symm ξ) := fun {_} G ↦
   ⟨powPresheaf.fibre (yonedaEquiv.symm ξ) G, powPresheaf.fibreι _ G ≫ prod.snd,
@@ -351,26 +353,26 @@ theorem relativelyRepresentable_yonedaEquiv_symm_powPresheaf (U : Scheme.{u})
 representable. -/
 theorem relativelyRepresentable_diag_powPresheaf :
     yoneda.relativelyRepresentable (diag (powPresheaf ι P)) :=
-  ((yoneda_relativelyRepresentable_diag_tfae (powPresheaf ι P)).out 2 1).mp
+  ((CategoryTheory.yoneda_relativelyRepresentable_diag_tfae (powPresheaf ι P)).out 2 1).mp
     relativelyRepresentable_yonedaEquiv_symm_powPresheaf
 
 /-- The integral model of projective `n`-space is separated, being proper over the terminal
 scheme. -/
 instance isSeparated_projectiveSpaceAtUniverse (n : ℕ) :
-    Scheme.IsSeparated (projectiveSpaceAtUniverse.{u} n) := by
+    AlgebraicGeometry.Scheme.IsSeparated (projectiveSpaceAtUniverse.{u} n) := by
   have := isProper_terminalFrom_projectiveSpaceAtUniverse.{u} n
   exact ⟨inferInstance⟩
 
 /-- The functor `(ℙ¹)^∞` sending a scheme `T` to the set of sequences of morphisms
 `T ⟶ ℙ¹`. -/
-def projectiveLinePow : Scheme.{u}ᵒᵖ ⥤ Type u :=
+def projectiveLinePow : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u :=
   powPresheaf (ULift.{u} ℕ) (projectiveSpaceAtUniverse.{u} 1)
 
 /-- `(ℙ¹)^∞` satisfies the sheaf condition for the fpqc topology, being a product of copies of
 the functor of points of `ℙ¹`. This is the sheaf clause of Stacks 078F, assembled into the full
 statement in `AlgebraicGeometry.ProjectiveLinePow.exists_fpqc_sheaf_not_isAlgebraicSpace`. -/
 theorem isSheaf_fpqc_projectiveLinePow :
-    Presheaf.IsSheaf Scheme.fpqcTopology.{u} projectiveLinePow.{u} :=
+    Presheaf.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} projectiveLinePow.{u} :=
   isSheaf_powPresheaf _
 
 /-- The diagonal of `(ℙ¹)^∞` is representable. This is the diagonal clause of Stacks 078F,
@@ -383,3 +385,4 @@ theorem relativelyRepresentable_diag_projectiveLinePow :
 end AlgebraicGeometry
 
 end
+end Stacks

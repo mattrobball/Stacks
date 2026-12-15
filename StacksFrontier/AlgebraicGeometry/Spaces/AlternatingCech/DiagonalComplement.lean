@@ -95,9 +95,10 @@ Koszul complex a resolution, not what makes `W` a space with a free action.
 * [Stacks Project, Tag 0726](https://stacks.math.columbia.edu/tag/0726)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -150,10 +151,11 @@ theorem permProdAut_hom (σ : Equiv.Perm (Fin n)) :
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -241,7 +243,7 @@ abbrev selfProd (U : SpacesEtale B S hS X) (n : ℕ) : SpacesEtale B S hS X :=
 /-- The fibre square `U ×_X U` of an object of the spaces-étale site of `X`, as the fibre
 product over the final object of that site. -/
 abbrev prodTwo (U : SpacesEtale B S hS X) : SpacesEtale B S hS X :=
-  pullback (toFinal B S hS U) (toFinal B S hS U)
+  Limits.pullback (toFinal B S hS U) (toFinal B S hS U)
 
 /-- The diagonal `U ⟶ U ×_X U`. -/
 def diagTwo (U : SpacesEtale B S hS X) : U ⟶ prodTwo B S hS X U :=
@@ -284,11 +286,11 @@ theorem projPair_comp_snd (U : SpacesEtale B S hS X) (n : ℕ) (i j : Fin n) :
 and `j` is projecting onto the factors of index `σ⁻¹ i` and `σ⁻¹ j`. -/
 theorem permProd_comp_projPair (U : SpacesEtale B S hS X) (n : ℕ) (σ : Equiv.Perm (Fin n))
     (i j : Fin n) :
-    permProd U n σ ≫ projPair B S hS X U n i j =
+    CategoryTheory.Limits.permProd U n σ ≫ projPair B S hS X U n i j =
       projPair B S hS X U n (σ⁻¹ i) (σ⁻¹ j) := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, projPair_comp_fst, projPair_comp_fst, permProd_π]
-  · rw [Category.assoc, projPair_comp_snd, projPair_comp_snd, permProd_π]
+  · rw [Category.assoc, projPair_comp_fst, projPair_comp_fst, CategoryTheory.Limits.permProd_π]
+  · rw [Category.assoc, projPair_comp_snd, projPair_comp_snd, CategoryTheory.Limits.permProd_π]
 
 /-- A morphism into `U^n` whose two prescribed components agree factors through the diagonal of
 `U ×_X U`. -/
@@ -582,7 +584,7 @@ theorem diagonalComplementPoints_pointsMap_permProd (U : SpacesEtale B S hS X) (
     {x : points B S hS (underlying B S hS X (selfProd B S hS X U n)).obj}
     (hx : x ∈ diagonalComplementPoints B S hS X U n) :
     pointsMap B S hS (underlying B S hS X (selfProd B S hS X U n)).obj
-        ((toSpaces B S hS X).map (permProd U n σ)).hom x ∈
+        ((toSpaces B S hS X).map (CategoryTheory.Limits.permProd U n σ)).hom x ∈
       diagonalComplementPoints B S hS X U n := by
   rw [mem_diagonalComplementPoints_iff]
   intro i j hij hmem
@@ -596,7 +598,7 @@ def diagonalComplementPerm (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (σ : Equiv.Perm (Fin n)) :
     diagonalComplement B S hS X U n hsep ⟶ diagonalComplement B S hS X U n hsep :=
   diagonalComplementLift B S hS X U n hsep
-    (diagonalComplementι B S hS X U n hsep ≫ permProd U n σ) (by
+    (diagonalComplementι B S hS X U n hsep ≫ CategoryTheory.Limits.permProd U n σ) (by
       intro y
       rw [pointsMap_toSpaces_map_comp]
       exact diagonalComplementPoints_pointsMap_permProd B S hS X U n σ
@@ -608,7 +610,7 @@ factors of `U^n` by `σ`. -/
 theorem diagonalComplementPerm_ι (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (σ : Equiv.Perm (Fin n)) :
     diagonalComplementPerm B S hS X U n hsep σ ≫ diagonalComplementι B S hS X U n hsep =
-      diagonalComplementι B S hS X U n hsep ≫ permProd U n σ :=
+      diagonalComplementι B S hS X U n hsep ≫ CategoryTheory.Limits.permProd U n σ :=
   diagonalComplementLift_ι B S hS X U n hsep _ _
 
 /-- Permuting the factors of `W` by `σ` and then by `τ` permutes them by `τ * σ`. -/
@@ -619,7 +621,7 @@ theorem diagonalComplementPerm_comp (U : SpacesEtale B S hS X) (n : ℕ)
       diagonalComplementPerm B S hS X U n hsep (τ * σ) := by
   refine diagonalComplement_hom_ext B S hS X U n hsep ?_
   rw [Category.assoc, diagonalComplementPerm_ι, ← Category.assoc, diagonalComplementPerm_ι,
-    Category.assoc, permProd_comp, diagonalComplementPerm_ι]
+    Category.assoc, CategoryTheory.Limits.permProd_comp, diagonalComplementPerm_ι]
 
 /-- The identity permutation acts on `W` as the identity. -/
 @[simp]
@@ -627,7 +629,7 @@ theorem diagonalComplementPerm_one (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) :
     diagonalComplementPerm B S hS X U n hsep 1 = 𝟙 _ := by
   refine diagonalComplement_hom_ext B S hS X U n hsep ?_
-  rw [diagonalComplementPerm_ι, permProd_one, Category.comp_id, Category.id_comp]
+  rw [diagonalComplementPerm_ι, CategoryTheory.Limits.permProd_one, Category.comp_id, Category.id_comp]
 
 /-- **Stacks 0726.** The action of the symmetric group on `n` letters on `W` by permuting the
 factors of `U^n`.  It is an action over `X` because `W` and the permutations of the factors
@@ -683,7 +685,7 @@ private theorem diagonalComplementPerm_comp_ι_π (U : SpacesEtale B S hS X) (n 
     diagonalComplementPerm B S hS X U n hsep σ ≫
         diagonalComplementι B S hS X U n hsep ≫ Pi.π (fun _ : Fin n => U) i =
       diagonalComplementι B S hS X U n hsep ≫ Pi.π (fun _ : Fin n => U) (σ⁻¹ i) := by
-  rw [← Category.assoc, diagonalComplementPerm_ι, Category.assoc, permProd_π]
+  rw [← Category.assoc, diagonalComplementPerm_ι, Category.assoc, CategoryTheory.Limits.permProd_π]
 
 /-- **Stacks 0726.** The action of the symmetric group on `W` is free: an object of the site
 carrying a morphism to `W` fixed by a permutation `σ ≠ 1` has no points.
@@ -780,7 +782,7 @@ the action of the symmetric group: the presheaf whose sheafification is `ℤ(sig
 abbrev signTwistPresheaf (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) :
     (SpacesEtale B S hS X)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
-  characterTwistPresheaf (diagonalComplement B S hS X U n hsep)
+  CategoryTheory.characterTwistPresheaf (diagonalComplement B S hS X U n hsep)
     (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign
 
 /-- The map from the sign-twisted free abelian presheaf on `W` to the `n`-th exterior power of
@@ -795,11 +797,11 @@ def signTwistToExteriorPowerApp (U : SpacesEtale B S hS X) (n : ℕ)
     (FreeAddCommGroup.lift fun φ : V.unop ⟶ diagonalComplement B S hS X U n hsep =>
       signTwistWedge B S hS X U n hsep φ) (by
       intro x hx
-      refine (show characterRelations (diagonalComplement B S hS X U n hsep)
+      refine (show CategoryTheory.characterRelations (diagonalComplement B S hS X U n hsep)
           (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign V.unop ≤
           (FreeAddCommGroup.lift fun φ : V.unop ⟶ diagonalComplement B S hS X U n hsep =>
             signTwistWedge B S hS X U n hsep φ).ker from ?_) hx
-      rw [characterRelations, AddSubgroup.closure_le]
+      rw [CategoryTheory.characterRelations, AddSubgroup.closure_le]
       rintro y ⟨g, φ, rfl⟩
       simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, map_zsmul,
         FreeAddCommGroup.lift_apply_of, sub_eq_zero]
@@ -812,7 +814,7 @@ theorem signTwistToExteriorPowerApp_twistedGenerator (U : SpacesEtale B S hS X) 
     (hsep : IsSeparated B S hS U.obj.hom.hom) (V : (SpacesEtale B S hS X)ᵒᵖ)
     (φ : V.unop ⟶ diagonalComplement B S hS X U n hsep) :
     (signTwistToExteriorPowerApp B S hS X U n hsep V)
-        (twistedGenerator (diagonalComplement B S hS X U n hsep)
+        (CategoryTheory.twistedGenerator (diagonalComplement B S hS X U n hsep)
           (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign φ) =
       signTwistWedge B S hS X U n hsep φ :=
   FreeAddCommGroup.lift_apply_of _ _
@@ -828,15 +830,15 @@ def signTwistToExteriorPower (U : SpacesEtale B S hS X) (n : ℕ)
   naturality := by
     intro V₁ V₂ m
     apply AddCommGrpCat.hom_ext
-    refine characterRelations_hom_ext (diagonalComplement B S hS X U n hsep)
+    refine CategoryTheory.characterRelations_hom_ext (diagonalComplement B S hS X U n hsep)
       (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign _ _ fun φ => ?_
     change (signTwistToExteriorPowerApp B S hS X U n hsep V₂)
-        (twistedGenerator (diagonalComplement B S hS X U n hsep)
+        (CategoryTheory.twistedGenerator (diagonalComplement B S hS X U n hsep)
           (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign (m.unop ≫ φ)) =
       (AddCommGrpCat.presheafExteriorPower
           (freeAbelianRepresentablePresheaf B S hS X U) n).map m
         ((signTwistToExteriorPowerApp B S hS X U n hsep V₁)
-          (twistedGenerator (diagonalComplement B S hS X U n hsep)
+          (CategoryTheory.twistedGenerator (diagonalComplement B S hS X U n hsep)
             (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign φ))
     rw [signTwistToExteriorPowerApp_twistedGenerator,
       signTwistToExteriorPowerApp_twistedGenerator]
@@ -856,7 +858,7 @@ character of the action of the symmetric group on `W`. -/
 abbrev signTwist (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) :
     Sheaf (topology B S hS X) AddCommGrpCat.{u + 1} :=
-  characterTwist (diagonalComplement B S hS X U n hsep)
+  CategoryTheory.characterTwist (diagonalComplement B S hS X U n hsep)
     (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign (topology B S hS X)
 
 /-- **Stacks 0726.** The canonical map `ℤ(sign) ⟶ K^p` from the sign twist of `W_p` to the
@@ -879,15 +881,15 @@ def koszulHomToSignSections (U : SpacesEtale B S hS X) (p : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     AddCommGrpCat.of ((koszulComplex B S hS X U).X p ⟶ F) ⟶
-      AddCommGrpCat.of (characterSections (diagonalComplement B S hS X U (p + 1) hsep)
+      AddCommGrpCat.of (CategoryTheory.characterSections (diagonalComplement B S hS X U (p + 1) hsep)
         (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign F.obj) :=
   AddCommGrpCat.ofHom (AddMonoidHom.mk'
-    (fun g => characterTwistHomEquiv (diagonalComplement B S hS X U (p + 1) hsep)
+    (fun g => CategoryTheory.characterTwistHomEquiv (diagonalComplement B S hS X U (p + 1) hsep)
       (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign (topology B S hS X) F
       (signTwistToKoszul B S hS X U p hsep ≫ g)) (by
         intro g₁ g₂
         refine Subtype.ext ?_
-        simp only [AddSubgroup.coe_add, characterTwistHomEquiv_apply, Preadditive.comp_add]
+        simp only [AddSubgroup.coe_add, CategoryTheory.characterTwistHomEquiv_apply, Preadditive.comp_add]
         rfl))
 
 /-- **Stacks 0726.** The map from `Hom(K^p, ℱ)` to the `S_{p+1}`-anti-invariant sections of `ℱ`
@@ -902,7 +904,7 @@ theorem koszulHomToSignSections_naturality (U : SpacesEtale B S hS X) (p : ℕ)
         F'.obj.obj (op (diagonalComplement B S hS X U (p + 1) hsep))) =
       k.hom.app (op (diagonalComplement B S hS X U (p + 1) hsep))
         (((koszulHomToSignSections B S hS X U p hsep F).hom g).val) := by
-  have h := characterTwistHomEquiv_comp (diagonalComplement B S hS X U (p + 1) hsep)
+  have h := CategoryTheory.characterTwistHomEquiv_comp (diagonalComplement B S hS X U (p + 1) hsep)
     (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign (topology B S hS X)
     (signTwistToKoszul B S hS X U p hsep ≫ g) k
   rw [Category.assoc] at h
@@ -913,3 +915,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

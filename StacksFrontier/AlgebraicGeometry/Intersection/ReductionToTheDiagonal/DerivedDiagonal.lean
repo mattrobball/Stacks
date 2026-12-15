@@ -80,7 +80,7 @@ raised so that the locally small model arriving with the imports does not compet
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
@@ -187,20 +187,20 @@ variable [IsSeparated f]
 
 /-- `𝒪_Δ = Δ_*𝒪_X`, the structure sheaf of the diagonal as an `𝒪_{X ×_S X}`-module. -/
 abbrev diagonalStructureModule :
-    SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace) :=
+    SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace) :=
   (modulePushforward (pullback.diagonal f).toLRSHom.toShHom).obj
     (SheafOfModules.unit (structureSheafRing X.toRingedSpace))
 
 /-- `Δ_*` on derived categories: the functor induced by the exact functor `Δ_*`. -/
 abbrev diagonalPushforward :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ⥤
-      DerivedCategory (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) :=
+      DerivedCategory (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) :=
   (modulePushforward (pullback.diagonal f).toLRSHom.toShHom).mapDerivedCategory
 
 /-- `𝒪_Δ[0] ≅ Δ_*(𝒪_X[0])`. -/
 def diagonalStructureModuleIso :
     (DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) 0).obj
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) 0).obj
           (diagonalStructureModule f) ≅
       Stacks.Duality.TensorHomTorAmplitude.pushforwardDerivedStructureSheaf
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion (pullback.diagonal f)) :=
@@ -211,14 +211,14 @@ def diagonalStructureModuleIso :
 `𝒪_Δ ⊗^L (Lpr₁^*K ⊗^L Lpr₂^*M) ≅ Δ_*(K ⊗^L M)`, naturally in the pair `(K, M)`. -/
 def diagonalTensorIso :
     exteriorDerivedTensor (pullback.fst f f).toLRSHom.toShHom (pullback.snd f f).toLRSHom.toShHom ⋙
-        (derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).obj
+        (derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).obj
           ((DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) 0).obj
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) 0).obj
           (diagonalStructureModule f)) ≅
       Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf) ⋙
         diagonalPushforward f :=
   Functor.isoWhiskerLeft _
-      ((derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).mapIso
+      ((derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).mapIso
           (diagonalStructureModuleIso f) ≪≫
         Stacks.Duality.TensorHomTorAmplitude.tensorPushforwardStructureSheafNatIso
           (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion (pullback.diagonal f))) ≪≫
@@ -233,7 +233,7 @@ the projection-formula morphism of [Stacks, Tag 0B53] followed by the unit const
 theorem diagonalTensorIso_hom :
     (diagonalTensorIso f).hom =
       Functor.whiskerLeft _
-          ((derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).map
+          ((derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).map
               (diagonalStructureModuleIso f).hom ≫
             (Stacks.Duality.TensorHomTorAmplitude.tensorPushforwardStructureSheafNatIso
               (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
@@ -261,9 +261,9 @@ def derivedDiagonalIsos :
         derivedPullback (pullback.diagonal f).toLRSHom.toShHom ≅
       Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf)) ×
     (exteriorDerivedTensor (pullback.fst f f).toLRSHom.toShHom (pullback.snd f f).toLRSHom.toShHom ⋙
-        (derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).obj
+        (derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).obj
           ((DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) 0).obj
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) 0).obj
           (diagonalStructureModule f)) ≅
       Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf) ⋙
         diagonalPushforward f) :=

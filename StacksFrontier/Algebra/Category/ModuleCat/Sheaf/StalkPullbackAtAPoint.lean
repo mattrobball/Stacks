@@ -88,7 +88,7 @@ variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
 is a point of the source topos by Stacks 00YA part (1); composing it with the morphism of topoi
 underlying `f` gives a point of the target topos, Stacks 05V2. -/
 def targetToposPoint : PointOfTopos.{w, v', u'} Y.J :=
-  f.toToposHom.compPoint Φ.pointOfTopos
+  f.toToposHom.compPoint (CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)
 
 /-- **The point `q = f ∘ Φ` of the target site.**  The composite point of the target topos,
 presented by a point of the target site through Stacks 00YA part (2). -/

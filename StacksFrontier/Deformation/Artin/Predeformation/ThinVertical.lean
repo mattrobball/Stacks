@@ -43,11 +43,12 @@ Suppose that `𝒳` is *thin over the site*: a morphism of `𝒳` is determined 
 * [Stacks Project, Tag 07T4](https://stacks.math.columbia.edu/tag/07T4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -87,9 +88,9 @@ end Identifications
 section
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {iΛ : Spec (.of Λ) ⟶ S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x₀ : X}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x₀ : X}
 variable {hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
   (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
@@ -136,7 +137,7 @@ public theorem DeformationMorphism.eq_of_ringHom_eq
     (h : u.ringHom = v.ringHom) : u = v := by
   refine DeformationMorphism.ext_of_components iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ h ?_
   refine hthin u.arrow v.arrow
-    (BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext ?_))
+    (AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext ?_))
   change ((p ⋙ Over.post B.inclusion).map u.arrow).left =
     ((p ⋙ Over.post B.inclusion).map v.arrow).left
   rw [u.arrow_left_eq, v.arrow_left_eq, h]
@@ -146,7 +147,7 @@ the site. -/
 public theorem DeformationObject.point_eq_of_algebra_eq
     (a b : DeformationObject iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀)
     (halg : a.algebra = b.algebra) : p.obj b.point = p.obj a.point :=
-  BigFppfOver.obj_injective_post_inclusion B S hS
+  AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion B S hS
     (b.base.trans
       ((congrArg
         (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k =>
@@ -189,7 +190,7 @@ public def verticalDeformationMorphism
   arrow := u
   triangle := by
     refine hthin (b.arrow ≫ u) a.arrow
-      (BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext ?_))
+      (AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext ?_))
     change ((p ⋙ Over.post B.inclusion).map (b.arrow ≫ u)).left =
       ((p ⋙ Over.post B.inclusion).map a.arrow).left
     rw [Functor.map_comp, Over.comp_left, verticalArrow_left_eq a b halg u hu,
@@ -211,9 +212,9 @@ end
 section Category
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {iΛ : Spec (.of Λ) ⟶ S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x₀ : X}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x₀ : X}
 variable {hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
   (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
@@ -265,3 +266,4 @@ end Category
 end Deformation.Artin
 
 end
+end Stacks

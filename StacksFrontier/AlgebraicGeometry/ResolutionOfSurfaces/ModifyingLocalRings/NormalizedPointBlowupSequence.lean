@@ -132,17 +132,17 @@ namespace AlgebraicGeometry
 
 /-- An isomorphism of schemes whose quasi-compact opens have finitely many irreducible components
 lifts to an isomorphism of their normalizations, compatibly with the normalization morphisms. -/
-theorem exists_normalizationScheme_iso_of_iso {A B : Scheme.{u}} (d : A ≅ B)
+theorem _root_.Stacks.AlgebraicGeometry.exists_normalizationScheme_iso_of_iso {A B : Scheme.{u}} (d : A ≅ B)
     (hA : ∀ U : A.Opens, IsCompact (U : Set A) → (irreducibleComponents U).Finite)
     (hB : ∀ U : B.Opens, IsCompact (U : Set B) → (irreducibleComponents U).Finite) :
-    ∃ e : A.normalizationScheme hA ≅ B.normalizationScheme hB,
-      e.hom ≫ B.normalization hB = A.normalization hA ≫ d.hom := by
-  have hsq := isPullback_normalizationSchemeMap_of_etale d.hom hB
-  have hiso : IsIso (normalizationSchemeMap d.hom
-      (finite_irreducibleComponents_of_smooth d.hom hB) hB) := hsq.flip.isIso_snd_of_isIso
-  exact ⟨asIso (normalizationSchemeMap d.hom
-      (finite_irreducibleComponents_of_smooth d.hom hB) hB),
-    normalizationSchemeMap_normalization d.hom _ hB⟩
+    ∃ e : (Stacks.AlgebraicGeometry.Scheme.normalizationScheme A hA) ≅ (Stacks.AlgebraicGeometry.Scheme.normalizationScheme B hB),
+      e.hom ≫ (Stacks.AlgebraicGeometry.Scheme.normalization B hB) = (Stacks.AlgebraicGeometry.Scheme.normalization A hA) ≫ d.hom := by
+  have hsq := Stacks.AlgebraicGeometry.isPullback_normalizationSchemeMap_of_etale d.hom hB
+  have hiso : IsIso (Stacks.AlgebraicGeometry.normalizationSchemeMap d.hom
+      (Stacks.AlgebraicGeometry.finite_irreducibleComponents_of_smooth d.hom hB) hB) := hsq.flip.isIso_snd_of_isIso
+  exact ⟨asIso (Stacks.AlgebraicGeometry.normalizationSchemeMap d.hom
+      (Stacks.AlgebraicGeometry.finite_irreducibleComponents_of_smooth d.hom hB) hB),
+    Stacks.AlgebraicGeometry.normalizationSchemeMap_normalization d.hom _ hB⟩
 
 end AlgebraicGeometry
 
@@ -201,7 +201,7 @@ theorem FactorsAsNormalizedPointBlowups.step {X : Scheme.{u}} {T : Set X} {Z : S
       (Stacks.Blowup.normalizedBlowUp Z hZ z hz ≫ p) := by
   obtain ⟨Y, f, hchain, e, he⟩ := h
   have hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite :=
-    finite_irreducibleComponents_of_smooth e.inv hZ
+    AlgebraicGeometry.finite_irreducibleComponents_of_smooth e.inv hZ
   have hz' : IsClosed ({e.hom z} : Set Y) := by
     have hset : ({e.hom z} : Set Y) = e.inv ⁻¹' ({z} : Set Z) := by
       ext y
@@ -221,7 +221,7 @@ theorem FactorsAsNormalizedPointBlowups.step {X : Scheme.{u}} {T : Set X} {Z : S
   obtain ⟨_, hideal⟩ :=
     AlgebraicGeometry.vanishingIdeal_singleton_comap_of_isIso e.hom (e.hom z) hz' z rfl
   have key : ∀ K : Z.IdealSheafData, K = J.comap e.hom →
-      ∃ d : blowUp K ≅ blowUp J, d.hom ≫ blowUpToBase J = blowUpToBase K ≫ e.hom := by
+      ∃ d : AlgebraicGeometry.blowUp K ≅ AlgebraicGeometry.blowUp J, d.hom ≫ AlgebraicGeometry.blowUpToBase J = AlgebraicGeometry.blowUpToBase K ≫ e.hom := by
     intro K hK
     cases hK
     exact AlgebraicGeometry.exists_blowUp_iso_comap_of_isIso e.hom J
@@ -232,12 +232,12 @@ theorem FactorsAsNormalizedPointBlowups.step {X : Scheme.{u}} {T : Set X} {Z : S
     (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hY)
   have hstep : m.hom ≫ Stacks.Blowup.normalizedBlowUp Y hY (e.hom z) hz' =
       Stacks.Blowup.normalizedBlowUp Z hZ z hz ≫ e.hom := by
-    change m.hom ≫ Scheme.normalization (blowUp J)
-        (Stacks.Blowup.finite_irreducibleComponents_blowUp J hY) ≫ blowUpToBase J =
-      (Scheme.normalization (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    change m.hom ≫ AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp J)
+        (Stacks.Blowup.finite_irreducibleComponents_blowUp J hY) ≫ AlgebraicGeometry.blowUpToBase J =
+      (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal
             (⟨{z}, hz⟩ : Closeds Z)))
           (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hZ) ≫
-        blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) ≫ e.hom
+        AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) ≫ e.hom
     rw [← Category.assoc, hm, Category.assoc, hd, Category.assoc]
   refine ⟨_, _, hchain.step hY (e.hom z) hz' hfz, m, ?_⟩
   rw [← Category.assoc, hstep, Category.assoc, he]
@@ -246,12 +246,12 @@ theorem FactorsAsNormalizedPointBlowups.step {X : Scheme.{u}} {T : Set X} {Z : S
 
 /-- Every scheme of a normalized point blowup chain over a normal base is normal: a normalization
 is normal, and the base is the only scheme of the chain which is not one. -/
-theorem NormalizedPointBlowupChain.isNormal {X : Scheme.{u}} [IsNormal X] {T : Set X}
-    {Y : Scheme.{u}} {f : Y ⟶ X} (h : NormalizedPointBlowupChain X T Y f) : IsNormal Y := by
+theorem NormalizedPointBlowupChain.isNormal {X : Scheme.{u}} [AlgebraicGeometry.IsNormal X] {T : Set X}
+    {Y : Scheme.{u}} {f : Y ⟶ X} (h : NormalizedPointBlowupChain X T Y f) : AlgebraicGeometry.IsNormal Y := by
   induction h with
   | refl => infer_instance
   | step hh hW w hw hwT ih =>
-    exact Scheme.isNormal_normalizationScheme _
+    exact AlgebraicGeometry.Scheme.isNormal_normalizationScheme _
       (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hW)
 
 end Stacks.ResolutionOfSurfaces
@@ -264,7 +264,7 @@ namespace AlgebraicGeometry
 complement of that point: the blowup is an isomorphism there, and the normalization morphism of a
 scheme is an isomorphism over a normal open, the complement of the exceptional locus being
 isomorphic to the complement of the centre. -/
-theorem isIso_normalizedBlowUp_restrict_compl_singleton {X : Scheme.{u}} [IsNormal X]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_normalizedBlowUp_restrict_compl_singleton {X : Scheme.{u}} [Stacks.AlgebraicGeometry.IsNormal X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) :
     IsIso (Stacks.Blowup.normalizedBlowUp X hX x hx ∣_
@@ -277,15 +277,15 @@ theorem isIso_normalizedBlowUp_restrict_compl_singleton {X : Scheme.{u}} [IsNorm
     refine TopologicalSpace.Opens.ext ?_
     change (I.support : Set X)ᶜ = ({x} : Set X)ᶜ
     rw [hcoe]
-  have hb : IsIso (blowUpToBase I ∣_ U) := hsupp ▸ isIso_blowUp_restrict_compl_support I
-  have hVn : IsNormal (blowUpToBase I ⁻¹ᵁ U).toScheme :=
-    isNormal_of_iso (asIso (blowUpToBase I ∣_ U))
-  have hn : IsIso (Scheme.normalization (blowUp I)
-      (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX) ∣_ (blowUpToBase I ⁻¹ᵁ U)) :=
-    Scheme.isIso_normalization_restrict_of_isNormal _ _ _ hVn
+  have hb : IsIso (Stacks.AlgebraicGeometry.blowUpToBase I ∣_ U) := hsupp ▸ Stacks.AlgebraicGeometry.isIso_blowUp_restrict_compl_support I
+  have hVn : Stacks.AlgebraicGeometry.IsNormal (Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U).toScheme :=
+    Stacks.AlgebraicGeometry.isNormal_of_iso (asIso (Stacks.AlgebraicGeometry.blowUpToBase I ∣_ U))
+  have hn : IsIso (Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp I)
+      (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX) ∣_ (Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U)) :=
+    Stacks.AlgebraicGeometry.Scheme.isIso_normalization_restrict_of_isNormal _ _ _ hVn
   have hcmp : Stacks.Blowup.normalizedBlowUp X hX x hx =
-      Scheme.normalization (blowUp I)
-        (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX) ≫ blowUpToBase I := rfl
+      Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp I)
+        (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX) ≫ Stacks.AlgebraicGeometry.blowUpToBase I := rfl
   rw [hcmp, morphismRestrict_comp]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hn hb
 
@@ -294,7 +294,7 @@ theorem isIso_normalizedBlowUp_restrict_compl_singleton {X : Scheme.{u}} [IsNorm
 /-- A morphism which is an isomorphism over an open subset of its target becomes an isomorphism
 after base change along any morphism whose image lies in that open: such a morphism factors
 through the open, and the base change along the inclusion of the open is the restriction. -/
-theorem isIso_pullback_snd_of_isIso_morphismRestrict {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_snd_of_isIso_morphismRestrict {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (q : Z ⟶ Y) (U : Y.Opens) (hf : IsIso (f ∣_ U)) (hq : ∀ z : Z, q.base z ∈ U) :
     IsIso (pullback.snd f q) := by
   have hrange : Set.range q.base ⊆ Set.range U.ι.base := by
@@ -319,34 +319,34 @@ The blowup half of the square is [Stacks, Tag 0805] and the normalization half i
 [Stacks, Tag 0307] carried by
 `AlgebraicGeometry.isPullback_normalizationSchemeMap_of_flat_preimmersion`; the two are pasted
 along the comparison morphism of the blowups. -/
-theorem exists_isPullback_normalization_blowUpToBase_comap {W W' : Scheme.{u}} (q : W' ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isPullback_normalization_blowUpToBase_comap {W W' : Scheme.{u}} (q : W' ⟶ W)
     [Flat q] [IsPreimmersion q] (I : W.IdealSheafData)
-    (hB : ∀ U : (blowUp I).Opens, IsCompact (U : Set ↥(blowUp I)) →
+    (hB : ∀ U : (Stacks.AlgebraicGeometry.blowUp I).Opens, IsCompact (U : Set ↥(Stacks.AlgebraicGeometry.blowUp I)) →
       (irreducibleComponents U).Finite)
     (J : W'.IdealSheafData) (hJ : I.comap q = J)
-    (hB' : ∀ U : (blowUp J).Opens, IsCompact (U : Set ↥(blowUp J)) →
+    (hB' : ∀ U : (Stacks.AlgebraicGeometry.blowUp J).Opens, IsCompact (U : Set ↥(Stacks.AlgebraicGeometry.blowUp J)) →
       (irreducibleComponents U).Finite) :
-    ∃ m : Scheme.normalizationScheme (blowUp J) hB' ⟶ Scheme.normalizationScheme (blowUp I) hB,
-      IsPullback m (Scheme.normalization (blowUp J) hB' ≫ blowUpToBase J)
-        (Scheme.normalization (blowUp I) hB ≫ blowUpToBase I) q := by
+    ∃ m : Stacks.AlgebraicGeometry.Scheme.normalizationScheme (Stacks.AlgebraicGeometry.blowUp J) hB' ⟶ Stacks.AlgebraicGeometry.Scheme.normalizationScheme (Stacks.AlgebraicGeometry.blowUp I) hB,
+      IsPullback m (Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp J) hB' ≫ Stacks.AlgebraicGeometry.blowUpToBase J)
+        (Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp I) hB ≫ Stacks.AlgebraicGeometry.blowUpToBase I) q := by
   subst hJ
-  obtain ⟨ψ, hψ⟩ := exists_isPullback_blowUpToBase_comap q I
+  obtain ⟨ψ, hψ⟩ := Stacks.AlgebraicGeometry.exists_isPullback_blowUpToBase_comap q I
   have hflat : Flat ψ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hψ inferInstance
   have hpre : IsPreimmersion ψ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsPreimmersion) hψ inferInstance
-  have hν : IsNormal (Scheme.normalizationScheme (blowUp I) hB) :=
-    Scheme.isNormal_normalizationScheme _ hB
-  have hnormal : IsNormal (pullback (Scheme.normalization (blowUp I) hB) ψ) :=
-    isNormal_of_flat_preimmersion (pullback.fst (Scheme.normalization (blowUp I) hB) ψ)
-  exact ⟨_, (isPullback_normalizationSchemeMap_of_flat_preimmersion ψ hB hnormal).paste_vert
+  have hν : Stacks.AlgebraicGeometry.IsNormal (Stacks.AlgebraicGeometry.Scheme.normalizationScheme (Stacks.AlgebraicGeometry.blowUp I) hB) :=
+    Stacks.AlgebraicGeometry.Scheme.isNormal_normalizationScheme _ hB
+  have hnormal : Stacks.AlgebraicGeometry.IsNormal (pullback (Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp I) hB) ψ) :=
+    Stacks.AlgebraicGeometry.isNormal_of_flat_preimmersion (pullback.fst (Stacks.AlgebraicGeometry.Scheme.normalization (Stacks.AlgebraicGeometry.blowUp I) hB) ψ)
+  exact ⟨_, (Stacks.AlgebraicGeometry.isPullback_normalizationSchemeMap_of_flat_preimmersion ψ hB hnormal).paste_vert
     hψ.flip⟩
 
 /-- The normalized blowing up at a closed point commutes with a base change which is flat and a
 preimmersion and under which the reduced point at `w` pulls back to the reduced point at `z`:
 the normalized blowing up of `W'` at `z` is the base change along `q` of the normalized blowing
 up of `W` at `w`. -/
-theorem exists_isPullback_normalizedBlowUp_comap {W W' : Scheme.{u}} (q : W' ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isPullback_normalizedBlowUp_comap {W W' : Scheme.{u}} (q : W' ⟶ W)
     [Flat q] [IsPreimmersion q]
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
     (hW' : ∀ U : W'.Opens, IsCompact (U : Set W') → (irreducibleComponents U).Finite)
@@ -357,7 +357,7 @@ theorem exists_isPullback_normalizedBlowUp_comap {W W' : Scheme.{u}} (q : W' ⟶
         Stacks.Blowup.normalizedBlowUpScheme W hW w hw,
       IsPullback m (Stacks.Blowup.normalizedBlowUp W' hW' z hz)
         (Stacks.Blowup.normalizedBlowUp W hW w hw) q :=
-  exists_isPullback_normalization_blowUpToBase_comap q _
+  Stacks.AlgebraicGeometry.exists_isPullback_normalization_blowUpToBase_comap q _
     (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hW) _ hideal
     (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hW')
 
@@ -372,7 +372,7 @@ becomes, after base change to `Spec 𝒪_{S, s i}`, a finite sequence of normali
 closed points lying over the closed point: a step whose centre lies over `s i` is the normalized
 blowing up at the unique point above that centre, and a step whose centre lies over another `s j`
 becomes an isomorphism. -/
-theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} [IsNormal S]
+theorem _root_.Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} [Stacks.AlgebraicGeometry.IsNormal S]
     {n : ℕ} (s : Fin n → S) (hinj : Function.Injective s)
     (hclosed : ∀ j, IsClosed ({s j} : Set S)) (i : Fin n)
     {Z : Scheme.{u}} {p : Z ⟶ S}
@@ -380,7 +380,7 @@ theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} 
     FactorsAsNormalizedPointBlowups (Spec (S.presheaf.stalk (s i)))
       {IsLocalRing.closedPoint (S.presheaf.stalk (s i))}
       (pullback p (S.fromSpecStalk (s i))) (pullback.snd p (S.fromSpecStalk (s i))) := by
-  have hflat : Flat (S.fromSpecStalk (s i)) := flat_fromSpecStalk S (s i)
+  have hflat : Flat (S.fromSpecStalk (s i)) := Stacks.AlgebraicGeometry.flat_fromSpecStalk S (s i)
   induction h with
   | refl =>
     refine ((FactorsAsNormalizedPointBlowups.refl
@@ -391,7 +391,7 @@ theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} 
   | @step W pW hh hW w hw hwT ih =>
     obtain ⟨j, hj⟩ := hwT
     have hqflat : Flat (pullback.fst pW (S.fromSpecStalk (s i))) :=
-      flat_pullbackFst_fromSpecStalk pW (s i)
+      Stacks.AlgebraicGeometry.flat_pullbackFst_fromSpecStalk pW (s i)
     have hAsnd := pullbackRightPullbackFstIso_hom_snd pW (S.fromSpecStalk (s i))
       (Stacks.Blowup.normalizedBlowUp W hW w hw)
     suffices hgoal : FactorsAsNormalizedPointBlowups (Spec (S.presheaf.stalk (s i)))
@@ -414,11 +414,11 @@ theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} 
       obtain ⟨z, hzfst, hzsnd⟩ := Scheme.Pullback.exists_preimage_pullback
         (f := pW) (g := S.fromSpecStalk (s j)) w
         (IsLocalRing.closedPoint (S.presheaf.stalk (s j))) hc
-      obtain ⟨hz, hideal⟩ := vanishingIdeal_singleton_comap_pullbackFst pW
-        (S.fromSpecStalk (s j)) w hw (pointToSpecStalk pW w hwi)
-        (pointToSpecStalk_comp_fromSpecStalk pW w hwi) z hzfst
-      have hW' := finite_irreducibleComponents_pullbackFst_fromSpecStalk pW (s j) hW
-      obtain ⟨m, hm⟩ := exists_isPullback_normalizedBlowUp_comap
+      obtain ⟨hz, hideal⟩ := Stacks.AlgebraicGeometry.vanishingIdeal_singleton_comap_pullbackFst pW
+        (S.fromSpecStalk (s j)) w hw (Stacks.AlgebraicGeometry.pointToSpecStalk pW w hwi)
+        (Stacks.AlgebraicGeometry.pointToSpecStalk_comp_fromSpecStalk pW w hwi) z hzfst
+      have hW' := Stacks.AlgebraicGeometry.finite_irreducibleComponents_pullbackFst_fromSpecStalk pW (s j) hW
+      obtain ⟨m, hm⟩ := Stacks.AlgebraicGeometry.exists_isPullback_normalizedBlowUp_comap
         (pullback.fst pW (S.fromSpecStalk (s j))) hW hW' w hw z hz hideal
       have hinv : hm.isoPullback.inv ≫ Stacks.Blowup.normalizedBlowUp
             (pullback pW (S.fromSpecStalk (s j))) hW' z hz =
@@ -443,18 +443,18 @@ theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk {S : Scheme.{u}} 
         have hmem : s i ∈ ({s j} : Set S) :=
           specializes_iff_forall_closed.mp hrange _ (hclosed j) (by simp)
         exact hji (hinj (Set.mem_singleton_iff.mp hmem).symm)
-      have hWnormal : IsNormal W := hh.isNormal
+      have hWnormal : Stacks.AlgebraicGeometry.IsNormal W := hh.isNormal
       have hiso : IsIso (pullback.snd (Stacks.Blowup.normalizedBlowUp W hW w hw)
           (pullback.fst pW (S.fromSpecStalk (s i)))) :=
-        isIso_pullback_snd_of_isIso_morphismRestrict _ _
+        Stacks.AlgebraicGeometry.isIso_pullback_snd_of_isIso_morphismRestrict _ _
           (⟨({w} : Set W)ᶜ, hw.isOpen_compl⟩ : W.Opens)
-          (isIso_normalizedBlowUp_restrict_compl_singleton hW w hw) hmiss
+          (Stacks.AlgebraicGeometry.isIso_normalizedBlowUp_restrict_compl_singleton hW w hw) hmiss
       exact ih.of_iso (asIso (pullback.snd (Stacks.Blowup.normalizedBlowUp W hW w hw)
         (pullback.fst pW (S.fromSpecStalk (s i)))))
 
 /-- An isomorphism over the base transports a factorization as a sequence of normalized
 blowups. -/
-theorem factorsAsNormalizedPointBlowups_of_overIso {L : Scheme.{u}} {T : Set L} {A B : Over L}
+theorem _root_.Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_of_overIso {L : Scheme.{u}} {T : Set L} {A B : Over L}
     (e : A ≅ B) (h : FactorsAsNormalizedPointBlowups L T B.left B.hom) :
     FactorsAsNormalizedPointBlowups L T A.left A.hom :=
   (h.of_iso ((Over.forget L).mapIso e)).congr (Over.w e.hom)
@@ -463,18 +463,18 @@ theorem factorsAsNormalizedPointBlowups_of_overIso {L : Scheme.{u}} {T : Set L} 
 `S` factors as a finite sequence of normalized blowups at closed points lying over an injective
 family of closed points `s`, then so does its base change to `Spec 𝒪_{S, s i}`, over the closed
 point there. -/
-theorem factorsAsNormalizedPointBlowups_pullback_fromSpecStalk_of_factors {S : Scheme.{u}}
-    [IsNormal S] {n : ℕ} (s : Fin n → S) (hinj : Function.Injective s)
+theorem _root_.Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_pullback_fromSpecStalk_of_factors {S : Scheme.{u}}
+    [Stacks.AlgebraicGeometry.IsNormal S] {n : ℕ} (s : Fin n → S) (hinj : Function.Injective s)
     (hclosed : ∀ j, IsClosed ({s j} : Set S)) (i : Fin n) {Z : Scheme.{u}} {p : Z ⟶ S}
     (h : FactorsAsNormalizedPointBlowups S (Set.range s) Z p) :
     FactorsAsNormalizedPointBlowups (Spec (S.presheaf.stalk (s i)))
       {IsLocalRing.closedPoint (S.presheaf.stalk (s i))}
       (pullback p (S.fromSpecStalk (s i))) (pullback.snd p (S.fromSpecStalk (s i))) := by
   obtain ⟨Y, f, hchain, e, he⟩ := h
-  exact factorsAsNormalizedPointBlowups_of_overIso
+  exact Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_of_overIso
     ((Over.pullback (S.fromSpecStalk (s i))).mapIso
       (Over.isoMk e he : Over.mk p ≅ Over.mk f))
-    (factorsAsNormalizedPointBlowups_pullback_fromSpecStalk s hinj hclosed i hchain)
+    (Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_pullback_fromSpecStalk s hinj hclosed i hchain)
 
 namespace FinitePresentationAwayPointsSituation
 
@@ -482,14 +482,14 @@ namespace FinitePresentationAwayPointsSituation
 finite sequence of normalized blowups at closed points lying over the distinguished points, then
 so does its base change to the spectrum of the local ring at `s i`, over the closed point
 there. -/
-theorem factorsAsNormalizedPointBlowups_pullback (D : FinitePresentationAwayPointsSituation.{u})
-    [IsNormal D.S] (X : D.globalCategory) (i : Fin D.n)
+theorem _root_.Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.factorsAsNormalizedPointBlowups_pullback (D : Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.{u})
+    [Stacks.AlgebraicGeometry.IsNormal D.S] (X : D.globalCategory) (i : Fin D.n)
     (h : FactorsAsNormalizedPointBlowups D.S (Set.range D.points) X.obj.left X.obj.hom) :
     FactorsAsNormalizedPointBlowups (D.localScheme i)
       {IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i))}
       (pullback X.obj.hom (D.S.fromSpecStalk (D.points i)))
       (pullback.snd X.obj.hom (D.S.fromSpecStalk (D.points i))) :=
-  factorsAsNormalizedPointBlowups_pullback_fromSpecStalk_of_factors D.points
+  Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_pullback_fromSpecStalk_of_factors D.points
     D.points_injective D.points_closed i h
 
 /-- **Stacks Project, Tag 0BFZ**, necessity, for a normal base, in the language of Tag 0BFU. If
@@ -501,15 +501,15 @@ points lying over the closed point.
 Both directions are
 `AlgebraicGeometry.FinitePresentationAwayPointsSituation.factorsAsNormalizedPointBlowups_iff`. -/
 @[stacks 0BFZ "necessity only; corrected: S normal added, the statement being false without it"]
-theorem factorsAsNormalizedPointBlowups_of_corresponds
-    (D : FinitePresentationAwayPointsSituation.{u}) [IsNormal D.S] (BC : BaseChangeFunctor D)
+theorem _root_.Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.factorsAsNormalizedPointBlowups_of_corresponds
+    (D : Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.{u}) [Stacks.AlgebraicGeometry.IsNormal D.S] (BC : Stacks.AlgebraicGeometry.BaseChangeFunctor D)
     (X : D.globalCategory) (i : Fin D.n) (Y : D.localCategory i)
     (hY : BC.functor.obj X i ≅ Y)
     (h : FactorsAsNormalizedPointBlowups D.S (Set.range D.points) X.obj.left X.obj.hom) :
     FactorsAsNormalizedPointBlowups (D.localScheme i)
       {IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i))} Y.obj.left Y.obj.hom :=
-  factorsAsNormalizedPointBlowups_of_overIso
-    ((ObjectProperty.ι (IsFinitePresentationAway (D.puncturedLocalScheme i))).mapIso hY.symm ≪≫
+  Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_of_overIso
+    ((ObjectProperty.ι (Stacks.AlgebraicGeometry.IsFinitePresentationAway (D.puncturedLocalScheme i))).mapIso hY.symm ≪≫
       (BC.pullbackIso i).app X)
     (D.factorsAsNormalizedPointBlowups_pullback X i h)
 
@@ -528,13 +528,13 @@ The full converse is
 `AlgebraicGeometry.FinitePresentationAwayPointsSituation.factorsAsNormalizedPointBlowups_iff`,
 whose global sequence need not be finitely presented over `S` and is therefore compared with `X` by
 descent rather than through this functor. -/
-theorem factorsAsNormalizedPointBlowups_of_baseChange_iso
-    (D : FinitePresentationAwayPointsSituation.{u}) (BC : BaseChangeFunctor D)
+theorem _root_.Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.factorsAsNormalizedPointBlowups_of_baseChange_iso
+    (D : Stacks.AlgebraicGeometry.FinitePresentationAwayPointsSituation.{u}) (BC : Stacks.AlgebraicGeometry.BaseChangeFunctor D)
     {X Z : D.globalCategory} (hXZ : BC.functor.obj Z ≅ BC.functor.obj X)
     (hZ : FactorsAsNormalizedPointBlowups D.S (Set.range D.points) Z.obj.left Z.obj.hom) :
     FactorsAsNormalizedPointBlowups D.S (Set.range D.points) X.obj.left X.obj.hom :=
-  factorsAsNormalizedPointBlowups_of_overIso
-    ((ObjectProperty.ι (IsFinitePresentationAway D.complement)).mapIso
+  Stacks.AlgebraicGeometry.factorsAsNormalizedPointBlowups_of_overIso
+    ((ObjectProperty.ι (Stacks.AlgebraicGeometry.IsFinitePresentationAway D.complement)).mapIso
       (BC.fullyFaithful.preimageIso hXZ).symm) hZ
 
 end FinitePresentationAwayPointsSituation

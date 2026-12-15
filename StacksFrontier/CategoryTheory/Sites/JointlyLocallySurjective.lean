@@ -25,6 +25,7 @@ For a family `c i : G i ⟶ F` of morphisms of sheaves of types, local surjectiv
   a member of the family.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -32,6 +33,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w' w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {I : Type w'} {G : I → Sheaf J (Type w)} {F : Sheaf J (Type w)}
@@ -83,3 +85,4 @@ theorem exists_sieve_of_isLocallySurjective_sigmaDesc [HasCoproduct G] (c : ∀ 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

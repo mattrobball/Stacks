@@ -46,29 +46,31 @@ a strong prelimit, hence closed under the successor-of-a-power step taken here.
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The cardinal `λ(T) = sup {ℵ₀, |κ(t)| ; t ∈ T}` of Stacks 0488: the smallest infinite
 cardinal bounding all cardinalities of residue fields of the scheme `T`. -/
-noncomputable def Scheme.lambdaCard (T : Scheme.{u}) : Cardinal.{u} :=
+noncomputable def Scheme.lambdaCard (T : AlgebraicGeometry.Scheme.{u}) : Cardinal.{u} :=
   Cardinal.aleph0 ⊔ ⨆ t : T, Cardinal.mk (T.residueField t)
 
 /-- The cardinal `λ(T)` bounds the cardinality of every residue field of `T`. -/
-theorem Scheme.mk_residueField_le_lambdaCard (T : Scheme.{u}) (t : T) :
-    Cardinal.mk (T.residueField t) ≤ T.lambdaCard :=
+theorem Scheme.mk_residueField_le_lambdaCard (T : AlgebraicGeometry.Scheme.{u}) (t : T) :
+    Cardinal.mk (T.residueField t) ≤ (lambdaCard T) :=
   (le_ciSup Cardinal.bddAbove_of_small t).trans le_sup_right
 
 /-- The cardinal `λ(T)` is bounded by the size of `T`: a residue field is a quotient of a
 stalk, and the stalks of `T` have cardinality at most `size T`. -/
-theorem Scheme.lambdaCard_le_size (T : Scheme.{u}) : T.lambdaCard ≤ T.size :=
-  sup_le T.aleph0_le_size <| ciSup_le' fun t =>
-    (Cardinal.mk_le_of_surjective (T.residue_surjective t)).trans (T.mk_stalk_le_size t)
+theorem Scheme.lambdaCard_le_size (T : AlgebraicGeometry.Scheme.{u}) : (lambdaCard T) ≤ (size T) :=
+  sup_le (aleph0_le_size T) <| ciSup_le' fun t =>
+    (Cardinal.mk_le_of_surjective (T.residue_surjective t)).trans ((mk_stalk_le_size T t))
 
 namespace Space
 
@@ -79,7 +81,7 @@ site.
 This is the cardinality-free heart of Stacks 0488 part (2): the two bounds enter only through
 the enlargement of the field of an arbitrary geometric representative. -/
 private theorem exists_geometricPoint_above_cardinals
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (α β : Cardinal.{u}) (hα : α < B.cutoff) (hβ : β < B.cutoff)
     (y : points B S hS F) :
@@ -94,7 +96,7 @@ private theorem exists_geometricPoint_above_cardinals
   have hακ : α ≤ κ := by simp [κ]
   have hβκ : β ≤ κ := by simp [κ]
   have hk : Cardinal.mk p₀.val.carrier < B.cutoff := by
-    have h : (Spec (.of p₀.val.carrier)).size < B.cutoff := p₀.val.contained
+    have h : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of p₀.val.carrier))) < B.cutoff := p₀.val.contained
     rw [Scheme.size_Spec] at h
     exact (le_max_right _ _).trans_lt h
   have hκ : κ < B.cutoff :=
@@ -119,14 +121,14 @@ private theorem exists_geometricPoint_above_cardinals
     simpa [ι] using Cardinal.mk_le_of_injective hf
   have hlargeβ : β ≤ Cardinal.mk L := (hβκ.trans (Order.le_succ κ)).trans hνleL
   have hlargeα : α < Cardinal.mk L := (hακ.trans_lt (Order.lt_succ κ)).trans_le hνleL
-  have hLsite : B.Contains (Spec (.of L)) := by
-    have hsize : (Spec (.of L)).size ≤ ν := by
+  have hLsite : B.Contains (AlgebraicGeometry.Spec (.of L)) := by
+    have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of L))) ≤ ν := by
       rw [Scheme.size_Spec]
       exact max_le hνpos hLcard
     exact hsize.trans_lt hν
-  let g : Spec (.of L) ⟶ Spec (.of p₀.val.carrier) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap p₀.val.carrier L)).op
-  let b : Spec (.of L) ⟶ S := g ≫ p₀.val.toBase
+  let g : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of p₀.val.carrier) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap p₀.val.carrier L)).op
+  let b : AlgebraicGeometry.Spec (.of L) ⟶ S := g ≫ p₀.val.toBase
   let eOver : Over.mk (⟨b⟩ : B.obj hLsite ⟶ B.obj hS) ⟶ p₀.val.siteObject :=
     Over.homMk (⟨g⟩ : B.obj hLsite ⟶ B.obj p₀.val.contained) (by
       apply B.inclusion.map_injective
@@ -151,27 +153,27 @@ algebraic-space hypotheses and the surjectivity and étaleness of the atlases ar
 from the source but are not needed: all that is used of `UX` and `UY` is that they are
 objects of the site, whence `λ` of their underlying schemes is below the cutoff. -/
 theorem exists_geometricPoint_liesOver_of_lambdaCard
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hX : IsAlgebraicSpace B S hS X) (_hY : IsAlgebraicSpace B S hS Y)
     (UX UY : BigFppfOver B S hS)
     (fX : yoneda.obj UX ⟶ X) (fY : yoneda.obj UY ⟶ Y)
     (_hfX_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fX)
     (_hfX_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fX)
     (_hfY_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fY)
     (_hfY_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fY)
     (y : points B S hS Y) :
     ∃ p : GeometricPoint B S hS Y, p.LiesOver y ∧
-      ((BigFppfOver.toScheme B S hS).obj UY).lambdaCard ≤ Cardinal.mk p.val.carrier ∧
-      ((BigFppfOver.toScheme B S hS).obj UX).lambdaCard < Cardinal.mk p.val.carrier :=
+      (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj UY)) ≤ Cardinal.mk p.val.carrier ∧
+      (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj UX)) < Cardinal.mk p.val.carrier :=
   exists_geometricPoint_above_cardinals B S hS Y _ _
     ((Scheme.lambdaCard_le_size _).trans_lt UX.left.property)
     ((Scheme.lambdaCard_le_size _).trans_lt UY.left.property) y
@@ -181,3 +183,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,10 +23,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackRingSheaf)
 
 universe v u v₁ u₁ v₂ u₂ w
@@ -56,7 +57,7 @@ noncomputable def thickenedModulesCompIso
       pullbackRingSheaf Y₁.J (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward
         (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O))
     (hβ : (sheafCompose Y₁.J (forget RingCat.{w})).map β =
-      θ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
+      θ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
     (hstruct : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).structureRingMap ≫ β =
       (pushforwardRingToposHom i₁ X.O).structureRingMap) :
     thickenedModulesFunctor i₂ ⋙ D.basePushforward ≅ thickenedModulesFunctor i₁ :=
@@ -75,23 +76,23 @@ theorem moduleSheafFunctor_map_thickenedModulesCompIso_hom_app
       pullbackRingSheaf Y₁.J (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward
         (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O))
     (hβ : (sheafCompose Y₁.J (forget RingCat.{w})).map β =
-      θ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
+      θ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
     (hstruct : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).structureRingMap ≫ β =
       (pushforwardRingToposHom i₁ X.O).structureRingMap)
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
         ((D.thickenedModulesCompIso θ β hβ hstruct).hom.app M) =
-      θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) := by
-  have h1 : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+      θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) := by
+  have h1 : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
       ((RingedToposHom.pushforwardModulesCompIso (pushforwardRingToposHom i₂ X.O)
         D.baseHom).inv.app M) =
       𝟙 ((D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
     Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
   have h2 := RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIsoOfPushforwardIso_hom_app
     (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)) (pushforwardRingToposHom i₁ X.O) θ β hβ
     hstruct M
-  exact ((Sheaf.moduleSheafFunctor _).map_comp _ _).trans
+  exact ((CategoryTheory.Sheaf.moduleSheafFunctor _).map_comp _ _).trans
     ((congrArg₂ (· ≫ ·) h1 h2).trans (Category.id_comp _))
 
 /-- **`Ψ₀ ∘ i₂_* ≅ i₁_*` together with its value `θ` on underlying sheaves of sets**, elaborated
@@ -106,14 +107,14 @@ noncomputable def thickenedModulesCompIsoWithSheafMap
       pullbackRingSheaf Y₁.J (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward
         (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O))
     (hβ : (sheafCompose Y₁.J (forget RingCat.{w})).map β =
-      θ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
+      θ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)))
     (hstruct : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).structureRingMap ≫ β =
       (pushforwardRingToposHom i₁ X.O).structureRingMap) :
     { E : thickenedModulesFunctor i₂ ⋙ D.basePushforward ≅ thickenedModulesFunctor i₁ //
       ∀ M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
             (E.hom.app M) =
-          θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) } :=
+          θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) } :=
   ⟨D.thickenedModulesCompIso θ β hβ hstruct,
     D.moduleSheafFunctor_map_thickenedModulesCompIso_hom_app θ β hβ hstruct⟩
 
@@ -129,7 +130,7 @@ theorem structureRingMap_comp_pullbackRingSheafMapOfNatTrans
     (h : (sheafCompose Y₁.J (forget CommRingCat.{w})).map
         (D.ρ ≫ (Stacks.Sheaves.ToposPushforward.pushforwardCommRingCompIso i₂.toToposHom
           D.j.toToposHom X.O).hom) ≫
-        θ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)) =
+        θ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (reshape X X.O).O)) =
       𝟙 _) :
     (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).structureRingMap ≫
         Stacks.Sheaves.ToposPullback.pullbackRingSheafMapOfNatTrans Y₁.J
@@ -151,3 +152,4 @@ theorem structureRingMap_comp_pullbackRingSheafMapOfNatTrans
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

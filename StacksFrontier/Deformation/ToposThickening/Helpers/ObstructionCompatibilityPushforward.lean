@@ -46,10 +46,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 
 universe v u v₁ u₁ v₂ u₂ w e
@@ -131,8 +132,8 @@ theorem universalClass_pushforward_eq_comp
     [HasExt.{e} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O))]
     {F Q₂ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₂))}
     {Q : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))}
-    {E₂ : Abelian.YonedaExtension ((structureRestrict i₂).obj F) ((structureRestrict i₂).obj Q₂) 0}
-    {E : Abelian.YonedaExtension ((structureRestrict i₁).obj (D.basePushforward.obj F))
+    {E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₂).obj F) ((structureRestrict i₂).obj Q₂) 0}
+    {E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₁).obj (D.basePushforward.obj F))
       ((structureRestrict i₁).obj Q) 0}
     (P₂ : MonoActionPresentation hi₂ E₂) (P : MonoActionPresentation hi₁ E)
     (γ : Q ⟶ D.basePushforward.obj Q₂) (u : E.Z.left ⟶ (D.pushedExtension hj E₂).Z.left)
@@ -165,7 +166,7 @@ theorem universalClass_pushforward_eq_comp
       (D.basePushforward.map P₂.descent.g) (by
         rw [← Functor.map_comp, yonedaExtension_comp_zero, Functor.map_zero])).ShortExact :=
     (yonedaExtension_shortExact P₂.descent).map_of_exact D.basePushforward
-  let D₂ := Abelian.shortExactYonedaExtension hD₂
+  let D₂ := CategoryTheory.Abelian.shortExactYonedaExtension hD₂
   -- the comparison exhibiting the restriction of `Ψ₀` of the descent as a pushout of `E`
   obtain ⟨hw₁, hw₂⟩ := D.pushedExtension_comparison hj E₂ P₂.proj P₂.descent P₂.comparison
     P₂.comparison_left P₂.comparison_right
@@ -180,9 +181,9 @@ theorem universalClass_pushforward_eq_comp
     (Category.assoc _ _ _).trans ((congrArg (u ≫ ·) hw₂).trans hg)
   have hξ : (yonedaExtension_shortExact D₂).extClass =
       (yonedaExtension_shortExact P.descent).extClass.comp (Abelian.Ext.mk₀ cbar) (add_zero 1) := by
-    apply (structureRestrict i₁).extMap_injective_of_fullyFaithful (D.basePushforward.obj F)
-      (D.basePushforward.obj P₂.C)
-    rw [Functor.mapExtAddHom_comp_mk₀,
+    apply (CategoryTheory.Functor.extMap_injective_of_fullyFaithful (structureRestrict i₁) (D.basePushforward.obj F)
+      (D.basePushforward.obj P₂.C))
+    rw [CategoryTheory.Functor.mapExtAddHom_comp_mk₀,
       mapExtAddHom_descent_extClass (γ ≫ D.basePushforward.map P₂.proj) D₂ _ hcmp₁ hcmp₂,
       mapExtAddHom_descent_extClass P.proj P.descent P.comparison P.comparison_left
         P.comparison_right,
@@ -191,7 +192,7 @@ theorem universalClass_pushforward_eq_comp
       ((congrArg (structureRestrict i₁).map hbar.symm).trans (Functor.map_comp _ _ _))
   rw [baseExtMap_apply, MonoActionPresentation.universalClass, Abelian.Ext.mapExactFunctor_comp,
     Abelian.Ext.mapExactFunctor_extClass, Abelian.Ext.mapExactFunctor_extClass]
-  exact Abelian.comp_extClass_naturality hS₂ P.shortExact
+  exact CategoryTheory.Abelian.comp_extClass_naturality hS₂ P.shortExact
     (⟨D.idealTensorMap hi₁ hi₂ F, γ, cbar, hd.symm, hbar.symm⟩ :
       ShortComplex.mk (extensionActionMap hi₁ E).val P.proj P.zero ⟶
         (ShortComplex.mk (extensionActionMap hi₂ E₂).val P₂.proj P₂.zero).map D.basePushforward)
@@ -246,3 +247,4 @@ end ThickeningTargetMorphism
 end Deformation.ToposThickening
 
 end
+end Stacks

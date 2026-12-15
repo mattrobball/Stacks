@@ -79,13 +79,15 @@ as a subtype rather than by iterated `Exists.choose`. This keeps the `S₀` and 
 * [Stacks Project, Tag 021A](https://stacks.math.columbia.edu/tag/021A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 universe v' u' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigEtaleSite
 
@@ -113,7 +115,7 @@ the initial covering families must be étale and have all their objects among th
 schemes. The covering bound is then supplied by Stacks 000X. -/
 public noncomputable def ofCutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) (hcof : ℵ₀ < κ.ord.cof)
-    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, X.size < κ)
+    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ)
     (Cov₀ : Set (Covering.{u + 1, u, u + 1} (SchemeBelow κ))) [Small.{u + 1} Cov₀]
     (hobj : ∀ 𝒰 ∈ Cov₀, (schemeBelowInclusion κ).obj 𝒰.1 ∈ S₀ ∧
       ∀ i, (schemeBelowInclusion κ).obj (𝒰.2.X i) ∈ S₀)
@@ -141,7 +143,7 @@ section OfCutoff
 
 variable {κ : Cardinal.{u}} {hκ : ℵ₀ < κ} {hsl : Cardinal.IsStrongPrelimit κ}
   {hcof : ℵ₀ < κ.ord.cof} {S₀ : Set AlgebraicGeometry.Scheme.{u}} [Small.{u} S₀]
-  {hS₀ : ∀ X ∈ S₀, X.size < κ}
+  {hS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ}
   {Cov₀ : Set (Covering.{u + 1, u, u + 1} (SchemeBelow κ))} [Small.{u + 1} Cov₀]
   {hobj : ∀ 𝒰 ∈ Cov₀, (schemeBelowInclusion κ).obj 𝒰.1 ∈ S₀ ∧
     ∀ i, (schemeBelowInclusion κ).obj (𝒰.2.X i) ∈ S₀}
@@ -210,22 +212,23 @@ end BigEtaleSite
 
 /-- The small étale category of `AlgebraicGeometry.BigEtaleSite.containing X` on `X` itself:
 the small étale site of Stacks 021B of a bare scheme, with no big étale site assumed. -/
-public noncomputable abbrev Scheme.smallEtaleSite (X : Scheme.{u}) :=
+public noncomputable abbrev Scheme.smallEtaleSite (X : AlgebraicGeometry.Scheme.{u}) :=
   SmallEtale (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
 
 /-- The Grothendieck topology of Stacks 021B on the small étale site of a bare scheme. -/
-public noncomputable abbrev Scheme.smallEtaleSiteTopology (X : Scheme.{u}) :
-    GrothendieckTopology X.smallEtaleSite :=
+public noncomputable abbrev Scheme.smallEtaleSiteTopology (X : AlgebraicGeometry.Scheme.{u}) :
+    GrothendieckTopology (smallEtaleSite X) :=
   SmallEtale.topology (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
 
 /-- **The small étale site of Stacks 021B of a bare scheme has the same sheaves as Mathlib's.**
 This is `AlgebraicGeometry.SmallEtale.sheafEquiv` with its big étale site discharged by
 `AlgebraicGeometry.BigEtaleSite.containing`. -/
-public noncomputable def Scheme.smallEtaleSheafEquiv (X : Scheme.{u}) (A : Type u')
+public noncomputable def Scheme.smallEtaleSheafEquiv (X : AlgebraicGeometry.Scheme.{u}) (A : Type u')
     [Category.{v'} A] [Limits.HasLimitsOfSize.{u, u} A] :
-    Sheaf X.smallEtaleSiteTopology A ≌ Sheaf X.smallEtaleTopology A :=
+    Sheaf (smallEtaleSiteTopology X) A ≌ Sheaf X.smallEtaleTopology A :=
   SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X) A
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -80,7 +80,7 @@ subschemes, which the ambient square `f' ≫ p₁ = p₂ ≫ k` implies.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction Opposite TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction Opposite TopologicalSpace
 open Stacks.Immersion
 
 universe u
@@ -97,12 +97,12 @@ a^*(j₂)^*M --comparison--> (j₁)^*b^*M --(j₁)^*θ--> (j₁)^*C₁ --ψ--> C
 ```
 transposed first across `a^* ⊣ a_*` and then across `(j₂)^* ⊣ (j₂)_*` is `θ` and `ψ`
 transposed, joined by `RingedSpaceModuleAdjunction.modulePushforwardSquareIso`. -/
-theorem homEquiv_modulePullbackSquareIso_inv_comp
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.homEquiv_modulePullbackSquareIso_inv_comp
     {Z₁ Z₂ W₁ W₂ : RingedSpace.{u, u}} (a : Z₁ ⟶ Z₂) (b : W₁ ⟶ W₂) (j₁ : Z₁ ⟶ W₁)
     (j₂ : Z₂ ⟶ W₂) (comm : j₁ ≫ b = a ≫ j₂)
-    (M : SheafOfModules.{u} (structureSheafRing W₂))
-    (C₁ : SheafOfModules.{u} (structureSheafRing W₁))
-    (C₂ : SheafOfModules.{u} (structureSheafRing Z₁))
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing W₂))
+    (C₁ : SheafOfModules.{u} (Stacks.structureSheafRing W₁))
+    (C₂ : SheafOfModules.{u} (Stacks.structureSheafRing Z₁))
     (θ : (modulePullback b).obj M ⟶ C₁) (ψ : (modulePullback j₁).obj C₁ ⟶ C₂) :
     (modulePullbackPushforwardAdjunction j₂).homEquiv _ _
         ((modulePullbackPushforwardAdjunction a).homEquiv _ _
@@ -209,9 +209,9 @@ to.** It is `θ₁` transposed along `a₁^* ⊣ a_{1,*}`, then `a_{1,*}` of
 Ω_{X₁/S₁} ⟶ a_{1,*}𝒞_{T₁/T₁'} ⟶ a_{1,*}h_*𝒞_{T₂/T₂'} ≅ f_*a_{2,*}𝒞_{T₂/T₂'}.
 ``` -/
 def localizedTranspose (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ a₁)
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁) :
-    Scheme.Hom.relativeDifferentials (j₁ ≫ p₁) ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁) ⟶
       (Scheme.Modules.pushforward f).obj
         ((Scheme.Modules.pushforward a₂).obj (Stacks.Conormal.conormalSheaf i₂)) :=
   (modulePullbackPushforwardAdjunction a₁.toLRSHom.toShHom).homEquiv _ _ θ₁ ≫
@@ -224,9 +224,9 @@ def localizedTranspose (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ 
 `θ₁` transposed, followed by `Stacks.Thickenings.conormalSheafTranspose` and by the restriction
 along the equality of opens `a₂⁻¹f⁻¹U = h⁻¹a₁⁻¹U`. -/
 theorem app_localizedTranspose (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ a₁)
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁) (U : X₁.Opens)
-    (w : (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)).val.obj (op U)) :
+    (w : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)).val.obj (op U)) :
     (localizedTranspose cT cX θ₁).val.app (op U) w =
       (Stacks.Conormal.conormalSheaf i₂).val.map (eqToHom (preimage_comp_eq cX U)).op
         ((conormalSheafTranspose cT).val.app (op (a₁ ⁻¹ᵁ U))
@@ -242,19 +242,19 @@ theorem app_localizedTranspose (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f 
 ([Stacks Project, Tag 04BX]). -/
 def etaleDifferentialsInv (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k] :
-    Scheme.Hom.relativeDifferentials (j₂ ≫ p₂) ⟶
-      (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) :=
-  let := Scheme.Hom.isIso_relativeDifferentialsMap_of_etale f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS
-  inv (Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS)
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂) ⟶
+      (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) :=
+  let := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_etale f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS
+  inv (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS)
 
 /-- `Stacks.Thickenings.etaleDifferentialsInv` is a right inverse of the canonical map of
 [Stacks Project, Tag 01UV]. -/
 theorem relativeDifferentialsMap_comp_etaleDifferentialsInv
     (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k] :
-    Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS ≫
         etaleDifferentialsInv cS = 𝟙 _ := by
-  let := Scheme.Hom.isIso_relativeDifferentialsMap_of_etale f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS
+  let := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_etale f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS
   exact IsIso.hom_inv_id _
 
 /-- **The transported derivation datum `θ₂`.** The composite
@@ -269,14 +269,14 @@ comparison `RingedSpaceModuleAdjunction.modulePullbackSquareIso` of the square
 def localizedDerivationSheaf (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k]
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁) :
-    (Scheme.Modules.pullback a₂).obj (Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
+    (Scheme.Modules.pullback a₂).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
       Stacks.Conormal.conormalSheaf i₂ :=
   (modulePullback a₂.toLRSHom.toShHom).map (etaleDifferentialsInv cS) ≫
     (modulePullbackSquareIso a₂.toLRSHom.toShHom a₁.toLRSHom.toShHom h.toLRSHom.toShHom
           f.toLRSHom.toShHom (toShHom_square cX.symm)).inv.app
-        (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ≫
       (modulePullback h.toLRSHom.toShHom).map θ₁ ≫
         immersionConormalSheafMap i₂ i₁ h h' (toShHom_square cT)
 
@@ -286,7 +286,7 @@ transposed back along `f^* ⊣ f_*`. -/
 theorem homEquiv_localizedDerivationSheaf (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k]
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁) :
     (Scheme.Modules.pullbackPushforwardAdjunction a₂).homEquiv _ _
         (localizedDerivationSheaf cT cX cS θ₁) =
@@ -306,18 +306,18 @@ along `a₂^* ⊣ a_{2,*}` and evaluated on `d_{X₂/S₂}(f^♯ y)`, the datum 
 theorem app_localizedDerivationSheaf (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k]
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁)
     (U : X₁.Opens) (y : Γ(X₁, U)) :
     (((Scheme.Modules.pullbackPushforwardAdjunction a₂).homEquiv _ _
           (localizedDerivationSheaf cT cX cS θ₁)).val.app (op (f ⁻¹ᵁ U)))
-        ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d ((f.app U).hom y)) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d ((f.app U).hom y)) =
       (localizedTranspose cT cX θ₁).val.app (op U)
-        ((Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d y) := by
-  set c := Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS with hc'
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d y) := by
+  set c := AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS with hc'
   set Ξ := localizedTranspose cT cX θ₁
-  have hc : Scheme.Hom.IsRelativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) c :=
-    (Scheme.Hom.isRelativeDifferentialsMap_iff_eq f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS c).mpr rfl
+  have hc : AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap f (j₁ ≫ p₁) (j₂ ≫ p₂) c :=
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_iff_eq f (j₁ ≫ p₁) (j₂ ≫ p₂) k cS c).mpr rfl
   have hΘ := homEquiv_localizedDerivationSheaf cT cX cS θ₁
   have hkey : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _ c ≫
       (Scheme.Modules.pushforward f).map
@@ -327,7 +327,7 @@ theorem app_localizedDerivationSheaf (cT : i₂ ≫ h' = h ≫ i₁) (cX : a₂ 
       relativeDifferentialsMap_comp_etaleDifferentialsInv, Category.id_comp,
       Equiv.apply_symm_apply]
   have hsec := congrArg (fun φ => φ.val.app (op U)
-    ((Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d y)) hkey
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d y)) hkey
   simp only at hsec
   rw [hΘ]
   refine Eq.trans ?_ hsec
@@ -349,7 +349,7 @@ theorem derivationSectionι_localizedDerivationSheaf
     (cT : i₂ ≫ h' = h ≫ i₁) (cj : j₂ ≫ f' = f ≫ j₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cA : a₂' ≫ f' = h' ≫ a₁') (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k]
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁)
     (V : X₁'.Opens) (s : Γ(X₁', V)) :
     (T₂'.presheaf.map (eqToHom (preimage_comp_eq cA V)).op).hom
@@ -362,7 +362,7 @@ theorem derivationSectionι_localizedDerivationSheaf
     exact congrArg (fun p : T₂ ⟶ X₁' => p ⁻¹ᵁ V) hcomp
   set m₁ := ((Scheme.Modules.pullbackPushforwardAdjunction a₁).homEquiv _ _ θ₁).val.app
     (op (j₁ ⁻¹ᵁ V))
-      ((Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d ((j₁.app V).hom s)) with hm₁
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d ((j₁.app V).hom s)) with hm₁
   set n := (conormalSheafTranspose cT).val.app (op (a₁ ⁻¹ᵁ (j₁ ⁻¹ᵁ V))) m₁ with hn
   have e1 : i₂ ⁻¹ᵁ (h' ⁻¹ᵁ (a₁' ⁻¹ᵁ V)) = h ⁻¹ᵁ (a₁ ⁻¹ᵁ (j₁ ⁻¹ᵁ V)) :=
     (preimage_comp_eq cT (a₁' ⁻¹ᵁ V)).trans
@@ -401,18 +401,18 @@ theorem derivationSectionι_localizedDerivationSheaf
     rw [Scheme.Hom.comp_app, Scheme.Hom.comp_app] at hcj
     exact congrArg (fun φ : Γ(X₁', V) ⟶ Γ(X₂, j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)) => φ.hom s) hcj
   have hΞ : (localizedTranspose cT cX θ₁).val.app (op (j₁ ⁻¹ᵁ V))
-        ((Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d ((j₁.app V).hom s)) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₁ ≫ p₁)).d ((j₁.app V).hom s)) =
       (Stacks.Conormal.conormalSheaf i₂).val.map
         (eqToHom (preimage_comp_eq cX (j₁ ⁻¹ᵁ V))).op n :=
     app_localizedTranspose cT cX θ₁ (j₁ ⁻¹ᵁ V) _
-  have hd : (Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+  have hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
         ((j₂.app (f' ⁻¹ᵁ V)).hom ((f'.app V).hom s)) =
-      (Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)).val.map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)).val.map
         (eqToHom (preimage_comp_eq cj V)).op
-        ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
           ((f.app (j₁ ⁻¹ᵁ V)).hom ((j₁.app V).hom s))) := by
     rw [hy]
-    exact (Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d_map _ _
+    exact (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d_map _ _
   have e2 : a₂ ⁻¹ᵁ (j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)) = h ⁻¹ᵁ (a₁ ⁻¹ᵁ (j₁ ⁻¹ᵁ V)) :=
     (congrArg (fun W : X₂.Opens => a₂ ⁻¹ᵁ W) (preimage_comp_eq cj V)).trans
       (preimage_comp_eq cX (j₁ ⁻¹ᵁ V))
@@ -421,7 +421,7 @@ theorem derivationSectionι_localizedDerivationSheaf
       = (firstOrderImmersionConormalSheafι i₂ hi₂).val.app (op (a₂' ⁻¹ᵁ (f' ⁻¹ᵁ V)))
           ((Stacks.Conormal.conormalSheaf i₂).val.map (eqToHom E).op n) := by
     obtain ⟨Θ₂, hΘ₂⟩ : ∃ Θ₂, (Scheme.Modules.pullbackPushforwardAdjunction a₂).homEquiv
-        (Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) (Stacks.Conormal.conormalSheaf i₂)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) (Stacks.Conormal.conormalSheaf i₂)
         (localizedDerivationSheaf cT cX cS θ₁) = Θ₂ := ⟨_, rfl⟩
     have R1 : derivationSectionι hi₂ p₂ ca₂ (localizedDerivationSheaf cT cX cS θ₁) (f' ⁻¹ᵁ V)
           ((j₂.app (f' ⁻¹ᵁ V)).hom ((f'.app V).hom s)) =
@@ -429,25 +429,25 @@ theorem derivationSectionι_localizedDerivationSheaf
           ((Stacks.Conormal.conormalSheaf i₂).val.map
             (eqToHom (preimage_square ca₂ (f' ⁻¹ᵁ V))).op
             (Θ₂.val.app (op (j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)))
-              ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+              ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
                 ((j₂.app (f' ⁻¹ᵁ V)).hom ((f'.app V).hom s))))) := by
       rw [← hΘ₂]
       exact rfl
     have hΘnat : Θ₂.val.app (op (j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)))
-          ((Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)).val.map
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)).val.map
             (eqToHom (preimage_comp_eq cj V)).op
-            ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
               ((f.app (j₁ ⁻¹ᵁ V)).hom ((j₁.app V).hom s)))) =
         (Stacks.Conormal.conormalSheaf i₂).val.map
           (eqToHom (congrArg (fun W : X₂.Opens => a₂ ⁻¹ᵁ W) (preimage_comp_eq cj V))).op
           (Θ₂.val.app (op (f ⁻¹ᵁ (j₁ ⁻¹ᵁ V)))
-            ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
               ((f.app (j₁ ⁻¹ᵁ V)).hom ((j₁.app V).hom s)))) :=
       PresheafOfModules.naturality_apply Θ₂.val (eqToHom (preimage_comp_eq cj V)).op _
     have hA := app_localizedDerivationSheaf cT cX cS θ₁ (j₁ ⁻¹ᵁ V) ((j₁.app V).hom s)
     rw [hΘ₂] at hA
     have step1 : Θ₂.val.app (op (j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)))
-          ((Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j₂ ≫ p₂)).d
             ((j₂.app (f' ⁻¹ᵁ V)).hom ((f'.app V).hom s))) =
         (Stacks.Conormal.conormalSheaf i₂).val.map (eqToHom e2).op n := by
       exact (congrArg (Θ₂.val.app (op (j₂ ⁻¹ᵁ (f' ⁻¹ᵁ V)))) hd).trans
@@ -484,7 +484,7 @@ theorem derivationActionSheaf_comp_etaleLocalization
     (cT : i₂ ≫ h' = h ≫ i₁) (cj : j₂ ≫ f' = f ≫ j₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cA : a₂' ≫ f' = h' ≫ a₁') (cS : f ≫ (j₁ ≫ p₁) = (j₂ ≫ p₂) ≫ k)
     [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Etale k]
-    (θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    (θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁) :
     derivationActionSheaf hi₂ p₂ ca₂ (localizedDerivationSheaf cT cX cS θ₁) ≫ f' =
       h' ≫ derivationActionSheaf hi₁ p₁ ca₁ θ₁ :=

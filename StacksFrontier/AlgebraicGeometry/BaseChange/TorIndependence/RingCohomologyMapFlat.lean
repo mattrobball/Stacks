@@ -30,14 +30,16 @@ because `A` is flat over `R` (Stacks 0661), followed by flat base change along
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -59,12 +61,12 @@ theorem homology_ringHomSquareComparison_paste (f : R →+* A) (g : R →+* R') 
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
         ((ringHomSquareComparison f g (σ.comp h₀) (σ.comp i₀)
           (by rw [RingHom.comp_assoc, sq₀, ← RingHom.comp_assoc])).app K) ≫
-      ((ModuleCat.restrictScalars.{u} (σ.comp i₀)).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (σ.comp i₀)) n)).hom.app
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (σ.comp h₀)).functor.obj K) =
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
         ((ringHomSquareComparison f g h₀ i₀ sq₀).app K) ≫
-      ((ModuleCat.restrictScalars.{u} i₀).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i₀) n)).hom.app
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           h₀).functor.obj K)) ≫
     (ModuleCat.restrictScalars.{u} i₀).map
@@ -72,7 +74,7 @@ theorem homology_ringHomSquareComparison_paste (f : R →+* A) (g : R →+* R') 
           ((totalDerivedExtensionScalarsAdjunction σ).unit.app
             ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
               h₀).functor.obj K)) ≫
-        ((ModuleCat.restrictScalars.{u} σ).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} σ) n)).hom.app
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             σ).functor.obj
             ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
@@ -94,9 +96,9 @@ theorem homology_ringHomSquareComparison_paste (f : R →+* A) (g : R →+* R') 
   let HR := DerivedCategory.homologyFunctor (ModuleCat.{u} R') n
   let HP := DerivedCategory.homologyFunctor (ModuleCat.{u} P) n
   let HA := DerivedCategory.homologyFunctor (ModuleCat.{u} A') n
-  let ι₀ := (r₀.mapDerivedCategoryHomologyIso n).hom
-  let ισ := (rσ.mapDerivedCategoryHomologyIso n).hom
-  let ιc := (rc.mapDerivedCategoryHomologyIso n).hom
+  let ι₀ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso r₀ n)).hom
+  let ισ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rσ n)).hom
+  let ιc := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rc n)).hom
   let E := StacksDraft.Perfect.derivedRestrictScalarsComp.{u, u} i₀ σ
   let Cmp := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u} h₀ σ
   let adj := totalDerivedExtensionScalarsAdjunction σ
@@ -150,7 +152,7 @@ theorem homology_ringHomSquareComparison_apply (f : R →+* A) (g : R →+* R') 
         g).functor.obj ((ModuleCat.restrictScalars.{u} f).mapDerivedCategory.obj K))) :
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
         ((ringHomSquareComparison f g h i sq).app K) ≫
-      ((ModuleCat.restrictScalars.{u} i).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i) n)).hom.app
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           h).functor.obj K)).hom m =
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map
@@ -163,14 +165,14 @@ theorem homology_ringHomSquareComparison_apply (f : R →+* A) (g : R →+* R') 
           ((totalDerivedExtensionScalarsAdjunction σ).unit.app
             ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
               h₀).functor.obj K)) ≫
-        ((ModuleCat.restrictScalars.{u} σ).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} σ) n)).hom.app
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             σ).functor.obj
             ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
               h₀).functor.obj K))).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
             ((ringHomSquareComparison f g h₀ i₀ sq₀).app K) ≫
-          ((ModuleCat.restrictScalars.{u} i₀).mapDerivedCategoryHomologyIso n).hom.app
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i₀) n)).hom.app
             ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
               h₀).functor.obj K)).hom m)) := by
   subst hh hi
@@ -265,12 +267,12 @@ theorem isIso_ringBaseChangeCohomologyMap_of_flat_of_flat_tensor [Module.Flat R 
           ((ModuleCat.restrictScalars (algebraMap R A)).mapDerivedCategory.obj Y)) ⟶
       (ModuleCat.restrictScalars i₀).obj HZ :=
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map c₀ ≫
-      ((ModuleCat.restrictScalars.{u} i₀).mapDerivedCategoryHomologyIso n).hom.app Z
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i₀) n)).hom.app Z
   have he₀ : e₀ = cohomologyComparisonMap (R := R) (A := A) (R' := R') (A' := C) Y Z (𝟙 _) n :=
     (homologyFunctor_map_comp_map_id_comp (ModuleCat.restrictScalars i₀).mapDerivedCategory
       (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n)
       ((squareDerivedComparison (R := R) (A := A) (R' := R') (A' := C)).app Y)
-      (((ModuleCat.restrictScalars.{u} i₀).mapDerivedCategoryHomologyIso n).hom.app Z)).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i₀) n)).hom.app Z)).symm
   have hc₀ : IsIso c₀ := by
     have := isIso_ringHomSquareComparison_tensor (R := R) (A := A) (R' := R')
     exact inferInstance
@@ -310,7 +312,7 @@ theorem isIso_ringBaseChangeCohomologyMap_of_flat_of_flat_tensor [Module.Flat R 
       (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory
       (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n)
       ((squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')).app Y)
-      (((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso n).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')) n)).hom.app
         (Th.functor.obj Y))
     refine (congrArg (fun φ => φ.hom m) hmor).trans ?_
     exact homology_ringHomSquareComparison_apply (algebraMap R A) (algebraMap R R') h₀ i₀
@@ -323,3 +325,4 @@ end FlatSquare
 end RingTheory.TorIndependence
 
 end
+end Stacks

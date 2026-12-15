@@ -147,6 +147,7 @@ values, and the criterion `becomesIsoAfterInvertingPrime_of_comp_eq_nsmul`.
 * [Stacks Project, Tag 07QB](https://stacks.math.columbia.edu/tag/07QB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -157,8 +158,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wA wP
 
@@ -336,7 +337,7 @@ needed: `isSheafCrystal_restrictSheafOfModules` applies to it directly, and
 the presheaf-level one. -/
 theorem isSheafCrystal_toSmallFCrystal {T : Crystalline.FCrystalSituation.{u}}
     (h07IT : ∀ F : SheafOfModules.{u} (crystallineStructureSheaf T.global),
-      F.IsQuasicoherentOnSite → Crystalline.GlobalCrystallineSituation.IsSheafCrystal F)
+      (SheafOfModules.IsQuasicoherentOnSite F) → Crystalline.GlobalCrystallineSituation.IsSheafCrystal F)
     (E : Crystalline.FCrystal T) : IsSheafCrystal (toSmallFCrystal E) :=
   isSheafCrystal_restrictSheafOfModules
     (h07IT _ E.isFiniteLocallyFreeQuasicoherentCrystal.isQuasicoherentOnSite)
@@ -393,3 +394,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -157,6 +157,7 @@ directly as a quotient of `m_A`; this also covers the nonlocal bases allowed in 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Artinian local algebras with fixed residue field -/
@@ -1331,3 +1332,4 @@ end ArtinianLocalAlgCat
 end
 
 end Deformation
+end Stacks

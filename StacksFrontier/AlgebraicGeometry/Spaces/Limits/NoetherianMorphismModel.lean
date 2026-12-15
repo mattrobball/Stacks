@@ -39,12 +39,14 @@ induces `f₀`.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Models of a morphism of relations -/
 
@@ -65,8 +67,8 @@ theorem map_comp_eq_of_isModel {C E : Type*} [Category* C] [Category* E] (G : C 
 
 /-- A property of morphisms of schemes invariant under isomorphism holds for a morphism of
 models after the base change as soon as it holds for the morphism it models. -/
-theorem prop_map_left_of_isModel (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {T T' : Scheme.{u}} (π : T' ⟶ T) {WU₀ WX₀ : Over T} {WU WX : Over T'} (a₀ : WU₀ ⟶ WX₀)
+theorem prop_map_left_of_isModel (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {T T' : AlgebraicGeometry.Scheme.{u}} (π : T' ⟶ T) {WU₀ WX₀ : Over T} {WU WX : Over T'} (a₀ : WU₀ ⟶ WX₀)
     {a : WU ⟶ WX} (eWU : (Over.pullback π).obj WU₀ ≅ WU) (eWX : (Over.pullback π).obj WX₀ ≅ WX)
     (ha : (Over.pullback π).map a₀ ≫ eWX.hom = eWU.hom ≫ a) (h : P a.left) :
     P ((Over.pullback π).map a₀).left := by
@@ -83,24 +85,24 @@ private theorem map_comp_eq_map_comp {C E : Type*} [Category* C] [Category* E] (
     (h : G.map (x ≫ y) = G.map (z ≫ w)) : G.map x ≫ G.map y = G.map z ≫ G.map w := by
   rwa [G.map_comp, G.map_comp] at h
 
-variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ Scheme.{u}} {c : Cone D}
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
+variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}} {c : Cone D}
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)]
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The étale groupoid properties of a model of a relation persist under restriction. -/
 theorem RelationModel.etaleGroupoid_restrict {W R : Over c.pt} {s t : R ⟶ W}
     (M : RelationModel c s t)
-    (h : Etale M.s₀.left ∧ Etale M.t₀.left ∧ Mono (prod.lift M.s₀ M.t₀).left ∧
-      IsAffineHom M.W₀.hom ∧ IsGroupoidRelation M.s₀ M.t₀) {k : I} (a : k ⟶ M.stage) :
-    Etale (M.restrict a).s₀.left ∧ Etale (M.restrict a).t₀.left ∧
+    (h : AlgebraicGeometry.Etale M.s₀.left ∧ AlgebraicGeometry.Etale M.t₀.left ∧ Mono (prod.lift M.s₀ M.t₀).left ∧
+      AlgebraicGeometry.IsAffineHom M.W₀.hom ∧ IsGroupoidRelation M.s₀ M.t₀) {k : I} (a : k ⟶ M.stage) :
+    AlgebraicGeometry.Etale (M.restrict a).s₀.left ∧ AlgebraicGeometry.Etale (M.restrict a).t₀.left ∧
       Mono (prod.lift (M.restrict a).s₀ (M.restrict a).t₀).left ∧
-      IsAffineHom (M.restrict a).W₀.hom ∧
+      AlgebraicGeometry.IsAffineHom (M.restrict a).W₀.hom ∧
       IsGroupoidRelation (M.restrict a).s₀ (M.restrict a).t₀ :=
   ⟨M.etale_restrict_s₀ a h.1, M.etale_restrict_t₀ a h.2.1,
-    M.prop_prodLift_restrict (MorphismProperty.monomorphisms Scheme.{u}) h.2.2.1 a,
-    M.prop_W₀_restrict @IsAffineHom h.2.2.2.1 a, M.isGroupoidRelation_restrict h.2.2.2.2 a⟩
+    M.prop_prodLift_restrict (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u}) h.2.2.1 a,
+    M.prop_W₀_restrict @AlgebraicGeometry.IsAffineHom h.2.2.2.1 a, M.isGroupoidRelation_restrict h.2.2.2.2 a⟩
 
 /-- **Stacks 01ZM, 07RP, 01ZN and 04AI for a morphism of relations.** Let `s_U, t_U : R_U ⟶ W_U`
 and `s_X, t_X : R_X ⟶ W_X` be étale groupoid relations of schemes of finite presentation over
@@ -113,8 +115,8 @@ theorem RelationModel.exists_hom_etaleEquivalenceRelation (hc : IsLimit c)
     (b : RU ⟶ RX) (hbs : b ≫ sX = sU ≫ a) (hbt : b ≫ tX = tU ≫ a)
     (hWU : FinitePresentation WU.hom) (hRU : FinitePresentation RU.hom)
     (hWX : FinitePresentation WX.hom) (hRX : FinitePresentation RX.hom)
-    [Etale sU.left] [Etale tU.left] [Mono (prod.lift sU tU).left] [IsAffineHom WU.hom]
-    [Etale sX.left] [Etale tX.left] [Mono (prod.lift sX tX).left] [IsAffineHom WX.hom]
+    [AlgebraicGeometry.Etale sU.left] [AlgebraicGeometry.Etale tU.left] [Mono (prod.lift sU tU).left] [AlgebraicGeometry.IsAffineHom WU.hom]
+    [AlgebraicGeometry.Etale sX.left] [AlgebraicGeometry.Etale tX.left] [Mono (prod.lift sX tX).left] [AlgebraicGeometry.IsAffineHom WX.hom]
     (hgU : IsGroupoidRelation sU tU) (hgX : IsGroupoidRelation sX tX) :
     ∃ (k : I) (WU₀ RU₀ WX₀ RX₀ : Over (D.obj k)) (sU₀ tU₀ : RU₀ ⟶ WU₀) (sX₀ tX₀ : RX₀ ⟶ WX₀)
       (a₀ : WU₀ ⟶ WX₀) (b₀ : RU₀ ⟶ RX₀) (eWU : (Over.pullback (c.π.app k)).obj WU₀ ≅ WU)
@@ -129,11 +131,11 @@ theorem RelationModel.exists_hom_etaleEquivalenceRelation (hc : IsLimit c)
       (Over.pullback (c.π.app k)).map tX₀ ≫ eWX.hom = eRX.hom ≫ tX ∧
       (Over.pullback (c.π.app k)).map a₀ ≫ eWX.hom = eWU.hom ≫ a ∧
       b₀ ≫ sX₀ = sU₀ ≫ a₀ ∧ b₀ ≫ tX₀ = tU₀ ≫ a₀ ∧
-      (Etale sU₀.left ∧ Etale tU₀.left ∧ Mono (prod.lift sU₀ tU₀).left ∧
-        IsAffineHom WU₀.hom ∧ IsGroupoidRelation sU₀ tU₀) ∧
-      (Etale sX₀.left ∧ Etale tX₀.left ∧ Mono (prod.lift sX₀ tX₀).left ∧
-        IsAffineHom WX₀.hom ∧ IsGroupoidRelation sX₀ tX₀) ∧
-      (Flat a.left → Flat a₀.left) := by
+      (AlgebraicGeometry.Etale sU₀.left ∧ AlgebraicGeometry.Etale tU₀.left ∧ Mono (prod.lift sU₀ tU₀).left ∧
+        AlgebraicGeometry.IsAffineHom WU₀.hom ∧ IsGroupoidRelation sU₀ tU₀) ∧
+      (AlgebraicGeometry.Etale sX₀.left ∧ AlgebraicGeometry.Etale tX₀.left ∧ Mono (prod.lift sX₀ tX₀).left ∧
+        AlgebraicGeometry.IsAffineHom WX₀.hom ∧ IsGroupoidRelation sX₀ tX₀) ∧
+      (AlgebraicGeometry.Flat a.left → AlgebraicGeometry.Flat a₀.left) := by
   obtain ⟨MU, hU₁, hU₂, hU₃, hU₄, hU₅, -, -⟩ :=
     RelationModel.exists_etaleEquivalenceRelation hc sU tU hWU hRU hgU
   obtain ⟨MX, hX₁, hX₂, hX₃, hX₄, hX₅, -, -⟩ :=
@@ -180,16 +182,16 @@ theorem RelationModel.exists_hom_etaleEquivalenceRelation (hc : IsLimit c)
   have : QuasiSeparatedSpace MU₄.W₀.left := RelationModel.quasiSeparatedSpace_W₀ MU₄
   have : QuasiSeparatedSpace MX₄.W₀.left := RelationModel.quasiSeparatedSpace_W₀ MX₄
   -- flatness of the model of `a`
-  have : LocallyOfFinitePresentation a₃.left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation a₃.left :=
     locallyOfFinitePresentation_left_of_finitePresentation _ MU₄.finitePresentation_W₀
       MX₄.finitePresentation_W₀
   obtain ⟨k₄, γ₄, hf₄⟩ : ∃ (k₄ : I) (γ₄ : k₄ ⟶ k₃),
-      Flat a.left → Flat ((Over.pullback (D.map γ₄)).map a₃).left := by
-    by_cases hfl : Flat a.left
-    · have : MorphismProperty.RespectsIso @Flat :=
+      AlgebraicGeometry.Flat a.left → AlgebraicGeometry.Flat ((Over.pullback (D.map γ₄)).map a₃).left := by
+    by_cases hfl : AlgebraicGeometry.Flat a.left
+    · have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat :=
         MorphismProperty.IsStableUnderBaseChange.respectsIso
-      have : Flat ((Over.pullback (c.π.app k₃)).map a₃).left :=
-        prop_map_left_of_isModel @Flat _ a₃ MU₄.eW MX₄.eW ha₃ hfl
+      have : AlgebraicGeometry.Flat ((Over.pullback (c.π.app k₃)).map a₃).left :=
+        prop_map_left_of_isModel @AlgebraicGeometry.Flat _ a₃ MU₄.eW MX₄.eW ha₃ hfl
       obtain ⟨k₄, γ₄, hf₄⟩ := exists_flat_baseChange_of_limitBaseChange D c k₃ MU₄.W₀ MX₄.W₀ a₃ hc
       exact ⟨k₄, γ₄, fun _ => hf₄⟩
     · exact ⟨k₃, 𝟙 _, fun h => absurd h hfl⟩
@@ -214,9 +216,10 @@ end HomModel
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X U : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X U : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 
 /-! ### Compatible presentations -/
 
@@ -225,36 +228,36 @@ include B in
 algebraic spaces of finite presentation over `Spec A`. There are surjective étale atlases
 `c_X : W_X ⟶ X` and `c_U : W_U ⟶ U` with `W_X`, `W_U` affine, with kernel pairs `R_X`, `R_U`
 represented by quasi-compact objects, and morphisms `a : W_U ⟶ W_X`, `b : R_U ⟶ R_X` over `f`. -/
-theorem exists_relationHom_of_isFinitePresentation (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hU : IsAlgebraicSpace B (Spec (.of A)) hA U)
+theorem exists_relationHom_of_isFinitePresentation (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hU : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA U)
     (pX : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (pU : U ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hpX : IsFinitePresentation B (Spec (.of A)) hA pX)
-    (hpU : IsFinitePresentation B (Spec (.of A)) hA pU) (f : U ⟶ X) :
-    ∃ (WX RX WU RU : BigFppfOver B (Spec (.of A)) hA) (cX : yoneda.obj WX ⟶ X)
+    (hpX : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pX)
+    (hpU : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pU) (f : U ⟶ X) :
+    ∃ (WX RX WU RU : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (cX : yoneda.obj WX ⟶ X)
       (cU : yoneda.obj WU ⟶ U) (r₁ r₂ : RX ⟶ WX) (u₁ u₂ : RU ⟶ WU) (a : WU ⟶ WX) (b : RU ⟶ RX),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf cX ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf cX ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf cX ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf cX ∧
       IsPullback (yoneda.map r₁) (yoneda.map r₂) cX cX ∧
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj WX) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj WX) ∧
       FinitePresentation (B.inclusion.map WX.hom) ∧
-      CompactSpace ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj RX) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf cU ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf cU ∧
+      CompactSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj RX) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf cU ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf cU ∧
       IsPullback (yoneda.map u₁) (yoneda.map u₂) cU cU ∧
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj WU) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj WU) ∧
       FinitePresentation (B.inclusion.map WU.hom) ∧
-      CompactSpace ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj RU) ∧
+      CompactSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj RU) ∧
       yoneda.map a ≫ cX = cU ≫ f ∧ b ≫ r₁ = u₁ ≫ a ∧ b ≫ r₂ = u₂ ≫ a := by
   have hZ := BigFppfSite.contains_terminal B
   obtain ⟨WX, RX, cX, r₁, r₂, hXs, hXe, hRX, hWX, hWXfp, hRXc, -, -⟩ :=
     exists_relation_of_isFinitePresentation B hX pX hpX
-  let Q := BigFppfOver.toScheme B (Spec (.of A)) hA
-  let P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Q
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Q
+  let Q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
   have : P.presheaf.IsStableUnderBaseChange := P.relative_isStableUnderBaseChange (F := yoneda)
   have : E.presheaf.IsStableUnderBaseChange := E.relative_isStableUnderBaseChange (F := yoneda)
   have : P.IsStableUnderComposition :=
@@ -264,20 +267,20 @@ theorem exists_relationHom_of_isFinitePresentation (hX : IsAlgebraicSpace B (Spe
   have : P.presheaf.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition P
   have : E.presheaf.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition E
   -- the fibre product `U ×_X W_X` and an affine atlas of it
-  have hT : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ
+  have hT : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ
       (yoneda.obj (Over.mk (𝟙 (B.obj hA)))) :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (Spec (.of A)) hA _ hZ
-      ⟨_, inferInstanceAs (QuasiSeparatedSpace (Spec (.of A))),
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (AlgebraicGeometry.Spec (.of A)) hA _ hZ
+      ⟨_, inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of A))),
         ⟨Functor.RepresentableBy.yoneda _⟩⟩
-  have hXqs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of A)) hA hZ hX hT
+  have hXqs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ hX hT
     hpX.2.2
-  have hUqc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (Spec (.of A)) hA pU hpU.2.1
-  have hWXqc : IsQuasiCompactSpace B (Spec (.of A)) hA (yoneda.obj WX) :=
-    isQuasiCompactSpace_yoneda_obj B (Spec (.of A)) hA
-      (have : IsAffine (Q.obj WX) := hWX; inferInstance)
-  have hU' := isAlgebraicSpace_pullback B (Spec (.of A)) hA f cX hU
+  have hUqc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (AlgebraicGeometry.Spec (.of A)) hA pU hpU.2.1
+  have hWXqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj WX) :=
+    isQuasiCompactSpace_yoneda_obj B (AlgebraicGeometry.Spec (.of A)) hA
+      (have : AlgebraicGeometry.IsAffine (Q.obj WX) := hWX; inferInstance)
+  have hU' := isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA f cX hU
     (isAlgebraicSpace_yoneda B _ hA WX) hX
-  have hU'qc := isQuasiCompactSpace_pullback B (Spec (.of A)) hA hZ f cX hU hX hUqc hWXqc hXqs
+  have hU'qc := isQuasiCompactSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA hZ f cX hU hX hUqc hWXqc hXqs
   obtain ⟨WU, c', hWU, hc's, hc'e⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B _ hA _ hU').1 hU'qc
   have hpb := IsPullback.of_hasPullback f cX
@@ -285,7 +288,7 @@ theorem exists_relationHom_of_isFinitePresentation (hX : IsAlgebraicSpace B (Spe
   have hcUs : P.presheaf cU :=
     MorphismProperty.comp_mem _ _ _ hc's (P.presheaf.of_isPullback hpb.flip hXs)
   have hcUe : E.presheaf cU :=
-    MorphismProperty.comp_mem _ _ _ (presheaf_etale_of_isEtale B (Spec (.of A)) hA hc'e)
+    MorphismProperty.comp_mem _ _ _ (presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of A)) hA hc'e)
       (E.presheaf.of_isPullback hpb.flip hXe)
   obtain ⟨RU, u₁, u₂, hRU, hWUfp, hRUc, -, -⟩ := exists_relation_of_chart B hU pU hpU cU hWU hcUe
   -- the morphisms of presentations
@@ -306,14 +309,14 @@ theorem exists_relationHom_of_isFinitePresentation (hX : IsAlgebraicSpace B (Spe
 /-- **A morphism out of an algebraic space is defined on an atlas.** A morphism `h : W ⟶ G` to
 an fppf sheaf which equalizes the kernel pair of a surjective étale atlas `φ : W ⟶ F` factors
 through `φ`: the atlas is the coequalizer of its kernel pair (Stacks 0262, part (3)). -/
-theorem exists_comp_eq_of_surjectiveEtale {S : Scheme.{u}} {hS : B.Contains S}
+theorem exists_comp_eq_of_surjectiveEtale {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) {V R : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ F) (s t : R ⟶ V) (hR : IsPullback (yoneda.map s) (yoneda.map t) φ φ)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (h : yoneda.obj V ⟶ G) (hh : yoneda.map s ≫ h = yoneda.map t ≫ h) :
     ∃ w : F ⟶ G, φ ≫ w = h := by
   obtain ⟨hRsh, hVsh, ⟨hcol⟩⟩ := isCoequalizer_of_surjectiveEtale B S hS φ s t hR hF hsurj hetale
@@ -359,7 +362,7 @@ stage, with atlas `W ⟶ X₀` whose kernel pair is `(s, t)`. -/
 theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
     {W₀ R₀ : Over ((specAdjoinFinsetDiagram A).obj k)} (hW₀ : FinitePresentation W₀.hom)
     (hR₀ : FinitePresentation R₀.hom) (s₀ t₀ : R₀ ⟶ W₀)
-    (h : Etale s₀.left ∧ Etale t₀.left ∧ Mono (prod.lift s₀ t₀).left ∧
+    (h : AlgebraicGeometry.Etale s₀.left ∧ AlgebraicGeometry.Etale t₀.left ∧ Mono (prod.lift s₀ t₀).left ∧
       _root_.AlgebraicGeometry.IsAffineHom W₀.hom ∧
       IsGroupoidRelation s₀ t₀) :
     ∃ (X₀ : (BigFppfOver B ((specAdjoinFinsetDiagram A).obj k)
@@ -367,9 +370,9 @@ theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
       (_ : IsAlgebraicSpace B _ (contains_specAdjoinFinsetDiagram_obj B k) X₀)
       (q : yoneda.obj (stageSiteObj B k W₀ hW₀) ⟶ X₀)
       (y : X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj (contains_specAdjoinFinsetDiagram_obj B k))))),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B _ (contains_specAdjoinFinsetDiagram_obj B k))).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B _ (contains_specAdjoinFinsetDiagram_obj B k))).presheaf q ∧
       IsPullback (yoneda.map (stageSiteHom B k hR₀ hW₀ s₀))
         (yoneda.map (stageSiteHom B k hR₀ hW₀ t₀)) q q ∧
@@ -381,7 +384,7 @@ theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
   have hZ := BigFppfSite.contains_terminal B
   let S₀ := (specAdjoinFinsetDiagram A).obj k
   have h₀ : B.Contains S₀ := contains_specAdjoinFinsetDiagram_obj B k
-  have hS₀ : IsAffine S₀ := inferInstanceAs (IsAffine ((specAdjoinFinsetDiagram A).obj k))
+  have hS₀ : AlgebraicGeometry.IsAffine S₀ := inferInstanceAs (AlgebraicGeometry.IsAffine ((specAdjoinFinsetDiagram A).obj k))
   let Wo := stageSiteObj B k W₀ hW₀
   let Ro := stageSiteObj B k R₀ hR₀
   let G₀ := Over.post (X := B.obj h₀) B.inclusion
@@ -397,15 +400,15 @@ theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
     have : Mono (prod.lift s₀ t₀) := Over.mono_of_mono_left _
     rw [hsR, htR]
     exact AlgebraicGeometry.jointlyMono₂_of_mono_prodLift _ _ this
-  have hsE : Etale ((BigFppfOver.toScheme B S₀ h₀).map sR) := by
-    change Etale (G₀.map sR).left
+  have hsE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S₀ h₀).map sR) := by
+    change AlgebraicGeometry.Etale (G₀.map sR).left
     rwa [hsR]
-  have htE : Etale ((BigFppfOver.toScheme B S₀ h₀).map tR) := by
-    change Etale (G₀.map tR).left
+  have htE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S₀ h₀).map tR) := by
+    change AlgebraicGeometry.Etale (G₀.map tR).left
     rwa [htR]
-  have hWoAff : IsAffine ((BigFppfOver.toScheme B S₀ h₀).obj Wo) := by
+  have hWoAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S₀ h₀).obj Wo) := by
     have := hMaff
-    have : IsAffine W₀.left := isAffine_of_isAffineHom W₀.hom
+    have : AlgebraicGeometry.IsAffine W₀.left := AlgebraicGeometry.isAffine_of_isAffineHom W₀.hom
     exact this
   let T := yoneda.obj (Over.mk (𝟙 (B.obj h₀)) : BigFppfOver B S₀ h₀)
   have hT : IsAlgebraicSpace B S₀ h₀ T := isAlgebraicSpace_yoneda B S₀ h₀ _
@@ -421,8 +424,8 @@ theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
   have hwoFp : IsFinitePresentation B S₀ h₀ wo :=
     isFinitePresentation_yoneda_map B S₀ h₀ _ hW₀
   have hR₀c : CompactSpace R₀.left :=
-    have : QuasiCompact R₀.hom := hR₀.2.1
-    QuasiCompact.compactSpace_of_compactSpace R₀.hom
+    have : AlgebraicGeometry.QuasiCompact R₀.hom := hR₀.2.1
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace R₀.hom
   have hRoqc : IsQuasiCompactSpace B S₀ h₀ (yoneda.obj Ro) :=
     isQuasiCompactSpace_yoneda_obj B S₀ h₀ hR₀c
   obtain ⟨X₀, hX₀, q, y, hqs, hqe, hqk, -, hyfp⟩ :=
@@ -437,21 +440,21 @@ theorem exists_quotient_of_stageRelation (k : (Finset A)ᵒᵖ)
 include B in
 /-- The pullback of a site morphism along a morphism of bases, compared through the base change
 of the underlying morphism of schemes. -/
-theorem overPost_pullback_map_comp {S₀ : Scheme.{u}} (h₀ : B.Contains S₀) (g : B.obj hA ⟶ B.obj h₀)
+theorem overPost_pullback_map_comp {S₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : B.Contains S₀) (g : B.obj hA ⟶ B.obj h₀)
     {π : B.inclusion.obj (B.obj hA) ⟶ B.inclusion.obj (B.obj h₀)} (hg : B.inclusion.map g = π)
     {Ro Wo : BigFppfOver B S₀ h₀} (m : Ro ⟶ Wo) {R W : Over (B.inclusion.obj (B.obj hA))}
     (n : R ⟶ W) (eR : (Over.pullback π).obj ((Over.post B.inclusion).obj Ro) ≅ R)
     (eW : (Over.pullback π).obj ((Over.post B.inclusion).obj Wo) ≅ W)
     (h : (Over.pullback π).map ((Over.post B.inclusion).map m) ≫ eW.hom = eR.hom ≫ n) :
     (Over.post B.inclusion).map ((Over.pullback g).map m) ≫
-        ((Over.postPullbackIso B.inclusion g ≪≫
-          Functor.isoWhiskerLeft (Over.post B.inclusion) (Over.pullbackCongr hg)).app Wo ≪≫
+        ((CategoryTheory.Over.postPullbackIso B.inclusion g ≪≫
+          Functor.isoWhiskerLeft (Over.post B.inclusion) (CategoryTheory.Over.pullbackCongr hg)).app Wo ≪≫
           eW).hom =
-      ((Over.postPullbackIso B.inclusion g ≪≫
-          Functor.isoWhiskerLeft (Over.post B.inclusion) (Over.pullbackCongr hg)).app Ro ≪≫
+      ((CategoryTheory.Over.postPullbackIso B.inclusion g ≪≫
+          Functor.isoWhiskerLeft (Over.post B.inclusion) (CategoryTheory.Over.pullbackCongr hg)).app Ro ≪≫
           eR).hom ≫ n := by
-  let Θ := Over.postPullbackIso B.inclusion g ≪≫
-    Functor.isoWhiskerLeft (Over.post B.inclusion) (Over.pullbackCongr hg)
+  let Θ := CategoryTheory.Over.postPullbackIso B.inclusion g ≪≫
+    Functor.isoWhiskerLeft (Over.post B.inclusion) (CategoryTheory.Over.pullbackCongr hg)
   have h' : (Over.post B.inclusion).map ((Over.pullback g).map m) ≫ Θ.hom.app Wo =
       Θ.hom.app Ro ≫ (Over.pullback π).map ((Over.post B.inclusion).map m) := Θ.hom.naturality m
   rw [Iso.trans_hom, Iso.trans_hom, Iso.app_hom, Iso.app_hom, ← Category.assoc, h',
@@ -459,13 +462,13 @@ theorem overPost_pullback_map_comp {S₀ : Scheme.{u}} (h₀ : B.Contains S₀) 
 
 /-- The kernel pair of an étale relation with a monic pairing on a scheme of finite
 presentation, with quasi-compact source, is of finite presentation. -/
-theorem finitePresentation_of_relation {T : Scheme.{u}} [QuasiSeparatedSpace T] {W R : Over T}
-    (s t : R ⟶ W) (hW : FinitePresentation W.hom) [CompactSpace R.left] [Etale s.left]
+theorem finitePresentation_of_relation {T : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace T] {W R : Over T}
+    (s t : R ⟶ W) (hW : FinitePresentation W.hom) [CompactSpace R.left] [AlgebraicGeometry.Etale s.left]
     [Mono (prod.lift s t).left] : FinitePresentation R.hom := by
   have hRw : R.hom = s.left ≫ W.hom := (Over.w s).symm
   have hRw' : R.hom = (prod.lift s t).left ≫ (W ⨯ W).hom := (Over.w (prod.lift s t)).symm
-  have : LocallyOfFinitePresentation W.hom := hW.1
-  have : QuasiSeparated (W ⨯ W).hom := (finitePresentation_prod_hom hW hW).2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation W.hom := hW.1
+  have : AlgebraicGeometry.QuasiSeparated (W ⨯ W).hom := (finitePresentation_prod_hom hW hW).2.2
   refine ⟨?_, inferInstance, ?_⟩
   · rw [hRw]; infer_instance
   · rw [hRw']; infer_instance
@@ -475,15 +478,15 @@ finite presentation and quasi-compact kernel pair is an étale groupoid relation
 finite presentation. -/
 private theorem relation_data_of_chart
     (F : Over (B.obj hA) ⥤ Over (specAdjoinFinsetCone A).pt) (hF : F = Over.post B.inclusion)
-    {W R : BigFppfOver B (Spec (.of A)) hA}
-    {Y : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u} (c : yoneda.obj W ⟶ Y) (r₁ r₂ : R ⟶ W)
+    {W R : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    {Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u} (c : yoneda.obj W ⟶ Y) (r₁ r₂ : R ⟶ W)
     (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) c c)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf c)
-    (hW : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj W))
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf c)
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj W))
     (hWfp : FinitePresentation (B.inclusion.map W.hom))
-    (hRc : CompactSpace ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj R)) :
-    Etale (F.map r₁).left ∧ Etale (F.map r₂).left ∧ Mono (prod.lift (F.map r₁) (F.map r₂)).left ∧
+    (hRc : CompactSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj R)) :
+    AlgebraicGeometry.Etale (F.map r₁).left ∧ AlgebraicGeometry.Etale (F.map r₂).left ∧ Mono (prod.lift (F.map r₁) (F.map r₂)).left ∧
       _root_.AlgebraicGeometry.IsAffineHom (F.obj W).hom ∧ FinitePresentation (F.obj R).hom ∧
       IsGroupoidRelation (F.map r₁) (F.map r₂) := by
   subst hF
@@ -491,17 +494,17 @@ private theorem relation_data_of_chart
   have : PreservesFiniteProducts F := preservesFiniteProducts_overPost_bigFppfInclusion B _ hA
   have hEq : IsEquivalenceRelation (F.map r₁) (F.map r₂) :=
     isEquivalenceRelation_of_isPullback B _ hA c r₁ r₂ hR
-  have : Etale (F.map r₁).left := he.property c (yoneda.map r₂) r₁ hR.flip
-  have : Etale (F.map r₂).left := he.property c (yoneda.map r₁) r₂ hR
+  have : AlgebraicGeometry.Etale (F.map r₁).left := he.property c (yoneda.map r₂) r₁ hR.flip
+  have : AlgebraicGeometry.Etale (F.map r₂).left := he.property c (yoneda.map r₁) r₂ hR
   have : Mono (prod.lift (F.map r₁) (F.map r₂)) :=
     mono_prodLift_of_jointlyMono₂ hEq.nonempty_equivalenceRelation.some.toJointlyMono₂
   have : Mono (prod.lift (F.map r₁) (F.map r₂)).left := inferInstance
-  have : IsAffine (specAdjoinFinsetCone A).pt := inferInstanceAs (IsAffine (Spec (.of A)))
-  have : IsAffine (F.obj W).left := hW
+  have : AlgebraicGeometry.IsAffine (specAdjoinFinsetCone A).pt := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
+  have : AlgebraicGeometry.IsAffine (F.obj W).left := hW
   have : _root_.AlgebraicGeometry.IsAffineHom (F.obj W).hom := inferInstance
   have : CompactSpace (F.obj R).left := hRc
   have : QuasiSeparatedSpace (specAdjoinFinsetCone A).pt :=
-    inferInstanceAs (QuasiSeparatedSpace (Spec (.of A)))
+    inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of A)))
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance,
     finitePresentation_of_relation (F.map r₁) (F.map r₂) (W := F.obj W) hWfp,
     IsGroupoidRelation.of_isEquivalenceRelation hEq⟩
@@ -511,11 +514,11 @@ include B in
 morphism of algebraic spaces of finite presentation over `Spec A`. For some finite subset
 `k ⊆ A` there is a morphism `f₀ : U₀ ⟶ X₀` of algebraic spaces of finite presentation over
 `Spec ℤ[k]` whose restriction along `Spec A ⟶ Spec ℤ[k]` is `f`, and which is flat if `f` is. -/
-theorem exists_stageModel_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hU : IsAlgebraicSpace B (Spec (.of A)) hA U)
+theorem exists_stageModel_hom (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hU : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA U)
     (pX : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (pU : U ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hpX : IsFinitePresentation B (Spec (.of A)) hA pX)
-    (hpU : IsFinitePresentation B (Spec (.of A)) hA pU) (f : U ⟶ X) :
+    (hpX : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pX)
+    (hpU : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pU) (f : U ⟶ X) :
     ∃ (i : (Finset A)ᵒᵖ) (X₀ U₀ : (BigFppfOver B ((specAdjoinFinsetDiagram A).obj i)
         (contains_specAdjoinFinsetDiagram_obj B i))ᵒᵖ ⥤ Type u)
       (_ : IsAlgebraicSpace B _ (contains_specAdjoinFinsetDiagram_obj B i) X₀)
@@ -524,12 +527,12 @@ theorem exists_stageModel_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
       (pU₀ : U₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj (contains_specAdjoinFinsetDiagram_obj B i)))))
       (f₀ : U₀ ⟶ X₀),
       IsFinitePresentation B _ _ pX₀ ∧ IsFinitePresentation B _ _ pU₀ ∧
-      (IsFlat B (Spec (.of A)) hA f → IsFlat B _ _ f₀) ∧
+      (IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f → IsFlat B _ _ f₀) ∧
       ∀ (g : B.obj hA ⟶ B.obj (contains_specAdjoinFinsetDiagram_obj B i)),
         B.inclusion.map g = (specAdjoinFinsetCone A).π.app i →
-        ∃ (eU : U ≅ (OverShriek.relocalizeRestrict g).obj U₀)
-          (eX : X ≅ (OverShriek.relocalizeRestrict g).obj X₀),
-          eU.hom ≫ (OverShriek.relocalizeRestrict g).map f₀ = f ≫ eX.hom := by
+        ∃ (eU : U ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj U₀)
+          (eX : X ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀),
+          eU.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map f₀ = f ≫ eX.hom := by
   classical
   obtain ⟨WX, RX, WU, RU, cX, cU, r₁, r₂, u₁, u₂, a, b, hXs, hXe, hRX, hWX, hWXfp, hRXc,
     hUs, hUe, hRU, hWU, hWUfp, hRUc, ha, hb₁, hb₂⟩ :=
@@ -576,19 +579,19 @@ theorem exists_stageModel_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
     hqUe _ hqa
   refine ⟨k, X₀, U₀, hX₀, hU₀, yX, yU, f₀, hyX, hyU, fun hf => ?_, fun g hg => ?_⟩
   · -- flatness
-    have hfa : Flat (F.map a).left := hf WU WX cU cX a hUe hXe ha
+    have hfa : AlgebraicGeometry.Flat (F.map a).left := hf WU WX cU cX a hUe hXe ha
     refine (holdsOnEveryEtaleChart_iff_surjectiveChart B _ h₀ _
       AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hU₀ hX₀ f₀).2
       ⟨_, _, qU, qX, aR, hqUe, hqXe, hqUs, hf₀.symm, ?_⟩
-    change Flat (G₀.map aR).left
+    change AlgebraicGeometry.Flat (G₀.map aR).left
     rw [map_stageSiteHom]
     exact hfl hfa
   · -- the restriction of the model is `f`
-    let Θ := Over.postPullbackIso B.inclusion g ≪≫ Functor.isoWhiskerLeft G₀ (Over.pullbackCongr hg)
-    let ξ := fun (Wo : BigFppfOver B _ h₀) {W : BigFppfOver B (Spec (.of A)) hA}
+    let Θ := CategoryTheory.Over.postPullbackIso B.inclusion g ≪≫ Functor.isoWhiskerLeft G₀ (CategoryTheory.Over.pullbackCongr hg)
+    let ξ := fun (Wo : BigFppfOver B _ h₀) {W : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
       (e : (Over.pullback ((specAdjoinFinsetCone A).π.app k)).obj (G₀.obj Wo) ≅ F.obj W) =>
       hFF.preimageIso (Θ.app Wo ≪≫ e)
-    have hξ : ∀ {Ro Wo : BigFppfOver B _ h₀} (m : Ro ⟶ Wo) {R W : BigFppfOver B (Spec (.of A)) hA}
+    have hξ : ∀ {Ro Wo : BigFppfOver B _ h₀} (m : Ro ⟶ Wo) {R W : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
         (n : R ⟶ W) (eR : (Over.pullback ((specAdjoinFinsetCone A).π.app k)).obj (G₀.obj Ro) ≅
           F.obj R)
         (eW : (Over.pullback ((specAdjoinFinsetCone A).π.app k)).obj (G₀.obj Wo) ≅ F.obj W),
@@ -620,11 +623,11 @@ theorem exists_stageModel_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
       hξ aR a eWU eWX (by rw [map_stageSiteHom]; exact ha₀)
     have hφa' : (ξ oWU eWU).inv ≫ (Over.pullback g).map aR = a ≫ (ξ oWX eWX).inv := by
       rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, hφa]
-    refine ⟨eU, eX, eq_of_comp_eq_of_surjectiveEtale B (Spec (.of A)) hA hU
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of A)) _ hA h₀ g X₀ hX₀).isSheaf cU hUs hUe
+    refine ⟨eU, eX, eq_of_comp_eq_of_surjectiveEtale B (AlgebraicGeometry.Spec (.of A)) hA hU
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of A)) _ hA h₀ g X₀ hX₀).isSheaf cU hUs hUe
       ?_⟩
     rw [reassoc_of% heU, ← Functor.map_comp, hf₀, Functor.map_comp,
-      ← reassoc_of% (OverShriek.restrictYonedaIso_naturality g aR), ← Functor.map_comp_assoc,
+      ← reassoc_of% (CategoryTheory.OverShriek.restrictYonedaIso_naturality g aR), ← Functor.map_comp_assoc,
       hφa', Functor.map_comp, Category.assoc, ← heX, ← Category.assoc, ha, Category.assoc]
 
 include B in
@@ -633,25 +636,25 @@ morphism of algebraic spaces of finite presentation over `Spec A`. There are a r
 finite type over `ℤ` with a map `A₀ → A` and a morphism `f₀ : U₀ ⟶ X₀` of algebraic spaces of
 finite presentation over `Spec A₀`, flat if `f` is flat, whose base change along
 `Spec A ⟶ Spec A₀` is `f`. -/
-theorem exists_finiteType_model_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hU : IsAlgebraicSpace B (Spec (.of A)) hA U)
+theorem exists_finiteType_model_hom (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hU : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA U)
     (pX : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (pU : U ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hpX : IsFinitePresentation B (Spec (.of A)) hA pX)
-    (hpU : IsFinitePresentation B (Spec (.of A)) hA pU) (f : U ⟶ X) :
+    (hpX : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pX)
+    (hpU : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA pU) (f : U ⟶ X) :
     ∃ (A₀ : Type u) (_ : CommRing A₀) (_ : Algebra A₀ A) (_ : Algebra.FiniteType ℤ A₀)
-      (hA₀ : B.Contains (Spec (.of A₀))) (X₀ U₀ : (BigFppfOver B (Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of A₀)) hA₀ X₀)
-      (_ : IsAlgebraicSpace B (Spec (.of A₀)) hA₀ U₀)
+      (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))) (X₀ U₀ : (BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ U₀)
       (pX₀ : X₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀))))
       (pU₀ : U₀ ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀)))) (f₀ : U₀ ⟶ X₀),
-      IsFinitePresentation B (Spec (.of A₀)) hA₀ pX₀ ∧
-      IsFinitePresentation B (Spec (.of A₀)) hA₀ pU₀ ∧
-      (IsFlat B (Spec (.of A)) hA f → IsFlat B (Spec (.of A₀)) hA₀ f₀) ∧
+      IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ pX₀ ∧
+      IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ pU₀ ∧
+      (IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f → IsFlat B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀) ∧
       ∀ (g : B.obj hA ⟶ B.obj hA₀),
-        B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
-        ∃ (eU : U ≅ (OverShriek.relocalizeRestrict g).obj U₀)
-          (eX : X ≅ (OverShriek.relocalizeRestrict g).obj X₀),
-          eU.hom ≫ (OverShriek.relocalizeRestrict g).map f₀ = f ≫ eX.hom := by
+        B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) →
+        ∃ (eU : U ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj U₀)
+          (eX : X ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀),
+          eU.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map f₀ = f ≫ eX.hom := by
   obtain ⟨i, X₀, U₀, hX₀, hU₀, pX₀, pU₀, f₀, h₁, h₂, h₃, h₄⟩ :=
     exists_stageModel_hom B hX hU pX pU hpX hpU f
   exact ⟨Algebra.adjoin ℤ (i.unop : Set A), inferInstance, inferInstance,
@@ -659,3 +662,4 @@ theorem exists_finiteType_model_hom (hX : IsAlgebraicSpace B (Spec (.of A)) hA X
     hU₀, pX₀, pU₀, f₀, h₁, h₂, h₃, h₄⟩
 
 end AlgebraicGeometry.Space
+end Stacks

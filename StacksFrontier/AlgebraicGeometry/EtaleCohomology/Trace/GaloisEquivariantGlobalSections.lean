@@ -84,15 +84,15 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k))) 
 
 /-- The finite subextension `k` itself is the least finite subextension. -/
 @[instance_reducible]
-def fextOrderBot : OrderBot (FExt k K) where
+def fextOrderBot : OrderBot (AlgebraicGeometry.FExt k K) where
   bot := ⟨⊥, inferInstance⟩
   bot_le E := (bot_le : (⊥ : IntermediateField k K) ≤ E.val)
 
 attribute [local instance] fextOrderBot
 
 /-- A finite subextension of a separable extension is étale over the base field. -/
-theorem etale_spectrumMap_fext [Algebra.IsSeparable k K] (E : FExt k K) :
-    Etale (spectrumMap k E.val) := by
+theorem etale_spectrumMap_fext [Algebra.IsSeparable k K] (E : AlgebraicGeometry.FExt k K) :
+    Etale (AlgebraicGeometry.spectrumMap k E.val) := by
   have : FiniteDimensional k E.val := E.property
   have : Module.FinitePresentation k E.val := Module.finitePresentation_of_finite k E.val
   have : Algebra.FinitePresentation k E.val :=
@@ -104,8 +104,8 @@ theorem etale_spectrumMap_fext [Algebra.IsSeparable k K] (E : FExt k K) :
 
 
 /-- The transition morphism `Y_{E'} ⟶ Y_E` for finite subextensions `E ⊆ E'`. -/
-def fieldStageMap {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
-    pullback (spectrumMap k i.unop.val) Y.hom ⟶ pullback (spectrumMap k j.unop.val) Y.hom :=
+def fieldStageMap {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j) :
+    Limits.pullback (AlgebraicGeometry.spectrumMap k i.unop.val) Y.hom ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k j.unop.val) Y.hom :=
   pullback.lift (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom
       (IntermediateField.inclusion (leOfHom g.unop)).toRingHom)) (pullback.snd _ _) (by
     rw [Category.assoc, ← Spec.map_comp, ← pullback.condition]
@@ -114,19 +114,19 @@ def fieldStageMap {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
 /-- The transition morphism `Y_{E'} ⟶ Y_E` composed with the first projection is the first
 projection followed by `Spec E' ⟶ Spec E`. -/
 @[reassoc (attr := simp)]
-theorem fieldStageMap_fst {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
+theorem fieldStageMap_fst {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j) :
     fieldStageMap Y K g ≫ pullback.fst _ _ = pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom
       (IntermediateField.inclusion (leOfHom g.unop)).toRingHom) :=
   pullback.lift_fst _ _ _
 
 /-- The transition morphism `Y_{E'} ⟶ Y_E` commutes with the projections to `Y`. -/
 @[reassoc (attr := simp)]
-theorem fieldStageMap_snd {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
+theorem fieldStageMap_snd {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j) :
     fieldStageMap Y K g ≫ pullback.snd _ _ = pullback.snd _ _ :=
   pullback.lift_snd _ _ _
 
 /-- The transition morphism for the identity of `E` is the identity of `Y_E`. -/
-theorem fieldStageMap_id (i : (FExt k K)ᵒᵖ) : fieldStageMap Y K (𝟙 i) = 𝟙 _ := by
+theorem fieldStageMap_id (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) : fieldStageMap Y K (𝟙 i) = 𝟙 _ := by
   refine pullback.hom_ext ?_ ?_
   · rw [fieldStageMap_fst, Category.id_comp]
     have h : CommRingCat.ofHom (IntermediateField.inclusion (leOfHom (𝟙 i).unop)).toRingHom =
@@ -138,7 +138,7 @@ theorem fieldStageMap_id (i : (FExt k K)ᵒᵖ) : fieldStageMap Y K (𝟙 i) = �
 
 /-- The transition morphisms are compatible with composition of inclusions
 `E ⊆ E' ⊆ E''`. -/
-theorem fieldStageMap_comp {i j l : (FExt k K)ᵒᵖ} (f : i ⟶ j) (g : j ⟶ l) :
+theorem fieldStageMap_comp {i j l : (AlgebraicGeometry.FExt k K)ᵒᵖ} (f : i ⟶ j) (g : j ⟶ l) :
     fieldStageMap Y K (f ≫ g) = fieldStageMap Y K f ≫ fieldStageMap Y K g := by
   refine pullback.hom_ext ?_ ?_
   · rw [fieldStageMap_fst, Category.assoc, fieldStageMap_fst, fieldStageMap_fst_assoc,
@@ -147,31 +147,31 @@ theorem fieldStageMap_comp {i j l : (FExt k K)ᵒᵖ} (f : i ⟶ j) (g : j ⟶ l
   · rw [fieldStageMap_snd, Category.assoc, fieldStageMap_snd, fieldStageMap_snd]
 
 /-- `Spec K ⟶ Spec E ⟶ Spec k` is `Spec K ⟶ Spec k`. -/
-theorem spectrumMap_fext_comp (E : FExt k K) :
-    Spec.map (CommRingCat.ofHom (algebraMap E.val K)) ≫ spectrumMap k E.val = spectrumMap k K := by
+theorem spectrumMap_fext_comp (E : AlgebraicGeometry.FExt k K) :
+    Spec.map (CommRingCat.ofHom (algebraMap E.val K)) ≫ AlgebraicGeometry.spectrumMap k E.val = AlgebraicGeometry.spectrumMap k K := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
 
 /-- The projection `Y_K ⟶ Y_E` to a finite stage. -/
-def fieldStageProj (i : (FExt k K)ᵒᵖ) :
-    fieldBaseChange Y K ⟶ pullback (spectrumMap k i.unop.val) Y.hom :=
-  pullback.lift (pullback.snd Y.hom (spectrumMap k K) ≫
+def fieldStageProj (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) :
+    fieldBaseChange Y K ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k i.unop.val) Y.hom :=
+  pullback.lift (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k K) ≫
       Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)))
-    (pullback.fst Y.hom (spectrumMap k K)) (by
+    (pullback.fst Y.hom (AlgebraicGeometry.spectrumMap k K)) (by
       rw [Category.assoc, spectrumMap_fext_comp]
       exact pullback.condition.symm)
 
 /-- The projection `Y_K ⟶ Y_E` composed with the first projection is the projection to
 `Spec K` followed by `Spec K ⟶ Spec E`. -/
 @[reassoc (attr := simp)]
-theorem fieldStageProj_fst (i : (FExt k K)ᵒᵖ) :
-    fieldStageProj Y K i ≫ pullback.fst _ _ = pullback.snd Y.hom (spectrumMap k K) ≫
+theorem fieldStageProj_fst (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) :
+    fieldStageProj Y K i ≫ pullback.fst _ _ = pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k K) ≫
       Spec.map (CommRingCat.ofHom (algebraMap i.unop.val K)) :=
   pullback.lift_fst _ _ _
 
 /-- The projection `Y_K ⟶ Y_E` commutes with the projections to `Y`. -/
 @[reassoc (attr := simp)]
-theorem fieldStageProj_snd (i : (FExt k K)ᵒᵖ) :
-    fieldStageProj Y K i ≫ pullback.snd _ _ = pullback.fst Y.hom (spectrumMap k K) :=
+theorem fieldStageProj_snd (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) :
+    fieldStageProj Y K i ≫ pullback.snd _ _ = pullback.fst Y.hom (AlgebraicGeometry.spectrumMap k K) :=
   pullback.lift_snd _ _ _
 
 variable [Algebra.IsSeparable k K]
@@ -180,8 +180,8 @@ attribute [local instance] etale_spectrumMap_fext
 
 /-- **The finite stages of `Y_K`**: the base changes `Y_E = Spec E ×_k Y` to the finite
 subextensions `E ⊆ K`, as étale `Y`-schemes. -/
-def fieldStageSystem : (FExt k K)ᵒᵖ ⥤ Y.left.Etale where
-  obj i := Scheme.Etale.mk (pullback.snd (spectrumMap k i.unop.val) Y.hom)
+def fieldStageSystem : (AlgebraicGeometry.FExt k K)ᵒᵖ ⥤ Y.left.Etale where
+  obj i := Scheme.Etale.mk (pullback.snd (AlgebraicGeometry.spectrumMap k i.unop.val) Y.hom)
   map g := MorphismProperty.Over.homMk (fieldStageMap Y K g) (fieldStageMap_snd Y K g) trivial
   map_id i := MorphismProperty.Over.Hom.ext (fieldStageMap_id Y K i)
   map_comp f g := MorphismProperty.Over.Hom.ext (fieldStageMap_comp Y K f g)
@@ -202,16 +202,16 @@ def fieldStageCone :
 
 /-- The diagram of finite stages is the diagram `fextPullbackDiagram` of base changes. -/
 def fextPullbackDiagramIso :
-    fextPullbackDiagram (K := K) Y.left Y.hom ≅
+    AlgebraicGeometry.fextPullbackDiagram (K := K) Y.left Y.hom ≅
       fieldStageSystem Y K ⋙ Scheme.Etale.forget Y.left ⋙ Over.forget Y.left :=
   NatIso.ofComponents (fun i => Iso.refl _) (fun {i j} g => by
     refine (Category.comp_id _).trans ((pullback.hom_ext ?_ ?_).trans (Category.id_comp _).symm)
-    · change ((Over.pullback Y.hom).map ((fextOverDiagram (K := K)).map g)).left ≫ _ =
+    · change ((Over.pullback Y.hom).map ((AlgebraicGeometry.fextOverDiagram (K := K)).map g)).left ≫ _ =
         fieldStageMap Y K g ≫ pullback.fst _ _
       rw [fieldStageMap_fst]
       simp only [Over.pullback_map_left]
       exact pullback.lift_fst _ _ _
-    · change ((Over.pullback Y.hom).map ((fextOverDiagram (K := K)).map g)).left ≫ _ =
+    · change ((Over.pullback Y.hom).map ((AlgebraicGeometry.fextOverDiagram (K := K)).map g)).left ≫ _ =
         fieldStageMap Y K g ≫ pullback.snd _ _
       rw [fieldStageMap_snd]
       simp only [Over.pullback_map_left]
@@ -220,23 +220,23 @@ def fextPullbackDiagramIso :
 /-- **`Y_K` is the limit of its finite stages.** -/
 def fieldStageConeIsLimit : IsLimit (fieldStageCone Y K) :=
   IsLimit.ofIsoLimit ((IsLimit.postcomposeHomEquiv (fextPullbackDiagramIso Y K) _).symm
-      (fextPullbackConeIsLimit (K := K) Y.left Y.hom))
-    (Cone.ext (pullbackSymmetry Y.hom (spectrumMap k K)).symm (fun i => by
+      (AlgebraicGeometry.fextPullbackConeIsLimit (K := K) Y.left Y.hom))
+    (Cone.ext (pullbackSymmetry Y.hom (AlgebraicGeometry.spectrumMap k K)).symm (fun i => by
       refine pullback.hom_ext ?_ ?_
-      · change (((Over.pullback Y.hom).map ((fextOverCone (K := K)).π.app i)).left ≫ 𝟙 _) ≫ _ =
-          ((pullbackSymmetry Y.hom (spectrumMap k K)).inv ≫ fieldStageProj Y K i) ≫ _
+      · change (((Over.pullback Y.hom).map ((AlgebraicGeometry.fextOverCone (K := K)).π.app i)).left ≫ 𝟙 _) ≫ _ =
+          ((pullbackSymmetry Y.hom (AlgebraicGeometry.spectrumMap k K)).inv ≫ fieldStageProj Y K i) ≫ _
         rw [Category.assoc, fieldStageProj_fst, pullbackSymmetry_inv_comp_snd_assoc,
           Category.comp_id]
         simp only [Over.pullback_map_left]
         exact pullback.lift_fst _ _ _
-      · change (((Over.pullback Y.hom).map ((fextOverCone (K := K)).π.app i)).left ≫ 𝟙 _) ≫ _ =
-          ((pullbackSymmetry Y.hom (spectrumMap k K)).inv ≫ fieldStageProj Y K i) ≫ _
+      · change (((Over.pullback Y.hom).map ((AlgebraicGeometry.fextOverCone (K := K)).π.app i)).left ≫ 𝟙 _) ≫ _ =
+          ((pullbackSymmetry Y.hom (AlgebraicGeometry.spectrumMap k K)).inv ≫ fieldStageProj Y K i) ≫ _
         rw [Category.assoc, fieldStageProj_snd, pullbackSymmetry_inv_comp_fst, Category.comp_id]
         simp only [Over.pullback_map_left]
         exact pullback.lift_snd _ _ _))
 
 /-- The projection of `Y_K` to a finite stage lies over `Y`. -/
-theorem fieldStageCone_π_comp_hom (i : (FExt k K)ᵒᵖ) :
+theorem fieldStageCone_π_comp_hom (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) :
     (fieldStageCone Y K).π.app i ≫ ((fieldStageSystem Y K).obj i).hom =
       fieldBaseChangeProj Y K :=
   fieldStageProj_snd Y K i
@@ -244,7 +244,7 @@ theorem fieldStageCone_π_comp_hom (i : (FExt k K)ᵒᵖ) :
 omit [Algebra.IsSeparable k K] in
 /-- The projection of `Y_K` to the stage `Y_E` is invariant under `id_Y × Spec σ` for every `σ`
 fixing `E` pointwise. -/
-theorem galoisBaseChange_comp_fieldStageProj (i : (FExt k K)ᵒᵖ) (σ : K ≃ₐ[k] K)
+theorem galoisBaseChange_comp_fieldStageProj (i : (AlgebraicGeometry.FExt k K)ᵒᵖ) (σ : K ≃ₐ[k] K)
     (hσ : σ ∈ i.unop.val.fixingSubgroup) :
     galoisBaseChange Y K σ ≫ fieldStageProj Y K i = fieldStageProj Y K i := by
   have hfix : Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
@@ -259,20 +259,20 @@ theorem galoisBaseChange_comp_fieldStageProj (i : (FExt k K)ᵒᵖ) (σ : K ≃�
   · rw [Category.assoc, fieldStageProj_snd, galoisBaseChange_comp_fst]
 
 /-- The transition morphisms of the finite stages are those of `fextPullbackDiagram`. -/
-theorem fextPullbackDiagram_map_eq {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
-    (fextPullbackDiagram (K := K) Y.left Y.hom).map g = fieldStageMap Y K g :=
+theorem fextPullbackDiagram_map_eq {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j) :
+    (AlgebraicGeometry.fextPullbackDiagram (K := K) Y.left Y.hom).map g = fieldStageMap Y K g :=
   (Category.comp_id _).symm.trans (((fextPullbackDiagramIso Y K).hom.naturality g).trans
     (Category.id_comp _))
 
 /-- The transition morphisms of the finite stages are affine. -/
-instance isAffineHom_fieldStageMap {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j) :
+instance isAffineHom_fieldStageMap {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j) :
     IsAffineHom (fieldStageMap Y K g) := by
-  have h := fextPullbackTransition_isAffineHom (K := K) Y.left Y.hom g
+  have h := AlgebraicGeometry.fextPullbackTransition_isAffineHom (K := K) Y.left Y.hom g
   rwa [fextPullbackDiagram_map_eq] at h
 
 omit [Algebra.IsSeparable k K] in
 /-- The finite subextensions are directed. -/
-theorem fextIsDirected : IsDirected (FExt k K) (· ≤ ·) where
+theorem fextIsDirected : IsDirected (AlgebraicGeometry.FExt k K) (· ≤ ·) where
   directed a b := by
     have := a.property
     have := b.property
@@ -282,21 +282,21 @@ theorem fextIsDirected : IsDirected (FExt k K) (· ≤ ·) where
 attribute [local instance] fextIsDirected
 
 /-- The stages of a quasi-compact `k`-scheme are quasi-compact. -/
-theorem compactSpace_fieldStage [QuasiCompact Y.hom] (E : FExt k K) :
+theorem compactSpace_fieldStage [QuasiCompact Y.hom] (E : AlgebraicGeometry.FExt k K) :
     CompactSpace ((fieldStageSystem Y K).obj (op E)).left := by
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
-  have : IsAffineHom (spectrumMap k E.val) := isAffineHom_of_isAffine _
-  exact (inferInstance : CompactSpace (pullback (spectrumMap k E.val) Y.hom : Scheme.{u}))
+  have : IsAffineHom (AlgebraicGeometry.spectrumMap k E.val) := isAffineHom_of_isAffine _
+  exact (inferInstance : CompactSpace (Limits.pullback (AlgebraicGeometry.spectrumMap k E.val) Y.hom : Scheme.{u}))
 
 /-- The stages of a quasi-separated `k`-scheme are quasi-separated. -/
-theorem quasiSeparatedSpace_fieldStage [QuasiSeparated Y.hom] (E : FExt k K) :
+theorem quasiSeparatedSpace_fieldStage [QuasiSeparated Y.hom] (E : AlgebraicGeometry.FExt k K) :
     QuasiSeparatedSpace ((fieldStageSystem Y K).obj (op E)).left := by
   have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
-  have : IsAffineHom (spectrumMap k E.val) := isAffineHom_of_isAffine _
-  have h : QuasiSeparated (pullback.fst (spectrumMap k E.val) Y.hom) :=
+  have : IsAffineHom (AlgebraicGeometry.spectrumMap k E.val) := isAffineHom_of_isAffine _
+  have h : QuasiSeparated (pullback.fst (AlgebraicGeometry.spectrumMap k E.val) Y.hom) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiSeparated)
-      (IsPullback.of_hasPullback (spectrumMap k E.val) Y.hom).flip ‹QuasiSeparated Y.hom›
-  exact @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.fst (spectrumMap k E.val) Y.hom)
+      (IsPullback.of_hasPullback (AlgebraicGeometry.spectrumMap k E.val) Y.hom).flip ‹QuasiSeparated Y.hom›
+  exact @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.fst (AlgebraicGeometry.spectrumMap k E.val) Y.hom)
     inferInstance h
 
 /-- Equal morphisms of types agree on every element. -/
@@ -306,7 +306,7 @@ theorem type_hom_congr {X Y : Type v} {f g : X ⟶ Y} (h : f = g) (x : X) : f x 
 /-- The section of `G|_{Y_K}` over `Y_K` pulled back from a section of `G` over the stage
 `Y_E`: the pulled back section `u(a)` over `Y_E ×_Y Y_K`, restricted along the projection
 `Y_K ⟶ Y_E`. -/
-abbrev fieldStageSection (G : EtaleModules.{u, 0} Λ Y.left) (i : FExt k K)
+abbrev fieldStageSection (G : EtaleModules.{u, 0} Λ Y.left) (i : AlgebraicGeometry.FExt k K)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G).obj.obj
       (op (Scheme.Etale.mk (𝟙 (fieldBaseChange Y K)))) :=
@@ -323,15 +323,15 @@ theorem exists_fieldStageSection_eq [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
     (G : EtaleModules.{u, 0} Λ Y.left)
     (z : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G)) :
-    ∃ (i : FExt k K) (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
+    ∃ (i : AlgebraicGeometry.FExt k K) (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G).ΓRes
           (op (Scheme.Etale.mk (𝟙 (fieldBaseChange Y K)))) z =
         fieldStageSection Λ Y K G i a := by
   have : CompactSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    compactSpace_fieldStage Y K (⊥ : FExt k K)
+    compactSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
   have : QuasiSeparatedSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    quasiSeparatedSpace_fieldStage Y K (⊥ : FExt k K)
-  have : ∀ {i j : (FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
+    quasiSeparatedSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
+  have : ∀ {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
     fun a => isAffineHom_fieldStageMap Y K a
   let p := fieldBaseChangeProj Y K
   let H := (etaleModuleInverseImage.{u, 0} Λ p).obj G
@@ -387,7 +387,7 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k))) 
 /-- Restriction to the final object of the small étale site is injective on global sections. -/
 theorem ΓRes_etaleMkId_injective {T : Scheme.{u}} (H : EtaleModules.{u, 0} Λ T) :
     Function.Injective ⇑(H.ΓRes (op (Scheme.Etale.mk (𝟙 T)))) := by
-  rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId T) H]
+  rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId T) H]
   exact (ConcreteCategory.bijective_of_isIso _).1
 
 /-- Two lifts into a base change along the same morphism agree. -/

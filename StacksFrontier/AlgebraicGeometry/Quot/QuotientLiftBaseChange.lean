@@ -30,12 +30,13 @@ the restricted projection `F_{T'}|_{X_T} ⟶ (F_{T'}/K')|_{X_T}`.
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -82,10 +83,11 @@ theorem Subobject.π_cokernelArrowMapIso_hom {A B : C} (e : A ≅ B) (K : Subobj
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -119,7 +121,7 @@ theorem quotientPullback_eq_iff (K' : Subobject (D.baseChangeModule T'))
   have key : (Subobject.map (D.restrictBaseChangeModuleIso h).inv).obj (D.quotientPullback h K') =
       Subobject.mk (kernel.ι ((modulePullback B S hS (D.relativeMap h)).map
         (cokernel.π K'.arrow))) :=
-    Subobject.map_hom_kernelSubobject_iso_comp ((D.baseChangeComparison h).app D.F) _
+    CategoryTheory.Subobject.map_hom_kernelSubobject_iso_comp ((D.baseChangeComparison h).app D.F) _
   rw [← key]
   exact ⟨fun hK => hK ▸ rfl, fun hK => Subobject.map_obj_injective _ hK⟩
 
@@ -128,3 +130,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

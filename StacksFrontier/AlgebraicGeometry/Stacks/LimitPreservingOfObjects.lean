@@ -55,11 +55,13 @@ first leg of the cospan, the map of fibres over the limit, is faithful.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe v u
 
@@ -92,21 +94,22 @@ theorem faithful_toCategoricalPullbackFunctor_of_faithful_snd (P : Bicategory.Tw
 end CategoryTheory.Cat
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
   Bicategory.InducedBicategory AsSmall.up AsSmall.down Deformation.Artin.fiberDiagram
-  Functor.splitPresheaf Cat.asSmallFunctor
+  CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The map of split fibres of a fully faithful 1-morphism is fully faithful.** It is the map
 of fibres conjugated by the base-change comparisons of the fibred 1-morphism, and the map of
 fibres of a fully faithful functor strictly over the base is fully faithful. -/
 theorem fullyFaithful_splitFiberMap
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
-    [(CatFiberedInGroupoids.homFunctor g).Full] [(CatFiberedInGroupoids.homFunctor g).Faithful]
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor g).Full] [(CategoryTheory.CatFiberedInGroupoids.homFunctor g).Faithful]
     (V : BigFppfOver B S hS) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -114,23 +117,23 @@ theorem fullyFaithful_splitFiberMap
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let hF := isFibredOneMorphism B S hS g
-  obtain ⟨e⟩ := Functor.fullyFaithful_fiberFunctorOfCompEq hF.comp_eq inferInstance
+  obtain ⟨e⟩ := CategoryTheory.Functor.fullyFaithful_fiberFunctorOfCompEq hF.comp_eq inferInstance
     inferInstance V
-  have key : ∀ {a b} (α : a ⟶ b), Functor.SplitFiber.toFiberHom ((splitFiberMap B S hS g V).map α) =
+  have key : ∀ {a b} (α : a ⟶ b), CategoryTheory.Functor.SplitFiber.toFiberHom ((splitFiberMap B S hS g V).map α) =
       (hF.mapPullbackFiberIso a.obj a.hom).hom ≫
-        (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (Functor.SplitFiber.toFiberHom α) ≫
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map (CategoryTheory.Functor.SplitFiber.toFiberHom α) ≫
         (hF.mapPullbackFiberIso b.obj b.hom).inv := fun _ => rfl
   refine ⟨⟨fun {a b} β => ?_⟩, ⟨fun {a b} α α' h => ?_⟩⟩
-  · refine ⟨Functor.SplitFiber.ofFiberHom (e.preimage
-      ((hF.mapPullbackFiberIso a.obj a.hom).inv ≫ Functor.SplitFiber.toFiberHom β ≫
+  · refine ⟨CategoryTheory.Functor.SplitFiber.ofFiberHom (e.preimage
+      ((hF.mapPullbackFiberIso a.obj a.hom).inv ≫ CategoryTheory.Functor.SplitFiber.toFiberHom β ≫
         (hF.mapPullbackFiberIso b.obj b.hom).hom)), ?_⟩
-    apply Functor.SplitFiber.toFiberHom_injective
+    apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
     rw [key]
     erw [e.map_preimage]
     simp
-  · apply Functor.SplitFiber.toFiberHom_injective
+  · apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
     apply e.map_injective
-    have h' := congrArg Functor.SplitFiber.toFiberHom h
+    have h' := congrArg CategoryTheory.Functor.SplitFiber.toFiberHom h
     rw [key, key] at h'
     simpa using h'
 
@@ -139,8 +142,8 @@ canonical square of Stacks 0CMR is the colimit of the stagewise maps of split fi
 fully faithful, so it is fully faithful; and the first leg of the cospan, the map of fibres over
 the limit, is faithful. -/
 theorem isFullyFaithfulOnAffineLimits_of_full_of_faithful
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
-    [(CatFiberedInGroupoids.homFunctor g).Full] [(CatFiberedInGroupoids.homFunctor g).Faithful] :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor g).Full] [(CategoryTheory.CatFiberedInGroupoids.homFunctor g).Faithful] :
     IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS g := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -155,26 +158,26 @@ theorem isFullyFaithfulOnAffineLimits_of_full_of_faithful
     exact ⟨⟨fun {a b} β => ⟨⟨(hfull.map_surjective β.down).choose⟩,
         congrArg ULift.up (hfull.map_surjective β.down).choose_spec⟩⟩,
       ⟨fun {a b} α α' h => ULift.ext (hfaith.map_injective (congrArg ULift.down h))⟩⟩
-  obtain ⟨e⟩ := Functor.fullyFaithful_fiberFunctorOfCompEq
+  obtain ⟨e⟩ := CategoryTheory.Functor.fullyFaithful_fiberFunctorOfCompEq
     (isFibredOneMorphism B S hS g).comp_eq inferInstance
     inferInstance d.pt
   have : (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-      Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p g) d.pt ⋙
+      CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) d.pt ⋙
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom.toFunctor.Faithful :=
     ⟨fun {a b} α α' h => ULift.ext (e.map_injective (congrArg ULift.down h))⟩
   have : (canonicalSquare.{u, v, w, uX, vX} B S hS g E d).snd.toFunctor.Full :=
-    Cat.full_colimMap.{max v w vX (u + 1) uX u, v, w} T fun j => (hstage j).1
+    CategoryTheory.Cat.full_colimMap.{max v w vX (u + 1) uX u, v, w} T fun j => (hstage j).1
   have : (canonicalSquare.{u, v, w, uX, vX} B S hS g E d).snd.toFunctor.Faithful :=
-    Cat.faithful_colimMap.{max v w vX (u + 1) uX u, v, w} T fun j => (hstage j).2
-  exact ⟨Cat.full_toCategoricalPullbackFunctor_of_full_snd _,
-    Cat.faithful_toCategoricalPullbackFunctor_of_faithful_snd _⟩
+    CategoryTheory.Cat.faithful_colimMap.{max v w vX (u + 1) uX u, v, w} T fun j => (hstage j).2
+  exact ⟨CategoryTheory.Cat.full_toCategoricalPullbackFunctor_of_full_snd _,
+    CategoryTheory.Cat.faithful_toCategoricalPullbackFunctor_of_faithful_snd _⟩
 
 /-- **Limit preservation on objects together with condition (2) of Stacks 0CMW is limit
 preservation.** The comparison of the canonical square of Stacks 0CMR into the explicit 2-fibre
 product is then essentially surjective and fully faithful, hence an equivalence, so the square is
 2-cartesian (Stacks 003Q). This is the last step of the proofs of Stacks 0CMV and Stacks 0CMY. -/
 theorem isLimitPreserving_of_isLimitPreservingOnObjects_of_isFullyFaithfulOnAffineLimits
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hobj : BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, vX, uX} B S hS 𝒳 𝒴 f)
     (hff : IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS f) :
     IsLimitPreserving.{u, v, w, uX, vX} B S hS f := by
@@ -182,7 +185,7 @@ theorem isLimitPreserving_of_isLimitPreservingOnObjects_of_isFullyFaithfulOnAffi
   intro I _ _ D c hc
   obtain ⟨hfull, hfaith⟩ :=
     fullyFaithful_canonicalSquare_of_isFullyFaithfulOnAffineLimits B S hS f hff I D c hc
-  exact Cat.nonempty_isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor _
+  exact CategoryTheory.Cat.nonempty_isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor _
     { faithful := hfaith, full := hfull
       essSurj := essSurj_toCategoricalPullbackFunctor_canonicalSquare B S hS f
         (D ⋙ BigAffineFppf.inclusion B S hS) ((BigAffineFppf.inclusion B S hS).mapCone c)
@@ -194,7 +197,7 @@ satisfies condition (2) of Stacks 0CMW and is limit preserving; by Stacks 0CMW t
 then satisfies condition (2), so it is limit preserving; by Stacks 0CMW again `f` satisfies
 condition (2), so it is limit preserving. -/
 theorem isLimitPreserving_of_isLimitPreservingOnObjects_diagonals
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
     (hobj : BigFppfOver.IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳 𝒴 f)
     (hΔ : BigFppfOver.IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳
@@ -212,12 +215,12 @@ theorem isLimitPreserving_of_isLimitPreservingOnObjects_diagonals
   let P := BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f
   let Δ := BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f
   let ΔΔ := BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 P Δ
-  have : (CatFiberedInGroupoids.homFunctor Δ).Faithful :=
-    TwoFibreProductOver.faithful_diagonal (CatFiberedInGroupoids.homFunctor_comp_p f)
-  have : (CatFiberedInGroupoids.homFunctor ΔΔ).Faithful :=
-    TwoFibreProductOver.faithful_diagonal (CatFiberedInGroupoids.homFunctor_comp_p Δ)
-  have : (CatFiberedInGroupoids.homFunctor ΔΔ).Full :=
-    TwoFibreProductOver.full_diagonal (CatFiberedInGroupoids.homFunctor_comp_p Δ)
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor Δ).Faithful :=
+    CategoryTheory.TwoFibreProductOver.faithful_diagonal (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor ΔΔ).Faithful :=
+    CategoryTheory.TwoFibreProductOver.faithful_diagonal (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Δ)
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor ΔΔ).Full :=
+    CategoryTheory.TwoFibreProductOver.full_diagonal (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Δ)
   have hLPΔΔ : IsLimitPreserving.{u, v, w, max (u + 1) v w, max u v} B S hS ΔΔ :=
     isLimitPreserving_of_isLimitPreservingOnObjects_of_isFullyFaithfulOnAffineLimits B S hS ΔΔ
       hΔΔ (isFullyFaithfulOnAffineLimits_of_full_of_faithful B S hS ΔΔ)
@@ -229,3 +232,4 @@ theorem isLimitPreserving_of_isLimitPreservingOnObjects_diagonals
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

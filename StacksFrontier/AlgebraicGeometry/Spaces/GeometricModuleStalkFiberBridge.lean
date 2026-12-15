@@ -31,9 +31,10 @@ correspond.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.StalkPullback
 open scoped ChangeOfRings
 
@@ -51,6 +52,7 @@ theorem ModuleCat.eqToHom_extendScalars_apply_tmul {R : Type*} {T : Type*} [Comm
   rfl
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **The two-step base-change comparison on a pure tensor.**  This is the shape of the
 base-change formula of Stacks 05VQ for geometric module stalks, stated over abstract rings so that
@@ -104,8 +106,9 @@ theorem baseChangeComparison_hom_tmul {R A : Type u} {R' A' : Type (u + 1)} [Com
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibre and the geometric module stalk are the same additive group.** -/
 def fiberStalkAddEquiv (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
@@ -330,3 +333,4 @@ theorem geometricModuleStalkPullbackIso_inv_tmul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

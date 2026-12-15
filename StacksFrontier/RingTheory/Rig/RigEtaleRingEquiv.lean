@@ -39,11 +39,13 @@ of Stacks 0ALQ concludes.
 * [Stacks Project, Tag 0ALQ](https://stacks.math.columbia.edu/tag/0ALQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [IsNoetherianRing A]
@@ -133,3 +135,4 @@ theorem isRigEtaleArrow_of_comp_ringEquiv {A₀ C₀ : Type u}
 end RingHom
 
 end
+end Stacks

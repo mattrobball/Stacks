@@ -22,7 +22,8 @@ of `(Sch/V)` over a field `l` of finite type over `S`. Then the infinitesimal au
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -72,7 +73,7 @@ theorem InducedPredeformationFunctor.projection_obj {Λ k : Type u} [CommRing Λ
       (predeformationCategory iΛ qX x₀ hx₀).projection.obj a :=
   Functor.congr_obj G.projection_comm a
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A faithful projection has no infinitesimal automorphisms**: the tangent space at the
 identity of the automorphism functor is a subsingleton when two arrows with the same image in
@@ -95,7 +96,7 @@ theorem subsingleton_localizedAutomorphismFunctorTangent_of_faithful {Λ l : Typ
 
 /-- **The projection of the deformation category of a point of `(Sch/V)` is faithful**: a
 morphism of deformations of a point of a represented category is determined by its ring map. -/
-theorem faithful_slice_projection (V : BigFppfOver B S hS)
+theorem faithful_slice_projection (V : AlgebraicGeometry.BigFppfOver B S hS)
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] (iΛ : Spec (.of Λ) ⟶ S) (u₀ : Over V)
     (hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
@@ -112,40 +113,40 @@ of a point of the chart.** Let `𝒳` satisfy (RS), with a chart `f : (Sch/V) �
 of finite type over `S`. Then the infinitesimal automorphisms of `𝓕_{𝒳,l,f(u₀)}` are
 finite-dimensional, at some point of its special fibre and some choice of pushforwards. -/
 theorem exists_finiteDimensional_localized_of_smoothChart [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
-    (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (f : Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
-    (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hprop : ∀ (W : BigFppfOver B S hS)
-      (yv : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
+    (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
+    (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    (hprop : ∀ (W : AlgebraicGeometry.BigFppfOver B S hS)
+      (yv : AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
       (_hyv : yv ⋙ 𝒳.val.p = Over.map W.hom)
-      (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B W.left.obj W.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B W.left.obj W.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom) (Stack.schemeFibredCategory B S hS V).val.p
-          𝒳.val.p yv (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      (let h := (algebraicSpaceMap B S hS W
-        ((spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
-       Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.p
+          𝒳.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      (let h := (AlgebraicGeometry.algebraicSpaceMap B S hS W
+        ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
+       AlgebraicGeometry.Space.IsSurjective B S hS h ∧ AlgebraicGeometry.Space.IsSmooth B S hS h))
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] [Module.Finite Λ l]
     (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (u₀ : Over V)
     (hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-    (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CatFiberedInGroupoids.homFunctor f).obj u₀) =
+    (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
     (hfin : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) ∧
       QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ)) :
     letI := (predeformationCategory iΛ (𝒳.val.p ⋙ Over.post B.inclusion)
-      ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).category
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).category
     ∃ (y : (predeformationCategory iΛ (𝒳.val.p ⋙ Over.post B.inclusion)
-        ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).carrier)
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).carrier)
       (_ : (predeformationCategory iΛ (𝒳.val.p ⋙ Over.post B.inclusion)
-        ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).projection.obj y =
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).projection.obj y =
           residueFieldObject Λ l)
       (P : ChosenPushforwardsAt (predeformationCategory iΛ (𝒳.val.p ⋙ Over.post B.inclusion)
-        ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).projection y),
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ).projection y),
       letI := naturalLocalizedTangentAddCommGroup P
         (isDeformationCategory_predeformationCategory B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids
           hRS iΛ _ hxₗ hfin.1 hfin.2).satisfiesRS
@@ -154,23 +155,23 @@ theorem exists_finiteDimensional_localized_of_smoothChart [IsLocallyNoetherian S
           hRS iΛ _ hxₗ hfin.1 hfin.2).satisfiesRS
       FiniteDimensional l (localizedAutomorphismFunctorTangent P) := by
   have : IsOpenImmersion iΛ := hiΛ
-  let 𝒰 := Stack.schemeFibredCategory B S hS V
+  let 𝒰 := AlgebraicGeometry.Stack.schemeFibredCategory B S hS V
   have hU : 𝒰.val.p = Over.forget V := rfl
   have hRSU : SatisfiesRS B S hS 𝒰.val.p 𝒰.isFiberedInGroupoids := satisfiesRS_over_forget B S hS V
-  have hΦ := CatFiberedInGroupoids.homFunctor_comp_p f
-  have hbase : 𝒳.val.p.obj ((CatFiberedInGroupoids.homFunctor f).obj u₀) = u₀.left :=
+  have hΦ := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
+  have hbase : 𝒳.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) = u₀.left :=
     Functor.congr_obj hΦ u₀
-  let w₀ : TwoFibreProductOver 𝒰.val.p 𝒰.val.p 𝒳.val.p (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor f) :=
+  let w₀ : CategoryTheory.TwoFibreProductOver 𝒰.val.p 𝒰.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) :=
     ⟨u₀.left, u₀, u₀, rfl, rfl, Iso.refl _, by
-      change 𝒳.val.p.IsHomLift (𝟙 u₀.left) (𝟙 ((CatFiberedInGroupoids.homFunctor f).obj u₀))
+      change 𝒳.val.p.IsHomLift (𝟙 u₀.left) (𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀))
       rw [← hbase]; infer_instance⟩
-  have hw₀ : (TwoFibreProductOver.structureFunctor 𝒰.val.p 𝒰.val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f) ⋙
+  have hw₀ : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒰.val.p 𝒰.val.p 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f) ⋙
         Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) := hu₀
   obtain ⟨-, -, hex, -, -⟩ := sixTermExact_twoFibreProduct B S hS iΛ 𝒰.val.p 𝒳.val.p 𝒰.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f) hΦ hΦ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f) hΦ hΦ
     𝒰.isFiberedInGroupoids 𝒳.isFiberedInGroupoids 𝒰.isFiberedInGroupoids hRSU hRS hRSU
     w₀ hw₀ hfin.1 hfin.2
   have hinj := eq_zero_of_exact_of_subsingleton hex ?sub
@@ -182,23 +183,23 @@ theorem exists_finiteDimensional_localized_of_smoothChart [IsLocallyNoetherian S
         (faithful_slice_projection V iΛ u₀ hu₀)
     · exact faithful_of_eq _ _ (PredeformationFibreProductData.rightFunctor_projection _)
         (faithful_slice_projection V iΛ u₀ hu₀)
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f
-  have hR : Stack.IsRepresentableByAlgebraicSpace B S hS Q.pt :=
-    Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ f f Q hQ
-      hf (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V)
-  have hfsm : Stack.HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
-      (Space.smoothMorphismProperty B S hS) f hf :=
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f
+  have hR : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpace B S hS Q.pt :=
+    AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ f f Q hQ
+      hf (AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V)
+  have hfsm : AlgebraicGeometry.Stack.HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
+      (AlgebraicGeometry.Space.smoothMorphismProperty B S hS) f hf :=
     fun W y hy F hF he => (hprop W y hy F hF he).2
-  have hπ : Stack.IsRelativelySmooth B S hS Q.fst :=
-    ⟨Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ f f Q hQ hf,
-      Stack.hasRelativeProperty_baseChange.{u, u, u + 1, u + 1} B S hS _ _ _ _ f f Q hQ hf hfsm⟩
+  have hπ : AlgebraicGeometry.Stack.IsRelativelySmooth B S hS Q.fst :=
+    ⟨AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ f f Q hQ hf,
+      AlgebraicGeometry.Stack.hasRelativeProperty_baseChange.{u, u, u + 1, u + 1} B S hS _ _ _ _ f f Q hQ hf hfsm⟩
   obtain ⟨W, hW, k, hk, hkS, hkM⟩ :=
-    Stack.exists_smoothChart_of_isRepresentableByAlgebraicSpace Q.pt hR V Q.fst hπ
+    AlgebraicGeometry.Stack.exists_smoothChart_of_isRepresentableByAlgebraicSpace Q.pt hR V Q.fst hπ
   have hRSR : SatisfiesRS B S hS Q.pt.val.p Q.pt.isFiberedInGroupoids :=
     satisfiesRS_twoFibreProductOver B S hS 𝒰.val.p 𝒳.val.p 𝒰.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
       𝒰.isFiberedInGroupoids 𝒳.isFiberedInGroupoids 𝒰.isFiberedInGroupoids hΦ hΦ hRSU hRS hRSU
   have hT := finiteDimensional_tangentModuleAt_of_smoothChart Q.pt hRSR W k hk
     (fun W' y hy G hG he => ⟨hkS W' y hy G hG he, hkM W' y hy G hG he⟩) iΛ hiΛ w₀ hw₀ hfin
@@ -210,3 +211,4 @@ theorem exists_finiteDimensional_localized_of_smoothChart [IsLocallyNoetherian S
   exact fiber_obj_eq _
 
 end Deformation.Artin
+end Stacks

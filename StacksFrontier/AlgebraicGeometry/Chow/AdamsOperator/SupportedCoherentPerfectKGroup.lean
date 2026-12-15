@@ -74,6 +74,7 @@ The remaining step of [Stacks, Tag 0FER] is the identification `K'_0(Z) = K_0(Co
 * [Stacks Project, Tag 01BY](https://stacks.math.columbia.edu/tag/01BY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -85,27 +86,28 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 open DerivedCategoryB
 open scoped ZeroObject
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- Coherent `𝒪_X`-modules whose set-theoretic support lies in the closed subscheme `Z`, as a
 property of all `𝒪_X`-modules. -/
 def coherentSupportedProperty : ObjectProperty (OXMod.{u, u} X.toRingedSpace) :=
-  fun M => SheafOfModules.IsCoherent M ∧ SheafOfModules.supp M ⊆ Set.range i.base
+  fun M => Root.SheafOfModules.IsCoherent M ∧ SheafOfModules.supp M ⊆ Set.range i.base
 
 /-- The property of being a coherent `𝒪_X`-module supported on `Z` is closed under
 isomorphisms. -/
 instance isClosedUnderIsomorphisms_coherentSupportedProperty :
     (coherentSupportedProperty i).IsClosedUnderIsomorphisms where
   of_iso e h :=
-    ⟨ObjectProperty.prop_of_iso (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) e h.1,
+    ⟨ObjectProperty.prop_of_iso (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) e h.1,
       (SheafOfModules.supp_eq_of_iso (X := X) e).symm.subset.trans h.2⟩
 
 /-- Some zero `𝒪_X`-module is coherent and supported on `Z`. -/
@@ -113,7 +115,7 @@ instance containsZero_coherentSupportedProperty :
     (coherentSupportedProperty i).ContainsZero where
   exists_zero := by
     obtain ⟨W, hW, hWcoh⟩ := ObjectProperty.exists_prop_of_containsZero
-      (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
     exact ⟨W, hW, hWcoh,
       (SheafOfModules.supp_eq_empty_of_isZero hW).subset.trans (Set.empty_subset _)⟩
 
@@ -125,7 +127,7 @@ instance isClosedUnderKernels_coherentSupportedProperty :
     rintro _ ⟨φ, k, hk, hφ⟩
     refine (coherentSupportedProperty i).prop_of_iso
       (IsLimit.conePointUniqueUpToIso (kernelIsKernel φ) hk) ⟨?_, ?_⟩
-    · exact ObjectProperty.prop_kernel (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+    · exact ObjectProperty.prop_kernel (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         φ hφ.1.1 hφ.2.1
     · have hm : Mono (C := OXMod.{u, u} X.toRingedSpace) (kernel.ι φ) := inferInstance
       exact (Stacks.AlgebraicGeometry.Tag01YHTopIdeals.supp_subset_of_mono (X := X)
@@ -139,7 +141,7 @@ instance isClosedUnderCokernels_coherentSupportedProperty :
     rintro _ ⟨φ, k, hk, hφ⟩
     refine (coherentSupportedProperty i).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel φ) hk) ⟨?_, ?_⟩
-    · exact ObjectProperty.prop_cokernel (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+    · exact ObjectProperty.prop_cokernel (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         φ hφ.1.1 hφ.2.1
     · exact (Stacks.AlgebraicGeometry.IrreducibleDevissage.supp_cokernel_subset (X := X)
         φ).trans hφ.2.2
@@ -149,7 +151,7 @@ supported on `Z` is coherent and supported on `Z`. -/
 instance isClosedUnderExtensions_coherentSupportedProperty :
     (coherentSupportedProperty i).IsClosedUnderExtensions where
   prop_X₂_of_shortExact hS h₁ h₃ :=
-    ⟨ObjectProperty.prop_X₂_of_shortExact (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+    ⟨ObjectProperty.prop_X₂_of_shortExact (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         hS h₁.1 h₃.1,
       (SheafOfModules.supp_subset_union_of_exact _ hS.exact).trans
         (Set.union_subset h₁.2 h₃.2)⟩
@@ -158,16 +160,16 @@ instance isClosedUnderExtensions_coherentSupportedProperty :
 closure property is the conjunction of the corresponding property of coherence,
 [Stacks, Tag 01BY], with a containment of supports. -/
 instance isWeakSerreClass_coherentSupportedProperty :
-    (coherentSupportedProperty i).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (coherentSupportedProperty i)) where
 
 variable [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
 
-omit [IsClosedImmersion i] in
+omit [AlgebraicGeometry.IsClosedImmersion i] in
 /-- **Perfect complexes supported on `Z` are the bounded complexes with cohomology in `Coh_Z(X)`.**
 On a Noetherian regular scheme a perfect object of the derived category is bounded with coherent
 cohomology and conversely, by the two halves of [Stacks, Tag 0FDC]; the support condition is the
 same on both sides. -/
-theorem derivedCategoryBBounded_coherentSupportedProperty [IsNoetherian X] (hX : IsRegular X) :
+theorem derivedCategoryBBounded_coherentSupportedProperty [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X) :
     derivedCategoryBBounded (coherentSupportedProperty i) =
       (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
         fun K => RingedSpace.IsPerfect K ∧
@@ -185,7 +187,7 @@ theorem derivedCategoryBBounded_coherentSupportedProperty [IsNoetherian X] (hX :
 
 section
 
-variable [IsNoetherian X] (hX : IsRegular X)
+variable [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X)
 
 /-- **A coherent module supported on `Z` is a perfect complex supported on `Z` once placed in
 degree zero.** Perfectness is the degree-zero case of the forward half of [Stacks, Tag 0FDC]; the
@@ -193,7 +195,7 @@ cohomology sheaf in degree zero is the module itself and all others vanish. -/
 def singleSupportedPerfect (F : (coherentSupportedProperty i).FullSubcategory) :
     supportedPerfectDerivedCategory i :=
   ⟨(DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F.obj,
-    have : SheafOfModules.IsCoherent (R := X.ringCatSheaf) F.obj := F.property.1
+    have : Root.SheafOfModules.IsCoherent (R := X.ringCatSheaf) F.obj := F.property.1
     isPerfect_single_of_isCoherent_of_isRegular hX (F.obj : X.Modules), by
     intro n
     obtain rfl | hn := eq_or_ne n 0
@@ -204,7 +206,7 @@ def singleSupportedPerfect (F : (coherentSupportedProperty i).FullSubcategory) :
         (DerivedCategory.isZero_homology_singleFunctor_obj
           (C := OXMod.{u, u} X.toRingedSpace) F.obj hn)).subset.trans (Set.empty_subset _)⟩
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The underlying object of `D(𝒪_X)` of a coherent module supported on `Z` placed in degree zero
 is that module placed in degree zero. -/
 @[simp]
@@ -213,21 +215,21 @@ theorem singleSupportedPerfect_obj (F : (coherentSupportedProperty i).FullSubcat
       (DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F.obj :=
   rfl
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The class of a coherent module supported on `Z`, placed in degree zero, is additive along short
 exact sequences: the inclusion of a weak Serre subcategory is exact, so a short exact sequence of
 `Coh_Z(X)` is one of `𝒪_X`-modules, which gives a distinguished triangle of the three modules
 placed in degree zero. -/
 theorem cls_singleSupportedPerfect_add
     (S : ShortComplex (coherentSupportedProperty i).FullSubcategory) (hS : S.ShortExact) :
-    Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₂) =
-      Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₁) +
-        Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₃) := by
+    CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₂) =
+      CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₁) +
+        CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX S.X₃) := by
   have : PreservesFiniteLimits (ObjectProperty.ι (coherentSupportedProperty i)) :=
-    (coherentSupportedProperty i).preservesFiniteLimits_ι_of_isWeakSerreClass
+    (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (coherentSupportedProperty i))
   have : PreservesFiniteColimits (ObjectProperty.ι (coherentSupportedProperty i)) :=
-    (coherentSupportedProperty i).preservesFiniteColimits_ι_of_isWeakSerreClass
-  exact Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace)
+    (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (coherentSupportedProperty i))
+  exact CategoryTheory.Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace)
     (hS.map_of_exact (ObjectProperty.ι (coherentSupportedProperty i)))
     (singleSupportedPerfect i hX S.X₁) (singleSupportedPerfect i hX S.X₂)
     (singleSupportedPerfect i hX S.X₃) rfl rfl rfl
@@ -237,17 +239,17 @@ module supported on `Z` to the class of that module placed in degree zero. It is
 `Coh_Z(X)` of the homomorphism `K_0(Coh(𝒪_Z)) → K_0(D_{Z, perf}(𝒪_X))` of [Stacks, Tag 0FEQ]. -/
 def supportedCoherentToPerfectHom :
     KZero (coherentSupportedProperty i).FullSubcategory →+
-      Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
-  KZero.lift (fun F => Pretriangulated.K0.cls (singleSupportedPerfect i hX F))
+      CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
+  KZero.lift (fun F => CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX F))
     (cls_singleSupportedPerfect_add i hX)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- `supportedCoherentToPerfectHom` sends the class of a coherent module supported on `Z` to the
 class of that module placed in degree zero. -/
 @[simp]
 theorem supportedCoherentToPerfectHom_mk (F : (coherentSupportedProperty i).FullSubcategory) :
     supportedCoherentToPerfectHom i hX (KZero.mk _ F) =
-      Pretriangulated.K0.cls (singleSupportedPerfect i hX F) :=
+      CategoryTheory.Pretriangulated.K0.cls (singleSupportedPerfect i hX F) :=
   KZero.lift_mk _ _ _
 
 /-- **The homomorphism `K_0(Coh_Z(X)) → K_0(D_{Z, perf}(𝒪_X))` is bijective.** This is
@@ -327,9 +329,9 @@ theorem finite_nonzero_supportedPerfectHomology' (E : supportedPerfectDerivedCat
 /-- The Euler characteristic of a perfect complex supported on `Z` exists as a homomorphism of
 `K`-groups into `K_0(Coh_Z(X))`. -/
 theorem exists_supportedPerfectEulerHom' :
-    ∃ φ : Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
+    ∃ φ : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
       KZero (coherentSupportedProperty i).FullSubcategory,
-      ∀ E : supportedPerfectDerivedCategory i, φ (Pretriangulated.K0.cls E) =
+      ∀ E : supportedPerfectDerivedCategory i, φ (CategoryTheory.Pretriangulated.K0.cls E) =
         eulerClass (supportedPerfectDerivedCategory i)
           (coherentSupportedProperty i).FullSubcategory (supportedPerfectHomology' i hX) E :=
   K0_homomorphism_of_homological (supportedPerfectDerivedCategory i)
@@ -348,7 +350,7 @@ expressions is NOT proved; and X is Noetherian regular, the hypotheses of Stacks
 than locally Noetherian. The identification K_0(Coh_Z(X)) = K'_0(Z) is Stacks 0FDT and is NOT \
 covered"]
 def supportedPerfectEulerHom' :
-    Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
       KZero (coherentSupportedProperty i).FullSubcategory :=
   Classical.choose (exists_supportedPerfectEulerHom' i hX)
 
@@ -357,7 +359,7 @@ class of a perfect complex supported on `Z` to the alternating sum of the classe
 sheaves. -/
 @[stacks 0FEP "the defining property of the homomorphism, in the alternating-sum form"]
 theorem supportedPerfectEulerHom'_cls (E : supportedPerfectDerivedCategory i) :
-    supportedPerfectEulerHom' i hX (Pretriangulated.K0.cls E) =
+    supportedPerfectEulerHom' i hX (CategoryTheory.Pretriangulated.K0.cls E) =
       eulerClass (supportedPerfectDerivedCategory i)
         (coherentSupportedProperty i).FullSubcategory (supportedPerfectHomology' i hX) E :=
   Classical.choose_spec (exists_supportedPerfectEulerHom' i hX) E
@@ -411,7 +413,7 @@ Surjectivity of the degree-zero homomorphism, the step the source proves from th
 triangles and the finite filtration of a coherent module supported on `Z`, is taken from
 [Stacks, Tag 0FCS]. -/
 theorem supportedCoherentToPerfectHom_supportedPerfectEulerHom'
-    (x : Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
+    (x : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
     supportedCoherentToPerfectHom i hX (supportedPerfectEulerHom' i hX x) = x := by
   obtain ⟨y, rfl⟩ := (bijective_supportedCoherentToPerfectHom i hX).2 x
   exact congrArg (supportedCoherentToPerfectHom i hX)
@@ -428,7 +430,7 @@ inverse', EXCEPT that the source's left hand side is K'_0(Z) = K_0(Coh(Z)) and h
 K_0(Coh_Z(X)); the identification of the two is Stacks 0FDT and is NOT covered"]
 theorem supportedCoherentToPerfectHom_comp_supportedPerfectEulerHom' :
     (supportedCoherentToPerfectHom i hX).comp (supportedPerfectEulerHom' i hX) =
-      AddMonoidHom.id (Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :=
+      AddMonoidHom.id (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :=
   AddMonoidHom.ext (supportedCoherentToPerfectHom_supportedPerfectEulerHom' i hX)
 
 end
@@ -436,3 +438,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

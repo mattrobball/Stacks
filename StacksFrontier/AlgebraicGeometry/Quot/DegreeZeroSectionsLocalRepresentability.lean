@@ -35,6 +35,7 @@ point over `z` on which the functor is the kernel functor of a matrix.
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,12 +47,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -61,7 +63,7 @@ attribute [local instance] etaleModulePullback_additive
 -- compared, and unfolding them makes the unifier time out.
 attribute [local irreducible] modulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {X : AlgebraicSpaces B S hS} (P₀ : CochainComplex (toposModules B S hS X) ℤ)
   (hP₀ : IsKFlat (Y := smallEtaleRingedTopos B S hS X)
@@ -95,7 +97,7 @@ theorem exists_etale_chart_data (Z : SchemesOver X)
         (ComplexShape.up ℤ)).obj P₀),
       (∀ j : ℤ, -2 < j → IsIso (HomologicalComplex.homologyMap γ j)) ∧
         Epi (HomologicalComplex.homologyMap γ (-2)) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map p).base ∧
         (schemeSpaceFunctor B S hS).map p ≫ Z.hom =
           (schemeSpaceFunctor B S hS).map a ≫ chartMorphism V := by
@@ -110,8 +112,8 @@ theorem exists_etale_chart_data (Z : SchemesOver X)
   let sndW := het.rep.snd g
   let fstW := het.rep.fst' g
   have sqW : IsPullback (yoneda.map fstW) (yoneda.map sndW) f₀ g := het.rep.isPullback' g
-  have hsW : Surjective (T.map sndW) := hsurj.property g _ _ sqW
-  have heW : Etale (T.map sndW) := het.property g _ _ sqW
+  have hsW : AlgebraicGeometry.Surjective (T.map sndW) := hsurj.property g _ _ sqW
+  have heW : AlgebraicGeometry.Etale (T.map sndW) := het.property g _ _ sqW
   obtain ⟨w, hw⟩ := hsW.surj z
   obtain ⟨Q, φ, hφ, -, hu⟩ := SmallEtale.exists_affine_mem_range_of_mem_topology B S hS X.obj
     (T := Sieve.generate Sv) hSv ((T.map fstW).base w)
@@ -135,25 +137,25 @@ theorem exists_etale_chart_data (Z : SchemesOver X)
     RingedSite.epi_homologyMap_comp_iso _ c (-2) hγ'
   clear_value P'' γ''
   let sV : V.obj.left ⟶ U₀ := (SmallEtale.toOver B S hS X.obj).map s
-  have hsV : Etale (T.map sV) := etale_of_etale_charts B S hS V.obj.hom f₀ V.property het sV
+  have hsV : AlgebraicGeometry.Etale (T.map sV) := etale_of_etale_charts B S hS V.obj.hom f₀ V.property het sV
     (CostructuredArrow.w s.hom)
   let pr1 := pullback.fst fstW sV
   let pr2 := pullback.snd fstW sV
   have hsq : IsPullback (T.map pr1) (T.map pr2) (T.map fstW) (T.map sV) :=
     (IsPullback.of_hasPullback fstW sV).map T
-  have hpr1 : Etale (T.map pr1) :=
+  have hpr1 : AlgebraicGeometry.Etale (T.map pr1) :=
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback hsq.flip hsV
   -- a point of the fibre product over `z`
   obtain ⟨y, hy⟩ := hu
   have hyu : (T.map sV).base ((T.map ((SmallEtale.toOver B S hS X.obj).map h)).base y) =
       (T.map fstW).base w := by
-    rw [← hy, ← hhs, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app]
-  obtain ⟨x, hx1, hx2⟩ := Scheme.Pullback.exists_preimage_pullback w
+    rw [← hy, ← hhs, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app]
+  obtain ⟨x, hx1, hx2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w
     ((T.map ((SmallEtale.toOver B S hS X.obj).map h)).base y) hyu.symm
   let x' := (PreservesPullback.iso T fstW sV).inv.base x
   have hx' : (T.map pr1).base x' = w := by
     change (T.map pr1).base ((PreservesPullback.iso T fstW sV).inv.base x) = w
-    rw [← Scheme.Hom.comp_apply, PreservesPullback.iso_inv_fst, hx1]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, PreservesPullback.iso_inv_fst, hx1]
   -- the local model on the fibre product
   have hcomm : (schemeSpaceFunctor B S hS).map (pr1 ≫ sndW) ≫ Z.hom =
       (schemeSpaceFunctor B S hS).map pr2 ≫ chartMorphism V := by
@@ -169,7 +171,7 @@ theorem exists_etale_chart_data (Z : SchemesOver X)
   refine ⟨_, pr1 ≫ sndW, V, pr2, P'', hP'', γ'', hγ₁, hγ₂, ?_, ⟨x', ?_⟩, hcomm⟩
   · rw [Functor.map_comp]
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app, hx', hw]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hx', hw]
 
 include hP₀ hK hvan e in
 /-- **Stacks 08JX, the local model at a point of a scheme over `X`.**  Every point of a scheme `Z`
@@ -178,7 +180,7 @@ functor of `P₀` is represented by a scheme affine and of finite presentation o
 theorem exists_etale_neighbourhood_representedOverLift (Z : SchemesOver X)
     (z : (BigFppfOver.toScheme B S hS).obj Z.left) :
     ∃ (d : BigFppfOver B S hS) (q : d ⟶ Z.left),
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map q).base ∧
         IsAffineFinitePresentationRepresentedOverLift
           (degreeZeroSectionsFunctor (schemesOverCone X) P₀) (precompTest Z q) := by
@@ -196,7 +198,7 @@ theorem exists_etale_neighbourhood_representedOverLift (Z : SchemesOver X)
       degreeZeroSectionsFunctor (schemesOverCone X) P₀) hk.symm)⟩⟩
   · rw [Functor.map_comp]
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app, hy', hx]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hy', hx]
 
 include hP₀ hK hvan e in
 /-- **The degree-zero sections functor is represented locally on every scheme over `X`**: every
@@ -210,7 +212,7 @@ theorem exists_covering_representedOverLift (Z : SchemesOver X) :
   choose d q hq hz hrep using fun z =>
     exists_etale_neighbourhood_representedOverLift P₀ hP₀ hK hL hvan e Z z
   refine ⟨Presieve.ofArrows d q, BigFppfOver.sieve_generate_ofArrows_mem_topology d q ?_, ?_⟩
-  · rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  · rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun y => ⟨y, hz y⟩, fun y => ?_⟩
     have := hq y
     exact ⟨inferInstance, inferInstance⟩
@@ -220,3 +222,4 @@ theorem exists_covering_representedOverLift (Z : SchemesOver X) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,9 +53,11 @@ equivalence.  The declarations respectively state (1) iff (2), (2) iff (3), exis
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
-open IsLocalRing
+open IsLocalRing _root_.IsLocalRing
 
 /-- The maximal ideal times the top submodule is a proper submodule. -/
 private lemma maximalIdeal_smul_top_ne_top (A : Type*) [CommRing A] [IsLocalRing A] :
@@ -309,3 +311,4 @@ public lemma notMem_minimalPrimes_iff_localizationAway_equiv_pi_residueField_of_
   exact ⟨fun ⟨d⟩ => ⟨d.trans e⟩, fun ⟨d⟩ => ⟨d.trans e.symm⟩⟩
 
 end IsLocalRing
+end Stacks

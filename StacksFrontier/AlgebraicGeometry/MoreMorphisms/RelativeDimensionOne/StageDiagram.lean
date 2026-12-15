@@ -47,25 +47,27 @@ smooth proper morphism being affine once the finite morphism to the base has bee
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open LimitStages
 
 section Helpers
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A bound on the dimension of all fibres passes from a morphism locally of finite type to any
 base change of it. -/
-theorem forall_topologicalKrullDim_fiber_le_of_isPullback {X' Y' X Y : Scheme.{u}}
+theorem forall_topologicalKrullDim_fiber_le_of_isPullback {X' Y' X Y : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y} (h : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] {d : WithBot ℕ∞} (hd : ∀ s, topologicalKrullDim (f.fiber s) ≤ d)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {d : WithBot ℕ∞} (hd : ∀ s, topologicalKrullDim (f.fiber s) ≤ d)
     (s : Y') : topologicalKrullDim (f'.fiber s) ≤ d :=
   EventualFibreDimension.fiber_dimension_le_of_isPullback g' f' f g h d hd s
 
@@ -73,7 +75,7 @@ theorem forall_topologicalKrullDim_fiber_le_of_isPullback {X' Y' X Y : Scheme.{u
 whose horizontal sides are isomorphisms. -/
 theorem forall_topologicalKrullDim_fiber_le_of_comm {A A' B B' : Over S} (α : A ≅ A')
     (β : B ≅ B') (m : A' ⟶ B') (n : A ⟶ B) (h : α.hom ≫ m = n ≫ β.hom)
-    [LocallyOfFiniteType m.left] {d : WithBot ℕ∞}
+    [AlgebraicGeometry.LocallyOfFiniteType m.left] {d : WithBot ℕ∞}
     (hd : ∀ s, topologicalKrullDim (m.left.fiber s) ≤ d) (s : B.left) :
     topologicalKrullDim (n.left.fiber s) ≤ d := by
   have : IsIso α.hom.left := (Over.forget S).map_isIso α.hom
@@ -85,26 +87,26 @@ theorem forall_topologicalKrullDim_fiber_le_of_comm {A A' B B' : Over S} (α : A
 /-- A morphism of over objects whose source is of finite presentation and whose target is
 quasi-separated and locally of finite type is of finite presentation. -/
 theorem finitePresentation_left {A B : Over S} (f : A ⟶ B) (hA : FinitePresentation A.hom)
-    [QuasiSeparated B.hom] [LocallyOfFiniteType B.hom] : FinitePresentation f.left :=
+    [AlgebraicGeometry.QuasiSeparated B.hom] [AlgebraicGeometry.LocallyOfFiniteType B.hom] : FinitePresentation f.left :=
   finitePresentation_of_comp f.left B.hom (by rw [Over.w]; exact hA)
 
 /-- **Base change along an open immersion and restriction.** Given a pullback square of `f`
 along an open immersion `w`, a property respecting isomorphisms holds for the projection to the
 source of `w` exactly when it holds for the restriction of `f` over the image of `w`. -/
-theorem prop_snd_iff_morphismRestrict (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {Pb Y X W : Scheme.{u}} {a : Pb ⟶ Y} {b : Pb ⟶ W} {f : Y ⟶ X} {w : W ⟶ X}
-    [IsOpenImmersion w] (h : IsPullback a b f w) : P b ↔ P (f ∣_ w.opensRange) := by
+theorem prop_snd_iff_morphismRestrict (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {Pb Y X W : AlgebraicGeometry.Scheme.{u}} {a : Pb ⟶ Y} {b : Pb ⟶ W} {f : Y ⟶ X} {w : W ⟶ X}
+    [AlgebraicGeometry.IsOpenImmersion w] (h : IsPullback a b f w) : P b ↔ P (f ∣_ w.opensRange) := by
   have h' : IsPullback a (b ≫ w.isoOpensRange.hom) f w.opensRange.ι :=
     IsPullback.of_iso h (Iso.refl _) (Iso.refl _) w.isoOpensRange (Iso.refl _)
-      (by simp) (by simp) (by simp) (by simp [Scheme.Hom.isoOpensRange_hom_ι])
-  have hr := (isPullback_morphismRestrict f w.opensRange).flip
+      (by simp) (by simp) (by simp) (by simp [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι])
+  have hr := (AlgebraicGeometry.isPullback_morphismRestrict f w.opensRange).flip
   rw [← MorphismProperty.cancel_right_of_respectsIso P b w.isoOpensRange.hom,
     ← h'.isoIsPullback_hom_snd _ _ hr, MorphismProperty.cancel_left_of_respectsIso P]
 
 /-- A bound on the dimension of all fibres passes to a morphism of over objects conjugated by
 isomorphisms. -/
 theorem forall_topologicalKrullDim_fiber_le_conj {A A' B B' : Over S} (eA : A' ≅ A) (f : A ⟶ B)
-    (eB : B ≅ B') [LocallyOfFiniteType f.left] {d : WithBot ℕ∞}
+    (eB : B ≅ B') [AlgebraicGeometry.LocallyOfFiniteType f.left] {d : WithBot ℕ∞}
     (hd : ∀ s, topologicalKrullDim (f.left.fiber s) ≤ d) (s : B'.left) :
     topologicalKrullDim ((eA.hom ≫ f ≫ eB.hom).left.fiber s) ≤ d :=
   forall_topologicalKrullDim_fiber_le_of_comm eA eB.symm f _ (by simp) hd s
@@ -126,19 +128,19 @@ theorem compactSpace_left_of_finitePresentation [CompactSpace S] [QuasiSeparated
     CompactSpace A.left ∧ QuasiSeparatedSpace A.left := by
   have := hA.2.1
   have := hA.2.2
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace A.hom,
-    quasiSeparatedSpace_of_quasiSeparated A.hom⟩
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace A.hom,
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated A.hom⟩
 
 /-- Composing the cospan of a pullback with an isomorphism of the base keeps it a pullback. -/
-theorem isPullback_pullback_comp_iso {Y W X X' : Scheme.{u}} (f : Y ⟶ X) (g : W ⟶ X)
+theorem isPullback_pullback_comp_iso {Y W X X' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : W ⟶ X)
     (e : X ≅ X') : IsPullback (pullback.fst f g) (pullback.snd f g) (f ≫ e.hom) (g ≫ e.hom) :=
   IsPullback.of_iso (IsPullback.of_hasPullback f g) (Iso.refl _) (Iso.refl _) (Iso.refl _) e
     (by simp) (by simp) (by simp) (by simp)
 
 end Helpers
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, IsAffine (D.obj i)]
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
 
 /-- **Descent of a smooth proper morphism from the limit to a stage.** A smooth proper morphism
 between the base changes to the limit of two schemes of finite presentation over a stage `k` is,
@@ -150,7 +152,7 @@ for every such model `G` (hypothesis `hP`). -/
 theorem exists_stage_smooth_proper (hc : IsLimit c) (k : I) (A B : Over (D.obj k))
     (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B)
-    (hs : Smooth m.left) (hp : IsProper m.left) (P : MorphismProperty Scheme.{u})
+    (hs : AlgebraicGeometry.Smooth m.left) (hp : AlgebraicGeometry.IsProper m.left) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : ∀ (j : I) (e : j ⟶ k)
       (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B),
       (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫ (limitIso D c e B).hom →
@@ -160,16 +162,16 @@ theorem exists_stage_smooth_proper (hc : IsLimit c) (k : I) (A B : Over (D.obj k
       (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B),
       (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫ (limitIso D c e B).hom ∧
       ∃ (j' : I) (g' : j' ⟶ j), ∀ (k' : I) (g'' : k' ⟶ j'),
-        Smooth ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
-        IsProper ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
+        AlgebraicGeometry.Smooth ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
+        AlgebraicGeometry.IsProper ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
         P ((Over.pullback (D.map (g'' ≫ g'))).map G).left := by
-  have : QuasiSeparated B.hom := hB.2.2
-  have : LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated B.hom := hB.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
   obtain ⟨j, e, G, hG⟩ := exists_hom_limitIso D c hc k A B hA hB m
   refine ⟨j, e, G, hG, ?_⟩
-  have hsmRI : MorphismProperty.RespectsIso (@Smooth.{u}) :=
+  have hsmRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hprRI : MorphismProperty.RespectsIso (@IsProper.{u}) :=
+  have hprRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsProper.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let A' := (Over.pullback (D.map e)).obj A
   let B' := (Over.pullback (D.map e)).obj B
@@ -177,25 +179,25 @@ theorem exists_stage_smooth_proper (hc : IsLimit c) (k : I) (A B : Over (D.obj k
   have hB' : FinitePresentation B'.hom := Stacks.GenericFlatness.finitePresentation_pullback _ _ hB
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation A' hA'
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation B' hB'
-  have : QuasiSeparated B'.hom := hB'.2.2
-  have : LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated B'.hom := hB'.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
   have hGfp : FinitePresentation G.left := finitePresentation_left G hA'
-  have : LocallyOfFinitePresentation G.left := hGfp.1
-  have hlim (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (hP : P m.left) :
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.left := hGfp.1
+  have hlim (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (hP : P m.left) :
       P ((Over.pullback (c.π.app j)).map G).left :=
     (prop_left_iff_of_comm P _ _ _ _ hG).mpr hP
-  have hev₁ := eventually_of_exists D (@Smooth.{u}) G (by
+  have hev₁ := eventually_of_exists D (@AlgebraicGeometry.Smooth.{u}) G (by
     have := hlim _ hs
     exact exists_smooth_baseChange_of_smooth_limitBaseChange D c j A' B' G hc)
-  have hev₂ := eventually_of_exists D (@IsProper.{u}) G (by
+  have hev₂ := eventually_of_exists D (@AlgebraicGeometry.IsProper.{u}) G (by
     have := hlim _ hp
     exact exists_isProper_baseChange_of_isLimit D c j hc A' B' G)
   exact eventually_and
-    (Q₁ := fun _ g => Smooth ((Over.pullback (D.map g)).map G).left)
-    (Q₂ := fun _ g => IsProper ((Over.pullback (D.map g)).map G).left ∧
+    (Q₁ := fun _ g => AlgebraicGeometry.Smooth ((Over.pullback (D.map g)).map G).left)
+    (Q₂ := fun _ g => AlgebraicGeometry.IsProper ((Over.pullback (D.map g)).map G).left ∧
       P ((Over.pullback (D.map g)).map G).left)
     hev₁ (eventually_and
-      (Q₁ := fun _ g => IsProper ((Over.pullback (D.map g)).map G).left)
+      (Q₁ := fun _ g => AlgebraicGeometry.IsProper ((Over.pullback (D.map g)).map G).left)
       (Q₂ := fun _ g => P ((Over.pullback (D.map g)).map G).left) hev₂ (hP j e G hG))
 
 /-- **Geometric connectedness of the fibres and a bound on their dimension descend to a stage.**
@@ -206,20 +208,20 @@ base change of `G` to every sufficiently late stage is locally of finite type wi
 connected fibres of dimension at most one. -/
 theorem exists_stage_geometricallyConnected_fiber_le (hc : IsLimit c) (k : I)
     (A B : Over (D.obj k)) (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
-    [IsAffineHom B.hom]
+    [AlgebraicGeometry.IsAffineHom B.hom]
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B)
-    (hs : Smooth m.left) (hgc : GeometricallyConnected m.left)
+    (hs : AlgebraicGeometry.Smooth m.left) (hgc : AlgebraicGeometry.GeometricallyConnected m.left)
     (hd : ∀ s, topologicalKrullDim (m.left.fiber s) ≤ 1) (j : I) (e : j ⟶ k)
     (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B)
     (hG : (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫
       (limitIso D c e B).hom) :
     ∃ (j' : I) (g' : j' ⟶ j), ∀ (k' : I) (g'' : k' ⟶ j'),
-      LocallyOfFiniteType ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
-      GeometricallyConnected ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
+      AlgebraicGeometry.GeometricallyConnected ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
       ∀ s, topologicalKrullDim (((Over.pullback (D.map (g'' ≫ g'))).map G).left.fiber s) ≤ 1 := by
-  have : QuasiSeparated B.hom := hB.2.2
-  have : LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
-  have hgcRI : MorphismProperty.RespectsIso (@GeometricallyConnected.{u}) :=
+  have : AlgebraicGeometry.QuasiSeparated B.hom := hB.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
+  have hgcRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let A' := (Over.pullback (D.map e)).obj A
   let B' := (Over.pullback (D.map e)).obj B
@@ -227,43 +229,43 @@ theorem exists_stage_geometricallyConnected_fiber_le (hc : IsLimit c) (k : I)
   have hB' : FinitePresentation B'.hom := Stacks.GenericFlatness.finitePresentation_pullback _ _ hB
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation A' hA'
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation B' hB'
-  have : QuasiSeparated B'.hom := hB'.2.2
-  have : LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated B'.hom := hB'.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
   have hGfp : FinitePresentation G.left := finitePresentation_left G hA'
-  have : LocallyOfFinitePresentation G.left := hGfp.1
-  have : IsAffineHom (pullback.snd B.hom (D.map e)) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.left := hGfp.1
+  have : AlgebraicGeometry.IsAffineHom (pullback.snd B.hom (D.map e)) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback B.hom (D.map e))
-      (‹IsAffineHom B.hom›)
-  have : IsAffine B'.left := isAffine_of_isAffineHom (pullback.snd B.hom (D.map e))
+      (‹AlgebraicGeometry.IsAffineHom B.hom›)
+  have : AlgebraicGeometry.IsAffine B'.left := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd B.hom (D.map e))
   have hev₃ := exists_geometricallyConnected_stage D c hc j G hGfp
     ((prop_left_iff_of_comm _ _ _ _ _ hG).mpr hgc)
-  have : LocallyOfFiniteType m.left := by have := hs; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType m.left := by have := hs; infer_instance
   have hev₄ := exists_topologicalKrullDim_fiber_le_stage D c hc j G 1
     (fun s => by
       have := forall_topologicalKrullDim_fiber_le_of_comm _ _ m _ hG hd s
       simpa using this)
   obtain ⟨j', g', hev⟩ := eventually_and
-    (Q₁ := fun _ g => GeometricallyConnected ((Over.pullback (D.map g)).map G).left)
+    (Q₁ := fun _ g => AlgebraicGeometry.GeometricallyConnected ((Over.pullback (D.map g)).map G).left)
     (Q₂ := fun _ g => ∀ s, topologicalKrullDim (((Over.pullback (D.map g)).map G).left.fiber s) ≤
           ((1 : ℕ) : WithBot ℕ∞)) hev₃ hev₄
-  exact ⟨j', g', fun k' g'' => ⟨prop_overPullback_map (@LocallyOfFiniteType.{u}) _ G inferInstance,
+  exact ⟨j', g', fun k' g'' => ⟨prop_overPullback_map (@AlgebraicGeometry.LocallyOfFiniteType.{u}) _ G inferInstance,
     (hev k' g'').1, fun s => by simpa using (hev k' g'').2 s⟩⟩
 
 /-- Descent of an open immersion from the limit to a stage. -/
 theorem exists_stage_isOpenImmersion (hc : IsLimit c) (k : I) (A B : Over (D.obj k))
     (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B)
-    (hm : IsOpenImmersion m.left) :
+    (hm : AlgebraicGeometry.IsOpenImmersion m.left) :
     ∃ (j : I) (e : j ⟶ k)
       (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B),
       (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫ (limitIso D c e B).hom ∧
       ∃ (j' : I) (g' : j' ⟶ j), ∀ (k' : I) (g'' : k' ⟶ j'),
-        IsOpenImmersion ((Over.pullback (D.map (g'' ≫ g'))).map G).left := by
-  have : QuasiSeparated B.hom := hB.2.2
-  have : LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
+        AlgebraicGeometry.IsOpenImmersion ((Over.pullback (D.map (g'' ≫ g'))).map G).left := by
+  have : AlgebraicGeometry.QuasiSeparated B.hom := hB.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
   obtain ⟨j, e, G, hG⟩ := exists_hom_limitIso D c hc k A B hA hB m
   refine ⟨j, e, G, hG, ?_⟩
-  have hoiRI : MorphismProperty.RespectsIso (@IsOpenImmersion.{u}) :=
+  have hoiRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsOpenImmersion.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let A' := (Over.pullback (D.map e)).obj A
   let B' := (Over.pullback (D.map e)).obj B
@@ -271,30 +273,30 @@ theorem exists_stage_isOpenImmersion (hc : IsLimit c) (k : I) (A B : Over (D.obj
   have hB' : FinitePresentation B'.hom := Stacks.GenericFlatness.finitePresentation_pullback _ _ hB
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation A' hA'
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation B' hB'
-  have : QuasiSeparated B'.hom := hB'.2.2
-  have : LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
-  have : LocallyOfFinitePresentation G.left := (finitePresentation_left G hA').1
-  exact eventually_of_exists D (@IsOpenImmersion.{u}) G
+  have : AlgebraicGeometry.QuasiSeparated B'.hom := hB'.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.left := (finitePresentation_left G hA').1
+  exact eventually_of_exists D (@AlgebraicGeometry.IsOpenImmersion.{u}) G
     (exists_isOpenImmersion_pullback D c hc j A' B' G ((prop_left_iff_of_comm _ _ _ _ _ hG).mpr hm))
 
 /-- Descent of a finite surjective morphism from the limit to a stage. -/
 theorem exists_stage_isFinite_surjective (hc : IsLimit c) (k : I) (A B : Over (D.obj k))
     (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B)
-    (hf : IsFinite m.left) (hs : Surjective m.left) :
+    (hf : AlgebraicGeometry.IsFinite m.left) (hs : AlgebraicGeometry.Surjective m.left) :
     ∃ (j : I) (e : j ⟶ k)
       (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B),
       (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫ (limitIso D c e B).hom ∧
       ∃ (j' : I) (g' : j' ⟶ j), ∀ (k' : I) (g'' : k' ⟶ j'),
-        IsFinite ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
-        Surjective ((Over.pullback (D.map (g'' ≫ g'))).map G).left := by
-  have : QuasiSeparated B.hom := hB.2.2
-  have : LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
+        AlgebraicGeometry.IsFinite ((Over.pullback (D.map (g'' ≫ g'))).map G).left ∧
+        AlgebraicGeometry.Surjective ((Over.pullback (D.map (g'' ≫ g'))).map G).left := by
+  have : AlgebraicGeometry.QuasiSeparated B.hom := hB.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B.hom := by have := hB.1; infer_instance
   obtain ⟨j, e, G, hG⟩ := exists_hom_limitIso D c hc k A B hA hB m
   refine ⟨j, e, G, hG, ?_⟩
-  have hfinRI : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+  have hfinRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsuRI : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have hsuRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let A' := (Over.pullback (D.map e)).obj A
   let B' := (Over.pullback (D.map e)).obj B
@@ -302,18 +304,18 @@ theorem exists_stage_isFinite_surjective (hc : IsLimit c) (k : I) (A B : Over (D
   have hB' : FinitePresentation B'.hom := Stacks.GenericFlatness.finitePresentation_pullback _ _ hB
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation A' hA'
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation B' hB'
-  have : QuasiSeparated B'.hom := hB'.2.2
-  have : LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
-  have : LocallyOfFinitePresentation G.left := (finitePresentation_left G hA').1
-  have hev₁ := eventually_of_exists D (@IsFinite.{u}) G (by
+  have : AlgebraicGeometry.QuasiSeparated B'.hom := hB'.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType B'.hom := by have := hB'.1; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.left := (finitePresentation_left G hA').1
+  have hev₁ := eventually_of_exists D (@AlgebraicGeometry.IsFinite.{u}) G (by
     have := (prop_left_iff_of_comm _ _ _ _ _ hG).mpr hf
     exact exists_isFinite_baseChange_of_isLimit D c hc j A' B' G)
-  have hev₂ := eventually_of_exists D (@Surjective.{u}) G (by
+  have hev₂ := eventually_of_exists D (@AlgebraicGeometry.Surjective.{u}) G (by
     have := (prop_left_iff_of_comm _ _ _ _ _ hG).mpr hs
     exact exists_surjective_baseChange_of_surjective_limitBaseChange D c hc j A' B' G)
   exact eventually_and
-    (Q₁ := fun _ g => IsFinite ((Over.pullback (D.map g)).map G).left)
-    (Q₂ := fun _ g => Surjective ((Over.pullback (D.map g)).map G).left) hev₁ hev₂
+    (Q₁ := fun _ g => AlgebraicGeometry.IsFinite ((Over.pullback (D.map g)).map G).left)
+    (Q₂ := fun _ g => AlgebraicGeometry.Surjective ((Over.pullback (D.map g)).map G).left) hev₁ hev₂
 
 /-- Descent of the condition that a morphism `ν` be a closed immersion over an open immersion
 `w`, and that the preimage of the open surject onto `T`, from the limit to a stage. -/
@@ -333,24 +335,24 @@ theorem exists_stage_closedImmersion_surjective (hc : IsLimit c) (J : I)
     (hw : ΦW.hom ≫ w = (Over.pullback (c.π.app J)).map wJ ≫ ΦX.hom)
     (hj : ΦY.hom ≫ jY = (Over.pullback (c.π.app J)).map jJ ≫ ΦYb.hom)
     (hq : ΦYb.hom ≫ qbar = (Over.pullback (c.π.app J)).map qJ ≫ ΦT.hom)
-    (hW : IsClosedImmersion (pullback.snd ν.left w.left))
-    (hWs : Surjective (pullback.fst ν.left w.left ≫ jY.left ≫ qbar.left)) :
+    (hW : AlgebraicGeometry.IsClosedImmersion (pullback.snd ν.left w.left))
+    (hWs : AlgebraicGeometry.Surjective (pullback.fst ν.left w.left ≫ jY.left ≫ qbar.left)) :
     ∃ (j' : I) (g' : j' ⟶ J),
-      IsClosedImmersion (pullback.snd ((Over.pullback (D.map g')).map νJ).left
+      AlgebraicGeometry.IsClosedImmersion (pullback.snd ((Over.pullback (D.map g')).map νJ).left
         ((Over.pullback (D.map g')).map wJ).left) ∧
-      Surjective (pullback.fst ((Over.pullback (D.map g')).map νJ).left
+      AlgebraicGeometry.Surjective (pullback.fst ((Over.pullback (D.map g')).map νJ).left
           ((Over.pullback (D.map g')).map wJ).left ≫
         ((Over.pullback (D.map g')).map jJ).left ≫ ((Over.pullback (D.map g')).map qJ).left) := by
-  have hsuRI : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have hsuRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hciRI : MorphismProperty.RespectsIso (@IsClosedImmersion.{u}) :=
+  have hciRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsClosedImmersion.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : QuasiSeparated XJ.hom := hXJ.2.2
-  have : LocallyOfFiniteType XJ.hom := by have := hXJ.1; infer_instance
-  have : QuasiSeparated YbJ.hom := hYbJ.2.2
-  have : LocallyOfFiniteType YbJ.hom := by have := hYbJ.1; infer_instance
-  have : QuasiSeparated TJ.hom := hTJ.2.2
-  have : LocallyOfFiniteType TJ.hom := by have := hTJ.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated XJ.hom := hXJ.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType XJ.hom := by have := hXJ.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated YbJ.hom := hYbJ.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType YbJ.hom := by have := hYbJ.1; infer_instance
+  have : AlgebraicGeometry.QuasiSeparated TJ.hom := hTJ.2.2
+  have : AlgebraicGeometry.LocallyOfFiniteType TJ.hom := by have := hTJ.1; infer_instance
   have hνfp := finitePresentation_left νJ hYJ
   have hwfp := finitePresentation_left wJ hWJ
   have hjfp := finitePresentation_left jJ hYJ
@@ -368,9 +370,9 @@ theorem exists_stage_closedImmersion_surjective (hc : IsLimit c) (J : I)
   have hPfp : FinitePresentation PJ.hom := by
     have := hpafp.1; have := hpafp.2.1; have := hpafp.2.2
     have := hYJ.1; have := hYJ.2.1; have := hYJ.2.2
-    exact ⟨inferInstanceAs (LocallyOfFinitePresentation (pa.left ≫ YJ.hom)),
-      inferInstanceAs (QuasiCompact (pa.left ≫ YJ.hom)),
-      inferInstanceAs (QuasiSeparated (pa.left ≫ YJ.hom))⟩
+    exact ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pa.left ≫ YJ.hom)),
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact (pa.left ≫ YJ.hom)),
+      inferInstanceAs (AlgebraicGeometry.QuasiSeparated (pa.left ≫ YJ.hom))⟩
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation PJ hPfp
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation WJ hWJ
   obtain ⟨_, _⟩ := compactSpace_left_of_finitePresentation TJ hTJ
@@ -385,14 +387,14 @@ theorem exists_stage_closedImmersion_surjective (hc : IsLimit c) (J : I)
           rw [← Over.comp_left, ← hw, Over.comp_left])
   have hLsnd := hL'.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback ν.left w.left)
   have hLfst := hL'.isoIsPullback_hom_fst _ _ (IsPullback.of_hasPullback ν.left w.left)
-  have hlim₁ : IsClosedImmersion ((Over.pullback (c.π.app J)).map pb).left := by
+  have hlim₁ : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (c.π.app J)).map pb).left := by
     have : IsIso ΦW.hom.left := (Over.forget _).map_isIso ΦW.hom
-    rw [← MorphismProperty.cancel_right_of_respectsIso (@IsClosedImmersion.{u}) _ ΦW.hom.left,
+    rw [← MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.IsClosedImmersion.{u}) _ ΦW.hom.left,
       ← hLsnd]
     infer_instance
-  have hlim₂ : Surjective ((Over.pullback (c.π.app J)).map (pa ≫ jJ ≫ qJ)).left := by
+  have hlim₂ : AlgebraicGeometry.Surjective ((Over.pullback (c.π.app J)).map (pa ≫ jJ ≫ qJ)).left := by
     have : IsIso ΦT.hom.left := (Over.forget _).map_isIso ΦT.hom
-    rw [← MorphismProperty.cancel_right_of_respectsIso (@Surjective.{u}) _ ΦT.hom.left]
+    rw [← MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.Surjective.{u}) _ ΦT.hom.left]
     have he : ((Over.pullback (c.π.app J)).map (pa ≫ jJ ≫ qJ)).left ≫ ΦT.hom.left =
         (hL'.isoIsPullback _ _ (IsPullback.of_hasPullback ν.left w.left)).hom ≫
           pullback.fst ν.left w.left ≫ jY.left ≫ qbar.left := by
@@ -407,19 +409,19 @@ theorem exists_stage_closedImmersion_surjective (hc : IsLimit c) (J : I)
       rw [hq', reassoc_of% hj']
     rw [he]
     infer_instance
-  have : LocallyOfFiniteType pb.left := by have := hpbfp.1; infer_instance
-  have : LocallyOfFinitePresentation (pa ≫ jJ ≫ qJ).left := by
+  have : AlgebraicGeometry.LocallyOfFiniteType pb.left := by have := hpbfp.1; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pa ≫ jJ ≫ qJ).left := by
     have := hpafp.1; have := hjfp.1; have := hqfp.1
-    exact inferInstanceAs (LocallyOfFinitePresentation (pa.left ≫ jJ.left ≫ qJ.left))
-  have he₁ := eventually_of_exists D (@IsClosedImmersion.{u}) pb (by
+    exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pa.left ≫ jJ.left ≫ qJ.left))
+  have he₁ := eventually_of_exists D (@AlgebraicGeometry.IsClosedImmersion.{u}) pb (by
     have := hlim₁
     exact exists_isClosedImmersion_baseChange_of_isLimit D c hc J PJ WJ pb)
-  have he₂ := eventually_of_exists D (@Surjective.{u}) (pa ≫ jJ ≫ qJ) (by
+  have he₂ := eventually_of_exists D (@AlgebraicGeometry.Surjective.{u}) (pa ≫ jJ ≫ qJ) (by
     have := hlim₂
     exact exists_surjective_baseChange_of_surjective_limitBaseChange D c hc J PJ TJ _)
   obtain ⟨j', g', H⟩ := eventually_and
-    (Q₁ := fun _ g => IsClosedImmersion ((Over.pullback (D.map g)).map pb).left)
-    (Q₂ := fun _ g => Surjective ((Over.pullback (D.map g)).map (pa ≫ jJ ≫ qJ)).left) he₁ he₂
+    (Q₁ := fun _ g => AlgebraicGeometry.IsClosedImmersion ((Over.pullback (D.map g)).map pb).left)
+    (Q₂ := fun _ g => AlgebraicGeometry.Surjective ((Over.pullback (D.map g)).map (pa ≫ jJ ≫ qJ)).left) he₁ he₂
   obtain ⟨H₁, H₂⟩ := H j' (𝟙 j')
   rw [Category.id_comp] at H₁ H₂
   refine ⟨j', g', ?_, ?_⟩
@@ -436,19 +438,19 @@ theorem exists_stage_closedImmersion_surjective (hc : IsLimit c) (J : I)
 theorem exists_stage_models (hc : IsLimit c) (i₀ : I) (T Ybar Y WL : Over c.pt)
     (hT : FinitePresentation T.hom) (hYbar : FinitePresentation Ybar.hom)
     (hY : FinitePresentation Y.hom) (hWL : FinitePresentation WL.hom)
-    (hTf : IsFinite T.hom) (hTe : Etale T.hom) :
+    (hTf : AlgebraicGeometry.IsFinite T.hom) (hTe : AlgebraicGeometry.Etale T.hom) :
     ∃ (k : I) (_ : k ⟶ i₀) (Tk Ybk Yk Wk : Over (D.obj k)),
       FinitePresentation Tk.hom ∧ FinitePresentation Ybk.hom ∧ FinitePresentation Yk.hom ∧
-      FinitePresentation Wk.hom ∧ IsFinite Tk.hom ∧ Etale Tk.hom ∧
+      FinitePresentation Wk.hom ∧ AlgebraicGeometry.IsFinite Tk.hom ∧ AlgebraicGeometry.Etale Tk.hom ∧
       Nonempty (T ≅ (Over.pullback (c.π.app k)).obj Tk) ∧
       Nonempty (Ybar ≅ (Over.pullback (c.π.app k)).obj Ybk) ∧
       Nonempty (Y ≅ (Over.pullback (c.π.app k)).obj Yk) ∧
       Nonempty (WL ≅ (Over.pullback (c.π.app k)).obj Wk) := by
   classical
   have : EssentiallySmall.{u} I := essentiallySmallSelf.{u} I
-  have hfinRI : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+  have hfinRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hetRI : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have hetRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨k₁, g₁, T₁, hT₁, ⟨eT₁⟩⟩ := exists_model_below D c hc i₀ T hT
   obtain ⟨k₂, g₂, Yb₂, hYb₂, ⟨eYb₂⟩⟩ := exists_model_below D c hc k₁ Ybar hYbar
@@ -461,26 +463,26 @@ theorem exists_stage_models (hc : IsLimit c) (i₀ : I) (T Ybar Y WL : Over c.pt
     eT₁ ≪≫ (limitIso D c (g₄ ≫ g₃ ≫ g₂) T₁).symm
   obtain ⟨cT₄, qT₄⟩ := compactSpace_left_of_finitePresentation T₄ hT₄
   let τ : T₄ ⟶ Over.mk (𝟙 (D.obj k₄)) := Over.homMk T₄.hom
-  have : LocallyOfFinitePresentation τ.left := hT₄.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation τ.left := hT₄.1
   have : CompactSpace (Over.mk (𝟙 (D.obj k₄))).left := inferInstanceAs (CompactSpace (D.obj k₄))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj k₄))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj k₄))
-  have hTL (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (hP : P T.hom) :
+  have hTL (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (hP : P T.hom) :
       P ((Over.pullback (c.π.app k₄)).map τ).left := by
     rw [Stacks.SmoothStrata.property_overPullback_terminal_iff P T₄]
     have : IsIso eT₄.hom.left := (Over.forget _).map_isIso eT₄.hom
     rw [← MorphismProperty.cancel_left_of_respectsIso P eT₄.hom.left, Over.w]
     exact hP
-  have hevTf := eventually_of_exists D (@IsFinite.{u}) τ (by
+  have hevTf := eventually_of_exists D (@AlgebraicGeometry.IsFinite.{u}) τ (by
     have := hTL _ hTf
     exact exists_isFinite_baseChange_of_isLimit D c hc k₄ T₄ _ τ)
-  have hevTe := eventually_of_exists D (@Etale.{u}) τ (by
+  have hevTe := eventually_of_exists D (@AlgebraicGeometry.Etale.{u}) τ (by
     have := hTL _ hTe
     obtain ⟨i, hi⟩ := exists_etale_pullback_of_isLimit D c hc k₄ T₄ _ τ
     exact ⟨i.left, i.hom, hi⟩)
   obtain ⟨k, g₅, hTk⟩ := eventually_and
-    (Q₁ := fun _ g => IsFinite ((Over.pullback (D.map g)).map τ).left)
-    (Q₂ := fun _ g => Etale ((Over.pullback (D.map g)).map τ).left) hevTf hevTe
+    (Q₁ := fun _ g => AlgebraicGeometry.IsFinite ((Over.pullback (D.map g)).map τ).left)
+    (Q₂ := fun _ g => AlgebraicGeometry.Etale ((Over.pullback (D.map g)).map τ).left) hevTf hevTe
   let hk : k ⟶ i₀ := g₅ ≫ g₄ ≫ g₃ ≫ g₂ ≫ g₁
   let Tk := (Over.pullback (D.map g₅)).obj T₄
   let Ybk := (Over.pullback (D.map (g₅ ≫ g₄ ≫ g₃))).obj Yb₂
@@ -501,14 +503,14 @@ theorem exists_stage_models (hc : IsLimit c) (i₀ : I) (T Ybar Y WL : Over c.pt
   let eW : WL ≅ (Over.pullback (c.π.app k)).obj Wk := eW₄ ≪≫ (limitIso D c g₅ W₄).symm
   obtain ⟨hTkf₀, hTke₀⟩ := hTk k (𝟙 k)
   rw [Category.id_comp] at hTkf₀ hTke₀
-  have hTkf : IsFinite Tk.hom :=
-    (Stacks.SmoothStrata.property_overPullback_terminal_iff (@IsFinite.{u}) T₄ (D.map g₅)).mp hTkf₀
-  have hTke : Etale Tk.hom :=
-    (Stacks.SmoothStrata.property_overPullback_terminal_iff (@Etale.{u}) T₄ (D.map g₅)).mp hTke₀
+  have hTkf : AlgebraicGeometry.IsFinite Tk.hom :=
+    (Stacks.SmoothStrata.property_overPullback_terminal_iff (@AlgebraicGeometry.IsFinite.{u}) T₄ (D.map g₅)).mp hTkf₀
+  have hTke : AlgebraicGeometry.Etale Tk.hom :=
+    (Stacks.SmoothStrata.property_overPullback_terminal_iff (@AlgebraicGeometry.Etale.{u}) T₄ (D.map g₅)).mp hTke₀
   exact ⟨k, hk, Tk, Ybk, Yk, Wk, hTk', hYbk, hYk, hWk, hTkf, hTke, ⟨eT⟩, ⟨eYb⟩, ⟨eY⟩, ⟨eW⟩⟩
 
-omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- Transport of a descended smooth proper morphism to a later stage. -/
 theorem transport_smooth_proper {k j j' J : I} (e : j ⟶ k) (g' : j' ⟶ j) (v : J ⟶ j')
     (h : J ⟶ k) (hh : (v ≫ g') ≫ e = h) {A B : Over (D.obj k)}
@@ -516,28 +518,28 @@ theorem transport_smooth_proper {k j j' J : I} (e : j ⟶ k) (g' : j' ⟶ j) (v 
     (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B)
     (hG : (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫
       (limitIso D c e B).hom)
-    (H : Smooth ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
-      IsProper ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
-      GeometricallyConnected ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
+    (H : AlgebraicGeometry.Smooth ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
+      AlgebraicGeometry.IsProper ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
+      AlgebraicGeometry.GeometricallyConnected ((Over.pullback (D.map (v ≫ g'))).map G).left ∧
       ∀ s, topologicalKrullDim (((Over.pullback (D.map (v ≫ g'))).map G).left.fiber s) ≤ 1) :
     ∃ G' : (Over.pullback (D.map h)).obj A ⟶ (Over.pullback (D.map h)).obj B,
       (limitIso D c h A).hom ≫ m = (Over.pullback (c.π.app J)).map G' ≫
         (limitIso D c h B).hom ∧
-      Smooth G'.left ∧ IsProper G'.left ∧ GeometricallyConnected G'.left ∧
+      AlgebraicGeometry.Smooth G'.left ∧ AlgebraicGeometry.IsProper G'.left ∧ AlgebraicGeometry.GeometricallyConnected G'.left ∧
       ∀ s, topologicalKrullDim (G'.left.fiber s) ≤ 1 := by
-  have hsmRI : MorphismProperty.RespectsIso (@Smooth.{u}) :=
+  have hsmRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hprRI : MorphismProperty.RespectsIso (@IsProper.{u}) :=
+  have hprRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsProper.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hgcRI : MorphismProperty.RespectsIso (@GeometricallyConnected.{u}) :=
+  have hgcRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨H₁, H₂, H₃, H₄⟩ := H
-  have : LocallyOfFiniteType ((Over.pullback (D.map (v ≫ g'))).map G).left := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((Over.pullback (D.map (v ≫ g'))).map G).left := by
     have := H₁; infer_instance
   exact ⟨transportHom D e (v ≫ g') h hh G, limitIso_transportHom D c e (v ≫ g') h hh m G hG,
-    (prop_transportHom_iff D (@Smooth.{u}) e (v ≫ g') h hh G).mpr H₁,
-    (prop_transportHom_iff D (@IsProper.{u}) e (v ≫ g') h hh G).mpr H₂,
-    (prop_transportHom_iff D (@GeometricallyConnected.{u}) e (v ≫ g') h hh G).mpr H₃,
+    (prop_transportHom_iff D (@AlgebraicGeometry.Smooth.{u}) e (v ≫ g') h hh G).mpr H₁,
+    (prop_transportHom_iff D (@AlgebraicGeometry.IsProper.{u}) e (v ≫ g') h hh G).mpr H₂,
+    (prop_transportHom_iff D (@AlgebraicGeometry.GeometricallyConnected.{u}) e (v ≫ g') h hh G).mpr H₃,
     forall_topologicalKrullDim_fiber_le_conj
       (overPullbackCompIso (D.map e) (D.map (v ≫ g')) (D.map h)
         (by rw [← hh, D.map_comp (v ≫ g') e]) A).symm
@@ -546,10 +548,10 @@ theorem transport_smooth_proper {k j j' J : I} (e : j ⟶ k) (g' : j' ⟶ j) (v 
         (by rw [← hh, D.map_comp (v ≫ g') e]) B)
       H₄⟩
 
-omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- Transport of a descended morphism with two properties to a later stage. -/
-theorem transport_prop₂ (P Q : MorphismProperty Scheme.{u}) [P.RespectsIso] [Q.RespectsIso]
+theorem transport_prop₂ (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] [Q.RespectsIso]
     {k j j' J : I} (e : j ⟶ k) (g' : j' ⟶ j) (v : J ⟶ j')
     (h : J ⟶ k) (hh : (v ≫ g') ≫ e = h) {A B : Over (D.obj k)}
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B)
@@ -583,14 +585,14 @@ canonical form. -/
 theorem exists_stage_morphisms (hc : IsLimit c) (k : I) (Tk Ybk Yk Wk Xk : Over (D.obj k))
     (hTk' : FinitePresentation Tk.hom) (hYbk : FinitePresentation Ybk.hom)
     (hYk : FinitePresentation Yk.hom) (hWk : FinitePresentation Wk.hom)
-    (hXk : FinitePresentation Xk.hom) [IsAffineHom Tk.hom]
+    (hXk : FinitePresentation Xk.hom) [AlgebraicGeometry.IsAffineHom Tk.hom]
     (mq : (Over.pullback (c.π.app k)).obj Ybk ⟶ (Over.pullback (c.π.app k)).obj Tk)
     (mj : (Over.pullback (c.π.app k)).obj Yk ⟶ (Over.pullback (c.π.app k)).obj Ybk)
     (mν : (Over.pullback (c.π.app k)).obj Yk ⟶ (Over.pullback (c.π.app k)).obj Xk)
     (mw : (Over.pullback (c.π.app k)).obj Wk ⟶ (Over.pullback (c.π.app k)).obj Xk)
-    (hqs : Smooth mq.left) (hqp : IsProper mq.left) (hqc : GeometricallyConnected mq.left)
-    (hqd : ∀ s, topologicalKrullDim (mq.left.fiber s) ≤ 1) (hj : IsOpenImmersion mj.left)
-    (hνf : IsFinite mν.left) (hνs : Surjective mν.left) (hw : IsOpenImmersion mw.left) :
+    (hqs : AlgebraicGeometry.Smooth mq.left) (hqp : AlgebraicGeometry.IsProper mq.left) (hqc : AlgebraicGeometry.GeometricallyConnected mq.left)
+    (hqd : ∀ s, topologicalKrullDim (mq.left.fiber s) ≤ 1) (hj : AlgebraicGeometry.IsOpenImmersion mj.left)
+    (hνf : AlgebraicGeometry.IsFinite mν.left) (hνs : AlgebraicGeometry.Surjective mν.left) (hw : AlgebraicGeometry.IsOpenImmersion mw.left) :
     ∃ (J : I) (h : J ⟶ k)
       (qJ : (Over.pullback (D.map h)).obj Ybk ⟶ (Over.pullback (D.map h)).obj Tk)
       (jJ : (Over.pullback (D.map h)).obj Yk ⟶ (Over.pullback (D.map h)).obj Ybk)
@@ -604,17 +606,17 @@ theorem exists_stage_morphisms (hc : IsLimit c) (k : I) (Tk Ybk Yk Wk Xk : Over 
         (limitIso D c h Xk).hom ∧
       (limitIso D c h Wk).hom ≫ mw = (Over.pullback (c.π.app J)).map wJ ≫
         (limitIso D c h Xk).hom ∧
-      Smooth qJ.left ∧ IsProper qJ.left ∧ GeometricallyConnected qJ.left ∧
-      (∀ s, topologicalKrullDim (qJ.left.fiber s) ≤ 1) ∧ IsOpenImmersion jJ.left ∧
-      IsFinite νJ.left ∧ Surjective νJ.left ∧ IsOpenImmersion wJ.left := by
-  have hfinRI : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+      AlgebraicGeometry.Smooth qJ.left ∧ AlgebraicGeometry.IsProper qJ.left ∧ AlgebraicGeometry.GeometricallyConnected qJ.left ∧
+      (∀ s, topologicalKrullDim (qJ.left.fiber s) ≤ 1) ∧ AlgebraicGeometry.IsOpenImmersion jJ.left ∧
+      AlgebraicGeometry.IsFinite νJ.left ∧ AlgebraicGeometry.Surjective νJ.left ∧ AlgebraicGeometry.IsOpenImmersion wJ.left := by
+  have hfinRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hoiRI : MorphismProperty.RespectsIso (@IsOpenImmersion.{u}) :=
+  have hoiRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsOpenImmersion.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsuRI : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have hsuRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨jq, eq, Gq, hGq, jq', gq', hevq⟩ := exists_stage_smooth_proper D c hc k Ybk Tk hYbk hTk'
-    mq hqs hqp (fun _ _ q => LocallyOfFiniteType q ∧ GeometricallyConnected q ∧
+    mq hqs hqp (fun _ _ q => AlgebraicGeometry.LocallyOfFiniteType q ∧ AlgebraicGeometry.GeometricallyConnected q ∧
       ∀ s, topologicalKrullDim (q.fiber s) ≤ 1)
     (exists_stage_geometricallyConnected_fiber_le D c hc k Ybk Tk hYbk hTk' mq hqs hqc hqd)
   obtain ⟨jj, ej, Gj, hGj, jj', gj', hevj⟩ := exists_stage_isOpenImmersion D c hc k Yk Ybk hYk
@@ -628,11 +630,11 @@ theorem exists_stage_morphisms (hc : IsLimit c) (k : I) (Tk Ybk Yk Wk Xk : Over 
   obtain ⟨qJ, hcq, hqJs, hqJp, hqJc, hqJd⟩ := transport_smooth_proper D c eq gq' vq h
     (by rw [Category.assoc, hhq]) mq Gq hGq
     ⟨(hevq J vq).1, (hevq J vq).2.1, (hevq J vq).2.2.2⟩
-  obtain ⟨jJ, hcj, hjJ, -⟩ := transport_prop₂ D c (@IsOpenImmersion.{u}) (@IsOpenImmersion.{u})
+  obtain ⟨jJ, hcj, hjJ, -⟩ := transport_prop₂ D c (@AlgebraicGeometry.IsOpenImmersion.{u}) (@AlgebraicGeometry.IsOpenImmersion.{u})
     ej gj' vj h (by rw [Category.assoc, hhj]) mj Gj hGj ⟨hevj J vj, hevj J vj⟩
-  obtain ⟨νJ, hcν, hνJf, hνJs⟩ := transport_prop₂ D c (@IsFinite.{u}) (@Surjective.{u})
+  obtain ⟨νJ, hcν, hνJf, hνJs⟩ := transport_prop₂ D c (@AlgebraicGeometry.IsFinite.{u}) (@AlgebraicGeometry.Surjective.{u})
     eν gν' vν h (by rw [Category.assoc, hhν]) mν Gν hGν (hevν J vν)
-  obtain ⟨wJ, hcw, hwJ, -⟩ := transport_prop₂ D c (@IsOpenImmersion.{u}) (@IsOpenImmersion.{u})
+  obtain ⟨wJ, hcw, hwJ, -⟩ := transport_prop₂ D c (@AlgebraicGeometry.IsOpenImmersion.{u}) (@AlgebraicGeometry.IsOpenImmersion.{u})
     ew gw' vw h (by rw [Category.assoc, hhw]) mw Gw hGw ⟨hevw J vw, hevw J vw⟩
   exact ⟨J, h, qJ, jJ, νJ, wJ, hcq, hcj, hcν, hcw, hqJs, hqJp, hqJc, hqJd, hjJ, hνJf, hνJs, hwJ⟩
 
@@ -648,33 +650,33 @@ theorem exists_stage_curveDiagram (hc : IsLimit c) (i₀ : I) (X₀ : Over (D.ob
     (hY : FinitePresentation Y.hom) (hWL : FinitePresentation WL.hom)
     (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ (Over.pullback (c.π.app i₀)).obj X₀)
     (w : WL ⟶ (Over.pullback (c.π.app i₀)).obj X₀)
-    (hTf : IsFinite T.hom) (hTe : Etale T.hom) (hqs : Smooth qbar.left)
-    (hqp : IsProper qbar.left) (hqc : GeometricallyConnected qbar.left)
+    (hTf : AlgebraicGeometry.IsFinite T.hom) (hTe : AlgebraicGeometry.Etale T.hom) (hqs : AlgebraicGeometry.Smooth qbar.left)
+    (hqp : AlgebraicGeometry.IsProper qbar.left) (hqc : AlgebraicGeometry.GeometricallyConnected qbar.left)
     (hqd : ∀ s, topologicalKrullDim (qbar.left.fiber s) ≤ 1)
-    (hj : IsOpenImmersion jY.left) (hνf : IsFinite ν.left) (hνs : Surjective ν.left)
-    (hw : IsOpenImmersion w.left) (hW : IsClosedImmersion (pullback.snd ν.left w.left))
-    (hWs : Surjective (pullback.fst ν.left w.left ≫ jY.left ≫ qbar.left)) :
+    (hj : AlgebraicGeometry.IsOpenImmersion jY.left) (hνf : AlgebraicGeometry.IsFinite ν.left) (hνs : AlgebraicGeometry.Surjective ν.left)
+    (hw : AlgebraicGeometry.IsOpenImmersion w.left) (hW : AlgebraicGeometry.IsClosedImmersion (pullback.snd ν.left w.left))
+    (hWs : AlgebraicGeometry.Surjective (pullback.fst ν.left w.left ≫ jY.left ≫ qbar.left)) :
     ∃ (j : I) (g : j ⟶ i₀) (T' Ybar' Y' WL' : Over (D.obj j)) (qbar' : Ybar' ⟶ T')
       (jY' : Y' ⟶ Ybar') (ν' : Y' ⟶ (Over.pullback (D.map g)).obj X₀)
       (w' : WL' ⟶ (Over.pullback (D.map g)).obj X₀),
-      IsFinite T'.hom ∧ Etale T'.hom ∧ Smooth qbar'.left ∧ IsProper qbar'.left ∧
-      GeometricallyConnected qbar'.left ∧
-      (∀ s, topologicalKrullDim (qbar'.left.fiber s) ≤ 1) ∧ IsOpenImmersion jY'.left ∧
-      IsFinite ν'.left ∧ Surjective ν'.left ∧ IsOpenImmersion w'.left ∧
-      IsClosedImmersion (pullback.snd ν'.left w'.left) ∧
-      Surjective (pullback.fst ν'.left w'.left ≫ jY'.left ≫ qbar'.left) := by
+      AlgebraicGeometry.IsFinite T'.hom ∧ AlgebraicGeometry.Etale T'.hom ∧ AlgebraicGeometry.Smooth qbar'.left ∧ AlgebraicGeometry.IsProper qbar'.left ∧
+      AlgebraicGeometry.GeometricallyConnected qbar'.left ∧
+      (∀ s, topologicalKrullDim (qbar'.left.fiber s) ≤ 1) ∧ AlgebraicGeometry.IsOpenImmersion jY'.left ∧
+      AlgebraicGeometry.IsFinite ν'.left ∧ AlgebraicGeometry.Surjective ν'.left ∧ AlgebraicGeometry.IsOpenImmersion w'.left ∧
+      AlgebraicGeometry.IsClosedImmersion (pullback.snd ν'.left w'.left) ∧
+      AlgebraicGeometry.Surjective (pullback.fst ν'.left w'.left ≫ jY'.left ≫ qbar'.left) := by
   classical
-  have hsmRI : MorphismProperty.RespectsIso (@Smooth.{u}) :=
+  have hsmRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hfinRI : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+  have hfinRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hprRI : MorphismProperty.RespectsIso (@IsProper.{u}) :=
+  have hprRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsProper.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hgcRI : MorphismProperty.RespectsIso (@GeometricallyConnected.{u}) :=
+  have hgcRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hoiRI : MorphismProperty.RespectsIso (@IsOpenImmersion.{u}) :=
+  have hoiRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsOpenImmersion.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsuRI : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have hsuRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨k, g₀, Tk, Ybk, Yk, Wk, hTk', hYbk, hYk, hWk, hTkf, hTke, ⟨eT⟩, ⟨eYb⟩, ⟨eY⟩, ⟨eW⟩⟩ :=
     exists_stage_models D c hc i₀ T Ybar Y WL hT hYbar hY hWL hTf hTe
@@ -684,7 +686,7 @@ theorem exists_stage_curveDiagram (hc : IsLimit c) (i₀ : I) (X₀ : Over (D.ob
     Stacks.GenericFlatness.finitePresentation_pullback _ X₀ hX₀
   let eX : (Over.pullback (c.π.app i₀)).obj X₀ ≅ (Over.pullback (c.π.app k)).obj Xk :=
     (limitIso D c hk X₀).symm
-  have : LocallyOfFiniteType qbar.left := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType qbar.left := inferInstance
   obtain ⟨J, h, qJ, jJ, νJ, wJ, hGq, hGj, hGν, hGw, hqJs, hqJp, hqJc, hqJd, hjJ, hνJf, hνJs,
       hwJ⟩ := exists_stage_morphisms D c hc k Tk Ybk Yk Wk Xk hTk' hYbk hYk hWk hXk
     (eYb.inv ≫ qbar ≫ eT.hom) (eY.inv ≫ jY ≫ eYb.hom) (eY.inv ≫ ν ≫ eX.hom)
@@ -759,3 +761,4 @@ theorem exists_stage_curveDiagram (hc : IsLimit c) (i₀ : I) (X₀ : Over (D.ob
 end AlgebraicGeometry
 
 end
+end Stacks

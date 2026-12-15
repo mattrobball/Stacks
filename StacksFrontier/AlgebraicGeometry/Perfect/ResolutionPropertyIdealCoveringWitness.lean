@@ -19,14 +19,16 @@ The module is separate from the theorem's because the input it uses,
 * [Stacks Project, Tag 0F89](https://stacks.math.columbia.edu/tag/0F89)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every binder of `AlgebraicGeometry.hasResolutionProperty_of_isIdealAffineCovering` is
 inhabited at once**, at the named scheme `Spec (ULift ℤ)`: the one-member covering by `⊤`, the
@@ -40,21 +42,21 @@ instances of the hypothesis structure are the ones
 members of the covering are the nonvanishing loci of global sections of invertible modules and
 the ideals are proper. -/
 theorem exists_isIdealAffineCovering_specULiftInt :
-    ∃ (m : ℕ) (U : Fin m → (Spec (CommRingCat.of (ULift.{u} ℤ))).Opens)
-      (I : Fin m → (Spec (CommRingCat.of (ULift.{u} ℤ))).IdealSheafData)
-      (_ : IsIdealAffineCovering (Spec (CommRingCat.of (ULift.{u} ℤ))) U I)
-      (E : Fin m → (Spec (CommRingCat.of (ULift.{u} ℤ))).Modules)
+    ∃ (m : ℕ) (U : Fin m → (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).Opens)
+      (I : Fin m → (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).IdealSheafData)
+      (_ : IsIdealAffineCovering (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) U I)
+      (E : Fin m → (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).Modules)
       (_ : ∀ j, SheafOfModules.IsFiniteLocallyFree
-          (R := (Spec (CommRingCat.of (ULift.{u} ℤ))).ringCatSheaf) (E j))
+          (R := (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).ringCatSheaf) (E j))
       (q : ∀ j, E j ⟶ idealPow (I j) 1), ∀ j, Epi (q j) := by
-  set X : Scheme.{u} := Spec (CommRingCat.of (ULift.{u} ℤ))
+  set X : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))
   have hcov : IsIdealAffineCovering X (fun _ : Fin 1 => (⊤ : X.Opens))
       (fun _ : Fin 1 => (⊤ : X.IdealSheafData)) := by
-    refine isIdealAffineCovering_of_isFiniteType _ _ (fun _ => isAffineOpen_top X) (by simp)
+    refine isIdealAffineCovering_of_isFiniteType _ _ (fun _ => AlgebraicGeometry.isAffineOpen_top X) (by simp)
       (fun _ V => ?_) (fun _ => ?_)
-    · rw [Scheme.IdealSheafData.ideal_top]
+    · rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_top]
       exact ⟨{1}, by simp⟩
-    · rw [Scheme.IdealSheafData.support_top]
+    · rw [AlgebraicGeometry.Scheme.IdealSheafData.support_top]
       simp
   have _ : HasResolutionProperty X := hasResolutionProperty_of_isAffine X
   choose E hE q hq using fun j : Fin 1 =>
@@ -64,3 +66,4 @@ theorem exists_isIdealAffineCovering_specULiftInt :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,7 +51,7 @@ identifies with that functor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory MonoidalCategory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 
 universe u
 
@@ -90,14 +90,14 @@ theorem isUnit_classOf_tensorPowModule (n : ℤ) : IsUnit (classOf X (tensorPowM
     rw [← classOf_tensorPowModule_add, add_neg_cancel, classOf_tensorPowModule_zero])
 
 /-- **The class of `L` as a unit of `K₀(Vect(X))`.** -/
-def classOfUnit : (VectorBundleKZero X)ˣ :=
+def classOfUnit : (AlgebraicGeometry.VectorBundleKZero X)ˣ :=
   (isUnit_classOf_tensorPowModule L 1).unit
 
 /-- **`[L^{⊗ n}] = [L]^n`** in the units of `K₀(Vect(X))`. -/
 theorem classOf_tensorPowModule_eq_zpow (n : ℤ) :
-    classOf X (tensorPowModule X L n) = ((classOfUnit L ^ n : (VectorBundleKZero X)ˣ) :
-      VectorBundleKZero X) := by
-  let f : Multiplicative ℤ →* (VectorBundleKZero X)ˣ :=
+    classOf X (tensorPowModule X L n) = ((classOfUnit L ^ n : (AlgebraicGeometry.VectorBundleKZero X)ˣ) :
+      AlgebraicGeometry.VectorBundleKZero X) := by
+  let f : Multiplicative ℤ →* (AlgebraicGeometry.VectorBundleKZero X)ˣ :=
     { toFun := fun n => (isUnit_classOf_tensorPowModule L n.toAdd).unit
       map_one' := Units.ext (classOf_tensorPowModule_zero L)
       map_mul' := fun a b => Units.ext (classOf_tensorPowModule_add L a.toAdd b.toAdd) }
@@ -119,7 +119,7 @@ variable {Z : Scheme.{u}} (i : Z ⟶ X)
 
 /-- **Pullback of the class of an invertible module**, as units: `i^*[L] = [i^*L]`. -/
 theorem units_map_pullbackRingHom_classOfUnit :
-    Units.map (pullbackRingHom i : VectorBundleKZero X →* VectorBundleKZero Z) (classOfUnit L) =
+    Units.map (pullbackRingHom i : AlgebraicGeometry.VectorBundleKZero X →* AlgebraicGeometry.VectorBundleKZero Z) (classOfUnit L) =
       classOfUnit ((Scheme.Modules.pullback i).obj L) := by
   apply Units.ext
   change pullbackRingHom i (classOf X (tensorPowModule X L 1)) =
@@ -139,14 +139,14 @@ theorem pullbackRingHom_classOf_tensorPowModule (n : ℤ) :
   rw [classOf_tensorPowModule_eq_zpow, classOf_tensorPowModule_eq_zpow,
     ← units_map_pullbackRingHom_classOfUnit]
   exact congrArg Units.val (map_zpow (Units.map (pullbackRingHom i :
-    VectorBundleKZero X →* VectorBundleKZero Z)) (classOfUnit L) n)
+    AlgebraicGeometry.VectorBundleKZero X →* AlgebraicGeometry.VectorBundleKZero Z)) (classOfUnit L) n)
 
 /-- **Untwisting in `K₀(Vect(Z))`.** For a finite locally free `𝒞` on `Z`, an invertible `L` on `X`
 and `n ∈ ℤ`, `[𝒞] = [𝒞 ⊗ (i^*L)^{⊗ n}] · i^*[L^{⊗ -n}]`. -/
 theorem classOf_eq_classOf_tensor_mul_pullbackRingHom (C : Z.Modules)
     (hC : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf) C) (n : ℤ) :
     classOf Z C =
-      classOf Z (Scheme.Modules.tensorObjRingedSpace Z C
+      classOf Z (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace Z C
           (tensorPowModule Z ((Scheme.Modules.pullback i).obj L) n)) *
         pullbackRingHom i (classOf X (tensorPowModule X L (-n))) := by
   rw [pullbackRingHom_classOf_tensorPowModule, ← classOf_mul _ _ hC
@@ -188,12 +188,12 @@ theorem exists_epi_free_tensorPowModule {Y : Scheme.{u}} (M : Y.Modules) [IsInve
     (hft : _root_.SheafOfModules.IsFiniteType.{u, u, u} F) (N : ℤ) (m₀ : ℕ) :
     ∃ n : ℤ, N ≤ n ∧ ∃ m : ℕ, m₀ ≤ m ∧
       ∃ ψ : SheafOfModules.free (R := Y.ringCatSheaf) (ULift.{u} (Fin m)) ⟶
-        Scheme.Modules.tensorObjRingedSpace Y F (tensorPowModule Y M n), Epi ψ := by
+        AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace Y F (tensorPowModule Y M n), Epi ψ := by
   obtain ⟨n₀, hgen⟩ :=
     Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple M hM F hqc hft
   obtain ⟨σ, hσ⟩ := hgen (max n₀ N) (le_max_left _ _)
   let e : F ⊗ tensorPowModule Y M (max n₀ N) ≅
-      Scheme.Modules.tensorObjRingedSpace Y F (tensorPowModule Y M (max n₀ N)) :=
+      AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace Y F (tensorPowModule Y M (max n₀ N)) :=
     (Stacks.SheafInternalHom.tensorLeftIso Y.presheaf
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y) F).app _
   have : Epi (σ.π ≫ e.hom) := @epi_comp _ _ _ _ _ σ.π σ.epi e.hom (IsIso.epi_of_iso e.hom)
@@ -213,10 +213,10 @@ theorem exists_epi_free_classOf_eq_mul_pullbackRingHom [IsClosedImmersion i]
     ∃ m : ℕ, m₀ ≤ m ∧ ∃ (Q : Z.Modules)
       (φ : SheafOfModules.free (R := Z.ringCatSheaf) (ULift.{u} (Fin m)) ⟶ Q), Epi φ ∧
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q r ∧
-        ∃ β : VectorBundleKZero X, classOf Z C = classOf Z Q * pullbackRingHom i β := by
+        ∃ β : AlgebraicGeometry.VectorBundleKZero X, classOf Z C = classOf Z Q * pullbackRingHom i β := by
   have hM : IsAmple Z ((Scheme.Modules.pullback i).obj L) :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple Z _).mp
-      (Scheme.Modules.isAmple_modulePullback_of_isClosedImmersion i L
+      (AlgebraicGeometry.Scheme.Modules.isAmple_modulePullback_of_isClosedImmersion i L
         ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr hL))
   have hCflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := Z.ringCatSheaf) C :=
@@ -228,7 +228,7 @@ theorem exists_epi_free_classOf_eq_mul_pullbackRingHom [IsClosedImmersion i]
   obtain ⟨n, -, m, hm, φ, hφ⟩ :=
     exists_epi_free_tensorPowModule ((Scheme.Modules.pullback i).obj L) hM C hqc hft 0 m₀
   refine ⟨m, hm, _, φ, hφ, ?_, _, classOf_eq_classOf_tensor_mul_pullbackRingHom L i C
-    (VectorBundleKZero.isFiniteLocallyFree_ofSheaf hCflf) n⟩
+    (isFiniteLocallyFree_ofSheaf hCflf) n⟩
   have := Stacks.Chow.isFiniteLocallyFreeOfRank_tensor hC
     (isFiniteLocallyFreeOfRank_one_tensorPowModule ((Scheme.Modules.pullback i).obj L) n)
   rwa [mul_one] at this

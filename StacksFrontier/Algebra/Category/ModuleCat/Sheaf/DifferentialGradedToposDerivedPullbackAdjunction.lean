@@ -42,14 +42,16 @@ computed on good modules (Tags 0FSA, 0FSH) and `Rf_*` on graded injective K-inje
 * [Stacks Project, Tag 0FND](https://stacks.math.columbia.edu/tag/0FND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -57,8 +59,8 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
   quasiIsomorphisms_hasRightCalculusOfFractions_topos
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
 
@@ -83,7 +85,7 @@ instance isLeftDerivedFunctor_derivedPullbackRingedTopos_comp_derivedToposPushfo
         Functor.whiskerRight (derivedPullbackRingedToposCounit f φ hφ)
           (derivedToposPushforward f A B φ hφ))
       (quasiIsomorphisms.{u, u, u} B) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (quasiIsomorphisms.{u, u, u} B) (IsGoodObj (B := B)) (exists_isGoodObj_quasiIso (B := B))
     (homotopyToposPullbackTensor f φ hφ A.diagonalBimodule ⋙ toDerivedCategory A)
     (fun s hs hZ hZ' => isIso_goodDerivedSource_map _
@@ -100,7 +102,7 @@ instance isRightDerivedFunctor_derivedToposPushforward_comp_derivedPullbackRinge
       (Functor.whiskerRight (derivedToposPushforwardUnit f A B φ hφ)
           (derivedPullbackRingedTopos f φ hφ) ≫ (Functor.associator _ _ _).hom)
       (quasiIsomorphisms.{u, u, u} A) :=
-  Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms.{u, u, u} A)
+  CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms.{u, u, u} A)
     (derivedToposPushforwardUnit f A B φ hφ) (derivedPullbackRingedTopos f φ hφ)
     (exists_quasiIso_bijective_toDerivedCategory_map (X := X) A)
 
@@ -123,3 +125,4 @@ def derivedPullbackRingedToposAdjunction :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

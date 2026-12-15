@@ -27,24 +27,24 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (Λ : Type) [CommRing Λ]
-  (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) (y : Y.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (Λ : Type) [CommRing Λ]
+  (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) (y : Y.obj)
 
 /-- The stalk map along a morphism of geometric points with identity underlying morphism is the
 identity. -/
 public theorem geometricPointStalkMap_app_eq_id {S : Scheme.{u}} (hS : B.Contains S)
-    {s : GeometricPoint S} (a : GeometricPoint.Hom s s) (ha : a.hom = 𝟙 _)
-    (P : (SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ) :
-    (geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P = 𝟙 _ := by
+    {s : AlgebraicGeometry.GeometricPoint S} (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ha : a.hom = 𝟙 _)
+    (P : (AlgebraicGeometry.SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ) :
+    (AlgebraicGeometry.geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P = 𝟙 _ := by
   refine colimit.hom_ext fun U => ?_
-  have hU : (neighborhoodFunctor B S hS a).op.obj U = U := by
+  have hU : (AlgebraicGeometry.neighborhoodFunctor B S hS a).op.obj U = U := by
     refine congrArg op (Functor.Elements.ext _ _ rfl ?_)
     refine Subtype.ext ?_
     change a.hom ≫ U.unop.val.val = U.unop.val.val
     rw [ha, Category.id_comp]
-  refine (colimit.ι_pre ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙ P)
-    (neighborhoodFunctor B S hS a).op U).trans (Eq.trans ?_ (Category.comp_id _).symm)
-  let D := (Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙ P
+  refine (colimit.ι_pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op ⋙ P)
+    (AlgebraicGeometry.neighborhoodFunctor B S hS a).op U).trans (Eq.trans ?_ (Category.comp_id _).symm)
+  let D := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op ⋙ P
   refine Eq.trans ?_ (colimit.w D (eqToHom hU.symm))
   simp only [D, eqToHom_map]
   exact (Category.id_comp _).symm
@@ -53,18 +53,18 @@ public theorem geometricPointStalkMap_app_eq_id {S : Scheme.{u}} (hS : B.Contain
 public abbrev galoisPow
     (σ : AlgebraicClosure (Y.obj.residueField y) ≃ₐ[Y.obj.residueField y]
       AlgebraicClosure (Y.obj.residueField y)) (k : ℕ) :
-    GeometricPoint.Hom (geometricPointAt Y.obj y) (geometricPointAt Y.obj y) :=
+    AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt Y.obj y) (geometricPointAt Y.obj y) :=
   galoisPointHom (AlgebraicClosure (Y.obj.residueField y)) (σ ^ k) (Y.obj.fromSpecResidueField y)
 
 /-- The stalk map along `σ ^ k` is the `k`-th power of the stalk map along `σ`. -/
 public theorem geometricPointStalkMap_galoisPow
     (σ : AlgebraicClosure (Y.obj.residueField y) ≃ₐ[Y.obj.residueField y]
       AlgebraicClosure (Y.obj.residueField y))
-    (P : (SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ)
+    (P : (AlgebraicGeometry.SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ)
     (k : ℕ) :
-    ((geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ k) (ModuleCat.{u + 1} Λ)).app
+    ((AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ k) (ModuleCat.{u + 1} Λ)).app
         P).hom =
-      ((geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ 1) (ModuleCat.{u + 1} Λ)).app
+      ((AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ 1) (ModuleCat.{u + 1} Λ)).app
         P).hom ^ k := by
   induction k with
   | zero =>
@@ -75,27 +75,27 @@ public theorem geometricPointStalkMap_galoisPow
     rfl
   | succ k ih =>
     have h : galoisPow B y σ (k + 1) = (galoisPow B y σ 1).comp (galoisPow B y σ k) := by
-      rw [galoisPointHom_comp, pow_one, ← pow_succ']
-    rw [h, geometricPointStalkMap_comp, NatTrans.comp_app, ModuleCat.hom_comp, ih, pow_succ']
+      rw [AlgebraicGeometry.galoisPointHom_comp, pow_one, ← pow_succ']
+    rw [h, AlgebraicGeometry.geometricPointStalkMap_comp, NatTrans.comp_app, ModuleCat.hom_comp, ih, pow_succ']
     rfl
 
 /-- The stalk map along a morphism of geometric points whose underlying morphism is invertible is
 bijective. -/
 public theorem geometricPointStalkMap_app_bijective {S : Scheme.{u}} (hS : B.Contains S)
-    {s t : GeometricPoint S} (a : GeometricPoint.Hom s t) (g : t.source ⟶ s.source)
+    {s t : AlgebraicGeometry.GeometricPoint S} (a : AlgebraicGeometry.GeometricPoint.Hom s t) (g : t.source ⟶ s.source)
     (hag : a.hom ≫ g = 𝟙 _) (hga : g ≫ a.hom = 𝟙 _)
-    (P : (SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ) :
-    Function.Bijective ((geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom := by
-  let b : GeometricPoint.Hom t s :=
+    (P : (AlgebraicGeometry.SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ) :
+    Function.Bijective ((AlgebraicGeometry.geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom := by
+  let b : AlgebraicGeometry.GeometricPoint.Hom t s :=
     ⟨g, by rw [← a.comm, ← Category.assoc, hga, Category.id_comp]⟩
   have e1 := geometricPointStalkMap_app_eq_id B Λ hS (a.comp b) hag P
   have e2 := geometricPointStalkMap_app_eq_id B Λ hS (b.comp a) hga P
-  rw [geometricPointStalkMap_comp, NatTrans.comp_app] at e1 e2
-  have k1 : ∀ z, ((geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom
-      (((geometricPointStalkMap B S hS b (ModuleCat.{u + 1} Λ)).app P).hom z) = z := fun z => by
+  rw [AlgebraicGeometry.geometricPointStalkMap_comp, NatTrans.comp_app] at e1 e2
+  have k1 : ∀ z, ((AlgebraicGeometry.geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom
+      (((AlgebraicGeometry.geometricPointStalkMap B S hS b (ModuleCat.{u + 1} Λ)).app P).hom z) = z := fun z => by
     simpa using congrArg (fun φ => φ.hom z) e1
-  have k2 : ∀ z, ((geometricPointStalkMap B S hS b (ModuleCat.{u + 1} Λ)).app P).hom
-      (((geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom z) = z := fun z => by
+  have k2 : ∀ z, ((AlgebraicGeometry.geometricPointStalkMap B S hS b (ModuleCat.{u + 1} Λ)).app P).hom
+      (((AlgebraicGeometry.geometricPointStalkMap B S hS a (ModuleCat.{u + 1} Λ)).app P).hom z) = z := fun z => by
     simpa using congrArg (fun φ => φ.hom z) e2
   exact ⟨Function.LeftInverse.injective k2, Function.RightInverse.surjective k1⟩
 
@@ -112,7 +112,7 @@ inverse. -/
 public theorem galoisPointHom_hom_comp_inv {k : Type u} [Field k] {S : Scheme.{u}} (K : Type u)
     [Field K] [IsAlgClosed K] [Algebra k K] (s : Spec (.of k) ⟶ S) (τ : K ≃ₐ[k] K) :
     (galoisPointHom K τ s).hom ≫ (galoisPointHom K τ⁻¹ s).hom = 𝟙 _ := by
-  have h := congrArg GeometricPoint.Hom.hom (galoisPointHom_comp K s τ τ⁻¹)
+  have h := congrArg AlgebraicGeometry.GeometricPoint.Hom.hom (AlgebraicGeometry.galoisPointHom_comp K s τ τ⁻¹)
   rw [mul_inv_cancel] at h
   exact h.trans (galoisPointHom_one_hom K s)
 
@@ -121,7 +121,7 @@ inverse. -/
 public theorem galoisPointHom_hom_inv_comp {k : Type u} [Field k] {S : Scheme.{u}} (K : Type u)
     [Field K] [IsAlgClosed K] [Algebra k K] (s : Spec (.of k) ⟶ S) (τ : K ≃ₐ[k] K) :
     (galoisPointHom K τ⁻¹ s).hom ≫ (galoisPointHom K τ s).hom = 𝟙 _ := by
-  have h := congrArg GeometricPoint.Hom.hom (galoisPointHom_comp K s τ⁻¹ τ)
+  have h := congrArg AlgebraicGeometry.GeometricPoint.Hom.hom (AlgebraicGeometry.galoisPointHom_comp K s τ⁻¹ τ)
   rw [inv_mul_cancel] at h
   exact h.trans (galoisPointHom_one_hom K s)
 
@@ -134,28 +134,28 @@ variable [IsFinite (fS B f)]
 
 /-- The stalk of `f_* G` at the geometric point `ȳ` at `y`. -/
 public abbrev pushforwardStalkAt : ModuleCat.{u + 1} Λ :=
-  etaleStalk (A := ModuleCat.{u + 1} Λ) B Y.obj Y.property (geometricPointAt Y.obj y)
-    (moduleDirectImage B f Λ G).obj
+  AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B Y.obj Y.property (geometricPointAt Y.obj y)
+    (AlgebraicGeometry.moduleDirectImage B f Λ G).obj
 
 /-- The stalk of `G` at a lift of `ȳ`. -/
 public abbrev liftStalk (ℓ : PointLifts (fS B f) y) : ModuleCat.{u + 1} Λ :=
-  etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property
-    (geometricPointLift (fS B f) (geometricPointAt Y.obj y) ℓ) G.obj
+  AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property
+    (AlgebraicGeometry.geometricPointLift (fS B f) (geometricPointAt Y.obj y) ℓ) G.obj
 
 /-- **The stalk of `f_* G` at `ȳ` is the product of the stalks of `G` at the lifts of `ȳ`**, as
 `Λ`-modules. -/
 public def pushforwardStalkEquiv :
     pushforwardStalkAt B f Λ G y ≃ₗ[Λ] (∀ ℓ : PointLifts (fS B f) y, liftStalk B f Λ G y ℓ) :=
   LinearEquiv.ofBijective
-    (LinearMap.pi fun ℓ => (finitePushforwardModuleStalkComponent B f (geometricPointAt Y.obj y) Λ G
+    (LinearMap.pi fun ℓ => (AlgebraicGeometry.finitePushforwardModuleStalkComponent B f (geometricPointAt Y.obj y) Λ G
       ℓ).hom)
-    (finitePushforwardModuleStalkComponent_bijective B f (geometricPointAt Y.obj y) Λ G)
+    (AlgebraicGeometry.finitePushforwardModuleStalkComponent_bijective B f (geometricPointAt Y.obj y) Λ G)
 
 /-- The component of `pushforwardStalkEquiv` at a lift `ℓ` is the stalk component map at `ℓ`. -/
 public theorem pushforwardStalkEquiv_apply (z : pushforwardStalkAt B f Λ G y)
     (ℓ : PointLifts (fS B f) y) :
     pushforwardStalkEquiv B f Λ G y z ℓ =
-      (finitePushforwardModuleStalkComponent B f (geometricPointAt Y.obj y) Λ G ℓ).hom z :=
+      (AlgebraicGeometry.finitePushforwardModuleStalkComponent B f (geometricPointAt Y.obj y) Λ G ℓ).hom z :=
   rfl
 
 variable (σ : AlgebraicClosure (Y.obj.residueField y) ≃ₐ[Y.obj.residueField y]
@@ -164,24 +164,24 @@ variable (σ : AlgebraicClosure (Y.obj.residueField y) ≃ₐ[Y.obj.residueField
 /-- The stalk map of `f_* G` along `σ`. -/
 public abbrev pushforwardStalkGalois :
     pushforwardStalkAt B f Λ G y →ₗ[Λ] pushforwardStalkAt B f Λ G y :=
-  ((geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ 1) (ModuleCat.{u + 1} Λ)).app
-    (moduleDirectImage B f Λ G).obj).hom
+  ((AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ 1) (ModuleCat.{u + 1} Λ)).app
+    (AlgebraicGeometry.moduleDirectImage B f Λ G).obj).hom
 
 /-- The components of the powers of the stalk map along `σ`. -/
 public theorem pushforwardStalkEquiv_galois_pow (k : ℕ) (ℓ' ℓ'' : PointLifts (fS B f) y)
     (h : (galoisPow B y σ k).hom ≫ ℓ''.val = ℓ'.val) (z : pushforwardStalkAt B f Λ G y) :
     pushforwardStalkEquiv B f Λ G y ((pushforwardStalkGalois B f Λ G y σ ^ k) z) ℓ' =
-      ((geometricPointStalkMap B X.obj X.property
-        (GeometricLifts.homOfComm B f (galoisPow B y σ k) ℓ' ℓ'' h) (ModuleCat.{u + 1} Λ)).app
+      ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property
+        (AlgebraicGeometry.GeometricLifts.homOfComm B f (galoisPow B y σ k) ℓ' ℓ'' h) (ModuleCat.{u + 1} Λ)).app
           G.obj).hom (pushforwardStalkEquiv B f Λ G y z ℓ'') := by
   have h1 : (pushforwardStalkGalois B f Λ G y σ ^ k) z =
-      ((geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ k) (ModuleCat.{u + 1} Λ)).app
-        (moduleDirectImage B f Λ G).obj).hom z := by
-    rw [geometricPointStalkMap_galoisPow B Λ y σ (moduleDirectImage B f Λ G).obj k]
+      ((AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property (galoisPow B y σ k) (ModuleCat.{u + 1} Λ)).app
+        (AlgebraicGeometry.moduleDirectImage B f Λ G).obj).hom z := by
+    rw [geometricPointStalkMap_galoisPow B Λ y σ (AlgebraicGeometry.moduleDirectImage B f Λ G).obj k]
     rfl
   rw [h1]
   exact ConcreteCategory.congr_hom
-    (geometricPointStalkMap_comp_finitePushforwardModuleStalkComponent B f Λ G
+    (AlgebraicGeometry.geometricPointStalkMap_comp_finitePushforwardModuleStalkComponent B f Λ G
       (galoisPow B y σ k) ℓ' ℓ'' h) z
 
 /-- The action of an automorphism of `κ(y)‾` on the lifts of `ȳ`. -/
@@ -205,7 +205,7 @@ public theorem liftAct_mul
   change _ ≫ _ ≫ _ = _
   rw [← Category.assoc]
   change ((galoisPointHom _ τ _).comp (galoisPointHom _ τ' _)).hom ≫ ℓ.val = _
-  rw [galoisPointHom_comp]
+  rw [AlgebraicGeometry.galoisPointHom_comp]
   rfl
 
 omit [IsFinite (fS B f)] in
@@ -230,8 +230,8 @@ public abbrev liftStalkMap
     (τ : AlgebraicClosure (Y.obj.residueField y) ≃ₐ[Y.obj.residueField y]
       AlgebraicClosure (Y.obj.residueField y)) (ℓ : PointLifts (fS B f) y) :
     liftStalk B f Λ G y ℓ →ₗ[Λ] liftStalk B f Λ G y (liftAct B f y τ ℓ) :=
-  ((geometricPointStalkMap B X.obj X.property
-    (GeometricLifts.homOfComm B f
+  ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property
+    (AlgebraicGeometry.GeometricLifts.homOfComm B f
       (galoisPointHom (AlgebraicClosure (Y.obj.residueField y)) τ (Y.obj.fromSpecResidueField y))
       (liftAct B f y τ ℓ) ℓ rfl) (ModuleCat.{u + 1} Λ)).app G.obj).hom
 
@@ -434,7 +434,7 @@ include hres in
 /-- The fibre of a finite morphism over a point with finite residue field is finite. -/
 public theorem finite_fiber : Finite {x : X.obj // (fS B f) x = y} := by
   have : Finite (PointLifts (fS B f) y) :=
-    finite_geometricPointLifts (fS B f) (geometricPointAt Y.obj y)
+    AlgebraicGeometry.finite_geometricPointLifts (fS B f) (geometricPointAt Y.obj y)
   refine Finite.of_injective (baseLift B f y hres) fun x x' h => ?_
   refine (eq_of_liftAct_pow_baseLift_eq B f y hres (i := 0) (j := 0) (fiberDegree_pos B f y hres x)
     (fiberDegree_pos B f y hres x') ?_).1
@@ -466,46 +466,46 @@ public theorem finite_residueField_of_isFinite [LocallyQuasiFinite (fS B f)]
 /-! ### Finite projective stalks of `f_* G` -/
 
 /-- The stalk of `f_* G` at a geometric point is the product of the stalks of `G` at its lifts. -/
-private theorem nonempty_linearEquiv_pi_liftStalks (s : GeometricPoint Y.obj) :
-    Nonempty (((etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
-      (moduleDirectImage B f Λ G)) ≃ₗ[Λ]
+private theorem nonempty_linearEquiv_pi_liftStalks (s : AlgebraicGeometry.GeometricPoint Y.obj) :
+    Nonempty (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
+      (AlgebraicGeometry.moduleDirectImage B f Λ G)) ≃ₗ[Λ]
       ∀ ℓ : {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom},
-        etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (geometricPointLift (fS B f) s ℓ)
+        AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (AlgebraicGeometry.geometricPointLift (fS B f) s ℓ)
           G.obj) :=
   ⟨LinearEquiv.ofBijective
-    (LinearMap.pi fun ℓ => (finitePushforwardModuleStalkComponent B f s Λ G ℓ).hom)
-    (finitePushforwardModuleStalkComponent_bijective B f s Λ G)⟩
+    (LinearMap.pi fun ℓ => (AlgebraicGeometry.finitePushforwardModuleStalkComponent B f s Λ G ℓ).hom)
+    (AlgebraicGeometry.finitePushforwardModuleStalkComponent_bijective B f s Λ G)⟩
 
 /-- **The stalks of `f_* G` are finite** when those of `G` are. -/
 public theorem finite_etaleModuleStalk_moduleDirectImage
-    (hfin : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
-    (s : GeometricPoint Y.obj) :
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
-      (moduleDirectImage B f Λ G)) := by
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
+    (s : AlgebraicGeometry.GeometricPoint Y.obj) :
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
+      (AlgebraicGeometry.moduleDirectImage B f Λ G)) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_pi_liftStalks B f Λ G s
-  have : Finite {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} := finite_geometricPointLifts _ s
+  have : Finite {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} := AlgebraicGeometry.finite_geometricPointLifts _ s
   have : ∀ ℓ : {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom}, Module.Finite Λ
-      (etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (geometricPointLift (fS B f) s ℓ)
+      (AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (AlgebraicGeometry.geometricPointLift (fS B f) s ℓ)
         G.obj) := fun ℓ => hfin _
   exact Module.Finite.equiv e.symm
 
 /-- **The stalks of `f_* G` are projective** when those of `G` are. -/
 public theorem projective_etaleModuleStalk_moduleDirectImage
-    (hproj : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
-    (s : GeometricPoint Y.obj) :
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
-      (moduleDirectImage B f Λ G)) := by
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
+    (s : AlgebraicGeometry.GeometricPoint Y.obj) :
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Y Λ s).obj
+      (AlgebraicGeometry.moduleDirectImage B f Λ G)) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_pi_liftStalks B f Λ G s
-  have : Finite {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} := finite_geometricPointLifts _ s
+  have : Finite {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} := AlgebraicGeometry.finite_geometricPointLifts _ s
   let : Fintype {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} := Fintype.ofFinite _
   have : ∀ ℓ : {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom}, Module.Projective Λ
-      (etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (geometricPointLift (fS B f) s ℓ)
+      (AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (AlgebraicGeometry.geometricPointLift (fS B f) s ℓ)
         G.obj) := fun ℓ => hproj _
   have := ProjectiveDeterminant.projective_pi (R := Λ)
     (V := fun ℓ : {g : s.source ⟶ X.obj // g ≫ fS B f = s.hom} =>
-      etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (geometricPointLift (fS B f) s ℓ)
+      AlgebraicGeometry.etaleStalk (A := ModuleCat.{u + 1} Λ) B X.obj X.property (AlgebraicGeometry.geometricPointLift (fS B f) s ℓ)
         G.obj)
   exact Module.Projective.of_equiv e.symm
 
@@ -530,8 +530,8 @@ public theorem orbitLength_add_one (x : {x : X.obj // (fS B f) x = y}) :
 fixes the base lift. -/
 public def returnMap (x : {x : X.obj // (fS B f) x = y}) :
     liftStalk B f Λ G y (baseLift B f y hres x) →ₗ[Λ] liftStalk B f Λ G y (baseLift B f y hres x) :=
-  ((geometricPointStalkMap B X.obj X.property
-    (GeometricLifts.homOfComm B f
+  ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property
+    (AlgebraicGeometry.GeometricLifts.homOfComm B f
       (galoisPow B y (residueGeometricFrobenius Y.obj y) (fiberDegree B f y x))
       (baseLift B f y hres x) (baseLift B f y hres x)
       (congrArg Subtype.val (liftAct_pow_fiberDegree_baseLift B f y hres x)))
@@ -598,10 +598,10 @@ include hres in
 `det(1 - Φ T ^ d | (f_* G)_ȳ) = ∏_{x ↦ y} det(1 - ψ_x T ^ (d [κ(x) : κ(y)]) | G_{x̄})`,
 with `ψ_x` the return map at the base lift over `x`. -/
 public theorem charSeries_pushforwardStalkGalois
-    (hfin : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
-    (hproj : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G)) (d : ℕ) :
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G)) (d : ℕ) :
     letI : Fintype {x : X.obj // (fS B f) x = y} := @Fintype.ofFinite _ (finite_fiber B f y hres)
     haveI : Module.Finite Λ (pushforwardStalkAt B f Λ G y) :=
       finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _

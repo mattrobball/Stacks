@@ -38,9 +38,10 @@ isomorphism.
 * [Canonaco-Stellari]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe w v v' u u'
@@ -1128,3 +1129,4 @@ public theorem iso_of_areSiblings_of_fullyFaithful
 end AlgebraicGeometry
 
 end
+end Stacks

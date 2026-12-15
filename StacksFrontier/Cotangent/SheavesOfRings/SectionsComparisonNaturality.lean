@@ -43,11 +43,13 @@ homomorphism whose source and target are written through
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -125,8 +127,8 @@ theorem iterateSectionsComonadLax_succ_apply (W : Cᵒᵖ) (n : ℕ)
       (sectionsAlgebra J f W) (n + 1)) :
     ((Functor.iterateLaxHom (sectionsComonadLax J W) (n + 1)).app (Under.mk f)).hom p =
       ((sectionsComonadLax J W).app
-          ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-            Under A ⥤ Under A).iterate n).obj (Under.mk f))).hom
+          (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+            Under A ⥤ Under A) n)).obj (Under.mk f))).hom
         ((CommAlgCat.polynomialComonad.{max u v w, max u v w} (A.obj.obj W)).toFunctor.map
           ((Functor.iterateLaxHom (sectionsComonadLax J W) n).app (Under.mk f)) p) := rfl
 
@@ -136,8 +138,8 @@ restriction square. -/
 theorem iterateSectionsComonadLax_restriction {U V : Cᵒᵖ} (g : U ⟶ V) (n : ℕ)
     (q : CommAlgCat.standardTower.{max u v w, max u v w} (A.obj.obj U)
       (sectionsAlgebra J f U) n) :
-    sectionsRestrictionHom J g ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-          Under A ⥤ Under A).iterate n).obj (Under.mk f))
+    sectionsRestrictionHom J g (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+          Under A ⥤ Under A) n)).obj (Under.mk f))
         (((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)).hom q) =
       ((Functor.iterateLaxHom (sectionsComonadLax J V) n).app (Under.mk f)).hom
         (CommAlgCat.standardTowerMap.{max u v w, max u v w, max u v w}
@@ -146,8 +148,8 @@ theorem iterateSectionsComonadLax_restriction {U V : Cᵒᵖ} (g : U ⟶ V) (n :
   | zero => rfl
   | succ n ih =>
     have key : ((sectionsRestrictionHom J g
-            ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-              Under A ⥤ Under A).iterate (n + 1)).obj (Under.mk f))).comp
+            (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+              Under A ⥤ Under A) (n + 1))).obj (Under.mk f))).comp
           ((Functor.iterateLaxHom (sectionsComonadLax J U) (n + 1)).app
             (Under.mk f)).hom.toRingHom) =
         (((Functor.iterateLaxHom (sectionsComonadLax J V) (n + 1)).app
@@ -174,8 +176,8 @@ theorem iterateSectionsComonadLax_restriction {U V : Cᵒᵖ} (g : U ⟶ V) (n :
               (CommAlgCat.standardTowerX.{max u v w, max u v w}
                 (A.obj.obj U) (sectionsAlgebra J f U) n q')).trans
             (congrArg (fun z => ((sectionsComonadLax J U).app
-                ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-                  Under A ⥤ Under A).iterate n).obj (Under.mk f))).hom z)
+                (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+                  Under A ⥤ Under A) n)).obj (Under.mk f))).hom z)
               (CommAlgCat.polynomialComonad_map_X.{max u v w, max u v w} (A.obj.obj U)
                 ((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)) q'))
         have hV := (congrArg
@@ -185,8 +187,8 @@ theorem iterateSectionsComonadLax_restriction {U V : Cᵒᵖ} (g : U ⟶ V) (n :
                 (sectionsRestrictionSquare J f g) n q')).trans
             ((iterateSectionsComonadLax_succ_apply J f V n _).trans
               (congrArg (fun z => ((sectionsComonadLax J V).app
-                  ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-                    Under A ⥤ Under A).iterate n).obj (Under.mk f))).hom z)
+                  (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+                    Under A ⥤ Under A) n)).obj (Under.mk f))).hom z)
                 (CommAlgCat.polynomialComonad_map_X.{max u v w, max u v w} (A.obj.obj V)
                   ((Functor.iterateLaxHom (sectionsComonadLax J V) n).app (Under.mk f))
                   (CommAlgCat.standardTowerMap.{max u v w, max u v w, max u v w}
@@ -457,3 +459,4 @@ theorem sectionwiseCotangentComplex_map_sectionsCotangentComplexComparison {U V 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

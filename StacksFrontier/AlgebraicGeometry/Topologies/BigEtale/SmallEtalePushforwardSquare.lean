@@ -46,11 +46,13 @@ carries the first projections to one another.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ u₁ u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category* C] [HasPullbacks C]
 
@@ -156,6 +158,7 @@ theorem pullback_square_left_fst {X Y X' Y' : C} (c : X' ⟶ X) (f' : X' ⟶ Y')
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -219,8 +222,8 @@ theorem smallEtaleBaseChange_square_eq {X' X Y' Y : B.Scheme} (c : X' ⟶ X) (f'
   apply (SmallEtale.inclusion B X'.obj X'.property).map_injective
   rw [Functor.map_comp, Functor.map_comp, inclusion_map_compIso_hom,
     inclusion_map_eqToHom (e := h.symm), inclusion_map_compIso_inv]
-  exact Over.pullback_hom_ext₂ c f U.obj _ _
-    (hφ.trans (Over.pullback_square_left_fst c f' f b h U.obj).symm)
+  exact CategoryTheory.Over.pullback_hom_ext₂ c f U.obj _ _
+    (hφ.trans (CategoryTheory.Over.pullback_square_left_fst c f' f b h U.obj).symm)
 
 end Projections
 
@@ -303,7 +306,7 @@ theorem smallEtaleBaseChange_paste (h₁ : c ≫ f = f' ≫ b) (h₂ : b ≫ g =
   simp only [Functor.map_comp, inclusion_map_compIso_inv, inclusion_map_compIso_hom,
     inclusion_map_smallEtaleBaseChange_map, inclusion_map_eqToHom (e := h.symm),
     inclusion_map_eqToHom (e := h₁.symm), inclusion_map_eqToHom (e := h₂.symm)]
-  exact Over.pullback_paste c f' f b g' g a h₁ h₂ h U.obj
+  exact CategoryTheory.Over.pullback_paste c f' f b g' g a h₁ h₂ h U.obj
 
 /-- **Vertical pasting of the direct-image 2-cells.** For two commutative squares on top of
 each other, the 2-cell of the outer rectangle is the vertical paste of the 2-cells of the two
@@ -365,7 +368,7 @@ theorem smallEtalePushforwardBaseChange_paste (h₁ : c ≫ f = f' ≫ b) (h₂ 
           ((smallEtalePushforwardBaseChange B A c f' f b h₁).app F) ≫
         (smallEtaleSheafPushforwardCompIso B X' Y' Z' f' g' A).hom.app
           ((B.smallInverseImage c A).obj F) :=
-  mateEquiv_symm_paste_app (B.smallPullbackAdjunction c A) (B.smallPullbackAdjunction b A)
+  CategoryTheory.mateEquiv_symm_paste_app (B.smallPullbackAdjunction c A) (B.smallPullbackAdjunction b A)
     (B.smallPullbackAdjunction a A) (smallEtaleSheafPushforwardCompIso B X Y Z f g A)
     (smallEtaleSheafPushforwardCompIso B X' Y' Z' f' g' A)
     (smallEtalePushforwardSquare B A c f' f b h₁) (smallEtalePushforwardSquare B A b g' g a h₂)
@@ -377,3 +380,4 @@ end BaseChange
 end Square
 
 end AlgebraicGeometry
+end Stacks

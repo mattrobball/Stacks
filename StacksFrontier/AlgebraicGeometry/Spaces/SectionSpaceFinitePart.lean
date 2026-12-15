@@ -66,13 +66,15 @@ flatness or local freeness of it is needed here.
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of étaleness along an arbitrary morphism -/
 
@@ -80,7 +82,7 @@ namespace AlgebraicGeometry.Space
 of morphisms of schemes is stable under base change and composition, holds for the étale
 morphisms and descends along a surjective étale morphism of sources, so the every-étale-chart
 form of étaleness is inherited by an arbitrary base change. -/
-theorem isEtale_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isEtale_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A C D E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : A ⟶ C} {b : A ⟶ D} {g : C ⟶ E} {f : D ⟶ E} (sq : IsPullback a b g f)
     (hA : IsAlgebraicSpace B S hS A) (hC : IsAlgebraicSpace B S hS C)
@@ -99,7 +101,7 @@ theorem isEtale_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S : Sch
 
 /-! ### The terminal algebraic space and the structure morphisms -/
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
 
 /-- Pullbacks of presheaves on `BigFppfOver B U hU`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -165,7 +167,7 @@ theorem isFinite_terminal_from_yoneda (Z : BigFppfOver B U hU)
   have hτmap : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B U hU).map τ) := hZ
   have hPbc : MorphismProperty.IsStableUnderBaseChange
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) := inferInstance
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   have hpres := presheaf_yoneda_map_of_inverseImage B U hU hPbc τ hτmap
   have hterm : IsTerminal (yoneda.obj O) :=
     (Over.mkIdTerminal (X := B.obj hU)).isTerminalObj yoneda _
@@ -173,7 +175,7 @@ theorem isFinite_terminal_from_yoneda (Z : BigFppfOver B U hU)
     hterm.uniqueUpToIso terminalIsTerminal with he
   have hpost := MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU))) e.hom (yoneda.map τ) hpres
   rw [show yoneda.map τ ≫ e.hom = terminal.from (yoneda.obj Z) from terminal.hom_ext _ _] at hpost
   exact (isFinite_iff_representable B U hU _ (isAlgebraicSpace_yoneda B U hU Z)
@@ -199,7 +201,7 @@ variable {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
 
 /-- The base change `T ×_U W ⟶ T × Z` of `w : W ⟶ h_Z` along the projection `T × Z ⟶ h_Z`. -/
 noncomputable def sectionAmbientProjection (T : BigFppfOver B U hU) (w : W ⟶ yoneda.obj Z) :
-    pullback (terminal.from (yoneda.obj T)) (terminal.from W) ⟶
+    Limits.pullback (terminal.from (yoneda.obj T)) (terminal.from W) ⟶
       yoneda.obj T ⨯ yoneda.obj Z :=
   prod.lift (pullback.fst (terminal.from (yoneda.obj T)) (terminal.from W))
     (pullback.snd (terminal.from (yoneda.obj T)) (terminal.from W) ≫ w)
@@ -242,7 +244,7 @@ theorem isPullback_sectionAmbientProjection (T : BigFppfOver B U hU) (w : W ⟶ 
 private theorem isAlgebraicSpace_pullback_terminal_from (hW : IsAlgebraicSpace B U hU W)
     (T : BigFppfOver B U hU) :
     IsAlgebraicSpace B U hU
-      (pullback (terminal.from (yoneda.obj T)) (terminal.from W)) :=
+      (Limits.pullback (terminal.from (yoneda.obj T)) (terminal.from W)) :=
   isAlgebraicSpace_pullback B U hU (terminal.from (yoneda.obj T)) (terminal.from W)
     (isAlgebraicSpace_yoneda B U hU T) hW (isAlgebraicSpace_terminal B U hU)
 
@@ -259,7 +261,7 @@ the first component and the section itself on the second. -/
 noncomputable def sectionLift {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
     (σ : SectionsOver B U hU Z T W w) :
     yoneda.obj T ⨯ yoneda.obj Z ⟶
-      pullback (terminal.from (yoneda.obj T)) (terminal.from W) :=
+      Limits.pullback (terminal.from (yoneda.obj T)) (terminal.from W) :=
   pullback.lift prod.fst σ.val (terminal.hom_ext _ _)
 
 /-- The first component of `sectionLift` is the first projection. -/
@@ -344,11 +346,11 @@ theorem isOpenImmersion_range_sectionLift (hW : IsAlgebraicSpace B U hU W)
     (σ : SectionsOver B U hU Z T W w) :
     IsOpenImmersion B U hU (Subfunctor.range (sectionLift σ)).ι := by
   change (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B U hU)).presheaf (Subfunctor.range (sectionLift σ)).ι
   rw [← MorphismProperty.cancel_left_of_respectsIso
     (P := (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU)).presheaf) (sectionLiftRangeIso σ).hom]
   simpa using isOpenImmersion_sectionLift hW hw σ
 
@@ -373,7 +375,7 @@ theorem isFinite_range_sectionLift_projection
       Category.id_comp]
   have hpre := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B U hU)))
     (sectionLiftRangeIso σ).inv prod.fst hprod.2
   rw [heq] at hpre
@@ -506,3 +508,4 @@ end SectionPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

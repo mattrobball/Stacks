@@ -358,7 +358,7 @@ end Localize
 
 section DepthZero
 
-open scoped Matrix
+open scoped _root_.Matrix
 open StacksComplex BoundedFreeComplex
 
 /-- **An exact complex over a depth-zero local ring.** Over a local Noetherian ring `S` whose

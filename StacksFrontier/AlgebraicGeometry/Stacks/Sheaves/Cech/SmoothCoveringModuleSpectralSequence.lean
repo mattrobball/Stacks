@@ -98,21 +98,21 @@ namespace AlgebraicGeometry.Stack
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Comparison
 
 variable {𝒜 : Type (u + 1)} [Category.{u} 𝒜] {ℬ : Type (u + 1)} [Category.{u} ℬ]
-  (p : 𝒜 ⥤ BigFppfOver B S hS) (q : ℬ ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p) (τ : SiteKind)
+  (p : 𝒜 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : ℬ ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p) (τ : Stacks.AlgebraicGeometry.SiteKind)
 
 /-- The inverse image of sheaves of modules of the relative Čech construction is
 `AlgebraicGeometry.Stack.modulePullback`: both are restriction along the functor, with the scalars
 moved along the same identification of structure sheaves. -/
-theorem relativeCechModuleInverseImage_eq_modulePullback :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.relativeCechModuleInverseImage_eq_modulePullback :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, t} B S hS p q hp hq F hF τ =
-      modulePullback.{u, u + 1, u, t, u + 1, u} B S hS p q hp hq F hF (B.baseTopology τ)
+      Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, t, u + 1, u} B S hS p q hp hq F hF (B.baseTopology τ)
         (B.baseTopology_le_topology τ) := by
   cases hF
   rfl
@@ -120,37 +120,37 @@ theorem relativeCechModuleInverseImage_eq_modulePullback :
 /-- The direct image of sheaves of modules of the relative Čech construction is isomorphic to
 `AlgebraicGeometry.Stack.moduleSheafPushforward`: both are right adjoint to the same inverse
 image. -/
-def relativeCechModuleDirectImageIso :
+def _root_.Stacks.AlgebraicGeometry.Stack.relativeCechModuleDirectImageIso :
     Stacks.RelativeCech.moduleDirectImage.{u, u + 1, u + 1, u, u, u + 1} B S hS p q hp hq F hF τ ≅
-      moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS p q hp hq F hF
+      Stacks.AlgebraicGeometry.Stack.moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS p q hp hq F hF
         (B.baseTopology τ) (B.baseTopology_le_topology τ) :=
   ((Stacks.RelativeCech.moduleInverseDirectImageAdjunction.{u, u + 1, u + 1, u, u, u + 1}
       B S hS p q hp hq F hF τ).ofNatIsoLeft
-    (eqToIso (relativeCechModuleInverseImage_eq_modulePullback.{u, u + 1}
+    (eqToIso (Stacks.AlgebraicGeometry.Stack.relativeCechModuleInverseImage_eq_modulePullback.{u, u + 1}
       B S hS p q hp hq F hF τ))).rightAdjointUniq
-    (moduleSheafAdjunction.{u, u + 1, u, u, u + 1, u} B S hS p q hp hq F hF
+    (Stacks.AlgebraicGeometry.Stack.moduleSheafAdjunction.{u, u + 1, u, u, u + 1, u} B S hS p q hp hq F hF
       (B.baseTopology τ) (B.baseTopology_le_topology τ))
 
 end Comparison
 
 section SpectralSequence
 
-attribute [local instance] AlgebraicStacks.hasSheafify_succ
-  AlgebraicStacks.wEqualsLocallyBijective_succ
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.hasSheafify_succ
+  Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.wEqualsLocallyBijective_succ
 
-variable {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒰 ⟶ 𝒳) (g : 𝒳 ⟶ 𝒴)
+variable {𝒰 𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS} (f : 𝒰 ⟶ 𝒳) (g : 𝒳 ⟶ 𝒴)
 
 local notation "Tp" => Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-  (CatFiberedInGroupoids.homFunctor f.hom)
+  (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
 
 /-- The structure functor of the degree `n` term of the relative Čech nerve of a 1-morphism of
 algebraic stacks is fibred in groupoids. -/
-theorem tupleProjection_comp_isFiberedInGroupoids_homFunctor (n : ℕ) :
-    (Tp n ⋙ 𝒳.val.val.p).IsFiberedInGroupoids :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor (n : ℕ) :
+    (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids (Tp n ⋙ 𝒳.val.val.p)) :=
   Stacks.RelativeCech.tupleProjection_comp_isFiberedInGroupoids B S hS 𝒰.val.val.p
-    𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) 𝒰.val.isFiberedInGroupoids
+    𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) 𝒰.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+    (Stacks.CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       f.hom.hom.w) n
 
 /-- **The relative Čech spectral sequence of modules** for composable 1-morphisms `f : 𝒰 ⟶ 𝒳` and
@@ -161,31 +161,31 @@ projection `fₚ` of the degree `p` term of the relative Čech nerve of `f`, and
 object whose degree `n ≥ 0` term is `Rⁿg_*𝓕`. All direct images are
 `AlgebraicGeometry.Stack.moduleSheafHigherDirectImage`, and the inverse images are
 `AlgebraicGeometry.Stack.modulePullback`. -/
-abbrev HasModuleCechDirectImageSpectralSequence (τ : SiteKind)
-    (𝓕 : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (𝓕 : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology τ) (B.baseTopology_le_topology τ))) : Prop :=
-  ∃ E : CohomologicalSpectralSequence (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
+  ∃ E : CohomologicalSpectralSequence (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS
         𝒴.val.val.p 𝒴.val.isFiberedInGroupoids (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) 1,
       (∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((E.page 1).X (i, j))) ∧
       (∀ i j : ℕ, Nonempty ((E.page 1).X ((i : ℤ), (j : ℤ)) ≅
-        (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS (Tp i ⋙ 𝒳.val.val.p)
-          𝒴.val.val.p (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
-          𝒴.val.isFiberedInGroupoids (Tp i ⋙ CatFiberedInGroupoids.homFunctor g.hom)
-          (by rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p])
+        (Stacks.AlgebraicGeometry.Stack.moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS (Tp i ⋙ 𝒳.val.val.p)
+          𝒴.val.val.p (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
+          𝒴.val.isFiberedInGroupoids (Tp i ⋙ Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+          (by rw [Functor.assoc, Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p])
           (B.baseTopology τ) (B.baseTopology_le_topology τ) j).obj
-          ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS (Tp i ⋙ 𝒳.val.val.p)
-            𝒳.val.val.p (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
+          ((Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS (Tp i ⋙ 𝒳.val.val.p)
+            𝒳.val.val.p (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
             𝒳.val.isFiberedInGroupoids (Tp i) rfl (B.baseTopology τ)
             (B.baseTopology_le_topology τ)).obj 𝓕))) ∧
-      ∃ H : ℤ → SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
+      ∃ H : ℤ → SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS
         𝒴.val.val.p 𝒴.val.isFiberedInGroupoids (B.baseTopology τ)
         (B.baseTopology_le_topology τ)),
-        SpectralSequence.AbutsTo E H ∧
+        Stacks.CategoryTheory.SpectralSequence.AbutsTo E H ∧
         ∀ n : ℕ, Nonempty (H (n : ℤ) ≅
-          (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
+          (Stacks.AlgebraicGeometry.Stack.moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
             𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-            (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+            (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
             (B.baseTopology τ) (B.baseTopology_le_topology τ) n).obj 𝓕)
 
 include g in
@@ -195,62 +195,62 @@ receives an arrow from the image of an object of `𝒰` generating a covering si
 `τ`, then every sheaf of modules on `𝒳_τ` carries the spectral sequence
 `AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence` along `f` and any
 `g : 𝒳 ⟶ 𝒴`. -/
-theorem exists_moduleCechDirectImageSpectralSequence_of_cover (τ : SiteKind)
-    (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_moduleCechDirectImageSpectralSequence_of_cover (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (hrep : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hcover : ∀ x : 𝒳.val.val.obj,
-      ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+      ∃ (z : 𝒰.val.val.obj) (α : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
-          BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ x)
-    (𝓕 : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+          Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ x)
+    (𝓕 : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology τ) (B.baseTopology_le_topology τ))) :
-    HasModuleCechDirectImageSpectralSequence B S hS f g τ 𝓕 := by
-  have : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
-    AlgebraicStacks.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hrep
-  have hf := Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+    Stacks.AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence B S hS f g τ 𝓕 := by
+  have : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hrep
+  have hf := Stacks.CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       f.hom.hom.w
-  have hg := Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+  have hg := Stacks.CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
       g.hom.hom.w
   have : ∀ n : ℕ, EnoughInjectives (SheafOfModules.{u + 1}
       (Stacks.RelativeCech.moduleRingSheaf B S hS (Tp n ⋙ 𝒳.val.val.p)
-        (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f n) τ)) := fun n =>
-    enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS _ _ _ _
+        (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f n) τ)) := fun n =>
+    Stacks.AlgebraicGeometry.Stack.enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS _ _ _ _
   have : EnoughInjectives (SheafOfModules.{u + 1}
       (Stacks.RelativeCech.moduleRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ)) :=
-    enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS _ _ _ _
+    Stacks.AlgebraicGeometry.Stack.enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS _ _ _ _
   obtain ⟨D⟩ := Stacks.RelativeCech.exists_modulePushforwardSpectralSequenceData.{u, u + 1, u + 1,
       u + 1, u, u, u, u + 1}
     B S hS 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom) τ
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) τ
     𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids hf hg
     (fun x => by
       obtain ⟨z, α, hα⟩ := hcover x
       exact ⟨Presieve.singleton α, hα, by rintro y k ⟨⟩; exact ⟨z, ⟨Iso.refl _⟩⟩⟩)
-    (fun n => PresheafOfModules.isRightAdjoint_pushforward_of_univLE.{u + 1} _) 𝓕
+    (fun n => Stacks.PresheafOfModules.isRightAdjoint_pushforward_of_univLE.{u + 1} _) 𝓕
   refine ⟨D.sequence, D.firstQuadrant, fun i j => ⟨D.pageOneIso i j ≪≫ ?_⟩, _, D.abutment,
     fun n => ⟨?_⟩⟩
-  · have hfg : (Tp i ⋙ CatFiberedInGroupoids.homFunctor g.hom) ⋙ 𝒴.val.val.p =
+  · have hfg : (Tp i ⋙ Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ⋙ 𝒴.val.val.p =
         Tp i ⋙ 𝒳.val.val.p := by
-      rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]
+      rw [Functor.assoc, Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
     let := Stacks.RelativeCech.moduleDirectImage_additive.{u, u + 1, u + 1, u, u, u + 1} B S hS
       (Tp i ⋙ 𝒳.val.val.p) 𝒴.val.val.p
-      (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
-      𝒴.val.isFiberedInGroupoids (Tp i ⋙ CatFiberedInGroupoids.homFunctor g.hom) hfg τ
-    have e1 := relativeCechModuleInverseImage_eq_modulePullback.{u, u + 1} B S hS
+      (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
+      𝒴.val.isFiberedInGroupoids (Tp i ⋙ Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) hfg τ
+    have e1 := Stacks.AlgebraicGeometry.Stack.relativeCechModuleInverseImage_eq_modulePullback.{u, u + 1} B S hS
       (Tp i ⋙ 𝒳.val.val.p) 𝒳.val.val.p
-      (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
+      (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
       𝒳.val.isFiberedInGroupoids (Tp i) rfl τ
     exact (Functor.rightDerived _ j).mapIso (eqToIso (by rw [e1])) ≪≫
-      (Functor.rightDerivedIsoOfIso (relativeCechModuleDirectImageIso B S hS
+      (Stacks.CategoryTheory.Functor.rightDerivedIsoOfIso (Stacks.AlgebraicGeometry.Stack.relativeCechModuleDirectImageIso B S hS
         (Tp i ⋙ 𝒳.val.val.p) 𝒴.val.val.p
-        (tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
-        𝒴.val.isFiberedInGroupoids (Tp i ⋙ CatFiberedInGroupoids.homFunctor g.hom) hfg τ) j).app _
+        (Stacks.AlgebraicGeometry.Stack.tupleProjection_comp_isFiberedInGroupoids_homFunctor B S hS f i)
+        𝒴.val.isFiberedInGroupoids (Tp i ⋙ Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) hfg τ) j).app _
   · let := Stacks.RelativeCech.moduleDirectImage_additive.{u, u + 1, u + 1, u, u, u + 1} B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom) τ
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) τ
     simp only [show ¬ ((n : ℤ) < 0) by omega, ite_false, Int.toNat_natCast]
-    exact (Functor.rightDerivedIsoOfIso (relativeCechModuleDirectImageIso B S hS
+    exact (Stacks.CategoryTheory.Functor.rightDerivedIsoOfIso (Stacks.AlgebraicGeometry.Stack.relativeCechModuleDirectImageIso B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
       τ) n).app _
 
 /-- **Stacks 072G, part (1)(b).** Let `f : 𝒰 ⟶ 𝒳` and `g : 𝒳 ⟶ 𝒴` be composable 1-morphisms
@@ -258,46 +258,46 @@ of algebraic stacks with `f` representable by algebraic spaces, surjective and s
 sheaf of `𝒪_𝒳`-modules `𝓕` on `𝒳_étale` there is a first-quadrant spectral sequence of sheaves
 of `𝒪_𝒴`-modules on `𝒴_étale`, `E₁^{p,q} = R^q(g ∘ fₚ)_* fₚ^*𝓕 ⇒ R^{p+q}g_*𝓕`, all higher
 direct images computed in the étale topology. -/
-theorem exists_etaleModuleCechDirectImageSpectralSequence
-    (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
-    (hsurj : Stack.IsSurjective B S hS f) (hsmooth : AlgebraicStacks.IsSmooth B S hS f)
-    (𝓕 : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_etaleModuleCechDirectImageSpectralSequence
+    (hrep : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
+    (hsurj : Stacks.AlgebraicGeometry.Stack.IsSurjective B S hS f) (hsmooth : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS f)
+    (𝓕 : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology .etale) (B.baseTopology_le_topology .etale))) :
-    HasModuleCechDirectImageSpectralSequence B S hS f g .etale 𝓕 :=
-  exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .etale hrep
-    (fun x => Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x) 𝓕
+    Stacks.AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence B S hS f g .etale 𝓕 :=
+  Stacks.AlgebraicGeometry.Stack.exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .etale hrep
+    (fun x => Stacks.AlgebraicGeometry.Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x) 𝓕
 
 /-- The fppf version of the relative Čech spectral sequence of modules along a smooth surjective
 presentation. -/
-theorem exists_fppfModuleCechDirectImageSpectralSequence_of_isSmooth
-    (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
-    (hsurj : Stack.IsSurjective B S hS f) (hsmooth : AlgebraicStacks.IsSmooth B S hS f)
-    (𝓕 : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_fppfModuleCechDirectImageSpectralSequence_of_isSmooth
+    (hrep : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
+    (hsurj : Stacks.AlgebraicGeometry.Stack.IsSurjective B S hS f) (hsmooth : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS f)
+    (𝓕 : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf))) :
-    HasModuleCechDirectImageSpectralSequence B S hS f g .fppf 𝓕 :=
-  exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .fppf hrep
+    Stacks.AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence B S hS f g .fppf 𝓕 :=
+  Stacks.AlgebraicGeometry.Stack.exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .fppf hrep
     (fun x => by
-      obtain ⟨z, α, hα⟩ := Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x
-      exact ⟨z, α, BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale x hα⟩) 𝓕
+      obtain ⟨z, α, hα⟩ := Stacks.AlgebraicGeometry.Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x
+      exact ⟨z, α, Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale x hα⟩) 𝓕
 
 /-- Along a surjective, flat, locally finitely presented 1-morphism of algebraic stacks every
 object of the target receives a morphism from the image of an object of the source whose
 singleton generates a covering sieve of the fppf topology (Stacks 06QA). -/
-theorem exists_fppfSingletonLift_of_isFlat
-    (hsurj : Stack.IsSurjective B S hS f) (hflat : AlgebraicStacks.IsFlat B S hS f)
-    (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f) (x : 𝒳.val.val.obj) :
-    ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_fppfSingletonLift_of_isFlat
+    (hsurj : Stacks.AlgebraicGeometry.Stack.IsSurjective B S hS f) (hflat : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsFlat B S hS f)
+    (hlfp : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f) (x : 𝒳.val.val.obj) :
+    ∃ (z : 𝒰.val.val.obj) (α : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
       Sieve.generate (Presieve.singleton α) ∈
-        BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf x := by
+        Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p Stacks.AlgebraicGeometry.SiteKind.fppf x := by
   obtain ⟨T, m, hm, hm', hm'', z, α, hα⟩ :=
-    Stack.exists_scheme_lift_of_isSurjective_isFlat_isLfp B S hS f hsurj hflat hlfp
+    Stacks.AlgebraicGeometry.Stack.exists_scheme_lift_of_isSurjective_isFlat_isLfp B S hS f hsurj hflat hlfp
       (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   refine ⟨z, α, ?_⟩
-  refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
-    (BigFppfOver.baseOverTopology B S hS .fppf) α
+  refine Stacks.CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .fppf) α
     (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
-    (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
+    (Stacks.AlgebraicGeometry.mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
       (fun _ => hm) (fun _ => hm') (fun t => ⟨PUnit.unit, hm''.surj t⟩)) ?_
   rintro W u ⟨W', k, -, ⟨i⟩, rfl⟩
   exact ⟨k, rfl⟩
@@ -308,15 +308,15 @@ finite presentation. For a sheaf of `𝒪_𝒳`-modules `𝓕` on `𝒳_fppf` th
 spectral sequence of sheaves of `𝒪_𝒴`-modules on `𝒴_fppf`,
 `E₁^{p,q} = R^q(g ∘ fₚ)_* fₚ^*𝓕 ⇒ R^{p+q}g_*𝓕`, all higher direct images computed in the fppf
 topology. -/
-theorem exists_fppfModuleCechDirectImageSpectralSequence
-    (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
-    (hsurj : Stack.IsSurjective B S hS f) (hflat : AlgebraicStacks.IsFlat B S hS f)
-    (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
-    (𝓕 : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_fppfModuleCechDirectImageSpectralSequence
+    (hrep : Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
+    (hsurj : Stacks.AlgebraicGeometry.Stack.IsSurjective B S hS f) (hflat : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsFlat B S hS f)
+    (hlfp : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
+    (𝓕 : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf))) :
-    HasModuleCechDirectImageSpectralSequence B S hS f g .fppf 𝓕 :=
-  exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .fppf hrep
-    (exists_fppfSingletonLift_of_isFlat B S hS f hsurj hflat hlfp) 𝓕
+    Stacks.AlgebraicGeometry.Stack.HasModuleCechDirectImageSpectralSequence B S hS f g .fppf 𝓕 :=
+  Stacks.AlgebraicGeometry.Stack.exists_moduleCechDirectImageSpectralSequence_of_cover B S hS f g .fppf hrep
+    (Stacks.AlgebraicGeometry.Stack.exists_fppfSingletonLift_of_isFlat B S hS f hsurj hflat hlfp) 𝓕
 
 end SpectralSequence
 

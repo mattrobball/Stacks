@@ -44,14 +44,16 @@ on its own is immediate.
 * [The Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -89,7 +91,7 @@ theorem braiding_comp_kFlatHomotopyMu {K L : CochainComplex A ℤ}
         ObjectProperty.homMk
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (β_ K L).hom) :=
   (kFlatObjects (curriedTensor A)).ι.map_injective
-    (comp_iso_hom_of_eq_comp_comp_inv (homotopyMu A L K) (homotopy_braiding_hom A K L))
+    (CategoryTheory.comp_iso_hom_of_eq_comp_comp_inv (homotopyMu A L K) (homotopy_braiding_hom A K L))
 
 omit [(kFlatQ (curriedTensor A)).IsLocalization (kFlatQuasiIso (curriedTensor A))]
   [(kFlatQLeft (curriedTensor A)).IsLocalization (kFlatQuasiIsoLeft (curriedTensor A))] in
@@ -106,7 +108,7 @@ theorem kFlatQ_map_braiding_comp_kFlatHomotopyMu {K L : CochainComplex A ℤ}
           (derivedQIso A (L ⊗ K)).hom =
       (kFlatQ (curriedTensor A)).map (kFlatHomotopyMu A hK hL).hom ≫
         (derivedQIso A (K ⊗ L)).hom ≫ DerivedCategory.Q.map (β_ K L).hom := by
-  refine comp_chain_one_square ?_
+  refine CategoryTheory.comp_chain_one_square ?_
     ((DerivedCategory.quotientCompQhIso A).hom.naturality (β_ K L).hom)
   rw [← Functor.map_comp, braiding_comp_kFlatHomotopyMu A hK hL, Functor.map_comp]
   rfl
@@ -128,12 +130,12 @@ theorem derivedTensorIso_braiding {K L : CochainComplex A ℤ}
       (derivedTensorIso A hres hK hL).hom ≫ DerivedCategory.Q.map (β_ K L).hom :=
   let := derivedMonoidal A hres
   let := derivedSymmetric A hres
-  comp_congr_both
+  CategoryTheory.comp_congr_both
     (derivedTensorIso_hom_tensorHom A hres hL hK)
     (derivedTensorIso_hom_tensorHom A hres hK hL)
-    (comp_chain_braiding_four
+    (CategoryTheory.comp_chain_braiding_four
       (BraidedCategory.braiding_naturality (derivedQIso A K).inv (derivedQIso A L).inv).symm
-      (comp_iso_hom_of_eq_comp_comp_inv _
+      (CategoryTheory.comp_iso_hom_of_eq_comp_comp_inv _
         (derived_braiding_hom A hres (kFlatObjOf (curriedTensor A) K hK)
           (kFlatObjOf (curriedTensor A) L hL)))
       (kFlatQ_map_braiding_comp_kFlatHomotopyMu A hK hL))
@@ -141,3 +143,4 @@ theorem derivedTensorIso_braiding {K L : CochainComplex A ℤ}
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

@@ -172,8 +172,8 @@ public theorem IsCentralMultiplier.of_idelDiv_eq (hL : ∀ κ x, F (mapO K n κ 
 public theorem isCentralMultiplier_diagUnit (hR : ∀ x γ, F (x * mapK K n γ) = F x) {κ : K}
     (hκ : κ ≠ 0) : IsCentralMultiplier n F (diagUnit k hκ) 1 := fun y => by
   let u : (principalAdeles K)ˣ :=
-    { val := ⟨diag k K κ, κ, fun v => rfl⟩
-      inv := ⟨diag k K κ⁻¹, κ⁻¹, fun v => rfl⟩
+    { val := ⟨GlobalFunctionField.diag k K κ, κ, fun v => rfl⟩
+      inv := ⟨GlobalFunctionField.diag k K κ⁻¹, κ⁻¹, fun v => rfl⟩
       val_inv := Subtype.ext (by
         rw [Subring.coe_mul, ← map_mul, mul_inv_cancel₀ hκ, map_one]; rfl)
       inv_val := Subtype.ext (by
@@ -182,7 +182,7 @@ public theorem isCentralMultiplier_diagUnit (hR : ∀ x γ, F (x * mapK K n γ) 
       mapK K n (Units.map (algebraMap (principalAdeles K)
         (Matrix (Fin n) (Fin n) (principalAdeles K))).toMonoidHom u) := by
     refine Units.ext (Matrix.ext fun i j => ?_)
-    change algebraMap (AdeleRing K) (Matrix (Fin n) (Fin n) (AdeleRing K)) (diag k K κ) i j =
+    change algebraMap (AdeleRing K) (Matrix (Fin n) (Fin n) (AdeleRing K)) (GlobalFunctionField.diag k K κ) i j =
       (algebraMap (principalAdeles K) (Matrix (Fin n) (Fin n) (principalAdeles K))
         (u : principalAdeles K) i j : AdeleRing K)
     rw [Matrix.algebraMap_matrix_apply, Matrix.algebraMap_matrix_apply]

@@ -28,9 +28,10 @@ single-affine step of Noetherian approximation.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe v u
 
@@ -50,6 +51,7 @@ theorem exists_factorsThrough_iff_range_subset {X Z : Scheme.{u}} (U : X.Opens) 
   ⟨range_subset_of_exists_factorsThrough U g, exists_factorsThrough_of_range_subset U g⟩
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -88,3 +90,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

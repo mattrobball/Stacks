@@ -101,7 +101,7 @@ proposition's own two functors rather than about some equivalence merely isomorp
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjTrivialization (projRingSheaf)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 open Stacks.GradedModule (truncationAbove truncationAboveGrading)
@@ -127,7 +127,7 @@ variable {d : ℕ}
 quotient category** `Mod^fg_A / Mod^fg_{A, irrelevant}`. The proposition's quasi-inverse is the
 case `k = 0`. -/
 public def coherentQuasiInverseFunctor (hd : 0 < d) (k : ℤ) :
-    _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮) ⥤
+    SheafOfModules.CoherentModules (projRingSheaf 𝒮) ⥤
       IrrelevantQuotient 𝒮 hd :=
   coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k ⋙ toIrrelevantQuotient.{u, u, u} 𝒮 hd
 
@@ -144,7 +144,7 @@ followed by the arrow of the proposition is the identity of `Coh(𝒪_X)`. This 
 quotient. -/
 public def coherentQuasiInverseFunctorCounit (hd : 0 < d) (k : ℤ) :
     coherentQuasiInverseFunctor 𝒮 hd k ⋙ coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd ≅
-      𝟭 (_root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :=
+      𝟭 (SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :=
   Functor.associator (coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k)
       (toIrrelevantQuotient.{u, u, u} 𝒮 hd) (coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd) ≪≫
     Functor.isoWhiskerLeft (coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k)
@@ -163,9 +163,9 @@ The three legs are the inclusion `M_{≥ 0} ⟶ M`, which is bijective in every 
 `N ⟶ N'` of part (3), bijective in every degree divisible by `d` by part (6). Each is an
 isomorphism modulo the irrelevant modules. -/
 public theorem exists_iso_coherentQuasiInverseFunctor_obj (hd : 0 < d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤)
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤)
     (X : FiniteGradedModules.{u, u, u} 𝒮) :
-    ∃ F : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮),
+    ∃ F : SheafOfModules.CoherentModules (projRingSheaf 𝒮),
       Nonempty ((coherentQuasiInverseFunctor 𝒮 hd 0).obj F ≅
         (toIrrelevantQuotient.{u, u, u} 𝒮 hd).obj X) := by
   have := X.property
@@ -232,7 +232,7 @@ public theorem exists_iso_coherentQuasiInverseFunctor_obj (hd : 0 < d)
 category is the image of a finitely generated graded module, and every such module becomes
 isomorphic to `⨁_{n ≥ 0} Γ(X, ℱ(n))` for a coherent `ℱ` by the span of Stacks 0B5R. -/
 public theorem essSurj_coherentQuasiInverseFunctor (hd : 0 < d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
     (coherentQuasiInverseFunctor 𝒮 hd 0).EssSurj where
   mem_essImage P := by
     have := isSerreClass_irrelevantModules.{u, u, u} 𝒮 hd
@@ -255,7 +255,7 @@ include f hdeg hf hgen in
 with the arrow of the proposition is isomorphic to the identity, full because that arrow is
 faithful, and essentially surjective by the span of Stacks 0B5R. -/
 public theorem isEquivalence_coherentQuasiInverseFunctor (hd : 0 < d) (hdvd : ∀ i, deg i ∣ d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
     (coherentQuasiInverseFunctor 𝒮 hd 0).IsEquivalence := by
   have := faithful_coherentIrrelevantQuotientFunctor 𝒮 f deg hdeg hf hgen hd hdvd
   have := Functor.Faithful.of_comp_iso (coherentQuasiInverseFunctorCounit 𝒮 hd 0)
@@ -265,7 +265,7 @@ public theorem isEquivalence_coherentQuasiInverseFunctor (hd : 0 < d) (hdvd : �
 
 /-- **The arrow of Stacks 0BXF is the inverse of the quasi-inverse's equivalence.** -/
 public def coherentIrrelevantQuotientFunctorIsoInv (hd : 0 < d) (hdvd : ∀ i, deg i ∣ d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
     haveI := isEquivalence_coherentQuasiInverseFunctor 𝒮 f deg hdeg hf hgen hd hdvd hdtop
     coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd ≅
       (coherentQuasiInverseFunctor 𝒮 hd 0).asEquivalence.inverse :=
@@ -286,7 +286,7 @@ quotient category by parts (5) and (6): that is what makes the quasi-inverse ess
 surjective, hence an equivalence, and this isomorphism is the counit of that equivalence read
 through the identification of the arrow with its inverse. -/
 public def coherentQuasiInverseUnit (hd : 0 < d) (hdvd : ∀ i, deg i ∣ d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
     𝟭 (IrrelevantQuotient 𝒮 hd) ≅
       coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd ⋙ coherentQuasiInverseFunctor 𝒮 hd 0 :=
   haveI := isEquivalence_coherentQuasiInverseFunctor 𝒮 f deg hdeg hf hgen hd hdvd hdtop
@@ -301,9 +301,9 @@ include f hdeg hf hgen in
 is `ℱ ↦ ⨁_{n ≥ 0} Γ(X, ℱ(n))`. -/
 @[ega "III 2.3.3" "(F), special case"]
 public def coherentIrrelevantQuotientEquivalence (hd : 0 < d) (hdvd : ∀ i, deg i ∣ d)
-    (hdtop : _root_.AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
+    (hdtop : AlgebraicGeometry.Proj.degreeOpen 𝒮 d = ⊤) :
     IrrelevantQuotient 𝒮 hd ≌
-      _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮) :=
+      SheafOfModules.CoherentModules (projRingSheaf 𝒮) :=
   CategoryTheory.Equivalence.mk (coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd)
     (coherentQuasiInverseFunctor 𝒮 hd 0)
     (coherentQuasiInverseUnit 𝒮 f deg hdeg hf hgen hd hdvd hdtop)
@@ -342,7 +342,7 @@ statement for an arbitrary d divisible by those degrees is \
 coherentIrrelevantQuotientEquivalence", ega "II 2.7.7" "Coherent noetherian case"]
 public theorem exists_coherentIrrelevantQuotientEquivalence :
     ∃ (d : ℕ) (hd : 0 < d) (e : IrrelevantQuotient 𝒮 hd ≌
-        _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)),
+        SheafOfModules.CoherentModules (projRingSheaf 𝒮)),
       e.functor = coherentIrrelevantQuotientFunctor.{u, u} 𝒮 hd ∧
         e.inverse = coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 0 ⋙
           toIrrelevantQuotient.{u, u, u} 𝒮 hd := by

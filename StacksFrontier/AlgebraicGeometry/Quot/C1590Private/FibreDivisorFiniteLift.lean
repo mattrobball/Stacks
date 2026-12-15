@@ -38,11 +38,13 @@ rest of `D₁ ×_S U`.
 * [Stacks Project, Tag 02LK](https://stacks.math.columbia.edu/tag/02LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,23 +52,23 @@ open Stacks.Divisors
 
 section
 
-variable {N S : Scheme.{u}} (π : N ⟶ S) [Flat π] [LocallyOfFinitePresentation π]
+variable {N S : AlgebraicGeometry.Scheme.{u}} (π : N ⟶ S) [AlgebraicGeometry.Flat π] [AlgebraicGeometry.LocallyOfFinitePresentation π]
 
 /-- The point of the subscheme of a divisor containing a point of its support. -/
-theorem exists_subschemeι_eq {X : Scheme.{u}} (I : X.IdealSheafData) {x : X}
+theorem exists_subschemeι_eq {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {x : X}
     (hx : x ∈ I.support) : ∃ y : I.subscheme, I.subschemeι y = x := by
   have : x ∈ Set.range I.subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι]; exact hx
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]; exact hx
   exact this
 
 /-- A point of a divisor on an open `O` lying over `w` maps to `f w`. -/
-private theorem subschemeι_comp_apply_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X) (O : X.Opens)
+private theorem subschemeι_comp_apply_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X) (O : X.Opens)
     (hwO : w ∈ O) (D : O.toScheme.IdealSheafData) (w₁ : D.subscheme)
     (hw₁ : D.subschemeι w₁ = ⟨w, hwO⟩) : (D.subschemeι ≫ O.ι ≫ f) w₁ = f w := by
-  simp only [Scheme.Hom.comp_apply, hw₁]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hw₁]
   rfl
 
-omit [Flat π] [LocallyOfFinitePresentation π] in
+omit [AlgebraicGeometry.Flat π] [AlgebraicGeometry.LocallyOfFinitePresentation π] in
 /-- **Isolatedness passes to a containing divisor with the same fibre.** If `D` is an ideal sheaf
 on an open `O` of `N` containing `Z` (that is, `D ≤ Z|_O`) with the same fibre over `π w`, and `w`
 is isolated in `Z ∩ π⁻¹(π w)`, then the point of `D` over `w` is isolated in its fibre. -/
@@ -87,15 +89,15 @@ theorem isIsolatedPoint_asFiber_of_fibre_eq (Z : N.IdealSheafData) (w : N) (O : 
     have hy' : (O.ι ≫ π) (D.subschemeι y) = π w := by
       rw [← hgw, ← hy]; rfl
     have hmem : D.subschemeι y ∈ Set.range F := by
-      rw [hF, Scheme.Hom.range_fiberι]; exact hy'
+      rw [hF, AlgebraicGeometry.Scheme.Hom.range_fiberι]; exact hy'
     obtain ⟨z, hz⟩ := hmem
     have hzD : z ∈ (D.comap F).support := by
-      rw [Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       change F z ∈ (D.support : Set _)
-      rw [hz, ← Scheme.IdealSheafData.range_subschemeι]; exact ⟨y, rfl⟩
-    rw [← hfibeq, Scheme.IdealSheafData.support_comap] at hzD
+      rw [hz, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]; exact ⟨y, rfl⟩
+    rw [← hfibeq, AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hzD
     change F z ∈ ((Z.comap O.ι).support : Set _) at hzD
-    rw [Scheme.IdealSheafData.support_comap, hz] at hzD
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, hz] at hzD
     have hw' := hO₀ _ hyO₀ hzD (by simpa using hy')
     have h1 : D.subschemeι y = D.subschemeι w₁ := by
       rw [hw₁]; exact Subtype.ext hw'
@@ -108,24 +110,24 @@ theorem isIsolatedPoint_asFiber_of_fibre_eq (Z : N.IdealSheafData) (w : N) (O : 
   simp only [Set.mem_singleton_iff, Set.mem_preimage]
   refine ⟨?_, fun hz => ?_⟩
   · rintro rfl
-    rw [Scheme.Hom.fiberι_asFiber]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     simpa [hw₁] using hwO₀
   · apply (g.fiberHomeo (g w₁)).injective
     apply Subtype.ext
-    simp only [Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberι_asFiber]
+    simp only [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     refine key _ ?_ hz
     have := (g.fiberHomeo (g w₁) z).property
-    simpa [Scheme.Hom.fiberHomeo_apply] using this
+    simpa [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply] using this
 
 /-- **A finite neighbourhood over an affine elementary étale neighbourhood.** Restricting the
 neighbourhood of Stacks 02LK to an affine open around its distinguished point keeps it
 elementary and keeps the finite open. -/
-theorem exists_affine_finiteNeighborhoodAt {X : Scheme.{u}} (f : X ⟶ S) (x : X)
+theorem exists_affine_finiteNeighborhoodAt {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (F : Stacks.Flatness.FiniteNeighborhoodAt f x) :
-    ∃ (U : EtaleNeighborhood S (f x)) (_ : U.IsElementary) (_ : IsAffine U.scheme)
-      (V : (pullback f U.toBase).Opens), Stacks.Flatness.IsFiniteNeighborhoodAt f x U V := by
+    ∃ (U : EtaleNeighborhood S (f x)) (_ : U.IsElementary) (_ : AlgebraicGeometry.IsAffine U.scheme)
+      (V : (Limits.pullback f U.toBase).Opens), Stacks.Flatness.IsFiniteNeighborhoodAt f x U V := by
   obtain ⟨U, hU, V, hV⟩ := F
-  obtain ⟨A, hA, hpA, -⟩ : ∃ A : U.scheme.Opens, IsAffineOpen A ∧ U.point ∈ A ∧ A ≤ ⊤ :=
+  obtain ⟨A, hA, hpA, -⟩ : ∃ A : U.scheme.Opens, AlgebraicGeometry.IsAffineOpen A ∧ U.point ∈ A ∧ A ≤ ⊤ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp U.scheme.isBasis_affineOpens
     (show U.point ∈ (⊤ : U.scheme.Opens) from trivial)
   let U' : EtaleNeighborhood U.scheme U.point :=
@@ -137,7 +139,7 @@ theorem exists_affine_finiteNeighborhoodAt {X : Scheme.{u}} (f : X ⟶ S) (x : X
     rw [EtaleNeighborhood.isElementary_iff]
     change IsIso (A.ι.residueFieldMap _)
     infer_instance
-  have : IsAffine U'.scheme := hA
+  have : AlgebraicGeometry.IsAffine U'.scheme := hA
   exact ⟨U.comp U', hU.comp hU', this, _,
     Stacks.Flatness.isFiniteNeighborhoodAt_baseChange f x U V hV U' hU'⟩
 
@@ -154,11 +156,11 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
     (hfib : ∃ O : (π.fiber (π w)).Opens, π.asFiber w ∈ O ∧
       IsEffectiveCartierDivisor ((Z.comap (π.fiberι (π w))).comap O.ι))
     (hisol : ∃ O₀ : N.Opens, w ∈ O₀ ∧ ∀ y ∈ O₀, y ∈ Z.support → π y = π w → y = w) :
-    ∃ (U : EtaleNeighborhood S (π w)) (_ : U.IsElementary) (_ : IsAffine U.scheme)
-      (O' : Scheme.{u}) (a : O' ⟶ N)
-      (b : O' ⟶ U.scheme) (h : a ≫ π = b ≫ U.toBase) (_ : IsOpenImmersion (pullback.lift a b h))
+    ∃ (U : EtaleNeighborhood S (π w)) (_ : U.IsElementary) (_ : AlgebraicGeometry.IsAffine U.scheme)
+      (O' : AlgebraicGeometry.Scheme.{u}) (a : O' ⟶ N)
+      (b : O' ⟶ U.scheme) (h : a ≫ π = b ≫ U.toBase) (_ : AlgebraicGeometry.IsOpenImmersion (pullback.lift a b h))
       (D : O'.IdealSheafData),
-      IsRelativeEffectiveCartierDivisor b D ∧ IsFinite (D.subschemeι ≫ b) ∧
+      IsRelativeEffectiveCartierDivisor b D ∧ AlgebraicGeometry.IsFinite (D.subschemeι ≫ b) ∧
       (Z.comap a).comap (b.fiberι U.point) = D.comap (b.fiberι U.point) ∧
       (∃ d : D.subscheme, b (D.subschemeι d) = U.point ∧ a (D.subschemeι d) = w ∧
         IsIso (a.residueFieldMap (D.subschemeι d))) ∧
@@ -169,20 +171,20 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
     exists_isRelativeEffectiveCartierDivisor_containing π Z w (by simpa using hw) hfib
   have hwD₁ : (⟨w, hwO⟩ : O.toScheme) ∈ D₁.support := by
     have h1 : (⟨w, hwO⟩ : O.toScheme) ∈ (Z.comap O.ι).support := by
-      rw [Scheme.IdealSheafData.support_comap]; exact hw
-    exact Scheme.IdealSheafData.support_antitone hle h1
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; exact hw
+    exact AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hle h1
   obtain ⟨w₁, hw₁⟩ := exists_subschemeι_eq D₁ hwD₁
   set g := D₁.subschemeι ≫ O.ι ≫ π with hg
   have hgw : g w₁ = π w := subschemeι_comp_apply_eq π w O hwO D₁ w₁ hw₁
   have hiso := isIsolatedPoint_asFiber_of_fibre_eq π Z w O hwO D₁ hfibeq hisol w₁ hw₁
-  have : LocallyOfFiniteType g := by rw [hg]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := by rw [hg]; infer_instance
   rw [show π w = g w₁ from hgw.symm]
   obtain ⟨U₀, hel, hUaff, V, hspec⟩ := exists_affine_finiteNeighborhoodAt g w₁
     (Stacks.Flatness.exists_etaleNeighborhood_finiteAt g w₁ hiso).some
   set f := O.ι ≫ π with hf
   -- the base change of `D₁` to `U₀`, and its comparison with `D₁ ×_S U₀`
   set D₁Q := D₁.comap (pullback.fst f U₀.toBase) with hD₁Q
-  let e : D₁Q.subscheme ≅ pullback g U₀.toBase :=
+  let e : D₁Q.subscheme ≅ Limits.pullback g U₀.toBase :=
     D₁.comapIso _ ≪≫ pullbackSymmetry _ _ ≪≫
       pullbackRightPullbackFstIso f U₀.toBase D₁.subschemeι
   have hgf : g = D₁.subschemeι ≫ f := rfl
@@ -191,33 +193,33 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
     rw [show pullback.snd g U₀.toBase = pullback.snd (D₁.subschemeι ≫ f) U₀.toBase from rfl]
     simp only [e, Iso.trans_hom, Category.assoc, pullbackRightPullbackFstIso_hom_snd,
       pullbackSymmetry_hom_comp_snd_assoc, D₁Q]
-    rw [← Category.assoc, Scheme.IdealSheafData.comapIso_hom_fst]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
   have he_fst : e.hom ≫ pullback.fst g U₀.toBase ≫ D₁.subschemeι =
       D₁Q.subschemeι ≫ pullback.fst f U₀.toBase := by
     rw [show pullback.fst g U₀.toBase = pullback.fst (D₁.subschemeι ≫ f) U₀.toBase from rfl]
     simp only [e, Iso.trans_hom, Category.assoc, pullbackRightPullbackFstIso_hom_fst_assoc,
       pullbackSymmetry_hom_comp_fst_assoc, D₁Q]
-    rw [← pullback.condition, ← Category.assoc, Scheme.IdealSheafData.comapIso_hom_fst]
-  have : Flat g := hrel.2
-  have hflatQ : Flat (D₁Q.subschemeι ≫ pullback.snd f U₀.toBase) := by
+    rw [← pullback.condition, ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
+  have : AlgebraicGeometry.Flat g := hrel.2
+  have hflatQ : AlgebraicGeometry.Flat (D₁Q.subschemeι ≫ pullback.snd f U₀.toBase) := by
     rw [← he_snd]; infer_instance
   have hrelQ : IsRelativeEffectiveCartierDivisor (pullback.snd f U₀.toBase) D₁Q :=
     ⟨isPullbackDefined_of_flat _ _ hrel.1, hflatQ⟩
   -- the open `W` of `D₁Q` corresponding to `V`, finite and closed
   set W := e.hom ⁻¹ᵁ V with hW
-  have hWfin : IsFinite (W.ι ≫ D₁Q.subschemeι ≫ pullback.snd f U₀.toBase) := by
-    have hfinV : IsFinite (V.ι ≫ pullback.snd g U₀.toBase) := hspec.1
+  have hWfin : AlgebraicGeometry.IsFinite (W.ι ≫ D₁Q.subschemeι ≫ pullback.snd f U₀.toBase) := by
+    have hfinV : AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd g U₀.toBase) := hspec.1
     have : W.ι ≫ D₁Q.subschemeι ≫ pullback.snd f U₀.toBase =
         (e.hom ∣_ V) ≫ V.ι ≫ pullback.snd g U₀.toBase := by
-      rw [← he_snd, morphismRestrict_ι_assoc]
+      rw [← he_snd, AlgebraicGeometry.morphismRestrict_ι_assoc]
     rw [this]; infer_instance
   -- the open `O'` of `Q` meeting `D₁Q` in `W`
-  let C : Set ↥(pullback f U₀.toBase) := ⇑D₁Q.subschemeι '' (W : Set D₁Q.subscheme)ᶜ
-  let O' : (pullback f U₀.toBase).Opens :=
+  let C : Set ↥(Limits.pullback f U₀.toBase) := ⇑D₁Q.subschemeι '' (W : Set D₁Q.subscheme)ᶜ
+  let O' : (Limits.pullback f U₀.toBase).Opens :=
     ⟨Cᶜ, (D₁Q.subschemeι.isClosedEmbedding.isClosedMap _ W.isOpen.isClosed_compl).isOpen_compl⟩
   have hO'W : D₁Q.subschemeι ⁻¹ᵁ O' = W := by
     ext x
-    simp only [Scheme.Hom.mem_preimage, O', TopologicalSpace.Opens.mem_mk, Set.mem_compl_iff, C,
+    simp only [AlgebraicGeometry.Scheme.Hom.mem_preimage, O', TopologicalSpace.Opens.mem_mk, Set.mem_compl_iff, C,
       Set.mem_image, not_exists, not_and, SetLike.mem_coe]
     exact ⟨fun hx => of_not_not fun hxW => hx x hxW rfl,
       fun hx y hy hyx => hy (D₁Q.subschemeι.isEmbedding.injective hyx ▸ hx)⟩
@@ -229,11 +231,11 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
   set D := D₁Q.comap O'.ι with hD
   -- the subscheme of `D` is the open `D₁Q.subschemeι ⁻¹ᵁ O' = W` of `D₁Q`
   let ε : D.subscheme ≅ (D₁Q.subschemeι ⁻¹ᵁ O').toScheme :=
-    D₁Q.comapIso O'.ι ≪≫ pullbackSymmetry _ _ ≪≫ pullbackRestrictIsoRestrict D₁Q.subschemeι O'
+    D₁Q.comapIso O'.ι ≪≫ pullbackSymmetry _ _ ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict D₁Q.subschemeι O'
   have hε : ε.hom ≫ (D₁Q.subschemeι ⁻¹ᵁ O').ι ≫ D₁Q.subschemeι = D.subschemeι ≫ O'.ι := by
-    simp only [ε, Iso.trans_hom, Category.assoc, pullbackRestrictIsoRestrict_hom_ι_assoc,
+    simp only [ε, Iso.trans_hom, Category.assoc, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι_assoc,
       pullbackSymmetry_hom_comp_fst_assoc, D]
-    rw [← pullback.condition, ← Category.assoc, Scheme.IdealSheafData.comapIso_hom_fst]
+    rw [← pullback.condition, ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
   refine ⟨U₀, hel, hUaff, O'.toScheme, a, b, hab, ?_, D, ?_, ?_, ?_, ?_⟩
   · -- `O' ⟶ N ×_S U₀` is an open immersion
     have : pullback.lift a b hab = O'.ι ≫ pullback.map f U₀.toBase π U₀.toBase O.ι (𝟙 _) (𝟙 _)
@@ -243,7 +245,7 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
       · rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, hb, Category.comp_id]
     rw [this]; infer_instance
   · exact isRelativeEffectiveCartierDivisor_comap_of_flat _ D₁Q O'.ι hrelQ
-  · have hfinW' : IsFinite ((D₁Q.subschemeι ⁻¹ᵁ O').ι ≫ D₁Q.subschemeι ≫
+  · have hfinW' : AlgebraicGeometry.IsFinite ((D₁Q.subschemeι ⁻¹ᵁ O').ι ≫ D₁Q.subschemeι ≫
         pullback.snd f U₀.toBase) := by
       rw [hO'W]; exact hWfin
     have : D.subschemeι ≫ b =
@@ -266,18 +268,18 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
       rw [hφ, ha]; simp only [Category.assoc]
     have h2 : b.fiberι U₀.point ≫ O'.ι ≫ pullback.fst f U₀.toBase = φ ≫ f.fiberι (g w₁) :=
       hφ.symm
-    rw [← Scheme.IdealSheafData.comap_comp, h1, hD, ← Scheme.IdealSheafData.comap_comp, hD₁Q,
-      ← Scheme.IdealSheafData.comap_comp,
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, h1, hD, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hD₁Q,
+      ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
       show (b.fiberι U₀.point ≫ O'.ι) ≫ pullback.fst f U₀.toBase = φ ≫ f.fiberι (g w₁) by
         rw [Category.assoc, h2]]
-    simp only [Scheme.IdealSheafData.comap_comp, hfibeq']
+    simp only [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hfibeq']
   · -- the points over `U₀.point`
     let isoW : (D₁Q.subschemeι ⁻¹ᵁ O').toScheme ≅ W.toScheme :=
-      IsOpenImmersion.isoOfRangeEq (D₁Q.subschemeι ⁻¹ᵁ O').ι W.ι (by rw [hO'W])
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (D₁Q.subschemeι ⁻¹ᵁ O').ι W.ι (by rw [hO'W])
     let θ : D.subscheme ≅ V.toScheme := ε ≪≫ isoW ≪≫ asIso (e.hom ∣_ V)
     have hθV : θ.hom ≫ V.ι = ε.hom ≫ (D₁Q.subschemeι ⁻¹ᵁ O').ι ≫ e.hom := by
-      simp only [θ, Iso.trans_hom, asIso_hom, Category.assoc, morphismRestrict_ι]
-      rw [IsOpenImmersion.isoOfRangeEq_hom_fac_assoc]
+      simp only [θ, Iso.trans_hom, asIso_hom, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
+      rw [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac_assoc]
     have hθb : θ.hom ≫ V.ι ≫ pullback.snd g U₀.toBase = D.subschemeι ≫ b := by
       rw [← Category.assoc, hθV, Category.assoc, Category.assoc, he_snd, hb,
         ← Category.assoc D.subschemeι, ← hε]
@@ -299,30 +301,30 @@ theorem exists_elementary_finite_relativeEffectiveCartier (w : N)
     obtain ⟨hv₀w, hv₀res⟩ := hspec.2.2 v₀' hv₀'
     have hv₀w' : (V.ι ≫ pullback.fst g U₀.toBase) v₀ = w₁ := hv₀w
     have hθinv : θ.hom (θ.inv v₀) = v₀ := by
-      rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
     have hy : b (D.subschemeι (θ.inv v₀)) = U₀.point := by
       have key := congrArg (fun y => y (θ.inv v₀)) hθb
-      simp only [hb, Scheme.Hom.comp_apply, hθinv] at key hv₀ ⊢
+      simp only [hb, AlgebraicGeometry.Scheme.Hom.comp_apply, hθinv] at key hv₀ ⊢
       rw [← key]; exact hv₀
     refine ⟨⟨θ.inv v₀, hy, ?_, ?_⟩, ?_⟩
     · have key := congrArg (fun y => y (θ.inv v₀)) hθa
       have hw2 := congrArg (fun y => (D₁.subschemeι ≫ O.ι) y) hv₀w'
-      simp only [Scheme.Hom.comp_apply, hθinv] at key hw2 ⊢
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hθinv] at key hw2 ⊢
       rw [← key, hw2, hw₁]; rfl
     · have h1 := Stacks.Flatness.pullback_fst_residueFieldMap_isIso_of_elementary f (g w₁) U₀
         hel _ hy
-      rw [ha, Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+      rw [ha, AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
       have h2 : IsIso (O.ι.residueFieldMap
           (pullback.fst f U₀.toBase (O'.ι (D.subschemeι (θ.inv v₀))))) :=
-        inferInstanceAs (IsIso (Scheme.Hom.residueFieldMap O.ι _))
+        inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Hom.residueFieldMap O.ι _))
       have h3 : IsIso (O'.ι.residueFieldMap (D.subschemeι (θ.inv v₀))) :=
-        inferInstanceAs (IsIso (Scheme.Hom.residueFieldMap O'.ι _))
+        inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Hom.residueFieldMap O'.ι _))
       exact IsIso.comp_isIso' (IsIso.comp_isIso' h2 h1) h3
     · intro d d' hd hd'
       have hθ : ∀ d, b (D.subschemeι d) = U₀.point → θ.hom d = v₀ := fun d hd =>
-        huniq _ (by rw [← Scheme.Hom.comp_apply, hθb]; exact hd)
+        huniq _ (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hθb]; exact hd)
       have : ∀ y, θ.inv (θ.hom y) = y := fun y => by
-        rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
       rw [← this d, ← this d', hθ d hd, hθ d' hd']
 
 end
@@ -330,3 +332,4 @@ end
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

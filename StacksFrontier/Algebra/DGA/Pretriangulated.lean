@@ -50,6 +50,7 @@ follows from the unit of the auto-equivalence of the category of triangles given
 * [Stacks Project, Tag 09KA](https://stacks.math.columbia.edu/tag/09KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated
@@ -125,3 +126,4 @@ noncomputable instance instPretriangulatedHomotopyCategory :
 end DifferentialGradedModule
 
 end
+end Stacks

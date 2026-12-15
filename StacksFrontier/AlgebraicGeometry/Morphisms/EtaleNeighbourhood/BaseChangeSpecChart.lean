@@ -71,21 +71,23 @@ appears in it many times. The order of the factors is `Λ ⊗ Γ(Y, V_Y)`, the o
   reduction this is
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T Y : Scheme.{u}} (g : Y ⟶ T) {Λ : CommRingCat.{u}} (b : Spec Λ ⟶ T)
+variable {T Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) {Λ : CommRingCat.{u}} (b : AlgebraicGeometry.Spec Λ ⟶ T)
 
 /-- The chart of `Y ×_T Spec Λ` cut out by an affine open `V_Y` of `Y` is cut out by `V_Y` alone:
 the second factor contributes `⊤`. -/
 theorem preimage_pullback_fst_eq_inf_preimage_pullback_snd {VY : Y.Opens} :
     pullback.fst g b ⁻¹ᵁ VY =
-      pullback.fst g b ⁻¹ᵁ VY ⊓ pullback.snd g b ⁻¹ᵁ (⊤ : (Spec Λ).Opens) := by
+      pullback.fst g b ⁻¹ᵁ VY ⊓ pullback.snd g b ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec Λ).Opens) := by
   simp
 
 /-- **An affine open of `Y` lying over an affine open `W_T` of `T` through which `b` factors pulls
@@ -97,11 +99,11 @@ This is not an instance of `AlgebraicGeometry.IsAffineOpen.preimage`, which woul
 avoiding `W_T`, so the chart `pr₁ ⁻¹ᵁ V_Y` is the fibre product of the affine schemes `V_Y` and
 `Spec Λ` over `W_T`. -/
 theorem isAffineOpen_preimage_pullback_fst_of_preimage_eq_top
-    {WT : T.Opens} (hWT : IsAffineOpen WT) (hbT : (⊤ : (Spec Λ).Opens) ≤ b ⁻¹ᵁ WT)
-    {VY : Y.Opens} (hVY : IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT) :
-    IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
+    {WT : T.Opens} (hWT : AlgebraicGeometry.IsAffineOpen WT) (hbT : (⊤ : (AlgebraicGeometry.Spec Λ).Opens) ≤ b ⁻¹ᵁ WT)
+    {VY : Y.Opens} (hVY : AlgebraicGeometry.IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT) :
+    AlgebraicGeometry.IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
   isAffineOpen_of_isPullback (IsPullback.of_hasPullback g b) hWT hVY
-    (isAffineOpen_top (Spec Λ)) hVYW hbT
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec Λ)) hVYW hbT
     (preimage_pullback_fst_eq_inf_preimage_pullback_snd g b)
 
 /-- **The sections over that chart are `Λ ⊗_{Γ(T, W_T)} Γ(Y, V_Y)`.** The two algebra structures
@@ -113,44 +115,44 @@ In the notation of the proof of Stacks Tag 0CAW this identifies the ring of sect
 of `Y ×_{T, τ} V` at `(y, v)`, for `V = Spec D` and `τ` the morphism a ring map `C → D` and the
 chart `W_T` of `T` determine, with `D ⊗_C B`. -/
 theorem exists_ringEquiv_tensorProduct_sections_pullback_fst_of_preimage_eq_top
-    {WT : T.Opens} (hWT : IsAffineOpen WT) (hbT : (⊤ : (Spec Λ).Opens) ≤ b ⁻¹ᵁ WT)
-    {VY : Y.Opens} (hVY : IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT)
+    {WT : T.Opens} (hWT : AlgebraicGeometry.IsAffineOpen WT) (hbT : (⊤ : (AlgebraicGeometry.Spec Λ).Opens) ≤ b ⁻¹ᵁ WT)
+    {VY : Y.Opens} (hVY : AlgebraicGeometry.IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT)
     [Algebra Γ(T, WT) Λ] [Algebra Γ(T, WT) Γ(Y, VY)]
     (hΛ : ∀ t : Γ(T, WT), algebraMap Γ(T, WT) Λ t =
-      (Scheme.ΓSpecIso Λ).hom.hom ((b.appLE WT ⊤ hbT).hom t))
+      (AlgebraicGeometry.Scheme.ΓSpecIso Λ).hom.hom ((b.appLE WT ⊤ hbT).hom t))
     (hB : ∀ t : Γ(T, WT),
       algebraMap Γ(T, WT) Γ(Y, VY) t = (g.appLE WT VY hVYW).hom t) :
     ∃ χ : Λ ⊗[Γ(T, WT)] Γ(Y, VY) ≃+* Γ(pullback g b, pullback.fst g b ⁻¹ᵁ VY),
       (∀ l : Λ, χ (l ⊗ₜ 1) =
           ((pullback.snd g b).appLE ⊤ (pullback.fst g b ⁻¹ᵁ VY) le_top).hom
-            ((Scheme.ΓSpecIso Λ).inv.hom l)) ∧
+            ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).inv.hom l)) ∧
         (∀ s : Γ(Y, VY), χ (1 ⊗ₜ s) =
           ((pullback.fst g b).appLE VY (pullback.fst g b ⁻¹ᵁ VY) le_rfl).hom s) := by
   have hUY : pullback.fst g b ⁻¹ᵁ VY =
-      pullback.fst g b ⁻¹ᵁ VY ⊓ pullback.snd g b ⁻¹ᵁ (⊤ : (Spec Λ).Opens) :=
+      pullback.fst g b ⁻¹ᵁ VY ⊓ pullback.snd g b ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec Λ).Opens) :=
     preimage_pullback_fst_eq_inf_preimage_pullback_snd g b
   have hD : ∀ t : Γ(T, WT),
-      ((Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv) ((b.appLE WT ⊤ hbT).hom t) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv) ((b.appLE WT ⊤ hbT).hom t) =
         algebraMap Γ(T, WT) Λ ((RingEquiv.refl Γ(T, WT)) t) := fun t => (hΛ t).symm
   have hB' : ∀ t : Γ(T, WT),
       ((RingEquiv.refl Γ(Y, VY))) ((g.appLE WT VY hVYW).hom t) =
         algebraMap Γ(T, WT) Γ(Y, VY) ((RingEquiv.refl Γ(T, WT)) t) := fun t => (hB t).symm
   refine ⟨(sectionsTensorEquiv (IsPullback.of_hasPullback g b) hbT hVYW hUY hWT
-      (isAffineOpen_top (Spec Λ)) hVY (RingEquiv.refl Γ(T, WT))
-      (Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv (RingEquiv.refl Γ(Y, VY)) hD hB').symm,
+      (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec Λ)) hVY (RingEquiv.refl Γ(T, WT))
+      (AlgebraicGeometry.Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv (RingEquiv.refl Γ(Y, VY)) hD hB').symm,
     fun l => ?_, fun s => ?_⟩
-  · have hcoe : ((Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv)
-        ((Scheme.ΓSpecIso Λ).inv.hom l) = l :=
-      congr($((Scheme.ΓSpecIso Λ).inv_hom_id).hom l)
+  · have hcoe : ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).inv.hom l) = l :=
+      congr($((AlgebraicGeometry.Scheme.ΓSpecIso Λ).inv_hom_id).hom l)
     refine (RingEquiv.symm_apply_eq _).mpr (Eq.trans ?_ (sectionsTensorEquiv_appLE_right
-      (IsPullback.of_hasPullback g b) hbT hVYW hUY hWT (isAffineOpen_top (Spec Λ)) hVY
-      (RingEquiv.refl Γ(T, WT)) (Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv
-      (RingEquiv.refl Γ(Y, VY)) hD hB' ((Scheme.ΓSpecIso Λ).inv.hom l)).symm)
+      (IsPullback.of_hasPullback g b) hbT hVYW hUY hWT (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec Λ)) hVY
+      (RingEquiv.refl Γ(T, WT)) (AlgebraicGeometry.Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv
+      (RingEquiv.refl Γ(Y, VY)) hD hB' ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).inv.hom l)).symm)
     rw [hcoe]
     rfl
   · exact (RingEquiv.symm_apply_eq _).mpr (sectionsTensorEquiv_appLE_left
-      (IsPullback.of_hasPullback g b) hbT hVYW hUY hWT (isAffineOpen_top (Spec Λ)) hVY
-      (RingEquiv.refl Γ(T, WT)) (Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv
+      (IsPullback.of_hasPullback g b) hbT hVYW hUY hWT (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec Λ)) hVY
+      (RingEquiv.refl Γ(T, WT)) (AlgebraicGeometry.Scheme.ΓSpecIso Λ).commRingCatIsoToRingEquiv
       (RingEquiv.refl Γ(Y, VY)) hD hB' s).symm
 
 section IsLocalRing
@@ -169,11 +171,11 @@ schemes `V_Y` and `Spec Λ` over `W_T`. This is the case of
 `AlgebraicGeometry.isAffineOpen_preimage_pullback_fst_of_preimage_eq_top` in which the hypothesis
 `b ⁻¹ᵁ W_T = ⊤` is supplied by locality of `Λ`. -/
 theorem isAffineOpen_preimage_pullback_fst_of_closedPoint_mem
-    {WT : T.Opens} (hWT : IsAffineOpen WT) (ht : b (closedPoint Λ) ∈ WT)
-    {VY : Y.Opens} (hVY : IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT) :
-    IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
+    {WT : T.Opens} (hWT : AlgebraicGeometry.IsAffineOpen WT) (ht : b (closedPoint Λ) ∈ WT)
+    {VY : Y.Opens} (hVY : AlgebraicGeometry.IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT) :
+    AlgebraicGeometry.IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
   isAffineOpen_preimage_pullback_fst_of_preimage_eq_top g b hWT
-    (Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge hVY hVYW
+    (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge hVY hVYW
 
 /-- **The sections over that chart are `Λ ⊗_{Γ(T, W_T)} Γ(Y, V_Y)`.** The two algebra structures
 over `Γ(T, W_T)` are required to be the restriction maps on sections of `b` and of `g`, and the
@@ -186,25 +188,26 @@ the case of
 `AlgebraicGeometry.exists_ringEquiv_tensorProduct_sections_pullback_fst_of_preimage_eq_top` in
 which the hypothesis `b ⁻¹ᵁ W_T = ⊤` is supplied by locality of `Λ`. -/
 theorem exists_ringEquiv_tensorProduct_sections_pullback_fst
-    {WT : T.Opens} (hWT : IsAffineOpen WT) (ht : b (closedPoint Λ) ∈ WT)
-    {VY : Y.Opens} (hVY : IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT)
+    {WT : T.Opens} (hWT : AlgebraicGeometry.IsAffineOpen WT) (ht : b (closedPoint Λ) ∈ WT)
+    {VY : Y.Opens} (hVY : AlgebraicGeometry.IsAffineOpen VY) (hVYW : VY ≤ g ⁻¹ᵁ WT)
     [Algebra Γ(T, WT) Λ] [Algebra Γ(T, WT) Γ(Y, VY)]
     (hΛ : ∀ t : Γ(T, WT), algebraMap Γ(T, WT) Λ t =
-      (Scheme.ΓSpecIso Λ).hom.hom
-        ((b.appLE WT ⊤ (Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge).hom t))
+      (AlgebraicGeometry.Scheme.ΓSpecIso Λ).hom.hom
+        ((b.appLE WT ⊤ (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge).hom t))
     (hB : ∀ t : Γ(T, WT),
       algebraMap Γ(T, WT) Γ(Y, VY) t = (g.appLE WT VY hVYW).hom t) :
     ∃ χ : Λ ⊗[Γ(T, WT)] Γ(Y, VY) ≃+* Γ(pullback g b, pullback.fst g b ⁻¹ᵁ VY),
       (∀ l : Λ, χ (l ⊗ₜ 1) =
           ((pullback.snd g b).appLE ⊤ (pullback.fst g b ⁻¹ᵁ VY) le_top).hom
-            ((Scheme.ΓSpecIso Λ).inv.hom l)) ∧
+            ((AlgebraicGeometry.Scheme.ΓSpecIso Λ).inv.hom l)) ∧
         (∀ s : Γ(Y, VY), χ (1 ⊗ₜ s) =
           ((pullback.fst g b).appLE VY (pullback.fst g b ⁻¹ᵁ VY) le_rfl).hom s) :=
   exists_ringEquiv_tensorProduct_sections_pullback_fst_of_preimage_eq_top g b hWT
-    (Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge hVY hVYW hΛ hB
+    (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem b ht).ge hVY hVYW hΛ hB
 
 end IsLocalRing
 
 end AlgebraicGeometry
 
 end
+end Stacks

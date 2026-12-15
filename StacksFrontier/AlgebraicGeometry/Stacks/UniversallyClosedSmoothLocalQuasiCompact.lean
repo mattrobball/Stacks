@@ -83,15 +83,17 @@ changes. (3) implies (1) factors through (2) implies (1).
 * [Stacks Project, Tag 0H2A](https://stacks.math.columbia.edu/tag/0H2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The horizontal comparison square of the diagram of Stacks 0H29 is 2-cartesian -/
 
@@ -106,7 +108,7 @@ whose first leg is the *composite* `Stack.schemeStackMap a ≫ Stack.schemeStack
 `Stack.schemeStackMap k`. Reindexing the cospan along `AlgebraicGeometry.Stack.schemeStackMap_comp`
 changes neither the apex nor the two projections. -/
 noncomputable def factorOuterSquare :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (schemeStackMap.{u, w} B S hS a ≫ schemeStackMap.{u, w} B S hS b) f :=
   (baseChangeSquare B S hS f k).reindexFst
     (eqToIso ((schemeStackMap_comp B S hS a b).trans
@@ -117,8 +119,8 @@ noncomputable def factorOuterSquare :
 The two squares are definitionally equal: pasting `Stack.schemeStackMap a` onto the reindexed
 base change is `AlgebraicGeometry.Stack.factorSquare` on the nose. -/
 noncomputable def factorOuterPreHom :
-    Bicategory.TwoCommSq.PreHom
-      (Bicategory.pasteOuterSq (schemeStackMap.{u, w} B S hS a)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (CategoryTheory.Bicategory.pasteOuterSq (schemeStackMap.{u, w} B S hS a)
         (factorOuterSquare B S hS f k a b hab)) (baseChangeSquare B S hS f b) :=
   factorPreHom B S hS f k a b hab
 
@@ -126,9 +128,9 @@ noncomputable def factorOuterPreHom :
 1-morphism `𝒳 ×_Y V ⟶ 𝒳 ×_Y Z'` and the projection `𝒳 ×_Y V ⟶ V`, read as a square over the
 cospan `(V ⟶ Z', 𝒳 ×_Y Z' ⟶ Z')`. -/
 noncomputable def factorInnerSquare :
-    Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS a)
+    CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS a)
       (baseChangeSquare B S hS f b).fst :=
-  Bicategory.pasteInnerSq (baseChangeSquare B S hS f b)
+  CategoryTheory.Bicategory.pasteInnerSq (baseChangeSquare B S hS f b)
     (factorOuterPreHom B S hS f k a b hab)
 
 /-- The first leg of the horizontal comparison square is the projection `𝒳 ×_Y V ⟶ V`. -/
@@ -143,11 +145,11 @@ theorem factorInnerSquare_snd :
 change `𝒳 ×_Y V` is a 2-fibre product of the composed cospan and `𝒳 ×_Y Z'` is one of the inner
 cospan, so cancelling the inner square exhibits `𝒳 ×_Y V` as `(𝒳 ×_Y Z') ×_{Z'} V`. -/
 noncomputable def isTwoFibreProduct_factorInnerSquare :
-    Bicategory.IsTwoFibreProduct (factorInnerSquare B S hS f k a b hab) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (factorInnerSquare B S hS f k a b hab) :=
   isTwoFibreProduct_pasteInnerSqAlgebraicStacks B S hS (baseChangeSquare B S hS f b)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
       (schemeStackMap.{u, w} B S hS b) f)
-    (Bicategory.isTwoFibreProduct_reindexFst _
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (schemeStackMap.{u, w} B S hS k) f))
     (factorOuterPreHom B S hS f k a b hab)
@@ -176,17 +178,18 @@ theorem image_preimage_factorMap_eq
         (AlgebraicStacks.pointsMap B S hS (baseChangeSquare B S hS f b).fst '' T) :=
   AlgebraicStacks.image_preimage_eq_preimage_image_of_isTwoFibreProduct B S hS
     (factorInnerSquare B S hS f k a b hab).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_factorInnerSquare B S hS f k a b hab)) T
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_factorInnerSquare B S hS f k a b hab)) T
 
 end Factor
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clause (2) of Stacks 0H2A at bases reached by a morphism of the site -/
 
@@ -201,8 +204,8 @@ is all the proof of (2) implies (1) consumes, because Stacks 0H29 hands back a b
 morphism of the site of finite presentation. -/
 abbrev IsClosedOnSiteFinitePresentationBases {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     {Y : BigFppfOver B S hS} (f : 𝒲 ⟶ Stack.schemeStack.{u, w} B S hS Y) : Prop :=
-  ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-    ∀ π : Z ⟶ Y, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π) →
+  ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    ∀ π : Z ⟶ Y, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map π) →
       IsClosed B S hS (Stack.baseChangeSquare B S hS f π).fst
 
 /-! ### Stacks 0H2A, (2) implies (1) at a target represented by an affine scheme -/
@@ -224,11 +227,11 @@ to `|𝒲 ×_Y V|` over a point of `T`, because the horizontal comparison square
 Stacks 0H29 is 2-cartesian (`AlgebraicGeometry.Stack.isTwoFibreProduct_factorInnerSquare`, read
 through **Stacks 04XH**), and its image in `|𝒲 ×_Y Z'|` then lands in `T'`. -/
 theorem isClosed_baseChange_of_isClosedOnSiteFinitePresentationBases
-    {Y : BigFppfOver B S hS} (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    {Y : BigFppfOver B S hS} (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒲 ⟶ Stack.schemeStack.{u, w} B S hS Y)
     (hf : Stack.IsQuasiCompactMorphism.{u, w} B S hS f)
     (h : IsClosedOnSiteFinitePresentationBases B S hS f)
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (π : Z ⟶ Y) :
     IsClosed B S hS (Stack.baseChangeSquare B S hS f π).fst := by
   have h𝒲 : Stack.IsQuasiCompactStack.{u, w} B S hS 𝒲.val 𝒲.property :=
@@ -316,7 +319,7 @@ of the site underlying it (`AlgebraicGeometry.Stack.schemeStackMapIso`), and clo
 change only depends on the 2-isomorphism class of the base, so
 `isClosed_baseChange_of_isClosedOnSiteFinitePresentationBases` applies. -/
 theorem universallyClosed_of_isClosedOnSiteFinitePresentationBases_of_isAffine
-    {Y : BigFppfOver B S hS} (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    {Y : BigFppfOver B S hS} (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒲 ⟶ Stack.schemeStack.{u, w} B S hS Y)
     (hf : Stack.IsQuasiCompactMorphism.{u, w} B S hS f)
     (h : IsClosedOnSiteFinitePresentationBases B S hS f) :
@@ -389,7 +392,7 @@ presentation. -/
 theorem universallyClosed_of_isQuasiCompactMorphism_of_isClosed_affine_lfp
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : Stack.IsQuasiCompactMorphism.{u, w} B S hS f)
-    (h : ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴, IsLocallyOfFinitePresentation B S hS g →
         IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst) :
     UniversallyClosed B S hS f := by
@@ -455,7 +458,7 @@ theorem universallyClosed_tfae_of_isQuasiCompactMorphism
     (hf : Stack.IsQuasiCompactMorphism.{u, w} B S hS f) :
     List.TFAE
       [UniversallyClosed B S hS f,
-        ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴, IsLocallyOfFinitePresentation B S hS g →
             IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst,
         ∃ (V : BigFppfOver B S hS) (a : Stack.schemeStack.{u, w} B S hS V ⟶ 𝒴),
@@ -475,3 +478,4 @@ theorem universallyClosed_tfae_of_isQuasiCompactMorphism
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

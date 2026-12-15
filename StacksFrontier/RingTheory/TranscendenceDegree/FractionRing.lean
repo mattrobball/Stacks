@@ -60,11 +60,13 @@ that this file sits below the dimension formula it serves.
 * [Stacks Project, Tag 02IJ](https://stacks.math.columbia.edu/tag/02IJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Transcendence degree is unchanged by passing to fraction fields: if `K` is a fraction field
 of the domain `A`, `L` is a fraction field of the domain `B`, and `B` is an `A`-algebra whose
@@ -107,3 +109,4 @@ theorem trdeg_residueField_eq_trdeg_quotient {A B : Type u} [CommRing A] [CommRi
 end Algebra
 
 end
+end Stacks

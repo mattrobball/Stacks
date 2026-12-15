@@ -52,7 +52,8 @@ rings of sections over compatible affine opens preserve nonzerodivisors.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -125,7 +126,7 @@ every generic point of an irreducible component to a generic point of an irreduc
 then pullbacks of meromorphic functions along it are defined. -/
 @[stacks 02OU "reduced_source"]
 theorem pullbacksMeromorphicSections_of_reduced {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsReduced X] (hf : Set.MapsTo f (genericPoints X) (genericPoints Y)) :
+    [AlgebraicGeometry.IsReduced X] (hf : Set.MapsTo f (genericPoints X) (genericPoints Y)) :
     PullbacksMeromorphicSections f.toLRSHom :=
   pullbacksMeromorphicSections_of_mapsTo_genericPoints f (by
     simpa only [AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints] using hf)
@@ -135,7 +136,7 @@ integral and its generic point maps to a generic point of an irreducible compone
 then pullbacks of meromorphic functions are defined. -/
 @[stacks 02OU "integral_source"]
 lemma pullbacksMeromorphicSections_of_isIntegral
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
     (h : f (genericPoint X) ∈ genericPoints Y) :
     PullbacksMeromorphicSections f.toLRSHom := pullbacksMeromorphicSections_of_reduced f
   (by simpa only [genericPoints_eq_singleton, Set.mapsTo_singleton] using h)
@@ -144,7 +145,7 @@ lemma pullbacksMeromorphicSections_of_isIntegral
 dominant morphism between integral schemes. -/
 @[stacks 02OU "dominant_integral", ega "IV 21.4.5" "(iii), X,X' integral"]
 lemma pullbacksMeromorphicSections_of_isDominant
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] :
     PullbacksMeromorphicSections f.toLRSHom := by
   have h := (genericPoint_spec X).image f.continuous
   rw [Set.image_univ, f.denseRange.closure_range] at h
@@ -205,3 +206,4 @@ theorem pullbacksMeromorphicSections_of_flat
 
 
 end AlgebraicGeometry
+end Stacks

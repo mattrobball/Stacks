@@ -110,8 +110,8 @@ theorem IsElementaryChain.isProper_source {k : Type u} [Field k] [IsAlgClosed k]
 /-- **A scheme receiving an injection of sections from a reduced scheme is reduced.** A scheme is
 reduced when its ring of sections over every open is, and `Γ(X, U)` injects into
 `Γ(X', f⁻¹U)`, which is reduced; a subring of a reduced ring has no nonzero nilpotents. -/
-theorem isReduced_of_injective_app {X' X : Scheme.{u}} (f : X' ⟶ X) [IsReduced X']
-    (hinj : ∀ W : X.Opens, Function.Injective (f.app W).hom) : IsReduced X :=
+theorem isReduced_of_injective_app {X' X : Scheme.{u}} (f : X' ⟶ X) [AlgebraicGeometry.IsReduced X']
+    (hinj : ∀ W : X.Opens, Function.Injective (f.app W).hom) : AlgebraicGeometry.IsReduced X :=
   ⟨fun U => isReduced_of_injective (f.app U).hom (hinj U)⟩
 
 /-- **The target of a morphism with `𝒪_X ⊂ f_*𝒪_{X'}` is reduced when the source is.** The
@@ -119,8 +119,8 @@ monomorphism `𝒪_X ⟶ f_*𝒪_{X'}` in the sheaves of commutative rings on `X
 sections over every open by
 `Stacks.GlueSquishFactor.injective_app_of_mono_hom_pushforwardAlgebra`, which needs nothing of
 `f`. -/
-theorem isReduced_of_mono_hom_pushforwardAlgebra {X' X : Scheme.{u}} (f : X' ⟶ X) [IsReduced X']
-    (hmono : Mono (Stacks.AffineAlgebraEquivalence.pushforwardAlgebra f).hom) : IsReduced X :=
+theorem isReduced_of_mono_hom_pushforwardAlgebra {X' X : Scheme.{u}} (f : X' ⟶ X) [AlgebraicGeometry.IsReduced X']
+    (hmono : Mono (Stacks.AffineAlgebraEquivalence.pushforwardAlgebra f).hom) : AlgebraicGeometry.IsReduced X :=
   isReduced_of_injective_app f (injective_app_of_mono_hom_pushforwardAlgebra f hmono)
 
 /-- **The target of an almost isomorphism is reduced when the source is.** This is the clause
@@ -130,8 +130,8 @@ produced by the splitting lemmas satisfy `IsAlmostIso`, so applied to the compos
 `X^ν ⟶ X_i` this gives the reducedness of `X_i` that case (3) of the induction of
 [Stacks, Tag 0C20] asks of the source of each step. -/
 theorem IsAlmostIso.isReduced_target {k : Type u} [Field k] [IsAlgClosed k]
-    {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsAlmostIso f) [IsReduced Y'.left] :
-    IsReduced Y.left :=
+    {Y' Y : Over (Spec (.of k))} {f : Y' ⟶ Y} (hf : IsAlmostIso f) [AlgebraicGeometry.IsReduced Y'.left] :
+    AlgebraicGeometry.IsReduced Y.left :=
   isReduced_of_mono_hom_pushforwardAlgebra f.left hf.2
 
 end Stacks.GlueSquishFactor

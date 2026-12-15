@@ -33,13 +33,15 @@ once its input [Stacks, Tag 0F0W] is unconditional.
 * [Stacks Project, Tag 0F0V](https://stacks.math.columbia.edu/tag/0F0V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 0F10, part (2).** If the field `K` has finite cohomological dimension
 `cd(K) = cd(Spec K) < ∞`, then every scheme `X` of finite type over `K` has finite cohomological
@@ -62,3 +64,4 @@ theorem etaleCohomologicalDimension_lt_top_of_finiteType (K : Type u) [Field K]
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -180,7 +180,7 @@ theorem normalConeToDeformation_appLE_chartIncl_one (c : Chart (coborderIdeal DY
         ((normalConeToBase DY.subschemeι ≫ DY.subschemeι.liftCoborder) ⁻¹ᵁ c.W.val) hle).hom
         (chartIncl (coborderIdeal DY.subschemeι) 1 c.W.val y) =
       coneIncl DY.subschemeι 1 (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val)
-        (Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
           (reesPiece (coborderIdeal DY.subschemeι) ((1 : ℕ) : ℤ)) c.W.val
           (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val) le_rfl y) := by
   refine (normalConeToDeformation_appLE_chartIncl DY.subschemeι c.W 1 y hle).trans ?_
@@ -209,7 +209,7 @@ theorem comap_divisorStrict_eq_ker :
   have hmemA : ∀ (c : Chart (coborderIdeal DY.subschemeι))
       (y : ((extReesGradedAlgebra (coborderIdeal DY.subschemeι)).piece 1).val.obj (op c.W.val)),
       coneIncl DY.subschemeι 1 (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val)
-        (Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
           (reesPiece (coborderIdeal DY.subschemeι) ((1 : ℕ) : ℤ)) c.W.val
           (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val) le_rfl y) ∈ A.ideal (c.coneAffine DY) := by
     intro c y
@@ -241,7 +241,7 @@ theorem comap_divisorStrict_eq_ker :
       Set.image_singleton, normalConeToDeformation_appLE_chartIncl_one]
     have h0 := normalConeZeroSection_app_coneIncl DY
       ⟨DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val, c.W.property.preimage _⟩
-      (Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection DY.subschemeι.liftCoborder
         (reesPiece (coborderIdeal DY.subschemeι) ((1 : ℕ) : ℤ)) c.W.val
         (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val) le_rfl
         (extReesOfMem (coborderIdeal DY.subschemeι) c.W 1 c.g
@@ -257,7 +257,7 @@ theorem comap_divisorStrict_eq_ker :
       (isBasis_chart_preimage DY) fun c x => by
         have hsurj : Function.Surjective (DY.subschemeι.liftCoborder.appLE c.W.val
             (DY.subschemeι.liftCoborder ⁻¹ᵁ c.W.val) le_rfl).hom := by
-          rw [Scheme.Hom.appLE_preimage_self]
+          rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
           exact DY.subschemeι.liftCoborder.app_surjective c.W.val c.W.property
         have : (reesPiece (coborderIdeal DY.subschemeι) ((1 : ℕ) : ℤ)).IsQuasicoherent :=
           reesPiece_isQuasicoherent _ _

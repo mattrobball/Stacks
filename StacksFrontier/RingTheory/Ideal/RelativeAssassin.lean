@@ -1093,7 +1093,7 @@ for some prime `𝔭'` of `R`, `B` the set of primes associated to `N ⊗_R M` f
 `B = B_fin`; (4) if `N` is flat over `R` then `A = A_fin = A'_fin` and `B = B_fin`; (5) if `R`
 is Noetherian and `N` is flat over `R` then all six sets are equal. -/
 @[stacks 05GB]
-public theorem _root_.Module.relativeAssassin_comparison_annihilator (R : Type u) (S : Type v)
+public theorem _root_.Stacks.Module.relativeAssassin_comparison_annihilator (R : Type u) (S : Type v)
     [CommRing R] [CommRing S] [Algebra R S] (N : Type w) [AddCommGroup N] [Module S N]
     [Module R N] [IsScalarTower R S N] {A A' Afin A'fin B Bfin : Set (PrimeSpectrum S)}
     (hA : A = {q | ∃ m : N ⊗[R] (PrimeSpectrum.comap (algebraMap R S) q).asIdeal.ResidueField,
@@ -1213,7 +1213,7 @@ Noetherian then `A = A_fin` and `B = B_fin`; (4) if `N` is flat over `R` then
 six sets are equal. This radical-annihilator variant agrees with
 `Module.relativeAssassin_comparison_annihilator` when `S` is Noetherian
 (`Submodule.isAssociatedPrime_iff`). -/
-public theorem relativeAssassin_comparison (R : Type u) (S : Type v) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Module.relativeAssassin_comparison (R : Type u) (S : Type v) [CommRing R] [CommRing S]
     [Algebra R S] (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     {A A' Afin A'fin B Bfin : Set (PrimeSpectrum S)}
     (hA : A = {q | q.asIdeal ∈

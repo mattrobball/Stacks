@@ -131,13 +131,15 @@ what that lemma reduces a statement about the category to.
 * [Stacks Project, Tag 0FS4](https://stacks.math.columbia.edu/tag/0FS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w z s
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open CochainComplex.HomComplex
 
@@ -154,7 +156,7 @@ variable {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.rin
 degree `n` gives over an object `U` of the site. -/
 noncomputable def HomogeneousMap.localHom (f : HomogeneousMap A K L n) (U : X.C) :
     LocalHom K L n U where
-  app i j hij V := homSections (f.val.v i j hij) (Opposite.op V.left)
+  app i j hij V := Root.SheafOfModules.homSections (f.val.v i j hij) (Opposite.op V.left)
   map_smul _ _ _ _ r x := homSections_smul _ _ r x
   naturality _ _ _ _ _ _ _ := homSections_naturality _ _ _
   isLinear i j hij p V x b := eq_of_heq (f.property i j p hij (Opposite.op V.left) x b)
@@ -164,7 +166,7 @@ component of the map on sections over `V.left`. -/
 @[simp]
 theorem HomogeneousMap.localHom_app (f : HomogeneousMap A K L n) (U : X.C) (i j : ℤ)
     (hij : i + n = j) (V : Over U) (x : (K.complex.X i).val.obj (Opposite.op V.left)) :
-    (f.localHom U).app i j hij V x = homSections (f.val.v i j hij) (Opposite.op V.left) x := rfl
+    (f.localHom U).app i j hij V x = Root.SheafOfModules.homSections (f.val.v i j hij) (Opposite.op V.left) x := rfl
 
 /-- Restricting the local homomorphism of a homogeneous map along `U' ⟶ U` gives its local
 homomorphism over `U'`. -/
@@ -225,7 +227,7 @@ over the identity of `U`. -/
 @[simp]
 theorem LocalHomFamily.component_apply (F : LocalHomFamily K L n) (i j : ℤ) (hij : i + n = j)
     (U : X.Cᵒᵖ) (x : (K.complex.X i).val.obj U) :
-    homSections (F.component i j hij) U x =
+    Root.SheafOfModules.homSections (F.component i j hij) U x =
       (F.hom U.unop).app i j hij (Over.mk (𝟙 U.unop)) x := rfl
 
 /-- The homogeneous right-linear map of degree `n` assembled from a compatible family of
@@ -345,11 +347,11 @@ theorem homogeneousEquiv_sectionsEquiv_app (hT : IsTensorProduct M N T) (hH : Is
     (x : (M.complex.X p).val.obj (Opposite.op U)) (j k : ℤ) (hjk : j + q = k) (W : Over U)
     (y : (N.toRightModule.complex.X j).val.obj (Opposite.op W.left)) :
     (hH.isInternalHom.sectionsEquiv q U
-        (homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p q hpq) (Opposite.op U) x)).app
+        (Root.SheafOfModules.homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p q hpq) (Opposite.op U) x)).app
           j k hjk W y =
-      homSections (φ.val.v (p + j) k (by omega)) (Opposite.op W.left)
+      Root.SheafOfModules.homSections (φ.val.v (p + j) k (by omega)) (Opposite.op W.left)
         (hT.tmul p j (Opposite.op W.left) ((M.complex.X p).val.map W.hom.op x) y) := by
-  have hval : homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p q hpq) (Opposite.op U) x =
+  have hval : Root.SheafOfModules.homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p q hpq) (Opposite.op U) x =
       (ofBalancedDg hH (hT.universal L n U (φ.localHom U))).app p q hpq (Over.mk (𝟙 U)) x := rfl
   rw [hval]
   exact (ofBalancedDg_sectionsEquiv_app hH (hT.universal L n U (φ.localHom U)) p q hpq
@@ -364,15 +366,15 @@ section Delta
 private theorem homSections_zsmul
     {S S' : SheafOfModules.{s} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (r : ℤ) (f : S ⟶ S')
     (U : X.Cᵒᵖ) (x : S.val.obj U) :
-    homSections (r • f) U x = r • homSections f U x :=
+    Root.SheafOfModules.homSections (r • f) U x = r • Root.SheafOfModules.homSections f U x :=
   sheaf_hom_app_zsmul r f U x
 
 private theorem homSections_v_castHom
     {P Q : CochainComplex (SheafOfModules.{s} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     {m : ℤ} (γ : Cochain P Q m)
     {i i' j : ℤ} (h : i = i') (hij : i' + m = j) (U : X.Cᵒᵖ) (x : (P.X i).val.obj U) :
-    homSections (γ.v i' j hij) U (castHom P.X h U x) =
-      homSections (γ.v i j (by omega)) U x := by
+    Root.SheafOfModules.homSections (γ.v i' j hij) U (castHom P.X h U x) =
+      Root.SheafOfModules.homSections (γ.v i j (by omega)) U x := by
   subst h; rfl
 
 /-- The value on local sections of the commutator differential of the hom-complex, computed
@@ -382,10 +384,10 @@ private theorem homSections_delta_v
     {m : ℤ} (γ : Cochain P Q m)
     (p q q₁ q₂ : ℤ) (hpq : p + (m + 1) = q) (hq₁ : q₁ = q - 1) (hq₂ : p + 1 = q₂)
     (U : X.Cᵒᵖ) (x : (P.X p).val.obj U) :
-    homSections ((δ m (m + 1) γ).v p q hpq) U x =
-      (Q.d q₁ q).val.app U (homSections (γ.v p q₁ (by omega)) U x) +
+    Root.SheafOfModules.homSections ((δ m (m + 1) γ).v p q hpq) U x =
+      (Q.d q₁ q).val.app U (Root.SheafOfModules.homSections (γ.v p q₁ (by omega)) U x) +
         ((m + 1).negOnePow : ℤ) •
-          homSections (γ.v q₂ q (by omega)) U ((P.d p q₂).val.app U x) := by
+          Root.SheafOfModules.homSections (γ.v q₂ q (by omega)) U ((P.d p q₂).val.app U x) := by
   rw [δ_v m (m + 1) rfl γ p q hpq q₁ q₂ hq₁ hq₂, homSections_add, Units.smul_def,
     homSections_zsmul, homSections_comp, homSections_comp]
   rfl
@@ -395,8 +397,8 @@ private theorem homSections_ofHom_comp_v
     {P Q R : CochainComplex (SheafOfModules.{s} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (e : P ⟶ Q) {m : ℤ} (γ : Cochain Q R m) (i j : ℤ) (hij : i + m = j) (V : X.Cᵒᵖ)
     (z : (P.X i).val.obj V) :
-    homSections (((Cochain.ofHom e).comp γ (zero_add m)).v i j hij) V z =
-      homSections (γ.v i j hij) V ((e.f i).val.app V z) := by
+    Root.SheafOfModules.homSections (((Cochain.ofHom e).comp γ (zero_add m)).v i j hij) V z =
+      Root.SheafOfModules.homSections (γ.v i j hij) V ((e.f i).val.app V z) := by
   rw [Cochain.zero_cochain_comp_v, Cochain.ofHom_v, homSections_comp]
   rfl
 
@@ -405,8 +407,8 @@ private theorem homSections_comp_ofHom_v
     {P Q R : CochainComplex (SheafOfModules.{s} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     {m : ℤ} (γ : Cochain P Q m) (e : Q ⟶ R) (i j : ℤ) (hij : i + m = j) (V : X.Cᵒᵖ)
     (z : (P.X i).val.obj V) :
-    homSections ((γ.comp (Cochain.ofHom e) (add_zero m)).v i j hij) V z =
-      (e.f j).val.app V (homSections (γ.v i j hij) V z) := by
+    Root.SheafOfModules.homSections ((γ.comp (Cochain.ofHom e) (add_zero m)).v i j hij) V z =
+      (e.f j).val.app V (Root.SheafOfModules.homSections (γ.v i j hij) V z) := by
   rw [Cochain.comp_zero_cochain_v, Cochain.ofHom_v, homSections_comp]
   rfl
 
@@ -450,10 +452,10 @@ theorem homogeneousEquiv_delta (hT : IsTensorProduct M N T) (hH : IsSheafHom N L
     hH.isInternalHom.sectionsEquiv_add (p + n + 1) U _ _ j k hjk W y,
     hH.isInternalHom.sectionsEquiv_zsmul (p + n + 1) U _ _ j k hjk W y,
     hH.isInternalHom.sectionsEquiv_d (p + n) (p + n + 1) U
-      (homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p (p + n) rfl) (Opposite.op U) x)
+      (Root.SheafOfModules.homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p (p + n) rfl) (Opposite.op U) x)
       j k hjk W y,
     localDiffApp_eq (hH.isInternalHom.sectionsEquiv (p + n) U
-        (homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p (p + n) rfl)
+        (Root.SheafOfModules.homSections ((tensorHomHomogeneousEquiv hT hH n φ).val.v p (p + n) rfl)
           (Opposite.op U) x)).toLocalGradedHom
       (p + n + 1) j k (p + j + n) (j + 1) hjk (by omega) (by omega) W y]
   rw [homogeneousEquiv_sectionsEquiv_app hT hH n φ p (p + n) rfl U x j (p + j + n) (by omega) W y,
@@ -629,3 +631,4 @@ end FirstIdentity
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

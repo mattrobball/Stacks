@@ -26,23 +26,25 @@ of the formal component at a stage in the proof of Stacks 0GI5.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D} {k₀ : I}
   (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
-  [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+  [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   (I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤))
 
 omit hpt in
@@ -127,3 +129,4 @@ theorem exists_common_stage {k k₁ k₂ : Over k₀} (f₁ : k₁ ⟶ k) (f₂ 
 end AlgebraicGeometry.Artin.LimitStages
 
 end
+end Stacks

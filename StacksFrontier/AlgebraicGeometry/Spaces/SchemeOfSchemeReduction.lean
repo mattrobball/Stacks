@@ -28,17 +28,19 @@ scheme, which is Limits of Spaces, Lemma 07VU. Being a scheme is
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -68,7 +70,7 @@ theorem isRepresentable_of_isClosedImmersion_of_bijective
   refine isRepresentable_of_surjective_pointsMap_schematicLocus B S hS hG fun y => ?_
   obtain ⟨x, hx⟩ := hbij.2 y
   obtain ⟨V, α, hVaff, hαopen, v, hv⟩ : ∃ (V : BigFppfOver B S hS) (α : yoneda.obj V ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
         x ∈ Set.range (pointsMap B S hS (yoneda.obj V) α) := by
     obtain ⟨p, rfl⟩ := Quot.exists_rep x
     obtain ⟨i, q, hq⟩ := exists_affineChart_pointsMap_eq B S hS (Functor.reprX F)
@@ -97,17 +99,17 @@ theorem isRepresentable_of_isClosedImmersion_of_bijective
   have hyW : y ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
     rw [hWpts]
     exact ⟨x, ⟨v, hv⟩, hx⟩
-  have hQalg : IsAlgebraicSpace B S hS (pullback f W.ι) :=
+  have hQalg : IsAlgebraicSpace B S hS (Limits.pullback f W.ι) :=
     isAlgebraicSpace_pullback B S hS f W.ι hF hW.1 hG
   have hsq := IsPullback.of_hasPullback f W.ι
   have hfstopen : IsOpenImmersion B S hS (pullback.fst f W.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq.flip hW.2
   have _ : Mono (pullback.fst f W.ι) := mono_of_presheaf_isOpenImmersion hfstopen
-  have hfstpts : Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) =
+  have hfstpts : Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) =
       Set.range (pointsMap B S hS (yoneda.obj V) α) := by
     refine subset_antisymm ?_ ?_
     · rintro z ⟨w, rfl⟩
-      have hmem : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+      have hmem : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
           (pullback.fst f W.ι) w) ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
         rw [pointsMap_apply_comm B S hS pullback.condition w]
         exact ⟨_, rfl⟩
@@ -130,7 +132,7 @@ theorem isRepresentable_of_isClosedImmersion_of_bijective
       (le_of_range_pointsMap_ι_subset B S hS
         (isOpenSubspace_range_of_isAlgebraicSpace B S hS hQalg _ hfstopen) ?_)
     all_goals rw [hP, hA, hfstpts]
-  have hQaff : IsAffineSpace B S hS (pullback f W.ι) := by
+  have hQaff : IsAffineSpace B S hS (Limits.pullback f W.ι) := by
     refine ⟨V, hVaff, ⟨?_⟩⟩
     refine rangeIsoOfMono B S hS (pullback.fst f W.ι) ≪≫ ?_
     rw [hrange]
@@ -155,12 +157,13 @@ theorem isRepresentable_of_isClosedImmersion_of_bijective
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.IsAlgebraicSpace
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 049D, Stacks 07VU.** Let `S` be a scheme and let `X` be an algebraic space over
 `S`. If `X_red` is a scheme, then `X` is a scheme.
@@ -181,3 +184,4 @@ theorem isRepresentable_of_isRepresentable_reduction {X : (BigFppfOver B S hS)�
 end AlgebraicGeometry.IsAlgebraicSpace
 
 end
+end Stacks

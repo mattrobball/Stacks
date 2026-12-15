@@ -57,7 +57,7 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
 `f, g, t : B ⟶ A`. -/
 def HasCubeRelation : Prop :=
   ∀ (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
     (B : Over (Spec (.of k))) (f g t : B ⟶ A), cubeClass L hL f g t = 0
 
 variable {A}
@@ -65,7 +65,7 @@ variable {A}
 /-- The cube relation as an equation between the classes of the two sides. -/
 theorem pullbackPicardClass_cubeRelation_of_hasCubeRelation (hcr : HasCubeRelation A)
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
     {B : Over (Spec (.of k))} (a b c : B ⟶ A) :
     pullbackPicardClass (a * b * c).left L hL + pullbackPicardClass a.left L hL +
           pullbackPicardClass b.left L hL + pullbackPicardClass c.left L hL =
@@ -87,7 +87,7 @@ theorem hasCubeRelation_of_hasTheoremOfTheCube [AlgebraicGeometry.IsAbelianVarie
 
 variable (A)
 variable (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 /-- **The cube relation at `a = b = [1]`, `c = [m]`**, from `HasCubeRelation A`. -/
 theorem zpowIdPicardClass_rec_of_hasCubeRelation (hcr : HasCubeRelation A) (m : ℤ) :
@@ -117,7 +117,7 @@ theorem zpowIdPicardClass_eq_of_rec
       zpowIdPicardClass A L hL 2 + zpowIdPicardClass A L hL (m + 1) +
         zpowIdPicardClass A L hL (m + 1)) (n : ℤ) :
     zpowIdPicardClass A L hL n =
-      triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL := by
   have htwo : zpowIdPicardClass A L hL 2 = zpowIdPicardClass A L hL 1 +
       zpowIdPicardClass A L hL 1 + zpowIdPicardClass A L hL 1 +
@@ -128,21 +128,21 @@ theorem zpowIdPicardClass_eq_of_rec
     exact h.symm
   have hstep : ∀ n : ℤ,
       zpowIdPicardClass A L hL (n + 1) + zpowIdPicardClass A L hL (n - 1) =
-        picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+        picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
           pullbackPicardClass (ι : A ⟶ A).left L hL +
           zpowIdPicardClass A L hL n + zpowIdPicardClass A L hL n := by
     intro n
     have h := hrec (n - 1)
     rw [show (n - 1 + 2 : ℤ) = n + 1 from by ring, show (n - 1 + 1 : ℤ) = n from by ring,
       htwo, zpowIdPicardClass_one, zpowIdPicardClass_neg_one] at h
-    refine add_right_cancel (b := picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL) ?_
+    refine add_right_cancel (b := picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL) ?_
     rw [show zpowIdPicardClass A L hL (n + 1) + zpowIdPicardClass A L hL (n - 1) +
-          (picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-            picardClass A.left.presheaf A.left.ringCatIsSheaf L hL) =
+          (picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+            picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL) =
         zpowIdPicardClass A L hL (n + 1) +
-          picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-          picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+          picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+          picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
           zpowIdPicardClass A L hL (n - 1) from by abel, h]
     abel
   have key : ∀ m : ℤ, zpowIdPicardClass A L hL m = zpowIdPicardFormula A L hL m ∧
@@ -174,7 +174,7 @@ sibling of `Stacks.Groupoids.zpowIdPicardClass_eq` under `HasCubeRelation A` in 
 `HasTheoremOfTheCube A`. -/
 theorem zpowIdPicardClass_eq_of_hasCubeRelation (hcr : HasCubeRelation A) (n : ℤ) :
     zpowIdPicardClass A L hL n =
-      triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL :=
   zpowIdPicardClass_eq_of_rec A L hL (zpowIdPicardClass_rec_of_hasCubeRelation A L hL hcr) n
 

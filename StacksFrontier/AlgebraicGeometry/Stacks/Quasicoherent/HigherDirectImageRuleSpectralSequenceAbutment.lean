@@ -84,9 +84,10 @@ strictly weaker than "the first page does", and it is the weaker form that is as
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe u t
 
@@ -134,16 +135,16 @@ noncomputable abbrev HasCechSpectralSequenceWithPageInRule (M : StackEtaleModule
   ∀ {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴), IsQuasiCompactMorphism B S hS f →
     AlgebraicStacks.IsQuasiSeparated B S hS f →
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (etaleTopology B) (etaleTopology_le_topology B)),
-      M (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      M (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val →
         ∃ E : CohomologicalSpectralSequence
           (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒴.val.val.p
@@ -152,9 +153,9 @@ noncomputable abbrev HasCechSpectralSequenceWithPageInRule (M : StackEtaleModule
               toObjectProperty.{u, t} B S hS M 𝒴 ((E.page r hr).X pq)) ∧
             CategoryTheory.SpectralSequence.AbutsTo E (fun n : ℤ => if n < 0 then 0 else
               (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-                (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
                 (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-                (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
                 (etaleTopology_le_topology B) n.toNat).obj F)
 
 end StackEtaleModuleRule
@@ -180,7 +181,7 @@ theorem preservesHigherDirectImages_of_hasCechSpectralSequenceWithPageInRule
   intro 𝒳 𝒴 f hqc hqs i F hF
   let := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
-  let : (StackEtaleModuleRule.toObjectProperty.{u, t} B S hS M 𝒴).IsWeakSerreClass := hserre 𝒴
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass (StackEtaleModuleRule.toObjectProperty.{u, t} B S hS M 𝒴)) := hserre 𝒴
   obtain ⟨E, ⟨r, hr, hpage⟩, habuts⟩ := hss f hqc hqs F hF
   have key := habuts.prop_of_prop_page
     (StackEtaleModuleRule.toObjectProperty.{u, t} B S hS M 𝒴) hr hpage (i : ℤ)
@@ -192,3 +193,4 @@ theorem preservesHigherDirectImages_of_hasCechSpectralSequenceWithPageInRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

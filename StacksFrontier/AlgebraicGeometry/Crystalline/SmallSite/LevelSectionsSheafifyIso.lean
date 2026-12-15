@@ -117,6 +117,7 @@ untouched here; it is
 * [Stacks Project, Tag 07JK](https://stacks.math.columbia.edu/tag/07JK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -126,7 +127,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -256,3 +257,4 @@ end Affine
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

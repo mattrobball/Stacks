@@ -119,7 +119,7 @@ the defining ideal of its zero scheme lies in the kernel of `f`.** -/
 theorem pullbackGlobalSections_eq_zero_iff_le_ker {X W : Scheme.{u}} (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (σ : Γ(L, ⊤)) (f : W ⟶ X) :
-    pullbackGlobalSections f L σ = 0 ↔ zeroScheme X L σ ≤ f.ker :=
+    AlgebraicGeometry.pullbackGlobalSections f L σ = 0 ↔ zeroScheme X L σ ≤ f.ker :=
   (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X L σ f).trans
     (le_ker_iff_factorsThrough (zeroScheme X L σ) f).symm
 
@@ -127,8 +127,8 @@ theorem pullbackGlobalSections_eq_zero_iff_le_ker {X W : Scheme.{u}} (L : X.Modu
 module.** -/
 theorem pullbackGlobalSections_iso_eq_zero_iff {X W : Scheme.{u}} (f : W ⟶ X)
     {M N : X.Modules} (e : M ≅ N) (σ : Γ(M, ⊤)) :
-    pullbackGlobalSections f N (PresheafOfModules.Hom.app e.hom.val (op ⊤) σ) = 0 ↔
-      pullbackGlobalSections f M σ = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections f N (PresheafOfModules.Hom.app e.hom.val (op ⊤) σ) = 0 ↔
+      AlgebraicGeometry.pullbackGlobalSections f M σ = 0 := by
   have : IsIso e.hom := e.isIso_hom
   refine (Eq.congr_left
     (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality
@@ -139,16 +139,16 @@ theorem pullbackGlobalSections_iso_eq_zero_iff {X W : Scheme.{u}} (f : W ⟶ X)
 section.** -/
 theorem pullbackGlobalSections_comp_eq_zero_iff {W X Z : Scheme.{u}} (f : W ⟶ X) (g : X ⟶ Z)
     (L : Z.Modules) (σ : Γ(L, ⊤)) :
-    pullbackGlobalSections (f ≫ g) L σ = 0 ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
-        (pullbackGlobalSections g L σ) = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections (f ≫ g) L σ = 0 ↔
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections g L σ) = 0 := by
   rw [← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp f g L σ]
   exact hom_app_eq_zero_iff_of_isIso ((Scheme.Modules.pullbackComp f g).hom.app L) ⊤ _
 
 /-- A section killed by `g` is killed by any composite ending in `g`. -/
 theorem pullbackGlobalSections_comp_eq_zero {W X Z : Scheme.{u}} (f : W ⟶ X) (g : X ⟶ Z)
-    (L : Z.Modules) (σ : Γ(L, ⊤)) (h : pullbackGlobalSections g L σ = 0) :
-    pullbackGlobalSections (f ≫ g) L σ = 0 :=
+    (L : Z.Modules) (σ : Γ(L, ⊤)) (h : AlgebraicGeometry.pullbackGlobalSections g L σ = 0) :
+    AlgebraicGeometry.pullbackGlobalSections (f ≫ g) L σ = 0 :=
   (pullbackGlobalSections_comp_eq_zero_iff f g L σ).mpr (by rw [h]; exact map_zero _)
 
 /-! ### The contraction of an iterated pullback as an isomorphism -/

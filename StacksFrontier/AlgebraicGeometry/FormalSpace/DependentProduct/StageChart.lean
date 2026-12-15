@@ -35,20 +35,22 @@ cites Stacks 05ZH).
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The hypothesis on `ι`: its base change along every affine point is a thickening of objects
 of the site. -/
 abbrev IsAffineThickeningOver {I X : FppfSheaf B S hS} (ι : I ⟶ X) : Prop :=
-  ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+  ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     ∀ t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T ⟶ X,
     ∃ (T₀ : BigFppfOver B S hS) (k : T₀ ⟶ T)
       (i₀ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T₀ ⟶ I),
@@ -65,8 +67,8 @@ abbrev IsEtaleChartBounded {I : FppfSheaf B S hS} {U : BigFppfOver B S hS}
       (r₀ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj L₀ ⟶
         (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U),
       IsPullback ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map q₀) r₀ x c ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q₀) ∧
-      ((BigFppfOver.toScheme B S hS).obj L₀).size ≤ g₀ ((BigFppfOver.toScheme B S hS).obj T₀).size
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q₀) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj L₀)) ≤ g₀ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀))
 
 /-- **The base change of the dependent product of an étale chart along a point whose base change
 to the thickening is given.** Let `ι : I ⟶ X`, `c : h_U ⟶ I`, let `t : h_T ⟶ X` be a point with
@@ -83,12 +85,12 @@ theorem exists_isPullback_liftAlongBase_of_isThickening {I X : FppfSheaf B S hS}
     (r₀ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj L₀ ⟶
       (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U)
     (hpb' : IsPullback ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map q₀) r₀ i₀ c)
-    (hq₀ : Etale ((BigFppfOver.toScheme B S hS).map q₀)) :
+    (hq₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q₀)) :
     ∃ (L : BigFppfOver B S hS) (q : L ⟶ T) (c₀ : L₀ ⟶ L)
       (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj L ⟶ liftAlong B S hS ι c),
       IsPullback r ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map q)
         (liftAlongBase B S hS ι c) t ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback c₀ q₀ q k := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback c₀ q₀ q k := by
   obtain ⟨L, q, c₀, hq, hsq, -, φ, hφ⟩ := exists_iso_liftAlong_of_isThickening k hk q₀ hq₀
   have hbc := isPullback_liftAlongBaseChange r₀ (isSectionwisePullback_of_isPullback B S hS hpb)
     (isSectionwisePullback_of_isPullback B S hS hpb') hpb.w hpb'.w.symm
@@ -126,8 +128,8 @@ theorem etaleAffinePullbackBounded_liftAlongBase {I X : FppfSheaf B S hS} (ι : 
   have hth := isThickening_map_of_isPullback hsq hk
   have := hth.1
   have := hk.1
-  have : Etale (F.map q) := hq
-  have hT₀ : (F.obj T₀).size ≤ (F.obj T).size := Scheme.size_le_of_mono_quasiCompact (F.map k)
+  have : AlgebraicGeometry.Etale (F.map q) := hq
+  have hT₀ : (AlgebraicGeometry.Scheme.size (F.obj T₀)) ≤ (AlgebraicGeometry.Scheme.size (F.obj T)) := Scheme.size_le_of_mono_quasiCompact (F.map k)
   refine (Scheme.size_le_of_etale_of_isClosedImmersion (F.map q) (F.map c₀) hth.2).trans ?_
   exact max_le_max (hL₀.trans (hg₀ hT₀)) le_rfl
 
@@ -147,7 +149,7 @@ monomorphism, is the dependent product along the first factor.** -/
 theorem isPullback_liftAlong_comp_mono {I M X : FppfSheaf B S hS} (β : I ⟶ M) (σ : M ⟶ X)
     [Mono σ] {W : FppfSheaf B S hS} (c : W ⟶ I) :
     IsPullback (liftAlongBaseChange (𝟙 W) (isSectionwisePullback_of_isPullback B S hS
-        ((IsPullback.of_id_snd (f := β)).comp_mono σ))
+        ((CategoryTheory.IsPullback.comp_mono (IsPullback.of_id_snd (f := β)) σ)))
         (by rw [Category.id_comp, Category.comp_id]))
       (liftAlongBase B S hS β c) (liftAlongBase B S hS (β ≫ σ) c) σ := by
   refine isPullback_liftAlongBaseChange (𝟙 _) _
@@ -188,7 +190,7 @@ theorem isAffineThickeningOver_of_isPullback {E₀ E₁ : FppfSheaf B S hS} {A�
       ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (pullback.snd t' k)) (t ≫ p₁)
       ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map k) := by
     rw [← ht']; exact (IsPullback.of_hasPullback t' k).map _
-  refine ⟨pullback t' k, pullback.fst t' k,
+  refine ⟨Limits.pullback t' k, pullback.fst t' k,
     hsq.lift ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (pullback.fst t' k) ≫ t)
       ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (pullback.snd t' k))
       (by rw [Category.assoc]; exact hP.w), ?_, ?_⟩
@@ -201,7 +203,7 @@ theorem isAffineThickeningOver_of_isPullback {E₀ E₁ : FppfSheaf B S hS} {A�
 affine point. -/
 theorem isAffineThickeningOver_of_relative {I X : FppfSheaf B S hS} (ι : I ⟶ X)
     (h : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
         (BigFppfOver.topology B S hS).uliftYoneda.{u + 1} ι) :
     IsAffineThickeningOver ι := by
@@ -231,3 +233,4 @@ theorem nonempty_iso_liftAlong_id {I W : FppfSheaf B S hS} (c : W ⟶ I) :
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

@@ -54,31 +54,33 @@ scheme normalized, so the base case is the only place the hypothesis is needed.
 * [Stacks Project, Tag 035S](https://stacks.math.columbia.edu/tag/035S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Nagata scheme is locally Noetherian. -/
-private theorem isLocallyNoetherian_of_isNagataScheme {X : Scheme.{u}} (h : IsNagataScheme X) :
-    IsLocallyNoetherian X :=
+private theorem isLocallyNoetherian_of_isNagataScheme {X : AlgebraicGeometry.Scheme.{u}} (h : IsNagataScheme X) :
+    AlgebraicGeometry.IsLocallyNoetherian X :=
   ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme X).mp h).1
 
 /-- The normalization of the blowup of a Nagata, locally Noetherian scheme `X` in a
 quasi-coherent ideal is normal and Nagata, and is proper over `X`. -/
-private theorem isNormal_isNagataScheme_and_isProper_normalization_blowUp {X : Scheme.{u}}
-    (I : X.IdealSheafData) (hNagata : IsNagataScheme X) [IsLocallyNoetherian X]
+private theorem isNormal_isNagataScheme_and_isProper_normalization_blowUp {X : AlgebraicGeometry.Scheme.{u}}
+    (I : X.IdealSheafData) (hNagata : IsNagataScheme X) [AlgebraicGeometry.IsLocallyNoetherian X]
     (hfin : ∀ U : (blowUp I).Opens, IsCompact (U : Set (blowUp I)) →
       (irreducibleComponents U).Finite) :
     IsNormal (Scheme.normalizationScheme (blowUp I) hfin) ∧
       IsNagataScheme (Scheme.normalizationScheme (blowUp I) hfin) ∧
-      IsProper (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I) := by
+      AlgebraicGeometry.IsProper (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I) := by
   have hNagataBlowUp : IsNagataScheme (blowUp I) :=
     isNagataScheme_of_locallyOfFiniteType (blowUpToBase I) hNagata
-  have hfinite : IsFinite (Scheme.normalization (blowUp I) hfin) :=
+  have hfinite : AlgebraicGeometry.IsFinite (Scheme.normalization (blowUp I) hfin) :=
     Scheme.isFinite_normalization hNagataBlowUp hfin
   exact ⟨Scheme.isNormal_normalizationScheme (blowUp I) hfin,
     isNagataScheme_of_locallyOfFiniteType (Scheme.normalization (blowUp I) hfin) hNagataBlowUp,
@@ -87,22 +89,22 @@ private theorem isNormal_isNagataScheme_and_isProper_normalization_blowUp {X : S
 /-- **Stacks Project, Tag 0BFT.** The normalized blowup of a Nagata scheme `X` at a closed point
 is a normal, Nagata scheme, and its structure morphism is proper over `X`. -/
 @[stacks 0BFT]
-public theorem isNormal_isNagataScheme_and_isProper_normalizedBlowUp {X : Scheme.{u}}
+public theorem isNormal_isNagataScheme_and_isProper_normalizedBlowUp {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) (hNagata : IsNagataScheme X) :
     IsNormal (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) ∧
       IsNagataScheme (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) ∧
-      IsProper (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
+      AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
   exact isNormal_isNagataScheme_and_isProper_normalization_blowUp
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) hNagata
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) hNagata
     (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hX)
 
 /-- A finite sequence of normalized blowups at closed points over a base `S`:
 `Xₙ → ⋯ → X₁ → S`. The indexed morphism is the composite down to `S`. -/
-public inductive NormalizedBlowUpSeq (S : Scheme.{u}) : (X : Scheme.{u}) → (X ⟶ S) → Prop where
+public inductive NormalizedBlowUpSeq (S : AlgebraicGeometry.Scheme.{u}) : (X : AlgebraicGeometry.Scheme.{u}) → (X ⟶ S) → Prop where
   | refl : NormalizedBlowUpSeq S S (CategoryTheory.CategoryStruct.id S)
-  | blowUp {X : Scheme.{u}} {f : X ⟶ S} (prev : NormalizedBlowUpSeq S X f)
+  | blowUp {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (prev : NormalizedBlowUpSeq S X f)
       (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
       (x : X) (hx : IsClosed ({x} : Set X)) :
       NormalizedBlowUpSeq S (Stacks.Blowup.normalizedBlowUpScheme X hX x hx)
@@ -110,10 +112,10 @@ public inductive NormalizedBlowUpSeq (S : Scheme.{u}) : (X : Scheme.{u}) → (X 
 
 /-- Over a normal, Nagata, locally Noetherian base, every scheme in a sequence of normalized
 blowups is again normal, Nagata and locally Noetherian, and is proper over the base. -/
-public theorem NormalizedBlowUpSeq.properties {S X : Scheme.{u}} {f : X ⟶ S}
+public theorem NormalizedBlowUpSeq.properties {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hseq : NormalizedBlowUpSeq S X f)
-    (hS : IsNagataScheme S) [IsLocallyNoetherian S] [IsNormal S] :
-    IsNagataScheme X ∧ IsLocallyNoetherian X ∧ IsNormal X ∧ IsProper f := by
+    (hS : IsNagataScheme S) [AlgebraicGeometry.IsLocallyNoetherian S] [IsNormal S] :
+    IsNagataScheme X ∧ AlgebraicGeometry.IsLocallyNoetherian X ∧ IsNormal X ∧ AlgebraicGeometry.IsProper f := by
   induction hseq with
   | refl => exact ⟨hS, inferInstance, inferInstance, inferInstance⟩
   | blowUp prev hX x hx ih =>
@@ -125,3 +127,4 @@ public theorem NormalizedBlowUpSeq.properties {S X : Scheme.{u}} {f : X ⟶ S}
 end AlgebraicGeometry
 
 end
+end Stacks

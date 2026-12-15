@@ -23,11 +23,13 @@ the local ring `R[[x_1, …, x_n]]`, hence in its Jacobson radical, and the quot
 they generate is `R`, through the constant coefficient.
 -/
 
+namespace Stacks
 open IsLocalRing
 
 @[expose] public section
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- **The dimension of a power series ring.** Over a Noetherian local ring `R`, adjoining `n`
 formal variables raises the Krull dimension by exactly `n`. -/
@@ -37,27 +39,27 @@ public theorem ringKrullDim_fin_eq_add (R : Type*) [CommRing R] [IsLocalRing R]
     ringKrullDim (MvPowerSeries (Fin n) R) = ringKrullDim R + n := by
   classical
   refine le_antisymm ?_ (ringKrullDim_add_le_mvPowerSeries R n)
-  let s : Finset (MvPowerSeries (Fin n) R) := Finset.univ.image X
+  let s : Finset (MvPowerSeries (Fin n) R) := Finset.univ.image MvPowerSeries.X
   have hs : (s : Set (MvPowerSeries (Fin n) R)) ⊆ Ring.jacobson (MvPowerSeries (Fin n) R) := by
     intro x hx
     simp only [s, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx
     obtain ⟨i, rfl⟩ := hx
     rw [SetLike.mem_coe, IsLocalRing.ringJacobson_eq_maximalIdeal, IsLocalRing.mem_maximalIdeal,
-      mem_nonunits_iff, isUnit_iff_constantCoeff]
+      mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff]
     simp
   have hspan : Ideal.span (s : Set (MvPowerSeries (Fin n) R)) =
-      RingHom.ker (constantCoeff : MvPowerSeries (Fin n) R →+* R) := by
+      RingHom.ker (MvPowerSeries.constantCoeff : MvPowerSeries (Fin n) R →+* R) := by
     rw [← span_X_eq_ker_constantCoeff]
     simp [s]
-  have hsurj : Function.Surjective (constantCoeff : MvPowerSeries (Fin n) R →+* R) :=
-    fun a => ⟨C a, by simp⟩
+  have hsurj : Function.Surjective (MvPowerSeries.constantCoeff : MvPowerSeries (Fin n) R →+* R) :=
+    fun a => ⟨MvPowerSeries.C a, by simp⟩
   have hquot : ringKrullDim (MvPowerSeries (Fin n) R ⧸
       Ideal.span (s : Set (MvPowerSeries (Fin n) R))) =
       ringKrullDim R := by
     rw [hspan]
     exact ringKrullDim_eq_of_ringEquiv (RingHom.quotientKerEquivOfSurjective hsurj)
   have hcard : s.card ≤ n := by
-    simpa using (Finset.card_image_le (s := (Finset.univ : Finset (Fin n))) (f := X))
+    simpa using (Finset.card_image_le (s := (Finset.univ : Finset (Fin n))) (f := MvPowerSeries.X))
   calc ringKrullDim (MvPowerSeries (Fin n) R)
       ≤ ringKrullDim (MvPowerSeries (Fin n) R ⧸
           Ideal.span (s : Set (MvPowerSeries (Fin n) R))) + s.card :=
@@ -68,3 +70,4 @@ public theorem ringKrullDim_fin_eq_add (R : Type*) [CommRing R] [IsLocalRing R]
 end MvPowerSeries
 
 end
+end Stacks

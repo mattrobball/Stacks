@@ -437,7 +437,7 @@ and (4), but \"with equality for at least one `𝔪`\" pins it, and `exists_cong
 source's reading. Global dimension is the supremum of the projective dimensions of all `R`-modules,
 Mathlib having no name for it; \"regular\" is `IsRegularRing` (Definition 00OD) and dimensions are
 `ringKrullDim`. See the module docstring."]
-public theorem isRegularRing_tfae {R : Type u} [CommRing R] [IsNoetherianRing R] (n : ℕ) :
+public theorem _root_.Stacks.isRegularRing_tfae {R : Type u} [CommRing R] [IsNoetherianRing R] (n : ℕ) :
     List.TFAE
       [(⨆ M : ModuleCat.{u} R, projectiveDimension M) = (n : WithBot ℕ∞),
        IsRegularRing R ∧ ringKrullDim R = (n : WithBot ℕ∞),
@@ -622,7 +622,7 @@ ring for all primes `𝔭`\", spelled with Mathlib's `IsRegularRing` (Definition
 dimension is the supremum of the projective dimensions of all `R`-modules, Mathlib having no name
 for it, and \"finite\" is `≠ ⊤`. See the module docstring.", ega "0 17.3.1"
   "fin. coh. dim ⇔ regular"]
-public theorem IsLocalRing.isRegularRing_tfae {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.isRegularRing_tfae {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] :
     List.TFAE
       [IsRegularLocalRing R,

@@ -30,7 +30,7 @@ the stalk into `H⁰_c` of `Stacks.EtaleCohomology.closedPartStalkCompactSupport
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -73,7 +73,7 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] (κ : Type u) [Field κ] [Fintype κ] (kba
 
 /-- `M ↦ H⁰_c(Spec κ̄, M)` on sheaves of `ℤ_ℓ`-modules on `Spec κ`. -/
 abbrev specFieldCohomology : EtaleModules.{u, 0} ℤ_[ℓ] (Spec (.of κ)) ⥤ ModuleCat.{u + 1} ℤ_[ℓ] :=
-  compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _)) kbar 0
+  compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0
 
 /-- `i_* i⁻¹ = 𝟭` for the identity `i` of `Spec κ`. -/
 def specFieldClosedPartIso :
@@ -94,10 +94,10 @@ theorem exists_specFieldStalk_closedPart :
       (∀ G, Function.Injective (s.app G).hom) ∧
       ∀ G, (s.app G).hom ∘ₗ (frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) (Spec (.of κ))
           (residuePoint κ) G).hom =
-        (((compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _))
+        (((compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _))
           kbar p n hcard 0).app ((etaleModuleClosedPart ℤ_[ℓ] (𝟙 (Spec (.of κ)))).obj G)).hom ^
             dy) ∘ₗ (s.app G).hom :=
-  closedPartStalkCompactSupportInput (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _)) kbar
+  closedPartStalkCompactSupportInput (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar
     p n hcard (𝟙 (Spec (.of κ))) (residuePoint κ) ⟨residuePoint κ, rfl⟩ ℤ_[ℓ]
 
 /-- **The stalk of a sheaf on `Spec κ` at its geometric point embeds into `H⁰_c(Spec κ̄, -)`**,
@@ -130,7 +130,7 @@ theorem frobeniusStalk_comp_eq_of_pow (dy : ℕ)
     (G : EtaleModules.{u, 0} ℤ_[ℓ] (Spec (.of κ)))
     (hfr : (s.app G).hom ∘ₗ (frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) (Spec (.of κ))
           (residuePoint κ) G).hom =
-        (((compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _))
+        (((compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _))
           kbar p n hcard 0).app ((etaleModuleClosedPart ℤ_[ℓ] (𝟙 (Spec (.of κ)))).obj G)).hom ^
             dy) ∘ₗ (s.app G).hom) :
     frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) (Spec (.of κ)) (residuePoint κ) G ≫
@@ -138,7 +138,7 @@ theorem frobeniusStalk_comp_eq_of_pow (dy : ℕ)
           (specFieldCohomology ℓ κ kbar)).app G =
       (s ≫ Functor.whiskerRight (specFieldClosedPartIso ℓ κ).hom
           (specFieldCohomology ℓ κ kbar)).app G ≫
-        (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _))
+        (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _))
           kbar p n hcard 0).app G := by
   have hone : dy = 1 := by
     rw [natCard_residueField_residuePoint, hcard] at hdy
@@ -148,11 +148,11 @@ theorem frobeniusStalk_comp_eq_of_pow (dy : ℕ)
   rw [pow_one] at hfr
   have hsq : frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) (Spec (.of κ)) (residuePoint κ) G ≫ s.app G =
       s.app G ≫ (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ)))
-        (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0).app
+        (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0).app
           ((etaleModuleClosedPart ℤ_[ℓ] (𝟙 (Spec (.of κ)))).obj G) :=
     ModuleCat.hom_ext hfr
   exact comm_comp_of_comm hsq ((compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ)))
-    (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0).naturality
+    (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0).naturality
       ((specFieldClosedPartIso ℓ κ).hom.app G)).symm
 
 /-- **The embedding carries the geometric Frobenius to the Frobenius of `κ`.** -/
@@ -161,7 +161,7 @@ theorem frobeniusStalk_comp_specFieldStalkEmbedding_app
     frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) (Spec (.of κ)) (residuePoint κ) G ≫
         (specFieldStalkEmbedding ℓ κ kbar p n hcard).app G =
       (specFieldStalkEmbedding ℓ κ kbar p n hcard).app G ≫
-        (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (CompactificationOf.ofProper (𝟙 _))
+        (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _))
           kbar p n hcard 0).app G :=
   frobeniusStalk_comp_eq_of_pow ℓ κ kbar p n hcard _
     (exists_specFieldStalk_closedPart ℓ κ kbar p n hcard).choose_spec.choose_spec.choose _ G
@@ -174,7 +174,7 @@ end SpecField
 
 section Embedding
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {W : B.Scheme} (w : W.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {W : B.Scheme} (w : W.obj)
   [Fintype (W.obj.residueField w)] (kbar : Type u) [Field kbar]
   [Algebra (W.obj.residueField w) kbar] [IsAlgClosure (W.obj.residueField w) kbar] (p n : ℕ)
   [Fact p.Prime] [CharP (W.obj.residueField w) p] (hcard : Fintype.card
@@ -205,7 +205,7 @@ abbrev residuePointRational :
 /-- The morphism from the geometric point over the rational point `Spec κ(x₀) ⟶ W` to the geometric
 point at its image. -/
 def residuePointGeometricHom :
-    GeometricPoint.Hom (rationalGeometricPoint (AlgebraicClosure
+    AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint (AlgebraicClosure
         ((Spec (.of (W.obj.residueField w))).residueField (residuePoint (W.obj.residueField w))))
         (residuePointRational B w ≫ B.inclusion.map (residueFieldPointHom B w)))
       (geometricPointAt W.obj (residuePointImage B w)) :=
@@ -223,9 +223,9 @@ the sheaf: the stalk of the inverse image at the point of `Spec κ(w)`, then
 def residuePointStalkEmbedding :
     (Scheme.pointSmallEtale (geometricPointAt W.obj (residuePointImage B w)).hom).sheafFiber
         (A := ModuleCat.{u + 1} ℤ_[ℓ]) ⟶ residuePointCohomology B ℓ w kbar :=
-  (GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} ℤ_[ℓ])
-      (@asIso _ _ _ _ (smallEtalePointHom W.obj (residuePointGeometricHom B w))
-        (smallEtalePointHom_isIso _ _))).hom ≫
+  (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} ℤ_[ℓ])
+      (@asIso _ _ _ _ (AlgebraicGeometry.smallEtalePointHom W.obj (residuePointGeometricHom B w))
+        (AlgebraicGeometry.smallEtalePointHom_isIso _ _))).hom ≫
     (rationalPointStalkPullbackIso ℤ_[ℓ] (B.inclusion.map (residueFieldPointHom B w))
       (AlgebraicClosure ((Spec (.of (W.obj.residueField w))).residueField
         (residuePoint (W.obj.residueField w))))
@@ -255,7 +255,7 @@ theorem frobeniusStalk_comp_residuePointStalkEmbedding_app (M : EtaleModules.{u,
   have hcard₀ : Fintype.card κ₀ = p ^ n := by
     rw [← Nat.card_eq_fintype_card, natCard_residueField_residuePoint, hcard]
   have : CharP κ₀ p := charP_of_injective_ringHom
-    (fieldToResidue (𝟙 (Spec (.of (W.obj.residueField w)))) (residuePoint _)).hom.injective p
+    (AlgebraicGeometry.fieldToResidue (𝟙 (Spec (.of (W.obj.residueField w)))) (residuePoint _)).hom.injective p
   have : CharP (AlgebraicClosure κ₀) p :=
     charP_of_injective_algebraMap (algebraMap κ₀ (AlgebraicClosure κ₀)).injective p
   have hres : Nat.card (W.obj.residueField (residuePointImage B w)) = Fintype.card κ₀ := by

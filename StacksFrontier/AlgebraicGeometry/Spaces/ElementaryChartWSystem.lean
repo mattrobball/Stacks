@@ -56,20 +56,20 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteTypeApproximation
 
-attribute [local instance] indexPreorder indexNonempty indexDirected
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexPreorder Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexNonempty Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexDirected
 
 variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ Scheme.{u}} {S : Scheme.{u}} {U : S.Opens}
-  {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D} (Q : FiniteTypeApproximation D S U p)
+  {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D} (Q : Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation D S U p)
 
 /-- The limit cone to the ambient stages commutes with the transition morphisms. -/
 @[reassoc]
-theorem ambientCone_comp_map {j k : Q.indexTypeᵒᵈ} (f : j ⟶ k) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.ambientCone_comp_map {j k : Q.indexTypeᵒᵈ} (f : j ⟶ k) :
     Q.ambientCone.app j ≫ Q.ambient.map f = Q.ambientCone.app k := by
   simpa using (Q.ambientCone.naturality f).symm
 
 /-- A morphism `t : T ⟶ S` whose composite with one ambient stage factors through the open stage
 factors through the open stage at every index. -/
-theorem exists_comp_inclusion_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.exists_comp_inclusion_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
     (h₀ : ∃ l₀ : T ⟶ Q.openPart.obj (OrderDual.toDual j₀),
       l₀ ≫ Q.inclusion.app (OrderDual.toDual j₀) = t ≫ Q.ambientCone.app (OrderDual.toDual j₀))
     (k : Q.indexType) :
@@ -82,16 +82,16 @@ theorem exists_comp_inclusion_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexT
   have hpb := Q.transition_isPullback f₀
   have hw : l₀ ≫ Q.inclusion.app (OrderDual.toDual j₀) =
       (t ≫ Q.ambientCone.app (OrderDual.toDual m)) ≫ Q.ambient.map f₀ := by
-    rw [hl₀, Category.assoc, ambientCone_comp_map]
+    rw [hl₀, Category.assoc, Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.ambientCone_comp_map]
   refine ⟨hpb.lift l₀ _ hw ≫ Q.openPart.map g, ?_⟩
   rw [Category.assoc, Q.inclusion.naturality g, ← Category.assoc, hpb.lift_snd, Category.assoc,
-    ambientCone_comp_map]
+    Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.ambientCone_comp_map]
 
 /-- **A morphism into the limit which lands in one open stage lands in the open part.** If the
 composite of `t : T ⟶ S` with one ambient stage factors through the open stage, then `t`
 factors through `U`: the factorisations at all stages form a cone over the open stages, whose
 limit is `U`. -/
-theorem exists_comp_ι_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.exists_comp_ι_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
     (h₀ : ∃ l₀ : T ⟶ Q.openPart.obj (OrderDual.toDual j₀),
       l₀ ≫ Q.inclusion.app (OrderDual.toDual j₀) = t ≫ Q.ambientCone.app (OrderDual.toDual j₀)) :
     ∃ w : T ⟶ (U : Scheme.{u}), w ≫ U.ι = t := by
@@ -109,7 +109,7 @@ theorem exists_comp_ι_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
             simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp,
               Category.assoc]
             rw [hl k', Q.inclusion.naturality g, ← Category.assoc, hl k, Category.assoc,
-              ambientCone_comp_map] } }
+              Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.ambientCone_comp_map] } }
   refine ⟨Q.openCone_isLimit.lift c, Q.ambientCone_isLimit.hom_ext fun k ↦ ?_⟩
   change (Q.openCone_isLimit.lift c ≫ U.ι) ≫ Q.ambientCone.app k = t ≫ Q.ambientCone.app k
   have hfac : Q.openCone_isLimit.lift c ≫ Q.openCone.app k = l k :=
@@ -117,7 +117,7 @@ theorem exists_comp_ι_eq {T : Scheme.{u}} (t : T ⟶ S) (j₀ : Q.indexType)
   rw [Category.assoc, Q.inclusion_compatibility, ← Category.assoc, hfac, hl k]
 
 /-- **In the output of Stacks 07RN the open part is the inverse image of each open stage.** -/
-theorem preimage_opensRange_inclusion_eq (j : Q.indexType) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.preimage_opensRange_inclusion_eq (j : Q.indexType) :
     Q.ambientCone.app (OrderDual.toDual j) ⁻¹ᵁ
         (Q.inclusion.app (OrderDual.toDual j)).opensRange
           (H := Q.inclusion_isOpenImmersion (OrderDual.toDual j)) = U := by
@@ -151,45 +151,45 @@ end AlgebraicGeometry.Scheme.FiniteTypeApproximation
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
 
-local notation "F" => BigFppfOver.toScheme B (⊤_ Scheme) hZ
+local notation "F" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme) hZ
 
-attribute [local instance] NoetherianApproximation.preorder NoetherianApproximation.nonempty
-  NoetherianApproximation.isDirected
+attribute [local instance] Stacks.AlgebraicGeometry.Space.NoetherianApproximation.preorder Stacks.AlgebraicGeometry.Space.NoetherianApproximation.nonempty
+  Stacks.AlgebraicGeometry.Space.NoetherianApproximation.isDirected
 
 /-- **A scheme étale over a space of finite type over `ℤ` is locally of finite type over `ℤ`.**
 The structure morphism of the scheme is the composite of the étale morphism, which is locally of
 finite type (Stacks 06LT), with that of the space (Stacks 03XG). -/
-theorem locallyOfFiniteType_terminal_of_etale {U : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hU : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ U)
-    (hUft : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ U)))
-    {W : BigFppfOver B (⊤_ Scheme.{u}) hZ} (q : yoneda.obj W ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_terminal_of_etale {U : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ U)
+    (hUft : Stacks.AlgebraicGeometry.Space.IsFiniteType B (⊤_ Scheme.{u}) hZ
+      (terminal.from (Stacks.AlgebraicGeometry.Space.viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ U)))
+    {W : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ} (q : yoneda.obj W ⟶ U)
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u}) (F))) q) :
     LocallyOfFiniteType (terminal.from ((F).obj W)) := by
-  have h1 : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from U) :=
-    (isLocallyOfFiniteType_terminal_iff_of_iso B (⊤_ Scheme.{u}) hZ
-      (viewOverIntegersOfTerminalIso U)).mp hUft.1
-  have h2 : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ q :=
-    isLocallyOfFiniteType_of_isEtale' B (⊤_ Scheme.{u}) hZ q
-      (isEtale_of_presheaf_etale B (⊤_ Scheme.{u}) hZ hq)
-  have h3 := isLocallyOfFiniteType_comp' B (⊤_ Scheme.{u}) hZ q (terminal.from U) hU
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) h2 h1
+  have h1 : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from U) :=
+    (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_terminal_iff_of_iso B (⊤_ Scheme.{u}) hZ
+      (Stacks.AlgebraicGeometry.Space.viewOverIntegersOfTerminalIso U)).mp hUft.1
+  have h2 : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ q :=
+    Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale' B (⊤_ Scheme.{u}) hZ q
+      (Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (⊤_ Scheme.{u}) hZ hq)
+  have h3 := Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_comp' B (⊤_ Scheme.{u}) hZ q (terminal.from U) hU
+    (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) h2 h1
   rw [show q ≫ terminal.from U = terminal.from (yoneda.obj W) from terminal.hom_ext _ _] at h3
-  have h4 : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (yoneda.map (terminal.from W)) :=
-    holdsOnEveryEtaleChart_of_isTerminal B (⊤_ Scheme.{u}) hZ terminalIsTerminal
-      (isTerminal_yoneda_obj_terminal B (⊤_ Scheme.{u}) hZ) _ _ h3
-  have h5 := (isLocallyOfFiniteType_yoneda_map_iff B (⊤_ Scheme.{u}) hZ _).mp h4
+  have h4 : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (yoneda.map (terminal.from W)) :=
+    Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_isTerminal B (⊤_ Scheme.{u}) hZ terminalIsTerminal
+      (Stacks.AlgebraicGeometry.Space.isTerminal_yoneda_obj_terminal B (⊤_ Scheme.{u}) hZ) _ _ h3
+  have h5 := (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff B (⊤_ Scheme.{u}) hZ _).mp h4
   rw [show terminal.from ((F).obj W) = (F).map (terminal.from W) ≫
-    (toSchemeTerminalIso B (⊤_ Scheme.{u}) hZ).hom from terminal.hom_ext _ _]
+    (Stacks.AlgebraicGeometry.Space.toSchemeTerminalIso B (⊤_ Scheme.{u}) hZ).hom from terminal.hom_ext _ _]
   infer_instance
 
 namespace ElementaryChart
 
-variable {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-  {V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+variable {X : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+  {V : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ}
 
 /-- **The system of étale charts over the stages, the "W-system" of the proof of Stacks 07SU.**
 For an elementary chart `f : V ⟶ X` with open part `U` and inverse image `W ⊆ V`, and a Noetherian
@@ -199,10 +199,10 @@ forming a system over the stages with cartesian transition squares
 `W = lim W_i` as schemes. In the source this is the output of Stacks 07SK, 07SL and 07SR: "an
 étale morphism `W_0 ⟶ U_0` of finite presentation whose base change to `U` produces `W`",
 `W_i = W_0 ×_{U_0} U_i`, "`W = lim W_i`", "we may assume the `W_i` are schemes". -/
-structure WSystem (C : ElementaryChart X V)
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor) where
+structure _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem (C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V)
+    (A : Stacks.AlgebraicGeometry.Space.NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor) where
   /-- The charts `W_i`. -/
-  Wd : A.Iᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ
+  Wd : A.Iᵒᵖ ⥤ Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ
   /-- The étale morphisms `W_i ⟶ U_i`. -/
   p : Wd ⋙ yoneda ⟶ A.diagram
   /-- The projections `W ⟶ W_i`. -/
@@ -227,41 +227,41 @@ Stacks 07SU (the hypotheses of
 approximation of its open part carries a W-system
 (`AlgebraicGeometry.Space.ElementaryChart.WSystem`).
 This is what Stacks 07SK, 07SL and 07SR supply in the source. -/
-def HasWSystems : Prop :=
-  ∀ (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (V : BigFppfOver B (⊤_ Scheme.{u}) hZ) (C : ElementaryChart X V),
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X →
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X →
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X →
+def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.HasWSystems : Prop :=
+  ∀ (X : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ) (C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V),
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X →
+    Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X →
+    Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X →
     CompactSpace ((F).obj V) →
     Scheme.IsSeparated ((F).obj V) →
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (F))) C.f →
-    IsOpenSubspace B (⊤_ Scheme.{u}) hZ C.U →
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor →
-    ∃ A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor, Nonempty (C.WSystem A)
+    Stacks.AlgebraicGeometry.Space.IsOpenSubspace B (⊤_ Scheme.{u}) hZ C.U →
+    Stacks.AlgebraicGeometry.Space.HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor →
+    ∃ A : Stacks.AlgebraicGeometry.Space.NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor, Nonempty (C.WSystem A)
 
 /-- The open subscheme `W ⊆ V` of an elementary chart. -/
-noncomputable abbrev openW (C : ElementaryChart X V) : ((F).obj V).Opens := ((F).map C.j).opensRange
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.openW (C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V) : ((F).obj V).Opens := ((F).map C.j).opensRange
 
 namespace WSystem
 
-variable {C : ElementaryChart X V}
-  {A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor} (WS : C.WSystem A)
+variable {C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V}
+  {A : Stacks.AlgebraicGeometry.Space.NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor} (WS : C.WSystem A)
 
 /-- The transition morphisms of the `W_i` are affine: they are base changes of those of the
 `U_i`. -/
-theorem isAffineHom_map {i j : A.Iᵒᵖ} (g : i ⟶ j) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.isAffineHom_map {i j : A.Iᵒᵖ} (g : i ⟶ j) :
     _root_.AlgebraicGeometry.IsAffineHom ((F).map (WS.Wd.map g)) :=
-  isAffineHom_toScheme_map_of_isAffineHom B (⊤_ Scheme.{u}) hZ _
-    (IsAffineHom.of_isPullback (WS.isPullback_map g).flip (A.isAffineHom_map g))
+  Stacks.AlgebraicGeometry.Space.isAffineHom_toScheme_map_of_isAffineHom B (⊤_ Scheme.{u}) hZ _
+    (Stacks.AlgebraicGeometry.Space.IsAffineHom.of_isPullback (WS.isPullback_map g).flip (A.isAffineHom_map g))
 
 /-- The `W_i` as an inverse system of schemes, indexed by the order dual. -/
-noncomputable abbrev schemeDiagram : A.Iᵒᵈ ⥤ Scheme.{u} :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.schemeDiagram : A.Iᵒᵈ ⥤ Scheme.{u} :=
   (orderDualEquivalence A.I).functor ⋙ WS.Wd ⋙ F
 
 /-- The cone from the open subscheme `W ⊆ V` to the `W_i`. -/
-noncomputable def schemeCone :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.schemeCone :
     (Functor.const A.Iᵒᵈ).obj (C.openW : Scheme.{u}) ⟶ WS.schemeDiagram where
   app i := ((F).map C.j).isoOpensRange.inv ≫
     (F).map (WS.w.app ((orderDualEquivalence A.I).functor.obj i))
@@ -273,13 +273,13 @@ noncomputable def schemeCone :
     rw [Category.assoc, ← Functor.map_comp, ← h]
 
 /-- The cone from `W ⊆ V` to the `W_i` is a limit cone. -/
-noncomputable def isLimit_schemeCone : IsLimit (Cone.mk _ WS.schemeCone) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.isLimit_schemeCone : IsLimit (Cone.mk _ WS.schemeCone) :=
   (WS.isLimit.whiskerEquivalence (orderDualEquivalence A.I)).ofIsoLimit
     (Cone.ext ((F).map C.j).isoOpensRange (fun _ ↦ (Iso.hom_inv_id_assoc _ _).symm))
 
 include WS in
 /-- The scheme `W` is quasi-compact. -/
-theorem compactSpace_W : CompactSpace ((F).obj C.W) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.compactSpace_W : CompactSpace ((F).obj C.W) := by
   have := A.isCofiltered_op
   have : ∀ {i j : A.Iᵒᵖ} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((WS.Wd ⋙ F).map g) := fun g ↦ WS.isAffineHom_map g
@@ -288,7 +288,7 @@ theorem compactSpace_W : CompactSpace ((F).obj C.W) := by
 
 include WS in
 /-- The open subscheme `W ⊆ V` is quasi-compact. -/
-theorem compactSpace_openW : CompactSpace (C.openW : Scheme.{u}) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.compactSpace_openW : CompactSpace (C.openW : Scheme.{u}) := by
   have := WS.compactSpace_W
   exact ((F).map C.j).isoOpensRange.hom.homeomorph.compactSpace
 
@@ -296,29 +296,29 @@ theorem compactSpace_openW : CompactSpace (C.openW : Scheme.{u}) := by
 
 section Stages
 
-attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
-  Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexPreorder
+  Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexNonempty Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.indexDirected
 
-variable (Q : Scheme.FiniteTypeApproximation WS.schemeDiagram
-  ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) C.openW WS.schemeCone)
+variable (Q : Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation WS.schemeDiagram
+  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) C.openW WS.schemeCone)
 
 /-- The ambient stages are objects of the site: they are of finite type over `ℤ` (Stacks 000R). -/
-theorem contains_ambient (j : Q.indexType) : B.Contains (Q.ambient.obj (OrderDual.toDual j)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.contains_ambient (j : Q.indexType) : B.Contains (Q.ambient.obj (OrderDual.toDual j)) := by
   have := Q.locallyOfFiniteType (OrderDual.toDual j)
   have := Q.quasiCompact (OrderDual.toDual j)
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (terminal.from _) hZ
+  exact Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (terminal.from _) hZ
 
 /-- The ambient stage `V_j`, as an object of the site. -/
-noncomputable abbrev stageV (j : Q.indexType) : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
-  BigFppfOver.mk B (⊤_ Scheme.{u}) hZ (WS.contains_ambient Q j) (terminal.from _)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageV (j : Q.indexType) : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+  Stacks.AlgebraicGeometry.BigFppfOver.mk B (⊤_ Scheme.{u}) hZ (WS.contains_ambient Q j) (terminal.from _)
 
 /-- The open immersion `W_{i(j)} ⟶ V_j` of schemes. -/
-noncomputable abbrev stageJ (j : Q.indexType) :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageJ (j : Q.indexType) :
     (F).obj (WS.Wd.obj (op (Q.index j))) ⟶ Q.ambient.obj (OrderDual.toDual j) :=
   Q.comparison.inv.app (OrderDual.toDual j) ≫ Q.inclusion.app (OrderDual.toDual j)
 
 /-- The morphism `W_{i(j)} ⟶ V_j` is an open immersion. -/
-instance isOpenImmersion_stageJ (j : Q.indexType) :
+instance _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.isOpenImmersion_stageJ (j : Q.indexType) :
     _root_.AlgebraicGeometry.IsOpenImmersion (WS.stageJ Q j) := by
   have := Q.inclusion_isOpenImmersion (OrderDual.toDual j)
   have hiso : IsIso (Q.comparison.inv.app (OrderDual.toDual j)) :=
@@ -327,7 +327,7 @@ instance isOpenImmersion_stageJ (j : Q.indexType) :
     (@_root_.AlgebraicGeometry.IsOpenImmersion.of_isIso _ _ _ hiso) this
 
 /-- The image of `W_{i(j)} ⟶ V_j` is the open stage at `j`. -/
-theorem opensRange_stageJ (j : Q.indexType) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.opensRange_stageJ (j : Q.indexType) :
     (WS.stageJ Q j).opensRange =
       (Q.inclusion.app (OrderDual.toDual j)).opensRange
         (H := Q.inclusion_isOpenImmersion (OrderDual.toDual j)) := by
@@ -336,10 +336,10 @@ theorem opensRange_stageJ (j : Q.indexType) :
     (Q.comparison.app (OrderDual.toDual j)).isIso_inv this
 
 /-- The extended relation at the stage `j`: `R_j = V_j ⊔_{W_j} (W_j ×_{U_j} W_j)`. -/
-noncomputable def stageE (j : Q.indexType) :
-    OpenKernelPairExtension B (⊤_ Scheme.{u}) hZ (A.diagram.obj (op (Q.index j)))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageE (j : Q.indexType) :
+    Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension B (⊤_ Scheme.{u}) hZ (A.diagram.obj (op (Q.index j)))
       (WS.stageV Q j) (WS.Wd.obj (op (Q.index j))) where
-  j := homOfScheme (WS.stageJ Q j) (terminal.hom_ext _ _)
+  j := Stacks.AlgebraicGeometry.Space.homOfScheme (WS.stageJ Q j) (terminal.hom_ext _ _)
   isOpenImmersion_j := WS.isOpenImmersion_stageJ Q j
   p := WS.p.app (op (Q.index j))
   Q := (WS.etale_p (op (Q.index j))).rep.pullback (WS.p.app (op (Q.index j)))
@@ -352,7 +352,7 @@ noncomputable def stageE (j : Q.indexType) :
     ((WS.etale_p (op (Q.index j))).rep.isPullback' (WS.p.app (op (Q.index j))))
 
 /-- The square formed by `W ⟶ W_{i(j)} ⟶ V_j` and `W ⟶ V ⟶ V_j` commutes. -/
-theorem comm_j_scheme (j : Q.indexType) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.comm_j_scheme (j : Q.indexType) :
     (F).map (WS.w.app (op (Q.index j))) ≫ WS.stageJ Q j =
       (F).map C.j ≫ Q.ambientCone.app (OrderDual.toDual j) := by
   have h1 := Q.comparison_compatibility (OrderDual.toDual j)
@@ -361,21 +361,21 @@ theorem comm_j_scheme (j : Q.indexType) :
         Q.comparison.inv.app (OrderDual.toDual j) := by
     rw [← h1, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
   rw [← ((F).map C.j).isoOpensRange_hom_ι, Category.assoc, Q.inclusion_compatibility, h2]
-  simp only [schemeCone, Category.assoc, Iso.hom_inv_id_assoc]
+  simp only [Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.schemeCone, Category.assoc, Iso.hom_inv_id_assoc]
   rfl
 
 /-- The map from the elementary chart to the stage `j`. -/
-noncomputable def stageM (j : Q.indexType) : C.StageMap (WS.stageE Q j) where
-  v := homOfScheme (Q.ambientCone.app (OrderDual.toDual j)) (terminal.hom_ext _ _)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageM (j : Q.indexType) : C.StageMap (WS.stageE Q j) where
+  v := Stacks.AlgebraicGeometry.Space.homOfScheme (Q.ambientCone.app (OrderDual.toDual j)) (terminal.hom_ext _ _)
   w := WS.w.app (op (Q.index j))
   u := A.π.app (op (Q.index j))
-  comm_j := BigFppfOver.map_toScheme_injective B (⊤_ Scheme.{u}) hZ (by
+  comm_j := Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B (⊤_ Scheme.{u}) hZ (by
     simp only [Functor.map_comp]
     exact WS.comm_j_scheme Q j)
   comm_p := (WS.isPullback_w (op (Q.index j))).w
 
 /-- The open immersions `W_{i(j)} ⟶ V_j` commute with the transition morphisms. -/
-theorem stageJ_comp_map {i i' : Q.indexType} (h : i ≤ i') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageJ_comp_map {i i' : Q.indexType} (h : i ≤ i') :
     WS.stageJ Q i' ≫
         Q.ambient.map (homOfLE (OrderDual.toDual_le_toDual.mpr (h))) =
       (F).map (WS.Wd.map (homOfLE (Q.index.monotone h)).op) ≫ WS.stageJ Q i := by
@@ -388,15 +388,15 @@ theorem stageJ_comp_map {i i' : Q.indexType} (h : i ≤ i') :
       (Category.assoc _ _ _))))
 
 /-- The transition from the stage `i'` to the stage `i ≤ i'`. -/
-noncomputable def stageT {i i' : Q.indexType} (h : i ≤ i') :
-    OpenKernelPairExtension.Transition (WS.stageE Q i') (WS.stageE Q i) where
-  v := homOfScheme
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageT {i i' : Q.indexType} (h : i ≤ i') :
+    Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition (WS.stageE Q i') (WS.stageE Q i) where
+  v := Stacks.AlgebraicGeometry.Space.homOfScheme
     (Q.ambient.map (homOfLE (OrderDual.toDual_le_toDual.mpr (h))))
     (terminal.hom_ext _ _)
   k := WS.Wd.map (homOfLE (Q.index.monotone h)).op
   u := A.diagram.map (homOfLE (Q.index.monotone h)).op
   isPullback_j := by
-    refine isPullback_of_isPullback_map (BigFppfOver.map_toScheme_injective B _ hZ ?_) ?_
+    refine Stacks.AlgebraicGeometry.Space.isPullback_of_isPullback_map (Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ ?_) ?_
     · simp only [Functor.map_comp]
       exact (WS.stageJ_comp_map Q h).symm
     · refine _root_.AlgebraicGeometry.IsOpenImmersion.isPullback _ (WS.stageJ Q i')
@@ -405,20 +405,20 @@ noncomputable def stageT {i i' : Q.indexType} (h : i ≤ i') :
       rw [WS.opensRange_stageJ, WS.opensRange_stageJ]
       have := Q.inclusion_isOpenImmersion (OrderDual.toDual i)
       have := Q.inclusion_isOpenImmersion (OrderDual.toDual i')
-      exact preimage_opensRange_of_isPullback (Q.transition_isPullback _).flip
+      exact Stacks.AlgebraicGeometry.preimage_opensRange_of_isPullback (Q.transition_isPullback _).flip
   isPullback_p := WS.isPullback_map _
 
 /-- The chart `W ⟶ V` is the base change of `W_{i(j)} ⟶ V_j` along `V ⟶ V_j`. -/
-theorem isPullback_stageW (j : Q.indexType) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.isPullback_stageW (j : Q.indexType) :
     IsPullback (WS.stageM Q j).w C.j (WS.stageE Q j).j (WS.stageM Q j).v := by
-  refine isPullback_of_isPullback_map (WS.stageM Q j).comm_j ?_
+  refine Stacks.AlgebraicGeometry.Space.isPullback_of_isPullback_map (WS.stageM Q j).comm_j ?_
   refine _root_.AlgebraicGeometry.IsOpenImmersion.isPullback _ ((F).map C.j) (WS.stageJ Q j) _
     (WS.comm_j_scheme Q j).symm ?_
   rw [WS.opensRange_stageJ]
   exact Q.preimage_opensRange_inclusion_eq j
 
 /-- The composite of two transition morphisms of the ambient stages is the transition morphism. -/
-theorem ambient_map_comp_eq {i i' i'' : Q.indexType} (h : i ≤ i') (h' : i' ≤ i'') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.ambient_map_comp_eq {i i' i'' : Q.indexType} (h : i ≤ i') (h' : i' ≤ i'') :
     Q.ambient.map (homOfLE (OrderDual.toDual_le_toDual.mpr (h'))) ≫
         Q.ambient.map (homOfLE (OrderDual.toDual_le_toDual.mpr (h))) =
       Q.ambient.map (homOfLE (OrderDual.toDual_le_toDual.mpr (h.trans h'))) := by
@@ -427,14 +427,14 @@ theorem ambient_map_comp_eq {i i' i'' : Q.indexType} (h : i ≤ i') (h' : i' ≤
 
 /-- **The stage system of Stacks 07SU**, built from the output of Stacks 07RN applied to
 `W = lim W_i` and `W ⊆ V`, along a cofinal reindexing. -/
-noncomputable def stageSystem (hQ : Q.IsCofinal) : C.LimitStageSystem Q.indexType where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.stageSystem (hQ : Q.IsCofinal) : C.LimitStageSystem Q.indexType where
   Ui j := A.diagram.obj (op (Q.index j))
   Vi j := WS.stageV Q j
   Wi j := WS.Wd.obj (op (Q.index j))
   E j := WS.stageE Q j
   M j := WS.stageM Q j
   T h := WS.stageT Q h
-  comm_v h := BigFppfOver.map_toScheme_injective B _ hZ (by
+  comm_v h := Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ (by
     simp only [Functor.map_comp]
     exact Q.ambientCone_comp_map _)
   comm_w h := by
@@ -447,7 +447,7 @@ noncomputable def stageSystem (hQ : Q.IsCofinal) : C.LimitStageSystem Q.indexTyp
     exact this.symm
   isPullback_w j := WS.isPullback_stageW Q j
   hom_ext_V i₀ Y x y hxy := by
-    refine BigFppfOver.map_toScheme_injective B _ hZ (Q.ambientCone_isLimit.hom_ext fun k ↦ ?_)
+    refine Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ (Q.ambientCone_isLimit.hom_ext fun k ↦ ?_)
     obtain ⟨m, hkm, hm⟩ := Q.indexDirected.directed (OrderDual.ofDual k) i₀
     have e := congrArg (fun a ↦ (F).map a) (hxy m hm)
     simp only [Functor.map_comp] at e
@@ -466,9 +466,9 @@ noncomputable def stageSystem (hQ : Q.IsCofinal) : C.LimitStageSystem Q.indexTyp
     rw [show A.π.app k = A.π.app (op (Q.index m)) ≫ A.diagram.map (homOfLE hk).op from e,
       ← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ _) (hxy m hm)
-  v_refl i := BigFppfOver.map_toScheme_injective B _ hZ (by
+  v_refl i := Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ (by
     exact (Q.ambient.map_id (OrderDual.toDual i)).trans ((F).map_id (WS.stageV Q i)).symm)
-  v_trans h h' := BigFppfOver.map_toScheme_injective B _ hZ (by
+  v_trans h h' := Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ (by
     simp only [Functor.map_comp]
     exact WS.ambient_map_comp_eq Q h h')
   isAffineHom_v h := Q.transition_affine _
@@ -498,8 +498,8 @@ noncomputable def stageSystem (hQ : Q.IsCofinal) : C.LimitStageSystem Q.indexTyp
                   (hkm k))).trans
                 ((congrArg (_ ≫ ·) (Q.ambient.map_comp _ _)).trans
                   (Category.assoc _ _ _).symm)) } }
-    refine ⟨homOfScheme (Q.ambientCone_isLimit.lift c) (terminal.hom_ext _ _), fun i hi ↦ ?_⟩
-    refine BigFppfOver.map_toScheme_injective B _ hZ ?_
+    refine ⟨Stacks.AlgebraicGeometry.Space.homOfScheme (Q.ambientCone_isLimit.lift c) (terminal.hom_ext _ _), fun i hi ↦ ?_⟩
+    refine Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B _ hZ ?_
     simp only [Functor.map_comp]
     exact (Q.ambientCone_isLimit.fac c (OrderDual.toDual i)).trans
       ((key (OrderDual.toDual i) (m (OrderDual.toDual i)) i (hm _) hi (hkm _) le_rfl).trans
@@ -512,24 +512,24 @@ end Stages
 Noetherian approximation carrying a W-system, then `X` has a Noetherian approximation: Stacks 07RN
 (with cofinal reindexing) extends `W = lim W_i` to `V = lim V_j`, and the quotients
 `X_j = V_j/R_j` approximate `X`. -/
-theorem hasNoetherianApproximation (WS : C.WSystem A) (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.WSystem.hasNoetherianApproximation (WS : C.WSystem A) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (F))) C.f)
     [CompactSpace ((F).obj V)] [QuasiSeparatedSpace ((F).obj V)] :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X := by
+    Stacks.AlgebraicGeometry.Space.HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X := by
   have : IsAffine (⊤_ Scheme.{u}) :=
     IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
   have : ∀ {i j : A.Iᵒᵈ} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom (WS.schemeDiagram.map g) :=
     fun g ↦ WS.isAffineHom_map _
   have : ∀ i, LocallyOfFiniteType (terminal.from (WS.schemeDiagram.obj i)) := fun i ↦
-    locallyOfFiniteType_terminal_of_etale (A.isAlgebraicSpace _) (A.isFiniteTypeOverIntegers _)
+    Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_terminal_of_etale (A.isAlgebraicSpace _) (A.isFiniteTypeOverIntegers _)
       (WS.p.app _) (WS.etale_p _)
   have : ∀ i, CompactSpace (WS.schemeDiagram.obj i) := fun i ↦ WS.compactSpace _
   have : ∀ i, QuasiCompact (terminal.from (WS.schemeDiagram.obj i)) := fun i ↦ inferInstance
   have := WS.compactSpace_openW
   obtain ⟨Q, hQ⟩ :=
-    Scheme.FiniteTypeApproximation.exists_isCofinal_of_isLimit WS.schemeDiagram
+    Stacks.AlgebraicGeometry.Scheme.FiniteTypeApproximation.exists_isCofinal_of_isLimit WS.schemeDiagram
       ((F).obj V) C.openW WS.schemeCone WS.isLimit_schemeCone
   let := Q.indexPreorder
   let := Q.indexNonempty
@@ -548,8 +548,8 @@ open ElementaryChart in
 /-- **The reindexing step of Stacks 07SU.** The W-systems
 (`AlgebraicGeometry.Space.ElementaryChart.HasWSystems`, what Stacks 07SK, 07SL and 07SR supply in
 the source) solve the problem posed in the proof of Stacks 07SU for every stratum. -/
-theorem noetherianApproximationExtendsOverElementaryChart_of_hasWSystems
-    (hW : HasWSystems B hZ) : NoetherianApproximationExtendsOverElementaryChart B hZ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.noetherianApproximationExtendsOverElementaryChart_of_hasWSystems
+    (hW : Stacks.AlgebraicGeometry.Space.ElementaryChart.HasWSystems B hZ) : Stacks.AlgebraicGeometry.Space.NoetherianApproximationExtendsOverElementaryChart B hZ := by
   intro X V C hX hqc hqs hVc hVsep hsurj hU hUapprox
   obtain ⟨A, ⟨WS⟩⟩ := hW X V C hX hqc hqs hVc hVsep hsurj hU hUapprox
   exact WS.hasNoetherianApproximation hX hsurj
@@ -560,15 +560,15 @@ affine transition morphisms, each quasi-separated and of finite type over `ℤ`,
 W-systems of the proof exist (`AlgebraicGeometry.Space.ElementaryChart.HasWSystems`, the output of
 Stacks 07SK, 07SL and 07SR in the source). Everything else in the proof (Stacks 07ST, 07RN,
 02WW, 07S4, 040W, 040Y, 07S3, 03WG, 0262) is proved. -/
-theorem hasNoetherianApproximation_of_hasWSystems (hW : ElementaryChart.HasWSystems B hZ)
-    (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X) :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X :=
-  hasNoetherianApproximation_of_extendsOverElementaryChart
-    (noetherianApproximationExtendsOverElementaryChart_of_hasWSystems hW)
-    (fun Y hY ↦ hasNoetherianApproximation_sheafify_bot Y hY) X hX hqc hqs
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasNoetherianApproximation_of_hasWSystems (hW : Stacks.AlgebraicGeometry.Space.ElementaryChart.HasWSystems B hZ)
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X) :
+    Stacks.AlgebraicGeometry.Space.HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X :=
+  Stacks.AlgebraicGeometry.Space.hasNoetherianApproximation_of_extendsOverElementaryChart
+    (Stacks.AlgebraicGeometry.Space.noetherianApproximationExtendsOverElementaryChart_of_hasWSystems hW)
+    (fun Y hY ↦ Stacks.AlgebraicGeometry.Space.hasNoetherianApproximation_sheafify_bot Y hY) X hX hqc hqs
 
 end AlgebraicGeometry.Space
 

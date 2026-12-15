@@ -24,20 +24,22 @@ point in the class of `x` presents it by a quasi-compact morphism.
 * [Stacks Project, Tag 03JV](https://stacks.math.columbia.edu/tag/03JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- If a point `x` of an algebraic space `F` over `S` is the class of a field-valued point whose
 presenting morphism `Spec(k) ⟶ F` is a quasi-compact monomorphism, then the presenting morphism
 of *every* field-valued point in the class of `x` is quasi-compact. -/
 @[stacks 03JV "part (4) implies part (6)"]
 theorem HasQuasiCompactMonomorphicFieldRepresentative.everyFieldRepresentativeIsQuasiCompact
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {x : points B S hS F}
     (h : HasQuasiCompactMonomorphicFieldRepresentative B S hS F x) :
@@ -54,8 +56,8 @@ theorem HasQuasiCompactMonomorphicFieldRepresentative.everyFieldRepresentativeIs
   refine isQuasiCompact_of_presheaf_quasiCompact B S hS
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ c).2 ?_)
   have affine (r : FieldValuedPoint B S hS F) :
-      IsAffine ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of r.carrier)))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of r.carrier)))
   have := affine p
   have := affine q
   exact inferInstance
@@ -63,3 +65,4 @@ theorem HasQuasiCompactMonomorphicFieldRepresentative.everyFieldRepresentativeIs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

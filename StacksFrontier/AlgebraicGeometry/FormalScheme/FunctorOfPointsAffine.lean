@@ -59,6 +59,7 @@ scheme that discreteness is quasi-compactness of the preimage, and the preimage 
 * [Stacks Project, Tag 0AIE](https://stacks.math.columbia.edu/tag/0AIE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
@@ -67,6 +68,7 @@ open scoped Topology
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- An isomorphism of rings reflects invertibility: an element is a unit exactly when its image
 is. -/
@@ -79,6 +81,7 @@ theorem isUnit_hom_apply_iff {R S : CommRingCat.{u}} (e : R ≅ S) (z : R) :
 end CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -153,7 +156,7 @@ theorem ltrs_hom_ext_spfLTRSOn_of_ltrsGlobalSectionsMap_eq (I₀ : SpfIndex A P)
   obtain ⟨⟨vb, vc⟩, vloc⟩ := v
   have hbase : ub = vb := base_eq_of_ltrsGlobalSectionsMap_eq_spfLTRSOn A h
   subst hbase
-  exact LocallyTopologicallyRingedSpace.Hom.ext' (PresheafedSpace.hext _ _ rfl (heq_of_eq
+  exact LocallyTopologicallyRingedSpace.Hom.ext' (AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq
     (spfPresheafOn_pushforward_hom_ext_of_discrete A I₀ X.presheaf X.IsSheaf ub hdisc h)))
 
 /-- **A morphism into a formal spectrum is determined by the map it induces on global
@@ -181,7 +184,7 @@ end
 section
 
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-variable {P : Ideal A → Prop} [IsWeakIdealSystem A P] (I₀ : SpfIndex A P) (T : Scheme.{u})
+variable {P : Ideal A → Prop} [IsWeakIdealSystem A P] (I₀ : SpfIndex A P) (T : AlgebraicGeometry.Scheme.{u})
 
 /-- A point `u : T → Spf A` of a formal spectrum over a scheme pulls the basic open
 `D(a) ∩ Spf A` back to the basic open of the global section of `T` that `a` induces.
@@ -210,18 +213,18 @@ theorem map_base_obj_spfBasicOpen_spfLTRSOn (u : schemeToLTRSObj T ⟶ spfLTRSOn
 
 /-- The preimage of a basic open of `Spf A` under a point `u : T → Spf A` over an *affine*
 scheme is quasi-compact: it is a basic open of `T`, hence an affine open. -/
-theorem isCompact_map_base_obj_spfBasicOpen_spfLTRSOn [IsAffine T]
+theorem isCompact_map_base_obj_spfBasicOpen_spfLTRSOn [AlgebraicGeometry.IsAffine T]
     (u : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀) (a : A) :
     IsCompact ((Opens.map u.toHom.base).obj (spfBasicOpen A a)).carrier := by
   rw [map_base_obj_spfBasicOpen_spfLTRSOn A I₀ T u a]
-  exact ((isAffineOpen_top T).basicOpen _).isCompact
+  exact ((AlgebraicGeometry.isAffineOpen_top T).basicOpen _).isCompact
 
 /-- **A point of a formal spectrum over an affine scheme is determined by the map it induces on
 global sections.** For an affine scheme `T` the preimages of the basic opens of `Spf A` are
 affine, hence quasi-compact, so the sections of the pseudo-discretised structure sheaf of `T`
 over them are discrete and
 `AlgebraicGeometry.ltrs_hom_ext_spfLTRSOn_of_ltrsGlobalSectionsMap_eq` applies. -/
-theorem schemeToLTRS_spfLTRSOn_hom_ext_of_ltrsGlobalSectionsMap_eq [IsAffine T]
+theorem schemeToLTRS_spfLTRSOn_hom_ext_of_ltrsGlobalSectionsMap_eq [AlgebraicGeometry.IsAffine T]
     {u v : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀}
     (h : ltrsGlobalSectionsMap u = ltrsGlobalSectionsMap v) : u = v :=
   ltrs_hom_ext_spfLTRSOn_of_ltrsGlobalSectionsMap_eq A I₀
@@ -233,7 +236,7 @@ end
 section
 
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-  (hA : IsPreAdmissible A) (T : Scheme.{u})
+  (hA : IsPreAdmissible A) (T : AlgebraicGeometry.Scheme.{u})
 
 /-- A point `u : T → Spf A` of a formal spectrum over a scheme pulls the basic open
 `D(a) ∩ Spf A` back to the basic open of the global section of `T` that `a` induces.
@@ -254,7 +257,7 @@ theorem map_base_obj_spfBasicOpen (u : schemeToLTRSObj T ⟶ spfLTRS A hA) (a : 
 scheme is quasi-compact: it is a basic open of `T`, hence an affine open.
 
 The ideals-of-definition case of `isCompact_map_base_obj_spfBasicOpen_spfLTRSOn`. -/
-theorem isCompact_map_base_obj_spfBasicOpen [IsAffine T]
+theorem isCompact_map_base_obj_spfBasicOpen [AlgebraicGeometry.IsAffine T]
     (u : schemeToLTRSObj T ⟶ spfLTRS A hA) (a : A) :
     IsCompact ((Opens.map u.toHom.base).obj (spfBasicOpen A a)).carrier :=
   isCompact_map_base_obj_spfBasicOpen_spfLTRSOn (T := T) (A := A) (P := IsIdealOfDefinition)
@@ -267,7 +270,7 @@ over them are discrete and
 `AlgebraicGeometry.ltrs_hom_ext_of_ltrsGlobalSectionsMap_eq` applies.
 
 The ideals-of-definition case of `schemeToLTRS_spfLTRSOn_hom_ext_of_ltrsGlobalSectionsMap_eq`. -/
-theorem schemeToLTRS_hom_ext_of_ltrsGlobalSectionsMap_eq [IsAffine T]
+theorem schemeToLTRS_hom_ext_of_ltrsGlobalSectionsMap_eq [AlgebraicGeometry.IsAffine T]
     {u v : schemeToLTRSObj T ⟶ spfLTRS A hA}
     (h : ltrsGlobalSectionsMap u = ltrsGlobalSectionsMap v) : u = v :=
   schemeToLTRS_spfLTRSOn_hom_ext_of_ltrsGlobalSectionsMap_eq (T := T) (A := A)
@@ -295,8 +298,8 @@ For the ideals of definition of an admissible ring that isomorphism is Stacks 0A
 ideals of definition of a weakly admissible ring it is
 `AlgebraicGeometry.isIso_spfwGammaHom`. -/
 theorem schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq (I₀ : SpfIndex A P)
-    (hiso : IsIso (spfGammaHomOn A P)) (T : Scheme.{u})
-    [IsAffine T] {u v : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀}
+    (hiso : IsIso (spfGammaHomOn A P)) (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine T] {u v : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀}
     (h : spfPointGammaHomOn A u = spfPointGammaHomOn A v) : u = v := by
   let := hiso
   refine schemeToLTRS_spfLTRSOn_hom_ext_of_ltrsGlobalSectionsMap_eq A I₀ T ?_
@@ -309,8 +312,8 @@ determines the map on global sections, which by
 `AlgebraicGeometry.schemeToLTRS_hom_ext_of_ltrsGlobalSectionsMap_eq` determines the point.
 
 The ideals-of-definition case of `schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq`. -/
-theorem schemeToLTRS_hom_ext_of_spfPointGammaHom_eq (hA : IsAdmissible A) (T : Scheme.{u})
-    [IsAffine T] {u v : schemeToLTRSObj T ⟶ spfLTRS A hA.1}
+theorem schemeToLTRS_hom_ext_of_spfPointGammaHom_eq (hA : IsAdmissible A) (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine T] {u v : schemeToLTRSObj T ⟶ spfLTRS A hA.1}
     (h : spfPointGammaHom A hA.1 u = spfPointGammaHom A hA.1 v) : u = v :=
   schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq (A := A) (P := IsIdealOfDefinition)
     (I₀ := preAdmissibleSpfIndex A hA.1) (hiso := isIso_spfGammaHom A hA) (T := T) (u := u)
@@ -336,13 +339,13 @@ consumes, which is why an arbitrary weak ideal system serves: for the ideals of 
 admissible ring it is `TopologicalRing.IsIdealOfDefinition.inf_of_isOpen`, and for the weak
 ideals of definition of a weakly admissible one it is the intersection clause of Stacks 0AI3. -/
 theorem exists_factor_spfQuotientPointOn (I₀ : SpfIndex A P) (hiso : IsIso (spfGammaHomOn A P))
-    (T : Scheme.{u}) [IsAffine T] (g : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀) :
-    ∃ (I : SpfIndex A P) (a : T ⟶ Spec (spfQuotientOn A I)),
+    (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (g : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀) :
+    ∃ (I : SpfIndex A P) (a : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A I)),
       (schemeToFormalScheme.map a).hom ≫ spfQuotientPointOn A I₀ I = g := by
   set χ : TopCommRingCat.of A ⟶ (schemeToLTRSObj T).presheaf.obj (op ⊤) :=
     spfGammaHomOn A P ≫ ltrsGlobalSectionsMap g with hχ
   have hdisc : DiscreteTopology ((schemeToLTRSObj T).presheaf.obj (op ⊤)).α :=
-    isPseudoDiscrete_pseudoDiscrete T.presheaf ⊤ (isAffineOpen_top T).isCompact
+    isPseudoDiscrete_pseudoDiscrete T.presheaf ⊤ (AlgebraicGeometry.isAffineOpen_top T).isCompact
   have hker : IsOpen ((RingHom.ker χ.val : Ideal A) : Set A) := by
     have hset : ((RingHom.ker χ.val : Ideal A) : Set A) = χ.val ⁻¹' {0} := by
       ext x; exact RingHom.mem_ker
@@ -352,12 +355,12 @@ theorem exists_factor_spfQuotientPointOn (I₀ : SpfIndex A P) (hiso : IsIso (sp
   have hkill : ∀ x ∈ I.val, χ.val x = 0 := fun _ hx => RingHom.mem_ker.1 hx.2
   set ψ : spfQuotientOn A I ⟶ Γ(T, ⊤) :=
     CommRingCat.ofHom (Ideal.Quotient.lift I.val χ.val hkill) with hψ
-  refine ⟨I, (ΓSpec.adjunction.homEquiv T (op (spfQuotientOn A I))) ψ.op, ?_⟩
+  refine ⟨I, (AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (op (spfQuotientOn A I))) ψ.op, ?_⟩
   refine schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq A I₀ hiso T ?_
   have hg : spfPointGammaHomOn A g = CommRingCat.ofHom χ.val := rfl
   refine (spfPointGammaHomOn_comp_spfQuotientPointOn A I₀ I _).trans ?_
   rw [hg, spfGammaComponentHomOn, Category.assoc,
-    ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (X := T) (B := spfQuotientOn A I) ψ]
+    AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (X := T) (B := spfQuotientOn A I) ψ]
   exact CommRingCat.hom_ext (Ideal.Quotient.lift_comp_mk I.val χ.val hkill)
 
 /-- **Every point of a formal spectrum over an affine scheme factors through one of the
@@ -375,9 +378,9 @@ agrees with the given point by
 `AlgebraicGeometry.schemeToLTRS_hom_ext_of_spfPointGammaHom_eq`.
 
 The ideals-of-definition case of `exists_factor_spfQuotientPointOn`. -/
-theorem exists_factor_spfQuotientPoint (hA : IsAdmissible A) (T : Scheme.{u}) [IsAffine T]
+theorem exists_factor_spfQuotientPoint (hA : IsAdmissible A) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     (g : schemeToLTRSObj T ⟶ spfLTRS A hA.1) :
-    ∃ (I : IdealsOfDefinition A) (a : T ⟶ Spec (spfQuotient A I)),
+    ∃ (I : IdealsOfDefinition A) (a : T ⟶ AlgebraicGeometry.Spec (spfQuotient A I)),
       (schemeToFormalScheme.map a).hom ≫ spfQuotientPoint A hA.1 I = g :=
   exists_factor_spfQuotientPointOn (A := A) (P := IsIdealOfDefinition)
     (I₀ := preAdmissibleSpfIndex A hA.1) (hiso := isIso_spfGammaHom A hA) (T := T) (g := g)
@@ -388,7 +391,7 @@ point factors through one of the quotients by
 `AlgebraicGeometry.exists_factor_spfQuotientPointOn`. -/
 @[stacks 0AIE "the comparison map of the colimit formula is surjective at an affine test scheme"]
 theorem surjective_spfQuotientPointsColimitMap_app_of_isAffine (hA : IsAdmissible A)
-    (T : Scheme.{u}) [IsAffine T] :
+    (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
     Function.Surjective ((spfQuotientPointsColimitMap A hA).app (op T)) := by
   intro φ
   obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1)
@@ -412,7 +415,7 @@ i.e. the surjectivity half of Stacks 0AHZ. -/
 @[stacks 0AIE "the comparison map of the colimit formula is locally surjective, with no \
 hypothesis beyond admissibility"]
 theorem isLocallySurjective_spfQuotientPointsColimitMap_of_isAdmissible (hA : IsAdmissible A) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology.{u}
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology.{u}
       (spfQuotientPointsColimitMap A hA) :=
   isLocallySurjective_spfQuotientPointsColimitMap A hA fun T _hT =>
     surjective_spfQuotientPointsColimitMap_app_of_isAffine A hA T
@@ -422,3 +425,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

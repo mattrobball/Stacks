@@ -90,7 +90,7 @@ a Stacks statement.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 open Stacks.AlgebraicGeometry.IrreducibleDevissage
@@ -127,7 +127,7 @@ module is used. -/
 theorem supp_subset_of_smul_top_eq_bot (Z : Closeds X) (Q : X.Modules)
     (hQ : Q.IsQuasicoherent)
     (hkill : ∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-      (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) :
+      (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) :
     SheafOfModules.supp Q ⊆ (Z : Set X) := by
   intro x hx
   by_contra hxZ
@@ -143,7 +143,7 @@ theorem supp_subset_of_smul_top_eq_bot (Z : Closeds X) (Q : X.Modules)
       ((IdealPowerSmul.mem_closed_iff_vanishingIdeal_le Z V x hxV).mpr fun g hg => hcon g hg)
   refine notMem_supp_of_forall_smul_eq_zero Q hQ V x hxV f hfp (fun m => ?_) hx
   have hmem : f • m ∈ (IdealPowerSmul.closedIdeal Z).ideal V •
-      (⊤ : Submodule Γ(X, V.val) Γ(Q, V.val)) := Submodule.smul_mem_smul hf Submodule.mem_top
+      (⊤ : _root_.Submodule Γ(X, V.val) Γ(Q, V.val)) := Submodule.smul_mem_smul hf Submodule.mem_top
   rw [hkill V, Submodule.mem_bot] at hmem
   exact hmem
 
@@ -157,7 +157,7 @@ assumed beyond what [Stacks, Tag 01YE] delivers and what step 4 of the proof of
 theorem supp_cokernel_ssubset_of_killed (Z : Closeds X) (Q : X.Modules)
     (hQ : Q.IsQuasicoherent)
     (hkill : ∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-      (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥)
+      (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥)
     {A : X.Modules} (φ : A ⟶ Q) (V : X.Opens)
     (hiso : IsIso ((Scheme.Modules.restrictFunctor V.ι).map φ))
     (ξ : X) (hξV : ξ ∈ V) (hξ : ξ ∈ (Z : Set X)) :
@@ -174,9 +174,10 @@ finite type, and the inclusion of that factor is a monomorphism from a finite-ty
 coherent one, which is [Stacks, Tag 01BY] (1). -/
 theorem isCoherent_pushforward_of_isCoherent_pushforward_coproduct {W : Scheme.{u}} (i : W ⟶ X)
     (M : W.Modules) (r : ℕ) (hr : 0 < r)
-    (h : ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => M)).IsCoherent) :
-    ((Scheme.Modules.pushforward i).obj M).IsCoherent := by
-  have hbc : (⨁ fun _ : Fin r => (Scheme.Modules.pushforward i).obj M).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => M)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj M)) := by
+  have hbc : Root.SheafOfModules.IsCoherent
+      ((⨁ fun _ : Fin r => (Scheme.Modules.pushforward i).obj M) : X.Modules) :=
     isCoherent_of_iso' (pushforwardCoproductConstIso i M r).symm h
   have : Epi (C := SheafOfModules.{u} X.ringCatSheaf)
       (biproduct.π (fun _ : Fin r => (Scheme.Modules.pushforward i).obj M) ⟨0, hr⟩) :=
@@ -210,15 +211,15 @@ soon as that one implication is available. The point of `Z` is not required to b
 point: the conversion below needs only that the open neighbourhood meets `Z`. -/
 def HasKilledIdealGenericIsoSubIn (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
-      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W) (r : ℕ)
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W) (r : ℕ)
         (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
           Set.range i.base ⊆ (Z : Set X) ∧
-          ((Scheme.Modules.pushforward i).obj
-            (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+            (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ Q,
             Mono φ ∧ ∃ (V : X.Opens) (ξ : X), ξ ∈ V ∧ ξ ∈ (Z : Set X) ∧
               IsIso ((Scheme.Modules.restrictFunctor V.ι).map φ)
@@ -241,7 +242,7 @@ theorem hasKilledIdealDevissageIn_of_hasKilledIdealGenericIsoSubIn
     h Z hZirr Q hQq hQc hkill
   have hsupp : SheafOfModules.supp (cokernel φ) ⊂ (Z : Set X) :=
     supp_cokernel_ssubset_of_killed Z Q hQq hkill φ V hiso ξ hξV hξZ
-  have hCc : (cokernel φ).IsCoherent := isCoherent_cokernel' φ hAc hQc
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel φ)) := isCoherent_cokernel' φ hAc hQc
   rcases Nat.eq_zero_or_pos r with hr | hr
   · subst hr
     have hcz : IsZero (∐ fun _ : Fin 0 => I.toSheafOfModules) :=
@@ -254,11 +255,11 @@ theorem hasKilledIdealDevissageIn_of_hasKilledIdealGenericIsoSubIn
       rw [hφ0, ← cokernelZeroIsoTarget_inv]
       infer_instance
     have hQsupp : SheafOfModules.supp Q ⊂ (Z : Set X) := by
-      rw [supp_eq_of_iso (asIso (cokernel.π φ))]
+      rw [SheafOfModules.supp_eq_of_iso (asIso (cokernel.π φ))]
       exact hsupp
     exact hasDevissageWith_single isIdealPushforwardIn_or_supp_ssubset_of_iso hQc
       (Or.inr hQsupp)
-  · have hIc : ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent :=
+  · have hIc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :=
       isCoherent_pushforward_of_isCoherent_pushforward_coproduct i I.toSheafOfModules r hr hAc
     refine hasDevissageWith_trans' isIdealPushforwardIn_or_supp_ssubset_of_iso φ hQc ?_ ?_
     · exact hasDevissageWith_pushforward_coproduct_const
@@ -269,7 +270,7 @@ theorem hasKilledIdealDevissageIn_of_hasKilledIdealGenericIsoSubIn
 
 /-- **The relativized irreducible step of [Stacks, Tag 01YF] from the conclusion of
 [Stacks, Tag 01YE] alone.** Step 3 is `hasDevissageWith_of_killed`, step 4 is the theorem above. -/
-theorem hasIrreducibleDevissageIn_of_hasKilledIdealGenericIsoSubIn [IsNoetherian X]
+theorem hasIrreducibleDevissageIn_of_hasKilledIdealGenericIsoSubIn [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealGenericIsoSubIn X) : HasIrreducibleDevissageIn X :=
   hasIrreducibleDevissageIn_of_hasKilledIdealDevissageIn
     (hasKilledIdealDevissageIn_of_hasKilledIdealGenericIsoSubIn h)
@@ -297,25 +298,25 @@ scheme — and the irreducible step of [Stacks, Tag 01YF] has been replaced by t
 
 `htop` is where the length-one condition of hypothesis (3) of [Stacks, Tag 01YH] and the
 intersection argument of the last paragraph of its proof are consumed. -/
-theorem property_of_irreducible_support_of_topIdeals_of_genericIsoSub [IsNoetherian X]
+theorem property_of_irreducible_support_of_topIdeals_of_genericIsoSub [AlgebraicGeometry.IsNoetherian X]
     (hgeneric : HasKilledIdealGenericIsoSubIn X)
     {Z₀ : Set X}
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (htop : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base = Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base = Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    (G : X.Modules) (hG : G.IsCoherent) (hPG : P G) :
-    ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ → P F :=
+    (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (hPG : P G) :
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ → P F :=
   property_of_irreducible_support_of_topIdeals P (IdealPowerSmul.hasSupportSplitting X)
     (hasIrreducibleDevissageIn_of_hasKilledIdealGenericIsoSubIn hgeneric)
     hexact hproper htop G hG hPG

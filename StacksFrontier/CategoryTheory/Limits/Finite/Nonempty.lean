@@ -50,6 +50,7 @@ over the remaining index — transfers them to any finite nonempty index type al
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -255,3 +256,4 @@ theorem nonempty_finite_limits_tfae :
     ⟨inferInstance, hasEqualizers_of_hasPullbacks_and_binary_products⟩
   tfae_finish
 
+end Stacks

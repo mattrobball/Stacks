@@ -151,7 +151,7 @@ def mk (f : M → Circle) (h0 : f 0 = 1) (hadd : ∀ a b, f (a + b) = f a * f b)
     (hf : Continuous f) (m : M) : mk f h0 hadd hf m = f m := rfl
 
 /-- A continuous homomorphism, viewed between the multiplicative forms. -/
-def _root_.ContinuousAddMonoidHom.toContinuousMonoidHomMultiplicative (f : M →ₜ+ N) :
+def _root_.Stacks.ContinuousAddMonoidHom.toContinuousMonoidHomMultiplicative (f : M →ₜ+ N) :
     Multiplicative M →ₜ* Multiplicative N where
   toMonoidHom := AddMonoidHom.toMultiplicative f.toAddMonoidHom
   continuous_toFun := continuous_ofAdd.comp (f.continuous.comp continuous_toAdd)
@@ -160,7 +160,7 @@ def _root_.ContinuousAddMonoidHom.toContinuousMonoidHomMultiplicative (f : M →
 `N^∧ → M^∧`. -/
 def comap (f : M →ₜ+ N) : AddPontryaginDual N →ₜ+ AddPontryaginDual M where
   toFun χ := toContinuousMonoidHom.symm
-    ((toContinuousMonoidHom χ).comp f.toContinuousMonoidHomMultiplicative)
+    ((toContinuousMonoidHom χ).comp (ContinuousAddMonoidHom.toContinuousMonoidHomMultiplicative f))
   map_zero' := rfl
   map_add' _ _ := rfl
   continuous_toFun := ContinuousMonoidHom.continuous_comp_left _
@@ -302,7 +302,7 @@ open AddPontryaginDual
 /-- The character group of a compact `G`-module, as a discrete `G`-module. -/
 def discreteDualObj (M : CompactGModule.{u, v} G) : ContinuousGModule.{u, v} G :=
   ofDistribMulAction (M := AddPontryaginDual M)
-    (isContinuous_ofDistribMulAction_iff.mpr fun χ ↦ isOpen_stabilizer χ)
+    (isContinuous_ofDistribMulAction_iff.mpr fun χ ↦ GroupHomology.AddPontryaginDual.isOpen_stabilizer χ)
 
 /-- The action of `G` on the character group of a compact `G`-module is the contragredient one. -/
 lemma discreteDualObj_ρ_hom (M : CompactGModule.{u, v} G) (g : G)
@@ -367,7 +367,7 @@ variable {G} in
 /-- The action of `G` on the underlying group of a discrete `G`-module is continuous. -/
 lemma continuousSMul_carrier (M : ContinuousGModule.{u, v} G) :
     ContinuousSMul G M.obj.obj.V :=
-  continuousSMul_iff_stabilizer_isOpen.mpr fun x ↦ isOpen_stabilizer ℤ G M x
+  continuousSMul_iff_stabilizer_isOpen.mpr fun x ↦ GroupCohomology.isOpen_stabilizer ℤ G M x
 
 attribute [local instance] continuousSMul_carrier
 
@@ -418,7 +418,7 @@ instance : (compactDual.{u, v} G).Additive where
 /-- The evaluation map `M → (M^∧)^∧` of a compact `G`-module, `m ↦ (χ ↦ χ(m))`. -/
 def compactEvaluationHom (M : CompactGModule.{u, v} G) :
     M →ₜ+ compactDualObj G (discreteDualObj G M) where
-  toFun m := mk (M := (discreteDualObj G M).obj.obj.V)
+  toFun m := GroupHomology.AddPontryaginDual.mk (M := (discreteDualObj G M).obj.obj.V)
     (fun χ : AddPontryaginDual M ↦ χ m) rfl (fun _ _ ↦ rfl) continuous_of_discreteTopology
   map_zero' := AddPontryaginDual.ext fun χ ↦
     AddPontryaginDual.map_zero (show AddPontryaginDual M from χ)
@@ -426,7 +426,7 @@ def compactEvaluationHom (M : CompactGModule.{u, v} G) :
     AddPontryaginDual.map_add (show AddPontryaginDual M from χ) a b
   continuous_toFun := by
     refine ContinuousMonoidHom.continuous_of_continuous_uncurry
-      (fun m : M ↦ toContinuousMonoidHom (mk (M := (discreteDualObj G M).obj.obj.V)
+      (fun m : M ↦ toContinuousMonoidHom (GroupHomology.AddPontryaginDual.mk (M := (discreteDualObj G M).obj.obj.V)
         (fun χ : AddPontryaginDual M ↦ χ m) rfl (fun _ _ ↦ rfl)
         continuous_of_discreteTopology)) ?_
     rw [continuous_prod_of_discrete_right]
@@ -453,7 +453,7 @@ def compactEvaluation : 𝟭 (CompactGModule.{u, v} G) ⟶ (discreteDual G).righ
 /-- The evaluation map `M → (M^∧)^∧` of a discrete `G`-module, `x ↦ (χ ↦ χ(x))`. -/
 def discreteEvaluationHom (M : ContinuousGModule.{u, v} G) :
     M.obj.obj.V →+ AddPontryaginDual (compactDualObj G M) where
-  toFun x := mk (fun χ : AddPontryaginDual M.obj.obj.V ↦ χ x) rfl (fun _ _ ↦ rfl)
+  toFun x := GroupHomology.AddPontryaginDual.mk (fun χ : AddPontryaginDual M.obj.obj.V ↦ χ x) rfl (fun _ _ ↦ rfl)
     (continuous_eval_apply x)
   map_zero' := AddPontryaginDual.ext fun χ ↦ AddPontryaginDual.map_zero χ
   map_add' a b := AddPontryaginDual.ext fun χ ↦ AddPontryaginDual.map_add χ a b

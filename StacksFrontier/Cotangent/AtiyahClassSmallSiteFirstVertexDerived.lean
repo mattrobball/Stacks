@@ -87,15 +87,17 @@ rather than from a reduction.
 * [Stacks Project, Tag 09CZ](https://stacks.math.columbia.edu/tag/09CZ)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -196,3 +198,4 @@ theorem nonempty_smallAtiyahFirstVertexDerivedTensorIso :
 end CommAlgCat
 
 end
+end Stacks

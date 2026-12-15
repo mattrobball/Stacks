@@ -103,23 +103,23 @@ def graphBaseChangeIso [IsSeparated X.hom] (g : S' ⟶ S) (x : S ⟶ X) (L : S.l
 /-- **The direct image of a finite locally free module along a graph is flat over the base**
 through the second projection. -/
 theorem isFlatOver_pushforward_graph [IsSeparated X.hom] (x : S ⟶ X) (L : S.left.Modules)
-    [L.IsQuasicoherent] [SheafOfModules.IsFiniteLocallyFree.{u, u, u} L] :
-    IsFlatOver (pullback.snd X.hom S.hom).toLRSHom.toShHom
+    [L.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L] :
+    AlgebraicGeometry.IsFlatOver (pullback.snd X.hom S.hom).toLRSHom.toShHom
       ((Scheme.Modules.pushforward (graph x)).obj L) := by
   have := isClosedImmersion_graph x
-  have h : IsFlatOver (Scheme.Hom.toLRSHom (𝟙 S.left)).toShHom L :=
+  have h : AlgebraicGeometry.IsFlatOver (Scheme.Hom.toLRSHom (𝟙 S.left)).toShHom L :=
     AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree (𝟙 _) L
   rw [← graph_snd x] at h
-  exact (isFlatOver_pushforward_iff (graph x) (pullback.snd X.hom S.hom) L).1 h
+  exact (AlgebraicGeometry.isFlatOver_pushforward_iff (graph x) (pullback.snd X.hom S.hom) L).1 h
 
 namespace IsGraphLineBundle
 
 /-- An invertible module is finite locally free and quasi-coherent. -/
 private theorem isFiniteLocallyFree_and_isQuasicoherent_of_rank_one {Y : Scheme.{u}}
     (L : Y.Modules)
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} L ∧ L.IsQuasicoherent := by
-  have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L ∧ L.IsQuasicoherent := by
+  have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   exact ⟨this, Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree L⟩
 
 /-- A graph line bundle is quasi-coherent. -/
@@ -134,10 +134,10 @@ theorem isQuasicoherent [IsSeparated X.hom] {Q : (product X S).Modules} {x : S �
 /-- **A graph line bundle is flat over the base** through the second projection. -/
 theorem isFlatOver [IsSeparated X.hom] {Q : (product X S).Modules} {x : S ⟶ X}
     (h : IsGraphLineBundle Q x) :
-    IsFlatOver (pullback.snd X.hom S.hom).toLRSHom.toShHom Q := by
+    AlgebraicGeometry.IsFlatOver (pullback.snd X.hom S.hom).toLRSHom.toShHom Q := by
   obtain ⟨L, hL, ⟨e⟩⟩ := h
   obtain ⟨_, _⟩ := isFiniteLocallyFree_and_isQuasicoherent_of_rank_one L hL
-  exact (isFlatOver_iff_of_moduleIso _ e).2 (isFlatOver_pushforward_graph x L)
+  exact (AlgebraicGeometry.isFlatOver_iff_of_moduleIso _ e).2 (isFlatOver_pushforward_graph x L)
 
 /-- **Graph line bundles are stable under base change.** If `Q` is the direct image of an
 invertible `𝒪_S`-module along the graph of `x`, then `(id × g)^* Q` is the direct image of an
@@ -148,7 +148,7 @@ theorem pullback_productMap [IsSeparated X.hom] {Q : (product X S).Modules} {x :
   obtain ⟨L, hL, ⟨e⟩⟩ := h
   obtain ⟨_, _⟩ := isFiniteLocallyFree_and_isQuasicoherent_of_rank_one L hL
   exact ⟨(Scheme.Modules.pullback g.left).obj L,
-    SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme g.left L 1 hL,
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme g.left L 1 hL,
     ⟨(Scheme.Modules.pullback (productMap g)).mapIso e ≪≫ graphBaseChangeIso g x L⟩⟩
 
 end IsGraphLineBundle

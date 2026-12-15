@@ -29,7 +29,7 @@ gives
 
 open IsLocalRing HomogeneousLocalization Stacks.GradedLaurent TensorProduct
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.GradedLocalization
 

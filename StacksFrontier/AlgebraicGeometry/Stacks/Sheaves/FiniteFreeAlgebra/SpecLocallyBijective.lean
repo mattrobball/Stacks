@@ -48,17 +48,19 @@ naturality, carries each restriction to the restriction of its image.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FiniteFreeAlgebra.groupoid
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
 
 /-- **Over an object of the site over `U` whose underlying scheme is affine, the map of morphism
 presheaves attached to `Spec` is bijective.** Its component there is the fibre functor of `Spec`
@@ -67,7 +69,7 @@ isomorphisms is a bijection. -/
 theorem bijective_morPresheafMap_app (U : BigFppfOver 𝒞 S hS)
     (a b : (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p.Fiber U)
     (g : (Over U)ᵒᵖ)
-    [IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj g.unop.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj g.unop.left)] :
     Function.Bijective
       (((isFibredOneMorphism_specFiniteCover 𝒞 S hS d).morPresheafMap a b).app g) := by
   set e := (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).mapPullbackFiberIso a g.unop.hom
@@ -93,7 +95,7 @@ theorem isLocallyBijective_specFiniteCover (U : BigFppfOver 𝒞 S hS)
   refine ⟨⟨?_⟩, ⟨?_⟩⟩
   · intro g s t hst
     refine BigFppfOver.mem_overTopology_of_openSubObj 𝒞 S hS g.unop _ fun i => ?_
-    have : IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj
         (Over.mk (BigFppfOver.openSubHom 𝒞 S hS g.unop.left i.down.1.val ≫ g.unop.hom)).left) :=
       BigFppfOver.isAffine_affineSubordinateCoverSlice_obj 𝒞 S hS g.unop i
     refine (bijective_morPresheafMap_app U a b (Opposite.op
@@ -108,3 +110,4 @@ theorem isLocallyBijective_specFiniteCover (U : BigFppfOver 𝒞 S hS)
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

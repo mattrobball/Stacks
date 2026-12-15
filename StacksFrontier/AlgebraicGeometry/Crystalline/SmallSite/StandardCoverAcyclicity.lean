@@ -73,11 +73,11 @@ Names not written in full are in the namespace `Crystalline.GlobalCrystallineSit
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public section
 
@@ -113,7 +113,7 @@ end Stacks.Cohomology.Cech
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 /-! ### The standard restriction covers -/
 
@@ -121,70 +121,70 @@ variable {S : GlobalCrystallineSituation.{u}}
 scheme `T`, the families of restrictions `A|_{T_{g i}} ⟶ A` attached to a finite family `g` of
 global sections of `T` whose basic opens form a standard open cover of `Spec Γ(T, 𝒪_T)`, indexed
 by `ULift.{u + 1} (Fin n)`; for any other object, nothing. -/
-def standardRestrictCoverings (A : CrystallineThickening S) :
-    Set { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A } :=
-  {E | A ∈ affineAmbientObjects S ∧
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S) :
+    Set { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A } :=
+  {E | A ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S ∧
     ∃ (n : ℕ) (g : Fin n → Γ(A.obj.thickening.target.scheme, ⊤)),
-      PrimeSpectrum.IsStandardOpenCoverOfSpectrum g ∧
-        E.val = CrystallineThickening.restrictOpenHypercover A
+      Stacks.PrimeSpectrum.IsStandardOpenCoverOfSpectrum g ∧
+        E.val = Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening.restrictOpenHypercover A
           (fun i : ULift.{u + 1} (Fin n) ↦
             A.obj.thickening.target.scheme.basicOpen (g i.down))}
 
 /-- A standard restriction cover is a restriction cover by affine opens of an object with affine
 ambient scheme. -/
-theorem standardRestrictCoverings_subset_affineAmbientRestrictCoverings
-    {A : CrystallineThickening S} :
-    standardRestrictCoverings A ⊆ affineAmbientRestrictCoverings A := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_subset_affineAmbientRestrictCoverings
+    {A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S} :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A ⊆ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientRestrictCoverings A := by
   rintro ⟨E, hEcov⟩ ⟨hA, n, g, hg, hEeq⟩
   have : IsAffine A.obj.thickening.target.scheme := hA
   exact ⟨hA, ULift.{u + 1} (Fin n), _, fun i ↦ (isAffineOpen_top _).basicOpen (g i.down),
     Stacks.Cohomology.Cech.exists_mem_basicOpen_of_isStandardOpenCoverOfSpectrum g hg, hEeq⟩
 
 /-- The iterated fibre products of a standard restriction cover exist. -/
-theorem hasProduct_of_mem_standardRestrictCoverings {A : CrystallineThickening S}
-    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A })
-    (hE : E ∈ standardRestrictCoverings A) (p : ℕ) (i : Fin (p + 1) → E.val.I₀) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_standardRestrictCoverings {A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S}
+    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A })
+    (hE : E ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A) (p : ℕ) (i : Fin (p + 1) → E.val.I₀) :
     HasProduct fun a ↦ Over.mk (E.val.f (i a)) :=
-  hasProduct_of_mem_affineAmbientRestrictCoverings E
-    (standardRestrictCoverings_subset_affineAmbientRestrictCoverings hE) p i
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_affineAmbientRestrictCoverings E
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_subset_affineAmbientRestrictCoverings hE) p i
 
 /-- The object covered by a standard restriction cover, the domains of its members, and the
 domains of the finite fibre products of its members have affine ambient scheme. -/
-theorem standardRestrictCoverings_covObjects {A : CrystallineThickening S}
-    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A })
-    (hE : E ∈ standardRestrictCoverings A) :
-    A ∈ affineAmbientObjects S ∧ (∀ i, E.val.X i ∈ affineAmbientObjects S) ∧
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_covObjects {A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S}
+    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A })
+    (hE : E ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A) :
+    A ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S ∧ (∀ i, E.val.X i ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S) ∧
       ∀ (p : ℕ) (i : Fin (p + 1) → E.val.I₀),
         letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.val.I₀),
           HasProduct (fun a ↦ Over.mk (E.val.f (j a))) :=
-          hasProduct_of_mem_standardRestrictCoverings E hE
-        (∏ᶜ (fun a ↦ Over.mk (E.val.f (i a)))).left ∈ affineAmbientObjects S :=
-  affineAmbientRestrictCoverings_covObjects E
-    (standardRestrictCoverings_subset_affineAmbientRestrictCoverings hE)
+          Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_standardRestrictCoverings E hE
+        (∏ᶜ (fun a ↦ Over.mk (E.val.f (i a)))).left ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientRestrictCoverings_covObjects E
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_subset_affineAmbientRestrictCoverings hE)
 
 /-! ### Cofinality of the standard restriction covers -/
 
 /-- A sieve on `A` containing the restriction of `A` to an open of its ambient scheme contains its
 restriction to every smaller open. -/
-theorem CrystallineThickening.sieve_restrictOpenHom_of_le (A : CrystallineThickening S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening.sieve_restrictOpenHom_of_le (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
     {V W : A.obj.thickening.target.scheme.Opens} (h : W ≤ V) {R : Sieve A}
     (hR : R (A.restrictOpenHom V)) : R (A.restrictOpenHom W) :=
-  CrystallineThickening.sieve_restrictOpenHom_of_restrictOpenHom_comp A h
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening.sieve_restrictOpenHom_of_restrictOpenHom_comp A h
     (R.downward_closed hR _)
 
 /-- **The standard restriction covers are cofinal over the objects with affine ambient scheme**:
 every covering sieve of such an object is refined by one of them. -/
-theorem standardRestrictCoverings_cofinal (S : GlobalCrystallineSituation.{u}) :
-    ∀ A ∈ affineAmbientObjects S, ∀ R ∈ smallTopology S A,
-      ∃ E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A },
-        E ∈ standardRestrictCoverings A ∧ E.val.sieve₀ ≤ R := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_cofinal (S : Stacks.Crystalline.GlobalCrystallineSituation.{u}) :
+    ∀ A ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S, ∀ R ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A,
+      ∃ E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A },
+        E ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A ∧ E.val.sieve₀ ≤ R := by
   classical
   intro A hA R hR
   set T := A.obj.thickening.target.scheme
   have : IsAffine T := hA
-  rw [← restrictCoverage_toGrothendieck] at hR
+  rw [← Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictCoverage_toGrothendieck] at hR
   choose V hVaff hVmem hVR using
-    CrystallineThickening.exists_isAffineOpen_mem_restrictOpenHom_mem_of_saturate
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening.exists_isAffineOpen_mem_restrictOpenHom_mem_of_saturate
       (Coverage.mem_toGrothendieck.mp hR)
   obtain ⟨W, hWstd, hWcar, hWref⟩ :=
     Stacks.Cohomology.AffineOpen.exists_standardCover_refines T ⊤ (isAffineOpen_top T)
@@ -200,10 +200,10 @@ theorem standardRestrictCoverings_cofinal (S : GlobalCrystallineSituation.{u}) :
   have hgR : ∀ j : Fin n, R (A.restrictOpenHom (T.basicOpen (g j))) := by
     intro j
     obtain ⟨x, hx⟩ := hrefine (e.symm j)
-    refine CrystallineThickening.sieve_restrictOpenHom_of_le A ?_ (hVR x)
+    refine Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening.sieve_restrictOpenHom_of_le A ?_ (hVR x)
     rw [hWobj] at hx
     simpa using hx
-  refine ⟨affineRestrictCover A (fun i : ULift.{u + 1} (Fin n) ↦ T.basicOpen (g i.down))
+  refine ⟨Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineRestrictCover A (fun i : ULift.{u + 1} (Fin n) ↦ T.basicOpen (g i.down))
     (Stacks.Cohomology.Cech.exists_mem_basicOpen_of_isStandardOpenCoverOfSpectrum g hgstd),
     ⟨hA, n, g, hgstd, rfl⟩, ?_⟩
   intro Z k hk
@@ -214,55 +214,55 @@ theorem standardRestrictCoverings_cofinal (S : GlobalCrystallineSituation.{u}) :
 
 /-- The positive-degree Čech cohomology of the abelian sheaf of a locally quasi-coherent module
 vanishes on every standard restriction cover. -/
-theorem isZero_cechCohomology_of_mem_standardRestrictCoverings
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsLocallyQuasiCoherent F)
-    {A : CrystallineThickening S}
-    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A })
-    (hE : E ∈ standardRestrictCoverings A) (p : ℕ) (hp : 0 < p) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_cechCohomology_of_mem_standardRestrictCoverings
+    (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S)) (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F)
+    {A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S}
+    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A })
+    (hE : E ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A) (p : ℕ) (hp : 0 < p) :
     letI : ∀ (q : ℕ) (i : Fin (q + 1) → E.val.I₀),
       HasProduct (fun a ↦ Over.mk (E.val.f (i a))) :=
-      hasProduct_of_mem_standardRestrictCoverings E hE
-    IsZero (Stacks.CechSite.cechCohomology E.val (abelianSheaf F).obj p) := by
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_standardRestrictCoverings E hE
+    IsZero (Stacks.CechSite.cechCohomology E.val (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F).obj p) := by
   obtain ⟨E, hEcov⟩ := E
   obtain ⟨hA, n, g, hg, hEeq⟩ := hE
   have : IsAffine A.obj.thickening.target.scheme := hA
   change E = _ at hEeq
   subst hEeq
-  exact isZero_cechCohomology_abelianSheaf_of_isStandardOpenCover_ulift F hF A g hg p hp
+  exact Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_cechCohomology_abelianSheaf_of_isStandardOpenCover_ulift F hF A g hg p hp
 
 /-! ### The Čech hypothesis as a condition on an abelian sheaf -/
 
 /-- An abelian sheaf `G` on `Cris(X/S)` at the coefficient universe `u + 1` **has standard Čech
 vanishing** if its Čech cohomology on every standard restriction cover vanishes in positive
 degrees. -/
-def HasStandardCechVanishing (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) : Prop :=
-  ∀ {A : CrystallineThickening S}
-    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ smallTopology S A })
-    (hE : E ∈ standardRestrictCoverings A) (p : ℕ), 0 < p →
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasStandardCechVanishing (G : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) : Prop :=
+  ∀ {A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S}
+    (E : { E : PreZeroHypercover.{u + 1} A // E.sieve₀ ∈ Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S A })
+    (hE : E ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings A) (p : ℕ), 0 < p →
       letI : ∀ (q : ℕ) (i : Fin (q + 1) → E.val.I₀),
         HasProduct (fun a ↦ Over.mk (E.val.f (i a))) :=
-        hasProduct_of_mem_standardRestrictCoverings E hE
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_standardRestrictCoverings E hE
       IsZero (Stacks.CechSite.cechCohomology E.val G.obj p)
 
 /-- The abelian sheaf of a locally quasi-coherent module satisfies `HasStandardCechVanishing`. -/
-theorem hasStandardCechVanishing_abelianSheaf (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : IsLocallyQuasiCoherent F) : HasStandardCechVanishing (abelianSheaf F) :=
-  fun E hE p hp ↦ isZero_cechCohomology_of_mem_standardRestrictCoverings F hF E hE p hp
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasStandardCechVanishing_abelianSheaf (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S))
+    (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasStandardCechVanishing (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F) :=
+  fun E hE p hp ↦ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_cechCohomology_of_mem_standardRestrictCoverings F hF E hE p hp
 
 /-! ### Stacks 07JJ -/
 
 /-- **The `Ext`-groups out of the free abelian sheaf on an object with affine ambient scheme
 vanish in positive degrees**, for any abelian sheaf satisfying `HasStandardCechVanishing`. -/
-theorem subsingleton_ext_of_hasStandardCechVanishing
-    (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) (hG : HasStandardCechVanishing G)
-    (A : CrystallineThickening S) (hA : A ∈ affineAmbientObjects S) (p : ℕ) (hp : 0 < p) :
-    Subsingleton (Ext ((presheafToSheaf (smallTopology S) AddCommGrpCat.{u + 1}).obj
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.subsingleton_ext_of_hasStandardCechVanishing
+    (G : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) (hG : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasStandardCechVanishing G)
+    (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S) (hA : A ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S) (p : ℕ) (hp : 0 < p) :
+    Subsingleton (Abelian.Ext ((presheafToSheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}).obj
       (uliftYoneda.{u + 1}.obj A ⋙ AddCommGrpCat.free)) G p) :=
-  Stacks.CechSite.subsingleton_ext_of_cechCohomology_isZero.{u + 1, u + 1} (smallTopology S)
-    (affineAmbientObjects S) standardRestrictCoverings
-    (fun E hE ↦ hasProduct_of_mem_standardRestrictCoverings E hE)
-    (fun E hE ↦ standardRestrictCoverings_covObjects E hE)
-    (standardRestrictCoverings_cofinal S) G
+  Stacks.CechSite.subsingleton_ext_of_cechCohomology_isZero.{u + 1, u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S) Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings
+    (fun E hE ↦ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasProduct_of_mem_standardRestrictCoverings E hE)
+    (fun E hE ↦ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_covObjects E hE)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.standardRestrictCoverings_cofinal S) G
     (fun E hE q hq ↦ hG E hE q hq)
     A hA p hp
 
@@ -270,26 +270,26 @@ open Stacks.Cohomology.FreeYonedaUnivLE in
 /-- **The conclusion of [Stacks, Tag 07JJ] for any abelian sheaf satisfying
 `HasStandardCechVanishing`**: for every object `(U, T, δ)` of `Cris(X/S)` with `T` affine and
 every `p > 0`, the cohomology `H^p(Cris(X/S)/(U, T, δ), G)` of the localized site vanishes. -/
-theorem vanishing07JJ_of_hasStandardCechVanishing
-    (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) (hG : HasStandardCechVanishing G) :
-    Vanishing07JJ S G := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJ_of_hasStandardCechVanishing
+    (G : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) (hG : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasStandardCechVanishing G) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Vanishing07JJ S G := by
   intro A hAaff p hp
-  have hsub := subsingleton_ext_of_hasStandardCechVanishing G hG A hAaff p hp
-  refine IsZero.of_iso ?_ (overCohomologyIsoRightDerivedSections S A G p)
+  have hsub := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.subsingleton_ext_of_hasStandardCechVanishing G hG A hAaff p hp
+  refine IsZero.of_iso ?_ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.overCohomologyIsoRightDerivedSections S A G p)
   refine IsZero.of_iso ?_
     (cohomologyPresheafObjIsoRightDerivedSectionsOfEnoughInjectives.{u + 1}
-      (smallTopology S) G p A).symm
+      (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) G p A).symm
   exact @AddCommGrpCat.isZero_of_subsingleton _ hsub
 
 /-- **The `Ext`-groups out of the free abelian sheaf on an object with affine ambient scheme
 vanish in positive degrees**, for the abelian sheaf attached to a locally quasi-coherent module. -/
-theorem subsingleton_ext_abelianSheaf (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : IsLocallyQuasiCoherent F) (A : CrystallineThickening S)
-    (hA : A ∈ affineAmbientObjects S) (p : ℕ) (hp : 0 < p) :
-    Subsingleton (Ext ((presheafToSheaf (smallTopology S) AddCommGrpCat.{u + 1}).obj
-      (uliftYoneda.{u + 1}.obj A ⋙ AddCommGrpCat.free)) (abelianSheaf F) p) :=
-  subsingleton_ext_of_hasStandardCechVanishing (abelianSheaf F)
-    (hasStandardCechVanishing_abelianSheaf F hF) A hA p hp
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.subsingleton_ext_abelianSheaf (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S))
+    (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
+    (hA : A ∈ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineAmbientObjects S) (p : ℕ) (hp : 0 < p) :
+    Subsingleton (Abelian.Ext ((presheafToSheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}).obj
+      (uliftYoneda.{u + 1}.obj A ⋙ AddCommGrpCat.free)) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F) p) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.subsingleton_ext_of_hasStandardCechVanishing (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasStandardCechVanishing_abelianSheaf F hF) A hA p hp
 
 /-- Let `F` be a locally quasi-coherent sheaf of `𝒪_{X/S}`-modules on the small crystalline site
 `Cris(X/S)` of a global crystalline situation. Then for every object `(U, T, δ)` of `Cris(X/S)`
@@ -306,16 +306,16 @@ in the packaged form SmallSite.Vanishing07JJ that the consumers of the tag in th
 and for the abelian sheaf SmallSite.abelianSheaf F of the coefficient universe u + 1 attached to \
 a locally quasi-coherent module F. The source's remaining case of U affine is reduced to this one \
 in isZero_overCohomology_abelianSheaf_of_isAffine, which states both"]
-theorem vanishing07JJ_abelianSheaf (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : IsLocallyQuasiCoherent F) : Vanishing07JJ S (abelianSheaf F) :=
-  vanishing07JJ_of_hasStandardCechVanishing (abelianSheaf F)
-    (hasStandardCechVanishing_abelianSheaf F hF)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJ_abelianSheaf (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S))
+    (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Vanishing07JJ S (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJ_of_hasStandardCechVanishing (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasStandardCechVanishing_abelianSheaf F hF)
 
 /-! ### The case of an affine thickened scheme -/
 
 /-- An object of `Cris(X/S)` whose thickened scheme `U` is affine has affine ambient divided
 power scheme `T`. -/
-theorem isAffine_target_of_isAffine_source (A : CrystallineThickening S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isAffine_target_of_isAffine_source (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
     [IsAffine A.obj.thickening.source] : IsAffine A.obj.thickening.target.scheme :=
   A.obj.thickening.isAffine_target
 
@@ -327,21 +327,21 @@ with `T` **or** `U` affine, and every `p > 0`, the cohomology of the localized s
 @[stacks 07JJ "both cases of the hypothesis: the objects (U, T, δ) with T or U affine, for the \
 abelian sheaf SmallSite.abelianSheaf F of the coefficient universe u + 1 attached to a locally \
 quasi-coherent module F"]
-theorem isZero_overCohomology_abelianSheaf_of_isAffine
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsLocallyQuasiCoherent F)
-    (A : CrystallineThickening S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_overCohomology_abelianSheaf_of_isAffine
+    (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S)) (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F)
+    (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
     (hA : IsAffine A.obj.thickening.target.scheme ∨ IsAffine A.obj.thickening.source)
     (p : ℕ) (hp : 0 < p) :
-    IsZero ((overCohomologyFunctor S A p).obj ((restrictToOver S A).obj (abelianSheaf F))) :=
-  vanishing07JJ_abelianSheaf F hF A
-    (hA.elim id fun h ↦ @isAffine_target_of_isAffine_source S A h) p hp
+    IsZero ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.overCohomologyFunctor S A p).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictToOver S A).obj (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F))) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJ_abelianSheaf F hF A
+    (hA.elim id fun h ↦ @Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isAffine_target_of_isAffine_source S A h) p hp
 
 /-- **[Stacks, Tag 07JJ] at the divided power thickenings of the whole of `X`**, for the abelian
 sheaf of a locally quasi-coherent module. -/
-theorem vanishing07JJWhole_abelianSheaf [IsAffine S.X]
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsLocallyQuasiCoherent F) :
-    Vanishing07JJWhole S (abelianSheaf F) :=
-  vanishing07JJWhole_of_vanishing07JJ S (vanishing07JJ_abelianSheaf F hF)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJWhole_abelianSheaf [IsAffine S.X]
+    (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S)) (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Vanishing07JJWhole S (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.abelianSheaf F) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJWhole_of_vanishing07JJ S (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07JJ_abelianSheaf F hF)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 

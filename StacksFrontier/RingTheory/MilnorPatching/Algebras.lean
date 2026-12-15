@@ -47,9 +47,10 @@ equivalence is the one induced by the canonical base-change functors.
 * [Stacks Project, Tag 08KQ](https://stacks.math.columbia.edu/tag/08KQ)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open ModuleGlueing
 
 universe u v w x z
@@ -1496,3 +1497,4 @@ public theorem ringHom_properties_pullback_iff_and_flatAlgebra_equivalence
 end MilnorPatching
 
 end
+end Stacks

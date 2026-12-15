@@ -211,7 +211,7 @@ private theorem deltaDimension_pullback_fst_comp (k : Type u) [Field k] {P Q A :
     (p : P ⟶ Q) [LocallyOfFiniteType p] [Flat p] (a : A ⟶ Q)
     [LocallyOfFiniteType a] {sP : P ⟶ (fieldChowSituation k).S} [LocallyOfFiniteType sP]
     (sQ : Q ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sQ] (hsP : p ≫ sQ = sP) (r : ℕ)
-    (hp : RelativeDimension p r) {m : ℤ}
+    (hp : AlgebraicGeometry.RelativeDimension p r) {m : ℤ}
     (hA : ∀ T : irreducibleComponents A, deltaDimension (fieldChowSituation k) (a ≫ sQ)
       ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ = m)
     (T : irreducibleComponents (Limits.pullback p a : Scheme.{u})) :
@@ -226,15 +226,15 @@ private theorem deltaDimension_pullback_fst_comp (k : Type u) [Field k] {P Q A :
 with `A` and `A'` smooth over `k` of constant dimensions `e - r` and `e' - r'`. Then, for the
 canonical family of diagonal classes, the tensor product `pr₁₃^*[A] · pr₂₄^*[A']` of their classes
 is the class of `A ×_k A'` embedded in `(X × X') × (Y × Y')`. -/
-theorem tensorInt_closedSubscheme {d d' e e' : ℕ} (hX : RelativeDimension sX d)
-    (hX' : RelativeDimension sX' d') (hY : RelativeDimension sY e)
-    (hY' : RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
+theorem tensorInt_closedSubscheme {d d' e e' : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hX' : AlgebraicGeometry.RelativeDimension sX' d') (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a]
     (a' : A' ⟶ Limits.pullback sX' sY') [IsClosedImmersion a']
     {qA : A ⟶ (fieldChowSituation k).S} {qA' : A' ⟶ (fieldChowSituation k).S}
     [Smooth qA] [Smooth qA'] (hqA : a ≫ prodBase sX sY = qA)
-    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA nA' : ℕ} (hA : RelativeDimension qA nA)
-    (hA' : RelativeDimension qA' nA') (hnA : (nA : ℤ) = e - r) (hnA' : (nA' : ℤ) = e' - r') :
+    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA nA' : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA)
+    (hA' : AlgebraicGeometry.RelativeDimension qA' nA') (hnA : (nA : ℤ) = e - r) (hnA' : (nA' : ℤ) = e' - r') :
     haveI := isClosedImmersion_tensorEmbedding sX sX' sY sY' a a' hqA hqA'
     tensorInt k sX sX' sY sY' (canonicalDiagonalClassFamily k) hX hX' hY hY' r r'
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -303,15 +303,15 @@ theorem tensorInt_closedSubscheme {d d' e e' : ℕ} (hX : RelativeDimension sX d
 
 /-- **`[A] ⊗ [A'] = [A ×_k A']` on rational correspondences**, for the canonical family of diagonal
 classes. -/
-theorem tensorBlock_closedSubscheme {d d' e e' : ℕ} (hX : RelativeDimension sX d)
-    (hX' : RelativeDimension sX' d') (hY : RelativeDimension sY e)
-    (hY' : RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
+theorem tensorBlock_closedSubscheme {d d' e e' : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hX' : AlgebraicGeometry.RelativeDimension sX' d') (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a]
     (a' : A' ⟶ Limits.pullback sX' sY') [IsClosedImmersion a']
     {qA : A ⟶ (fieldChowSituation k).S} {qA' : A' ⟶ (fieldChowSituation k).S}
     [Smooth qA] [Smooth qA'] (hqA : a ≫ prodBase sX sY = qA)
-    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA nA' : ℕ} (hA : RelativeDimension qA nA)
-    (hA' : RelativeDimension qA' nA') (hnA : (nA : ℤ) = e - r) (hnA' : (nA' : ℤ) = e' - r')
+    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA nA' : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA)
+    (hA' : AlgebraicGeometry.RelativeDimension qA' nA') (hnA : (nA : ℤ) = e - r) (hnA' : (nA' : ℤ) = e' - r')
     (q q' : ℚ) :
     haveI := isClosedImmersion_tensorEmbedding sX sX' sY sY' a a' hqA hqA'
     tensorBlock k sX sX' sY sY' (canonicalDiagonalClassFamily k) hX hX' hY hY' r r'

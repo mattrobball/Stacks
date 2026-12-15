@@ -29,13 +29,14 @@ These are the inputs of the gluing in the proof of Stacks 0E61.
   isomorphism on `U_1` and its cocycle condition on `U_2`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
@@ -50,9 +51,10 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   {hf : IsProper B S hS f.hom} {hfl : IsFlat B S hS f.hom}
   {hfp : IsFinitePresentation B S hS f.hom}
 
@@ -68,6 +70,7 @@ theorem hom_shift_eq_zero (D : RelativeDualizingComplex hZ f hf hfl hfp) (i : �
 end AlgebraicGeometry.Space.RelativeDualizingComplex
 
 namespace AlgebraicGeometry.Space.RelativeDualizingPair
+open scoped _root_.AlgebraicGeometry
 
 section Aux
 
@@ -113,7 +116,7 @@ theorem comp_inv_comp_inv_comp_aux {P A O L : C} (m : P ⟶ O) (a : A ≅ O) (c 
 
 end Aux
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   {hfl : IsFlat B S hS f.hom} {hfp : IsFinitePresentation B S hS f.hom}
   {X' Y' : AlgebraicSpaces B S hS} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
@@ -154,10 +157,11 @@ theorem map_compIso_comp_baseChangeTrace {k : Y'' ⟶ Y} {k' : X'' ⟶ X}
 end AlgebraicGeometry.Space.RelativeDualizingPair
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
 
 /-- The projections `U_n = V_n ×_Y X ⟶ V_n` of a proper morphism are proper. -/
 theorem isProper_cechOverPullbackFst (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
@@ -186,7 +190,7 @@ sheaves of sets on the big fppf site, of affine algebraic spaces `Y i`, then for
 proper, flat and of finite presentation the projection `f_0 : V₀ ×_Y X ⟶ V₀` (read on the
 degree-zero term of the Čech nerve of `b₀`) has a relative dualizing complex. -/
 theorem nonempty_relativeDualizingComplex_cechOverPullbackFst_zero
-    (hZ : T.schemeSite.Contains (⊤_ Scheme.{u})) {ι : Type u} {Yi : ι → T.Spaces}
+    (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {ι : Type u} {Yi : ι → T.Spaces}
     {j : ∀ i, Yi i ⟶ V₀}
     (hc : IsColimit (Cofan.mk ((algebraicSpacesToSheaf T.schemeSite S T.scheme_mem).obj V₀)
       fun i => (algebraicSpacesToSheaf T.schemeSite S T.scheme_mem).map (j i)))
@@ -272,7 +276,7 @@ theorem map_compIso_inv_comp_baseChangeTrace_cechOverPullback {l m n : SimplexCa
 /-- **The cocycle condition.** For an isomorphism `α` of pairs between
 the two base changes of `D₀` along the faces `U_1 ⇉ U_0`, the cocycle condition on `U_2` holds:
 both sides are morphisms of pairs between base changes of `D₀`, which are unique (Stacks 0E5Z). -/
-theorem cocycle_cechOverPullback (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem cocycle_cechOverPullback (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
     (hfp : Space.IsFinitePresentation T.schemeSite S T.scheme_mem f.hom)
@@ -379,7 +383,7 @@ Stacks 0E61 on a Čech hypercovering). Let `D₀` be a relative dualizing comple
 complexes on `f_1`, so there is an isomorphism `α` of pairs between them (Stacks 0E5Z); and the
 cocycle condition on `U_2` holds, both sides being morphisms of pairs between base changes of `D₀`,
 which are unique. -/
-theorem exists_iso_cocycle_cechOverPullback (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem exists_iso_cocycle_cechOverPullback (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
     (hfp : Space.IsFinitePresentation T.schemeSite S T.scheme_mem f.hom)
@@ -446,3 +450,4 @@ theorem exists_iso_cocycle_cechOverPullback (hZ : T.schemeSite.Contains (⊤_ Sc
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

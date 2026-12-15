@@ -31,17 +31,19 @@ field-valued points of `Y`.
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -64,7 +66,7 @@ theorem isFinite_iff_isProper_and_discreteFibres
     (spaceX : IsAlgebraicSpace B S hS X) (spaceY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsFinite B S hS f ↔
       IsProper B S hS f ∧ ∀ p : FieldValuedPoint B S hS Y,
-        DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)) :=
+        DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) :=
   ⟨isProper_and_discreteFibres_of_isFinite B S hS spaceX spaceY f, fun h ↦
     have h' := (isProper_and_isLocallyQuasiFinite_iff_isProper_and_discreteFibres
       B S hS spaceX spaceY f).mpr h
@@ -73,3 +75,4 @@ theorem isFinite_iff_isProper_and_discreteFibres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

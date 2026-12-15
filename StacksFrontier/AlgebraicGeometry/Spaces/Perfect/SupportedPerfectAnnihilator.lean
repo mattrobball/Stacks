@@ -56,6 +56,7 @@ Then `I` is compact, hence perfect (Stacks 09M8), `I|_U ⟶ 𝒪_U[0]` is an iso
 * [Stacks Project, Tag 09SP](https://stacks.math.columbia.edu/tag/09SP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedEtalePullback
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedEtalePullback
@@ -68,13 +69,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -229,7 +231,7 @@ theorem exists_isPerfect_comp_tensor_eq_zero_of_cohomologySupportedOn
   obtain ⟨P₀, hP₀, hP₀q, hP₀s, hdet⟩ :=
     exists_isPerfect_generator_of_supported B S hS X hXqc hXqs T hT hTc
   let G₀ : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property := ⟨P₀, hP₀q⟩
-  have hG₀c : IsCompactObject.{u} G₀ := isCompactObject_of_isPerfect X hXqc hXqs G₀ hP₀
+  have hG₀c : CategoryTheory.IsCompactObject.{u} G₀ := isCompactObject_of_isPerfect X hXqc hXqs G₀ hP₀
   have hLG₀ : IsZero (L.obj G₀) :=
     IsZero.of_full_of_faithful_of_isZero (ObjectProperty.ι _) _ ((hiff P₀).2 hP₀s)
   have hdet' : ∀ E' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
@@ -260,16 +262,16 @@ theorem exists_isPerfect_comp_tensor_eq_zero_of_cohomologySupportedOn
     adj.homEquiv _ _ ((smallEtaleDerivedTensorUnitLeftIso B S hS X P).hom ≫ α)
   let c : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property :=
     unitQuasicoherent X.property
-  have hc : IsCompactObject.{u} c :=
+  have hc : CategoryTheory.IsCompactObject.{u} c :=
     isCompactObject_unitQuasicoherent_of_qcqs B.contains_terminal X hXqc hXqs
   obtain ⟨I, Z, u, v, w, hTr, hZc, hZL, hu⟩ :=
-    exists_distTriang_comp_eq_zero_of_isZero_of_locallySmall L G₀ hG₀c hLG₀ hdet' hc hLK
+    CategoryTheory.Pretriangulated.exists_distTriang_comp_eq_zero_of_isZero_of_locallySmall L G₀ hG₀c hLG₀ hdet' hc hLK
       (ObjectProperty.homMk α₀ : c ⟶ K)
-  have hIc : IsCompactObject.{u} I := by
-    have h1 : IsCompactObject.{u} (I⟦(1 : ℤ)⟧) :=
-      isCompactObject_obj₃ _ (rot_of_distTriang _ hTr) hc hZc
-    exact isCompactObject_of_iso ((shiftFunctorCompIsoId _ (1 : ℤ) (-1) (by simp)).app I).symm
-      (isCompactObject_shift h1 (-1))
+  have hIc : CategoryTheory.IsCompactObject.{u} I := by
+    have h1 : CategoryTheory.IsCompactObject.{u} (I⟦(1 : ℤ)⟧) :=
+      CategoryTheory.isCompactObject_obj₃ _ (rot_of_distTriang _ hTr) hc hZc
+    exact CategoryTheory.isCompactObject_of_iso ((shiftFunctorCompIsoId _ (1 : ℤ) (-1) (by simp)).app I).symm
+      (CategoryTheory.isCompactObject_shift h1 (-1))
   refine ⟨I.obj, u.hom, isPerfect_of_isCompactObject X hXqs I hIc, ?_, ?_⟩
   · have hLu : IsIso (L.map u) :=
       (Triangle.isZero₃_iff_isIso₁ _ (L.map_distinguished _ hTr)).1 hZL
@@ -294,3 +296,4 @@ theorem exists_isPerfect_comp_tensor_eq_zero_of_cohomologySupportedOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

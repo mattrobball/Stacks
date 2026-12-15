@@ -62,9 +62,10 @@ read through `Over.forget h_U^#` and Stacks 00Y1's identifications at `U` and at
 * [Stacks Project, Tag 04IL](https://stacks.math.columbia.edu/tag/04IL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -414,3 +415,4 @@ theorem representableRelocalizationSheafMapCompInverseImageIso_hom_app_comp
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

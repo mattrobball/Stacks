@@ -35,15 +35,17 @@ This is the system `(ℰ_i)` of the proof of Stacks 086Z, made small.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.KernelIdealSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   (ℬ : AlgebraSheaf.{u, u} B S hS X hX) {K : Modules.{u, u} B S hS X hX}
   (κ : K ⟶ AlgebraSheaf.underlyingModule ℬ) (hK : IsCartesianOnAffineCharts K)
@@ -64,12 +66,12 @@ abbrev Gen : Type u := Σ T : Model (B := B) (S := S) (hS := hS) (X := X), K.val
 section when the chart is affine, by the extension property, and the zero submodule otherwise. -/
 def genSub (x : Gen K) : ChartSubmodule K (𝟙 X) := by
   classical
-  exact if h : IsAffine (chartScheme (chartOf x.1)) then
+  exact if h : AlgebraicGeometry.IsAffine (chartScheme (chartOf x.1)) then
     Classical.choose (hP (chartOf x.1) (chartOf x.1).obj.hom (Category.comp_id _) h x.2)
   else ChartSubmodule.bot hK (𝟙 X)
 
 /-- The section of a generator over an affine chart lies in its chosen submodule. -/
-theorem mem_genSub (x : Gen K) (h : IsAffine (chartScheme (chartOf x.1))) :
+theorem mem_genSub (x : Gen K) (h : AlgebraicGeometry.IsAffine (chartScheme (chartOf x.1))) :
     x.2 ∈ (genSub hK hP x).obj (chartOf x.1) (chartOf x.1).obj.hom (Category.comp_id _) := by
   classical
   unfold genSub
@@ -94,7 +96,7 @@ theorem ideal_mono {s s' : Finset (Gen K)} (h : s ⊆ s') :
   AlgebraSheaf.idealOfMaps_mono ℬ _ _ fun _ x m => ⟨⟨x.val, h x.property⟩, m, rfl⟩
 
 /-- **A section of `ℬ` over an affine chart coming from `𝒦` lies in the ideal of one generator.** -/
-theorem exists_mem_ideal {W : SmallEtale B S hS X} (hW : IsAffine (chartScheme W))
+theorem exists_mem_ideal {W : SmallEtale B S hS X} (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (k : K.val.obj (op W)) :
     ∃ x : Gen K, ((κ.val.app (op W) k : AlgebraSheaf.underlyingModule ℬ |>.val.obj (op W)) :
       ℬ.right.obj.obj (op W)) ∈ (ideal ℬ κ hK hP {x}).obj (op W) := by
@@ -102,9 +104,9 @@ theorem exists_mem_ideal {W : SmallEtale B S hS X} (hW : IsAffine (chartScheme W
   let η : W ≅ chartOf (e.functor.obj W) := e.unitIso.app W
   let k' : K.val.obj (op (chartOf (e.functor.obj W))) := K.val.map η.inv.op k
   let x : Gen K := ⟨e.functor.obj W, k'⟩
-  have haff : IsAffine (chartScheme (chartOf x.1)) := by
-    have : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) := hW
-    exact IsAffine.of_isIso ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).map η.inv)
+  have haff : AlgebraicGeometry.IsAffine (chartScheme (chartOf x.1)) := by
+    have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W) := hW
+    exact AlgebraicGeometry.IsAffine.of_isIso ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).map η.inv)
   have hkW : K.val.map η.hom.op k' ∈ ((genSub hK hP x).toSubmodule K).obj (op W) :=
     ((genSub hK hP x).toSubmodule K).map η.hom.op
       ((ChartSubmodule.mem_toSubmodule (genSub hK hP x) _ k').2 (mem_genSub hK hP x haff))
@@ -128,14 +130,14 @@ theorem isCartesianOnAffineCharts_genModule (x : Gen K) :
 /-- The module underlying the chosen submodule of a generator has finitely generated sections
 over affine charts. -/
 theorem moduleFinite_genModule (x : Gen K) (W : SmallEtale B S hS X)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Module.Finite (chartRing B S hS X hX W) ((genModule hK hP x).val.obj (op W)) :=
   Module.Finite.iff_fg.2 ((genSub hK hP x).fg_obj hK hW W.obj.hom (Category.comp_id _))
 
 /-- **The ideals of the system are quasi-coherent.** -/
 theorem isQuasicoherentOnSite_idealModule_ideal
     (hℬ : IsCartesianOnAffineCharts (AlgebraSheaf.underlyingModule ℬ)) (s : Finset (Gen K)) :
-    (AlgebraSheaf.idealModule ℬ (ideal ℬ κ hK hP s)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (AlgebraSheaf.idealModule ℬ (ideal ℬ κ hK hP s))) :=
   AlgebraSheaf.isQuasicoherentOnSite_idealModule_idealOfMaps ℬ (fam ℬ κ hK hP s) hℬ
     (fun x => isCartesianOnAffineCharts_genModule hK hP x.val)
     (fun x W hW => moduleFinite_genModule hK hP x.val W hW)
@@ -144,7 +146,7 @@ theorem isQuasicoherentOnSite_idealModule_ideal
 theorem fg_sectionIdeal_ideal
     (hℬ : IsCartesianOnAffineCharts (AlgebraSheaf.underlyingModule ℬ)) (s : Finset (Gen K))
     (U : SmallEtale B S hS X)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (Stacks.Sites.sectionIdeal (ideal ℬ κ hK hP s) (op U)).FG :=
   AlgebraSheaf.fg_sectionIdeal_idealOfMaps ℬ (fam ℬ κ hK hP s) hℬ
     (fun x => isCartesianOnAffineCharts_genModule hK hP x.val)
@@ -161,3 +163,4 @@ theorem ideal_le_kerIdeal {C : AlgebraSheaf.{u, u} B S hS X hX} (f : ℬ ⟶ C)
 end AlgebraicGeometry.Space.KernelIdealSystem
 
 end
+end Stacks

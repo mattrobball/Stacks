@@ -231,7 +231,7 @@ theorem GysinSystem.onChow_mk {C : ChowSituation.{u}} (G : GysinSystem C) {T : S
 /-- The map `T' ×_Y X ⟶ T ×_Y X` between two base changes of `f : X ⟶ Y` induced by a morphism
 `h : T' ⟶ T` of their bases. -/
 abbrev bivariantBaseChangeMap {X Y T T' : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y) (h : T' ⟶ T) :
-    pullback f (h ≫ g) ⟶ pullback f g :=
+    Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g :=
   pullback.map f (h ≫ g) f g (𝟙 X) h (𝟙 Y) (by simp) (by simp)
 
 /-! ### Bivariant classes -/
@@ -256,7 +256,7 @@ structure BivariantClass (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Sche
   /-- Cap product commutes with proper pushforward: Stacks 0B76 (1). Pushforward on Chow groups
   is taken with the descent of Stacks 02S2 that holds for every proper morphism. -/
   cap_properPushforward : ∀ {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
-      [IsProper h] (h' : pullback f (h ≫ g) ⟶ pullback f g)
+      [IsProper h] (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
       (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
       (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ),
       letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -275,7 +275,7 @@ structure BivariantClass (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Sche
   the base change is that of Stacks 02NK. -/
   cap_flatPullbackChow : ∀ {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
       [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-      (h' : pullback f (h ≫ g) ⟶ pullback f g)
+      (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
       (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
       (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ),
       letI : LocallyOfFiniteType h' :=
@@ -305,8 +305,8 @@ structure BivariantClass (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Sche
       let D := Stacks.Divisors.zeroScheme T L s
       let L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L
       let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
-      let E := Stacks.Divisors.zeroScheme (pullback f g) L' s'
-      ∀ (e : pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
+      let E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s'
+      ∀ (e : Limits.pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
         (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f g D.subschemeι)
         (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f g ≫ sX) =
           pullback.fst f (D.subschemeι ≫ g) ≫ sX)
@@ -333,7 +333,7 @@ variable {C G sX sY f hf p}
 morphisms: proper pushforward on Chow groups does not depend on the proof. -/
 theorem BivariantClass.proper_naturality (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (q : T' ⟶ T)
-    [IsProper q] (q' : pullback f (q ≫ g) ⟶ pullback f g)
+    [IsProper q] (q' : Limits.pullback f (q ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (q ≫ g)) q' q (pullback.snd f g))
     (fst_eq : q' ≫ pullback.fst f g = pullback.fst f (q ≫ g)) (k : ℤ) :
     letI : IsProper q' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -354,7 +354,7 @@ relative dimension of the base change: flat pullback on Chow groups does not dep
 theorem BivariantClass.flat_naturality (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (q : T' ⟶ T)
     [LocallyOfFiniteType q] [Flat q] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension q r)
-    (q' : pullback f (q ≫ g) ⟶ pullback f g)
+    (q' : Limits.pullback f (q ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (q ≫ g)) q' q (pullback.snd f g))
     (fst_eq : q' ≫ pullback.fst f g = pullback.fst f (q ≫ g)) (k : ℤ) :
     letI : LocallyOfFiniteType q' :=
@@ -380,15 +380,15 @@ identification `e`: proper pushforward on Chow groups does not depend on the pro
 theorem BivariantClass.gysin_naturality (c : BivariantClass C G sX sY f hf p)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback f g) L' s'
-    ∀ (e : pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s'
+    ∀ (e : Limits.pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f g ≫ sX) =
         pullback.fst f (D.subschemeι ≫ g) ≫ sX)

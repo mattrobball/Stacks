@@ -80,15 +80,15 @@ public theorem absoluteTwistUnit_apply (V : Opens (ProjectiveSpectrum.top 𝒜))
 /-- The action of the adjoint comparison on sections is
 `Stacks.AlgebraicGeometry.ProjTwistCompare.twistSection`. -/
 public theorem twistPushforwardMap_app_eq_twistSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U)).hom' a = twistSection 𝒜 ℬ ψ n U a := rfl
 
 /-- The comparison of Tag 01MY carries the canonical product of two local sections of the twists to
 the canonical product of their images, over an arbitrary open of `Proj 𝒜` and in arbitrary integer
 degrees. -/
 public theorem twistPushforwardMap_absoluteTwistProduct (ψ : 𝒜 →+*ᵍ ℬ) (i j : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 i).val.obj (op U))
-    (b : (twistingSheaf 𝒜 j).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op U))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op U)) :
     ((twistPushforwardMap 𝒜 ℬ ψ (i + j)).val.app (op U)).hom'
         (absoluteTwistProduct 𝒜 i j U a b) =
       absoluteTwistProduct ℬ i j ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))
@@ -102,8 +102,8 @@ public theorem twistPushforwardMap_absoluteTwistProduct (ψ : 𝒜 →+*ᵍ ℬ)
 /-- The comparison `Stacks.AlgebraicGeometry.ProjTwistCompare.twistSection` on sections carries the
 canonical product of two local sections of the twists to the canonical product of their images. -/
 public theorem twistSection_absoluteTwistProduct (ψ : 𝒜 →+*ᵍ ℬ) (i j : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 i).val.obj (op U))
-    (b : (twistingSheaf 𝒜 j).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op U))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op U)) :
     twistSection 𝒜 ℬ ψ (i + j) U (absoluteTwistProduct 𝒜 i j U a b) =
       absoluteTwistProduct ℬ i j ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))
         (twistSection 𝒜 ℬ ψ i U a) (twistSection 𝒜 ℬ ψ j U b) :=

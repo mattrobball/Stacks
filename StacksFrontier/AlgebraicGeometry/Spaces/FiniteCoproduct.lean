@@ -56,13 +56,15 @@ Mathlib's `AlgebraicGeometry.isEmpty_pullback_sigmaι_of_ne`.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A cofan transported along an isomorphism of its vertex is again colimiting. -/
 noncomputable def Cofan.isColimitOfIso {C : Type*} [Category C] {I : Type v} {X : I → C}
@@ -114,26 +116,26 @@ supremum of the component sizes are both below it, and
 
 The index type may live in any universe; admissibility makes it `u`-small. -/
 theorem BigFppfSite.contains_sigma (B : BigFppfSite.{u}) {I : Type v} [Small.{u} I]
-    [h : B.AdmitsCoproductIndex I] (X : I → Scheme.{u}) (hX : ∀ i, B.Contains (X i)) :
+    [h : B.AdmitsCoproductIndex I] (X : I → AlgebraicGeometry.Scheme.{u}) (hX : ∀ i, B.Contains (X i)) :
     B.Contains (∐ X) := by
   have hI : #(Shrink.{u} I) < B.cutoff.ord.cof := h.mk_shrink_lt_cutoff_cof
-  let Y : Shrink.{u} I → Scheme.{u} := fun k => X ((equivShrink.{u} I).symm k)
-  have hcut : max (max ℵ₀ #(Shrink.{u} I)) (⨆ k, (Y k).size) < B.cutoff :=
+  let Y : Shrink.{u} I → AlgebraicGeometry.Scheme.{u} := fun k => X ((equivShrink.{u} I).symm k)
+  have hcut : max (max ℵ₀ #(Shrink.{u} I)) (⨆ k, (AlgebraicGeometry.Scheme.size (Y k))) < B.cutoff :=
     max_lt (max_lt B.aleph0_lt_cutoff (hI.trans_le (Ordinal.cof_ord_le _)))
       (Cardinal.iSup_lt_of_lt_cof_ord hI fun k => hX _)
-  have hY : (∐ Y).size ≤ max (max ℵ₀ #(Shrink.{u} I)) (⨆ k, (Y k).size) :=
+  have hY : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ max (max ℵ₀ #(Shrink.{u} I)) (⨆ k, (AlgebraicGeometry.Scheme.size (Y k))) :=
     schemeSize_coproduct_le Y _ ((le_max_left _ _).trans (le_max_left _ _))
       ((le_max_right _ _).trans (le_max_left _ _))
       fun k => (le_ciSup Cardinal.bddAbove_of_small k).trans (le_max_right _ _)
   have e : (∐ X) ≅ ∐ Y :=
     Sigma.whiskerEquiv (equivShrink.{u} I) fun i => eqToIso (by simp [Y])
-  change (∐ X).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (∐ X)) < B.cutoff
   rw [Scheme.size_congr e]
   exact hY.trans_lt hcut
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I] (U : I → BigFppfOver B S hS)
 
 /-- The coproduct of the underlying schemes of an admissibly indexed family of objects of the
@@ -190,7 +192,7 @@ theorem sigmaCofan_inj (i : I) : (sigmaCofan B S hS U).inj i = sigmaIncl B S hS 
 the site: the site is a slice of a full subcategory of schemes closed under such
 coproducts, so the coproduct is computed on underlying schemes. -/
 noncomputable def isColimit_sigmaCofan : IsColimit (sigmaCofan B S hS U) := by
-  let X : I → Scheme.{u} := fun i => (toScheme B S hS).obj (U i)
+  let X : I → AlgebraicGeometry.Scheme.{u} := fun i => (toScheme B S hS).obj (U i)
   let hcScheme : IsColimit (Cofan.mk (∐ X) (fun i => Sigma.ι X i)) :=
     coproductIsCoproduct X
   let cSite : Cofan (fun i => (U i).left) :=
@@ -267,18 +269,18 @@ fppf, covering family of it. -/
 theorem isFppfCovering_sigmaCover :
     IsFppfCovering ⟨(sigmaObj B S hS U).left,
       (sigmaCover B S hS U).map (Over.forget (B.obj hS))⟩ := by
-  have hsurj : ∀ x : ((∐ fun i => (toScheme B S hS).obj (U i) : Scheme.{u}) : Type u),
+  have hsurj : ∀ x : ((∐ fun i => (toScheme B S hS).obj (U i) : AlgebraicGeometry.Scheme.{u}) : Type u),
       ∃ i : I, x ∈ Set.range (Sigma.ι (fun i => (toScheme B S hS).obj (U i)) i) := by
     intro x
-    obtain ⟨i, y, hy⟩ := (sigmaOpenCover fun i => (toScheme B S hS).obj (U i)).exists_eq x
-    exact ⟨i, y, by rwa [← sigmaOpenCover_f (fun i => (toScheme B S hS).obj (U i)) i]⟩
+    obtain ⟨i, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover fun i => (toScheme B S hS).obj (U i)).exists_eq x
+    exact ⟨i, y, by rwa [← AlgebraicGeometry.sigmaOpenCover_f (fun i => (toScheme B S hS).obj (U i)) i]⟩
   have hZ : Presieve.ofArrows
       (fun k : ULift.{u + 1} (Shrink.{u} I) =>
         (toScheme B S hS).obj (U (sigmaIndexEquiv I k)))
       (fun k => Sigma.ι (fun i => (toScheme B S hS).obj (U i)) (sigmaIndexEquiv I k)) ∈
-      Scheme.zariskiPrecoverage (∐ fun i => (toScheme B S hS).obj (U i)) := by
-    apply (Scheme.ofArrows_mem_precoverage_iff
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})).2
+      AlgebraicGeometry.Scheme.zariskiPrecoverage (∐ fun i => (toScheme B S hS).obj (U i)) := by
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).2
     refine ⟨fun x => ?_, fun _ => inferInstance⟩
     obtain ⟨i, hi⟩ := hsurj x
     exact ⟨(sigmaIndexEquiv I).symm i, by rwa [Equiv.apply_symm_apply]⟩
@@ -291,7 +293,7 @@ theorem isFppfCovering_sigmaCover :
   rw [Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀_map, sigmaCover_presieve₀,
     Presieve.map_ofArrows, Presieve.map_ofArrows]
   simp only [hmaps]
-  exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZ
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZ
 
 /-- The sieve generated by the summands of a coproduct of the big fppf site of `S`
 covers it. -/
@@ -355,9 +357,9 @@ noncomputable def isColimit_yoneda_sigmaCofan
         exact ((toScheme B S hS).map_comp a (sigmaIncl B S hS U i)).symm.trans
           (h.trans ((toScheme B S hS).map_comp b (sigmaIncl B S hS U j)))
       have hempty : IsEmpty ((toScheme B S hS).obj Y) :=
-        isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hij
-      exact ⟨Over.isInitialOfIsInitialLeft (Y := Y)
-        (isInitial_schemeBelow B (isInitial_iff_isEmpty.mpr hempty).some)⟩)
+        AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hij
+      exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Y)
+        (isInitial_schemeBelow B (AlgebraicGeometry.isInitial_iff_isEmpty.mpr hempty).some)⟩)
 
 /-- **The representable sheaf of a coproduct of the big fppf site of `S` is the coproduct of
 the representable sheaves**, in sheaves of types one universe above the morphisms of the site.
@@ -382,7 +384,7 @@ noncomputable def isColimitUliftYonedaSigmaCofan
     rw [toScheme_map_sigmaIncl]
     exact inferInstanceAs (Mono (Sigma.ι (fun i ↦ (toScheme B S hS).obj (U i)) i))
   let _ : ∀ i, Mono ((sigmaCofan B S hS U).inj i) := hmono
-  exact (BigFppfOver.topology B S hS).isColimitCofanMkUliftYoneda.{u + 1} U
+  exact (CategoryTheory.GrothendieckTopology.isColimitCofanMkUliftYoneda.{u + 1} (BigFppfOver.topology B S hS) U
     (c := sigmaCofan B S hS U) (sieve_sigmaCofan_mem_topology B S hS U)
     (bot_mem_topology_of_isInitial B S hS)
     (by
@@ -395,9 +397,9 @@ noncomputable def isColimitUliftYonedaSigmaCofan
         rw [← toScheme_map_sigmaIncl B S hS U i, ← toScheme_map_sigmaIncl B S hS U j]
         exact ((toScheme B S hS).map_comp x (sigmaIncl B S hS U i)).symm.trans
           (h.trans ((toScheme B S hS).map_comp y (sigmaIncl B S hS U j)))
-      exact ⟨Over.isInitialOfIsInitialLeft (Y := Y)
+      exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Y)
         (isInitial_schemeBelow B
-          (isInitial_iff_isEmpty.mpr (isEmpty_of_commSq_sigmaι_of_ne ⟨hxy'⟩ hij)).some)⟩)
+          (AlgebraicGeometry.isInitial_iff_isEmpty.mpr (AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hxy'⟩ hij)).some)⟩))
 
 /-- **The atlas mechanism of Stacks 02WQ.** If `V` is a coproduct in the big fppf site of `S`
 of a family `U`, then the representable sheaf of `V` is the coproduct, in sheaves, of
@@ -426,3 +428,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

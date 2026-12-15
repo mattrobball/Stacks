@@ -58,13 +58,15 @@ triangles `2`-commutative.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.Bicategory
 
 universe w v u
 
-variable {B : Type u} [Bicategory.{w, v} B]
+variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
 /-- A **dotted arrow** for the `2`-commutative square with `x : S ⟶ X`, `j : S ⟶ T`,
 `f : X ⟶ Y`, `y : T ⟶ Y` and witnessing `2`-morphism `γ : j ≫ y ⟶ x ≫ f`: a diagonal
@@ -90,10 +92,10 @@ variable {S T X Y : B} {x : S ⟶ X} {j : S ⟶ T} {f : X ⟶ Y} {y : T ⟶ Y}
 /-- Extensionality for dotted arrows, up to transport along an equality of the underlying
 `1`-morphism `a`. The `compat` field is a proposition, so it is ignored. -/
 theorem ext' {d d' : DottedArrow x j f y γ}
-    (ha : d.a = d'.a) (hα : d.α = eqToHom (by rw [ha]) ≫ d'.α)
-    (hβ : d.β = d'.β ≫ eqToHom (by rw [ha])) : d = d' := by
+    (ha : d.a = d'.a) (hα : d.α = CategoryTheory.eqToHom (by rw [ha]) ≫ d'.α)
+    (hβ : d.β = d'.β ≫ CategoryTheory.eqToHom (by rw [ha])) : d = d' := by
   cases d; cases d'; cases ha
-  simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hα hβ
+  simp only [CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id] at hα hβ
   subst hα hβ; rfl
 
 /-- A **morphism of dotted arrows** `(a, α, β) ⟶ (a', α', β')` is a `2`-morphism
@@ -134,7 +136,7 @@ end DottedArrow
 arrows and morphisms are morphisms of dotted arrows. -/
 @[stacks 0H18]
 instance instCategoryDottedArrow {S T X Y : B} {x : S ⟶ X} {j : S ⟶ T} {f : X ⟶ Y} {y : T ⟶ Y}
-    {γ : (j ≫ y) ⟶ (x ≫ f)} : Category (DottedArrow x j f y γ) where
+    {γ : (j ≫ y) ⟶ (x ≫ f)} : CategoryTheory.Category (DottedArrow x j f y γ) where
   Hom := DottedArrow.Hom
   id := DottedArrow.Hom.id
   comp := DottedArrow.Hom.comp
@@ -158,7 +160,7 @@ composite of the underlying `2`-morphisms. -/
 /-- The underlying `2`-morphism of an `eqToHom` between dotted arrows is the corresponding
 `eqToHom` of the underlying `1`-morphisms. -/
 theorem Hom.eqToHom_θ {d d' : DottedArrow x j f y γ} (h : d = d') :
-    (eqToHom h).θ = eqToHom (by rw [h]) := by
+    (CategoryTheory.eqToHom h).θ = CategoryTheory.eqToHom (by rw [h]) := by
   subst h; rfl
 
 end DottedArrow
@@ -166,17 +168,17 @@ end DottedArrow
 /-- In a `(2,1)`-category — a bicategory all of whose `2`-morphisms are invertible, i.e. one
 satisfying `Bicategory.IsLocallyGroupoid` — the category of dotted arrows is a **groupoid**:
 a morphism of dotted arrows is invertible as soon as its underlying `2`-morphism is. -/
-noncomputable instance instGroupoidDottedArrow [Bicategory.IsLocallyGroupoid B]
+noncomputable instance instGroupoidDottedArrow [IsLocallyGroupoid B]
     {S T X Y : B} {x : S ⟶ X} {j : S ⟶ T} {f : X ⟶ Y} {y : T ⟶ Y}
-    {γ : (j ≫ y) ⟶ (x ≫ f)} : Groupoid (DottedArrow x j f y γ) where
+    {γ : (j ≫ y) ⟶ (x ≫ f)} : CategoryTheory.Groupoid (DottedArrow x j f y γ) where
   inv {d d'} p :=
-    { θ := inv p.θ
+    { θ := CategoryTheory.inv p.θ
       cond_α := by
-        rw [p.cond_α, ← Category.assoc, ← whiskerLeft_comp, IsIso.inv_hom_id, whiskerLeft_id,
-          Category.id_comp]
+        rw [p.cond_α, ← CategoryTheory.Category.assoc, ← whiskerLeft_comp, CategoryTheory.IsIso.inv_hom_id, whiskerLeft_id,
+          CategoryTheory.Category.id_comp]
       cond_β := by
-        rw [p.cond_β, Category.assoc, ← comp_whiskerRight, IsIso.hom_inv_id, id_whiskerRight,
-          Category.comp_id] }
+        rw [p.cond_β, CategoryTheory.Category.assoc, ← comp_whiskerRight, CategoryTheory.IsIso.hom_inv_id, id_whiskerRight,
+          CategoryTheory.Category.comp_id] }
   inv_comp _ := DottedArrow.Hom.ext (by simp)
   comp_inv _ := DottedArrow.Hom.ext (by simp)
 
@@ -225,25 +227,25 @@ def congrWitness {γ γ' : (j ≫ y) ⟶ (x ≫ f)} (δ : y ⟶ y) (hδ : γ' = 
 
 /-- An invertible `2`-endomorphism `δ` of `y` with `γ' = (j ◁ δ) ≫ γ` makes `congrWitness`
 an equivalence between the two categories of dotted arrows, with inverse given by `inv δ`. -/
-noncomputable def congrWitnessEquivalence {γ γ' : (j ≫ y) ⟶ (x ≫ f)} (δ : y ⟶ y) [IsIso δ]
+noncomputable def congrWitnessEquivalence {γ γ' : (j ≫ y) ⟶ (x ≫ f)} (δ : y ⟶ y) [CategoryTheory.IsIso δ]
     (hδ : γ' = (j ◁ δ) ≫ γ) :
     DottedArrow x j f y γ ≌ DottedArrow x j f y γ' := by
-  have hδ' : γ = (j ◁ inv δ) ≫ γ' := by
-    rw [hδ, ← Category.assoc, ← whiskerLeft_comp, IsIso.inv_hom_id, whiskerLeft_id,
-      Category.id_comp]
-  refine Equivalence.mk (congrWitness δ hδ) (congrWitness (inv δ) hδ') ?_ ?_
-  · exact NatIso.ofComponents
+  have hδ' : γ = (j ◁ CategoryTheory.inv δ) ≫ γ' := by
+    rw [hδ, ← CategoryTheory.Category.assoc, ← whiskerLeft_comp, CategoryTheory.IsIso.inv_hom_id, whiskerLeft_id,
+      CategoryTheory.Category.id_comp]
+  refine CategoryTheory.Equivalence.mk (congrWitness δ hδ) (congrWitness (CategoryTheory.inv δ) hδ') ?_ ?_
+  · exact CategoryTheory.NatIso.ofComponents
       (fun d => { hom := { θ := 𝟙 d.a, cond_α := by simp, cond_β := by simp }
                   inv := { θ := 𝟙 d.a, cond_α := by simp, cond_β := by simp }
                   hom_inv_id := Hom.ext (by simp), inv_hom_id := Hom.ext (by simp) })
       (fun m => Hom.ext (by simp))
-  · exact NatIso.ofComponents
+  · exact CategoryTheory.NatIso.ofComponents
       (fun d => { hom := { θ := 𝟙 d.a, cond_α := by simp, cond_β := by simp }
                   inv := { θ := 𝟙 d.a, cond_α := by simp, cond_β := by simp }
                   hom_inv_id := Hom.ext (by simp), inv_hom_id := Hom.ext (by simp) })
       (fun m => Hom.ext (by simp))
 
-variable [Bicategory.IsLocallyGroupoid B]
+variable [IsLocallyGroupoid B]
 
 /-- In a `(2,1)`-category, if every `2`-endomorphism of `j ≫ y` is the restriction `j ◁ δ` of a
 `2`-endomorphism of `y`, then the category of dotted arrows does not depend, up to a
@@ -252,9 +254,9 @@ theorem nonempty_equivalence_congrWitness
     (hlift : ∀ ε : (j ≫ y) ⟶ (j ≫ y), ∃ δ : y ⟶ y, j ◁ δ = ε)
     (γ γ' : (j ≫ y) ⟶ (x ≫ f)) :
     Nonempty (DottedArrow x j f y γ ≌ DottedArrow x j f y γ') := by
-  obtain ⟨δ, hδ⟩ := hlift (γ' ≫ inv γ)
-  exact ⟨congrWitnessEquivalence δ (by rw [hδ, Category.assoc, IsIso.inv_hom_id,
-    Category.comp_id])⟩
+  obtain ⟨δ, hδ⟩ := hlift (γ' ≫ CategoryTheory.inv γ)
+  exact ⟨congrWitnessEquivalence δ (by rw [hδ, CategoryTheory.Category.assoc, CategoryTheory.IsIso.inv_hom_id,
+    CategoryTheory.Category.comp_id])⟩
 
 /-- In a `(2,1)`-category, if every `2`-endomorphism of `j ≫ y` is the restriction `j ◁ δ` of a
 `2`-endomorphism of `y`, then a dotted arrow exists exactly when there is a diagonal
@@ -272,3 +274,4 @@ theorem nonempty_iff_exists_diagonal (γ : (j ≫ y) ⟶ (x ≫ f))
 end DottedArrow
 
 end CategoryTheory
+end Stacks

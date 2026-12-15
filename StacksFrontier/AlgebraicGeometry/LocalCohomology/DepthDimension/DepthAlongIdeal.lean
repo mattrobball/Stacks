@@ -29,9 +29,11 @@ the localization map.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- Every element of a list of elements of a localization can be cleared of denominators
 simultaneously: after multiplying by one common denominator the list comes from a list of
@@ -141,3 +143,4 @@ theorem exists_open_depth_localization_ge
     simpa only [List.length_map, hlen] using hbound
 
 end Module
+end Stacks

@@ -34,11 +34,13 @@ square of the given diagram.
 * [Stacks Project, Tag 0CNV](https://stacks.math.columbia.edu/tag/0CNV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -51,12 +53,12 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
 section ClosedImmersion
 
-variable {X Z : Scheme.{u}} {pZ : Z ⟶ D.limitScheme} {pX : X ⟶ D.limitScheme}
+variable {X Z : AlgebraicGeometry.Scheme.{u}} {pZ : Z ⟶ D.limitScheme} {pX : X ⟶ D.limitScheme}
 
 /-- A good diagram for `pZ : Z ⟶ S` and a closed immersion `u : X ⟶ Z` over `S` give a good
 diagram for `pX : X ⟶ S` with the same stage, model and model morphism. -/
 noncomputable def ofIsClosedImmersion (GZ : GoodDiagram D pZ) {u : X ⟶ Z}
-    [IsClosedImmersion u] (hu : u ≫ pZ = pX) : GoodDiagram D pX :=
+    [AlgebraicGeometry.IsClosedImmersion u] (hu : u ≫ pZ = pX) : GoodDiagram D pX :=
   have hcomm : pX ≫ D.limitCone.π.app (op GZ.index) = (u ≫ GZ.toModel) ≫ GZ.modelMap := by
     rw [← hu, Category.assoc, GZ.commutes, Category.assoc]
   have hlift : pullback.lift pX (u ≫ GZ.toModel) hcomm = u ≫ GZ.induced := by
@@ -73,27 +75,27 @@ noncomputable def ofIsClosedImmersion (GZ : GoodDiagram D pZ) {u : X ⟶ Z}
     quasiCompact := GZ.quasiCompact
     isClosedImmersion := by
       rw [hlift]
-      have : IsClosedImmersion GZ.induced := GZ.isClosedImmersion
+      have : AlgebraicGeometry.IsClosedImmersion GZ.induced := GZ.isClosedImmersion
       infer_instance }
 
 /-- The good diagram `GZ.ofIsClosedImmersion hu` has the same stage index as `GZ`. -/
 @[simp]
-lemma ofIsClosedImmersion_index (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [IsClosedImmersion u]
+lemma ofIsClosedImmersion_index (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [AlgebraicGeometry.IsClosedImmersion u]
     (hu : u ≫ pZ = pX) : (GZ.ofIsClosedImmersion hu).index = GZ.index := rfl
 
 /-- The good diagram `GZ.ofIsClosedImmersion hu` has the same model as `GZ`. -/
 @[simp]
-lemma ofIsClosedImmersion_W (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [IsClosedImmersion u]
+lemma ofIsClosedImmersion_W (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [AlgebraicGeometry.IsClosedImmersion u]
     (hu : u ≫ pZ = pX) : (GZ.ofIsClosedImmersion hu).W = GZ.W := rfl
 
 /-- The good diagram `GZ.ofIsClosedImmersion hu` has the same model morphism as `GZ`. -/
 @[simp]
-lemma ofIsClosedImmersion_modelMap (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [IsClosedImmersion u]
+lemma ofIsClosedImmersion_modelMap (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [AlgebraicGeometry.IsClosedImmersion u]
     (hu : u ≫ pZ = pX) : (GZ.ofIsClosedImmersion hu).modelMap = GZ.modelMap := rfl
 
 /-- The morphism of `GZ.ofIsClosedImmersion hu` into the model is `u ≫ GZ.toModel`. -/
 @[simp]
-lemma ofIsClosedImmersion_toModel (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [IsClosedImmersion u]
+lemma ofIsClosedImmersion_toModel (GZ : GoodDiagram D pZ) {u : X ⟶ Z} [AlgebraicGeometry.IsClosedImmersion u]
     (hu : u ≫ pZ = pX) : (GZ.ofIsClosedImmersion hu).toModel = u ≫ GZ.toModel := rfl
 
 end ClosedImmersion
@@ -105,3 +107,4 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

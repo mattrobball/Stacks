@@ -89,7 +89,7 @@ exists for the same reason on the small étale site.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open AlgebraicGeometry.BigFppfOver
+open _root_.Stacks.AlgebraicGeometry.BigFppfOver
 
 universe u
 
@@ -97,7 +97,7 @@ namespace Stacks.Adequate
 
 section Naturality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sections presheaf is functorial in the module -/
 
@@ -131,8 +131,8 @@ public theorem sectionsUnit_naturality_module {F G : S.Modules}
         (structureMap B S hS).hom).map (pullbackSectionsPresheafMap B S hS φ) := by
   refine PresheafOfModules.Hom.ext ?_
   ext U a
-  exact (Scheme.Modules.pullbackSection_naturality (Scheme.Opens.ι U.unop) φ U.unop ⊤
-    (Scheme.Opens.top_le_ι_preimage le_rfl) a).symm
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (Scheme.Opens.ι U.unop) φ U.unop ⊤
+    (AlgebraicGeometry.Scheme.Opens.top_le_ι_preimage le_rfl) a).symm
 
 /-- **The comparison of [Stacks, Tag 070S] (1) is natural in the module.** For a morphism
 `φ : 𝓖 ⟶ 𝓗` of quasi-coherent `𝒪_S`-modules, the presheaf-level pullback of `φ` followed by the
@@ -170,19 +170,19 @@ public theorem associatedModuleIsoSections_hom_naturality_module {F G : S.Module
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     (associatedModule B S hS).map φ ≫ (associatedModuleIsoSections B S hS G).hom =
       (associatedModuleIsoSections B S hS F).hom ≫
-        (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).map
+        (PresheafOfModules.sheafification.{u} (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).map
           (pullbackSectionsPresheafMap B S hS φ) := by
   unfold associatedModuleIsoSections associatedModuleIsoSectionsSheafification
   simp only [Iso.trans_hom, Iso.app_hom, asIso_hom]
   have key :
-      (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).map
+      (PresheafOfModules.sheafification.{u} (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).map
             ((PresheafOfModules.pullback.{u} (structureMap B S hS).hom).map
               ((SheafOfModules.forget S.ringCatSheaf).map φ)) ≫
-          (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).map
+          (PresheafOfModules.sheafification.{u} (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).map
             (sectionsComparison B S hS G) =
-        (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).map
+        (PresheafOfModules.sheafification.{u} (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).map
             (sectionsComparison B S hS F) ≫
-          (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).map
+          (PresheafOfModules.sheafification.{u} (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).map
             (pullbackSectionsPresheafMap B S hS φ) := by
     rw [← Functor.map_comp, ← Functor.map_comp, sectionsComparison_naturality_module]
   rw [← Category.assoc, (associatedModuleSheafificationIso B S hS).hom.naturality φ]
@@ -196,7 +196,7 @@ condition is [Stacks, Tag 03DT], which is
 `AlgebraicGeometry.BigFppfOver.isSheaf_sectionsPresheafOfModules_baseOverTopology`; no
 sheafification occurs. -/
 public noncomputable def pullbackSectionsSheaf (F : S.Modules) [F.IsQuasicoherent] :
-    SheafOfModules.{u} (structureSheaf B S hS) :=
+    SheafOfModules.{u} (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) :=
   ⟨sectionsPresheafOfModules B S hS F,
     isSheaf_sectionsPresheafOfModules_baseOverTopology B S hS .fppf F⟩
 
@@ -214,7 +214,7 @@ public noncomputable def associatedModuleIsoSectionsSheaf (F : S.Modules) [F.IsQ
     (associatedModule B S hS).obj F ≅ pullbackSectionsSheaf B S hS F :=
   associatedModuleIsoSections B S hS F ≪≫
     (asIso ((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (structureSheaf B S hS).obj)).counit)).app (pullbackSectionsSheaf B S hS F)
+      (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).counit)).app (pullbackSectionsSheaf B S hS F)
 
 /-- The forward map of `Stacks.Adequate.associatedModuleIsoSectionsSheaf`, named so that the
 naturality proof can rewrite with it rather than unfold the composite; see the module
@@ -223,7 +223,7 @@ public theorem associatedModuleIsoSectionsSheaf_hom (F : S.Modules) [F.IsQuasico
     (associatedModuleIsoSectionsSheaf B S hS F).hom =
       (associatedModuleIsoSections B S hS F).hom ≫
         ((PresheafOfModules.sheafificationAdjunction
-          (𝟙 (structureSheaf B S hS).obj)).counit).app (pullbackSectionsSheaf B S hS F) := rfl
+          (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).counit).app (pullbackSectionsSheaf B S hS F) := rfl
 
 /-- The category algebra of post-composing a naturality square with a second naturality square,
 with every object and arrow abstract.
@@ -253,7 +253,7 @@ public theorem associatedModuleIsoSectionsSheaf_hom_naturality_module {F G : S.M
   exact counit_conjugate_algebra _ _ _ _ _ _ _
     (associatedModuleIsoSections_hom_naturality_module B S hS φ)
     (((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (structureSheaf B S hS).obj)).counit).naturality (pullbackSectionsSheafMap B S hS φ))
+      (𝟙 (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj)).counit).naturality (pullbackSectionsSheafMap B S hS φ))
 
 /-! ### The sections description as a functor, and the natural isomorphism -/
 
@@ -289,7 +289,7 @@ it is built here rather than taken to be `Stacks.Sites.associatedSheafFunctor`. 
 @[sga "3 I 4.6.1"]
 public noncomputable def pullbackSectionsSheafFunctor :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) where
+      SheafOfModules.{u} (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) where
   obj F := @pullbackSectionsSheaf B S hS F.obj F.property
   map {F G} φ := @pullbackSectionsSheafMap B S hS F.obj G.obj F.property G.property φ.hom
   map_id F := @pullbackSectionsSheafMap_id B S hS F.obj F.property
@@ -316,7 +316,7 @@ end Naturality
 
 section Chosen
 
-variable {S : Scheme.{u}} (B : BigFppfSite.{u}) (hS : B.Contains S)
+variable {S : Scheme.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
 
 /-- `Stacks.Adequate.pullbackSectionsSheafFunctor` retyped at the chosen big fppf site over `S`,
 whose structure sheaf is the same sheaf of rings spelled through

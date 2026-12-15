@@ -60,14 +60,16 @@ structures over `R'` are restrictions of the `S'`-structures along `algebraMap R
 * [Stacks Project, Tag 01PC](https://stacks.math.columbia.edu/tag/01PC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections of a pullback along an isomorphism -/
 
@@ -76,16 +78,16 @@ namespace AlgebraicGeometry
 
 The comparison is the unit of the pullback--pushforward adjunction, which is an isomorphism
 because the pullback is an equivalence of categories. -/
-def sectionsPullbackIsoOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (F : Y.Modules) :
-    letI : Module Γ(Y, ⊤) Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
+def sectionsPullbackIsoOfIsIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (F : Y.Modules) :
+    letI : Module Γ(Y, ⊤) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
       Module.compHom _ f.appTop.hom
-    Γ(F, ⊤) ≃ₗ[Γ(Y, ⊤)] Γ((Scheme.Modules.pullback f).obj F, ⊤) := by
-  have : (Scheme.Modules.pullback f).IsEquivalence :=
+    Γ(F, ⊤) ≃ₗ[Γ(Y, ⊤)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) := by
+  have : (AlgebraicGeometry.Scheme.Modules.pullback f).IsEquivalence :=
     Scheme.Modules.isEquivalence_pullback_of_isIso f
-  let η := (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F
+  let η := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F
   have : IsIso η := inferInstance
   let e := asIso η
-  letI : Module Γ(Y, ⊤) Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
+  letI : Module Γ(Y, ⊤) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
     Module.compHom _ f.appTop.hom
   exact
     { toFun := e.hom.val.app (.op ⊤)
@@ -101,13 +103,13 @@ def sectionsPullbackIsoOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (F : Y
 This is `AlgebraicGeometry.sectionsPullbackIsoOfIsIso` for `X.isoSpec.inv`, with the action
 rewritten through `Stacks.Modules.isoSpec_inv_appTop`: on the spectrum of a ring the canonical
 action is the one of the ring itself rather than the one of the functions on `X`. -/
-def sectionsPullbackIsoSpecEquiv {X : Scheme.{u}} [IsAffine X] (F : X.Modules) :
+def sectionsPullbackIsoSpecEquiv {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (F : X.Modules) :
     Γ(F, ⊤) ≃ₗ[Γ(X, ⊤)]
-      (moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
-        ((Scheme.Modules.pullback X.isoSpec.inv).obj F) := by
-  letI : Module Γ(X, ⊤) Γ((Scheme.Modules.pullback X.isoSpec.inv).obj F, ⊤) :=
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F) := by
+  letI : Module Γ(X, ⊤) Γ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F, ⊤) :=
     Module.compHom _ X.isoSpec.inv.appTop.hom
-  let e : Γ(F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ((Scheme.Modules.pullback X.isoSpec.inv).obj F, ⊤) :=
+  let e : Γ(F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F, ⊤) :=
     sectionsPullbackIsoOfIsIso X.isoSpec.inv F
   exact
     { toFun := e
@@ -118,7 +120,7 @@ def sectionsPullbackIsoSpecEquiv {X : Scheme.{u}} [IsAffine X] (F : X.Modules) :
       map_smul' := fun r t => by
         rw [RingHom.id_apply]
         refine (e.map_smul r t).trans ?_
-        exact congrArg (fun φ : Γ(X, ⊤) ⟶ Γ(Spec Γ(X, ⊤), ⊤) =>
+        exact congrArg (fun φ : Γ(X, ⊤) ⟶ Γ(AlgebraicGeometry.Spec Γ(X, ⊤), ⊤) =>
           (CommRingCat.Hom.hom φ) r • e t) (Stacks.Modules.isoSpec_inv_appTop (T := X)) }
 
 /-- **The affine pullback dictionary over an affine scheme which is not a spectrum.** For a
@@ -129,27 +131,28 @@ pullback of `M̃` along `f` are `Γ(X, ⊤) ⊗_A M`, linearly over `Γ(X, ⊤)`
 This is Stacks 01I9 (`AlgebraicGeometry.pullbackTildeIso`) read on `X` instead of on
 `Spec Γ(X, ⊤)`, the comparison of the two being
 `AlgebraicGeometry.sectionsPullbackIsoSpecEquiv`. -/
-def affineSectionsPullbackTildeEquiv {A : CommRingCat.{u}} {X : Scheme.{u}} [IsAffine X]
-    (f : X ⟶ Spec A) (M : ModuleCat.{u} A) :
-    letI : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso A).inv ≫ f.appTop).hom.toAlgebra
-    Γ((Scheme.Modules.pullback f).obj (tilde M), ⊤) ≃ₗ[Γ(X, ⊤)] (Γ(X, ⊤) ⊗[A] M) := by
-  let φ : A ⟶ Γ(X, ⊤) := (Scheme.ΓSpecIso A).inv ≫ f.appTop
+def affineSectionsPullbackTildeEquiv {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (f : X ⟶ AlgebraicGeometry.Spec A) (M : ModuleCat.{u} A) :
+    letI : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ f.appTop).hom.toAlgebra
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (AlgebraicGeometry.tilde M), ⊤) ≃ₗ[Γ(X, ⊤)] (Γ(X, ⊤) ⊗[A] M) := by
+  let φ : A ⟶ Γ(X, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ f.appTop
   letI : Algebra A Γ(X, ⊤) := φ.hom.toAlgebra
-  have hf : X.isoSpec.inv ≫ f = Spec.map φ := by
-    rw [← Scheme.isoSpec_inv_naturality, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
-  let e := sectionsPullbackIsoSpecEquiv ((Scheme.Modules.pullback f).obj (tilde M))
-  let e' := (Scheme.Modules.pullbackComp X.isoSpec.inv f ≪≫
-      Scheme.Modules.pullbackCongr hf).app (tilde M) ≪≫
+  have hf : X.isoSpec.inv ≫ f = AlgebraicGeometry.Spec.map φ := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, AlgebraicGeometry.Scheme.isoSpec_Spec_inv, ← AlgebraicGeometry.Spec.map_comp]
+  let e := sectionsPullbackIsoSpecEquiv ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (AlgebraicGeometry.tilde M))
+  let e' := (AlgebraicGeometry.Scheme.Modules.pullbackComp X.isoSpec.inv f ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackCongr hf).app (AlgebraicGeometry.tilde M) ≪≫
     (pullbackTildeIso A Γ(X, ⊤) φ).app M
-  let e'' := (moduleSpecΓFunctor (R := Γ(X, ⊤))).mapIso e' ≪≫
-    (tilde.toTildeΓNatIso (R := Γ(X, ⊤))).symm.app ((ModuleCat.extendScalars φ.hom).obj M)
+  let e'' := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).mapIso e' ≪≫
+    (AlgebraicGeometry.tilde.toTildeΓNatIso (R := Γ(X, ⊤))).symm.app ((ModuleCat.extendScalars φ.hom).obj M)
   exact e.trans e''.toLinearEquiv
 
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05ID, ring-theoretic form.** Let `R → S` be a ring map of finite
 presentation, let `N` be a finitely presented `S`-module which is flat over `R` and let `q` be a
@@ -208,3 +211,4 @@ theorem exists_elementaryEtaleLocalization_projective_baseChange
 end Module
 
 end
+end Stacks

@@ -52,11 +52,13 @@ are the same morphism of complexes read in degree zero, the rewrite reports that
 its own pattern; `exact Category.id_comp _` closes the same goal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
   (F : A ⥤ B) [F.Additive] [F.PreservesHomology] [F.PreservesInjectiveObjects]
@@ -99,7 +101,7 @@ theorem singleMapHomologicalComplex_inv_app_f_zero (M : A) :
 /-- **The augmentation of the image resolution in degree zero** is `F` applied to the augmentation
 of `I` in degree zero: the comparison of the two readings of `F(M[0])` is the identity there. -/
 theorem mapOfPreservesInjectives_ι_f_zero {M : A} (I : InjectiveResolution M) :
-    (I.mapOfPreservesInjectives F).ι.f 0 = F.map (I.ι.f 0) := by
+    ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) F)).ι.f 0 = F.map (I.ι.f 0) := by
   change (((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℕ) 0).inv.app M ≫
     (F.mapHomologicalComplex (ComplexShape.up ℕ)).map I.ι).f 0) = _
   rw [HomologicalComplex.comp_f, singleMapHomologicalComplex_inv_app_f_zero F M]
@@ -119,13 +121,13 @@ comparison between two derived functors built from two different chosen resoluti
 made. -/
 theorem desc_mapOfPreservesInjectives_f_zero {M : A} (I : InjectiveResolution M)
     (J : InjectiveResolution (F.obj M)) :
-    J.ι.f 0 ≫ (InjectiveResolution.desc (𝟙 (F.obj M)) (I.mapOfPreservesInjectives F) J).f 0 =
+    J.ι.f 0 ≫ (InjectiveResolution.desc (𝟙 (F.obj M)) ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) F)) J).f 0 =
       F.map (I.ι.f 0) := by
-  have h := InjectiveResolution.desc_commutes (𝟙 (F.obj M)) (I.mapOfPreservesInjectives F) J
+  have h := InjectiveResolution.desc_commutes (𝟙 (F.obj M)) ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) F)) J
   have h0 : (J.ι ≫ InjectiveResolution.desc (𝟙 (F.obj M))
-        (I.mapOfPreservesInjectives F) J).f 0 =
+        ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) F)) J).f 0 =
       ((CochainComplex.single₀ B).map (𝟙 (F.obj M)) ≫
-        (I.mapOfPreservesInjectives F).ι).f 0 := by rw [h]
+        ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) F)).ι).f 0 := by rw [h]
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f] at h0
   rw [h0, CategoryTheory.Functor.map_id, HomologicalComplex.id_f]
   rw [mapOfPreservesInjectives_ι_f_zero]
@@ -134,3 +136,4 @@ theorem desc_mapOfPreservesInjectives_f_zero {M : A} (I : InjectiveResolution M)
 end CategoryTheory.InjectiveResolution
 
 end
+end Stacks

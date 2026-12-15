@@ -44,17 +44,19 @@ chart base change needs its continuity, and that is derived from the dense-subsi
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU), the Comparison Lemma
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [instance] AlgebraicGeometry.Space.thickeningChartBaseChange_isDenseSubsite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 attribute [local instance] hasLimitsOfShape_structuredArrow_thickeningChartBaseChange
@@ -76,3 +78,4 @@ instance isEquivalence_sheafPushforward_thickeningChartBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,9 +34,10 @@ change.
 * [Stacks Project, Tag 02WT](https://stacks.math.columbia.edu/tag/02WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -118,3 +119,4 @@ instance isEtaleEquivalenceRelation_restrict (j : Stacks.Groupoids.PreRelation R
 end AlgebraicGeometry.Space
 
 end
+end Stacks

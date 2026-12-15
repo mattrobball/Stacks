@@ -35,15 +35,17 @@ it.
 * [Stacks Project, Tag 0GBD](https://stacks.math.columbia.edu/tag/0GBD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An atlas as in Definition 0AIM of a formal algebraic space is an affine étale covering. -/
 theorem exists_isAffineEtaleCover_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
@@ -68,7 +70,7 @@ section
 variable {X Y V Xi : FppfSheaf B S hS} (f : X ⟶ Y) (v : V ⟶ Y) (x : Xi ⟶ X)
 
 /-- The base change `V ×_Y Xᵢ ⟶ V ×_Y X` of a morphism `x : Xᵢ ⟶ X`. -/
-def pullbackCompMap : pullback v (x ≫ f) ⟶ pullback v f :=
+def pullbackCompMap : Limits.pullback v (x ≫ f) ⟶ Limits.pullback v f :=
   pullback.lift (pullback.fst v (x ≫ f)) (pullback.snd v (x ≫ f) ≫ x)
     (by simpa only [Category.assoc] using pullback.condition (f := v) (g := x ≫ f))
 
@@ -110,12 +112,12 @@ theorem exists_affineEtaleCover_pullback_of_atlas
     {X Y V : FppfSheaf B S hS} (f : X ⟶ Y) (v : V ⟶ Y) (hv : IsRepresentableEtale B S hS v)
     {I : Type (u + 1)} {Xi : I → FppfSheaf B S hS} (x : ∀ i, Xi i ⟶ X)
     (hx : IsAffineEtaleCover B S hS Xi x) :
-    ∃ (L : Type (u + 1)) (U : L → FppfSheaf B S hS) (a : ∀ l, U l ⟶ pullback v f)
+    ∃ (L : Type (u + 1)) (U : L → FppfSheaf B S hS) (a : ∀ l, U l ⟶ Limits.pullback v f)
       (ι : L → I) (r : ∀ l, U l ⟶ Xi (ι l)),
       IsAffineEtaleCover B S hS U a ∧ (∀ l, IsRepresentableEtale B S hS (r l)) ∧
         ∀ l, a l ≫ pullback.snd v f = r l ≫ x (ι l) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hT : ∀ i, IsFormalAlgebraicSpace B S hS (pullback v (x i ≫ f)) := fun i ↦
+  have hT : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback v (x i ≫ f)) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_isRepresentableEtale_of_isAffineFormal B S hS hEt v
       (x i ≫ f) (hx.1 i) hv
   choose K W c hc using fun i ↦ exists_isAffineEtaleCover_of_isFormalAlgebraicSpace B S hS (hT i)
@@ -125,7 +127,7 @@ theorem exists_affineEtaleCover_pullback_of_atlas
   · exact IsRepresentableEtale.comp B S hS ((hc l.1).2.1 l.2)
       (isRepresentableEtale_of_isPullback B S hS (isPullback_pullbackCompMap B S hS f v (x l.1))
         (hx.2.1 l.1))
-  · exact Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
+  · exact CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
       (fun i ↦ pullbackCompMap B S hS f v (x i)) c
       (isLocallySurjective_sigmaDesc_of_isPullback B S hS (pullback.snd v f)
         (fun i ↦ isPullback_pullbackCompMap B S hS f v (x i)) hx.2.2) fun i ↦ (hc i).2.2
@@ -139,7 +141,7 @@ theorem exists_affineEtaleCover_pullback_of_isFormalAlgebraicSpace
     (hEt : RepresentableEtaleOverAffineIsFormal B S hS)
     {X Y V : FppfSheaf B S hS} (f : X ⟶ Y) (v : V ⟶ Y) (hX : IsFormalAlgebraicSpace B S hS X)
     (hv : IsRepresentableEtale B S hS v) :
-    ∃ (L : Type (u + 1)) (U : L → FppfSheaf B S hS) (a : ∀ l, U l ⟶ pullback v f),
+    ∃ (L : Type (u + 1)) (U : L → FppfSheaf B S hS) (a : ∀ l, U l ⟶ Limits.pullback v f),
       IsAffineEtaleCover B S hS U a := by
   obtain ⟨I, Xi, x, hx⟩ := exists_isAffineEtaleCover_of_isFormalAlgebraicSpace B S hS hX
   obtain ⟨L, U, a, -, -, hU, -⟩ :=
@@ -149,3 +151,4 @@ theorem exists_affineEtaleCover_pullback_of_isFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

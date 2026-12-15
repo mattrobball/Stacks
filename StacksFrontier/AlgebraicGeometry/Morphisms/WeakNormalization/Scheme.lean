@@ -37,36 +37,38 @@ affine neighbourhood formulation directly. Reducedness of schemes is expressed b
 * [Stacks Project, Tag 0EUQ](https://stacks.math.columbia.edu/tag/0EUQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is seminormal if every point has an affine open neighbourhood whose ring of
 sections is seminormal. -/
 @[stacks 0EUN "part (1)"]
-abbrev IsSeminormal (X : Scheme.{u}) : Prop :=
+abbrev IsSeminormal (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   IsLocally (fun (R : Type u) [CommRing R] => IsSeminormalRing R) X
 
 /-- A scheme is absolutely weakly normal if every point has an affine open neighbourhood
 whose ring of sections is absolutely weakly normal. -/
 @[stacks 0EUN "part (2)"]
-abbrev IsAbsolutelyWeaklyNormal (X : Scheme.{u}) : Prop :=
+abbrev IsAbsolutelyWeaklyNormal (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   IsLocally (fun (R : Type u) [CommRing R] => IsAbsolutelyWeaklyNormalRing R) X
 
 /-- **Stacks Project, Tag 0EUQ.** A seminormal scheme is reduced. -/
 @[stacks 0EUQ "seminormal schemes"]
-theorem seminormal_isReduced {X : Scheme.{u}} (hX : IsSeminormal X) :
-    IsReduced X :=
+theorem seminormal_isReduced {X : AlgebraicGeometry.Scheme.{u}} (hX : IsSeminormal X) :
+    AlgebraicGeometry.IsReduced X :=
   (isReduced_iff_isLocally_isReduced X).2 fun x =>
     let ⟨U, hx, hU⟩ := hX x
     ⟨U, hx, seminormalRing_isReduced hU⟩
 
 /-- **Stacks Project, Tag 0EUQ.** An absolutely weakly normal scheme is reduced. -/
 @[stacks 0EUQ "absolutely weakly normal schemes"]
-theorem absolutelyWeaklyNormal_isReduced {X : Scheme.{u}}
-    (hX : IsAbsolutelyWeaklyNormal X) : IsReduced X :=
+theorem absolutelyWeaklyNormal_isReduced {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : IsAbsolutelyWeaklyNormal X) : AlgebraicGeometry.IsReduced X :=
   seminormal_isReduced fun x =>
     let ⟨U, hx, hU⟩ := hX x
     ⟨U, hx, hU.1⟩
@@ -74,3 +76,4 @@ theorem absolutelyWeaklyNormal_isReduced {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

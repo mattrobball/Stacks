@@ -22,9 +22,11 @@ agree.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Limits.Preadditive
+open scoped _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -38,11 +40,12 @@ Mathlib's instances `[Preadditive C] [HasFiniteBiproducts C]`. -/
   if and only if it has a zero object and binary direct sums. Mathlib has no `Additive` class: an
   additive category is a category with `[Preadditive C] [HasFiniteBiproducts C]`."]
 theorem tfae_hasFiniteProducts :
-    List.TFAE [HasFiniteProducts C, HasFiniteBiproducts C,
-      HasZeroObject C ∧ HasBinaryBiproducts C] := by
-  tfae_have 1 → 2 := fun _ => HasFiniteBiproducts.of_hasFiniteProducts
-  tfae_have 2 → 3 := fun _ => ⟨inferInstance, hasBinaryBiproducts_of_finite_biproducts C⟩
+    List.TFAE [Limits.HasFiniteProducts C, Limits.HasFiniteBiproducts C,
+      Limits.HasZeroObject C ∧ Limits.HasBinaryBiproducts C] := by
+  tfae_have 1 → 2 := fun _ => Limits.HasFiniteBiproducts.of_hasFiniteProducts
+  tfae_have 2 → 3 := fun _ => ⟨inferInstance, Limits.hasBinaryBiproducts_of_finite_biproducts C⟩
   tfae_have 3 → 1 := fun ⟨_, _⟩ => hasFiniteProducts_of_has_binary_and_terminal
   tfae_finish
 
 end CategoryTheory.Limits.Preadditive
+end Stacks

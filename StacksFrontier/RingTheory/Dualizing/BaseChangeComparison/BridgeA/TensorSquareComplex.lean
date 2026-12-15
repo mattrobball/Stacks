@@ -113,10 +113,10 @@ variable {S T S' T' : Type u} [CommRing S] [CommRing T] [CommRing S'] [CommRing 
 `Dualizing.extendRestrictScalarsComplexIso` at a complex `K` is the module-level projection formula
 `Dualizing.extendRestrictScalarsModuleIso` at `K^n`, followed by the inclusion of the antidiagonal
 summand of bidegree `(0, n)` of the total tensor product with the algebra placed in degree zero. -/
-theorem extendRestrictScalarsComplexIso_hom_app_f (g : S →+* T)
+theorem _root_.Stacks.Dualizing.extendRestrictScalarsComplexIso_hom_app_f (g : S →+* T)
     (K : CochainComplex (ModuleCat.{u} S) ℤ) (n : ℤ) :
-    ((extendRestrictScalarsComplexIso g).hom.app K).f n =
-      (extendRestrictScalarsModuleIso g).hom.app (K.X n) ≫
+    ((Stacks.Dualizing.extendRestrictScalarsComplexIso g).hom.app K).f n =
+      (Stacks.Dualizing.extendRestrictScalarsModuleIso g).hom.app (K.X n) ≫
         HomologicalComplex.ιTensorObj
           ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
             ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K 0 n n (zero_add n) :=
@@ -127,7 +127,7 @@ two functors `CochainComplex (ModuleCat X) ℤ ⥤ CochainComplex (ModuleCat Z) 
 `F : ModuleCat X ⥤ ModuleCat Y` and `G : ModuleCat Y ⥤ ModuleCat Z` — apply `F ⋙ G` in each degree,
 or apply `F` in each degree and then `G` in each degree — agree, componentwise by the identity.
 This is `CategoryTheory.Functor.mapHomologicalComplexCompIso` at the identity of `F ⋙ G`. -/
-def mapComplexCompIso {X Y Z : Type u} [CommRing X] [CommRing Y] [CommRing Z]
+def _root_.Stacks.Dualizing.mapComplexCompIso {X Y Z : Type u} [CommRing X] [CommRing Y] [CommRing Z]
     (F : ModuleCat.{u} X ⥤ ModuleCat.{u} Y) (G : ModuleCat.{u} Y ⥤ ModuleCat.{u} Z)
     [F.Additive] [G.Additive] [(F ⋙ G).Additive] :
     F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -143,36 +143,36 @@ variable (g : S →+* T) (p : S →+* S') (w : T →+* T') (h : S' →+* T')
 /-- **The pushout comparison of the square, on cochain complexes.**
 `MilnorPatching.pushoutBaseChange` degreewise: extending along `w` and restricting along `h` is
 restricting along `g` and extending along `p`, for a pushout square. -/
-def pushoutBaseChangeComplex (hp : MilnorPatching.IsPushoutSquare g p w h comm) :
+def _root_.Stacks.Dualizing.pushoutBaseChangeComplex (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm) :
     (ModuleCat.extendScalars.{u, u, u} w).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (ModuleCat.restrictScalars.{u} h).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       (ModuleCat.restrictScalars.{u} g).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ) :=
-  mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} w) (ModuleCat.restrictScalars.{u} h) ≪≫
+  Stacks.Dualizing.mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} w) (ModuleCat.restrictScalars.{u} h) ≪≫
     NatIso.mapHomologicalComplex
-      (MilnorPatching.pushoutBaseChange.{u} g p w h comm hp) (ComplexShape.up ℤ) ≪≫
-    (mapComplexCompIso (ModuleCat.restrictScalars.{u} g)
+      (Stacks.MilnorPatching.pushoutBaseChange.{u} g p w h comm hp) (ComplexShape.up ℤ) ≪≫
+    (Stacks.Dualizing.mapComplexCompIso (ModuleCat.restrictScalars.{u} g)
       (ModuleCat.extendScalars.{u, u, u} p)).symm
 
 /-- **The two extensions of scalars across the square agree, on cochain complexes.**
 `Dualizing.extendScalarsSquareIso` degreewise. -/
-def extendScalarsSquareIsoComplex :
+def _root_.Stacks.Dualizing.extendScalarsSquareIsoComplex :
     (ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (ModuleCat.extendScalars.{u, u, u} h).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       (ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (ModuleCat.extendScalars.{u, u, u} w).mapHomologicalComplex (ComplexShape.up ℤ) :=
-  mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} p)
+  Stacks.Dualizing.mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} p)
       (ModuleCat.extendScalars.{u, u, u} h) ≪≫
     NatIso.mapHomologicalComplex
-      (extendScalarsSquareIso g p w h comm) (ComplexShape.up ℤ) ≪≫
-    (mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} g)
+      (Stacks.Dualizing.extendScalarsSquareIso g p w h comm) (ComplexShape.up ℤ) ≪≫
+    (Stacks.Dualizing.mapComplexCompIso (ModuleCat.extendScalars.{u, u, u} g)
       (ModuleCat.extendScalars.{u, u, u} w)).symm
 
 /-- **The lifted algebra of the square, in degree zero.**  The base change along `p` of the algebra
 `T` placed in degree zero is the algebra `T'` placed in degree zero: the degreewise base change of
 a complex concentrated in degree zero is concentrated in degree zero, and there
 `Dualizing.pushoutAlgebraIso` identifies `S' ⊗_S T` with `T'`. -/
-def pushoutAlgebraIsoComplex (hp : MilnorPatching.IsPushoutSquare g p w h comm) :
+def _root_.Stacks.Dualizing.pushoutAlgebraIsoComplex (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm) :
     ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
           ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) ≅
@@ -181,7 +181,7 @@ def pushoutAlgebraIsoComplex (hp : MilnorPatching.IsPushoutSquare g p w h comm) 
   (HomologicalComplex.singleMapHomologicalComplex (ModuleCat.extendScalars.{u, u, u} p)
       (ComplexShape.up ℤ) 0).app ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T)) ≪≫
     (CochainComplex.singleFunctor (ModuleCat.{u} S') 0).mapIso
-      (pushoutAlgebraIso g p w h comm hp)
+      (Stacks.Dualizing.pushoutAlgebraIso g p w h comm hp)
 
 /-- **The module-level pairing with the lax structure map.** The base change along `p` of the
 projection formula at `g` is the pushout comparison, the identification of the two extensions of
@@ -190,21 +190,21 @@ factor, and the lax structure map `CategoryTheory.Functor.LaxMonoidal.μ` of ext
 along `p`. This is `Dualizing.extendRestrictScalarsModuleIso_square`, which has the oplax
 structure map `CategoryTheory.Functor.OplaxMonoidal.δ` and the lifted algebra on its left-hand
 side instead. -/
-theorem extendRestrictScalarsModuleIso_square_mu
-    (hp : MilnorPatching.IsPushoutSquare g p w h comm) (M : ModuleCat.{u} S) :
+theorem _root_.Stacks.Dualizing.extendRestrictScalarsModuleIso_square_mu
+    (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm) (M : ModuleCat.{u} S) :
     (ModuleCat.extendScalars.{u, u, u} p).map
-        ((extendRestrictScalarsModuleIso g).hom.app M) =
-      (MilnorPatching.pushoutBaseChange.{u} g p w h comm hp).inv.app
+        ((Stacks.Dualizing.extendRestrictScalarsModuleIso g).hom.app M) =
+      (Stacks.MilnorPatching.pushoutBaseChange.{u} g p w h comm hp).inv.app
             ((ModuleCat.extendScalars.{u, u, u} g).obj M) ≫
           (ModuleCat.restrictScalars.{u} h).map
-              ((extendScalarsSquareIso g p w h comm).inv.app M) ≫
-            (extendRestrictScalarsModuleIso h).hom.app
+              ((Stacks.Dualizing.extendScalarsSquareIso g p w h comm).inv.app M) ≫
+            (Stacks.Dualizing.extendRestrictScalarsModuleIso h).hom.app
                 ((ModuleCat.extendScalars.{u, u, u} p).obj M) ≫
-              ((pushoutAlgebraIso g p w h comm hp).inv ▷
+              ((Stacks.Dualizing.pushoutAlgebraIso g p w h comm hp).inv ▷
                   ((ModuleCat.extendScalars.{u, u, u} p).obj M)) ≫
                 μ (ModuleCat.extendScalars.{u, u, u} p)
                   ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T)) M := by
-  have key := extendRestrictScalarsModuleIso_square g p w h comm hp M
+  have key := Stacks.Dualizing.extendRestrictScalarsModuleIso_square g p w h comm hp M
   simp only [← Category.assoc] at key ⊢
   rw [← key]
   simp only [Category.assoc]
@@ -218,49 +218,49 @@ along `p`, is the same formula at `h` read across the square: the pushout compar
 identification of the two extensions of scalars along the diagonal, the formula at `h`, the lifted
 algebra in the tensor factor, and the monoidality isomorphism
 `CochainComplex.ExtendScalars.extendScalarsMonoidalIso` of degreewise extension of scalars. -/
-theorem extendRestrictScalarsComplexIso_square
-    (hp : MilnorPatching.IsPushoutSquare g p w h comm)
+theorem _root_.Stacks.Dualizing.extendRestrictScalarsComplexIso_square
+    (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm)
     (K : CochainComplex (ModuleCat.{u} S) ℤ) :
     ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        ((extendRestrictScalarsComplexIso g).hom.app K) =
-      (pushoutBaseChangeComplex g p w h comm hp).inv.app
+        ((Stacks.Dualizing.extendRestrictScalarsComplexIso g).hom.app K) =
+      (Stacks.Dualizing.pushoutBaseChangeComplex g p w h comm hp).inv.app
             (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K) ≫
           ((ModuleCat.restrictScalars.{u} h).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              ((extendScalarsSquareIsoComplex g p w h comm).inv.app K) ≫
-            (extendRestrictScalarsComplexIso h).hom.app
+              ((Stacks.Dualizing.extendScalarsSquareIsoComplex g p w h comm).inv.app K) ≫
+            (Stacks.Dualizing.extendRestrictScalarsComplexIso h).hom.app
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K) ≫
-              ((pushoutAlgebraIsoComplex g p w h comm hp).inv ▷
+              ((Stacks.Dualizing.pushoutAlgebraIsoComplex g p w h comm hp).inv ▷
                   (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj K)) ≫
-                (CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
+                (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
                   ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
                     ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K).hom := by
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
   exact Stacks.CategoryTheory.eq_of_glued_factorizations _
     ((ModuleCat.extendScalars.{u, u, u} p).map
-      ((extendRestrictScalarsModuleIso g).hom.app (K.X n)))
+      ((Stacks.Dualizing.extendRestrictScalarsModuleIso g).hom.app (K.X n)))
     ((ModuleCat.extendScalars.{u, u, u} p).map
       (HomologicalComplex.ιTensorObj
         ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
           ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K 0 n n (zero_add n)))
     (Eq.trans
       (congrArg (ModuleCat.extendScalars.{u, u, u} p).map
-        (extendRestrictScalarsComplexIso_hom_app_f g K n))
+        (Stacks.Dualizing.extendRestrictScalarsComplexIso_hom_app_f g K n))
       ((ModuleCat.extendScalars.{u, u, u} p).map_comp _ _))
     _ _ _
-    ((extendRestrictScalarsModuleIso h).hom.app
+    ((Stacks.Dualizing.extendRestrictScalarsModuleIso h).hom.app
       ((ModuleCat.extendScalars.{u, u, u} p).obj (K.X n)))
     (HomologicalComplex.ιTensorObj
       ((CochainComplex.singleFunctor (ModuleCat.{u} S') 0).obj
         ((ModuleCat.restrictScalars.{u} h).obj (ModuleCat.of T' T')))
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) 0 n n (zero_add n))
-    (extendRestrictScalarsComplexIso_hom_app_f h
+    (Stacks.Dualizing.extendRestrictScalarsComplexIso_hom_app_f h
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) n)
     _ _
-    ((pushoutAlgebraIso g p w h comm hp).inv ▷
+    ((Stacks.Dualizing.pushoutAlgebraIso g p w h comm hp).inv ▷
       ((ModuleCat.extendScalars.{u, u, u} p).obj (K.X n)))
     (HomologicalComplex.ιTensorObj
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -271,13 +271,13 @@ theorem extendRestrictScalarsComplexIso_square
     (Stacks.HomComplex.Currying.ιTensorObj_comp_whiskerRight
       (L := ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K)
-      ((pushoutAlgebraIsoComplex g p w h comm hp).inv) (0 : ℤ) n n (zero_add n))
+      ((Stacks.Dualizing.pushoutAlgebraIsoComplex g p w h comm hp).inv) (0 : ℤ) n n (zero_add n))
     (μ (ModuleCat.extendScalars.{u, u, u} p)
       ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T)) (K.X n))
-    (CochainComplex.ExtendScalars.ι_extendScalarsMonoidalIso_hom p
+    (Stacks.CochainComplex.ExtendScalars.ι_extendScalarsMonoidalIso_hom p
       ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
         ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K n 0 n (zero_add n))
-    (extendRestrictScalarsModuleIso_square_mu g p w h comm hp (K.X n))
+    (Stacks.Dualizing.extendRestrictScalarsModuleIso_square_mu g p w h comm hp (K.X n))
 
 /-- **The chain-level pairing in the shape of the module-level one.**
 `Dualizing.extendRestrictScalarsComplexIso_square` read with the two invertible factors on the
@@ -286,27 +286,27 @@ left-hand side, which is the orientation of
 changed along `p`, the oplax structure map of degreewise extension of scalars, and the lifted
 algebra in the tensor factor, against the formula at `h` read across the square. The oplax
 structure map is the inverse of `CochainComplex.ExtendScalars.extendScalarsMonoidalIso`. -/
-theorem extendRestrictScalarsComplexIso_square_inv
-    (hp : MilnorPatching.IsPushoutSquare g p w h comm)
+theorem _root_.Stacks.Dualizing.extendRestrictScalarsComplexIso_square_inv
+    (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm)
     (K : CochainComplex (ModuleCat.{u} S) ℤ) :
     ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          ((extendRestrictScalarsComplexIso g).hom.app K) ≫
-        (CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
+          ((Stacks.Dualizing.extendRestrictScalarsComplexIso g).hom.app K) ≫
+        (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
             ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
               ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K).inv ≫
-          ((pushoutAlgebraIsoComplex g p w h comm hp).hom ▷
+          ((Stacks.Dualizing.pushoutAlgebraIsoComplex g p w h comm hp).hom ▷
             (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K)) =
-      (pushoutBaseChangeComplex g p w h comm hp).inv.app
+      (Stacks.Dualizing.pushoutBaseChangeComplex g p w h comm hp).inv.app
             (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K) ≫
           ((ModuleCat.restrictScalars.{u} h).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              ((extendScalarsSquareIsoComplex g p w h comm).inv.app K) ≫
-            (extendRestrictScalarsComplexIso h).hom.app
+              ((Stacks.Dualizing.extendScalarsSquareIsoComplex g p w h comm).inv.app K) ≫
+            (Stacks.Dualizing.extendRestrictScalarsComplexIso h).hom.app
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K) :=
   Stacks.CategoryTheory.comp_cancel_two _ _ _ _ _ _ _ _
-    (extendRestrictScalarsComplexIso_square g p w h comm hp K)
+    (Stacks.Dualizing.extendRestrictScalarsComplexIso_square g p w h comm hp K)
     (Iso.hom_inv_id _)
     (by
       rw [← MonoidalCategory.comp_whiskerRight, Iso.inv_hom_id,

@@ -149,7 +149,7 @@ def higherDirectImageTensorUnitIso :
           (Scheme.unitModule Y)) ≅
       topDirectImageTensor f F (Scheme.unitModule Y) n :=
   tensorUnitIso (topDirectImage f F n) ≪≫
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).mapIso
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).mapIso
       (tensorGlobalSectionUnitIso f F)
 
 /-- The isomorphism above is the canonical map of conclusion (b) at `G = 𝒪_Y`. -/
@@ -158,7 +158,7 @@ theorem higherDirectImageTensorUnitIso_hom :
       higherDirectImageTensorMap f F (Scheme.unitModule Y) n := by
   rw [higherDirectImageTensorMap_structureModule f F n]
   change tensorUnitHom (topDirectImage f F n) ≫
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
       (tensorGlobalSectionUnitIso f F).hom = _
   rw [tensorGlobalSectionUnitIso_hom f F]
 

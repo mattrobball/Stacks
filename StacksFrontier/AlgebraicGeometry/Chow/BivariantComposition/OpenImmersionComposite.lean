@@ -172,7 +172,7 @@ include hιi in
 /-- For a test scheme `t : T ⟶ V`, the base change of `iV : Z ⟶ V` along `t` is the base change of
 `i = iV ≫ ι : Z ⟶ U` along `t ≫ ι`, the open immersion `ι` being a monomorphism. -/
 def openRestrictionPullbackIso {T : Scheme.{u}} (t : T ⟶ V) :
-    pullback iV t ≅ pullback i (t ≫ ι) where
+    Limits.pullback iV t ≅ Limits.pullback i (t ≫ ι) where
   hom := pullback.map iV t i (t ≫ ι) (𝟙 Z) (𝟙 T) ι (by simp [hιi]) (by simp)
   inv := pullback.lift (f := iV) (g := t) (pullback.fst i (t ≫ ι)) (pullback.snd i (t ≫ ι)) (by
     rw [← cancel_mono ι, Category.assoc, hιi, pullback.condition, Category.assoc])
@@ -225,7 +225,7 @@ def IsOpenRestriction (cU : BivariantClass C (gysinSystemOfInvertible C) sZ sU i
       cU.cap (t ≫ ι) k (chowGroupCongr C (by rw [Category.assoc, hι]) k α)
 
 /-- For a test scheme `t : T ⟶ X`, the open immersion `V ×_X T ⟶ U ×_X T` induced by `ι`. -/
-abbrev openShrinkTestMap {T : Scheme.{u}} (t : T ⟶ X) : pullback jV t ⟶ pullback j t :=
+abbrev openShrinkTestMap {T : Scheme.{u}} (t : T ⟶ X) : Limits.pullback jV t ⟶ Limits.pullback j t :=
   pullback.map jV t j t ι (𝟙 T) (𝟙 X) (by rw [Category.comp_id, hιj]) (by simp)
 
 omit [IsOpenImmersion j] [IsOpenImmersion jV] [IsOpenImmersion ι] in
@@ -276,7 +276,7 @@ theorem isIso_bivariantBaseChangeMap_openShrinkTestMap {T : Scheme.{u}} (t : T �
       (pullback.snd i (pullback.fst j t) ≫ pullback.snd j t) ≫ t := by
     rw [← hιj, Category.assoc, ← Category.assoc iV, hιi, ← Category.assoc, pullback.condition,
       Category.assoc, Category.assoc, pullback.condition]
-  set n : pullback i (pullback.fst j t) ⟶ pullback jV t := pullback.lift _ _ hn
+  set n : Limits.pullback i (pullback.fst j t) ⟶ Limits.pullback jV t := pullback.lift _ _ hn
   have hnf : n ≫ pullback.fst jV t = pullback.fst i (pullback.fst j t) ≫ iV :=
     pullback.lift_fst _ _ _
   have hns : n ≫ pullback.snd jV t = pullback.snd i (pullback.fst j t) ≫ pullback.snd j t :=
@@ -471,7 +471,7 @@ private theorem restrictComposite_cap_chowGroupRestrict_eq
     (c' : BivariantClass C (gysinSystemOfInvertible C) sZ sN' i' hi' p)
     (H : IsOpenRestriction C sZ sN sN' i i' ιN hi hi' hιN hii p c c') {T : Scheme.{u}}
     (t : T ⟶ V) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sV) k)
-    (hακ : t ≫ sV = (t ≫ κ) ≫ sU) (φ : pullback j' t ⟶ pullback j (t ≫ κ))
+    (hακ : t ≫ sV = (t ≫ κ) ≫ sU) (φ : Limits.pullback j' t ⟶ Limits.pullback j (t ≫ κ))
     [IsOpenImmersion φ] (hφf : φ ≫ pullback.fst j (t ≫ κ) = pullback.fst j' t ≫ ιN)
     (hφs : φ ≫ pullback.snd j (t ≫ κ) = pullback.snd j' t)
     [IsIso (bivariantBaseChangeMap i (pullback.fst j (t ≫ κ)) φ)] :

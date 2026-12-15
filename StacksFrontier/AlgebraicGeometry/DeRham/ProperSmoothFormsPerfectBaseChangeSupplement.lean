@@ -22,13 +22,14 @@ Results about the objects of the module
 beyond those of that module.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction StrictlyPerfect
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 
@@ -62,7 +63,7 @@ Cf. Stacks Tag 0FM0; not registered because it carries the hypotheses `hcoh` and
 stand-ins `PushforwardCoherenceResidue` and `PushforwardTorDimensionResidue` of Stacks Tags 0DJQ
 and 08EV. -/
 public theorem isPerfect_derivedPushforward_relativeDifferentialForms
-    [Smooth f] [IsProper f] [IsNoetherian S]
+    [Smooth f] [IsProper f] [AlgebraicGeometry.IsNoetherian S]
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage S.toRingedSpace f.base))
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct (schemeSite X).O)
@@ -139,3 +140,4 @@ end BaseChange
 end AlgebraicGeometry.ProperSmoothDeRham
 
 end
+end Stacks

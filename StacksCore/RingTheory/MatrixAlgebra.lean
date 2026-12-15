@@ -12,6 +12,7 @@ commutative ring `K` and a `K`-algebra `A`, there is an `L`-algebra isomorphism
 
 @[expose] public section
 
+namespace Stacks
 universe u u₂ u₃
 
 open scoped TensorProduct
@@ -45,3 +46,4 @@ def matrixBaseChange (K : Type u) (L : Type u₂) [CommRing K] [CommRing L] [Alg
       Algebra.TensorProduct.congr AlgEquiv.refl (matrixEquivTensor n K A).symm
 
 end MatrixBaseChange
+end Stacks

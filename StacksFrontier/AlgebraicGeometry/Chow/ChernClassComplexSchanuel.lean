@@ -83,7 +83,7 @@ variable {C : Type*} [Category C] [Abelian C] {K L A B H : C}
 kernel of the projection onto the source of `g₂`.  Its components are the given inclusion and
 zero. -/
 def kerToPullbackSnd (ι : K ⟶ A) {g₁ : A ⟶ H} (w : ι ≫ g₁ = 0) (g₂ : B ⟶ H) :
-    K ⟶ pullback g₁ g₂ :=
+    K ⟶ Limits.pullback g₁ g₂ :=
   pullback.lift ι 0 (by rw [w, zero_comp])
 
 /-- The component of `kerToPullbackSnd` along the projection to the source of `g₁` is the given
@@ -120,7 +120,7 @@ theorem exact_kerToPullbackSnd (ι : K ⟶ A) {g₁ : A ⟶ H} (w : ι ≫ g₁ 
 kernel of the projection onto the source of `g₁`.  Its components are zero and the given
 inclusion. -/
 def kerToPullbackFst (g₁ : A ⟶ H) (κ : L ⟶ B) {g₂ : B ⟶ H} (w : κ ≫ g₂ = 0) :
-    L ⟶ pullback g₁ g₂ :=
+    L ⟶ Limits.pullback g₁ g₂ :=
   pullback.lift 0 κ (by rw [w, zero_comp])
 
 /-- The component of `kerToPullbackFst` along the projection to the source of `g₂` is the given
@@ -169,7 +169,7 @@ theorem isFiniteLocallyFree_pullback_of_exact {K A B H : X.Modules} (ι : K ⟶ 
     (hK : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) K)
     (hB : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) B) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (pullback g₁ g₂) :=
+      (Limits.pullback g₁ g₂) :=
   Stacks.FiniteLocallyFree.isFiniteLocallyFree_of_shortExact
     (ShortComplex.mk (kerToPullbackSnd ι w g₂) (pullback.snd g₁ g₂) (kerToPullbackSnd_snd ι w g₂))
     { exact := exact_kerToPullbackSnd ι w hex g₂
@@ -224,7 +224,7 @@ def ComplexCohomologyComparison.ofCohomologyPresentations
   mono_secondCoboundariesι := smono
   epi_secondπ := sepi
   secondExact := sex
-  schanuel n := pullback (fπ n) (sπ n)
+  schanuel n := Limits.pullback (fπ n) (sπ n)
   isFiniteLocallyFree_schanuel n :=
     have := fmono n
     have := fepi n

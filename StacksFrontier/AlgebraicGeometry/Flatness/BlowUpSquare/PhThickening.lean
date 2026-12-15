@@ -40,26 +40,28 @@ restriction map.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EW2.** Restriction of a ph sheaf along a thickening is a bijection
 of sections. -/
 @[stacks 0EW2]
 theorem BigPHOver.bijective_map_of_isThickening
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (BigPHOver.topology B S hS) (Type v))
     {X X' : BigPHOver B S hS} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((BigPHOver.toScheme B S hS).map i)) :
     Function.Bijective (F.obj.map i.op) := by
   change Stacks.Thickenings.IsThickening (B.inclusion.map i.left) at hi
   let f := B.inclusion.map i.left
-  have : Surjective f := ⟨hi.2⟩
-  have : IsClosedImmersion f := hi.1
-  have : IsProper f := by infer_instance
+  have : AlgebraicGeometry.Surjective f := ⟨hi.2⟩
+  have : AlgebraicGeometry.IsClosedImmersion f := hi.1
+  have : AlgebraicGeometry.IsProper f := by infer_instance
   have : Mono (B.inclusion.map i.left) := by infer_instance
   have hphSmall := surjective_proper_isPHCovering f
   let EBig : PreZeroHypercover.{u + 1} (B.inclusion.obj X'.left) := {
@@ -94,7 +96,7 @@ theorem BigPHOver.bijective_map_of_isThickening
   subst Vtarget
   have hbaseE : Sieve.generate E.2.presieve₀ ∈ B.topology E.1 :=
     Precoverage.generate_mem_toGrothendieck
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb ▸
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb ▸
         (BigPHSite.mem_precoverage_iff B).2 ⟨Vfamily, rfl, hV⟩)
   have hbase : Sieve.generate (Presieve.singleton i.left) ∈ B.topology X'.left := by
     simpa [E, PreZeroHypercover.presieve₀, Presieve.ofArrows_of_unique] using hbaseE
@@ -131,3 +133,4 @@ theorem BigPHOver.bijective_map_of_isThickening
     exact ⟨y, hy⟩
 
 end AlgebraicGeometry
+end Stacks

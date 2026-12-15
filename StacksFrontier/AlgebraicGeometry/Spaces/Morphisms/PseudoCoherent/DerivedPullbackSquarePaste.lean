@@ -27,17 +27,19 @@ alone.
   form in which a comparison over an intersection is moved down a stage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DerivedPullbackComposition
 
@@ -202,3 +204,4 @@ end DerivedPullbackComposition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

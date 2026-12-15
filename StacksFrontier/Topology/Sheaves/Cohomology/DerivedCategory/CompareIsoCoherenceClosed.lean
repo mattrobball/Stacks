@@ -68,7 +68,7 @@ Tags covered: none.  Everything here is a step of a proof, not a clause of a tag
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -225,7 +225,7 @@ def overMapCompareNatIso (O : Opens X.carrier) {T W : Opens X.carrier} (hTW : T 
             (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory)) :=
   Functor.isoWhiskerLeft (jShriek O (underlyingRingSheaf X)).mapDerivedCategory
     (Functor.isoWhiskerRight
-      (RingedSite.overMapDerivedCategoryRestrictIso (Stacks.SheafOfModules.ringedSite X.sheaf)
+      (AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso (Stacks.SheafOfModules.ringedSite X.sheaf)
         hTW.hom).symm
       (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory)
 

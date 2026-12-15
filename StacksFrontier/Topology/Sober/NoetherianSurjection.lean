@@ -22,9 +22,10 @@ of Noetherian open subsets of the source.
   out of a locally Noetherian quasi-sober space has quasi-sober target.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- A continuous surjection out of a Noetherian quasi-sober space has quasi-sober target.
 
@@ -70,7 +71,7 @@ images are open by hypothesis and cover the target by surjectivity, and quasi-so
 on an open cover. -/
 theorem quasiSober_of_isLocallyNoetherianSpace_isOpenMap_surjective {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [QuasiSober X]
-    (hX : IsLocallyNoetherianSpace X) {f : X → Y} (hf : Continuous f) (hopen : IsOpenMap f)
+    (hX : Stacks.TopologicalSpace.IsLocallyNoetherianSpace X) {f : X → Y} (hf : Continuous f) (hopen : IsOpenMap f)
     (hsurj : Function.Surjective f) : QuasiSober Y := by
   classical
   choose U hUopen hUmem hUnoeth using hX
@@ -90,3 +91,4 @@ theorem quasiSober_of_isLocallyNoetherianSpace_isOpenMap_surjective {X Y : Type*
   exact ⟨⟨z, hz⟩, rfl⟩
 
 end
+end Stacks

@@ -72,7 +72,7 @@ on a sheaf of modules over it unfolds that construction, and the kernel does not
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
 
@@ -127,11 +127,11 @@ private lemma comap_pow_of_bijective {A C : Type u} [CommRing A] [CommRing C] (�
 /-- An affine open of the ambient scheme inside the coborder of the range of an immersion
 carries an affine model of the scheme-theoretic intersection. -/
 private theorem exists_affineModel_of_restrict {A C : Scheme.{u}} (f : A ⟶ C)
-    (O : C.Opens) (hO : IsAffineOpen O) (hcl : IsClosedImmersion (f ∣_ O)) :
+    (O : C.Opens) (hO : IsAffineOpen O) (hcl : AlgebraicGeometry.IsClosedImmersion (f ∣_ O)) :
     ∃ (L : Ideal Γ(C, O)) (e : pullback f O.ι ≅ Spec (quotRing L)),
       pullback.snd f O.ι ≫ hO.isoSpec.hom = e.hom ≫ quotImmersion Γ(C, O) L := by
-  let _ : IsClosedImmersion (f ∣_ O) := hcl
-  have : IsClosedImmersion ((f ∣_ O) ≫ hO.isoSpec.hom) := inferInstance
+  let _ : AlgebraicGeometry.IsClosedImmersion (f ∣_ O) := hcl
+  have : AlgebraicGeometry.IsClosedImmersion ((f ∣_ O) ≫ hO.isoSpec.hom) := inferInstance
   obtain ⟨L, e₀, he₀⟩ :=
     (IsClosedImmersion.Spec_iff (f := (f ∣_ O) ≫ hO.isoSpec.hom)).mp inferInstance
   refine ⟨L, pullbackRestrictIsoRestrict f O ≪≫ e₀, ?_⟩
@@ -145,13 +145,13 @@ private theorem exists_affineModel {A C : Scheme.{u}} (f : A ⟶ C) [IsImmersion
     ∃ (L : Ideal Γ(C, O)) (e : pullback f O.ι ≅ Spec (quotRing L)),
       pullback.snd f O.ι ≫ hO.isoSpec.hom = e.hom ≫ quotImmersion Γ(C, O) L :=
   exists_affineModel_of_restrict f O hO (by
-    have h := isClosedImmersion_resLE_of_le_coborderRange f O hOc
+    have h := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange f O hOc
     rwa [Scheme.Hom.resLE_eq_morphismRestrict] at h)
 
 /-- An affine open of the target of a closed immersion carries an affine model of the
 scheme-theoretic preimage. -/
 private theorem exists_affineModel_of_isClosedImmersion {A C : Scheme.{u}} (f : A ⟶ C)
-    [IsClosedImmersion f] (O : C.Opens) (hO : IsAffineOpen O) :
+    [AlgebraicGeometry.IsClosedImmersion f] (O : C.Opens) (hO : IsAffineOpen O) :
     ∃ (L : Ideal Γ(C, O)) (e : pullback f O.ι ≅ Spec (quotRing L)),
       pullback.snd f O.ι ≫ hO.isoSpec.hom = e.hom ≫ quotImmersion Γ(C, O) L :=
   exists_affineModel_of_restrict f O hO
@@ -296,7 +296,7 @@ affine opens `U ⊆ Z₁`, `V ⊆ X` over which the section map of `g` is surjec
 square of the ideal cutting out `Z`. -/
 private theorem mono_immersionConormalSheafMap_of_charts (hc : i₁ ≫ g = i)
     (hch : ∀ (W : Z.Opens) (z : Z), z ∈ W → ∃ (U : Z₁.Opens) (V : X.Opens),
-      IsAffineOpen U ∧ IsAffineOpen V ∧ V ≤ i.coborderRange ∧ IsClosedImmersion (i₁ ∣_ U) ∧
+      IsAffineOpen U ∧ IsAffineOpen V ∧ V ≤ i.coborderRange ∧ AlgebraicGeometry.IsClosedImmersion (i₁ ∣_ U) ∧
       ∃ hUV : U ≤ g ⁻¹ᵁ V, i₁ ⁻¹ᵁ U = i ⁻¹ᵁ V ∧ z ∈ i ⁻¹ᵁ V ∧ i ⁻¹ᵁ V ≤ W ∧
         Function.Surjective (g.appLE V U hUV).hom ∧
         RingHom.ker (g.appLE V U hUV).hom = RingHom.ker (i.app V).hom ^ 2) :

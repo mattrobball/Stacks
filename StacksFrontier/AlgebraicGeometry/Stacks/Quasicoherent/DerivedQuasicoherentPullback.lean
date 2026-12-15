@@ -154,25 +154,27 @@ module universe `u`; they are
 * [Stacks Project, Tag 07BE](https://stacks.math.columbia.edu/tag/07BE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
 attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat FlatFppf.isContinuous_inclusion_topology
-  FlatFppf.isCocontinuous_inclusion_topology GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+  FlatFppf.isCocontinuous_inclusion_topology CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
   FlatFppf.hasSheafify_addCommGrpCat FlatFppf.wEqualsLocallyBijective_addCommGrpCat
   FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat FlatFppf.hasSheafify_associatedTopology_ab
   FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The inverse image `f^* : Mod(𝒪_𝒴) ⥤ Mod(𝒪_𝒳)` of modules on the fppf sites of two
 algebraic stacks along a 1-morphism `f : 𝒳 ⟶ 𝒴`**, that is `AlgebraicGeometry.Stack.modulePullback`
@@ -184,8 +186,8 @@ an `CategoryTheory.eqToHom`. -/
 abbrev fppfModulesPullback : fppfModules B S hS 𝒴 ⥤ fppfModules B S hS 𝒳 :=
   modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
 
 /-- The inverse image of modules along a 1-morphism of algebraic stacks is additive: it does not
 change the modules of sections, only the object at which they are taken. -/
@@ -264,9 +266,9 @@ theorem derivedLocallyQuasicoherentFlatBaseChange_derivedFppfModulePullback
     derivedLocallyQuasicoherentFlatBaseChange B E hE S hS 𝒳
       ((derivedFppfModulePullback B S hS f).obj K) := fun n =>
   (locallyQuasicoherentFlatBaseChangeFppfModules B E hE S hS 𝒳).prop_of_iso
-    (((fppfModulesPullback B S hS f).mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (fppfModulesPullback B S hS f) n)).app K).symm
     (isLocallyQuasicoherentWithFlatBaseChange_fppfModulesPullback B E hE S hS f
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) 𝒳.val.isFiberedInGroupoids _ (hK n))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) 𝒳.val.isFiberedInGroupoids _ (hK n))
 
 /-- **The first assertion of Stacks 07BE at module universe `u`.**  The induced functor
 `f^* : D_{LQCoh^fbc}(𝒪_𝒴) ⥤ D_{LQCoh^fbc}(𝒪_𝒳)`, the left vertical arrow of the square of the
@@ -358,15 +360,15 @@ theorem isLeftDerivable_toDerivedCategoryQuasicoherent_comp_pullback
       ∃ (K' : (derivedLocallyQuasicoherentFlatBaseChange B E hE S hS 𝒴).FullSubcategory)
         (s : K' ⟶ K), derivedQuasicoherentW B E hE S hS 𝒴 s ∧
           (derivedParasiticInLocallyQuasicoherent B E hE S hS (𝒴 := 𝒴)).leftOrthogonal K') :
-    (derivedLocallyQuasicoherentPullback B E hE S hS f ⋙
-        toDerivedCategoryQuasicoherent B E hE S hS 𝒳).IsLeftDerivable
+    (CategoryTheory.Functor.IsLeftDerivable (derivedLocallyQuasicoherentPullback B E hE S hS f ⋙
+        toDerivedCategoryQuasicoherent B E hE S hS 𝒳))
       (derivedQuasicoherentW B E hE S hS 𝒴) := by
   have hW : derivedQuasicoherentW B E hE S hS 𝒴 =
       (derivedParasiticInLocallyQuasicoherent B E hE S hS (𝒴 := 𝒴)).trW :=
     derivedQuasicoherentW_eq_trW B E hE S hS 𝒴
   rw [hW]
-  exact (derivedParasiticInLocallyQuasicoherent B E hE S hS
-    (𝒴 := 𝒴)).isLeftDerivable_trW_of_leftOrthogonal_resolutions _
+  exact (CategoryTheory.ObjectProperty.isLeftDerivable_trW_of_leftOrthogonal_resolutions (derivedParasiticInLocallyQuasicoherent B E hE S hS
+    (𝒴 := 𝒴)) _)
       fun K => by
         obtain ⟨K', s, hs, hK'⟩ := hres K
         exact ⟨K', s, hW ▸ hs, hK'⟩
@@ -401,8 +403,8 @@ theorem isLeftDerivable_of_parasiticFreePart
       derivedLocallyQuasicoherentFlatBaseChange B E hE S hS 𝒴 K →
         derivedLocallyQuasicoherentFlatBaseChange B E hE S hS 𝒴
           (parasiticFreePart B S hS 𝒴 Lsh K)) :
-    (derivedLocallyQuasicoherentPullback B E hE S hS f ⋙
-        toDerivedCategoryQuasicoherent B E hE S hS 𝒳).IsLeftDerivable
+    (CategoryTheory.Functor.IsLeftDerivable (derivedLocallyQuasicoherentPullback B E hE S hS f ⋙
+        toDerivedCategoryQuasicoherent B E hE S hS 𝒳))
       (derivedQuasicoherentW B E hE S hS 𝒴) :=
   isLeftDerivable_toDerivedCategoryQuasicoherent_comp_pullback B E hE S hS f
     fun K => exists_derivedQuasicoherentW_leftOrthogonal_of_extensionProduct B E hE S hS K
@@ -416,3 +418,4 @@ end LeftDerivable
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -61,7 +61,7 @@ namespace AlgebraicGeometry
 
 /-- **The statement of [Stacks, Tag 0572]** for a single fppf covering `𝒰` of `S`: there is an
 fppf covering of `S` refining `𝒰` whose members are locally quasi-finite over `S`. -/
-def HasLocallyQuasiFiniteRefinement {S : Scheme.{u}}
+def _root_.Stacks.AlgebraicGeometry.HasLocallyQuasiFiniteRefinement {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) : Prop :=
   ∃ 𝒱 : S.Cover.{u} Scheme.fppfPrecoverage,
     Nonempty (𝒱.toPreZeroHypercover.Hom 𝒰.toPreZeroHypercover) ∧
@@ -75,8 +75,8 @@ namespace Stacks.Topologies.Fppf
 covering is refined by composites of an étale covering with surjective finite locally free
 morphisms. -/
 theorem etaleFiniteLocallyFreeDominates_of_hasLocallyQuasiFiniteRefinement {S : Scheme.{u}}
-    (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) (h𝒰 : HasLocallyQuasiFiniteRefinement 𝒰) :
-    EtaleFiniteLocallyFreeDominates 𝒰 := by
+    (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) (h𝒰 : AlgebraicGeometry.HasLocallyQuasiFiniteRefinement 𝒰) :
+    AlgebraicGeometry.EtaleFiniteLocallyFreeDominates 𝒰 := by
   classical
   obtain ⟨𝒵, ⟨r⟩, hprops⟩ := h𝒰
   have hmap (k : 𝒵.I₀) : Flat (𝒵.f k) ∧ LocallyOfFinitePresentation (𝒵.f k) := by
@@ -89,12 +89,12 @@ theorem etaleFiniteLocallyFreeDominates_of_hasLocallyQuasiFiniteRefinement {S : 
     obtain ⟨k, x, hx⟩ := 𝒵.exists_eq s
     exact ⟨k, ⟨x, hx⟩⟩
   let I : Type u := Σ j, 𝒵.X j
-  have hqf (a : I) : quasiFiniteAt (𝒵.f a.1) a.2 :=
-    (forall_quasiFiniteAt_iff (𝒵.f a.1)).2 (hprops a.1) a.2
+  have hqf (a : I) : AlgebraicGeometry.quasiFiniteAt (𝒵.f a.1) a.2 :=
+    (AlgebraicGeometry.forall_quasiFiniteAt_iff (𝒵.f a.1)).2 (hprops a.1) a.2
   let n : ∀ a : I, Stacks.Flatness.FiniteNeighborhoodAt (𝒵.f a.1) a.2 := fun a ↦
     have : LocallyOfFiniteType (𝒵.f a.1) := (hprops a.1).1
     Stacks.Flatness.finiteNeighborhoodAt (𝒵.f a.1) a.2
-      (((quasiFiniteAt_tfae (𝒵.f a.1) a.2).out 1 2).mp (hqf a))
+      (((AlgebraicGeometry.quasiFiniteAt_tfae (𝒵.f a.1) a.2).out 1 2).mp (hqf a))
   let B (a : I) : Scheme.{u} := (n a).neighborhood.scheme
   let q (a : I) : B a ⟶ S := (n a).neighborhood.toBase
   let p (a : I) : ((n a).openSubscheme).toScheme ⟶ B a :=
@@ -183,7 +183,7 @@ surjective finite locally free morphism, another Zariski open cover, and another
 finite locally free morphism. -/
 theorem exists_openCover_finiteLocallyFree_refinement_of_locallyQuasiFinite
     (S : Scheme.{u}) (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage)
-    (h𝒮 : HasLocallyQuasiFiniteRefinement 𝒮) :
+    (h𝒮 : AlgebraicGeometry.HasLocallyQuasiFiniteRefinement 𝒮) :
     ∃ (𝒰 : S.OpenCover.{max u v})
       (W : 𝒰.I₀ → Scheme.{u})
       (g : ∀ j, W j ⟶ 𝒰.X j)

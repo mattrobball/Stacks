@@ -95,14 +95,16 @@ universes of the declarations about it, and left implicit they default to `0`.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -113,7 +115,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
-  (f : RingedToposHom X Y) {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  (f : RingedToposHom X Y) {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 /-! ### The pullback of sheaves of modules -/
 
@@ -172,7 +174,7 @@ theorem quasiIso_toposPullbackFunctor_map_of_isGood {M M₂ : DifferentialGraded
 
 section GoodDerived
 
-variable {A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (F : DifferentialGradedModule.{u, u, u} B ⥤ DifferentialGradedModule.{u, u, u} A')
   (hF : PreservesHomotopic F)
   (hq : ∀ {M M₂ : DifferentialGradedModule.{u, u, u} B} (ψ : M ⟶ M₂),
@@ -216,7 +218,7 @@ modules resolve every object (Tag 0FSH) and the functor inverts the quasi-isomor
 them. -/
 theorem hasPointwiseLeftDerivedFunctor_goodDerivedSource :
     (goodDerivedSource F hF).HasPointwiseLeftDerivedFunctor (quasiIsomorphisms.{u, u, u} B) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (quasiIsomorphisms.{u, u, u} B) IsGoodObj (exists_isGoodObj_quasiIso (B := B)) _
     (fun s hs hZ hZ' => isIso_goodDerivedSource_map F hF hq s hs hZ hZ')
 
@@ -261,7 +263,7 @@ theorem isIso_goodLeftDerivedCounit_app {P : DifferentialGradedModule.{u, u, u} 
     (hP : IsGoodToposBaseChange.{u, u, u} P) :
     IsIso ((goodLeftDerivedCounit F hF hq).app ((HomotopyCategory.quotient B).obj P)) :=
   have := isLeftDerivedFunctor_goodLeftDerived F hF hq
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, u, u} B) IsGoodObj
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, u, u} B) IsGoodObj
     (exists_isGoodObj_quasiIso (B := B)) _
     (fun s hs hZ hZ' => isIso_goodDerivedSource_map F hF hq s hs hZ hZ')
     (toDerivedCategory B) _ (goodLeftDerivedCounit F hF hq) _ hP
@@ -272,7 +274,7 @@ end GoodDerived
 
 section DGPullback
 
-variable {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
 
 /-- The algebra `A` as a differential graded `(f^*B, A)`-bimodule, through the adjoint transpose
@@ -322,7 +324,7 @@ private theorem quasiIso_tensorFunctorData_map_of_isGradedFlat_and_isKFlat
     {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
-    {𝒜 𝒜' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+    {𝒜 𝒜' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     {N : DifferentialGradedBimodule.{u, u, u} 𝒜 𝒜'} (D : TensorFunctorData.{u, u, u, u, u} 𝒜 𝒜' N)
     {P Q : DifferentialGradedModule.{u, u, u} 𝒜} (s : P ⟶ Q)
     (hP : RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded P) ∧
@@ -405,7 +407,7 @@ def derivedToposPullbackObjIso {P : DifferentialGradedModule.{u, u, u} B}
 
 section PullbackTensor
 
-variable {A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
 /-- The tensor product `- ⊗_A 𝒩` with a differential graded `(A, A')`-bimodule, as a tensor
@@ -524,8 +526,8 @@ section Tags
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
 
@@ -533,7 +535,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
 
 section PullbackTensor
 
-variable {A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+variable {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
 /-- **The left derived extension `D(B, d) ⥤ D(A', d)` of `M ↦ f^*M ⊗_A 𝒩`** (Tag 0FTF), along a
@@ -626,3 +628,4 @@ end Tags
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

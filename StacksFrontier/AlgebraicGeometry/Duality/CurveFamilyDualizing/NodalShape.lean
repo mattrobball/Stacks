@@ -49,8 +49,8 @@ conclusion that needs it), since instance search would otherwise choose the loca
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open StrictlyPerfect (OXMod)
-open AlgebraicGeometry.Scheme.Hom (DiagonalOpen pullbackMapOfIsPullback)
+open _root_.Stacks.StrictlyPerfect (OXMod)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Hom (DiagonalOpen pullbackMapOfIsPullback)
 
 universe u
 
@@ -87,7 +87,7 @@ theorem range_diag_subset_baseChangeOpen :
   change ((DiagonalOpen.coborder f').ι ≫ pullbackMapOfIsPullback hpb)
     ((DiagonalOpen.coborder f').diag x) ∈ D.ι.opensRange
   rw [← Scheme.Hom.comp_apply, ← Category.assoc, (DiagonalOpen.coborder f').fac,
-    Scheme.Hom.diagonal_comp_pullbackMapOfIsPullback hpb, ← D.fac, Scheme.Hom.comp_apply,
+    AlgebraicGeometry.Scheme.Hom.diagonal_comp_pullbackMapOfIsPullback hpb, ← D.fac, Scheme.Hom.comp_apply,
     Scheme.Hom.comp_apply]
   exact ⟨_, rfl⟩
 
@@ -119,7 +119,7 @@ degree `-1` on `𝒪_X` is strictly perfect. -/
 theorem isPseudoCoherent_singleFunctor_neg_one_unit (X : Scheme.{u}) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-    RingedSpace.IsPseudoCoherent.{u, u + 1} (X := X.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules (-1)).obj
         (SheafOfModules.unit X.ringCatSheaf)) :=
   letI (T : RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
@@ -127,7 +127,7 @@ theorem isPseudoCoherent_singleFunctor_neg_one_unit (X : Scheme.{u}) :
   letI (T : Scheme.{u}) :=
     HasDerivedCategory.standard (SheafOfModules (structureSheafRing T.toSheafedSpace))
   ⟨(CochainComplex.singleFunctor X.Modules (-1)).obj (SheafOfModules.unit X.ringCatSheaf),
-    (RingedSpace.isPerfectComplex_of_isStrictlyPerfect
+    (AlgebraicGeometry.RingedSpace.isPerfectComplex_of_isStrictlyPerfect
       (StrictlyPerfect.isStrictlyPerfect_single
         (StrictlyPerfect.isDirectSummandOfFiniteFree_structureModule X.toRingedSpace)
         (-1))).isPseudoCoherentComplex,
@@ -139,12 +139,12 @@ elsewhere. -/
 theorem derivedFiberBetti_singleFunctor_neg_one_unit (X : Scheme.{u})
     (hE : letI := HasDerivedCategory.standard (X.Modules)
       letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-      RingedSpace.IsPseudoCoherent.{u, u + 1} (X := X.toRingedSpace)
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules (-1)).obj
         (SheafOfModules.unit X.ringCatSheaf))) (j : ℤ) (x : X) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-    DerivedFibreBetti.derivedFiberBetti X
+    AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X
         ((DerivedCategory.singleFunctor X.Modules (-1)).obj
           (SheafOfModules.unit X.ringCatSheaf)) hE j x =
       if j = -1 then 1 else 0 := by
@@ -154,10 +154,10 @@ theorem derivedFiberBetti_singleFunctor_neg_one_unit (X : Scheme.{u})
     HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing T.toSheafedSpace))
   split_ifs with hj
   · subst hj
-    exact BottomRankStratum.derivedFiberBetti_single_eq_rank _ (-1) 1
+    exact AlgebraicGeometry.BottomRankStratum.derivedFiberBetti_single_eq_rank _ (-1) 1
       (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X) hE x
-  · exact BottomRankStratum.derivedFiberBetti_single_eq_zero _ (-1)
-      (Scheme.Modules.isFlat_unit X) hE j hj x
+  · exact AlgebraicGeometry.BottomRankStratum.derivedFiberBetti_single_eq_zero _ (-1)
+      (AlgebraicGeometry.Scheme.Modules.isFlat_unit X) hE j hj x
 
 /-! ### The derived-fibre Betti numbers of the relative dualizing complex -/
 
@@ -172,39 +172,39 @@ the fibre morphism (Stacks 0E2Y), which is syntomic of relative dimension one ov
 that base change is `𝒪[1]` near the point over `x`; derived-fibre Betti numbers are invariant
 under derived pullback (Stacks 0BDI). -/
 theorem derivedFiberBetti_eq_of_syntomicOfRelativeDimension_one {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
+    (f : X ⟶ S) (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (DiagonalOpen f))
     (K : @DerivedCategory (OXMod.{u, u} X.toRingedSpace) _ _ (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-      letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+    (hK : letI := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+      letI := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
       haveI := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf
       haveI := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      f.IsRelativeDualizingComplex
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
+      (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f)
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
     (x : X) (j : ℤ) :
     letI := stdᴰ[X.toRingedSpace]; letI := HasDerivedCategory.standard X.Modules
-    letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-    letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+    letI := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+    letI := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
     haveI := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf
     haveI := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-    DerivedFibreBetti.derivedFiberBetti X K hK.isPerfectRelativeTo.1 j x =
+    AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X K hK.isPerfectRelativeTo.1 j x =
       if j = -1 then 1 else 0 := by
   let (T : RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   let (T : Scheme.{u}) :=
     HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing T.toSheafedSpace))
-  let := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-  let := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+  let := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+  let := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
   have := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf
   have := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
   -- the fibre square through `x`
   have hpb : IsPullback (f.fiberι (f x)) (f.fiberToSpecResidueField (f x)) f
       (S.fromSpecResidueField (f x)) :=
     IsPullback.of_hasPullback f (S.fromSpecResidueField (f x))
-  have hf' : SyntomicOfRelativeDimension 1 (f.fiberToSpecResidueField (f x)) := by
-    have := syntomicOfRelativeDimension_isStableUnderBaseChange.{u} 1
-    exact MorphismProperty.of_isPullback (P := @SyntomicOfRelativeDimension 1) hpb hf
+  have hf' : AlgebraicGeometry.SyntomicOfRelativeDimension 1 (f.fiberToSpecResidueField (f x)) := by
+    have := AlgebraicGeometry.syntomicOfRelativeDimension_isStableUnderBaseChange.{u} 1
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.SyntomicOfRelativeDimension 1) hpb hf
   -- the base change of `(K, ξ)` to the fibre
   have hK' := hK.baseChange hpb (baseChangeDiagonalOpen hpb D) (baseChangeW hpb D)
     (baseChangeW_ι hpb D)
@@ -213,15 +213,15 @@ theorem derivedFiberBetti_eq_of_syntomicOfRelativeDimension_one {X S : Scheme.{u
       (f.fiberToSpecResidueField (f x)) hf' _ _ _ hK' (f.asFiber x)
   -- Betti numbers along `fiberι` and along `U'.ι`
   let L := DiagonalOpen.baseChangeComplex (f.fiberι (f x)) K
-  have hL : RingedSpace.IsPseudoCoherent (X := (f.fiber (f x)).toRingedSpace) L :=
-    DerivedFibreBetti.isPseudoCoherent_derivedPullback (f.fiberι (f x)) K
+  have hL : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (f.fiber (f x)).toRingedSpace) L :=
+    AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback (f.fiberι (f x)) K
       hK.isPerfectRelativeTo.1
-  have h₁ := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback (f.fiberι (f x)) K
+  have h₁ := congrFun (AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti_derivedPullback (f.fiberι (f x)) K
     hK.isPerfectRelativeTo.1 j) (f.asFiber x)
-  have h₂ := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback U'.ι L hL j)
+  have h₂ := congrFun (AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti_derivedPullback U'.ι L hL j)
     ⟨f.asFiber x, hxU'⟩
-  have h₃ := congrFun (FibreBetti.derivedFiberBetti_eq_of_iso U'.toScheme
-    (DerivedFibreBetti.isPseudoCoherent_derivedPullback U'.ι L hL)
+  have h₃ := congrFun (AlgebraicGeometry.FibreBetti.derivedFiberBetti_eq_of_iso U'.toScheme
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback U'.ι L hL)
     (isPseudoCoherent_singleFunctor_neg_one_unit U'.toScheme) e j) ⟨f.asFiber x, hxU'⟩
   simp only [Function.comp_apply, Scheme.Hom.fiberι_asFiber] at h₁
   rw [← h₁]
@@ -236,16 +236,16 @@ relative dualizing complex for `f` relative to a diagonal open `D`. Then the coh
 of `K` vanish outside degree `-1`, `H^{-1}(K)` is finite locally free of rank one and invertible,
 and `K ≅ H^{-1}(K)[1]`. -/
 theorem isRelativeDualizingComplex_shape_of_syntomicOfRelativeDimension_one {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
+    (f : X ⟶ S) (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (DiagonalOpen f))
     (K : @DerivedCategory (OXMod.{u, u} X.toRingedSpace) _ _ (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-      letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+    (hK : letI := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+      letI := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
       haveI := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf
       haveI := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      f.IsRelativeDualizingComplex
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) :
+      (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f)
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) :
     letI := stdᴰ[X.toRingedSpace]; letI := HasDerivedCategory.standard X.Modules
     (∀ j : ℤ, j ≠ -1 → IsZero ((DerivedCategory.homologyFunctor X.Modules j).obj K)) ∧
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -254,11 +254,11 @@ theorem isRelativeDualizingComplex_shape_of_syntomicOfRelativeDimension_one {X S
         ((DerivedCategory.homologyFunctor X.Modules (-1)).obj K) ∧
       Nonempty (K ≅ (DerivedCategory.singleFunctor X.Modules (-1)).obj
         ((DerivedCategory.homologyFunctor X.Modules (-1)).obj K)) := by
-  let := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-  let := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+  let := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+  let := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
   have := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf
   have := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-  exact PseudoCoherentFibreInvertible.isRelativeDualizingComplex_shape_of_forall_derivedFiberBetti
+  exact AlgebraicGeometry.PseudoCoherentFibreInvertible.isRelativeDualizingComplex_shape_of_forall_derivedFiberBetti
     f _ D K ξ hK (derivedFiberBetti_eq_of_syntomicOfRelativeDimension_one f hf D K ξ hK)
 
 /-- **A relative dualizing complex of an at-worst-nodal curve is an invertible module in degree
@@ -267,16 +267,16 @@ dualizing complex for `f` relative to a diagonal open `D`. Then the cohomology s
 vanish outside degree `-1`, `H^{-1}(K)` is finite locally free of rank one and invertible, and
 `K ≅ H^{-1}(K)[1]`. -/
 theorem isRelativeDualizingComplex_shape_of_isAtWorstNodal {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne f) (D : f.DiagonalOpen)
+    (f : X ⟶ S) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (D : (DiagonalOpen f))
     (K : @DerivedCategory (OXMod.{u, u} X.toRingedSpace) _ _ (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
-      letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace f.base]
+    (hK : letI := stdᴰ[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
+      letI := stdOpens[AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base]
       haveI := SyntomicOverField.flat_of_syntomicOfRelativeDimension hf.1
       haveI := SyntomicOverField.locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf.1
-      f.IsRelativeDualizingComplex
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) :
+      (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f)
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) :
     letI := stdᴰ[X.toRingedSpace]; letI := HasDerivedCategory.standard X.Modules
     (∀ j : ℤ, j ≠ -1 → IsZero ((DerivedCategory.homologyFunctor X.Modules j).obj K)) ∧
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}

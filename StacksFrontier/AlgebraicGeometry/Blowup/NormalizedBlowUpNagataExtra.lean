@@ -26,14 +26,14 @@ the normalized blowup to the blowup. -/
 def normalizedBlowUpSchemeIsoBlowUp {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X))
-    [IsNormal (AlgebraicGeometry.blowUp
+    [AlgebraicGeometry.IsNormal (AlgebraicGeometry.blowUp
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))] :
     normalizedBlowUpScheme X hX x hx ≅
       AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) :=
-  haveI := Scheme.isIso_normalization_of_isNormal
+  haveI := AlgebraicGeometry.Scheme.isIso_normalization_of_isNormal
     (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
     (finite_irreducibleComponents_blowUp _ hX)
-  asIso (Scheme.normalization
+  asIso (AlgebraicGeometry.Scheme.normalization
     (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
     (finite_irreducibleComponents_blowUp _ hX))
 
@@ -43,7 +43,7 @@ morphism. -/
 theorem normalizedBlowUpSchemeIsoBlowUp_hom_blowUpToBase {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X))
-    [IsNormal (AlgebraicGeometry.blowUp
+    [AlgebraicGeometry.IsNormal (AlgebraicGeometry.blowUp
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))] :
     (normalizedBlowUpSchemeIsoBlowUp hX x hx).hom ≫
         AlgebraicGeometry.blowUpToBase

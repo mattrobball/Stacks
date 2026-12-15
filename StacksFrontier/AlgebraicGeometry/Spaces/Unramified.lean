@@ -102,15 +102,17 @@ chart, pullback and lifting APIs stay exposed without conversion lemmas.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -123,14 +125,14 @@ scheme morphism in every commuting square of étale scheme charts is unramified.
 @[stacks 03ZH "part (1): unramified morphisms"]
 abbrev IsUnramified (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@_root_.AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u}) f
+    (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03ZH, part (3).** A morphism of algebraic spaces over `S` is *G-unramified* when the
 scheme morphism in every commuting square of étale scheme charts is G-unramified. -/
 @[stacks 03ZH "part (3): G-unramified morphisms"]
 abbrev IsGUnramified (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@_root_.AlgebraicGeometry.GUnramified : MorphismProperty Scheme.{u}) f
+    (@GUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03ZH, part (2).** A morphism of algebraic spaces over `S` is *unramified at* a point
 `x` of its source when it is unramified on some open subspace of the source having a point
@@ -239,3 +241,4 @@ theorem formallyUnramified_of_mono {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

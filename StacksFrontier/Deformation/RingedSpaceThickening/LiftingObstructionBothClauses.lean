@@ -102,9 +102,10 @@ at the canonical two-term structure of `𝖭𝖫(α)`.
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG), the ringed-topos twin
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 universe v u w
@@ -172,3 +173,4 @@ theorem liftDiagramObstruction_and_principalHomogeneousSpace :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

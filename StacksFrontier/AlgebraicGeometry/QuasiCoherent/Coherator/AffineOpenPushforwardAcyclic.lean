@@ -65,12 +65,14 @@ attribute either, for the reason recorded in
 * [Stacks Project, Tag 01SG](https://stacks.math.columbia.edu/tag/01SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -83,19 +85,19 @@ universe u w
 That is the content of `CategoryTheory.MorphismProperty.hasOfPostcompProperty_iff_le_diagonal`
 applied to the affine morphisms, which are multiplicative and stable under base change. -/
 @[ega "II 1.6.2" "(v), Z = Spec ℤ"]
-public theorem isAffineHom_of_isAffine_of_affineDiagonal {V Y : Scheme.{u}} [IsAffine V]
-    [IsAffineHom (pullback.diagonal (terminal.from Y))] (g : V ⟶ Y) : IsAffineHom g := by
-  refine isAffineHom_of_forall_exists_isAffineOpen g fun y => ?_
-  obtain ⟨W, hW, hyW, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.Opens))
+public theorem isAffineHom_of_isAffine_of_affineDiagonal {V Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from Y))] (g : V ⟶ Y) : AlgebraicGeometry.IsAffineHom g := by
+  refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen g fun y => ?_
+  obtain ⟨W, hW, hyW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.Opens))
     (x := y) (by simp)
   refine ⟨W, hyW, hW, ?_⟩
-  have : IsAffineHom W.ι := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen Y W hW
-  have : IsAffine (pullback g W.ι) := inferInstance
-  exact IsAffine.of_isIso (pullbackRestrictIsoRestrict g W).inv
+  have : AlgebraicGeometry.IsAffineHom W.ι := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen Y W hW
+  have : AlgebraicGeometry.IsAffine (Limits.pullback g W.ι) := inferInstance
+  exact AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.pullbackRestrictIsoRestrict g W).inv
 
 /-- **The inclusion of an open subscheme is flat**: its germ maps are isomorphisms, and a
 bijective ring homomorphism is flat. -/
-public theorem isFlat_toShHom_opensι (X : Scheme.{u}) (U : X.Opens) :
+public theorem isFlat_toShHom_opensι (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     AlgebraicGeometry.IsFlat U.ι.toLRSHom.toShHom :=
   isFlat_ofRestrict X.toRingedSpace U
 
@@ -112,7 +114,7 @@ public theorem quasiIso_of_comm_square {C : Type*} [Category* C] [Abelian C]
 /-- **The composition isomorphism of direct images, read on a map of complexes.** If `g_*t` is a
 quasi-isomorphism for `g = j ≫ f`, then so is `f_*(j_*t)`: the two differ by the isomorphism
 `RingedSpaceModuleAdjunction.modulePushforwardComp` at the source and at the target. -/
-public theorem quasiIso_pushforward_pushforward_map {U X Y : Scheme.{u}} (j : U ⟶ X) (f : X ⟶ Y)
+public theorem quasiIso_pushforward_pushforward_map {U X Y : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) (f : X ⟶ Y)
     {K J : CochainComplex (SheafOfModules.{u} U.ringCatSheaf) ℤ} (t : K ⟶ J)
     (h : QuasiIso (((modulePushforward
       (j.toLRSHom.toShHom ≫ f.toLRSHom.toShHom)).mapHomologicalComplex
@@ -129,7 +131,7 @@ public theorem quasiIso_pushforward_pushforward_map {U X Y : Scheme.{u}} (j : U 
 
 namespace AnyModel
 
-variable {U X Y : Scheme.{u}} (j : U ⟶ X) (f : X ⟶ Y)
+variable {U X Y : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) (f : X ⟶ Y)
   [HasDerivedCategory.{w} (SheafOfModules.{u} U.ringCatSheaf)]
   [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
   [HasDerivedCategory.{w} (SheafOfModules.{u} Y.ringCatSheaf)]
@@ -144,7 +146,7 @@ arbitrary morphism of schemes such that `j ≫ f` is affine, and let `K` be a co
 
 No hypothesis is placed on `f`. See the module documentation for the argument. -/
 public theorem isIso_derivedPushforwardUnit_app_pushforward_of_isAffineHom
-    [IsAffineHom j] [IsAffineHom (j ≫ f)]
+    [AlgebraicGeometry.IsAffineHom j] [AlgebraicGeometry.IsAffineHom (j ≫ f)]
     (hjflat : AlgebraicGeometry.IsFlat j.toLRSHom.toShHom)
     (K : CochainComplex (SheafOfModules.{u} U.ringCatSheaf) ℤ)
     (hqc : ∀ n : ℤ, (K.X n).IsQuasicoherent) :
@@ -175,3 +177,4 @@ end AnyModel
 end AlgebraicGeometry
 
 end
+end Stacks

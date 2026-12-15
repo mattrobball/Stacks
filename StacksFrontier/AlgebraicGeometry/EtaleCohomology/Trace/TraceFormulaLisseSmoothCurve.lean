@@ -37,7 +37,7 @@ the formula does not depend on the compactification
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -47,7 +47,7 @@ attribute [local instance] HasDerivedCategory.standard
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} (pU : U ⟶ Spec (.of k))
-  [IsCurve k pU] [Smooth pU]
+  [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
   {Λ : Type} [Ring Λ] [Finite Λ] (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k))
@@ -55,27 +55,27 @@ variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} (pU : U ⟶ Spec (.
 omit [Fintype k] in
 /-- The smooth projective model of a smooth curve over a perfect field, as a compactification. -/
 theorem exists_compactification_isCurve_isProjective [Finite k] :
-    ∃ J : CompactificationOf (Over.mk pU), IsCurve k J.toBase ∧ IsProjective J.toBase := by
+    ∃ J : AlgebraicGeometry.CompactificationOf (Over.mk pU), AlgebraicGeometry.IsCurve k J.toBase ∧ AlgebraicGeometry.IsProjective J.toBase := by
   obtain ⟨-, Y, q', j', hj', hjq, hcurve, hproj, -, -, -, -⟩ :=
-    exists_smooth_isProjectiveMorphism_compactification_of_perfectField k pU
-      (isRegular_of_smooth_over_field pU)
-  have : IsProper q' := isProper_of_isProjectiveMorphism q' hproj
-  let J : CompactificationOf (Over.mk pU) :=
+    AlgebraicGeometry.exists_smooth_isProjectiveMorphism_compactification_of_perfectField k pU
+      (AlgebraicGeometry.isRegular_of_smooth_over_field pU)
+  have : IsProper q' := AlgebraicGeometry.isProper_of_isProjectiveMorphism q' hproj
+  let J : AlgebraicGeometry.CompactificationOf (Over.mk pU) :=
     ⟨StructuredArrow.mk (Y := Over.mk q') (Over.homMk (U := Over.mk pU) j' hjq),
       ⟨inferInstanceAs (IsOpenImmersion j'), inferInstanceAs (IsProper q')⟩⟩
-  exact ⟨J, hcurve, (isProjective_iff_isProjectiveMorphism_of_isAffine q').2 hproj⟩
+  exact ⟨J, hcurve, (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine q').2 hproj⟩
 
 omit [Fintype k] [Smooth pU] in
 /-- **The perfectness input through a projective curve compactification**: `RΓ_c(U_k̄, D)` is
 perfect for every sheaf `D` on `U_étale` locally constant with finite projective values over a
 finite ring, by [Stacks, Tag 03TV]. -/
-theorem lissePerfectness_of_isCurve_of_isProjective (J : CompactificationOf (Over.mk pU))
-    (hcurve : IsCurve k J.toBase) (hproj : IsProjective J.toBase) :
+theorem lissePerfectness_of_isCurve_of_isProjective (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
+    (hcurve : AlgebraicGeometry.IsCurve k J.toBase) (hproj : AlgebraicGeometry.IsProjective J.toBase) :
     LissePerfectness J kbar := by
   intro R _ _ D hD
-  let B := BigEtaleSite.containing J.space
-  have hY : B.Contains J.space := BigEtaleSite.contains_containing J.space
-  have hU : B.Contains U := Scheme.size_lt_of_isOpenImmersion J.immersion hY
+  let B := AlgebraicGeometry.BigEtaleSite.containing J.space
+  have hY : B.Contains J.space := AlgebraicGeometry.BigEtaleSite.contains_containing J.space
+  have hU : B.Contains U := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion J.immersion hY
   exact isPerfect_compactSupportFrobeniusCohomology_of_isCtf_of_isProjective B R
     (X := ⟨U, hU⟩) J kbar hY hcurve hproj _
     (isCtf_singlePlus_of_isFiniteProjectiveLocallyConstant B (⟨U, hU⟩ : B.Scheme) D hD)
@@ -85,7 +85,7 @@ include hcop in
 rational points**, through any compactification: both sides vanish. This is the case of
 [Stacks, Tag 03UG] to which Step 3 reduces, proved by Steps 4–9. -/
 theorem canonicalTraceFormula_of_lisse_smoothCurve [IsEmpty (rationalPoints pU)]
-    (J : CompactificationOf (Over.mk pU)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U))
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk pU)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U))
     (a b : ℤ) [K.obj.IsStrictlyGE a] [K.obj.IsStrictlyLE b]
     (hK : ∀ n, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ U.smallEtaleTopology
       (K.obj.X n)) :

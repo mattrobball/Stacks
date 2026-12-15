@@ -53,7 +53,7 @@ The situation `withIdeal` is a structure literal, so its ring, its ideal `𝔞`,
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace IrreducibleClosedsCodim
+open AlgebraicGeometry TopologicalSpace _root_.Stacks.IrreducibleClosedsCodim
 
 universe u v
 
@@ -101,7 +101,7 @@ private def DistanceSystem.mapHomeomorph (h : Y ≃ₜ Y') {Z : Closeds Y} {Z' :
     rw [coe_map_homeomorph, s.W_last_eq_closure, h.image_closure,
       Set.image_singleton]
 
-private theorem DistanceSystem.weight_mapHomeomorph [IsNoetherian Y] [IsNoetherian Y']
+private theorem DistanceSystem.weight_mapHomeomorph [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
     (h : Y ≃ₜ Y') {Z : Closeds Y} {Z' : Closeds Y'} (hZ : h ⁻¹' (Z' : Set Y') = Z) {y : Y}
     (s : DistanceSystem Y Z y) :
     (s.mapHomeomorph h hZ).weight = s.weight := by
@@ -115,7 +115,7 @@ private theorem DistanceSystem.weight_mapHomeomorph [IsNoetherian Y] [IsNoetheri
     DistanceSystem.downCodimension, DistanceSystem.mapHomeomorph, hc]
   rfl
 
-private theorem distanceFunction_homeomorph_le [IsNoetherian Y] [IsNoetherian Y']
+private theorem distanceFunction_homeomorph_le [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
     (h : Y ≃ₜ Y') (Z : Closeds Y) (Z' : Closeds Y') (hZ : h ⁻¹' (Z' : Set Y') = Z) (y : Y) :
     distanceFunction Y' Z' (h y) ≤ distanceFunction Y Z y := by
   by_cases hY : (connectedComponent y ∩ (Z : Set Y)).Nonempty
@@ -135,7 +135,7 @@ private theorem distanceFunction_homeomorph_le [IsNoetherian Y] [IsNoetherian Y'
 /-- The distance function of a Noetherian scheme from a closed subset is a topological
 invariant: a homeomorphism `h : Y ≃ Y'` with `h⁻¹(Z') = Z` satisfies
 `δᵞ'_Z'(h y) = δᵞ_Z(y)`. -/
-public theorem distanceFunction_homeomorph [IsNoetherian Y] [IsNoetherian Y']
+public theorem distanceFunction_homeomorph [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
     (h : Y ≃ₜ Y') (Z : Closeds Y) (Z' : Closeds Y') (hZ : h ⁻¹' (Z' : Set Y') = Z) (y : Y) :
     distanceFunction Y' Z' (h y) = distanceFunction Y Z y := by
   refine le_antisymm (distanceFunction_homeomorph_le h Z Z' hZ y) ?_

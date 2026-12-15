@@ -38,11 +38,13 @@ degree-`n` morphisms are, equivalently, the maps of complexes `A ⟶ C[n]`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex
 
@@ -239,3 +241,4 @@ add_to_stacks 09L9 "closed_shift" CochainComplex.HomComplex.Cocycle.equivHomShif
 add_to_stacks 09L9 "closed_shift" CochainComplex.HomComplex.Cocycle.equivHomShift_symm_apply
 add_to_stacks 09L9 "closed_shift" CochainComplex.HomComplex.Cocycle.cochain_ofHom_homOf_eq_coe
 add_to_stacks 09L9 "closed_shift" CochainComplex.HomComplex.Cocycle.rightShift_coe
+end Stacks

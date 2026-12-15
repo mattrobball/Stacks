@@ -53,7 +53,8 @@ how it is used for towers that are pro-isomorphic to one that is known to factor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -232,3 +233,4 @@ theorem isIso_of_comp_proj_of_exists_factor (T : ℕᵒᵖ ⥤ D)
 end DerivedLimit
 
 end NoetherianAdicCompletion
+end Stacks

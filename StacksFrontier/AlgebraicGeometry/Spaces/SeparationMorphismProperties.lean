@@ -57,15 +57,17 @@ separatedness, universal closedness and local finite type.
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of separated and locally separated morphisms -/
 
@@ -303,3 +305,4 @@ theorem properProperty_isLocalAtTarget {K : Precoverage (AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

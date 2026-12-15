@@ -32,9 +32,11 @@ generator of an ideal of relations.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A relation among the images `φ (f t)` whose value lies in `I'` is, modulo `I'`, a
 `B'`-linear combination of relations among the `f t` whose values lie in `I`. -/
@@ -114,3 +116,4 @@ public lemma flat_relation_decomposition
       simp [s, aLiftT, ht, Finsupp.notMem_support_iff.mp ht]
 
 end Ideal
+end Stacks

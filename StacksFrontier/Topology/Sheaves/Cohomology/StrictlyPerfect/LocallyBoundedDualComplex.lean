@@ -90,7 +90,7 @@ theorem coevaluation_comp_πTensorObj_exactPairingIhomUnitComplexOfIsLocallyBoun
     letI := Strict.monoidalClosedCochainComplex X.sheaf
     letI := exactPairingIhomUnitComplexOfIsLocallyBounded X F hb hF
     (η_ F ((ihom F).obj (𝟙_ (CochainComplex (Strict.Mod X.sheaf) ℤ)))).f 0 ≫
-        GradedObject.Monoidal.πTensorObj F.X
+        CategoryTheory.GradedObject.Monoidal.πTensorObj F.X
           ((ihom F).obj (𝟙_ (CochainComplex (Strict.Mod X.sheaf) ℤ))).X n (-n) 0
           (add_neg_cancel n) =
       ((HomologicalComplex.tensorUnitIso (Strict.Mod X.sheaf) (ComplexShape.up ℤ)).inv 0 ≫
@@ -174,7 +174,7 @@ theorem exists_exactPairing_ihomUnit_of_isLocallyBounded
     letI := Strict.monoidalClosedCochainComplex X.sheaf
     ∃ P : ExactPairing F ((ihom F).obj (𝟙_ (CochainComplex (Strict.Mod X.sheaf) ℤ))),
       (∀ n : ℤ, P.coevaluation'.f 0 ≫
-          GradedObject.Monoidal.πTensorObj F.X
+          CategoryTheory.GradedObject.Monoidal.πTensorObj F.X
             ((ihom F).obj (𝟙_ (CochainComplex (Strict.Mod X.sheaf) ℤ))).X n (-n) 0
             (add_neg_cancel n) =
         ((HomologicalComplex.tensorUnitIso (Strict.Mod X.sheaf) (ComplexShape.up ℤ)).inv 0 ≫

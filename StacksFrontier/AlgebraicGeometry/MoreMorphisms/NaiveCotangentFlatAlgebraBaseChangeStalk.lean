@@ -78,7 +78,7 @@ open Stacks.SheafOfModules (ringedSpaceStructureMap inverseImageBaseRing inverse
   inverseImageFirstRingMap)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.BaseChangeStalk
+open _root_.Stacks.AlgebraicGeometry.BaseChangeStalk
 
 universe u
 

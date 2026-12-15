@@ -50,15 +50,17 @@ groupoids, and both halves of the conclusion along that equivalence.
 * [Stacks Project, Tag 0CLG](https://stacks.math.columbia.edu/tag/0CLG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack.ValuativeCriterion
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The diagram-indexed form of the hypothesis of Stacks 0E95 implies the square-indexed
@@ -78,3 +80,4 @@ theorem denseTestUniqueness_of_discreteUniquenessAlong {h : 𝒰 ⟶ 𝒳} {f : 
 end AlgebraicGeometry.Stack.ValuativeCriterion
 
 end
+end Stacks

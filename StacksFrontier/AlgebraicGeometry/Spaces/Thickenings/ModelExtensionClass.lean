@@ -34,17 +34,19 @@ isomorphic.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.AlgebraExtension
+open _root_.CategoryTheory Deformation Deformation.AlgebraExtension
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 /-- The restriction to the model of the small étale site of `X` of an `𝒪_X`-module. -/
@@ -105,3 +107,4 @@ theorem nonempty_iso_of_modelExtClass_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

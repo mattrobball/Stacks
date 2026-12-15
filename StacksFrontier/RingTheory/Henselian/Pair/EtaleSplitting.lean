@@ -58,6 +58,7 @@ Both rings are taken in the same universe, the shape in which the étale-lifting
 * [Stacks Project, Tag 09XK](https://stacks.math.columbia.edu/tag/09XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -226,3 +227,4 @@ theorem exists_algEquiv_prod_of_etale_of_isIntegral_of_henselianLocal_of_le {C :
     (henselianPair_radical_map_maximalIdeal_of_isIntegral A) A' hJ' hbij
 
 end
+end Stacks

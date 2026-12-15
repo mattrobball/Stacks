@@ -14,9 +14,11 @@ left unitor of `G(𝟙)`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C D : Type*} [Category C] [MonoidalCategory C] [Category D] [MonoidalCategory D]
   {F G : C ⥤ D} [F.LaxMonoidal] [G.Monoidal]
@@ -51,3 +53,4 @@ theorem isMonoidal_of_tensor (τ : F ⟶ G) [IsIso (τ.app (𝟙_ C))]
   tensor := h
 
 end CategoryTheory.NatTrans
+end Stacks

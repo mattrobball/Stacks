@@ -46,11 +46,13 @@ both flat and integral.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point specializing to the generic point of an irreducible component equals it. -/
 private theorem eq_of_specializes_of_isGenericPoint_of_mem_irreducibleComponents
@@ -66,27 +68,27 @@ of an irreducible component is a union of irreducible components. -/
 @[stacks 04KW]
 public theorem preimage_irreducibleComponent_eq_sUnion
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (T : Set X) (hT : T ∈ irreducibleComponents X) :
-    let p : Scheme.{u} :=
-      pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    let p : AlgebraicGeometry.Scheme.{u} :=
+      pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
     let π : p ⟶ X :=
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
     π.base ⁻¹' T =
       ⋃₀ {Z : Set p | Z ∈ irreducibleComponents p ∧ Z ⊆ π.base ⁻¹' T} := by
   classical
   dsimp only
-  let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let p : Scheme.{u} := pullback f g
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let p : AlgebraicGeometry.Scheme.{u} := pullback f g
   let π : p ⟶ X := pullback.fst f g
-  have : Flat π :=
-    (Flat.isStableUnderBaseChange).of_isPullback (IsPullback.of_hasPullback f g).flip
-      (Flat.SpecMap_iff.mpr ((RingHom.flat_algebraMap_iff).mpr inferInstance))
+  have : AlgebraicGeometry.Flat π :=
+    (AlgebraicGeometry.Flat.isStableUnderBaseChange).of_isPullback (IsPullback.of_hasPullback f g).flip
+      (AlgebraicGeometry.Flat.SpecMap_iff.mpr ((RingHom.flat_algebraMap_iff).mpr inferInstance))
   let η : genericPoints X := genericPoints.ofComponent ⟨T, hT⟩
   have hη : IsGenericPoint (η : X) T := genericPoints.isGenericPoint_ofComponent ⟨T, hT⟩
   ext x
   refine ⟨fun hx ↦ ?_, fun ⟨Z, hZ, hxZ⟩ ↦ hZ.2 hxZ⟩
-  obtain ⟨x', hx'x, hπx'⟩ := Flat.generalizingMap π (hη.specializes hx)
+  obtain ⟨x', hx'x, hπx'⟩ := AlgebraicGeometry.Flat.generalizingMap π (hη.specializes hx)
   let C : irreducibleComponents p :=
     ⟨irreducibleComponent x', irreducibleComponent_mem_irreducibleComponents x'⟩
   let ξ : p := genericPoints.ofComponent C
@@ -131,32 +133,32 @@ so it carries irreducible components to irreducible components. -/
 @[ega "IV 2.3.5" "(ii), special case"]
 private theorem mapsTo_irreducibleComponents_baseChange_of_isAlgebraic
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Set.MapsTo
-      (fun Z ↦ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
+      (fun Z ↦ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (irreducibleComponents X) := by
-  let p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  have : IsIntegralHom (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-    rw [IsIntegralHom.SpecMap_iff]
+  let p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
     change (algebraMap k K).IsIntegral
     exact algebraMap_isIntegral_iff.mpr Algebra.IsAlgebraic.isIntegral
   exact fun Z hZ ↦ image_irreducibleComponent_of_closed_generalizing p.base p.continuous
-    p.isClosedMap (Flat.generalizingMap p) Z hZ
+    p.isClosedMap (AlgebraicGeometry.Flat.generalizingMap p) Z hZ
 
 /-- An isomorphism of schemes carries irreducible components to irreducible components. -/
 private theorem image_irreducibleComponent_of_iso
-    {X Y : Scheme.{u}} (e : X ≅ Y) (Z : Set X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (Z : Set X)
     (hZ : Z ∈ irreducibleComponents X) : e.hom.base '' Z ∈ irreducibleComponents Y := by
   have hhomeo := (TopCat.isIso_iff_isHomeomorph _).mp
-    (inferInstance : IsIso (Scheme.forgetToTop.map e.hom))
+    (inferInstance : IsIso (AlgebraicGeometry.Scheme.forgetToTop.map e.hom))
   exact image_irreducibleComponent_of_closed_generalizing e.hom.base e.hom.continuous
     hhomeo.isClosedMap hhomeo.isOpenEmbedding.generalizingMap Z hZ
 
 /-- Base changing `X ⟶ S` first along `g₁` and then along `h₁` agrees, up to isomorphism over
 `X`, with base changing along `g₂` and then along `h₂` whenever `h₁ ≫ g₁ = h₂ ≫ g₂`. -/
-private theorem exists_iso_pullback_pullback_snd_comp_fst {X S A A' B : Scheme.{u}}
+private theorem exists_iso_pullback_pullback_snd_comp_fst {X S A A' B : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g₁ : A ⟶ S) (h₁ : B ⟶ A) (g₂ : A' ⟶ S) (h₂ : B ⟶ A')
     (h : h₁ ≫ g₁ = h₂ ≫ g₂) :
     ∃ e : pullback (pullback.snd f g₁) h₁ ≅ pullback (pullback.snd f g₂) h₂,
@@ -180,7 +182,7 @@ private theorem exists_iso_pullback_pullback_snd_comp_fst {X S A A' B : Scheme.{
 /-- If `r ≫ p₁ = e.hom ≫ q ≫ p₂` with `e` an isomorphism and `q`, `p₂` sending irreducible
 components to irreducible components, then so does `r ≫ p₁`. -/
 private theorem image_image_mem_irreducibleComponents_of_comp_eq
-    {Y Y' X₁ X₂ X : Scheme.{u}} (r : Y ⟶ X₁) (p₁ : X₁ ⟶ X) (e : Y ≅ Y') (q : Y' ⟶ X₂)
+    {Y Y' X₁ X₂ X : AlgebraicGeometry.Scheme.{u}} (r : Y ⟶ X₁) (p₁ : X₁ ⟶ X) (e : Y ≅ Y') (q : Y' ⟶ X₂)
     (p₂ : X₂ ⟶ X) (hcomm : r ≫ p₁ = e.hom ≫ q ≫ p₂)
     (hq : Set.MapsTo (fun Z ↦ q.base '' Z) (irreducibleComponents Y') (irreducibleComponents X₂))
     (hp : Set.MapsTo (fun Z ↦ p₂.base '' Z) (irreducibleComponents X₂) (irreducibleComponents X))
@@ -188,7 +190,7 @@ private theorem image_image_mem_irreducibleComponents_of_comp_eq
     p₁.base '' (r.base '' W) ∈ irreducibleComponents X := by
   have hfun : p₁.base ∘ r.base = p₂.base ∘ q.base ∘ e.hom.base := by
     funext y
-    simpa [Scheme.Hom.comp_base] using congrArg (fun g : Y ⟶ X => g.base y) hcomm
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using congrArg (fun g : Y ⟶ X => g.base y) hcomm
   have himage : p₁.base '' (r.base '' W) = p₂.base '' (q.base '' (e.hom.base '' W)) := by
     simpa only [Set.image_image, Function.comp_def] using congrArg (· '' W) hfun
   rw [himage]
@@ -198,29 +200,29 @@ private theorem image_image_mem_irreducibleComponents_of_comp_eq
 change, provided taking images sends irreducible components to irreducible components. -/
 private theorem surjOn_irreducibleComponents_baseChange_of_mapsTo
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hmaps : Set.MapsTo
-      (fun Z ↦ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
+      (fun Z ↦ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (irreducibleComponents X)) :
     Set.SurjOn
-      (fun Z ↦ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
+      (fun Z ↦ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (irreducibleComponents X) := by
   classical
   intro T hT
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   have hspecsurj : Function.Surjective g.base := by
     intro x
-    obtain ⟨y⟩ : Nonempty (Spec (.of K)) := ⟨⟨⊥, Ideal.isPrime_bot⟩⟩
+    obtain ⟨y⟩ : Nonempty (AlgebraicGeometry.Spec (.of K)) := ⟨⟨⊥, Ideal.isPrime_bot⟩⟩
     exact ⟨y, Subsingleton.elim _ _⟩
-  have : Surjective g := (surjective_iff g).mpr hspecsurj
-  let p : Scheme := pullback (C := Scheme) f g
+  have : AlgebraicGeometry.Surjective g := (AlgebraicGeometry.surjective_iff g).mpr hspecsurj
+  let p : AlgebraicGeometry.Scheme := pullback (C := AlgebraicGeometry.Scheme) f g
   let π : p ⟶ X := pullback.fst f g
   obtain ⟨t, ht⟩ := hT.1.nonempty
-  obtain ⟨z, hz⟩ := (surjective_iff π).mp (inferInstance : Surjective π) t
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.surjective_iff π).mp (inferInstance : AlgebraicGeometry.Surjective π) t
   have hpre : π.base ⁻¹' T = ⋃₀ {Z : Set p |
       Z ∈ irreducibleComponents p ∧ Z ⊆ π.base ⁻¹' T} := by
     simpa [p, π, g] using (preimage_irreducibleComponent_eq_sUnion k K X f T hT)
@@ -236,11 +238,11 @@ to `X` is an irreducible component of `X`. -/
 @[stacks 04KX, sga "3 VIA 2.6.0"]
 public theorem mapsTo_irreducibleComponents_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Set.MapsTo
-      (fun Z ↦ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
+      (fun Z ↦ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (irreducibleComponents X) := by
   classical
   let M := AlgebraicClosure k
@@ -248,18 +250,18 @@ public theorem mapsTo_irreducibleComponents_baseChange
   let : Algebra k L := Algebra.compHom L (algebraMap k K)
   let ι : M →ₐ[k] L := IsAlgClosed.lift
   let : Algebra M L := ι.toRingHom.toAlgebra
-  let gK := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let gM := Spec.map (CommRingCat.ofHom (algebraMap k M))
-  let gL := Spec.map (CommRingCat.ofHom (algebraMap k L))
-  let gKL := Spec.map (CommRingCat.ofHom (algebraMap K L))
-  let gML := Spec.map (CommRingCat.ofHom (algebraMap M L))
+  let gK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let gM := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k M))
+  let gL := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
+  let gKL := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
+  let gML := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap M L))
   have hcompK : gKL ≫ gK = gL := by
     dsimp [gKL, gK, gL]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   have hcompM : gML ≫ gM = gL := by
     dsimp [gML, gM, gL]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     change ι (algebraMap k M x) = algebraMap k L x
@@ -273,7 +275,7 @@ public theorem mapsTo_irreducibleComponents_baseChange
   let fK := pullback.snd f gK
   let fM := pullback.snd f gM
   intro T hT
-  obtain ⟨W, hW, hReq⟩ : ∃ W ∈ irreducibleComponents (pullback (C := Scheme) fK gKL),
+  obtain ⟨W, hW, hReq⟩ : ∃ W ∈ irreducibleComponents (pullback (C := AlgebraicGeometry.Scheme) fK gKL),
       (pullback.fst fK gKL).base '' W = T :=
     surjOn_irreducibleComponents_baseChange_of_mapsTo K L XK fK
       (mapsTo_irreducibleComponents_baseChange_of_isAlgebraic K L XK fK) hT
@@ -289,13 +291,14 @@ over `k`. Every irreducible component of `X` is the image of an irreducible comp
 @[stacks 04KX]
 public theorem surjOn_irreducibleComponents_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Set.SurjOn
-      (fun Z ↦ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
+      (fun Z ↦ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (irreducibleComponents X) :=
   surjOn_irreducibleComponents_baseChange_of_mapsTo k K X f
     (mapsTo_irreducibleComponents_baseChange k K X f)
 
 end AlgebraicGeometry
+end Stacks

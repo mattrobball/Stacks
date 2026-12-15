@@ -42,14 +42,14 @@ theorem pullbackSections_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) {F G : Y.Mo
 function.** -/
 theorem pullbackUnitIso_hom_app_pullbackSections {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
     (s : Γ(Y, V)) :
-    (Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ V)
-      (pullbackSections f (Scheme.unitModule Y) V (show Γ(Scheme.unitModule Y, V) from s)) =
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ V)
+      (pullbackSections f (AlgebraicGeometry.Scheme.unitModule Y) V (show Γ(AlgebraicGeometry.Scheme.unitModule Y, V) from s)) =
         f.app V s := by
   let : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
     (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
   have h : (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
       (SheafOfModules.unit Y.ringCatSheaf) ≫
-      (Scheme.Modules.pushforward f).map (Scheme.Modules.pullbackUnitIso f).hom =
+      (Scheme.Modules.pushforward f).map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom =
       SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom :=
     SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit.{u}
       f.toRingCatSheafHom
@@ -75,12 +75,12 @@ functions is the cochain of pulled back functions. -/
 theorem pullbackUnitIso_cochainPullback (p : ℕ)
     (s : CechCochains.Cochain U (Kunneth.OM X).presheaf p)
     (k : Fin (p + 1) → I') :
-    (Scheme.Modules.pullbackUnitIso g).hom.app (CechCochains.inter W k)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app (CechCochains.inter W k)
         (cochainPullback g U W π hW (Kunneth.OM X) p s k) =
       g.appLE (CechCochains.inter U (π ∘ k)) (CechCochains.inter W k)
         (inter_le_preimage_inter g U W π hW k) (s (π ∘ k)) := by
-  change (Scheme.Modules.pullbackUnitIso g).hom.mapPresheaf.app _ (CechCochains.restr _ _ _) = _
-  refine (restr_app (Scheme.Modules.pullbackUnitIso g).hom.mapPresheaf
+  change (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.mapPresheaf.app _ (CechCochains.restr _ _ _) = _
+  refine (restr_app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.mapPresheaf
     (inter_le_preimage_inter g U W π hW k) _).symm.trans ?_
   refine (congrArg (CechCochains.restr (Kunneth.OM X').presheaf
     (inter_le_preimage_inter g U W π hW k))
@@ -108,17 +108,17 @@ private theorem cochainMap_iso_inv_hom {T : Scheme.{u}} {K : Type u} (W : K → 
 trivialisation, is the restriction of the cochain of functions along the face. -/
 private theorem face_transport {T : Scheme.{u}} {K K' : Type u} (j : T ⟶ P) (W' : K → P.Opens)
     (Vc : K' → T.Opens) (π : K' → K) (hW : ∀ b, Vc b ≤ j ⁻¹ᵁ W' (π b)) (F : P.Modules)
-    (ε : F ≅ Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1) :
+    (ε : F ≅ AlgebraicGeometry.Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1) :
     cochainMap Vc ((Scheme.Modules.pullback j).map ε.hom ≫
-        (Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 1
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 1
       (cochainPullback j W' Vc π hW F 1 z) = fun b =>
       j.appLE (CechCochains.inter W' (π ∘ b)) (CechCochains.inter Vc b)
         (inter_le_preimage_inter j W' Vc π hW b)
         (cochainMap W' ε.hom.mapPresheaf 1 z (π ∘ b)) := by
   have h1 : cochainMap Vc ((Scheme.Modules.pullback j).map ε.hom ≫
-      (Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 1
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 1
         (cochainPullback j W' Vc π hW F 1 z) =
-      cochainMap Vc (Scheme.Modules.pullbackUnitIso j).hom.mapPresheaf 1
+      cochainMap Vc (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso j).hom.mapPresheaf 1
         (cochainMap Vc ((Scheme.Modules.pullback j).map ε.hom).mapPresheaf 1
           (cochainPullback j W' Vc π hW F 1 z)) := rfl
   rw [h1, ← cochainPullback_cochainMap]
@@ -129,7 +129,7 @@ private theorem face_transport {T : Scheme.{u}} {K K' : Type u} (j : T ⟶ P) (W
 the trivialisation, a coboundary of any cochain of functions equal to the restricted cocycle. -/
 private theorem exists_cechD_eq_of_pullback_iso {T : Scheme.{u}} {K K' : Type u} (j : T ⟶ P)
     (W' : K → P.Opens) (Vc : K' → T.Opens) (π : K' → K) (hW : ∀ b, Vc b ≤ j ⁻¹ᵁ W' (π b))
-    (F : P.Modules) (ε : F ≅ Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1)
+    (F : P.Modules) (ε : F ≅ AlgebraicGeometry.Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1)
     (τ : CechCochains.Cochain Vc (OM T).presheaf 1)
     (hτ : ∀ b, j.appLE (CechCochains.inter W' (π ∘ b)) (CechCochains.inter Vc b)
       (inter_le_preimage_inter j W' Vc π hW b) (cochainMap W' ε.hom.mapPresheaf 1 z (π ∘ b)) = τ b)
@@ -138,7 +138,7 @@ private theorem exists_cechD_eq_of_pullback_iso {T : Scheme.{u}} {K K' : Type u}
     ∃ t : CechCochains.Cochain Vc (OM T).presheaf 0, CechCochains.cechD Vc _ 0 t = τ := by
   obtain ⟨t, ht⟩ := h
   refine ⟨cochainMap Vc ((Scheme.Modules.pullback j).map ε.hom ≫
-    (Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 0 t, ?_⟩
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso j).hom).mapPresheaf 0 t, ?_⟩
   exact (cochainMap_cechD Vc _ 0 t).symm.trans ((congrArg (cochainMap Vc _ 1) ht).trans
     ((face_transport j W' Vc π hW F ε z).trans (funext hτ)))
 
@@ -165,7 +165,7 @@ theorem exists_cechD_eq_of_faces_of_iso [Finite I] [Finite J] (W' : I × J → P
     (y0 : Spec (.of k) ⟶ Y) (hy0 : y0 ≫ g = 𝟙 _) (b0 : J) (hb0 : y0 ⁻¹ᵁ V b0 = ⊤)
     (j2 : X ⟶ P) (hj2r : j2 ≫ r = 𝟙 X) (hj2q : j2 ≫ q = f ≫ y0)
     (hW1 : ∀ b, V b ≤ j1 ⁻¹ᵁ W' (a0, b)) (hW2 : ∀ a, U a ≤ j2 ⁻¹ᵁ W' (a, b0))
-    (F : P.Modules) (ε : F ≅ Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1)
+    (F : P.Modules) (ε : F ≅ AlgebraicGeometry.Scheme.unitModule P) (z : CechCochains.Cochain W' F.presheaf 1)
     (hz : CechCochains.cechD W' F.presheaf 1 z = 0)
     (h1 : ∃ t : CechCochains.Cochain V ((Scheme.Modules.pullback j1).obj F).presheaf 0,
       CechCochains.cechD V _ 0 t = cochainPullback j1 W' V (fun b => (a0, b)) hW1 F 1 z)

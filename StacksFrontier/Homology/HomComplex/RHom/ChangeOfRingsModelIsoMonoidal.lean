@@ -39,8 +39,8 @@ No `@[stacks]` attribute is placed here: the theorem covers no tag.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -75,8 +75,8 @@ public theorem derivedHomChangeOfRingsModelIso_hom_eq_monoidalIso
     letI : IsIso (α.app K) :=
       BaseChange.isIso_extendScalarsCounit_app_of_kFlat f F α K hK
     letI := BaseChange.quasiIso_homComplexChangeOfRingsMap_of_kFlat.{u, u, u} f K J I q F α hK
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z

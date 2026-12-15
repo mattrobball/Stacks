@@ -46,15 +46,17 @@ consumes, is `AlgebraicGeometry.Space.isSyntomicCovering_pullback_snd` in
 * [Stacks Project, Tag 041B](https://stacks.math.columbia.edu/tag/041B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of a syntomic morphism in a cartesian square -/
 
@@ -71,7 +73,7 @@ theorem isSyntomic_of_isPullback {X' X Z Y : AlgebraicSpaces B S hS}
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 private instance (priority := high) hasPullback_presheaf_syntomicCoveringBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -85,7 +87,7 @@ theorem isSyntomicCovering_pullback {I : Type v}
     (g : X' ⟶ X) (hX' : IsAlgebraicSpace B S hS X')
     (Y : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, Y i ⟶ X)
     (h : IsSyntomicCovering B S hS Y f) :
-    IsSyntomicCovering B S hS (fun i => pullback g (f i))
+    IsSyntomicCovering B S hS (fun i => Limits.pullback g (f i))
       (fun i => pullback.fst g (f i)) := by
   let XObj : AlgebraicSpaces B S hS := ⟨X, h.target_isAlgebraicSpace⟩
   let X'Obj : AlgebraicSpaces B S hS := ⟨X', hX'⟩
@@ -111,3 +113,4 @@ theorem isSyntomicCovering_pullback {I : Type v}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

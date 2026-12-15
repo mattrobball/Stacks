@@ -22,15 +22,17 @@ functors and transformations are arbitrary; the geometric input is supplied as h
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 variable {𝒳 : Type u₁} {𝒳₁ : Type u₂} {𝒳₀ : Type u₃} {𝒜 : Type u₄} {𝒜₁ : Type u₅} {𝒜₀ : Type u₆}
-  [Category.{v₁} 𝒳] [Category.{v₂} 𝒳₁] [Category.{v₃} 𝒳₀] [Category.{v₄} 𝒜] [Category.{v₅} 𝒜₁]
-  [Category.{v₆} 𝒜₀]
+  [CategoryTheory.Category.{v₁} 𝒳] [CategoryTheory.Category.{v₂} 𝒳₁] [CategoryTheory.Category.{v₃} 𝒳₀] [CategoryTheory.Category.{v₄} 𝒜] [CategoryTheory.Category.{v₅} 𝒜₁]
+  [CategoryTheory.Category.{v₆} 𝒜₀]
 
 /-- **Pasting the tensor-sections identifications along a composite.** With `ψ_q` the composite of
 the comparison `σ_q`, the projection formula `P_q` and the identification `π_q`, the identification
@@ -71,32 +73,33 @@ theorem tensorSectionsPasting
   ext E
   have h0 : GA.map ((TX.obj E).map aI) ≫ GA.map ((TX.obj E).map σ') =
       GA.map ((TX.obj E).map σ'') ≫ GA.map ((TX.obj E).map (Ri'.map a)) := by
-    simp only [← Functor.map_comp, hB]
+    simp only [← map_comp, hB]
   have h1 : GA.map ((TX.obj E).map cI) ≫ GA.map ((TX.obj E).map σi) =
       GA.map ((TX.obj E).map σ') ≫ GA.map ((TX.obj E).map (Ri'.map σt)) ≫
         GA.map ((TX.obj E).map (cγ.app W)) := by
-    simp only [← Functor.map_comp, ha]
-  have h2 := congrArg GA.map (NatTrans.congr_app hb E)
-  have h3 := NatTrans.congr_app hc ((T0.obj (Li.obj E)).obj W)
+    simp only [← map_comp, ha]
+  have h2 := congrArg GA.map (CategoryTheory.NatTrans.congr_app hb E)
+  have h3 := CategoryTheory.NatTrans.congr_app hc ((T0.obj (Li.obj E)).obj W)
   have h4 : ∀ {W₁ W₂ : 𝒳₁} (u : W₁ ⟶ W₂), GA.map ((TX.obj E).map (Ri'.map u)) ≫
       GA.map ((P' W₂).app E) = GA.map ((P' W₁).app E) ≫
         GA.map (Ri'.map ((T1.obj (Li'.obj E)).map u)) := fun u => by
-    have h := NatTrans.congr_app (hn u) E
-    simp only [NatTrans.comp_app, whiskerRight_app, whiskerLeft_app, Functor.flip_map_app,
-      Functor.flip_obj_obj, Functor.comp_obj] at h
+    have h := CategoryTheory.NatTrans.congr_app (hn u) E
+    simp only [CategoryTheory.NatTrans.comp_app, whiskerRight_app, whiskerLeft_app, flip_map_app,
+      flip_obj_obj, comp_obj] at h
     rw [← GA.map_comp, h, GA.map_comp]
   have h5 := π'.naturality
   have h6 : ∀ {Y₁ Y₂ : 𝒳₀} (u : Y₁ ⟶ Y₂), res'.map (G1.map (Rt.map u)) ≫ res'.map (πt.app Y₂) =
       res'.map (πt.app Y₁) ≫ res'.map (rest.map (G0.map u)) := fun u => by
-    simp only [← Functor.map_comp]
+    simp only [← map_comp]
     exact congrArg res'.map (πt.naturality u)
-  simp only [NatTrans.comp_app, whiskerRight_app, whiskerLeft_app, Functor.flip_map_app,
-    Functor.flip_obj_obj, Functor.comp_obj, Functor.comp_map, Functor.map_comp,
-    Category.assoc] at h2 h3 ⊢
+  simp only [CategoryTheory.NatTrans.comp_app, whiskerRight_app, whiskerLeft_app, flip_map_app,
+    flip_obj_obj, comp_obj, CategoryTheory.Functor.comp_map, map_comp,
+    assoc] at h2 h3 ⊢
   rw [reassoc_of% h1, reassoc_of% h0, reassoc_of% h2, h3, reassoc_of% (h4 σt),
     reassoc_of% (h4 a)]
   simp only [reassoc_of% h5, reassoc_of% h6]
-  dsimp only [Functor.flip_obj_obj]
+  dsimp only [flip_obj_obj]
   rw [reassoc_of% (h5 ((T1.obj (Li'.obj E)).map a))]
 
 end CategoryTheory
+end Stacks

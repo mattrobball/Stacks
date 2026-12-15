@@ -12,6 +12,7 @@ public import StacksFrontier.RingTheory.NaiveCotangent.Colimit
 public import StacksFrontier.RingTheory.Regular.Ideal
 import StacksFrontier.RingTheory.Flat.IdealMapLiftBaseChange
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -83,10 +84,11 @@ system of ring maps whose colimit source is `A[x_s]` itself.
 -/
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe w w' u₁ u₂ u₃ u₄ u₅
 
-open Algebra TensorProduct MvPolynomial
+open _root_.Algebra TensorProduct MvPolynomial
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -373,8 +375,8 @@ private theorem polynomial_inf_sq_eq_mul_of_isLocalCompleteIntersection
       (RingHom.ker q).map C * RingHom.ker (eval₂Hom (g.comp q) v) := by
   let := g.toAlgebra
   obtain ⟨_, n, p, hp, hreg⟩ := h
-  let p₀ : MvPolynomial (Fin n) D →+* S := p.toRingHom.comp (map q)
-  have hp₀ : Function.Surjective p₀ := hp.comp (map_surjective q hq)
+  let p₀ : MvPolynomial (Fin n) D →+* S := p.toRingHom.comp (_root_.MvPolynomial.map q)
+  have hp₀ : Function.Surjective p₀ := hp.comp (_root_.MvPolynomial.map_surjective q hq)
   apply polynomial_inf_sq_eq_mul_of_surjective_presentations (RingHom.ker q) p₀
     (eval₂Hom (g.comp q) v) hp₀ hv
   · ext x
@@ -382,7 +384,7 @@ private theorem polynomial_inf_sq_eq_mul_of_isLocalCompleteIntersection
   · intro x hx
     simp [show q x = 0 from hx]
   · simpa only [p₀, ker_map] using
-      inf_sq_eq_mul_of_surjective (map (σ := Fin n) q) (map_surjective q hq)
+      inf_sq_eq_mul_of_surjective (_root_.MvPolynomial.map (σ := Fin n) q) (_root_.MvPolynomial.map_surjective q hq)
         p.toRingHom hreg.isH1Regular
 
 section PolynomialColimit
@@ -391,11 +393,11 @@ variable {J : Type*} [Preorder J] (sys : RingMapSystemUnbundled J)
 
 private abbrev polynomialTransition {i j : J} (hij : i ≤ j) :
     MvPolynomial (sys.S i) (sys.R i) →+* MvPolynomial (sys.S j) (sys.R j) :=
-  (rename (sys.fS hij)).toRingHom.comp (map (sys.fR hij))
+  (rename (sys.fS hij)).toRingHom.comp (_root_.MvPolynomial.map (sys.fR hij))
 
 private abbrev polynomialCocone (i : J) :
     MvPolynomial (sys.S i) (sys.R i) →+* MvPolynomial sys.Sinf sys.Rinf :=
-  (rename (sys.toSinf i)).toRingHom.comp (map (sys.toRinf i))
+  (rename (sys.toSinf i)).toRingHom.comp (_root_.MvPolynomial.map (sys.toRinf i))
 
 private theorem polynomialCocone_comp {i j : J} (hij : i ≤ j) :
     (polynomialCocone sys j).comp (polynomialTransition sys hij) =
@@ -868,3 +870,4 @@ end
 end RingHom
 
 end
+end Stacks

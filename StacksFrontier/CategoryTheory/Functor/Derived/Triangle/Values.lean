@@ -21,6 +21,7 @@ the morphisms `RF(f)` between values (Tag 05SA). Part of the proof of [Stacks, T
 section docstring below describes the whole argument.
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -302,7 +303,7 @@ returns the ind-object at `X`.
   is Tag 05R9.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 open scoped CategoryTheory.Pretriangulated.Opposite
 
@@ -328,17 +329,17 @@ abbrev idIndex (W : MorphismProperty C) [W.ContainsIdentities] (X : C) : W.Under
 
 /-- A cocone at which the ind-object is essentially constant is a colimit cocone. -/
 lemma nonempty_isColimit_of_isRightDerivedValueAt {X : C}
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c) :
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) :
     Nonempty (IsColimit c) := by
   obtain ⟨s₀, r, hr, hcof⟩ := hc
-  refine ⟨EssentiallyConstantInd.IsEssentiallyConstantWith.isColimit
+  refine ⟨CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith.isColimit
     (M := indDiagram F W X) (t := c) (i := s₀) (r := r) ⟨hr, fun j => ?_⟩⟩
   obtain ⟨t, u, v, huv⟩ := hcof j
   exact ⟨t, v, u, huv⟩
 
 /-- Two values of `RF` at the same object are isomorphic compatibly with the coprojections. -/
 lemma exists_iso_of_isRightDerivedValueAt {X : C} {c d : Cocone (indDiagram F W X)}
-    (hc : F.IsRightDerivedValueAt W X c) (hd : F.IsRightDerivedValueAt W X d) :
+    (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F W X d)) :
     ∃ e : c.pt ≅ d.pt, ∀ s, c.ι.app s ≫ e.hom = d.ι.app s := by
   obtain ⟨hc'⟩ := nonempty_isColimit_of_isRightDerivedValueAt F W hc
   obtain ⟨hd'⟩ := nonempty_isColimit_of_isRightDerivedValueAt F W hd
@@ -432,7 +433,7 @@ lemma comp_comp_inv_eq {P Q R S V : H} {x : P ⟶ Q} {w : Q ⟶ R} {y : P ⟶ S}
 at `Y`, compatible with the coprojections along every square `f ≫ t = s ≫ f'` with `s` an index
 of `X/W` and `t` an index of `Y/W`. -/
 public lemma exists_map_of_isRightDerivedValueAt {X Y : C} (f : X ⟶ Y)
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c)
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c))
     (d : Cocone (indDiagram F W Y)) :
     ∃ u : c.pt ⟶ d.pt, ∀ (s : W.Under ⊤ X) (t : W.Under ⊤ Y) (f' : s.right ⟶ t.right),
       f ≫ t.hom = s.hom ≫ f' → c.ι.app s ≫ u = F.map f' ≫ d.ι.app t := by
@@ -470,8 +471,8 @@ index morphism `v` from the base index with `F(w) = d_{t₁} ≫ r ≫ F(v)`; ta
 `β := r ≫ F(v)` and `f' := f₁ ≫ w` turns that identity into the commuting square, while `β` is a
 section because `F(v) ≫ d_{t'} = d_{base}`. -/
 lemma exists_compatible_retraction_square {X Y : C} (f : X ⟶ Y)
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c)
-    {d : Cocone (indDiagram F W Y)} (hd : F.IsRightDerivedValueAt W Y d)
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c))
+    {d : Cocone (indDiagram F W Y)} (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F W Y d))
     (u : c.pt ⟶ d.pt)
     (hu : ∀ (s : W.Under ⊤ X) (t : W.Under ⊤ Y) (f' : s.right ⟶ t.right),
       f ≫ t.hom = s.hom ≫ f' → c.ι.app s ≫ u = F.map f' ≫ d.ι.app t) :
@@ -516,3 +517,4 @@ end DerivedFunctorValues
 end
 
 end
+end Stacks

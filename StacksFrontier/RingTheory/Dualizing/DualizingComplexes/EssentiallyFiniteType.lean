@@ -29,9 +29,10 @@ written down without it, and here it is automatic.
 * [Stacks Project, Tag 0A7K](https://stacks.math.columbia.edu/tag/0A7K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -81,3 +82,4 @@ theorem exists_isDualizingComplex_of_isEssentiallyOfFiniteType {A B : Type u} [C
 end Dualizing
 
 end
+end Stacks

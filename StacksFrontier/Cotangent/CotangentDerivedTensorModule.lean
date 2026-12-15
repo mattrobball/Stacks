@@ -47,9 +47,10 @@ resolution with the complex is not canonical, exactly as in
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
 
 universe u
@@ -57,6 +58,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -70,7 +72,7 @@ instance flat_cotangentComplex_X (i : ℤ) :
 
 /-- **The cotangent complex is K-flat.** It is bounded above by cohomological degree zero and its
 terms are flat, which is [Stacks, Tag 064K]. -/
-theorem kFlat_cotangentComplex : (cotangentComplex.{u, u} A B).KFlat :=
+theorem kFlat_cotangentComplex : (Stacks.CochainComplex.KFlat (cotangentComplex.{u, u} A B)) :=
   CochainComplex.KFlat.kFlat_of_flat (cotangentComplex.{u, u} A B) 0
 
 variable (M : ModuleCat.{u} (B : Type u))
@@ -105,3 +107,4 @@ theorem nonempty_cotangentComplexDerivedTensorModule_iso :
 end CommAlgCat
 
 end
+end Stacks

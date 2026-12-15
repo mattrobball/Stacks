@@ -78,11 +78,12 @@ All of `R`, `S` and the test fields are taken in one universe, as they are in
 * [Stacks Project, Tag 05CG](https://stacks.math.columbia.edu/tag/05CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory CommRingCat
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -95,16 +96,16 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 /-- The fibre `S ⊗_R K` of a geometrically integral algebra at a field-valued point is a
 domain. -/
 theorem GeometricallyIntegral.isDomain_tensorProduct
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (K : Type u) [Field K]
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (K : Type u) [Field K]
     [Algebra R K] : IsDomain (S ⊗[R] K) :=
   (Algebra.geometricallyIntegral_iff_forall_isDomain_tensorProduct R S).mp h K
 
 /-- The fibre `S ⊗_R K` of a geometrically integral algebra at a field-valued point is
 nonzero. -/
 theorem GeometricallyIntegral.nontrivial_tensorProduct
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (K : Type u) [Field K]
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (K : Type u) [Field K]
     [Algebra R K] : Nontrivial (S ⊗[R] K) :=
-  let := h.isDomain_tensorProduct K
+  let := (isDomain_tensorProduct h K)
   inferInstance
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -143,7 +144,7 @@ A field `K` with an `R`-algebra structure is a field extension of `κ(𝔭)` for
 `(S ⊗_R κ(𝔭)) ⊗_{κ(𝔭)} K ≅ S ⊗_R K`, so quantifying over all field-valued points of `Spec R`
 and quantifying over the primes of `R` give the same condition. -/
 theorem geometricallyIntegral_algebraMap_iff_residueField :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap R S))) ↔ ∀ (p : Ideal R) [p.IsPrime],
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S))) ↔ ∀ (p : Ideal R) [p.IsPrime],
       letI : Algebra p.ResidueField (S ⊗[R] p.ResidueField) :=
         Algebra.TensorProduct.rightAlgebra
       Algebra.IsGeometricallyIntegral p.ResidueField (S ⊗[R] p.ResidueField) := by
@@ -180,14 +181,14 @@ Mathlib knows that the morphism property is stable under base change; this is th
 transported to the ring-theoretic base change `A ⊗_R S`, which is the shape the Noetherian
 induction of Stacks 05FS uses. -/
 theorem GeometricallyIntegral.baseChange_algebraMap
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (A : Type u) [CommRing A]
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (A : Type u) [CommRing A]
     [Algebra R A] :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap A (A ⊗[R] S)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A (A ⊗[R] S)))) := by
   rw [Algebra.geometricallyIntegral_iff_forall_isDomain_tensorProduct]
   intro K _ _
   let : Algebra R K := ((algebraMap A K).comp (algebraMap R A)).toAlgebra
   have : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have := h.isDomain_tensorProduct K
+  have := (isDomain_tensorProduct h K)
   exact (baseChangeTensorEquiv (R := R) (S := S) A K).toMulEquiv.isDomain _
 
 end AlgebraicGeometry
@@ -215,6 +216,7 @@ theorem associatedPrimes.eq_singleton_ker (S N : Type*) [CommRing S] [CommRing N
   · exact hann x hx
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- For a flat algebra `C` over `A` and a prime `𝔭` of `A`, the kernel of the structure map
 `C → C ⊗_A κ(𝔭)` of the fibre is the ideal `𝔭C`: the map factors as
@@ -251,14 +253,14 @@ variable {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
 /-- For a geometrically integral algebra `C` over `A` and a maximal ideal `𝔪` of `A`, the ideal
 `𝔪C` is proper: `C ⧸ 𝔪C ≅ C ⊗_A (A ⧸ 𝔪) ≅ C ⊗_A κ(𝔪)` is a domain, hence nonzero. -/
 theorem GeometricallyIntegral.map_maximal_ne_top
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (m : Ideal A) [m.IsMaximal] :
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (m : Ideal A) [m.IsMaximal] :
     m.map (algebraMap A C) ≠ ⊤ := by
   let e : (A ⧸ m) ≃ₐ[A] m.ResidueField :=
     AlgEquiv.ofBijective (IsScalarTower.toAlgHom A (A ⧸ m) m.ResidueField)
       m.bijective_algebraMap_quotient_residueField
   have h2 : Nontrivial (C ⊗[A] (A ⧸ m)) :=
     (Algebra.TensorProduct.congr (AlgEquiv.refl (R := A) (A₁ := C)) e).nontrivial_congr.mpr
-      (h.nontrivial_tensorProduct m.ResidueField)
+      ((nontrivial_tensorProduct h m.ResidueField))
   rw [← Ideal.Quotient.nontrivial_iff]
   exact (Algebra.TensorProduct.quotIdealMapEquivTensorQuot C m).nontrivial_congr.mpr h2
 
@@ -273,14 +275,14 @@ is "the unique associated prime". And it makes every fibre nonzero, so that `�
 maximal ideal `𝔪` of `A` containing `𝔭` and `I`; such an `𝔪` exists because `I` lies in every
 maximal ideal. Then `IC + 𝔮 = (I + 𝔭)C ⊆ 𝔪C ≠ C`. -/
 theorem GeometricallyIntegral.map_sup_ne_top [Module.Flat A C]
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (I : Ideal A)
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (I : Ideal A)
     (hI : I ≤ Ideal.jacobson ⊥) (q : PrimeSpectrum C)
     (hq : q.asIdeal ∈ associatedPrimes C
       (C ⊗[A] (PrimeSpectrum.comap (algebraMap A C) q).asIdeal.ResidueField)) :
     I.map (algebraMap A C) ⊔ q.asIdeal ≠ ⊤ := by
   set p := (PrimeSpectrum.comap (algebraMap A C) q).asIdeal with hpdef
   have : p.IsPrime := (PrimeSpectrum.comap (algebraMap A C) q).isPrime
-  have : IsDomain (C ⊗[A] p.ResidueField) := h.isDomain_tensorProduct p.ResidueField
+  have : IsDomain (C ⊗[A] p.ResidueField) := (isDomain_tensorProduct h p.ResidueField)
   have hqker : q.asIdeal = p.map (algebraMap A C) := by
     rw [← Algebra.ker_algebraMap_tensorProduct_residueField (C := C) p]
     exact Set.eq_of_mem_singleton (by rwa [← associatedPrimes.eq_singleton_ker C])
@@ -288,7 +290,7 @@ theorem GeometricallyIntegral.map_sup_ne_top [Module.Flat A C]
     obtain ⟨m, hm, hle⟩ := p.exists_le_maximal ‹p.IsPrime›.ne_top
     have hjm : Ideal.jacobson (⊥ : Ideal A) ≤ m := sInf_le ⟨bot_le, hm⟩
     exact fun hc => hm.ne_top (top_unique (hc.ge.trans (sup_le (hI.trans hjm) hle))))
-  refine fun hc => h.map_maximal_ne_top m (top_unique ?_)
+  refine fun hc => (map_maximal_ne_top h m (top_unique ?_))
   rw [← hc, hqker, ← Ideal.map_sup]
   exact Ideal.map_mono hle
 
@@ -343,3 +345,4 @@ theorem RingHom.ker_lt_ker_of_tower {R A D : Type u} [CommRing R] [CommRing A] [
       Ideal.map_eq_bot_iff_le_ker]
 
 end
+end Stacks

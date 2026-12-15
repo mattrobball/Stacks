@@ -29,7 +29,9 @@ field, dualizing is exact, so the maps `Aᵢ ⟶ Bᵢ^∨` form a morphism of ex
 
 @[expose] public section
 
+namespace Stacks
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {k : Type*} [Field k]
 
@@ -149,3 +151,4 @@ theorem isPerfPair_of_five (f₁ : A₁ →ₗ[k] A₂) (f₂ : A₂ →ₗ[k] A
     hP₂.bijective_right hP₁.bijective_right.1
 
 end LinearMap
+end Stacks

@@ -154,15 +154,17 @@ statement `AlgebraicGeometry.Space.PicardSituation.exact_picardSequence` are in
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The Picard group of an algebraic space -/
 
@@ -216,7 +218,7 @@ inverse image of an invertible `𝒪_V`-module along a morphism `W ⟶ V` of alg
 invertible `𝒪_W`-module.
 
 It is proved by `AlgebraicGeometry.Space.modulePullbackInvertible`. -/
-def ModulePullbackInvertible (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def ModulePullbackInvertible (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (L : Modules.{u, u} B S hS V.obj V.property),
     IsInvertibleModule V L → IsInvertibleModule W ((modulePullback B S hS q).obj L)
 
@@ -299,7 +301,7 @@ invertible `𝒪_V`-module `N`.
 It is the first paragraph of the proof of Stacks 0D27 read on modules.  It is stated here,
 before the Picard functor, and proved with no hypothesis by
 `AlgebraicGeometry.Space.modulePushforwardUnitIso`. -/
-def ModulePushforwardUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def ModulePushforwardUnitIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {V W : AlgebraicSpaces B S hS} (g : W ⟶ V), IsIso (structureSharp B S hS g) →
     ∀ N : Modules.{u, u} B S hS V.obj V.property, IsInvertibleModule V N →
       IsIso ((modulePullbackAdjunction B S hS g).unit.app N)
@@ -309,7 +311,7 @@ def ModulePushforwardUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 /-- **Stacks 0D25.**  The standing data of the relative Picard functor: a morphism
 `f : X ⟶ base` of algebraic spaces over the scheme `S`. -/
 @[stacks 0D25 "the standing data"]
-structure PicardSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure PicardSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The algebraic space whose invertible modules are classified. -/
   X : AlgebraicSpaces B S hS
   /-- The algebraic space over which the test schemes live. -/
@@ -323,7 +325,7 @@ variable (s : PicardSituation B S hS)
 
 /-- The test schemes over the base of the situation: the schemes of the big fppf site of `S`,
 regarded as algebraic spaces, equipped with a morphism to the base. -/
-abbrev SchemesOver := _root_.AlgebraicGeometry.Space.SchemesOver s.base
+abbrev SchemesOver := Space.SchemesOver s.base
 
 /-- The base change `X_T = X ×_base T` along a test scheme. -/
 abbrev baseChange (T : s.SchemesOver) : AlgebraicSpaces B S hS :=
@@ -475,3 +477,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

@@ -55,13 +55,15 @@ universally quantified datum together with the equations it satisfies, rather th
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -69,7 +71,7 @@ attribute [local instance] pointTopology
 
 section Presentation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An integral closed subspace of `X` whose generic point lies on an integral closed subspace
@@ -243,3 +245,4 @@ end EtaleComponentDivisorDataOfGood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

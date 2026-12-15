@@ -69,15 +69,17 @@ of every local ring, is `AlgebraicGeometry.perfect_tfae`.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
@@ -145,3 +147,4 @@ public theorem forall_locallyHasFiniteRelativeTorDimension_of_exists
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

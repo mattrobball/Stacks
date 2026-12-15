@@ -42,7 +42,7 @@ isomorphisms with anything.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle
 
 universe u
@@ -58,13 +58,13 @@ variable {S X Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i]
 `j^*Ω^a_{X'/S} ⟶ Ω^a_{E/S}`, and `j_*` is exact. -/
 theorem epi_blowupFormsRestriction (a : ℕ) : Epi (blowupFormsRestriction f i (a : ℤ)) := by
   have h₁ := Stacks.ClosedImmersion.epi_unit_app (exceptionalInclusion i)
-    (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) (a : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) (a : ℤ))
   have : PreservesFiniteColimits (Scheme.Modules.pushforward (exceptionalInclusion i)) :=
     Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward
       (exceptionalInclusion i).toLRSHom.toShHom (exceptionalInclusion i).isClosedEmbedding
-  have h₂ := Scheme.Hom.epi_relativeDifferentialFormsMap (exceptionalInclusion i)
+  have h₂ := AlgebraicGeometry.Scheme.Hom.epi_relativeDifferentialFormsMap (exceptionalInclusion i)
     (blowupMap i ≫ f) (by simp) a
-  rw [blowupFormsRestriction, Scheme.Hom.formsDirectImageComparison]
+  rw [blowupFormsRestriction, AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison]
   infer_instance
 
 /-- **The kernel `𝒦^a` of the restriction of forms** `Ω^a_{X'/S} ⟶ j_*Ω^a_{E/S}`: the sheaf of
@@ -136,8 +136,8 @@ theorem isIso_homology_blowupFormsRestrictionDerivedComparison_of_isZero (a : �
     Stacks.Injectives.rightDerivedFunctor_isTriangulated (modulePushforward b) _
       (derivedPushforwardUnit b)
   rw [isIso_homology_blowupFormsRestrictionDerivedComparison_iff]
-  exact (shortExact_blowupFormsKernel f i a).isIso_homologyFunctor_map_g_of_isZero
-    (derivedPushforward b) h q hq
+  exact (CategoryTheory.ShortComplex.ShortExact.isIso_homologyFunctor_map_g_of_isZero (hS := (shortExact_blowupFormsKernel f i a))
+    (derivedPushforward b) h q hq)
 
 end Derived
 

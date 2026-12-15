@@ -72,12 +72,12 @@ namespace Stacks.ProjectiveSpaceModuli
 `ℙⁿ_S ⟶ ℙⁿ_ℤ` of the degree-one section `Tᵢ` of `𝒪(1)` on the integral model. -/
 def projectiveSpaceCoordSection (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) :
     Γ(projectiveSpaceTwistingSheaf n S, ⊤) :=
-  pullbackCoordSection.{u} (projectiveSpaceOver.toIntegralAtUniverse n S) i
+  pullbackCoordSection.{u} (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) i
 
 /-- **The pair `(𝒪_{ℙⁿ_S}(1), (T₀, …, Tₙ))` on `ℙⁿ_S`**: the tautological pair of the projection
 `ℙⁿ_S ⟶ ℙⁿ_ℤ`. -/
-def universalTupleOver (n : ℕ) (S : Scheme.{u}) : GeneratingTuple (projectiveSpaceOver n S) n :=
-  tautological (projectiveSpaceOver.toIntegralAtUniverse n S)
+def universalTupleOver (n : ℕ) (S : Scheme.{u}) : GeneratingTuple (AlgebraicGeometry.projectiveSpaceOver n S) n :=
+  tautological (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
 
 variable {X S : Scheme.{u}} {n : ℕ}
 
@@ -89,10 +89,10 @@ abbrev GeneratingTuple.mk' (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 /-- **The pullback of `(𝒪_{ℙⁿ_S}(1), (T₀, …, Tₙ))` along `g` is identified with a pair `t`
 exactly when `g` followed by the projection to `ℙⁿ_ℤ` is the morphism classifying `t`.** -/
 theorem isomorphic_pullbackTuple_universalTupleOver_iff (t : GeneratingTuple X n)
-    (g : X ⟶ projectiveSpaceOver n S) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) :
     Isomorphic (pullbackTuple g (universalTupleOver n S)) t ↔
-      g ≫ projectiveSpaceOver.toIntegralAtUniverse n S = (pointsEquiv X n).symm ⟦t⟧ := by
-  have h : pointsEquiv X n (g ≫ projectiveSpaceOver.toIntegralAtUniverse n S) =
+      g ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S = (pointsEquiv X n).symm ⟦t⟧ := by
+  have h : pointsEquiv X n (g ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) =
       pullbackPoints g ⟦universalTupleOver n S⟧ :=
     pointsOfHom_comp g _
   rw [Equiv.eq_symm_apply, h, pullbackPoints_mk]
@@ -117,18 +117,18 @@ L = phi^* O_{P^n_S}(1) and s_i = phi^* T_i: a morphism g : Y -> P^n_S equals phi
 over S and some isomorphism g^* O(1) = L carries g^* T_i to s_i for every i. The morphism is \
 Stacks.ProjectiveFromSections.toProjectiveSpaceOver, P^n_S is Tag 01NF, O_{P^n_S}(1) and T_i \
 are pulled back from P^n_Z"]
-theorem eq_toProjectiveSpaceOver_iff (f : X ⟶ S) (g : X ⟶ projectiveSpaceOver n S) :
+theorem eq_toProjectiveSpaceOver_iff (f : X ⟶ S) (g : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) :
     g = toProjectiveSpaceOver s hs f ↔
-      g ≫ pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+      g ≫ pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         ∃ α : (Scheme.Modules.pullback g).obj (projectiveSpaceTwistingSheaf n S) ≅ L,
           ∀ i, Scheme.Modules.Hom.app α.hom ⊤
-            (pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
+            (AlgebraicGeometry.pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
               (projectiveSpaceCoordSection n S i)) = s i := by
   have key : (∃ α : (Scheme.Modules.pullback g).obj (projectiveSpaceTwistingSheaf n S) ≅ L,
       ∀ i, Scheme.Modules.Hom.app α.hom ⊤
-        (pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
+        (AlgebraicGeometry.pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
           (projectiveSpaceCoordSection n S i)) = s i) ↔
-      g ≫ projectiveSpaceOver.toIntegralAtUniverse n S = toProjectiveSpaceAtUniverse s hs := by
+      g ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S = toProjectiveSpaceAtUniverse s hs := by
     rw [← pointsEquiv_symm_mk' s hs]
     exact isomorphic_pullbackTuple_universalTupleOver_iff (GeneratingTuple.mk' L s hs) g
   rw [key]
@@ -144,7 +144,7 @@ theorem exists_iso_pullback_toProjectiveSpaceOver (f : X ⟶ S) :
     ∃ α : (Scheme.Modules.pullback (toProjectiveSpaceOver s hs f)).obj
         (projectiveSpaceTwistingSheaf n S) ≅ L,
       ∀ i, Scheme.Modules.Hom.app α.hom ⊤
-        (pullbackGlobalSections (toProjectiveSpaceOver s hs f) (projectiveSpaceTwistingSheaf n S)
+        (AlgebraicGeometry.pullbackGlobalSections (toProjectiveSpaceOver s hs f) (projectiveSpaceTwistingSheaf n S)
           (projectiveSpaceCoordSection n S i)) = s i :=
   ((eq_toProjectiveSpaceOver_iff s hs f _).mp rfl).2
 
@@ -152,11 +152,11 @@ include hs in
 /-- **There is a unique `S`-morphism `g : X ⟶ ℙⁿ_S` with `L ≅ g^* 𝒪(1)` matching `sᵢ` with
 `g^* Tᵢ`**, namely `φ_{(L, (s₀, …, sₙ))}`. -/
 theorem existsUnique_hom_projectiveSpaceOver (f : X ⟶ S) :
-    ∃! g : X ⟶ projectiveSpaceOver n S,
-      g ≫ pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+    ∃! g : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
+      g ≫ pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         ∃ α : (Scheme.Modules.pullback g).obj (projectiveSpaceTwistingSheaf n S) ≅ L,
           ∀ i, Scheme.Modules.Hom.app α.hom ⊤
-            (pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
+            (AlgebraicGeometry.pullbackGlobalSections g (projectiveSpaceTwistingSheaf n S)
               (projectiveSpaceCoordSection n S i)) = s i :=
   ⟨toProjectiveSpaceOver s hs f, (eq_toProjectiveSpaceOver_iff s hs f _).mp rfl,
     fun g hg => (eq_toProjectiveSpaceOver_iff s hs f g).mpr hg⟩

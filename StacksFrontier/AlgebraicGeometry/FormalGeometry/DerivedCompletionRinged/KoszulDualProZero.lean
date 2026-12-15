@@ -67,7 +67,7 @@ itself carries.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 universe u
 
@@ -78,47 +78,47 @@ section Bridge
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The one-step transition of the dual Koszul tower is the downward Koszul transition.** At
 the factor indexed by `S` both are multiplication by `∏_{i ∉ S} f_i`. -/
-theorem koszulDualComplexOnMap_eq (m : ℕ) :
-    koszulDualComplexOnMap X f ℱ m = koszulPowerComplexOnDown X f ℱ (Nat.le_succ m) := by
-  refine congrArg AlternatingCech.map (NatTrans.ext (funext fun S => ?_))
-  change koszulScalarOn X f (fun i => if i ∈ Sᶜ then 1 else 0) ℱ =
-    koszulScalarOn X f (downExp (m + 1) m S) ℱ
-  exact koszulScalarOn_congr X f (fun i => by simp [downExp, Finset.mem_compl]) ℱ
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap_eq (m : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f ℱ m = Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f ℱ (Nat.le_succ m) := by
+  refine congrArg Stacks.CategoryTheory.AlternatingCech.map (NatTrans.ext (funext fun S => ?_))
+  change Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (fun i => if i ∈ Sᶜ then 1 else 0) ℱ =
+    Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (downExp (m + 1) m S) ℱ
+  exact Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_congr X f (fun i => by simp [downExp, Finset.mem_compl]) ℱ
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The transition of the dual Koszul tower along `n ≤ n + k`. -/
-theorem koszulDualSystemOn_map_add (n k : ℕ) :
-    (koszulDualSystemOn X f ℱ).map (homOfLE (Nat.le_add_right n k)).op =
-      koszulPowerComplexOnDown X f ℱ (Nat.le_add_right n k) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_add (n k : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ).map (homOfLE (Nat.le_add_right n k)).op =
+      Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f ℱ (Nat.le_add_right n k) := by
   induction k with
   | zero =>
       rw [show (homOfLE (Nat.le_add_right n 0)).op =
         (𝟙 (op (n + 0)) : op (n + 0) ⟶ op n) from rfl, CategoryTheory.Functor.map_id]
-      exact (koszulPowerComplexOnDown_self X f ℱ n).symm
+      exact (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_self X f ℱ n).symm
   | succ j ih =>
       rw [show (homOfLE (Nat.le_add_right n (j + 1))).op =
           (homOfLE (Nat.le_add_right (n + j) 1)).op ≫
             (homOfLE (Nat.le_add_right n j)).op from rfl,
-        CategoryTheory.Functor.map_comp, koszulDualSystemOn_map_succ,
-        koszulDualComplexOnMap_eq, ih]
-      exact koszulPowerComplexOnDown_comp X f ℱ _ _
+        CategoryTheory.Functor.map_comp, Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ,
+        Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap_eq, ih]
+      exact Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_comp X f ℱ _ _
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The dual Koszul tower is the inverse system of the downward Koszul transitions.** -/
-theorem koszulDualSystemOn_map_down {m n : ℕ} (hnm : n ≤ m) :
-    (koszulDualSystemOn X f ℱ).map (homOfLE hnm).op =
-      koszulPowerComplexOnDown X f ℱ hnm := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down {m n : ℕ} (hnm : n ≤ m) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ).map (homOfLE hnm).op =
+      Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f ℱ hnm := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
-  exact koszulDualSystemOn_map_add X f ℱ n k
+  exact Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_add X f ℱ n k
 
 end Bridge
 
@@ -129,89 +129,89 @@ section TopSingle
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The terms of the Koszul complex with coefficients above the top degree are zero: there is no
 subset of `Fin r` of cardinality larger than `r`, so the indexing product is empty. -/
-theorem isZero_X_koszulPowerComplexOn_gt (n : ℕ) {p : ℤ} (hp : (r : ℤ) < p) :
-    IsZero ((koszulPowerComplexOn X f ℱ n).X p) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isZero_X_koszulPowerComplexOn_gt (n : ℕ) {p : ℤ} (hp : (r : ℤ) < p) :
+    IsZero ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).X p) := by
   rw [IsZero.iff_id_eq_zero]
-  exact Pi.hom_ext _ _ fun S => (AlternatingCech.isEmpty_idx_of_lt (r := r) hp).elim S
+  exact Pi.hom_ext _ _ fun S => (isEmpty_idx_of_lt (r := r) hp).elim S
 
 /-- The degree above the top degree is the successor, in the cochain shape. -/
-theorem next_top_eq : (ComplexShape.up ℤ).next (r : ℤ) = (r : ℤ) + 1 :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.next_top_eq : (ComplexShape.up ℤ).next (r : ℤ) = (r : ℤ) + 1 :=
   ComplexShape.next_eq' _ (show (r : ℤ) + 1 = (r : ℤ) + 1 from rfl)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The differential out of the top degree vanishes. -/
-theorem koszulPowerComplexOn_d_at_top_eq_zero (n : ℕ) :
-    (koszulPowerComplexOn X f ℱ n).d (r : ℤ) ((r : ℤ) + 1) = 0 :=
-  (isZero_X_koszulPowerComplexOn_gt X f ℱ n (by omega)).eq_of_tgt _ _
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).d (r : ℤ) ((r : ℤ) + 1) = 0 :=
+  (Stacks.AlgebraicGeometry.RingedSite.isZero_X_koszulPowerComplexOn_gt X f ℱ n (by omega)).eq_of_tgt _ _
 
 /-- **The tower of the top cohomology sheaves of the dual Koszul tower**, each placed in degree
 `r`. Its transitions are the maps induced on cohomology by the downward Koszul transitions, so
 no construction is needed: it is a composite of functors. At level `n` the object is
 `ℱ/(f_1^{n+1}, …, f_r^{n+1})ℱ` in degree `r`, by
 `AlgebraicGeometry.RingedSite.homologyIsoCokernelKoszulGeneratorsMap`. -/
-def koszulTopSingleSystem :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleSystem :
     ℕᵒᵖ ⥤ CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  koszulDualSystemOn X f ℱ ⋙ HomologicalComplex.homologyFunctor _ _ (r : ℤ) ⋙
+  Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ ⋙ HomologicalComplex.homologyFunctor _ _ (r : ℤ) ⋙
     HomologicalComplex.single _ _ (r : ℤ)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The transition of `koszulTopSingleSystem` from level `m + 1` to level `m` is the map induced
 on cohomology in degree `r` by `koszulDualComplexOnMap`, placed in degree `r`. -/
-theorem koszulTopSingleSystem_map_succ (m : ℕ) :
-    (koszulTopSingleSystem X f ℱ).map (homOfLE (Nat.le_add_right m 1)).op =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleSystem_map_succ (m : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleSystem X f ℱ).map (homOfLE (Nat.le_add_right m 1)).op =
       (HomologicalComplex.single _ _ (r : ℤ)).map
-        (HomologicalComplex.homologyMap (koszulDualComplexOnMap X f ℱ m) (r : ℤ)) := by
+        (HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f ℱ m) (r : ℤ)) := by
   change (HomologicalComplex.single _ _ (r : ℤ)).map
       (HomologicalComplex.homologyMap
-        ((koszulDualSystemOn X f ℱ).map (homOfLE (Nat.le_add_right m 1)).op) (r : ℤ)) = _
-  rw [koszulDualSystemOn_map_succ]
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ).map (homOfLE (Nat.le_add_right m 1)).op) (r : ℤ)) = _
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ]
   rfl
 
 /-- **The comparison of the dual Koszul tower with the tower of its top cohomology sheaves**, as
 a morphism of towers. Its naturality is
 `HomologicalComplex.toSingleTopCohomology_naturality`, which holds for an arbitrary map of
 complexes; no computation of the downward transition at the top degree is needed. -/
-def koszulToTopSingle : koszulDualSystemOn X f ℱ ⟶ koszulTopSingleSystem X f ℱ :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopSingle : Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ ⟶ Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleSystem X f ℱ :=
   NatTrans.ofOpSequence
-    (fun m => HomologicalComplex.toSingleTopCohomology (koszulPowerComplexOn X f ℱ m)
-      (next_top_eq (r := r)) (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m))
+    (fun m => Stacks.HomologicalComplex.toSingleTopCohomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ m)
+      (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m))
     (fun m => by
-      rw [koszulDualSystemOn_map_succ, koszulTopSingleSystem_map_succ]
-      exact HomologicalComplex.toSingleTopCohomology_naturality
-        (koszulDualComplexOnMap X f ℱ m) (next_top_eq (r := r))
-        (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ (m + 1))
-        (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m))
+      rw [Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ, Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleSystem_map_succ]
+      exact Stacks.HomologicalComplex.toSingleTopCohomology_naturality
+        (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f ℱ m) (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r))
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ (m + 1))
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- At level `m`, `koszulToTopSingle` is the comparison
 `HomologicalComplex.toSingleTopCohomology` of the Koszul complex with its top cohomology. -/
-theorem koszulToTopSingle_app (m : ℕ) :
-    (koszulToTopSingle X f ℱ).app (op m) =
-      HomologicalComplex.toSingleTopCohomology (koszulPowerComplexOn X f ℱ m)
-        (next_top_eq (r := r)) (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopSingle_app (m : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulToTopSingle X f ℱ).app (op m) =
+      Stacks.HomologicalComplex.toSingleTopCohomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ m)
+        (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ m) :=
   rfl
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The comparison is an isomorphism on cohomology in the top degree**, at every level. This is
 the hypothesis of [Stacks, Tag 0G3D] at that degree, and it needs no refinement of the index. -/
-theorem isIso_homologyMap_koszulToTopSingle (m : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_koszulToTopSingle (m : ℕ) :
     IsIso (HomologicalComplex.homologyMap
-      ((koszulToTopSingle X f ℱ).app (op m)) (r : ℤ)) := by
-  rw [koszulToTopSingle_app]
-  exact HomologicalComplex.isIso_homologyMap_toSingleTopCohomology _ _ _
+      ((Stacks.AlgebraicGeometry.RingedSite.koszulToTopSingle X f ℱ).app (op m)) (r : ℤ)) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulToTopSingle_app]
+  exact Stacks.HomologicalComplex.isIso_homologyMap_toSingleTopCohomology _ _ _
 
 end TopSingle
 
@@ -228,10 +228,10 @@ open scoped IsMulCommutative
 open Stacks.KoszulCoefficientProIso (rTensorFunctor)
 
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
@@ -267,23 +267,23 @@ theorem exists_koszulDualSystemOn_homologyMap_eq_zero_of_model
     (hmodel : ∀ U : X.Cᵒᵖ, ∃ P : Presieve U.unop, Sieve.generate P ∈ X.J U.unop ∧
       ∀ ⦃V : X.C⦄ (g : V ⟶ U.unop), P g →
         ∃ (ρ : A →+* (X.O.obj.obj (op V))) (S : ModuleCat.{u} A),
-          (∀ i, ρ (a i) = RingedSite.globalSectionVal (f i) (op V)) ∧ Module.Flat A S ∧
+          (∀ i, ρ (a i) = AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op V)) ∧ Module.Flat A S ∧
             Nonempty ((modelSectionsFunctor X (op V) ρ).obj ℱ ≅ (rTensorFunctor S).obj M))
     (n : ℕ) (p : ℤ) (hp : p < r) :
     ∃ (m : ℕ) (hnm : n ≤ m), HomologicalComplex.homologyMap
-      ((RingedSite.koszulDualSystemOn X f ℱ).map (homOfLE hnm).op) p = 0 := by
+      ((AlgebraicGeometry.RingedSite.koszulDualSystemOn X f ℱ).map (homOfLE hnm).op) p = 0 := by
   obtain ⟨m, hnm, hzero⟩ :=
     exists_koszulPowerComplexOnDown_homologyMap_eq_zero X f ℱ A a M hmodel n p hp
-  exact ⟨m, hnm, by rwa [RingedSite.koszulDualSystemOn_map_down]⟩
+  exact ⟨m, hnm, by rwa [AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down]⟩
 
 end Model
 
 section Coherent
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] [CompactSpace Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent]
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- **The cohomology sheaves of the tower of the Koszul formula of [Stacks, Tag 0A0E] are
 pro-zero away from the degree carrying the quotient**, for a coherent module on a quasi-compact
@@ -301,13 +301,13 @@ contributed by the members of a finite affine cover; see
 @[sga "2 II Lemma11" "partial"]
 theorem exists_koszulDualSystemOn_homologyMap_eq_zero_of_coherent (n : ℕ) (p : ℤ) (hp : p < r) :
     ∃ (m : ℕ) (hnm : n ≤ m), HomologicalComplex.homologyMap
-      ((_root_.AlgebraicGeometry.RingedSite.koszulDualSystemOn
+      ((AlgebraicGeometry.RingedSite.koszulDualSystemOn
         (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ).map
           (homOfLE hnm).op) p = 0 := by
   obtain ⟨m, hnm, hzero⟩ :=
     exists_koszulPowerComplexOnDown_homologyMap_eq_zero_of_coherent Y f ℱ n p hp
   exact ⟨m, hnm, by
-    rwa [_root_.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down
+    rwa [AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down
       (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ hnm]⟩
 
 end Coherent

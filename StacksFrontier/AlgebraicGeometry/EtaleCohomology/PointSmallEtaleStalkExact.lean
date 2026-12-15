@@ -45,13 +45,15 @@ of sets on the small étale site is available in Mathlib for `Type u` and for
 
 @[expose] public section
 
+namespace Stacks
 universe w₁ w₂ v u
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
 
 /-- A left adjoint preserves finite colimits. -/
 private theorem preservesFiniteColimits_of_adjunction {C A : Type*} [Category C] [Category A]
@@ -63,12 +65,12 @@ private theorem preservesFiniteColimits_of_adjunction {C A : Type*} [Category C]
 stalk functor `PAb(S_et) ⥤ Ab`, `𝓕 ↦ 𝓕_s̄`, commutes with finite limits and finite colimits. -/
 @[stacks 03PT "(1) the stalk functor on abelian presheaves is exact"]
 theorem pointSmallEtale_presheafFiber_ab_exact :
-    PreservesFiniteLimits ((pointSmallEtale s).presheafFiber (A := AddCommGrpCat.{max u v})) ∧
+    PreservesFiniteLimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber (A := AddCommGrpCat.{max u v})) ∧
       PreservesFiniteColimits
-        ((pointSmallEtale s).presheafFiber (A := AddCommGrpCat.{max u v})) := by
+        ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber (A := AddCommGrpCat.{max u v})) := by
   have := AB5OfSize_shrink.{u, u, v, v} AddCommGrpCat.{max u v}
   exact ⟨inferInstance, preservesFiniteColimits_of_adjunction
-    (pointSmallEtale s).skyscraperPresheafAdjunction⟩
+    (AlgebraicGeometry.Scheme.pointSmallEtale s).skyscraperPresheafAdjunction⟩
 
 /-- **Stalks of a presheaf of sets and of its sheafification agree.** For a geometric point `s` of
 `S` and a presheaf of sets `𝓕` on `S_et`, the map `𝓕_s̄ ⟶ (𝓕^#)_s̄` induced by `𝓕 ⟶ 𝓕^#` is an
@@ -76,7 +78,7 @@ isomorphism. -/
 @[stacks 03PT "(2) the stalk of a presheaf of sets equals the stalk of its sheafification"]
 theorem isIso_pointSmallEtale_presheafFiber_map_toSheafify
     (F : S.Etaleᵒᵖ ⥤ Type u) :
-    IsIso ((pointSmallEtale s).presheafFiber.map (toSheafify (smallEtaleTopology S) F)) :=
+    IsIso ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber.map (toSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology S) F)) :=
   inferInstance
 
 /-- **Stalks of a presheaf of sets and of its sheafification agree**, for presheaves of sets in
@@ -85,30 +87,30 @@ map `𝓕_s̄ ⟶ (𝓕^#)_s̄` induced by `𝓕 ⟶ 𝓕^#` is an isomorphism. 
 @[stacks 03PT "(2) the stalk of a presheaf of sets equals the stalk of its sheafification"]
 theorem isIso_pointSmallEtale_presheafFiber_map_toSheafify'
     (F : S.Etaleᵒᵖ ⥤ Type (max (u + 1) v)) :
-    IsIso ((pointSmallEtale s).presheafFiber.map (toSheafify (smallEtaleTopology S) F)) :=
+    IsIso ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber.map (toSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology S) F)) :=
   inferInstance
 
 /-- **The stalk functor on abelian sheaves is exact.** For a geometric point `s` of `S`, the stalk
 functor `Ab(S_et) ⥤ Ab`, `𝓕 ↦ 𝓕_s̄`, commutes with finite limits and finite colimits. -/
 @[stacks 03PT "(3) the stalk functor on abelian sheaves is exact"]
 theorem pointSmallEtale_sheafFiber_ab_exact :
-    PreservesFiniteLimits ((pointSmallEtale s).sheafFiber (A := AddCommGrpCat.{max u v})) ∧
-      PreservesFiniteColimits ((pointSmallEtale s).sheafFiber (A := AddCommGrpCat.{max u v})) := by
+    PreservesFiniteLimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber (A := AddCommGrpCat.{max u v})) ∧
+      PreservesFiniteColimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber (A := AddCommGrpCat.{max u v})) := by
   have := AB5OfSize_shrink.{u, u, v, v} AddCommGrpCat.{max u v}
   exact ⟨inferInstance, preservesFiniteColimits_of_adjunction
-    (pointSmallEtale s).skyscraperSheafAdjunction⟩
+    (AlgebraicGeometry.Scheme.pointSmallEtale s).skyscraperSheafAdjunction⟩
 
 /-- **The stalk functor on presheaves of sets is exact and commutes with colimits.** For a
 geometric point `s` of `S`, the stalk functor `PSh(S_et) ⥤ Sets`, `𝓕 ↦ 𝓕_s̄`, commutes with
 finite limits, with finite colimits, and with colimits of any size. -/
 @[stacks 03PT "(4) the stalk functor on presheaves of sets is exact and commutes with colimits"]
 theorem pointSmallEtale_presheafFiber_type_exact :
-    PreservesFiniteLimits ((pointSmallEtale s).presheafFiber (A := Type (max u v))) ∧
-      PreservesFiniteColimits ((pointSmallEtale s).presheafFiber (A := Type (max u v))) ∧
+    PreservesFiniteLimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber (A := Type (max u v))) ∧
+      PreservesFiniteColimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber (A := Type (max u v))) ∧
       PreservesColimitsOfSize.{w₁, w₂}
-        ((pointSmallEtale s).presheafFiber (A := Type (max u v))) := by
+        ((AlgebraicGeometry.Scheme.pointSmallEtale s).presheafFiber (A := Type (max u v))) := by
   have := AB5OfSize_shrink.{u, u, v, v} (Type (max u v))
-  have hadj := (pointSmallEtale s).skyscraperPresheafAdjunction (A := Type (max u v))
+  have hadj := (AlgebraicGeometry.Scheme.pointSmallEtale s).skyscraperPresheafAdjunction (A := Type (max u v))
   exact ⟨inferInstance, preservesFiniteColimits_of_adjunction hadj,
     hadj.leftAdjoint_preservesColimits⟩
 
@@ -117,13 +119,14 @@ point `s` of `S`, the stalk functor `Sh(S_et) ⥤ Sets`, `𝓕 ↦ 𝓕_s̄`, co
 with finite colimits, and with colimits of any size. -/
 @[stacks 03PT "(4) the stalk functor on sheaves of sets is exact and commutes with colimits"]
 theorem pointSmallEtale_sheafFiber_type_exact :
-    PreservesFiniteLimits ((pointSmallEtale s).sheafFiber (A := Type (max u v))) ∧
-      PreservesFiniteColimits ((pointSmallEtale s).sheafFiber (A := Type (max u v))) ∧
+    PreservesFiniteLimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber (A := Type (max u v))) ∧
+      PreservesFiniteColimits ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber (A := Type (max u v))) ∧
       PreservesColimitsOfSize.{w₁, w₂}
-        ((pointSmallEtale s).sheafFiber (A := Type (max u v))) := by
+        ((AlgebraicGeometry.Scheme.pointSmallEtale s).sheafFiber (A := Type (max u v))) := by
   have := AB5OfSize_shrink.{u, u, v, v} (Type (max u v))
-  have hadj := (pointSmallEtale s).skyscraperSheafAdjunction (A := Type (max u v))
+  have hadj := (AlgebraicGeometry.Scheme.pointSmallEtale s).skyscraperSheafAdjunction (A := Type (max u v))
   exact ⟨inferInstance, preservesFiniteColimits_of_adjunction hadj,
     hadj.leftAdjoint_preservesColimits⟩
 
 end AlgebraicGeometry.Scheme
+end Stacks

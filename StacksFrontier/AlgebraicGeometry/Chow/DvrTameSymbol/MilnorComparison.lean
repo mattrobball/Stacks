@@ -88,10 +88,10 @@ with `∂_A(a, b)` the tame symbol of Stacks 0EAH on pairs of nonzerodivisors
 registered for Stacks 0EAY really does extend the symbol of Section 42.5. -/
 theorem dvrMilnorTameSymbol_milnorKTwoPureSymbol (hϖ : Irreducible ϖ) (a b : nonZeroDivisors A) :
     (dvrMilnorTameSymbol hϖ 1
-        (milnorKTwoPureSymbol F (regularFractionUnit (Q := F) a)
+        (AlgebraicGeometry.milnorKTwoPureSymbol F (regularFractionUnit (Q := F) a)
           (regularFractionUnit (Q := F) b)) : MilnorKRing (ResidueField A)) =
       milnorKSymbol (ResidueField A) (dvrRegularTameSymbol hϖ a b) := by
-  have hcoe : ((milnorKTwoPureSymbol F (regularFractionUnit (Q := F) a)
+  have hcoe : ((AlgebraicGeometry.milnorKTwoPureSymbol F (regularFractionUnit (Q := F) a)
         (regularFractionUnit (Q := F) b) : MilnorKTheory F 2) : MilnorKRing F) =
       milnorKSymbol F (regularFractionUnit (Q := F) a) *
         milnorKSymbol F (regularFractionUnit (Q := F) b) := by

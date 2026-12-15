@@ -120,7 +120,7 @@ of an injection from a finite type is the finite sum over that type.
 @[expose] public noncomputable section
 
 open CategoryTheory
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 open CategoryTheory.Limits
 
 universe u v w

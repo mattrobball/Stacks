@@ -94,6 +94,7 @@ ends in a sealed sheafification, and the identification at a pullback of modules
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -101,13 +102,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical base-change comparison is bijective at a presented quasi-coherent module
 over a diagram of affine charts.**
@@ -121,10 +123,10 @@ naturality of the comparison in the module applied to the presenting map and to 
 map. -/
 theorem bijective_modulePullbackChartBaseChange
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (M : Modules.{u, u} B S hS Y'.obj Y'.property)
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation)
     (e : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
     (hgen : Function.Surjective (P.generators.π.val.app (op e.V)))
     (hex : Function.Exact ((P.relations.π ≫ kernel.ι P.generators.π).val.app (op e.V))
       (P.generators.π.val.app (op e.V))) :
@@ -132,7 +134,7 @@ theorem bijective_modulePullbackChartBaseChange
     Function.Bijective (modulePullbackChartBaseChange B S hS g M e) := by
   have hpc := preservesColimitsOfSize_modulePullback B S hS g
   let _ := chartDiagramAlgebra B S hS g e
-  have hq : ((modulePullback B S hS g).obj M).IsQuasicoherentOnSite :=
+  have hq : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g M hM
   -- the presenting map of the transported presentation, read through the two free comparisons
   have h1 : (presentationModulePullback B S hS g P).relations.π ≫
@@ -229,11 +231,11 @@ target; both are bijective, so one vanishes exactly when the other does. -/
 theorem modulePullback_map_val_app_eq_zero_iff
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y')
     {M M' : Modules.{u, u} B S hS Y'.obj Y'.property}
-    (hM : M.IsQuasicoherentOnSite) (hM' : M'.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hM' : (SheafOfModules.IsQuasicoherentOnSite M'))
     (P : M.Presentation) (P' : M'.Presentation) (u : M ⟶ M')
     (e : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
     (hgen : Function.Surjective (P.generators.π.val.app (op e.V)))
     (hex : Function.Exact ((P.relations.π ≫ kernel.ι P.generators.π).val.app (op e.V))
       (P.generators.π.val.app (op e.V)))
@@ -364,3 +366,4 @@ theorem val_app_eq_zero_iff_chartSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

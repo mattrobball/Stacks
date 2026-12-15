@@ -42,7 +42,7 @@ variable (k : Type u) [Field k]
 open CorrespondenceCategory
 
 variable {k} (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
 
 attribute [local instance] isClosedImmersion_unitDiagonal isClosedImmersion_counitDiagonal
 
@@ -140,8 +140,8 @@ theorem corrEquivCorrespondence_firstTriangle :
 the two graphs. -/
 private theorem corrEquivCorrespondence_comp_graphCorrespondenceSP
     {P Q R : (SmoothProjectiveScheme k).FullSubcategory} {p q r : ℕ}
-    (hP : RelativeDimension P.obj.hom p) (hQ : RelativeDimension Q.obj.hom q)
-    (hR : RelativeDimension R.obj.hom r) (u : Q ⟶ P) (v : R ⟶ Q) :
+    (hP : AlgebraicGeometry.RelativeDimension P.obj.hom p) (hQ : AlgebraicGeometry.RelativeDimension Q.obj.hom q)
+    (hR : AlgebraicGeometry.RelativeDimension R.obj.hom r) (u : Q ⟶ P) (v : R ⟶ Q) :
     corrEquivCorrespondence k _ _ hP hR (0 + 0)
         (SmoothProjectiveCorr.toCorr _ _ _ ((canonicalCorrespondenceCompositionData k).comp
           (graphCorrespondenceSP u) (graphCorrespondenceSP v))) =
@@ -194,7 +194,7 @@ theorem composition_unitors :
         (λ_ X).inv.hom.left (𝟙 _) (𝟙 _) (by simp)
         (by simp)) := by
     rw [graphMorphism_rightUnitor_comp_map]; infer_instance
-  have hB : RelativeDimension (X ⊗ 𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom (d + 0)
+  have hB : AlgebraicGeometry.RelativeDimension (X ⊗ 𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom (d + 0)
       :=
     relativeDimension_tensorUnitRight X hX
   have e : ((d + 0 : ℕ) : ℤ) = ((d + 0 : ℕ) : ℤ) - 0 := by simp
@@ -430,7 +430,7 @@ theorem composition_unitors' :
         (ρ_ X).inv.hom.left (𝟙 _) (𝟙 _) (by simp)
         (by simp)) := by
     rw [graphMorphism_leftUnitor_comp_map]; infer_instance
-  have hB : RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory) ⊗ X).obj.hom (0 + d)
+  have hB : AlgebraicGeometry.RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory) ⊗ X).obj.hom (0 + d)
       :=
     relativeDimension_unitTensor X hX
   have e : ((0 + d : ℕ) : ℤ) = ((0 + d : ℕ) : ℤ) - 0 := by simp

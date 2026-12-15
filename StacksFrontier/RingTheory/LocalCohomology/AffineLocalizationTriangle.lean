@@ -112,7 +112,7 @@ instance hasPointwiseRightDerivedSectionsOnAffineComplement
       ((sectionsOnAffineComplement A I).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh)
       (HomotopyCategory.quasiIso (Spec (CommRingCat.of A)).Modules (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} _
     (exists_quasiIso_isKInjective_specModules A)).1
 
@@ -171,7 +171,7 @@ theorem isIPowerTorsion_of_isZero {A : Type u} [CommRing A] {I : Ideal A}
 theorem isZero_of_isIso_eq_zero {C : Type*} [Category C] [HasZeroMorphisms C]
     {X Y : C} (f : X ⟶ Y) [IsIso f] (hf : f = 0) : IsZero Y :=
   (IsZero.iff_id_eq_zero Y).2
-    ((IsIso.inv_hom_id f).symm.trans ((congrArg (inv f ≫ ·) hf).trans comp_zero))
+    ((IsIso.inv_hom_id f).symm.trans ((congrArg (CategoryTheory.inv f ≫ ·) hf).trans comp_zero))
 
 /-- A morphism out of the left adjoint that the counit kills comes from the zero morphism. -/
 theorem map_eq_zero_of_comp_counit_eq_zero {C D : Type*} [Category C] [Category D]
@@ -371,7 +371,7 @@ theorem mono_localCohomologyZeroToModule (A : Type u) [CommRing A] (I : Ideal A)
     exact Functor.map_mono _ β
   have := hθ'iso
   have hmonoε : Mono ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map ε) := by
-    have h2 : Mono (inv ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map θ') ≫
+    have h2 : Mono (CategoryTheory.inv ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map θ') ≫
         ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map θ' ≫
           (DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map ε)) := mono_comp _ _
     simpa using h2

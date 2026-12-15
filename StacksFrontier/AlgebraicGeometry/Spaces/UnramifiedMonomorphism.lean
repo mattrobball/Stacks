@@ -66,9 +66,10 @@ of `X` or `Y`, and no étaleness of `b`, is used.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -89,28 +90,29 @@ theorem isPullback_id_of_comp_mono {C : Type u} [Category.{v} C] {A W R : C}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The diagonal of a morphism of schemes which embeds into an étale self-fibre-product is an
 open immersion.** The data is a cartesian square exhibiting `W` as `U ×_V U`, a morphism
 `p₂ : R ⟶ U` which is étale, a section `d` of it, and a morphism `m : W ⟶ R` compatible with
 the projections `p₁, p₂` and with a section `δ` of the two projections of `W`. -/
-theorem isOpenImmersion_diagonal_of_etale_section {U V R W : Scheme.{u}}
+theorem isOpenImmersion_diagonal_of_etale_section {U V R W : AlgebraicGeometry.Scheme.{u}}
     (hs : U ⟶ V) {π₁ π₂ : W ⟶ U} (hpb : IsPullback π₁ π₂ hs hs)
-    {p₁ p₂ : R ⟶ U} (hp₂ : Etale p₂)
+    {p₁ p₂ : R ⟶ U} (hp₂ : AlgebraicGeometry.Etale p₂)
     {d : U ⟶ R} (hd₂ : d ≫ p₂ = 𝟙 U)
     {m : W ⟶ R} (hm₁ : m ≫ p₁ = π₁) (hm₂ : m ≫ p₂ = π₂)
     {δ : U ⟶ W} (hδ₁ : δ ≫ π₁ = 𝟙 U) (hδ₂ : δ ≫ π₂ = 𝟙 U) (hδm : δ ≫ m = d) :
-    IsOpenImmersion (pullback.diagonal hs) := by
-  have _ : Etale p₂ := hp₂
+    AlgebraicGeometry.IsOpenImmersion (pullback.diagonal hs) := by
+  have _ : AlgebraicGeometry.Etale p₂ := hp₂
   have _ : Mono m := ⟨fun u₁ u₂ heq => hpb.hom_ext
     (by rw [← hm₁, ← Category.assoc, heq, Category.assoc])
     (by rw [← hm₂, ← Category.assoc, heq, Category.assoc])⟩
-  have _ : Etale (d ≫ p₂) := by rw [hd₂]; infer_instance
-  have _ : Etale d := Etale.of_comp d p₂
+  have _ : AlgebraicGeometry.Etale (d ≫ p₂) := by rw [hd₂]; infer_instance
+  have _ : AlgebraicGeometry.Etale d := AlgebraicGeometry.Etale.of_comp d p₂
   have _ : IsSplitMono d := IsSplitMono.mk' ⟨p₂, hd₂⟩
-  have _ : IsOpenImmersion δ :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion)
-      (isPullback_id_of_comp_mono δ m hδm) (IsOpenImmersion.of_flat_of_mono d)
+  have _ : AlgebraicGeometry.IsOpenImmersion δ :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
+      (CategoryTheory.Limits.isPullback_id_of_comp_mono δ m hδm) (AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono d)
   have hdiag : δ ≫ hpb.isoPullback.hom = pullback.diagonal hs := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hpb.isoPullback_hom_fst, hδ₁, pullback.diagonal_fst]
@@ -120,7 +122,7 @@ theorem isOpenImmersion_diagonal_of_etale_section {U V R W : Scheme.{u}}
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Monomorphisms are universally injective -/
 
@@ -139,7 +141,7 @@ algebraic spaces over `S` is formally unramified.** -/
 theorem formallyUnramifiedCharts_of_mono {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : Mono f) :
     HoldsOnEveryEtaleChart B S hS
-      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) f := by
+      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   intro U V a b h ha hb hsq
   have hmono : Mono f := hf
   have hid : yoneda.map (𝟙 U) ≫ a = yoneda.map (𝟙 U) ≫ a := rfl
@@ -231,3 +233,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

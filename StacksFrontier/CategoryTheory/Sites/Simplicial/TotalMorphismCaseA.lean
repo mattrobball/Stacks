@@ -79,9 +79,10 @@ construction of the left adjoint needs.
 * [Stacks Project, Tag 00XC](https://stacks.math.columbia.edu/tag/00XC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe v₁ u₁ v₂ u₂ u
 
@@ -447,3 +448,4 @@ end SimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

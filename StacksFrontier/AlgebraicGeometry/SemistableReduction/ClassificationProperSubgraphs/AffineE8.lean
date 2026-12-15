@@ -57,9 +57,11 @@ and last interior vertex. The fifth-vertex reading is proved as
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- If a numerical type has more than nine components, it has no nine distinct
 minus-two indices forming an eight-vertex chain with an extra vertex joined to
@@ -247,3 +249,4 @@ public lemma not_exists_branched_chain_of_nine_minus_two_indices_at_sixth
     h45 h56 h67 (by rwa [T.intersection_symm])
 
 end AlgebraicGeometry.NumericalType
+end Stacks

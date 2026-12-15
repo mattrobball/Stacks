@@ -44,8 +44,8 @@ last step of Lemma 03SD
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -86,7 +86,7 @@ theorem exists_unit_comp_eq_id_of_finiteEtale {S T : Scheme.{u}} (f : T ⟶ S) [
 /-- A scheme of finite type over a compact locally Noetherian scheme is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType_quasiCompact {X S : Scheme.{u}} (π : X ⟶ S)
     [LocallyOfFiniteType π] [QuasiCompact π] [CompactSpace S] [IsLocallyNoetherian S] :
-    IsNoetherian X := by
+    AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
   exact ⟨⟩
@@ -99,7 +99,7 @@ with `f^{-1}G` filtered by copies of `Z/ℓZ` (the conclusion of Lemma 0A3R for 
 If statements (1) -- (8) hold for `Z/ℓ` on every smooth curve over `k`, they hold for `j_! G`. -/
 theorem curveStatements_extensionByZero_forgetZMod_of_primeToEll {k : Type u} [Field k]
     [IsAlgClosed k] {ℓ : ℕ} (hℓ : ℓ.Prime) {X U : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X]
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (j : U ⟶ X) [IsOpenImmersion j]
     (hbase : CurveStatementsConstantOnSmoothCurves k (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))))
     (G : Sheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ)))
@@ -108,7 +108,7 @@ theorem curveStatements_extensionByZero_forgetZMod_of_primeToEll {k : Type u} [F
       ∃ X : RelSeries (ConstantRankOneStep.{0} ℓ ((smallEtalePullbackZMod.{0} ℓ f).obj G)),
         IsZero (Subobject.underlying.obj X.head) ∧ IsIso X.last.arrow) :
     CurveStatements.{u, 0, u + 1} π ((extensionByZero.{u, 0} j).obj ((forgetZMod ℓ U).obj G)) := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType_quasiCompact π
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType_quasiCompact π
   obtain ⟨V, f, d, _, _, _, hd, n, hfil⟩ :=
     exists_finiteEtale_hasConstantFiltration_of_primeToEll G h0A3R
   set G₀ := (forgetZMod ℓ U).obj G
@@ -121,11 +121,11 @@ theorem curveStatements_extensionByZero_forgetZMod_of_primeToEll {k : Type u} [F
   set K := (etaleAbelianInverseImage.{u, 0} f).obj G₀
   obtain ⟨r, hr⟩ := exists_unit_comp_eq_id_of_finiteEtale f hℓ hd G₀ hℓG
   -- the finite extension `f̄ : Y ⟶ X`
-  have : IsReduced U := isReduced_of_isOpenImmersion j
-  have : IsReduced V := isReduced_of_etale f
+  have : AlgebraicGeometry.IsReduced U := isReduced_of_isOpenImmersion j
+  have : AlgebraicGeometry.IsReduced V := AlgebraicGeometry.isReduced_of_etale f
   obtain ⟨Y, fb, j', _, _, hY, hw, ⟨e⟩⟩ := exists_isFinite_extensionByZero_directImage_iso j f
-  have hdimY : topologicalKrullDim Y ≤ 1 := (topologicalKrullDim_le_of_isIntegralHom fb).trans hdim
-  have : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType_quasiCompact (fb ≫ π)
+  have hdimY : topologicalKrullDim Y ≤ 1 := (AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom fb).trans hdim
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType_quasiCompact (fb ≫ π)
   -- the statements upstairs, for `j'_! K`
   have hL : CurveStatements.{u, 0, u + 1} (fb ≫ π) ((extensionByZero.{u, 0} j').obj K) :=
     curveStatements_extensionByZero_of_hasConstantFiltration hℓ E hE (fb ≫ π) hdimY j' hbase n
@@ -141,8 +141,8 @@ theorem curveStatements_extensionByZero_forgetZMod_of_primeToEll {k : Type u} [F
   have hℓM : ℓ • 𝟙 M = 0 :=
     nsmul_id_eq_zero_map _ (nsmul_id_eq_zero_map _ (nsmul_id_eq_zero_map _ hℓG))
   -- finiteness of the cohomology of `M`, computed upstairs
-  let B := BigEtaleSite.containing Y
-  have hYB : B.Contains Y := BigEtaleSite.contains_containing Y
+  let B := AlgebraicGeometry.BigEtaleSite.containing Y
+  have hYB : B.Contains Y := AlgebraicGeometry.BigEtaleSite.contains_containing Y
   have hfin : ∀ q, Finite (Sheaf.H.{u + 1} ((extensionByZero.{u, 0} j').obj K) q) →
       Finite (Sheaf.H.{u + 1} M q) := fun q h ↦
     have : Finite (Sheaf.H.{u + 1} ((etaleAbelianDirectImage.{u, 0} fb).obj
@@ -187,14 +187,14 @@ Tag 0A3R enters through its unconditional form
 `Stacks.EtaleCohomology.exists_primeToEll_finiteEtale_relSeries_constantRankOneStep`. -/
 theorem curveStatements_extensionByZero_of_isFiniteLocallyConstant {k : Type u} [Field k]
     [IsAlgClosed k] {ℓ : ℕ} (hℓ : ℓ.Prime) {X U : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X]
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (j : U ⟶ X) [IsOpenImmersion j] [ConnectedSpace U]
     (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant U.smallEtaleTopology G] (hℓG : ℓ • 𝟙 G = 0)
     (hbase : CurveStatementsConstantOnSmoothCurves k (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) :
     CurveStatements.{u, 0, u + 1} π ((extensionByZero.{u, 0} j).obj G) := by
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType_quasiCompact π
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType_quasiCompact π
   exact (curveStatements_extensionByZero_forgetZMod_of_primeToEll hℓ π hdim j hbase
     (zmodLift G hℓG) (exists_primeToEll_finiteEtale_relSeries_constantRankOneStep hℓ _
       (isFiniteTypeLocallyConstant_zmodLift G hℓG))).of_iso

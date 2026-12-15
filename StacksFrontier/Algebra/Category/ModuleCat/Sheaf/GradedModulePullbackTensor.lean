@@ -93,15 +93,17 @@ sheaves of modules, which the inverse image is, is an instance and not a hypothe
 * [Stacks Project, Tag 0FRU](https://stacks.math.columbia.edu/tag/0FRU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf _root_.Functor _root_.CategoryTheory.MonoidalCategory.Functor _root_.CategoryTheory.Functor
 open Stacks.SheafOfModules.TensorSheafification Stacks.PullbackMonoidalSite
 open Stacks.DifferentialGradedInverseImage Stacks.DifferentialGradedPullbackConstruction
 
 universe u
 
 namespace SheafOfModules.GradedTensorPullback
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -119,12 +121,12 @@ variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
 
 section InverseImage
 
-variable (B : GradedAlgebra.{u, u} (toRingCat J Osharp))
+variable (B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The inverse image `f⁻¹B` of a sheaf of graded algebras**: its homogeneous pieces are the
 inverse images of the homogeneous pieces of `B`, and its multiplication is the multiplication of
 `B` conjugated by the tensorator of the inverse image. -/
-noncomputable def gradedInverseImageAlgebra : GradedAlgebra.{u, u} (toRingCat K Psharp) :=
+noncomputable def gradedInverseImageAlgebra : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   (inverseImageAlgebra α hO hP B.withZeroDifferential).toGradedAlgebra
 
 /-- The degree-`n` piece of `f⁻¹B` is the inverse image of the degree-`n` piece of `B`. -/
@@ -160,8 +162,8 @@ end InverseImage
 
 section Pullback
 
-variable {B : GradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (φ : GradedAlgebra.UnitalHom (gradedInverseImageAlgebra α hO hP B) A)
 
 /-- The homomorphism `φ : f⁻¹B ⟶ A`, read as a homomorphism of the sheaves of differential
@@ -233,7 +235,7 @@ theorem ofDifferentialGraded_dgPullbackObj (N : GradedModule.{u, u, u} B) :
   rfl
 
 /-- The pure tensor `0 ⊗ y` of the graded relative tensor product is zero. -/
-theorem tmul_zero_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+theorem tmul_zero_left {A' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
     (p : TensorIndex n) (X : Dᵒᵖ) (y : (L.piece p.val.2).val.obj X) :
     RelativeTensor.tmul P L n p X 0 y = 0 := by
@@ -242,7 +244,7 @@ theorem tmul_zero_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
     map_zero]
 
 /-- The pure tensor `x ⊗ 0` of the graded relative tensor product is zero. -/
-theorem tmul_zero_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+theorem tmul_zero_right {A' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
     (p : TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.val.1).val.obj X) :
     RelativeTensor.tmul P L n p X x 0 = 0 := by
@@ -252,7 +254,7 @@ theorem tmul_zero_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
 
 /-- A pure tensor `x ⊗ y` of the graded relative tensor product whose first factor vanishes is
 zero. -/
-theorem tmul_eq_zero_of_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+theorem tmul_eq_zero_of_left {A' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
     (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) {x : (P.piece p.val.1).val.obj X}
     (y : (L.piece p.val.2).val.obj X) (hx : x = 0) :
@@ -262,7 +264,7 @@ theorem tmul_eq_zero_of_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
 
 /-- A pure tensor `x ⊗ y` of the graded relative tensor product whose second factor vanishes is
 zero. -/
-theorem tmul_eq_zero_of_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+theorem tmul_eq_zero_of_right {A' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
     (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.val.1).val.obj X)
     {y : (L.piece p.val.2).val.obj X} (hy : y = 0) :
@@ -284,7 +286,7 @@ theorem dgPullbackObj_d (N : GradedModule.{u, u, u} B) (i j : ℤ) :
     intro p X x y
     refine (pullbackObj_d_tmul α hO hP (zeroDifferentialStructureHom α hO hP φ)
       (isUnital_zeroDifferentialStructureHom α hO hP φ) N.withZeroDifferential i p X x y).trans ?_
-    have e0 : ∀ {M M' : SheafOfModules.{u} (toRingCat K Psharp)} (z : M.val.obj X),
+    have e0 : ∀ {M M' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)} (z : M.val.obj X),
         (0 : M ⟶ M').val.app X z = 0 := fun _ => rfl
     have hx : ((inverseImageModule α hO hP N.withZeroDifferential).complex.d p.val.1
         (p.val.1 + 1)).val.app X x = 0 := by
@@ -419,8 +421,8 @@ Here `f_*M` is the direct image of `M`, degreewise, with `B` acting through `φ`
 homomorphism `B ⟶ f_*A` (`structureSemilinearHom`). -/
 @[stacks 0FR8 "Hom_{Mod^gr(B)}(N, f_*M) = Hom_{Mod^gr(A)}(f^*N, M) in every homogeneous degree, \
 for the explicit pullback f^*N = f^{-1}N ⊗_{f^{-1}B, φ} A"]
-noncomputable def tensorPullbackHomOfDegreeEquiv {B : GradedAlgebra.{u, u} (toRingCat J Osharp)}
-    {A : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+noncomputable def tensorPullbackHomOfDegreeEquiv {B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (φ : GradedAlgebra.UnitalHom (gradedInverseImageAlgebra α hO hP B) A)
     (N : GradedModule.{u, u, u} B) (M : GradedModule.{u, u, u} A) (n : ℤ) :
     GradedHomOfDegree (tensorPullbackObj α hO hP φ N) M n ≃
@@ -433,8 +435,8 @@ natural in both `N` and `M`. -/
 @[stacks 0FR8 "the adjunction f^* ⊣ f_*, for the explicit pullback \
 f^*N = f^{-1}N ⊗_{f^{-1}B, φ} A"]
 noncomputable def tensorPullbackPushforwardAdjunction
-    {B : GradedAlgebra.{u, u} (toRingCat J Osharp)}
-    {A : GradedAlgebra.{u, u} (toRingCat K Psharp)}
+    {B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (φ : GradedAlgebra.UnitalHom (gradedInverseImageAlgebra α hO hP B) A) :
     tensorPullbackFunctor α hO hP φ ⊣
       GradedModule.pushforwardFunctor (structureSemilinearHom α hO hP φ) :=
@@ -445,3 +447,4 @@ end Adjunction
 end SheafOfModules.GradedTensorPullback
 
 end
+end Stacks

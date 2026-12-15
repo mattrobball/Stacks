@@ -63,13 +63,15 @@ one universe.
 
 @[expose] public section
 
-open CategoryTheory PresheafOfModules TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory PresheafOfModules TopologicalSpace
 open CategoryTheory.Functor
 open Stacks.Smooth
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Smooth.moduleMulOpposite
 
@@ -610,3 +612,4 @@ end Universality
 
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

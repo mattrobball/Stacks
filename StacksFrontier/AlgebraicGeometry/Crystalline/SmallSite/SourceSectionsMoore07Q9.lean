@@ -66,6 +66,7 @@ the renaming of variables of a chain normal form, for which `hG` holds by defini
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -80,8 +81,8 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -1476,3 +1477,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

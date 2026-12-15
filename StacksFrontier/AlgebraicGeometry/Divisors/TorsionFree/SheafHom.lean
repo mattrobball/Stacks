@@ -41,9 +41,10 @@ Quasi-coherence of `F` is not assumed separately: finite presentation implies it
 * [Stacks Project, Tag 01CP](https://stacks.math.columbia.edu/tag/01CP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.InternalHom
 open Stacks.SheafOfModules.SheafHomStalk
@@ -51,6 +52,7 @@ open Stacks.SheafOfModules.SheafHomStalk
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The torsion freeness clause of [Stacks, Tag 0AXZ].** On an integral scheme, the sheaf-hom
 `SheafHom(F, G)` from a module of finite presentation into a quasi-coherent torsion free module
@@ -61,7 +63,7 @@ scheme is a condition on the stalks, the stalk of `SheafHom(F, G)` at `x` is
 `Hom_{𝒪_{X,x}}(F_x, G_x)` by [Stacks, Tag 01CP], and a module of linear maps into a torsion free
 module is torsion free. -/
 @[stacks 0AXZ "torsion freeness"]
-theorem isTorsionFree_sheafHom {X : Scheme.{u}} [IsIntegral X] (F G : X.Modules)
+theorem isTorsionFree_sheafHom {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F G : X.Modules)
     [F.IsFinitePresentation] [G.IsQuasicoherent] (hG : IsTorsionFree G) :
     IsTorsionFree (sheafInternalHom (spaceRingedSite X.sheaf) F G) := by
   let H : X.Modules := sheafInternalHom (spaceRingedSite X.sheaf) F G
@@ -79,3 +81,4 @@ theorem isTorsionFree_sheafHom {X : Scheme.{u}} [IsIntegral X] (F G : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

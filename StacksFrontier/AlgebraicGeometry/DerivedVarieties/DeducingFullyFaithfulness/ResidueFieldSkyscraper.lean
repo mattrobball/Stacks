@@ -62,17 +62,19 @@ is represented by the single-object functor in degree `i`, and vanishing of a Ho
 * [Stacks Project, Tag 0G03](https://stacks.math.columbia.edu/tag/0G03)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Triangulated TopologicalSpace TensorProduct Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Triangulated TopologicalSpace TensorProduct Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The skyscraper sheaf of `𝒪_X`-modules at `x` with fibre `κ(x)`. -/
-public noncomputable def residueFieldSkyscraper (X : Scheme.{u}) (x : X) : X.Modules := by
+public noncomputable def residueFieldSkyscraper (X : AlgebraicGeometry.Scheme.{u}) (x : X) : X.Modules := by
   letI : Algebra (X.presheaf.stalk x) (X.residueField x) :=
     (X.residue x).hom.toAlgebra
   exact OXModule.sheafify.obj
@@ -84,7 +86,7 @@ attribute [local instance] Classical.propDecidable
 
 /-- The stalk at `x` of a sheaf of `𝒪_X`-modules, as a functor to modules over the local ring
 at `x`. -/
-private noncomputable def stalkAt (X : Scheme.{u}) (x : X) :
+private noncomputable def stalkAt (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     OXModule X.toRingedSpace ⥤ ModuleCat.{u} (X.toRingedSpace.presheaf.stalk x) where
   obj M := OXModule.stalk (X := X.toRingedSpace) M x
   map {M N} f :=
@@ -119,7 +121,7 @@ private noncomputable def stalkAt (X : Scheme.{u}) (x : X) :
 
 /-- The underlying presheaf of abelian groups of the skyscraper presheaf of modules at `x` is the
 skyscraper presheaf of the underlying group. -/
-private noncomputable def skyscraperPOM_underlyingIso (X : Scheme.{u}) (x : X)
+private noncomputable def skyscraperPOM_underlyingIso (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     [∀ U : Opens X.carrier, Decidable (x ∈ U)]
     (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     (OXModule.skyscraperPOM x N).presheaf ≅
@@ -163,7 +165,7 @@ private noncomputable def skyscraperPOM_underlyingIso (X : Scheme.{u}) (x : X)
       apply hQ.hom_ext
 
 /-- The skyscraper presheaf of modules at `x` is a sheaf. -/
-private lemma skyscraperPOM_isSheaf (X : Scheme.{u}) (x : X)
+private lemma skyscraperPOM_isSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     Presheaf.IsSheaf (Opens.grothendieckTopology X.carrier)
       (OXModule.skyscraperPOM x N).presheaf := by
@@ -173,14 +175,14 @@ private lemma skyscraperPOM_isSheaf (X : Scheme.{u}) (x : X)
       ((forget₂ (ModuleCat (X.presheaf.stalk x)) AddCommGrpCat).obj N))
 
 /-- The skyscraper presheaf of modules has subsingleton sections over an open not containing `x`. -/
-private lemma subsingleton_skyscraperObj_of_notMem {X : Scheme.{u}} (x : X)
+private lemma subsingleton_skyscraperObj_of_notMem {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x)) (U : (Opens X.carrier)ᵒᵖ) (hx : x ∉ U.unop) :
     Subsingleton (↑(OXModule.skyscraperObj x N U)) := by
   rw [OXModule.skyscraperObj, dite_eq_right hx]
   infer_instance
 
 /-- The skyscraper presheaf of modules at `x`, as a functor from modules over the local ring. -/
-private noncomputable def skyscraperPOMFunctor (X : Scheme.{u}) (x : X) :
+private noncomputable def skyscraperPOMFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ModuleCat.{u} (X.presheaf.stalk x) ⥤
       PresheafOfModules ((OXModule.ringSheaf X.toRingedSpace).obj) where
   obj := OXModule.skyscraperPOM x
@@ -211,13 +213,13 @@ private noncomputable def skyscraperPOMFunctor (X : Scheme.{u}) (x : X) :
       exact (subsingleton_skyscraperObj_of_notMem x N'' U hx).elim _ _
 
 /-- The sheafification of the skyscraper presheaf of modules at `x`. -/
-private noncomputable def skyscraperModuleFunctor (X : Scheme.{u}) (x : X) :
+private noncomputable def skyscraperModuleFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ModuleCat.{u} (X.presheaf.stalk x) ⥤ OXModule X.toRingedSpace :=
   skyscraperPOMFunctor X x ⋙ OXModule.sheafify
 
 /-- The skyscraper sheaf of modules at `x`, built directly from the skyscraper presheaf using
 that it is already a sheaf. -/
-private noncomputable def skyscraperModuleSheafFunctor (X : Scheme.{u}) (x : X) :
+private noncomputable def skyscraperModuleSheafFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ModuleCat.{u} (X.presheaf.stalk x) ⥤ OXModule X.toRingedSpace where
   obj N := by
     classical
@@ -237,12 +239,12 @@ private noncomputable def skyscraperModuleSheafFunctor (X : Scheme.{u}) (x : X) 
 identifying them needs two non-reducible unfoldings, so a goal that mixes the two spellings is
 not type-correct at `implicit` transparency and `rw` refuses to fire in it. Every statement below
 that is later rewritten with therefore uses this name. -/
-private noncomputable def stalkGerm (X : Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
+private noncomputable def stalkGerm (X : AlgebraicGeometry.Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
     (V : Opens X.carrier) (hx : x ∈ V) (m : F.val.obj (op V)) : (stalkAt X x).obj F :=
   TopCat.Presheaf.germ F.val.presheaf V x hx m
 
 /-- Every element of the stalk of `F` at `x` is the germ of a section on some neighbourhood. -/
-private lemma exists_stalkGerm (X : Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
+private lemma exists_stalkGerm (X : AlgebraicGeometry.Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
     (z : (stalkAt X x).obj F) :
     ∃ (V : Opens X.carrier) (hx : x ∈ V) (m : F.val.obj (op V)), stalkGerm X x F V hx m = z := by
   obtain ⟨V, hx, m, h⟩ := TopCat.Presheaf.exists_germ_eq F.val.presheaf z
@@ -254,7 +256,7 @@ private lemma exists_stalkGerm (X : Scheme.{u}) (x : X) (F : OXModule X.toRinged
 `OXModule.stalk F x` is `TopCat.Presheaf.stalk F.val.presheaf x` carrying a module structure, but
 identifying the two bundled objects needs structure eta through `colimit`, whose cocone Mathlib
 does not expose. Ascribing the type here performs that identification once, at elaboration. -/
-private noncomputable def stalkToSkyscraperAdd (X : Scheme.{u}) (x : X)
+private noncomputable def stalkToSkyscraperAdd (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) :
     TopCat.Presheaf.stalk F.val.presheaf x ⟶
@@ -264,7 +266,7 @@ private noncomputable def stalkToSkyscraperAdd (X : Scheme.{u}) (x : X)
 /-- The map of underlying `AddCommGrp`-valued presheaves from `F` into the skyscraper presheaf of
 modules at `x` determined by a map `f` out of the stalk of `F` at `x`: on an open containing `x`
 it is `f` after the germ map, and zero elsewhere. -/
-private noncomputable def stalkToSkyscraperPsh (X : Scheme.{u}) (x : X)
+private noncomputable def stalkToSkyscraperPsh (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) :
     F.val.presheaf ⟶ (OXModule.skyscraperPOM x N).presheaf where
@@ -286,7 +288,7 @@ private noncomputable def stalkToSkyscraperPsh (X : Scheme.{u}) (x : X)
       exact (subsingleton_skyscraperObj_of_notMem x N (op W) hxW).elim _ _
 
 /-- On an open containing `x`, the map above is the germ map followed by `f`. -/
-private lemma stalkToSkyscraperPsh_app_of_mem (X : Scheme.{u}) (x : X)
+private lemma stalkToSkyscraperPsh_app_of_mem (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) (U : (Opens X.carrier)ᵒᵖ) (hx : x ∈ U.unop) :
     (stalkToSkyscraperPsh X x F N f).app U =
@@ -295,7 +297,7 @@ private lemma stalkToSkyscraperPsh_app_of_mem (X : Scheme.{u}) (x : X)
   simp only [stalkToSkyscraperPsh, dite_eq_left hx]
 
 /-- The map above sends the germ of a section to the value of `f` on that germ. -/
-private lemma stalkToSkyscraperPsh_germ (X : Scheme.{u}) (x : X)
+private lemma stalkToSkyscraperPsh_germ (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) (V : Opens X.carrier) (hx : x ∈ V)
     (m : F.val.obj (op V)) :
@@ -311,13 +313,13 @@ private lemma stalkToSkyscraperPsh_germ (X : Scheme.{u}) (x : X)
 /-- The same map, with its codomain spelled as the underlying presheaf of the skyscraper
 **sheaf**: that is the form `PresheafOfModules.homMk` asks for, while the naturality proof above
 needs the `OXModule.skyscraperPOM` spelling that Tag08BQ's rewrite rules are stated at. -/
-private noncomputable def stalkToSkyscraperSheafPsh (X : Scheme.{u}) (x : X)
+private noncomputable def stalkToSkyscraperSheafPsh (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) :
     F.val.presheaf ⟶ ((skyscraperModuleSheafFunctor X x).obj N).val.presheaf :=
   stalkToSkyscraperPsh X x F N f
 
-private lemma stalkToSkyscraperSheafPsh_germ (X : Scheme.{u}) (x : X)
+private lemma stalkToSkyscraperSheafPsh_germ (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) (V : Opens X.carrier) (hx : x ∈ V)
     (m : F.val.obj (op V)) :
@@ -329,7 +331,7 @@ private lemma stalkToSkyscraperSheafPsh_germ (X : Scheme.{u}) (x : X)
 /-- A map from the stalk of `F` at `x` into `N` gives a map of sheaves of modules from `F` into
 the skyscraper at `x` with fibre `N`. -/
 private noncomputable def moduleHomFromStalkToSkyscraper
-    (X : Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (F : OXModule X.toRingedSpace)
     (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) :
     F ⟶ (skyscraperModuleSheafFunctor X x).obj N := by
@@ -355,7 +357,7 @@ private noncomputable def moduleHomFromStalkToSkyscraper
 
 /-- On an open containing `x`, the map into the skyscraper built from `f` has the value `f` would
 give on a germ. -/
-private lemma moduleHomFromStalkToSkyscraper_app (X : Scheme.{u}) (x : X)
+private lemma moduleHomFromStalkToSkyscraper_app (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (f : (stalkAt X x).obj F ⟶ N) (V : Opens X.carrier) (hx : x ∈ V)
     (m : F.val.obj (op V)) :
@@ -365,19 +367,19 @@ private lemma moduleHomFromStalkToSkyscraper_app (X : Scheme.{u}) (x : X)
   stalkToSkyscraperSheafPsh_germ X x F N f V hx m
 
 /-- The stalk at `x` of the skyscraper at `x` with fibre `N` is `N`. -/
-private noncomputable def skyscraperStalkIso (X : Scheme.{u}) (x : X)
+private noncomputable def skyscraperStalkIso (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     (stalkAt X x).obj ((skyscraperModuleSheafFunctor X x).obj N) ≅ N :=
   OXModule.sheafify_skyscraperPOM_stalkIso_skyscraper x N
 
 /-- The identification of the stalk of the skyscraper with its fibre, on underlying groups, at
 the spelling the skyscraper **sheaf** functor produces. -/
-private noncomputable def skyscraperStalkAddEquiv (X : Scheme.{u}) (x : X)
+private noncomputable def skyscraperStalkAddEquiv (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     ↑((stalkAt X x).obj ((skyscraperModuleSheafFunctor X x).obj N)) ≃+ N :=
   OXModule.sheafify_skyscraperPOM_stalkIso_skyscraper_addEquiv x N
 
-private lemma skyscraperStalkAddEquiv_germ (X : Scheme.{u}) (x : X)
+private lemma skyscraperStalkAddEquiv_germ (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x)) (V : Opens X.carrier) (hx : x ∈ V)
     (n : ((skyscraperModuleSheafFunctor X x).obj N).val.obj (op V)) :
     skyscraperStalkAddEquiv X x N
@@ -385,14 +387,14 @@ private lemma skyscraperStalkAddEquiv_germ (X : Scheme.{u}) (x : X)
       (eqToHom (OXModule.skyscraperPOM_presheaf_obj_eq x N (op V) hx)) n :=
   OXModule.sheafify_skyscraperPOM_stalkIso_skyscraper_addEquiv_germ x N (op V) hx n
 
-private lemma skyscraperStalkIso_hom_apply (X : Scheme.{u}) (x : X)
+private lemma skyscraperStalkIso_hom_apply (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (N : ModuleCat.{u} (X.presheaf.stalk x))
     (z : (stalkAt X x).obj ((skyscraperModuleSheafFunctor X x).obj N)) :
     (skyscraperStalkIso X x N).hom.hom z = skyscraperStalkAddEquiv X x N z := rfl
 
 /-- A map of sheaves of modules from `F` into the skyscraper at `x` gives a map from the stalk of
 `F` at `x`. -/
-private noncomputable def moduleHomToStalk (X : Scheme.{u}) (x : X)
+private noncomputable def moduleHomToStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace)
     (N : ModuleCat.{u} (X.presheaf.stalk x))
     (g : F ⟶ (skyscraperModuleSheafFunctor X x).obj N) :
@@ -400,7 +402,7 @@ private noncomputable def moduleHomToStalk (X : Scheme.{u}) (x : X)
   (stalkAt X x).map g ≫ (skyscraperStalkIso X x N).hom
 
 /-- The map out of the stalk determined by `g` reads a germ off the component of `g`. -/
-private lemma moduleHomToStalk_germ (X : Scheme.{u}) (x : X)
+private lemma moduleHomToStalk_germ (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x))
     (g : F ⟶ (skyscraperModuleSheafFunctor X x).obj N) (V : Opens X.carrier) (hx : x ∈ V)
     (m : F.val.obj (op V)) :
@@ -418,7 +420,7 @@ private lemma moduleHomToStalk_germ (X : Scheme.{u}) (x : X)
   exact OXModule.sheafify_skyscraperPOM_stalkIso_skyscraper_addEquiv_germ x N (op V) hx _
 
 /-- Maps out of the stalk at `x` correspond to maps into the skyscraper at `x`. -/
-private noncomputable def moduleStalkHomEquiv (X : Scheme.{u}) (x : X)
+private noncomputable def moduleStalkHomEquiv (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (F : OXModule X.toRingedSpace) (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     ((stalkAt X x).obj F ⟶ N) ≃
       (F ⟶ (skyscraperModuleSheafFunctor X x).obj N) where
@@ -446,7 +448,7 @@ private noncomputable def moduleStalkHomEquiv (X : Scheme.{u}) (x : X)
     · exact (subsingleton_skyscraperObj_of_notMem x N (op V) hx).elim _ _
 
 /-- The identification of the stalk of a skyscraper with its fibre is natural in the fibre. -/
-private lemma skyscraperStalkIso_naturality (X : Scheme.{u}) (x : X)
+private lemma skyscraperStalkIso_naturality (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     {N N' : ModuleCat.{u} (X.presheaf.stalk x)} (f : N ⟶ N') :
     (stalkAt X x).map ((skyscraperModuleSheafFunctor X x).map f) ≫
       (skyscraperStalkIso X x N').hom = (skyscraperStalkIso X x N).hom ≫ f := by
@@ -464,7 +466,7 @@ private lemma skyscraperStalkIso_naturality (X : Scheme.{u}) (x : X)
   exact OXModule.skyscraperPOMMap_presheaf_app_eq x f (op V) hx m
 
 /-- The stalk functor at `x` is left adjoint to the skyscraper functor at `x`. -/
-private noncomputable def moduleStalkAdjunction (X : Scheme.{u}) (x : X) :
+private noncomputable def moduleStalkAdjunction (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     stalkAt X x ⊣ skyscraperModuleSheafFunctor X x :=
   Adjunction.mkOfHomEquiv {
     homEquiv := moduleStalkHomEquiv X x
@@ -492,33 +494,33 @@ transparency — cannot cross between them. `SheafOfModules.toSheaf` is stated o
 spelling while `TopCat.Sheaf.forget` and `TopCat.Presheaf.stalkFunctor` are stated over the first,
 so the composite below is given a name at the first spelling once, here, and every instance for it
 is transported across in term mode. -/
-private noncomputable def toUnderlyingSheaf (X : Scheme.{u}) :
+private noncomputable def toUnderlyingSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     OXModule X.toRingedSpace ⥤ TopCat.Sheaf AddCommGrpCat.{u} X.toPresheafedSpace :=
   SheafOfModules.toSheaf (OXModule.ringSheaf X.toRingedSpace)
 
-private lemma toUnderlyingSheaf_preservesFiniteLimits (X : Scheme.{u}) :
+private lemma toUnderlyingSheaf_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (toUnderlyingSheaf X) :=
   (inferInstance : PreservesFiniteLimits
     (SheafOfModules.toSheaf (OXModule.ringSheaf X.toRingedSpace)))
 
-private lemma toUnderlyingSheaf_additive (X : Scheme.{u}) :
+private lemma toUnderlyingSheaf_additive (X : AlgebraicGeometry.Scheme.{u}) :
     (toUnderlyingSheaf X).Additive :=
   (inferInstance : (SheafOfModules.toSheaf (OXModule.ringSheaf X.toRingedSpace)).Additive)
 
 /-- The stalk at `x` of the underlying sheaf of abelian groups. -/
-private noncomputable def underlyingStalkFunctor (X : Scheme.{u}) (x : X) :
+private noncomputable def underlyingStalkFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     OXModule X.toRingedSpace ⥤ AddCommGrpCat.{u} :=
   toUnderlyingSheaf X ⋙ (TopCat.Sheaf.forget AddCommGrpCat.{u} X.toPresheafedSpace ⋙
     TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)
 
-private lemma underlyingStalkFunctor_preservesFiniteLimits (X : Scheme.{u}) (x : X) :
+private lemma underlyingStalkFunctor_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteLimits (underlyingStalkFunctor X x) := by
   have := toUnderlyingSheaf_preservesFiniteLimits X
   exact comp_preservesFiniteLimits (toUnderlyingSheaf X)
     (TopCat.Sheaf.forget AddCommGrpCat.{u} X.toPresheafedSpace ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)
 
-private lemma underlyingStalkFunctor_additive (X : Scheme.{u}) (x : X) :
+private lemma underlyingStalkFunctor_additive (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (underlyingStalkFunctor X x).Additive := by
   have := toUnderlyingSheaf_additive X
   have : (toUnderlyingSheaf X ⋙ (TopCat.Sheaf.forget AddCommGrpCat.{u} X.toPresheafedSpace ⋙
@@ -527,13 +529,13 @@ private lemma underlyingStalkFunctor_additive (X : Scheme.{u}) (x : X) :
 
 /-- The underlying sheaf of abelian groups of the stalk functor is the stalk of the underlying
 sheaf. -/
-private noncomputable def stalkAtUnderlyingIso (X : Scheme.{u}) (x : X) :
+private noncomputable def stalkAtUnderlyingIso (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     stalkAt X x ⋙ forget₂ (ModuleCat (X.presheaf.stalk x)) AddCommGrpCat ≅
       underlyingStalkFunctor X x :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by intros; rfl)
 
 /-- The stalk functor at `x` preserves finite limits. -/
-private lemma stalkAt_preservesFiniteLimits (X : Scheme.{u}) (x : X) :
+private lemma stalkAt_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteLimits (stalkAt X x) := by
   have := underlyingStalkFunctor_preservesFiniteLimits X x
   let U := forget₂ (ModuleCat (X.presheaf.stalk x)) AddCommGrpCat
@@ -542,7 +544,7 @@ private lemma stalkAt_preservesFiniteLimits (X : Scheme.{u}) (x : X) :
   exact preservesFiniteLimits_of_reflects_of_preserves (stalkAt X x) U
 
 /-- The stalk functor at `x` is additive. -/
-private lemma stalkAt_additive (X : Scheme.{u}) (x : X) :
+private lemma stalkAt_additive (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (stalkAt X x).Additive := by
   have := underlyingStalkFunctor_additive X x
   let U := forget₂ (ModuleCat (X.presheaf.stalk x)) AddCommGrpCat
@@ -558,19 +560,19 @@ lands in, whereas
 `ModuleCat.restrictScalars` is stated over `X.presheaf.obj U` in `CommRingCat`. The two are the
 same ring but reach their `Ring` instance by different non-reducible routes, so the functor is
 named here once at the former spelling and its instances are transported in term mode. -/
-private noncomputable def skyscraperRestrictScalars (X : Scheme.{u}) (x : X)
+private noncomputable def skyscraperRestrictScalars (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (U : (Opens X.carrier)ᵒᵖ) (hx : x ∈ U.unop) :
     ModuleCat.{u} (X.presheaf.stalk x) ⥤
       ModuleCat.{u} ((OXModule.ringSheaf X.toRingedSpace).obj.obj U) :=
   ModuleCat.restrictScalars (X.presheaf.germ U.unop x hx).hom
 
-private lemma skyscraperRestrictScalars_additive (X : Scheme.{u}) (x : X)
+private lemma skyscraperRestrictScalars_additive (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (U : (Opens X.carrier)ᵒᵖ) (hx : x ∈ U.unop) :
     (skyscraperRestrictScalars X x U hx).Additive :=
   (inferInstance :
     (ModuleCat.restrictScalars (X.presheaf.germ U.unop x hx).hom).Additive)
 
-private lemma skyscraperRestrictScalars_preservesFiniteColimits (X : Scheme.{u}) (x : X)
+private lemma skyscraperRestrictScalars_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (U : (Opens X.carrier)ᵒᵖ) (hx : x ∈ U.unop) :
     PreservesFiniteColimits (skyscraperRestrictScalars X x U hx) :=
   (inferInstance : PreservesFiniteColimits
@@ -578,7 +580,7 @@ private lemma skyscraperRestrictScalars_preservesFiniteColimits (X : Scheme.{u})
 
 /-- On an open containing `x`, the value of the skyscraper presheaf of modules is `N` with
 scalars restricted along the germ map. -/
-private lemma skyscraperObj_eq (X : Scheme.{u}) (x : X) (U : (Opens X.carrier)ᵒᵖ)
+private lemma skyscraperObj_eq (X : AlgebraicGeometry.Scheme.{u}) (x : X) (U : (Opens X.carrier)ᵒᵖ)
     (hx : x ∈ U.unop) (N : ModuleCat.{u} (X.presheaf.stalk x)) :
     OXModule.skyscraperObj x N U =
       (ModuleCat.restrictScalars (X.presheaf.germ U.unop x hx).hom).obj N := by
@@ -586,7 +588,7 @@ private lemma skyscraperObj_eq (X : Scheme.{u}) (x : X) (U : (Opens X.carrier)�
 
 /-- On an open containing `x`, evaluating the skyscraper presheaf of modules is restriction of
 scalars along the germ map. -/
-private noncomputable def skyscraperEvaluationIso (X : Scheme.{u}) (x : X)
+private noncomputable def skyscraperEvaluationIso (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (U : (Opens X.carrier)ᵒᵖ) (hx : x ∈ U.unop) :
     skyscraperPOMFunctor X x ⋙
         PresheafOfModules.evaluation (OXModule.ringSheaf X.toRingedSpace).obj U ≅
@@ -600,7 +602,7 @@ private noncomputable def skyscraperEvaluationIso (X : Scheme.{u}) (x : X)
   simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
 /-- The skyscraper presheaf functor at `x` is additive. -/
-private lemma skyscraperPOMFunctor_additive (X : Scheme.{u}) (x : X) :
+private lemma skyscraperPOMFunctor_additive (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (skyscraperPOMFunctor X x).Additive := by
   constructor
   intro N N' f g
@@ -616,7 +618,7 @@ private lemma skyscraperPOMFunctor_additive (X : Scheme.{u}) (x : X) :
     exact (subsingleton_skyscraperObj_of_notMem x N' U hx).elim _ _
 
 /-- The skyscraper presheaf functor at `x` preserves finite colimits. -/
-private lemma skyscraperPOMFunctor_preservesFiniteColimits (X : Scheme.{u}) (x : X) :
+private lemma skyscraperPOMFunctor_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteColimits (skyscraperPOMFunctor X x) where
   preservesFiniteColimits J := {
     preservesColimit := fun {K} => {
@@ -645,13 +647,13 @@ unchanged.
 Stated for an arbitrary `H` on purpose: the identification is then checked once against an
 opaque `H.obj N`, where it is immediate, instead of once per object against a skyscraper whose
 `dite` would be unfolded in full. -/
-private lemma comp_restrictScalarsId (X : Scheme.{u}) {D : Type*} [Category.{u} D]
+private lemma comp_restrictScalarsId (X : AlgebraicGeometry.Scheme.{u}) {D : Type*} [Category.{u} D]
     (H : D ⥤ PresheafOfModules.{u} ((OXModule.ringSheaf X.toRingedSpace).obj)) :
     H ⋙ PresheafOfModules.restrictScalars (𝟙 (OXModule.ringSheaf X.toRingedSpace).obj) = H :=
   rfl
 
 /-- The underlying presheaf of modules of the skyscraper sheaf is the skyscraper presheaf. -/
-private lemma skyscraperModuleSheafFunctor_comp_forget (X : Scheme.{u}) (x : X) :
+private lemma skyscraperModuleSheafFunctor_comp_forget (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     skyscraperModuleSheafFunctor X x ⋙ SheafOfModules.forget (OXModule.ringSheaf X.toRingedSpace)
       = skyscraperPOMFunctor X x := rfl
 
@@ -661,7 +663,7 @@ sheafification itself, is the sheafified skyscraper presheaf functor.
 This is the shape the counit of `PresheafOfModules.sheafificationAdjunction` is stated at, so
 having it as an equality of functors makes the comparison isomorphism below an `eqToIso` with no
 naturality obligation. -/
-private lemma skyscraperModuleFunctor_eq (X : Scheme.{u}) (x : X) :
+private lemma skyscraperModuleFunctor_eq (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     skyscraperModuleSheafFunctor X x ⋙
         ((SheafOfModules.forget (OXModule.ringSheaf X.toRingedSpace) ⋙
             PresheafOfModules.restrictScalars (𝟙 (OXModule.ringSheaf X.toRingedSpace).obj)) ⋙
@@ -672,7 +674,7 @@ private lemma skyscraperModuleFunctor_eq (X : Scheme.{u}) (x : X) :
   rfl
 
 /-- The sheafification of the skyscraper presheaf agrees with the skyscraper sheaf. -/
-private noncomputable def skyscraperSheafificationIso (X : Scheme.{u}) (x : X) :
+private noncomputable def skyscraperSheafificationIso (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     skyscraperModuleFunctor X x ≅ skyscraperModuleSheafFunctor X x :=
   eqToIso (skyscraperModuleFunctor_eq X x).symm ≪≫
     Functor.isoWhiskerLeft (skyscraperModuleSheafFunctor X x)
@@ -684,7 +686,7 @@ private noncomputable def skyscraperSheafificationIso (X : Scheme.{u}) (x : X) :
 /-- Sheafification of presheaves of `𝒪_X`-modules preserves finite colimits, being a left
 adjoint. `OXModule.sheafify` is a name for it, which typeclass resolution cannot see through,
 so the instance is transported here in term mode. -/
-private lemma sheafify_preservesFiniteColimits (X : Scheme.{u}) :
+private lemma sheafify_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (OXModule.sheafify (X := X.toRingedSpace)) :=
   (inferInstance : PreservesFiniteColimits
     (PresheafOfModules.sheafification (R := OXModule.ringSheaf X.toRingedSpace)
@@ -692,7 +694,7 @@ private lemma sheafify_preservesFiniteColimits (X : Scheme.{u}) :
 
 /-- The skyscraper sheaf functor at `x` preserves finite colimits. -/
 private lemma skyscraperModuleSheafFunctor_preservesFiniteColimits
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteColimits (skyscraperModuleSheafFunctor X x) := by
   have := skyscraperPOMFunctor_preservesFiniteColimits X x
   have := sheafify_preservesFiniteColimits X
@@ -702,7 +704,7 @@ private lemma skyscraperModuleSheafFunctor_preservesFiniteColimits
   exact preservesFiniteColimits_of_natIso (skyscraperSheafificationIso X x)
 
 /-- The skyscraper sheaf functor at `x` is additive. -/
-private lemma skyscraperModuleSheafFunctor_additive (X : Scheme.{u}) (x : X) :
+private lemma skyscraperModuleSheafFunctor_additive (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (skyscraperModuleSheafFunctor X x).Additive := by
   have := skyscraperPOMFunctor_additive X x
   constructor
@@ -712,13 +714,13 @@ private lemma skyscraperModuleSheafFunctor_additive (X : Scheme.{u}) (x : X) :
 
 
 /-- The stalk functor at `x` preserves finite colimits, being a left adjoint. -/
-private lemma stalkAt_preservesFiniteColimits (X : Scheme.{u}) (x : X) :
+private lemma stalkAt_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteColimits (stalkAt X x) := by
   have := (moduleStalkAdjunction X x).isLeftAdjoint
   infer_instance
 
 /-- The skyscraper sheaf functor at `x` preserves finite limits, being a right adjoint. -/
-private lemma skyscraperModuleSheafFunctor_preservesFiniteLimits (X : Scheme.{u}) (x : X) :
+private lemma skyscraperModuleSheafFunctor_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     PreservesFiniteLimits (skyscraperModuleSheafFunctor X x) := by
   have := (moduleStalkAdjunction X x).isRightAdjoint
   infer_instance
@@ -945,10 +947,10 @@ private lemma exists_nonzero_hom_to_single_of_bounded_nonzero_homology
     exists_nonzero_hom_to_single_of_nonzero_homology K.obj i inferInstance G f hf⟩
 
 /-- The stalk of a coherent sheaf of modules is a finite module over the local ring. -/
-private lemma finite_stalk_of_coherent (X : Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
-    [F.IsCoherent] (x : X) :
+private lemma finite_stalk_of_coherent (X : AlgebraicGeometry.Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
+    [(Root.SheafOfModules.IsCoherent F)] (x : X) :
     Module.Finite (X.presheaf.stalk x) (↑(OXModule.stalk F x)) := by
-  let : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType (M := F)
+  let : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
   exact SheafOfModules.finite_stalk X.sheaf F x
 
 /-- A nonzero finite module over a local ring has a nonzero map to its residue field. -/
@@ -992,8 +994,8 @@ private lemma exists_nonzero_hom_to_residueField_of_finite
 /-- A coherent sheaf with nonzero stalk at `x` has a nonzero map from that stalk to the residue
 field at `x`. -/
 private lemma exists_nonzero_hom_from_coherent_stalk_to_residueField
-    (X : Scheme.{u}) [IsNoetherian X] (x : X) (F : SheafOfModules.{u} X.ringCatSheaf)
-    [F.IsCoherent] (hF : ¬ IsZero (OXModule.stalk F x)) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X) (F : SheafOfModules.{u} X.ringCatSheaf)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : ¬ IsZero (OXModule.stalk F x)) :
     ∃ f : OXModule.stalk F x ⟶
       ModuleCat.of (X.presheaf.stalk x) (IsLocalRing.ResidueField (X.presheaf.stalk x)),
       f ≠ 0 := by
@@ -1009,12 +1011,12 @@ private lemma exists_nonzero_hom_from_coherent_stalk_to_residueField
 vanishes exactly when all maps to the residue-field skyscraper in those degrees vanish. -/
 @[stacks 0GWZ]
 public theorem stalkHomology_isZero_iff_hom_residueFieldSkyscraper_subsingleton
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     [HasDerivedCategory (SheafOfModules.{u} X.ringCatSheaf)]
     (K : DerivedCategory.Bounded (SheafOfModules.{u} X.ringCatSheaf))
     (hK : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj).IsCoherent)
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj)))
     (b : ℤ) :
     (∀ i : ℤ, b < i →
       IsZero (OXModule.stalk
@@ -1096,12 +1098,12 @@ in `D^b_Coh(𝒪_X)`; a perfect object of `D(𝒪_X)` on a Noetherian scheme is 
 [Stacks, Tag 0G03] part (4) is proved in
 `exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_to_residueFieldSkyscraper`. -/
 public theorem exists_mem_forall_stalkHomology_isZero_of_hom_residueFieldSkyscraper
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     [HasDerivedCategory (SheafOfModules.{u} X.ringCatSheaf)]
     (K : DerivedCategory.Bounded (SheafOfModules.{u} X.ringCatSheaf))
     (hK : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj).IsCoherent)
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj)))
     (h : ∀ i : ℤ,
       Subsingleton (K.obj ⟶
         (DerivedCategory.singleFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
@@ -1136,7 +1138,7 @@ public theorem exists_mem_forall_stalkHomology_isZero_of_hom_residueFieldSkyscra
     have hcoh := hK i
     have hft : ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj).IsFiniteType :=
-      SheafOfModules.IsCoherent.isFiniteType
+      Root.SheafOfModules.IsCoherent.isFiniteType
     obtain ⟨U, hxU, hU⟩ :=
       Stacks.AlgebraicGeometry.Tag01Y3LocalIso.exists_forall_stalk_isZero_of_stalk_isZero
         (R := X.ringCatSheaf)
@@ -1156,3 +1158,4 @@ public theorem exists_mem_forall_stalkHomology_isZero_of_hom_residueFieldSkyscra
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,6 +63,7 @@ statements.
 * [Stacks Project, Tag 05I4](https://stacks.math.columbia.edu/tag/05I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Limits
@@ -90,6 +91,7 @@ public theorem LinearEquiv.bijective_baseChange {R M N A : Type*} [CommRing R] [
   exact (LinearEquiv.baseChange R A M N e).bijective
 
 namespace Module
+open scoped _root_.Module
 
 variable (k : Type u) [Field k]
 
@@ -139,7 +141,7 @@ public noncomputable def CompleteDevissage.ofField (r : Ideal k) [r.IsPrime] :
       fiber_bijective := fun _ => ?_
       final_surjective := ?_ }
   · rw [show CommRingCat.ofHom (algebraMap k k) = 𝟙 (CommRingCat.of k) from rfl]
-    exact GeometricallyIrreducible.of_isIso _
+    exact AlgebraicGeometry.GeometricallyIrreducible.of_isIso _
   · exact LinearEquiv.bijective_baseChange (Finsupp.uniqueLinearEquiv k k (0 : Fin 1))
   · exact (Finsupp.uniqueLinearEquiv k k (0 : Fin 1)).surjective
 
@@ -175,3 +177,4 @@ public theorem nonempty_devissageStage_field (r : Ideal k) [r.IsPrime] :
 end Module
 
 end
+end Stacks

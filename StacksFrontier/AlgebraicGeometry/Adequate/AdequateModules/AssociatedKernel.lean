@@ -118,7 +118,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The associated module on a chosen big site -/
 
@@ -239,19 +239,19 @@ The corrected form is provable, by taking `ψ` to be the component of `φ.hom` o
 exists precisely because `Spec A` is an object of the site. -/
 public abbrev AffineAssociatedSections (B : BigSite τ S) : Prop :=
   ∀ (φ : AssociatedModuleMap B) (A : CommRingCat.{u}) (f : Spec A ⟶ S),
-    schemeSizeBelow B.cutoff (Spec A) →
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∃ (M N : ModuleCat.{u} A) (ψ : M ⟶ N),
       Nonempty (Arrow.mk ((affineSectionsFunctor.{u, u} B A f).map φ.hom) ≅
         Arrow.mk ((AdequateFunctor.moduleExtensionFunctorOn
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).map ψ))
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map ψ))
 
 /-! ### Descent of adequacy along a covering -/
 
 /-- Composing two morphisms with the covering morphism property of a topology again has it. -/
-public theorem coveringMorphismProperty_comp (σ : CoveringTopology) {X Y Z : Scheme.{u}}
-    (a : X ⟶ Y) (b : Y ⟶ Z) (ha : coveringMorphismProperty σ a)
-    (hb : coveringMorphismProperty σ b) :
-    coveringMorphismProperty σ (a ≫ b) := by
+public theorem coveringMorphismProperty_comp (σ : AlgebraicGeometry.CoveringTopology) {X Y Z : Scheme.{u}}
+    (a : X ⟶ Y) (b : Y ⟶ Z) (ha : AlgebraicGeometry.coveringMorphismProperty σ a)
+    (hb : AlgebraicGeometry.coveringMorphismProperty σ b) :
+    AlgebraicGeometry.coveringMorphismProperty σ (a ≫ b) := by
   cases σ with
   | fppf =>
       exact ⟨MorphismProperty.comp_mem _ _ _ ha.1 hb.1,
@@ -266,21 +266,21 @@ restriction are existentially quantified: the source writes `(Sch/T)_τ` for the
 the topologies over two different bases. -/
 public abbrev IsAdequateOnPullback (F : SheafOfModules.{u} B.structureSheaf)
     {T : Scheme.{u}} (g : T ⟶ S) : Prop :=
-  ∃ (hT : schemeSizeBelow B.cutoff T)
-    (J : GrothendieckTopology (Over (⟨T, hT⟩ : SchemeBelow B.cutoff)))
+  ∃ (hT : AlgebraicGeometry.schemeSizeBelow B.cutoff T)
+    (J : GrothendieckTopology (Over (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf T
-      (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff)))))
+      (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)))))
     (hchosen :
-      (τ = .zariski ∧ ∃ Z : BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
-          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (BigZariskiOver.topology Z T hTZ)) ∨
-      (τ = .etale ∧ ∃ E : BigEtaleSite.{u}, ∃ hTE : E.Contains T,
-          ∃ _e : E.cutoff = B.cutoff, HEq J (BigEtaleOver.topology E T hTE)) ∨
-      (τ = .fppf ∧ ∃ P : BigFppfSite.{u}, ∃ hTP : P.Contains T,
-          ∃ _e : P.cutoff = B.cutoff, HEq J (BigFppfOver.topology P T hTP)) ∨
-      (τ = .smooth ∧ ∃ M : BigSmoothSite.{u}, ∃ hTM : T.size < M.cutoff,
-          ∃ _e : M.cutoff = B.cutoff, HEq J (BigSmoothOver.topology M T hTM)) ∨
-      (τ = .syntomic ∧ ∃ Y : BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
-          ∃ _e : Y.cutoff = B.cutoff, HEq J (BigSyntomicOver.topology Y T hTY)))
+      (τ = .zariski ∧ ∃ Z : AlgebraicGeometry.BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
+          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (AlgebraicGeometry.BigZariskiOver.topology Z T hTZ)) ∨
+      (τ = .etale ∧ ∃ E : AlgebraicGeometry.BigEtaleSite.{u}, ∃ hTE : E.Contains T,
+          ∃ _e : E.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigEtaleOver.topology E T hTE)) ∨
+      (τ = .fppf ∧ ∃ P : AlgebraicGeometry.BigFppfSite.{u}, ∃ hTP : P.Contains T,
+          ∃ _e : P.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigFppfOver.topology P T hTP)) ∨
+      (τ = .smooth ∧ ∃ M : AlgebraicGeometry.BigSmoothSite.{u}, ∃ hTM : (AlgebraicGeometry.Scheme.size T) < M.cutoff,
+          ∃ _e : M.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSmoothOver.topology M T hTM)) ∨
+      (τ = .syntomic ∧ ∃ Y : AlgebraicGeometry.BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
+          ∃ _e : Y.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSyntomicOver.topology Y T hTY)))
     (hsh : Presheaf.IsSheaf (B.baseChange hT J hJ hchosen).topology
       (pullbackVal B hT J hJ hchosen g F).presheaf),
     IsAdequate (B.baseChange hT J hJ hchosen) (pullbackSheaf B hT J hJ hchosen g F hsh)
@@ -297,7 +297,7 @@ pullback, by `Stacks.Adequate.affineSectionFunctor_pullbackSheaf`. This is the s
 composition of `τ`-coverings is a `τ`-covering". -/
 public theorem isAdequate_of_coveringPullback (F : SheafOfModules.{u} B.structureSheaf)
     (I : Type (u + 1)) (T : I → Scheme.{u}) (g : ∀ i, T i ⟶ S)
-    (hg : ∀ i, coveringMorphismProperty τ (g i))
+    (hg : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (g i))
     (hsurj : (⋃ i, Set.range (g i)) = Set.univ)
     (hadq : ∀ i, IsAdequateOnPullback B F (g i)) :
     IsAdequate B F := by
@@ -326,21 +326,21 @@ sheaf condition for the restriction are existentially quantified, as in
 presentation, since it is a statement about the site the presentation lives on. -/
 public abbrev IsAssociatedKernelOnPullback (F : SheafOfModules.{u} B.structureSheaf)
     {T : Scheme.{u}} (g : T ⟶ S) : Prop :=
-  ∃ (hT : schemeSizeBelow B.cutoff T)
-    (J : GrothendieckTopology (Over (⟨T, hT⟩ : SchemeBelow B.cutoff)))
+  ∃ (hT : AlgebraicGeometry.schemeSizeBelow B.cutoff T)
+    (J : GrothendieckTopology (Over (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
     (hJ : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf T
-      (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff)))))
+      (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)))))
     (hchosen :
-      (τ = .zariski ∧ ∃ Z : BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
-          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (BigZariskiOver.topology Z T hTZ)) ∨
-      (τ = .etale ∧ ∃ E : BigEtaleSite.{u}, ∃ hTE : E.Contains T,
-          ∃ _e : E.cutoff = B.cutoff, HEq J (BigEtaleOver.topology E T hTE)) ∨
-      (τ = .fppf ∧ ∃ P : BigFppfSite.{u}, ∃ hTP : P.Contains T,
-          ∃ _e : P.cutoff = B.cutoff, HEq J (BigFppfOver.topology P T hTP)) ∨
-      (τ = .smooth ∧ ∃ M : BigSmoothSite.{u}, ∃ hTM : T.size < M.cutoff,
-          ∃ _e : M.cutoff = B.cutoff, HEq J (BigSmoothOver.topology M T hTM)) ∨
-      (τ = .syntomic ∧ ∃ Y : BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
-          ∃ _e : Y.cutoff = B.cutoff, HEq J (BigSyntomicOver.topology Y T hTY)))
+      (τ = .zariski ∧ ∃ Z : AlgebraicGeometry.BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
+          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (AlgebraicGeometry.BigZariskiOver.topology Z T hTZ)) ∨
+      (τ = .etale ∧ ∃ E : AlgebraicGeometry.BigEtaleSite.{u}, ∃ hTE : E.Contains T,
+          ∃ _e : E.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigEtaleOver.topology E T hTE)) ∨
+      (τ = .fppf ∧ ∃ P : AlgebraicGeometry.BigFppfSite.{u}, ∃ hTP : P.Contains T,
+          ∃ _e : P.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigFppfOver.topology P T hTP)) ∨
+      (τ = .smooth ∧ ∃ M : AlgebraicGeometry.BigSmoothSite.{u}, ∃ hTM : (AlgebraicGeometry.Scheme.size T) < M.cutoff,
+          ∃ _e : M.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSmoothOver.topology M T hTM)) ∨
+      (τ = .syntomic ∧ ∃ Y : AlgebraicGeometry.BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
+          ∃ _e : Y.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSyntomicOver.topology Y T hTY)))
     (hsh : Presheaf.IsSheaf (B.baseChange hT J hJ hchosen).topology
       (pullbackVal B hT J hJ hchosen g F).presheaf),
     AffineAssociatedSections (B.baseChange hT J hJ hchosen) ∧

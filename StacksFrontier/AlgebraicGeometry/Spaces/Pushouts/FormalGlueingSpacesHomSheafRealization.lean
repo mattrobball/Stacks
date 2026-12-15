@@ -28,15 +28,17 @@ lies in the essential image of clause (1) of Stacks 0AF4.
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -50,7 +52,7 @@ variable {D : FormalGlueingSituation B S hS}
 
 /-- The comparison of the two restrictions of `A` to `V`, on points. -/
 theorem restrictionComparison_left_fst {W : BigFppfOver B S hS} (A : Over D.X)
-    (z : yoneda.obj W ⟶ pullback (pullback.snd A.hom D.U.ι) (D.U.fromPreimage D.f)) :
+    (z : yoneda.obj W ⟶ Limits.pullback (pullback.snd A.hom D.U.ι) (D.U.fromPreimage D.f)) :
     z ≫ ((restrictionComparison D).hom.app A).left ≫ pullback.fst (pullback.snd A.hom D.f) D.V.ι =
       pullback.lift (z ≫ pullback.fst _ _ ≫ pullback.fst _ _) (z ≫ pullback.snd _ _ ≫ D.V.ι) (by
         simp only [Category.assoc]
@@ -67,8 +69,8 @@ theorem restrictionComparison_left_fst {W : BigFppfOver B S hS} (A : Over D.X)
 
 /-- A point of the restriction of `A` to `V` is determined by its two legs. -/
 theorem restrictionComparison_left_fst_eq {W : BigFppfOver B S hS} (A : Over D.X)
-    (z : yoneda.obj W ⟶ pullback (pullback.snd A.hom D.U.ι) (D.U.fromPreimage D.f))
-    (l : yoneda.obj W ⟶ pullback A.hom D.f)
+    (z : yoneda.obj W ⟶ Limits.pullback (pullback.snd A.hom D.U.ι) (D.U.fromPreimage D.f))
+    (l : yoneda.obj W ⟶ Limits.pullback A.hom D.f)
     (h₁ : l ≫ pullback.fst A.hom D.f = z ≫ pullback.fst (pullback.snd A.hom D.U.ι)
       (D.U.fromPreimage D.f) ≫ pullback.fst A.hom D.U.ι)
     (h₂ : l ≫ pullback.snd A.hom D.f =
@@ -82,7 +84,7 @@ theorem restrictionComparison_left_fst_eq {W : BigFppfOver B S hS} (A : Over D.X
 agree after `α` and `β`. -/
 theorem comp_overPullback_map_left_eq {C : Type*} [Category C] [HasPullbacks C] {X V T : C}
     (g : V ⟶ X) {A A' M : Over X} (α : A ⟶ M) (β : A' ⟶ M)
-    (x : T ⟶ pullback A.hom g) (z : T ⟶ pullback A'.hom g)
+    (x : T ⟶ Limits.pullback A.hom g) (z : T ⟶ Limits.pullback A'.hom g)
     (h₁ : x ≫ pullback.fst A.hom g ≫ α.left = z ≫ pullback.fst A'.hom g ≫ β.left)
     (h₂ : x ≫ pullback.snd A.hom g = z ≫ pullback.snd A'.hom g) :
     x ≫ ((Over.pullback g).map α).left = z ≫ ((Over.pullback g).map β).left :=
@@ -98,7 +100,7 @@ theorem comp_legEval_eq {J : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j : J ⟶ D
       ((Over.pullback j).obj A ⟶ M))
     (hleg : ∀ {A A' : Over D.X} (h : A ⟶ A') (φ : (restrictionDiagram D).obj A' ⟶ G.obj),
       leg A ((restrictionDiagram D).map h ≫ φ) = (Over.pullback j).map h ≫ leg A' φ)
-    {W : BigFppfOver B S hS} (y : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j)
+    {W : BigFppfOver B S hS} (y : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j)
     (t : glueSections D G W)
     (ht : (equivShrink (glueSections D G W)).symm
       (yonedaEquiv (y ≫ pullback.fst (homPresheafProjection D G) j)) = t)
@@ -149,13 +151,13 @@ theorem legEval_comm :
   simp only [Over.comp_left, Category.assoc] at hφ
   have hV : (x₂ ≫ D.V.ι) ≫ D.f = u ≫ D.U.ι := by
     simp only [hu, Category.assoc, Subfunctor.fromPreimage_ι]
-  let y : yoneda.obj W ⟶ pullback π D.f := pullback.lift s (x₂ ≫ D.V.ι) (by
+  let y : yoneda.obj W ⟶ Limits.pullback π D.f := pullback.lift s (x₂ ≫ D.V.ι) (by
     rw [hV]
     simp only [s, u, Category.assoc, pullback.condition])
   have hy : x ≫ ((restrictionComparison D).hom.app (Over.mk π)).left ≫
       pullback.fst (pullback.snd π D.f) D.V.ι = y :=
     restrictionComparison_left_fst_eq _ x y (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
-  let l : yoneda.obj W ⟶ pullback (Over.mk w).hom D.f :=
+  let l : yoneda.obj W ⟶ Limits.pullback (Over.mk w).hom D.f :=
     pullback.lift (𝟙 _) (x₂ ≫ D.V.ι) (by rwa [Category.id_comp, hV])
   have hY : y ≫ legEvalY D G = l ≫ (legY D G _ φ).left :=
     comp_legEval_eq G D.f G.obj.right (legY D G) (legY_comp D G) y _
@@ -243,3 +245,4 @@ theorem isEquivalence_finiteGlueingFunctor_of_isAlgebraicSpace
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

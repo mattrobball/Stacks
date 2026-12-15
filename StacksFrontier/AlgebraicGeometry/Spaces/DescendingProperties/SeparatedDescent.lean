@@ -102,15 +102,17 @@ which is why the descent step is phrased in terms of a chart of the *source* of 
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). It is a `local instance` with a file-unique name, not `private`:
@@ -128,17 +130,17 @@ local instance (priority := high) hasPullback_presheaf_separatedDescent
 
 section AbsoluteOverAffine
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Over an affine base scheme, an algebraic space is separated exactly when it is separated
 over the base: the structure morphism to the terminal presheaf of the site is then a separated
 morphism to an affine scheme. -/
-theorem isAbsolutelySeparated_iff_isSeparatedOver (hSaff : IsAffine S)
+theorem isAbsolutelySeparated_iff_isSeparatedOver (hSaff : AlgebraicGeometry.IsAffine S)
     (hF : IsAlgebraicSpace B S hS F) :
     IsAbsolutelySeparated B S hS hZ F ↔ IsSeparatedOver B S hS F := by
   refine ⟨isSeparatedOver_of_isAbsolutelySeparated B S hS hZ hF, fun h => ?_⟩
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hS))) := Over.mkIdTerminal
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) := hSaff
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) := hSaff
   have hterm' := IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B S hS)) _ hterm
   exact isAbsolutelySeparated_of_isSeparated_to_affine B S hS hZ _ hT (hterm'.from F)
     ((isSeparatedOver_iff_isSeparated_of_isTerminal B S hS hterm' (hterm'.from F)).1 h)
@@ -150,20 +152,20 @@ end AbsoluteOverAffine
 /-- The product in the big fppf site of `S` of two objects with affine underlying scheme has
 affine underlying scheme, provided `S` is affine: that product is the fibre product over the
 terminal object of the site, whose underlying scheme is `S`. -/
-theorem isAffine_toScheme_obj_prod_of_isAffine_base (hSaff : IsAffine S)
+theorem isAffine_toScheme_obj_prod_of_isAffine_base (hSaff : AlgebraicGeometry.IsAffine S)
     (Z W : BigFppfOver B S hS)
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Z ⨯ W)) := by
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z ⨯ W)) := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hS))) := Over.mkIdTerminal
-  have hZ' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hZ' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((pair Z W).obj ⟨WalkingPair.left⟩)) := hZ
-  have hW' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hW' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((pair Z W).obj ⟨WalkingPair.right⟩)) := hW
   have hpb := (IsPullback.of_isLimit_binaryFan_of_isTerminal (prodIsProd Z W) hterm).map
     (BigFppfOver.toScheme B S hS)
-  have hSaff' : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) := hSaff
-  exact IsAffine.of_isPullback hpb
+  have hSaff' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) := hSaff
+  exact AlgebraicGeometry.IsAffine.of_isPullback hpb
 
 /-! ### Charts of two stages of an inverse system -/
 
@@ -256,40 +258,40 @@ theorem exists_isPullback_kernelPairToProd_prodMap
 
 section ProductDiagrams
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : IsAffine S)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : AlgebraicGeometry.IsAffine S)
   (V : K ⥤ BigFppfOver B S hS)
-  (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hK : #K < B.cutoff.ord.cof)
 
 /-- The `081B` step for the products of the charts with the limit chart, given that the scheme
 functor preserves the limit of the products. -/
-private theorem exists_isClosedImmersion_comp_prodMap_π_aux (hSaff : IsAffine S)
-    (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+private theorem exists_isClosedImmersion_comp_prodMap_π_aux (hSaff : AlgebraicGeometry.IsAffine S)
+    (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     {c : Cone V} (hc : IsLimit c)
     [PreservesLimit (V ⋙ prod.functor.obj c.pt) (BigFppfOver.toScheme B S hS)]
-    (hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
-    {R : Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
+    (hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    {R : AlgebraicGeometry.Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
     (hg : _root_.AlgebraicGeometry.IsClosedImmersion g) (k₀ : K)
-    (hft : LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
     ∃ k₁ : K, ∀ (k : K) (_ : k ⟶ k₁),
       _root_.AlgebraicGeometry.IsClosedImmersion
         (g ≫ (BigFppfOver.toScheme B S hS).map (prod.map (𝟙 c.pt) (c.π.app k))) := by
-  have hconn : IsConnected K := IsCofiltered.isConnected K
+  have hconn : CategoryTheory.IsConnected K := IsCofiltered.isConnected K
   have hpres := prod_preservesConnectedLimits (J := K) c.pt
   have hprodlim : IsLimit ((prod.functor.obj c.pt).mapCone c) := isLimitOfPreserves _ hc
-  have hpaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hpaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((V ⋙ prod.functor.obj c.pt).obj j)) := fun j =>
     isAffine_toScheme_obj_prod_of_isAffine_base B S hS hSaff _ _ hcaff (hVaff j)
   have he : IsLimit ((BigFppfOver.toScheme B S hS).mapCone
       ((prod.functor.obj c.pt).mapCone c)) := isLimitOfPreserves _ hprodlim
-  have hEaff : ∀ j, IsAffine
+  have hEaff : ∀ j, AlgebraicGeometry.IsAffine
       (((V ⋙ prod.functor.obj c.pt) ⋙ BigFppfOver.toScheme B S hS).obj j) := hpaff
   have hπ : ∀ k : K, ((BigFppfOver.toScheme B S hS).mapCone
         ((prod.functor.obj c.pt).mapCone c)).π.app k
       = (BigFppfOver.toScheme B S hS).map (prod.map (𝟙 c.pt) (c.π.app k)) := fun k => rfl
-  have hgft : LocallyOfFiniteType (g ≫
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType (g ≫
       ((BigFppfOver.toScheme B S hS).mapCone ((prod.functor.obj c.pt).mapCone c)).π.app k₀) := by
-    have hcomp2 : LocallyOfFiniteType ((g ≫ (BigFppfOver.toScheme B S hS).map
+    have hcomp2 : AlgebraicGeometry.LocallyOfFiniteType ((g ≫ (BigFppfOver.toScheme B S hS).map
         (prod.map (𝟙 c.pt) (c.π.app k₀))) ≫
         (BigFppfOver.toScheme B S hS).map prod.fst) := by
       rw [Category.assoc, ← Functor.map_comp,
@@ -297,7 +299,7 @@ private theorem exists_isClosedImmersion_comp_prodMap_π_aux (hSaff : IsAffine S
           = (prod.fst : c.pt ⨯ c.pt ⟶ c.pt) by simp]
       exact hft
     rw [hπ k₀]
-    exact @locallyOfFiniteType_of_comp _ _ _ _
+    exact @AlgebraicGeometry.locallyOfFiniteType_of_comp _ _ _ _
       ((BigFppfOver.toScheme B S hS).map prod.fst) hcomp2
   obtain ⟨k₁, hk₁⟩ := EventualLimit.exists_isClosedImmersion_comp_π_app_of_isAffine
     ((V ⋙ prod.functor.obj c.pt) ⋙ BigFppfOver.toScheme B S hS) _ he g hg k₀ hgft
@@ -306,12 +308,12 @@ private theorem exists_isClosedImmersion_comp_prodMap_π_aux (hSaff : IsAffine S
 
 /-- The `01ZP` step for the products of the charts with one stage, given that the scheme functor
 preserves the limit of the products. -/
-private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : IsAffine S)
-    (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : AlgebraicGeometry.IsAffine S)
+    (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     {c : Cone V} (hc : IsLimit c) (k : K)
     [PreservesLimit (V ⋙ prod.functor.flip.obj (V.obj k)) (BigFppfOver.toScheme B S hS)]
     {T : BigFppfOver B S hS} (m : T ⟶ V.obj k ⨯ V.obj k)
-    (hmft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
+    (hmft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
     (hmqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hmqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hlim : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -320,7 +322,7 @@ private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : IsAff
     ∃ (i : K) (hi : i ⟶ k), _root_.AlgebraicGeometry.IsClosedImmersion
       (pullback.snd ((BigFppfOver.toScheme B S hS).map m)
         ((BigFppfOver.toScheme B S hS).map (prod.map (V.map hi) (𝟙 (V.obj k))))) := by
-  have hconn : IsConnected K := IsCofiltered.isConnected K
+  have hconn : CategoryTheory.IsConnected K := IsCofiltered.isConnected K
   have hiso : prod.functor.obj (V.obj k) ≅ prod.functor.flip.obj (V.obj k) :=
     NatIso.ofComponents (fun W => prod.braiding (V.obj k) W)
       (fun {W W'} f => braid_natural (𝟙 (V.obj k)) f)
@@ -329,20 +331,20 @@ private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : IsAff
     @preservesLimitsOfShape_of_natIso _ _ _ _ _ _ _ _ hiso h1
   have hprodlim : IsLimit ((prod.functor.flip.obj (V.obj k)).mapCone c) :=
     isLimitOfPreserves _ hc
-  have hpaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hpaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((V ⋙ prod.functor.flip.obj (V.obj k)).obj j)) := fun j =>
     isAffine_toScheme_obj_prod_of_isAffine_base B S hS hSaff _ _ (hVaff j) (hVaff k)
   have he : IsLimit ((BigFppfOver.toScheme B S hS).mapCone
       ((prod.functor.flip.obj (V.obj k)).mapCone c)) := isLimitOfPreserves _ hprodlim
   set E := (V ⋙ prod.functor.flip.obj (V.obj k)) ⋙ BigFppfOver.toScheme B S hS with hE
-  have hEaff : ∀ j, IsAffine (E.obj j) := hpaff
+  have hEaff : ∀ j, AlgebraicGeometry.IsAffine (E.obj j) := hpaff
   have hEhom : ∀ {i j : K} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom (E.map g) := by
     intro i j g
     have := hEaff i
     have := hEaff j
-    exact isAffineHom_of_isAffine _
-  have hk₀ : IsAffine (E.obj k) := hEaff k
-  have hkc : CompactSpace (E.obj k) := Scheme.compactSpace_of_isAffine _
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  have hk₀ : AlgebraicGeometry.IsAffine (E.obj k) := hEaff k
+  have hkc : CompactSpace (E.obj k) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hkqs : QuasiSeparatedSpace (E.obj k) := inferInstance
   have hX₀c : CompactSpace
       ((Over.mk ((BigFppfOver.toScheme B S hS).map m) : Over (E.obj k))).left := hmqc
@@ -350,7 +352,7 @@ private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : IsAff
       ((Over.mk ((BigFppfOver.toScheme B S hS).map m) : Over (E.obj k))).left := hmqs
   have hY₀c : CompactSpace (Over.mk (𝟙 (E.obj k))).left := hkc
   have hY₀qs : QuasiSeparatedSpace (Over.mk (𝟙 (E.obj k))).left := hkqs
-  have hf₀ft : LocallyOfFiniteType
+  have hf₀ft : AlgebraicGeometry.LocallyOfFiniteType
       (Over.homMk ((BigFppfOver.toScheme B S hS).map m) (Category.comp_id _) :
         (Over.mk ((BigFppfOver.toScheme B S hS).map m) : Over (E.obj k)) ⟶
           Over.mk (𝟙 (E.obj k))).left := hmft
@@ -360,12 +362,12 @@ private theorem exists_isClosedImmersion_pullback_snd_prodMap_aux (hSaff : IsAff
         (Over.homMk ((BigFppfOver.toScheme B S hS).map m) (Category.comp_id _) :
           (Over.mk ((BigFppfOver.toScheme B S hS).map m) : Over (E.obj k)) ⟶
             Over.mk (𝟙 (E.obj k)))).left :=
-    (prop_overPullback_map_left_iff_pullback_snd
+    (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
       (@_root_.AlgebraicGeometry.IsClosedImmersion) _ _).mpr hlim
   obtain ⟨i, hi, hres⟩ := exists_isClosedImmersion_baseChange_of_isLimit E _ he k
     (Over.mk ((BigFppfOver.toScheme B S hS).map m) : Over (E.obj k)) (Over.mk (𝟙 (E.obj k)))
     (Over.homMk ((BigFppfOver.toScheme B S hS).map m) (Category.comp_id _))
-  exact ⟨i, hi, (prop_overPullback_map_left_iff_pullback_snd
+  exact ⟨i, hi, (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
     (@_root_.AlgebraicGeometry.IsClosedImmersion) _ _).mp hres⟩
 
 
@@ -375,10 +377,10 @@ the stages. A closed immersion into `U ×_S U`, where `U` is the limit of the ch
 composite with the first projection is locally of finite type, is already a closed immersion
 into `U ×_S U_k` for all sufficiently late stages `k`. -/
 theorem exists_isClosedImmersion_comp_prodMap_π {c : Cone V} (hc : IsLimit c)
-    (hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
-    {R : Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
+    (hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    {R : AlgebraicGeometry.Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
     (hg : _root_.AlgebraicGeometry.IsClosedImmersion g) (k₀ : K)
-    (hft : LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
     ∃ k₁ : K, ∀ (k : K) (_ : k ⟶ k₁),
       _root_.AlgebraicGeometry.IsClosedImmersion
         (g ≫ (BigFppfOver.toScheme B S hS).map (prod.map (𝟙 c.pt) (c.π.app k))) := by
@@ -394,7 +396,7 @@ locally of finite type becomes a closed immersion after base change to `U_j ×_S
 charts. -/
 theorem exists_isClosedImmersion_pullback_snd_prodMap {c : Cone V} (hc : IsLimit c) (k : K)
     {T : BigFppfOver B S hS} (m : T ⟶ V.obj k ⨯ V.obj k)
-    (hmft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
+    (hmft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
     (hmqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hmqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hlim : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -412,9 +414,9 @@ end ProductDiagrams
 
 section ProductDiagramsSiteSmall
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : IsAffine S)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (hSaff : AlgebraicGeometry.IsAffine S)
   (V : K ⥤ BigFppfOver B S hS)
-  (hVaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (hVaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hK : BigFppfOver.IsSiteSmallDiagram V)
 
 include hSaff hVaff hK in
@@ -423,10 +425,10 @@ the stages. A closed immersion into `U ×_S U`, where `U` is the limit of the ch
 composite with the first projection is locally of finite type, is already a closed immersion
 into `U ×_S U_k` for all sufficiently late stages `k`. -/
 theorem exists_isClosedImmersion_comp_prodMap_π_of_isSiteSmallDiagram {c : Cone V} (hc : IsLimit c)
-    (hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
-    {R : Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
+    (hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    {R : AlgebraicGeometry.Scheme.{u}} (g : R ⟶ (BigFppfOver.toScheme B S hS).obj (c.pt ⨯ c.pt))
     (hg : _root_.AlgebraicGeometry.IsClosedImmersion g) (k₀ : K)
-    (hft : LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (g ≫ (BigFppfOver.toScheme B S hS).map prod.fst)) :
     ∃ k₁ : K, ∀ (k : K) (_ : k ⟶ k₁),
       _root_.AlgebraicGeometry.IsClosedImmersion
         (g ≫ (BigFppfOver.toScheme B S hS).map (prod.map (𝟙 c.pt) (c.π.app k))) := by
@@ -446,7 +448,7 @@ charts. -/
 theorem exists_isClosedImmersion_pullback_snd_prodMap_of_isSiteSmallDiagram {c : Cone V} (hc :
     IsLimit c) (k : K)
     {T : BigFppfOver B S hS} (m : T ⟶ V.obj k ⨯ V.obj k)
-    (hmft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
+    (hmft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
     (hmqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hmqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T))
     (hlim : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -470,7 +472,7 @@ end ProductDiagramsSiteSmall
 
 section Relocalize
 
-variable {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- **An affine morphism stays affine after relocalization to a larger base.** A morphism from a
 representable presheaf into a relocalization is the relocalization of a morphism from a
@@ -478,41 +480,41 @@ representable presheaf with the same underlying scheme, so the affine base chang
 `S` relocalizes to an affine base change over `S'`. -/
 theorem isAffineHom_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (h : IsAffineHom B S hS p) :
-    IsAffineHom B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) := by
+    IsAffineHom B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) := by
   intro Z g
-  obtain ⟨ψ, hψ, σ, hg⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k g
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := Z.property
+  obtain ⟨ψ, hψ, σ, hg⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k g
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := Z.property
   obtain ⟨W, p₀, q, hpb⟩ := h ⟨Over.mk ψ, haff⟩ σ
   refine ⟨⟨(Over.map k).obj ((BigAffineFppf.inclusion B S hS).obj W), W.property⟩,
-    ((OverShriek.relocalizeYonedaIso k).app _).inv ≫
-      (OverShriek.relocalizePresheafFunctor k).map p₀,
-    (Over.map k).map q ≫ (OverShriek.relocalizeFactorIso k hψ).inv, ?_⟩
-  exact OverShriek.isPullback_map_relocalize_of_factor k hψ hg hpb
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso k).app _).inv ≫
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p₀,
+    (Over.map k).map q ≫ (CategoryTheory.OverShriek.relocalizeFactorIso k hψ).inv, ?_⟩
+  exact CategoryTheory.OverShriek.isPullback_map_relocalize_of_factor k hψ hg hpb
 
 /-- **A quasi-compact algebraic space stays quasi-compact after relocalization to a larger
 base.** Relocalization carries a representable presheaf to the presheaf represented by an object
 with the same underlying scheme, and preserves surjectivity and étaleness of the chart. -/
 theorem isQuasiCompactSpace_relocalize {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (h : IsQuasiCompactSpace B S hS F) :
-    IsQuasiCompactSpace B S' hS' ((OverShriek.relocalizePresheafFunctor k).obj F) := by
+    IsQuasiCompactSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj F) := by
   obtain ⟨U, f, hUc, hfs, hfe⟩ := h
   have _hetale : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _hsurjRI : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S' hS')) :=
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S' hS')) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _hetaleRI : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S' hS')) :=
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S' hS')) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  refine ⟨(Over.map k).obj U, ((OverShriek.relocalizeYonedaIso k).app U).inv ≫
-    (OverShriek.relocalizePresheafFunctor k).map f, hUc, ?_, ?_⟩
+  refine ⟨(Over.map k).obj U, ((CategoryTheory.OverShriek.relocalizeYonedaIso k).app U).inv ≫
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f, hUc, ?_, ?_⟩
   · exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hfs)
+      (CategoryTheory.OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hfs)
   · refine (isEtale_iff_presheaf_of_yoneda B S' hS' _).2 ?_
     exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.presheaf_map_relocalize k (fun _ hj => hj)
+      (CategoryTheory.OverShriek.presheaf_map_relocalize k (fun _ hj => hj)
         ((isEtale_iff_presheaf_of_yoneda B S hS f).1 hfe))
 
 end Relocalize
@@ -521,7 +523,7 @@ end Relocalize
 
 section OverIntegers
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The structure morphism `S ⟶ Spec ℤ`, as a morphism of the underlying category of the big
 fppf site. -/
@@ -530,7 +532,7 @@ noncomputable abbrev integersMap : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S�
 /-- The structure morphism of the terminal scheme is the identity, so composing with it does
 not change the structure morphism of `S`. -/
 theorem integersMap_comp :
-    integersMap B S hS hZ ≫ integersMap B (⊤_ Scheme.{u}) hZ hZ = integersMap B S hS hZ := by
+    integersMap B S hS hZ ≫ integersMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ = integersMap B S hS hZ := by
   ext
   exact terminal.hom_ext _ _
 
@@ -538,28 +540,28 @@ theorem integersMap_comp :
 nothing.** The two relocalizations compose to the relocalization along the structure morphism of
 `S` followed by the identity of the terminal scheme, which is that structure morphism. -/
 noncomputable def viewOverIntegersSelfIso (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ≅
+    viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ≅
       viewOverIntegers B S hS hZ F :=
-  OverShriek.relocalizeCompIso (integersMap B S hS hZ) (integersMap B (⊤_ Scheme.{u}) hZ hZ) F ≪≫
-    eqToIso (congrArg (fun m => (OverShriek.relocalizePresheafFunctor m).obj F)
+  CategoryTheory.OverShriek.relocalizeCompIso (integersMap B S hS hZ) (integersMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ) F ≪≫
+    eqToIso (congrArg (fun m => (CategoryTheory.OverShriek.relocalizePresheafFunctor m).obj F)
       (integersMap_comp B S hS hZ))
 
 /-- **Separatedness is unchanged by viewing an algebraic space over the terminal scheme**: the
 two absolute diagonals are isomorphic arrows. -/
 theorem isAbsolutelySeparated_viewOverIntegers_iff (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    IsAbsolutelySeparated B (⊤_ Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
+    IsAbsolutelySeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
       IsAbsolutelySeparated B S hS hZ F :=
-  ⟨fun h => isSeparatedOver_of_isSeparated B (⊤_ Scheme.{u}) hZ h
-      (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).inv),
-   fun h => isSeparatedOver_of_isSeparated B (⊤_ Scheme.{u}) hZ h
-      (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).hom)⟩
+  ⟨fun h => isSeparatedOver_of_isSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h
+      (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).inv),
+   fun h => isSeparatedOver_of_isSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h
+      (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).hom)⟩
 
 /-- **Quasi-separatedness is unchanged by viewing an algebraic space over the terminal
 scheme.** -/
 theorem isAbsolutelyQuasiSeparated_viewOverIntegers (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (h : IsAbsolutelyQuasiSeparated B S hS hZ F) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) :=
-  isQuasiSeparatedOver_of_iso B (⊤_ Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).symm h
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) :=
+  isQuasiSeparatedOver_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F).symm h
 
 end OverIntegers
 
@@ -567,7 +569,7 @@ end OverIntegers
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 namespace DescentSituation
 
@@ -583,7 +585,7 @@ system of affine charts with limit `U`; the kernel pair of the limit chart is of
 over `U`, so the closed immersion it gives into `U ×_S U` already lands in `U ×_S U_i` for some
 stage `i` by Stacks 081B, descends to a closed immersion `R_j ⟶ U_j ×_S U_i` for some `j ≥ i`
 by Stacks 01ZP, and there loses the separated factor `U_j ×_S U_j ⟶ U_j ×_S U_i`. -/
-theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaff : IsAffine S)
+theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaff : AlgebraicGeometry.IsAffine S)
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation B S hS hZ I) (hb : Space.IsSiteSmall B S hS D.system)
     (hX : IsAbsolutelySeparated B S hS hZ D.limitCone.pt) :
@@ -604,7 +606,7 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
       (D.system.obj (op D.base)) (D.algebraicSpace D.base)).mp (D.quasiCompact D.base)
   have hchartE' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) chart :=
     (isEtale_iff_presheaf_of_yoneda B S hS chart).mp hchartE
   set C := affineChartSystem B S hS (op D.base) D.system ⟨U₀, hU₀⟩ chart
@@ -617,17 +619,17 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
   have hq : ∀ j : Over (op D.base), yoneda.relativelyRepresentable (C.stageMap j) := fun j =>
     (D.algebraicSpace j.left.unop).diagonal_representable.of_diag (C.stageMap j)
   have hqE : ∀ j : Over (op D.base), (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (C.stageMap j) := fun j =>
     presheaf_of_isPullback B S hS (C.isPullback j).flip hchartE'
   have hqS : ∀ j : Over (op D.base), (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (C.stageMap j) := fun j =>
     presheaf_of_isPullback B S hS (C.isPullback j).flip hchartS
   have hqLim : yoneda.relativelyRepresentable L.toLimit :=
     hlimAS.diagonal_representable.of_diag L.toLimit
   have hqLimE : (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) L.toLimit :=
     presheaf_of_isPullback B S hS (L.isPullback_stage j₀).flip (hqE j₀)
   -- the kernel pair of the limit chart is a closed immersion into `U ×_S U`
@@ -635,21 +637,21 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS hqLim)) :=
     isClosedImmersion_kernelPairToProd_of_isSeparatedOver B S hS hlimSep hqLim
   have hUaff : ∀ j : Over (op D.base),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) := fun j =>
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) := fun j =>
     C.isAffine_obj j
-  have hmono : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hmono : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ≤
-      (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) := by
     intro Vv Ww g hg
-    have hgE : Etale ((BigFppfOver.toScheme B S hS).map g) := hg
-    exact (inferInstance : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g))
-  have hfstLim : LocallyOfFiniteType
+    have hgE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) := hg
+    exact (inferInstance : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g))
+  have hfstLim : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (hqLim.fst' L.toLimit)) := by
-    refine property_kernelPair_fst B S hS (@LocallyOfFiniteType.{u}) hqLim ?_
+    refine property_kernelPair_fst B S hS (@AlgebraicGeometry.LocallyOfFiniteType.{u}) hqLim ?_
     exact MorphismProperty.relative_monotone hmono _ (presheaf_of_isPullback B S hS
       (IsPullback.of_hasPullback L.toLimit L.toLimit).flip hqLimE)
-  have hftLim : LocallyOfFiniteType
+  have hftLim : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS hqLim) ≫
         (BigFppfOver.toScheme B S hS).map prod.fst) := by
     rw [← Functor.map_comp,
@@ -669,18 +671,18 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
       (pullback.snd ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq k₁)))
         ((BigFppfOver.toScheme B S hS).map
           (prod.map (L.cone.π.app k₁) (𝟙 (C.siteDiagram.obj k₁))))) := by
-    refine (prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
+    refine (CategoryTheory.prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       (hρ.map (BigFppfOver.toScheme B S hS)) (IsPullback.of_hasPullback _ _)).mp ?_
     rw [Functor.map_comp]
     exact hk₁ k₁ (𝟙 k₁)
   -- quasi-compactness and quasi-separatedness of the kernel pair at the stage
   have hUc : CompactSpace ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj k₁)) :=
-    have := hUaff k₁; Scheme.compactSpace_of_isAffine _
+    have := hUaff k₁; AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hmqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       ((hq k₁).pullback (C.stageMap k₁))) :=
     compactSpace_of_isAbsolutelyQuasiSeparated B S hS hZ (D.quasiSeparated k₁.left.unop)
       ((hq k₁).isPullback' (C.stageMap k₁)) hUc hUc
-  have hmft : LocallyOfFiniteType
+  have hmft : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq k₁))) :=
     (locallyOfFiniteType_and_mono_toScheme_kernelPairToProd B S hS (C.stageMap k₁) (hqE k₁)).1
   have hmqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj
@@ -688,11 +690,11 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
     have hmm : Mono ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq k₁))) :=
       (locallyOfFiniteType_and_mono_toScheme_kernelPairToProd B S hS (C.stageMap k₁)
         (hqE k₁)).2
-    have hprodaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have hprodaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (C.siteDiagram.obj k₁ ⨯ C.siteDiagram.obj k₁)) :=
       isAffine_toScheme_obj_prod_of_isAffine_base B S hS hSaff _ _ (C.isAffine_obj k₁)
         (C.isAffine_obj k₁)
-    exact quasiSeparatedSpace_of_quasiSeparated
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq k₁)))
   -- Stacks 01ZP: the closed immersion descends to a stage
   obtain ⟨i, hi, hires⟩ := exists_isClosedImmersion_pullback_snd_prodMap_of_isSiteSmallDiagram B S
@@ -705,22 +707,22 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall (hSaf
   have hcomp : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq i) ≫
         prod.map (𝟙 (C.siteDiagram.obj i)) (C.siteDiagram.map hi))) :=
-    (prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
+    (CategoryTheory.prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       (hρ'.map (BigFppfOver.toScheme B S hS)) (IsPullback.of_hasPullback _ _)).mpr hires
   -- cancel the separated morphism `U_i ×_S U_i ⟶ U_i ×_S U_{k₁}`
   have hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map
       (prod.map (𝟙 (C.siteDiagram.obj i)) (C.siteDiagram.map hi))) := by
-    have h1 : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have h1 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (C.siteDiagram.obj i ⨯ C.siteDiagram.obj i)) :=
       isAffine_toScheme_obj_prod_of_isAffine_base B S hS hSaff _ _ (C.isAffine_obj i)
         (C.isAffine_obj i)
-    have h2 : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have h2 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (C.siteDiagram.obj i ⨯ C.siteDiagram.obj k₁)) :=
       isAffine_toScheme_obj_prod_of_isAffine_base B S hS hSaff _ _ (C.isAffine_obj i)
         (C.isAffine_obj k₁)
     have h3 : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
         (prod.map (𝟙 (C.siteDiagram.obj i)) (C.siteDiagram.map hi))) :=
-      isAffineHom_of_isAffine _
+      AlgebraicGeometry.isAffineHom_of_isAffine _
     exact _root_.AlgebraicGeometry.IsSeparated.of_isAffineHom _
   have hkpi : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS (hq i))) := by
@@ -746,7 +748,7 @@ system of affine charts with limit `U`; the kernel pair of the limit chart is of
 over `U`, so the closed immersion it gives into `U ×_S U` already lands in `U ×_S U_i` for some
 stage `i` by Stacks 081B, descends to a closed immersion `R_j ⟶ U_j ×_S U_i` for some `j ≥ i`
 by Stacks 01ZP, and there loses the separated factor `U_j ×_S U_j ⟶ U_j ×_S U_i`. -/
-theorem exists_isAbsolutelySeparated_system_obj_of_isAffine (hSaff : IsAffine S)
+theorem exists_isAbsolutelySeparated_system_obj_of_isAffine (hSaff : AlgebraicGeometry.IsAffine S)
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation B S hS hZ I) (hI : #I < B.cutoff.ord.cof)
     (hX : IsAbsolutelySeparated B S hS hZ D.limitCone.pt) :
@@ -759,13 +761,13 @@ structure morphism `S ⟶ Spec ℤ` preserves the algebraic-space, affine, quasi
 quasi-separated conditions, and preserves the limit cone because a lower-shriek extension
 commutes with connected limits and the index category is cofiltered. -/
 noncomputable def viewOverIntegers {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : DescentSituation B S hS hZ I) : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I :=
+    (D : DescentSituation B S hS hZ I) : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I :=
   have : Nonempty I := ⟨D.base⟩
   have : IsDirectedOrder I := inferInstance
   have : IsFiltered I := inferInstance
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
-  { system := D.system ⋙ OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  { system := D.system ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)
     algebraicSpace := fun i => isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ)
       (integersMap B S hS hZ) _ (D.algebraicSpace i)
     transition_affine := fun f =>
@@ -775,7 +777,7 @@ noncomputable def viewOverIntegers {I : Type u} [Preorder I] [IsDirected I (· �
     quasiSeparated := fun i =>
       isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ _ (D.quasiSeparated i)
     limitCone :=
-      (OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).mapCone D.limitCone
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).mapCone D.limitCone
     isLimit := isLimitOfPreserves _ D.isLimit
     limitAlgebraicSpace := isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ)
       (integersMap B S hS hZ) _ D.limitAlgebraicSpace
@@ -785,7 +787,7 @@ noncomputable def viewOverIntegers {I : Type u} [Preorder I] [IsDirected I (· �
 theorem viewOverIntegers_system {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation B S hS hZ I) :
     (D.viewOverIntegers B S hS hZ).system =
-      D.system ⋙ OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ) := rfl
+      D.system ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ) := rfl
 
 /-- The limit of the view over the terminal scheme is the view of the limit. -/
 theorem viewOverIntegers_limitCone_pt {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
@@ -803,8 +805,8 @@ scheme.** The system of the view is the relocalized system, and relocalization p
 products, hence monomorphisms, so `AlgebraicGeometry.Space.IsSiteSmall.map` applies. -/
 theorem isSiteSmall_viewOverIntegers_system {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation B S hS hZ I) (hb : Space.IsSiteSmall B S hS D.system) :
-    Space.IsSiteSmall B (⊤_ Scheme.{u}) hZ (D.viewOverIntegers B S hS hZ).system :=
-  hb.map (OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ))
+    Space.IsSiteSmall B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.viewOverIntegers B S hS hZ).system :=
+  hb.map (CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ))
 
 /-- **Stacks 084T.** In the situation of Stacks 084R, over an arbitrary base scheme, if the
 limit `X` of the inverse system is separated then some stage `X_i` is separated.
@@ -820,7 +822,7 @@ theorem exists_isAbsolutelySeparated_system_obj_of_isSiteSmall {I : Type u} [Pre
     (hX : IsAbsolutelySeparated B S hS hZ D.limitCone.pt) :
     ∃ i, D.base ≤ i ∧ IsAbsolutelySeparated B S hS hZ (D.system.obj (op i)) := by
   obtain ⟨i, hi, hres⟩ := exists_isAbsolutelySeparated_system_obj_of_isAffine_of_isSiteSmall
-    B (⊤_ Scheme.{u}) hZ hZ inferInstance (D.viewOverIntegers B S hS hZ)
+    B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ inferInstance (D.viewOverIntegers B S hS hZ)
     (D.isSiteSmall_viewOverIntegers_system B S hS hZ hb)
     ((isAbsolutelySeparated_viewOverIntegers_iff B S hS hZ D.limitCone.pt).2 hX)
   exact ⟨i, hi, (isAbsolutelySeparated_viewOverIntegers_iff B S hS hZ
@@ -849,14 +851,14 @@ end Descent
 
 section SeparatedOverBase
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The base change along `u : T ⟶ Y` of a morphism of presheaves over `Y`.** A morphism
 `a : X ⟶ X'` commuting with the two structure morphisms `p` and `p'` to `Y` induces a morphism
 `X ×_Y T ⟶ X' ×_Y T` of the base changes. -/
 noncomputable def baseChangeOverMap {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : X ⟶ Y)
     (p' : X' ⟶ Y) (a : X ⟶ X') (hcomm : a ≫ p' = p) (u : T ⟶ Y) :
-    pullback p u ⟶ pullback p' u :=
+    Limits.pullback p u ⟶ Limits.pullback p' u :=
   pullback.lift (pullback.fst p u ≫ a) (pullback.snd p u)
     (by rw [Category.assoc, hcomm, pullback.condition])
 
@@ -894,7 +896,7 @@ base changes `Dsys j ×_Y T` form an inverse system over the same index category
 noncomputable def baseChangeOverSystem (Dsys : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (t : Dsys ⟶ (Functor.const Iᵒᵖ).obj Y) (u : T ⟶ Y) :
     Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u where
-  obj j := pullback (t.app j) u
+  obj j := Limits.pullback (t.app j) u
   map {j k} φ := baseChangeOverMap B S hS (t.app j) (t.app k) (Dsys.map φ) (by simp) u
   map_id j := by
     refine pullback.hom_ext ?_ ?_ <;> simp
@@ -945,7 +947,7 @@ noncomputable def baseChangeOverCone (Dsys : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒ
     (t : Dsys ⟶ (Functor.const Iᵒᵖ).obj Y) (u : T ⟶ Y) (c : Cone Dsys) (g : c.pt ⟶ Y)
     (hg : ∀ j, c.π.app j ≫ t.app j = g) :
     Cone (baseChangeOverSystem B S hS Dsys t u) where
-  pt := pullback g u
+  pt := Limits.pullback g u
   π :=
     { app := fun j => baseChangeOverMap B S hS g (t.app j) (c.π.app j) (hg j) u
       naturality := fun {_ _} φ => by
@@ -964,7 +966,7 @@ noncomputable def isLimit_baseChangeOverCone [IsDirected I (· ≤ ·)] [Nonempt
   have : IsDirectedOrder I := inferInstance
   have : IsFiltered I := inferInstance
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   refine isLimitOfIsPullbackOfIsConnected (baseChangeOverProj B S hS Dsys t u)
     (baseChangeOverCone B S hS Dsys t u c g hg) c
     { hom := pullback.fst g u
@@ -978,7 +980,7 @@ variable [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
   (hY : IsAlgebraicSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
   (t : D.system ⟶ (Functor.const Iᵒᵖ).obj Y) (g : D.limitCone.pt ⟶ Y)
   (hg : ∀ j, D.limitCone.π.app j ≫ t.app j = g) (U : BigFppfOver B S hS)
-  (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
+  (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
 
 /-- **A descent situation of algebraic spaces over `Y`, base changed along an affine
 scheme-valued point of `Y`.** In the situation of Stacks 084R, if the stages are moreover
@@ -989,9 +991,9 @@ and `Y` is quasi-separated, each stage stays quasi-separated, and the base chang
 cone is again limiting because the index category is connected. -/
 noncomputable def DescentSituation.baseChangeOver : DescentSituation B S hS hZ I :=
   haveI : Nonempty I := ⟨D.base⟩
-  haveI hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  haveI hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   haveI hUc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   haveI hUas : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   haveI hUqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj U) :=
     isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B S hS hZ _
@@ -1019,11 +1021,11 @@ noncomputable def DescentSituation.baseChangeOver : DescentSituation B S hS hZ I
 stage with `U` over `Y`. -/
 theorem DescentSituation.baseChangeOver_system_obj (j : Iᵒᵖ) :
     (D.baseChangeOver B S hS hZ hY hYqs t g hg U hU u).system.obj j =
-      pullback (t.app j) u := rfl
+      Limits.pullback (t.app j) u := rfl
 
 /-- The limit of the base-changed descent situation is the base change of the limit. -/
 theorem DescentSituation.baseChangeOver_limitCone_pt :
-    (D.baseChangeOver B S hS hZ hY hYqs t g hg U hU u).limitCone.pt = pullback g u := rfl
+    (D.baseChangeOver B S hS hZ hY hYqs t g hg U hU u).limitCone.pt = Limits.pullback g u := rfl
 
 /-- The base change keeps the distinguished index. -/
 theorem DescentSituation.baseChangeOver_base :
@@ -1049,16 +1051,16 @@ theorem isSeparated_of_isSeparated_pullbackSnd_of_etaleChart_factorization
     {X Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
     {U : BigFppfOver B S hS} {v : yoneda.obj U ⟶ X}
     (hvS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) v)
     (hvE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) v)
     {u : Z ⟶ Y} (w : yoneda.obj U ⟶ Z) (hw : v ≫ f = w ≫ u)
     (hsep : IsSeparated B S hS (pullback.snd f u)) :
     IsSeparated B S hS f := by
   have := Stacks.Descent.isLocalAtTarget_fppfPrecoverage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hdiag : yoneda.relativelyRepresentable (pullback.diagonal f) :=
     Stacks.SeparationLocal.relativelyRepresentable_diagonal B S hS hX f
   have hrep : yoneda.relativelyRepresentable v := hvS.rep
@@ -1101,7 +1103,7 @@ theorem DescentSituation.exists_isSeparated_system_app_of_isSiteSmall [IsDirecte
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
       (D.system.obj (op D.base)) (D.algebraicSpace D.base)).mp (D.quasiCompact D.base)
   have hq₀E' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q₀ :=
     (isEtale_iff_presheaf_of_yoneda B S hS q₀).mp hq₀E
   -- the base changed descent situation and the separatedness of its limit
@@ -1170,3 +1172,4 @@ end SeparatedOverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

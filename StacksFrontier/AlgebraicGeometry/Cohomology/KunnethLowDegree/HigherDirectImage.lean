@@ -23,7 +23,7 @@ of `R¹fX_* 𝒪_X`, a quasi-coherent module on `Spec k`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -37,7 +37,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k))
 /-- **`R¹π₂_* 𝒪 ≅ fY^* R¹fX_* 𝒪_X`** by flat base change. -/
 def rightDerivedSndUnitIso [QuasiCompact fX] [QuasiSeparated fX] :
     ((Scheme.Modules.pushforward (pullback.snd fX fY)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback fX fY).ringCatSheaf) ≅
+        (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf) ≅
       (Scheme.Modules.pullback fY).obj
         (((Scheme.Modules.pushforward fX).rightDerived 1).obj
           (SheafOfModules.unit X.ringCatSheaf)) :=

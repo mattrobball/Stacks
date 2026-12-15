@@ -46,10 +46,11 @@ Countable products of sheaves of modules are exact on such a site (Stacks 0947(4
 * [Stacks Project, Tag 0947](https://stacks.math.columbia.edu/tag/0947)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -93,7 +94,7 @@ public theorem isDerivedComplete_limit_of_sliceTestingFamily
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   let K : ℕᵒᵖ ⥤ DerivedCategory A :=
     F ⋙ DerivedCategory.singleFunctor A 0
-  obtain ⟨L, hL⟩ := exists_isDerivedLimit K
+  obtain ⟨L, hL⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit K
   have hLcomplete :
       AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, v, max u v w, max u v w} X I L := by
     apply (AlgebraicGeometry.RingedSite.isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
@@ -121,7 +122,7 @@ public theorem isDerivedComplete_limit_of_sliceTestingFamily
     let D := G.mapDerivedCategory
     let : PreservesLimitsOfShape (Discrete ℕ) G := inferInstance
     let : PreservesLimitsOfShape (Discrete ℕ) D :=
-      Functor.preservesProducts_mapDerivedCategory ℕ G
+      CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ G
     let : PreservesLimit (Discrete.functor (fun n : ℕ => K.obj ⟨n⟩)) D := inferInstance
     refine ⟨inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
     intro f hf
@@ -161,3 +162,4 @@ public theorem isDerivedComplete_limit_of_sliceTestingFamily
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

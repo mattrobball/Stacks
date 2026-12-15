@@ -51,9 +51,9 @@ variable {k : Type u} [Field k]
 /-- **A smooth irreducible variety of relative dimension zero with a compactification is
 proper**: its closure in the compactification is irreducible of dimension zero, so a single
 point, and the open immersion into it is an isomorphism. -/
-theorem isProper_of_smoothOfRelativeDimension_zero {W : Scheme.{u}} (p : W ⟶ Spec (.of k))
+theorem _root_.Stacks.AlgebraicGeometry.isProper_of_smoothOfRelativeDimension_zero {W : Scheme.{u}} (p : W ⟶ Spec (.of k))
     [SmoothOfRelativeDimension 0 p] [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk p)) : IsProper p := by
+    (jc : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk p)) : IsProper p := by
   let jS := (jc.restrictOpen (𝟙 W)).restrictClosed (𝟙 W)
   have : SmoothOfRelativeDimension 0 (𝟙 W ≫ 𝟙 W ≫ p) := by
     simp only [Category.id_comp]
@@ -67,12 +67,12 @@ theorem isProper_of_smoothOfRelativeDimension_zero {W : Scheme.{u}} (p : W ⟶ S
     have h := ((IrreducibleSpace.isIrreducible_univ W).image g.toImage.base
       g.toImage.base.hom.continuous.continuousOn).closure
     rwa [Set.image_univ, g.toImage.denseRange.closure_range] at h
-  have := StacksTag09NX.subsingleton_of_topologicalKrullDim_le_zero jS.space (by exact hdim)
+  have := Stacks.StacksTag09NX.subsingleton_of_topologicalKrullDim_le_zero jS.space (by exact hdim)
   have : Epi jS.immersion.base :=
     (TopCat.epi_iff_surjective _).2 fun y => ⟨x, Subsingleton.elim _ _⟩
   have : IsIso jS.immersion := IsOpenImmersion.isIso _
   have h : jS.immersion ≫ jS.toBase = p := by
-    rw [CompactificationOf.immersion_toBase]
+    rw [Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase]
     simp
   rw [← h]
   infer_instance
@@ -90,12 +90,12 @@ variable {k : Type u} [Field k] (N : ℕ) [NeZero N]
 /-- **`H⁰(Y, ℤ/N) ≅ ℤ/N` on a connected `Y`**, read as `Ext⁰(ℤ/N_Y, ℤ/N_Y)`: maps out of the
 constant sheaf are global sections, which are the locally constant functions, hence constant. -/
 def extZeroUnitSheafAddEquivOfConnectedSpace (Y : Scheme.{u}) [ConnectedSpace Y] :
-    Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) 0 ≃+ ZMod N :=
+    Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) 0 ≃+ ZMod N :=
   Ext.addEquiv₀.trans <|
     ((constantSheafAdj Y.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N))
       (etaleSiteTerminalIsTerminal Y)).homAddEquiv _ _).trans <|
     (Stacks.Cohomology.GlobalSections.moduleULiftHomAddEquiv.{0, u + 1} (ZMod N) _).trans <|
-    (((sheafToPresheaf _ _).mapIso (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0}
+    (((sheafToPresheaf _ _).mapIso (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0}
       (ZMod N) Y (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))))).app
         (Opposite.op (etaleSiteTerminal Y))).toLinearEquiv.toAddEquiv.trans <|
     (AddEquiv.ofBijective (LocallyConstant.constAddMonoidHom (X := Y))
@@ -114,10 +114,10 @@ def extZeroUnitSheafAddEquivOfConnectedSpace (Y : Scheme.{u}) [ConnectedSpace Y]
 `Ext` on the compactification). -/
 theorem nonempty_ext_addEquiv_of_compactifications {W : Scheme.{u}} (p : W ⟶ Spec (.of k))
     [LocallyOfFiniteType p] [QuasiCompact p] [IsSeparated p]
-    (j₁ j₂ : CompactificationOf (Over.mk p)) (K : EtaleModules.{u, 0} (ZMod N) W) (i : ℕ) :
-    Nonempty (Ext (unitSheaf (X := j₁.space) N)
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk p)) (K : EtaleModules.{u, 0} (ZMod N) W) (i : ℕ) :
+    Nonempty (Abelian.Ext (unitSheaf (X := j₁.space) N)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j₁.immersion).obj K) i ≃+
-      Ext (unitSheaf (X := j₂.space) N)
+      Abelian.Ext (unitSheaf (X := j₂.space) N)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j₂.immersion).obj K) i) := by
   have hK : isTorsionPlus.{u, 0} (ZMod N) W ((DerivedCategory.Plus.singleFunctor _ 0).obj K) :=
     fun _ => isTorsionEtaleModule_of_natCast_eq_zero (ZMod N) N (NeZero.pos N)
@@ -131,16 +131,16 @@ theorem nonempty_ext_addEquiv_of_compactifications {W : Scheme.{u}} (p : W ⟶ S
 
 /-- Postcomposition with an isomorphism `f : B ⟶ C` is an additive equivalence on `Ext`. -/
 private def extPostcompAddEquiv {X : Scheme.{u}} {A B C : EtaleModules.{u, 0} (ZMod N) X}
-    (f : B ⟶ C) [IsIso f] (n : ℕ) : Ext A B n ≃+ Ext A C n :=
+    (f : B ⟶ C) [IsIso f] (n : ℕ) : Abelian.Ext A B n ≃+ Abelian.Ext A C n :=
   AddEquiv.ofBijective ((Ext.mk₀ f).postcomp A (add_zero n))
     (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso f n)
 
 /-- `Ext^n(ℤ/N, (𝟙 W)_! ℤ/N) ≅ Ext^n(ℤ/N, ℤ/N)`, as extension by zero along the identity is
 the identity. -/
 private def extIdExtensionByZeroAddEquiv (W : Scheme.{u}) (n : ℕ) :
-    Ext (unitSheaf (X := W) N)
+    Abelian.Ext (unitSheaf (X := W) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) (𝟙 W)).obj (unitSheaf (X := W) N)) n ≃+
-    Ext (unitSheaf (X := W) N) (unitSheaf (X := W) N) n :=
+    Abelian.Ext (unitSheaf (X := W) N) (unitSheaf (X := W) N) n :=
   extPostcompAddEquiv N
     ((etaleModuleExtensionByZeroIdIso (ZMod N) W).app (unitSheaf (X := W) N)).hom n
 
@@ -149,13 +149,13 @@ compactification: `W` is proper (`AlgebraicGeometry.isProper_of_smoothOfRelative
 so `H⁰_c(W) = H⁰(W, ℤ/N)` (independence of the compactification), and `W` is connected. -/
 theorem nonempty_ext_zero_addEquiv_zmod_of_smoothOfRelativeDimension_zero {W : Scheme.{u}}
     (p : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension 0 p] [TopologicalSpace.NoetherianSpace W]
-    [IrreducibleSpace W] (jc : CompactificationOf (Over.mk p)) :
-    Nonempty (Ext (unitSheaf (X := jc.space) N)
+    [IrreducibleSpace W] (jc : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
+    Nonempty (Abelian.Ext (unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj (unitSheaf (X := W) N))
         (2 * 0) ≃+ ZMod N) := by
-  have := isProper_of_smoothOfRelativeDimension_zero p jc
+  have := AlgebraicGeometry.isProper_of_smoothOfRelativeDimension_zero p jc
   obtain ⟨e₁⟩ := nonempty_ext_addEquiv_of_compactifications N p jc
-    (CompactificationOf.ofProper p) (unitSheaf (X := W) N) 0
+    (AlgebraicGeometry.CompactificationOf.ofProper p) (unitSheaf (X := W) N) 0
   have : ConnectedSpace W :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ W).isConnected
   exact ⟨e₁.trans ((extIdExtensionByZeroAddEquiv N W 0).trans
@@ -171,15 +171,15 @@ private theorem exists_isClosedImmersion_range_compl_topologicalKrullDim_le (e :
     (hU : (U : Set W).Nonempty) :
     ∃ (Zc : Scheme.{u}) (iC : Zc ⟶ W), IsClosedImmersion iC ∧ Set.range iC = (U : Set W)ᶜ ∧
       topologicalKrullDim Zc ≤ (e : WithBot ℕ∞) := by
-  obtain ⟨Zc, iC, hiC, hrange⟩ := exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
+  obtain ⟨Zc, iC, hiC, hrange⟩ := AlgebraicGeometry.exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
     U.isOpen.isClosed_compl
   refine ⟨Zc, iC, hiC, hrange, ?_⟩
   have hint : interior ((U : Set W)ᶜ) = ∅ := by
     rw [interior_compl, (U.isOpen.dense hU).closure_eq, Set.compl_univ]
   have : Nonempty W := ⟨hU.some⟩
   have hdimW : topologicalKrullDim W ≤ (e + 1 : ℕ) :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) p).le
-  have hlt := topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) p).le
+  have hlt := AlgebraicGeometry.topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
     hint hdimW iC.isEmbedding.isInducing hrange.le
   rcases hZ : topologicalKrullDim Zc with _ | y
   · exact bot_le
@@ -215,39 +215,39 @@ compactification `S → S̄` of dimension at most `e`,
 theorem exists_ext_top_addEquiv_of_isElementaryFibration [IsSepClosed k] (e : ℕ)
     {W : Scheme.{u}} (p : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension (e + 1) p]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk p)) (U : W.Opens) (hU : (U : Set W).Nonempty)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk p)) (U : W.Opens) (hU : (U : Set W).Nonempty)
     {S : Scheme.{u}} (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S)
-    (hf : IsElementaryFibration f) [SmoothOfRelativeDimension e q] [IsAffine S]
+    (hf : AlgebraicGeometry.IsElementaryFibration f) [SmoothOfRelativeDimension e q] [IsAffine S]
     [IrreducibleSpace S] (hfq : f ≫ q = U.ι ≫ p)
-    (hR2 : ∀ jf : CompactificationOf (Over.mk f), Nonempty
+    (hR2 : ∀ jf : AlgebraicGeometry.CompactificationOf (Over.mk f), Nonempty
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj
         ((derivedLowerShriek.{u, 0} f jf (ZMod N)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := U.toScheme) N))) ≅
         unitSheaf (X := S) N)) :
-    ∃ (fS : S ⟶ Spec (.of k)) (jS : CompactificationOf (Over.mk fS)), fS = q ∧
+    ∃ (fS : S ⟶ Spec (.of k)) (jS : AlgebraicGeometry.CompactificationOf (Over.mk fS)), fS = q ∧
       topologicalKrullDim jS.space ≤ (e : WithBot ℕ∞) ∧
-      Nonempty (Ext (unitSheaf (X := jc.space) N)
+      Nonempty (Abelian.Ext (unitSheaf (X := jc.space) N)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj (unitSheaf (X := W) N))
           (2 * (e + 1)) ≃+
-        Ext (unitSheaf (X := jS.space) N)
+        Abelian.Ext (unitSheaf (X := jS.space) N)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jS.immersion).obj
             (unitSheaf (X := S) N)) (2 * e)) := by
   have : Smooth p := SmoothOfRelativeDimension.smooth (e + 1) p
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsSeparated p := by
-    rw [← CompactificationOf.immersion_toBase jc]
+    rw [← AlgebraicGeometry.CompactificationOf.immersion_toBase jc]
     infer_instance
   have : TopologicalSpace.NoetherianSpace U.toScheme :=
     U.ι.isOpenEmbedding.isInducing.noetherianSpace
   have : QuasiSeparatedSpace U.toScheme := NoetherianSpace.to_quasiSeparatedSpace
   have : CompactSpace jc.space := QuasiCompact.compactSpace_of_compactSpace jc.toBase
   have : IsLocallyNoetherian jc.space := LocallyOfFiniteType.isLocallyNoetherian jc.toBase
-  have : IsNoetherian jc.space := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian jc.space := ⟨⟩
   obtain ⟨Xbar, Z, j, fbar, iZ, hj, hjf, hsm, hproj, -, -, -, -, -, -, -⟩ :=
     hf.exists_compactification
   have := hsm
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
-  let jf : CompactificationOf (Over.mk f) :=
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
+  let jf : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk fbar) (Over.homMk (U := Over.mk f) j hjf),
       ⟨hj, inferInstanceAs (IsProper fbar)⟩⟩
   have : IsSeparated f := by
@@ -257,8 +257,8 @@ theorem exists_ext_top_addEquiv_of_isElementaryFibration [IsSepClosed k] (e : �
     rw [← hjf]
     infer_instance
   have hfib : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ (1 : WithBot ℕ∞) := fun y =>
-    topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
-  obtain ⟨c⟩ : Nonempty (CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
+    AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
+  obtain ⟨c⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
   let jS := (c.restrictOpen (𝟙 S)).restrictClosed (𝟙 S)
   have : SmoothOfRelativeDimension e (𝟙 S ≫ 𝟙 S ≫ q) := by
     simp only [Category.id_comp]
@@ -290,7 +290,7 @@ def ExistsDenseElementaryFibration : Prop :=
   ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) (d : ℕ) [SmoothOfRelativeDimension d p]
     [IrreducibleSpace X], 1 ≤ d →
     ∃ (U : X.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S),
-      (U : Set X).Nonempty ∧ IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
+      (U : Set X).Nonempty ∧ AlgebraicGeometry.IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
         IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p
 
 variable (k) in
@@ -298,8 +298,8 @@ variable (k) in
 `k`, for every compactification of `f`, when `N` is invertible in `k`. -/
 def HigherDirectImageTwoOfElementaryFibration : Prop :=
   IsUnit (N : k) → ∀ (U S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U ⟶ S) (e : ℕ)
-    [SmoothOfRelativeDimension e q] [IsAffine S], IsElementaryFibration f →
-    ∀ jf : CompactificationOf (Over.mk f), Nonempty
+    [SmoothOfRelativeDimension e q] [IsAffine S], AlgebraicGeometry.IsElementaryFibration f →
+    ∀ jf : AlgebraicGeometry.CompactificationOf (Over.mk f), Nonempty
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj
         ((derivedLowerShriek.{u, 0} f jf (ZMod N)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := U) N))) ≅
@@ -315,8 +315,8 @@ theorem nonempty_ext_top_addEquiv_zmod [IsSepClosed k] (hN : IsUnit (N : k))
     (hR2 : HigherDirectImageTwoOfElementaryFibration k N) :
     ∀ (e : ℕ) (W : Scheme.{u}) (p : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e p]
       [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-      (jc : CompactificationOf (Over.mk p)),
-      Nonempty (Ext (unitSheaf (X := jc.space) N)
+      (jc : AlgebraicGeometry.CompactificationOf (Over.mk p)),
+      Nonempty (Abelian.Ext (unitSheaf (X := jc.space) N)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj (unitSheaf (X := W) N))
           (2 * e) ≃+ ZMod N) := by
   intro e
@@ -333,7 +333,7 @@ theorem nonempty_ext_top_addEquiv_zmod [IsSepClosed k] (hN : IsUnit (N : k))
     have := hSi
     have : Smooth q := SmoothOfRelativeDimension.smooth e q
     have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-    have : IsNoetherian S := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
     obtain ⟨fS, jS, hfS, -, ⟨eW⟩⟩ := exists_ext_top_addEquiv_of_isElementaryFibration N e p jc U
       hU q f hf hfq (hR2 hN U.toScheme S q f e hf)
     subst hfS
@@ -349,19 +349,19 @@ theorem natCard_ext_unitSheaf_top_pow (ℓ : ℕ) [Fact ℓ.Prime] {k : Type u} 
     (d : ℕ) [SmoothOfRelativeDimension d g] [ConnectedSpace Y] (m : ℕ)
     (hfib : ExistsDenseElementaryFibration k)
     (hR2 : HigherDirectImageTwoOfElementaryFibration k (ℓ ^ (m + 1))) :
-    Nonempty (Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1))) (2 * d) ≃+
+    Nonempty (Abelian.Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1))) (2 * d) ≃+
       ZMod (ℓ ^ (m + 1))) := by
   have : NeZero (ℓ ^ (m + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   have : Smooth g := SmoothOfRelativeDimension.smooth d g
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  have : IsNoetherian Y := ⟨⟩
-  have : IrreducibleSpace Y := irreducibleSpace_of_smooth_of_connectedSpace g
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
+  have : IrreducibleSpace Y := AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace g
   have hN : IsUnit (((ℓ ^ (m + 1) : ℕ) : k)) := by
     push_cast
     exact hℓ.pow _
   obtain ⟨e₁⟩ := nonempty_ext_top_addEquiv_zmod (ℓ ^ (m + 1)) hN hfib hR2 d Y g
-    (CompactificationOf.ofProper g)
+    (AlgebraicGeometry.CompactificationOf.ofProper g)
   exact ⟨(extIdExtensionByZeroAddEquiv _ Y (2 * d)).symm.trans e₁⟩
 
 end Stacks.EtaleCohomology

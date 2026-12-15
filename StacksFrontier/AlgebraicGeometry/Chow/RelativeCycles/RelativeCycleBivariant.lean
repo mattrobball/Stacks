@@ -218,7 +218,7 @@ theorem relativeCycleCapChow_mk {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteT
 /-- **Condition (1) of Stacks 0B76** for the descended operation: it commutes with proper
 pushforward along a proper morphism of test schemes. -/
 theorem relativeCycleCapChow_properPushforward {T T' : Scheme.{u}} (g : T ⟶ Y)
-    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : pullback p (h ≫ g) ⟶ pullback p g)
+    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback p (h ≫ g) ⟶ Limits.pullback p g)
     [IsProper h'] (sq : IsPullback (pullback.snd p (h ≫ g)) h' h (pullback.snd p g))
     (hfst : h' ≫ pullback.fst p g = pullback.fst p (h ≫ g)) (k : ℤ)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C ((h ≫ g) ≫ sY) (g ≫ sY) h
@@ -260,7 +260,7 @@ theorem flatPullback_val_congr_degree (C : ChowSituation.{u}) {A B : Scheme.{u}}
 along a flat morphism of test schemes of fixed relative dimension. -/
 theorem relativeCycleCapChow_flatPullbackChow {T T' : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (d : ℕ)
-    (hd : AlgebraicGeometry.RelativeDimension h d) (h' : pullback p (h ≫ g) ⟶ pullback p g)
+    (hd : AlgebraicGeometry.RelativeDimension h d) (h' : Limits.pullback p (h ≫ g) ⟶ Limits.pullback p g)
     [LocallyOfFiniteType h'] [Flat h'] (hd' : AlgebraicGeometry.RelativeDimension h' d)
     (sq : IsPullback (pullback.snd p (h ≫ g)) h' h (pullback.snd p g))
     (hfst : h' ≫ pullback.fst p g = pullback.fst p (h ≫ g)) (k : ℤ)

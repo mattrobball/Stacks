@@ -49,13 +49,15 @@ and the morphisms over `S` are carried to the terminal presheaf over `V`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- **Closed immersions over a smaller base.** A morphism of presheaves over the representable
@@ -77,12 +79,13 @@ theorem isClosedImmersion_smallerBaseInverse_map
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
@@ -110,7 +113,7 @@ abbrev toOverVTerminal : d.E'OverV ⟶ overVTerminal := Over.homMk d.toBase
 
 /-- The structure morphism of the algebraic space `E'` of the situation of Stacks 0GHD (4) is
 attached to `E' ⟶ V`. -/
-theorem terminal_from_eq (hVN : IsLocallyNoetherian V.left.obj) :
+theorem terminal_from_eq (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     terminal.from (d.situation hVN).X' =
       (smallerBasePresheafEquivalence B V.left.obj S V.left.property hS V.hom).inverse.map
         d.toOverVTerminal ≫ (baseVIso V).hom :=
@@ -119,7 +122,7 @@ theorem terminal_from_eq (hVN : IsLocallyNoetherian V.left.obj) :
 /-- If `E' ⟶ V` is proper, the algebraic space of the situation of Stacks 0GHD (4) is proper
 over `V`. -/
 theorem isProper_terminal_from (hp : Space.IsProper B S hS d.toBase)
-    (hVN : IsLocallyNoetherian V.left.obj) :
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     Space.IsProper B V.left.obj V.left.property (terminal.from (d.situation hVN).X') := by
   rw [d.terminal_from_eq hVN]
   refine (Space.isProper_comp_isIso_iff B V.left.obj V.left.property _ _).2 ?_
@@ -163,7 +166,7 @@ theorem preimage_ZOverV_of_eq
 
 /-- The inverse image of `ZOverV` in the algebraic space of the situation of Stacks 0GHD (4) is
 its closed subset. -/
-theorem preimage_ZOverV (hVN : IsLocallyNoetherian V.left.obj) :
+theorem preimage_ZOverV (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     Space.pointsMap B V.left.obj V.left.property _ (terminal.from (d.situation hVN).X') ⁻¹'
       d.ZOverV = (d.situation hVN).T' :=
   d.preimage_ZOverV_of_eq _
@@ -251,7 +254,7 @@ theorem isClosedImmersion_offCenterComparison :
     hsq (Space.isClosedImmersion_of_isIso B V.left.obj V.left.property _)
 
 /-- The morphism `U' ⟶ V ∖ Z` of the situation of Stacks 0GHD (4) over `V`. -/
-def openPartMap (hVN : IsLocallyNoetherian V.left.obj) :
+def openPartMap (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (d.situation hVN).U'.toFunctor ⟶
       (Space.openSubspaceOfPoints B V.left.obj V.left.property _ d.ZOverVᶜ).toFunctor :=
   (Space.smallerBaseInverseOpenIso B V.left.obj S V.left.property hS V.hom d.E'OverV
@@ -264,7 +267,7 @@ def openPartMap (hVN : IsLocallyNoetherian V.left.obj) :
 /-- If `E' ⟶ V` is proper, the morphism `U' ⟶ V ∖ Z` of the situation of Stacks 0GHD (4) over
 `V` is a closed immersion. -/
 theorem isClosedImmersion_openPartMap (hp : Space.IsProper B S hS d.toBase)
-    (hVN : IsLocallyNoetherian V.left.obj) :
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     Space.IsClosedImmersion B V.left.obj V.left.property (d.openPartMap hVN) := by
   have := Space.isClosedImmersion_isStableUnderComposition B V.left.obj V.left.property
   have h₁ := Space.isClosedImmersion_of_isIso B V.left.obj V.left.property
@@ -380,7 +383,7 @@ def completionOverVIso : d.completionOverV ≅
     (Space.completionSheafRestrict_id B V.left.obj V.left.property _ _)
 
 /-- The morphism `W ⟶ V_{/Z}` of the situation of Stacks 0GHD (4) over `V`. -/
-def formalPartMap (hVN : IsLocallyNoetherian V.left.obj) :
+def formalPartMap (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (d.situation hVN).W ⟶ Space.completionSheaf B V.left.obj V.left.property _ d.ZOverV :=
   d.completedEWMap ≫ d.completionOverVIso.hom
 
@@ -388,10 +391,11 @@ def formalPartMap (hVN : IsLocallyNoetherian V.left.obj) :
 of Stacks 0GHD (4) over `V` is a closed immersion. -/
 theorem isClosedImmersion_formalPartMap
     (hEW : FormalSpace.IsClosedImmersion B S hS (equalizer.ι d.xhat₁ d.xhat₂))
-    (hVN : IsLocallyNoetherian V.left.obj) :
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     FormalSpace.IsClosedImmersion B V.left.obj V.left.property (d.formalPartMap hVN) :=
   FormalSpace.isClosedImmersion_comp B V.left.obj V.left.property _ _
     (d.isClosedImmersion_completedEWMap hEW)
     (FormalSpace.isClosedImmersion_of_isIso B V.left.obj V.left.property _)
 
 end AlgebraicGeometry.Artin.ContractionEqualizer
+end Stacks

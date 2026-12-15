@@ -34,13 +34,15 @@ inputs.
 * [Stacks Project, Tag 0E83](https://stacks.math.columbia.edu/tag/0E83)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -117,3 +119,4 @@ theorem isOpen_dense_pointSet_moduliSmoothOfGenus_in_stableOfGenus (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

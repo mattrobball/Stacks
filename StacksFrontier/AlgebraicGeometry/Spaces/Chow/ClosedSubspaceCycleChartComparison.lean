@@ -74,13 +74,15 @@ required here only to lie over the point it is taken at, which
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -99,11 +101,11 @@ definitions. -/
 theorem locallyOfFiniteType_id_chartChowSituation (sX : X ⟶ D.space) (hX : D.IsGood sX)
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom) :
-    @LocallyOfFiniteType (chartScheme V) (chartChowSituation D sX hX V hs).S
+    @AlgebraicGeometry.LocallyOfFiniteType (chartScheme V) (chartChowSituation D sX hX V hs).S
       (𝟙 (chartScheme V)) :=
-  inferInstanceAs (LocallyOfFiniteType (𝟙 (chartScheme V)))
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (𝟙 (chartScheme V)))
 
 /-- **The coefficient of `[Y]_k` is the coefficient of `[V ×_X Y]_k` on a chart.**  Let `Y ⊆ X`
 be a closed subspace of a good algebraic space `X/B`, itself good over the base, let `V` be a
@@ -122,7 +124,7 @@ theorem cycleCoeffOfClosedSubspace_eq_cycleAssociatedToClosedSubscheme_chart
     (hYgood : D.IsGood (Y.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (k : ℤ)
     (γ : points D.site D.base D.base_mem Y.toFunctor →
@@ -145,7 +147,7 @@ theorem cycleCoeffOfClosedSubspace_eq_cycleAssociatedToClosedSubscheme_chart
   have hYdec : IsDecentSpace D.site D.base D.base_mem Y.toFunctor :=
     D.isDecentSpace_of_isGood (Y.ι ≫ sX) hYgood
   have hYLN : HasEtaleLocalProperty D.site D.base D.base_mem Y.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D (Y.ι ≫ sX) hYgood
   have hrel : Stacks.Chow.relativeDimension
       (chartChowSituation D sX hX V hs).dimensionFunction
@@ -240,3 +242,4 @@ theorem cycleCoeffOfClosedSubspace_eq_cycleAssociatedToClosedSubscheme_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

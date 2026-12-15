@@ -59,9 +59,10 @@ deformation of a morphism, whose special-fibre squares are
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -125,3 +126,4 @@ theorem isFirstOrderThickening_specialMap {X : Over (Spec (CommRingCat.of k))}
 end Deformation.Examples
 
 end
+end Stacks

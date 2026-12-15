@@ -136,18 +136,18 @@ asks, and finiteness of the cohomology modules is read back out of coherence of 
 sheaves. -/
 theorem exists_iso_tilde_of_isCoherent_homology (E : DerivedCategory (Spec R).Modules)
     (hE : ∀ n : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsCoherent) :
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E))) :
     ∃ M : DerivedCategory (ModuleCat.{u} R),
       (∀ n : ℤ, Module.Finite R
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M)) ∧
         Nonempty ((tilde.functor R).mapDerivedCategory.obj M ≅ E) := by
-  obtain ⟨M, ⟨e⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E fun n =>
+  obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E fun n =>
     have := hE n
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E)).1
   refine ⟨M, fun n => ?_, ⟨e⟩⟩
-  exact finite_homology_of_isCoherent_homology_tilde R M n
-    (isCoherent_of_modulesIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso e).symm
+  exact AlgebraicGeometry.finite_homology_of_isCoherent_homology_tilde R M n
+    (AlgebraicGeometry.isCoherent_of_modulesIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso e).symm
       (hE n))
 
 /-- **Derived Hom from a coherent complex into a dualizing complex, over a Noetherian ring, has
@@ -162,10 +162,10 @@ theorem isCoherent_homology_derivedSheafHomTilde [IsNoetherianRing R]
     (hM : ∀ i : ℤ, Module.Finite R
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj M))
     (hω : Dualizing.IsDualizingComplex ω) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
       (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
           (op ((tilde.functor R).mapDerivedCategory.obj M))).obj
-            ((tilde.functor R).mapDerivedCategory.obj ω))).IsCoherent := by
+            ((tilde.functor R).mapDerivedCategory.obj ω)))) := by
   have hfin : ∀ i : ℤ, Module.Finite R
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := (R : Type u))).hom.obj (op M, ω))) := by
@@ -174,13 +174,13 @@ theorem isCoherent_homology_derivedSheafHomTilde [IsNoetherianRing R]
       hω.finiteCohomology hω.finiteInjectiveDimension i
     exact Module.Finite.equiv ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).mapIso
       (Dualizing.modelHomIsoDerivedHomAdjunctionOverRing (R : Type u) M ω)).toLinearEquiv.symm
-  have hiso : IsIso (affineDerivedTildeHomComparison R M ω) :=
-    isIso_affineDerivedTildeHomComparison_of_finite_homology R M ω hM hω.finiteInjectiveDimension
-  refine isCoherent_of_modulesIso
+  have hiso : IsIso (AlgebraicGeometry.affineDerivedTildeHomComparison R M ω) :=
+    AlgebraicGeometry.isIso_affineDerivedTildeHomComparison_of_finite_homology R M ω hM hω.finiteInjectiveDimension
+  refine AlgebraicGeometry.isCoherent_of_modulesIso
     ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
-      (asIso (affineDerivedTildeHomComparison R M ω))) ?_
-  exact CoherentAbelian.isCoherent_iff_stacksIsCoherent.mpr
-    (isCoherent_homology_tildeDerived R _ n (hfin n))
+      (asIso (AlgebraicGeometry.affineDerivedTildeHomComparison R M ω))) ?_
+  exact AlgebraicGeometry.CoherentAbelian.isCoherent_iff_stacksIsCoherent.mpr
+    (AlgebraicGeometry.isCoherent_homology_tildeDerived R _ n (hfin n))
 
 /-! ### Transport to an affine open -/
 
@@ -190,12 +190,12 @@ The unbounded form of
 theorem isCoherent_homology_restrictFunctor {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsOpenImmersion g] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
     (K : DerivedCategory Y.Modules)
-    (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj K).IsCoherent) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules n).obj
-      ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K)).IsCoherent :=
-  isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
+    (hK : ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj K))) (n : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj
+      ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K))) :=
+  AlgebraicGeometry.isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
     (Scheme.Modules.restrictFunctor g) n).app K).symm
-    (isCoherent_restrict_of_isOpenImmersion g _ (hK n))
+    (AlgebraicGeometry.isCoherent_restrict_of_isOpenImmersion g _ (hK n))
 
 /-- **A dualizing model at an affine open, pushed forward onto `Spec Γ(X, U)`.**
 `Stacks.Duality.HasDualizingModelOn` presents the model pulled back to `U` along

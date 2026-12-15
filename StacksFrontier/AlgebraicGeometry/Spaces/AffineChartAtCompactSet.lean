@@ -40,17 +40,19 @@ then Tag 03EC.
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine étale chart over a quasi-compact set of points.** A compact subset of the point
 space of an algebraic space over `S` lies in the image on points of an étale morphism from an
@@ -62,9 +64,9 @@ theorem exists_affine_etale_chart_of_isCompact
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {T : Set (points B S hS F)} (hT : IsCompact T) :
     ∃ (Z : BigFppfOver B S hS) (c : yoneda.obj Z ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
       (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
       T ⊆ Set.range (pointsMap B S hS (yoneda.obj Z) c) := by
   classical
@@ -96,8 +98,8 @@ theorem exists_affine_etale_chart_of_isCompact
   obtain ⟨d, hd⟩ := huniv fun a : {i : I // i ∈ t} => j a.val
   -- Its underlying scheme is a finite disjoint union of affine schemes, hence affine.
   have hWa : ∀ a : {i : I // i ∈ t},
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (W a.val)) := fun a => hWaffine _
-  have hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := IsAffine.of_isIso e'.inv
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W a.val)) := fun a => hWaffine _
+  have hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := AlgebraicGeometry.IsAffine.of_isIso e'.inv
   -- The morphism to the chart is a coproduct of open immersions, hence étale.
   have hdesc : e'.hom ≫ (BigFppfOver.toScheme B S hS).map d =
       Sigma.desc fun a : {i : I // i ∈ t} =>
@@ -105,18 +107,18 @@ theorem exists_affine_etale_chart_of_isCompact
     refine Sigma.hom_ext _ _ fun a => ?_
     rw [← Category.assoc, hce a, Sigma.ι_comp_desc, ← Functor.map_comp, hd a]
   have hEt : ∀ a : {i : I // i ∈ t},
-      Etale ((BigFppfOver.toScheme B S hS).map (j a.val)) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j a.val)) := by
     intro a
     have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (j a.val)) := hjOI _
     infer_instance
-  have _ : HasRingHomProperty @Etale RingHom.Etale := inferInstance
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  have hdEtale : Etale ((BigFppfOver.toScheme B S hS).map d) := by
-    have hdescEtale : Etale (Sigma.desc fun a : {i : I // i ∈ t} =>
+  have _ : AlgebraicGeometry.HasRingHomProperty @AlgebraicGeometry.Etale RingHom.Etale := inferInstance
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  have hdEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) := by
+    have hdescEtale : AlgebraicGeometry.Etale (Sigma.desc fun a : {i : I // i ∈ t} =>
         (BigFppfOver.toScheme B S hS).map (j a.val)) :=
-      IsZariskiLocalAtSource.sigmaDesc fun a => hEt a
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun a => hEt a
     have hrw : (BigFppfOver.toScheme B S hS).map d =
         e'.inv ≫ Sigma.desc fun a : {i : I // i ∈ t} =>
           (BigFppfOver.toScheme B S hS).map (j a.val) := by
@@ -135,3 +137,4 @@ theorem exists_affine_etale_chart_of_isCompact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

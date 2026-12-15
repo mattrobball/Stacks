@@ -43,19 +43,21 @@ inequalities, without computing the colength.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section IsoLength
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The colength of the extended maximal ideal along a local homomorphism of local rings is
 positive: the extended ideal is proper. -/
@@ -192,8 +194,8 @@ theorem cycleClosedPushforward_cycleCoeffOfClosedSubspace_eq :
           (V''.ambientGenericPoint D.site D.base D.base_mem) :=
       IntegralClosedSubspace.ambientGenericPoint_pushforward D.site D.base D.base_mem hA.1
         hA''.1 hAdec hψi V''
-    have : (SheafOfModules.unit _ : Modules.{u, u} D.site D.base D.base_mem A.toFunctor
-        hA.1).IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
+    have : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit _ : Modules.{u, u} D.site D.base D.base_mem A.toFunctor
+        hA.1)) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
     rw [geometricLength_eq_of_image_eq D.site D.base D.base_mem hA.1 _
       (geometricPointMap (inv φ) (canonicalGeometricPoint D.site D.base D.base_mem _
         (V''.ambientGenericPoint D.site D.base D.base_mem)))
@@ -220,3 +222,4 @@ end Ambient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -96,7 +96,7 @@ theorem natCard_hom_intSheaf_constantSheaf (A : Type (u + 1)) [AddCommGroup A] :
       (constantSheaf (Spec (.of Ω)).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
         (AddCommGrpCat.of A)) = Nat.card A := by
   rw [Nat.card_congr (homIntSheafEquivSections Ω _)]
-  let e := ((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, 0} (Spec (.of Ω)) A).app
+  let e := ((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, 0} (Spec (.of Ω)) A).app
     (op (Scheme.Etale.mk (𝟙 (Spec (.of Ω)))))).addCommGroupIsoToAddEquiv
   refine (Nat.card_congr (e.toEquiv.trans
     (Equiv.refl (LocallyConstant (Spec (.of Ω)) A)))).trans ?_
@@ -128,27 +128,27 @@ group of order `n`, and the restriction of `τ` generates the group of morphisms
 `ℤ ⟶ x̄⁻¹p⁻¹G` as a cyclic group of order `n`. Then `v` is an isomorphism. -/
 theorem isIso_of_isZModGenerator {A G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (v : A ⟶ G) (ε : intSheaf S ⟶ A) (τ : intSheaf S ⟶ G) (hv : ε ≫ v = τ)
-    (hA : ∀ x : X, Nat.card (intSheaf (Spec (.of (GeometricPoint.ofPoint X x).residueField)) ⟶
-      (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint X x).hom).obj
+    (hA : ∀ x : X, Nat.card (intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)) ⟶
+      (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).obj
         ((etaleAbelianInverseImage.{u, 0} p).obj A)) = n)
     (hG : ∀ x : X, IsZModGenerator n
-      ((intSheafInverseImageIso (GeometricPoint.ofPoint X x).hom).inv ≫
-        (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint X x).hom).map
+      ((intSheafInverseImageIso (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).inv ≫
+        (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).map
           ((intSheafInverseImageIso p).inv ≫ (etaleAbelianInverseImage.{u, 0} p).map τ))) :
     IsIso v := by
   refine isIso_of_geometricStalkAb_family
-    (Ω := fun x : X => (GeometricPoint.ofPoint X x).residueField)
-    (fun x : X => (GeometricPoint.ofPoint X x).hom ≫ p) ?_ v (fun x => ?_)
+    (Ω := fun x : X => (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)
+    (fun x : X => (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom ≫ p) ?_ v (fun x => ?_)
   · refine Set.eq_univ_of_forall fun s => ?_
     obtain ⟨x, rfl⟩ := p.surjective s
     exact Set.mem_iUnion.2 ⟨x, ⟨default, by
-      rw [Scheme.Hom.comp_apply, GeometricPoint.ofPoint_liesOver]⟩⟩
+      rw [Scheme.Hom.comp_apply, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver]⟩⟩
   refine isIso_stalk_of_isIso_etaleAbelianInverseImage_map
-    (GeometricPoint.mk (GeometricPoint.ofPoint X x).residueField
-      ((GeometricPoint.ofPoint X x).hom ≫ p)) v ?_
+    (AlgebraicGeometry.GeometricPoint.mk (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField
+      ((AlgebraicGeometry.GeometricPoint.ofPoint X x).hom ≫ p)) v ?_
   refine (NatIso.isIso_map_iff (etaleAbelianInverseImageCompIso.{u, 0}
-    (GeometricPoint.ofPoint X x).hom p) v).2 ?_
-  set y := (GeometricPoint.ofPoint X x).hom
+    (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom p) v).2 ?_
+  set y := (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom
   change IsIso ((etaleAbelianInverseImage.{u, 0} y).map ((etaleAbelianInverseImage.{u, 0} p).map v))
   refine isIso_of_bijective_comp_intSheaf _ _ ?_
   obtain ⟨e, he⟩ := hG x
@@ -162,7 +162,7 @@ theorem isIso_of_isZModGenerator {A G : Sheaf S.smallEtaleTopology AddCommGrpCat
       ((etaleAbelianInverseImage.{u, 0} p).map v) = g := by
     simp only [D, d, g, Category.assoc, ← Functor.map_comp, hv]
   have hsurj : Function.Surjective
-      (fun z : intSheaf (Spec (.of (GeometricPoint.ofPoint X x).residueField)) ⟶
+      (fun z : intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)) ⟶
         (etaleAbelianInverseImage.{u, 0} y).obj ((etaleAbelianInverseImage.{u, 0} p).obj A) =>
           z ≫ (etaleAbelianInverseImage.{u, 0} y).map
             ((etaleAbelianInverseImage.{u, 0} p).map v)) := by
@@ -172,7 +172,7 @@ theorem isIso_of_isZModGenerator {A G : Sheaf S.smallEtaleTopology AddCommGrpCat
       rw [map_nsmul, he, nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val])
     simp only [Preadditive.nsmul_comp, hd]
     exact hc.symm
-  have : Finite (intSheaf (Spec (.of (GeometricPoint.ofPoint X x).residueField)) ⟶
+  have : Finite (intSheaf (Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)) ⟶
       (etaleAbelianInverseImage.{u, 0} y).obj ((etaleAbelianInverseImage.{u, 0} p).obj A)) :=
     Nat.finite_of_card_ne_zero (by rw [hA x]; exact NeZero.ne n)
   refine hsurj.bijective_of_nat_card_le ?_
@@ -197,13 +197,13 @@ theorem nsmul_id_relativeTopSheaf : n • 𝟙 (relativeTopSheaf f n) = 0 := by
     ← Functor.map_nsmul, ← Functor.map_nsmul, ← Functor.map_nsmul, h]
   simp
 
-variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f]
+variable [IsProper f] [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f]
 
 /-- **`R² f_* μ_n ≅ ℤ/n`** for `f : X ⟶ S` proper, smooth of relative dimension one, with
 geometrically irreducible fibres, and `n ≥ 1` invertible on `X`, as sheaves of abelian groups on
 `S_étale`. -/
 theorem nonempty_constantSheaf_zmod_iso_relativeTopSheaf [NeZero n]
-    (hX : IsUnit ((n : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤))) :
+    (hX : IsUnit ((n : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤))) :
     Nonempty ((constantSheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod n))) ≅ relativeTopSheaf f n) := by
   have hn0 : n ≠ 0 := NeZero.ne n
@@ -241,12 +241,12 @@ theorem nonempty_constantSheaf_zmod_iso_relativeTopSheaf [NeZero n]
   refine ⟨@asIso _ _ _ _ v
     (isIso_of_isZModGenerator (n := n) f v ε τ hv (fun x => ?_) (fun x => ?_))⟩
   · let B := AddCommGrpCat.of (ULift.{u + 1} (ZMod n))
-    let i := (etaleAbelianInverseImage.{u, 0} (GeometricPoint.ofPoint X x).hom).mapIso
+    let i := (etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).mapIso
         ((etaleAbelianInverseImageConstantIso.{u, 0} f).app B) ≪≫
-      (etaleAbelianInverseImageConstantIso.{u, 0} (GeometricPoint.ofPoint X x).hom).app B
+      (etaleAbelianInverseImageConstantIso.{u, 0} (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).app B
     refine (Nat.card_congr (Iso.homCongr (Iso.refl _) i)).trans ?_
     rw [natCard_hom_intSheaf_constantSheaf, Nat.card_ulift, Nat.card_zmod]
-  · have hx : IsUnit (n : (GeometricPoint.ofPoint X x).residueField) := by
+  · have hx : IsUnit (n : (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField) := by
       have := (hX.map ((X.presheaf.germ ⊤ x trivial ≫ X.residue x).hom)).map
         (algebraMap (X.residueField x) (AlgebraicClosure (X.residueField x)))
       rwa [map_natCast, map_natCast] at this

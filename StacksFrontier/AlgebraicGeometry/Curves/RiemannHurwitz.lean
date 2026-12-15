@@ -72,33 +72,35 @@ injective.
 * [Stacks Project, Tag 0C1C](https://stacks.math.columbia.edu/tag/0C1C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.RelativeDifferentialStalkMap
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Unramifiedness at a point and the stalk of relative differentials -/
 
 /-- A point misses the support of a module on a scheme exactly when the stalk there vanishes. -/
-private theorem notMem_supp_iff_subsingleton_stalk {X : Scheme.{u}} (F : X.Modules) (x : X) :
+private theorem notMem_supp_iff_subsingleton_stalk {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) :
     x ∉ SheafOfModules.supp F ↔ Subsingleton (F.presheaf.stalk x) :=
   (not_congr (SheafOfModules.mem_supp_iff_nontrivial_stalk F x)).trans
     not_nontrivial_iff_subsingleton
 
 /-- Isomorphic modules on a scheme have the same support. -/
-private theorem notMem_supp_congr {X : Scheme.{u}} {F G : X.Modules} (φ : F ⟶ G) [IsIso φ]
+private theorem notMem_supp_congr {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (φ : F ⟶ G) [IsIso φ]
     (x : X) : x ∉ SheafOfModules.supp F ↔ x ∉ SheafOfModules.supp G := by
   rw [notMem_supp_iff_subsingleton_stalk, notMem_supp_iff_subsingleton_stalk]
   exact Equiv.subsingleton_congr (stalkLinearEquiv F G φ x).toEquiv
 
 /-- A morphism of schemes locally of finite type is unramified at a point exactly when that point
 misses the support of its sheaf of relative differentials. -/
-theorem unramifiedAt_iff_notMem_supp_relativeDifferentials {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) :
+theorem unramifiedAt_iff_notMem_supp_relativeDifferentials {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔ x ∉ SheafOfModules.supp (Scheme.Hom.relativeDifferentials f) := by
   classical
   let : DecidableEq (OrderDual (TopologicalSpace.OpenNhds x)) := Classical.decEq _
@@ -112,7 +114,7 @@ theorem unramifiedAt_iff_notMem_supp_relativeDifferentials {X Y : Scheme.{u}}
 
 /-- The algebra structure on residue fields given by `residueFieldMap` is the one induced by the
 local stalk map. -/
-private theorem toAlgebra_residueFieldMap_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+private theorem toAlgebra_residueFieldMap_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     letI := (f.stalkMap x).hom.toAlgebra
     haveI : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
       inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
@@ -125,8 +127,8 @@ private theorem toAlgebra_residueFieldMap_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x
 
 /-- If the stalk map of a morphism locally of finite type is formally unramified at a point, the
 residue-field extension at that point is finite. -/
-private theorem finite_residueField_of_formallyUnramified_stalkMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+private theorem finite_residueField_of_formallyUnramified_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (h : (f.stalkMap x).hom.FormallyUnramified) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (Y.residueField (f x)) (X.residueField x) := by
@@ -139,15 +141,15 @@ private theorem finite_residueField_of_formallyUnramified_stalkMap {X Y : Scheme
     rw [toAlgebra_residueFieldMap_eq f x]
     exact hfin
   have : Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   have : Algebra.FormallyUnramified (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     RingHom.formallyUnramified_algebraMap.mpr h
   infer_instance
 
 /-- If the stalk map of a morphism locally of finite type is formally unramified at a point, the
 residue-field extension at that point is separable. -/
-private theorem isSeparable_residueField_of_formallyUnramified_stalkMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+private theorem isSeparable_residueField_of_formallyUnramified_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (h : (f.stalkMap x).hom.FormallyUnramified) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Algebra.IsSeparable (Y.residueField (f x)) (X.residueField x) := by
@@ -160,15 +162,15 @@ private theorem isSeparable_residueField_of_formallyUnramified_stalkMap {X Y : S
     rw [toAlgebra_residueFieldMap_eq f x]
     exact hsep
   have : Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   have : Algebra.FormallyUnramified (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     RingHom.formallyUnramified_algebraMap.mpr h
   infer_instance
 
 /-- Conversely, a separable residue-field extension at a point whose two local rings are fields
 makes the stalk map there formally unramified. -/
-private theorem formallyUnramified_stalkMap_of_isSeparable_residueField {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+private theorem formallyUnramified_stalkMap_of_isSeparable_residueField {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hX : IsField (X.presheaf.stalk x)) (hY : IsField (Y.presheaf.stalk (f x)))
     (h : letI := (f.residueFieldMap x).hom.toAlgebra
       Algebra.IsSeparable (Y.residueField (f x)) (X.residueField x)) :
@@ -177,7 +179,7 @@ private theorem formallyUnramified_stalkMap_of_isSeparable_residueField {X Y : S
   have : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
   have : Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   let : Field (X.presheaf.stalk x) := hX.toField
   let : Field (Y.presheaf.stalk (f x)) := hY.toField
   have hsep : Algebra.IsSeparable (IsLocalRing.ResidueField <| Y.presheaf.stalk (f x))
@@ -196,35 +198,35 @@ private theorem formallyUnramified_stalkMap_of_isSeparable_residueField {X Y : S
 /-- The residue field at a closed point of a scheme locally of finite type over a field is
 algebraic over that field. -/
 private theorem residueField_algebraic_of_closed_point
-    {k : Type u} [Field k] {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pY] (y : Y) (hy : IsClosed ({y} : Set Y)) :
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pY] (y : Y) (hy : IsClosed ({y} : Set Y)) :
     letI : Algebra k (Y.residueField y) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
     Algebra.IsAlgebraic k (Y.residueField y) := by
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
-  have : LocallyOfFiniteType (Y.fromSpecResidueField y) := by
-    have := isClosed_singleton_iff_isClosedImmersion.mp hy
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+  have : AlgebraicGeometry.LocallyOfFiniteType (Y.fromSpecResidueField y) := by
+    have := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hy
     infer_instance
-  have hcomp : LocallyOfFiniteType (Y.fromSpecResidueField y ≫ pY) := inferInstance
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (Y.fromSpecResidueField y ≫ pY) := inferInstance
   rw [← pY.SpecMap_residueFieldMap_fromSpecResidueField y] at hcomp
-  simp only [Scheme.fromSpecResidueField, Spec.fromSpecStalk_eq, ← Spec.map_comp] at hcomp
-  change LocallyOfFiniteType (Spec.map _) at hcomp
-  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hcomp
+  simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Spec.fromSpecStalk_eq, ← AlgebraicGeometry.Spec.map_comp] at hcomp
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map _) at hcomp
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hcomp
   have : Algebra.FiniteType k (Y.residueField y) := by
     change RingHom.FiniteType (algebraMap k (Y.residueField y))
     convert hcomp using 1
     simp only [RingHom.algebraMap_toAlgebra]
-    rw [← Scheme.Γevaluation_naturality]
-    simp only [Scheme.Γevaluation, Scheme.evaluation, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality]
+    simp only [AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, Category.assoc]
   have : Module.Finite k (Y.residueField y) := finite_of_finite_type_of_isJacobsonRing _ _
   exact Algebra.IsAlgebraic.of_finite k (Y.residueField y)
 
 /-- A morphism of curves over a field whose residue-field extension at the generic point of the
 source is finite takes that generic point to the generic point of the target. -/
 private theorem genericPoint_map_of_finiteResidueExtension
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k pX] [IsCurve k pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
     [Algebra (Y.residueField (f (genericPoint X))) (X.residueField (genericPoint X))]
@@ -240,7 +242,7 @@ private theorem genericPoint_map_of_finiteResidueExtension
     by_contra hn
     have : T0Space Y := inferInstance
     have : QuasiSober Y := inferInstance
-    have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace pY
+    have : JacobsonSpace Y := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace pY
     have hdim := IsCurve.topologicalKrullDim_eq_one (k := k) (f := pY)
     let Z : TopologicalSpace.IrreducibleCloseds Y :=
       ⟨closure ({y} : Set Y), IsIrreducible.closure isIrreducible_singleton, isClosed_closure⟩
@@ -272,26 +274,26 @@ private theorem genericPoint_map_of_finiteResidueExtension
       exact hn (heq ▸ Z.isClosed')
     exact hyη ((show IsGenericPoint y Set.univ from hZ).eq (genericPoint_spec Y))
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   have hyalg : Algebra.IsAlgebraic k (Y.residueField y) :=
     residueField_algebraic_of_closed_point pY y hyclosed
   let : Algebra.IsAlgebraic (Y.residueField y) (X.residueField ηX) :=
     Algebra.IsAlgebraic.of_finite _ _
   let : Algebra k (X.residueField ηX) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation ηX).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation ηX).hom.toAlgebra
   have hcanonical : (algebraMap k (X.residueField ηX)) =
       (f.residueFieldMap ηX).hom.comp (algebraMap k (Y.residueField y)) := by
     ext a
     calc
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation ηX).hom a =
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation ηX).hom a =
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ f.appTop ≫
             X.Γevaluation ηX).hom a := by
-              rw [← hf, Scheme.Hom.comp_appTop, Category.assoc]
-      _ = ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫
+              rw [← hf, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
+      _ = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫
             Y.Γevaluation y ≫ f.residueFieldMap ηX).hom a := by
-              rw [Scheme.Γevaluation_naturality f ηX]
+              rw [AlgebraicGeometry.Scheme.Γevaluation_naturality f ηX]
       _ = ((f.residueFieldMap ηX).hom.comp
-            ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom) a := rfl
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation y).hom) a := rfl
   have : IsScalarTower k (Y.residueField y) (X.residueField ηX) :=
     IsScalarTower.of_algebraMap_eq' (hcanonical.trans (by rw [← hAlgebra]))
   have : Algebra.IsAlgebraic k (X.residueField ηX) :=
@@ -308,7 +310,7 @@ private theorem genericPoint_map_of_finiteResidueExtension
 
 /-- A torsion-free quasi-coherent module on an integral scheme has injective germ maps at the
 generic point: a section whose germ there vanishes is a torsion section, hence zero. -/
-private theorem generic_germ_injective_of_isTorsionFree {X : Scheme.{u}} [IsIntegral X]
+private theorem generic_germ_injective_of_isTorsionFree {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent]
     (hF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F) {U : X.Opens}
     (hη : genericPoint X ∈ U) :
@@ -317,10 +319,10 @@ private theorem generic_germ_injective_of_isTorsionFree {X : Scheme.{u}} [IsInte
 
 /-- A morphism into a torsion-free quasi-coherent module on an integral scheme whose stalk map at
 the generic point vanishes is zero. -/
-private theorem eq_zero_of_stalkLinearMap_genericPoint_eq_zero {X : Scheme.{u}} [IsIntegral X]
+private theorem eq_zero_of_stalkLinearMap_genericPoint_eq_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {A F : X.Modules} [F.IsQuasicoherent]
     (hF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
-    (φ : A ⟶ F) (h : stalkLinearMap A F φ (genericPoint X) = 0) : φ = 0 := by
+    (φ : A ⟶ F) (h : Root.AlgebraicGeometry.stalkLinearMap A F φ (genericPoint X) = 0) : φ = 0 := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
   intro region
@@ -345,8 +347,8 @@ private theorem eq_zero_of_stalkLinearMap_genericPoint_eq_zero {X : Scheme.{u}} 
 
 /-- The stalks of the sheaf of relative differentials of a smooth curve over a field are free of
 rank one. -/
-theorem finrank_stalk_relativeDifferentials_eq_one {k : Type u} [Field k] {X : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] (x : X) :
+theorem finrank_stalk_relativeDifferentials_eq_one {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] (x : X) :
     Module.finrank (ToType (X.sheaf.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) (X := X.toTopCat)
         (Scheme.Hom.relativeDifferentials pX).val.presheaf x)) = 1 := by
@@ -372,7 +374,7 @@ private alias differential_finrank_one := finrank_stalk_relativeDifferentials_eq
 /-- On an irreducible space, a sheaf of modules of finite type is supported on a proper closed
 subset exactly when its stalk at the generic point vanishes. -/
 theorem exists_proper_closed_supset_supp_iff_genericPoint_notMem
-    {X : Scheme.{u}} [IrreducibleSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (F : SheafOfModules X.ringCatSheaf) [F.IsFiniteType] :
     (∃ Z : Set X, IsClosed Z ∧ Z ≠ Set.univ ∧ SheafOfModules.supp F ⊆ Z) ↔
       genericPoint X ∉ SheafOfModules.supp F := by
@@ -388,7 +390,7 @@ private alias proper_support_iff_genericPoint_notMem :=
 
 /-- The condition that a morphism of schemes induce a finite separable extension of residue
 fields at the generic point of its source. -/
-private abbrev GenericFiniteSeparable {X Y : Scheme.{u}} [IrreducibleSpace X] (f : X ⟶ Y) :
+private abbrev GenericFiniteSeparable {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (f : X ⟶ Y) :
     Prop :=
   letI : Algebra (Y.residueField (f (genericPoint X))) (X.residueField (genericPoint X)) :=
     (f.residueFieldMap (genericPoint X)).hom.toAlgebra
@@ -399,11 +401,11 @@ private abbrev GenericFiniteSeparable {X Y : Scheme.{u}} [IrreducibleSpace X] (f
 /-- A morphism of curves over a field which is unramified at the generic point of its source is
 dominant and induces a finite separable extension of function fields. -/
 private theorem isDominant_and_genericFiniteSeparable_of_unramifiedAt
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] (f : X ⟶ Y) (hf : f ≫ pY = pX) [LocallyOfFiniteType f]
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] (f : X ⟶ Y) (hf : f ≫ pY = pX) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hUnr : UnramifiedAt f (genericPoint X)) :
-    IsDominant f ∧ GenericFiniteSeparable f := by
+    AlgebraicGeometry.IsDominant f ∧ GenericFiniteSeparable f := by
   let η := genericPoint X
   have hformal : (f.stalkMap η).hom.FormallyUnramified :=
     (unramifiedAt_iff_formallyUnramified_stalkMap f η).mp hUnr
@@ -415,7 +417,7 @@ private theorem isDominant_and_genericFiniteSeparable_of_unramifiedAt
     isSeparable_residueField_of_formallyUnramified_stalkMap f η hformal
   have hη : f η = genericPoint Y :=
     genericPoint_map_of_finiteResidueExtension pX pY f hf rfl
-  refine ⟨(isDominant_iff f).2 ?_, hfin,
+  refine ⟨(AlgebraicGeometry.isDominant_iff f).2 ?_, hfin,
     ((Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic _ _).mp hsep).1⟩
   exact dense_iff_closure_eq.mpr (Set.eq_univ_of_univ_subset
     (((genericPoint_spec Y).mem_closed_set_iff isClosed_closure).mp (subset_closure ⟨η, hη⟩)))
@@ -427,18 +429,18 @@ the following are equivalent: the differential `f^*Ω_{Y/k} ⟶ Ω_{X/k}` is non
 is finite separable. -/
 @[stacks 0C1C]
 theorem genericallyEtale_tfae
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY]
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.Smooth pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) :
     List.TFAE [
-      Scheme.Hom.relativeDifferentialsMap f pY pX (𝟙 (Spec (.of k)))
+      Scheme.Hom.relativeDifferentialsMap f pY pX (𝟙 (AlgebraicGeometry.Spec (.of k)))
         (by simpa using hf) ≠ 0,
       ∃ Z : Set X, IsClosed Z ∧ Z ≠ Set.univ ∧
         SheafOfModules.supp (Scheme.Hom.relativeDifferentials f) ⊆ Z,
       ∃ U : X.Opens, Nonempty U ∧ Unramified (U.ι ≫ f),
-      ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f),
-      IsDominant f ∧
+      ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f),
+      AlgebraicGeometry.IsDominant f ∧
         (letI : Algebra (Y.residueField (f (genericPoint X)))
             (X.residueField (genericPoint X)) :=
           (f.residueFieldMap (genericPoint X)).hom.toAlgebra
@@ -447,8 +449,8 @@ theorem genericallyEtale_tfae
          Algebra.IsTranscendentalSeparable (Y.residueField (f (genericPoint X)))
             (X.residueField (genericPoint X)))] := by
   subst pX
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pY
-  let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian pY
+  let : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f pY
+  let : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pY
   let η := genericPoint X
   have hηmem (U : X.Opens) (hU : Nonempty U) : η ∈ U :=
     ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using hU)
@@ -456,7 +458,7 @@ theorem genericallyEtale_tfae
     ⟨fun h => ⟨⟨{x : X | UnramifiedAt f x}, isOpen_setOf_unramifiedAt f⟩, ⟨⟨η, h⟩⟩,
         unramified_ι_comp_of_forall_unramifiedAt f _ fun x hx => hx⟩,
       fun ⟨U, hU, hUnr⟩ => unramifiedAt_comp_ι f hUnr ⟨η, hηmem U hU⟩⟩
-  have hfield : IsDominant f → IsField (Y.presheaf.stalk (f η)) := fun hdom => by
+  have hfield : AlgebraicGeometry.IsDominant f → IsField (Y.presheaf.stalk (f η)) := fun hdom => by
     rw [AlgebraicGeometry.map_genericPoint_of_isDominant f]
     exact Field.toIsField Y.functionField
   tfae_have 2 ↔ 3 := by
@@ -490,7 +492,7 @@ theorem genericallyEtale_tfae
       refine ⟨U₀, hU₀, hηU₀, V₀, hV₀, e, ?_⟩
       let : Algebra Γ(Y, V₀) Γ(X, U₀) := (f.appLE V₀ U₀ e).hom.toAlgebra
       let : Algebra.Unramified Γ(Y, V₀) Γ(X, U₀) := halg
-      have : IsNoetherianRing Γ(Y, V₀) := IsLocallyNoetherian.component_noetherian ⟨V₀, hV₀⟩
+      have : IsNoetherianRing Γ(Y, V₀) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V₀, hV₀⟩
       exact ⟨inferInstance, Algebra.FinitePresentation.of_finiteType.mp inferInstance⟩
     have hEtaleAt : EtaleAt f η :=
       (etaleAt_iff_isFlatAt_and_gUnramifiedAt f η).mpr
@@ -498,11 +500,11 @@ theorem genericallyEtale_tfae
     obtain ⟨V, _, hηV, hEt⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt f η hEtaleAt
     exact ⟨V, ⟨⟨η, hηV⟩⟩, hEt⟩
   tfae_have 1 ↔ 2 := by
-    let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ pY)
+    let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f ≫ pY)
     obtain ⟨hzero, hexact⟩ := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_exact f pY
     let : Epi (Scheme.Hom.toRelativeDifferentials f pY) :=
       AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_epi f pY
-    let df := Scheme.Hom.relativeDifferentialsMap f pY (f ≫ pY) (𝟙 (Spec (.of k)))
+    let df := Scheme.Hom.relativeDifferentialsMap f pY (f ≫ pY) (𝟙 (AlgebraicGeometry.Spec (.of k)))
       (Category.comp_id (f ≫ pY)).symm
     let S : ShortComplex X.Modules :=
       ShortComplex.mk df (Scheme.Hom.toRelativeDifferentials f pY) hzero
@@ -513,7 +515,7 @@ theorem genericallyEtale_tfae
     have hFLF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (Scheme.Hom.relativeDifferentials (f ≫ pY)) :=
       AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (f ≫ pY)
-    have : _root_.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentials (f ≫ pY)) :=
+    have : Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentials (f ≫ pY)) :=
       Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent'_of_isQuasicoherent_of_isFiniteType _
     have htf : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree
         (Scheme.Hom.relativeDifferentials (f ≫ pY)) :=
@@ -530,10 +532,10 @@ theorem genericallyEtale_tfae
     have h2 : η ∉ SheafOfModules.supp (cokernel df) ↔
         η ∉ SheafOfModules.supp (Scheme.Hom.relativeDifferentials f) :=
       notMem_supp_congr cok.hom η
-    have h3 : Function.Surjective (stalkLinearMap _ _ df η) ↔
+    have h3 : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ df η) ↔
         η ∉ SheafOfModules.supp (cokernel df) :=
       Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel df η
-    have h4 : df ≠ 0 ↔ Function.Surjective (stalkLinearMap _ _ df η) := by
+    have h4 : df ≠ 0 ↔ Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ df η) := by
       constructor
       · intro hne
         refine surjective_of_ne_zero_of_finrank_eq_one (K := X.presheaf.stalk η) hrank ?_
@@ -542,7 +544,7 @@ theorem genericallyEtale_tfae
       · intro hsurj hdf
         have : Nontrivial ((Scheme.Hom.relativeDifferentials (f ≫ pY)).presheaf.stalk η) :=
           Module.nontrivial_of_finrank_pos (R := X.presheaf.stalk η) (by rw [hrank]; norm_num)
-        have hzero' : stalkLinearMap _ _ df η = 0 := by
+        have hzero' : Root.AlgebraicGeometry.stalkLinearMap _ _ df η = 0 := by
           rw [hdf]
           refine (Scheme.Modules.stalkLinearMap_eq_zero_iff (0 : _ ⟶ _) η).mpr ?_
           have := AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesZeroMorphisms
@@ -559,3 +561,4 @@ theorem genericallyEtale_tfae
 end AlgebraicGeometry
 
 end
+end Stacks

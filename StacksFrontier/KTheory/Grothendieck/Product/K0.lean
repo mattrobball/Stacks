@@ -23,6 +23,7 @@ which the `K'_0` half follows verbatim, is spelled out in the comment below.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 -- Auxiliary constructions and sub-lemmas for the proof
@@ -408,3 +409,4 @@ theorem K0_product (R1 R2 : Type u) [CommRing R1] [CommRing R2] :
   exact ⟨{ toFun := φ, invFun := ψ, map_add' := φ.map_add,
            left_inv := K0_product_left_inv R1 R2 φ ψ hφ hψ1 hψ2,
            right_inv := K0_product_right_inv R1 R2 φ ψ hφ hψ1 hψ2 }, hφ⟩
+end Stacks

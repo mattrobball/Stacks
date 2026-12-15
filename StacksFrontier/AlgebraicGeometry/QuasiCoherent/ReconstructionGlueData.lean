@@ -115,21 +115,23 @@ morphism assignments are those two abbreviations applied to
 * [Stacks Project, Lemma 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules
 open Stacks.AlgebraicGeometry.ModuleFunctorDescent
 
 universe u
 
 namespace AlgebraicGeometry.ReconstructionGlue
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Linear equivalences from invertibility on one open -/
 
 section Sections
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A commuting square of morphisms of sheaves of modules, read on the sections over one
 open.**  Both `AlgebraicGeometry.Scheme.Modules.Hom.comp_app` and
@@ -138,8 +140,8 @@ nested applications; this packages the two. -/
 theorem square_app_apply {M N M' N' : S.Modules} {φ : M ⟶ N} {β : N ⟶ N'} {α : M ⟶ M'}
     {φ' : M' ⟶ N'} (h : φ ≫ β = α ≫ φ') (W : S.Opens) (s : Γ(M, W)) :
     β.app W (φ.app W s) = φ'.app W (α.app W s) := by
-  have h2 := congr($(congrArg (fun k => Scheme.Modules.Hom.app k W) h) s)
-  simpa only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] using h2
+  have h2 := congr($(congrArg (fun k => AlgebraicGeometry.Scheme.Modules.Hom.app k W) h) s)
+  simpa only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] using h2
 
 /-- **A morphism of sheaves of modules which is invertible on the sections over one open, read
 as a linear equivalence there.**  The invertibility is an explicit argument rather than an
@@ -230,12 +232,12 @@ open contained in the image of the open immersion.**  On sections the unit is th
 from `W` to `j (j⁻¹ W)` (`AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_app`), and
 for `W` inside the image of `j` those two opens are equal, so the map is the image under the
 presheaf of an `eqToHom`. -/
-theorem isIso_restrictAdjunctionUnit_app {Z : Scheme.{u}} (j : Z ⟶ S) [IsOpenImmersion j]
+theorem isIso_restrictAdjunctionUnit_app {Z : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ S) [AlgebraicGeometry.IsOpenImmersion j]
     (N : S.Modules) (W : S.Opens) (hW : W ≤ j.opensRange) :
-    IsIso (((Scheme.Modules.restrictAdjunction j).unit.app N).app W) := by
+    IsIso (((AlgebraicGeometry.Scheme.Modules.restrictAdjunction j).unit.app N).app W) := by
   have hWeq : j ''ᵁ (j ⁻¹ᵁ W) = W := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hW]
-  rw [Scheme.Modules.restrictAdjunction_unit_app_app]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hW]
+  rw [AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_app]
   have h2 : homOfLE (j.image_preimage_le W) = eqToHom hWeq := rfl
   rw [h2, eqToHom_op]
   exact CategoryTheory.Functor.map_isIso _ _
@@ -246,7 +248,7 @@ end Sections
 
 section Charts
 
-variable {X Y : Scheme.{u}} [QuasiSeparatedSpace X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
   {ι : Type u} (U : ι → X.Opens) [∀ i, CompactSpace (U i).toScheme] (V : ι → Y.Opens)
@@ -277,7 +279,7 @@ isomorphism `AlgebraicGeometry.restrictionSquareIso` this is restriction to `U i
 explicit bottom functor `AlgebraicGeometry.restrictionSquareFunctor` of step 6. -/
 def chartFunctor (i : ι) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤ (V i).toScheme.Modules :=
-  extendModules e U i ⋙ Scheme.Modules.restrictFunctor (V i).ι
+  extendModules e U i ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (V i).ι
 
 /-- **`e` applied to the unit of the extension along `U i`**, as a morphism of `𝒪_Y`-modules.
 This is the first factor of the comparison, and the one that
@@ -294,7 +296,7 @@ carry as an `eqToHom`. -/
 def chartUnit (i : ι)
     (M : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (extendModules e U i).obj M ⟶ push ((V i).ι) ((chartFunctor e U V i).obj M) :=
-  (Scheme.Modules.restrictAdjunction (V i).ι).unit.app ((extendModules e U i).obj M)
+  (AlgebraicGeometry.Scheme.Modules.restrictAdjunction (V i).ι).unit.app ((extendModules e U i).obj M)
 
 /-- **The comparison morphism of the `i`-th chart**,
 `e M ⟶ ((V i).ι)_* ((chartFunctor i).obj M)`: `e` of the unit of the extension along `U i`,
@@ -359,7 +361,7 @@ theorem chartUnit_naturality (i : ι)
     {M N : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory} (φ : M ⟶ N) :
     (extendModules e U i).map φ ≫ chartUnit e U V i N
       = chartUnit e U V i M ≫ pushHom ((V i).ι) ((chartFunctor e U V i).map φ) :=
-  (Scheme.Modules.restrictAdjunction (V i).ι).unit.naturality ((extendModules e U i).map φ)
+  (AlgebraicGeometry.Scheme.Modules.restrictAdjunction (V i).ι).unit.naturality ((extendModules e U i).map φ)
 
 /-- **The comparison morphism is natural in `M`.**  The reassociation is done in term mode:
 the type of the composite mentions `AlgebraicGeometry.Scheme.Modules.restrictFunctor`, which is
@@ -407,7 +409,7 @@ end Charts
 
 section GlueData
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -512,7 +514,7 @@ def gluedFunctor (hU : IsOpenCover fun i => ((V i).ι).opensRange) :
 
 /-- **The glued functor restricts along each chart to the local functor it was glued from.** -/
 def gluedRestrictIso (hU : IsOpenCover fun i => ((V i).ι).opensRange) (i : ι) :
-    gluedFunctor e U V Z T hcorr hUZ hVT hV hU ⋙ Scheme.Modules.restrictFunctor ((V i).ι)
+    gluedFunctor e U V Z T hcorr hUZ hVT hV hU ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor ((V i).ι)
       ≅ chartFunctor e U V i :=
   (glueData e U V Z T hcorr hUZ hVT hV).restrictIso hU i
 
@@ -521,7 +523,7 @@ are affine opens the glued sheaf of modules is quasi-coherent — quasi-coherenc
 quasi-coherent module on an affine scheme has a global presentation — so the glued functor
 factors through `QCoh(𝒪_Y)`.  This is the shape step 3 of [Stacks, Tag 0GPJ] consumes. -/
 def gluedQuasicoherentFunctor (hU : IsOpenCover fun i => ((V i).ι).opensRange)
-    (hVaff : ∀ i, IsAffineOpen (V i)) :
+    (hVaff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory :=
   (glueData e U V Z T hcorr hUZ hVT hV).gluedQuasicoherentOfAffineOpen hU hVaff
@@ -531,7 +533,7 @@ def gluedQuasicoherentFunctor (hU : IsOpenCover fun i => ((V i).ι).opensRange)
 quasi-coherent modules returns the glued functor, so
 `AlgebraicGeometry.ReconstructionGlue.gluedRestrictIso` is its comparison too. -/
 @[simp] theorem gluedQuasicoherentFunctor_comp_ι
-    (hU : IsOpenCover fun i => ((V i).ι).opensRange) (hVaff : ∀ i, IsAffineOpen (V i)) :
+    (hU : IsOpenCover fun i => ((V i).ι).opensRange) (hVaff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) :
     gluedQuasicoherentFunctor e U V Z T hcorr hUZ hVT hV hU hVaff ⋙
         (Stacks.AlgebraicGeometry.ModuleNatTransGlue.quasicoherent Y).ι
       = gluedFunctor e U V Z T hcorr hUZ hVT hV hU :=
@@ -542,3 +544,4 @@ end GlueData
 end AlgebraicGeometry.ReconstructionGlue
 
 end
+end Stacks

@@ -84,9 +84,9 @@ namespace AlgebraicGeometry
 /-- **A thickening of an affine scheme is cut out by a locally nilpotent ideal.** A closed
 immersion into an affine scheme which is surjective on points has support everything, so its
 kernel on global sections lies in the nilradical. -/
-theorem isLocallyNilpotent_ker_appTop_of_surjective {X Z : Scheme.{u}} [IsAffine Z] (i : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyNilpotent_ker_appTop_of_surjective {X Z : Scheme.{u}} [IsAffine Z] (i : X ⟶ Z)
     [IsClosedImmersion i] (hi : Function.Surjective i.base) :
-    Ideal.IsLocallyNilpotent (RingHom.ker i.appTop.hom) := by
+    Stacks.Ideal.IsLocallyNilpotent (RingHom.ker i.appTop.hom) := by
   have hsupport : (i.ker.support : Set Z) = Set.univ := by
     rw [Scheme.Hom.support_ker, Set.range_eq_univ.mpr hi, closure_univ]
   rw [Scheme.ker_of_isAffine i] at hsupport
@@ -103,7 +103,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Smooth
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- A morphism of schemes `f : X ⟶ S` has the **strong lifting property** when every commutative
 square
@@ -198,7 +198,7 @@ theorem exists_lift_of_isClosedImmersion_of_surjective {X S T T' : Scheme.{u}} (
   have hTaff : IsAffine T := (IsClosedImmersion.isAffine_surjective_of_isAffine i).1
   obtain ⟨g₀, hg1, hg2⟩ := strongLifting_of_isAffine f Γ(T', ⊤) Γ(T, ⊤) i.appTop
     (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
-    (isLocallyNilpotent_ker_appTop_of_surjective i hi) (T.isoSpec.inv ≫ a) (T'.isoSpec.inv ≫ h)
+    (AlgebraicGeometry.isLocallyNilpotent_ker_appTop_of_surjective i hi) (T.isoSpec.inv ≫ a) (T'.isoSpec.inv ≫ h)
     (by rw [Category.assoc, hcomm, ← Category.assoc, ← Category.assoc,
       Scheme.isoSpec_inv_naturality])
   refine ⟨T'.isoSpec.hom ≫ g₀, ?_, ?_⟩

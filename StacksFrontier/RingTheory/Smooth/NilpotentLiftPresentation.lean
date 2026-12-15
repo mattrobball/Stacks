@@ -23,11 +23,13 @@ member of the étale covering, inside an affine space over the chart of `𝒳`, 
 thickened chart of `𝒳'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
 
 namespace Algebra.LiftedPresentation
+open scoped _root_.Algebra
 
 universe u
 
@@ -325,6 +327,7 @@ theorem mem_map_reduction_of_relation (hg𝔮 : map π g'' ∉ 𝔮)
 end Algebra.LiftedPresentation
 
 namespace Algebra
+open scoped _root_.Algebra
 
 open LiftedPresentation
 
@@ -399,3 +402,4 @@ theorem exists_liftedPresentation [Algebra A₀ D] [Algebra.FinitePresentation A
 end Algebra
 
 end
+end Stacks

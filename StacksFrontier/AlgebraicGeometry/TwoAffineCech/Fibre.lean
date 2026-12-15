@@ -85,17 +85,17 @@ theorem isAffineOpen_preimage (i : Cover.{u}) : IsAffineOpen (g ⁻¹ᵁ U i) :=
 /-- The cohomology over the field `K`, in the spelling of `AlgebraicGeometry.cohomologyOverField`,
 is the cohomology read over the base ring through `Stacks.Cech.globalRingHom`. -/
 theorem cohomologyOverField_eq (M : X'.Modules) (n : ℕ) :
-    cohomologyOverField K f' M n =
+    AlgebraicGeometry.cohomologyOverField K f' M n =
       (ModuleCat.restrictScalars.{u} (Stacks.Cech.globalRingHom f').hom).obj
         ((((AlgebraicGeometry.moduleGlobalSections X')).rightDerived n).obj M) := by
-  rw [cohomologyOverField_eq_restrictScalars_appTop]
+  rw [AlgebraicGeometry.cohomologyOverField_eq_restrictScalars_appTop]
   rfl
 
 include hsq hU hUaff in
 /-- **`H⁰` of the base change to a field is the kernel of the base-changed Čech differential.** -/
 def cohomologyOverFieldZeroEquiv :
     letI : Algebra A K := φ.toAlgebra
-    cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) 0 ≃ₗ[K]
+    AlgebraicGeometry.cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) 0 ≃ₗ[K]
       LinearMap.ker ((cechD f U F).baseChange K) :=
   letI : Algebra A K := φ.toAlgebra
   have : IsSeparated f' := isSeparated_of_isPullback φ f f' g hsq
@@ -112,7 +112,7 @@ include hsq hU hUaff in
 differential.** -/
 def cohomologyOverFieldOneEquiv :
     letI : Algebra A K := φ.toAlgebra
-    cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) 1 ≃ₗ[K]
+    AlgebraicGeometry.cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) 1 ≃ₗ[K]
       (K ⊗[A] (Stacks.Cech.alternatingCechModuleComplex f U F).X 1 ⧸
         LinearMap.range ((cechD f U F).baseChange K)) :=
   letI : Algebra A K := φ.toAlgebra
@@ -128,7 +128,7 @@ def cohomologyOverFieldOneEquiv :
 include hsq hU hUaff in
 /-- The cohomology of the base change to a field vanishes in degrees `≥ 2`. -/
 theorem isZero_cohomologyOverField_of_two_le {n : ℕ} (hn : 2 ≤ n) :
-    IsZero (cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) n) := by
+    IsZero (AlgebraicGeometry.cohomologyOverField K f' ((Scheme.Modules.pullback g).obj F) n) := by
   have : IsSeparated f' := isSeparated_of_isPullback φ f f' g hsq
   rw [cohomologyOverField_eq]
   exact isZero_cohomology_of_two_le f' (fun i => g ⁻¹ᵁ U i) ((Scheme.Modules.pullback g).obj F)

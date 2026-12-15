@@ -17,11 +17,12 @@ the descended isomorphism `θ_n : h^*𝒪_P(n) ≅ 𝒪_{P'}(n)` of Stacks 085C
 (`RelativeProjSituation.baseChangeTwistModuleIso`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -737,3 +738,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

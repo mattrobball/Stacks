@@ -53,10 +53,11 @@ Glueability of the glued algebra needs nothing beyond its being a submodule of a
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 namespace BeauvilleLaszlo
 
@@ -322,3 +323,4 @@ end Full
 end BeauvilleLaszlo
 
 end
+end Stacks

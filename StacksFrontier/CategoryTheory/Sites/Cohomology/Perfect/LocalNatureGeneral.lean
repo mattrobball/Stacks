@@ -43,13 +43,15 @@ representative of `E` as a quasi-isomorphism of complexes.
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Transfer
 
@@ -202,3 +204,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

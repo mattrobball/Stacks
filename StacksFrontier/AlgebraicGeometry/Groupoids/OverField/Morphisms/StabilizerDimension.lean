@@ -57,15 +57,17 @@ the base field inside the same integral closure.
 * [Stacks Project, Tag 04MK](https://stacks.math.columbia.edu/tag/04MK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open CartesianMonoidalCategory MonoidalCategory
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Stacks tag 04MK, read on elements: on a connected reduced scheme locally of finite type over
 each of two fields, a global section integral over the first base field is integral over the
@@ -75,12 +77,12 @@ This is `AlgebraicGeometry.integralClosure_baseField_toSubring_eq` with the two 
 compared pointwise. Keeping the two fields distinct here is what lets the algebra instances they
 induce on global sections be told apart by instance search. -/
 private theorem isIntegralElem_baseField_of_isIntegralElem (k₁ k₂ : Type u) [Field k₁] [Field k₂]
-    (X : Scheme.{u}) (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [ConnectedSpace X] [IsReduced X]
-    (s : Γ(X, ⊤)) (hs : ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
-    ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
-  let _ : Algebra k₁ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
-  let _ : Algebra k₂ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [ConnectedSpace X] [AlgebraicGeometry.IsReduced X]
+    (s : Γ(X, ⊤)) (hs : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
+  let _ : Algebra k₁ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
+  let _ : Algebra k₂ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
   exact Subalgebra.mem_toSubring.mp
     ((SetLike.ext_iff.mp (integralClosure_baseField_toSubring_eq k₁ k₂ X a b) s).mp
       (Subalgebra.mem_toSubring.mpr hs))
@@ -92,13 +94,13 @@ The elements of the ring of global sections integral over the base field along e
 form a field (Stacks tag 04MI), and tag 04MK says these two fields are the same subring; a
 common section evaluates injectively on it and fixes both copies of the base field. -/
 theorem eq_of_common_section_to_spec_field
-    (k : Type u) [Field k] (X : Scheme.{u})
-    (f g : X ⟶ Spec (.of k)) (σ : Spec (.of k) ⟶ X) (hσf : σ ≫ f = 𝟙 _) (hσg : σ ≫ g = 𝟙 _)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] [ConnectedSpace X] [IsReduced X] :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f g : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : AlgebraicGeometry.Spec (.of k) ⟶ X) (hσf : σ ≫ f = 𝟙 _) (hσg : σ ≫ g = 𝟙 _)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] :
     f = g := by
-  let ψf : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
-  let ψg : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom
-  let ev : Γ(X, ⊤) →+* k := (σ.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
+  let ψf : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let ψg : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom
+  let ev : Γ(X, ⊤) →+* k := (σ.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom
   let _ : Algebra k Γ(X, ⊤) := ψg.toAlgebra
   let A : Subalgebra k Γ(X, ⊤) := integralClosure k Γ(X, ⊤)
   have hAfield : IsField A := by
@@ -110,20 +112,20 @@ theorem eq_of_common_section_to_spec_field
     obtain ⟨d, hd⟩ := hAfield.mul_inv_cancel hne
     exact one_ne_zero (by simpa [hc] using (congrArg (fun z : A => ev z.val) hd).symm : (1 : k) = 0)
   -- Both copies of `k` land in `A`.
-  have hmem (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] (a : k) :
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom a ∈ A :=
+  have hmem (h : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType h] (a : k) :
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom a ∈ A :=
     isIntegralElem_baseField_of_isIntegralElem k k X h g _ (RingHom.isIntegralElem_map _)
   -- Evaluating at the section is the identity on either copy of `k`.
-  have eval_comp (h : X ⟶ Spec (.of k)) (hσh : σ ≫ h = 𝟙 _) (a : k) :
-      ev (((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom a) = a := by
+  have eval_comp (h : X ⟶ AlgebraicGeometry.Spec (.of k)) (hσh : σ ≫ h = 𝟙 _) (a : k) :
+      ev (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom a) = a := by
     have happR : σ.appTop.hom.comp h.appTop.hom = RingHom.id _ :=
       congrArg CommRingCat.Hom.hom (by
-        simp only [← Scheme.Hom.comp_appTop, hσh, Scheme.Hom.id_appTop] : h.appTop ≫ σ.appTop = 𝟙 _)
-    change ((((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ σ.appTop ≫
-      (Scheme.ΓSpecIso (.of k)).hom).hom) a) = a
+        simp only [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hσh, AlgebraicGeometry.Scheme.Hom.id_appTop] : h.appTop ≫ σ.appTop = 𝟙 _)
+    change ((((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ σ.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom) a) = a
     simp [RingHom.comp_assoc, happR]
   -- Hence the two ring maps agree, and so do the two morphisms.
-  apply ext_to_Spec
+  apply AlgebraicGeometry.ext_to_Spec
   apply CommRingCat.Hom.ext
   ext a
   change ψf a = ψg a
@@ -140,37 +142,37 @@ the spectrum of a field has the same dimension as its stabilizer group scheme, p
 structure morphisms are locally of finite type. -/
 @[stacks 04MQ]
 theorem topologicalKrullDim_arrows_eq_stabilizer
-    {S : Scheme.{u}} (G : GroupoidScheme S)
-    {k : Type u} [Field k] (e : G.objects.left ≅ Spec (.of k))
-    [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left] :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    {k : Type u} [Field k] (e : G.objects.left ≅ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType G.source.left] [AlgebraicGeometry.LocallyOfFiniteType G.target.left] :
     topologicalKrullDim G.arrows.left = topologicalKrullDim (stabilizer G).left := by
   have : Subsingleton G.objects.left :=
     ⟨fun _ _ => e.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
-  have : IsSeparated G.objects.hom :=
-    isSeparated_of_injective G.objects.hom fun a b _ => Subsingleton.elim a b
-  have : IsClosedImmersion (stabilizerArrow G) := by
-    have hdiag : IsClosedImmersion (diagonal G).left := by
-      change IsClosedImmersion (Limits.pullback.diagonal G.objects.hom)
+  have : AlgebraicGeometry.IsSeparated G.objects.hom :=
+    AlgebraicGeometry.isSeparated_of_injective G.objects.hom fun a b _ => Subsingleton.elim a b
+  have : AlgebraicGeometry.IsClosedImmersion (stabilizerArrow G) := by
+    have hdiag : AlgebraicGeometry.IsClosedImmersion (diagonal G).left := by
+      change AlgebraicGeometry.IsClosedImmersion (Limits.pullback.diagonal G.objects.hom)
       infer_instance
-    exact IsClosedImmersion.isStableUnderBaseChange.of_isPullback
+    exact AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange.of_isPullback
       (overFibreProduct_isPullback (sourceTarget G) (diagonal G)).flip hdiag
-  have : IsClosedImmersion G.identity.left :=
-    isClosedImmersion_of_comp_eq_id G.source.left G.identity.left
+  have : AlgebraicGeometry.IsClosedImmersion G.identity.left :=
+    AlgebraicGeometry.isClosedImmersion_of_comp_eq_id G.source.left G.identity.left
       (identity_left_comp_source_left G)
-  let p : Spec (.of k) ⟶ G.arrows.left := e.inv ≫ G.identity.left
-  have : IsClosedImmersion p := inferInstance
-  let x : G.arrows.left := p (default : Spec (.of k))
+  let p : AlgebraicGeometry.Spec (.of k) ⟶ G.arrows.left := e.inv ≫ G.identity.left
+  have : AlgebraicGeometry.IsClosedImmersion p := inferInstance
+  let x : G.arrows.left := p (default : AlgebraicGeometry.Spec (.of k))
   have hprange : Set.range p = {x} := by
     refine Set.eq_singleton_iff_unique_mem.2 ⟨⟨default, rfl⟩, ?_⟩
     rintro _ ⟨z, rfl⟩
-    exact congrArg (fun w : Spec (.of k) => p w) (Subsingleton.elim z default)
+    exact congrArg (fun w : AlgebraicGeometry.Spec (.of k) => p w) (Subsingleton.elim z default)
   let Z : Set G.arrows.left := irreducibleComponent x
   have hZ : Z ∈ irreducibleComponents _ := irreducibleComponent_mem_irreducibleComponents x
   let Zc : Closeds G.arrows.left := ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩
-  let I : G.arrows.left.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Zc
+  let I : G.arrows.left.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zc
   have hIrange : Set.range I.subschemeι = Z :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal Zc
-  have : IsReduced I.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Zc
+  have : AlgebraicGeometry.IsReduced I.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Zc
   have : IrreducibleSpace I.subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme G.arrows.left I (hIrange ▸ hZ.1)
   obtain ⟨σ, hσ⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
@@ -201,12 +203,12 @@ theorem topologicalKrullDim_arrows_eq_stabilizer
     have h := congrArg Over.Hom.left (pullback.lift_fst a o hpull)
     rw [Over.comp_left] at h
     exact h
-  have : IsClosedImmersion q := by
-    have : IsClosedImmersion (q ≫ stabilizerArrow G) := hfactor ▸ inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion q := by
+    have : AlgebraicGeometry.IsClosedImmersion (q ≫ stabilizerArrow G) := hfactor ▸ inferInstance
     exact .of_comp_isClosedImmersion q (stabilizerArrow G)
   have hsubDim : topologicalKrullDim I.subscheme = topologicalKrullDim Z :=
     IsHomeomorph.topologicalKrullDim_eq _
-      ((IsPreimmersion.isEmbedding I.subschemeι).toHomeomorph.trans
+      ((AlgebraicGeometry.IsPreimmersion.isEmbedding I.subschemeι).toHomeomorph.trans
         (Homeomorph.setCongr hIrange)).isHomeomorph
   refine le_antisymm ?_
     (stabilizerArrow G).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
@@ -223,3 +225,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

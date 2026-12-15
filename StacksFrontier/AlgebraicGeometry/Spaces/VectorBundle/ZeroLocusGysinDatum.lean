@@ -42,17 +42,19 @@ is the shape of the datum `(ℒ, s, i : D ⟶ X)` of Stacks 0ER1: the refined Gy
 * [Stacks Project, Tag 0847](https://stacks.math.columbia.edu/tag/0847)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F 1]
@@ -129,3 +131,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

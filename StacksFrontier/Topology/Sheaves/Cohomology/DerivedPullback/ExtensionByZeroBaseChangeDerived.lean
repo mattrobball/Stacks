@@ -117,7 +117,7 @@ Tag 03S6 is the small-étale-site statement and already sits on
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.ExtensionByZeroBaseChange
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -140,7 +140,7 @@ Transport of K-flatness along an isomorphism of complexes is the general fact
 /-- A cochain complex of modules all of whose terms are zero objects is K-flat: it is bounded
 above and its terms, being subsingletons, are free and hence flat, so Stacks 064K applies. -/
 theorem kFlat_of_forall_isZero {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (h : ∀ i, IsZero (K.X i)) : K.KFlat := by
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (h : ∀ i, IsZero (K.X i)) : (Stacks.CochainComplex.KFlat K) := by
   have hLE : K.IsStrictlyLE 0 := ⟨fun i _ => h i⟩
   have hflat : ∀ n : ℤ, Module.Flat R (K.X n) := by
     intro n
@@ -336,7 +336,7 @@ instance isLeftDerivedFunctor_derivedExtensionRestrictionPullback :
       (derivedExtensionRestrictionPullbackComparison f U)
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y))
         (ComplexShape.up ℤ)) := by
-  refine LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  refine CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (Stacks.Cohomology.KFlatDerivedPullback.IsKFlat Y)
     (fun N => by
@@ -382,7 +382,7 @@ instance isLeftDerivedFunctor_derivedPullbackExtensionRestriction :
             (structureSheafRing X)).mapDerivedCategory).IsLeftDerivedFunctor
       (derivedPullbackExtensionRestrictionComparison f U)
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (Stacks.Cohomology.KFlatDerivedPullback.IsKFlat Y)
     (fun N => by

@@ -49,7 +49,8 @@ A tensor product of sections vanishes exactly where one of its factors does: the
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 universe v₁ u₁ w₁ u
@@ -136,7 +137,7 @@ noncomputable local instance stalkModuleOfSchemeModules {X : Scheme.{u}} (F : X.
       (Stacks.SheafOfModules.TensorStalkRingedSpace.grpStalk X.toRingedSpace F.val x) :=
   Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace F.val x
 
-open Opposite TensorProduct
+open Opposite _root_.TensorProduct _root_.Stacks.SheafOfModules.TensorProduct
 
 /-- The canonical map `F(U) ⊗ G(U) → (F ⊗ G)(U)` commutes with restriction: on sections over `U`
 it is the unit of `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, a morphism of presheaves
@@ -236,8 +237,8 @@ private theorem tensor_not_mem_maximalIdeal_iff {R : Type*} [CommRing R] [IsLoca
       m ∉ IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) ∧
         n ∉ IsLocalRing.maximalIdeal R • (⊤ : Submodule R N) := by
   constructor
-  · exact fun h => ⟨fun hm => h (Submodule.smul_top_le_comap_smul_top _ ((mk R M N).flip n) hm),
-      fun hn => h (Submodule.smul_top_le_comap_smul_top _ (mk R M N m) hn)⟩
+  · exact fun h => ⟨fun hm => h (Submodule.smul_top_le_comap_smul_top _ ((TensorProduct.mk R M N).flip n) hm),
+      fun hn => h (Submodule.smul_top_le_comap_smul_top _ (TensorProduct.mk R M N m) hn)⟩
   · rintro ⟨hm, hn⟩ hmem
     let k := IsLocalRing.ResidueField R
     obtain ⟨f, hf⟩ := exists_residueLinearMap m hm
@@ -627,3 +628,4 @@ theorem exists_sections_tensorPower_nonvanishingOpen_eq (X : Scheme.{u}) (L : X.
   exists_section_power_nonvanishingOpen_eq L n s m hm
 
 end AlgebraicGeometry
+end Stacks

@@ -26,6 +26,7 @@ affine-open condition.
 * [Stacks Project, Tag 01ON](https://stacks.math.columbia.edu/tag/01ON)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -33,29 +34,30 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty affine open of a scheme whose ring of sections is a domain is an integral
 scheme. -/
-theorem isIntegral_of_isAffineOpen_of_isDomain {X : Scheme.{u}} (U : X.affineOpens)
-    (hU : (U : Set X).Nonempty) [IsDomain Γ(X, U)] : IsIntegral (U : X.Opens).toScheme := by
-  have : IsAffine (U : X.Opens).toScheme := U.property
+theorem isIntegral_of_isAffineOpen_of_isDomain {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
+    (hU : (U : Set X).Nonempty) [IsDomain Γ(X, U)] : AlgebraicGeometry.IsIntegral (U : X.Opens).toScheme := by
+  have : AlgebraicGeometry.IsAffine (U : X.Opens).toScheme := U.property
   have : Nonempty (U : X.Opens).toScheme := ⟨⟨hU.some, hU.some_mem⟩⟩
   have : IsDomain Γ((U : X.Opens).toScheme, ⊤) :=
     MulEquiv.isDomain Γ(X, U) (U : X.Opens).topIso.commRingCatIsoToRingEquiv.toMulEquiv
-  exact isIntegral_of_isAffine_of_isDomain _
+  exact AlgebraicGeometry.isIntegral_of_isAffine_of_isDomain _
 
 /-- Mathlib's `IsIntegral`, which asks every nonempty open to have a domain of sections, is
 equivalent to the definition of Stacks 01OK, which asks this only for nonempty affine opens. -/
 @[stacks 01OK "Stacks' definition: nonempty, and every nonempty affine open has a domain of \
   sections; equivalent to Mathlib's `IsIntegral`"]
-theorem isIntegral_iff_forall_affineOpens (X : Scheme.{u}) :
-    IsIntegral X ↔
+theorem isIntegral_iff_forall_affineOpens (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsIntegral X ↔
       Nonempty X ∧ ∀ U : X.affineOpens, (U : Set X).Nonempty → IsDomain Γ(X, U) := by
   refine ⟨fun _ ↦ ⟨inferInstance, fun U hU ↦ ?_⟩, fun ⟨_, hdom⟩ ↦ ?_⟩
   · have : Nonempty (U : X.Opens) := ⟨⟨hU.some, hU.some_mem⟩⟩
     infer_instance
   have hint (U : X.affineOpens) (hU : (U : Set X).Nonempty) :
-      IsIntegral (U : X.Opens).toScheme :=
+      AlgebraicGeometry.IsIntegral (U : X.Opens).toScheme :=
     have := hdom U hU
     isIntegral_of_isAffineOpen_of_isDomain U hU
   let V (i : {U : X.affineOpens // (U : Set X).Nonempty}) : X.Opens := i.val
@@ -63,26 +65,27 @@ theorem isIntegral_iff_forall_affineOpens (X : Scheme.{u}) :
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       (X.isBasis_affineOpens).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact Opens.mem_iSup.mpr ⟨⟨⟨U, hU⟩, ⟨x, hxU⟩⟩, hxU⟩
-  have : ∀ i, IsReduced ((X.openCoverOfIsOpenCover V hV).X i) := fun i ↦
+  have : ∀ i, AlgebraicGeometry.IsReduced ((X.openCoverOfIsOpenCover V hV).X i) := fun i ↦
     have := hint i.val i.property
-    inferInstanceAs (IsReduced (V i).toScheme)
-  have : IsReduced X := IsReduced.of_openCover (X := X) (X.openCoverOfIsOpenCover V hV)
+    inferInstanceAs (AlgebraicGeometry.IsReduced (V i).toScheme)
+  have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.IsReduced.of_openCover (X := X) (X.openCoverOfIsOpenCover V hV)
   have : IrreducibleSpace X := Scheme.irreducibleSpace_of_forall_isAffineOpen X
     fun U hUa hne ↦
       have := hint ⟨U, hUa⟩ ⟨hne.some.val, hne.some.property⟩
       inferInstanceAs (IrreducibleSpace U.toScheme)
-  exact isIntegral_of_irreducibleSpace_of_isReduced X
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
 
 /-- **Stacks Project, Tag 01ON.** A scheme is integral in the sense of Stacks 01OK, that is,
 nonempty with a domain of sections on every nonempty affine open, if and only if it is reduced
 and irreducible. -/
 @[stacks 01ON]
-theorem nonempty_and_forall_isDomain_iff_isReduced_and_irreducibleSpace (X : Scheme.{u}) :
+theorem nonempty_and_forall_isDomain_iff_isReduced_and_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u}) :
     (Nonempty X ∧ ∀ U : X.affineOpens, (U : Set X).Nonempty → IsDomain Γ(X, U)) ↔
-      IsReduced X ∧ IrreducibleSpace X :=
+      AlgebraicGeometry.IsReduced X ∧ IrreducibleSpace X :=
   (isIntegral_iff_forall_affineOpens X).symm.trans
-    ((isIntegral_iff_irreducibleSpace_and_isReduced X).trans and_comm)
+    ((AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced X).trans and_comm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

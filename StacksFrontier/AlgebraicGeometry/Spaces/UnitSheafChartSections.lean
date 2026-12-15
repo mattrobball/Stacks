@@ -26,13 +26,15 @@ single étale chart, in the shape the counterexample to Stacks 082Q as written c
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 
@@ -77,3 +79,4 @@ theorem one_eq_zero_of_isZero_unit {X : AlgebraicSpaces B S hS} (U : SmallEtale 
   exact h
 
 end AlgebraicGeometry.Space
+end Stacks

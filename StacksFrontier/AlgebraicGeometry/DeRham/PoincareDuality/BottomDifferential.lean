@@ -55,10 +55,11 @@ structural map, which is what `AlgebraicGeometry.inverseImageStructureMap` is de
 * [Stacks Project, Tag 090W](https://stacks.math.columbia.edu/tag/090W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace RingedSpaceModuleAdjunction
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -99,32 +100,32 @@ theorem SheafOfModules.derivation_eq_zero_of_formallyUnramified {baseRing : Type
 /-- **The degree-zero de Rham differential of a smooth proper scheme over a field vanishes on
 global sections.** -/
 @[stacks 0FW5]
-theorem deRhamComplex_d_zero_app_top_eq_zero (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f]
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+theorem deRhamComplex_d_zero_app_top_eq_zero (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
+    (B : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
       (SheafOfModules.moduleOfDifferentials.{u, u, u} (inverseImageStructureMap f)))
     (D : SheafOfModules.DeRhamDifferential B) :
     ((SheafOfModules.deRhamComplex B D).d 0 1).val.app (op ⊤) = 0 := by
-  let A := (TopCat.Sheaf.pullback CommRingCat f.base).obj (Spec (.of k)).sheaf
+  let A := (TopCat.Sheaf.pullback CommRingCat f.base).obj (AlgebraicGeometry.Spec (.of k)).sheaf
   let φ := inverseImageStructureMap f
   let U := op (⊤ : Opens X.carrier)
-  let : Algebra k (X.sheaf.obj.obj U) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k (X.sheaf.obj.obj U) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let baseAdjunction := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f.base
-  let baseUnit := baseAdjunction.unit.app (Spec (.of k)).sheaf
-  let structureMap : (Spec (.of k)).sheaf ⟶
+  let baseUnit := baseAdjunction.unit.app (AlgebraicGeometry.Spec (.of k)).sheaf
+  let structureMap : (AlgebraicGeometry.Spec (.of k)).sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat f.base).obj X.sheaf := ⟨f.c⟩
   let α : k →+* A.obj.obj U :=
-    ((baseUnit.hom.app (op (⊤ : Opens (Spec (.of k))))).hom).comp
-      (Scheme.ΓSpecIso (.of k)).inv.hom
+    ((baseUnit.hom.app (op (⊤ : Opens (AlgebraicGeometry.Spec (.of k))))).hom).comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom
   have hcompatible (r : k) : (φ.hom.app U).hom (α r) = algebraMap k (X.sheaf.obj.obj U) r := by
     have htriangle : baseUnit ≫ (TopCat.Sheaf.pushforward CommRingCat f.base).map φ =
         structureMap := by
-      change baseAdjunction.homEquiv (Spec (.of k)).sheaf X.sheaf φ = structureMap
-      exact (baseAdjunction.homEquiv (Spec (.of k)).sheaf X.sheaf).apply_symm_apply structureMap
+      change baseAdjunction.homEquiv (AlgebraicGeometry.Spec (.of k)).sheaf X.sheaf φ = structureMap
+      exact (baseAdjunction.homEquiv (AlgebraicGeometry.Spec (.of k)).sheaf X.sheaf).apply_symm_apply structureMap
     exact congrArg (fun morphism =>
-      (morphism.hom.app (op (⊤ : Opens (Spec (.of k))))).hom
-        ((Scheme.ΓSpecIso (.of k)).inv.hom r)) htriangle
+      (morphism.hom.app (op (⊤ : Opens (AlgebraicGeometry.Spec (.of k))))).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom r)) htriangle
   let : Algebra k (A.obj.obj U) := α.toAlgebra
   let universal := (SheafOfModules.universalDerivation φ).app U
   have huniversal : ∀ z : X.sheaf.obj.obj U, universal.d z = 0 := by
@@ -141,3 +142,4 @@ theorem deRhamComplex_d_zero_app_top_eq_zero (k : Type u) [Field k] {X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

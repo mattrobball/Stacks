@@ -155,7 +155,7 @@ open AlgebraicGeometry.RingedToposHom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -174,7 +174,7 @@ Its resolving half is Stacks 06YS,
 statement about the target alone, and its exactness half is the exactness clause of
 Stacks 06YY, `pullbackInvertsQuasiIso_isKFlat`, which holds along every morphism of ringed
 topoi.  So the bundle exists for every `f`, with no hypothesis. -/
-def kFlatLeftDerivedPullback (f : RingedToposHom X Y) : LeftDerivedPullback f :=
+def kFlatLeftDerivedPullback (f : AlgebraicGeometry.RingedToposHom X Y) : LeftDerivedPullback f :=
   LeftDerivedPullback.ofResolving f (IsKFlat (Y := Y))
     (fun M ↦ hasResolutions_isKFlat (Y := Y) M)
     (fun s hs hK hM ↦ pullbackInvertsQuasiIso_isKFlat f s hs hK hM)
@@ -194,7 +194,7 @@ whose sake the attribute is withheld there is discharged, so there is none left.
 a morphism of the underlying topoi together with the structure map, with no continuous functor
 between the underlying sites -- and with no hypothesis beyond those making the two categories of
 modules exist"]
-def derivedAdjunction (f : RingedToposHom X Y) :
+def derivedAdjunction (f : AlgebraicGeometry.RingedToposHom X Y) :
     derivedPullback f ⊣ derivedPushforward (X := X) (Y := Y) f :=
   derivedPullbackPushforwardAdjunction f (kFlatLeftDerivedPullback f)
 
@@ -224,7 +224,7 @@ a morphism of the underlying topoi together with the structure map, with no cont
 between the underlying sites -- and with no hypothesis beyond those making the two categories of
 modules exist; stated at an object of the unbounded homotopy category, which a complex gives
 through `HomotopyCategory.quotient`"]
-theorem derivedAdjunction_counit_fac (f : RingedToposHom X Y)
+theorem derivedAdjunction_counit_fac (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : HomotopyCategory (SheafOfModules.{w} (SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)) :
     (derivedPullback f).map

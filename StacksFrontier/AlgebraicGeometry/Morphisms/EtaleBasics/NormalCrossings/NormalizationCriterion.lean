@@ -117,115 +117,115 @@ namespace AlgebraicGeometry
 variable {Y S : Scheme.{u}}
 
 /-- The `n`-fold fibre power of `f : Y ⟶ S` over `S`, together with its structure morphism. -/
-@[reducible] public noncomputable def fibrePowerOver (f : Y ⟶ S) : ℕ → Over S
+@[reducible] public noncomputable def _root_.Stacks.AlgebraicGeometry.fibrePowerOver (f : Y ⟶ S) : ℕ → Over S
   | 0 => Over.mk (𝟙 S)
-  | n + 1 => Over.mk (pullback.fst (fibrePowerOver f n).hom f ≫ (fibrePowerOver f n).hom)
+  | n + 1 => Over.mk (pullback.fst (Stacks.AlgebraicGeometry.fibrePowerOver f n).hom f ≫ (Stacks.AlgebraicGeometry.fibrePowerOver f n).hom)
 
 /-- The `n`-fold fibre power `Y ×_S ⋯ ×_S Y` of `f : Y ⟶ S`, with `n` factors. -/
-public noncomputable abbrev fibrePower (f : Y ⟶ S) (n : ℕ) : Scheme.{u} :=
-  (fibrePowerOver f n).left
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.fibrePower (f : Y ⟶ S) (n : ℕ) : Scheme.{u} :=
+  (Stacks.AlgebraicGeometry.fibrePowerOver f n).left
 
 /-- The structure morphism of the `n`-fold fibre power of `f : Y ⟶ S`. -/
-public noncomputable abbrev fibrePowerProj (f : Y ⟶ S) (n : ℕ) : fibrePower f n ⟶ S :=
-  (fibrePowerOver f n).hom
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.fibrePowerProj (f : Y ⟶ S) (n : ℕ) : Stacks.AlgebraicGeometry.fibrePower f n ⟶ S :=
+  (Stacks.AlgebraicGeometry.fibrePowerOver f n).hom
 
 /-- One more factor in a fibre power is one more pullback along `f`. -/
-public theorem fibrePower_succ (f : Y ⟶ S) (n : ℕ) :
-    fibrePower f (n + 1) = pullback (fibrePowerProj f n) f := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePower_succ (f : Y ⟶ S) (n : ℕ) :
+    Stacks.AlgebraicGeometry.fibrePower f (n + 1) = pullback (Stacks.AlgebraicGeometry.fibrePowerProj f n) f := rfl
 
 /-- The structure morphism of a fibre power, after one more factor. -/
-public theorem fibrePowerProj_succ (f : Y ⟶ S) (n : ℕ) :
-    fibrePowerProj f (n + 1) =
-      pullback.fst (fibrePowerProj f n) f ≫ fibrePowerProj f n := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerProj_succ (f : Y ⟶ S) (n : ℕ) :
+    Stacks.AlgebraicGeometry.fibrePowerProj f (n + 1) =
+      pullback.fst (Stacks.AlgebraicGeometry.fibrePowerProj f n) f ≫ Stacks.AlgebraicGeometry.fibrePowerProj f n := rfl
 
 /-- The `i`-th coordinate of the `n`-fold fibre power of `f : Y ⟶ S`. -/
-public noncomputable def fibrePowerLeg (f : Y ⟶ S) :
-    (n : ℕ) → Fin n → (fibrePower f n ⟶ Y)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.fibrePowerLeg (f : Y ⟶ S) :
+    (n : ℕ) → Fin n → (Stacks.AlgebraicGeometry.fibrePower f n ⟶ Y)
   | 0 => fun i => i.elim0
-  | n + 1 => Fin.lastCases (pullback.snd (fibrePowerProj f n) f)
-      (fun i => pullback.fst (fibrePowerProj f n) f ≫ fibrePowerLeg f n i)
+  | n + 1 => Fin.lastCases (pullback.snd (Stacks.AlgebraicGeometry.fibrePowerProj f n) f)
+      (fun i => pullback.fst (Stacks.AlgebraicGeometry.fibrePowerProj f n) f ≫ Stacks.AlgebraicGeometry.fibrePowerLeg f n i)
 
 /-- The last coordinate of a fibre power is the second projection of the last pullback. -/
-public theorem fibrePowerLeg_last (f : Y ⟶ S) (n : ℕ) :
-    fibrePowerLeg f (n + 1) (Fin.last n) = pullback.snd (fibrePowerProj f n) f := by
-  simp only [fibrePowerLeg, Fin.lastCases_last]
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerLeg_last (f : Y ⟶ S) (n : ℕ) :
+    Stacks.AlgebraicGeometry.fibrePowerLeg f (n + 1) (Fin.last n) = pullback.snd (Stacks.AlgebraicGeometry.fibrePowerProj f n) f := by
+  simp only [Stacks.AlgebraicGeometry.fibrePowerLeg, Fin.lastCases_last]
 
 /-- The earlier coordinates of a fibre power factor through the first projection. -/
-public theorem fibrePowerLeg_castSucc (f : Y ⟶ S) (n : ℕ) (i : Fin n) :
-    fibrePowerLeg f (n + 1) i.castSucc =
-      pullback.fst (fibrePowerProj f n) f ≫ fibrePowerLeg f n i := by
-  simp only [fibrePowerLeg, Fin.lastCases_castSucc]
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerLeg_castSucc (f : Y ⟶ S) (n : ℕ) (i : Fin n) :
+    Stacks.AlgebraicGeometry.fibrePowerLeg f (n + 1) i.castSucc =
+      pullback.fst (Stacks.AlgebraicGeometry.fibrePowerProj f n) f ≫ Stacks.AlgebraicGeometry.fibrePowerLeg f n i := by
+  simp only [Stacks.AlgebraicGeometry.fibrePowerLeg, Fin.lastCases_castSucc]
 
 /-- Every coordinate of a fibre power lies over the structure morphism. -/
-public theorem fibrePowerLeg_comp (f : Y ⟶ S) :
-    ∀ (n : ℕ) (i : Fin n), fibrePowerLeg f n i ≫ f = fibrePowerProj f n
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerLeg_comp (f : Y ⟶ S) :
+    ∀ (n : ℕ) (i : Fin n), Stacks.AlgebraicGeometry.fibrePowerLeg f n i ≫ f = Stacks.AlgebraicGeometry.fibrePowerProj f n
   | 0, i => i.elim0
   | n + 1, i => by
       induction i using Fin.lastCases with
       | last =>
-          rw [fibrePowerLeg_last, fibrePowerProj_succ]
+          rw [Stacks.AlgebraicGeometry.fibrePowerLeg_last, Stacks.AlgebraicGeometry.fibrePowerProj_succ]
           exact pullback.condition.symm
       | cast i =>
-          rw [fibrePowerProj_succ, fibrePowerLeg_castSucc, Category.assoc,
-            fibrePowerLeg_comp f n i]
+          rw [Stacks.AlgebraicGeometry.fibrePowerProj_succ, Stacks.AlgebraicGeometry.fibrePowerLeg_castSucc, Category.assoc,
+            Stacks.AlgebraicGeometry.fibrePowerLeg_comp f n i]
 
 /-- The morphism to the fibre square of `f` reading off the `i`-th and `j`-th coordinates of the
 `n`-fold fibre power. -/
-public noncomputable def fibrePowerPair (f : Y ⟶ S) (n : ℕ) (i j : Fin n) :
-    fibrePower f n ⟶ pullback f f :=
-  pullback.lift (fibrePowerLeg f n i) (fibrePowerLeg f n j)
-    (by rw [fibrePowerLeg_comp, fibrePowerLeg_comp])
+public noncomputable def _root_.Stacks.AlgebraicGeometry.fibrePowerPair (f : Y ⟶ S) (n : ℕ) (i j : Fin n) :
+    Stacks.AlgebraicGeometry.fibrePower f n ⟶ pullback f f :=
+  pullback.lift (Stacks.AlgebraicGeometry.fibrePowerLeg f n i) (Stacks.AlgebraicGeometry.fibrePowerLeg f n j)
+    (by rw [Stacks.AlgebraicGeometry.fibrePowerLeg_comp, Stacks.AlgebraicGeometry.fibrePowerLeg_comp])
 
 /-- The complement of the fat diagonal in the `n`-fold fibre power of `f`: the points no two of
 whose coordinates agree, in the scheme-theoretic sense that no pair of them lands in the range
 of the diagonal of `f`. -/
-public def fibrePowerDistinctLocus (f : Y ⟶ S) (n : ℕ) : Set (fibrePower f n) :=
+public def _root_.Stacks.AlgebraicGeometry.fibrePowerDistinctLocus (f : Y ⟶ S) (n : ℕ) : Set (Stacks.AlgebraicGeometry.fibrePower f n) :=
   {z | ∀ i j : Fin n, i ≠ j →
-    (fibrePowerPair f n i j).base z ∉ Set.range (pullback.diagonal f).base}
+    (Stacks.AlgebraicGeometry.fibrePowerPair f n i j).base z ∉ Set.range (pullback.diagonal f).base}
 
 /-- The complement of the fat diagonal, as the intersection over ordered pairs of distinct
 indices of the preimages of the complement of the range of the diagonal. -/
-public theorem fibrePowerDistinctLocus_eq_iInter (f : Y ⟶ S) (n : ℕ) :
-    fibrePowerDistinctLocus f n =
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerDistinctLocus_eq_iInter (f : Y ⟶ S) (n : ℕ) :
+    Stacks.AlgebraicGeometry.fibrePowerDistinctLocus f n =
       ⋂ p : {p : Fin n × Fin n // p.1 ≠ p.2},
-        (fibrePowerPair f n p.val.1 p.val.2).base ⁻¹'
+        (Stacks.AlgebraicGeometry.fibrePowerPair f n p.val.1 p.val.2).base ⁻¹'
           (Set.range (pullback.diagonal f).base)ᶜ := by
   ext z
-  simp only [fibrePowerDistinctLocus, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage,
+  simp only [Stacks.AlgebraicGeometry.fibrePowerDistinctLocus, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage,
     Set.mem_compl_iff, Subtype.forall, Prod.forall, ne_eq]
 
 /-- Every fibre power of an unramified morphism is unramified over the target, being an iterated
 base change of it. -/
-public theorem unramified_fibrePowerProj (f : Y ⟶ S) [Unramified f] (n : ℕ) :
-    Unramified (fibrePowerProj f n) := by
+public theorem _root_.Stacks.AlgebraicGeometry.unramified_fibrePowerProj (f : Y ⟶ S) [Stacks.AlgebraicGeometry.Unramified f] (n : ℕ) :
+    Stacks.AlgebraicGeometry.Unramified (Stacks.AlgebraicGeometry.fibrePowerProj f n) := by
   induction n with
-  | zero => exact (inferInstance : Unramified (𝟙 S))
+  | zero => exact (inferInstance : Stacks.AlgebraicGeometry.Unramified (𝟙 S))
   | succ n ih =>
-      rw [fibrePowerProj_succ]
-      exact MorphismProperty.comp_mem (@Unramified.{u}) _ _
-        (unramified_isStableUnderBaseChange.of_isPullback
-          (IsPullback.of_hasPullback (fibrePowerProj f n) f).flip inferInstance) ih
+      rw [Stacks.AlgebraicGeometry.fibrePowerProj_succ]
+      exact MorphismProperty.comp_mem (@Stacks.AlgebraicGeometry.Unramified.{u}) _ _
+        (Stacks.AlgebraicGeometry.unramified_isStableUnderBaseChange.of_isPullback
+          (IsPullback.of_hasPullback (Stacks.AlgebraicGeometry.fibrePowerProj f n) f).flip inferInstance) ih
 
 /-- For a separated morphism the fat diagonal is closed, so its complement is open. -/
-public theorem isOpen_fibrePowerDistinctLocus (f : Y ⟶ S) [IsSeparated f] (n : ℕ) :
-    IsOpen (fibrePowerDistinctLocus f n) := by
-  rw [fibrePowerDistinctLocus_eq_iInter]
+public theorem _root_.Stacks.AlgebraicGeometry.isOpen_fibrePowerDistinctLocus (f : Y ⟶ S) [IsSeparated f] (n : ℕ) :
+    IsOpen (Stacks.AlgebraicGeometry.fibrePowerDistinctLocus f n) := by
+  rw [Stacks.AlgebraicGeometry.fibrePowerDistinctLocus_eq_iInter]
   exact isOpen_iInter_of_finite fun p => IsOpen.preimage
-    (fibrePowerPair f n p.val.1 p.val.2).continuous
+    (Stacks.AlgebraicGeometry.fibrePowerPair f n p.val.1 p.val.2).continuous
     (pullback.diagonal f).isClosedEmbedding.isClosed_range.isOpen_compl
 
 /-- For an unramified morphism the fat diagonal is open, so its complement is closed. -/
-public theorem isClosed_fibrePowerDistinctLocus (f : Y ⟶ S) [Unramified f] (n : ℕ) :
-    IsClosed (fibrePowerDistinctLocus f n) := by
-  rw [fibrePowerDistinctLocus_eq_iInter]
-  exact isClosed_iInter fun p => IsClosed.preimage (fibrePowerPair f n p.val.1 p.val.2).continuous
+public theorem _root_.Stacks.AlgebraicGeometry.isClosed_fibrePowerDistinctLocus (f : Y ⟶ S) [Stacks.AlgebraicGeometry.Unramified f] (n : ℕ) :
+    IsClosed (Stacks.AlgebraicGeometry.fibrePowerDistinctLocus f n) := by
+  rw [Stacks.AlgebraicGeometry.fibrePowerDistinctLocus_eq_iInter]
+  exact isClosed_iInter fun p => IsClosed.preimage (Stacks.AlgebraicGeometry.fibrePowerPair f n p.val.1 p.val.2).continuous
     (pullback.diagonal f).isOpenEmbedding.isOpen_range.isClosed_compl
 
 /-- The complement of the fat diagonal in a fibre power of an unramified separated morphism is
 open and closed. -/
-public theorem isClopen_fibrePowerDistinctLocus (f : Y ⟶ S) [Unramified f] [IsSeparated f]
-    (n : ℕ) : IsClopen (fibrePowerDistinctLocus f n) :=
-  ⟨isClosed_fibrePowerDistinctLocus f n, isOpen_fibrePowerDistinctLocus f n⟩
+public theorem _root_.Stacks.AlgebraicGeometry.isClopen_fibrePowerDistinctLocus (f : Y ⟶ S) [Stacks.AlgebraicGeometry.Unramified f] [IsSeparated f]
+    (n : ℕ) : IsClopen (Stacks.AlgebraicGeometry.fibrePowerDistinctLocus f n) :=
+  ⟨Stacks.AlgebraicGeometry.isClosed_fibrePowerDistinctLocus f n, Stacks.AlgebraicGeometry.isOpen_fibrePowerDistinctLocus f n⟩
 
 end AlgebraicGeometry
 
@@ -304,7 +304,7 @@ complete intersection morphism whose conormal sheaf is locally free of rank `n`.
 @[stacks 0CBR "condition (2). Its equivalence with condition (1),
 `Stacks.Divisors.IsNormalCrossingsDivisor`, is not asserted."]
 public def IsNormalizationCrossingsDivisor : Prop :=
-  IsReduced D.subscheme ∧
+  AlgebraicGeometry.IsReduced D.subscheme ∧
     ∃ hν : Unramified (divisorNormalization D), ∀ n : ℕ, 1 ≤ n →
       AlgebraicGeometry.IsRegular (normalizationDistinct D n) ∧
         IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D n) ∧
@@ -321,7 +321,7 @@ the divisor. -/
 @[stacks 0CBR "the implication (1) to (2), restricted to its reducedness clause. The remaining
 clauses of (2) under hypothesis (1), and the converse implication, are not asserted."]
 public theorem isReduced_of_isNormalCrossingsDivisor (h : IsNormalCrossingsDivisor D) :
-    IsReduced D.subscheme := by
+    AlgebraicGeometry.IsReduced D.subscheme := by
   have hst : ∀ y : D.subscheme, _root_.IsReduced (D.subscheme.presheaf.stalk y) := by
     intro y
     obtain ⟨U, f, hU, hf, ⟨q, hq⟩, hsnc⟩ := h.2 y
@@ -370,23 +370,23 @@ is isomorphic over the ambient scheme to that component of the subscheme cut out
 taken with its reduced induced closed subscheme structure. -/
 public theorem exists_iso_reducedComponent_componentIdealSubscheme
     (C : irreducibleComponents D.subscheme) :
-    ∃ e : D.subscheme.reducedComponent C ≅ (componentIdeal D C).subscheme,
+    ∃ e : (AlgebraicGeometry.Scheme.reducedComponent D.subscheme C) ≅ (componentIdeal D C).subscheme,
       e.hom ≫ (componentIdeal D C).subschemeι =
-        D.subscheme.reducedComponentι C ≫ D.subschemeι := by
-  have hredI : IsReduced (componentIdeal D C).subscheme :=
+        (AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) ≫ D.subschemeι := by
+  have hredI : AlgebraicGeometry.IsReduced (componentIdeal D C).subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have hI := range_subschemeι_componentIdeal D C
-  have hJ : Set.range (D.subscheme.reducedComponentι C ≫ D.subschemeι) =
+  have hJ : Set.range ((AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) ≫ D.subschemeι) =
       D.subschemeι '' (C : Set D.subscheme) := by
-    rw [← D.subscheme.range_reducedComponentι C, ← Set.range_comp]
+    rw [← (AlgebraicGeometry.Scheme.range_reducedComponentι D.subscheme C), ← Set.range_comp]
     rfl
   have hKsupp : ((Scheme.IdealSheafData.vanishingIdeal
-      (D.subscheme.componentCloseds C)).support : Set D.subscheme) =
+      ((AlgebraicGeometry.Scheme.componentCloseds D.subscheme C))).support : Set D.subscheme) =
       (C : Set D.subscheme) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]
-    exact D.subscheme.range_reducedComponentι C
+    exact (AlgebraicGeometry.Scheme.range_reducedComponentι D.subscheme C)
   obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
-    (componentIdeal D C) (D.subscheme.reducedComponentι C ≫ D.subschemeι)).2 (by
+    (componentIdeal D C) ((AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) ≫ D.subschemeι)).2 (by
       rw [hJ, ← hI, Scheme.IdealSheafData.range_subschemeι])
   obtain ⟨p, hp⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
     D (componentIdeal D C).subschemeι).2 (by
@@ -400,11 +400,11 @@ public theorem exists_iso_reducedComponent_componentIdealSubscheme
     obtain ⟨w, hw, hwe⟩ := ht
     exact (D.subschemeι.isClosedEmbedding.injective hwe) ▸ hw
   obtain ⟨q, hq⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
-    (Scheme.IdealSheafData.vanishingIdeal (D.subscheme.componentCloseds C)) p).2 (by
+    (Scheme.IdealSheafData.vanishingIdeal ((AlgebraicGeometry.Scheme.componentCloseds D.subscheme C))) p).2 (by
       rwa [hKsupp])
-  have hq' : q ≫ D.subscheme.reducedComponentι C = p := hq
+  have hq' : q ≫ (AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) = p := hq
   refine ⟨⟨g, q, ?_, ?_⟩, hg⟩
-  · rw [← cancel_mono (D.subscheme.reducedComponentι C ≫ D.subschemeι), Category.assoc,
+  · rw [← cancel_mono ((AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) ≫ D.subschemeι), Category.assoc,
       ← Category.assoc q, hq', hp, hg, Category.id_comp]
   · rw [← cancel_mono (componentIdeal D C).subschemeι, Category.assoc, hg,
       ← Category.assoc q, hq', hp, Category.id_comp]
@@ -419,7 +419,7 @@ component of a strict normal crossings divisor, with its reduced induced closed 
 structure, is normal. Neither implication of the equivalence is asserted."]
 public theorem isNormal_reducedComponent_of_isStrictNormalCrossingsDivisor
     (h : IsStrictNormalCrossingsDivisor D) (C : irreducibleComponents D.subscheme) :
-    IsNormal (D.subscheme.reducedComponent C) := by
+    IsNormal ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C)) := by
   obtain ⟨e, -⟩ := exists_iso_reducedComponent_componentIdealSubscheme D C
   have hreg : AlgebraicGeometry.IsRegular (componentIdeal D C).subscheme := by
     simpa [componentIntersection] using
@@ -441,19 +441,19 @@ public theorem unramified_divisorNormalization_of_isStrictNormalCrossingsDivisor
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
   have : IsZariskiLocalAtSource (@Unramified.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Unramified.{u})
-  obtain ⟨e, he⟩ := D.subscheme.exists_iso_normalizationScheme_sigma_reducedComponent
-    (finite_irreducibleComponents_of_isCompact D.subscheme)
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_iso_normalizationScheme_sigma_reducedComponent D.subscheme
+    (finite_irreducibleComponents_of_isCompact D.subscheme))
   have hleg : ∀ C : irreducibleComponents D.subscheme,
-      Unramified ((D.subscheme.reducedComponent C).normalization
-        (D.subscheme.finite_irreducibleComponents_reducedComponent C) ≫
-          D.subscheme.reducedComponentι C) := by
+      Unramified ((AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C))) ≫
+          (AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C)) := by
     intro C
-    have : IsNormal (D.subscheme.reducedComponent C) :=
+    have : IsNormal ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C)) :=
       isNormal_reducedComponent_of_isStrictNormalCrossingsDivisor D h C
-    have : IsIso ((D.subscheme.reducedComponent C).normalization
-        (D.subscheme.finite_irreducibleComponents_reducedComponent C)) :=
-      ((D.subscheme.reducedComponent C).isIso_normalization_iff_isNormal
-        (D.subscheme.finite_irreducibleComponents_reducedComponent C)).2 inferInstance
+    have : IsIso ((AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C)))) :=
+      ((AlgebraicGeometry.Scheme.isIso_normalization_iff_isNormal ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C)))).2 inferInstance
     exact MorphismProperty.comp_mem (@Unramified.{u}) _ _ inferInstance inferInstance
   change Unramified (Scheme.normalization D.subscheme
     (finite_irreducibleComponents_of_isCompact D.subscheme))

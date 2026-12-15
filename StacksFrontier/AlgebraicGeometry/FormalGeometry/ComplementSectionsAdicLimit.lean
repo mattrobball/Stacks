@@ -77,7 +77,7 @@ the middle. The four inputs are:
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
 open TopologicalSpace
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -419,9 +419,9 @@ public theorem exact_lim_adicComplementRestriction_boundary [Module.Finite A M]
       (adicComplementBoundaryNat A I J hJ D M)
       (adicLocalCohomologyZeroNat_comp_restriction A I J hJ D M)
       (adicComplementRestriction_comp_boundary A I J hJ D M)
-      (ShortComplex.exact_of_exact_evaluation _
+      (CategoryTheory.ShortComplex.exact_of_exact_evaluation _
         (exact_evaluation_adicLocalCohomologyZeroNat A I J hJ D M))
-      (ShortComplex.exact_of_exact_evaluation _
+      (CategoryTheory.ShortComplex.exact_of_exact_evaluation _
         (exact_evaluation_adicComplementRestrictionNat A I J hJ D M))
       (isMittagLeffler_forget_adicQuotientLocalCohomologySystem A I J M hV 0))
 

@@ -89,12 +89,14 @@ between them and is applied rather than restated.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.FiniteLocallyFree.ModuleTFAE
   (localGeneratorsDataOfTrivializations localGeneratorsDataOfTrivializations_isLocallyFreeData)
@@ -291,7 +293,7 @@ private theorem finite_trivialization_index {X : Scheme.{u}} (F : X.Modules) [F.
   let : Module A M :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let : IsLocalRing A := X.isLocalRing x
   exact Module.Finite.finite_basis
     (((Finsupp.basisSingleOne (ι := t.ι) (R := A)).map a.symm : Module.Basis t.ι A M))
@@ -567,7 +569,7 @@ theorem free_stalk_of_isFlat {X : Scheme.{u}} (F : X.Modules) (hfp : F.IsFiniteP
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
   let := isFiniteType_of_isFinitePresentation F hfp
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let : Module.Flat A M :=
     (AlgebraicGeometry.SheafOfModules.isFlat_iff_stalk_flat X.sheaf F).mp hflat x
   let : IsLocalRing A := X.isLocalRing x
@@ -602,7 +604,7 @@ theorem pointwise_isLocallyFree_of_free_stalks {X : Scheme.{u}} (F : X.Modules)
   let : Module B M :=
     PresheafOfModules.instModuleCarrierStalkRingCatCarrierAbPresheafOpensCarrier F.val x
   let := isFiniteType_of_isFinitePresentation F hfp
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let eBA : B ≃+* A := SemilinearStalk.commStalkRingEquiv X.sheaf.obj x
   let eAB := eBA.symm
   let : RingHomInvPair (↑eAB : A →+* B) (↑eBA : B →+* A) := RingHomInvPair.of_ringEquiv eAB
@@ -723,3 +725,4 @@ theorem flat_finitePresentation_locallyFree_tfae {X : Scheme.{u}} (F : X.Modules
 end Implications
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

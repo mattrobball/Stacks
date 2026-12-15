@@ -88,9 +88,10 @@ statement of [stacks 068I] it is meant to be matched against is formalized elsew
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -266,3 +267,4 @@ theorem eq_derivedTensorBaseChange_of_unit
 end Dualizing
 
 end
+end Stacks

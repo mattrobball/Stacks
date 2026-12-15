@@ -32,9 +32,10 @@ ring, under restriction of scalars and under isomorphism.
 * [Stacks Project, Tag 09KW](https://stacks.math.columbia.edu/tag/09KW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -103,3 +104,4 @@ theorem quasiIsoZero_restrictBase_iff (S : Type u) [CommRing S] [Algebra S R]
 end DifferentialGradedModule
 
 end
+end Stacks

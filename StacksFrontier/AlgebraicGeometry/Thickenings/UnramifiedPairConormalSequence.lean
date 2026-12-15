@@ -79,7 +79,7 @@ sheaf of an immersion is the conormal sheaf of its closed-immersion factorizatio
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Thickenings Stacks.Immersion
 
 universe u
@@ -94,16 +94,16 @@ variable {Z X Y : Scheme.{u}}
 For a composable pair `f : A ⟶ B`, `g : B ⟶ C` with `g` formally unramified, the canonical map
 `Ω_{A/C} ⟶ Ω_{A/B}` of [Stacks, Tag 01UX] is an isomorphism. -/
 theorem isIso_toRelativeDifferentials_of_formallyUnramified {A B C : Scheme.{u}} (f : A ⟶ B)
-    (g : B ⟶ C) [FormallyUnramified g] : IsIso (Scheme.Hom.toRelativeDifferentials f g) := by
-  obtain ⟨hzero, hexact⟩ := Scheme.Hom.toRelativeDifferentials_exact f g
-  have hΩ : IsZero (Scheme.Hom.relativeDifferentials g) :=
-    (Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials g).mp inferInstance
-  have hp : IsZero ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g)) :=
+    (g : B ⟶ C) [FormallyUnramified g] : IsIso (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g) := by
+  obtain ⟨hzero, hexact⟩ := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_exact f g
+  have hΩ : IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
+    (AlgebraicGeometry.Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials g).mp inferInstance
+  have hp : IsZero ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)) :=
     Functor.map_isZero (Scheme.Modules.pullback f) hΩ
-  have hmono : Mono (Scheme.Hom.toRelativeDifferentials f g) :=
+  have hmono : Mono (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g) :=
     (ShortComplex.exact_iff_mono _ (hp.eq_of_src _ _)).mp hexact
-  have hepi : Epi (Scheme.Hom.toRelativeDifferentials f g) :=
-    Scheme.Hom.toRelativeDifferentials_epi f g
+  have hepi : Epi (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g) :=
+    AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_epi f g
   exact isIso_of_mono_of_epi _
 
 /-! ### The triangle, read on universal first-order thickenings -/
@@ -200,13 +200,13 @@ theorem universalConormalTransitivityMap_unique (h : i ≫ p = j)
 universal first-order thickening of `Z` over `X`, taken over `Y`, agree with those taken over
 the ambient scheme of the universal first-order thickening of `Z` over `Y`. -/
 def ambientDifferentialsIso (h : i ≫ p = j) :
-    Scheme.Hom.relativeDifferentials ((universalFirstOrderThickening i).toBase ≫ p) ≅
-      Scheme.Hom.relativeDifferentials (thickeningComparison i j p h) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((universalFirstOrderThickening i).toBase ≫ p) ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials (thickeningComparison i j p h) :=
   haveI := isIso_toRelativeDifferentials_of_formallyUnramified (thickeningComparison i j p h)
     (universalFirstOrderThickening j).toBase
   eqToIso (congrArg (fun t : (universalFirstOrderThickening i).ambient ⟶ Y =>
-      Scheme.Hom.relativeDifferentials t) (thickeningComparison_comp_toBase i j p h).symm) ≪≫
-    asIso (Scheme.Hom.toRelativeDifferentials (thickeningComparison i j p h)
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials t) (thickeningComparison_comp_toBase i j p h).symm) ≪≫
+    asIso (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials (thickeningComparison i j p h)
       (universalFirstOrderThickening j).toBase)
 
 /-- **`i^*Ω_{X/Y} ≅ (i')^*Ω_{Z'/Z''}`.** The third term of the sequence of [Stacks, Tag 067V]
@@ -214,18 +214,18 @@ is canonically the third term of the sequence of [Stacks, Tag 067L] for the two 
 immersions `i' : Z ⟶ Z'` and `j' : Z ⟶ Z''` of `Z` into the ambient schemes of the two
 universal first-order thickenings, over the canonical morphism `thickeningComparison`. -/
 def thirdTermIso (h : i ≫ p = j) :
-    (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) ≅
+    (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≅
       (Scheme.Modules.pullback (universalFirstOrderThickening i).inclusion).obj
-        (Scheme.Hom.relativeDifferentials (thickeningComparison i j p h)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (thickeningComparison i j p h)) :=
   haveI := Stacks.Thickenings.isIso_thickeningRelativeDifferentialsMap
     (universalFirstOrderThickening i).isUniversal p
   ((Scheme.Modules.pullbackCongr
           (universalFirstOrderThickening i).isUniversal.inclusion_toBase).app
-        (Scheme.Hom.relativeDifferentials p)).symm ≪≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).symm ≪≫
     ((Scheme.Modules.pullbackComp (universalFirstOrderThickening i).inclusion
           (universalFirstOrderThickening i).toBase).app
-        (Scheme.Hom.relativeDifferentials p)).symm ≪≫
-      asIso (Scheme.Hom.thickeningRelativeDifferentialsMap
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).symm ≪≫
+      asIso (AlgebraicGeometry.Scheme.Hom.thickeningRelativeDifferentialsMap
           (universalFirstOrderThickening i).inclusion
           (universalFirstOrderThickening i).toBase p) ≪≫
         (Scheme.Modules.pullback (universalFirstOrderThickening i).inclusion).mapIso

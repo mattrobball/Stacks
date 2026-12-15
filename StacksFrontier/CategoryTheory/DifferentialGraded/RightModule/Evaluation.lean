@@ -62,11 +62,12 @@ the evaluation in scope.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u v₁ u₁ v₂ u₂ v₃ u₃ r
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type r} [CommRing R]
 
@@ -172,3 +173,4 @@ theorem homDGFunctor_onK :
   DGFunctor.onK_comp _ _
 
 end DGCategory
+end Stacks

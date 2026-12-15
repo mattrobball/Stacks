@@ -96,17 +96,19 @@ development consumes `AlgebraicGeometry.Space.homEquivAffinePushforwardRightAdjo
 * [Stacks Project, Tag 0GUZ](https://stacks.math.columbia.edu/tag/0GUZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale decomposition whose isomorphic piece factors through a prescribed open piece of
 the source.**
@@ -134,7 +136,7 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough
     (a : A ⟶ X) (ha : IsOpenImmersion B S hS a) (haf : IsEtale B S hS (a ≫ f))
     (α : points B S hS A) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (W V : Subfunctor (pullback g f)),
+      (u : points B S hS U) (W V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u = pointsMap B S hS X f (pointsMap B S hS A a α) ∧
       IsOpenSubspace B S hS W ∧
@@ -142,7 +144,7 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough
       IsOpenSubspace B S hS V ∧
       IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
       IsIso (V.ι ≫ pullback.fst g f) ∧
       (∃ t : V.toFunctor ⟶ A, t ≫ a = V.ι ≫ pullback.snd g f) ∧
       ∃ v : points B S hS V.toFunctor,
@@ -161,8 +163,8 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough
     isClosedImmersion_of_isSeparated_of_section B S hS (pullback.fst (a ≫ f) f)
       (isSeparated_pullbackFst B S hS (a ≫ f) hsep)
       (pullback.lift (𝟙 A) a hcomm) hΓfst
-  have hP : IsAlgebraicSpace B S hS (pullback (a ≫ f) f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (a ≫ f) f hA hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (a ≫ f) f) :=
+    isAlgebraicSpace_pullback B S hS (a ≫ f) f hA hX hY
   have hVo : IsOpenSubspace B S hS (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)) :=
     isOpenSubspace_subfunctorRange B S hS hA hΓopen
   have hVc : IsClosedSubspace B S hS (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)) :=
@@ -181,7 +183,7 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough
     rw [← Category.assoc, ← Category.assoc, ← Category.assoc, Subfunctor.toRange_ι,
       hΓfst, hΓsnd, Category.id_comp]
   -- The point set of the copy, named so that rewriting the copy does not touch it.
-  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (pullback (a ≫ f) f)),
+  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (Limits.pullback (a ≫ f) f)),
       T = Set.range (pointsMap B S hS
         (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).toFunctor
         (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).ι) := ⟨_, rfl⟩
@@ -192,14 +194,14 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough
     hTdef ▸ isClosed_range_pointsMap_of_isClosedImmersion B S hS hP
       (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).ι hVc.2
   have hVeq : Subfunctor.range (pullback.lift (𝟙 A) a hcomm) =
-      openSubspaceOfPoints B S hS (pullback (a ≫ f) f) T := by
+      openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) T := by
     refine le_antisymm (le_of_range_pointsMap_ι_subset B S hS
       (isOpenSubspace_openSubspaceOfPoints B S hS hP T hTo) ?_)
       (le_of_range_pointsMap_ι_subset B S hS hVo ?_) <;>
     rw [range_pointsMap_ι_openSubspaceOfPoints, hTdef]
   rw [hVeq] at hVo hVc hiso hv hfac
-  exact ⟨A, hA, a ≫ f, α, openSubspaceOfPoints B S hS (pullback (a ≫ f) f) Tᶜ,
-    openSubspaceOfPoints B S hS (pullback (a ≫ f) f) T, haf,
+  exact ⟨A, hA, a ≫ f, α, openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) Tᶜ,
+    openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) T, haf,
     pointsMap_comp_apply B S hS a f α,
     isOpenSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl,
     isClosedSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl hTo.isClosed_compl,
@@ -227,13 +229,13 @@ Yoneda embedding is an algebraic space by `AlgebraicGeometry.Space.isAlgebraicSp
 This is the étale neighbourhood that the proof of [Stacks, Tag 0GUZ] chooses before checking
 the surjectivity of its map; see the module documentation for what remains of that step. -/
 theorem exists_etale_decomposition_isIso_part_factorsThrough_chart
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (D : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
     (v : points B S hS (yoneda.obj D.V)) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ X.obj)
-      (u : points B S hS U) (W WV : Subfunctor (pullback g D.π)),
+      (u : points B S hS U) (W WV : Subfunctor (Limits.pullback g D.π)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u =
         pointsMap B S hS D.Y.obj D.π (pointsMap B S hS (yoneda.obj D.V) D.j v) ∧
@@ -242,7 +244,7 @@ theorem exists_etale_decomposition_isIso_part_factorsThrough_chart
       IsOpenSubspace B S hS WV ∧
       IsClosedSubspace B S hS WV ∧
       (W ⊔ WV).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ WV = (⊥ : Subfunctor (pullback g D.π)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ WV = (⊥ : Subfunctor (Limits.pullback g D.π)).sheafify (BigFppfOver.topology B S hS) ∧
       IsIso (WV.ι ≫ pullback.fst g D.π) ∧
       (∃ t : WV.toFunctor ⟶ yoneda.obj D.V,
         t ≫ D.j = WV.ι ≫ pullback.snd g D.π) ∧
@@ -274,7 +276,7 @@ structure sheaf, so `ℐⁿ` is the unit ideal on every chart of `Z` by
 `AlgebraicGeometry.Space.idealSheaf_obj_smallEtalePostcomp_eq_top`, which is what
 `AlgebraicGeometry.Space.isIso_etaleModulePullback_map_idealSheaf_ι` asks for. -/
 theorem isIso_etaleModulePullback_map_idealSheafPow_ι_of_comp_eq_chart
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (D : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
@@ -310,3 +312,4 @@ theorem isIso_etaleModulePullback_map_idealSheafPow_ι_of_comp_eq_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

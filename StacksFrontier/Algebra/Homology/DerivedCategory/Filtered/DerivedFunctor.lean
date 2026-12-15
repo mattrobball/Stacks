@@ -97,11 +97,11 @@ public theorem solution
     (T : A ⥤ B) [T.Additive]
     {K I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (α : K ⟶ I)
     (hα : CochainComplex.filteredQuasiIso A α)
-    (hinj : ∀ p n : ℤ, Injective (((gr p).obj I).X n))
+    (hinj : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n))
     (M : FilteredObject (CochainComplex B ℤ) ℤᵒᵖ)
-    (hK : ∀ p : ℤ, CochainComplex.plus A ((gr p).obj K))
-    (hI : ∀ p : ℤ, CochainComplex.plus A ((gr p).obj I))
-    (hM : ∀ p : ℤ, CochainComplex.plus B ((gr p).obj M))
+    (hK : ∀ p : ℤ, CochainComplex.plus A ((CategoryTheory.FilteredObject.gr p).obj K))
+    (hI : ∀ p : ℤ, CochainComplex.plus A ((CategoryTheory.FilteredObject.gr p).obj I))
+    (hM : ∀ p : ℤ, CochainComplex.plus B ((CategoryTheory.FilteredObject.gr p).obj M))
     (e : ∀ p : ℤ, (HomotopyCategory.Plus.quotient B).obj ⟨_, hM p⟩ ≅
       T.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient A).obj ⟨_, hI p⟩)) (p : ℤ) :
     ∃ Φ : DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient B).obj ⟨_, hM p⟩) ≅
@@ -110,16 +110,16 @@ public theorem solution
       Φ.hom ≫ T.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.quotient A).map (ObjectProperty.homMk
             (X := ⟨_, hK p⟩) (Y := ⟨_, hI p⟩)
-            ((gr p).map α)))) =
+            ((CategoryTheory.FilteredObject.gr p).map α)))) =
         DerivedCategory.Plus.Qh.map (e p).hom ≫
           T.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.quotient A).obj ⟨_, hI p⟩) := by
   set f := (HomotopyCategory.Plus.quotient A).map (ObjectProperty.homMk
-    (X := (⟨_, hK p⟩ : CochainComplex.Plus A)) (Y := ⟨_, hI p⟩) ((gr p).map α))
+    (X := (⟨_, hK p⟩ : CochainComplex.Plus A)) (Y := ⟨_, hI p⟩) ((CategoryTheory.FilteredObject.gr p).map α))
   -- `gr^p α` is a quasi-isomorphism, hence an isomorphism in `D^+(𝒜)`.
   have hf : HomotopyCategory.Plus.quasiIso A f := by
     rw [HomotopyCategory.Plus.quasiIso_iff]
-    exact (HomotopyCategory.quotient_map_mem_quasiIso_iff ((gr p).map α)).2 (hα p)
+    exact (HomotopyCategory.quotient_map_mem_quasiIso_iff ((CategoryTheory.FilteredObject.gr p).map α)).2 (hα p)
   have : IsIso (DerivedCategory.Plus.Qh.map f) :=
     Localization.inverts DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A) _ hf
   -- The unit of the right derived functor is an isomorphism at the complex of injectives.
@@ -256,17 +256,17 @@ functor; since the former is an isomorphism, the compatibility determines it uni
 isomorphism `gr^p ∘ RT ≅ RT ∘ gr^p` of [Stacks, Tag 015U] read at one filtered injective
 resolution; the isomorphism of functors on `DF⁺(𝒜)` is
 `CategoryTheory.FilteredDerived.filteredRightDerivedFunctorGrPIso`. -/
-public theorem exists_iso_gradedPiece_rightDerivedFunctorPlus_of_filteredQuasiIso
+public theorem _root_.Stacks.CochainComplex.exists_iso_gradedPiece_rightDerivedFunctorPlus_of_filteredQuasiIso
     {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B] [EnoughInjectives A]
     (T : A ⥤ B) [T.Additive]
     {K I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (α : K ⟶ I)
-    (hα : filteredQuasiIso A α)
-    (hinj : ∀ p n : ℤ, Injective (((gr p).obj I).X n))
+    (hα : Stacks.CochainComplex.filteredQuasiIso A α)
+    (hinj : ∀ p n : ℤ, Injective (((Stacks.CategoryTheory.FilteredObject.gr p).obj I).X n))
     (M : FilteredObject (CochainComplex B ℤ) ℤᵒᵖ)
-    (hK : ∀ p : ℤ, CochainComplex.plus A ((gr p).obj K))
-    (hI : ∀ p : ℤ, CochainComplex.plus A ((gr p).obj I))
-    (hM : ∀ p : ℤ, CochainComplex.plus B ((gr p).obj M))
+    (hK : ∀ p : ℤ, CochainComplex.plus A ((Stacks.CategoryTheory.FilteredObject.gr p).obj K))
+    (hI : ∀ p : ℤ, CochainComplex.plus A ((Stacks.CategoryTheory.FilteredObject.gr p).obj I))
+    (hM : ∀ p : ℤ, CochainComplex.plus B ((Stacks.CategoryTheory.FilteredObject.gr p).obj M))
     (e : ∀ p : ℤ, (HomotopyCategory.Plus.quotient B).obj ⟨_, hM p⟩ ≅
       T.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient A).obj ⟨_, hI p⟩)) (p : ℤ) :
     ∃ Φ : DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient B).obj ⟨_, hM p⟩) ≅
@@ -275,7 +275,7 @@ public theorem exists_iso_gradedPiece_rightDerivedFunctorPlus_of_filteredQuasiIs
       Φ.hom ≫ T.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.quotient A).map (ObjectProperty.homMk
             (X := ⟨_, hK p⟩) (Y := ⟨_, hI p⟩)
-            ((gr p).map α)))) =
+            ((Stacks.CategoryTheory.FilteredObject.gr p).map α)))) =
         DerivedCategory.Plus.Qh.map (e p).hom ≫
           T.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.quotient A).obj ⟨_, hI p⟩) :=
@@ -353,7 +353,7 @@ the `n`-th term of the inclusion `F^{p + 1} ⟶ F^p`: cokernels of cochain compl
 degreewise. -/
 private noncomputable def gradedPieceXIso (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (p n : ℤ) :
-    ((FilteredObject.gr p).obj K).X n ≅
+    ((CategoryTheory.FilteredObject.gr p).obj K).X n ≅
       cokernel ((HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n).map
         (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) :=
   PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n) _
@@ -362,7 +362,7 @@ private noncomputable def gradedPieceXIso (K : FilteredObject (CochainComplex �
 sequence `0 → F^{p + 1} K^n → F^p K^n → gr^p K^n → 0` splits. -/
 private lemma injective_filtration_obj_X (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (p n : ℤ)
     (hsucc : Injective ((K.filtration.obj (op (p + 1))).X n))
-    (hgr : Injective (((FilteredObject.gr p).obj K).X n)) :
+    (hgr : Injective (((CategoryTheory.FilteredObject.gr p).obj K).X n)) :
     Injective ((K.filtration.obj (op p)).X n) :=
   injective_of_injective_cokernel
     ((HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n).map
@@ -374,7 +374,7 @@ and `F^q K` vanishes in degree `n`, then every step `F^p K` with `p ≤ q` is in
 `n`. -/
 lemma injective_filtration_obj_X_of_isZero (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (n q : ℤ) (hq : IsZero ((K.filtration.obj (op q)).X n))
-    (hgr : ∀ p : ℤ, Injective (((FilteredObject.gr p).obj K).X n)) :
+    (hgr : ∀ p : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj K).X n)) :
     ∀ (k : ℕ) (p : ℤ), p + k = q → Injective ((K.filtration.obj (op p)).X n) := by
   intro k
   induction k with
@@ -392,14 +392,14 @@ lemma injective_X_of_injective_gradedPiece
     (I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hIfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
-    (hI : ∀ p n : ℤ, Injective (((FilteredObject.gr p).obj I).X n))
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n))
     (n : ℤ) : Injective (I.X.X n) := by
   obtain ⟨p₀, q₀, hiso, hzero⟩ := hIfin n
   obtain ⟨k, p₁, hle, hsum⟩ : ∃ (k : ℕ) (p₁ : ℤ), p₁ ≤ p₀ ∧ p₁ + k = q₀ :=
     ⟨(q₀ - p₀).toNat, q₀ - (q₀ - p₀).toNat, by omega, by omega⟩
   have hnat : I.filtration.diagram.map (homOfLE hle : p₁ ⟶ p₀).op ≫
       I.filtration.ι.app (op p₁) = I.filtration.ι.app (op p₀) :=
-    I.filtration.diagram_map_comp_ι_app (homOfLE hle : p₁ ⟶ p₀).op
+    (CategoryTheory.Filtration.diagram_map_comp_ι_app I.filtration (homOfLE hle : p₁ ⟶ p₀).op)
   have hnatf := HomologicalComplex.congr_hom hnat n
   rw [HomologicalComplex.comp_f] at hnatf
   have hepi : Epi ((I.filtration.ι.app (op p₁)).f n) := by
@@ -426,7 +426,7 @@ public theorem solution
     (hI : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
     (hinj : ∀ p n : ℤ,
-      Injective (((FilteredObject.gr p).obj I).X n)) :
+      Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n)) :
     IsIso (T.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj
       ⟨FilteredObject.forget.obj I,
         (CochainComplex.plus_iff A _).2 ⟨a, ‹I.X.IsStrictlyGE a›⟩⟩)) := by
@@ -570,18 +570,18 @@ in `D⁺(ℬ)` — the component at `(forget F) I` of the unit of the right deri
 `RT : D⁺(𝒜) ⥤ D⁺(ℬ)` — is an isomorphism. This is a pointwise statement: the isomorphism of
 functors `(forget F) ∘ RT ≅ RT ∘ (forget F)` on `DF⁺(𝒜)` of [Stacks, Tag 015V] is
 `CategoryTheory.FilteredDerived.filteredRightDerivedFunctorForgetIso`. -/
-public theorem isIso_rightDerivedFunctorPlusUnit_app_forget_of_injective_gradedPiece
+public theorem _root_.Stacks.CochainComplex.isIso_rightDerivedFunctorPlusUnit_app_forget_of_injective_gradedPiece
     {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B] [EnoughInjectives A]
     (T : A ⥤ B) [T.Additive]
     (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (a : ℤ) [I.X.IsStrictlyGE a]
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (Stacks.CategoryTheory.FilteredObject.IsFilteredInjective (Stacks.CochainComplex.evalFil I n))) :
     IsIso (T.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj
       ⟨FilteredObject.forget.obj I,
         (CochainComplex.plus_iff A _).2 ⟨a, ‹I.X.IsStrictlyGE a›⟩⟩)) :=
   Stacks.FilteredDerived.ForgetCommutes.solution (B := B) T I a
-    (fun n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).1)
-    (fun p n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).2 p)
+    (fun n => ((Stacks.CochainComplex.isFilteredInjective_evalFil_iff I n).1 (hI n)).1)
+    (fun p n => ((Stacks.CochainComplex.isFilteredInjective_evalFil_iff I n).1 (hI n)).2 p)
 
 end CochainComplex
 

@@ -32,6 +32,7 @@ cospans.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -85,6 +86,7 @@ theorem isIso_pullbackComparison_iff_of_isIso (G : C ⥤ D) {X Y Z X' Y' Z' : C}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Pullback along a morphism of affine schemes preserves the fibre product of an associated
 cospan of quasi-coherent sheaves** when extension of scalars preserves the fibre product of the
@@ -93,30 +95,30 @@ cospan of modules. The functors `~` are exact, and `Spec(φ)^* ∘ ~ ≅ ~ ∘ (
 theorem isIso_pullbackComparison_pullback_spec_map_tilde {R S : CommRingCat.{u}} (φ : R ⟶ S)
     {M N P : ModuleCat.{u} R} (a : M ⟶ P) (b : N ⟶ P)
     (h : IsIso (pullbackComparison (ModuleCat.extendScalars φ.hom) a b)) :
-    IsIso (pullbackComparison (Scheme.Modules.pullback (Spec.map φ))
-      ((tilde.functor R).map a) ((tilde.functor R).map b)) := by
-  have : PreservesFiniteLimits (tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits R
-  have : PreservesFiniteLimits (tilde.functor S) := AlgebraicGeometry.tilde.preservesFiniteLimits S
-  have : PreservesLimitsOfShape WalkingCospan (tilde.functor R) :=
-    PreservesFiniteLimits.preservesFiniteLimits (F := tilde.functor R) WalkingCospan
-  have : PreservesLimitsOfShape WalkingCospan (tilde.functor S) :=
-    PreservesFiniteLimits.preservesFiniteLimits (F := tilde.functor S) WalkingCospan
-  have hT : IsIso (pullbackComparison (tilde.functor R) a b) := by
+    IsIso (pullbackComparison (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ))
+      ((AlgebraicGeometry.tilde.functor R).map a) ((AlgebraicGeometry.tilde.functor R).map b)) := by
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits R
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor S) := AlgebraicGeometry.tilde.preservesFiniteLimits S
+  have : PreservesLimitsOfShape WalkingCospan (AlgebraicGeometry.tilde.functor R) :=
+    PreservesFiniteLimits.preservesFiniteLimits (F := AlgebraicGeometry.tilde.functor R) WalkingCospan
+  have : PreservesLimitsOfShape WalkingCospan (AlgebraicGeometry.tilde.functor S) :=
+    PreservesFiniteLimits.preservesFiniteLimits (F := AlgebraicGeometry.tilde.functor S) WalkingCospan
+  have hT : IsIso (pullbackComparison (AlgebraicGeometry.tilde.functor R) a b) := by
     rw [← PreservesPullback.iso_hom]
     infer_instance
-  have hT' : IsIso (pullbackComparison (tilde.functor S)
+  have hT' : IsIso (pullbackComparison (AlgebraicGeometry.tilde.functor S)
       ((ModuleCat.extendScalars φ.hom).map a) ((ModuleCat.extendScalars φ.hom).map b)) := by
     rw [← PreservesPullback.iso_hom]
     infer_instance
-  have h1 : IsIso (pullbackComparison (ModuleCat.extendScalars φ.hom ⋙ tilde.functor S) a b) := by
+  have h1 : IsIso (pullbackComparison (ModuleCat.extendScalars φ.hom ⋙ AlgebraicGeometry.tilde.functor S) a b) := by
     rw [pullbackComparison_comp]
     infer_instance
   have h2 : IsIso (pullbackComparison
-      (tilde.functor R ⋙ Scheme.Modules.pullback (Spec.map φ)) a b) :=
-    (isIso_pullbackComparison_iff_of_natIso (pullbackTildeIso R S φ) a b).2 h1
+      (AlgebraicGeometry.tilde.functor R ⋙ AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) a b) :=
+    (CategoryTheory.Limits.isIso_pullbackComparison_iff_of_natIso (pullbackTildeIso R S φ) a b).2 h1
   rw [pullbackComparison_comp] at h2
   exact IsIso.of_isIso_comp_left
-    ((Scheme.Modules.pullback (Spec.map φ)).map (pullbackComparison (tilde.functor R) a b)) _
+    ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).map (pullbackComparison (AlgebraicGeometry.tilde.functor R) a b)) _
 
 /-- **The same for a cospan of quasi-coherent modules on `Spec R`**: pullback along
 `Spec S ⟶ Spec R` preserves its fibre product as soon as `S ⊗_R -` preserves the fibre product of
@@ -124,20 +126,21 @@ the cospan of modules of global sections. A quasi-coherent module is the associa
 global sections, naturally (the counit `AlgebraicGeometry.Scheme.Modules.fromTildeΓ`), so the
 cospan is isomorphic to the associated cospan of its global sections. -/
 theorem isIso_pullbackComparison_pullback_spec_map_of_isQuasicoherent {R S : CommRingCat.{u}}
-    (φ : R ⟶ S) {M N P : (Spec R).Modules} (a : M ⟶ P) (b : N ⟶ P)
+    (φ : R ⟶ S) {M N P : (AlgebraicGeometry.Spec R).Modules} (a : M ⟶ P) (b : N ⟶ P)
     [M.IsQuasicoherent] [N.IsQuasicoherent] [P.IsQuasicoherent]
     (h : IsIso (pullbackComparison (ModuleCat.extendScalars φ.hom)
-      (moduleSpecΓFunctor.map a) (moduleSpecΓFunctor.map b))) :
-    IsIso (pullbackComparison (Scheme.Modules.pullback (Spec.map φ)) a b) := by
-  have hM := (isQuasicoherent_iff_isIso_fromTildeΓ M).mp inferInstance
-  have hN := (isQuasicoherent_iff_isIso_fromTildeΓ N).mp inferInstance
-  have hP := (isQuasicoherent_iff_isIso_fromTildeΓ P).mp inferInstance
-  exact (isIso_pullbackComparison_iff_of_isIso (Scheme.Modules.pullback (Spec.map φ)) _ _ a b
-    (Scheme.Modules.fromTildeΓ M) (Scheme.Modules.fromTildeΓ N) (Scheme.Modules.fromTildeΓ P)
-    ((Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality a)
-    ((Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality b)).1
+      (AlgebraicGeometry.moduleSpecΓFunctor.map a) (AlgebraicGeometry.moduleSpecΓFunctor.map b))) :
+    IsIso (pullbackComparison (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) a b) := by
+  have hM := (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ M).mp inferInstance
+  have hN := (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ N).mp inferInstance
+  have hP := (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ P).mp inferInstance
+  exact (CategoryTheory.Limits.isIso_pullbackComparison_iff_of_isIso (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) _ _ a b
+    (AlgebraicGeometry.Scheme.Modules.fromTildeΓ M) (AlgebraicGeometry.Scheme.Modules.fromTildeΓ N) (AlgebraicGeometry.Scheme.Modules.fromTildeΓ P)
+    ((AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality a)
+    ((AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality b)).1
     (isIso_pullbackComparison_pullback_spec_map_tilde φ _ _ h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

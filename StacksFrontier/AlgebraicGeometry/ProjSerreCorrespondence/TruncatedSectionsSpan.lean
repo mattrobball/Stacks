@@ -50,7 +50,7 @@ finite by clause (4) of Stacks 0B5Q.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjCoherentII (twistedToShiftedComponent twistedToShiftedSections
   twistedToShiftedSections_mem_truncation
   globalSectionsModuleMap_hom_mem_truncation)

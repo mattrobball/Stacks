@@ -103,8 +103,8 @@ universe u w t₁ t₂ v₁ v₂ u₁ u₂
 
 /-- The morphism of topoi given by an equivalence of categories, in the direction of its
 inverse: the inverse image is the forward functor and the direct image the inverse. -/
-def MorphismOfTopoi.ofEquivalence {E : Type u₁} [Category.{v₁} E] {F : Type u₂} [Category.{v₂} F]
-    (e : F ≌ E) : MorphismOfTopoi E F where
+def _root_.Stacks.MorphismOfTopoi.ofEquivalence {E : Type u₁} [Category.{v₁} E] {F : Type u₂} [Category.{v₂} F]
+    (e : F ≌ E) : Stacks.MorphismOfTopoi E F where
   pushforward := e.inverse
   inverseImage := e.functor
   adj := e.toAdjunction
@@ -142,7 +142,7 @@ def smallOverSheafEquivInverseIso (Y : S.category) (A : Type t₁) [Category.{t�
       (h : (Sheaf (S.grothendieckTopology.over Y) A ≌ Sheaf K A) =
         (Sheaf (S.grothendieckTopology.over Y) A ≌
           Sheaf (S.smallTopology.over (S.smallEquivalence.functor.obj Y)) A)),
-      (h.mpr (Over.postEquivSheafCongr S.smallEquivalence Y A)).inverse ≅
+      (h.mpr (CategoryTheory.Over.postEquivSheafCongr S.smallEquivalence Y A)).inverse ≅
         (Over.post (X := Y) S.smallEquivalence.functor).sheafPushforwardContinuous A
           (S.grothendieckTopology.over Y) K := by
     intro K hK _ h
@@ -533,7 +533,7 @@ theorem qcSmallRanEquiv_map {F G : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} (α 
 
 /-! ### The sections of `a_* h_* F` -/
 
-attribute [local instance] opens_subcanonical
+attribute [local instance] CategoryTheory.opens_subcanonical
 
 /-- The sheaf `a⁻¹(h_W)` on `U_Zar`, whose sections over `(n, V)` are the proofs that
 `V ⊆ a_n⁻¹(W)`. -/

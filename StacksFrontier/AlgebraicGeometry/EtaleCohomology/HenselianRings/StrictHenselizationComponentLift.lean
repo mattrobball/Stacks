@@ -53,9 +53,10 @@ component at a lift `x` of `y` maps into *every* étale neighborhood of `x`.
 * [Stacks Project, Tag 04GG](https://stacks.math.columbia.edu/tag/04GG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -312,3 +313,4 @@ public theorem not_cofinal_pullback_of_two_lifts {Y : Scheme.{u}} (y : Geometric
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,15 +39,17 @@ All declarations are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0D3C](https://stacks.math.columbia.edu/tag/0D3C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Claim (A) of the proof of Stacks 0D3D at residue fields over an affine scheme.** For
 every affine scheme `U` of the site, every proper morphism `f' : X' ⟶ h_U` of algebraic spaces,
@@ -55,7 +57,7 @@ every invertible `𝒪_{X'}`-module `L'` and every point `u` of `U` such that th
 is ample on every base change of `f'` along `Spec κ(u) ⟶ U`, there is an open subspace `W` of
 `h_U` containing every point of `h_U` over `u`, over which `L'` is ample. -/
 def AmpleSpreadsFromResidueFields : Prop :=
-  ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS U),
       IsProper B S hS f'.hom →
     ∀ (L' : Modules.{u, u} B S hS X'.obj X'.property),
@@ -179,3 +181,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_ampleSpreadsFromR
 end AlgebraicGeometry.Space
 
 end
+end Stacks

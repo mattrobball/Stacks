@@ -50,9 +50,10 @@ gives compatible comparisons on all bounded objects.
 * [Stacks Project, Tag 0G0C](https://stacks.math.columbia.edu/tag/0G0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w v v' u u'
 
@@ -493,3 +494,4 @@ end Semisimple
 end AlgebraicGeometry
 
 end
+end Stacks

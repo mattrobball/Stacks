@@ -29,13 +29,15 @@ each `R_f ⊗_R I^i` is the localization of the injective module `I^i`, hence in
 * [Stacks Project, Tag 0A6I](https://stacks.math.columbia.edu/tag/0A6I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,3 +69,4 @@ theorem hasInjectiveAmplitude_extD_locMap (R : CommRingCat.{u}) [IsNoetherianRin
 end AlgebraicGeometry.AffineExt
 
 end
+end Stacks

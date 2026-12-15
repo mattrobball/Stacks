@@ -61,19 +61,21 @@ and agrees definitionally with `(dtenLeft X (ℱ[0])).obj (ℰ[0])`, the spellin
 * [Stacks Project, Tag 01CE](https://stacks.math.columbia.edu/tag/01CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Tensor
 
-variable {X : Scheme.{u}} (F E : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F E : X.Modules)
   (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
 
 include hE in
@@ -135,8 +137,8 @@ cohomology sheaves of `Rf_*(ℱ[0] ⊗^𝐋 ℰ[0])` vanish outside the degrees 
 The tensor product lies in degrees `[0, 0]` with quasi-coherent cohomology; the lower bound is
 left `t`-exactness of `Rf_*` and the upper bound is the uniform bound of
 [Stacks, Tag 08D5] part (2). -/
-theorem exists_isZero_homology_dpush_tensorSingle_of_isFiniteLocallyFree {X S : Scheme.{u}}
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] (E : X.Modules)
+theorem exists_isZero_homology_dpush_tensorSingle_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E) :
     ∃ t : ℕ, ∀ F : X.Modules, F.IsQuasicoherent → ∀ i : ℤ, i < 0 ∨ (t : ℤ) < i →
       IsZero ((DerivedCategory.homologyFunctor S.Modules i).obj
@@ -159,8 +161,8 @@ theorem exists_isZero_homology_dpush_tensorSingle_of_isFiniteLocallyFree {X S : 
 `exists_isZero_homology_dpush_tensorSingle_of_isFiniteLocallyFree` with the two factors of the
 tensor product in the other order: the commutativity isomorphism of the derived tensor product,
 `AlgebraicGeometry.dtenRSwapIso`, identifies the two objects. -/
-theorem exists_isZero_homology_dpush_singleTensor_of_isFiniteLocallyFree {X S : Scheme.{u}}
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] (E : X.Modules)
+theorem exists_isZero_homology_dpush_singleTensor_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E) :
     ∃ t : ℕ, ∀ F : X.Modules, F.IsQuasicoherent → ∀ i : ℤ, i < 0 ∨ (t : ℤ) < i →
       IsZero ((DerivedCategory.homologyFunctor S.Modules i).obj
@@ -175,3 +177,4 @@ theorem exists_isZero_homology_dpush_singleTensor_of_isFiniteLocallyFree {X S : 
 end AlgebraicGeometry
 
 end
+end Stacks

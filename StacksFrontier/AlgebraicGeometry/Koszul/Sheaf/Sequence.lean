@@ -62,15 +62,17 @@ unless the definition unfolds at reducible transparency. Making it reducible is 
 * [Stacks Project, Tag 0623](https://stacks.math.columbia.edu/tag/0623)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
@@ -78,7 +80,7 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 `r`-tuples of sections of the structure presheaf, restricted componentwise. -/
 noncomputable abbrev finFree (O : Cᵒᵖ ⥤ CommRingCat.{w}) (r : ℕ) :
     PresheafOfModules.{w} (O ⋙ forget₂ _ RingCat) :=
-  ofPresheaf
+  PresheafOfModules.ofPresheaf
     { obj X := AddCommGrpCat.of (Fin r → (O ⋙ forget₂ CommRingCat RingCat).obj X)
       map {X Y} f := AddCommGrpCat.ofHom
         { toFun := fun v i => ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (v i)
@@ -197,7 +199,7 @@ ring-level Koszul differential of `f₁|_X, …, f_r|_X`. -/
 theorem exteriorAlgebraPieceVal_seqExteriorKoszulD {r : ℕ} (f : Sequence O r) (n : ℤ) (X : Cᵒᵖ)
     (x : (exteriorAlgebraPiece (n + 1) (finFree O r)).obj X) :
     exteriorAlgebraPieceVal n (finFree O r) X
-        (Hom.app (exteriorKoszulD (finFree O r) (seqExteriorFunctional f) n) X x) =
+        (PresheafOfModules.Hom.app (exteriorKoszulD (finFree O r) (seqExteriorFunctional f) n) X x) =
       Koszul.contraction (Koszul.seqDual (f.restrict X))
         (exteriorAlgebraPieceVal (n + 1) (finFree O r) X x) :=
   rfl
@@ -205,3 +207,4 @@ theorem exteriorAlgebraPieceVal_seqExteriorKoszulD {r : ℕ} (f : Sequence O r) 
 end PresheafOfModules
 
 end
+end Stacks

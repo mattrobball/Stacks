@@ -114,7 +114,7 @@ namespace Stacks.GradedProperCohomology
 /-- **The retraction of the `n`-th coproduct injection**: the morphism out of `∐ₘ Mₘ` which is
 the identity on the `n`-th summand and zero on every other one. -/
 public def coprodRetraction {X : Scheme.{u}} (M : ℕ → X.Modules) (n : ℕ) : (∐ M) ⟶ M n :=
-  Sigma.desc fun m => if h : m = n then eqToHom (congrArg M h) else 0
+  Limits.Sigma.desc fun m => if h : m = n then eqToHom (congrArg M h) else 0
 
 /-- The `n`-th coproduct injection followed by `coprodRetraction M n` is the identity of
 `M n`. -/
@@ -144,7 +144,7 @@ public theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso {X X' : Scheme.{
     [CommRing R] [IsNoetherianRing R] (π : X' ⟶ X) [_root_.AlgebraicGeometry.IsAffineHom π]
     (f' : X' ⟶ Spec (CommRingCat.of R)) [IsProper f']
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X' (pullbackModule π L))
-    (F' : X'.Modules) [_root_.SheafOfModules.IsCoherent F']
+    (F' : X'.Modules) [Root.SheafOfModules.IsCoherent F']
     (M : ℕ → X.Modules) (ε : (∐ M) ≅ (Scheme.Modules.pushforward π).obj F') :
     ∃ d₀ : ℕ, ∀ d p : ℕ, d₀ ≤ d → 0 < p → ∀ n : ℕ,
       IsZero (Hgroup X.ringCatSheaf ⊤ p
@@ -168,7 +168,7 @@ public theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso {X X' : Scheme.{
   have hqc : (tensorModules X' F'
       ((Scheme.Modules.pullback π).obj (tensorPowModule X L (d : ℤ)))).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent X'.toRingedSpace _ _
-      (_root_.isQuasicoherent_of_isCoherent F') hpow
+      (isQuasicoherent_of_isCoherent F') hpow
   -- The projection formula for the invertible `L ^⊗ d`, and the comparison it assembles into.
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace).property

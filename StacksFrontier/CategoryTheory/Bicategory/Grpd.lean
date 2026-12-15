@@ -15,6 +15,7 @@ and `Groupoids` is a (2,1)-category, which is Stacks 003J item 3.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v₁ u₁ v₂ u₂
@@ -45,3 +46,4 @@ theorem functorCategory_into_groupoid_isGroupoid
     IsGroupoid (x ⥤ y) := by
   refine ⟨fun f => ?_⟩
   exact NatIso.isIso_of_isIso_app f
+end Stacks

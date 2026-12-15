@@ -55,19 +55,21 @@ is that it is unique and that it changes by a unit of `𝒪_F(V)` when the gener
 * [Stacks Project, Tag 0ENB](https://stacks.math.columbia.edu/tag/0ENB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 variable (hF : IsAlgebraicSpace B S hS F) (L : Modules.{u, u} B S hS F hF)
@@ -444,3 +446,4 @@ theorem chartRatio_restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

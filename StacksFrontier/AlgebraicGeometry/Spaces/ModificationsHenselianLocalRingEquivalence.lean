@@ -79,19 +79,21 @@ All names below are in the namespace `AlgebraicGeometry.Space.ClosedPointNeighbo
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace ElementaryEtaleNeighborhood
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X} {x : points B S hS X}
 
 /-- The scheme of an elementary étale neighbourhood, as an object of the site, functorially. -/
@@ -106,7 +108,7 @@ end ElementaryEtaleNeighborhood
 
 section Helpers
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inclusion of a subfunctor is quasi-separated: it is a monomorphism, so its diagonal is an
 isomorphism. -/
@@ -139,8 +141,8 @@ theorem isFinitePresentation_of_overIso {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 
 /-- The ring of global sections of an affine object of the site is bounded by any bound on its
 size. -/
-private theorem mk_sections_le_of_size_le {T : BigFppfOver B S hS} (hT : IsAffine T.left.obj)
-    {μ : Cardinal.{u}} (h : ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
+private theorem mk_sections_le_of_size_le {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine T.left.obj)
+    {μ : Cardinal.{u}} (h : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤ μ) :
     Cardinal.mk Γ(T.left.obj, ⊤) ≤ μ := by
   refine le_trans ?_ h
   rw [show ((BigFppfOver.toScheme B S hS).obj T) = T.left.obj from rfl, Scheme.size_of_isAffine]
@@ -155,7 +157,7 @@ end Helpers
 
 namespace ClosedPointNeighborhood
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : ClosedPointNeighborhood B S hS)
 
 /-! ### The neighbourhood as an algebraic space -/
@@ -206,7 +208,7 @@ theorem nbhdAway_eq_preimage :
 theorem isQuasiCompact_nbhdAway : IsQuasiCompact B S hS D.nbhdAway.ι := by
   rw [nbhdAway_eq_preimage]
   exact isQuasiCompact_of_isPullback B S hS
-    (Subfunctor.isPullback_fromPreimage D.openAwayFromPoint D.neighborhood.toSpace)
+    (CategoryTheory.Subfunctor.isPullback_fromPreimage D.openAwayFromPoint D.neighborhood.toSpace)
     D.quasiCompact_complement
 
 /-- `W ∖ {w}` is an open subspace of `W`. -/
@@ -234,7 +236,7 @@ theorem isFinitePresentation_preimage_nbhdAway_ι {U : BigFppfOver B S hS}
     IsFinitePresentation B S hS (D.nbhdAway.preimage τ).ι :=
   isFinitePresentation_of_isPullback B S hS (D.isOpenSubspace_preimage_nbhdAway τ).1
     D.isOpenSubspace_nbhdAway.1 (isAlgebraicSpace_yoneda B S hS _)
-    (isAlgebraicSpace_yoneda B S hS _) (Subfunctor.isPullback_fromPreimage D.nbhdAway τ)
+    (isAlgebraicSpace_yoneda B S hS _) (CategoryTheory.Subfunctor.isPullback_fromPreimage D.nbhdAway τ)
     D.isFinitePresentation_nbhdAway_ι
 
 /-- A modification of `X` away from `x`, base changed to a scheme over `X`, as an algebraic space
@@ -278,11 +280,11 @@ def restrictHom {U : BigFppfOver B S hS} (τ : yoneda.obj U ⟶ yoneda.obj D.nei
 private theorem isAffineHom_yoneda_map_stage {I : Type u} [SmallCategory I]
     {G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint}
-    (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj) {i j : I} (f : i ⟶ j) :
+    (hGaff : ∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj) {i j : I} (f : i ⟶ j) :
     IsAffineHom B S hS (yoneda.map ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).map f)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).obj i)) := hGaff i
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).obj j)) := hGaff j
   exact isAffineHom_yoneda_map B S hS ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).map f)
 
@@ -291,7 +293,7 @@ private theorem baseChangeSizeBounded_stage {I : Type u} [SmallCategory I]
     {G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint}
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) :
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) :
     BaseChangeSizeBounded B S hS ((G ⋙ ElementaryEtaleNeighborhood.siteScheme) ⋙ yoneda) :=
   baseChangeSizeBounded_of_isPullback B S hS
     ((G ⋙ ElementaryEtaleNeighborhood.siteScheme) ⋙ yoneda)
@@ -303,10 +305,10 @@ above `w`, which itself maps to the given stage. -/
 private theorem exists_refinement {I : Type u} [SmallCategory I]
     (G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-    [G.Initial] [G.Faithful] [G.Full] (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj) (j : I) :
+    [G.Initial] [G.Faithful] [G.Full] (hGaff : ∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj) (j : I) :
     ∃ (E' : ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-      (_ : IsAffine E'.scheme.left.obj)
+      (_ : AlgebraicGeometry.IsAffine E'.scheme.left.obj)
       (_ : ∀ y : points B S hS (yoneda.obj E'.scheme),
         pointsMap B S hS (yoneda.obj E'.scheme) E'.toSpace y = D.nbhdPoint →
           y = presheafPoint B S hS E'.scheme E'.point E'.residueField_contained)
@@ -327,7 +329,7 @@ section Henselian
 variable (R : Type u) [CommRing R] [IsLocalRing R] [Algebra (D.neighborhoodStalk) R]
     [IsLocalRing.IsHenselization (D.neighborhoodStalk)
       (IsLocalRing.ResidueField (D.neighborhoodStalk)) R]
-    (hR : B.Contains (Spec (.of R)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The closed point of `Spec R` lies above `w`. -/
 theorem pointsMap_henselianClosedPoint :
@@ -338,15 +340,15 @@ theorem pointsMap_henselianClosedPoint :
     (D.henselianClosedPoint R hR)).trans ?_
   rw [D.pointsToScheme_henselianClosedPoint R hR, pointsToScheme_presheafPoint]
   change D.neighborhood.scheme.left.obj.fromSpecStalk D.neighborhood.point
-    (Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R))
       (IsLocalRing.closedPoint R)) = D.neighborhood.point
   have := IsLocalRing.IsHenselization.isLocalHom (R := D.neighborhoodStalk)
     (L := IsLocalRing.ResidueField (D.neighborhoodStalk)) (Rh := R)
-  have hcl : Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R))
+  have hcl : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R))
       (IsLocalRing.closedPoint R) = IsLocalRing.closedPoint (D.neighborhoodStalk) :=
     IsLocalRing.comap_closedPoint (algebraMap (D.neighborhoodStalk) R)
   rw [hcl]
-  exact Scheme.fromSpecStalk_closedPoint
+  exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- The preimage of `W ∖ {w}` in `Spec R` is contained in the punctured spectrum `V`. -/
 theorem preimage_nbhdAway_le :
@@ -364,7 +366,7 @@ section Model
 variable {I : Type u} [SmallCategory I] [IsCofiltered I]
   (G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
     (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-  (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj)
+  (hGaff : ∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj)
   (e : R ≃+* (henselianLocalRing B S hS (yoneda.obj D.neighborhood.scheme)
     (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) : Type (u + 1)))
@@ -392,7 +394,7 @@ def stageToSelf (i : I) : G.obj i ⟶ D.nbhdSelf :=
     D.stageMap_point G i⟩
 
 /-- The projection of `Spec R` to a stage. -/
-def stageLeg (i : I) : Spec (.of R) ⟶ (G.obj i).scheme.left.obj :=
+def stageLeg (i : I) : AlgebraicGeometry.Spec (.of R) ⟶ (G.obj i).scheme.left.obj :=
   (henselianSchemeCone B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) G e hGaff).π.app i
 
@@ -409,7 +411,7 @@ sections of the affine scheme `W` both are the restriction to the stalk at `w` f
 structure map of the henselization. -/
 theorem stageLeg_comp_stageMap (i : I) :
     D.stageLeg R G hGaff e i ≫ (D.stageMap G i).left.hom = D.specToNeighborhoodScheme R := by
-  have : IsAffine D.neighborhood.scheme.left.obj := D.isAffine_neighborhood
+  have : AlgebraicGeometry.IsAffine D.neighborhood.scheme.left.obj := D.isAffine_neighborhood
   have := hGaff i
   let g := (D.stageMap G i).left.hom
   let φ := henselianLeg B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme)
@@ -430,31 +432,31 @@ theorem stageLeg_comp_stageMap (i : I) :
     rw [he]
     exact (e.apply_symm_apply _).trans (hnat.trans htop.symm)
   have hfrom : D.neighborhood.scheme.left.obj.fromSpecStalk D.neighborhood.point =
-      Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv :=
-    (Iso.eq_comp_inv _).mpr (Scheme.fromSpecStalk_toSpecΓ _ _)
+      AlgebraicGeometry.Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv :=
+    (Iso.eq_comp_inv _).mpr (AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ _ _)
   calc D.stageLeg R G hGaff e i ≫ g
-      = Spec.map (CommRingCat.ofHom φ) ≫ ((G.obj i).scheme.left.obj.isoSpec.inv ≫ g) :=
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ ((G.obj i).scheme.left.obj.isoSpec.inv ≫ g) :=
         Category.assoc _ _ _
-    _ = Spec.map (CommRingCat.ofHom φ) ≫
-        (Spec.map g.appTop ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) :=
-        congrArg (fun k ↦ Spec.map (CommRingCat.ofHom φ) ≫ k)
-          (Scheme.isoSpec_inv_naturality g).symm
-    _ = (Spec.map (CommRingCat.ofHom φ) ≫ Spec.map g.appTop) ≫
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
+        (AlgebraicGeometry.Spec.map g.appTop ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) :=
+        congrArg (fun k ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ k)
+          (AlgebraicGeometry.Scheme.isoSpec_inv_naturality g).symm
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ AlgebraicGeometry.Spec.map g.appTop) ≫
         D.neighborhood.scheme.left.obj.isoSpec.inv := (Category.assoc _ _ _).symm
-    _ = Spec.map (g.appTop ≫ CommRingCat.ofHom φ) ≫
+    _ = AlgebraicGeometry.Spec.map (g.appTop ≫ CommRingCat.ofHom φ) ≫
         D.neighborhood.scheme.left.obj.isoSpec.inv :=
         congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv)
-          (Spec.map_comp _ _).symm
-    _ = Spec.map (germ ≫ CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
+          (AlgebraicGeometry.Spec.map_comp _ _).symm
+    _ = AlgebraicGeometry.Spec.map (germ ≫ CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
         D.neighborhood.scheme.left.obj.isoSpec.inv :=
-        congrArg (fun k ↦ Spec.map k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) h4
-    _ = (Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ Spec.map germ) ≫
+        congrArg (fun k ↦ AlgebraicGeometry.Spec.map k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) h4
+    _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ AlgebraicGeometry.Spec.map germ) ≫
         D.neighborhood.scheme.left.obj.isoSpec.inv :=
-        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) (Spec.map_comp _ _)
-    _ = Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
-        (Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) := Category.assoc _ _ _
+        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) (AlgebraicGeometry.Spec.map_comp _ _)
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
+        (AlgebraicGeometry.Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) := Category.assoc _ _ _
     _ = D.specToNeighborhoodScheme R :=
-        congrArg (fun k ↦ Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ k)
+        congrArg (fun k ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ k)
           hfrom.symm
 
 /-- The projection of `Spec R` to a stage, as a morphism of the site. -/
@@ -491,9 +493,9 @@ site and is preserved by the underlying scheme functor, which reflects isomorphi
 the cone is the limit cone of schemes. -/
 def isLimitStageCone [G.Initial] (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal.{u}}
     (hμ : μ < B.cutoff)
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) :
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) :
     IsLimit (D.stageCone R hR G hGaff e he) := by
-  have hWaff : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hWaff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).obj i)) := hGaff
   have := BigFppfOver.hasLimit_of_isAffine_of_size_le
     (G ⋙ ElementaryEtaleNeighborhood.siteScheme) hWaff hIs hμ hGμ
@@ -515,7 +517,7 @@ def isLimitStageCone [G.Initial] (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal
 /-- **`Spec R` is the limit of the stages as a presheaf.** -/
 def isLimitYonedaStageCone [G.Initial] (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal.{u}}
     (hμ : μ < B.cutoff)
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) :
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) :
     IsLimit (FinitePresentationSpacesOver.yonedaCone B S hS
       (G ⋙ ElementaryEtaleNeighborhood.siteScheme) (D.henselianObj R hR)
       (D.stageLegSite R hR G hGaff e he) (D.stageLegSite_comp R hR G hGaff e he)) :=
@@ -526,9 +528,9 @@ include hGaff in
 /-- The morphisms between two stages are bounded by one cardinal below the cutoff: they are
 determined by their maps on global sections of the affine target. -/
 theorem mk_stage_hom_le [G.Faithful] {μ : Cardinal.{u}}
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) (i j : I) :
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) (i j : I) :
     Cardinal.mk (i ⟶ j) ≤ 2 ^ (μ * μ) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (G.obj j).scheme) := hGaff j
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (G.obj j).scheme) := hGaff j
   let F : (i ⟶ j) → (Γ((G.obj j).scheme.left.obj, ⊤) → Γ((G.obj i).scheme.left.obj, ⊤)) :=
     fun f ↦ ⇑(G.map f).hom.left.hom.appTop.hom
   have hF : Function.Injective F := by
@@ -536,7 +538,7 @@ theorem mk_stage_hom_le [G.Faithful] {μ : Cardinal.{u}}
     apply G.map_injective
     apply ElementaryEtaleNeighborhood.Hom.ext
     apply (BigFppfOver.toScheme B S hS).map_injective
-    apply ext_of_isAffine
+    apply AlgebraicGeometry.ext_of_isAffine
     exact CommRingCat.hom_ext (RingHom.ext (congrFun h))
   have hΓ : ∀ k, Cardinal.mk Γ((G.obj k).scheme.left.obj, ⊤) ≤ μ := fun k ↦
     mk_sections_le_of_size_le (hGaff k) (hGμ k)
@@ -555,7 +557,7 @@ omit [IsLocalRing R] [IsLocalRing.IsHenselization (D.neighborhoodStalk)
 the filtered `2`-colimit of those over the stages. -/
 theorem isFinitePresentationColimit_stage [G.Initial] [G.Faithful]
     (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) :
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) :
     FinitePresentationSpacesOver.IsFinitePresentationColimit B S hS
       (G ⋙ ElementaryEtaleNeighborhood.siteScheme) (D.henselianObj R hR)
       (D.stageLegSite R hR G hGaff e he) (D.stageLegSite_comp R hR G hGaff e he) := by
@@ -577,7 +579,7 @@ over a stage whose base change to `Spec R` is an isomorphism becomes an isomorph
 change to a later stage. -/
 theorem exists_isIso_stage [G.Initial] [G.Faithful]
     (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) (i : I)
+    (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) (i : I)
     {X Y : FinitePresentationSpacesOver B S hS (G.obj i).scheme} (f : X ⟶ Y)
     (hf : IsIso ((FinitePresentationSpacesOver.baseChange B S hS
       (D.stageLegSite R hR G hGaff e he i)).map f)) :
@@ -626,7 +628,7 @@ section Equivalence
 
 variable [G.Initial] [G.Faithful] [G.Full] (hIs : Cardinal.mk I < B.cutoff) {μ : Cardinal.{u}}
   (hμ : μ < B.cutoff)
-  (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ)
+  (hGμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ)
 
 /-- The base change along `W ⟶ X` of a modification of `X` away from `x` is a modification of
 `W` away from `w`. -/
@@ -648,7 +650,7 @@ theorem faithful_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR
   have h1 : (Over.pullback (D.toSpaceHom R hR).hom).map f.hom =
       (Over.pullback (D.toSpaceHom R hR).hom).map g.hom :=
     (congrArg InducedCategory.Hom.hom hfg :)
-  have h2 := FinitePresentationSpacesOver.map_eq_of_natIso (Over.pullbackFactorIso hτ₀) h1
+  have h2 := FinitePresentationSpacesOver.map_eq_of_natIso (CategoryTheory.Over.pullbackFactorIso hτ₀) h1
   obtain ⟨j, ε, hj⟩ := hcol.faithful i₀ (D.stageObj τ₀ A) (D.stageObj τ₀ A')
     (ObjectProperty.homMk ((Over.pullback τ₀).map f.hom))
     (ObjectProperty.homMk ((Over.pullback τ₀).map g.hom)) (ObjectProperty.hom_ext _ h2)
@@ -656,17 +658,17 @@ theorem faithful_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR
   have hτj : yoneda.map (G.map ε).hom ≫ ((G.obj i₀).toSpace ≫ D.neighborhood.toSpace) =
       (G.obj j).toSpace ≫ D.neighborhood.toSpace := by
     rw [← Category.assoc, (G.map ε).over]
-  have h4 := FinitePresentationSpacesOver.map_eq_of_natIso (Over.pullbackFactorIso hτj).symm h3
+  have h4 := FinitePresentationSpacesOver.map_eq_of_natIso (CategoryTheory.Over.pullbackFactorIso hτj).symm h3
   obtain ⟨E', hE'aff, hE'u, ⟨r⟩⟩ := ElementaryEtaleNeighborhood.exists_hom_of_unique_point B S hS
     D.neighborhood.scheme D.neighborhood.point D.neighborhood.residueField_contained (G.obj j)
     (hGaff j)
   have hτE : yoneda.map r.hom ≫ ((G.obj j).toSpace ≫ D.neighborhood.toSpace) =
       E'.toSpace ≫ D.neighborhood.toSpace := by
     rw [← Category.assoc, r.over]
-  have h5 := FinitePresentationSpacesOver.map_eq_of_natIso (Over.pullbackFactorIso hτE).symm
+  have h5 := FinitePresentationSpacesOver.map_eq_of_natIso (CategoryTheory.Over.pullbackFactorIso hτE).symm
     (congrArg (Over.pullback (yoneda.map r.hom)).map h4)
   have h6 := FinitePresentationSpacesOver.map_eq_of_natIso
-    (Over.pullbackFactorIso (rfl : E'.toSpace ≫ D.neighborhood.toSpace = _)) h5
+    (CategoryTheory.Over.pullbackFactorIso (rfl : E'.toSpace ≫ D.neighborhood.toSpace = _)) h5
   have h7 := eq_of_pullback_map_eq_single B S hS D.nbhdSpace
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint D.isClosed_nbhdPoint E'
     hE'aff hE'u (D.isModification_pullback_nbhd A.property.1)
@@ -704,7 +706,7 @@ theorem essSurj_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR)
   -- the restriction morphism at the stage `i` becomes an isomorphism over `Spec R`
   have hπ : IsIso ((FinitePresentationSpacesOver.baseChange B S hS (p i)).map
       (D.restrictHom (G.obj i).toSpace Yi)) := by
-    have h := (isIso_pullback_map_toSubfunctor_iff (yoneda.map (p i))
+    have h := (CategoryTheory.isIso_pullback_map_toSubfunctor_iff (yoneda.map (p i))
       (D.nbhdAway.preimage (G.obj i).toSpace) Yi.obj).mpr hYi
     have : IsIso ((ObjectProperty.ι _).map ((FinitePresentationSpacesOver.baseChange B S hS
         (p i)).map (D.restrictHom (G.obj i).toSpace Yi))) := h
@@ -713,7 +715,7 @@ theorem essSurj_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR)
   let c : yoneda.obj (G.obj j).scheme ⟶ yoneda.obj (G.obj i).scheme := yoneda.map (G.map ε).hom
   have hYj : IsIso (pullback.snd ((Over.pullback c).obj Yi.obj).hom
       ((D.nbhdAway.preimage (G.obj i).toSpace).preimage c).ι) := by
-    exact (isIso_pullback_map_toSubfunctor_iff c (D.nbhdAway.preimage (G.obj i).toSpace)
+    exact (CategoryTheory.isIso_pullback_map_toSubfunctor_iff c (D.nbhdAway.preimage (G.obj i).toSpace)
       Yi.obj).mp <| (ObjectProperty.ι _).map_isIso ((FinitePresentationSpacesOver.baseChange B S hS
       ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).map ε)).map
         (D.restrictHom (G.obj i).toSpace Yi))
@@ -775,16 +777,16 @@ theorem essSurj_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR)
   have hpk := D.yoneda_stageLegSite_comp_map R hR G hGaff e he ε'
   have hpj := D.yoneda_stageLegSite_comp_map R hR G hGaff e he ε
   refine ⟨A', ⟨(ObjectProperty.fullyFaithfulι _).preimageIso ?_⟩⟩
-  exact (Over.pullbackFactorIso ht).app A ≪≫
+  exact (CategoryTheory.Over.pullbackFactorIso ht).app A ≪≫
     (Over.pullback (yoneda.map (p k))).mapIso
-      ((Over.pullbackFactorIso (rfl : yoneda.map r'.hom ≫
+      ((CategoryTheory.Over.pullbackFactorIso (rfl : yoneda.map r'.hom ≫
           (E'.toSpace ≫ D.neighborhood.toSpace) = _)).app A ≪≫
         (Over.pullback (yoneda.map r'.hom)).mapIso
-          ((Over.pullbackFactorIso (rfl : E'.toSpace ≫ D.neighborhood.toSpace = _)).app A ≪≫
+          ((CategoryTheory.Over.pullbackFactorIso (rfl : E'.toSpace ≫ D.neighborhood.toSpace = _)).app A ≪≫
             (Over.pullback E'.toSpace).mapIso eA ≪≫ eA₁) ≪≫
-        (Over.pullbackFactorIso hrr).symm.app Yj) ≪≫
-    (Over.pullbackFactorIso hpk).symm.app Yj ≪≫
-    (Over.pullbackFactorIso hpj).symm.app Yi.obj ≪≫ ψ'
+        (CategoryTheory.Over.pullbackFactorIso hrr).symm.app Yj) ≪≫
+    (CategoryTheory.Over.pullbackFactorIso hpk).symm.app Yj ≪≫
+    (CategoryTheory.Over.pullbackFactorIso hpj).symm.app Yi.obj ≪≫ ψ'
 
 include hGaff he hIs hμ hGμ in
 /-- **Fullness.** A morphism over `Spec R` comes from a morphism over a stage; transported to a
@@ -801,14 +803,14 @@ theorem full_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR).Fu
   let τ₀ := (G.obj i₀).toSpace ≫ a
   have h₀ : yoneda.map (p i₀) ≫ τ₀ = t := D.yoneda_stageLegSite_comp_toSpace R hR G hGaff e he i₀
   let φO : (Over.pullback t).obj A.obj ⟶ (Over.pullback t).obj A'.obj := φ.hom
-  let φ₀ := (Over.pullbackFactorObjIso h₀ A.obj).inv ≫ φO ≫
-    (Over.pullbackFactorObjIso h₀ A'.obj).hom
+  let φ₀ := (CategoryTheory.Over.pullbackFactorObjIso h₀ A.obj).inv ≫ φO ≫
+    (CategoryTheory.Over.pullbackFactorObjIso h₀ A'.obj).hom
   obtain ⟨j, ε, h', hh'⟩ := hcol.full i₀ (D.stageObj τ₀ A) (D.stageObj τ₀ A')
     (ObjectProperty.homMk φ₀)
   have hpe := D.yoneda_stageLegSite_comp_map R hR G hGaff e he ε
-  have hk : (Over.pullbackFactorObjIso hpe ((Over.pullback τ₀).obj A.obj)).hom ≫
+  have hk : (CategoryTheory.Over.pullbackFactorObjIso hpe ((Over.pullback τ₀).obj A.obj)).hom ≫
       (Over.pullback (yoneda.map (p j))).map h'.hom =
-      φ₀ ≫ (Over.pullbackFactorObjIso hpe ((Over.pullback τ₀).obj A'.obj)).hom := by
+      φ₀ ≫ (CategoryTheory.Over.pullbackFactorObjIso hpe ((Over.pullback τ₀).obj A'.obj)).hom := by
     have hX := FinitePresentationSpacesOver.baseChangeFactorIso_hom_app_left B S hS
       (D.stageLegSite_comp R hR G hGaff e he ε) (D.stageObj τ₀ A)
     have hY := FinitePresentationSpacesOver.baseChangeFactorIso_hom_app_left B S hS
@@ -822,39 +824,39 @@ theorem full_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR).Fu
     (Category.assoc _ _ _).symm.trans (congrArg (· ≫ a) (G.map ε).over)
   have h₂ : yoneda.map (p j) ≫ ((G.obj j).toSpace ≫ a) = t :=
     D.yoneda_stageLegSite_comp_toSpace R hR G hGaff e he j
-  have hφj := Over.eq_pullbackFactor_of_compat h₀ hpe hτj h₂ φO h'.hom hk
+  have hφj := CategoryTheory.Over.eq_pullbackFactor_of_compat h₀ hpe hτj h₂ φO h'.hom hk
   -- refine to a neighbourhood with a single point above `w`
   obtain ⟨E', hE'aff, hE'u, r, k, r', ε', hrr⟩ := D.exists_refinement G hGaff j
   have hpk := D.yoneda_stageLegSite_comp_map R hR G hGaff e he ε'
-  let hj := (Over.pullbackFactorObjIso hτj A.obj).hom ≫ h'.hom ≫
-    (Over.pullbackFactorObjIso hτj A'.obj).inv
+  let hj := (CategoryTheory.Over.pullbackFactorObjIso hτj A.obj).hom ≫ h'.hom ≫
+    (CategoryTheory.Over.pullbackFactorObjIso hτj A'.obj).inv
   have hg' : (yoneda.map (p k) ≫ yoneda.map r'.hom) ≫ yoneda.map r.hom = yoneda.map (p j) :=
     (Category.assoc _ _ _).trans ((congrArg (yoneda.map (p k) ≫ ·) hrr).trans hpk)
   have hτ' : yoneda.map r.hom ≫ ((G.obj j).toSpace ≫ a) = E'.toSpace ≫ a :=
     (Category.assoc _ _ _).symm.trans (congrArg (· ≫ a) r.over)
   have h₂' : (yoneda.map (p k) ≫ yoneda.map r'.hom) ≫ (E'.toSpace ≫ a) = t := by
     rwa [← hτ', ← Category.assoc, hg']
-  have hk2 : (Over.pullbackFactorObjIso hg' ((Over.pullback ((G.obj j).toSpace ≫ a)).obj
+  have hk2 : (CategoryTheory.Over.pullbackFactorObjIso hg' ((Over.pullback ((G.obj j).toSpace ≫ a)).obj
       A.obj)).hom ≫ (Over.pullback (yoneda.map (p k) ≫ yoneda.map r'.hom)).map
         ((Over.pullback (yoneda.map r.hom)).map hj) =
-      ((Over.pullbackFactorObjIso h₂ A.obj).inv ≫ φO ≫
-        (Over.pullbackFactorObjIso h₂ A'.obj).hom) ≫
-        (Over.pullbackFactorObjIso hg' ((Over.pullback ((G.obj j).toSpace ≫ a)).obj
+      ((CategoryTheory.Over.pullbackFactorObjIso h₂ A.obj).inv ≫ φO ≫
+        (CategoryTheory.Over.pullbackFactorObjIso h₂ A'.obj).hom) ≫
+        (CategoryTheory.Over.pullbackFactorObjIso hg' ((Over.pullback ((G.obj j).toSpace ≫ a)).obj
           A'.obj)).hom := by
-    have hc : (Over.pullbackFactorObjIso h₂ A.obj).inv ≫ φO ≫
-        (Over.pullbackFactorObjIso h₂ A'.obj).hom =
+    have hc : (CategoryTheory.Over.pullbackFactorObjIso h₂ A.obj).inv ≫ φO ≫
+        (CategoryTheory.Over.pullbackFactorObjIso h₂ A'.obj).hom =
         (Over.pullback (yoneda.map (p j))).map hj := by
       rw [hφj]
       simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
       rfl
     rw [hc]
-    exact ((Over.pullbackFactorIso hg').hom.naturality hj).symm
-  have hφE := Over.eq_pullbackFactor_of_compat h₂ hg' hτ' h₂' φO
+    exact ((CategoryTheory.Over.pullbackFactorIso hg').hom.naturality hj).symm
+  have hφE := CategoryTheory.Over.eq_pullbackFactor_of_compat h₂ hg' hτ' h₂' φO
     ((Over.pullback (yoneda.map r.hom)).map hj) hk2
   -- lift through the two single-point equivalences
-  let hE := (Over.pullbackFactorObjIso hτ' A.obj).hom ≫ (Over.pullback (yoneda.map r.hom)).map hj ≫
-    (Over.pullbackFactorObjIso hτ' A'.obj).inv
-  let β := Over.pullbackFactorIso (rfl : E'.toSpace ≫ a = E'.toSpace ≫ a)
+  let hE := (CategoryTheory.Over.pullbackFactorObjIso hτ' A.obj).hom ≫ (Over.pullback (yoneda.map r.hom)).map hj ≫
+    (CategoryTheory.Over.pullbackFactorObjIso hτ' A'.obj).inv
+  let β := CategoryTheory.Over.pullbackFactorIso (rfl : E'.toSpace ≫ a = E'.toSpace ≫ a)
   let h₁ := (β.app A.obj).inv ≫ hE ≫ (β.app A'.obj).hom
   obtain ⟨ψ₁, hψ₁⟩ := exists_eq_pullback_map_single B S hS D.nbhdSpace
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint D.isClosed_nbhdPoint E'
@@ -872,11 +874,11 @@ theorem full_henselianBaseChangeFunctor : (D.henselianBaseChangeFunctor R hR).Fu
   refine ⟨ObjectProperty.homMk ψ₀, ?_⟩
   apply ObjectProperty.hom_ext
   change (Over.pullback t).map ψ₀ = φO
-  have hφE' : φO = (Over.pullbackFactorObjIso h₂' A.obj).hom ≫
+  have hφE' : φO = (CategoryTheory.Over.pullbackFactorObjIso h₂' A.obj).hom ≫
       (Over.pullback (yoneda.map (p k) ≫ yoneda.map r'.hom)).map hE ≫
-        (Over.pullbackFactorObjIso h₂' A'.obj).inv := hφE
+        (CategoryTheory.Over.pullbackFactorObjIso h₂' A'.obj).inv := hφE
   rw [hφE', ← hE_eq]
-  exact (Iso.eq_comp_inv _).mpr ((Over.pullbackFactorIso h₂').hom.naturality ψ₀)
+  exact (Iso.eq_comp_inv _).mpr ((CategoryTheory.Over.pullbackFactorIso h₂').hom.naturality ψ₀)
 
 end Equivalence
 
@@ -890,7 +892,7 @@ end Model
 supplied by `ClosedPointNeighborhood.contains_spec_of_isHenselization`. -/
 theorem isEquivalence_henselianBaseChangeFunctor :
     (D.henselianBaseChangeFunctor R hR).IsEquivalence := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj D.neighborhood.scheme) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D.neighborhood.scheme) :=
     D.isAffine_neighborhood
   obtain ⟨I, _, _, G, hGi, hIs, ⟨μ, hμ, hGμ⟩, hGaff, hGfull, hGfaith⟩ :=
     ElementaryEtaleNeighborhood.exists_bounded_cofiltered_initial_affine_model_of_iso B S hS
@@ -923,8 +925,8 @@ include D in
 /-- **The spectrum of a henselization of `𝒪_{W, w}` belongs to the site.** The henselization is the
 colimit of the rings of global sections of a small cofiltered family of étale neighbourhoods of
 `w`, fewer than the cutoff in number and each of size at most one cardinal below the cutoff. -/
-theorem contains_spec_of_isHenselization : B.Contains (Spec (.of R)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj D.neighborhood.scheme) :=
+theorem contains_spec_of_isHenselization : B.Contains (AlgebraicGeometry.Spec (.of R)) := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D.neighborhood.scheme) :=
     D.isAffine_neighborhood
   obtain ⟨I, _, _, G, hGi, hIs, ⟨μ, hμ, hGμ⟩, hGaff, -, -⟩ :=
     ElementaryEtaleNeighborhood.exists_bounded_cofiltered_initial_affine_model_of_iso B S hS
@@ -958,7 +960,7 @@ theorem contains_spec_of_isHenselization : B.Contains (Spec (.of R)) := by
     refine lt_of_le_of_lt (Cardinal.sum_le_sum _ (fun _ ↦ μ) (fun i ↦ hΓ i.unop)) ?_
     rw [Cardinal.sum_const', ← Cardinal.mk_congr (Opposite.equivToOpposite (α := I))]
     exact Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le hIs hμ
-  change (Spec (CommRingCat.of R)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff hR'
 
@@ -981,3 +983,4 @@ end ClosedPointNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

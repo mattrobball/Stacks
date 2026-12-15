@@ -74,7 +74,7 @@ theorem totalChern_eq_one_of_iso_unit (M : Y.Modules)
       ((Scheme.Modules.pullback g).obj M) 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g M 1
   exact GenuineChern.chernFamily_eq_one_of_iso_unit C (g ≫ sY) _
-    ((Scheme.Modules.pullback g).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso g)
+    ((Scheme.Modules.pullback g).mapIso e ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
 
 /-- A module isomorphic to `𝒪_X` is finite locally free of rank one. -/
 private theorem isFiniteLocallyFreeOfRank_one_of_iso_unit {M : Y.Modules}
@@ -90,7 +90,7 @@ private theorem rank_eq_one_add_of_iso_unit (S : ShortComplex Y.Modules) (hS : S
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ (r - 1)] (y : Y) :
     r = 1 + (r - 1) := by
   have := isFiniteLocallyFreeOfRank_one_of_iso_unit e
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique S.X₂ ‹_›
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique S.X₂ ‹_›
     (GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact S hS 1 (r - 1) ‹_› ‹_›) y
 
 /-- **`c(ℰ) = c(ℱ)` along a trivial subsheaf**, in the ring `∏_{p ≥ 0} A^p(X)` of total classes.

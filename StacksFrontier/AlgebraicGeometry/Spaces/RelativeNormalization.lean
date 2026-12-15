@@ -73,9 +73,10 @@ the conditions is not that equivalence, so the tag belongs to the equivalences a
 * [Stacks Project, Tag 035N](https://stacks.math.columbia.edu/tag/035N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
@@ -171,3 +172,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

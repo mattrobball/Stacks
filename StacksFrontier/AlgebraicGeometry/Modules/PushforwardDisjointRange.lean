@@ -19,15 +19,17 @@ the zero section over `V`.
   into the direct image vanishes on sections over such an open.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The preimage of an open disjoint from the set-theoretic image of a morphism of schemes is
 the empty open. -/
@@ -41,7 +43,7 @@ an `𝒪_X`-module has a single section: its sections there are those over the e
 the ring of functions is the zero ring. -/
 public theorem Scheme.Modules.subsingleton_pushforward_sections_of_disjoint_range (f : X ⟶ Y)
     (M : X.Modules) (V : Y.Opens) (hV : (V : Set Y) ∩ Set.range f.base = ∅) :
-    Subsingleton Γ((Scheme.Modules.pushforward f).obj M, V) := by
+    Subsingleton Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M, V) := by
   change Subsingleton Γ(M, f ⁻¹ᵁ V)
   rw [Scheme.Hom.preimage_eq_bot_of_disjoint_range f V hV]
   exact Module.subsingleton Γ(X, ⊥) _
@@ -49,7 +51,7 @@ public theorem Scheme.Modules.subsingleton_pushforward_sections_of_disjoint_rang
 /-- A morphism of `𝒪_Y`-modules into a direct image along `f` kills every section over an open
 disjoint from the set-theoretic image of `f`. -/
 public theorem Scheme.Modules.pushforward_app_eq_zero_of_disjoint_range (f : X ⟶ Y)
-    {M : X.Modules} {N : Y.Modules} (φ : N ⟶ (Scheme.Modules.pushforward f).obj M)
+    {M : X.Modules} {N : Y.Modules} (φ : N ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)
     (V : Y.Opens) (hV : (V : Set Y) ∩ Set.range f.base = ∅) (a : Γ(N, V)) : φ.app V a = 0 :=
   @Subsingleton.elim _
     (Scheme.Modules.subsingleton_pushforward_sections_of_disjoint_range f M V hV) _ _
@@ -57,3 +59,4 @@ public theorem Scheme.Modules.pushforward_app_eq_zero_of_disjoint_range (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

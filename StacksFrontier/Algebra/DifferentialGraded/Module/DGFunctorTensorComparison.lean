@@ -49,7 +49,8 @@ natural against homogeneous morphisms of every degree, and it is the unit isomor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe u
 
@@ -461,3 +462,4 @@ theorem isIso_dgFunctorTensorComparisonHom_shift_regular (n : ℤ) :
     (homogeneousMapToShift_comp_fromShift _ n) (homogeneousMapFromShift_comp_toShift _ n) h0)
 
 end DifferentialGraded.Bimodule
+end Stacks

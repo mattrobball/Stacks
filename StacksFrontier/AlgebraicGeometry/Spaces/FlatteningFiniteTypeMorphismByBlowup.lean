@@ -46,15 +46,17 @@ embedding.
 * [Stacks Project, Tag 07VR](https://stacks.math.columbia.edu/tag/07VR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flattening a morphism of finite type by blowing up (the content of Stacks 087E).**  Let
 `f : X ⟶ A` be a morphism of algebraic spaces over `S` and let `U ⊆ A` be an open subspace.
@@ -67,7 +69,7 @@ finitely presented centre `Z` whose points avoid those of `U`, such that the str
 See the module documentation for the argument. -/
 theorem
     exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToBlowUp_of_isFiniteType
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A X : AlgebraicSpaces B S hS} (f : X ⟶ A) (U : OpenSubspaces B S hS A.obj)
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -87,9 +89,9 @@ theorem
   have hWqc : IsQuasiCompactSpace B S hS (yoneda.obj W₀) :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS W₀ hW₀
   have hWsp : IsAlgebraicSpace B S hS (yoneda.obj W₀) := isAlgebraicSpace_yoneda B S hS W₀
-  have hXW : IsAlgebraicSpace B S hS (pullback f.hom w) :=
+  have hXW : IsAlgebraicSpace B S hS (Limits.pullback f.hom w) :=
     isAlgebraicSpace_pullback B S hS f.hom w X.property hWsp A.property
-  have hXWqc : IsQuasiCompactSpace B S hS (pullback f.hom w) :=
+  have hXWqc : IsQuasiCompactSpace B S hS (Limits.pullback f.hom w) :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS hWsp hWqc
       (isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback f.hom w) hft.2)
   obtain ⟨V₀, v, hV₀, hvs, hve⟩ :=
@@ -150,9 +152,9 @@ theorem
   have hsqg := AlgebraicSpaces.isPullback_hom B S hS
     (AlgebraicSpaces.isPullback_fiberProduct B S hS g U.toSpaceι)
   have hu : u.hom ≫ f.hom = W.val.ι ≫ g.hom := congrArg (fun k => k.hom) hcomm
-  have hXU : IsAlgebraicSpace B S hS (pullback f.hom U.val.ι) :=
+  have hXU : IsAlgebraicSpace B S hS (Limits.pullback f.hom U.val.ι) :=
     isAlgebraicSpace_pullback B S hS f.hom U.val.ι X.property U.property.1 A.property
-  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ pullback f.hom U.val.ι :=
+  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ Limits.pullback f.hom U.val.ι :=
     pullback.lift (W.val.fromPreimage (restrictOverι g U).hom ≫ u.hom)
       ((W.val.preimage (restrictOverι g U).hom).ι ≫ (restrictOverHom g U).hom) (by
         rw [Category.assoc, hu, ← Category.assoc,
@@ -167,7 +169,7 @@ theorem
     have houter : IsPullback (t ≫ pullback.snd f.hom U.val.ι)
         (W.val.fromPreimage (restrictOverι g U).hom) U.val.ι (u.hom ≫ f.hom) := by
       rw [ht_snd, hu]
-      exact (Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
+      exact (CategoryTheory.Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
         hsqg.flip
     exact IsPullback.of_right houter (pullback.lift_fst _ _ _)
       (IsPullback.of_hasPullback f.hom U.val.ι).flip
@@ -209,3 +211,4 @@ theorem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,15 +53,17 @@ is cartesian over the morphism of the bases.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped symmDiff
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -80,7 +82,7 @@ def restrict (Z : FinitePartFibre B S hS f a) (h : T' ⟶ T) :
     (isAlgebraicSpace_ambient B S hS f a) (isAlgebraicSpace_ambient B S hS f (h ≫ a)) Z.isOpen
   finite_projection :=
     isFinite_of_isPullback B S hS
-      ((Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f a h) Z.subspace).paste_vert
+      ((CategoryTheory.Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f a h) Z.subspace).paste_vert
         (isPullback_baseChangeAmbientMap B S hS f a h)) Z.finite_projection
 
 /-- The point set of a restriction is the preimage of the point set. -/
@@ -139,3 +141,4 @@ end FinitePartFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,14 +38,16 @@ equalities of elements of the sigma type, reduced to equalities of transports.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -273,9 +275,9 @@ theorem evenDeRhamAlgebraMap_mem_grade_zero (r : (underlyingRingSheaf A).obj.obj
 
 /-! ### Ring homomorphisms -/
 
-variable {X' : RingedSpace.{u, u}} {A' : TopCat.Sheaf CommRingCat.{u} X'.carrier}
+variable {X' : AlgebraicGeometry.RingedSpace.{u, u}} {A' : TopCat.Sheaf CommRingCat.{u} X'.carrier}
   {φ' : A' ⟶ X'.sheaf}
-  (B' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X'.carrier) (moduleOfDifferentials.{u, u, u} φ'))
   (D' : DeRhamDifferential B')
 
@@ -326,3 +328,4 @@ theorem evenDeRhamRingHom_mem_grade
   exact ⟨P _ x, (evenDeRhamRingHom_of B D B' D' P hone hmul i x).symm⟩
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

@@ -59,7 +59,7 @@ theorem isFiniteTypeLocallyConstant_inverseImage_opensι_of_subset {T W : Scheme
 /-- **Two constructible sheaves on a nonempty reduced Noetherian scheme are locally constant of
 finite type on a common nonempty open**: a neighbourhood of a generic point. -/
 theorem exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule {T : Scheme.{u}}
-    [IsNoetherian T] [IsReduced T] [Nonempty T] {A A' : EtaleModules.{u, 0} Λ T}
+    [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsReduced T] [Nonempty T] {A A' : EtaleModules.{u, 0} Λ T}
     (hA : IsConstructibleEtaleModule Λ A) (hA' : IsConstructibleEtaleModule Λ A') :
     ∃ U : T.Opens, (U : Set T).Nonempty ∧
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.toScheme.smallEtaleTopology
@@ -67,9 +67,9 @@ theorem exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule {
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.toScheme.smallEtaleTopology
         ((etaleModuleInverseImage.{u, 0} Λ U.ι).obj A') := by
   have : IsNoetherianRing Λ := inferInstance
-  let B := BigEtaleSite.containing T
-  have hTB : B.Contains T := BigEtaleSite.contains_containing T
-  have : IsReduced (B.obj T hTB).obj := ‹IsReduced T›
+  let B := AlgebraicGeometry.BigEtaleSite.containing T
+  have hTB : B.Contains T := AlgebraicGeometry.BigEtaleSite.contains_containing T
+  have : AlgebraicGeometry.IsReduced (B.obj T hTB).obj := ‹AlgebraicGeometry.IsReduced T›
   obtain ⟨η, hη⟩ : (genericPoints T).Nonempty := by
     rw [← Set.ne_empty_iff_nonempty]
     intro he
@@ -96,7 +96,7 @@ theorem exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule {
 of a reduced closed subscheme: the restriction along `U.ι ≫ i` of `A` and of `A'` is locally
 constant of finite type. -/
 theorem exists_opens_isFiniteTypeLocallyConstant_comp_of_isConstructibleEtaleModule
-    {S T : Scheme.{u}} [IsNoetherian S] (i : T ⟶ S) [IsClosedImmersion i] [IsReduced T]
+    {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (i : T ⟶ S) [IsClosedImmersion i] [AlgebraicGeometry.IsReduced T]
     [Nonempty T] {A A' : EtaleModules.{u, 0} Λ S}
     (hA : IsConstructibleEtaleModule Λ A) (hA' : IsConstructibleEtaleModule Λ A') :
     ∃ U : T.Opens, (U : Set T).Nonempty ∧
@@ -104,7 +104,7 @@ theorem exists_opens_isFiniteTypeLocallyConstant_comp_of_isConstructibleEtaleMod
         ((etaleModuleInverseImage.{u, 0} Λ (U.ι ≫ i)).obj A) ∧
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.toScheme.smallEtaleTopology
         ((etaleModuleInverseImage.{u, 0} Λ (U.ι ≫ i)).obj A') := by
-  have : IsNoetherian T := isNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i
   obtain ⟨U, hU, h₁, h₂⟩ :=
     exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule Λ
       (isConstructibleEtaleModule_etaleModuleInverseImage Λ i A hA)
@@ -117,7 +117,7 @@ theorem exists_opens_isFiniteTypeLocallyConstant_comp_of_isConstructibleEtaleMod
 
 /-- **The kernel of a morphism of constructible sheaves is constructible**, on a Noetherian
 scheme, for a finite coefficient ring `Λ : Type`. -/
-theorem isConstructibleEtaleModule_kernel_of_isConstructible {S : Scheme.{u}} [IsNoetherian S]
+theorem isConstructibleEtaleModule_kernel_of_isConstructible {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {A A' : EtaleModules.{u, 0} Λ S} (f : A ⟶ A') (hA : IsConstructibleEtaleModule Λ A)
     (hA' : IsConstructibleEtaleModule Λ A') : IsConstructibleEtaleModule Λ (kernel f) := by
   have : IsNoetherianRing Λ := inferInstance
@@ -134,7 +134,7 @@ theorem isConstructibleEtaleModule_kernel_of_isConstructible {S : Scheme.{u}} [I
 
 /-- **The cokernel of a morphism of constructible sheaves is constructible**, on a Noetherian
 scheme, for a finite coefficient ring `Λ : Type`. -/
-theorem isConstructibleEtaleModule_cokernel_of_isConstructible {S : Scheme.{u}} [IsNoetherian S]
+theorem isConstructibleEtaleModule_cokernel_of_isConstructible {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {A A' : EtaleModules.{u, 0} Λ S} (f : A ⟶ A') (hA : IsConstructibleEtaleModule Λ A)
     (hA' : IsConstructibleEtaleModule Λ A') : IsConstructibleEtaleModule Λ (cokernel f) := by
   have : IsNoetherianRing Λ := inferInstance

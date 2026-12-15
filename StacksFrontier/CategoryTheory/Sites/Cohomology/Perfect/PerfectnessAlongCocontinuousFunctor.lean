@@ -49,9 +49,10 @@ the square holds with the identity comparison of sections.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uX vX uY vY w dX dY
 
@@ -200,3 +201,4 @@ end Cocontinuous
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -48,14 +48,16 @@ an isomorphism by Stacks 0DJA (2).
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open StacksDraft.TorAmplitude
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedInternalHomPullback
 open RingTheory.TorIndependence
@@ -64,7 +66,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 private instance (h : X' ⟶ X) : (derivedPullback h.toLRSHom.toShHom).CommShift ℤ :=
   Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift h.toLRSHom.toShHom
@@ -111,7 +113,7 @@ theorem baseChangeSheafHomComparison_comp_map_op (h : X' ⟶ X)
 
 /-- Taking stalks commutes with cohomology: a morphism of `D(𝒪_Z)` invertible on cohomology in
 degree `n` has invertible stalks on cohomology in degree `n`. -/
-private theorem isIso_homologyMap_derivedStalkFunctor_map {Z : Scheme.{u}}
+private theorem isIso_homologyMap_derivedStalkFunctor_map {Z : AlgebraicGeometry.Scheme.{u}}
     [HasDerivedCategory.{w} Z.Modules] {z : Z}
     [HasDerivedCategory.{w} (ModuleCat.{u} (Z.presheaf.stalk z))]
     {A B : DerivedCategory Z.Modules} (v : A ⟶ B) (n : ℤ)
@@ -231,3 +233,4 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_approximat
 end AlgebraicGeometry
 
 end
+end Stacks

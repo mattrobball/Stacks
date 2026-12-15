@@ -20,49 +20,51 @@ transformation whose components are equivalences induces an equivalence.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {I : Type*} [Category* I] {F G : I ⥤ Cat.{v, u}} (α : F ⟶ G)
 
 /-- `Grothendieck.map α` is faithful when every component of `α` is. -/
 theorem faithful_map_of_forall_faithful_mapEquivalence [∀ c, (α.app c).toFunctor.Faithful] :
-    (map α).Faithful where
+    (CategoryTheory.Grothendieck.map α).Faithful where
   map_injective {X Y} f g h := by
     obtain ⟨b, f'⟩ := f
     obtain ⟨b', g'⟩ := g
-    have hb : b = b' := congrArg Hom.base h
+    have hb : b = b' := congrArg CategoryTheory.Grothendieck.Hom.base h
     subst hb
     have h' := Grothendieck.congr h
-    simp only [map_map_fiber] at h'
+    simp only [CategoryTheory.Grothendieck.map_map_fiber] at h'
     have := (α.app Y.base).toFunctor.map_injective
       ((cancel_epi _).1 (h'.trans (eqToHom_trans_assoc _ _ _)))
     subst this
     rfl
 
 /-- `Grothendieck.map α` is full when every component of `α` is. -/
-theorem full_map_of_forall_full_mapEquivalence [∀ c, (α.app c).toFunctor.Full] : (map α).Full where
+theorem full_map_of_forall_full_mapEquivalence [∀ c, (α.app c).toFunctor.Full] : (CategoryTheory.Grothendieck.map α).Full where
   map_surjective {X Y} g := by
     obtain ⟨b, g'⟩ := g
     refine ⟨⟨b, (α.app Y.base).toFunctor.preimage
       (eqToHom congr(($(α.naturality b)).toFunctor.obj X.fiber) ≫ g')⟩, ?_⟩
     refine Grothendieck.ext _ _ rfl ?_
-    simp only [map_map_fiber, Functor.map_preimage]
+    simp only [CategoryTheory.Grothendieck.map_map_fiber, Functor.map_preimage]
     exact (eqToHom_trans_assoc _ _ _).trans ((eqToHom_trans_assoc _ _ _).trans
       ((congrArg (· ≫ g') (eqToHom_refl _ _)).trans (Category.id_comp g')))
 
 /-- `Grothendieck.map α` is essentially surjective when every component of `α` is. -/
-theorem essSurj_map_mapEquivalence [∀ c, (α.app c).toFunctor.EssSurj] : (map α).EssSurj where
+theorem essSurj_map_mapEquivalence [∀ c, (α.app c).toFunctor.EssSurj] : (CategoryTheory.Grothendieck.map α).EssSurj where
   mem_essImage Y :=
     ⟨⟨Y.base, (α.app Y.base).toFunctor.objPreimage Y.fiber⟩,
-      ⟨(ι G Y.base).mapIso ((α.app Y.base).toFunctor.objObjPreimageIso Y.fiber)⟩⟩
+      ⟨(CategoryTheory.Grothendieck.ι G Y.base).mapIso ((α.app Y.base).toFunctor.objObjPreimageIso Y.fiber)⟩⟩
 
 /-- `Grothendieck.map α` is an equivalence when every component of `α` is. -/
 theorem isEquivalence_map_mapEquivalence [∀ c, (α.app c).toFunctor.IsEquivalence] :
-    (map α).IsEquivalence :=
+    (CategoryTheory.Grothendieck.map α).IsEquivalence :=
   have := faithful_map_of_forall_faithful_mapEquivalence α
   have := full_map_of_forall_full_mapEquivalence α
   have := essSurj_map_mapEquivalence α
@@ -70,9 +72,10 @@ theorem isEquivalence_map_mapEquivalence [∀ c, (α.app c).toFunctor.IsEquivale
 
 /-- `Grothendieck.map α` preserves morphisms with invertible fibre component. -/
 theorem isIso_map_map_fiber_mapEquivalence {X Y : Grothendieck F} (f : X ⟶ Y) [IsIso f.fiber] :
-    IsIso ((map α).map f).fiber := by
-  simp only [map_map_fiber]
+    IsIso ((CategoryTheory.Grothendieck.map α).map f).fiber := by
+  simp only [CategoryTheory.Grothendieck.map_map_fiber]
   refine IsIso.comp_isIso' ?_ (Functor.map_isIso _ f.fiber)
   exact (eqToIso congr(($(α.naturality f.base)).toFunctor.obj X.fiber).symm).isIso_hom
 
 end CategoryTheory.Grothendieck
+end Stacks

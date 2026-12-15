@@ -32,15 +32,17 @@ nonempty.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -91,7 +93,7 @@ instance instPreservesBinaryProductsInclusion :
 end SmallEtale
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- The functor `F_étale ⥤ 𝒳` preserves binary products: it is the inclusion of the étale charts
 into all scheme charts, which preserves them, followed by two equivalences. -/
@@ -100,7 +102,7 @@ instance restrictionFunctor_preservesBinaryProducts :
   letI : e.inv.functor.IsEquivalence := inferInstanceAs e.toEquivalence.inverse.IsEquivalence
   inferInstanceAs (PreservesLimitsOfShape (Discrete WalkingPair)
     (SmallEtale.inclusion B S hS F ⋙
-      PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
+      CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
 
 /-- The functor `F_étale ⥤ 𝒳` preserves equalizers: the small étale site has fibre products and
 binary products, and the functor preserves both. -/
@@ -119,3 +121,4 @@ instance restrictionFunctor_isCofilteredOrEmpty (X : 𝒳) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

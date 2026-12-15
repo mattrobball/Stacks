@@ -36,6 +36,7 @@ the other adjunction, and each of the two other adjunctions computes that transp
   with the sections at a terminal object `T` is the restriction map to `T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v u₂ v₂
@@ -43,6 +44,7 @@ universe u v u₂ v₂
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Type u₂} [Category.{v₂} A] [HasWeakSheafify J A]
@@ -66,9 +68,9 @@ private theorem rightAdjointUniq_hom_app_eq_homEquiv
     [HasGlobalSectionsFunctor J A] {R : Sheaf J A ⥤ A}
     (adj : constantSheaf J A ⊣ R) (F : Sheaf J A) :
     (Adjunction.rightAdjointUniq (constantSheafΓAdj J A) adj).hom.app F =
-      adj.homEquiv ((Γ J A).obj F) F ((constantSheafΓAdj J A).counit.app F) := by
+      adj.homEquiv ((CategoryTheory.Sheaf.Γ J A).obj F) F ((constantSheafΓAdj J A).counit.app F) := by
   have h := homEquiv_comp_rightAdjointUniq_hom_app (constantSheafΓAdj J A) adj
-    ((Γ J A).obj F) F ((constantSheafΓAdj J A).counit.app F)
+    ((CategoryTheory.Sheaf.Γ J A).obj F) F ((constantSheafΓAdj J A).counit.app F)
   rwa [Adjunction.homEquiv_unit, Adjunction.right_triangle_components, Category.id_comp] at h
 
 /-- Transposing along the adjunction `const ⊣ lim` and projecting to the component at `U` is
@@ -102,15 +104,15 @@ private theorem comp_homEquiv_terminal [HasTerminal C] {T : C} (hT : IsTerminal 
 /-- The restriction map out of global sections is the transpose along sheafification of the
 counit of `constantSheaf ⊣ Γ`, read at `U`. -/
 private theorem ΓRes_eq [HasGlobalSectionsFunctor J A] (F : Sheaf J A) (U : Cᵒᵖ) :
-    ΓRes F U =
-      ((sheafificationAdjunction J A).homEquiv ((Functor.const Cᵒᵖ).obj ((Γ J A).obj F)) F
+    CategoryTheory.Sheaf.ΓRes F U =
+      ((sheafificationAdjunction J A).homEquiv ((Functor.const Cᵒᵖ).obj ((CategoryTheory.Sheaf.Γ J A).obj F)) F
         ((constantSheafΓAdj J A).counit.app F)).app U := by
-  have hc : ((constantSheafΓAdj J A).homEquiv ((Γ J A).obj F) F).symm (𝟙 _) =
+  have hc : ((constantSheafΓAdj J A).homEquiv ((CategoryTheory.Sheaf.Γ J A).obj F) F).symm (𝟙 _) =
       (constantSheafΓAdj J A).counit.app F := by
-    rw [Adjunction.homEquiv_counit, Functor.map_id, Category.id_comp]
+    rw [Adjunction.homEquiv_counit, CategoryTheory.Functor.map_id, Category.id_comp]
   exact congrArg
     (fun z ↦ ((sheafificationAdjunction J A).homEquiv
-      ((Functor.const Cᵒᵖ).obj ((Γ J A).obj F)) F z).app U) hc
+      ((Functor.const Cᵒᵖ).obj ((CategoryTheory.Sheaf.Γ J A).obj F)) F z).app U) hc
 
 /-- **The comparison `Γ(F) ≅ lim F` is compatible with restriction.**  Composed with the
 projection of the limit of the underlying presheaf at an object `U`, the isomorphism
@@ -122,10 +124,10 @@ as a limit of the underlying presheaf with the restriction maps as its legs, and
 says that the isomorphism to `lim` is the comparison of those two limiting cones. -/
 @[reassoc (attr := simp)]
 theorem ΓNatIsoLim_hom_app_comp_π [HasLimitsOfShape Cᵒᵖ A] (F : Sheaf J A) (U : Cᵒᵖ) :
-    (ΓNatIsoLim J A).hom.app F ≫ limit.π F.obj U = ΓRes F U := by
+    (CategoryTheory.Sheaf.ΓNatIsoLim J A).hom.app F ≫ limit.π F.obj U = CategoryTheory.Sheaf.ΓRes F U := by
   refine .trans (congrArg (· ≫ limit.π F.obj U) (rightAdjointUniq_hom_app_eq_homEquiv
     (constLimAdj.comp (sheafificationAdjunction J A)) F)) ?_
-  exact .trans (comp_homEquiv_comp_π ((Γ J A).obj F) F
+  exact .trans (comp_homEquiv_comp_π ((CategoryTheory.Sheaf.Γ J A).obj F) F
     ((constantSheafΓAdj J A).counit.app F) U) (ΓRes_eq F U).symm
 
 /-- **The comparison `Γ(F) ≅ F(T)` at a terminal object `T` of the site is the restriction map.**
@@ -134,11 +136,12 @@ terminal object; the identification is `CategoryTheory.Sheaf.ΓRes` at that obje
 @[simp]
 theorem ΓNatIsoSheafSections_hom_app_general [HasTerminal C] {T : C} (hT : IsTerminal T)
     (F : Sheaf J A) :
-    (ΓNatIsoSheafSections J A hT).hom.app F = ΓRes F (op T) := by
+    (CategoryTheory.Sheaf.ΓNatIsoSheafSections J A hT).hom.app F = CategoryTheory.Sheaf.ΓRes F (op T) := by
   refine .trans (rightAdjointUniq_hom_app_eq_homEquiv (constantSheafAdj J A hT) F) ?_
-  exact .trans (comp_homEquiv_terminal hT ((Γ J A).obj F) F
+  exact .trans (comp_homEquiv_terminal hT ((CategoryTheory.Sheaf.Γ J A).obj F) F
     ((constantSheafΓAdj J A).counit.app F)) (ΓRes_eq F (op T)).symm
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

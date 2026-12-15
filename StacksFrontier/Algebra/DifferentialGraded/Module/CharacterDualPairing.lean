@@ -74,14 +74,16 @@ complexes of abelian groups in `Type u`, while `ℚ/ℤ` lives in `Type 0`.
 * [Stacks Project, Tag 09LL](https://stacks.math.columbia.edu/tag/09LL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u v
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 variable {R : Type u} [CommRing R] {Y : Type u} [AddCommGroup Y] [Module R Y]
 
@@ -806,3 +808,4 @@ end SecondEquality
 end DifferentialGraded
 
 end
+end Stacks

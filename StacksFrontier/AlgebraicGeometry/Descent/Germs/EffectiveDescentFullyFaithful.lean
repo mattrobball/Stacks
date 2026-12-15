@@ -40,6 +40,7 @@ morphism of the canonical descent data of two `S`-schemes comes from a unique mo
 * [Stacks Project, Tag 023Z](https://stacks.math.columbia.edu/tag/023Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -47,46 +48,47 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The trivial-descent-datum functor is fully faithful: a morphism of trivial descent data is
 the single morphism of `S`-schemes it carries at the sole index. -/
-def trivialFunctorFullyFaithful (S : Scheme.{u}) : (trivialFunctor S).FullyFaithful where
+def trivialFunctorFullyFaithful (S : AlgebraicGeometry.Scheme.{u}) : (trivialFunctor S).FullyFaithful where
   preimage φ := φ.hom ()
   map_preimage φ := by ext i; rfl
   preimage_map g := rfl
 
 /-- The trivial-descent-datum functor is full. -/
-instance (S : Scheme.{u}) : (trivialFunctor S).Full :=
+instance (S : AlgebraicGeometry.Scheme.{u}) : (trivialFunctor S).Full :=
   (trivialFunctorFullyFaithful S).full
 
 /-- The trivial-descent-datum functor is faithful. -/
-instance (S : Scheme.{u}) : (trivialFunctor S).Faithful :=
+instance (S : AlgebraicGeometry.Scheme.{u}) : (trivialFunctor S).Faithful :=
   (trivialFunctorFullyFaithful S).faithful
 
 /-- If `f : X ⟶ S` is a one-element fpqc covering of `S`, then the functor sending a scheme over
 `S` to its canonical descent datum relative to `f` is fully faithful. -/
-theorem canonicalFunctor_fullyFaithful {S X : Scheme.{u}} (f : X ⟶ S)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage S) :
+theorem canonicalFunctor_fullyFaithful {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Nonempty ((canonicalFunctor f).FullyFaithful) :=
   (pullbackFunctor_fullyFaithful_of_fpqc (pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)) hcover).map
     (trivialFunctorFullyFaithful S).comp
 
 /-- If `f : X ⟶ S` is surjective, quasi-compact and flat, then the canonical-descent-datum
 functor relative to `f` is fully faithful. -/
-theorem canonicalFunctor_fullyFaithful_of_flat {S X : Scheme.{u}} (f : X ⟶ S)
-    [Surjective f] [QuasiCompact f] [Flat f] :
+theorem canonicalFunctor_fullyFaithful_of_flat {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f] :
     Nonempty ((canonicalFunctor f).FullyFaithful) :=
   canonicalFunctor_fullyFaithful f f.singleton_mem_fpqcPrecoverage
 
 /-- If `f : X ⟶ S` is surjective and finite locally free, then the canonical-descent-datum
 functor relative to `f` is fully faithful. -/
-theorem canonicalFunctor_fullyFaithful_of_isFiniteLocallyFree {S X : Scheme.{u}} (f : X ⟶ S)
-    [Surjective f] [Stacks.Morphisms.IsFiniteLocallyFree f] :
+theorem canonicalFunctor_fullyFaithful_of_isFiniteLocallyFree {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Surjective f] [Stacks.Morphisms.IsFiniteLocallyFree f] :
     Nonempty ((canonicalFunctor f).FullyFaithful) :=
-  have : IsFinite f := Stacks.Morphisms.IsFiniteLocallyFree.isFinite f
-  have : Flat f := Stacks.Morphisms.IsFiniteLocallyFree.flat f
+  have : AlgebraicGeometry.IsFinite f := Stacks.Morphisms.IsFiniteLocallyFree.isFinite f
+  have : AlgebraicGeometry.Flat f := Stacks.Morphisms.IsFiniteLocallyFree.flat f
   canonicalFunctor_fullyFaithful_of_flat f
 
 /-- **Fpqc descent for morphisms of schemes along a one-element covering.** Let `f : X ⟶ S` be a
@@ -94,8 +96,8 @@ one-element fpqc covering of `S` and let `W` and `W'` be schemes over `S`. A mor
 `W ×_S X ⟶ W' ×_S X` over `X` which is compatible with the canonical descent data of `W` and `W'`
 relative to `f` is the base change of exactly one morphism `W ⟶ W'` over `S`. -/
 @[sga "1 VIII 5.2"]
-theorem existsUnique_hom_of_canonicalFunctor_map {S X : Scheme.{u}} (f : X ⟶ S)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage S) {W W' : Over S}
+theorem existsUnique_hom_of_canonicalFunctor_map {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {W W' : Over S}
     (ψ₀ : (canonicalFunctor f).obj W ⟶ (canonicalFunctor f).obj W') :
     ∃! ψ : W ⟶ W', (canonicalFunctor f).map ψ = ψ₀ := by
   obtain ⟨hC⟩ := canonicalFunctor_fullyFaithful f hcover
@@ -106,3 +108,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

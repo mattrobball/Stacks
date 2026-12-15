@@ -42,7 +42,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 local notation "𝕎" => WittVector p
 
 /-- The Witt vector Frobenius commutes with the map induced by a ring map. -/
-theorem map_frobenius {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : 𝕎 A) :
+theorem _root_.Stacks.WittVector.map_frobenius {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : 𝕎 A) :
     map f (frobenius x) = frobenius (map f x) := by
   ext n
   rw [map_coeff, coeff_frobenius, coeff_frobenius, MvPolynomial.map_aeval,
@@ -84,7 +84,7 @@ theorem isEmpty_algHom_of_artinSchreierWitt_cocycle (R : Type*) [CommRing R] [Is
     (ha : ∀ j n, (a j).coeff n ∈ awaySubring (FractionRing S) (w j))
     (hb : ∀ i j n, (b i j).coeff n ∈ awaySubring (FractionRing S) (w i * w j))
     (hcoc : ∀ i j k, b i j + b j k = b i k)
-    (hab : ∀ i j, frobenius (b i j) - b i j = a i - a j) (j₀ : ι)
+    (hab : ∀ i j, WittVector.frobenius (b i j) - b i j = a i - a j) (j₀ : ι)
     (h₀ : ∀ h : FractionRing S, h ^ p - h ≠ (a j₀).coeff 0) (T : Type*) [CommRing T]
     [Nontrivial T] [Algebra R T] [Module.Free R T] [Module.Finite R T] :
     IsEmpty (S →ₐ[R] T) := by
@@ -120,18 +120,18 @@ theorem isEmpty_algHom_of_artinSchreierWitt_cocycle (R : Type*) [CommRing R] [Is
     have h := Ideal.mem_map_of_mem φ hn
     rw [Ideal.map_span, ← Set.range_comp, map_pow, φ.commutes] at h
     exact ⟨n, h⟩
-  have hsurj : ∀ z ∈ coeffSubring p (algebraMap T Ω).range,
-      ∃ e ∈ coeffSubring p (algebraMap T Ω).range, frobenius e - e = z := by
+  have hsurj : ∀ z ∈ WittVector.coeffSubring p (algebraMap T Ω).range,
+      ∃ e ∈ WittVector.coeffSubring p (algebraMap T Ω).range, WittVector.frobenius e - e = z := by
     intro z hz
-    choose t ht using fun n ↦ RingHom.mem_range.1 (mem_coeffSubring_iff.1 hz n)
+    choose t ht using fun n ↦ RingHom.mem_range.1 (WittVector.mem_coeffSubring_iff.1 hz n)
     obtain ⟨e, he⟩ := exists_frobenius_sub_self_eq_of_henselianLocalRing (p := p) R (T := T)
       (mk p t)
-    refine ⟨map (algebraMap T Ω) e, mem_coeffSubring_iff.2 fun n ↦
+    refine ⟨map (algebraMap T Ω) e, WittVector.mem_coeffSubring_iff.2 fun n ↦
       RingHom.mem_range.2 ⟨e.coeff n, (map_coeff _ _ _).symm⟩, ?_⟩
-    rw [← map_frobenius, ← map_sub, he]
+    rw [← WittVector.map_frobenius, ← map_sub, he]
     ext n
     rw [map_coeff, coeff_mk, ht]
-  obtain ⟨θ, -, hθ⟩ := exists_frobenius_sub_self_eq_of_cech (p := p)
+  obtain ⟨θ, -, hθ⟩ := WittVector.exists_frobenius_sub_self_eq_of_cech (p := p)
     (A := (algebraMap T Ω).range) (Aᵢ := fun j ↦ awaySubring Ω (y j))
     (B := fun i j ↦ awaySubring Ω (y i * y j))
     (fun i j ↦ awaySubring_le_awaySubring_mul _ _)
@@ -143,7 +143,7 @@ theorem isEmpty_algHom_of_artinSchreierWitt_cocycle (R : Type*) [CommRing R] [Is
     (fun j n ↦ by rw [map_coeff]; exact hmem _ _ (ha j n))
     (fun i j n ↦ by rw [map_coeff]; simpa only [map_mul] using hmem _ _ (hb i j n))
     (fun i j k ↦ by rw [← map_add, hcoc])
-    (fun i j ↦ by rw [← map_frobenius, ← map_sub, ← map_sub, hab]) j₀
+    (fun i j ↦ by rw [← WittVector.map_frobenius, ← map_sub, ← map_sub, hab]) j₀
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal T
   obtain ⟨𝔮, h𝔮, -⟩ := Ideal.exists_minimalPrimes_le (J := 𝔪) bot_le
   have : 𝔮.IsPrime := h𝔮.1.1
@@ -179,9 +179,9 @@ theorem isEmpty_algHom_of_artinSchreierWitt_cocycle (R : Type*) [CommRing R] [Is
     rw [RingHom.comp_apply, RingHom.comp_apply, hψ, IsLocalization.lift_eq, RingHom.comp_apply,
       RingHom.comp_apply, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply S D L]
     rfl
-  refine frobenius_sub_self_ne_map_of_coeff_zero_not_mem (K := FractionRing S) (L := L) (a j₀) h₀
+  refine WittVector.frobenius_sub_self_ne_map_of_coeff_zero_not_mem (K := FractionRing S) (L := L) (a j₀) h₀
     (map ρ θ) ?_
-  rw [← map_frobenius, ← map_sub, hθ]
+  rw [← WittVector.map_frobenius, ← map_sub, hθ]
   ext n
   rw [map_coeff, map_coeff, map_coeff, ← hρψ]
   rfl

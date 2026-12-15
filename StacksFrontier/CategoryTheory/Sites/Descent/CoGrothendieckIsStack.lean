@@ -56,11 +56,13 @@ Passing from the presieve statement to the topology statement in both directions
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Functor.IsFibered Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered Opposite
 
 universe w v₁ u₁ v₂ u₂
 
@@ -75,7 +77,7 @@ equivalence.**  This is the instance Mathlib attaches to
 pullback pseudofunctor uses. -/
 @[sga "4 VI 7.1.4" "partial", sga "4 XVII 2.2.12" "partial", sga "4 XVII 3.3.3" "Reverse direction"]
 instance isEquivalence_fiberFunctor (S : 𝒮) : (fiberFunctor F S).IsEquivalence :=
-  inferInstanceAs (Fiber.inducedFunctor (comp_const F S)).IsEquivalence
+  inferInstanceAs (Fiber.inducedFunctor (Pseudofunctor.CoGrothendieck.comp_const F S)).IsEquivalence
 
 /-- Every component of
 `CategoryTheory.Pseudofunctor.CoGrothendieck.pullbackCmpStrongTrans` is an equivalence: it is
@@ -90,9 +92,9 @@ lemma isEquivalence_pullbackCmpStrongTrans_app (a : LocallyDiscrete 𝒮ᵒᵖ) 
 exactly when `F` is.**  This is the transport of being a stack along
 `CategoryTheory.Pseudofunctor.CoGrothendieck.pullbackCmpStrongTrans`. -/
 lemma isStackFor_forget_iff {S : 𝒮} (R : Presieve S) :
-    (pullbackPseudofunctor (forget F)).IsStackFor R ↔ F.IsStackFor R :=
-  ((pullbackCmpStrongTrans F).isStackFor_iff_of_app_isEquivalence
-    (isEquivalence_pullbackCmpStrongTrans_app F) R).symm
+    (Functor.IsFibered.pullbackPseudofunctor (Pseudofunctor.CoGrothendieck.forget F)).IsStackFor R ↔ F.IsStackFor R :=
+  ((StrongTrans.isStackFor_iff_of_app_isEquivalence (pullbackCmpStrongTrans F)
+    (isEquivalence_pullbackCmpStrongTrans_app F) R)).symm
 
 /-- **The Grothendieck construction of `F` is a stack in the sense of Stacks 026F exactly when `F`
 is a stack.**
@@ -103,11 +105,11 @@ pseudofunctor being a stack, and
 `CategoryTheory.Pseudofunctor.CoGrothendieck.isStackFor_forget_iff` identifies its presieve
 conditions with those of `F`. -/
 theorem isStack_forget_iff (J : GrothendieckTopology 𝒮) :
-    (forget F).IsStack J ↔ F.IsStack J := by
+    (Functor.IsStack (Pseudofunctor.CoGrothendieck.forget F) J) ↔ F.IsStack J := by
   rw [← Functor.isStack_pullbackPseudofunctor_iff]
-  exact ⟨fun _ ↦ IsStack.of_isStackFor fun _ R hR ↦
-      (isStackFor_forget_iff F R.arrows).1 ((pullbackPseudofunctor (forget F)).isStackFor' R hR),
-    fun _ ↦ IsStack.of_isStackFor fun _ R hR ↦
+  exact ⟨fun _ ↦ Pseudofunctor.IsStack.of_isStackFor fun _ R hR ↦
+      (isStackFor_forget_iff F R.arrows).1 ((Functor.IsFibered.pullbackPseudofunctor (Pseudofunctor.CoGrothendieck.forget F)).isStackFor' R hR),
+    fun _ ↦ Pseudofunctor.IsStack.of_isStackFor fun _ R hR ↦
       (isStackFor_forget_iff F R.arrows).2 (F.isStackFor' R hR)⟩
 
 /-- **Stacks 02ZI for a Grothendieck construction.**  A pseudofunctor which is a stack and whose
@@ -116,10 +118,11 @@ Grothendieck construction is fibred in groupoids presents a stack in groupoids.
 This is `CategoryTheory.Pseudofunctor.CoGrothendieck.isStack_forget_iff` followed by
 `CategoryTheory.Functor.IsStack.isStackInGroupoids`. -/
 theorem isStackInGroupoids_forget {J : GrothendieckTopology 𝒮} (hF : F.IsStack J)
-    (hgpd : (forget F).IsFiberedInGroupoids) :
-    (forget F).IsStackInGroupoids.{w} J :=
+    (hgpd : (Functor.IsFiberedInGroupoids (Pseudofunctor.CoGrothendieck.forget F))) :
+    (Functor.IsStackInGroupoids.{w} (Pseudofunctor.CoGrothendieck.forget F) J) :=
   ((isStack_forget_iff F J).2 hF).isStackInGroupoids hgpd
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

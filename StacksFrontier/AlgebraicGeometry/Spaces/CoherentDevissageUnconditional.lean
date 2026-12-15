@@ -46,21 +46,23 @@ implied by the source's conditions (1) and (3), applied to `0 → G → G → 0 
 * [Stacks Project, Tag 07UR](https://stacks.math.columbia.edu/tag/07UR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The step at a minimal subspace and the Noetherian induction, from 07UQ -/
 
@@ -77,7 +79,7 @@ has `P` by hypothesis, `(i_*I₀)^{⊕r}` has `P` by the second implication of (
 by (2), and `i_*I` has `P` by `AlgebraicGeometry.Space.idealPushforwardComparison`, the
 comparison of `I₀` with `I` through `I₀ ⊓ I`. -/
 theorem property_idealPushforward_of_property_of_lt_of_step (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (h07UH : IdealPushforwardCoherent B S hS X)
     (hstep : ExistsIdealInjectionDevissageStep B S hS X)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
@@ -123,7 +125,7 @@ the inductive hypothesis gives the conclusion for every direct image supported s
 every coherent module supported strictly inside `T`, which is what the step at a minimal
 subspace consumes. -/
 theorem forall_property_idealPushforward_of_coherentWitness
-    (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hdev : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property M →
       HasIdealDevissage B S hS X M)
@@ -170,7 +172,7 @@ algebraic space.  This is
 `AlgebraicGeometry.Space.exists_mono_modulePushforward_idealSum_of_schemeTheoreticSupport`, with
 the direct sum taken outside the direct image and the support of the cokernel compared with the
 support of the direct image of the sheaf of ideals. -/
-theorem existsIdealInjectionDevissageStep_of_isNoetherian (hZt : B.Contains (⊤_ Scheme.{u}))
+theorem existsIdealInjectionDevissageStep_of_isNoetherian (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZt X.obj) :
     ExistsIdealInjectionDevissageStep B S hS X := by
   intro F hF Z hZ hint hsupp
@@ -215,7 +217,7 @@ documentation.  Nothing else is carried: the conclusion of Stacks 07UR is
 `AlgebraicGeometry.Space.hasIdealDevissage_of_isCoherent`, the coherence of the direct image of
 a sheaf of ideals is `AlgebraicGeometry.Space.idealPushforwardCoherent`, and Stacks 07UQ is
 `AlgebraicGeometry.Space.existsIdealInjectionDevissageStep_of_isNoetherian`. -/
-theorem property_of_isCoherent_of_devissage (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_of_isCoherent_of_devissage (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -234,3 +236,4 @@ theorem property_of_isCoherent_of_devissage (hZtop : B.Contains (⊤_ Scheme.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

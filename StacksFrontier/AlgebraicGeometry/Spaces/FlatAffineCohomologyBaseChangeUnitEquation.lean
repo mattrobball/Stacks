@@ -237,93 +237,93 @@ end Stacks.TensorByBaseModule
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 namespace BaseChangeDiagram
 
-variable {B S hS} (D : BaseChangeDiagram B S hS)
+variable {B S hS} (D : Stacks.AlgebraicGeometry.Space.BaseChangeDiagram B S hS)
   (hg' : yoneda.relativelyRepresentable D.g'.hom)
-  (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom]
-  (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom]
+  (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom]
+  (V₀' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom]
 
 /-- **The comparison of sections carries `s ⊗ (1 ⊗ 1)` to the chart component of the unit.** -/
-theorem pushforwardTensorAppLinear_one_tmul_one (W : SmallEtale B S hS D.X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.pushforwardTensorAppLinear_one_tmul_one (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.X.obj)
     (s : D.F.val.obj (op W)) :
     letI := D.chartBaseAlgebra V₀ W
-    letI := baseChartAlgebra B S hS D.g V₀ V₀'
+    letI := Stacks.AlgebraicGeometry.Space.baseChartAlgebra B S hS D.g V₀ V₀'
     letI := D.pushforwardSectionsModule hg' W
     D.pushforwardTensorAppLinear hg' V₀ V₀' W
-        (TensorProduct.tmul (chartRing B S hS D.X.obj D.X.property W) s
-          (TensorProduct.tmul (baseChartRing B S hS D.Y V₀)
-            (1 : chartRing B S hS D.X.obj D.X.property W)
-            (1 : baseChartRing B S hS D.Y' V₀'))) =
-      modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W) s := by
+        (TensorProduct.tmul (Stacks.AlgebraicGeometry.Space.chartRing B S hS D.X.obj D.X.property W) s
+          (TensorProduct.tmul (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+            (1 : Stacks.AlgebraicGeometry.Space.chartRing B S hS D.X.obj D.X.property W)
+            (1 : Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y' V₀'))) =
+      Stacks.AlgebraicGeometry.Space.modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W) s := by
   let := D.chartBaseAlgebra V₀ W
-  let := baseChartAlgebra B S hS D.g V₀ V₀'
+  let := Stacks.AlgebraicGeometry.Space.baseChartAlgebra B S hS D.g V₀ V₀'
   let := D.chartBaseChangeChartAlgebra hg' W
   let := D.pushforwardSectionsModule hg' W
-  let := chartDiagramAlgebra B S hS D.g' (D.baseChangeChartDiagram hg' W)
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS D.g' (D.baseChangeChartDiagram hg' W)
   refine (D.pushforwardTensorAppLinear_tmul hg' V₀ V₀' W s 1 1).trans ?_
   have hc : D.chartRingTensorHom hg' V₀ V₀' W
-      (TensorProduct.tmul (baseChartRing B S hS D.Y V₀)
-        (1 : chartRing B S hS D.X.obj D.X.property W) (1 : baseChartRing B S hS D.Y' V₀')) = 1 :=
+      (TensorProduct.tmul (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+        (1 : Stacks.AlgebraicGeometry.Space.chartRing B S hS D.X.obj D.X.property W) (1 : Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y' V₀')) = 1 :=
     (D.chartRingTensorHom_tmul hg' V₀ V₀' W 1 1).trans
-      ((congrArg (fun y => (1 : chartRing B S hS D.X.obj D.X.property W) • y)
+      ((congrArg (fun y => (1 : Stacks.AlgebraicGeometry.Space.chartRing B S hS D.X.obj D.X.property W) • y)
         (map_one (D.baseChangeChartBaseHom hg' V₀' W))).trans (one_smul _ _))
-  refine Eq.trans (congrArg (fun c => modulePullbackChartBaseChange B S hS D.g' D.F
+  refine Eq.trans (congrArg (fun c => Stacks.AlgebraicGeometry.Space.modulePullbackChartBaseChange B S hS D.g' D.F
     (D.baseChangeChartDiagram hg' W) (TensorProduct.tmul _ c s)) hc) ?_
-  exact (modulePullbackChartBaseChange_tmul B S hS D.g' D.F
+  exact (Stacks.AlgebraicGeometry.Space.modulePullbackChartBaseChange_tmul B S hS D.g' D.F
     (D.baseChangeChartDiagram hg' W) 1 s).trans (one_smul _ _)
 
 /-- **The unit of `(g')^* ⊣ g'_*` read across the chart comparison is the chart component of the
 unit.** -/
-theorem modulePushforwardChartIso_unit_val_app (W : SmallEtale B S hS D.X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.modulePushforwardChartIso_unit_val_app (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.X.obj)
     (s : D.F.val.obj (op W)) :
-    ((modulePushforwardChartIso B S hS D.g' hg').hom.app D.pulledBack).val.app (op W)
-        (((modulePullbackAdjunction B S hS D.g').unit.app D.F).val.app (op W) s) =
-      modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W) s := by
-  refine (modulePushforwardChartIso_hom_app_chartSetProj B S hS D.g' hg'
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').hom.app D.pulledBack).val.app (op W)
+        (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F).val.app (op W) s) =
+      Stacks.AlgebraicGeometry.Space.modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W) s := by
+  refine (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_chartSetProj B S hS D.g' hg'
     D.pulledBack W _).trans ?_
-  refine (chartSetProj_modulePullbackAdjunction_unit B S hS D.g' hg' D.F W s).trans ?_
-  refine (chartSetProj_eq_moduleChartProjection B S hS D.g' hg'
-    (moduleSetSheaf B S hS D.X' D.pulledBack) W _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.chartSetProj_modulePullbackAdjunction_unit B S hS D.g' hg' D.F W s).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.chartSetProj_eq_moduleChartProjection B S hS D.g' hg'
+    (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS D.X' D.pulledBack) W _).trans ?_
   rfl
 
 /-- The unit of `(g')^* ⊣ g'_*` followed by the chart comparison, as one morphism `𝓕 ⟶ g'_*𝓕'`,
 is the chart component of the unit on sections. -/
-theorem unitChartIso_val_app (W : (SmallEtale B S hS D.X.obj)ᵒᵖ) (s : D.F.val.obj W) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.unitChartIso_val_app (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.X.obj)ᵒᵖ) (s : D.F.val.obj W) :
     PresheafOfModules.Hom.app
-        ((modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
-          ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom).val W s =
-      modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W.unop) s :=
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom).val W s =
+      Stacks.AlgebraicGeometry.Space.modulePullbackChartSection B S hS D.g' D.F (D.baseChangeChartDiagram hg' W.unop) s :=
   (Stacks.Sheaves.RingedToposModules.comp_val_app_apply
-      ((modulePullbackAdjunction B S hS D.g').unit.app D.F)
-      ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom W s).trans
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F)
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom W s).trans
     (D.modulePushforwardChartIso_unit_val_app hg' W.unop s)
 
 /-- **`s ↦ s ⊗ 1` followed by the presheaf-level comparison is the unit of `(g')^* ⊣ g'_*`.** -/
-theorem pushforwardTensorComparison_tensorOne :
-    (tensorByBaseModulePresheafOfHomUnitIso (baseChartRing B S hS D.Y V₀)
-          (SmallEtale.topology B S hS D.X.obj) (structureSheaf B S hS D.X.obj D.X.property) D.F
-          (geometricCoefficientMap B S hS D.f V₀)).inv ≫
-        (tensorByBaseModulePresheafOfHom (baseChartRing B S hS D.Y V₀)
-          (SmallEtale.topology B S hS D.X.obj) (structureSheaf B S hS D.X.obj D.X.property) D.F
-          (geometricCoefficientMap B S hS D.f V₀)).map
-          (spanHom (M := D.baseModule V₀ V₀') (1 : baseChartRing B S hS D.Y' V₀')) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.pushforwardTensorComparison_tensorOne :
+    (tensorByBaseModulePresheafOfHomUnitIso (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS D.X.obj) (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS D.X.obj D.X.property) D.F
+          (Stacks.AlgebraicGeometry.Space.geometricCoefficientMap B S hS D.f V₀)).inv ≫
+        (tensorByBaseModulePresheafOfHom (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS D.X.obj) (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS D.X.obj D.X.property) D.F
+          (Stacks.AlgebraicGeometry.Space.geometricCoefficientMap B S hS D.f V₀)).map
+          (spanHom (M := D.baseModule V₀ V₀') (1 : Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y' V₀')) ≫
           D.pushforwardTensorComparison hg' V₀ V₀' =
       (SheafOfModules.forget _ ⋙
         PresheafOfModules.restrictScalars
-          (𝟙 (Stacks.TensorByBaseModule.ringSheaf (SmallEtale.topology B S hS D.X.obj)
-            (structureSheaf B S hS D.X.obj D.X.property)).obj)).map
-        ((modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
-          ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom) := by
-  refine tensorOne_presheaf_eq (baseChartRing B S hS D.Y V₀)
-    (SmallEtale.topology B S hS D.X.obj) (structureSheaf B S hS D.X.obj D.X.property) D.F
-    (geometricCoefficientMap B S hS D.f V₀) (D.baseModule V₀ V₀')
-    (1 : baseChartRing B S hS D.Y' V₀') (D.pushforwardPulledBack hg')
+          (𝟙 (Stacks.TensorByBaseModule.ringSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS D.X.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS D.X.obj D.X.property)).obj)).map
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom) := by
+  refine tensorOne_presheaf_eq (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS D.X.obj) (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS D.X.obj D.X.property) D.F
+    (Stacks.AlgebraicGeometry.Space.geometricCoefficientMap B S hS D.f V₀) (D.baseModule V₀ V₀')
+    (1 : Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y' V₀') (D.pushforwardPulledBack hg')
     (D.pushforwardTensorComparison hg' V₀ V₀')
-    ((modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
-      ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom) (fun W s => ?_)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom) (fun W s => ?_)
   refine Eq.trans ?_ (D.unitChartIso_val_app hg' W s).symm
   exact D.pushforwardTensorAppLinear_one_tmul_one hg' V₀ V₀' W.unop s
 
@@ -331,18 +331,18 @@ theorem pushforwardTensorComparison_tensorOne :
 `𝓕 ⊗_A B ≅ g'_*𝓕'` of `AlgebraicGeometry.Space.BaseChangeDiagram.pushforwardTensorChartIso`, the
 canonical map `AlgebraicGeometry.Space.BaseChangeDiagram.tensorOneMap` is the unit of the
 adjunction `(g')^* ⊣ g'_*` followed by the comparison of the two spellings of the direct image. -/
-theorem tensorOneMap_comp_pushforwardTensorChartIso (hV₀ : IsTerminal V₀)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.tensorOneMap_comp_pushforwardTensorChartIso (hV₀ : IsTerminal V₀)
+    [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀)] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀')] :
     D.tensorOneMap V₀ V₀' hV₀ ≫ (D.pushforwardTensorChartIso hg' V₀ V₀' hV₀).hom =
-      (modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
-        ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom :=
-  tensorOne_comp_eqToIso_of_hom_eq (baseChartRing B S hS D.Y V₀)
-    (SmallEtale.topology B S hS D.X.obj) (structureSheaf B S hS D.X.obj D.X.property) D.F
-    (baseChartCoefficientMap_eq B S hS D.f hV₀) (D.baseModule V₀ V₀')
-    (1 : baseChartRing B S hS D.Y' V₀') (D.pushforwardPulledBack hg')
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom :=
+  tensorOne_comp_eqToIso_of_hom_eq (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS D.X.obj) (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS D.X.obj D.X.property) D.F
+    (Stacks.AlgebraicGeometry.Space.baseChartCoefficientMap_eq B S hS D.f hV₀) (D.baseModule V₀ V₀')
+    (1 : Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y' V₀') (D.pushforwardPulledBack hg')
     (D.pushforwardTensorComparison hg' V₀ V₀')
-    ((modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
-      ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS D.g').unit.app D.F ≫
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).hom)
     (D.pushforwardTensorIso hg' V₀ V₀') rfl
     (D.tensorOneMap V₀ V₀' hV₀) rfl
     (D.pushforwardTensorChartIso hg' V₀ V₀' hV₀) rfl

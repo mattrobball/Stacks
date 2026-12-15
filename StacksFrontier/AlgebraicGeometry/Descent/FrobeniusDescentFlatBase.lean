@@ -39,15 +39,17 @@ Stacks Tag 0EXE.
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`f_*𝒪_X = 𝒪_Y` over an open `U`, read on sections**: it holds if and only if
 `Γ(Y, W) ⟶ Γ(X, f⁻¹W)` is an isomorphism for every open `W ⊆ U`. -/
@@ -57,33 +59,33 @@ theorem isIso_c_morphismRestrict_iff (f : X ⟶ Y) (U : Y.Opens) :
       IsIso ((f ∣_ U).app W') ↔ IsIso (f.app (U.ι ''ᵁ W')) := by
     intro W'
     rw [ConcreteCategory.isIso_iff_bijective, ConcreteCategory.isIso_iff_bijective]
-    let ρ := X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U W')).op
+    let ρ := X.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U W')).op
     have hρ : Function.Bijective ρ := (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
     have h' : ⇑((f ∣_ U).app W') = ρ ∘ f.app (U.ι ''ᵁ W') := funext fun x ↦
       congrArg (fun φ : Γ(Y, U.ι ''ᵁ W') ⟶ Γ(X, (f ⁻¹ᵁ U).ι ''ᵁ (f ∣_ U) ⁻¹ᵁ W') ↦ φ x)
-        (morphismRestrict_app f U W')
+        (AlgebraicGeometry.morphismRestrict_app f U W')
     rw [h']
     exact Function.Bijective.of_comp_iff' hρ _
   constructor
   · intro hc W hW
     have hW' : U.ι ''ᵁ (U.ι ⁻¹ᵁ W) = W := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
         inf_eq_right.mpr hW]
     have := (hrestr (U.ι ⁻¹ᵁ W)).mp (NatIso.isIso_app_of_isIso _ (op (U.ι ⁻¹ᵁ W)))
     rwa [hW'] at this
   · intro h
     have : ∀ W' : (U.toScheme.Opens)ᵒᵖ, IsIso ((f ∣_ U).c.app W') := fun W' ↦
-      (hrestr W'.unop).mpr (h _ (Scheme.Opens.ι_image_le _ _))
+      (hrestr W'.unop).mpr (h _ (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _))
     exact NatIso.isIso_of_isIso_app _
 
 /-- **`f_*𝒪 = 𝒪` over an open passes to a base change along a morphism which is an isomorphism
 over that open.** -/
-theorem isIso_c_morphismRestrict_of_isPullback {X' Y' : Scheme.{u}} {g' : X' ⟶ X}
-    {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) [QuasiCompact f]
-    [QuasiSeparated f] (U : Y.Opens) [IsIso (g ∣_ U)] (h : IsIso (f ∣_ U).c) :
+theorem isIso_c_morphismRestrict_of_isPullback {X' Y' : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
+    {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (U : Y.Opens) [IsIso (g ∣_ U)] (h : IsIso (f ∣_ U).c) :
     IsIso (f' ∣_ (g ⁻¹ᵁ U)).c := by
   have : IsIso (g.resLE U (g ⁻¹ᵁ U) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
   exact Stacks.AlgebraicGeometry.isIso_c_of_isPullback_of_flat
     (Stacks.Chow.isPullback_morphismRestrict_of_isPullback sq U) h
@@ -109,28 +111,28 @@ let `f : X ⟶ Y` be flat, proper and surjective with `f_*𝒪_X = 𝒪_Y` over 
 conclusion of Stacks Tag 0EXH holds for the base change of `f` to the normalization
 `ν : Y^ν ⟶ Y` and the pullback of any `ℰ` satisfying the fibre condition. -/
 theorem descendsAfterFrobenius_normalization_pullback (k : Type u) [Field k]
-    (s : Y ⟶ Spec (.of k)) [LocallyOfFiniteType s] [CompactSpace Y] [IsReduced Y] (f : X ⟶ Y)
-    [Flat f] [IsProper f] [Surjective f] (V : Y.Opens) (hV : Dense (V : Set Y))
-    (hfV : IsIso (f ∣_ V).c) (hX : IsInCharacteristic X p) (E : X.Vect)
+    (s : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType s] [CompactSpace Y] [AlgebraicGeometry.IsReduced Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] (V : Y.Opens) (hV : Dense (V : Set Y))
+    (hfV : IsIso (f ∣_ V).c) (hX : IsInCharacteristic X p) (E : (AlgebraicGeometry.Scheme.Vect X))
     (hE : IsFreeOnReducedFibresAfterFrobenius f p hX E) :
     DescendsAfterFrobenius (pullback.snd f (normalizationOverField k s)) p
       (isInCharacteristic_of_hom (pullback.fst f (normalizationOverField k s)) p hX)
       ((Scheme.Vect.pullback (pullback.fst f (normalizationOverField k s))).obj E) := by
   have hfin := finite_irreducibleComponents_of_locallyOfFiniteType k s
   let ν := normalizationOverField k s
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian s
-  have : IsNoetherian Y := {}
-  have : IsFinite ν := isFinite_normalizationOverField k s
-  have : IsIntegralHom ν := Scheme.isIntegralHom_normalization Y hfin
-  have : IsLocallyNoetherian (Y.normalizationScheme hfin) :=
-    LocallyOfFiniteType.isLocallyNoetherian ν
-  have : CompactSpace ↑(Y.normalizationScheme hfin) :=
-    QuasiCompact.compactSpace_of_compactSpace ν
-  have : IsNoetherian (Y.normalizationScheme hfin) := {}
-  have : IsNormal (Y.normalizationScheme hfin) := Scheme.isNormal_normalizationScheme Y hfin
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian s
+  have : AlgebraicGeometry.IsNoetherian Y := {}
+  have : AlgebraicGeometry.IsFinite ν := isFinite_normalizationOverField k s
+  have : AlgebraicGeometry.IsIntegralHom ν := Scheme.isIntegralHom_normalization Y hfin
+  have : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme Y hfin)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ν
+  have : CompactSpace ↑((AlgebraicGeometry.Scheme.normalizationScheme Y hfin)) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ν
+  have : AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme Y hfin)) := {}
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme Y hfin)) := Scheme.isNormal_normalizationScheme Y hfin
   have : Finite (irreducibleComponents Y) :=
     (TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
-  have : Finite (irreducibleComponents (Y.normalizationScheme hfin)) :=
+  have : Finite (irreducibleComponents ((AlgebraicGeometry.Scheme.normalizationScheme Y hfin))) :=
     (TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
   have hbir : IsBirational ν := Scheme.isBirational_normalization Y hfin
   obtain ⟨W, hW, hνW⟩ := exists_dense_open_isIso_morphismRestrict_of_isIntegralHom ν hbir
@@ -153,3 +155,4 @@ theorem descendsAfterFrobenius_normalization_pullback (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

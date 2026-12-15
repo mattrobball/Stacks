@@ -23,14 +23,15 @@ modules which is free of rank `r` on the members of a covering is finite locally
   which is free of rank `r` on the members of a covering is finite locally free of rank `r`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁
 
 /-- The generating sections of a sheaf of modules given by an isomorphism with a free module. -/
-def _root_.SheafOfModules.GeneratingSections.ofIsoFree {C : Type u₁} [Category.{v} C]
+def _root_.Stacks.SheafOfModules.GeneratingSections.ofIsoFree {C : Type u₁} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M : _root_.SheafOfModules.{u} R}
     {I : Type u} [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (e : _root_.SheafOfModules.free I ≅ M) : M.GeneratingSections where
@@ -40,14 +41,15 @@ def _root_.SheafOfModules.GeneratingSections.ofIsoFree {C : Type u₁} [Category
 
 /-- The morphism from the free module defined by `SheafOfModules.GeneratingSections.ofIsoFree e`
 is `e.hom`. -/
-lemma _root_.SheafOfModules.GeneratingSections.ofIsoFree_π {C : Type u₁} [Category.{v} C]
+lemma _root_.Stacks.SheafOfModules.GeneratingSections.ofIsoFree_π {C : Type u₁} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M : _root_.SheafOfModules.{u} R}
     {I : Type u} [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (e : _root_.SheafOfModules.free I ≅ M) :
-    (_root_.SheafOfModules.GeneratingSections.ofIsoFree e).π = e.hom :=
+    (SheafOfModules.GeneratingSections.ofIsoFree e).π = e.hom :=
   Equiv.symm_apply_apply _ _
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
@@ -63,13 +65,14 @@ theorem isFiniteLocallyFreeOfIntRank_of_coversTop {ι : Type u₁} {V : ι → C
         M.over (V k))) :
     IsFiniteLocallyFreeOfIntRank.{u, v, u₁} M r :=
   ⟨{ I := ι, X := V, coversTop := hV
-     generators k := _root_.SheafOfModules.GeneratingSections.ofIsoFree (e k).choose_spec.2.some },
+     generators k := SheafOfModules.GeneratingSections.ofIsoFree (e k).choose_spec.2.some },
     ⟨fun k => by
-      change IsIso (_root_.SheafOfModules.GeneratingSections.ofIsoFree _).π
-      rw [_root_.SheafOfModules.GeneratingSections.ofIsoFree_π]
+      change IsIso (SheafOfModules.GeneratingSections.ofIsoFree _).π
+      rw [SheafOfModules.GeneratingSections.ofIsoFree_π]
       exact Iso.isIso_hom _⟩,
     fun k => ⟨(e k).choose, (e k).choose_spec.1, ⟨Equiv.ulift⟩⟩⟩
 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

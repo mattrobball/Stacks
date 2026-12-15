@@ -88,13 +88,13 @@ Its mathematical content is Stacks 0G7S.  The twisted map of Stacks 0G7T, with s
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport
 open Stacks.Perfect.ExtendedAlternatingCech
 open Stacks.Perfect.ExtendedAlternatingCech.Augmentation
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 

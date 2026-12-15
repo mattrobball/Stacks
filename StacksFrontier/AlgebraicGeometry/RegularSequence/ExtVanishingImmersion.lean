@@ -216,7 +216,7 @@ provided the corresponding vanishing holds on an affine scheme for a free target
 regular annihilating sequence of global functions. -/
 theorem subsingleton_ext_pushforward_of_affine {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (c : ℕ) (hi : IsRegularClosedImmersionOfCodim i c)
-    (F : Z.Modules) (E : X.Modules) (hE : Scheme.Modules.IsLocallyFree E)
+    (F : Z.Modules) (E : X.Modules) (hE : AlgebraicGeometry.Scheme.Modules.IsLocallyFree E)
     (haff : ∀ (V : X.Opens), IsAffineOpen V → ∀ (N' E' : V.toScheme.Modules) (ι : Type u),
       (E' ≅ SheafOfModules.free.{u} ι) → ∀ rs : List Γ(V.toScheme, ⊤),
       (∀ r ∈ rs, (globalSmulCenter V.toScheme r).app N' = 0) →
@@ -260,7 +260,7 @@ theorem subsingleton_ext_pushforward_of_affine {Z X : Scheme.{u}} (i : Z ⟶ X)
 @[stacks 0G5I, sga "4½ Cycle 2.2.1" "more general"]
 theorem subsingleton_ext_pushforward_of_isRegularClosedImmersionOfCodim {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] (c : ℕ) (hi : IsRegularClosedImmersionOfCodim i c)
-    (F : Z.Modules) (E : X.Modules) (hE : Scheme.Modules.IsLocallyFree E)
+    (F : Z.Modules) (E : X.Modules) (hE : AlgebraicGeometry.Scheme.Modules.IsLocallyFree E)
     (q : ℕ) (hq : q < c) :
     Subsingleton (Abelian.Ext ((Scheme.Modules.pushforward i).obj F) E q) :=
   subsingleton_ext_pushforward_of_affine i c hi F E hE

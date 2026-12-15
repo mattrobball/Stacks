@@ -40,10 +40,11 @@ section on the nonempty face.
 * [Stacks Project, Tag 0BUG](https://stacks.math.columbia.edu/tag/0BUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u
 
@@ -310,3 +311,4 @@ end AlgebraicGeometry.Cube.Openness
 end
 
 end
+end Stacks

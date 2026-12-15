@@ -137,8 +137,8 @@ The trivializing sections are the ratios `(f/1)^n` on the standard opens `D₊(f
 at `d = 1`. -/
 @[stacks 01MT "the sheaves 𝒪_X(n) are invertible", ega "II 3.2.5" "Second assertion"]
 public theorem isInvertible_twistingSheaf (hcover : DegreeOneCover 𝒮) (n : ℤ) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).presheaf
-      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 n) := by
+    SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).presheaf
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) := by
   have h := isInvertible_twistingSheaf_of_ratioLocus_eq_top 𝒮 (ratioLocus_one_eq_top 𝒮 hcover) n
   rwa [Nat.cast_one, one_mul] at h
 
@@ -165,8 +165,8 @@ public def twistMultiplicationIso (hcover : DegreeOneCover 𝒮) (n m : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
           (((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((twistingSheaf 𝒮 n))).obj ((twistingSheaf 𝒮 m))) ≅
-      twistingSheaf 𝒮 (n + m) :=
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n))).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m))) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + m) :=
   @asIso _ _ _ _ (twistMultiplicationMap 𝒮 n m) (isIso_twistMultiplicationMap 𝒮 hcover n m)
 
 /-! ### Equation 03GJ: multiplication of a twist with the twist of an arbitrary module -/
@@ -187,7 +187,7 @@ public theorem isIso_twistSheafMultiplicationMap (hcover : DegreeOneCover 𝒮)
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ) :
-    IsIso (twistSheafMultiplicationMap 𝒮 F n m) := by
+    IsIso (ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m) := by
   have h := isIso_twistMultiplicationMap 𝒮 hcover n m
   let tensorProduct := Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -217,7 +217,7 @@ is what `Stacks.AlgebraicGeometry.TwistMapsInvertible` produces from a pointwise
 trivialization. -/
 @[ega "II 2.5.8" "special case", ega "II 2.6.1" "more general", ega "II 8.7.8" "special case"]
 public theorem isInvertibleModule_twistingSheaf (hcover : DegreeOneCover 𝒮) (n : ℤ) :
-    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 n) :=
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
   TwistMapsInvertible.isInvertibleModule_of_forall_exists_restrict_isoUnit _
     fun x => TwistMapsInvertible.exists_mem_restrict_isoUnit_twistingSheaf 𝒮 (d := 1)
       (n := n) (c := n) (by simp)
@@ -226,7 +226,7 @@ public theorem isInvertibleModule_twistingSheaf (hcover : DegreeOneCover 𝒮) (
 /-- Equation 01MO at `(n, 1)` as an isomorphism, in the functor spelling: tensoring `𝒪_X(n)` on
 the right by `𝒪_X(1)` gives `𝒪_X(n + 1)`. -/
 public def twistMulIso (hcover : DegreeOneCover 𝒮) (n : ℤ) :
-    (ProjTwistPowers.twistRight 𝒮).obj (twistingSheaf 𝒮 n) ≅ twistingSheaf 𝒮 (n + 1) :=
+    (ProjTwistPowers.twistRight 𝒮).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + 1) :=
   @asIso _ _ _ _ (twistMultiplicationMap 𝒮 n 1) (isIso_twistMultiplicationMap 𝒮 hcover n 1)
 
 /-- **Under Tag 01MT's hypothesis, tensoring by `𝒪_X(1)` is an autoequivalence of
@@ -234,10 +234,10 @@ public def twistMulIso (hcover : DegreeOneCover 𝒮) (n : ℤ) :
 public theorem isEquivalence_twistRight (hcover : DegreeOneCover 𝒮) :
     (ProjTwistPowers.twistRight 𝒮).IsEquivalence :=
   let : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).presheaf
-      (ProjTwistPowers.projSheafCond 𝒮) (twistingSheaf 𝒮 1) :=
+      (ProjTwistPowers.projSheafCond 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1) :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
         (AlgebraicGeometry.Proj 𝒮).presheaf (ProjTwistPowers.projSheafCond 𝒮)
-        (twistingSheaf 𝒮 1)).mpr (isInvertibleModule_twistingSheaf 𝒮 hcover 1)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1)).mpr (isInvertibleModule_twistingSheaf 𝒮 hcover 1)
   Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor _ _ _
 
 /-- **Stacks 01MT: the induced identification `𝒪_X(1)^{⊗ n} ≅ 𝒪_X(n)`**, for every integer `n`,
@@ -255,15 +255,15 @@ the same statement at the source's own printed hypothesis. -/
 @[stacks 01MT "the induced identification 𝒪_X(1)^{⊗ n} ≅ 𝒪_X(n)", ega "II 2.5.14" "(2.5.14.2)"]
 public theorem nonempty_tensorPowModule_iso_twistingSheaf (hcover : DegreeOneCover 𝒮) (n : ℤ) :
     letI := isInvertibleModule_twistingSheaf 𝒮 hcover 1
-    Nonempty (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 1) n ≅
-      twistingSheaf 𝒮 n) :=
+    Nonempty (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1) n ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
   let := isInvertibleModule_twistingSheaf 𝒮 hcover 1
   let := isEquivalence_twistRight 𝒮 hcover
   ProjTwistPowers.nonempty_iso_of_shift (ProjTwistPowers.twistRight 𝒮)
-    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 1) m)
-    (fun m => twistingSheaf 𝒮 m) (fun m => ProjTwistPowers.twistPowSuccIso 𝒮 m)
+    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1) m)
+    (fun m => ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) (fun m => ProjTwistPowers.twistPowSuccIso 𝒮 m)
     (fun m => twistMulIso 𝒮 hcover m) (k := 1)
-    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 1)) n
+    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1)) n
 
 /-! ### Equation 01MQ: comparison with the shifted graded module -/
 
@@ -323,8 +323,8 @@ public def moduleTwistIso (hcover : DegreeOneCover 𝒮) (n : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
           (((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((associatedModuleSheaf 𝒮 𝒨))).obj ((twistingSheaf 𝒮 n))) ≅
-      associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n) :=
+        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n))) ≅
+      ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n) :=
   @asIso _ _ _ _ (ProjShifted.moduleTwistMap 𝒮 𝒨 n) (isIso_moduleTwistMap 𝒮 𝒨 hcover n)
 
 end Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover

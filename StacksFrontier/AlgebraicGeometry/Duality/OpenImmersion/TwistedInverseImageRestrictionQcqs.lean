@@ -65,7 +65,7 @@ quasi-compact morphism is quasi-compact.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -76,13 +76,13 @@ universe u
 namespace AlgebraicGeometry
 
 /-- An open subscheme of a quasi-separated scheme is quasi-separated. -/
-instance Scheme.Opens.quasiSeparatedSpace {X : Scheme.{u}} [QuasiSeparatedSpace X] (U : X.Opens) :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Opens.quasiSeparatedSpace {X : Scheme.{u}} [QuasiSeparatedSpace X] (U : X.Opens) :
     QuasiSeparatedSpace U :=
   quasiSeparatedSpace_of_quasiSeparated U.ι
 
 /-- The preimage of a quasi-compact open subscheme under a quasi-compact morphism is
 quasi-compact. -/
-instance Scheme.Hom.compactSpace_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.compactSpace_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
     (V : Y.Opens) [CompactSpace V] : CompactSpace (f ⁻¹ᵁ V) :=
   QuasiCompact.compactSpace_of_compactSpace (f ∣_ V)
 

@@ -59,11 +59,13 @@ instances therefore already state the remaining assertions.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -82,8 +84,8 @@ open Limits
 
 /-- The tensor product of residue fields of a triplet is finite over the residue field of the
 second point, when the residue field of the first point is finite over that of its image. -/
-private lemma finite_tensor_residueField {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (t : Scheme.Pullback.Triplet f g)
+private lemma finite_tensor_residueField {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (t : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
     (hx : letI := (f.residueFieldMap t.x).hom.toAlgebra
       Module.Finite (S.residueField (f t.x)) (X.residueField t.x)) :
     letI := t.tensorInr.hom.toAlgebra
@@ -122,10 +124,10 @@ private lemma finite_tensor_residueField {X Y S : Scheme.{u}} {f : X ⟶ S} {g :
 /-- The residue field at a prime of the tensor product of residue fields of a triplet is finite
 over the residue field of the second point, when the residue field of the first point is finite
 over that of its image. -/
-private lemma finite_residueField_tensor {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (t : Scheme.Pullback.Triplet f g)
+private lemma finite_residueField_tensor {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (t : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
     (hx : letI := (f.residueFieldMap t.x).hom.toAlgebra
-      Module.Finite (S.residueField (f t.x)) (X.residueField t.x)) (p : Spec t.tensor) :
+      Module.Finite (S.residueField (f t.x)) (X.residueField t.x)) (p : AlgebraicGeometry.Spec t.tensor) :
     letI : p.asIdeal.IsPrime := p.isPrime
     letI := ((algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom).toAlgebra
     Module.Finite (Y.residueField t.y) p.asIdeal.ResidueField := by
@@ -146,10 +148,10 @@ private lemma finite_residueField_tensor {X Y S : Scheme.{u}} {f : X ⟶ S} {g :
 /-- For a prime `p` of the tensor product of residue fields of a triplet, the residue field map of
 the second projection at the corresponding point of the fibre product, followed by the canonical
 isomorphism onto `κ(p)`, is the map `κ(y) → κ(p)` through the tensor product. -/
-private lemma residueFieldMap_snd_specTensorTo {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (t : Scheme.Pullback.Triplet f g) (p : Spec t.tensor) :
+private lemma residueFieldMap_snd_specTensorTo {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (t : AlgebraicGeometry.Scheme.Pullback.Triplet f g) (p : AlgebraicGeometry.Spec t.tensor) :
     letI : p.asIdeal.IsPrime := p.isPrime
-    (t.SpecTensorTo.residueFieldMap p ≫ (Scheme.Spec.residueFieldIso t.tensor p).hom).hom.comp
+    (t.SpecTensorTo.residueFieldMap p ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom).hom.comp
         ((Y.residueFieldCongr (t.snd_SpecTensorTo_apply p).symm).hom ≫
           (pullback.snd f g).residueFieldMap (t.SpecTensorTo p)).hom =
       (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom := by
@@ -159,63 +161,63 @@ private lemma residueFieldMap_snd_specTensorTo {X Y S : Scheme.{u}} {f : X ⟶ S
   let z0 := t.SpecTensorTo p
   let e0 : CommRingCat.of ((pullback f g).residueField z0) ⟶
       CommRingCat.of p.asIdeal.ResidueField :=
-    t.SpecTensorTo.residueFieldMap p ≫ (Scheme.Spec.residueFieldIso t.tensor p).hom
+    t.SpecTensorTo.residueFieldMap p ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom
   let a : B →+* (pullback f g).residueField z0 :=
     ((Y.residueFieldCongr (t.snd_SpecTensorTo_apply p).symm).hom ≫
       (pullback.snd f g).residueFieldMap z0).hom
   let b : B →+* p.asIdeal.ResidueField :=
     (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom
-  have hSpecIso : Spec.map (Scheme.Spec.residueFieldIso t.tensor p).hom ≫
-      (Spec t.tensor).fromSpecResidueField p =
-      Spec.map (CommRingCat.ofHom (algebraMap t.tensor p.asIdeal.ResidueField)) := by
-    rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
-      ← Category.assoc, ← Spec.map_comp]
+  have hSpecIso : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom ≫
+      (AlgebraicGeometry.Spec t.tensor).fromSpecResidueField p =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap t.tensor p.asIdeal.ResidueField)) := by
+    rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
+      ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     simp
   have hz : (pullback.snd f g) z0 = y := t.snd_SpecTensorTo_apply p
-  have hA : Spec.map (CommRingCat.ofHom a) ≫ Y.fromSpecResidueField y =
+  have hA : AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) ≫ Y.fromSpecResidueField y =
       (pullback f g).fromSpecResidueField z0 ≫ pullback.snd f g := by
     calc
-      Spec.map (CommRingCat.ofHom a) ≫ Y.fromSpecResidueField y =
-          Spec.map (CommRingCat.ofHom ((pullback.snd f g).residueFieldMap z0).hom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) ≫ Y.fromSpecResidueField y =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((pullback.snd f g).residueFieldMap z0).hom) ≫
             Y.fromSpecResidueField ((pullback.snd f g) z0) := by
-        simp [a, CommRingCat.ofHom_comp, Spec.map_comp,
-          Scheme.residueFieldCongr_fromSpecResidueField hz.symm]
+        simp [a, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp,
+          AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hz.symm]
       _ = (pullback f g).fromSpecResidueField z0 ≫ pullback.snd f g :=
-        Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (pullback.snd f g) z0
+        AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (pullback.snd f g) z0
   have hringCat : CommRingCat.ofHom (e0.hom.comp a) = CommRingCat.ofHom b := by
-    apply Spec.map_injective
-    simp only [CommRingCat.ofHom_comp, Spec.map_comp]
+    apply AlgebraicGeometry.Spec.map_injective
+    simp only [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
     rw [← cancel_mono (Y.fromSpecResidueField y)]
     calc
-      (Spec.map e0 ≫ Spec.map (CommRingCat.ofHom a)) ≫ Y.fromSpecResidueField y =
-          Spec.map e0 ≫ ((pullback f g).fromSpecResidueField z0 ≫ pullback.snd f g) := by
+      (AlgebraicGeometry.Spec.map e0 ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a)) ≫ Y.fromSpecResidueField y =
+          AlgebraicGeometry.Spec.map e0 ≫ ((pullback f g).fromSpecResidueField z0 ≫ pullback.snd f g) := by
         rw [Category.assoc, hA]
-      _ = (Spec.map (Scheme.Spec.residueFieldIso t.tensor p).hom ≫
-          (Spec t.tensor).fromSpecResidueField p) ≫ t.SpecTensorTo ≫ pullback.snd f g := by
-        simp only [e0, Spec.map_comp]
-        change Spec.map (Scheme.Spec.residueFieldIso t.tensor p).hom ≫
-          (Spec.map (t.SpecTensorTo.residueFieldMap p) ≫
+      _ = (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom ≫
+          (AlgebraicGeometry.Spec t.tensor).fromSpecResidueField p) ≫ t.SpecTensorTo ≫ pullback.snd f g := by
+        simp only [e0, AlgebraicGeometry.Spec.map_comp]
+        change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom ≫
+          (AlgebraicGeometry.Spec.map (t.SpecTensorTo.residueFieldMap p) ≫
             (pullback f g).fromSpecResidueField (t.SpecTensorTo p)) ≫ pullback.snd f g = _
-        rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+        rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
         simp only [Category.assoc]
-      _ = Spec.map (CommRingCat.ofHom (algebraMap t.tensor p.asIdeal.ResidueField)) ≫
-          Spec.map (CommRingCat.ofHom t.tensorInr.hom) ≫ Y.fromSpecResidueField y := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap t.tensor p.asIdeal.ResidueField)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.tensorInr.hom) ≫ Y.fromSpecResidueField y := by
         rw [hSpecIso, t.specTensorTo_snd]; rfl
-      _ = Spec.map (CommRingCat.ofHom b) ≫ Y.fromSpecResidueField y := by
-        simp [b, CommRingCat.ofHom_comp, Spec.map_comp]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) ≫ Y.fromSpecResidueField y := by
+        simp [b, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
   exact congrArg CommRingCat.Hom.hom hringCat
 
 /-- In a fibre product, the residue field at a point is finite over the residue field of its
 image in the new base, when the corresponding point upstairs is closed in its fibre. -/
 private lemma finite_pullback_residueField
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (z : ↑(pullback f g))
     (hx : IsClosed ({f.asFiber (pullback.fst f g z)} : Set (f.fiber (f (pullback.fst f g z))))) :
     letI := ((pullback.snd f g).residueFieldMap z).hom.toAlgebra
     Module.Finite (Y.residueField ((pullback.snd f g) z)) ((pullback f g).residueField z) := by
-  let t := Scheme.Pullback.Triplet.ofPoint z
+  let t := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint z
   let B := Y.residueField t.y
-  let p : ↑(Spec t.tensor) := Scheme.Pullback.SpecOfPoint z
+  let p : ↑(AlgebraicGeometry.Spec t.tensor) := AlgebraicGeometry.Scheme.Pullback.SpecOfPoint z
   let : p.asIdeal.IsPrime := p.isPrime
   let b : B →+* p.asIdeal.ResidueField :=
     (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom
@@ -223,10 +225,10 @@ private lemma finite_pullback_residueField
   have hfinP : Module.Finite B p.asIdeal.ResidueField :=
     finite_residueField_tensor t ((isClosed_asFiber_iff_finite_residueField f t.x).mp hx) p
   let z0 := t.SpecTensorTo p
-  have hz0 : z0 = z := Scheme.Pullback.SpecTensorTo_SpecOfPoint z
+  have hz0 : z0 = z := AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint z
   let e0 : CommRingCat.of ((pullback f g).residueField z0) ⟶
       CommRingCat.of p.asIdeal.ResidueField :=
-    t.SpecTensorTo.residueFieldMap p ≫ (Scheme.Spec.residueFieldIso t.tensor p).hom
+    t.SpecTensorTo.residueFieldMap p ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso t.tensor p).hom
   have : IsIso e0 := Scheme.Pullback.isIso_residueFieldMap_specTensorTo_comp_residueFieldIso t p
   let a : B →+* (pullback f g).residueField z0 :=
     ((Y.residueFieldCongr (t.snd_SpecTensorTo_apply p).symm).hom ≫
@@ -246,12 +248,12 @@ private lemma finite_pullback_residueField
             simp [c, Category.assoc]
       _ = (Y.residueFieldCongr hy).hom ≫
           (baseIso.inv ≫ ((pullback.snd f g).residueFieldMap z0 ≫ emap.hom)) ≫ emap.inv := by
-            rw [Scheme.Hom.residueFieldMap_congr' (f := pullback.snd f g) hz0]
+            rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr' (f := pullback.snd f g) hz0]
       _ = (Y.residueFieldCongr hy).hom ≫ baseIso.inv ≫ (pullback.snd f g).residueFieldMap z0 := by
             simp [Category.assoc]
       _ = CommRingCat.ofHom a := by
             ext r
-            simp [a, baseIso, t, Scheme.residueFieldCongr_inv]
+            simp [a, baseIso, t, AlgebraicGeometry.Scheme.residueFieldCongr_inv]
   let : Algebra B ((pullback f g).residueField z) := c.hom.toAlgebra
   have hring1 : e1.hom.comp c.hom = b := by
     change e0.hom.comp (emap.inv.hom.comp c.hom) = b
@@ -267,8 +269,8 @@ private lemma finite_pullback_residueField
 base change of a locally finite type morphism. -/
 @[stacks 053M]
 public theorem isClosed_asFiber_of_isPullback
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {f' : X' ⟶ S'} {g' : X' ⟶ X} [LocallyOfFiniteType f]
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {f' : X' ⟶ S'} {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFiniteType f]
     (sq : IsPullback g' f' f g) (x' : X')
     (hx : IsClosed ({f.asFiber (g' x')} : Set (f.fiber (f (g' x'))))) :
     IsClosed ({f'.asFiber x'} : Set (f'.fiber (f' x'))) := by
@@ -290,8 +292,8 @@ public theorem isClosed_asFiber_of_isPullback
     ((pullback.snd f g).residueFieldMap (e.hom x')).hom.toAlgebra
   let : Algebra (S'.residueField (f' x')) (X'.residueField x') :=
     (f'.residueFieldMap x').hom.toAlgebra
-  have hres := Scheme.Hom.residueFieldMap_congr sq.isoPullback_hom_snd x'
-  rw [Scheme.residueFieldMap_comp] at hres
+  have hres := AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr sq.isoPullback_hom_snd x'
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hres
   have he : RingHom.comp (algebraMap (S'.residueField (f' x')) (X'.residueField x'))
       e1.toRingHom = RingHom.comp e2.toRingHom
         (algebraMap (S'.residueField ((pullback.snd f g) (e.hom x')))
@@ -300,7 +302,7 @@ public theorem isClosed_asFiber_of_isPullback
     ext r
     simpa [e1, e2, bIso, RingEquiv.ofBijective_apply,
       RingHom.algebraMap_toAlgebra] using congrFun (congrArg DFunLike.coe h.symm) r
-  have : LocallyOfFiniteType f' := by
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := by
     rw [← sq.isoPullback_hom_snd]
     infer_instance
   exact (isClosed_asFiber_iff_finite_residueField f' x').mpr (Module.Finite.of_equiv_equiv e1 e2 he)
@@ -309,31 +311,31 @@ public theorem isClosed_asFiber_of_isPullback
 
 /-- On a compatible pair of affine opens, quasi-finiteness at a point of a morphism locally of
 finite type is quasi-finiteness of the induced ring map at the corresponding prime. -/
-private lemma quasiFiniteAt_iff_appLE_quasiFiniteAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (U : S.Opens) (hU : IsAffineOpen U) (V : X.Opens)
-    (hV : IsAffineOpen V) (x : X) (hxV : x ∈ V) (hVU : V ≤ f ⁻¹ᵁ U) :
+private lemma quasiFiniteAt_iff_appLE_quasiFiniteAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (x : X) (hxV : x ∈ V) (hVU : V ≤ f ⁻¹ᵁ U) :
     quasiFiniteAt f x ↔
       (f.appLE U V hVU).hom.QuasiFiniteAt (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := by
   refine ⟨fun ⟨_, hq⟩ => hq.quasiFiniteAt hV hU hVU hxV, fun hq => ?_⟩
   exact (quasiFiniteAt_iff_exists_affineOpens f x).mpr
-    ⟨⟨U, by simpa [Scheme.affineOpens] using hU⟩,
-      ⟨V, by simpa [Scheme.affineOpens] using hV⟩, hxV, hVU,
+    ⟨⟨U, by simpa [AlgebraicGeometry.Scheme.affineOpens] using hU⟩,
+      ⟨V, by simpa [AlgebraicGeometry.Scheme.affineOpens] using hV⟩, hxV, hVU,
       f.finiteType_appLE hU hV hVU, hq⟩
 
 /-- Restricting a morphism locally of finite type to a compatible pair of opens does not change
 where it is quasi-finite. -/
-private lemma quasiFiniteAt_resLE_iff {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+private lemma quasiFiniteAt_resLE_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (U : S.Opens) (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (x : V.toScheme) :
     quasiFiniteAt (f.resLE U V hVU) x ↔ quasiFiniteAt f (V.ι x) := by
   have hbase : (f.resLE U V hVU).QuasiFiniteAt x ↔ f.QuasiFiniteAt (V.ι x) := by
-    rw [← Scheme.Hom.quasiFiniteAt_comp_iff (g := U.ι), Scheme.Hom.resLE_comp_ι,
-      Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
+    rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff (g := U.ι), AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
+      AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
   simpa [quasiFiniteAt, finiteTypeAt_of_locallyOfFiniteType] using hbase
 
 /-- The restriction of a morphism to the top opens is its global sections map. -/
-private lemma appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
+private lemma appLE_top_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     f.appLE ⊤ ⊤ (by simp) = f.appTop := by
-  simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+  simp [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop]
   rfl
 
 /-- Quasi-finiteness of an algebra of finite type at a prime is unchanged by the pushout of the
@@ -365,17 +367,17 @@ private lemma quasiFiniteAt_iff_of_isPushout {R A B C : Type*} [CommRing R] [Com
 of a morphism locally of finite type is quasi-finite at a point exactly when the original
 morphism is quasi-finite at its image. -/
 @[sga "3 V 7.4" "special case"]
-private lemma quasiFiniteAt_isPullback_of_isAffine {P X Y Z : Scheme.{u}} {fst : P ⟶ X}
-    {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [IsAffine X] [IsAffine Y] [IsAffine Z]
-    (h : IsPullback fst snd f g) [LocallyOfFiniteType f] (p : P) :
+private lemma quasiFiniteAt_isPullback_of_isAffine {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X}
+    {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z]
+    (h : IsPullback fst snd f g) [AlgebraicGeometry.LocallyOfFiniteType f] (p : P) :
     quasiFiniteAt f (fst p) ↔ quasiFiniteAt snd p := by
-  have : LocallyOfFiniteType snd :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹LocallyOfFiniteType f›
-  have : IsAffine P := IsAffine.of_isPullback h
-  have hX : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
-  have hY : IsAffineOpen (⊤ : Y.Opens) := isAffineOpen_top Y
-  have hZ : IsAffineOpen (⊤ : Z.Opens) := isAffineOpen_top Z
-  have hP : IsAffineOpen (⊤ : P.Opens) := isAffineOpen_top P
+  have : AlgebraicGeometry.LocallyOfFiniteType snd :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹AlgebraicGeometry.LocallyOfFiniteType f›
+  have : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.IsAffine.of_isPullback h
+  have hX : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens) := AlgebraicGeometry.isAffineOpen_top X
+  have hY : AlgebraicGeometry.IsAffineOpen (⊤ : Y.Opens) := AlgebraicGeometry.isAffineOpen_top Y
+  have hZ : AlgebraicGeometry.IsAffineOpen (⊤ : Z.Opens) := AlgebraicGeometry.isAffineOpen_top Z
+  have hP : AlgebraicGeometry.IsAffineOpen (⊤ : P.Opens) := AlgebraicGeometry.isAffineOpen_top P
   let R := (Γ(Z, ⊤)).carrier
   let A := (Γ(X, ⊤)).carrier
   let B := (Γ(Y, ⊤)).carrier
@@ -388,35 +390,35 @@ private lemma quasiFiniteAt_isPullback_of_isAffine {P X Y Z : Scheme.{u}} {fst :
   let : IsScalarTower R B C := .of_algebraMap_eq (by
     intro r
     have hcat : f.appTop ≫ fst.appTop = g.appTop ≫ snd.appTop := by
-      simpa only [Scheme.Hom.comp_appTop] using congrArg Scheme.Hom.appTop h.w
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop] using congrArg AlgebraicGeometry.Scheme.Hom.appTop h.w
     have hw := congrArg (fun k : Γ(Z, ⊤) ⟶ Γ(P, ⊤) => (CommRingCat.Hom.hom k) r) hcat
     simpa [CommRingCat.hom_comp, RingHom.comp_apply, RingHom.algebraMap_toAlgebra] using hw)
   let : Algebra.IsPushout R B A C := by
     apply CommRingCat.isPushout_iff_isPushout.mp
     simpa [R, A, B, C, RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom] using
-      (isPushout_appTop_of_isPullback h).flip
+      (AlgebraicGeometry.isPushout_appTop_of_isPullback h).flip
   let : Algebra.FiniteType R A := by
     have hft := f.finiteType_appLE hZ hX (by simp)
     rwa [appLE_top_top f] at hft
   have hcomap : qA = qC.comap (algebraMap A C) := by
-    have hpoint := IsAffineOpen.comap_primeIdealOf_appLE ⊤ hX ⊤ hP
+    have hpoint := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE ⊤ hX ⊤ hP
       (f := fst) (x := p) (by simp) (by simp)
     have hideal := congrArg (fun z : PrimeSpectrum A => z.asIdeal) hpoint
     simpa [qA, qC, appLE_top_top, RingHom.algebraMap_toAlgebra] using hideal.symm
   have hring := quasiFiniteAt_iff_of_isPushout (R := R) (A := A) (B := B) (C := C) qA qC hcomap
   have hf := quasiFiniteAt_iff_appLE_quasiFiniteAt f ⊤ hZ ⊤ hX (fst p) (by simp) (by simp)
   have hsnd := quasiFiniteAt_iff_appLE_quasiFiniteAt snd ⊤ hY ⊤ hP p (by simp) (by simp)
-  exact (hf.trans (by simpa [Scheme.Hom.appLE, Scheme.Hom.appTop] using hring)).trans hsnd.symm
+  exact (hf.trans (by simpa [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop] using hring)).trans hsnd.symm
 
 /-- The pointwise comparison: in a cartesian square, the base change of a morphism locally of
 finite type is quasi-finite at a point exactly when the original morphism is quasi-finite at its
 image. -/
 @[sga "3 V 7.4"]
-private lemma quasiFiniteAt_isPullback_iff {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {f' : X' ⟶ S'} {g' : X' ⟶ X} [LocallyOfFiniteType f] (sq : IsPullback g' f' f g) (x' : X') :
+private lemma quasiFiniteAt_isPullback_iff {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {f' : X' ⟶ S'} {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFiniteType f] (sq : IsPullback g' f' f g) (x' : X') :
     quasiFiniteAt f' x' ↔ quasiFiniteAt f (g' x') := by
   have hsquare : f (g' x') = g (f' x') := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ S => k x') sq.w
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ S => k x') sq.w
   obtain ⟨-, ⟨U, hU, rfl⟩, hsU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f (g' x'))) isOpen_univ
   have hs'U : f' x' ∈ g ⁻¹ᵁ U := by
@@ -428,15 +430,15 @@ private lemma quasiFiniteAt_isPullback_iff {X S S' X' : Scheme.{u}} {f : X ⟶ S
     S'.isBasis_affineOpens.exists_subset_of_mem_open hs'U (g ⁻¹ᵁ U).is_open'
   let V' : X'.Opens := g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W
   have hxV' : x' ∈ V' := ⟨hxV, hs'W⟩
-  let pV : Scheme.Opens.toScheme V := ⟨g' x', hxV⟩
-  let p' : Scheme.Opens.toScheme V' := ⟨x', hxV'⟩
-  have hres := Scheme.Hom.isPullback_resLE sq hWU hVU (UY := V') rfl
-  have : LocallyOfFiniteType f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFiniteType f›
-  have : IsAffine (Scheme.Opens.toScheme V) := hV
-  have : IsAffine (Scheme.Opens.toScheme W) := hW
-  have : IsAffine (Scheme.Opens.toScheme U) := hU
-  have : LocallyOfFiniteType (f.resLE U V hVU) := instLocallyOfFiniteTypeResLE f V U hVU
+  let pV : AlgebraicGeometry.Scheme.Opens.toScheme V := ⟨g' x', hxV⟩
+  let p' : AlgebraicGeometry.Scheme.Opens.toScheme V' := ⟨x', hxV'⟩
+  have hres := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hWU hVU (UY := V') rfl
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFiniteType f›
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme W) := hW
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme U) := hU
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U V hVU) := AlgebraicGeometry.instLocallyOfFiniteTypeResLE f V U hVU
   have hloc := quasiFiniteAt_isPullback_of_isAffine hres p'
   have hleft := quasiFiniteAt_resLE_iff f U V hVU pV
   have hright := quasiFiniteAt_resLE_iff f' W V' (by simp [V']) p'
@@ -449,8 +451,8 @@ private lemma quasiFiniteAt_isPullback_iff {X S S' X' : Scheme.{u}} {f : X ⟶ S
 base-changed morphism is the inverse image of the quasi-finite locus of the original
 morphism. -/
 @[stacks 01TM "part (1)"]
-public theorem quasiFiniteLocus_eq_preimage_of_isPullback {X S S' X' : Scheme.{u}} {f : X ⟶ S}
-    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} [LocallyOfFiniteType f]
+public theorem quasiFiniteLocus_eq_preimage_of_isPullback {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFiniteType f]
     (sq : IsPullback g' f' f g) : quasiFiniteLocus f' = g' ⁻¹ᵁ quasiFiniteLocus f := by
   have h : ∀ x' : X', x' ∈ quasiFiniteLocus f' ↔ g' x' ∈ quasiFiniteLocus f := fun x' => by
     rw [mem_quasiFiniteLocus_iff, mem_quasiFiniteLocus_iff]
@@ -474,3 +476,4 @@ add_to_stacks 01TM "part (3), quasi-compact condition"
   AlgebraicGeometry.quasiCompact_isStableUnderBaseChange
 
 end AlgebraicGeometry
+end Stacks

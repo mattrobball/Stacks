@@ -68,14 +68,15 @@ hence at a scheme.
 * [Stacks Project, Tag 0A0I](https://stacks.math.columbia.edu/tag/0A0I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.Localization
 
@@ -233,3 +234,4 @@ end Display
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

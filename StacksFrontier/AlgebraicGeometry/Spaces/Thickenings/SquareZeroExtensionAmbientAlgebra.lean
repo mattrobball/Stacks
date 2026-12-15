@@ -17,34 +17,36 @@ extension.
 * `nonempty_realization`: The square-zero extension is realized by a first-order thickening.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SquareZeroExtension
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- **On global functions, the morphism of a thickened chart to the lower chart is the ring map
 of the chart diagram.** -/
 theorem chartMapGen_appTop (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
     (chartMapGen B S hS E d).appTop = chartRing B S hS E d ≫ (thickeningΓIso E d.U).hom := by
-  change (Scheme.Opens.topIso (X := chartScheme d.V) ⊤).inv ≫
+  change (AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme d.V) ⊤).inv ≫
     chartRing B S hS E (chartDiagramRestrict B S hS d ⊤) = _
   have hn := chartRing_naturality B S hS E d (chartDiagramRestrict B S hS d ⊤)
     (openChartInclusion B S hS X.obj d.U ((BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ ⊤))
     (openChartInclusion B S hS Y.obj d.V ⊤) (openSubMap_comp_openSubHom d.g _ ⊤ le_rfl).symm
-  have hT : (Scheme.Opens.topIso (X := chartScheme d.V) ⊤).inv =
+  have hT : (AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme d.V) ⊤).inv =
       (smallEtaleRingedTopos B S hS Y).O.obj.map (openChartInclusion B S hS Y.obj d.V ⊤).op := by
     have h := appTop_openChartInclusion_top_restrictFunctorΓ B S hS d.V
-    have h' : (Scheme.restrictFunctorΓ (X := chartScheme d.V)).hom.app (op ⊤) =
-        (Scheme.Opens.topIso (X := chartScheme d.V) ⊤).hom :=
+    have h' : (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme d.V)).hom.app (op ⊤) =
+        (AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme d.V) ⊤).hom :=
       congrArg Iso.hom (Scheme.restrictFunctorΓ_app_eq_topIso ⊤)
     rw [h'] at h
     exact ((Iso.comp_hom_eq_id _).1 h).symm
@@ -180,7 +182,7 @@ theorem atlasChart_covers :
     Sieve.ofArrows (fun _ : PUnit.{u + 1} => atlasChart C T) (fun _ => atlasChartHom C T) ∈
       SmallEtale.topology B S hS X.obj T := by
   refine SmallEtale.ofArrows_mem_topology B S hS _ _ _ ?_
-  exact (Scheme.ofArrows_mem_precoverage_iff @Etale).2
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.Etale).2
     ⟨fun x => ⟨⟨⟩, (C.P.surjective.property_snd T.obj.hom).surj x⟩,
       fun _ => C.P.etale.property_snd T.obj.hom⟩
 
@@ -516,9 +518,9 @@ theorem chartRing_liftChartDiagramF :
         ambientChartRingHom (ambientImmersion E C hcU hcR) (ambientImmersion_fac E C hcU hcR)
           (liftChart E C hcU hcR d.V) (liftChartFactor E C hcU hcR d.V) := by
   have h := (chartMapGen_appTop E (liftChartDiagramF E C hcU hcR d)).symm.trans
-    (congrArg Scheme.Hom.appTop (chartMapGen_liftChart E C hcU hcR d))
+    (congrArg AlgebraicGeometry.Scheme.Hom.appTop (chartMapGen_liftChart E C hcU hcR d))
   rw [ambientChartRingHom, ← Category.assoc]
-  exact (Iso.eq_comp_inv _).2 (h.trans (Scheme.Hom.comp_appTop _ _))
+  exact (Iso.eq_comp_inv _).2 (h.trans (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _))
 
 end Lift
 
@@ -761,3 +763,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

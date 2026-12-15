@@ -21,11 +21,13 @@ Mathlib's `Mathlib/Algebra/Homology/Functor.lean` records the equivalence
 the forgetful direction; this is the construction in the other direction, which is what a
 levelwise complex over an index category needs in order to be read as a complex of presheaves.
 -/
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {T : Type*} [Category* T] {V : Type*} [Category* V] [HasZeroMorphisms V]
   {ι : Type*} {c : ComplexShape ι}
@@ -34,7 +36,7 @@ variable {T : Type*} [Category* T] {V : Type*} [Category* V] [HasZeroMorphisms V
 `HomologicalComplex.asFunctor`. -/
 @[simps]
 def ofFunctorToComplex (F : T ⥤ HomologicalComplex V c) : HomologicalComplex (T ⥤ V) c where
-  X i := F ⋙ eval V c i
+  X i := F ⋙ _root_.HomologicalComplex.eval V c i
   d i j :=
     { app t := (F.obj t).d i j
       naturality _ _ f := (F.map f).comm i j }
@@ -48,3 +50,4 @@ def ofFunctorToComplex (F : T ⥤ HomologicalComplex V c) : HomologicalComplex (
 end HomologicalComplex
 
 end
+end Stacks

@@ -95,15 +95,17 @@ system through a common presentation (Stacks 0262), which is
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Closure properties of affineness -/
 
@@ -124,8 +126,8 @@ morphisms are affine and whose stages are quasi-separated and of finite type ove
 This is the conclusion of Stacks 07SU, absolute Noetherian approximation, which asserts that
 every quasi-compact and quasi-separated algebraic space over `Spec ℤ` admits one; that is
 `AlgebraicGeometry.Space.hasNoetherianApproximation_of_isQuasiCompactSpace`. -/
-structure NoetherianApproximation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
+structure NoetherianApproximation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
   /-- The directed set indexing the system. -/
   I : Type u
   /-- Its order. -/
@@ -145,7 +147,7 @@ structure NoetherianApproximation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
     IsAbsolutelyQuasiSeparated B S hS hZ (diagram.obj j)
   /-- Every stage is of finite type over `Spec ℤ`. -/
   isFiniteTypeOverIntegers (j : Iᵒᵖ) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ (diagram.obj j)))
   /-- The projections from `X` to the stages. -/
   π : (Functor.const Iᵒᵖ).obj X ⟶ diagram
@@ -163,13 +165,13 @@ Stacks 07SU asserts that every quasi-compact, quasi-separated algebraic space ov
 `AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X` imply this. Over the base
 `S = ⊤_ Scheme`, which represents `Spec ℤ`, that implication is
 `AlgebraicGeometry.Space.hasNoetherianApproximation_of_isQuasiCompactSpace`. -/
-abbrev HasNoetherianApproximation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
+abbrev HasNoetherianApproximation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   Nonempty (NoetherianApproximation B S hS hZ X)
 
 namespace NoetherianApproximation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The index set of a Noetherian approximation has cofiltered opposite, which is the shape
 the inverse-limit machinery for algebraic spaces is stated for. -/
@@ -200,7 +202,7 @@ def ofIso (A : NoetherianApproximation B S hS hZ X) (e : X ≅ Y) :
 
 /-- Transport of a Noetherian approximation along an isomorphism, as a statement about the
 proposition. -/
-theorem _root_.AlgebraicGeometry.Space.HasNoetherianApproximation.ofIso
+theorem _root_.Stacks.AlgebraicGeometry.Space.HasNoetherianApproximation.ofIso
     (h : HasNoetherianApproximation B S hS hZ X) (e : X ≅ Y) :
     HasNoetherianApproximation B S hS hZ Y :=
   h.elim fun A => ⟨A.ofIso e⟩
@@ -210,7 +212,7 @@ type over `Spec ℤ` is its own Noetherian approximation: take the constant inve
 over the one-element directed set. -/
 noncomputable def const (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (hft : IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ X))) :
     NoetherianApproximation B S hS hZ X where
   I := PUnit.{u + 1}
@@ -238,23 +240,23 @@ identified with that of the given atlas `V ⟶ X`, and the two spaces are theref
 It is an immediate consequence of Stacks 0262 (3), by which each of `X` and `X'` is the
 coequalizer of `(s, t)` in fppf sheaves. -/
 theorem exists_iso_of_common_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : BigFppfOver B S hS} {s t : R ⟶ U}
     {f : yoneda.obj U ⟶ X} {f' : yoneda.obj U ⟶ X'}
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hR' : IsPullback (yoneda.map s) (yoneda.map t) f' f')
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hsurj' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f')
     (hetale' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f') :
     ∃ e : X ≅ X', f ≫ e.hom = f' := by
   obtain ⟨hRsh, hUsh, hc⟩ := isCoequalizer_of_surjectiveEtale B S hS f s t hR hX hsurj hetale
@@ -284,7 +286,7 @@ Here `f` and `f'` are surjective étale atlases of `X` and `X'` from the same ob
 the big fppf site of `S`, with kernel pairs `(s, t)` on `R` and `(s', t')` on `R'`, and `i`
 is an isomorphism `R ≅ R'` carrying the one pair to the other. -/
 theorem exists_iso_of_isomorphic_presentations
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R R' U : BigFppfOver B S hS}
     {s t : R ⟶ U} {s' t' : R' ⟶ U}
     {f : yoneda.obj U ⟶ X} {f' : yoneda.obj U ⟶ X'}
@@ -293,16 +295,16 @@ theorem exists_iso_of_isomorphic_presentations
     (i : R ≅ R') (hs : i.hom ≫ s' = s) (ht : i.hom ≫ t' = t)
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hsurj' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f')
     (hetale' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f') :
     ∃ e : X ≅ X', f ≫ e.hom = f' := by
   refine exists_iso_of_common_presentation B S hS hR
@@ -314,3 +316,4 @@ theorem exists_iso_of_isomorphic_presentations
 end AlgebraicGeometry.Space
 
 end
+end Stacks

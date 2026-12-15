@@ -49,25 +49,25 @@ variable {R S : Type r} [Ring R] [Ring S] [Finite R] (N : Type w) [AddCommGroup 
   [Module Sᵐᵒᵖ N] [SMulCommClass Sᵐᵒᵖ R N] [Finite N] [Small.{w} S]
 
 /-- `Hom_R(N, -)` preserves filtered colimits indexed by categories of every size `≤ w`. -/
-theorem preservesFilteredColimitsOfSize_of_univLE [UnivLE.{u, w}] :
-    PreservesFilteredColimitsOfSize.{u, u} (functor R S N) :=
+theorem _root_.Stacks.ModuleCat.BimoduleHom.preservesFilteredColimitsOfSize_of_univLE [UnivLE.{u, w}] :
+    PreservesFilteredColimitsOfSize.{u, u} (Stacks.ModuleCat.BimoduleHom.functor R S N) :=
   CategoryTheory.Limits.preservesFilteredColimitsOfSize_of_univLE.{w, w, u, u} _
 
 /-- **`Hom_R(N, -)` commutes with sheafification**, for finite `R` and `N`: it preserves the
 filtered colimits over covers and the limits that the plus construction is built from. -/
-theorem preservesSheafification {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    [UnivLE.{max u v, w}] : J.PreservesSheafification (functor R S N) := by
+theorem _root_.Stacks.ModuleCat.BimoduleHom.preservesSheafification {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+    [UnivLE.{max u v, w}] : J.PreservesSheafification (Stacks.ModuleCat.BimoduleHom.functor R S N) := by
   have hlimR : HasLimitsOfSize.{max u v, max u v} (ModuleCat.{w} R) := ModuleCat.hasLimitsOfSize
   have hlimS : HasLimitsOfSize.{max u v, max u v} (ModuleCat.{w} S) := ModuleCat.hasLimitsOfSize
-  have hA : ∀ W : C, PreservesColimitsOfShape (J.Cover W)ᵒᵖ (forget (ModuleCat.{w} R)) :=
+  have hA : ∀ W : C, PreservesColimitsOfShape (J.Cover W)ᵒᵖ (CategoryTheory.forget (ModuleCat.{w} R)) :=
     fun W => Stacks.ModuleSheaf.preservesColimitsOfShape_forget_moduleCat.{w} R J W
-  have hB : ∀ W : C, PreservesColimitsOfShape (J.Cover W)ᵒᵖ (forget (ModuleCat.{w} S)) :=
+  have hB : ∀ W : C, PreservesColimitsOfShape (J.Cover W)ᵒᵖ (CategoryTheory.forget (ModuleCat.{w} S)) :=
     fun W => Stacks.ModuleSheaf.preservesColimitsOfShape_forget_moduleCat.{w} S J W
-  have : PreservesFilteredColimitsOfSize.{max u v, max u v} (functor R S N) :=
-    preservesFilteredColimitsOfSize_of_univLE.{w, r, max u v} N
-  have : PreservesLimitsOfSize.{max u v, max u v} (functor R S N) :=
+  have : PreservesFilteredColimitsOfSize.{max u v, max u v} (Stacks.ModuleCat.BimoduleHom.functor R S N) :=
+    Stacks.ModuleCat.BimoduleHom.preservesFilteredColimitsOfSize_of_univLE.{w, r, max u v} N
+  have : PreservesLimitsOfSize.{max u v, max u v} (Stacks.ModuleCat.BimoduleHom.functor R S N) :=
     preservesLimitsOfSize_of_univLE.{w, w} _
-  exact GrothendieckTopology.instPreservesSheafification J (functor R S N)
+  exact GrothendieckTopology.instPreservesSheafification J (Stacks.ModuleCat.BimoduleHom.functor R S N)
 
 end ModuleCat.BimoduleHom
 

@@ -42,15 +42,17 @@ that member at a preimage of the closed point.
 * [Stacks Project, Tag 0AIM](https://stacks.math.columbia.edu/tag/0AIM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A jointly surjective family of morphisms of fppf sheaves is jointly surjective on
 points.** If the morphism from the coproduct of a family `{fᵢ : Xᵢ ⟶ X}` is a surjection of
@@ -90,3 +92,4 @@ theorem exists_index_pointsMapULift_eq {I : Type (u + 1)} {Xi : I → FppfSheaf 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

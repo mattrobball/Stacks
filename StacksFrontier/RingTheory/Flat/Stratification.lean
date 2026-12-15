@@ -68,7 +68,7 @@ universe u v w x y z
 /-- **Stacks Tag 05LP.** The fixed data for flattening over closed subsets of source and base:
 a ring map `R → S`, an ideal `J ⊆ S`, and an `S`-module `M`. -/
 @[stacks 05LP]
-structure Module.FlatteningSituation where
+structure _root_.Stacks.Module.FlatteningSituation where
   /-- The base ring. -/
   R : Type u
   /-- The source ring. -/
@@ -93,7 +93,7 @@ structure Module.FlatteningSituation where
 denoted `M ⊗_R R'` in the source is represented by the canonically equivalent extension of
 scalars `(S ⊗[R] R') ⊗[S] M`. -/
 @[stacks 05LQ]
-def Module.IsFlatAtPrimesOver {R : Type u} {S : Type v} [CommRing R] [CommRing S]
+def _root_.Stacks.Module.IsFlatAtPrimesOver {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] (J : Ideal S) {M : Type w} [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] (R' : Type x) [CommRing R'] [Algebra R R']
     (I' : Ideal R') : Prop :=
@@ -110,7 +110,7 @@ def Module.IsFlatAtPrimesOver {R : Type u} {S : Type v} [CommRing R] [CommRing S
 
 /-- Scalar extension carries a localization of modules to a localization at the image of its
 denominator submonoid. -/
-theorem IsLocalizedModule.lTensor_algebraMapSubmonoid
+theorem _root_.Stacks.IsLocalizedModule.lTensor_algebraMapSubmonoid
     {A B X N : Type*} [CommRing A]
     [CommRing B] [Algebra A B] [AddCommGroup X] [Module A X]
     [AddCommGroup N] [Module A N] (T : Submonoid A)
@@ -137,7 +137,7 @@ theorem IsLocalizedModule.lTensor_algebraMapSubmonoid
 
 /-- A base-changed flat module stays flat after localizing at a prime whose complement contains
 the image of the original denominators. -/
-theorem Module.Flat.localizedModule_baseChange
+theorem _root_.Stacks.Module.Flat.localizedModule_baseChange
     {R A R₂ B N : Type*} [CommRing R] [CommRing A] [CommRing R₂] [CommRing B]
     [Algebra R A] [Algebra R R₂] [Algebra R B] [Algebra A B] [Algebra R₂ B]
     [IsScalarTower R A B] [IsScalarTower R R₂ B] [Algebra.IsPushout R A R₂ B]
@@ -156,7 +156,7 @@ theorem Module.Flat.localizedModule_baseChange
   have : Module.Flat R₂ (B ⊗[A] N) := Module.Flat.of_linearEquiv eQ
   let f₁ : B ⊗[A] X →ₗ[B] B ⊗[A] N := TensorProduct.AlgebraTensorModule.lTensor B B g
   have : IsLocalizedModule (Algebra.algebraMapSubmonoid B T) f₁ :=
-    IsLocalizedModule.lTensor_algebraMapSubmonoid T g
+    Stacks.IsLocalizedModule.lTensor_algebraMapSubmonoid T g
   let f₂ : B ⊗[A] X →ₗ[B] LocalizedModule q.primeCompl P :=
     (LocalizedModule.mkLinearMap q.primeCompl P) ∘ₗ eP.toLinearMap
   have : IsLocalizedModule q.primeCompl f₂ :=
@@ -164,10 +164,10 @@ theorem Module.Flat.localizedModule_baseChange
       (LocalizedModule.mkLinearMap q.primeCompl P) eP
   let f : B ⊗[A] N →ₗ[B] LocalizedModule q.primeCompl P :=
     IsLocalizedModule.liftOfLE _ _ hT f₁ f₂
-  exact Module.Flat.of_isLocalizedModule_of_tower q.primeCompl f
+  exact Stacks.Module.Flat.of_isLocalizedModule_of_tower q.primeCompl f
 
 /-- The denominators of a prime, pushed forward along an algebra map, avoid the prime. -/
-private theorem algebraMapSubmonoid_primeCompl_comap_le {A B : Type*} [CommRing A] [CommRing B]
+private theorem _root_.Stacks.algebraMapSubmonoid_primeCompl_comap_le {A B : Type*} [CommRing A] [CommRing B]
     [Algebra A B] (q : Ideal B) [q.IsPrime] :
     Algebra.algebraMapSubmonoid B (q.comap (algebraMap A B)).primeCompl ≤ q.primeCompl := by
   rintro _ ⟨a, ha, rfl⟩
@@ -179,7 +179,7 @@ private theorem algebraMapSubmonoid_primeCompl_comap_le {A B : Type*} [CommRing 
 by a further base change `R' → R''` and by replacing the extension of `I'` with a larger
 ideal `I''`. -/
 @[stacks 05LR]
-lemma Module.IsFlatAtPrimesOver.baseChange
+lemma _root_.Stacks.Module.IsFlatAtPrimesOver.baseChange
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     (J : Ideal S) {M : Type w} [AddCommGroup M] [Module R M] [Module S M]
     [IsScalarTower R S M]
@@ -188,9 +188,9 @@ lemma Module.IsFlatAtPrimesOver.baseChange
     [IsScalarTower R R' R'']
     (I' : Ideal R') (I'' : Ideal R'')
     (hI : Ideal.map (algebraMap R' R'') I' ≤ I'')
-    (hflat : Module.IsFlatAtPrimesOver (R := R) (S := S) J (M := M) R' I') :
-    Module.IsFlatAtPrimesOver (R := R) (S := S) J (M := M) R'' I'' := by
-  dsimp only [Module.IsFlatAtPrimesOver] at hflat ⊢
+    (hflat : Stacks.Module.IsFlatAtPrimesOver (R := R) (S := S) J (M := M) R' I') :
+    Stacks.Module.IsFlatAtPrimesOver (R := R) (S := S) J (M := M) R'' I'' := by
+  dsimp only [Stacks.Module.IsFlatAtPrimesOver] at hflat ⊢
   intro q hq hcontain
   let S' := S ⊗[R] R'
   let S'' := S ⊗[R] R''
@@ -231,10 +231,10 @@ lemma Module.IsFlatAtPrimesOver.baseChange
     ((Algebra.IsPushout.comp_iff R R' S S' (T := R'') (T' := S'')).mp inferInstance).symm
   let : Algebra.IsPushout R' R'' S' S'' := Algebra.IsPushout.symm inferInstance
   have hT : Algebra.algebraMapSubmonoid S'' p.primeCompl ≤ q.primeCompl :=
-    algebraMapSubmonoid_primeCompl_comap_le q
+    Stacks.algebraMapSubmonoid_primeCompl_comap_le q
   let e : S'' ⊗[S'] (S' ⊗[S] M) ≃ₗ[S''] S'' ⊗[S] M :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange S S' S'' S'' M
-  exact Module.Flat.localizedModule_baseChange (R := R') (A := S') (R₂ := R'') (B := S'')
+  exact Stacks.Module.Flat.localizedModule_baseChange (R := R') (A := S') (R₂ := R'') (B := S'')
     (N := LocalizedModule p.primeCompl (S' ⊗[S] M))
     p.primeCompl (LocalizedModule.mkLinearMap p.primeCompl (S' ⊗[S] M))
     e q hT
@@ -306,7 +306,7 @@ theorem Stacks.Flatness.Stratification.exists_prime_pushout_of_closed_surjective
 
 /-- The localization of a pushout at a prime is flat over the second factor when the localization
 of the first factor at the contracted prime is flat over the base. -/
-private theorem Module.Flat.localization_atPrime_of_isPushout
+private theorem _root_.Stacks.Module.Flat.localization_atPrime_of_isPushout
     {R' R'' S' S'' : Type*} [CommRing R'] [CommRing R''] [CommRing S'] [CommRing S'']
     [Algebra R' R''] [Algebra R' S'] [Algebra R' S''] [Algebra R'' S''] [Algebra S' S'']
     [IsScalarTower R' R'' S''] [IsScalarTower R' S' S''] [Algebra.IsPushout R' R'' S' S'']
@@ -315,9 +315,9 @@ private theorem Module.Flat.localization_atPrime_of_isPushout
     Module.Flat S' (Localization.AtPrime q'') := by
   let p'' := q''.comap (algebraMap R'' S'')
   have hT : Algebra.algebraMapSubmonoid S'' p''.primeCompl ≤ q''.primeCompl :=
-    algebraMapSubmonoid_primeCompl_comap_le q''
+    Stacks.algebraMapSubmonoid_primeCompl_comap_le q''
   have : Module.Flat S' (LocalizedModule q''.primeCompl S'') :=
-    Module.Flat.localizedModule_baseChange (R := R') (A := R'') (R₂ := S') (B := S'')
+    Stacks.Module.Flat.localizedModule_baseChange (R := R') (A := R'') (R₂ := S') (B := S'')
       (N := Localization.AtPrime p'') p''.primeCompl
       (Algebra.linearMap R'' (Localization.AtPrime p''))
       (TensorProduct.AlgebraTensorModule.rid R'' S'' S'') q'' hT
@@ -328,7 +328,7 @@ private theorem Module.Flat.localization_atPrime_of_isPushout
 
 /-- A localized extension of scalars that is flat over `R''` is flat over `R'` when the
 localization of `R''` at the prime below is flat over `R'`. -/
-private theorem Module.Flat.localizedModule_tensor_of_flat_localization
+private theorem _root_.Stacks.Module.Flat.localizedModule_tensor_of_flat_localization
     {R' R'' S S'' : Type*} [CommRing R'] [CommRing R''] [CommRing S] [CommRing S'']
     [Algebra R' R''] [Algebra R'' S''] [Algebra R' S''] [IsScalarTower R' R'' S'']
     [Algebra S S''] {M : Type*} [AddCommGroup M] [Module S M]
@@ -374,7 +374,7 @@ private theorem Module.Flat.localizedModule_tensor_of_flat_localization
 
 /-- Flatness of a localized extension of scalars descends along a flat map of local rings
 `(S')_q → (S'')_{q''}` from `S''` to `S'`. -/
-private theorem Module.Flat.localizedModule_tensor_of_liesOver
+private theorem _root_.Stacks.Module.Flat.localizedModule_tensor_of_liesOver
     {R' S S' S'' : Type*} [CommRing R'] [CommRing S] [CommRing S'] [CommRing S'']
     [Algebra S S'] [Algebra S S''] [Algebra S' S''] [IsScalarTower S S' S'']
     [Algebra R' S'] [Algebra R' S''] [IsScalarTower R' S' S'']
@@ -402,13 +402,13 @@ private theorem Module.Flat.localizedModule_tensor_of_liesOver
       (TensorProduct.AlgebraTensorModule.cancelBaseChange S S' D D M) ≪≫ₗ
       (TensorProduct.AlgebraTensorModule.cancelBaseChange S S'' D D M).symm ≪≫ₗ e₂
   have : Module.Flat R' (D ⊗[C] L') := Module.Flat.of_linearEquiv (eBase.restrictScalars R')
-  exact Module.Flat.of_tensorProduct_of_faithfullyFlat (A := R') (C := C) (D := D) (P := L')
+  exact Stacks.Module.Flat.of_tensorProduct_of_faithfullyFlat (A := R') (C := C) (D := D) (P := L')
 
 /-- **Stacks Tag 05LS.** Flatness along the closed subsets determined by `I'` and `J` descends
 from `R''` to `R'` when `V(I'') → V(I')` is surjective and the localizations of `R''` at primes
 containing `I''` are flat over `R'`. -/
 @[stacks 05LS]
-lemma Module.IsFlatAtPrimesOver.of_baseChange
+lemma _root_.Stacks.Module.IsFlatAtPrimesOver.of_baseChange
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     (J : Ideal S) {M : Type w} [AddCommGroup M] [Module R M] [Module S M]
     [IsScalarTower R S M]
@@ -421,9 +421,9 @@ lemma Module.IsFlatAtPrimesOver.of_baseChange
         Ideal.comap (algebraMap R' R'') p'' = p')
     (hflat : ∀ (p'' : Ideal R'') [p''.IsPrime], I'' ≤ p'' →
       Module.Flat R' (Localization p''.primeCompl))
-    (h : Module.IsFlatAtPrimesOver (R := R) (M := M) J R'' I'') :
-    Module.IsFlatAtPrimesOver (R := R) (M := M) J R' I' := by
-  dsimp only [Module.IsFlatAtPrimesOver] at h ⊢
+    (h : Stacks.Module.IsFlatAtPrimesOver (R := R) (M := M) J R'' I'') :
+    Stacks.Module.IsFlatAtPrimesOver (R := R) (M := M) J R' I' := by
+  dsimp only [Stacks.Module.IsFlatAtPrimesOver] at h ⊢
   intro q hq hqcontain
   let : q.IsPrime := hq
   let S' := S ⊗[R] R'
@@ -474,14 +474,14 @@ lemma Module.IsFlatAtPrimesOver.of_baseChange
   let : Algebra.IsPushout R' R'' S' S'' := Algebra.IsPushout.symm inferInstance
   let : q''.LiesOver p'' := ⟨rfl⟩
   let : q''.LiesOver q := ⟨hqf.symm⟩
-  exact Module.Flat.localizedModule_tensor_of_liesOver q q''
-    (Module.Flat.localization_atPrime_of_isPushout (R' := R') (R'' := R'') q'')
-    (Module.Flat.localizedModule_tensor_of_flat_localization q'' p'' hflatq'')
+  exact Stacks.Module.Flat.localizedModule_tensor_of_liesOver q q''
+    (Stacks.Module.Flat.localization_atPrime_of_isPushout (R' := R') (R'' := R'') q'')
+    (Stacks.Module.Flat.localizedModule_tensor_of_flat_localization q'' p'' hflatq'')
 
 /-! ### Flatness from flatness modulo the powers of an ideal -/
 
 /-- Modulo `I • M` for an ideal `I` of the base, an `S`-module is killed by `I`. -/
-private theorem Module.isTorsionBySet_quotient_map_smul_top
+private theorem _root_.Stacks.Module.isTorsionBySet_quotient_map_smul_top
     {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (A : Ideal R) :
     Module.IsTorsionBySet R (M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M)) (A : Set R) := by
@@ -496,7 +496,7 @@ private theorem Module.isTorsionBySet_quotient_map_smul_top
         r.property) Submodule.mem_top
 
 /-- A localization of the quotient of an `S`-module by `I • M` is killed by `I`. -/
-private theorem Module.isTorsionBySet_localizedModule_quotient_map_smul_top
+private theorem _root_.Stacks.Module.isTorsionBySet_localizedModule_quotient_map_smul_top
     {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     (P : Submonoid S) (A : Ideal R) :
@@ -507,16 +507,16 @@ private theorem Module.isTorsionBySet_localizedModule_quotient_map_smul_top
     (LocalizedModule.mkLinearMap P (M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M))) z
   change (r : R) • IsLocalizedModule.mk'
     (LocalizedModule.mkLinearMap P (M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M))) z s = 0
-  rw [← IsLocalizedModule.mk'_smul, Module.isTorsionBySet_quotient_map_smul_top A]
+  rw [← IsLocalizedModule.mk'_smul, Stacks.Module.isTorsionBySet_quotient_map_smul_top A]
   exact IsLocalizedModule.mk'_zero _ _
 
 /-- If the localization at `q` of `M / IM` is flat over `R / I`, then so is the quotient of the
 localization `M_q` by `I`. -/
-private theorem Module.flat_quotient_smul_localizedModule_atPrime
+private theorem _root_.Stacks.Module.flat_quotient_smul_localizedModule_atPrime
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     {M : Type w} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     (q : Ideal S) [q.IsPrime] (A : Ideal R)
-    (hn : letI := (Module.isTorsionBySet_localizedModule_quotient_map_smul_top
+    (hn : letI := (Stacks.Module.isTorsionBySet_localizedModule_quotient_map_smul_top
         (M := M) q.primeCompl A).module
       Module.Flat (R ⧸ A)
         (LocalizedModule q.primeCompl (M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M)))) :
@@ -526,7 +526,7 @@ private theorem Module.flat_quotient_smul_localizedModule_atPrime
   let N := LocalizedModule q.primeCompl M
   let f : M →ₗ[S] N := LocalizedModule.mkLinearMap q.primeCompl M
   let K := A.map (algebraMap R S) • (⊤ : Submodule S M)
-  let := (Module.isTorsionBySet_localizedModule_quotient_map_smul_top
+  let := (Stacks.Module.isTorsionBySet_localizedModule_quotient_map_smul_top
     (M := M) q.primeCompl A).module
   change Module.Flat (R ⧸ A) (LocalizedModule q.primeCompl (M ⧸ K)) at hn
   let _ : Algebra R B := Algebra.ofModule smul_mul_assoc mul_smul_comm
@@ -560,7 +560,7 @@ ideals, and let `M` be a finite `S`-module. If, at every prime `q` containing `J
 localization `(M / IⁿM)_q` is flat over `R / Iⁿ` for every `n ≥ 1`, then `M_q` is flat over `R`
 at every such prime. -/
 @[stacks 05LU]
-theorem Module.flat_localizedModule_atPrime_of_flat_quotient_pow
+theorem _root_.Stacks.Module.flat_localizedModule_atPrime_of_flat_quotient_pow
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [IsNoetherianRing S]
     {M : Type w} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
@@ -600,7 +600,7 @@ theorem Module.flat_localizedModule_atPrime_of_flat_quotient_pow
   have hp (n : ℕ) :
       Module.Flat (R ⧸ I ^ (n + 1))
         (N ⧸ (I ^ (n + 1) • (⊤ : Submodule R N))) :=
-    Module.flat_quotient_smul_localizedModule_atPrime q (I ^ (n + 1)) (hflat n q hq hJq)
+    Stacks.Module.flat_quotient_smul_localizedModule_atPrime q (I ^ (n + 1)) (hflat n q hq hJq)
   let _ : Algebra R B := Algebra.ofModule smul_mul_assoc mul_smul_comm
   let _ : Module B N := inferInstance
   let _ : IsScalarTower R B N := IsScalarTower.of_algebraMap_smul fun r z => by
@@ -625,7 +625,7 @@ theorem Module.flat_localizedModule_atPrime_of_flat_quotient_pow
         exact hs.map _
       surj := fun z => ⟨(z, 1), one_smul B z⟩
       exists_of_eq := fun h => ⟨1, by simpa using h⟩ }
-  exact Module.Flat.of_flat_quotient_pow I N hp p hIp N LinearMap.id
+  exact Stacks.Module.Flat.of_flat_quotient_pow I N hp p hIp N LinearMap.id
 
 /-! ### Descent of the flatness condition from a filtered colimit -/
 
@@ -636,7 +636,7 @@ The closed subset is `V(J)` for an ideal `J` of a second ring `B`, and it is car
 `Spec A` along a ring map `f : A →+* B`; the conclusion is a finite set `G ⊆ A` of elements
 whose localizations of `N` are flat over `R` and whose images generate the unit ideal
 together with `J`. -/
-private theorem exists_finset_away_flat_of_isOpen_comap
+private theorem _root_.Stacks.exists_finset_away_flat_of_isOpen_comap
     {R A B N : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A]
     [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
     (f : A →+* B) (J : Ideal B)
@@ -682,13 +682,13 @@ private theorem exists_finset_away_flat_of_isOpen_comap
 
 /-- Finitely many elements of an elementwise directed colimit have representatives at a common
 stage. -/
-private theorem exists_rep_common_stage
+private theorem _root_.Stacks.exists_rep_common_stage
     {R : Type*} [CommRing R] {Λ : Type*} [Preorder Λ] [Nonempty Λ]
     [IsDirected Λ (· ≤ ·)]
     {A : Λ → Type*} [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
     {f : ∀ ⦃i j⦄, i ≤ j → A i →ₐ[R] A j}
     {L : Type*} [CommRing L] [Algebra R L] {ρ : ∀ i, A i →ₐ[R] L}
-    (hc : IsDirectedColimit A f L ρ) {E : Type*} [Finite E] (z : E → L) :
+    (hc : Stacks.IsDirectedColimit A f L ρ) {E : Type*} [Finite E] (z : E → L) :
     ∃ i, ∃ y : E → A i, ∀ e, ρ i (y e) = z e := by
   classical
   let := Fintype.ofFinite E
@@ -708,7 +708,7 @@ local algebra of Stacks Tag 05ML is a localization `C_{q₁}` of a dévissage st
 `C_{q₁} ⊗[R] A` is a localization of `C ⊗[R] A` and the primes tested by the condition are the
 primes of `C ⊗[R] A` contracting into `q₁`. The combinatorial half — which primes those are — is
 `Module.FlatAtPointSituation.conditionOn_iff_forall_prime_comap`. -/
-theorem Module.flat_localizedModule_atPrime_comap_tensor_iff
+theorem _root_.Stacks.Module.flat_localizedModule_atPrime_comap_tensor_iff
     {R C S A N M : Type*} [CommRing R] [CommRing C] [CommRing S] [CommRing A]
     [Algebra R C] [Algebra R S] [Algebra R A] [Algebra C S] [IsScalarTower R C S]
     [AddCommGroup N] [Module C N]
@@ -749,12 +749,12 @@ theorem Module.flat_localizedModule_atPrime_comap_tensor_iff
   let eLoc := IsLocalizedModule.linearEquiv q.primeCompl
     (LocalizedModule.mkLinearMap q.primeCompl (B ⊗[D] (D ⊗[C] N))) fLoc
   exact (Module.Flat.equiv_iff (eLoc.restrictScalars A)).symm.trans
-    (Module.flat_localizedModule_atPrime_comap_iff (R := A) (N := D ⊗[C] N)
+    (Stacks.Module.flat_localizedModule_atPrime_comap_iff (R := A) (N := D ⊗[C] N)
       (Algebra.algebraMapSubmonoid D U) q).symm
 
 /-- The image of the ideal spanned by a family indexed by a finite set `G` equals the image of
 the ideal spanned by `G`, when the two maps agree along the family. -/
-private theorem Ideal.map_span_range_eq_map_span_finset
+private theorem _root_.Stacks.Ideal.map_span_range_eq_map_span_finset
     {X Y Z : Type*} [CommRing X] [CommRing Y] [CommRing Z]
     (φ : X →+* Z) (ψ : Y →+* Z) (G : Finset Y) (v : G → X) (h : ∀ a, ψ a.val = φ (v a)) :
     Ideal.map φ (Ideal.span (Set.range v)) = Ideal.map ψ (Ideal.span (G : Set Y)) := by
@@ -769,7 +769,7 @@ private theorem Ideal.map_span_range_eq_map_span_finset
 
 /-- If `J` and the image of the ideal spanned by a family generate the unit ideal, then some
 member of the family maps outside any prime containing `J`. -/
-private theorem Ideal.exists_apply_notMem_of_sup_map_span_eq_top
+private theorem _root_.Stacks.Ideal.exists_apply_notMem_of_sup_map_span_eq_top
     {X Z ι : Type*} [CommRing X] [CommRing Z] (φ : X →+* Z) (v : ι → X) {J q : Ideal Z}
     (hq : q.IsPrime) (h : J ⊔ Ideal.map φ (Ideal.span (Set.range v)) = ⊤) (hJ : J ≤ q) :
     ∃ a, φ (v a) ∉ q := by
@@ -784,7 +784,7 @@ private theorem Ideal.exists_apply_notMem_of_sup_map_span_eq_top
 elementwise directed colimit, for a finitely presented algebra `C` and a finitely presented
 `C`-module `N`. -/
 @[ega "IV 11.2.6.1" "partial"]
-private theorem exists_stage_flat_localizedModule_atPrime_comap
+private theorem _root_.Stacks.exists_stage_flat_localizedModule_atPrime_comap
     {R C : Type*} [CommRing R] [CommRing C] [Algebra R C]
     [Algebra.FinitePresentation R C]
     (N : Type*) [AddCommGroup N] [Module C N] [Module.FinitePresentation C N]
@@ -792,11 +792,11 @@ private theorem exists_stage_flat_localizedModule_atPrime_comap
     {A : Λ → Type*} [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
     {f : ∀ ⦃i j⦄, i ≤ j → A i →ₐ[R] A j}
     {L : Type*} [CommRing L] [Algebra R L] {ρ : ∀ i, A i →ₐ[R] L}
-    (hc : IsDirectedColimit A f L ρ)
+    (hc : Stacks.IsDirectedColimit A f L ρ)
     {B : Λ → Type*} [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)]
     {b : ∀ ⦃i j⦄, i ≤ j → B i →ₐ[R] B j}
     {T : Type*} [CommRing T] [Algebra R T] {σ : ∀ i, B i →ₐ[R] T}
-    (hB : IsDirectedColimit B b T σ)
+    (hB : Stacks.IsDirectedColimit B b T σ)
     (τ : ∀ i, (C ⊗[R] A i) →ₐ[R] B i) (τ' : (C ⊗[R] L) →ₐ[R] T)
     (hτ : ∀ ⦃i j⦄ (h : i ≤ j) z,
       b h (τ i z) = τ j (Algebra.TensorProduct.map (AlgHom.id R C) (f h) z))
@@ -816,25 +816,25 @@ private theorem exists_stage_flat_localizedModule_atPrime_comap
   let : Algebra L (C ⊗[R] L) := Algebra.TensorProduct.rightAlgebra
   let : ∀ i, Algebra (A i) (C ⊗[R] A i) := fun _ => Algebra.TensorProduct.rightAlgebra
   have : Algebra.FinitePresentation L (C ⊗[R] L) :=
-    Algebra.FinitePresentation.tensorProduct_right
-  obtain ⟨G, hcover, hGflat⟩ := exists_finset_away_flat_of_isOpen_comap τ'.toRingHom
+    Stacks.Algebra.FinitePresentation.tensorProduct_right
+  obtain ⟨G, hcover, hGflat⟩ := Stacks.exists_finset_away_flat_of_isOpen_comap τ'.toRingHom
     (⨆ i, Ideal.map (σ i).toRingHom (J i))
-    (Module.isOpen_setOf_flat_localizedModule_atPrime (R := L)
+    (Stacks.Module.isOpen_setOf_flat_localizedModule_atPrime (R := L)
       (S := C ⊗[R] L) (M := (C ⊗[R] L) ⊗[C] N)) hflat
-  obtain ⟨i₀, y, hy⟩ := exists_rep_common_stage (hc.tensorLeft C) (fun a : G => a.val)
+  obtain ⟨i₀, y, hy⟩ := Stacks.exists_rep_common_stage (hc.tensorLeft C) (fun a : G => a.val)
   let K : Ideal (B i₀) := Ideal.span (Set.range (fun a => τ i₀ (y a)))
   have hmap : Ideal.map (σ i₀).toRingHom K =
       Ideal.map τ'.toRingHom (Ideal.span (G : Set (C ⊗[R] L))) :=
-    Ideal.map_span_range_eq_map_span_finset _ _ G (fun a => τ i₀ (y a)) fun a => by
+    Stacks.Ideal.map_span_range_eq_map_span_finset _ _ G (fun a => τ i₀ (y a)) fun a => by
       change τ' a.val = σ i₀ (τ i₀ (y a))
       rw [hτ', hy]
-  obtain ⟨j, hij, hjcover⟩ := Ideal.exists_ge_sup_map_eq_top hB J hJ i₀ K
+  obtain ⟨j, hij, hjcover⟩ := Stacks.Ideal.exists_ge_sup_map_eq_top hB J hJ i₀ K
     (by rwa [hmap])
   have hdesc : ∀ a : G, ∃ k, ∃ hik : i₀ ≤ k, ∀ l (hkl : k ≤ l),
       Module.Flat (A l) (LocalizedModule.Away
         (Algebra.TensorProduct.map (AlgHom.id R C) (f (hik.trans hkl)) (y a))
         ((C ⊗[R] A l) ⊗[C] N)) := fun a => by
-    apply Module.Flat.exists_ge_flat_localizationAway_tensorProduct N hc i₀ (y a)
+    apply Stacks.Module.Flat.exists_ge_flat_localizationAway_tensorProduct N hc i₀ (y a)
     change Module.Flat L (LocalizedModule.Away
       (Algebra.TensorProduct.map (AlgHom.id R C) (ρ i₀) (y a))
         ((C ⊗[R] L) ⊗[C] N))
@@ -850,7 +850,7 @@ private theorem exists_stage_flat_localizedModule_atPrime_comap
     (b hi₀l).toRingHom from RingHom.ext (hB.map_comp hij hjl)] at hm
   have hcoverl : J l ⊔ Ideal.map (b hi₀l).toRingHom K = ⊤ :=
     top_unique (hm ▸ sup_le_sup (hJ hjl) le_rfl)
-  obtain ⟨a, ha⟩ := Ideal.exists_apply_notMem_of_sup_map_span_eq_top (b hi₀l).toRingHom
+  obtain ⟨a, ha⟩ := Stacks.Ideal.exists_apply_notMem_of_sup_map_span_eq_top (b hi₀l).toRingHom
     (fun a => τ i₀ (y a)) q.isPrime hcoverl hq
   replace ha : Algebra.TensorProduct.map (AlgHom.id R C) (f hi₀l) (y a) ∉
       q.asIdeal.comap (τ l).toRingHom := by
@@ -861,10 +861,10 @@ private theorem exists_stage_flat_localizedModule_atPrime_comap
       ((C ⊗[R] A l) ⊗[C] N)) :=
     hk a l (hl (k a) (Finset.mem_insert_of_mem
       (Finset.mem_image.mpr ⟨a, Finset.mem_univ a, rfl⟩)))
-  exact Module.Flat.localizedModule_atPrime_of_away _ _ ha
+  exact Stacks.Module.Flat.localizedModule_atPrime_of_away _ _ ha
 
 /-- Base changing along `C → S` on the left commutes with a map `A → A'` on the right. -/
-private theorem Algebra.TensorProduct.map_id_map_toAlgHom_comm
+private theorem _root_.Stacks.Algebra.TensorProduct.map_id_map_toAlgHom_comm
     {R C S A A' : Type*} [CommRing R] [CommRing C] [CommRing S] [CommRing A] [CommRing A']
     [Algebra R C] [Algebra R S] [Algebra R A] [Algebra R A']
     (φ : C →ₐ[R] S) (g : A →ₐ[R] A') (z : C ⊗[R] A) :
@@ -876,7 +876,7 @@ private theorem Algebra.TensorProduct.map_id_map_toAlgHom_comm
   | tmul c a => simp
 
 /-- Mapping `S ⊗[R] A` to `S ⊗[R] A'` along `A → A'` is compatible with the inclusions of `S`. -/
-private theorem map_id_comp_includeLeftRingHom
+private theorem _root_.Stacks.map_id_comp_includeLeftRingHom
     {R S A A' : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing A']
     [Algebra R S] [Algebra R A] [Algebra R A'] (g : A →ₐ[R] A') :
     (Algebra.TensorProduct.map (AlgHom.id R S) g).toRingHom.comp
@@ -887,7 +887,7 @@ private theorem map_id_comp_includeLeftRingHom
 
 /-- The ideal generated by `I` and `J` in `S ⊗[R] A` maps into the one generated by `I'` and `J`
 in `S ⊗[R] A'` along a map `A → A'` carrying `I` into `I'`. -/
-private theorem Ideal.map_tensorProduct_map_sup_le
+private theorem _root_.Stacks.Ideal.map_tensorProduct_map_sup_le
     {R : Type*} {S : Type v} {A A' : Type w} [CommRing R] [CommRing S] [CommRing A]
     [CommRing A'] [Algebra R S] [Algebra R A] [Algebra R A']
     (g : A →ₐ[R] A') (J : Ideal S) {I : Ideal A} {I' : Ideal A'}
@@ -898,12 +898,12 @@ private theorem Ideal.map_tensorProduct_map_sup_le
       Ideal.map Algebra.TensorProduct.includeRight.toRingHom I' ⊔
         Ideal.map (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] A') J := by
   rw [Ideal.map_sup]
-  apply sup_le_sup (Ideal.map_includeRight_le_of_map_le g I I' h)
-  rw [Ideal.map_map, map_id_comp_includeLeftRingHom]
+  apply sup_le_sup (Stacks.Ideal.map_includeRight_le_of_map_le g I I' h)
+  rw [Ideal.map_map, Stacks.map_id_comp_includeLeftRingHom]
 
 /-- The supremum over a cocone of the ideals generated by `I i` and `J` in `S ⊗[R] A i` is the
 ideal generated by the supremum of the images of the `I i` and by `J`. -/
-private theorem Ideal.iSup_map_tensorProduct_map_sup
+private theorem _root_.Stacks.Ideal.iSup_map_tensorProduct_map_sup
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {Λ : Type*} [Nonempty Λ] {A : Λ → Type*} [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
     {L : Type*} [CommRing L] [Algebra R L] (ρ : ∀ i, A i →ₐ[R] L)
@@ -915,28 +915,28 @@ private theorem Ideal.iSup_map_tensorProduct_map_sup
           (⨆ i, Ideal.map (ρ i).toRingHom (I i)) ⊔
         Ideal.map (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] L) J := by
   simp only [Ideal.map_sup, iSup_sup_eq]
-  rw [← Ideal.map_includeRight_iSup_map (S := S) ρ I]
+  rw [← Stacks.Ideal.map_includeRight_iSup_map (S := S) ρ I]
   congr 1
-  simp only [Ideal.map_map, map_id_comp_includeLeftRingHom, iSup_const]
+  simp only [Ideal.map_map, Stacks.map_id_comp_includeLeftRingHom, iSup_const]
 
 /-- The flatness condition over an elementwise directed colimit of `R`-algebras is already
 witnessed at one stage, for a source algebra `R → S` which is essentially of finite
 presentation. -/
-private theorem exists_isFlatAtPrimesOver_of_isDirectedColimit
+private theorem _root_.Stacks.exists_isFlatAtPrimesOver_of_isDirectedColimit
     {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.FinitePresentation S M] (J : Ideal S)
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     {Λ : Type*} [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
     {A : Λ → Type*} [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
     {f : ∀ ⦃i j⦄, i ≤ j → A i →ₐ[R] A j}
     {L : Type*} [CommRing L] [Algebra R L] {ρ : ∀ i, A i →ₐ[R] L}
-    (hc : IsDirectedColimit A f L ρ)
+    (hc : Stacks.IsDirectedColimit A f L ρ)
     (I : ∀ i, Ideal (A i))
     (hI : ∀ ⦃i j⦄ (h : i ≤ j), Ideal.map (f h).toRingHom (I i) ≤ I j)
-    (hflat : Module.IsFlatAtPrimesOver (R := R) (M := M) J L
+    (hflat : Stacks.Module.IsFlatAtPrimesOver (R := R) (M := M) J L
       (⨆ i, Ideal.map (ρ i).toRingHom (I i))) :
-    ∃ i, Module.IsFlatAtPrimesOver (R := R) (M := M) J (A i) (I i) := by
+    ∃ i, Stacks.Module.IsFlatAtPrimesOver (R := R) (M := M) J (A i) (I i) := by
   obtain ⟨C, hC, hRC, hCS, hRCS, hfpC, U, hU⟩ := hS
   let : CommRing C := hC
   let : Algebra R C := hRC
@@ -950,7 +950,7 @@ private theorem exists_isFlatAtPrimesOver_of_isDirectedColimit
   let : Module C M := Module.compHom M (algebraMap C S)
   have : IsScalarTower C S M := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   obtain ⟨N, hN, hCN, g, _, hg, hfpN⟩ :=
-    Module.exists_finite_isBaseChange_of_surjective_algebraMap U S M
+    Stacks.Module.exists_finite_isBaseChange_of_surjective_algebraMap U S M
       (Function.surjective_id : Function.Surjective (algebraMap S S))
   let : AddCommGroup N := hN
   let : Module C N := hCN
@@ -967,31 +967,31 @@ private theorem exists_isFlatAtPrimesOver_of_isDirectedColimit
     Ideal.map Algebra.TensorProduct.includeRight.toRingHom (I i) ⊔
       Ideal.map Algebra.TensorProduct.includeLeftRingHom J
   have hK : ∀ ⦃i j⦄ (h : i ≤ j), Ideal.map (b h).toRingHom (K i) ≤ K j :=
-    fun _ _ h => Ideal.map_tensorProduct_map_sup_le (f h) J (hI h)
-  obtain ⟨i, hi⟩ := exists_stage_flat_localizedModule_atPrime_comap N hc
-    (IsDirectedColimit.tensorLeft hc S)
-    τ τ' (fun {_ _} h z => Algebra.TensorProduct.map_id_map_toAlgHom_comm _ (f h) z)
-    (fun i z => Algebra.TensorProduct.map_id_map_toAlgHom_comm _ (ρ i) z)
+    fun _ _ h => Stacks.Ideal.map_tensorProduct_map_sup_le (f h) J (hI h)
+  obtain ⟨i, hi⟩ := Stacks.exists_stage_flat_localizedModule_atPrime_comap N hc
+    (Stacks.IsDirectedColimit.tensorLeft hc S)
+    τ τ' (fun {_ _} h z => Stacks.Algebra.TensorProduct.map_id_map_toAlgHom_comm _ (f h) z)
+    (fun i z => Stacks.Algebra.TensorProduct.map_id_map_toAlgHom_comm _ (ρ i) z)
     K hK (by
       let : Algebra L (S ⊗[R] L) := Algebra.TensorProduct.rightAlgebra
       intro q hq
-      apply (Module.flat_localizedModule_atPrime_comap_tensor_iff (R := R) U g hg q.asIdeal).mp
+      apply (Stacks.Module.flat_localizedModule_atPrime_comap_tensor_iff (R := R) U g hg q.asIdeal).mp
       apply hflat q.asIdeal q.isPrime
       change (⨆ i, Ideal.map (σ i).toRingHom (K i)) ≤ q.asIdeal at hq
       rw [show (⨆ i, Ideal.map (σ i).toRingHom (K i)) = _ from
-        Ideal.iSup_map_tensorProduct_map_sup ρ I J] at hq
+        Stacks.Ideal.iSup_map_tensorProduct_map_sup ρ I J] at hq
       simpa only [Ideal.add_eq_sup] using hq)
   refine ⟨i, ?_⟩
   let : Algebra (A i) (S ⊗[R] A i) := Algebra.TensorProduct.rightAlgebra
   intro q hq hIq
-  exact (Module.flat_localizedModule_atPrime_comap_tensor_iff (R := R) U g hg q).mpr
+  exact (Stacks.Module.flat_localizedModule_atPrime_comap_tensor_iff (R := R) U g hg q).mpr
     (hi ⟨q, hq⟩ hIq)
 
 open CategoryTheory CategoryTheory.Limits
 
 /-- Compatibility of a family of stage ideals makes the images of those ideals in the apex of a
 cocone monotone along every transition map. -/
-private theorem ideal_map_cocone_ι_le
+private theorem _root_.Stacks.ideal_map_cocone_ι_le
     {R : Type u} [CommRing R] {Lambda : Type y} [Category.{z} Lambda]
     (F : Lambda ⥤ CommAlgCat.{x} R) (c : Cocone F)
     (I : (lambda : Lambda) → Ideal (F.obj lambda))
@@ -1008,12 +1008,12 @@ private theorem ideal_map_cocone_ι_le
 
 /-- A cocone of `R`-algebras over a directed preorder whose image under the forgetful functor to
 types is a colimit carries the elementwise universal property of a directed colimit. -/
-private theorem isDirectedColimit_of_isColimit_mapCocone
+private theorem _root_.Stacks.isDirectedColimit_of_isColimit_mapCocone
     {R : Type*} [CommRing R] {Λ : Type*} [Preorder Λ] [Nonempty Λ]
     [IsDirected Λ (· ≤ ·)]
     (F : Λ ⥤ CommAlgCat.{u} R) (c : Cocone F)
     (hc : IsColimit ((forget (CommAlgCat.{u} R)).mapCocone c)) :
-    @IsDirectedColimit R _ Λ _ (fun i => F.obj i)
+    @Stacks.IsDirectedColimit R _ Λ _ (fun i => F.obj i)
       (fun i => (F.obj i).commRing) (fun i => (F.obj i).algebra)
       (fun {_ _} h => (F.map (homOfLE h)).hom) (c.pt : Type u)
       c.pt.commRing c.pt.algebra (fun i => (c.ι.app i).hom) := by
@@ -1042,20 +1042,20 @@ Preservation of the colimit by the forgetful functor expresses the source's dire
 rings elementwise: every element and every finite equation in `c.pt` comes from a stage. It is
 required explicitly because the index universes and the ring universe are independent. -/
 @[stacks 05LT]
-theorem Module.exists_isFlatAtPrimesOver_of_isColimit
+theorem _root_.Stacks.Module.exists_isFlatAtPrimesOver_of_isColimit
     {R : Type u} {S : Type v} {M : Type w} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.FinitePresentation S M] (J : Ideal S)
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     {Lambda : Type y} [Category.{z} Lambda] [IsFiltered Lambda]
     (F : Lambda ⥤ CommAlgCat.{x} R) [PreservesColimit F (forget (CommAlgCat.{x} R))]
     (c : Cocone F) (hc : IsColimit c)
     (I : (lambda : Lambda) → Ideal (F.obj lambda))
     (hI : ∀ {lambda mu : Lambda} (f : lambda ⟶ mu),
       Ideal.map (F.map f).hom.toRingHom (I lambda) ≤ I mu)
-    (hflat : Module.IsFlatAtPrimesOver (R := R) (S := S) (M := M) J (c.pt : Type x)
+    (hflat : Stacks.Module.IsFlatAtPrimesOver (R := R) (S := S) (M := M) J (c.pt : Type x)
       (⨆ lambda, Ideal.map (c.ι.app lambda).hom.toRingHom (I lambda))) :
-    ∃ lambda, Module.IsFlatAtPrimesOver (R := R) (S := S) (M := M) J
+    ∃ lambda, Stacks.Module.IsFlatAtPrimesOver (R := R) (S := S) (M := M) J
       (F.obj lambda) (I lambda) := by
   classical
   have : IsFiltered (AsSmall.{0} Lambda) := IsFiltered.of_equivalence AsSmall.equiv
@@ -1065,7 +1065,7 @@ theorem Module.exists_isFlatAtPrimesOver_of_isColimit
   have hcH : IsColimit ((forget (CommAlgCat.{x} R)).mapCocone (c.whisker H)) :=
     (Functor.Final.isColimitWhiskerEquiv H
       ((forget (CommAlgCat.{x} R)).mapCocone c)).symm (isColimitOfPreserves _ hc)
-  have hdir := isDirectedColimit_of_isColimit_mapCocone (H ⋙ F) (c.whisker H) hcH
+  have hdir := Stacks.isDirectedColimit_of_isColimit_mapCocone (H ⋙ F) (c.whisker H) hcH
   have he : (⨆ a, Ideal.map (c.ι.app (H.obj a)).hom.toRingHom
       (I (H.obj a)) : Ideal (c.pt : Type x)) =
       (⨆ i, Ideal.map (c.ι.app i).hom.toRingHom (I i) : Ideal c.pt) := by
@@ -1073,11 +1073,11 @@ theorem Module.exists_isFlatAtPrimesOver_of_isColimit
     · exact iSup_le fun a => le_iSup (fun i =>
         (Ideal.map (c.ι.app i).hom.toRingHom (I i) : Ideal (c.pt : Type x))) (H.obj a)
     · refine iSup_le fun i => le_iSup_of_le (Functor.Final.lift H i) ?_
-      exact ideal_map_cocone_ι_le F c I hI (Functor.Final.homToLift H i)
-  obtain ⟨a, ha⟩ := exists_isFlatAtPrimesOver_of_isDirectedColimit
+      exact Stacks.ideal_map_cocone_ι_le F c I hI (Functor.Final.homToLift H i)
+  obtain ⟨a, ha⟩ := Stacks.exists_isFlatAtPrimesOver_of_isDirectedColimit
     (M := M) J hS hdir (fun a => I (H.obj a))
     (fun {_ _} h => hI (H.map (homOfLE h))) (by
-      change Module.IsFlatAtPrimesOver (R := R) (M := M) J (c.pt : Type x)
+      change Stacks.Module.IsFlatAtPrimesOver (R := R) (M := M) J (c.pt : Type x)
         (⨆ a, Ideal.map (c.ι.app (H.obj a)).hom.toRingHom (I (H.obj a)))
       rwa [he])
   exact ⟨H.obj a, ha⟩

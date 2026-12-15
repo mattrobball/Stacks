@@ -20,9 +20,10 @@ the Weierstrass cubic of `C` and whose nonvanishing opens cover `X`. A section
 * [Stacks: Tag 072T](https://stacks.math.columbia.edu/tag/072T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -67,3 +68,4 @@ theorem comp_cubicHomOfSections_eq_zeroOf (hrel : SatisfiesCubic C π s)
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

@@ -84,9 +84,9 @@ theorem twistMulHom_eq_pullbackTwistMul (n m : ℤ) :
   have hinv : inv (pullbackTensorComparison (goodOpenHom 𝒮)
         (TwistTensor.twist 𝒮 n) (TwistTensor.twist 𝒮 m)) =
       (pullbackTensorModulesIso (goodOpen 𝒮).ι
-        (twistingSheaf 𝒮 n) (twistingSheaf 𝒮 m)).inv :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)).inv :=
     IsIso.inv_eq_of_hom_inv_id (pullbackTensorModulesIso (goodOpen 𝒮).ι
-      (twistingSheaf 𝒮 n) (twistingSheaf 𝒮 m)).hom_inv_id
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)).hom_inv_id
   rw [twistMulHom, pullbackTwistMul, hinv]
   rfl
 

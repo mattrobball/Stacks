@@ -146,29 +146,29 @@ variable {X : Scheme.{u}}
 
 /-- **The `𝒪_Y`-module `H^a(Lf^* E)`.** The degree-`a` cohomology sheaf of the derived pullback
 of `E` along `f : Y ⟶ X`. -/
-public def pullbackHomology (E : DerivedCategory X.Modules) (a : ℤ) {Y : Scheme.{u}} (f : Y ⟶ X) :
+public def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology (E : DerivedCategory X.Modules) (a : ℤ) {Y : Scheme.{u}} (f : Y ⟶ X) :
     Y.Modules :=
   (DerivedCategory.homologyFunctor Y.Modules a).obj
     ((derivedPullback f.toLRSHom.toShHom).obj E)
 
 /-- Passing from a morphism of schemes to the underlying morphism of ringed spaces is compatible
 with composition. -/
-public theorem comp_toLRSHom_toShHom {Y Z : Scheme.{u}} (g : Z ⟶ Y) (f : Y ⟶ X) :
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.comp_toLRSHom_toShHom {Y Z : Scheme.{u}} (g : Z ⟶ Y) (f : Y ⟶ X) :
     (g ≫ f).toLRSHom.toShHom = g.toLRSHom.toShHom ≫ f.toLRSHom.toShHom := by
   simp only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
 
 /-- **`H^a(Lg^*(Lf^* E)) ≅ H^a(L(g ∘ f)^* E)`.** The composition isomorphism for the derived
 pullback, read on degree-`a` cohomology. -/
-public def pullbackHomologyCompIso (E : DerivedCategory X.Modules) (a : ℤ)
+public def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologyCompIso (E : DerivedCategory X.Modules) (a : ℤ)
     {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (f : Y ⟶ X) :
-    pullbackHomology ((derivedPullback f.toLRSHom.toShHom).obj E) a g ≅
-      pullbackHomology E a (g ≫ f) :=
+    Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((derivedPullback f.toLRSHom.toShHom).obj E) a g ≅
+      Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a (g ≫ f) :=
   (DerivedCategory.homologyFunctor Y'.Modules a).mapIso
       ((derivedPullbackCompIsoCanonical g.toLRSHom.toShHom f.toLRSHom.toShHom).app E) ≪≫
     eqToIso (congrArg
       (fun k => (DerivedCategory.homologyFunctor Y'.Modules a).obj
         ((derivedPullback.{u, u + 1, u + 1} k).obj E))
-      (comp_toLRSHom_toShHom g f).symm)
+      (Stacks.AlgebraicGeometry.BottomRankStratum.comp_toLRSHom_toShHom g f).symm)
 
 /-! ### Morphisms universally of bottom rank `r` -/
 
@@ -177,29 +177,29 @@ bottom rank `r` for `E` in degree `a` when, for every morphism `g : Y' ⟶ Y`, t
 `H^a(L(g ∘ f)^* E)` is finite locally free of rank `r`.
 
 This is the right-hand side of description (2) of [stacks 0BDL]. -/
-public def IsUniversallyFreeBottom (E : DerivedCategory X.Modules) (a : ℤ) (r : ℕ)
+public def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom (E : DerivedCategory X.Modules) (a : ℤ) (r : ℕ)
     {Y : Scheme.{u}} (f : Y ⟶ X) : Prop :=
   ∀ (Y' : Scheme.{u}) (g : Y' ⟶ Y),
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (pullbackHomology E a (g ≫ f)) r
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a (g ≫ f)) r
 
 variable {E : DerivedCategory X.Modules} {a : ℤ} {r : ℕ}
 
 /-- **Being universally of bottom rank `r` is stable under precomposition.** The condition for
 `g ∘ f` quantifies over the morphisms `k` and asks about `(k ∘ g) ∘ f`, so it is the condition
 for `f` read at the composites `k ∘ g`. -/
-public theorem IsUniversallyFreeBottom.comp {Y Y' : Scheme.{u}} {f : Y ⟶ X}
-    (h : IsUniversallyFreeBottom E a r f) (g : Y' ⟶ Y) :
-    IsUniversallyFreeBottom E a r (g ≫ f) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom.comp {Y Y' : Scheme.{u}} {f : Y ⟶ X}
+    (h : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r f) (g : Y' ⟶ Y) :
+    Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r (g ≫ f) := by
   intro Y'' k
   simpa only [Category.assoc] using h Y'' (k ≫ g)
 
 /-- **A morphism universally of bottom rank `r` has `H^a(Lf^* E)` finite locally free of rank
 `r`.** This is the condition at the identity. -/
-public theorem IsUniversallyFreeBottom.self {Y : Scheme.{u}} {f : Y ⟶ X}
-    (h : IsUniversallyFreeBottom E a r f) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (pullbackHomology E a f) r := by
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom.self {Y : Scheme.{u}} {f : Y ⟶ X}
+    (h : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r f) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f) r := by
   simpa only [Category.id_comp] using h Y (𝟙 Y)
 
 /-! ### Bottom rank strata and their uniqueness -/
@@ -210,22 +210,22 @@ exactly when it is universally of bottom rank `r`.
 
 These are the two descriptions by which [stacks 0BDL] characterises its locally closed
 subscheme. -/
-public structure IsBottomRankStratum (E : DerivedCategory X.Modules) (a : ℤ) (r : ℕ)
+public structure _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum (E : DerivedCategory X.Modules) (a : ℤ) (r : ℕ)
     {Z : Scheme.{u}} (j : Z ⟶ X) : Prop where
   /-- `j` is a locally closed immersion, so `Z` is a locally closed subscheme of `X`. -/
   isImmersion : IsImmersion j
   /-- Description (1): `H^a(Lj^* E)` is finite locally free of rank `r`. -/
-  freeRank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-    (pullbackHomology E a j) r
+  freeRank : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a j) r
   /-- Description (2): a morphism factors through `j` exactly when it is universally of bottom
   rank `r`. -/
   factorsThrough_iff : ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
-    (∃ g : Y ⟶ Z, g ≫ j = f) ↔ IsUniversallyFreeBottom E a r f
+    (∃ g : Y ⟶ Z, g ≫ j = f) ↔ Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r f
 
 /-- **A bottom rank `r` stratum is itself universally of bottom rank `r`.** It factors through
 itself through the identity, so description (2) applies to it. -/
-public theorem IsBottomRankStratum.isUniversallyFreeBottom {Z : Scheme.{u}} {j : Z ⟶ X}
-    (h : IsBottomRankStratum E a r j) : IsUniversallyFreeBottom E a r j :=
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum.isUniversallyFreeBottom {Z : Scheme.{u}} {j : Z ⟶ X}
+    (h : Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum E a r j) : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r j :=
   (h.factorsThrough_iff Z j).1 ⟨𝟙 Z, Category.id_comp j⟩
 
 /-- **Description (2) determines the stratum.** Two bottom rank `r` strata for the same `E`, `a`
@@ -234,8 +234,8 @@ and `r` are related by a unique isomorphism over `X`.
 Each stratum is universally of bottom rank `r`, so each factors through the other; the two
 factorisations compose to the identity because a locally closed immersion is a monomorphism, and
 that same monomorphism property makes the morphism over `X`, hence the isomorphism, unique. -/
-public theorem IsBottomRankStratum.existsUnique_iso {Z₁ Z₂ : Scheme.{u}} {j₁ : Z₁ ⟶ X}
-    {j₂ : Z₂ ⟶ X} (h₁ : IsBottomRankStratum E a r j₁) (h₂ : IsBottomRankStratum E a r j₂) :
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum.existsUnique_iso {Z₁ Z₂ : Scheme.{u}} {j₁ : Z₁ ⟶ X}
+    {j₂ : Z₂ ⟶ X} (h₁ : Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum E a r j₁) (h₂ : Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum E a r j₂) :
     ∃! e : Z₁ ≅ Z₂, e.hom ≫ j₂ = j₁ := by
   have := h₁.isImmersion
   have := h₂.isImmersion
@@ -256,18 +256,18 @@ public theorem IsBottomRankStratum.existsUnique_iso {Z₁ Z₂ : Scheme.{u}} {j�
 sections of dimension `s`.** Over a field the sheaf is the one associated to its module of global
 sections, so finite local freeness of rank `s` is that of the module, which over a field is
 dimension `s`. -/
-public theorem finrank_moduleSpecΓ_eq_of_isFiniteLocallyFreeOfRank {R : CommRingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.finrank_moduleSpecΓ_eq_of_isFiniteLocallyFreeOfRank {R : CommRingCat.{u}}
     (hR : IsField R) (M : (Spec R).Modules) (s : ℕ)
-    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M s) :
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M s) :
     Module.finrank ↑R ↑(moduleSpecΓFunctor.obj M) = s := by
   let _ : Field ↑R := hR.toField
-  have : IsIso (Scheme.Modules.fromTildeΓ (R := R) M) := SpecField.isIso_fromTildeΓ hR M
+  have : IsIso (Scheme.Modules.fromTildeΓ (R := R) M) := Stacks.AlgebraicGeometry.SpecField.isIso_fromTildeΓ hR M
   let e : M ≅ AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M) :=
     (asIso (Scheme.Modules.fromTildeΓ (R := R) M)).symm
-  exact Module.IsFiniteLocallyFreeOfRank.finrank_eq
-    ((tilde_isFiniteLocallyFreeOfRank_iff ↑R ↑(moduleSpecΓFunctor.obj M) s).mp
-      (Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
-        ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M s).mpr h)))
+  exact Stacks.Module.IsFiniteLocallyFreeOfRank.finrank_eq
+    ((Stacks.tilde_isFiniteLocallyFreeOfRank_iff ↑R ↑(moduleSpecΓFunctor.obj M) s).mp
+      (Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
+        ((Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M s).mpr h)))
 
 /-- **A morphism universally of bottom rank `r` has `β_a = r` at every point of its image.**
 Pulling back along the canonical morphism from the spectrum of the residue field of `y` gives a
@@ -278,50 +278,50 @@ dimension with `β_a` at the image of `y`.
 This is the reduction with which the proof of [stacks 0BDL] begins — a morphism as in its
 description (2) lands in the locus where `β_a ≤ r` — and is not itself a part of that tag. The
 hypothesis on `E` is pseudo-coherence, which is what `β_a` needs; perfectness is not used. -/
-public theorem derivedFiberBetti_eq_of_isUniversallyFreeBottom (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (a : ℤ) (r : ℕ)
-    {Y : Scheme.{u}} {f : Y ⟶ X} (h : IsUniversallyFreeBottom E a r f) (y : Y) :
-    DerivedFibreBetti.derivedFiberBetti X E hE a (f.base y) = r := by
-  have h2 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (pullbackHomology ((derivedPullback f.toLRSHom.toShHom).obj E) a
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.derivedFiberBetti_eq_of_isUniversallyFreeBottom (E : DerivedCategory X.Modules)
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (a : ℤ) (r : ℕ)
+    {Y : Scheme.{u}} {f : Y ⟶ X} (h : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r f) (y : Y) :
+    Stacks.AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X E hE a (f.base y) = r := by
+  have h2 : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((derivedPullback f.toLRSHom.toShHom).obj E) a
         (Y.fromSpecResidueField y)) r :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (pullbackHomologyCompIso E a (Y.fromSpecResidueField y) f).symm
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologyCompIso E a (Y.fromSpecResidueField y) f).symm
       (h _ (Y.fromSpecResidueField y))
-  have hbc := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback f E hE a) y
+  have hbc := congrFun (Stacks.AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti_derivedPullback f E hE a) y
   simp only [Function.comp_apply] at hbc
   rw [← hbc]
-  exact finrank_moduleSpecΓ_eq_of_isFiniteLocallyFreeOfRank (Field.toIsField _) _ r h2
+  exact Stacks.AlgebraicGeometry.BottomRankStratum.finrank_moduleSpecΓ_eq_of_isFiniteLocallyFreeOfRank (Field.toIsField _) _ r h2
 
 /-! ### A module placed in one degree, and the Fitting rank stratum -/
 
 /-- **For a module placed in degree `a`, the bottom cohomology of a derived pullback is the
 ordinary pullback.** So finite local freeness of rank `s` of `H^a(Lf^*(F[-a]))` is that of
 `f^* F`. -/
-public theorem isFiniteLocallyFreeOfRank_pullbackHomology_single_iff (F : X.Modules) (a : ℤ)
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_pullbackHomology_single_iff (F : X.Modules) (a : ℤ)
     (s : ℕ) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        (pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f) s ↔
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f) s ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((Scheme.Modules.pullback f).obj F) s := by
   have e := Stacks.AlgebraicGeometry.TopDegreeBaseChange.homologyDerivedPullbackSingleIso
     f.toLRSHom.toShHom F a
-  exact ⟨AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e,
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e.symm⟩
+  exact ⟨Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e,
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e.symm⟩
 
 /-- **For a module placed in degree `a`, being universally of bottom rank `s` is finite local
 freeness of rank `s` of the ordinary pullback.** The quantification over further morphisms costs
 nothing here, because the ordinary pullback of a finite locally free module of rank `s` is again
 one; that is the functoriality of the rank `s` functor of [stacks 05P8]. -/
-public theorem isUniversallyFreeBottom_single_iff (F : X.Modules) [F.IsFiniteType]
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isUniversallyFreeBottom_single_iff (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] (a : ℤ) (s : ℕ) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    IsUniversallyFreeBottom ((DerivedCategory.singleFunctor X.Modules a).obj F) a s f ↔
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom ((DerivedCategory.singleFunctor X.Modules a).obj F) a s f ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((Scheme.Modules.pullback f).obj F) s := by
-  refine ⟨fun h => (isFiniteLocallyFreeOfRank_pullbackHomology_single_iff F a s f).1 h.self,
+  refine ⟨fun h => (Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_pullbackHomology_single_iff F a s f).1 h.self,
     fun h Y' g => ?_⟩
-  rw [isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
-  exact ((rankRFunctor X F s).map
+  rw [Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
+  exact ((Stacks.AlgebraicGeometry.rankRFunctor X F s).map
     (Opposite.op (Over.homMk g rfl : Over.mk (g ≫ f) ⟶ Over.mk f)) ⟨⟨h⟩⟩).down.down
 
 /-- **The rank `s` Fitting stratum is a bottom rank `s` stratum for a module placed in degree
@@ -332,29 +332,29 @@ universally of bottom rank `s`.
 This is descriptions (1) and (2) of [stacks 0BDL] for an `E` which is a module placed in degree
 `a`. -/
 @[stacks 0BDL "parts (1) and (2), for E a finite type quasi-coherent module placed in degree a"]
-public theorem isBottomRankStratum_fittingRankStratum (F : X.Modules) [F.IsFiniteType]
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isBottomRankStratum_fittingRankStratum (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] (a : ℤ) (s : ℕ) :
-    IsBottomRankStratum ((DerivedCategory.singleFunctor X.Modules a).obj F) a s
-      (fittingRankStratum F s).hom := by
-  obtain ⟨rep⟩ := rankRFunctor_representableBy_fittingRankStratum F s
-  refine ⟨isImmersion_fittingRankStratum F s, ?_, ?_⟩
-  · rw [isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
-    exact (rep.homEquiv (𝟙 (fittingRankStratum F s))).down.down
+    Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum ((DerivedCategory.singleFunctor X.Modules a).obj F) a s
+      (Stacks.AlgebraicGeometry.fittingRankStratum F s).hom := by
+  obtain ⟨rep⟩ := Stacks.AlgebraicGeometry.rankRFunctor_representableBy_fittingRankStratum F s
+  refine ⟨Stacks.AlgebraicGeometry.isImmersion_fittingRankStratum F s, ?_, ?_⟩
+  · rw [Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
+    exact (rep.homEquiv (𝟙 (Stacks.AlgebraicGeometry.fittingRankStratum F s))).down.down
   · intro Y f
-    rw [isUniversallyFreeBottom_single_iff]
+    rw [Stacks.AlgebraicGeometry.BottomRankStratum.isUniversallyFreeBottom_single_iff]
     constructor
     · rintro ⟨g, hg⟩
-      exact (rep.homEquiv (Over.homMk g hg : Over.mk f ⟶ fittingRankStratum F s)).down.down
+      exact (rep.homEquiv (Over.homMk g hg : Over.mk f ⟶ Stacks.AlgebraicGeometry.fittingRankStratum F s)).down.down
     · intro h
-      let φ := rep.homEquiv.symm (⟨⟨h⟩⟩ : (rankRFunctor X F s).obj (Opposite.op (Over.mk f)))
+      let φ := rep.homEquiv.symm (⟨⟨h⟩⟩ : (Stacks.AlgebraicGeometry.rankRFunctor X F s).obj (Opposite.op (Over.mk f)))
       exact ⟨φ.left, φ.w⟩
 
 /-! ### Base change, finite presentation and the closed case -/
 
 /-- **For a module placed in degree `a`, the bottom cohomology of a derived pullback is the
 ordinary pullback, as the canonical map.** -/
-public def pullbackHomologySingleIso (F : X.Modules) (a : ℤ) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f ≅
+public def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologySingleIso (F : X.Modules) (a : ℤ) {Y : Scheme.{u}} (f : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f ≅
       (Scheme.Modules.pullback f).obj F :=
   Stacks.AlgebraicGeometry.TopDegreeBaseChange.homologyDerivedPullbackSingleIso
     f.toLRSHom.toShHom F a
@@ -368,14 +368,14 @@ the two ordinary pullbacks are identified by `AlgebraicGeometry.Scheme.Modules.p
 the isomorphism is a composite of canonical maps and not merely an abstract isomorphism of
 locally free modules of the same rank. -/
 @[stacks 0BDL "part (3), for E a module placed in degree a"]
-public def pullbackHomologySingleCompIso (F : X.Modules) (a : ℤ) {Y Z : Scheme.{u}} (j : Z ⟶ X)
+public def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologySingleCompIso (F : X.Modules) (a : ℤ) {Y Z : Scheme.{u}} (j : Z ⟶ X)
     (g : Y ⟶ Z) :
-    pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a (g ≫ j) ≅
+    Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a (g ≫ j) ≅
       (Scheme.Modules.pullback g).obj
-        (pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a j) :=
-  pullbackHomologySingleIso F a (g ≫ j) ≪≫
+        (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a j) :=
+  Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologySingleIso F a (g ≫ j) ≪≫
     ((Scheme.Modules.pullbackComp g j).app F).symm ≪≫
-    (Scheme.Modules.pullback g).mapIso (pullbackHomologySingleIso F a j).symm
+    (Scheme.Modules.pullback g).mapIso (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologySingleIso F a j).symm
 
 /-- **A morphism factors through the rank `s` Fitting stratum exactly when `H^a(Lf^* E)` is
 finite locally free of rank `s`.** This is the equivalence of (a) and (b) in part (4) of
@@ -385,13 +385,13 @@ No bound on the derived-fibre Betti numbers is needed: the quantification over f
 in description (2) costs nothing for a module placed in degree `a`, because the ordinary pullback
 of a finite locally free module of rank `s` is again one. -/
 @[stacks 0BDL "part (4), (a) iff (b), for E a finite type quasi-coherent module in degree a"]
-public theorem factorsThrough_fittingRankStratum_iff (F : X.Modules) [F.IsFiniteType]
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.factorsThrough_fittingRankStratum_iff (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] (a : ℤ) (s : ℕ) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    (∃ g : Y ⟶ (fittingRankStratum F s).left, g ≫ (fittingRankStratum F s).hom = f) ↔
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        (pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f) s := by
-  rw [(isBottomRankStratum_fittingRankStratum F a s).factorsThrough_iff Y f,
-    isUniversallyFreeBottom_single_iff, ← isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
+    (∃ g : Y ⟶ (Stacks.AlgebraicGeometry.fittingRankStratum F s).left, g ≫ (Stacks.AlgebraicGeometry.fittingRankStratum F s).hom = f) ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology ((DerivedCategory.singleFunctor X.Modules a).obj F) a f) s := by
+  rw [(Stacks.AlgebraicGeometry.BottomRankStratum.isBottomRankStratum_fittingRankStratum F a s).factorsThrough_iff Y f,
+    Stacks.AlgebraicGeometry.BottomRankStratum.isUniversallyFreeBottom_single_iff, ← Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_pullbackHomology_single_iff]
 
 /-- **The rank `s` Fitting stratum of a finitely presented module is a bottom rank `s` stratum
 whose structural morphism is of finite presentation.** This is descriptions (1) and (2) of
@@ -402,32 +402,32 @@ The finite presentation is `AlgebraicGeometry.finitePresentation_fittingRankStra
 halves are stated together because the tag's "moreover" is about the same `j` that descriptions
 (1) and (2) characterise. -/
 @[stacks 0BDL "parts (1), (2) and finite presentation, E a finitely presented module in degree a"]
-public theorem isBottomRankStratum_finitePresentation_fittingRankStratum (F : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isBottomRankStratum_finitePresentation_fittingRankStratum (F : X.Modules)
     [F.IsFinitePresentation] (a : ℤ) (s : ℕ) :
-    IsBottomRankStratum ((DerivedCategory.singleFunctor X.Modules a).obj F) a s
-        (@fittingRankStratum X F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
+    Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum ((DerivedCategory.singleFunctor X.Modules a).obj F) a s
+        (@Stacks.AlgebraicGeometry.fittingRankStratum X F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
           (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F) s).hom ∧
-      FinitePresentation
-        (@fittingRankStratum X F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
+      Stacks.AlgebraicGeometry.FinitePresentation
+        (@Stacks.AlgebraicGeometry.fittingRankStratum X F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
           (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F) s).hom :=
-  ⟨@isBottomRankStratum_fittingRankStratum X F
+  ⟨@Stacks.AlgebraicGeometry.BottomRankStratum.isBottomRankStratum_fittingRankStratum X F
       (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
       (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F) a s,
-    finitePresentation_fittingRankStratum F s⟩
+    Stacks.AlgebraicGeometry.finitePresentation_fittingRankStratum F s⟩
 
 /-- A module generated by `s` sections near every point of the base has `s`-th Fitting ideal the
 unit ideal everywhere, so the open complement of its `s`-th Fitting closed subscheme is the whole
 base. -/
-private theorem fittingGeneratorOpen_eq_top_of_isGeneratedByNear (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (s : ℕ) (hgen : ∀ x : X, IsGeneratedByNear F s x) :
-    fittingGeneratorOpen F s = ⊤ := by
+private theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.fittingGeneratorOpen_eq_top_of_isGeneratedByNear (F : X.Modules)
+    [F.IsFiniteType] [F.IsQuasicoherent] (s : ℕ) (hgen : ∀ x : X, Stacks.AlgebraicGeometry.IsGeneratedByNear F s x) :
+    Stacks.AlgebraicGeometry.fittingGeneratorOpen F s = ⊤ := by
   refine TopologicalSpace.Opens.ext (Set.eq_univ_of_forall fun x => ?_)
-  change x ∉ Set.range (fittingClosedSubscheme F (s : ℤ)).hom.base
-  rw [fittingClosedSubscheme_ofNat]
-  change x ∉ Set.range (fittingIdeal F (s : ℤ)).subschemeι.base
+  change x ∉ Set.range (Stacks.AlgebraicGeometry.fittingClosedSubscheme F (s : ℤ)).hom.base
+  rw [Stacks.AlgebraicGeometry.fittingClosedSubscheme_ofNat]
+  change x ∉ Set.range (Stacks.AlgebraicGeometry.fittingIdeal F (s : ℤ)).subschemeι.base
   rw [Scheme.IdealSheafData.range_subschemeι]
   exact (Stacks.Divisors.stalk_eq_top_iff_notMem_support _ x).mp
-    ((isGeneratedByNear_iff_fittingIdeal_stalk_eq_top F s x).mp (hgen x))
+    ((Stacks.AlgebraicGeometry.isGeneratedByNear_iff_fittingIdeal_stalk_eq_top F s x).mp (hgen x))
 
 /-- **When the module is generated by `s` sections near every point, the rank `s` Fitting stratum
 is a closed subscheme.** This is the closedness assertion of part (4) of [stacks 0BDL] for `E` a
@@ -440,16 +440,16 @@ of the Fitting closed subscheme of index `s - 1` by the generator open of index 
 of it, and the structural morphism of the stratum is that closed immersion up to an
 isomorphism. -/
 @[stacks 0BDL "part (4), closedness of j, E a module in degree a, Betti bound as generation"]
-public theorem isClosedImmersion_fittingRankStratum_of_isGeneratedByNear (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (s : ℕ) (hgen : ∀ x : X, IsGeneratedByNear F s x) :
-    IsClosedImmersion (fittingRankStratum F s).hom := by
-  have hpre : (fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ fittingGeneratorOpen F s = ⊤ := by
-    rw [fittingGeneratorOpen_eq_top_of_isGeneratedByNear F s hgen]; simp
-  have hiso : IsIso ((fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ
-      fittingGeneratorOpen F s).ι := by
+public theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isClosedImmersion_fittingRankStratum_of_isGeneratedByNear (F : X.Modules)
+    [F.IsFiniteType] [F.IsQuasicoherent] (s : ℕ) (hgen : ∀ x : X, Stacks.AlgebraicGeometry.IsGeneratedByNear F s x) :
+    IsClosedImmersion (Stacks.AlgebraicGeometry.fittingRankStratum F s).hom := by
+  have hpre : (Stacks.AlgebraicGeometry.fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ Stacks.AlgebraicGeometry.fittingGeneratorOpen F s = ⊤ := by
+    rw [Stacks.AlgebraicGeometry.BottomRankStratum.fittingGeneratorOpen_eq_top_of_isGeneratedByNear F s hgen]; simp
+  have hiso : IsIso ((Stacks.AlgebraicGeometry.fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ
+      Stacks.AlgebraicGeometry.fittingGeneratorOpen F s).ι := by
     rw [hpre, ← Scheme.topIso_hom]; infer_instance
-  change IsClosedImmersion (((fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ
-    fittingGeneratorOpen F s).ι ≫ (fittingClosedSubscheme F ((s : ℤ) - 1)).hom)
+  change IsClosedImmersion (((Stacks.AlgebraicGeometry.fittingClosedSubscheme F ((s : ℤ) - 1)).hom ⁻¹ᵁ
+    Stacks.AlgebraicGeometry.fittingGeneratorOpen F s).ι ≫ (Stacks.AlgebraicGeometry.fittingClosedSubscheme F ((s : ℤ) - 1)).hom)
   infer_instance
 
 end AlgebraicGeometry.BottomRankStratum

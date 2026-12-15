@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) [IsProper (B.inclusion.map f)]
 
 /-- The fibre power `C^m` of the curve over `k` is an object of the big fppf site. -/
@@ -43,7 +43,7 @@ theorem contains_power (m : ℕ) :
   contains_of_isProper B hk (Stacks.CurvePower.power (curveOver B hX hk f) m).hom
 
 /-- **The power `C^m` of the curve as a test scheme of the big fppf site.** -/
-abbrev powerObj (m : ℕ) : BigFppfOver B (Spec (.of k)) hk :=
+abbrev powerObj (m : ℕ) : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
   Over.mk (ObjectProperty.homMk (X := B.obj (contains_power B hX hk f m)) (Y := B.obj hk)
     (Stacks.CurvePower.power (curveOver B hX hk f) m).hom)
 

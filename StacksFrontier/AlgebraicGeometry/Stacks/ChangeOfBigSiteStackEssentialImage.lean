@@ -96,15 +96,17 @@ it induces equivalences of morphism categories — are
 * [Stacks Project, Tag 04X3](https://stacks.math.columbia.edu/tag/04X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v t
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- `𝒳'` **is the inverse image of an algebraic stack over the smaller site**: there is an
@@ -112,7 +114,7 @@ algebraic stack `𝒳` in the 2-category of Stacks 03YP over `S` for `B` with `f
 `𝒳'` over the enlarged localized big fppf site. -/
 abbrev IsPullbackOfAlgebraicStack
     (𝒳' : BasedCategory.{v, t} (BigFppfOver B' S (largerContains h hS))) : Prop :=
-  ∃ 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS),
+  ∃ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS),
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     IsAlgebraicStack.{u, w} B S hS 𝒳.val ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -138,7 +140,7 @@ isomorphisms induces an equivalence of quotient stacks over the site.** This is 
 Stacks 046T: the square of the arrow map over the two source–target maps is cartesian, its
 horizontal sides being isomorphisms, and the saturation map is surjective, the map on objects
 being so. -/
-theorem nonempty_equivalenceOver_quotientStack_of_isIso {B₀ : BigFppfSite.{u}} {S₀ : Scheme.{u}}
+theorem nonempty_equivalenceOver_quotientStack_of_isIso {B₀ : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}}
     {hS₀ : B₀.Contains S₀} {A₀ : AlgebraicSpaces B₀ S₀ hS₀}
     {G₁ G₂ : GroupoidInAlgebraicSpaces B₀ S₀ hS₀ A₀} (φ : GroupoidInAlgebraicSpaces.Hom G₁ G₂)
     (hO : IsIso φ.toGroupoidHom.mapObjects) (hA : IsIso φ.toGroupoidHom.mapArrows) :
@@ -167,7 +169,7 @@ theorem nonempty_equivalenceOver_quotientStack_of_isIso {B₀ : BigFppfSite.{u}}
 /-- **Smoothness of groupoids in algebraic spaces passes along a morphism whose maps on objects
 and on arrows are isomorphisms**: the source and target maps of the target groupoid are those of
 the source groupoid conjugated by these isomorphisms. -/
-theorem isSmooth_of_hom_of_isIso {B₀ : BigFppfSite.{u}} {S₀ : Scheme.{u}}
+theorem isSmooth_of_hom_of_isIso {B₀ : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}}
     {hS₀ : B₀.Contains S₀} {A₀ : AlgebraicSpaces B₀ S₀ hS₀}
     {G₁ G₂ : GroupoidInAlgebraicSpaces B₀ S₀ hS₀ A₀} (φ : GroupoidInAlgebraicSpaces.Hom G₁ G₂)
     (hO : IsIso φ.toGroupoidHom.mapObjects) (hA : IsIso φ.toGroupoidHom.mapArrows)
@@ -270,3 +272,4 @@ theorem isPullbackOfAlgebraicStack_iff_hasChangeBigSitePresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

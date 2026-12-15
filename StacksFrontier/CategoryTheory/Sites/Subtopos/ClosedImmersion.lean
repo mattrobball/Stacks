@@ -35,7 +35,8 @@ Tags covered: 08M1.
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory
 
 universe w v u
 
@@ -104,7 +105,7 @@ site is cartesian closed (`CategoryTheory.Sheaf.monoidalClosed_sheaf_type`), so 
 naturally isomorphic to a left adjoint. -/
 lemma preservesColimitsOfShape_prodFunctorObj (K : Type w) [Category.{w} K] :
     PreservesColimitsOfShape K (prod.functor.obj F) := by
-  let _ : MonoidalClosed (Sheaf J (Type (max u v))) := Sheaf.monoidalClosed_sheaf_type J
+  let _ : MonoidalClosed (Sheaf J (Type (max u v))) := CategoryTheory.Sheaf.monoidalClosed_sheaf_type J
   have hpc : PreservesColimitsOfShape K (tensorLeft F) := inferInstance
   exact @preservesColimitsOfShape_of_natIso _ _ _ _ K _ _ _
     (CartesianMonoidalCategory.tensorLeftIsoProd F) hpc
@@ -243,3 +244,4 @@ lemma reflectsIsomorphisms (hi : i.IsClosedImmersion) :
 end IsClosedImmersion
 
 end MorphismOfTopoi
+end Stacks

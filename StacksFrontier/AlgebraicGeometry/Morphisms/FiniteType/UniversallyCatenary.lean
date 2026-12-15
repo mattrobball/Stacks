@@ -44,7 +44,9 @@ inferred from the locally finite type morphism and the local Noetherianity of th
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open CategoryTheory
 
@@ -53,29 +55,30 @@ universe u
 /-- A locally Noetherian scheme `S` is **universally catenary** if every scheme locally of
 finite type over `S` is catenary. -/
 @[stacks 02J8]
-def IsUniversallyCatenary (S : Scheme.{u}) [IsLocallyNoetherian S] : Prop :=
-  ∀ (X : Scheme.{u}) (f : X ⟶ S) [LocallyOfFiniteType f],
+def IsUniversallyCatenary (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] : Prop :=
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f],
     IrreducibleClosedsCodim.IsCatenarySpace X
 
 /-- A locally Noetherian scheme is universally catenary exactly when the source of every
 locally finite type morphism to it is catenary. -/
-theorem isUniversallyCatenary_iff (S : Scheme.{u}) [IsLocallyNoetherian S] :
-    IsUniversallyCatenary S ↔ (∀ (X : Scheme.{u}) (f : X ⟶ S) [LocallyOfFiniteType f],
+theorem isUniversallyCatenary_iff (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] :
+    IsUniversallyCatenary S ↔ (∀ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f],
       IrreducibleClosedsCodim.IsCatenarySpace X) := Iff.rfl
 
 /-- The source of a locally finite type morphism to a universally catenary scheme is
 catenary. -/
-theorem IsUniversallyCatenary.isCatenarySpace {S X : Scheme.{u}} [IsLocallyNoetherian S]
-    (hS : IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f] :
+theorem IsUniversallyCatenary.isCatenarySpace {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (hS : IsUniversallyCatenary S) (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IrreducibleClosedsCodim.IsCatenarySpace X := hS X f
 
 /-- A scheme locally of finite type over a locally Noetherian universally catenary scheme is
 universally catenary. -/
 @[stacks 02J9 "inheritance", ega "IV 10.6.1" "(i), condition 2° for X"]
 theorem isUniversallyCatenary_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S]
     (hS : IsUniversallyCatenary S) :
     @IsUniversallyCatenary X
       (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) := fun _ g _ => hS _ (g ≫ f)
 
 end AlgebraicGeometry.Scheme
+end Stacks

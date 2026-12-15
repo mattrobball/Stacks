@@ -93,7 +93,7 @@ theorem baseChangeFamilyOfResidueIso_apply {X S S' : Scheme.{u}} (f : X ⟶ S)
     (baseChangeFamilyOfResidueIso f g hres r α t :
         AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) :=
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) :=
   fiberCycleAddEquiv_apply f g t (hres t) r (α (g t)) x
 
 /-- Base change of families of cycles is additive. -/
@@ -127,7 +127,7 @@ theorem familyOfCycles_restrictedFiberMap_asFiber {X Y U V : Scheme.{u}} (f : X 
     [LocallyOfFiniteType f] (fU : U ⟶ V) (j : U ⟶ X) (i : V ⟶ Y) (h : j ≫ f = fU ≫ i) {r : ℕ}
     (α : FamilyOfCycles f r) (x : U) :
     (α (i (fU x)) : AlgebraicCycle (f.fiber (i (fU x))) ℤ)
-        (restrictedFiberMap f fU j i h (fU x) (fU.asFiber x)) =
+        (AlgebraicGeometry.restrictedFiberMap f fU j i h (fU x) (fU.asFiber x)) =
       (α (f (j x)) : AlgebraicCycle (f.fiber (f (j x))) ℤ) (f.asFiber (j x)) := by
   rw [restrictedFiberMap_asFiber f fU j i h x]
   exact (familyOfCycles_apply_congr f α (congrArg (fun m : U ⟶ Y => m x) h) _).symm
@@ -160,7 +160,7 @@ variable {X Y S : Scheme.{u}}
 inclusion of the fibre of `g : Y ⟶ S` over `s` and the scheme-theoretic fibre of `f ≫ g` over
 `s`. -/
 def compFiberIso (f : X ⟶ Y) (g : Y ⟶ S) (s : S) :
-    pullback f (g.fiberι s) ≅ (f ≫ g).fiber s :=
+    Limits.pullback f (g.fiberι s) ≅ (f ≫ g).fiber s :=
   pullbackRightPullbackFstIso g (S.fromSpecResidueField s) f
 
 /-- The morphism `X_s ⟶ Y_s` of scheme-theoretic fibres over `s` induced by `f : X ⟶ Y`. -/
@@ -188,7 +188,7 @@ theorem fst_compFiberIso_inv (f : X ⟶ Y) (g : Y ⟶ S) (s : S) (x : (f ≫ g).
 theorem snd_compFiberIso_inv (f : X ⟶ Y) (g : Y ⟶ S) (s : S) (x : (f ≫ g).fiber s) :
     pullback.snd f (g.fiberι s) ((compFiberIso f g s).inv x) = fiberMapOfComp f g s x := by
   apply (g.fiberι s).isEmbedding.injective
-  have hcond := congrArg (fun m : pullback f (g.fiberι s) ⟶ Y => m ((compFiberIso f g s).inv x))
+  have hcond := congrArg (fun m : Limits.pullback f (g.fiberι s) ⟶ Y => m ((compFiberIso f g s).inv x))
     (pullback.condition (f := f) (g := g.fiberι s))
   have hmap := congrArg (fun m : (f ≫ g).fiber s ⟶ Y => m x) (fiberMapOfComp_comp_fiberι f g s)
   simp only [Scheme.Hom.comp_apply] at hcond hmap
@@ -218,7 +218,7 @@ def compFamily (f : X ⟶ Y) [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFin
     (cap (fieldChowSituation (S.residueField s)) (g.fiberToSpecResidueField s)
       (pullback.snd f (g.fiberι s))
       (baseChangeFamilyOfResidueIso f (g.fiberι s)
-        (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α) (β s))
+        (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α) (β s))
 
 /-- The structure morphism of a fibre of a morphism locally of finite type is locally of finite
 type. -/
@@ -241,7 +241,7 @@ theorem compFamily_apply (f : X ⟶ Y) [LocallyOfFiniteType f] (g : Y ⟶ S)
       (β s : AlgebraicCycle (g.fiber s) ℤ)
           (pullback.snd f (g.fiberι s) ((compFiberIso f g s).inv x)) *
         (baseChangeFamilyOfResidueIso f (g.fiberι s)
-              (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α
+              (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r α
               (pullback.snd f (g.fiberι s) ((compFiberIso f g s).inv x)) :
             AlgebraicCycle ((pullback.snd f (g.fiberι s)).fiber
               (pullback.snd f (g.fiberι s) ((compFiberIso f g s).inv x))) ℤ)
@@ -313,19 +313,19 @@ theorem restrictedFamily_compFamily {U V W : Scheme.{u}} (f : X ⟶ Y) [LocallyO
   apply Subtype.ext
   ext x
   have hpoint : (f ≫ g).fiberι (k s)
-      (restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x) =
+      (AlgebraicGeometry.restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x) =
       j ((fU ≫ gV).fiberι s x) := by
     simpa only [Scheme.Hom.comp_apply] using congrArg (fun φ : (fU ≫ gV).fiber s ⟶ X => φ x)
-      (restrictedFiberMap_fiberι (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s)
+      (AlgebraicGeometry.restrictedFiberMap_fiberι (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s)
   have hfibreMap : fiberMapOfComp f g (k s)
-      (restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x) =
-      restrictedFiberMap g gV i k hV s (fiberMapOfComp fU gV s x) := by
+      (AlgebraicGeometry.restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x) =
+      AlgebraicGeometry.restrictedFiberMap g gV i k hV s (fiberMapOfComp fU gV s x) := by
     apply (g.fiberι (k s)).isEmbedding.injective
     have hleft := congrArg (fun φ : (f ≫ g).fiber (k s) ⟶ Y =>
-        φ (restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x))
+        φ (AlgebraicGeometry.restrictedFiberMap (f ≫ g) (fU ≫ gV) j k (comp_restrictionSquare hU hV) s x))
       (fiberMapOfComp_comp_fiberι f g (k s))
     have hright := congrArg (fun φ : gV.fiber s ⟶ Y => φ (fiberMapOfComp fU gV s x))
-      (restrictedFiberMap_fiberι g gV i k hV s)
+      (AlgebraicGeometry.restrictedFiberMap_fiberι g gV i k hV s)
     have hlow := congrArg (fun φ : (fU ≫ gV).fiber s ⟶ V => φ x)
       (fiberMapOfComp_comp_fiberι fU gV s)
     have hsquare := congrArg (fun φ : U ⟶ Y => φ ((fU ≫ gV).fiberι s x)) hU

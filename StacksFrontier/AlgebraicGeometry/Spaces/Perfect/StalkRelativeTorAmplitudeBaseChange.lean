@@ -43,18 +43,20 @@ The commutative algebra is
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Relative Tor amplitude survives base change, at the stalks.**  For a cartesian square of
 algebraic spaces with `f` flat and a geometric point `x̄'` of `X'`, extension of scalars along
@@ -117,3 +119,4 @@ theorem hasTorAmplitudeCanonical_structureStalk_of_cartesian {X' X Y' Y : Algebr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,10 +44,11 @@ and the image in `S` of such a preimage is the image of an open of a finite subp
 is open because finite products of universally open morphisms are universally open.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Limits.ProductsFromFiniteCofiltered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Limits.ProductsFromFiniteCofiltered
 
 universe u v w u' v'
 
@@ -117,13 +118,14 @@ lemma finiteSubproductsConeLiftOf_π [HasProduct X] {Z : C} (h : ∀ i, Z ⟶ X 
 end CategoryTheory.Limits.ProductsFromFiniteCofiltered
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (P : MorphismProperty Scheme.{u})
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- For a multiplicative property `P` stable under base change, an object of `Over K` isomorphic
 to one whose structure morphism has `P` has a structure morphism with `P`. -/
 private lemma over_hom_mem_of_iso [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    {K : Scheme.{u}} {Y Z : Over K} (e : Y ≅ Z) (h : P Z.hom) : P Y.hom := by
+    {K : AlgebraicGeometry.Scheme.{u}} {Y Z : Over K} (e : Y ≅ Z) (h : P Z.hom) : P Y.hom := by
   have : IsIso e.hom.left := (Over.forget K).map_isIso e.hom
   rw [← Over.w e.hom]
   exact P.comp_mem _ _ (P.of_isIso _) h
@@ -132,7 +134,7 @@ private lemma over_hom_mem_of_iso [P.IsMultiplicative] [P.IsStableUnderBaseChang
 product in `Over K` has `P` when the structure morphism of the second factor has `P`: it is a
 base change of that structure morphism. -/
 lemma prod_fst_left_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    {K : Scheme.{u}} (Y Z : Over K) (h : P Z.hom) : P (prod.fst : Y ⨯ Z ⟶ Y).left := by
+    {K : AlgebraicGeometry.Scheme.{u}} (Y Z : Over K) (h : P Z.hom) : P (prod.fst : Y ⨯ Z ⟶ Y).left := by
   rw [← Over.prodLeftIsoPullback_hom_fst]
   exact P.comp_mem _ _ (P.of_isIso _) (P.pullback_fst _ _ h)
 
@@ -140,7 +142,7 @@ lemma prod_fst_left_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
 the structure morphism of a finite product in `Over K` of objects whose structure morphisms
 have that property again has it. -/
 theorem finiteProduct_hom_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    {K : Scheme.{u}} {α : Type v} [Finite α] (Y : α → Over K) (hY : ∀ a, P (Y a).hom) :
+    {K : AlgebraicGeometry.Scheme.{u}} {α : Type v} [Finite α] (Y : α → Over K) (hY : ∀ a, P (Y a).hom) :
     P (∏ᶜ Y).hom := by
   classical
   have := Fintype.ofFinite α
@@ -168,7 +170,7 @@ theorem finiteProduct_hom_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
 structure morphisms have a property `P` as in `finiteProduct_hom_mem` has a structure morphism
 with property `P`. -/
 theorem liftToFinsetObj_obj_hom_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    {S : Scheme.{u}} {I : Type w} (X : I → Over S) (hX : ∀ i, P (X i).hom)
+    {S : AlgebraicGeometry.Scheme.{u}} {I : Type w} (X : I → Over S) (hX : ∀ i, P (X i).hom)
     (J : (Finset (Discrete I))ᵒᵖ) : P ((liftToFinsetObj (Discrete.functor X)).obj J).hom :=
   finiteProduct_hom_mem P (fun x : J.unop => X x.val.as) fun x => hX x.val.as
 
@@ -176,43 +178,43 @@ theorem liftToFinsetObj_obj_hom_mem [P.IsMultiplicative] [P.IsStableUnderBaseCha
 `Over S` whose structure morphisms have a property `P` as in `finiteProduct_hom_mem` has
 property `P`. -/
 theorem liftToFinsetObj_map_left_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    {S : Scheme.{u}} {I : Type w} (X : I → Over S) (hX : ∀ i, P (X i).hom)
+    {S : AlgebraicGeometry.Scheme.{u}} {I : Type w} (X : I → Over S) (hX : ∀ i, P (X i).hom)
     {J K : (Finset (Discrete I))ᵒᵖ} (g : J ⟶ K) :
     P ((liftToFinsetObj (Discrete.functor X)).map g).left := by
-  have : IsIso (liftToFinsetObjSdiffIso X g).hom.left :=
-    (Over.forget S).map_isIso (liftToFinsetObjSdiffIso X g).hom
-  rw [← liftToFinsetObjSdiffIso_hom_fst, Over.comp_left]
+  have : IsIso (CategoryTheory.Limits.ProductsFromFiniteCofiltered.liftToFinsetObjSdiffIso X g).hom.left :=
+    (Over.forget S).map_isIso (CategoryTheory.Limits.ProductsFromFiniteCofiltered.liftToFinsetObjSdiffIso X g).hom
+  rw [← CategoryTheory.Limits.ProductsFromFiniteCofiltered.liftToFinsetObjSdiffIso_hom_fst, Over.comp_left]
   exact P.comp_mem _ _ (P.of_isIso _)
     (prod_fst_left_mem P _ _ (liftToFinsetObj_obj_hom_mem P X hX _))
 
 /-- The structure morphism of the product over `S` of a family of flat affine morphisms is
 flat. -/
-theorem flat_product_hom {I : Type u} (S : Scheme.{u}) (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S)
-    [∀ i, IsAffineHom (f i)] [∀ i, Flat (f i)] :
+theorem flat_product_hom {I : Type u} (S : AlgebraicGeometry.Scheme.{u}) (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S)
+    [∀ i, AlgebraicGeometry.IsAffineHom (f i)] [∀ i, AlgebraicGeometry.Flat (f i)] :
     letI := hasProduct_of_isAffineHom S T f
-    Flat (∏ᶜ fun i ↦ Over.mk (f i)).hom := by
+    AlgebraicGeometry.Flat (∏ᶜ fun i ↦ Over.mk (f i)).hom := by
   have := hasProduct_of_isAffineHom S T f
   set X : I → Over S := fun i ↦ Over.mk (f i)
   set D := liftToFinsetObj (Discrete.functor X)
-  have hc := isLimitOfPreserves (Over.forget S) (finiteSubproductsConeIsLimit X)
-  have hA : ∀ i, @IsAffineHom _ _ (X i).hom := fun i => inferInstanceAs (IsAffineHom (f i))
-  have hF : ∀ i, @Flat _ _ (X i).hom := fun i => inferInstanceAs (Flat (f i))
+  have hc := isLimitOfPreserves (Over.forget S) (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeIsLimit X)
+  have hA : ∀ i, @AlgebraicGeometry.IsAffineHom _ _ (X i).hom := fun i => inferInstanceAs (AlgebraicGeometry.IsAffineHom (f i))
+  have hF : ∀ i, @AlgebraicGeometry.Flat _ _ (X i).hom := fun i => inferInstanceAs (AlgebraicGeometry.Flat (f i))
   have hπ := flat_π_app (D ⋙ Over.forget S) _ hc
-    (fun g => liftToFinsetObj_map_left_mem @IsAffineHom X hA g)
-    (fun g => liftToFinsetObj_map_left_mem @Flat X hF g) (Opposite.op ∅)
-  have h0 : Flat (D.obj (Opposite.op ∅)).hom := liftToFinsetObj_obj_hom_mem @Flat X hF _
+    (fun g => liftToFinsetObj_map_left_mem @AlgebraicGeometry.IsAffineHom X hA g)
+    (fun g => liftToFinsetObj_map_left_mem @AlgebraicGeometry.Flat X hF g) (Opposite.op ∅)
+  have h0 : AlgebraicGeometry.Flat (D.obj (Opposite.op ∅)).hom := liftToFinsetObj_obj_hom_mem @AlgebraicGeometry.Flat X hF _
   have hw : (∏ᶜ X).hom = ((finiteSubproductsCone X).π.app (Opposite.op ∅)).left ≫
       (D.obj (Opposite.op ∅)).hom := (Over.w _).symm
   rw [hw]
-  exact @Flat.comp _ _ _ _ _ hπ h0
+  exact @AlgebraicGeometry.Flat.comp _ _ _ _ _ hπ h0
 
 /-- The structure morphism of the product over `S` of a family of universally open affine
 morphisms `f i` is an open map, provided every morphism from the spectrum of a field to `S`
 lifts along every `f i`. -/
-theorem isOpenMap_product_hom {I : Type u} (S : Scheme.{u}) (T : I → Scheme.{u})
-    (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)] [∀ i, UniversallyOpen (f i)]
-    (hlift : ∀ (K : Type u) [Field K] (x : Spec (.of K) ⟶ S) (i : I),
-      ∃ y : Spec (.of K) ⟶ T i, y ≫ f i = x) :
+theorem isOpenMap_product_hom {I : Type u} (S : AlgebraicGeometry.Scheme.{u}) (T : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)] [∀ i, AlgebraicGeometry.UniversallyOpen (f i)]
+    (hlift : ∀ (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ S) (i : I),
+      ∃ y : AlgebraicGeometry.Spec (.of K) ⟶ T i, y ≫ f i = x) :
     letI := hasProduct_of_isAffineHom S T f
     IsOpenMap (∏ᶜ fun i ↦ Over.mk (f i)).hom.base := by
   have := hasProduct_of_isAffineHom S T f
@@ -220,44 +222,44 @@ theorem isOpenMap_product_hom {I : Type u} (S : Scheme.{u}) (T : I → Scheme.{u
   set X : I → Over S := fun i ↦ Over.mk (f i)
   set D := liftToFinsetObj (Discrete.functor X)
   let c := (Over.forget S).mapCone (finiteSubproductsCone X)
-  have hc : IsLimit c := isLimitOfPreserves (Over.forget S) (finiteSubproductsConeIsLimit X)
-  have hA : ∀ i, @IsAffineHom _ _ (X i).hom := fun i => inferInstanceAs (IsAffineHom (f i))
-  have hU : ∀ i, @UniversallyOpen _ _ (X i).hom :=
-    fun i => inferInstanceAs (UniversallyOpen (f i))
+  have hc : IsLimit c := isLimitOfPreserves (Over.forget S) (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeIsLimit X)
+  have hA : ∀ i, @AlgebraicGeometry.IsAffineHom _ _ (X i).hom := fun i => inferInstanceAs (AlgebraicGeometry.IsAffineHom (f i))
+  have hU : ∀ i, @AlgebraicGeometry.UniversallyOpen _ _ (X i).hom :=
+    fun i => inferInstanceAs (AlgebraicGeometry.UniversallyOpen (f i))
   have : ∀ {J K : (Finset (Discrete I))ᵒᵖ} (g : J ⟶ K),
-      IsAffineHom ((D ⋙ Over.forget S).map g) :=
-    fun g => liftToFinsetObj_map_left_mem @IsAffineHom X hA g
+      AlgebraicGeometry.IsAffineHom ((D ⋙ Over.forget S).map g) :=
+    fun g => liftToFinsetObj_map_left_mem @AlgebraicGeometry.IsAffineHom X hA g
   have hopen (J : (Finset (Discrete I))ᵒᵖ) : IsOpenMap (D.obj J).hom.base := by
-    have : UniversallyOpen (D.obj J).hom := liftToFinsetObj_obj_hom_mem @UniversallyOpen X hU J
+    have : AlgebraicGeometry.UniversallyOpen (D.obj J).hom := liftToFinsetObj_obj_hom_mem @AlgebraicGeometry.UniversallyOpen X hU J
     exact (D.obj J).hom.isOpenMap
   have hsurj (J : (Finset (Discrete I))ᵒᵖ) :
       Function.Surjective ((finiteSubproductsCone X).π.app J).left.base := by
     intro y
     let κ := (D.obj J).left.residueField y
-    let p : Spec (.of κ) ⟶ (D.obj J).left := (D.obj J).left.fromSpecResidueField y
-    let x : Spec (.of κ) ⟶ S := p ≫ (D.obj J).hom
+    let p : AlgebraicGeometry.Spec (.of κ) ⟶ (D.obj J).left := (D.obj J).left.fromSpecResidueField y
+    let x : AlgebraicGeometry.Spec (.of κ) ⟶ S := p ≫ (D.obj J).hom
     choose z hz using fun i => hlift κ x i
-    let w : ∀ i, Spec (.of κ) ⟶ T i := fun i =>
-      if hi : Discrete.mk i ∈ J.unop then p ≫ (finiteSubproductπ X J ⟨_, hi⟩).left else z i
+    let w : ∀ i, AlgebraicGeometry.Spec (.of κ) ⟶ T i := fun i =>
+      if hi : Discrete.mk i ∈ J.unop then p ≫ (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductπ X J ⟨_, hi⟩).left else z i
     have hw (i : I) : w i ≫ f i = x := by
       by_cases hi : Discrete.mk i ∈ J.unop
       · simp only [w, dite_eq_left hi, Category.assoc, x]
-        exact congrArg (p ≫ ·) (Over.w (finiteSubproductπ X J ⟨_, hi⟩))
+        exact congrArg (p ≫ ·) (Over.w (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductπ X J ⟨_, hi⟩))
       · simp only [w, dite_eq_right hi, hz]
     let q : Over.mk x ⟶ (finiteSubproductsCone X).pt :=
-      finiteSubproductsConeLiftOf X fun i => Over.homMk (w i) (hw i)
+      CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeLiftOf X fun i => Over.homMk (w i) (hw i)
     have hq : q ≫ (finiteSubproductsCone X).π.app J = Over.homMk (U := Over.mk x) p rfl := by
-      refine finiteSubproduct_hom_ext X fun a => ?_
-      rw [Category.assoc, finiteSubproductsCone_π_app_finiteSubproductπ,
-        finiteSubproductsConeLiftOf_π]
+      refine CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproduct_hom_ext X fun a => ?_
+      rw [Category.assoc, CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsCone_π_app_finiteSubproductπ,
+        CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeLiftOf_π]
       ext
       simp [w, dite_eq_left a.property]
     have h1 : (q ≫ (finiteSubproductsCone X).π.app J).left = p := congrArg (·.left) hq
-    obtain ⟨t⟩ : Nonempty (Spec (.of κ)) := inferInstance
+    obtain ⟨t⟩ : Nonempty (AlgebraicGeometry.Spec (.of κ)) := inferInstance
     refine ⟨q.left t, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Over.comp_left, h1]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, h1]
     exact (D.obj J).left.fromSpecResidueField_apply y t
-  have hB := isBasis_preimage_isAffineOpen (D ⋙ Over.forget S) c hc
+  have hB := AlgebraicGeometry.isBasis_preimage_isAffineOpen (D ⋙ Over.forget S) c hc
   refine (TopologicalSpace.IsTopologicalBasis.isOpenMap_iff hB).2 ?_
   rintro _ ⟨_, ⟨J, V, -, rfl⟩, rfl⟩
   have hw : (∏ᶜ X).hom = ((finiteSubproductsCone X).π.app J).left ≫ (D.obj J).hom :=
@@ -268,13 +270,14 @@ theorem isOpenMap_product_hom {I : Type u} (S : Scheme.{u}) (T : I → Scheme.{u
     ext s
     constructor
     · rintro ⟨t, ht, rfl⟩
-      exact ⟨_, ht, (Scheme.Hom.comp_apply _ _ t).symm⟩
+      exact ⟨_, ht, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ t).symm⟩
     · rintro ⟨v, hv, rfl⟩
       obtain ⟨t, rfl⟩ := hsurj J v
-      exact ⟨t, hv, Scheme.Hom.comp_apply _ _ t⟩
+      exact ⟨t, hv, AlgebraicGeometry.Scheme.Hom.comp_apply _ _ t⟩
   convert hopen J _ V.isOpen using 1
   exact himg
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,19 +34,21 @@ a strict chain upwards from `x` is a chain of strict generalizations, and its su
 * [Stacks Project, Tag 02IZ](https://stacks.math.columbia.edu/tag/02IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.DimensionFunction
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (δ : TopologicalSpace.DimensionFunction X)
 
 /-- A dimension function is strictly monotone for the specialization order of a scheme. -/
 theorem strictMono : StrictMono (δ : X → ℤ) := fun _ _ hab =>
-  δ.strictAnti_specializes (Scheme.le_iff_specializes.mp hab.le) (ne_of_gt hab)
+  δ.strictAnti_specializes (AlgebraicGeometry.Scheme.le_iff_specializes.mp hab.le) (ne_of_gt hab)
 
 /-- A dimension function does not decrease along a specialization `y ⤳ x`: `δ x ≤ δ y`. -/
 private theorem le_of_specializes {x y : X} (h : y ⤳ x) : δ x ≤ δ y := by
@@ -88,8 +90,8 @@ theorem exists_ltSeries_of_specializes {x y : X} (h : y ⤳ x) :
       obtain ⟨p, hph, hpl, hpn⟩ := ih z hzx (by omega)
       have hlt : p.last < y := by
         rw [hpl]
-        refine lt_of_le_not_ge (Scheme.le_iff_specializes.mpr hz.1) fun hyz => hz.2.1 ?_
-        exact (hz.1.antisymm (Scheme.le_iff_specializes.mp hyz)).eq
+        refine lt_of_le_not_ge (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hz.1) fun hyz => hz.2.1 ?_
+        exact (hz.1.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp hyz)).eq
       refine ⟨p.snoc y hlt, by simp [hph], by simp, ?_⟩
       simp only [RelSeries.snoc_length, Nat.cast_add, Nat.cast_one, hpn]
       omega
@@ -105,11 +107,11 @@ theorem sub_le_coheight {x y : X} (h : y ⤳ x) :
 with a dimension function `δ`, every point `x` has a generalization `ξ` which is the generic
 point of an irreducible component, at which `δ` is largest among all generalizations of `x`, and
 `dim 𝒪_{X,x} = δ ξ - δ x`. -/
-theorem exists_genericPoint_ringKrullDim_stalk_eq [IsLocallyNoetherian X] (x : X) :
+theorem exists_genericPoint_ringKrullDim_stalk_eq [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     ∃ ξ ∈ genericPoints X, ξ ⤳ x ∧ (∀ η : X, η ⤳ x → δ η ≤ δ ξ) ∧
       ∃ d : ℕ, ringKrullDim (X.presheaf.stalk x) = (d : WithBot ℕ∞) ∧ (d : ℤ) = δ ξ - δ x := by
   have hfin : ringKrullDim (X.presheaf.stalk x) < ⊤ := ringKrullDim_lt_top
-  rw [ringKrullDim_stalk_eq_coheight] at hfin
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hfin
   have hfin' : Order.coheight x ≠ ⊤ := fun h => by simp [h] at hfin
   set d : ℕ := (Order.coheight x).toNat with hd
   have hcd : Order.coheight x = (d : ℕ∞) := (ENat.natCast_toNat hfin').symm
@@ -121,7 +123,7 @@ theorem exists_genericPoint_ringKrullDim_stalk_eq [IsLocallyNoetherian X] (x : X
       (by simp [hph])
     rw [hcd, RelSeries.snoc_length, hpl] at this
     exact absurd (ENat.natCast_le_natCast.mp this) (by omega)
-  have hξx : p.last ⤳ x := Scheme.le_iff_specializes.mp (hph ▸ p.head_le_last)
+  have hξx : p.last ⤳ x := AlgebraicGeometry.Scheme.le_iff_specializes.mp (hph ▸ p.head_le_last)
   have hlen := length_le_sub δ p
   rw [hph, hpl] at hlen
   have hle : ∀ η : X, η ⤳ x → δ η - δ x ≤ d := fun η hη => by
@@ -130,8 +132,9 @@ theorem exists_genericPoint_ringKrullDim_stalk_eq [IsLocallyNoetherian X] (x : X
     omega
   exact ⟨p.last, (mem_genericPoints_iff_isMax X _).mpr hmax, hξx,
     fun η hη => by have := hle η hη; omega, d,
-    by rw [ringKrullDim_stalk_eq_coheight, hcd]; rfl, by have := hle _ hξx; omega⟩
+    by rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hcd]; rfl, by have := hle _ hξx; omega⟩
 
 end AlgebraicGeometry.DimensionFunction
 
 end
+end Stacks

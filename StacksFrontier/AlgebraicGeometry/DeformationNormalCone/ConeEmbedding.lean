@@ -93,7 +93,7 @@ theorem surjective_toConormalUngradedHom_app (W : i.coborderRange.toScheme.affin
   have hW : IsAffineOpen (i.liftCoborder ⁻¹ᵁ W.val) := W.property.preimage i.liftCoborder
   have hsurjg :
       Function.Surjective (i.liftCoborder.appLE W.val (i.liftCoborder ⁻¹ᵁ W.val) le_rfl).hom := by
-    rw [Scheme.Hom.appLE_preimage_self]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
     exact i.liftCoborder.app_surjective W.val W.property
   have key : ∀ s : (conormalAlgebra i).algebra.toPresheafGradedAlgebra.Total
       (op (i.liftCoborder ⁻¹ᵁ W.val)),

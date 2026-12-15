@@ -32,7 +32,8 @@ the local rings `𝒪_{X, p_i}` of a curve.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -648,3 +649,4 @@ theorem localRingChainAt_conclusions {P : Type w} [CommRing P] [Algebra k P]
       bijective_differential_ringDeformationTransport _ _)
 
 end Deformation.Examples
+end Stacks

@@ -32,6 +32,7 @@ component satisfying the cocycle condition of Stacks 0GMF.
   components realizing to it.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,7 +47,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open scoped Simplicial
 
@@ -56,15 +57,16 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- `X(φ) ≫ X(ψ) = X(v)` for a factorization `ψ ≫ φ = v` of simplex maps. -/
 theorem map_op_comp_map_op_of_eq {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n)
     (v : l ⟶ n) (h : ψ ≫ φ = v) : X.map φ.op ≫ X.map ψ.op = X.map v.op := by
   subst h
-  exact SimplicialObject.map_op_comp_map_op X ψ φ
+  exact CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ
 
 /-- The identification `L X(ψ)^* ⋙ L X(φ)^* ≅ L X(v)^*` of derived pullbacks for a
 factorization `ψ ≫ φ = v` of simplex maps (Stacks 0D6D). -/
@@ -108,9 +110,9 @@ theorem strictComponentDerivedTransitionIso_pasteIsoOfEq {l m n : SimplexCategor
           (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) l)
           (strictComponentRingedToposHom X l)).obj K) := by
   subst h
-  simp only [SimplicialSiteSituation.derivedModulePasteIsoOfEq,
-    SimplicialSiteSituation.derivedModulePasteIso, Iso.trans_hom, Iso.app_hom,
-    SimplicialSiteSituation.derivedTransitionCompIso_hom, eqToIso_refl, Iso.refl_hom,
+  simp only [CategoryTheory.SimplicialSiteSituation.derivedModulePasteIsoOfEq,
+    CategoryTheory.SimplicialSiteSituation.derivedModulePasteIso, Iso.trans_hom, Iso.app_hom,
+    CategoryTheory.SimplicialSiteSituation.derivedTransitionCompIso_hom, eqToIso_refl, Iso.refl_hom,
     Category.comp_id, spacesEtaleDerivedPasteIso, NatTrans.comp_app]
   exact strictComponentDerivedTransitionIso_comp X ψ φ K
 
@@ -177,7 +179,7 @@ theorem derivedModuleCocycle_of_spacesEtale_aux
       ((strictSituation X).derivedModulePasteIsoOfEq (strictStructureSheaf X)
         (SimplexCategory.δ (0 : Fin 2)) (SimplexCategory.δ (1 : Fin 3)) _
           SimplexCategory.delta_zero_comp_delta_one K₀').inv :=
-  eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq (cocycle_of_faithful
+  eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq (CategoryTheory.cocycle_of_faithful
     (strictComponentDerivedTransitionIso X (SimplexCategory.δ (0 : Fin 2)))
     (strictComponentDerivedTransitionIso X (SimplexCategory.δ (1 : Fin 2)))
     (strictComponentDerivedTransitionIso X (m := ⦋0 + 1⦌)
@@ -297,10 +299,10 @@ theorem derivedModuleCocycle_of_spacesEtale
           (SimplexCategory.δ (0 : Fin 3))).map α'.hom ≫
         ((strictSituation X).derivedModuleGlueRight (strictStructureSheaf X) K₀').hom := by
   have key := derivedModuleCocycle_of_spacesEtale_aux X K₀ α hα K₀' e α' hα'
-  simp only [SimplicialSiteSituation.derivedModuleGlueLeft,
-    SimplicialSiteSituation.derivedModuleGlueMiddle, SimplicialSiteSituation.derivedModuleGlueRight,
-    SimplicialSiteSituation.derivedModuleGlueOfEq_hom,
-    SimplicialSiteSituation.derivedModuleGlueOfEq_inv, Category.assoc]
+  simp only [CategoryTheory.SimplicialSiteSituation.derivedModuleGlueLeft,
+    CategoryTheory.SimplicialSiteSituation.derivedModuleGlueMiddle, CategoryTheory.SimplicialSiteSituation.derivedModuleGlueRight,
+    CategoryTheory.SimplicialSiteSituation.derivedModuleGlueOfEq_hom,
+    CategoryTheory.SimplicialSiteSituation.derivedModuleGlueOfEq_inv, Category.assoc]
   exact key
 
 /-- A morphism `L realize_1^* K₁ ⟶ L realize_1^* K₂` on `X_1` which is invertible comes from an
@@ -420,3 +422,4 @@ theorem exists_derivedModuleCocyclePair
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

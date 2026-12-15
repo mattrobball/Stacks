@@ -187,7 +187,7 @@ namespace CategoryTheory.ObjectProperty
 
 /-- A natural isomorphism of two functors whose values satisfy an object property lifts to a
 natural isomorphism of the two induced functors into the full subcategory. -/
-def liftNatIso {D : Type*} [Category D] {E : Type*} [Category E] (P : ObjectProperty D)
+def _root_.Stacks.CategoryTheory.ObjectProperty.liftNatIso {D : Type*} [Category D] {E : Type*} [Category E] (P : ObjectProperty D)
     {F G : E ⥤ D} (e : F ≅ G) (hF : ∀ X, P (F.obj X)) (hG : ∀ X, P (G.obj X)) :
     P.lift F hF ≅ P.lift G hG :=
   NatIso.ofComponents (fun X => P.fullyFaithfulι.preimageIso (e.app X))
@@ -222,7 +222,7 @@ modules. -/
 noncomputable def cartesianChangeOfRingsCompIso (θ : O₁ ⟶ O₂) (θ' : O₂ ⟶ O₃) :
     cartesianChangeOfRings.{u, v, r, m} θ ⋙ cartesianChangeOfRings.{u, v, r, m} θ' ≅
       cartesianChangeOfRings.{u, v, r, m} (θ ≫ θ') :=
-  ObjectProperty.liftNatIso _
+  CategoryTheory.ObjectProperty.liftNatIso _
     (Functor.isoWhiskerLeft (cartesianModules.{u, v, r, m} O₁).ι
       (changeOfRingsCompIso.{u, v, r, max m r} θ θ')) _ _
 
@@ -231,7 +231,7 @@ modules. -/
 noncomputable def cartesianChangeOfRingsIdIso (O : Cᵒᵖ ⥤ CommRingCat.{r}) :
     cartesianChangeOfRings.{u, v, r, m} (𝟙 O) ≅
       Functor.id (cartesianModules.{u, v, r, m} O).FullSubcategory :=
-  ObjectProperty.liftNatIso _
+  CategoryTheory.ObjectProperty.liftNatIso _
     (Functor.isoWhiskerLeft (cartesianModules.{u, v, r, m} O).ι
       (changeOfRingsIdIso.{u, v, r, max m r} O)) _ _
 

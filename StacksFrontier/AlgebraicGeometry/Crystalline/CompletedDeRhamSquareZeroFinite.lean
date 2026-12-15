@@ -73,6 +73,7 @@ genuine divided power forms of [Stacks, Tag 07HZ].
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,8 +83,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uI
 
@@ -172,14 +173,14 @@ theorem isFiniteCoordinateExpansion_univ_of_isCoordinateExpansion [Fintype ι] {
     classical
     refine AdicCompletion.ext fun n ↦ ?_
     let := completedTensorTopology p D Omega M
-    let := Ideal.adicModuleTopology (pAdicIdeal (A := D) p)
-      ((M ⊗[D] Omega) ⧸ (pAdicIdeal (A := D) p ^ n • ⊤ : Submodule D (M ⊗[D] Omega)))
+    let := Ideal.adicModuleTopology (DividedPowers.pAdicIdeal (A := D) p)
+      ((M ⊗[D] Omega) ⧸ (DividedPowers.pAdicIdeal (A := D) p ^ n • ⊤ : Submodule D (M ⊗[D] Omega)))
     have : DiscreteTopology ((M ⊗[D] Omega) ⧸
-        (pAdicIdeal (A := D) p ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :=
-      discreteTopology_quotient_pow_smul_top (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n
+        (DividedPowers.pAdicIdeal (A := D) p ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :=
+      discreteTopology_quotient_pow_smul_top (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n
     have hpush := (hco m).map
-      (AdicCompletion.eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom
-      (continuous_adicCompletion_eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
+      (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom
+      (continuous_adicCompletion_eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
     have heq := hpush.unique (hasSum_fintype _)
     simp only [Function.comp_apply, LinearMap.toAddMonoidHom_coe] at heq
     rw [← AdicCompletion.eval_apply, ← AdicCompletion.eval_apply, map_sum]
@@ -253,3 +254,4 @@ end Pair
 end Crystalline
 
 end
+end Stacks

@@ -25,6 +25,7 @@ in `Profinite`; the backward one uses the `DiscreteQuotient` diagram of a bundle
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u v
@@ -113,3 +114,4 @@ theorem isProfiniteStacks_iff_compact_t2_totallyDisconnected
     IsProfiniteStacks X ↔
       CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X :=
   (isProfiniteStacks_iff_exists_profinite X).trans (exists_profinite_iff_triple X)
+end Stacks

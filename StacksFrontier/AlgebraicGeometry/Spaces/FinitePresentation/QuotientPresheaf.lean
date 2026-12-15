@@ -81,9 +81,9 @@ theorem limitPreserving_of_isColimit_cofork {C : Type v} [Category.{v'} C] (T : 
     {A A' P : Cᵒᵖ ⥤ Type u} (s t : A ⟶ A') (p : A' ⟶ P)
     (hw : ∀ X : Cᵒᵖ, s.app X ≫ p.app X = t.app X ≫ p.app X)
     (hp : ∀ X : Cᵒᵖ, Nonempty (IsColimit (Cofork.ofπ (p.app X) (hw X))))
-    (hA : LimitPreserving.{u, u, w, w', v} T A)
-    (hA' : LimitPreserving.{u, u, w, w', v} T A') :
-    LimitPreserving.{u, u, w, w', v} T P := fun I _ _ D c hc hD hC =>
+    (hA : AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T A)
+    (hA' : AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T A') :
+    AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T P := fun I _ _ D c hc hD hC =>
   nonempty_isColimit_mapCocone_of_isColimit_cofork s t p hw hp D c
     (hA I D c hc hD hC).some (hA' I D c hc hD hC).some
 
@@ -91,9 +91,9 @@ theorem limitPreserving_of_isColimit_cofork {C : Type v} [Category.{v'} C] (T : 
 filtered colimits of sets as soon as the functors of points of its two constituents do. -/
 theorem limitPreserving_quotientPresheaf {S : Scheme.{u}} {C : Type v} [Category.{v'} C]
     (T : C ⥤ Scheme.{u}) (F : C ⥤ Over S) {R U : Over S} (j : PreRelation R U)
-    (hR : LimitPreserving.{u, u, w, w', v} T (points F R))
-    (hU : LimitPreserving.{u, u, w, w', v} T (points F U)) :
-    LimitPreserving.{u, u, w, w', v} T (quotientPresheaf F j) :=
+    (hR : AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T (points F R))
+    (hU : AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T (points F U)) :
+    AlgebraicGeometry.LimitPreserving.{u, u, w, w', v} T (quotientPresheaf F j) :=
   limitPreserving_of_isColimit_cofork T (sourceMap F j) (targetMap F j) (toQuotientPresheaf F j)
     (fun X => NatTrans.congr_app (coequalizer.condition (sourceMap F j) (targetMap F j)) X)
     (fun X => ⟨isColimitOfHasCoequalizerOfPreservesColimit

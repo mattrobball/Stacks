@@ -95,9 +95,10 @@ abelian groups, and hence of sheaves of modules, exist.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 open scoped ZeroObject
 
 universe u
@@ -106,7 +107,7 @@ namespace CategoryTheory.SimplicialSiteSituation
 
 section Modules
 
-open AlgebraicGeometry Stacks.Sheaves.RingedToposModules
+open _root_.AlgebraicGeometry Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.PushforwardRightExact
 
 /-- A functor carries an isomorphism to an isomorphism, with the hypothesis explicit. -/
@@ -440,3 +441,4 @@ end Modules
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

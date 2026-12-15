@@ -64,6 +64,7 @@ sections of `𝒪_{X/S}`), and `N ⊗_A M` is the sheaf corresponding to `T ↦ 
 * [Stacks Project, Tag 00EK](https://stacks.math.columbia.edu/tag/00EK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,8 +77,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -452,7 +453,7 @@ bijective by [Stacks, Tag 07IT] read on values
 tensored over `A` with `M`, and base change commutes with that tensor product,
 `bijective_liftBaseChange_rTensorOver`. -/
 theorem bijective_baseChange_affineTensorPresheaf
-    (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N₀.IsQuasicoherentOnSite)
+    (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₀))
     {A B : BigAffineThickening S} (k : A ⟶ B) :
     Function.Bijective (BigAffine.baseChange (affineTensorPresheaf N₀.val M) k) := by
   let iRX : Module (BigAffine.SectionRing B) (BaseSections N₀.val B.obj) :=
@@ -493,14 +494,14 @@ theorem bijective_baseChange_affineTensorPresheaf
 /-- **The sheaf `T ↦ N(T) ⊗_A M` on `CRIS_aff(X/S)`**, for a quasi-coherent `N`: its base change
 maps are bijective, `bijective_baseChange_affineTensorPresheaf`, so it is a sheaf. -/
 def affineTensorSheaf (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S))
-    [hN : N₀.IsQuasicoherentOnSite] : SheafOfModules.{u} (BigAffine.structureSheaf S) :=
+    [hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₀)] : SheafOfModules.{u} (BigAffine.structureSheaf S) :=
   BigAffine.sheafOfBijectiveBaseChange (affineTensorPresheaf N₀.val M)
     (bijective_baseChange_affineTensorPresheaf M N₀ hN)
 
 variable {M} in
 /-- The morphism of sheaves on `CRIS_aff(X/S)` induced by morphisms `N ⟶ N'` and `M ⟶ M'`. -/
 def affineTensorSheafMap {N₀ N₀' : SheafOfModules.{u} (crystallineStructureSheaf S)}
-    [N₀.IsQuasicoherentOnSite] [N₀'.IsQuasicoherentOnSite] {M' : ModuleCat.{u} (BaseRing S)}
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite N₀)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite N₀')] {M' : ModuleCat.{u} (BaseRing S)}
     (φ : N₀ ⟶ N₀') (ψ : M ⟶ M') : affineTensorSheaf M N₀ ⟶ affineTensorSheaf M' N₀' :=
   ⟨(PresheafOfModules.pushforward₀ (bigAffineι S) (crystallineStructureSheaf S).obj).map
     (tensorPresheafMap φ.val ψ)⟩
@@ -520,11 +521,11 @@ already a sheaf there (`TensorConstant.affineTensorSheaf`); the objects with aff
 scheme form a dense subsite, so this determines a sheaf on `CRIS(X/S)`
 (`BigAffine.moduleEquivalence`). -/
 def tensorConstantModule (N : SheafOfModules.{u} (crystallineStructureSheaf S))
-    [N.IsQuasicoherentOnSite] (M : ModuleCat.{u} (BaseRing S)) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)] (M : ModuleCat.{u} (BaseRing S)) :
     SheafOfModules.{u} (crystallineStructureSheaf S) :=
   (BigAffine.moduleEquivalence S).inverse.obj (affineTensorSheaf M N)
 
-variable (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [N.IsQuasicoherentOnSite]
+variable (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)]
   (M : ModuleCat.{u} (BaseRing S))
 
 /-- **The sections of `N ⊗_A M` over an object of `CRIS_aff(X/S)` are `N(T) ⊗_A M`**, through
@@ -626,7 +627,7 @@ theorem bijective_extensionSectionsMapAlong_tensorConstantModule {T T' : Thicken
 ambient schemes is bijective, and that characterises quasi-coherence on `CRIS(X/S)`
 (`isQuasicoherentOnSite_of_bijective_extensionSectionsMapAlong`, [Stacks, Tag 07IT]). -/
 instance isQuasicoherentOnSite_tensorConstantModule :
-    (tensorConstantModule N M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (tensorConstantModule N M)) :=
   isQuasicoherentOnSite_of_bijective_extensionSectionsMapAlong _ fun g hA' hA ↦
     haveI := hA
     haveI := hA'
@@ -635,19 +636,19 @@ instance isQuasicoherentOnSite_tensorConstantModule :
 /-- **The universe lift `N ↦ N` at module universe `u + 1` preserves quasi-coherence**, the lift
 being computed objectwise and therefore commuting with restriction to the slices of the site. -/
 theorem isQuasicoherentOnSite_bigModuleULift (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S))
-    [hN : N₀.IsQuasicoherentOnSite] :
-    ((SmallSite.bigModuleULift S).obj N₀).IsQuasicoherentOnSite :=
+    [hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₀)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SmallSite.bigModuleULift S).obj N₀)) :=
   hN.ulift
 
 /-- **The universe lift of `N ⊗_A M` to the module universe `u + 1` is quasi-coherent.** -/
 instance isQuasicoherentOnSite_bigModuleULift_tensorConstantModule :
-    ((SmallSite.bigModuleULift S).obj (tensorConstantModule N M)).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SmallSite.bigModuleULift S).obj (tensorConstantModule N M))) :=
   isQuasicoherentOnSite_bigModuleULift _
 
 section Functoriality
 
 variable {N} {N' N'' : SheafOfModules.{u} (crystallineStructureSheaf S)}
-  [N'.IsQuasicoherentOnSite] [N''.IsQuasicoherentOnSite] {M} {M' M'' : ModuleCat.{u} (BaseRing S)}
+  [(Stacks.SheafOfModules.IsQuasicoherentOnSite N')] [(Stacks.SheafOfModules.IsQuasicoherentOnSite N'')] {M} {M' M'' : ModuleCat.{u} (BaseRing S)}
 
 /-- **The morphism `N ⊗_A M ⟶ N' ⊗_A M'`** induced by morphisms `N ⟶ N'` and `M ⟶ M'`. -/
 def tensorConstantModuleMap (φ : N ⟶ N') (ψ : M ⟶ M') :
@@ -730,3 +731,5 @@ theorem tensorConstantFunctor_obj_obj
 end Crystalline.GlobalCrystallineSituation
 
 end
+end
+end Stacks

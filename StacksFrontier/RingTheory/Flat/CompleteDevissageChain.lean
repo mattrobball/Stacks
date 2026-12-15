@@ -94,6 +94,7 @@ syntactically and a stage map can be read as a `B`-linear map with no transport.
 * [Stacks Project, Tag 05HZ](https://stacks.math.columbia.edu/tag/05HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry
@@ -101,6 +102,7 @@ open AlgebraicGeometry
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- One stage `(A, B, M, α)` of a complete dévissage over a prime `r` of `R`.
 
@@ -528,3 +530,4 @@ end NonemptyCompleteDevissageAt
 end Module
 
 end
+end Stacks

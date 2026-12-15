@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.PrimitiveElement
 
 @[expose] public section
 
+namespace Stacks
 open IntermediateField
 
 /-- Primitive element theorem for intermediate fields: a finite-dimensional intermediate
@@ -15,3 +16,4 @@ theorem IntermediateField.exists_primitive_element
     (E : IntermediateField K L) [FiniteDimensional K E] : ∃ x ∈ E, K⟮x⟯ = E := by
   obtain ⟨x, hx⟩ := Field.exists_primitive_element K E
   exact ⟨x, x.property, by simpa using congr(lift $hx)⟩
+end Stacks

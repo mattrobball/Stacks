@@ -22,25 +22,27 @@ dualizing module `ω_{Y/X}` of Tag 0BVG and its trace section `τ_{Y/X}` of Tag 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X)
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A locally quasi-finite syntomic morphism is locally of finite type. -/
-theorem locallyOfFiniteType (hf : IsQuasiFiniteSyntomic f) : LocallyOfFiniteType f :=
+theorem locallyOfFiniteType (hf : IsQuasiFiniteSyntomic f) : AlgebraicGeometry.LocallyOfFiniteType f :=
   have := AlgebraicGeometry.locallyOfFinitePresentation hf.2
   inferInstance
 
 /-- The source of a locally quasi-finite syntomic morphism with locally Noetherian target is
 locally Noetherian. -/
-theorem isLocallyNoetherian_source (hf : IsQuasiFiniteSyntomic f) : IsLocallyNoetherian Y :=
+theorem isLocallyNoetherian_source (hf : IsQuasiFiniteSyntomic f) : AlgebraicGeometry.IsLocallyNoetherian Y :=
   have := locallyOfFiniteType f hf
-  LocallyOfFiniteType.isLocallyNoetherian f
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- The chart data of the relative dualizing module `ω_{Y/X}` of Tag 0BVG. -/
 def omegaData (hf : IsQuasiFiniteSyntomic f) :
@@ -62,7 +64,8 @@ abbrev omega (hf : IsQuasiFiniteSyntomic f) : Y.Modules :=
 def tau (hf : IsQuasiFiniteSyntomic f) : Γ(omega f hf, ⊤) :=
   letI := isLocallyNoetherian_source f hf
   letI := hf.1
-  letI : Flat f := AlgebraicGeometry.flat hf.2
+  letI : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   Stacks.Discriminant.relativeTraceSection (omegaData f hf)
 
 end AlgebraicGeometry.TateMap
+end Stacks

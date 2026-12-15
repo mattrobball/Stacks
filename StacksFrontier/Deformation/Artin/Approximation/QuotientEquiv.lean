@@ -79,7 +79,8 @@ result is unconditional: `exists_etale_solution_approximating` repackages
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing AssociatedGraded
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing AssociatedGraded
 
 namespace Deformation.Artin.Approximation
 
@@ -105,17 +106,17 @@ public abbrev Site (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- The category of schemes in the site, viewed as fibred in groupoids over itself. -/
 public def baseFiberedCategory (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Site B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (Site B S hS)))
-    Functor.isFiberedInGroupoids_id
+    (hS : B.Contains S) : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Site B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (Site B S hS)))
+    CategoryTheory.Functor.isFiberedInGroupoids_id
 
 /-- The structure morphism of a fibred category, as a morphism to the identity
 fibred category of the site. -/
 public def structureMorphism (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Site B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Site B S hS)) :
     𝒳 ⟶ baseFiberedCategory B S hS :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor 𝒳 (baseFiberedCategory B S hS)).symm
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳 (baseFiberedCategory B S hS)).symm
     { toFunctor := 𝒳.val.p
       w := by cat_disch }
 
@@ -654,3 +655,4 @@ private noncomputable def ringGradedEquivOfDenomEq
   exact RingEquiv.ofBijective f (by change Function.Bijective eAdd; exact eAdd.bijective)
 
 end Deformation.Artin.Approximation
+end Stacks

@@ -49,7 +49,7 @@ universe u
 namespace AlgebraicGeometry.Scheme.Modules
 
 /-- An isomorphism of modules is inverted on global sections. -/
-private theorem app_top_inv_hom {Y : Scheme.{u}} {A B : Y.Modules} (e : A ≅ B) (x : Γ(A, ⊤)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.app_top_inv_hom {Y : Scheme.{u}} {A B : Y.Modules} (e : A ≅ B) (x : Γ(A, ⊤)) :
     e.inv.app ⊤ (e.hom.app ⊤ x) = x := by
   change (e.hom ≫ e.inv).app ⊤ x = x
   rw [e.hom_inv_id]
@@ -59,30 +59,30 @@ private theorem app_top_inv_hom {Y : Scheme.{u}} {A B : Y.Modules} (e : A ≅ B)
 `φ : f₁^* M ⟶ f₂^* N`, applied to the pullback of a global section `s` of `M` along the composite
 `gf₁`, is the pullback along `g` of `φ (f₁^* s)`, carried to the pullback along the composite
 `gf₂`. -/
-theorem pullHom_app_pullbackSection {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullHom_app_pullbackSection {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
     {M : Z₁.Modules} {N : Z₂.Modules}
     (φ : (Scheme.Modules.pullback f₁).obj M ⟶ (Scheme.Modules.pullback f₂).obj N)
     (g : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁) (gf₂ : Y' ⟶ Z₂) (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
     (s : M.val.obj (op ⊤)) :
-    (pullHom (F := modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂).val.app (op ⊤)
-        (pullbackSection gf₁ M ⊤ ⊤ (le_preimage_top gf₁ ⊤) s) =
+    (pullHom (F := Stacks.AlgebraicGeometry.modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂).val.app (op ⊤)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection gf₁ M ⊤ ⊤ (le_preimage_top gf₁ ⊤) s) =
       ((Scheme.Modules.pullbackCongr h₂).hom.app N).val.app (op ⊤)
         (((Scheme.Modules.pullbackComp g f₂).hom.app N).val.app (op ⊤)
-          (pullbackSection g ((Scheme.Modules.pullback f₂).obj N) ⊤ ⊤ (le_preimage_top g ⊤)
-            (φ.val.app (op ⊤) (pullbackSection f₁ M ⊤ ⊤ (le_preimage_top f₁ ⊤) s)))) := by
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Scheme.Modules.pullback f₂).obj N) ⊤ ⊤ (le_preimage_top g ⊤)
+            (φ.val.app (op ⊤) (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f₁ M ⊤ ⊤ (le_preimage_top f₁ ⊤) s)))) := by
   subst h₁ h₂
-  have hc := pullbackSection_comp g f₁ M ⊤ ⊤ ⊤ (le_preimage_top f₁ ⊤) (le_preimage_top g ⊤)
+  have hc := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_comp g f₁ M ⊤ ⊤ ⊤ (le_preimage_top f₁ ⊤) (le_preimage_top g ⊤)
     (le_preimage_top (g ≫ f₁) ⊤) s
   have hinv : ((Scheme.Modules.pullbackComp g f₁).inv.app M).val.app (op ⊤)
-      (pullbackSection (g ≫ f₁) M ⊤ ⊤ (le_preimage_top (g ≫ f₁) ⊤) s) =
-      pullbackSection g ((Scheme.Modules.pullback f₁).obj M) ⊤ ⊤ (le_preimage_top g ⊤)
-        (pullbackSection f₁ M ⊤ ⊤ (le_preimage_top f₁ ⊤) s) := by
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection (g ≫ f₁) M ⊤ ⊤ (le_preimage_top (g ≫ f₁) ⊤) s) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Scheme.Modules.pullback f₁).obj M) ⊤ ⊤ (le_preimage_top g ⊤)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f₁ M ⊤ ⊤ (le_preimage_top f₁ ⊤) s) := by
     rw [← hc]
-    exact app_top_inv_hom ((Scheme.Modules.pullbackComp g f₁).app M) _
+    exact Stacks.AlgebraicGeometry.Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackComp g f₁).app M) _
   exact (congrArg (fun z ↦ ((Scheme.Modules.pullbackComp g f₂).hom.app N).val.app (op ⊤)
       (((Scheme.Modules.pullback g).map φ).val.app (op ⊤) z)) hinv).trans
     (congrArg (fun z ↦ ((Scheme.Modules.pullbackComp g f₂).hom.app N).val.app (op ⊤) z)
-      (pullbackSection_naturality g φ ⊤ ⊤ (le_preimage_top g ⊤) _))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g φ ⊤ ⊤ (le_preimage_top g ⊤) _))
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -122,7 +122,7 @@ theorem pullbackComp_hom_app_pullbackSectionsHom {X' Y Z : Scheme.{u}} (f : X' �
         (pullbackSectionsHom f ((Scheme.Modules.pullback g).obj M) ⊤ ⊤ (le_preimage_top f ⊤)
           (pullbackSectionsHom g M ⊤ ⊤ (le_preimage_top g ⊤) s)) =
       pullbackSectionsHom (f ≫ g) M ⊤ ⊤ (le_preimage_top (f ≫ g) ⊤) s :=
-  Scheme.Modules.pullbackSection_comp f g M ⊤ ⊤ ⊤ _ _ _ s
+  AlgebraicGeometry.Scheme.Modules.pullbackSection_comp f g M ⊤ ⊤ ⊤ _ _ _ s
 
 /-- The inverse form of `pullbackComp_hom_app_pullbackSectionsHom`. -/
 theorem pullbackComp_inv_app_pullbackSectionsHom {X' Y Z : Scheme.{u}} (f : X' ⟶ Y) (g : Y ⟶ Z)
@@ -132,7 +132,7 @@ theorem pullbackComp_inv_app_pullbackSectionsHom {X' Y Z : Scheme.{u}} (f : X' �
       pullbackSectionsHom f ((Scheme.Modules.pullback g).obj M) ⊤ ⊤ (le_preimage_top f ⊤)
         (pullbackSectionsHom g M ⊤ ⊤ (le_preimage_top g ⊤) s) := by
   rw [← pullbackComp_hom_app_pullbackSectionsHom f g M s]
-  exact Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackComp f g).app M) _
+  exact AlgebraicGeometry.Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackComp f g).app M) _
 
 /-- Pulling a global section back is compatible with an equality of morphisms. -/
 theorem pullbackCongr_hom_app_pullbackSectionsHom {X' Z : Scheme.{u}} {f f' : X' ⟶ Z}
@@ -151,7 +151,7 @@ def pullHomApp {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z
     Γ((Scheme.Modules.pullback gf₁).obj M, ⊤) ⟶ Γ((Scheme.Modules.pullback gf₂).obj N, ⊤) :=
   Scheme.Modules.Hom.app (M := (Scheme.Modules.pullback gf₁).obj M)
     (N := (Scheme.Modules.pullback gf₂).obj N)
-    (pullHom (F := modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂) ⊤
+    (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂) ⊤
 
 /-- `pullHom_app_pullbackSection` in the spelling of global sections. -/
 theorem pullHomApp_pullbackSectionsHom {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
@@ -164,7 +164,7 @@ theorem pullHomApp_pullbackSectionsHom {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y �
         (((Scheme.Modules.pullbackComp g f₂).hom.app N).app ⊤
           (pullbackSectionsHom g ((Scheme.Modules.pullback f₂).obj N) ⊤ ⊤ (le_preimage_top g ⊤)
             (φ.app ⊤ (pullbackSectionsHom f₁ M ⊤ ⊤ (le_preimage_top f₁ ⊤) s)))) :=
-  Scheme.Modules.pullHom_app_pullbackSection φ g gf₁ gf₂ h₁ h₂ s
+  AlgebraicGeometry.Scheme.Modules.pullHom_app_pullbackSection φ g gf₁ gf₂ h₁ h₂ s
 
 /-- `pullHomApp` is linear over the global functions. -/
 theorem pullHomApp_smul {Y Y' Z₁ Z₂ : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
@@ -181,9 +181,9 @@ theorem pullHomApp_comp {Y Z : Scheme.{u}} {f₁ f₂ : Y ⟶ Z} {M : Z.Modules}
     {Y' : Scheme.{u}} (g₁₂ g₂₃ g₁₃ : Y' ⟶ Y) (t₁ t₂ t₃ : Y' ⟶ Z)
     (h₁₂₁ : g₁₂ ≫ f₁ = t₁) (h₁₂₂ : g₁₂ ≫ f₂ = t₂) (h₂₃₁ : g₂₃ ≫ f₁ = t₂)
     (h₂₃₂ : g₂₃ ≫ f₂ = t₃) (h₁₃₁ : g₁₃ ≫ f₁ = t₁) (h₁₃₂ : g₁₃ ≫ f₂ = t₃)
-    (hcoc : pullHom (F := modulePullbackPseudofunctor) φ g₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
-        pullHom (F := modulePullbackPseudofunctor) φ g₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
-      pullHom (F := modulePullbackPseudofunctor) φ g₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
+    (hcoc : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) φ g₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
+        pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) φ g₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) φ g₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
     (x : Γ((Scheme.Modules.pullback t₁).obj M, ⊤)) :
     pullHomApp φ g₂₃ t₂ t₃ h₂₃₁ h₂₃₂ (pullHomApp φ g₁₂ t₁ t₂ h₁₂₁ h₁₂₂ x) =
       pullHomApp φ g₁₃ t₁ t₃ h₁₃₁ h₁₃₂ x := by
@@ -255,9 +255,9 @@ theorem exists_isInvariant_mem_nonvanishingLocus
     (t₁ t₂ t₃ : X₃ ⟶ X) (h₁₂₁ : σ₁₂ ≫ ρ₁ = t₁) (h₁₂₂ : σ₁₂ ≫ ρ₂ = t₂)
     (h₂₃₁ : σ₂₃ ≫ ρ₁ = t₂) (h₂₃₂ : σ₂₃ ≫ ρ₂ = t₃) (h₁₃₁ : σ₁₃ ≫ ρ₁ = t₁)
     (h₁₃₂ : σ₁₃ ≫ ρ₂ = t₃) (hk₁₂ : σ₁₂ ≫ k₁ = k₃) (hk₁₃ : σ₁₃ ≫ k₁ = k₃)
-    (hcoc : pullHom (F := modulePullbackPseudofunctor) κ.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
-        pullHom (F := modulePullbackPseudofunctor) κ.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
-      pullHom (F := modulePullbackPseudofunctor) κ.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
+    (hcoc : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
+        pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
     (m : Γ(F, ⊤)) (x : X) (hx : x ∈ nonvanishingLocus F m) :
     ∃ m₀ : Γ(F, ⊤), x ∈ nonvanishingLocus F m₀ ∧ IsInvariant F ρ₁ ρ₂ κ m₀ := by
   classical
@@ -328,10 +328,10 @@ theorem exists_isInvariant_mem_nonvanishingLocus
   have hinvhom : ∀ (x : Γ((Scheme.Modules.pullback σ₂₃).obj
       ((Scheme.Modules.pullback ρ₂).obj F), ⊤)),
       A₅ (((Scheme.Modules.pullbackComp σ₂₃ ρ₂).hom.app F).app ⊤ x) = x :=
-    Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackComp σ₂₃ ρ₂).app F)
+    AlgebraicGeometry.Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackComp σ₂₃ ρ₂).app F)
   have hcinvhom : ∀ (x : Γ((Scheme.Modules.pullback (σ₂₃ ≫ ρ₂)).obj F, ⊤)),
       A₄ (((Scheme.Modules.pullbackCongr h₂₃₂).hom.app F).app ⊤ x) = x :=
-    Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackCongr h₂₃₂).app F)
+    AlgebraicGeometry.Scheme.Modules.app_top_inv_hom ((Scheme.Modules.pullbackCongr h₂₃₂).app F)
   have hΦ₁ : ∀ m' : Γ(F, ⊤),
       A₅ (A₄ (A₃ (A₂ (A₁ (pullbackSectionsHom σ₁₂ _ ⊤ ⊤ (le_preimage_top σ₁₂ ⊤)
         (pullbackSectionsHom ρ₂ F ⊤ ⊤ (le_preimage_top ρ₂ ⊤) m')))))) =

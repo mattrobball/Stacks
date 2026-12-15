@@ -41,7 +41,8 @@ arrows, and tautological equivalence (Stacks 00VU (2)) is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe t w w₁ w₂ v u
 
@@ -80,11 +81,11 @@ equivalent to some covering of the site `IsCov₂`, then `Sh(C, IsCov₂) ⊆ Sh
 theorem isSheaf_of_tautologicallyEquivalent {IsCov₁ : Covering.{u, v, w₁} C → Prop}
     {IsCov₂ : Covering.{u, v, w₂} C → Prop} (_h₁ : IsSite IsCov₁) (_h₂ : IsSite IsCov₂)
     (h : ∀ 𝒰 : Covering.{u, v, w₁} C, IsCov₁ 𝒰 → ∃ 𝒱 : PreZeroHypercover.{w₂} 𝒰.1,
-      IsCov₂ ⟨𝒰.1, 𝒱⟩ ∧ PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
+      IsCov₂ ⟨𝒰.1, 𝒱⟩ ∧ CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
     (P : Cᵒᵖ ⥤ Type t) (hP : IsSheaf IsCov₂ P) : IsSheaf IsCov₁ P := by
   intro 𝒰 h𝒰
   obtain ⟨𝒱, h𝒱, hequiv⟩ := h 𝒰 h𝒰
-  exact (PreZeroHypercover.isSheafFor_presieve₀_iff_of_tautologicallyEquivalent _ _ hequiv P).2
+  exact (CategoryTheory.PreZeroHypercover.isSheafFor_presieve₀_iff_of_tautologicallyEquivalent _ _ hequiv P).2
     (hP _ h𝒱)
 
 /-- **Stacks 00VX (1)**, the equality: if moreover every covering of `IsCov₂` is tautologically
@@ -93,9 +94,9 @@ equivalent to some covering of `IsCov₁`, then the two sites have the same shea
 theorem isSheaf_iff_of_tautologicallyEquivalent {IsCov₁ : Covering.{u, v, w₁} C → Prop}
     {IsCov₂ : Covering.{u, v, w₂} C → Prop} (h₁ : IsSite IsCov₁) (h₂ : IsSite IsCov₂)
     (h₁₂ : ∀ 𝒰 : Covering.{u, v, w₁} C, IsCov₁ 𝒰 → ∃ 𝒱 : PreZeroHypercover.{w₂} 𝒰.1,
-      IsCov₂ ⟨𝒰.1, 𝒱⟩ ∧ PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
+      IsCov₂ ⟨𝒰.1, 𝒱⟩ ∧ CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
     (h₂₁ : ∀ 𝒰 : Covering.{u, v, w₂} C, IsCov₂ 𝒰 → ∃ 𝒱 : PreZeroHypercover.{w₁} 𝒰.1,
-      IsCov₁ ⟨𝒰.1, 𝒱⟩ ∧ PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
+      IsCov₁ ⟨𝒰.1, 𝒱⟩ ∧ CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.2 𝒱)
     (P : Cᵒᵖ ⥤ Type t) : IsSheaf IsCov₁ P ↔ IsSheaf IsCov₂ P :=
   ⟨isSheaf_of_tautologicallyEquivalent h₂ h₁ h₂₁ P,
     isSheaf_of_tautologicallyEquivalent h₁ h₂ h₁₂ P⟩
@@ -134,3 +135,4 @@ theorem isSheaf_iff_of_factorsThru {IsCov₁ : Covering.{u, v, w₁} C → Prop}
   ⟨isSheaf_of_factorsThru h₂ h₁ h₂₁ P, isSheaf_of_factorsThru h₁ h₂ h₁₂ P⟩
 
 end Covering
+end Stacks

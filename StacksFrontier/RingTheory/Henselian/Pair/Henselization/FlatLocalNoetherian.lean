@@ -22,10 +22,11 @@ adic completion.
 * [Stacks: Tag 0EM7](https://stacks.math.columbia.edu/tag/0EM7)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial
+open scoped _root_.TensorProduct
 open Stacks.Henselization.EtaleColimit
 
 universe u v w
@@ -149,7 +150,7 @@ public theorem isHenselization_of_henselizationPair
             g.comp (algebraMap A Ah) = f ∧
               (maximalIdeal A).map (algebraMap A Ah) ≤ J.comap g) :
     ∃ (_ : IsLocalRing Ah) (_ : IsLocalHom (algebraMap A Ah)),
-      IsHenselization A (ResidueField A) Ah := by
+      Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah := by
   let J : Ideal Ah := (maximalIdeal A).map (algebraMap A Ah)
   obtain ⟨-, hquot⟩ := flat_henselization_and_bijective_quotientMap
     A (maximalIdeal A) Ah hh hι
@@ -340,3 +341,4 @@ public theorem henselization_isNoetherian_and_completion_equiv
 end
 
 end
+end Stacks

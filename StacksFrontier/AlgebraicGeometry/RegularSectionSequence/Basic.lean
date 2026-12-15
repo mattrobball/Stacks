@@ -179,7 +179,7 @@ theorem shortExact_of_mono_of_exists_cokernelIso {C : Type*} [Category C] [Abeli
   exact ShortComplex.shortExact_of_iso
     (ShortComplex.isoMk (S₁ := ShortComplex.mk f (cokernel.π f) (cokernel.condition f))
       (S₂ := ShortComplex.mk f g hz) (Iso.refl _) (Iso.refl _) e (by simp) (by simpa using he.symm))
-    (ShortComplex.shortExact_mk_cokernel_π f)
+    (CategoryTheory.ShortComplex.shortExact_mk_cokernel_π f)
 
 /-! ### Restriction to a closed subscheme -/
 

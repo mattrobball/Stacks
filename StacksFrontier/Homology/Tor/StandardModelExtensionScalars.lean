@@ -18,7 +18,8 @@ between the derived categories `StacksDraft.ringDerivedCategory` at the standard
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -33,3 +34,4 @@ abbrev ringExtendScalars {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A
   (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} f).functor
 
 end StacksDraft
+end Stacks

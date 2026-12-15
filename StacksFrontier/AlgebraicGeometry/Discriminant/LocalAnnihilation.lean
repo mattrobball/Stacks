@@ -44,7 +44,7 @@ namespace LinearMap
 
 /-- A linear functional vanishing on the kernel of a surjective linear map factors through that
 map. -/
-theorem exists_factor_functional
+theorem _root_.Stacks.LinearMap.exists_factor_functional
     {R : Type u} {M : Type v} {N : Type w}
     [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
     (q : M →ₗ[R] N) (hq : Function.Surjective q) (f : M →ₗ[R] R)
@@ -64,7 +64,7 @@ namespace Submodule
 
 /-- If every element of a finitely generated submodule is annihilated by some power of a scalar,
 then a single power of that scalar annihilates the whole submodule. -/
-theorem exists_uniform_pow_annihilator
+theorem _root_.Stacks.Submodule.exists_uniform_pow_annihilator
     {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
     (N : Submodule R M) (hN : N.FG) (r : R)
     (h : ∀ m ∈ N, ∃ n : ℕ, r ^ n • m = 0) :

@@ -52,13 +52,15 @@ ones of the original.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- The object of the slice `(X_ét)/U` attached to an étale scheme `V` over `U`: compose its
@@ -121,3 +123,4 @@ public theorem smallEtaleEquivalenceOver_restriction :
   rfl
 
 end AlgebraicGeometry
+end Stacks

@@ -34,7 +34,8 @@ ring: by Nakayama no relation `∑ pᵢ fᵢ = 0` has a unit coefficient.
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace IsLocalRing
 
@@ -336,3 +337,4 @@ theorem exists_minimal_generators {P : Type*} [CommRing P] [IsLocalRing P] (J : 
   omega
 
 end IsLocalRing
+end Stacks

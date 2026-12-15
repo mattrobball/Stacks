@@ -86,13 +86,15 @@ topoi of a base change.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : DifferentialGradedAlgebra.{t, a} R} {K N N' : DifferentialGradedModule.{t, a, m} A}
@@ -109,8 +111,8 @@ theorem eqToHom_comp_d (X : CochainComplex (SheafOfModules.{m} R) ℤ) {i j : �
 /-- A differential read through a transport of its source and its target. -/
 theorem homSections_d_cast (X : CochainComplex (SheafOfModules.{m} R) ℤ) {p p' q q' : ℤ}
     (hp : p = p') (hq : q = q') (hpq : q = p + 1) (U : Cᵒᵖ) (z : (X.X p).val.obj U) :
-    homSections (X.d p' q') U (castHom X.X hp U z) =
-      castHom X.X hq U (homSections (X.d p q) U z) := by
+    Root.SheafOfModules.homSections (X.d p' q') U (castHom X.X hp U z) =
+      castHom X.X hq U (Root.SheafOfModules.homSections (X.d p q) U z) := by
   subst hpq hq hp
   rw [castHom_rfl, castHom_rfl]
 
@@ -120,12 +122,12 @@ This is `SheafOfModules.DifferentialGradedModule.leibniz_ofDifferentialGraded` a
 the computations of this file are written in. -/
 theorem leibnizMul (M : DifferentialGradedModule.{t, a, m} A) (n i : ℤ) (U : Cᵒᵖ)
     (x : (M.complex.X n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (M.complex.d (n + i) (n + i + 1)) U ((M.mul n i).app U x y) =
+    Root.SheafOfModules.homSections (M.complex.d (n + i) (n + i + 1)) U ((M.mul n i).app U x y) =
       castHom M.complex.X (add_right_comm n 1 i) U
-          ((M.mul (n + 1) i).app U (homSections (M.complex.d n (n + 1)) U x) y)
+          ((M.mul (n + 1) i).app U (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x) y)
         + ((Int.negOnePow n : ℤˣ) : ℤ) •
             castHom M.complex.X (add_assoc n i 1).symm U
-              ((M.mul n (i + 1)).app U x (homSections (A.complex.d i (i + 1)) U y)) := by
+              ((M.mul n (i + 1)).app U x (Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y)) := by
   simp only [castHom_apply, homSections_apply]
   exact M.leibniz n i U x y
 
@@ -300,15 +302,15 @@ noncomputable def shiftDownApp (n : ℤ) : K.complex.X n ⟶ N.complex.X (n - 1)
 
 /-- `shiftDownApp Φ n` acts on sections as the component `Φ.app n`. -/
 theorem shiftDownApp_homSections (n : ℤ) (U : Cᵒᵖ) (z : (K.complex.X n).val.obj U) :
-    homSections (shiftDownApp Φ n) U z = homSections (Φ.app n) U z := rfl
+    Root.SheafOfModules.homSections (shiftDownApp Φ n) U z = Root.SheafOfModules.homSections (Φ.app n) U z := rfl
 
 /-- A homomorphism into the shift down by one commutes with transport along an equality of
 degrees. -/
 theorem shiftDownApp_castHom {j j' : ℤ} (h : j = j') (U : Cᵒᵖ)
     (w : (K.complex.X j).val.obj U) :
-    homSections (shiftDownApp Φ j') U (castHom K.complex.X h U w) =
+    Root.SheafOfModules.homSections (shiftDownApp Φ j') U (castHom K.complex.X h U w) =
       castHom N.complex.X (show j - 1 = j' - 1 by omega) U
-        (homSections (shiftDownApp Φ j) U w) := by
+        (Root.SheafOfModules.homSections (shiftDownApp Φ j) U w) := by
   subst h
   rw [castHom_rfl, castHom_rfl]
 
@@ -325,11 +327,11 @@ noncomputable def deltaFamily (n : ℤ) : K.complex.X n ⟶ N.complex.X n :=
 
 /-- The commutator read on local sections. -/
 theorem deltaFamily_homSections (n : ℤ) (U : Cᵒᵖ) (z : (K.complex.X n).val.obj U) :
-    homSections (deltaFamily Φ n) U z =
-      homSections (N.complex.d (n - 1) n) U (homSections (shiftDownApp Φ n) U z) +
+    Root.SheafOfModules.homSections (deltaFamily Φ n) U z =
+      Root.SheafOfModules.homSections (N.complex.d (n - 1) n) U (Root.SheafOfModules.homSections (shiftDownApp Φ n) U z) +
         castHom N.complex.X (degSuccSubOne n) U
-          (homSections (shiftDownApp Φ (n + 1)) U
-            (homSections (K.complex.d n (n + 1)) U z)) := by
+          (Root.SheafOfModules.homSections (shiftDownApp Φ (n + 1)) U
+            (Root.SheafOfModules.homSections (K.complex.d n (n + 1)) U z)) := by
   rw [deltaFamily, homSections_add, homSections_comp, homSections_comp, ofShiftDownHom_eq,
     homSections_comp, homSections_eqToHom]
 
@@ -346,9 +348,9 @@ the form the two Leibniz computations below consume: the transport identifies th
 it. -/
 theorem shiftDownApp_mul (n i : ℤ) (U : Cᵒᵖ) (x : (K.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
-    homSections (shiftDownApp Φ (n + i)) U ((K.mul n i).app U x y) =
+    Root.SheafOfModules.homSections (shiftDownApp Φ (n + i)) U ((K.mul n i).app U x y) =
       castHom N.complex.X (show (n - 1) + i = (n + i) - 1 by omega) U
-        ((N.mul (n - 1) i).app U (homSections (shiftDownApp Φ n) U x) y) :=
+        ((N.mul (n - 1) i).app U (Root.SheafOfModules.homSections (shiftDownApp Φ n) U x) y) :=
   ((shiftDownApp_homSections Φ (n + i) U _).trans (Φ.map_smul n i U x y)).trans
     ((castHom_rfl N.complex.X U _).symm.trans
       (Cofree.castHom_eq_castHom (X := N.complex.X) rfl
@@ -361,21 +363,21 @@ term `Φ(x) · (d a)`, with the opposite signs `(-1)^{n-1}` and `(-1)^n`; the tw
 remaining terms are the two summands of the commutator acted on by `a`. -/
 theorem deltaFamily_mul (n i : ℤ) (U : Cᵒᵖ) (x : (K.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
-    homSections (deltaFamily Φ (n + i)) U ((K.mul n i).app U x y) =
-      (N.mul n i).app U (homSections (deltaFamily Φ n) U x) y := by
+    Root.SheafOfModules.homSections (deltaFamily Φ (n + i)) U ((K.mul n i).app U x y) =
+      (N.mul n i).app U (Root.SheafOfModules.homSections (deltaFamily Φ n) U x) y := by
   rw [deltaFamily_homSections, deltaFamily_homSections]
-  set u := homSections (shiftDownApp Φ n) U x
-  set dx := homSections (K.complex.d n (n + 1)) U x
-  set v := homSections (shiftDownApp Φ (n + 1)) U dx
-  set dy := homSections (A.complex.d i (i + 1)) U y
+  set u := Root.SheafOfModules.homSections (shiftDownApp Φ n) U x
+  set dx := Root.SheafOfModules.homSections (K.complex.d n (n + 1)) U x
+  set v := Root.SheafOfModules.homSections (shiftDownApp Φ (n + 1)) U dx
+  set dy := Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y
   -- the mixed term `Φ(x) · (d a)`, in the degree it lands in after every transport
   set z : (N.complex.X (n + i)).val.obj U :=
     castHom N.complex.X (show (n - 1) + (i + 1) = n + i by omega) U
       ((N.mul (n - 1) (i + 1)).app U u dy)
   -- the first summand of the commutator at `x · y`, by the Leibniz rule of `N`
-  have hL1 : homSections (N.complex.d ((n + i) - 1) (n + i)) U
-        (homSections (shiftDownApp Φ (n + i)) U ((K.mul n i).app U x y)) =
-      (N.mul n i).app U (homSections (N.complex.d (n - 1) n) U u) y
+  have hL1 : Root.SheafOfModules.homSections (N.complex.d ((n + i) - 1) (n + i)) U
+        (Root.SheafOfModules.homSections (shiftDownApp Φ (n + i)) U ((K.mul n i).app U x y)) =
+      (N.mul n i).app U (Root.SheafOfModules.homSections (N.complex.d (n - 1) n) U u) y
         + ((Int.negOnePow (n - 1) : ℤˣ) : ℤ) • z := by
     rw [shiftDownApp_mul Φ n i U x y,
       homSections_d_cast N.complex (show (n - 1) + i = (n + i) - 1 by omega)
@@ -390,8 +392,8 @@ theorem deltaFamily_mul (n i : ℤ) (U : Cᵒᵖ) (x : (K.complex.X n).val.obj U
     · exact Cofree.castHom_eq_castHom (X := N.complex.X) _ _ U HEq.rfl
   -- the second summand of the commutator at `x · y`, by the Leibniz rule of `K`
   have hL2 : castHom N.complex.X (degSuccSubOne (n + i)) U
-        (homSections (shiftDownApp Φ ((n + i) + 1)) U
-          (homSections (K.complex.d (n + i) ((n + i) + 1)) U ((K.mul n i).app U x y))) =
+        (Root.SheafOfModules.homSections (shiftDownApp Φ ((n + i) + 1)) U
+          (Root.SheafOfModules.homSections (K.complex.d (n + i) ((n + i) + 1)) U ((K.mul n i).app U x y))) =
       (N.mul n i).app U (castHom N.complex.X (degSuccSubOne n) U v) y
         + ((Int.negOnePow n : ℤˣ) : ℤ) • z := by
     rw [leibnizMul K n i U x y, map_add, AddMonoidHom.map_zsmul,
@@ -406,7 +408,7 @@ theorem deltaFamily_mul (n i : ℤ) (U : Cᵒᵖ) (x : (K.complex.X n).val.obj U
     · exact Cofree.castHom_eq_castHom (X := N.complex.X) _ _ U HEq.rfl
   rw [hL1, hL2, map_add, AddMonoidHom.add_apply]
   refine Eq.trans ?_ (add_negOnePow_zsmul_cancel n
-    ((N.mul n i).app U (homSections (N.complex.d (n - 1) n) U u) y +
+    ((N.mul n i).app U (Root.SheafOfModules.homSections (N.complex.d (n - 1) n) U u) y +
       (N.mul n i).app U (castHom N.complex.X (degSuccSubOne n) U v) y) z)
   abel
 
@@ -647,3 +649,4 @@ end ConePair
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

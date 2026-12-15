@@ -129,15 +129,17 @@ without transport.
 * [Stacks Project, Tag 0CIW](https://stacks.math.columbia.edu/tag/0CIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
@@ -178,15 +180,15 @@ theorem isStackInSetoids_twoFibreProduct_fullSubcategoryBased
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)) (V : BigFppfOver B S hS)
     (y : (schemeFibredCategory B S hS V).val ⥤ᵇ 𝒳.val.val) :
-    (twoFibreProduct B S hS 𝒳.val (fullSubcategoryAlgebraicStack 𝒳 P hP).val
+    (CategoryTheory.Functor.IsStackInSetoids (twoFibreProduct B S hS 𝒳.val (fullSubcategoryAlgebraicStack 𝒳 P hP).val
         (schemeFibredCategory B S hS V)
-        (fullSubcategoryBasedInclusion 𝒳 P) y).val.p.IsStackInSetoids
+        (fullSubcategoryBasedInclusion 𝒳 P) y).val.p)
       (BigFppfOver.topology B S hS) := by
   obtain ⟨-, ⟨h𝒳stk, -⟩, -, -⟩ := 𝒳.property
   obtain ⟨-, ⟨hPstk, -⟩, -, -⟩ := id hP
   have hfaithP : P.ι.Faithful := ObjectProperty.faithful_ι P
   have : (fullSubcategoryBasedInclusion 𝒳 P).toFunctor.Faithful := hfaithP
-  exact Functor.isStackInSetoids_twoFibreProduct (BigFppfOver.topology B S hS)
+  exact CategoryTheory.Functor.isStackInSetoids_twoFibreProduct (BigFppfOver.topology B S hS)
     hPstk (fullSubcategoryAlgebraicStack 𝒳 P hP).val.isFiberedInGroupoids
     (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS
       (schemeFibredCategory B S hS V)
@@ -213,7 +215,7 @@ applies. -/
 theorem isRepresentableByAlgebraicSpaces_fullSubcategoryBasedInclusion_of_flatPresentation
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
-    {𝒬 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒬 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (v : 𝒬 ⟶ (fullSubcategoryAlgebraicStack 𝒳 P hP).val)
     (h𝒬 : IsRepresentableByAlgebraicSpace B S hS 𝒬)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
@@ -316,7 +318,7 @@ reduced, locally Noetherian and has exactly one point by the specification of **
 it is DM by **Stacks 06MZ** at the monomorphism
 `AlgebraicGeometry.Stack.AlgebraicStacks.isMonomorphism_fullSubcategoryInclusion`. -/
 theorem isReducedLocallyNoetherianSingletonDM_of_isResidualGerbeAt
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val 𝒳.val.property) (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳)
@@ -345,7 +347,7 @@ Existence and local finite type are the implication (1) ⟹ (3) of **Stacks 06G3
 condition on `𝒵_x` is **Stacks 06MZ** at that monomorphism. -/
 theorem
   exists_isResidualGerbeAt_isMonomorphism_isReducedLocallyNoetherianSingletonDM_of_isFiniteTypePoint
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳)
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
     (hx : IsFiniteTypePoint.{u, w} B S hS 𝒳 x) :
@@ -375,7 +377,7 @@ a locally-of-finite-type monomorphism (**Stacks 05W6**,
 `AlgebraicGeometry.Space.isUnramified_of_isLocallyOfFiniteType_of_mono`); **Stacks 045B** composes
 them. Local finite type of the composite is part of unramifiedness and is not stated separately. -/
 theorem exists_relativelyUnramified_fieldSpectrum_point_of_isFiniteTypePoint
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳)
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
     (hx : IsFiniteTypePoint.{u, w} B S hS 𝒳 x) :
@@ -437,3 +439,4 @@ end FiniteTypePoint
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

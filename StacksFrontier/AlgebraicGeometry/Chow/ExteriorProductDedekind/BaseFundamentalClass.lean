@@ -194,7 +194,7 @@ component of the base, dominates one whose generic point has `δ = 1`. -/
 theorem BivariantChowClass.cap_integral_eq_zero_of_cap_baseFundamentalChowClass_of_dimensionFunction
     (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0) {T : Scheme.{u}} (g : T ⟶ C.S)
-    [LocallyOfFiniteType g] [IsIntegral T]
+    [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hδ : closure ({g.base (genericPoint T)} : Set C.S) ∈ irreducibleComponents C.S →
       C.dimensionFunction (g.base (genericPoint T)) = 1) (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
@@ -230,7 +230,7 @@ theorem BivariantChowClass.cap_integral_eq_zero_of_cap_baseFundamentalChowClass_
       rw [← hscl.closure_eq]
       exact specializes_iff_mem_closure.mp h1
     have hker : (Stacks.Divisors.zeroScheme C.S L σ).subschemeι.ker ≤ g.ker := by
-      rw [Scheme.IdealSheafData.ker_subschemeι, hσ, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+      rw [Scheme.IdealSheafData.ker_subschemeι, hσ, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
       refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
       change closure (Set.range g.base) ⊆ {g.base (genericPoint T)}
       exact closure_minimal hrange hscl
@@ -286,7 +286,7 @@ type over the base, in every degree. -/
 theorem BivariantChowClass.cap_integral_eq_zero_of_cap_baseFundamentalChowClass
     (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0) {T : Scheme.{u}} (g : T ⟶ C.S)
-    [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ) :
+    [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 :=
   c.cap_integral_eq_zero_of_cap_baseFundamentalChowClass_of_dimensionFunction hC hc g
     (fun hdom ↦ hC.dimensionFunction_eq_one hdim hdom) k

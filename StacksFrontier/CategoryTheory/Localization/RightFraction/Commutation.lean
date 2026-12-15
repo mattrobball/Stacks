@@ -39,6 +39,7 @@ hypotheses, so the finite-limit statement for a right calculus of fractions is p
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
@@ -358,3 +359,4 @@ theorem Q_preservesFiniteLimits
   preservesFiniteLimits_of_hasRightCalculusOfFractions W W.Q
 
 end CategoryTheory.MorphismProperty
+end Stacks

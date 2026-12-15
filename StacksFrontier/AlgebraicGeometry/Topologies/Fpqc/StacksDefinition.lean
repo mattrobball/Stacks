@@ -24,13 +24,15 @@ union of the images of finitely many affine opens of the sources.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ T)
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ T)
 
 /-- **The fpqc coverings of a scheme.** A family `{f i : X i ⟶ T}` lies in Mathlib's fpqc
 precoverage `Scheme.fpqcPrecoverage` if and only if it is an fpqc covering in the sense of the
@@ -42,11 +44,11 @@ after the definition that this follows from the covering condition, and the righ
 does not ask for it. -/
 @[stacks 022B "the fpqc coverings: Scheme.fpqcPrecoverage, with the definition's condition"]
 public lemma ofArrows_mem_fpqcPrecoverage_iff :
-    Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T ↔
-      ((∀ i, Flat (f i)) ∧
-        ∀ U : T.Opens, IsAffineOpen U →
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.Flat (f i)) ∧
+        ∀ U : T.Opens, AlgebraicGeometry.IsAffineOpen U →
           ∃ (n : ℕ) (a : Fin n → I) (V : ∀ j, (X (a j)).Opens),
-            (∀ j, IsAffineOpen (V j)) ∧
+            (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
               ⋃ j, f (a j) '' (V j : Set (X (a j))) = (U : Set T)) := by
   rw [fpqc_mem_iff_flat_and_compactOpenCovered]
   refine and_congr_right fun _ ↦ forall_congr' fun U ↦ forall_congr' fun _ ↦ ⟨fun h ↦ ?_, ?_⟩
@@ -56,3 +58,4 @@ public lemma ofArrows_mem_fpqcPrecoverage_iff :
     exact IsCompactOpenCovered.of_finite a V (fun j ↦ (hV j).isCompact) hU
 
 end AlgebraicGeometry
+end Stacks

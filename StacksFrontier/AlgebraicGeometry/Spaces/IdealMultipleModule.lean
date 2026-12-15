@@ -53,6 +53,7 @@ multiplication maps is proved after composing with the inclusion `J F ⟶ F`, a 
 where it is an identity between multiplications by global functions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -61,15 +62,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing
@@ -298,29 +300,29 @@ variable (J : Ideal A)
 
 /-- The coproduct `∐_{a ∈ J} F` is cartesian on affine charts when `F` is quasi-coherent. -/
 private theorem isCartesianOnAffineCharts_coproduct_of_isQuasicoherentOnSite
-    (hF : F.IsQuasicoherentOnSite) : IsCartesianOnAffineCharts (∐ fun _ : ↥J => F) :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : IsCartesianOnAffineCharts (∐ fun _ : ↥J => F) :=
   isCartesianOnAffineCharts_coproduct B S hS X hX _ (coproductIsCoproduct fun _ : ↥J => F)
     fun _ => isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX F hF
 
 /-- `J F` is quasi-coherent when `F` is: it is the image of a morphism between quasi-coherent
 modules. -/
-theorem isQuasicoherentOnSite_idealMultiple (hF : F.IsQuasicoherentOnSite) :
-    (idealMultiple φ F J).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_idealMultiple (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (idealMultiple φ F J)) := by
   exact isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_image_of_cartesian _
       (isCartesianOnAffineCharts_coproduct_of_isQuasicoherentOnSite F J hF)
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX F hF))
 
 /-- `F / J F` is quasi-coherent when `F` is. -/
-theorem isQuasicoherentOnSite_idealQuotient (hF : F.IsQuasicoherentOnSite) :
-    (idealQuotient φ F J).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_idealQuotient (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (idealQuotient φ F J)) := by
   have := hF
   have := isQuasicoherentOnSite_idealMultiple φ F J hF
   exact isQuasicoherentOnSite_cokernel_unconditional B S hS X hX (idealMultipleι φ F J)
 
 /-- `J F` is coherent when `F` is, on a locally Noetherian algebraic space. -/
 theorem isCoherent_idealMultiple
-    [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hF : IsCoherent B S hS X hX F) : IsCoherent B S hS X hX (idealMultiple φ F J) :=
   isCoherent_of_mono_of_isQuasicoherentOnSite B S hS X hX (idealMultipleι φ F J)
     (isQuasicoherentOnSite_idealMultiple φ F J hF.toIsQuasicoherentOnSite) hF
@@ -337,9 +339,9 @@ variable (J : Ideal A)
 quasi-coherent `F` and an affine étale chart `U` of `X`, the sections of `J F` over `U` are
 spanned over `𝒪(U)` by the images of the sections of `F` over `U` under the morphisms
 `F ⟶ J F` of multiplication by the elements of `J`. -/
-theorem span_idealMultipleFactor_sections (hF : F.IsQuasicoherentOnSite)
+theorem span_idealMultipleFactor_sections (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (U : SmallEtale B S hS X)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Submodule.span (chartRing B S hS X hX U)
       {t | ∃ (a : A) (ha : a ∈ J) (s : F.val.obj (op U)),
         t = (idealMultipleFactor φ F J ha).val.app (op U) s} = ⊤ := by
@@ -372,3 +374,4 @@ end Sections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

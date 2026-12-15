@@ -37,6 +37,7 @@ in a single universe `u`, following the `DifferentialGradedAlgebra` encoding of 
 * [Stacks Project, Tag 09JI](https://stacks.math.columbia.edu/tag/09JI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -78,3 +79,4 @@ theorem Cohomology.mk_eq_mk_iff (A : DifferentialGradedAlgebra R) (k : ℤ) (a b
 end DifferentialGradedAlgebra
 
 end
+end Stacks

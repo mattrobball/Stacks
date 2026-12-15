@@ -46,6 +46,7 @@ of [Stacks, Lemma 60.17.5, Tag 07L5].
 * [Stacks Project, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,8 +56,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u u' v v' w w₂ w₃ uI uI'
 
@@ -77,7 +78,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (Omega : Type v) [AddCommGroup Omeg
 public def valuesMap (f : M →ₗ[D] N) :
     CompletedTensor p D Omega M →ₗ[D] CompletedTensor p D Omega N :=
   adicCompletionMapLinear (TensorProduct.map f (LinearMap.id (R := D) (M := Omega)))
-    (pAdicIdeal (A := D) p)
+    (DividedPowers.pAdicIdeal (A := D) p)
 
 /-- The induced map on the image of an uncompleted pure tensor: `m ⊗ ω ↦ f m ⊗ ω`. -/
 @[simp] public theorem valuesMap_of_tmul (f : M →ₗ[D] N) (m : M) (omega : Omega) :
@@ -88,7 +89,7 @@ public def valuesMap (f : M →ₗ[D] N) :
 /-- The induced map is Mathlib's `AdicCompletion.map` of the same uncompleted map. -/
 public theorem valuesMap_eq (f : M →ₗ[D] N) (x : CompletedTensor p D Omega M) :
     valuesMap p D Omega M N f x =
-      AdicCompletion.map (pAdicIdeal (A := D) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
         (TensorProduct.map f (LinearMap.id (R := D) (M := Omega))) x :=
   (adicCompletionMap_eq_mapₛₗ _ _ x).symm
 
@@ -96,7 +97,7 @@ public theorem valuesMap_eq (f : M →ₗ[D] N) (x : CompletedTensor p D Omega M
 public theorem valuesMap_val (f : M →ₗ[D] N) (x : CompletedTensor p D Omega M) (n : ℕ) :
     (valuesMap p D Omega M N f x).val n =
       adicQuotientMap (TensorProduct.map f (LinearMap.id (R := D) (M := Omega)))
-        (le_of_eq (Ideal.map_id (pAdicIdeal (A := D) p))) n (x.val n) :=
+        (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D) p))) n (x.val n) :=
   rfl
 
 /-- **Functoriality of the induced map on the values of a connection**: the map induced by a
@@ -124,13 +125,13 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u') [CommRing D'] [Algeb
 of `1 ⊗ f : D' ⊗_D M → D' ⊗_D N`, a `D'`-linear map `M ⊗̂_D D' → N ⊗̂_D D'`. -/
 public def baseChangeModuleMap (f : M →ₗ[D] N) :
     baseChangeCarrier p D D' M →ₗ[D'] baseChangeCarrier p D D' N :=
-  adicCompletionMapLinear (f.baseChange D') (pAdicIdeal (A := D') p)
+  adicCompletionMapLinear (f.baseChange D') (DividedPowers.pAdicIdeal (A := D') p)
 
 /-- The base change of `f` on the image of an element of the uncompleted tensor product. -/
 public theorem baseChangeModuleMap_of (f : M →ₗ[D] N) (y : D' ⊗[D] M) :
     baseChangeModuleMap p D D' M N f
-        (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) y) =
-      AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] N) (f.baseChange D' y) :=
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) y) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] N) (f.baseChange D' y) :=
   adicCompletionMapLinear_of _ _ _
 
 /-- The base change of `f` is computed level by level. -/
@@ -138,7 +139,7 @@ public theorem baseChangeModuleMap_val (f : M →ₗ[D] N) (x : baseChangeCarrie
     (n : ℕ) :
     (baseChangeModuleMap p D D' M N f x).val n =
       adicQuotientMap (f.baseChange D')
-        (le_of_eq (Ideal.map_id (pAdicIdeal (A := D') p))) n (x.val n) :=
+        (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D') p))) n (x.val n) :=
   rfl
 
 /-- **The base change of `f` carries `1 ⊗ m` to `1 ⊗ f m`.** -/
@@ -202,12 +203,12 @@ public theorem baseChangeValues_valuesMap (f : M →ₗ[D] N) (z : CompletedTens
   exact (adicCompletionMapₛₗ_comp_apply
     (TensorProduct.map f (LinearMap.id (R := D) (M := Omega)))
     (baseChangeTensor p D D' N Omega Omega' psi) L
-    (le_of_eq (Ideal.map_id (pAdicIdeal (A := D) p))) (pAdicIdeal_map_le p D D')
+    (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D) p))) (pAdicIdeal_map_le p D D')
     (pAdicIdeal_map_le p D D') hmid z).symm.trans
     (adicCompletionMapₛₗ_comp_apply (baseChangeTensor p D D' M Omega Omega' psi)
       (TensorProduct.map (baseChangeModuleMap p D D' M N f)
         (LinearMap.id (R := D') (M := Omega'))) L
-      (pAdicIdeal_map_le p D D') (le_of_eq (Ideal.map_id (pAdicIdeal (A := D') p)))
+      (pAdicIdeal_map_le p D D') (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D') p)))
       (pAdicIdeal_map_le p D D') (fun _ ↦ rfl) z)
 
 variable (nablaM : CompletedConnection p D Omega d M) (nablaN : CompletedConnection p D Omega d N)
@@ -243,7 +244,7 @@ public theorem baseChange_baseChangeModuleMap (f : M →ₗ[D] N)
         (baseChange p D D' M Omega Omega' d' psi nablaM hadd' hleib' hpsi x) := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D') p) ^ n • ⊤ : Submodule D' (D' ⊗[D] M)) (x.val n)
+    ((DividedPowers.pAdicIdeal (A := D') p) ^ n • ⊤ : Submodule D' (D' ⊗[D] M)) (x.val n)
   have hbm : (baseChangeModuleMap p D D' M N f x).val n =
       Submodule.Quotient.mk (f.baseChange D' y) := by
     rw [baseChangeModuleMap_val, ← hy]
@@ -318,3 +319,4 @@ end Pair
 end Crystalline
 
 end
+end Stacks

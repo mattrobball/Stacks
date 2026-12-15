@@ -119,14 +119,16 @@ a space puts the space, the rings and the module sections in one universe, as re
 `AlgebraicGeometry.RingedSpace.{u, u}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.AlgebraicGeometry
 open StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 variable (W : AlgebraicGeometry.RingedSpace.{u, u})
 
@@ -319,3 +321,4 @@ instance commRing_stalk_structureSheafOfRings_restrict (hy : y ∈ U) :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

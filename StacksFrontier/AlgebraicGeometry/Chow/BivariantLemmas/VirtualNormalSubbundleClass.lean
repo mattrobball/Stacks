@@ -126,8 +126,8 @@ theorem VirtualNormalBundle.normalConeEmbedding_eq_comp_subbundleEmbedding
       (Category.assoc _ _ _)
   have hb : 𝒩.normalBundleEmbedding =
       𝒩'.normalBundleEmbedding ≫ subbundleEmbedding 𝒩'.bundle 𝒩.bundle inc :=
-    (congrArg (fun f => (Scheme.Modules.vectorBundleMap Z f).left) h).trans
-      (congrArg CommaMorphism.left (Scheme.Modules.vectorBundleMap_comp Z _ _))
+    (congrArg (fun f => (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z f).left) h).trans
+      (congrArg CommaMorphism.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z _ _))
   exact (congrArg (Stacks.Conormal.normalConeToNormalBundle i ≫ ·) hb).trans
     (Category.assoc _ _ _).symm
 
@@ -156,7 +156,7 @@ theorem properChowPushforward_pullback_eq_of_heq (C : ChowSituation.{u})
     {A Y Y₀ T : Scheme.{u}} {sA : A ⟶ C.S} {sY₀ : Y₀ ⟶ C.S} {f₁ f₂ : A ⟶ Y} (e : f₁ = f₂)
     (t : T ⟶ Y) {g₀ : Y₀ ⟶ Y} [LocallyOfFiniteType (pullback.fst g₀ t ≫ sY₀)]
     [LocallyOfFiniteType (pullback.fst f₁ t ≫ sA)] [LocallyOfFiniteType (pullback.fst f₂ t ≫ sA)]
-    (a : A ⟶ Y₀) (u₁ : pullback f₁ t ⟶ pullback g₀ t) (u₂ : pullback f₂ t ⟶ pullback g₀ t)
+    (a : A ⟶ Y₀) (u₁ : Limits.pullback f₁ t ⟶ Limits.pullback g₀ t) (u₂ : Limits.pullback f₂ t ⟶ Limits.pullback g₀ t)
     [IsProper u₁] [IsProper u₂] (h₁ : u₁ ≫ pullback.fst g₀ t = pullback.fst f₁ t ≫ a)
     (h₂ : u₂ ≫ pullback.fst g₀ t = pullback.fst f₂ t ≫ a)
     (h₁' : u₁ ≫ pullback.snd g₀ t = pullback.snd f₁ t)
@@ -314,10 +314,10 @@ theorem subbundleTestPushforward_bundleFlatPullback {T : Scheme.{u}} (g : T ⟶ 
     (subbundleEmbedding 𝒩'.bundle 𝒩.bundle inc) hj g
   have := 𝒩.flat_projection_of_rank (m' + e)
   have := 𝒩'.flat_projection_of_rank m'
-  by_cases hW : Nonempty ↥(pullback i g)
+  by_cases hW : Nonempty ↥(Limits.pullback i g)
   swap
-  · have : IsEmpty ↥(pullback i g) := not_nonempty_iff.mp hW
-    have : IsEmpty ↥(pullback (𝒩.projection ≫ i) g) :=
+  · have : IsEmpty ↥(Limits.pullback i g) := not_nonempty_iff.mp hW
+    have : IsEmpty ↥(Limits.pullback (𝒩.projection ≫ i) g) :=
       ⟨fun p => isEmptyElim ((bundleTestBaseChange i 𝒩.projection g).base p)⟩
     have := subsingleton_chowGroup_of_isEmpty C
       (pullback.fst (𝒩.projection ≫ i) g ≫ 𝒩.projection ≫ sZ) (k - (0 : ℤ))
@@ -327,16 +327,16 @@ theorem subbundleTestPushforward_bundleFlatPullback {T : Scheme.{u}} (g : T ⟶ 
   have := flat_bundleTestBaseChange i 𝒩.projection (𝒩.flat_projection_of_rank (m' + e)) g
   have hclN := isClosedImmersion_subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle
     (pullback.fst i g) Eb inc pr w hseq
-  have hcl : @IsClosedImmersion (pullback 𝒩'.projection (pullback.fst i g))
-      (pullback 𝒩.projection (pullback.fst i g))
+  have hcl : @IsClosedImmersion (Limits.pullback 𝒩'.projection (pullback.fst i g))
+      (Limits.pullback 𝒩.projection (pullback.fst i g))
       (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle (pullback.fst i g) inc) := hclN
-  have hpr : @IsProper (pullback 𝒩'.projection (pullback.fst i g))
-      (pullback 𝒩.projection (pullback.fst i g))
+  have hpr : @IsProper (Limits.pullback 𝒩'.projection (pullback.fst i g))
+      (Limits.pullback 𝒩.projection (pullback.fst i g))
       (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle (pullback.fst i g) inc) :=
     (inferInstance : IsProper (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle
       (pullback.fst i g) inc))
   have hcl₂ : IsClosedImmersion (@CategoryStruct.comp _ _
-      (pullback 𝒩'.projection (pullback.fst i g)) (pullback 𝒩.projection (pullback.fst i g)) _
+      (Limits.pullback 𝒩'.projection (pullback.fst i g)) (Limits.pullback 𝒩.projection (pullback.fst i g)) _
       (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle (pullback.fst i g) inc)
       (pullbackRightPullbackFstIso i g 𝒩.projection).hom) :=
     @AlgebraicGeometry.IsClosedImmersion.comp _ _ _ _ _ hcl inferInstance
@@ -351,8 +351,8 @@ theorem subbundleTestPushforward_bundleFlatPullback {T : Scheme.{u}} (g : T ⟶ 
   have hcompat : (pullbackRightPullbackFstIso i g 𝒩'.projection).hom ≫
       subbundleTestBaseChange (N' := 𝒩'.totalSpace) i 𝒩.projection
         (subbundleEmbedding 𝒩'.bundle 𝒩.bundle inc) hj g =
-      @CategoryStruct.comp _ _ (pullback 𝒩'.projection (pullback.fst i g))
-        (pullback 𝒩.projection (pullback.fst i g)) _
+      @CategoryStruct.comp _ _ (Limits.pullback 𝒩'.projection (pullback.fst i g))
+        (Limits.pullback 𝒩.projection (pullback.fst i g)) _
         (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle (pullback.fst i g) inc)
         (pullbackRightPullbackFstIso i g 𝒩.projection).hom := by
     refine pullback.hom_ext ?_ ?_
@@ -383,8 +383,8 @@ theorem subbundleTestPushforward_bundleFlatPullback {T : Scheme.{u}} (g : T ⟶ 
   have hP := hPgen 𝒩
   have hJT := subbundleTestBaseChange_comp_structureMorphism (N' := 𝒩'.totalSpace) i
     𝒩.projection sZ (𝒩.projection ≫ sZ) (𝒩'.projection ≫ sZ) rfl rfl _ hj g
-  have hJB : @CategoryStruct.comp _ _ (pullback 𝒩'.projection (pullback.fst i g))
-      (pullback 𝒩.projection (pullback.fst i g)) _
+  have hJB : @CategoryStruct.comp _ _ (Limits.pullback 𝒩'.projection (pullback.fst i g))
+      (Limits.pullback 𝒩.projection (pullback.fst i g)) _
       (subbundleEmbeddingPullbackMap 𝒩'.bundle 𝒩.bundle (pullback.fst i g) inc)
       (pullback.fst 𝒩.projection (pullback.fst i g) ≫ 𝒩.projection ≫ sZ) =
       pullback.fst 𝒩'.projection (pullback.fst i g) ≫ 𝒩'.projection ≫ sZ :=

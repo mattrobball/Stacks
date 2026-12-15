@@ -58,11 +58,12 @@ of the chosen big pro-étale site used for base change.
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -163,8 +164,8 @@ namespace AffineIndEtaleProetale
 of presheaves of sets whose target is a sheaf is bijective on sections, as soon as its source
 already takes the finite coproducts of the site to products. -/
 theorem bijective_app_of_isLocallyBijective (B : BigProetaleSite.{u}) (S : B.Scheme)
-    [IsAffine S.obj]
-    (V : AffineIndEtaleProetale B S) (hV : (topology B S).IsWeaklyContractible V)
+    [AlgebraicGeometry.IsAffine S.obj]
+    (V : AffineIndEtaleProetale B S) (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S) V))
     {P Q : (AffineIndEtaleProetale B S)ᵒᵖ ⥤ Type (max (u + 1) v)} (φ : P ⟶ Q)
     (hQ : Presheaf.IsSheaf (topology B S) Q)
     (hinj : Presheaf.IsLocallyInjective (topology B S) φ)
@@ -180,7 +181,7 @@ theorem bijective_app_of_isLocallyBijective (B : BigProetaleSite.{u}) (S : B.Sch
     have : Finite E.I₀ := hE.2
     have := hP E.X hE.1.2
     obtain ⟨s, hs⟩ := exists_section_sigmaDesc_of_isWeaklyContractible B S hV E hE
-    have heq : P.map (Sigma.desc E.f).op x = P.map (Sigma.desc E.f).op y := by
+    have heq : P.map (Limits.Sigma.desc E.f).op x = P.map (Limits.Sigma.desc E.f).op y := by
       apply (bijective_sigma_sections E.X P).injective
       funext j
       simpa only [← Functor.map_comp_apply, ← op_comp, Sigma.ι_comp_desc] using
@@ -200,24 +201,24 @@ theorem bijective_app_of_isLocallyBijective (B : BigProetaleSite.{u}) (S : B.Sch
     obtain ⟨t, ht⟩ := (bijective_sigma_sections E.X P).surjective y
     have ht' (j : E.I₀) : P.map (Sigma.ι E.X j).op t = y j := congrFun ht j
     have := sheaf_preservesProduct.{u, v} B S ⟨Q, hQ⟩ E.X hE.1.2
-    have heq : φ.app (op (∐ E.X)) t = Q.map (Sigma.desc E.f).op x := by
+    have heq : φ.app (op (∐ E.X)) t = Q.map (Limits.Sigma.desc E.f).op x := by
       apply (bijective_sigma_sections E.X Q).injective
       funext j
       change Q.map (Sigma.ι E.X j).op (φ.app (op (∐ E.X)) t) =
-        Q.map (Sigma.ι E.X j).op (Q.map (Sigma.desc E.f).op x)
+        Q.map (Sigma.ι E.X j).op (Q.map (Limits.Sigma.desc E.f).op x)
       rw [← φ.naturality_apply (Sigma.ι E.X j).op t, ht' j, hy j]
       simp only [← Functor.map_comp_apply, ← op_comp, Sigma.ι_comp_desc]
     refine ⟨P.map s.op t, ?_⟩
     rw [φ.naturality_apply s.op t, heq]
-    change Q.map s.op (Q.map (Sigma.desc E.f).op x) = x
+    change Q.map s.op (Q.map (Limits.Sigma.desc E.f).op x) = x
     simp only [← Functor.map_comp_apply, ← op_comp, hs, op_id, Functor.map_id_apply]
 
 
 /-- At a weakly contractible object of the affine ind-étale site, sheafification is bijective
 on sections for any presheaf that already takes the finite coproducts of the site to products.
 -/
-theorem bijective_toSheafify_app (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj]
-    (V : AffineIndEtaleProetale B S) (hV : (topology B S).IsWeaklyContractible V)
+theorem bijective_toSheafify_app (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj]
+    (V : AffineIndEtaleProetale B S) (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S) V))
     (P : (AffineIndEtaleProetale B S)ᵒᵖ ⥤ Type (max (u + 1) v))
     (hP : ∀ {I : Type (u + 1)} [Finite I] (A : I → AffineIndEtaleProetale B S),
       Cardinal.mk I ≤ B.coveringBound →
@@ -236,7 +237,7 @@ section
 universe w w'
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsAffine Z.obj] [IsAffine X.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- Base change on the affine ind-étale sites is compatible with base change on the small
 pro-étale sites: both compute the fibre product with `Z`. -/
@@ -271,7 +272,7 @@ def affineIndEtaleSheafPullbackIsoLiftOfCategory (A : Type w) [Category.{w'} A]
           A).obj (affineIndEtaleLift B i).op ⋙
         presheafToSheaf (AffineIndEtaleProetale.topology B Z) A := by
   let adj := Classical.choice (affineIndEtaleLift_adj_baseChange B i)
-  let e := (Functor.restrictionIsoLanOfAdjunction A adj).symm
+  let e := (CategoryTheory.Functor.restrictionIsoLanOfAdjunction A adj).symm
   exact Functor.isoWhiskerRight
     (Functor.isoWhiskerLeft
       (sheafToPresheaf (AffineIndEtaleProetale.topology B X) A) e)
@@ -449,7 +450,7 @@ def affineIndEtaleSheafificationEvaluationIsoOfIsIso (A : Type w) [Category.{w'}
 the description of inverse image is invisible: sections of the sheafified restriction at `V`
 are sections of the original sheaf at the lift of `V`, naturally in the sheaf. -/
 def affineIndEtaleSheafificationEvaluationIso (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     (sheafToPresheaf (AffineIndEtaleProetale.topology B X) (Type (max (u + 1) v)) ⋙
       (Functor.whiskeringLeft _ _ (Type (max (u + 1) v))).obj (affineIndEtaleLift B i).op ⋙
       presheafToSheaf (AffineIndEtaleProetale.topology B Z) (Type (max (u + 1) v)) ⋙
@@ -574,7 +575,7 @@ def proetaleInverseImage_sections_iso_affineIndEtaleLiftOfIsIso (A : Type w) [Ca
 evaluation at its lift, naturally in the sheaf. -/
 @[stacks 09BL "weakly_contractible_evaluation"]
 def proetaleInverseImage_sections_iso_affineIndEtaleLift (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     Functor.sheafPullbackConstruction.sheafPullback (smallProetaleBaseChange B Z X i)
         (Type (max (u + 1) v)) (SmallProetale.topology B X.obj X.property)
         (SmallProetale.topology B Z.obj Z.property) ⋙
@@ -613,3 +614,4 @@ end
 
 end AlgebraicGeometry.ProEtale
 end
+end Stacks

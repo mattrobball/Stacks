@@ -60,9 +60,10 @@ narrowing is already carried by `AlgebraicGeometry.RingedSite` in the neighbouri
 * [Stacks Project, Tag 03EO](https://stacks.math.columbia.edu/tag/03EO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 noncomputable section
 
@@ -75,7 +76,7 @@ variable (X : RingedSite.{u, v, max u v})
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
   SheafOfModules.monoidalClosed
 
 /-- **The two internal homs out of `F` agree.** Both `MonoidalClosed.ihom F` and Stacks 03EM's
@@ -100,3 +101,4 @@ end AlgebraicGeometry.RingedSite
 end
 
 end
+end Stacks

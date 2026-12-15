@@ -56,35 +56,37 @@ clients, exactly as in the source definition.
 * [Stacks Project, Tag 0DSG](https://stacks.math.columbia.edu/tag/0DSG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DSE.** A morphism of algebraic spaces over `S` is *at-worst-nodal of
 relative dimension one* when every commuting square of étale scheme charts induces a
 scheme morphism which is at-worst-nodal of relative dimension one. -/
 @[stacks 0DSE]
-abbrev IsAtWorstNodalOfRelativeDimensionOne (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev IsAtWorstNodalOfRelativeDimensionOne (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
     (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} :
-      MorphismProperty Scheme.{u}) f
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 0DSF.** Being at-worst-nodal of relative dimension one is preserved by base
 change of morphisms of algebraic spaces over `S`. -/
 @[stacks 0DSF]
 theorem isAtWorstNodalOfRelativeDimensionOne_isStableUnderBaseChange (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         IsAtWorstNodalOfRelativeDimensionOne B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
     (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} :
-      MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget
 
 /-- **Stacks 0DSG.** Eight criteria for a morphism of algebraic spaces over `S` to be
@@ -93,7 +95,7 @@ every scheme or to every affine scheme, on one surjective étale chart of the ta
 composite with one surjective étale chart of the source, in every or in one surjective
 commuting square of étale charts, or over a pair of Zariski coverings. -/
 @[stacks 0DSG]
-theorem isAtWorstNodalOfRelativeDimensionOne_tfae (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAtWorstNodalOfRelativeDimensionOne_tfae (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
@@ -101,7 +103,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_tfae (B : BigFppfSite.{u}) (S : Sch
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsAtWorstNodalOfRelativeDimensionOne B S hS (Limits.pullback.snd f g),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsAtWorstNodalOfRelativeDimensionOne B S hS (Limits.pullback.snd f g),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -126,10 +128,11 @@ theorem isAtWorstNodalOfRelativeDimensionOne_tfae (B : BigFppfSite.{u}) (S : Sch
     ] :=
   holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget B S hS
     (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} :
-      MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget
     hX hY f
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

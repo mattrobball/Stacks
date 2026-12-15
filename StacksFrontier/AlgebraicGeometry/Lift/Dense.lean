@@ -61,8 +61,8 @@ is isomorphic to the inclusion of its open range by
 `AlgebraicGeometry.IsSchemeTheoreticallyDominant` holds for isomorphisms and is closed under
 composition, so the transport is discharged by instance search. -/
 theorem isSchemeTheoreticallyDense_preimage {P Y : Scheme.{u}} (h : P ⟶ Y) [IsOpenImmersion h]
-    {D : Y.Opens} (hD : Scheme.Opens.IsSchemeTheoreticallyDense D) :
-    Scheme.Opens.IsSchemeTheoreticallyDense (h ⁻¹ᵁ D) := by
+    {D : Y.Opens} (hD : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense D) :
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (h ⁻¹ᵁ D) := by
   intro V'
   have hrange : Set.range (V'.ι ≫ h) = Set.range (V'.ι ≫ h).opensRange.ι := by simp
   set j := IsOpenImmersion.isoOfRangeEq (V'.ι ≫ h) (V'.ι ≫ h).opensRange.ι hrange with hj
@@ -82,8 +82,8 @@ theorem isSchemeTheoreticallyDense_preimage {P Y : Scheme.{u}} (h : P ⟶ Y) [Is
 /-- **Scheme-theoretic density is local on the ambient scheme.** The case of
 `isSchemeTheoreticallyDense_preimage` for the inclusion of an open subscheme. -/
 theorem isSchemeTheoreticallyDense_preimage_ι {X : Scheme.{u}} {U : X.Opens}
-    (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) (W : X.Opens) :
-    Scheme.Opens.IsSchemeTheoreticallyDense (W.ι ⁻¹ᵁ U) :=
+    (hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U) (W : X.Opens) :
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (W.ι ⁻¹ᵁ U) :=
   isSchemeTheoreticallyDense_preimage W.ι hU
 
 /-- **The uniqueness half of [Stacks, Tag 0806], from the density directly.** An object of
@@ -97,12 +97,12 @@ members of an open cover of the source, the density is supplied by
 `isSchemeTheoreticallyDense_preimage_ι`, whereas the Cartier property of the restricted divisor
 would have to be proved. -/
 theorem over_hom_unique_of_dense {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hmono : Mono (blowUpToBase I ∣_ supportCompl I))
-    (hsep : IsSeparated (blowUpToBase I))
+    (hmono : Mono (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I))
+    (hsep : IsSeparated (AlgebraicGeometry.blowUpToBase I))
     {Y : Over X}
-    (hdense : Scheme.Opens.IsSchemeTheoreticallyDense (Y.hom ⁻¹ᵁ supportCompl I))
-    (g₁ g₂ : Y ⟶ Over.mk (blowUpToBase I)) : g₁ = g₂ := by
-  have hsep' : IsSeparated (Over.mk (blowUpToBase I)).hom := hsep
+    (hdense : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (Y.hom ⁻¹ᵁ supportCompl I))
+    (g₁ g₂ : Y ⟶ Over.mk (AlgebraicGeometry.blowUpToBase I)) : g₁ = g₂ := by
+  have hsep' : IsSeparated (Over.mk (AlgebraicGeometry.blowUpToBase I)).hom := hsep
   exact AlgebraicGeometry.eq_of_isSchemeTheoreticallyDense g₁ g₂
     (Y.hom ⁻¹ᵁ supportCompl I) hdense
     (ι_comp_eq_of_mono I hmono g₁.left g₂.left (Over.w g₁) (Over.w g₂))

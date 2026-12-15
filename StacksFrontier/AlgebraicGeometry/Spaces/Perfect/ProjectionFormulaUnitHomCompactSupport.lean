@@ -34,6 +34,7 @@ restriction along `j` (`AlgebraicGeometry.Space.unitHomRestrictProjectionEdsEtal
 invertible on morphisms into objects supported on `T`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance]
   AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
@@ -44,18 +45,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback isGrothendieckAbelian_modules pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The projection formula on morphisms out of the structure sheaf, for an object with compact
 closed support.**  For `f : X ⟶ Y` quasi-separated with `Y` quasi-separated, `A ∈ D_QCoh(𝒪_X)`
@@ -63,7 +65,7 @@ supported on a compact closed `T ⊆ |X|`, there is a natural transformation
 `Hom(𝒪_Y, Rf_*A ⊗^L -) ⟶ Hom(𝒪_X, A ⊗^L Lf^*-)` of functors `D(𝒪_Y) ⥤ Ab` which is an
 isomorphism at every `M ∈ D_QCoh(𝒪_Y)`. -/
 theorem exists_unitHomProjectionFormula_of_cohomologySupportedOn
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hfqs : IsQuasiSeparated B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hTop Y.obj)
     (A : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hA : QcohDerived B S hS X A) (T : Set (points B S hS X.obj)) (hTcl : IsClosed T)
@@ -117,3 +119,4 @@ theorem exists_unitHomProjectionFormula_of_cohomologySupportedOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

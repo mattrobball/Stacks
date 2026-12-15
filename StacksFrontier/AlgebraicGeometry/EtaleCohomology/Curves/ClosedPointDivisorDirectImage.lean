@@ -42,39 +42,39 @@ variable {Y Y' : Scheme.{u}} (a : Y' ⟶ Y) (A : Type (max (u + 1) v)) [AddCommG
 /-- Pullback of locally constant functions along the projections `V ×_Y Y' ⟶ V`, as a morphism
 of presheaves on `Y_ét`. -/
 def locallyConstantMapsDirectImageMap :
-    smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} Y A ⟶
-      (smallEtaleBaseChange a).op ⋙ smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} Y' A :=
+    AlgebraicGeometry.smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} Y A ⟶
+      (smallEtaleBaseChange a).op ⋙ AlgebraicGeometry.smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} Y' A :=
   Functor.whiskerRight (NatTrans.op (smallEtaleBaseChangeProjection a))
-    (locallyConstantMapsAb.{u, max (u + 1) v} A)
+    (AlgebraicGeometry.locallyConstantMapsAb.{u, max (u + 1) v} A)
 
 /-- **The morphism `A_Y ⟶ a_* A_{Y'}` of constant sheaves**: on sections over an étale
 `Y`-scheme `V`, read as locally constant functions, it is pullback along `V ×_Y Y' ⟶ V`. -/
 def constantSheafDirectImageMap :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     (constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj (AddCommGrpCat.of A) ⟶
       (etaleAbelianDirectImage.{u, v} a).obj
         ((constantSheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
           (AddCommGrpCat.of A)) :=
-  ⟨(smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y A).hom ≫
+  ⟨(AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y A).hom ≫
     locallyConstantMapsDirectImageMap.{u, v} a A ≫
       Functor.whiskerLeft (smallEtaleBaseChange a).op
-        (smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).inv⟩
+        (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).inv⟩
 
 /-- **On sections, `A_Y ⟶ a_* A_{Y'}` is pullback of locally constant functions.** -/
 theorem constantSheafDirectImageMap_app (V : Y.Etale)
-    (s : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (s : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       ToType (((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
         (AddCommGrpCat.of A)).obj.obj (op V))) :
-    (smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} Y' A
+    (AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} Y' A
         ((smallEtaleBaseChange a).obj V)).hom
         ((constantSheafDirectImageMap.{u, v} a A).hom.app (op V) s) =
-      ((smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} Y A V).hom s).comap
+      ((AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} Y A V).hom s).comap
         (pullback.fst V.hom a).base.hom := by
-  change ((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).hom.app _)
-      (((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).inv.app _)
+  change ((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).hom.app _)
+      (((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y' A).inv.app _)
         ((locallyConstantMapsDirectImageMap.{u, v} a A).app _
-          (((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y A).hom.app _) s))) = _
+          (((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} Y A).hom.app _) s))) = _
   rw [← ConcreteCategory.comp_apply, Iso.inv_hom_id_app, ConcreteCategory.id_apply]
   rfl
 
@@ -105,7 +105,7 @@ theorem integerSkyscraperDirectImageMap_app (x' : X') (U : X.Etale)
       ((integerSkyscraperSectionsIsoLocallyConstantMaps.{u, v} X (p.base x') U).hom s).comap
         (smallEtaleBaseChangeSquareLeft (p.SpecMap_residueFieldMap_fromSpecResidueField x').symm U ≫
           pullback.fst _ _).base.hom := by
-  have hnat := (smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
+  have hnat := (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
     (Spec (X'.residueField x')) (ULift.{max (u + 1) v} ℤ)).hom.naturality
       ((smallEtaleBaseChangeSquare (p.SpecMap_residueFieldMap_fromSpecResidueField x').symm).hom.app
         U).op
@@ -114,7 +114,7 @@ theorem integerSkyscraperDirectImageMap_app (x' : X') (U : X.Etale)
       (ULift.{max (u + 1) v} ℤ)).hom.app (op ((smallEtaleBaseChange
         (X.fromSpecResidueField (p.base x'))).obj U)) s)
   refine h1.trans ?_
-  change LocallyConstant.comap _ ((smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v}
+  change LocallyConstant.comap _ ((AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v}
     (Spec (X'.residueField x')) (ULift.{max (u + 1) v} ℤ) _).hom
       ((constantSheafDirectImageMap.{u, v} (Spec.map (p.residueFieldMap x'))
         (ULift.{max (u + 1) v} ℤ)).hom.app _ s)) = _
@@ -130,7 +130,7 @@ def closedPointDivisorDirectImageMap (σ : closedPoints X → closedPoints X')
     (hσ : ∀ x, p.base (σ x).val = x.val) :
     closedPointDivisorSheaf.{u, v} X ⟶
       (etaleAbelianDirectImage.{u, v} p).obj (closedPointDivisorSheaf.{u, v} X') :=
-  Sigma.desc fun x => eqToHom (by rw [closedPointSkyscraper, hσ x]) ≫
+  Limits.Sigma.desc fun x => eqToHom (by rw [closedPointSkyscraper, hσ x]) ≫
     integerSkyscraperDirectImageMap.{u, v} p (σ x).val ≫
       (etaleAbelianDirectImage.{u, v} p).map (closedPointDivisorSheaf.ι.{u, v} X' (σ x))
 

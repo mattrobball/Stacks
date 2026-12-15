@@ -63,30 +63,30 @@ theorem isRelativeDualizingComplex_relativeDualizingComplex {X S : Scheme.{u}} (
     [LocallyOfFinitePresentation f] :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
       quasiSeparatedSpace_of_quasiSeparated (pullback.fst f f)
-    @Scheme.Hom.IsRelativeDualizingComplex X S f (HasDerivedCategory.standard _)
+    @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex X S f (HasDerivedCategory.standard _)
       (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base) (fun _ => HasDerivedCategory.standard _))
-      (Scheme.Hom.DiagonalOpen.ofIsSeparated f) (StandardModel.relativeDualizingComplex f).obj
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base) (fun _ => HasDerivedCategory.standard _))
+      (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f) (StandardModel.relativeDualizingComplex f).obj
       (relativeDualizingComplexDiagonalMap f) :=
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace (pullback f f : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  have : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+  have : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.fst f f)
-  (@Scheme.Hom.isRelativeDualizingComplex_iff X S f (HasDerivedCategory.standard _)
+  (@AlgebraicGeometry.Scheme.Hom.isRelativeDualizingComplex_iff X S f (HasDerivedCategory.standard _)
       (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base) (fun _ => HasDerivedCategory.standard _))
-      (Scheme.Hom.DiagonalOpen.ofIsSeparated f) (StandardModel.relativeDualizingComplex f).obj
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base) (fun _ => HasDerivedCategory.standard _))
+      (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f) (StandardModel.relativeDualizingComplex f).obj
       (relativeDualizingComplexDiagonalMap f)).2
     ⟨StandardModel.isPerfectRelativeTo_relativeDualizingComplex f,
-      (Scheme.Hom.DiagonalOpen.ofIsSeparated f).isIso_diagonalAction_diagonalGenerator _
+      (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).isIso_diagonalAction_diagonalGenerator _
         (diagonalExactSupportRelativeDualizingComplexIso f)⟩
 
 end Stacks.Duality

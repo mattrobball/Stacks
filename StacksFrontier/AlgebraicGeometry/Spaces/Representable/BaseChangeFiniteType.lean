@@ -29,6 +29,7 @@ the first of those two conjuncts and is recorded in
 * [Stacks Project, Tag 02WF](https://stacks.math.columbia.edu/tag/02WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
@@ -47,3 +48,4 @@ public instance finiteType_isStableUnderBaseChange :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,14 +82,14 @@ namespace AlgebraicGeometry
 
 /-- The pullback of a sheaf of modules of finite presentation along a morphism of schemes is of
 finite presentation.  This is Tag 01BQ for ringed spaces, read on schemes. -/
-theorem isFinitePresentation_pullback_obj {A B : Scheme.{u}} (v : A ⟶ B) (G : B.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isFinitePresentation_pullback_obj {A B : Scheme.{u}} (v : A ⟶ B) (G : B.Modules)
     [G.IsFinitePresentation] : ((Scheme.Modules.pullback v).obj G).IsFinitePresentation :=
   @Stacks.SheafOfModules.modulePullback_isFinitePresentation A.toRingedSpace B.toRingedSpace
     v.toLRSHom.toShHom G (show G.IsFinitePresentation from inferInstance)
 
 /-- A morphism is a monomorphism as soon as its image under a left adjoint is one and the unit of
 the adjunction is a monomorphism at its source. -/
-private theorem mono_of_mono_unit_of_mono_map {C E : Type*} [Category C] [Category E]
+private theorem _root_.Stacks.AlgebraicGeometry.mono_of_mono_unit_of_mono_map {C E : Type*} [Category C] [Category E]
     {L : C ⥤ E} {R : E ⥤ C} (adj : L ⊣ R) {M N : C} (φ : M ⟶ N)
     [Mono (adj.unit.app M)] [Mono (L.map φ)] : Mono φ := by
   let _ := adj.isRightAdjoint
@@ -99,31 +99,31 @@ private theorem mono_of_mono_unit_of_mono_map {C E : Type*} [Category C] [Catego
 /-- **An epimorphism of modules is an isomorphism exactly when its inverse image is**, provided
 the unit of the inverse-image/direct-image adjunction is a monomorphism at its source: the
 inverse image is then faithful enough to detect injectivity. -/
-private theorem isIso_iff_isIso_pullback_of_mono_unit {X Y : Scheme.{u}} (g : Y ⟶ X)
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_iff_isIso_pullback_of_mono_unit {X Y : Scheme.{u}} (g : Y ⟶ X)
     {F G : X.Modules} (φ : F ⟶ G) [Epi φ]
     [Mono ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F)] :
     IsIso φ ↔ IsIso ((Scheme.Modules.pullback g).map φ) := by
   refine ⟨fun _ ↦ Functor.map_isIso _ _, fun h ↦ ?_⟩
   have := h
   have : Mono φ :=
-    mono_of_mono_unit_of_mono_map (Scheme.Modules.pullbackPushforwardAdjunction g) φ
+    Stacks.AlgebraicGeometry.mono_of_mono_unit_of_mono_map (Scheme.Modules.pullbackPushforwardAdjunction g) φ
   exact isIso_of_mono_of_epi φ
 
 /-- **Stacks Project, Tag 05PD read as a criterion.**  A surjection out of a module flat over the
 base becomes an isomorphism exactly when it does after restriction along a flat morphism whose
 image contains the relative assassin. -/
-private theorem isIso_iff_isIso_pullback_of_relativeAssassin_subset_range
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_iff_isIso_pullback_of_relativeAssassin_subset_range
     {X' X S : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) [LocallyOfFiniteType f] [Flat g]
     {F G : X.Modules} [F.IsQuasicoherent] [F.IsFiniteType] (φ : F ⟶ G) [Epi φ]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F)
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F)
     (hAss : Stacks.Divisors.relativeAssassin f F ⊆ Set.range g.base) :
     IsIso φ ↔ IsIso ((Scheme.Modules.pullback g).map φ) := by
-  have := mono_pullbackPushforwardUnit_of_relativeAssassin_subset_range f g F hflat hAss
-  exact isIso_iff_isIso_pullback_of_mono_unit g φ
+  have := Stacks.AlgebraicGeometry.mono_pullbackPushforwardUnit_of_relativeAssassin_subset_range f g F hflat hAss
+  exact Stacks.AlgebraicGeometry.isIso_iff_isIso_pullback_of_mono_unit g φ
 
 /-- Projectivity of the global sections over an external base transports along an isomorphism of
 modules on the source. -/
-private theorem projective_sections_of_iso_overBase {Y T : Scheme.{u}} (q : Y ⟶ T)
+private theorem _root_.Stacks.AlgebraicGeometry.projective_sections_of_iso_overBase {Y T : Scheme.{u}} (q : Y ⟶ T)
     {M N : Y.Modules} (e : M ≅ N)
     (hM : letI : Module Γ(T, ⊤) Γ(M, ⊤) := Module.compHom Γ(M, ⊤) q.appTop.hom
       Module.Projective Γ(T, ⊤) Γ(M, ⊤)) :
@@ -144,8 +144,8 @@ private theorem projective_sections_of_iso_overBase {Y T : Scheme.{u}} (q : Y �
 
 end AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.isQuasicoherent_pullback_obj
-  AlgebraicGeometry.isFinitePresentation_pullback_obj
+attribute [local instance] Stacks.AlgebraicGeometry.isQuasicoherent_pullback_obj
+  Stacks.AlgebraicGeometry.isFinitePresentation_pullback_obj
 
 namespace Stacks.Flatness.ModuleMapBaseChangeSituation
 
@@ -153,7 +153,7 @@ namespace Stacks.Flatness.ModuleMapBaseChangeSituation
 private noncomputable abbrev baseChangeSituation (D : ModuleMapBaseChangeSituation.{u})
     (T : Over D.S) : ModuleMapBaseChangeSituation.{u} where
   S := T.left
-  X := pullback D.f T.hom
+  X := Limits.pullback D.f T.hom
   f := pullback.snd D.f T.hom
   F := (Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.F
   G := (Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.G
@@ -173,8 +173,8 @@ private noncomputable abbrev sourceChangeSituation (D : ModuleMapBaseChangeSitua
 
 /-- The source module of a base-changed situation is flat over the new base. -/
 private theorem isFlatOver_baseChangeSituation (D : ModuleMapBaseChangeSituation.{u})
-    (T : Over D.S) (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F) :
-    IsFlatOver (baseChangeSituation D T).f.toLRSHom.toShHom (baseChangeSituation D T).F :=
+    (T : Over D.S) (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F) :
+    AlgebraicGeometry.IsFlatOver (baseChangeSituation D T).f.toLRSHom.toShHom (baseChangeSituation D T).F :=
   @AlgebraicGeometry.modulePullback_isFlatOver _ _ _ _ _ _ _ _
     (IsPullback.of_hasPullback D.f T.hom) D.F D.isQuasicoherentF hflat
 
@@ -378,18 +378,18 @@ private noncomputable def localRepresentativeDescentData [∀ i, Mono (W i).hom]
   cocycle i j k := by
     change prod.map (localRepresentativeTransition D (q i) (q j) (W i) (W j)
       ((h i (W i)).mpr ⟨𝟙 _⟩) (h j)) (𝟙 _) ≫
-      prodMapLastTwo (localRepresentativeTransition D (q j) (q k) (W j) (W k)
+      CategoryTheory.Limits.prodMapLastTwo (localRepresentativeTransition D (q j) (q k) (W j) (W k)
         ((h j (W j)).mpr ⟨𝟙 _⟩) (h k)) =
-      prodMapFirstThird (localRepresentativeTransition D (q i) (q k) (W i) (W k)
+      CategoryTheory.Limits.prodMapFirstThird (localRepresentativeTransition D (q i) (q k) (W i) (W k)
         ((h i (W i)).mpr ⟨𝟙 _⟩) (h k))
     have := mono_structureMap (q k) (W k)
     refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_
-    · simp [prodMapLastTwo, prodMapFirstThird, localRepresentativeTransition_fst,
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, localRepresentativeTransition_fst,
         localRepresentativeTransition_snd]
-    · simp [prodMapLastTwo, prodMapFirstThird, localRepresentativeTransition_fst,
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, localRepresentativeTransition_fst,
         localRepresentativeTransition_snd]
     · refine (cancel_mono (AlgebraicGeometry.structureMap (q k) (W k))).mp ?_
-      simp [prodMapLastTwo, prodMapFirstThird, localRepresentativeTransition_fst,
+      simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, localRepresentativeTransition_fst,
         localRepresentativeTransition_snd]
 
 /-- **Local representatives by closed immersions glue.**  Their descent datum is effective by Tag
@@ -497,7 +497,7 @@ open of the base whose fibrewise associated points lie in the chart.**  This is 
 private theorem isIso_sourceChange_iff_of_relativeAssassin_over_range
     (D : ModuleMapBaseChangeSituation.{u}) [LocallyOfFiniteType D.f] [D.F.IsFinitePresentation]
     [Epi D.hom] {X' : Scheme.{u}} (g : X' ⟶ D.X) [Flat g]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F) (T : Over D.S)
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F) (T : Over D.S)
     (hAss : ∀ x ∈ Stacks.Divisors.relativeAssassin D.f D.F,
       D.f.base x ∈ Set.range T.hom.base → x ∈ Set.range g.base) :
     D.IsIsomorphismAfterBaseChange T ↔
@@ -510,7 +510,7 @@ private theorem isIso_sourceChange_iff_of_relativeAssassin_over_range
     intro x hx
     have hx' := ((AlgebraicGeometry.mem_relativeAssassin_pullback_iff D.f T.hom D.F x).mp hx).1
     have hbase : D.f.base (pullback.fst D.f T.hom x) ∈ Set.range T.hom.base :=
-      ⟨pullback.snd D.f T.hom x, (congrArg (fun z : pullback D.f T.hom ⟶ D.S => z.base x)
+      ⟨pullback.snd D.f T.hom x, (congrArg (fun z : Limits.pullback D.f T.hom ⟶ D.S => z.base x)
         (pullback.condition (f := D.f) (g := T.hom))).symm⟩
     obtain ⟨y, hy⟩ := hAss _ hx' hbase
     obtain ⟨z, _, hz⟩ := Scheme.exists_preimage_of_isPullback hk y x hy
@@ -537,7 +537,7 @@ points lie in the chart. -/
 private theorem exists_representation_on_open_of_sourceChange
     (D : ModuleMapBaseChangeSituation.{u}) [LocallyOfFiniteType D.f] [D.F.IsFinitePresentation]
     [Epi D.hom] {X' : Scheme.{u}} (g : X' ⟶ D.X) [Flat g]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F) (V : D.S.Opens)
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F) (V : D.S.Opens)
     (hAss : ∀ x ∈ Stacks.Divisors.relativeAssassin D.f D.F,
       D.f.base x ∈ V → x ∈ Set.range g.base)
     (W : Over D.S) [IsClosedImmersion W.hom]
@@ -569,7 +569,7 @@ closed subscheme (Tag 05PE). -/
 private theorem exists_etaleLocalRepresentation (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [Epi D.hom]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
     (hpure : AlgebraicGeometry.IsPureRelative D.f D.F) (s : D.S) :
     ∃ N : AlgebraicGeometry.EtaleNeighborhood D.S s,
       ∃ W : Over N.scheme, IsClosedImmersion W.hom ∧
@@ -642,7 +642,7 @@ theorem exists_closedImmersion_representableBy_isomorphismFunctor
     (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [Epi D.hom]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
     (hpure : AlgebraicGeometry.IsPureRelative D.f D.F) :
     ∃ W : Over D.S, IsClosedImmersion W.hom ∧
       Nonempty (D.isomorphismFunctor.RepresentableBy W) :=

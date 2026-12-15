@@ -33,6 +33,7 @@ describes the left action exists, together with the data `σ` of
   `G × G` to the generic point of `G × X` when `π` is dominant.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
@@ -41,9 +42,10 @@ open scoped CategoryTheory.MonObj
 universe u
 
 namespace AlgebraicGeometry.GenericQuotientFlat
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of an irreducible scheme lies in every nonempty open. -/
-lemma genericPoint_mem_of_nonempty {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
+lemma genericPoint_mem_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (U : X.Opens)
     (hU : (U : Set X).Nonempty) : genericPoint X ∈ U :=
   ((genericPoint_spec X).mem_open_set_iff U.is_open').mpr (by simpa using hU)
 
@@ -69,13 +71,13 @@ lemma preimageHom_comp {A R S : Type*} [CommRing A] [CommRing R] [CommRing S]
 
 section Model
 
-variable {k : Type u} [Field k] (G : Over (Spec (.of k))) [GrpObj G]
+variable {k : Type u} [Field k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G]
 
 variable (V : G.left.Opens)
 
 /-- The generic point of `G × G` lies in the preimage of a nonempty `V` under any `f : G × G ⟶ G`
 which restricts to the identity along `a ↦ (1, a)`. -/
-private lemma genericPoint_mem_preimage_of_lift_comp [IsAlgClosed k] [IsIntegral G.left]
+private lemma genericPoint_mem_preimage_of_lift_comp [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left]
     (f : G ⊗ G ⟶ G) (hf : lift (toUnit G ≫ η[G]) (𝟙 G) ≫ f = 𝟙 G)
     (hV : (V : Set G.left).Nonempty) : genericPoint (G ⊗ G).left ∈ f.left ⁻¹ᵁ V := by
   obtain ⟨v, hv⟩ := hV
@@ -85,42 +87,42 @@ private lemma genericPoint_mem_preimage_of_lift_comp [IsAlgClosed k] [IsIntegral
   exact hv
 
 /-- The generic point of `G × G` lies in `G × V` when `V` is nonempty. -/
-lemma genericPoint_mem_EV [IsAlgClosed k] [IsIntegral G.left] (hV : (V : Set G.left).Nonempty) :
+lemma genericPoint_mem_EV [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] (hV : (V : Set G.left).Nonempty) :
     genericPoint (G ⊗ G).left ∈ EV G V :=
   genericPoint_mem_preimage_of_lift_comp G V _ (lift_snd _ _) hV
 
 /-- The generic point of `G × G` lies in `μ⁻¹ V` when `V` is nonempty. -/
-lemma genericPoint_mem_mu [IsAlgClosed k] [IsIntegral G.left] (hV : (V : Set G.left).Nonempty) :
+lemma genericPoint_mem_mu [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] (hV : (V : Set G.left).Nonempty) :
     genericPoint (G ⊗ G).left ∈ μ[G].left ⁻¹ᵁ V :=
   genericPoint_mem_preimage_of_lift_comp G V μ[G] (MonObj.lift_comp_one_left _ _) hV
 
-variable (X : Over (Spec (.of k)))
+variable (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- A morphism to an irreducible scheme whose range contains the generic point is dominant. -/
-lemma isDominant_of_apply_eq_genericPoint {Y Z : Scheme.{u}} [IrreducibleSpace Z] (f : Y ⟶ Z)
-    (y : Y) (hy : f y = genericPoint Z) : IsDominant f := by
+lemma isDominant_of_apply_eq_genericPoint {Y Z : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace Z] (f : Y ⟶ Z)
+    (y : Y) (hy : f y = genericPoint Z) : AlgebraicGeometry.IsDominant f := by
   refine ⟨dense_iff_closure_eq.mpr (Set.eq_univ_of_univ_subset ?_)⟩
   rw [← (genericPoint_spec Z).def]
   exact closure_mono (Set.singleton_subset_iff.mpr ⟨y, hy⟩)
 
 omit [GrpObj G] in
 /-- `id × π : G × V ⟶ G × X` is dominant when `π` is. -/
-lemma isDominant_onePi [IsAlgClosed k] [IsIntegral G.left] [IsIntegral X.left]
-    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [IsDominant π] [Nonempty V] :
-    IsDominant (onePi G X V π hπ) := by
-  have : IsIntegral (pullback G.hom X.hom : Scheme.{u}) :=
+lemma isDominant_onePi [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] [AlgebraicGeometry.IsIntegral X.left]
+    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [AlgebraicGeometry.IsDominant π] [Nonempty V] :
+    AlgebraicGeometry.IsDominant (onePi G X V π hπ) := by
+  have : AlgebraicGeometry.IsIntegral (pullback G.hom X.hom : AlgebraicGeometry.Scheme.{u}) :=
     isIntegral_pullback_of_isAlgClosed G.hom X.hom
-  have : IsIntegral (pullback G.hom (π ≫ X.hom) : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsIntegral (pullback G.hom (π ≫ X.hom) : AlgebraicGeometry.Scheme.{u}) :=
     isIntegral_pullback_of_isAlgClosed _ _
   have hπgen : π (genericPoint V) = genericPoint X.left := map_genericPoint_of_isDominant π
   have hmem : genericPoint (G ⊗ X).left ∈ Set.range (prodMap G X V π) := by
     rw [range_prodMap]
-    have : Surjective (pullback.snd G.hom X.hom) := inferInstance
+    have : AlgebraicGeometry.Surjective (pullback.snd G.hom X.hom) := inferInstance
     refine ⟨genericPoint V, ?_⟩
     rw [hπgen]
     exact (map_genericPoint_of_isDominant (pullback.snd G.hom X.hom)).symm
   obtain ⟨y, hy⟩ := hmem
-  have : IsDominant (prodMap G X V π) := isDominant_of_apply_eq_genericPoint _ y hy
+  have : AlgebraicGeometry.IsDominant (prodMap G X V π) := isDominant_of_apply_eq_genericPoint _ y hy
   have h : onePi G X V π hπ = (prodIso G X V π hπ).inv ≫ prodMap G X V π := by
     rw [← prodIso_onePi, Iso.inv_hom_id_assoc]
   rw [h]
@@ -128,19 +130,19 @@ lemma isDominant_onePi [IsAlgClosed k] [IsIntegral G.left] [IsIntegral X.left]
 
 omit [GrpObj G] in
 /-- `id × π` sends the generic point of `G × G` to the generic point of `G × X`. -/
-lemma onePi_genericPoint [IsAlgClosed k] [IsIntegral G.left] [IsIntegral X.left]
-    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [IsDominant π]
+lemma onePi_genericPoint [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] [AlgebraicGeometry.IsIntegral X.left]
+    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [AlgebraicGeometry.IsDominant π]
     (hθE : genericPoint (G ⊗ G).left ∈ EV G V) :
     onePi G X V π hπ ⟨_, hθE⟩ = genericPoint (G ⊗ X).left := by
   have : Nonempty V := ⟨⟨(snd G G).left (genericPoint (G ⊗ G).left), hθE⟩⟩
-  have : IsIntegral (pullback G.hom X.hom : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsIntegral (pullback G.hom X.hom : AlgebraicGeometry.Scheme.{u}) :=
     isIntegral_pullback_of_isAlgClosed G.hom X.hom
-  have : IsIntegral (G ⊗ X).left := isIntegral_pullback_of_isAlgClosed G.hom X.hom
-  have : IsIntegral (G ⊗ G).left := isIntegral_pullback_of_isAlgClosed G.hom G.hom
+  have : AlgebraicGeometry.IsIntegral (G ⊗ X).left := isIntegral_pullback_of_isAlgClosed G.hom X.hom
+  have : AlgebraicGeometry.IsIntegral (G ⊗ G).left := isIntegral_pullback_of_isAlgClosed G.hom G.hom
   have : Nonempty (EV G V) := ⟨⟨_, hθE⟩⟩
   have := isDominant_onePi G V X π hπ
   have hgen : (⟨_, hθE⟩ : (EV G V).toScheme) = genericPoint (EV G V).toScheme :=
-    Subtype.ext (genericPoint_eq_of_isOpenImmersion (EV G V).ι).symm
+    Subtype.ext (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion (EV G V).ι).symm
   rw [hgen]
   exact map_genericPoint_of_isDominant _
 
@@ -149,7 +151,7 @@ noncomputable abbrev EVμ : (G ⊗ G).left.Opens := EV G V ⊓ μ[G].left ⁻¹�
 
 /-- `(a, v) ↦ a v : G × V ∩ μ⁻¹ V ⟶ V`. -/
 noncomputable abbrev muV : (EVμ G V).toScheme ⟶ V.toScheme :=
-  IsOpenImmersion.lift V.ι ((EVμ G V).ι ≫ μ[G].left) (range_ι_comp_subset _ inf_le_right)
+  AlgebraicGeometry.IsOpenImmersion.lift V.ι ((EVμ G V).ι ≫ μ[G].left) (range_ι_comp_subset _ inf_le_right)
 
 /-- If `id × π` sends a point `p` of `G × V ∩ μ⁻¹ V` to `z`, then so does the composite of the
 inclusion `G × V ∩ μ⁻¹ V ⊆ G × V` with `id × π`. -/
@@ -158,8 +160,8 @@ lemma homOfLE_onePi_apply (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.�
     (hθgen : onePi G X V π hπ ⟨p.val, p.property.1⟩ = z) :
     ((G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V) ≫ onePi G X V π hπ) p = z := by
   have : (G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V) p = ⟨p.val, p.property.1⟩ :=
-    Subtype.ext (Scheme.homOfLE_apply _ p)
-  rw [Scheme.Hom.comp_apply, this]
+    Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply _ p)
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, this]
   exact hθgen
 
 /-- `id × π`, restricted to `G × V ∩ μ⁻¹ V`, on local rings at a point `p` over a point `z`. -/
@@ -167,8 +169,8 @@ noncomputable abbrev onePiStalk (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom
     (p : (EVμ G V).toScheme) (z : (G ⊗ X).left)
     (hθgen : onePi G X V π hπ ⟨p.val, p.property.1⟩ = z) :
     (G ⊗ X).left.presheaf.stalk z ⟶ (EVμ G V).toScheme.presheaf.stalk p :=
-  ((G ⊗ G).left.homOfLE inf_le_left ≫ onePi G X V π hπ).stalkMapOfEq p z
-    (homOfLE_onePi_apply G V X π hπ p z hθgen)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq ((G ⊗ G).left.homOfLE inf_le_left ≫ onePi G X V π hπ) p z
+    (homOfLE_onePi_apply G V X π hπ p z hθgen))
 
 /-- `π ∘ μ` on local rings at `p`, evaluated on global sections of `X`. -/
 noncomputable abbrev muPiGerm (π : V.toScheme ⟶ X.left) (p : (EVμ G V).toScheme) :
@@ -184,24 +186,24 @@ lemma onePi_comp_hom (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫
 /-- `π ∘ μ : G × V ∩ μ⁻¹ V ⟶ X` is a morphism over `k`. -/
 lemma muV_comp_hom (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) :
     muV G V ≫ π ≫ X.hom = (EVμ G V).ι ≫ (G ⊗ G).hom := by
-  rw [hπ, IsOpenImmersion.lift_fac_assoc, Category.assoc, Over.w μ[G]]
+  rw [hπ, AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc, Category.assoc, Over.w μ[G]]
 
 /-- **The rational action on an affine model.**  If every `a ∈ Γ(X)` pulls back along `π ∘ μ` to
 a germ at `p` which comes from the function field of `G × X` along `id × π`, then the data `φ, σ`
 of `AlgebraicGeometry.GenericQuotientFlat.exists_open_flatAt_of_functionFieldAction` exist. -/
-theorem exists_functionFieldAction_of_mem_range [IsIntegral (G ⊗ X).left] [IsAffine X.left]
+theorem exists_functionFieldAction_of_mem_range [AlgebraicGeometry.IsIntegral (G ⊗ X).left] [AlgebraicGeometry.IsAffine X.left]
     (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom)
     (p : (EVμ G V).toScheme)
     (hθgen : onePi G X V π hπ ⟨p.val, p.property.1⟩ = genericPoint (G ⊗ X).left)
     (hrange : ∀ a : Γ(X.left, ⊤), (muPiGerm G V X π p).hom a ∈
       (onePiStalk G V X π hπ p _ hθgen).hom.range) :
-    ∃ (φ : Spec (G ⊗ X).left.functionField ⟶ X.left)
+    ∃ (φ : AlgebraicGeometry.Spec (G ⊗ X).left.functionField ⟶ X.left)
       (_ : φ ≫ X.hom = (G ⊗ X).left.fromSpecStalk _ ≫ (G ⊗ X).hom)
-      (σ : Spec ((G ⊗ G).left.presheaf.stalk p.val) ⟶ Spec (G ⊗ X).left.functionField)
+      (σ : AlgebraicGeometry.Spec ((G ⊗ G).left.presheaf.stalk p.val) ⟶ AlgebraicGeometry.Spec (G ⊗ X).left.functionField)
       (_ : (EV G V).fromSpecStalkOfMem p.val p.property.1 ≫ onePi G X V π hπ =
         σ ≫ (G ⊗ X).left.fromSpecStalk _),
       σ ≫ φ = (EV G V ⊓ μ[G].left ⁻¹ᵁ V).fromSpecStalkOfMem p.val p.property ≫
-        IsOpenImmersion.lift V.ι ((EV G V ⊓ μ[G].left ⁻¹ᵁ V).ι ≫ μ[G].left)
+        AlgebraicGeometry.IsOpenImmersion.lift V.ι ((EV G V ⊓ μ[G].left ⁻¹ᵁ V).ι ≫ μ[G].left)
           (range_ι_comp_subset _ inf_le_right) ≫ π := by
   let ιW := onePiStalk G V X π hπ p _ hθgen
   have hinj : Function.Injective ιW.hom := ιW.hom.injective
@@ -212,63 +214,63 @@ theorem exists_functionFieldAction_of_mem_range [IsIntegral (G ⊗ X).left] [IsA
     exact preimageHom_comp ιW.hom hinj _ hrange
   have hiso : IsIso ((EVμ G V).ι.stalkMap p) := inferInstance
   have : Mono ιW := ConcreteCategory.mono_of_injective _ hinj
-  let σ : Spec ((G ⊗ G).left.presheaf.stalk p.val) ⟶ Spec (G ⊗ X).left.functionField :=
-    Spec.map (ιW ≫ @inv _ _ _ _ ((EVμ G V).ι.stalkMap p) hiso)
+  let σ : AlgebraicGeometry.Spec ((G ⊗ G).left.presheaf.stalk p.val) ⟶ AlgebraicGeometry.Spec (G ⊗ X).left.functionField :=
+    AlgebraicGeometry.Spec.map (ιW ≫ @inv _ _ _ _ ((EVμ G V).ι.stalkMap p) hiso)
   have hfsm : (EVμ G V).fromSpecStalkOfMem p.val p.property =
-      Spec.map (inv ((EVμ G V).ι.stalkMap p)) ≫ (EVμ G V).toScheme.fromSpecStalk p := rfl
-  refine ⟨Spec.map ψ ≫ X.left.isoSpec.inv, ?_, σ, ?_, ?_⟩
+      AlgebraicGeometry.Spec.map (inv ((EVμ G V).ι.stalkMap p)) ≫ (EVμ G V).toScheme.fromSpecStalk p := rfl
+  refine ⟨AlgebraicGeometry.Spec.map ψ ≫ X.left.isoSpec.inv, ?_, σ, ?_, ?_⟩
   · -- compatibility with the structure morphisms
-    rw [← cancel_mono (Spec (.of k)).isoSpec.hom]
-    simp only [Category.assoc, Scheme.isoSpec_hom, Scheme.toSpecΓ_naturality]
-    rw [← Scheme.isoSpec_hom, Iso.inv_hom_id_assoc, Scheme.fromSpecStalk_toSpecΓ_assoc,
-      ← Spec.map_comp, ← Spec.map_comp]
+    rw [← cancel_mono (AlgebraicGeometry.Spec (.of k)).isoSpec.hom]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom, Iso.inv_hom_id_assoc, AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ_assoc,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     have e1 : (muV G V ≫ π) ≫ X.hom =
         ((G ⊗ G).left.homOfLE inf_le_left ≫ onePi G X V π hπ) ≫ (G ⊗ X).hom := by
       rw [Category.assoc, muV_comp_hom G V X π hπ, Category.assoc, onePi_comp_hom G V X π hπ,
-        ← Category.assoc, Scheme.homOfLE_ι]
+        ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     rw [← cancel_mono ιW, Category.assoc, hψ, Category.assoc, Scheme.Hom.germ_stalkMapOfEq,
-      ← Scheme.Hom.comp_appTop_assoc, ← Scheme.Hom.comp_appTop_assoc, e1]
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, e1]
   · rw [← fromSpecStalkOfMem_homOfLE (inf_le_left : EVμ G V ≤ EV G V) p.val p.property]
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (· ≫ _) hfsm).trans ?_
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (Spec.map _ ≫ ·) (SpecMap_stalkMapOfEq_fromSpecStalk _ _ _
+    refine (congrArg (AlgebraicGeometry.Spec.map _ ≫ ·) (SpecMap_stalkMapOfEq_fromSpecStalk _ _ _
       (homOfLE_onePi_apply G V X π hπ p _ hθgen)).symm).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
-    exact congrArg (· ≫ _) (Spec.map_comp _ _).symm
+    exact congrArg (· ≫ _) (AlgebraicGeometry.Spec.map_comp _ _).symm
   · rw [← cancel_mono X.left.isoSpec.hom, Category.assoc, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
     have h3 : π ≫ X.left.isoSpec.hom =
-        V.toScheme.toSpecΓ ≫ Spec.map π.appTop := by
-      rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_naturality]
+        V.toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map π.appTop := by
+      rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     have h4 : muV G V ≫ V.toScheme.toSpecΓ =
-        (EVμ G V).toScheme.toSpecΓ ≫ Spec.map (muV G V).appTop :=
-      Scheme.toSpecΓ_naturality _
-    have key : σ ≫ Spec.map ψ = Spec.map (inv ((EVμ G V).ι.stalkMap p)) ≫
+        (EVμ G V).toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (muV G V).appTop :=
+      AlgebraicGeometry.Scheme.toSpecΓ_naturality _
+    have key : σ ≫ AlgebraicGeometry.Spec.map ψ = AlgebraicGeometry.Spec.map (inv ((EVμ G V).ι.stalkMap p)) ≫
         (EVμ G V).toScheme.fromSpecStalk p ≫ muV G V ≫ π ≫ X.left.isoSpec.hom := by
-      rw [h3, reassoc_of% h4, Scheme.fromSpecStalk_toSpecΓ_assoc]
-      simp only [σ, ← Spec.map_comp]
+      rw [h3, reassoc_of% h4, AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ_assoc]
+      simp only [σ, ← AlgebraicGeometry.Spec.map_comp]
       congr 1
       rw [reassoc_of% hψ]
-      simp only [Scheme.Hom.comp_appTop, Category.assoc]
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
       rfl
     exact key.trans ((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ (muV G V ≫ π ≫ X.left.isoSpec.hom)) hfsm.symm))
 
 omit [GrpObj G] in
 /-- The map on local rings along an equality of points is compatible with germs on any open. -/
-lemma germ_stalkMapOfEq_of_mem {Y Z : Scheme.{u}} (g : Y ⟶ Z) (U : Z.Opens) (y : Y) (z : Z)
+lemma germ_stalkMapOfEq_of_mem {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) (U : Z.Opens) (y : Y) (z : Z)
     (h : g y = z) (hz : z ∈ U) :
-    Z.presheaf.germ U z hz ≫ g.stalkMapOfEq y z h =
+    Z.presheaf.germ U z hz ≫ (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq g y z h) =
       g.app U ≫ Y.presheaf.germ (g ⁻¹ᵁ U) y (show g y ∈ U from h ▸ hz) := by
   subst h
-  rw [Scheme.Hom.stalkMapOfEq, stalkCongr_hom_self, Category.id_comp]
+  rw [Scheme.Hom.stalkMapOfEq, Root.AlgebraicGeometry.stalkCongr_hom_self, Category.id_comp]
   exact g.germ_stalkMap U y hz
 
 /-- The germ at the generic point of `G` of the pullback along `π : V ⟶ X` of a global function on
 `X`. -/
-noncomputable abbrev pullbackGerm [IsIntegral G.left] (hgV : genericPoint G.left ∈ V)
+noncomputable abbrev pullbackGerm [AlgebraicGeometry.IsIntegral G.left] (hgV : genericPoint G.left ∈ V)
     (π : V.toScheme ⟶ X.left)
     (φ : Γ(X.left, ⊤)) : G.left.functionField :=
   G.left.presheaf.germ V (genericPoint G.left) hgV (V.topIso.hom (π.appTop φ))
@@ -276,23 +278,23 @@ noncomputable abbrev pullbackGerm [IsIntegral G.left] (hgV : genericPoint G.left
 omit [GrpObj G] in
 /-- In the function field of `V`, the restriction of `pullbackGerm G V X hgV π φ` is the pullback
 along `π` of the germ of `φ` at the generic point of `X`. -/
-lemma functionFieldMap_ι_pullbackGerm [IsIntegral G.left] [IsIntegral X.left]
-    (hgV : genericPoint G.left ∈ V) (π : V.toScheme ⟶ X.left) [IsDominant π] [IsIntegral V]
-    [IsDominant V.ι] (φ : Γ(X.left, ⊤)) :
+lemma functionFieldMap_ι_pullbackGerm [AlgebraicGeometry.IsIntegral G.left] [AlgebraicGeometry.IsIntegral X.left]
+    (hgV : genericPoint G.left ∈ V) (π : V.toScheme ⟶ X.left) [AlgebraicGeometry.IsDominant π] [AlgebraicGeometry.IsIntegral V]
+    [AlgebraicGeometry.IsDominant V.ι] (φ : Γ(X.left, ⊤)) :
     functionFieldMap V.ι (pullbackGerm G V X hgV π φ) =
       functionFieldMap π (X.left.presheaf.germ ⊤ (genericPoint X.left) trivial φ) := by
   have h1 := germ_stalkMapOfEq_of_mem V.ι V (genericPoint V) (genericPoint G.left)
     (map_genericPoint_of_isDominant V.ι) hgV
   have h2 := Scheme.Hom.germ_stalkMapOfEq π (genericPoint V) (genericPoint X.left)
     (map_genericPoint_of_isDominant π)
-  change (G.left.presheaf.germ V _ hgV ≫ V.ι.stalkMapOfEq _ _
-      (map_genericPoint_of_isDominant V.ι)).hom (V.topIso.hom _) =
-    (X.left.presheaf.germ ⊤ _ trivial ≫ π.stalkMapOfEq _ _
-      (map_genericPoint_of_isDominant π)).hom φ
+  change (G.left.presheaf.germ V _ hgV ≫ (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq V.ι _ _
+      (map_genericPoint_of_isDominant V.ι))).hom (V.topIso.hom _) =
+    (X.left.presheaf.germ ⊤ _ trivial ≫ (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq π _ _
+      (map_genericPoint_of_isDominant π))).hom φ
   rw [h1, h2, CommRingCat.comp_apply, CommRingCat.comp_apply]
   have e : V.topIso.hom ≫ V.ι.app V =
       V.toScheme.presheaf.map (homOfLE (le_top : V.ι ⁻¹ᵁ V ≤ ⊤)).op := by
-    rw [Scheme.Opens.topIso_hom, Scheme.Opens.ι_app, Scheme.Opens.toScheme_presheaf_map]
+    rw [AlgebraicGeometry.Scheme.Opens.topIso_hom, AlgebraicGeometry.Scheme.Opens.ι_app, AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_map]
     exact (G.left.presheaf.map_comp _ _).symm
   have h0 : genericPoint V ∈ V.ι ⁻¹ᵁ V := (genericPoint V).property
   have h3 := congrArg (fun f => (V.toScheme.presheaf.germ (V.ι ⁻¹ᵁ V) (genericPoint V) h0).hom
@@ -307,15 +309,15 @@ open TensorProduct.RationalGroup
 
 attribute [local instance] functionFieldAlgebra
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (G X : Over (Spec (.of k))) [GrpObj G]
-  [IsIntegral G.left] [IsIntegral X.left]
+variable {k : Type u} [Field k] [IsAlgClosed k] (G X : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G]
+  [AlgebraicGeometry.IsIntegral G.left] [AlgebraicGeometry.IsIntegral X.left]
 
 omit [IsAlgClosed k] [GrpObj G] in
 /-- Rational functions in a subfield generated by pullbacks along `π` restrict to `V` as pullbacks
 of rational functions on `X`. -/
 lemma functionFieldMap_ι_mem_range_of_le_adjoin (V : G.left.Opens) [Nonempty V]
     (hgV : genericPoint G.left ∈ V) (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom)
-    [IsDominant π] [IsDominant V.ι] (K₁ : IntermediateField k G.left.functionField)
+    [AlgebraicGeometry.IsDominant π] [AlgebraicGeometry.IsDominant V.ι] (K₁ : IntermediateField k G.left.functionField)
     (t : Finset G.left.functionField)
     (htK₁ : K₁ ≤ IntermediateField.adjoin k (t : Set G.left.functionField))
     (ht : ∀ x ∈ t, ∃ φ : Γ(X.left, ⊤), G.left.presheaf.germ V (genericPoint G.left) hgV
@@ -343,9 +345,9 @@ open of an integral group scheme `G` over an algebraically closed field to an in
 finitely many pullbacks `π^* φ` and containing all of them.  Then `π (a v)` is a rational function
 of `(a, π v)`: there are `F` on a dense open `D` of `G × X` and a dense open `U` of `G × G` with
 `F (a, π v) = π (a v)` on `U`. -/
-theorem exists_localRationalAction_of_leftInvariant [IsAffine X.left] [LocallyOfFiniteType X.hom]
+theorem exists_localRationalAction_of_leftInvariant [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.LocallyOfFiniteType X.hom]
     (V : G.left.Opens) (hgV : genericPoint G.left ∈ V) (π : V.toScheme ⟶ X.left)
-    (hπ : π ≫ X.hom = V.ι ≫ G.hom) [IsDominant π] (K₁ : IntermediateField k G.left.functionField)
+    (hπ : π ≫ X.hom = V.ι ≫ G.hom) [AlgebraicGeometry.IsDominant π] (K₁ : IntermediateField k G.left.functionField)
     (hK₁ : ∀ y ∈ K₁, functionFieldComul G y ∈
       Set.range (TensorProduct.fractionRingMap G.left.functionField K₁.val))
     (t : Finset G.left.functionField)
@@ -357,14 +359,14 @@ theorem exists_localRationalAction_of_leftInvariant [IsAffine X.left] [LocallyOf
     ∃ (D : (G ⊗ X).left.Opens) (F : D.toScheme ⟶ X.left)
       (_ : F ≫ X.hom = D.ι ≫ (G ⊗ X).hom) (U : (G ⊗ G).left.Opens)
       (hU : U ≤ canonicalDomain G X V π hπ D), Dense (U : Set (G ⊗ G).left) ∧
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift D.ι _
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift D.ι _
           (canonicalDomain_range G X V π hπ D) ≫ F =
-        (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift V.ι
+        (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι
           ((canonicalDomain G X V π hπ D).ι ≫ μ[G].left)
           (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) ≫ π := by
   have hV : (V : Set G.left).Nonempty := ⟨_, hgV⟩
   have : Nonempty V := ⟨⟨_, hgV⟩⟩
-  have : IsDominant V.ι := Opens.isDominant_ι (V.is_open'.dense hV)
+  have : AlgebraicGeometry.IsDominant V.ι := AlgebraicGeometry.Opens.isDominant_ι (V.is_open'.dense hV)
   have hθE := genericPoint_mem_EV G V hV
   have hθμ := genericPoint_mem_mu G V hV
   have hWne : ((EVμ G V : (G ⊗ G).left.Opens) : Set (G ⊗ G).left).Nonempty :=
@@ -372,36 +374,36 @@ theorem exists_localRationalAction_of_leftInvariant [IsAffine X.left] [LocallyOf
   have : Nonempty (EVμ G V) := ⟨⟨_, hθE, hθμ⟩⟩
   have hWd : Dense ((EVμ G V : (G ⊗ G).left.Opens) : Set (G ⊗ G).left) := (EVμ G
       V).is_open'.dense hWne
-  have : IsDominant (EVμ G V).ι := Opens.isDominant_ι hWd
-  have : IsDominant ((G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V)) :=
-    Opens.isDominant_homOfLE hWd _
+  have : AlgebraicGeometry.IsDominant (EVμ G V).ι := AlgebraicGeometry.Opens.isDominant_ι hWd
+  have : AlgebraicGeometry.IsDominant ((G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V)) :=
+    AlgebraicGeometry.Opens.isDominant_homOfLE hWd _
   have := isDominant_onePi G V X π hπ
   let f₁ := (G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V) ≫ onePi G X V π hπ
   let p := genericPoint (EVμ G V).toScheme
   have hθgen : onePi G X V π hπ ⟨p.val, p.property.1⟩ = genericPoint (G ⊗ X).left := by
     have h := map_genericPoint_of_isDominant f₁
     have e : (G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V) p = ⟨p.val, p.property.1⟩ :=
-      Subtype.ext (Scheme.homOfLE_apply _ p)
-    rwa [Scheme.Hom.comp_apply, e] at h
+      Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply _ p)
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, e] at h
   -- the subfield of `K(G × G)` coming from `K(G × X)` along `id × π`
   let R : Subfield (G ⊗ G).left.functionField :=
     (functionFieldMap f₁).fieldRange.comap (functionFieldMap (EVμ G V).ι)
-  have : IsDominant (fst G X).left := inferInstanceAs (IsDominant (pullback.fst G.hom X.hom))
-  have : IsDominant (snd G X).left := inferInstanceAs (IsDominant (pullback.snd G.hom X.hom))
+  have : AlgebraicGeometry.IsDominant (fst G X).left := inferInstanceAs (AlgebraicGeometry.IsDominant (pullback.fst G.hom X.hom))
+  have : AlgebraicGeometry.IsDominant (snd G X).left := inferInstanceAs (AlgebraicGeometry.IsDominant (pullback.snd G.hom X.hom))
   have h₁ : ∀ c, functionFieldMap (fst G G).left c ∈ R := by
     intro c
     refine ⟨functionFieldMap (fst G X).left c, ?_⟩
     have hc : f₁ ≫ (fst G X).left = (EVμ G V).ι ≫ (fst G G).left := by
-      rw [Category.assoc, onePi_fst, ← Category.assoc, Scheme.homOfLE_ι]
+      rw [Category.assoc, onePi_fst, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     rw [functionFieldMap_comp_apply _ _ hc,
       functionFieldMap_comp_apply _ _ (rfl : (EVμ G V).ι ≫ (fst G G).left = _)]
   -- the restriction `G × V ∩ μ⁻¹ V ⟶ V` of the second projection
   let r := (G ⊗ G).left.homOfLE (inf_le_left : EVμ G V ≤ EV G V) ≫
     (snd G G).left.resLE V (EV G V) le_rfl
   have hr : r ≫ V.ι = (EVμ G V).ι ≫ (snd G G).left := by
-    rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc, Scheme.homOfLE_ι]
-  have : IsDominant (r ≫ V.ι) := by rw [hr]; infer_instance
-  have : IsDominant r := IsDominant.of_comp_of_isOpenImmersion (g := V.ι) _
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
+  have : AlgebraicGeometry.IsDominant (r ≫ V.ι) := by rw [hr]; infer_instance
+  have : AlgebraicGeometry.IsDominant r := AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion (g := V.ι) _
   have hK₁π := functionFieldMap_ι_mem_range_of_le_adjoin G X V hgV π hπ K₁ t htK₁ ht
   have h₂ : ∀ b ∈ K₁, functionFieldMap (snd G G).left b ∈ R := by
     intro b hb
@@ -413,12 +415,12 @@ theorem exists_localRationalAction_of_leftInvariant [IsAffine X.left] [LocallyOf
       functionFieldMap_comp_apply r V.ι rfl, functionFieldMap_comp_apply _ _ hr.symm]
   have hμ := functionFieldMap_mu_mem_of_leftInvariant G K₁ hK₁ R h₁ h₂
   -- the range condition of `exists_functionFieldAction_of_mem_range`
-  have : IsDominant (muV G V ≫ V.ι) := by
-    rw [IsOpenImmersion.lift_fac]; infer_instance
-  have : IsDominant (muV G V) := IsDominant.of_comp_of_isOpenImmersion (g := V.ι) _
-  have : IsIntegral (pullback G.hom X.hom : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsDominant (muV G V ≫ V.ι) := by
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]; infer_instance
+  have : AlgebraicGeometry.IsDominant (muV G V) := AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion (g := V.ι) _
+  have : AlgebraicGeometry.IsIntegral (pullback G.hom X.hom : AlgebraicGeometry.Scheme.{u}) :=
     isIntegral_pullback_of_isAlgClosed G.hom X.hom
-  have : IsIntegral (G ⊗ X).left := this
+  have : AlgebraicGeometry.IsIntegral (G ⊗ X).left := this
   have hrange : ∀ a : Γ(X.left, ⊤), (muPiGerm G V X π p).hom a ∈
       (onePiStalk G V X π hπ p _ hθgen).hom.range := by
     intro a
@@ -434,7 +436,7 @@ theorem exists_localRationalAction_of_leftInvariant [IsAffine X.left] [LocallyOf
     rw [e1, ← functionFieldMap_comp_apply (muV G V) π rfl,
       ← functionFieldMap_ι_pullbackGerm G V X hgV π a, functionFieldMap_comp_apply _ _ rfl,
       functionFieldMap_comp_apply (muV G V) V.ι
-        (IsOpenImmersion.lift_fac V.ι ((EVμ G V).ι ≫ μ[G].left) _)]
+        (AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι ((EVμ G V).ι ≫ μ[G].left) _)]
   obtain ⟨φ, hφ, σ, hσ, hLI⟩ :=
     exists_functionFieldAction_of_mem_range G V X π hπ p hθgen hrange
   exact exists_localRationalAction_of_functionFieldAction G X V π hπ φ hφ p.val p.property.1
@@ -446,3 +448,4 @@ end Bridge
 end AlgebraicGeometry.GenericQuotientFlat
 
 end
+end Stacks

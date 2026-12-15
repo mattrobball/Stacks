@@ -70,13 +70,15 @@ range of the inclusion with the point set of `U`.
 * [Stacks Project, Tag 0901](https://stacks.math.columbia.edu/tag/0901)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A descending chain of nonempty quasi-compact opens inside an affine open of a scheme has
 a common point.**
@@ -87,15 +89,15 @@ quasi-compact open subset is closed for the constructible topology, in which the
 still quasi-compact, so a descending chain of nonempty such subsets has nonempty intersection;
 that is `SpectralSubset.nonempty_iInter_inter_of_directed`, applied with the closed set taken
 to be everything. The chain is moved into `U` by taking preimages along the inclusion. -/
-theorem Scheme.nonempty_iInter_of_antitone_le_affineOpen {Z : Scheme.{u}} {U : Z.Opens}
-    (hU : IsAffineOpen U) (V : ℕ → Z.Opens) (hVle : ∀ n, V n ≤ U)
+theorem Scheme.nonempty_iInter_of_antitone_le_affineOpen {Z : AlgebraicGeometry.Scheme.{u}} {U : Z.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (V : ℕ → Z.Opens) (hVle : ∀ n, V n ≤ U)
     (hVc : ∀ n, IsCompact (V n : Set Z)) (hVne : ∀ n, (V n : Set Z).Nonempty)
     (hVanti : Antitone V) :
     (⋂ n, (V n : Set Z)).Nonempty := by
-  have _hUaffine : IsAffine U.toScheme := hU
+  have _hUaffine : AlgebraicGeometry.IsAffine U.toScheme := hU
   have _hUspectral : SpectralSpace U.toScheme := ⟨⟩
-  have hemb : IsOpenEmbedding U.ι.base := Scheme.Hom.isOpenEmbedding U.ι
-  have hrange : Set.range U.ι.base = (U : Set Z) := Scheme.Opens.range_ι U
+  have hemb : IsOpenEmbedding U.ι.base := AlgebraicGeometry.Scheme.Hom.isOpenEmbedding U.ι
+  have hrange : Set.range U.ι.base = (U : Set Z) := AlgebraicGeometry.Scheme.Opens.range_ι U
   set W : ℕ → Set U.toScheme := fun n => U.ι.base ⁻¹' (V n : Set Z) with hWdef
   have hWopen : ∀ n, IsOpen (W n) := fun n => (V n).is_open'.preimage hemb.continuous
   have hWc : ∀ n, IsCompact (W n) := fun n =>
@@ -119,8 +121,8 @@ Antitonicity puts every member below the zeroth one, which is affine, so
 `AlgebraicGeometry.Scheme.nonempty_iInter_of_antitone_le_affineOpen` applies with `V 0` as the
 ambient affine open; an affine open is quasi-compact by
 `AlgebraicGeometry.IsAffineOpen.isCompact`. -/
-theorem Scheme.nonempty_iInter_of_antitone_affineOpens {Z : Scheme.{u}} (V : ℕ → Z.Opens)
-    (hVaff : ∀ n, IsAffineOpen (V n)) (hVne : ∀ n, (V n : Set Z).Nonempty)
+theorem Scheme.nonempty_iInter_of_antitone_affineOpens {Z : AlgebraicGeometry.Scheme.{u}} (V : ℕ → Z.Opens)
+    (hVaff : ∀ n, AlgebraicGeometry.IsAffineOpen (V n)) (hVne : ∀ n, (V n : Set Z).Nonempty)
     (hVanti : Antitone V) :
     (⋂ n, (V n : Set Z)).Nonempty :=
   Scheme.nonempty_iInter_of_antitone_le_affineOpen (hVaff 0) V
@@ -138,10 +140,10 @@ This is `AlgebraicGeometry.Scheme.nonempty_iInter_of_forall_inter_nonempty` with
 source the `W n` are the preimages in an affine étale chart of the strata of Tag 086T, and a
 point of the intersection is the point whose field-valued image in the algebraic space has a
 fibre of infinite degree. -/
-theorem Scheme.nonempty_iInter_of_forall_inter_nonempty_of_exists_affineOpen {Y : Scheme.{u}}
+theorem Scheme.nonempty_iInter_of_forall_inter_nonempty_of_exists_affineOpen {Y : AlgebraicGeometry.Scheme.{u}}
     (W : ℕ → Y.Opens)
-    (hbase : ∃ V : Y.Opens, IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
-    (hstep : ∀ (n : ℕ) (V : Y.Opens), IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
+    (hbase : ∃ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
+    (hstep : ∀ (n : ℕ) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
       ((V : Set Y) ∩ (W (n + 1) : Set Y)).Nonempty) :
     (⋂ n, (W n : Set Y)).Nonempty :=
   Scheme.nonempty_iInter_of_forall_inter_nonempty
@@ -152,3 +154,4 @@ theorem Scheme.nonempty_iInter_of_forall_inter_nonempty_of_exists_affineOpen {Y 
 end AlgebraicGeometry
 
 end
+end Stacks

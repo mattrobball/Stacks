@@ -169,7 +169,7 @@ public instance full_pushforward [IsIso φ] : (SheafOfModules.pushforward.{m} φ
         r • (show N.val.obj (op (v.obj Y)) from g.hom.app (op (v.obj Y)) x) := by
     intro Y r x
     obtain ⟨s, rfl⟩ : ∃ s : S.obj.obj (op Y), (φ.hom.app (op Y)).hom s = r :=
-      ⟨(inv (φ.hom.app (op Y))).hom r,
+      ⟨(CategoryTheory.inv (φ.hom.app (op Y))).hom r,
         RingHom.congr_fun
           (congrArg RingCat.Hom.hom (IsIso.inv_hom_id (φ.hom.app (op Y)))) r⟩
     refine (key Y _).trans (Eq.trans ((f.val.app (op Y)).hom.map_smul s
@@ -216,26 +216,26 @@ namespace Stacks.Adequate
 
 section FullyFaithful
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The affine-spectrum functor of `Spec A` over the base `Spec A`, composed with the canonical
 functor to the schemes over `Spec A`: taking spectra of the `A`-algebras of the site. -/
 private noncomputable abbrev affineSpecOverToOver :
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ ⥤
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ ⥤
       Over (Spec A) :=
-  (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)).op ⋙
+  (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)).op ⋙
     algSpec A ⋙ Over.map (𝟙 (Spec A))
 
 /-- Taking spectra of the `A`-algebras of the site is faithful, `algSpec` being faithful. -/
 private instance : (affineSpecOverToOver B).Faithful := by
   have : ((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-    (schemeSizeBelow B.cutoff)).op).Faithful := inferInstance
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff)).op).Faithful := inferInstance
   infer_instance
 
 /-- Taking spectra of the `A`-algebras of the site is full, `algSpec` being full. -/
 private instance : (affineSpecOverToOver B).Full := by
   have : ((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-    (schemeSizeBelow B.cutoff)).op).Full := inferInstance
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff)).op).Full := inferInstance
   infer_instance
 
 /-- The affine-spectrum functor of a chosen big site over `Spec A`, for the identity structure
@@ -258,7 +258,7 @@ public instance affineSpecOver_full : (affineSpecOver B A (𝟙 (Spec A))).Full 
   map_surjective {X Y} φ := by
     have hw : φ.left.hom ≫ ((affineSpecOverToOver B).obj Y).hom =
         ((affineSpecOverToOver B).obj X).hom :=
-      congrArg (fun (p : _ ⟶ (⟨Spec A, B.base_mem⟩ : SchemeBelow B.cutoff)) => p.hom)
+      congrArg (fun (p : _ ⟶ (⟨Spec A, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)) => p.hom)
         (Over.w φ)
     obtain ⟨g, hg⟩ := (affineSpecOverToOver B).map_surjective (Over.homMk φ.left.hom hw)
     refine ⟨g, ?_⟩
@@ -280,8 +280,8 @@ public theorem isAffine_iff_mem_essImage_affineSpecOver (X : B.category) :
   constructor
   · intro hX
     obtain ⟨R₀, ⟨e⟩⟩ := (essImage_algSpec (G := B.toOver.obj X)).mpr hX
-    have hsize : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
-      (Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt X.left.property
+    have hsize : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
+      (AlgebraicGeometry.Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt X.left.property
     refine ⟨op ⟨R₀.unop, hsize⟩, ⟨?_⟩⟩
     refine Over.isoMk (ObjectProperty.isoMk _ ((Over.forget (Spec A)).mapIso e)) ?_
     apply ObjectProperty.hom_ext
@@ -327,29 +327,29 @@ public theorem exists_affineCovering_mem_topology {S : Scheme.{u}} (B : BigSite 
   rcases chosen with ⟨-, B', hS', he, hheq⟩ | ⟨-, B', hS', he, hheq⟩ |
     ⟨-, B', hS', he, hheq⟩ | ⟨-, B', hS', he, hheq⟩ | ⟨-, B', hS', he, hheq⟩
   · subst he
-    obtain rfl : top = BigZariskiOver.topology B' S hS' := eq_of_heq hheq
-    exact exists_covering_factor_of_isCoverDense (BigAffineZariski.inclusion B' S hS')
-      (BigAffineZariski.topology B' S hS') (BigZariskiOver.topology B' S hS')
+    obtain rfl : top = AlgebraicGeometry.BigZariskiOver.topology B' S hS' := eq_of_heq hheq
+    exact exists_covering_factor_of_isCoverDense (AlgebraicGeometry.BigAffineZariski.inclusion B' S hS')
+      (AlgebraicGeometry.BigAffineZariski.topology B' S hS') (AlgebraicGeometry.BigZariskiOver.topology B' S hS')
       (fun W => IsAffine W.left.obj) (fun V => V.property) X
   · subst he
-    obtain rfl : top = BigEtaleOver.topology B' S hS' := eq_of_heq hheq
-    exact exists_covering_factor_of_isCoverDense (BigAffineEtale.inclusion B' S hS')
-      (BigAffineEtale.topology B' S hS') (BigEtaleOver.topology B' S hS')
+    obtain rfl : top = AlgebraicGeometry.BigEtaleOver.topology B' S hS' := eq_of_heq hheq
+    exact exists_covering_factor_of_isCoverDense (AlgebraicGeometry.BigAffineEtale.inclusion B' S hS')
+      (AlgebraicGeometry.BigAffineEtale.topology B' S hS') (AlgebraicGeometry.BigEtaleOver.topology B' S hS')
       (fun W => IsAffine W.left.obj) (fun V => V.property) X
   · subst he
-    obtain rfl : top = BigFppfOver.topology B' S hS' := eq_of_heq hheq
-    exact exists_covering_factor_of_isCoverDense (BigAffineFppf.inclusion B' S hS')
-      (BigAffineFppf.topology B' S hS') (BigFppfOver.topology B' S hS')
+    obtain rfl : top = AlgebraicGeometry.BigFppfOver.topology B' S hS' := eq_of_heq hheq
+    exact exists_covering_factor_of_isCoverDense (AlgebraicGeometry.BigAffineFppf.inclusion B' S hS')
+      (AlgebraicGeometry.BigAffineFppf.topology B' S hS') (AlgebraicGeometry.BigFppfOver.topology B' S hS')
       (fun W => IsAffine W.left.obj) (fun V => V.property) X
   · subst he
-    obtain rfl : top = BigSmoothOver.topology B' S hS' := eq_of_heq hheq
-    exact exists_covering_factor_of_isCoverDense (BigAffineSmooth.inclusion B' S hS')
-      (BigAffineSmooth.topology B' S hS') (BigSmoothOver.topology B' S hS')
+    obtain rfl : top = AlgebraicGeometry.BigSmoothOver.topology B' S hS' := eq_of_heq hheq
+    exact exists_covering_factor_of_isCoverDense (AlgebraicGeometry.BigAffineSmooth.inclusion B' S hS')
+      (AlgebraicGeometry.BigAffineSmooth.topology B' S hS') (AlgebraicGeometry.BigSmoothOver.topology B' S hS')
       (fun W => IsAffine W.left.obj) (fun V => V.property) X
   · subst he
-    obtain rfl : top = BigSyntomicOver.topology B' S hS' := eq_of_heq hheq
-    exact exists_covering_factor_of_isCoverDense (BigAffineSyntomic.inclusion B' S hS')
-      (BigAffineSyntomic.topology B' S hS') (BigSyntomicOver.topology B' S hS')
+    obtain rfl : top = AlgebraicGeometry.BigSyntomicOver.topology B' S hS' := eq_of_heq hheq
+    exact exists_covering_factor_of_isCoverDense (AlgebraicGeometry.BigAffineSyntomic.inclusion B' S hS')
+      (AlgebraicGeometry.BigAffineSyntomic.topology B' S hS') (AlgebraicGeometry.BigSyntomicOver.topology B' S hS')
       (fun W => IsAffine W.left.obj) (fun V => V.property) X
 
 /-- The affine-spectrum functor of a chosen big site over `Spec A` is cover-dense: every object
@@ -368,7 +368,7 @@ public instance affineSpecOver_isCoverDense :
 /-- The topology induced on the `A`-algebras of a chosen big site over `Spec A` by the topology
 of the site: a sieve covers exactly when its image generates a covering sieve of the site. -/
 public noncomputable abbrev affineSubsiteTopology : GrothendieckTopology
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ :=
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ :=
   (affineSpecOver B A (𝟙 (Spec A))).restrictedTopology B.topology
 
 /-- **The `A`-algebras of a chosen big site over `Spec A` are a dense subsite.** This is
@@ -388,7 +388,7 @@ continuous. -/
 public theorem isSheaf_algebraRingDiagramOn :
     Presheaf.IsSheaf (affineSubsiteTopology B)
       (AdequateFunctor.algebraRingDiagramOn
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff))) :=
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))) :=
   (Presheaf.isSheaf_of_iso_iff (asIso (affineRingMap B A (𝟙 (Spec A))))).mpr
     ((affineSpecOver B A (𝟙 (Spec A))).op_comp_isSheaf_of_isSheaf (affineSubsiteTopology B)
       B.topology B.structureSheaf.obj B.isSheaf)
@@ -398,7 +398,7 @@ which is a sheaf for the induced topology. The module-valued functors on the `A`
 site are the presheaves of modules over it. -/
 public noncomputable abbrev affineAlgebraRingSheaf : Sheaf (affineSubsiteTopology B) RingCat.{u} :=
   ⟨AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)),
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)),
     isSheaf_algebraRingDiagramOn B⟩
 
 /-- The scalar identification `Stacks.Adequate.affineRingMap` as a morphism of sheaves of rings

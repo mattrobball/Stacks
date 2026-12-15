@@ -44,15 +44,17 @@ the Leibniz rule of the wedge product (`AlgebraicGeometry.Scheme.Hom.logFormsWed
 
 @[expose] public noncomputable section
 
-open CategoryTheory ComplexShape Opposite TopologicalSpace
-open AlgebraicGeometry.SheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
-  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (HasLogPolesDeRhamComplex f I))
 
 /-! ### Transport along equalities of sheaves of `f⁻¹𝒪_S`-modules -/
 
@@ -71,10 +73,10 @@ local sections identified by the transport. -/
 private theorem baseBilinearMapOfEq_app_heq
     {M M' N N' P P' : _root_.SheafOfModules.{u} (baseRingSheaf f)}
     (hM : M = M') (hN : N = N') (hP : P = P')
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
     (x : M'.val.obj U) (y : N'.val.obj U) (x' : M.val.obj U) (y' : N.val.obj U)
     (hx : HEq x x') (hy : HEq y y') :
-    HEq ((bilinearMapOfEq hM hN hP m).app U x y) (m.app U x' y') := by
+    HEq ((SheafOfModules.bilinearMapOfEq hM hN hP m).app U x y) (m.app U x' y') := by
   cases hM; cases hN; cases hP
   cases eq_of_heq hx; cases eq_of_heq hy
   rfl
@@ -106,7 +108,7 @@ private theorem exists_heq_of_baseSheaf_eq {M M' : _root_.SheafOfModules.{u} (ba
 /-- Every local section of a negative-degree term of the extended relative de Rham complex
 vanishes. -/
 theorem deRhamComplexInt_section_eq_zero' (i : ℤ) (hi : i < 0) (U : X.Opensᵒᵖ)
-    (x : ((deRhamComplexInt (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f))).X i).val.obj
+    (x : ((SheafOfModules.deRhamComplexInt (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).X i).val.obj
       U) : x = 0 := by
   refine baseSection_eq_zero_of_isZero f ?_ U x
   refine (Scheme.Hom.deRhamComplex f).isZero_extend_X embeddingUpNat i fun n hn => ?_
@@ -115,10 +117,10 @@ theorem deRhamComplexInt_section_eq_zero' (i : ℤ) (hi : i < 0) (U : X.Opensᵒ
 /-- A local section of a nonnegative-degree term of the extended relative de Rham complex is,
 up to transport, a local relative differential form. -/
 theorem exists_heq_deRhamPiece (i : ℤ) (hi : 0 ≤ i) (U : X.Opensᵒᵖ)
-    (x : ((deRhamComplexInt (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f))).X i).val.obj
+    (x : ((SheafOfModules.deRhamComplexInt (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).X i).val.obj
       U) : ∃ x' : ((deRhamAlgebras f).exterior.piece i).val.obj U, HEq x x' :=
   exists_heq_of_baseSheaf_eq f
-    (deRhamComplexInt_X_of_nonneg (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)) i hi)
+    (SheafOfModules.deRhamComplexInt_X_of_nonneg (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) i hi)
     U x
 
 /-! ### The terms of the extended complex -/
@@ -183,7 +185,7 @@ theorem exists_heq_logPolesForms (i : ℤ) (hi : 0 ≤ i) (U : X.Opensᵒᵖ)
 /-- The wedge product of forms with logarithmic poles, as a bilinear map of sheaves of
 `f⁻¹𝒪_S`-modules. -/
 def logFormsWedgeBase (p q : ℕ) :
-    _root_.SheafOfModules.BilinearMap (logPolesFormsBase f I p) (logPolesFormsBase f I q)
+    SheafOfModules.BilinearMap (logPolesFormsBase f I p) (logPolesFormsBase f I q)
       (logPolesFormsBase f I (p + q)) where
   app U := (logFormsWedgeMap hI hlog p q).app U
   map_smul_left U s φ ψ :=
@@ -201,17 +203,17 @@ theorem logPolesFormsBase_toNat_add (i j : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) :
 
 /-- The wedge product on the terms of the extended complex, in a pair of nonnegative degrees. -/
 def logMulOfNonneg (i j : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
+    SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
       ((deRhamComplexLogPolesInt f I hI hlog).X j)
       ((deRhamComplexLogPolesInt f I hI hlog).X (i + j)) :=
-  bilinearMapOfEq (deRhamComplexLogPolesInt_X_of_nonneg f I hI hlog i hi).symm
+  SheafOfModules.bilinearMapOfEq (deRhamComplexLogPolesInt_X_of_nonneg f I hI hlog i hi).symm
     (deRhamComplexLogPolesInt_X_of_nonneg f I hI hlog j hj).symm
     (logPolesFormsBase_toNat_add f I hI hlog i j hi hj)
         (logFormsWedgeBase f I hI hlog i.toNat j.toNat)
 
 /-- The zero bilinear map. -/
 def logMulZero (i j : ℤ) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
+    SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
       ((deRhamComplexLogPolesInt f I hI hlog).X j)
       ((deRhamComplexLogPolesInt f I hI hlog).X (i + j)) where
   app _ := 0
@@ -222,7 +224,7 @@ def logMulZero (i j : ℤ) :
 /-- **The multiplication of the differential graded algebra `Ω^•_{X/S}(log Y)`**: the wedge
 product in nonnegative degrees, and zero as soon as one degree is negative. -/
 def logMul (i j : ℤ) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
+    SheafOfModules.BilinearMap ((deRhamComplexLogPolesInt f I hI hlog).X i)
       ((deRhamComplexLogPolesInt f I hI hlog).X j)
       ((deRhamComplexLogPolesInt f I hI hlog).X (i + j)) :=
   if hi : 0 ≤ i then
@@ -250,7 +252,7 @@ theorem logMul_app_heq (i j : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) (U : X.Opensᵒ
 /-- In nonnegative degrees the term of the extended relative de Rham complex is the term of the
 relative de Rham complex. -/
 theorem deRhamComplexInt_X_natCast (p : ℕ) :
-    (deRhamComplexInt (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f))).X (p : ℤ) =
+    (SheafOfModules.deRhamComplexInt (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).X (p : ℤ) =
       (Scheme.Hom.deRhamComplex f).X p := by
   change HomologicalComplex.extend.X (Scheme.Hom.deRhamComplex f)
       (embeddingUpNat.r (embeddingUpNat.f p)) =
@@ -271,7 +273,7 @@ theorem deRhamComplexLogPolesIntInclusion_f_heq (p : ℕ) :
 `logPolesFormsInclusion` of relative differential forms into forms with logarithmic poles. -/
 theorem deRhamComplexLogPolesIntInclusion_f_app_heq (i : ℤ) (p : ℕ) (hi : i = (p : ℤ))
     (U : X.Opensᵒᵖ)
-    (x : ((deRhamComplexInt (deRhamAlgebras f) (deRhamDifferential
+    (x : ((SheafOfModules.deRhamComplexInt (deRhamAlgebras f) (SheafOfModules.deRhamDifferential
         (deRhamAlgebras f))).X i).val.obj U)
     (x' : Γ(relativeDifferentialForms f (p : ℤ), U.unop)) (hx : HEq x x') :
     HEq (((deRhamComplexLogPolesIntInclusion f I hI hlog).f i).val.app U x)
@@ -285,13 +287,13 @@ theorem deRhamComplexLogPolesIntInclusion_f_app_heq (i : ℤ) (p : ℕ) (hi : i 
 `1` of `Ω^•_{X/S}`. -/
 def logOne : ((deRhamComplexLogPolesInt f I hI hlog).X 0).sections :=
   _root_.SheafOfModules.sectionsMap ((deRhamComplexLogPolesIntInclusion f I hI hlog).f 0)
-    (deRhamComplexIntOne (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)))
+    (SheafOfModules.deRhamComplexIntOne (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)))
 
 /-- On every open, the unit `logOne` is the form `1` with logarithmic poles. -/
 theorem logOne_eval_heq (U : X.Opensᵒᵖ) :
     HEq ((logOne f I hI hlog).eval U) (logFormsOne (f := f) (I := I) U.unop) :=
   deRhamComplexLogPolesIntInclusion_f_app_heq f I hI hlog 0 0 rfl U _ _
-    (deRhamDifferentialGradedAlgebra_one (deRhamAlgebras f) (deRhamDifferential
+    (SheafOfModules.deRhamDifferentialGradedAlgebra_one (deRhamAlgebras f) (SheafOfModules.deRhamDifferential
         (deRhamAlgebras f)) U)
 
 /-- In degrees `a` and `b` given by natural numbers, the multiplication `logMul` acts on local
@@ -322,12 +324,12 @@ private theorem zero_heq_zero_log {i j : ℤ} (h : i = j) (U : X.Opensᵒᵖ) :
   cases h; rfl
 
 private theorem bilin_eq_zero_left {M N P : _root_.SheafOfModules.{u} (baseRingSheaf f)}
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
     {x : M.val.obj U} (y : N.val.obj U) (hx : x = 0) : m.app U x y = 0 := by
   rw [hx, map_zero, AddMonoidHom.zero_apply]
 
 private theorem bilin_eq_zero_right {M N P : _root_.SheafOfModules.{u} (baseRingSheaf f)}
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : X.Opensᵒᵖ)
     (x : M.val.obj U) {y : N.val.obj U} (hy : y = 0) : m.app U x y = 0 := by
   rw [hy, map_zero]
 
@@ -337,12 +339,12 @@ theorem logMul_leibniz_of_nonneg (n m : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (U : 
     (y : ((deRhamComplexLogPolesInt f I hI hlog).X m).val.obj U) :
     ((deRhamComplexLogPolesInt f I hI hlog).d (n + m) (n + m + 1)).val.app U
         ((logMul f I hI hlog n m).app U x y) =
-      _root_.SheafOfModules.gradedCast
+      SheafOfModules.gradedCast
           (fun k => ((deRhamComplexLogPolesInt f I hI hlog).X k).val.obj U) (add_right_comm n 1 m)
           ((logMul f I hI hlog (n + 1) m).app U
             (((deRhamComplexLogPolesInt f I hI hlog).d n (n + 1)).val.app U x) y) +
         (Int.negOnePow n : ℤ) •
-          _root_.SheafOfModules.gradedCast
+          SheafOfModules.gradedCast
             (fun k => ((deRhamComplexLogPolesInt f I hI hlog).X k).val.obj U) (add_assoc n m 1).symm
             ((logMul f I hI hlog n (m + 1)).app U x
               (((deRhamComplexLogPolesInt f I hI hlog).d m (m + 1)).val.app U y)) := by
@@ -359,11 +361,11 @@ theorem logMul_leibniz_of_nonneg (n m : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (U : 
     (by push_cast; ring) rfl U _ y _ y' hdx hy
   have hsecond := logMul_app_heq' f I hI hlog a ((b : ℤ) + 1) a (b + 1) rfl (by push_cast; ring) U
     x _ x' _ hx hdy
-  have hcast₁ := (_root_.SheafOfModules.gradedCast_heq
+  have hcast₁ := (SheafOfModules.gradedCast_heq
     (fun k => ((deRhamComplexLogPolesInt f I hI hlog).X k).val.obj U)
     (add_right_comm (a : ℤ) 1 (b : ℤ)) _).trans
       (hfirst.trans (logFormsCast_heq (Nat.add_right_comm a 1 b) _).symm)
-  have hcast₂ := (_root_.SheafOfModules.gradedCast_heq
+  have hcast₂ := (SheafOfModules.gradedCast_heq
     (fun k => ((deRhamComplexLogPolesInt f I hI hlog).X k).val.obj U)
     (add_assoc (a : ℤ) (b : ℤ) 1).symm _).trans hsecond
   have hpiece : ((deRhamComplexLogPolesInt f I hI hlog).X ((a : ℤ) + b + 1)).val.obj U =
@@ -382,7 +384,7 @@ theorem logMul_leibniz_of_nonneg (n m : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (U : 
 /-- **The de Rham complex of log poles as a sheaf of differential graded `f⁻¹𝒪_S`-algebras**,
 with the wedge product of `AlgebraicGeometry.Scheme.Hom.logFormsWedge` and the unit `1`. -/
 def logPolesDifferentialGradedAlgebra :
-    _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (baseRingSheaf f) where
+    SheafOfModules.DifferentialGradedAlgebra.{u, u} (baseRingSheaf f) where
   complex := deRhamComplexLogPolesInt f I hI hlog
   mul := logMul f I hI hlog
   one := logOne f I hI hlog
@@ -440,13 +442,13 @@ def logPolesDifferentialGradedAlgebra :
         rw [bilin_eq_zero_right f _ U x hy0, map_zero,
           bilin_eq_zero_right f _ U _ hy0,
           bilin_eq_zero_right f _ U x (by rw [hy0, map_zero]),
-          _root_.SheafOfModules.gradedCast_zero, _root_.SheafOfModules.gradedCast_zero, smul_zero,
+          SheafOfModules.gradedCast_zero, SheafOfModules.gradedCast_zero, smul_zero,
           add_zero]
     · have hx0 := deRhamComplexLogPolesInt_section_eq_zero f I hI hlog n (by omega) U x
       rw [bilin_eq_zero_left f _ U y hx0, map_zero,
         bilin_eq_zero_left f _ U y (by rw [hx0, map_zero]),
         bilin_eq_zero_left f _ U _ hx0,
-        _root_.SheafOfModules.gradedCast_zero, _root_.SheafOfModules.gradedCast_zero, smul_zero,
+        SheafOfModules.gradedCast_zero, SheafOfModules.gradedCast_zero, smul_zero,
         add_zero]
 
 /-- The underlying complex of `logPolesDifferentialGradedAlgebra` is the de Rham complex of log
@@ -478,8 +480,8 @@ theorem logPolesDifferentialGradedAlgebra_one (U : X.Opensᵒᵖ) :
 /-- **The inclusion `Ω^•_{X/S} ⟶ Ω^•_{X/S}(log Y)` as a homomorphism of sheaves of differential
 graded `f⁻¹𝒪_S`-algebras.** -/
 def logPolesDifferentialGradedAlgebraInclusion :
-    _root_.SheafOfModules.DifferentialGradedAlgebra.Hom
-      (relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f))
+    SheafOfModules.DifferentialGradedAlgebra.Hom
+      (SheafOfModules.relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f))
       (logPolesDifferentialGradedAlgebra f I hI hlog) where
   toHomologicalComplex := deRhamComplexLogPolesIntInclusion f I hI hlog
   map_mul n m U x y := by
@@ -489,8 +491,8 @@ def logPolesDifferentialGradedAlgebraInclusion :
         obtain ⟨b, rfl⟩ := Int.eq_ofNat_of_zero_le hm
         obtain ⟨x', hx⟩ := exists_heq_deRhamPiece f (a : ℤ) hn U x
         obtain ⟨y', hy⟩ := exists_heq_deRhamPiece f (b : ℤ) hm U y
-        have hmul := deRhamDifferentialGradedAlgebra_mul (deRhamAlgebras f)
-          (deRhamDifferential (deRhamAlgebras f)) a b U x y x' y' hx hy
+        have hmul := SheafOfModules.deRhamDifferentialGradedAlgebra_mul (deRhamAlgebras f)
+          (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) a b U x y x' y' hx hy
         have hL := deRhamComplexLogPolesIntInclusion_f_app_heq f I hI hlog ((a : ℤ) + b) (a + b)
           (by push_cast; ring) U _ (formWedge f a b U.unop x' y') hmul
         have hix := deRhamComplexLogPolesIntInclusion_f_app_heq f I hI hlog a a rfl U x x' hx
@@ -501,7 +503,7 @@ def logPolesDifferentialGradedAlgebraInclusion :
       · have hy0 := deRhamComplexInt_section_eq_zero' f m (by omega) U y
         have hy1 : ((deRhamComplexLogPolesIntInclusion f I hI hlog).f m).val.app U y = 0 := by
           rw [hy0, map_zero]
-        have hl : ((relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).mul n
+        have hl : ((SheafOfModules.relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).mul n
             m).app U x y = 0 := bilin_eq_zero_right f _ U x hy0
         refine ((congrArg (fun z => ((deRhamComplexLogPolesIntInclusion f I hI hlog).f
           (n + m)).val.app U z) hl).trans (map_zero _)).trans ?_
@@ -509,7 +511,7 @@ def logPolesDifferentialGradedAlgebraInclusion :
     · have hx0 := deRhamComplexInt_section_eq_zero' f n (by omega) U x
       have hx1 : ((deRhamComplexLogPolesIntInclusion f I hI hlog).f n).val.app U x = 0 := by
         rw [hx0, map_zero]
-      have hl : ((relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).mul n
+      have hl : ((SheafOfModules.relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).mul n
           m).app U x y = 0 := bilin_eq_zero_left f _ U y hx0
       refine ((congrArg (fun z => ((deRhamComplexLogPolesIntInclusion f I hI hlog).f
         (n + m)).val.app U z) hl).trans (map_zero _)).trans ?_
@@ -526,8 +528,9 @@ theorem logPolesDifferentialGradedAlgebraInclusion_toHomologicalComplex :
 `Ω^•_{X/S}(log Y)`. -/
 theorem logPolesDifferentialGradedAlgebraInclusion_one (U : X.Opensᵒᵖ) :
     ((logPolesDifferentialGradedAlgebraInclusion f I hI hlog).toHomologicalComplex.f 0).val.app U
-        ((relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).one.eval U) =
+        ((SheafOfModules.relativeDeRhamDifferentialGradedAlgebra (inverseImageStructureMap f)).one.eval U) =
       (logPolesDifferentialGradedAlgebra f I hI hlog).one.eval U :=
   rfl
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

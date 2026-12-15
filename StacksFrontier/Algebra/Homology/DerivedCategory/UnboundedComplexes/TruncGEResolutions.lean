@@ -66,9 +66,11 @@ and the dual ladder of resolutions of the canonical truncations `τ_{≥ -n} K` 
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -76,7 +78,7 @@ universe v u
 
 section ReplaceTerms
 
-open Opposite ComplexShape HomologicalComplex
+open Opposite ComplexShape _root_.HomologicalComplex
 
 variable {ι : Type*} {c : ComplexShape ι} {A : Type u} [Category.{v} A] [HasZeroMorphisms A]
 
@@ -118,7 +120,7 @@ end ReplaceTerms
 
 section TruncGE
 
-open Opposite ComplexShape HomologicalComplex
+open Opposite ComplexShape _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -482,3 +484,4 @@ public theorem exists_sequence_quasiIso_truncGE (P : ObjectProperty A) [P.Contai
 end TruncGE
 
 end CochainComplex
+end Stacks

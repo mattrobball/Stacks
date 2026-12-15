@@ -69,7 +69,7 @@ end Stacks.RingTheory
 
 namespace AlgebraicGeometry
 
-open Stacks.Cohomology.FormalFunctions AlgebraicGeometry.CoherentAbelian
+open Stacks.Cohomology.FormalFunctions _root_.Stacks.AlgebraicGeometry.CoherentAbelian
 open scoped ModuleCat.Algebra
 
 attribute [local instance] Stacks.Cohomology.AffineBase.baseSectionsAlgebra
@@ -82,9 +82,9 @@ variable (Y : Scheme.{u}) [IsAffine Y]
 affine scheme `Y`, the functor `𝓕 ↦ Γ(Y, 𝓕)` from quasi-coherent `𝒪_Y`-modules to
 `Γ(Y, 𝒪_Y)`-modules is fully faithful: every `Γ(Y, 𝒪_Y)`-linear map of global sections comes
 from a unique morphism of modules. -/
-def fullyFaithfulModuleGlobalSectionsQcoh :
+def _root_.Stacks.AlgebraicGeometry.fullyFaithfulModuleGlobalSectionsQcoh :
     ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙
-      AlgebraicGeometry.moduleGlobalSections Y).FullyFaithful where
+      Stacks.AlgebraicGeometry.moduleGlobalSections Y).FullyFaithful where
   preimage {M N} w :=
     haveI : (M.obj : Y.Modules).IsQuasicoherent := M.property
     haveI : (N.obj : Y.Modules).IsQuasicoherent := N.property
@@ -103,20 +103,20 @@ def fullyFaithfulModuleGlobalSectionsQcoh :
     exact ObjectProperty.hom_ext _ (Stacks.AlgebraicGeometry.ModuleLimits.hom_ext_of_app_top
       (Classical.choose_spec
         (Stacks.AlgebraicGeometry.ModuleLimits.exists_hom_app_top_eq (F := M.obj) (G := N.obj)
-          ((AlgebraicGeometry.moduleGlobalSections Y).map φ.hom).hom)))
+          ((Stacks.AlgebraicGeometry.moduleGlobalSections Y).map φ.hom).hom)))
 
 variable {Y} in
 /-- **A pro-isomorphism of global sections lifts.** On an affine scheme `Y`, two inverse systems
 `(𝓕_n)` and `(𝓖_n)` of quasi-coherent `𝒪_Y`-modules are pro-isomorphic as soon as the inverse
 systems `(Γ(Y, 𝓕_n))` and `(Γ(Y, 𝓖_n))` of `Γ(Y, 𝒪_Y)`-modules are, global sections being fully
 faithful on quasi-coherent modules (`fullyFaithfulModuleGlobalSectionsQcoh`). -/
-def proIsoOfModuleGlobalSections {F G : ℕᵒᵖ ⥤ Y.Modules}
+def _root_.Stacks.AlgebraicGeometry.proIsoOfModuleGlobalSections {F G : ℕᵒᵖ ⥤ Y.Modules}
     (hF : ∀ n, (F.obj n).IsQuasicoherent) (hG : ∀ n, (G.obj n).IsQuasicoherent)
-    (e : InverseSequence.ProIso (F ⋙ AlgebraicGeometry.moduleGlobalSections Y)
-      (G ⋙ AlgebraicGeometry.moduleGlobalSections Y)) :
-    InverseSequence.ProIso F G :=
-  Pro.proIsoWhiskerRight (InverseSequence.ProIso.ofFullyFaithful
-    (fullyFaithfulModuleGlobalSectionsQcoh Y)
+    (e : Stacks.InverseSequence.ProIso (F ⋙ Stacks.AlgebraicGeometry.moduleGlobalSections Y)
+      (G ⋙ Stacks.AlgebraicGeometry.moduleGlobalSections Y)) :
+    Stacks.InverseSequence.ProIso F G :=
+  Stacks.CategoryTheory.Pro.proIsoWhiskerRight (Stacks.InverseSequence.ProIso.ofFullyFaithful
+    (Stacks.AlgebraicGeometry.fullyFaithfulModuleGlobalSectionsQcoh Y)
     (F := (SheafOfModules.isQuasicoherent Y.ringCatSheaf).lift F hF)
     (G := (SheafOfModules.isQuasicoherent Y.ringCatSheaf).lift G hG) e)
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι
@@ -130,8 +130,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y]
 /-- For `f : X ⟶ Y` with `Y` affine, regard `X` as a scheme over `Spec Γ(Y, 𝒪_Y)` through
 `f` followed by `Y ≅ Spec Γ(Y, 𝒪_Y)`. The resulting map `Γ(Y, 𝒪_Y) → Γ(X, 𝒪_X)` on global
 functions is `f^♯` on global sections. -/
-theorem baseRingToSections_isoSpec :
-    baseRingToSections Γ(Y, ⊤) (Over.mk (f ≫ Y.isoSpec.hom)) (op ⊤) = f.appTop.hom := by
+theorem _root_.Stacks.AlgebraicGeometry.baseRingToSections_isoSpec :
+    Stacks.AlgebraicGeometry.baseRingToSections Γ(Y, ⊤) (Over.mk (f ≫ Y.isoSpec.hom)) (op ⊤) = f.appTop.hom := by
   have h : (Scheme.ΓSpecIso Γ(Y, ⊤)).inv ≫ (f ≫ Y.isoSpec.hom).appTop = f.appTop := by
     rw [Scheme.Hom.comp_appTop]
     change (Scheme.ΓSpecIso Γ(Y, ⊤)).inv ≫ Y.toSpecΓ.appTop ≫ f.appTop = f.appTop
@@ -150,15 +150,17 @@ with `Y` affine, the cohomology `Hⁱ(X, 𝓕)`, a `Γ(Y, 𝒪_Y)`-module by res
 `f^♯`, is naturally isomorphic to `Γ(Y, Rⁱf_*𝓕)` for quasi-coherent `𝓕`. This is
 `Stacks.AlgebraicGeometry.HigherDirectImageQcoh.cohomologyIsoGlobalSectionsRightDerivedPushforward`
 with the cohomology of `X` read in the `ℕ`-indexing of `CategoryTheory.Functor.rightDerived`. -/
-def cohomologyIsoSectionsHigherDirectImage [QuasiCompact f] [QuasiSeparated f] (i : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.cohomologyIsoSectionsHigherDirectImage [QuasiCompact f] [QuasiSeparated f] (i : ℕ) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
+        (Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
         ModuleCat.restrictScalars f.appTop.hom ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ) ⋙
-          AlgebraicGeometry.moduleGlobalSections Y :=
+        (@Stacks.CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+          (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance (i : ℤ)) ⋙
+          Stacks.AlgebraicGeometry.moduleGlobalSections Y :=
   Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight
-      (Stacks.DerivedIndexing.rightDerivedIso (AlgebraicGeometry.moduleGlobalSections X) i) _) ≪≫
+      (Stacks.DerivedIndexing.rightDerivedIso (Stacks.AlgebraicGeometry.moduleGlobalSections X) i) _) ≪≫
   Stacks.AlgebraicGeometry.HigherDirectImageQcoh.cohomologyIsoGlobalSectionsRightDerivedPushforward
       (X := X) (S := Y) f (i : ℤ)
 
@@ -167,14 +169,14 @@ def cohomologyIsoSectionsHigherDirectImage [QuasiCompact f] [QuasiSeparated f] (
 system `n ↦ Hⁱ(X, 𝓘ⁿ𝓕)` obtained by applying cohomology to the ideal-power system and restricting
 scalars along `f^♯`: the two `Γ(Y, 𝒪_Y)`-module structures come from equal ring maps
 (`baseRingToSections_isoSpec`). -/
-def cohomologyIdealPowerFunctorIso (I : Ideal Γ(Y, ⊤)) (F : X.Modules) (i : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.cohomologyIdealPowerFunctorIso (I : Ideal Γ(Y, ⊤)) (F : X.Modules) (i : ℕ) :
     cohomologyIdealPowerFunctor I (Over.mk (f ≫ Y.isoSpec.hom)) F i ≅
       Stacks.Duality.idealPowerSystem (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F ⋙
-        (AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
+        (Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
           ModuleCat.restrictScalars f.appTop.hom :=
   (NatIso.ofComponents (G := Stacks.Duality.idealPowerSystem
       (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F ⋙
-        (AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
+        (Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived i ⋙
           ModuleCat.restrictScalars
             (algebraMap Γ(Y, ⊤) Γ((Over.mk (f ≫ Y.isoSpec.hom)).left, ⊤)))
     (fun _ => Iso.refl _) (by
@@ -182,7 +184,7 @@ def cohomologyIdealPowerFunctorIso (I : Ideal Γ(Y, ⊤)) (F : X.Modules) (i : �
       have h : n ≤ m := leOfHom g.unop
       obtain rfl : g = (homOfLE h).op := Subsingleton.elim _ _
       have ht : (Stacks.Duality.idealPowerSystem
-          (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F).map (homOfLE h).op = subHom _ :=
+          (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F).map (homOfLE h).op = Stacks.AlgebraicGeometry.subHom _ :=
         Stacks.Duality.tr_idealPowerSystem (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F h
       simp only [Functor.comp_map, Iso.refl_hom]
       rw [cohomologyIdealPowerFunctor_map, ht]
@@ -190,8 +192,8 @@ def cohomologyIdealPowerFunctorIso (I : Ideal Γ(Y, ⊤)) (F : X.Modules) (i : �
       rfl)) ≪≫
     Functor.isoWhiskerLeft (Stacks.Duality.idealPowerSystem
         (baseIdealSheaf Γ(Y, ⊤) I (f ≫ Y.isoSpec.hom)) F ⋙
-          (AlgebraicGeometry.moduleGlobalSections X).rightDerived i)
-      (ModuleCat.restrictScalarsCongr (baseRingToSections_isoSpec f))
+          (Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived i)
+      (ModuleCat.restrictScalarsCongr (Stacks.AlgebraicGeometry.baseRingToSections_isoSpec f))
 
 end AffineBase
 
@@ -203,17 +205,17 @@ variable {Y : Scheme.{u}} [IsAffine Y]
 ideals with global ideal `J = 𝓙(Y)` and `𝓗` quasi-coherent, the inverse system
 `n ↦ Jⁿ Γ(Y, 𝓗)` is isomorphic to `n ↦ Γ(Y, 𝓙ⁿ𝓗)`, since `Γ(Y, 𝓙ⁿ𝓗) = Jⁿ Γ(Y, 𝓗)`
 (`Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple_obj_affineOpen`). -/
-def idealPowerSmulSystemIsoSections (J : Y.IdealSheafData) (H : Y.Modules) [H.IsQuasicoherent] :
+def _root_.Stacks.AlgebraicGeometry.idealPowerSmulSystemIsoSections (J : Y.IdealSheafData) (H : Y.Modules) [H.IsQuasicoherent] :
     Stacks.RingTheory.idealPowerSmulSystem (J.ideal ⟨⊤, isAffineOpen_top Y⟩)
-        ((AlgebraicGeometry.moduleGlobalSections Y).obj H) ≅
-      Stacks.Duality.idealPowerSystem J H ⋙ AlgebraicGeometry.moduleGlobalSections Y :=
+        ((Stacks.AlgebraicGeometry.moduleGlobalSections Y).obj H) ≅
+      Stacks.Duality.idealPowerSystem J H ⋙ Stacks.AlgebraicGeometry.moduleGlobalSections Y :=
   NatIso.ofComponents (fun n => LinearEquiv.toModuleIso (LinearEquiv.ofEq _ _
       (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple_obj_affineOpen J n.unop H
         ⟨⊤, isAffineOpen_top Y⟩).symm)) (by
     rintro ⟨m⟩ ⟨n⟩ g
     have h : n ≤ m := leOfHom g.unop
     obtain rfl : g = (homOfLE h).op := Subsingleton.elim _ _
-    have ht : (Stacks.Duality.idealPowerSystem J H).map (homOfLE h).op = subHom _ :=
+    have ht : (Stacks.Duality.idealPowerSystem J H).map (homOfLE h).op = Stacks.AlgebraicGeometry.subHom _ :=
       Stacks.Duality.tr_idealPowerSystem J H h
     rw [Functor.comp_map, ht]
     ext x
@@ -229,51 +231,51 @@ pro-isomorphic.
 
 On global sections this is [Stacks, Tag 02OA] part (5), for `X` over `Spec Γ(Y, 𝒪_Y)`, combined
 with [Stacks, Tag 01XK]; it lifts to the systems by `proIsoOfModuleGlobalSections`. -/
-theorem nonempty_proIso_rightDerivedPlus_idealPowerSystem
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_proIso_rightDerivedPlus_idealPowerSystem
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [IsNoetherian Y] [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] (i : ℕ) :
-    Nonempty (ProSeq.of (Stacks.Duality.idealPowerSystem
+    (J : Y.IdealSheafData) (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
+    Nonempty (Stacks.CategoryTheory.ProSeq.of (Stacks.Duality.idealPowerSystem
         (Stacks.Cohomology.FormalFunctions.baseIdealSheaf Γ(Y, ⊤)
           (J.ideal ⟨⊤, isAffineOpen_top Y⟩) (f ≫ Y.isoSpec.hom)) F ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)) ≅
-      ProSeq.of (Stacks.Duality.idealPowerSystem J
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F))) := by
+        (Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))) ≅
+      Stacks.CategoryTheory.ProSeq.of (Stacks.Duality.idealPowerSystem J
+        (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F))) := by
   have : IsNoetherianRing Γ(Y, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Y⟩
-  have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have hFq : F.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent F
   let I₀ := J.ideal ⟨⊤, isAffineOpen_top Y⟩
   let X' : Over (Spec (.of Γ(Y, ⊤))) := Over.mk (f ≫ Y.isoSpec.hom)
   have hX : IsProper X'.hom := by
     change IsProper (f ≫ Y.isoSpec.hom)
     infer_instance
   obtain ⟨-, -, -, -, -, -, ⟨p02⟩⟩ := exists_uniform_bound_cohomology_of_isProper I₀ X' F hX i
-  let G := ((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F
+  let G := ((Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F
   have hGq : G.IsQuasicoherent :=
-    ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus f F hFq i
+    Stacks.AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus f F hFq i
   let S := Stacks.Duality.idealPowerSystem
     (Stacks.Cohomology.FormalFunctions.baseIdealSheaf Γ(Y, ⊤) I₀ (f ≫ Y.isoSpec.hom)) F
   have hS₀ : ∀ n, (S.obj n).IsQuasicoherent := fun n =>
     Stacks.Algebraization.idealPowerMultiple_isQuasicoherent _ n.unop F
   have hS : ∀ n,
-      ((S ⋙ (Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj n).IsQuasicoherent :=
-    fun n => ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus f _ (hS₀ n) i
+      ((S ⋙ (Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj n).IsQuasicoherent :=
+    fun n => Stacks.AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus f _ (hS₀ n) i
   have hT : ∀ n, ((Stacks.Duality.idealPowerSystem J G).obj n).IsQuasicoherent := fun n =>
     Stacks.Algebraization.idealPowerMultiple_isQuasicoherent J n.unop G
   let eF : ModuleCat.of Γ(Y, ⊤) (cohomology X' F i) ≅
-      (AlgebraicGeometry.moduleGlobalSections Y).obj G :=
-    (ModuleCat.restrictScalarsCongr (baseRingToSections_isoSpec f)).app
-        (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F) ≪≫
-      (cohomologyIsoSectionsHigherDirectImage f i).app ⟨F, hFq⟩
-  let N₁ : S ⋙ (Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ) ⋙
-      AlgebraicGeometry.moduleGlobalSections Y ≅ cohomologyIdealPowerFunctor I₀ X' F i :=
+      (Stacks.AlgebraicGeometry.moduleGlobalSections Y).obj G :=
+    (ModuleCat.restrictScalarsCongr (Stacks.AlgebraicGeometry.baseRingToSections_isoSpec f)).app
+        (((Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F) ≪≫
+      (Stacks.AlgebraicGeometry.cohomologyIsoSectionsHigherDirectImage f i).app ⟨F, hFq⟩
+  let N₁ : S ⋙ (Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ)) ⋙
+      Stacks.AlgebraicGeometry.moduleGlobalSections Y ≅ cohomologyIdealPowerFunctor I₀ X' F i :=
     (Functor.isoWhiskerLeft ((SheafOfModules.isQuasicoherent X.ringCatSheaf).lift S hS₀)
-      (cohomologyIsoSectionsHigherDirectImage f i)).symm ≪≫
-      (cohomologyIdealPowerFunctorIso f I₀ F i).symm
+      (Stacks.AlgebraicGeometry.cohomologyIsoSectionsHigherDirectImage f i)).symm ≪≫
+      (Stacks.AlgebraicGeometry.cohomologyIdealPowerFunctorIso f I₀ F i).symm
   let N₂ : Stacks.RingTheory.idealPowerSmulSystem I₀ (cohomology X' F i) ≅
-      Stacks.Duality.idealPowerSystem J G ⋙ AlgebraicGeometry.moduleGlobalSections Y :=
+      Stacks.Duality.idealPowerSystem J G ⋙ Stacks.AlgebraicGeometry.moduleGlobalSections Y :=
     Stacks.RingTheory.idealPowerSmulSystemCongr I₀ eF.toLinearEquiv ≪≫
-      idealPowerSmulSystemIsoSections J G
-  exact ⟨ProSeq.isoOfProIso (proIsoOfModuleGlobalSections hS hT
-    (Pro.proIsoTrans (Pro.proIsoOfNatIso N₁) (Pro.proIsoTrans p02 (Pro.proIsoOfNatIso N₂))))⟩
+      Stacks.AlgebraicGeometry.idealPowerSmulSystemIsoSections J G
+  exact ⟨Stacks.CategoryTheory.ProSeq.isoOfProIso (Stacks.AlgebraicGeometry.proIsoOfModuleGlobalSections hS hT
+    (Stacks.CategoryTheory.Pro.proIsoTrans (Stacks.CategoryTheory.Pro.proIsoOfNatIso N₁) (Stacks.CategoryTheory.Pro.proIsoTrans p02 (Stacks.CategoryTheory.Pro.proIsoOfNatIso N₂))))⟩
 
 end AlgebraicGeometry

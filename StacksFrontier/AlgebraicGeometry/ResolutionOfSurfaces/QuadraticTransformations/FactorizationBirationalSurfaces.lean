@@ -141,12 +141,12 @@ namespace Stacks.ResolutionOfSurfaces
 
 /-- The blowup of a scheme at a reduced closed point. -/
 public abbrev pointBlowUp {A : Scheme.{u}} {a : A} (ha : IsClosed ({a} : Set A)) : Scheme.{u} :=
-  blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
+  AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
 
 /-- The structure morphism of the blowup of a scheme at a reduced closed point. -/
 public abbrev pointBlowUpToBase {A : Scheme.{u}} {a : A} (ha : IsClosed ({a} : Set A)) :
     pointBlowUp ha ⟶ A :=
-  blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
+  AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
 
 /-! ### What the blowup at a closed point of a surface inherits -/
 
@@ -157,7 +157,7 @@ properness of the blowup over a Noetherian base. Regularity and the dimension of
 which are the content of [Stacks, Tag 0AGR], are the two remaining arguments. -/
 public theorem isIntegralRegularSurface_pointBlowUp {A : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) {a : A} (ha : IsClosed ({a} : Set A))
-    (hreg : IsRegular (pointBlowUp ha))
+    (hreg : AlgebraicGeometry.IsRegular (pointBlowUp ha))
     (hdim : topologicalKrullDim (pointBlowUp ha) = 2) :
     IsIntegralRegularSurface (pointBlowUp ha) := by
   have hint := hA.isIntegral
@@ -167,7 +167,7 @@ public theorem isIntegralRegularSurface_pointBlowUp {A : Scheme.{u}}
     LocallyOfFiniteType.isLocallyNoetherian (pointBlowUpToBase ha)
   have hcpt : CompactSpace (pointBlowUp ha) :=
     QuasiCompact.compactSpace_of_compactSpace (pointBlowUpToBase ha)
-  exact ⟨isIntegral_blowUp _ (vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha),
+  exact ⟨AlgebraicGeometry.isIntegral_blowUp _ (vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha),
     ⟨⟩, hreg, hdim⟩
 
 /-- **A factorization through the blowup at a closed point of a locally Noetherian scheme is
@@ -184,9 +184,9 @@ is birational and birationality descends along it. -/
 public theorem isBirational_of_comp_pointBlowUpToBase {A B : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
     (hdim : topologicalKrullDim A = 2) {a : A} (ha : IsClosed ({a} : Set A)) {g : B ⟶ A}
-    (hg : IsBirational g) (ψ : B ⟶ pointBlowUp ha)
-    (hψ : ψ ≫ pointBlowUpToBase ha = g) : IsBirational ψ :=
-  isBirational_of_comp_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hdim a ha) ψ (hψ ▸ hg)
+    (hg : AlgebraicGeometry.IsBirational g) (ψ : B ⟶ pointBlowUp ha)
+    (hψ : ψ ≫ pointBlowUpToBase ha = g) : AlgebraicGeometry.IsBirational ψ :=
+  AlgebraicGeometry.isBirational_of_comp_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hdim a ha) ψ (hψ ▸ hg)
 
 /-! ### The square the source's steps 2 and 3 produce -/
 
@@ -205,14 +205,14 @@ to the blowup by a chain of blowups at closed points, followed by the reduction 
 its last step. -/
 public def HasExceptionalSquareOver (k : Type u) [Field k] {A B : Scheme.{u}} (g : B ⟶ A)
     (a : A) (ha : IsClosed ({a} : Set A)) : Prop :=
-  ∃ (B' : Scheme.{u}) (_ : IsReduced B') (π : B' ⟶ B) (g' : B' ⟶ pointBlowUp ha)
+  ∃ (B' : Scheme.{u}) (_ : AlgebraicGeometry.IsReduced B') (π : B' ⟶ B) (g' : B' ⟶ pointBlowUp ha)
       (_ : IsProper g'),
-    IsBirational g' ∧ g' ≫ pointBlowUpToBase ha = π ≫ g ∧ Function.Surjective π.base ∧
+    AlgebraicGeometry.IsBirational g' ∧ g' ≫ pointBlowUpToBase ha = π ≫ g ∧ Function.Surjective π.base ∧
       ∃ (D : B'.IdealSheafData) (D' : (pointBlowUp ha).IdealSheafData)
-          (e : projectiveLineProj k ≅ D.subscheme)
-          (e' : projectiveLineProj k ≅ D'.subscheme),
-        IsContractionOfExceptionalCurve D π ∧
-          D.IsExceptionalCurveOfFirstKind k e ∧ D'.IsExceptionalCurveOfFirstKind k e' ∧
+          (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme)
+          (e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme),
+        AlgebraicGeometry.IsContractionOfExceptionalCurve D π ∧
+          (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e') ∧
             ((pointBlowUpToBase ha) ⁻¹' {a} : Set (pointBlowUp ha)) ⊆
                 Set.range D'.subschemeι.base ∧
               (∃ x : B, ∀ t : D.subscheme, π (D.subschemeι t) = x) ∧
@@ -244,16 +244,16 @@ alternative of the dichotomy is impossible — it would put `a` in `U` against i
 exceptional curve of `B'` collapses and [Stacks, Tag 0C5J] contracts it. -/
 public theorem exists_comp_eq_pointBlowUpToBase_of_hasExceptionalSquareOver (k : Type u)
     [Field k] (hsec : ConormalSequenceSecondArrow.{u}) {A B : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian A] [IsReduced B] (g : B ⟶ A) [IsProper g]
-    (hg : IsBirational g) (hA : IsRegular A) (U : A.Opens)
+    [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsReduced B] (g : B ⟶ A) [IsProper g]
+    (hg : AlgebraicGeometry.IsBirational g) (hA : AlgebraicGeometry.IsRegular A) (U : A.Opens)
     (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U) (a : A)
     (ha : IsClosed ({a} : Set A)) (haU : a ∉ U)
-    [AlgebraicGeometry.IsNoetherian (pointBlowUp ha)] (hA' : IsRegular (pointBlowUp ha))
+    [AlgebraicGeometry.IsNoetherian (pointBlowUp ha)] (hA' : AlgebraicGeometry.IsRegular (pointBlowUp ha))
     (hdata : HasExceptionalSquareOver k g a ha) :
     ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g := by
   obtain ⟨B', hred, π, g', hprop, hg', hsq, hπ, D, D', e, e', hcontr, hE, hE', hbfib,
     ⟨x, hx⟩, hdich⟩ := hdata
-  have : IsReduced B' := hred
+  have : AlgebraicGeometry.IsReduced B' := hred
   have : IsProper g' := hprop
   obtain ⟨ψ, -, hψ⟩ := exists_comp_eq_of_exceptionalCurveDichotomy k hsec g hg hA U hU haU
     (pointBlowUpToBase ha) g' hg' hA' hsq hπ hcontr hE hE' hbfib x hx hdich
@@ -279,24 +279,24 @@ public theorem factorsAsPointBlowups_of_proper_birational
     (hsec : ConormalSequenceSecondArrow.{u}) (μ : ∀ (A B : Scheme.{u}), (B ⟶ A) → ℕ)
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
-        IsRegular (pointBlowUp ha) ∧ topologicalKrullDim (pointBlowUp ha) = 2)
+        AlgebraicGeometry.IsRegular (pointBlowUp ha) ∧ topologicalKrullDim (pointBlowUp ha) = 2)
     (square : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           HasExceptionalSquareAt g a ha)
     (descent : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           ∀ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g →
             μ (pointBlowUp ha) B ψ < μ A B g)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   classical
   suffices H : ∀ (m : ℕ) (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → μ A B g = m →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → μ A B g = m →
       FactorsAsPointBlowups A Set.univ B g from
     H (μ Y X f) Y X f hY hX hproper hbirational rfl
   intro m

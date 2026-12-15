@@ -54,9 +54,10 @@ conditions.
 * [Stacks Project, Tag 09VU](https://stacks.math.columbia.edu/tag/09VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 open Stacks.Cohomology.CohomologyPresheaf
 
@@ -198,3 +199,4 @@ end DownstreamTerminal
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

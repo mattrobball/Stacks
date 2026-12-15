@@ -28,21 +28,21 @@ section Coefficients
 variable {R : Type u} [CommRing R]
 
 /-- The chain map `N[1] ⟶ N'[1]` induced by a map `u : N ⟶ N'` of modules. -/
-noncomputable def shiftSingleMap {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
-    TwoTermComplexExt.shiftSingle N 1 ⟶ TwoTermComplexExt.shiftSingle N' 1 :=
+noncomputable def _root_.Stacks.TwoTermComplex.shiftSingleMap {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
+    Stacks.TwoTermComplexExt.shiftSingle N 1 ⟶ Stacks.TwoTermComplexExt.shiftSingle N' 1 :=
   (CategoryTheory.shiftFunctor (CochainComplex (ModuleCat.{v} R) ℤ) (1 : ℤ)).map
     ((HomologicalComplex.single (ModuleCat.{v} R) (ComplexShape.up ℤ) 0).map u)
 
 /-- The degree `-1` term of `N[1]` is `N`. -/
-noncomputable def shiftSingleXNegOne (N : ModuleCat.{v} R) :
-    (TwoTermComplexExt.shiftSingle N 1).X (-1) ≅ N :=
+noncomputable def _root_.Stacks.TwoTermComplex.shiftSingleXNegOne (N : ModuleCat.{v} R) :
+    (Stacks.TwoTermComplexExt.shiftSingle N 1).X (-1) ≅ N :=
   HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N
 
 /-- In the one degree where `N[1]` is nonzero, `N[1] ⟶ N'[1]` is `u`. -/
-theorem shiftSingleMap_f_neg_one {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
-    (shiftSingleMap u).f (-1) =
-      (shiftSingleXNegOne N).hom ≫ u ≫ (shiftSingleXNegOne N').inv := by
-  have h : (shiftSingleMap u).f (-1) =
+theorem _root_.Stacks.TwoTermComplex.shiftSingleMap_f_neg_one {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
+    (Stacks.TwoTermComplex.shiftSingleMap u).f (-1) =
+      (Stacks.TwoTermComplex.shiftSingleXNegOne N).hom ≫ u ≫ (Stacks.TwoTermComplex.shiftSingleXNegOne N').inv := by
+  have h : (Stacks.TwoTermComplex.shiftSingleMap u).f (-1) =
       ((HomologicalComplex.single (ModuleCat.{v} R) (ComplexShape.up ℤ) 0).map u).f 0 := rfl
   rw [h, HomologicalComplex.single_map_f_self]
   rfl
@@ -51,19 +51,19 @@ variable [Small.{v} R]
 
 /-- The comparison isomorphism `Q(N[1]) ≅ (N[0])⟦1⟧` between the two ways of placing a module
 in degree `-1` of the derived category. -/
-noncomputable def singleShiftIso (N : ModuleCat.{v} R) :
-    DerivedCategory.Q.obj (TwoTermComplexExt.shiftSingle N 1) ≅
+noncomputable def _root_.Stacks.TwoTermComplex.singleShiftIso (N : ModuleCat.{v} R) :
+    DerivedCategory.Q.obj (Stacks.TwoTermComplexExt.shiftSingle N 1) ≅
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N)⟦(1 : ℤ)⟧ :=
   ((DerivedCategory.Q (C := ModuleCat.{v} R)).commShiftIso (1 : ℤ)).app
     ((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).obj N)
 
 omit [Small.{v} R] in
 /-- The comparison isomorphism `Q(N[1]) ≅ (N[0])⟦1⟧` is natural in `N`. -/
-theorem singleShiftIso_naturality {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
-    (singleShiftIso N).hom ≫
+theorem _root_.Stacks.TwoTermComplex.singleShiftIso_naturality {N N' : ModuleCat.{v} R} (u : N ⟶ N') :
+    (Stacks.TwoTermComplex.singleShiftIso N).hom ≫
         (CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{v} R)) (1 : ℤ)).map
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).map u) =
-      DerivedCategory.Q.map (shiftSingleMap u) ≫ (singleShiftIso N').hom :=
+      DerivedCategory.Q.map (Stacks.TwoTermComplex.shiftSingleMap u) ≫ (Stacks.TwoTermComplex.singleShiftIso N').hom :=
   (((DerivedCategory.Q (C := ModuleCat.{v} R)).commShiftIso (1 : ℤ)).hom.naturality
     ((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).map u)).symm
 
@@ -76,56 +76,56 @@ Morphisms out of `L` in `D(R)` are homotopy classes of chain maps because `L⁰`
 (Stacks 0ALN part (1)), so a class in `Ext¹_R(K, N)` is a map `L⁻¹ → N`, and its image in
 `Ext¹_R(K, N')` vanishes exactly when the composite with `u` is null-homotopic, which is the
 assumed factorization. -/
-theorem ext_one_map_eq_zero_of_forall_factorization
+theorem _root_.Stacks.TwoTermComplex.ext_one_map_eq_zero_of_forall_factorization
     {K : DerivedCategory (ModuleCat.{v} R)}
     (L : CochainComplex (ModuleCat.{v} R) ℤ)
     [L.IsStrictlyGE (-1)] [L.IsStrictlyLE 0] [Projective (L.X 0)]
     (e : DerivedCategory.Q.obj L ≅ K)
     {N N' : ModuleCat.{v} R} (u : N ⟶ N')
     (hfac : ∀ φ : L.X (-1) ⟶ N, ∃ ψ : L.X 0 ⟶ N', L.d (-1) 0 ≫ ψ = φ ≫ u)
-    (ξ : DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1) :
+    (ξ : Stacks.CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1) :
     ξ ≫ (CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{v} R)) (1 : ℤ)).map
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).map u) = 0 := by
   have hLpos : ∀ i : ℤ, 0 < i → IsZero (L.X i) := fun i hi =>
     CochainComplex.isZero_of_isStrictlyLE L 0 i hi
-  have hTzero : ∀ i ≤ (-2 : ℤ), IsZero ((TwoTermComplexExt.shiftSingle N 1).X i) := by
+  have hTzero : ∀ i ≤ (-2 : ℤ), IsZero ((Stacks.TwoTermComplexExt.shiftSingle N 1).X i) := by
     intro i hi
-    exact TwoTermComplexExt.isZero_shiftSingle_X (by omega)
+    exact Stacks.TwoTermComplexExt.isZero_shiftSingle_X (by omega)
   -- Represent the class by a chain map `L ⟶ N[1]`.
-  set ζ : TwoTermComplexExt.ExtMod L N 1 := e.hom ≫ ξ ≫ (singleShiftIso N).inv with hζ
+  set ζ : Stacks.TwoTermComplexExt.ExtMod L N 1 := e.hom ≫ ξ ≫ (Stacks.TwoTermComplex.singleShiftIso N).inv with hζ
   obtain ⟨fK, hfK⟩ :=
-    (TwoTermComplexExt.toHomD_bijective L (TwoTermComplexExt.shiftSingle N 1) hLpos
+    (Stacks.TwoTermComplexExt.toHomD_bijective L (Stacks.TwoTermComplexExt.shiftSingle N 1) hLpos
       inferInstance hTzero).2 ζ
   obtain ⟨f, hf⟩ :=
     (HomotopyCategory.quotient (ModuleCat.{v} R) (ComplexShape.up ℤ)).map_surjective fK
   have hζf : ζ = DerivedCategory.Q.map f := by
-    have hfK' : TwoTermComplexExt.toHomD fK = ζ := hfK
-    rw [← hfK', ← hf, TwoTermComplexExt.toHomD_quotient_map]
+    have hfK' : Stacks.TwoTermComplexExt.toHomD fK = ζ := hfK
+    rw [← hfK', ← hf, Stacks.TwoTermComplexExt.toHomD_quotient_map]
   -- The factorization hypothesis, applied to the degree `-1` component.
-  obtain ⟨ψ, hψ⟩ := hfac (f.f (-1) ≫ (shiftSingleXNegOne N).hom)
+  obtain ⟨ψ, hψ⟩ := hfac (f.f (-1) ≫ (Stacks.TwoTermComplex.shiftSingleXNegOne N).hom)
   -- The composite chain map `L ⟶ N'[1]` is null-homotopic.
-  have hneg : (f ≫ shiftSingleMap u).f (-1) =
-      L.d (-1) 0 ≫ (ψ ≫ (shiftSingleXNegOne N').inv) +
-        (0 : L ⟶ TwoTermComplexExt.shiftSingle N' 1).f (-1) := by
-    rw [HomologicalComplex.comp_f, shiftSingleMap_f_neg_one, HomologicalComplex.zero_f,
+  have hneg : (f ≫ Stacks.TwoTermComplex.shiftSingleMap u).f (-1) =
+      L.d (-1) 0 ≫ (ψ ≫ (Stacks.TwoTermComplex.shiftSingleXNegOne N').inv) +
+        (0 : L ⟶ Stacks.TwoTermComplexExt.shiftSingle N' 1).f (-1) := by
+    rw [HomologicalComplex.comp_f, Stacks.TwoTermComplex.shiftSingleMap_f_neg_one, HomologicalComplex.zero_f,
       add_zero, ← Category.assoc (L.d (-1) 0) ψ, hψ]
     simp only [Category.assoc]
-  have hzero0 : (f ≫ shiftSingleMap u).f 0 =
-      (ψ ≫ (shiftSingleXNegOne N').inv) ≫ (TwoTermComplexExt.shiftSingle N' 1).d (-1) 0 +
-        (0 : L ⟶ TwoTermComplexExt.shiftSingle N' 1).f 0 :=
-    (TwoTermComplexExt.isZero_shiftSingle_X
+  have hzero0 : (f ≫ Stacks.TwoTermComplex.shiftSingleMap u).f 0 =
+      (ψ ≫ (Stacks.TwoTermComplex.shiftSingleXNegOne N').inv) ≫ (Stacks.TwoTermComplexExt.shiftSingle N' 1).d (-1) 0 +
+        (0 : L ⟶ Stacks.TwoTermComplexExt.shiftSingle N' 1).f 0 :=
+    (Stacks.TwoTermComplexExt.isZero_shiftSingle_X
       (N := N') (j := (1 : ℤ)) (i := (0 : ℤ)) (by omega)).eq_of_tgt _ _
-  have hzero : DerivedCategory.Q.map (f ≫ shiftSingleMap u) = 0 := by
-    obtain ⟨H⟩ := nonempty_homotopy_of_twoTerm_components
-      (f := f ≫ shiftSingleMap u) (g := 0)
-      (ψ ≫ (shiftSingleXNegOne N').inv) hneg hzero0
+  have hzero : DerivedCategory.Q.map (f ≫ Stacks.TwoTermComplex.shiftSingleMap u) = 0 := by
+    obtain ⟨H⟩ := Stacks.TwoTermComplex.nonempty_homotopy_of_twoTerm_components
+      (f := f ≫ Stacks.TwoTermComplex.shiftSingleMap u) (g := 0)
+      (ψ ≫ (Stacks.TwoTermComplex.shiftSingleXNegOne N').inv) hneg hzero0
     simpa using DerivedCategory.Q_map_eq_of_homotopy (ModuleCat.{v} R) H
   -- Transport back through the comparison isomorphisms.
   rw [← cancel_epi e.hom]
-  have key : e.hom ≫ ξ = ζ ≫ (singleShiftIso N).hom := by
+  have key : e.hom ≫ ξ = ζ ≫ (Stacks.TwoTermComplex.singleShiftIso N).hom := by
     rw [hζ, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [Limits.comp_zero, ← Category.assoc, key, Category.assoc,
-    singleShiftIso_naturality u, hζf, ← Category.assoc, ← Functor.map_comp, hzero,
+    Stacks.TwoTermComplex.singleShiftIso_naturality u, hζf, ← Category.assoc, ← Functor.map_comp, hzero,
     Limits.zero_comp]
 
 end Coefficients
@@ -134,7 +134,7 @@ end TwoTermComplex
 
 namespace Stacks.LocalCohomology.UniformityIII
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section PowQuotModule
 

@@ -57,37 +57,39 @@ other factor is an isomorphism is one.
 * [Stacks Project, Tag 02FV](https://stacks.math.columbia.edu/tag/02FV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An isomorphism away from the centre, for a factor of the modification -/
 
 /-- **A factor of a morphism which is an isomorphism away from a closed subset is an isomorphism
 away from its preimage, provided the other factor is.** -/
-public theorem isIso_morphismRestrict_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem isIso_morphismRestrict_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (U : Z.Opens) (hfg : IsIso ((f ≫ g) ∣_ U)) (hg : IsIso (g ∣_ U)) :
     IsIso (f ∣_ g ⁻¹ᵁ U) :=
   @IsIso.of_isIso_fac_right _ _ _ _ _ (g ∣_ U) (f ∣_ g ⁻¹ᵁ U) ((f ≫ g) ∣_ U) hg hfg
-    (morphismRestrict_comp f g U).symm
+    (AlgebraicGeometry.morphismRestrict_comp f g U).symm
 
 /-- The complement of the support of the inverse image of an ideal sheaf is the preimage of the
 complement of its support. -/
-public theorem preimage_compl_support_eq {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) :
+public theorem preimage_compl_support_eq {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) :
     f ⁻¹ᵁ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : Y.Opens) =
       (⟨(I.comap f).supportᶜ, (I.comap f).support.isClosed.isOpen_compl⟩ : X.Opens) := by
   refine TopologicalSpace.Opens.ext ?_
   change f.base ⁻¹' (I.support : Set Y)ᶜ = ((I.comap f).support : Set X)ᶜ
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   rfl
 
 /-- **The comparison morphism of two almost blowup squares with the same centre is an isomorphism
 away from the exceptional subscheme.** -/
-public theorem isIso_morphismRestrict_of_isAlmostBlowUpSquare {X X' X'' : Scheme.{u}}
+public theorem isIso_morphismRestrict_of_isAlmostBlowUpSquare {X X' X'' : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (b : X' ⟶ X) (b' : X'' ⟶ X) (i : X'' ⟶ X')
     (hb : IsAlmostBlowUpSquare I b) (hb' : IsAlmostBlowUpSquare I b')
     (hi : i ≫ b = b') :
@@ -97,7 +99,7 @@ public theorem isIso_morphismRestrict_of_isAlmostBlowUpSquare {X X' X'' : Scheme
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Objects and morphisms of the site from schemes and morphisms of schemes -/
 
@@ -146,7 +148,7 @@ public theorem isPullback_iff_of_isClosedImmersion_refinement
     (i : X' ⟶ Xk) (j : E ⟶ Ek)
     (hi : i ≫ bk = b) (hj : j ≫ ek = e) (hwk : ek ≫ z = dk ≫ bk)
     (Ik : ((BigHOver.toScheme B S hS).obj Xk).IdealSheafData)
-    (hci : IsClosedImmersion ((BigHOver.toScheme B S hS).map i))
+    (hci : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map i))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map i))
     (hprin : Stacks.Divisors.IsLocallyPrincipal Ik)
     (hiso : IsIso ((BigHOver.toScheme B S hS).map i ∣_
@@ -213,15 +215,15 @@ public theorem isPullback_of_isAlmostBlowUpSquare_of_isPullback
     exists_isAlmostBlowUpSquare_closedImmersion_to_both I hI
       ((BigHOver.toScheme B S hS).map b₁) ((BigHOver.toScheme B S hS).map b₂) hb₁ hb₂
   -- the refinement as an object of the site
-  have : LocallyOfFinitePresentation bW := hbW.finitePresentation.1
-  have : QuasiCompact bW := hbW.finitePresentation.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation bW := hbW.finitePresentation.1
+  have : AlgebraicGeometry.QuasiCompact bW := hbW.finitePresentation.2.1
   have hW : B.Contains W :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact bW X.left.property
   set XW : BigHOver B S hS := BigHOver.mk B S hS hW (bW ≫ B.inclusion.map X.hom) with hXW
   set bWs : XW ⟶ X := homOfScheme B S hS bW rfl with hbWs
   have hbWmap : (BigHOver.toScheme B S hS).map bWs = bW := rfl
   -- the exceptional corner of the refinement
-  set EW : BigHOver B S hS := pullback bWs z with hEW
+  set EW : BigHOver B S hS := Limits.pullback bWs z with hEW
   set dW : EW ⟶ XW := pullback.fst bWs z with hdW
   set eW : EW ⟶ Z := pullback.snd bWs z with heW
   have hpbW : IsPullback dW eW bWs z := IsPullback.of_hasPullback bWs z
@@ -233,7 +235,7 @@ public theorem isPullback_of_isAlmostBlowUpSquare_of_isPullback
       (hb' : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b'))
       (hsq' : IsPullback e' d' z b')
       (i : W ⟶ (BigHOver.toScheme B S hS).obj X')
-      (hcii : IsClosedImmersion i) (hcompi : i ≫ (BigHOver.toScheme B S hS).map b' = bW),
+      (hcii : AlgebraicGeometry.IsClosedImmersion i) (hcompi : i ≫ (BigHOver.toScheme B S hS).map b' = bW),
       IsPullback (F.map z.op) (F.map b'.op) (F.map e'.op) (F.map d'.op) ↔
         IsPullback (F.map z.op) (F.map bWs.op) (F.map eW.op) (F.map dW.op) := by
     intro X' E' b' d' e' hb' hsq' i hcii hcompi
@@ -262,9 +264,9 @@ public theorem isPullback_of_isAlmostBlowUpSquare_of_isPullback
       exact hpbW
     -- the data of the refinement step
     have := hcii
-    have : LocallyOfFinitePresentation bS := hb'.finitePresentation.1
-    have : QuasiCompact bS := hb'.finitePresentation.2.1
-    have : QuasiSeparated bS := hb'.finitePresentation.2.2
+    have : AlgebraicGeometry.LocallyOfFinitePresentation bS := hb'.finitePresentation.1
+    have : AlgebraicGeometry.QuasiCompact bS := hb'.finitePresentation.2.1
+    have : AlgebraicGeometry.QuasiSeparated bS := hb'.finitePresentation.2.2
     have hfpi : FinitePresentation i := by
       refine finitePresentation_of_comp i bS ?_
       rw [hcompi]
@@ -281,7 +283,7 @@ public theorem isPullback_of_isAlmostBlowUpSquare_of_isPullback
       Over.isoMk (hsq'.map (BigHOver.toScheme B S hS)).flip.isoPullback
         ((hsq'.map (BigHOver.toScheme B S hS)).flip.isoPullback_hom_fst)
     have h3' : Over.mk (I.comap bS).subschemeι ≅ Over.mk (pullback.fst bS I.subschemeι) :=
-      Over.isoMk (I.comapIso bS) (Scheme.IdealSheafData.comapIso_hom_fst I bS)
+      Over.isoMk (I.comapIso bS) (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I bS)
     exact ⟨h1' ≪≫ pullbackOverIso bS ((BigHOver.toScheme B S hS).map z) I.subschemeι ez ≪≫
       h3'.symm⟩
   exact (key X'₂ E₂ b₂ d₂ e₂ hb₂ hsq₂s i₂ hci₂ hcomp₂).2
@@ -292,3 +294,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

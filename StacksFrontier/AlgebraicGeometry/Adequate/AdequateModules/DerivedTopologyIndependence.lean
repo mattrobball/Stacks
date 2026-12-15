@@ -101,18 +101,18 @@ namespace AlgebraicGeometry
 /-- **A covering sieve of a localized big site contains a `τ`-covering family.** A covering
 sieve of the localization at `S` of a big `τ`-site contains one of the site's chosen covering
 families of the underlying scheme, read over `S`, and that family is a `τ`-covering of schemes. -/
-theorem exists_ofArrows_le_of_mem_overTopology (τ : CoveringTopology) (C : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ C) {U : Over (base C S hS)} {R : Sieve U}
-    (hR : R ∈ overTopology τ C S hS U) :
-    ∃ (I : Type (u + 1)) (X : I → Over (base C S hS)) (f : ∀ i, X i ⟶ U),
-      Presieve.ofArrows (fun i => (overToSlice τ C S hS ⋙ Over.forget S).obj (X i))
-          (fun i => (overToSlice τ C S hS ⋙ Over.forget S).map (f i)) ∈
-        Scheme.precoverage (coveringMorphismProperty τ) U.left.obj ∧
+theorem _root_.Stacks.AlgebraicGeometry.exists_ofArrows_le_of_mem_overTopology (τ : Stacks.AlgebraicGeometry.CoveringTopology) (C : Stacks.AlgebraicGeometry.BigSite.{u} τ)
+    (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ C) {U : Over (Stacks.AlgebraicGeometry.base C S hS)} {R : Sieve U}
+    (hR : R ∈ Stacks.AlgebraicGeometry.overTopology τ C S hS U) :
+    ∃ (I : Type (u + 1)) (X : I → Over (Stacks.AlgebraicGeometry.base C S hS)) (f : ∀ i, X i ⟶ U),
+      Presieve.ofArrows (fun i => (Stacks.AlgebraicGeometry.overToSlice τ C S hS ⋙ Over.forget S).obj (X i))
+          (fun i => (Stacks.AlgebraicGeometry.overToSlice τ C S hS ⋙ Over.forget S).map (f i)) ∈
+        Scheme.precoverage (Stacks.AlgebraicGeometry.coveringMorphismProperty τ) U.left.obj ∧
       Sieve.generate (Presieve.ofArrows X f) ≤ R := by
-  rw [mem_overTopology_iff] at hR
-  obtain ⟨E, hE, hER⟩ := exists_isCovering_refining_sieve τ C hR
+  rw [Stacks.AlgebraicGeometry.mem_overTopology_iff] at hR
+  obtain ⟨E, hE, hER⟩ := Stacks.AlgebraicGeometry.exists_isCovering_refining_sieve τ C hR
   refine ⟨E.I₀, fun i => Over.mk (E.f i ≫ U.hom), fun i => Over.homMk (E.f i),
-    mem_precoverage_of_isCovering τ C E hE, ?_⟩
+    Stacks.AlgebraicGeometry.mem_precoverage_of_isCovering τ C E hE, ?_⟩
   rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
   intro i
   exact (Sieve.overEquiv_iff R (E.f i)).1 (hER _ _ (Presieve.ofArrows.mk i))
@@ -121,24 +121,24 @@ theorem exists_ofArrows_le_of_mem_overTopology (τ : CoveringTopology) (C : BigS
 covering families.** A covering sieve contains a `τ`-covering family
 (`AlgebraicGeometry.exists_ofArrows_le_of_mem_overTopology`), and a `τ`-covering is an fpqc
 covering, its members being flat and locally of finite presentation. -/
-theorem overTopology_le_fpqc (τ : CoveringTopology) (C : BigSite.{u} τ) (S : Scheme.{u})
-    (hS : S.size < cutoff τ C) :
-    overTopology τ C S hS ≤
-      (Scheme.fpqcPrecoverage.{u}.comap (overToSlice τ C S hS ⋙ Over.forget S)).toGrothendieck := by
+theorem _root_.Stacks.AlgebraicGeometry.overTopology_le_fpqc (τ : Stacks.AlgebraicGeometry.CoveringTopology) (C : Stacks.AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ C) :
+    Stacks.AlgebraicGeometry.overTopology τ C S hS ≤
+      (Scheme.fpqcPrecoverage.{u}.comap (Stacks.AlgebraicGeometry.overToSlice τ C S hS ⋙ Over.forget S)).toGrothendieck := by
   intro U R hR
-  obtain ⟨I, X, f, hmem, hle⟩ := exists_ofArrows_le_of_mem_overTopology τ C S hS hR
+  obtain ⟨I, X, f, hmem, hle⟩ := Stacks.AlgebraicGeometry.exists_ofArrows_le_of_mem_overTopology τ C S hS hR
   refine GrothendieckTopology.superset_covering _ hle
     (Precoverage.generate_mem_toGrothendieck ?_)
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
   exact le_trans (Scheme.precoverage_mono
-      (coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ))
+      (Stacks.AlgebraicGeometry.coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ))
     Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hmem
 
 end AlgebraicGeometry
 
 namespace Stacks.Adequate
 
-variable {τ τ' : CoveringTopology} {S : Scheme.{u}}
+variable {τ τ' : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- **A covering sieve of a chosen big site contains a `τ`-covering family**: a family of
 morphisms of the site whose underlying morphisms of schemes form a `τ`-covering. This is
@@ -149,10 +149,10 @@ theorem BigSite.exists_ofArrows_le_of_mem_topology (B : BigSite τ S) :
       ∃ (I : Type (u + 1)) (X : I → B.category) (f : ∀ i, X i ⟶ U),
         Presieve.ofArrows (fun i => (B.toOver ⋙ Over.forget S).obj (X i))
             (fun i => (B.toOver ⋙ Over.forget S).map (f i)) ∈
-          Scheme.precoverage (coveringMorphismProperty τ) U.left.obj ∧
+          Scheme.precoverage (AlgebraicGeometry.coveringMorphismProperty τ) U.left.obj ∧
         Sieve.generate (Presieve.ofArrows X f) ≤ R := by
   obtain ⟨C, hC, rfl⟩ := B.exists_eq_ofAmbient
-  exact fun hR => exists_ofArrows_le_of_mem_overTopology τ C S hC hR
+  exact fun hR => AlgebraicGeometry.exists_ofArrows_le_of_mem_overTopology τ C S hC hR
 
 /-- **A `τ`-covering family of a chosen big site generates a covering sieve**, the family being
 given by the membership of its underlying family of schemes in the `τ`-precoverage. -/
@@ -160,7 +160,7 @@ theorem BigSite.generate_mem_topology_of_ofArrows_mem (B : BigSite τ S) {U : B.
     {I : Type*} (X : I → B.category) (f : ∀ i, X i ⟶ U)
     (h : Presieve.ofArrows (fun i => (B.toOver ⋙ Over.forget S).obj (X i))
         (fun i => (B.toOver ⋙ Over.forget S).map (f i)) ∈
-      Scheme.precoverage (coveringMorphismProperty τ) U.left.obj) :
+      Scheme.precoverage (AlgebraicGeometry.coveringMorphismProperty τ) U.left.obj) :
     Sieve.generate (Presieve.ofArrows X f) ∈ B.topology U := by
   obtain ⟨hsurj, hprop⟩ := (Scheme.ofArrows_mem_precoverage_iff _).1 h
   exact sieve_generate_mem_topology_of_coveringMorphismProperty B X f hprop hsurj
@@ -175,13 +175,13 @@ theorem BigSite.le_topology_of_isFiner (B : BigSite τ S) (h : τ.IsFiner τ')
       ∃ (I : Type (u + 1)) (X : I → B.category) (f : ∀ i, X i ⟶ U),
         Presieve.ofArrows (fun i => (B.toOver ⋙ Over.forget S).obj (X i))
             (fun i => (B.toOver ⋙ Over.forget S).map (f i)) ∈
-          Scheme.precoverage (coveringMorphismProperty τ') U.left.obj ∧
+          Scheme.precoverage (AlgebraicGeometry.coveringMorphismProperty τ') U.left.obj ∧
         Sieve.generate (Presieve.ofArrows X f) ≤ R) :
     J' ≤ B.topology := by
   intro U R hR
   obtain ⟨I, X, f, hmem, hle⟩ := hJ' hR
   exact B.topology.superset_covering hle
-    (B.generate_mem_topology_of_ofArrows_mem X f (coveringPrecoverage_le_of_isFiner h _ hmem))
+    (B.generate_mem_topology_of_ofArrows_mem X f (AlgebraicGeometry.coveringPrecoverage_le_of_isFiner h _ hmem))
 
 /-- **The topology of a chosen big site is coarser than the one generated by its fpqc covering
 families.** This is `AlgebraicGeometry.overTopology_le_fpqc` read through the five cases of the
@@ -189,7 +189,7 @@ field `Stacks.Adequate.BigSite.chosen`. -/
 theorem BigSite.topology_le_fpqcPrecoverageOn (B : BigSite τ S) :
     B.topology ≤ (fpqcPrecoverageOn B).toGrothendieck := by
   obtain ⟨C, hC, rfl⟩ := B.exists_eq_ofAmbient
-  exact overTopology_le_fpqc τ C S hC
+  exact AlgebraicGeometry.overTopology_le_fpqc τ C S hC
 
 namespace BigSite.Coarsening
 
@@ -277,9 +277,9 @@ def derivedAdequateCoarseningEquivalence
       (Stacks.SheafOfModules.Tensor.ringSheaf (commRingStructureSheaf (B := B)))) :=
     (inferInstance : HasDerivedCategory.{d} (SheafOfModules.{u} B.structureSheaf))
   letI : HasDerivedCategory.{d'} (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (commRingStructureSheaf (B := B))).ofLE c.le)) :=
+      ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (commRingStructureSheaf (B := B)))) c.le))) :=
     (inferInstance : HasDerivedCategory.{d'} (SheafOfModules.{u} c.site.structureSheaf))
-  haveI : ObjectProperty.IsWeakSerreClass (C := SheafOfModules.{u}
+  haveI : CategoryTheory.ObjectProperty.IsWeakSerreClass (C := SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (commRingStructureSheaf (B := B))))
       (adequate.{u, u} B) :=
     adequate_isWeakSerreClass B
@@ -289,7 +289,7 @@ def derivedAdequateCoarseningEquivalence
       (fun U hU p hp F hF =>
         haveI : IsAffine U.left.obj := hU
         B.isZero_rightDerived_sections_of_isAdequate.{u, u} F hF U p hp)).trans
-    (ObjectProperty.equivalenceOfEq
+    (CategoryTheory.ObjectProperty.equivalenceOfEq
       (congrArg DerivedCategoryB.derivedCategoryB
         (c.adequate_site_eq_imageOfLE (adequateIsFineSheaf.{u, u} c))))
 
@@ -342,7 +342,7 @@ def BigSite.derivedAdequateTopologyEquivalence (B : BigSite τ S) (B' : BigSite 
       (BigSite.derivedAdequate.{u, u, d'} B').FullSubcategory :=
   if h : τ.IsFiner τ' then B.derivedAdequateEquivalenceOfIsFiner B' hcut h
   else (B'.derivedAdequateEquivalenceOfIsFiner B hcut.symm (by
-    simp only [CoveringTopology.IsFiner] at h ⊢; omega)).symm
+    simp only [AlgebraicGeometry.CoveringTopology.IsFiner] at h ⊢; omega)).symm
 
 end Stacks.Adequate
 

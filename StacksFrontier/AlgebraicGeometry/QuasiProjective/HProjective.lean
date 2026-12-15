@@ -108,16 +108,18 @@ two are the same morphism by `rfl`, so no transport appears below.
 * [Stacks Project, Tag 01OE](https://stacks.math.columbia.edu/tag/01OE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.SymGraded
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- **Stacks Project, Tag 01W9, first clause.** An H-projective morphism is
 H-quasi-projective: the closed immersion into `ℙⁿ_S` witnessing H-projectivity is an immersion,
@@ -141,7 +143,7 @@ theorem IsProjectiveMorphism.isProjective (hf : IsProjectiveMorphism f) : IsProj
   obtain ⟨n, i, hi, hif⟩ := hf
   have := hi
   have hclosed :
-      IsClosedImmersion (i ≫ (projectiveBundleIsoProjectiveSpace (X := S) n).inv) :=
+      AlgebraicGeometry.IsClosedImmersion (i ≫ (projectiveBundleIsoProjectiveSpace (X := S) n).inv) :=
     inferInstance
   have hcomm : (i ≫ (projectiveBundleIsoProjectiveSpace (X := S) n).inv) ≫
       (freeProjectiveBundle (X := S) n).toBase = f := by
@@ -164,17 +166,17 @@ The base carries no quasi-compactness or quasi-separatedness hypothesis; see the
 notes of this file. -/
 @[stacks 0BCL "(2)", ega "II 5.5.3" "(i)+(ii) in H-form", ega "II 7.3.9" "special case"]
 theorem isProjectiveMorphism_iff_isHQuasiProjective_and_isProper :
-    IsProjectiveMorphism f ↔ IsHQuasiProjective f ∧ IsProper f := by
+    IsProjectiveMorphism f ↔ IsHQuasiProjective f ∧ AlgebraicGeometry.IsProper f := by
   refine ⟨fun hf => ⟨hf.isHQuasiProjective, isProper_of_isProjectiveMorphism f hf⟩, ?_⟩
   rintro ⟨⟨n, i, hi, -, hif⟩, hf⟩
   have := hi
   have := isProper_projectiveSpaceOver n S
-  have hcomp : IsProper (i ≫ (projectiveSpaceOver n S ↘ S)) := by
+  have hcomp : AlgebraicGeometry.IsProper (i ≫ (projectiveSpaceOver n S ↘ S)) := by
     rw [show i ≫ (projectiveSpaceOver n S ↘ S) = f from hif]
     exact hf
   have := hcomp
-  have := IsProper.of_comp i (projectiveSpaceOver n S ↘ S)
-  exact ⟨n, i, IsClosedImmersion.of_isPreimmersion i i.isClosedMap.isClosed_range, hif⟩
+  have := AlgebraicGeometry.IsProper.of_comp i (projectiveSpaceOver n S ↘ S)
+  exact ⟨n, i, AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion i i.isClosedMap.isClosed_range, hif⟩
 
 /-- **Stacks Project, Tag 01WA.** An H-quasi-projective morphism factors as an open immersion
 followed by an H-projective morphism.
@@ -186,19 +188,19 @@ subscheme of `ℙⁿ_S`, so its structure morphism `X' ⟶ S` is H-projective. -
 @[stacks 01WA]
 theorem exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective
     (hf : IsHQuasiProjective f) :
-    ∃ (X' : Scheme.{u}) (j : X ⟶ X') (p : X' ⟶ S),
-      IsOpenImmersion j ∧ IsProjectiveMorphism p ∧ j ≫ p = f := by
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (j : X ⟶ X') (p : X' ⟶ S),
+      AlgebraicGeometry.IsOpenImmersion j ∧ IsProjectiveMorphism p ∧ j ≫ p = f := by
   obtain ⟨n, i, hi, hqc, hif⟩ := hf
   have := hi
   refine ⟨i.image, i.toImage, i.imageι ≫ (projectiveSpaceOver n S ↘ S),
     isOpenImmersion_toImage i (.inl hqc), ⟨n, i.imageι, inferInstance, rfl⟩, ?_⟩
-  rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   exact hif
 
 /-- **An isomorphism of the base carries projective space over one to projective space over the
 other.** Both are base changes of the integral model `ℙⁿ_ℤ` along the unique morphisms to the
 terminal scheme, so the isomorphism is the one induced on the fibre products. -/
-noncomputable def projectiveSpaceOverCongr (n : ℕ) {Y Z : Scheme.{u}} (e : Y ≅ Z) :
+noncomputable def projectiveSpaceOverCongr (n : ℕ) {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ Z) :
     projectiveSpaceOver n Y ≅ projectiveSpaceOver n Z where
   hom := pullback.lift (pullback.fst _ _ ≫ e.hom) (pullback.snd _ _) (terminal.hom_ext _ _)
   inv := pullback.lift (pullback.fst _ _ ≫ e.inv) (pullback.snd _ _) (terminal.hom_ext _ _)
@@ -211,7 +213,7 @@ noncomputable def projectiveSpaceOverCongr (n : ℕ) {Y Z : Scheme.{u}} (e : Y �
 
 /-- The identification of projective spaces over isomorphic bases intertwines their structure
 morphisms with the isomorphism of the bases. -/
-theorem projectiveSpaceOverCongr_hom_over (n : ℕ) {Y Z : Scheme.{u}} (e : Y ≅ Z) :
+theorem projectiveSpaceOverCongr_hom_over (n : ℕ) {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ Z) :
     (projectiveSpaceOverCongr n e).hom ≫ (projectiveSpaceOver n Z ↘ Z) =
       (projectiveSpaceOver n Y ↘ Y) ≫ e.hom :=
   pullback.lift_fst _ _ _
@@ -220,7 +222,7 @@ theorem projectiveSpaceOverCongr_hom_over (n : ℕ) {Y Z : Scheme.{u}} (e : Y �
 square whose vertical sides are isomorphisms, a closed immersion into `ℙⁿ` over one base becomes
 one over the other after composing with the inverse isomorphism of the sources and with the
 identification of the two projective spaces. -/
-theorem IsProjectiveMorphism.of_iso {Y Z Y' Z' : Scheme.{u}} {g : Y ⟶ Z} {g' : Y' ⟶ Z'}
+theorem IsProjectiveMorphism.of_iso {Y Z Y' Z' : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ Z} {g' : Y' ⟶ Z'}
     (e : Y ≅ Y') (b : Z ≅ Z') (w : e.hom ≫ g' = g ≫ b.hom) (hg : IsProjectiveMorphism g) :
     IsProjectiveMorphism g' := by
   obtain ⟨n, i, hi, hig⟩ := hg
@@ -240,10 +242,11 @@ theorem isLocallyProjective_of_isLocallyProjectiveMorphism (hf : IsLocallyProjec
     IsLocallyProjective f := by
   obtain ⟨𝒰, h⟩ := hf
   refine ⟨𝒰.I₀, fun i => (𝒰.f i).opensRange, 𝒰.iSup_opensRange, fun i => ?_⟩
-  have e := (morphismRestrictOpensRange f (𝒰.f i)).symm
+  have e := (AlgebraicGeometry.morphismRestrictOpensRange f (𝒰.f i)).symm
   exact ((h i).of_iso (Arrow.leftFunc.mapIso e) (Arrow.rightFunc.mapIso e)
     (Arrow.w e.hom)).isProjective
 
 end AlgebraicGeometry
 
 end
+end Stacks

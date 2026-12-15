@@ -35,11 +35,13 @@ associator of `SheafOfModules.monoidalCategorySheafTensor` is evaluated through 
 `Stacks.SheafOfModules.associator_hom_val_app_tmul`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,7 +49,7 @@ variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  _root_.SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.monoidalCategorySheafTensor
 
 variable (A F B :
   CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
@@ -188,7 +190,7 @@ private lemma associator_hom_forgetUnit_tmul
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
             (N.val ⊗ P.val)).app (op W)
               (n ⊗ₜ[(Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op W)] p)) := by
-  rw [_root_.SheafOfModules.associator_eq_strict]
+  rw [SheafOfModules.associator_eq_strict]
   exact Stacks.SheafOfModules.associator_hom_val_app_tmul X.O.obj
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf X.O) M N P (op W) m n p
 
@@ -228,3 +230,4 @@ theorem tensorComplexAssociator_hom_tensorComplexSection (t p r s q c : ℤ) (hs
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

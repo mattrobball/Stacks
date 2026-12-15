@@ -27,17 +27,19 @@ along `U.ι` is exact, so it induces a functor `D(𝒪_X) ⥤ D(𝒪_U)`, and th
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
 
 /-- **The restriction of a bounded complex with coherent cohomology to an open subscheme is
 again bounded with coherent cohomology.** -/
@@ -47,12 +49,12 @@ theorem derivedCategoryBBounded_coherentInModules_modulesRestrict
     DerivedCategoryB.derivedCategoryBBounded (coherentInModules U.toScheme)
       ((Stacks.DerivedQCoh.modulesRestrict U).mapDerivedCategory.obj E) := by
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hc⟩ := hE
-  have e := fun i => ((Stacks.DerivedQCoh.modulesRestrict U).mapDerivedCategoryHomologyIso i).app E
+  have e := fun i => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.DerivedQCoh.modulesRestrict U) i)).app E
   refine ⟨⟨⟨a, fun i hi => ?_⟩, ⟨b, fun i hi => ?_⟩⟩, fun i => ?_⟩
   · exact ((Stacks.DerivedQCoh.modulesRestrict U).map_isZero (ha i hi)).of_iso (e i)
   · exact ((Stacks.DerivedQCoh.modulesRestrict U).map_isZero (hb i hi)).of_iso (e i)
-  · let : ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsCoherent := hc i
+  · let : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} X.ringCatSheaf) i).obj E)) := hc i
     exact (coherentInModules U.toScheme).prop_of_iso (e i).symm
       (Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion U.ι _)
 
@@ -79,3 +81,4 @@ theorem coherentDerivedBoundedRestrict_comp_ι :
 end AlgebraicGeometry
 
 end
+end Stacks

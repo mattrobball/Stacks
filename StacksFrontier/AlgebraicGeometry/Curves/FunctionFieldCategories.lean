@@ -158,13 +158,15 @@ identification of the normal projective curve with `X` is produced, in
 * [Stacks Project, Tag 09NZ](https://stacks.math.columbia.edu/tag/09NZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -176,11 +178,11 @@ so the residue map is bijective, and both `k`-algebra structures are induced by 
 sections of the structure morphism. -/
 noncomputable def functionFieldAlgEquivGenericResidueField (X : Variety k) :
     letI : Algebra k (X.toScheme.residueField (genericPoint X.toScheme)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
         X.toScheme.Γevaluation (genericPoint X.toScheme)).hom.toAlgebra
     X.toScheme.functionField ≃ₐ[k] X.toScheme.residueField (genericPoint X.toScheme) := by
   letI : Algebra k (X.toScheme.residueField (genericPoint X.toScheme)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
       X.toScheme.Γevaluation (genericPoint X.toScheme)).hom.toAlgebra
   refine AlgEquiv.ofCommutes (R := k)
     (RingEquiv.ofBijective (X.toScheme.residue (genericPoint X.toScheme)).hom
@@ -204,7 +206,7 @@ with the function field. -/
 theorem isCurve_iff_trdeg_functionField_eq_one (X : Variety k) :
     IsCurve k X.structureMap ↔ Algebra.trdeg k X.toScheme.functionField = 1 := by
   let : Algebra k (X.toScheme.residueField (genericPoint X.toScheme)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
       X.toScheme.Γevaluation (genericPoint X.toScheme)).hom.toAlgebra
   have htr : Algebra.trdeg k X.toScheme.functionField =
       Algebra.trdeg k (X.toScheme.residueField (genericPoint X.toScheme)) :=
@@ -280,20 +282,20 @@ noncomputable def curveEquivalenceFinitelyGeneratedFieldExtensionTrdegOneOpposit
 curves over `k` this is the reading used by the proof of Stacks 0BY1, which takes a nonconstant
 morphism to be one carrying the generic point of the source to the generic point of the target;
 for morphisms of integral schemes that is precisely dominance. -/
-def nonconstantOver (k : Type u) [Field k] : MorphismProperty (Over (Spec (.of k))) :=
-  fun _ _ f ↦ IsDominant f.left
+def nonconstantOver (k : Type u) [Field k] : MorphismProperty (Over (AlgebraicGeometry.Spec (.of k))) :=
+  fun _ _ f ↦ AlgebraicGeometry.IsDominant f.left
 
 /-- Dominant morphisms of schemes over `k` contain the identities and are closed under
 composition. -/
 instance nonconstantOver_isMultiplicative (k : Type u) [Field k] :
     (nonconstantOver k).IsMultiplicative where
   id_mem X := by
-    change IsDominant (𝟙 X.left)
+    change AlgebraicGeometry.IsDominant (𝟙 X.left)
     infer_instance
   comp_mem {_ _ _} f g hf hg := by
-    change IsDominant (f.left ≫ g.left)
-    let : IsDominant f.left := hf
-    let : IsDominant g.left := hg
+    change AlgebraicGeometry.IsDominant (f.left ≫ g.left)
+    let : AlgebraicGeometry.IsDominant f.left := hf
+    let : AlgebraicGeometry.IsDominant g.left := hg
     infer_instance
 
 /-- Schemes over `k` and nonconstant morphisms over `k`: the ambient category of categories
@@ -318,7 +320,7 @@ def IsRegularProjectiveCurve (k : Type u) [Field k] :
 Stacks 0BY1. -/
 def IsNormalProperCurve (k : Type u) [Field k] :
     ObjectProperty (SchemeOverNonconstant k) :=
-  fun X ↦ IsCurve k X.obj.hom ∧ IsProper X.obj.hom ∧ IsNormal X.obj.left
+  fun X ↦ IsCurve k X.obj.hom ∧ AlgebraicGeometry.IsProper X.obj.hom ∧ IsNormal X.obj.left
 
 /-- Category (3) of Stacks 0BY1: normal projective curves over `k` and nonconstant morphisms. -/
 abbrev NormalProjectiveCurve (k : Type u) [Field k] :=
@@ -412,8 +414,8 @@ Properness then upgrades
 H-quasi-projectivity to H-projectivity, which is clause (2) of [Stacks, Tag 0BCL],
 `AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper`. -/
 @[ega "II 7.4.12" "special case"]
-theorem isProjectiveMorphism_of_isProper_of_isCurve (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] :
+theorem isProjectiveMorphism_of_isProper_of_isCurve (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f] :
     IsProjectiveMorphism f :=
   (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := f)).mpr
     ⟨Stacks.HQuasiProjectiveDimensionOne.isHQuasiProjective_of_isIntegral f
@@ -458,28 +460,28 @@ noncomputable def normalProjectiveCurveToCurve (k : Type u) [Field k] :
   map {X Y} f :=
     letI : IsCurve k X.obj.obj.hom := X.property.1
     letI : IsCurve k Y.obj.obj.hom := Y.property.1
-    letI : IsDominant f.hom.hom.left := f.hom.property
+    letI : AlgebraicGeometry.IsDominant f.hom.hom.left := f.hom.property
     ObjectProperty.homMk
       { toRationalMap := f.hom.hom.left.toRationalMap
-        isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w f.hom.hom), rfl⟩ }
+        isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap (Over.w f.hom.hom), rfl⟩ }
   map_id X := by
     apply ObjectProperty.hom_ext
     apply Variety.Hom.ext
-    change (Scheme.PartialMap.id X.obj.obj.left).toRationalMap = _
+    change (AlgebraicGeometry.Scheme.PartialMap.id X.obj.obj.left).toRationalMap = _
     rfl
   map_comp {X Y Z} f g := by
     let _ : IsCurve k X.obj.obj.hom := X.property.1
     let _ : IsCurve k Y.obj.obj.hom := Y.property.1
     let _ : IsCurve k Z.obj.obj.hom := Z.property.1
-    let _ : IsDominant f.hom.hom.left := f.hom.property
-    let _ : IsDominant g.hom.hom.left := g.hom.property
+    let _ : AlgebraicGeometry.IsDominant f.hom.hom.left := f.hom.property
+    let _ : AlgebraicGeometry.IsDominant g.hom.hom.left := g.hom.property
     apply ObjectProperty.hom_ext
     apply Variety.Hom.ext
-    change (Scheme.Hom.toPartialMap (f.hom.hom.left ≫ g.hom.hom.left)).toRationalMap =
-      (Scheme.Hom.toPartialMap f.hom.hom.left).toRationalMap.comp
-        (Scheme.Hom.toPartialMap g.hom.hom.left).toRationalMap
-    rw [← Scheme.Hom.toPartialMap_compHom, ← Scheme.PartialMap.comp_toPartialMap,
-      ← Scheme.RationalMap.toRationalMap_comp]
+    change (AlgebraicGeometry.Scheme.Hom.toPartialMap (f.hom.hom.left ≫ g.hom.hom.left)).toRationalMap =
+      (AlgebraicGeometry.Scheme.Hom.toPartialMap f.hom.hom.left).toRationalMap.comp
+        (AlgebraicGeometry.Scheme.Hom.toPartialMap g.hom.hom.left).toRationalMap
+    rw [← AlgebraicGeometry.Scheme.Hom.toPartialMap_compHom, ← AlgebraicGeometry.Scheme.PartialMap.comp_toPartialMap,
+      ← AlgebraicGeometry.Scheme.RationalMap.toRationalMap_comp]
 
 /-- The functor of `AlgebraicGeometry.normalProjectiveCurveToCurve` is faithful: a morphism of
 normal projective curves is determined by its rational map, Stacks 0BXZ. -/
@@ -516,11 +518,11 @@ instance normalProjectiveCurveToCurve_full (k : Type u) [Field k] :
       change m.left.toRationalMap.IsDominant
       rw [hrat]
       exact f.hom.isDominant
-    have hdom : IsDominant m.left := by
-      have hdomP : IsDominant m.left.toPartialMap.hom :=
-        (Scheme.PartialMap.isDominant_toRationalMap_iff _).mp hdomR
-      change IsDominant (X.obj.obj.left.topIso.hom ≫ m.left) at hdomP
-      exact IsDominant.of_comp X.obj.obj.left.topIso.hom m.left
+    have hdom : AlgebraicGeometry.IsDominant m.left := by
+      have hdomP : AlgebraicGeometry.IsDominant m.left.toPartialMap.hom :=
+        (AlgebraicGeometry.Scheme.PartialMap.isDominant_toRationalMap_iff _).mp hdomR
+      change AlgebraicGeometry.IsDominant (X.obj.obj.left.topIso.hom ≫ m.left) at hdomP
+      exact AlgebraicGeometry.IsDominant.of_comp X.obj.obj.left.topIso.hom m.left
     exact ⟨ObjectProperty.homMk ⟨m, hdom⟩, ObjectProperty.hom_ext _ (Variety.Hom.ext _ _ hrat)⟩
 
 /-- **Stacks Project, Tag 0BY1, the fully faithful functor from category (3) to category (2).**
@@ -554,7 +556,7 @@ noncomputable def normalProjectiveCurveToCurveFullyFaithful (k : Type u) [Field 
 `k`-algebras: both structure maps are the germ at the generic point of the global sections of the
 structure morphism, and the morphism is over `k`. -/
 theorem functionFieldMap_functionFieldAlgebraMap (V W : Variety k)
-    (g : V.toScheme ⟶ W.toScheme) [IsDominant g]
+    (g : V.toScheme ⟶ W.toScheme) [AlgebraicGeometry.IsDominant g]
     (hg : g ≫ W.structureMap = V.structureMap) (a : k) :
     (Scheme.Hom.functionFieldMap g).hom (algebraMap k W.toScheme.functionField a) =
       algebraMap k V.toScheme.functionField a := by
@@ -562,12 +564,12 @@ theorem functionFieldMap_functionFieldAlgebraMap (V W : Variety k)
   let _ : Nonempty (⊤ : W.toScheme.Opens) := ⟨⟨genericPoint W.toScheme, trivial⟩⟩
   have hle : (⊤ : V.toScheme.Opens) ≤ g ⁻¹ᵁ (⊤ : W.toScheme.Opens) := by simp
   have happ : g.appLE ⊤ ⊤ hle = g.appTop := by
-    rw [Scheme.Hom.appLE,
+    rw [AlgebraicGeometry.Scheme.Hom.appLE,
       show (homOfLE hle) = 𝟙 (⊤ : V.toScheme.Opens) from Subsingleton.elim _ _]
     simp only [TopologicalSpace.Opens.map_top, op_id, CategoryTheory.Functor.map_id]
     exact Category.comp_id _
   have hstruct : V.structureMap.appTop = W.structureMap.appTop ≫ g.appTop := by
-    rw [← hg, Scheme.Hom.comp_appTop]
+    rw [← hg, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   have hV := DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField V) a
   have hW := DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField W) a
   change (Scheme.Hom.functionFieldMap g).hom (functionFieldAlgebraMap W a) =
@@ -575,7 +577,7 @@ theorem functionFieldMap_functionFieldAlgebraMap (V W : Variety k)
   rw [hV, hW]
   change (Scheme.Hom.functionFieldMap g)
       (W.toScheme.germToFunctionField ⊤ ((W.structureMap.appTop).hom
-        (((Scheme.ΓSpecIso (.of k)).inv).hom a))) = _
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a))) = _
   rw [Scheme.Hom.functionFieldMap_germToFunctionField g hle, happ, hstruct]
   rfl
 
@@ -583,7 +585,7 @@ theorem functionFieldMap_functionFieldAlgebraMap (V W : Variety k)
 isomorphism in the category of varieties over `k` and dominant rational maps: the function-field
 functor of Stacks 0BXN is fully faithful. -/
 noncomputable def varietyIsoOfIsIsoFunctionFieldMap {V W : Variety k}
-    (g : V.toScheme ⟶ W.toScheme) [IsDominant g]
+    (g : V.toScheme ⟶ W.toScheme) [AlgebraicGeometry.IsDominant g]
     (hg : g ≫ W.structureMap = V.structureMap)
     (hiso : IsIso (Scheme.Hom.functionFieldMap g)) : V ≅ W := by
   letI : IsIso (Scheme.Hom.functionFieldMap g) := hiso
@@ -600,14 +602,14 @@ noncomputable def varietyIsoOfIsIsoFunctionFieldMap {V W : Variety k}
 /-- The extension of function fields of a dominant open immersion of integral schemes is an
 isomorphism: the generic point of the source maps to the generic point of the target and the
 stalk map of an open immersion is an isomorphism. -/
-theorem isIso_functionFieldMap_of_isOpenImmersion {X Y : Scheme.{u}} (j : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsOpenImmersion j] [IsDominant j] :
+theorem isIso_functionFieldMap_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsDominant j] :
     IsIso (Scheme.Hom.functionFieldMap j) := by
   have hspec : Y.presheaf.stalkSpecializes (specializes_genericPoint_of_isDominant j) =
       (Y.presheaf.stalkCongr (Inseparable.of_eq
         (genericPoint_eq_of_isDominant j).symm)).hom := rfl
   let _ : IsIso (j.stalkMap (genericPoint X)) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
   rw [Scheme.Hom.functionFieldMap, hspec]
   infer_instance
 
@@ -625,21 +627,21 @@ dominant, reduced because its image is scheme-theoretically dense and `X` is red
 dimension of the open subscheme. -/
 @[ega "III 5.2.6" "curves over a field"]
 theorem exists_isCurve_isProjectiveMorphism_isOpenImmersion (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsCurve k p] :
-    ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) (j : X ⟶ Y) (_ : IsOpenImmersion j)
-      (_ : IsDominant j), j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q := by
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (j : X ⟶ Y) (_ : AlgebraicGeometry.IsOpenImmersion j)
+      (_ : AlgebraicGeometry.IsDominant j), j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
   obtain ⟨Y, q, j, hj, hjq, hproj, hqft, hdimY, hdom, hstd, -, -⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_aux_of_isHQuasiProjective k p
       (Stacks.HQuasiProjectiveDimensionOne.isHQuasiProjective_of_isIntegral p hdimX) hdimX.le
-  let _ : IsOpenImmersion j := hj
-  let _ : IsDominant j := hdom
-  have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  let _ : IsReduced j.opensRange.toScheme := isReduced_of_isOpenImmersion j.isoOpensRange.inv
-  let _ : IsReduced Y := isReduced_of_isSchemeTheoreticallyDense j.opensRange hstd
+  let _ : AlgebraicGeometry.IsOpenImmersion j := hj
+  let _ : AlgebraicGeometry.IsDominant j := hdom
+  have _ : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  let _ : AlgebraicGeometry.IsReduced j.opensRange.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion j.isoOpensRange.inv
+  let _ : AlgebraicGeometry.IsReduced Y := isReduced_of_isSchemeTheoreticallyDense j.opensRange hstd
   let _ : IrreducibleSpace Y := irreducibleSpace_of_isDominant j
-  let _ : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+  let _ : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
   have hdim : topologicalKrullDim (Y : Type u) = 1 :=
     le_antisymm hdimY (hdimX ▸ Topology.IsInducing.topologicalKrullDim_le
       (f := (j.base : X → Y)) j.isOpenEmbedding.isEmbedding.isInducing)
@@ -668,14 +670,14 @@ instance normalProjectiveCurveToCurve_essSurj (k : Type u) [Field k] :
     let _ : IsCurve k C.obj.structureMap := C.property
     obtain ⟨Y, q, j, hj, hdom, hjq, hcq, hproj⟩ :=
       exists_isCurve_isProjectiveMorphism_isOpenImmersion k C.obj.structureMap
-    let _ : IsOpenImmersion j := hj
-    let _ : IsDominant j := hdom
+    let _ : AlgebraicGeometry.IsOpenImmersion j := hj
+    let _ : AlgebraicGeometry.IsDominant j := hdom
     let _ : IsCurve k q := hcq
-    have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
+    have _ : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
     let _ : IsVariety k (normalizationOverField k q ≫ q) := isVariety_normalizationOverField k q
-    let _ : IsProper (normalizationOverField k q ≫ q) :=
+    let _ : AlgebraicGeometry.IsProper (normalizationOverField k q ≫ q) :=
       isProper_normalizationOverField_comp k q
-    let _ : IsDominant (normalizationOverField k q) := isDominant_normalizationOverField k q
+    let _ : AlgebraicGeometry.IsDominant (normalizationOverField k q) := isDominant_normalizationOverField k q
     let _ : IsNormal (normalizationSchemeOverField k q) :=
       Scheme.isNormal_normalizationScheme Y
         (finite_irreducibleComponents_of_locallyOfFiniteType k q)
@@ -728,3 +730,4 @@ noncomputable def normalProjectiveCurveEquivalenceCurve (k : Type u) [Field k] :
 end AlgebraicGeometry
 
 end
+end Stacks

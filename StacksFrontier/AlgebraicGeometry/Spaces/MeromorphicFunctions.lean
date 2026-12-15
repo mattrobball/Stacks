@@ -75,14 +75,16 @@ sections with nonzerodivisors.
 * [Stacks Project, Tag 0EN4](https://stacks.math.columbia.edu/tag/0EN4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Multiplication by a ring element is injective exactly when it is a nonzerodivisor. -/
 lemma isSMulRegular_iff_mem_nonZeroDivisors {R : Type*} [CommRing R] (a : R) :
@@ -94,7 +96,7 @@ lemma isSMulRegular_iff_mem_nonZeroDivisors {R : Type*} [CommRing R] (a : R) :
 
 /-- A global section of the structure sheaf of a locally ringed space which is regular on the
 whole space is a nonzerodivisor in the ring of global sections. -/
-theorem mem_nonZeroDivisors_of_isRegularSectionOn_top (X : LocallyRingedSpace.{u})
+theorem mem_nonZeroDivisors_of_isRegularSectionOn_top (X : AlgebraicGeometry.LocallyRingedSpace.{u})
     (s : X.presheaf.obj (op (⊤ : Opens X))) (hs : IsRegularSectionOn X ⊤ s) :
     s ∈ (X.presheaf.obj (op (⊤ : Opens X)))⁰ := by
   rw [← isSMulRegular_iff_mem_nonZeroDivisors]
@@ -102,22 +104,22 @@ theorem mem_nonZeroDivisors_of_isRegularSectionOn_top (X : LocallyRingedSpace.{u
 
 /-- On an affine scheme a global section of the structure sheaf is regular exactly when it is a
 nonzerodivisor in the ring of global sections. -/
-theorem isRegularSectionOn_top_iff_mem_nonZeroDivisors (X : Scheme.{u}) [IsAffine X]
+theorem isRegularSectionOn_top_iff_mem_nonZeroDivisors (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (s : Γ(X, ⊤)) :
     IsRegularSectionOn X.toLocallyRingedSpace ⊤ s ↔ s ∈ Γ(X, ⊤)⁰ := by
   refine ⟨mem_nonZeroDivisors_of_isRegularSectionOn_top X.toLocallyRingedSpace s, fun hs => ?_⟩
   rw [Stacks.Meromorphic.isRegularSectionOn_iff_germ]
   intro x hx
-  exact isSMulRegular_germ_of_isAffineOpen X (isAffineOpen_top X)
+  exact isSMulRegular_germ_of_isAffineOpen X (AlgebraicGeometry.isAffineOpen_top X)
     ((isSMulRegular_iff_mem_nonZeroDivisors s).mpr hs) ⟨x, hx⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The scheme underlying a small étale chart of `F`. -/
-abbrev smallEtaleScheme (U : SmallEtale B S hS F) : Scheme.{u} :=
+abbrev smallEtaleScheme (U : SmallEtale B S hS F) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)
 
 /-! ### The multiplicative subpresheaf of regular sections -/
@@ -159,16 +161,16 @@ are defined along a flat morphism of schemes. -/
 theorem isRegularSection_map {U V : SmallEtale B S hS F} (f : V ⟶ U)
     (s : (structurePresheaf B S hS F).obj (op U)) (hs : IsRegularSection B S hS F U s) :
     IsRegularSection B S hS F V ((structurePresheaf B S hS F).map f.op s) := by
-  have hEtale : Etale ((BigFppfOver.toScheme B S hS).map
+  have hEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS F).map f)) := etale_toScheme_toOver_map B S hS F f
-  have : Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)) :=
-    (Etale.iff_flat_and_formallyUnramified.mp hEtale).1
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)) :=
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp hEtale).1
   have hpull := pullbacksMeromorphicSections_of_flat
     ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)) ⊤ ⊤ (by simp) s hs
   have hmap : pullbackSection
       ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f)).toLRSHom
         ⊤ ⊤ (by simp) s = (structurePresheaf B S hS F).map f.op s := by
-    simp [pullbackSection, structurePresheaf, Scheme.Hom.toLRSHom, Scheme.Hom.appTop]
+    simp [pullbackSection, structurePresheaf, AlgebraicGeometry.Scheme.Hom.toLRSHom, AlgebraicGeometry.Scheme.Hom.appTop]
     rfl
   rw [← hmap]
   exact hpull
@@ -281,7 +283,7 @@ theorem isRegularSectionOnSlice_of_isRegularSection (U : SmallEtale B S hS F)
   intro x y hxy
   exact (mul_cancel_right_mem_nonZeroDivisors hnd).mp hxy
 
-private lemma isSMulRegular_map_congr {X : Scheme.{u}} {U W W' : X.Opens} (e : W' = W)
+private lemma isSMulRegular_map_congr {X : AlgebraicGeometry.Scheme.{u}} {U W W' : X.Opens} (e : W' = W)
     (h : W ≤ U) (h' : W' ≤ U) (s : Γ(X, U))
     (hr : IsSMulRegular Γ(X, W') (X.presheaf.map (homOfLE h').op s)) :
     IsSMulRegular Γ(X, W) (X.presheaf.map (homOfLE h).op s) := by
@@ -308,7 +310,7 @@ theorem isRegularSection_of_isRegularSectionOnSlice (U : SmallEtale B S hS F)
         (smallEtaleScheme B S hS F U).presheaf.map
           (homOfLE (le_top (a := W.ι ''ᵁ (⊤ : W.toScheme.Opens)))).op s :=
       congrArg (fun g : smallEtaleScheme B S hS F (openChart B S hS F U W) ⟶
-        smallEtaleScheme B S hS F U => (Scheme.Γ.map g.op) s)
+        smallEtaleScheme B S hS F U => (AlgebraicGeometry.Scheme.Γ.map g.op) s)
         (toScheme_map_toOver_map_openChartInclusion B S hS F U W)
     have hnd : (structurePresheaf B S hS F).map (openChartInclusion B S hS F U W).op s ∈
         ((structurePresheaf B S hS F).obj (op (openChart B S hS F U W)))⁰ := by
@@ -336,7 +338,7 @@ theorem isRegularSection_iff_isRegularSectionOnSlice (U : SmallEtale B S hS F)
 sections of `𝒪_F` are exactly the nonzerodivisors of the ring of sections `𝒪_F(U)`. -/
 @[stacks 0EN4]
 theorem isRegularSection_iff_mem_nonZeroDivisors (U : SmallEtale B S hS F)
-    (hU : IsAffine (smallEtaleScheme B S hS F U))
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U))
     (s : (structurePresheaf B S hS F).obj (op U)) :
     IsRegularSection B S hS F U s ↔ s ∈ ((structurePresheaf B S hS F).obj (op U))⁰ :=
   have := hU
@@ -345,7 +347,7 @@ theorem isRegularSection_iff_mem_nonZeroDivisors (U : SmallEtale B S hS F)
 /-- Over an affine étale chart, regularity on the slice étale site is being a nonzerodivisor in
 the ring of sections. -/
 theorem isRegularSectionOnSlice_iff_mem_nonZeroDivisors (U : SmallEtale B S hS F)
-    (hU : IsAffine (smallEtaleScheme B S hS F U))
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U))
     (s : (structurePresheaf B S hS F).obj (op U)) :
     IsRegularSectionOnSlice B S hS F U s ↔ s ∈ ((structurePresheaf B S hS F).obj (op U))⁰ :=
   (isRegularSection_iff_isRegularSectionOnSlice B S hS F U s).symm.trans
@@ -356,3 +358,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

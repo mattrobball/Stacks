@@ -43,10 +43,11 @@ isomorphism `θ` over `𝒪_X`, so that the extensions may be taken over the bas
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -668,3 +669,4 @@ end Pushout
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

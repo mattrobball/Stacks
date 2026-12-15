@@ -72,6 +72,7 @@ segment, indexed by `Fin.castAdd`, and the `x`-variables the trailing one, index
 * [Stacks Project, Tag 0GAW](https://stacks.math.columbia.edu/tag/0GAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open MvPolynomial RestrictedPowerSeries
@@ -265,3 +266,4 @@ end Comparison
 end Rig
 
 end
+end Stacks

@@ -75,6 +75,7 @@ content: these are the two local-to-global criteria that statement feeds.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -99,8 +100,9 @@ theorem Submodule.mem_of_span_eq_top_of_exists_pow_smul_mem {R M : Type*} [CommR
     exact hn i
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The local membership test for the sections over an affine open.** Let `F` be
 quasi-coherent, let `U` be affine and let `C` be a submodule of `Γ(F, U)`. If around every point
@@ -110,7 +112,7 @@ restriction of an element of `C`, then `t ∈ C`.
 The power is what makes the statement usable: a local description of `t` over a basic open
 produces denominators, and clearing them is exactly multiplying by a power of `g`. -/
 theorem mem_of_locally_pow_smul_restrict_mem (F : X.Modules) [F.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
     (h : ∀ x ∈ U, ∃ g : Γ(X, U), x ∈ X.basicOpen g ∧ ∃ N : ℕ, ∃ c ∈ C,
       F.presheaf.map (homOfLE (X.basicOpen_le g)).op (g ^ N • t) =
         F.presheaf.map (homOfLE (X.basicOpen_le g)).op c) :
@@ -124,7 +126,7 @@ theorem mem_of_locally_pow_smul_restrict_mem (F : X.Modules) [F.IsQuasicoherent]
     intro y hy
     obtain ⟨g, hmem, hg⟩ := h y hy
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨g, hg⟩, hmem⟩
-  refine C.mem_of_span_eq_top_of_exists_pow_smul_mem (fun g : s => (g : Γ(X, U))) ?_ t ?_
+  refine (Stacks.Submodule.mem_of_span_eq_top_of_exists_pow_smul_mem C (fun g : s => (g : Γ(X, U)))) ?_ t ?_
   · simpa using hspan
   · rintro ⟨g, N, c, hcC, hres⟩
     have : IsLocalization (Submonoid.powers g) Γ(X, X.basicOpen g) :=
@@ -136,7 +138,7 @@ theorem mem_of_locally_pow_smul_restrict_mem (F : X.Modules) [F.IsQuasicoherent]
     let ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ(F, X.basicOpen g) :=
       { toFun a := F.presheaf.map (homOfLE (X.basicOpen_le g)).op a
         map_add' a b := map_add _ a b
-        map_smul' r a := Scheme.Modules.map_smul F (homOfLE (X.basicOpen_le g)) r a }
+        map_smul' r a := AlgebraicGeometry.Scheme.Modules.map_smul F (homOfLE (X.basicOpen_le g)) r a }
     have hloc : IsLocalizedModule (Submonoid.powers g) ρ :=
       isLocalizedModule_restrict_basicOpen F hU g ρ fun _ => rfl
     have hρ : ρ (g ^ N • t) = ρ c := hres
@@ -154,7 +156,7 @@ theorem mem_of_locally_pow_smul_restrict_mem (F : X.Modules) [F.IsQuasicoherent]
 power: if around every point of `U` the section `t` restricts to the restriction of an element
 of `C`, then `t ∈ C`. -/
 theorem mem_of_locally_restrict_mem (F : X.Modules) [F.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
     (h : ∀ x ∈ U, ∃ g : Γ(X, U), x ∈ X.basicOpen g ∧ ∃ c ∈ C,
       F.presheaf.map (homOfLE (X.basicOpen_le g)).op t =
         F.presheaf.map (homOfLE (X.basicOpen_le g)).op c) :
@@ -171,7 +173,7 @@ theorem smul_restrict_basicOpen (F : X.Modules) {U : X.Opens} (g : Γ(X, U)) (r 
     (algebraMap Γ(X, U) Γ(X, X.basicOpen g)) r •
         F.presheaf.map (homOfLE (X.basicOpen_le g)).op x =
       F.presheaf.map (homOfLE (X.basicOpen_le g)).op (r • x) :=
-  (Scheme.Modules.map_smul F (homOfLE (X.basicOpen_le g)) r x).symm
+  (AlgebraicGeometry.Scheme.Modules.map_smul F (homOfLE (X.basicOpen_le g)) r x).symm
 
 /-- **The `g`-saturation of a submodule of the sections over an affine open**: the sections over
 `X.basicOpen g` that some power of `g` carries into the image of `C`.
@@ -180,7 +182,7 @@ That this is a submodule over `Γ(X, X.basicOpen g)` — and not merely over `Γ
 affineness enters: a function on the basic open is a fraction with a power of `g` for its
 denominator, by `IsAffineOpen.isLocalization_basicOpen`, so multiplying a saturated section by
 it stays saturated. -/
-def basicOpenSaturation (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U)
+def basicOpenSaturation (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (C : Submodule Γ(X, U) Γ(F, U)) (g : Γ(X, U)) :
     Submodule Γ(X, X.basicOpen g) Γ(F, X.basicOpen g) where
   carrier := {u | ∃ (N : ℕ) (c : Γ(F, U)), c ∈ C ∧
@@ -217,7 +219,7 @@ each point, in the `Γ(X, X.basicOpen g)`-span of the restrictions of that submo
 The denominators a local description produces need not be cleared by the caller: a section over
 the basic open is a `Γ(X, X.basicOpen g)`-multiple of a restriction, and `g` is a unit there. -/
 theorem mem_of_locally_mem_span_restrict (F : X.Modules) [F.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (C : Submodule Γ(X, U) Γ(F, U)) (t : Γ(F, U))
     (h : ∀ x ∈ U, ∃ g : Γ(X, U), x ∈ X.basicOpen g ∧
       F.presheaf.map (homOfLE (X.basicOpen_le g)).op t ∈
         Submodule.span Γ(X, X.basicOpen g)
@@ -241,12 +243,12 @@ epimorphism lies in the full subcategory of quasi-coherent modules, which
 carries it to an epimorphism of modules, which is a surjection. -/
 theorem surjective_app_of_epi_of_isAffineOpen {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) [Epi φ]
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Surjective (φ.app U) := by
   let f := hU.fromSpec
-  let φ₂ := (Scheme.Modules.restrictFunctor f).map φ
+  let φ₂ := (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ
   have hEpi₂ : Epi φ₂ := inferInstance
-  let P := SheafOfModules.isQuasicoherent (Spec (CommRingCat.of Γ(X, U))).ringCatSheaf
+  let P := SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U))).ringCatSheaf
   let qM : P.FullSubcategory := ⟨M.restrict f, by infer_instance⟩
   let qN : P.FullSubcategory := ⟨N.restrict f, by infer_instance⟩
   let φq : qM ⟶ qN := ⟨φ₂⟩
@@ -270,3 +272,4 @@ theorem surjective_app_of_epi_of_isAffineOpen {M N : X.Modules}
 end AlgebraicGeometry
 
 end
+end Stacks

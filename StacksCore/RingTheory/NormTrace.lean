@@ -14,8 +14,9 @@ import StacksCore.RingTheory.Polynomial.FreeQuotient
 
 @[expose] public section
 
+namespace Stacks
 open LinearMap (mul)
-open Polynomial TensorProduct Algebra Module Matrix Finset
+open _root_.Polynomial TensorProduct Algebra _root_.Module _root_.Matrix Finset
 open Algebra.TensorProduct hiding mul
 
 section Lemmas
@@ -40,7 +41,7 @@ is `(X - r) ^ finrank R M`. -/
 @[simp] theorem LinearMap.charpoly_smul_one {R : Type*} (M : Type*) [CommRing R]
     [AddCommGroup M] [Module R M] [Free R M] [Module.Finite R M] (r : R) :
     (r • 1 : End R M).charpoly = (X - C r) ^ finrank R M := by
-  simpa [← sub_eq_add_neg] using charpoly_sub_smul (M := M) 0 (-r)
+  simpa [← sub_eq_add_neg] using LinearMap.charpoly_sub_smul (M := M) 0 (-r)
 
 /-- The characteristic polynomial of the scalar endomorphism `r • id` on a finite free
 `R`-module is `(X - r) ^ finrank R M`. -/
@@ -86,7 +87,7 @@ noncomputable def AlgHom.polyToMatrix {R A : Type*} [CommSemiring R] [Semiring A
 function of the lift of `f` as a ring hom. -/
 @[simp] theorem AlgHom.coe_polyToMatrix {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     {n : Type*} [DecidableEq n] [Fintype n] (f : A →ₐ[R] Matrix n n R) :
-    ⇑(f.polyToMatrix) = (f : _ →+* _).polyToMatrix := rfl
+    ⇑((polyToMatrix f)) = (f : _ →+* _).polyToMatrix := rfl
 
 namespace Polynomial
 
@@ -127,7 +128,7 @@ is the corresponding diagonal entry of `f` applied to the next-to-leading coeffi
     {n : Type*} [DecidableEq n] [Fintype n] (f : A →+* Matrix n n R) {p : A[X]} (hp : p.Monic)
     (i : n) : (f.polyToMatrix p i i).nextCoeff = f p.nextCoeff i i := by
   nontriviality R
-  simp only [nextCoeff, hp, natDegree_polyTomatrix, natDegree_eq_zero, coeff_polyToMatrix,
+  simp only [nextCoeff, hp, natDegree_polyTomatrix, Monic.natDegree_eq_zero, coeff_polyToMatrix,
     apply_ite, map_zero, Matrix.ite_apply, Matrix.zero_apply, ite_eq_left_iff, ite_eq_right_iff]
   grind [hp.natDegree_eq_zero]
 
@@ -151,7 +152,7 @@ theorem Monic.natDegree_polyTomatrix_add_one_le_of_ne
     {n : Type*} [DecidableEq n] [Fintype n] (f : A →+* Matrix n n R) {p : A[X]}
     (hp : p.Monic) (hp0 : p.natDegree ≠ 0) {i j : n} (h : i ≠ j) :
     (f.polyToMatrix p i j).natDegree + 1 ≤ p.natDegree :=
-  Nat.lt_iff_add_one_le.mp (hp.natDegree_polyTomatrix_lt_of_ne f hp0 h)
+  Nat.lt_iff_add_one_le.mp ((natDegree_polyTomatrix_lt_of_ne (hp := hp) f hp0 h))
 
 /-- The determinant of `f.polyToMatrix p` has `natDegree` at most `(card n) * p.natDegree`. -/
 @[simp] theorem natDegree_det_polyToMatrix_le {R A : Type*} [CommRing R] [Semiring A]
@@ -198,7 +199,7 @@ of the matrix `f p.nextCoeff`. -/
     {n : Type*} [DecidableEq n] [Fintype n] (f : A →+* Matrix n n R) {p : A[X]} (hp : p.Monic) :
     (f.polyToMatrix p).det.nextCoeff = (f p.nextCoeff).trace := by
   nontriviality R
-  have := hp.natDegree_det_polyTomatrix f
+  have := (natDegree_det_polyTomatrix (hp := hp) f)
   obtain hp0 | hp0 := eq_zero_or_pos (f.polyToMatrix p).det.natDegree
   · rw [this, mul_eq_zero, Fintype.card_eq_zero_iff, hp.natDegree_eq_zero] at hp0
     obtain hp0 | rfl := hp0 <;> simp
@@ -209,8 +210,8 @@ of the matrix `f p.nextCoeff`. -/
   · simp only [Equiv.Perm.sign_one, Units.val_one, Equiv.Perm.coe_one, id_eq, one_smul]
     have : (f.polyToMatrix p).det.natDegree = (∏ x, f.polyToMatrix p x x).natDegree := by
       simp [this, natDegree_prod_of_monic, hp]
-    rw [this, ← nextCoeff_of_natDegree_pos (by grind), nextCoeff_prod _ _ (by simp [hp])]
-    simp [hp.nextCoeff_polyTomatrix, Matrix.trace]
+    rw [this, ← nextCoeff_of_natDegree_pos (by grind), Monic.nextCoeff_prod _ _ (by simp [hp])]
+    simp [(nextCoeff_polyTomatrix (hp := hp)), Matrix.trace]
   · rw [← Units.smul_def, smul_eq_zero_iff_eq, this]
     refine coeff_eq_zero_of_natDegree_lt <| Nat.lt_sub_of_add_lt ?_
     obtain ⟨i, his, j, hjs, hij⟩ := one_lt_card.mp (σ.one_lt_card_support_of_ne_one hσ)
@@ -220,8 +221,8 @@ of the matrix `f p.nextCoeff`. -/
       add_assoc (Finset.sum _ _), add_right_comm, ← sum_erase_add (a := j) (h := by grind),
       add_assoc (Finset.sum _ _), sum_le_sum fun _ _ ↦ natDegree_polyToMatrix_le ..,
       sum_const, card_erase_of_mem (by grind), card_erase_of_mem (by grind), card_univ,
-      nsmul_eq_mul, hp.natDegree_polyTomatrix_add_one_le_of_ne f (by grind) his,
-      hp.natDegree_polyTomatrix_add_one_le_of_ne f (by grind) hjs, ← add_one_mul, ← add_one_mul]
+      nsmul_eq_mul, (natDegree_polyTomatrix_add_one_le_of_ne (hp := hp) f (by grind) his),
+      (natDegree_polyTomatrix_add_one_le_of_ne (hp := hp) f (by grind) hjs), ← add_one_mul, ← add_one_mul]
     grind
 
 attribute [local instance] algebra
@@ -239,7 +240,7 @@ witnessing that `S[X]` is the polynomial algebra over `S` realized as the base c
 along `R → S`. -/
 noncomputable def tensorEquiv (R S : Type*) [CommSemiring R] [Semiring S] [Algebra R S] :
     R[X] ⊗[R] S ≃ₐ[R[X]] S[X] :=
-  .ofAlgHom (lift (ofId _ _) CAlgHom
+  .ofAlgHom (_root_.Algebra.TensorProduct.lift (ofId _ _) CAlgHom
       (by simp [commute_iff_eq, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, commutes]))
     { __ := (eval₂AlgHom includeRight (X ⊗ₜ 1) (by simp [commute_iff_eq])).toRingHom
       commutes' p := by
@@ -319,7 +320,7 @@ noncomputable def norm (R S : Type*) [CommRing R] [Ring S] [Algebra R S] : S[X] 
 agrees with the lift along `polyToMatrix` of the left-multiplication matrix of `S` over `R`. -/
 @[simp] theorem leftMulMatrix_basis {R S ι : Type*} [CommRing R] [Ring S] [Algebra R S]
     [Fintype ι] [DecidableEq ι] (b : Basis ι R S) :
-    (leftMulMatrix (basis b)).restrictScalars R = (leftMulMatrix b).polyToMatrix := by
+    (leftMulMatrix (basis b)).restrictScalars R = (AlgHom.polyToMatrix (leftMulMatrix b)) := by
   ext : 2 <;>
   simp [← Matrix.ext_iff, leftMulMatrix_apply, LinearMap.toMatrix_apply, ← map_mul,
     Finsupp.single_apply, Matrix.one_apply, eq_comm]
@@ -327,14 +328,14 @@ agrees with the lift along `polyToMatrix` of the left-multiplication matrix of `
 /-- Pointwise form of `leftMulMatrix_basis`. -/
 @[simp] theorem leftMulMatrix_basis_apply {R S ι : Type*} [CommRing R] [Ring S] [Algebra R S]
     [Fintype ι] [DecidableEq ι] (b : Basis ι R S) (p : S[X]) :
-    leftMulMatrix (basis b) p = (leftMulMatrix b).polyToMatrix p :=
+    leftMulMatrix (basis b) p = (AlgHom.polyToMatrix (leftMulMatrix b) p) :=
   congr($(leftMulMatrix_basis b) p)
 
 /-- The `Polynomial.norm R S` of a polynomial `p : S[X]` is the determinant of the lifted
 left-multiplication matrix `(leftMulMatrix b).polyToMatrix p`. -/
 theorem norm_of_basis {R S ι : Type*} [CommRing R] [Ring S] [Algebra R S]
     [Fintype ι] [DecidableEq ι] (b : Basis ι R S) (p : S[X]) :
-    p.norm R S = ((leftMulMatrix b).polyToMatrix p).det := by
+    (Polynomial.norm R S p) = ((AlgHom.polyToMatrix (leftMulMatrix b) p)).det := by
   simp [norm, norm_eq_matrix_det (basis b)]
 
 end Polynomial
@@ -353,7 +354,7 @@ noncomputable def trace' (R S : Type*) [CommSemiring R] [Semiring S] [Algebra R 
 
 /-- For commutative `S`, the new `trace'` agrees definitionally with the old `Algebra.trace`. -/
 @[simp] theorem trace_eq_trace' (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] :
-    trace R S = trace' R S := rfl
+    _root_.Algebra.trace R S = trace' R S := rfl
 
 /-- Computation of `trace' R S s` via the matrix trace of `leftMulMatrix b s` in any basis `b`. -/
 theorem trace_eq_matrix_trace' {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
@@ -401,15 +402,15 @@ theorem Matrix.charmatrix_def {R n : Type*} [CommRing R] [DecidableEq n] [Fintyp
 agrees with the characteristic polynomial of left multiplication by `s`. -/
 @[simp] theorem Polynomial.norm_X_sub_C (R : Type*) {S : Type*} [CommRing R] [Ring S]
     [Algebra R S] [Free R S] [Module.Finite R S] (s : S) :
-    (X - C s).norm R S = (mul R S s).charpoly := by
+    (Polynomial.norm R S (X - C s)) = (mul R S s).charpoly := by
   have b := Module.finBasis' R S
   rw [norm_of_basis b, ← charpoly_leftMulMatrix_eq_charpoly_mul b]
-  simp [Matrix.charpoly, charmatrix_def]
+  simp [Matrix.charpoly, Stacks.Matrix.charmatrix_def]
 
 /-- The polynomial norm of a constant polynomial `C s` is `C` applied to the algebra norm of `s`. -/
 @[simp] theorem Polynomial.norm_C (R : Type*) {S : Type*} [CommRing R] [Ring S]
     [Algebra R S] (s : S) :
-    (C s).norm R S = C (Algebra.norm R s) := by
+    (Polynomial.norm R S (C s)) = C (Algebra.norm R s) := by
   by_cases H : Module.Free R S ∧ Module.Finite R S
   · obtain ⟨_, _⟩ := H
     have b := Module.finBasis' R S
@@ -452,7 +453,7 @@ theorem trace_restrictScalars (R : Type*) {S A : Type*}
     [CommSemiring R] [CommSemiring S] [Semiring A]
     [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
     [Module.Free R S] [Module.Free S A]
-    (f : A →ₗ[S] A) : (f.restrictScalars R).trace R A = trace' R S (f.trace S A) := by
+    (f : A →ₗ[S] A) : (f.restrictScalars R).trace R A = Stacks.Algebra.trace' R S (f.trace S A) := by
   have hA : ¬ (∃ s : Finset A, Nonempty (Basis s R A)) → LinearMap.trace R A
       (f.restrictScalars R) = 0 := fun h ↦ by simp [LinearMap.trace, h]
   by_cases hSA : Module.Finite S A
@@ -467,13 +468,13 @@ theorem trace_restrictScalars (R : Type*) {S A : Type*}
     · simp [Subsingleton.elim f 0]
     have hS : ¬ ∃ s : Finset S, Nonempty (Basis s R S) := fun ⟨_, ⟨b⟩⟩ ↦ hRS (.of_basis b)
     rw [hA fun ⟨_, ⟨b⟩⟩ ↦ ?_]
-    · simp [trace', LinearMap.trace, hS]
+    · simp [Stacks.Algebra.trace', LinearMap.trace, hS]
     have := Module.Finite.of_basis b
     exact hRS (finite_of_free_tower_of_nontrivial R S A)
   let b := Module.finBasis' R S
   let c := Module.finBasis' S A
   rw [LinearMap.trace_eq_matrix_trace _ (b.smulTower c), LinearMap.trace_eq_matrix_trace _ c,
-    trace_eq_matrix_trace' b]
+    Stacks.Algebra.trace_eq_matrix_trace' b]
   simp [Matrix.trace, LinearMap.toMatrix_apply, leftMulMatrix_apply, Matrix.sum_apply, mul_comm,
     Fintype.sum_prod_type]
 
@@ -487,7 +488,7 @@ theorem charpoly_restrictScalars_of_tower (R : Type*) {S A : Type*}
     [Algebra R S] [Module S A] [Module R A] [IsScalarTower R S A]
     [Module.Free R S] [Module.Free S A] [Module.Finite S A]
     [Module.Free R A] [Module.Finite R A]
-    (f : A →ₗ[S] A) : (f.restrictScalars R).charpoly = f.charpoly.norm R S := by
+    (f : A →ₗ[S] A) : (f.restrictScalars R).charpoly = (Polynomial.norm R S f.charpoly) := by
   by_cases hRS : Module.Finite R S
   swap
   · have : Subsingleton A := by
@@ -504,10 +505,10 @@ theorem charpoly_restrictScalars_of_tower (R : Type*) {S A : Type*}
     have : IsEmpty (Free.ChooseBasisIndex R A) :=
       ⟨fun i ↦ (Free.chooseBasis R A).ne_zero i (Subsingleton.elim _ _)⟩
     simp [LinearMap.charpoly, Matrix.charpoly_isEmpty]
-  have b := Module.finBasis' R S; generalize natfreerank R S = m at b ⊢
-  have c := Module.finBasis' S A; generalize natfreerank S A = n at c ⊢
+  have b := Module.finBasis' R S; generalize Stacks.Module.natfreerank R S = m at b ⊢
+  have c := Module.finBasis' S A; generalize Stacks.Module.natfreerank S A = n at c ⊢
   simp_rw [← LinearMap.charpoly_toMatrix _ (b.smulTower c), ← LinearMap.charpoly_toMatrix _ c,
-    norm_of_basis b, charpoly, det_det']
+    Polynomial.norm_of_basis b, charpoly, Stacks.Matrix.det_det']
   rw [← det_reindex_self (Equiv.prodComm (Fin n) (Fin m))]
   congr 1; ext ij kl : 1; obtain ⟨i, j⟩ := ij; obtain ⟨k, l⟩ := kl
   simp only [charmatrix, scalar_apply, RingHom.mapMatrix_apply, Matrix.sub_apply, diagonal_apply,
@@ -531,7 +532,7 @@ theorem charpoly_mul_of_tower (R S : Type*) {A : Type*}
     [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
     [Module.Free R S] [Module.Free S A] [Module.Finite S A]
     [Module.Free R A] [Module.Finite R A]
-    (x : A) : (mul R A x).charpoly = (mul S A x).charpoly.norm R S :=
+    (x : A) : (mul R A x).charpoly = (Polynomial.norm R S (mul S A x).charpoly) :=
   charpoly_restrictScalars_of_tower R (mul S A x)
 
 /-- **Stacks 0BIJ** (trace).
@@ -542,7 +543,7 @@ theorem trace_trace (R S : Type*) {A : Type*}
     [CommSemiring R] [CommSemiring S] [Semiring A]
     [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
     [Module.Free R S] [Module.Free S A]
-    (x : A) : trace' R S (trace' S A x) = trace' R A x := (trace_restrictScalars R (mul S A x)).symm
+    (x : A) : Stacks.Algebra.trace' R S (Stacks.Algebra.trace' S A x) = Stacks.Algebra.trace' R A x := (trace_restrictScalars R (mul S A x)).symm
 
 /-- In a tower `R ⊆ S ⊆ A` of finite free extensions, the characteristic polynomial of
 left-multiplication by `algebraMap S A x` on `A` (as an `R`-module) is the characteristic
@@ -580,7 +581,7 @@ theorem charpoly_mul_adjoin_eq_minpoly
   have hex : e (X : R[X]) = y := by simp [e, y]
   have hey : e.symm y = (X : R[X]) := by rw [e.symm_apply_eq, hex]
   rw [← e.symm.toLinearEquiv.charpoly_conj, Algebra.conj_mul, hey,
-    ← minpoly_eq_of_free_quotient, ← minpoly.algEquiv_eq e, hex,
+    ← Polynomial.minpoly_eq_of_free_quotient, ← minpoly.algEquiv_eq e, hex,
     ← minpoly.algHom_eq (Subalgebra.val _) Subtype.val_injective]
   rfl
 
@@ -597,7 +598,7 @@ theorem charPoly_mul_eq_minpoly_pow (R : Type*) {S : Type*}
   have := finite_adjoin_simple_of_isIntegral (IsIntegral.isIntegral (R := R) x)
   let y : R[x] := ⟨x, by simp⟩
   have hx : mul R S x = (y • 1 : S →ₗ[R[x]] S).restrictScalars R := rfl
-  rw [hx, charpoly_restrictScalars_of_tower, LinearMap.charpoly_smul_one, map_pow, norm_X_sub_C,
+  rw [hx, charpoly_restrictScalars_of_tower, LinearMap.charpoly_smul_one, map_pow, Polynomial.norm_X_sub_C,
     charpoly_mul_adjoin_eq_minpoly]
 
 /-- For a finite free `R`-algebra `S` and `x : S`, `norm R x` equals
@@ -622,3 +623,4 @@ theorem norm_eq_neg_one_pow_finrank_mul_constantCoeff_minpoly_pow_finrank (R : T
     norm R x = (-1) ^ finrank R S * (minpoly R x).constantCoeff ^ finrank R[x] S := by
   have := Module.Free.trans (R := R) (S := R[x]) (M := S)
   rw [norm_eq_neg_one_pow_finrank_mul_constantCoeff_charpoly, charPoly_mul_eq_minpoly_pow, map_pow]
+end Stacks

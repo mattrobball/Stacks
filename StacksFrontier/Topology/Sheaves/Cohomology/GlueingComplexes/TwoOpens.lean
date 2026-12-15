@@ -91,7 +91,7 @@ become the identity functor and the three restricted direct images attached to `
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.GlueingComplexes
 

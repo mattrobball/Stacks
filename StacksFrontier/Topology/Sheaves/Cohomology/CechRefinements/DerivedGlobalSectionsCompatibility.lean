@@ -57,9 +57,9 @@ open Stacks.Cohomology.CechSheaf (SectionRing coverObject sectionsPresheaf
   sectionsPresheafFunctor sectionsTerminalFunctorIso)
 open Stacks.Cohomology.CechDerived (cechComplexNatFunctor cechComplexIntFunctor
   cechDegreeZeroRestriction cechDegreeZeroRestriction_comp_π cechAugmentationInt)
-open RingedSpaceModuleAdjunction (modulePushforward modulePullback homEquiv)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward modulePullback homEquiv)
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 attribute [local implicit_reducible] Stacks.Cohomology.CechSheaf.sectionsPresheaf
 attribute [local implicit_reducible] Stacks.Cohomology.CechSheaf.cechComplexFunctorOfCover
 attribute [local implicit_reducible] Stacks.Cohomology.CechDerived.cechComplexNatFunctor

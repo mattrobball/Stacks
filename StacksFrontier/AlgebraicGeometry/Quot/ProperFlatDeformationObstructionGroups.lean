@@ -32,36 +32,38 @@ modules that occur as kernels of small extensions.
 * [Stacks Project, Tag 08V5](https://stacks.math.columbia.edu/tag/08V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
 /-- The structure morphism `Spec A ⟶ S` of a deformation over `A`, through the chart. -/
-abbrev _root_.Deformation.Artin.DeformationObject.toS
+abbrev _root_.Stacks.Deformation.Artin.DeformationObject.toS
     (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
-      hx₀) : Spec (.of a.algebra) ⟶ S :=
-  Spec.map (CommRingCat.ofHom (algebraMap Λ a.algebra)) ≫ iΛ
+      hx₀) : AlgebraicGeometry.Spec (.of a.algebra) ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ a.algebra)) ≫ iΛ
 
 /-- The spectrum of the base of a deformation belongs to the site. -/
-theorem _root_.Deformation.Artin.DeformationObject.contains
+theorem _root_.Stacks.Deformation.Artin.DeformationObject.contains
     (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
-      hx₀) : B.Contains (Spec (.of a.algebra)) := by
+      hx₀) : B.Contains (AlgebraicGeometry.Spec (.of a.algebra)) := by
   have h := congrArg Over.left a.base
-  change ((cartesianProperFlatProjection B S hS).obj a.point).left.obj = Spec (.of a.algebra) at h
+  change ((cartesianProperFlatProjection B S hS).obj a.point).left.obj = AlgebraicGeometry.Spec (.of a.algebra) at h
   exact h ▸ ((cartesianProperFlatProjection B S hS).obj a.point).left.property
 
 /-- A deformation over `A` lies over `Spec A`, as an object of the site. -/
-theorem _root_.Deformation.Artin.DeformationObject.obj_eq
+theorem _root_.Stacks.Deformation.Artin.DeformationObject.obj_eq
     (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
       hx₀) :
     (cartesianProperFlatProjection B S hS).obj a.point =
@@ -84,3 +86,4 @@ def DeformationObstructionGroupsVanish : Prop :=
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

@@ -64,9 +64,10 @@ not proved here.
 * [Stacks Project, Tag 0797](https://stacks.math.columbia.edu/tag/0797)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -142,3 +143,4 @@ theorem componentRingSheaf_structureRingSheaf (P : Sheaf S.totalTopology CommRin
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

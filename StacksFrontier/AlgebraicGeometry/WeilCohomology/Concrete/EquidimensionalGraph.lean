@@ -49,8 +49,8 @@ omit [IsSeparated sY] in
 `X`, `Y` of constant relative dimensions `d`, `e` and `f : Y ⟶ X` over `k`, the identification
 `Corr⁰(X, Y) = CH_e(X × Y) ⊗ ℚ` carries `[Γ_f]` to the class of `(f, 𝟙) : Y ⟶ X ×_k Y`. Only the
 block `(d, e)` of `[Γ_f]` is nonzero, and on it `Γ_f ∩ (X_d × Y_e)` is the whole graph. -/
-theorem corrEquivCorrespondence_graphCorr [QuasiCompact sY] (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
+theorem corrEquivCorrespondence_graphCorr [QuasiCompact sY] (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
     corrEquivCorrespondence k sX sY hX hY 0 (graphCorr k sX sY f hf) =
       graphCorrespondence sX sY f hf e := by
   have := isIso_dimPart_self_ι sX hX
@@ -89,7 +89,7 @@ theorem corrEquivCorrespondence_graphCorr [QuasiCompact sY] (hX : RelativeDimens
 For `X` of constant relative dimension `d`, the identification `Corr⁰(X, X) = CH_d(X × X) ⊗ ℚ`
 carries `[Δ_X]`, the identity of the category of correspondences, to the class of the diagonal
 `(𝟙, 𝟙) : X ⟶ X ×_k X`. -/
-theorem corrEquivCorrespondence_diagonalCorr [QuasiCompact sX] (hX : RelativeDimension sX d) :
+theorem corrEquivCorrespondence_diagonalCorr [QuasiCompact sX] (hX : AlgebraicGeometry.RelativeDimension sX d) :
     corrEquivCorrespondence k sX sX hX hX 0 (diagonalCorr k sX) =
       graphCorrespondence sX sX (𝟙 X) (Category.id_comp sX) d := by
   rw [← graphCorr_id, corrEquivCorrespondence_graphCorr]

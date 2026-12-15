@@ -25,13 +25,15 @@ system is Mittag-Leffler; the Mittag-Leffler condition enters only through the v
 * `ModuleCat.InverseSystem.nonempty_isLimit_of_fourTerm` — the statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace ModuleCat.InverseSystem
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [Ring R]
 
@@ -181,3 +183,4 @@ theorem nonempty_isLimit_of_fourTerm {X₁ X₂ X₃ X₄ : ℕᵒᵖ ⥤ Module
 end ModuleCat.InverseSystem
 
 end
+end Stacks

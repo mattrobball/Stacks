@@ -62,10 +62,10 @@ theorem weight_eq (m : Fin 2 →₀ ℕ) : Finsupp.weight weights m = m 0 + 2 * 
   simp [Fin.sum_univ_two, weights, mul_comm]
 
 /-- The relation `x²` presenting `A`. -/
-def relA : Unit → MvPolynomial (Fin 2) R := fun _ => X 0 ^ 2
+def relA : Unit → MvPolynomial (Fin 2) R := fun _ => _root_.MvPolynomial.X 0 ^ 2
 
 /-- The relation `x` presenting `B`. -/
-def relB : Unit → MvPolynomial (Fin 2) R := fun _ => X 0
+def relB : Unit → MvPolynomial (Fin 2) R := fun _ => _root_.MvPolynomial.X 0
 
 /-- The relation `x²` is weighted homogeneous of degree `2`. -/
 theorem relA_isWeightedHomogeneous (j : Unit) :
@@ -103,7 +103,7 @@ theorem mem_relA_iff (p : MvPolynomial (Fin 2) R) :
     p ∈ WeightedQuotient.relationIdeal (relA R) ↔ ∀ m ∈ p.support, 2 ≤ m 0 := by
   have h : WeightedQuotient.relationIdeal (relA R) =
       Ideal.span ((fun s => monomial s (1 : R)) '' {Finsupp.single 0 2}) := by
-    change Ideal.span (Set.range fun _ : Unit => (X 0 ^ 2 : MvPolynomial (Fin 2) R)) = _
+    change Ideal.span (Set.range fun _ : Unit => (_root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 2) R)) = _
     rw [Set.range_const, Set.image_singleton, X_pow_eq_monomial]
   rw [h, mem_ideal_span_monomial_image]
   simp [Finsupp.single_le_iff]
@@ -112,8 +112,8 @@ theorem mem_relA_iff (p : MvPolynomial (Fin 2) R) :
 `x`-exponent. -/
 theorem mem_relB_iff (p : MvPolynomial (Fin 2) R) :
     p ∈ WeightedQuotient.relationIdeal (relB R) ↔ ∀ m ∈ p.support, m 0 ≠ 0 := by
-  have h : WeightedQuotient.relationIdeal (relB R) = Ideal.span (X '' {0}) := by
-    change Ideal.span (Set.range fun _ : Unit => (X 0 : MvPolynomial (Fin 2) R)) = _
+  have h : WeightedQuotient.relationIdeal (relB R) = Ideal.span (_root_.MvPolynomial.X '' {0}) := by
+    change Ideal.span (Set.range fun _ : Unit => (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R)) = _
     rw [Set.range_const, Set.image_singleton]
   rw [h, mem_ideal_span_X_image]
   simp
@@ -137,7 +137,7 @@ theorem relA_le_relB :
     WeightedQuotient.relationIdeal (relA R) ≤ WeightedQuotient.relationIdeal (relB R) := by
   refine Ideal.span_le.2 ?_
   rintro _ ⟨_, rfl⟩
-  change X 0 ^ 2 ∈ _
+  change _root_.MvPolynomial.X 0 ^ 2 ∈ _
   rw [pow_two]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨(), rfl⟩)
 
@@ -178,26 +178,26 @@ theorem eq_zero_of_psi_eq_zero {n : ℕ} {a : RingA R} (ha : a ∈ gradA R (2 * 
   lia
 
 /-- The class `x` of the first variable in `A`. -/
-def xA : RingA R := Ideal.Quotient.mk _ (X 0)
+def xA : RingA R := Ideal.Quotient.mk _ (_root_.MvPolynomial.X 0)
 
 /-- The class `y` of the second variable in `A`. -/
-def yA : RingA R := Ideal.Quotient.mk _ (X 1)
+def yA : RingA R := Ideal.Quotient.mk _ (_root_.MvPolynomial.X 1)
 
 /-- The variable `x` is weighted homogeneous of degree `1`. -/
-theorem isWeightedHomogeneous_X0 : (X 0 : MvPolynomial (Fin 2) R).IsWeightedHomogeneous weights 1 :=
+theorem isWeightedHomogeneous_X0 : (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R).IsWeightedHomogeneous weights 1 :=
   by simpa [weights] using isWeightedHomogeneous_X R weights 0
 
 /-- The variable `y` is weighted homogeneous of degree `2`. -/
-theorem isWeightedHomogeneous_X1 : (X 1 : MvPolynomial (Fin 2) R).IsWeightedHomogeneous weights 2 :=
+theorem isWeightedHomogeneous_X1 : (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) R).IsWeightedHomogeneous weights 2 :=
   by simpa [weights] using isWeightedHomogeneous_X R weights 1
 
 /-- The class `x` has degree `1` in `A`. -/
 theorem xA_mem : xA R ∈ gradA R 1 :=
-  (mem_grading_iff R (relA R) 1 _).2 ⟨X 0, isWeightedHomogeneous_X0 R, rfl⟩
+  (mem_grading_iff R (relA R) 1 _).2 ⟨_root_.MvPolynomial.X 0, isWeightedHomogeneous_X0 R, rfl⟩
 
 /-- The class `y` has degree `2` in `A`. -/
 theorem yA_mem : yA R ∈ gradA R 2 :=
-  (mem_grading_iff R (relA R) 2 _).2 ⟨X 1, isWeightedHomogeneous_X1 R, rfl⟩
+  (mem_grading_iff R (relA R) 2 _).2 ⟨_root_.MvPolynomial.X 1, isWeightedHomogeneous_X1 R, rfl⟩
 
 /-- `ψ` sends `x` to `0`. -/
 theorem psi_xA : psi R (xA R) = 0 := by
@@ -214,7 +214,7 @@ theorem mem_span_xA_of_mul_eq_zero {s : RingA R} (h : s * xA R = 0) :
     s ∈ Ideal.span {xA R} := by
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective s
   rw [xA, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, mem_relA_iff, support_mul_X] at h
-  have hq : q ∈ Ideal.span (X '' {0} : Set (MvPolynomial (Fin 2) R)) := by
+  have hq : q ∈ Ideal.span (_root_.MvPolynomial.X '' {0} : Set (MvPolynomial (Fin 2) R)) := by
     rw [mem_ideal_span_X_image]
     intro m hm
     have := h (m + Finsupp.single 0 1) (Finset.mem_map_of_mem _ hm)
@@ -230,13 +230,13 @@ theorem mem_span_xA_of_mul_eq_zero {s : RingA R} (h : s * xA R = 0) :
 /-- A homogeneous ideal containing the classes of both variables contains the irrelevant ideal. -/
 theorem irrelevant_le_of_mem {κ : Type} (rel : κ → MvPolynomial (Fin 2) R)
     [_root_.GradedAlgebra (WeightedQuotient.grading weights rel)]
-    (I : Ideal (WeightedQuotient.ring rel)) (h0 : Ideal.Quotient.mk _ (X 0) ∈ I)
-    (h1 : Ideal.Quotient.mk _ (X 1) ∈ I) :
+    (I : Ideal (WeightedQuotient.ring rel)) (h0 : Ideal.Quotient.mk _ (_root_.MvPolynomial.X 0) ∈ I)
+    (h1 : Ideal.Quotient.mk _ (_root_.MvPolynomial.X 1) ∈ I) :
     (HomogeneousIdeal.irrelevant (WeightedQuotient.grading weights rel)).toIdeal ≤ I := by
   rw [HomogeneousIdeal.toIdeal_irrelevant_le]
   intro i hi a ha
   obtain ⟨p, hp, rfl⟩ := (mem_grading_iff R rel i a).1 ha
-  have hX : p ∈ Ideal.span (X '' Set.univ : Set (MvPolynomial (Fin 2) R)) := by
+  have hX : p ∈ Ideal.span (_root_.MvPolynomial.X '' Set.univ : Set (MvPolynomial (Fin 2) R)) := by
     rw [mem_ideal_span_X_image]
     intro m hm
     have hw := hp (mem_support_iff.1 hm)
@@ -244,7 +244,7 @@ theorem irrelevant_le_of_mem {κ : Type} (rel : κ → MvPolynomial (Fin 2) R)
     by_cases h : m 0 = 0
     · exact ⟨1, trivial, by lia⟩
     · exact ⟨0, trivial, h⟩
-  have hle : Ideal.map (Ideal.Quotient.mk _) (Ideal.span (X '' Set.univ :
+  have hle : Ideal.map (Ideal.Quotient.mk _) (Ideal.span (_root_.MvPolynomial.X '' Set.univ :
       Set (MvPolynomial (Fin 2) R))) ≤ I := by
     rw [Ideal.map_span]
     refine Ideal.span_le.2 ?_
@@ -267,9 +267,9 @@ private theorem isIso_awayι_of_basicOpen_eq_top {A σ : Type*} [CommRing A] [Se
 /-- If the class of `x` lies in every point of `Proj`, then every point lies in `D₊(y)`. -/
 private theorem basicOpen_eq_top_of_X0_mem {κ : Type} (rel : κ → MvPolynomial (Fin 2) R)
     [_root_.GradedAlgebra (WeightedQuotient.grading weights rel)] (y : WeightedQuotient.ring rel)
-    (hy : y = Ideal.Quotient.mk _ (X 1))
+    (hy : y = Ideal.Quotient.mk _ (_root_.MvPolynomial.X 1))
     (h0 : ∀ p : ProjectiveSpectrum (WeightedQuotient.grading weights rel),
-      Ideal.Quotient.mk _ (X 0) ∈ p.asHomogeneousIdeal.toIdeal) :
+      Ideal.Quotient.mk _ (_root_.MvPolynomial.X 0) ∈ p.asHomogeneousIdeal.toIdeal) :
     AlgebraicGeometry.Proj.basicOpen (WeightedQuotient.grading weights rel) y = ⊤ := by
   refine top_unique fun p _ => ?_
   change y ∉ p.asHomogeneousIdeal
@@ -287,7 +287,7 @@ theorem basicOpen_yA : AlgebraicGeometry.Proj.basicOpen (gradA R) (yA R) = ⊤ :
 theorem basicOpen_psi_yA :
     AlgebraicGeometry.Proj.basicOpen (gradB R) (psi R (yA R)) = ⊤ :=
   basicOpen_eq_top_of_X0_mem R (relB R) _ (psi_mk R _) fun p => by
-    have h : (Ideal.Quotient.mk _ (X 0) : RingB R) = 0 :=
+    have h : (Ideal.Quotient.mk _ (_root_.MvPolynomial.X 0) : RingB R) = 0 :=
       Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span ⟨(), rfl⟩)
     rw [h]
     exact zero_mem _
@@ -360,7 +360,7 @@ instance isIso_projMap : IsIso (AlgebraicGeometry.Proj.map (psi R) (irrelevant_l
 
 section General
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local implicit_reducible] _root_.AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
@@ -384,14 +384,14 @@ theorem not_isIso_twistMap_of_map_eq_zero
   have hdom := Stacks.AlgebraicGeometry.ProjShared.mapDomain_eq_top_of_irrelevant_le_map
     𝒜 ℬ ψ hψ
   have := isIso_restrictTwistMap 𝒜 ℬ ψ hψ hdom k
-  set s := (twistingSheaf 𝒜 k).val.map
+  set s := (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.map
     (homOfLE (le_top : AlgebraicGeometry.Proj.map ψ hψ ''ᵁ ⊤ ≤ ⊤)).op
-    (degreeSection 𝒜 k a) with hsdef
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 k a) with hsdef
   have himg : (restrictTwistMap 𝒜 ℬ ψ hψ hdom k).val.app (Opposite.op ⊤) s = 0 := by
     refine (restrictTwistMap_degreeSection 𝒜 ℬ ψ hψ hdom k a ⊤).trans ?_
     apply Subtype.ext
     funext y
-    change (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩).val ⟨y.val, trivial⟩ = 0
+    change (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩).val ⟨y.val, trivial⟩ = 0
     rw [Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply]
     simp only [ha]
     exact LocalizedModule.zero_mk _
@@ -409,7 +409,7 @@ theorem not_isIso_twistMap_of_map_eq_zero
       rfl
     exact h
   have hval := congrArg (fun t => t.val ⟨w, hw⟩) hs
-  change (degreeSection 𝒜 k a).val ⟨w, trivial⟩ = 0 at hval
+  change (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 k a).val ⟨w, trivial⟩ = 0 at hval
   rw [Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply] at hval
   exact hz hval
 
@@ -443,7 +443,7 @@ theorem psi_yA_pow_ne_zero (k : ℕ) : psi R (yA R) ^ k ≠ 0 := by
   classical
   rw [yA, psi_mk, ← map_pow, Ne, Ideal.Quotient.eq_zero_iff_mem, mem_relB_iff]
   intro h
-  have hm : Finsupp.single 1 k ∈ (X 1 ^ k : MvPolynomial (Fin 2) R).support := by
+  have hm : Finsupp.single 1 k ∈ (_root_.MvPolynomial.X 1 ^ k : MvPolynomial (Fin 2) R).support := by
     rw [X_pow_eq_monomial, support_monomial, ite_eq_right one_ne_zero]
     exact Finset.mem_singleton_self _
   exact h _ hm (by simp)

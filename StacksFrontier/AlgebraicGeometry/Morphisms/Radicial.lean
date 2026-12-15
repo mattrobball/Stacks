@@ -34,13 +34,15 @@ the equivalent conditions of `AlgebraicGeometry.tfae_universallyInjective` (Tag 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- Mathlib's `AlgebraicGeometry.UniversallyInjective` is the definition of the source: `f` is
 universally injective if and only if for every morphism `g : S' ⟶ S` the base change
@@ -49,9 +51,9 @@ universally injective if and only if for every morphism `g : S' ⟶ S` the base 
 points; the definition is Mathlib's `AlgebraicGeometry.UniversallyInjective`, and this states it
 in the source's form"]
 theorem universallyInjective_iff_forall_injective_pullback_fst :
-    UniversallyInjective f ↔
-      ∀ (S' : Scheme.{u}) (g : S' ⟶ S), Function.Injective (pullback.fst g f) := by
-  rw [universallyInjective_iff]
+    AlgebraicGeometry.UniversallyInjective f ↔
+      ∀ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), Function.Injective (pullback.fst g f) := by
+  rw [AlgebraicGeometry.universallyInjective_iff]
   refine ⟨fun h S' g ↦ h _ _ _ (IsPullback.of_hasPullback g f), fun h ↦ ?_⟩
   exact MorphismProperty.universally_mk' _ f fun g _ ↦ h _ g
 
@@ -68,9 +70,10 @@ class IsRadicial : Prop where
 
 /-- A morphism of schemes is radicial if and only if it is universally injective (part of
 [Stacks Project, Tag 01S4], read off from `AlgebraicGeometry.tfae_universallyInjective`). -/
-theorem isRadicial_iff_universallyInjective : IsRadicial f ↔ UniversallyInjective f := by
-  have h := (tfae_universallyInjective f).out 1 3
+theorem isRadicial_iff_universallyInjective : IsRadicial f ↔ AlgebraicGeometry.UniversallyInjective f := by
+  have h := (AlgebraicGeometry.tfae_universallyInjective f).out 1 3
   exact ⟨fun hf ↦ h.mpr ⟨hf.injective, hf.isPurelyInseparable_residueFieldMap⟩,
       fun hf ↦ ⟨(h.mp hf).1, (h.mp hf).2⟩⟩
 
 end AlgebraicGeometry
+end Stacks

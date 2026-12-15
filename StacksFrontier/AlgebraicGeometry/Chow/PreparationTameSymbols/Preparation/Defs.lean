@@ -92,7 +92,8 @@ all universes equal, which is the instance this development consumes.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -340,3 +341,4 @@ structure PreparedTameSymbolExtension {A : Type u} [CommRing A] [IsLocalRing A]
   preparation : TameSymbolPreparation a extension
 
 end AlgebraicGeometry
+end Stacks

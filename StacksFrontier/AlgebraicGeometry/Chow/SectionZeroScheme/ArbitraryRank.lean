@@ -61,10 +61,10 @@ theorem mem_rankLocus_of_isFiniteLocallyFreeOfRank_pullback (f : X' ⟶ X) (r : 
     ((Scheme.Modules.pullbackComp (f ∣_ U) U.ι).app E) ≪≫
       ((Scheme.Modules.pullbackCongr (morphismRestrict_ι f U)).app E) ≪≫
       ((Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).app E).symm
-  exact (mem_rankLocus E).2 ((Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
+  exact (mem_rankLocus E).2 ((AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
     ((Scheme.Modules.pullback (f ∣_ U)).obj ((Scheme.Modules.pullback U.ι).obj E)) m
-      ⟨x', hx'⟩).symm.trans ((Scheme.Modules.fiberRank_eq_of_iso e ⟨x', hx'⟩).trans
-    (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
+      ⟨x', hx'⟩).symm.trans ((AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso e ⟨x', hx'⟩).trans
+    (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
       ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pullback f).obj E)) r
       ⟨x', hx'⟩)))
 

@@ -49,7 +49,7 @@ is the spelling of the statement of Tag 01PW. The two spellings agree by
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection twistGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection twistGlobalSections)
 
 universe u w
 
@@ -72,17 +72,17 @@ theorem nonvanishingOpen_degreeSection_eq_basicOpen
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) {d : ℕ} (hd : 0 < d) (n : ℕ)
     (f : 𝒜 (n * d))
     [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))] :
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))] :
     Stacks.SheafOfModules.nonvanishingOpen
         (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-        (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))
         (Stacks.SheafOfModules.sectionsOfTop
           (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-          (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)) =
       AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) :=
   Opens.ext
     ((Stacks.AmplePredicateBridge.coe_nonvanishingOpen_sectionsOfTop (AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)).trans
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)).trans
       (Stacks.AlgebraicGeometry.ProjDegreeOneRepresents.nonvanishingLocus_degreeSection_eq_basicOpen
         𝒜 hgen hd n f))
 
@@ -93,13 +93,13 @@ theorem nonvanishingOpen_degreeSection_eq_projectiveSpectrumBasicOpen
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) {d : ℕ} (hd : 0 < d) (n : ℕ)
     (f : 𝒜 (n * d))
     [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))] :
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))] :
     Stacks.SheafOfModules.nonvanishingOpen
         (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-        (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))
         (Stacks.SheafOfModules.sectionsOfTop
           (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-          (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f)) =
       ProjectiveSpectrum.basicOpen 𝒜 (f : A) :=
   nonvanishingOpen_degreeSection_eq_basicOpen 𝒜 hgen hd n f
 
@@ -114,13 +114,13 @@ quasi-compactness is not, and is a hypothesis. -/
 theorem bijective_sectionLocalizationMap_degreeSection
     [CompactSpace (AlgebraicGeometry.Proj 𝒜)] {d : ℕ} (n : ℕ) (f : 𝒜 (n * d))
     [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))]
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ))]
     (F : (AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent] :
     Function.Bijective (Stacks.SheafOfModules.sectionLocalizationMap
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) F
+      (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) F
       (Stacks.SheafOfModules.sectionsOfTop
         (X := (AlgebraicGeometry.Proj 𝒜).toRingedSpace)
-        (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f))) :=
   Stacks.SheafOfModules.sectionLocalizationMap_bijective _ _ _ _
 
 end Stacks.AlgebraicGeometry.ProjChartNonvanishingOpen

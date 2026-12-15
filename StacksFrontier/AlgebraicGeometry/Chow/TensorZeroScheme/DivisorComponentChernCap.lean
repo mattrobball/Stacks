@@ -54,9 +54,9 @@ Gysin cycle of the rule of `i` at `W` differs from the sum of the first Chern co
 `ℒ₁|_D` and of `ℒ₂|_D` at the inverse image `W|_D` by a cycle rationally equivalent to zero on `D`
 witnessed inside the preimage of `W`. -/
 theorem gysinRuleZeroIdeal_cycle_sub_firstChernComponentCycle_isRationallyEquivalentToZeroWithin
-    (hW : zeroIdeal Y L₁ L₂ s ≤ W) (hWint : IsIntegral W.subscheme)
+    (hW : zeroIdeal Y L₁ L₂ s ≤ W) (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
@@ -80,7 +80,7 @@ theorem gysinRuleZeroIdeal_cycle_sub_firstChernComponentCycle_isRationallyEquiva
     rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
   have himg : (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).map
       (zeroIdeal Y L₁ L₂ s).subschemeι = W :=
-    (Scheme.IdealSheafData.map_comap_subschemeι (zeroIdeal Y L₁ L₂ s) W).trans
+    (AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι (zeroIdeal Y L₁ L₂ s) W).trans
       (sup_eq_right.2 hW)
   have hA : Stacks.Chow.IsRationallyEquivalentToZeroWithin C
       ((zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) k

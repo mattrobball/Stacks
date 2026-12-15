@@ -94,7 +94,7 @@ says that the scalar of the chart-level factorisation is the pullback along the 
 global section of `𝒪_L` above, which is exactly the hypothesis of the latter. -/
 theorem cokernelπ_app_smul_poleSection_eq_zero (a : ℕ) {W : (coordinateBlowup R m n).Opens}
     (hW : W ≤ (coordinateBlowupChartι R m n i).opensRange)
-    (s : Γ(Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ), W)) :
+    (s : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ), W)) :
     (cokernel.π (blowupFormsPullbackMap R m n a)).app W
         ((coordinateBlowup R m n).presheaf.map W.leTop.op
           (coordinateBlowupPoleSection R m n i) • s) = 0 := by

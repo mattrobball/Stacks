@@ -57,9 +57,11 @@ vector of the affine Dynkin diagram the forbidden scaling would produce.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- The numerical shape of a fork of weight `w`: all weights are `w`, the chain
 edges and the branch edge have intersection number `w`, and all other
@@ -480,3 +482,4 @@ public theorem eq_fork_of_isMinusTwoIndex
   exists_forkShape_of_isMinusTwoIndex T t (by omega) hn i hi hminus hchain hbranch
 
 end AlgebraicGeometry.NumericalType
+end Stacks

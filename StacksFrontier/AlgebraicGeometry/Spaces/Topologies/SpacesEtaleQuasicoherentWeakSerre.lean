@@ -33,18 +33,20 @@ All three live in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The module form of Stacks 03G1, read with target the modules over the universe lift of the
 structure sheaf of the small étale site of `X`. -/
@@ -60,9 +62,9 @@ theorem hasGlobalPresentation_over_comparisonFunctor_obj_iff_spacesEtaleQuasicoh
     (M : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O))
     (A : SmallEtale B S hS X.obj) :
-    (M.over ((comparisonFunctor B S hS X).obj A)).HasGlobalPresentation ↔
-      (((spacesEtaleToLiftedEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj M).over
-        A).HasGlobalPresentation := by
+    (HasGlobalPresentation (M.over ((comparisonFunctor B S hS X).obj A))) ↔
+      (HasGlobalPresentation (((spacesEtaleToLiftedEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj M).over
+        A)) := by
   let E := comparisonModuleEquivalenceOver B S hS X A
   let e₁ : E.functor.obj (M.over ((comparisonFunctor B S hS X).obj A)) ≅
       ((spacesEtaleToLiftedEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj M).over A :=
@@ -85,9 +87,9 @@ theorem
     isQuasicoherentOnSite_iff_spacesEtaleToLiftedEtaleModules_obj_spacesEtaleQuasicoherentWeakSerre
     (M : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ((spacesEtaleToLiftedEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj
-        M).IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite M) ↔
+      (IsQuasicoherentOnSite ((spacesEtaleToLiftedEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj
+        M)) := by
   have := Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS X.obj)
     (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
   have := Functor.IsDenseSubsite.isLocallyFull (SmallEtale.topology B S hS X.obj)
@@ -151,9 +153,9 @@ theorem
     isQuasicoherentOnSite_iff_spacesEtaleToSmallEtaleModules_obj_spacesEtaleQuasicoherentWeakSerre
     (M : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ((spacesEtaleToSmallEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj
-        M).IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite M) ↔
+      (IsQuasicoherentOnSite ((spacesEtaleToSmallEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X).obj
+        M)) := by
   rw [
     isQuasicoherentOnSite_iff_spacesEtaleToLiftedEtaleModules_obj_spacesEtaleQuasicoherentWeakSerre]
   exact ⟨fun h ↦ @Stacks.Modules.isQuasicoherentOnSite_sheafRingULiftDown.{u + 1, u, u, 0} _ _ _
@@ -172,9 +174,9 @@ the quasi-coherent `𝒪_X`-modules on `X_{spaces,étale}` contain `0` and are c
 isomorphisms, kernels, cokernels and extensions. -/
 instance
     isWeakSerreClass_isQuasicoherentOnSite_spacesEtaleRingedSite_spacesEtaleQuasicoherentWeakSerre :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (spacesEtaleRingedSite B S hS X).O)).IsWeakSerreClass := by
+        (spacesEtaleRingedSite B S hS X).O))) := by
   let := isClosedUnderKernels.{0, u} B S hS X.obj X.property
   let := isClosedUnderCokernels.{0, u} B S hS X.obj X.property
   let := isClosedUnderExtensions.{0, u} B S hS X.obj X.property
@@ -191,7 +193,7 @@ instance
   have : (spacesEtaleToSmallEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS
       X).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
-  exact ObjectProperty.isWeakSerreClass_of_iff.{u + 1, u + 1, u + 2, u + 2}
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff.{u + 1, u + 1, u + 2, u + 2}
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
     (spacesEtaleToSmallEtaleModulesSpacesEtaleQuasicoherentWeakSerre B S hS X)
@@ -201,3 +203,4 @@ instance
 end AlgebraicGeometry.Space
 
 end
+end Stacks

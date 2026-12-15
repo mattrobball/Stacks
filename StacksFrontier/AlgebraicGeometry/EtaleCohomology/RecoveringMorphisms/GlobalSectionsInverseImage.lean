@@ -49,9 +49,10 @@ with an application type mismatch on the global function itself.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -76,33 +77,34 @@ along `f⁻¹` followed by the structure map, to the system whose coefficients a
 [Stacks Project, Tag 04I6]. -/
 theorem terminalObjHomEquiv_globalSectionsMap (hT : IsTerminal T) (hT' : IsTerminal T')
     (s : (Y.forgetRing.obj Y.O).obj.obj (op T')) :
-    Sheaf.terminalObjHomEquiv hT (X.forgetRing.obj X.O) ((f.globalSectionsMap hT hT').hom s) =
+    CategoryTheory.Sheaf.terminalObjHomEquiv hT (X.forgetRing.obj X.O) ((f.globalSectionsMap hT hT').hom s) =
       (f.toToposHom.inverseImageTerminalIso).inv ≫
         f.toToposHom.inverseImage.map
-          (Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s) ≫ f.fSharpSet := by
-  have hmid : Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s ≫
+          (CategoryTheory.Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s) ≫ f.fSharpSet := by
+  have hmid : CategoryTheory.Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s ≫
         Y.forgetRing.map f.fSharp =
-      Sheaf.terminalObjHomEquiv hT'
+      CategoryTheory.Sheaf.terminalObjHomEquiv hT'
         (f.toToposHom.pushforward.obj (X.forgetRing.obj X.O))
         ((f.fSharp.hom.app (op T')).hom s) :=
-    Sheaf.terminalObjHomEquiv_comp hT' s (Y.forgetRing.map f.fSharp)
+    CategoryTheory.Sheaf.terminalObjHomEquiv_comp hT' s (Y.forgetRing.map f.fSharp)
   have key : f.toToposHom.inverseImage.map
-        (Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s) ≫ f.fSharpSet =
+        (CategoryTheory.Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s) ≫ f.fSharpSet =
       (f.toToposHom.adj.homEquiv (⊤_ (Sheaf Y.J (Type w)))
           (X.forgetRing.obj X.O)).symm
-        (Sheaf.terminalObjHomEquiv hT'
+        (CategoryTheory.Sheaf.terminalObjHomEquiv hT'
           (f.toToposHom.pushforward.obj (X.forgetRing.obj X.O))
           ((f.fSharp.hom.app (op T')).hom s)) :=
     ((f.toToposHom.adj.homEquiv_naturality_left_symm
-        (Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s)
+        (CategoryTheory.Sheaf.terminalObjHomEquiv hT' (Y.forgetRing.obj Y.O) s)
         (Y.forgetRing.map f.fSharp)).symm).trans
       (congrArg (f.toToposHom.adj.homEquiv (⊤_ (Sheaf Y.J (Type w)))
         (X.forgetRing.obj X.O)).symm hmid)
   refine (Equiv.eq_symm_apply _).mp
-    (Eq.trans ?_ (congrArg (Sheaf.terminalObjHomEquiv hT (X.forgetRing.obj X.O)).symm
+    (Eq.trans ?_ (congrArg (CategoryTheory.Sheaf.terminalObjHomEquiv hT (X.forgetRing.obj X.O)).symm
       (congrArg (fun m => (f.toToposHom.inverseImageTerminalIso).inv ≫ m) key.symm)))
   rfl
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -26,11 +26,13 @@ the presheaf is a sheaf, it is represented by a scheme smooth, surjective and af
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 /-- Precomposing with an automorphism `u` sends `β` to `α` exactly when `u = α ≪≫ β⁻¹`. -/
 theorem trans_eq_iff_eq_trans_symm {C : Type*} [Category* C] {X Y : C} (u : X ≅ X)
@@ -44,8 +46,9 @@ theorem trans_eq_iff_eq_trans_symm {C : Type*} [Category* C] {X Y : C} (u : X �
 end CategoryTheory.Iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section TransLeft
 
@@ -247,7 +250,7 @@ theorem existsUnique_lift_universalTrivialization {V : BigFppfOver B U.left.obj 
           (multiplicativeGroupChartCoordinate (sliceChart U q₀)).val = a.val) := by
     intro k hk
     rw [map_universalTrivialization, hk]
-    refine (Iso.trans_eq_iff_eq_trans_symm _ _ _).trans ?_
+    refine (CategoryTheory.Iso.trans_eq_iff_eq_trans_symm _ _ _).trans ?_
     refine (Equiv.symm_apply_eq _).trans ?_
     rw [← ha, Units.ext_iff]
     exact Iff.rfl
@@ -359,8 +362,8 @@ theorem exists_iso_yoneda_trivializationsSitePresheaf_of_isSheaf
       (trivializationsSitePresheaf U N)) :
     ∃ (W : BigFppfOver B U.left.obj U.left.property) (_ : trivializationsSitePresheaf U N ≅
         yoneda.obj W),
-      Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
-      Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
           (Over.mkIdTerminal.from W)) ∧
       _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) := by
@@ -370,8 +373,8 @@ theorem exists_iso_yoneda_trivializationsSitePresheaf_of_isSheaf
   set c := sliceChart U q₀
   set q : c ⟶ T₀ := Over.homMk q₀.left (by simp [c, T₀])
   set π := multiplicativeGroupChartHom c
-  have hqs : Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map q) := hsurj
-  have hqe : Etale ((BigFppfOver.toScheme B U.left.obj U.left.property).map q) := het
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map q) := hsurj
+  have hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U.left.obj U.left.property).map q) := het
   have hq : Over.mkIdTerminal.from c = q := Over.mkIdTerminal.hom_ext _ _
   have hpb := isPullback_torsorChartToTrivializations U N q₀ τ₀
   rw [hq] at hpb
@@ -409,22 +412,23 @@ theorem exists_iso_yoneda_trivializationsSitePresheaf_of_isSheaf
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B U.left.obj U.left.property) :=
     comp_preservesLimitsOfShape _ _
   have hsch := hsite.map (BigFppfOver.toScheme B U.left.obj U.left.property)
-  have hjs : Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective) hsch.flip hqs
-  have hje : Etale ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale) hsch.flip hqe
+  have hjs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective) hsch.flip hqs
+  have hje : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale) hsch.flip hqe
   have hw := hsch.w
   refine ⟨?_, ?_, hP (𝟙 _) fst _ hW⟩
   · rw [Smooth.isEtaleLocalOnSourceAndTarget.iff_forall_exists_etale_neighborhood]
     intro x
     obtain ⟨y, hy⟩ := hjs.surj x
     exact ⟨_, _, _, _, _, y, hje, hqe, hy, hw.symm, smooth_multiplicativeGroupChartHom c⟩
-  · have : Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map j ≫
+  · have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map j ≫
         (BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) := by
       rw [hw]
       infer_instance
-    exact Surjective.of_comp ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) _
+    exact AlgebraicGeometry.Surjective.of_comp ((BigFppfOver.toScheme B U.left.obj U.left.property).map j) _
 
 end Representability
 
 end AlgebraicGeometry.Space
+end Stacks

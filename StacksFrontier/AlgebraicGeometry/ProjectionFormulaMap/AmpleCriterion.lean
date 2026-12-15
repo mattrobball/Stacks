@@ -31,7 +31,7 @@ cohomological ampleness criterion follows.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
 universe u

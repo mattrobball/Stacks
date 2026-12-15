@@ -31,32 +31,34 @@ which extends to a finite étale cover of `Spec R`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from the spectrum of a field which is surjective on stalks identifies the field
 with the residue field at the image of the point. -/
 lemma exists_ringEquiv_residueField_of_surjectiveOnStalks {K : Type u} [Field K]
-    {Y : Scheme.{u}} (v : Spec (.of K) ⟶ Y) [SurjectiveOnStalks v] :
+    {Y : AlgebraicGeometry.Scheme.{u}} (v : AlgebraicGeometry.Spec (.of K) ⟶ Y) [AlgebraicGeometry.SurjectiveOnStalks v] :
     ∃ e : Y.residueField (v (closedPoint K)) ≃+* K,
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ Y.fromSpecResidueField (v (closedPoint K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ Y.fromSpecResidueField (v (closedPoint K)) =
         v := by
-  let k := Y.descResidueField (Scheme.stalkClosedPointTo v)
-  have hst : Function.Surjective (Scheme.stalkClosedPointTo v) :=
-    (ConcreteCategory.bijective_of_isIso (stalkClosedPointIso (.of K)).hom).2.comp
+  let k := Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo v)
+  have hst : Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo v) :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.stalkClosedPointIso (.of K)).hom).2.comp
       (v.stalkMap_surjective (closedPoint K))
   have hsurj : Function.Surjective k := by
     intro a
     obtain ⟨b, rfl⟩ := hst a
     exact ⟨Y.residue _ b, by
-      rw [← CommRingCat.comp_apply, Scheme.residue_descResidueField]⟩
+      rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.residue_descResidueField]⟩
   exact ⟨RingEquiv.ofBijective k.hom ⟨k.hom.injective, hsurj⟩,
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y v⟩
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y v⟩
 
 /-- In a discrete valuation ring with uniformizer `ϖ`, the punctured spectrum is the basic open
 `D(ϖ)`. -/
@@ -75,13 +77,13 @@ lemma puncturedSpectrum_eq_basicOpen_of_irreducible (R : Type u) [CommRing R] [I
     exact hϖp hϖ.not_isUnit
 
 /-- The global sections of an affine scheme étale over `Spec A` form an étale `A`-algebra. -/
-lemma etale_ΓSpecIso_inv_comp_appTop {A : Type u} [CommRing A] {P : Scheme.{u}} [IsAffine P]
-    (f : P ⟶ Spec (.of A)) [Etale f] :
-    RingHom.Etale ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom :=
-  have h : RingHom.Etale (Scheme.ΓSpecIso (.of A)).inv.hom :=
+lemma etale_ΓSpecIso_inv_comp_appTop {A : Type u} [CommRing A] {P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P]
+    (f : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Etale f] :
+    RingHom.Etale ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom :=
+  have h : RingHom.Etale (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom :=
     RingHom.Etale.of_bijective (ConcreteCategory.bijective_of_isIso _)
   RingHom.Etale.stableUnderComposition _ _ h
-    ((HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp inferInstance)
+    ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp inferInstance)
 
 /-- **A cover unramified at a codimension-one point extends across it.** Let `x ∉ U` be a point
 of `X` whose local ring `R` is a discrete valuation ring and such that the preimage of `U` in
@@ -89,7 +91,7 @@ of `X` whose local ring `R` is a discrete valuation ring and such that the preim
 cover `E ⟶ U` over `x` is unramified with respect to `R`, then the restriction of `E` to the
 punctured spectrum of `R` extends to a finite étale cover of `Spec R`. -/
 theorem exists_finiteEtale_stalk_extension_of_isUnramified
-    {X : Scheme.{u}} (U : X.Opens) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X)
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
     (hOpen : (X.fromSpecStalk x) ⁻¹ᵁ U = Stacks.puncturedSpectrum (X.presheaf.stalk x))
     (E : FiniteEtaleOver U.toScheme)
@@ -99,7 +101,7 @@ theorem exists_finiteEtale_stalk_extension_of_isUnramified
       [IsScalarTower (X.presheaf.stalk x) K L],
       Stacks.FundamentalGroup.IsFieldFactorAt U.ι E.hom x K L →
         IsDiscreteValuationRing.IsUnramifiedWithRespectTo (X.presheaf.stalk x) K L) :
-    ∃ L : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+    ∃ L : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U).ι).obj L ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U)).obj E) := by
   classical
@@ -108,53 +110,53 @@ theorem exists_finiteEtale_stalk_extension_of_isUnramified
   let K := Localization.Away ϖ
   have : IsFractionRing R K := isFractionRing_localizationAway_of_irreducible R hϖ
   let V := (X.fromSpecStalk x) ⁻¹ᵁ U
-  let ι : Spec (.of K) ⟶ Spec R := Spec.map (CommRingCat.ofHom (algebraMap R K))
-  have : IsOpenImmersion ι := Scheme.isOpenImmersion_SpecMap_localizationAway ϖ
+  let ι : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
+  have : AlgebraicGeometry.IsOpenImmersion ι := AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway ϖ
   let : Field K := IsFractionRing.toField R
-  have hιrange : Set.range ι = (V : Set (Spec R)) := by
+  have hιrange : Set.range ι = (V : Set (AlgebraicGeometry.Spec R)) := by
     rw [show V = Stacks.puncturedSpectrum R from hOpen,
       puncturedSpectrum_eq_basicOpen_of_irreducible R hϖ,
-      ← Scheme.Hom.opensRange_localizationAway (R := R) ϖ]
+      ← AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway (R := R) ϖ]
     rfl
-  let eK : Spec (.of K) ≅ V.toScheme :=
-    IsOpenImmersion.isoOfRangeEq ι V.ι (by rw [hιrange, Scheme.Opens.range_ι])
-  have heK : eK.hom ≫ V.ι = ι := IsOpenImmersion.isoOfRangeEq_hom_fac ι V.ι _
+  let eK : AlgebraicGeometry.Spec (.of K) ≅ V.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ι V.ι (by rw [hιrange, AlgebraicGeometry.Scheme.Opens.range_ι])
+  have heK : eK.hom ≫ V.ι = ι := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac ι V.ι _
   let r : V.toScheme ⟶ U.toScheme := (X.fromSpecStalk x) ∣_ U
-  let w : Spec (.of K) ⟶ U.toScheme := eK.hom ≫ r
-  have hw : w ≫ U.ι = Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ X.fromSpecStalk x := by
-    simp only [w, r, Category.assoc, morphismRestrict_ι]
+  let w : AlgebraicGeometry.Spec (.of K) ⟶ U.toScheme := eK.hom ≫ r
+  have hw : w ≫ U.ι = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ X.fromSpecStalk x := by
+    simp only [w, r, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
     rw [← Category.assoc, heK]
     rfl
   let P := pullback E.hom w
   obtain ⟨_, _⟩ := E.prop
-  have : IsAffine P := isAffine_of_isAffineHom (pullback.snd E.hom w)
+  have : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd E.hom w)
   let C := Γ(P, ⊤)
-  let φ : CommRingCat.of K ⟶ C := (Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd E.hom w).appTop
+  let φ : CommRingCat.of K ⟶ C := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd E.hom w).appTop
   let : Algebra K C := φ.hom.toAlgebra
   have : Algebra.Etale K C := etale_ΓSpecIso_inv_comp_appTop (pullback.snd E.hom w)
-  have hsnd : P.isoSpec.inv ≫ pullback.snd E.hom w = Spec.map φ := by
-    rw [Iso.inv_comp_eq, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality,
-      Category.assoc, Scheme.isoSpec_Spec_hom, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id,
+  have hsnd : P.isoSpec.inv ≫ pullback.snd E.hom w = AlgebraicGeometry.Spec.map φ := by
+    rw [Iso.inv_comp_eq, AlgebraicGeometry.Spec.map_comp, ← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality,
+      Category.assoc, AlgebraicGeometry.Scheme.isoSpec_Spec_hom, ← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id,
       Category.comp_id]
-  have : IsPreimmersion w := inferInstanceAs (IsPreimmersion (eK.hom ≫ r))
+  have : AlgebraicGeometry.IsPreimmersion w := inferInstanceAs (AlgebraicGeometry.IsPreimmersion (eK.hom ≫ r))
   obtain ⟨B, _, _, hBet, hBfin, ⟨τ⟩⟩ :=
     IsDiscreteValuationRing.exists_finite_etale_model_of_isUnramifiedWithRespectTo R K C <| by
       rintro L _ _ _ _ _ _ ⟨ψ, hψ⟩
       apply hunr K L
-      have : IsClosedImmersion (Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
-        IsClosedImmersion.spec_of_surjective _ hψ
-      refine ⟨w, Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ P.isoSpec.inv ≫
+      have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
+        AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hψ
+      refine ⟨w, AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ P.isoSpec.inv ≫
         pullback.fst E.hom w, hw, ?_, exists_ringEquiv_residueField_of_surjectiveOnStalks _⟩
       rw [Category.assoc, Category.assoc, pullback.condition, ← Category.assoc P.isoSpec.inv,
-        hsnd, ← Category.assoc, ← Spec.map_comp]
+        hsnd, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext k
       exact ψ.commutes k
-  let sB : Spec (.of B) ⟶ Spec R := Spec.map (CommRingCat.ofHom (algebraMap R B))
-  let F : FiniteEtaleOver (Spec R) := MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) sB
-    ⟨(IsFinite.SpecMap_iff (f := CommRingCat.ofHom (algebraMap R B))).mpr
+  let sB : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))
+  let F : FiniteEtaleOver (AlgebraicGeometry.Spec R) := MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) sB
+    ⟨(AlgebraicGeometry.IsFinite.SpecMap_iff (f := CommRingCat.ofHom (algebraMap R B))).mpr
       (RingHom.finite_algebraMap.mpr hBfin),
-      (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr hBet)⟩
+      (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr (RingHom.etale_algebraMap.mpr hBet)⟩
   let σ : (B ⊗[R] K) ≃+* C :=
     (Algebra.TensorProduct.comm R B K).toRingEquiv.trans τ.toRingEquiv
   have hσ : φ ≫ CommRingCat.ofHom σ.symm.toRingHom = CommRingCat.ofHom
@@ -163,14 +165,14 @@ theorem exists_finiteEtale_stalk_extension_of_isUnramified
     change (Algebra.TensorProduct.comm R B K).symm (τ.symm (algebraMap K C k)) = 1 ⊗ₜ k
     rw [AlgEquiv.commutes]
     simp [Algebra.TensorProduct.algebraMap_apply]
-  let e₀ : pullback sB ι ≅ Spec (.of (B ⊗[R] K)) := pullbackSpecIso R B K
+  let e₀ : pullback sB ι ≅ AlgebraicGeometry.Spec (.of (B ⊗[R] K)) := AlgebraicGeometry.pullbackSpecIso R B K
   let eP : pullback sB ι ≅ P :=
-    e₀ ≪≫ Scheme.Spec.mapIso (σ.symm.toCommRingCatIso).op ≪≫ P.isoSpec.symm
+    e₀ ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso (σ.symm.toCommRingCatIso).op ≪≫ P.isoSpec.symm
   have heP : eP.hom ≫ pullback.snd E.hom w = pullback.snd sB ι := by
     simp only [eP, Iso.trans_hom, Iso.symm_hom, Category.assoc, hsnd]
-    change e₀.hom ≫ Spec.map (CommRingCat.ofHom σ.symm.toRingHom) ≫ Spec.map φ = _
-    rw [← Spec.map_comp, hσ]
-    exact pullbackSpecIso_hom_snd R B K
+    change e₀.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.symm.toRingHom) ≫ AlgebraicGeometry.Spec.map φ = _
+    rw [← AlgebraicGeometry.Spec.map_comp, hσ]
+    exact AlgebraicGeometry.pullbackSpecIso_hom_snd R B K
   let iK : (finiteEtaleBaseChange ι).obj F ≅ (finiteEtaleBaseChange w).obj E :=
     MorphismProperty.Over.isoMk eP heP
   have : (finiteEtaleBaseChange eK.hom).IsEquivalence :=
@@ -184,3 +186,4 @@ theorem exists_finiteEtale_stalk_extension_of_isUnramified
       (finiteEtaleBaseChangeComp eK.hom r w rfl).app E⟩⟩
 
 end AlgebraicGeometry
+end Stacks

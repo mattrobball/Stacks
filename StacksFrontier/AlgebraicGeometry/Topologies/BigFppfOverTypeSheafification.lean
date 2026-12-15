@@ -43,15 +43,17 @@ Make them local instances where they are needed.
   for each of the five localized topologies on the big fppf category over `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Presheaves of types in the universe of the sections sheafify on the big fppf site over `S`.
 This is not the size-matched instance — the objects of the site lie one universe above the
@@ -94,3 +96,4 @@ theorem wEqualsLocallyBijective_type_baseOver (τ : SiteKind) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

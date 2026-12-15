@@ -23,15 +23,17 @@ The restriction `AlgebraicGeometry.Space.moduleHomRestrict` of a morphism `p^*M 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.StageFullness
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS Z.obj Z.property}
 
 /-- **The restriction is conjugation by the comparison
@@ -75,3 +77,4 @@ theorem map_eq_of_moduleHomRestrict_eq {P Q : AlgebraicSpaces B S hS} (g : Q ⟶
 end AlgebraicGeometry.Space.StageFullness
 
 end
+end Stacks

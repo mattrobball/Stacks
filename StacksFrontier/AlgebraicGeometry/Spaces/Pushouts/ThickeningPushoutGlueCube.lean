@@ -53,16 +53,18 @@ change description of the sections of an inverse image over affine charts (Stack
 * [Stacks Project, Tag 07RW](https://stacks.math.columbia.edu/tag/07RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space.PushoutModules
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V U' V' : AlgebraicSpaces B S hS} (t : U ⟶ V) (v : V ⟶ V') (a : U ⟶ U') (u' : U' ⟶ V')
     (h : a ≫ u' = t ≫ v)
     (ht : yoneda.relativelyRepresentable t.hom) (hv : yoneda.relativelyRepresentable v.hom)
@@ -83,11 +85,11 @@ abbrev cubeAmbientRestrict :
       chartRing B S hS U.obj U.property ((smallBaseChange B S hS (t ≫ v) htv).obj W) :=
   chartDiagramRestrict B S hS a (ambientDiagram t v a u' h ha hu' htv hau W)
 
-variable (T : SquareTriple t a) (hG : T.target.IsQuasicoherentOnSite)
-    (hF : T.ambient.IsQuasicoherentOnSite)
-    (hWV : IsAffine (chartScheme ((smallBaseChange B S hS v hv).obj W)))
-    (hWU' : IsAffine (chartScheme ((smallBaseChange B S hS u' hu').obj W)))
-    (hWU : IsAffine (chartScheme ((smallBaseChange B S hS (t ≫ v) htv).obj W)))
+variable (T : SquareTriple t a) (hG : (SheafOfModules.IsQuasicoherentOnSite T.target))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite T.ambient))
+    (hWV : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS v hv).obj W)))
+    (hWU' : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS u' hu').obj W)))
+    (hWU : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS (t ≫ v) htv).obj W)))
 
 /-- The isomorphism of a triple, on the sections over `W_U`. -/
 def glueComparisonIso :
@@ -185,14 +187,14 @@ theorem glueGamma_hom_one_tmul_eq_iff
 
 /-- The first coordinate of a sum of sections of the glued module is the sum of their first
 coordinates. -/
-theorem gluePr₁_add (p q : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+theorem gluePr₁_add (p q : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     gluePr₁ t v a u' h hv T W (p + q) =
       gluePr₁ t v a u' h hv T W p + gluePr₁ t v a u' h hv T W q :=
   (congrArg (chartModProj B S hS v hv T.target W)
-    (map_add ((TripleGluing.glueFst (qV := modulePushforward B S hS v)
+    (map_add ((CategoryTheory.TripleGluing.glueFst (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h) T).val.app (op W)).hom p q)).trans
@@ -200,14 +202,14 @@ theorem gluePr₁_add (p q : ((TripleGluing.glueFunctor (qV := modulePushforward
 
 /-- The second coordinate of a sum of sections of the glued module is the sum of their second
 coordinates. -/
-theorem gluePr₂_add (p q : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+theorem gluePr₂_add (p q : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     gluePr₂ t v a u' h hu' T W (p + q) =
       gluePr₂ t v a u' h hu' T W p + gluePr₂ t v a u' h hu' T W q :=
   (congrArg (chartModProj B S hS u' hu' T.ambient W)
-    (map_add ((TripleGluing.glueSnd (qV := modulePushforward B S hS v)
+    (map_add ((CategoryTheory.TripleGluing.glueSnd (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h) T).val.app (op W)).hom p q)).trans
@@ -216,14 +218,14 @@ theorem gluePr₂_add (p q : ((TripleGluing.glueFunctor (qV := modulePushforward
 /-- The first coordinate of `d • p` is the restriction of `d` to `W_V` acting on the first
 coordinate of `p`. -/
 theorem gluePr₁_smul (d : chartRing B S hS V'.obj V'.property W)
-    (p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     gluePr₁ t v a u' h hv T W (d • p) =
       baseChangeChartRestrict B S hS v hv W d • gluePr₁ t v a u' h hv T W p :=
   (congrArg (chartModProj B S hS v hv T.target W)
-    (map_smul ((TripleGluing.glueFst (qV := modulePushforward B S hS v)
+    (map_smul ((CategoryTheory.TripleGluing.glueFst (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h) T).val.app (op W)).hom d p)).trans
@@ -232,21 +234,21 @@ theorem gluePr₁_smul (d : chartRing B S hS V'.obj V'.property W)
 /-- The second coordinate of `d • p` is the restriction of `d` to `W_{U'}` acting on the second
 coordinate of `p`. -/
 theorem gluePr₂_smul (d : chartRing B S hS V'.obj V'.property W)
-    (p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     gluePr₂ t v a u' h hu' T W (d • p) =
       baseChangeChartRestrict B S hS u' hu' W d • gluePr₂ t v a u' h hu' T W p :=
   (congrArg (chartModProj B S hS u' hu' T.ambient W)
-    (map_smul ((TripleGluing.glueSnd (qV := modulePushforward B S hS v)
+    (map_smul ((CategoryTheory.TripleGluing.glueSnd (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h) T).val.app (op W)).hom d p)).trans
     (chartModProj_smul B S hS u' hu' T.ambient W d _)
 
 /-- The two coordinates of a section of the glued module have equal images under `glueGamma`. -/
-private theorem glueGamma_one_tmul_gluePr (p : ((TripleGluing.glueFunctor
+private theorem glueGamma_one_tmul_gluePr (p : ((CategoryTheory.TripleGluing.glueFunctor
     (qV := modulePushforward B S hS v) (qA := modulePushforward B S hS u')
     (modulePullbackAdjunction B S hS t) (modulePullbackAdjunction B S hS a)
     (modulePushforwardCompIso B S hS t v) (compTransport a u' (t ≫ v) h)).obj T).val.obj
@@ -269,7 +271,7 @@ private theorem glue_exists_of_glueGamma
         ((1 : chartRing B S hS U.obj U.property _) ⊗ₜ[_,cubeTargetRestrict t v ht hv htv W] x) =
       (1 : chartRing B S hS U.obj U.property _)
           ⊗ₜ[_,cubeAmbientRestrict t v a u' h ha hu' htv hau W] y) :
-    ∃ p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    ∃ p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W),
@@ -302,7 +304,7 @@ theorem bijective_glue_of_isMilnorCube (N : ModuleCat.{u} (chartRing B S hS V'.o
       ModuleCat.of _ (T.target.val.obj (op ((smallBaseChange B S hS v hv).obj W))))
     (aff₂ : (ModuleCat.extendScalars (baseChangeChartRestrict B S hS u' hu' W)).obj N ≅
       ModuleCat.of _ (T.ambient.val.obj (op ((smallBaseChange B S hS u' hu').obj W))))
-    (μ : N →ₗ[chartRing B S hS V'.obj V'.property W] ((TripleGluing.glueFunctor
+    (μ : N →ₗ[chartRing B S hS V'.obj V'.property W] ((CategoryTheory.TripleGluing.glueFunctor
       (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -332,7 +334,7 @@ first component of the triple, sending `1 ⊗ p` to the first coordinate of `p`,
 theorem bijective_glue_counit_fst_of_isMilnorCube
     (Q : ModuleCat.{u} (chartRing B S hS V.obj V.property ((smallBaseChange B S hS v hv).obj W)))
     (aff : (ModuleCat.extendScalars (baseChangeChartRestrict B S hS v hv W)).obj
-      (ModuleCat.of _ (((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+      (ModuleCat.of _ (((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W))) ≅ Q)
@@ -358,7 +360,7 @@ theorem bijective_glue_counit_snd_of_isMilnorCube
     (Q : ModuleCat.{u}
         (chartRing B S hS U'.obj U'.property ((smallBaseChange B S hS u' hu').obj W)))
     (aff : (ModuleCat.extendScalars (baseChangeChartRestrict B S hS u' hu' W)).obj
-      (ModuleCat.of _ (((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+      (ModuleCat.of _ (((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W))) ≅ Q)
@@ -386,7 +388,7 @@ theorem flat_glue_of_isMilnorCube
       (Module.compHom _ σB))
     (hFflat : @Module.Flat A' (T.ambient.val.obj (op ((smallBaseChange B S hS u' hu').obj W))) _ _
       (Module.compHom _ σA')) :
-    @Module.Flat B' (((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    @Module.Flat B' (((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) _ _ (Module.compHom _ σ) :=
@@ -409,7 +411,7 @@ theorem finite_glue_of_isMilnorCube
     (hFfin : Module.Finite
         (chartRing B S hS U'.obj U'.property ((smallBaseChange B S hS u' hu').obj W))
       (T.ambient.val.obj (op ((smallBaseChange B S hS u' hu').obj W)))) :
-    Module.Finite (chartRing B S hS V'.obj V'.property W) (((TripleGluing.glueFunctor
+    Module.Finite (chartRing B S hS V'.obj V'.property W) (((CategoryTheory.TripleGluing.glueFunctor
       (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -442,7 +444,7 @@ theorem finitePresentation_glue_of_isMilnorCube
       (Module.compHom _ σA'))
     (hσ : σ.FinitePresentation) :
     Module.FinitePresentation (chartRing B S hS V'.obj V'.property W)
-      (((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+      (((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :=
@@ -469,7 +471,7 @@ include hWV hWU' hWU in
 /-- **The unit of the gluing adjunction is bijective over a chart carrying a Milnor cube**, for a
 quasi-coherent module whose sections over the chart are flat over the base of the cube. -/
 theorem bijective_squareUnit_app_of_isMilnorCube (M : Modules.{u, u} B S hS V'.obj V'.property)
-    (hM : M.IsQuasicoherentOnSite) (hW : IsAffine (chartScheme W))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     {B' B₀ A' A₀ : Type u} [CommRing B'] [CommRing B₀] [CommRing A'] [CommRing A₀]
     {bB : B' →+* B₀} {bA' : B' →+* A'} {tB : B₀ →+* A₀} {tA' : A' →+* A₀}
     {σ : B' →+* chartRing B S hS V'.obj V'.property W}
@@ -480,7 +482,7 @@ theorem bijective_squareUnit_app_of_isMilnorCube (M : Modules.{u, u} B S hS V'.o
       (baseChangeChartRestrict B S hS v hv W) (baseChangeChartRestrict B S hS u' hu' W)
       (cubeTargetRestrict t v ht hv htv W) (cubeAmbientRestrict t v a u' h ha hu' htv hau W))
     (hflat : @Module.Flat B' (M.val.obj (op W)) _ _ (Module.compHom _ σ)) :
-    Function.Bijective (((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    Function.Bijective (((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
@@ -494,20 +496,20 @@ theorem bijective_squareUnit_app_of_isMilnorCube (M : Modules.{u, u} B S hS V'.o
         (baseChangeChartDiagram B S hS u' hu' W)) :=
     bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS u' M hM _ hWU' hW
   refine bijective_glue_of_isMilnorCube t v a u' h ht hv ha hu' htv hau W
-    ((TripleGluing.restrictFunctor (squareOverlap t v a u' h)).obj M)
+    ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap t v a u' h)).obj M)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS v M hM)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS u' M hM)
     hWV hWU' hWU hcube (ModuleCat.of _ (M.val.obj (op W))) hflat
     (baseChangeChartIso B S hS v hv M W hb₁)
     (baseChangeChartIso B S hS u' hu' M W hb₂)
-    (((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    (((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).unit.app M).val.app (op W)).hom (fun m => ?_)
           (fun m => ?_)
   · have e := sheafOfModules_comp_eq_apply
-      ((TripleGluing.adjunction_unit_app_fst (modulePullbackAdjunction B S hS v)
+      ((CategoryTheory.TripleGluing.adjunction_unit_app_fst (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v) (compTransport_eq_rightComparison t v a u' h) M).trans
@@ -517,7 +519,7 @@ theorem bijective_squareUnit_app_of_isMilnorCube (M : Modules.{u, u} B S hS V'.o
     exact ((congrArg (chartModProj B S hS v hv ((modulePullback B S hS v).obj M) W) e).trans
       e2).trans e3.symm
   · have e := sheafOfModules_comp_eq_apply
-      ((TripleGluing.adjunction_unit_app_snd (modulePullbackAdjunction B S hS v)
+      ((CategoryTheory.TripleGluing.adjunction_unit_app_snd (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v) (compTransport_eq_rightComparison t v a u' h) M).trans
@@ -531,10 +533,10 @@ include hG hF hWV hWU' hWU in
 /-- **The first component of the counit of the gluing adjunction is bijective over `W_V`** when
 `W` carries a Milnor cube and the glued module is quasi-coherent. -/
 theorem bijective_squareCounit_target_app_of_isMilnorCube
-    (hglue : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (hglue : (SheafOfModules.IsQuasicoherentOnSite ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
-    (compTransport a u' (t ≫ v) h)).obj T).IsQuasicoherentOnSite) (hW : IsAffine (chartScheme W))
+    (compTransport a u' (t ≫ v) h)).obj T))) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     {B' B₀ A' A₀ : Type u} [CommRing B'] [CommRing B₀] [CommRing A'] [CommRing A₀]
     {bB : B' →+* B₀} {bA' : B' →+* A'} {tB : B₀ →+* A₀} {tA' : A' →+* A₀}
     {σ : B' →+* chartRing B S hS V'.obj V'.property W}
@@ -544,14 +546,14 @@ theorem bijective_squareCounit_target_app_of_isMilnorCube
     (hcube : Stacks.Pushout.IsMilnorCube bB bA' tB tA' σ σB σA' σA
       (baseChangeChartRestrict B S hS v hv W) (baseChangeChartRestrict B S hS u' hu' W)
       (cubeTargetRestrict t v ht hv htv W) (cubeAmbientRestrict t v a u' h ha hu' htv hau W)) :
-    Function.Bijective ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    Function.Bijective ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).target).val.app
       (op ((smallBaseChange B S hS v hv).obj W))) := by
   have hb : let := chartDiagramAlgebra B S hS v (baseChangeChartDiagram B S hS v hv W)
-      Function.Bijective (modulePullbackChartBaseChange B S hS v ((TripleGluing.glueFunctor
+      Function.Bijective (modulePullbackChartBaseChange B S hS v ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -560,40 +562,40 @@ theorem bijective_squareCounit_target_app_of_isMilnorCube
     bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS v _ hglue _ hWV hW
   refine bijective_glue_counit_fst_of_isMilnorCube t v a u' h ht hv ha hu' htv hau W T hG hF
     hWV hWU' hWU hcube _
-    (baseChangeChartIso B S hS v hv ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (baseChangeChartIso B S hS v hv ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) W hb)
-    (ModuleCat.ofHom ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    (ModuleCat.ofHom ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).target).val.app
       (op ((smallBaseChange B S hS v hv).obj W))).hom) (fun p => ?_)
   have e := congrArg (fun m' => m'.val.app _
-      (modulePullbackChartSection B S hS v ((TripleGluing.glueFunctor
+      (modulePullbackChartSection B S hS v ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) (baseChangeChartDiagram B S hS v hv W) p))
-    (TripleGluing.adjunction_counit_app_target (modulePullbackAdjunction B S hS v)
+    (CategoryTheory.TripleGluing.adjunction_counit_app_target (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v) (compTransport_eq_rightComparison t v a u' h) T)
-  refine (congrArg (ModuleCat.ofHom ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+  refine (congrArg (ModuleCat.ofHom ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).target).val.app
       (op ((smallBaseChange B S hS v hv).obj W))).hom)
-      (baseChangeChartIso_hom_one_tmul B S hS v hv ((TripleGluing.glueFunctor
+      (baseChangeChartIso_hom_one_tmul B S hS v hv ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) W hb p)).trans ?_
   refine e.trans ?_
   refine (congrArg (((modulePullbackAdjunction B S hS v).counit.app T.target).val.app _)
-    (modulePullbackChartSection_map B S hS v _ (TripleGluing.glueFst
+    (modulePullbackChartSection_map B S hS v _ (CategoryTheory.TripleGluing.glueFst
       (qV := modulePushforward B S hS v)
         (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
         (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -605,10 +607,10 @@ include hG hF hWV hWU' hWU in
 /-- **The second component of the counit of the gluing adjunction is bijective over `W_{U'}`**
 when `W` carries a Milnor cube and the glued module is quasi-coherent. -/
 theorem bijective_squareCounit_ambient_app_of_isMilnorCube
-    (hglue : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (hglue : (SheafOfModules.IsQuasicoherentOnSite ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
-    (compTransport a u' (t ≫ v) h)).obj T).IsQuasicoherentOnSite) (hW : IsAffine (chartScheme W))
+    (compTransport a u' (t ≫ v) h)).obj T))) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     {B' B₀ A' A₀ : Type u} [CommRing B'] [CommRing B₀] [CommRing A'] [CommRing A₀]
     {bB : B' →+* B₀} {bA' : B' →+* A'} {tB : B₀ →+* A₀} {tA' : A' →+* A₀}
     {σ : B' →+* chartRing B S hS V'.obj V'.property W}
@@ -618,14 +620,14 @@ theorem bijective_squareCounit_ambient_app_of_isMilnorCube
     (hcube : Stacks.Pushout.IsMilnorCube bB bA' tB tA' σ σB σA' σA
       (baseChangeChartRestrict B S hS v hv W) (baseChangeChartRestrict B S hS u' hu' W)
       (cubeTargetRestrict t v ht hv htv W) (cubeAmbientRestrict t v a u' h ha hu' htv hau W)) :
-    Function.Bijective ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    Function.Bijective ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).ambient).val.app
       (op ((smallBaseChange B S hS u' hu').obj W))) := by
   have hb : let := chartDiagramAlgebra B S hS u' (baseChangeChartDiagram B S hS u' hu' W)
-      Function.Bijective (modulePullbackChartBaseChange B S hS u' ((TripleGluing.glueFunctor
+      Function.Bijective (modulePullbackChartBaseChange B S hS u' ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -634,41 +636,41 @@ theorem bijective_squareCounit_ambient_app_of_isMilnorCube
     bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS u' _ hglue _ hWU' hW
   refine bijective_glue_counit_snd_of_isMilnorCube t v a u' h ht hv ha hu' htv hau W T hG hF
     hWV hWU' hWU hcube _
-    (baseChangeChartIso B S hS u' hu' ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (baseChangeChartIso B S hS u' hu' ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) W hb)
-    (ModuleCat.ofHom ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+    (ModuleCat.ofHom ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).ambient).val.app
       (op ((smallBaseChange B S hS u' hu').obj W))).hom) (fun p => ?_)
   have e := congrArg (fun m' => m'.val.app _
-      (modulePullbackChartSection B S hS u' ((TripleGluing.glueFunctor
+      (modulePullbackChartSection B S hS u' ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) (baseChangeChartDiagram B S hS u' hu' W)
         p))
-    (TripleGluing.adjunction_counit_app_ambient (modulePullbackAdjunction B S hS v)
+    (CategoryTheory.TripleGluing.adjunction_counit_app_ambient (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v) (compTransport_eq_rightComparison t v a u' h) T)
-  refine (congrArg (ModuleCat.ofHom ((((TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
+  refine (congrArg (ModuleCat.ofHom ((((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS v)
       (modulePullbackAdjunction B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (squareOverlap t v a u' h)
       (modulePushforwardCompIso B S hS t v)
         (compTransport_eq_rightComparison t v a u' h)).counit.app T).ambient).val.app
       (op ((smallBaseChange B S hS u' hu').obj W))).hom)
-      (baseChangeChartIso_hom_one_tmul B S hS u' hu' ((TripleGluing.glueFunctor
+      (baseChangeChartIso_hom_one_tmul B S hS u' hu' ((CategoryTheory.TripleGluing.glueFunctor
         (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T) W hb p)).trans ?_
   refine e.trans ?_
   refine (congrArg (((modulePullbackAdjunction B S hS u').counit.app T.ambient).val.app _)
-    (modulePullbackChartSection_map B S hS u' _ (TripleGluing.glueSnd
+    (modulePullbackChartSection_map B S hS u' _ (CategoryTheory.TripleGluing.glueSnd
       (qV := modulePushforward B S hS v)
         (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
         (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
@@ -687,12 +689,12 @@ include hG hF in
 affine morphisms (Stacks 03M1 and Stacks 01BF). -/
 theorem isQuasicoherentOnSite_glue (hvaff : IsAffineHom B S hS v.hom)
     (hu'aff : IsAffineHom B S hS u'.hom) (htvaff : IsAffineHom B S hS (t ≫ v).hom) :
-    ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    (SheafOfModules.IsQuasicoherentOnSite ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
-    (compTransport a u' (t ≫ v) h)).obj T).IsQuasicoherentOnSite :=
+    (compTransport a u' (t ≫ v) h)).obj T)) :=
   isQuasicoherentOnSite_of_isPullback B S hS V'.obj V'.property
-    (TripleGluing.isPullback_glue (qV := modulePushforward B S hS v)
+    (CategoryTheory.TripleGluing.isPullback_glue (qV := modulePushforward B S hS v)
       (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
       (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
       (compTransport a u' (t ≫ v) h) T)
@@ -714,7 +716,7 @@ theorem appTop_hom_comp {A₁ A₂ A₃ : BigFppfOver B S hS} (k₁ : A₁ ⟶ A
     ((BigFppfOver.toScheme B S hS).map k₁).appTop.hom.comp
         ((BigFppfOver.toScheme B S hS).map k₂).appTop.hom =
       ((BigFppfOver.toScheme B S hS).map (k₁ ≫ k₂)).appTop.hom := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
 
 /-- The base change of a chart along equal morphisms, followed by the cartesian projection. -/
 theorem toOver_map_eqToHom_smallBaseChange_snd {k k' : U ⟶ V'} (e : k = k')
@@ -778,3 +780,4 @@ end Restrict
 end AlgebraicGeometry.Space.PushoutModules
 
 end
+end Stacks

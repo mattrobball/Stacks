@@ -31,22 +31,24 @@ On an affine `Y` étale over `X`, `Γ(X, y_* −)` is the sections functor at th
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **On an affine space, global sections of a direct image do not raise an upper bound on
 `D_QCoh`.** Let `y : Y ⟶ X` with `Y` affine and `RF` a right derived functor of
@@ -79,7 +81,7 @@ theorem isLE_rightDerived_pushforwardGlobalSections_of_isAffineSpace {X Y : Alge
   have : PreservesLimitsOfShape (Discrete ℕ) F := inferInstanceAs (PreservesLimitsOfShape
     (Discrete ℕ) (modulePushforward B S hS y ⋙ baseRingGlobalSectionsModule B S hS X φ ⋙
       forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}))
-  have hvan : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
+  have hvan : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite M) →
       ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj M) := fun M hM n hn ↦
     (isZero_rightDerived_sectionsFunctor_of_isAffineChart B S hS Y.obj Y.property M hM _ hUaff n
         hn).of_iso
@@ -87,8 +89,8 @@ theorem isLE_rightDerived_pushforwardGlobalSections_of_isAffineSpace {X Y : Alge
         inv := (NatTrans.rightDerived eF.inv n).app M
         hom_inv_id := by simp [← NatTrans.comp_app, ← NatTrans.rightDerived_comp]
         inv_hom_id := by simp [← NatTrans.comp_app, ← NatTrans.rightDerived_comp] }
-  have hRF : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, ((1 : ℕ) : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M) := by
+  have hRF : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, ((1 : ℕ) : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M) := by
     intro M hM p hp
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = n := ⟨p.toNat, by omega⟩
     exact (hvan M hM n (by omega)).of_iso (CategoryTheory.rightDerivedPlusObjIso F M n)
@@ -103,7 +105,7 @@ object living in degrees `≤ c + N`. The affine case is
 `AlgebraicGeometry.Space.isLE_rightDerived_pushforwardGlobalSections_of_isAffineSpace`; the
 induction is Stacks 08GP along the Mayer–Vietoris triangles of Stacks 08JK. -/
 theorem exists_isLE_rightDerived_baseRingGlobalSections
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
     (RΓ : DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤ DerivedCategory
@@ -142,3 +144,4 @@ theorem exists_isLE_rightDerived_baseRingGlobalSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

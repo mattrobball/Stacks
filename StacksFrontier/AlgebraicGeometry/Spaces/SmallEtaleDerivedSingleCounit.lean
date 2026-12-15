@@ -39,10 +39,10 @@ whose instance arguments differ from the defining ones, and the kernel then time
 that they agree.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -161,7 +161,7 @@ theorem single_counit (F w : A ⥤ Bc) [F.Additive] [w.Additive] (hF : F = w) (P
         (eqToHom E).app ((HomotopyCategory.singleFunctor A 0).obj H)) ≫
       cmp.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.singleFunctor A 0).obj H)) ≫
-      DerivedCategory.Qh.map ((adjT.mapHomotopyCategory (ComplexShape.up ℤ)).counit.app
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory adjT (ComplexShape.up ℤ))).counit.app
         ((HomotopyCategory.singleFunctor A 0).obj H)) ≫
       (DerivedCategory.singleFunctorIsoCompQh A 0).inv.app H =
     L.map ((DerivedCategory.singleFunctorIsoCompQ Bc 0).hom.app (w.obj H)) ≫
@@ -200,7 +200,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **Moving `R(d)` past the counit of `L ⊣ R`**: if `L(b) ≫ ε = r₁ ≫ r₂` then
 `L(a ≫ (e ≫ b) ≫ R(d)) ≫ ε = L(a ≫ e) ≫ r₁ ≫ r₂ ≫ d`, by naturality of the counit. -/
-theorem _root_.CategoryTheory.Adjunction.map_comp_map_comp_counit {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_comp_map_comp_counit {C D : Type*} [Category* C]
     [Category* D] {L : D ⥤ C} {R : C ⥤ D} (adj : L ⊣ R) {A A' A'' : D} {Y₀ Y₁ : C}
     (a : A ⟶ A') (e : A' ⟶ A'') (b : A'' ⟶ R.obj Y₀) (d : Y₀ ⟶ Y₁) {Z : C}
     {r₁ : L.obj A'' ⟶ Z} {r₂ : Z ⟶ Y₀} (h : L.map b ≫ adj.counit.app Y₀ = r₁ ≫ r₂) :
@@ -209,21 +209,21 @@ theorem _root_.CategoryTheory.Adjunction.map_comp_map_comp_counit {C D : Type*} 
   rw [← Functor.comp_map, adj.counit.naturality, ← Category.assoc (L.map b), h]
   simp only [Category.assoc, Functor.id_map]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The canonical map `(f_*M)[0] ⟶ RF(M[0])` at `M`**: the comparison
 `(f_*M)[0] ≅ Qh(f_*(M[0]))`, then the unit `α` of `RF` at `M[0]`, then `RF` of the comparison
 `Qh(M[0]) ≅ M[0]`. -/
-theorem modulePushforwardSingleToRightDerived_app (f : X ⟶ Y)
-    (RF : DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤
-      DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
-    (α : (modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-      DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (modulePushforwardSingleToRightDerived B S hS f RF α).app M =
-      (Stacks.DerivedFunctor.mapSingleQhIso (modulePushforward B S hS f) 0).inv.app M ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived_app (f : X ⟶ Y)
+    (RF : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) ⥤
+      DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property))
+    (α : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+      DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived B S hS f RF α).app M =
+      (Stacks.DerivedFunctor.mapSingleQhIso (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f) 0).inv.app M ≫
         α.app ((HomotopyCategory.singleFunctor _ 0).obj M) ≫
           RF.map ((DerivedCategory.singleFunctorIsoCompQh _ 0).inv.app M) := by
-  simp [modulePushforwardSingleToRightDerived]
+  simp [Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived]
 
 /-- **Stacks 0FPI at a direct image in degree `0`.** For `f : X ⟶ Y` and an `𝒪_X`-module `H`, the
 map `Lf^*((f_*H)[0]) ⟶ Lf^*Rf_*(H[0]) ⟶ H[0]`, built from the canonical map
@@ -232,26 +232,26 @@ the following composite: the identification of `(f_*H)[0]` with the image of `f_
 the homotopy category, the comparison `Lf^* ⟶ f^*` of the derived pullback there, the
 degreewise counit `f^*f_*(H[0]) ⟶ H[0]`, and the identification of the image of `H[0]` with
 `H[0]`. -/
-theorem modulePushforwardSingleToDerived_counit_eq_homotopy (f : X ⟶ Y)
-    (H : Modules.{u, u} B S hS X.obj X.property) :
-    (smallEtaleDerivedModulePullback B S hS f).map
-        ((modulePushforwardSingleToDerived B S hS f).app H) ≫
-      (smallEtaleDerivedModuleAdjunction B S hS f).counit.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived_counit_eq_homotopy (f : X ⟶ Y)
+    (H : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f).map
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS f).app H) ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f).counit.app
         ((DerivedCategory.singleFunctor _ 0).obj H) =
-    (smallEtaleDerivedModulePullback B S hS f).map
-        ((Stacks.DerivedFunctor.mapSingleQhIso (modulePushforward B S hS f) 0).inv.app H ≫
-          (eqToHom (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS f)).app
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f).map
+        ((Stacks.DerivedFunctor.mapSingleQhIso (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f) 0).inv.app H ≫
+          (eqToHom (Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS f)).app
             ((HomotopyCategory.singleFunctor _ 0).obj H)) ≫
-      (smallEtaleDerivedModulePullbackComparison B S hS f).app
-        ((smallEtalePushforwardMapHomotopy B S hS f).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS f).app
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardMapHomotopy B S hS f).obj
           ((HomotopyCategory.singleFunctor _ 0).obj H)) ≫
-      DerivedCategory.Qh.map ((smallEtaleMapHomotopyAdjunction B S hS f).counit.app
+      DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.Space.smallEtaleMapHomotopyAdjunction B S hS f).counit.app
           ((HomotopyCategory.singleFunctor _ 0).obj H)) ≫
       (DerivedCategory.singleFunctorIsoCompQh _ 0).inv.app H := by
-  rw [modulePushforwardSingleToDerived, modulePushforwardSingleToRightDerived_app,
-    derivedModulePushforwardUnit_eq_totalRightDerivedUnit]
-  exact (smallEtaleDerivedModuleAdjunction B S hS f).map_comp_map_comp_counit _ _ _ _
-    (smallEtaleDerivedModuleAdjunction_counit_fac B S hS f _)
+  rw [Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived, Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived_app,
+    Stacks.AlgebraicGeometry.Space.derivedModulePushforwardUnit_eq_totalRightDerivedUnit]
+  exact (Stacks.CategoryTheory.Adjunction.map_comp_map_comp_counit (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction_counit_fac B S hS f _))
 
 
 end AlgebraicGeometry.Space

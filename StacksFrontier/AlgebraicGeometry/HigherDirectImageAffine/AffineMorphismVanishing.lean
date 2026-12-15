@@ -78,7 +78,7 @@ is installed with `have` at the one place that consumes it.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology Stacks.Cohomology.HigherDirectImagePresheaf
 
 universe u
@@ -108,7 +108,7 @@ quasi-coherent `𝒪_X`-module. Then the higher direct images `R ᵖ f_* F` vani
 degree. -/
 theorem isZero_higherDirectImage_of_pos (f : X ⟶ S) [IsAffineHom f] (F : X.Modules)
     [F.IsQuasicoherent] (p : ℤ) (hp : 0 < p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp.le).symm⟩
   exact isZero_higherDirectImage_natDegree f F n (by exact_mod_cast hp)
 
@@ -126,7 +126,7 @@ hence quasi-separated — and positive degrees vanish by [Stacks, Tag 01XC]. -/
   sga "3 VIB 11.0" "special case"]
 theorem isQuasicoherent_higherDirectImage_of_isAffineHom (f : X ⟶ S) [IsAffineHom f]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent := by
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent := by
   rcases lt_trichotomy p 0 with hp | rfl | hp
   · exact HigherDirectImage.isQuasicoherent_higherDirectImage_of_neg f F p hp
   · have : IsSeparated f := IsSeparated.of_isAffineHom f

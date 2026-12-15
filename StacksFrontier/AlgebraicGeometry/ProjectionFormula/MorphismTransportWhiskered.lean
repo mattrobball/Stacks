@@ -51,10 +51,10 @@ lemma comparisonComp_eq_whiskered :
 `Functor.whiskerRight α L₂ ≫ Functor.whiskerLeft (L₁.prod L₁) β`, which is the shape in which the
 geometric comparisons of a composite are built. -/
 lemma adjunctionTensorMap_comp_whiskered (G : E) (H : C) :
-    adjunctionTensorMap (adj₁.comp adj₂) A K
+    CategoryTheory.adjunctionTensorMap (adj₁.comp adj₂) A K
         (Functor.whiskerRight α L₂ ≫ Functor.whiskerLeft (L₁.prod L₁) β) G H =
-      adjunctionTensorMap adj₁ A B α (R₂.obj G) H ≫
-        R₁.map (adjunctionTensorMap adj₂ B K β G (L₁.obj H)) := by
+      CategoryTheory.adjunctionTensorMap adj₁ A B α (R₂.obj G) H ≫
+        R₁.map (CategoryTheory.adjunctionTensorMap adj₂ B K β G (L₁.obj H)) := by
   rw [← comparisonComp_eq_whiskered]
   exact adjunctionTensorMap_comp adj₁ adj₂ α β G H
 

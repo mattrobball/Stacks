@@ -101,7 +101,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Composite
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -123,7 +123,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -133,7 +133,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy (g.comp f)).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
 
 /-- **The comparison of Stacks 07A4 is compatible with composition of morphisms of ringed topoi**,
 as an identity of natural transformations on `D(O'') × D(O'')` with no hypothesis on the objects.
@@ -163,7 +163,7 @@ theorem derivedPullbackTensorIso_comp :
             (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.O))
           (derivedPullbackCompIso f g hmosf hmosg).hom ≫
         (derivedPullbackTensorIso (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom =
       Functor.whiskerRight (derivedPullbackTensorIso g hmosg).hom (derivedPullback f) ≫
         Functor.whiskerLeft ((derivedPullback g).prod (derivedPullback g))
             (derivedPullbackTensorIso f hmosf).hom ≫
@@ -198,7 +198,7 @@ theorem derivedPullbackTensorIso_hom_app_comp
           ((Functor.uncurry.obj
               (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.O)).obj (P, Q)) ≫
         (derivedPullbackTensorIso (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom.app (P, Q) =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom.app (P, Q) =
       (derivedPullback f).map ((derivedPullbackTensorIso g hmosg).hom.app (P, Q)) ≫
         (derivedPullbackTensorIso f hmosf).hom.app
             ((derivedPullback g).obj P, (derivedPullback g).obj Q) ≫

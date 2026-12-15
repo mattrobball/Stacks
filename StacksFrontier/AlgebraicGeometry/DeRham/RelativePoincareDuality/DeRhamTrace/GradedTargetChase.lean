@@ -225,24 +225,24 @@ end Stacks.GradedTargetChase
 namespace CategoryTheory
 
 /-- Images of heterogeneously equal morphisms under equal functors are heterogeneously equal. -/
-theorem Functor.heq_map {C D : Type*} [Category* C] [Category* D] {F F' : C ⥤ D} (hF : F = F')
+theorem _root_.Stacks.CategoryTheory.Functor.heq_map {C D : Type*} [Category* C] [Category* D] {F F' : C ⥤ D} (hF : F = F')
     {X X' Y Y' : C} (hX : X = X') (hY : Y = Y') {f : X ⟶ Y} {f' : X' ⟶ Y'} (hf : f ≍ f') :
     F.map f ≍ F'.map f' := by
   subst hF hX hY; cases hf; rfl
 
 /-- Components of heterogeneously equal natural transformations at equal objects are
 heterogeneously equal. -/
-theorem NatTrans.heq_app {C D : Type*} [Category* C] [Category* D] {F F' G G' : C ⥤ D}
+theorem _root_.Stacks.CategoryTheory.NatTrans.heq_app {C D : Type*} [Category* C] [Category* D] {F F' G G' : C ⥤ D}
     (hF : F = F') (hG : G = G') {α : F ⟶ G} {α' : F' ⟶ G'} (hα : α ≍ α') {X X' : C}
     (hX : X = X') : α.app X ≍ α'.app X' := by
   subst hF hG hX; cases hα; rfl
 
 /-- The morphism of the isomorphism `asIso f` is `f`. -/
-theorem asIso_hom_heq {C : Type*} [Category* C] {X Y : C} (f : X ⟶ Y) {hf : IsIso f} :
+theorem _root_.Stacks.CategoryTheory.asIso_hom_heq {C : Type*} [Category* C] {X Y : C} (f : X ⟶ Y) {hf : IsIso f} :
     (asIso f).hom ≍ f := HEq.rfl
 
 /-- The inverse of the inverse of the isomorphism `asIso f` is `f`. -/
-theorem asIso_symm_inv_heq {C : Type*} [Category* C] {X Y : C} (f : X ⟶ Y) {hf : IsIso f} :
+theorem _root_.Stacks.CategoryTheory.asIso_symm_inv_heq {C : Type*} [Category* C] {X Y : C} (f : X ⟶ Y) {hf : IsIso f} :
     (asIso f).symm.inv ≍ f := HEq.rfl
 
 end CategoryTheory

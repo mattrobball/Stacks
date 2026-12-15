@@ -28,17 +28,19 @@ morphism with preconnected source.
 * [Stacks Project, Tag 02NJ](https://stacks.math.columbia.edu/tag/02NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Relative dimension transports along an equality of morphisms. -/
-private theorem relativeDimension_of_eq {X S : Scheme.{u}} {f g : X ⟶ S}
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (h : f = g) {d : ℕ}
+private theorem relativeDimension_of_eq {X S : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ S}
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (h : f = g) {d : ℕ}
     (hf : RelativeDimension f d) : RelativeDimension g d := by
   subst h
   exact hf
@@ -47,7 +49,7 @@ private theorem relativeDimension_of_eq {X S : Scheme.{u}} {f g : X ⟶ S}
 source has pure relative dimension: of the clopen pieces of pure relative dimension of
 Stacks 02NM, the one containing a given point is the whole source. -/
 theorem exists_relativeDimension_of_preconnectedSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [PreconnectedSpace X] (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) :
     ∃ d : ℕ, RelativeDimension f d := by
   rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
@@ -59,16 +61,17 @@ theorem exists_relativeDimension_of_preconnectedSpace
   have hrel := hrel d
   rw [htop] at hrel
   exact ⟨d, relativeDimension_of_eq
-    (by rw [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp])
+    (by rw [← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp])
     (RelativeDimension.comp_isOpenImmersion X.topIso.inv _ hrel)⟩
 
 /-- A smooth morphism with preconnected source has pure relative dimension. Its fibres are
 Cohen–Macaulay by `AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth`. -/
 theorem exists_relativeDimension_of_smooth_of_preconnectedSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [PreconnectedSpace X] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f] [PreconnectedSpace X] :
     ∃ d : ℕ, RelativeDimension f d :=
   exists_relativeDimension_of_preconnectedSpace f (isCohenMacaulay_fiber_of_smooth f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

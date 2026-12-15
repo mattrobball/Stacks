@@ -23,15 +23,17 @@ kept apart from that file.
   `hasAffineEtaleChartProperty_iff_hasAffineEtaleAtlasWithProperty_of_mem`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AKX, the implication (2) ⟹ (1)**, for a property `P` of affine formal algebraic
 spaces as in
@@ -189,3 +191,4 @@ theorem hasAffineEtaleChartProperty_iff_atlas_isNoetherian (X : FppfSheaf B S hS
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

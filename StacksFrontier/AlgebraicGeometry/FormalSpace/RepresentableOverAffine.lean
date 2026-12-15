@@ -69,24 +69,26 @@ presentation.
 * [Stacks Project, Tag 0AJH](https://stacks.math.columbia.edu/tag/0AJH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Representable thickenings out of the site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Thickenings of schemes, read as a property of the morphisms of the big fppf site of `S`,
 are stable under base change, since that site's structure functor to schemes preserves fibre
 products. -/
 public instance inverseImage_isThickening_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   refine ⟨?_⟩
   intro X₁ X₂ Y₂ X₃ p q p' q' hsq hq
@@ -102,20 +104,20 @@ theorem isRepresentableThickeningULift_sheafifiedYoneda_map
     {T T' : BigFppfOver B S hS} (m : T ⟶ T')
     (hm : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map m)) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m).hom := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m).hom := by
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
   let J := BigFppfOver.topology B S hS
   let P := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let ee : Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1)) ≅
+  let ee : CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ sheafToPresheaf J (Type (u + 1)) ≅
       uliftYoneda.{u + 1} :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' J) (sheafToPresheaf J _) ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J) (sheafToPresheaf J _) ≪≫
       GrothendieckTopology.uliftYonedaCompSheafToPresheaf J
   have hmap : P.relative (uliftYoneda.{u + 1}) ((uliftYoneda.{u + 1}).map m) :=
     MorphismProperty.relative_map hm
-  have hsq : IsPullback (ee.hom.app T) (((Sheaf.sheafifiedYoneda J).map m).hom)
+  have hsq : IsPullback (ee.hom.app T) (((CategoryTheory.Sheaf.sheafifiedYoneda J).map m).hom)
       ((uliftYoneda.{u + 1}).map m) (ee.hom.app T') :=
     IsPullback.of_horiz_isIso ⟨(ee.hom.naturality m).symm⟩
   exact (MorphismProperty.relative_isStableUnderBaseChange P).of_isPullback hsq hmap
@@ -158,7 +160,7 @@ theorem isFormalAlgebraicSpace_of_representable_over_affineFormal
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
   let J := BigFppfOver.topology B S hS
   let K := BigAffineFppf.inclusion B S hS
-  let Fy := Sheaf.sheafifiedYoneda J
+  let Fy := CategoryTheory.Sheaf.sheafifiedYoneda J
   let G : Λ ⥤ FppfSheaf B S hS := D ⋙ K ⋙ Fy
   let gi (i : Λ) : G.obj i ⟶ Y := colimit.ι G i ≫ eY.inv
   have hgi {i j : Λ} (g : i ⟶ j) : G.map g ≫ gi j = gi i := by
@@ -205,13 +207,13 @@ theorem isFormalAlgebraicSpace_of_representable_over_affineFormal
   have hpb (i : Λ) : IsPullback (cX.ι.app i) (α.app i) f (cY.ι.app i) :=
     (IsPullback.of_hasPullback (gi i) f).flip
   have hU0 : IsUniversalColimit (colimit.cocone G) :=
-    sheaf_filteredColimit_isUniversalColimit J G
+    CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit J G
   have eYc : colimit.cocone G ≅ cY := Cocone.ext eY.symm (by intro i; rfl)
   have hcX : IsColimit cX := (hU0.of_iso eYc cX α f hcomm hα hpb).some
   have eX : X ≅ colimit E := hcX.coconePointUniqueUpToIso (colimit.isColimit E)
   -- the stages are algebraic spaces
   let ee : Fy ⋙ sheafToPresheaf J (Type (u + 1)) ≅ uliftYoneda.{u + 1} :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' J) (sheafToPresheaf J _) ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J) (sheafToPresheaf J _) ≪≫
       GrothendieckTopology.uliftYonedaCompSheafToPresheaf J
   have halg : ∀ i : Λ, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj := by
     intro i
@@ -238,3 +240,4 @@ theorem isFormalAlgebraicSpace_of_representable_over_affineFormal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -103,7 +103,7 @@ section Complexes
 
 variable {ι : Type*} [DecidableEq ι] (c : ComplexShape ι) (j : ι) (A : C₁)
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- The middle object as a left homology datum of the short complex computing `Hʲ` of `A` placed
 in degree `j`: both maps of that short complex are zero, the single complex having no
@@ -240,7 +240,7 @@ private lemma mapDerivedCategorySingleFunctor_hom_app (n : ℤ) (A : C₁) :
 
 /-- `CategoryTheory.Functor.mapDerivedCategoryHomologyIso` at `A` placed in degree `n`. -/
 private lemma mapDerivedCategoryHomologyIso_hom_app_single (n : ℤ) (A : C₁) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app ((DerivedCategory.singleFunctor C₁ n).obj A) =
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app ((DerivedCategory.singleFunctor C₁ n).obj A) =
       (DerivedCategory.homologyFunctor C₂ n).map
           (F.mapDerivedCategoryFactors.hom.app
             ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) n).obj A)) ≫
@@ -251,9 +251,9 @@ private lemma mapDerivedCategoryHomologyIso_hom_app_single (n : ℤ) (A : C₁) 
               F).hom ≫
             F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app
               ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) n).obj A)) := by
-  rw [F.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso n]
-  exact F.mapDerivedCategoryHomologyFunctorIso_hom_app_Q n
-    ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) n).obj A)
+  rw [(CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso F n)]
+  exact (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q F n
+    ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) n).obj A))
 
 /-- Pasting the two squares, at abstract categories: `h1` rewrites the tail of the left-hand
 composite and `h2` cancels the two factorisations of the cohomology functor against each other.
@@ -308,7 +308,7 @@ theorem homologyMap_mapDerivedCategorySingleFunctor (n : ℤ) (A : C₁) :
     (DerivedCategory.homologyFunctor C₂ n).map
           ((F.mapDerivedCategorySingleFunctor n).hom.app A) ≫
         (DerivedCategory.singleFunctorCompHomologyFunctorIso C₂ n).hom.app (F.obj A) =
-      (F.mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app
           ((DerivedCategory.singleFunctor C₁ n).obj A) ≫
         F.map ((DerivedCategory.singleFunctorCompHomologyFunctorIso C₁ n).hom.app A) := by
   rw [mapDerivedCategorySingleFunctor_hom_app, Functor.map_comp,

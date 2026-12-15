@@ -127,8 +127,8 @@ private theorem presheafCoconeDesc_existsUnique'
     {F : I ⥤ (Cᵒᵖ ⥤ A)} (c : Cocone F) (Y : Sheaf K A)
     (η : ∀ i, F.obj i ⟶ Y.obj)
     (hη : ∀ {i j : I} (f : i ⟶ j), F.map f ≫ η j = η i)
-    (hEnough : K.HasEnoughObjects
-      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c)))) :
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects K
+      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c))))) :
     ∃! (δ : c.pt ⟶ Y.obj), ∀ i, c.ι.app i ≫ δ = η i := by
   classical
   let r : Cocone F := {
@@ -283,8 +283,8 @@ private noncomputable def presheafToSheaf_mapCocone_isColimit'
     {A : Type b} [Category A] [HasSheafify K A]
     {I : Type c} [SmallCategory I] {F : I ⥤ (Cᵒᵖ ⥤ A)}
     (c : Cocone F)
-    (hEnough : K.HasEnoughObjects
-      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c)))) :
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects K
+      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c))))) :
     IsColimit ((presheafToSheaf K A).mapCocone c) := by
   classical
   let adj := sheafificationAdjunction K A
@@ -375,9 +375,9 @@ public theorem preservesColimit_rightDerived_sheafPushforwardContinuous'
     Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso pushIso p ≪≫
       (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso Q a (Q ⋙ a)
         (Iso.refl _) p).symm
-  have hEnough : K.HasEnoughObjects
+  have hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects K
       (fun V => Nonempty (IsColimit
-        (((evaluation Dᵒᵖ (Ab.{b})).obj (op V)).mapCocone (H.mapCocone c)))) := by
+        (((evaluation Dᵒᵖ (Ab.{b})).obj (op V)).mapCocone (H.mapCocone c))))) := by
     intro V
     obtain ⟨E, hE, hLocal⟩ := h V
     refine ⟨E.I₀, E.X, E.f, ?_, ?_⟩

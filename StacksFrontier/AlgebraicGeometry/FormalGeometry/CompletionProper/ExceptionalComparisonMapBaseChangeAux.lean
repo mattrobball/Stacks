@@ -105,7 +105,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -132,7 +132,7 @@ of the finitely many exponents still annihilates each restriction by
 `Stacks.Algebraization.idealPowerMultiple_eq_bot_of_restrict` globalizes it one member at a
 time. -/
 public theorem exists_pos_forall_idealPowerMultiple_eq_bot_of_restrict {Y : Scheme.{u}}
-    [IsNoetherian Y] (K : Y.IdealSheafData) (M : ℕ → Y.Modules)
+    [AlgebraicGeometry.IsNoetherian Y] (K : Y.IdealSheafData) (M : ℕ → Y.Modules)
     (h : ∀ U : Y.affineOpens, ∃ t : ℕ, ∀ k : ℕ,
       idealPowerMultiple (K.comap U.val.ι) t
         ((Scheme.Modules.restrictFunctor U.val.ι).obj (M k)) = ⊥) :
@@ -154,7 +154,7 @@ This is the globalization step of the proof of Stacks 088B: the condition
 `Stacks.Algebraization.IsKernelCokernelAnnihilatedByPower` demands a single exponent for all
 levels *and* all of `Y` at once, while the local analysis over an affine open produces one
 exponent per open. -/
-public theorem isKernelCokernelAnnihilatedByPower_of_restrict {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem isKernelCokernelAnnihilatedByPower_of_restrict {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (K : Y.IdealSheafData) {F G : ℕᵒᵖ ⥤ Y.Modules} (α : F ⟶ G)
     (h : ∀ U : Y.affineOpens, ∃ t : ℕ, ∀ k : ℕ,
       idealPowerMultiple (K.comap U.val.ι) t
@@ -200,7 +200,7 @@ public theorem isAdicComplete_adicCompletionSections (J : Y.IdealSheafData) (U :
 /-- The spectrum of the adic completion of `Γ(Y, U)` is a Noetherian scheme. -/
 public theorem isNoetherian_specAdicCompletionSections (J : Y.IdealSheafData)
     (U : Y.affineOpens) :
-    IsNoetherian (Spec (CommRingCat.of (adicCompletionSections J U))) :=
+    AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of (adicCompletionSections J U))) :=
   have := isNoetherianRing_adicCompletionSections J U
   inferInstance
 

@@ -157,16 +157,18 @@ they are kept as that form of the argument and are not the registration of the t
   morphism and the formal unramifiedness it implies.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-! ### The smaller space of a universal first-order thickening -/
@@ -245,14 +247,14 @@ def IsEtaleLocalThickeningDifferentialsMap
           ((BigFppfOver.toScheme B S hS).map k'X))
       (α : ((modulePullback B S hS (universalThickeningInclusion B S hS hZ)).obj
               ((modulePullback B S hS h').obj (sheafOfDifferentials B S hS p))).val.obj U ≃+
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map jU)).obj
-              ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map k'X)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map jU)).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map k'X)).obj
                 (Scheme.Hom.relativeDifferentials
                   ((BigFppfOver.toScheme B S hS).map rXY)))).val.obj
               (op (⊤ : ((BigFppfOver.toScheme B S hS).obj U.unop.obj.left).Opens)))
           (β : ((modulePullback B S hS (universalThickeningInclusion B S hS hZ)).obj
               (sheafOfDifferentials B S hS (h' ≫ p))).val.obj U ≃+
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map jU)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map jU)).obj
               (Scheme.Hom.relativeDifferentials
                 ((BigFppfOver.toScheme B S hS).map k'X ≫
                   (BigFppfOver.toScheme B S hS).map rXY))).val.obj
@@ -472,3 +474,4 @@ end Reduction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

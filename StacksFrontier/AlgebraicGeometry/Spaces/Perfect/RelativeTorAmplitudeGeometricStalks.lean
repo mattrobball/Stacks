@@ -84,16 +84,18 @@ and `c` is flat and local, hence faithfully flat.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section StructureMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
 /-- The fibre at `x̄` of the structure map of `f` is the homomorphism of stalk rings along which
@@ -164,7 +166,7 @@ theorem exists_flat_tensorLift_of_ringEquiv
   · exact RingHom.Flat.comp (RingHom.Flat.comp (RingHom.Flat.of_bijective τ.bijective) hflat)
       (RingHom.Flat.of_bijective eC.symm.bijective)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X' X Y' Y : AlgebraicSpaces B S hS} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
   (g : Y' ⟶ Y)
 
@@ -345,3 +347,4 @@ theorem hasTorAmplitudeCanonical_geometricStalk_baseChange (hpb : IsPullback g' 
 end TorAmplitude
 
 end AlgebraicGeometry.Space
+end Stacks

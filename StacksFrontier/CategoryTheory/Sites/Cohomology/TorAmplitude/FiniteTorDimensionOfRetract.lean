@@ -23,20 +23,20 @@ universe u v w d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
 variable (T : DerivedTensorProduct.{u, v, w, d} X)
 
 /-- **Finite Tor dimension passes to a retract**, with the same interval. -/
-theorem hasFiniteTorDimension_of_retract {K L : RingedSite.DerivedModules.{u, v, w, d} X}
+theorem hasFiniteTorDimension_of_retract {K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X}
     (i : K ⟶ L) (r : L ⟶ K) (hir : i ≫ r = 𝟙 K) (h : HasFiniteTorDimension T L) :
     HasFiniteTorDimension T K :=
   let ⟨a, b, hab⟩ := h

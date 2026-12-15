@@ -60,7 +60,7 @@ namespace CategoryTheory.Presheaf
 
 /-- The sheafification unit of a presheaf of types is locally surjective, with no relation
 assumed between the universe of its values and the universes of the site. -/
-theorem toSheafify_isLocallySurjective {C : Type v} [Category.{w} C]
+theorem _root_.Stacks.CategoryTheory.Presheaf.toSheafify_isLocallySurjective {C : Type v} [Category.{w} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)] (P : Cᵒᵖ ⥤ Type u) :
     Presheaf.IsLocallySurjective J (toSheafify J P) := by
   rw [Presheaf.isLocallySurjective_iff_range_sheafify_eq_top']
@@ -101,7 +101,7 @@ namespace AlgebraicGeometry.Space
 /-- The comparison map between the functor of points of an object of a site of `S`-schemes
 and the functor of points of its image is an isomorphism when the site is fully faithfully
 embedded. -/
-private theorem yonedaMap_isIso {C : Type v} {D : Type w} [Category.{u} C] [Category.{u} D]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.yonedaMap_isIso {C : Type v} {D : Type w} [Category.{u} C] [Category.{u} D]
     (F : C ⥤ D) [F.Full] [F.Faithful] (Y : C) : IsIso (yonedaMap F Y) := by
   rw [NatTrans.isIso_iff_isIso_app]
   exact fun _ ↦ (isIso_iff_bijective _).2 ⟨F.map_injective, F.map_surjective⟩
@@ -109,20 +109,20 @@ private theorem yonedaMap_isIso {C : Type v} {D : Type w} [Category.{u} C] [Cate
 /-- **Stacks 05VM.** A morphism of objects of the big fppf site of `S` which is flat,
 surjective and locally of finite presentation induces a locally surjective map on functors
 of points. -/
-theorem points_locallySurjective (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-    {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.points_locallySurjective (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : X ⟶ Y)
     (hf : Flat f.left.hom ∧ LocallyOfFinitePresentation f.left.hom ∧
       Surjective f.left.hom) :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
+    Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
       ((Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
         (yoneda.map ((Over.post B.inclusion).map f))) := by
-  let J := BigFppfOver.topology B S hS
+  let J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
   let F := Over.post (X := B.obj hS) B.inclusion
   let P : MorphismProperty Scheme.{u} :=
     fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f ∧ Surjective f
-  let G := BigFppfOver.toScheme B S hS
+  let G := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have : PreservesLimitsOfShape WalkingCospan G := by
-    dsimp [G, BigFppfOver.toScheme]
+    dsimp [G, Stacks.AlgebraicGeometry.BigFppfOver.toScheme]
     infer_instance
   have : P.IsStableUnderBaseChange := ⟨fun sq hf => ⟨
       MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) sq hf.1,
@@ -131,14 +131,14 @@ theorem points_locallySurjective (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.
       MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective) sq hf.2.2⟩⟩
   have : (P.inverseImage G).IsStableUnderBaseChange := ⟨fun sq hf =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := P) (sq.map G) hf⟩
-  let Xs : Sheaf J (Type u) := ⟨yoneda.obj X, (isAlgebraicSpace_yoneda B S hS X).isSheaf⟩
-  let Ys : Sheaf J (Type u) := ⟨yoneda.obj Y, (isAlgebraicSpace_yoneda B S hS Y).isSheaf⟩
+  let Xs : Sheaf J (Type u) := ⟨yoneda.obj X, (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS X).isSheaf⟩
+  let Ys : Sheaf J (Type u) := ⟨yoneda.obj Y, (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Y).isSheaf⟩
   let fs : Xs ⟶ Ys := ⟨yoneda.map f⟩
   have : Presheaf.IsLocallySurjective J (yoneda.map f) :=
-    isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_surjective
+    Stacks.AlgebraicGeometry.Space.isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_surjective
       B S hS fs (MorphismProperty.relative_map (F := yoneda) (P := P.inverseImage G)
         (f := f) hf)
-  have : IsIso (yonedaMap F Y) := yonedaMap_isIso F Y
+  have : IsIso (yonedaMap F Y) := Stacks.AlgebraicGeometry.Space.yonedaMap_isIso F Y
   have : Presheaf.IsLocallySurjective J (yoneda.map f ≫ yonedaMap F Y) := inferInstance
   apply Presheaf.isLocallySurjective_of_isLocallySurjective_fac J
     (f₁ := yonedaMap F X) (f₂ := F.op.whiskerLeft (yoneda.map (F.map f)))

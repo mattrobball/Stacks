@@ -46,13 +46,14 @@ externally supplied choice.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The unit map to the category of formal objects -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uG vG uC vC
 
 
@@ -67,20 +68,20 @@ public theorem stronglyCocartesian_of_op
     (p : G ⥤ C) {R S : C} {X Y : G} (f : R ⟶ S) (φ : X ⟶ Y)
     (h : p.op.IsStronglyCartesian f.op φ.op) : p.IsStronglyCocartesian f φ := by
   let : p.op.IsStronglyCartesian f.op φ.op := h
-  have hφ : p.IsHomLift f φ := isHomLift_unop p f.op φ.op
+  have hφ : p.IsHomLift f φ := CategoryTheory.isHomLift_unop p f.op φ.op
   let : p.IsHomLift f φ := hφ
   refine ⟨?_⟩
   intro Z g ψ hψ
   let : p.IsHomLift (f ≫ g) ψ := hψ
   have hψop : p.op.IsHomLift (g.op ≫ f.op) ψ.op := by
-    simpa only [← op_comp] using isHomLift_op p (f ≫ g) ψ
+    simpa only [← op_comp] using CategoryTheory.isHomLift_op p (f ≫ g) ψ
   obtain ⟨χ, ⟨hχ, hχcomp⟩, huniq⟩ :=
     h.universal_property' g.op ψ.op
   refine ⟨χ.unop, ⟨?_, ?_⟩, ?_⟩
-  · exact isHomLift_unop p g.op χ (inst := hχ)
+  · exact CategoryTheory.isHomLift_unop p g.op χ (inst := hχ)
   · simpa using congrArg Quiver.Hom.unop hχcomp
   · intro χ' hχ'
-    have hχ'op : p.op.IsHomLift g.op χ'.op := isHomLift_op p g χ' (inst := hχ'.1)
+    have hχ'op : p.op.IsHomLift g.op χ'.op := CategoryTheory.isHomLift_op p g χ' (inst := hχ'.1)
     have hχ'comp : χ'.op ≫ φ.op = ψ.op := by
       simpa only [op_comp] using congrArg Quiver.Hom.op hχ'.2
     simpa using congrArg Quiver.Hom.unop (huniq χ'.op ⟨hχ'op, hχ'comp⟩)
@@ -128,7 +129,7 @@ public theorem chosenAdicLift_isHomLift
     p.IsHomLift (adicQuotientMap (p.obj X) n) (chosenAdicLift p hp X n).2 := by
   classical
   let h := hp.exists_lift (adicQuotientMap (p.obj X) n).op (Opposite.op X) rfl
-  exact isHomLift_unop p _ _
+  exact CategoryTheory.isHomLift_unop p _ _
     (inst := Classical.choose_spec (Classical.choose_spec h))
 
 /-- The strict restriction to Artinian local algebras of a category over complete local
@@ -248,7 +249,7 @@ public noncomputable def adicPushforwardChoice
     fun X n => (chosenAdicLift p hp X n).2, chosenAdicLift_isHomLift p hp, fun X n => ?_⟩
   let : p.op.IsHomLift (adicQuotientMap (p.obj X) n).op
       (Opposite.op (chosenAdicLift p hp X n).2) :=
-    isHomLift_op p (adicQuotientMap (p.obj X) n) (chosenAdicLift p hp X n).2
+    CategoryTheory.isHomLift_op p (adicQuotientMap (p.obj X) n) (chosenAdicLift p hp X n).2
       (inst := chosenAdicLift_isHomLift p hp X n)
   exact stronglyCocartesian_of_op p (adicQuotientMap (p.obj X) n)
     (chosenAdicLift p hp X n).2
@@ -629,3 +630,4 @@ public noncomputable def completionUnit
 end
 
 end Deformation
+end Stacks

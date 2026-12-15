@@ -102,15 +102,17 @@ corresponding law of `M` on the second factor.
 * [Stacks Project, Tag 0GQM](https://stacks.math.columbia.edu/tag/0GQM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.SheafOfModules.TensorSheafification
+open _root_.CategoryTheory Stacks.SheafOfModules.TensorSheafification
 
 open scoped TensorProduct
 
 universe w v u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
@@ -510,3 +512,4 @@ theorem isQuasicoherent_tensorLeft_piece [UnivLE.{max v u, w}] [Limits.HasPullba
 end SheafOfModules.GradedModule
 
 end
+end Stacks

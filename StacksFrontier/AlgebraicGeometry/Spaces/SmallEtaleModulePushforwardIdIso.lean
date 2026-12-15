@@ -24,15 +24,17 @@ structure is inhabited with no hypothesis.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Pseudofunctoriality of the direct image of `𝒪`-modules of Stacks 03LU, with no
 hypothesis.**  The identity datum is
@@ -48,3 +50,4 @@ noncomputable def modulePushforwardCoherence : ModulePushforwardCoherence B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

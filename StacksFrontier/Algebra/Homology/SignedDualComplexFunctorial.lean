@@ -63,15 +63,17 @@ to a functor out of `Jᵒᵖ`. A tower `ℕᵒᵖ ⥤ CochainComplex C ℤ` of d
 from a *direct* system `ℕ ⥤ CochainComplex C ℤ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
 
 noncomputable section
 
 universe v u
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
@@ -83,6 +85,7 @@ theorem mate_id {X X' : C} (p : ExactPairing X X') : mate p p (𝟙 X) = 𝟙 X'
 end CategoryTheory.ExactPairing
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C]
@@ -100,7 +103,7 @@ omit [MonoidalPreadditive C] in
 `CategoryTheory.HasRightDual` instances. -/
 theorem signedTransposeAt_eq_mate (n : ℤ) :
     signedTransposeAt K D q n =
-      (n.negOnePow : ℤˣ) • ExactPairing.mate (dualPairing K D q n) (dualPairing K D q (n + 1))
+      (n.negOnePow : ℤˣ) • CategoryTheory.ExactPairing.mate (dualPairing K D q n) (dualPairing K D q (n + 1))
         (K.d n (n + 1)) :=
   rfl
 
@@ -109,7 +112,7 @@ to the degree-`j` term of the dual family of `K`, the degree `n` of the two comp
 pinned to `-j` by the equation. No sign appears: the mate of a degree-preserving map needs
 none. -/
 def dualMate (n j : ℤ) (h : n + j = 0) : D' j ⟶ D j :=
-  ExactPairing.mate (q n j h) (q' n j h) (φ.f n)
+  CategoryTheory.ExactPairing.mate (q n j h) (q' n j h) (φ.f n)
 
 /-- The degree-`j` component of the induced morphism of dual complexes. -/
 def dualComplexMapX (j : ℤ) : D' j ⟶ D j :=
@@ -128,7 +131,7 @@ omit [MonoidalPreadditive C] in
 `CochainComplex.dualPairing`. -/
 theorem dualMate_eq_mate_dualPairing (n : ℤ) (h : n + -n = 0) :
     dualMate K D q K' D' q' φ n (-n) h =
-      ExactPairing.mate (dualPairing K D q n) (dualPairing K' D' q' n) (φ.f n) :=
+      CategoryTheory.ExactPairing.mate (dualPairing K D q n) (dualPairing K' D' q' n) (φ.f n) :=
   rfl
 
 omit [MonoidalPreadditive C] in
@@ -136,13 +139,13 @@ omit [MonoidalPreadditive C] in
 same sign `(-1)^n`, which cancels; what remains is the two readings of the mate of the commuting
 square of `φ` with the differentials, by `CategoryTheory.ExactPairing.comp_mate`. -/
 theorem dualMate_comp_signedTransposeAt (n : ℤ) :
-    ExactPairing.mate (dualPairing K D q (n + 1)) (dualPairing K' D' q' (n + 1)) (φ.f (n + 1)) ≫
+    CategoryTheory.ExactPairing.mate (dualPairing K D q (n + 1)) (dualPairing K' D' q' (n + 1)) (φ.f (n + 1)) ≫
         signedTransposeAt K D q n =
       signedTransposeAt K' D' q' n ≫
-        ExactPairing.mate (dualPairing K D q n) (dualPairing K' D' q' n) (φ.f n) := by
-  have h1 := ExactPairing.comp_mate (dualPairing K D q n) (dualPairing K D q (n + 1))
+        CategoryTheory.ExactPairing.mate (dualPairing K D q n) (dualPairing K' D' q' n) (φ.f n) := by
+  have h1 := CategoryTheory.ExactPairing.comp_mate (dualPairing K D q n) (dualPairing K D q (n + 1))
     (dualPairing K' D' q' (n + 1)) (K.d n (n + 1)) (φ.f (n + 1))
-  have h2 := ExactPairing.comp_mate (dualPairing K D q n) (dualPairing K' D' q' n)
+  have h2 := CategoryTheory.ExactPairing.comp_mate (dualPairing K D q n) (dualPairing K' D' q' n)
     (dualPairing K' D' q' (n + 1)) (φ.f n) (K'.d n (n + 1))
   unfold signedTransposeAt
   rw [Linear.comp_units_smul, Linear.units_smul_comp]
@@ -187,7 +190,7 @@ omit [MonoidalPreadditive C] in
 /-- The degreewise map induced by the identity is the identity. -/
 @[simp]
 theorem dualComplexMapX_id (j : ℤ) : dualComplexMapX K D q K D q (𝟙 K) j = 𝟙 (D j) :=
-  ExactPairing.mate_id (q (-j) j (by omega))
+  CategoryTheory.ExactPairing.mate_id (q (-j) j (by omega))
 
 /-- **The morphism of dual complexes induced by the identity is the identity.** -/
 @[simp]
@@ -208,7 +211,7 @@ order. -/
 theorem dualComplexMapX_comp (j : ℤ) :
     dualComplexMapX K D q K'' D'' q'' (φ ≫ ψ) j =
       dualComplexMapX K' D' q' K'' D'' q'' ψ j ≫ dualComplexMapX K D q K' D' q' φ j :=
-  ExactPairing.comp_mate (q (-j) j (by omega)) (q' (-j) j (by omega)) (q'' (-j) j (by omega))
+  CategoryTheory.ExactPairing.comp_mate (q (-j) j (by omega)) (q' (-j) j (by omega)) (q'' (-j) j (by omega))
     (φ.f (-j)) (ψ.f (-j))
 
 /-- **The morphism of dual complexes induced by a composite is the composite of the induced
@@ -359,3 +362,4 @@ end CochainComplex
 end
 
 end
+end Stacks

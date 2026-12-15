@@ -144,9 +144,10 @@ No `@[stacks]` attribute is placed here: these are identities between morphisms 
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 
 universe u v
@@ -587,3 +588,4 @@ theorem projCounitCompat_of_kFlat (φ : A →+* B)
 end Dualizing.ProjectionFormula
 
 end
+end Stacks

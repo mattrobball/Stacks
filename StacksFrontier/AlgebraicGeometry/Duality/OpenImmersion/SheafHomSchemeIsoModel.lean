@@ -150,16 +150,16 @@ ringed sites `schemeIsoOpensEquivalence` and `schemeIsoPhi`, whose pushforward o
 restriction along `g`. -/
 def derivedSheafHomSchemeIsoIso (K L : DerivedCategory (StructureSheafModules B.sheaf)) :
     (Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).obj (op K)).obj L) ≅
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).obj (op K)).obj L) ≅
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).obj
         (op ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K))).obj
           ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj L) :=
-  RingedSite.siteEquivDerivedSheafHomIsoOfIso
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso
     (X := ringedSite B.sheaf) (Y := ringedSite A.sheaf)
     (schemeIsoOpensEquivalence g) (schemeIsoPhi g) (hφ := isIso_schemeIsoPhi g)
-    (hlim := RingedSite.pushforward_preservesFiniteLimitsOfIso
+    (hlim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso
       (schemeIsoOpensEquivalence g) (schemeIsoPhi g))
-    (hcolim := RingedSite.pushforward_preservesFiniteColimitsOfIso
+    (hcolim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso
       (schemeIsoOpensEquivalence g) (schemeIsoPhi g)) K L
 
 end Stacks.SheafOfModules

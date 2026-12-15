@@ -60,17 +60,19 @@ the family and the sieve live in `Type (u + 1)`, the universe of the site's unde
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of schemes is a one-member fppf covering family: it is flat, locally of finite
 presentation and surjective. -/
-instance fppfPrecoverage_hasIsos : Scheme.fppfPrecoverage.{u}.HasIsos := ⟨by
+instance fppfPrecoverage_hasIsos : AlgebraicGeometry.Scheme.fppfPrecoverage.{u}.HasIsos := ⟨by
   intro X Y f hf
   have : IsIso f := hf
   exact f.singleton_mem_fppfPrecoverage⟩
@@ -80,7 +82,7 @@ site's inclusion.** The cardinality bound on the chosen families is invisible he
 which is fppf after inclusion is presented by *some* family, and that family is combinatorially
 equivalent to a bounded one presenting the same presieve. -/
 theorem bigFppfPrecoverage_eq_comap (B : BigFppfSite.{u}) :
-    B.precoverage = Scheme.fppfPrecoverage.comap B.inclusion := by
+    B.precoverage = AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion := by
   ext X R
   rw [Precoverage.mem_comap_iff]
   constructor
@@ -94,12 +96,12 @@ theorem bigFppfPrecoverage_eq_comap (B : BigFppfSite.{u}) :
       rintro ⟨i⟩
       exact i.property
     have hEt : IsFppfCovering ⟨X, E⟩ := by
-      change E.presieve₀ ∈ (Scheme.fppfPrecoverage.comap B.inclusion).coverings X
+      change E.presieve₀ ∈ (AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion).coverings X
       rwa [Precoverage.mem_comap_iff, hE]
     obtain ⟨V, hV, hXV, hcomb⟩ := B.fppf_has_representative ⟨X, E⟩ hEt
     cases hXV
     exact ⟨V.2, hE.symm.trans
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hV⟩
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hV⟩
 
 /-- The precoverage of a big fppf site has isomorphisms. -/
 instance bigFppfPrecoverage_hasIsos (B : BigFppfSite.{u}) : B.precoverage.HasIsos := by
@@ -139,20 +141,20 @@ theorem exists_covering_le_of_mem_topology (B : BigFppfSite.{u}) {X : B.Schemes}
 /-- **A covering sieve of the big fppf site of `S` contains a flat, locally of finite presentation
 and jointly surjective family.** This is the form in which a sieve-valued local-surjectivity
 hypothesis feeds `AlgebraicGeometry.Space.isFppfCovering_yoneda_map`. -/
-theorem exists_family_of_mem_topology (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem exists_family_of_mem_topology (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : BigFppfOver B S hS} {R : Sieve U} (hR : R ∈ BigFppfOver.topology B S hS U) :
     ∃ (I : Type (u + 1)) (W : I → B.Schemes) (m : ∀ i, W i ⟶ U.left),
       (∀ i, R.arrows (Over.homMk (m i) : Over.mk (m i ≫ U.hom) ⟶ U)) ∧
-      (∀ i, Flat (B.inclusion.map (m i))) ∧
-      (∀ i, LocallyOfFinitePresentation (B.inclusion.map (m i))) ∧
+      (∀ i, AlgebraicGeometry.Flat (B.inclusion.map (m i))) ∧
+      (∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (m i))) ∧
       (∀ x : (B.inclusion.obj U.left), ∃ i, x ∈ Set.range (B.inclusion.map (m i))) := by
   rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff] at hR
   obtain ⟨E, hE, hle⟩ := exists_covering_le_of_mem_topology B hR
   have hmem : (E.map B.inclusion).presieve₀ ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact Precoverage.mem_comap_iff.1 hE.1
-  rw [Scheme.fppfPrecoverage, Scheme.presieve₀_mem_precoverage_iff] at hmem
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff] at hmem
   refine ⟨E.I₀, E.X, E.f, fun i => ?_, fun i => (hmem.2 i).1, fun i => (hmem.2 i).2, hmem.1⟩
   have h2 : (Sieve.overEquiv U R).arrows (E.f i) := hle _ _ (Presieve.ofArrows.mk i)
   rwa [Sieve.overEquiv_iff] at h2
@@ -160,3 +162,4 @@ theorem exists_family_of_mem_topology (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
 end AlgebraicGeometry
 
 end
+end Stacks

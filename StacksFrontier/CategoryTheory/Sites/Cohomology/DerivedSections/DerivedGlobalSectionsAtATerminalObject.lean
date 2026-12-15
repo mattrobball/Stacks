@@ -36,9 +36,10 @@ instance search does not cross the two spellings; keeping the comparison inside 
 the crossing a single definitional unification at the point of use rather than a search.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.ModuleSections (moduleGlobalSections derivedModuleGlobalSections
   derivedModuleGlobalSectionsUnit)
 open Stacks.DerivedFunctorTransport
@@ -104,3 +105,4 @@ def derivedModuleGlobalSectionsAtTerminalIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

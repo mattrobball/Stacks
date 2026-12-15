@@ -33,6 +33,7 @@ at most `s`, contradicting that it has height `n`.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks Project, Tag 03RB.** Over an algebraically closed field, a family of `s < n`
 homogeneous polynomials of positive degree in `n` variables has a common nonzero zero. -/
 @[stacks 03RB,
@@ -80,3 +81,4 @@ lemma exists_nonzero_common_zero_of_isHomogeneous
     exact (Ideal.height_le_ncard_of_mem_minimalPrimes_span (Set.finite_range f) hqmin).trans
       (by exact_mod_cast hcard)
   exact hsn.not_ge (by exact_mod_cast hns)
+end Stacks

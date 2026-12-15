@@ -30,7 +30,7 @@ what the specialization step at the origin needs
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -47,31 +47,31 @@ closed point `w` of `W` (of finite type over a finite field `k`), there are a fi
 existence is stated in continuation-passing form; the data are those of
 `Stacks.EtaleCohomology.CoefficientHigherDirectImageStalkLinearInput`. -/
 public def CoefficientHigherDirectImageStalkLinearIsoInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
-    (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj]
+    (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj]
     (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+    [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
     (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] (w : closedPoints W.obj)
     [Fintype (W.obj.residueField w.val)] (kbar : Type u) [Field kbar]
     [Algebra (W.obj.residueField w.val) kbar] [IsAlgClosure (W.obj.residueField w.val)
         kbar] (p n : ℕ)
     [Fact p.Prime] [CharP (W.obj.residueField w.val) p]
     (hcard : Fintype.card (W.obj.residueField w.val) = p ^ n) (C : Prop),
-    (∀ (Y : B.Scheme) [IsNoetherian Y.obj] (i : Y ⟶ U)
+    (∀ (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (i : Y ⟶ U)
         (fY : Y.obj ⟶ Spec (.of (W.obj.residueField w.val)))
       [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY],
       IsPullback (B.inclusion.map i) fY (B.inclusion.map g) (W.obj.fromSpecResidueField w.val) →
-      ∀ jY : CompactificationOf (Over.mk fY),
+      ∀ jY : AlgebraicGeometry.CompactificationOf (Over.mk fY),
       (∀ {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B U ℓ O)
         (r : ℕ) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [Algebra O E]
         [IsLocalization (Submonoid.powers (ℓ : O)) E]

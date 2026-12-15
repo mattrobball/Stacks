@@ -147,7 +147,7 @@ def componentDegree (k : Type u) [Field k] {X : Scheme.{u}} (D : X.IdealSheafDat
     (hdim : topologicalKrullDim D.subscheme ≤ 1) (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L) : ℤ :=
-  @invertibleCurveDegree k _ _ g hg hdim ((Scheme.Modules.pullback D.subschemeι).obj L)
+  @AlgebraicGeometry.invertibleCurveDegree k _ _ g hg hdim ((Scheme.Modules.pullback D.subschemeι).obj L)
     (isInvertible_restrict D L hL)
 
 variable (S : RegularProperModelSituation.{u}) {ι : Type*} (s : Finset ι)

@@ -41,8 +41,8 @@ namespace IsThickening
 /-- The inclusion of a thickening is a universal homeomorphism: every base change of it is a
 closed immersion and surjective, hence a closed embedding which is bijective. -/
 lemma universalHomeomorphism {X X' : Scheme.{u}} {i : X ⟶ X'}
-    (hi : IsThickening i) : UniversalHomeomorphism i := by
-  rw [universalHomeomorphism_iff]
+    (hi : IsThickening i) : AlgebraicGeometry.UniversalHomeomorphism i := by
+  rw [AlgebraicGeometry.universalHomeomorphism_iff]
   have : (topologically @IsHomeomorph).RespectsIso :=
     topologically_respectsIso _ (fun e => e.isHomeomorph) fun _ _ hf hg => hg.comp hf
   refine universally_mk' _ i fun f _ => ?_

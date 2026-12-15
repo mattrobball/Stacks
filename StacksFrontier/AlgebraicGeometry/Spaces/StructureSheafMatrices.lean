@@ -28,9 +28,10 @@ pullback of the entries along `g`.
   of pulled back entries.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -97,7 +98,7 @@ image under `F` of the `k`-th inclusion of `O^n`, preceded by `e.inv`. -/
 @[reassoc (attr := simp)]
 theorem Functor.ι_freeObjIso_inv (F : C ⥤ D) [F.Additive] {O : C} {O' : D} (e : F.obj O ≅ O')
     (n : ℕ) (k : Fin n) :
-    biproduct.ι (fun _ : Fin n => O') k ≫ (F.freeObjIso e n).inv =
+    biproduct.ι (fun _ : Fin n => O') k ≫ ((freeObjIso F e n)).inv =
       e.inv ≫ F.map (biproduct.ι (fun _ : Fin n => O) k) := by
   simp only [Functor.freeObjIso, Iso.trans_inv, biproduct.mapIso_inv, Functor.mapBiproduct_inv,
     biproduct.ι_map_assoc, biproduct.ι_desc]
@@ -107,7 +108,7 @@ under `F` of the `k`-th projection of `O^n`, followed by `e.hom`. -/
 @[reassoc (attr := simp)]
 theorem Functor.freeObjIso_hom_π (F : C ⥤ D) [F.Additive] {O : C} {O' : D} (e : F.obj O ≅ O')
     (n : ℕ) (k : Fin n) :
-    (F.freeObjIso e n).hom ≫ biproduct.π (fun _ : Fin n => O') k =
+    ((freeObjIso F e n)).hom ≫ biproduct.π (fun _ : Fin n => O') k =
       F.map (biproduct.π (fun _ : Fin n => O) k) ≫ e.hom := by
   simp only [Functor.freeObjIso, Iso.trans_hom, biproduct.mapIso_hom, Functor.mapBiproduct_hom,
     Category.assoc, biproduct.map_π]
@@ -117,7 +118,7 @@ theorem Functor.freeObjIso_hom_π (F : C ⥤ D) [F.Additive] {O : C} {O' : D} (e
 `CategoryTheory.Functor.freeObjIso`, has the conjugated components. -/
 theorem Functor.freeObjIso_inv_map_freeMat (F : C ⥤ D) [F.Additive] {O : C} {O' : D}
     (e : F.obj O ≅ O') {n m : ℕ} (M : Fin n → Fin m → (O ⟶ O)) :
-    (F.freeObjIso e n).inv ≫ F.map (freeMat O M) ≫ (F.freeObjIso e m).hom =
+    ((freeObjIso F e n)).inv ≫ F.map (freeMat O M) ≫ ((freeObjIso F e m)).hom =
       freeMat O' (fun j k => e.inv ≫ F.map (M j k) ≫ e.hom) := by
   ext k j
   rw [ι_freeMat_π, Category.assoc, Category.assoc, Functor.ι_freeObjIso_inv_assoc,
@@ -127,8 +128,9 @@ theorem Functor.freeObjIso_inv_map_freeMat (F : C ⥤ D) [F.Additive] {O : C} {O
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The ring of functions on an object of the big fppf site. -/
 abbrev Gam (T : BigFppfOver B S hS) : Type u := Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
@@ -212,33 +214,33 @@ theorem pullEnd_funEnd {T' T : BigFppfOver B S hS}
 
 /-- **The morphism of free modules of a matrix of functions.** -/
 abbrev matMap (T : BigFppfOver B S hS) {n m : ℕ} (M : Matrix (Fin n) (Fin m) (Gam T)) :
-    freeObj (unitT T) n ⟶ freeObj (unitT T) m :=
-  freeMat (unitT T) (fun j k => funEnd T (M j k))
+    CategoryTheory.freeObj (unitT T) n ⟶ CategoryTheory.freeObj (unitT T) m :=
+  CategoryTheory.freeMat (unitT T) (fun j k => funEnd T (M j k))
 
 /-- The morphism of a product of matrices is the composite of their morphisms. -/
 theorem matMap_mul (T : BigFppfOver B S hS) {n m k : ℕ} (M : Matrix (Fin n) (Fin m) (Gam T))
     (N : Matrix (Fin m) (Fin k) (Gam T)) : matMap T (M * N) = matMap T M ≫ matMap T N := by
-  refine Eq.trans ?_ (freeMat_comp _ _ _).symm
-  refine freeMat_congr _ fun j l => ?_
+  refine Eq.trans ?_ (CategoryTheory.freeMat_comp _ _ _).symm
+  refine CategoryTheory.freeMat_congr _ fun j l => ?_
   rw [Matrix.mul_apply, funEnd_sum]
   exact Finset.sum_congr rfl fun i _ => funEnd_mul T _ _
 
 /-- The morphism of a sum of matrices is the sum of their morphisms. -/
 theorem matMap_add (T : BigFppfOver B S hS) {n m : ℕ} (M N : Matrix (Fin n) (Fin m) (Gam T)) :
     matMap T (M + N) = matMap T M + matMap T N := by
-  refine Eq.trans ?_ (freeMat_add _ _ _).symm
-  exact freeMat_congr _ fun j k => funEnd_add T _ _
+  refine Eq.trans ?_ (CategoryTheory.freeMat_add _ _ _).symm
+  exact CategoryTheory.freeMat_congr _ fun j k => funEnd_add T _ _
 
 /-- The zero matrix gives the zero morphism `𝒪_T^n ⟶ 𝒪_T^m`. -/
 theorem matMap_zero (T : BigFppfOver B S hS) {n m : ℕ} :
     matMap T (0 : Matrix (Fin n) (Fin m) (Gam T)) = 0 :=
-  (freeMat_congr _ fun _ _ => funEnd_zero T).trans (freeMat_zero _)
+  (CategoryTheory.freeMat_congr _ fun _ _ => funEnd_zero T).trans (CategoryTheory.freeMat_zero _)
 
 /-- The identity matrix gives the identity of `𝒪_T^n`. -/
 theorem matMap_one (T : BigFppfOver B S hS) (n : ℕ) :
     matMap T (1 : Matrix (Fin n) (Fin n) (Gam T)) = 𝟙 _ := by
-  refine Eq.trans ?_ (freeMat_id _ n)
-  refine freeMat_congr _ fun j k => ?_
+  refine Eq.trans ?_ (CategoryTheory.freeMat_id _ n)
+  refine CategoryTheory.freeMat_congr _ fun j k => ?_
   rw [Matrix.one_apply]
   split_ifs
   · exact funEnd_one T
@@ -247,8 +249,8 @@ theorem matMap_one (T : BigFppfOver B S hS) (n : ℕ) :
 /-- The identification `f^*𝒪_T^n ≅ 𝒪_{T'}^n`. -/
 abbrev pullFreeIso {T' T : BigFppfOver B S hS}
     (f : (schemeSpaceFunctor B S hS).obj T' ⟶ (schemeSpaceFunctor B S hS).obj T) (n : ℕ) :
-    ((toposModulePullbackData B S hS).pull f).obj (freeObj (unitT T) n) ≅ freeObj (unitT T') n :=
-  ((toposModulePullbackData B S hS).pull f).freeObjIso (modulePullbackUnitIsoS f) n
+    ((toposModulePullbackData B S hS).pull f).obj (CategoryTheory.freeObj (unitT T) n) ≅ CategoryTheory.freeObj (unitT T') n :=
+  (CategoryTheory.Functor.freeObjIso ((toposModulePullbackData B S hS).pull f) (modulePullbackUnitIsoS f) n)
 
 /-- **The inverse image of the morphism of a matrix of functions is the morphism of the matrix of
 pulled back functions.** -/
@@ -258,12 +260,12 @@ theorem pullFreeIso_inv_map_matMap {T' T : BigFppfOver B S hS}
     (pullFreeIso f n).inv ≫ ((toposModulePullbackData B S hS).pull f).map (matMap T M) ≫
         (pullFreeIso f m).hom =
       matMap T' (M.map ((BigFppfOver.toScheme B S hS).map g).appTop.hom) := by
-  refine (Functor.freeObjIso_inv_map_freeMat _ _ _).trans ?_
-  exact freeMat_congr _ fun j k => pullEnd_funEnd f g hf (M j k)
+  refine (CategoryTheory.Functor.freeObjIso_inv_map_freeMat _ _ _).trans ?_
+  exact CategoryTheory.freeMat_congr _ fun j k => pullEnd_funEnd f g hf (M j k)
 
 /-- **The global sections of `𝒪_T^n` are the `n`-tuples of functions on `T`.** -/
 def freePointEquiv (T : BigFppfOver B S hS) (n : ℕ) :
-    (unitT T ⟶ freeObj (unitT T) n) ≃ (Fin n → Gam T) where
+    (unitT T ⟶ CategoryTheory.freeObj (unitT T) n) ≃ (Fin n → Gam T) where
   toFun x j := unitEndValueHom T (x ≫ biproduct.π _ j)
   invFun v := biproduct.lift (fun j => funEnd T (v j))
   left_inv x := by
@@ -276,7 +278,7 @@ def freePointEquiv (T : BigFppfOver B S hS) (n : ℕ) :
 /-- **Composing a global section of `𝒪_T^n` with the morphism of a matrix multiplies the row of
 functions by the matrix.** -/
 theorem freePointEquiv_comp_matMap (T : BigFppfOver B S hS) {n m : ℕ}
-    (x : unitT T ⟶ freeObj (unitT T) n) (M : Matrix (Fin n) (Fin m) (Gam T)) :
+    (x : unitT T ⟶ CategoryTheory.freeObj (unitT T) n) (M : Matrix (Fin n) (Fin m) (Gam T)) :
     freePointEquiv T m (x ≫ matMap T M) = Matrix.vecMul (freePointEquiv T n x) M := by
   funext k
   change unitEndValueHom T ((x ≫ matMap T M) ≫ biproduct.π _ k) = _
@@ -290,3 +292,4 @@ theorem freePointEquiv_comp_matMap (T : BigFppfOver B S hS) {n m : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

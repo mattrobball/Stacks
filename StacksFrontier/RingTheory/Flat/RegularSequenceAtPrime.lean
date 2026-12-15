@@ -41,7 +41,8 @@ successive quotients over `A_p` is upgraded to flatness over `A` by transitivity
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 /-- The two spellings of the fibre of a flat local homomorphism `A_p → T` agree: `𝔪_p T = p T`. -/
 private theorem map_maximalIdeal_eq_map_of_isLocalization_atPrime
@@ -92,3 +93,4 @@ theorem isRegular_and_flat_quotient_ofList_take_atPrime
   refine ⟨hreg, fun i => ?_⟩
   have := hflat i
   exact Module.Flat.trans A P _
+end Stacks

@@ -65,15 +65,17 @@ of presheaves of modules whose underlying morphism of presheaves of abelian grou
 * [Stacks Project, Tag 0ENA](https://stacks.math.columbia.edu/tag/0ENA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The structure map `𝒪_X ⟶ 𝒦_X` of Stacks 0EN3, read between the two sheaves of rings over
@@ -118,3 +120,4 @@ noncomputable def meromorphicSectionSheafAsModule (M : Modules.{u, u} B S hS F h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,13 +52,15 @@ chosen categorical pullback follows by `CategoryTheory.IsPullback.of_hasPullback
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B59.** Let `k'/k` be an extension of fields, let `X` be a proper
 scheme of dimension at most one over `k` and let `ℰ` be a finite locally free `𝒪_X`-module of
@@ -66,13 +68,13 @@ constant rank. Then the degree of `ℰ` over `k` equals the degree of its invers
 base change `X_{k'}` over `k'`. -/
 @[stacks 0B59]
 theorem curveDegree_baseChange_field (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    {X' X : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of k')) (f : X ⟶ Spec (.of k))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) [IsProper f]
+    {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of k')) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
-    @curveDegree k' _ X' f' (MorphismProperty.of_isPullback (P := @IsProper) h inferInstance)
+    @curveDegree k' _ X' f' (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) h inferInstance)
         ((topologicalKrullDim_baseChange k k' g' f' f h).trans_le hdim)
-        ((Scheme.Modules.pullback g').obj E) rank
+        ((AlgebraicGeometry.Scheme.Modules.pullback g').obj E) rank
         (isFiniteLocallyFreeOfRank_pullback g' E rank) =
       curveDegree k f hdim E rank := by
   have hlf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
@@ -91,16 +93,16 @@ theorem curveDegree_baseChange_field (k k' : Type u) [Field k] [Field k'] [Algeb
 most one over a field is unchanged by extension of the ground field, stated for the chosen
 categorical base change. -/
 theorem curveDegree_baseChange_field_pullback (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
-    @curveDegree k' _ (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-        (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-        (MorphismProperty.of_isPullback (P := @IsProper) (IsPullback.of_hasPullback _ _)
+    @curveDegree k' _ (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+        (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+        (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) (IsPullback.of_hasPullback _ _)
           inferInstance)
         ((topologicalKrullDim_baseChange k k' _ _ f (IsPullback.of_hasPullback _ _)).trans_le hdim)
-        ((Scheme.Modules.pullback
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).obj E) rank
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).obj E) rank
         (isFiniteLocallyFreeOfRank_pullback _ E rank) =
       curveDegree k f hdim E rank :=
   curveDegree_baseChange_field k k' _ _ f (IsPullback.of_hasPullback _ _) hdim E rank
@@ -108,3 +110,4 @@ theorem curveDegree_baseChange_field_pullback (k k' : Type u) [Field k] [Field k
 end AlgebraicGeometry
 
 end
+end Stacks

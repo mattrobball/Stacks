@@ -41,9 +41,10 @@ universe (`LocallySmall.{v} C` always holds). The existential binds the category
 the model with its universe fixed.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe w v u
@@ -94,3 +95,4 @@ theorem exists_triangulatedEquivalence_of_locallySmall
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

@@ -85,15 +85,17 @@ summands of finite frees after restriction, by the same cycles lemma this file u
 * [The Stacks Project, Lemma 36.60.9 (09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The cohomology of the restriction of a complex of `𝒪_X`-modules to an open subspace is the
 restriction of its cohomology: restriction is exact, so it commutes with the formation of
@@ -113,7 +115,7 @@ public def derivedHomologyIso [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- The equivalence between sheaves of modules over the slice `Over W` and `𝒪`-modules on the open
 subspace `W` takes the unit sheaf of modules to the structure module. -/
-public def equivOverUnitIso (X : RingedSpace.{u, u}) (W : Opens X.carrier) :
+public def equivOverUnitIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) :
     SheafOfModules.unit (structureSheafOfRings (X.restrict W.isOpenEmbedding)) ≅
       (W.sheafOfModulesEquivOver (structureSheafOfRings X)).functor.obj
         (SheafOfModules.unit ((structureSheafOfRings X).over W)) :=
@@ -122,7 +124,7 @@ public def equivOverUnitIso (X : RingedSpace.{u, u}) (W : Opens X.carrier) :
 /-- The equivalence between sheaves of modules over the slice `Over W` and `𝒪`-modules on the open
 subspace `W` takes free modules to free modules: it preserves the coproduct of copies of the unit
 sheaf of modules which defines them, and matches the two units. -/
-public def equivOverFreeIso (X : RingedSpace.{u, u}) (W : Opens X.carrier) (I : Type u) :
+public def equivOverFreeIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) (I : Type u) :
     SheafOfModules.free (R := structureSheafOfRings (X.restrict W.isOpenEmbedding)) I ≅
       (W.sheafOfModulesEquivOver (structureSheafOfRings X)).functor.obj
         (SheafOfModules.free (R := (structureSheafOfRings X).over W) I) :=
@@ -267,3 +269,4 @@ public theorem isFiniteType_homology_of_isPseudoCoherentFrom
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

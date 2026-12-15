@@ -26,15 +26,17 @@ stage it becomes a closed subscheme, cut out by an ideal.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The equalizer of two morphisms into a sheaf, when a closed immersion, is represented over
 every scheme-valued point by a closed subscheme.** -/
@@ -82,7 +84,7 @@ theorem exists_isClosedImmersion_represents_equalizer {F W : FppfSheaf B S hS} (
 immersion `r : R ⟶ Q` of objects of the big fppf site with `Q` affine, a morphism `t : T ⟶ Q`
 factors through `r` exactly when it kills the kernel of `Γ(Q) ⟶ Γ(R)` on global sections. -/
 theorem exists_comp_eq_iff_ker_le {Q R T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q)] (r : R ⟶ Q)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q)] (r : R ⟶ Q)
     [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map r)] (t : T ⟶ Q) :
     (∃ s : T ⟶ R, s ≫ r = t) ↔
       RingHom.ker ((BigFppfOver.toScheme B S hS).map r).appTop.hom ≤
@@ -90,19 +92,19 @@ theorem exists_comp_eq_iff_ker_le {Q R T : BigFppfOver B S hS}
   constructor
   · rintro ⟨s, rfl⟩ a ha
     rw [RingHom.mem_ker] at ha ⊢
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply, ha,
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply, ha,
       map_zero]
   · intro hJ
     have H : ((BigFppfOver.toScheme B S hS).map r).ker ≤
         ((BigFppfOver.toScheme B S hS).map t).ker := by
-      rw [Scheme.ker_of_isAffine, Scheme.ker_of_isAffine]
-      refine Scheme.IdealSheafData.le_of_isAffine ?_
-      simp only [Scheme.IdealSheafData.ofIdealTop_ideal]
+      rw [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.ker_of_isAffine]
+      refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
       exact Ideal.map_mono hJ
-    let s₀ := IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map r)
+    let s₀ := AlgebraicGeometry.IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map r)
       ((BigFppfOver.toScheme B S hS).map t) H
     have hs₀ : s₀ ≫ (BigFppfOver.toScheme B S hS).map r = (BigFppfOver.toScheme B S hS).map t :=
-      IsClosedImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
     let s : T ⟶ R := Over.homMk (ObjectProperty.homMk s₀) (by
       apply ObjectProperty.hom_ext
       have hr := congrArg (fun k => k.hom) (Over.w r)
@@ -118,3 +120,4 @@ theorem exists_comp_eq_iff_ker_le {Q R T : BigFppfOver B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -26,13 +26,14 @@ ideal and has no first Tor obstruction, the divided powers of an envelope extend
 product with `B'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
 
 section BaseChange
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -624,3 +625,4 @@ end BaseChange
 end Crystalline
 
 end
+end Stacks

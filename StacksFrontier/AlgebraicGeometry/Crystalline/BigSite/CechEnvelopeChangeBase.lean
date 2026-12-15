@@ -59,6 +59,7 @@ are flat.
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -71,8 +72,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -533,7 +534,7 @@ variable [IsAffine P.thickening.target.scheme] [IsAffine P'.thickening.target.sc
 /-- **Termwise base change criterion.**  If `Γ(u T) = A ⊗_{A'} Γ(T')` along `m`, then
 `N(u T) = A ⊗_{A'} N(T')` for every quasi-coherent `N`: the base change of sections
 `Γ(u T) ⊗_{Γ(T')} N(T') ≅ N(u T)` ([Stacks, Tag 07IT]) composed with the pushout of rings. -/
-theorem isBaseChange_changeBaseValuesMap (hN : N.IsQuasicoherentOnSite)
+theorem isBaseChange_changeBaseValuesMap (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (hring :
       letI : Algebra Γ(S'.S.scheme, ⊤) Γ(S.S.scheme, ⊤) := (baseChangeRingHom f).toAlgebra
       letI : Algebra Γ(S'.S.scheme, ⊤) (crysSheafRing S' P') :=
@@ -1410,7 +1411,7 @@ a product of the objects of their base changes `A ⊗_{A'} B'_k` in `CRIS(X/S)`,
 every quasi-coherent `N` on `CRIS(X'/S')` the map `A ⊗_{A'} N(P') → N(u P)`,
 `a ⊗ s ↦ a · m^* s`, is bijective. -/
 theorem isBaseChange_changeBaseValuesMap_of_isLimit
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     letI : Algebra Γ(S'.S.scheme, ⊤) Γ(S.S.scheme, ⊤) := (baseChangeRingHom f).toAlgebra
     letI : Module Γ(S'.S.scheme, ⊤) (N.val.obj (op P')) :=
       Module.compHom (R := crysSheafRing S' P') _ P'.toBase.hom.appTop.hom
@@ -1468,3 +1469,5 @@ theorem flat_values_of_isLimit (N : SheafOfModules.{u} (crystallineStructureShea
 end Products
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

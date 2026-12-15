@@ -79,7 +79,7 @@ namespace CategoryTheory.SheafOfModules
 
 /-- The direct image of sheaves of modules is additive: it does not change the underlying
 presheaf, and addition of morphisms of sheaves of modules is sectionwise. -/
-public instance pushforward_additive :
+public instance _root_.Stacks.CategoryTheory.SheafOfModules.pushforward_additive :
     (SheafOfModules.pushforward.{uMod} φ).Additive where
   map_add := by intros; rfl
 
@@ -87,8 +87,8 @@ end CategoryTheory.SheafOfModules
 
 /-- The functor computing the cohomology presheaf of a higher direct image is additive, for the
 same reason as the direct image itself: it acts sectionwise. -/
-public instance cohFunctor_additive :
-    (cohFunctor.{v₁, u₁, v₂, u₂, uRing, uMod} u O𝒞 O𝒟 φ).Additive where
+public instance _root_.Stacks.cohFunctor_additive :
+    (Stacks.cohFunctor.{v₁, u₁, v₂, u₂, uRing, uMod} u O𝒞 O𝒟 φ).Additive where
   map_add := by intros; rfl
 
 end

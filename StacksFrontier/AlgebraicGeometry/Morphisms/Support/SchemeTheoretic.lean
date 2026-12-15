@@ -47,14 +47,16 @@ it the annihilator of the sections need not localize.
 * [Stacks Project, Tag 07T8](https://stacks.math.columbia.edu/tag/07T8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The annihilator of a finite module extends, along a localization map, to the annihilator of
 any localization of the module. -/
@@ -68,7 +70,7 @@ theorem map_annihilator_of_isLocalizedModule {R A M N : Type*} [CommRing R] [Com
   rw [ann_extension_eq_ann_baseChange_module]
   exact (IsLocalizedModule.isBaseChange S A g).equiv.annihilator_eq
 
-variable {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **The annihilator of the sections of a finite type quasi-coherent module localizes.** The
 extension of `Ann_{Γ(X, U)} Γ(F, U)` along restriction to a principal open `D(f)` of an affine
@@ -126,25 +128,25 @@ theorem smul_eq_zero_of_subschemeι_app_eq_zero (U : X.Opens) (a : Γ(X, U))
   refine ⟨V, hVU, hxV, ?_⟩
   have hpre : i ⁻¹ᵁ V ≤ i ⁻¹ᵁ U := fun z hz ↦ hVU hz
   have hzero : i.appLE V (i ⁻¹ᵁ V) le_rfl (X.presheaf.map (homOfLE hVU).op a) = 0 := by
-    have h₁ : i.appLE U (i ⁻¹ᵁ U) le_rfl a = 0 := by simpa [Scheme.Hom.appLE] using ha
+    have h₁ : i.appLE U (i ⁻¹ᵁ U) le_rfl a = 0 := by simpa [AlgebraicGeometry.Scheme.Hom.appLE] using ha
     have h₂ : i.appLE U (i ⁻¹ᵁ V) hpre a = 0 := by
       have h := congrArg (fun φ ↦ φ.hom a)
         (i.appLE_map (U := U) (V := i ⁻¹ᵁ U) le_rfl (homOfLE hpre).op)
       rw [CommRingCat.hom_comp, RingHom.comp_apply, h₁] at h
-      simpa [Scheme.Hom.appLE] using h.symm
+      simpa [AlgebraicGeometry.Scheme.Hom.appLE] using h.symm
     have h₃ := congrArg (fun φ ↦ φ.hom a)
       (i.map_appLE (U := V) (U' := U) (V := i ⁻¹ᵁ V) le_rfl (homOfLE hVU).op)
-    simpa [Scheme.Hom.appLE] using h₃.trans h₂
+    simpa [AlgebraicGeometry.Scheme.Hom.appLE] using h₃.trans h₂
   have hmem : X.presheaf.map (homOfLE hVU).op a ∈ Module.annihilator Γ(X, V) Γ(F, V) :=
     mem_annihilator_of_subschemeι_app_eq_zero F ⟨V, hV⟩ _
-      (by simpa [Scheme.Hom.appLE] using hzero)
+      (by simpa [AlgebraicGeometry.Scheme.Hom.appLE] using hzero)
   rw [map_zero]
   exact (F.map_smul (homOfLE hVU) a m).trans (Module.mem_annihilator.mp hmem _)
 
 /-- The unit of the pullback-pushforward adjunction along the closed immersion of the
 scheme-theoretic support of `F` is an isomorphism at `F`. -/
 instance isIso_unit_app_schemeTheoreticSupport :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (schemeTheoreticSupport F).subschemeι).unit.app F) :=
   Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero _ F
     (smul_eq_zero_of_subschemeι_app_eq_zero F)
@@ -153,22 +155,22 @@ instance isIso_unit_app_schemeTheoreticSupport :
 is the inverse of the unit of the pullback-pushforward adjunction, which is an isomorphism
 because the ideal of the scheme-theoretic support annihilates `F`. -/
 def pushforwardPullbackSchemeTheoreticSupportIso :
-    (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj
-        ((Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F) ≅ F :=
-  (asIso ((Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F) ≅ F :=
+  (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (schemeTheoreticSupport F).subschemeι).unit.app F)).symm
 
 /-- Any module on the scheme-theoretic support of `F` whose direct image is `F` is isomorphic
 to the pullback of `F`. -/
 def isoPullback_of_pushforwardIso (G : (schemeTheoreticSupport F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
-    G ≅ (Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F :=
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
+    G ≅ (AlgebraicGeometry.Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F :=
   (Stacks.ClosedImmersion.fullyFaithfulPushforward _).preimageIso
     (e ≪≫ (pushforwardPullbackSchemeTheoreticSupportIso F).symm)
 
 /-- The pullback of `F` to its scheme-theoretic support is of finite type. -/
 instance isFiniteType_pullback_schemeTheoreticSupport :
-    ((Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F).IsFiniteType :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F).IsFiniteType :=
   SheafOfModules.pullback_isFiniteType
     (schemeTheoreticSupport F).subschemeι.toLRSHom.toShHom F
 
@@ -178,9 +180,9 @@ finite type on its scheme-theoretic support. -/
 theorem exists_module_on_schemeTheoreticSupport :
     ∃ G : (schemeTheoreticSupport F).subscheme.Modules,
       G.IsQuasicoherent ∧ G.IsFiniteType ∧
-        Nonempty ((Scheme.Modules.pushforward
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward
           (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :=
-  ⟨(Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F, inferInstance,
+  ⟨(AlgebraicGeometry.Scheme.Modules.pullback (schemeTheoreticSupport F).subschemeι).obj F, inferInstance,
     inferInstance, ⟨pushforwardPullbackSchemeTheoreticSupportIso F⟩⟩
 
 /-- Every closed subscheme of `X` from which `F` is a direct image contains the
@@ -189,11 +191,11 @@ of the scheme-theoretic support. -/
 @[stacks 05JU "minimality"]
 theorem schemeTheoreticSupport_isSmallest (J : X.IdealSheafData)
     (G : J.subscheme.Modules)
-    (e : (Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) :
     J ≤ schemeTheoreticSupport F := by
   have hkill :=
     (Stacks.ClosedImmersion.pushforward_essImage_iff J.subschemeι F).mp ⟨G, ⟨e⟩⟩
-  refine Scheme.IdealSheafData.le_def.mpr fun U a ha ↦ ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun U a ha ↦ ?_
   rw [schemeTheoreticSupport_ideal F U]
   refine Module.mem_annihilator.mpr fun m ↦ hkill U.val a ?_ m
   exact RingHom.mem_ker.mp (by rwa [J.ker_subschemeι_app U])
@@ -203,10 +205,10 @@ compatible with the chosen identifications of the direct images with `F`. -/
 @[stacks 05JU "part (2): uniqueness"]
 theorem module_on_schemeTheoreticSupport_unique
     (G H : (schemeTheoreticSupport F).subscheme.Modules)
-    (eG : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F)
-    (eH : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj H ≅ F) :
+    (eG : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F)
+    (eH : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj H ≅ F) :
     ∃! φ : G ≅ H,
-      (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).map φ.hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).map φ.hom ≫
         eH.hom = eG.hom := by
   have hff := Stacks.ClosedImmersion.fullyFaithfulPushforward
     (schemeTheoreticSupport F).subschemeι
@@ -219,14 +221,14 @@ theorem module_on_schemeTheoreticSupport_unique
 @[stacks 05JU "part (3): finite type"]
 theorem module_on_schemeTheoreticSupport_isFiniteType
     (G : (schemeTheoreticSupport F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
     G.IsFiniteType :=
   isFiniteType_of_scheme_iso (isoPullback_of_pushforwardIso F G e).symm
 
 /-- Every descent of `F` to its scheme-theoretic support is quasi-coherent. -/
 theorem module_on_schemeTheoreticSupport_isQuasicoherent
     (G : (schemeTheoreticSupport F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
     G.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (schemeTheoreticSupport F).subscheme.ringCatSheaf).prop_of_iso
     (isoPullback_of_pushforwardIso F G e).symm inferInstance
@@ -246,7 +248,7 @@ lemma mem_zeroLocus_annihilator_iff (U : X.affineOpens) {x : X} (hxU : x ∈ U.v
   have hbasic (s : Γ(X, U.val)) : x ∈ X.basicOpen s ↔ p ∈ PrimeSpectrum.basicOpen s := by
     rw [← hpoint, ← U.property.fromSpec_preimage_basicOpen s]
     rfl
-  rw [Scheme.mem_zeroLocus_iff, Module.support_eq_zeroLocus, PrimeSpectrum.mem_zeroLocus]
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, Module.support_eq_zeroLocus, PrimeSpectrum.mem_zeroLocus]
   simp only [SetLike.mem_coe, Set.subset_def]
   refine ⟨fun h s hs ↦ ?_, fun h s hs hx ↦ ?_⟩
   · by_contra hsp
@@ -262,7 +264,7 @@ theorem supp_eq_support_schemeTheoreticSupport :
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hsupp : x ∈ (schemeTheoreticSupport F).support ↔
       x ∈ X.zeroLocus (U := U) (Module.annihilator Γ(X, U) Γ(F, U)) :=
-    Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU
   exact (Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨U, hU⟩ x hxU).symm.trans
     ((mem_zeroLocus_annihilator_iff F ⟨U, hU⟩ hxU).symm.trans hsupp.symm)
 
@@ -270,7 +272,7 @@ theorem supp_eq_support_schemeTheoreticSupport :
 @[stacks 05JU "part (4): support on the closed subscheme"]
 theorem module_on_schemeTheoreticSupport_support
     (G : (schemeTheoreticSupport F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
     SheafOfModules.supp G = Set.univ := by
   let i := (schemeTheoreticSupport F).subschemeι
   refine Set.eq_univ_of_forall fun z ↦ ?_
@@ -281,21 +283,22 @@ theorem module_on_schemeTheoreticSupport_support
     have hrange : i.base z ∈ Set.range (schemeTheoreticSupport F).subschemeι := ⟨z, rfl⟩
     rwa [(schemeTheoreticSupport F).range_subschemeι] at hrange
   have hF : Nontrivial
-      ((Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} (i.base z)).obj F) :=
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} (i.base z)).obj F) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk F (i.base z)).mp hx
   have hpush : Nontrivial ((i.base _*
-      (Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj G).stalk (i.base z)) :=
+      (AlgebraicGeometry.Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj G).stalk (i.base z)) :=
     (ConcreteCategory.bijective_of_isIso
-      (((Scheme.Modules.toPresheaf X ⋙
+      (((AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙
         TopCat.Presheaf.stalkFunctor Ab.{u} (i.base z)).mapIso e.symm).hom)).1.nontrivial
-  have hα : IsIso (((Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj
+  have hα : IsIso (((AlgebraicGeometry.Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj
       G).stalkPushforward Ab i.base z) :=
     TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing Ab
       i.isClosedEmbedding.isInducing _ z
   exact (ConcreteCategory.bijective_of_isIso
-    (((Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj G).stalkPushforward
+    (((AlgebraicGeometry.Scheme.Modules.toPresheaf (schemeTheoreticSupport F).subscheme).obj G).stalkPushforward
       Ab i.base z)).1.nontrivial
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -53,16 +53,18 @@ argument of `Stacks.SheafOfModules.picardClass` never has to be compared.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Order _root_.TopologicalSpace
 open Stacks.RingedSpace (structureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### A trivializing section on an open with trivial Picard group -/
 
@@ -74,18 +76,18 @@ makes `Stacks.Divisors.frameSections` available, and the germ of the section it 
 basis of the stalk at every point. -/
 theorem exists_isStalkBasis_of_subsingleton_picardGroup (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (U : X.Opens) (hU : Subsingleton (Scheme.Opens.toScheme U).picardGroup) :
+    (U : X.Opens) (hU : Subsingleton (Scheme.picardGroup (AlgebraicGeometry.Scheme.Opens.toScheme U))) :
     ∃ t : Γ(L, U),
       ∀ (y : X) (hy : y ∈ U), Stacks.Divisors.IsStalkBasis L y (L.presheaf.germ U y hy t) := by
   have hLinv : Stacks.Ample.IsInvertibleModule X L := ‹_›
-  have hres : Stacks.Ample.IsInvertibleModule (Scheme.Opens.toScheme U) (L.restrict U.ι) :=
+  have hres : Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Scheme.Opens.toScheme U) (L.restrict U.ι) :=
     Stacks.NormMapInvertible.isInvertibleModule_restrict L U
-  have hres' : Stacks.SheafOfModules.IsInvertible (Scheme.Opens.toScheme U).presheaf
-      (Scheme.Opens.toScheme U).ringCatIsSheaf (L.restrict U.ι) :=
+  have hres' : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Scheme.Opens.toScheme U).presheaf
+      (Scheme.ringCatIsSheaf (AlgebraicGeometry.Scheme.Opens.toScheme U)) (L.restrict U.ι) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hres
-  obtain ⟨e0⟩ : Stacks.SheafOfModules.IsTrivial (Scheme.Opens.toScheme U).presheaf
-      (Scheme.Opens.toScheme U).ringCatIsSheaf (L.restrict U.ι) :=
-    (Scheme.picardClass_eq_zero_iff (Scheme.Opens.toScheme U) (L.restrict U.ι) hres').1
+  obtain ⟨e0⟩ : Stacks.SheafOfModules.IsTrivial (AlgebraicGeometry.Scheme.Opens.toScheme U).presheaf
+      (Scheme.ringCatIsSheaf (AlgebraicGeometry.Scheme.Opens.toScheme U)) (L.restrict U.ι) :=
+    (Scheme.picardClass_eq_zero_iff (AlgebraicGeometry.Scheme.Opens.toScheme U) (L.restrict U.ι) hres').1
       (Subsingleton.elim _ _)
   let e : L.over U ≅ _root_.SheafOfModules.unit (X.ringCatSheaf.over U) :=
     Stacks.AlgebraicGeometry.TwistMapsInvertible.overIsoUnitOfRestrictIsoUnit L U e0
@@ -94,9 +96,9 @@ theorem exists_isStalkBasis_of_subsingleton_picardGroup (L : X.Modules)
 
 /-! ### Generation of the Picard group -/
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The generic point of an integral scheme lies in the open complement of an effective Cartier
 divisor. -/
 theorem genericPoint_mem_compl_support (E : X.IdealSheafData)
@@ -106,7 +108,7 @@ theorem genericPoint_mem_compl_support (E : X.IdealSheafData)
 
 /-- The generic point of a prime divisor other than an integral effective Cartier divisor lies in
 the open complement of that divisor. -/
-theorem genericPoint_mem_compl_support_of_ne {E : X.IdealSheafData} [IsIntegral E.subscheme]
+theorem genericPoint_mem_compl_support_of_ne {E : X.IdealSheafData} [AlgebraicGeometry.IsIntegral E.subscheme]
     (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) (Z : PrimeDivisor X)
     (hZ : Z ≠ PrimeDivisor.ofEffectiveCartier E hE) :
     Z.genericPoint ∈ Closeds.compl (E.support : Closeds X) :=
@@ -119,10 +121,10 @@ representing module so that the module and its invertibility are available at th
 `Stacks.Divisors.frameSections` and the first Chern class are written over. -/
 theorem exists_zsmul_picardClass_eq_picardClass [IsNormal X] (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (structureIsSheaf X.toRingedSpace) L)
-    (E : X.IdealSheafData) [IsIntegral E.subscheme]
+    (E : X.IdealSheafData) [AlgebraicGeometry.IsIntegral E.subscheme]
     [hE : Stacks.Divisors.IsEffectiveCartierDivisor E]
     (hPic : Subsingleton
-      (Scheme.Opens.toScheme (Closeds.compl (E.support : Closeds X))).picardGroup) :
+      (Scheme.picardGroup (AlgebraicGeometry.Scheme.Opens.toScheme (Closeds.compl (E.support : Closeds X))))) :
     ∃ n : ℤ, n • Stacks.Divisors.picardClass E =
       Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) L hL := by
   have hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
@@ -182,10 +184,10 @@ integer `n`, and `[E]` is the Weil divisor class of `𝒪_X(E)`. The first Chern
 [Stacks, Tag 0BE7] therefore agrees on `[ℒ]` and on `n • [𝒪_X(E)]`, and it is injective by
 [Stacks, Tag 0BE8]. -/
 theorem surjective_zsmul_picardClass_of_subsingleton_picardGroup_compl [IsNormal X]
-    (E : X.IdealSheafData) [IsIntegral E.subscheme]
+    (E : X.IdealSheafData) [AlgebraicGeometry.IsIntegral E.subscheme]
     [hE : Stacks.Divisors.IsEffectiveCartierDivisor E]
     (hPic : Subsingleton
-      (Scheme.Opens.toScheme (Closeds.compl (E.support : Closeds X))).picardGroup) :
+      (Scheme.picardGroup (AlgebraicGeometry.Scheme.Opens.toScheme (Closeds.compl (E.support : Closeds X))))) :
     Function.Surjective fun n : ℤ => n • Stacks.Divisors.picardClass E := by
   intro cx
   obtain ⟨L, hL, hLc⟩ :=
@@ -196,3 +198,4 @@ theorem surjective_zsmul_picardClass_of_subsingleton_picardGroup_compl [IsNormal
 end AlgebraicGeometry
 
 end
+end Stacks

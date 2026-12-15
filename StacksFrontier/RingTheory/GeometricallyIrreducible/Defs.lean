@@ -36,6 +36,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 
@@ -171,3 +172,4 @@ public theorem Algebra.isGeometricallyIrreducible_polynomial (k : Type u) [Field
   infer_instance
 
 end
+end Stacks

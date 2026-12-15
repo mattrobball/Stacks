@@ -48,9 +48,10 @@ variables.
 * [Stacks Project, Tag 01UL](https://stacks.math.columbia.edu/tag/01UL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -60,7 +61,7 @@ universe u
 quasi-finite.** -/
 theorem Algebra.QuasiFinite.of_square_presentation {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
-    {P : Algebra.Presentation R S ι σ} (hP : P.IsRelativeGlobalCompleteIntersection)
+    {P : Algebra.Presentation R S ι σ} (hP : (Presentation.IsRelativeGlobalCompleteIntersection P))
     (hcard : Nat.card σ = Nat.card ι) : Algebra.QuasiFinite R S := by
   have : Algebra.FinitePresentation R S := P.finitePresentation_of_isFinite
   refine ⟨fun p _ => ?_⟩
@@ -103,7 +104,7 @@ intersection.** -/
 public theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.QuasiFinite R S]
     {ι σ : Type*} [Finite ι] [Finite σ] (P : Algebra.Presentation R S ι σ)
-    (hcard : Nat.card σ = Nat.card ι) : P.IsRelativeGlobalCompleteIntersection := by
+    (hcard : Nat.card σ = Nat.card ι) : (IsRelativeGlobalCompleteIntersection P) := by
   refine ⟨fun p _ hp => ?_⟩
   rw [Algebra.QuasiFinite.ringKrullDim_fiber_eq_zero p, zero_add, hcard]
 
@@ -160,7 +161,7 @@ theorem Algebra.exists_square_presentation_of_away_quotient {R S : Type*} [CommR
     (e : S ≃ₐ[R] (Localization.Away h ⧸ Ideal.span (Set.range fun i ↦
       algebraMap (MvPolynomial (Fin n) R) (Localization.Away h) (g i)))) :
     ∃ (m : ℕ) (P : Algebra.Presentation R S (Fin m) (Fin m)),
-      P.IsRelativeGlobalCompleteIntersection := by
+      (Presentation.IsRelativeGlobalCompleteIntersection P) := by
   have hJ : Ideal.span (Set.range fun i ↦ algebraMap (MvPolynomial (Fin n) R)
         (Localization.Away h) (g i)) =
       (Ideal.span (Set.range g)).map
@@ -184,9 +185,9 @@ theorem Algebra.exists_square_presentation_of_away_quotient {R S : Type*} [CommR
           (_ ⧸ Ideal.span (Set.range g)),
         ← IsScalarTower.algebraMap_apply (MvPolynomial (Fin n) R) (_ ⧸ _),
         ← IsScalarTower.algebraMap_apply R (MvPolynomial (Fin n) R)]
-  let P₀ := Q.localizationAwayComp h
+  let P₀ := (Presentation.localizationAwayComp Q h
     (Localization.Away h ⧸ (Ideal.span (Set.range g)).map
-      (algebraMap (MvPolynomial (Fin n) R) (Localization.Away h)))
+      (algebraMap (MvPolynomial (Fin n) R) (Localization.Away h))))
   let eqv : Fin (n + 1) ≃ Unit ⊕ Fin n :=
     (finSuccEquiv' (0 : Fin (n + 1))).trans
       ((Equiv.optionEquivSumPUnit _).trans (Equiv.sumComm _ _))
@@ -195,6 +196,7 @@ theorem Algebra.exists_square_presentation_of_away_quotient {R S : Type*} [CommR
     Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The conditions of parts (4) and (5) -/
 
@@ -202,7 +204,7 @@ namespace AlgebraicGeometry
 source there are affine opens `y ∈ V ⊆ Y` and `U ⊆ X` with `f(V) ⊆ U`, an integer `n`, and
 `h, f_1, …, f_n ∈ A[x_1, …, x_n]` with `A = Γ(X, U)`, such that
 `Γ(Y, V) = A[x_1, …, x_n, 1/h]/(f_1, …, f_n)`. -/
-def HasLocalSquarePresentation {Y X : Scheme.{u}} (f : Y ⟶ X) : Prop :=
+def HasLocalSquarePresentation {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
   ∀ y : Y, ∃ (V : Y.affineOpens) (U : X.affineOpens) (_ : y ∈ V.val)
       (hVU : V.val ≤ f ⁻¹ᵁ U.val),
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
@@ -217,36 +219,36 @@ def HasLocalSquarePresentation {Y X : Scheme.{u}} (f : Y ⟶ X) : Prop :=
 source there are affine opens `y ∈ V ⊆ Y` and `U ⊆ X` with `f(V) ⊆ U` for which
 `Γ(X, U) → Γ(Y, V)` is a relative global complete intersection with as many relations as
 variables, `Γ(Y, V) = Γ(X, U)[x_1, …, x_n]/(f_1, …, f_n)`. -/
-def HasLocalSquareRelativeGlobalCompleteIntersection {Y X : Scheme.{u}} (f : Y ⟶ X) : Prop :=
+def HasLocalSquareRelativeGlobalCompleteIntersection {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
   ∀ y : Y, ∃ (V : Y.affineOpens) (U : X.affineOpens) (_ : y ∈ V.val)
       (hVU : V.val ≤ f ⁻¹ᵁ U.val),
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     ∃ (n : ℕ) (P : Algebra.Presentation Γ(X, U.val) Γ(Y, V.val) (Fin n) (Fin n)),
-      P.IsRelativeGlobalCompleteIntersection
+      (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)
 
 /-! ### The individual implications -/
 
 /-- Every fibre of a syntomic morphism is a local complete intersection over the residue field of
 its base point. -/
-theorem isLocalCompleteIntersectionOverField_fiber_of_syntomic {Y X : Scheme.{u}} {f : Y ⟶ X}
+theorem isLocalCompleteIntersectionOverField_fiber_of_syntomic {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
     (hf : Syntomic f) (x : X) :
     IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x) :=
   syntomic_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback f (X.fromSpecResidueField x)) hf
 
 /-- On affine opens, a locally quasi-finite morphism induces a quasi-finite algebra. -/
-theorem quasiFinite_appLE {Y X : Scheme.{u}} {f : Y ⟶ X} (hqf : LocallyQuasiFinite f)
+theorem quasiFinite_appLE {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hqf : AlgebraicGeometry.LocallyQuasiFinite f)
     (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     Algebra.QuasiFinite Γ(X, U.val) Γ(Y, V.val) :=
-  (HasRingHomProperty.iff_appLE (P := @LocallyQuasiFinite)
+  (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite)
     (Q := RingHom.QuasiFinite)).mp hqf U V hVU
 
 /-- A locally quasi-finite syntomic morphism of schemes has, around every point of its source, a
 square relative global complete intersection presentation. -/
 @[stacks 0BWE "the implication (1) ⟹ (5)"]
 theorem hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_syntomic
-    {Y X : Scheme.{u}} {f : Y ⟶ X} (hqf : LocallyQuasiFinite f) (hf : Syntomic f) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hqf : AlgebraicGeometry.LocallyQuasiFinite f) (hf : Syntomic f) :
     HasLocalSquareRelativeGlobalCompleteIntersection f := by
   intro y
   obtain ⟨V₀, hyV₀, U, hVU, hsyn⟩ := hf y
@@ -269,7 +271,7 @@ theorem hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_s
   have : IsScalarTower Γ(X, U.val) Γ(Y, V₀.val) Γ(Y, Y.basicOpen r) :=
     .of_algebraMap_eq fun x => by
       simp only [RingHom.algebraMap_toAlgebra, ← ConcreteCategory.comp_apply,
-        Scheme.Hom.appLE_map]
+        AlgebraicGeometry.Scheme.Hom.appLE_map]
   have : Algebra.IsRelativeGlobalCompleteIntersection Γ(X, U.val) Γ(Y, Y.basicOpen r) :=
     .of_algEquiv ((IsLocalization.algEquiv (Submonoid.powers r) (Localization.Away r)
       Γ(Y, Y.basicOpen r)).restrictScalars Γ(X, U.val))
@@ -281,9 +283,9 @@ theorem hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_s
 every point of its source is locally quasi-finite. -/
 @[stacks 0BWE "the implication (5) ⟹ (1), the locally-quasi-finite conjunct"]
 theorem locallyQuasiFinite_of_hasLocalSquareRelativeGlobalCompleteIntersection
-    {Y X : Scheme.{u}} {f : Y ⟶ X} (h : HasLocalSquareRelativeGlobalCompleteIntersection f) :
-    LocallyQuasiFinite f := by
-  refine (HasRingHomProperty.iff_exists_appLE (P := @LocallyQuasiFinite)
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : HasLocalSquareRelativeGlobalCompleteIntersection f) :
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  refine (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite)
     (Q := RingHom.QuasiFinite)
     (RingHom.QuasiFinite.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.QuasiFinite.holdsForLocalizationAway).left).2 fun y => ?_
@@ -295,7 +297,7 @@ theorem locallyQuasiFinite_of_hasLocalSquareRelativeGlobalCompleteIntersection
 /-- A morphism of schemes with square relative global complete intersection presentations around
 every point of its source is syntomic. -/
 @[stacks 0BWE "the implication (5) ⟹ (1), the syntomic conjunct"]
-theorem syntomic_of_hasLocalSquareRelativeGlobalCompleteIntersection {Y X : Scheme.{u}}
+theorem syntomic_of_hasLocalSquareRelativeGlobalCompleteIntersection {Y X : AlgebraicGeometry.Scheme.{u}}
     {f : Y ⟶ X} (h : HasLocalSquareRelativeGlobalCompleteIntersection f) : Syntomic f := by
   intro y
   obtain ⟨V, U, hyV, hVU, hex⟩ := h y
@@ -310,20 +312,20 @@ theorem syntomic_of_hasLocalSquareRelativeGlobalCompleteIntersection {Y X : Sche
 with `h = 1`. -/
 @[stacks 0BWE "the implication (5) ⟹ (4), the presentation conjunct"]
 theorem hasLocalSquarePresentation_of_hasLocalSquareRelativeGlobalCompleteIntersection
-    {Y X : Scheme.{u}} {f : Y ⟶ X} (h : HasLocalSquareRelativeGlobalCompleteIntersection f) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : HasLocalSquareRelativeGlobalCompleteIntersection f) :
     HasLocalSquarePresentation f := by
   intro y
   obtain ⟨V, U, hyV, hVU, hex⟩ := h y
   let _ : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   obtain ⟨n, P, -⟩ := hex
-  exact ⟨V, U, hyV, hVU, n, P.exists_localization_away_quotient_algEquiv⟩
+  exact ⟨V, U, hyV, hVU, n, (Stacks.Algebra.Presentation.exists_localization_away_quotient_algEquiv P)⟩
 
 /-- A locally quasi-finite morphism of schemes which is locally of the form
 `B = A[x_1, …, x_n, 1/h]/(f_1, …, f_n)` is locally a square relative global complete
 intersection. -/
 @[stacks 0BWE "the implication (4) ⟹ (5)"]
 theorem hasLocalSquareRelativeGlobalCompleteIntersection_of_hasLocalSquarePresentation
-    {Y X : Scheme.{u}} {f : Y ⟶ X} (hqf : LocallyQuasiFinite f)
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hqf : AlgebraicGeometry.LocallyQuasiFinite f)
     (h : HasLocalSquarePresentation f) :
     HasLocalSquareRelativeGlobalCompleteIntersection f := by
   intro y
@@ -347,13 +349,13 @@ theorem hasLocalSquareRelativeGlobalCompleteIntersection_of_hasLocalSquarePresen
 5. around every point of the source there are such affine opens with `A → B` a relative global
    complete intersection of the form `B = A[x_1, …, x_n]/(f_1, …, f_n)`. -/
 @[stacks 0BWE "the equivalence of (1), (2), (3), (4) and (5)"]
-theorem locallyQuasiFinite_syntomic_tfae {Y X : Scheme.{u}} (f : Y ⟶ X) :
+theorem locallyQuasiFinite_syntomic_tfae {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     List.TFAE [
-      LocallyQuasiFinite f ∧ Syntomic f,
-      (LocallyQuasiFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f,
-      ((LocallyQuasiFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+      AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f,
+      (AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f,
+      ((AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
         ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x),
-      LocallyQuasiFinite f ∧ HasLocalSquarePresentation f,
+      AlgebraicGeometry.LocallyQuasiFinite f ∧ HasLocalSquarePresentation f,
       HasLocalSquareRelativeGlobalCompleteIntersection f] := by
   tfae_have 1 → 2 := fun h =>
     ⟨⟨h.1, flat h.2⟩, isLocalCompleteIntersectionMorphism_of_syntomic h.2⟩
@@ -363,8 +365,8 @@ theorem locallyQuasiFinite_syntomic_tfae {Y X : Scheme.{u}} (f : Y ⟶ X) :
     ⟨⟨⟨h.1.1, h.1.2⟩, locallyOfFinitePresentation hf⟩,
       isLocalCompleteIntersectionOverField_fiber_of_syntomic hf⟩
   tfae_have 3 → 1 := fun h =>
-    let _ : Flat f := h.1.1.2
-    let _ : LocallyOfFinitePresentation f := h.1.2
+    let _ : AlgebraicGeometry.Flat f := h.1.1.2
+    let _ : AlgebraicGeometry.LocallyOfFinitePresentation f := h.1.2
     ⟨h.1.1.1, syntomic_of_lci_fibers f h.2⟩
   tfae_have 1 → 5 := fun h =>
     hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_syntomic h.1 h.2
@@ -382,8 +384,8 @@ theorem locallyQuasiFinite_syntomic_tfae {Y X : Scheme.{u}} (f : Y ⟶ X) :
 complete intersection morphism. -/
 @[stacks 0BWE "the implication (1) ⟹ (2)"]
 theorem flat_and_isLocalCompleteIntersectionMorphism_of_locallyQuasiFinite_syntomic
-    {Y X : Scheme.{u}} {f : Y ⟶ X} (h : LocallyQuasiFinite f ∧ Syntomic f) :
-    (LocallyQuasiFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f) :
+    (AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f :=
   (locallyQuasiFinite_syntomic_tfae f).out 1 2 |>.mp h
 
 /-- A locally quasi-finite flat local complete intersection morphism of schemes is locally of
@@ -391,9 +393,9 @@ finite presentation and all of its fibres are local complete intersections over 
 of their base points. -/
 @[stacks 0BWE "the implication (2) ⟹ (3)", sga "6 VIII 1.4" "special case"]
 theorem locallyOfFinitePresentation_and_lci_fibers_of_locallyQuasiFinite_flat_lci
-    {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : (LocallyQuasiFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f) :
-    ((LocallyQuasiFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : (AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f) :
+    ((AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x) :=
   (locallyQuasiFinite_syntomic_tfae f).out 2 3 |>.mp h
 
@@ -401,39 +403,40 @@ theorem locallyOfFinitePresentation_and_lci_fibers_of_locallyQuasiFinite_flat_lc
 all of whose fibres are local complete intersections over the residue fields of their base points
 is, around every point of its source, of the form `B = A[x_1, …, x_n, 1/h]/(f_1, …, f_n)`. -/
 @[stacks 0BWE "the implication (3) ⟹ (4)"]
-theorem locallyQuasiFinite_and_hasLocalSquarePresentation_of_lci_fibers {Y X : Scheme.{u}}
+theorem locallyQuasiFinite_and_hasLocalSquarePresentation_of_lci_fibers {Y X : AlgebraicGeometry.Scheme.{u}}
     {f : Y ⟶ X}
-    (h : ((LocallyQuasiFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+    (h : ((AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x)) :
-    LocallyQuasiFinite f ∧ HasLocalSquarePresentation f :=
+    AlgebraicGeometry.LocallyQuasiFinite f ∧ HasLocalSquarePresentation f :=
   (locallyQuasiFinite_syntomic_tfae f).out 3 4 |>.mp h
 
 /-- A locally quasi-finite morphism of schemes which is locally of the form
 `B = A[x_1, …, x_n, 1/h]/(f_1, …, f_n)`, with as many relations as variables, is syntomic. -/
 @[stacks 0BWE "the implication (4) ⟹ (1)"]
-theorem locallyQuasiFinite_and_syntomic_of_hasLocalSquarePresentation {Y X : Scheme.{u}}
-    {f : Y ⟶ X} (h : LocallyQuasiFinite f ∧ HasLocalSquarePresentation f) :
-    LocallyQuasiFinite f ∧ Syntomic f :=
+theorem locallyQuasiFinite_and_syntomic_of_hasLocalSquarePresentation {Y X : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ X} (h : AlgebraicGeometry.LocallyQuasiFinite f ∧ HasLocalSquarePresentation f) :
+    AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f :=
   (locallyQuasiFinite_syntomic_tfae f).out 4 1 |>.mp h
 
 /-- A locally quasi-finite flat morphism of schemes which is locally of finite presentation and
 all of whose fibres are local complete intersections over the residue fields of their base points
 is syntomic. -/
 @[stacks 0BWE "the implication (3) ⟹ (1)"]
-theorem locallyQuasiFinite_and_syntomic_of_lci_fibers {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : ((LocallyQuasiFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem locallyQuasiFinite_and_syntomic_of_lci_fibers {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : ((AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x)) :
-    LocallyQuasiFinite f ∧ Syntomic f :=
+    AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f :=
   (locallyQuasiFinite_syntomic_tfae f).out 3 1 |>.mp h
 
 /-- A morphism of schemes has a square relative global complete intersection presentation around
 every point of its source if and only if it is locally quasi-finite and syntomic. -/
 @[stacks 0BWE "the equivalence of (1) and (5)"]
-theorem hasLocalSquareRelativeGlobalCompleteIntersection_iff {Y X : Scheme.{u}} (f : Y ⟶ X) :
+theorem hasLocalSquareRelativeGlobalCompleteIntersection_iff {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     HasLocalSquareRelativeGlobalCompleteIntersection f ↔
-      LocallyQuasiFinite f ∧ Syntomic f :=
+      AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f :=
   (locallyQuasiFinite_syntomic_tfae f).out 5 1
 
 end AlgebraicGeometry
 
 end
+end Stacks

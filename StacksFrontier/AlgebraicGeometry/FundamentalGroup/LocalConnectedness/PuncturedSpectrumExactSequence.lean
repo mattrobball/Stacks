@@ -107,14 +107,16 @@ compatible base points `ū` of the source.
 * [Stacks Project, Tag 0BSA](https://stacks.math.columbia.edu/tag/0BSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
   (κsep : Type u) [Field κsep] [Algebra (maximalIdeal A).ResidueField κsep]
@@ -127,12 +129,12 @@ rings is faithfully flat. -/
 @[ega "IV 18.8.8", sga "4 VIII 4.4"]
 theorem flat_and_surjective_specMap_algebraMap_of_isStrictHenselization
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash) :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ∧
-      Surjective (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := by
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ∧
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := by
   let : Module.Flat A Ash := hAsh.flat
   let : IsLocalHom (algebraMap A Ash) := hAsh.isLocalHom
   let : Module.FaithfullyFlat A Ash := Module.FaithfullyFlat.of_flat_of_isLocalHom
-  exact (flat_and_surjective_SpecMap_iff _).mpr
+  exact (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
 
 /-- **The punctured spectrum of a strict henselization is the preimage of the punctured
@@ -140,7 +142,7 @@ spectrum.** The structure map `A → Aˢʰ` is local and generates the maximal i
 that of `A`, so a point of `Spec Aˢʰ` is the closed point exactly when its image is. -/
 theorem preimage_puncturedSpectrum_of_isStrictHenselization
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash) :
-    Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A =
       puncturedSpectrum Ash := by
   let : IsLocalHom (algebraMap A Ash) := hAsh.isLocalHom
   exact preimage_puncturedSpectrum (algebraMap A Ash) hAsh.maximalIdeal_map
@@ -153,7 +155,7 @@ theorem connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash))) :
     ConnectedSpace
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) := by
   rw [preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh]
   exact isConnected_iff_connectedSpace.mp hconnected
 
@@ -169,13 +171,13 @@ theorem connectedSpace_puncturedSpectrum_of_isStrictHenselization
     ConnectedSpace (puncturedSpectrum A).toScheme := by
   obtain ⟨hflat, hsurj⟩ :=
     flat_and_surjective_specMap_algebraMap_of_isStrictHenselization A κsep Ash hAsh
-  let f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))
-  let : Flat f := hflat
-  let : Surjective f := hsurj
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))
+  let : AlgebraicGeometry.Flat f := hflat
+  let : AlgebraicGeometry.Surjective f := hsurj
   let : ConnectedSpace (f ⁻¹ᵁ puncturedSpectrum A) :=
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
-  let : Surjective (f ∣_ puncturedSpectrum A) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f (puncturedSpectrum A)).flip
+  let : AlgebraicGeometry.Surjective (f ∣_ puncturedSpectrum A) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f (puncturedSpectrum A)).flip
       inferInstance
   exact (f ∣_ puncturedSpectrum A).surjective.connectedSpace
     (f ∣_ puncturedSpectrum A).continuous
@@ -184,9 +186,9 @@ theorem connectedSpace_puncturedSpectrum_of_isStrictHenselization
 private theorem connectedSpace_triple_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash))) :
-    ConnectedSpace (Spec (.of A)) ∧ ConnectedSpace (puncturedSpectrum A).toScheme ∧
+    ConnectedSpace (AlgebraicGeometry.Spec (.of A)) ∧ ConnectedSpace (puncturedSpectrum A).toScheme ∧
       ConnectedSpace
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
   ⟨connectedSpace_spec_of_isLocalRing A,
     connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected,
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected⟩
@@ -201,27 +203,27 @@ theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
-    (Y : FiniteEtaleOver (Spec (.of A))) :
-    IsFiniteCoproductOfTerminal
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of A))) :
+    CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange
-          (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj
         ((finiteEtaleBaseChange (puncturedSpectrum A).ι).obj Y)) := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))
   let U := puncturedSpectrum A
   let V := f ⁻¹ᵁ U
-  let : ConnectedSpace (Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
+  let : ConnectedSpace (AlgebraicGeometry.Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
   obtain ⟨_, _, _⟩ := connectedSpace_triple_puncturedSpectrum A κsep Ash hAsh hconnected
   let e₁ : finiteEtaleBaseChange ((f ∣_ U) ≫ U.ι) ≅
       finiteEtaleBaseChange U.ι ⋙ finiteEtaleBaseChange (f ∣_ U) :=
     MorphismProperty.Over.pullbackComp (f ∣_ U) U.ι
   let e₂ : finiteEtaleBaseChange ((f ∣_ U) ≫ U.ι) ≅
       finiteEtaleBaseChange f ⋙ finiteEtaleBaseChange V.ι :=
-    MorphismProperty.Over.pullbackComp V.ι f ((f ∣_ U) ≫ U.ι) (morphismRestrict_ι f U)
+    MorphismProperty.Over.pullbackComp V.ι f ((f ∣_ U) ≫ U.ι) (AlgebraicGeometry.morphismRestrict_ι f U)
   let : HenselianLocalRing Ash := hAsh.henselian
   let : IsSepClosed (maximalIdeal Ash).ResidueField := hAsh.sepClosed
   let : IsSepClosed (ResidueField Ash) := isSepClosed_residueField_of_maximalIdeal Ash
-  have hsplit : IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange f).obj Y) :=
+  have hsplit : CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange f).obj Y) :=
     isFiniteCoproductOfTerminal_of_henselian_isSepClosed Ash _
   have : PreservesFiniteLimits (finiteEtaleBaseChange V.ι) :=
     (exactFunctor_finiteEtaleBaseChange V.ι w).1
@@ -252,19 +254,19 @@ theorem etaleFundamentalGroupMap_comp_eq_one_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme) :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme) :
+    letI : ConnectedSpace (AlgebraicGeometry.Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
     letI : ConnectedSpace (puncturedSpectrum A).toScheme :=
       connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
     letI : ConnectedSpace
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
       connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh
         hconnected
     (etaleFundamentalGroupMap (puncturedSpectrum A).ι
-          (w.map (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
+          (w.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
             puncturedSpectrum A))).toMonoidHom.comp
         (etaleFundamentalGroupMap
-          (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
           w).toMonoidHom = 1 := by
   obtain ⟨_, _, _⟩ := connectedSpace_triple_puncturedSpectrum A κsep Ash hAsh hconnected
   exact etaleFundamentalGroupMap_comp_eq_one_of_isFiniteCoproductOfTerminal _
@@ -294,20 +296,20 @@ theorem surjective_etaleFundamentalGroupMap_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
     (u : GeometricPoint (puncturedSpectrum A).toScheme) :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (AlgebraicGeometry.Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
     letI : ConnectedSpace (puncturedSpectrum A).toScheme :=
       connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
     Function.Surjective (etaleFundamentalGroupMap (puncturedSpectrum A).ι u) := by
   obtain ⟨_, _, _⟩ := connectedSpace_triple_puncturedSpectrum A κsep Ash hAsh hconnected
-  let B := Spec (CommRingCat.of A)
+  let B := AlgebraicGeometry.Spec (CommRingCat.of A)
   let H := finiteEtaleBaseChange (puncturedSpectrum A).ι
   let F := finiteEtaleFiberFintypeFunctor B (u.map (puncturedSpectrum A).ι)
   let F' := finiteEtaleFiberFintypeFunctor (puncturedSpectrum A).toScheme u
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso (puncturedSpectrum A).ι u
-  let d := galoisFunctorDataOfFiberIso F F' H t
-  let _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' H t
+  let _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
-  let _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  let _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
   let star := finiteEtaleOverTerminal B
   let star' := finiteEtaleOverTerminal (puncturedSpectrum A).toScheme
@@ -317,7 +319,7 @@ theorem surjective_etaleFundamentalGroupMap_puncturedSpectrum
   have : PreservesFiniteLimits H := hH.1
   have hHs : IsTerminal (H.obj star) := hs.isTerminalObj H star
   have hdsurj : Function.Surjective d.hom :=
-    ((surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 2 1).mp
+    ((CategoryTheory.surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 2 1).mp
       (fullyFaithful_finiteEtaleBaseChange_to_puncturedSpectrum A κsep Ash hAsh hconnected)
   intro ρ
   obtain ⟨σ, hσ⟩ := hdsurj
@@ -351,24 +353,24 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
     (hdescent : ∀ V : FiniteEtaleOver (puncturedSpectrum A).toScheme,
-      IsFiniteCoproductOfTerminal
+      CategoryTheory.IsFiniteCoproductOfTerminal
           ((finiteEtaleBaseChange
-            (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V) →
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V) →
         (finiteEtaleBaseChange (puncturedSpectrum A).ι).essImage V) :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (AlgebraicGeometry.Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
     letI : ConnectedSpace (puncturedSpectrum A).toScheme :=
       connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
     letI : ConnectedSpace
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
       connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh
         hconnected
     IsExactSequence
       (etaleFundamentalGroupMap
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) w)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) w)
       (etaleFundamentalGroupMap (puncturedSpectrum A).ι
-        (w.map (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A))) := by
+        (w.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A))) := by
   obtain ⟨_, _, _⟩ := connectedSpace_triple_puncturedSpectrum A κsep Ash hAsh hconnected
   refine isExactSequence_etaleFundamentalGroupMap _ (puncturedSpectrum A).ι w
     (fullyFaithful_finiteEtaleBaseChange_to_puncturedSpectrum A κsep Ash hAsh hconnected)
@@ -376,10 +378,11 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedSpectrum
   obtain ⟨Y, ⟨e⟩⟩ := hV
   exact isFiniteCoproductOfTerminal_of_iso
     ((finiteEtaleBaseChange
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).mapIso e)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).mapIso e)
     (isFiniteCoproductOfTerminal_finiteEtaleBaseChange_puncturedSpectrum A κsep Ash hAsh
       hconnected w Y)
 
 end AlgebraicGeometry
 
 end
+end Stacks

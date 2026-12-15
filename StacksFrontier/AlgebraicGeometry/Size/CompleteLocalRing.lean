@@ -24,13 +24,15 @@ cardinal, so `Spec Λ` lies in every big fppf site containing `Spec k`.
   `Spec k ⟶ Spec Λ` is locally of finite type and quasi-compact.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Cardinal
+open _root_.CategoryTheory _root_.IsLocalRing _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -82,8 +84,8 @@ fppf site containing `Spec k`.** Its cardinality is at most `(max ℵ₀ #k) ^ �
 cutoff since the cutoff is a strong limit cardinal above `ℵ₀` and `#k`. -/
 theorem BigFppfSite.contains_spec_of_isHausdorff (B : BigFppfSite.{u}) [IsLocalRing Λ]
     [IsNoetherianRing Λ] [IsHausdorff (maximalIdeal Λ) Λ]
-    (hsurj : Function.Surjective (algebraMap Λ k)) (hk : B.Contains (Spec (.of k))) :
-    B.Contains (Spec (.of Λ)) := by
+    (hsurj : Function.Surjective (algebraMap Λ k)) (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    B.Contains (AlgebraicGeometry.Spec (.of Λ)) := by
   refine BigFppfSite.contains_spec_of_mk_lt_cutoff B
     ((mk_le_max_aleph0_pow_aleph0 hsurj).trans_lt ?_)
   calc (max ℵ₀ #k) ^ ℵ₀ ≤ (2 ^ max ℵ₀ #k) ^ ℵ₀ :=
@@ -104,11 +106,11 @@ theorem module_finite_of_surjective_algebraMap (hsurj : Function.Surjective (alg
 closed immersion. -/
 theorem locallyOfFiniteType_and_quasiCompact_spec_map_of_surjective
     (hsurj : Function.Surjective (algebraMap Λ k)) :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ 𝟙 (Spec (.of Λ))) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ 𝟙 (Spec (.of Λ))) := by
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of Λ))) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of Λ))) := by
   rw [Category.comp_id]
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap Λ k))) :=
-    IsClosedImmersion.spec_of_surjective _ hsurj
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj
   exact ⟨inferInstance, inferInstance⟩
 
 /-- A Cohen ring has characteristic zero: its uniformizer is a prime number `p`, which is neither
@@ -138,9 +140,9 @@ theorem charZero_of_isCohenRing [IsDomain Λ] [hΛ : IsCohenRing Λ] : CharZero 
 /-- **The spectrum of a domain of characteristic zero is flat over the integers**: such a ring is
 torsion-free over `ℤ`, hence flat. -/
 theorem flat_of_charZero [IsDomain Λ] [CharZero Λ]
-    (f : Spec (.of Λ) ⟶ Spec (.of (ULift.{u} ℤ))) : Flat f := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  rw [Flat.SpecMap_iff]
+    (f : AlgebraicGeometry.Spec (.of Λ) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) : AlgebraicGeometry.Flat f := by
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   have hφ : φ.hom = (Int.castRingHom Λ).comp ULift.ringEquiv.toRingHom := by
     ext x
     exact RingHom.congr_fun (Subsingleton.elim
@@ -152,10 +154,11 @@ theorem flat_of_charZero [IsDomain Λ] [CharZero Λ]
 /-- **The spectrum of a Cohen ring is flat over the integers**: a Cohen ring is a domain of
 characteristic zero, hence torsion-free over `ℤ`, hence flat. -/
 theorem flat_of_isCohenRing [IsDomain Λ] [IsCohenRing Λ]
-    (f : Spec (.of Λ) ⟶ Spec (.of (ULift.{u} ℤ))) : Flat f :=
+    (f : AlgebraicGeometry.Spec (.of Λ) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) : AlgebraicGeometry.Flat f :=
   have := charZero_of_isCohenRing (Λ := Λ)
   flat_of_charZero f
 
 end AlgebraicGeometry
 
 end
+end Stacks

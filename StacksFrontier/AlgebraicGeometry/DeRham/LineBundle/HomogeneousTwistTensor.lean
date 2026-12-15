@@ -116,15 +116,15 @@ variable (D : Situation.{u})
 /-- The pushforward `(L^⋆ → X)_* Ω^p_{L^⋆/S}`, read at the indexing of sheaves of modules over
 which the tensor product of Tag 05NA is defined. -/
 def Situation.pushforwardAt (p : ℤ) :
-    _root_.SheafOfModules.{u} (structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
+    _root_.SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
   id (α := _root_.SheafOfModules.{u}
-    (structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property)) (D.laurentFormsPushforward p)
+    (SheafOfModules.TensorSheafification.structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property)) (D.laurentFormsPushforward p)
 
 /-- The tensor power `L^{⊗ n}`, read at the same indexing. -/
 def Situation.tensorPowerAt (n : ℤ) :
-    _root_.SheafOfModules.{u} (structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
+    _root_.SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
   id (α := _root_.SheafOfModules.{u}
-    (structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property)) (D.tensorPower n)
+    (SheafOfModules.TensorSheafification.structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property)) (D.tensorPower n)
 
 /-- **Multiplication by a product of functions is the composite of the two
 multiplications.** -/

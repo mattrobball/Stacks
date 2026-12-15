@@ -53,17 +53,19 @@ interchangeable and no transport is needed.
 * [Stacks Project, Tag 01AX](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Tag01VSPullbackTensor
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Sections of a sheaf of modules glue along an open covering.** -/
-theorem exists_section_of_isCompatible {X : Scheme.{u}} (F : X.Modules) {ι : Type*}
+theorem exists_section_of_isCompatible {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {ι : Type*}
     {W : ι → X.Opens} (hW : ⨆ i, W i = ⊤) (x : ∀ i, Γ(F, W i))
     (hx : ∀ i j, F.presheaf.map (homOfLE (inf_le_left : W i ⊓ W j ≤ W i)).op (x i)
       = F.presheaf.map (homOfLE (inf_le_right : W i ⊓ W j ≤ W j)).op (x j)) :
@@ -71,7 +73,7 @@ theorem exists_section_of_isCompatible {X : Scheme.{u}} (F : X.Modules) {ι : Ty
   let S : TopCat.Sheaf AddCommGrpCat X := ⟨F.presheaf, F.isSheaf⟩
   exact (S.existsUnique_gluing' W ⊤ (fun _ => homOfLE le_top) (by rw [hW]) x hx).exists
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules)
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules)
   {ι : Type*} (W : ι → X.Opens)
 
 /-- The family of restrictions of a global section to the members of a covering. -/
@@ -156,3 +158,4 @@ theorem sectionsKerEquiv_symm_apply_coe (hW : ⨆ i, W i = ⊤)
 end AlgebraicGeometry
 
 end
+end Stacks

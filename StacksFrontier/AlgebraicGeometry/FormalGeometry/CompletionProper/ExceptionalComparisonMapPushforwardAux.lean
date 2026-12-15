@@ -77,7 +77,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -176,8 +176,8 @@ quotient by `𝒥 ⁿ⁺¹ (f_*𝓕)`, which is legitimate by
 `Stacks.Coherent.pushforward_idealPowerMultiple_comp_eq_zero`. -/
 public def pushforwardCompletionComponent {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] (n : ℕ) :
+    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] (n : ℕ) :
     ((Stacks.Algebraization.completionFunctor Y J).obj
       ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).obj.obj (op n) ⟶
       (Scheme.Modules.pushforward f).obj
@@ -197,8 +197,8 @@ term of its completion, followed by the comparison map, is the direct image of t
 `𝓕` onto the `n`-th term of its completion. -/
 public lemma pushforwardCompletionComponent_π {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] (n : ℕ) :
+    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] (n : ℕ) :
     Stacks.Algebraization.completionProjection Y J
         ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩ n ≫
       pushforwardCompletionComponent f J F n =
@@ -225,8 +225,8 @@ public lemma pushforwardCompletionComponent_π {X Y : Scheme.{u}}
 projection of `f_*𝓕`, which is an epimorphism. -/
 public def pushforwardCompletionComparison {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] :
+    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] :
     ((Stacks.Algebraization.completionFunctor Y J).obj
       ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).obj ⟶
       ((Stacks.Algebraization.completionFunctor X (J.comap f)).obj
@@ -262,8 +262,8 @@ public def pushforwardCompletionComparison {X Y : Scheme.{u}}
 /-- The component of the comparison morphism at `n` is the comparison map at level `n`. -/
 public lemma pushforwardCompletionComparison_app {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] (n : ℕ) :
+    (f : X ⟶ Y) (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] (n : ℕ) :
     (pushforwardCompletionComparison f J F).app (op n) =
       pushforwardCompletionComponent f J F n :=
   rfl

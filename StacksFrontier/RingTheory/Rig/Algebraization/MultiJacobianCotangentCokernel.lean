@@ -55,9 +55,10 @@ is that observation, carried out on the nose for the algebra `C` which
 * [Stacks Project, Tag 0ALM](https://stacks.math.columbia.edu/tag/0ALM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -291,3 +292,4 @@ end MultiJacobian
 end Rig
 
 end
+end Stacks

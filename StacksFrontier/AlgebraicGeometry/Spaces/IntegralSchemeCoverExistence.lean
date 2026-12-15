@@ -142,9 +142,10 @@ factorization the induction needs.
 * [Stacks Project, Tag 07S8](https://stacks.math.columbia.edu/tag/07S8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -205,3 +206,4 @@ theorem existsIntegralSurjectiveSchemeCover_and_refining
 end AlgebraicGeometry.Space
 
 end
+end Stacks

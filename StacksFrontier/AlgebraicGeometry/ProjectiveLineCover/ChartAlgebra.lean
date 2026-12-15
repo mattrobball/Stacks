@@ -96,7 +96,7 @@ end Recursion
 
 section Chart
 
-open HomogeneousLocalization MvPolynomial Stacks.AlgebraicGeometry.ProjPolyChart
+open _root_.HomogeneousLocalization _root_.MvPolynomial Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -118,21 +118,21 @@ def frac {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ polyGrading B n 1)
 /-- The comparison `B[Y₀, …, Yₙ] → B[a]_{(ℓ)}`, `Y_j ↦ a_j / ℓ`. -/
 def fracHom {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ polyGrading B n 1) :
     MvPolynomial (Fin (n + 1)) B →+* Away (polyGrading B n) ℓ :=
-  eval₂Hom (coeffAt n ℓ) fun j => frac n hℓ (X j) (X_mem_one B n j)
+  eval₂Hom (coeffAt n ℓ) fun j => frac n hℓ (_root_.MvPolynomial.X j) (X_mem_one B n j)
 
 /-- `fracHom` sends a monomial `∏ₖ X_k ^ e_k` of total degree `a` to the fraction
 `(∏ₖ a_k ^ e_k) / ℓ ^ a`. -/
 theorem fracHom_prod_X {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ polyGrading B n 1)
     (ak : Fin (n + 1) → ℕ) (a : ℕ) (hsum : ∑ k, ak k = a)
-    (ha : (∏ k, (X k : MvPolynomial (Fin (n + 1)) B) ^ ak k) ∈ polyGrading B n (a • 1)) :
-    fracHom n hℓ (∏ k, X k ^ ak k) = Away.mk (polyGrading B n) hℓ a (∏ k, X k ^ ak k) ha := by
+    (ha : (∏ k, (_root_.MvPolynomial.X k : MvPolynomial (Fin (n + 1)) B) ^ ak k) ∈ polyGrading B n (a • 1)) :
+    fracHom n hℓ (∏ k, _root_.MvPolynomial.X k ^ ak k) = Away.mk (polyGrading B n) hℓ a (∏ k, _root_.MvPolynomial.X k ^ ak k) ha := by
   rw [map_prod]
   simp only [map_pow, fracHom, eval₂Hom_X', frac]
   rw [HomogeneousLocalization.ext_iff_val]
-  rw [show (∏ k, Away.mk (polyGrading B n) hℓ 1 (X k)
+  rw [show (∏ k, Away.mk (polyGrading B n) hℓ 1 (_root_.MvPolynomial.X k)
         (by simpa using X_mem_one B n k) ^ ak k).val
       = algebraMap (Away (polyGrading B n) ℓ) (Localization (Submonoid.powers ℓ))
-          (∏ k, Away.mk (polyGrading B n) hℓ 1 (X k) (by simpa using X_mem_one B n k) ^ ak k)
+          (∏ k, Away.mk (polyGrading B n) hℓ 1 (_root_.MvPolynomial.X k) (by simpa using X_mem_one B n k) ^ ak k)
       from (HomogeneousLocalization.algebraMap_apply _).symm, map_prod]
   simp only [map_pow, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
     Localization.mk_pow, Localization.mk_prod]
@@ -154,7 +154,7 @@ theorem fracHom_surjective {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ 
   induction hz using Submodule.span_induction with
   | mem x hx =>
       obtain ⟨b, ak, hai, rfl⟩ := hx
-      exact ⟨∏ k, X k ^ ak k, fracHom_prod_X n hℓ ak b (by simpa using hai) _⟩
+      exact ⟨∏ k, _root_.MvPolynomial.X k ^ ak k, fracHom_prod_X n hℓ ak b (by simpa using hai) _⟩
   | zero => exact ⟨0, map_zero _⟩
   | add x y hx hy ihx ihy =>
       obtain ⟨p, hp⟩ := ihx
@@ -182,7 +182,7 @@ theorem frac_C_mul {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ polyGrad
     (hbx : MvPolynomial.C b * x ∈ polyGrading B n 1) :
     frac n hℓ (MvPolynomial.C b * x) hbx = coeffAt n ℓ b * frac n hℓ x hx := by
   ext
-  simp only [frac, val_mul, Away.val_mk, coeffAt, RingHom.comp_apply, val_fromZeroRingHom,
+  simp only [frac, val_mul, Away.val_mk, coeffAt, RingHom.comp_apply, HomogeneousLocalization.val_fromZeroRingHom,
     SetLike.GradeZero.coe_algebraMap, MvPolynomial.algebraMap_eq]
   rw [Localization.mk_mul, one_mul]
 
@@ -199,7 +199,7 @@ theorem frac_congr {ℓ : MvPolynomial (Fin (n + 1)) B} (hℓ : ℓ ∈ polyGrad
   subst h; rfl
 
 /-- The affine coordinate `c_m / c_k` on the chart `D₊(c_k)` of `ℙⁿ⁺¹_ℤ`. -/
-def tau (k : Fin (n + 2)) (m : ℕ) : Away (polyGrading (ULift.{u} ℤ) (n + 1)) (X k) :=
+def tau (k : Fin (n + 2)) (m : ℕ) : Away (polyGrading (ULift.{u} ℤ) (n + 1)) (_root_.MvPolynomial.X k) :=
   Away.mk _ (X_mem_one (ULift.{u} ℤ) (n + 1) k) 1 (var (n + 1) m)
     (by simpa using var_mem (B := ULift.{u} ℤ) (n + 1) m)
 
@@ -221,20 +221,20 @@ theorem quasiFinite_awayMap_of_recursion
     (hnum : ∀ m, num m ∈ polyGrading (ULift.{u} ℤ) (n + 1) 1)
     (W : ℕ → MvPolynomial (Fin (n + 1)) B) (hW : ∀ j, W j ∈ polyGrading B n 1)
     (h0 : ψ (num 0) = W 0) (hrec : ∀ m, ψ (num (m + 1)) = W (m + 1) + MvPolynomial.C t * W m)
-    (hN : W (n + 1) = 0) (j₀ : ℕ) (hj₀ : j₀ ≤ n + 1) (hnumk : num j₀ = X k)
-    (hgen : ∀ j : Fin (n + 1), ∃ m, W m = X j) :
-    (Away.map ψ (X k)).QuasiFinite := by
-  have hℓ : ψ (X k) ∈ polyGrading B n 1 := ψ.map_mem (X_mem_one (ULift.{u} ℤ) (n + 1) k)
-  let := (Away.map ψ (X k)).toAlgebra
-  let τ : ℕ → Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (X k) :=
+    (hN : W (n + 1) = 0) (j₀ : ℕ) (hj₀ : j₀ ≤ n + 1) (hnumk : num j₀ = _root_.MvPolynomial.X k)
+    (hgen : ∀ j : Fin (n + 1), ∃ m, W m = _root_.MvPolynomial.X j) :
+    (Away.map ψ (_root_.MvPolynomial.X k)).QuasiFinite := by
+  have hℓ : ψ (_root_.MvPolynomial.X k) ∈ polyGrading B n 1 := ψ.map_mem (X_mem_one (ULift.{u} ℤ) (n + 1) k)
+  let := (Away.map ψ (_root_.MvPolynomial.X k)).toAlgebra
+  let τ : ℕ → Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (_root_.MvPolynomial.X k) :=
     fun m => Away.mk _ (X_mem_one (ULift.{u} ℤ) (n + 1) k) 1 (num m) (by simpa using hnum m)
-  have hτ : ∀ m, algebraMap _ (Away (polyGrading B n) (ψ (X k))) (τ m) =
+  have hτ : ∀ m, algebraMap _ (Away (polyGrading B n) (ψ (_root_.MvPolynomial.X k))) (τ m) =
       frac n hℓ (ψ (num m)) (ψ.map_mem (hnum m)) := by
     intro m
     rw [RingHom.algebraMap_toAlgebra, Away.map_mk]
     rfl
-  set s : Away (polyGrading B n) (ψ (X k)) := coeffAt n (ψ (X k)) t
-  set w : ℕ → Away (polyGrading B n) (ψ (X k)) := fun j => frac n hℓ (W j) (hW j)
+  set s : Away (polyGrading B n) (ψ (_root_.MvPolynomial.X k)) := coeffAt n (ψ (_root_.MvPolynomial.X k)) t
+  set w : ℕ → Away (polyGrading B n) (ψ (_root_.MvPolynomial.X k)) := fun j => frac n hℓ (W j) (hW j)
   have hw0 : algebraMap _ _ (τ 0) = w 0 := by
     rw [hτ, frac_congr n hℓ _ h0]
   have hwrec : ∀ m, algebraMap _ _ (τ (m + 1)) = w (m + 1) + s * w m := by
@@ -247,19 +247,19 @@ theorem quasiFinite_awayMap_of_recursion
     change frac n hℓ (W (n + 1)) (hW (n + 1)) = 0
     rw [frac_congr n hℓ _ hN, frac_zero]
   obtain ⟨hw, hP⟩ := mem_adjoin_and_aeval_eq_zero
-    (R := Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (X k))
+    (R := Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (_root_.MvPolynomial.X k))
     w τ s hw0 hwrec (n + 1) hwN
   refine Algebra.QuasiFinite.of_adjoin_singleton_of_isUnit_coeff
-    (R := Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (X k))
+    (R := Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1)) (_root_.MvPolynomial.X k))
     s ?_ _ (n + 1 - j₀) ?_ hP
   · rw [eq_top_iff]
     rintro z -
     obtain ⟨p, rfl⟩ := fracHom_surjective n hℓ z
     induction p using MvPolynomial.induction_on with
     | C b =>
-      rw [show fracHom n hℓ (MvPolynomial.C b) = coeffAt n (ψ (X k)) b from eval₂Hom_C _ _ _]
+      rw [show fracHom n hℓ (MvPolynomial.C b) = coeffAt n (ψ (_root_.MvPolynomial.X k)) b from eval₂Hom_C _ _ _]
       refine Subring.closure_induction
-        (p := fun b _ => coeffAt n (ψ (X k)) b ∈ Algebra.adjoin _ {s})
+        (p := fun b _ => coeffAt n (ψ (_root_.MvPolynomial.X k)) b ∈ Algebra.adjoin _ {s})
         ?_ ?_ ?_ ?_ ?_ ?_ (hB b)
       · rintro x rfl; exact Algebra.subset_adjoin rfl
       · rw [map_zero]; exact zero_mem _
@@ -272,7 +272,7 @@ theorem quasiFinite_awayMap_of_recursion
       rw [map_mul]
       refine mul_mem hp ?_
       obtain ⟨m, hm⟩ := hgen j
-      have hX : fracHom n hℓ (X j) = w m := by
+      have hX : fracHom n hℓ (_root_.MvPolynomial.X j) = w m := by
         simp only [fracHom, eval₂Hom_X', w]
         exact frac_congr n hℓ _ hm.symm
       rw [hX]
@@ -291,15 +291,15 @@ private theorem var_eq_zero (j : ℕ) (h : n < j) : var (B := B) n j = 0 := by
 /-- **The chart maps of the substitution `(1, t)` are quasi-finite**, when `B` is generated by
 `t` as a ring. -/
 theorem quasiFinite_awayMap_mulHom_one_left (t : B) (hB : ∀ b : B, b ∈ Subring.closure {t})
-    (k : Fin (n + 2)) : (Away.map (mulHom n 1 t) (X k)).QuasiFinite := by
+    (k : Fin (n + 2)) : (Away.map (mulHom n 1 t) (_root_.MvPolynomial.X k)).QuasiFinite := by
   refine quasiFinite_awayMap_of_recursion n (mulHom n 1 t) t hB k (var (n + 1))
     (fun m => by simpa using var_mem (B := ULift.{u} ℤ) (n + 1) m) (var n) (var_mem n)
     ?_ ?_ (by simp [var]) k (by omega) (by simp [var, k.isLt]) fun j => ⟨j, by simp [var, j.isLt]⟩
-  · rw [show var (B := ULift.{u} ℤ) (n + 1) 0 = X 0 by simp [var], mulHom_X]
+  · rw [show var (B := ULift.{u} ℤ) (n + 1) 0 = _root_.MvPolynomial.X 0 by simp [var], mulHom_X]
     simp [mulForm]
   · intro m
     by_cases hm : m + 1 < n + 2
-    · rw [show var (B := ULift.{u} ℤ) (n + 1) (m + 1) = X ⟨m + 1, hm⟩ by simp [var, hm],
+    · rw [show var (B := ULift.{u} ℤ) (n + 1) (m + 1) = _root_.MvPolynomial.X ⟨m + 1, hm⟩ by simp [var, hm],
         mulHom_X]
       simp [mulForm]
     · rw [var_eq_zero (n + 1) (m + 1) (by omega), map_zero, var_eq_zero n (m + 1) (by omega),
@@ -322,16 +322,16 @@ private theorem rvar_eq_zero (j : ℕ) (h : n < j) : rvar (B := B) n j = 0 := by
 /-- **The chart maps of the substitution `(σ, 1)` are quasi-finite**, when `B` is generated by
 `σ` as a ring: the recursion runs from the top coefficient down. -/
 theorem quasiFinite_awayMap_mulHom_one_right (σ : B) (hB : ∀ b : B, b ∈ Subring.closure {σ})
-    (k : Fin (n + 2)) : (Away.map (mulHom n σ 1) (X k)).QuasiFinite := by
+    (k : Fin (n + 2)) : (Away.map (mulHom n σ 1) (_root_.MvPolynomial.X k)).QuasiFinite := by
   refine quasiFinite_awayMap_of_recursion n (mulHom n σ 1) σ hB k (rvar (n + 1))
     (fun m => by simpa using rvar_mem (B := ULift.{u} ℤ) (n + 1) m) (rvar n) (rvar_mem n)
     ?_ ?_ (by simp [rvar]) (n + 1 - k) (by omega) ?_ fun j => ⟨n - j, ?_⟩
-  · rw [show rvar (B := ULift.{u} ℤ) (n + 1) 0 = X (Fin.last (n + 1)) by
+  · rw [show rvar (B := ULift.{u} ℤ) (n + 1) 0 = _root_.MvPolynomial.X (Fin.last (n + 1)) by
       simp [rvar, var, Fin.last], mulHom_X]
     simp [mulForm, rvar, var, Fin.last]
   · intro m
     by_cases hm : m + 1 ≤ n + 1
-    · rw [show rvar (B := ULift.{u} ℤ) (n + 1) (m + 1) = X ⟨n - m, by omega⟩ by
+    · rw [show rvar (B := ULift.{u} ℤ) (n + 1) (m + 1) = _root_.MvPolynomial.X ⟨n - m, by omega⟩ by
         simp [rvar, var, hm, show n - m < n + 2 by omega], mulHom_X]
       by_cases hm' : m + 1 ≤ n
       · simp [mulForm, rvar, var, hm', show m ≤ n by omega,

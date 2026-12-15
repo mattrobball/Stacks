@@ -23,21 +23,23 @@ the quotient maps of Grothendieck's existence theorem are shown to be surjective
 * `AlgebraicGeometry.Space.epi_of_epi_modulePullback_of_hasProperSupport`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A map whose target has proper support is surjective as soon as it is on a fibre meeting
 every closed set.** -/
@@ -46,13 +48,13 @@ theorem epi_of_epi_modulePullback_of_hasProperSupport {X Y X₀ Y₀ : Algebraic
     (j : X₀ ⟶ X) (sq : IsPullback j.hom f₀.hom f.hom i.hom)
     (hi : ∀ W : Set (points B S hS Y.obj), IsClosed W → W.Nonempty →
       ∃ y₀, pointsMap B S hS Y₀.obj i.hom y₀ ∈ W)
-    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (hNft : SheafOfModules.IsFiniteTypeOnSite N)
+    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hNft : SheafOfModules.IsFiniteTypeOnSite N)
     (hNprop : HasProperSupport B S hS X.property Y.property f.hom hf
         ((SheafOfModules.toSheaf _).obj N))
     (u : M ⟶ N) (hu : Epi ((modulePullback B S hS j).map u)) : Epi u := by
   set Q : Modules.{u, u} B S hS X.obj X.property := cokernel u with hQ
-  have hQqc : Q.IsQuasicoherentOnSite :=
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite Q) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property M N hM hN u
   have hQft := isFiniteTypeOnSite_cokernel_of_isFiniteTypeOnSite B S hS X.obj X.property u hNft
   have hZ := isClosed_supportOfSheaf_of_epi B S hS X.obj X.property (cokernel.π u) hNft
@@ -86,3 +88,5 @@ theorem epi_of_epi_modulePullback_of_hasProperSupport {X Y X₀ Y₀ : Algebraic
   exact (supportOfSheaf_eq_empty_iff_isZero B S hS X Q).mp (Set.image_eq_empty.1 hWempty)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

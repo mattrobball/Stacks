@@ -96,7 +96,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -160,7 +160,7 @@ public theorem epi_completionProjection
 quotient projections. This is the completion functor of Tag 0880 applied to the isomorphism, read
 through the identification of the terms of a completion with the adic quotients. -/
 public theorem exists_idealPowerQuotientIsoOfIso {M N : Y.Modules}
-    (hM : _root_.SheafOfModules.IsCoherent.{u} M) (hN : _root_.SheafOfModules.IsCoherent.{u} N)
+    (hM : Root.SheafOfModules.IsCoherent.{u} M) (hN : Root.SheafOfModules.IsCoherent.{u} N)
     (e : M ≅ N) (n : ℕ) :
     ∃ a : Stacks.Algebraization.idealPowerQuotient J (n + 1) M ≅
         Stacks.Algebraization.idealPowerQuotient J (n + 1) N,
@@ -222,7 +222,7 @@ end Descend
 
 /-! ### The limit of the double system is a coherent adic system -/
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
 
 /-- The projection from the limit of the double system onto a term of one of the completions of
 the stable kernel images, as a component of the natural transformation `limit.π`. It differs from
@@ -268,14 +268,14 @@ public theorem stableKernelImageLimitπ_eventually_isIso (α : F ⟶ G) (n : ℕ
 /-- **Every term of the limit system is coherent**, being isomorphic to a term of one of the
 completions of the stable kernel images. -/
 public theorem stableKernelImageLimit_isCoherent (α : F ⟶ G) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((stableKernelImageLimitSystem I α).obj (op n)) := by
+    Root.SheafOfModules.IsCoherent.{u} ((stableKernelImageLimitSystem I α).obj (op n)) := by
   have hclosed : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun P : SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent) :=
+      (fun P : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P)) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms
   obtain ⟨c, hc⟩ := stableKernelImageLimitπ_eventually_isIso I α n
   have := hc (n + c) le_rfl
   exact ObjectProperty.prop_of_iso
-    (P := fun P : SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)
+    (P := fun P : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))
     (asIso (stableKernelImageLimitπ I α n (n + c))).symm
     ((stableKernelImageCompletion I α (n + c)).property.isCoherent n)
 
@@ -717,7 +717,7 @@ public instance hasKernel_coherentAdicSystems (α : F ⟶ G) : HasKernel α :=
   ⟨⟨⟨_, coherentAdicKernelIsLimit I α⟩⟩⟩
 
 /-- **The category of coherent adic systems on a Noetherian scheme has all kernels.** -/
-public instance hasKernels_coherentAdicSystems {X : Scheme.{u}} [IsNoetherian X]
+public instance hasKernels_coherentAdicSystems {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) : HasKernels (CoherentAdicSystems I) where
   has_limit α := hasKernel_coherentAdicSystems I α
 
@@ -790,8 +790,8 @@ public theorem kernelImageQuotients_eventuallyConstant (α : F ⟶ G) (n : ℕ) 
 homeomorphic to an open subspace of a Noetherian space, hence Noetherian and in particular
 quasi-compact, and it is locally Noetherian. -/
 @[ega "I 10.4.4" "special case"]
-public theorem isNoetherian_of_isOpenImmersion {Y Z : Scheme.{u}} [IsNoetherian Z] (r : Y ⟶ Z)
-    [IsOpenImmersion r] : IsNoetherian Y where
+public theorem isNoetherian_of_isOpenImmersion {Y Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z)
+    [IsOpenImmersion r] : AlgebraicGeometry.IsNoetherian Y where
   toIsLocallyNoetherian := isLocallyNoetherian_of_isOpenImmersion r
   toCompactSpace :=
     have : NoetherianSpace Y := (Scheme.Hom.isOpenEmbedding r).isInducing.noetherianSpace
@@ -865,7 +865,7 @@ public theorem exists_completionRestrictSystemIso {Y Z : Scheme.{u}} [IsLocallyN
 systems**, compatibly with the inclusion into the term of `F` and with the canonical projections
 out of the stable kernel image. -/
 public theorem exists_stableKernelImageCompletionRestrictSystemIso {Y Z : Scheme.{u}}
-    [IsNoetherian Y] [IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
     {H K : CoherentAdicSystems J} (α : H ⟶ K) (m : ℕ) :
     ∃ (s : (Scheme.Modules.restrictFunctor r).obj (stableKernelImage J α m) ≅
         stableKernelImage (J.comap r) ((restrictFunctor J r).map α) m)
@@ -910,7 +910,7 @@ level, which is checked after the projections out of the stable kernel images �
 preserved by restriction — and, for the stable kernel images themselves, before their inclusions
 into the terms of `F`, which are monomorphisms. -/
 public theorem exists_stableKernelImageCompletionDiagramRestrictIso {Y Z : Scheme.{u}}
-    [IsNoetherian Y] [IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z] (r : Y ⟶ Z) [IsOpenImmersion r] (J : Z.IdealSheafData)
     {H K : CoherentAdicSystems J} (α : H ⟶ K) :
     ∃ e : stableKernelImageCompletionDiagram J α ⋙
         (Functor.whiskeringRight ℕᵒᵖ Z.Modules Y.Modules).obj
@@ -1003,7 +1003,7 @@ restricted morphism by
 isomorphic diagrams have canonically isomorphic apices. The identification lies over the
 inclusions into `F` because those inclusions are built from the projections of the limit and from
 the comparisons to the terms of `F`, both of which the identification respects. -/
-public theorem coherentAdicKernel_restrict {Y : Scheme.{u}} [IsNoetherian Y] (f : Y ⟶ X)
+public theorem coherentAdicKernel_restrict {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X)
     [IsOpenImmersion f] (α : F ⟶ G) :
     ∃ e : (restrictFunctor I f).obj (coherentAdicKernel I α) ≅
         coherentAdicKernel (I.comap f) ((restrictFunctor I f).map α),

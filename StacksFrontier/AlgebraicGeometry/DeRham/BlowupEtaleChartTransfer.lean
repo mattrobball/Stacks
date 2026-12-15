@@ -110,8 +110,8 @@ variable {f i} (c : BlowupEtaleChart f i)
 /-- On a chart, the blowup of `X` along `Z`, restricted over `U`, is the base change of the
 coordinate blowup along the chart map: the existence half of `isPullback_blowupMap`. -/
 theorem exists_isPullback :
-    ∃ h : (blowUpToBase i.ker ⁻¹ᵁ c.U).toScheme ⟶ coordinateBlowup c.R c.m c.n,
-      IsPullback (blowUpToBase i.ker ∣_ c.U) h c.g (coordinateBlowupToAmbient c.R c.m c.n) := by
+    ∃ h : (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).toScheme ⟶ coordinateBlowup c.R c.m c.n,
+      IsPullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) h c.g (coordinateBlowupToAmbient c.R c.m c.n) := by
   obtain ⟨h₂, hsq₂⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.g
     (Stacks.MoreMorphisms.coordinateIdeal c.R c.m c.n)
   obtain ⟨h₁, hsq₁⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.U.ι i.ker
@@ -119,7 +119,7 @@ theorem exists_isPullback :
   rw [c.ker_comap]
   intro h₁ hsq₁
   let e := hsq₁.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict
-    (blowUpToBase i.ker) c.U)
+    (AlgebraicGeometry.blowUpToBase i.ker) c.U)
   refine ⟨e.inv ≫ h₂, IsPullback.of_iso hsq₂ e (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_⟩
   · simp [e]
   · simp
@@ -128,7 +128,7 @@ theorem exists_isPullback :
 
 /-- The morphism from the part of the blowup over a chart to the coordinate blowup, making the
 square `isPullback_blowupMap` cartesian. -/
-def blowupMap : (blowUpToBase i.ker ⁻¹ᵁ c.U).toScheme ⟶ coordinateBlowup c.R c.m c.n :=
+def blowupMap : (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).toScheme ⟶ coordinateBlowup c.R c.m c.n :=
   c.exists_isPullback.choose
 
 /-- **[Stacks, Tag 0805] on an étale chart.**  The square
@@ -139,14 +139,14 @@ b⁻¹(U) --blowupMap--> coordinateBlowup
 ```
 is cartesian. -/
 theorem isPullback_blowupMap :
-    IsPullback (blowUpToBase i.ker ∣_ c.U) c.blowupMap c.g
+    IsPullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) c.blowupMap c.g
       (coordinateBlowupToAmbient c.R c.m c.n) :=
   c.exists_isPullback.choose_spec
 
 /-- The chart square commutes. -/
 @[reassoc]
 theorem blowupMap_comm :
-    (blowUpToBase i.ker ∣_ c.U) ≫ c.g = c.blowupMap ≫ coordinateBlowupToAmbient c.R c.m c.n :=
+    (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) ≫ c.g = c.blowupMap ≫ coordinateBlowupToAmbient c.R c.m c.n :=
   c.isPullback_blowupMap.w
 
 /-- The morphism `blowupMap` is étale, as a base change of the étale chart map. -/
@@ -157,9 +157,9 @@ instance etale_blowupMap : Etale c.blowupMap :=
 `X` along `Z` is the inverse image of the exceptional ideal of the coordinate blowup.  This uses
 only the commutativity of the chart square. -/
 theorem comap_exceptionalIdeal :
-    (exceptionalIdeal i.ker).comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+    (AlgebraicGeometry.exceptionalIdeal i.ker).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
       (coordinateExceptional c.R c.m c.n).comap c.blowupMap := by
-  change (i.ker.comap (blowUpToBase i.ker)).comap _ =
+  change (i.ker.comap (AlgebraicGeometry.blowUpToBase i.ker)).comap _ =
     ((Stacks.MoreMorphisms.coordinateIdeal c.R c.m c.n).comap
       (coordinateBlowupToAmbient c.R c.m c.n)).comap c.blowupMap
   rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp,
@@ -227,19 +227,19 @@ open Scheme.Hom
 /-- The chart is a morphism over the base on the blowup side as well: the part of the blowup over
 `U` maps to `S` through the coordinate blowup and `Spec R`. -/
 theorem blowup_comm :
-    (blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ blowUpToBase i.ker ≫ f =
+    (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι ≫ AlgebraicGeometry.blowUpToBase i.ker ≫ f =
       (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) ≫ c.base := by
   rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc, ← c.comm, Category.assoc,
-    ← Category.assoc (blowUpToBase i.ker ∣_ c.U), c.blowupMap_comm]
+    ← Category.assoc (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U), c.blowupMap_comm]
   simp only [coordinateBlowupToBase, Category.assoc]
 
 /-- The forms map of a square depends on its upper edge only through that morphism: equal upper
 edges give maps that differ by the transport `Scheme.Modules.pullbackCongr`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_congr_left
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_congr_left
     {X' X S' S : Scheme.{u}} {f₁ f₂ : X' ⟶ X} (h : f₁ = f₂) (p : X ⟶ S) (p' : X' ⟶ S')
     (g : S' ⟶ S) (h₁ : f₁ ≫ p = p' ≫ g) (h₂ : f₂ ≫ p = p' ≫ g) (n : ℤ) :
-    relativeDifferentialFormsMap f₁ p p' g h₁ n =
-      (Scheme.Modules.pullbackCongr h).hom.app _ ≫ relativeDifferentialFormsMap f₂ p p' g h₂ n := by
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f₁ p p' g h₁ n =
+      (Scheme.Modules.pullbackCongr h).hom.app _ ≫ AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f₂ p p' g h₂ n := by
   subst h
   simp [Scheme.Modules.pullbackCongr]
 
@@ -249,99 +249,99 @@ private theorem pullback_map_formsMap_comp {A A' B B' S₀ T : Scheme.{u}} (b : 
     (w : B' ⟶ A') (v : B ⟶ A) (b' : B' ⟶ B) (p : A ⟶ S₀) (p' : A' ⟶ S₀) (pB : B ⟶ T)
     (pB' : B' ⟶ T) (q : T ⟶ S₀) (hb : b ≫ p = p' ≫ 𝟙 S₀) (hw : w ≫ b = b' ≫ v)
     (hv : v ≫ p = pB ≫ q) (hB : b' ≫ pB = pB' ≫ 𝟙 T) (hw' : w ≫ p' = pB' ≫ q) (a : ℤ) :
-    (Scheme.Modules.pullback w).map (relativeDifferentialFormsMap b p p' (𝟙 S₀) hb a) ≫
-        relativeDifferentialFormsMap w p' pB' q hw' a =
+    (Scheme.Modules.pullback w).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap b p p' (𝟙 S₀) hb a) ≫
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap w p' pB' q hw' a =
       (Scheme.Modules.pullbackComp w b).hom.app _ ≫
         (Scheme.Modules.pullbackCongr hw).hom.app _ ≫
         (Scheme.Modules.pullbackComp b' v).inv.app _ ≫
-        (Scheme.Modules.pullback b').map (relativeDifferentialFormsMap v p pB q hv a) ≫
-        relativeDifferentialFormsMap b' pB pB' (𝟙 T) hB a := by
+        (Scheme.Modules.pullback b').map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap v p pB q hv a) ≫
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap b' pB pB' (𝟙 T) hB a := by
   have h₀ : (w ≫ b) ≫ p = pB' ≫ q := by rw [Category.assoc, hb, Category.comp_id, hw']
   have h₀' : (b' ≫ v) ≫ p = pB' ≫ q := by
     rw [Category.assoc, hv, ← Category.assoc, hB, Category.comp_id]
-  have h₁ := relativeDifferentialFormsMap_comp b w p p' pB' (𝟙 S₀) q q hb hw' h₀ a
-  have h₂ := relativeDifferentialFormsMap_comp v b' p pB pB' q (𝟙 T) q hv hB h₀' a
-  have h₃ := relativeDifferentialFormsMap_congr_left hw p pB' q h₀ h₀' a
+  have h₁ := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp b w p p' pB' (𝟙 S₀) q q hb hw' h₀ a
+  have h₂ := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp v b' p pB pB' q (𝟙 T) q hv hB h₀' a
+  have h₃ := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_congr_left hw p pB' q h₀ h₀' a
   exact (Iso.hom_inv_id_app_assoc (Scheme.Modules.pullbackComp w b)
-    (relativeDifferentialForms p a) _).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p a) _).symm.trans
     (congrArg _ (h₁.symm.trans (h₃.trans (congrArg _ h₂))))
 
 /-- On the ambient side of a chart, the restriction of `Ω^a_{X/S}` to `U` maps to the forms of
 `U` relative to `Spec R`: the forms map of the square `U ⟶ X` over `Spec R ⟶ S`.  It is an
 isomorphism, both horizontal edges being open immersions. -/
 noncomputable abbrev ambientFormsRestrict (a : ℤ) :
-    (Scheme.Modules.pullback c.U.ι).obj (relativeDifferentialForms f a) ⟶
-      relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a :=
-  relativeDifferentialFormsMap c.U.ι f (c.g ≫ coordinateAmbientToBase c.R c.m c.n) c.base
+    (Scheme.Modules.pullback c.U.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap c.U.ι f (c.g ≫ coordinateAmbientToBase c.R c.m c.n) c.base
     (by rw [Category.assoc, c.comm]) a
 
 /-- On the ambient side of a chart, the pullback of the forms of the coordinate model maps to the
 forms of `U` relative to `Spec R`: the forms map of the étale chart map.  It is an isomorphism. -/
 noncomputable abbrev ambientFormsChart (a : ℤ) :
     (Scheme.Modules.pullback c.g).obj
-        (relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) a) ⟶
-      relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a :=
-  relativeDifferentialFormsMap c.g (coordinateAmbientToBase c.R c.m c.n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap c.g (coordinateAmbientToBase c.R c.m c.n)
     (c.g ≫ coordinateAmbientToBase c.R c.m c.n) (𝟙 _) (by simp) a
 
 /-- On the blowup side of a chart, the restriction of `Ω^a_{X'/S}` to `b⁻¹(U)` maps to the forms
 of `b⁻¹(U)` relative to `Spec R`.  It is an isomorphism. -/
 noncomputable abbrev blowupFormsRestrict (a : ℤ) :
-    (Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).obj
-        (relativeDifferentialForms (blowUpToBase i.ker ≫ f) a) ⟶
-      relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
-  relativeDifferentialFormsMap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι (blowUpToBase i.ker ≫ f)
+    (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
     (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) c.base c.blowup_comm a
 
 /-- On the blowup side of a chart, the pullback of the forms of the coordinate blowup maps to the
 forms of `b⁻¹(U)` relative to `Spec R`.  It is an isomorphism. -/
 noncomputable abbrev blowupFormsChart (a : ℤ) :
     (Scheme.Modules.pullback c.blowupMap).obj
-        (relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) a) ⟶
-      relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
-  relativeDifferentialFormsMap c.blowupMap (coordinateBlowupToBase c.R c.m c.n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap c.blowupMap (coordinateBlowupToBase c.R c.m c.n)
     (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) (𝟙 _) (by simp) a
 
 /-- The restriction map `ambientFormsRestrict` on forms of the ambient side is an isomorphism. -/
 instance isIso_ambientFormsRestrict (a : ℤ) : IsIso (c.ambientFormsRestrict a) :=
-  isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
+  AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
 
 /-- The chart map `ambientFormsChart` on the forms of the ambient side is an isomorphism. -/
 instance isIso_ambientFormsChart (a : ℤ) : IsIso (c.ambientFormsChart a) :=
-  isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
+  AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
 
 /-- The restriction map `blowupFormsRestrict` on the forms of the blowup side is an isomorphism. -/
 instance isIso_blowupFormsRestrict (a : ℤ) : IsIso (c.blowupFormsRestrict a) :=
-  isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
+  AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
 
 /-- The chart map `blowupFormsChart` on the forms of the blowup side is an isomorphism. -/
 instance isIso_blowupFormsChart (a : ℤ) : IsIso (c.blowupFormsChart a) :=
-  isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
+  AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ a
 
 /-- **The forms isomorphism on the ambient side of a chart**:
 `Ω^a_{X/S}|_U ≅ g^*Ω^a_{𝐀^{m+n}_R/R}`. -/
 noncomputable def ambientFormsIso (a : ℤ) :
-    (Scheme.Modules.pullback c.U.ι).obj (relativeDifferentialForms f a) ≅
+    (Scheme.Modules.pullback c.U.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) ≅
       (Scheme.Modules.pullback c.g).obj
-        (relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) a) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) a) :=
   asIso (c.ambientFormsRestrict a) ≪≫ (asIso (c.ambientFormsChart a)).symm
 
 /-- **The forms isomorphism on the blowup side of a chart**:
 `Ω^a_{X'/S}|_{b⁻¹(U)} ≅ (blowupMap)^*Ω^a_{L/R}`, with `L` the coordinate blowup. -/
 noncomputable def blowupFormsIso (a : ℤ) :
-    (Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).obj
-        (relativeDifferentialForms (blowUpToBase i.ker ≫ f) a) ≅
+    (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a) ≅
       (Scheme.Modules.pullback c.blowupMap).obj
-        (relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) a) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) a) :=
   asIso (c.blowupFormsRestrict a) ≪≫ (asIso (c.blowupFormsChart a)).symm
 
 /-- The common model of the first canonical map on a chart: the forms map
 `b|_U^*Ω^a_{U/R} ⟶ Ω^a_{b⁻¹(U)/R}` of the blowup restricted over `U`, relative to `Spec R`. -/
 noncomputable abbrev chartFormsMap (a : ℤ) :
-    (Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).obj
-        (relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a) ⟶
-      relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
-  relativeDifferentialFormsMap (blowUpToBase i.ker ∣_ c.U)
+    (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.g ≫ coordinateAmbientToBase c.R c.m c.n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)
     (c.g ≫ coordinateAmbientToBase c.R c.m c.n)
     (c.blowupMap ≫ coordinateBlowupToBase c.R c.m c.n) (𝟙 _)
     (by rw [Category.comp_id, ← Category.assoc, c.blowupMap_comm]; simp) a
@@ -352,14 +352,14 @@ common model `chartFormsMap` up to the restriction isomorphisms on either side: 
 `(b⁻¹(U) ⟶ X')^* b^* ≅ (b|_U)^* (U ⟶ X)^*`, followed by `(b|_U)^*` of `ambientFormsRestrict`,
 followed by `chartFormsMap`. -/
 theorem restrict_blowupFormsMap (a : ℤ) :
-    (Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
-        (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+    (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
           (by simp) a) ≫ c.blowupFormsRestrict a =
-      (Scheme.Modules.pullbackComp (blowUpToBase i.ker ⁻¹ᵁ c.U).ι (blowUpToBase i.ker)).hom.app _ ≫
-        (Scheme.Modules.pullbackCongr (morphismRestrict_ι (blowUpToBase i.ker) c.U).symm).hom.app
+      (Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι (AlgebraicGeometry.blowUpToBase i.ker)).hom.app _ ≫
+        (Scheme.Modules.pullbackCongr (morphismRestrict_ι (AlgebraicGeometry.blowUpToBase i.ker) c.U).symm).hom.app
           _ ≫
-        (Scheme.Modules.pullbackComp (blowUpToBase i.ker ∣_ c.U) c.U.ι).inv.app _ ≫
-        (Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).map (c.ambientFormsRestrict a) ≫
+        (Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) c.U.ι).inv.app _ ≫
+        (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).map (c.ambientFormsRestrict a) ≫
         c.chartFormsMap a := by
   exact pullback_map_formsMap_comp _ _ _ _ _ _ _ _ _ _ (morphismRestrict_ι _ _).symm _ _ _ a
 
@@ -370,14 +370,14 @@ in `Ω^a_{b⁻¹(U)/R}`, it is the coherence isomorphism
 by `chartFormsMap`. -/
 theorem chart_blowupFormsMap (a : ℤ) :
     (Scheme.Modules.pullback c.blowupMap).map
-        (relativeDifferentialFormsMap (coordinateBlowupToAmbient c.R c.m c.n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupToAmbient c.R c.m c.n)
           (coordinateAmbientToBase c.R c.m c.n) (coordinateBlowupToBase c.R c.m c.n)
           (𝟙 _) (by simp) a) ≫ c.blowupFormsChart a =
       (Scheme.Modules.pullbackComp c.blowupMap (coordinateBlowupToAmbient c.R c.m c.n)).hom.app
           _ ≫
         (Scheme.Modules.pullbackCongr c.blowupMap_comm.symm).hom.app _ ≫
-        (Scheme.Modules.pullbackComp (blowUpToBase i.ker ∣_ c.U) c.g).inv.app _ ≫
-        (Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).map (c.ambientFormsChart a) ≫
+        (Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) c.g).inv.app _ ≫
+        (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).map (c.ambientFormsChart a) ≫
         c.chartFormsMap a := by
   exact pullback_map_formsMap_comp _ _ _ _ _ _ _ _ _ _ c.blowupMap_comm.symm _ _ _ a
 
@@ -430,13 +430,13 @@ instance etale_centreMap : Etale c.centreMap :=
 
 /-- The part `E_U = j⁻¹(b⁻¹(U))` of the exceptional divisor `E` over a chart, as an open of `E`;
 here `j : E ⟶ X'` is the inclusion of the exceptional divisor. -/
-abbrev exceptionalOpen : (exceptionalDivisor i.ker).Opens :=
-  (exceptionalIdeal i.ker).subschemeι ⁻¹ᵁ (blowUpToBase i.ker ⁻¹ᵁ c.U)
+abbrev exceptionalOpen : (AlgebraicGeometry.exceptionalDivisor i.ker).Opens :=
+  (AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ⁻¹ᵁ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)
 
 omit [IsClosedImmersion i] in
 /-- The ideal of `E_U ⊆ b⁻¹(U)` is the inverse image of the coordinate exceptional ideal. -/
 theorem ker_exceptionalOpen :
-    ((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U)).ker =
+    ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)).ker =
       (coordinateExceptional c.R c.m c.n).comap c.blowupMap := by
   rw [AlgebraicGeometry.ker_eq_comap_ker_of_isPullback
     (AlgebraicGeometry.isPullback_morphismRestrict _ _), Scheme.IdealSheafData.ker_subschemeι,
@@ -448,7 +448,7 @@ cartesian. -/
 noncomputable def exceptionalMap :
     c.exceptionalOpen.toScheme ⟶ coordinateExceptionalScheme c.R c.m c.n :=
   IsClosedImmersion.lift (coordinateExceptionalι c.R c.m c.n)
-    (((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫ c.blowupMap)
+    (((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫ c.blowupMap)
     (by
       rw [Scheme.Hom.ker_comp, Scheme.IdealSheafData.le_map_iff_comap_le, c.ker_exceptionalOpen,
         Scheme.IdealSheafData.ker_subschemeι])
@@ -458,7 +458,7 @@ omit [IsClosedImmersion i] in
 @[reassoc]
 theorem exceptionalMap_comm :
     c.exceptionalMap ≫ coordinateExceptionalι c.R c.m c.n =
-      ((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫ c.blowupMap :=
+      ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫ c.blowupMap :=
   IsClosedImmersion.lift_fac _ _ _
 
 omit [IsClosedImmersion i] in
@@ -471,7 +471,7 @@ b⁻¹(U) --blowupMap-----> L
 ```
 is cartesian. -/
 theorem isPullback_exceptionalMap :
-    IsPullback ((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U))
+    IsPullback ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U))
       c.exceptionalMap c.blowupMap (coordinateExceptionalι c.R c.m c.n) :=
   AlgebraicGeometry.isPullback_of_isClosedImmersion _ _ _ _ c.exceptionalMap_comm.symm
     (by rw [Scheme.IdealSheafData.ker_subschemeι, c.ker_exceptionalOpen])
@@ -482,15 +482,15 @@ instance etale_exceptionalMap : Etale c.exceptionalMap :=
 
 /-- `E_U` is the inverse image of the centre `Z ∩ U` under `p : E ⟶ Z`. -/
 theorem exceptionalOpen_le :
-    c.exceptionalOpen ≤ exceptionalDivisorToCentre i ⁻¹ᵁ (i ⁻¹ᵁ c.U) := by
+    c.exceptionalOpen ≤ AlgebraicGeometry.exceptionalDivisorToCentre i ⁻¹ᵁ (i ⁻¹ᵁ c.U) := by
   intro x hx
-  change ((exceptionalDivisorToCentre i ≫ i) x) ∈ c.U
-  rwa [exceptionalDivisorToCentre_comp]
+  change ((AlgebraicGeometry.exceptionalDivisorToCentre i ≫ i) x) ∈ c.U
+  rwa [AlgebraicGeometry.exceptionalDivisorToCentre_comp]
 
 /-- The structure morphism `p : E ⟶ Z` restricted to `E_U ⟶ Z ∩ U`. -/
 noncomputable abbrev exceptionalToCentreRestrict :
     c.exceptionalOpen.toScheme ⟶ (i ⁻¹ᵁ c.U).toScheme :=
-  (exceptionalDivisorToCentre i).resLE (i ⁻¹ᵁ c.U) c.exceptionalOpen c.exceptionalOpen_le
+  (AlgebraicGeometry.exceptionalDivisorToCentre i).resLE (i ⁻¹ᵁ c.U) c.exceptionalOpen c.exceptionalOpen_le
 
 /-- **The exceptional divisor of a chart lies over the centre of the chart compatibly with the
 coordinate model**: `exceptionalMap` followed by the projection `E_L ⟶ 𝐀^m_R` is `p|_{E_U}`
@@ -501,11 +501,11 @@ theorem exceptionalMap_comp_toCentre :
   rw [← cancel_mono (Stacks.MoreMorphisms.coordinateEmbedding c.R c.m c.n), Category.assoc,
     ← coordinateExceptionalι_comp_blowupToAmbient, reassoc_of% c.exceptionalMap_comm,
     Category.assoc, c.centreMap_comm, ← c.blowupMap_comm]
-  have h : ((exceptionalIdeal i.ker).subschemeι ∣_ (blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫
-      (blowUpToBase i.ker ∣_ c.U) = c.exceptionalToCentreRestrict ≫ (i ∣_ c.U) := by
+  have h : ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι ∣_ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U)) ≫
+      (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) = c.exceptionalToCentreRestrict ≫ (i ∣_ c.U) := by
     rw [← cancel_mono c.U.ι]
     simp only [Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc,
-      Scheme.Hom.resLE_comp_ι_assoc, exceptionalDivisorToCentre_comp]
+      Scheme.Hom.resLE_comp_ι_assoc, AlgebraicGeometry.exceptionalDivisorToCentre_comp]
   rw [reassoc_of% h]
 
 end Subschemes

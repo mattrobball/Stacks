@@ -82,15 +82,17 @@ cocycle field of `AlgebraicGeometry.Space.QuasiCoherentDescent.DescentDatum` use
   datum of a quasi-coherent module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y U R : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04CW.** The descent isomorphism `α : s^*Ω_{U/Y} ⟶ Ω_{R/Y} ⟶ t^*Ω_{U/Y}` attached to
@@ -340,7 +342,7 @@ extra input `hM` is the one needed to form a canonical descent datum at all, and
 hypothesis of `AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalDescentDatum`. -/
 theorem sheafOfDifferentialsDescentIsoOfEtale_canonicalDescentDatum_transition (pX : X ⟶ Y)
     {I : Type v} (V : I → AlgebraicSpaces B S hS) (π : ∀ j, V j ⟶ X)
-    (hM : (sheafOfDifferentials B S hS pX).IsQuasicoherentOnSite) (i : I) (p : V i ⟶ Y)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite (sheafOfDifferentials B S hS pX))) (i : I) (p : V i ⟶ Y)
     (hπp : π i ≫ pX = p) (q : QuasiCoherentDescent.pair B S hS V π i i ⟶ Y)
     (hs : IsEtale B S hS (QuasiCoherentDescent.pairFst B S hS V π i i).hom)
     (ht : IsEtale B S hS (QuasiCoherentDescent.pairSnd B S hS V π i i).hom)
@@ -360,3 +362,4 @@ theorem sheafOfDifferentialsDescentIsoOfEtale_canonicalDescentDatum_transition (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

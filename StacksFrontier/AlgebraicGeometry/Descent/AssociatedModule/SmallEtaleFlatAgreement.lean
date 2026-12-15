@@ -75,16 +75,18 @@ independent universes, so nothing is narrowed.
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two hypotheses of the reflection lemma, at `ε` -/
 
@@ -132,7 +134,7 @@ hypothesis.  The small Zariski counterpart is
 @[stacks 05VG "flat (03ER (3)), small site at τ = étale, at the comparison functor of 03DX \
 itself"]
 public theorem isFlat_associatedModule_iff (𝓕 : S.Modules) :
-    Stacks.SheafOfModules.IsFlat (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat (O := (smallEtaleRingedSite B S hS).O)
         ((associatedModule B S hS).obj 𝓕) := by
   rw [Stacks.Sheaves.RingedToposModules.isFlat_iff_pullbackModules_of_reflectsMonomorphisms
@@ -144,3 +146,4 @@ public theorem isFlat_associatedModule_iff (𝓕 : S.Modules) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

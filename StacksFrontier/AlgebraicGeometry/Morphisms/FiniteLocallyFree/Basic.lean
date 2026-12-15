@@ -69,7 +69,7 @@ def specMapPushforwardIso (R S : CommRingCat.{u}) (φ : R ⟶ S) :
     pushforwardStructureSheaf (Spec.map φ) ≅
       tilde ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S)) :=
   (Scheme.Modules.pushforward (Spec.map φ)).mapIso (tildeSelf (R := S)).symm ≪≫
-    (pushforwardTildeIso R S φ).app (ModuleCat.of S S)
+    (AlgebraicGeometry.pushforwardTildeIso R S φ).app (ModuleCat.of S S)
 
 /-- On spectra, finite local freeness of the morphism is finite local freeness of the module of
 global sections of the source over that of the target. -/

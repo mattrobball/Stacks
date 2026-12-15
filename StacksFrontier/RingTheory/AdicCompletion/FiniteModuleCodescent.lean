@@ -63,11 +63,12 @@ generic component, so the comparison of two codescents needs no such bridge.
 * [Stacks Project, Tag 05EU](https://stacks.math.columbia.edu/tag/05EU)
 -/
 
+namespace Stacks
 universe u v w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 open scoped ChangeOfRings
 open Stacks.AdicCompletion.FiniteModule
 
@@ -679,3 +680,4 @@ public theorem AdicCompletion.codescent_unique
     exact congrArg (fun k : X₁ ⟶ X₂ => k x) hcmap
 
 end
+end Stacks

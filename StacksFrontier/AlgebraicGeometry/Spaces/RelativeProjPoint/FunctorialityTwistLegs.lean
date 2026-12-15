@@ -46,24 +46,24 @@ variable {X Y Z W : Scheme.{u}}
 
 /-- Folding a contraction followed by an identification along an equality. -/
 private theorem fold_hom (f : X ⟶ Y) (g : Y ⟶ Z) {c : X ⟶ Z} (h : f ≫ g = c) (M : Z.Modules)
-    {N : X.Modules} (z : (pullback c).obj M ⟶ N) :
-    (pullbackComp f g).hom.app M ≫ (pullbackCongr h).hom.app M ≫ z =
+    {N : X.Modules} (z : (AlgebraicGeometry.Scheme.Modules.pullback c).obj M ⟶ N) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M ≫ (pullbackCongr h).hom.app M ≫ z =
       (pullbackCompEq f g c h).hom.app M ≫ z :=
   (Category.assoc _ _ _).symm
 
 /-- Folding a contraction followed by an identification along an equality, inside a pullback. -/
 private theorem fold_map_hom (t : W ⟶ X) (f : X ⟶ Y) (g : Y ⟶ Z) {c : X ⟶ Z} (h : f ≫ g = c)
-    (M : Z.Modules) {N : W.Modules} (z : (pullback t).obj ((pullback c).obj M) ⟶ N) :
-    (pullback t).map ((pullbackComp f g).hom.app M) ≫
-        (pullback t).map ((pullbackCongr h).hom.app M) ≫ z =
-      (pullback t).map ((pullbackCompEq f g c h).hom.app M) ≫ z := by
+    (M : Z.Modules) {N : W.Modules} (z : (AlgebraicGeometry.Scheme.Modules.pullback t).obj ((AlgebraicGeometry.Scheme.Modules.pullback c).obj M) ⟶ N) :
+    (AlgebraicGeometry.Scheme.Modules.pullback t).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback t).map ((pullbackCongr h).hom.app M) ≫ z =
+      (AlgebraicGeometry.Scheme.Modules.pullback t).map ((pullbackCompEq f g c h).hom.app M) ≫ z := by
   rw [← Functor.map_comp_assoc]
   rfl
 
 /-- Folding the inverse of an identification followed by the inverse of a contraction. -/
 private theorem fold_inv (f : X ⟶ Y) (g : Y ⟶ Z) {c : X ⟶ Z} (h : f ≫ g = c) (M : Z.Modules)
-    {N : X.Modules} (z : (pullback f).obj ((pullback g).obj M) ⟶ N) :
-    (pullbackCongr h).inv.app M ≫ (pullbackComp f g).inv.app M ≫ z =
+    {N : X.Modules} (z : (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) ⟶ N) :
+    (pullbackCongr h).inv.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M ≫ z =
       (pullbackCompEq f g c h).inv.app M ≫ z :=
   (Category.assoc _ _ _).symm
 
@@ -71,10 +71,10 @@ private theorem fold_inv (f : X ⟶ Y) (g : Y ⟶ Z) {c : X ⟶ Z} (h : f ≫ g 
 pullback. -/
 private theorem fold_map_inv (t : W ⟶ X) (f : X ⟶ Y) (g : Y ⟶ Z) {c : X ⟶ Z} (h : f ≫ g = c)
     (M : Z.Modules) {N : W.Modules}
-    (z : (pullback t).obj ((pullback f).obj ((pullback g).obj M)) ⟶ N) :
-    (pullback t).map ((pullbackCongr h).inv.app M) ≫
-        (pullback t).map ((pullbackComp f g).inv.app M) ≫ z =
-      (pullback t).map ((pullbackCompEq f g c h).inv.app M) ≫ z := by
+    (z : (AlgebraicGeometry.Scheme.Modules.pullback t).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) ⟶ N) :
+    (AlgebraicGeometry.Scheme.Modules.pullback t).map ((pullbackCongr h).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback t).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M) ≫ z =
+      (AlgebraicGeometry.Scheme.Modules.pullback t).map ((pullbackCompEq f g c h).inv.app M) ≫ z := by
   rw [← Functor.map_comp_assoc]
   rfl
 
@@ -88,8 +88,8 @@ private theorem map_inv_hom_app_assoc {𝒞 𝒟 : Type*} [Category 𝒞] [Categ
 private theorem pullbackCompEq_comp_pullbackCompEq (f : X ⟶ Y) (g : Y ⟶ Z) (l : Z ⟶ W)
     {c c' : X ⟶ Z} (h : f ≫ g = c) (h' : f ≫ g = c') {w : X ⟶ W} (e₁ : c ≫ l = w)
     (e₂ : c' ≫ l = w) (M : W.Modules) :
-    (pullbackCompEq f g c h).hom.app ((pullback l).obj M) ≫ (pullbackCompEq c l w e₁).hom.app M =
-      (pullbackCompEq f g c' h').hom.app ((pullback l).obj M) ≫
+    (pullbackCompEq f g c h).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback l).obj M) ≫ (pullbackCompEq c l w e₁).hom.app M =
+      (pullbackCompEq f g c' h').hom.app ((AlgebraicGeometry.Scheme.Modules.pullback l).obj M) ≫
         (pullbackCompEq c' l w e₂).hom.app M := by
   subst h h'
   rfl
@@ -103,42 +103,42 @@ private theorem legL (j : C' ⟶ C) (a : C ⟶ P) (p : P ⟶ Y) (a' : C' ⟶ P')
     (p' : P' ⟶ Y') (cA : Y' ⟶ Y) (e : C ⟶ U) (r : U ⟶ Y) (e' : C' ⟶ U') (r' : U' ⟶ Y')
     (k : U' ⟶ U) (ha : a ≫ p = e ≫ r) (ha' : a' ≫ p' = e' ≫ r') (hr : r' ≫ cA = k ≫ r)
     (hjA : j ≫ a = a' ≫ yP) (hyP : yP ≫ p = p' ≫ cA) (hk : e' ≫ k = j ≫ e) (M : Y.Modules)
-    {M' : Y'.Modules} (χ : (pullback cA).obj M ≅ M') :
-    (pullbackComp j a).hom.app ((pullback p).obj M) ≫
-        (pullbackCongr hjA).hom.app ((pullback p).obj M) ≫
-        (pullbackComp a' yP).inv.app ((pullback p).obj M) ≫
-        (pullback a').map ((pullbackComp yP p).hom.app M) ≫
-        (pullback a').map ((pullbackCongr hyP).hom.app M) ≫
-        (pullback a').map ((pullbackComp p' cA).inv.app M) ≫
-        (pullback a').map ((pullback p').map χ.hom) ≫
-        (pullbackComp a' p').hom.app M' ≫ (pullbackCongr ha').hom.app M' ≫
-        (pullbackComp e' r').inv.app M' ≫
-        (pullback e').map ((pullback r').map χ.inv) ≫
-        (pullback e').map ((pullbackComp r' cA).hom.app M) ≫
-        (pullback e').map ((pullbackCongr hr).hom.app M) ≫
-        (pullback e').map ((pullbackComp k r).inv.app M) =
-      (pullback j).map ((pullbackComp a p).hom.app M) ≫
-        (pullback j).map ((pullbackCongr ha).hom.app M) ≫
-        (pullback j).map ((pullbackComp e r).inv.app M) ≫
-        (pullbackComp j e).hom.app ((pullback r).obj M) ≫
-        (pullbackCongr hk.symm).hom.app ((pullback r).obj M) ≫
-        (pullbackComp e' k).inv.app ((pullback r).obj M) := by
+    {M' : Y'.Modules} (χ : (AlgebraicGeometry.Scheme.Modules.pullback cA).obj M ≅ M') :
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp j a).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) ≫
+        (pullbackCongr hjA).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp a' yP).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp yP p).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((pullbackCongr hyP).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp p' cA).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((AlgebraicGeometry.Scheme.Modules.pullback p').map χ.hom) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp a' p').hom.app M' ≫ (pullbackCongr ha').hom.app M' ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e' r').inv.app M' ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback r').map χ.inv) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp r' cA).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((pullbackCongr hr).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp k r).inv.app M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp a p).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((pullbackCongr ha).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp e r).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp j e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M) ≫
+        (pullbackCongr hk.symm).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e' k).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M) := by
   -- move `χ` across the contraction along `a' ≫ p' = e' ≫ r'`, where it cancels
-  have hη := ((pullbackComp a' p') ≪≫ pullbackCongr ha' ≪≫ (pullbackComp e' r').symm).hom.naturality
+  have hη := ((AlgebraicGeometry.Scheme.Modules.pullbackComp a' p') ≪≫ pullbackCongr ha' ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp e' r').symm).hom.naturality
     χ.hom
   simp only [Functor.comp_map, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Category.assoc] at hη
-  rw [reassoc_of% hη, ← Functor.map_comp_assoc ((pullback e')) ((pullback r').map χ.hom),
-    ← Functor.map_comp (pullback r'), Iso.hom_inv_id, CategoryTheory.Functor.map_id,
+  rw [reassoc_of% hη, ← Functor.map_comp_assoc ((AlgebraicGeometry.Scheme.Modules.pullback e')) ((AlgebraicGeometry.Scheme.Modules.pullback r').map χ.hom),
+    ← Functor.map_comp (AlgebraicGeometry.Scheme.Modules.pullback r'), Iso.hom_inv_id, CategoryTheory.Functor.map_id,
     CategoryTheory.Functor.map_id,
     Category.id_comp]
   -- the pure coherence, checked after the identification along `e' ≫ k ≫ r = j ≫ a ≫ p`
   have hW : e' ≫ k ≫ r = j ≫ a ≫ p := by rw [← Category.assoc, hk, Category.assoc, ← ha]
-  have : Mono ((pullback e').map ((pullbackComp k r).hom.app M) ≫
+  have : Mono ((AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp k r).hom.app M) ≫
       (pullbackCompEq e' (k ≫ r) (j ≫ a ≫ p) hW).hom.app M) :=
-    inferInstanceAs (Mono ((pullback e').mapIso ((pullbackComp k r).app M) ≪≫
+    inferInstanceAs (Mono ((AlgebraicGeometry.Scheme.Modules.pullback e').mapIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp k r).app M) ≪≫
       (pullbackCompEq e' (k ≫ r) (j ≫ a ≫ p) hW).app M).hom)
-  refine (cancel_mono ((pullback e').map ((pullbackComp k r).hom.app M) ≫
+  refine (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp k r).hom.app M) ≫
     (pullbackCompEq e' (k ≫ r) (j ≫ a ≫ p) hW).hom.app M)).1 ?_
   simp only [Category.assoc, fold_hom, fold_map_hom]
   have h2 : (e' ≫ r') ≫ cA = j ≫ a ≫ p := by rw [Category.assoc, hr]; exact hW
@@ -168,29 +168,29 @@ private theorem legR (j : C' ⟶ C) (e : C ⟶ U) (ι : U ⟶ Y) (e' : C' ⟶ U'
     (k : U' ⟶ U) (cB : Y' ⟶ Y) (b : C ⟶ P) (q : P ⟶ Y) (b' : C' ⟶ P') (q' : P' ⟶ Y')
     (yQ : P' ⟶ P) (hb : b ≫ q = e ≫ ι) (hb' : b' ≫ q' = e' ≫ ι') (hι : k ≫ ι = ι' ≫ cB)
     (hjB : j ≫ b = b' ≫ yQ) (hyQ : yQ ≫ q = q' ≫ cB) (hk : e' ≫ k = j ≫ e) (N : Y.Modules)
-    {N' : Y'.Modules} (χ : (pullback cB).obj N ≅ N') :
-    (pullbackComp j e).hom.app ((pullback ι).obj N) ≫
-        (pullbackCongr hk.symm).hom.app ((pullback ι).obj N) ≫
-        (pullbackComp e' k).inv.app ((pullback ι).obj N) ≫
-        (pullback e').map ((pullbackComp k ι).hom.app N) ≫
-        (pullback e').map ((pullbackCongr hι).hom.app N) ≫
-        (pullback e').map ((pullbackComp ι' cB).inv.app N) ≫
-        (pullback e').map ((pullback ι').map χ.hom) ≫
-        (pullbackComp e' ι').hom.app N' ≫ (pullbackCongr hb').inv.app N' ≫
-        (pullbackComp b' q').inv.app N' =
-      (pullback j).map ((pullbackComp e ι).hom.app N) ≫
-        (pullback j).map ((pullbackCongr hb).inv.app N) ≫
-        (pullback j).map ((pullbackComp b q).inv.app N) ≫
-        (pullbackComp j b).hom.app ((pullback q).obj N) ≫
-        (pullbackCongr hjB).hom.app ((pullback q).obj N) ≫
-        (pullbackComp b' yQ).inv.app ((pullback q).obj N) ≫
-        (pullback b').map ((pullbackComp yQ q).hom.app N) ≫
-        (pullback b').map ((pullbackCongr hyQ).hom.app N) ≫
-        (pullback b').map ((pullbackComp q' cB).inv.app N) ≫
-        (pullback b').map ((pullback q').map χ.hom) := by
+    {N' : Y'.Modules} (χ : (AlgebraicGeometry.Scheme.Modules.pullback cB).obj N ≅ N') :
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp j e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj N) ≫
+        (pullbackCongr hk.symm).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e' k).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp k ι).hom.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((pullbackCongr hι).hom.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp ι' cB).inv.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback ι').map χ.hom) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e' ι').hom.app N' ≫ (pullbackCongr hb').inv.app N' ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp b' q').inv.app N' =
+      (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp e ι).hom.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((pullbackCongr hb).inv.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp b q).inv.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp j b).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj N) ≫
+        (pullbackCongr hjB).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp b' yQ).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp yQ q).hom.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((pullbackCongr hyQ).hom.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp q' cB).inv.app N) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullback q').map χ.hom) := by
   -- move `χ` across the contraction along `e' ≫ ι' = b' ≫ q'` to the end
-  have hη := ((pullbackComp e' ι') ≪≫ (pullbackCongr hb').symm ≪≫
-    (pullbackComp b' q').symm).hom.naturality χ.hom
+  have hη := ((AlgebraicGeometry.Scheme.Modules.pullbackComp e' ι') ≪≫ (pullbackCongr hb').symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp b' q').symm).hom.naturality χ.hom
   simp only [Functor.comp_map, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Category.assoc] at hη
   rw [hη]
@@ -200,11 +200,11 @@ private theorem legR (j : C' ⟶ C) (e : C ⟶ U) (ι : U ⟶ Y) (e' : C' ⟶ U'
   -- the pure coherence, checked after the identification along `b' ≫ q' ≫ c_B = j ≫ e ≫ ι`
   have hW : b' ≫ q' ≫ cB = j ≫ e ≫ ι := by
     rw [← hyQ, ← Category.assoc, ← hjB, Category.assoc, hb]
-  have : Mono ((pullback b').map ((pullbackComp q' cB).hom.app N) ≫
+  have : Mono ((AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp q' cB).hom.app N) ≫
       (pullbackCompEq b' (q' ≫ cB) (j ≫ e ≫ ι) hW).hom.app N) :=
-    inferInstanceAs (Mono ((pullback b').mapIso ((pullbackComp q' cB).app N) ≪≫
+    inferInstanceAs (Mono ((AlgebraicGeometry.Scheme.Modules.pullback b').mapIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp q' cB).app N) ≪≫
       (pullbackCompEq b' (q' ≫ cB) (j ≫ e ≫ ι) hW).app N).hom)
-  refine (cancel_mono ((pullback b').map ((pullbackComp q' cB).hom.app N) ≫
+  refine (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp q' cB).hom.app N) ≫
     (pullbackCompEq b' (q' ≫ cB) (j ≫ e ≫ ι) hW).hom.app N)).1 ?_
   simp only [Category.assoc, fold_hom, fold_map_hom, fold_inv, fold_map_inv]
   have hu1 : (b' ≫ q') ≫ cB = j ≫ e ≫ ι := by rw [Category.assoc]; exact hW
@@ -260,17 +260,17 @@ theorem transportTwistHom_app (θ : SheafOfModules.GradedAlgebra.Hom
       (Stacks.RingedSpace.pullbackGradedAlgebra ψ.relativeMapDomain.ι.toLRSHom.toShHom
         (twistAlgebra B))) (n : ℤ) :
     (transportTwistHom ψ ψ' χA χB k hr hι θ).app n =
-      ((pullback (relativeMapHom ψ')).map (χA.inv.app n) ≫
-        (pullbackComp (relativeMapHom ψ') cA).hom.app ((twistAlgebra A).piece n) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ')).map (χA.inv.app n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHom ψ') cA).hom.app ((twistAlgebra A).piece n) ≫
         (pullbackCongr hr).hom.app ((twistAlgebra A).piece n) ≫
-        (pullbackComp k (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n) ≫
-        (pullback k).map (θ.app n) ≫
-        (pullbackComp k ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp k (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback k).map (θ.app n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp k ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n) ≫
         (pullbackCongr hι).hom.app ((twistAlgebra B).piece n) ≫
-        (pullbackComp ψ'.relativeMapDomain.ι cB).inv.app ((twistAlgebra B).piece n) ≫
-        (pullback ψ'.relativeMapDomain.ι).map (χB.hom.app n) :
-        (pullback (relativeMapHom ψ')).obj ((twistAlgebra A').piece n) ⟶
-          (pullback ψ'.relativeMapDomain.ι).obj ((twistAlgebra B').piece n)) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ψ'.relativeMapDomain.ι cB).inv.app ((twistAlgebra B).piece n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ψ'.relativeMapDomain.ι).map (χB.hom.app n) :
+        (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ')).obj ((twistAlgebra A').piece n) ⟶
+          (AlgebraicGeometry.Scheme.Modules.pullback ψ'.relativeMapDomain.ι).obj ((twistAlgebra B').piece n)) :=
   rfl
 
 variable {C P Q C' P' Q' : Scheme.{u}} (a : C ⟶ P) (b : C ⟶ Q)
@@ -291,16 +291,16 @@ theorem chartTwistHom_eq (θ : SheafOfModules.GradedAlgebra.Hom
       (Stacks.RingedSpace.pullbackGradedAlgebra ψ.relativeMapDomain.ι.toLRSHom.toShHom
         (twistAlgebra B))) (n : ℤ) :
     chartTwistHom ψ a b p q e ha hb θ n =
-      ((pullbackComp a p).hom.app ((twistAlgebra A).piece n) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp a p).hom.app ((twistAlgebra A).piece n) ≫
         (pullbackCongr ha).hom.app ((twistAlgebra A).piece n) ≫
-        (pullbackComp e (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n) ≫
-        (pullback e).map (X := (pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
-          (Y := (pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n) ≫
-        (pullbackComp e ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e).map (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp e ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n) ≫
         (pullbackCongr hb).inv.app ((twistAlgebra B).piece n) ≫
-        (pullbackComp b q).inv.app ((twistAlgebra B).piece n) :
-        (pullback a).obj ((pullback p).obj ((twistAlgebra A).piece n)) ⟶
-          (pullback b).obj ((pullback q).obj ((twistAlgebra B).piece n))) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp b q).inv.app ((twistAlgebra B).piece n) :
+        (AlgebraicGeometry.Scheme.Modules.pullback a).obj ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((twistAlgebra A).piece n)) ⟶
+          (AlgebraicGeometry.Scheme.Modules.pullback b).obj ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((twistAlgebra B).piece n))) :=
   rfl
 
 
@@ -315,17 +315,17 @@ theorem chartTwistHom_transport (hk : e' ≫ k = j ≫ e) (θ : SheafOfModules.G
         (twistAlgebra A))
       (Stacks.RingedSpace.pullbackGradedAlgebra ψ.relativeMapDomain.ι.toLRSHom.toShHom
         (twistAlgebra B))) (n : ℤ) :
-    ((pullbackComp j a).hom.app ((pullback p).obj ((twistAlgebra A).piece n)) ≫
-        (pullbackCongr hjA).hom.app ((pullback p).obj ((twistAlgebra A).piece n)) ≫
-        (pullbackComp a' yP).inv.app ((pullback p).obj ((twistAlgebra A).piece n)) ≫
-        (pullback a').map (AlgebraicGeometry.Space.pullbackIsoOfSquare p p' yP cA hyP
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp j a).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((twistAlgebra A).piece n)) ≫
+        (pullbackCongr hjA).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp a' yP).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map (AlgebraicGeometry.Space.pullbackIsoOfSquare p p' yP cA hyP
           (AlgebraicGeometry.Space.gradedPieceIso cA χA n)).hom) ≫
         chartTwistHom ψ' a' b' p' q' e' ha' hb' (transportTwistHom ψ ψ' χA χB k hr hι θ) n =
-      (pullback j).map (chartTwistHom ψ a b p q e ha hb θ n) ≫
-        ((pullbackComp j b).hom.app ((pullback q).obj ((twistAlgebra B).piece n)) ≫
-          (pullbackCongr hjB).hom.app ((pullback q).obj ((twistAlgebra B).piece n)) ≫
-          (pullbackComp b' yQ).inv.app ((pullback q).obj ((twistAlgebra B).piece n)) ≫
-          (pullback b').map (AlgebraicGeometry.Space.pullbackIsoOfSquare q q' yQ cB hyQ
+      (AlgebraicGeometry.Scheme.Modules.pullback j).map (chartTwistHom ψ a b p q e ha hb θ n) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp j b).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((twistAlgebra B).piece n)) ≫
+          (pullbackCongr hjB).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((twistAlgebra B).piece n)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp b' yQ).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((twistAlgebra B).piece n)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback b').map (AlgebraicGeometry.Space.pullbackIsoOfSquare q q' yQ cB hyQ
             (AlgebraicGeometry.Space.gradedPieceIso cB χB n)).hom) := by
   have hL := legL j a p a' yP p' cA e (relativeMapHom ψ) e' (relativeMapHom ψ') k ha ha' hr hjA
     hyP hk ((twistAlgebra A).piece n) (AlgebraicGeometry.Space.gradedPieceIso cA χA n)
@@ -335,71 +335,71 @@ theorem chartTwistHom_transport (hk : e' ≫ k = j ≫ e) (θ : SheafOfModules.G
   have hχB : (AlgebraicGeometry.Space.gradedPieceIso cB χB n).hom = χB.hom.app n := rfl
   rw [hχA] at hL
   rw [hχB] at hR
-  have hN : (pullback j).map ((pullback e).map
-          (X := (pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
-          (Y := (pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
-      (pullbackComp j e).hom.app ((pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) ≫
+  have hN : (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullback e).map
+          (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp j e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) ≫
       (pullbackCongr hk.symm).hom.app
-        ((pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) ≫
-      (pullbackComp e' k).inv.app
-        ((pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) =
-      (pullbackComp j e).hom.app ((pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp e' k).inv.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp j e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
       (pullbackCongr hk.symm).hom.app
-        ((pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
-      (pullbackComp e' k).inv.app ((pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
-      (pullback e').map ((pullback k).map
-          (X := (pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
-          (Y := (pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) :=
-    (pullbackComp j e ≪≫ pullbackCongr hk.symm ≪≫ (pullbackComp e' k).symm).hom.naturality
+        ((AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp e' k).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback k).map
+          (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp j e ≪≫ pullbackCongr hk.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp e' k).symm).hom.naturality
       (θ.app n)
-  have eA : (pullback a').map (AlgebraicGeometry.Space.pullbackIsoOfSquare p p' yP cA hyP
+  have eA : (AlgebraicGeometry.Scheme.Modules.pullback a').map (AlgebraicGeometry.Space.pullbackIsoOfSquare p p' yP cA hyP
         (AlgebraicGeometry.Space.gradedPieceIso cA χA n)).hom =
-      (pullback a').map ((pullbackComp yP p).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback a').map ((pullbackCongr hyP).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback a').map ((pullbackComp p' cA).inv.app ((twistAlgebra A).piece n)) ≫
-        (pullback a').map
-          ((pullback p').map (AlgebraicGeometry.Space.gradedPieceIso cA χA n).hom) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback a').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp yP p).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((pullbackCongr hyP).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp p' cA).inv.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a').map
+          ((AlgebraicGeometry.Scheme.Modules.pullback p').map (AlgebraicGeometry.Space.gradedPieceIso cA χA n).hom) :=
     by simp only [AlgebraicGeometry.Space.pullbackIsoOfSquare, Iso.trans_hom, Functor.map_comp]; rfl
-  have eB : (pullback b').map (AlgebraicGeometry.Space.pullbackIsoOfSquare q q' yQ cB hyQ
+  have eB : (AlgebraicGeometry.Scheme.Modules.pullback b').map (AlgebraicGeometry.Space.pullbackIsoOfSquare q q' yQ cB hyQ
         (AlgebraicGeometry.Space.gradedPieceIso cB χB n)).hom =
-      (pullback b').map ((pullbackComp yQ q).hom.app ((twistAlgebra B).piece n)) ≫
-        (pullback b').map ((pullbackCongr hyQ).hom.app ((twistAlgebra B).piece n)) ≫
-        (pullback b').map ((pullbackComp q' cB).inv.app ((twistAlgebra B).piece n)) ≫
-        (pullback b').map ((pullback q').map (X := (pullback cB).obj ((twistAlgebra B).piece n))
+      (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp yQ q).hom.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((pullbackCongr hyQ).hom.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp q' cB).inv.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullback q').map (X := (AlgebraicGeometry.Scheme.Modules.pullback cB).obj ((twistAlgebra B).piece n))
           (Y := (twistAlgebra B').piece n) (χB.hom.app n)) :=
     by simp only [AlgebraicGeometry.Space.pullbackIsoOfSquare, Iso.trans_hom, Functor.map_comp]; rfl
-  have eT : (pullback e').map (X := (pullback (relativeMapHom ψ')).obj ((twistAlgebra A').piece n))
-        (Y := (pullback ψ'.relativeMapDomain.ι).obj ((twistAlgebra B').piece n))
+  have eT : (AlgebraicGeometry.Scheme.Modules.pullback e').map (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ')).obj ((twistAlgebra A').piece n))
+        (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ'.relativeMapDomain.ι).obj ((twistAlgebra B').piece n))
         ((transportTwistHom ψ ψ' χA χB k hr hι θ).app n) =
-      (pullback e').map ((pullback (relativeMapHom ψ')).map (X := (twistAlgebra A').piece n)
-          (Y := (pullback cA).obj ((twistAlgebra A).piece n)) (χA.inv.app n)) ≫
-        (pullback e').map
-          ((pullbackComp (relativeMapHom ψ') cA).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback e').map ((pullbackCongr hr).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback e').map ((pullbackComp k (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n)) ≫
-        (pullback e').map ((pullback k).map
-          (X := (pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
-          (Y := (pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
-        (pullback e').map
-          ((pullbackComp k ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n)) ≫
-        (pullback e').map ((pullbackCongr hι).hom.app ((twistAlgebra B).piece n)) ≫
-        (pullback e').map
-          ((pullbackComp ψ'.relativeMapDomain.ι cB).inv.app ((twistAlgebra B).piece n)) ≫
-        (pullback e').map ((pullback ψ'.relativeMapDomain.ι).map
-          (X := (pullback cB).obj ((twistAlgebra B).piece n)) (Y := (twistAlgebra B').piece n)
+      (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ')).map (X := (twistAlgebra A').piece n)
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback cA).obj ((twistAlgebra A).piece n)) (χA.inv.app n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHom ψ') cA).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((pullbackCongr hr).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp k (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback k).map
+          (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp k ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((pullbackCongr hι).hom.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp ψ'.relativeMapDomain.ι cB).inv.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback e').map ((AlgebraicGeometry.Scheme.Modules.pullback ψ'.relativeMapDomain.ι).map
+          (X := (AlgebraicGeometry.Scheme.Modules.pullback cB).obj ((twistAlgebra B).piece n)) (Y := (twistAlgebra B').piece n)
           (χB.hom.app n)) :=
-    map_comp₉ (pullback e') _ _ _ _ _ _ _ _ _
-  have eJ : (pullback j).map (chartTwistHom ψ a b p q e ha hb θ n) =
-      (pullback j).map ((pullbackComp a p).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback j).map ((pullbackCongr ha).hom.app ((twistAlgebra A).piece n)) ≫
-        (pullback j).map ((pullbackComp e (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n)) ≫
-        (pullback j).map ((pullback e).map
-          (X := (pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
-          (Y := (pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
-        (pullback j).map
-          ((pullbackComp e ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n)) ≫
-        (pullback j).map ((pullbackCongr hb).inv.app ((twistAlgebra B).piece n)) ≫
-        (pullback j).map ((pullbackComp b q).inv.app ((twistAlgebra B).piece n)) :=
+    map_comp₉ (AlgebraicGeometry.Scheme.Modules.pullback e') _ _ _ _ _ _ _ _ _
+  have eJ : (AlgebraicGeometry.Scheme.Modules.pullback j).map (chartTwistHom ψ a b p q e ha hb θ n) =
+      (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp a p).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((pullbackCongr ha).hom.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp e (relativeMapHom ψ)).inv.app ((twistAlgebra A).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullback e).map
+          (X := (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHom ψ)).obj ((twistAlgebra A).piece n))
+          (Y := (AlgebraicGeometry.Scheme.Modules.pullback ψ.relativeMapDomain.ι).obj ((twistAlgebra B).piece n)) (θ.app n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp e ψ.relativeMapDomain.ι).hom.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((pullbackCongr hb).inv.app ((twistAlgebra B).piece n)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp b q).inv.app ((twistAlgebra B).piece n)) :=
     by rw [chartTwistHom_eq ψ]; simp only [Functor.map_comp]
   rw [eA, eB, eJ, chartTwistHom_eq ψ', eT]
   simp only [Category.assoc]

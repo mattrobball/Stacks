@@ -34,9 +34,11 @@ One lemma per branch, named after the shape and the attachment vertex; each conc
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Matching one of the unbounded families -/
 
@@ -592,3 +594,4 @@ public lemma isGenusOneConfiguration_of_affine_B {t : ℕ} (ht : 5 ≤ t) (T : N
     (GenusOne.ForkAdj _) hadj (Or.inl ⟨rfl, Or.inr rfl⟩)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

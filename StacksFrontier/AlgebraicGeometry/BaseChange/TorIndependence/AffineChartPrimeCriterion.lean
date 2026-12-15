@@ -48,18 +48,20 @@ primes of the chart's coordinate ring.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Ring
 
@@ -159,11 +161,11 @@ theorem bijective_cohomologyComparisonLinearMap_iff (K : DerivedCategory (Module
     (fm := ⇑(cohomologyComparisonLinearMapGeneral (R := R) (R' := R') K K' φ n).hom)
     (gm := ⇑((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
       (ringComparison (R := R) (R' := R') K K' φ)).hom)
-    (em := ⇑(((ModuleCat.restrictScalars (algebraMap R' A')
-      ).mapDerivedCategoryHomologyIso n).hom.app K').hom)
+    (em := ⇑(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')
+      ) n)).hom.app K').hom)
     ((ConcreteCategory.isIso_iff_bijective
-      (f := ((ModuleCat.restrictScalars (algebraMap R' A')
-        ).mapDerivedCategoryHomologyIso n).hom.app K')).mp inferInstance)
+      (f := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')
+        ) n)).hom.app K')).mp inferInstance)
     (cohomologyComparisonLinearMapGeneral_apply (R := R) (R' := R') K K' φ n))
     (ConcreteCategory.isIso_iff_bijective
       (f := (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
@@ -216,10 +218,11 @@ end Ring
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- The algebra structures on the coordinate rings of a chart, given by its four ring maps. -/
 private instance (ch : BaseChangeChart f g f' g') : Algebra ch.R ch.A := ch.a.hom.toAlgebra
@@ -317,3 +320,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

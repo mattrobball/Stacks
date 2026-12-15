@@ -111,7 +111,7 @@ universe d u
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -140,7 +140,7 @@ def derivedTensorRestrictIsoOfKFlat
         (DerivedCategory.Q.obj ((restrictionComplex X U).obj B)) :=
   (restriction X U).mapDerivedCategory.mapIso (T.comparison A B hA hB) ≪≫
     (restriction X U).mapDerivedCategoryFactors.app (((tensorComplex X.O).obj A).obj B) ≪≫
-    DerivedCategory.Q.mapIso (RingedSite.tensorComplexOverIso X U A B) ≪≫
+    DerivedCategory.Q.mapIso (AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B) ≪≫
     (TU.comparison ((restrictionComplex X U).obj A) ((restrictionComplex X U).obj B)
       (kFlat_restrictionComplex X U A hA) (kFlat_restrictionComplex X U B hB)).symm
 

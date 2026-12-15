@@ -164,7 +164,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 two projections are all given by `p`, resp. `q`, itself, as in
 `CategoryTheory.Idempotents.Karoubi.decompId`. -/
 @[simps]
-def orthogonalBinaryBicone {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
+def _root_.Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBicone {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
     (hpq : p ≫ q = 0) (hqp : q ≫ p = 0) :
     BinaryBicone (⟨X, p, hp⟩ : Karoubi C) ⟨X, q, hq⟩ where
   pt := (toKaroubi C).obj X
@@ -181,9 +181,9 @@ def orthogonalBinaryBicone {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q �
 `CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBicone` is a bilimit: its total endomorphism
 `p ∘ p + q ∘ q = p + q` is the identity, which in a preadditive category is exactly what makes a
 binary bicone a limit cone and a colimit cocone. -/
-def orthogonalBinaryBiconeIsBilimit {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
+def _root_.Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBiconeIsBilimit {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
     (hpq : p ≫ q = 0) (hqp : q ≫ p = 0) (hsum : p + q = 𝟙 X) :
-    (orthogonalBinaryBicone hp hq hpq hqp).IsBilimit :=
+    (Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBicone hp hq hpq hqp).IsBilimit :=
   isBinaryBilimitOfTotal _ (by
     ext
     change p ≫ p + q ≫ q = 𝟙 X
@@ -192,11 +192,11 @@ def orthogonalBinaryBiconeIsBilimit {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (
 /-- A pair of orthogonal idempotents summing to the identity of `X` exhibits the image of `X` in
 the Karoubi envelope as the direct sum of the two formal direct factors they cut out:
 `(toKaroubi C).obj X` is a binary biproduct of `⟨X, p⟩` and `⟨X, q⟩`. -/
-def orthogonalBinaryBiproductData {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
+def _root_.Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBiproductData {X : C} {p q : X ⟶ X} (hp : p ≫ p = p) (hq : q ≫ q = q)
     (hpq : p ≫ q = 0) (hqp : q ≫ p = 0) (hsum : p + q = 𝟙 X) :
     BinaryBiproductData (⟨X, p, hp⟩ : Karoubi C) ⟨X, q, hq⟩ where
-  bicone := orthogonalBinaryBicone hp hq hpq hqp
-  isBilimit := orthogonalBinaryBiconeIsBilimit hp hq hpq hqp hsum
+  bicone := Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBicone hp hq hpq hqp
+  isBilimit := Stacks.CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBiconeIsBilimit hp hq hpq hqp hsum
 
 end OrthogonalIdempotents
 
@@ -285,7 +285,7 @@ def projectiveLineBiproductData (hsum : c₀ + c₂ = 𝟙 (Obj.mk Q : S.Obj)) (
     (e₂ : S.lefschetzMotive c₂ (S.lefschetzProjector_idem c₀ c₂ hsum h₀) ≅
       (toKaroubi S.Obj).obj (Obj.mk T)) :
     BinaryBiproductData ((toKaroubi S.Obj).obj (Obj.mk P)) ((toKaroubi S.Obj).obj (Obj.mk T)) :=
-  (Karoubi.orthogonalBinaryBiproductData h₀ (S.lefschetzProjector_idem c₀ c₂ hsum h₀)
+  (CategoryTheory.Idempotents.Karoubi.orthogonalBinaryBiproductData h₀ (S.lefschetzProjector_idem c₀ c₂ hsum h₀)
       (S.comp_lefschetzProjector c₀ c₂ hsum h₀) (S.lefschetzProjector_comp c₀ c₂ hsum h₀)
       hsum).ofIso e₀ e₂
 
@@ -333,8 +333,8 @@ category of Chow motives, where the monoidal structure of Stacks 0FGC and the is
 Lemma 0FGD are constructed, Remark 0FGE is
 `Stacks.WeilCohomology.ChowMotiveCat.lefschetzMotiveHasInverse`. -/
 def lefschetzMotiveHasInverse [MonoidalCategory (Karoubi S.Obj)] (hc₂ : c₂ ≫ c₂ = c₂)
-    {N : Karoubi S.Obj} (e : S.lefschetzMotive c₂ hc₂ ≅ N) (h : HasInverse N) :
-    HasInverse (S.lefschetzMotive c₂ hc₂) where
+    {N : Karoubi S.Obj} (e : S.lefschetzMotive c₂ hc₂ ≅ N) (h : CategoryTheory.MonoidalCategory.HasInverse N) :
+    CategoryTheory.MonoidalCategory.HasInverse (S.lefschetzMotive c₂ hc₂) where
   inv := h.inv
   isoLeft := tensorIso e (Iso.refl h.inv) ≪≫ h.isoLeft
   isoRight := tensorIso (Iso.refl h.inv) e ≪≫ h.isoRight
@@ -342,7 +342,7 @@ def lefschetzMotiveHasInverse [MonoidalCategory (Karoubi S.Obj)] (hc₂ : c₂ �
 omit [Preadditive S.Obj] in
 @[simp]
 theorem lefschetzMotiveHasInverse_inv [MonoidalCategory (Karoubi S.Obj)] (hc₂ : c₂ ≫ c₂ = c₂)
-    {N : Karoubi S.Obj} (e : S.lefschetzMotive c₂ hc₂ ≅ N) (h : HasInverse N) :
+    {N : Karoubi S.Obj} (e : S.lefschetzMotive c₂ hc₂ ≅ N) (h : CategoryTheory.MonoidalCategory.HasInverse N) :
     (S.lefschetzMotiveHasInverse c₂ hc₂ e h).inv = h.inv :=
   rfl
 

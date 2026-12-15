@@ -114,17 +114,19 @@ that Stacks 04TH also demands is not needed for this statement, so `hG` is consu
 * [Stacks Project, Tag 04X0](https://stacks.math.columbia.edu/tag/04X0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
 section Lifted
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The category of elements of an algebraic space over `S`, with its morphism universe raised to
 the one the quotient stack lives at, as a category fibred in groupoids over the big fppf site.
@@ -132,8 +134,8 @@ the one the quotient stack lives at, as a category fibred in groupoids over the 
 For the object space of a groupoid in algebraic spaces this is
 `AlgebraicGeometry.Stack.liftedObjectSpace` on the nose. -/
 abbrev liftedSpaceStack (X : AlgebraicSpaces C S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
-  CatFiberedInGroupoids.mk (liftedFibredCategory X)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (liftedFibredCategory X)
     (isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS X.obj).property)
 
 /-- The universe lift of the object space of a groupoid in algebraic spaces is the universe lift
@@ -248,14 +250,14 @@ end Lifted
 
 section Presentation
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- The equivalence from the slice of the big fppf site over a scheme `W` to the universe lift of
 the category of elements of the algebraic space `W` represents. It is
 `AlgebraicGeometry.Stack.schemeFibredCategoryEquivalence` followed by the universe lift, so both
 factors are equivalences of the underlying categories. -/
-noncomputable def schemeStackLift (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+noncomputable def schemeStackLift (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (W : BigFppfOver C S hS) :
     (schemeFibredCategory C S hS W).val ⥤ᵇ
       (liftedSpaceStack (Space.representedAlgebraicSpace C S hS W)).val :=
@@ -326,7 +328,7 @@ stack: the raised atlas of **Stacks 0458** followed by the canonical projection 
 noncomputable def liftedSchemeAtlasProjection {G : GroupoidInAlgebraicSpaces C S hS A}
     {W : BigFppfOver C S hS} (α : yoneda.obj W ⟶ G.objects.obj) :
     liftedSpaceStack (Space.representedAlgebraicSpace C S hS W) ⟶
-      CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
   liftedSchemeAtlas α ≫ quotientStackProjectionHom G
 
 /-- `AlgebraicGeometry.Stack.liftedSchemeAtlasProjection` is representable by algebraic spaces, by
@@ -363,7 +365,7 @@ theorem hasRelativeProperty_liftedSchemeAtlasProjection
   hasRelativeProperty_comp.{u, u + 1, u + 1, max u t} C S hS P
     (𝒳 := liftedSpaceStack (Space.representedAlgebraicSpace C S hS W))
     (𝒴 := liftedObjectSpace G)
-    (𝒵 := CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (𝒵 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (liftedSchemeAtlas α) (quotientStackProjectionHom G)
     (isRepresentableByAlgebraicSpaces_liftedSchemeAtlas α) Pres.representable
     (hasRelativeProperty_liftedSchemeAtlas.{u, max u t} P α hα)
@@ -389,9 +391,9 @@ theorem isRepresentableByAlgebraicSpaces_schemePresentationHom
   (isRepresentableByAlgebraicSpaces_iff_of_equivalences C S hS
     (𝒳' := schemeFibredCategory C S hS W)
     (𝒳 := liftedSpaceStack (Space.representedAlgebraicSpace C S hS W))
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
-    (𝒴 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (schemePresentationHom α) (liftedSchemeAtlas α ≫ quotientStackProjectionHom G).hom
     (schemeStackLift C S hS W) (BasedFunctor.id (quotientStack G))
@@ -424,18 +426,18 @@ theorem relativeProperty_schemePresentationHom
       (F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace C V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (schemeFibredCategory C S hS W).val.p (quotientStack G).p y
           (schemePresentationHom α).toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap C S hS V
         ((spacesOverSmallerBaseFunctor C V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)) :=
   relativeProperty_of_equivalences C S hS P
     (𝒳' := schemeFibredCategory C S hS W)
     (𝒳 := liftedSpaceStack (Space.representedAlgebraicSpace C S hS W))
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
-    (𝒴 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (schemePresentationHom α)
     (liftedSchemeAtlas α ≫ quotientStackProjectionHom G).hom (schemeStackLift C S hS W)
@@ -485,3 +487,4 @@ end Presentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

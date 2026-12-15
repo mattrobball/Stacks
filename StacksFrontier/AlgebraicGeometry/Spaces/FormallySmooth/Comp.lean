@@ -30,15 +30,17 @@ composition of natural transformations.
 * [Stacks Project, Tag 049T](https://stacks.math.columbia.edu/tag/049T)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
 
 /-- **Stacks 049T, formal smoothness under composition.** -/
@@ -85,3 +87,4 @@ public theorem formallyUnramified_comp (a : F ⟶ G) (b : G ⟶ H)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

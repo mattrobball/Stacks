@@ -28,15 +28,17 @@ immersion `U₂ ⟶ U`, with `U₂` dense in `V₂`: the complement `V₂ ∖ U�
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -107,3 +109,4 @@ theorem preimage_range_comp_subset_range_of_denseRange {U V U₂ : (BigFppfOver 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

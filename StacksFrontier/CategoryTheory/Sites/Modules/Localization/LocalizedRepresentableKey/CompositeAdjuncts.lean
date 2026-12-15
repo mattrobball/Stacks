@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.LocalizedRepresentableTwoIso
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.SliceBeckChevalley
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -14,7 +15,7 @@ units and counits of composites of equivalences, the fibre transpose of a locali
 and the comparison of the inverse image of a morphism of ringed topoi with localization.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -113,7 +114,7 @@ projection out of the pullback: both the comparison and that projection are the 
 adjunction `Over.map e.inv ⊣ Over.pullback e.inv` read through uniqueness of right adjoints. -/
 theorem Over.mapIso_counit_app_left {E : Type*} [Category E] {K H : E} (e : K ≅ H)
     (Z : Over K) : ((Over.mapIso e.symm).counit.app Z).left = 𝟙 Z.left := by
-  simp only [mapIso, Comma.mapRightIso, Comma.mapRightId, Functor.id_obj,
+  simp only [CategoryTheory.Over.mapIso, Comma.mapRightIso, Comma.mapRightId, Functor.id_obj,
     Comma.mapRight_obj_right, Comma.mapRight_obj_left, Comma.mapRightEq, Comma.mapRightComp,
     Functor.comp_obj, Equivalence.counit, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     NatIso.ofComponents'_inv_app, NatIso.ofComponents'_hom_app]
@@ -193,11 +194,12 @@ at an object to the identity. -/
 private theorem map_inv_app_comp_map_hom_app {C : Type*} [Category C] {D : Type*} [Category D]
     {E : Type*} [Category E] {F G : C ⥤ D} (α : F ≅ G) (H : D ⥤ E) (A : C) :
     H.map (α.inv.app A) ≫ H.map (α.hom.app A) = 𝟙 _ := by
-  rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
+  rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
 
 end CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The adjunct of a composite of two morphisms.** Under `L ⊣ R`, the morphism adjoint to
 `d ≫ e : W ⟶ R T` is `L d` followed by the morphism adjoint to `e`, which is `L e` followed by
@@ -219,6 +221,7 @@ theorem homEquiv_symm_comp₃ {C : Type*} [Category C] {D : Type*} [Category D] 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 /-- **The inverse unit of a composite of two equivalences.** For `e : C ≌ D` and `g : D ≌ E`,
 the inverse unit of `e.trans g` at `T` is `e⁻¹` of the inverse unit of `g` at `e T`, followed by
@@ -231,7 +234,7 @@ theorem trans_unitInv_app {C : Type*} [Category C] {D : Type*} [Category D] {E :
     [Category E] (e : C ≌ D) (g : D ≌ E) (T : C) :
     (e.trans g).unitInv.app T =
       e.inverse.map (g.unitInv.app (e.functor.obj T)) ≫ e.unitInv.app T := by
-  simp [Equivalence.trans]
+  simp [CategoryTheory.Equivalence.trans]
 
 /-- The inverse counit of the inverse equivalence is the unit. -/
 theorem symm_counitInv_app {C : Type*} [Category C] {D : Type*} [Category D] (e : C ≌ D)
@@ -245,7 +248,7 @@ theorem trans_counitInv_app {C : Type*} [Category C] {D : Type*} [Category D] {E
     [Category E] (e : C ≌ D) (g : D ≌ E) (T : E) :
     (e.trans g).counitInv.app T =
       g.counitInv.app T ≫ g.functor.map (e.counitInv.app (g.inverse.obj T)) := by
-  simp [Equivalence.trans]
+  simp [CategoryTheory.Equivalence.trans]
 
 /-- **A morphism read through the inverse of an equivalence and followed by its inverse unit.**
 Carried back by the functor it becomes the counit followed by the morphism itself: this is what
@@ -436,3 +439,4 @@ theorem map_inverseImageCompLocalizationIso_inv_app (A : Y.Topos) :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

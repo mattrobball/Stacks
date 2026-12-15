@@ -41,48 +41,50 @@ the source being collected in one.
 * [Stacks Project, Tag 0GK7](https://stacks.math.columbia.edu/tag/0GK7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite morphisms are stable under isomorphism. -/
-private instance respectsIso_isFinite : MorphismProperty.RespectsIso (@IsFinite.{u}) :=
+private instance respectsIso_isFinite : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Closed immersions are stable under composition. -/
 private instance isStableUnderComposition_isClosedImmersion :
-    MorphismProperty.IsStableUnderComposition @IsClosedImmersion.{u} :=
+    MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion.{u} :=
   ⟨fun a c ha hc => by have := ha; have := hc; infer_instance⟩
 
 /-- **The conclusion of [Stacks, Tag 0GK7] from one smooth family of curves.** A single finite
 étale `T ⟶ V`, smooth proper `q̄ : Ȳ ⟶ T` with geometrically connected fibres of dimension at most
 one, open immersion `j : Y ⟶ Ȳ`, and finite surjective `ν : Y ⟶ X_V` closed immersion over an
 open `W` whose preimage meets every fibre of `j ≫ q̄`, give the diagram of the tag with `n = 1`. -/
-theorem exists_fin_curveDiagram_of_single {V XV : Scheme.{u}} (pV : XV ⟶ V)
-    {T Ybar Y : Scheme.{u}} (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
+theorem exists_fin_curveDiagram_of_single {V XV : AlgebraicGeometry.Scheme.{u}} (pV : XV ⟶ V)
+    {T Ybar Y : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
     (hcomm : ν ≫ pV = jY ≫ qbar ≫ t) (W : XV.Opens)
-    (htf : IsFinite t) (hte : Etale t) (hqs : Smooth qbar) (hqp : IsProper qbar)
-    (hqc : GeometricallyConnected qbar) (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1)
-    (hj : IsOpenImmersion jY) (hνf : IsFinite ν) (hνs : Surjective ν)
-    (hW : IsClosedImmersion (ν ∣_ W)) (hWs : ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s) :
-    ∃ (n : ℕ) (T' Y' Ybar' : Fin n → Scheme.{u}) (t' : ∀ i, T' i ⟶ V) (q' : ∀ i, Y' i ⟶ T' i)
+    (htf : AlgebraicGeometry.IsFinite t) (hte : AlgebraicGeometry.Etale t) (hqs : AlgebraicGeometry.Smooth qbar) (hqp : AlgebraicGeometry.IsProper qbar)
+    (hqc : AlgebraicGeometry.GeometricallyConnected qbar) (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1)
+    (hj : AlgebraicGeometry.IsOpenImmersion jY) (hνf : AlgebraicGeometry.IsFinite ν) (hνs : AlgebraicGeometry.Surjective ν)
+    (hW : AlgebraicGeometry.IsClosedImmersion (ν ∣_ W)) (hWs : ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s) :
+    ∃ (n : ℕ) (T' Y' Ybar' : Fin n → AlgebraicGeometry.Scheme.{u}) (t' : ∀ i, T' i ⟶ V) (q' : ∀ i, Y' i ⟶ T' i)
       (qbar' : ∀ i, Ybar' i ⟶ T' i) (j' : ∀ i, Y' i ⟶ Ybar' i) (ν' : (∐ Y') ⟶ XV),
       (∀ i, j' i ≫ qbar' i = q' i) ∧ (∀ i, Sigma.ι Y' i ≫ ν' ≫ pV = q' i ≫ t' i) ∧
-      IsFinite ν' ∧ Surjective ν' ∧
+      AlgebraicGeometry.IsFinite ν' ∧ AlgebraicGeometry.Surjective ν' ∧
       (∀ s : V, Dense ((pV.fiberι s) ⁻¹' (W : Set XV))) ∧
       (∀ i (s : T' i), Dense (((q' i).fiberι s) ⁻¹' ((Sigma.ι Y' i ≫ ν') ⁻¹' (W : Set XV)))) ∧
       Stacks.Thickenings.IsThickening (ν' ∣_ W) ∧
-      (∀ i, IsOpenImmersion (j' i)) ∧ (∀ i, IsFinite (t' i) ∧ Etale (t' i)) ∧
-      (∀ i, Surjective (q' i) ∧ Smooth (q' i)) ∧
-      (∀ i, IsProper (qbar' i) ∧ Smooth (qbar' i) ∧
-        (∀ s : T' i, GeometricallyConnected ((qbar' i).fiberToSpecResidueField s)) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion (j' i)) ∧ (∀ i, AlgebraicGeometry.IsFinite (t' i) ∧ AlgebraicGeometry.Etale (t' i)) ∧
+      (∀ i, AlgebraicGeometry.Surjective (q' i) ∧ AlgebraicGeometry.Smooth (q' i)) ∧
+      (∀ i, AlgebraicGeometry.IsProper (qbar' i) ∧ AlgebraicGeometry.Smooth (qbar' i) ∧
+        (∀ s : T' i, AlgebraicGeometry.GeometricallyConnected ((qbar' i).fiberToSpecResidueField s)) ∧
         ∀ s : T' i, topologicalKrullDim ((qbar' i).fiber s) ≤ 1) := by
   classical
-  let Yc : Fin 1 → Scheme.{u} := fun _ => Y
+  let Yc : Fin 1 → AlgebraicGeometry.Scheme.{u} := fun _ => Y
   let e := coproductUniqueIso Yc
   have he : ∀ i : Fin 1, Sigma.ι Yc i ≫ e.hom = 𝟙 Y := fun i => by
     obtain rfl : i = default := Subsingleton.elim _ _
@@ -93,25 +95,25 @@ theorem exists_fin_curveDiagram_of_single {V XV : Scheme.{u}} (pV : XV ⟶ V)
   have hO : IsOpen (ν ⁻¹' (W : Set XV)) := W.isOpen.preimage ν.continuous
   have hdense₁ : ∀ s : T, Dense (((jY ≫ qbar).fiberι s) ⁻¹' (ν ⁻¹' (W : Set XV))) :=
     dense_preimage_fiberι_of_smooth qbar jY hO hWs
-  have hν'f : IsFinite ν' := (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr hνf
-  have hν's : Surjective ν' := (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr hνs
+  have hν'f : AlgebraicGeometry.IsFinite ν' := (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr hνf
+  have hν's : AlgebraicGeometry.Surjective ν' := (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr hνs
   refine ⟨1, fun _ => T, Yc, fun _ => Ybar, fun _ => t, fun _ => jY ≫ qbar, fun _ => qbar,
     fun _ => jY, ν', fun _ => rfl, fun i => by rw [← Category.assoc, hνi, hcomm]; simp, hν'f,
     hν's,
     dense_preimage_fiberι_of_surjective pV t (jY ≫ qbar) ν hcomm _ hdense₁,
     fun i s => by rw [hνi]; exact hdense₁ s, ⟨?_, ?_⟩, fun _ => hj, fun _ => ⟨htf, hte⟩,
     fun _ => ⟨?_, inferInstance⟩,
-    fun _ => ⟨hqp, hqs, (GeometricallyConnected.iff_geometricallyConnected_fiber _).mp hqc, hqd⟩⟩
+    fun _ => ⟨hqp, hqs, (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber _).mp hqc, hqd⟩⟩
   · have hiso : IsIso (e.hom ∣_ ν ⁻¹ᵁ W) :=
-      IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms _)
+      AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms _)
         (inferInstanceAs (IsIso e.hom)) _
-    have : IsClosedImmersion (e.hom ∣_ ν ⁻¹ᵁ W) := inferInstance
-    change IsClosedImmersion ((e.hom ≫ ν) ∣_ W)
-    rw [morphismRestrict_comp]
+    have : AlgebraicGeometry.IsClosedImmersion (e.hom ∣_ ν ⁻¹ᵁ W) := inferInstance
+    change AlgebraicGeometry.IsClosedImmersion ((e.hom ≫ ν) ∣_ W)
+    rw [AlgebraicGeometry.morphismRestrict_comp]
     exact MorphismProperty.comp_mem _ _ _ this hW
   · rintro ⟨x, hx⟩
     obtain ⟨y, rfl⟩ := hν's.surj x
-    exact ⟨⟨y, hx⟩, Subtype.ext (morphismRestrict_base_coe ν' W ⟨y, hx⟩)⟩
+    exact ⟨⟨y, hx⟩, Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe ν' W ⟨y, hx⟩)⟩
   · exact ⟨fun s => (hWs s).imp fun _ h => h.2⟩
 
 /-- **The input of the descent step, from the diagram over a field.** The diagram of
@@ -119,27 +121,27 @@ theorem exists_fin_curveDiagram_of_single {V XV : Scheme.{u}} (pV : XV ⟶ V)
 isomorphism `Spec k' ≅ L` and an identification of the base change of `X` with an object `X_L`
 over `L`, gives objects and morphisms over `L` in the shape consumed by
 `AlgebraicGeometry.exists_stage_curveDiagram`. -/
-theorem exists_limitCurveData {L Xk T Ybar Y : Scheme.{u}} (k' : Type u) [Field k']
-    (eK : Spec (.of k') ≅ L) (pr : Xk ⟶ Spec (.of k')) [LocallyOfFiniteType pr]
-    [QuasiCompact pr] (XL : Over L) (eX : Xk ≅ XL.left) (heX : eX.hom ≫ XL.hom = pr ≫ eK.hom)
-    (t : T ⟶ Spec (.of k')) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ Xk) (W : Xk.Opens)
+theorem exists_limitCurveData {L Xk T Ybar Y : AlgebraicGeometry.Scheme.{u}} (k' : Type u) [Field k']
+    (eK : AlgebraicGeometry.Spec (.of k') ≅ L) (pr : Xk ⟶ AlgebraicGeometry.Spec (.of k')) [AlgebraicGeometry.LocallyOfFiniteType pr]
+    [AlgebraicGeometry.QuasiCompact pr] (XL : Over L) (eX : Xk ≅ XL.left) (heX : eX.hom ≫ XL.hom = pr ≫ eK.hom)
+    (t : T ⟶ AlgebraicGeometry.Spec (.of k')) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ Xk) (W : Xk.Opens)
     (hcomm : ν ≫ pr = jY ≫ qbar ≫ t)
-    (htf : IsFinite t) (hte : Etale t) (hqs : Smooth qbar) (hqp : IsProper qbar)
-    (hqc : GeometricallyConnected qbar) (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1)
-    (hj : IsOpenImmersion jY) (hνf : IsFinite ν) (hνs : Surjective ν)
-    (hW : IsClosedImmersion (ν ∣_ W)) (hWs : ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s) :
+    (htf : AlgebraicGeometry.IsFinite t) (hte : AlgebraicGeometry.Etale t) (hqs : AlgebraicGeometry.Smooth qbar) (hqp : AlgebraicGeometry.IsProper qbar)
+    (hqc : AlgebraicGeometry.GeometricallyConnected qbar) (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1)
+    (hj : AlgebraicGeometry.IsOpenImmersion jY) (hνf : AlgebraicGeometry.IsFinite ν) (hνs : AlgebraicGeometry.Surjective ν)
+    (hW : AlgebraicGeometry.IsClosedImmersion (ν ∣_ W)) (hWs : ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s) :
     ∃ (OT OYb OY OW : Over L) (mq : OYb ⟶ OT) (mj : OY ⟶ OYb) (mν : OY ⟶ XL) (mw : OW ⟶ XL),
       FinitePresentation OT.hom ∧ FinitePresentation OYb.hom ∧ FinitePresentation OY.hom ∧
-      FinitePresentation OW.hom ∧ IsFinite OT.hom ∧ Etale OT.hom ∧ Smooth mq.left ∧
-      IsProper mq.left ∧ GeometricallyConnected mq.left ∧
-      (∀ s, topologicalKrullDim (mq.left.fiber s) ≤ 1) ∧ IsOpenImmersion mj.left ∧
-      IsFinite mν.left ∧ Surjective mν.left ∧ IsOpenImmersion mw.left ∧
-      IsClosedImmersion (pullback.snd mν.left mw.left) ∧
-      Surjective (pullback.fst mν.left mw.left ≫ mj.left ≫ mq.left) := by
-  have : IsLocallyNoetherian L := isLocallyNoetherian_of_isOpenImmersion eK.inv
-  have : IsNoetherian Xk := isNoetherian_of_locallyOfFiniteType_of_quasiCompact k' pr
+      FinitePresentation OW.hom ∧ AlgebraicGeometry.IsFinite OT.hom ∧ AlgebraicGeometry.Etale OT.hom ∧ AlgebraicGeometry.Smooth mq.left ∧
+      AlgebraicGeometry.IsProper mq.left ∧ AlgebraicGeometry.GeometricallyConnected mq.left ∧
+      (∀ s, topologicalKrullDim (mq.left.fiber s) ≤ 1) ∧ AlgebraicGeometry.IsOpenImmersion mj.left ∧
+      AlgebraicGeometry.IsFinite mν.left ∧ AlgebraicGeometry.Surjective mν.left ∧ AlgebraicGeometry.IsOpenImmersion mw.left ∧
+      AlgebraicGeometry.IsClosedImmersion (pullback.snd mν.left mw.left) ∧
+      AlgebraicGeometry.Surjective (pullback.fst mν.left mw.left ≫ mj.left ≫ mq.left) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian L := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eK.inv
+  have : AlgebraicGeometry.IsNoetherian Xk := isNoetherian_of_locallyOfFiniteType_of_quasiCompact k' pr
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact _)
-  have : IsNoetherian W.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian W.toScheme := ⟨⟩
   let OT := Over.mk (t ≫ eK.hom)
   let OYb := Over.mk (qbar ≫ t ≫ eK.hom)
   let OY := Over.mk (jY ≫ qbar ≫ t ≫ eK.hom)
@@ -158,76 +160,76 @@ theorem exists_limitCurveData {L Xk T Ybar Y : Scheme.{u}} (k' : Type u) [Field 
     show FinitePresentation (t ≫ eK.hom) from finitePresentation_of_finiteType _,
     show FinitePresentation (qbar ≫ t ≫ eK.hom) from finitePresentation_of_finiteType _, ?_,
     show FinitePresentation (W.ι ≫ pr ≫ eK.hom) from finitePresentation_of_finiteType _,
-    inferInstanceAs (IsFinite (t ≫ eK.hom)),
-    inferInstanceAs (Etale (t ≫ eK.hom)), hqs, hqp, hqc, hqd, hj,
-    inferInstanceAs (IsFinite (ν ≫ eX.hom)), inferInstanceAs (Surjective (ν ≫ eX.hom)),
-    inferInstanceAs (IsOpenImmersion (W.ι ≫ eX.hom)), ?_, ?_⟩
+    inferInstanceAs (AlgebraicGeometry.IsFinite (t ≫ eK.hom)),
+    inferInstanceAs (AlgebraicGeometry.Etale (t ≫ eK.hom)), hqs, hqp, hqc, hqd, hj,
+    inferInstanceAs (AlgebraicGeometry.IsFinite (ν ≫ eX.hom)), inferInstanceAs (AlgebraicGeometry.Surjective (ν ≫ eX.hom)),
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (W.ι ≫ eX.hom)), ?_, ?_⟩
   · change FinitePresentation (jY ≫ qbar ≫ t ≫ eK.hom)
     rw [hYfac]
     exact finitePresentation_of_finiteType (ν ≫ pr ≫ eK.hom)
-  · change IsClosedImmersion (pullback.snd (ν ≫ eX.hom) (W.ι ≫ eX.hom))
+  · change AlgebraicGeometry.IsClosedImmersion (pullback.snd (ν ≫ eX.hom) (W.ι ≫ eX.hom))
     rw [← hφs]
-    have : IsClosedImmersion (pullback.snd ν W.ι) := by
-      rw [prop_snd_iff_morphismRestrict @IsClosedImmersion (IsPullback.of_hasPullback ν W.ι),
-        Scheme.Opens.opensRange_ι]
+    have : AlgebraicGeometry.IsClosedImmersion (pullback.snd ν W.ι) := by
+      rw [prop_snd_iff_morphismRestrict @AlgebraicGeometry.IsClosedImmersion (IsPullback.of_hasPullback ν W.ι),
+        AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact hW
     infer_instance
-  · change Surjective (pullback.fst (ν ≫ eX.hom) (W.ι ≫ eX.hom) ≫ jY ≫ qbar)
+  · change AlgebraicGeometry.Surjective (pullback.fst (ν ≫ eX.hom) (W.ι ≫ eX.hom) ≫ jY ≫ qbar)
     rw [← hφf, Category.assoc]
-    have : Surjective (pullback.fst ν W.ι ≫ jY ≫ qbar) := by
+    have : AlgebraicGeometry.Surjective (pullback.fst ν W.ι ≫ jY ≫ qbar) := by
       refine ⟨fun s => ?_⟩
       obtain ⟨y, hy, hys⟩ := hWs s
-      obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := ν) (g := W.ι) y
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := ν) (g := W.ι) y
         ⟨ν y, hy⟩ rfl
-      exact ⟨z, by rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz, hys]⟩
+      exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hys]⟩
     infer_instance
 
 /-- **[Stacks, Tag 0GK7] over a reduced base, with one smooth family.** -/
-theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    (hf : FinitePresentation f) [IsReduced S] (η : S) (hη : η ∈ genericPoints S)
+theorem exists_curveDiagram_of_isReduced {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    (hf : FinitePresentation f) [AlgebraicGeometry.IsReduced S] (η : S) (hη : η ∈ genericPoints S)
     (hdim : topologicalKrullDim (f.fiber η) ≤ 1) :
-    ∃ (U : S.Opens) (_ : η ∈ U) (V : Scheme.{u}) (v : V ⟶ U.toScheme),
-      IsFinite v ∧ Surjective v ∧ UniversallyInjective v ∧
-      ∃ (XV : Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
-      ∃ (T Ybar Y : Scheme.{u}) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
-        (W : XV.Opens), ν ≫ pV = jY ≫ qbar ≫ t ∧ IsFinite t ∧ Etale t ∧ Smooth qbar ∧
-        IsProper qbar ∧ GeometricallyConnected qbar ∧
-        (∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1) ∧ IsOpenImmersion jY ∧ IsFinite ν ∧
-        Surjective ν ∧ IsClosedImmersion (ν ∣_ W) ∧
+    ∃ (U : S.Opens) (_ : η ∈ U) (V : AlgebraicGeometry.Scheme.{u}) (v : V ⟶ U.toScheme),
+      AlgebraicGeometry.IsFinite v ∧ AlgebraicGeometry.Surjective v ∧ AlgebraicGeometry.UniversallyInjective v ∧
+      ∃ (XV : AlgebraicGeometry.Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
+      ∃ (T Ybar Y : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
+        (W : XV.Opens), ν ≫ pV = jY ≫ qbar ≫ t ∧ AlgebraicGeometry.IsFinite t ∧ AlgebraicGeometry.Etale t ∧ AlgebraicGeometry.Smooth qbar ∧
+        AlgebraicGeometry.IsProper qbar ∧ AlgebraicGeometry.GeometricallyConnected qbar ∧
+        (∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1) ∧ AlgebraicGeometry.IsOpenImmersion jY ∧ AlgebraicGeometry.IsFinite ν ∧
+        AlgebraicGeometry.Surjective ν ∧ AlgebraicGeometry.IsClosedImmersion (ν ∣_ W) ∧
         ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s := by
   classical
   obtain ⟨R, α, hα, 𝔭, hpη, hp⟩ :=
     Stacks.SmoothStrata.exists_affine_genericPoint_isField η
       ⟨closure {η}, hη, rfl⟩
-  have : IsOpenImmersion α := hα
+  have : AlgebraicGeometry.IsOpenImmersion α := hα
   let := hp.toField
   let K := Localization.AtPrime 𝔭.asIdeal
-  let ξ : Spec (.of K) ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ α
-  let fη : pullback f ξ ⟶ Spec (.of K) := pullback.snd f ξ
+  let ξ : AlgebraicGeometry.Spec (.of K) ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ α
+  let fη : Limits.pullback f ξ ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f ξ
   have hfiber := Stacks.GenericFlatness.finitePresentation_pullback ξ (Over.mk f) hf
-  have : LocallyOfFinitePresentation fη := hfiber.1
-  have : QuasiCompact fη := hfiber.2.1
-  have : IsSeparated fη := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f ξ) ‹_›
-  have : LocallyOfFiniteType fη := inferInstance
-  have : LocallyOfFiniteType f := by have := hf.1; infer_instance
-  have hξη : ∀ o : Spec (.of K), ξ o = η := fun o => by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fη := hfiber.1
+  have : AlgebraicGeometry.QuasiCompact fη := hfiber.2.1
+  have : AlgebraicGeometry.IsSeparated fη := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f ξ) ‹_›
+  have : AlgebraicGeometry.LocallyOfFiniteType fη := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := by have := hf.1; infer_instance
+  have hξη : ∀ o : AlgebraicGeometry.Spec (.of K), ξ o = η := fun o => by
     have ho : o = IsLocalRing.closedPoint K := Subsingleton.elim _ _
     rw [ho, ← hpη]
-    change α (Spec.map (CommRingCat.ofHom (algebraMap R K)) (IsLocalRing.closedPoint K)) = α 𝔭
+    change α (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) (IsLocalRing.closedPoint K)) = α 𝔭
     congr 1
     exact PrimeSpectrum.ext (IsLocalization.AtPrime.under_maximalIdeal K 𝔭.asIdeal)
-  have hdimK : topologicalKrullDim (pullback f ξ : Scheme.{u}) ≤ 1 := by
-    let o : Spec (.of K) := IsLocalRing.closedPoint K
+  have hdimK : topologicalKrullDim (Limits.pullback f ξ : AlgebraicGeometry.Scheme.{u}) ≤ 1 := by
+    let o : AlgebraicGeometry.Spec (.of K) := IsLocalRing.closedPoint K
     have hpre : ⇑fη ⁻¹' {o} = Set.univ :=
       Set.eq_univ_of_forall fun x => Subsingleton.elim _ _
-    have h₁ : topologicalKrullDim (pullback f ξ : Scheme.{u}) =
+    have h₁ : topologicalKrullDim (Limits.pullback f ξ : AlgebraicGeometry.Scheme.{u}) =
         topologicalKrullDim (⇑fη ⁻¹' {o}) := by
       rw [hpre]
       exact (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph).symm
     have h₂ := congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback
       (IsPullback.of_hasPullback f ξ)) o
     rw [h₁, ← IsHomeomorph.topologicalKrullDim_eq _ (fη.fiberHomeo o).isHomeomorph]
-    change fη.fiberDimension o ≤ 1
+    change (AlgebraicGeometry.Scheme.Hom.fiberDimension fη o) ≤ 1
     rw [h₂, Function.comp_apply, hξη]
     exact hdim
   obtain ⟨k', hfield, halg, hfin, hpi, T, Ybar, Y, t, qbar, jY, ν, W, hcomm, htf, hte, hqs, hqp,
@@ -250,38 +252,38 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
       (Stacks.SmoothStrata.PrincipalLocalization.cone 𝔭.asIdeal)).symm
       (Stacks.SmoothStrata.PrincipalLocalization.cone_isLimit 𝔭.asIdeal)
   let i₀ : I := i
-  have : IsConnected (Over i₀) := IsCofiltered.isConnected _
-  have : ∀ {i j : I} (h : i ⟶ j), IsAffineHom (D₀.map h) :=
+  have : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have : ∀ {i j : I} (h : i ⟶ j), AlgebraicGeometry.IsAffineHom (D₀.map h) :=
     fun h => Stacks.SmoothStrata.PrincipalLocalization.diagram_map_isAffine 𝔭.asIdeal (F₀.map h)
-  have hD₀aff : ∀ i : I, IsAffine (D₀.obj i) := fun i => by
-    change IsAffine (Spec (.of (Localization.Away (i.unop : R))))
+  have hD₀aff : ∀ i : I, AlgebraicGeometry.IsAffine (D₀.obj i) := fun i => by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Localization.Away (i.unop : R))))
     infer_instance
-  have hVfin : IsFinite Vo.hom :=
+  have hVfin : AlgebraicGeometry.IsFinite Vo.hom :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       Vo.hom).mp hVfree).1
-  have : IsAffine Vo.left := by
-    have : IsAffine (D₀.obj i₀) := hD₀aff i₀
-    exact isAffine_of_isAffineHom (Y := D₀.obj i₀) Vo.hom
+  have : AlgebraicGeometry.IsAffine Vo.left := by
+    have : AlgebraicGeometry.IsAffine (D₀.obj i₀) := hD₀aff i₀
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (Y := D₀.obj i₀) Vo.hom
   let F : Over i₀ ⥤ Over Vo.left := Over.post D₀ ⋙ Over.pullback Vo.hom
   let cF : Cone F := (Over.pullback Vo.hom).mapCone ((Over.conePost D₀ i₀).obj c₀)
   have hcF : IsLimit cF := isLimitOfPreserves _ (Over.isLimitConePost i₀ hc₀)
   let E := F ⋙ Over.forget Vo.left
   let cE := (Over.forget Vo.left).mapCone cF
   have hcE : IsLimit cE := isLimitOfPreserves _ hcF
-  have : ∀ {a b : Over i₀} (h : a ⟶ b), IsAffineHom (E.map h) :=
+  have : ∀ {a b : Over i₀} (h : a ⟶ b), AlgebraicGeometry.IsAffineHom (E.map h) :=
     fun h => MorphismProperty.overPullbackMap Vo.hom ((Over.post D₀).map h)
-      (inferInstanceAs (IsAffineHom (D₀.map h.left)))
-  have : ∀ a : Over i₀, IsAffine (E.obj a) := fun a => by
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom (D₀.map h.left)))
+  have : ∀ a : Over i₀, AlgebraicGeometry.IsAffine (E.obj a) := fun a => by
     have := hD₀aff a.left
-    change IsAffine (pullback (D₀.map a.hom) Vo.hom)
+    change AlgebraicGeometry.IsAffine (Limits.pullback (D₀.map a.hom) Vo.hom)
     infer_instance
   let β := Stacks.SmoothStrata.PrincipalLocalization.baseMap 𝔭.asIdeal i ≫ α
   let v := Vo.hom ≫ β
   let fV := pullback.snd f v
   have hfV : FinitePresentation fV :=
     FinitePresentation.of_isPullback (IsPullback.of_hasPullback f v) hf
-  let gK := Spec.map (CommRingCat.ofHom (algebraMap K k'))
-  let eK : Spec (.of k') ≅ cF.pt.left :=
+  let gK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K k'))
+  let eK : AlgebraicGeometry.Spec (.of k') ≅ cF.pt.left :=
     (Over.forget _).mapIso eV ≪≫ pullbackSymmetry Vo.hom (c₀.π.app i₀)
   have heK : eK.hom ≫ cF.pt.hom ≫ v = gK ≫ ξ := by
     change ((Over.forget _).mapIso eV ≪≫
@@ -309,10 +311,10 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
         (IsPullback.of_hasPullback f ξ)) (Iso.refl _) (Iso.refl _) eK (Iso.refl _)
       (by simp) (by simp) (by simp) (by simp [heK])
   have hw₀ : (cF.π.app a₀).left ≫ (F.obj a₀).hom = cF.pt.hom := Over.w (cF.π.app a₀)
-  let ψ : pullback gK fη ⟶ pullback f v :=
+  let ψ : Limits.pullback gK fη ⟶ Limits.pullback f v :=
     pullback.lift (pullback.snd gK fη ≫ pullback.fst f ξ) ((pullback.fst gK fη ≫ eK.hom) ≫
       cF.pt.hom) (by rw [Category.assoc, Category.assoc, ← hsq₁.w, Category.assoc])
-  let φ : pullback gK fη ⟶ X₀.left :=
+  let φ : Limits.pullback gK fη ⟶ X₀.left :=
     pullback.lift ((pullback.fst gK fη ≫ eK.hom) ≫ (cF.π.app a₀).left) ψ (by
       rw [Category.assoc, hw₀, pullback.lift_snd])
   have hsq₃ : IsPullback φ (pullback.fst gK fη ≫ eK.hom) X₀.hom (cE.π.app a₀) := by
@@ -338,10 +340,10 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
     exists_stage_curveDiagram E cE hcE a₀ X₀ hX₀ OT OYb OY OW hOT hOYb hOY hOW mq mj mν mw
       hTf hTe hqs₀ hqp₀ hqc₀ hqd₀ hj₀ hνf₀ hνs₀ hw₀' hW₀ hWs₀
   let β' := Stacks.SmoothStrata.PrincipalLocalization.baseMap 𝔭.asIdeal (F₀.obj a.left) ≫ α
-  have : IsOpenImmersion
+  have : AlgebraicGeometry.IsOpenImmersion
       (Stacks.SmoothStrata.PrincipalLocalization.baseMap 𝔭.asIdeal (F₀.obj a.left)) :=
     Stacks.SmoothStrata.PrincipalLocalization.baseMap_isOpenImmersion 𝔭.asIdeal _
-  have : IsOpenImmersion β' := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion β' := inferInstance
   have hηU : η ∈ β'.opensRange := by
     obtain ⟨z, hz⟩ :=
       Stacks.SmoothStrata.PrincipalLocalization.baseMap_mem_range 𝔭 (F₀.obj a.left)
@@ -351,24 +353,24 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
         α 𝔭
       rw [hz]⟩
   let v' : (F.obj a).left ⟶ D₀.obj a.left := pullback.fst (D₀.map a.hom) Vo.hom
-  have hvsurj : Surjective v' :=
+  have hvsurj : AlgebraicGeometry.Surjective v' :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (D₀.map a.hom) Vo.hom).flip hVsurj
-  have hvinj : UniversallyInjective v' :=
+  have hvinj : AlgebraicGeometry.UniversallyInjective v' :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (D₀.map a.hom) Vo.hom).flip hVinj
-  have hvfin : IsFinite v' :=
+  have hvfin : AlgebraicGeometry.IsFinite v' :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (D₀.map a.hom) Vo.hom).flip hVfin
   let vU : (F.obj a).left ⟶ β'.opensRange.toScheme := v' ≫ β'.isoOpensRange.hom
-  have huiRI : MorphismProperty.RespectsIso (@UniversallyInjective.{u}) :=
+  have huiRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.UniversallyInjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsurj : Surjective vU :=
-    (MorphismProperty.cancel_right_of_respectsIso (@Surjective) _ _).mpr hvsurj
-  have hinj : UniversallyInjective vU :=
-    (MorphismProperty.cancel_right_of_respectsIso (@UniversallyInjective) _ _).mpr hvinj
-  have hfin : IsFinite vU :=
-    (MorphismProperty.cancel_right_of_respectsIso (@IsFinite) _ _).mpr hvfin
+  have hsurj : AlgebraicGeometry.Surjective vU :=
+    (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.Surjective) _ _).mpr hvsurj
+  have hinj : AlgebraicGeometry.UniversallyInjective vU :=
+    (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.UniversallyInjective) _ _).mpr hvinj
+  have hfin : AlgebraicGeometry.IsFinite vU :=
+    (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.IsFinite) _ _).mpr hvfin
   have htotal : vU ≫ β'.opensRange.ι = (F.obj a).hom ≫ v := by
     dsimp [vU]
-    rw [Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     have hn : D₀.map a.hom ≫ β = β' := by
       change (Stacks.SmoothStrata.PrincipalLocalization.diagram 𝔭.asIdeal).map (F₀.map a.hom) ≫
         Stacks.SmoothStrata.PrincipalLocalization.baseMap 𝔭.asIdeal i ≫ α = _
@@ -386,47 +388,47 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
       exact congrArg (· ≫ v) (Over.w (F.map g))
     rw [← e]
     exact h
-  have : IsOpenImmersion w'.left := hw'
+  have : AlgebraicGeometry.IsOpenImmersion w'.left := hw'
   refine ⟨β'.opensRange, hηU, (F.obj a).left, vU, hfin, hsurj, hinj, XV.left, _, XV.hom, hXVsq,
     T'.left, Ybar'.left, Y'.left, T'.hom, qbar'.left, jY'.left, ν'.left, w'.left.opensRange,
     ?_, hTf', hTe', hqs', hqp', hqc', hqd', hj', hνf', hνs',
-    (prop_snd_iff_morphismRestrict @IsClosedImmersion
+    (prop_snd_iff_morphismRestrict @AlgebraicGeometry.IsClosedImmersion
       (IsPullback.of_hasPullback ν'.left w'.left)).mp hcl', ?_⟩
   · rw [Over.w ν', Over.w qbar', Over.w jY']
   · intro s
     obtain ⟨z, hz⟩ := hsu'.surj s
     refine ⟨pullback.fst ν'.left w'.left z, ⟨pullback.snd ν'.left w'.left z, ?_⟩, ?_⟩
-    · rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
-    · simpa only [Scheme.Hom.comp_apply] using hz
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    · simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hz
 
 /-- **[Stacks, Tag 0GK7] with one smooth family.** -/
-theorem exists_curveDiagram_single {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
+theorem exists_curveDiagram_single {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
     (hf : FinitePresentation f) (η : S) (hη : η ∈ genericPoints S)
     (hdim : topologicalKrullDim (f.fiber η) ≤ 1) :
-    ∃ (U : S.Opens) (_ : η ∈ U) (V : Scheme.{u}) (v : V ⟶ U.toScheme),
-      IsFinite v ∧ Surjective v ∧ UniversallyInjective v ∧
-      ∃ (XV : Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
-      ∃ (T Ybar Y : Scheme.{u}) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
-        (W : XV.Opens), ν ≫ pV = jY ≫ qbar ≫ t ∧ IsFinite t ∧ Etale t ∧ Smooth qbar ∧
-        IsProper qbar ∧ GeometricallyConnected qbar ∧
-        (∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1) ∧ IsOpenImmersion jY ∧ IsFinite ν ∧
-        Surjective ν ∧ IsClosedImmersion (ν ∣_ W) ∧
+    ∃ (U : S.Opens) (_ : η ∈ U) (V : AlgebraicGeometry.Scheme.{u}) (v : V ⟶ U.toScheme),
+      AlgebraicGeometry.IsFinite v ∧ AlgebraicGeometry.Surjective v ∧ AlgebraicGeometry.UniversallyInjective v ∧
+      ∃ (XV : AlgebraicGeometry.Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
+      ∃ (T Ybar Y : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar) (ν : Y ⟶ XV)
+        (W : XV.Opens), ν ≫ pV = jY ≫ qbar ≫ t ∧ AlgebraicGeometry.IsFinite t ∧ AlgebraicGeometry.Etale t ∧ AlgebraicGeometry.Smooth qbar ∧
+        AlgebraicGeometry.IsProper qbar ∧ AlgebraicGeometry.GeometricallyConnected qbar ∧
+        (∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1) ∧ AlgebraicGeometry.IsOpenImmersion jY ∧ AlgebraicGeometry.IsFinite ν ∧
+        AlgebraicGeometry.Surjective ν ∧ AlgebraicGeometry.IsClosedImmersion (ν ∣_ W) ∧
         ∀ s : T, ∃ y : Y, ν y ∈ W ∧ qbar (jY y) = s := by
   classical
   let r := S.nilradical.subschemeι
-  have : IsReduced S.nilradical.subscheme := isReduced_nilradical_subscheme S
+  have : AlgebraicGeometry.IsReduced S.nilradical.subscheme := isReduced_nilradical_subscheme S
   have hsurj : Function.Surjective r := fun x =>
-    Set.mem_range.mp (by rw [S.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
+    Set.mem_range.mp (by rw [S.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
   let h := r.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective hsurj
   obtain ⟨η', rfl⟩ := hsurj η
-  have hη' : η' ∈ genericPoints S.nilradical.subscheme := (h.mem_genericPoints_iff η').mp hη
+  have hη' : η' ∈ genericPoints S.nilradical.subscheme := ((Homeomorph.mem_genericPoints_iff h η')).mp hη
   let fr := pullback.snd f r
-  have : IsSeparated fr := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f r) ‹_›
+  have : AlgebraicGeometry.IsSeparated fr := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f r) ‹_›
   have hfr : FinitePresentation fr :=
     FinitePresentation.of_isPullback (IsPullback.of_hasPullback f r) hf
-  have : LocallyOfFiniteType f := by have := hf.1; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := by have := hf.1; infer_instance
   have hdimr : topologicalKrullDim (fr.fiber η') ≤ 1 := by
-    change fr.fiberDimension η' ≤ 1
+    change (AlgebraicGeometry.Scheme.Hom.fiberDimension fr η') ≤ 1
     rw [Scheme.Hom.fiberDimension_eq_of_isPullback (IsPullback.of_hasPullback f r)]
     exact hdim
   obtain ⟨U', hηU', V, v, hvf, hvs, hvi, XV, a, pV, hsq, T, Ybar, Y, t, qbar, jY, ν, W, hrest⟩ :=
@@ -438,21 +440,21 @@ theorem exists_curveDiagram_single {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated
     exact r.isClosedEmbedding.injective.mem_set_image
   let ρ : U'.toScheme ⟶ U.toScheme := (S.nilradical.subscheme.isoOfEq hU'.symm).hom ≫ r ∣_ U
   have hρ : ρ ≫ U.ι = U'.ι ≫ r := by
-    simp only [ρ, Category.assoc, morphismRestrict_ι, Scheme.isoOfEq_hom_ι_assoc]
-  have hρci : IsClosedImmersion ρ :=
+    simp only [ρ, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.isoOfEq_hom_ι_assoc]
+  have hρci : AlgebraicGeometry.IsClosedImmersion ρ :=
     MorphismProperty.comp_mem _ _ _ inferInstance
-      (IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance U)
-  have hρs : Surjective ρ := by
+      (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance U)
+  have hρs : AlgebraicGeometry.Surjective ρ := by
     refine ⟨fun y => ?_⟩
     obtain ⟨x', hx'U, hx'⟩ := y.property
     refine ⟨⟨x', hx'U⟩, U.ι.isOpenEmbedding.injective ?_⟩
     change (ρ ≫ U.ι) ⟨x', hx'U⟩ = U.ι y
     rw [hρ]
     exact hx'
-  have hcompS : MorphismProperty.IsStableUnderComposition @Surjective.{u} :=
+  have hcompS : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Surjective.{u} :=
     ⟨fun a c ha hc => by have := ha; have := hc; infer_instance⟩
-  have hρui : UniversallyInjective ρ := inferInstance
-  have hρf : IsFinite ρ := inferInstance
+  have hρui : AlgebraicGeometry.UniversallyInjective ρ := inferInstance
+  have hρf : AlgebraicGeometry.IsFinite ρ := inferInstance
   refine ⟨U, ⟨η', hηU', rfl⟩, V, v ≫ ρ, MorphismProperty.comp_mem _ _ _ hvf hρf,
     MorphismProperty.comp_mem _ _ _ hvs hρs, MorphismProperty.comp_mem _ _ _ hvi hρui, XV,
     a ≫ pullback.fst f r, pV, ?_, T, Ybar, Y, t, qbar, jY, ν, W, hrest⟩
@@ -480,23 +482,23 @@ there are
 such that the diagram commutes: `jᵢ ≫ (Ȳᵢ ⟶ Tᵢ) = (Yᵢ ⟶ Tᵢ)` and the map `Yᵢ ⟶ X_V ⟶ V` is
 `Yᵢ ⟶ Tᵢ ⟶ V`. -/
 @[stacks 0GK7]
-theorem exists_curveDiagram_near_genericPoint {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
+theorem exists_curveDiagram_near_genericPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
     (hf : FinitePresentation f) (η : S) (hη : η ∈ genericPoints S)
     (hdim : topologicalKrullDim (f.fiber η) ≤ 1) :
-    ∃ (U : S.Opens) (_ : η ∈ U) (V : Scheme.{u}) (v : V ⟶ U.toScheme),
-      IsFinite v ∧ Surjective v ∧ UniversallyInjective v ∧
-      ∃ (XV : Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
-      ∃ (n : ℕ) (T Y Ybar : Fin n → Scheme.{u}) (t : ∀ i, T i ⟶ V) (q : ∀ i, Y i ⟶ T i)
+    ∃ (U : S.Opens) (_ : η ∈ U) (V : AlgebraicGeometry.Scheme.{u}) (v : V ⟶ U.toScheme),
+      AlgebraicGeometry.IsFinite v ∧ AlgebraicGeometry.Surjective v ∧ AlgebraicGeometry.UniversallyInjective v ∧
+      ∃ (XV : AlgebraicGeometry.Scheme.{u}) (a : XV ⟶ X) (pV : XV ⟶ V), IsPullback a pV f (v ≫ U.ι) ∧
+      ∃ (n : ℕ) (T Y Ybar : Fin n → AlgebraicGeometry.Scheme.{u}) (t : ∀ i, T i ⟶ V) (q : ∀ i, Y i ⟶ T i)
         (qbar : ∀ i, Ybar i ⟶ T i) (j : ∀ i, Y i ⟶ Ybar i) (ν : (∐ Y) ⟶ XV) (W : XV.Opens),
         (∀ i, j i ≫ qbar i = q i) ∧ (∀ i, Sigma.ι Y i ≫ ν ≫ pV = q i ≫ t i) ∧
-        IsFinite ν ∧ Surjective ν ∧
+        AlgebraicGeometry.IsFinite ν ∧ AlgebraicGeometry.Surjective ν ∧
         (∀ s : V, Dense ((pV.fiberι s) ⁻¹' (W : Set XV))) ∧
         (∀ i (s : T i), Dense (((q i).fiberι s) ⁻¹' ((Sigma.ι Y i ≫ ν) ⁻¹' (W : Set XV)))) ∧
         Stacks.Thickenings.IsThickening (ν ∣_ W) ∧
-        (∀ i, IsOpenImmersion (j i)) ∧ (∀ i, IsFinite (t i) ∧ Etale (t i)) ∧
-        (∀ i, Surjective (q i) ∧ Smooth (q i)) ∧
-        (∀ i, IsProper (qbar i) ∧ Smooth (qbar i) ∧
-          (∀ s : T i, GeometricallyConnected ((qbar i).fiberToSpecResidueField s)) ∧
+        (∀ i, AlgebraicGeometry.IsOpenImmersion (j i)) ∧ (∀ i, AlgebraicGeometry.IsFinite (t i) ∧ AlgebraicGeometry.Etale (t i)) ∧
+        (∀ i, AlgebraicGeometry.Surjective (q i) ∧ AlgebraicGeometry.Smooth (q i)) ∧
+        (∀ i, AlgebraicGeometry.IsProper (qbar i) ∧ AlgebraicGeometry.Smooth (qbar i) ∧
+          (∀ s : T i, AlgebraicGeometry.GeometricallyConnected ((qbar i).fiberToSpecResidueField s)) ∧
           ∀ s : T i, topologicalKrullDim ((qbar i).fiber s) ≤ 1) := by
   obtain ⟨U, hηU, V, v, hvf, hvs, hvi, XV, a, pV, hsq, T, Ybar, Y, t, qbar, jY, ν, W, hcomm, htf,
     hte, hqs, hqp, hqc, hqd, hj, hνf, hνs, hW, hWs⟩ := exists_curveDiagram_single f hf η hη hdim
@@ -507,3 +509,4 @@ theorem exists_curveDiagram_near_genericPoint {X S : Scheme.{u}} (f : X ⟶ S) [
 end AlgebraicGeometry
 
 end
+end Stacks

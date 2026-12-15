@@ -55,30 +55,32 @@ the mere existence of an infinite fibre, which is the form in which the contract
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (k : Type u) [Field k]
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- A separated morphism of algebraic spaces over `Spec k` is decent. -/
 private theorem isDecent_of_isSeparated
-    {X Y : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Y) {f : X ⟶ Y}
-    (hf : IsSeparated B (Spec (CommRingCat.of k)) hk f) :
-    IsDecent B (Spec (CommRingCat.of k)) hk f :=
-  isDecent_of_isReasonable B (Spec (CommRingCat.of k)) hk hX hY f
-    (isReasonable_of_isVeryReasonable B (Spec (CommRingCat.of k)) hk hX hY
-      (isVeryReasonable_of_isQuasiSeparated B (Spec (CommRingCat.of k)) hk hX hY
-        (isQuasiSeparated_of_isSeparated B (Spec (CommRingCat.of k)) hk hf)))
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Y) {f : X ⟶ Y}
+    (hf : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk f) :
+    IsDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk f :=
+  isDecent_of_isReasonable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY f
+    (isReasonable_of_isVeryReasonable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY
+      (isVeryReasonable_of_isQuasiSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY
+        (isQuasiSeparated_of_isSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hf)))
 
 /-- **An infinite fibre over a point of `|Z|` gives an infinite fibre over a closed point of
 `|Z|`, for a source proper over a field.**  Let `X` be an algebraic space over `Spec k`
@@ -90,56 +92,56 @@ Properness of `U` over `Spec k` and separatedness of `Z` give everything that
 `AlgebraicGeometry.Space.exists_isClosed_singleton_infinite_fibre` asks for: `g` is proper,
 both spaces are decent, and `|X| ≅ |U|` is a Jacobson space. -/
 theorem exists_isClosed_singleton_infinite_fibre_of_properRepresentation
-    (U : BigFppfOver B (Spec (CommRingCat.of k)) hk)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)
     (hproper : _root_.AlgebraicGeometry.IsProper (B.inclusion.map U.hom))
-    {X Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X) (e : X ≅ yoneda.obj U)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    {X Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X) (e : X ≅ yoneda.obj U)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (g : X ⟶ Z) (y : points B (Spec (CommRingCat.of k)) hk Z)
-    (hinf : {x : points B (Spec (CommRingCat.of k)) hk X |
-      pointsMap B (Spec (CommRingCat.of k)) hk X g x = y}.Infinite) :
-    ∃ w : points B (Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
-      {x : points B (Spec (CommRingCat.of k)) hk X |
-        pointsMap B (Spec (CommRingCat.of k)) hk X g x = w}.Infinite := by
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (g : X ⟶ Z) (y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hinf : {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X |
+      pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X g x = y}.Infinite) :
+    ∃ w : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X g x = w}.Infinite := by
   let := hproper
-  have hT : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+  have hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (Over.mk (𝟙 (B.obj hk)))) :=
-    isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
   have ht : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hk)) :
-      BigFppfOver B (Spec (CommRingCat.of k)) hk)) :=
+      BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)) :=
     (Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj hk)))).isTerminalObj yoneda _
   -- `g` is proper: `X` is proper over `Spec k` and `Z` is separated over it
   obtain ⟨pU, hpUeq⟩ : ∃ pU : U ⟶ (Over.mk (𝟙 (B.obj hk)) :
-      BigFppfOver B (Spec (CommRingCat.of k)) hk),
-      (BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).map pU = B.inclusion.map U.hom :=
+      BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk),
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map pU = B.inclusion.map U.hom :=
     ⟨Over.homMk U.hom, rfl⟩
   have hpUproper : _root_.AlgebraicGeometry.IsProper
-      ((BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).map pU) := by
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map pU) := by
     rw [hpUeq]
     exact hproper
-  have hpU : IsProper B (Spec (CommRingCat.of k)) hk (yoneda.map pU) :=
-    isProper_yoneda_map B (Spec (CommRingCat.of k)) hk pU hpUproper
+  have hpU : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (yoneda.map pU) :=
+    isProper_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk pU hpUproper
   have hbase : g ≫ z = e.hom ≫ yoneda.map pU := ht.hom_ext _ _
-  have hgz : IsProper B (Spec (CommRingCat.of k)) hk (g ≫ z) := by
+  have hgz : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (g ≫ z) := by
     rw [hbase]
-    exact (isProper_isIso_comp_iff B (Spec (CommRingCat.of k)) hk e.hom (yoneda.map pU)).2 hpU
-  have hgproper : IsProper B (Spec (CommRingCat.of k)) hk g :=
-    isProper_of_comp_of_isSeparated B (Spec (CommRingCat.of k)) hk hX hZ hT g z hgz hsep
+    exact (isProper_isIso_comp_iff B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.hom (yoneda.map pU)).2 hpU
+  have hgproper : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g :=
+    isProper_of_comp_of_isSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ hT g z hgz hsep
   -- both spaces are decent
   have hgdecent := isDecent_of_isSeparated B k hk hX hZ hgproper.1
   have hzdecent := isDecent_of_isSeparated B k hk hZ hT hsep
-  have hZdec : IsDecentSpace B (Spec (CommRingCat.of k)) hk Z :=
-    isDecentSpace_of_isDecent B (Spec (CommRingCat.of k)) hk hZ hT z
-      (isDecentSpace_yoneda B (Spec (CommRingCat.of k)) hk _) hzdecent
-  have hXdec : IsDecentSpace B (Spec (CommRingCat.of k)) hk X :=
-    isDecentSpace_of_isDecent B (Spec (CommRingCat.of k)) hk hX hZ g hZdec hgdecent
+  have hZdec : IsDecentSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z :=
+    isDecentSpace_of_isDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hZ hT z
+      (isDecentSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) hzdecent
+  have hXdec : IsDecentSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X :=
+    isDecentSpace_of_isDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ g hZdec hgdecent
   -- the point space of `X` is that of a scheme locally of finite type over `k`
-  have hjac := jacobsonSpace_points_of_iso B (Spec (CommRingCat.of k)) hk e
-    (jacobsonSpace_points_yoneda B (Spec (CommRingCat.of k)) hk U
+  have hjac := jacobsonSpace_points_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e
+    (jacobsonSpace_points_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U
       (jacobsonSpace_of_locallyOfFiniteType_over_field (B.inclusion.map U.hom)))
-  exact exists_isClosed_singleton_infinite_fibre B (Spec (CommRingCat.of k)) hk hX hZ g
+  exact exists_isClosed_singleton_infinite_fibre B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ g
     hgproper.2.1.1 hgproper.2.2 hXdec hZdec hjac y hinf
 
 /-- **If not all the fibres of `g` on points are finite, then the fibre over some closed point
@@ -147,20 +149,20 @@ of `|Z|` is infinite.**  This is
 `AlgebraicGeometry.Space.exists_isClosed_singleton_infinite_fibre_of_properRepresentation`
 with the point carrying the infinite fibre produced from the failure of finiteness. -/
 theorem exists_isClosed_singleton_infinite_fibre_of_not_forall_finite
-    (U : BigFppfOver B (Spec (CommRingCat.of k)) hk)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)
     (hproper : _root_.AlgebraicGeometry.IsProper (B.inclusion.map U.hom))
-    {X Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X) (e : X ≅ yoneda.obj U)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    {X Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X) (e : X ≅ yoneda.obj U)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (g : X ⟶ Z)
-    (hnot : ¬ ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk X |
-        pointsMap B (Spec (CommRingCat.of k)) hk X g x = y}.Finite) :
-    ∃ w : points B (Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
-      {x : points B (Spec (CommRingCat.of k)) hk X |
-        pointsMap B (Spec (CommRingCat.of k)) hk X g x = w}.Infinite := by
+    (hnot : ¬ ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X g x = y}.Finite) :
+    ∃ w : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X g x = w}.Infinite := by
   obtain ⟨y, hy⟩ := not_forall.1 hnot
   exact exists_isClosed_singleton_infinite_fibre_of_properRepresentation B k hk U hproper hX e hZ
     z hsep g y hy
@@ -168,3 +170,4 @@ theorem exists_isClosed_singleton_infinite_fibre_of_not_forall_finite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

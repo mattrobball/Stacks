@@ -35,15 +35,17 @@ argument of the source
 * [Stacks Project, Tag 0DUX](https://stacks.math.columbia.edu/tag/0DUX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DUX.** Let `p : 𝒳 ⟶ Y` be a 1-morphism from an algebraic stack to an algebraic
 space such that the inertia `I_𝒳 ⟶ 𝒳` is finite, `Y` is locally Noetherian and `p` is locally
@@ -55,7 +57,7 @@ theorem isLocallyOfFiniteType_of_isCategoricalModuliSpace_of_isFinite_inertia
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hI : AlgebraicStacks.IsFinite B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳))
     (Y : AlgebraicSpaces B S hS)
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (M : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -93,3 +95,4 @@ theorem isLocallyOfFiniteType_of_isCategoricalModuliSpace_of_isFinite_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

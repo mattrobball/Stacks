@@ -52,13 +52,15 @@ topology of `C_{B/A}` is chaotic, so no sheafification intervenes.
 * [Stacks Project, Tag 08QF](https://stacks.math.columbia.edu/tag/08QF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -184,3 +186,4 @@ theorem isZero_leftDerivedColim_symmetricPower_polynomialCotangent_of_surjective
 end CommAlgCat
 
 end
+end Stacks

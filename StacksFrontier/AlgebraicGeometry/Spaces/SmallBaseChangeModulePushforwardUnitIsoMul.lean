@@ -34,8 +34,8 @@ a ring homomorphism.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -59,8 +59,8 @@ variable {C : Type u₀} [Category.{v₀} C] {J : GrothendieckTopology C}
 value of the morphism on the sheafification-unit image of their tensor. -/
 private abbrev tensorHomPairing {A B N : SheafOfModules.{w₀} (Tensor.ringSheaf O)}
     (t : ((Tensor.sheafTensor O).obj A).obj B ⟶ N) :
-    moduleSheaf (Tensor.ringSheaf O) A ⨯ moduleSheaf (Tensor.ringSheaf O) B ⟶
-      moduleSheaf (Tensor.ringSheaf O) N :=
+    CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) A ⨯ CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) N :=
   pairingOfTensorHom (hO := (Tensor.ringSheaf O).property) (tensorHomEquivPresheafTensorHom t)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [J.HasSheafCompose (forget RingCat)]
@@ -92,7 +92,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [J.HasSheafCompose (for
 private theorem tensorHomPairing_comp {A B N N' : SheafOfModules.{w₀} (Tensor.ringSheaf O)}
     (t : ((Tensor.sheafTensor O).obj A).obj B ⟶ N) (m : N ⟶ N') :
     tensorHomPairing (t ≫ m) =
-      tensorHomPairing t ≫ (moduleSheafFunctor (Tensor.ringSheaf O)).map m :=
+      tensorHomPairing t ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf O)).map m :=
   (congrArg (pairingOfTensorHom (hO := (Tensor.ringSheaf O).property))
     (tensorHomEquivPresheafTensorHom_naturality t m)).trans
     (pairingOfTensorHom_comp (hO := (Tensor.ringSheaf O).property) _ m)
@@ -109,31 +109,31 @@ private theorem pairingOfTensorHom_tensorHom_comp
     {A A' B B' N : SheafOfModules.{w₀} (commRingSheaf J P hP)}
     (u : A ⟶ A') (v : B ⟶ B') (t : A'.val ⊗ B'.val ⟶ N.val) :
     pairingOfTensorHom (hO := hP) (PresheafOfModules.tensorHom (O := P) u.val v.val ≫ t) =
-      prod.map ((moduleSheafFunctor (commRingSheaf J P hP)).map u)
-          ((moduleSheafFunctor (commRingSheaf J P hP)).map v) ≫
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map u)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map v) ≫
         pairingOfTensorHom (hO := hP) t := by
   refine hom_ext_prod fun V a b ↦ ?_
-  have e1 : (sectionsFunctor J V).map (pairingOfTensorHom (hO := hP)
-        (PresheafOfModules.tensorHom (O := P) u.val v.val ≫ t)) (Functor.prodObjMk a b) =
+  have e1 : (CategoryTheory.Sheaf.sectionsFunctor J V).map (pairingOfTensorHom (hO := hP)
+        (PresheafOfModules.tensorHom (O := P) u.val v.val ≫ t)) (CategoryTheory.Functor.prodObjMk a b) =
       t.app V (u.val.app V a ⊗ₜ[(P ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀}).obj V]
         v.val.app V b) :=
     pairingApp_pairingOfTensorHom (hO := hP) _ V a b
-  have e2 : (sectionsFunctor J V).map (pairingOfTensorHom (hO := hP) t)
-        (Functor.prodObjMk ((sectionsFunctor J V).map
-          ((moduleSheafFunctor (commRingSheaf J P hP)).map u) a)
-          ((sectionsFunctor J V).map ((moduleSheafFunctor (commRingSheaf J P hP)).map v) b)) =
+  have e2 : (CategoryTheory.Sheaf.sectionsFunctor J V).map (pairingOfTensorHom (hO := hP) t)
+        (CategoryTheory.Functor.prodObjMk ((CategoryTheory.Sheaf.sectionsFunctor J V).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map u) a)
+          ((CategoryTheory.Sheaf.sectionsFunctor J V).map ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map v) b)) =
       t.app V (u.val.app V a ⊗ₜ[(P ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀}).obj V]
         v.val.app V b) :=
     pairingApp_pairingOfTensorHom (hO := hP) t V _ _
-  have hp : (sectionsFunctor J V).map (prod.map ((moduleSheafFunctor (commRingSheaf J P hP)).map u)
-        ((moduleSheafFunctor (commRingSheaf J P hP)).map v)) (Functor.prodObjMk a b) =
-      Functor.prodObjMk ((sectionsFunctor J V).map
-          ((moduleSheafFunctor (commRingSheaf J P hP)).map u) a)
-        ((sectionsFunctor J V).map ((moduleSheafFunctor (commRingSheaf J P hP)).map v) b) := by
-    rw [Functor.map_prodMap_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  have hp : (CategoryTheory.Sheaf.sectionsFunctor J V).map (prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map u)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map v)) (CategoryTheory.Functor.prodObjMk a b) =
+      CategoryTheory.Functor.prodObjMk ((CategoryTheory.Sheaf.sectionsFunctor J V).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map u) a)
+        ((CategoryTheory.Sheaf.sectionsFunctor J V).map ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J P hP)).map v) b) := by
+    rw [CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
   refine e1.trans (e2.symm.trans ?_)
-  refine Eq.trans ?_ ((sectionsFunctor J V).map_comp_apply _ _ _).symm
-  exact congrArg ((sectionsFunctor J V).map (pairingOfTensorHom (hO := hP) t)) hp.symm
+  refine Eq.trans ?_ ((CategoryTheory.Sheaf.sectionsFunctor J V).map_comp_apply _ _ _).symm
+  exact congrArg ((CategoryTheory.Sheaf.sectionsFunctor J V).map (pairingOfTensorHom (hO := hP) t)) hp.symm
 
 end Pairing
 
@@ -144,8 +144,8 @@ private theorem tensorHomPairing_map_comp_obj_map_comp
     (u : A ⟶ A') (v : B ⟶ B') (t : ((Tensor.sheafTensor O).obj A').obj B' ⟶ N) :
     tensorHomPairing (((Tensor.sheafTensor O).map u).app B ≫
         ((Tensor.sheafTensor O).obj A').map v ≫ t) =
-      prod.map ((moduleSheafFunctor (Tensor.ringSheaf O)).map u)
-          ((moduleSheafFunctor (Tensor.ringSheaf O)).map v) ≫ tensorHomPairing t := by
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf O)).map u)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf O)).map v) ≫ tensorHomPairing t := by
   have h1 : tensorHomEquivPresheafTensorHom (((Tensor.sheafTensor O).map u).app B ≫
         ((Tensor.sheafTensor O).obj A').map v ≫ t) =
       PresheafOfModules.tensorHom (O := O.obj) u.val (𝟙 B.val) ≫
@@ -202,7 +202,7 @@ section RingedSite
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -219,9 +219,9 @@ of the underlying morphism. -/
 private theorem moduleSheafFunctor_map_pushforwardModules_map_eq_pushforward_map
     {M N : SheafOfModules.{w} (Tensor.ringSheaf X.O)}
     (α : M ⟶ N) :
-    (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map α) =
-      f.toToposHom.pushforward.map ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map α) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map α) =
+      f.toToposHom.pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map α) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The pairing of the transpose of `f^*μ ≫ β`. -/
 private theorem tensorHomPairing_homEquiv_pullbackModules_map_comp
@@ -230,7 +230,7 @@ private theorem tensorHomPairing_homEquiv_pullbackModules_map_comp
     (μ : ((Tensor.sheafTensor Y.O).obj F).obj F ⟶ F) (β : f.pullbackModules.obj F ⟶ F') :
     tensorHomPairing ((pullbackAdjPushforwardModules f).homEquiv _ _
         (f.pullbackModules.map μ ≫ β)) =
-      tensorHomPairing μ ≫ (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      tensorHomPairing μ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β) :=
   (congrArg tensorHomPairing (((pullbackAdjPushforwardModules f).homEquiv_naturality_left μ β).trans
     (congrArg (μ ≫ ·) ((pullbackAdjPushforwardModules f).homEquiv_unit F F' β)))).trans
@@ -245,12 +245,12 @@ private theorem tensorHomPairing_homEquiv_pullbackTensorIso_comp
         ((pullbackTensorIso f).hom.app (F, F) ≫
           ((Tensor.sheafTensor X.O).map β).app (f.pullbackModules.obj F) ≫
           ((Tensor.sheafTensor X.O).obj F').map β ≫ μ')) =
-      prod.map ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β))
-          ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β)) ≫
         (PreservesLimitPair.iso f.toToposHom.pushforward
-          (moduleSheaf (Tensor.ringSheaf X.O) F') (moduleSheaf (Tensor.ringSheaf X.O) F')).inv ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F') (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F')).inv ≫
         f.toToposHom.pushforward.map (tensorHomPairing μ') := by
   have s1 := (pullbackAdjPushforwardModules f).homEquiv_naturality_right
     ((pullbackTensorIso f).hom.app (F, F))
@@ -264,11 +264,11 @@ private theorem tensorHomPairing_homEquiv_pullbackTensorIso_comp
     (congrArg (pairingOfTensorHom (hO := (Tensor.ringSheaf Y.O).property))
       (tensorHomEquivPresheafTensorHom_eq_unit_comp _)).trans s3
   have s5 : tensorSectionPairing (f.pullbackModules.obj F) (f.pullbackModules.obj F) ≫
-      (moduleSheafFunctor (Tensor.ringSheaf X.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map
         (((Tensor.sheafTensor X.O).map β).app (f.pullbackModules.obj F) ≫
           ((Tensor.sheafTensor X.O).obj F').map β ≫ μ') =
-      prod.map ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map β)
-        ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map β) ≫ tensorHomPairing μ' :=
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map β)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map β) ≫ tensorHomPairing μ' :=
     (congrArg (· ≫ _) (tensorSectionPairing_eq_pairingOfTensorHom_unit _ _)).trans <|
       (pairingOfTensorHom_comp (hO := (Tensor.ringSheaf X.O).property) _ _).symm.trans
       ((congrArg (pairingOfTensorHom (hO := (Tensor.ringSheaf X.O).property))
@@ -278,14 +278,14 @@ private theorem tensorHomPairing_homEquiv_pullbackTensorIso_comp
     ((congrArg (fun z => tensorHomPairing z ≫ _) s2).trans ((congrArg (· ≫ _) s3').trans
       (congrArg (_ ≫ ·)
         (moduleSheafFunctor_map_pushforwardModules_map_eq_pushforward_map f _)))))).trans ?_
-  have hf : (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+  have hf : (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F) ≫
-      f.toToposHom.pushforward.map ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map β) =
-      (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      f.toToposHom.pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map β) =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β) :=
     (congrArg (_ ≫ ·)
         (moduleSheafFunctor_map_pushforwardModules_map_eq_pushforward_map f β).symm).trans
-      ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map_comp _ _).symm
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map_comp _ _).symm
   refine (prodMap_comp_iso_inv_comp_map_comp_map f.toToposHom.pushforward _ _ _ _ _ s5).trans ?_
   exact congrArg (fun z => prod.map z z ≫ _) hf
 
@@ -298,14 +298,14 @@ private theorem pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_tensorHomP
     (F' : SheafOfModules.{w} (Tensor.ringSheaf X.O))
     (μ : ((Tensor.sheafTensor Y.O).obj F).obj F ⟶ F)
     (μ' : ((Tensor.sheafTensor X.O).obj F').obj F' ⟶ F') (β : f.pullbackModules.obj F ⟶ F')
-    (h : tensorHomPairing μ ≫ (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+    (h : tensorHomPairing μ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β) =
-      prod.map ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β))
-          ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β)) ≫
         (PreservesLimitPair.iso f.toToposHom.pushforward
-          (moduleSheaf (Tensor.ringSheaf X.O) F') (moduleSheaf (Tensor.ringSheaf X.O) F')).inv ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F') (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F')).inv ≫
         f.toToposHom.pushforward.map (tensorHomPairing μ')) :
     f.pullbackModules.map μ ≫ β =
       (pullbackTensorIso f).hom.app (F, F) ≫
@@ -338,23 +338,23 @@ private theorem natural_family_iso_inv_prodObjMk {U : C₁ᵒᵖ} {Q : D₁ᵒ�
       θ F' ((G.map m).hom.app U x) = m.hom.app Q (θ F x))
     {F : Sheaf K (Type w₁)} (x y : (G.obj F).obj.obj U) :
     θ (F ⨯ F) ((PreservesLimitPair.iso G F F).inv.hom.app U
-        (Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) x y)) =
-      Functor.prodObjMk (P := sectionsFunctor.{w₁} K Q) (θ F x) (θ F y) := by
-  refine Functor.prodObjMk_ext (P := sectionsFunctor.{w₁} K Q) ?_ ?_
+        (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) x y)) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} K Q) (θ F x) (θ F y) := by
+  refine CategoryTheory.Functor.prodObjMk_ext (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} K Q) ?_ ?_
   · refine (hθ prod.fst _).symm.trans ?_
-    refine Eq.trans ?_ (Functor.map_fst_prodObjMk (P := sectionsFunctor.{w₁} K Q) _ _).symm
+    refine Eq.trans ?_ (CategoryTheory.Functor.map_fst_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} K Q) _ _).symm
     refine congrArg (θ F) ?_
-    have h := congrArg (fun t => (sectionsFunctor.{w₁} J U).map t
-      (Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) x y))
+    have h := congrArg (fun t => (CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U).map t
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) x y))
       (PreservesLimitPair.iso_inv_fst G F F)
-    exact h.trans (Functor.map_fst_prodObjMk (P := sectionsFunctor.{w₁} J U) x y)
+    exact h.trans (CategoryTheory.Functor.map_fst_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) x y)
   · refine (hθ prod.snd _).symm.trans ?_
-    refine Eq.trans ?_ (Functor.map_snd_prodObjMk (P := sectionsFunctor.{w₁} K Q) _ _).symm
+    refine Eq.trans ?_ (CategoryTheory.Functor.map_snd_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} K Q) _ _).symm
     refine congrArg (θ F) ?_
-    have h := congrArg (fun t => (sectionsFunctor.{w₁} J U).map t
-      (Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) x y))
+    have h := congrArg (fun t => (CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U).map t
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) x y))
       (PreservesLimitPair.iso_inv_snd G F F)
-    exact h.trans (Functor.map_snd_prodObjMk (P := sectionsFunctor.{w₁} J U) x y)
+    exact h.trans (CategoryTheory.Functor.map_snd_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) x y)
 
 /-- **A morphism into `G` of sheaves of sets is multiplicative as soon as it is so after a jointly
 injective natural family of projections.**  For pairings `m : A ⨯ A ⟶ A` and
@@ -370,19 +370,19 @@ private theorem comp_eq_prodMap_comp_iso_inv_comp_map_of_natural_family
     {A : Sheaf J (Type w₁)} {A' : Sheaf K (Type w₁)} (m : A ⨯ A ⟶ A) (m' : A' ⨯ A' ⟶ A')
     (ξ : A ⟶ G.obj A')
     (h : ∀ (U : C₁ᵒᵖ) (j : ι U) (a b : A.obj.obj U),
-      θ U j A' (ξ.hom.app U (m.hom.app U (Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) a b))) =
-        m'.hom.app (Qj U j) (Functor.prodObjMk (P := sectionsFunctor.{w₁} K (Qj U j))
+      θ U j A' (ξ.hom.app U (m.hom.app U (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) a b))) =
+        m'.hom.app (Qj U j) (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} K (Qj U j))
           (θ U j A' (ξ.hom.app U a)) (θ U j A' (ξ.hom.app U b)))) :
     m ≫ ξ = prod.map ξ ξ ≫ (PreservesLimitPair.iso G A' A').inv ≫ G.map m' := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  obtain ⟨a, b, rfl⟩ : ∃ a b, s = Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) a b :=
-    ⟨_, _, (Functor.prodObjMk_map_fst_map_snd s).symm⟩
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  obtain ⟨a, b, rfl⟩ : ∃ a b, s = CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) a b :=
+    ⟨_, _, (CategoryTheory.Functor.prodObjMk_map_fst_map_snd s).symm⟩
   refine hinj U _ _ fun j => ?_
   refine (h U j a b).trans ?_
-  have hp : (sectionsFunctor.{w₁} J U).map (prod.map ξ ξ)
-      (Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) a b) =
-      Functor.prodObjMk (P := sectionsFunctor.{w₁} J U) (ξ.hom.app U a) (ξ.hom.app U b) := by
-    rw [Functor.map_prodMap_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  have hp : (CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U).map (prod.map ξ ξ)
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) a b) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₁} J U) (ξ.hom.app U a) (ξ.hom.app U b) := by
+    rw [CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
     rfl
   rw [Functor.map_comp_apply, Functor.map_comp_apply, hp]
   exact ((hθ U j m' _).trans (congrArg (m'.hom.app (Qj U j))
@@ -394,7 +394,7 @@ section Combined
 
 universe v₃ u₃ v₄ u₄ w₃
 
-variable {X : RingedSite.{u₃, v₃, w₃}} {Y : RingedSite.{u₄, v₄, w₃}}
+variable {X : AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}} {Y : AlgebraicGeometry.RingedSite.{u₄, v₄, w₃}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₃} RingCat.{w₃})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₃} RingCat.{w₃})]
   [X.J.HasSheafCompose (forget RingCat.{w₃})] [Y.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -420,17 +420,17 @@ private theorem pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_natural_fa
     (hinj : ∀ (U : Y.Cᵒᵖ) {P : Sheaf X.J (Type w₃)}
       (x y : (f.toToposHom.pushforward.obj P).obj.obj U),
       (∀ j, θ U j P x = θ U j P y) → x = y)
-    (h : ∀ (U : Y.Cᵒᵖ) (j : ι U) (a b : (moduleSheaf (Tensor.ringSheaf Y.O) F).obj.obj U),
-      θ U j _ (((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+    (h : ∀ (U : Y.Cᵒᵖ) (j : ι U) (a b : (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F).obj.obj U),
+      θ U j _ (((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
           ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β)).hom.app U
         ((tensorHomPairing μ).hom.app U
-          (Functor.prodObjMk (P := sectionsFunctor.{w₃} Y.J U) a b))) =
+          (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₃} Y.J U) a b))) =
         (tensorHomPairing μ').hom.app (Qj U j)
-          (Functor.prodObjMk (P := sectionsFunctor.{w₃} X.J (Qj U j))
-            (θ U j _ (((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+          (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w₃} X.J (Qj U j))
+            (θ U j _ (((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
               ((pullbackAdjPushforwardModules f).unit.app F ≫
                 (pushforwardModules f).map β)).hom.app U a))
-            (θ U j _ (((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+            (θ U j _ (((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
               ((pullbackAdjPushforwardModules f).unit.app F ≫
                 (pushforwardModules f).map β)).hom.app U b)))) :
     f.pullbackModules.map μ ≫ β =
@@ -440,7 +440,7 @@ private theorem pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_natural_fa
   pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_tensorHomPairing f F F' μ μ' β
     (comp_eq_prodMap_comp_iso_inv_comp_map_of_natural_family f.toToposHom.pushforward ι Qj θ hθ
       hinj (tensorHomPairing μ) (tensorHomPairing μ')
-      ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F ≫ (pushforwardModules f).map β)) h)
 
 end Combined
@@ -449,86 +449,86 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Charts
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The cartesian index of the base-changed chart diagram is the base-changed chart. -/
-private theorem indexOfChartDiagram_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
-    indexOfChartDiagram B S hS f (smallBaseChangeDiagram f hf V) =
-      smallBaseChangeIndex B S hS f hf V := by
-  unfold indexOfChartDiagram smallBaseChangeIndex
-  rw [← chartLift_smallBaseChangeDiagram]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.indexOfChartDiagram_smallBaseChangeDiagram (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS f (Stacks.AlgebraicGeometry.Space.smallBaseChangeDiagram f hf V) =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V := by
+  unfold Stacks.AlgebraicGeometry.Space.indexOfChartDiagram Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex
+  rw [← Stacks.AlgebraicGeometry.Space.chartLift_smallBaseChangeDiagram]
 
 /-- The canonical map of sections of a direct image at the base-changed chart diagram is the
 comparison `AlgebraicGeometry.Space.modulePushforwardChartIso` with the base-change direct
 image. -/
-private theorem modulePushforwardCounitApp_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.obj X.property)
-    (V : SmallEtale B S hS Y.obj) (x : ((modulePushforward B S hS f).obj K).val.obj (op V)) :
-    modulePushforwardCounitApp B S hS f K (smallBaseChangeDiagram f hf V) x =
-      ((modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V) x := by
-  refine Eq.trans ?_ (modulePushforwardChartIso_hom_app_chartSetProj B S hS f hf K V x).symm
-  refine Eq.trans ?_ (chartSetProj_eq_moduleChartProjection B S hS f hf _ V x).symm
-  have key : ∀ (j j' : StructuredArrow (op (chartBaseChange B S hS f V))
-      (comparisonFunctor B S hS X).op) (_ : j = j'),
-      HEq ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X K) x)
-        ((moduleChartProjection B S hS f V j').app (moduleSetSheaf B S hS X K) x) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_smallBaseChangeDiagram (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (x : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj K).val.obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS f K (Stacks.AlgebraicGeometry.Space.smallBaseChangeDiagram f hf V) x =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V) x := by
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_chartSetProj B S hS f hf K V x).symm
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.chartSetProj_eq_moduleChartProjection B S hS f hf _ V x).symm
+  have key : ∀ (j j' : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op) (_ : j = j'),
+      HEq ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j).app (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X K) x)
+        ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS f V j').app (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS X K) x) := by
     intro j j' e; subst e; rfl
-  exact eq_of_heq (key _ _ (indexOfChartDiagram_smallBaseChangeDiagram f hf V))
+  exact eq_of_heq (key _ _ (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram_smallBaseChangeDiagram f hf V))
 
 end Charts
 
 section Pairing
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The pairing of the multiplication of `f_*𝒪_Y` is the product of sections.** -/
-private theorem tensorHomPairing_pushforwardUnitTensorMulHom_hom_app (f : Y ⟶ X)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a b : (chartBaseChangeStructureModule B S hS f hf).val.obj V) :
-    (Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X).O)
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS f hf)))).hom.app V
-        (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) V)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.tensorHomPairing_pushforwardUnitTensorMulHom_hom_app (f : Y ⟶ X)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (a b : (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS f hf).val.obj V) :
+    (Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS f hf)))).hom.app V
+        (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) V)
           a b) =
-      pushforwardUnitScale (𝟙 (chartBaseChangeStructureModule B S hS f hf)) (V := V.unop) a b := by
+      Stacks.AlgebraicGeometry.Space.pushforwardUnitScale (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS f hf)) (V := V.unop) a b := by
   have h1 : Stacks.SheafOfModules.tensorHomEquivPresheafTensorHom
-      (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS f hf))) =
-        pushforwardUnitTensorMulPresheafHom (𝟙 (chartBaseChangeStructureModule B S hS f hf)) :=
+      (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS f hf))) =
+        Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulPresheafHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS f hf)) :=
     Equiv.apply_symm_apply Stacks.SheafOfModules.tensorHomEquivPresheafTensorHom _
   refine (Stacks.SheafOfModules.pairingApp_pairingOfTensorHom
-      (J := SmallEtale.topology B S hS X.obj)
-    (O := (smallEtaleRingedTopos B S hS X).O.obj) _ V a b).trans ?_
-  exact congrArg (fun t => t.app V (a ⊗ₜ[(smallEtaleRingedTopos B S hS X).O.obj.obj V] b)) h1
+      (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) _ V a b).trans ?_
+  exact congrArg (fun t => t.app V (a ⊗ₜ[(Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj V] b)) h1
 
 end Pairing
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} {π : Y ⟶ X} {g : X' ⟶ X} {π' : Y' ⟶ X'}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {π : Y ⟶ X} {g : X' ⟶ X} {π' : Y' ⟶ X'}
   {g' : Y' ⟶ Y}
 
 /-- A composite of morphisms of modules on a section. -/
-private theorem comp_val_app_apply_ringedSiteObj {Z : AlgebraicSpaces B S hS}
-    {M N P : Modules.{u, u} B S hS Z.obj Z.property}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_val_app_apply_ringedSiteObj {Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {M N P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property}
     (b : M ⟶ N) (c : N ⟶
-        P) (U : (smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ) (x : M.val.obj U) :
+        P) (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ) (x : M.val.obj U) :
     (b ≫ c).val.app U x = c.val.app U (b.val.app U x) := rfl
 
 /-- **Reading a factored morphism on a section**, with every morphism a variable: if
 `β = (b₁ ≫ b₂ ≫ b₃) ≫ b₄` and `b₃ ≫ b₄ = c₃ ≫ c₄`, then `β x = c₄ (c₃ (b₂ (b₁ x)))`. -/
-private theorem val_app_eq_of_eq_comp {Z : AlgebraicSpaces B S hS}
-    {M₁ M₂ M₃ M₄ M₅ N : Modules.{u, u} B S hS Z.obj Z.property} (β : M₁ ⟶ M₅)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.val_app_eq_of_eq_comp {Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {M₁ M₂ M₃ M₄ M₅ N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property} (β : M₁ ⟶ M₅)
     (b₁ : M₁ ⟶ M₂) (b₂ : M₂ ⟶ M₃) (b₃ : M₃ ⟶ M₄) (b₄ : M₄ ⟶ M₅) (c₃ : M₃ ⟶ N) (c₄ : N ⟶ M₅)
     (h : β = (b₁ ≫ b₂ ≫ b₃) ≫ b₄) (hn : c₃ ≫ c₄ = b₃ ≫ b₄)
-    (U : (smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ)
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ)
     (x : M₁.val.obj U) (z : M₃.val.obj U) (hz : b₂.val.app U (b₁.val.app U x) = z) :
     β.val.app U x = c₄.val.app U (c₃.val.app U z) := by
   subst h hz
@@ -536,102 +536,102 @@ private theorem val_app_eq_of_eq_comp {Z : AlgebraicSpaces B S hS}
 
 /-- The comparison `AlgebraicGeometry.Space.modulePushforwardChartIso` after its inverse, on a
 section over a chart. -/
-private theorem chartIso_hom_app_val_app_inv_app_val_app (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.obj X.property)
-    (V : SmallEtale B S hS Y.obj)
-    (y : ((smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj K).val.obj (op V)) :
-    ((modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V)
-      (((modulePushforwardChartIso B S hS f hf).inv.app K).val.app (op V) y) = y := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartIso_hom_app_val_app_inv_app_val_app (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (y : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj K).val.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V)
+      (((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).inv.app K).val.app (op V) y) = y := by
   exact congrArg (fun t => t.val.app (op V) y)
-    (Iso.inv_hom_id_app (modulePushforwardChartIso B S hS f hf) K)
+    (Iso.inv_hom_id_app (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf) K)
 
 /-- The unit section of a module pullback is natural in the module. -/
-private theorem modulePullbackUnitSection_val_app_eq_modulePullback_map_val_app
-    {Z W : AlgebraicSpaces B S hS}
-    (f : Z ⟶ W) {M N : Modules.{u, u} B S hS W.obj W.property} (φ : M ⟶ N)
-    (d : ChartDiagram B S hS Z.obj W.obj f.hom) (s : M.val.obj (op d.V)) :
-    modulePullbackUnitSection B S hS f N d (φ.val.app (op d.V) s) =
-      ((modulePullback B S hS f).map φ).val.app (op d.U)
-        (modulePullbackUnitSection B S hS f M d s) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection_val_app_eq_modulePullback_map_val_app
+    {Z W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (f : Z ⟶ W) {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property} (φ : M ⟶ N)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Z.obj W.obj f.hom) (s : M.val.obj (op d.V)) :
+    Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS f N d (φ.val.app (op d.V) s) =
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map φ).val.app (op d.U)
+        (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS f M d s) := by
   have hunit := congrArg
-    (fun a : M ⟶ (modulePushforward B S hS f).obj ((modulePullback B S hS f).obj N) =>
-      a.val.app (op d.V) s) ((modulePullbackAdjunction B S hS f).unit.naturality φ)
-  exact (congrArg (modulePushforwardCounitApp B S hS f
-      ((modulePullback B S hS f).obj N) d) hunit).trans
-    (modulePushforwardCounitApp_map B S hS f ((modulePullback B S hS f).map φ) d _)
+    (fun a : M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj N) =>
+      a.val.app (op d.V) s) ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.naturality φ)
+  exact (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS f
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj N) d) hunit).trans
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_map B S hS f ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map φ) d _)
 
 /-- **The affine base change map on the unit section of a chart section, read at the
 base-changed chart**: through the comparisons with the base-change direct images, the base
 change map `g^*(π_*K) ⟶ π'_*((g')^*K)` sends the unit section along `g` at `d` of a section `y`
 over `d.V ×_X Y` to the unit section along `g'` of `y` at the chart square of `d`. -/
-private theorem chartIso_moduleBaseChangeMap_modulePullbackUnitSection
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartIso_moduleBaseChangeMap_modulePullbackUnitSection
     (comm : g' ≫ π = π' ≫ g) (hπ : yoneda.relativelyRepresentable π.hom)
-    (hπ' : yoneda.relativelyRepresentable π'.hom) (K : Modules.{u, u} B S hS Y.obj Y.property)
-    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
-    (y : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj K).val.obj (op d.V)) :
-    ((modulePushforwardChartIso B S hS π' hπ').hom.app ((modulePullback B S hS g').obj K)).val.app
-        (op d.U) (((moduleBaseChangeMap π g π' g' comm).app K).val.app (op d.U)
-          (((modulePullback B S hS g).map
-            ((modulePushforwardChartIso B S hS π hπ).inv.app K)).val.app
-              (op d.U) (modulePullbackUnitSection B S hS g _ d y))) =
-      modulePullbackUnitSection B S hS g' K
-        (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) y := by
+    (hπ' : yoneda.relativelyRepresentable π'.hom) (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom)
+    (y : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj K).val.obj (op d.V)) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π' hπ').hom.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj K)).val.app
+        (op d.U) (((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap π g π' g' comm).app K).val.app (op d.U)
+          (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).map
+            ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π hπ).inv.app K)).val.app
+              (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g _ d y))) =
+      Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g' K
+        (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) y := by
   obtain ⟨s, hs⟩ :
-      ∃ s, ((modulePushforwardChartIso B S hS π hπ).inv.app K).val.app (op d.V) y = s :=
+      ∃ s, ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π hπ).inv.app K).val.app (op d.V) y = s :=
     ⟨_, rfl⟩
-  have e2 : ((modulePullback B S hS g).map
-        ((modulePushforwardChartIso B S hS π hπ).inv.app K)).val.app
-        (op d.U) (modulePullbackUnitSection B S hS g _ d y) =
-      modulePullbackUnitSection B S hS g ((modulePushforward B S hS π).obj K) d s :=
-    hs ▸ (modulePullbackUnitSection_val_app_eq_modulePullback_map_val_app g _ d y).symm
-  have e3 := (modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
-    ((modulePullback B S hS g').obj K) d.U (((moduleBaseChangeMap π g π' g' comm).app K).val.app
-      (op d.U) (modulePullbackUnitSection B S hS g ((modulePushforward B S hS π).obj K) d s))).symm
-  have e4 := counitApp_val_app_moduleBaseChangeMap_modulePullbackUnitSection B S hS g' π' π g K
+  have e2 : ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).map
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π hπ).inv.app K)).val.app
+        (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g _ d y) =
+      Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π).obj K) d s :=
+    hs ▸ (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection_val_app_eq_modulePullback_map_val_app g _ d y).symm
+  have e3 := (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj K) d.U (((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap π g π' g' comm).app K).val.app
+      (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π).obj K) d s))).symm
+  have e4 := Stacks.AlgebraicGeometry.Space.counitApp_val_app_moduleBaseChangeMap_modulePullbackUnitSection B S hS g' π' π g K
     hπ hπ' d comm s
-  have e5 : modulePushforwardCounitApp B S hS π K (smallBaseChangeDiagram π hπ d.V) s = y := by
-    rw [modulePushforwardCounitApp_smallBaseChangeDiagram π hπ K d.V s, ← hs]
-    exact chartIso_hom_app_val_app_inv_app_val_app π hπ K d.V y
-  refine (congrArg (fun z => ((modulePushforwardChartIso B S hS π' hπ').hom.app
-    ((modulePullback B S hS g').obj K)).val.app (op d.U)
-      (((moduleBaseChangeMap π g π' g' comm).app K).val.app (op d.U) z)) e2).trans ?_
-  exact e3.trans (e4.trans (congrArg (modulePullbackUnitSection B S hS g' K
-    (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm)) e5))
+  have e5 : Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS π K (Stacks.AlgebraicGeometry.Space.smallBaseChangeDiagram π hπ d.V) s = y := by
+    rw [Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_smallBaseChangeDiagram π hπ K d.V s, ← hs]
+    exact Stacks.AlgebraicGeometry.Space.chartIso_hom_app_val_app_inv_app_val_app π hπ K d.V y
+  refine (congrArg (fun z => ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π' hπ').hom.app
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj K)).val.app (op d.U)
+      (((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap π g π' g' comm).app K).val.app (op d.U) z)) e2).trans ?_
+  exact e3.trans (e4.trans (congrArg (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g' K
+    (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm)) e5))
 
 /-- The direct image of `(g')^*𝒪_Y ≅ 𝒪_{Y'}` read at the base-changed chart. -/
-private theorem chartIso_modulePushforward_map_modulePullbackUnitIso_hom
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartIso_modulePushforward_map_modulePullbackUnitIso_hom
     (comm : g' ≫ π = π' ≫ g) (hπ : yoneda.relativelyRepresentable π.hom)
-    (hπ' : yoneda.relativelyRepresentable π'.hom) (d : ChartDiagram B S hS X'.obj X.obj g.hom)
-    (a : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
-      (SheafOfModules.unit (structureRingSheaf B S hS Y))).val.obj (op d.V))
-    (z : ((modulePushforward B S hS π').obj
-      ((modulePullback B S hS g').obj (SheafOfModules.unit (structureRingSheaf B S hS Y)))).val.obj
+    (hπ' : yoneda.relativelyRepresentable π'.hom) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom)
+    (a : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))).val.obj (op d.V))
+    (z : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π').obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)))).val.obj
         (op d.U))
-    (hL : ((modulePushforwardChartIso B S hS π' hπ').hom.app
-      ((modulePullback B S hS g').obj (SheafOfModules.unit (structureRingSheaf B S hS Y)))).val.app
-        (op d.U) z = modulePullbackUnitSection B S hS g'
-          (SheafOfModules.unit (structureRingSheaf B S hS Y))
-          (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a) :
-    ((modulePushforwardChartIso B S hS π' hπ').hom.app
+    (hL : ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π' hπ').hom.app
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)))).val.app
+        (op d.U) z = Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g'
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))
+          (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π' hπ').hom.app
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y'.obj Y'.property).O))).val.app (op d.U)
-        (((modulePushforward B S hS π').map (modulePullbackUnitIso B S hS g').hom).val.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y'.obj Y'.property).O))).val.app (op d.U)
+        (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π').map (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom).val.app
           (op d.U) z) =
-      chartDiagramPullback B S hS g' (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a := by
-  have e6 := (modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
+      Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g' (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a := by
+  have e6 := (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
     (SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y'.obj Y'.property).O)) d.U
-    (((modulePushforward B S hS π').map (modulePullbackUnitIso B S hS g').hom).val.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y'.obj Y'.property).O)) d.U
+    (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π').map (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom).val.app
       (op d.U) z)).symm
-  have e6' := modulePushforwardCounitApp_map B S hS π' (modulePullbackUnitIso B S hS g').hom
-    (smallBaseChangeDiagram π' hπ' d.U) z
-  have e6'' := modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
-    ((modulePullback B S hS g').obj (SheafOfModules.unit (structureRingSheaf B S hS Y))) d.U z
-  have e7 := modulePullbackUnitIso_hom_val_app_modulePullbackUnitSection B S hS g'
-    (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a
-  exact e6.trans (e6'.trans ((congrArg (fun w => (modulePullbackUnitIso B S hS g').hom.val.app
-    (op ((smallBaseChange B S hS π' hπ').obj d.U)) w) (e6''.trans hL)).trans e7))
+  have e6' := Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_map B S hS π' (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeDiagram π' hπ' d.U) z
+  have e6'' := Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))) d.U z
+  have e7 := Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso_hom_val_app_modulePullbackUnitSection B S hS g'
+    (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a
+  exact e6.trans (e6'.trans ((congrArg (fun w => (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom.val.app
+    (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS π' hπ').obj d.U)) w) (e6''.trans hL)).trans e7))
 
 /-- **The transpose of the affine base change isomorphism of the structure sheaf, on chart
 sections, is pullback of regular functions.**  For a chart diagram `d` over `g`, the chart
@@ -639,123 +639,123 @@ component at `d` of the transpose `π_*𝒪_Y ⟶ g_*(π'_*𝒪_{Y'})` of
 `AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso` sends a regular
 function on `d.V ×_X Y` to its pullback along the morphism of base-changed charts
 `d.U ×_{X'} Y' ⟶ d.V ×_X Y`. -/
-private theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_app_unitSection
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_app_unitSection
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
-    (a : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
-      (SheafOfModules.unit (structureRingSheaf B S hS Y))).val.obj (op d.V)) :
-    (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom.val.app (op d.U)
-        (modulePullbackUnitSection B S hS g
-          ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
-            (SheafOfModules.unit (structureRingSheaf B S hS Y))) d a) =
-      chartDiagramPullback B S hS g' (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a := by
-  have hβ := (modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq hπa hπ hπ').trans
-    (congrArg (· ≫ (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').map
-          (modulePullbackUnitIso B S hS g').hom)
-      ((smallBaseChangeModuleAffineBaseChangeIso_hom sq hπa hπ hπ'
-          (SheafOfModules.unit (structureRingSheaf B S hS Y))
-          (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y))).trans
-        (smallBaseChangeModuleBaseChangeMap_app sq.w hπ hπ'
-          (SheafOfModules.unit (structureRingSheaf B S hS Y)))))
-  have hn := (modulePushforwardChartIso B S hS π' hπ').hom.naturality
-    (modulePullbackUnitIso B S hS g').hom
-  have t2 := val_app_eq_of_eq_comp _ _ _ _ _ _ _ hβ hn
-  have t4 := t2 (op d.U) (modulePullbackUnitSection B S hS g _ d a) _ rfl
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom)
+    (a : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))).val.obj (op d.V)) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom.val.app (op d.U)
+        (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
+            (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))) d a) =
+      Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g' (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a := by
+  have hβ := (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq hπa hπ hπ').trans
+    (congrArg (· ≫ (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').map
+          (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom)
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModuleAffineBaseChangeIso_hom sq hπa hπ hπ'
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))
+          (Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))).trans
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeModuleBaseChangeMap_app sq.w hπ hπ'
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)))))
+  have hn := (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS π' hπ').hom.naturality
+    (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g').hom
+  have t2 := Stacks.AlgebraicGeometry.Space.val_app_eq_of_eq_comp _ _ _ _ _ _ _ hβ hn
+  have t4 := t2 (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g _ d a) _ rfl
   refine t4.trans ?_
-  have h1 := chartIso_moduleBaseChangeMap_modulePullbackUnitSection sq.w hπ hπ'
-      (SheafOfModules.unit (structureRingSheaf B S hS Y)) d a
-  have h2 := chartIso_modulePushforward_map_modulePullbackUnitIso_hom sq.w hπ hπ' d a _ h1
+  have h1 := Stacks.AlgebraicGeometry.Space.chartIso_moduleBaseChangeMap_modulePullbackUnitSection sq.w hπ hπ'
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)) d a
+  have h2 := Stacks.AlgebraicGeometry.Space.chartIso_modulePushforward_map_modulePullbackUnitIso_hom sq.w hπ hπ' d a _ h1
   exact h2
 
 /-- The comparison of the two direct images of modules is the identity on sections, at an object
 of the site spelled through the small étale ringed site. -/
-private theorem modulePushforwardIso_hom_app_val_app_ringedSiteObj
-    {Z W : AlgebraicSpaces B S hS} (k : Z ⟶ W)
-    (N : Modules.{u, u} B S hS Z.obj
-        Z.property) (U : (smallEtaleRingedSite B S hS W.obj W.property).Cᵒᵖ)
-    (y : ((modulePushforward B S hS k).obj N).val.obj U) :
-    ((modulePushforwardIso B S hS k).hom.app N).val.app U y = y :=
-  modulePushforwardIso_hom_app_val_app B S hS k N U y
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app_ringedSiteObj
+    {Z W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (k : Z ⟶ W)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj
+        Z.property) (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).Cᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS k).obj N).val.obj U) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS k).hom.app N).val.app U y = y :=
+  Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app B S hS k N U y
 
 open Stacks.Sheaves.RingedToposModules in
 /-- The chart reading of a transpose along the adjunction of Stacks 03D7 for the morphism of
 small étale ringed topoi is the value of the morphism on a unit section. -/
-private theorem counitApp_unit_comp_pushforwardModules_map
-    {Z W : AlgebraicSpaces B S hS} (k : Z ⟶ W)
-    {M : Modules.{u, u} B S hS W.obj W.property} {N : Modules.{u, u} B S hS Z.obj Z.property}
-    (ψ : (modulePullback B S hS k).obj M ⟶ N) (d : ChartDiagram B S hS Z.obj W.obj k.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.counitApp_unit_comp_pushforwardModules_map
+    {Z W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (k : Z ⟶ W)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property} {N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property}
+    (ψ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj M ⟶ N) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Z.obj W.obj k.hom)
     (x : M.val.obj (op d.V)) :
-    modulePushforwardCounitApp B S hS k N d
-        (((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS k)).unit.app M ≫
-          (pushforwardModules (smallEtaleRingedToposModulesHom B S hS k)).map ψ).val.app
+    Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS k N d
+        (((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS k)).unit.app M ≫
+          (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS k)).map ψ).val.app
           (op d.V) x) =
-      ψ.val.app (op d.U) (modulePullbackUnitSection B S hS k M d x) := by
+      ψ.val.app (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS k M d x) := by
   have h1 :=
-    (pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS k)).homEquiv_unit _ _ ψ
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS k)).homEquiv_unit _ _ ψ
   have h2 := Adjunction.homEquiv_ofNatIsoRight_apply
-    (pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS k))
-    (modulePushforwardIso B S hS k) ψ
-  refine Eq.trans ?_ (modulePushforwardCounitApp_homEquiv_app B S hS k M N ψ d x)
-  refine congrArg (modulePushforwardCounitApp B S hS k N d) ?_
-  refine Eq.trans (modulePushforwardIso_hom_app_val_app_ringedSiteObj k N (op d.V) _).symm ?_
-  exact (comp_val_app_apply_ringedSiteObj _ _ _ x).symm.trans
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS k))
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS k) ψ
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_homEquiv_app B S hS k M N ψ d x)
+  refine congrArg (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS k N d) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app_ringedSiteObj k N (op d.V) _).symm ?_
+  exact (Stacks.AlgebraicGeometry.Space.comp_val_app_apply_ringedSiteObj _ _ _ x).symm.trans
     (congrArg (fun t => t.val.app (op d.V) x)
-      ((congrArg (· ≫ (modulePushforwardIso B S hS k).hom.app N) h1.symm).trans h2.symm))
+      ((congrArg (· ≫ (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS k).hom.app N) h1.symm).trans h2.symm))
 
 open Stacks.Sheaves.RingedToposModules in
 /-- The chart reading of the transpose along the adjunction of Stacks 03D7 for the morphism of
 ringed topoi, in the form the pairing of Stacks 03EL is stated in. -/
-private theorem counitApp_unit_comp_pushforwardModules_map_unitIso_hom
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.counitApp_unit_comp_pushforwardModules_map_unitIso_hom
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
-    (x : (chartBaseChangeStructureModule B S hS π hπ).val.obj (op d.V)) :
-    modulePushforwardCounitApp B S hS g ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-        (SheafOfModules.unit (structureRingSheaf B S hS Y'))) d
-        (((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-            (chartBaseChangeStructureModule B S hS π hπ) ≫
-          (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-            (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom).val.app
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom)
+    (x : (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ).val.obj (op d.V)) :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp B S hS g ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y'))) d
+        (((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+            (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+          (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+            (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom).val.app
           (op d.V) x) =
-      chartDiagramPullback B S hS g' (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) x := by
-  have t5 : modulePullbackUnitSection B S hS g (chartBaseChangeStructureModule B S hS π hπ) d x =
-      modulePullbackUnitSection B S hS g ((smallBaseChangeModulePushforward.{u,u} B S hS π hπ).obj
-        (SheafOfModules.unit (structureRingSheaf B S hS Y))) d x := rfl
-  exact (counitApp_unit_comp_pushforwardModules_map g _ d x).trans
-    ((congrArg (fun z => (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ
+      Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g' (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) x := by
+  have t5 : Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) d x =
+      Stacks.AlgebraicGeometry.Space.modulePullbackUnitSection B S hS g ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u,u} B S hS π hπ).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))) d x := rfl
+  exact (Stacks.AlgebraicGeometry.Space.counitApp_unit_comp_pushforwardModules_map g _ d x).trans
+    ((congrArg (fun z => (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ
       hπ').hom.val.app (op d.U) z) t5).trans
-    (modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_app_unitSection sq hπa hπ hπ'
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_app_unitSection sq hπa hπ hπ'
       d x))
 
 open Stacks.Sheaves.RingedToposModules in
 /-- The chart projection at a chart diagram `d` over `g` of the transpose of
 `AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso` is pullback of
 regular functions along the chart square of `d`. -/
-private theorem moduleChartProjection_transpose_unitIso_hom
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.obj X.obj g.hom) (z : (Sheaf.moduleSheaf.{u, u, u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
-        (chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
-    (moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom) (z : (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g d.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d)).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           (op d.V) z) =
-      chartDiagramPullback B S hS g' (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) z := by
-  exact counitApp_unit_comp_pushforwardModules_map_unitIso_hom sq hπa hπ hπ' d z
+      Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g' (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) z := by
+  exact Stacks.AlgebraicGeometry.Space.counitApp_unit_comp_pushforwardModules_map_unitIso_hom sq hπa hπ hπ' d z
 
 open Stacks.Sheaves.RingedToposModules in
 /-- **The transpose of the affine base change isomorphism is multiplicative after the chart
@@ -763,228 +763,228 @@ projection at a chart diagram.**  The transpose along the adjunction of Stacks 0
 `AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso`, read at the
 chart projection of a chart diagram `d` over `g`, carries the pairing of the multiplication of
 `π_*𝒪_Y` to the pairing of the multiplication of `π'_*𝒪_{Y'}`. -/
-private theorem moduleChartProjection_transpose_unitIso_hom_tensorHomPairing
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom_tensorHomPairing
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.obj X.obj g.hom) (a b : (Sheaf.moduleSheaf.{u, u, u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
-        (chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
-    (moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g.hom) (a b : (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g d.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d)).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           (op d.V)
-          ((Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X).O)
-            (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π hπ)))).hom.app
-              (op d.V) (Functor.prodObjMk
-                (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X).J (op d.V))
+          ((Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+            (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)))).hom.app
+              (op d.V) (Stacks.CategoryTheory.Functor.prodObjMk
+                (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J (op d.V))
                 a b))) =
-      (Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X').O)
-        (A := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (B := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (N := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
-          (indexOfChartDiagram B S hS g d).right
-          (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X').J
-              (indexOfChartDiagram B S hS g d).right)
-            ((moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+      (Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O)
+        (A := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (B := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (N := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
+          (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d).right
+          (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').J
+              (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d).right)
+            ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g d.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d)).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           (op d.V) a))
-            ((moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+            ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g d.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d)).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           (op d.V) b))) := by
-  refine (moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d _).trans ?_
   refine Eq.trans ?_ (congrArg₂ (fun x y => (Stacks.SheafOfModules.tensorHomPairing
-      (O := (smallEtaleRingedTopos B S hS X').O)
-        (A := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (B := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (N := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
-          (indexOfChartDiagram B S hS g d).right
-          (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X').J
-              (indexOfChartDiagram B S hS g d).right) x y))
-    (moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d a)
-    (moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d b)).symm
-  refine (congrArg (fun z => chartDiagramPullback B S hS g'
-      (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) z)
-    (tensorHomPairing_pushforwardUnitTensorMulHom_hom_app π hπ (op d.V) a b)).trans ?_
-  have e : (Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X').O)
-        (A := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (B := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (N := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
-          (op d.U) (Functor.prodObjMk
-              (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X').J
+      (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O)
+        (A := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (B := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (N := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
+          (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d).right
+          (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').J
+              (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS g d).right) x y))
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d a)
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom sq hπa hπ hπ' d b)).symm
+  refine (congrArg (fun z => Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+      (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) z)
+    (Stacks.AlgebraicGeometry.Space.tensorHomPairing_pushforwardUnitTensorMulHom_hom_app π hπ (op d.V) a b)).trans ?_
+  have e : (Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O)
+        (A := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (B := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (N := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
+          (op d.U) (Stacks.CategoryTheory.Functor.prodObjMk
+              (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').J
               (op d.U))
-            (chartDiagramPullback B S hS g'
-              (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a)
-            (chartDiagramPullback B S hS g'
-              (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) b)) =
-      pushforwardUnitScale (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')) (V := d.U)
-        (chartDiagramPullback B S hS g'
-          (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a)
-        (chartDiagramPullback B S hS g'
-          (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) b) :=
-    tensorHomPairing_pushforwardUnitTensorMulHom_hom_app π' hπ' (op d.U) _ _
+            (Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+              (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a)
+            (Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+              (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) b)) =
+      Stacks.AlgebraicGeometry.Space.pushforwardUnitScale (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')) (V := d.U)
+        (Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+          (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) a)
+        (Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+          (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w) b) :=
+    Stacks.AlgebraicGeometry.Space.tensorHomPairing_pushforwardUnitTensorMulHom_hom_app π' hπ' (op d.U) _ _
   refine Eq.trans ?_ e.symm
-  exact (chartDiagramPullback B S hS g'
-      (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w)).hom.map_mul b a
+  exact (Stacks.AlgebraicGeometry.Space.chartDiagramPullback B S hS g'
+      (Stacks.AlgebraicGeometry.Space.chartDiagramOfSquare B S hS g' π' π g hπ hπ' d sq.w)).hom.map_mul b a
 
 open Stacks.Sheaves.RingedToposModules in
 /-- `AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom_tensorHomPairing` at
 every index of the chart projections. -/
-private theorem moduleChartProjection_transpose_unitIso_hom_tensorHomPairing_index
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom_tensorHomPairing_index
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (U : (smallEtaleRingedTopos B S hS X).Cᵒᵖ)
-    (j : StructuredArrow (op (chartBaseChange B S hS g U.unop)) (comparisonFunctor B S hS X').op)
-    (a b : (Sheaf.moduleSheaf.{u, u, u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
-        (chartBaseChangeStructureModule B S hS π hπ)).obj.obj U) :
-    (moduleChartProjection B S hS g U.unop j).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).Cᵒᵖ)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS g U.unop)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X').op)
+    (a b : (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)).obj.obj U) :
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g U.unop j).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
-          U ((Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X).O)
-            (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π hπ)))).hom.app
-              U (Functor.prodObjMk
-                (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X).J U) a b))) =
-      (Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X').O)
-        (A := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (B := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (N := (smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Y')))
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+          U ((Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+            (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)))).hom.app
+              U (Stacks.CategoryTheory.Functor.prodObjMk
+                (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J U) a b))) =
+      (Stacks.SheafOfModules.tensorHomPairing (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O)
+        (A := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (B := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (N := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')))).hom.app
           j.right
-          (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (smallEtaleRingedTopos B S hS X').J
+          (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').J
               j.right)
-            ((moduleChartProjection B S hS g U.unop j).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+            ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g U.unop j).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           U a))
-            ((moduleChartProjection B S hS g U.unop j).app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+            ((Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g U.unop j).app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
-            (smallEtaleRingedToposModulesHom B S hS g).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
           ((SheafOfModules.restrictScalars
-            (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
-              ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
-                (SheafOfModules.unit (structureRingSheaf B S hS Y')))))
-        (((Sheaf.moduleSheafFunctor
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
-            ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).unit.app
-                (chartBaseChangeStructureModule B S hS π hπ) ≫
-              (pushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).map
-                (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage).obj
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
+                (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')))))
+        (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).unit.app
+                (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).map
+                (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom)).hom.app
           U b))) := by
   induction U with | op V₀ => ?_
-  rw [← indexOfChartDiagram_chartDiagramOfIndex B S hS g V₀ j]
-  exact moduleChartProjection_transpose_unitIso_hom_tensorHomPairing sq hπa hπ hπ'
-    (chartDiagramOfIndex B S hS g V₀ j) a b
+  rw [← Stacks.AlgebraicGeometry.Space.indexOfChartDiagram_chartDiagramOfIndex B S hS g V₀ j]
+  exact Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom_tensorHomPairing sq hπa hπ hπ'
+    (Stacks.AlgebraicGeometry.Space.chartDiagramOfIndex B S hS g V₀ j) a b
 
 /-- **The affine base change isomorphism of `π_*𝒪_Y` is multiplicative.**  For a cartesian square
 `g' ≫ π = π' ≫ g` of algebraic spaces with `π` affine, the affine base change isomorphism
 `β : g^*(π_*𝒪_Y) ≅ π'_*𝒪_{Y'}` carries the pullback `g^*μ` of the multiplication of `π_*𝒪_Y` to
 the multiplication `μ'` of `π'_*𝒪_{Y'}`: `g^*μ ≫ β = δ ≫ (β ⊗ β) ≫ μ'`, where `δ` is the
 comparison `g^*(F ⊗ F) ≅ g^*F ⊗ g^*F` of Stacks 03EL. -/
-theorem modulePullback_map_pushforwardUnitTensorMulHom_comp_unitIso_hom
-    (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullback_map_pushforwardUnitTensorMulHom_comp_unitIso_hom
+    (sq : IsPullback g' π' π g) (hπa : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom) :
-    (modulePullback B S hS g).map
-        (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π hπ))) ≫
-        (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom =
-      (Stacks.SheafOfModules.pullbackTensorIso (smallEtaleRingedToposModulesHom B S hS g)).hom.app
-          (chartBaseChangeStructureModule B S hS π hπ, chartBaseChangeStructureModule B S hS π hπ) ≫
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).map
+        (Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ))) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom =
+      (Stacks.SheafOfModules.pullbackTensorIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).hom.app
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ, Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (smallEtaleRingedSite B S hS X'.obj X'.property).O).map
-          (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom).app
-            ((modulePullback B S hS g).obj (chartBaseChangeStructureModule B S hS π hπ)) ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O).map
+          (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom).app
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π hπ)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (smallEtaleRingedSite B S hS X'.obj X'.property).O).obj
-          (chartBaseChangeStructureModule B S hS π' hπ')).map
-            (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom ≫
-          pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O).obj
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')).map
+            (Stacks.AlgebraicGeometry.Space.modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom ≫
+          Stacks.AlgebraicGeometry.Space.pushforwardUnitTensorMulHom (𝟙 (Stacks.AlgebraicGeometry.Space.chartBaseChangeStructureModule B S hS π' hπ')) :=
   Stacks.SheafOfModules.pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_natural_family
-    (smallEtaleRingedToposModulesHom B S hS g) _ _ _ _ _
-    (fun U => StructuredArrow (op (chartBaseChange B S hS g U.unop))
-      (comparisonFunctor B S hS X').op)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g) _ _ _ _ _
+    (fun U => StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS g U.unop))
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X').op)
     (fun _ j => j.right)
-    (fun U j F => (moduleChartProjection B S hS g U.unop j).app F)
-    (fun U j _ _ m x => moduleChartProjection_app_hom_app B S hS g U.unop j m x)
-    (fun U _ _ _ hxy => moduleChartProjection_ext B S hS g U.unop _ hxy)
-    (moduleChartProjection_transpose_unitIso_hom_tensorHomPairing_index sq hπa hπ hπ')
+    (fun U j F => (Stacks.AlgebraicGeometry.Space.moduleChartProjection B S hS g U.unop j).app F)
+    (fun U j _ _ m x => Stacks.AlgebraicGeometry.Space.moduleChartProjection_app_hom_app B S hS g U.unop j m x)
+    (fun U _ _ _ hxy => Stacks.AlgebraicGeometry.Space.moduleChartProjection_ext B S hS g U.unop _ hxy)
+    (Stacks.AlgebraicGeometry.Space.moduleChartProjection_transpose_unitIso_hom_tensorHomPairing_index sq hπa hπ hπ')
 
 end Square
 

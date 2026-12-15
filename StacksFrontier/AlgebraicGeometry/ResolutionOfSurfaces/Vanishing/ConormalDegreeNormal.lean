@@ -27,13 +27,15 @@ The elided prefix is `AlgebraicGeometry.VanishingSituation`.
 * [Stacks Project, Tag 0B40](https://stacks.math.columbia.edu/tag/0B40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.VanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (V : VanishingSituation.{u})
 
@@ -93,3 +95,4 @@ theorem not_isTrivial_conormalSheaf_of_component_section [IsNormal V.X]
 end AlgebraicGeometry.VanishingSituation
 
 end
+end Stacks

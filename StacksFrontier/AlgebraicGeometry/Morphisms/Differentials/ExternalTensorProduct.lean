@@ -31,20 +31,23 @@ tensor product sheaves.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 /-- The external tensor product of an `O_X`-module and an `O_Y`-module on the fibre
 product of two schemes `X` and `Y` over `S`. -/
 @[stacks 0G46 "external_tensor_product_of_modules"]
-noncomputable abbrev externalTensorProduct {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+noncomputable abbrev externalTensorProduct {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (F : X.Modules) (G : Y.Modules) : (pullback f g).Modules :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨(((pullback f g).toRingedSpace)).presheaf, (((pullback f g).toRingedSpace)).IsSheaf⟩).obj
-      (((Scheme.Modules.pullback (pullback.fst f g)).obj F))).obj
-        (((Scheme.Modules.pullback (pullback.snd f g)).obj G)))
+      (((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F))).obj
+        (((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)))
 
 end AlgebraicGeometry
+end Stacks

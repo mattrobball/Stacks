@@ -70,7 +70,7 @@ add_to_ega "IV 1.4.3" "(i), open immersions"
   AlgebraicGeometry.locallyOfFinitePresentation_of_isOpenImmersion
 add_to_ega "IV 17.9.1" "(a)" AlgebraicGeometry.locallyOfFinitePresentation_of_isOpenImmersion
 add_to_stacks 025G "(2) implies (1)"
-  AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective
+  Stacks.AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective
 add_to_stacks 025G "(3) implies (1)" AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono
 add_to_sga "1 I 5.1" "special case" AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono
 add_to_sga "3 X 3.7" "partial" AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono

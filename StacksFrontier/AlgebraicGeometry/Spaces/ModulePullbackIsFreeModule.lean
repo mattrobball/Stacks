@@ -35,28 +35,31 @@ The base-change clause of Stacks 0CZT itself, both inclusions, is
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **Freeness of a sheaf of modules, Stacks 03DE (1), is invariant under isomorphism.**  A
 family of global sections exhibiting `F` as a coproduct of copies of the structure sheaf is
 carried by an isomorphism `F ≅ G` to such a family for `G`. -/
 theorem IsFree.of_iso {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {R : Sheaf J RingCat.{w}} {F G : SheafOfModules.{w} R} (e : F ≅ G) (h : F.IsFree) :
-    G.IsFree := by
+    {R : Sheaf J RingCat.{w}} {F G : SheafOfModules.{w} R} (e : F ≅ G) (h : (IsFree F)) :
+    (IsFree G) := by
   obtain ⟨B, ι, ⟨hc⟩⟩ := h
   exact ⟨B, fun b ↦ ι b ≫ e.hom, ⟨hc.ofIsoColimit (Cocone.ext e (by intro i; rfl))⟩⟩
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two inverse images of modules attached to a morphism of algebraic spaces -/
 
@@ -101,3 +104,4 @@ def modulePullbackCommSquareObjIso {W X X' Z : AlgebraicSpaces B S hS} {a' : W �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

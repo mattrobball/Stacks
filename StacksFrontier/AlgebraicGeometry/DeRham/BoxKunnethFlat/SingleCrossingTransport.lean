@@ -13,9 +13,10 @@ modules `𝓤 = 𝓤'`, `𝓥 = 𝓥'` followed by the degreewise crossing legs,
 * `AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.homEquiv_crossingLegs_eqToHom`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces
@@ -39,17 +40,17 @@ legs, in the spelling of the naive crossing map. -/
 theorem tensorMap_eq_homEquiv_naive (U : Modules X.toRingedSpace) (V : Modules Y.toRingedSpace) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(inverseImageBase g).presheaf, (inverseImageBase g).IsSheaf⟩)).map
-        (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+        (X := (((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
         ((pushforward (toInverseImageBase a)).obj U)),
-        ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+        ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
         ((pushforward (toInverseImageBase b)).obj V))))
         (Y := (((pushforward (toInverseImageBase g)).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj U)),
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj V))))
+        ((pullback p.toLRSHom.toShHom).obj U)),
+        ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj V))))
         ((relativeInverseImageToPullbackOfFactors p a g hp U),
         (relativeInverseImageToPullbackOfFactors q b g hq V)) ≫
-        inverseImageTensorLax g ((_root_.pullback p.toLRSHom.toShHom).obj U)
-            ((_root_.pullback q.toLRSHom.toShHom).obj V)) =
+        inverseImageTensorLax g ((pullback p.toLRSHom.toShHom).obj U)
+            ((pullback q.toLRSHom.toShHom).obj V)) =
       (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
           (toInverseImageBase g)).homEquiv _ _
         ((Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso (toInverseImageBase g)
@@ -77,8 +78,8 @@ theorem crossingTarget_eq (U U' : AlgebraicGeometry.RingedSpace.KFlatDerivedPull
         (pushforward (toInverseImageBase g)).obj ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).obj
-        (((_root_.pullback p.toLRSHom.toShHom).obj U'),
-        ((_root_.pullback q.toLRSHom.toShHom).obj V'))) := by
+        (((pullback p.toLRSHom.toShHom).obj U'),
+        ((pullback q.toLRSHom.toShHom).obj V'))) := by
   subst hU hV
   rfl
 
@@ -110,17 +111,17 @@ theorem homEquiv_crossingLegs_eqToHom
           ((StacksDraft.KFlat.modulePushforward (toInverseImageBase b)).map (eqToHom hV))) ≫
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(inverseImageBase g).presheaf, (inverseImageBase g).IsSheaf⟩)).map
-          (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+          (X := (((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
           ((pushforward (toInverseImageBase a)).obj U')),
-          ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+          ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
           ((pushforward (toInverseImageBase b)).obj V'))))
           (Y := (((pushforward (toInverseImageBase g)).obj
-          ((_root_.pullback p.toLRSHom.toShHom).obj U')),
-          ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj V'))))
+          ((pullback p.toLRSHom.toShHom).obj U')),
+          ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj V'))))
           ((relativeInverseImageToPullbackOfFactors p a g hp U'),
           (relativeInverseImageToPullbackOfFactors q b g hq V')) ≫
-        inverseImageTensorLax g ((_root_.pullback p.toLRSHom.toShHom).obj U')
-            ((_root_.pullback q.toLRSHom.toShHom).obj V')) := by
+        inverseImageTensorLax g ((pullback p.toLRSHom.toShHom).obj U')
+            ((pullback q.toLRSHom.toShHom).obj V')) := by
   subst hU hV
   have h := (tensorMap_eq_homEquiv_naive a b p q g hp hq U V).symm
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.id_app,
@@ -132,3 +133,4 @@ end Transport
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

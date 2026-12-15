@@ -39,9 +39,10 @@ over `𝒞_Λ` followed by a smooth one is smooth when the first is an equivalen
   is presented by a smooth groupoid in functors with prorepresentable objects and arrows.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u w uF v v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅
 
@@ -146,15 +147,15 @@ noncomputable def equivalenceOverOfCofibered {D₁ : Type u₂} [Category.{v₂}
     [K.Full] [K.Faithful] [K.EssSurj] : StacksRepresentableCFG.EquivalenceOver p q := by
   let φ : BasedFunctor (BasedCategory.ofFunctor p) (BasedCategory.ofFunctor q) := ⟨K, hw⟩
   let : φ.toFunctor.EssSurj := inferInstanceAs K.EssSurj
-  have hess : ∀ A : C, (Fiber.mapOfComp p q K hw A).EssSurj :=
+  have hess : ∀ A : C, (CategoryTheory.Functor.Fiber.mapOfComp p q K hw A).EssSurj :=
     fun A => essSurj_fiberFunctor hp φ A
-  let e := isEquivalenceOver_of_exists_vertical_iso hw
-    (exists_vertical_iso_of_fiber_essSurj hw hess)
+  let e := CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso hw
+    (CategoryTheory.Functor.exists_vertical_iso_of_fiber_essSurj hw hess)
   refine ⟨⟨K, hw⟩, ⟨e.inv, e.inv_over⟩, e.unitIso.symm, e.counitIso, ?_, ?_⟩
   · ext X
     let : p.IsHomLift (𝟙 (p.obj ((K ⋙ e.inv).obj X))) (e.unitIso.hom.app X) := e.unit_vertical X
     let := IsHomLift.lift_id_inv_isIso p (p.obj ((K ⋙ e.inv).obj X)) (e.unitIso.hom.app X)
-    simpa using IsHomLift.fac' p (𝟙 (p.obj ((K ⋙ e.inv).obj X))) (inv (e.unitIso.hom.app X))
+    simpa using IsHomLift.fac' p (𝟙 (p.obj ((K ⋙ e.inv).obj X))) (CategoryTheory.inv (e.unitIso.hom.app X))
   · ext X
     let : q.IsHomLift (𝟙 (q.obj ((e.inv ⋙ K).obj X))) (e.counitIso.hom.app X) :=
       e.counit_vertical X
@@ -188,13 +189,13 @@ equivalence `e : 𝒳' ≃ 𝒳` over `𝒞` and a functor `F : 𝒳 ⥤ 𝒮` o
 noncomputable def twoFibreProductEquivalenceOver (e : StacksRepresentableCFG.EquivalenceOver p𝒳' p𝒳)
     (F : 𝒳 ⥤ 𝒮) (hF : F ⋙ p𝒮 = p𝒳) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (e.hom.functor ⋙ F) (e.hom.functor ⋙ F))
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F) := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (e.hom.functor ⋙ F) (e.hom.functor ⋙ F))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F) := by
   haveI : e.hom.functor.IsEquivalence := e.isEquivalence_hom_functor
   let E := e.hom.functor
   have hE : E ⋙ p𝒳 = p𝒳' := e.hom.w
-  let M : TwoFibreProductOver p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) ⥤
-      TwoFibreProductOver p𝒳 p𝒳 p𝒮 F F :=
+  let M : CategoryTheory.TwoFibreProductOver p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) ⥤
+      CategoryTheory.TwoFibreProductOver p𝒳 p𝒳 p𝒮 F F :=
     { obj := fun P =>
         { base := P.base
           x := E.obj P.x
@@ -211,21 +212,21 @@ noncomputable def twoFibreProductEquivalenceOver (e : StacksRepresentableCFG.Equ
           hb := (isHomLift_map_iff_of_over hE f.hbase f.b).2 f.hb
           w := f.w }
       map_id := fun P => by
-        apply TwoFibreProductOver.Hom.ext
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext
         · rfl
         · exact E.map_id P.x
         · exact E.map_id P.y
       map_comp := fun f g => by
-        apply TwoFibreProductOver.Hom.ext
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext
         · rfl
         · exact E.map_comp f.a g.a
         · exact E.map_comp f.b g.b }
-  have hM : M ⋙ TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F =
-      TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) := rfl
+  have hM : M ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F =
+      CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) := rfl
   haveI : M.Faithful := ⟨fun {P Q} f g h => by
-    apply TwoFibreProductOver.Hom.ext'
-    · exact E.map_injective (congrArg TwoFibreProductOver.Hom.a h)
-    · exact E.map_injective (congrArg TwoFibreProductOver.Hom.b h)⟩
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
+    · exact E.map_injective (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h)
+    · exact E.map_injective (congrArg CategoryTheory.TwoFibreProductOver.Hom.b h)⟩
   haveI : M.Full := ⟨fun {P Q} f => by
     refine ⟨{ hbase := f.hbase
               a := E.preimage f.a
@@ -233,13 +234,13 @@ noncomputable def twoFibreProductEquivalenceOver (e : StacksRepresentableCFG.Equ
               ha := (isHomLift_map_iff_of_over hE f.hbase _).1 (by simpa using f.ha)
               hb := (isHomLift_map_iff_of_over hE f.hbase _).1 (by simpa using f.hb)
               w := by simpa using f.w }, ?_⟩
-    apply TwoFibreProductOver.Hom.ext
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext
     · rfl
     · exact E.map_preimage f.a
     · exact E.map_preimage f.b⟩
   have hvert : CategoryTheory.Functor.HasVerticalPreimages
-      (TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F))
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F) M := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F) M := by
     intro Q
     let c₁ := e.counitIso.app Q.x
     let c₂ := e.counitIso.app Q.y
@@ -259,7 +260,7 @@ noncomputable def twoFibreProductEquivalenceOver (e : StacksRepresentableCFG.Equ
       have := hF₂
       simpa using (inferInstance : p𝒮.IsHomLift (𝟙 Q.base ≫ 𝟙 Q.base ≫ 𝟙 Q.base)
         (F.map c₁.hom ≫ Q.iso.hom ≫ F.map c₂.inv))
-    let o : TwoFibreProductOver p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) :=
+    let o : CategoryTheory.TwoFibreProductOver p𝒳' p𝒳' p𝒮 (E ⋙ F) (E ⋙ F) :=
       { base := Q.base
         x := e.inv.functor.obj Q.x
         y := e.inv.functor.obj Q.y
@@ -276,14 +277,14 @@ noncomputable def twoFibreProductEquivalenceOver (e : StacksRepresentableCFG.Equ
         w := by
           change F.map c₁.inv ≫ (F.map c₁.hom ≫ Q.iso.hom ≫ F.map c₂.inv) = Q.iso.hom ≫ F.map c₂.inv
           simp [← F.map_comp_assoc] }
-    have : IsIso α := TwoFibreProductOver.isIso_of_isIso_components p𝒳 p𝒳 p𝒮 F F α
+    have : IsIso α := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components p𝒳 p𝒳 p𝒮 F F α
       inferInstance inferInstance
     exact ⟨o, rfl, asIso α, by
-      change (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).IsHomLift (𝟙 Q.base) α
-      exact (inferInstance : (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).IsHomLift
-        ((TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).map α) α)⟩
+      change (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).IsHomLift (𝟙 Q.base) α
+      exact (inferInstance : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).IsHomLift
+        ((CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F F).map α) α)⟩
   exact StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver hM
-    (isEquivalenceOver_of_exists_vertical_iso hM hvert)
+    (CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso hM hvert)
 
 /-- **The 2-fibre product is invariant under a vertical isomorphism of a leg.** For functors
 `F : 𝒳 ⥤ 𝒮` and `G, G' : 𝒳' ⥤ 𝒮` over `𝒞` and a natural isomorphism `G ≅ G'` with vertical
@@ -291,9 +292,9 @@ components, `𝒳 ×_{F, 𝒮, G} 𝒳'` is equivalent over `𝒞` to `𝒳 ×_{
 noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' : 𝒳' ⥤ 𝒮} (α : G ≅ G')
     (hα : ∀ y, p𝒮.IsHomLift (𝟙 (p𝒳'.obj y)) (α.hom.app y)) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G)
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G') := by
-  have hvert : ∀ P : TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G,
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G') := by
+  have hvert : ∀ P : CategoryTheory.TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G,
       p𝒮.IsHomLift (𝟙 P.base) (P.iso.hom ≫ α.hom.app P.y) := by
     intro P
     have h1 := hα P.y
@@ -301,7 +302,7 @@ noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' 
     have := P.vertical
     have := h1
     simpa using (inferInstance : p𝒮.IsHomLift (𝟙 P.base ≫ 𝟙 P.base) (P.iso.hom ≫ α.hom.app P.y))
-  let M : TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G ⥤ TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G' :=
+  let M : CategoryTheory.TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G ⥤ CategoryTheory.TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G' :=
     { obj := fun P =>
         { base := P.base
           x := P.x
@@ -321,10 +322,10 @@ noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' 
             rw [← Category.assoc, f.w, Category.assoc, Category.assoc, α.hom.naturality] }
       map_id := fun P => rfl
       map_comp := fun f g => rfl }
-  have hM : M ⋙ TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G' =
-      TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G := rfl
+  have hM : M ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G' =
+      CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G := rfl
   haveI : M.Faithful := ⟨fun {P Q} f g h => by
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · exact congrArg (fun m : M.obj P ⟶ M.obj Q => m.a) h
     · exact congrArg (fun m : M.obj P ⟶ M.obj Q => m.b) h⟩
   haveI : M.Full := ⟨fun {P Q} f => by
@@ -340,8 +341,8 @@ noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' 
       exact (cancel_mono (α.hom.app Q.y)).mp h
     · rfl⟩
   have hv : CategoryTheory.Functor.HasVerticalPreimages
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G)
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G') M := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G') M := by
     intro Q
     have h1 : p𝒮.IsHomLift (𝟙 Q.base) (α.inv.app Q.y) := by
       have h := hα Q.y
@@ -349,7 +350,7 @@ noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' 
       have := h
       have h2 := IsHomLift.lift_id_inv_isIso p𝒮 Q.base (α.hom.app Q.y)
       rwa [show CategoryTheory.inv (α.hom.app Q.y) = α.inv.app Q.y by simp] at h2
-    let o : TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G :=
+    let o : CategoryTheory.TwoFibreProductOver p𝒳 p𝒳' p𝒮 F G :=
       { base := Q.base
         x := Q.x
         y := Q.y
@@ -371,13 +372,13 @@ noncomputable def twoFibreProductEquivalenceOverOfIso (F : 𝒳 ⥤ 𝒮) {G G' 
           change F.map (𝟙 Q.x) ≫ (Q.iso.hom ≫ α.inv.app Q.y) ≫ α.hom.app Q.y =
             Q.iso.hom ≫ G'.map (𝟙 Q.y)
           simp }
-    have : IsIso β := TwoFibreProductOver.isIso_of_isIso_components p𝒳 p𝒳' p𝒮 F G' β
+    have : IsIso β := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components p𝒳 p𝒳' p𝒮 F G' β
       inferInstance inferInstance
     exact ⟨o, rfl, asIso β,
-      (inferInstance : (TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G').IsHomLift
-        ((TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G').map β) β)⟩
+      (inferInstance : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G').IsHomLift
+        ((CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳' p𝒮 F G').map β) β)⟩
   exact StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver hM
-    (isEquivalenceOver_of_exists_vertical_iso hM hv)
+    (CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso hM hv)
 
 end TwoFibreProduct
 
@@ -503,7 +504,7 @@ public theorem exists_presentation_of_smoothChart (p : F ⥤ ArtinianLocalAlgCat
     (g : FV ⥤ F) (hg : g ⋙ p = pV)
     (hsm : IsSmooth
       (⟨g, hg⟩ : BasedFunctor (BasedCategory.ofFunctor pV) (BasedCategory.ofFunctor p)))
-    (eB : StacksRepresentableCFG.EquivalenceOver (TwoFibreProductOver.structureFunctor pV pV p g g)
+    (eB : StacksRepresentableCFG.EquivalenceOver (CategoryTheory.TwoFibreProductOver.structureFunctor pV pV p g g)
       (Functor.Elements.π (restrictedCoyoneda B))) :
     ∃ G : GroupoidInFunctors.{_, w, w} (ArtinianLocalAlgCat.{u, w, w} Λ k),
       GroupoidInFunctors.IsSmooth G ∧ Nonempty (Presentation G p) ∧
@@ -522,12 +523,12 @@ public theorem exists_presentation_of_smoothChart (p : F ⥤ ArtinianLocalAlgCat
   refine ⟨smoothChartGroupoid p hp.cofibered A f,
     isSmooth_smoothChartGroupoid p hp.cofibered A f hf,
     ⟨presentationOfIsSmooth p hp A f hf⟩, ⟨smoothChartGroupoidObjectsIso p hp.cofibered A f⟩, ?_⟩
-  let : Category (TwoFibreProductOver
+  let : Category (CategoryTheory.TwoFibreProductOver
       (Functor.Elements.π U) (Functor.Elements.π U) p f.toFunctor f.toFunctor) :=
-    TwoFibreProductOver.instCategory
+    CategoryTheory.TwoFibreProductOver.instCategory
   have : P.fibreProductEquivalence.functor.IsEquivalence := inferInstance
   let E₁ : StacksRepresentableCFG.EquivalenceOver (Functor.Elements.π P.arrows)
-      (TwoFibreProductOver.structureFunctor (Functor.Elements.π U) (Functor.Elements.π U) p
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Functor.Elements.π U) (Functor.Elements.π U) p
         f.toFunctor f.toFunctor) :=
     equivalenceOverOfCofibered (isCofiberedInGroupoids_elementsProjection P.arrows)
       P.fibreProductEquivalence.functor P.fibreProductOverBase
@@ -539,3 +540,4 @@ end Presentation
 end Deformation
 
 end
+end Stacks

@@ -101,7 +101,7 @@ public noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.MorphismProperty
 open AlgebraicGeometry.Scheme
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 universe u v
@@ -515,8 +515,8 @@ private lemma mem_globalSectionsEqOpen_iff {S : Scheme.{u}}
   · intro hx
     obtain ⟨⟨U, hU⟩, y, hy⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     obtain ⟨a, ha, _⟩ := exists_fac_of_etale_of_isSepClosed U.hom x y hy
-    rw [globalSectionGerm_eq x F U (Over.homMk a ha)]
-    exact congrArg ((pointSmallEtale x).toPresheafFiber U (Over.homMk a ha) F.obj) hU
+    rw [globalSectionGerm_eq x F U (CategoryTheory.Over.homMk a ha)]
+    exact congrArg ((pointSmallEtale x).toPresheafFiber U (CategoryTheory.Over.homMk a ha) F.obj) hU
   · intro hx
     let a := smallEtaleFinalPoint x
     change (pointSmallEtale x).toPresheafFiber (smallEtaleFinal S) a F.obj
@@ -775,7 +775,7 @@ private lemma sieve_mem_smallEtaleTopology_of_geometricPoints
   apply Set.eq_univ_of_forall
   intro y
   let x := geometricPointAt y ≫ U.hom
-  let a : (pointSmallEtale x).fiber.obj U := Over.homMk (geometricPointAt y) rfl
+  let a : (pointSmallEtale x).fiber.obj U := CategoryTheory.Over.homMk (geometricPointAt y) rfl
   obtain ⟨V, morphism, hmorphism, b, hb⟩ := hR _ x a
   obtain ⟨i, factor, rfl⟩ := Sieve.ofArrows.exists hmorphism
   refine Set.mem_iUnion.mpr ⟨i, ?_⟩
@@ -1370,10 +1370,10 @@ composition with `f`: both are left adjoint to the direct image along base chang
 private def smallEtaleRestrictionIso
     {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] :
     smallEtaleInverseImage.{u, v} f ≅
-      (Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous (Type (max (u + 1) v))
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous (Type (max (u + 1) v))
         X.smallEtaleTopology S.smallEtaleTopology :=
   (smallEtaleInverseImageAdjunction f).leftAdjointUniq
-    ((Scheme.Etale.smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
       X.smallEtaleTopology S.smallEtaleTopology)
 
 /- `CategoryTheory.MorphismProperty C` is the type of families `⦃X Y : C⦄ → (X ⟶ Y) → Prop`, and
@@ -1388,11 +1388,11 @@ attribute [local implicit_reducible] CategoryTheory.MorphismProperty
 of `f^{-1} F`. -/
 private def etaleSectionLiftAux {X S : Scheme.{u}} (f : X ⟶ S) [Etale f]
     (F : Sheaf S.smallEtaleTopology (Type (max (u + 1) v))) (U : S.Etale)
-    (e : (Scheme.Etale.smallEtaleCompose f).obj (smallEtaleFinal X) ≅ U) :
+    (e : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj (smallEtaleFinal X) ≅ U) :
     F.obj.obj (Opposite.op U) ≃
       (Sheaf.Γ _ _).obj ((smallEtaleInverseImage f).obj F) := by
   let R := (smallEtaleRestrictionIso f).app F
-  let G := ((Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous
+  let G := ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous
     (Type (max (u + 1) v)) X.smallEtaleTopology S.smallEtaleTopology).obj F
   let terminalLimit := limitOfDiagramInitial
     (isTerminalSmallEtaleFinal X).op G.obj
@@ -1422,8 +1422,8 @@ private lemma smallEtaleRestrictionIso_unit
         (Opposite.op ((smallEtaleBaseChange f).obj U)) =
       F.obj.map (MorphismProperty.Over.homMk (pullback.fst U.hom f)
         pullback.condition :
-          (Scheme.Etale.smallEtaleCompose f).obj ((smallEtaleBaseChange f).obj U) ⟶ U).op := by
-  let adj := Scheme.Etale.smallEtaleComposeBaseChangeAdj f
+          (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj ((smallEtaleBaseChange f).obj U) ⟶ U).op := by
+  let adj := AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f
   have h := (smallEtaleInverseImageAdjunction f).unit_leftAdjointUniq_hom_app
     (adj.sheafPushforwardContinuous X.smallEtaleTopology S.smallEtaleTopology) F
   have h' := congrArg (fun morphism ↦ morphism.hom.app (Opposite.op U)) h
@@ -1438,7 +1438,7 @@ private lemma smallEtaleUnitApp_restrictionIso
         (Opposite.op ((smallEtaleBaseChange f).obj U)) =
       F.obj.map (MorphismProperty.Over.homMk (pullback.fst U.hom f)
         pullback.condition :
-          (Scheme.Etale.smallEtaleCompose f).obj ((smallEtaleBaseChange f).obj U) ⟶ U).op :=
+          (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj ((smallEtaleBaseChange f).obj U) ⟶ U).op :=
   smallEtaleRestrictionIso_unit f F U
 
 /-- Two successive restrictions of a section compose to the restriction along the composite. -/
@@ -1450,7 +1450,7 @@ private lemma map_op_comp_eq {C : Type*} [Category C] (P : Cᵒᵖ ⥤ Type*)
 
 private lemma etaleSectionLiftAux_ΓRes {X S : Scheme.{u}} (f : X ⟶ S) [Etale f]
     (F : Sheaf S.smallEtaleTopology (Type (max (u + 1) v))) (U : S.Etale)
-    (e : (Scheme.Etale.smallEtaleCompose f).obj (smallEtaleFinal X) ≅ U)
+    (e : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj (smallEtaleFinal X) ≅ U)
     (s : F.obj.obj (Opposite.op U)) :
     ((smallEtaleRestrictionIso f).hom.app F).hom.app
         (Opposite.op (smallEtaleFinal X))
@@ -1459,7 +1459,7 @@ private lemma etaleSectionLiftAux_ΓRes {X S : Scheme.{u}} (f : X ⟶ S) [Etale 
       F.obj.map e.hom.op s := by
   let H := (smallEtaleInverseImage f).obj F
   let R := (smallEtaleRestrictionIso f).app F
-  let G := ((Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous
+  let G := ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).sheafPushforwardContinuous
     (Type (max (u + 1) v)) X.smallEtaleTopology S.smallEtaleTopology).obj F
   let L := limitOfDiagramInitial
     (isTerminalSmallEtaleFinal X).op G.obj
@@ -1513,19 +1513,19 @@ private lemma etaleSectionLift_diagonal
           (Opposite.op (smallEtaleFinal U.left)) =
       F.obj.map (MorphismProperty.Over.homMk (pullback.fst U.hom U.hom)
           pullback.condition :
-        (Scheme.Etale.smallEtaleCompose U.hom).obj
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj
           ((smallEtaleBaseChange U.hom).obj U) ⟶ U).op ≫
-        F.obj.map ((Scheme.Etale.smallEtaleCompose U.hom).map (etaleDiagonal U)).op := by
+        F.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).map (etaleDiagonal U)).op := by
     rw [((smallEtaleRestrictionIso U.hom).hom.app F).hom.naturality (etaleDiagonal U).op,
       ← Category.assoc, smallEtaleUnitApp_restrictionIso]
     rfl
-  have hmor : (Scheme.Etale.smallEtaleCompose U.hom).map (etaleDiagonal U) ≫
+  have hmor : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).map (etaleDiagonal U) ≫
       (MorphismProperty.Over.homMk (pullback.fst U.hom U.hom) pullback.condition :
-        (Scheme.Etale.smallEtaleCompose U.hom).obj
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj
           ((smallEtaleBaseChange U.hom).obj U) ⟶ U) =
       (MorphismProperty.Over.isoMk (Iso.refl U.left) (by
         change 𝟙 U.left ≫ U.hom = 𝟙 U.left ≫ U.hom
-        rfl) : (Scheme.Etale.smallEtaleCompose U.hom).obj
+        rfl) : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj
           (smallEtaleFinal U.left) ≅ U).hom := by
     refine MorphismProperty.Over.Hom.ext ?_
     have hleft : pullback.lift (𝟙 U.left) (𝟙 U.left) (by simp) ≫
@@ -1542,7 +1542,7 @@ private lemma etaleSectionLift_germ
       (globalSectionGerm a ((smallEtaleInverseImage U.hom).obj F)
         (etaleSectionLift F U s)) =
       (pointSmallEtale (a ≫ U.hom)).toPresheafFiber U
-        (Over.homMk a rfl) F.obj s := by
+        (CategoryTheory.Over.homMk a rfl) F.obj s := by
   change (smallEtalePullbackStalkIso U.hom a).hom.app F
     ((pointSmallEtale a).toPresheafFiber (smallEtaleFinal U.left) (smallEtaleFinalPoint a)
       ((smallEtaleInverseImage U.hom).obj F).obj
@@ -2219,10 +2219,10 @@ private lemma toPresheafFiber_homMk_eq_germ_iff
     (F : Sheaf S.smallEtaleTopology (Type (max (u + 1) v))) (U : S.Etale)
     (s : F.obj.obj (Opposite.op U)) (t : (Sheaf.Γ _ _).obj F)
     (point : Spec (.of Ω) ⟶ U.left) (base : Spec (.of Ω) ⟶ S) (hover : point ≫ U.hom = base) :
-    (pointSmallEtale base).toPresheafFiber U (Over.homMk point hover) F.obj s =
+    (pointSmallEtale base).toPresheafFiber U (CategoryTheory.Over.homMk point hover) F.obj s =
         globalSectionGerm base F t ↔
       (pointSmallEtale (point ≫ U.hom)).toPresheafFiber U
-        (Over.homMk point rfl) F.obj s = globalSectionGerm (point ≫ U.hom) F t := by
+        (CategoryTheory.Over.homMk point rfl) F.obj s = globalSectionGerm (point ≫ U.hom) F t := by
   cases hover
   exact Iff.rfl
 
@@ -2252,8 +2252,8 @@ private lemma smallEtaleSection_restrict_eq_of_image_subset_eqOpen
   have h := h.trans hp
   have hover : (a.left ≫ morphism.left) ≫ U.hom = x :=
     (Category.assoc a.left morphism.left U.hom).trans
-      ((congrArg (a.left ≫ ·) (MorphismProperty.Over.w morphism)).trans (Over.w a))
-  let b : (pointSmallEtale x).fiber.obj U := Over.homMk
+      ((congrArg (a.left ≫ ·) (MorphismProperty.Over.w morphism)).trans (CategoryTheory.Over.w a))
+  let b : (pointSmallEtale x).fiber.obj U := CategoryTheory.Over.homMk
     (a.left ≫ morphism.left) hover
   have hleft : (pointSmallEtale x).toPresheafFiber V a F.obj
       (F.obj.map morphism.op s) =
@@ -2304,7 +2304,7 @@ private lemma mem_globalSectionsEqOpen_etaleSectionLift
   have hp := ConcreteCategory.congr_hom (globalSectionGerm_pullback U.hom a.left F) t
   simp only [types_comp_apply] at hp
   exact (etaleSectionLift_germ F U a.left s).trans
-    (((toPresheafFiber_homMk_eq_germ_iff F U s t a.left x (Over.w a)).mp heq).trans hp.symm)
+    (((toPresheafFiber_homMk_eq_germ_iff F U s t a.left x (CategoryTheory.Over.w a)).mp heq).trans hp.symm)
 
 private lemma exists_smallEtaleInverseImage_local_lift
     {X S : Scheme.{u}} (f : X ⟶ S)
@@ -2368,7 +2368,7 @@ private lemma exists_smallEtaleInverseImage_local_lift
       (X.residueField x)))))) = f x
     have hover : b.left ≫ q ≫ V.hom = point ≫ f :=
       (Category.assoc b.left (pullback.fst V.hom f) V.hom).symm.trans
-        (pullback_fst_comp_eq f point V.hom b.left (Over.w b))
+        (pullback_fst_comp_eq f point V.hom b.left (CategoryTheory.Over.w b))
     have heq := congrArg (fun morphism : Spec (.of (SeparableClosure
         (X.residueField x))) ⟶ S ↦ morphism default) hover
     simp only [Functor.fromPUnit, Functor.const_obj_obj, Scheme.Hom.comp_apply, point,
@@ -2436,7 +2436,7 @@ private lemma globalSectionsComparison_surjective
     obtain ⟨y, hy⟩ := hpoint
     obtain ⟨lift, hlift, _⟩ := exists_fac_of_etale_of_isSepClosed V.hom point y hy
     let restriction := smallEtaleToFinal V
-    let b : (pointSmallEtale point).fiber.obj V := Over.homMk lift hlift
+    let b : (pointSmallEtale point).fiber.obj V := CategoryTheory.Over.homMk lift hlift
     refine ⟨V, restriction, ?_, b, ?_⟩
     · refine ⟨s, ?_⟩
       change unit.hom.app (Opposite.op V) s = H.obj.map
@@ -2447,7 +2447,7 @@ private lemma globalSectionsComparison_surjective
         (H.ΓRes_map ((smallEtaleBaseChange f).map restriction).op) t).symm
     · apply Over.OverMorphism.ext
       change lift ≫ V.hom = a.left
-      exact hlift.trans (by simpa [U, smallEtaleFinal] using (Over.w a).symm)
+      exact hlift.trans (by simpa [U, smallEtaleFinal] using (CategoryTheory.Over.w a).symm)
   obtain ⟨s, hs⟩ := exists_preimage_of_imageSieve_mem unit
     (fun V ↦ smallEtaleInverseImageUnit_injective f F V.unop) U target hcover
   have := globalSections_res_final_isIso F

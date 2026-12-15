@@ -94,7 +94,7 @@ variable {S T : Scheme.{u}}
 private abbrev forgetSheafAt (S : Scheme.{u}) :
     Sheaf (smallEtaleTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (smallEtaleTopology S) (Type (u + 1)) :=
-  sheafCompose (smallEtaleTopology S) (forget AddCommGrpCat.{u + 1})
+  sheafCompose (smallEtaleTopology S) (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- Inverse image of abelian sheaves on Mathlib's small étale sites, built as a left Kan
 extension along base change followed by sheafification. -/
@@ -129,7 +129,7 @@ Mathlib's small étale sites. -/
 private abbrev pullbackForgetAt (k : T ⟶ S) :
     TwoSquare (forgetSheafAt S) (abPullbackAt k) (setsPullbackAt k) (forgetSheafAt T) :=
   coefficientPullbackTwoSquare (smallEtaleBaseChange k)
-    (smallEtaleTopology S) (smallEtaleTopology T) (forget AddCommGrpCat.{u + 1})
+    (smallEtaleTopology S) (smallEtaleTopology T) (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- **Direct image commutes with the change of coefficients on the nose**: both composites
 restrict sections along base change and then forget the group structure. -/
@@ -300,7 +300,7 @@ private lemma smallEtalePushforwardComp'_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y) (
     congrArg (fun z => Functor.sheafPushforwardContinuousComp' (Iso.symm z) A _ _ _) h
   exact h1.trans (Iso.ext (by simp)).symm
 
-variable (B : BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
   (f' : X' ⟶ Y') (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
 
 /-- **The comparison of the two composite direct images around the square is the same 2-cell in
@@ -469,7 +469,7 @@ end ReverseCube
 
 section SiteTransfer
 
-variable (B : BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
   (f' : X' ⟶ Y')
 
 /-- **The base change comparison for sheaves of sets passes from Mathlib's small étale sites back

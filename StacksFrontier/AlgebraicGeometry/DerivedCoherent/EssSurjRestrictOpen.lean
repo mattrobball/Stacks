@@ -24,13 +24,15 @@ bounded complex of coherent `𝒪_X`-modules; and reads the extension back in `D
 * [Stacks Project, Tag 0G48](https://stacks.math.columbia.edu/tag/0G48)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -38,18 +40,18 @@ attribute [local instance 10000] HasDerivedCategory.standard
 inclusion is an open immersion, and quasi-compact because a subspace of a Noetherian space is a
 Noetherian space. -/
 @[ega "I 6.1.4" "special case"]
-theorem isNoetherian_opens_toScheme {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens) :
-    IsNoetherian U.toScheme :=
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+theorem isNoetherian_opens_toScheme {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) :
+    AlgebraicGeometry.IsNoetherian U.toScheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   have : TopologicalSpace.NoetherianSpace (U.toScheme : Type u) :=
     TopologicalSpace.NoetherianSpace.set (U : Set X)
   have : CompactSpace (U.toScheme : Type u) := inferInstance
   { }
 
 /-- A complex of coherent modules, read as a complex in `Coh(𝒪_X)`. -/
-def coherentLiftComplex {X : Scheme.{u}}
+def coherentLiftComplex {X : AlgebraicGeometry.Scheme.{u}}
     (𝒢 : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
-    (h : ∀ i, (𝒢.X i).IsCoherent) :
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) :
     CochainComplex (SheafOfModules.CoherentModules X.ringCatSheaf) ℤ where
   X i := ⟨𝒢.X i, h i⟩
   d i j := ObjectProperty.homMk (𝒢.d i j)
@@ -57,17 +59,17 @@ def coherentLiftComplex {X : Scheme.{u}}
   d_comp_d' i j k hij hjk := ObjectProperty.hom_ext _ (𝒢.d_comp_d' i j k hij hjk)
 
 /-- The inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` returns a lifted complex unchanged. -/
-theorem mapHomologicalComplex_coherentLiftComplex {X : Scheme.{u}}
+theorem mapHomologicalComplex_coherentLiftComplex {X : AlgebraicGeometry.Scheme.{u}}
     (𝒢 : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
-    (h : ∀ i, (𝒢.X i).IsCoherent) :
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) :
     ((coherentInModules X).ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (coherentLiftComplex 𝒢 h) = 𝒢 :=
   rfl
 
 /-- A term of a lifted complex is zero as soon as the corresponding term was. -/
-theorem isZero_coherentLiftComplex_X {X : Scheme.{u}}
+theorem isZero_coherentLiftComplex_X {X : AlgebraicGeometry.Scheme.{u}}
     (𝒢 : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
-    (h : ∀ i, (𝒢.X i).IsCoherent) (i : ℤ) (hi : IsZero (𝒢.X i)) :
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) (i : ℤ) (hi : IsZero (𝒢.X i)) :
     IsZero ((coherentLiftComplex 𝒢 h).X i) :=
   (IsZero.iff_id_eq_zero _).2 (ObjectProperty.hom_ext _ ((IsZero.iff_id_eq_zero _).1 hi))
 
@@ -85,10 +87,10 @@ private theorem isStrictlyGE_and_isStrictlyLE_of_isZero_X
 essentially surjective as a functor `D^b_Coh(𝒪_X) ⥤ D^b_Coh(𝒪_U)`: every bounded complex of
 `𝒪_U`-modules with coherent cohomology is the restriction of one on `X`. -/
 @[stacks 0G48]
-theorem essSurj_coherentDerivedBoundedRestrict {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens) :
+theorem essSurj_coherentDerivedBoundedRestrict {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) :
     (coherentDerivedBoundedRestrict U).EssSurj where
   mem_essImage K := by
-    have hUN : IsNoetherian U.toScheme := isNoetherian_opens_toScheme U
+    have hUN : AlgebraicGeometry.IsNoetherian U.toScheme := isNoetherian_opens_toScheme U
     -- replace `K` by an object of `D^b(Coh(𝒪_U))`
     let Y := (coherentToModulesDerivedBounded U.toScheme).objPreimage K
     have eY : ((coherentToModulesDerivedBounded U.toScheme).obj Y).obj ≅ K.obj :=
@@ -128,3 +130,4 @@ theorem essSurj_coherentDerivedBoundedRestrict {X : Scheme.{u}} [IsNoetherian X]
 end AlgebraicGeometry
 
 end
+end Stacks

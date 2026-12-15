@@ -64,7 +64,7 @@ of natural transformations `ℰom_{𝒪_X}(i_* 𝒪_Z, -) ⟶ 𝟭`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.AffineProjectionFormula
 open scoped CategoryTheory.Prod
@@ -83,9 +83,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {T : C ⥤ C ⥤ C} 
 `(U, X)` inverted, then `ε` inverted tensored with the identity, then the given left unitor; so
 its inverse is the given inverse left unitor, then `ε` whiskered by `X`, then the component of
 `e`. -/
-theorem reseat_leftUnitor_inv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C) :
-    (@MonoidalCategoryStruct.leftUnitor _ _ (reseat e ε).toMonoidalCategoryStruct X).inv =
-      (λ_ X).inv ≫ ((tensoringLeft C).map ε.hom).app X ≫ (reseatIso e U X).hom := by
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_leftUnitor_inv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C) :
+    (@MonoidalCategoryStruct.leftUnitor _ _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X).inv =
+      (λ_ X).inv ≫ ((tensoringLeft C).map ε.hom).app X ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e U X).hom := by
   change (λ_ X).inv ≫ _ = _
   simp [tensorHom_id]
 
@@ -143,8 +143,8 @@ variable {D : Type u} [Category.{u} D] (K : GrothendieckTopology D)
   (O : Sheaf K CommRingCat.{u})
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 omit [K.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The conjugate preimage of the trivialisation of `ℰom_O(O, -)` is the inverse left unitor
@@ -157,10 +157,10 @@ theorem conjugateEquiv_symm_internalHomSecondFunctorUnitIso_app
             (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O)))
           Adjunction.id).symm (internalHomSecondFunctorUnitIso O).hom).app A =
       (@MonoidalCategoryStruct.leftUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor O).toMonoidalCategoryStruct
+        (monoidalCategorySheafTensor O).toMonoidalCategoryStruct
         A).inv := by
   rw [internalHomSecondFunctorUnitIso_hom_eq_sheafTensor O, Equiv.symm_apply_apply,
-    MonoidalCategory.reseat_leftUnitor_inv]
+    CategoryTheory.MonoidalCategory.reseat_leftUnitor_inv]
   rfl
 
 omit [K.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
@@ -205,20 +205,20 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 /-- The structure sheaf of the ambient space `X` as a module over itself, in the spelling of the
 ringed site `siteX` — the spelling the trivialisation
 `Stacks.SheafOfModules.InternalHom.internalHomSecondFunctorUnitIso` is stated in. -/
-abbrev structureSheafModuleX : SheafOfModules.{u} (structureSheafRing S.X) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.structureSheafModuleX : SheafOfModules.{u} (Stacks.structureSheafRing S.X) :=
   _root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := S.siteX)) S.X.sheaf)
 
 /-! ### Tensoring by the unit and the projection-formula map -/
 
 /-- The unit `u : 𝒪_X ⟶ i_* 𝒪_Z` is the unit of `i^* ⊣ i_*` at `𝒪_X` followed by `i_*` of the
 transpose `i^* 𝒪_X ⟶ 𝒪_Z`, so tensoring by it factors accordingly. -/
-theorem sheafTensor_structureSheafModuleHom_app
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafTensor_structureSheafModuleHom_app
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
           (structureSheafModuleHom S.i)).app F =
       ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
             ((modulePullbackPushforwardAdjunction S.i).unit.app
-              (_root_.SheafOfModules.unit (structureSheafRing S.X)))).app F ≫
+              (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)))).app F ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
           ((modulePushforward S.i).map (modulePullbackUnitToUnit S.i))).app F :=
   Eq.trans
@@ -234,47 +234,47 @@ theorem sheafTensor_structureSheafModuleHom_app
 
 /-- **Tensoring the unit of `i^* ⊣ i_*` at `𝒪_X` and then applying the projection-formula map
 is the transpose of the comparison morphism of [Stacks, Tag 01CD].** -/
-theorem sheafTensor_unit_app_comp_projectionFormulaMap
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafTensor_unit_app_comp_projectionFormulaMap
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
             ((modulePullbackPushforwardAdjunction S.i).unit.app
-              (_root_.SheafOfModules.unit (structureSheafRing S.X)))).app F ≫
+              (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)))).app F ≫
         projectionFormulaMap S.i
-          ((modulePullback S.i).obj (_root_.SheafOfModules.unit (structureSheafRing S.X))) F =
+          ((modulePullback S.i).obj (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X))) F =
       (modulePullbackPushforwardAdjunction S.i).unit.app
           (((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.X)).presheaf, ((S.X)).IsSheaf⟩))).obj
-            (_root_.SheafOfModules.unit (structureSheafRing S.X), F)) ≫
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X), F)) ≫
         (modulePushforward S.i).map
           (Stacks.RingedSpace.comparison S.i
-            (_root_.SheafOfModules.unit (structureSheafRing S.X)) F) :=
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F) :=
   Eq.trans
     (congrArg
       (fun t ↦ t ≫ projectionFormulaMap S.i
-        ((modulePullback S.i).obj (_root_.SheafOfModules.unit (structureSheafRing S.X))) F)
+        ((modulePullback S.i).obj (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X))) F)
       (sheafTensor_map_app_eq S.X
         ((modulePullbackPushforwardAdjunction S.i).unit.app
-          (_root_.SheafOfModules.unit (structureSheafRing S.X))) F))
+          (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X))) F))
     (Eq.trans
       (projectionFormulaMap_natural_unit S.i
-        (_root_.SheafOfModules.unit (structureSheafRing S.X)) F)
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F)
       (Adjunction.homEquiv_unit (modulePullbackPushforwardAdjunction S.i) _ _ _))
 
 /-- **Tensoring by the unit `u : 𝒪_X ⟶ i_* 𝒪_Z` and then applying the projection-formula map at
 `𝒪_Z` is the unit of `i^* ⊣ i_*` followed by `i_*` of the comparison morphism of
 [Stacks, Tag 01CD] and `ν ⊗ 𝟙`.** -/
-theorem sheafTensor_structureSheafModuleHom_app_comp_projectionFormulaMap
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafTensor_structureSheafModuleHom_app_comp_projectionFormulaMap
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
             (structureSheafModuleHom S.i)).app F ≫
         projectionFormulaMap S.i S.structureSheafModuleZ F =
       (modulePullbackPushforwardAdjunction S.i).unit.app
           (((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.X)).presheaf, ((S.X)).IsSheaf⟩))).obj
-            (_root_.SheafOfModules.unit (structureSheafRing S.X), F)) ≫
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X), F)) ≫
         (modulePushforward S.i).map
           (Stacks.RingedSpace.comparison S.i
-              (_root_.SheafOfModules.unit (structureSheafRing S.X)) F ≫
+              (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F ≫
             ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).map
               (modulePullbackUnitToUnit S.i)).app ((modulePullback S.i).obj F)) := by
   refine Eq.trans
@@ -285,7 +285,7 @@ theorem sheafTensor_structureSheafModuleHom_app_comp_projectionFormulaMap
     (congrArg
       (fun t ↦ ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.X).presheaf, (S.X).IsSheaf⟩).map
           ((modulePullbackPushforwardAdjunction S.i).unit.app
-            (_root_.SheafOfModules.unit (structureSheafRing S.X)))).app F ≫ t)
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)))).app F ≫ t)
       (projectionFormulaMap_natural_first S.i (modulePullbackUnitToUnit S.i) F).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans
@@ -299,7 +299,7 @@ theorem sheafTensor_structureSheafModuleHom_app_comp_projectionFormulaMap
       (fun t ↦ (modulePullbackPushforwardAdjunction S.i).unit.app
         (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((S.X)).presheaf, ((S.X)).IsSheaf⟩))).obj
-          (_root_.SheafOfModules.unit (structureSheafRing S.X), F)) ≫ t)
+          (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X), F)) ≫ t)
       ((modulePushforward S.i).map_comp _ _).symm)
 
 /-! ### The projection formula at the structure sheaf -/
@@ -308,10 +308,10 @@ theorem sheafTensor_structureSheafModuleHom_app_comp_projectionFormulaMap
 `Stacks.SheafOfModules.Tensor.sheafTensor` spelling: the pullback of the inverse left unitor on
 `X`, followed by the comparison morphism and by `ν ⊗ 𝟙`, is the inverse left unitor on `Z` at
 `i^* F`. -/
-theorem inverseLeftUnitor_pullback (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.inverseLeftUnitor_pullback (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (modulePullback S.i).map (Stacks.RingedSpace.tensorSheafUnitLeftIso S.X F).inv ≫
         Stacks.RingedSpace.comparison S.i
-            (_root_.SheafOfModules.unit (structureSheafRing S.X)) F ≫
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).map
             (modulePullbackUnitToUnit S.i)).app ((modulePullback S.i).obj F) =
       (Stacks.RingedSpace.tensorSheafUnitLeftIso S.Z ((modulePullback S.i).obj F)).inv :=
@@ -320,7 +320,7 @@ theorem inverseLeftUnitor_pullback (F : SheafOfModules.{u} (structureSheafRing S
       (fun t ↦ (modulePullback S.i).map
           (Stacks.RingedSpace.tensorSheafUnitLeftIso S.X F).inv ≫
         Stacks.RingedSpace.comparison S.i
-          (_root_.SheafOfModules.unit (structureSheafRing S.X)) F ≫ t)
+          (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F ≫ t)
       (sheafTensor_map_app_eq S.Z (modulePullbackUnitToUnit S.i)
         ((modulePullback S.i).obj F)))
     (Stacks.RingedSpace.comparison_leftUnitor_inv S.i F)
@@ -328,7 +328,7 @@ theorem inverseLeftUnitor_pullback (F : SheafOfModules.{u} (structureSheafRing S
 /-- The unit of `i^* ⊣ i_*` at `F`, followed by `i_*` of the inverse left unitor on `Z` at `i^* F`,
 is the inverse left unitor on `X` at `F` followed by tensoring with the unit `u : 𝒪_X ⟶ i_* 𝒪_Z`
 and the projection-formula map. -/
-theorem unit_comp_inverseLeftUnitor_app (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.unit_comp_inverseLeftUnitor_app (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (modulePullbackPushforwardAdjunction S.i).unit.app F ≫
         (modulePushforward S.i).map
           (Stacks.RingedSpace.tensorSheafUnitLeftIso S.Z
@@ -355,7 +355,7 @@ theorem unit_comp_inverseLeftUnitor_app (F : SheafOfModules.{u} (structureSheafR
     (congrArg
       (fun t ↦ t ≫ (modulePushforward S.i).map
         (Stacks.RingedSpace.comparison S.i
-            (_root_.SheafOfModules.unit (structureSheafRing S.X)) F ≫
+            (_root_.SheafOfModules.unit (Stacks.structureSheafRing S.X)) F ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).map
             (modulePullbackUnitToUnit S.i)).app ((modulePullback S.i).obj F)))
       ((modulePullbackPushforwardAdjunction S.i).unit_naturality
@@ -364,8 +364,8 @@ theorem unit_comp_inverseLeftUnitor_app (F : SheafOfModules.{u} (structureSheafR
 
 /-- The conjugate preimage of the trivialisation of `ℰom_{𝒪_W}(𝒪_W, -)` is the inverse left
 unitor `Stacks.RingedSpace.tensorSheafUnitLeftIso` on a ringed space `W`. -/
-private theorem conjugate_symm_unitIso_app_eq_inv_leftUnitor (W : RingedSpace.{u, u})
-    (A : SheafOfModules.{u} (structureSheafRing W)) :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.conjugate_symm_unitIso_app_eq_inv_leftUnitor (W : RingedSpace.{u, u})
+    (A : SheafOfModules.{u} (Stacks.structureSheafRing W)) :
     ((conjugateEquiv (sheafTensorHomAdjunction W.sheaf
           (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := _root_.Opens.grothendieckTopology W.carrier)) W.sheaf)))
@@ -378,19 +378,19 @@ private theorem conjugate_symm_unitIso_app_eq_inv_leftUnitor (W : RingedSpace.{u
 
 /-- **The conjugate preimage of the trivialisation of `ℰom_{𝒪_Z}(𝒪_Z, -)` is the inverse left
 unitor `Stacks.RingedSpace.tensorSheafUnitLeftIso` on `Z`.** -/
-theorem inverseLeftUnitor_app_Z (A : SheafOfModules.{u} (structureSheafRing S.Z)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.inverseLeftUnitor_app_Z (A : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     ((conjugateEquiv (sheafTensorHomAdjunction S.Z.sheaf S.structureSheafModuleZ)
           Adjunction.id).symm (internalHomSecondFunctorUnitIso S.Z.sheaf).hom).app A =
       (Stacks.RingedSpace.tensorSheafUnitLeftIso S.Z A).inv :=
-  conjugate_symm_unitIso_app_eq_inv_leftUnitor S.Z A
+  ClosedQuotientMorphismOfRingedSpaces.conjugate_symm_unitIso_app_eq_inv_leftUnitor S.Z A
 
 /-- **The conjugate preimage of the trivialisation of `ℰom_{𝒪_X}(𝒪_X, -)` is the inverse left
 unitor `Stacks.RingedSpace.tensorSheafUnitLeftIso` on `X`.** -/
-theorem inverseLeftUnitor_app_X (A : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.inverseLeftUnitor_app_X (A : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     ((conjugateEquiv (sheafTensorHomAdjunction S.X.sheaf S.structureSheafModuleX)
           Adjunction.id).symm (internalHomSecondFunctorUnitIso S.X.sheaf).hom).app A =
       (Stacks.RingedSpace.tensorSheafUnitLeftIso S.X A).inv :=
-  conjugate_symm_unitIso_app_eq_inv_leftUnitor S.X A
+  ClosedQuotientMorphismOfRingedSpaces.conjugate_symm_unitIso_app_eq_inv_leftUnitor S.X A
 
 /-- **The projection formula at the structure sheaf, composed with the inverse unitors, is the unit
 of `i^* ⊣ i_*`.** Both sides are natural transformations `𝟭 ⟶ (i_* 𝒪_Z) ⊗_{𝒪_X} -`: on the left the
@@ -399,7 +399,7 @@ unit `𝟭 ⟶ i_* i^*` of [Stacks, Tag 0096] followed by the inverse left unito
 `projectionFormulaLeftAdjointIso`; on the right the inverse left unitor on `X` followed by
 `u ⊗_{𝒪_X} -`, the inverse left unitors appearing as conjugate preimages of the trivialisations of
 [Stacks, Tag 03EM]. -/
-theorem unit_comp_whiskered_inverseLeftUnitor_comp_projectionFormulaLeftAdjointIso :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.unit_comp_whiskered_inverseLeftUnitor_comp_projectionFormulaLeftAdjointIso :
     ((modulePullbackPushforwardAdjunction S.i).unit ≫
           Functor.whiskerLeft (modulePullback S.i)
             (Functor.whiskerRight
@@ -447,7 +447,7 @@ exact-support functor of [Stacks, Tag 0A75] and then by `i_*`) and by the trace 
 [Stacks, Tag 0A75], is restriction along the unit `u : 𝒪_X ⟶ i_* 𝒪_Z` followed by the
 trivialisation of `ℰom_{𝒪_X}(𝒪_X, -)`. Both sides are natural transformations
 `ℰom_{𝒪_X}(i_* 𝒪_Z, -) ⟶ 𝟭`. -/
-theorem sheafHomPushforwardNatIso_comp_unitIso_comp_counit :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso_comp_unitIso_comp_counit :
     (S.sheafHomPushforwardNatIso S.structureSheafModuleZ).hom ≫
         Functor.whiskerRight
               (Functor.whiskerLeft S.sheafHomExactSupport

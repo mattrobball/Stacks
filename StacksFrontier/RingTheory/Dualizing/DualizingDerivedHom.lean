@@ -88,9 +88,10 @@ its two companions restate the relevant structure lemmas in that form.
 * [Stacks Project, Tag 0G4H](https://stacks.math.columbia.edu/tag/0G4H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -575,3 +576,4 @@ public theorem isIso_dualizingBidualityMor (ω K : DerivedCategory (ModuleCat.{m
 end Dualizing
 
 end
+end Stacks

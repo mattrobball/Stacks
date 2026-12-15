@@ -17,20 +17,22 @@ the module is invertible.
 * `AlgebraicGeometry.Scheme.Modules.isInvertibleModule_of_forall_stalk_linearEquiv`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A coherent module whose stalk at `x` is free of rank one is trivial near `x`.** The stalk
 identification `𝒪_{X, x}`-linear `M_x ≅ 𝒪_{X, x}` is transported to the spelling of the stalk
 ring computed in `RingCat` (`SemilinearStalk.commStalkRingEquiv`), and [Stacks, Tag 0B8J]
 spreads it to an isomorphism `M|_W ≅ 𝒪_W` on an open neighbourhood. -/
 theorem exists_restrict_iso_unit_of_stalk_linearEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M) (x : X)
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M) (x : X)
     (e : letI : Module (X.presheaf.stalk x) (ToType (M.presheaf.stalk x)) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) M.val x
@@ -70,7 +72,7 @@ theorem exists_restrict_iso_unit_of_stalk_linearEquiv {X : Scheme.{u}} [IsLocall
 
 /-- **A coherent module all of whose stalks are free of rank one is invertible.** -/
 theorem isInvertibleModule_of_forall_stalk_linearEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M)
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M)
     (e : ∀ x : X,
       letI : Module (X.presheaf.stalk x) (ToType (M.presheaf.stalk x)) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -83,3 +85,4 @@ theorem isInvertibleModule_of_forall_stalk_linearEquiv {X : Scheme.{u}} [IsLocal
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

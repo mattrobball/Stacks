@@ -41,6 +41,7 @@ whose structure morphisms are `f` and `g`.  This is the same argument as
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -48,11 +49,12 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two opens of a scheme whose underlying space is covered by the images of two morphisms agree
 as soon as their inverse images under both morphisms agree. -/
-lemma opens_ext_of_opensRange_sup {S A C : Scheme.{u}} (i₁ : A ⟶ S) (i₂ : C ⟶ S)
-    [IsOpenImmersion i₁] [IsOpenImmersion i₂]
+lemma opens_ext_of_opensRange_sup {S A C : AlgebraicGeometry.Scheme.{u}} (i₁ : A ⟶ S) (i₂ : C ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion i₁] [AlgebraicGeometry.IsOpenImmersion i₂]
     (hcov : i₁.opensRange ⊔ i₂.opensRange = ⊤) {U V : S.Opens}
     (h₁ : i₁ ⁻¹ᵁ U = i₁ ⁻¹ᵁ V) (h₂ : i₂ ⁻¹ᵁ U = i₂ ⁻¹ᵁ V) : U = V := by
   refine Opens.ext (Set.ext fun x ↦ ?_)
@@ -64,15 +66,16 @@ lemma opens_ext_of_opensRange_sup {S A C : Scheme.{u}} (i₁ : A ⟶ S) (i₂ : 
       fun hy ↦ (congrArg (fun T ↦ y ∈ T) h₂.symm ▸ hy : y ∈ i₂ ⁻¹ᵁ U)⟩
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [IsOpenImmersion f] [IsOpenImmersion g]
+variable {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- Points of two distinct outer objects of the glueing diagram that become equal in the colimit
 come from a common point of the centre. -/
 private lemma exists_map_init_eq_of_ι_eq_ι {i j : WalkingPair} (hij : i ≠ j) {x y}
     (h : colimit.ι (gluePairDiagram f g) (some i) x = colimit.ι (gluePairDiagram f g) (some j) y) :
     ∃ z, (gluePairDiagram f g).map (WidePushoutShape.Hom.init i) z = x := by
-  obtain ⟨k, fi, fj, z, hzi, -⟩ := (Scheme.IsLocallyDirected.ι_eq_ι_iff (gluePairDiagram f g)).mp h
+  obtain ⟨k, fi, fj, z, hzi, -⟩ := (AlgebraicGeometry.Scheme.IsLocallyDirected.ι_eq_ι_iff (gluePairDiagram f g)).mp h
   match k, fi, fj with
   | none, WidePushoutShape.Hom.init _, _ => exact ⟨z, hzi⟩
   | some _, fi, fj => cases fi; cases fj; exact (hij rfl).elim
@@ -86,7 +89,7 @@ lemma preimage_opensRange_gluePairInl :
   · rintro x ⟨y, hxy⟩
     exact exists_map_init_eq_of_ι_eq_ι f g (by simp) hxy.symm
   · rintro x ⟨z, rfl⟩
-    exact ⟨f z, by rw [← Scheme.Hom.comp_apply, gluePair_condition, Scheme.Hom.comp_apply]⟩
+    exact ⟨f z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePair_condition, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
 
 /-- **The two legs of a glueing meet in the image of the common open subscheme.**  The inverse
 image of the second leg under the first is the image of `f`. -/
@@ -97,10 +100,11 @@ lemma preimage_opensRange_gluePairInr :
   · rintro x ⟨y, hxy⟩
     exact exists_map_init_eq_of_ι_eq_ι f g (by simp) hxy.symm
   · rintro x ⟨z, rfl⟩
-    exact ⟨g z, by rw [← Scheme.Hom.comp_apply, ← gluePair_condition, Scheme.Hom.comp_apply]⟩
+    exact ⟨g z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← gluePair_condition, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
 
 end Scheme
 
 end AlgebraicGeometry
 
 end
+end Stacks

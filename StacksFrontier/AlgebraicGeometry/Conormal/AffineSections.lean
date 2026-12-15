@@ -121,7 +121,7 @@ restriction of sections, by `Stacks.Tag01R3PartTwo.affineConormalIsoCotangent_re
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -131,7 +131,7 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 /-- Equal morphisms of schemes have equal underlying morphisms of ringed spaces. -/
-private theorem toShHom_congr {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g) :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.toShHom_congr {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g) :
     f.toLRSHom.toShHom = g.toLRSHom.toShHom :=
   congrArg (fun g : A ⟶ B => g.toLRSHom.toShHom) h
 
@@ -144,16 +144,16 @@ Both become the same morphism after composing with the open immersion `ι_U`, by
 `AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict` and
 `AlgebraicGeometry.morphismRestrict_ι` respectively, and `ι_U` is a monomorphism of ringed spaces;
 cancelling it proves the identity. -/
-theorem restrictHom_eq_morphismRestrict {Z X : Scheme.{u}} (f : Z ⟶ X) (U : X.Opens) :
-    restrictHom f.toLRSHom.toShHom U = (f ∣_ U).toLRSHom.toShHom := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictHom_eq_morphismRestrict {Z X : Scheme.{u}} (f : Z ⟶ X) (U : X.Opens) :
+    Stacks.AlgebraicGeometry.RingedSpace.restrictHom f.toLRSHom.toShHom U = (f ∣_ U).toLRSHom.toShHom := by
   refine (cancel_mono (X.toLocallyRingedSpace.toRingedSpace.ofRestrict U.isOpenEmbedding)).1 ?_
-  rw [restrictHom_comp_ofRestrict]
-  exact (toShHom_congr (morphismRestrict_ι f U)).symm
+  rw [Stacks.AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict]
+  exact (Stacks.AlgebraicGeometry.RingedSpace.toShHom_congr (morphismRestrict_ι f U)).symm
 
 /-- **An isomorphism of schemes is an isomorphism of the underlying ringed spaces.** Passing from
 schemes to ringed spaces is functorial on the nose, so both triangles are the image of the
 corresponding triangle for schemes. -/
-def ringedSpaceIso {A B : Scheme.{u}} (f : A ≅ B) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso {A B : Scheme.{u}} (f : A ≅ B) :
     A.toLocallyRingedSpace.toRingedSpace ≅ B.toLocallyRingedSpace.toRingedSpace where
   hom := f.hom.toLRSHom.toShHom
   inv := f.inv.toLRSHom.toShHom
@@ -162,13 +162,13 @@ def ringedSpaceIso {A B : Scheme.{u}} (f : A ≅ B) :
 
 /-- The forward direction of `AlgebraicGeometry.RingedSpace.ringedSpaceIso`. -/
 @[simp]
-theorem ringedSpaceIso_hom {A B : Scheme.{u}} (f : A ≅ B) :
-    (ringedSpaceIso f).hom = f.hom.toLRSHom.toShHom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso_hom {A B : Scheme.{u}} (f : A ≅ B) :
+    (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso f).hom = f.hom.toLRSHom.toShHom := rfl
 
 /-- The backward direction of `AlgebraicGeometry.RingedSpace.ringedSpaceIso`. -/
 @[simp]
-theorem ringedSpaceIso_inv {A B : Scheme.{u}} (f : A ≅ B) :
-    (ringedSpaceIso f).inv = f.inv.toLRSHom.toShHom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso_inv {A B : Scheme.{u}} (f : A ≅ B) :
+    (Stacks.AlgebraicGeometry.RingedSpace.ringedSpaceIso f).inv = f.inv.toLRSHom.toShHom := rfl
 
 /-- **Restriction of sections along an equality of opens is an isomorphism.** For a sheaf of
 modules on a ringed space and two equal opens, the restriction map between their sections is
@@ -177,8 +177,8 @@ invertible.
 This cannot be stated as an isomorphism of `CategoryTheory.ModuleCat` objects directly: the two
 sections live over different (though equal) rings, and the restriction map of a presheaf of
 modules carries a `CategoryTheory.ModuleCat.restrictScalars` in its type. -/
-theorem isIso_val_map_op_eqToHom {Zr : RingedSpace.{u, u}}
-    (M : SheafOfModules.{u} (structureSheafRing Zr))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isIso_val_map_op_eqToHom {Zr : RingedSpace.{u, u}}
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing Zr))
     {A B : Opens Zr.carrier} (h : A = B) : IsIso (M.val.map (eqToHom h).op) := by
   subst h
   rw [eqToHom_refl, op_id, M.val.map_id]
@@ -190,9 +190,9 @@ The type is deliberately left inferred: writing it out would mean naming the
 `CategoryTheory.ModuleCat.restrictScalars` that the restriction map of a presheaf of modules
 carries in its type, and instance resolution does not see through the two spellings of the ring
 of sections. -/
-def valMapEqToIso {Zr : RingedSpace.{u, u}} (M : SheafOfModules.{u} (structureSheafRing Zr))
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.valMapEqToIso {Zr : RingedSpace.{u, u}} (M : SheafOfModules.{u} (Stacks.structureSheafRing Zr))
     {A B : Opens Zr.carrier} (h : A = B) :=
-  @asIso _ _ _ _ _ (isIso_val_map_op_eqToHom M h)
+  @asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.RingedSpace.isIso_val_map_op_eqToHom M h)
 
 end AlgebraicGeometry.RingedSpace
 
@@ -208,8 +208,8 @@ needs, and it is exactly what its characterisation
 correspondence is read on units by `CategoryTheory.unit_conjugateEquiv_symm`. The composition
 isomorphism for *pushforwards* has identity components, which is why no comparison survives on the
 left-hand side. -/
-theorem unit_modulePullbackComp {X Y W : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ W)
-    (M : SheafOfModules.{u} (structureSheafRing W)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_modulePullbackComp {X Y W : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ W)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing W)) :
     (modulePullbackPushforwardAdjunction g).unit.app M ≫
         (modulePushforward g).map
           ((modulePullbackPushforwardAdjunction f).unit.app ((modulePullback g).obj M)) =
@@ -247,14 +247,14 @@ Both inputs are pinned (by
 `Stacks.ClosedImmersion.restrictConormalSheafIso_hom_comp_pullback_ι`), and the third factor is a
 `CategoryTheory.eqToIso` along an equality of morphisms, so this composite is canonical. -/
 def conormalSheafMorphismRestrictIso {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (U : X.Opens)
-    (i' : Z ⟶ U.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ U.ι = i) (V : U.toScheme.Opens) :
-    (moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).obj
+    (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ U.ι = i) (V : U.toScheme.Opens) :
+    (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).obj
         (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≅
       conormalSheaf (i' ∣_ V).toLRSHom.toShHom :=
-  (moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).mapIso
+  (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).mapIso
       (Stacks.Conormal.conormalSheafIsoPullbackIdealSheaf i U i' hfac) ≪≫
     restrictConormalSheafIso i'.toLRSHom.toShHom V ≪≫
-    eqToIso (congrArg (fun p => conormalSheaf p) (restrictHom_eq_morphismRestrict i' V))
+    eqToIso (congrArg (fun p => conormalSheaf p) (AlgebraicGeometry.RingedSpace.restrictHom_eq_morphismRestrict i' V))
 
 /-! ### The isomorphism square over an affine open -/
 
@@ -278,10 +278,10 @@ form `Stacks.ClosedImmersion.ambientPushforwardConormalIsoOfSquare` consumes. -/
 theorem morphismRestrict_comp_isoSpec_toShHom {Z Y : Scheme.{u}} (i' : Z ⟶ Y) (V : Y.Opens)
     (hV : IsAffineOpen V) (I : Ideal Γ(Y, V)) (e : pullback i' V.ι ≅ Spec (quotRing I))
     (he : pullback.snd i' V.ι ≫ hV.isoSpec.hom = e.hom ≫ quotImmersion Γ(Y, V) I) :
-    (i' ∣_ V).toLRSHom.toShHom ≫ (ringedSpaceIso hV.isoSpec).hom =
-      (ringedSpaceIso ((pullbackRestrictIsoRestrict i' V).symm ≪≫ e)).hom ≫
+    (i' ∣_ V).toLRSHom.toShHom ≫ (AlgebraicGeometry.RingedSpace.ringedSpaceIso hV.isoSpec).hom =
+      (AlgebraicGeometry.RingedSpace.ringedSpaceIso ((pullbackRestrictIsoRestrict i' V).symm ≪≫ e)).hom ≫
         (quotImmersion Γ(Y, V) I).toLRSHom.toShHom :=
-  toShHom_congr (morphismRestrict_comp_isoSpec i' V hV I e he)
+  AlgebraicGeometry.RingedSpace.toShHom_congr (morphismRestrict_comp_isoSpec i' V hV I e he)
 
 /-! ### The comparison of the two module structures -/
 
@@ -336,12 +336,12 @@ def pushforwardConormalScalarIso {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i
         (conormalSheaf i.liftCoborder.toLRSHom.toShHom)).val.obj (op V) ≅
       (ModuleCat.restrictScalars (Scheme.ΓSpecIso Γ(U.toScheme, V)).inv.hom).obj
         ((SheafOfModules.evaluation _ (op ⊤)).obj
-          ((modulePushforward (ringedSpaceIso hV.isoSpec).hom).obj
+          ((modulePushforward (AlgebraicGeometry.RingedSpace.ringedSpaceIso hV.isoSpec).hom).obj
             ((modulePushforward (i' ∣_ V).toLRSHom.toShHom).obj
-              ((moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).obj
+              ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toLocallyRingedSpace.toRingedSpace (i' ⁻¹ᵁ V)).obj
                 (conormalSheaf i.liftCoborder.toLRSHom.toShHom))))) :=
   (ModuleCat.restrictScalars (i'.app V).hom).mapIso
-        (valMapEqToIso (conormalSheaf i.liftCoborder.toLRSHom.toShHom)
+        (AlgebraicGeometry.RingedSpace.valMapEqToIso (conormalSheaf i.liftCoborder.toLRSHom.toShHom)
           (i' ⁻¹ᵁ V).ι_image_top) ≪≫
       (ModuleCat.restrictScalarsComp'App (i'.app V).hom
         (Z.presheaf.map (eqToHom (i' ⁻¹ᵁ V).ι_image_top).op).hom _ rfl _).symm ≪≫
@@ -383,7 +383,7 @@ pin the composite — the generator formula through
 docstring. -/
 @[sga "4 XII 6.13" "partial", sga "5 III 6.8" "partial", sga "6 0 2.1" "partial"]
 def pushforwardConormalIsoCotangent {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (U : X.Opens)
-    (i' : Z ⟶ U.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ U.ι = i)
+    (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ U.ι = i)
     (V : U.toScheme.Opens) (hV : IsAffineOpen V) (I : Ideal Γ(U.toScheme, V))
     (e : pullback i' V.ι ≅ Spec (.of (Γ(U.toScheme, V) ⧸ I)))
     (he : pullback.snd i' V.ι ≫ hV.isoSpec.hom =
@@ -394,12 +394,12 @@ def pushforwardConormalIsoCotangent {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersio
   pushforwardConormalScalarIso i U i' V hV ≪≫
     (ModuleCat.restrictScalars (Scheme.ΓSpecIso Γ(U.toScheme, V)).inv.hom).mapIso
         ((SheafOfModules.evaluation _ (op ⊤)).mapIso
-          ((modulePushforward (ringedSpaceIso hV.isoSpec).hom).mapIso
+          ((modulePushforward (AlgebraicGeometry.RingedSpace.ringedSpaceIso hV.isoSpec).hom).mapIso
               ((modulePushforward (i' ∣_ V).toLRSHom.toShHom).mapIso
                 (conormalSheafMorphismRestrictIso i U i' hfac V)) ≪≫
             ambientPushforwardConormalIsoOfSquare
-              (ringedSpaceIso ((pullbackRestrictIsoRestrict i' V).symm ≪≫ e))
-              (ringedSpaceIso hV.isoSpec) (i' ∣_ V).toLRSHom.toShHom
+              (AlgebraicGeometry.RingedSpace.ringedSpaceIso ((pullbackRestrictIsoRestrict i' V).symm ≪≫ e))
+              (AlgebraicGeometry.RingedSpace.ringedSpaceIso hV.isoSpec) (i' ∣_ V).toLRSHom.toShHom
               (quotImmersion Γ(U.toScheme, V) I).toLRSHom.toShHom
               (morphismRestrict_comp_isoSpec_toShHom i' V hV I e he))) ≪≫
       conormalΓIso Γ(U.toScheme, V) I

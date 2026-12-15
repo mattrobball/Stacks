@@ -113,8 +113,8 @@ end Stacks.Ideal
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### The two directions of the comparison of scalars -/
 
@@ -122,17 +122,17 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 of the chart sections identification.**  Both are `AlgebraicGeometry.Scheme.Opens.topIso`: the
 component of `AlgebraicGeometry.SmallEtale.structureMap` at `W` is its inverse, and the two
 remaining factors of `AlgebraicGeometry.Space.chartSectionsRingHom` contribute nothing. -/
-theorem openChartTopRingHom_chartSectionsRingHom (A : SmallEtale B S hS X.obj)
-    (W : (chartScheme A).Opens) (r : Γ(chartScheme A, W)) :
-    openChartTopRingHom B S hS X A W (chartSectionsRingHom B S hS X A W r) = r :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartTopRingHom_chartSectionsRingHom (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) (r : Γ(Stacks.AlgebraicGeometry.Space.chartScheme A, W)) :
+    Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X A W (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W r) = r :=
   W.topIso.inv_hom_id_apply r
 
 /-- **The composite scalar map of the chart sections identification undoes the transport of
 `AlgebraicGeometry.Space.openChartIdeal`.** -/
-theorem chartSectionsRingHom_openChartTopRingHom (A : SmallEtale B S hS X.obj)
-    (W : (chartScheme A).Opens)
-    (y : chartRing B S hS X.obj X.property (openChart B S hS X.obj A W)) :
-    chartSectionsRingHom B S hS X A W (openChartTopRingHom B S hS X A W y) = y :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsRingHom_openChartTopRingHom (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (y : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj A W)) :
+    Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X A W y) = y :=
   W.topIso.hom_inv_id_apply y
 
 /-! ### The ideal of sections over equal charts -/
@@ -140,12 +140,12 @@ theorem chartSectionsRingHom_openChartTopRingHom (A : SmallEtale B S hS X.obj)
 /-- **Membership in the ideal of sections of a sheaf of ideals transports along an equality of
 charts.**  The statement is heterogeneous in the element, so the chart can be generalized and the
 equality substituted; the ideal itself cannot be transported, its type moving with the chart. -/
-theorem mem_chartSectionIdeal_congr (ℐ : IdealSheaves B S hS X.obj X.property)
-    {P P' : SmallEtale B S hS X.obj} (h : P = P')
-    (a : chartRing B S hS X.obj X.property P) (a' : chartRing B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_chartSectionIdeal_congr (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    {P P' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (h : P = P')
+    (a : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property P) (a' : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
         P') (ha : HEq a a') :
-    (a ∈ chartSectionIdeal B S hS X.obj X.property ℐ P)
-      = (a' ∈ chartSectionIdeal B S hS X.obj X.property ℐ P') := by
+    (a ∈ Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ P)
+      = (a' ∈ Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ P') := by
   subst h
   rw [eq_of_heq ha]
 
@@ -154,40 +154,40 @@ sections.**  The chart which the comparison equivalences produce and the chart c
 open are equal by `AlgebraicGeometry.Space.openChart_eq_chartLocalization_opensObj`, and the ring
 of sections of `𝒪_X` over them is the same term, so the two ideals of sections are ideals of one
 ring and are equal. -/
-theorem chartSectionIdeal_openChartOfComparison (ℐ : IdealSheaves B S hS X.obj X.property)
-    (A : SmallEtale B S hS X.obj) (W : (chartScheme A).Opens) :
-    chartSectionIdeal B S hS X.obj X.property ℐ (openChartOfComparison B S hS X A W)
-      = chartSectionIdeal B S hS X.obj X.property ℐ (openChart B S hS X.obj A W) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionIdeal_openChartOfComparison (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W)
+      = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj A W) :=
   Submodule.ext fun a =>
-    (mem_chartSectionIdeal_congr B S hS X ℐ
-      (openChart_eq_chartLocalization_opensObj B S hS X A W) a a HEq.rfl).to_iff
+    (Stacks.AlgebraicGeometry.Space.mem_chartSectionIdeal_congr B S hS X ℐ
+      (Stacks.AlgebraicGeometry.Space.openChart_eq_chartLocalization_opensObj B S hS X A W) a a HEq.rfl).to_iff
 
 /-! ### The chart sheaf of ideals at the comparison chart -/
 
 /-- **The ideal of `AlgebraicGeometry.Space.idealSheafDataOfChart` at a Zariski open `W` of the
 chart scheme is the ideal of sections of `ℐ` over the comparison chart of `W`**, transported
 along the comparison `Γ(W, ⊤) ≅ Γ(A, W)`. -/
-theorem openChartIdeal_eq_map_chartSectionIdeal (ℐ : IdealSheaves B S hS X.obj X.property)
-    (A : SmallEtale B S hS X.obj) (W : (chartScheme A).Opens) :
-    openChartIdeal B S hS X ℐ A W
-      = Ideal.map (openChartTopRingHom B S hS X A W)
-          (chartSectionIdeal B S hS X.obj X.property ℐ (openChartOfComparison B S hS X A W)) :=
-  congrArg (fun I => Ideal.map (openChartTopRingHom B S hS X A W) I)
-    (chartSectionIdeal_openChartOfComparison B S hS X ℐ A W).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartIdeal_eq_map_chartSectionIdeal (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS X ℐ A W
+      = Ideal.map (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X A W)
+          (Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W)) :=
+  congrArg (fun I => Ideal.map (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X A W) I)
+    (Stacks.AlgebraicGeometry.Space.chartSectionIdeal_openChartOfComparison B S hS X ℐ A W).symm
 
 /-- **The composite scalar map of the chart carries the ideal of
 `AlgebraicGeometry.Space.idealSheafDataOfChart` at `W` onto the ideal of sections of `ℐ` over the
 comparison chart of `W`.**  This is the direction in which the scheme-side computation of the
 sections of `ℐⁿ𝒢` is matched with the space-side one. -/
-theorem map_chartSectionsRingHom_openChartIdeal (ℐ : IdealSheaves B S hS X.obj X.property)
-    (A : SmallEtale B S hS X.obj) (W : (chartScheme A).Opens) :
-    Ideal.map (chartSectionsRingHom B S hS X A W) (openChartIdeal B S hS X ℐ A W)
-      = chartSectionIdeal B S hS X.obj X.property ℐ (openChartOfComparison B S hS X A W) :=
-  (congrArg (fun I => Ideal.map (chartSectionsRingHom B S hS X A W) I)
-      (openChartIdeal_eq_map_chartSectionIdeal B S hS X ℐ A W)).trans
-    (Stacks.Ideal.map_map_of_leftInverse (openChartTopRingHom B S hS X A W)
-      (chartSectionsRingHom B S hS X A W)
-      (chartSectionsRingHom_openChartTopRingHom B S hS X A W) _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_chartSectionsRingHom_openChartIdeal (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    Ideal.map (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W) (Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS X ℐ A W)
+      = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS X.obj X.property ℐ (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W) :=
+  (congrArg (fun I => Ideal.map (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W) I)
+      (Stacks.AlgebraicGeometry.Space.openChartIdeal_eq_map_chartSectionIdeal B S hS X ℐ A W)).trans
+    (Stacks.Ideal.map_map_of_leftInverse (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X A W)
+      (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W)
+      (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom_openChartTopRingHom B S hS X A W) _)
 
 /-! ### Affineness of the comparison chart -/
 
@@ -196,9 +196,9 @@ open subscheme cut out by the open, which is affine exactly when the open is.  T
 hypothesis under which
 `AlgebraicGeometry.Space.chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite` applies at
 the comparison chart. -/
-theorem isAffine_chartScheme_openChartOfComparison (A : SmallEtale B S hS X.obj)
-    {W : (chartScheme A).Opens} (hW : IsAffineOpen W) :
-    IsAffine (chartScheme (openChartOfComparison B S hS X A W)) := hW
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChartOfComparison (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (hW : IsAffineOpen W) :
+    IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W)) := hW
 
 end AlgebraicGeometry.Space
 

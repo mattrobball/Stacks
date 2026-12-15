@@ -22,26 +22,28 @@ are the values of a numerical polynomial (Stacks, Tag 0BEM).
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `k` be a field, let `X` be a scheme proper over `k`, let `𝓛_1, …, 𝓛_r` be invertible
 `𝒪_X`-modules and let `ℱ` be a coherent `𝒪_X`-module.  Then the Euler characteristics of the
 twists `ℱ ⊗ 𝓛_1^{⊗ n_1} ⊗ ⋯ ⊗ 𝓛_r^{⊗ n_r}` are the values of a polynomial in `ℚ[n_1, …, n_r]`
 which is zero or of total degree at most `dim Supp ℱ`. -/
 @[stacks 0BEM]
-theorem exists_eulerPolynomial_twistedSheaf_of_isProper (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {r : ℕ} (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] [IsProper f]
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+theorem exists_eulerPolynomial_twistedSheaf_of_isProper (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {r : ℕ} (L : Fin r → X.Modules)
+    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] [AlgebraicGeometry.IsProper f]
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (_root_.SheafOfModules.supp F)) ∧
+        topologicalKrullDim (SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
         = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
             (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) :=
@@ -51,3 +53,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_isProper (k : Type u) [Field k] {
 end AlgebraicGeometry
 
 end
+end Stacks

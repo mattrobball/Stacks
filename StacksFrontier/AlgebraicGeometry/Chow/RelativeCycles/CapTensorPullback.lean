@@ -80,12 +80,12 @@ theorem relativeDimension_fiberToSpecResidueField (x : X) :
 /-- A point `x` of the support of `F ⊗_{𝒪_X} f^* G` gives a point of the support of the restriction
 of `F` to the fibre through `x` and of `G`, with the relative dimension bounds on each. -/
 private theorem supp_tensorPullback_relativeDimension_le (r : ℕ) (e : ℤ) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hdim : ∀ y : Y, topologicalKrullDim
       (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι y)).obj F)) ≤ (r : WithBot ℕ∞))
-    (G : Y.Modules) [G.IsCoherent]
+    (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hGe : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ sY) ≤ (e : EInt))
-    (x : X) (hx : x ∈ SheafOfModules.supp (tensorPullback f F G)) :
+    (x : X) (hx : x ∈ SheafOfModules.supp (AlgebraicGeometry.tensorPullback f F G)) :
     f.asFiber x ∈ SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) ∧
       f x ∈ SheafOfModules.supp G ∧ relativeDimension C.dimensionFunction sY (f x) ≤ e ∧
       relativeDimension (fieldChowSituation (Y.residueField (f x))).dimensionFunction
@@ -94,7 +94,7 @@ private theorem supp_tensorPullback_relativeDimension_le (r : ℕ) (e : ℤ) (F 
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
   let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   let : G.IsFiniteType := isFiniteType_of_isCoherent G
-  obtain ⟨hxF, hyG⟩ := supp_tensorPullback_subset f F G hx
+  obtain ⟨hxF, hyG⟩ := AlgebraicGeometry.supp_tensorPullback_subset f F G hx
   have hzF : f.asFiber x ∈
       SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) := by
     rw [Stacks.Modules.supp_pullback]
@@ -108,18 +108,18 @@ private theorem supp_tensorPullback_relativeDimension_le (r : ℕ) (e : ℤ) (F 
 `Supp(F ⊗ f^* G) ⊆ Supp(F) ∩ f^{-1}Supp(G)`, the support of `F ⊗_{𝒪_X} f^* G` has
 delta-dimension at most `r + e`. This is what makes the cycle `[F ⊗_{𝒪_X} f^* G]_{r + e}` well
 defined; it does not use flatness of `F`. -/
-theorem schemeDeltaDimension_tensorPullback_le (r : ℕ) (e : ℤ) (F : X.Modules) [F.IsCoherent]
+theorem schemeDeltaDimension_tensorPullback_le (r : ℕ) (e : ℤ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdim : ∀ y : Y, topologicalKrullDim
       (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι y)).obj F)) ≤ (r : WithBot ℕ∞))
-    (G : Y.Modules) [G.IsCoherent]
+    (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hGe : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ sY) ≤ (e : EInt)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sY)
-    schemeDeltaDimension C ((reducedSupport (tensorPullback f F G)).subschemeι ≫ (f ≫ sY)) ≤
+    schemeDeltaDimension C ((reducedSupport (AlgebraicGeometry.tensorPullback f F G)).subschemeι ≫ (f ≫ sY)) ≤
       (((r : ℤ) + e : ℤ) : EInt) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sY)
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
   let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  refine schemeDeltaDimension_reducedSupport_le C (f ≫ sY) (tensorPullback f F G) fun x hx => ?_
+  refine schemeDeltaDimension_reducedSupport_le C (f ≫ sY) (AlgebraicGeometry.tensorPullback f F G) fun x hx => ?_
   obtain ⟨-, -, hbase, hfiber⟩ :=
     supp_tensorPullback_relativeDimension_le C sY f r e F hdim G hGe x hx
   let : Algebra (Y.residueField (f x)) (X.residueField x) :=
@@ -134,17 +134,17 @@ a coherent `𝒪_X`-module whose support on every fibre of `f` has dimension at 
 be a coherent `𝒪_Y`-module whose support has delta-dimension at most `e`. Set `α = [F/X/Y]_r` and
 `β = [G]_e`. If `F` is flat over `Y` then `α ∩ β = [F ⊗_{𝒪_X} f^* G]_{r + e}`. -/
 @[stacks 0H69]
-theorem cap_familyAssociatedToModule (r : ℕ) (e : ℤ) (F : X.Modules) [F.IsCoherent]
+theorem cap_familyAssociatedToModule (r : ℕ) (e : ℤ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdim : ∀ y : Y, topologicalKrullDim
       (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι y)).obj F)) ≤ (r : WithBot ℕ∞))
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) (G : Y.Modules) [G.IsCoherent]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hGe : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ sY) ≤ (e : EInt)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sY)
     letI : F.IsFiniteType := isFiniteType_of_isCoherent F
     letI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
     cap C sY f (familyAssociatedToModule f F r hdim)
         (cycleAssociatedToCoherentSheaf C sY G e hGe) =
-      cycleAssociatedToCoherentSheaf C (f ≫ sY) (tensorPullback f F G) ((r : ℤ) + e)
+      cycleAssociatedToCoherentSheaf C (f ≫ sY) (AlgebraicGeometry.tensorPullback f F G) ((r : ℤ) + e)
         (schemeDeltaDimension_tensorPullback_le C sY f r e F hdim G hGe) := by
   classical
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sY)
@@ -158,7 +158,7 @@ theorem cap_familyAssociatedToModule (r : ℕ) (e : ℤ) (F : X.Modules) [F.IsCo
   let z : f.fiber y := f.asFiber x
   let Fy : (f.fiber y).Modules := (Scheme.Modules.pullback (f.fiberι y)).obj F
   let q := f.fiberToSpecResidueField y
-  let T : X.Modules := tensorPullback f F G
+  let T : X.Modules := AlgebraicGeometry.tensorPullback f F G
   let P : Prop :=
     f x ∈ SheafOfModules.supp G ∧ relativeDimension C.dimensionFunction sY (f x) = e
   let Q : Prop := z ∈ SheafOfModules.supp Fy ∧
@@ -183,7 +183,7 @@ theorem cap_familyAssociatedToModule (r : ℕ) (e : ℤ) (F : X.Modules) [F.IsCo
       (fiberModule_schemeDeltaDimension_le f F r hdim y) hq.2
   have hmult (hp : P) :
       sheafMultiplicity G (f x) * sheafMultiplicity Fy z = sheafMultiplicity T x :=
-    sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι f F G x (hflat x) (hlenG hp)
+    AlgebraicGeometry.sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι f F G x (hflat x) (hlenG hp)
   have hconditions : P ∧ Q ↔ R := by
     constructor
     · rintro ⟨hp, hq⟩

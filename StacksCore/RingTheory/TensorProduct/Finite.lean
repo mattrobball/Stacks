@@ -24,6 +24,7 @@ Part 1 holds over a `CommSemiring`, whereas part 2 is stated over a `CommRing`, 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 add_to_stacks 074G "part 1" Module.Finite.tensorProduct
@@ -49,3 +50,4 @@ instance Module.FinitePresentation.tensorProduct
   have : Finite (p.tensor q).G := inferInstanceAs (Finite (p.G × q.G))
   have : Finite (p.tensor q).R := inferInstanceAs (Finite (Sum (p.R × q.G) (p.G × q.R)))
   exact (p.tensor q).finitePresentation
+end Stacks

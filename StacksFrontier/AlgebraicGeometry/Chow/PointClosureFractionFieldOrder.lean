@@ -190,7 +190,7 @@ a point with the second. -/
 theorem residueUnitOrder_eq_ord {q : {q : Ideal A // q.IsPrime ∧ q.height = 1}} [q.val.IsPrime]
     (hquot : Ring.KrullDimLE 1 (A ⧸ q.val)) (d : q.val.ResidueFieldˣ) (r : A ⧸ q.val) (hr : r ≠ 0)
     (hd : (d : q.val.ResidueField) = algebraMap (A ⧸ q.val) q.val.ResidueField r) :
-    residueUnitOrder (q := q) hquot d = ((Ring.ord (A ⧸ q.val) r).toNat : ℤ) := by
+    AlgebraicGeometry.residueUnitOrder (q := q) hquot d = ((Ring.ord (A ⧸ q.val) r).toNat : ℤ) := by
   have hne : Ring.ordFrac (A ⧸ q.val) (algebraMap (A ⧸ q.val) q.val.ResidueField r) ≠ 0 := by
     rw [← hd]
     exact ((Units.isUnit d).map (Ring.ordFrac (A ⧸ q.val))).ne_zero
@@ -203,7 +203,7 @@ end ResidueUnitOrder
 
 section FractionRingStalk
 
-variable {W : Scheme.{u}} [IsIntegral W] {K : Type u} [Field K] (e : ↥W.functionField ≃+* K)
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] {K : Type u} [Field K] (e : ↥W.functionField ≃+* K)
 
 /-- **The canonical fraction field of a local ring of an integral scheme is its function field.**
 Let `W` be an integral scheme whose function field is identified with a field `K` by `e`, and let

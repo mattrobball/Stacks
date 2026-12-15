@@ -57,7 +57,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Square
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The base change of a compactification is a cartesian square**: `X_k̄` is the inverse image
 of `X` in `X̄_k̄`. -/
@@ -81,7 +81,7 @@ section Comparison
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- [Stacks, Tag 03S6] for the base-changed compactification:
 `j_{k̄!}(pr^{-1} -) ≅ pr̄^{-1}(j_! -)` on sheaves of `Λ`-modules. -/
@@ -103,14 +103,14 @@ public def compactificationFieldBaseChangeDerivedExtensionByZeroIso
         (compactificationFieldBaseChangeImmersion f j kbar)).obj (DerivedCategory.Plus.Q.obj C) :=
   haveI : IsIso (etaleModuleExtensionByZero.{u, r} Λ
       (compactificationFieldBaseChangeImmersion f j kbar)).rightDerivedFunctorPlusUnith :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
-  haveI : IsIso ((Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, r} Λ
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
+  haveI : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, r} Λ
       (compactificationFieldBaseChangeImmersion f j kbar))).app C) := by
-    rw [Functor.mapCochainComplexPlusDerivedUnit_app]
+    rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance
       (@IsIso.comp_isIso _ _ _ _ _ _ _
         (NatIso.isIso_app_of_isIso _ _) inferInstance)
-  asIso ((Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, r} Λ
+  asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, r} Λ
       (compactificationFieldBaseChangeImmersion f j kbar))).app C)
 
 /-- The coefficient comparison `Rj_{k̄!}(K|_{X_k̄}) ≅ (j_! K)|_{X̄_k̄}` in `D⁺(X̄_k̄)`. -/

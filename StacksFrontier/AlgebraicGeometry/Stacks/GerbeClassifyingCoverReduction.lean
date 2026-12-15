@@ -113,12 +113,14 @@ names.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -134,16 +136,16 @@ of `G` on `U`.
 The base change is read at an arbitrary 2-fibre-product square over the cospan `(f, g)`, as in
 Stacks 06QE and 06QF, so that the property does not depend on a choice of model; the condition at
 one such square implies it at every other, since the two apexes are equivalent over `U`. -/
-abbrev HasClassifyingFppfCover (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasClassifyingFppfCover (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∃ (U : AlgebraicSpaces B S hS) (g : ofAlgebraicSpace.{u, w} B S hS U ⟶ 𝒴),
     Stack.IsSurjective B S hS g ∧ IsFlat B S hS g ∧ IsLocallyOfFinitePresentation B S hS g ∧
       ∃ (G : Over U.obj) (_ : GrpObj G) (hG : IsAlgebraicSpace B S hS G.left),
         Space.IsFlat B S hS G.hom ∧ Space.IsLocallyOfFinitePresentation B S hS G.hom ∧
           ∃ (A : Space.ActionGroupoidConstruction U G (𝟙_ (Over U.obj)) hG U.property)
-            (P : Bicategory.TwoCommSq f g) (_ : Bicategory.IsTwoFibreProduct P),
+            (P : CategoryTheory.Bicategory.TwoCommSq f g) (_ : CategoryTheory.Bicategory.IsTwoFibreProduct P),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (CatFiberedInGroupoids.homFunctor P.snd.hom)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom)
               (quotientStackToBase A.groupoid).toFunctor)
 
 /-- **Stacks 06QH, the implication (2) ⟹ (1), packaged.** A 1-morphism of algebraic stacks over
@@ -155,7 +157,7 @@ with the data of clause (2) bundled into `HasClassifyingFppfCover`, which is the
 that has clause (2) as a hypothesis — or has just produced it — can use. -/
 @[stacks 06QH "(2) implies (1), with clause (2) bundled"]
 theorem isGerbeOver_of_hasClassifyingFppfCover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h : HasClassifyingFppfCover.{u, w} B S hS f) :
     IsGerbeOver B S hS f := by
@@ -178,11 +180,11 @@ that apex with `[U/G]` over `U` is carried over unchanged. -/
 @[stacks 06QH "(1) implies (2): the reduction along a surjective, flat, locally finitely \
 presented base change"]
 theorem hasClassifyingFppfCover_of_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (h : 𝒴' ⟶ 𝒴)
     (hhsurj : Stack.IsSurjective B S hS h) (hhflat : IsFlat B S hS h)
     (hhlfp : IsLocallyOfFinitePresentation B S hS h)
-    (Q : Bicategory.TwoCommSq f h) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq f h) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hbc : HasClassifyingFppfCover.{u, w} B S hS Q.snd) :
     HasClassifyingFppfCover.{u, w} B S hS f := by
   obtain ⟨U, g, hgsurj, hgflat, hglfp, G, instG, hG, hGflat, hGlfp, A, P, hP, e⟩ := hbc
@@ -190,7 +192,7 @@ theorem hasClassifyingFppfCover_of_baseChange
     isFlat_comp B S hS g h hgflat hhflat,
     isLocallyOfFinitePresentation_comp B S hS g h hglfp hhlfp,
     G, instG, hG, hGflat, hGlfp, A, Q.paste P,
-    Bicategory.isTwoFibreProduct_paste hQ hP, e⟩
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hQ hP, e⟩
 
 /-- **Every algebraic stack over `S` is covered by a scheme through a surjective, flat, locally
 finitely presented 1-morphism.** This is the first step of the source's proof of
@@ -202,7 +204,7 @@ finite presentation (**Stacks 0DNP**).
 Together with `hasClassifyingFppfCover_of_baseChange` it reduces clause (2) of Stacks 06QH for
 an arbitrary target to clause (2) for a target which is a scheme. -/
 theorem exists_isSurjective_isFlat_isLocallyOfFinitePresentation_schemeStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) :
     ∃ (V : BigFppfOver B S hS) (h : Stack.schemeStack.{u, w} B S hS V ⟶ 𝒴),
       Stack.IsSurjective B S hS h ∧ IsFlat B S hS h ∧
@@ -214,7 +216,7 @@ theorem exists_isSurjective_isFlat_isLocallyOfFinitePresentation_schemeStack
 /-! ### The fppf-local section of a gerbe -/
 
 /-- The projection of an algebraic stack over `S` to the big fppf site is a fibred functor. -/
-local instance instIsFibered_algebraicStack (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instIsFibered_algebraicStack (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒵 : Stack.AlgebraicStacks.{u, w} B S hS) :
     𝒵.val.val.p.IsFibered :=
   𝒵.val.isFiberedInGroupoids.isFibered
@@ -222,17 +224,17 @@ local instance instIsFibered_algebraicStack (B : BigFppfSite.{u}) (S : Scheme.{u
 /-- A morphism lifting `k` into an object of a fibre of the target of a 1-morphism of categories
 fibred in groupoids exhibits a fibre object of the source isomorphic to the chosen restriction. -/
 private theorem exists_fiber_mapOfComp_iso_pullbackFiber
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (π : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (π : 𝒳 ⟶ 𝒴)
     [𝒴.val.p.IsFibered] {U V : BigFppfOver B S hS} (y : 𝒴.val.p.Fiber U) (k : V ⟶ U) (x : 𝒳.val.obj)
-    (ψ : (CatFiberedInGroupoids.homFunctor π).obj x ⟶ y.val) (hψ : 𝒴.val.p.IsHomLift k ψ) :
-    ∃ z : 𝒳.val.p.Fiber V, Nonempty ((Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor π) (CatFiberedInGroupoids.homFunctor_comp_p π) V).obj z ≅
-        Functor.pullbackFiber 𝒴.val.p y k) := by
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor π).obj x ⟶ y.val) (hψ : 𝒴.val.p.IsHomLift k ψ) :
+    ∃ z : 𝒳.val.p.Fiber V, Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor π) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π) V).obj z ≅
+        CategoryTheory.Functor.pullbackFiber 𝒴.val.p y k) := by
   have hx : 𝒳.val.p.obj x = V := by
-    rw [← CatFiberedInGroupoids.homFunctor_comp_p π]
+    rw [← CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π]
     exact IsHomLift.domain_eq 𝒴.val.p k ψ
-  exact ⟨⟨x, hx⟩, ⟨Functor.fiberIsoPullbackFiber 𝒴.val.p y k _ ψ
+  exact ⟨⟨x, hx⟩, ⟨CategoryTheory.Functor.fiberIsoPullbackFiber 𝒴.val.p y k _ ψ
     (𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift k ψ)⟩⟩
 
 /-- **A gerbe 1-morphism is locally essentially surjective on fibres.** Clause (2)(a) of
@@ -243,12 +245,12 @@ strongly cartesian, so its domain is the chosen restriction
 (`CategoryTheory.Functor.fiberIsoPullbackFiber`), which is the form
 `CategoryTheory.Functor.LocallyEssSurjOnFibers` asks for. -/
 theorem locallyEssSurjOnFibers_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (π : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (π : 𝒳 ⟶ 𝒴)
     (hπ : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor π)) :
-    Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p π) (BigFppfOver.topology B S hS) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor π)) :
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒴.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π) (BigFppfOver.topology B S hS) := by
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   intro U y
   obtain ⟨R, hR, hcov⟩ := hπ.locally_essSurj y.val y.property
@@ -263,12 +265,12 @@ object of a fibre of the target acquires, along the members of a covering sieve 
 morphism from the image of an object of the source, and that morphism is strongly cartesian
 because the target is fibred in groupoids. -/
 theorem locallyEssSurjOnFibers_of_isSurjective_isFlat_isLfp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒲 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (q : 𝒲 ⟶ 𝒵)
     (hqsurj : Stack.IsSurjective B S hS q) (hqflat : IsFlat B S hS q)
     (hqlfp : IsLocallyOfFinitePresentation B S hS q) :
-    Functor.LocallyEssSurjOnFibers 𝒵.val.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p q.hom) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒵.val.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q.hom) (BigFppfOver.topology B S hS) := by
   have hjs : (Set.univ : Set (points B S hS 𝒵)) =
       ⋃ _ : Unit, Set.range (pointsMap B S hS q) := by
     rw [Set.iUnion_const, hqsurj.range_eq]
@@ -310,7 +312,7 @@ directly; the implication (1) `⟹` (2) is assembled from the companion
 `AlgebraicGeometry.Stack.AlgebraicStacks.exists_space_section_snd_of_isGerbeOver`, whose base is
 an algebraic space. -/
 theorem exists_isSurjective_isFlat_isLfp_section_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsGerbeOver B S hS f) :
     ∃ (U : BigFppfOver B S hS) (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴)
       (s : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳),
@@ -322,13 +324,13 @@ theorem exists_isSurjective_isFlat_isLfp_section_of_isGerbeOver
     (isFlat_of_isSmooth B S hS a hasm) (isLocallyOfFinitePresentation_of_isSmooth B S hS a hasm)
   have hlocf := locallyEssSurjOnFibers_of_isGerbeOver B S hS f.hom hf
   have hFa := 𝒳.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
   have hGf := 𝒴.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-  have hlocaf : Functor.LocallyEssSurjOnFibers 𝒴.val.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p (a ≫ f).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+  have hlocaf : CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒴.val.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (a ≫ f).hom)
       (BigFppfOver.topology B S hS) :=
-    (Functor.locallyEssSurjOnFibers_comp_iff 𝒳.val.isFiberedInGroupoids.isFibered
+    (CategoryTheory.Functor.locallyEssSurjOnFibers_comp_iff 𝒳.val.isFiberedInGroupoids.isFibered
       𝒴.val.isFiberedInGroupoids.isFibered hFa hGf (BigFppfOver.topology B S hS) hloca).2 hlocf
   obtain ⟨-, h𝒴stack, -, -⟩ := id 𝒴.property
   obtain ⟨U, b, hbflat, hblfp, hbsurj, z, ⟨e⟩⟩ :=
@@ -372,25 +374,26 @@ clause of **Stacks 06QG** part (3) proved in
 `StacksFrontier.AlgebraicGeometry.Stacks.GerbeFlatLocalSection`, where the two are combined into
 the fppf-local flat section that makes **Stacks 06QI** unconditional. -/
 theorem exists_section_snd_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsGerbeOver B S hS f) :
     ∃ (U : BigFppfOver B S hS) (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴),
       Stack.IsSurjective B S hS g ∧ IsFlat B S hS g ∧
         IsLocallyOfFinitePresentation B S hS g ∧
-        ∀ P : Bicategory.TwoCommSq f g, Bicategory.IsTwoFibreProduct P →
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq f g, CategoryTheory.Bicategory.IsTwoFibreProduct P →
           ∃ σ : Stack.schemeStack.{u, w} B S hS U ⟶ P.pt,
             Nonempty (σ ≫ P.snd ≅ 𝟙 (Stack.schemeStack.{u, w} B S hS U)) := by
   obtain ⟨U, g, s, hgsurj, hgflat, hglfp, ⟨κ⟩⟩ :=
     exists_isSurjective_isFlat_isLfp_section_of_isGerbeOver B S hS f hf
   refine ⟨U, g, hgsurj, hgflat, hglfp, fun P hP => ?_⟩
-  let Q : Bicategory.TwoCommSq f g :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq f g :=
     { pt := Stack.schemeStack.{u, w} B S hS U
       fst := s
       snd := 𝟙 _
       iso := κ ≪≫ (Bicategory.leftUnitor g).symm }
-  exact ⟨(Bicategory.twoFibreProductPreHom hP Q).hom,
-    ⟨(Bicategory.twoFibreProductPreHom hP Q).isoSnd.symm⟩⟩
+  exact ⟨(CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).hom,
+    ⟨(CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).isoSnd.symm⟩⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -28,6 +28,7 @@ are recovered by instantiating `φ := F.map θ` and `f := G.map (F.map θ)`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
@@ -83,3 +84,4 @@ lemma IsStronglyCartesian.comp_functor (F : A ⥤ B) (G : B ⥤ C)
     exact uniqχ χ' ⟨IsHomLift.of_fac' F k χ' rfl rfl (by simp [hFmap_eq_k]), hχ'θ⟩
 
 end CategoryTheory.Functor
+end Stacks

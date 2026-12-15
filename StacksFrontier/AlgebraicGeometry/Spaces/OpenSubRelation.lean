@@ -31,15 +31,17 @@ immersion. Written this way the relation is visibly an equivalence relation.
   `R` on that set is an étale equivalence relation on `U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space.OpenSubRelation
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {R U : BigFppfOver B S hS} (s t : R ⟶ U)
 
 /-- An étale equivalence relation has a section of both of its projections. -/
@@ -56,14 +58,14 @@ variable {B S hS s t}
 /-- The source projection of an étale equivalence relation is étale. -/
 private theorem etale_map_source_left
     [h : IsEtaleEquivalenceRelation (Space.relation B S hS s t)] :
-    Etale ((Over.post B.inclusion).map s).left := by
+    AlgebraicGeometry.Etale ((Over.post B.inclusion).map s).left := by
   have := h.etale_source
   rwa [TwistedAffineLine.relation_source_eq] at this
 
 /-- The target projection of an étale equivalence relation is étale. -/
 private theorem etale_map_target_left
     [h : IsEtaleEquivalenceRelation (Space.relation B S hS s t)] :
-    Etale ((Over.post B.inclusion).map t).left := by
+    AlgebraicGeometry.Etale ((Over.post B.inclusion).map t).left := by
   have := h.etale_target
   rwa [TwistedAffineLine.relation_target_eq] at this
 
@@ -115,7 +117,7 @@ theorem AgreeNear.trans {T : Over (B.inclusion.obj (B.obj hS))}
   refine ⟨N₁ ⊓ N₂, ⟨hp₁, hp₂⟩, ?_⟩
   have e₁ := congrArg (T.left.homOfLE (inf_le_left : N₁ ⊓ N₂ ≤ N₁) ≫ ·) hN₁
   have e₂ := congrArg (T.left.homOfLE (inf_le_right : N₁ ⊓ N₂ ≤ N₂) ≫ ·) hN₂
-  simp only [← Category.assoc, Scheme.homOfLE_ι] at e₁ e₂
+  simp only [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] at e₁ e₂
   exact e₁.trans e₂
 
 omit hrel in
@@ -142,8 +144,8 @@ theorem mem_range_identitySection_iff {T : Over (B.inclusion.obj (B.obj hS))}
     have hrange : Set.range (N.ι ≫ g.left) ⊆ Set.range r.left := by
       rintro _ ⟨q, rfl⟩
       exact q.property
-    set l := IsOpenImmersion.lift r.left (N.ι ≫ g.left) hrange with hl
-    have hfac : l ≫ r.left = N.ι ≫ g.left := IsOpenImmersion.lift_fac _ _ _
+    set l := AlgebraicGeometry.IsOpenImmersion.lift r.left (N.ι ≫ g.left) hrange with hl
+    have hfac : l ≫ r.left = N.ι ≫ g.left := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     refine ⟨N, hp, ?_⟩
     change N.ι ≫ g.left ≫ ((Over.post B.inclusion).map t).left =
       N.ι ≫ g.left ≫ ((Over.post B.inclusion).map s).left
@@ -232,8 +234,8 @@ theorem rel_iff (G : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     have hrange : Set.range g.left ⊆ Set.range (opens s t r hrs G).ι := by
       rintro _ ⟨p, rfl⟩
       exact ⟨⟨_, hmem p⟩, rfl⟩
-    set l := IsOpenImmersion.lift (opens s t r hrs G).ι g.left hrange with hl
-    have hfac : l ≫ (opens s t r hrs G).ι = g.left := IsOpenImmersion.lift_fac _ _ _
+    set l := AlgebraicGeometry.IsOpenImmersion.lift (opens s t r hrs G).ι g.left hrange with hl
+    have hfac : l ≫ (opens s t r hrs G).ι = g.left := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     let g' : T ⟶ (Over.post B.inclusion).obj (subObject s t r hrs G) :=
       Over.homMk l (by
         change l ≫ (opens s t r hrs G).ι ≫ B.inclusion.map R.hom = T.hom
@@ -297,16 +299,16 @@ theorem isEtaleEquivalenceRelation (G : ((BigFppfOver.toScheme B S hS).obj U).Op
     ⟨hmono', hpre'⟩
   have hetS := etale_map_source_left (s := s) (t := t)
   have hetT := etale_map_target_left (s := s) (t := t)
-  have hs' : Etale (Space.relation B S hS (subι s t r hrs G ≫ s)
+  have hs' : AlgebraicGeometry.Etale (Space.relation B S hS (subι s t r hrs G ≫ s)
       (subι s t r hrs G ≫ t)).source.left := by
     rw [TwistedAffineLine.relation_source_eq]
-    change Etale ((opens s t r hrs G).ι ≫ ((Over.post B.inclusion).map s).left)
-    exact MorphismProperty.comp_mem @Etale _ _ inferInstance hetS
-  have ht' : Etale (Space.relation B S hS (subι s t r hrs G ≫ s)
+    change AlgebraicGeometry.Etale ((opens s t r hrs G).ι ≫ ((Over.post B.inclusion).map s).left)
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.Etale _ _ inferInstance hetS
+  have ht' : AlgebraicGeometry.Etale (Space.relation B S hS (subι s t r hrs G ≫ s)
       (subι s t r hrs G ≫ t)).target.left := by
     rw [TwistedAffineLine.relation_target_eq]
-    change Etale ((opens s t r hrs G).ι ≫ ((Over.post B.inclusion).map t).left)
-    exact MorphismProperty.comp_mem @Etale _ _ inferInstance hetT
+    change AlgebraicGeometry.Etale ((opens s t r hrs G).ι ≫ ((Over.post B.inclusion).map t).left)
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.Etale _ _ inferInstance hetT
   exact @IsEtaleEquivalenceRelation.mk _ _ _ _ hequiv hs' ht'
 
 /-! ### Points of the open subrelation -/
@@ -342,9 +344,10 @@ theorem exists_isOpen_forall_eq (G : ((BigFppfOver.toScheme B S hS).obj U).Opens
   change ((Over.post B.inclusion).map s).left ((opens s t r hrs G).ι ε') =
     ((Over.post B.inclusion).map t).left ((opens s t r hrs G).ι ε')
   have hv' : r.left v = (opens s t r hrs G).ι ε' := hv
-  rw [← hv', ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+  rw [← hv', ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     identitySection_left_comp r s hrs, identitySection_left_comp r t hrt]
 
 end AlgebraicGeometry.Space.OpenSubRelation
 
 end
+end Stacks

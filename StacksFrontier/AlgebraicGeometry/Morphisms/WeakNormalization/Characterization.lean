@@ -67,42 +67,44 @@ isomorphism.
 * [Stacks Project, Tag 0H3H](https://stacks.math.columbia.edu/tag/0H3H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universal homeomorphism from a reduced scheme is an isomorphism if some isomorphism to
 the base factors through it. -/
-private theorem isIso_of_comp_eq_isIso_of_universalHomeomorphism {X Y Z : Scheme.{u}}
-    (π : Y ⟶ X) (hπ : UniversalHomeomorphism π) (hY : IsReduced Y) (f : Z ⟶ X) [IsIso f]
+private theorem isIso_of_comp_eq_isIso_of_universalHomeomorphism {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (π : Y ⟶ X) (hπ : UniversalHomeomorphism π) (hY : AlgebraicGeometry.IsReduced Y) (f : Z ⟶ X) [IsIso f]
     (t : Z ⟶ Y) (ht : t ≫ π = f) : IsIso π := by
   have hs : (inv f ≫ t) ≫ π = 𝟙 X := by rw [Category.assoc, ht, IsIso.inv_hom_id]
   generalize inv f ≫ t = s at hs
   have htop : IsHomeomorph π.base :=
-    MorphismProperty.universally_le (topologically @IsHomeomorph) π hπ.universally_isHomeomorph
-  have : IsSeparated π := isSeparated_of_injective π htop.injective
-  have : IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
-  have : IsClosedImmersion s := IsClosedImmersion.of_comp s π
-  have : IsReduced Y := hY
-  have : Surjective s := ⟨fun y ↦ ⟨π.base y, htop.injective <| by
-    simpa [Scheme.Hom.comp_base] using congrArg (fun g : X ⟶ X ↦ g (π.base y)) hs⟩⟩
-  have : IsIso s := isIso_of_isClosedImmersion_of_surjective s
+    MorphismProperty.universally_le (AlgebraicGeometry.topologically @IsHomeomorph) π hπ.universally_isHomeomorph
+  have : AlgebraicGeometry.IsSeparated π := AlgebraicGeometry.isSeparated_of_injective π htop.injective
+  have : AlgebraicGeometry.IsClosedImmersion (s ≫ π) := by rw [hs]; infer_instance
+  have : AlgebraicGeometry.IsClosedImmersion s := AlgebraicGeometry.IsClosedImmersion.of_comp s π
+  have : AlgebraicGeometry.IsReduced Y := hY
+  have : AlgebraicGeometry.Surjective s := ⟨fun y ↦ ⟨π.base y, htop.injective <| by
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using congrArg (fun g : X ⟶ X ↦ g (π.base y)) hs⟩⟩
+  have : IsIso s := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective s
   exact isIso_of_hom_comp_eq_id s hs
 
 /-- **Stacks Project, Tag 0H3G.** A scheme is seminormal if and only if its canonical
 seminormalization morphism is an isomorphism, i.e. if and only if it equals its own
 seminormalization. -/
 @[stacks 0H3G "conditions (1) and (2)"]
-theorem isSeminormal_iff_isIso_seminormalizationHom (X : Scheme.{u}) :
-    IsSeminormal X ↔ IsIso X.seminormalizationHom := by
+theorem isSeminormal_iff_isIso_seminormalizationHom (X : AlgebraicGeometry.Scheme.{u}) :
+    IsSeminormal X ↔ IsIso (AlgebraicGeometry.Scheme.seminormalizationHom X) := by
   let obj : SeminormalizationCategory X :=
     ⟨Over.mk (𝟙 X), Stacks.Thickenings.universalHomeomorphism_id X, fun x ↦ by
-      change IsIso (Scheme.Hom.residueFieldMap (𝟙 X) x); infer_instance⟩
-  have heq : (initial.to obj).hom.left = X.seminormalizationHom := by
+      change IsIso (AlgebraicGeometry.Scheme.Hom.residueFieldMap (𝟙 X) x); infer_instance⟩
+  have heq : (initial.to obj).hom.left = (AlgebraicGeometry.Scheme.seminormalizationHom X) := by
     simpa [obj] using (initial.to obj).hom.w
   rw [← heq]
   exact (isIso_initialTo_iff_isSeminormal X obj).symm
@@ -111,25 +113,25 @@ theorem isSeminormal_iff_isIso_seminormalizationHom (X : Scheme.{u}) :
 homeomorphism to it from a reduced scheme inducing isomorphisms on all residue fields is an
 isomorphism. -/
 @[stacks 0H3G "conditions (1) and (3)"]
-theorem isSeminormal_iff_isIso_of_universalHomeomorphism (X : Scheme.{u}) :
+theorem isSeminormal_iff_isIso_of_universalHomeomorphism (X : AlgebraicGeometry.Scheme.{u}) :
     IsSeminormal X ↔
-      ∀ (Y : Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π →
-        (∀ y : Y, IsIso (π.residueFieldMap y)) → IsReduced Y → IsIso π := by
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π →
+        (∀ y : Y, IsIso (π.residueFieldMap y)) → AlgebraicGeometry.IsReduced Y → IsIso π := by
   constructor
   · intro hX Y π hπ hres hY
     let obj : SeminormalizationCategory X := ⟨Over.mk π, hπ, hres⟩
-    have hiso : IsIso X.seminormalizationHom :=
+    have hiso : IsIso (AlgebraicGeometry.Scheme.seminormalizationHom X) :=
       (isSeminormal_iff_isIso_seminormalizationHom X).mp hX
     exact isIso_of_comp_eq_isIso_of_universalHomeomorphism π hπ hY _ _ (initial.to obj).hom.w
   · intro hπ
     let sn : SeminormalizationCategory X := initial (SeminormalizationCategory X)
-    have hsn : IsSeminormal X.seminormalization := by
+    have hsn : IsSeminormal (AlgebraicGeometry.Scheme.seminormalization X) := by
       refine (isIso_initialTo_iff_isSeminormal X sn).mp ?_
       rw [show initial.to sn = 𝟙 sn from Subsingleton.elim _ _]
       change IsIso (𝟙 sn.obj.left)
       infer_instance
     exact (isSeminormal_iff_isIso_seminormalizationHom X).mpr
-      (hπ X.seminormalization X.seminormalizationHom sn.property.1 sn.property.2
+      (hπ (AlgebraicGeometry.Scheme.seminormalization X) (AlgebraicGeometry.Scheme.seminormalizationHom X) sn.property.1 sn.property.2
         (seminormal_isReduced hsn))
 
 /-- A scheme whose universal homeomorphisms have locally initial absolute weak normalization is
@@ -137,12 +139,12 @@ absolutely weakly normal if and only if its canonical absolute weak normalizatio
 isomorphism. The instance argument is redundant and is dropped in
 `AlgebraicGeometry.isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom'`, which is
 the form registered for Stacks Tag 0H3H. -/
-theorem isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom (X : Scheme.{u})
+theorem isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom (X : AlgebraicGeometry.Scheme.{u})
     [HasLocallyInitialUniversalHomeomorphismOver X] :
-    IsAbsolutelyWeaklyNormal X ↔ IsIso X.absoluteWeakNormalizationHom := by
+    IsAbsolutelyWeaklyNormal X ↔ IsIso (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) := by
   let obj : UniversalHomeomorphismOver X :=
     ⟨Over.mk (𝟙 X), Stacks.Thickenings.universalHomeomorphism_id X⟩
-  have heq : (initial.to obj).hom.left = X.absoluteWeakNormalizationHom := by
+  have heq : (initial.to obj).hom.left = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) := by
     simpa [obj] using (initial.to obj).hom.w
   rw [← heq]
   exact (isIso_initialTo_iff_isAbsolutelyWeaklyNormal X obj).symm
@@ -151,8 +153,8 @@ theorem isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom (X : Sch
 canonical absolute weak normalization morphism is an isomorphism, i.e. if and only if it equals
 its own absolute weak normalization. -/
 @[stacks 0H3H "conditions (1) and (2)"]
-theorem isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom' (X : Scheme.{u}) :
-    IsAbsolutelyWeaklyNormal X ↔ IsIso X.absoluteWeakNormalizationHom :=
+theorem isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom' (X : AlgebraicGeometry.Scheme.{u}) :
+    IsAbsolutelyWeaklyNormal X ↔ IsIso (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom X
 
 /-- A scheme whose universal homeomorphisms have locally initial absolute weak normalization is
@@ -160,35 +162,36 @@ absolutely weakly normal if and only if every universal homeomorphism to it from
 scheme is an isomorphism. The instance argument is redundant and is dropped in
 `AlgebraicGeometry.isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism'`, which is the
 form registered for Stacks Tag 0H3H. -/
-theorem isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism (X : Scheme.{u})
+theorem isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism (X : AlgebraicGeometry.Scheme.{u})
     [HasLocallyInitialUniversalHomeomorphismOver X] :
     IsAbsolutelyWeaklyNormal X ↔
-      ∀ (Y : Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π → IsReduced Y → IsIso π := by
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π → AlgebraicGeometry.IsReduced Y → IsIso π := by
   constructor
   · intro hX Y π hπ hY
     let obj : UniversalHomeomorphismOver X := ⟨Over.mk π, hπ⟩
-    have hiso : IsIso X.absoluteWeakNormalizationHom :=
+    have hiso : IsIso (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
       (isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom X).mp hX
     exact isIso_of_comp_eq_isIso_of_universalHomeomorphism π hπ hY _ _ (initial.to obj).hom.w
   · intro hπ
     let awn : UniversalHomeomorphismOver X := initial (UniversalHomeomorphismOver X)
-    have hawn : IsAbsolutelyWeaklyNormal X.absoluteWeakNormalization := by
+    have hawn : IsAbsolutelyWeaklyNormal (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := by
       refine (isIso_initialTo_iff_isAbsolutelyWeaklyNormal X awn).mp ?_
       rw [show initial.to awn = 𝟙 awn from Subsingleton.elim _ _]
       change IsIso (𝟙 awn.obj.left)
       infer_instance
     exact (isAbsolutelyWeaklyNormal_iff_isIso_absoluteWeakNormalizationHom X).mpr
-      (hπ X.absoluteWeakNormalization X.absoluteWeakNormalizationHom awn.property
+      (hπ (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) awn.property
         (absolutelyWeaklyNormal_isReduced hawn))
 
 /-- **Stacks Project, Tag 0H3H.** A scheme is absolutely weakly normal if and only if every
 universal homeomorphism to it from a reduced scheme is an isomorphism. -/
 @[stacks 0H3H "conditions (1) and (3)"]
-theorem isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism' (X : Scheme.{u}) :
+theorem isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism' (X : AlgebraicGeometry.Scheme.{u}) :
     IsAbsolutelyWeaklyNormal X ↔
-      ∀ (Y : Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π → IsReduced Y → IsIso π :=
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X), UniversalHomeomorphism π → AlgebraicGeometry.IsReduced Y → IsIso π :=
   isAbsolutelyWeaklyNormal_iff_isIso_of_universalHomeomorphism X
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- A point in the fibre of a locally quasi-finite morphism over a closed point is closed: the
 fibre is closed and discrete. -/
-theorem Scheme.Hom.isClosed_singleton_of_apply_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isClosed_singleton_of_apply_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyQuasiFinite f] {x : X} {y : Y} (hy : IsClosed {y}) (hx : f x = y) :
     IsClosed {x} := by
   have hF : IsClosed (f ⁻¹' {y}) := hy.preimage f.continuous
@@ -79,7 +79,7 @@ theorem Scheme.Hom.isClosed_singleton_of_apply_eq {X Y : Scheme.{u}} (f : X ⟶ 
 /-- Two morphisms from the spectrum of a field `K` to a scheme locally of finite type over an
 algebraically closed field `k`, equal over `k` and sending the point to the same closed point,
 are equal: the residue field at a closed point is `k`. -/
-theorem ext_of_apply_closedPoint_eq_of_comp_eq {k : Type u} [Field k] [IsAlgClosed k]
+theorem _root_.Stacks.AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq {k : Type u} [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] {K : Type u} [Field K]
     {x : X} (hx : IsClosed {x}) {f g : Spec (.of K) ⟶ X}
     (hf : f (IsLocalRing.closedPoint K) = x) (hg : g (IsLocalRing.closedPoint K) = x)
@@ -264,7 +264,7 @@ theorem torsionPointBaseChange_surjective [IsAlgClosed k]
   have hn' : IsUnit ((n : ℤ) : k) := by simpa using hn
   have : Etale ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left := etale_zpow_id_left_of_isUnit A n hn'
   rintro ⟨y, hy⟩
-  have hY : (y.toMul.left : Spec (.of K) ⟶ pullback A.hom
+  have hY : (y.toMul.left : Spec (.of K) ⟶ Limits.pullback A.hom
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
         pullback.snd A.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) = 𝟙 _ :=
     Over.w y.toMul
@@ -302,7 +302,7 @@ theorem torsionPointBaseChange_surjective [IsAlgClosed k]
     simp only [Scheme.Hom.comp_apply] at h
     rw [ha_def, Scheme.Hom.comp_apply, h, hgpt]
   have ha : IsClosed {a} :=
-    Scheme.Hom.isClosed_singleton_of_apply_eq ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left
+    AlgebraicGeometry.Scheme.Hom.isClosed_singleton_of_apply_eq ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left
       (isClosed_singleton_unit_left A pk) hNa
   let x : 𝟙_ (Over (Spec (.of k))) ⟶ A :=
     Over.homMk (pointOfClosedPoint A.hom a ha) (pointOfClosedPoint_comp A.hom a ha)
@@ -319,7 +319,7 @@ theorem torsionPointBaseChange_surjective [IsAlgClosed k]
   apply Over.OverMorphism.ext
   apply pullback.hom_ext
   · rw [pointBaseChange_left_fst, toMul_ofMul]
-    refine ext_of_apply_closedPoint_eq_of_comp_eq A.hom ha ?_ ha_def.symm ?_
+    refine AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq A.hom ha ?_ ha_def.symm ?_
     · exact (congrArg x.left hgpt).trans hxa
     · rw [Category.assoc, hxl, Category.assoc, pullback.condition, reassoc_of% hY]
       exact Category.comp_id _

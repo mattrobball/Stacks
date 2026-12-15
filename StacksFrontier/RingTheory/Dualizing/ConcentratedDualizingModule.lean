@@ -46,9 +46,10 @@ it is public here because both statements above are about a shift.
 * [Stacks Project, Tag 0AWR](https://stacks.math.columbia.edu/tag/0AWR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -133,3 +134,4 @@ theorem isMaximalCohenMacaulay_homology_of_concentrated {A : Type u} [CommRing A
 end Dualizing
 
 end
+end Stacks

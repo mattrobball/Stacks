@@ -88,7 +88,7 @@ def twistedFrobeniusPsi : fieldBaseChange Y kbar ≅ fieldBaseChange Y kbar :=
 /-- `Ψ ∘ (σ̄ ∘ π̄)`, i.e. `(σ̄ π̄) ∘ Ψ` read left to right, is the `f`-fold absolute Frobenius. -/
 theorem twistedFrobeniusPsi_hom_comp :
     (twistedFrobeniusPsi Y σ kbar p q hcard).hom ≫ twistedGeometricFrobenius Y σ kbar p q hcard =
-      absoluteFrobeniusPow (fieldBaseChange Y kbar) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange Y kbar) p
         (isInCharacteristic_fieldBaseChange Y kbar p) q := by
   have := isIso_fieldBaseChangeMap Y σ kbar
   simp only [twistedFrobeniusPsi, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv,
@@ -98,13 +98,13 @@ theorem twistedFrobeniusPsi_hom_comp :
 /-- `(σ̄ ∘ π̄)` followed by `Ψ` is also the `f`-fold absolute Frobenius. -/
 theorem comp_twistedFrobeniusPsi_hom :
     twistedGeometricFrobenius Y σ kbar p q hcard ≫ (twistedFrobeniusPsi Y σ kbar p q hcard).hom =
-      absoluteFrobeniusPow (fieldBaseChange Y kbar) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange Y kbar) p
         (isInCharacteristic_fieldBaseChange Y kbar p) q := by
   have := isIso_fieldBaseChangeMap Y σ kbar
   simp only [twistedFrobeniusPsi, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv,
     twistedGeometricFrobenius, Category.assoc]
   rw [reassoc_of% (geometricFrobeniusBaseChange_comp_arithmeticFrobenius Y kbar p q hcard),
-    absoluteFrobeniusPow_naturality (inv (fieldBaseChangeMap σ kbar)) p
+    AlgebraicGeometry.absoluteFrobeniusPow_naturality (inv (fieldBaseChangeMap σ kbar)) p
       (isInCharacteristic_fieldBaseChange Y kbar p) (isInCharacteristic_fieldBaseChange Y kbar p),
     IsIso.hom_inv_id_assoc]
 
@@ -121,12 +121,12 @@ open CategoryTheory.FilteredDerived
 homeomorphism, as the absolute Frobenius is ([Stacks, Tag 0CC8]). -/
 theorem universalHomeomorphism_absoluteFrobeniusPow (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (n : ℕ) :
-    UniversalHomeomorphism (absoluteFrobeniusPow X p hX n) := by
+    AlgebraicGeometry.UniversalHomeomorphism (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) := by
   induction n with
-  | zero => rw [absoluteFrobeniusPow_zero]; exact universalHomeomorphism_of_isIso _
+  | zero => rw [AlgebraicGeometry.absoluteFrobeniusPow_zero]; exact AlgebraicGeometry.universalHomeomorphism_of_isIso _
   | succ m ih =>
-    rw [absoluteFrobeniusPow_succ_eq_comp]
-    exact universalHomeomorphism_comp _ _ inferInstance ih
+    rw [AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp]
+    exact AlgebraicGeometry.universalHomeomorphism_comp _ _ inferInstance ih
 
 /-- **`RΓ(S, Rf_*(f^{-1} M))` has no cohomology in negative degrees** for a sheaf `M` placed in
 degree zero. -/
@@ -136,14 +136,14 @@ theorem isZero_homology_selfMapCohomology_of_neg (Λ : Type) [CommRing Λ] {Y S 
       (DerivedCategory.Plus.ι.obj (selfMapCohomology.{u, 0} Λ f
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj M)))) :=
   have : EnoughInjectives (EtaleModules.{u, 0} Λ Y) := etaleModules_enoughInjectives Λ Y
-  (Functor.isZero_rightDerivedPlus_of_neg (etaleModuleGlobalSections.{u, 0} Λ Y)
+  (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (etaleModuleGlobalSections.{u, 0} Λ Y)
     ((etaleModuleInverseImage.{u, 0} Λ f).obj M) i hi).of_iso (selfMapCohomologySingleIso Λ f M i)
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of Ω))
   [IsProper f] [SmoothOfRelativeDimension 1 f] (φ : Y ⟶ Y) (w : φ ≫ f = f)
   (p : ℕ) [Fact p.Prime] (hY : IsInCharacteristic Y p) (e : ℕ) (Ψ : Y ≅ Y)
-  (hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow Y p hY e)
-  (hΨ' : φ ≫ Ψ.hom = absoluteFrobeniusPow Y p hY e) (ℓ m : ℕ) [Fact ℓ.Prime]
+  (hΨ : Ψ.hom ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow Y p hY e)
+  (hΨ' : φ ≫ Ψ.hom = AlgebraicGeometry.absoluteFrobeniusPow Y p hY e) (ℓ m : ℕ) [Fact ℓ.Prime]
 
 /-- Freeness and finiteness transfer along a linear equivalence. -/
 private theorem free_and_finite_of_linearEquiv {R M N : Type*} [Semiring R] [AddCommMonoid M]
@@ -165,7 +165,7 @@ include hΨ in
 `Hⁱ(Y, ℤ/ℓ^m) ≅ Hⁱ(Y, μ_{ℓ^m})` the trace of `φ^*` is the sum over the components sent into
 themselves of `1`, `Tr(φ_i^* | Pic(C_i)[ℓ^m])`, `deg φ_i`, `0`. -/
 theorem exists_homology_selfMapCohomology_model (hm : 1 ≤ m) (hℓ : (ℓ : Ω) ≠ 0) (q : ℕ) :
-    ∃ (r : Fin (componentCount Y) → ℕ)
+    ∃ (r : Fin (AlgebraicGeometry.componentCount Y) → ℕ)
       (E : (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod (ℓ ^ m))) q).obj
           (DerivedCategory.Plus.ι.obj (selfMapCohomology.{u, 0} (ZMod (ℓ ^ m)) f
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
@@ -184,10 +184,10 @@ theorem exists_homology_selfMapCohomology_model (hm : 1 ≤ m) (hℓ : (ℓ : Ω
   have : NeZero ((ℓ ^ m : ℕ) : Ω) := ⟨by rw [Nat.cast_pow]; exact pow_ne_zero _ hℓ⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot Ω (ℓ ^ m)
   have := isMonoidal_W_etaleModules (ZMod (ℓ ^ m)) Y
-  have : UniversalHomeomorphism φ := by
-    have h : φ = Ψ.inv ≫ absoluteFrobeniusPow Y p hY e := by rw [← hΨ, Iso.inv_hom_id_assoc]
+  have : AlgebraicGeometry.UniversalHomeomorphism φ := by
+    have h : φ = Ψ.inv ≫ AlgebraicGeometry.absoluteFrobeniusPow Y p hY e := by rw [← hΨ, Iso.inv_hom_id_assoc]
     rw [h]
-    exact universalHomeomorphism_comp _ _ (universalHomeomorphism_of_isIso _)
+    exact AlgebraicGeometry.universalHomeomorphism_comp _ _ (AlgebraicGeometry.universalHomeomorphism_of_isIso _)
       (universalHomeomorphism_absoluteFrobeniusPow Y p hY e)
   have := etaleModuleDirectImage_preservesFiniteColimits_of_universalHomeomorphism
     (ZMod (ℓ ^ m)) φ
@@ -410,7 +410,7 @@ section BaseSections
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CategoryTheory.FilteredDerived Opposite
+open CategoryTheory.FilteredDerived _root_.Opposite
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
 

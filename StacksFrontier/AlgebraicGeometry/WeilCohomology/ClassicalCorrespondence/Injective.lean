@@ -33,7 +33,7 @@ Stacks 0FH3 whose classical Weil cohomology theories (the first paragraph of the
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow
 open Stacks.WeilCohomology.ChowMotiveCat (h tate)
 
@@ -54,7 +54,7 @@ attribute [local instance] WeilRealization.braidedTK WeilRealization.monoidalTK
 
 namespace WeilRealization
 
-attribute [local instance] GradedObject.koszulSymmetricCategory TwistedKaroubi.symmetricCategory
+attribute [local instance] CategoryTheory.GradedObject.koszulSymmetricCategory TwistedKaroubi.symmetricCategory
 
 omit [IsAlgClosed k] in
 /-- **Stacks 0FGH, uniqueness, with the isomorphism.** If the restrictions of two realizations
@@ -63,7 +63,7 @@ symmetric monoidal functor `F₀` on correspondences of degree zero, there is a 
 `θ : G ≅ G'` with `φ' ∘ θ = φ` on correspondences. -/
 theorem exists_iso_of_untwisted (G G' : WeilRealization k F)
     (F₀ : DegreeZero ℚ (CorrespondenceCategory k) ⥤ GradedObject ℤ (ModuleCat.{v} F))
-    [@Functor.Braided _ _ _ _ _ _ _ GradedObject.koszulBraidedCategory F₀]
+    [@Functor.Braided _ _ _ _ _ _ _ CategoryTheory.GradedObject.koszulBraidedCategory F₀]
     (φ : TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G.functor ≅ F₀)
     (φ' : TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G'.functor ≅ F₀)
     [NatTrans.IsMonoidal φ.hom] [NatTrans.IsMonoidal φ'.hom] :
@@ -75,7 +75,7 @@ theorem exists_iso_of_untwisted (G G' : WeilRealization k F)
       ChowMotiveCat.projectiveLineZero_comp)
     (ChowMotiveCat.lefschetzKaroubiIso (ChowMotiveCat.projectiveLineZero k)
       ChowMotiveCat.projectiveLineZero_comp)
-    (InvertingObject.uniqueness _ _ _ _) F₀ G.functorTK G'.functorTK φ φ'
+    (CategoryTheory.InvertingObject.uniqueness _ _ _ _) F₀ G.functorTK G'.functorTK φ φ'
   exact ⟨θ, hθ⟩
 
 end WeilRealization
@@ -218,8 +218,8 @@ of its data, in coordinates. -/
 theorem gradedTrace_baseGen (G : WeilRealization k F)
     (X : (SmoothProjectiveScheme k).FullSubcategory) (hX : IsNonemptyEquidimensional X 1)
     (a : G.toWeilData.grade X (2 * ((1 : ℕ) : ℤ))) :
-    G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
-      (G.baseGen ((1 : ℕ) : ℤ)) (2 * ((1 : ℕ) : ℤ)) (by ring) ((G.cohAlg X).gradeEquiv _ a) =
+    (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+      (G.baseGen ((1 : ℕ) : ℤ)) (2 * ((1 : ℕ) : ℤ)) (by ring) ((G.cohAlg X).gradeEquiv _ a)) =
       G.toWeilData.traceCoord X 1 hX a := by
   rw [G.toWeilData_traceCoord]
   rfl
@@ -272,24 +272,24 @@ theorem app_tateVec (θ : R.toWeilRealization.functor ≅ R'.toWeilRealization.f
       μ • R'.toWeilRealization.baseGen ((1 : ℕ) : ℤ) :=
     (eq_coord_smul_tateBasis R'.toWeilRealization _).trans (congrArg (μ • ·) hb'.symm)
   rw [hθv] at key
-  have hl : R'.toWeilRealization.functorTK.gradedTrace
+  have hl : (CategoryTheory.Functor.gradedTrace R'.toWeilRealization.functorTK
       (ChowMotiveCat.fundamentalClassMot hP.relativeDimension)
       (μ • R'.toWeilRealization.baseGen ((1 : ℕ) : ℤ)) (2 * ((1 : ℕ) : ℤ)) (by ring)
-      ((R'.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ γ₀) = μ := by
-    refine (Functor.gradedTrace_smul R'.toWeilRealization.functorTK _ μ _ _ _ _).trans ?_
+      ((R'.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ γ₀)) = μ := by
+    refine (CategoryTheory.Functor.gradedTrace_smul R'.toWeilRealization.functorTK _ μ _ _ _ _).trans ?_
     rw [gradedTrace_baseGen _ _ hP, hγ₀1, smul_eq_mul, mul_one]
-  have hr : R.toWeilRealization.functorTK.gradedTrace
+  have hr : (CategoryTheory.Functor.gradedTrace R.toWeilRealization.functorTK
       (ChowMotiveCat.fundamentalClassMot hP.relativeDimension)
       (((R.tateScalar ^ ((1 : ℕ) : ℤ) : Fˣ) : F) • R.toWeilRealization.baseGen ((1 : ℕ) : ℤ))
       (2 * ((1 : ℕ) : ℤ)) (by ring)
-      ((R.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ a₀) =
+      ((R.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ a₀)) =
       (R.tateScalar : F) * R.toWeilRealization.toWeilData.traceCoord _ 1 hP a₀ := by
-    refine (Functor.gradedTrace_smul R.toWeilRealization.functorTK _ _ _ _ _ _).trans ?_
+    refine (CategoryTheory.Functor.gradedTrace_smul R.toWeilRealization.functorTK _ _ _ _ _ _).trans ?_
     rw [gradedTrace_baseGen _ _ hP, zpow_natCast, pow_one, smul_eq_mul]
   have key' : μ = (R.tateScalar : F) * R.toWeilRealization.toWeilData.traceCoord _ 1 hP a₀ :=
-    hl.symm.trans (key.trans ((congrArg (fun e ↦ R.toWeilRealization.functorTK.gradedTrace
+    hl.symm.trans (key.trans ((congrArg (fun e ↦ (CategoryTheory.Functor.gradedTrace R.toWeilRealization.functorTK
       (ChowMotiveCat.fundamentalClassMot hP.relativeDimension) e (2 * ((1 : ℕ) : ℤ)) (by ring)
-      ((R.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ a₀))
+      ((R.toWeilRealization.cohAlg (projectiveLineObj k)).gradeEquiv _ a₀)))
         (R.tateGen_eq ((1 : ℕ) : ℤ))).trans hr))
   have hk := traceCoord_dataIso φ (projectiveLineObj k) 1 hP a₀
   rw [ha₀, LinearEquiv.apply_symm_apply, ← ha₀, hγ₀1, pow_one] at hk

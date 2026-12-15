@@ -61,13 +61,13 @@ between two pullbacks of structure sheaves.** -/
 theorem bijective_pullHom_proj {V Z₁ Z₂ Y : Scheme.{u}} (a : V ⟶ Z₁) (b : V ⟶ Z₂)
     (p : Y ⟶ V) (hp : IsIso p.toLRSHom.toHom.c) :
     Function.Bijective (fun φ :
-      (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj
           (SheafOfModules.unit Z₁.ringCatSheaf) ⟶
-        (modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.obj
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.obj
           (SheafOfModules.unit Z₂.ringCatSheaf) =>
       pullHom φ p (p ≫ a) (p ≫ b) rfl rfl) := by
   have := hp
-  refine bijective_pullHom (F := modulePullbackPseudofunctor) p (p ≫ a) (p ≫ b) rfl rfl ?_
+  refine bijective_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) p (p ≫ a) (p ≫ b) rfl rfl ?_
   exact bijective_map_of_iso_pair (Scheme.Modules.pullback p)
     (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso a)
     (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso b)
@@ -387,94 +387,94 @@ end Stacks.Picard
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The base-change projections, as a natural transformation from the base change functor to
 the forgetful functor on test schemes. -/
 def baseChangeProjNatTrans :
-    baseChangeFunctor B hX hS f ⟶ BigFppfOver.toScheme B S hS where
+    baseChangeFunctor B hX hS f ⟶ AlgebraicGeometry.BigFppfOver.toScheme B S hS where
   app T := baseChangeProj B hX hS f T
   naturality _ _ a := (baseChangeMap_isPullback_proj B hX hS f a).w
 
 /-- A covering family of test schemes, read as a zero-hypercover of the underlying scheme. -/
-def schemeHypercover (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T) :
-    PreZeroHypercover.{u + 1} ((BigFppfOver.toScheme B S hS).obj T) where
+def schemeHypercover (T : AlgebraicGeometry.BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T) :
+    PreZeroHypercover.{u + 1} ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) where
   I₀ := E.I₀
-  X i := (BigFppfOver.toScheme B S hS).obj (E.X i)
-  f i := (BigFppfOver.toScheme B S hS).map (E.f i)
+  X i := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (E.X i)
+  f i := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.f i)
 
 /-- A covering family of test schemes is an fpqc covering family of the underlying scheme. -/
-theorem schemeHypercover_presieve_mem_fpqcPrecoverage (T : BigFppfOver B S hS)
-    (E : PreZeroHypercover.{u + 1} T) (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
+theorem schemeHypercover_presieve_mem_fpqcPrecoverage (T : AlgebraicGeometry.BigFppfOver B S hS)
+    (E : PreZeroHypercover.{u + 1} T) (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
     (schemeHypercover B hS T E).presieve₀ ∈
-      Scheme.fpqcPrecoverage.{u} ((BigFppfOver.toScheme B S hS).obj T) := by
+      Scheme.fpqcPrecoverage.{u} ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) := by
   have hfppf : Presieve.ofArrows
       (fun i : E.I₀ => B.inclusion.obj (E.X i).left)
       (fun i : E.I₀ => B.inclusion.map (E.f i).left) ∈
       Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
-    simpa only [IsFppfCovering, Precoverage.mem_comap_iff, Presieve.map_ofArrows,
+    simpa only [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff, Presieve.map_ofArrows,
       PreZeroHypercover.map, Over.forget_obj, Over.forget_map] using hE.1
   exact Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf
 
 /-- The chosen fibre product of two morphisms of test schemes is a fibre product of the
 underlying schemes. -/
-theorem isPullback_toScheme_chosenPullback {U V T : BigFppfOver B S hS} (a : U ⟶ T)
+theorem isPullback_toScheme_chosenPullback {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) :
-    IsPullback ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₁)
-      ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₂)
-      ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) :=
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₁)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) :=
   IsPullback.of_hasPullback (B.inclusion.map a.left) (B.inclusion.map b.left)
 
 /-- The chosen wide fibre product of three morphisms of test schemes is a fibre product of the
 underlying schemes. -/
-theorem isPullback_toScheme_chosenPullback₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
+theorem isPullback_toScheme_chosenPullback₃ {U V W T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) (c : W ⟶ T) :
     IsPullback
-      ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback₃ B hS a b c).p₁₂)
-      ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback₃ B hS a b c).p₂₃)
-      ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₂)
-      ((BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS b c).p₁) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback₃ B hS a b c).p₁₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback₃ B hS a b c).p₂₃)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS a b).p₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (bigFppfOverChosenPullback B hS b c).p₁) :=
   isPullback_toScheme_chosenPullback B hS (bigFppfOverChosenPullback B hS a b).p₂
     (bigFppfOverChosenPullback B hS b c).p₁
 
 /-- The structure sheaf of the underlying scheme of a test scheme. -/
-abbrev testUnit (V : BigFppfOver B S hS) : ((BigFppfOver.toScheme B S hS).obj V).Modules :=
-  SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj V).ringCatSheaf
+abbrev testUnit (V : AlgebraicGeometry.BigFppfOver B S hS) : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Modules :=
+  SheafOfModules.unit ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).ringCatSheaf
 
 open Pseudofunctor.LocallyDiscreteOpToCat in
 /-- **Pulling back along the base-change projection is bijective on the homomorphisms between the
 pullbacks of the structure sheaves of two members of a covering family.** -/
-theorem bijective_pullHom_baseChangeProj {T : BigFppfOver B S hS}
+theorem bijective_pullHom_baseChangeProj {T : AlgebraicGeometry.BigFppfOver B S hS}
     (E : PreZeroHypercover.{u + 1} T)
-    (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-    {V : BigFppfOver B S hS} (q : V ⟶ T) {i j : E.I₀} (a : V ⟶ E.X i) (b : V ⟶ E.X j)
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (q : V ⟶ T) {i j : E.I₀} (a : V ⟶ E.X i) (b : V ⟶ E.X j)
     (_ha : a ≫ E.f i = q) (_hb : b ≫ E.f j = q) :
     Function.Bijective (fun φ :
-        (modulePullbackPseudofunctor.map
-            ((BigFppfOver.toScheme B S hS).map a).op.toLoc).toFunctor.obj
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).op.toLoc).toFunctor.obj
             (testUnit B hS (E.X i)) ⟶
-          (modulePullbackPseudofunctor.map
-            ((BigFppfOver.toScheme B S hS).map b).op.toLoc).toFunctor.obj
+          (AlgebraicGeometry.modulePullbackPseudofunctor.map
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).op.toLoc).toFunctor.obj
             (testUnit B hS (E.X j)) =>
       pullHom φ ((baseChangeProjNatTrans B hX hS f).app V)
-        ((baseChangeProjNatTrans B hX hS f).app V ≫ (BigFppfOver.toScheme B S hS).map a)
-        ((baseChangeProjNatTrans B hX hS f).app V ≫ (BigFppfOver.toScheme B S hS).map b)
+        ((baseChangeProjNatTrans B hX hS f).app V ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+        ((baseChangeProjNatTrans B hX hS f).app V ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b)
         rfl rfl) :=
-  Stacks.Picard.bijective_pullHom_proj ((BigFppfOver.toScheme B S hS).map a)
-    ((BigFppfOver.toScheme B S hS).map b) (baseChangeProj B hX hS f V) (hOiso V)
+  Stacks.Picard.bijective_pullHom_proj ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) (baseChangeProj B hX hS f V) (hOiso V)
 
 /-! ### The descent datum of a locally trivial invertible module -/
 
 section
 
-variable (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-  {T : BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} T)
+variable (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  {T : AlgebraicGeometry.BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} T)
   (N : (baseChange B hX hS f T).Modules)
   (α : ∀ i : E.I₀,
-    (modulePullbackPseudofunctor.map
+    (AlgebraicGeometry.modulePullbackPseudofunctor.map
         (baseChangeProj B hX hS f (E.X i)).op.toLoc).toFunctor.obj (testUnit B hS (E.X i)) ≅
-      (modulePullbackPseudofunctor.map
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map
         (baseChangeMap B hX hS f (E.f i)).op.toLoc).toFunctor.obj N)
 
 /-- The chosen fibre product of two members of a covering family of test schemes. -/
@@ -488,19 +488,19 @@ noncomputable def chosenSq₃ (i j k : E.I₀) :
 
 /-- The chosen fibre product of two members is a fibre product of the underlying schemes. -/
 theorem isPullback_toScheme_chosenSq (i j : E.I₀) :
-    IsPullback ((BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₁)
-      ((BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₂)
-      ((BigFppfOver.toScheme B S hS).map (E.f i))
-      ((BigFppfOver.toScheme B S hS).map (E.f j)) :=
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₁)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.f i))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.f j)) :=
   isPullback_toScheme_chosenPullback B hS (E.f i) (E.f j)
 
 /-- The chosen wide fibre product of three members is a fibre product of the underlying
 schemes. -/
 theorem isPullback_toScheme_chosenSq₃ (i j k : E.I₀) :
-    IsPullback ((BigFppfOver.toScheme B S hS).map (chosenSq₃ B hS E i j k).p₁₂)
-      ((BigFppfOver.toScheme B S hS).map (chosenSq₃ B hS E i j k).p₂₃)
-      ((BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₂)
-      ((BigFppfOver.toScheme B S hS).map (chosenSq B hS E j k).p₁) :=
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq₃ B hS E i j k).p₁₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq₃ B hS E i j k).p₂₃)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq B hS E i j).p₂)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (chosenSq B hS E j k).p₁) :=
   isPullback_toScheme_chosenPullback₃ B hS (E.f i) (E.f j) (E.f k)
 
 /-- The base changes of the projections of the chosen fibre product of two members form a
@@ -516,8 +516,8 @@ trivialisations of a module on `X_T` over their base changes: its components are
 sheaves of the members, and its transitions are the normalised comparisons of the
 trivialisations. -/
 @[reducible] noncomputable def middleDatum :
-    modulePullbackPseudofunctor.DescentData (schemeHypercover B hS T E).f :=
-  Stacks.Picard.normalizedDatum (baseChangeFunctor B hX hS f) (BigFppfOver.toScheme B S hS)
+    AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (schemeHypercover B hS T E).f :=
+  Stacks.Picard.normalizedDatum (baseChangeFunctor B hX hS f) (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     (baseChangeProjNatTrans B hX hS f)
     (chosenSq B hS E) (chosenSq₃ B hS E) (isPullback_toScheme_chosenSq B hS E)
     (isPullback_toScheme_chosenSq₃ B hS E)
@@ -530,15 +530,15 @@ noncomputable def middleQcDatum :
     AlgebraicGeometry.QuasicoherentDescentData (schemeHypercover B hS T E).f :=
   ⟨middleDatum B hX hS f hOiso E N α, fun i => inferInstanceAs
     (SheafOfModules.unit
-      ((BigFppfOver.toScheme B S hS).obj (E.X i)).ringCatSheaf).IsQuasicoherent⟩
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (E.X i)).ringCatSheaf).IsQuasicoherent⟩
 
 include hOiso α in
 /-- **Effectivity of the descent datum**: there is a quasi-coherent module on `T` whose canonical
 descent datum for the covering family is the one built from the trivialisations. -/
-theorem exists_descentModule (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
+theorem exists_descentModule (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
     ∃ M₀ : (SheafOfModules.isQuasicoherent
-        ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory,
-      Nonempty ((modulePullbackPseudofunctor.toDescentData
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory,
+      Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
           (schemeHypercover B hS T E).f).obj M₀.obj ≅
         middleDatum B hX hS f hOiso E N α) := by
   obtain ⟨M₀, ⟨e⟩⟩ := AlgebraicGeometry.QuasicoherentDescentData.isEffective_fpqcPrecoverage
@@ -548,13 +548,13 @@ theorem exists_descentModule (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
 
 include hOiso α in
 /-- **The descended module is invertible.** -/
-theorem isInvertible_of_descentIso (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩)
+theorem isInvertible_of_descentIso (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩)
     (M₀ : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory)
-    (ε : (modulePullbackPseudofunctor.toDescentData
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory)
+    (ε : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
         (schemeHypercover B hS T E).f).obj M₀.obj ≅ middleDatum B hX hS f hOiso E N α) :
-    Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj T).presheaf
-      ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property M₀.obj := by
+    Stacks.SheafOfModules.IsInvertible ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).presheaf
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property M₀.obj := by
   refine Stacks.Picard.isInvertible_of_pullback_fpqcCover M₀.obj M₀.property
     ⟨schemeHypercover B hS T E,
       schemeHypercover_presieve_mem_fpqcPrecoverage B hS T E hE⟩ fun i => ?_
@@ -563,25 +563,25 @@ theorem isInvertible_of_descentIso (hE : BigFppfOver.IsCovering B S hS ⟨T, E�
 
 include hOiso α in
 /-- **The pullback of the descended module to `X_T` is the module we started from.** -/
-theorem nonempty_iso_baseChangeProj (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩)
+theorem nonempty_iso_baseChangeProj (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩)
     (hNqc : N.IsQuasicoherent)
     (M₀ : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory)
-    (ε : (modulePullbackPseudofunctor.toDescentData
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory)
+    (ε : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
         (schemeHypercover B hS T E).f).obj M₀.obj ≅ middleDatum B hX hS f hOiso E N α) :
-    Nonempty ((modulePullbackPseudofunctor.map
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map
         (baseChangeProj B hX hS f T).op.toLoc).toFunctor.obj M₀.obj ≅ N) := by
   have hfpqcX : Presieve.ofArrows
       (fun i : E.I₀ => (baseChangeFunctor B hX hS f).obj (E.X i))
       (fun i : E.I₀ => (baseChangeFunctor B hX hS f).map (E.f i)) ∈
       Scheme.fpqcPrecoverage.{u} ((baseChangeFunctor B hX hS f).obj T) :=
     baseChange_presieve_mem_fpqcPrecoverage B hX hS f T E hE
-  have hqcP : ((modulePullbackPseudofunctor.map
+  have hqcP : ((AlgebraicGeometry.modulePullbackPseudofunctor.map
       ((baseChangeProjNatTrans B hX hS f).app T).op.toLoc).toFunctor.obj
         M₀.obj).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback (baseChangeProj B hX hS f T) M₀.obj M₀.property
   exact Stacks.Picard.nonempty_iso_of_normalizedDatum
-    (baseChangeFunctor B hX hS f) (BigFppfOver.toScheme B S hS)
+    (baseChangeFunctor B hX hS f) (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     (baseChangeProjNatTrans B hX hS f)
     (chosenSq B hS E) (chosenSq₃ B hS E) (isPullback_toScheme_chosenSq B hS E)
     (isPullback_toScheme_chosenSq₃ B hS E)
@@ -599,10 +599,10 @@ include hOiso α in
 /-- **An invertible module on `X_T` trivial on the base changes of a covering family of `T` is
 pulled back from `Pic(T)`.** -/
 theorem exists_schemePullbackClass_baseChangeProj_eq
-    (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩)
+    (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩)
     (hNinv : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
       (baseChange B hX hS f T).ringCatSheaf.property N) :
-    ∃ P : Stacks.Picard.ofScheme ((BigFppfOver.toScheme B S hS).obj T),
+    ∃ P : Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T),
       Stacks.Picard.schemePullbackClass (baseChangeProj B hX hS f T) P =
         Stacks.SheafOfModules.picardClass (baseChange B hX hS f T).presheaf
           (baseChange B hX hS f T).ringCatSheaf.property N hNinv := by
@@ -610,8 +610,8 @@ theorem exists_schemePullbackClass_baseChangeProj_eq
   obtain ⟨iso⟩ := nonempty_iso_baseChangeProj B hX hS f hOiso E N α hE
     (Stacks.Picard.isQuasicoherent_of_isInvertible N hNinv) M₀ ε
   have hMinv := isInvertible_of_descentIso B hX hS f hOiso E N α hE M₀ ε
-  refine ⟨Stacks.SheafOfModules.picardClass ((BigFppfOver.toScheme B S hS).obj T).presheaf
-    ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property M₀.obj hMinv, ?_⟩
+  refine ⟨Stacks.SheafOfModules.picardClass ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).presheaf
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property M₀.obj hMinv, ?_⟩
   exact (Stacks.Picard.pullbackClass_classOf (baseChangeProj B hX hS f T).toLRSHom.toShHom
       M₀.obj hMinv).trans
     ((Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).2 ⟨iso⟩)
@@ -625,8 +625,8 @@ site, then a Picard class of `X_T` dies in `Pic_{X/S}(T)` exactly when it is pul
 projection `X_T ⟶ T`; this is exactness at `Pic(X_T)` of `0 ⟶ Pic(T) ⟶ Pic(X_T) ⟶ Pic_{X/S}(T)`. -/
 @[stacks 0B9M "exactness at Pic(X_T)"]
 theorem exact_schemePullbackClass_baseChangeProj_toPicardFunctorHom_of_isIso_c
-    (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-    (T : BigFppfOver B S hS) :
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
     Function.Exact (Stacks.Picard.schemePullbackClass (baseChangeProj B hX hS f T))
       (toPicardFunctorHom B hX hS f T) := by
   intro c

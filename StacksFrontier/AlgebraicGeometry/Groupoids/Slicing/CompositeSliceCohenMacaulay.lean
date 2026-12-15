@@ -61,9 +61,10 @@ hypothesis in hand.
 * [Stacks Project, Tag 04MX](https://stacks.math.columbia.edu/tag/04MX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -247,3 +248,4 @@ public theorem cohenMacaulayWithLocallyNoetherianFibers_compositeSourceMap
 end AlgebraicGeometry
 
 end
+end Stacks

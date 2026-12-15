@@ -98,6 +98,7 @@ complexes of abelian groups.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
 
 universe v u
@@ -428,3 +429,4 @@ theorem homComplexRHom_eq_isKInjective_model_route (P L I : CochainComplex (Modu
     IsIso.hom_inv_id, Category.comp_id]
 
 end Projective
+end Stacks

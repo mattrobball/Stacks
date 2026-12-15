@@ -58,20 +58,22 @@ read at that model: [Stacks, Tag 08D5] and [Stacks, Tag 08DX] are stated there, 
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, which
 -- `AlgebraicGeometry.fourierMukai` and the quasi-coherence of the derived tensor product and of
 -- the derived direct image are stated at, over the locally small model arriving with the imports.
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **[Stacks, Tag 0FYR].** Let `S` be a scheme, let `X` and `Y` be schemes over `S` with
 `f : X ⟶ S` quasi-compact and quasi-separated, and let `K` be a complex on `X ×_S Y` all of whose
@@ -83,7 +85,7 @@ The three factors of `Φ_K` are applied in turn: `L pr_1^*` by [Stacks, Tag 08DW
 `- ⊗^𝐋 K` by [Stacks, Tag 08DX] part (1), and `R pr_{2,*}` by [Stacks, Tag 08D5] part (1), whose
 hypothesis holds because `pr₂` is quasi-compact and quasi-separated by base change from `f`. -/
 @[stacks 0FYR]
-theorem isQuasicoherent_homology_fourierMukai [QuasiCompact f] [QuasiSeparated f]
+theorem isQuasicoherent_homology_fourierMukai [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
       K).IsQuasicoherent)
@@ -107,7 +109,7 @@ theorem isQuasicoherent_homology_fourierMukai [QuasiCompact f] [QuasiSeparated f
 /-- **The Fourier-Mukai functor on the quasi-coherent derived categories**, which is the
 restriction `Φ_K : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` named in [Stacks, Tag 0FYQ]. It exists under the
 hypotheses of [Stacks, Tag 0FYR]. -/
-def quasiCoherentFourierMukai [QuasiCompact f] [QuasiSeparated f]
+def quasiCoherentFourierMukai [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
       K).IsQuasicoherent) :
@@ -118,3 +120,4 @@ def quasiCoherentFourierMukai [QuasiCompact f] [QuasiSeparated f]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,24 +37,26 @@ into an isomorphism of modules over the lifted structure sheaf of `X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-! ### Naturality of the comparison -/
 
 /-- `cotangentToChart` on a pure differential `1 ⊗ d q`. -/
-theorem cotangentToChart_differential (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem cotangentToChart_differential (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (q : resolutionTermAlgebra Λ B hS X U n) :
     cotangentToChart Λ B hS X hX U n
         (CommAlgCat.cotangentTermDifferential.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -87,7 +89,7 @@ private theorem inv_apply_comp_eq {A B A' B' : CommRingCat.{u + 1}} (e : A ≅ B
   exact (Iso.hom_inv_id_apply _ _).symm.trans (congrArg _ hc')
 
 /-- The inverse of `chartResolutionIso` is natural in the object of the small étale site. -/
-theorem chartResolutionIso_inv_restriction {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X}
+theorem chartResolutionIso_inv_restriction {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X}
     (h : V ⟶ U) (n : SimplexCategory) (q : resolutionTermAlgebra Λ B hS X U n) :
     (liftedAffinePresheaf Λ B hS X hX).map (((standardResolutionChart Λ B hS X hX).map h).app n).op
         ((chartResolutionIso Λ B hS X hX U n).inv q) =
@@ -98,7 +100,7 @@ theorem chartResolutionIso_inv_restriction {U V : SmallEtale B (Spec (CommRingCa
   exact inv_apply_comp_eq _ _ _ _ (chartResolutionIso_hom_restriction Λ B hS X hX h n) q
 
 /-- The inverse of `chartResolutionIso` is compatible with the simplicial structure. -/
-theorem chartResolutionIso_inv_naturality (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartResolutionIso_inv_naturality (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     {m n : SimplexCategory} (θ : m ⟶ n) (q : resolutionTermAlgebra Λ B hS X U n) :
     (liftedAffinePresheaf Λ B hS X hX).map (((standardResolutionChart Λ B hS X hX).obj U).map θ).op
         ((chartResolutionIso Λ B hS X hX U n).inv q) =
@@ -112,12 +114,12 @@ the lifted structure sheaf, for the `Λ`-algebra structures `Λ → 𝒪_X(U)` o
 morphisms `U ⟶ Spec Λ`: the sectionwise cotangent complexes of Tag 08SX at `chartBaseHom`. -/
 abbrev chartSectionwiseCotangentComplex :
     CochainComplex (PresheafOfModules.{u + 1}
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) ℤ :=
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) ℤ :=
   CategoryTheory.Sheaf.sectionwiseCotangentModuleComplex.{u + 1, u, u} ⊥
     (chartBaseHom Λ B hS X hX)
 
 /-- The restriction squares of `U ↦ L_{𝒪_X(U)/Λ}` do not move the base ring `ULift Λ`. -/
-theorem sectionsRestrictionSquare_chartBaseHom {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X}
+theorem sectionsRestrictionSquare_chartBaseHom {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X}
     (h : V ⟶ U) :
     CategoryTheory.Sheaf.sectionsRestrictionSquare.{u + 1, u, u} ⊥ (chartBaseHom Λ B hS X hX)
         h.op =
@@ -127,7 +129,7 @@ theorem sectionsRestrictionSquare_chartBaseHom {U V : SmallEtale B (Spec (CommRi
 
 /-- The ring map `ULift 𝒪_X(U) → ULift 𝒪_X(V)` along which the restriction maps of both sides of
 the comparison over `V ⟶ U` are semilinear. -/
-def sectionRestrictionUp {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U)
+def sectionRestrictionUp {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U)
     (n : SimplexCategory) :
     liftedSectionsAlgebra Λ B hS X U →+*
       (chartStructureRing Λ B hS X hX).obj.obj (op (resolutionChart Λ B hS X hX V n)) :=
@@ -138,7 +140,7 @@ def sectionRestrictionUp {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (h
 `cotangentToChart` intertwines the restriction map of `U ↦ L^{-n}_{𝒪_X(U)/Λ}` with the restriction
 map of `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(𝐀_{n,U})` along the map of charts `𝐀_{n,V} ⟶ 𝐀_{n,U}`. -/
 theorem cotangentToChart_squareCotangentTermMap
-    {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U) (n : SimplexCategory)
+    {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U) (n : SimplexCategory)
     (z : CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op n)) :
     cotangentToChart Λ B hS X hX V n
@@ -223,13 +225,13 @@ theorem cotangentToChart_squareCotangentTermMap
 
 /-- The structure maps of the cosimplicial chart `𝐀_{•,U}` lie over the identity of `U`, so the
 restriction of lifted sections along them is the identity. -/
-theorem chartStructureRing_map_chartScalarUp (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartStructureRing_map_chartScalarUp (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     {m n : SimplexCategory} (θ : m ⟶ n) (b : liftedSectionsAlgebra Λ B hS X U) :
     (chartStructureRing Λ B hS X hX).obj.map
         (((standardResolutionChart Λ B hS X hX).obj U).map θ).op
         (chartScalarUp Λ B hS X hX U n b) =
       chartScalarUp Λ B hS X hX U m b := by
-  change (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+  change (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
       ⟨X, hX⟩)).obj.map (𝟙 (op U)) b = b
   rw [CategoryTheory.Functor.map_id]
   rfl
@@ -237,7 +239,7 @@ theorem chartStructureRing_map_chartScalarUp (U : SmallEtale B (Spec (CommRingCa
 /-- **The comparison is compatible with the simplicial structure.** For `θ : [m] ⟶ [n]`,
 `cotangentToChart` intertwines the simplicial structure map of the cotangent simplicial module of
 `ULift 𝒪_X(U)` with the map induced by the cosimplicial structure map `𝐀_{m,U} ⟶ 𝐀_{n,U}`. -/
-theorem cotangentToChart_cotangentMap (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem cotangentToChart_cotangentMap (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     {m n : SimplexCategory} (θ : m ⟶ n)
     (z : CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op n)) :
@@ -328,7 +330,7 @@ theorem cotangentToChart_cotangentMap (U : SmallEtale B (Spec (CommRingCat.of Λ
 /-- In degree `-n`, the restriction map of `U ↦ L_{𝒪_X(U)/Λ}` over `V ⟶ U`, read through the
 degree isomorphisms, is the map of cotangent terms of the restriction square. -/
 theorem degreeIso_hom_squareCotangentComplexMap
-    {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U) (n : ℕ)
+    {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (h : V ⟶ U) (n : ℕ)
     (y : (CommAlgCat.cotangentComplex.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U)).X (-(n : ℤ))) :
     (CommAlgCat.cotangentComplex_degreeIso.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -351,42 +353,42 @@ proof of Tag 08VM, before reindexing: the Moore complex of the evaluation of the
 `(U ⟶ A) ↦ 𝒪_X(U) ⊗_{Γ(A)} Ω_{Γ(A)/Λ}` on the cosimplicial charts of the standard resolutions. -/
 abbrev chartBaseChangeMooreComplex :
     ChainComplex (PresheafOfModules.{u + 1}
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) ℕ :=
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) ℕ :=
   (modulePointMooreComplex (fibredCategorySituation Λ B hS X hX)
     (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj).obj
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj).obj
       (chartBaseChangePresheaf Λ B hS X hX)
 
 /-- The simplicial presheaf of modules `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(𝐀_{•,U})` of the proof of
 Tag 08VM. -/
 abbrev chartBaseChangeSimplicial :
     SimplicialObject (PresheafOfModules.{u + 1}
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) :=
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj) :=
   (modulePointEvaluation (fibredCategorySituation Λ B hS X hX)
     (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj).obj
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj).obj
       (chartBaseChangePresheaf Λ B hS X hX)
 
 /-- The identification of the ring of the fibred category situation at a chart over `V` with the
 ring at `V` is the identity on sections. -/
-theorem pointRingMap_app_apply (V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem pointRingMap_app_apply (V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory)
-    (r : (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+    (r : (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
       ⟨X, hX⟩)).obj.obj (op V)) :
     (pointRingMap (fibredCategorySituation Λ B hS X hX)
       (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩)).obj n).app (op V) r = r := by
-  change (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+  change (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
     ⟨X, hX⟩)).obj.map (eqToHom (rfl : V = V)).op r = r
   rw [eqToHom_refl, op_id, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The component in degree `n` over `V` of the comparison: the sections over `V` of the degree
 `-n` term of `U ↦ L_{𝒪_X(U)/Λ}` to those of `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(𝐀_{n,U})`. -/
-def cotangentChartComponentLinearMap (V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
+def cotangentChartComponentLinearMap (V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
     ((chartSectionwiseCotangentComplex Λ B hS X hX).X (-(n : ℤ))).obj (op V) →ₗ[
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩)).obj.obj (op V)]
       ((chartBaseChangeMooreComplex Λ B hS X hX).X n).obj (op V) where
   toFun x := cotangentToChart Λ B hS X hX V ⦋n⦌
@@ -402,7 +404,7 @@ def cotangentChartComponentLinearMap (V : SmallEtale B (Spec (CommRingCat.of Λ)
       (op (resolutionChart Λ B hS X hX V ⦋n⦌)) from
         (pointRingMap (fibredCategorySituation Λ B hS X hX)
           (standardResolutionChart_comp_whiskeringRight Λ B hS X hX)
-          (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+          (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
             ⟨X, hX⟩)).obj ⦋n⦌).app (op V) r) •
       (show (chartBaseChangePresheaf Λ B hS X hX).obj
           (op (resolutionChart Λ B hS X hX V ⦋n⦌)) from
@@ -415,7 +417,7 @@ def cotangentChartComponentLinearMap (V : SmallEtale B (Spec (CommRingCat.of Λ)
 /-- `cotangentChartComponentLinearMap` is bijective, with inverse `chartToCotangent` read through
 the degree isomorphism of the cotangent complex. -/
 theorem bijective_cotangentChartComponentLinearMap
-    (V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
+    (V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
     Function.Bijective (cotangentChartComponentLinearMap Λ B hS X hX V n) := by
   refine Function.bijective_iff_has_inverse.mpr ⟨fun y =>
     (CommAlgCat.cotangentComplex_degreeIso.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -434,10 +436,11 @@ theorem bijective_cotangentChartComponentLinearMap
     exact cotangentToChart_chartToCotangent Λ B hS X hX V ⦋n⦌ y
 
 /-- The component in degree `n` over `V` of the comparison, as an isomorphism of modules. -/
-def cotangentChartComponentIso (V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
+def cotangentChartComponentIso (V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : ℕ) :
     ((chartSectionwiseCotangentComplex Λ B hS X hX).X (-(n : ℤ))).obj (op V) ≅
       ((chartBaseChangeMooreComplex Λ B hS X hX).X n).obj (op V) :=
   (LinearEquiv.ofBijective (cotangentChartComponentLinearMap Λ B hS X hX V n)
     (bijective_cotangentChartComponentLinearMap Λ B hS X hX V n)).toModuleIso
 
 end AlgebraicGeometry.Space.PolynomialChart
+end Stacks

@@ -38,14 +38,14 @@ attribute [local instance] HasDerivedCategory.standard
 fibrations.** For `X` separated of finite type over a finite field `k`, a finite ring `Λ` of
 cardinality prime to that of `k`, `K ∈ D_ctf(X, Λ)` and any compactification `j` of `X` over `k`,
 the trace formula holds. -/
-theorem canonicalTraceFormula_of_directImagePreservesCtf (B : BigEtaleSite.{u}) (Λ : Type)
+theorem canonicalTraceFormula_of_directImagePreservesCtf (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type)
     [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime]
     [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
     (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k)) (hCTF : DirectImagePreservesCtf B Λ k)
     (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
-    (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) (j : CompactificationOf (Over.mk f)) :
+    (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     CanonicalTraceFormula Λ kbar p q hcard f j K :=
   canonicalTraceFormula_of_curves kbar p q hcard hCTF
     (traceFormulaUpToDim_one B Λ kbar p q hcard hcop) X f j K hK

@@ -10,9 +10,10 @@ canonical pairing of the graded pieces of the de Rham complex is the pairing of 
 forms in degree zero read through the shifts (`canonicalPairingModule_gradedPieceWedge`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
@@ -21,13 +22,14 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -35,11 +37,11 @@ variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {
 
 section ShiftCompose
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
-variable {S : RingedSpace.{u, u}}
+variable {S : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The algebra of `shiftCohomologyIsoR_add`, with every object and morphism a variable. -/
 lemma shiftR_paste {V : Type*} [Category* V] {P Q R T U Q' Q'' P' : V} (x : P ⟶ Q) (S₁ : Q ⟶ R)
@@ -160,7 +162,7 @@ end ShiftCompose
 
 section GradedPieceShift
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.DerivedTensor.RingedSite
 
@@ -578,3 +580,4 @@ end GradedPieceShift
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

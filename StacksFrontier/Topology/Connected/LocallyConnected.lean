@@ -33,6 +33,7 @@ The last clause is the substantial one: it is what identifies the Stacks notion 
 
 @[expose] public section
 
+namespace Stacks
 open Topology Filter
 
 variable {X : Type*} [TopologicalSpace X]
@@ -71,3 +72,4 @@ theorem hasBasis_isConnected_nhds_open_and_isOpen_connectedComponent
     exact locallyConnectedSpace_iff_hasBasis_isConnected.1 this
   · have := hU.locallyConnectedSpace
     exact hU.isOpenMap_subtypeVal _ isOpen_connectedComponent
+end Stacks

@@ -64,13 +64,15 @@ itself.
 * [Stacks Project, Tag 09NZ](https://stacks.math.columbia.edu/tag/09NZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Proper schemes of dimension at most one -/
 
@@ -81,7 +83,7 @@ This is [Stacks, Tag 0A26],
 `Stacks.HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one`
 itself. -/
 public theorem isProjectiveMorphism_of_topologicalKrullDim_le_one
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     IsProjectiveMorphism f :=
   Stacks.HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
@@ -91,3 +93,4 @@ end AlgebraicGeometry
 
 
 end
+end Stacks

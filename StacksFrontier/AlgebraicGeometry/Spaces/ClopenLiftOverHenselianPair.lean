@@ -50,13 +50,15 @@ Stacks 0CT9.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The topological descent step -/
 
@@ -110,7 +112,7 @@ theorem isClopen_image_of_closed_fibres
 
 section Auxiliary
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Properness of morphisms of algebraic spaces over `S` is stable under base change, read on a
 cartesian square of presheaves rather than on one in the category of algebraic spaces. -/
@@ -168,38 +170,38 @@ represented by `Spec A` meets the image of the points of `Spec (A/I)`. -/
 theorem closed_meets_quotient_range
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
     (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of A))) (hT : B.Contains (Spec (.of (A ⧸ I))))
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hT : B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ I))))
     (qSite : B.obj hT ⟶ B.obj hS)
     (hqSite : B.inclusion.map qSite =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :
-    let T : BigFppfOver B (Spec (.of A)) hS := Over.mk qSite
-    let base : BigFppfOver B (Spec (.of A)) hS := Over.mk (𝟙 (B.obj hS))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :
+    let T : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS := Over.mk qSite
+    let base : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS := Over.mk (𝟙 (B.obj hS))
     let q : T ⟶ base := Over.homMk qSite (Category.comp_id _)
-    letI := pointTopology B (Spec (.of A)) hS (yoneda.obj base)
-    ∀ K : Set (points B (Spec (.of A)) hS (yoneda.obj base)),
+    letI := pointTopology B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj base)
+    ∀ K : Set (points B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj base)),
       IsClosed K → K.Nonempty →
-      (K ∩ Set.range (pointsMap B (Spec (.of A)) hS
+      (K ∩ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hS
         (yoneda.obj T) (yoneda.map q))).Nonempty := by
   intro T base q
-  let := pointTopology B (Spec (.of A)) hS (yoneda.obj base)
-  let := pointTopology B (Spec (.of A)) hS (yoneda.obj T)
+  let := pointTopology B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj base)
+  let := pointTopology B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj T)
   intro K hK hKne
   by_contra hempty
   rw [Set.not_nonempty_iff_eq_empty] at hempty
-  let es := schemePointsHomeomorph B (Spec (.of A)) hS base
-  have hmapq : (BigFppfOver.toScheme B (Spec (.of A)) hS).map q =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := hqSite
-  have hsub : K ⊆ (∅ : Set (points B (Spec (.of A)) hS (yoneda.obj base))) := by
+  let es := schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hS base
+  have hmapq : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map q =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := hqSite
+  have hsub : K ⊆ (∅ : Set (points B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj base))) := by
     refine subset_of_isClosed_of_forall_mem_zeroLocus I hI (fun x ↦ es x)
       es.isClosedMap hK isOpen_empty ?_
     intro x hx hxK
-    have hxr : es x ∈ Set.range ((BigFppfOver.toScheme B (Spec (.of A)) hS).map q) := by
+    have hxr : es x ∈ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map q) := by
       rwa [hmapq, range_spec_map_quotient_mk I]
     obtain ⟨y, hy⟩ := hxr
-    have hxmem : x ∈ Set.range (pointsMap B (Spec (.of A)) hS
+    have hxmem : x ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hS
         (yoneda.obj T) (yoneda.map q)) := by
-      refine ⟨(schemePointsHomeomorph B (Spec (.of A)) hS T).symm y, ?_⟩
-      rw [schemePointsHomeomorph_symm_naturality B (Spec (.of A)) hS q y, hy]
+      refine ⟨(schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hS T).symm y, ?_⟩
+      rw [schemePointsHomeomorph_symm_naturality B (AlgebraicGeometry.Spec (.of A)) hS q y, hy]
       exact es.symm_apply_apply x
     rw [← hempty]
     exact ⟨hxK, hxmem⟩
@@ -216,25 +218,25 @@ inclusions into `X₀`. -/
 theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
     (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of A))) (hT : B.Contains (Spec (.of (A ⧸ I))))
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hT : B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ I))))
     (qSite : B.obj hT ⟶ B.obj hS)
     (hqSite : B.inclusion.map qSite =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :
-    let S := Spec (CommRingCat.of A)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :
+    let S := AlgebraicGeometry.Spec (CommRingCat.of A)
     let T : BigFppfOver B S hS := Over.mk qSite
     let base : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
     let q : yoneda.obj T ⟶ yoneda.obj base :=
       yoneda.map (Over.homMk qSite (Category.comp_id _) : T ⟶ base)
     ∀ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
       ∀ (f : X ⟶ yoneda.obj base), IsSeparated B S hS f → IsFiniteType B S hS f →
-      ∀ (Y : Subfunctor (pullback f q)), IsOpenSubspace B S hS Y → IsClosedSubspace B S hS Y →
+      ∀ (Y : Subfunctor (Limits.pullback f q)), IsOpenSubspace B S hS Y → IsClosedSubspace B S hS Y →
       IsProper B S hS (Y.ι ≫ pullback.snd f q) →
       ∃ (W : Subfunctor X) (_ : IsOpenSubspace B S hS W)
         (_ : IsClosedSubspace B S hS W) (_ : IsProper B S hS (W.ι ≫ f)),
-      let w₀ : pullback (W.ι ≫ f) q ⟶ pullback f q :=
+      let w₀ : Limits.pullback (W.ι ≫ f) q ⟶ Limits.pullback f q :=
           pullback.lift (pullback.fst (W.ι ≫ f) q ≫ W.ι)
             (pullback.snd (W.ι ≫ f) q) ((Category.assoc _ _ _).trans pullback.condition)
-        ∃ e : Y.toFunctor ≅ pullback (W.ι ≫ f) q, e.hom ≫ w₀ = Y.ι := by
+        ∃ e : Y.toFunctor ≅ Limits.pullback (W.ι ≫ f) q, e.hom ≫ w₀ = Y.ι := by
   intro S T base q X hX f hfSeparated hfFiniteType Y hYOpen hYClosed hYProper
   classical
   obtain ⟨T', φ, hφProper, hφSurjective, hQuasiProjective⟩ :=
@@ -242,17 +244,17 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
       hfSeparated hfFiniteType
   let Tscheme := (BigFppfOver.toScheme B S hS).obj T'
   let fT := B.inclusion.map T'.hom
-  have hfTLocallyFiniteType : LocallyOfFiniteType fT :=
-    _root_.AlgebraicGeometry.IsHQuasiProjective.locallyOfFiniteType hQuasiProjective
-  have hfTQuasiCompact : QuasiCompact fT :=
-    _root_.AlgebraicGeometry.IsHQuasiProjective.quasiCompact hQuasiProjective
+  have hfTLocallyFiniteType : AlgebraicGeometry.LocallyOfFiniteType fT :=
+    IsHQuasiProjective.locallyOfFiniteType hQuasiProjective
+  have hfTQuasiCompact : AlgebraicGeometry.QuasiCompact fT :=
+    IsHQuasiProjective.quasiCompact hQuasiProjective
   have hfTSeparated : _root_.AlgebraicGeometry.IsSeparated fT :=
-    _root_.AlgebraicGeometry.IsHQuasiProjective.isSeparated hQuasiProjective
+    IsHQuasiProjective.isSeparated hQuasiProjective
   let m : T' ⟶ base := Over.homMk T'.hom (by simp [base])
   let q' : T ⟶ base := Over.homMk qSite
   have hm : yoneda.map m = φ ≫ f :=
     (isTerminal_yoneda_obj_base B S hS).hom_ext _ _
-  let U₀ := pullback m q'
+  let U₀ := Limits.pullback m q'
   let a : yoneda.obj U₀ ⟶ yoneda.obj T' := yoneda.map (pullback.fst m q')
   let b : yoneda.obj U₀ ⟶ yoneda.obj T := yoneda.map (pullback.snd m q')
   have hab : a ≫ φ ≫ f = b ≫ q := by
@@ -261,7 +263,7 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   have hlarge : IsPullback a b (φ ≫ f) q := by
     rw [← hm]
     exact (IsPullback.of_hasPullback m q').map yoneda
-  let φ₀ : yoneda.obj U₀ ⟶ pullback f q :=
+  let φ₀ : yoneda.obj U₀ ⟶ Limits.pullback f q :=
     pullback.lift (a ≫ φ) b (by simpa only [Category.assoc] using hab)
   have hφ₀ : IsPullback a φ₀ φ (pullback.fst f q) := by
     apply IsPullback.of_bot (v₂₁ := pullback.snd f q) (v₂₂ := f)
@@ -298,15 +300,15 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
       hβProper hYProper
   let L := BigFppfOver.toScheme B S hS
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       L).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   have : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) L).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) L).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   have hpbScheme : IsPullback (L.map (pullback.fst m q'))
       (L.map (pullback.snd m q')) fT
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
     have hp := (IsPullback.of_hasPullback m q').map L
     simpa only [L, BigFppfOver.toScheme, Functor.comp_map, Over.forget_map, m, q',
       Over.homMk_left, fT, hqSite] using hp
@@ -320,14 +322,14 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
     dsimp only [i]
     infer_instance
   have : _root_.AlgebraicGeometry.IsProper (i ≫ pullback.snd fT
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) := by
     simpa only [i, Category.assoc, hpbScheme.isoPullback_hom_snd,
       ← L.map_comp] using hjProper
   have := hfTLocallyFiniteType
   have := hfTQuasiCompact
   have := hfTSeparated
   obtain ⟨W', w, hwOpen, hwClosed, hwProper, e, he⟩ :=
-    _root_.AlgebraicGeometry.exists_isClopen_isProper_of_henselianPair A I hI fT i
+    exists_isClopen_isProper_of_henselianPair A I hI fT i
   have := hwOpen
   have := hwClosed
   have := hwProper
@@ -338,17 +340,17 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   let ws : Ws ⟶ T' := Over.homMk (ObjectProperty.homMk w)
   have hwsClosed : IsClosedImmersion B S hS (yoneda.map ws) :=
     MorphismProperty.relative_map (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) L)
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) L)
       hwClosed
   have hWs := isAlgebraicSpace_yoneda B S hS Ws
   have hwsProper : IsProper B S hS (yoneda.map ws ≫ φ ≫ f) := by
     rw [← hm, ← yoneda.map_comp]
     exact (isProper_yoneda_map_iff B S hS (ws ≫ m)).mpr hwProper
   let v : L.obj V ⟶ W' := e.hom ≫ pullback.fst (w ≫ fT)
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
   have hvw : v ≫ w = L.map j ≫ L.map (pullback.fst m q') := by
     have h := congrArg (fun k ↦ k ≫ pullback.fst fT
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) he
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) he
     simpa only [i, v, Category.assoc, pullback.lift_fst,
       hpbScheme.isoPullback_hom_fst] using h
   have hvs : v ≫ w ≫ fT = B.inclusion.map V.hom := by
@@ -362,17 +364,17 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   have hvsq : IsPullback vs (j ≫ pullback.snd m q') (ws ≫ m) q' := by
     apply IsPullback.of_map_of_faithful (F := L)
     have he₂ : e.hom ≫ pullback.snd (w ≫ fT)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) =
         L.map (j ≫ pullback.snd m q') := by
       have h := congrArg (fun k ↦ k ≫ pullback.snd fT
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) he
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) he
       simpa only [i, Category.assoc, pullback.lift_snd,
         hpbScheme.isoPullback_hom_snd, L.map_comp] using h
     have hsq : IsPullback v (L.map (j ≫ pullback.snd m q')) (w ≫ fT)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
       refine IsPullback.of_iso_pullback ⟨?_⟩ e rfl he₂
       change (e.hom ≫ pullback.fst (w ≫ fT)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) ≫ (w ≫ fT) = _
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) ≫ (w ≫ fT) = _
       rw [← he₂, Category.assoc, pullback.condition, Category.assoc]
     change IsPullback v (L.map (j ≫ pullback.snd m q'))
       (w ≫ fT) (B.inclusion.map qSite)
@@ -394,8 +396,8 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   have hrOpen : IsOpenMap r := by
     refine isOpenMap_pointsMap_of_etale B S hS hUalg Ws (yoneda.map ws) ?_
     exact MorphismProperty.relative_map
-      (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) L)
-      (f := ws) (show Etale w from inferInstance)
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) L)
+      (f := ws) (show AlgebraicGeometry.Etale w from inferInstance)
   have hU : IsClopen U :=
     ⟨by simpa [U] using hrClosed Set.univ isClosed_univ,
       by simpa [U] using hrOpen Set.univ isOpen_univ⟩
@@ -416,10 +418,10 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   have hwpre := preimage_range_pointsMap_of_isPullback B S hS (hjsq.map yoneda)
   have hYpre := preimage_range_pointsMap_of_isPullback B S hS hβ
   have hcomp (z : points B S hS (yoneda.obj U₀)) :
-      pointsMap B S hS (pullback f q) (pullback.fst f q)
+      pointsMap B S hS (Limits.pullback f q) (pullback.fst f q)
           (pointsMap B S hS (yoneda.obj U₀) φ₀ z) =
         p (pointsMap B S hS (yoneda.obj U₀) a z) := by
-    change (pointsMap B S hS (pullback f q) (pullback.fst f q) ∘
+    change (pointsMap B S hS (Limits.pullback f q) (pullback.fst f q) ∘
       pointsMap B S hS (yoneda.obj U₀) φ₀) z = (p ∘ pointsMap B S hS (yoneda.obj U₀) a) z
     rw [← pointsMap_comp, ← hφ₀.w, pointsMap_comp]
   have hmem (z : points B S hS (yoneda.obj U₀)) :
@@ -503,17 +505,17 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   have hPY : P = Y := by
     apply eq_of_range_pointsMap_ι_eq B S hS hPOpen hYOpen
     have hPrange := preimage_range_pointsMap_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage (pullback.fst f q) W)
+      (CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst f q) W)
     rw [← hPrange, hWrange]
     ext x
-    obtain ⟨u, hu⟩ := hp (pointsMap B S hS (pullback f q) (pullback.fst f q) x)
+    obtain ⟨u, hu⟩ := hp (pointsMap B S hS (Limits.pullback f q) (pullback.fst f q) x)
     obtain ⟨z, hz, hzx⟩ := exists_point_of_isPullback_presheaf B S hS hφ₀ u x hu
     rw [← hzx]
-    change pointsMap B S hS (pullback f q) (pullback.fst f q)
+    change pointsMap B S hS (Limits.pullback f q) (pullback.fst f q)
         (pointsMap B S hS (yoneda.obj U₀) φ₀ z) ∈ p '' U ↔ _
     rw [hcomp]
     exact (Set.ext_iff.mp hpreQ _).trans (hmem z)
-  have hPsq := (Subfunctor.isPullback_preimage (pullback.fst f q) W).paste_vert
+  have hPsq := (CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst f q) W).paste_vert
     (IsPullback.of_hasPullback f q)
   let e₀ : Y.toFunctor ≅ P.toFunctor := eqToIso (congrArg Subfunctor.toFunctor hPY.symm)
   have he₀ : e₀.hom ≫ P.ι = Y.ι := by
@@ -531,3 +533,4 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -124,29 +124,29 @@ variable (κ : F ⟶ pushforwardUnit g)
 /-- **The graded algebra map `Sym F ⟶ g_*𝒪_X` induced by `κ`**, by the universal property of the
 symmetric algebra. -/
 def gradedHom :
-    SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra T F)
+    SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F)
       (pushforwardUnitGradedAlgebra g) :=
-  (isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc
     (pushforwardUnitGradedAlgebra g) κ (pairwiseCommutes_pushforwardUnit g F κ)
 
 /-- **The normalization: in degree one the graded map is `κ`.** -/
 theorem gradedHom_degree_one :
-    symmetricAlgebraGen T F ≫ (gradedHom g F κ).app 1 = κ :=
-  (isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_extends _ _ _
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen T F ≫ (gradedHom g F κ).app 1 = κ :=
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_extends _ _ _
 
 variable (U : T.Opens) {B : Type u} [CommRing B]
   (φ : X.ringCatSheaf.obj.obj (op (g ⁻¹ᵁ U)) →+* B)
 
 /-- **The trivialization datum of `Sym F` at `κ` and `φ`**: in each degree, the graded map
 followed by `φ`. -/
-def datum : GradedSectionAlgebraHom (Scheme.Modules.symmetricAlgebra T F) (op U) B :=
+def datum : GradedSectionAlgebraHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F) (op U) B :=
   GradedSectionAlgebraHom.precomp (gradedHom g F κ) (pushforwardUnitDatum g φ)
 
 /-- In degree `n`, the trivialization datum sends a section `x` of the degree-`n` piece of `Sym F`
 to `φ` of its image under the graded map. -/
 @[simp]
 theorem datum_toFun (n : ℤ)
-    (x : ((Scheme.Modules.symmetricAlgebra T F).piece n).val.obj (op U)) :
+    (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece n).val.obj (op U)) :
     (datum g F κ U φ).toFun n x =
       φ (ofPushforwardUnit g (((gradedHom g F κ).app n).val.app (op U) x)) :=
   rfl
@@ -203,9 +203,9 @@ section of `F` and is therefore checkable on a cover. -/
 theorem dehomogenize_of_one (m : F.val.obj (op U)) :
     dehomogenize g F κ U φ hqc
         (DirectSum.of ((schemeSheafGradedAlgebra F hqc).sectionPieces U) 1
-          ((symmetricAlgebraGen T F).val.app (op U) m)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen T F).val.app (op U) m)) =
       φ (ofPushforwardUnit g (κ.val.app (op U) m)) :=
-  (dehomogenize_of g F κ U φ hqc ((symmetricAlgebraGen T F).val.app (op U) m)).trans
+  (dehomogenize_of g F κ U φ hqc ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen T F).val.app (op U) m)).trans
     (congrArg (fun n : F ⟶ pushforwardUnit g =>
       φ (ofPushforwardUnit g (n.val.app (op U) m))) (gradedHom_degree_one g F κ))
 

@@ -38,15 +38,17 @@ fully faithful functor, both of which work for limits of every size.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **Limits of algebraic spaces descend along an enlargement of the big fppf site.** If the image
@@ -81,3 +83,4 @@ def isLimitOfIsLimitChangeBigSite {J : Type w} [Category.{w'} J]
 end AlgebraicGeometry
 
 end
+end Stacks

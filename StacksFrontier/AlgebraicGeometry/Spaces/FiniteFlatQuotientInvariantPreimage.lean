@@ -76,9 +76,10 @@ local freeness.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
@@ -86,6 +87,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The kernel-pair property read on points.** If the target and source maps of a groupoid
 scheme form the kernel pair of a morphism `f : U ⟶ M` of `S`-schemes, then any two points of
@@ -95,12 +97,12 @@ scheme.
 The underlying set of the fibre product `U ×_M U` surjects onto the fibre product of the
 underlying sets, and the Cartesian square identifies the arrow scheme with that fibre
 product. -/
-theorem exists_arrow_of_base_eq_of_isPullback {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem exists_arrow_of_base_eq_of_isPullback {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M) (hpb : IsPullback G.target G.source f f)
     (x y : G.objects.left) (h : f.left.base x = f.left.base y) :
     ∃ r : G.arrows.left, G.target.left.base r = x ∧ G.source.left.base r = y := by
   have hpb' : IsPullback G.target.left G.source.left f.left f.left := hpb.map (Over.forget S)
-  obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   exact ⟨hpb'.isoPullback.inv.base z,
     (congrArg (·.base z) hpb'.isoPullback_inv_fst).trans hz1,
     (congrArg (·.base z) hpb'.isoPullback_inv_snd).trans hz2⟩
@@ -109,7 +111,7 @@ theorem exists_arrow_of_base_eq_of_isPullback {S : Scheme.{u}} (G : GroupoidSche
 groupoid scheme form the kernel pair of a morphism `f : U ⟶ M` of `S`-schemes, then an
 `R`-invariant subset of `U` in the sense of Tag 03BC is the preimage under `f` of its
 image. -/
-theorem preimage_image_eq_of_isInvariantSet {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem preimage_image_eq_of_isInvariantSet {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M) (hpb : IsPullback G.target G.source f f)
     {W : Set G.objects.left} (hW : IsInvariantSet G W) :
     f.left.base ⁻¹' (f.left.base '' W) = W := by
@@ -122,7 +124,7 @@ theorem preimage_image_eq_of_isInvariantSet {S : Scheme.{u}} (G : GroupoidScheme
 /-- **An invariant open is the preimage of its image.** If the target and source maps of a
 groupoid scheme form the kernel pair of `f : U ⟶ M` and the image of an `R`-invariant open `V`
 of `U` is the underlying set of an open `W` of `M`, then `V` is the preimage of `W`. -/
-theorem preimage_eq_of_isInvariantOpen {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem preimage_eq_of_isInvariantOpen {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M) (hpb : IsPullback G.target G.source f f)
     {V : G.objects.left.Opens} (hV : IsInvariantOpen G V) {W : M.left.Opens}
     (hW : (W : Set M.left) = f.left.base '' (V : Set G.objects.left)) :
@@ -137,12 +139,12 @@ inclusion of `W` holds of the restriction of `f` over `W`, provided `V` is the p
 
 The two morphisms are then equal, by cancelling the monomorphism `W.ι` against
 `AlgebraicGeometry.morphismRestrict_ι`. -/
-theorem morphismRestrict_mem_of_preimage_eq (P : MorphismProperty Scheme.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) {V : X.Opens} (hV : f ⁻¹ᵁ W = V)
+theorem morphismRestrict_mem_of_preimage_eq (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) {V : X.Opens} (hV : f ⁻¹ᵁ W = V)
     (g : V.toScheme ⟶ W.toScheme) (hg : g ≫ W.ι = V.ι ≫ f) (hP : P g) : P (f ∣_ W) := by
   subst hV
   have hmono : Mono W.ι := inferInstance
-  have hgr : f ∣_ W = g := (cancel_mono W.ι).mp (by rw [morphismRestrict_ι, hg])
+  have hgr : f ∣_ W = g := (cancel_mono W.ι).mp (by rw [AlgebraicGeometry.morphismRestrict_ι, hg])
   rw [hgr]
   exact hP
 
@@ -154,7 +156,7 @@ free morphisms `g i : V i ⟶ W i` compatible with `f`. Then `f` is finite local
 
 The invariant opens are the preimages of the `W i`, so each `g i` *is* the restriction of `f`
 over `W i`, and finite local freeness is Zariski local on the target. -/
-theorem isFiniteLocallyFree_of_isInvariantOpen_cover {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem isFiniteLocallyFree_of_isInvariantOpen_cover {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M) (hpb : IsPullback G.target G.source f f)
     {ι : Type*} (V : ι → G.objects.left.Opens) (hV : ∀ i, IsInvariantOpen G (V i))
     (W : ι → M.left.Opens) (hiSup : iSup W = ⊤)
@@ -162,7 +164,7 @@ theorem isFiniteLocallyFree_of_isInvariantOpen_cover {S : Scheme.{u}} (G : Group
     (g : ∀ i, (V i).toScheme ⟶ (W i).toScheme)
     (hg : ∀ i, g i ≫ (W i).ι = (V i).ι ≫ f.left)
     (hflf : ∀ i, IsFiniteLocallyFree (g i)) : IsFiniteLocallyFree f.left :=
-  IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsFiniteLocallyFree) W hiSup fun i ↦
+  AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsFiniteLocallyFree) W hiSup fun i ↦
     morphismRestrict_mem_of_preimage_eq (@IsFiniteLocallyFree) f.left (W i)
       (preimage_eq_of_isInvariantOpen G f hpb (hV i) (hW i)) (g i) (hg i) (hflf i)
 
@@ -171,3 +173,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

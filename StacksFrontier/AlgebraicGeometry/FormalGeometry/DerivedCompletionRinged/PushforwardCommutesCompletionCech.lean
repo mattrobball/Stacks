@@ -94,10 +94,11 @@ gives the vanishing of `Rf_*` on zero objects directly.
 * [Stacks Project, Tag 0A0I](https://stacks.math.columbia.edu/tag/0A0I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -164,8 +165,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -252,3 +253,4 @@ end Cech
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

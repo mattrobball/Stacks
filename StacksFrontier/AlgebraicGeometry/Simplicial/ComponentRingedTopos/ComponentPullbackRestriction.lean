@@ -65,9 +65,10 @@ is assembled from `Eq.trans` and `congrArg`, exactly as in
 * [Stacks Project, Tag 08PA](https://stacks.math.columbia.edu/tag/08PA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -186,3 +187,4 @@ def componentPullbackModulesRestrictionIso :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

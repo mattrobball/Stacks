@@ -120,15 +120,17 @@ used.
 * [Stacks Project, Tag 0APS](https://stacks.math.columbia.edu/tag/0APS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The surjective chart square carrying both conclusions of Stacks 05X1.** Under the four
@@ -146,9 +148,9 @@ private theorem holdsOnSurjectiveEtaleChart_flat_pair_finitePresentation
     (hflat : IsFlat B S hS (f ≫ g)) (hft : IsLocallyOfFiniteType B S hS g)
     (hfib : HasFlatFibreCharts B S hS f g) :
     HoldsOnSurjectiveEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) f ∧
+        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f ∧
       (IsSurjective B S hS f → HoldsOnSurjectiveEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) g) := by
+        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g) := by
   let T := BigFppfOver.toScheme B S hS
   obtain ⟨W, c, hcS, hcE⟩ := hZ.exists_atlas
   obtain ⟨V, b, k, hbE, hkcomm, hbSof, -⟩ :=
@@ -200,8 +202,8 @@ theorem isFlat_of_flatFibreCharts_finitePresentation
     (hfib : HasFlatFibreCharts B S hS f g) :
     IsFlat B S hS f :=
   (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hX hY f).mpr
+    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    Flat.isEtaleLocalOnSourceAndTarget hX hY f).mpr
     (holdsOnSurjectiveEtaleChart_flat_pair_finitePresentation
       B S hS hX hY hZ f g hfp hflat hft hfib).1
 
@@ -224,11 +226,12 @@ theorem isFlat_of_flatFibreCharts_finitePresentation_of_isSurjective
     (hfib : HasFlatFibreCharts B S hS f g) (hfs : IsSurjective B S hS f) :
     IsFlat B S hS g :=
   (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hY hZ g).mpr
+    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    Flat.isEtaleLocalOnSourceAndTarget hY hZ g).mpr
     ((holdsOnSurjectiveEtaleChart_flat_pair_finitePresentation
       B S hS hX hY hZ f g hfp hflat hft hfib).2 hfs)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

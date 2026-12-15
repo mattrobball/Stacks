@@ -115,16 +115,16 @@ open of `a`, which is the complement of the zero locus of that ideal.
 Only this inclusion is proved, not the equality of `X_s` with the complement of `|Z(s)|`: the
 reverse inclusion needs `s` to be a regular section, which on an integral scheme follows from
 `s ≠ 0` and is `AlgebraicGeometry.nonvanishingLocus_eq_compl_supportSet_zeroScheme`. -/
-theorem notMem_supportSet_zeroScheme_of_mem_nonvanishingOpen {X : Scheme.{u}} (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+theorem _root_.Stacks.AlgebraicGeometry.notMem_supportSet_zeroScheme_of_mem_nonvanishingOpen {X : Scheme.{u}} (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) {x : X}
     (hx : x ∈ Stacks.NonvanishingOpen.nonvanishingOpen X L s) :
-    x ∉ (zeroScheme X L s).supportSet := by
+    x ∉ (Stacks.AlgebraicGeometry.zeroScheme X L s).supportSet := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  obtain ⟨g, hxg, -, ⟨e⟩⟩ := exists_basicOpen_linearEquiv L U x hxU
+  obtain ⟨g, hxg, -, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_basicOpen_linearEquiv L U x hxU
   rw [Scheme.IdealSheafData.mem_supportSet_iff_of_mem
       (U := ⟨X.basicOpen g, U.property.basicOpen g⟩) hxg,
-    zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen g, U.property.basicOpen g⟩ e _ rfl,
+    Stacks.AlgebraicGeometry.zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen g, U.property.basicOpen g⟩ e _ rfl,
     Scheme.zeroLocus_span, Scheme.zeroLocus_singleton, Set.mem_compl_iff, not_not]
   set a : Γ(X, X.basicOpen g) := e (L.presheaf.map (homOfLE le_top).op s) with ha
   refine (X.mem_basicOpen a x hxg).mpr ?_
@@ -252,7 +252,7 @@ that section.** -/
 theorem notMem_divisorSet_of_mem_nonvanishingOpen (w : D.V) {x : D.X}
     (hx : x ∈ Stacks.NonvanishingOpen.nonvanishingOpen D.X D.L (D.sectionOf w)) :
     x ∉ D.divisorSet w :=
-  notMem_supportSet_zeroScheme_of_mem_nonvanishingOpen D.L (D.sectionOf w) hx
+  AlgebraicGeometry.notMem_supportSet_zeroScheme_of_mem_nonvanishingOpen D.L (D.sectionOf w) hx
 
 /-- **Under hypothesis (2) the common zero locus `Z = ⋂_{v ∈ V} H_v` is empty.** This is the
 geometric content of the hypothesis: a generating family has, at every point, a member not

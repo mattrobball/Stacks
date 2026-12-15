@@ -36,17 +36,19 @@ Equivalently, the maps `P ⊗_A f` assemble into a natural transformation betwee
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {P P' : GradedModule.{t, m, m} A} {N N' : LeftGradedModule.{t, m, m} A}
 
 /-- The direct sum `⨁_{p + q = n} P^p ⊗_O N^q` of the presentation of the relative tensor
@@ -92,8 +94,8 @@ same map `P ⊗_A N ⟶ P' ⊗_A N'`. -/
 theorem gradedTensorMapRight_gradedTensorMap (h : P ⟶ P') (f : N ⟶ N') (n : ℤ) :
     gradedTensorMapRight h N n ≫ gradedTensorMap P' f n =
       gradedTensorMap P f n ≫ gradedTensorMapRight h N' n := by
-  have key := congrArg (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map (gradedTensorMapPreRight_gradedTensorMapPre h f n)
+  have key := congrArg (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (gradedTensorMapPreRight_gradedTensorMapPre h f n)
   rw [Functor.map_comp, Functor.map_comp] at key
   exact key
 
@@ -125,3 +127,4 @@ end Sheafify
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

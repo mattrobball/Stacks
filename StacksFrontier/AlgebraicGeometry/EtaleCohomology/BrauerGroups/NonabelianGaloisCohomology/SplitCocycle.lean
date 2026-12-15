@@ -17,7 +17,8 @@ factors through the Galois group of a finite Galois subextension `L`, over which
 action restricts to an action on `M_d(L)`.
 -/
 
-open scoped MatrixGroups TensorProduct
+namespace Stacks
+open scoped MatrixGroups _root_.TensorProduct
 
 universe u v
 
@@ -733,3 +734,4 @@ private theorem finiteGaloisMatrixActionHom_restrict (K : Type u) [Field K]
   simp [finiteGaloisMatrixActionHom]
 
 end
+end Stacks

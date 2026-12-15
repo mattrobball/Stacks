@@ -101,9 +101,10 @@ category over `S` has objects in `Type (u + 1)` and morphisms in `Type u`.
 * [Stacks Project, Tag 0BH4](https://stacks.math.columbia.edu/tag/0BH4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
@@ -159,7 +160,7 @@ private theorem generate_ofArrows_mem_etaleTopology (B : BigFppfSite.{u}) {X : B
   obtain ⟨E', hE', hX, hComb⟩ := etaleCovering_has_representative B _ hE
   have hpre : (⟨J, Y, g⟩ : PreZeroHypercover.{u + 1} X).presieve₀ ∈ etalePrecoverage B X := by
     cases hX
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   exact Precoverage.generate_mem_toGrothendieck hpre
 
@@ -201,7 +202,7 @@ private theorem exists_etaleCover_lift_of_family (B : BigFppfSite.{u}) (S : Sche
 private theorem imageSieve_yonedaEquiv_of_comp_eq
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {X F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : X ⟶ F) {T V W : BigFppfOver B S hS}
-    (ξ' : yoneda.obj T ⟶ F) (c' : yoneda.obj V ⟶ pullback ξ' a) (h : V ⟶ T) (b : W ⟶ V)
+    (ξ' : yoneda.obj T ⟶ F) (c' : yoneda.obj V ⟶ Limits.pullback ξ' a) (h : V ⟶ T) (b : W ⟶ V)
     (k : W ⟶ T) (hc : c' ≫ pullback.fst ξ' a = yoneda.map h) (hbk : b ≫ h = k) :
     Presheaf.imageSieve a (yonedaEquiv ξ') k := by
   refine ⟨yonedaEquiv (yoneda.map b ≫ c' ≫ pullback.snd ξ' a), ?_⟩
@@ -262,7 +263,7 @@ theorem isLocallySurjective_etaleTopology_of_space_atlas_smooth
   refine ⟨fun {T} ξ ↦ ?_⟩
   set ξ' : yoneda.obj T ⟶ F := yonedaEquiv.symm ξ with hξ'
   -- The projection of the base change is a one-member smooth covering of `h_T`.
-  have hcov : IsSmoothCovering B S hS (fun _ : Unit ↦ pullback ξ' a)
+  have hcov : IsSmoothCovering B S hS (fun _ : Unit ↦ Limits.pullback ξ' a)
       (fun _ ↦ pullback.fst ξ' a) := by
     refine ⟨isAlgebraicSpace_yoneda B S hS T, fun _ ↦ ha T ξ', fun _ ↦ hsmooth T ξ', ?_⟩
     rw [Set.iUnion_const, Set.range_eq_univ]
@@ -381,7 +382,7 @@ theorem iso_of_isLocallySurjective_of_common_kernelPair
     intro A C f f' hff'
     apply Sheaf.hom_ext
     ext ⟨V⟩ p
-    exact hff' _ _ (congrArg (fun η : pullback f f ⟶ A ↦ η.hom.app (op V) p)
+    exact hff' _ _ (congrArg (fun η : Limits.pullback f f ⟶ A ↦ η.hom.app (op V) p)
       (pullback.condition (f := f) (g := f)))
   have hcondψ : pullback.fst φ φ ≫ ψ = pullback.snd φ φ ≫ ψ :=
     hcond φ ψ fun x y h ↦ congrArg ULift.up (hFQ _ _ (congrArg ULift.down h))
@@ -473,7 +474,7 @@ instance jointlyMono₂_kp (a : X ⟶ F) : JointlyMono₂ (kpFst a) (kpSnd a) wh
     · exact congrArg (fun k => k.left) h₂
 
 /-- The diagonal of a morphism of presheaves into its kernel pair. -/
-noncomputable def kpDiag (a : X ⟶ F) : X ⟶ pullback a a :=
+noncomputable def kpDiag (a : X ⟶ F) : X ⟶ Limits.pullback a a :=
   pullback.lift (𝟙 X) (𝟙 X) rfl
 
 /-- The diagonal is a section of the first projection of the kernel pair. -/
@@ -485,7 +486,7 @@ theorem kpDiag_snd (a : X ⟶ F) : kpDiag a ≫ pullback.snd a a = 𝟙 X :=
   pullback.lift_snd _ _ _
 
 /-- The interchange of the two projections of a kernel pair. -/
-noncomputable def kpSwap (a : X ⟶ F) : pullback a a ⟶ pullback a a :=
+noncomputable def kpSwap (a : X ⟶ F) : Limits.pullback a a ⟶ Limits.pullback a a :=
   pullback.lift (pullback.snd a a) (pullback.fst a a) pullback.condition.symm
 
 /-- The interchange turns the first projection of the kernel pair into the second. -/
@@ -498,7 +499,7 @@ theorem kpSwap_snd (a : X ⟶ F) : kpSwap a ≫ pullback.snd a a = pullback.fst 
 
 /-- The composition witness for transitivity of a kernel pair. -/
 noncomputable def kpTrans (a : X ⟶ F) :
-    ((pullback (kpSnd a) (kpFst a)) : Over F).left ⟶ pullback a a :=
+    ((Limits.pullback (kpSnd a) (kpFst a)) : Over F).left ⟶ Limits.pullback a a :=
   pullback.lift ((pullback.fst (kpSnd a) (kpFst a) ≫ kpFst a).left)
     ((pullback.snd (kpSnd a) (kpFst a) ≫ kpSnd a).left)
     ((Over.w (pullback.fst (kpSnd a) (kpFst a) ≫ kpFst a)).trans
@@ -571,7 +572,7 @@ variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- The quotient map of a kernel pair is smooth when the projections are. -/
 theorem isSmooth_toQuotientSheaf_kernelPairRelation (a : X ⟶ F)
-    (hX : IsAlgebraicSpace B S hS X) (hR : IsAlgebraicSpace B S hS (pullback a a))
+    (hX : IsAlgebraicSpace B S hS X) (hR : IsAlgebraicSpace B S hS (Limits.pullback a a))
     (hQ : IsAlgebraicSpace B S hS (quotientSheaf (kernelPairRelation a)).obj)
     (ht : IsSmooth B S hS (pullback.fst a a)) :
     IsSmooth B S hS (toQuotientSheaf (kernelPairRelation a)) :=
@@ -651,7 +652,7 @@ theorem coreCriterion
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
   set j := kernelPairRelation a with hj
   -- The relation is an algebraic space.
-  have hR : IsAlgebraicSpace B S hS (pullback a a) :=
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback a a) :=
     isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS a a ha hX
   -- Smoothness of the two projections of the kernel pair.
   have hri : (smoothMorphismProperty B S hS).RespectsIso :=
@@ -660,7 +661,7 @@ theorem coreCriterion
     hasProperty_pullback_fst_of_isAlgebraicSpace.{u, u} B S hS
       (smoothMorphismProperty B S hS) hX a a ha hsmooth
   have hsnd : IsSmooth B S hS (pullback.snd a a) := by
-    let Po : AlgebraicSpaces B S hS := ⟨pullback a a, hR⟩
+    let Po : AlgebraicSpaces B S hS := ⟨Limits.pullback a a, hR⟩
     let Xo : AlgebraicSpaces B S hS := ⟨X, hX⟩
     let e : Po ≅ Po :=
       ObjectProperty.isoMk (fun G => IsAlgebraicSpace B S hS G) (pullbackSymmetry a a)
@@ -777,3 +778,4 @@ theorem isAlgebraicSpace_of_isSheaf_etale_of_smooth_scheme_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

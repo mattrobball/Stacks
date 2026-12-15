@@ -90,17 +90,19 @@ instance and is made a local instance here.
 * [Stacks Project, Tag 0DLR](https://stacks.math.columbia.edu/tag/0DLR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The relative flat locus of a quasi-coherent module of finite presentation is an open
@@ -118,3 +120,4 @@ theorem isOpenSubspace_flatLocusOpenSubspace_of_finitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,10 +51,11 @@ restriction of `S ×_{S'} T'` to the preimage of `W` under the second projection
 * [Stacks Project, Tag 07ME](https://stacks.math.columbia.edu/tag/07ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -184,3 +185,4 @@ end Crystalline.DividedPowerScheme
 end
 
 end
+end Stacks

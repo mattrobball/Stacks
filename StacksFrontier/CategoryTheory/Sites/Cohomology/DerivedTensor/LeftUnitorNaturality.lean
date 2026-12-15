@@ -59,7 +59,7 @@ namespace Stacks.DerivedTensor.RingedSite.DerivedTensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   (T :
     letI : HasSheafify X.J AddCommGrpCat.{u} := inferInstance
     letI : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance

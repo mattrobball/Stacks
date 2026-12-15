@@ -60,17 +60,17 @@ namespace Stacks.Chow
 section PointIdeal
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-  [SmoothOfRelativeDimension 1 f] [IsCurve k f]
+  [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.IsCurve k f]
 
 /-- **`c₁(𝒪_X(-t)) ∩ [X] = -[t]`** for a rational point `t` of a smooth proper curve: the class
 of the ideal sheaf of `t` goes to minus the class of the point. -/
 theorem curvePicardToChowZero_pointIdealClass (t : Spec (.of k) ⟶ X) (ht : t ≫ f = 𝟙 _) :
-    curvePicardToChowZero k f (Stacks.Divisors.pointIdealClass f t ht) =
+    AlgebraicGeometry.curvePicardToChowZero k f (Stacks.Divisors.pointIdealClass f t ht) =
       -Stacks.WeilCohomology.rationalPointChowClass k f t ht := by
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have := isEffectiveCartierDivisor_ker_section t ht
-  have hc := GenusOne.isClosed_point f t ht
-  have hrange : Set.range t = ({GenusOne.point t} : Set X) := by
+  have hc := AlgebraicGeometry.GenusOne.isClosed_point f t ht
+  have hrange : Set.range t = ({AlgebraicGeometry.GenusOne.point t} : Set X) := by
     ext y
     refine ⟨?_, ?_⟩
     · rintro ⟨z, rfl⟩
@@ -78,20 +78,20 @@ theorem curvePicardToChowZero_pointIdealClass (t : Spec (.of k) ⟶ X) (ht : t �
     · rintro rfl
       exact ⟨_, rfl⟩
   have hker : t.ker = Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point t}, hc⟩ : Closeds X) := by
-    rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+      (⟨{AlgebraicGeometry.GenusOne.point t}, hc⟩ : Closeds X) := by
+    rw [AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
     refine congrArg Scheme.IdealSheafData.vanishingIdeal ?_
     ext1
     rw [Closeds.coe_closure, hrange, hc.closure_eq]
     rfl
   have hE : Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{GenusOne.point t}, hc⟩ : Closeds X)) :=
+      (Scheme.IdealSheafData.vanishingIdeal (⟨{AlgebraicGeometry.GenusOne.point t}, hc⟩ : Closeds X)) :=
     hker ▸ isEffectiveCartierDivisor_ker_section t ht
   rw [show Stacks.Divisors.pointIdealClass f t ht = -Stacks.Divisors.picardClass t.ker from
       Stacks.Divisors.negativeTwistPicardClass_eq_neg t.ker, map_neg,
     Stacks.Divisors.picardClass_congr hker,
-    curvePicardToChowZero_divisorPicardClass k f (IsCurve.topologicalKrullDim_eq_one (f := f)),
-    cycleAssociatedToClosedSubscheme_vanishingIdeal_point k f t ht]
+    AlgebraicGeometry.curvePicardToChowZero_divisorPicardClass k f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)),
+    AlgebraicGeometry.cycleAssociatedToClosedSubscheme_vanishingIdeal_point k f t ht]
   rfl
 
 /-- **`𝒪_X(x - x')` with both of its descriptions.** On a smooth proper curve there is an
@@ -99,9 +99,9 @@ invertible module `ℒ` of Picard class `[ℐ_{x'}] - [ℐ_x]`, the description 
 sheaf of Stacks 0FH9, with `c₁(ℒ) ∩ [X] = [x] - [x']`, the description used on Chow groups. -/
 theorem exists_picardClass_eq_pointIdealClass_sub_and_capOnChow_eq
     (x x' : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
-    ∃ (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
+    ∃ (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
       (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L),
-      X.picardClass L hL = Stacks.Divisors.pointIdealClass f x' hx' -
+      (AlgebraicGeometry.Scheme.picardClass X L hL) = Stacks.Divisors.pointIdealClass f x' hx' -
           Stacks.Divisors.pointIdealClass f x hx ∧
         (invCap (fieldChowSituation k) f L).capOnChow (fieldChowSituation k) f 0
           (fundamentalChowClass (fieldChowSituation k) f (0 + 1)) =
@@ -113,7 +113,7 @@ theorem exists_picardClass_eq_pointIdealClass_sub_and_capOnChow_eq
     hL
   refine ⟨L, hL, this, hcl, (invCap_capOnChow_mk (fieldChowSituation k) f L 0
     (fundamentalCycle (fieldChowSituation k) f (0 + 1))).trans
-      ((curvePicardToChowZero_picardClass k f L hL).symm.trans ?_)⟩
+      ((AlgebraicGeometry.curvePicardToChowZero_picardClass k f L hL).symm.trans ?_)⟩
   rw [hcl, map_sub, curvePicardToChowZero_pointIdealClass k f x' hx',
     curvePicardToChowZero_pointIdealClass k f x hx, pointDifference, neg_sub_neg]
 
@@ -122,7 +122,7 @@ end PointIdeal
 section AbelBundle
 
 variable {k : Type u} [Field k] {X : Over (Spec (.of k))} [SmoothOfRelativeDimension 1 X.hom]
-  [IsProper X.hom] [GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
+  [IsProper X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
   (hH : ∀ d, RepresentsHilbertFunctorOfRank X (H d) d)
 
 include hH in
@@ -141,13 +141,13 @@ theorem isOfFinAddOrder_smashPointDifference_of_isLocallyProjectiveSpace [IsAlgC
   obtain ⟨L, hL, hLag, hLc, hLchow⟩ :=
     exists_picardClass_eq_pointIdealClass_sub_and_capOnChow_eq k X.hom x x' hx hx'
   let i₀ : Fin n := ⟨0, by omega⟩
-  have hN : Stacks.SheafOfModules.IsInvertible (H n).left.presheaf (H n).left.ringCatIsSheaf
+  have hN : Stacks.SheafOfModules.IsInvertible (H n).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (H n).left)
       (symmetricPowerNorm hH n i₀ L) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr
       (isInvertible_symmetricPowerNorm hH n i₀ L)
-  have hfib : ∀ (j : projectiveSpaceOverRing (n - g) (.of k) ⟶ (H n).left)
+  have hfib : ∀ (j : AlgebraicGeometry.projectiveSpaceOverRing (n - g) (.of k) ⟶ (H n).left)
       (p : Spec (.of k) ⟶ P), p ≫ sP = 𝟙 _ →
-      j ≫ f = (projectiveSpaceOverRing (n - g) (.of k) ↘ Spec (.of k)) ≫ p →
+      j ≫ f = (AlgebraicGeometry.projectiveSpaceOverRing (n - g) (.of k) ↘ Spec (.of k)) ≫ p →
       Stacks.SheafOfModules.pullbackPicardClass j (symmetricPowerNorm hH n i₀ L) hN = 0 := by
     intro j p hp hj
     have hj' : j ≫ (H n).hom =
@@ -179,7 +179,7 @@ type over `k`, which is Zariski-locally on `P` the projective space `ℙ^{n-g}`.
 is the Abel map `Sⁿ(X) ⟶ Pic^n_{X/k}` for `n ≥ 2g - 1`, with `g` the genus (Stacks 0BA0). -/
 def AbelBundleExists : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (Spec (.of k)))
-    [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom] [GeometricallyIrreducible X.hom]
+    [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom]
     (_ : AlgebraicGeometry.IsProjectiveMorphism X.hom) (H : ℕ → Over (Spec (.of k)))
     (_ : ∀ d, RepresentsHilbertFunctorOfRank X (H d) d)
     (x : Spec (.of k) ⟶ X.left), x ≫ X.hom = 𝟙 _ →
@@ -191,7 +191,7 @@ def AbelBundleExists : Prop :=
 theorem smashNilpotenceCurveCase_of_abelBundle (h : AbelBundleExists.{u}) :
     SmashNilpotenceCurveCase.{u} := by
   intro k _ _ X f _ _ hproj _ hdim x x' hx hx'
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
   have : SmoothOfRelativeDimension 1 f :=
     Stacks.Curves.smoothOfRelativeDimension_one_of_topologicalKrullDim_eq_one k f hdim
   let HH := fun d =>
@@ -200,7 +200,7 @@ theorem smashNilpotenceCurveCase_of_abelBundle (h : AbelBundleExists.{u}) :
   have hH : ∀ d, RepresentsHilbertFunctorOfRank (Over.mk f) (HH d).1 d := fun d => (HH d).2
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := ‹_›
   have : IsProper (Over.mk f).hom := ‹_›
-  have : GeometricallyIrreducible (Over.mk f).hom := ‹_›
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := ‹_›
   obtain ⟨g, N, hN⟩ := h k (Over.mk f) hproj (fun d => (HH d).1) hH x hx
   refine ⟨N, fun n hn => ?_⟩
   obtain ⟨hgn, P, sP, _, u, hu, hbundle⟩ := hN n hn

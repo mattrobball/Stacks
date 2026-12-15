@@ -26,16 +26,17 @@ as soon as they agree over `Spec k` and on the global functions `(0, m)`, `m ∈
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpaceThickening.FibreExtensionData
 
 open Stacks.Sites.Conormal (kernelIdeal)
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 variable {Z T : RingedSpace.{u, u}} {g : Z ⟶ T}
   {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -140,8 +141,9 @@ theorem ideal_compat_iff_generators {I : Type*} (u : I → ↥(P.sheaf.obj.obj (
 end AlgebraicGeometry.RingedSpaceThickening.FibreExtensionData
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- **The map `β⁻¹𝒪_W ⟶ 𝒪_Z` of a morphism of ringed spaces over `β`, on the image of a section
 of `𝒪_W`.** It is the comorphism of the morphism, read through the equality of the preimages. -/
@@ -286,10 +288,10 @@ theorem schemeMorphismPushBase_eq (hf : f ≫ pY = pX) :
         (TopCat.Sheaf.pullback CommRingCat.{u} t.toLRSHom.toShHom.hom.base).obj
           (baseSpec (residueFieldBase Λ k)).toRingedSpace.sheaf)
         ((specialMap_comp_schemeMorphismPushStructure pX xε).trans hf.symm).symm) ≫
-      Scheme.liftSourceBaseMap xε.val.specialMap yε.val.specialMap
+      AlgebraicGeometry.Scheme.liftSourceBaseMap xε.val.specialMap yε.val.specialMap
         (schemeMorphismPushStructure pX xε)
         (schemeMorphismPushStructure pY yε) f (specialMap_comp_pushStructure_eq xε yε hf) := by
-  rw [schemeMorphismPushBase, Scheme.liftSourceBaseMap, eqToHom_trans_assoc]
+  rw [schemeMorphismPushBase, AlgebraicGeometry.Scheme.liftSourceBaseMap, eqToHom_trans_assoc]
   rfl
 
 variable {f} in
@@ -300,22 +302,22 @@ def schemeMorphismSheafLiftEquiv (hf : f ≫ pY = pX) :
     { b : xε.val.scheme ⟶ yε.val.scheme //
         b ≫ schemeMorphismPushStructure pY yε = schemeMorphismPushStructure pX xε ∧
           xε.val.specialMap ≫ b = f ≫ yε.val.specialMap } ≃
-      { φ : Scheme.liftSource yε.val.specialMap f ⟶
+      { φ : AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f ⟶
           (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
             xε).thickenedSheaf //
         φ ≫ (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
               xε).thickenedSheafReduction =
-            Scheme.liftSourceReduction yε.val.specialMap f ≫
+            AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f ≫
               Stacks.SheafOfModules.ringedSpaceStructureMap f.toLRSHom.toShHom ∧
           schemeMorphismPushBase f pY yε ≫ φ =
             eqToHom (congrArg (fun t : X ⟶ baseSpec (residueFieldBase Λ k) =>
               (TopCat.Sheaf.pullback CommRingCat.{u} t.toLRSHom.toShHom.hom.base).obj
                 (baseSpec (residueFieldBase Λ k)).toRingedSpace.sheaf)
               ((specialMap_comp_schemeMorphismPushStructure pX xε).trans hf.symm).symm) ≫
-              Scheme.liftTargetBaseMap xε.val.specialMap (schemeMorphismPushStructure pX xε) ≫
+              AlgebraicGeometry.Scheme.liftTargetBaseMap xε.val.specialMap (schemeMorphismPushStructure pX xε) ≫
                 (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
                   xε).thickenedSheafIsoInverseImage.inv } :=
-  (Scheme.liftsEquivSheafHom xε.val.specialMap yε.val.specialMap (schemeMorphismPushStructure pX xε)
+  (AlgebraicGeometry.Scheme.liftsEquivSheafHom xε.val.specialMap yε.val.specialMap (schemeMorphismPushStructure pX xε)
       (schemeMorphismPushStructure pY yε) f (deformationSpecialMap_isHomeomorph xε.val)
       (specialMap_comp_pushStructure_eq xε yε hf)).trans
     { toFun := fun φ =>
@@ -324,12 +326,12 @@ def schemeMorphismSheafLiftEquiv (hf : f ≫ pY = pX) :
           (congrArg ((φ.val ≫ (fiberSolution
               (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
               xε).thickenedSheafIsoInverseImage.inv) ≫ ·)
-            (RingedSpaceThickening.DeformationSolution.thickenedSheafIsoInverseImage_hom_comp
+            (AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.thickenedSheafIsoInverseImage_hom_comp
               _).symm).trans
             ((Category.assoc _ _ _).trans ((congrArg (φ.val ≫ ·)
               ((fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
                 xε).thickenedSheafIsoInverseImage.inv_hom_id_assoc _)).trans
-                (φ.property.1.trans (Scheme.liftSourceReduction_comp _ _).symm))),
+                (φ.property.1.trans (AlgebraicGeometry.Scheme.liftSourceReduction_comp _ _).symm))),
           (congrArg (· ≫ (φ.val ≫ (fiberSolution
               (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
               xε).thickenedSheafIsoInverseImage.inv))
@@ -342,8 +344,8 @@ def schemeMorphismSheafLiftEquiv (hf : f ≫ pY = pX) :
         ⟨φ.val ≫ (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
             xε).thickenedSheafIsoInverseImage.hom,
           (Category.assoc _ _ _).trans ((congrArg (φ.val ≫ ·)
-            (RingedSpaceThickening.DeformationSolution.thickenedSheafIsoInverseImage_hom_comp
-              _)).trans (φ.property.1.trans (Scheme.liftSourceReduction_comp _ _))), by
+            (AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.thickenedSheafIsoInverseImage_hom_comp
+              _)).trans (φ.property.1.trans (AlgebraicGeometry.Scheme.liftSourceReduction_comp _ _))), by
           have h1 := (Category.assoc _ _ _).symm.trans
             ((congrArg (· ≫ φ.val) (schemeMorphismPushBase_eq xε yε hf).symm).trans φ.property.2)
           have h2 := (cancel_epi _).1 h1
@@ -378,17 +380,17 @@ theorem schemeMorphismSheafLiftEquiv_apply_unit (hf : f ≫ pY = pX)
             yε.val.scheme.toRingedSpace.sheaf).hom.app (Opposite.op ⊤)).hom t)) =
       b.val.appTop t := by
   obtain ⟨b, hbk, hb⟩ := b
-  have h1 := RingedSpace.homOverEquiv_unit_app (Z := Scheme.liftTargetSpace xε.val.specialMap)
+  have h1 := AlgebraicGeometry.RingedSpace.homOverEquiv_unit_app (Z := AlgebraicGeometry.Scheme.liftTargetSpace xε.val.specialMap)
     (W := yε.val.scheme.toRingedSpace) (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base
-    (Scheme.liftTargetProjection xε.val.specialMap ≫ b.toLRSHom.toShHom)
+    (AlgebraicGeometry.Scheme.liftTargetProjection xε.val.specialMap ≫ b.toLRSHom.toShHom)
     (congrArg (fun t : X ⟶ yε.val.scheme => t.toLRSHom.toShHom.hom.base) hb) ⊤ t
   have h2 := (fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
     xε).unit_app_comp_inverseImageToThickenedSheaf_app (Opposite.op ⊤)
   have h3 : ((fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
       xε).inverseImageToThickenedSheaf.hom.app
-      ((TopologicalSpace.Opens.map (Scheme.liftTargetProjection xε.val.specialMap ≫
+      ((TopologicalSpace.Opens.map (AlgebraicGeometry.Scheme.liftTargetProjection xε.val.specialMap ≫
         b.toLRSHom.toShHom).hom.base).op.obj (Opposite.op ⊤))).hom
-      (((Scheme.liftTargetProjection xε.val.specialMap ≫ b.toLRSHom.toShHom).hom.c.app
+      (((AlgebraicGeometry.Scheme.liftTargetProjection xε.val.specialMap ≫ b.toLRSHom.toShHom).hom.c.app
         (Opposite.op ⊤)).hom t) =
         ((fiberSolution (maximalIdeal_squareZeroExtensionArtinian_pow_two (Λ := Λ) M)
           xε).X'.presheaf.map (eqToHom (congrArg Opposite.op ((fiberSolution
@@ -408,3 +410,4 @@ theorem schemeMorphismSheafLiftEquiv_apply_unit (hf : f ≫ pY = pX)
 end Deformation.Examples
 
 end
+end Stacks

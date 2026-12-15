@@ -41,15 +41,17 @@ Both live in the namespace `AlgebraicGeometry.Stack`:
 * [Stacks Project, Tag 06TY](https://stacks.math.columbia.edu/tag/06TY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks over `S` which is representable by algebraic spaces,
 surjective, flat and locally of finite presentation is locally essentially surjective on fibres:
@@ -65,7 +67,7 @@ theorem AlgebraicStacks.localEssSurj_of_isSurjective_isFlat_isLocallyOfFinitePre
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
           ∃ z : 𝒵.val.val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor g.hom).obj z ⟶ y.val,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z ⟶ y.val,
               𝒴.val.val.p.IsHomLift k φ := by
   have hflatBC : (spaceProperty B S hS
       (fun _ _ h => Space.IsFlat B S hS h)).IsStableUnderBaseChange :=
@@ -110,12 +112,12 @@ theorem hasRelativeProperty_iff_of_fppfCover
     (hSurj : IsSurjective B S hS g)
     (hFlat : AlgebraicStacks.IsFlat B S hS g)
     (hLfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
-    (Q : Bicategory.TwoCommSq g f)
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     HasRelativeProperty B S hS P f.hom hf ↔
       ∃ hfst : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom,
         HasRelativeProperty B S hS P Q.fst.hom hfst := by
-  have hD : Bicategory.IsTwoFibreProduct
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS Q) :=
     AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS Q hQ
   have hrep : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom :=
@@ -131,3 +133,4 @@ theorem hasRelativeProperty_iff_of_fppfCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

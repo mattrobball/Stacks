@@ -56,15 +56,17 @@ cocycle condition of the lemma is satisfied", whose proof the source omits.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 section PointwiseAlgebra
@@ -110,7 +112,7 @@ attribute [local instance] FibredSite.objModule
 variable {F H : QuotientStackModules G}
   (φ : quotientStackObjectRestriction G F ⟶ quotientStackObjectRestriction G H)
   (χ : quotientStackArrowRestriction G F ⟶ quotientStackArrowRestriction G H)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The value of `φ : x^*ℱ|_{U_étale} ⟶ x^*ℋ|_{U_étale}` on sections over an étale chart `W` of
 `U`, as a map of sections of `ℱ` and `ℋ` over `x(u_U W)`. -/
@@ -461,3 +463,4 @@ end Extension
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -100,7 +100,7 @@ theorem dehom_awayMk {n : ℕ} (i : Fin (n + 1)) (d : ℕ) (F : MvPolynomial (Fi
 
 /-- Substituting polynomials of degree at most one for the variables does not raise the total
 degree. -/
-theorem _root_.MvPolynomial.totalDegree_aeval_le {σ τ : Type*} {A : Type*} [CommSemiring A]
+theorem _root_.Stacks.MvPolynomial.totalDegree_aeval_le {σ τ : Type*} {A : Type*} [CommSemiring A]
     (g : σ → MvPolynomial τ A) (hg : ∀ i, (g i).totalDegree ≤ 1) (F : MvPolynomial σ A) :
     (MvPolynomial.aeval g F).totalDegree ≤ F.totalDegree := by
   classical

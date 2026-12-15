@@ -19,6 +19,7 @@ isomorphism `A' ⊗_{R'} B' ≃ A ⊗_R B` (`TorChangeOfRings.restrictScalarsTor
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 open scoped TensorProduct
 
@@ -196,3 +197,4 @@ def extendScalarsTorIsoOfRingEquiv (i : ℕ) :
     restrictScalarsTorIsoOfRingEquiv ρ α β hα hβ i
 
 end TorChangeOfRings
+end Stacks

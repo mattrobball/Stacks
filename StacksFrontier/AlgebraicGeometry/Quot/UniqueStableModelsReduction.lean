@@ -36,13 +36,15 @@ This file is UNREGISTERED: it carries no `stacks` attribute, and its main result
 statements above as explicit inputs.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Models
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Models
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -55,10 +57,10 @@ The source also asks that `C` be proper with `H⁰(C, 𝒪_C) = K` and of genus 
 def ExistsIsoOfStableModels (g : ℕ) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}} (C_to_K : C ⟶ Spec (.of K))
-    [Smooth C_to_K] {X X' : Scheme.{u}} {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
-    {e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))},
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) {C : AlgebraicGeometry.Scheme.{u}} (C_to_K : C ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.Smooth C_to_K] {X X' : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ AlgebraicGeometry.Spec (.of R)} {p' : X' ⟶ AlgebraicGeometry.Spec (.of R)}
+    {e : C ≅ Limits.pullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    {e' : C ≅ Limits.pullback p' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))},
     IsModel C_to_K p e → IsModel C_to_K p' e' →
     IsStableFamilyOfSchemesOfGenus B hZ g p hR → IsStableFamilyOfSchemesOfGenus B hZ g p' hR →
     ∃ f : X ≅ X', IsModelHom p p' e e' f.hom
@@ -68,9 +70,9 @@ Let `R` be a discrete valuation ring and `F` a stable family of curves of genus 
 `Spec R`. Then the total space of `F` is (represented by) a scheme. -/
 def StableFamilyTotalIsScheme (g : ℕ) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (hR : B.Contains (Spec (.of R))) (F : CurveFamily B hZ),
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (F : CurveFamily B hZ),
     F.base = integerSiteObject B hZ hR → IsStableCurveFamilyOfGenus B hZ g F →
-    ∃ (X : Scheme.{u}) (hX : B.Contains X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X),
       Nonempty (F.total ≅ schemeSpace (integerSiteObject B hZ hX))
 
 variable {B hZ}
@@ -88,7 +90,7 @@ private theorem baseMap_eq_of_isHomLift_self {F F' : CurveFamily B hZ} (φ : F �
 
 /-- The property of an étale-local morphism of algebraic spaces whose source is represented by
 `T`, through `ε`, holds for the morphism of schemes underlying the morphism `k` of the site. -/
-private theorem property_toScheme_map_of_holdsOnEveryEtaleChart {P : MorphismProperty Scheme.{u}}
+private theorem property_toScheme_map_of_holdsOnEveryEtaleChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {total : AlgebraicSpaces B integerBase hZ}
     {T V : BigFppfOver B integerBase hZ} {toBase : total ⟶ schemeSpace V}
     (ε : total ≅ schemeSpace T) (k : T ⟶ V) (hε : ε.hom ≫ schemeSpaceMap k = toBase)
@@ -131,7 +133,7 @@ total space is represented by a scheme `X`, through `ε`, with structure morphis
 Then `p` is flat, proper, locally of finite presentation, with fibres of dimension at most one, and
 a stable family of curves of genus `g` given by a morphism of schemes: each of these conditions
 on the morphism of algebraic spaces is the condition on `p`, the source being representable. -/
-theorem isStableFamilyOfSchemesOfGenus_of_schemeSpace {S : Scheme.{u}} (hS : B.Contains S)
+theorem isStableFamilyOfSchemesOfGenus_of_schemeSpace {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     {total : AlgebraicSpaces B integerBase hZ}
     {toBase : total ⟶ schemeSpace (integerSiteObject B hZ hS)}
     {hflat : Space.IsFlat B integerBase hZ toBase.hom}
@@ -142,32 +144,32 @@ theorem isStableFamilyOfSchemesOfGenus_of_schemeSpace {S : Scheme.{u}} (hS : B.C
         toBase.hom x}
     {g : ℕ} (hF : IsStableCurveFamilyOfGenus B hZ g
       ⟨integerSiteObject B hZ hS, total, toBase, hflat, hproper, hfp, hrel⟩)
-    {X : Scheme.{u}} (hX : B.Contains X) (ε : total ≅ schemeSpace (integerSiteObject B hZ hX))
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (ε : total ≅ schemeSpace (integerSiteObject B hZ hX))
     (p : X ⟶ S) (hε : ε.hom ≫ schemeSpaceMap (integerSiteMap B hZ hX hS p) = toBase) :
     IsStableFamilyOfSchemesOfGenus B hZ g p hS := by
   set k := integerSiteMap B hZ hX hS p
   let ε' : total.obj ≅ yoneda.obj (integerSiteObject B hZ hX) := (ObjectProperty.ι _).mapIso ε
   have hk : toBase.hom = ε'.hom ≫ yoneda.map k := (congrArg (fun φ => φ.hom) hε).symm
   have hk' : yoneda.map k = ε'.inv ≫ toBase.hom := (Iso.eq_inv_comp ε').2 hk.symm
-  have hflat' : Flat p := property_toScheme_map_of_holdsOnEveryEtaleChart
+  have hflat' : AlgebraicGeometry.Flat p := property_toScheme_map_of_holdsOnEveryEtaleChart
     Flat.isEtaleLocalOnSourceAndTarget ε k hε hflat
-  have hlfp' : LocallyOfFinitePresentation p := property_toScheme_map_of_holdsOnEveryEtaleChart
+  have hlfp' : AlgebraicGeometry.LocallyOfFinitePresentation p := property_toScheme_map_of_holdsOnEveryEtaleChart
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ε k hε hfp.1
-  have hproper' : IsProper p := by
+  have hproper' : AlgebraicGeometry.IsProper p := by
     have h₁ : Space.IsProper B integerBase hZ (yoneda.map k) := by
       rw [hk']
       exact Space.isProper_comp B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ _)
         total.property (isAlgebraicSpace_yoneda B integerBase hZ _) ε'.inv toBase.hom
         (Space.isProper_of_isIso B integerBase hZ ε'.inv) hproper
     have : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ)).IsStableUnderBaseChange :=
       ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @_root_.AlgebraicGeometry.IsProper)
         (hsq.map (BigFppfOver.toScheme B integerBase hZ)) hg⟩
     exact (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ))).mp
       ((Space.presheaf_isProper_iff B integerBase hZ (yoneda.map k)
         (isAlgebraicSpace_yoneda B integerBase hZ _) (isAlgebraicSpace_yoneda B integerBase hZ _)
@@ -204,7 +206,7 @@ theorem isStableFamilyOfSchemesOfGenus_of_schemeSpace {S : Scheme.{u}} (hS : B.C
 /-- **A family of curves over the spectrum of a field has a scheme as total space**, represented
 over the base by a morphism of the site. -/
 theorem CurveFamily.exists_schemeSpace_of_base_eq {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (G : CurveFamily B hZ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (G : CurveFamily B hZ)
     (hG : G.base = integerSiteObject B hZ hK) :
     ∃ (T : BigFppfOver B integerBase hZ) (ε : G.total ≅ schemeSpace T) (q : T ⟶ G.base),
       ε.hom ≫ schemeSpaceMap q = G.toBase := by
@@ -219,7 +221,7 @@ theorem CurveFamily.exists_schemeSpace_of_base_eq {K : Type u} [Field K]
 theorem CurveFamily.smooth_of_isSmoothFamily_of_schemeSpace (G : CurveFamily B hZ)
     (hG : IsSmoothFamily B hZ G) {T : BigFppfOver B integerBase hZ} (ε : G.total ≅ schemeSpace T)
     (q : T ⟶ G.base) (hε : ε.hom ≫ schemeSpaceMap q = G.toBase) :
-    Smooth ((BigFppfOver.toScheme B integerBase hZ).map q) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map q) := by
   exact property_toScheme_map_of_holdsOnEveryEtaleChart Smooth.isEtaleLocalOnSourceAndTarget ε q
     hε hG
 
@@ -229,7 +231,7 @@ scheme `X`, and its structure morphism `p : X ⟶ Spec R` is a stable family of 
 `g`. -/
 theorem exists_isStableFamilyOfSchemesOfGenus_of_stableFamilyTotalIsScheme {g : ℕ}
     (hA : StableFamilyTotalIsScheme B hZ g) (R : Type u) [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] (hR : B.Contains (Spec (.of R)))
+    [IsDiscreteValuationRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
     {total : AlgebraicSpaces B integerBase hZ}
     {toBase : total ⟶ schemeSpace (integerSiteObject B hZ hR)}
     {hflat : Space.IsFlat B integerBase hZ toBase.hom}
@@ -240,8 +242,8 @@ theorem exists_isStableFamilyOfSchemesOfGenus_of_stableFamilyTotalIsScheme {g : 
         toBase.hom x}
     (hF : IsStableCurveFamilyOfGenus B hZ g
       ⟨integerSiteObject B hZ hR, total, toBase, hflat, hproper, hfp, hrel⟩) :
-    ∃ (X : Scheme.{u}) (hX : B.Contains X) (ε : total ≅ schemeSpace (integerSiteObject B hZ hX))
-      (p : X ⟶ Spec (.of R)), ε.hom ≫ schemeSpaceMap (integerSiteMap B hZ hX hR p) = toBase ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (ε : total ≅ schemeSpace (integerSiteObject B hZ hX))
+      (p : X ⟶ AlgebraicGeometry.Spec (.of R)), ε.hom ≫ schemeSpaceMap (integerSiteMap B hZ hX hR p) = toBase ∧
         IsStableFamilyOfSchemesOfGenus B hZ g p hR := by
   obtain ⟨X, hX, ⟨ε⟩⟩ := hA R hR _ rfl hF
   obtain ⟨q, hq⟩ := exists_schemeSpaceMap_eq (ε.inv ≫ toBase)
@@ -257,10 +259,10 @@ theorem existsUnique_hom_of_existsIsoOfStableModels {g : ℕ}
     (hA : StableFamilyTotalIsScheme B hZ g) (hB : ExistsIsoOfStableModels B hZ g)
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (gm : integerSiteObject B hZ hK ⟶ integerSiteObject B hZ hR)
     (hgm : (BigFppfOver.toScheme B integerBase hZ).map gm =
-      Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
     {F F' G G' : CurveFamily B hZ} (c : G ⟶ F) (c' : G' ⟶ F') (s : G ⟶ G')
     (hF : IsStableCurveFamilyOfGenus B hZ g F) (hF' : IsStableCurveFamilyOfGenus B hZ g F')
     (hG : IsSmoothH0Family B hZ G)
@@ -295,7 +297,7 @@ theorem existsUnique_hom_of_existsIsoOfStableModels {g : ℕ}
   obtain ⟨T₀, ε₀, q₀, hε₀⟩ := CurveFamily.exists_schemeSpace_of_base_eq hK
     ⟨integerSiteObject B hZ hK, Gt, Gtb, Gfl, Gpr, Gfp, Grel⟩ rfl
   set v := (BigFppfOver.toScheme B integerBase hZ).map q₀
-  have hvsm : Smooth v := CurveFamily.smooth_of_isSmoothFamily_of_schemeSpace _ hG.1.1 ε₀ q₀ hε₀
+  have hvsm : AlgebraicGeometry.Smooth v := CurveFamily.smooth_of_isSmoothFamily_of_schemeSpace _ hG.1.1 ε₀ q₀ hε₀
   obtain ⟨hpfl, hppr, hplfp, -, -⟩ := id hp
   obtain ⟨hpfl', hppr', -, -, -⟩ := id hp'
   -- the generic fibres
@@ -317,20 +319,20 @@ theorem existsUnique_hom_of_existsIsoOfStableModels {g : ℕ}
   change IsPullback _ v p (genericPointInclusion R K) at hpb
   change IsPullback _ v p' (genericPointInclusion R K) at hpb'
   obtain ⟨e, he₁, he₂⟩ : ∃ e : (BigFppfOver.toScheme B integerBase hZ).obj T₀ ≅
-      pullback p (genericPointInclusion R K),
+      Limits.pullback p (genericPointInclusion R K),
       e.hom ≫ pullback.fst p (genericPointInclusion R K) =
         (BigFppfOver.toScheme B integerBase hZ).map m₀ ∧
       e.hom ≫ pullback.snd p (genericPointInclusion R K) = v :=
     ⟨hpb.isoPullback, hpb.isoPullback_hom_fst, hpb.isoPullback_hom_snd⟩
   obtain ⟨e', he₁', he₂'⟩ : ∃ e' : (BigFppfOver.toScheme B integerBase hZ).obj T₀ ≅
-      pullback p' (genericPointInclusion R K),
+      Limits.pullback p' (genericPointInclusion R K),
       e'.hom ≫ pullback.fst p' (genericPointInclusion R K) =
         (BigFppfOver.toScheme B integerBase hZ).map m₀' ∧
       e'.hom ≫ pullback.snd p' (genericPointInclusion R K) = v :=
     ⟨hpb'.isoPullback, hpb'.isoPullback_hom_fst, hpb'.isoPullback_hom_snd⟩
   have hmod : IsModel v p e := ⟨hpfl, inferInstance, inferInstance, he₂⟩
   have hmod' : IsModel v p' e' := ⟨hpfl', inferInstance, inferInstance, he₂'⟩
-  have : IsSeparated p' := hppr'.toIsSeparated
+  have : AlgebraicGeometry.IsSeparated p' := hppr'.toIsSeparated
   have hgfm : ∀ (φ : X ⟶ X') (h : φ ≫ p' = p),
       genericFiberMapOfHomOver (K := K) p p' φ h ≫ pullback.fst p' (genericPointInclusion R K) =
         pullback.fst p (genericPointInclusion R K) ≫ φ :=
@@ -450,13 +452,14 @@ here: a stable family is separated and its generic fibre is scheme-theoretically
 theorem uniqueStableModels_of {g : ℕ} (hA : StableFamilyTotalIsScheme B hZ g)
     (hB : ExistsIsoOfStableModels B hZ g) : UniqueStableModels B hZ g := by
   intro R _ _ _ K _ _ _ hR hK base gm hgm F F' G G' c c' s hF hF' hG _ hc hc' hs
-  obtain rfl : base = specULiftZIsTerminal.from _ := specULiftZIsTerminal.hom_ext _ _
-  generalize Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫
-    specULiftZIsTerminal.from (Spec (.of R)) = b at gm hgm hc hc' hs ⊢
-  obtain rfl : b = specULiftZIsTerminal.from _ := specULiftZIsTerminal.hom_ext _ _
+  obtain rfl : base = AlgebraicGeometry.specULiftZIsTerminal.from _ := AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  generalize AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫
+    AlgebraicGeometry.specULiftZIsTerminal.from (AlgebraicGeometry.Spec (.of R)) = b at gm hgm hc hc' hs ⊢
+  obtain rfl : b = AlgebraicGeometry.specULiftZIsTerminal.from _ := AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
   exact existsUnique_hom_of_existsIsoOfStableModels hA hB R K hR hK gm hgm c c' s hF hF' hG hc
     hc' hs
 
 end AlgebraicGeometry
 
 end
+end Stacks

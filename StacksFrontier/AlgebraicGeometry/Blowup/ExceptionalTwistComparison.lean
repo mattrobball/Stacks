@@ -80,7 +80,7 @@ enters, an equality of morphisms of schemes turning into an isomorphism of pullb
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 
@@ -118,7 +118,7 @@ the inclusion of the special fibre, which is `Stacks.Blowup.specialFibrePullback
 def restrictionPullbackTwistIso {m : ℕ} (x : Fin m → R) (hx : ∀ i, x i ∈ I)
     (hspan : I = Ideal.span (Set.range x))
     (ρ : (exceptionalIdealData I).subscheme ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
     (hcomp : (exceptionalIdealData I).subschemeι ≫ blowUpSpecToProjSpace I x hx hspan =
       ρ.hom ≫ Proj.map (Stacks.ProjectiveCohomology.polyGradedMap (Fin m) (Ideal.Quotient.mk I))
         (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin m)
@@ -143,7 +143,7 @@ sheaf `𝒞_{E/X}` is the pullback along `ρ` of the Serre twist `𝒪_{𝐏^{m-
 theorem nonempty_conormalSheaf_iso_pullback_specialFibreTwist_one {m : ℕ} (x : Fin m → R)
     (hx : ∀ i, x i ∈ I) (hspan : I = Ideal.span (Set.range x))
     (ρ : (exceptionalIdealData I).subscheme ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
     (hcomp : (exceptionalIdealData I).subschemeι ≫ blowUpSpecToProjSpace I x hx hspan =
       ρ.hom ≫ Proj.map (Stacks.ProjectiveCohomology.polyGradedMap (Fin m) (Ideal.Quotient.mk I))
         (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin m)
@@ -161,7 +161,7 @@ sheaf `𝒩_{E/X}` is the pullback along `ρ` of the Serre twist `𝒪_{𝐏^{m-
 theorem nonempty_normalSheaf_iso_pullback_specialFibreTwist_neg_one {m : ℕ} (x : Fin m → R)
     (hx : ∀ i, x i ∈ I) (hspan : I = Ideal.span (Set.range x))
     (ρ : (exceptionalIdealData I).subscheme ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
     (hcomp : (exceptionalIdealData I).subschemeι ≫ blowUpSpecToProjSpace I x hx hspan =
       ρ.hom ≫ Proj.map (Stacks.ProjectiveCohomology.polyGradedMap (Fin m) (Ideal.Quotient.mk I))
         (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin m)
@@ -189,7 +189,7 @@ maximal ideal of a two-dimensional regular local ring it is discharged in
 def pullbackExceptionalTwistIso {m : ℕ} (x : Fin m → R) (hx : ∀ i, x i ∈ I)
     (hspan : I = Ideal.span (Set.range x))
     (ρ : (exceptionalIdealData I).subscheme ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin m) (R ⧸ I)))
     (hcomp : (exceptionalIdealData I).subschemeι ≫ blowUpSpecToProjSpace I x hx hspan =
       ρ.hom ≫ Proj.map (Stacks.ProjectiveCohomology.polyGradedMap (Fin m) (Ideal.Quotient.mk I))
         (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin m)
@@ -204,7 +204,7 @@ def pullbackExceptionalTwistIso {m : ℕ} (x : Fin m → R) (hx : ∀ i, x i ∈
         (blowUpSpecToProjSpace I x hx hspan)).app _ ≪≫
       restrictionPullbackTwistIso I x hx hspan ρ hcomp n
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The exceptional divisor of the blowup of a regular local surface is `𝐏¹_κ` with its Serre
 twists.** Let `(A, 𝔪, κ)` be a regular local ring of dimension two, `X = Proj (⨁ₙ 𝔪ⁿ)` the
 blowup of `Spec A` in `𝔪` and `E` its exceptional divisor. For every generating pair `x` of `𝔪`
@@ -220,7 +220,7 @@ theorem exists_iso_exceptional_projectiveLine_pullbackTwist (A : Type u) [CommRi
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (x : Fin 2 → A)
     (hx : ∀ i, x i ∈ maximalIdeal A) (hspan : maximalIdeal A = Ideal.span (Set.range x)) :
     ∃ ρ : (exceptionalIdealData (maximalIdeal A)).subscheme ≅
-        Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
+        AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
       (exceptionalIdealData (maximalIdeal A)).subschemeι ≫
           blowUpSpecToProjSpace (maximalIdeal A) x hx hspan =
         ρ.hom ≫ Proj.map

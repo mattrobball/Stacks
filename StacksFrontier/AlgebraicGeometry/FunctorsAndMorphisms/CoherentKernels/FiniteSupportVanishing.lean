@@ -54,14 +54,16 @@ the higher direct images along `Z ⟶ X ×_k Y ⟶ Y` are computed by
 * [Stacks Project, Tag 01Y6](https://stacks.math.columbia.edu/tag/01Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tensor products of direct images from a closed subscheme -/
 
@@ -69,9 +71,9 @@ namespace AlgebraicGeometry.CoherentKernels
 the essential image of direct image along a closed immersion `i`, so does `𝒦 ⊗ 𝒩` for every
 module `𝒩`: a function killed by `i` kills `𝒦` on every smaller open, hence kills the tensor
 product. -/
-theorem pushforward_essImage_tensorSheaf {W Z : Scheme.{u}} (i : W ⟶ Z) [IsClosedImmersion i]
-    (K N : Z.Modules) (hK : (Scheme.Modules.pushforward i).essImage K) :
-    (Scheme.Modules.pushforward i).essImage
+theorem pushforward_essImage_tensorSheaf {W Z : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i]
+    (K N : Z.Modules) (hK : (AlgebraicGeometry.Scheme.Modules.pushforward i).essImage K) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).essImage
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((Z.toRingedSpace)).presheaf, ((Z.toRingedSpace)).IsSheaf⟩).obj (K)).obj (N))) := by
   have hK' := (Stacks.ClosedImmersion.pushforward_essImage_iff i K).mp hK
@@ -82,17 +84,17 @@ theorem pushforward_essImage_tensorSheaf {W Z : Scheme.{u}} (i : W ⟶ Z) [IsClo
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
   rw [h, ha, map_zero]
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The integrand is a direct image from the support of the kernel.** For a quasi-coherent
 module `𝒦` of finite type on `X ×_k Y` and a quasi-coherent module `ℱ` on `X`, the integrand
 `pr_1^*ℱ ⊗ 𝒦` lies in the essential image of direct image along the closed immersion of the
 scheme-theoretic support of `𝒦`. -/
 theorem integralTransformIntegrand_mem_essImage_pushforward
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     [K.obj.IsFiniteType]
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) :
-    (Scheme.Modules.pushforward (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).essImage
+    (AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).essImage
       ((integralTransformIntegrand k X Y K).obj M) :=
   pushforward_essImage_tensorSheaf _ K.obj _
     ((Stacks.ClosedImmersion.pushforward_essImage_iff _ K.obj).mpr
@@ -102,42 +104,42 @@ theorem integralTransformIntegrand_mem_essImage_pushforward
 unit of the pullback--pushforward adjunction along the closed immersion of the scheme-theoretic
 support of `𝒦` is an isomorphism at `pr_1^*ℱ ⊗ 𝒦`. -/
 def integralTransformIntegrandSupportIso
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     [K.obj.IsFiniteType]
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) :
     (integralTransformIntegrand k X Y K).obj M ≅
-      (Scheme.Modules.pushforward (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
-        ((Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
           ((integralTransformIntegrand k X Y K).obj M)) :=
   have := Stacks.ClosedImmersion.full_pushforward
     (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
   have := Stacks.ClosedImmersion.faithful_pushforward
     (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
-  have := (Adjunction.isIso_unit_app_iff_mem_essImage (Scheme.Modules.pullbackPushforwardAdjunction
+  have := (Adjunction.isIso_unit_app_iff_mem_essImage (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι)).mpr
       (integralTransformIntegrand_mem_essImage_pushforward k X Y K M)
-  asIso ((Scheme.Modules.pullbackPushforwardAdjunction
+  asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).unit.app
       ((integralTransformIntegrand k X Y K).obj M))
 
 /-- The integrand `pr_1^*ℱ ⊗ 𝒦` of a quasi-coherent kernel is quasi-coherent. -/
 theorem isQuasicoherent_integralTransformIntegrand
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) :
     ((integralTransformIntegrand k X Y K).obj M).IsQuasicoherent := by
-  have hpb : ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj).IsQuasicoherent :=
+  have hpb : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       (pullback.fst X.hom Y.hom).toLRSHom.toShHom M.obj M.property
   change (((Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(pullback X.hom Y.hom).toRingedSpace.presheaf,
-        (pullback X.hom Y.hom).toRingedSpace.IsSheaf⟩).obj K.obj).obj
-      ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj)).IsQuasicoherent
+      ⟨(Limits.pullback X.hom Y.hom).toRingedSpace.presheaf,
+        (Limits.pullback X.hom Y.hom).toRingedSpace.IsSheaf⟩).obj K.obj).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj)).IsQuasicoherent
   exact @AlgebraicGeometry.tensorSheaf_isQuasicoherent _ K.obj _ K.property hpb
 
 /-- The support inclusion of a kernel with support finite over `Y` is finite over `Y`. -/
-private theorem isFinite_subschemeι_comp_snd (K : (pullback X.hom Y.hom).Modules)
+private theorem isFinite_subschemeι_comp_snd (K : (Limits.pullback X.hom Y.hom).Modules)
     [K.IsQuasicoherent] [K.IsFiniteType] (hK : HasFiniteSupportOver k X Y K) :
-    IsFinite ((Scheme.Modules.schemeTheoreticSupport K).subschemeι ≫ pullback.snd X.hom Y.hom) :=
+    AlgebraicGeometry.IsFinite ((Scheme.Modules.schemeTheoreticSupport K).subschemeι ≫ pullback.snd X.hom Y.hom) :=
   hK
 
 /-- **The integrand of a kernel with support finite over `Y` has no higher direct images along
@@ -145,15 +147,15 @@ the second projection.** The integrand is the direct image of a quasi-coherent m
 scheme-theoretic support `Z` of `𝒦`, so its higher direct images along `pr_2` are those along the
 finite, hence affine, morphism `Z ⟶ Y`, which vanish in positive degrees. -/
 theorem isZero_rightDerived_integrand_of_hasFiniteSupportOver
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     [K.obj.IsFiniteType] (hK : HasFiniteSupportOver k X Y K.obj)
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) (q : ℕ)
     (hq : 0 < q) :
-    IsZero (((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).rightDerived q).obj
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).rightDerived q).obj
       ((integralTransformIntegrand k X Y K).obj M)) := by
   have := isFinite_subschemeι_comp_snd k X Y K.obj hK
   have := isQuasicoherent_integralTransformIntegrand k X Y K M
-  refine IsZero.of_iso ?_ (((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).rightDerived
+  refine IsZero.of_iso ?_ (((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).rightDerived
     q).mapIso (integralTransformIntegrandSupportIso k X Y K M) ≪≫
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.rightDerivedPushforwardCompIso
         (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι (pullback.snd X.hom Y.hom)
@@ -164,7 +166,7 @@ theorem isZero_rightDerived_integrand_of_hasFiniteSupportOver
 `X ×_k Y` which is flat over `X` and whose support is finite over `Y` is flat over `X` and has an
 integrand with no positive higher direct images along the second projection. -/
 theorem integralTransformExactKernel_of_finiteFlatCoherentKernel
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : finiteFlatCoherentKernel k X Y K) : integralTransformExactKernel k X Y K := by
   obtain ⟨h, hflat, hfin⟩ := hK
   have : K.obj.IsFiniteType := h.isFiniteType
@@ -177,48 +179,49 @@ Noetherian, so the integrand `pr_1^*ℱ ⊗ 𝒦` is coherent, and so is its res
 scheme-theoretic support `Z` of `𝒦`; the integral transform is the direct image of the latter
 along the finite morphism `Z ⟶ Y`, whose direct images preserve coherence. -/
 theorem isCoherent_integralTransformFormula_of_hasFiniteSupportOver
-    [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.LocallyOfFiniteType Y.hom]
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     [K.obj.IsFiniteType] (hK : HasFiniteSupportOver k X Y K.obj)
     (M : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory)
-    (hM : M.obj.IsCoherent) :
-    ((integralTransformFormula k X Y K.obj).obj M).IsCoherent := by
+    (hM : (Root.SheafOfModules.IsCoherent M.obj)) :
+    (Root.SheafOfModules.IsCoherent ((integralTransformFormula k X Y K.obj).obj M)) := by
   have := isFinite_subschemeι_comp_snd k X Y K.obj hK
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
-  have : IsLocallyNoetherian (pullback X.hom Y.hom) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.fst X.hom Y.hom)
-  have : IsLocallyNoetherian (Scheme.Modules.schemeTheoreticSupport K.obj).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
-  have hK : K.obj.IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian Y.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Y.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback X.hom Y.hom) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst X.hom Y.hom)
+  have : AlgebraicGeometry.IsLocallyNoetherian (Scheme.Modules.schemeTheoreticSupport K.obj).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
+  have hK : (Root.SheafOfModules.IsCoherent K.obj) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType K.obj
-  have hpb : ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj).IsCoherent :=
+  have hpb : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj)) :=
     isCoherent_pullback (pullback.fst X.hom Y.hom) M.obj
-  have hE : ((integralTransformIntegrand k X Y K).obj M).IsCoherent :=
-    @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent (pullback X.hom Y.hom).toRingedSpace
-      K.obj ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj) hK hpb
-  have hG : ((Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
-      ((integralTransformIntegrand k X Y K).obj M)).IsCoherent :=
+  have hE : (Root.SheafOfModules.IsCoherent ((integralTransformIntegrand k X Y K).obj M)) :=
+    @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent (Limits.pullback X.hom Y.hom).toRingedSpace
+      K.obj ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj) hK hpb
+  have hG : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+      ((integralTransformIntegrand k X Y K).obj M))) :=
     isCoherent_pullback _ _
-  have hP : ((Scheme.Modules.pushforward
+  have hP : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward
       ((Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι ≫ pullback.snd X.hom Y.hom)).obj
-        ((Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
-          ((integralTransformIntegrand k X Y K).obj M))).IsCoherent :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+          ((integralTransformIntegrand k X Y K).obj M)))) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite _ _
-  let e : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj
+  let e : (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj
         ((integralTransformIntegrand k X Y K).obj M) ≅
-      (Scheme.Modules.pushforward
+      (AlgebraicGeometry.Scheme.Modules.pushforward
         ((Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι ≫ pullback.snd X.hom Y.hom)).obj
-        ((Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
           ((integralTransformIntegrand k X Y K).obj M)) :=
-    (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).mapIso
       (integralTransformIntegrandSupportIso k X Y K M) ≪≫
-      (Scheme.Modules.pushforwardComp (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
         (pullback.snd X.hom Y.hom)).app
-        ((Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι).obj
           ((integralTransformIntegrand k X Y K).obj M))
   exact @Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso _ _ _ _ _ e hP
 
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

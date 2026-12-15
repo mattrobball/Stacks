@@ -52,17 +52,17 @@ the bounded below `𝓖^•` the same with a truncation, since `Rb_*` of `σ_{�
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.BoxKunneth
 open scoped CategoryTheory.Prod
 
@@ -152,7 +152,7 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- The derived direct image `Rb_*` of a complex vanishing below `N` vanishes below `N`. -/
 theorem isGE_derivedPushforward_rightComplex
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (N : ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (N : ℤ)
     [L.IsStrictlyGE N] :
     ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b)).obj
       (DerivedCategory.Q.obj (rightComplex b L))).IsGE N := by
@@ -167,14 +167,14 @@ theorem isGE_derivedPushforward_rightComplex
 /-- **The relative map at two bounded complexes**, the terms of the second flat over `S`. -/
 theorem isIso_relativeBoxMap_of_finite_of_isFlatOver [QuasiCompact a] [QuasiSeparated a]
     [QuasiCompact b] [QuasiSeparated b]
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (hL : {j : ℤ | ¬ IsZero (L.X j)}.Finite)
-    (hLflat : ∀ n, IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
+    (hLflat : ∀ n, AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
     IsIso (relativeBoxMap a b K L) :=
   isIso_relativeBoxMap_of_finite a b (fun _ => True)
-    (fun G => IsFlatOver b.toLRSHom.toShHom G.module)
+    (fun G => AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G.module)
     (fun i j F G _ hG => isIso_relativeBoxMap_single a b F G i j hG) K (fun _ => trivial) hK
     L hLflat hL
 
@@ -183,7 +183,7 @@ theorem isIso_relativeBoxMap_of_finite_of_isFlatOver [QuasiCompact a] [QuasiSepa
 /-- A bounded complex of differential operators, read as a complex of `a⁻¹𝒪_S`-modules, is
 locally bounded. -/
 theorem isLocallyBounded_leftComplex
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) :
     Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K) := by
   intro _
@@ -195,16 +195,16 @@ theorem isLocallyBounded_leftComplex
 quasi-compact `S`: [Stacks, Tag 0FML] (3) and the quasi-compactness of `S`. -/
 theorem exists_hasTorAmplitudeGE_leftComplex [QuasiCompact a] [QuasiSeparated a]
     [CompactSpace S]
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (hKflat : ∀ n, IsFlatOver a.toLRSHom.toShHom (K.X n).module) :
+    (hKflat : ∀ n, AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom (K.X n).module) :
     ∃ c : ℤ, Stacks.Cohomology.TorAmplitude.HasTorAmplitudeGE S.toRingedSpace
       ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
         (DerivedCategory.Q.obj (leftComplex a K))) c := by
   have h3 :=
       RelativeComplexPushforward.locallyHasFiniteTorDimension_derivedPushforward_relativeComplex
     a (leftComplex a K) (isLocallyBounded_leftComplex a K hK)
-    (fun i => Scheme.Hom.isFlat_scalarRestriction_of_isFlatOver a (K.X i).module (hKflat i))
+    (fun i => AlgebraicGeometry.Scheme.Hom.isFlat_scalarRestriction_of_isFlatOver a (K.X i).module (hKflat i))
     (fun i => (K.X i).module) (fun i => inferInstance) (fun i => Iso.refl _)
   have : CompactSpace S.toRingedSpace.carrier := inferInstanceAs (CompactSpace S)
   obtain ⟨c, d, h⟩ :=
@@ -215,18 +215,18 @@ theorem exists_hasTorAmplitudeGE_leftComplex [QuasiCompact a] [QuasiSeparated a]
 
 /-- The underlying module of a zero object of differential operators is a zero module. -/
 theorem isZero_module_of_isZero {Z : Scheme.{u}} {g : Z ⟶ S}
-    {G : FiniteOrderDifferentialOperatorCategory g} (hG : IsZero G) : IsZero G.module := by
+    {G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory g} (hG : IsZero G) : IsZero G.module := by
   by_contra h
-  exact FiniteOrderDifferentialOperatorCategory.not_isZero_of_not_isZero_module h hG
+  exact not_isZero_of_not_isZero_module h hG
 
 /-- Every term of a brutal truncation of a complex with terms flat over `S` is flat over `S`. -/
 theorem isFlatOver_stupidTrunc_X {Z : Scheme.{u}} {g : Z ⟶ S}
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory g) ℤ)
-    (hL : ∀ n, IsFlatOver g.toLRSHom.toShHom (L.X n).module) {ι : Type*} {c : ComplexShape ι}
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory g) ℤ)
+    (hL : ∀ n, AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom (L.X n).module) {ι : Type*} {c : ComplexShape ι}
     (e : c.Embedding (ComplexShape.up ℤ)) [e.IsRelIff] (n : ℤ) :
-    IsFlatOver g.toLRSHom.toShHom ((L.stupidTrunc e).X n).module :=
-  prop_stupidTrunc_X L e (fun _ M => IsFlatOver g.toLRSHom.toShHom M.module)
-    (fun _ M hM => isFlatOver_of_isZero g M.module (isZero_module_of_isZero hM)) hL n
+    AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom ((L.stupidTrunc e).X n).module :=
+  prop_stupidTrunc_X L e (fun _ M => AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom M.module)
+    (fun _ M hM => AlgebraicGeometry.isFlatOver_of_isZero g M.module (isZero_module_of_isZero hM)) hL n
 
 /-! ### The bounded below case -/
 
@@ -244,11 +244,11 @@ quasi-compact `S`: the brutal truncation `σ_{≥N}𝓖^• ⟶ 𝓖^• ⟶ σ_
 lower bound of `𝓕^•`. -/
 theorem isIso_relativeBoxMap_of_isStrictlyGE [QuasiCompact a] [QuasiSeparated a]
     [QuasiCompact b] [QuasiSeparated b] [CompactSpace S]
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) (m : ℤ) [K.IsStrictlyGE m]
-    (hKflat : ∀ n, IsFlatOver a.toLRSHom.toShHom (K.X n).module)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (n₀ : ℤ)
-    [L.IsStrictlyGE n₀] (hLflat : ∀ n, IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
+    (hKflat : ∀ n, AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom (K.X n).module)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (n₀ : ℤ)
+    [L.IsStrictlyGE n₀] (hLflat : ∀ n, AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom (L.X n).module) :
     IsIso (relativeBoxMap a b K L) := by
   obtain ⟨c, hc⟩ := exists_hasTorAmplitudeGE_leftComplex a K hK hKflat
   let := sourceRightCommShift a b K
@@ -289,7 +289,7 @@ theorem isIso_relativeBoxMap_of_isStrictlyGE [QuasiCompact a] [QuasiSeparated a]
 /-- **The cohomology sheaves of `Ra_*𝓕^•` are quasi-coherent** for a bounded `𝓕^•`:
 [Stacks, Tag 0FML] (2). The same statement read at `b` is the one for `Rb_*𝓖^•`. -/
 theorem isQuasicoherent_homology_leftComplex [QuasiCompact a] [QuasiSeparated a]
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) (j : ℤ) :
     ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) j).obj
@@ -302,14 +302,14 @@ theorem isQuasicoherent_homology_leftComplex [QuasiCompact a] [QuasiSeparated a]
 /-- The direct image `Rb_*` of complexes of differential operators, as a functor on the homotopy
 category. -/
 abbrev rightPushforward :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   (toInverseImageModules b).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b)
 
 /-- `rightPushforward` at the class of a complex. -/
 def rightPushforwardQuotientIso
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     (rightPushforward b).obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L) ≅
       (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b)).obj
         (DerivedCategory.Q.obj (rightComplex b L)) :=
@@ -322,7 +322,7 @@ def rightPushforwardQuotientIso
 degree `j` they are those of `Rb_*σ_{≤j+1}𝓖^•`, because `Rb_*σ_{≥j+2}𝓖^•` vanishes below `j + 2`,
 and [Stacks, Tag 0FML] (2) applies to the bounded `σ_{≤j+1}𝓖^•`. -/
 theorem isQuasicoherent_homology_rightComplex_of_isStrictlyGE [QuasiCompact b] [QuasiSeparated b]
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (n₀ : ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (n₀ : ℤ)
     [L.IsStrictlyGE n₀] (j : ℤ) :
     ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) j).obj

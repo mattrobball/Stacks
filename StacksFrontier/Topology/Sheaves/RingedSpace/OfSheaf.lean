@@ -23,11 +23,13 @@ could host the canonical: importing either from the other costs 4 and 27 modules
 while this module's only imports are Mathlib's.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -43,3 +45,4 @@ def ringedSpaceOfSheaf
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

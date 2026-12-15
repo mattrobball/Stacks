@@ -58,11 +58,13 @@ inverse gives the unit.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {L : C ⥤ D} {R : D ⥤ C}
 
@@ -80,53 +82,55 @@ def isoOfIsIsoMap (adj : L ⊣ R) {A B : C} (f : A ⟶ B) (e : B ≅ R.obj (L.ob
 @[reassoc]
 theorem hom_isoOfIsIsoMap (adj : L ⊣ R) {A B : C} (f : A ⟶ B) (e : B ≅ R.obj (L.obj A))
     [IsIso (L.map f)] [IsIso (adj.counit.app (L.obj A))] :
-    f ≫ (adj.isoOfIsIsoMap f e).hom = adj.unit.app A := by
+    f ≫ ((Adjunction.isoOfIsIsoMap adj f e)).hom = adj.unit.app A := by
   apply (adj.homEquiv _ _).symm.injective
-  rw [homEquiv_counit, homEquiv_counit, left_triangle_components]
+  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, Adjunction.left_triangle_components]
   simp only [isoOfIsIsoMap, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, asIso_inv,
-    Functor.map_comp, Category.assoc, counit_naturality]
+    Functor.map_comp, Category.assoc, Adjunction.counit_naturality]
   simp only [← Category.assoc, ← Functor.map_comp, IsIso.hom_inv_id]
 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For an open immersion `r`, the counit `r^* r_* M ⟶ M` is an isomorphism: `r^*` is restriction
 (`AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`), whose counit is invertible. -/
-instance isIso_pullbackPushforwardAdjunction_counit_app_of_isOpenImmersion {X Y : Scheme.{u}}
-    (r : X ⟶ Y) [IsOpenImmersion r] (M : X.Modules) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M) := by
-  have h := Adjunction.leftAdjointUniq_hom_app_counit (Scheme.Modules.restrictAdjunction r)
-    (Scheme.Modules.pullbackPushforwardAdjunction r) M
-  have : IsIso (((Scheme.Modules.restrictAdjunction r).leftAdjointUniq
-      (Scheme.Modules.pullbackPushforwardAdjunction r)).hom.app
-        ((Scheme.Modules.pushforward r).obj M) ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M) := by
+instance isIso_pullbackPushforwardAdjunction_counit_app_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (r : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion r] (M : X.Modules) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M) := by
+  have h := Adjunction.leftAdjointUniq_hom_app_counit (AlgebraicGeometry.Scheme.Modules.restrictAdjunction r)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r) M
+  have : IsIso (((AlgebraicGeometry.Scheme.Modules.restrictAdjunction r).leftAdjointUniq
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r)).hom.app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward r).obj M) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M) := by
     rw [h]; infer_instance
-  exact IsIso.of_isIso_comp_left (((Scheme.Modules.restrictAdjunction r).leftAdjointUniq
-      (Scheme.Modules.pullbackPushforwardAdjunction r)).hom.app
-        ((Scheme.Modules.pushforward r).obj M))
-    ((Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M)
+  exact IsIso.of_isIso_comp_left (((AlgebraicGeometry.Scheme.Modules.restrictAdjunction r).leftAdjointUniq
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r)).hom.app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward r).obj M))
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).counit.app M)
 
 /-- For an open immersion `r`, the pullback of the unit `F ⟶ r_* r^* F` is an isomorphism, by
 the triangle identity and invertibility of the counit. -/
-instance isIso_pullback_map_unit_app_of_isOpenImmersion {X Y : Scheme.{u}}
-    (r : X ⟶ Y) [IsOpenImmersion r] (F : Y.Modules) :
-    IsIso ((Scheme.Modules.pullback r).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app F)) := by
-  have h := (Scheme.Modules.pullbackPushforwardAdjunction r).left_triangle_components F
-  have : IsIso ((Scheme.Modules.pullback r).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app F) ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction r).counit.app
-        ((Scheme.Modules.pullback r).obj F)) := by
+instance isIso_pullback_map_unit_app_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (r : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion r] (F : Y.Modules) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback r).map
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).unit.app F)) := by
+  have h := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).left_triangle_components F
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback r).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).unit.app F) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).counit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback r).obj F)) := by
     rw [h]; infer_instance
   exact IsIso.of_isIso_comp_right _
-    ((Scheme.Modules.pullbackPushforwardAdjunction r).counit.app
-      ((Scheme.Modules.pullback r).obj F))
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).counit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback r).obj F))
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
@@ -144,12 +148,12 @@ for `r` quasi-compact and quasi-separated, where `f_{small,*}` is the direct ima
 sheaves along small étale base change.  It is the abelian sheaf underlying
 `AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIsoOfQcqs`. -/
 def pushforwardAssociatedSheafIsoOfQcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     ((smallEtaleBaseChange B a).sheafPushforwardContinuous AddCommGrpCat.{u}
         (topology B Y.obj Y.property) (topology B X.obj X.property)).obj
         ((associatedSheaf B X).obj 𝓕) ≅
-      (associatedSheaf B Y).obj ((Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) :=
+      (associatedSheaf B Y).obj ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) :=
   (SheafOfModules.toSheaf (structureSheaf B Y.obj Y.property)).mapIso
     (pushforwardAssociatedModuleIsoOfQcqs B a 𝓕)
 
@@ -158,7 +162,7 @@ end Abelian
 section OpenImmersion
 
 variable (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 /-- Restriction of abelian sheaves along the open immersion `j`, `j^{-1}`: the direct image along
 post-composition with `j`, so that sections over an object `W` of `X'_étale` are sections over
@@ -206,7 +210,7 @@ instance isIso_openAdjunctionAb_counit_app
 `j`, the crossover restriction being restriction along post-composition with `j`
 (`AlgebraicGeometry.SmallEtale.objRestrictPostIso`). -/
 def openRestrictionAssociatedSheafIso :
-    Scheme.Modules.pullback (schemeHom B j) ⋙ associatedSheaf B X' ≅
+    AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B j) ⋙ associatedSheaf B X' ≅
       associatedSheaf B X ⋙ openRestrictionAb B j :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (associatedModuleObjRestrictIso B X.obj X.property (openSiteObject B j))
@@ -223,9 +227,9 @@ def openRestrictionAssociatedSheafIso :
 `(r^* (unit))^a` by `AlgebraicGeometry.SmallEtale.openRestrictionAssociatedSheafIso`. -/
 instance isIso_openRestrictionAb_map_associatedSheaf_map_unit (𝓕 : X.obj.Modules) :
     IsIso ((openRestrictionAb B j).map ((associatedSheaf B X).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕))) :=
   (NatIso.isIso_map_iff (openRestrictionAssociatedSheafIso B j)
-    ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕)).1
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕)).1
     (Functor.map_isIso (associatedSheaf B X') _)
 
 /-- **Descent, Lemma 071N in degree zero for an open immersion, compatibly with the units.**
@@ -239,28 +243,29 @@ It is the isomorphism `(r_* r^* 𝓕)^a ≅ j_*((r^* 𝓕)^a) ≅ j_* j^{-1}(�
 `AlgebraicGeometry.SmallEtale.pushforwardAssociatedSheafIsoOfQcqs` and
 `AlgebraicGeometry.SmallEtale.openRestrictionAssociatedSheafIso`, corrected by an automorphism
 of `j_* j^{-1}(𝓕^a)` (`CategoryTheory.Adjunction.isoOfIsIsoMap`). -/
-def openPushforwardRestrictionAssociatedSheafIso [QuasiCompact (schemeHom B j)]
+def openPushforwardRestrictionAssociatedSheafIso [AlgebraicGeometry.QuasiCompact (schemeHom B j)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    (associatedSheaf B X).obj ((Scheme.Modules.pushforward (schemeHom B j)).obj
-        ((Scheme.Modules.pullback (schemeHom B j)).obj 𝓕)) ≅
+    (associatedSheaf B X).obj ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B j)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B j)).obj 𝓕)) ≅
       (openPushforwardAb B j).obj ((openRestrictionAb B j).obj ((associatedSheaf B X).obj 𝓕)) :=
-  (openAdjunctionAb B j).isoOfIsIsoMap
+  (CategoryTheory.Adjunction.isoOfIsIsoMap (openAdjunctionAb B j)
     ((associatedSheaf B X).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕))
     ((pushforwardAssociatedSheafIsoOfQcqs B j
-        ((Scheme.Modules.pullback (schemeHom B j)).obj 𝓕)).symm ≪≫
-      (openPushforwardAb B j).mapIso ((openRestrictionAssociatedSheafIso B j).app 𝓕))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B j)).obj 𝓕)).symm ≪≫
+      (openPushforwardAb B j).mapIso ((openRestrictionAssociatedSheafIso B j).app 𝓕)))
 
 /-- **The isomorphism `(r_* r^* 𝓕)^a ≅ j_* j^{-1} (𝓕^a)` carries the unit to the unit.** -/
 @[reassoc]
 theorem associatedSheaf_map_unit_comp_openPushforwardRestrictionIso_hom
-    [QuasiCompact (schemeHom B j)] (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
+    [AlgebraicGeometry.QuasiCompact (schemeHom B j)] (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     (associatedSheaf B X).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B j)).unit.app 𝓕) ≫
       (openPushforwardRestrictionAssociatedSheafIso B j 𝓕).hom =
       (openAdjunctionAb B j).unit.app ((associatedSheaf B X).obj 𝓕) :=
-  (openAdjunctionAb B j).hom_isoOfIsIsoMap _ _
+  (CategoryTheory.Adjunction.hom_isoOfIsIsoMap (openAdjunctionAb B j) _ _)
 
 end OpenImmersion
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

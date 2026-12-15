@@ -15,6 +15,7 @@ quasi-isomorphisms, is in `StacksCore.Algebra.Homology.QuasiIso`, mirroring wher
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 add_to_stacks 010E HomologicalComplex.ExactAt
@@ -26,6 +27,7 @@ the chain- and cochain-complex tags are the same declaration."
   HomologicalComplex.Acyclic
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C ι : Type*} [Category* C] [HasZeroMorphisms C] {c : ComplexShape ι}
 
@@ -35,7 +37,7 @@ objects vanish. -/
   stacks 0115 "(2), identified with the Stacks wording"]
 lemma acyclic_iff_isZero_homology (K : HomologicalComplex C c) [∀ i, K.HasHomology i] :
     K.Acyclic ↔ ∀ i, IsZero (K.homology i) :=
-  (acyclic_iff K).trans (forall_congr' fun i ↦ exactAt_iff_isZero_homology K i)
+  (_root_.HomologicalComplex.acyclic_iff K).trans (forall_congr' fun i ↦ _root_.HomologicalComplex.exactAt_iff_isZero_homology K i)
 
 end HomologicalComplex
 
@@ -54,6 +56,7 @@ kernel; the image part is stated in an abelian category. Used for the towers of 
 (`StacksCore.Algebra.Homology.SpectralSequence.Tower`). -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 open Subobject
 
@@ -72,7 +75,7 @@ noncomputable def kernelSubobjectIsoCycles : (kernelSubobject (K.d j k) : C) ≅
 /-- `Ker(d_{j,k}) ≅ Z_j` is compatible with the inclusions into `X_j`. -/
 @[reassoc (attr := simp)]
 lemma kernelSubobjectIsoCycles_hom_iCycles :
-    (K.kernelSubobjectIsoCycles j k hk).hom ≫ K.iCycles j = (kernelSubobject (K.d j k)).arrow := by
+    ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom ≫ K.iCycles j = (kernelSubobject (K.d j k)).arrow := by
   have h := IsLimit.conePointUniqueUpToIso_hom_comp (kernelIsKernel (K.d j k))
     (K.cyclesIsKernel j k hk) WalkingParallelPair.zero
   simp only [Fork.app_zero_eq_ι, Fork.ι_ofι] at h
@@ -81,7 +84,7 @@ lemma kernelSubobjectIsoCycles_hom_iCycles :
 /-- `Z_j ≅ Ker(d_{j,k})` is compatible with the inclusions into `X_j`. -/
 @[reassoc (attr := simp)]
 lemma kernelSubobjectIsoCycles_inv_arrow :
-    (K.kernelSubobjectIsoCycles j k hk).inv ≫ (kernelSubobject (K.d j k)).arrow = K.iCycles j := by
+    ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).inv ≫ (kernelSubobject (K.d j k)).arrow = K.iCycles j := by
   rw [← kernelSubobjectIsoCycles_hom_iCycles K j k hk, Iso.inv_hom_id_assoc]
 
 end Kernel
@@ -96,7 +99,7 @@ inclusion `Im ⊆ Ker` spelled as `imageToKernel`, its `simp` normal form. -/
 @[reassoc (attr := simp)]
 lemma factorThruImageSubobject_imageToKernel_kernelSubobjectIsoCycles_hom :
     factorThruImageSubobject (K.d i j) ≫ imageToKernel (K.d i j) (K.d j k) (K.d_comp_d i j k) ≫
-      (K.kernelSubobjectIsoCycles j k hk).hom = K.toCycles i j := by
+      ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom = K.toCycles i j := by
   rw [← cancel_mono (K.iCycles j)]
   simp
 
@@ -106,21 +109,21 @@ by `subobject_ofLE_as_imageToKernel`). -/
 @[reassoc]
 lemma factorThruImageSubobject_ofLE_kernelSubobjectIsoCycles_hom :
     factorThruImageSubobject (K.d i j) ≫ ofLE _ _ (image_le_kernel _ _ (K.d_comp_d i j k)) ≫
-      (K.kernelSubobjectIsoCycles j k hk).hom = K.toCycles i j :=
-  K.factorThruImageSubobject_imageToKernel_kernelSubobjectIsoCycles_hom i j k hk
+      ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom = K.toCycles i j :=
+  (Stacks.HomologicalComplex.factorThruImageSubobject_imageToKernel_kernelSubobjectIsoCycles_hom K i j k hk)
 
 /-- The homology `H_j` is the subquotient `Ker(d_{j,k})/Im(d_{i,j})` of `X_j`:
 `Ker(d_{j,k}) ≅ Z_j ⟶ H_j` is a cokernel of `Im(d_{i,j}) ⊆ Ker(d_{j,k})`, when `c.prev j = i` and
 `c.next j = k`. -/
 noncomputable def homologyIsCokernelOfLE :
     IsColimit (CokernelCofork.ofπ (f := ofLE _ _ (image_le_kernel _ _ (K.d_comp_d i j k)))
-      ((K.kernelSubobjectIsoCycles j k hk).hom ≫ K.homologyπ j) (by
+      (((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom ≫ K.homologyπ j) (by
         rw [← cancel_epi (factorThruImageSubobject (K.d i j)), comp_zero,
           factorThruImageSubobject_ofLE_kernelSubobjectIsoCycles_hom_assoc,
-          toCycles_comp_homologyπ])) := by
+          _root_.HomologicalComplex.toCycles_comp_homologyπ])) := by
   have hw {Z' : C} (g' : (kernelSubobject (K.d j k) : C) ⟶ Z')
       (hg' : ofLE _ _ (image_le_kernel _ _ (K.d_comp_d i j k)) ≫ g' = 0) :
-      K.toCycles i j ≫ (K.kernelSubobjectIsoCycles j k hk).inv ≫ g' = 0 := by
+      K.toCycles i j ≫ ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).inv ≫ g' = 0 := by
     rw [← factorThruImageSubobject_ofLE_kernelSubobjectIsoCycles_hom K i j k hk,
       Category.assoc, Category.assoc, Iso.hom_inv_id_assoc, hg', comp_zero]
   refine CokernelCofork.IsColimit.ofπ _ _
@@ -138,16 +141,16 @@ noncomputable def homologyIsCokernelOfLE :
 `c.prev j = i` and `c.next j = k`. -/
 noncomputable def homologyIsoCokernelOfLE :
     K.homology j ≅ cokernel (ofLE _ _ (image_le_kernel _ _ (K.d_comp_d i j k))) :=
-  ((cokernelIsCokernel _).coconePointUniqueUpToIso (K.homologyIsCokernelOfLE i j k hi hk)).symm
+  ((cokernelIsCokernel _).coconePointUniqueUpToIso ((Stacks.HomologicalComplex.homologyIsCokernelOfLE K i j k hi hk))).symm
 
 /-- The quotient map `Ker(d_{j,k}) ⟶ Ker/Im ≅ H_j` is `Ker(d_{j,k}) ≅ Z_j ⟶ H_j`; for `rw`, see
 `π_imageToKernel_homologyIsoCokernelOfLE_inv` for the `simp` normal form. -/
 @[reassoc]
 lemma π_homologyIsoCokernelOfLE_inv :
-    cokernel.π _ ≫ (K.homologyIsoCokernelOfLE i j k hi hk).inv =
-      (K.kernelSubobjectIsoCycles j k hk).hom ≫ K.homologyπ j :=
+    cokernel.π _ ≫ ((Stacks.HomologicalComplex.homologyIsoCokernelOfLE K i j k hi hk)).inv =
+      ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom ≫ K.homologyπ j :=
   IsColimit.comp_coconePointUniqueUpToIso_hom (cokernelIsCokernel _)
-    (K.homologyIsCokernelOfLE i j k hi hk) WalkingParallelPair.one
+    ((Stacks.HomologicalComplex.homologyIsCokernelOfLE K i j k hi hk)) WalkingParallelPair.one
 
 /-- `π_homologyIsoCokernelOfLE_inv` with the inclusion `Im ⊆ Ker` spelled as `imageToKernel`, its
 `simp` normal form. No `reassoc`: the `_assoc` form is `simp`-provable from this one, and its
@@ -155,18 +158,19 @@ statement is type-correct only at default transparency (`imageToKernel` unfolds 
 @[simp]
 lemma π_imageToKernel_homologyIsoCokernelOfLE_inv :
     cokernel.π (imageToKernel (K.d i j) (K.d j k) (K.d_comp_d i j k)) ≫
-      (K.homologyIsoCokernelOfLE i j k hi hk).inv =
-      (K.kernelSubobjectIsoCycles j k hk).hom ≫ K.homologyπ j :=
-  K.π_homologyIsoCokernelOfLE_inv i j k hi hk
+      ((Stacks.HomologicalComplex.homologyIsoCokernelOfLE K i j k hi hk)).inv =
+      ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom ≫ K.homologyπ j :=
+  (Stacks.HomologicalComplex.π_homologyIsoCokernelOfLE_inv K i j k hi hk)
 
 /-- `Ker(d_{j,k}) ≅ Z_j ⟶ H_j ≅ Ker/Im` is the quotient map. -/
 @[reassoc (attr := simp)]
 lemma kernelSubobjectIsoCycles_hom_homologyπ_homologyIsoCokernelOfLE_hom :
-    (K.kernelSubobjectIsoCycles j k hk).hom ≫ K.homologyπ j ≫
-      (K.homologyIsoCokernelOfLE i j k hi hk).hom = cokernel.π _ := by
+    ((Stacks.HomologicalComplex.kernelSubobjectIsoCycles K j k hk)).hom ≫ K.homologyπ j ≫
+      ((Stacks.HomologicalComplex.homologyIsoCokernelOfLE K i j k hi hk)).hom = cokernel.π _ := by
   rw [← Category.assoc, ← π_homologyIsoCokernelOfLE_inv K i j k hi hk, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
 end Image
 
 end HomologicalComplex
+end Stacks

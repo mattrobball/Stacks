@@ -38,6 +38,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 end AlgebraicGeometry

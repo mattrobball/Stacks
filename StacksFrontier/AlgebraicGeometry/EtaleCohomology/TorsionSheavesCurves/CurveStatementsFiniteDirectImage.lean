@@ -43,8 +43,8 @@ those for `F` the `Ext`-groups over the scalar extension of `X` must exist too.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -185,7 +185,7 @@ theorem CurveStatements.directImage_of_nsmul_eq_zero
     [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} {ℓ : ℕ} (hℓ : ℓ.Prime)
     (hℓF : ℓ • 𝟙 F = 0)
-    (hc : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hc : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1}
@@ -207,8 +207,8 @@ theorem CurveStatements.directImage_of_nsmul_eq_zero
   have hfin : ∀ q, Finite (Sheaf.H.{u + 1} F q) →
       Finite (Sheaf.H.{u + 1} ((etaleAbelianDirectImage.{u, 0} f).obj F) q) :=
     fun q hq ↦ Finite.of_injective _ (hinj q)
-  let B' := BigEtaleSite.containing X
-  have hX' : B'.Contains X := BigEtaleSite.contains_containing X
+  let B' := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX' : B'.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have i₁ : ∀ (T T' : B'.Scheme) (f : T' ⟶ T),
       ((AlgebraicGeometry.smallEtaleBaseChange B' f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}

@@ -87,13 +87,15 @@ serves equally.
 * [Stacks Project, Tag 078F](https://stacks.math.columbia.edu/tag/078F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
   [PreservesLimitsOfShape WalkingCospan F] {P : MorphismProperty C}
@@ -109,10 +111,11 @@ lemma relative.universally {X Y : D} {f : X ⟶ Y} (hf : P.relative F f) :
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace powPresheaf
 
-variable {ι : Type u} {P T : Scheme.{u}}
+variable {ι : Type u} {P T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The `i`-th component `T ⟶ P` of a scheme-valued point of `powPresheaf ι P` with source
 `T`. -/
@@ -124,21 +127,21 @@ open powPresheaf
 
 section FibreProduct
 
-variable {ι : Type u} {X P : Scheme.{u}} [IsAffine X] [P.IsSeparated] (q : X ⟶ P)
-  [IsAffineHom q] {T : Scheme.{u}} (B : yoneda.obj T ⟶ powPresheaf ι P)
+variable {ι : Type u} {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [P.IsSeparated] (q : X ⟶ P)
+  [AlgebraicGeometry.IsAffineHom q] {T : AlgebraicGeometry.Scheme.{u}} (B : yoneda.obj T ⟶ powPresheaf ι P)
 
 /-- The base change of `q : X ⟶ P` along the `i`-th component `T ⟶ P` of a scheme-valued point
 `B` of `powPresheaf ι P`, as a scheme over `T`. -/
 abbrev powCoverFactor (i : ι) : Over T := Over.mk (pullback.snd q (component B i))
 
-omit [IsAffine X] [P.IsSeparated] in
+omit [AlgebraicGeometry.IsAffine X] [P.IsSeparated] in
 /-- The base change of an affine morphism along a component of a scheme-valued point is
 affine. -/
-instance isAffineHom_powCoverFactor_hom (i : ι) : IsAffineHom (powCoverFactor q B i).hom :=
+instance isAffineHom_powCoverFactor_hom (i : ι) : AlgebraicGeometry.IsAffineHom (powCoverFactor q B i).hom :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback q _)
-    ‹IsAffineHom q›
+    ‹AlgebraicGeometry.IsAffineHom q›
 
-omit [IsAffine X] [P.IsSeparated] in
+omit [AlgebraicGeometry.IsAffine X] [P.IsSeparated] in
 /-- The base changes of an affine morphism along the components of a scheme-valued point have a
 product over the source of that point. -/
 instance hasProduct_powCoverFactor : HasProduct (powCoverFactor q B) :=
@@ -218,7 +221,7 @@ def powCoverProductIso :
 /-- A property of morphisms of schemes that respects isomorphisms holds for the base change of
 `powCover q` along `B` as soon as it holds for the structure morphism of the product of the
 base changes of `q` along the components of `B`. -/
-theorem fibreι_comp_snd_of_product {P' : MorphismProperty Scheme.{u}} [P'.RespectsIso]
+theorem fibreι_comp_snd_of_product {P' : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P'.RespectsIso]
     (h : P' (∏ᶜ powCoverFactor q B).hom) :
     P' (fibreι (powCover (ι := ι) q) B ≫ prod.snd) := by
   refine (P'.arrow_mk_iso_iff (Arrow.isoMk ((Over.forget T).mapIso (powCoverProductIso q B))
@@ -229,8 +232,8 @@ theorem fibreι_comp_snd_of_product {P' : MorphismProperty Scheme.{u}} [P'.Respe
 the sense of `CategoryTheory.MorphismProperty.presheaf`, as soon as it holds for the structure
 morphism of every product of base changes of `q` along the components of a scheme-valued point
 of `powPresheaf ι P`. -/
-theorem presheaf_powCover_of_product {P' : MorphismProperty Scheme.{u}} [P'.RespectsIso]
-    (h : ∀ (T : Scheme.{u}) (B : yoneda.obj T ⟶ powPresheaf ι P),
+theorem presheaf_powCover_of_product {P' : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P'.RespectsIso]
+    (h : ∀ (T : AlgebraicGeometry.Scheme.{u}) (B : yoneda.obj T ⟶ powPresheaf ι P),
       P' (∏ᶜ powCoverFactor q B).hom) :
     MorphismProperty.presheaf P' (powCover (ι := ι) q) :=
   MorphismProperty.relative.of_exists fun T B ↦
@@ -241,76 +244,76 @@ theorem presheaf_powCover_of_product {P' : MorphismProperty Scheme.{u}} [P'.Resp
 as soon as the structure morphism of every product of base changes of `q` along the components
 of a scheme-valued point of `powPresheaf ι P` is an open map. -/
 theorem universallyOpen_presheaf_powCover_of_isOpenMap
-    (h : ∀ (T : Scheme.{u}) (B : yoneda.obj T ⟶ powPresheaf ι P),
+    (h : ∀ (T : AlgebraicGeometry.Scheme.{u}) (B : yoneda.obj T ⟶ powPresheaf ι P),
       IsOpenMap (∏ᶜ powCoverFactor q B).hom.base) :
-    MorphismProperty.presheaf (C := Scheme.{u}) @UniversallyOpen (powCover (ι := ι) q) := by
-  rw [UniversallyOpen.eq]
-  exact (presheaf_powCover_of_product (P' := topologically @IsOpenMap) q h).universally
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.UniversallyOpen (powCover (ι := ι) q) := by
+  rw [AlgebraicGeometry.UniversallyOpen.eq]
+  exact (CategoryTheory.MorphismProperty.relative.universally (presheaf_powCover_of_product (P' := AlgebraicGeometry.topologically @IsOpenMap) q h))
 
 end FibreProduct
 
 section Lifting
 
-variable {X P : Scheme.{u}} (q : X ⟶ P)
+variable {X P : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ P)
 
 /-- If every point of `P` with values in a field lifts along `q`, then so does every point of
 the source of a base change of `q`. -/
 theorem exists_comp_pullback_snd_eq
-    (hq : ∀ (K : Type u) [Field K] (x : Spec (.of K) ⟶ P), ∃ y, y ≫ q = x)
-    {T : Scheme.{u}} (g : T ⟶ P) (K : Type u) [Field K] (x : Spec (.of K) ⟶ T) :
-    ∃ y : Spec (.of K) ⟶ pullback q g, y ≫ pullback.snd q g = x := by
+    (hq : ∀ (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ P), ∃ y, y ≫ q = x)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ P) (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ T) :
+    ∃ y : AlgebraicGeometry.Spec (.of K) ⟶ pullback q g, y ≫ pullback.snd q g = x := by
   obtain ⟨y, hy⟩ := hq K (x ≫ g)
   exact ⟨pullback.lift y x hy, pullback.lift_snd _ _ _⟩
 
 /-- A morphism along which every point with values in a field lifts is surjective. -/
 theorem surjective_of_exists_comp_eq
-    (hq : ∀ (K : Type u) [Field K] (x : Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) : Surjective q := by
+    (hq : ∀ (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) : AlgebraicGeometry.Surjective q := by
   refine ⟨fun s ↦ ?_⟩
   obtain ⟨y, hy⟩ := hq (P.residueField s) (P.fromSpecResidueField s)
-  let z : Spec (P.residueField s) := IsLocalRing.closedPoint (P.residueField s)
+  let z : AlgebraicGeometry.Spec (P.residueField s) := IsLocalRing.closedPoint (P.residueField s)
   refine ⟨y z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, hy, Scheme.fromSpecResidueField_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hy, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 end Lifting
 
 section PowCoverProperties
 
-variable {ι : Type u} {X P : Scheme.{u}} [IsAffine X] [P.IsSeparated] (q : X ⟶ P)
-  [IsAffineHom q]
+variable {ι : Type u} {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [P.IsSeparated] (q : X ⟶ P)
+  [AlgebraicGeometry.IsAffineHom q]
 
 /-- `powCover q` is surjective, in the sense of `CategoryTheory.MorphismProperty.presheaf`, when
 every point of `P` with values in a field lifts along `q`. -/
 theorem surjective_presheaf_powCover
-    (hq : ∀ (K : Type u) [Field K] (x : Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) :
-    MorphismProperty.presheaf (C := Scheme.{u}) @Surjective (powCover (ι := ι) q) := by
-  have : Surjective q := surjective_of_exists_comp_eq q hq
+    (hq : ∀ (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) :
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Surjective (powCover (ι := ι) q) := by
+  have : AlgebraicGeometry.Surjective q := surjective_of_exists_comp_eq q hq
   refine presheaf_powCover_of_product q fun T B ↦ ?_
-  have (i : ι) : Surjective (powCoverFactor q B i).hom :=
+  have (i : ι) : AlgebraicGeometry.Surjective (powCoverFactor q B i).hom :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback q _)
-      ‹Surjective q›
+      ‹AlgebraicGeometry.Surjective q›
   exact surjective_product_hom T _ fun i ↦ (powCoverFactor q B i).hom
 
 /-- `powCover q` is flat, in the sense of `CategoryTheory.MorphismProperty.presheaf`, when `q`
 is flat. -/
-theorem flat_presheaf_powCover [Flat q] :
-    MorphismProperty.presheaf (C := Scheme.{u}) @Flat (powCover (ι := ι) q) := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+theorem flat_presheaf_powCover [AlgebraicGeometry.Flat q] :
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Flat (powCover (ι := ι) q) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine presheaf_powCover_of_product q fun T B ↦ ?_
-  have (i : ι) : Flat (powCoverFactor q B i).hom :=
+  have (i : ι) : AlgebraicGeometry.Flat (powCoverFactor q B i).hom :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback q _)
-      ‹Flat q›
+      ‹AlgebraicGeometry.Flat q›
   exact flat_product_hom T _ fun i ↦ (powCoverFactor q B i).hom
 
 /-- `powCover q` is universally open, in the sense of `CategoryTheory.MorphismProperty.presheaf`,
 when `q` is universally open and every point of `P` with values in a field lifts along `q`. -/
-theorem universallyOpen_presheaf_powCover [UniversallyOpen q]
-    (hq : ∀ (K : Type u) [Field K] (x : Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) :
-    MorphismProperty.presheaf (C := Scheme.{u}) @UniversallyOpen (powCover (ι := ι) q) := by
+theorem universallyOpen_presheaf_powCover [AlgebraicGeometry.UniversallyOpen q]
+    (hq : ∀ (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (.of K) ⟶ P), ∃ y, y ≫ q = x) :
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.UniversallyOpen (powCover (ι := ι) q) := by
   refine universallyOpen_presheaf_powCover_of_isOpenMap q fun T B ↦ ?_
-  have (i : ι) : UniversallyOpen (powCoverFactor q B i).hom :=
+  have (i : ι) : AlgebraicGeometry.UniversallyOpen (powCoverFactor q B i).hom :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback q _)
-      ‹UniversallyOpen q›
+      ‹AlgebraicGeometry.UniversallyOpen q›
   refine isOpenMap_product_hom T _ (fun i ↦ (powCoverFactor q B i).hom) ?_
   intro K _ x i
   exact exists_comp_pullback_snd_eq q hq (component B i) K x
@@ -323,14 +326,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The standard affine chart of `ℙ¹` where the homogeneous coordinate `T_b` does not vanish:
 the spectrum of the degree-zero part of the localization of `ℤ[T₀, T₁]` at `T_b`. -/
-def projectiveLineCoordChart (b : Fin 2) : Scheme.{u} :=
-  Spec (.of <| HomogeneousLocalization.Away
+def projectiveLineCoordChart (b : Fin 2) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of <| HomogeneousLocalization.Away
     (MvPolynomial.homogeneousSubmodule (Fin 2) (ULift.{u} ℤ)) (MvPolynomial.X b))
 
 /-- The standard affine charts of `ℙ¹` are affine. -/
 instance isAffine_projectiveLineCoordChart (b : Fin 2) :
-    IsAffine (projectiveLineCoordChart.{u} b) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine (projectiveLineCoordChart.{u} b) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The homogeneous coordinates of `ℤ[T₀, T₁]` are homogeneous of degree one. -/
 lemma mvPolynomialX_mem_homogeneousSubmodule_one' (b : Fin 2) :
@@ -341,27 +344,27 @@ lemma mvPolynomialX_mem_homogeneousSubmodule_one' (b : Fin 2) :
 /-- The inclusion of the standard affine chart of `ℙ¹` where `T_b` does not vanish. -/
 def projectiveLineCoordChartι (b : Fin 2) :
     projectiveLineCoordChart.{u} b ⟶ projectiveSpaceAtUniverse.{u} 1 :=
-  Proj.awayι _ (MvPolynomial.X b) (mvPolynomialX_mem_homogeneousSubmodule_one'.{u} b) Nat.one_pos
+  AlgebraicGeometry.Proj.awayι _ (MvPolynomial.X b) (mvPolynomialX_mem_homogeneousSubmodule_one'.{u} b) Nat.one_pos
 
 /-- The inclusion of a standard affine chart of `ℙ¹` is an open immersion. -/
 instance isOpenImmersion_projectiveLineCoordChartι (b : Fin 2) :
-    IsOpenImmersion (projectiveLineCoordChartι.{u} b) :=
-  inferInstanceAs (IsOpenImmersion (Proj.awayι ..))
+    AlgebraicGeometry.IsOpenImmersion (projectiveLineCoordChartι.{u} b) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Proj.awayι ..))
 
 /-- The image of the standard affine chart of `ℙ¹` where `T_b` does not vanish is the standard
 open set `D₊(T_b)`. -/
 lemma opensRange_projectiveLineCoordChartι (b : Fin 2) :
     (projectiveLineCoordChartι.{u} b).opensRange =
-      Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin 2) (ULift.{u} ℤ))
+      AlgebraicGeometry.Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin 2) (ULift.{u} ℤ))
         (MvPolynomial.X b) :=
-  Proj.opensRange_awayι ..
+  AlgebraicGeometry.Proj.opensRange_awayι ..
 
 /-- The disjoint union of the two standard affine charts of `ℙ¹`. -/
-abbrev projectiveLineChartCover : Scheme.{u} := ∐ projectiveLineCoordChart.{u}
+abbrev projectiveLineChartCover : AlgebraicGeometry.Scheme.{u} := ∐ projectiveLineCoordChart.{u}
 
 /-- The disjoint union of the two standard affine charts of `ℙ¹` is affine. -/
-instance isAffine_projectiveLineChartCover : IsAffine projectiveLineChartCover.{u} :=
-  inferInstanceAs (IsAffine (∐ _))
+instance isAffine_projectiveLineChartCover : AlgebraicGeometry.IsAffine projectiveLineChartCover.{u} :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (∐ _))
 
 /-- The morphism from the disjoint union of the two standard affine charts of `ℙ¹` to `ℙ¹`. -/
 def projectiveLineChartCoverπ : projectiveLineChartCover.{u} ⟶ projectiveSpaceAtUniverse.{u} 1 :=
@@ -369,42 +372,42 @@ def projectiveLineChartCoverπ : projectiveLineChartCover.{u} ⟶ projectiveSpac
 
 /-- The morphism from the disjoint union of the two standard charts to `ℙ¹` is affine: its
 source is affine and `ℙ¹` is separated. -/
-instance isAffineHom_projectiveLineChartCoverπ : IsAffineHom projectiveLineChartCoverπ.{u} :=
-  IsAffineHom.of_comp _ (terminal.from (projectiveSpaceAtUniverse.{u} 1))
+instance isAffineHom_projectiveLineChartCoverπ : AlgebraicGeometry.IsAffineHom projectiveLineChartCoverπ.{u} :=
+  AlgebraicGeometry.IsAffineHom.of_comp _ (terminal.from (projectiveSpaceAtUniverse.{u} 1))
 
 /-- The morphism from the disjoint union of the two standard charts to `ℙ¹` is flat, being an
 open immersion on each chart. -/
-instance flat_projectiveLineChartCoverπ : Flat projectiveLineChartCoverπ.{u} :=
-  inferInstanceAs (Flat (Sigma.desc _))
+instance flat_projectiveLineChartCoverπ : AlgebraicGeometry.Flat projectiveLineChartCoverπ.{u} :=
+  inferInstanceAs (AlgebraicGeometry.Flat (Sigma.desc _))
 
 /-- The morphism from the disjoint union of the two standard charts to `ℙ¹` is universally
 open, being an open immersion on each chart. -/
 instance universallyOpen_projectiveLineChartCoverπ :
-    UniversallyOpen projectiveLineChartCoverπ.{u} :=
-  IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
+    AlgebraicGeometry.UniversallyOpen projectiveLineChartCoverπ.{u} :=
+  AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
 
 /-- Every point of `ℙ¹` with values in a field lifts to the disjoint union of the two standard
 affine charts: its image lies in the locus where one of the two homogeneous coordinates does not
 vanish. -/
 theorem exists_comp_projectiveLineChartCoverπ (K : Type u) [Field K]
-    (x : Spec (.of K) ⟶ projectiveSpaceAtUniverse.{u} 1) :
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ projectiveSpaceAtUniverse.{u} 1) :
     ∃ y, y ≫ projectiveLineChartCoverπ.{u} = x := by
-  have hx : x (IsLocalRing.closedPoint K) ∈ (⨆ i : Fin (1 + 1), Proj.basicOpen
+  have hx : x (IsLocalRing.closedPoint K) ∈ (⨆ i : Fin (1 + 1), AlgebraicGeometry.Proj.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (1 + 1)) (ULift.{u} ℤ)) (MvPolynomial.X i)) := by
     rw [Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top]
     trivial
   obtain ⟨b, hb⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
   have : Set.range x ⊆ Set.range (projectiveLineCoordChartι.{u} b) := by
-    rw [← Scheme.Hom.coe_opensRange (projectiveLineCoordChartι.{u} b),
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange (projectiveLineCoordChartι.{u} b),
       opensRange_projectiveLineCoordChartι]
     rintro _ ⟨z, rfl⟩
     obtain rfl := Subsingleton.elim z (IsLocalRing.closedPoint K)
     exact hb
-  refine ⟨IsOpenImmersion.lift _ x this ≫ Sigma.ι projectiveLineCoordChart.{u} b, ?_⟩
-  rw [projectiveLineChartCoverπ, Category.assoc, Sigma.ι_comp_desc, IsOpenImmersion.lift_fac]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ x this ≫ Sigma.ι projectiveLineCoordChart.{u} b, ?_⟩
+  rw [projectiveLineChartCoverπ, Category.assoc, Sigma.ι_comp_desc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- The morphism from the disjoint union of the two standard charts to `ℙ¹` is surjective. -/
-instance surjective_projectiveLineChartCoverπ : Surjective projectiveLineChartCoverπ.{u} :=
+instance surjective_projectiveLineChartCoverπ : AlgebraicGeometry.Surjective projectiveLineChartCoverπ.{u} :=
   surjective_of_exists_comp_eq _ exists_comp_projectiveLineChartCoverπ
 
 end ProjectiveLineCharts
@@ -420,31 +423,31 @@ def projectiveLinePowFlatCover :
 
 /-- The covering morphism of `(ℙ¹)^∞` by an affine scheme is surjective. -/
 theorem surjective_presheaf_projectiveLinePowFlatCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @Surjective projectiveLinePowFlatCover.{u} :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Surjective projectiveLinePowFlatCover.{u} :=
   surjective_presheaf_powCover _ exists_comp_projectiveLineChartCoverπ
 
 /-- The covering morphism of `(ℙ¹)^∞` by an affine scheme is flat. -/
 theorem flat_presheaf_projectiveLinePowFlatCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @Flat projectiveLinePowFlatCover.{u} :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Flat projectiveLinePowFlatCover.{u} :=
   flat_presheaf_powCover _
 
 /-- The covering morphism of `(ℙ¹)^∞` by an affine scheme is universally open. -/
 theorem universallyOpen_presheaf_projectiveLinePowFlatCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @UniversallyOpen projectiveLinePowFlatCover.{u} :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.UniversallyOpen projectiveLinePowFlatCover.{u} :=
   universallyOpen_presheaf_powCover _ exists_comp_projectiveLineChartCoverπ
 
 /-- The covering morphism of `(ℙ¹)^∞` by an affine scheme is quasi-compact. -/
 theorem quasiCompact_presheaf_projectiveLinePowFlatCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @QuasiCompact projectiveLinePowFlatCover.{u} :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.QuasiCompact projectiveLinePowFlatCover.{u} :=
   quasiCompact_presheaf_powCover _
 
 /-- `(ℙ¹)^∞` receives from an affine scheme a morphism of presheaves which is representable,
 surjective, flat, universally open and quasi-compact. -/
 theorem exists_surjective_flat_universallyOpen_quasiCompact_projectiveLinePow :
-    ∃ (U : Scheme.{u}) (_ : IsAffine U) (f : yoneda.obj U ⟶ projectiveLinePow.{u}),
-      MorphismProperty.presheaf @Surjective f ∧ MorphismProperty.presheaf @Flat f ∧
-        MorphismProperty.presheaf @UniversallyOpen f ∧
-          MorphismProperty.presheaf @QuasiCompact f :=
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine U) (f : yoneda.obj U ⟶ projectiveLinePow.{u}),
+      MorphismProperty.presheaf @AlgebraicGeometry.Surjective f ∧ MorphismProperty.presheaf @AlgebraicGeometry.Flat f ∧
+        MorphismProperty.presheaf @AlgebraicGeometry.UniversallyOpen f ∧
+          MorphismProperty.presheaf @AlgebraicGeometry.QuasiCompact f :=
   ⟨_, inferInstance, projectiveLinePowFlatCover, surjective_presheaf_projectiveLinePowFlatCover,
     flat_presheaf_projectiveLinePowFlatCover, universallyOpen_presheaf_projectiveLinePowFlatCover,
     quasiCompact_presheaf_projectiveLinePowFlatCover⟩
@@ -454,3 +457,4 @@ end ProjectiveLinePow
 end AlgebraicGeometry
 
 end
+end Stacks

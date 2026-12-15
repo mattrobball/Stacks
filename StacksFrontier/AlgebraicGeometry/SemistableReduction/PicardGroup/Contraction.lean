@@ -35,7 +35,9 @@ twice every element of the target, so the cokernel is an elementary abelian
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The coordinate map `p` used to pass from the relation presentation of a
 numerical type to that of its contraction. -/
@@ -776,3 +778,4 @@ public theorem picardMap_injective (h : IsMinusOneIndex T (lastIndex T)) :
 end IsContractionUpToWeight
 
 end AlgebraicGeometry.NumericalType
+end Stacks

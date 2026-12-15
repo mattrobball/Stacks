@@ -43,24 +43,26 @@ open immersion into a closed subspace `W` of `X̄'` (Stacks 081U), and `W` is pr
 * [Stacks Project, Tag 081U](https://stacks.math.columbia.edu/tag/081U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed immersion between algebraic stacks represented by algebraic spaces induces a closed
 immersion of the representing algebraic spaces** (Stacks 04SW against Stacks 04YL, part (2)). -/
 theorem isClosedImmersion_representingMap_of_isClosedImmersion
     {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS} (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.val.p
-      (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) (hH : IsAlgebraicSpace B S hS H) (c : 𝒜 ⟶ 𝒞)
     (hc : IsClosedImmersion B S hS c) {r : F ⟶ H}
     (hr : representingMap B S hS 𝒜.val 𝒞.val F H eF eH c.hom = r) :
@@ -80,14 +82,14 @@ algebraic spaces (Stacks 050T and 04SW), which only depends on the 2-isomorphism
 theorem isQuasiCompactMorphism_of_twoIso_of_represented {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS}
     (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.val.p
-      (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) (hH : IsAlgebraicSpace B S hS H) {a b : 𝒜 ⟶ 𝒞}
     (η : a ≅ b) (ha : IsQuasiCompactMorphism.{u, w} B S hS a) :
     IsQuasiCompactMorphism.{u, w} B S hS b := by
   rw [isQuasiCompactMorphism_iff_isQuasiCompact_representingMap B S hS F H eF eH b hF hH,
-    ← representingMap_congr_twoIso B S hS F H eF eH (Bicategory.InducedBicategory.isoHom η)]
+    ← representingMap_congr_twoIso B S hS F H eF eH (CategoryTheory.Bicategory.InducedBicategory.isoHom η)]
   exact (isQuasiCompactMorphism_iff_isQuasiCompact_representingMap B S hS F H eF eH a hF hH).1 ha
 
 /-- The restriction of a Chow cover along a closed immersion, for a given 2-fibre product
@@ -103,7 +105,7 @@ private theorem HasChowCover.of_isClosedImmersion_aux {Y : (BigFppfOver B S hS)�
     (ha' : IsProper B S hS a') (has' : IsSurjective B S hS a')
     (hj' : Space.IsOpenImmersion B S hS j') (hp' : Space.IsProper B S hS p')
     (ea : a' ≫ f' ≅ algebraicSpaceStackMap.{u, w} B S hS hX' hY (j' ≫ p'))
-    (P : Bicategory.TwoCommSq a' i) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq a' i) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     HasChowCover.{u, w} B S hS hY f := by
   have hPfst : IsClosedImmersion B S hS P.fst := isClosedImmersion_baseChange B S hS P hP hi
   -- the restriction `X'' = X' ×_{𝒳'} 𝒳` is an algebraic space
@@ -168,7 +170,7 @@ private theorem HasChowCover.of_isClosedImmersion_aux {Y : (BigFppfOver B S hS)�
       Category.assoc]
   refine ⟨X'', W, hX'', hW, c ≫ P.snd, j, k ≫ p',
     isProper_comp B S hS c P.snd hcP
-      (isProper_baseChange B S hS a' i P.swap (Bicategory.isTwoFibreProduct_swap hP) ha'),
+      (isProper_baseChange B S hS a' i P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) ha'),
     isSurjective_comp B S hS c P.snd hcS (isSurjective_of_isTwoFibreProduct B S hS P hP has'), hj,
     Space.isProper_comp B S hS hW hXbar' hY k p'
       (Space.isProper_of_isClosedImmersion B S hS hW hXbar' k hk) hp', ⟨?_⟩⟩
@@ -237,3 +239,4 @@ theorem HasChowCover.of_forall_isFinitePresentation
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

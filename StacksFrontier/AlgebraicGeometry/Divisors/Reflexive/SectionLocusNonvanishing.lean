@@ -168,29 +168,29 @@ variable {X : Scheme.{u}}
 defined by invertibility of the stalk of `𝒪_X ⟶ ℱ` in sheaves of abelian groups, and
 `Stacks.SheafOfModules.bijective_stalkFunctor_iff` says that this is bijectivity of the linear
 stalk map. -/
-theorem mem_sectionIsomorphismLocus_iff_bijective_stalkMapL (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff_bijective_stalkMapL (F : X.Modules)
     (s : F.sections) (x : X) :
-    x ∈ sectionIsomorphismLocus F s ↔
+    x ∈ Stacks.AlgebraicGeometry.sectionIsomorphismLocus F s ↔
       Function.Bijective (Stacks.SheafOfModules.TensorStalkRingedSpace.stalkMapL
         X.toRingedSpace
-        (_root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace)).val F.val
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace)).val F.val
         (F.unitHomEquiv.symm s).val x) :=
-  mem_sectionIsomorphismLocus_iff F s x
+  Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff F s x
 
 /-- **The identification [Stacks, Tag 0EBN] uses**: for an invertible `𝒪_X`-module the locus
 where a global section induces an isomorphism of stalks is exactly its nonvanishing locus, the
 set of points where the section generates the module.  This is the step of the source's proof
 that reads `U ∩ V` as the set of points where `s|_V` generates `ℱ|_V`. -/
-theorem sectionIsomorphismLocus_eq_nonvanishingLocus (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.sectionIsomorphismLocus_eq_nonvanishingLocus (F : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property F]
+      (Stacks.structureSheafRing X.toRingedSpace).property F]
     (s : F.sections) :
-    sectionIsomorphismLocus F s
+    Stacks.AlgebraicGeometry.sectionIsomorphismLocus F s
       = Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) F s := by
   have hloc : ∀ y : X.toRingedSpace.carrier,
       IsLocalRing (Stacks.SheafOfModules.TensorStalkRingedSpace.ringStalk X.toRingedSpace y) :=
     fun y => X.isLocalRing y
-  exact Set.ext fun x => (mem_sectionIsomorphismLocus_iff_bijective_stalkMapL F s x).trans
+  exact Set.ext fun x => (Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff_bijective_stalkMapL F s x).trans
     (Stacks.SheafOfModules.mem_nonvanishingLocus_iff_bijective_stalkMapL
       (X := X.toRingedSpace) F s x).symm
 
@@ -198,8 +198,8 @@ theorem sectionIsomorphismLocus_eq_nonvanishingLocus (F : X.Modules)
 
 /-- Membership of `AlgebraicGeometry.sectionIsomorphismLocus` as invertibility of the image of
 the section's morphism under "restrict to the stalk at `x`". -/
-theorem mem_sectionIsomorphismLocus_iff_isIso_map (F : X.Modules) (s : F.sections) (x : X) :
-    x ∈ sectionIsomorphismLocus F s ↔
+theorem _root_.Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff_isIso_map (F : X.Modules) (s : F.sections) (x : X) :
+    x ∈ Stacks.AlgebraicGeometry.sectionIsomorphismLocus F s ↔
       IsIso ((Scheme.Modules.toPresheaf X ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (F.unitHomEquiv.symm s)) :=
   Iff.rfl
@@ -208,7 +208,7 @@ theorem mem_sectionIsomorphismLocus_iff_isIso_map (F : X.Modules) (s : F.section
 section of the restricted module.  It is the adjoint of the restriction of the morphism
 `𝒪_X ⟶ ℱ` attached to the section, read through
 `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`. -/
-def restrictSections (V : X.Opens) (F : X.Modules) (s : F.sections) :
+def _root_.Stacks.AlgebraicGeometry.restrictSections (V : X.Opens) (F : X.Modules) (s : F.sections) :
     (Scheme.Modules.restrict F V.ι).sections :=
   (Scheme.Modules.restrict F V.ι).unitHomEquiv
     ((Scheme.Modules.restrictUnitIso V.ι).inv ≫
@@ -216,8 +216,8 @@ def restrictSections (V : X.Opens) (F : X.Modules) (s : F.sections) :
 
 /-- The morphism `𝒪_V ⟶ ℱ|_V` attached to the restricted section is the restriction of the
 morphism attached to the section. -/
-theorem unitHomEquiv_symm_restrictSections (V : X.Opens) (F : X.Modules) (s : F.sections) :
-    (Scheme.Modules.restrict F V.ι).unitHomEquiv.symm (restrictSections V F s)
+theorem _root_.Stacks.AlgebraicGeometry.unitHomEquiv_symm_restrictSections (V : X.Opens) (F : X.Modules) (s : F.sections) :
+    (Scheme.Modules.restrict F V.ι).unitHomEquiv.symm (Stacks.AlgebraicGeometry.restrictSections V F s)
       = (Scheme.Modules.restrictUnitIso V.ι).inv ≫
         (Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s) :=
   Equiv.symm_apply_apply _ _
@@ -232,12 +232,12 @@ comparison `𝒪_X|_V ≅ 𝒪_V` contributes an isomorphism which may be cancel
 
 This is the statement recorded as missing in the module docstring of
 `StacksFrontier/AlgebraicGeometry/Divisors/Reflexive/SectionLocusCodimension.lean`. -/
-theorem sectionIsomorphismLocus_restrict (V : X.Opens) (F : X.Modules) (s : F.sections) :
-    sectionIsomorphismLocus (Scheme.Modules.restrict F V.ι) (restrictSections V F s)
-      = V.ι.base ⁻¹' sectionIsomorphismLocus F s := by
+theorem _root_.Stacks.AlgebraicGeometry.sectionIsomorphismLocus_restrict (V : X.Opens) (F : X.Modules) (s : F.sections) :
+    Stacks.AlgebraicGeometry.sectionIsomorphismLocus (Scheme.Modules.restrict F V.ι) (Stacks.AlgebraicGeometry.restrictSections V F s)
+      = V.ι.base ⁻¹' Stacks.AlgebraicGeometry.sectionIsomorphismLocus F s := by
   ext y
-  rw [mem_sectionIsomorphismLocus_iff_isIso_map, Set.mem_preimage,
-    mem_sectionIsomorphismLocus_iff_isIso_map, unitHomEquiv_symm_restrictSections]
+  rw [Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff_isIso_map, Set.mem_preimage,
+    Stacks.AlgebraicGeometry.mem_sectionIsomorphismLocus_iff_isIso_map, Stacks.AlgebraicGeometry.unitHomEquiv_symm_restrictSections]
   have hmc : (Scheme.Modules.toPresheaf V.toScheme ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
         ((Scheme.Modules.restrictUnitIso V.ι).inv ≫

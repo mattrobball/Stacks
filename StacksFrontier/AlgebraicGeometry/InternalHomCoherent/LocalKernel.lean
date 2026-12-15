@@ -151,7 +151,7 @@ end Presheaf
 
 section FiniteFree
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- `SheafHom(𝒪, G) ≅ G`: the presheaf statement `unitInternalHomIso`, carried to sheaves of
@@ -185,7 +185,7 @@ end FiniteFree
 
 section Presentation
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -243,7 +243,7 @@ site over `U` gives the internal Hom of the restrictions. This is
 `Stacks.SheafOfModules.InternalHom.internalHomOverIso` carried from presheaves of modules to
 sheaves of modules; the two internal Homs have the same underlying presheaf of modules on the
 nose, so the fully faithful forgetful functor suffices. -/
-def sheafInternalHomOverIso (X : RingedSite.{u, u, u}) (U : X.C)
+def sheafInternalHomOverIso (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (sheafInternalHom X F G).over U ≅
       sheafInternalHom (X.over U) (F.over U) (G.over U) :=
@@ -251,7 +251,7 @@ def sheafInternalHomOverIso (X : RingedSite.{u, u, u}) (U : X.C)
 
 /-- A ringed space read as a ringed site: the site of its opens, with its structure sheaf. -/
 abbrev spaceRingedSite {Y : Type u} [TopologicalSpace Y]
-    (O : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}) : RingedSite.{u, u, u} where
+    (O : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Opens Y
   J := Opens.grothendieckTopology Y
   O := O
@@ -316,11 +316,11 @@ Stacks Tag 01BW. The two predicates agree by
 `Stacks.AlgebraicGeometry.ProperMapping.isCoherent_iff`. -/
 theorem isCoherent_sheafInternalHom'
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (spaceRingedSite O).O))
-    [F.IsFinitePresentation] [_root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent
+    [F.IsFinitePresentation] [Root.SheafOfModules.IsCoherent G] :
+    Root.SheafOfModules.IsCoherent
       (sheafInternalHom (spaceRingedSite O) F G) :=
   have := Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent
-    (inferInstance : _root_.SheafOfModules.IsCoherent G)
+    (inferInstance : Root.SheafOfModules.IsCoherent G)
   Stacks.AlgebraicGeometry.ProperMapping.isCoherent_of_stacks (isCoherent_sheafInternalHom O F G)
 
 /-- **The internal Hom from a module of finite presentation into a coherent module is of finite
@@ -330,10 +330,10 @@ structure sheaf is coherent, so the dual `F^∨ = SheafHom(F, 𝒪_X)` of a cohe
 finite presentation. -/
 theorem isFinitePresentation_sheafInternalHom
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (spaceRingedSite O).O))
-    [F.IsFinitePresentation] [_root_.SheafOfModules.IsCoherent G] :
+    [F.IsFinitePresentation] [Root.SheafOfModules.IsCoherent G] :
     (sheafInternalHom (spaceRingedSite O) F G).IsFinitePresentation :=
   have := isCoherent_sheafInternalHom' O F G
-  _root_.isFinitePresentation_of_isCoherent _
+  isFinitePresentation_of_isCoherent _
 
 end Local
 

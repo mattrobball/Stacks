@@ -53,6 +53,7 @@ that preserves limits and has a cardinally bounded solution set is corepresentab
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A divided power ring is a commutative ring equipped with an ideal and a divided power
@@ -78,7 +79,7 @@ namespace DividedPowerRing
 
 section CategoryStructure
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- A divided power ring coerces to its underlying type. -/
 public instance : CoeSort DividedPowerRing (Type u) := ⟨carrier⟩
@@ -107,7 +108,7 @@ end CategoryStructure
 
 section SmallLimits
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The commutative ring structure on the value at `j` of the underlying diagram of types. -/
 public instance sectionsObjCommRing {J : Type u} [Category.{u} J]
@@ -378,7 +379,7 @@ end SmallLimits
 
 section Representability
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 private structure BoundedModel (α : Type u) where
   support : Set α
@@ -454,3 +455,4 @@ public theorem isCorepresentable_of_cardinal_solutionSet
 end Representability
 
 end DividedPowerRing
+end Stacks

@@ -112,7 +112,7 @@ private def HasSmallFiniteExtension (R : Type u) [CommRing R] [IsLocalRing R] : 
 /-- An `M`-regular sequence inside `I` is a lower bound for `depth_I(M)`. -/
 private lemma le_depth_of_isRegular {R : Type u} [CommRing R] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] (rs : List R)
-    (hmem : ∀ r ∈ rs, r ∈ I) (hreg : IsRegular M rs) :
+    (hmem : ∀ r ∈ rs, r ∈ I) (hreg : RingTheory.Sequence.IsRegular M rs) :
     (rs.length : ℕ∞) ≤ Module.depth R I M := by
   rw [Module.depth]
   split
@@ -145,7 +145,7 @@ private lemma exists_isSMulRegular (R : Type u) [CommRing R] [IsNoetherianRing R
 `M` then `𝔪` contains a one-term `M`-regular sequence. -/
 private lemma exists_isRegular_singleton (R : Type u) [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] [Nontrivial M]
-    (h : maximalIdeal R ∉ associatedPrimes R M) : ∃ x ∈ maximalIdeal R, IsRegular M [x] := by
+    (h : maximalIdeal R ∉ associatedPrimes R M) : ∃ x ∈ maximalIdeal R, RingTheory.Sequence.IsRegular M [x] := by
   obtain ⟨x, hx, hxreg⟩ := exists_isSMulRegular R M h
   refine ⟨x, hx, (isRegular_cons_iff M x []).2 ⟨hxreg, ?_⟩⟩
   have : Nontrivial (QuotSMulTop x M) := nontrivial_quotSMulTop_of_mem_maximalIdeal M hx
@@ -608,7 +608,7 @@ private lemma exists_case (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLoca
   · -- `depth ≥ 2`
     obtain ⟨y, hym, hyseq⟩ := exists_isRegular_singleton R (QuotSMulTop x R) hass2
     refine Or.inr (Or.inr (Or.inl ?_))
-    have hseq : IsRegular R [x, y] := (isRegular_cons_iff R x [y]).2 ⟨hxreg, hyseq⟩
+    have hseq : RingTheory.Sequence.IsRegular R [x, y] := (isRegular_cons_iff R x [y]).2 ⟨hxreg, hyseq⟩
     simpa using Module.le_depth_of_isRegular (maximalIdeal R) (M := R) (rs := [x, y])
       (by intro r hr; simp only [List.mem_cons, List.not_mem_nil, or_false] at hr;
           rcases hr with rfl | rfl; exacts [hxm, hym]) hseq
@@ -771,17 +771,17 @@ are annihilated by a power of `𝔪` and for which `𝔪` is not an associated p
 `∃!` states both that they cover and that they are pairwise exclusive. See the module docstring
 for the spelling of each one, in particular for case (4)."]
 public theorem
-    IsLocalRing.existsUnique_isArtinianRing_or_isRegularLocalRing_or_two_le_depth_or_exists_finite
+    _root_.Stacks.IsLocalRing.existsUnique_isArtinianRing_or_isRegularLocalRing_or_two_le_depth_or_exists_finite
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
     ∃! i : Fin 4,
       ![IsArtinianRing R,
         IsRegularLocalRing R ∧ ringKrullDim R = 1,
-        2 ≤ Module.depth R (maximalIdeal R) R,
+        2 ≤ Stacks.Module.depth R (_root_.IsLocalRing.maximalIdeal R) R,
         ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R'), Nontrivial R' ∧
           Module.Finite R R' ∧ ¬ Function.Bijective (algebraMap R R') ∧
-          maximalIdeal R ∉ associatedPrimes R R' ∧
-          ∃ n : ℕ, maximalIdeal R ^ n * RingHom.ker (algebraMap R R') = ⊥ ∧
-            maximalIdeal R ^ n • (⊤ : Submodule R R') ≤
+          _root_.IsLocalRing.maximalIdeal R ∉ associatedPrimes R R' ∧
+          ∃ n : ℕ, _root_.IsLocalRing.maximalIdeal R ^ n * RingHom.ker (algebraMap R R') = ⊥ ∧
+            _root_.IsLocalRing.maximalIdeal R ^ n • (⊤ : Submodule R R') ≤
               LinearMap.range (Algebra.linearMap R R')] i :=
     Stacks.LocalRing.KollarCases.solution R
 
@@ -828,7 +828,7 @@ Lemma 0BHZ).
 
 namespace Stacks.LocalRing.FiniteModification
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- The Krull dimension of an Artinian Noetherian ring is at most `0`. -/
 @[ega "0 16.1.1" "partial"]
@@ -956,14 +956,14 @@ for which `𝔪` is not an associated prime of `R'`. -/
 module docstring for the reading of each of the four conditions. The hypothesis
 `dim(𝔪/𝔪²) > 1` is `1 < finrank (ResidueField R) (CotangentSpace R)`."]
 public theorem
-    IsLocalRing.exists_finite_of_ringKrullDim_eq_one_of_one_lt_finrank_cotangentSpace
+    _root_.Stacks.IsLocalRing.exists_finite_of_ringKrullDim_eq_one_of_one_lt_finrank_cotangentSpace
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (hdim : ringKrullDim R = 1)
-    (hcotangent : 1 < Module.finrank (ResidueField R) (CotangentSpace R)) :
+    (hcotangent : 1 < Module.finrank (_root_.IsLocalRing.ResidueField R) (_root_.IsLocalRing.CotangentSpace R)) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R'), Nontrivial R' ∧
       Module.Finite R R' ∧ ¬ Function.Bijective (algebraMap R R') ∧
-      maximalIdeal R ∉ associatedPrimes R R' ∧
-      ∃ n : ℕ, maximalIdeal R ^ n * RingHom.ker (algebraMap R R') = ⊥ ∧
-        maximalIdeal R ^ n • (⊤ : Submodule R R') ≤
+      _root_.IsLocalRing.maximalIdeal R ∉ associatedPrimes R R' ∧
+      ∃ n : ℕ, _root_.IsLocalRing.maximalIdeal R ^ n * RingHom.ker (algebraMap R R') = ⊥ ∧
+        _root_.IsLocalRing.maximalIdeal R ^ n • (⊤ : Submodule R R') ≤
           LinearMap.range (Algebra.linearMap R R') :=
     Stacks.LocalRing.FiniteModification.solution R hdim hcotangent

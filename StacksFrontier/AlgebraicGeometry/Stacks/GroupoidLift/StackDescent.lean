@@ -16,17 +16,19 @@ exact cocycle: the double and triple overlaps of the covering are `Spec (C' ⊗ 
 * `AlgebraicGeometry.Stack.GroupoidLift.isPullback_specOverMap_of_isPushout`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- **The spectrum of a pushout is a fibre product over `T'`.** -/
 theorem isPullback_specOverMap_of_isPushout {N N₁ N₂ N₃ : SmallAlg (ringOf B S hS T') B.cutoff}
@@ -36,18 +38,18 @@ theorem isPullback_specOverMap_of_isPushout {N N₁ N₂ N₃ : SmallAlg (ringOf
       (CommRingCat.ofHom (i₁.hom.hom : N₁.obj →+* N₃.obj))
       (CommRingCat.ofHom (i₂.hom.hom : N₂.obj →+* N₃.obj))) :
     IsPullback (specOverMap i₁) (specOverMap i₂) (specOverMap f₁) (specOverMap f₂) := by
-  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ hpush
+  have hpb := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush
   have hw : specOverMap i₁ ≫ specOverMap f₁ = specOverMap i₂ ≫ specOverMap f₂ :=
     BigFppfOver.map_toScheme_injective B S hS (by
       simp only [Functor.map_comp, toScheme_map_specOverMap]
       exact hpb.w)
   let lift : ∀ s : PullbackCone (specOverMap f₁) (specOverMap f₂), s.pt ⟶ specOver N₃ := fun s =>
-    let q₁ : (BigFppfOver.toScheme B S hS).obj s.pt ⟶ Spec (CommRingCat.of N₁.obj) :=
+    let q₁ : (BigFppfOver.toScheme B S hS).obj s.pt ⟶ AlgebraicGeometry.Spec (CommRingCat.of N₁.obj) :=
       (BigFppfOver.toScheme B S hS).map s.fst
-    let q₂ : (BigFppfOver.toScheme B S hS).obj s.pt ⟶ Spec (CommRingCat.of N₂.obj) :=
+    let q₂ : (BigFppfOver.toScheme B S hS).obj s.pt ⟶ AlgebraicGeometry.Spec (CommRingCat.of N₂.obj) :=
       (BigFppfOver.toScheme B S hS).map s.snd
-    have hp' : q₁ ≫ Spec.map (CommRingCat.ofHom (f₁.hom.hom : N.obj →+* N₁.obj)) =
-        q₂ ≫ Spec.map (CommRingCat.ofHom (f₂.hom.hom : N.obj →+* N₂.obj)) := by
+    have hp' : q₁ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f₁.hom.hom : N.obj →+* N₁.obj)) =
+        q₂ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f₂.hom.hom : N.obj →+* N₂.obj)) := by
       have h := congrArg (fun k ↦ (BigFppfOver.toScheme B S hS).map k) s.condition
       simp only [Functor.map_comp, toScheme_map_specOverMap] at h
       exact h
@@ -58,9 +60,9 @@ theorem isPullback_specOverMap_of_isPushout {N N₁ N₂ N₃ : SmallAlg (ringOf
     have hbase : hpb.lift _ _ hp' ≫ specToBase N₃ ≫ B.inclusion.map T'.hom =
         B.inclusion.map s.pt.hom := by
       calc hpb.lift _ _ hp' ≫ specToBase N₃ ≫ B.inclusion.map T'.hom
-          = hpb.lift _ _ hp' ≫ (Spec.map (CommRingCat.ofHom (i₁.hom.hom : N₁.obj →+* N₃.obj)) ≫
+          = hpb.lift _ _ hp' ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (i₁.hom.hom : N₁.obj →+* N₃.obj)) ≫
               specToBase N₁) ≫ B.inclusion.map T'.hom := by rw [specMap_comp_specToBase]
-        _ = (hpb.lift _ _ hp' ≫ Spec.map (CommRingCat.ofHom
+        _ = (hpb.lift _ _ hp' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (i₁.hom.hom : N₁.obj →+* N₃.obj))) ≫ specToBase N₁ ≫ B.inclusion.map T'.hom := by
             simp only [Category.assoc]
         _ = B.inclusion.map s.pt.hom := by rwa [hpb.lift_fst]
@@ -90,3 +92,4 @@ theorem isPullback_specOverMap_of_isPushout {N N₁ N₂ N₃ : SmallAlg (ringOf
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

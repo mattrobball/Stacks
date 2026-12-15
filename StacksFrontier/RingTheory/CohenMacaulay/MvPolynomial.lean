@@ -83,7 +83,7 @@ universe u v
 
 namespace Stacks.CohenMacaulay.PolynomialBaseChange
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- The support of a module only depends on its isomorphism class. -/
 private lemma support_eq_of_linearEquiv {A : Type*} [CommRing A] {M N : Type*} [AddCommGroup M]
@@ -1482,11 +1482,11 @@ finitely many variables. Then `N` is a Cohen–Macaulay `S`-module. -/
   keeps inside Definition 0AAH, is assumed explicitly. See the module docstring.",
   ega "IV 6.3.6",
   ega "IV 6.11.9" "more general"]
-public theorem IsCohenMacaulay.mvPolynomial_of_isBaseChange {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.IsCohenMacaulay.mvPolynomial_of_isBaseChange {R : Type*} [CommRing R]
     [IsNoetherianRing R] {σ : Type*} [Finite σ] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] {N : Type*} [AddCommGroup N] [Module R N] [Module (MvPolynomial σ R) N]
     [IsScalarTower R (MvPolynomial σ R) N] {f : M →ₗ[R] N} (hf : IsBaseChange (MvPolynomial σ R) f)
-    (hM : IsCohenMacaulay R M) : IsCohenMacaulay (MvPolynomial σ R) N :=
+    (hM : Stacks.Module.IsCohenMacaulay R M) : Stacks.Module.IsCohenMacaulay (MvPolynomial σ R) N :=
   Stacks.CohenMacaulay.PolynomialBaseChange.solution hf hM
 
 end Module
@@ -1495,7 +1495,7 @@ end
 
 namespace Stacks.CohenMacaulay.PolynomialAlgebra
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 open Stacks.Flatness.RegularSequenceQuotient
 
 section RingEquiv
@@ -1505,8 +1505,8 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 /-- A ring isomorphism `e : A ≃+* B` maps the `A`-regular sequences contained in an ideal `I`
 onto the `B`-regular sequences contained in `Ie`. -/
 private lemma image_map_setOf_isRegular (e : A ≃+* B) (I : Ideal A) :
-    List.map e '' {rs : List A | (∀ r ∈ rs, r ∈ I) ∧ IsRegular A rs} =
-      {ss : List B | (∀ s ∈ ss, s ∈ I.map e) ∧ IsRegular B ss} := by
+    List.map e '' {rs : List A | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular A rs} =
+      {ss : List B | (∀ s ∈ ss, s ∈ I.map e) ∧ RingTheory.Sequence.IsRegular B ss} := by
   have hmem : ∀ a : A, e a ∈ I.map e ↔ a ∈ I := fun _ => by simp
   ext ss
   simp only [Set.mem_image, Set.mem_ofPred_eq]
@@ -1573,12 +1573,12 @@ Cohen–Macaulay local ring. -/
 its localizations at primes, the hypothesis at the concrete `Localization.AtPrime` and the
 conclusion at an abstract `IsLocalization.AtPrime`; `R[x_1, …, x_n]` is `MvPolynomial σ R` for
 finite `σ`. See the module docstring.", ega "IV 6.3.6", ega "IV 6.11.9"]
-public theorem Module.IsMaximalCohenMacaulay.of_isLocalization_atPrime_mvPolynomial {R : Type*}
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.of_isLocalization_atPrime_mvPolynomial {R : Type*}
     [CommRing R] [IsNoetherianRing R]
     (hR :
       ∀ (p : Ideal R) [p.IsPrime],
-        Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
+        Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
     {σ : Type*} [Finite σ] (q : Ideal (MvPolynomial σ R)) [q.IsPrime] (S : Type*) [CommRing S]
     [Algebra (MvPolynomial σ R) S] [IsLocalization.AtPrime S q] [IsLocalRing S] :
-    Module.IsMaximalCohenMacaulay S S :=
+    Stacks.Module.IsMaximalCohenMacaulay S S :=
   Stacks.CohenMacaulay.PolynomialAlgebra.solution hR q S

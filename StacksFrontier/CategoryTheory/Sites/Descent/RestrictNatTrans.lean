@@ -32,18 +32,20 @@ constraints of the flexible composition constraint `mapComp'`. No Stacks tag is 
 bicategorical bookkeeping.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v' u' v u v₁ u₁ w₁ w₂ v₂ u₂
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
 
-open Opposite Bicategory
+open Opposite _root_.CategoryTheory.Bicategory
 
 section Strict
 
-variable {B : Type u₁} {D : Type u₂} [Bicategory.{w₁, v₁} B] [Strict B]
-  [Bicategory.{w₂, v₂} D] (F : Pseudofunctor B D)
+variable {B : Type u₁} {D : Type u₂} [CategoryTheory.Bicategory.{w₁, v₁} B] [Strict B]
+  [CategoryTheory.Bicategory.{w₂, v₂} D] (F : CategoryTheory.Pseudofunctor B D)
 
 /-- **The unit coherence of the comparison of two factorisations through identities.** If
 `u = 𝟙` and `v = 𝟙`, comparing the factorisations `u ≫ x` and `x ≫ v` of `w` and then removing
@@ -55,7 +57,7 @@ lemma mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapId' {b₀ b₁ : B} (x : b�
       (F.mapId' u hu).hom ▷ F.map x ≫ (λ_ _).hom ≫ (ρ_ _).inv := by
   subst hu hv
   obtain rfl : w = x := by simpa using h₁.symm
-  rw [mapComp'_id_comp, mapComp'_comp_id, mapId'_eq_mapId, mapId'_eq_mapId]
+  rw [CategoryTheory.Pseudofunctor.mapComp'_id_comp, CategoryTheory.Pseudofunctor.mapComp'_comp_id, CategoryTheory.Pseudofunctor.mapId'_eq_mapId, CategoryTheory.Pseudofunctor.mapId'_eq_mapId]
   simp
 
 /-- **The composition coherence of the comparison of two factorisations.** For two composable
@@ -76,23 +78,23 @@ lemma mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapComp'
         (α_ _ _ _).inv ≫
         ((F.mapComp' Ψf Ab wf h₁f).symm ≪≫ F.mapComp' Aa Φf wf h₂f).hom ▷ F.map Φg ≫
         (α_ _ _ _).hom := by
-  have hwfT : wf ≫ Φg = T := by rw [← h₂f, Category.assoc, hΦ, h₂]
-  have hwgT : Ψf ≫ wg = T := by rw [← h₁g, ← Category.assoc, hΨ, h₁]
-  simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeft_comp, comp_whiskerRight, Category.assoc]
+  have hwfT : wf ≫ Φg = T := by rw [← h₂f, CategoryTheory.Category.assoc, hΦ, h₂]
+  have hwgT : Ψf ≫ wg = T := by rw [← h₁g, ← CategoryTheory.Category.assoc, hΨ, h₁]
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, whiskerLeft_comp, comp_whiskerRight, CategoryTheory.Category.assoc]
   rw [F.mapComp'₀₁₃_hom_comp_whiskerLeft_mapComp'_hom Aa Φf Φg wf Φfg T h₂f hΦ h₂,
     F.mapComp'₀₂₃_hom Ψf Ab Φg wf wg T h₁f h₂g hwfT]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_assoc Ψf Ψg Ac Ψfg wg T hΨ h₁g h₁]
 
 end Strict
 
-variable {C : Type u} [Category.{v} C] {C' : Type u₁} [Category.{v₁} C']
-  (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}) {Φ Ψ : C' ⥤ C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {C' : Type u₁} [CategoryTheory.Category.{v₁} C']
+  (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'}) {Φ Ψ : C' ⥤ C}
 
 /-- The unit constraint of the restriction of a pseudofunctor is the flexible unit constraint of
 the original one at the image of the identity. -/
-lemma restrict_mapId (ι : C' ⥤ C) (a : LocallyDiscrete C'ᵒᵖ) :
-    (F.restrict ι).mapId a = F.mapId' (ι.map (𝟙 a.as.unop)).op.toLoc (by simp) := by
+lemma restrict_mapId (ι : C' ⥤ C) (a : CategoryTheory.LocallyDiscrete C'ᵒᵖ) :
+    ((restrict F ι)).mapId a = F.mapId' (ι.map (𝟙 a.as.unop)).op.toLoc (by simp) := by
   rfl
 
 variable (α : Φ ⟶ Ψ)
@@ -101,13 +103,13 @@ variable (α : Φ ⟶ Ψ)
 the naturality square of `α` at `φ`. -/
 lemma restrictNatTrans_comp₁ {a b : C'} (φ : b ⟶ a) :
     (Ψ.map φ).op.toLoc ≫ (α.app b).op.toLoc = (Φ.map φ ≫ α.app a).op.toLoc := by
-  rw [← Quiver.Hom.comp_toLoc, ← op_comp, α.naturality]
+  rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, α.naturality]
 
 /-- In `LocallyDiscrete Cᵒᵖ`, the composite of `α_a` and `Φ φ` is the diagonal `Φ φ ≫ α_a` of
 the naturality square of `α` at `φ`. -/
 lemma restrictNatTrans_comp₂ {a b : C'} (φ : b ⟶ a) :
     (α.app a).op.toLoc ≫ (Φ.map φ).op.toLoc = (Φ.map φ ≫ α.app a).op.toLoc := by
-  rw [← Quiver.Hom.comp_toLoc, ← op_comp]
+  rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp]
 
 /-- The naturality constraint of `CategoryTheory.Pseudofunctor.restrictNatTrans` at `φ : b ⟶ a`:
 the two factorisations of the inverse image along the diagonal of the naturality square. -/
@@ -122,18 +124,18 @@ def restrictNatTransNaturality {a b : C'} (φ : b ⟶ a) :
 For `α : Φ ⟶ Ψ` between functors `C' ⥤ C`, the components `α_a^*` form a strong transformation
 from the restriction of `F` along `Ψ` to its restriction along `Φ`. -/
 @[sga "4 XVII 3.3.3" "special case"]
-def restrictNatTrans : (F.restrict Ψ).StrongTrans (F.restrict Φ) :=
-  strongTransOfIsLocallyDiscrete (F.restrict Ψ) (F.restrict Φ)
+def restrictNatTrans : ((restrict F Ψ)).StrongTrans ((restrict F Φ)) :=
+  strongTransOfIsLocallyDiscrete ((restrict F Ψ)) ((restrict F Φ))
     (fun a ↦ F.map (α.app a.as.unop).op.toLoc)
-    (fun {_ _} f ↦ F.restrictNatTransNaturality α f.as.unop)
+    (fun {_ _} f ↦ (CategoryTheory.Pseudofunctor.restrictNatTransNaturality F α f.as.unop))
     (fun a ↦ by
       rw [restrict_mapId, restrict_mapId]
-      exact F.mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapId' (α.app a.as.unop).op.toLoc
+      exact (CategoryTheory.Pseudofunctor.mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapId' F (α.app a.as.unop).op.toLoc
         (Ψ.map (𝟙 a.as.unop)).op.toLoc (by simp) (Φ.map (𝟙 a.as.unop)).op.toLoc (by simp)
         (Φ.map (𝟙 a.as.unop) ≫ α.app a.as.unop).op.toLoc
-        (restrictNatTrans_comp₁ α (𝟙 a.as.unop)) (restrictNatTrans_comp₂ α (𝟙 a.as.unop)))
+        (restrictNatTrans_comp₁ α (𝟙 a.as.unop)) (restrictNatTrans_comp₂ α (𝟙 a.as.unop))))
     (fun {a b c} f g ↦
-      F.mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapComp'
+      (mapComp'_inv_comp_mapComp'_hom_whiskerLeft_mapComp' F
         (α.app a.as.unop).op.toLoc (α.app b.as.unop).op.toLoc (α.app c.as.unop).op.toLoc
         (Ψ.map f.as.unop).op.toLoc (Ψ.map g.as.unop).op.toLoc
         (Ψ.map (g.as.unop ≫ f.as.unop)).op.toLoc
@@ -141,26 +143,27 @@ def restrictNatTrans : (F.restrict Ψ).StrongTrans (F.restrict Φ) :=
         (Φ.map (g.as.unop ≫ f.as.unop)).op.toLoc
         (Φ.map f.as.unop ≫ α.app a.as.unop).op.toLoc (Φ.map g.as.unop ≫ α.app b.as.unop).op.toLoc
         (Φ.map (g.as.unop ≫ f.as.unop) ≫ α.app a.as.unop).op.toLoc
-        (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, Ψ.map_comp])
-        (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, Φ.map_comp])
+        (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, Ψ.map_comp])
+        (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, Φ.map_comp])
         (restrictNatTrans_comp₁ α f.as.unop) (restrictNatTrans_comp₂ α f.as.unop)
         (restrictNatTrans_comp₁ α g.as.unop) (restrictNatTrans_comp₂ α g.as.unop)
         (restrictNatTrans_comp₁ α (g.as.unop ≫ f.as.unop))
-        (restrictNatTrans_comp₂ α (g.as.unop ≫ f.as.unop)))
+        (restrictNatTrans_comp₂ α (g.as.unop ≫ f.as.unop))))
 
 /-- The component of `F.restrictNatTrans α` at `a` is the inverse image functor along `α_a`. -/
 @[simp]
-lemma restrictNatTrans_app (a : LocallyDiscrete C'ᵒᵖ) :
-    (F.restrictNatTrans α).app a = F.map (α.app a.as.unop).op.toLoc :=
+lemma restrictNatTrans_app (a : CategoryTheory.LocallyDiscrete C'ᵒᵖ) :
+    ((CategoryTheory.Pseudofunctor.restrictNatTrans F α)).app a = F.map (α.app a.as.unop).op.toLoc :=
   rfl
 
 /-- The naturality constraint of `F.restrictNatTrans α` at `f` is
 `F.restrictNatTransNaturality α f.as.unop`. -/
 @[simp]
-lemma restrictNatTrans_naturality {a b : LocallyDiscrete C'ᵒᵖ} (f : a ⟶ b) :
-    (F.restrictNatTrans α).naturality f = F.restrictNatTransNaturality α f.as.unop :=
+lemma restrictNatTrans_naturality {a b : CategoryTheory.LocallyDiscrete C'ᵒᵖ} (f : a ⟶ b) :
+    ((CategoryTheory.Pseudofunctor.restrictNatTrans F α)).naturality f = (CategoryTheory.Pseudofunctor.restrictNatTransNaturality F α f.as.unop) :=
   rfl
 
 end CategoryTheory.Pseudofunctor
 
 end
+end Stacks

@@ -55,28 +55,30 @@ transitions are made by `rfl` lemmas on variables, and equalities are chained wi
 * [Stacks Project, Tag 009U](https://stacks.math.columbia.edu/tag/009U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.FormsTrace
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- The map `Γ(Ω^p_Y, f⁻¹U) → Γ(Ω^p_X, U)` induced by a map
 `Θ : Ω^p_{Γ(Y, f⁻¹U)} → Ω^p_{Γ(X, U)}` of absolute forms. -/
-def formsSectionsFun {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
+def formsSectionsFun {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
     (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ])
     (m : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) : Γ(absoluteDifferentialForms X p, U) :=
   (absoluteFormsSectionsEquiv X hU p).symm (Θ (absoluteFormsSectionsEquiv Y hV p m))
 
 /-- `formsSectionsFun` is additive. -/
-theorem formsSectionsFun_add {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U))
+theorem formsSectionsFun_add {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U))
     (p : ℕ) (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ])
     (m m' : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
@@ -91,7 +93,7 @@ theorem formsSectionsFun_add {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineO
     (congrArg (absoluteFormsSectionsEquiv X hU p).symm h2)).trans h3
 
 /-- `formsSectionsFun` is semilinear along `f^♯`. -/
-theorem formsSectionsFun_smul {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U))
+theorem formsSectionsFun_smul {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U))
     (p : ℕ) (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ])
     (a : Γ(X, U)) (m : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
@@ -106,13 +108,13 @@ theorem formsSectionsFun_smul {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffine
 
 /-- The morphism of modules of sections over an affine open `U` (with `f⁻¹U` affine) induced by a
 `Γ(X, U)`-linear map `Θ : Ω^p_{Γ(Y, f⁻¹U)} → Ω^p_{Γ(X, U)}` of absolute forms. -/
-def formsSectionsMap {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
+def formsSectionsMap {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
     (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ]) :
-    ((Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.obj (op U) ⟶
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.obj (op U) ⟶
       (absoluteDifferentialForms X p).val.obj (op U) := by
   change ModuleCat.of Γ(X, U)
-      Γ((Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p), U) ⟶
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p), U) ⟶
     ModuleCat.of Γ(X, U) Γ(absoluteDifferentialForms X p, U)
   exact ModuleCat.ofHom
     { toFun := fun m => formsSectionsFun f hU hV p Θ m
@@ -120,8 +122,8 @@ def formsSectionsMap {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f �
       map_smul' := fun a m => formsSectionsFun_smul f hU hV p Θ a m }
 
 /-- `formsSectionsMap` on a section, through `ConcreteCategory.hom`. -/
-private theorem formsSectionsMap_apply' {U : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen (f ⁻¹ᵁ U))
+private theorem formsSectionsMap_apply' {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U))
     (p : ℕ) (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ])
     (m : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
@@ -129,7 +131,7 @@ private theorem formsSectionsMap_apply' {U : X.Opens} (hU : IsAffineOpen U)
   rfl
 
 /-- `formsSectionsMap` on a section. -/
-theorem formsSectionsMap_apply {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U))
+theorem formsSectionsMap_apply {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U))
     (p : ℕ) (Θ : letI := (f.app U).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ U)]^p Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄ℤ])
     (m : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
@@ -140,14 +142,14 @@ section Glue
 
 /-- Restriction in `f_*Ω^p_{Y/ℤ}` is restriction in `Ω^p_{Y/ℤ}` along the preimages. -/
 private theorem pushforward_forms_map_apply {U U' : X.Opens} (h : U' ≤ U) (p : ℕ)
-    (s : ((Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.obj (op U)) :
-    (((Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.map
+    (s : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.obj (op U)) :
+    (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p)).val.map
         (homOfLE h).op).hom s =
       (absoluteDifferentialForms Y p).presheaf.map (homOfLE (f.preimage_mono h)).op s :=
   rfl
 
 /-- Restriction of a sheaf of modules on sections, in the two spellings. -/
-private theorem modules_val_map_apply {Z : Scheme.{u}} (M : Z.Modules) {U U' : Z.Opens} (h : U' ≤ U)
+private theorem modules_val_map_apply {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) {U U' : Z.Opens} (h : U' ≤ U)
     (s : M.val.obj (op U)) :
     (M.val.map (homOfLE h).op).hom s = M.presheaf.map (homOfLE h).op s :=
   rfl
@@ -155,45 +157,45 @@ private theorem modules_val_map_apply {Z : Scheme.{u}} (M : Z.Modules) {U U' : Z
 /-- `AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ`, read on the
 form attached to `y`: restricting the form whose identification is `y` gives the form whose
 identification is the pull-back of `y`. -/
-theorem absoluteFormsSectionsEquiv_restrict_symm {Z : Scheme.{u}} {V V' : Z.Opens}
-    (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (h : V' ≤ V) (p : ℕ)
+theorem absoluteFormsSectionsEquiv_restrict_symm {Z : AlgebraicGeometry.Scheme.{u}} {V V' : Z.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V') (h : V' ≤ V) (p : ℕ)
     (y : ⋀[Γ(Z, V)]^p Ω[Γ(Z, V)⁄ℤ]) :
-    letI := Z.restrictAlgebra h
+    letI := (restrictAlgebra Z h)
     absoluteFormsSectionsEquiv Z hV' p ((absoluteDifferentialForms Z p).presheaf.map
         (homOfLE h).op ((absoluteFormsSectionsEquiv Z hV p).symm y)) =
       formsMap Γ(Z, V) Γ(Z, V') p y := by
-  let := Z.restrictAlgebra h
+  let := (restrictAlgebra Z h)
   have := absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ hV hV' h p
     ((absoluteFormsSectionsEquiv Z hV p).symm y)
   rwa [LinearEquiv.apply_symm_apply] at this
 
 /-- The two spellings of the sections of a morphism of sheaves of modules. -/
-private theorem modules_hom_val_app_apply {Z : Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N)
+private theorem modules_hom_val_app_apply {Z : AlgebraicGeometry.Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N)
     (U : Z.Opens)
     (s : M.val.obj (op U)) : (φ.val.app (op U)).hom s = φ.app U s :=
   rfl
 
 /-- **The de Rham differential of `Ω^•_{Z/ℤ}` commutes with restriction**, on sections of the
 sheaves of absolute forms. -/
-theorem deRhamComplex_d_restrict {Z : Scheme.{u}} {V V' : Z.Opens} (h : V' ≤ V) (p : ℕ)
+theorem deRhamComplex_d_restrict {Z : AlgebraicGeometry.Scheme.{u}} {V V' : Z.Opens} (h : V' ≤ V) (p : ℕ)
     (x : Γ(absoluteDifferentialForms Z p, V)) :
-    (Z.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V')
+    ((deRhamComplex (toSpecZ Z)).d p (p + 1)).val.app (op V')
         ((absoluteDifferentialForms Z p).presheaf.map (homOfLE h).op x) =
       (absoluteDifferentialForms Z ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE h).op
-        ((Z.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V) x) :=
-  PresheafOfModules.naturality_apply (Z.toSpecZ.deRhamComplex.d p (p + 1)).val (homOfLE h).op x
+        (((deRhamComplex (toSpecZ Z)).d p (p + 1)).val.app (op V) x) :=
+  PresheafOfModules.naturality_apply ((deRhamComplex (toSpecZ Z)).d p (p + 1)).val (homOfLE h).op x
 
 /-- A morphism `f_*M ⟶ N` commutes with restriction, the restriction of `f_*M` being the one of
 `M` along the preimages. -/
 theorem pushforward_hom_app_restrict {M : Y.Modules} {N : X.Modules}
-    (φ : (Scheme.Modules.pushforward f).obj M ⟶ N) {U U' : X.Opens} (h : U' ≤ U)
+    (φ : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj M ⟶ N) {U U' : X.Opens} (h : U' ≤ U)
     (x : Γ(M, f ⁻¹ᵁ U)) :
     φ.app U' (M.presheaf.map (homOfLE (f.preimage_mono h)).op x) =
       N.presheaf.map (homOfLE h).op (φ.app U x) :=
   Stacks.Tag01VSPullbackTensor.homApp_presheaf_map φ (homOfLE h) x
 
 /-- Restricting along the identity of an open does nothing. -/
-private theorem modules_presheaf_map_le_rfl {Z : Scheme.{u}} (M : Z.Modules) {V : Z.Opens}
+private theorem modules_presheaf_map_le_rfl {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) {V : Z.Opens}
     (h : V ≤ V) (s : Γ(M, V)) : M.presheaf.map (homOfLE h).op s = s := by
   rw [show homOfLE h = 𝟙 V from Subsingleton.elim _ _, op_id, M.presheaf.map_id]
   rfl
@@ -203,47 +205,47 @@ private theorem modules_presheaf_map_le_rfl {Z : Scheme.{u}} (M : Z.Modules) {V 
 Γ(Ω^p_{Y/ℤ}, f⁻¹U)` to `Stacks.FormsTrace.formsMap` along `f^♯ = f.app U`. This is
 `AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback` for `V' = f⁻¹U`. -/
 theorem absoluteFormsSectionsEquiv_absoluteFormsPullback_app {U : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U)) (p : ℕ)
     (ω : Γ(absoluteDifferentialForms X p, U)) :
     letI := (f.app U).hom.toAlgebra
-    absoluteFormsSectionsEquiv Y hV p (f.absoluteFormsPullback p U ω) =
+    absoluteFormsSectionsEquiv Y hV p ((absoluteFormsPullback f p U ω)) =
       formsMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) p (absoluteFormsSectionsEquiv X hU p ω) := by
   have key := absoluteFormsSectionsEquiv_absoluteFormsPullback f hU hV (le_refl (f ⁻¹ᵁ U)) p ω
   have hres := modules_presheaf_map_le_rfl (absoluteDifferentialForms Y p) (le_refl (f ⁻¹ᵁ U))
-    (f.absoluteFormsPullback p U ω)
+    ((absoluteFormsPullback f p U ω))
   replace key : let := (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-      absoluteFormsSectionsEquiv Y hV p (f.absoluteFormsPullback p U ω) =
+      absoluteFormsSectionsEquiv Y hV p ((absoluteFormsPullback f p U ω)) =
         formsMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) p (absoluteFormsSectionsEquiv X hU p ω) := by
     convert key using 2
     exact hres.symm
   have gen : ∀ φ : Γ(X, U) ⟶ Γ(Y, f ⁻¹ᵁ U), f.appLE U (f ⁻¹ᵁ U) le_rfl = φ →
       let := φ.hom.toAlgebra
-      absoluteFormsSectionsEquiv Y hV p (f.absoluteFormsPullback p U ω) =
+      absoluteFormsSectionsEquiv Y hV p ((absoluteFormsPullback f p U ω)) =
         formsMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) p (absoluteFormsSectionsEquiv X hU p ω) := by
     intro φ hφ
     subst hφ
     exact key
-  exact gen (f.app U) (Scheme.Hom.appLE_eq_app f)
+  exact gen (f.app U) (AlgebraicGeometry.Scheme.Hom.appLE_eq_app f)
 
 /-- **Pulling back absolute forms commutes with restriction.** -/
 private theorem absoluteFormsPullback_restrict {U U' : X.Opens} (h : U' ≤ U) (p : ℕ)
     (ω : Γ(absoluteDifferentialForms X p, U)) :
     (absoluteDifferentialForms Y p).presheaf.map (homOfLE (f.preimage_mono h)).op
-        (f.absoluteFormsPullback p U ω) =
-      f.absoluteFormsPullback p U'
-        ((absoluteDifferentialForms X p).presheaf.map (homOfLE h).op ω) :=
-  (relativeDifferentialFormsPullback_map f X.toSpecZ Y.toSpecZ (𝟙 _) (comp_toSpecZ f) p h ω).symm
+        ((absoluteFormsPullback f p U ω)) =
+      (absoluteFormsPullback f p U'
+        ((absoluteDifferentialForms X p).presheaf.map (homOfLE h).op ω)) :=
+  (relativeDifferentialFormsPullback_map f (toSpecZ X) (toSpecZ Y) (𝟙 _) (comp_toSpecZ f) p h ω).symm
 
 /-- `Trace_f` commutes with restriction, read on functions. -/
-theorem finiteTrace_restrict [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
+theorem finiteTrace_restrict [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     {U U' : X.Opens} (h : U' ≤ U) (b : Γ(Y, f ⁻¹ᵁ U)) :
-    (f.finiteTrace.app U' (Y.presheaf.map (homOfLE (f.preimage_mono h)).op b) : Γ(X, U')) =
-      X.presheaf.map (homOfLE h).op (f.finiteTrace.app U b) :=
-  pushforward_hom_app_restrict f f.finiteTrace h b
+    ((finiteTrace f).app U' (Y.presheaf.map (homOfLE (f.preimage_mono h)).op b) : Γ(X, U')) =
+      X.presheaf.map (homOfLE h).op ((finiteTrace f).app U b) :=
+  pushforward_hom_app_restrict f (finiteTrace f) h b
 
 /-- The product of absolute forms, followed by the identification of the degree `q + p` taken in
 `ℤ` with the degree `q + p` taken in `ℕ`, commutes with restriction. -/
-theorem absoluteForms_castMul_restrict {Z : Scheme.{u}} (q p : ℕ) {V V' : Z.Opens} (h : V' ≤ V)
+theorem absoluteForms_castMul_restrict {Z : AlgebraicGeometry.Scheme.{u}} (q p : ℕ) {V V' : Z.Opens} (h : V' ≤ V)
     (x : Γ(absoluteDifferentialForms Z q, V)) (y : Γ(absoluteDifferentialForms Z p, V)) :
     (absoluteDifferentialForms Z ((q + p : ℕ) : ℤ)).presheaf.map (homOfLE h).op
         ((eqToHom (congrArg (absoluteDifferentialForms Z) (Nat.cast_add q p).symm)).val.app (op V)
@@ -261,7 +263,7 @@ theorem absoluteForms_castMul_restrict {Z : Scheme.{u}} (q p : ℕ) {V V' : Z.Op
 basis, where the restriction of `Φ x` is computed through `f_*`. -/
 private theorem app_eq_of_restrict_eq {ι : Type*} {W : ι → X.Opens}
     (hB : Opens.IsBasis (Set.range W)) {n : ℤ}
-    (Φ : (Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y n) ⟶
+    (Φ : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y n) ⟶
       absoluteDifferentialForms X n) {U : X.Opens} (x : Γ(absoluteDifferentialForms Y n, f ⁻¹ᵁ U))
     (z : Γ(absoluteDifferentialForms X n, U))
     (h : ∀ (a : ι) (hle : W a ≤ U),
@@ -272,7 +274,7 @@ private theorem app_eq_of_restrict_eq {ι : Type*} {W : ι → X.Opens}
   Stacks.BasisRestriction.moduleSheafSection_ext_onBasis (absoluteDifferentialForms X n) W hB _ _
     fun a hle => (pushforward_hom_app_restrict f Φ hle x).symm.trans (h a hle)
 
-variable [IsAffineHom f] {ι : Type*} (W : ι → X.Opens) (hW : ∀ i, IsAffineOpen (W i))
+variable [AlgebraicGeometry.IsAffineHom f] {ι : Type*} (W : ι → X.Opens) (hW : ∀ i, AlgebraicGeometry.IsAffineOpen (W i))
 
 /-- **Compatibility of a family of ring-level maps on forms with restriction**: for `W j ≤ W i`,
 `Θ_j ∘ (Ω^p_{B_i} → Ω^p_{B_j}) = (Ω^p_{A_i} → Ω^p_{A_j}) ∘ Θ_i`, where `A_i = Γ(X, W i)`,
@@ -282,8 +284,8 @@ def IsRestrictionCompatible
       ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ] →ₗ[Γ(X, W i)] ⋀[Γ(X, W i)]^p Ω[Γ(X, W i)⁄ℤ]) :
     Prop :=
   ∀ (i j : ι) (h : W j ≤ W i) (p : ℕ) (η : ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ]),
-    letI := X.restrictAlgebra h
-    letI := Y.restrictAlgebra (f.preimage_mono h)
+    letI := (restrictAlgebra X h)
+    letI := (restrictAlgebra Y (f.preimage_mono h))
     Θ j p (formsMap Γ(Y, f ⁻¹ᵁ W i) Γ(Y, f ⁻¹ᵁ W j) p η) =
       formsMap Γ(X, W i) Γ(X, W j) p (Θ i p η)
 
@@ -295,7 +297,7 @@ theorem formsSectionsMap_isCompatibleOnBasis
       ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ] →ₗ[Γ(X, W i)] ⋀[Γ(X, W i)]^p Ω[Γ(X, W i)⁄ℤ]}
     (hΘ : IsRestrictionCompatible f W Θ) (p : ℕ) :
     Stacks.BasisRestriction.IsCompatibleOnBasis
-      ((Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p))
       (absoluteDifferentialForms X p) W
       (fun i => formsSectionsMap f (hW i) ((hW i).preimage f) p (Θ i p)) := by
   intro i j h s
@@ -310,8 +312,8 @@ theorem formsSectionsMap_isCompatibleOnBasis
       ((absoluteDifferentialForms Y p).presheaf.map (homOfLE (f.preimage_mono h)).op s) =
     (absoluteDifferentialForms X p).presheaf.map (homOfLE h).op
       (formsSectionsFun f (hW i) ((hW i).preimage f) p (Θ i p) s) := by
-    let := X.restrictAlgebra h
-    let := Y.restrictAlgebra (f.preimage_mono h)
+    let := (restrictAlgebra X h)
+    let := (restrictAlgebra Y (f.preimage_mono h))
     have hY := absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ ((hW i).preimage f)
       ((hW j).preimage f) (f.preimage_mono h) p s
     have hX := absoluteFormsSectionsEquiv_restrict_symm (hW i) (hW j) h p
@@ -333,7 +335,7 @@ def formsMapOfBasis
     (Θ : ∀ (i : ι) (p : ℕ), letI := (f.app (W i)).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ] →ₗ[Γ(X, W i)] ⋀[Γ(X, W i)]^p Ω[Γ(X, W i)⁄ℤ])
     (hΘ : IsRestrictionCompatible f W Θ) (hB : Opens.IsBasis (Set.range W)) (p : ℕ) :
-    (Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
       absoluteDifferentialForms X p :=
   Stacks.BasisRestriction.moduleSheafHomOfSectionHomOnBasis _ _ W
     (fun i => formsSectionsMap f (hW i) ((hW i).preimage f) p (Θ i p)) hB
@@ -361,7 +363,7 @@ theorem absoluteFormsSectionsEquiv_formsMapOfBasis_app
       Θ i p (absoluteFormsSectionsEquiv Y ((hW i).preimage f) p η) := by
   have h1 : (formsMapOfBasis f hW Θ hΘ hB p).app (W i) η =
       formsSectionsFun f (hW i) ((hW i).preimage f) p (Θ i p) η :=
-    (congrArg (fun φ : ((Scheme.Modules.pushforward f).obj
+    (congrArg (fun φ : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
         (absoluteDifferentialForms Y p)).val.obj (op (W i)) ⟶
           (absoluteDifferentialForms X p).val.obj (op (W i)) => ConcreteCategory.hom φ η)
       (formsMapOfBasis_val_app f hW Θ hΘ hB p i)).trans
@@ -377,7 +379,7 @@ theorem eq_formsMapOfBasis
     (Θ : ∀ (i : ι) (p : ℕ), letI := (f.app (W i)).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ] →ₗ[Γ(X, W i)] ⋀[Γ(X, W i)]^p Ω[Γ(X, W i)⁄ℤ])
     (hΘ : IsRestrictionCompatible f W Θ) (hB : Opens.IsBasis (Set.range W)) (p : ℕ)
-    (E : (Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
+    (E : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
       absoluteDifferentialForms X p)
     (hE : ∀ (i : ι) (η : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ W i)),
       absoluteFormsSectionsEquiv X (hW i) p (E.app (W i) η) =
@@ -389,12 +391,12 @@ theorem eq_formsMapOfBasis
   exact (absoluteFormsSectionsEquiv X (hW i) p).injective
     ((hE i η).trans (absoluteFormsSectionsEquiv_formsMapOfBasis_app f hW Θ hΘ hB p i η).symm)
 
-omit [IsAffineHom f] in
+omit [AlgebraicGeometry.IsAffineHom f] in
 variable {W} in
 /-- **Two morphisms `f_*Ω^p_{Y/ℤ} ⟶ Ω^p_{X/ℤ}` with the same sections over every `W i` are
 equal.** -/
 theorem formsMap_ext_of_isBasis (hB : Opens.IsBasis (Set.range W)) (p : ℕ)
-    (E₁ E₂ : (Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
+    (E₁ E₂ : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (absoluteDifferentialForms Y p) ⟶
       absoluteDifferentialForms X p)
     (h : ∀ (i : ι) (η : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ W i)),
       E₁.app (W i) η = E₂.app (W i) η) :
@@ -412,12 +414,12 @@ theorem formsMapOfBasis_deRhamComplex_d_basis
       Stacks.FormsTrace.CommutesWithD Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i) (Θ i))
     (p : ℕ) (i : ι) (η : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ W i)) :
     (formsMapOfBasis f hW Θ hΘ hB (p + 1)).app (W i)
-        ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op (f ⁻¹ᵁ W i)) η) =
-      (X.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op (W i))
+        (((deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op (f ⁻¹ᵁ W i)) η) =
+      ((deRhamComplex (toSpecZ X)).d p (p + 1)).val.app (op (W i))
         ((formsMapOfBasis f hW Θ hΘ hB p).app (W i) η) := by
   apply (absoluteFormsSectionsEquiv X (hW i) (p + 1)).injective
   have h1 := absoluteFormsSectionsEquiv_formsMapOfBasis_app f hW Θ hΘ hB (p + 1) i
-    ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op (f ⁻¹ᵁ W i)) η)
+    (((deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op (f ⁻¹ᵁ W i)) η)
   have h2 := absoluteFormsSectionsEquiv_deRhamComplex_d Y ((hW i).preimage f) p η
   have h3 := hd i p (absoluteFormsSectionsEquiv Y ((hW i).preimage f) p η)
   have h4 := absoluteFormsSectionsEquiv_formsMapOfBasis_app f hW Θ hΘ hB p i η
@@ -437,14 +439,14 @@ theorem formsMapOfBasis_deRhamComplex_d
       Stacks.FormsTrace.CommutesWithD Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i) (Θ i))
     (p : ℕ) (U : X.Opens) (η : Γ(absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
     (formsMapOfBasis f hW Θ hΘ hB (p + 1)).app U
-        ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op (f ⁻¹ᵁ U)) η) =
-      (X.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op U)
+        (((deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op (f ⁻¹ᵁ U)) η) =
+      ((deRhamComplex (toSpecZ X)).d p (p + 1)).val.app (op U)
         ((formsMapOfBasis f hW Θ hΘ hB p).app U η) := by
   refine app_eq_of_restrict_eq f hB _ _ _ fun a hle => ?_
   exact (congrArg ((formsMapOfBasis f hW Θ hΘ hB (p + 1)).app (W a))
         (deRhamComplex_d_restrict (f.preimage_mono hle) p η).symm).trans
       ((formsMapOfBasis_deRhamComplex_d_basis f hW Θ hΘ hB hd p a _).trans
-      ((congrArg ((X.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op (W a)))
+      ((congrArg (((deRhamComplex (toSpecZ X)).d p (p + 1)).val.app (op (W a)))
         (pushforward_hom_app_restrict f (formsMapOfBasis f hW Θ hΘ hB p) hle η)).trans
       (deRhamComplex_d_restrict hle p _)))
 
@@ -460,7 +462,7 @@ theorem formsMapOfBasis_smul_absoluteFormsPullback_basis
       IsFormsTrace Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i) (Θ i))
     (p : ℕ) (b : Γ(Y, f ⁻¹ᵁ W i)) (ω : Γ(absoluteDifferentialForms X p, W i)) :
     letI := (f.app (W i)).hom.toAlgebra
-    (formsMapOfBasis f hW Θ hΘ hB p).app (W i) (b • f.absoluteFormsPullback p (W i) ω) =
+    (formsMapOfBasis f hW Θ hΘ hB p).app (W i) (b • (absoluteFormsPullback f) p (W i) ω) =
       trace Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i) b • ω := by
   let := (f.app (W i)).hom.toAlgebra
   apply (absoluteFormsSectionsEquiv X (hW i) p).injective
@@ -472,8 +474,8 @@ variable {W} in
 /-- **Property (1) of Stacks, Lemma 0FLB for the glued maps**: if every `Θ i` satisfies
 `Θ(b · f^*ω) = Trace(b) · ω` (`Stacks.FormsTrace.IsFormsTrace`), then so does the glued map, on
 the sections over every open `U` of `X`: `Θ^p(b · f^*ω) = Trace_f(b) · ω`. -/
-theorem formsMapOfBasis_smul_absoluteFormsPullback [IsFinite f] [Flat f]
-    [LocallyOfFinitePresentation f]
+theorem formsMapOfBasis_smul_absoluteFormsPullback [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Θ : ∀ (i : ι) (p : ℕ), letI := (f.app (W i)).hom.toAlgebra
       ⋀[Γ(Y, f ⁻¹ᵁ W i)]^p Ω[Γ(Y, f ⁻¹ᵁ W i)⁄ℤ] →ₗ[Γ(X, W i)] ⋀[Γ(X, W i)]^p Ω[Γ(X, W i)⁄ℤ])
     (hΘ : IsRestrictionCompatible f W Θ) (hB : Opens.IsBasis (Set.range W))
@@ -481,18 +483,18 @@ theorem formsMapOfBasis_smul_absoluteFormsPullback [IsFinite f] [Flat f]
       ∀ [Module.Finite Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i)] [Module.Projective Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i)],
         IsFormsTrace Γ(X, W i) Γ(Y, f ⁻¹ᵁ W i) (Θ i))
     (p : ℕ) (U : X.Opens) (b : Γ(Y, f ⁻¹ᵁ U)) (ω : Γ(absoluteDifferentialForms X p, U)) :
-    (formsMapOfBasis f hW Θ hΘ hB p).app U (b • f.absoluteFormsPullback p U ω) =
-      (show Γ(X, U) from f.finiteTrace.app U b) • ω := by
+    (formsMapOfBasis f hW Θ hΘ hB p).app U (b • (absoluteFormsPullback f) p U ω) =
+      (show Γ(X, U) from (finiteTrace f).app U b) • ω := by
   refine app_eq_of_restrict_eq f hB _ _ _ fun a hle => ?_
   let := (f.app (W a)).hom.toAlgebra
-  have := f.moduleFinite_app (W a) (hW a)
-  have := f.moduleProjective_app (W a) (hW a)
+  have := (moduleFinite_app f (W a) (hW a))
+  have := (moduleProjective_app f (W a) (hW a))
   have hb := formsMapOfBasis_smul_absoluteFormsPullback_basis f hW Θ hΘ hB a (hT a) p
     (Y.presheaf.map (homOfLE (f.preimage_mono hle)).op b)
     ((absoluteDifferentialForms X p).presheaf.map (homOfLE hle).op ω)
-  have htr := f.finiteTrace_app_of_isAffineOpen (W a) (hW a)
-    (Y.presheaf.map (homOfLE (f.preimage_mono hle)).op b)
-  rw [Scheme.Modules.map_smul, absoluteFormsPullback_restrict f hle, hb, Scheme.Modules.map_smul]
+  have htr := (finiteTrace_app_of_isAffineOpen f (W a) (hW a)
+    (Y.presheaf.map (homOfLE (f.preimage_mono hle)).op b))
+  rw [AlgebraicGeometry.Scheme.Modules.map_smul, absoluteFormsPullback_restrict f hle, hb, AlgebraicGeometry.Scheme.Modules.map_smul]
   dsimp only
   rw [← finiteTrace_restrict f hle, htr]
 
@@ -509,7 +511,7 @@ theorem formsMapOfBasis_mul_absoluteFormsPullback_basis
     (formsMapOfBasis f hW Θ hΘ hB (q + p)).app (W i)
         ((eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add q p).symm)).val.app
           (op (f ⁻¹ᵁ W i)) (((absoluteDifferentialFormsAlgebra Y).mul q p).app (op (f ⁻¹ᵁ W i))
-            (f.absoluteFormsPullback q (W i) ω) η)) =
+            ((absoluteFormsPullback f q (W i) ω)) η)) =
       (eqToHom (congrArg (absoluteDifferentialForms X) (Nat.cast_add q p).symm)).val.app (op (W i))
         (((absoluteDifferentialFormsAlgebra X).mul q p).app (op (W i)) ω
           ((formsMapOfBasis f hW Θ hΘ hB p).app (W i) η)) := by
@@ -517,7 +519,7 @@ theorem formsMapOfBasis_mul_absoluteFormsPullback_basis
   apply (absoluteFormsSectionsEquiv X (hW i) (q + p)).injective
   refine (absoluteFormsSectionsEquiv_formsMapOfBasis_app f hW Θ hΘ hB (q + p) i _).trans ?_
   have h1 := absoluteFormsSectionsEquiv_mul Y ((hW i).preimage f) q p
-    (f.absoluteFormsPullback q (W i) ω) η
+    ((absoluteFormsPullback f q (W i) ω)) η
   have h2 := absoluteFormsSectionsEquiv_mul X (hW i) q p ω
     ((formsMapOfBasis f hW Θ hΘ hB p).app (W i) η)
   have h3 := absoluteFormsSectionsEquiv_absoluteFormsPullback_app f (hW i) ((hW i).preimage f) q ω
@@ -547,7 +549,7 @@ theorem formsMapOfBasis_mul_absoluteFormsPullback
     (formsMapOfBasis f hW Θ hΘ hB (q + p)).app U
         ((eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add q p).symm)).val.app
           (op (f ⁻¹ᵁ U)) (((absoluteDifferentialFormsAlgebra Y).mul q p).app (op (f ⁻¹ᵁ U))
-            (f.absoluteFormsPullback q U ω) η)) =
+            ((absoluteFormsPullback f q U ω)) η)) =
       (eqToHom (congrArg (absoluteDifferentialForms X) (Nat.cast_add q p).symm)).val.app (op U)
         (((absoluteDifferentialFormsAlgebra X).mul q p).app (op U) ω
           ((formsMapOfBasis f hW Θ hΘ hB p).app U η)) := by
@@ -562,3 +564,4 @@ end Glue
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

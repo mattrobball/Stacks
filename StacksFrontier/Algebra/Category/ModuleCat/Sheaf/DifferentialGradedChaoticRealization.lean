@@ -36,7 +36,7 @@ for a variable degree; `systemComplex_d_val_app` is the rewrite that evaluates i
 -/
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite DifferentialGradedModule Stacks.PresheafOfModules
+open CategoryTheory Opposite _root_.Stacks.DifferentialGradedModule Stacks.PresheafOfModules
 
 universe u u₁ v₁
 

@@ -38,22 +38,24 @@ attached by Stacks 03DX (2) to its Zariski reading**, naturally.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The Zariski reading of a quasi-coherent `𝒪`-module on a represented algebraic space**, as a
 quasi-coherent module on the scheme of the representing object: the direct image along the
 inclusion of the Zariski opens among the étale charts. -/
 abbrev zariskiReadingQcoh (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory :=
   ⟨(SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N,
@@ -63,7 +65,7 @@ abbrev zariskiReadingQcoh (T : BigFppfOver B S hS)
 space, as a morphism of quasi-coherent modules on the scheme. -/
 abbrev zariskiReadingQcohMap (T : BigFppfOver B S hS)
     {N N' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hN' : N'.IsQuasicoherentOnSite) (g : N ⟶ N') :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N')) (g : N ⟶ N') :
     zariskiReadingQcoh T N hN ⟶ zariskiReadingQcoh T N' hN' :=
   ObjectProperty.homMk ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).map g)
 
@@ -75,7 +77,7 @@ Zariski reading (`AlgebraicGeometry.Space.zariskiReadingQcoh`) and `(-)^a` is th
 the Zariski reading adjunction, invertible on quasi-coherent modules. -/
 def zariskiReadingQuasicoherentIso (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     N ≅ ((representedQuasicoherentSchemeEquivalence B S hS T).functor.obj
       (zariskiReadingQcoh T N hN)).obj :=
   haveI := isIso_zariskiReadingAdjunction_counit_app T N hN
@@ -84,14 +86,14 @@ def zariskiReadingQuasicoherentIso (T : BigFppfOver B S hS)
 /-- The inverse of the identification is the counit of the Zariski reading adjunction. -/
 theorem zariskiReadingQuasicoherentIso_inv (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (zariskiReadingQuasicoherentIso T N hN).inv = (zariskiReadingAdjunction T).counit.app N :=
   rfl
 
 /-- **The identification `N ≅ (N_Zar)^a` is natural in `N`.** -/
 theorem zariskiReadingQuasicoherentIso_hom_naturality (T : BigFppfOver B S hS)
     {N N' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hN' : N'.IsQuasicoherentOnSite) (g : N ⟶ N') :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N')) (g : N ⟶ N') :
     (zariskiReadingQuasicoherentIso T N hN).hom ≫
         ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
           (zariskiReadingQcohMap T hN hN' g)).hom =
@@ -120,13 +122,13 @@ theorem zariskiReadingAdjunction_unit_app (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
     (zariskiReadingAdjunction T).unit.app
         ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N) =
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp
         (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction).unit.app
           ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N) ≫
         (zariskiReadingIso T).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
               ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N))) := by
   simp only [zariskiReadingAdjunction, Adjunction.ofNatIsoRight]
@@ -137,9 +139,9 @@ composite adjunction. -/
 private theorem representedZariskiModuleQuasicoherentSchemeIso_hom_comp_unit
     (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (representedZariskiModuleQuasicoherentSchemeIso B S hS T (zariskiReadingQcoh T N hN)).hom ≫
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp
         (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction).unit.app
           ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N) = 𝟙 _ :=
@@ -156,8 +158,8 @@ identification `AlgebraicGeometry.Space.zariskiReadingIso` (componentwise
 the Zariski opens.  It is the triangle identity of the Zariski reading adjunction. -/
 theorem representedZariski_map_zariskiReadingQuasicoherentIso_hom (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map
           (zariskiReadingQuasicoherentIso T N hN).hom) ≫
@@ -165,9 +167,9 @@ theorem representedZariski_map_zariskiReadingQuasicoherentIso_hom (T : BigFppfOv
         (zariskiReadingQcoh T N hN)).hom =
     ((zariskiReadingIso T).app N).hom := by
   let E := representedSmallEtaleModuleEquivalence B S hS T
-  let rM := _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  let rM := SmallEtale.restrictModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  let aM := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  let aM := SmallEtale.associatedModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
   let R := SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)
   let ε := (zariskiReadingAdjunction T).counit.app N
@@ -183,7 +185,7 @@ theorem representedZariski_map_zariskiReadingQuasicoherentIso_hom (T : BigFppfOv
     (c := rM.obj (E.inverse.obj (E.functor.obj (aM.obj (R.obj N)))))
     (d := R.obj (E.functor.obj (aM.obj (R.obj N))))
     ((zariskiReadingIso T).app N)
-    (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp E.toAdjunction).unit.app
         (R.obj N))
     _ (representedZariskiModuleQuasicoherentSchemeIso_hom_comp_unit T N hN)
@@ -196,3 +198,4 @@ theorem representedZariski_map_zariskiReadingQuasicoherentIso_hom (T : BigFppfOv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

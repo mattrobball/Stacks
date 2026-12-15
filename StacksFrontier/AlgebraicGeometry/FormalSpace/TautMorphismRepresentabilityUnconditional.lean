@@ -66,15 +66,17 @@ rest on, is `AlgebraicGeometry.FormalSpace.representableEtaleOverAffineIsFormal`
 * [Stacks Project, Tag 0AQ0](https://stacks.math.columbia.edu/tag/0AQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ANK.** Let `f : X ⟶ Y` be a morphism of locally countably indexed formal
 algebraic spaces over `S`. The following are equivalent:
@@ -133,3 +135,4 @@ theorem tfae_isTautOnEveryAffineEtaleDiagram_isRepresentableByAlgebraicSpaces
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

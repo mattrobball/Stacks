@@ -44,6 +44,7 @@ that is not a direct field match.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex CochainComplex.HomComplex
 
 namespace CochainComplex
@@ -107,3 +108,4 @@ theorem moduleCatDGCategory_Hom (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n 
     (moduleCatDGCategory R).Hom K L n = Cochain K L n := rfl
 
 end CochainComplex
+end Stacks

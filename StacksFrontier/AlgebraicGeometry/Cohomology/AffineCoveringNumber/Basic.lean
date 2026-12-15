@@ -112,7 +112,7 @@ end FiniteAffineCoversWithBound
 /-- A quasi-compact open of a scheme is covered by finitely many affine opens, indexed by a
 `Fin`. -/
 alias exists_fin_affine_cover_of_isCompact :=
-  _root_.AlgebraicGeometry.exists_fin_affine_cover_of_isCompact
+  AlgebraicGeometry.exists_fin_affine_cover_of_isCompact
 
 /-! ### Vanishing above the size of a finite affine cover -/
 

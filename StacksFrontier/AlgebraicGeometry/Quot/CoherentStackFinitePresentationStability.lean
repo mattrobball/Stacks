@@ -71,13 +71,15 @@ image without passing through its finite presentation.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -102,7 +104,7 @@ and its inverse image is of finite presentation by
 same reason. -/
 @[stacks 05VW "the final assertion for a module of finite presentation"]
 theorem isFlatOver_modulePullback_of_isFinitePresentationOnSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (hpb : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : SheafOfModules.IsFinitePresentationOnSite F)
@@ -121,19 +123,19 @@ needs, with the flatness assertion of Stacks 05VW stated for a module of finite 
 This is `AlgebraicGeometry.Space.ModulePullbackStability` with the `flat` field restated: there
 the module is asked only to be quasi-coherent, which leaves the assertion out of reach, and here
 it is asked to be of finite presentation, which every consumer has. -/
-structure ModulePullbackStabilityOfFinitePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure ModulePullbackStabilityOfFinitePresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- **Stacks 03DO, clause (7).**  The inverse image of a module of finite presentation along a
   morphism of algebraic spaces is of finite presentation. -/
   finitePresentation : ∀ {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
-    (F : Modules.{u, u} B S hS Y.obj Y.property), F.IsFinitePresentationOnSite →
-      ((modulePullback B S hS g).obj F).IsFinitePresentationOnSite
+    (F : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsFinitePresentationOnSite F) →
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS g).obj F))
   /-- **Stacks 05VW for a module of finite presentation.**  In a cartesian square of algebraic
   spaces, the inverse image of a module of finite presentation flat over the target is flat over
   the new target. -/
   flat : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
     {g : Y' ⟶ Y}, IsPullback g' f' f g → ∀ F : Modules.{u, u} B S hS X.obj X.property,
-      F.IsFinitePresentationOnSite → IsFlatOver B S hS X.property f.hom F →
+      (SheafOfModules.IsFinitePresentationOnSite F) → IsFlatOver B S hS X.property f.hom F →
       IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)
   /-- **Stacks 0CZJ.**  In a cartesian square of algebraic spaces whose right vertical morphism
   is locally of finite type, the support of the inverse image of a quasi-coherent module of
@@ -142,7 +144,7 @@ structure ModulePullbackStabilityOfFinitePresentation (B : BigFppfSite.{u}) (S :
   properSupport : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property),
-      F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ hU : IsClosed (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)),
       IsProperOver B S hS X.property Y.property f.hom hf
           (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) hU →
@@ -153,7 +155,7 @@ structure ModulePullbackStabilityOfFinitePresentation (B : BigFppfSite.{u}) (S :
           (supportOfSheaf B S hS X'.obj
             ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F))) hU'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base-change stability of modules of finite presentation holds.**  Finite presentation
 of an inverse image is `AlgebraicGeometry.Space.isFinitePresentationOnSite_modulePullback`,
@@ -172,3 +174,4 @@ theorem modulePullbackStabilityOfFinitePresentation :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

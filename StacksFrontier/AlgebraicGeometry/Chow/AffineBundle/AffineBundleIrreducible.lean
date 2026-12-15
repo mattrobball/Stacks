@@ -60,7 +60,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (r : ℕ)
 is Zariski-local on the target in its unfolded form `geometrically (IrreducibleSpace ·)`, and
 affine `r`-space over a base is geometrically irreducible over it. -/
 theorem geometricallyIrreducible_of_isAffineSpaceBundle (h : IsAffineSpaceBundle f r) :
-    GeometricallyIrreducible f := by
+    AlgebraicGeometry.GeometricallyIrreducible f := by
   rw [geometricallyIrreducible_iff]
   refine morphismProperty_of_isAffineSpaceBundle
     (AlgebraicGeometry.geometrically (fun Z : Scheme.{u} => IrreducibleSpace Z)) f r

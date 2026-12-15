@@ -49,15 +49,17 @@ That is what supplies the `[QuasiIso ε]` hypothesis of
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Products of `𝒪`-modules on the small étale site, supplied directly: instance search for
 them times out under Lean v4.35.0. -/
@@ -82,3 +84,4 @@ noncomputable abbrev sheafLevelCechComplex {X : SmallEtale B S hS}
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

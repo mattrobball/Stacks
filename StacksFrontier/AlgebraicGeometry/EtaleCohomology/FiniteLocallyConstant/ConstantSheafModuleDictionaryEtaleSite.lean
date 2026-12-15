@@ -57,7 +57,7 @@ namespace Module
 
 /-- Two finite vector spaces over a finite field with the same number of elements are
 isomorphic. -/
-theorem nonempty_linearEquiv_of_natCard_eq (k : Type r) [Field k] [Finite k]
+theorem _root_.Stacks.Module.nonempty_linearEquiv_of_natCard_eq (k : Type r) [Field k] [Finite k]
     (V : Type v) [AddCommGroup V] [Module k V] [Finite V]
     (W : Type w) [AddCommGroup W] [Module k W] [Finite W] (h : Nat.card V = Nat.card W) :
     Nonempty (V ≃ₗ[k] W) := by
@@ -129,91 +129,91 @@ end Stacks.GroupCohomology
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Λ : Type r) [Ring Λ]
 
 /-- The restriction of the constant sheaf of Mathlib's small étale site to the small étale site
 of Stacks 021B is the constant sheaf. -/
-def sheafEquivInverseConstantSheafModuleIso (M : ModuleCat.{u + 1} Λ) :
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj
+def _root_.Stacks.AlgebraicGeometry.sheafEquivInverseConstantSheafModuleIso (M : ModuleCat.{u + 1} Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj
         ((constantSheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M) ≅
-      (constantSheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)).obj M :=
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)).obj M :=
   (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
-    (SmallEtale.toEtaleSite B X.obj X.property) (ModuleCat.{u + 1} Λ)).app M
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) (ModuleCat.{u + 1} Λ)).app M
 
 variable [Finite Λ]
 
 omit [ConnectedSpace X.obj] in
 /-- The constant sheaf of `Λ`-modules on a finite module is of finite type locally constant on
 Mathlib's small étale site. -/
-theorem isFiniteTypeLocallyConstant_constantSheafModule_etaleSite (M : ModuleCat.{u + 1} Λ)
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_constantSheafModule_etaleSite (M : ModuleCat.{u + 1} Λ)
     [Finite (ToType M)] :
     IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology
       ((constantSheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M) := by
-  refine (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X Λ _).1 ?_
+  refine (Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X Λ _).1 ?_
   refine ObjectProperty.prop_of_iso
-    (P := fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-      IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F)
-    (sheafEquivInverseConstantSheafModuleIso B X Λ M).symm ?_
-  exact (constantSheafFiniteTypeLocallyConstantModule B X Λ M).property
+    (P := fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+      IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F)
+    (Stacks.AlgebraicGeometry.sheafEquivInverseConstantSheafModuleIso B X Λ M).symm ?_
+  exact (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModule B X Λ M).property
 
 /-- The constant sheaf of `Λ`-modules on a finite module, as an object of the left-hand side of
 Stacks 0DV5 (3) on Mathlib's small étale site. -/
-def constantSheafFiniteTypeLocallyConstantModuleEtaleSite (M : ModuleCat.{u + 1} Λ)
+def _root_.Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite (M : ModuleCat.{u + 1} Λ)
     [Finite (ToType M)] :
     ObjectProperty.FullSubcategory
       (fun F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ) ↦
         IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) :=
   ⟨(constantSheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M,
-    isFiniteTypeLocallyConstant_constantSheafModule_etaleSite B X Λ M⟩
+    Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_constantSheafModule_etaleSite B X Λ M⟩
 
 section Dictionary
 
-variable (x : GeometricPoint X.obj)
+variable (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- The two constant sheaves of `Λ`-modules, as objects of the two presentations of the left-hand
 side of Stacks 0DV5 (3), correspond under
 `AlgebraicGeometry.SmallEtale.finiteTypeLocallyConstantSheafEquiv`. -/
-def finiteTypeLocallyConstantSheafEquivInverseConstantSheafIso (M : ModuleCat.{u + 1} Λ)
+def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantSheafEquivInverseConstantSheafIso (M : ModuleCat.{u + 1} Λ)
     [Finite (ToType M)] :
-    (SmallEtale.finiteTypeLocallyConstantSheafEquiv B X Λ).inverse.obj
-        (constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M) ≅
-      constantSheafFiniteTypeLocallyConstantModule B X Λ M :=
-  ObjectProperty.isoMk _ (sheafEquivInverseConstantSheafModuleIso B X Λ M)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteTypeLocallyConstantSheafEquiv B X Λ).inverse.obj
+        (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M) ≅
+      Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModule B X Λ M :=
+  ObjectProperty.isoMk _ (Stacks.AlgebraicGeometry.sheafEquivInverseConstantSheafModuleIso B X Λ M)
 
 /-- The value of Stacks 0DV5 (3) on Mathlib's small étale site at a constant sheaf of modules is
 its value on the small étale site of Stacks 021B. -/
-def finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso
+def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso
     (M : ModuleCat.{u + 1} Λ) [Finite (ToType M)] :
-    (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
-        (constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M) ≅
-      (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj
-        (constantSheafFiniteTypeLocallyConstantModule B X Λ M) :=
-  (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.mapIso
-    (finiteTypeLocallyConstantSheafEquivInverseConstantSheafIso B X Λ M)
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
+        (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M) ≅
+      (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj
+        (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModule B X Λ M) :=
+  (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.mapIso
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantSheafEquivInverseConstantSheafIso B X Λ M)
 
 /-- Stacks 0DV5 (3) on Mathlib's small étale site at a constant sheaf of modules: the action is
 trivial. -/
-theorem rho_eq_one_moduleSheafEquivalenceEtaleSite_constantSheaf
-    (M : ModuleCat.{u + 1} Λ) [Finite (ToType M)] (σ : EtaleFundamentalGroup X.obj x) :
-    ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
-      (constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M)).obj.obj.obj.ρ σ = 1 :=
-  rho_eq_one_of_iso Λ (EtaleFundamentalGroup X.obj x)
-    (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso B X Λ x M).symm
-    (fun τ ↦ rho_eq_one_finiteTypeLocallyConstantModuleSheafEquivalence_constantSheaf
+theorem _root_.Stacks.AlgebraicGeometry.rho_eq_one_moduleSheafEquivalenceEtaleSite_constantSheaf
+    (M : ModuleCat.{u + 1} Λ) [Finite (ToType M)] (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
+    ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
+      (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M)).obj.obj.obj.ρ σ = 1 :=
+  rho_eq_one_of_iso Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso B X Λ x M).symm
+    (fun τ ↦ Stacks.AlgebraicGeometry.rho_eq_one_finiteTypeLocallyConstantModuleSheafEquivalence_constantSheaf
       B X Λ x M τ) σ
 
 /-- Stacks 0DV5 (3) on Mathlib's small étale site at a constant sheaf of finite modules: the
 value has as many elements as the module. -/
-theorem natCard_moduleSheafEquivalenceEtaleSite_constantSheaf
+theorem _root_.Stacks.AlgebraicGeometry.natCard_moduleSheafEquivalenceEtaleSite_constantSheaf
     (M : ModuleCat.{u + 1} Λ) [Finite (ToType M)] :
-    Nat.card (ToType ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
-        (constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M)).obj.obj.obj.V) =
+    Nat.card (ToType ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj
+        (Stacks.AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModuleEtaleSite B X Λ M)).obj.obj.obj.V) =
       Nat.card (ToType M) := by
-  rw [natCard_eq_of_iso Λ (EtaleFundamentalGroup X.obj x)
-    (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso B X Λ x M)]
+  rw [natCard_eq_of_iso Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSiteConstantSheafIso B X Λ x M)]
   exact Nat.card_congr
-    (finiteTypeLocallyConstantModuleSheafEquivalenceConstantSheafEquiv B X Λ x M)
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceConstantSheafEquiv B X Λ x M)
 
 end Dictionary
 

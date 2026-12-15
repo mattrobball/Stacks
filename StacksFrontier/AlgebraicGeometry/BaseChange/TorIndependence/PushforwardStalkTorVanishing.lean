@@ -72,10 +72,11 @@ That is what feeds the vanishing into the predicate's second Tor argument.
 * [Stacks Project, Tag 0FXV](https://stacks.math.columbia.edu/tag/0FXV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open AlgebraicGeometry.SheafOfModules
 open scoped TensorProduct
 
@@ -146,18 +147,18 @@ private theorem torIndependent_of_isLocalization
     exact flat_of_isLocalization _ _ this
   rw [RingTheory.TorIndependence.torIndependent_iff_isZero_tor]
   intro i hi
-  let e := _root_.TorChangeOfRings.extensionMap
-    _root_.TorChangeOfRings.canonicalSystem_nonempty
+  let e := TorChangeOfRings.extensionMap
+    TorChangeOfRings.canonicalSystem_nonempty
     R Rp A B Aq Bp i fA fB
   have he : IsIso e :=
     RingTheory.TorIndependence.isIso_torExtensionMap_of_flat_sameUniverse
       R Rp A B Aq Bp fA fB hRflat hAflat hBflat i
-  have : Subsingleton (_root_.TorChangeOfRings.torObj R i A B) :=
+  have : Subsingleton (TorChangeOfRings.torObj R i A B) :=
     ModuleCat.isZero_iff_subsingleton.mp
       ((RingTheory.TorIndependence.torIndependent_iff_isZero_tor R A B).mp h i hi)
   have hbig := (asIso e).isZero_iff.mp ((ModuleCat.extendScalars _).map_isZero
     (ModuleCat.isZero_iff_subsingleton.mpr inferInstance))
-  have : Subsingleton (_root_.TorChangeOfRings.torObj Rp i Aq Bp) :=
+  have : Subsingleton (TorChangeOfRings.torObj Rp i Aq Bp) :=
     (ModuleCat.isZero_iff_subsingleton.mp hbig :)
   exact ModuleCat.isZero_iff_subsingleton.mpr inferInstance
 
@@ -324,7 +325,7 @@ theorem stalkTorVanishing_pushforwardStructureSheaf
     change IsLocalization (p.primeCompl.map (algebraMap Γ(S, V) Γ(S', g ⁻¹ᵁ V))) _
     rw [show (algebraMap Γ(S, V) Γ(S', g ⁻¹ᵁ V)) = (g.app V).hom from
       (RingHom.algebraMap_toAlgebra _).trans happ]
-    exact hV.isLocalization_pushforwardStalk g hsV
+    exact (IsAffineOpen.isLocalization_pushforwardStalk (hU := hV) g hsV)
   -- The three structure maps between the stalks, and the four towers over `Γ(S, V)`.
   let : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
@@ -417,3 +418,4 @@ theorem stalkTorVanishing_pushforwardStructureSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -124,15 +124,17 @@ since that family is required to be finite this is no restriction.
 * [Stacks Project, Tag 06EP](https://stacks.math.columbia.edu/tag/06EP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Joint surjectivity on points -/
 
@@ -180,7 +182,7 @@ abbrev IsFpqcCovering {I : Type v} {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
       (h : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Y),
       ∃ U : PreZeroHypercover.{u + 1} T, Finite U.I₀ ∧
         Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-          Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
+          AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
         ∀ j : U.I₀, ∃ i : I, ∃ a : yoneda.obj
             ((BigAffineFppf.inclusion B S hS).obj (U.X j)) ⟶ X i, a ≫ f i =
               yoneda.map ((BigAffineFppf.inclusion B S hS).map (U.f j)) ≫ h
@@ -285,9 +287,9 @@ theorem IsSyntomicCovering.isFppfCovering {I : Type v}
   target_isAlgebraicSpace := hc.target_isAlgebraicSpace
   source_isAlgebraicSpace := hc.source_isAlgebraicSpace
   flat i := fun U V a b h ha hb hcomm ↦
-    _root_.AlgebraicGeometry.flat (hc.syntomic i U V a b h ha hb hcomm)
+    AlgebraicGeometry.flat (hc.syntomic i U V a b h ha hb hcomm)
   locallyOfFinitePresentation i := fun U V a b h ha hb hcomm ↦
-    _root_.AlgebraicGeometry.locallyOfFinitePresentation
+    AlgebraicGeometry.locallyOfFinitePresentation
       (hc.syntomic i U V a b h ha hb hcomm)
   jointly_surjective := hc.jointly_surjective
 
@@ -368,6 +370,7 @@ theorem IsEtaleCovering.reindex {I : Type v} {J : Type w}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03YH.** The topologies for which locality on the base of a property of morphisms
 of algebraic spaces is considered. -/
@@ -390,7 +393,7 @@ a covering family for the topology `τ` when its source and target presheaves ar
 spaces and it satisfies the covering condition of `τ`. -/
 @[stacks 03YH "covering families"]
 abbrev Topology.IsCovering (τ : Topology)
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Yi : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (g : ∀ i, Yi i ⟶ Y) : Prop :=
   IsAlgebraicSpace B S hS Y ∧
@@ -408,7 +411,7 @@ base for `τ` exactly when
 `CategoryTheory.MorphismProperty.IsLocalAtTarget P (τ.precoverage B S hS)`. -/
 @[stacks 03YH "the precoverage"]
 def Topology.precoverage (τ : Topology)
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Precoverage (AlgebraicSpaces B S hS) where
   coverings Y := {R | ∃ (I : Type v)
       (Yi : I → AlgebraicSpaces B S hS) (g : ∀ i, Yi i ⟶ Y),
@@ -422,3 +425,4 @@ add_to_stacks 06EP CategoryTheory.MorphismProperty.IsLocalAtSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

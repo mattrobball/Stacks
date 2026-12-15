@@ -59,11 +59,11 @@ theorem bivariantDivisorIso_comp_zeroSchemePullbackHom {T : Scheme.{u}} (g : T �
     (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤))
-    (e : pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback f g)
+    (e : Limits.pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback f g)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       bivariantBaseChangeMap f g (Stacks.Divisors.zeroScheme T L s).subschemeι) :
@@ -81,33 +81,33 @@ the identification `e` of Remark 0B6Y. -/
 theorem flatPullbackBivariantCap_gysin_naturality_ofInvertible
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (e : pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback f g)
+    (e : Limits.pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback f g)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       bivariantBaseChangeMap f g (Stacks.Divisors.zeroScheme T L s).subschemeι)
-    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback f g)
+    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.fst f g ≫ sX) =
       pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C
       (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback f g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.fst f g ≫ sX) e.hom hbase (k - -(r : ℤ)))
     (α : chowGroup C (g ≫ sY) (k + 1)) :
     properChowPushforward C
         (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           pullback.fst f g ≫ sX) e.hom hbase (k - -(r : ℤ)) hfac

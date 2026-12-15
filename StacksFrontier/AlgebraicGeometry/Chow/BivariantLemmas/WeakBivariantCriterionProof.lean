@@ -122,7 +122,7 @@ morphism to the cap operation at `g`. -/
 private theorem WeakCapRule.properChowPushforward_cap_of_eq (c : WeakCapRule C G sX sY f hf p)
     {T : Scheme.{u}}
     {g g' : T ⟶ Y} [LocallyOfFiniteType g] [LocallyOfFiniteType g'] (hg : g' = g)
-    (hgY : g ≫ sY = g' ≫ sY) (v : pullback f g' ⟶ pullback f g) [IsProper v]
+    (hgY : g ≫ sY = g' ≫ sY) (v : Limits.pullback f g' ⟶ Limits.pullback f g) [IsProper v]
     (hvfst : v ≫ pullback.fst f g = pullback.fst f g')
     (hvsnd : v ≫ pullback.snd f g = pullback.snd f g')
     (hv : v ≫ pullback.fst f g ≫ sX = pullback.fst f g' ≫ sX) (k : ℤ)
@@ -146,7 +146,7 @@ theorem WeakCapRule.cap_add (c : WeakCapRule C G sX sY f hf p) {T : Scheme.{u}} 
   classical
   let Z : ULift.{u} Bool → Scheme.{u} := fun _ ↦ T
   let ι : ∀ _ : ULift.{u} Bool, T ⟶ ∐ Z := fun i ↦ Sigma.ι Z i
-  let ν : (∐ Z) ⟶ T := Sigma.desc fun _ ↦ 𝟙 T
+  let ν : (∐ Z) ⟶ T := Limits.Sigma.desc fun _ ↦ 𝟙 T
   have hιν (i : ULift.{u} Bool) : ι i ≫ ν = 𝟙 T := Sigma.ι_comp_desc _ _
   have : ∀ i, IsOpenImmersion (ι i) := fun i ↦ inferInstanceAs (IsOpenImmersion (Sigma.ι Z i))
   have : ∀ i, IsClosedImmersion (ι i) := fun i ↦ isClosedImmersion_sigmaι Z i
@@ -187,7 +187,7 @@ theorem WeakCapRule.cap_add (c : WeakCapRule C G sX sY f hf p) {T : Scheme.{u}} 
     rw [hsum2, key, key]
     rfl
   -- the pieces of `(T ⊔ T) ×_Y X`
-  let m : ∀ i, pullback f (ι i ≫ ν ≫ g) ⟶ pullback f (ν ≫ g) := fun i ↦
+  let m : ∀ i, Limits.pullback f (ι i ≫ ν ≫ g) ⟶ Limits.pullback f (ν ≫ g) := fun i ↦
     bivariantBaseChangeMap f (ν ≫ g) (ι i)
   have hm (i : ULift.{u} Bool) : m i ≫ pullback.fst f (ν ≫ g) ≫ sX =
       pullback.fst f (ι i ≫ ν ≫ g) ≫ sX :=
@@ -196,9 +196,9 @@ theorem WeakCapRule.cap_add (c : WeakCapRule C G sX sY f hf p) {T : Scheme.{u}} 
       Set.range (m i).base = (pullback.snd f (ν ≫ g)).base ⁻¹' Set.range (ι i).base :=
     range_base_of_isPullback _ (m i) (ι i) _
       (isPullback_bivariantBaseChangeMap f (ν ≫ g) (ι i)).flip
-  have hdisjι : Pairwise fun i j ↦ Disjoint (Set.range (ι i).base) (Set.range (ι j).base) :=
+  have hdisjι : _root_.Pairwise fun i j ↦ Disjoint (Set.range (ι i).base) (Set.range (ι j).base) :=
     pairwise_disjoint_range_sigmaι Z
-  have hdisjm : Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base) := by
+  have hdisjm : _root_.Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base) := by
     intro i j hij
     rw [hrange, hrange]
     exact (hdisjι hij).preimage _
@@ -346,7 +346,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The map `Z ×_Y X ⟶ T ×_Y X` induced by `j : Z ⟶ T`, for a test morphism `b : Z ⟶ Y`
 presented by an equality `j ≫ g₀ = b`. -/
 def baseChangeMapOfComp {Z T : Scheme.{u}} (b : Z ⟶ Y) (j : Z ⟶ T) (g₀ : T ⟶ Y)
-    (hb : j ≫ g₀ = b) : pullback f b ⟶ pullback f g₀ :=
+    (hb : j ≫ g₀ = b) : Limits.pullback f b ⟶ Limits.pullback f g₀ :=
   pullback.map f b f g₀ (𝟙 X) j (𝟙 Y) (by simp) (by simp [hb])
 
 /-- For `j : Z ⟶ T` and `j ≫ g₀ = b`, the square formed by `Z ×_Y X ⟶ Z`, the induced map
@@ -369,17 +369,17 @@ theorem baseChangeMapOfComp_heq {Z T : Scheme.{u}} (a b : Z ⟶ Y) (hab : a = b)
 subscheme `I ⊆ T` and a test morphism `b : Z ⟶ Y` factoring as `I ↪ T ⟶ Y` (through `j`), the
 base change `Z ×_Y X` is the closed subscheme `I.comap (T ×_Y X ⟶ T)` of `T ×_Y X`. -/
 def baseChangeSubschemeIso {T : Scheme.{u}} (g₀ : T ⟶ Y) (I : T.IdealSheafData)
-    (K : (pullback f g₀).IdealSheafData) (hK : I.comap (pullback.snd f g₀) = K)
+    (K : (Limits.pullback f g₀).IdealSheafData) (hK : I.comap (pullback.snd f g₀) = K)
     (b : I.subscheme ⟶ Y) (hb : I.subschemeι ≫ g₀ = b) :
-    pullback f b ≅ K.subscheme :=
+    Limits.pullback f b ≅ K.subscheme :=
   (isPullback_baseChangeMapOfComp f b I.subschemeι g₀ hb).flip.isoIsPullback _ _
-    (Scheme.IdealSheafData.isPullback_subschemeMap_of_comap (pullback.snd f g₀) hK)
+    (AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subschemeMap_of_comap (pullback.snd f g₀) hK)
 
 /-- The isomorphism `baseChangeSubschemeIso` followed by the inclusion of `K.subscheme` into
 `T ×_Y X` is the map `baseChangeMapOfComp` induced by the inclusion `I ↪ T`. -/
 @[reassoc]
 theorem baseChangeSubschemeIso_hom_subschemeι {T : Scheme.{u}} (g₀ : T ⟶ Y)
-    (I : T.IdealSheafData) (K : (pullback f g₀).IdealSheafData)
+    (I : T.IdealSheafData) (K : (Limits.pullback f g₀).IdealSheafData)
     (hK : I.comap (pullback.snd f g₀) = K) (b : I.subscheme ⟶ Y)
     (hb : I.subschemeι ≫ g₀ = b) :
     (baseChangeSubschemeIso f g₀ I K hK b hb).hom ≫ K.subschemeι =
@@ -403,8 +403,8 @@ theorem WeakCapRule.properChowPushforward_cap_heq (w : WeakCapRule C G sX sY f h
     {Z N : Scheme.{u}} {a b : Z ⟶ Y} [LocallyOfFiniteType a] [LocallyOfFiniteType b]
     (hab : a = b) {k k' : ℤ} (hk : k = k') {x : chowGroup C (a ≫ sY) k}
     {y : chowGroup C (b ≫ sY) k'} (hxy : x ≍ y) (sN : N ⟶ C.S) [LocallyOfFiniteType sN]
-    {M M' : N.IdealSheafData} (hM : M = M') (ea : pullback f a ≅ M.subscheme)
-    (eb : pullback f b ≅ M'.subscheme) (ua : pullback f a ⟶ N) (ub : pullback f b ⟶ N)
+    {M M' : N.IdealSheafData} (hM : M = M') (ea : Limits.pullback f a ≅ M.subscheme)
+    (eb : Limits.pullback f b ≅ M'.subscheme) (ua : Limits.pullback f a ⟶ N) (ub : Limits.pullback f b ⟶ N)
     (hua : ea.hom ≫ M.subschemeι = ua) (hub : eb.hom ≫ M'.subschemeι = ub) (hu : ua ≍ ub)
     (hba : ea.hom ≫ (M.subschemeι ≫ sN) = pullback.fst f a ≫ sX)
     (hbb : eb.hom ≫ (M'.subschemeι ≫ sN) = pullback.fst f b ≫ sX)
@@ -461,15 +461,15 @@ bundle is trivial. -/
 theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C) sX sY f hf p) :
     ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (L : T.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-        (pullback f g).ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+        (Limits.pullback f g).ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
       (s : Γ(L, ⊤)) (k : ℤ),
       let D := Stacks.Divisors.zeroScheme T L s
       let L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L
       let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
-      let E := Stacks.Divisors.zeroScheme (pullback f g) L' s'
-      ∀ (e : pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
+      let E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s'
+      ∀ (e : Limits.pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
         (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f g D.subschemeι)
         (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f g ≫ sX) =
           pullback.fst f (D.subschemeι ≫ g) ≫ sX)
@@ -485,7 +485,7 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
               (by omega : (k + 1) - p = (k - p) + 1)) (w.cap g (k + 1) α)) := by
   intro T g₀ _ L _ _ s k D L' s' E e he hbase hfac α
   -- the diagram of Tag 0F97 for `s` read in `𝒪_T ⊗ ℒ`, and the two reductions of Tag 0F99
-  let R0 := decomposition T (Scheme.unitModule T) L (unitTensorSection T L s)
+  let R0 := decomposition T (AlgebraicGeometry.Scheme.unitModule T) L (unitTensorSection T L s)
   let RT := principalReductionOfDecomposition R0 (Iso.refl _) C (g₀ ≫ sY) L s
     (unitTensorUnitor T L) (zeroScheme_unitTensorSection T L s)
   have hsq := isPullback_bivariantBaseChangeMap f g₀ RT.g
@@ -501,15 +501,15 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
   have : LocallyOfFiniteType (RP.g ≫ pullback.fst f g₀ ≫ sX) := inferInstance
   have : LocallyOfFiniteType RP.branchStructureMorphism := inferInstance
   -- the principal divisor `D'' = Z(t)` upstairs and its base change `E''`
-  let D₂ := Stacks.Divisors.zeroScheme RT.X' (Scheme.unitModule RT.X') RT.s'
-  let E₂ := Stacks.Divisors.zeroScheme (pullback f (RT.g ≫ g₀))
-    ((Scheme.Modules.pullback (pullback.snd f (RT.g ≫ g₀))).obj (Scheme.unitModule RT.X'))
+  let D₂ := Stacks.Divisors.zeroScheme RT.X' (AlgebraicGeometry.Scheme.unitModule RT.X') RT.s'
+  let E₂ := Stacks.Divisors.zeroScheme (Limits.pullback f (RT.g ≫ g₀))
+    ((Scheme.Modules.pullback (pullback.snd f (RT.g ≫ g₀))).obj (AlgebraicGeometry.Scheme.unitModule RT.X'))
     (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f (RT.g ≫ g₀))
-      (Scheme.unitModule RT.X') RT.s')
+      (AlgebraicGeometry.Scheme.unitModule RT.X') RT.s')
   have hE'' : D₂.comap (pullback.snd f (RT.g ≫ g₀)) = E₂ :=
     (Stacks.Divisors.zeroScheme_pullback (pullback.snd f (RT.g ≫ g₀))
-      (Scheme.unitModule RT.X') RT.s').symm
-  obtain ⟨e₃, he₃⟩ : ∃ e₃ : pullback f (D₂.subschemeι ≫ (RT.g ≫ g₀)) ≅ E₂.subscheme,
+      (AlgebraicGeometry.Scheme.unitModule RT.X') RT.s').symm
+  obtain ⟨e₃, he₃⟩ : ∃ e₃ : Limits.pullback f (D₂.subschemeι ≫ (RT.g ≫ g₀)) ≅ E₂.subscheme,
       e₃.hom ≫ E₂.subschemeι = bivariantBaseChangeMap f (RT.g ≫ g₀) D₂.subschemeι :=
     ⟨baseChangeSubschemeIso f (RT.g ≫ g₀) _ _ hE'' _ rfl,
       baseChangeSubschemeIso_hom_subschemeι f (RT.g ≫ g₀) _ _ hE'' _ rfl⟩
@@ -521,10 +521,10 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
     simp [bivariantBaseChangeMap]
   have htriv : AlgebraicGeometry.SheafOfModules.IsTrivial D₂.subscheme.sheaf.obj
       D₂.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback D₂.subschemeι).obj (Scheme.unitModule RT.X')) :=
-    ⟨Scheme.Modules.pullbackUnitIso _⟩
+      ((Scheme.Modules.pullback D₂.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule RT.X')) :=
+    ⟨AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _⟩
   -- the restricted condition (3) at `D''`
-  have h3 := w.gysin_naturality_of_isTrivial (RT.g ≫ g₀) (Scheme.unitModule RT.X') RT.s'
+  have h3 := w.gysin_naturality_of_isTrivial (RT.g ≫ g₀) (AlgebraicGeometry.Scheme.unitModule RT.X') RT.s'
     (k + 1) htriv e₃ he₃ hbase₃ (properPushforwardDescends C _ _ _ _ _)
     (flatPullbackChow C ((RT.g ≫ g₀) ≫ sY) (g₀ ≫ sY) RT.g (by simp [Category.assoc]) 1
       RT.g_relativeDimension (k + 1) (flatPullbackDescends C _ _ _ _ _ _ _) α)
@@ -549,7 +549,7 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
       (RT.g ≫ g₀) = RT.p ≫ (D.subschemeι ≫ g₀) := by
     rw [← Category.assoc, ← Category.assoc]
     exact congrArg (fun m => m ≫ g₀) RT.comm
-  obtain ⟨e₂, he₂⟩ : ∃ e₂ : pullback f (RT.p ≫ (D.subschemeι ≫ g₀)) ≅ RP.branch.subscheme,
+  obtain ⟨e₂, he₂⟩ : ∃ e₂ : Limits.pullback f (RT.p ≫ (D.subschemeι ≫ g₀)) ≅ RP.branch.subscheme,
       e₂.hom ≫ RP.branch.subschemeι =
         baseChangeMapOfComp f (RT.p ≫ (D.subschemeι ≫ g₀)) RT.branch.subschemeι (RT.g ≫ g₀)
           hm :=
@@ -605,7 +605,7 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
   have hyy : flatPullbackChow C ((RT.p ≫ (D.subschemeι ≫ g₀)) ≫ sY) ((D.subschemeι ≫ g₀) ≫ sY)
         RT.p (by simp [Category.assoc]) 1 RT.p_relativeDimension k
         (flatPullbackDescends C _ _ _ _ _ _ _) (gysinChowOfInvertible C (g₀ ≫ sY) k L s α) ≍
-      (canonicalGysinSystem C).onChow ((RT.g ≫ g₀) ≫ sY) (Scheme.unitModule RT.X') RT.s' (k + 1)
+      (canonicalGysinSystem C).onChow ((RT.g ≫ g₀) ≫ sY) (AlgebraicGeometry.Scheme.unitModule RT.X') RT.s' (k + 1)
         (flatPullbackChow C ((RT.g ≫ g₀) ≫ sY) (g₀ ≫ sY) RT.g (by simp [Category.assoc]) 1
           RT.g_relativeDimension (k + 1) (flatPullbackDescends C _ _ _ _ _ _ _) α) := by
     refine HEq.trans ?_ (HEq.trans (heq_of_eq h4T.symm) ?_)
@@ -642,12 +642,12 @@ theorem WeakCapRule.gysin_naturality (w : WeakCapRule C (canonicalGysinSystem C)
   refine (heq_of_eq h3).trans ?_
   -- condition (2) along `ρ`, and the two presentations of the Gysin map of `E''`
   refine gysinChowOfInvertible_heq_of_eq C hsN.symm (by omega) _ _
-    (Scheme.Modules.pullbackUnitIso (pullback.snd f (RT.g ≫ g₀))) (hE''.symm.trans hRPbr.symm) ?_
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (pullback.snd f (RT.g ≫ g₀))) (hE''.symm.trans hRPbr.symm) ?_
     (hq'i := (inferInstance : LocallyOfFiniteType (RP.g ≫ pullback.fst f g₀ ≫ sX)))
     (hqi := inferInstanceAs (LocallyOfFiniteType (pullback.fst f (RT.g ≫ g₀) ≫ sX)))
     (hMi := Stacks.Divisors.pullback_isInvertible (pullback.snd f (RT.g ≫ g₀))
-      (Scheme.unitModule RT.X'))
-    (hNi := AlgebraicGeometry.Scheme.Modules.isInvertible_unitModule (pullback f (RT.g ≫ g₀)))
+      (AlgebraicGeometry.Scheme.unitModule RT.X'))
+    (hNi := AlgebraicGeometry.Scheme.Modules.isInvertible_unitModule (Limits.pullback f (RT.g ≫ g₀)))
   refine (cast_heq _ _).trans (h2ρ.trans ?_)
   exact flatPullbackChowOfRelativeDimension_heq_of_eq C hsN.symm rfl rfl _ _ rfl _ _ (by omega)
     (cast_heq _ _).symm

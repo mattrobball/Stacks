@@ -23,6 +23,7 @@ the pushforward along `ψ`.
   hom-set bijections of two adjunctions with the same right adjoint.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -30,6 +31,7 @@ open CategoryTheory
 universe v v₁ v₂ u₁ u₂ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
@@ -47,10 +49,10 @@ as soon as the two maps of rings are compatible with the unit and the counit: th
 The unit and the counit of the adjunction are restriction along the counit and the unit of
 `F ⊣ G`. This is the presheaf version of `SheafOfModules.pushforwardPushforwardAdj`. -/
 noncomputable def pushforwardPushforwardAdjunction :
-    pushforward.{v} φ ⊣ pushforward.{v} ψ :=
+    PresheafOfModules.pushforward.{v} φ ⊣ PresheafOfModules.pushforward.{v} ψ :=
   Adjunction.mkOfUnitCounit
     { unit :=
-        { app := fun M => homMk (Functor.whiskerRight (NatTrans.op adj.counit) M.presheaf)
+        { app := fun M => PresheafOfModules.homMk (Functor.whiskerRight (NatTrans.op adj.counit) M.presheaf)
             (fun U r m => by
               have h₁ := congrArg (fun k => (k.app U).hom r) H₁
               refine (M.map_smul (adj.counit.app U.unop).op r m).trans ?_
@@ -61,7 +63,7 @@ noncomputable def pushforwardPushforwardAdjunction :
             ext U m
             exact (CategoryTheory.congr_fun (f.naturality (adj.counit.app U.unop).op) m).symm }
       counit :=
-        { app := fun N => homMk (Functor.whiskerRight (NatTrans.op adj.unit) N.presheaf)
+        { app := fun N => PresheafOfModules.homMk (Functor.whiskerRight (NatTrans.op adj.unit) N.presheaf)
             (fun V s n => by
               have h₂ := congrArg (fun k => (k.app V).hom s) H₂
               refine (N.map_smul (adj.unit.app V.unop).op _ n).trans ?_
@@ -78,7 +80,7 @@ noncomputable def pushforwardPushforwardAdjunction :
         rw [← Functor.map_comp, ← op_comp,
           show F.map (adj.unit.app V.unop) ≫ adj.counit.app (F.obj V.unop) = 𝟙 _ from
             adj.left_triangle_components V.unop]
-        simp only [Functor.id_obj, presheaf_obj_coe, op_id, CategoryTheory.Functor.map_id,
+        simp only [Functor.id_obj, PresheafOfModules.presheaf_obj_coe, op_id, CategoryTheory.Functor.map_id,
           AddCommGrpCat.hom_id]
         rfl
       right_triangle := by
@@ -87,13 +89,14 @@ noncomputable def pushforwardPushforwardAdjunction :
         change (N.presheaf.map (G.map (adj.counit.app U.unop)).op ≫
           N.presheaf.map (adj.unit.app (G.obj U.unop)).op) n = n
         rw [← Functor.map_comp, ← op_comp, adj.right_triangle_components]
-        simp only [Functor.id_obj, presheaf_obj_coe, op_id, CategoryTheory.Functor.map_id,
+        simp only [Functor.id_obj, PresheafOfModules.presheaf_obj_coe, op_id, CategoryTheory.Functor.map_id,
           AddCommGrpCat.hom_id]
         rfl }
 
 end PresheafOfModules
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- For two left adjoints of the same functor, the inverse of the hom-set bijection of the first
 adjunction is that of the second preceded by the canonical isomorphism between the two left
@@ -101,10 +104,11 @@ adjoints. -/
 theorem homEquiv_symm_eq_leftAdjointUniq_hom_app_comp {C D : Type*} [Category C] [Category D]
     {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G) {X : C} {Y : D} (f : X ⟶ G.obj Y) :
     (adj1.homEquiv X Y).symm f =
-      (leftAdjointUniq adj1 adj2).hom.app X ≫ (adj2.homEquiv X Y).symm f := by
-  rw [homEquiv_counit, homEquiv_counit, ← leftAdjointUniq_hom_app_counit adj1 adj2,
-    ← Category.assoc, ← Category.assoc, ← (leftAdjointUniq adj1 adj2).hom.naturality]
+      (Adjunction.leftAdjointUniq adj1 adj2).hom.app X ≫ (adj2.homEquiv X Y).symm f := by
+  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, ← Adjunction.leftAdjointUniq_hom_app_counit adj1 adj2,
+    ← Category.assoc, ← Category.assoc, ← (Adjunction.leftAdjointUniq adj1 adj2).hom.naturality]
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

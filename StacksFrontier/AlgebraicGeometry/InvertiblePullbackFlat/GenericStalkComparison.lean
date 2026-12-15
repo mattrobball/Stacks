@@ -45,17 +45,19 @@ not.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y] (x : X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (x : X)
 
-omit [IsIntegral Y] in
+omit [AlgebraicGeometry.IsIntegral Y] in
 /-- **The local ring of the base embeds in the function field of the source.** The map
 `𝒪_{Y, f x} → 𝒪_{X, x}` is faithfully flat for a flat `f`, hence injective, and
 `𝒪_{X, x} → K(X)` is a fraction-field embedding for an integral `X`. -/
@@ -149,3 +151,4 @@ theorem stalkFiberBotToGenericStalk_algebraMap_base (b : ↑(Y.presheaf.stalk (f
 end AlgebraicGeometry
 
 end
+end Stacks

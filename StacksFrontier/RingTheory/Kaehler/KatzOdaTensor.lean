@@ -35,25 +35,28 @@ which is the shape in which [Stacks, Tag 0FUM] uses them: there the coefficient 
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable (A M : Type u) [CommRing A] [AddCommGroup M] [Module A M]
 
 /-- Induction on `⋀ᵏ M` from the generators `ιMulti A k m`. -/
 private theorem induction_ιMulti {k : ℕ} {P : ⋀[A]^k M → Prop} (x : ⋀[A]^k M)
-    (mem : ∀ m, P (ιMulti A k m)) (zero : P 0) (add : ∀ x y, P x → P y → P (x + y))
+    (mem : ∀ m, P (exteriorPower.ιMulti A k m)) (zero : P 0) (add : ∀ x y, P x → P y → P (x + y))
     (smul : ∀ (c : A) x, P x → P (c • x)) : P x := by
   refine Submodule.span_induction (fun _ ⟨m, h⟩ => h ▸ mem m) zero (fun x y _ _ => add x y)
-    (fun c x _ => smul c x) (?_ : x ∈ Submodule.span A (Set.range (ιMulti A k)))
-  rw [ιMulti_span]; trivial
+    (fun c x _ => smul c x) (?_ : x ∈ Submodule.span A (Set.range (exteriorPower.ιMulti A k)))
+  rw [exteriorPower.ιMulti_span]; trivial
 
 end exteriorPower
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
   [Algebra R B] [IsScalarTower R A B]
@@ -61,7 +64,7 @@ variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [
 /-- `(⋀ᵏ ι) (1 ⊗ a) = a`, pulled back: the image in `⋀ᵏ_B Ω_{B/R}` of the base change of a form
 `a ∈ ⋀ᵏ_A Ω_{A/R}` is its restriction `mapExteriorPower R A B k a`. -/
 theorem map_tensorBaseChange_one_tmul (k : ℕ) (a : ⋀[A]^k (Ω[A⁄R])) :
-    exteriorPower.map k (mapBaseChange R A B)
+    exteriorPower.map k (KaehlerDifferential.mapBaseChange R A B)
         (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ a)) =
       mapExteriorPower R A B k a := by
   induction a using exteriorPower.induction_ιMulti with
@@ -70,7 +73,7 @@ theorem map_tensorBaseChange_one_tmul (k : ℕ) (a : ⋀[A]^k (Ω[A⁄R])) :
       mapExteriorPower_ιMulti]
     congr 1
     funext i
-    simp [mapBaseChange_tmul]
+    simp [KaehlerDifferential.mapBaseChange_tmul]
   | zero => simp
   | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
   | smul c x hx =>
@@ -99,15 +102,15 @@ theorem gradedMulAux_tmul (k : ℕ) (Q : Type u) [AddCommGroup Q] [Module B Q] [
 /-- **The graded pieces as tensor products over `A`**: `a ⊗ [η] ↦ [a ∧ η]`,
 `⋀ᵏ_A Ω_{A/R} ⊗_A (⋀ᵐ Ω_{B/R} / F^1) ⟶ F^k ⋀ⁿ Ω_{B/R} / F^{k+1}` for `k + m = n`. -/
 noncomputable def gradedMul {k m n : ℕ} (h : k + m = n) :
-    ⋀[A]^k (Ω[A⁄R]) ⊗[A] exteriorPower.wedgeZeroGraded (mapBaseChange R A B) m →ₗ[A]
-      exteriorPower.wedgeGraded (mapBaseChange R A B) k n :=
-  ((exteriorPower.gradedLeftMul (mapBaseChange R A B) h).restrictScalars A).comp
+    ⋀[A]^k (Ω[A⁄R]) ⊗[A] exteriorPower.wedgeZeroGraded (KaehlerDifferential.mapBaseChange R A B) m →ₗ[A]
+      exteriorPower.wedgeGraded (KaehlerDifferential.mapBaseChange R A B) k n :=
+  ((exteriorPower.gradedLeftMul (KaehlerDifferential.mapBaseChange R A B) h).restrictScalars A).comp
     (gradedMulAux R A B k _).toLinearMap
 
 /-- `gradedMul` sends `a ⊗ q` to `gradedLeftMul (baseChangeEquiv (1 ⊗ a) ⊗ q)`. -/
 theorem gradedMul_tmul {k m n : ℕ} (h : k + m = n) (a : ⋀[A]^k (Ω[A⁄R]))
-    (q : exteriorPower.wedgeZeroGraded (mapBaseChange R A B) m) :
-    gradedMul R A B h (a ⊗ₜ q) = exteriorPower.gradedLeftMul (mapBaseChange R A B) h
+    (q : exteriorPower.wedgeZeroGraded (KaehlerDifferential.mapBaseChange R A B) m) :
+    gradedMul R A B h (a ⊗ₜ q) = exteriorPower.gradedLeftMul (KaehlerDifferential.mapBaseChange R A B) h
       (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ a) ⊗ₜ q) := by
   rw [gradedMul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, gradedMulAux_tmul]
   rfl
@@ -118,3 +121,4 @@ theorem gradedMul_bijective [Algebra.FormallySmooth A B] {k m n : ℕ} (h : k + 
   (gradedLeftMul_bijective R A B h).comp (gradedMulAux R A B k _).bijective
 
 end KaehlerDifferential
+end Stacks

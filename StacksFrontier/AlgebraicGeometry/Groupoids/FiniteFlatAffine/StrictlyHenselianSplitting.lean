@@ -51,9 +51,10 @@ along the integral extension `C' ⊆ A'` (Tag 03BJ for `G'`).
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
 
@@ -84,8 +85,8 @@ theorem surjective_globalEvaluation_objects (G : GroupoidScheme S) [IsAffine G.o
     [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
     [IsFiniteLocallyFree G.target.left] (u : G.objects.left)
     (hu : ((objectsToInvariantSpectrum G).base u).asIdeal.IsMaximal) :
-    Function.Surjective (G.objects.left.globalEvaluation u).hom :=
-  G.objects.left.surjective_globalEvaluation u (isMaximal_toSpecΓ_base_of_isMaximal G u hu)
+    Function.Surjective ((AlgebraicGeometry.Scheme.globalEvaluation G.objects.left u)).hom :=
+  (AlgebraicGeometry.Scheme.surjective_globalEvaluation G.objects.left u (isMaximal_toSpecΓ_base_of_isMaximal G u hu))
 
 /-! ### Closed points of the object scheme upstairs -/
 
@@ -126,7 +127,7 @@ the residue field of its image. -/
 theorem surjective_globalEvaluation_base_mapObjects (u' : G'.objects.left)
     (hu' : (objectsToInvariantSpectrum G).base (F.mapObjects.left.base u') =
       (IsLocalRing.closedPoint (invariantRing G) : Spec (.of (invariantRing G)))) :
-    Function.Surjective (G.objects.left.globalEvaluation (F.mapObjects.left.base u')).hom :=
+    Function.Surjective ((AlgebraicGeometry.Scheme.globalEvaluation G.objects.left (F.mapObjects.left.base u'))).hom :=
   surjective_globalEvaluation_objects G _ (by
     rw [hu']
     exact isMaximal_asIdeal_closedPoint)
@@ -139,7 +140,7 @@ The composite `A ⟶ κ(u) ⟶ κ(u')` is surjective: the first map because `u` 
 theorem surjective_globalEvaluation_mapObjects (u' : G'.objects.left)
     (hu' : (objectsToInvariantSpectrum G).base (F.mapObjects.left.base u') =
       (IsLocalRing.closedPoint (invariantRing G) : Spec (.of (invariantRing G)))) :
-    Function.Surjective (G'.objects.left.globalEvaluation u').hom :=
+    Function.Surjective ((AlgebraicGeometry.Scheme.globalEvaluation G'.objects.left u')).hom :=
   surjective_globalEvaluation_comp F.mapObjects.left u'
     (surjective_globalEvaluation_base_mapObjects F u' hu')
     (bijective_residueFieldMap_mapObjects_of_strictlyHenselian F u' hu').surjective
@@ -185,10 +186,10 @@ private theorem comap_subtype_toSpecΓ_base_symm (p' : Spec (.of (invariantRing 
     (q : PrimeSpectrum Γ(G'.objects.left, ⊤))
     (hq : PrimeSpectrum.comap (invariantRing G').subtype q = p') :
     (objectsToInvariantSpectrum G').base
-      (G'.objects.left.carrierEquivPrimeSpectrum.symm q) = p' := by
+      ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left).symm q) = p' := by
   rwa [objectsToInvariantSpectrum_base, show G'.objects.left.isoSpec.hom.base
-      (G'.objects.left.carrierEquivPrimeSpectrum.symm q) = q from
-    G'.objects.left.carrierEquivPrimeSpectrum.apply_symm_apply q]
+      ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left).symm q) = q from
+    (AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left).apply_symm_apply q]
 
 /-- **The "Claim" of [Stacks Project, Tag 0DT9], at the level of rings.** If the invariant ring
 `C` is strictly henselian and `p'` is a point of `Spec C'` over the closed point of `Spec C`,
@@ -251,9 +252,9 @@ theorem exists_algEquiv_prod_appTop_of_strictlyHenselian
     · rw [hcp] at hq
       exact Ideal.isMaximal_of_radical_map_isMaximal_le
         (IsLocalRing.maximalIdeal.isMaximal (invariantRing G)) q.asIdeal hq
-    · set u' := G'.objects.left.carrierEquivPrimeSpectrum.symm q
+    · set u' := (AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left).symm q
       have hbase : G'.objects.left.toSpecΓ.base u' = q :=
-        G'.objects.left.carrierEquivPrimeSpectrum.apply_symm_apply q
+        (AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left).apply_symm_apply q
       have hfib : (objectsToInvariantSpectrum G').base u' = p' :=
         comap_subtype_toSpecΓ_base_symm p' q
           ((PrimeSpectrum.comap_eq_iff_radical_map_le _ hp'max q).mpr hq)
@@ -276,3 +277,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

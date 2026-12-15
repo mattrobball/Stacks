@@ -49,6 +49,7 @@ All in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -59,15 +60,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open HomSituation CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section BaseChangeHom
 
@@ -134,8 +136,8 @@ variable {I : Type u} [SmallCategory I] [IsFiltered I] (E : I ⥤ Modules.{u, u}
 /-- A finite direct sum of modules of finite presentation on an algebraic space is of finite
 presentation. -/
 theorem isFinitePresentationOnSite_sigma {ι : Type u} [Finite ι]
-    (M : ι → Modules.{u, u} B S hS X.obj X.property) (h : ∀ i, (M i).IsFinitePresentationOnSite) :
-    (∐ M).IsFinitePresentationOnSite :=
+    (M : ι → Modules.{u, u} B S hS X.obj X.property) (h : ∀ i, (SheafOfModules.IsFinitePresentationOnSite (M i))) :
+    (SheafOfModules.IsFinitePresentationOnSite (∐ M)) :=
   @SheafOfModules.isFinitePresentationOnSite_coproduct _ _ _ _ inferInstance
     (Abelian.hasZeroObject) (@hasFiniteCoproducts_of_hasFiniteBiproducts _ _ _
       Abelian.hasFiniteBiproducts) ι _ M _ h
@@ -147,15 +149,15 @@ noncomputable abbrev relSource (𝒮 : Finset (Σ i, R i)) : Modules.{u, u} B S 
 omit [SmallCategory I] [IsFiltered I] in
 /-- The direct sum of the sources of finitely many relations is of finite presentation when each
 source is. -/
-theorem isFinitePresentationOnSite_relSource (h : ∀ i r, (P i r).IsFinitePresentationOnSite)
-    (𝒮 : Finset (Σ i, R i)) : (relSource P 𝒮).IsFinitePresentationOnSite :=
+theorem isFinitePresentationOnSite_relSource (h : ∀ i r, (SheafOfModules.IsFinitePresentationOnSite (P i r)))
+    (𝒮 : Finset (Σ i, R i)) : (SheafOfModules.IsFinitePresentationOnSite (relSource P 𝒮)) :=
   isFinitePresentationOnSite_sigma _ fun x => h x.val.1 x.val.2
 
 
 /-- The morphism from the direct sum of the sources of finitely many relations to the colimit of
 the system. -/
 noncomputable def relMap (𝒮 : Finset (Σ i, R i)) : relSource P 𝒮 ⟶ colimit E :=
-  Sigma.desc fun x => κ x.val.1 x.val.2 ≫ colimit.ι E x.val.1
+  Limits.Sigma.desc fun x => κ x.val.1 x.val.2 ≫ colimit.ι E x.val.1
 
 /-- The inclusion of the source of one relation into the direct sum. -/
 noncomputable def relι (𝒮 : Finset (Σ i, R i)) (x : 𝒮) : P x.val.1 x.val.2 ⟶ relSource P 𝒮 :=
@@ -171,7 +173,7 @@ theorem relι_relMap (𝒮 : Finset (Σ i, R i)) (x : 𝒮) :
 /-- The inclusion of the direct sum over a smaller set of relations. -/
 noncomputable def relIncl {𝒮 𝒮' : Finset (Σ i, R i)} (h : 𝒮 ⊆ 𝒮') :
     relSource P 𝒮 ⟶ relSource P 𝒮' :=
-  Sigma.desc fun x => Sigma.ι (fun x : 𝒮' => P x.val.1 x.val.2) ⟨x.val, h x.property⟩
+  Limits.Sigma.desc fun x => Sigma.ι (fun x : 𝒮' => P x.val.1 x.val.2) ⟨x.val, h x.property⟩
 
 omit [IsFiltered I] in
 /-- The maps out of the direct sums of the sources of the relations are compatible with the
@@ -260,7 +262,7 @@ section Core
 attribute [local instance 6000] hasCoproduct_of_hasBiproduct
 
 variable (hc : ModulePushforwardCoherence B S hS) {T : BigFppfOver B S hS}
-  (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) {X : AlgebraicSpaces B S hS}
+  (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ (schemeSpaceFunctor B S hS).obj T) (G : Modules.{u, u} B S hS X.obj X.property)
   {I : Type u} [SmallCategory I] [IsFiltered I] (E : I ⥤ Modules.{u, u} B S hS X.obj X.property)
   {F : Modules.{u, u} B S hS X.obj X.property} (π : E ⟶ (Functor.const I).obj F)
@@ -340,7 +342,7 @@ variable {X : AlgebraicSpaces B S hS} {A : Type u} (Gs : A → Modules.{u, u} B 
 maps. -/
 def partialSums : Finset (Discrete A) ⥤ Modules.{u, u} B S hS X.obj X.property where
   obj J := ∐ fun x : J => Gs x.val.as
-  map {J J'} h := Sigma.desc fun x => Sigma.ι (fun x : J' => Gs x.val.as) ⟨x.val,
+  map {J J'} h := Limits.Sigma.desc fun x => Sigma.ι (fun x : J' => Gs x.val.as) ⟨x.val,
       h.down.down x.property⟩
   map_id J := Sigma.hom_ext _ _ fun x => by simp
   map_comp f g := Sigma.hom_ext _ _ fun x => by simp
@@ -353,7 +355,7 @@ theorem partialSums_obj (J : Finset (Discrete A)) :
 /-- The morphisms out of the finite partial direct sums induced by a family of morphisms. -/
 def partialSumsDesc {F : Modules.{u, u} B S hS X.obj X.property} (ps : ∀ a, Gs a ⟶ F) :
     partialSums Gs ⟶ (Functor.const (Finset (Discrete A))).obj F where
-  app J := Sigma.desc fun x => ps x.val.as
+  app J := Limits.Sigma.desc fun x => ps x.val.as
   naturality J J' h := Sigma.hom_ext _ _ fun x => by simp [partialSums]
 
 /-- A morphism killed by the family `ps` is killed by the induced morphisms out of the partial
@@ -371,25 +373,25 @@ theorem eq_zero_of_partialSumsDesc_comp {F : Modules.{u, u} B S hS X.obj X.prope
   exact (Category.assoc _ _ _).trans ((congrArg _ (hg _)).trans comp_zero)
 
 variable (hc : ModulePushforwardCoherence B S hS) {T : BigFppfOver B S hS}
-  (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (f : X ⟶ (schemeSpaceFunctor B S hS).obj T) (G : Modules.{u, u} B S hS X.obj X.property)
 
 /-- The kernels of the finite partial sums of generators are generated by modules of finite
 presentation. -/
 theorem exists_relations_partialSumsDesc (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (ps : ∀ a, Gs a ⟶ F)
-    (hE : ∀ J : Finset (Discrete A), ((partialSums Gs).obj J).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (ps : ∀ a, Gs a ⟶ F)
+    (hE : ∀ J : Finset (Discrete A), (SheafOfModules.IsFinitePresentationOnSite ((partialSums Gs).obj J)))
     (J : Finset (Discrete A)) :
     ∃ (R : Type u) (P : R → Modules.{u, u} B S hS X.obj X.property)
       (κ : ∀ r, P r ⟶ (partialSums Gs).obj J)
       (hκπ : ∀ r, κ r ≫ (partialSumsDesc Gs ps).app J = 0),
-      (∀ r, (P r).IsFinitePresentationOnSite) ∧
+      (∀ r, (SheafOfModules.IsFinitePresentationOnSite (P r))) ∧
         ∀ {N : Modules.{u, u} B S hS X.obj X.property} (g : kernel
             ((partialSumsDesc Gs ps).app J) ⟶ N),
           (∀ r, kernel.lift _ (κ r) (hκπ r) ≫ g = 0) → g = 0 := by
   have := hE J
-  have : (((Functor.const (Finset (Discrete A))).obj F).obj J).IsQuasicoherentOnSite := hF
+  have : (SheafOfModules.IsQuasicoherentOnSite (((Functor.const (Finset (Discrete A))).obj F).obj J)) := hF
   have hK := isQuasicoherentOnSite_kernel_of_quasicoherent B S hS X.obj X.property
     ((partialSumsDesc Gs ps).app J)
   obtain ⟨Iᵣ, _, -, D, φ, hD, ⟨hcol⟩⟩ :=
@@ -409,10 +411,10 @@ theorem isAffineRepresentedOver_baseChangeHomFunctor_colimit_partialSums
     (hb : ∀ J : Finset (Discrete A), IsAffineFinitePresentationAlgebraicSpaceOver
       ((schemeSpaceFunctor B S hS).obj T) (baseChangeHomFunctor f hc G ((partialSums Gs).obj J)))
     {lam : Cardinal.{u}} (hlam : lam < B.cutoff) (hA : #A ≤ lam) (h0 : ℵ₀ ≤ lam) :
-    IsAffineRepresentedOver T (max lam ((BigFppfOver.toScheme B S hS).obj T).size)
+    IsAffineRepresentedOver T (max lam (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)))
       (baseChangeHomFunctor f hc G (colimit (partialSums Gs))) := by
   have hst : ∀ J : (Finset (Discrete A))ᵒᵖ, IsAffineRepresentedOver T
-      ((BigFppfOver.toScheme B S hS).obj T).size
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))
       ((moduleHomOverSystem hc (partialSums Gs) G ⋙
         (Functor.whiskeringLeft _ _ (Type (u + 1))).obj (baseChangeOver f).op).obj J) :=
     fun J => IsAffineRepresentedOver.of_isAffineFinitePresentation hT (hb J.unop)
@@ -429,7 +431,7 @@ theorem isAffineRepresentedOver_baseChangeHomFunctor_colimit_partialSums
     rw [Cardinal.mk_congr (⟨Discrete.as, Discrete.mk, fun _ => rfl, fun _ => rfl⟩ :
       Discrete A ≃ A)]
     exact hA
-  have hsize : ((BigFppfOver.toScheme B S hS).obj T).size < B.cutoff := T.left.property
+  have hsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) < B.cutoff := T.left.property
   have h := IsAffineRepresentedOver.of_isLimit_of_bounded _ hst
     (max_lt (hI.trans_lt hlam) hsize) _ hlim
   exact h.mono <| max_le (h0.trans (le_max_left _ _)) <| (Cardinal.mul_le_max _ _).trans <|
@@ -442,14 +444,14 @@ If the relative Hom functors into `G` out of the modules of finite presentation 
 spaces affine and of finite presentation over `T`, then the relative Hom functor out of `F` is
 represented by an affine scheme of size at most `2 ^ 2 ^ max (max μ ℵ₀) (size T)`. -/
 theorem isAffineRepresentedOver_baseChangeHomFunctor_of_isEtaleLocallyGeneratedBelow
-    (hb : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsFinitePresentationOnSite →
+    (hb : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsFinitePresentationOnSite M) →
       IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T)
         (baseChangeHomFunctor f hc G M))
     (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hgen : IsEtaleLocallyGeneratedBelow B S hS μ F) :
     IsAffineRepresentedOver T ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-      max (max μ ℵ₀) ((BigFppfOver.toScheme B S hS).obj T).size)
+      max (max μ ℵ₀) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)))
       (baseChangeHomFunctor f hc G F) := by
   classical
   have hqcT : IsQuasiCompactSpace B S hS ((schemeSpaceFunctor B S hS).obj T).obj :=
@@ -467,10 +469,10 @@ theorem isAffineRepresentedOver_baseChangeHomFunctor_of_isEtaleLocallyGeneratedB
   obtain ⟨A, Gs, hGs, ps, hA, hps⟩ :=
     exists_isFinitePresentation_family_of_isEtaleLocallyGeneratedBelow B S hS X.property hqc F
       hM hgen
-  have hGs' : ∀ a, (Gs a).IsFinitePresentationOnSite := fun a =>
+  have hGs' : ∀ a, (SheafOfModules.IsFinitePresentationOnSite (Gs a)) := fun a =>
     have := hGs a
     FpAssembly.isFinitePresentationOnSite_of_isFinitePresentation (Gs a)
-  have hE : ∀ J : Finset (Discrete A), ((partialSums Gs).obj J).IsFinitePresentationOnSite :=
+  have hE : ∀ J : Finset (Discrete A), (SheafOfModules.IsFinitePresentationOnSite ((partialSums Gs).obj J)) :=
     fun J => isFinitePresentationOnSite_sigma _ fun x => hGs' x.val.as
   have hrel := exists_relations_partialSumsDesc Gs hqc hqs F hF ps hE
   choose R P κ hκπ hP hκ using hrel
@@ -496,7 +498,7 @@ theorem homFunctor_eq_baseChangeHomFunctor (s : HomSituation B S hS)
 
 /-- The situation obtained by replacing the source module by another quasi-coherent module. -/
 abbrev withSource (s : HomSituation B S hS) (M : Modules.{u, u} B S hS s.X.obj s.X.property)
-    (hM : M.IsQuasicoherentOnSite) : HomSituation B S hS :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) : HomSituation B S hS :=
   { s with F := M, quasicoherent_F := hM }
 
 /-- Let `f` be of finite presentation and `G` of finite presentation, flat over the base, with
@@ -506,11 +508,11 @@ presentation is an algebraic space affine and of finite presentation over the ba
 `Hom(F, G)` is an algebraic space affine over the base. -/
 theorem isAffineAlgebraicSpaceOverBase_of_isEtaleLocallyGeneratedBelow
     (hb : ∀ v : HomSituation B S hS, IsFinitePresentation B S hS v.f.hom →
-      v.F.IsFinitePresentationOnSite → v.G.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite v.F) → (SheafOfModules.IsFinitePresentationOnSite v.G) →
       IsFlatOver B S hS v.X.property v.f.hom v.G → HasProperSupportOver v.f v.G →
       v.IsAffineFinitePresentationAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS))
     (s : HomSituation B S hS) (hc : ModulePushforwardCoherence B S hS)
-    (hf : IsFinitePresentation B S hS s.f.hom) (hG : s.G.IsFinitePresentationOnSite)
+    (hf : IsFinitePresentation B S hS s.f.hom) (hG : (SheafOfModules.IsFinitePresentationOnSite s.G))
     (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G) (hproper : HasProperSupportOver s.f s.G)
     (hF : ∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ s.F) :
     s.IsAffineAlgebraicSpaceOverBase hc := by
@@ -525,12 +527,12 @@ theorem isAffineAlgebraicSpaceOverBase_of_isEtaleLocallyGeneratedBelow
     IsFinitePresentation.of_isPullback B S hS (s.baseChangedSource p).property s.X.property
       ((schemeSpaceFunctor B S hS).obj Z.left).property s.base.property
       (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have hGt : t.G.IsFinitePresentationOnSite :=
+  have hGt : (SheafOfModules.IsFinitePresentationOnSite t.G) :=
     isFinitePresentationOnSite_modulePullback B S hS _ _ hG
   have hflatt : IsFlatOver B S hS t.X.property t.f.hom t.G :=
     isFlatOver_modulePullback_of_isFinitePresentationOnSite B S hS sq s.G hG hflat
   have hpropert : HasProperSupportOver t.f t.G := hproper.of_isPullback sq hG
-  have hbt : ∀ M : Modules.{u, u} B S hS t.X.obj t.X.property, M.IsFinitePresentationOnSite →
+  have hbt : ∀ M : Modules.{u, u} B S hS t.X.obj t.X.property, (SheafOfModules.IsFinitePresentationOnSite M) →
       IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj Z.left)
         (baseChangeHomFunctor t.f (modulePushforwardCoherence B S hS) t.G M) :=
     fun M hM => hb (t.withSource M inferInstance) hft hM hGt hflatt hpropert
@@ -544,3 +546,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,7 +34,7 @@ hypothesis gives `h_*1 = γ([Z])`, and `i_*1 = p_* h_*1 = p_*γ([Z]) = γ(p_*[Z]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
   Stacks.Chow
 
 universe u w
@@ -50,7 +50,7 @@ theorem isNonemptyEquidimensional_grassmannian (l n : ℕ)
     (h : Nonempty (SmoothProjectiveScheme.grassmannian k l n).obj.left) :
     IsNonemptyEquidimensional (SmoothProjectiveScheme.grassmannian k l n) (l * (n - l)) where
   nonempty := h
-  relativeDimension := SmoothOfRelativeDimension.relativeDimension _ _
+  relativeDimension := AlgebraicGeometry.SmoothOfRelativeDimension.relativeDimension _ _
 
 end SmoothProjectiveScheme
 
@@ -67,16 +67,16 @@ equidimensional smooth projective schemes. -/
 theorem pushforward_unitTw_eq_cycleClass_of_extendable (hA : W.PerfectPairing)
     (hG : ∀ (X : (SmoothProjectiveScheme k).FullSubcategory) (l n : ℕ), 0 < l → l < n → ∀ (d d' : ℕ)
       (hX : IsNonemptyEquidimensional X d)
-      (hP : IsNonemptyEquidimensional (prod X (SmoothProjectiveScheme.grassmannian k l n)) d')
+      (hP : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X (SmoothProjectiveScheme.grassmannian k l n)) d')
       (p q : ℤ) (hq : q = p + d - d')
-      (α : codimensionChowGroup k (prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.hom p),
+      (α : codimensionChowGroup k (WeilCohomology.SmoothProjectiveScheme.prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.hom p),
       W.cycleClass X q (equidimensionalPushforward (fst X _) d' d p q hq α) =
         W.pushforward hA (fst X _) hP hX (2 * p) p (2 * q) q (by omega) (by omega)
           (W.cycleClass _ p α))
     (hK : ∀ {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X)
       [IsClosedImmersion i.hom.left] {e d : ℕ} (hZ : IsNonemptyEquidimensional Z e)
       (hX : IsNonemptyEquidimensional X d) (c : ℤ) (hc : c = d - e),
-      (∃ β : VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
+      (∃ β : AlgebraicGeometry.VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
         classOf Z.obj.left (Stacks.Conormal.conormalSheaf i.hom.left)) →
       W.pushforward hA i hZ hX 0 0 (2 * c) c (by omega) (by omega) (W.unitTw Z 0 0 rfl) =
         W.cycleClass X c (closedSubschemeClass X.obj.hom i.hom.left c))

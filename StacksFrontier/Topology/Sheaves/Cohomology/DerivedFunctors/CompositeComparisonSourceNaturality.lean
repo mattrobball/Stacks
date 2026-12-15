@@ -55,12 +55,12 @@ by `E` is carried by `CategoryTheory.Functor.rightDerivedCompIso` to `E` applied
 derived functor of `κ`. -/
 theorem rightDerivedCompIso_hom_app_natTrans_source (n : ℕ) (X : A) :
     (NatTrans.rightDerived (Functor.whiskerRight κ E) n).app X ≫
-        (S₂.rightDerivedCompIso E n).hom.app X =
-      (S₁.rightDerivedCompIso E n).hom.app X ≫
+        ((CategoryTheory.Functor.rightDerivedCompIso S₂ E n)).hom.app X =
+      ((CategoryTheory.Functor.rightDerivedCompIso S₁ E n)).hom.app X ≫
         E.map ((NatTrans.rightDerived κ n).app X) := by
   rw [Stacks.DerivedIndexing.rightDerivedCompIso_hom_app,
     Stacks.DerivedIndexing.rightDerivedCompIso_hom_app]
-  exact (E.mapHomotopyCategoryHomologyIso (ComplexShape.up ℕ) n).hom.naturality
+  exact ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso E (ComplexShape.up ℕ) n)).hom.naturality
     ((NatTrans.mapHomotopyCategory κ (ComplexShape.up ℕ)).app ((injectiveResolutions A).obj X))
 
 end Inner
@@ -183,10 +183,10 @@ theorem classicalExcision_natTrans_app
         (NatTrans.rightDerived κ'.hom n).app (L.obj X) := by
   have hflip := flip_sq ((NatTrans.rightDerived (Functor.whiskerRight κ.hom L) n).app X)
     (L.map ((NatTrans.rightDerived κ.hom n).app X))
-    ((S₁.rightDerivedCompIso L n).hom.app X) ((S₁.rightDerivedCompIso L n).inv.app X)
-    ((S₂.rightDerivedCompIso L n).hom.app X) ((S₂.rightDerivedCompIso L n).inv.app X)
-    ((S₁.rightDerivedCompIso L n).inv_hom_id_app X)
-    ((S₂.rightDerivedCompIso L n).hom_inv_id_app X)
+    (((CategoryTheory.Functor.rightDerivedCompIso S₁ L n)).hom.app X) (((CategoryTheory.Functor.rightDerivedCompIso S₁ L n)).inv.app X)
+    (((CategoryTheory.Functor.rightDerivedCompIso S₂ L n)).hom.app X) (((CategoryTheory.Functor.rightDerivedCompIso S₂ L n)).inv.app X)
+    (((CategoryTheory.Functor.rightDerivedCompIso S₁ L n)).inv_hom_id_app X)
+    (((CategoryTheory.Functor.rightDerivedCompIso S₂ L n)).hom_inv_id_app X)
     (rightDerivedCompIso_hom_app_natTrans_source S₁ S₂ κ.hom L n X)
   have hcomp : (NatTrans.rightDerived (Functor.whiskerRight κ.hom L) n).app X ≫
       (NatTrans.rightDerived e₂.hom n).app X =

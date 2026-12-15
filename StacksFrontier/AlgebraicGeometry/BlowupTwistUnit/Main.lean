@@ -56,7 +56,7 @@ bijective as soon as the scalar it is multiplication by lies in no prime but the
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe u
 
@@ -112,16 +112,16 @@ at; over it `Stacks.BlowupTwistUnit.isIso_pullback_twistUnitComparison` applies,
 unit restricting to an isomorphism and the direct image of the section travelling by the
 naturality of the base-change morphism of the restriction square. -/
 theorem isIso_pullback_exceptionalTwistUnitComparison (V : X.Opens)
-    [IsIso (blowUpToBase M ∣_ V)]
-    (hs : IsIso ((pullbackFunctor (blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
-      (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M)))) :
+    [IsIso (AlgebraicGeometry.blowUpToBase M ∣_ V)]
+    (hs : IsIso ((pullbackFunctor (AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
+      (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M)))) :
     IsIso ((pullbackFunctor V.ι.toLRSHom.toShHom).map
-      (Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-        (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-        (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M)))) :=
-  isIso_pullback_twistUnitComparison (blowUpToBase M) V
-    (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-    (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M)) hs
+      (Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+        (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+        (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M)))) :=
+  isIso_pullback_twistUnitComparison (AlgebraicGeometry.blowUpToBase M) V
+    (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+    (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M)) hs
 
 /-- **The comparison map `𝒪_X ⟶ b_*𝒪_{X'}(E)` is invertible**, given the invertibility of the
 canonical section of `𝒪_{X'}(E)` over the preimage of an open `V` of the base over which the
@@ -131,23 +131,23 @@ Over `V` this is `Stacks.BlowupTwistUnit.isIso_pullback_exceptionalTwistUnitComp
 passage from there to the whole scheme is
 `Stacks.BlowupTwistUnit.isIso_of_isIso_restrict_of_isIso_stalk_compl`. -/
 theorem isIso_twistUnitComparison_exceptionalIdeal (V : X.Opens)
-    [IsIso (blowUpToBase M ∣_ V)]
-    (hs : IsIso ((pullbackFunctor (blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
-      (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))))
+    [IsIso (AlgebraicGeometry.blowUpToBase M ∣_ V)]
+    (hs : IsIso ((pullbackFunctor (AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
+      (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))))
     (hw : ∀ x : X, x ∉ V →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
         (show (show X.Modules from _) ⟶ (show X.Modules from _) from
-          Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-            (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-            (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))).mapPresheaf)) :
-    IsIso (Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-      (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-      (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))) :=
+          Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+            (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+            (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))).mapPresheaf)) :
+    IsIso (Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+      (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+      (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))) :=
   isIso_of_isIso_restrict_of_isIso_stalk_compl
     (show (show X.Modules from _) ⟶ (show X.Modules from _) from
-      Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-        (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-        (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M)))
+      Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+        (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+        (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M)))
     V
     ((Stacks.AffineProjectionFormula.isIso_openRestrictHom_iff V _).mpr
       (isIso_pullback_exceptionalTwistUnitComparison M V hs))
@@ -160,13 +160,13 @@ divisor (`Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal`), so
 `Stacks.BlowupTwistUnit.isIso_pullback_canonicalSectionHom_of_disjoint` applies. -/
 theorem isIso_pullback_canonicalSectionHom_exceptionalIdeal (V : X.Opens)
     (hV : Disjoint (V : Set X) (M.support : Set X)) :
-    IsIso ((pullbackFunctor (blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
-      (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))) := by
-  have : Stacks.Divisors.IsEffectiveCartierDivisor (exceptionalIdeal M) :=
+    IsIso ((pullbackFunctor (AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V).ι.toLRSHom.toShHom).map
+      (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))) := by
+  have : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.exceptionalIdeal M) :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal M
   have hle := AlgebraicGeometry.preimage_le_compl_support_exceptionalIdeal M hV
-  refine isIso_pullback_canonicalSectionHom_of_disjoint (exceptionalIdeal M)
-    (blowUpToBase M ⁻¹ᵁ V) fun y ↦ ?_
+  refine isIso_pullback_canonicalSectionHom_of_disjoint (AlgebraicGeometry.exceptionalIdeal M)
+    (AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V) fun y ↦ ?_
   rw [Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
   exact hle y.property
 
@@ -179,12 +179,12 @@ theorem isIso_twistUnitComparison_exceptionalIdeal_of_isIso_stalk
     (hw : ∀ x : X, x ∈ M.support →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
         (show (show X.Modules from _) ⟶ (show X.Modules from _) from
-          Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-            (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-            (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))).mapPresheaf)) :
-    IsIso (Stacks.DeRham.BlowupTwist.twistUnitComparison (blowUpToBase M)
-      (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal M))
-      (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal M))) := by
+          Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+            (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+            (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))).mapPresheaf)) :
+    IsIso (Stacks.DeRham.BlowupTwist.twistUnitComparison (AlgebraicGeometry.blowUpToBase M)
+      (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal M))
+      (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal M))) := by
   have hdisj : Disjoint ((M.support.compl : X.Opens) : Set X) ((M.support : Set X)) := by
     rw [show (((M.support.compl : X.Opens)) : Set X) = ((M.support : Set X))ᶜ from rfl]
     exact disjoint_compl_left

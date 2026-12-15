@@ -59,6 +59,7 @@ such that for every basis pair `(V, U)`,
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace TopCat Opposite Limits
 
 
@@ -394,3 +395,4 @@ theorem main_theorem009X (C : Type u) [Category.{v} C]
   refine ⟨φ, hφ, ?_⟩
   intro φ' hφ'
   exact fmap_eq_of_basis C f F G BX BY hBX hBY Φ φ' φ hφ' hφ
+end Stacks

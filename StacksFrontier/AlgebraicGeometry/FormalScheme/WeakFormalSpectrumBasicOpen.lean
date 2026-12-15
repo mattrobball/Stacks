@@ -33,12 +33,14 @@ form a basis of its topology: these are the opens on which Stacks 0AIV imposes i
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
 open TopologicalRing.CompletionOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,12 +68,12 @@ theorem exists_isWeakAffineFormalOpen_le_of_isWeakAffineFormalOpen {X : LTRS.{u}
   let := hlin
   let φ : Spfw A.α ⟶ X.toPresheafedSpace :=
     e.inv ≫ X.toPresheafedSpace.ofRestrict V.isOpenEmbedding'
-  let hφ : PresheafedSpace.IsOpenImmersion φ :=
-    PresheafedSpace.IsOpenImmersion.comp
-      (H := PresheafedSpace.IsOpenImmersion.ofIso e.symm)
-      (hg := PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
+  let hφ : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion φ :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp
+      (H := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso e.symm)
+      (hg := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
         V.isOpenEmbedding') _ _
-  let ey : V ≃ₜ spfSpace A.α := TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e)
+  let ey : V ≃ₜ spfSpace A.α := TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e)
   let y : spfSpace A.α := ey ⟨x, hxV⟩
   have hy : φ.base y = x := by
     change (ey.symm (ey ⟨x, hxV⟩)).val = x
@@ -80,18 +82,18 @@ theorem exists_isWeakAffineFormalOpen_le_of_isWeakAffineFormalOpen {X : LTRS.{u}
     ((Opens.map φ.base).obj W) y (show φ.base y ∈ W by rwa [hy])
   let g : Spfw (localizedCompletion A.α f) ⟶ X.toPresheafedSpace :=
     localizationSpectrumMap A.α hA f ≫ φ
-  let hg : PresheafedSpace.IsOpenImmersion g :=
-    PresheafedSpace.IsOpenImmersion.comp
+  let hg : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion g :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp
       (H := localizationSpectrumMap_isOpenImmersion A.α hA f) (hg := hφ) _ _
   let U : Opens X := ⟨Set.range g.base, hg.base_open.isOpen_range⟩
   refine ⟨U, ?_, ⟨z, ?_⟩, ?_⟩
   · refine ⟨TopCommRingCat.of (localizedCompletion A.α f), inferInstance,
       isWeaklyAdmissible_localizedCompletion A.α hA f, ⟨?_⟩⟩
-    let : PresheafedSpace.IsOpenImmersion
+    let : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion
         (X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding') :=
-      PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
+      AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
         (f := U.inclusion') U.isOpenEmbedding'
-    exact PresheafedSpace.IsOpenImmersion.isoOfRangeEq
+    exact AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq
       (X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding') g
       Subtype.range_coe_subtype
   · change φ.base ((localizationSpectrumMap A.α hA f).base z) = x
@@ -118,3 +120,4 @@ theorem isBasis_isWeakAffineFormalOpen {X : LTRS.{u}} (hX : IsMcQuillanFormalSch
 end AlgebraicGeometry
 
 end
+end Stacks

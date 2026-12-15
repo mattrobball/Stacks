@@ -434,7 +434,7 @@ private noncomputable def constantStalkIso (A : AddCommGrpCat.{u}) (x : X) :
   have hunit : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       (CategoryTheory.toSheafify (Opens.grothendieckTopology X) P)) :=
     TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x AddCommGrpCat.{u} P
-  letI : IsConnected (OpenNhds x)ᵒᵖ := IsFiltered.isConnected _
+  letI : CategoryTheory.IsConnected (OpenNhds x)ᵒᵖ := IsFiltered.isConnected _
   exact (asIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
     (CategoryTheory.toSheafify (Opens.grothendieckTopology X) P))).symm ≪≫
     ((isColimitConstCocone (OpenNhds x)ᵒᵖ A).coconePointUniqueUpToIso

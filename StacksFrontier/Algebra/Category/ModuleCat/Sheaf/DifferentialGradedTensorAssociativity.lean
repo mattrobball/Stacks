@@ -53,13 +53,15 @@ on pure tensors.
 * [Stacks Project, Tag 0FRS](https://stacks.math.columbia.edu/tag/0FRS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe t a s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Generic
 
@@ -494,7 +496,7 @@ theorem assoc_localHom_ext {L' : DifferentialGradedModule.{u, u, u} B} {n : ℤ}
 omit [∀ U : Cᵒᵖ, IsMulCommutative (R.obj.obj U)] in
 /-- A balanced bilinear family respects an equality in its first variable and a heterogeneous
 equality in its second. -/
-theorem _root_.SheafOfModules.LocalBalancedBilinear.app_congr_heq
+theorem _root_.Stacks.SheafOfModules.LocalBalancedBilinear.app_congr_heq
     {M : DifferentialGradedModule.{u, u, u} A} {N' : DifferentialGradedBimodule.{u, u, u} A B}
     {L' : DifferentialGradedModule.{u, u, u} B} {n : ℤ} {U : C}
     (β : LocalBalancedBilinear M N' L' n U) {i j j' k : ℤ} (hijk : i + j + n = k)
@@ -806,7 +808,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A A' B : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A A' B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (N : DifferentialGradedBimodule.{u, u, u} A A') (L : DifferentialGradedBimodule.{u, u, u} A' B)
 
 namespace RelativeTensor
@@ -890,3 +892,4 @@ end Functor
 end SheafOfModules
 
 end
+end Stacks

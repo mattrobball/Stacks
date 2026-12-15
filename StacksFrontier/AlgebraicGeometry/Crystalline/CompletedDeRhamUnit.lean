@@ -52,6 +52,7 @@ No `@[stacks …]` attribute is placed: this is a step inside the proof of
 * [Stacks Project, Tag 07JC](https://stacks.math.columbia.edu/tag/07JC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,8 +62,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -168,7 +169,7 @@ theorem isSquareZero_unitConnection (hext : IsGradedExterior D Om wedge deRham)
   refine AddMonoidHom.ext fun x => ?_
   refine AdicCompletion.ext fun n => ?_
   obtain ⟨z, hz⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (D ⊗[D] Om i)) (x.val n)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (D ⊗[D] Om i)) (x.val n)
   have hxz : x.val n = (toCompletedTensor p D (Om i) D z).val n := hz.symm
   rw [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, AdicCompletion.val_zero_apply,
     differential_val_congr p D Om wedge deRham D
@@ -185,3 +186,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

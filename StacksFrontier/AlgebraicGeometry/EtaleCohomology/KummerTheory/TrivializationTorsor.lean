@@ -67,9 +67,10 @@ needs them.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Torsors (AbelianTorsor)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -77,17 +78,18 @@ open Stacks.SheafOfModules (IsInvertible)
 universe v u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A category of schemes with a topology for which the global functions form a sheaf of
 commutative rings, read as a ringed site. -/
 def schemeFunctionsRingedSite {C : Type v} [Category.{u} C] (J : GrothendieckTopology C)
-    (F : C ⥤ Scheme.{u}) (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ)) : RingedSite.{v, u, u} where
+    (F : C ⥤ AlgebraicGeometry.Scheme.{u}) (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ)) : RingedSite.{v, u, u} where
   C := C
   J := J
-  O := ⟨F.op ⋙ Scheme.Γ, hO⟩
+  O := ⟨F.op ⋙ AlgebraicGeometry.Scheme.Γ, hO⟩
 
 /-- The big `τ`-site of a scheme is this ringed site. -/
-theorem baseRingedSite_eq (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem baseRingedSite_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (τ : SiteKind) :
     BigFppfOver.baseRingedSite B S hS τ =
       schemeFunctionsRingedSite (BigFppfOver.baseOverTopology B S hS τ)
@@ -143,8 +145,8 @@ end Normalized
 
 section Torsor
 
-variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
 
 /-- The global unit underlying a section of the sheaf of `n`-th roots of unity, namely its image
@@ -170,7 +172,7 @@ theorem rootUnit_add (U : Cᵒᵖ) (g g' : (rootsOfUnitySheaf J F h n).obj.obj U
   congrArg Additive.toMul (((kernel.ι (powerSheaf J F h n)).hom.app U).hom.map_add g g')
 
 /-- The unit underlying `AlgebraicGeometry.rootSection` of a unit is that unit. -/
-theorem rootUnit_rootSection (U : Cᵒᵖ) (a : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) (ha : a ^ n = 1) :
+theorem rootUnit_rootSection (U : Cᵒᵖ) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj U.unop)))ˣ) (ha : a ^ n = 1) :
     rootUnit J F hO h n U (rootSection J F h n U.unop a ha) = a :=
   congrArg Additive.toMul (rootsOfUnityι_rootSection J F h n U.unop a ha)
 
@@ -219,7 +221,7 @@ theorem rootAct_val (U : Cᵒᵖ) (g : (rootsOfUnitySheaf J F h n).obj.obj U)
   rfl
 
 /-- The section attached to a unit `a` with `aⁿ = 1` scales the underlying section by `a`. -/
-private theorem rootAct_rootSection_val (U : Cᵒᵖ) (a : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ)
+private theorem rootAct_rootSection_val (U : Cᵒᵖ) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj U.unop)))ˣ)
     (ha : a ^ n = 1)
     (s : (normalizedSubfunctor (schemeFunctionsRingedSite J F hO) L n al).obj U) :
     (rootAct J F hO h n L al U (rootSection J F h n U.unop a ha) s).val =
@@ -295,7 +297,7 @@ end Torsor
 generators of `L` on which the trivialization of its `n`-th tensor power takes the value one
 form a torsor under the sheaf of `n`-th roots of unity. -/
 def trivializationTorsor {C : Type v} [Category.{u} C] (J : GrothendieckTopology C)
-    (F : C ⥤ Scheme.{u}) (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+    (F : C ⥤ AlgebraicGeometry.Scheme.{u}) (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
     [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
@@ -321,8 +323,8 @@ def trivializationTorsor {C : Type v} [Category.{u} C] (J : GrothendieckTopology
 
 /-- Its sections are the normalized local generators. -/
 theorem trivializationTorsor_presheaf {C : Type v} [Category.{u} C]
-    (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+    (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
     [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
@@ -343,8 +345,8 @@ theorem trivializationTorsor_presheaf {C : Type v} [Category.{u} C]
 `n`-th roots of unity attached to a unit `a` with `aⁿ = 1` carries a trivialization `s` of the
 pair to `a · s`. -/
 theorem trivializationTorsor_act {C : Type v} [Category.{u} C]
-    (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+    (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
     [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
@@ -357,7 +359,7 @@ theorem trivializationTorsor_act {C : Type v} [Category.{u} C]
     (al : tpow (schemeFunctionsRingedSite J F hO) L n ≅
       SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-    (U : Cᵒᵖ) (a : (Scheme.Γ.obj (op (F.obj U.unop)))ˣ) (ha : a ^ n = 1)
+    (U : Cᵒᵖ) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj U.unop)))ˣ) (ha : a ^ n = 1)
     (s : (normalizedSubfunctor (schemeFunctionsRingedSite J F hO) L n al).obj U) :
     (((trivializationTorsor J F hO h n hX hroot L hL al).val.act U
           (Multiplicative.ofAdd (rootSection J F h n U.unop a ha)) s).val : L.val.obj U) =
@@ -368,3 +370,4 @@ theorem trivializationTorsor_act {C : Type v} [Category.{u} C]
 end AlgebraicGeometry
 
 end
+end Stacks

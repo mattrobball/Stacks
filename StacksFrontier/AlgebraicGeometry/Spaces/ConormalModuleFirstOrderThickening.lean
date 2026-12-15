@@ -46,19 +46,21 @@ hypotheses, and does not assume `f` flat.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (Y : ClosedSubspaces B S hS Y'.obj)
 
 /-- At the fibre product square of a morphism `g : X' ⟶ Y'` and a closed subspace `Y ⊆ Y'`, the
@@ -93,3 +95,4 @@ theorem isIso_conormalMap_firstOrderThickening_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

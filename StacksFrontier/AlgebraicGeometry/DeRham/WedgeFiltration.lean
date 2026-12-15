@@ -66,9 +66,10 @@ The ambient complex is the `ℤ`-indexed extension by zero of the `ℕ`-indexed 
 * [Stacks Project, Tag 012L](https://stacks.math.columbia.edu/tag/012L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe v u
@@ -76,7 +77,7 @@ universe v u
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 /-- Sheaves of modules over the base ring sheaf form an abelian category. -/
@@ -160,7 +161,7 @@ theorem wedgeFiltered_X
 theorem wedgeFiltered_subobject
     (P : CochainComplex (_root_.SheafOfModules.{u} (underlyingRingSheaf A)) ℕ)
     (ι : P ⟶ deRhamComplex B D) (k : ℤ) :
-    (wedgeFiltered B D P ι).filtration.subobject (op k) = wedgeFiltrationStep B D P ι k :=
+    (CategoryTheory.Filtration.subobject (wedgeFiltered B D P ι).filtration (op k)) = wedgeFiltrationStep B D P ι k :=
   (wedgeImageSystem B D P ι).filtered_subobject k
 
 /-- **The wedge filtration is exhaustive**: in degrees `≤ 0` its steps are the whole complex. -/
@@ -173,3 +174,4 @@ theorem isIso_wedgeFiltered_ι_of_nonpos
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

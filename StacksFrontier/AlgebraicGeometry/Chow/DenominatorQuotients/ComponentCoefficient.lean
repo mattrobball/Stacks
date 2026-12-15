@@ -124,7 +124,7 @@ def componentOrdAux [IsLocallyNoetherian X] (ξ η : X) {V : X.Opens} (hξV : ξ
     (h : ∃ z : (integralComponentAt η).subscheme,
       (integralComponentAt η).subschemeι z = ξ) : ℤ :=
   let _ := isIntegral_integralComponentAt η
-  let _ := (integralComponentAt η).isLocallyNoetherian_subscheme
+  let _ := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme (integralComponentAt η))
   let _ : Nonempty ((integralComponentAt η).subschemeι ⁻¹ᵁ V :
       (integralComponentAt η).subscheme.Opens) :=
     ⟨⟨h.choose, show (integralComponentAt η).subschemeι h.choose ∈ V by
@@ -160,7 +160,7 @@ theorem componentOrdAt_eq [IsLocallyNoetherian X] (ξ η : X) {V : X.Opens} (hξ
     (t : Γ(X, V))
     (h : ∃ z : (integralComponentAt η).subscheme,
       (integralComponentAt η).subschemeι z = ξ)
-    [IsIntegral (integralComponentAt η).subscheme]
+    [AlgebraicGeometry.IsIntegral (integralComponentAt η).subscheme]
     [IsLocallyNoetherian (integralComponentAt η).subscheme]
     [Nonempty ((integralComponentAt η).subschemeι ⁻¹ᵁ V :
       (integralComponentAt η).subscheme.Opens)] :
@@ -209,10 +209,10 @@ theorem finsum_minimalPrimes_eq_finsum_componentOrd (C : ChowSituation.{u}) (f :
   have hex : ∃ z : (integralComponentAt (X.fromSpecStalk ξ q)).subscheme,
       (integralComponentAt (X.fromSpecStalk ξ q)).subschemeι z = ξ :=
     exists_subschemeι_vanishingIdeal_closure_eq ξ q
-  have hstalk : (integralComponentAt (X.fromSpecStalk ξ q)).stalkIdeal ξ = q.asIdeal :=
+  have hstalk : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt (X.fromSpecStalk ξ q)) ξ) = q.asIdeal :=
     stalkIdeal_vanishingIdeal_closure_fromSpecStalk ξ q
   let _ := isIntegral_integralComponentAt (X.fromSpecStalk ξ q)
-  let _ := (integralComponentAt (X.fromSpecStalk ξ q)).isLocallyNoetherian_subscheme
+  let _ := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme (integralComponentAt (X.fromSpecStalk ξ q)))
   let _ : Nonempty ((integralComponentAt (X.fromSpecStalk ξ q)).subschemeι ⁻¹ᵁ V :
       (integralComponentAt (X.fromSpecStalk ξ q)).subscheme.Opens) :=
     ⟨⟨hex.choose, show (integralComponentAt (X.fromSpecStalk ξ q)).subschemeι hex.choose ∈ V by
@@ -237,14 +237,14 @@ hypotheses are exactly those of Tag 02SW together with the point data of part (4
 theorem exists_affineOpen_nonZeroDivisors_sheafMultiplicity_denominatorQuotients_sub_eq
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
-    {ξ : X} (hξ : ξ ∈ denominatorBadLocus X L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
+    {ξ : X} (hξ : ξ ∈ AlgebraicGeometry.denominatorBadLocus X L s)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :
     ∃ (V : X.Opens) (hξV : ξ ∈ V), IsAffineOpen V ∧ ∃ a b : Γ(X, V),
       X.presheaf.germ V ξ hξV a ∈ nonZeroDivisors (X.presheaf.stalk ξ) ∧
@@ -267,8 +267,8 @@ theorem exists_affineOpen_nonZeroDivisors_sheafMultiplicity_denominatorQuotients
     DenominatorStalk.exists_affineOpen_length_denominatorQuotientStalk_eq hL hs hF hSupp ξ
   obtain ⟨hfin, ha', hb', hdim1, hemb, hsupp, -⟩ :=
     StalkLocalSituation.lengthFormula_hypotheses C f F hdim hF hSupp
-      (denominatorBadLocus_isClosed X L s hL)
-      (denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
+      (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+      (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
   refine ⟨V, hξV, hVaff, a, b, ha', hb', ?_⟩
   have : Module.Finite (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) := hfin
   have h₂ : sheafMultiplicity
@@ -319,14 +319,14 @@ attribute is attached. -/
 theorem exists_affineOpen_sheafMultiplicity_sub_eq_finsum_componentOrd
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
-    {ξ : X} (hξ : ξ ∈ denominatorBadLocus X L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
+    {ξ : X} (hξ : ξ ∈ AlgebraicGeometry.denominatorBadLocus X L s)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :
     ∃ (V : X.Opens) (hξV : ξ ∈ V), IsAffineOpen V ∧ ∃ a b : Γ(X, V),
       sheafMultiplicity
@@ -344,8 +344,8 @@ theorem exists_affineOpen_sheafMultiplicity_sub_eq_finsum_componentOrd
       hdim _hX hF hSupp hL hs hξ hδ
   refine ⟨V, hξV, hVaff, a, b, hid.trans ?_⟩
   exact finsum_minimalPrimes_eq_finsum_componentOrd C f hdim
-    (denominatorBadLocus_isClosed X L s hL)
-    (denominatorBadLocus_isNowhereDense X L s hL hs) hξ hδ (sheafMultiplicity F) hξV ha hb
+    (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+    (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) hξ hδ (sheafMultiplicity F) hξV ha hb
 
 end Stacks.Chow
 

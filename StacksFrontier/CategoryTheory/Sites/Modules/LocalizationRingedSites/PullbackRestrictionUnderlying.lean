@@ -140,14 +140,14 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddComm
 every pair of local sections. This is the two-factor companion of
 `Stacks.SheafOfModules.hom_ext_prodProd`. -/
 theorem hom_ext_prod {A B E : Sheaf J (Type w)} {m m' : A ⨯ B ⟶ E}
-    (h : ∀ (V : Cᵒᵖ) (a : (sectionsFunctor J V).obj A) (b : (sectionsFunctor J V).obj B),
-      (sectionsFunctor J V).map m (Functor.prodObjMk a b) =
-        (sectionsFunctor J V).map m' (Functor.prodObjMk a b)) :
+    (h : ∀ (V : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J V).obj A) (b : (CategoryTheory.Sheaf.sectionsFunctor J V).obj B),
+      (CategoryTheory.Sheaf.sectionsFunctor J V).map m (CategoryTheory.Functor.prodObjMk a b) =
+        (CategoryTheory.Sheaf.sectionsFunctor J V).map m' (CategoryTheory.Functor.prodObjMk a b)) :
     m = m' := by
-  refine Sheaf.hom_ext_sections fun V s ↦ ?_
-  have e : s = Functor.prodObjMk (P := sectionsFunctor J V)
-      ((sectionsFunctor J V).map Limits.prod.fst s)
-      ((sectionsFunctor J V).map Limits.prod.snd s) := by simp
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s ↦ ?_
+  have e : s = CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J V)
+      ((CategoryTheory.Sheaf.sectionsFunctor J V).map Limits.prod.fst s)
+      ((CategoryTheory.Sheaf.sectionsFunctor J V).map Limits.prod.snd s) := by simp
   rw [e]
   exact h V _ _
 
@@ -164,13 +164,13 @@ Both sides are determined by their values on a pair of local sections, where eac
 the morphism on a pure tensor carried through the second morphism. -/
 theorem pairingOfTensorHom_comp (t : A.val ⊗ B.val ⟶ N.val) (m : N ⟶ N') :
     pairingOfTensorHom (hO := hO) (t ≫ m.val) =
-      pairingOfTensorHom (hO := hO) t ≫ (moduleSheafFunctor (commRingSheaf J O hO)).map m := by
+      pairingOfTensorHom (hO := hO) t ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J O hO)).map m := by
   refine hom_ext_prod fun V a b ↦ ?_
   refine (pairingApp_pairingOfTensorHom (hO := hO) (t ≫ m.val) V a b).trans ?_
-  refine Eq.trans ?_ ((sectionsFunctor J V).map_comp_apply (pairingOfTensorHom (hO := hO) t)
-    ((moduleSheafFunctor (commRingSheaf J O hO)).map m) (Functor.prodObjMk a b)).symm
+  refine Eq.trans ?_ ((CategoryTheory.Sheaf.sectionsFunctor J V).map_comp_apply (pairingOfTensorHom (hO := hO) t)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J O hO)).map m) (CategoryTheory.Functor.prodObjMk a b)).symm
   exact congrArg
-    ((sectionsFunctor J V).map ((moduleSheafFunctor (commRingSheaf J O hO)).map m))
+    ((CategoryTheory.Sheaf.sectionsFunctor J V).map ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J O hO)).map m))
     (pairingApp_pairingOfTensorHom (hO := hO) t V a b).symm
 
 end Pairing
@@ -183,7 +183,7 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -204,7 +204,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 morphism of the modules development attached to the two-field localization morphism of ringed
 topoi by `AlgebraicGeometry.RingedToposHom.toModulesHom` *is* the localization morphism
 `AlgebraicGeometry.RingedSite.localizationMorphism` of the modules development. -/
-theorem toModulesHom_localizationRingedToposHom :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.toModulesHom_localizationRingedToposHom :
     (X.localizationRingedToposHom U).toModulesHom = X.localizationMorphism U :=
   ((X.localizationRingedToposHom U).toModulesHom_eq_toRingedToposModulesHom).trans
     (X.toRingedToposModulesHom_localizationRingedToposHom U)
@@ -214,7 +214,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 composite of its three factors: the two transports between the presentations of a morphism of
 ringed topoi, and Stacks 04IX for the localization morphism of the modules development. This is
 the form a statement about its effect on sections is proved against. -/
-theorem localizationPullbackToposIsoRestriction_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.localizationPullbackToposIsoRestriction_eq :
     X.localizationPullbackToposIsoRestriction U =
       eqToIso (congrArg (fun h ↦ h.pullbackModules)
           ((X.localizationRingedToposHom U).toModulesHom_eq_toRingedToposModulesHom)) ≪≫
@@ -228,7 +228,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 `extendScalars` of the inverse-image identification of Stacks 03D2 followed by the counit of
 Stacks 03CZ: the two identities that the associator and the right unitor contribute to
 `localizationPullbackIsoRestriction_eq` cancel. -/
-theorem localizationPullbackIsoRestriction_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.localizationPullbackIsoRestriction_hom_app
     (Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (X.localizationPullbackIsoRestriction U).hom.app Z =
       (X.localizationExtendScalars U).map
@@ -253,7 +253,7 @@ the counit of Stacks 03CZ for the structure map of the localization, which is ex
 transpose; so transposing it forwards gives the inverse-image identification back.
 
 The counit has no description of its own, and this transposition is the only handle on it. -/
-theorem unit_comp_restrictScalars_map_localizationPullbackIsoRestriction
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.unit_comp_restrictScalars_map_localizationPullbackIsoRestriction
     (Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (X.localizationExtendRestrictAdjunction U).unit.app
           ((inverseImageModules (X.localizationMorphism U).toToposHom
@@ -283,7 +283,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- The unit of `AlgebraicGeometry.RingedSite.localizationExtendRestrictAdjunction` is the unit of
 Stacks 03CZ for the structure map of the localization followed by the transport of the right
 adjoint that the adjunction is retyped along. -/
-theorem localizationExtendRestrictAdjunction_unit_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.localizationExtendRestrictAdjunction_unit_app
     (M : SheafOfModules.{u} (inverseImageRingSheaf (X.localizationMorphism U).toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.ringedTopos.O))) :
     (X.localizationExtendRestrictAdjunction U).unit.app M =
@@ -305,14 +305,14 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 `AlgebraicGeometry.RingedSite.localizationExtendRestrictAdjunction` is retyped along is the
 identity on underlying sheaves of sets: restriction of scalars along either of the two equal
 structure maps has the same underlying sheaf of sets. -/
-theorem moduleSheafFunctor_map_localizationRestrictScalars_eq_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.moduleSheafFunctor_map_localizationRestrictScalars_eq_hom_app
     (Y : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).ringedTopos.O)) :
-    (moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
           (inverseImageStructureCommRing (X.localizationMorphism U))
           (Stacks.SheafOfModules.isSheaf_inverseImageStructureCommRing
             (X.localizationMorphism U)))).map
         ((eqToIso (X.localizationRestrictScalars_eq U)).hom.app Y) = 𝟙 _ := by
-  have h1 := congrArg (moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
+  have h1 := congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
           (inverseImageStructureCommRing (X.localizationMorphism U))
           (Stacks.SheafOfModules.isSheaf_inverseImageStructureCommRing
             (X.localizationMorphism U)))).map
@@ -333,15 +333,15 @@ the original one.
 The inverse image of the structure sheaf is spelled as the source ring of the extension of scalars
 of Stacks 03CZ, which is the spelling the base change of bilinear pairings of Stacks 03EL states
 its units at. -/
-theorem moduleSheafFunctor_map_restrictionModuleIso_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.moduleSheafFunctor_map_restrictionModuleIso_hom_app
     (Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf (X.over U).ringedTopos.J
           (inverseImageStructureCommRing (X.localizationMorphism U))
           (Stacks.SheafOfModules.isSheaf_inverseImageStructureCommRing
             (X.localizationMorphism U)))).map
         ((restrictionModuleIso (X.J.over U) X.J (Over.forget U)
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).hom.app Z) = 𝟙 _ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end AlgebraicGeometry.RingedSite
 

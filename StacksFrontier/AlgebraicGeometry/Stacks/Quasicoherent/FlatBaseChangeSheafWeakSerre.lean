@@ -63,9 +63,10 @@ search, which otherwise tries the module universe as a metavariable and gets stu
 * [Stacks Project, Tag 0764](https://stacks.math.columbia.edu/tag/0764)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
@@ -73,7 +74,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`a_{small}^*` is left exact along a flat morphism.** The inverse image of sheaves of
 modules below an arrow `φ : x ⟶ y` of `𝒳`, lying over a flat morphism of schemes, preserves
@@ -119,7 +120,7 @@ theorem isIso_restrictSheafPullbackComparison_kernel [UnivLE.{u, m}] {x y : 𝒳
       sheafifiedPullbackComparisonUnivLE.{u, v, w, m} B E h S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B) φ) :=
     comp_preservesFiniteLimits _ _
-  exact NatTrans.isIso_app_limit (restrictSheafPullbackComparisonNatTrans B E h S hS p hp φ)
+  exact CategoryTheory.NatTrans.isIso_app_limit (restrictSheafPullbackComparisonNatTrans B E h S hS p hp φ)
     (parallelPair α 0) (by rintro (_ | _) <;> assumption)
 
 /-- **Stacks 0764, part (2), as the source states it, the kernel clause.** The kernel of a
@@ -158,7 +159,7 @@ theorem isWeakSerreClass_flatBaseChangeEtaleModules_of_preservesFiniteLimits [Un
       (etaleTopology_le_topology B))) :=
       SheafOfModules.instAbelian (ringStructureSheafCore B S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B))
-    (flatBaseChangeEtaleModules.{u, v, w, m} B E h S hS p hp).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (flatBaseChangeEtaleModules.{u, v, w, m} B E h S hS p hp)) := by
   let : Abelian (SheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B))) :=
     SheafOfModules.instAbelian (ringStructureSheafCore B S hS p hp (etaleTopology B)
@@ -219,7 +220,7 @@ theorem isWeakSerreClass_flatBaseChangeEtaleModules :
       (etaleTopology_le_topology B))) :=
       SheafOfModules.instAbelian (ringStructureSheafCore B S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B))
-    (flatBaseChangeEtaleModules.{u, v, w} B E h S hS p hp).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (flatBaseChangeEtaleModules.{u, v, w} B E h S hS p hp)) := by
   let := hasSheafify_etaleAssociatedTopology B S hS p hp
   let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
   exact isWeakSerreClass_flatBaseChangeEtaleModules_of_preservesFiniteLimits B E h S hS p hp
@@ -229,3 +230,4 @@ theorem isWeakSerreClass_flatBaseChangeEtaleModules :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

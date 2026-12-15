@@ -9,6 +9,7 @@ If `f : M ⟶ N` exhibits `N` as the base change of `M` along `φ : R ⟶ S` and
 surjective `S`-linear map, then `S ⊗_R M ⟶ N'`, `s ⊗ m ↦ s • g (f m)`, is surjective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -47,3 +48,4 @@ end BaseChangeAlong
 end MilnorPatching
 
 end
+end Stacks

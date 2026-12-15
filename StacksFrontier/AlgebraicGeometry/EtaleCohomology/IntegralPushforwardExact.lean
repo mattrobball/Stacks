@@ -104,12 +104,12 @@ public theorem smallEtalePushforwardAb_preservesEpimorphisms_of_isIntegralHom
     (Sheaf.isLocallySurjective_iff_epi' Ab.{u + 1} φ).2 hφ
   have hset' : Epi (((smallEtaleBaseChange f).sheafPushforwardContinuous (Type (u + 1))
       (smallEtaleTopology Y) (smallEtaleTopology X)).map
-      ((sheafCompose (smallEtaleTopology X) (forget Ab.{u + 1})).map φ)) :=
+      ((sheafCompose (smallEtaleTopology X) (CategoryTheory.forget Ab.{u + 1})).map φ)) :=
     (smallEtalePushforward_preservesEpimorphisms_of_isIntegralHom f).preserves _
-  have hforget : Epi ((sheafCompose (smallEtaleTopology Y) (forget Ab.{u + 1})).map
+  have hforget : Epi ((sheafCompose (smallEtaleTopology Y) (CategoryTheory.forget Ab.{u + 1})).map
       ((smallEtalePushforwardAb f).map φ)) := hset'
   have hlocforget : Sheaf.IsLocallySurjective
-      ((sheafCompose (smallEtaleTopology Y) (forget Ab.{u + 1})).map
+      ((sheafCompose (smallEtaleTopology Y) (CategoryTheory.forget Ab.{u + 1})).map
         ((smallEtalePushforwardAb f).map φ)) :=
     (Sheaf.isLocallySurjective_iff_epi _).2 hforget
   have : Sheaf.IsLocallySurjective ((smallEtalePushforwardAb f).map φ) :=

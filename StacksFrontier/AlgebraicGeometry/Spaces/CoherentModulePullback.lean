@@ -72,15 +72,17 @@ chart of a locally Noetherian space the hypothesis is supplied by
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The pullback of a coherent module is coherent.**  For a morphism `f : X ⟶ Y` of algebraic
@@ -92,7 +94,7 @@ quasi-coherence together with finite type.  The pullback is quasi-coherent by St
 of finite type by Stacks 03DO at clause 03DL (5), `G` itself being of finite type because it is
 coherent.  This is the step the source performs inside the proof of Stacks 0EPB, part (2). -/
 theorem isCoherent_modulePullback
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (f : X ⟶
         Y) (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj
         Y.property G) :
@@ -110,7 +112,7 @@ theorem isCoherent_modulePullback
 /-- `AlgebraicGeometry.Space.isCoherent_modulePullback` as an instance, so that the pullback of
 a coherent module may be fed to the declarations taking coherence as an instance argument. -/
 theorem isCoherent_modulePullback_instance
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (f : X ⟶
         Y) (G : Modules.{u, u} B S hS Y.obj Y.property) [hG : IsCoherent B S hS Y.obj
         Y.property G] :
@@ -127,13 +129,14 @@ third component of an `AlgebraicGeometry.Space.IsNoetherian` -- rather than from
 scope -- need it in a term that appears inside a *statement*, where no `haveI` is available, and
 supplying the `Fact` as a binder instead would add a hypothesis those statements do not have. -/
 theorem isCoherent_modulePullback_of_hasEtaleLocalProperty (f : X ⟶ Y)
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G) :
     IsCoherent B S hS X.obj X.property ((modulePullback B S hS f).obj G) :=
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hLN⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hLN⟩
   isCoherent_modulePullback B S hS f G hG
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

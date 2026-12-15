@@ -166,30 +166,32 @@ is not stated.
 * [Stacks Project, Tag 0BCL](https://stacks.math.columbia.edu/tag/0BCL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The category `QP_S` -/
 
 /-- The property, of a scheme over `S`, of being quasi-projective over `S`. This is condition
 (1) of [Stacks, Tag 0B42]. -/
-def quasiProjectiveOver (S : Scheme.{u}) : ObjectProperty (Over S) :=
+def quasiProjectiveOver (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over S) :=
   fun X => IsQuasiProjective X.hom
 
 /-- **`QP_S` of [Stacks, Tag 0B43]**: the full subcategory of the category of schemes over `S`
 whose objects are quasi-projective over `S`. -/
-abbrev QuasiProjectiveSchemesOver (S : Scheme.{u}) :=
+abbrev QuasiProjectiveSchemesOver (S : AlgebraicGeometry.Scheme.{u}) :=
   (quasiProjectiveOver S).FullSubcategory
 
 /-- Quasi-projectivity over the base is invariant under isomorphism of schemes over the base: an
 isomorphism in `Over S` identifies the two structure morphisms, and an isomorphism is a base
 change of the identity, so [Stacks, Tag 0B3G] applies. -/
-instance quasiProjectiveOver_isClosedUnderIsomorphisms (S : Scheme.{u}) :
+instance quasiProjectiveOver_isClosedUnderIsomorphisms (S : AlgebraicGeometry.Scheme.{u}) :
     (quasiProjectiveOver S).IsClosedUnderIsomorphisms where
   of_iso {X Y} e hX := by
     have hiso := show IsIso e.inv.left from
@@ -201,7 +203,7 @@ instance quasiProjectiveOver_isClosedUnderIsomorphisms (S : Scheme.{u}) :
 
 /-- A scheme carrying an ample invertible module is quasi-compact. This is the only consequence
 of the hypothesis on the base that clauses (2) and (3) use. -/
-theorem compactSpace_of_exists_isAmple (S : Scheme.{u})
+theorem compactSpace_of_exists_isAmple (S : AlgebraicGeometry.Scheme.{u})
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
@@ -211,7 +213,7 @@ theorem compactSpace_of_exists_isAmple (S : Scheme.{u})
   exact hample.compactSpace
 
 /-- A scheme carrying an ample invertible module is quasi-separated, by [Stacks, Tag 01PV]. -/
-theorem quasiSeparatedSpace_of_exists_isAmple (S : Scheme.{u})
+theorem quasiSeparatedSpace_of_exists_isAmple (S : AlgebraicGeometry.Scheme.{u})
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
@@ -231,7 +233,7 @@ applied to the fibre-product square. That result is unconditional, so the hypoth
 source that `S'` carries an ample invertible sheaf is not needed and is not assumed. -/
 @[stacks 0B43 "part (1), base change; the source's hypothesis that `S'` has an ample invertible \
 sheaf is not needed, Tag 0B3G needing no such hypothesis", ega "II 5.3.4"]
-def QuasiProjectiveSchemesOver.baseChange {S S' : Scheme.{u}} (g : S' ⟶ S) :
+def QuasiProjectiveSchemesOver.baseChange {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     QuasiProjectiveSchemesOver S ⥤ QuasiProjectiveSchemesOver S' :=
   ObjectProperty.lift (quasiProjectiveOver S') ((quasiProjectiveOver S).ι ⋙ Over.pullback g)
     fun X => IsQuasiProjective.of_isPullback (IsPullback.of_hasPullback X.obj.hom g) X.property
@@ -247,7 +249,7 @@ The source reads this off condition (4) of [Stacks, Tag 0B42]. It is taken here 
 quasi-compact base; the ample invertible sheaf on `S` supplies that quasi-compactness and nothing
 else is used. -/
 @[stacks 0B43 "part (2), composition"]
-theorem isQuasiProjective_comp_of_exists_isAmple {X Y S : Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ S)
+theorem isQuasiProjective_comp_of_exists_isAmple {X Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M)
@@ -264,7 +266,7 @@ structure morphism `X ×_S Y ⟶ S` is quasi-projective.
 This is the source's proof: the projection `X ×_S Y ⟶ Y` is a base change of `f`, hence
 quasi-projective by clause (1), and clause (2) composes it with `g`. -/
 @[stacks 0B43 "part (3), fibre products"]
-theorem isQuasiProjective_pullback_snd_comp {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+theorem isQuasiProjective_pullback_snd_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M)
@@ -275,7 +277,7 @@ theorem isQuasiProjective_pullback_snd_comp {X Y S : Scheme.{u}} (f : X ⟶ S) (
 /-- **Binary products of schemes over `S` are the fibre products of the sources.** The fibre
 product of the two sources, with the structure morphism factoring through the second projection,
 is the product in the category of schemes over `S`. -/
-def isLimitOverBinaryFan {S : Scheme.{u}} (A B : Over S) :
+def isLimitOverBinaryFan {S : AlgebraicGeometry.Scheme.{u}} (A B : Over S) :
     IsLimit (BinaryFan.mk
       (Over.homMk (U := Over.mk (pullback.snd A.hom B.hom ≫ B.hom)) (V := A)
         (pullback.fst A.hom B.hom) pullback.condition)
@@ -303,7 +305,7 @@ A binary product in `Over S` is a fibre product of the sources over `S`, by
 isomorphism. -/
 @[stacks 0B43 "part (3), fibre products, as closure of the category under binary products",
   ega "II 5.3.4" "(iv)"]
-theorem quasiProjectiveOver_isClosedUnderBinaryProducts (S : Scheme.{u})
+theorem quasiProjectiveOver_isClosedUnderBinaryProducts (S : AlgebraicGeometry.Scheme.{u})
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
@@ -332,8 +334,8 @@ conjunction of local finite type and quasi-compactness as in [Stacks, Tag 01T1],
 quasi-compactness already follows from quasi-affineness, so only the local finite type half
 appears. -/
 @[stacks 0B43 "part (6), quasi-affine of finite type; no hypothesis on the base is used"]
-theorem isQuasiProjective_of_isQuasiAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] (hf : LocallyOfFiniteType f) : IsQuasiProjective f :=
+theorem isQuasiProjective_of_isQuasiAffineHom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [IsQuasiAffineHom f] (hf : AlgebraicGeometry.LocallyOfFiniteType f) : IsQuasiProjective f :=
   (isQuasiProjective_iff_hProjectiveIsQuasiProjective f).mpr
     (Stacks.HProjective.isQuasiProjective_of_isQuasiAffineHom f hf)
 
@@ -348,11 +350,11 @@ applies. Quasi-finiteness is local quasi-finiteness together with finite type, a
 [Stacks, Tag 02NG]. No hypothesis on the base is used. -/
 @[stacks 0B43 "part (7), quasi-finite and separated; no hypothesis on the base is used",
   ega "III 4.4.12" "more general"]
-theorem isQuasiProjective_of_locallyQuasiFinite_of_isSeparated {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsSeparated f] [LocallyQuasiFinite f] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem isQuasiProjective_of_locallyQuasiFinite_of_isSeparated {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     IsQuasiProjective f :=
   have := isQuasiAffineHom_of_locallyQuasiFinite f
-  isQuasiProjective_of_isQuasiAffineHom f ‹LocallyOfFiniteType f›
+  isQuasiProjective_of_isQuasiAffineHom f ‹AlgebraicGeometry.LocallyOfFiniteType f›
 
 /-! ### Clause (8): quasi-compact immersions -/
 
@@ -364,10 +366,11 @@ quasi-finite; here that tag is Mathlib's `LocallyQuasiFinite` instance for an im
 immersion is locally of finite type as well, so clause (7) applies directly. No hypothesis on the
 base is used. -/
 @[stacks 0B43 "part (8), quasi-compact immersion; no hypothesis on the base is used"]
-theorem isQuasiProjective_of_isImmersion {X S : Scheme.{u}} (f : X ⟶ S) [IsImmersion f]
-    [QuasiCompact f] : IsQuasiProjective f :=
+theorem isQuasiProjective_of_isImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsImmersion f]
+    [AlgebraicGeometry.QuasiCompact f] : IsQuasiProjective f :=
   isQuasiProjective_of_locallyQuasiFinite_of_isSeparated f
 
 end AlgebraicGeometry
 
 end
+end Stacks

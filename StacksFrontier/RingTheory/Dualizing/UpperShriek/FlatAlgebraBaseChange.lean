@@ -46,10 +46,11 @@ Noetherian base `A` is a perfect module over the polynomial algebra of every pre
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -57,6 +58,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u v
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- A flat `R`-algebra `A` is Tor independent over `R` from every `R`-algebra `S`. -/
 @[sga "6 VIII 1.4" "partial", sga "7 VIII 1.2" "special case"]
@@ -193,3 +195,4 @@ theorem PolynomialPresentation.isIso_upperShriekFlatAlgebraBaseChange [IsNoether
 end Dualizing
 
 end
+end Stacks

@@ -22,13 +22,15 @@ the map carries the class of the first, extended to `D`, to the class of the sec
   classes read through `NL_{B/A}.X (-1) = I/I²`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B D : Sheaf J CommRingCat.{max u v w}} (g : A ⟶ B) (h : B ⟶ D)
@@ -394,3 +396,4 @@ theorem baseChangedNaiveMap_naiveConormalClass (U : Cᵒᵖ) (r : A.obj.obj U)
 end CategoryTheory.Sheaf
 
 end
+end Stacks

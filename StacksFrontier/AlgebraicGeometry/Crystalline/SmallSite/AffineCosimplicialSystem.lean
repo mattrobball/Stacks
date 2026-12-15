@@ -137,6 +137,7 @@ equivalence needs.
 * [Stacks Project, Tag 07MV](https://stacks.math.columbia.edu/tag/07MV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -146,7 +147,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u v w
 
@@ -645,7 +646,7 @@ variable [IsAffine S.X] [IsAffine S.S.scheme]
 `Crystalline.GlobalCrystallineSituation.wholeSiteEquivLittleAffine` followed by the inclusion of
 the subcategory `𝒞` of thickenings of the whole space. -/
 def affineToWholeSite :
-    _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) ⥤
+    Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) ⥤
       (CrystallineThickening S)ᵒᵖ :=
   (wholeSiteEquivLittleAffine hp).inverse ⋙ (wholeι S).op
 
@@ -699,7 +700,7 @@ theorem isWholeSpaceSystem_wholeSpaceSystem :
 category through the equivalence `𝒞ᵒᵖ ≌ Cris(Γ(X, ⊤)/Γ(S, ⊤))`.  This is the affine-side
 presheaf whose limits over the finite levels are the terms of `M(•)`. -/
 def affineSections (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) ⥤
+    Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) ⥤
       AddCommGrpCat.{u + 1} :=
   affineToWholeSite S hp ⋙ F
 
@@ -728,3 +729,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

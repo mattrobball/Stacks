@@ -44,10 +44,11 @@ tensor--Hom comparison of [stacks 07VI], which holds because each `Kₙ` is perf
 * [Stacks Project, Tag 0BKB](https://stacks.math.columbia.edu/tag/0BKB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StacksDraft.DerivedHom.Model (homComplexFunctorFlip)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.StacksDraft.DerivedHom.Model (homComplexFunctorFlip)
 
 universe u v w
 
@@ -86,7 +87,7 @@ section Proof
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 private lemma homComplexFunctor_map_v (R : Type u) [CommRing R]
     (I X Y : CochainComplex (ModuleCat.{u} R) ℤ) (f : X ⟶ Y) (n : ℤ)
@@ -107,7 +108,7 @@ private lemma exists_distinguished_comp_iso
     (hδ : Triangle.mk p f δ ∈ distTriang C) (e : Y ≅ P) (g : P ⟶ P)
     (hfg : f ≫ e.hom = e.hom ≫ g) :
     ∃ δ', Triangle.mk (p ≫ e.hom) g δ' ∈ distTriang C := by
-  exact exists_distinguished_of_iso (p ≫ e.hom) g (Triangle.mk p f δ) hδ (Iso.refl _) e.symm e.symm
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso (p ≫ e.hom) g (Triangle.mk p f δ) hδ (Iso.refl _) e.symm e.symm
     (by simp) (by
       dsimp
       apply (cancel_mono e.hom).mp
@@ -120,7 +121,7 @@ private lemma isDerivedLimit_of_natIso
     {F G : ℕᵒᵖ ⥤ C}
     [HasProduct fun n : ℕ ↦ F.obj (Opposite.op n)]
     [HasProduct fun n : ℕ ↦ G.obj (Opposite.op n)]
-    (c : F ≅ G) (K : C) (hK : IsDerivedLimit F K) : IsDerivedLimit G K := by
+    (c : F ≅ G) (K : C) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit G K := by
   let c' : Discrete.functor (fun n : ℕ ↦ F.obj (Opposite.op n)) ≅
       Discrete.functor (fun n : ℕ ↦ G.obj (Opposite.op n)) :=
     Discrete.natIso fun n ↦ c.app (Opposite.op n.as)
@@ -209,13 +210,13 @@ private def derivedHomCoproductIso {R : Type u} [CommRing R]
     d.hom.obj (Opposite.op (∐ K), E) ≅ ∏ᶜ fun j ↦ d.hom.obj (Opposite.op (K j), E) where
   hom := Pi.lift fun j ↦ d.hom.map ((Sigma.ι K j).op, 𝟙 E)
   inv := (homTranspose d _ (∐ K) E).symm
-    (Sigma.desc fun j ↦ homTranspose d _ (K j) E (Pi.π _ j))
+    (Limits.Sigma.desc fun j ↦ homTranspose d _ (K j) E (Pi.π _ j))
   hom_inv_id := by
     apply (homTranspose d _ (∐ K) E).injective
     apply Sigma.hom_ext
     intro j
     rw [← homTranspose_naturality, Category.assoc, show (homTranspose d _ (∐ K) E).symm
-        (Sigma.desc fun j ↦ homTranspose d _ (K j) E (Pi.π _ j)) ≫
+        (Limits.Sigma.desc fun j ↦ homTranspose d _ (K j) E (Pi.π _ j)) ≫
         d.hom.map ((Sigma.ι K j).op, 𝟙 E) = Pi.π _ j by
       apply (homTranspose d _ (K j) E).injective
       rw [homTranspose_naturality, AddEquiv.apply_symm_apply, Sigma.ι_comp_desc], Pi.lift_comp_π]
@@ -342,14 +343,14 @@ public lemma exists_distinguished_derivedHom_overRing
 
 private lemma isDerivedLimit_hom_of_isHomotopyColimit
     (Ksys : ℕ ⥤ DerivedCategory (ModuleCat.{max u v} A)) [HasCoproduct Ksys.obj]
-    (K E : DerivedCategory (ModuleCat.{max u v} A)) (hK : IsHomotopyColimit Ksys K)
+    (K E : DerivedCategory (ModuleCat.{max u v} A)) (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit Ksys K)
     [hprod : HasProduct fun n : ℕ ↦ (Ksys.op ⋙ homFunctorOverRing A E).obj (Opposite.op n)] :
-    IsDerivedLimit (Ksys.op ⋙ homFunctorOverRing A E)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys.op ⋙ homFunctorOverRing A E)
       ((homFunctorOverRing A E).obj (Opposite.op K)) := by
   let H := homFunctorOverRing A E
   let := derivedHom_additive (derivedHomAdjunctionOverRing A) E
   obtain ⟨p, q, hT⟩ := hK
-  let d := Sigma.desc fun n ↦ Sigma.ι Ksys.obj n -
+  let d := Limits.Sigma.desc fun n ↦ Sigma.ι Ksys.obj n -
     Ksys.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι Ksys.obj (n + 1)
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedHom_overRing A E (Triangle.mk d p q) hT
   let : HasProduct fun n : ℕ ↦ (derivedHomAdjunctionOverRing A).hom.obj
@@ -442,9 +443,9 @@ objects `Kₙ`, then `RHomₐ(K, E)` is a derived inverse limit of the inverse s
 theorem isDerivedLimit_derivedHom_of_isHomotopyColimit
     (Ksys : ℕ ⥤ DerivedCategory (ModuleCat.{max u v} A)) [HasCoproduct Ksys.obj]
     (hperfect : ∀ n : ℕ, IsPerfect (Ksys.obj n))
-    (K E : DerivedCategory (ModuleCat.{max u v} A)) (hK : IsHomotopyColimit Ksys K)
+    (K E : DerivedCategory (ModuleCat.{max u v} A)) (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit Ksys K)
     [HasProduct fun n : ℕ ↦ (dualTensorSystem A Ksys E).obj (Opposite.op n)] :
-    IsDerivedLimit (dualTensorSystem A Ksys E)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (dualTensorSystem A Ksys E)
       ((derivedHomAdjunctionOverRing A).hom.obj (Opposite.op K, E)) := by
   let c := dualTensorSystemIso A Ksys hperfect E
   let c' : Discrete.functor (fun n : ℕ ↦ (dualTensorSystem A Ksys E).obj (Opposite.op n)) ≅
@@ -458,3 +459,4 @@ theorem isDerivedLimit_derivedHom_of_isHomotopyColimit
 end StacksDraft.Perfect
 
 end
+end Stacks

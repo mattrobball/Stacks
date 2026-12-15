@@ -75,15 +75,17 @@ remaining statements are made for the fibred category of families of curves itse
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -93,7 +95,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- A morphism of algebraic spaces over `S` is Cohen–Macaulay exactly when its Cohen–Macaulay
 locus in the target is the whole target. -/
-theorem Space.isCohenMacaulay_iff_cohenMacaulayBaseLocus_eq_univ (S : Scheme.{u})
+theorem Space.isCohenMacaulay_iff_cohenMacaulayBaseLocus_eq_univ (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
     Space.IsCohenMacaulay B S hS f ↔
       Space.cohenMacaulayBaseLocus B S hS f = Set.univ :=
@@ -189,23 +191,23 @@ quasi-compactness, separatedness and quasi-separatedness of the induced morphism
 spaces. -/
 theorem isCohenMacaulayFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     IsCohenMacaulayFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) := by
-  have _ : Flat ((BigFppfOver.toScheme B integerBase hZ).map g) := hflat
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
+  have _ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g) := hflat
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
   exact isCohenMacaulay_schemeSpaceMap_iff_of_target_eq_spec B hZ g k hU fun v =>
-    inferInstanceAs (IsLocallyNoetherian
-      (pullback ((BigFppfOver.toScheme B integerBase hZ).map g)
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+      (Limits.pullback ((BigFppfOver.toScheme B integerBase hZ).map g)
         (((BigFppfOver.toScheme B integerBase hZ).obj U).fromSpecResidueField v)))
 
 /-- For a scheme proper over a field with dimension at most one, the classifying object of the
@@ -220,15 +222,15 @@ theorem classifying_factors_cohenMacaulayCurvesOpenSubstack_iff_of_field
     (E : CurveFamily B hZ ≌ 𝒳.val.val.obj)
     (hE : E.functor ⋙ 𝒳.val.val.p = curvesProjectionOver B hZ)
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     (∃ Y : (cohenMacaulayCurvesOpenSubstack B hZ 𝒳 E hE).val.property.FullSubcategory,
         Y.obj = E.functor.obj
           (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim)) ↔
@@ -243,7 +245,7 @@ theorem classifying_factors_cohenMacaulayCurvesOpenSubstack_iff_of_field
 Cohen–Macaulay, as a category fibred in groupoids over the big fppf site of `Spec(ℤ)`. -/
 @[no_expose]
 def cohenMacaulayCurvesFibered :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesFullSubcategoryFibered B hZ
     (show ObjectProperty (CurveFamily B hZ) from IsCohenMacaulayFamily B hZ)
     fun a hG => CurveFamily.isCohenMacaulayFamily_of_hom B hZ a hG
@@ -316,7 +318,7 @@ theorem lifts_cohenMacaulayCurves_iff (F : CurveFamily B hZ) :
 `AlgebraicGeometry.cohenMacaulayCurvesInclusion` exactly when it is Cohen–Macaulay. -/
 theorem lifts_cohenMacaulayCurvesInclusion_iff (F : CurveFamily B hZ) :
     (∃ Y : (cohenMacaulayCurvesFibered B hZ).based.obj,
-        (CatFiberedInGroupoids.homFunctor (cohenMacaulayCurvesInclusion B hZ)).obj Y = F) ↔
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (cohenMacaulayCurvesInclusion B hZ)).obj Y = F) ↔
       IsCohenMacaulayFamily B hZ F :=
   lifts_curvesFullSubcategoryInclusion_iff B hZ
     (show ObjectProperty (CurveFamily B hZ) from IsCohenMacaulayFamily B hZ)
@@ -331,15 +333,15 @@ quasi-compactness, separatedness and quasi-separatedness of the induced morphism
 spaces. -/
 theorem lifts_cohenMacaulayCurves_iff_of_field
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     (∃ Y : CurvesCM B hZ,
         Y.obj = curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
@@ -350,3 +352,4 @@ theorem lifts_cohenMacaulayCurves_iff_of_field
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,23 +35,25 @@ taking terms in a fixed degree. The strictness inputs of the extension steps are
 `TermwiseSplit.ExtensionSteps`, the twisted sum and the main theorem in `TermwiseSplit.TwistedSum`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 
 section FilteredTermwiseSplit
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 namespace CochainComplex.FilteredInjective.TermwiseSplit
+open scoped _root_.CochainComplex
 
 open CochainComplex.FilteredInjective.Degreewise
-open CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
+open _root_.Stacks.CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
   homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne)
 
 attribute [local simp] evalFil_ι_app homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne
@@ -158,7 +160,7 @@ abbrev fstep {C : Type u} [Category.{v} C] (K : FilteredObject C ℤᵒᵖ) (p :
 
 lemma fstep_comp_ι {C : Type u} [Category.{v} C] (K : FilteredObject C ℤᵒᵖ) (p : ℤ) :
     fstep K p ≫ K.filtration.ι.app (op p) = K.filtration.ι.app (op (p + 1)) :=
-  Filtration.diagram_map_comp_ι_app K.filtration _
+  CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _
 
 /-- The graded piece `gr^p K`, spelled as the cokernel of `fstep K p : F^{p + 1} K ⟶ F^p K`.
 `(FilteredObject.gr p).obj K` is by definition the cokernel of `K.filtration.step (succHom p)`,
@@ -176,7 +178,7 @@ noncomputable abbrev grMap {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- `grMap f p` is `(FilteredObject.gr p).map f`. -/
 private lemma mono_grMap_of_mono {K L : FilteredObject 𝒜 ℤᵒᵖ} (f : K ⟶ L) (p : ℤ)
-    (h : Mono ((gr p).map f)) : Mono (grMap f p) := h
+    (h : Mono ((CategoryTheory.FilteredObject.gr p).map f)) : Mono (grMap f p) := h
 
 /-- The map `gr^p K ⟶ K/F^{p + 1} K`. -/
 private noncomputable def grToQuot (K : FilteredObject 𝒜 ℤᵒᵖ) (p : ℤ) :
@@ -256,7 +258,7 @@ private lemma mono_quotMap {K L : FilteredObject 𝒜 ℤᵒᵖ} (f : K ⟶ L)
     Mono (quotMap f p) := by
   have hbase : ∀ q : ℤ, q ≤ r → Mono (quotMap f q) := by
     intro q hq
-    have := Filtration.isIso_ι_app_of_le K.filtration hq hr
+    have := CategoryTheory.Filtration.isIso_ι_app_of_le K.filtration hq hr
     have hz : IsZero (cokernel (K.filtration.ι.app (op q))) :=
       (Preadditive.epi_iff_isZero_cokernel _).mp inferInstance
     exact ⟨fun _ _ _ => hz.eq_of_tgt _ _⟩
@@ -287,7 +289,7 @@ private lemma mono_quotMap {K L : FilteredObject 𝒜 ℤᵒᵖ} (f : K ⟶ L)
 /-- **[Stacks, Tag 05QH] (4).** A morphism of filtered objects all of whose graded pieces are
 monomorphisms, and whose source has finite filtration, is strict. -/
 theorem isStrictHom_of_mono_grMap {K L : FilteredObject 𝒜 ℤᵒᵖ} (f : K ⟶ L)
-    (hK : K.filtration.IsFinite) (hgr : ∀ p : ℤ, Mono (grMap f p)) : IsStrictHom f := by
+    (hK : (CategoryTheory.Filtration.IsFinite K.filtration)) (hgr : ∀ p : ℤ, Mono (grMap f p)) : IsStrictHom f := by
   obtain ⟨r, hr⟩ := hK.exists_isIso_ι
   refine ⟨fun i => ?_⟩
   obtain ⟨p⟩ := i
@@ -388,3 +390,4 @@ end CochainComplex.FilteredInjective.TermwiseSplit
 end FilteredTermwiseSplit
 
 end
+end Stacks

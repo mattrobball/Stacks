@@ -68,9 +68,10 @@ therefore linear, and the comparison is the component at the rank-one vector spa
 * [Stacks Project, Tag 0D18](https://stacks.math.columbia.edu/tag/0D18)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 /- The goals below mention fibres of structure functors and the induced functor on under
 categories; those are built from definitions that the `implicit` transparency level does not
@@ -120,7 +121,7 @@ private theorem mk_fgModule_le {K : Type u} [Field K] (V : FGModuleCat.{u} K) :
 
 section Setup
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (hk : B.Contains (Spec (.of k)))
 
@@ -131,15 +132,15 @@ public theorem isFG_le_isSiteModule : ModuleCat.isFG.{u} k ≤ IsSiteModule k B 
   intro M hM
   have : Module.Finite k (M : Type u) := hM
   have hk' : max Cardinal.aleph0 (Cardinal.mk k) < B.cutoff := by
-    have h : (Spec (.of k)).size < B.cutoff := hk
-    rwa [Scheme.size_Spec] at h
+    have h : (AlgebraicGeometry.Scheme.size (Spec (.of k))) < B.cutoff := hk
+    rwa [AlgebraicGeometry.Scheme.size_Spec] at h
   have hmk : Cardinal.mk (squareZeroRing k M) < B.cutoff := by
     change Cardinal.mk (k × (M : Type u)) < B.cutoff
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
     refine lt_of_le_of_lt (Cardinal.mul_le_max _ _) ?_
     refine max_lt (max_lt (lt_of_le_of_lt (le_max_right _ _) hk') ?_) B.aleph0_lt_cutoff
     exact lt_of_le_of_lt (mk_fgModule_le (⟨M, hM⟩ : FGModuleCat.{u} k)) hk'
-  simpa [IsSiteModule, Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hmk⟩
+  simpa [IsSiteModule, AlgebraicGeometry.Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hmk⟩
 
 /-- The finite-dimensional vector spaces, read as site modules. -/
 public def fgSiteModule : FGModuleCat.{u} k ⥤ SiteModule k B :=
@@ -158,7 +159,7 @@ end Setup
 
 section SiteModuleLinear
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (hk : B.Contains (Spec (.of k)))
 
@@ -174,7 +175,7 @@ end SiteModuleLinear
 
 section Translation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
 
@@ -185,7 +186,7 @@ private theorem over_mk_hom_eq {C : Type*} [Category C] {W Y : C} {f g : Y ⟶ W
   rw [eqToHom_refl] at h2
   simpa using h2
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x₀ : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   (hx : p.obj x₀ = algebraOver k B S hS toS hk)
@@ -203,10 +204,10 @@ end Translation
 
 section Core
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x₀ : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   (hx : p.obj x₀ = algebraOver k B S hS toS hk)
@@ -270,10 +271,10 @@ end Core
 
 section Lift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x₀ : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   (hx : p.obj x₀ = algebraOver k B S hS toS hk)
@@ -284,7 +285,7 @@ private theorem deformation_point_site (V : FGModuleCat.{u} k)
     (d : DeformationObject iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀)
     (hd : d.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
     p.obj d.point = squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V) := by
-  refine BigFppfOver.obj_injective_post_inclusion B S hS ?_
+  refine AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion B S hS ?_
   rw [squareZeroOver_post B S hS iΛ toS hk p x₀ hx₀ hx V]
   exact deformationObject_base B S hS iΛ p x₀ hx₀ d hd
 
@@ -299,7 +300,7 @@ private theorem deformation_arrow_isHomLift (V : FGModuleCat.{u} k)
   have key := (eqToHom_comp_iff _ _ _).1 hab
   refine IsHomLift.of_commsq p _ d.arrow hx
     (deformation_point_site B S hS iΛ toS hk p x₀ hx₀ hx V d hd) ?_
-  apply BigFppfOver.map_injective_post_inclusion B S hS
+  apply AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion B S hS
   rw [Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map]
   apply Over.OverMorphism.ext
   simp only [Over.comp_left, Over.eqToHom_left]
@@ -416,11 +417,11 @@ private theorem specMap_ofHom_eqToHom {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k
 
 /-- A morphism of the big fppf site whose underlying morphism of schemes is a comparison
 isomorphism is itself that comparison. -/
-private theorem hom_eq_eqToHom {Y Z : BigFppfOver B S hS} (g : Y ⟶ Z) (h : Y = Z)
+private theorem hom_eq_eqToHom {Y Z : AlgebraicGeometry.BigFppfOver B S hS} (g : Y ⟶ Z) (h : Y = Z)
     (hl : ((Over.post B.inclusion).map g).left =
       eqToHom (congrArg Over.left (congrArg (Over.post B.inclusion).obj h))) :
     g = eqToHom h := by
-  apply BigFppfOver.map_injective_post_inclusion B S hS
+  apply AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion B S hS
   rw [eqToHom_map]
   exact Over.OverMorphism.ext (hl.trans (Over.eqToHom_left _).symm)
 
@@ -522,10 +523,10 @@ section Classes
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -624,7 +625,7 @@ include hx₀ hx in
 /-- The classes of deformations over `k[V]` are the classes of lifts of the point along the
 square-zero immersion. -/
 private def liftClassEquiv (V : FGModuleCat.{u} k) :
-    Quotient (isIsomorphicSetoid (Functor.Fiber
+    _root_.Quotient (isIsomorphicSetoid (Functor.Fiber
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection
         ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≃
       squareZeroLiftClasses k B S hS toS hk p x₀ hx ((fgSiteModule B hk).obj V) where
@@ -828,10 +829,10 @@ section Comparison
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -995,14 +996,14 @@ compatible with finite products (Tag 06I6), and the identification carries the c
 deformation to the class of the corresponding lift. -/
 @[stacks 0D18 "tangent spaces"]
 public theorem tangentSpace_deformationCategory_linearEquiv
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S)
     (hk : B.Contains (Spec (.of k)))
     (hfin : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hx : p.obj x₀ = algebraOver k B S hS toS hk) :
@@ -1104,10 +1105,10 @@ section InfinitesimalComparison
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -1123,7 +1124,7 @@ private def trivialTransition {V W : FGModuleCat.{u} k} (f : V ⟶ W) :
     (trivialLift B S hS toS hk p hp x₀ hx W).val ⟶
       (trivialLift B S hS toS hk p hp x₀ hx V).val :=
   letI : (Under.post p : Under x₀ ⥤ Under (p.obj x₀)).IsFibered := underPost_isFibered p hp x₀
-  Functor.pullbackFiberMap (Under.post p) (liftId k B S hS toS hk p x₀ hx)
+  CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId k B S hS toS hk p x₀ hx)
     (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f))
 
 /-- An arrow of lifts lying over an arrow of thickenings lies, on underlying objects, over
@@ -1147,7 +1148,7 @@ private theorem trivialTransition_isHomLift {V W : FGModuleCat.{u} k} (f : V ⟶
   have hinst : (Under.post p).IsHomLift
       (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f)).left
       (trivialTransition B S hS toS hk p hp x₀ hx f) :=
-    Functor.pullbackFiberMap_isHomLift (Under.post p) (liftId k B S hS toS hk p x₀ hx)
+    CategoryTheory.Functor.pullbackFiberMap_isHomLift (Under.post p) (liftId k B S hS toS hk p x₀ hx)
       (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f))
   exact isHomLift_right_of_underPost B S hS p x₀
     (trivialTransition B S hS toS hk p hp x₀ hx f)
@@ -1348,11 +1349,11 @@ public theorem exists_trivialDeformationFunctor_infinitesimalAutomorphisms :
       apply Over.OverMorphism.ext
       rw [Functor.map_comp]
       exact liftBaseThickeningMap_comp k B S hS toS hk p x₀ hx _ _
-    change (Functor.pullbackFiberMap (Under.post p) (liftId k B S hS toS hk p x₀ hx)
+    change (CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId k B S hS toS hk p x₀ hx)
         (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map (f ≫ g)))).right =
       (trivialTransition B S hS toS hk p hp x₀ hx g).right ≫
         (trivialTransition B S hS toS hk p hp x₀ hx f).right
-    rw [hbase, ← Functor.pullbackFiberMap_comp]
+    rw [hbase, ← CategoryTheory.Functor.pullbackFiberMap_comp]
     rfl
   · intro V W f θ θ' h
     rw [infinitesimalAutomorphismSetFunctor_map]
@@ -1418,14 +1419,14 @@ space, by a `k`-linear equivalence carrying an automorphism to the endomorphism 
 trivial deformation given by the same arrow. -/
 @[stacks 0D18 "infinitesimal automorphisms"]
 public theorem infinitesimalAutomorphisms_deformationCategory_linearEquiv
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S)
     (hk : B.Contains (Spec (.of k)))
     (hfin : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hx : p.obj x₀ = algebraOver k B S hS toS hk) :
@@ -1478,3 +1479,4 @@ end InfinitesimalComparison
 end Deformation.Artin
 
 end
+end Stacks

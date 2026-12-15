@@ -65,15 +65,17 @@ and finite type of `Spf (g)` hold without an étale hypothesis, by
 * [Stacks Project, Tag 0ANM](https://stacks.math.columbia.edu/tag/0ANM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝔅.Contains S}
+variable {𝔅 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝔅.Contains S}
   {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsLinearTopology B B] [CommRing A]
 
@@ -119,7 +121,7 @@ theorem etale_stageMap_canonicalMap (f : B →+* A) (hf : f.Etale)
   have hJK' : J.val ≤
       Ideal.comap (TopologicalRing.CompletionOver.canonicalMap f) K.val := hg ▸ hJK
   change AlgebraicGeometry.Etale
-    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hJK)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hJK)))
   refine (AlgebraicGeometry.HasRingHomProperty.Spec_iff
     (P := @AlgebraicGeometry.Etale.{u})).mpr ?_
   change RingHom.Etale (Ideal.quotientMap K.val g.toRingHom hJK)
@@ -139,14 +141,14 @@ theorem exists_isPullback_etale_formalSpectrumMap_completionOver_of_factorsThrou
     (U : BigFppfOver 𝔅 S hS)
     (p : U ⟶ (BigAffineFppf.inclusion 𝔅 S hS).obj (D.stage J)) :
     ∃ (V : BigFppfOver 𝔅 S hS) (q : V ⟶ U)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
         (formalSpectrumMap hB g)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
           formalSpectrumInclusion D J) ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
   let _ : (BigFppfOver.topology 𝔅 S hS).Subcanonical := bigFppfOver_subcanonical 𝔅 S hS
   let _ : PreservesLimitsOfShape WalkingCospan F := by
     change PreservesLimitsOfShape WalkingCospan
@@ -170,7 +172,7 @@ theorem exists_isPullback_etale_formalSpectrumMap_completionOver_of_factorsThrou
   set w := (BigAffineFppf.inclusion 𝔅 S hS).map (g.stageMap J K hJK) with hw
   have hinner : IsPullback (pullback.fst w p) (pullback.snd w p) w p :=
     IsPullback.of_hasPullback w p
-  exact ⟨pullback w p, pullback.snd w p,
+  exact ⟨Limits.pullback w p, pullback.snd w p,
     F.map (pullback.fst w p) ≫ formalSpectrumInclusion E K,
     ((hinner.map F).flip.paste_vert hsq.flip).flip,
     MorphismProperty.of_isPullback (hinner.map (BigFppfOver.toScheme 𝔅 S hS))
@@ -198,10 +200,10 @@ theorem exists_isPullback_etale_formalSpectrumMap_completionOver_of_compactSpace
     (g : ContinuousHom D E)
     (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
     (U : BigFppfOver 𝔅 S hS) (hU : CompactSpace ((BigFppfOver.toScheme 𝔅 S hS).obj U))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver 𝔅 S hS) (q : V ⟶ U)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
         (formalSpectrumMap hB g) a ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) := by
   obtain ⟨J, p, hp⟩ := exists_factorsThroughStage_of_compactSpace hB.1 D U hU a
@@ -213,3 +215,4 @@ theorem exists_isPullback_etale_formalSpectrumMap_completionOver_of_compactSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

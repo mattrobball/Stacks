@@ -366,7 +366,7 @@ theorem exists_dualBasis
   change (∑ i, dualValue X F (b i).val V g •
     resSection X F V ((a i).val.app T (1 : X.presheaf.obj (op U)))) = g
   simp_rw [h]
-  exact (_root_.SheafOfModules.sum_val_app_apply Finset.univ (fun i => b i ≫ a i) V g).symm.trans
+  exact (sum_val_app_apply Finset.univ (fun i => b i ≫ a i) V g).symm.trans
     (congrArg (fun q : F.over U ⟶ F.over U => (q.val.app V).hom g) hab)
 
 /-- A dual basis restricts along any inclusion of opens. -/

@@ -43,18 +43,20 @@ conditions conditionally on effective descent of affine morphisms along surjecti
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Schemes with empty carrier -/
 
 /-- A scheme with empty carrier is contained in every big fppf site. -/
-theorem BigFppfSite.contains_of_isEmpty (B : BigFppfSite.{u}) {Z : Scheme.{u}}
+theorem BigFppfSite.contains_of_isEmpty (B : BigFppfSite.{u}) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : IsEmpty Z) : B.Contains Z := by
   refine lt_of_le_of_lt (Scheme.size_le_of_bounds le_rfl ?_ ?_) B.aleph0_lt_cutoff
   · have hsub : Subsingleton Z.affineOpens :=
@@ -62,7 +64,7 @@ theorem BigFppfSite.contains_of_isEmpty (B : BigFppfSite.{u}) {Z : Scheme.{u}}
     exact (le_one_iff_subsingleton.mpr hsub).trans one_le_aleph0
   · exact fun U => (le_one_iff_subsingleton.mpr inferInstance).trans one_le_aleph0
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -82,7 +84,7 @@ change of `π` along a morphism from an affine object of the site is represented
 satisfying `Q`, then `F` is represented by an object `Y` of the site over `T` whose structure
 morphism satisfies `Q`. -/
 theorem exists_representing_over_of_holdsOnAffineBaseChange_of_isAlgebraicSpace
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (π : F ⟶ yoneda.obj T)
     (hπ : HoldsOnAffineBaseChange B S hS Q π) :
@@ -96,16 +98,16 @@ theorem exists_representing_over_of_holdsOnAffineBaseChange_of_isAlgebraicSpace
     (V := V) (W := W) (u := u) (p := p) (q := q) hu ?_ hpb hQp ?_
   · intro y
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     exact ⟨U, by rw [hurange U]; exact hU⟩
   · intro Z k hk hkcov
     have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj T).affineOpens :=
-      ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+      ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
     have hμ : max #((BigFppfOver.toScheme B S hS).obj T).affineOpens
         (max (2 ^ #((BigFppfOver.toScheme B S hS).obj U₀ : Type u))
-          (2 ^ ((BigFppfOver.toScheme B S hS).obj U₀).size)) < B.cutoff :=
-      max_lt (((BigFppfOver.toScheme B S hS).obj T).mk_affineOpens_le_size.trans_lt
+          (2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)))) < B.cutoff :=
+      max_lt ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj T)).trans_lt
           T.left.property)
         (Scheme.max_two_pow_mk_two_pow_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit
           U₀.left.property)
@@ -119,7 +121,7 @@ schemes that is Zariski local on the target. If every base change of `π` along 
 affine object of the site is represented by a morphism satisfying `Q`, then `π` is representable
 and every base change of `π` along a morphism from a representable satisfies `Q`. -/
 theorem presheaf_of_holdsOnAffineBaseChange_of_isAlgebraicSpace
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {π : F ⟶ G}
     (hπ : HoldsOnAffineBaseChange B S hS Q π) :
@@ -147,7 +149,7 @@ theorem presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace
     (hf : IsAffineHom B S hS f) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f := by
   have h := presheaf_of_holdsOnAffineBaseChange_of_isAlgebraicSpace B S hS
     isZariskiLocalAtTarget_isAffineHom hX hY
@@ -160,7 +162,7 @@ surjective étale morphism such that the base change of `f` along `g` is affine.
 representable, and all of its represented base changes are affine morphisms of schemes. -/
 theorem presheaf_isAffineHom_of_etaleChart_of_isAlgebraicSpace
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
@@ -168,7 +170,7 @@ theorem presheaf_isAffineHom_of_etaleChart_of_isAlgebraicSpace
     (h₄ : IsAffineHom B S hS (Limits.pullback.snd f g)) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   presheaf_isAffineHom_of_surjectiveEtaleChart hdesc hX hY hs he
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS
@@ -184,10 +186,10 @@ theorem isAffineHom_of_zariskiCover_isAffineHom
     (h₅ : ∀ i, IsAffineHom B S hS (Limits.pullback.snd f (U i).ι)) :
     IsAffineHom B S hS f := by
   intro Z g
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
   have hres : ∀ i, (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Limits.pullback.snd f (U i).ι) := fun i =>
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS
       (isAlgebraicSpace_pullback B S hS f (U i).ι hX (hU.1 i).1 hY) (hU.1 i).1 (h₅ i)).2
@@ -220,7 +222,7 @@ theorem isAffineHom_of_zariskiCover_isAffineHom
     intro y
     obtain ⟨i, hi, hy⟩ := Set.mem_iUnion₂.1 (hσ (Set.mem_univ y))
     exact ⟨⟨i, hi⟩, hy⟩
-  have hcontains : ∀ (Z' : Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
+  have hcontains : ∀ (Z' : AlgebraicGeometry.Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
       (BigFppfOver.toScheme B S hS).obj (W i.val) ⟶ Z'),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z', ∃ i, z ∈ Set.range (k i)) → B.Contains Z' := by
@@ -239,7 +241,7 @@ theorem isAffineHom_of_zariskiCover_isAffineHom
     (u := fun i => (hU.1 i.val).2.rep.snd g) (p := fun i => p i.val) (q := fun i => q i.val)
     (fun i => hu i.val) hσcov (fun i => hpb i.val) (fun i => hQp i.val) hcontains
   have := hQP
-  exact ⟨⟨Y₀, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)⟩,
+  exact ⟨⟨Y₀, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)⟩,
     e.inv ≫ Limits.pullback.fst f g, P,
     isPullback_of_iso_inv_comp (IsPullback.of_hasPullback f g) e _ hP⟩
 
@@ -254,11 +256,11 @@ the base changes of `f` are affine. -/
 theorem isAffineHom_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     List.TFAE [
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f),
       IsAffineHom B S hS f,
       (∀ (V : BigAffineFppf B S hS)
@@ -291,3 +293,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

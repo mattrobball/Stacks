@@ -133,15 +133,17 @@ argument of Tag 08PU.
 * [Stacks Project, Tag 0GN1](https://stacks.math.columbia.edu/tag/0GN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 /-! ### Universe lifts of Kähler differentials -/
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (A : Type u) [CommRing A] (P : Type u) [CommRing P] [Algebra A P]
 
@@ -273,6 +275,7 @@ lemma flat_ulift_of_free (hfree : Module.Free P Ω[P⁄A]) :
 end KaehlerDifferential
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -550,3 +553,4 @@ theorem polynomialRelativeDifferentials_isFlat :
 end CommAlgCat
 
 end
+end Stacks

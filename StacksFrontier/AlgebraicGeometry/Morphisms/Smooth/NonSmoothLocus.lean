@@ -49,6 +49,7 @@ followed by `AlgebraicGeometry.Scheme.IdealSheafData.subscheme`; reducedness of 
 instances that typeclass search would otherwise find through them are restated here.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -56,10 +57,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- The non-smooth locus of a morphism locally of finite presentation: the complement of
 `AlgebraicGeometry.Scheme.Hom.smoothLocus`, as a closed subset of the source. -/
@@ -68,7 +71,7 @@ def nonSmoothLocus : Closeds X := f.smoothLocus.compl
 
 /-- The underlying set of the non-smooth locus is the complement of the smooth locus. -/
 @[simp]
-theorem coe_nonSmoothLocus : (f.nonSmoothLocus : Set X) = (f.smoothLocus : Set X)ᶜ := rfl
+theorem coe_nonSmoothLocus : ((Hom.nonSmoothLocus f) : Set X) = (f.smoothLocus : Set X)ᶜ := rfl
 
 /-- The set of points at which a morphism locally of finite presentation fails to be smooth is
 closed, being the complement of the open set `AlgebraicGeometry.Scheme.Hom.smoothLocus`. -/
@@ -80,76 +83,77 @@ theorem isClosed_compl_smoothLocus : IsClosed ((f.smoothLocus : Set X)ᶜ) :=
 formally smooth. -/
 @[simp]
 theorem mem_nonSmoothLocus {x : X} :
-    x ∈ f.nonSmoothLocus ↔ ¬ (f.stalkMap x).hom.FormallySmooth := Iff.rfl
+    x ∈ (Hom.nonSmoothLocus f) ↔ ¬ (f.stalkMap x).hom.FormallySmooth := Iff.rfl
 
 /-- The non-smooth locus is empty exactly when the morphism is smooth. -/
-theorem coe_nonSmoothLocus_eq_empty_iff : (f.nonSmoothLocus : Set X) = ∅ ↔ Smooth f := by
-  rw [coe_nonSmoothLocus, Set.compl_empty_iff, ← smoothLocus_eq_top_iff]
+theorem coe_nonSmoothLocus_eq_empty_iff : ((Hom.nonSmoothLocus f) : Set X) = ∅ ↔ AlgebraicGeometry.Smooth f := by
+  rw [coe_nonSmoothLocus, Set.compl_empty_iff, ← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff]
   exact ⟨fun h ↦ Opens.ext (by simp [h]), fun h ↦ by rw [h]; simp⟩
 
 /-- The non-smooth locus of a morphism locally of finite presentation, carrying its reduced
 induced closed subscheme structure: the closed subscheme of the source cut out by the vanishing
 ideal sheaf of `AlgebraicGeometry.Scheme.Hom.nonSmoothLocus`. -/
-noncomputable def nonSmoothSubscheme : Scheme.{u} :=
-  (IdealSheafData.vanishingIdeal f.nonSmoothLocus).subscheme
+noncomputable def nonSmoothSubscheme : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Hom.nonSmoothLocus f)).subscheme
 
 /-- The closed immersion of the non-smooth locus of `f` into the source of `f`. -/
-noncomputable def nonSmoothSubschemeι : f.nonSmoothSubscheme ⟶ X :=
-  (IdealSheafData.vanishingIdeal f.nonSmoothLocus).subschemeι
+noncomputable def nonSmoothSubschemeι : (Hom.nonSmoothSubscheme f) ⟶ X :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Hom.nonSmoothLocus f)).subschemeι
 
 /-- The non-smooth locus subscheme is a closed subscheme of the source, being cut out by an
 ideal sheaf. -/
-instance isClosedImmersion_nonSmoothSubschemeι : IsClosedImmersion f.nonSmoothSubschemeι :=
-  inferInstanceAs (IsClosedImmersion (IdealSheafData.vanishingIdeal f.nonSmoothLocus).subschemeι)
+instance isClosedImmersion_nonSmoothSubschemeι : AlgebraicGeometry.IsClosedImmersion (Hom.nonSmoothSubschemeι f) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Hom.nonSmoothLocus f)).subschemeι)
 
 /-- The non-smooth locus subscheme is reduced, carrying the reduced induced structure of a
 vanishing ideal sheaf. -/
-instance isReduced_nonSmoothSubscheme : IsReduced f.nonSmoothSubscheme :=
-  inferInstanceAs (IsReduced (IdealSheafData.vanishingIdeal f.nonSmoothLocus).subscheme)
+instance isReduced_nonSmoothSubscheme : AlgebraicGeometry.IsReduced (Hom.nonSmoothSubscheme f) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Hom.nonSmoothLocus f)).subscheme)
 
 /-- The non-smooth locus subscheme is supported exactly on the complement of the smooth locus. -/
 @[simp]
 theorem range_nonSmoothSubschemeι :
-    Set.range f.nonSmoothSubschemeι = (f.smoothLocus : Set X)ᶜ :=
-  IdealSheafData.range_subschemeι_vanishingIdeal f.nonSmoothLocus
+    Set.range (Hom.nonSmoothSubschemeι f) = (f.smoothLocus : Set X)ᶜ :=
+  IdealSheafData.range_subschemeι_vanishingIdeal (Hom.nonSmoothLocus f)
 
 /-- A point of the source comes from the non-smooth locus subscheme exactly when the stalk map of
 `f` there fails to be formally smooth. -/
 @[simp]
 theorem mem_range_nonSmoothSubschemeι {x : X} :
-    x ∈ Set.range f.nonSmoothSubschemeι ↔ ¬ (f.stalkMap x).hom.FormallySmooth := by
+    x ∈ Set.range (Hom.nonSmoothSubschemeι f) ↔ ¬ (f.stalkMap x).hom.FormallySmooth := by
   rw [range_nonSmoothSubschemeι]
   exact Iff.rfl
 
 /-- Every point of the non-smooth locus subscheme maps to a point of the source outside the
 smooth locus. -/
-theorem notMem_smoothLocus_nonSmoothSubschemeι (z : f.nonSmoothSubscheme) :
-    f.nonSmoothSubschemeι z ∉ f.smoothLocus :=
+theorem notMem_smoothLocus_nonSmoothSubschemeι (z : (Hom.nonSmoothSubscheme f)) :
+    (Hom.nonSmoothSubschemeι f z) ∉ f.smoothLocus :=
   (mem_range_nonSmoothSubschemeι f).mp ⟨z, rfl⟩
 
 /-- The non-smooth locus subscheme is empty exactly when the morphism is smooth. -/
-theorem isEmpty_nonSmoothSubscheme_iff : IsEmpty f.nonSmoothSubscheme ↔ Smooth f := by
-  rw [← Set.range_eq_empty_iff (f := ⇑f.nonSmoothSubschemeι), range_nonSmoothSubschemeι,
+theorem isEmpty_nonSmoothSubscheme_iff : IsEmpty (Hom.nonSmoothSubscheme f) ↔ AlgebraicGeometry.Smooth f := by
+  rw [← Set.range_eq_empty_iff (f := ⇑(Hom.nonSmoothSubschemeι f)), range_nonSmoothSubschemeι,
     ← coe_nonSmoothLocus, coe_nonSmoothLocus_eq_empty_iff]
 
 /-- The structural morphism from the non-smooth locus of `f` to the target of `f`, namely the
 closed immersion into the source followed by `f`. -/
-noncomputable def nonSmoothSubschemeToBase : f.nonSmoothSubscheme ⟶ Y :=
-  f.nonSmoothSubschemeι ≫ f
+noncomputable def nonSmoothSubschemeToBase : (Hom.nonSmoothSubscheme f) ⟶ Y :=
+  (Hom.nonSmoothSubschemeι f) ≫ f
 
 /-- The structural morphism to the target factors as the closed immersion into the source
 followed by `f`, by definition. -/
 theorem nonSmoothSubschemeToBase_eq :
-    f.nonSmoothSubschemeToBase = f.nonSmoothSubschemeι ≫ f := rfl
+    (Hom.nonSmoothSubschemeToBase f) = (Hom.nonSmoothSubschemeι f) ≫ f := rfl
 
 /-- The structural morphism from the non-smooth locus subscheme to the target is locally of
 finite type, being a closed immersion followed by a morphism locally of finite presentation. -/
 instance locallyOfFiniteType_nonSmoothSubschemeToBase :
-    LocallyOfFiniteType f.nonSmoothSubschemeToBase :=
-  inferInstanceAs (LocallyOfFiniteType (f.nonSmoothSubschemeι ≫ f))
+    AlgebraicGeometry.LocallyOfFiniteType (Hom.nonSmoothSubschemeToBase f) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType ((Hom.nonSmoothSubschemeι f) ≫ f))
 
 end Scheme.Hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

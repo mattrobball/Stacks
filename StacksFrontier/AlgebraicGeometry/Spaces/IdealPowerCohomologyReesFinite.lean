@@ -58,21 +58,23 @@ the source's `n ≥ c` and avoids transporting along `n - c + c = n`.
 * [Stacks Project, Tag 08AT](https://stacks.math.columbia.edu/tag/08AT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.DirectSum
 open Stacks.Cohomology.SiteModules Stacks.Blowup Stacks.RingTheory
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] hasInjectiveResolutions_modules
 
@@ -301,7 +303,7 @@ theorem reesCoeff_mem {i : ℕ} (b : ↥(reesGrading I i)) : reesCoeff I b ∈ I
 `⨁ₙ Iⁿ F`: on the summand `Iⁿ F` it is multiplication by the underlying element of `Iⁱ`, landing
 in the summand `Iⁱ⁺ⁿ F`. -/
 def reesShift (i : ℕ) (b : ↥(reesGrading I i)) : reesModule φ F I ⟶ reesModule φ F I :=
-  Sigma.desc fun n => idealMultipleMap φ F (I ^ (i + n)) (reesCoeff I b)
+  Limits.Sigma.desc fun n => idealMultipleMap φ F (I ^ (i + n)) (reesCoeff I b)
     (mul_mem_pow_of_le I le_rfl (reesCoeff_mem I b)) ≫
       Sigma.ι (fun n => idealMultiple φ F (I ^ n)) (i + n)
 
@@ -438,7 +440,7 @@ translates under the Rees algebra of finitely many sections in degree zero: the 
 generators of `F(U)`. -/
 theorem exists_finset_span_reesAction_eq_top (hF : IsCoherent B S hS X.obj X.property F)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     ∃ g : Finset ((reesModule φ F I).val.obj (op U)),
       Submodule.span (chartRing B S hS X.obj X.property U)
         {x | ∃ r, ∃ y ∈ g, x = (reesAction φ F I r).asHom.val.app (op U) y} = ⊤ := by
@@ -499,8 +501,8 @@ theorem exists_finset_span_reesAction_eq_top (hF : IsCoherent B S hS X.obj X.pro
   | add z z' hz hz' => rw [map_add]; exact Submodule.add_mem _ hz hz'
 
 /-- `⨁ₙ Iⁿ F` is quasi-coherent when `F` is. -/
-theorem isQuasicoherentOnSite_reesModule (hF : F.IsQuasicoherentOnSite) :
-    (reesModule φ F I).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_reesModule (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (reesModule φ F I)) :=
   isQuasicoherentOnSite_coproduct_of_isCartesian B S hS X.obj X.property _
     (coproductIsCoproduct fun n : ℕ => idealMultiple φ F (I ^ n)) fun n =>
       isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property _
@@ -741,13 +743,14 @@ attribute [local instance] AlgebraicGeometry.Space.spaceCohomology_linear
 /-! ### Stacks 08AW and 08AX over an affine object of the site -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
 section OverAffine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {A : Type u} [CommRing A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {A : Type u} [CommRing A]
   (α : A ≃+* Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
 
 /-- The cohomology of `⨁ₙ Iⁿ F` is a finite module over the Rees algebra, by Stacks 08AT, for a
@@ -760,22 +763,22 @@ theorem moduleFinite_cohomology_reesModule_of_isAffine [IsNoetherianRing A]
     (hφ : ∀ a, φ a = pullbackToGlobalFunctions B S hS X V f (α a))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (I : Ideal A) (p : ℕ) :
-    letI := (spaceCohomology B S hS X p).endActionModule (reesActionHom φ F I)
+    letI := (CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesActionHom φ F I))
     Module.Finite (⨁ n, ↥(reesGrading I n))
       ((spaceCohomology B S hS X p).obj (reesModule φ F I)) := by
   have h := moduleFinite_cohomology_of_isProper_of_algebra_of_isAffine B S hS A α (reesAlgebra I)
     f hf (reesModule φ F I) (isQuasicoherentOnSite_reesModule _ F I hF.toIsQuasicoherentOnSite)
     (reesAction φ F I) (fun a => by rw [reesAction_algebraMap, hφ])
     (fun U hU => exists_finset_span_reesAction_eq_top _ F I hF U hU) p
-  let := (spaceCohomology B S hS X p).endActionModule (reesAction φ F I)
-  let := (spaceCohomology B S hS X p).endActionModule (reesActionHom φ F I)
+  let := (CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesAction φ F I))
+  let := (CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesActionHom φ F I))
   let e := (DirectSum.decomposeRingEquiv (reesGrading I)).toRingHom
   have : RingHomSurjective e := ⟨(DirectSum.decomposeRingEquiv (reesGrading I)).surjective⟩
   let l : @LinearMap _ _ _ _ e
       ((spaceCohomology B S hS X p).obj (reesModule φ F I))
       ((spaceCohomology B S hS X p).obj (reesModule φ F I))
-      _ _ ((spaceCohomology B S hS X p).endActionModule (reesAction φ F I))
-      ((spaceCohomology B S hS X p).endActionModule (reesActionHom φ F I)) :=
+      _ _ ((CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesAction φ F I)))
+      ((CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesActionHom φ F I))) :=
     { toFun := id
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
@@ -794,7 +797,7 @@ theorem isReesFinite_cohomologyIdealPowerSystem_of_isAffine [IsNoetherianRing A]
         F] (I : Ideal A) (p : ℕ) :
     (cohomologyIdealPowerSystem φ F I p).IsReesFinite := by
   let := (cohomologyIdealPowerSystem φ F I p).gmodule
-  let := (spaceCohomology B S hS X p).endActionModule (reesActionHom φ F I)
+  let := (CategoryTheory.Functor.endActionModule (spaceCohomology B S hS X p) (reesActionHom φ F I))
   have := moduleFinite_cohomology_reesModule_of_isAffine α f hf φ hφ F hF I p
   have := isNoetherianRing_reesGradingDirectSum I
   have := isNoetherian_of_isNoetherianRing_of_finite (⨁ n, ↥(reesGrading I n))
@@ -813,11 +816,12 @@ end AlgebraicGeometry.Space
 /-! ### Stacks 08AW and 08AX -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : AlgebraicSpaces B (Spec (.of A)) hA}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
 
 /-- **Stacks 08AW.**  In Situation 08AV — `A` Noetherian, `I ⊆ A` an ideal, `f : X ⟶ Spec A`
 proper and `F` a coherent `𝒪_X`-module — for every `p` the graded module `⨁ₙ Hᵖ(X, Iⁿ F)` is a
@@ -827,15 +831,15 @@ The graded module structure is that of the Rees system `cohomologyIdealPowerSyst
 `a ∈ Iᵏ` acts as the cohomology of multiplication by `a`, from `Iⁿ F` to `Iᵏ⁺ⁿ F`. -/
 @[stacks 08AW, sga "2 XII 5.8" "(ii), special case"]
 theorem isReesFinite_cohomologyIdealPowerSystem [IsNoetherianRing A]
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (Spec (.of A)) hA
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA
         X.obj X.property F]
     (I : Ideal A) (p : ℕ) :
     (cohomologyIdealPowerSystem (baseRingHom A B hA X.obj X.property) F I p).IsReesFinite :=
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA)) :=
-    inferInstanceAs (IsAffine (Spec (.of A)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
   isReesFinite_cohomologyIdealPowerSystem_of_isAffine (V := baseObject A B hA)
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv f hf _
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv f hf _
     (fun a => (pullbackToGlobalFunctions_baseObject B A hA f a).symm) F I p
 
 /-- **Stacks 08AX.**  In Situation 08AV — `A` Noetherian, `I ⊆ A` an ideal, `f : X ⟶ Spec A`
@@ -847,8 +851,8 @@ proper and `F` a coherent `𝒪_X`-module — for every `p` there is an integer 
    `n ≥ 0` and `m ≥ c`. -/
 @[stacks 08AX]
 theorem exists_surjective_cohomologyIdealPowerMul_and_range_le [IsNoetherianRing A]
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property F]
     (I : Ideal A) (p : ℕ) :
     ∃ c : ℕ, (∀ m : ℕ, Function.Surjective (TensorProduct.lift
@@ -864,3 +868,4 @@ theorem exists_surjective_cohomologyIdealPowerMul_and_range_le [IsNoetherianRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

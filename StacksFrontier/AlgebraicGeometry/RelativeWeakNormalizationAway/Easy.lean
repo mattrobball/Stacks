@@ -48,6 +48,7 @@ the two tools the proofs run on.
 * [Stacks Project, Tag 0H3K](https://stacks.math.columbia.edu/tag/0H3K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -55,6 +56,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B Af Bf : Type u} [CommRing A] [CommRing B] [CommRing Af] [CommRing Bf]
   [Algebra A B] [Algebra A Af] [Algebra Af Bf] [Algebra A Bf] [Algebra B Bf]
@@ -139,11 +141,11 @@ theorem universalHomeomorphism_specMap_adjoin_image (r : A) [IsLocalization.Away
     [IsLocalization.Away (algebraMap A B r) Bf]
     (hker : RingHom.ker (algebraMap A B) ≤ nilradical A) (C : Subalgebra A B)
     (hC : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af
       (Algebra.adjoin Af (algebraMap B Bf '' (C : Set B))))).op) := by
   have hintC : Algebra.IsIntegral A C :=
-    algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp
+    algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp
       ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp hC).1)
   have hint : Algebra.IsIntegral Af
       (Algebra.adjoin Af (algebraMap B Bf '' (C : Set B))) := by
@@ -183,11 +185,11 @@ element of `A` lies in the relative weak normalization of the localized base in 
 target. This is one of the two inclusions of Stacks 0H3K. -/
 theorem algebraMap_mem_relativeWeakNormalization (r : A) [IsLocalization.Away r Af]
     [IsLocalization.Away (algebraMap A B r) Bf]
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (b : relativeWeakNormalization A B) :
     algebraMap B Bf (b : B) ∈ relativeWeakNormalization Af Bf := by
   have hker := isDominant_specMap_iff_ker_le_nilradical.mp hdom
-  have hdomf : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af Bf)).op) :=
+  have hdomf : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af Bf)).op) :=
     isDominant_specMap_iff_ker_le_nilradical.mpr
       (ker_algebraMap_localization_le_nilradical (B := B) r hker)
   have hUH := universalHomeomorphism_specMap_adjoin_image (Af := Af) (Bf := Bf) r hker
@@ -202,3 +204,4 @@ theorem algebraMap_mem_relativeWeakNormalization (r : A) [IsLocalization.Away r 
 end AlgebraicGeometry
 
 end
+end Stacks

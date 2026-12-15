@@ -33,7 +33,7 @@ sections, in the global-sections clause of Stacks 0D6H.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 
@@ -47,7 +47,7 @@ theorem isFlat_unit {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
     (R : Sheaf J CommRingCat.{u}) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R)
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R)) := by
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor.{u, u} R
+  let := monoidalCategorySheafTensor.{u, u} R
   have e : (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} R).flip.obj
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R)) ≅
       𝟭 (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R)) :=

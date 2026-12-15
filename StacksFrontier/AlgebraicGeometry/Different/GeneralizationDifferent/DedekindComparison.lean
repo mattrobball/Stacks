@@ -44,7 +44,7 @@ is exactly what is unavailable here and is replaced by that specification.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-  RingedSpaceModuleAdjunction TopologicalSpace
+  _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open scoped AlgebraicGeometry TensorProduct
 
 universe u
@@ -92,14 +92,14 @@ theorem annihilatorSectionCokernel_obj_affine_eq_dedekindDifferentIdeal
   intro hs
   let φ := sectionHom ω s
   have hωq : ω.sheaf.IsQuasicoherent := ω.isQuasicoherent
-  have hωc : ω.sheaf.IsCoherent := ω.isCoherent
-  have hunit : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent :=
+  have hωc : (Root.SheafOfModules.IsCoherent ω.sheaf) := ω.isCoherent
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   have hunitq : (SheafOfModules.unit Y.ringCatSheaf).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (SheafOfModules.unit Y.ringCatSheaf)).1
-  have hcok : (cokernel φ).IsCoherent :=
-    @_root_.SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit hωc φ
+  have hcok : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
+    @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit hωc φ
   have hD : (show Ideal Γ(Y, V.val) from
       (annihilatorSectionCokernel ω s).toSubmodule.obj (op V.val)) =
       Module.annihilator Γ(Y, V.val) Γ(cokernel φ, V.val) :=

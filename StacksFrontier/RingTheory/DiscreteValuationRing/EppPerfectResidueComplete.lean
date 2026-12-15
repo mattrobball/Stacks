@@ -129,17 +129,17 @@ theorem integralClosure_isCompleteDVR_of_perfectField
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Field K₁] [Algebra A K] [Algebra K K₁] [Algebra A K₁]
     [IsScalarTower A K K₁] [IsFractionRing A K] [Module.Finite K K₁]
-    [IsAdicComplete (maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [CharP (ResidueField A) p] [PerfectField (ResidueField A)] :
     ∃ hD : IsDiscreteValuationRing (integralClosure A K₁),
       let := hD
-      ∃ _ : IsExtension A (integralClosure A K₁),
+      ∃ _ : Stacks.IsDiscreteValuationRing.IsExtension A (integralClosure A K₁),
         Module.Finite A (integralClosure A K₁) ∧
-        IsAdicComplete (maximalIdeal (integralClosure A K₁)) (integralClosure A K₁) ∧
+        IsAdicComplete (IsLocalRing.maximalIdeal (integralClosure A K₁)) (integralClosure A K₁) ∧
         IsFractionRing (integralClosure A K₁) K₁ ∧
         CharP (ResidueField (integralClosure A K₁)) p ∧
         PerfectField (ResidueField (integralClosure A K₁)) := by
-  obtain ⟨hD, hext, hfin, hcomp, hfrac⟩ := integralClosure_isCompleteDVR A K K₁
+  obtain ⟨hD, hext, hfin, hcomp, hfrac⟩ := Stacks.IsDiscreteValuationRing.integralClosure_isCompleteDVR A K K₁
   refine ⟨hD, hext, hfin, hcomp, hfrac, ?_, ?_⟩
   · exact CharP.of_ringHom_of_ne_zero
       (algebraMap (ResidueField A) (ResidueField (integralClosure A K₁))) p
@@ -201,19 +201,19 @@ abbrev FamilyTowerSolvable (p : ℕ) [Fact p.Prime] (n : ℕ) : Prop :=
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, Stacks.IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, Stacks.IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, Stacks.IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (ResidueField A) p] [∀ i, ExpChar (ResidueField (B i)) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [∀ i, IsAdicComplete (maximalIdeal (B i)) (B i)]
-    (_hweak : ∀ i, IsWeaklyUnramified A (B i))
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
+    (_hweak : ∀ i, Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (_hepp : ∀ i, EppCondition A (B i) p)
     (_hdegree : ∀ i, Module.finrank (L i) (M i) ≤ n),
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution
 
 /-! ### Epp's Theorem (1.3) -/
@@ -223,7 +223,7 @@ private theorem isExtension_of_injective_of_isLocalHom (A B : Type*) [CommRing A
     [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [Algebra A B] (hinj : Function.Injective (algebraMap A B))
     (hloc : IsLocalHom (algebraMap A B)) :
-    IsExtension A B :=
+    Stacks.IsDiscreteValuationRing.IsExtension A B :=
   { (faithfulSMul_iff_algebraMap_injective A B).mpr hinj, hloc with }
 
 /-- **Epp's Theorem (1.3): the complete case of Epp's theorem over a perfect residue field.**
@@ -273,29 +273,29 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [Stacks.IsDiscreteValuationRing.IsExtension B C] [Stacks.IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
-    (hweak : IsWeaklyUnramified A B)
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
+    (hweak : Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A B)
     [Module.Finite L M]
     (hepp : EppCondition A B p)
     (hfam : ∀ n : ℕ, FamilyTowerSolvable.{u} p n) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₁,
+      ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₁,
         D.IsWeakSolution := by
   classical
   -- Step 1: the already-weakly-unramified shortcut.
-  by_cases hAC : IsWeaklyUnramified A C
-  · obtain ⟨D⟩ := nonempty_integralClosureBaseChange A C K M K
+  by_cases hAC : Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A C
+  · obtain ⟨D⟩ := Stacks.IsDiscreteValuationRing.nonempty_integralClosureBaseChange A C K M K
     exact ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-      D, isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A C K M K D hAC⟩
+      D, Stacks.IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A C K M K D hAC⟩
   -- Step 2: replace `M` by the normal closure `N` of `M / L`, and `C` by its integral closure.
   obtain ⟨N, _instFieldN, _instAlgLN, _instAlgMN, _instTowerLMN, _instFinLN, _instNormalLN⟩ :=
-    exists_normalClosure_data L M
+    Stacks.IsDiscreteValuationRing.exists_normalClosure_data L M
   let : Module.Finite M N := Module.Finite.right L M N
   let : Algebra K N := ((algebraMap M N).comp (algebraMap K M)).toAlgebra
   let : IsScalarTower K M N := IsScalarTower.of_algebraMap_eq' rfl
@@ -313,18 +313,18 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField
   -- Completeness of the top of the tower is derived, not assumed, exactly as Tag 09F8 derives it:
   -- over a complete middle `B` the top `C` *is* the integral closure of `B` in `M`, hence
   -- module-finite over `B`, hence complete.
-  let : IsIntegralClosure C B M := isIntegralClosure_of_isAdicComplete B C L M
+  let : IsIntegralClosure C B M := Stacks.IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
   let : Module.Finite B (integralClosure B M) :=
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
+    (Stacks.IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
   let : Module.Finite B C := Module.Finite.equiv
     (IsIntegralClosure.equiv B (integralClosure B M) M C).toLinearEquiv
-  let : IsAdicComplete (maximalIdeal C) C := isAdicComplete_of_finite B C
+  let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := Stacks.IsDiscreteValuationRing.isAdicComplete_of_finite B C
   let C' := integralClosure C N
-  obtain ⟨hC', hextCC', hfinCC', hcompC', hfracC'⟩ := integralClosure_isCompleteDVR C M N
+  obtain ⟨hC', hextCC', hfinCC', hcompC', hfracC'⟩ := Stacks.IsDiscreteValuationRing.integralClosure_isCompleteDVR C M N
   let : IsDiscreteValuationRing C' := hC'
-  let : IsExtension C C' := hextCC'
+  let : Stacks.IsDiscreteValuationRing.IsExtension C C' := hextCC'
   let : Module.Finite C C' := hfinCC'
-  let : IsAdicComplete (maximalIdeal C') C' := hcompC'
+  let : IsAdicComplete (IsLocalRing.maximalIdeal C') C' := hcompC'
   let : IsFractionRing C' N := hfracC'
   let : Algebra A C' := ((algebraMap C C').comp (algebraMap A C)).toAlgebra
   let : IsScalarTower A C C' := IsScalarTower.of_algebraMap_eq' rfl
@@ -332,7 +332,7 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField
     change algebraMap C N (algebraMap A C a) =
       algebraMap C' N (algebraMap C C' (algebraMap A C a))
     rw [← IsScalarTower.algebraMap_apply C C' N]
-  let : IsExtension A C' := isExtension_of_injective_of_isLocalHom A C'
+  let : Stacks.IsDiscreteValuationRing.IsExtension A C' := isExtension_of_injective_of_isLocalHom A C'
     ((FaithfulSMul.algebraMap_injective C C').comp (FaithfulSMul.algebraMap_injective A C))
     (RingHom.isLocalHom_comp (algebraMap C C') (algebraMap A C))
   let : Algebra B N := ((algebraMap M N).comp (algebraMap B M)).toAlgebra
@@ -355,7 +355,7 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField
     change algebraMap C C' (algebraMap A C a) =
       algebraMap C C' (algebraMap B C (algebraMap A B a))
     rw [← IsScalarTower.algebraMap_apply A B C]
-  let : IsExtension B C' := isExtension_of_injective_of_isLocalHom B C'
+  let : Stacks.IsDiscreteValuationRing.IsExtension B C' := isExtension_of_injective_of_isLocalHom B C'
     ((FaithfulSMul.algebraMap_injective C C').comp (FaithfulSMul.algebraMap_injective B C))
     (RingHom.isLocalHom_comp (algebraMap C C') (algebraMap B C))
   -- Step 3: one call to the layer recursion, at the singleton family.
@@ -368,7 +368,7 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField
   let := hAKK₁
   let := hfinKK₁
   -- Step 4: descend along `A ⊆ C ⊆ C'` by the go-down half of Tag 09ES.
-  exact exists_isWeakSolution_of_tower A C C' K M N
+  exact Stacks.IsDiscreteValuationRing.exists_isWeakSolution_of_tower A C C' K M N
     ⟨K₁, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
       hsol PUnit.unit⟩
 
@@ -401,25 +401,25 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField_of_finite
     [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B]
     [IsFractionRing A K] [IsFractionRing B L]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Module.Finite K L]
     (_hepp : EppCondition A B p)
     (hfam : ∀ n : ℕ, FamilyTowerSolvable.{u} p n) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
+      ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
         D.IsWeakSolution := by
   classical
-  have : IsExtension A A := ⟨⟩
+  have : Stacks.IsDiscreteValuationRing.IsExtension A A := ⟨⟩
   have : ExpChar (ResidueField A) p := ExpChar.prime (Fact.out : p.Prime)
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible A
-  have hAA : IsWeaklyUnramified A A :=
-    isWeaklyUnramified_of_irreducible_algebraMap A A π (by simpa using hπ)
+  have hAA : Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A A :=
+    Stacks.IsDiscreteValuationRing.isWeaklyUnramified_of_irreducible_algebraMap A A π (by simpa using hπ)
   -- `EppCondition A A p` is trivially true: the residue map `κ_A → κ_A` induced by
   -- `algebraMap A A` is the identity, so every element of `κ_A` has minimal polynomial `X - C x`
   -- over `κ_A`.
@@ -489,20 +489,20 @@ along it.  The square was the part nothing provided; the solution along it is th
 remains. -/
 theorem exists_isDiscreteValuationRing_isExtension_adicCompletion
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] :
-    ∃ (_ : IsDomain (AdicCompletion (maximalIdeal B) B))
-      (_ : IsDiscreteValuationRing (AdicCompletion (maximalIdeal B) B)),
-      IsExtension B (AdicCompletion (maximalIdeal B) B) ∧
-        IsAdicComplete (maximalIdeal (AdicCompletion (maximalIdeal B) B))
-          (AdicCompletion (maximalIdeal B) B) ∧
+    ∃ (_ : IsDomain (AdicCompletion (IsLocalRing.maximalIdeal B) B))
+      (_ : IsDiscreteValuationRing (AdicCompletion (IsLocalRing.maximalIdeal B) B)),
+      Stacks.IsDiscreteValuationRing.IsExtension B (AdicCompletion (IsLocalRing.maximalIdeal B) B) ∧
+        IsAdicComplete (IsLocalRing.maximalIdeal (AdicCompletion (IsLocalRing.maximalIdeal B) B))
+          (AdicCompletion (IsLocalRing.maximalIdeal B) B) ∧
         Function.Bijective
-          (ResidueField.map (algebraMap B (AdicCompletion (maximalIdeal B) B))) := by
+          (ResidueField.map (algebraMap B (AdicCompletion (IsLocalRing.maximalIdeal B) B))) := by
   obtain ⟨hdom, hdvr⟩ :=
     (isDiscreteValuationRing_iff_adicCompletion_maximalIdeal (A := B)).mp
       ⟨inferInstance, inferInstance⟩
   refine ⟨hdom, hdvr, ?_, inferInstance, AdicCompletion.residueField_map_bijective B⟩
   let := hdom
   let := hdvr
-  exact isExtension_of_injective_of_isLocalHom B _ (AdicCompletion.of_injective (maximalIdeal B) B)
+  exact isExtension_of_injective_of_isLocalHom B _ (AdicCompletion.of_injective (IsLocalRing.maximalIdeal B) B)
     (AdicCompletion.algebraMap_isLocalHom_of_fg (Ideal.fg_of_isNoetherianRing _))
 
 /-! ### The Cohen-ring interposition: the two-ring case with no finiteness upstairs
@@ -573,29 +573,29 @@ theorem exists_finite_extension_isWeakSolution_of_perfectField_of_cohenTower
     [IsScalarTower A Λ B] [IsScalarTower A Λ E] [IsScalarTower A K E]
     [IsScalarTower Λ B L] [IsScalarTower Λ E L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower K E L]
-    [IsExtension A Λ] [IsExtension Λ B] [IsExtension A B]
+    [Stacks.IsDiscreteValuationRing.IsExtension A Λ] [Stacks.IsDiscreteValuationRing.IsExtension Λ B] [Stacks.IsDiscreteValuationRing.IsExtension A B]
     [IsFractionRing A K] [IsFractionRing Λ E] [IsFractionRing B L]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal Λ) Λ]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ]
     {πA : A} (_hπA : Irreducible πA) (hπΛ : Irreducible (algebraMap A Λ πA))
     (hres : Function.Surjective (ResidueField.map (algebraMap Λ B)))
     (hepp : EppCondition A B p)
     (hfam : ∀ n : ℕ, FamilyTowerSolvable.{u} p n) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
+      ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
         D.IsWeakSolution := by
   -- Tag 031D: `Λ` and `B` have the same residue field, so `B` is finite over `Λ`.
-  have hfinΛB : Module.Finite Λ B := module_finite_of_residueField_map_surjective hres
+  have hfinΛB : Module.Finite Λ B := Stacks.IsDiscreteValuationRing.module_finite_of_residueField_map_surjective hres
   let := hfinΛB
   -- Hence the fraction fields are finite over each other, which is the finiteness 09F8's tower
   -- wants at the top — supplied here rather than assumed of `L / K`.
   have : Module.Finite E L :=
     finiteDimensional_fractionRing_of_finite Λ B E L (FaithfulSMul.algebraMap_injective Λ B)
   -- The middle of the tower is weakly unramified over the base because a uniformizer goes to one.
-  have hweak : IsWeaklyUnramified A Λ := isWeaklyUnramified_of_irreducible_algebraMap A Λ πA hπΛ
+  have hweak : Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A Λ := Stacks.IsDiscreteValuationRing.isWeaklyUnramified_of_irreducible_algebraMap A Λ πA hπΛ
   have : ExpChar (ResidueField Λ) p := by
     have : CharP (ResidueField Λ) p := CharP.of_ringHom_of_ne_zero
       (algebraMap (ResidueField A) (ResidueField Λ)) p (Fact.out : p.Prime).ne_zero
@@ -633,21 +633,21 @@ theorem exists_finite_extension_cyclotomicRingHom_of_perfectField
     (p : ℕ) [Fact p.Prime] [NeZero p]
     (A K : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [CharZero K] [Algebra A K] [IsFractionRing A K]
-    [IsAdicComplete (maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [CharP (ResidueField A) p] [PerfectField (ResidueField A)] :
     ∃ (E : Type u) (_ : Field E) (_ : Algebra K E) (_ : Algebra A E)
       (_ : IsScalarTower A K E) (_ : Module.Finite K E),
       Nonempty (CyclotomicRing p ℤ ℚ →+* integralClosure A E) ∧
         ∃ hD : IsDiscreteValuationRing (integralClosure A E),
           let := hD
-          ∃ _ : IsExtension A (integralClosure A E),
+          ∃ _ : Stacks.IsDiscreteValuationRing.IsExtension A (integralClosure A E),
             Module.Finite A (integralClosure A E) ∧
-            IsAdicComplete (maximalIdeal (integralClosure A E)) (integralClosure A E) ∧
+            IsAdicComplete (IsLocalRing.maximalIdeal (integralClosure A E)) (integralClosure A E) ∧
             IsFractionRing (integralClosure A E) E ∧
             CharP (ResidueField (integralClosure A E)) p ∧
             PerfectField (ResidueField (integralClosure A E)) := by
   obtain ⟨E, hE, hKE, hAE, htower, hfin, hcyc⟩ :=
-    exists_finite_extension_nonempty_cyclotomicRingHom A K p
+    Stacks.IsDiscreteValuationRing.exists_finite_extension_nonempty_cyclotomicRingHom A K p
   let := hE
   let := hKE
   let := hAE
@@ -695,7 +695,7 @@ noncomputable def reducedCompositumAlgEquivOfAlgEquiv
     (K : Type*) (L : Type*) (E : Type*) (F : Type*)
     [Field K] [Field L] [Field E] [Field F]
     [Algebra K L] [Algebra K E] [Algebra K F] (e : E ≃ₐ[K] F) :
-    reducedCompositum K L E ≃ₐ[L] reducedCompositum K L F :=
+    Stacks.IsDiscreteValuationRing.reducedCompositum K L E ≃ₐ[L] Stacks.IsDiscreteValuationRing.reducedCompositum K L F :=
   ReducedTensorTower.reductionEquiv
     (Algebra.TensorProduct.congr (AlgEquiv.refl : L ≃ₐ[L] L) e)
 
@@ -719,22 +719,22 @@ theorem isWeakSolution_canonicalBaseChange_of_algEquiv
     [Field K] [Field L] [Field E] [Field F]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K E] [Algebra A E] [Algebra K F] [Algebra A F]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K E] [IsScalarTower A K F]
     [Module.Finite K E] [Module.Finite K F]
     (e : E ≃ₐ[K] F)
-    (h : (canonicalBaseChange A B K L E).IsWeakSolution) :
-    (canonicalBaseChange A B K L F).IsWeakSolution := by
+    (h : (Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L E).IsWeakSolution) :
+    (Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L F).IsWeakSolution := by
   classical
   set eL := reducedCompositumAlgEquivOfAlgEquiv K L E F e with heL
   refine Stacks.DiscreteValuationRing.EppLevelInduction.isWeakSolution_of_ringEquiv_square
-    (canonicalBaseChange A B K L E) (canonicalBaseChange A B K L F)
+    (Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L E) (Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L F)
     (Stacks.DiscreteValuationRing.EppLevelInduction.integralClosureRingEquivOfAlgEquiv A E F
       (e.restrictScalars A))
     (Stacks.DiscreteValuationRing.EppLevelInduction.integralClosureRingEquivOfAlgEquiv B
-      (reducedCompositum K L E)
-      (reducedCompositum K L F) (eL.restrictScalars B)) ?_ h
+      (Stacks.IsDiscreteValuationRing.reducedCompositum K L E)
+      (Stacks.IsDiscreteValuationRing.reducedCompositum K L F) (eL.restrictScalars B)) ?_ h
   intro x
   apply Subtype.ext
   -- Every step is definitional: both structure maps are `integralClosureCompositumMap`, whose
@@ -788,13 +788,13 @@ theorem exists_finite_extension_isWeakSolution_down_universe
     [Field K] [Field L] [Field E]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K E] [Algebra A E]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K E]
     [Module.Finite K E]
-    (h : (canonicalBaseChange A B K L E).IsWeakSolution) :
+    (h : (Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L E).IsWeakSolution) :
     ∃ (F : Type u) (_ : Field F) (_ : Algebra K F) (_ : Algebra A F)
       (_ : IsScalarTower A K F) (_ : Module.Finite K F),
-      ∃ D : IntegralClosureBaseChange.{uA, uB, u, uL, u, max uL u, u, max uL u} A B K L F,
+      ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, u, uL, u, max uL u, u, max uL u} A B K L F,
         D.IsWeakSolution := by
   classical
   obtain ⟨F, hF, hKF, hfinF, ⟨e⟩⟩ := exists_algEquiv_finite_extension_of_universe K E
@@ -804,7 +804,7 @@ theorem exists_finite_extension_isWeakSolution_down_universe
   let : Algebra A F := ((algebraMap K F).comp (algebraMap A K)).toAlgebra
   let : IsScalarTower A K F := IsScalarTower.of_algebraMap_eq' rfl
   exact ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    canonicalBaseChange A B K L F,
+    Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L F,
     isWeakSolution_canonicalBaseChange_of_algEquiv A B K L E F e h⟩
 
 /-! ### The algebraic form of Tag 07NJ, as a bridge
@@ -863,52 +863,52 @@ theorem exists_lift_of_formallySmoothNAdic
     [IsLocalRing A] [IsLocalRing Λ] [IsLocalRing B]
     [Algebra A Λ] [Algebra A B]
     [IsLocalHom (algebraMap A B)]
-    [IsAdicComplete (maximalIdeal B) B]
-    (hsm : RingHom.FormallySmoothNAdic.{u, u, u} (algebraMap A Λ) (maximalIdeal Λ))
-    (ψ : Λ →+* B ⧸ maximalIdeal B)
-    (hψker : maximalIdeal Λ ≤ RingHom.ker ψ)
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
+    (hsm : RingHom.FormallySmoothNAdic.{u, u, u} (algebraMap A Λ) (IsLocalRing.maximalIdeal Λ))
+    (ψ : Λ →+* B ⧸ IsLocalRing.maximalIdeal B)
+    (hψker : IsLocalRing.maximalIdeal Λ ≤ RingHom.ker ψ)
     (hcomm : ψ.comp (algebraMap A Λ)
-      = (Ideal.Quotient.mk (maximalIdeal B)).comp (algebraMap A B)) :
+      = (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)).comp (algebraMap A B)) :
     ∃ φ : Λ →+* B, φ.comp (algebraMap A Λ) = algebraMap A B ∧
-      (Ideal.Quotient.mk (maximalIdeal B)).comp φ = ψ := by
+      (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)).comp φ = ψ := by
   classical
-  let : WithIdeal A := ⟨maximalIdeal A⟩
-  let : WithIdeal Λ := ⟨maximalIdeal Λ⟩
-  let : WithIdeal B := ⟨maximalIdeal B⟩
+  let : WithIdeal A := ⟨IsLocalRing.maximalIdeal A⟩
+  let : WithIdeal Λ := ⟨IsLocalRing.maximalIdeal Λ⟩
+  let : WithIdeal B := ⟨IsLocalRing.maximalIdeal B⟩
   -- The defining ideals are open, hence closed, and the quotient by `𝔪_B` is discrete.  The ideal
   -- has to stay spelled as `maximalIdeal _` rather than as `WithIdeal.i`, which is what a bare
   -- `rfl : IsAdic _` would unify it with, so `isAdic_iff` is instantiated explicitly.
-  have hBopen : IsOpen ((maximalIdeal B : Ideal B) : Set B) := by
-    have h := (isAdic_iff (J := (maximalIdeal B : Ideal B))).mp rfl |>.1 1
+  have hBopen : IsOpen ((IsLocalRing.maximalIdeal B : Ideal B) : Set B) := by
+    have h := (isAdic_iff (J := (IsLocalRing.maximalIdeal B : Ideal B))).mp rfl |>.1 1
     rwa [pow_one] at h
-  have hJclosed : IsClosed ((maximalIdeal B : Ideal B) : Set B) :=
-    (maximalIdeal B).toAddSubgroup.isClosed_of_isOpen hBopen
-  have hdiscB : DiscreteTopology (B ⧸ maximalIdeal B) :=
-    QuotientAddGroup.discreteTopology (N := (maximalIdeal B).toAddSubgroup) hBopen
+  have hJclosed : IsClosed ((IsLocalRing.maximalIdeal B : Ideal B) : Set B) :=
+    (IsLocalRing.maximalIdeal B).toAddSubgroup.isClosed_of_isOpen hBopen
+  have hdiscB : DiscreteTopology (B ⧸ IsLocalRing.maximalIdeal B) :=
+    QuotientAddGroup.discreteTopology (N := (IsLocalRing.maximalIdeal B).toAddSubgroup) hBopen
   -- Locality of `A → B` is continuity of `A → B` for the adic topologies.
   have hg : Continuous (algebraMap A B) := by
-    have hmapA : (maximalIdeal A).map (algebraMap A B) ≤ maximalIdeal B :=
+    have hmapA : (IsLocalRing.maximalIdeal A).map (algebraMap A B) ≤ IsLocalRing.maximalIdeal B :=
       IsLocalRing.map_maximalIdeal_le (algebraMap A B)
     exact (WithIdeal.uniformContinuous_of_map_le (R := A) (S := B) hmapA).continuous
   -- `ψ` kills the open ideal `𝔪_Λ` and lands in a discrete ring, so it is continuous.  Routed
   -- through `continuous_adic_iff` because that is the statement relating the algebraic condition
   -- "kills a power of the ideal" to continuity for the adic topologies.
   have hψc : Continuous ψ := by
-    have hbot : IsAdic (⊥ : Ideal (B ⧸ maximalIdeal B)) := is_bot_adic_iff.mpr hdiscB
-    have h : @Continuous Λ (B ⧸ maximalIdeal B) (maximalIdeal Λ).adicTopology
-        (⊥ : Ideal (B ⧸ maximalIdeal B)).adicTopology ψ :=
-      (RingHom.continuous_adic_iff ψ (maximalIdeal Λ) ⊥).mpr
+    have hbot : IsAdic (⊥ : Ideal (B ⧸ IsLocalRing.maximalIdeal B)) := is_bot_adic_iff.mpr hdiscB
+    have h : @Continuous Λ (B ⧸ IsLocalRing.maximalIdeal B) (IsLocalRing.maximalIdeal Λ).adicTopology
+        (⊥ : Ideal (B ⧸ IsLocalRing.maximalIdeal B)).adicTopology ψ :=
+      (RingHom.continuous_adic_iff ψ (IsLocalRing.maximalIdeal Λ) ⊥).mpr
         ⟨1, le_rfl, by simpa using fun x hx => hψker hx⟩
-    change (inferInstance : TopologicalSpace (B ⧸ maximalIdeal B)) =
-      (⊥ : Ideal (B ⧸ maximalIdeal B)).adicTopology at hbot
+    change (inferInstance : TopologicalSpace (B ⧸ IsLocalRing.maximalIdeal B)) =
+      (⊥ : Ideal (B ⧸ IsLocalRing.maximalIdeal B)).adicTopology at hbot
     rwa [← hbot] at h
   -- The algebraic lifting property gives the topological one, the source being non-discrete.
   have hf := RingHom.formallySmoothTop_of_formallySmoothNAdic
-    (algebraMap A Λ) (maximalIdeal Λ) (rfl : IsAdic (maximalIdeal Λ)) hsm
+    (algebraMap A Λ) (IsLocalRing.maximalIdeal Λ) (rfl : IsAdic (IsLocalRing.maximalIdeal Λ)) hsm
   obtain ⟨φ, -, hφf, hφψ⟩ :=
     RingHom.FormallySmoothTop.exists_continuous_lift_of_isAdic
-      (algebraMap A Λ) (maximalIdeal Λ) rfl hf
-      (maximalIdeal B) rfl (maximalIdeal B) hJclosed 1 le_rfl (by simp)
+      (algebraMap A Λ) (IsLocalRing.maximalIdeal Λ) rfl hf
+      (IsLocalRing.maximalIdeal B) rfl (IsLocalRing.maximalIdeal B) hJclosed 1 le_rfl (by simp)
       (algebraMap A B) hg ψ hψc hcomm
   exact ⟨φ, hφf, hφψ⟩
 
@@ -941,7 +941,7 @@ residue zero.
 This is the one fact that makes the map below lift the prescribed residue-field extension rather
 than some other one, so it is stated separately. -/
 theorem constantCoeff_symm_eq_residue (A : Type u) [CommRing A] [IsDomain A]
-    [IsDiscreteValuationRing A] [IsAdicComplete (maximalIdeal A) A]
+    [IsDiscreteValuationRing A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     {π : A} (hπ : Irreducible π)
     (e : PowerSeries (ResidueField A) ≃+* A)
     (heX : e PowerSeries.X = π)
@@ -978,7 +978,7 @@ map on constants is what pins the square down — followed by `PowerSeries.map`.
 does not claim its two isomorphisms commute with `PowerSeries.map`. -/
 theorem exists_ringHom_powerSeries_of_equalCharacteristic
     (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [IsAdicComplete (maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     (hchar : (ringChar (ResidueField A) : A) = 0)
     {π : A} (hπ : Irreducible π)
     (κ : Type u) [Field κ] [Algebra (ResidueField A) κ] :
@@ -1028,12 +1028,12 @@ come from the lifting property of link 1, so it has to come from the constructio
 is where it does. -/
 theorem exists_isExtension_powerSeries_of_equalCharacteristic
     (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [IsAdicComplete (maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     (hchar : (ringChar (ResidueField A) : A) = 0)
     {π : A} (hπ : Irreducible π)
     (κ : Type u) [Field κ] [Algebra (ResidueField A) κ] :
     ∃ _ : Algebra A (PowerSeries κ),
-      ∃ _ : IsExtension A (PowerSeries κ),
+      ∃ _ : Stacks.IsDiscreteValuationRing.IsExtension A (PowerSeries κ),
         Irreducible (algebraMap A (PowerSeries κ) π) ∧
         ∀ a : A, PowerSeries.constantCoeff (algebraMap A (PowerSeries κ) a)
           = algebraMap (ResidueField A) κ (residue A a) := by
@@ -1129,7 +1129,7 @@ theorem exists_isExtension_of_lift
     (ψ : Λ →+* B ⧸ IsLocalRing.maximalIdeal B)
     (hψker : IsLocalRing.maximalIdeal Λ ≤ RingHom.ker ψ)
     (hψφ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)).comp φ = ψ) :
-    ∃ _ : Algebra Λ B, IsExtension Λ B ∧ IsScalarTower A Λ B := by
+    ∃ _ : Algebra Λ B, Stacks.IsDiscreteValuationRing.IsExtension Λ B ∧ IsScalarTower A Λ B := by
   classical
   have hinj : Function.Injective φ :=
     injective_of_comp_algebraMap_eq A Λ B hAB hπ hπΛ φ hcomm

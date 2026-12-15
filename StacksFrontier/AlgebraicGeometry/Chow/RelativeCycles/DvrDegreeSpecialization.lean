@@ -176,9 +176,9 @@ theorem schemeDeltaDimension_dvrChowSituation_int {V : Scheme.{u}} (sV : V ⟶ S
 /-- A uniformizer of the base, read as a rational function, is compatible with a dominant
 morphism over the base: the rational function it determines on the source is the image under
 the extension of function fields of the one it determines on the target. -/
-theorem dominantFunctionFieldMap_dvrUniformizerFunctionField {V V' : Scheme.{u}} [IsIntegral V]
-    [IsIntegral V'] (sV' : V' ⟶ Spec (.of R)) (g : V ⟶ V') [IsDominant g] (π : R) :
-    dominantFunctionFieldMap g (dvrUniformizerFunctionField sV' π) =
+theorem dominantFunctionFieldMap_dvrUniformizerFunctionField {V V' : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
+    [AlgebraicGeometry.IsIntegral V'] (sV' : V' ⟶ Spec (.of R)) (g : V ⟶ V') [IsDominant g] (π : R) :
+    AlgebraicGeometry.dominantFunctionFieldMap g (dvrUniformizerFunctionField sV' π) =
       dvrUniformizerFunctionField (g ≫ sV') π := by
   have : Nonempty ((⊤ : V.Opens) : Type u) := ⟨⟨Classical.arbitrary V, trivial⟩⟩
   have : Nonempty ((⊤ : V'.Opens) : Type u) := ⟨⟨Classical.arbitrary V', trivial⟩⟩
@@ -236,8 +236,8 @@ on the respective total space, so this is Stacks 02RT together with the computat
 of an element coming from the base. -/
 theorem properPushforward_fiberSubschemeCycle_bot
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {V V' : Scheme.{u}}
-    (sV : V ⟶ Spec (.of R)) [LocallyOfFiniteType sV] [IsIntegral V]
-    (sV' : V' ⟶ Spec (.of R)) [LocallyOfFiniteType sV'] [IsIntegral V']
+    (sV : V ⟶ Spec (.of R)) [LocallyOfFiniteType sV] [AlgebraicGeometry.IsIntegral V]
+    (sV' : V' ⟶ Spec (.of R)) [LocallyOfFiniteType sV'] [AlgebraicGeometry.IsIntegral V']
     (g : V ⟶ V') [IsProper g] [IsDominant g] (hg : g ≫ sV' = sV) (r : ℕ)
     (ξ : sV.fiber (genericPoint (Spec (.of R))))
     (hξ : (sV.fiberι (genericPoint (Spec (.of R)))).base ξ = genericPoint V)
@@ -307,7 +307,7 @@ theorem properPushforward_fiberSubschemeCycle_bot
     have hV'cyc := cycleAssociatedToClosedSubscheme_fiberι_ker_eq_principalDivisorCycle sV' hnV' hπ
     have hune : dvrUniformizerFunctionField sV' π ≠ 0 :=
       dvrUniformizerFunctionField_ne_zero sV' hπ
-    let : Algebra V'.functionField V.functionField := (dominantFunctionFieldMap g).toAlgebra
+    let : Algebra V'.functionField V.functionField := (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
     have hu : algebraMap V'.functionField V.functionField (dvrUniformizerFunctionField sV' π)
         = dvrUniformizerFunctionField sV π := by
       rw [RingHom.algebraMap_toAlgebra, ← hg]

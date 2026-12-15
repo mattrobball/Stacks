@@ -26,6 +26,7 @@ category of irreducible schemes and dominant rational maps ([Stacks, Tag 0A20]).
 The relative reformulation is `AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -33,12 +34,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two irreducible schemes admit an isomorphism of dense open subschemes
 (`Scheme.Birational`) if and only if they have isomorphic nonempty open subschemes. -/
 public theorem birational_iff_exists_nonempty_open_iso
-    {X Y : Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Scheme.Birational X Y ↔
+    {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace Y] :
+    AlgebraicGeometry.Scheme.Birational X Y ↔
       ∃ (U : X.Opens) (V : Y.Opens),
         (U : Set X).Nonempty ∧ (V : Set Y).Nonempty ∧
           Nonempty (U.toScheme ≅ V.toScheme) :=
@@ -48,3 +50,4 @@ public theorem birational_iff_exists_nonempty_open_iso
 end AlgebraicGeometry
 
 end
+end Stacks

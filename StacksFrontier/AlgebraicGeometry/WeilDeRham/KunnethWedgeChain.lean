@@ -43,22 +43,22 @@ zero.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.BoxKunneth
-open RingedSpaceModuleAdjunction AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open AlgebraicGeometry.Scheme.Hom
 open scoped TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace Stacks.WeilDeRham
@@ -98,9 +98,9 @@ theorem summand_assemble {C D : Type*} [Category* C] [Category* D] (T : C ⥤ C 
 pair of morphisms. -/
 theorem curryObj_bifunctorMapIso_hom {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂]
     [Category* D] (F : C₁ × C₂ ⥤ D) {X X' : C₁} {Y Y' : C₂} (e₁ : X ≅ X') (e₂ : Y ≅ Y') :
-    ((Functor.curryObj F).bifunctorMapIso e₁ e₂).hom =
+    ((CategoryTheory.Functor.bifunctorMapIso (Functor.curryObj F) e₁ e₂)).hom =
       F.map (X := (X, Y)) (Y := (X', Y')) (e₁.hom, e₂.hom) := by
-  rw [Functor.bifunctorMapIso_hom]
+  rw [CategoryTheory.Functor.bifunctorMapIso_hom]
   change F.map ((e₁.hom, 𝟙 Y) : (X, Y) ⟶ (X', Y)) ≫ F.map ((𝟙 X', e₂.hom) : (X', Y) ⟶ (X', Y')) = _
   rw [← F.map_comp]
   congr 1
@@ -117,37 +117,37 @@ theorem comp_chain_of_eq {C : Type*} [Category* C] {A₀ A₁ A₂ A₃ A₄ A�
 `Ω^p ⊠ Ω^q` it is the wedge product of the pulled-back forms. -/
 theorem ι_deRhamBoxTotalKunnethIso_hom_f (p q m : ℕ) (h : (p : ℤ) + (q : ℤ) = (m : ℤ))
     (hpq : p + q = m) :
-    HomologicalComplex.ιMapBifunctor (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b)
+    HomologicalComplex.ιMapBifunctor (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)
         (boxProductCurried a b) (ComplexShape.up ℤ) p q m h ≫
       (deRhamBoxTotalKunnethIso a b).hom.f (m : ℤ) =
-    ((boxProductCurried a b).bifunctorMapIso (deRhamDiffOpCochainComplexXIso a p)
-        (deRhamDiffOpCochainComplexXIso b q)).hom ≫
-      deRhamBoxWedgeHom a b m p q hpq ≫
-      ((deRhamDiffOpComplex (pullback.fst a b ≫ a)).extendXIso ComplexShape.embeddingUpNat
+    ((CategoryTheory.Functor.bifunctorMapIso (boxProductCurried a b) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q))).hom ≫
+      AlgebraicGeometry.Scheme.Hom.deRhamBoxWedgeHom a b m p q hpq ≫
+      ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex (pullback.fst a b ≫ a)).extendXIso ComplexShape.embeddingUpNat
         (embeddingUpNat_f m)).inv := by
   have h₁ : (deRhamBoxTotalKunnethIso a b).hom.f (m : ℤ) =
-      (deRhamBoxTotalExtendHom a b).f (m : ℤ) ≫
-        (HomologicalComplex.extendMap (deRhamBoxTotalIso a b).hom ComplexShape.embeddingUpNat).f
+      (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom a b).f (m : ℤ) ≫
+        (HomologicalComplex.extendMap (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalIso a b).hom ComplexShape.embeddingUpNat).f
           (m : ℤ) :=
     Category.id_comp _
-  have h₂ : (deRhamBoxTotalExtendHom a b).f (m : ℤ) =
-      deRhamBoxTotalRestrictionf a b m ≫
-        ((deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat (embeddingUpNat_f m)).inv :=
+  have h₂ : (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalExtendHom a b).f (m : ℤ) =
+      AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalRestrictionf a b m ≫
+        ((AlgebraicGeometry.Scheme.Hom.deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat (embeddingUpNat_f m)).inv :=
     (ComplexShape.embeddingUpNat.liftExtend_f _ _ (embeddingUpNat_f m)).trans (Category.id_comp _)
-  have h₃ := HomologicalComplex.extendMap_f (deRhamBoxTotalIso a b).hom ComplexShape.embeddingUpNat
+  have h₃ := HomologicalComplex.extendMap_f (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalIso a b).hom ComplexShape.embeddingUpNat
     (embeddingUpNat_f m)
-  have h₄ : ((deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat
+  have h₄ : ((AlgebraicGeometry.Scheme.Hom.deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat
         (embeddingUpNat_f m)).inv ≫
-      ((deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat (embeddingUpNat_f m)).hom =
+      ((AlgebraicGeometry.Scheme.Hom.deRhamBoxTotal a b).extendXIso ComplexShape.embeddingUpNat (embeddingUpNat_f m)).hom =
       𝟙 _ :=
     Iso.inv_hom_id _
-  have h₅ : HomologicalComplex.ιMapBifunctor (deRhamDiffOpComplex a) (deRhamDiffOpComplex b)
-        (boxProductCurried a b) (ComplexShape.up ℕ) p q m hpq ≫ (deRhamBoxTotalIso a b).hom.f m =
-      deRhamBoxWedgeHom a b m p q hpq :=
-    ιTotal_comp_deRhamBoxTotalDegreeIso_wedgeHom a b m p q hpq
+  have h₅ : HomologicalComplex.ιMapBifunctor (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b)
+        (boxProductCurried a b) (ComplexShape.up ℕ) p q m hpq ≫ (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalIso a b).hom.f m =
+      AlgebraicGeometry.Scheme.Hom.deRhamBoxWedgeHom a b m p q hpq :=
+    AlgebraicGeometry.Scheme.Hom.ιTotal_comp_deRhamBoxTotalDegreeIso_wedgeHom a b m p q hpq
   rw [h₁, h₂, h₃]
-  exact comp_chain_of_eq ((ι_deRhamBoxTotalRestrictionf a b m p q h).trans
-    (deRhamBoxTotalComponent_natCast a b m p q h)) h₄ h₅
+  exact comp_chain_of_eq ((AlgebraicGeometry.Scheme.Hom.ι_deRhamBoxTotalRestrictionf a b m p q h).trans
+    (AlgebraicGeometry.Scheme.Hom.deRhamBoxTotalComponent_natCast a b m p q h)) h₄ h₅
 
 section OfEq
 
@@ -185,16 +185,16 @@ with the de Rham complex, in a nonnegative degree**: the two canonical identific
 extensions with the terms. -/
 theorem leftComplexDeRhamIso_hom_f (n : ℕ) :
     (leftComplexDeRhamIso c).hom.f (n : ℤ) =
-      (toInverseImageModules c).map (deRhamDiffOpCochainComplexXIso c n).hom ≫
+      (toInverseImageModules c).map (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso c n).hom ≫
         ((show CochainComplex (Modules (inverseImageBase c)) ℕ from
-          Scheme.Hom.deRhamComplex c).extendXIso ComplexShape.embeddingUpNat
+          AlgebraicGeometry.Scheme.Hom.deRhamComplex c).extendXIso ComplexShape.embeddingUpNat
           (embeddingUpNat_f n)).inv := by
   have h₁ := Stacks.DerivedIndexing.mapExtendIso_inv_f_eq (toInverseImageModules c)
-    ComplexShape.embeddingUpNat (deRhamDiffOpComplex c) (embeddingUpNat_f n)
+    ComplexShape.embeddingUpNat (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex c) (embeddingUpNat_f n)
   have h₂ := HomologicalComplex.extendMap_f (deRhamComplexInverseImageIso c).hom
     ComplexShape.embeddingUpNat (embeddingUpNat_f n)
   change (Stacks.DerivedIndexing.mapExtendIso (toInverseImageModules c) ComplexShape.embeddingUpNat
-      (deRhamDiffOpComplex c)).inv.f (n : ℤ) ≫
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex c)).inv.f (n : ℤ) ≫
     (HomologicalComplex.extendMap (deRhamComplexInverseImageIso c).hom
       ComplexShape.embeddingUpNat).f (n : ℤ) = _
   rw [h₁, h₂]
@@ -213,9 +213,9 @@ private theorem pullbackForms_comp_f {X₀ X₀' S₀ S₀' : Scheme.{u}} (g' : 
           (leftComplexDeRhamIso f).hom ≫ pullbackFormsChainOfEq g' f' f g w h e).f (p : ℤ) ≫
         (HomologicalComplex.extendXIso
           (show CochainComplex (Modules (inverseImageBase f')) ℕ from
-            Scheme.Hom.deRhamComplex f') ComplexShape.embeddingUpNat (i := p) rfl).hom =
+            AlgebraicGeometry.Scheme.Hom.deRhamComplex f') ComplexShape.embeddingUpNat (i := p) rfl).hom =
       (modulePullback h).map ((toInverseImageModules f).map
-          (deRhamDiffOpCochainComplexXIso f p).hom) ≫
+          (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso f p).hom) ≫
         (pullbackFormsNatOfEq g' f' f g w h e).f p := by
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) (pullbackFormsChainOfEq_f _ _ _ _ _ _ _ p)).trans ?_
@@ -227,13 +227,13 @@ private theorem pullbackForms_comp_f {X₀ X₀' S₀ S₀' : Scheme.{u}} (g' : 
 theorem fstFormsChain_f (p : ℕ) :
     (fstFormsChain a b).f (p : ℤ) ≫
         (show (deRhamCochainComplex (pullback.fst a b ≫ a)).X (p : ℤ) ⟶
-            (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p from
+            (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p from
           (HomologicalComplex.extendXIso
             (show CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℕ from
-              Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
+              AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
             ComplexShape.embeddingUpNat (i := p) rfl).hom) =
       (modulePullback (fstProjection a b)).map
-          ((toInverseImageModules a).map (deRhamDiffOpCochainComplexXIso a p).hom) ≫
+          ((toInverseImageModules a).map (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p).hom) ≫
         (pullbackFormsNatOfEq (pullback.fst a b) (pullback.fst a b ≫ a) a (𝟙 S)
           (fst_comp_eq a b) (fstProjection a b)
           (inverseImageBaseMap_eq_fstProjection a b (fst_comp_eq a b))).f p := by
@@ -243,13 +243,13 @@ theorem fstFormsChain_f (p : ℕ) :
 theorem sndFormsChain_f (q : ℕ) :
     (sndFormsChain a b).f (q : ℤ) ≫
         (show (deRhamCochainComplex (pullback.fst a b ≫ a)).X (q : ℤ) ⟶
-            (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q from
+            (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q from
           (HomologicalComplex.extendXIso
             (show CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℕ from
-              Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
+              AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
             ComplexShape.embeddingUpNat (i := q) rfl).hom) =
       (modulePullback (sndProjection a b)).map
-          ((toInverseImageModules b).map (deRhamDiffOpCochainComplexXIso b q).hom) ≫
+          ((toInverseImageModules b).map (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q).hom) ≫
         (pullbackFormsNatOfEq (pullback.snd a b) (pullback.fst a b ≫ a) b (𝟙 S)
           (snd_comp_eq a b) (sndProjection a b)
           (inverseImageBaseMap_eq_sndProjection a b (snd_comp_eq a b))).f q := by
@@ -289,45 +289,45 @@ theorem ι_multiplicationInt_wedgeProduct_f (p q m : ℕ) (h : (p : ℤ) + (q : 
             (deRhamCochainComplex (pullback.fst a b ≫ a)).X (m : ℤ) from
         (AlgebraicGeometry.SheafOfModules.multiplicationInt
           (AlgebraicGeometry.SheafOfModules.wedgeProduct
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ)) =
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ)) =
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
         (show (deRhamCochainComplex (pullback.fst a b ≫ a)).X (p : ℤ) ⟶
-            (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p from
+            (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p from
           (HomologicalComplex.extendXIso
             (show CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℕ from
-              Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
+              AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
             ComplexShape.embeddingUpNat (i := p) rfl).hom)).app
           ((deRhamCochainComplex (pullback.fst a b ≫ a)).X (q : ℤ)) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
-          ((Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)).map
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)).map
         (show (deRhamCochainComplex (pullback.fst a b ≫ a)).X (q : ℤ) ⟶
-            (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q from
+            (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q from
           (HomologicalComplex.extendXIso
             (show CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℕ from
-              Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
+              AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a))
             ComplexShape.embeddingUpNat (i := q) rfl).hom) ≫
       HomologicalComplex.ιMapBifunctor
         (AlgebraicGeometry.SheafOfModules.deRhamComplex
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.deRhamComplex
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} _) (ComplexShape.up ℕ)
         p q m hpq ≫
       (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f m ≫
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f m ≫
       (HomologicalComplex.extendXIso
           (show CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℕ from
-            Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)) ComplexShape.embeddingUpNat
+            AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)) ComplexShape.embeddingUpNat
         (embeddingUpNat_f m)).inv :=
   AlgebraicGeometry.SheafOfModules.ι_multiplicationInt_f _ m p q h
 
@@ -335,8 +335,8 @@ theorem ι_multiplicationInt_wedgeProduct_f (p q m : ℕ) (h : (p : ℤ) + (q : 
 theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
     (h : (p : ℤ) + (q : ℤ) = (m : ℤ)) (hpq : p + q = m) :
     @HomologicalComplex.ιMapBifunctor _ _ _ _ _ _ _ _ _ _ _ _ _ _
-        (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-        (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))
+        (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+        (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _)
@@ -345,17 +345,17 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
         (ComplexShape.up ℤ) _
         (Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))
-          (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-          (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))) _
+          (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+          (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) _
         p q m h ≫
-      (boxTotalComparison a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b)
+      (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)
           0 0).hom.f (m : ℤ) ≫
       (toInverseImageModules (pullback.fst a b ≫ a)).map
           ((deRhamBoxTotalKunnethIso a b).hom.f (m : ℤ)) ≫
       (leftComplexDeRhamIso (pullback.fst a b ≫ a)).hom.f (m : ℤ) =
     @HomologicalComplex.ιMapBifunctor _ _ _ _ _ _ _ _ _ _ _ _ _ _
-        (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-        (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))
+        (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+        (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _)
@@ -364,8 +364,8 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
         (ComplexShape.up ℤ) _
         (Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))
-          (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-          (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))) _
+          (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+          (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) _
         p q m h ≫
       (@HomologicalComplex.mapBifunctorMap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
         (fstFormsChain a b) (sndFormsChain a b)
@@ -390,9 +390,9 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
             (deRhamCochainComplex (pullback.fst a b ≫ a)).X (m : ℤ) from
         (AlgebraicGeometry.SheafOfModules.multiplicationInt
           (AlgebraicGeometry.SheafOfModules.wedgeProduct
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ)) := by
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ)) := by
   have hB := @HomologicalComplex.ι_mapBifunctorMap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fstFormsChain a b) (sndFormsChain a b)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -403,19 +403,19 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
   have hM := ι_multiplicationInt_wedgeProduct_f a b p q m h hpq
   have hF := fstFormsChain_f a b p
   have hG := sndFormsChain_f a b q
-  have hc := (boxTotalComparison a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b)
+  have hc := (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)
     0 0).ι_hom p q m h
   have hX := ((toInverseImageModules (pullback.fst a b ≫ a)).map_comp _ _).symm.trans
     (congrArg (toInverseImageModules (pullback.fst a b ≫ a)).map
       ((ι_deRhamBoxTotalKunnethIso_hom_f a b p q m h hpq).trans
         (congrArg (· ≫ _) (curryObj_bifunctorMapIso_hom _ _ _))))
-  have hnat := (relativeBoxComparison_naturality a b (deRhamDiffOpCochainComplexXIso a p).hom
-    (deRhamDiffOpCochainComplexXIso b q).hom).symm.trans (Category.assoc _ _ _)
+  have hnat := (relativeBoxComparison_naturality a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso a p).hom
+    (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso b q).hom).symm.trans (Category.assoc _ _ _)
   have hY := (congrArg ((toInverseImageModules (pullback.fst a b ≫ a)).map
-      (deRhamDiffOpCochainComplexXIso (pullback.fst a b ≫ a) m).inv ≫ ·)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso (pullback.fst a b ≫ a) m).inv ≫ ·)
       (leftComplexDeRhamIso_hom_f (pullback.fst a b ≫ a) m)).trans
     (((toInverseImageModules (pullback.fst a b ≫ a)).mapIso
-      (deRhamDiffOpCochainComplexXIso (pullback.fst a b ≫ a) m)).inv_hom_id_assoc _)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplexXIso (pullback.fst a b ≫ a) m)).inv_hom_id_assoc _)
   have hN := relativeBoxComparison_deRhamBoxWedgeHom a b p q m hpq
   have key := summand_assemble (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
@@ -426,8 +426,8 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules (p q m : ℕ)
 theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f (p q m : ℕ)
     (h : (p : ℤ) + (q : ℤ) = (m : ℤ)) (hpq : p + q = m) :
     @HomologicalComplex.ιMapBifunctor _ _ _ _ _ _ _ _ _ _ _ _ _ _
-        (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-        (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))
+        (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+        (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _)
@@ -436,17 +436,17 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f (p q m : ℕ)
         (ComplexShape.up ℤ) _
         (Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))
-          (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-          (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))) _
+          (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+          (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) _
         p q m h ≫
-      (boxTotalComparison a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b)
+      (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)
           0 0).hom.f (m : ℤ) ≫
       (toInverseImageModules (pullback.fst a b ≫ a)).map
           ((deRhamBoxTotalKunnethIso a b).hom.f (m : ℤ)) ≫
       (leftComplexDeRhamIso (pullback.fst a b ≫ a)).hom.f (m : ℤ) =
     @HomologicalComplex.ιMapBifunctor _ _ _ _ _ _ _ _ _ _ _ _ _ _
-        (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-        (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))
+        (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+        (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _)
@@ -455,8 +455,8 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f (p q m : ℕ)
         (ComplexShape.up ℤ) _
         (Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))
-          (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-          (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))) _
+          (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+          (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) _
         p q m h ≫
       (@HomologicalComplex.mapBifunctorMap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
         (fstFormsChain a b) (sndFormsChain a b)
@@ -467,25 +467,25 @@ theorem ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f (p q m : ℕ)
         (ComplexShape.up ℤ) _ _ _ _).f (m : ℤ) ≫
       (AlgebraicGeometry.SheafOfModules.multiplicationInt
         (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))).f (m : ℤ) :=
   ι_boxTotalComparison_deRhamBoxTotalKunnethIso_f_modules a b p q m h hpq
 
 /-- A summand of `Tot(p^{-1}Ω^•_{X/S} ⊗ q^{-1}Ω^•_{Y/S})` with a negative index is zero. -/
 theorem isZero_inverseImageTensor_summand (i j : ℤ) (h : i < 0 ∨ j < 0) :
     IsZero (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
-          ((leftInverseImageComplex a b (deRhamDiffOpCochainComplex a)).X i)).obj
-        ((rightInverseImageComplex a b (deRhamDiffOpCochainComplex b)).X j)) := by
+          ((leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)).X i)).obj
+        ((rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)).X j)) := by
   rcases h with h | h
   · have h₁ := (modulePullback (fstProjection a b)).map_isZero
-      ((toInverseImageModules a).map_isZero (isZero_deRhamDiffOpCochainComplex_X a i h))
+      ((toInverseImageModules a).map_isZero (AlgebraicGeometry.Scheme.Hom.isZero_deRhamDiffOpCochainComplex_X a i h))
     exact (@Functor.map_isZero _ _ _ _ _ _ (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
       (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _) _ h₁).obj _
   · have h₁ := (modulePullback (sndProjection a b)).map_isZero
-      ((toInverseImageModules b).map_isZero (isZero_deRhamDiffOpCochainComplex_X b j h))
+      ((toInverseImageModules b).map_isZero (AlgebraicGeometry.Scheme.Hom.isZero_deRhamDiffOpCochainComplex_X b j h))
     exact @Functor.map_isZero _ _ _ _ _ _ ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj _)
       (AlgebraicGeometry.SheafOfModules.tensorFunctor_obj_preservesZeroMorphisms _ _ _ _) _ h₁
@@ -494,8 +494,8 @@ theorem isZero_inverseImageTensor_summand (i j : ℤ) (h : i < 0 ∨ j < 0) :
 `Tot(p^{-1}Ω^•_{X/S} ⊗ q^{-1}Ω^•_{Y/S}) ⟶ Tot(Ω^•_{X/S} ⊠ Ω^•_{Y/S}) ⟶ Ω^•_{W/S}` is the
 pulled-back forms in each factor followed by the wedge product. -/
 theorem boxTotalComparison_deRhamBoxTotalKunnethIso :
-    (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-        (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0).hom ≫
+    (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0).hom ≫
       ((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom ≫
       (leftComplexDeRhamIso (pullback.fst a b ≫ a)).hom =
@@ -508,13 +508,13 @@ theorem boxTotalComparison_deRhamBoxTotalKunnethIso :
         (ComplexShape.up ℤ) _ _ _ _ ≫
       AlgebraicGeometry.SheafOfModules.multiplicationInt
         (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   refine @HomologicalComplex.mapBifunctor.hom_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-    (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))
+    (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+    (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
     (AlgebraicGeometry.SheafOfModules.tensorFunctor_preservesZeroMorphisms _ _ _)
@@ -522,8 +522,8 @@ theorem boxTotalComparison_deRhamBoxTotalKunnethIso :
     (ComplexShape.up ℤ) _
     (Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
       (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))
-      (leftInverseImageComplex a b (deRhamDiffOpCochainComplex a))
-      (rightInverseImageComplex a b (deRhamDiffOpCochainComplex b))) _ _ _ _ _ fun i j hij => ?_
+      (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))
+      (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) _ _ _ _ _ fun i j hij => ?_
   have hij' : i + j = n := hij
   by_cases hpos : 0 ≤ i ∧ 0 ≤ j
   · obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hpos.1
@@ -546,8 +546,8 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 /-- `boxTotalComparison_deRhamBoxTotalKunnethIso` in the derived category. -/
 theorem map_boxTotalComparison_deRhamBoxTotalKunnethIso :
     letI := @HasDerivedCategory.standard.{u, u + 1}
-    DerivedCategory.Q.map (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-        (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0).hom ≫
+    DerivedCategory.Q.map (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0).hom ≫
       DerivedCategory.Q.map (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom) ≫
       DerivedCategory.Q.map (leftComplexDeRhamIso (pullback.fst a b ≫ a)).hom =
@@ -560,9 +560,9 @@ theorem map_boxTotalComparison_deRhamBoxTotalKunnethIso :
         (ComplexShape.up ℤ) _ _ _ _) ≫
       DerivedCategory.Q.map (AlgebraicGeometry.SheafOfModules.multiplicationInt
         (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))) :=
   let := @HasDerivedCategory.standard.{u, u + 1}
   ((DerivedCategory.Q.map_comp _ _).trans
       (congrArg (_ ≫ ·) (DerivedCategory.Q.map_comp _ _))).symm.trans
@@ -579,20 +579,20 @@ theorem uncurry_map_fstFormsQ_sndFormsQ :
       ((derivedTensorProductFunctor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
           (pullbackComplexComparison (fstProjection a b)
-            (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)))).app
+            (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))).app
         ((derivedPullback (sndProjection a b)).obj
-          (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b)))) ≫
+          (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)))) ≫
       ((derivedTensorProductFunctor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
           (DerivedCategory.Q.obj
-            (leftInverseImageComplex a b (Scheme.Hom.deRhamDiffOpCochainComplex a)))).map
+            (leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))).map
         (pullbackComplexComparison (sndProjection a b)
-          (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))) ≫
+          (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) ≫
       ((derivedTensorProductFunctor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
           (DerivedCategory.Q.map (fstFormsChain a b))).app
         (DerivedCategory.Q.obj
-          (rightInverseImageComplex a b (Scheme.Hom.deRhamDiffOpCochainComplex b))) ≫
+          (rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) ≫
       ((derivedTensorProductFunctor
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
           (DerivedCategory.Q.obj (deRhamCochainComplex (pullback.fst a b ≫ a)))).map
@@ -606,10 +606,10 @@ the wedge product of the pulled-back forms**: the comparisons `Lp^*Ω^•_{X/S} 
 and the wedge product `Tot(Ω^•_{W/S} ⊗ Ω^•_{W/S}) ⟶ Ω^•_{W/S}` of Tag 0FM2. -/
 theorem boxTotalDerivedComparison_deRhamBoxTotalKunnethIso :
     letI := @HasDerivedCategory.standard.{u, u + 1}
-    boxTotalDerivedComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-        (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
-        (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-          (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) ≫
+    boxTotalDerivedComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
+        (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+          (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) ≫
       DerivedCategory.Q.map (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom) ≫
       DerivedCategory.Q.map (leftComplexDeRhamIso (pullback.fst a b ≫ a)).hom =
@@ -622,9 +622,9 @@ theorem boxTotalDerivedComparison_deRhamBoxTotalKunnethIso :
         (deRhamCochainComplex (pullback.fst a b ≫ a)) ≫
       DerivedCategory.Q.map (AlgebraicGeometry.SheafOfModules.multiplicationInt
         (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
   have hT := (canonicalDerivedTensorProduct
     (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).toTensor_naturality

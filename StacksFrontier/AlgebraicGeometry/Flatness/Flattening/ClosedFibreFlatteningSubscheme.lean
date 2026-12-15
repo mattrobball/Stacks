@@ -45,21 +45,23 @@ isomorphism by `AlgebraicGeometry.Spec_stalkClosedPointIso`.
 * [Stacks Project, Tag 05PH](https://stacks.math.columbia.edu/tag/05PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of the spectrum of a henselian local ring at its closed point is
 henselian. -/
 lemma henselianLocalRing_stalk_closedPoint (A : Type u) [CommRing A]
     [HenselianLocalRing A] :
-    HenselianLocalRing ((Spec (.of A)).presheaf.stalk (IsLocalRing.closedPoint A)) :=
+    HenselianLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (IsLocalRing.closedPoint A)) :=
   HenselianLocalRing.of_ringEquiv
-    (stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv.symm
 
 /-- **Stacks Project, Tag 05PI.** Flatness of a finite type quasi-coherent module along an
 arbitrary subset `E` of the closed fibre, after an arbitrary pointed base change of a henselian
@@ -69,40 +71,40 @@ through the closed subscheme. -/
 @[stacks 05PI "closed flattening subscheme"]
 theorem exists_closedSubscheme_flatOverAt_iff_factors
     (A : Type u) [CommRing A] [HenselianLocalRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (E : Set (f.fiber (IsLocalRing.closedPoint A))) :
-    ∃ I : (Spec (.of A)).IdealSheafData,
-      ∀ (T : Scheme.{u}) (g : T ⟶ Spec (.of A)) (t : T)
+    ∃ I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData,
+      ∀ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ AlgebraicGeometry.Spec (.of A)) (t : T)
         (_ : g t = IsLocalRing.closedPoint A),
-        (∀ y : (pullback f g : Scheme.{u}),
+        (∀ y : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}),
           (pullback.snd f g) y = t →
           (pullback.fst f g) y ∈
             (f.fiberι (IsLocalRing.closedPoint A)) '' E →
           AlgebraicGeometry.IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
-            ((Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
-        ∃ h : Spec (T.presheaf.stalk t) ⟶ I.subscheme,
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
+        ∃ h : AlgebraicGeometry.Spec (T.presheaf.stalk t) ⟶ I.subscheme,
           h ≫ I.subschemeι = T.fromSpecStalk t ≫ g := by
   classical
-  let s : Spec (.of A) := IsLocalRing.closedPoint A
-  have : IsIso ((Spec (.of A)).fromSpecStalk s) := by
+  let s : AlgebraicGeometry.Spec (.of A) := IsLocalRing.closedPoint A
+  have : IsIso ((AlgebraicGeometry.Spec (.of A)).fromSpecStalk s) := by
     rw [← AlgebraicGeometry.Spec_stalkClosedPointIso (.of A)]
     infer_instance
   have := henselianLocalRing_stalk_closedPoint A
   let P (z : E) :=
     exists_closedSubscheme_flatOverAt_iff_factorStalk
-      f F (f.fiberι s z) s (f.apply_fiberι s z)
-  let J : E → (Spec (.of A)).IdealSheafData := fun z => Classical.choose (P z)
-  have hJ (z : E) : ∀ {T : Scheme.{u}} (g : T ⟶ Spec (.of A)) (t : T) (_ : g t = s),
-      (∀ y : pullback (C := Scheme.{u}) f g,
+      f F (f.fiberι s z) s ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s z))
+  let J : E → (AlgebraicGeometry.Spec (.of A)).IdealSheafData := fun z => Classical.choose (P z)
+  have hJ (z : E) : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (.of A)) (t : T) (_ : g t = s),
+      (∀ y : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f g,
         (pullback.snd f g) y = t →
         (pullback.fst f g) y = f.fiberι s z →
         AlgebraicGeometry.IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
-      ∃ h : Spec (T.presheaf.stalk t) ⟶ (J z).subscheme,
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) y) ↔
+      ∃ h : AlgebraicGeometry.Spec (T.presheaf.stalk t) ⟶ (J z).subscheme,
         h ≫ (J z).subschemeι = T.fromSpecStalk t ≫ g :=
     Classical.choose_spec (P z)
-  let I : (Spec (.of A)).IdealSheafData := ⨆ z : E, J z
+  let I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData := ⨆ z : E, J z
   refine ⟨I, fun T g t ht => ?_⟩
   rw [factorsThrough_ideal_iff_ideal_le_ker]
   refine ⟨fun hflat => iSup_le fun z => (factorsThrough_ideal_iff_ideal_le_ker (J z) _).mp
@@ -114,3 +116,4 @@ theorem exists_closedSubscheme_flatOverAt_iff_factors
 end AlgebraicGeometry
 
 end
+end Stacks

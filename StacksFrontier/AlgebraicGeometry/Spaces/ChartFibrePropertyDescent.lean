@@ -79,24 +79,26 @@ in the chart is closed, and the preimage of the image of a saturated set is the 
 * [Stacks Project, Tag 07S8](https://stacks.math.columbia.edu/tag/07S8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reassociating a represented fibre -/
 
 /-- A morphism property respecting isomorphisms holds of one projection of a pullback exactly
 when it holds of the other projection of the swapped pullback. -/
 private theorem property_pullback_snd_iff_fst
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {X Y Z : Scheme.{u}} (f : X ⟶ Z)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z)
     (g : Y ⟶ Z) : P (pullback.snd f g) ↔ P (pullback.fst g f) := by
   rw [← pullbackSymmetry_hom_comp_fst f g]
   exact P.cancel_left_of_respectsIso _ _
@@ -109,7 +111,7 @@ so the two differ by an isomorphism of the source.
 This is the general form of the private lemma `fibreDegreeGe_iff_sitePullback` of
 `StacksFrontier/AlgebraicGeometry/Spaces/FibreDegreeStratification.lean`. -/
 theorem property_map_pullback_snd_iff_pullback_fst
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {A C T : BigFppfOver B S hS} (a : A ⟶ T) (c : C ⟶ T) :
     P ((BigFppfOver.toScheme B S hS).map (pullback.snd a c)) ↔
       P (pullback.fst ((BigFppfOver.toScheme B S hS).map c)
@@ -131,7 +133,7 @@ morphism property respecting isomorphisms.
 This is the general form of the private lemma `fibreDegreeGe_iff_representedPullback_assoc` of
 `StacksFrontier/AlgebraicGeometry/Spaces/FibreDegreeStratification.lean`. -/
 theorem property_representedPullback_assoc
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A T : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X) (c : T ⟶ A) :
@@ -163,8 +165,8 @@ the target for the fpqc topology cannot distinguish them.
 This is the general form of the private lemma `fibreDegreeGe_iff_fieldPoint_dominates` of
 `StacksFrontier/AlgebraicGeometry/Spaces/FibreDegreeStratification.lean`. -/
 theorem property_representedFibre_iff_of_dominates
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hloc : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hloc : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (p q : FieldValuedPoint B S hS X)
@@ -196,8 +198,8 @@ common extension, and the fibre property is invariant under domination.
 This is the general form of the private lemma `fibreDegreeGe_iff_fieldPoint_class_eq` of
 `StacksFrontier/AlgebraicGeometry/Spaces/FibreDegreeStratification.lean`. -/
 theorem property_representedFibre_iff_of_class_eq
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hloc : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hloc : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (p q : FieldValuedPoint B S hS X)
@@ -217,8 +219,8 @@ any field-valued representative.** This is the inhabitation of the hypothesis `h
 here satisfies it, so that hypothesis is neither vacuous nor stronger than the description it
 gives. -/
 theorem mem_representedFibreLocus_iff
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hloc : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hloc : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X) (p : FieldValuedPoint B S hS (yoneda.obj A)) :
@@ -244,8 +246,8 @@ The hypothesis `hY` says that `Y` is the locus of points of the chart at which t
 fibre of `f` satisfies `P`, tested at an arbitrary field-valued representative; it is satisfied
 by `AlgebraicGeometry.Space.mem_representedFibreLocus_iff`. -/
 theorem preimage_image_pointsMap_eq_of_representedFibreLocus
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hloc : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hloc : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X) (Y : Set (points B S hS (yoneda.obj A)))
@@ -268,12 +270,12 @@ of the proof of Stacks 07S8: a surjective étale chart is a quotient map on poin
 (2) and (3) of Tag 03BX, so a set of points of `X` is closed as soon as its preimage in the
 chart is, and the preimage of the image of a saturated set is the set itself. -/
 theorem isClosed_image_pointsMap_of_representedFibreLocus
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hloc : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (hloc : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a))
     (Y : Set (points B S hS (yoneda.obj A)))
@@ -301,7 +303,7 @@ theorem isClosed_image_pointsMap_isFiniteLocallyFreeOfRank_locus
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a))
     (r : ℕ) (Y : Set (points B S hS (yoneda.obj A)))
@@ -325,3 +327,4 @@ theorem isClosed_image_pointsMap_isFiniteLocallyFreeOfRank_locus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

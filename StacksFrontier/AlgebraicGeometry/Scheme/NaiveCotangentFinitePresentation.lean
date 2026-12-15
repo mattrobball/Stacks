@@ -282,7 +282,7 @@ end Sheaf
 
 section TwoTermDouble
 
-open CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -399,7 +399,7 @@ end TwoTermDouble
 
 section TwoTermDoubleMap
 
-open CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Preadditive C] {M₁ M₀ N₁ N₀ : C}
   {D : Type*} [Category* D] [Preadditive D] [HasZeroObject D]
@@ -446,7 +446,7 @@ end TwoTermDoubleMap
 
 section NLModule
 
-open CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 variable {R₀ A₀ : Type u} [CommRing R₀] [CommRing A₀] [Algebra R₀ A₀]
 
@@ -530,7 +530,7 @@ end NLModule
 
 section FiniteType
 
-open CategoryTheory.Limits Opposite Stacks.AssociatedSheaf
+open _root_.CategoryTheory.Limits Opposite Stacks.AssociatedSheaf
 
 attribute [local instance] hasModuleSheafify moduleSheafifyWEqualsLocallyBijective
 
@@ -578,7 +578,7 @@ end FiniteType
 
 section AffineSheaf
 
-open CategoryTheory.Limits HomologicalComplex Opposite Stacks.AssociatedSheaf
+open _root_.CategoryTheory.Limits _root_.HomologicalComplex Opposite Stacks.AssociatedSheaf
 open Stacks.NaiveCotangentAffineIso Stacks.NaiveCotangentAffineMap
 
 attribute [local instance] hasModuleSheafify moduleSheafifyWEqualsLocallyBijective

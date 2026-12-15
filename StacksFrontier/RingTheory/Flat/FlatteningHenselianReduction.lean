@@ -35,11 +35,12 @@ change along the way, by Stacks Tag 05P5 (in the form
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x u₁ u₂
 
@@ -199,7 +200,7 @@ theorem Module.FlatAtPointSituation.exists_devissage_isFlatAtPrimesAbove
             rw [hLy]
             rfl
     exact RingHom.congr_fun key
-  have hFTA : Algebra.FiniteType S.A C := .of_ringEquiv eR (RingEquiv.refl C) halg
+  have hFTA : Algebra.FiniteType S.A C := Stacks.Algebra.FiniteType.of_ringEquiv eR (RingEquiv.refl C) halg
   let q : Ideal C := E.q'.map (algebraMap E.S' C)
   have hqd := IsLocalization.disjoint_algebraMapSubmonoid_primeCompl (r := r) (p := E.q') rfl
   have hqprime : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint _ C _ inferInstance hqd
@@ -240,3 +241,4 @@ theorem Module.FlatAtPointSituation.exists_devissage_isFlatAtPrimesAbove
         (IsLocalizedModule.isBaseChange (Algebra.algebraMapSubmonoid E.S' r.primeCompl) C _)) R
 
 end
+end Stacks

@@ -43,17 +43,19 @@ The affine objects over an object of the site generate a covering sieve
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] sheaf_hasColimits
 
@@ -69,7 +71,7 @@ theorem sieve_arrows_iSup_iff {ι : Type*} {C : Type*} [Category C] {X : C} (R :
 is a covering sieve: it contains the covering by the affine opens. -/
 theorem mem_topology_of_forall_isAffine {T : BigFppfOver B S hS} (R : Sieve T)
     (hR : ∀ ⦃U : BigFppfOver B S hS⦄ (g : U ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) → R g) :
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) → R g) :
     R ∈ BigFppfOver.topology B S hS T := by
   classical
   choose V a ha harange hV using fun U => BigFppfOver.exists_affineOpen_restrict B S hS T U
@@ -89,14 +91,14 @@ theorem mem_topology_of_forall_isAffine {T : BigFppfOver B S hS} (R : Sieve T)
 monomorphisms comes from a stage. -/
 theorem exists_colimitι_app_eq_of_isAffine {I : Type} [Category.{0} I] [IsFiltered I]
     (F : I ⥤ FppfSheaf B S hS) (hmono : ∀ i j (f : i ⟶ j), Mono (F.map f))
-    {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (s : (colimit F).obj.obj (op U)) :
     ∃ (n : I) (y : (F.obj n).obj.obj (op U)), (colimit.ι F n).hom.app (op U) y = s := by
   let JT := BigFppfOver.topology B S hS
   obtain ⟨n, g, hg⟩ := compact_map_factors_through_filtered_colimit F hmono U
-    (isQuasiCompactObject_over_of_compact_scheme B S hS U) ((Sheaf.sectionEquiv JT).symm s)
-  refine ⟨n, Sheaf.sectionEquiv JT g, ?_⟩
-  rw [← Sheaf.sectionEquiv_comp, hg, Equiv.apply_symm_apply]
+    (isQuasiCompactObject_over_of_compact_scheme B S hS U) ((CategoryTheory.Sheaf.sectionEquiv JT).symm s)
+  refine ⟨n, CategoryTheory.Sheaf.sectionEquiv JT g, ?_⟩
+  rw [← CategoryTheory.Sheaf.sectionEquiv_comp, hg, Equiv.apply_symm_apply]
 
 /-! ### The colimit of the neighbourhoods -/
 
@@ -138,7 +140,7 @@ theorem isIso_colimitDesc_neighbourhoodCocone
     intro T s t hst
     have hsep := ((isSheaf_iff_isSheaf_of_type JT (colimit E).obj).1 (colimit E).property)
     have haff : ∀ ⦃V : BigFppfOver B S hS⦄ (g : V ⟶ T.unop),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
           (colimit E).obj.map g.op s = (colimit E).obj.map g.op t := by
       intro V g hV
       obtain ⟨n, y, hy⟩ := exists_colimitι_app_eq_of_isAffine E
@@ -156,7 +158,7 @@ theorem isIso_colimitDesc_neighbourhoodCocone
       rw [← hdapp, ← hdapp, ← hlift, ← hlift, hy, hy', NatTrans.naturality_apply,
         NatTrans.naturality_apply, hst]
     refine (hsep.isSeparated _ (mem_topology_of_forall_isAffine (T := T.unop)
-      (Sieve.generate fun V _ ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+      (Sieve.generate fun V _ ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
       (fun V g hV ↦ ⟨V, 𝟙 V, g, hV, Category.id_comp g⟩))).ext ?_
     rintro V g ⟨W, h, g', hg', rfl⟩
     rw [op_comp, Functor.map_comp_apply, Functor.map_comp_apply, haff g' hg']
@@ -330,7 +332,7 @@ theorem neighbourhood_eq_range_of_chain (n : ℕ) :
     rw [hρapp, hmem, hker n n le_rfl,
       show (homOfLE (le_refl n) : n ⟶ n) = 𝟙 n from Subsingleton.elim _ _,
       CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
-      Scheme.Hom.ker_eq_bot_of_isIso]
+      AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso]
     exact bot_le
 
 end Chain
@@ -338,3 +340,4 @@ end Chain
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

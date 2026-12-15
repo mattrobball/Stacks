@@ -34,9 +34,11 @@ in that generality keep `Module.depth`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- **`Module.depth` is Mathlib's `Ideal.depth`** for a finite module over a Noetherian ring:
 by Rees' theorem both are the supremum of the `n` with `Ext^i_R(R ⧸ I, M) = 0` for all
@@ -58,3 +60,4 @@ theorem depth_maximalIdeal_eq_isLocalRing_depth {R : Type u} [CommRing R] [IsLoc
   depth_eq_ideal_depth _ M
 
 end Module
+end Stacks

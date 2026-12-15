@@ -25,17 +25,19 @@ quasi-separated, and so is every morphism between such schemes.
 * [Stacks Project, Tag 0F10](https://stacks.math.columbia.edu/tag/0F10)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- A scheme of finite type over a field is Noetherian. -/
 theorem isNoetherian_of_finiteType (K : Type u) [Field K] {X : Scheme.{u}}
-    (x : X ⟶ Spec (.of K)) [LocallyOfFiniteType x] [QuasiCompact x] : IsNoetherian X :=
+    (x : X ⟶ Spec (.of K)) [LocallyOfFiniteType x] [QuasiCompact x] : AlgebraicGeometry.IsNoetherian X :=
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace x
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian x
   ⟨⟩
@@ -82,7 +84,7 @@ theorem Hom.etaleCohomologicalDimension_lt_top_of_finiteType_of_isAffine
       g ≫ gY = gX → ∃ d : ℕ, IsEtaleHigherDirectImageBound g d) :
     haveI := quasiCompact_of_finiteType K x y f
     haveI := quasiSeparated_of_finiteType K x f
-    f.etaleCohomologicalDimension < ⊤ := by
+    (etaleCohomologicalDimension f) < ⊤ := by
   have := quasiCompact_of_finiteType K x y f
   have := quasiSeparated_of_finiteType K x f
   have := isNoetherian_of_finiteType K x
@@ -107,3 +109,4 @@ theorem Hom.etaleCohomologicalDimension_lt_top_of_finiteType_of_isAffine
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

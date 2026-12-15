@@ -38,30 +38,32 @@ as `k`-vector spaces.
 * [Stacks Project, Tag 03P2](https://stacks.math.columbia.edu/tag/03P2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS}
 
 /-- **The functions on `V` act on `X` through `f : X ⟶ V` by pullback**: the image of a
 function on `V` in the global functions of `X` is the pullback of its image in the global
 functions of the algebraic space represented by `V`. -/
 theorem isPullbackSection_globalSectionsRingHom (f : X ⟶ schemeSpace V)
-    (a : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V))) :
+    (a : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V))) :
     IsPullbackSection B S hS f (globalSectionsRingHom B S hS X.obj X.property f.hom a)
       (globalSectionsRingHom B S hS (schemeSpace V).obj (schemeSpace V).property (𝟙 _) a) := by
   intro W j
@@ -71,10 +73,10 @@ theorem isPullbackSection_globalSectionsRingHom (f : X ⟶ schemeSpace V)
     rw [Functor.map_comp]
     simp only [chartToScheme, Functor.FullyFaithful.map_preimage]
     exact (chartDiagramOfIndex B S hS f W j).comm.symm
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartToScheme B S hS X.obj f.hom j.right.unop)).op).hom a =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f W j)).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f W j)).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartToScheme B S hS (schemeSpace V).obj (𝟙 _) W)).op).hom a)
   rw [← hcomm, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
@@ -88,8 +90,8 @@ global functions on `Spec k`, the right hand side, the cohomology of the univers
 as in `AlgebraicGeometry.Space.eulerCharacteristicAlong`, a module over the global functions on
 `X`; both are read over `A` through the pullback of functions. -/
 def globalSectionsHomologyDerivedModulePushforwardFieldIso (K : Type u) [Field K]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of K)) {A : Type*} [Ring A]
-    (ψ : A →+* Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of K)) {A : Type*} [Ring A]
+    (ψ : A →+* AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
     (f : X ⟶ schemeSpace V) (M : Modules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     (ModuleCat.restrictScalars
         ((globalSectionsRingHom B S hS (schemeSpace V).obj (schemeSpace V).property
@@ -135,8 +137,8 @@ def globalSectionsHomologyDerivedModulePushforwardFieldIso (K : Type u) [Field K
 morphism `f : X ⟶ Spec k` of algebraic spaces, the right hand side read as in
 `AlgebraicGeometry.Space.eulerCharacteristicAlong` along the ring map `k ⟶ Γ(X, 𝒪_X)` of `f`. -/
 theorem finrank_globalSectionsHomologyDerivedModulePushforward_eq (K : Type u) [Field K]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of K)) {A : Type*} [Field A]
-    (ψ : A →+* Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of K)) {A : Type*} [Field A]
+    (ψ : A →+* AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
     (f : X ⟶ schemeSpace V) (M : Modules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     Module.finrank A ((ModuleCat.restrictScalars
         ((globalSectionsRingHom B S hS (schemeSpace V).obj (schemeSpace V).property
@@ -172,7 +174,7 @@ theorem finrank_globalSectionsHomologyDerivedFibrePushforward_eq (A : CoherentOb
     Module.finrank (A.testScheme.residueField t) ((ModuleCat.restrictScalars
         ((globalSectionsRingHom B S hS (schemeSpace (A.pointScheme t)).obj
           (schemeSpace (A.pointScheme t)).property (𝟙 _)).comp
-          (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom)).obj
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom)).obj
       ((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
             (schemeSpace (A.pointScheme t)).obj (schemeSpace (A.pointScheme t)).property).O)).obj
@@ -189,10 +191,12 @@ theorem finrank_globalSectionsHomologyDerivedFibrePushforward_eq (A : CoherentOb
             (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} M))) :=
   finrank_globalSectionsHomologyDerivedModulePushforward_eq B S hS (V := A.pointScheme t)
     (X := A.fibreSpace t) (A.testScheme.residueField t)
-    (Iso.refl (Spec (.of (A.testScheme.residueField t))))
-    (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
+    (Iso.refl (AlgebraicGeometry.Spec (.of (A.testScheme.residueField t))))
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
     (D.projection (A.pointTest t)) M n
 
 end CoherentObject
 
 end AlgebraicGeometry.Space
+end
+end Stacks

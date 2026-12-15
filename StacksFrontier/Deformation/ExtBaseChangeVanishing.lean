@@ -43,10 +43,11 @@ then gives `x = 0`.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -94,12 +95,12 @@ public theorem one_tmul_eq_zero_of_comp_mk₀_unit_eq_zero
     [IsNoetherianRing R] (hflat : Module.Flat R S)
     {M N : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module R N] {i : ℕ}
-    (x : Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
+    (x : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
     (hx : x.comp (Ext.mk₀ ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
         (algebraMap R S)).unit.app (ModuleCat.of R (ULift.{u} N)))) (add_zero i) = 0) :
     (1 : S) ⊗ₜ[R] x =
       (0 : TensorProduct R S
-        (Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)) := by
+        (Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)) := by
   have := hflat
   have h1 : x.comp (Ext.mk₀ (StacksDraft.PseudoCoherence.tensorElementHom R
       (ModuleCat.of R (ULift.{u} N)) (ModuleCat.of R (ULift.{u} S)) (ULift.up (1 : S))))
@@ -124,7 +125,7 @@ public theorem one_tmul_eq_zero_of_comp_mk₀_unit_eq_zero
     rw [h4, map_zero]
   have hflip : (1 : S) ⊗ₜ[R] x =
       ((TensorProduct.comm R
-          (Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
+          (Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
           (ULift.{u} S)).trans
         (TensorProduct.congr (ULift.moduleEquiv (R := R) (M := S)) (LinearEquiv.refl R _)))
         (x ⊗ₜ[R] ULift.up (1 : S)) := by
@@ -150,7 +151,7 @@ public theorem ext_eq_zero_of_map_hom_eq_zero
       (Ideal.quotientMap (I.map (algebraMap R S)) (algebraMap R S) Ideal.le_comap_map))
     {M N : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module R N] {i : ℕ}
-    (x : Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
+    (x : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
     (hx : F.map x.hom = 0)
     (hloc : ∀ g ∈ I, ∃ k : ℕ, g ^ k • x = 0) :
     x = 0 :=
@@ -192,11 +193,11 @@ public theorem eq_zero_of_map_eq_zero_of_singleIso
     (ω : K ⟶ T⟦(i : ℤ)⟧) (hω : F.map ω = 0)
     (hloc : ∀ g ∈ I, ∃ k : ℕ, g ^ k • ω = 0) :
     ω = 0 := by
-  let e : Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i ≃ₗ[R]
+  let e : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i ≃ₗ[R]
       (K ⟶ T⟦(i : ℤ)⟧) :=
     (Ext.homLinearEquiv (R := R)).trans (Linear.homCongr R eK.symm
       ((shiftFunctor (DerivedCategory (ModuleCat.{u} R)) (i : ℤ)).mapIso eT).symm)
-  have hcoe : ∀ y : Ext.{u} (ModuleCat.of R (ULift.{u} M))
+  have hcoe : ∀ y : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M))
       (ModuleCat.of R (ULift.{u} N)) i, e y =
       eK.hom ≫ y.hom ≫ (shiftFunctor (DerivedCategory (ModuleCat.{u} R)) (i : ℤ)).map eT.inv :=
     fun y => by simp [e, Linear.homCongr_apply]
@@ -220,3 +221,4 @@ public theorem eq_zero_of_map_eq_zero_of_singleIso
 end Deformation.ExtBaseChange
 
 end
+end Stacks

@@ -56,9 +56,10 @@ elements a regular sequence there; and Tag 00MG at a prime lifts that to `A{x}_�
 * [Stacks Project, Tag 00MG](https://stacks.math.columbia.edu/tag/00MG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Algebra TensorProduct
+open _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u v
 
@@ -287,7 +288,7 @@ public theorem isRegular_and_flat_of_isUnit_det_of_isRegularLocalRing_fibre
     map_comap_le_maximalIdeal_atPrime q
   let y' : Fin m → Localization.AtPrime q := fun j ↦ algebraMap R (Localization.AtPrime q) (y j)
   let E : Fin m → Derivation A (Localization.AtPrime q) (Localization.AtPrime q) := fun i ↦
-    (D i).localization q.primeCompl (Localization.AtPrime q)
+    (Stacks.Derivation.localization (D i) q.primeCompl (Localization.AtPrime q))
   have hstab : ∀ i, ∀ x ∈ pS, E i x ∈ pS := fun i _ hx ↦
     Derivation.map_mem_map_algebraMap (E i) _ hx
   have hy'm : ∀ j, (Ideal.Quotient.mk pS) (y' j) ∈
@@ -368,3 +369,4 @@ public theorem isRegular_and_flat_of_isUnit_det_of_isRigPointLocalCondition
 end Rig
 
 end
+end Stacks

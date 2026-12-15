@@ -41,9 +41,10 @@ are those of sheaves of sets valued in `Type (u + 1)`.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆
 
@@ -89,8 +90,9 @@ end MorphismOfTopoi
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison equivalence between the spaces-étale topos of an algebraic space and its small
 étale topos, given by restriction along `AlgebraicGeometry.Space.comparisonFunctor`. -/
@@ -169,3 +171,4 @@ noncomputable def smallToposMorphism_comp_inverseImage {X Y Z : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

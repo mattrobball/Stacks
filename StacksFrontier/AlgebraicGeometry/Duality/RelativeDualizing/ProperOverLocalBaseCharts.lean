@@ -33,8 +33,8 @@ assertions of [Stacks, Tag 0AWN] for `ω_X^•`, from the chart description of `
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,7 +62,7 @@ omit [IsLocalRing Γ(S, ⊤)] in
 `Stacks.Duality.HasTopCharts`, read with the model of `D(𝒪_U)` of `IsTildeModelOnAnyModel`. -/
 theorem UpperShriekCharts.hasTopCharts (f : X ⟶ S) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f]
-    {j : CompactificationOf (Over.mk (ftsHomToBase f).left)}
+    {j : AlgebraicGeometry.CompactificationOf (Over.mk (ftsHomToBase f).left)}
     {E : quasiCoherentDerivedCategory S}
     (h : haveI := isNoetherian_of_isAffine_of_isNoetherianRing (S := S)
       UpperShriekCharts (ftsHomToBase f) j E)
@@ -98,19 +98,19 @@ theorem vanishing_and_support_relativeDualizingComplex
       ωS).obj
     (∀ i : ℤ, ¬ Limits.IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj L) →
       i ≤ 0 ∧ (((-i).toNat : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) ∧
-    (∀ i : ℤ, topologicalKrullDim (_root_.SheafOfModules.supp
+    (∀ i : ℤ, topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj L)) ≤
       if i ≤ 0 then (((-i).toNat : ℕ) : WithBot ℕ∞) else ⊥) ∧
-    (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        ωS).IsCoherent ∧
-    SheafHasPropertySk X (relativeDualizingModule f
+    (Root.SheafOfModules.IsCoherent (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
+        ωS)) ∧
+    AlgebraicGeometry.SheafHasPropertySk X (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) 2 ∧
-    _root_.SheafOfModules.supp (relativeDualizingModule f
+    SheafOfModules.supp (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} := by
   have := isNoetherian_of_isAffine_of_isNoetherianRing (S := S)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   have : IsProper (ftsHomToBase f).left := ‹IsProper f›
   have hdual : IsDualizingComplex ωS.obj := isDualizingComplex_of_isTildeModelOn_top hω.1 hmodel
   have hcharts := UpperShriekCharts.hasTopCharts f

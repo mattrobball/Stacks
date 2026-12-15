@@ -71,7 +71,7 @@ that their `ℤ`-algebra structure is the canonical one, which generic statement
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -94,24 +94,24 @@ variable {R S : Type u} [CommRing R] [CommRing S]
 
 /-- **Conjugation commutes with extension of scalars** (Stacks 05YP). -/
 theorem map_conjugationAction (f : R →+* S) (g : UnitFixingMatrix R d)
-    (m : FiniteFreeAlgebra R d) :
-    FiniteFreeAlgebra.map f (conjugationAction conjugationPreservesAlgebraLaws g m) =
+    (m : AlgebraicGeometry.FiniteFreeAlgebra R d) :
+    AlgebraicGeometry.FiniteFreeAlgebra.map f (conjugationAction conjugationPreservesAlgebraLaws g m) =
       conjugationAction conjugationPreservesAlgebraLaws (UnitFixingMatrix.map f g)
-        (FiniteFreeAlgebra.map f m) := by
+        (AlgebraicGeometry.FiniteFreeAlgebra.map f m) := by
   refine ext_coeff fun i j k => ?_
   change f (conjugationCoefficients g m i j k) =
-    conjugationCoefficients (UnitFixingMatrix.map f g) (FiniteFreeAlgebra.map f m) i j k
+    conjugationCoefficients (UnitFixingMatrix.map f g) (AlgebraicGeometry.FiniteFreeAlgebra.map f m) i j k
   simp only [conjugationCoefficients, map_sum, map_mul, unitFixingMatrix_map_inv_apply,
-    FiniteFreeAlgebra.map_coeff]
+    map_coeff]
   rfl
 
 /-- **Classifying maps commute with extension of scalars.** -/
-theorem classify_map_eq_comp (f : R →+* S) (m : FiniteFreeAlgebra R d) :
-    (FiniteFreeAlgebra.map f m).classify = f.comp m.classify :=
+theorem classify_map_eq_comp (f : R →+* S) (m : AlgebraicGeometry.FiniteFreeAlgebra R d) :
+    (AlgebraicGeometry.FiniteFreeAlgebra.map f m).classify = f.comp m.classify :=
   hom_ext_of_tableOfHom_eq (by rw [tableOfHom_classify, ← map_tableOfHom, tableOfHom_classify])
 
 /-- The coordinates of the `i`th vector of the standard basis of a carrier. -/
-private theorem carrier_basis_apply_coord {R : Type*} [CommRing R] (m : FiniteFreeAlgebra R d)
+private theorem carrier_basis_apply_coord {R : Type*} [CommRing R] (m : AlgebraicGeometry.FiniteFreeAlgebra R d)
     (i k : Fin d) : Carrier.basis m i k = if k = i then 1 else 0 := by
   rw [Carrier.basis_apply, Carrier.basisVector_apply]
 
@@ -175,14 +175,14 @@ variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] [Algebra A B]
 If `ψ : R → A` carries the table `m` to the table of a basis `b` of `B` over `A` with first vector
 `1`, then `x ↦ ∑ₖ ψ(x k) • b k` is a ring map `Carrier m → B`
 (`Stacks.FormsTrace.carrierLift_apply`): it exhibits `B` as the base change of `Carrier m`. -/
-def carrierLift (ψ : R →+* A) (m : FiniteFreeAlgebra R d) (b : Module.Basis (Fin d) A B)
-    (hb : b 0 = 1) (h : FiniteFreeAlgebra.map ψ m = ofBasis b hb) : Carrier m →+* B :=
+def carrierLift (ψ : R →+* A) (m : AlgebraicGeometry.FiniteFreeAlgebra R d) (b : Module.Basis (Fin d) A B)
+    (hb : b 0 = 1) (h : AlgebraicGeometry.FiniteFreeAlgebra.map ψ m = ofBasis b hb) : Carrier m →+* B :=
   (algEquivCarrierOfBasis b hb).symm.toRingHom.comp
     ((carrierCongr h).toRingHom.comp (Carrier.mapRingHom ψ m))
 
 /-- `Stacks.FormsTrace.carrierLift` in coordinates. -/
-theorem carrierLift_apply (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
-    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : FiniteFreeAlgebra.map ψ m = ofBasis b hb)
+theorem carrierLift_apply (ψ : R →+* A) (m : AlgebraicGeometry.FiniteFreeAlgebra R d)
+    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : AlgebraicGeometry.FiniteFreeAlgebra.map ψ m = ofBasis b hb)
     (x : Carrier m) : carrierLift ψ m b hb h x = ∑ k, ψ (x k) • b k := by
   classical
   change (algEquivCarrierOfBasis b hb).symm (carrierCongr h (Carrier.mapRingHom ψ m x)) = _
@@ -195,8 +195,8 @@ theorem carrierLift_apply (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- `Stacks.FormsTrace.carrierLift` is semilinear along `ψ`. -/
-theorem carrierLift_algebraMap (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
-    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : FiniteFreeAlgebra.map ψ m = ofBasis b hb)
+theorem carrierLift_algebraMap (ψ : R →+* A) (m : AlgebraicGeometry.FiniteFreeAlgebra R d)
+    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : AlgebraicGeometry.FiniteFreeAlgebra.map ψ m = ofBasis b hb)
     (r : R) : carrierLift ψ m b hb h (algebraMap R (Carrier m) r) = algebraMap A B (ψ r) := by
   classical
   rw [carrierLift_apply]
@@ -208,8 +208,8 @@ theorem carrierLift_algebraMap (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
   simp [hb, Algebra.algebraMap_eq_smul_one]
 
 /-- `Stacks.FormsTrace.carrierLift` carries the standard basis to the given basis. -/
-theorem carrierLift_basis (ψ : R →+* A) (m : FiniteFreeAlgebra R d)
-    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : FiniteFreeAlgebra.map ψ m = ofBasis b hb)
+theorem carrierLift_basis (ψ : R →+* A) (m : AlgebraicGeometry.FiniteFreeAlgebra R d)
+    (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) (h : AlgebraicGeometry.FiniteFreeAlgebra.map ψ m = ofBasis b hb)
     (i : Fin d) : carrierLift ψ m b hb h (Carrier.basis m i) = b i := by
   classical
   rw [carrierLift_apply]
@@ -224,7 +224,7 @@ section StructureIso
 
 /-- The algebra isomorphism of an isomorphism of structures, in coordinates: multiplication by
 its matrix. -/
-theorem structureIso_toAlgEquiv_apply {R : Type*} [CommRing R] {m n : FiniteFreeAlgebra R d}
+theorem structureIso_toAlgEquiv_apply {R : Type*} [CommRing R] {m n : AlgebraicGeometry.FiniteFreeAlgebra R d}
     (e : StructureIso m n) (x : Carrier m) (k : Fin d) :
     e.toAlgEquiv x k = ∑ i, (e.matrix : Matrix (Fin d) (Fin d) R) k i * x i := rfl
 
@@ -275,12 +275,12 @@ def comparisonMatrix : UnitFixingMatrix (comparisonBase.{u} g) d :=
       (unitFixingRingEquiv.{u} d).toRingHom)
 
 /-- The base change `m₁` of the universal table to `R₀` along `N_g → R₀`. -/
-def comparisonTable : FiniteFreeAlgebra (comparisonBase.{u} g) d :=
+def comparisonTable : AlgebraicGeometry.FiniteFreeAlgebra (comparisonBase.{u} g) d :=
   tableOfHom ((algebraMap (universalChartBase.{u} g) (comparisonBase.{u} g)).comp
     (universalChartBaseClassify.{u} g))
 
 /-- The conjugate `a(γ, m₁)` of `m₁` by the tautological matrix `γ` (Stacks 05YP). -/
-def comparisonConj : FiniteFreeAlgebra (comparisonBase.{u} g) d :=
+def comparisonConj : AlgebraicGeometry.FiniteFreeAlgebra (comparisonBase.{u} g) d :=
   conjugationAction conjugationPreservesAlgebraLaws (comparisonMatrix.{u} g) (comparisonTable.{u} g)
 
 /-- The map `act₀ : A_d → R₀` classifying `a(γ, m₁)`. -/
@@ -333,7 +333,7 @@ theorem comparisonAct_comp :
 /-- The table of the base change along `pr` of the universal family over `N_g`. -/
 theorem tableOfHom_comparisonPr :
     tableOfHom ((comparisonPr.{u} g g').comp (universalChartBaseClassify.{u} g)) =
-      FiniteFreeAlgebra.map (algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g'))
+      AlgebraicGeometry.FiniteFreeAlgebra.map (algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g'))
         (comparisonTable.{u} g) := by
   rw [comparisonTable, map_tableOfHom]
   rfl
@@ -341,7 +341,7 @@ theorem tableOfHom_comparisonPr :
 /-- The table of the base change along `act` of the universal family over `N_{g'}`. -/
 theorem tableOfHom_comparisonAct :
     tableOfHom ((comparisonAct.{u} g g').comp (universalChartBaseClassify.{u} g')) =
-      FiniteFreeAlgebra.map (algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g'))
+      AlgebraicGeometry.FiniteFreeAlgebra.map (algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g'))
         (comparisonConj.{u} g) := by
   rw [comparisonAct_comp, ← map_tableOfHom, comparisonAct₀, tableOfHom_classify]
 
@@ -472,7 +472,7 @@ theorem comparisonPsi₀_matrix :
 
 /-- `ψ₀` carries the table `m₁` to the table of `e`. -/
 theorem comparisonPsi₀_table :
-    FiniteFreeAlgebra.map (comparisonPsi₀ e e' he he' hu) (comparisonTable.{u} g) = ofBasis e he :=
+    AlgebraicGeometry.FiniteFreeAlgebra.map (comparisonPsi₀ e e' he he' hu) (comparisonTable.{u} g) = ofBasis e he :=
         by
   rw [comparisonTable, map_tableOfHom, ← RingHom.comp_assoc, comparisonPsi₀_left,
     chartOfBasis_comp, tableOfHom_classify]
@@ -523,7 +523,7 @@ theorem comparisonPsi_comp_act :
 
 /-- The base change along `ψ` of the table of `pr` is the table of `e`. -/
 theorem map_tableOfHom_comparisonPr :
-    FiniteFreeAlgebra.map (comparisonPsi e e' he he' hu hu')
+    AlgebraicGeometry.FiniteFreeAlgebra.map (comparisonPsi e e' he he' hu hu')
         (tableOfHom ((comparisonPr.{u} g g').comp (universalChartBaseClassify.{u} g))) =
       ofBasis e he := by
   rw [map_tableOfHom, ← RingHom.comp_assoc, comparisonPsi_comp_pr, chartOfBasis_comp,
@@ -531,7 +531,7 @@ theorem map_tableOfHom_comparisonPr :
 
 /-- The base change along `ψ` of the table of `act` is the table of `e'`. -/
 theorem map_tableOfHom_comparisonAct :
-    FiniteFreeAlgebra.map (comparisonPsi e e' he he' hu hu')
+    AlgebraicGeometry.FiniteFreeAlgebra.map (comparisonPsi e e' he he' hu hu')
         (tableOfHom ((comparisonAct.{u} g g').comp (universalChartBaseClassify.{u} g'))) =
       ofBasis e' he' := by
   rw [map_tableOfHom, ← RingHom.comp_assoc, comparisonPsi_comp_act, chartOfBasis_comp,

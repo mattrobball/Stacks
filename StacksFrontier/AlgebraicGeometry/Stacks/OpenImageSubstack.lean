@@ -117,11 +117,13 @@ full-subcategory inclusion), so the equality of the two images in `|𝒳|` may b
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -133,7 +135,7 @@ composite of `p` with an étale morphism `i` is smooth then `p` is smooth.
 A pair of étale charts of `p` becomes a pair of étale charts of `p ≫ i` on composing the chart
 of the target with `i`, which is étale by the definition of Stacks 03FR, and the morphism of
 schemes tested on top is the same. -/
-theorem isSmooth_of_comp_isEtale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isSmooth_of_comp_isEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (i : G ⟶ H)
     (hi : IsEtale B S hS i) (hpi : IsSmooth B S hS (p ≫ i)) :
     IsSmooth B S hS p := fun U V a b k ha hb hsq =>
@@ -143,7 +145,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Smoothness of the 1-morphism attached to a morphism of algebraic spaces -/
 
@@ -215,7 +217,7 @@ theorem openImageSubstack_pointSet {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (
 /-- The base change along `g` of the inclusion of the open substack covered by `g`. -/
 noncomputable abbrev openImageBaseChange {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒱 ⟶ 𝒳)
     (hg : AlgebraicStacks.IsSmooth B S hS g) :
-    Bicategory.TwoCommSq g (openImageSubstack B S hS g hg).inclusion :=
+    CategoryTheory.Bicategory.TwoCommSq g (openImageSubstack B S hS g hg).inclusion :=
   twoFibreProductSquareAlgebraicStacks B S hS g
     (openImageSubstack B S hS g hg).inclusion
 
@@ -228,10 +230,10 @@ theorem isOpenImmersion_openImageBaseChange
       (openImageBaseChange B S hS g hg).fst := by
   -- Stacks 041X, in its fppf form, for the composition and base-change rules used below.
   have := Space.openImmersion_isLocalAtTarget_fppf.{u, u} B S hS
-  have hu : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+  have hu : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (openImageSubstack B S hS g hg).inclusion.hom) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
       (openImageSubstack B S hS g hg).inclusion.hom
   refine ⟨isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
     (openImageSubstack B S hS g hg).toAlgebraicStack.val 𝒳.val 𝒱.val
@@ -269,7 +271,7 @@ theorem property_openImageSubstack_obj
     {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒱 ⟶ 𝒳)
     (hg : AlgebraicStacks.IsSmooth B S hS g) (x : 𝒱.val.val.obj) :
     (openImageSubstack B S hS g hg).property
-      ((CatFiberedInGroupoids.homFunctor g.hom).obj x) := by
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj x) := by
   have hess := AlgebraicStacks.essSurj_of_isOpenImmersion_of_isSurjective B S hS
     (openImageBaseChange B S hS g hg).fst
     (isOpenImmersion_openImageBaseChange B S hS g hg)
@@ -277,10 +279,10 @@ theorem property_openImageSubstack_obj
   obtain ⟨z, ⟨e⟩⟩ := hess.mem_essImage x
   refine (openImageSubstack B S hS g hg).strictlyFull.of_iso ?_
     (((openImageBaseChange B S hS g hg).snd.hom.hom.toFunctor.obj z).property)
-  exact ((CatFiberedInGroupoids.underlyingIso
+  exact ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS
         (openImageBaseChange B S hS g hg)).iso).app z).symm ≪≫
-    (CatFiberedInGroupoids.homFunctor g.hom).mapIso e
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).mapIso e
 
 /-- **The factorization of a smooth 1-morphism through the open substack it covers.** Its
 functor is `CategoryTheory.ObjectProperty.lift` of the functor of `g`, so composing it with the
@@ -291,7 +293,7 @@ noncomputable def openImageFactorization
     𝒱 ⟶ (openImageSubstack B S hS g hg).toAlgebraicStack :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     { toFunctor := (openImageSubstack B S hS g hg).property.lift
-        (CatFiberedInGroupoids.homFunctor g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
         (property_openImageSubstack_obj B S hS g hg)
       w := g.hom.hom.w })
 
@@ -422,3 +424,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

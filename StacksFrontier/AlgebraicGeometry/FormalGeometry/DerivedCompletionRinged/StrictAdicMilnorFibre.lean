@@ -77,15 +77,17 @@ in the abelian category itself.
 * [Stacks Project, Tag 0947](https://stacks.math.columbia.edu/tag/0947)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u₂ v₂ u
 
@@ -246,3 +248,4 @@ end AB4Star
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

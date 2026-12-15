@@ -67,7 +67,7 @@ stated, and the module universe is the ring universe, as it is throughout the `t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.AffineTilde
 

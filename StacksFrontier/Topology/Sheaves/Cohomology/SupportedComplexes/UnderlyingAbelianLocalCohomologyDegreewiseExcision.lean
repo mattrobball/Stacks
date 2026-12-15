@@ -42,13 +42,13 @@ through `degreewiseSquare_app_tail` and `degreewiseSquare_app_head`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedExcisionSquare
 open Stacks.Cohomology.RestrictForgetComparison
 open Stacks.Cohomology.SupportedComplexes
@@ -331,10 +331,10 @@ abbrev pairDerivedCrossing :
           (structureSheafRing U.toScheme.toRingedSpace)).mapDerivedCategory ≅
       (_root_.SheafOfModules.toSheaf (structureSheafRing X.toRingedSpace)).mapDerivedCategory ⋙
         (restrictAbelian U).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (restrictModules U ⋙
         _root_.SheafOfModules.toSheaf (structureSheafRing U.toScheme.toRingedSpace))) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (restrictForgetIso U).symm).symm
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictForgetIso U).symm).symm
 
 /-- `pairDerivedCrossing` is the library's derived crossing. -/
 theorem pairDerivedCrossing_eq : pairDerivedCrossing U = derivedRestrictCompToSheafIso U := rfl
@@ -389,15 +389,15 @@ theorem crossing_homology (m : ℤ) :
         Functor.whiskerLeft
             (_root_.SheafOfModules.toSheaf
               (structureSheafRing X.toRingedSpace)).mapDerivedCategory
-            ((restrictAbelian U).mapDerivedCategoryHomologyIso m).hom ≫
+            ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictAbelian U) m)).hom ≫
           Functor.whiskerRight
-            ((_root_.SheafOfModules.toSheaf
-              (structureSheafRing X.toRingedSpace)).mapDerivedCategoryHomologyIso m).hom
+            ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (_root_.SheafOfModules.toSheaf
+              (structureSheafRing X.toRingedSpace)) m)).hom
             (restrictAbelian U) =
       Functor.whiskerLeft (restrictModules U).mapDerivedCategory
-          ((_root_.SheafOfModules.toSheaf
-            (structureSheafRing U.toScheme.toRingedSpace)).mapDerivedCategoryHomologyIso m).hom ≫
-        Functor.whiskerRight ((restrictModules U).mapDerivedCategoryHomologyIso m).hom
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (_root_.SheafOfModules.toSheaf
+            (structureSheafRing U.toScheme.toRingedSpace)) m)).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictModules U) m)).hom
             (_root_.SheafOfModules.toSheaf (structureSheafRing U.toScheme.toRingedSpace)) ≫
           Functor.whiskerLeft
             (DerivedCategory.homologyFunctor

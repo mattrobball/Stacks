@@ -55,8 +55,9 @@ pointwise, comes from `Stacks.Injectives.functorialKInjectiveResolution`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 open Stacks.DerivedFunctor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -89,17 +90,17 @@ private noncomputable def homotopyAdjunction {A B : Type*}
     (G : B ⥤ A) (F : A ⥤ B) [G.Additive] [F.Additive] (adj : G ⊣ F) (c : ComplexShape ℤ) :
     G.mapHomotopyCategory c ⊣ F.mapHomotopyCategory c where
   unit := CategoryTheory.Quotient.natTransLift _
-    (whiskerRight (adj.mapHomologicalComplex c).unit (HomotopyCategory.quotient B c))
+    (whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).unit (HomotopyCategory.quotient B c))
   counit := CategoryTheory.Quotient.natTransLift _
-    (whiskerRight (adj.mapHomologicalComplex c).counit (HomotopyCategory.quotient A c))
+    (whiskerRight ((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).counit (HomotopyCategory.quotient A c))
   left_triangle_components := by
     rintro ⟨X⟩
     exact map_comp_eq_id (HomotopyCategory.quotient A c)
-      ((adj.mapHomologicalComplex c).left_triangle_components X)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).left_triangle_components X)
   right_triangle_components := by
     rintro ⟨Y⟩
     exact map_comp_eq_id (HomotopyCategory.quotient B c)
-      ((adj.mapHomologicalComplex c).right_triangle_components Y)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).right_triangle_components Y)
 
 /-- The direct image `f₊ 𝒪_Y` of the structure sheaf, regarded as a sheaf of rings
 on the target of `f`. -/
@@ -179,8 +180,8 @@ public theorem derivedRestriction_adj_derivedSheafHom
   let F := sheafHom.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
   have : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-    (F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
-      u + 1, u + 1, u + 1, u + 1, u + 1} hK).1
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+      u + 1, u + 1, u + 1, u + 1, u + 1} F hK).1
   have hterminal : ∀ Y : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf),
       Nonempty (Σ t : CostructuredArrow DerivedCategory.Qh Y, Limits.IsTerminal t) := by
     intro Y
@@ -226,3 +227,4 @@ public theorem derivedRestriction_adj_derivedSheafHom
     derivedRestrictionComparison derivedSheafHomComparison⟩
 
 end AlgebraicGeometry
+end Stacks

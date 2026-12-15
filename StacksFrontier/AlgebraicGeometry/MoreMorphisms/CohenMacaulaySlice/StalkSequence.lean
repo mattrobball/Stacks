@@ -51,10 +51,10 @@ regular sequence is a regular sequence in the quotient of `𝒪_{X, x}` by the i
 maximal ideal of `𝒪_{S, f x}`. -/
 theorem isRegular_quotient_stalk_of_isRegular_fiber (f : X ⟶ S) (x : X) {r : ℕ}
     (h : Fin r → X.presheaf.stalk x)
-    (hregular : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+    (hregular : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (List.ofFn fun i : Fin r =>
         ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom ((f.fiberι_asFiber x).symm ▸ h i))) :
-    IsRegular
+    RingTheory.Sequence.IsRegular
       (X.presheaf.stalk x ⧸
         Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))))
       (List.ofFn fun i : Fin r =>
@@ -83,11 +83,11 @@ quotient `𝒪_{X, x} / (f₁, …, f_i)` is flat over `𝒪_{S, f x}`. -/
 theorem isRegular_and_flatQuotients_of_isRegular_quotient_stalk (f : X ⟶ S)
     [LocallyOfFinitePresentation f] (x : X) (hflat : (f.stalkMap x).hom.Flat)
     (fs : List (X.presheaf.stalk x))
-    (hfs : IsRegular
+    (hfs : RingTheory.Sequence.IsRegular
       (X.presheaf.stalk x ⧸
         Ideal.map (f.stalkMap x).hom
           (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x)))) fs) :
-    IsRegular (X.presheaf.stalk x) fs ∧
+    RingTheory.Sequence.IsRegular (X.presheaf.stalk x) fs ∧
       ∀ i, @Module.Flat (S.presheaf.stalk (f x))
         (X.presheaf.stalk x ⧸
           (Ideal.ofList (fs.take i) •
@@ -104,7 +104,7 @@ theorem isRegular_and_flatQuotients_of_isRegular_quotient_stalk (f : X ⟶ S)
   have : Module.Flat R A := hflat
   have hsmul : I • (⊤ : Submodule A A) = (I : Submodule A A) :=
     (Ideal.smul_top_eq_map I).trans (Ideal.map_id _)
-  have hfs' : IsRegular (A ⧸ (I • (⊤ : Submodule A A))) fs :=
+  have hfs' : RingTheory.Sequence.IsRegular (A ⧸ (I • (⊤ : Submodule A A))) fs :=
     ((Submodule.quotEquivOfEq _ (I : Submodule A A) hsmul).isRegular_congr fs).mpr hfs
   exact Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal
     (essentiallyOfFinitePresentation_stalkMap f x) fs hfs'
@@ -116,10 +116,10 @@ regular sequence. Then `h` is a regular sequence in `𝒪_{X, x}`, and every par
 theorem isRegular_stalk_and_flatQuotients_of_isRegular_fiber (f : X ⟶ S)
     [LocallyOfFinitePresentation f] (x : X) (hflat : (f.stalkMap x).hom.Flat) {r : ℕ}
     (h : Fin r → X.presheaf.stalk x)
-    (hregular : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+    (hregular : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (List.ofFn fun i : Fin r =>
         ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom ((f.fiberι_asFiber x).symm ▸ h i))) :
-    IsRegular (X.presheaf.stalk x) (List.ofFn h) ∧
+    RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (List.ofFn h) ∧
       ∀ i, @Module.Flat (S.presheaf.stalk (f x))
         (X.presheaf.stalk x ⧸
           (Ideal.ofList ((List.ofFn h).take i) •

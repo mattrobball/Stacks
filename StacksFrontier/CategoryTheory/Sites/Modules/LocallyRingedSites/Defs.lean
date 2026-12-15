@@ -94,7 +94,8 @@ between the site and the sections is needed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w w'
 
@@ -223,7 +224,7 @@ theorem stalksAreZeroOrLocal_of_locallyUnitOrOneSubUnit (X : RingedSite.{u, u, u
 is equivalent to all stalks of the structure sheaf being zero rings or local rings. -/
 @[stacks 04ET "equivalence when the site has enough points", sga "4 IV 13.9" "b) (iii) <=> (iv)"]
 theorem locallyUnitOrOneSubUnit_iff_stalksAreZeroOrLocal (X : RingedSite.{u, u, u})
-    (hX : X.J.HasConservativeFamily.{u}) :
+    (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J)) :
     LocallyUnitOrOneSubUnit X ↔ StalksAreZeroOrLocal X := by
   constructor
   · exact stalksAreZeroOrLocal_of_locallyUnitOrOneSubUnit X
@@ -280,7 +281,7 @@ theorem locallyUnitOrOneSubUnit_iff_stalksAreZeroOrLocal (X : RingedSite.{u, u, 
 
 /-! ### The equation `1 ≠ 0` -/
 
-attribute [local instance] hasInitialSheafOfTypes
+attribute [local instance] CategoryTheory.hasInitialSheafOfTypes
 
 /-- The underlying sheaf of types of the structure sheaf of a ringed site. -/
 noncomputable abbrev underlyingStructureSheaf
@@ -318,7 +319,7 @@ end AlgebraicGeometry.RingedSite
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.hasInitialSheafOfTypes
 
@@ -428,7 +429,7 @@ private lemma isIso_sheafFiber_map_oneIsNeverZero_iff (X : RingedSite.{v, u, u})
   have : PreservesFiniteLimits (p.sheafFiber (A := Type u)) := inferInstance
   have : PreservesColimitsOfSize.{u, u} (p.sheafFiber (A := Type u)) := inferInstance
   have : HasColimitsOfShape (Discrete PEmpty.{1}) (Sheaf X.J (Type u)) :=
-    hasInitialSheafOfTypes X.J
+    CategoryTheory.hasInitialSheafOfTypes X.J
   rw [oneIsNeverZero, isIso_map_initialToEqualizer_iff]
   constructor
   · intro h
@@ -465,7 +466,7 @@ lemma nontrivial_stalk_of_isIso_oneIsNeverZero (X : RingedSite.{v, u, u})
 every stalk of the structure sheaf is a nonzero ring. -/
 @[stacks 05D8 "the equivalence (1) ⇔ (2) when the site has enough points"]
 lemma isIso_oneIsNeverZero_iff_forall_nontrivial_stalk (X : RingedSite.{v, u, u})
-    (hX : X.J.HasConservativeFamily.{u}) :
+    (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J)) :
     IsIso (oneIsNeverZero X) ↔
       ∀ p : X.J.Point.{u}, Nontrivial ((p.presheafFiber (A := CommRingCat.{u})).obj X.O.obj) :=
   ⟨fun _ p ↦ nontrivial_stalk_of_isIso_oneIsNeverZero X p, fun h ↦ by
@@ -555,3 +556,5 @@ theorem isLocallyRinged_of_local_stalks (X : RingedSite.{v, u, u})
   exact (isIso_sheafFiber_map_oneIsNeverZero_iff X Φ.obj).2 inferInstance
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

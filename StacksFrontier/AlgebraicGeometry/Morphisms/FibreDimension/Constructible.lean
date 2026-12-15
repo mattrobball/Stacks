@@ -57,33 +57,35 @@ where the dichotomy is applied to the image of `f`.
 * [Stacks Project, Tag 053Z](https://stacks.math.columbia.edu/tag/053Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Set.Notation Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Set.Notation _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of finite presentation to the spectrum of a ring is the base change of a morphism
 of finite presentation to the spectrum of a finite-type `ℤ`-algebra, which is a Noetherian
 scheme. -/
-private theorem exists_noetherianSpace_model {X : Scheme.{u}} (R : CommRingCat.{u}) (f : X ⟶ Spec R)
+private theorem exists_noetherianSpace_model {X : AlgebraicGeometry.Scheme.{u}} (R : CommRingCat.{u}) (f : X ⟶ AlgebraicGeometry.Spec R)
     (hf : FinitePresentation f) :
-    ∃ (Y₀ X₀ : Scheme.{u}) (g : Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀),
+    ∃ (Y₀ X₀ : AlgebraicGeometry.Scheme.{u}) (g : AlgebraicGeometry.Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀),
       NoetherianSpace Y₀ ∧ FinitePresentation f₀ ∧
       Nonempty (Over.mk f ≅ (Over.pullback g).obj (Over.mk f₀)) := by
-  let D := R.finiteSubalgebras.op ⋙ Scheme.Spec
-  let c := Scheme.Spec.mapCone R.finiteSubalgebrasCocone.op
-  have hc : IsLimit c := isLimitOfPreserves _ R.finiteSubalgebrasIsColimit.op
-  have : ∀ i, IsAffine (D.obj i) := fun i ↦ inferInstanceAs (IsAffine (Spec _))
+  let D := (Stacks.CommRingCat.finiteSubalgebras R).op ⋙ AlgebraicGeometry.Scheme.Spec
+  let c := AlgebraicGeometry.Scheme.Spec.mapCone (Stacks.CommRingCat.finiteSubalgebrasCocone R).op
+  have hc : IsLimit c := isLimitOfPreserves _ (Stacks.CommRingCat.finiteSubalgebrasIsColimit R).op
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := fun i ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   obtain ⟨i, Xi, hXi, e⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc (Over.mk f) hf
   refine ⟨D.obj i, Xi.left, c.π.app i, Xi.hom, ?_, hXi, e⟩
   have : Algebra.FiniteType ℤ (Algebra.adjoin ℤ (i.unop : Set R)) :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
   have := Algebra.FiniteType.isNoetherianRing ℤ (Algebra.adjoin ℤ (i.unop : Set R))
-  change NoetherianSpace (Spec (CommRingCat.of (Algebra.adjoin ℤ (i.unop : Set R))))
+  change NoetherianSpace (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ (i.unop : Set R))))
   infer_instance
 
 /-- A generic point of a subset is a generic point of the whole of the corresponding subspace. -/
@@ -97,21 +99,21 @@ private lemma isGenericPoint_univ_subtype {T : Type*} [TopologicalSpace T] {s : 
 /-- On an irreducible closed subset of a Noetherian target on whose generic point the fibre is
 empty, the dimension of the fibres is constant on a nonempty open subset, because the image of the
 morphism is constructible and not dense on that subset. -/
-private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_bot {X Y : Scheme.{u}}
+private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_bot {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) [NoetherianSpace Y] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] (Z : Set Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (Z : Set Y)
     (hZ : IsIrreducible Z) (hZclosed : IsClosed Z) (η : Y) (hη : IsGenericPoint η Z)
-    (hbot : f.fiberDimension η = ⊥) :
+    (hbot : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = ⊥) :
     ∃ V : Opens Z, (V : Set Z).Nonempty ∧
-      ∀ z : V, f.fiberDimension z.val.val = f.fiberDimension η := by
+      ∀ z : V, (AlgebraicGeometry.Scheme.Hom.fiberDimension f z.val.val) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) := by
   classical
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   have himgLoc : IsLocallyConstructible (Set.range f) := by
     simpa using f.isLocallyConstructible_image IsLocallyConstructible.univ
   have himg : IsConstructible (Set.range f) := himgLoc.isConstructible
   have hηnotImg : η ∉ Set.range f := by
     rintro ⟨x, hx⟩
-    have : IsEmpty (f.fiber η) := (f.fiberDimension_eq_bot_iff_isEmpty η).mp hbot
+    have : IsEmpty (f.fiber η) := ((AlgebraicGeometry.Scheme.Hom.fiberDimension_eq_bot_iff_isEmpty f η)).mp hbot
     exact isEmptyElim (hx ▸ f.asFiber x : f.fiber η)
   have hnotDense : ¬ IsDenseIn (Set.range f) Z := by
     intro hdense
@@ -128,23 +130,23 @@ private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_bot {X Y :
   have hwEmpty : IsEmpty (f.fiber w.val.val) := by
     refine ⟨fun q ↦ w.property (subset_closure ⟨⟨f.fiberι w.val.val q, ?_⟩, w.val.property⟩)⟩
     exact (f.range_fiberι w.val.val).subset ⟨q, rfl⟩
-  rw [(f.fiberDimension_eq_bot_iff_isEmpty w.val.val).2 hwEmpty, hbot]
+  rw [((AlgebraicGeometry.Scheme.Hom.fiberDimension_eq_bot_iff_isEmpty f w.val.val)).2 hwEmpty, hbot]
 
 /-- On an irreducible closed subset of a Noetherian target on whose generic point the fibre has
 finite dimension `n`, the dimension of the fibres is constant on a nonempty open subset: this is
 Tag 05F7 applied to the base change along the reduced induced closed subscheme. -/
-private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_natCast {X Y : Scheme.{u}}
+private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_natCast {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) [NoetherianSpace Y] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] (Z : Set Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (Z : Set Y)
     (hZ : IsIrreducible Z) (hZclosed : IsClosed Z) (η : Y) (hη : IsGenericPoint η Z) (n : ℕ)
-    (hcast : f.fiberDimension η = (n : WithBot ℕ∞)) :
+    (hcast : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = (n : WithBot ℕ∞)) :
     ∃ V : Opens Z, (V : Set Z).Nonempty ∧
-      ∀ z : V, f.fiberDimension z.val.val = f.fiberDimension η := by
+      ∀ z : V, (AlgebraicGeometry.Scheme.Hom.fiberDimension f z.val.val) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) := by
   classical
-  have : LocallyOfFiniteType f := inferInstance
-  let I : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZclosed⟩
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+  let I : Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZclosed⟩
   have hrange : Set.range I.subschemeι = Z := by
-    rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Z, hZclosed⟩]
+    rw [I.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Z, hZclosed⟩]
     rfl
   let e : I.subscheme ≃ₜ Z :=
     I.subschemeι.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange)
@@ -161,42 +163,42 @@ private theorem exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_natCast {X
     rw [← e.isInducing.specializes_iff, e.apply_symm_apply]
     exact (isGenericPoint_univ_subtype hη).specializes (Set.mem_univ _)
   let fZ := pullback.snd f I.subschemeι
-  have hdimη : fZ.fiberDimension ηI = f.fiberDimension η := by
+  have hdimη : (AlgebraicGeometry.Scheme.Hom.fiberDimension fZ ηI) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) := by
     simpa [fZ, hηI_val] using congrFun (Scheme.Hom.fiberDimension_pullback_snd f I.subschemeι) ηI
-  have : LocallyOfFiniteType fZ := inferInstance
-  have : QuasiCompact fZ := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType fZ := inferInstance
+  have : AlgebraicGeometry.QuasiCompact fZ := inferInstance
   obtain ⟨VZ, hVZne, hVZ⟩ := exists_nonempty_open_fiberDimension_eq fZ n ηI hηI
     (by rw [hdimη, hcast])
   refine ⟨⟨e '' (VZ : Set I.subscheme), e.isOpenMap _ VZ.is_open'⟩, hVZne.image e, fun z ↦ ?_⟩
   obtain ⟨x, hx, hxz⟩ := z.property
-  calc f.fiberDimension z.val.val = f.fiberDimension (I.subschemeι x) := by rw [← hval x, hxz]
-    _ = fZ.fiberDimension x :=
+  calc (AlgebraicGeometry.Scheme.Hom.fiberDimension f) z.val.val = (AlgebraicGeometry.Scheme.Hom.fiberDimension f (I.subschemeι x)) := by rw [← hval x, hxz]
+    _ = (AlgebraicGeometry.Scheme.Hom.fiberDimension fZ x) :=
       (congrFun (Scheme.Hom.fiberDimension_pullback_snd f I.subschemeι) x).symm
     _ = (n : WithBot ℕ∞) := hVZ x hx
-    _ = f.fiberDimension η := hcast.symm
+    _ = (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) := hcast.symm
 
 /-- On an irreducible closed subset of a Noetherian target the dimension of the fibres is constant
 on a nonempty open subset: if the generic fibre is empty this is because the image of the morphism
 is constructible and not dense on that subset, and otherwise it is Tag 05F7 applied to the base
 change along the reduced induced closed subscheme. -/
-private theorem exists_opens_fiberDimension_eq_of_isIrreducible {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [NoetherianSpace Y] [CompactSpace Y] [QuasiSeparatedSpace Y] [LocallyOfFinitePresentation f]
-    [QuasiCompact f] [QuasiSeparated f] (Z : Set Y) (hZ : IsIrreducible Z) (hZclosed : IsClosed Z)
+private theorem exists_opens_fiberDimension_eq_of_isIrreducible {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [NoetherianSpace Y] [CompactSpace Y] [QuasiSeparatedSpace Y] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (Z : Set Y) (hZ : IsIrreducible Z) (hZclosed : IsClosed Z)
     (η : Y) (hη : IsGenericPoint η Z) :
     ∃ V : Opens Z, (V : Set Z).Nonempty ∧
-      ∀ z : V, f.fiberDimension z.val.val = f.fiberDimension η := by
+      ∀ z : V, (AlgebraicGeometry.Scheme.Hom.fiberDimension f z.val.val) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) := by
   classical
-  have : LocallyOfFiniteType f := inferInstance
-  by_cases hbot : f.fiberDimension η = ⊥
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+  by_cases hbot : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = ⊥
   · -- The generic fibre is empty, so the image of `f` is not dense on `Z`.
     exact exists_opens_fiberDimension_eq_of_isIrreducible_of_eq_bot f Z hZ hZclosed η hη hbot
   -- The generic fibre is nonempty of finite dimension, so Tag 05F7 applies.
   obtain ⟨N, hN⟩ := exists_topologicalKrullDim_fiber_le f
-  obtain ⟨n, hcast⟩ : ∃ n : ℕ, f.fiberDimension η = (n : WithBot ℕ∞) := by
-    cases hd : f.fiberDimension η with
+  obtain ⟨n, hcast⟩ : ∃ n : ℕ, (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = (n : WithBot ℕ∞) := by
+    cases hd : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) with
     | bot => exact (hbot hd).elim
     | coe d =>
-      have hle : f.fiberDimension η ≤ (N : WithBot ℕ∞) := hN η
+      have hle : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) ≤ (N : WithBot ℕ∞) := hN η
       rw [hd] at hle
       obtain ⟨n, rfl⟩ := ENat.ne_top_iff_exists.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top N)
         (WithBot.coe_le_coe.mp hle))
@@ -206,67 +208,67 @@ private theorem exists_opens_fiberDimension_eq_of_isIrreducible {X Y : Scheme.{u
 /-- Tag 05F9 for a target that is the spectrum of a ring: descend to a Noetherian target and
 apply the dichotomy. -/
 @[ega "IV 9.2.6.1" "Case S = Spec(A)", sga "3 VIB 4.1" "(ii)"]
-private theorem isLocallyConstructible_fiberDimension_eq_spec {X : Scheme.{u}}
-    (R : CommRingCat.{u}) (f : X ⟶ Spec R) (hf : FinitePresentation f) (n : WithBot ℕ∞) :
-    IsLocallyConstructible {y | f.fiberDimension y = n} := by
+private theorem isLocallyConstructible_fiberDimension_eq_spec {X : AlgebraicGeometry.Scheme.{u}}
+    (R : CommRingCat.{u}) (f : X ⟶ AlgebraicGeometry.Spec R) (hf : FinitePresentation f) (n : WithBot ℕ∞) :
+    IsLocallyConstructible {y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n} := by
   obtain ⟨Y₀, X₀, g, f₀, hY₀, hf₀, ⟨e⟩⟩ := exists_noetherianSpace_model R f hf
   have : NoetherianSpace Y₀ := hY₀
   obtain ⟨_, _, _⟩ := hf₀
-  have h := (isConstructible_of_constant_near_genericPoints f₀.fiberDimension (fun y ↦ by
+  have h := (isConstructible_of_constant_near_genericPoints (AlgebraicGeometry.Scheme.Hom.fiberDimension f₀) (fun y ↦ by
     obtain ⟨V, hV, hconst⟩ := exists_opens_fiberDimension_eq_of_isIrreducible f₀
       (closure ({y} : Set Y₀)) isIrreducible_singleton.closure isClosed_closure y
       isGenericPoint_closure
-    exact ⟨V, hV.to_subtype, f₀.fiberDimension y, hconst⟩) n
+    exact ⟨V, hV.to_subtype, (AlgebraicGeometry.Scheme.Hom.fiberDimension f₀ y), hconst⟩) n
     ).isLocallyConstructible
   have he := Scheme.Hom.fiberDimension_eq_of_over_iso e
-  change f.fiberDimension = (pullback.snd f₀ g).fiberDimension at he
+  change (AlgebraicGeometry.Scheme.Hom.fiberDimension f) = (AlgebraicGeometry.Scheme.Hom.fiberDimension (pullback.snd f₀ g)) at he
   rw [he, Scheme.Hom.fiberDimension_pullback_snd]
   exact isLocallyConstructible_preimage g h
 
 /-- The dimension-of-fibres function of a morphism composed with an isomorphism of the target is
 the original function read through the inverse isomorphism: a square with two parallel
 isomorphisms is a pullback square. -/
-private lemma fiberDimension_comp_iso {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (i : Y ≅ Y')
-    [LocallyOfFiniteType f] : (f ≫ i.hom).fiberDimension = f.fiberDimension ∘ i.inv :=
+private lemma fiberDimension_comp_iso {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (i : Y ≅ Y')
+    [AlgebraicGeometry.LocallyOfFiniteType f] : (AlgebraicGeometry.Scheme.Hom.fiberDimension (f ≫ i.hom)) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f) ∘ i.inv :=
   Scheme.Hom.fiberDimension_eq_of_isPullback
     (IsPullback.of_horiz_isIso (⟨by simp⟩ : CommSq (𝟙 X) (f ≫ i.hom) f i.inv))
 
 /-- Tag 05F9 for an affine target: transport along `AlgebraicGeometry.Scheme.isoSpec`, which is
 an isomorphism, to the spectrum of a ring. -/
 @[ega "IV 9.2.6.1" "Case of an affine base S", sga "3 VIB 4.1" "(ii)"]
-private theorem isLocallyConstructible_fiberDimension_eq_of_isAffine {X Y : Scheme.{u}}
-    [IsAffine Y] (f : X ⟶ Y) (hf : FinitePresentation f) (n : WithBot ℕ∞) :
-    IsLocallyConstructible {y : Y | f.fiberDimension y = n} := by
+private theorem isLocallyConstructible_fiberDimension_eq_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (hf : FinitePresentation f) (n : WithBot ℕ∞) :
+    IsLocallyConstructible {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n} := by
   obtain ⟨_, _, _⟩ := hf
   have h := (isLocallyConstructible_fiberDimension_eq_spec _ (f ≫ Y.isoSpec.hom)
     ⟨inferInstance, inferInstance, inferInstance⟩ n).preimage_of_isOpenEmbedding
-    (Scheme.Hom.isOpenEmbedding Y.isoSpec.hom)
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding Y.isoSpec.hom)
   have hinv : ∀ y : Y, Y.isoSpec.inv (Y.isoSpec.hom y) = y :=
-    (Scheme.homeoOfIso Y.isoSpec).symm_apply_apply
-  have hset : Y.isoSpec.hom ⁻¹' {y | (f ≫ Y.isoSpec.hom).fiberDimension y = n} =
-      {y : Y | f.fiberDimension y = n} := by
+    (AlgebraicGeometry.Scheme.homeoOfIso Y.isoSpec).symm_apply_apply
+  have hset : Y.isoSpec.hom ⁻¹' {y | (AlgebraicGeometry.Scheme.Hom.fiberDimension (f ≫ Y.isoSpec.hom) y) = n} =
+      {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n} := by
     rw [fiberDimension_comp_iso f Y.isoSpec]
     ext y
-    change f.fiberDimension (Y.isoSpec.inv (Y.isoSpec.hom y)) = n ↔ f.fiberDimension y = n
+    change (AlgebraicGeometry.Scheme.Hom.fiberDimension f (Y.isoSpec.inv (Y.isoSpec.hom y))) = n ↔ (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n
     rw [hinv y]
   rwa [hset] at h
 
 /-- **Stacks Project, Tag 05F9.** For a morphism of schemes of finite presentation, every level
 set of the dimension-of-fibres function is locally constructible in the target. -/
 @[stacks 05F9, ega "IV 9.2.6.1", ega "IV 9.5.5" "Z = X, max dimension", sga "3 VIB 4.1" "(ii)"]
-public theorem isLocallyConstructible_fiberDimension_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem isLocallyConstructible_fiberDimension_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : FinitePresentation f) (n : WithBot ℕ∞) :
-    IsLocallyConstructible {y : Y | f.fiberDimension y = n} := by
+    IsLocallyConstructible {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n} := by
   obtain ⟨_, _, _⟩ := hf
   refine IsLocallyConstructible.of_isOpenCover Y.affineCover.isOpenCover_opensRange fun i ↦ ?_
-  have : IsAffine (Y.affineCover.f i).opensRange.toScheme :=
-    isAffineOpen_opensRange (Y.affineCover.f i)
+  have : AlgebraicGeometry.IsAffine (Y.affineCover.f i).opensRange.toScheme :=
+    AlgebraicGeometry.isAffineOpen_opensRange (Y.affineCover.f i)
   have h := isLocallyConstructible_fiberDimension_eq_of_isAffine
     (pullback.snd f (Y.affineCover.f i).opensRange.ι)
     ⟨inferInstance, inferInstance, inferInstance⟩ n
   have hset : {z : (Y.affineCover.f i).opensRange.toScheme |
-        (pullback.snd f (Y.affineCover.f i).opensRange.ι).fiberDimension z = n} =
-      ((Y.affineCover.f i).opensRange : Set Y) ↓∩ {y : Y | f.fiberDimension y = n} := by
+        (AlgebraicGeometry.Scheme.Hom.fiberDimension (pullback.snd f (Y.affineCover.f i).opensRange.ι) z) = n} =
+      ((Y.affineCover.f i).opensRange : Set Y) ↓∩ {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = n} := by
     rw [Scheme.Hom.fiberDimension_pullback_snd f (Y.affineCover.f i).opensRange.ι]
     rfl
   rwa [← hset]
@@ -274,3 +276,4 @@ public theorem isLocallyConstructible_fiberDimension_eq {X Y : Scheme.{u}} (f : 
 end AlgebraicGeometry
 
 end
+end Stacks

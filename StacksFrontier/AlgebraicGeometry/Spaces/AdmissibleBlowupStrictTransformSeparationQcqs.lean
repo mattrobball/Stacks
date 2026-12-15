@@ -35,17 +35,19 @@ into its image in `|X|`.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0F46.**  Let `S` be a scheme, let `X` be a quasi-compact and quasi-separated
 algebraic space over `S` and let `U ⊆ X` be a quasi-compact open subspace.
@@ -60,7 +62,7 @@ algebraic space over `S` and let `U ⊆ X` be a quasi-compact open subspace.
    being read in `|X'|` through `b`, which is an isomorphism over `U`. -/
 @[stacks 0F46]
 theorem exists_isAdmissibleBlowup_separating_strictTransforms_and_closures
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U : OpenSubspaces B S hS X.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor) :
     (∀ Z₁ Z₂ : ClosedSubspaces B S hS X.obj,
@@ -89,3 +91,4 @@ theorem exists_isAdmissibleBlowup_separating_strictTransforms_and_closures
 end AlgebraicGeometry.Space
 
 end
+end Stacks

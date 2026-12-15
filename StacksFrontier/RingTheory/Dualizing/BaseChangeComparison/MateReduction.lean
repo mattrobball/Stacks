@@ -62,9 +62,10 @@ over `A`, as in `Dualizing.derivedBaseChangeAlgebraIso`.
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -329,3 +330,4 @@ theorem isIso_derivedHomBaseChange_app_of_flat_of_comparison
 end Dualizing
 
 end
+end Stacks

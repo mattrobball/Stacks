@@ -337,10 +337,10 @@ private theorem fiber_dimension_le_one_of_isPullback
       (topologicalKrullDimAt_le_global _).trans hdim'
     exact (AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback
       h x').symm ▸ hlocal
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   apply iSup_le
   intro x'
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   let x := f'.fiberι y' x'
   have hx : f' x = y' := by
     simpa [x] using congrArg (fun k : f'.fiber y' ⟶ Y' => k x') (f'.fiber_fac y')
@@ -421,12 +421,12 @@ private theorem fiber_h1_of_isPullback
         (SheafOfModules.unit (f.fiber (g y')).ringCatSheaf)) 1) :=
     ModuleCat.subsingleton_of_isZero htargetR
   have htarget : IsZero
-      (((Stacks.Cohomology.AffineBase.moduleGlobalSections (f'.fiber y')).rightDerivedPlus 1).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections (f'.fiber y')) 1)).obj
         ((Scheme.Modules.pullback r).obj
           (SheafOfModules.unit (f.fiber (g y')).ringCatSheaf))) :=
     ModuleCat.isZero_iff_subsingleton.mpr hsub
   exact IsZero.of_iso htarget
-    (((Stacks.Cohomology.AffineBase.moduleGlobalSections (f'.fiber y')).rightDerivedPlus 1).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections (f'.fiber y')) 1)).mapIso
       (Scheme.Modules.pullbackUnitIso r)).symm
 
 /-- A base change of a proper morphism satisfying the fibre hypotheses is proper and satisfies
@@ -447,7 +447,7 @@ private theorem fiber_hypotheses_of_isPullback
 /-- Global sections agree with the zeroth right derived functor of global sections. -/
 private def globalSectionsIsoRightDerivedZero (X : Scheme.{u}) (F : X.Modules) :
     (Stacks.Cohomology.AffineBase.moduleGlobalSections X).obj F ≅
-      ((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus (0 : ℤ)).obj F :=
+      ((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) (0 : ℤ))).obj F :=
   (Stacks.RightDerivedPlus.rightDerivedPlusZeroObjIso
     (Stacks.Cohomology.AffineBase.moduleGlobalSections X) F).symm
 
@@ -728,7 +728,7 @@ private theorem preimage_snd_le_preimage_fst {X Y Y' : Scheme.{u}} (f : X ⟶ Y)
     {V : Y'.Opens} {W : Y.Opens} (hVW : ∀ z : Y', z ∈ V → g z ∈ W) :
     pullback.snd f g ⁻¹ᵁ V ≤ pullback.fst f g ⁻¹ᵁ (f ⁻¹ᵁ W) := by
   intro x hx
-  have hbase := congrArg (fun k : pullback f g ⟶ Y => k x) (IsPullback.of_hasPullback f g).w
+  have hbase := congrArg (fun k : Limits.pullback f g ⟶ Y => k x) (IsPullback.of_hasPullback f g).w
   change f (pullback.fst f g x) = g (pullback.snd f g x) at hbase
   change f (pullback.fst f g x) ∈ W
   rw [hbase]

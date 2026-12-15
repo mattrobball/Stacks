@@ -34,7 +34,8 @@ is surjective onto the closed subset and has flat local rings there.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w x uS uM uL uT uA uB uLam
 
@@ -447,3 +448,4 @@ theorem Module.Flat.localizedModule_atPrime_of_away
     (IsLocalizedModule.liftOfLE (Submonoid.powers g) q.primeCompl hle
       (LocalizedModule.mkLinearMap (Submonoid.powers g) M)
       (LocalizedModule.mkLinearMap q.primeCompl M))
+end Stacks

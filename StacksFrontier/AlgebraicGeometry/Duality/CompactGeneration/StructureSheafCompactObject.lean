@@ -51,9 +51,9 @@ model lying in `Type (u + 1)`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -95,7 +95,7 @@ def quasiCoherentDerivedPullbackDerivedStructureSheafIsoOfIsQuasicoherent {X Y :
 image of the regular module `R` in degree zero under derived sheafification and the structure
 sheaf of `Spec R` in degree zero. -/
 def derivedTildeSingleSelfIsoStructureSheaf (R : CommRingCat.{u}) :
-    (derivedTilde R).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
+    (AlgebraicGeometry.derivedTilde R).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R R)) ≅ derivedStructureSheaf (Spec R) :=
   (ObjectProperty.fullyFaithfulι _).preimageIso
     ((AlgebraicGeometry.derivedTildeCompι R).app _ ≪≫
@@ -103,8 +103,8 @@ def derivedTildeSingleSelfIsoStructureSheaf (R : CommRingCat.{u}) :
 
 /-- **`𝒪_{Spec R}[0]` is a compact object of `D_QCoh(𝒪_{Spec R})`.** -/
 theorem isCompactObject_derivedStructureSheaf_spec (R : CommRingCat.{u}) :
-    IsCompactObject.{u} (derivedStructureSheaf (Spec R)) :=
-  isCompactObject_of_iso (derivedTildeSingleSelfIsoStructureSheaf R).symm
+    CategoryTheory.IsCompactObject.{u} (derivedStructureSheaf (Spec R)) :=
+  CategoryTheory.isCompactObject_of_iso (derivedTildeSingleSelfIsoStructureSheaf R).symm
     (AlgebraicGeometry.isCompactObject_derivedTildeUnit R)
 
 /-! ### The quasi-compact quasi-separated case -/
@@ -115,7 +115,7 @@ scheme universe factors through a finite subsum in exactly one way. Equivalently
 hypercohomology `H⁰(X, -)` commutes with direct sums on `D_QCoh(𝒪_X)`. -/
 theorem isCompactObject_derivedStructureSheaf (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] :
-    IsCompactObject.{u} (derivedStructureSheaf X) := by
+    CategoryTheory.IsCompactObject.{u} (derivedStructureSheaf X) := by
   let R : CommRingCat.{u} := CommRingCat.of (ULift.{u} ℤ)
   let g : X ⟶ Spec R := AlgebraicGeometry.specULiftZIsTerminal.from X
   have hpull := isQuasicoherent_homology_derivedPullback' g
@@ -126,7 +126,7 @@ theorem isCompactObject_derivedStructureSheaf (X : Scheme.{u})
   have hG : ∀ I : Type u, PreservesColimitsOfShape (Discrete I)
       (Stacks.Duality.quasiCoherentDerivedPushforward g hpush) :=
     LocallySmall.preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward g hpush
-  exact isCompactObject_of_iso
+  exact CategoryTheory.isCompactObject_of_iso
     (quasiCoherentDerivedPullbackDerivedStructureSheafIsoOfIsQuasicoherent g hpull).symm
     (CategoryTheory.isCompactObject_obj_of_adjunction adj hG
       (isCompactObject_derivedStructureSheaf_spec R))

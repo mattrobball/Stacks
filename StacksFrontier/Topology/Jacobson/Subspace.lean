@@ -66,6 +66,7 @@ locally closed subsets, a finite union of locally closed subsets, and a subset t
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- A subset `T ⊆ X` *locally on `X` is a union of locally closed subsets* if
@@ -289,3 +290,4 @@ theorem jacobson_of_isLocallyUnionOfLocallyClosed
   rw [hTunion]
   exact jacobson_of_iUnion_isLocallyClosed hMloc
 
+end Stacks

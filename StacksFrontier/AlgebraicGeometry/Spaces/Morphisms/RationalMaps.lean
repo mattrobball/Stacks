@@ -61,17 +61,19 @@ hypotheses, which single out the objects of that category, are carried as unused
 * [Stacks Project, Tag 0EMU](https://stacks.math.columbia.edu/tag/0EMU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Dominant morphisms -/
 
@@ -120,7 +122,7 @@ private theorem exists_isOpenSubspace_iso {W : Subfunctor X} (hW : IsOpenSubspac
   · exact hQ.1.of_iso (asIso (Subfunctor.toRange (Q.ι ≫ W.ι)))
   · exact (MorphismProperty.cancel_left_of_respectsIso
       (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (asIso (Subfunctor.toRange (Q.ι ≫ W.ι))).hom
       (Subfunctor.range (Q.ι ≫ W.ι)).ι).mp hc
@@ -360,7 +362,7 @@ theorem birational_iff_exists_isOpenSubspace_iso (hX : IsAlgebraicSpace B S hS X
         IsPullback.of_map_of_faithful
           (F := ObjectProperty.ι (fun Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
             IsAlgebraicSpace B S hS Z))
-          (Subfunctor.isPullback_preimage fW V)) pV pW hpV
+          (CategoryTheory.Subfunctor.isPullback_preimage fW V)) pV pW hpV
     exact ⟨U, V', hU, hV', ⟨pointsMap B S hS (V.preimage fW).toFunctor eAU.hom pA⟩,
       ⟨pointsMap B S hS (W.preimage gV).toFunctor ePV.hom
         (pointsMap B S hS (V.preimage fW).toFunctor eAP.hom pA)⟩,
@@ -388,3 +390,4 @@ end RationalMaps
 end AlgebraicGeometry.Space
 
 end
+end Stacks

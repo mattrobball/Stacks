@@ -41,20 +41,22 @@ by a scheme in the relative vocabulary of `AlgebraicGeometry.Stack.IsRelativelyE
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A relatively étale 1-morphism of categories fibred in groupoids over the big fppf site of `S`
 is relatively smooth. -/
 theorem isRelativelySmooth_of_isRelativelyEtale
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRelativelyEtale B S hS f) : IsRelativelySmooth B S hS f :=
   ⟨hf.1, fun U y hy F hF he =>
     Space.isSmooth_of_isEtale B S hS
@@ -68,18 +70,18 @@ horizontal morphism of algebraic spaces is a morphism inducing `cc` followed by 
 projection, and its 2-cell is the filler of `Q₁` whiskered by `cc`. Then every comparison
 1-morphism from that diagram to every 2-fibre product of `(b, f)` is étale. -/
 theorem isRelativelyEtale_preHom_diagramCone_of_chart
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : fibredCategory B S hS V ⟶ 𝒴)
-    (Q₁ : Bicategory.TwoCommSq b f) (hQ₁ : Bicategory.IsTwoFibreProduct Q₁)
+    (Q₁ : CategoryTheory.Bicategory.TwoCommSq b f) (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁)
     (cc : fibredCategory B S hS U ⟶ Q₁.pt) (hcc : IsRelativelyEtale B S hS cc)
     (h : U ⟶ V) (e : (associatedMap B S hS h).val ≅ cc ≫ Q₁.fst)
-    (Q : Bicategory.TwoCommSq b f) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (k : Bicategory.TwoCommSq.PreHom
+    (Q : CategoryTheory.Bicategory.TwoCommSq b f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (diagramCone B S hS f (cc ≫ Q₁.snd) b h
         (Bicategory.whiskerRightIso e b ≪≫ Bicategory.whiskerLeftIso cc Q₁.iso)) Q) :
     IsRelativelyEtale B S hS k.hom := by
   refine isRelativelyEtale_preHom_of_preHom B S hS hQ₁ hQ
-    (CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1}
       (T := diagramCone B S hS f (cc ≫ Q₁.snd) b h
         (Bicategory.whiskerRightIso e b ≪≫ Bicategory.whiskerLeftIso cc Q₁.iso))
       (S := Q₁) cc e (Iso.refl _) ?_) k hcc
@@ -89,12 +91,12 @@ theorem isRelativelyEtale_preHom_diagramCone_of_chart
 /-- A Deligne–Mumford algebraic stack over `S` admits a scheme of the site with a relatively étale
 1-morphism onto it which is surjective on objects. -/
 theorem exists_etalePresentation_of_isDeligneMumfordStack
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒜 : IsDeligneMumfordStack.{u, w} B S hS 𝒜.val) :
     ∃ (W : BigFppfOver B S hS) (pres : schemeFibredCategory B S hS W ⟶ 𝒜),
       IsRelativelyEtale B S hS pres ∧
       IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS W).val.p 𝒜.val.p
-        (CatFiberedInGroupoids.homFunctor pres) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor pres) := by
   obtain ⟨-, hex⟩ := h𝒜
   obtain ⟨h𝒜fib, W, pres₀, hrep, hprop⟩ := hex
   set pres : schemeFibredCategory B S hS W ⟶ 𝒜 :=
@@ -107,3 +109,4 @@ theorem exists_etalePresentation_of_isDeligneMumfordStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

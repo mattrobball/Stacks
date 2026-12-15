@@ -66,19 +66,21 @@ inputs are read off membership of `D_{ctf}` directly, over objects of the site a
 * [Stacks Project, Tag 094G](https://stacks.math.columbia.edu/tag/094G)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.EtaleCohomology
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceHasSheafify
@@ -112,7 +114,7 @@ fibre functor does not distinguish a presheaf from its sheafification. -/
 def constantSheafFiberIsoOfPoint {C : Type*} [Category C] {J : GrothendieckTopology C}
     (p : J.Point.{u + 1}) (M : ModuleCat.{u + 1} Λ) [HasWeakSheafify J (ModuleCat.{u + 1} Λ)] :
     p.sheafFiber.obj ((constantSheaf J (ModuleCat.{u + 1} Λ)).obj M) ≅ M := by
-  have : IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
   exact (p.presheafToSheafCompSheafFiberIso (ModuleCat.{u + 1} Λ)).app ((Functor.const _).obj M) ≪≫
     ((isColimitConstCocone p.fiber.Elementsᵒᵖ M).coconePointUniqueUpToIso
       (p.isColimitPresheafFiberCocone ((Functor.const _).obj M))).symm
@@ -141,12 +143,12 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant
     obtain ⟨y⟩ := i.property
     let t := GeometricPoint.ofPoint ((SmallEtale.toScheme B X.obj X.property).obj (V i.val)) y
     let s := t.map (B.inclusion.map (V i.val).obj.hom)
-    let Ψ := (geometricSitePoint B X s).ulift.{u + 1}
+    let Ψ := (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (geometricSitePoint B X s))
     let z : Ψ.fiber.obj (V i.val) := ULift.up ⟨t.hom, rfl⟩
     let eE : E ≅ (etaleModuleStalkFunctor.{u, u + 1, u} B X Λ s).obj F :=
       (constantSheafFiberIsoOfPoint Λ (Ψ.over z) E).symm ≪≫
         (Ψ.over z).sheafFiber.mapIso e ≪≫
-        (GrothendieckTopology.Point.sheafFiberOverIso Ψ z (ModuleCat.{u + 1} Λ)).app F ≪≫
+        (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Ψ z (ModuleCat.{u + 1} Λ)).app F ≪≫
         uliftGeometricSitePointFiberIso B X Λ s F
     have := hfin s
     rw [ModuleCat.isFG_iff]
@@ -206,7 +208,7 @@ theorem exists_isGE_isLE_of_isLocallyConstant_homology [ConnectedSpace X.obj]
         (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) n).obj K)) :
     ∃ a b : ℤ, K.IsGE a ∧ K.IsLE b := by
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X.obj)
-  let Ψ := (geometricSitePoint B X (GeometricPoint.ofPoint X.obj x₀)).ulift.{u + 1}
+  let Ψ := (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (geometricSitePoint B X (GeometricPoint.ofPoint X.obj x₀)))
   obtain ⟨@⟨U, x⟩⟩ := IsCofiltered.nonempty (C := Ψ.fiber.Elements)
   obtain ⟨V, -, y, a, b, -, hab⟩ :=
     exists_hasTorAmplitude_derivedRestriction_of_point T _ hloc Ψ x
@@ -408,11 +410,11 @@ theorem exists_etaleCover_constantFiniteProjectiveComplex_of_constructibleFinite
     have : (((SmallEtale.topology B X.obj X.property).overPullback (ModuleCat.{u + 1} Λ) V) ⋙
         (q.over z).sheafFiber (A := ModuleCat.{u + 1} Λ)).PreservesZeroMorphisms :=
       Functor.preservesZeroMorphisms_of_iso
-        (GrothendieckTopology.Point.sheafFiberOverIso q z (ModuleCat.{u + 1} Λ)).symm
+        (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso q z (ModuleCat.{u + 1} Λ)).symm
     refine ⟨c, d', F, hflat, hFGE, hFLE, ⟨?_ ≪≫ g⟩⟩
     exact ((q.over z).sheafFiber (A := ModuleCat.{u + 1} Λ)).mapDerivedCategoryFactors.app _ ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
-        (GrothendieckTopology.Point.sheafFiberOverIso q z (ModuleCat.{u + 1} Λ))
+        (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso q z (ModuleCat.{u + 1} Λ))
         (ComplexShape.up ℤ)).app C)
 
 /-- **Tag 09BI.** Let `X` be a connected scheme in a big étale site and `Λ` a Noetherian ring.
@@ -452,3 +454,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,7 +68,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 /-- Composing a geometrically connected morphism with a surjective closed immersion gives a
 geometrically connected morphism: every base change of the closed immersion is a surjective
 closed immersion, hence a homeomorphism. -/
-private theorem geometricallyConnected_comp_of_isClosedImmersion_of_surjective
+private theorem _root_.Stacks.geometricallyConnected_comp_of_isClosedImmersion_of_surjective
     {V X Y : Scheme.{u}} (i : V ⟶ X) (f : X ⟶ Y) [IsClosedImmersion i] [Surjective i]
     [GeometricallyConnected f] : GeometricallyConnected (i ≫ f) := by
   refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ y ↦ ?_⟩
@@ -83,7 +83,7 @@ private theorem geometricallyConnected_comp_of_isClosedImmersion_of_surjective
 
 /-- A morphism to the spectrum of a ring factors through the spectrum of the ring of global
 functions, by the map it induces on global functions. -/
-private theorem toSpecΓ_comp_specMap_appTop {Y : Scheme.{u}} {A : CommRingCat.{u}}
+private theorem _root_.Stacks.toSpecΓ_comp_specMap_appTop {Y : Scheme.{u}} {A : CommRingCat.{u}}
     (y : Y ⟶ Spec A) : Y.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso A).inv ≫ y.appTop) = y := by
   rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
     toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
@@ -159,12 +159,12 @@ theorem exists_specialFiberComponentWeight_eq_pow
     rfl
   have : IsIso (S.specialFiberComponentι Z).appTop := inferInstanceAs (IsIso (Scheme.Hom.app _ ⊤))
   have : IsIso (Spec.map (S.specialFiberComponentι Z).appTop) := inferInstance
-  have : MorphismProperty.RespectsIso @GeometricallyIrreducible :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine S.exists_specialFiberComponentWeight_eq_pow_of_isGeometricallyIrreducible Z ?_ q
-  change GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
       (algebraMap S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤))))
-  rw [hspec, MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible]
+  rw [hspec, MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.GeometricallyIrreducible]
   exact hX
 
 /-- Let `C_Z ≠ C_W` be components of the special fibre with `(C_Z · C_W) = [κ_Z : k]`. For any
@@ -278,7 +278,7 @@ private theorem exists_toSpecΓ_extension_inf [DecidableEq (irreducibleComponent
     S.specialFiberComponentIdeal Z ⊔ S.specialFiberComponentIdeal W)
   have hpb : IsPullback iZ iW (S.specialFiberComponentIdeal Z).subschemeι
       (S.specialFiberComponentIdeal W).subschemeι :=
-    Scheme.IdealSheafData.isPullback_subscheme_sup S.X _ _
+    AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup S.X _ _
   have : IsIso iZ.appTop :=
     (ConcreteCategory.isIso_iff_bijective _).2 (S.bijective_appTop_of_isPullback hZW hZ hpb)
   have : IsIso iW.appTop :=
@@ -300,7 +300,7 @@ private theorem exists_toSpecΓ_extension_inf [DecidableEq (irreducibleComponent
       (Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec W).appTop := by
     rw [← cancel_mono iW.appTop, Category.assoc, hψ]
     simp only [Category.assoc, ← Scheme.Hom.comp_appTop, hZWk]
-  have hpo := Scheme.IdealSheafData.isPushout_subscheme_inf
+  have hpo := AlgebraicGeometry.Scheme.IdealSheafData.isPushout_subscheme_inf
     (S.specialFiberComponentIdeal Z) (S.specialFiberComponentIdeal W)
   have hcond : iZ ≫ (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ =
       iW ≫ (S.specialFiberComponentIdeal W).subscheme.toSpecΓ ≫ Spec.map ψ := by
@@ -375,10 +375,10 @@ open Stacks.Models
 
 /-- Equivalent numerical types have the same genus: the relabelling permutes the terms of the
 two sums defining it. -/
-public theorem Equivalent.genus_eq {T T' : NumericalType} (h : T.Equivalent T') :
-    genus T = genus T' := by
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.Equivalent.genus_eq {T T' : Stacks.AlgebraicGeometry.NumericalType} (h : T.Equivalent T') :
+    Stacks.AlgebraicGeometry.NumericalType.genus T = Stacks.AlgebraicGeometry.NumericalType.genus T' := by
   obtain ⟨σ, hm, ha, hw, hg⟩ := h
-  unfold genus
+  unfold Stacks.AlgebraicGeometry.NumericalType.genus
   rw [Fintype.sum_equiv σ (fun i => T.multiplicity i * (T.weight i * (T.componentGenus i - 1)))
       (fun i => T'.multiplicity i * (T'.weight i * (T'.componentGenus i - 1)))
       (fun i => by rw [hm, hw, hg]),
@@ -388,8 +388,8 @@ public theorem Equivalent.genus_eq {T T' : NumericalType} (h : T.Equivalent T') 
 /-- The numerical type associated to a regular proper model has nonnegative genus, being the
 genus of the generic curve (Tag 0CA4); so no numerical type of negative genus is equivalent to
 it. -/
-public theorem not_equivalent_associatedNumericalType_of_genus_neg (T : NumericalType)
-    (hT : genus T < 0) (S : RegularProperModelSituation.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_genus_neg (T : Stacks.AlgebraicGeometry.NumericalType)
+    (hT : Stacks.AlgebraicGeometry.NumericalType.genus T < 0) (S : RegularProperModelSituation.{u})
     [DecidableEq (irreducibleComponents S.specialFiber)] (n : ℕ)
     (e : Fin n ≃ irreducibleComponents S.specialFiber) :
     ¬ (S.associatedNumericalType n e).Equivalent T := fun h => by
@@ -398,7 +398,7 @@ public theorem not_equivalent_associatedNumericalType_of_genus_neg (T : Numerica
   omega
 
 /-- A weight of six is never a power of the exponential characteristic of the field. -/
-private lemma not_forall_expChar_exists_pow_eq_six {k : Type*} [Field k] {w : ℕ} (hw : w = 6)
+private lemma _root_.Stacks.AlgebraicGeometry.NumericalType.not_forall_expChar_exists_pow_eq_six {k : Type*} [Field k] {w : ℕ} (hw : w = 6)
     (h : ∀ (q : ℕ) [ExpChar k q], ∃ r : ℕ, w = q ^ r) : False := by
   obtain ⟨q, hq⟩ := ExpChar.exists k
   obtain ⟨r, hr⟩ := h q
@@ -421,7 +421,7 @@ Such an equivalence would make the special fibre `X_k` equal to its unique compo
 lives over the field `κ = Γ(X_k, 𝒪)` of degree `6` over `k`; but `X_k` is geometrically
 connected (Tag 0AY8), so `κ/k` is purely inseparable, and its degree is a power of the
 characteristic. -/
-public theorem not_equivalent_associatedNumericalType_of_weight_eq_six (T : NumericalType)
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_weight_eq_six (T : Stacks.AlgebraicGeometry.NumericalType)
     (hn : T.componentCount = 1) (hm : ∀ i, T.multiplicity i = 1) (hw : ∀ i, T.weight i = 6)
     (S : RegularProperModelSituation.{u}) [DecidableEq (irreducibleComponents S.specialFiber)]
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber) :
@@ -435,7 +435,7 @@ public theorem not_equivalent_associatedNumericalType_of_weight_eq_six (T : Nume
   have hwZ : S.specialFiberComponentWeight (e 0) = 6 := by
     have h : ((S.specialFiberComponentWeight (e 0) : ℕ) : ℤ) = 6 := (hσw 0).trans (hw _)
     exact_mod_cast h
-  exact not_forall_expChar_exists_pow_eq_six (k := S.k) hwZ fun q _ =>
+  exact Stacks.AlgebraicGeometry.NumericalType.not_forall_expChar_exists_pow_eq_six (k := S.k) hwZ fun q _ =>
     S.exists_specialFiberComponentWeight_eq_pow (e 0) hmZ q
 
 /-- **A two-component numerical type with weights and mutual intersection six is not associated
@@ -448,7 +448,7 @@ Such an equivalence would give two components `C₁, C₂` of `X_k` with `(C₁ 
 [κ₂ : k] = 6`, so that `C₁ ∩ C₂` has ring of functions `κ₁ ≅ κ₂`; the reduced special fibre
 `C₁ ∪ C₂` then lives over the field `κ₁` of degree `6` over `k`, against geometric connectedness
 of `X_k` (Tag 0AY8). -/
-public theorem not_equivalent_associatedNumericalType_of_two_weight_eq_six (T : NumericalType)
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_two_weight_eq_six (T : Stacks.AlgebraicGeometry.NumericalType)
     (hn : T.componentCount = 2) (ha : ∀ i j, i ≠ j → T.intersection i j = 6)
     (hw : ∀ i, T.weight i = 6)
     (S : RegularProperModelSituation.{u}) [DecidableEq (irreducibleComponents S.specialFiber)]
@@ -464,7 +464,7 @@ public theorem not_equivalent_associatedNumericalType_of_two_weight_eq_six (T : 
   have hw' : ∀ i, (S.specialFiberComponentWeight (e i) : ℤ) = 6 := fun i => (hσw i).trans (hw _)
   have ha' : ∀ i j, i ≠ j → S.specialFiberIntersectionMatrix (e i) (e j) = 6 := fun i j hij =>
     (hσa i j).trans (ha _ _ (σ.injective.ne hij))
-  exact not_forall_expChar_exists_pow_eq_six (k := S.k) (by exact_mod_cast hw' 0) fun q _ =>
+  exact Stacks.AlgebraicGeometry.NumericalType.not_forall_expChar_exists_pow_eq_six (k := S.k) (by exact_mod_cast hw' 0) fun q _ =>
     S.exists_specialFiberComponentWeight_eq_pow_of_two (e.injective.ne h01) hcover
       ((ha' 0 1 h01).trans (hw' 0).symm) ((ha' 1 0 h01.symm).trans (hw' 1).symm) q
 
@@ -473,13 +473,13 @@ and it is equivalent to no numerical type associated to a regular proper model o
 projective curve over the fraction field of a discrete valuation ring. -/
 @[stacks 0CA7 "not every numerical type is the numerical type associated to a model, as there \
   are numerical types of negative genus"]
-public theorem exists_genus_neg_not_equivalent_associatedNumericalType :
-    ∃ T : NumericalType, genus T < 0 ∧
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.exists_genus_neg_not_equivalent_associatedNumericalType :
+    ∃ T : Stacks.AlgebraicGeometry.NumericalType, Stacks.AlgebraicGeometry.NumericalType.genus T < 0 ∧
       ∀ (S : RegularProperModelSituation.{u}) [DecidableEq (irreducibleComponents S.specialFiber)]
         (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber),
         ¬ (S.associatedNumericalType n e).Equivalent T := by
-  obtain ⟨T, hT⟩ := exists_genus_neg
-  exact ⟨T, hT, fun S _ n e => not_equivalent_associatedNumericalType_of_genus_neg T hT S n e⟩
+  obtain ⟨T, hT⟩ := Stacks.AlgebraicGeometry.NumericalType.exists_genus_neg
+  exact ⟨T, hT, fun S _ n e => Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_genus_neg T hT S n e⟩
 
 /-- **A minimal numerical type of positive genus not coming from a model**: the data `n = 1`,
 `m₁ = 1`, `a₁₁ = 0`, `w₁ = 6`, `g₁ = 1` form a minimal numerical type of genus one which is
@@ -490,19 +490,19 @@ such a model would live over an extension of degree `6` of the residue field, ag
 geometric connectedness. -/
 @[stacks 0CA7 "n = 1, m₁ = 1, a₁₁ = 0, w₁ = 6, g₁ = 1 is a minimal numerical type of genus one \
   which is not the numerical type associated to a model"]
-public theorem exists_isMinimal_genus_one_not_equivalent_associatedNumericalType :
-    ∃ T : NumericalType, T.componentCount = 1 ∧
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.exists_isMinimal_genus_one_not_equivalent_associatedNumericalType :
+    ∃ T : Stacks.AlgebraicGeometry.NumericalType, T.componentCount = 1 ∧
       (∀ i, T.multiplicity i = 1) ∧
       (∀ i j, T.intersection i j = 0) ∧
       (∀ i, T.weight i = 6) ∧
       (∀ i, T.componentGenus i = 1) ∧
-      IsMinimal T ∧ genus T = 1 ∧
+      Stacks.AlgebraicGeometry.NumericalType.IsMinimal T ∧ Stacks.AlgebraicGeometry.NumericalType.genus T = 1 ∧
       ∀ (S : RegularProperModelSituation.{u}) [DecidableEq (irreducibleComponents S.specialFiber)]
         (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber),
         ¬ (S.associatedNumericalType n e).Equivalent T := by
-  obtain ⟨T, hn, hm, ha, hw, hg, hmin, hgenus⟩ := exists_isMinimal_genus_one_weight_six
+  obtain ⟨T, hn, hm, ha, hw, hg, hmin, hgenus⟩ := Stacks.AlgebraicGeometry.NumericalType.exists_isMinimal_genus_one_weight_six
   exact ⟨T, hn, hm, ha, hw, hg, hmin, hgenus, fun S _ n e =>
-    not_equivalent_associatedNumericalType_of_weight_eq_six T hn hm hw S n e⟩
+    Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_weight_eq_six T hn hm hw S n e⟩
 
 /-- **A second minimal numerical type of positive genus not coming from a model**: the data
 `n = 2`, `m₁ = m₂ = 1`, `-a₁₁ = -a₂₂ = a₁₂ = a₂₁ = 6`, `w₁ = w₂ = 6`, `g₁ = g₂ = 1` form a minimal
@@ -514,19 +514,19 @@ model would live over an extension of degree `6` of the residue field, against i
 connectedness. -/
 @[stacks 0CA7 "n = 2, m₁ = m₂ = 1, -a₁₁ = -a₂₂ = a₁₂ = a₂₁ = 6, w₁ = w₂ = 6, g₁ = g₂ = 1 is a \
   minimal numerical type of genus seven which is not the numerical type associated to a model"]
-public theorem exists_isMinimal_genus_seven_not_equivalent_associatedNumericalType :
-    ∃ T : NumericalType, T.componentCount = 2 ∧
+public theorem _root_.Stacks.AlgebraicGeometry.NumericalType.exists_isMinimal_genus_seven_not_equivalent_associatedNumericalType :
+    ∃ T : Stacks.AlgebraicGeometry.NumericalType, T.componentCount = 2 ∧
       (∀ i, T.multiplicity i = 1) ∧
       (∀ i, T.intersection i i = -6) ∧
       (∀ i j, i ≠ j → T.intersection i j = 6) ∧
       (∀ i, T.weight i = 6) ∧
       (∀ i, T.componentGenus i = 1) ∧
-      IsMinimal T ∧ genus T = 7 ∧
+      Stacks.AlgebraicGeometry.NumericalType.IsMinimal T ∧ Stacks.AlgebraicGeometry.NumericalType.genus T = 7 ∧
       ∀ (S : RegularProperModelSituation.{u}) [DecidableEq (irreducibleComponents S.specialFiber)]
         (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber),
         ¬ (S.associatedNumericalType n e).Equivalent T := by
-  obtain ⟨T, hn, hm, hd, ha, hw, hg, hmin, hgenus⟩ := exists_isMinimal_genus_seven_weight_six
+  obtain ⟨T, hn, hm, hd, ha, hw, hg, hmin, hgenus⟩ := Stacks.AlgebraicGeometry.NumericalType.exists_isMinimal_genus_seven_weight_six
   exact ⟨T, hn, hm, hd, ha, hw, hg, hmin, hgenus, fun S _ n e =>
-    not_equivalent_associatedNumericalType_of_two_weight_eq_six T hn ha hw S n e⟩
+    Stacks.AlgebraicGeometry.NumericalType.not_equivalent_associatedNumericalType_of_two_weight_eq_six T hn ha hw S n e⟩
 
 end AlgebraicGeometry.NumericalType

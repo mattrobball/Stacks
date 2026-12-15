@@ -53,9 +53,10 @@ The reduction from `a` to such a `c` is that of
 * [Stacks Project, Tag 0AXB](https://stacks.math.columbia.edu/tag/0AXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -140,17 +141,18 @@ theorem Module.length_quotient_range_le_of_injective {A M T : Type*} [CommRing A
   exact length_quotient_range_le_of_injective_aux b L hL hb
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The zero scheme of an element of the base ring. -/
-abbrev zeroSchemeSubscheme (a : A) : Scheme.{u} := (zeroSchemeIdeal X f a).subscheme
+abbrev zeroSchemeSubscheme (a : A) : AlgebraicGeometry.Scheme.{u} := (zeroSchemeIdeal X f a).subscheme
 
 /-- The ring map from the base ring to the global functions on the zero scheme of `a`. -/
 def zeroSchemeAlgebraMap (a : A) : A →+* Γ(zeroSchemeSubscheme X f a, ⊤) :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ (zeroSchemeIdeal X f a).subschemeι.appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ (zeroSchemeIdeal X f a).subschemeι.appTop).hom
 
 /-- The element `a` vanishes on its own zero scheme. -/
 theorem zeroSchemeAlgebraMap_self (a : A) : zeroSchemeAlgebraMap X f a a = 0 := by
@@ -160,12 +162,12 @@ theorem zeroSchemeAlgebraMap_self (a : A) : zeroSchemeAlgebraMap X f a a = 0 := 
 
 /-- **The global functions on the zero scheme are integral over the base**: the zero scheme is
 proper over `Spec A`. -/
-theorem isIntegral_zeroSchemeAlgebraMap [IsProper f] (a : A) :
+theorem isIntegral_zeroSchemeAlgebraMap [AlgebraicGeometry.IsProper f] (a : A) :
     (zeroSchemeAlgebraMap X f a).IsIntegral := by
-  have h := isIntegral_appTop_of_universallyClosed ((zeroSchemeIdeal X f a).subschemeι ≫ f)
-  rw [Scheme.Hom.comp_appTop] at h
+  have h := AlgebraicGeometry.isIntegral_appTop_of_universallyClosed ((zeroSchemeIdeal X f a).subschemeι ≫ f)
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
   exact RingHom.IsIntegral.trans _ _ (RingHom.isIntegral_of_surjective _
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv).2) h
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv).2) h
 
 /-- The global sections of `𝒪_X / a𝒪_X` as global functions on the zero scheme of `a`. -/
 def toZeroSchemeSections (a : A) :
@@ -185,7 +187,7 @@ theorem toZeroSchemeSections_baseToZeroSchemeSections (a r : A) :
   ConcreteCategory.congr_hom
     (congrArg (fun g => g.val.app (op ⊤))
       (toZeroSchemeStructureSheaf_comp_toZeroSchemeSubscheme X f a))
-    (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r)
 
 /-- `toZeroSchemeSections` is `A`-linear: it sends `r • σ` to the product of
 `zeroSchemeAlgebraMap X f a r` with the image of `σ`. -/
@@ -194,7 +196,7 @@ theorem toZeroSchemeSections_smul (a r : A)
     toZeroSchemeSections X f a (r • σ) =
       zeroSchemeAlgebraMap X f a r * toZeroSchemeSections X f a σ :=
   ((toZeroSchemeSubscheme X f a).val.app (op ⊤)).hom.map_smul
-    (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r) σ
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r) σ
 
 /-! ### The quotient `A ⧸ cA` -/
 
@@ -268,14 +270,14 @@ variable (V : VanishingSituation.{u})
 /-- A point of the base lies in the basic open of the image of `a` exactly when `a` is not in
 the corresponding prime. -/
 theorem mem_basicOpen_ΓSpecIso_inv_iff (y : V.base) (a : V.A) :
-    y ∈ V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom a) ↔ a ∉ y.asIdeal := by
+    y ∈ V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom a) ↔ a ∉ y.asIdeal := by
   refine Iff.trans ?_ (PrimeSpectrum.mem_basicOpen _ _)
-  simp only [basicOpen_eq_of_affine', Iso.inv_hom_id_apply]
+  simp only [AlgebraicGeometry.basicOpen_eq_of_affine', Iso.inv_hom_id_apply]
   exact Iff.rfl
 
 /-- The basic open of an element of the maximal ideal lies in the punctured spectrum. -/
 theorem basicOpen_le_puncturedSpectrumOpen {a : V.A} (ha : a ∈ V.maximalIdeal) :
-    V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom a) ≤ V.puncturedSpectrumOpen := by
+    V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom a) ≤ V.puncturedSpectrumOpen := by
   intro y hy hys
   rw [V.mem_basicOpen_ΓSpecIso_inv_iff] at hy
   obtain rfl : y = V.closedPoint := hys
@@ -286,17 +288,17 @@ theorem mem_asIdeal_of_mem_zeroSchemeSubscheme (c : V.A) (z : zeroSchemeSubschem
     c ∈ (V.f ((zeroSchemeIdeal V.X V.f c).subschemeι z)).asIdeal := by
   have hz : (zeroSchemeIdeal V.X V.f c).subschemeι z ∈
       ((zeroSchemeIdeal V.X V.f c).support : Set V.X) := by
-    rw [← Scheme.IdealSheafData.range_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨z, rfl⟩
   have hz' : (zeroSchemeIdeal V.X V.f c).subschemeι z ∈ V.X.zeroLocus (U := ⊤)
-      (Ideal.span {((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom c} : Set Γ(V.X, ⊤)) := by
+      (Ideal.span {((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom c} : Set Γ(V.X, ⊤)) := by
     simpa [zeroSchemeIdeal] using hz
-  have hb := (Scheme.mem_zeroLocus_iff _ _ _).mp hz' _ (Ideal.subset_span (Set.mem_singleton _))
+  have hb := (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mp hz' _ (Ideal.subset_span (Set.mem_singleton _))
   by_contra hc
   apply hb
-  rw [show V.X.basicOpen (((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom c) =
-      V.f ⁻¹ᵁ V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom c) from
-    (Scheme.preimage_basicOpen_top V.f _).symm]
+  rw [show V.X.basicOpen (((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom c) =
+      V.f ⁻¹ᵁ V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom c) from
+    (AlgebraicGeometry.Scheme.preimage_basicOpen_top V.f _).symm]
   exact (V.mem_basicOpen_ΓSpecIso_inv_iff _ c).mpr hc
 
 /-- **The points of the zero scheme of `c` over the punctured spectrum lie over `D(d)`**, when
@@ -305,10 +307,10 @@ theorem preimage_preimagePuncturedSpectrum_le {c d : V.A}
     (hcd : ∀ q : Ideal V.A, q.IsPrime → c ∈ q → d ∈ q → q = V.maximalIdeal) :
     (zeroSchemeIdeal V.X V.f c).subschemeι ⁻¹ᵁ V.preimagePuncturedSpectrum ≤
       (zeroSchemeIdeal V.X V.f c).subschemeι ⁻¹ᵁ
-        (V.f ⁻¹ᵁ V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)) := by
+        (V.f ⁻¹ᵁ V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)) := by
   intro z hz
   change V.f ((zeroSchemeIdeal V.X V.f c).subschemeι z) ∈
-    V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)
+    V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)
   rw [V.mem_basicOpen_ΓSpecIso_inv_iff]
   intro hd
   have hq := hcd _ (V.f ((zeroSchemeIdeal V.X V.f c).subschemeι z)).isPrime
@@ -339,33 +341,33 @@ theorem eq_zero_of_restrict_toZeroSchemeSections_eq_zero [IsNormal V.X] {c : V.A
 /-- For `d ∈ 𝔪`, the preimage in `X` of the basic open `D(d)` is affine, as `f` is an isomorphism
 over it. -/
 theorem isAffineOpen_basicOpen_of_mem_maximalIdeal {d : V.A} (hdm : d ∈ V.maximalIdeal) :
-    IsAffineOpen (V.X.basicOpen (V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom d))) := by
-  have : IsIso (V.f ∣_ V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
+    AlgebraicGeometry.IsAffineOpen (V.X.basicOpen (V.f.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d))) := by
+  have : IsIso (V.f ∣_ V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
     V.isIso_morphismRestrict_of_le_puncturedSpectrumOpen (V.basicOpen_le_puncturedSpectrumOpen hdm)
-  have : IsAffine (V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
-    (isAffineOpen_top V.base).basicOpen _
-  have : IsAffineOpen (V.f ⁻¹ᵁ V.base.basicOpen ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
-    IsAffine.of_isIso (V.f ∣_ _)
-  rwa [Scheme.preimage_basicOpen_top] at this
+  have : AlgebraicGeometry.IsAffine (V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
+    (AlgebraicGeometry.isAffineOpen_top V.base).basicOpen _
+  have : AlgebraicGeometry.IsAffineOpen (V.f ⁻¹ᵁ V.base.basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)) :=
+    AlgebraicGeometry.IsAffine.of_isIso (V.f ∣_ _)
+  rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top] at this
 
 /-- The functions on the preimage in `X` of the basic open `D(d)` are the localization of `A` away
 from `d`. -/
 theorem isLocalization_away_basicOpen (d : V.A) :
     letI : Algebra V.A Γ(V.X, V.X.basicOpen
-        (V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom d))) :=
-      ((algebraMap Γ(V.X, ⊤) _).comp ((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom).toAlgebra
+        (V.f.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d))) :=
+      ((algebraMap Γ(V.X, ⊤) _).comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom).toAlgebra
     IsLocalization.Away d
-      Γ(V.X, V.X.basicOpen (V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom d))) := by
-  let r : Γ(V.X, ⊤) := V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom d)
-  have : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
-  have : QuasiSeparatedSpace V.X := quasiSeparatedSpace_of_quasiSeparated V.f
+      Γ(V.X, V.X.basicOpen (V.f.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d))) := by
+  let r : Γ(V.X, ⊤) := V.f.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d)
+  have : CompactSpace V.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace V.f
+  have : QuasiSeparatedSpace V.X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated V.f
   have : IsLocalization.Away r Γ(V.X, V.X.basicOpen r) :=
-    isLocalization_basicOpen_of_qcqs (U := ⊤) isCompact_univ isQuasiSeparated_univ r
-  have : IsIso ((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop) := by
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs (U := ⊤) isCompact_univ isQuasiSeparated_univ r
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop) := by
     have := V.modification.isIso_appTop
     infer_instance
   let eA : V.A ≃+* Γ(V.X, ⊤) :=
-    (asIso ((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop)).commRingCatIsoToRingEquiv
+    (asIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop)).commRingCatIsoToRingEquiv
   have h := IsLocalization.isLocalization_of_base_ringEquiv (Submonoid.powers r)
     Γ(V.X, V.X.basicOpen r) eA.symm
   have hM : (Submonoid.powers r).map eA.symm = Submonoid.powers d := by
@@ -391,17 +393,17 @@ theorem exists_ringHom_fractionRing [IsNormal V.X] {c : V.A} (hc : c ≠ 0)
   let R := V.A ⧸ Ideal.span {c}
   let I := zeroSchemeIdeal V.X V.f c
   let Z := zeroSchemeSubscheme V.X V.f c
-  let Xd : V.X.Opens := V.X.basicOpen (V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom d))
+  let Xd : V.X.Opens := V.X.basicOpen (V.f.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv.hom d))
   let Zd : Z.Opens := I.subschemeι ⁻¹ᵁ Xd
-  have hXdaff : IsAffineOpen Xd := V.isAffineOpen_basicOpen_of_mem_maximalIdeal hdm
+  have hXdaff : AlgebraicGeometry.IsAffineOpen Xd := V.isAffineOpen_basicOpen_of_mem_maximalIdeal hdm
   let : Algebra V.A Γ(V.X, Xd) :=
-    ((algebraMap Γ(V.X, ⊤) _).comp ((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom).toAlgebra
+    ((algebraMap Γ(V.X, ⊤) _).comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom).toAlgebra
   have : IsLocalization.Away d Γ(V.X, Xd) := V.isLocalization_away_basicOpen d
   let g : Γ(V.X, Xd) →+* Γ(Z, Zd) := (I.subschemeι.app Xd).hom
   have hg : Function.Surjective g := I.subschemeι_app_surjective ⟨Xd, hXdaff⟩
   have hker : RingHom.ker g = (Ideal.span {c}).map (algebraMap V.A Γ(V.X, Xd)) := by
     rw [show RingHom.ker g = I.ideal ⟨Xd, hXdaff⟩ from I.ker_subschemeι_app ⟨Xd, hXdaff⟩]
-    simp only [I, zeroSchemeIdeal, Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_span,
+    simp only [I, zeroSchemeIdeal, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_span,
       Set.image_singleton]
     rfl
   let φ : V.A →+* Γ(Z, Zd) := g.comp (algebraMap V.A Γ(V.X, Xd))
@@ -421,11 +423,11 @@ theorem exists_ringHom_fractionRing [IsNormal V.X] {c : V.A} (hc : c ≠ 0)
   · have hres : res (zeroSchemeAlgebraMap V.X V.f c a) = algebraMap R Γ(Z, Zd)
         (Ideal.Quotient.mk _ a) :=
       (ConcreteCategory.congr_hom (I.subschemeι.naturality (homOfLE (le_top : Xd ≤ ⊤)).op)
-        (((Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom a)).symm
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of V.A)).inv ≫ V.f.appTop).hom a)).symm
     exact (congrArg eθ hres).trans (eθ.commutes _)
   · have hO : I.subschemeι ⁻¹ᵁ V.preimagePuncturedSpectrum ≤ Zd := by
       have h := V.preimage_preimagePuncturedSpectrum_le hcd
-      rwa [Scheme.preimage_basicOpen_top] at h
+      rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top] at h
     exact V.eq_zero_of_restrict_toZeroSchemeSections_eq_zero hc Zd hO σ
       (eθ.injective (by simpa using hσ))
 
@@ -488,3 +490,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

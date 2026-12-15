@@ -32,7 +32,7 @@ and `B = ⊕_{i odd} Aᵢ`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Matrix PowerSeries
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v v' w
 

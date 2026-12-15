@@ -37,6 +37,7 @@ separately.
 * [Stacks Project, Tag 08XE](https://stacks.math.columbia.edu/tag/08XE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -46,6 +47,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Formal unramifiedness descends and ascends along a universally injective base-ring map. -/
 @[stacks 08XE "formally_unramified"]
@@ -106,3 +108,4 @@ theorem etale_iff_baseChange_of_universallyInjective
 end Algebra
 
 end
+end Stacks

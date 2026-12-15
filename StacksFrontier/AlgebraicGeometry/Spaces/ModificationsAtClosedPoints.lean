@@ -77,13 +77,15 @@ condition.
 * [Stacks Project, Tag 03IE](https://stacks.math.columbia.edu/tag/03IE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -105,7 +107,7 @@ public theorem isIso_pullback_snd_of_factor {C : Type*} [Category C] [HasPullbac
     exact IsPullback.of_hasPullback f g₂
   exact (hs.of_right hsnd (IsPullback.of_hasPullback f g₁)).isIso_snd_of_isIso h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The data fixed in the strategy for resolving an algebraic space at finitely many closed
 points: a decent algebraic space, pairwise distinct closed points `x₁, …, xₙ`, and for each one
@@ -125,7 +127,7 @@ structure ClosedPointNeighborhoods (n : ℕ) where
   /-- The elementary étale neighborhood chosen at each point. -/
   neighborhood : ∀ i, ElementaryEtaleNeighborhood B S hS space.obj space.property (point i)
   /-- Each chosen neighborhood is an affine scheme. -/
-  isAffine_neighborhood : ∀ i, IsAffine (neighborhood i).scheme.left.obj
+  isAffine_neighborhood : ∀ i, AlgebraicGeometry.IsAffine (neighborhood i).scheme.left.obj
   /-- The distinguished point is the only point of the `i`th neighborhood above `xᵢ`. -/
   eq_of_map_eq_point : ∀ i (y : points B S hS (yoneda.obj (neighborhood i).scheme)),
     pointsMap B S hS (yoneda.obj (neighborhood i).scheme) (neighborhood i).toSpace y =
@@ -316,3 +318,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,7 +36,8 @@ produces the tangent classes and the obstructions in those Ext groups.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -71,11 +72,11 @@ namespace Deformation.Artin.DualNotion
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable {Λ A B S hS toS hA X p}
-variable (x : X) (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable (x : X) (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRSStar B S hS p hp)
 
 /-- The inverse of an additive equivalence intertwines maps intertwined by the equivalence. -/
@@ -110,7 +111,7 @@ public def GroupsBoundaryCondition (V : ModuleCat.{u} A → ℤ → Type*)
       (_hψfst : ∀ y : A₂, (ψ y).fst = D₂.q y)
       (_hψsnd : ∀ y : A₂, ((ψ y).snd).val = g₂₁.ringHom y - s (D₂.q y)),
       letI M₁ : SiteModule A B := ⟨D₁.kernel, hmem⟩
-      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : BigFppfOver B S hS))
+      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS))
         (lift₁ : (Under.post p).Fiber
           (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M₁)))
         (φ : lift₁.val.right ⟶ lift₂.val.right),
@@ -209,3 +210,4 @@ theorem exists_dualDeformationSituation_of_groups
   exact h₅.trans ((hΨδ hSq _).trans (congrArg (Vδ hSq) ((Ψ₁ _).apply_symm_apply _))).symm
 
 end Deformation.Artin.DualNotion
+end Stacks

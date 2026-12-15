@@ -79,9 +79,10 @@ only once the first component has been unfolded to that composite.
 * [Stacks Project, Tag 05YC](https://stacks.math.columbia.edu/tag/05YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
@@ -105,6 +106,7 @@ theorem isPullback_fst_snd_comp_of_isPullback {C : Type w} [Category.{v} C] [Has
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- An algebraic space is a presheaf together with a property, and the chosen fibre product
 `AlgebraicGeometry.AlgebraicSpaces.fiberProduct` is a plain definition, so the underlying
@@ -118,7 +120,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.AlgebraicSpaces.fiberProd
 
 section FiberProduct
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05YC.** The base change `Q' ×_Q X ⟶ Q' ×_Q Z` of a morphism `x : X ⟶ Z` of
 algebraic spaces over `z : Z ⟶ Q` along a morphism `b : Q' ⟶ Q`, for the chosen fibre products
@@ -178,7 +180,7 @@ end FiberProduct
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two restatements of the Yoneda dictionary
 
@@ -215,11 +217,11 @@ identification of `T ×_{a, Q'} Z'` with `T ×_{a ≫ b, Q} Z` of
 noncomputable def RestrictionPair.baseChange {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : RestrictionPair B S hS x' z' T) : RestrictionPair B S hS x z T where
   base := p.base ≫ b.hom
-  lift := (isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ p.lift ≫ e.hom
+  lift := (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ p.lift ≫ e.hom
   over := by
     simp only [Category.assoc, ← hX.w]
     rw [← Category.assoc p.lift x'.hom c.hom, p.over]
-    exact (isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback_inv_snd
+    exact (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback_inv_snd
 
 /-- The first component of a base-changed pair. -/
 @[simp] theorem RestrictionPair.baseChange_base {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -231,7 +233,7 @@ noncomputable def RestrictionPair.baseChange {T : (BigFppfOver B S hS)ᵒᵖ ⥤
 @[simp] theorem RestrictionPair.baseChange_lift {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : RestrictionPair B S hS x' z' T) :
     (p.baseChange hZ hX).lift =
-      (isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ p.lift ≫ e.hom :=
+      (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ p.lift ≫ e.hom :=
   rfl
 
 /-- The pair of `Res_{Z'/Q'}(X')` with prescribed first component `a` whose base change is a
@@ -243,10 +245,10 @@ private noncomputable def RestrictionPair.baseChangeInv
   base := a
   lift :=
     hX.lift (pullback.snd a z'.hom)
-      ((isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom ≫ p.lift)
+      ((CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom ≫ p.lift)
       (by
         rw [Category.assoc, p.over]
-        exact (isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback_hom_snd.symm)
+        exact (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback_hom_snd.symm)
   over := hX.lift_fst _ _ _
 
 /-- The first component of `AlgebraicGeometry.Space.RestrictionPair.baseChangeInv`. -/
@@ -261,7 +263,7 @@ private theorem RestrictionPair.baseChangeInv_lift_comp
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : T ⟶ Q'.obj) (p : RestrictionPair B S hS x z T)
     (ha : p.base = a ≫ b.hom) :
     (RestrictionPair.baseChangeInv hZ hX a p ha).lift ≫ e.hom =
-      (isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom ≫ p.lift :=
+      (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom ≫ p.lift :=
   hX.lift_snd _ _ _
 
 /-- The inverse construction does not depend on the first component beyond its value. -/
@@ -279,8 +281,8 @@ private theorem RestrictionPair.baseChange_baseChangeInv
     (ha : p.base = a ≫ b.hom) :
     (RestrictionPair.baseChangeInv hZ hX a p ha).baseChange hZ hX = p := by
   have key :
-      (isPullback_fst_snd_comp_of_isPullback hZ a (rfl : a ≫ b.hom = a ≫ b.hom)).isoPullback.inv ≫
-          (isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom =
+      (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ a (rfl : a ≫ b.hom = a ≫ b.hom)).isoPullback.inv ≫
+          (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ a ha).isoPullback.hom =
         (pullback.congrHom ha.symm (rfl : z.hom = z.hom)).hom :=
     pullback.hom_ext (by simp) (by simp)
   refine RestrictionPair.ext_of_base_eq ha.symm ?_
@@ -334,8 +336,8 @@ private theorem RestrictionPair.isPullbackAlong_baseChange
       pullback.snd p.base z'.hom ≫ c.hom := by
     rw [← Category.assoc, hsnd]
   refine ⟨by simp only [RestrictionPair.baseChange_base, hbase, Category.assoc],
-    (isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ q ≫
-      (isPullback_fst_snd_comp_of_isPullback hZ p₀.base rfl).isoPullback.hom, ?_, ?_, ?_⟩
+    (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ p.base rfl).isoPullback.inv ≫ q ≫
+      (CategoryTheory.Limits.isPullback_fst_snd_comp_of_isPullback hZ p₀.base rfl).isoPullback.hom, ?_, ?_, ?_⟩
   · simp [hfst]
   · simp [hsnd']
   · simp only [RestrictionPair.baseChange_lift, hlift, Category.assoc, Iso.hom_inv_id_assoc]
@@ -492,7 +494,7 @@ end BaseChange
 
 section FiberProductBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05YC.** The form of `AlgebraicGeometry.Space.restrictionOfScalars_baseChange` for
 the chosen fibre products of Stacks 02X2: with `Z' = Q' ×_Q Z` and `X' = Q' ×_Q X` those fibre
@@ -524,3 +526,4 @@ end FiberProductBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

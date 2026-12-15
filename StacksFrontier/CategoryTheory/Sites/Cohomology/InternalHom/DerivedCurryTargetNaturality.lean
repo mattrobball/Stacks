@@ -95,9 +95,10 @@ right-naturality field needs no such care and is closed by `exact`.
 * [Stacks Project, Tag 0A96](https://stacks.math.columbia.edu/tag/0A96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -333,3 +334,4 @@ def derivedTensorSheafHomAdjunction
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -66,13 +66,15 @@ finite presentation of `X'` nor affineness of `U'`.
 * [Stacks Project, Tag 06D9](https://stacks.math.columbia.edu/tag/06D9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The produced cover, read in the site -/
 
@@ -90,13 +92,13 @@ checked after applying the fully faithful inclusion of the size-bounded category
 the cartesian square by `CategoryTheory.Over.isPullback_iff_left` followed by
 `CategoryTheory.IsPullback.of_map_of_faithful`, and the three commutations by injectivity on
 morphisms. -/
-theorem exists_coverDeformation_of_siteDeformation (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_coverDeformation_of_siteDeformation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) {U U' : BigFppfOver B S hS} (i : U ⟶ U')
     {Z : BigFppfOver B S hS} (q : Z ⟶ U)
     {T' : BigFppfOver B U'.left.obj U'.left.property} {T : BigFppfOver B U.left.obj U.left.property}
     (κ : (Over.map i.left).obj T ⟶ T')
     (fs : (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶ T)
-    {Zs : Scheme.{u}} (hZs : B.Contains Zs)
+    {Zs : AlgebraicGeometry.Scheme.{u}} (hZs : B.Contains Zs)
     (iZ : B.inclusion.obj Z.left ⟶ Zs) (pZ' : Zs ⟶ B.inclusion.obj U'.left)
     (fZ' : Zs ⟶ B.inclusion.obj T'.left)
     (hflf : Stacks.Morphisms.IsFiniteLocallyFreeOfRank pZ' d)
@@ -107,9 +109,9 @@ theorem exists_coverDeformation_of_siteDeformation (B : BigFppfSite.{u}) (S : Sc
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q') d ∧
         ∃ f' : yoneda.obj (Over.mk q'.left : BigFppfOver B U'.left.obj
             U'.left.property) ⟶ yoneda.obj T',
-          OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
-              (OverShriek.relocalizeRestrict i.left).map f' =
-            yoneda.map fs ≫ OverShriek.restrictYonedaHom i.left κ := by
+          CategoryTheory.OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
+              (CategoryTheory.OverShriek.relocalizeRestrict i.left).map f' =
+            yoneda.map fs ≫ CategoryTheory.OverShriek.restrictYonedaHom i.left κ := by
   have hfZ'w : (ObjectProperty.homMk fZ' : B.obj hZs ⟶ T'.left) ≫ T'.hom =
       (ObjectProperty.homMk pZ' : B.obj hZs ⟶ U'.left) := by
     refine B.inclusion.map_injective ?_
@@ -144,13 +146,13 @@ theorem exists_coverDeformation_of_siteDeformation (B : BigFppfSite.{u}) (S : Sc
       (Over.homMk (ObjectProperty.homMk pZ') rfl :
         (Over.map U'.hom).obj (Over.mk (ObjectProperty.homMk pZ' : B.obj hZs ⟶ U'.left)) ⟶ U')
       i := by
-    rw [Over.isPullback_iff_left _ _ _ _ hsq]
+    rw [CategoryTheory.Over.isPullback_iff_left _ _ _ _ hsq]
     refine IsPullback.of_map_of_faithful B.inclusion ?_
     exact hpbZ
   refine ⟨_, _, _, hgpb, hflf, yoneda.map (Over.homMk (ObjectProperty.homMk fZ') hfZ'w), ?_⟩
-  rw [OverShriek.restrictYonedaHom_comp_yoneda_map,
-    OverShriek.yoneda_map_comp_restrictYonedaHom]
-  refine congrArg (OverShriek.restrictYonedaHom i.left) ?_
+  rw [CategoryTheory.OverShriek.restrictYonedaHom_comp_yoneda_map,
+    CategoryTheory.OverShriek.yoneda_map_comp_restrictYonedaHom]
+  refine congrArg (CategoryTheory.OverShriek.restrictYonedaHom i.left) ?_
   refine Over.OverMorphism.ext (B.inclusion.map_injective ?_)
   simp only [Over.comp_left, Over.map_map_left]
   rw [B.inclusion.map_comp, B.inclusion.map_comp]
@@ -163,8 +165,8 @@ attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
 /-- A property holding on every étale chart of `f = yoneda.map fs ≫ φ`, with `φ` an isomorphism of
 presheaves, holds on the morphism of schemes underlying `fs`. -/
-private theorem toScheme_map_of_yoneda_map_comp_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
+private theorem toScheme_map_of_yoneda_map_comp_iso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
     {V W : BigFppfOver B S hS} (fs : V ⟶ W) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (φ : yoneda.obj W ⟶ Y) [IsIso φ] {f : yoneda.obj V ⟶ Y} (hf : yoneda.map fs ≫ φ = f)
     (h : Space.HoldsOnEveryEtaleChart B S hS P f) : P ((BigFppfOver.toScheme B S hS).map fs) := by
@@ -189,9 +191,9 @@ output back in the site.
 
 Flatness of `T'` over `U'` is used; local finite presentation of `T'`, and affineness of `U'`,
 are not. -/
-theorem exists_coverDeformation_of_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_coverDeformation_of_yoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) {U U' : BigFppfOver B S hS} (i : U ⟶ U')
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hi : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i))
     (T' : BigFppfOver B U'.left.obj U'.left.property)
     (hflat : Space.IsFlat B U'.left.obj U'.left.property
@@ -199,31 +201,31 @@ theorem exists_coverDeformation_of_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
     {Z : BigFppfOver B S hS} (q : Z ⟶ U)
     (hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) d)
     (f : yoneda.obj (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶
-      (OverShriek.relocalizeRestrict i.left).obj (yoneda.obj T'))
+      (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj (yoneda.obj T'))
     (hunr : Space.IsUnramified B U.left.obj U.left.property f)
     (hlci : Space.IsLocalCompleteIntersection B U.left.obj U.left.property f) :
     ∃ (Z' : BigFppfOver B S hS) (q' : Z' ⟶ U') (g : Z ⟶ Z') (hg : IsPullback g q q' i),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q') d ∧
         ∃ f' : yoneda.obj (Over.mk q'.left : BigFppfOver B U'.left.obj
             U'.left.property) ⟶ yoneda.obj T',
-          OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
-              (OverShriek.relocalizeRestrict i.left).map f' = f := by
-  have : IsAffine (B.inclusion.obj U.left) := hU
+          CategoryTheory.OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
+              (CategoryTheory.OverShriek.relocalizeRestrict i.left).map f' = f := by
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj U.left) := hU
   -- the special fibre, as an object of the big fppf site of `U`
   obtain ⟨T, κ, hpb⟩ : ∃ (T : BigFppfOver B U.left.obj U.left.property)
       (κ : (Over.map i.left).obj T ⟶ T'), IsPullback κ.left T.hom T'.hom i.left :=
     ⟨Over.mk (pullback.snd T'.hom i.left),
       Over.homMk (pullback.fst T'.hom i.left) pullback.condition,
       IsPullback.of_hasPullback _ _⟩
-  have hiso : IsIso (OverShriek.restrictYonedaHom i.left κ) :=
-    OverShriek.isIso_restrictYonedaHom_of_isPullback i.left κ hpb
+  have hiso : IsIso (CategoryTheory.OverShriek.restrictYonedaHom i.left κ) :=
+    CategoryTheory.OverShriek.isIso_restrictYonedaHom_of_isPullback i.left κ hpb
   -- the morphism into the special fibre, as a morphism of the site
   obtain ⟨fs, hfs⟩ : ∃ fs : (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶ T,
-      yoneda.map fs ≫ OverShriek.restrictYonedaHom i.left κ = f := by
-    refine ⟨yoneda.preimage (f ≫ inv (OverShriek.restrictYonedaHom i.left κ)), ?_⟩
+      yoneda.map fs ≫ CategoryTheory.OverShriek.restrictYonedaHom i.left κ = f := by
+    refine ⟨yoneda.preimage (f ≫ inv (CategoryTheory.OverShriek.restrictYonedaHom i.left κ)), ?_⟩
     rw [Functor.map_preimage, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
   -- the hypotheses of the scheme-level deformation
-  have hflatT' : Flat (B.inclusion.map T'.hom) := by
+  have hflatT' : AlgebraicGeometry.Flat (B.inclusion.map T'.hom) := by
     refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B U'.left.obj U'.left.property
       Flat.isEtaleLocalOnSourceAndTarget
       (Over.homMk T'.hom (by simp) : T' ⟶ Over.mk (𝟙 (B.obj U'.left.property)))).1 ?_
@@ -237,7 +239,7 @@ theorem exists_coverDeformation_of_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
     toScheme_map_of_yoneda_map_comp_iso B U.left.obj U.left.property
       (isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism
         isLocalCompleteIntersectionMorphism_isLocalAtSource_etale) fs _ hfs hlci
-  have : FormallyUnramified (B.inclusion.map fs.left) := formallyUnramified_of_unramified _
+  have : AlgebraicGeometry.FormallyUnramified (B.inclusion.map fs.left) := formallyUnramified_of_unramified _
   have hfZcomp : B.inclusion.map fs.left ≫ B.inclusion.map T.hom = B.inclusion.map q.left := by
     rw [← B.inclusion.map_comp]
     exact congrArg B.inclusion.map (Over.w fs)
@@ -249,7 +251,7 @@ theorem exists_coverDeformation_of_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
   -- the produced cover belongs to the site
   have : Stacks.Morphisms.IsFiniteLocallyFree pZ' :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree pZ' d
-  have : IsFinite pZ' := Stacks.Morphisms.IsFiniteLocallyFree.isFinite pZ'
+  have : AlgebraicGeometry.IsFinite pZ' := Stacks.Morphisms.IsFiniteLocallyFree.isFinite pZ'
   obtain ⟨Z', q', g, hg, hrank, f', hf'⟩ :=
     exists_coverDeformation_of_siteDeformation B S hS d i q κ fs
       (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact pZ' U'.left.property) iZ pZ' fZ'
@@ -269,11 +271,11 @@ structural morphism to the terminal object is the unique such morphism
 hypotheses pass to the representable presheaf;
 `AlgebraicGeometry.Stack.FiniteHilbert.exists_coverDeformation_of_yoneda` solves the problem
 there, and the produced morphism is composed back with the inverse of the isomorphism. -/
-theorem hasCoverDeformations_of_isRepresentable (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasCoverDeformations_of_isRepresentable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ)
     (hrep : ∀ (U U' : BigFppfOver B S hS) (i : U ⟶ U'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
       Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
       ∀ X' : (BigFppfOver B U'.left.obj U'.left.property)ᵒᵖ ⥤ Type u,
         IsAlgebraicSpace B U'.left.obj U'.left.property X' →
@@ -293,16 +295,16 @@ theorem hasCoverDeformations_of_isRepresentable (B : BigFppfSite.{u}) (S : Schem
     exact (Space.holdsOnEveryEtaleChart_iso_comp_iff B U'.left.obj U'.left.property _ (X'.reprW).hom
       (Space.toYonedaId B U'.left.obj U'.left.property X')).2 hflat
   have hunrT' : Space.IsUnramified B U.left.obj U.left.property
-      (f ≫ (OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) :=
+      (f ≫ (CategoryTheory.OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) :=
     (Space.holdsOnEveryEtaleChart_comp_iso_iff B U.left.obj U.left.property _ f
-      ((OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv)).2 hunr
+      ((CategoryTheory.OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv)).2 hunr
   have hlciT' : Space.IsLocalCompleteIntersection B U.left.obj U.left.property
-      (f ≫ (OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) :=
+      (f ≫ (CategoryTheory.OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) :=
     (Space.holdsOnEveryEtaleChart_comp_iso_iff B U.left.obj U.left.property _ f
-      ((OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv)).2 hlci
+      ((CategoryTheory.OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv)).2 hlci
   obtain ⟨Z', q', g, hg, hrank, f', hf'⟩ :=
     exists_coverDeformation_of_yoneda B S hS d i hU hi X'.reprX hflatT' q hq
-      (f ≫ (OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) hunrT' hlciT'
+      (f ≫ (CategoryTheory.OverShriek.relocalizeRestrict i.left).map (X'.reprW).inv) hunrT' hlciT'
   refine ⟨Z', q', g, hg, hrank, f' ≫ (X'.reprW).hom, ?_⟩
   rw [Functor.map_comp, ← Category.assoc, hf', Category.assoc, ← Functor.map_comp,
     Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
@@ -310,3 +312,4 @@ theorem hasCoverDeformations_of_isRepresentable (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry.Stack.FiniteHilbert
 
 end
+end Stacks

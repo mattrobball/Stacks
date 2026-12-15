@@ -13,10 +13,11 @@ immersion of that coproduct into a single affine space.  This proves Stacks 088N
 `AlgebraicGeometry.Space.exists_denseOpen_isImmersion_affineSpaceOver`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Opposite TopologicalSpace TopCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Opposite _root_.TopologicalSpace _root_.TopCat
 
 universe u v
 
@@ -151,7 +152,7 @@ private theorem contains_sigma (B : AlgebraicGeometry.BigFppfSite.{u}) {I : Type
   let : Small.{u} I := inferInstance
   let e := Sigma.whiskerEquiv (f := fun c : Shrink.{u} I => F ((equivShrink I).symm c))
     (g := F) (equivShrink I).symm (fun _ => Iso.refl _)
-  change (∐ F).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (∐ F)) < B.cutoff
   rw [← Scheme.size_congr e]
   exact Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
     Cardinal.mk_le_aleph0 _ fun c => hF _
@@ -162,7 +163,7 @@ private theorem exists_disjoint_union_openImmersion
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {I : Type*} [Finite I]
     (A : I → AlgebraicGeometry.BigFppfOver B S hS) (j : ∀ c, yoneda.obj (A c) ⟶ Y)
     (hj : ∀ c, AlgebraicGeometry.Space.IsOpenImmersion B S hS (j c))
-    (hd : Pairwise (fun c d => Disjoint
+    (hd : _root_.Pairwise (fun c d => Disjoint
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A c)) (j c)))
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A d)) (j d))))) :
     ∃ (W : AlgebraicGeometry.BigFppfOver B S hS) (q : yoneda.obj W ⟶ Y)
@@ -178,15 +179,15 @@ private theorem exists_disjoint_union_openImmersion
   let F := fun c => G.obj (A c)
   have hW : B.Contains (∐ F) := contains_sigma B F fun c => (A c).left.property
   let W : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (ObjectProperty.homMk
-    (X := B.obj hW) (Y := B.obj hS) (Sigma.desc fun c => (A c).hom.hom))
+    (X := B.obj hW) (Y := B.obj hS) (Limits.Sigma.desc fun c => (A c).hom.hom))
   let ι : ∀ c, A c ⟶ W := fun c => Over.homMk
     (ObjectProperty.homMk (Sigma.ι F c)) (by
       apply ObjectProperty.hom_ext
       exact Sigma.ι_comp_desc (fun c => (A c).hom.hom) c)
-  let g : W ⟶ T := Over.homMk (ObjectProperty.homMk (Sigma.desc fun c => G.map (k c))) (by
+  let g : W ⟶ T := Over.homMk (ObjectProperty.homMk (Limits.Sigma.desc fun c => G.map (k c))) (by
     apply ObjectProperty.hom_ext
-    change (Sigma.desc fun c => G.map (k c)) ≫ T.hom.hom =
-      Sigma.desc (fun c => (A c).hom.hom)
+    change (Limits.Sigma.desc fun c => G.map (k c)) ≫ T.hom.hom =
+      Limits.Sigma.desc (fun c => (A c).hom.hom)
     apply Sigma.hom_ext
     intro c
     simp only [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
@@ -194,7 +195,7 @@ private theorem exists_disjoint_union_openImmersion
   have hg : AlgebraicGeometry.Space.IsOpenImmersion B S hS (yoneda.map g) := by
     let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u}) G
     apply MorphismProperty.relative_map (P := Q)
-    change _root_.AlgebraicGeometry.IsOpenImmersion (Sigma.desc fun c => G.map (k c))
+    change _root_.AlgebraicGeometry.IsOpenImmersion (Limits.Sigma.desc fun c => G.map (k c))
     let (c : I) : _root_.AlgebraicGeometry.IsOpenImmersion (G.map (k c)) := hk c
     apply isOpenImmersion_sigmaDesc
     intro c d hcd
@@ -226,16 +227,16 @@ private theorem exists_immersion_sigma_affineSpace
     ∃ (m : ℕ) (j : (∐ fun c => AffineSpace (ULift.{u} (Fin (n c))) S) ⟶
       AffineSpace (ULift.{u} (Fin m)) S),
       _root_.AlgebraicGeometry.IsImmersion j ∧ j ≫ (AffineSpace.over (ULift.{u} (Fin m)) S).hom =
-        Sigma.desc (fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom) := by
+        Limits.Sigma.desc (fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom) := by
   classical
   let : Small.{u} I := inferInstance
   let Z := ⊤_ Scheme.{u}
   let E := fun c => AffineSpace (ULift.{u} (Fin (n c))) Z
   let D := fun c => AffineSpace (ULift.{u} (Fin (n c))) S
-  let p : (∐ E) ⟶ Z := Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) Z).hom
-  let q : (∐ D) ⟶ S := Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom
+  let p : (∐ E) ⟶ Z := Limits.Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) Z).hom
+  let q : (∐ D) ⟶ S := Limits.Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom
   let f := terminal.from S
-  let a : (∐ D) ⟶ ∐ E := Sigma.desc fun c =>
+  let a : (∐ D) ⟶ ∐ E := Limits.Sigma.desc fun c =>
     AffineSpace.map (ULift.{u} (Fin (n c))) f ≫ Sigma.ι E c
   let : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
     AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
@@ -258,7 +259,7 @@ private theorem exists_immersion_sigma_affineSpace
       (fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom)
       (fun c => AffineSpace.isPullback_map f) (coproductIsCoproduct D)
     have hdesc {T : Scheme.{u}} (k : ∀ c, D c ⟶ T) :
-        Cofan.IsColimit.desc (coproductIsCoproduct D) k = Sigma.desc k :=
+        Cofan.IsColimit.desc (coproductIsCoproduct D) k = Limits.Sigma.desc k :=
       Sigma.hom_ext _ _ fun c =>
         (Cofan.IsColimit.fac (coproductIsCoproduct D) k c).trans (Sigma.ι_comp_desc k c).symm
     simpa only [hdesc, Cofan.mk_pt, Cofan.mk_ι_app, Cofan.inj, a, q] using h
@@ -402,7 +403,7 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
     apply ((ρ c).cancel_iso_hom_right _ _).mp
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     exact (yoneda.map_preimage _).symm
-  have hdisjoint : Pairwise (fun c d : I => Disjoint
+  have hdisjoint : _root_.Pairwise (fun c d : I => Disjoint
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A c)) (j c)))
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A d)) (j d)))) := by
     intro c d hcd
@@ -435,7 +436,7 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
     Cofan.IsColimit.desc hc (fun c => v c ≫ Sigma.ι D c)
   have hD : B.Contains (∐ D) := contains_sigma B D fun c => (Esite c).left.property
   let qD : (∐ D) ⟶ S :=
-    Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom
+    Limits.Sigma.desc fun c => (AffineSpace.over (ULift.{u} (Fin (n c))) S).hom
   have hr : r ≫ qD = W.hom.hom := by
     apply Cofan.IsColimit.hom_ext hc
     intro c
@@ -532,9 +533,9 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
       · intro c
         infer_instance
     exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hz
-  have hcoverRepresentable : Presheaf.IsLocallySurjective
+  have hcoverRepresentable : CategoryTheory.Presheaf.IsLocallySurjective
       (AlgebraicGeometry.BigFppfOver.topology B S hS)
-      (Sigma.desc (fun c : ULift.{u + 1} I => yoneda.map (ιD c.down))) := by
+      (Limits.Sigma.desc (fun c : ULift.{u + 1} I => yoneda.map (ιD c.down))) := by
     constructor
     intro T t
     apply (AlgebraicGeometry.BigFppfOver.topology B S hS).superset_covering ?_
@@ -546,9 +547,9 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
     rw [← types_comp_apply, ← NatTrans.comp_app, Sigma.ι_comp_desc]
     change b ≫ ιD c.down = a ≫ t
     exact h
-  have hcoverProduct : Presheaf.IsLocallySurjective
+  have hcoverProduct : CategoryTheory.Presheaf.IsLocallySurjective
       (AlgebraicGeometry.BigFppfOver.topology B S hS)
-      (Sigma.desc (fun c : ULift.{u + 1} I => kSigma c.down)) := by
+      (Limits.Sigma.desc (fun c : ULift.{u + 1} I => kSigma c.down)) := by
     constructor
     intro T y
     let J := AlgebraicGeometry.BigFppfOver.topology B S hS
@@ -599,9 +600,9 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
   let K (t : C) : X ⨯ yoneda.obj (Esite (d t)) ⟶
       X ⨯ yoneda.obj ESigma := kSigma (d t)
   let U (t : C) : Subfunctor (X ⨯ yoneda.obj ESigma) := Subfunctor.range (K t)
-  have hcoverRange : Presheaf.IsLocallySurjective
+  have hcoverRange : CategoryTheory.Presheaf.IsLocallySurjective
       (AlgebraicGeometry.BigFppfOver.topology B S hS)
-      (Sigma.desc (fun t : C => (U t).ι)) := by
+      (Limits.Sigma.desc (fun t : C => (U t).ι)) := by
     constructor
     intro T y
     let J := AlgebraicGeometry.BigFppfOver.topology B S hS
@@ -748,3 +749,4 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

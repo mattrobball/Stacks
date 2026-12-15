@@ -33,7 +33,7 @@ namespace Module.FaithfullyFlat
 /-- **An element whose base change lies in the range lies in the range.**  If `A → B'` is
 faithfully flat, `δ : M → N` is `A`-linear and `n ⊗ 1` lies in the range of `δ ⊗ B'`, then `n`
 lies in the range of `δ`. -/
-theorem mem_range_of_tmul_one_mem_range {A B' : Type*} [CommRing A] [CommRing B'] [Algebra A B']
+theorem _root_.Stacks.Module.FaithfullyFlat.mem_range_of_tmul_one_mem_range {A B' : Type*} [CommRing A] [CommRing B'] [Algebra A B']
     [Module.FaithfullyFlat A B'] {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N]
     [Module A N] (δ : M →ₗ[A] N) (n : N)
     (h : n ⊗ₜ[A] (1 : B') ∈ LinearMap.range (δ.rTensor B')) : n ∈ LinearMap.range δ := by

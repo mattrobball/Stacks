@@ -61,11 +61,13 @@ clause (2) of Stacks 06QH asks for.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -77,7 +79,7 @@ the algebraic stack of that scheme
 (`AlgebraicGeometry.Stack.exists_smooth_surjective_algebraicSpaceStack_hom`); both legs are flat
 (**Stacks 04TA**) and locally of finite presentation (**Stacks 0DNP**) because they are smooth. -/
 theorem exists_isSurjective_isFlat_isLfp_spaceAtlas
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
     ∃ (U : AlgebraicSpaces B S hS) (a : ofAlgebraicSpace.{u, w} B S hS U ⟶ 𝒳),
       Stack.IsSurjective B S hS a ∧ IsFlat B S hS a ∧
@@ -106,12 +108,12 @@ because `f` is, by **Stacks 06QI**, and the square with legs `a` and `𝟙 𝒰`
 `(f, g)` filled by the left unitor is 2-commutative by construction, so the mediating 1-morphism
 into a 2-fibre product (**Stacks 003Q**) carries `𝟙 𝒰` to a 2-isomorphism `σ ≫ P.snd ≅ 𝟙 𝒰`. -/
 theorem exists_space_section_snd_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsGerbeOver B S hS f) :
     ∃ (U : AlgebraicSpaces B S hS) (g : ofAlgebraicSpace.{u, w} B S hS U ⟶ 𝒴),
       Stack.IsSurjective B S hS g ∧ IsFlat B S hS g ∧
         IsLocallyOfFinitePresentation B S hS g ∧
-        ∀ P : Bicategory.TwoCommSq f g, Bicategory.IsTwoFibreProduct P →
+        ∀ P : CategoryTheory.Bicategory.TwoCommSq f g, CategoryTheory.Bicategory.IsTwoFibreProduct P →
           ∃ σ : ofAlgebraicSpace.{u, w} B S hS U ⟶ P.pt,
             Nonempty (σ ≫ P.snd ≅ 𝟙 (ofAlgebraicSpace.{u, w} B S hS U)) := by
   obtain ⟨U, a, hasurj, haflat, halfp⟩ :=
@@ -124,14 +126,15 @@ theorem exists_space_section_snd_of_isGerbeOver
       (isLocallyOfFinitePresentation_of_isGerbeOver B S hS f hf
         (exists_flatLfpSection_of_isGerbeOver B S hS f hf)),
     fun P hP => ?_⟩
-  let Q : Bicategory.TwoCommSq f (a ≫ f) :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq f (a ≫ f) :=
     { pt := ofAlgebraicSpace.{u, w} B S hS U
       fst := a
       snd := 𝟙 _
       iso := (Bicategory.leftUnitor (a ≫ f)).symm }
-  exact ⟨(Bicategory.twoFibreProductPreHom hP Q).hom,
-    ⟨(Bicategory.twoFibreProductPreHom hP Q).isoSnd.symm⟩⟩
+  exact ⟨(CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).hom,
+    ⟨(CategoryTheory.Bicategory.twoFibreProductPreHom hP Q).isoSnd.symm⟩⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

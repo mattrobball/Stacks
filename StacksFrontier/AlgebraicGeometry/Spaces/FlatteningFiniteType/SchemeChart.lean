@@ -33,17 +33,19 @@ is the strict transform (`AlgebraicGeometry.Space.strictTransformSubfunctor_eq_o
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Chart
 
@@ -55,13 +57,13 @@ noncomputable abbrev chartStrictTransform :
     ClosedSubspaces B S hS (yoneda.obj (blowUpChartObj g K)) :=
   closedSubspaceOfIdeal (blowUpChartObj g K)
     (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-      (_root_.AlgebraicGeometry.blowUpToBase K) (_root_.AlgebraicGeometry.exceptionalIdeal K))
+      (AlgebraicGeometry.blowUpToBase K) (exceptionalIdeal K))
 
 /-- A property of scheme morphisms, étale local on the source and target and stable under
 composition with étale morphisms of algebraic spaces, of `strictTransformToBlowUp` passes to the
 inclusion of the scheme strict transform into `V ×_Q Bl_K Q` followed by the projection to the
 blowup. -/
-theorem holdsOnEveryEtaleChart_chartStrictTransform_ι_comp {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_chartStrictTransform_ι_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (hcomp : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (c : G ⟶ H), IsIso a →
       IsAlgebraicSpace B S hS F → IsAlgebraicSpace B S hS G → IsAlgebraicSpace B S hS H →
@@ -71,12 +73,12 @@ theorem holdsOnEveryEtaleChart_chartStrictTransform_ι_comp {P : MorphismPropert
       ((chartStrictTransform g K).val.ι ≫ yoneda.map (blowUpChartSnd g K)) := by
   set j := closedSubschemeOverι B S hS (blowUpChartObj g K)
     (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-      (_root_.AlgebraicGeometry.blowUpToBase K)
-      (_root_.AlgebraicGeometry.exceptionalIdeal K)) with hjdef
+      (AlgebraicGeometry.blowUpToBase K)
+      (exceptionalIdeal K)) with hjdef
   have : Mono j := (BigFppfOver.toScheme B S hS).mono_of_mono_map
     (inferInstanceAs (Mono (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-      (_root_.AlgebraicGeometry.blowUpToBase K)
-      (_root_.AlgebraicGeometry.exceptionalIdeal K)).subschemeι))
+      (AlgebraicGeometry.blowUpToBase K)
+      (exceptionalIdeal K)).subschemeι))
   have hmono : Mono (yoneda.map j) := Functor.map_mono yoneda j
   have hiso : IsIso (Subfunctor.toRange (yoneda.map j)) := inferInstance
   have hι : (Subfunctor.range (yoneda.map j)).ι = inv (Subfunctor.toRange (yoneda.map j)) ≫
@@ -100,8 +102,8 @@ product of algebraic spaces is a closed subspace flat over the blowup and contai
 complement of the exceptional preimage, hence is the strict transform. -/
 theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap
     (hb : IsBlowupAlong B S hS (closedSubspaceOfIdeal Q K) (schemeSpaceMap (blowUpObjHom Q K)))
-    (hflat : Flat (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) K))
-    (hlfp : LocallyOfFinitePresentation
+    (hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) K))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation
       (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) K)) :
     IsFlat B S hS (strictTransformSpaceToBlowUp B S hS (schemeSpaceMap g)
         (schemeSpaceMap (blowUpObjHom Q K))
@@ -123,7 +125,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap
   let C : ClosedSubspaces B S hS P.obj :=
     ⟨Zc.val.preimage φ.inv,
         isClosedSubspace_preimage B S hS φ.inv Zc.val hCh P.property Zc.property⟩
-  have hsqC := Subfunctor.isPullback_preimage φ.inv Zc.val
+  have hsqC := CategoryTheory.Subfunctor.isPullback_preimage φ.inv Zc.val
   have hti : IsIso (Zc.val.fromPreimage φ.inv) := hsqC.isIso_fst_of_isIso
   have hCeq : C.val.ι ≫ (strictTransformPullbackToBlowUp B S hS (schemeSpaceMap g) b).hom =
       Zc.val.fromPreimage φ.inv ≫ (Zc.val.ι ≫ yoneda.map (blowUpChartSnd g K)) := by
@@ -156,11 +158,11 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap
   -- the complement of the exceptional preimage lies in `C`
   obtain ⟨J, hJ⟩ : ∃ J : ((BigFppfOver.toScheme B S hS).obj (blowUpChartObj g K)).IdealSheafData,
       J = Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K) (_root_.AlgebraicGeometry.exceptionalIdeal K) :=
+        (AlgebraicGeometry.blowUpToBase K) (exceptionalIdeal K) :=
     ⟨_, rfl⟩
   obtain ⟨O', hO'def⟩ : ∃ O' : ((BigFppfOver.toScheme B S hS).obj (blowUpChartObj g K)).Opens,
       O' = Stacks.StrictTransform.exceptionalComplement ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K) (_root_.AlgebraicGeometry.exceptionalIdeal K) :=
+        (AlgebraicGeometry.blowUpToBase K) (exceptionalIdeal K) :=
     ⟨_, rfl⟩
   have hZcJ : Zc.val = Subfunctor.range (yoneda.map (closedSubschemeOverι B S hS _ J)) := by
     subst hJ
@@ -175,7 +177,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap
     have hk : ((BigFppfOver.toScheme B S hS).map
         (closedSubschemeOverι B S hS (blowUpChartObj g K) J)).ker = J := by
       rw [toScheme_map_closedSubschemeOverι]
-      exact Scheme.IdealSheafData.ker_subschemeι J
+      exact AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι J
     rw [hk, toScheme_map_openSubHom B S hS, hJ, hO'def, Stacks.StrictTransform.ideal_eq_ker_ι]
     exact le_rfl
   have h2 : (exceptionalPreimageComplement B S hS (schemeSpaceMap g) b Z).val.preimage φ.hom ≤
@@ -221,7 +223,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap
     rw [Functor.map_comp] at hx2
     change pointsToScheme B S hS _ x ∈ (O' : Set _)
     rw [hO'def]
-    simp only [Stacks.StrictTransform.exceptionalComplement, Scheme.IdealSheafData.support_comap]
+    simp only [Stacks.StrictTransform.exceptionalComplement, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact hx2
   have hC : (exceptionalPreimageComplement B S hS (schemeSpaceMap g) b Z).val ≤ C.val := by
     intro T x hx
@@ -247,3 +249,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

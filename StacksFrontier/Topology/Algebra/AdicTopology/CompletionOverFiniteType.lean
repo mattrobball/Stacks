@@ -32,6 +32,7 @@ of finite type whenever `A →+* A'` is étale.
 * [Stacks Project, Tag 0AN6](https://stacks.math.columbia.edu/tag/0AN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -144,3 +145,4 @@ end Etale
 end TopologicalRing
 
 end
+end Stacks

@@ -133,7 +133,7 @@ abbrev openChainExtend (m : ℤ) (n : ℕ) :
     MilnorChainGroup C (V.ι ≫ p) m n →+ MilnorChainGroup C p m n :=
   milnorChainExtend C p V.ι (injective_base_of_isOpenImmersion V.ι)
     (bijective_residueFieldMap_openImmersion V.ι)
-    (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p V.ι) m n
+    (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p V.ι) m n
 
 /-! ### Extension by zero of a cycle is proper pushforward -/
 
@@ -224,7 +224,7 @@ theorem openChainComap_openChainExtend (m : ℤ) (n : ℕ)
     openChainComap C p V m n (openChainExtend C p V m n b) = b :=
   DFunLike.congr_fun (milnorChainComap_milnorChainExtend C p V.ι
     (injective_base_of_isOpenImmersion V.ι) (bijective_residueFieldMap_openImmersion V.ι)
-    (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p V.ι) m n) b
+    (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType p V.ι) m n) b
 
 section Complementary
 

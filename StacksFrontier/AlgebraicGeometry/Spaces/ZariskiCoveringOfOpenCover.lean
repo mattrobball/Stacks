@@ -34,15 +34,17 @@ immersion lifts along it, by `AlgebraicGeometry.IsOpenImmersion.lift`.
 * [Stacks Project, Tag 0DFC](https://stacks.math.columbia.edu/tag/0DFC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A field-valued point of a represented presheaf whose underlying scheme point lies in the
 image of an open immersion of the site is the image of a field-valued point of the smaller
@@ -67,9 +69,9 @@ theorem exists_fieldValuedPoint_of_mem_range
     obtain rfl : z = IsLocalRing.closedPoint p.carrier :=
       (inferInstance : Subsingleton (PrimeSpectrum p.carrier)).elim _ _
     simpa [schemePoint, G] using hp
-  let ψ : Spec (.of p.carrier) ⟶ G.obj V :=
-    IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
-  have hψ : ψ ≫ G.map j = G.map p.value := IsOpenImmersion.lift_fac _ _ _
+  let ψ : AlgebraicGeometry.Spec (.of p.carrier) ⟶ G.obj V :=
+    AlgebraicGeometry.IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
+  have hψ : ψ ≫ G.map j = G.map p.value := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let k : A.left ⟶ V.left :=
     B.inclusion.preimage
       (show B.inclusion.obj A.left ⟶ B.inclusion.obj V.left from ψ)
@@ -109,11 +111,11 @@ theorem isZariskiCovering_yoneda_of_openCover
     IsZariskiCovering B S hS I (fun i => yoneda.obj (X i)) (fun i => yoneda.map (g i)) := by
   refine ⟨fun i => ?_, fun x => ?_⟩
   · have _ := inverseImage_isStableUnderBaseChange B S hS
-      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       inferInstance
     exact (MorphismProperty.relative_map_iff
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).2 (hopen i)
   · obtain ⟨p, rfl⟩ := Quot.exists_rep x
     obtain ⟨i, hi⟩ := hcov (schemePoint B S hS T p)
@@ -139,3 +141,4 @@ theorem isFppfCovering_yoneda_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,9 +49,10 @@ namespace `Stacks.Cohomology`).
 * [Stacks Project, Tag 0A50](https://stacks.math.columbia.edu/tag/0A50)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.EtaleCohomology.StrictlyHenselian (opensCohomology)
 open Stacks.EtaleCohomology.OpensAcyclicity
   (subsingleton_opensCohomology_of_subsingleton_H_smallEtale)
@@ -61,6 +62,7 @@ open Stacks.Cohomology.DenseSubsiteSheaf
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The property of an open `W` of `X` driving the induction: a uniform bound above which the
 cohomology over `W` of every torsion abelian sheaf on `X_étale` vanishes. -/
@@ -143,3 +145,4 @@ theorem etaleCohomologicalDimension_lt_top_of_isAffineOpen (X : Scheme.{u}) [Com
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

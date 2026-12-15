@@ -81,17 +81,19 @@ function of `g` and `r` alone and what discharges every comparison of sections o
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.uniqueInverseImageTerminal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
@@ -112,7 +114,7 @@ theorem hom_ext_directImageChartProjection (f : X ⟶ Y)
       (directImageChartProjection B S hS f V j).app F (m.hom.app (op V) x) =
         (directImageChartProjection B S hS f V j).app F (m'.hom.app (op V) x)) :
     m = m' :=
-  Sheaf.hom_ext_sections fun V x ↦ by
+  CategoryTheory.Sheaf.hom_ext_sections fun V x ↦ by
     obtain ⟨V⟩ := V
     exact directImageChartProjection_ext B S hS f V F fun j ↦ h V x j
 
@@ -164,7 +166,7 @@ theorem baseGlobalFunction_comp_structureSharpSet (f : X ⟶ Y) (r : Γ(S, ⊤))
     exact baseGlobalFunction_app X r j.right.unop _
   have h := congrArg (fun k : chartScheme j.right.unop ⟶ S => k.appTop.hom r)
     (chartBaseChangeMap_comp_chartToBase f V j)
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
   exact hL.trans (h.trans hR.symm)
 
 /-- **The transport of a function pulled back from the base along the morphism of ringed topoi of
@@ -334,3 +336,4 @@ theorem baseFunctionTransport_eq_of_twoCompatible {A P Q : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

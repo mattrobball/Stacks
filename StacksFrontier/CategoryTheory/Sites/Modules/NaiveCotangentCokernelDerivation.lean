@@ -45,7 +45,7 @@ universe v₀ u₀ v u w z
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
 open Stacks.Sites.FreeAlgebra (freeAlgebraSheaf underlyingPresheaf freeAlgebraSheafCoefficientMap
   canonicalPresentation)
 

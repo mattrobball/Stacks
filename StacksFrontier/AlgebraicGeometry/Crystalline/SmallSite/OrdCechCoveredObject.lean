@@ -98,6 +98,7 @@ instantiation at one site and carry no content of the tag beyond it.
 * [Stacks Project, Tag 07MN](https://stacks.math.columbia.edu/tag/07MN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -107,13 +108,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -240,7 +241,7 @@ def restrictOrdCechCohomologyFunctorIso [LinearOrder ι]
       (cohomologyFunctor S j).obj F :=
   CrystallineThickening.restrictOrdCechCohomologyIso.{u + 1, u, u} A V F.obj j ≪≫
     restrictCechCohomologyIsoRightDerivedSections A V hV F hac j ≪≫
-    ((Functor.rightDerivedIsoOfNatIso hΓ j).app F).symm ≪≫
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso hΓ j).app F).symm ≪≫
     (rightDerivedGlobalSectionsIso S j).app F
 
 /-- **The ordered Čech complex of a restriction cover of a terminal object of `Cris(X/S)`
@@ -262,3 +263,4 @@ def restrictOrdCechCohomologyFunctorIso_of_isTerminal [LinearOrder ι]
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

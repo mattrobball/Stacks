@@ -91,7 +91,7 @@ chart in their unconditional forms.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.AffineLineInvolution Stacks.Groupoids
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution Stacks.Groupoids
 
 universe u v
 
@@ -143,19 +143,19 @@ theorem not_specializes_relationScheme
       (((Over.forget (Spec (.of k))).map
           (coprod.inl : affineLine k ⟶ relationScheme k)) y) := by
   intro h
-  set e := overCoprodIso (affineLine k) (puncturedAffineLine k) with he
+  set e := AlgebraicGeometry.overCoprodIso (affineLine k) (puncturedAffineLine k) with he
   have hR : (coprod.inr : (puncturedAffineLine k).left ⟶
         (affineLine k).left ⨿ (puncturedAffineLine k).left) ≫ e.hom =
       (Over.forget (Spec (.of k))).map
         (coprod.inr : puncturedAffineLine k ⟶ relationScheme k) := by
-    rw [he, overCoprodIso_hom]
+    rw [he, AlgebraicGeometry.overCoprodIso_hom]
     exact Limits.inr_coprodComparison (Over.forget (Spec (.of k)))
       (A := affineLine k) (B := puncturedAffineLine k)
   have hL : (coprod.inl : (affineLine k).left ⟶
         (affineLine k).left ⨿ (puncturedAffineLine k).left) ≫ e.hom =
       (Over.forget (Spec (.of k))).map
         (coprod.inl : affineLine k ⟶ relationScheme k) := by
-    rw [he, overCoprodIso_hom]
+    rw [he, AlgebraicGeometry.overCoprodIso_hom]
     exact Limits.inl_coprodComparison (Over.forget (Spec (.of k)))
       (A := affineLine k) (B := puncturedAffineLine k)
   refine not_specializes_coprod_inr_inl (X := (affineLine k).left)
@@ -216,17 +216,17 @@ theorem exists_genericPoint_affineLine :
 
 /-! ### Relative affine space over an algebraic space -/
 
-variable (B : BigFppfSite.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- Affine `n`-space over `Spec k` is an object of a big fppf site containing `Spec k`,
 being the spectrum of a polynomial ring in finitely many variables over `k`. -/
 theorem contains_affineSpace (hS : B.Contains (Spec (.of k))) (n : ℕ) :
     B.Contains (AffineSpace (ULift.{u} (Fin n)) (Spec (.of k))) := by
-  have hSpec : (Spec (.of (MvPolynomial (ULift.{u} (Fin n)) k))).size < B.cutoff :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  have hSpec : (AlgebraicGeometry.Scheme.size (Spec (.of (MvPolynomial (ULift.{u} (Fin n)) k)))) < B.cutoff :=
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       k (MvPolynomial (ULift.{u} (Fin n)) k) hS
-  change (AffineSpace (ULift.{u} (Fin n)) (Spec (.of k))).size < B.cutoff
-  rw [Scheme.size_congr (AffineSpace.SpecIso (ULift.{u} (Fin n)) (.of k))]
+  change (AlgebraicGeometry.Scheme.size (AffineSpace (ULift.{u} (Fin n)) (Spec (.of k)))) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_congr (AffineSpace.SpecIso (ULift.{u} (Fin n)) (.of k))]
   exact hSpec
 
 section RelativeAffineSpace
@@ -250,8 +250,8 @@ theorem contains_affineLine : B.Contains (affineLine k).left :=
 
 /-- The relation scheme `Δ ⨿ Γ` of Stacks 02Z1, as an object of the big fppf site over
 `Spec k`. -/
-noncomputable def relationChart : BigFppfOver B (Spec (.of k)) hS :=
-  BigFppfOver.mk B (Spec (.of k)) hS (contains_relationScheme k B hS) (relationScheme k).hom
+noncomputable def relationChart : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+  AlgebraicGeometry.BigFppfOver.mk B (Spec (.of k)) hS (contains_relationScheme k B hS) (relationScheme k).hom
 
 /-- The underlying `Spec k`-scheme of `relationChart` is the relation scheme. -/
 theorem relationChart_post :
@@ -259,8 +259,8 @@ theorem relationChart_post :
 
 /-- The punctured affine line, as an object of the big fppf site over `Spec k`: it is an
 open subscheme of the affine line, which is an object of the site. -/
-noncomputable def puncturedChart : BigFppfOver B (Spec (.of k)) hS :=
-  BigFppfOver.mk B (Spec (.of k)) hS
+noncomputable def puncturedChart : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+  AlgebraicGeometry.BigFppfOver.mk B (Spec (.of k)) hS
     (AlgebraicGeometry.AffineLineInvolution.contains_puncturedAffineLine k B hS)
     (puncturedAffineLine k).hom
 
@@ -269,8 +269,8 @@ theorem puncturedChart_post :
     (Over.post B.inclusion).obj (puncturedChart k B hS) = puncturedAffineLine k := rfl
 
 /-- The base `Spec k`, as an object of the big fppf site over itself. -/
-noncomputable def baseChart : BigFppfOver B (Spec (.of k)) hS :=
-  BigFppfOver.mk B (Spec (.of k)) hS hS (𝟙 (Spec (.of k)))
+noncomputable def baseChart : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+  AlgebraicGeometry.BigFppfOver.mk B (Spec (.of k)) hS hS (𝟙 (Spec (.of k)))
 
 /-- The underlying `Spec k`-scheme of `baseChart` is `Spec k` over itself by the identity. -/
 theorem baseChart_post :
@@ -355,7 +355,7 @@ theorem post_chartOrigin : (Over.post B.inclusion).map (chartOrigin k B hS) =
 
 /-- The underlying scheme morphism of the inclusion of the punctured line. -/
 theorem toScheme_map_chartPunctured :
-    (BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartPunctured k B hS) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartPunctured k B hS) =
       (puncturedAffineLineOpen k).ι := by
   change ((Over.post B.inclusion).map (chartPunctured k B hS)).left = _
   rw [post_chartPunctured]
@@ -363,19 +363,19 @@ theorem toScheme_map_chartPunctured :
 
 /-- The underlying scheme morphism of the zero section. -/
 theorem toScheme_map_chartOrigin :
-    (BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartOrigin k B hS) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartOrigin k B hS) =
       originSection k :=
   congrArg Over.Hom.left (post_chartOrigin k B hS)
 
 /-- The underlying scheme morphism of the inclusion of the diagonal summand. -/
 theorem toScheme_map_chartDelta :
-    (BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartDelta k B hS) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartDelta k B hS) =
       (Over.forget (Spec (.of k))).map (coprod.inl : affineLine k ⟶ relationScheme k) :=
   congrArg Over.Hom.left (post_chartDelta k B hS)
 
 /-- The underlying scheme morphism of the inclusion of the graph summand. -/
 theorem toScheme_map_chartGamma :
-    (BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartGamma k B hS) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map (chartGamma k B hS) =
       (Over.forget (Spec (.of k))).map
         (coprod.inr : puncturedAffineLine k ⟶ relationScheme k) :=
   congrArg Over.Hom.left (post_chartGamma k B hS)
@@ -427,7 +427,7 @@ theorem chartOrigin_comp_chartNeg :
 /-- The pre-relation determined by the two charted projections is the involution relation of
 Stacks 02Z1. -/
 theorem relation_eq_involutionRelation :
-    Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS) =
+    AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS) =
       involutionRelation k := by
   refine Limits.prod.hom_ext ?_ ?_
   · exact (prod.lift_fst _ _).trans (post_chartTarget k B hS)
@@ -446,22 +446,22 @@ of `z` in the diagonal summand, so an immersion `r` — being an embedding — w
 specialization inside `R = Δ ⨿ Γ` from a point of the second summand to a point of the
 first, which `not_specializes_coprod_inr_inl` forbids. -/
 theorem not_isImmersion_of_relation_factorizations
-    {P : BigFppfOver B (Spec (.of k)) hS} (r : relationChart k B hS ⟶ P)
+    {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS} (r : relationChart k B hS ⟶ P)
     {g d : affineLineChart k B hS ⟶ P}
     (hdelta : chartDelta k B hS ≫ r = d)
     (hgamma : chartGamma k B hS ≫ r = chartPunctured k B hS ≫ g)
     (horigin : chartOrigin k B hS ≫ g = chartOrigin k B hS ≫ d) :
     ¬ AlgebraicGeometry.IsImmersion
-        ((BigFppfOver.toScheme B (Spec (.of k)) hS).map r) := by
+        ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map r) := by
   intro him
-  set T := BigFppfOver.toScheme B (Spec (.of k)) hS with hT
+  set T := AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS with hT
   have hTp : T.map (chartPunctured k B hS) = (puncturedAffineLineOpen k).ι :=
     toScheme_map_chartPunctured k B hS
   obtain ⟨η, hηmem, hηspec⟩ := exists_genericPoint_affineLine k
   set p : T.obj (baseChart k B hS) := genericPoint (Spec (.of k)) with hp
   set z : T.obj (affineLineChart k B hS) := (T.map (chartOrigin k B hS)) p with hz
   set ηV : T.obj (puncturedChart k B hS) := ⟨η, hηmem⟩ with hηV
-  have hmap {X Y Z : BigFppfOver B (Spec (.of k)) hS} (u : X ⟶ Y) (v : Y ⟶ Z) (x : T.obj X) :
+  have hmap {X Y Z : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS} (u : X ⟶ Y) (v : Y ⟶ Z) (x : T.obj X) :
       T.map v (T.map u x) = T.map (u ≫ v) x := by
     rw [Functor.map_comp, Scheme.Hom.comp_apply]
   -- The image of `η` in the graph summand, pushed through `r`, is computed by `g`.
@@ -488,15 +488,15 @@ theorem not_isImmersion_of_relation_factorizations
 
 /-! ### The quotient and its chart -/
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] [NeZero (2 : k)]
+variable [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] [NeZero (2 : k)]
 
 include hS in
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
 /-- The two charted projections form an étale equivalence relation, being the involution
 relation of Stacks 02Z1. -/
 theorem isEtaleEquivalenceRelation_relation :
     IsEtaleEquivalenceRelation
-      (Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS)) := by
+      (AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS)) := by
   rw [relation_eq_involutionRelation]
   exact isEtaleEquivalenceRelation k
 
@@ -504,21 +504,21 @@ attribute [local instance] isEtaleEquivalenceRelation_relation
 
 /-- The quotient `X = 𝔸¹_k/R` of Stacks 02Z1, presented as the quotient sheaf of the
 pre-relation determined by the two charted projections. -/
-noncomputable abbrev quotientSpace : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
-  (quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-    (Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS))).obj
+noncomputable abbrev quotientSpace : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
+  (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+    (AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS))).obj
 
 /-- The chart `𝔸¹_k ⟶ X` of the quotient. -/
 noncomputable abbrev quotientSpaceMap :
     yoneda.obj (affineLineChart k B hS) ⟶ quotientSpace k B hS :=
-  Space.quotientMap B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS)
+  AlgebraicGeometry.Space.quotientMap B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS)
 
 include hS in
 omit [NeZero (2 : k)] in
 /-- The quotient sheaf `quotientSpace` is the involution quotient of the affine line. -/
 theorem quotientSpace_eq : quotientSpace k B hS = (involutionQuotient k B hS).obj := by
-  change (quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-    (Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS))).obj = _
+  change (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+    (AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (chartSource k B hS) (chartTarget k B hS))).obj = _
   rw [relation_eq_involutionRelation]
   rfl
 
@@ -530,7 +530,7 @@ The relation of this example is an affine morphism, so Stacks 0265 applies to it
 descent hypothesis: this is
 `AlgebraicGeometry.AffineLineInvolution.isAlgebraicSpace_involutionQuotient_of_isAffineHom`. -/
 theorem isAlgebraicSpace_quotientSpace (hchar : (2 : k) ≠ 0) :
-    IsAlgebraicSpace B (Spec (.of k)) hS (quotientSpace k B hS) := by
+    AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS (quotientSpace k B hS) := by
   rw [quotientSpace_eq]
   exact isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hS hchar
 
@@ -544,7 +544,7 @@ its three inputs — algebraicity of the quotient and surjectivity and étalenes
 taken in the unconditional forms available because the relation is an affine morphism. -/
 theorem isAbsolutelyQuasiSeparated_quotientSpace (hchar : (2 : k) ≠ 0)
     (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ (quotientSpace k B hS) := by
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ (quotientSpace k B hS) := by
   rw [quotientSpace_eq]
   have : NeZero (2 : k) := ⟨hchar⟩
   have _hrel : IsEtaleEquivalenceRelation
@@ -553,7 +553,7 @@ theorem isAbsolutelyQuasiSeparated_quotientSpace (hchar : (2 : k) ≠ 0)
       (involutionRelation k) := isEtaleEquivalenceRelation k
   obtain ⟨d, p₁, p₂, hpb, hqc⟩ :=
     exists_isPullback_quotientChart_involutionRelation k B hS
-  exact Space.isAbsolutelyQuasiSeparated_of_etaleAtlas_quasiCompact_projection
+  exact AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_etaleAtlas_quasiCompact_projection
     B (Spec (.of k)) hS hZ (isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hS hchar)
     (presheafSurjective_quotientChart k B hS hchar)
     (presheafEtale_quotientChart k B hS hchar)
@@ -576,17 +576,17 @@ Algebraicity of the quotient sheaf is not needed:
 `AlgebraicGeometry.Space.quotientMap_isPullback` assumes nothing about the quotient, the
 kernel-pair identity resting only on the left exactness of sheafification. -/
 theorem isImmersion_relation_prod_lift
-    [HasBinaryProducts (BigFppfOver B (Spec (.of k)) hS)]
-    {W : BigFppfOver B (Spec (.of k)) hS} (a : affineLineChart k B hS ⟶ W)
-    (him : Space.IsImmersion B (Spec (.of k)) hS
+    [HasBinaryProducts (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)]
+    {W : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS} (a : affineLineChart k B hS ⟶ W)
+    (him : AlgebraicGeometry.Space.IsImmersion B (Spec (.of k)) hS
       (prod.lift (quotientSpaceMap k B hS) (yoneda.map a))) :
-    AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hS).map
+    AlgebraicGeometry.IsImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map
       (prod.lift (chartSource k B hS) (chartTarget k B hS ≫ a))) := by
   set Q := MorphismProperty.inverseImage (@AlgebraicGeometry.IsImmersion.{u})
-    (BigFppfOver.toScheme B (Spec (.of k)) hS) with hQdef
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS) with hQdef
   have _ : MorphismProperty.IsStableUnderBaseChange Q.presheaf :=
     MorphismProperty.relative_isStableUnderBaseChange Q
-  have hpb := Space.quotientMap_isPullback B (Spec (.of k)) hS
+  have hpb := AlgebraicGeometry.Space.quotientMap_isPullback B (Spec (.of k)) hS
     (chartSource k B hS) (chartTarget k B hS)
   have hYoneda : Q.presheaf (prod.lift (yoneda.map (chartSource k B hS))
       (yoneda.map (chartTarget k B hS) ≫ yoneda.map a)) :=
@@ -595,7 +595,7 @@ theorem isImmersion_relation_prod_lift
   set r : relationChart k B hS ⟶ Limits.prod (affineLineChart k B hS) W :=
     prod.lift (chartSource k B hS) (chartTarget k B hS ≫ a) with hr
   have hYonedaMap : Q.presheaf (yoneda.map r) := by
-    set e := PreservesLimitPair.iso (yoneda (C := BigFppfOver B (Spec (.of k)) hS))
+    set e := PreservesLimitPair.iso (yoneda (C := AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS))
       (affineLineChart k B hS) W with he
     have hcomm : yoneda.map r ≫ e.hom =
         prod.lift (yoneda.map (chartSource k B hS))
@@ -619,9 +619,9 @@ is what `not_isImmersion_of_relation_factorizations` refutes.
 
 As for the descent step, algebraicity of the quotient sheaf is not assumed. -/
 theorem not_isImmersion_prod_lift
-    [HasBinaryProducts (BigFppfOver B (Spec (.of k)) hS)]
-    {W : BigFppfOver B (Spec (.of k)) hS} (a : affineLineChart k B hS ⟶ W) :
-    ¬ Space.IsImmersion B (Spec (.of k)) hS
+    [HasBinaryProducts (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)]
+    {W : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS} (a : affineLineChart k B hS ⟶ W) :
+    ¬ AlgebraicGeometry.Space.IsImmersion B (Spec (.of k)) hS
       (prod.lift (quotientSpaceMap k B hS) (yoneda.map a)) := by
   intro him
   refine not_isImmersion_of_relation_factorizations k B hS
@@ -653,18 +653,18 @@ of finite type; and it is quasi-compact because its source is quasi-compact and 
 is quasi-separated. -/
 theorem isFiniteType_quotientSpaceMap (hchar : (2 : k) ≠ 0)
     (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsFiniteType B (Spec (.of k)) hS (quotientSpaceMap k B hS) := by
+    AlgebraicGeometry.Space.IsFiniteType B (Spec (.of k)) hS (quotientSpaceMap k B hS) := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have hXalg := isAlgebraicSpace_quotientSpace k B hS hchar
   have hXqs := isAbsolutelyQuasiSeparated_quotientSpace k B hS hchar hZ
   refine ⟨?_, ?_⟩
-  · exact Space.isLocallyOfFiniteType_of_isEtale B (Spec (.of k)) hS hXalg
-      (Space.isEtale_of_presheaf_etale B (Spec (.of k)) hS
-        (Space.quotientMap_etale B (Spec (.of k)) hS _ _
-          (Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
+  · exact AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale B (Spec (.of k)) hS hXalg
+      (AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (Spec (.of k)) hS
+        (AlgebraicGeometry.Space.quotientMap_etale B (Spec (.of k)) hS _ _
+          (AlgebraicGeometry.Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
             (chartSource k B hS) (chartTarget k B hS) hXalg)))
-  · exact Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS hZ hXalg hXqs
-      (Space.isQuasiCompactSpace_yoneda_obj B (Spec (.of k)) hS
+  · exact AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS hZ hXalg hXqs
+      (AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj B (Spec (.of k)) hS
         (Scheme.compactSpace_of_isAffine _)) _
 
 include hS in
@@ -677,23 +677,23 @@ of `𝔸ⁿ_X = X ⨯ 𝔸ⁿ_k`, so a morphism `j` over `X` is `prod.lift` of t
 refutes that. -/
 theorem not_isImmersion_affineSpaceOver_quotientSpaceMap (n : ℕ)
     (j : yoneda.obj (affineLineChart k B hS) ⟶
-      Space.affineSpaceOver B (Spec (.of k)) hS (quotientSpace k B hS) n)
+      AlgebraicGeometry.Space.affineSpaceOver B (Spec (.of k)) hS (quotientSpace k B hS) n)
     (hj : j ≫ prod.fst = quotientSpaceMap k B hS) :
-    ¬ Space.IsImmersion B (Spec (.of k)) hS j := by
-  have : HasBinaryProducts (BigFppfOver B (Spec (.of k)) hS) :=
+    ¬ AlgebraicGeometry.Space.IsImmersion B (Spec (.of k)) hS j := by
+  have : HasBinaryProducts (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS) :=
     CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
   intro him
   have _ : MorphismProperty.RespectsIso (MorphismProperty.presheaf
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsImmersion.{u})
-        (BigFppfOver.toScheme B (Spec (.of k)) hS))) :=
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS))) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso
   -- Affine `n`-space over `Spec k`, as an object of the site, represents the second factor.
-  set W : BigFppfOver B (Spec (.of k)) hS :=
-    BigFppfOver.mk B (Spec (.of k)) hS (contains_affineSpace k B hS n)
+  set W : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+    AlgebraicGeometry.BigFppfOver.mk B (Spec (.of k)) hS (contains_affineSpace k B hS n)
       (AffineSpace.over (ULift.{u} (Fin n)) (Spec (.of k))).hom with hW
   have eW : points (Over.post B.inclusion)
       (Over.mk (AffineSpace.over (ULift.{u} (Fin n)) (Spec (.of k))).hom) ≅
-      yoneda.obj W := Space.pointsYonedaIso (Over.post B.inclusion) W
+      yoneda.obj W := AlgebraicGeometry.Space.pointsYonedaIso (Over.post B.inclusion) W
   -- Hence `j` is `prod.lift` of the chart with a morphism of the site.
   set a : affineLineChart k B hS ⟶ W := yoneda.preimage ((j ≫ prod.snd) ≫ eW.hom) with ha
   have hamap : yoneda.map a = (j ≫ prod.snd) ≫ eW.hom := yoneda.map_preimage _
@@ -742,23 +742,23 @@ the affine monomorphisms locally of finite type, proved outright in
 @[stacks 088W "the counterexample"]
 theorem exists_finiteType_affine_not_immersion_into_affineSpace
     (k : Type u) [Field k] (hchar : (2 : k) ≠ 0)
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
     (hZ : B.Contains (⊤_ Scheme.{u}))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    ∃ (Y : BigFppfOver B (Spec (.of k)) hS)
-      (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
+    ∃ (Y : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)
+      (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
       (f : yoneda.obj Y ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj Y) ∧
-      IsAlgebraicSpace B (Spec (.of k)) hS (yoneda.obj Y) ∧
-      IsAlgebraicSpace B (Spec (.of k)) hS X ∧
-      Space.IsFiniteType B (Spec (.of k)) hS f ∧
-      Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
-      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ Space.affineSpaceOver B (Spec (.of k)) hS X n),
-        j ≫ prod.fst = f → ¬ Space.IsImmersion B (Spec (.of k)) hS j := by
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).obj Y) ∧
+      AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS (yoneda.obj Y) ∧
+      AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS X ∧
+      AlgebraicGeometry.Space.IsFiniteType B (Spec (.of k)) hS f ∧
+      AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
+      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ AlgebraicGeometry.Space.affineSpaceOver B (Spec (.of k)) hS X n),
+        j ≫ prod.fst = f → ¬ AlgebraicGeometry.Space.IsImmersion B (Spec (.of k)) hS j := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have := isEtaleEquivalenceRelation_relation k B hS
   exact ⟨affineLineChart k B hS, quotientSpace k B hS, quotientSpaceMap k B hS,
-    inferInstance, isAlgebraicSpace_yoneda B (Spec (.of k)) hS _,
+    inferInstance, AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hS _,
     isAlgebraicSpace_quotientSpace k B hS hchar,
     isFiniteType_quotientSpaceMap k B hS hchar hZ,
     isAbsolutelyQuasiSeparated_quotientSpace k B hS hchar hZ,

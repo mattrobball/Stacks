@@ -104,7 +104,7 @@ theorem schemePullbackClass_picardClass_comap :
 end Pullback
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g]
 
 /-! ### Point classes -/
 
@@ -121,8 +121,8 @@ include g in
 theorem isEffectiveCartierDivisor_pointIdeal (x : ClosedPoint C) :
     Stacks.Divisors.IsEffectiveCartierDivisor (pointIdeal x) := by
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian g
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g x.property
-  exact isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing x.property
+  have := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g x.property
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing x.property
 
 /-- The class `[x]` in `Pic(C)` of a closed point. -/
 def pointClass (x : ClosedPoint C) : Stacks.Picard.ofScheme C :=
@@ -150,7 +150,7 @@ omit [IsAlgClosed Ω] [IsProper g] [Smooth g] in
 include g in
 /-- The curve `C` has topological Krull dimension at most one. -/
 theorem topologicalKrullDim_le_one : topologicalKrullDim C ≤ 1 :=
-  (IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := g)).le
+  (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := g)).le
 
 /-- **A closed point has degree one.** -/
 theorem picardDegree_pointClass (x : ClosedPoint C) :
@@ -161,7 +161,7 @@ theorem picardDegree_pointClass (x : ClosedPoint C) :
   let : Algebra Ω Γ(D.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of Ω)).inv ≫ (D.subschemeι ≫ g).appTop).hom.toAlgebra
   have : IsFinite (D.subschemeι ≫ g) :=
-    isFinite_divisorSubscheme Ω g (topologicalKrullDim_le_one g) D
+    AlgebraicGeometry.isFinite_divisorSubscheme Ω g (topologicalKrullDim_le_one g) D
   have hfin : Module.Finite Ω Γ(D.subscheme, ⊤) := by
     have hiso : Function.Surjective ((Scheme.ΓSpecIso (CommRingCat.of Ω)).inv).hom :=
       (ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (CommRingCat.of Ω)).inv)).surjective
@@ -170,7 +170,7 @@ theorem picardDegree_pointClass (x : ClosedPoint C) :
       exact RingHom.Finite.comp (Scheme.Hom.finite_appTop (D.subschemeι ≫ g))
         (RingHom.Finite.of_surjective _ hiso)
     exact h
-  have : IsIntegral D.subscheme :=
+  have : AlgebraicGeometry.IsIntegral D.subscheme :=
     StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible _ isIrreducible_singleton
   have hbij : Function.Bijective (algebraMap Ω Γ(D.subscheme, ⊤)) :=
     IsAlgClosed.ringHom_bijective_of_isIntegral _

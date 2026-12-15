@@ -88,7 +88,8 @@ canonical t-structure.
 * [Stacks Project, Tag 066U](https://stacks.math.columbia.edu/tag/066U)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -233,7 +234,7 @@ theorem isPerfect_of_distinguished
 
 section BoundedPerfectModules
 
-open ComplexShape HomologicalComplex
+open ComplexShape _root_.HomologicalComplex
 
 /-- A perfect module placed in any single degree gives a perfect object. -/
 private lemma isPerfect_singleFunctor_obj {R : Type u} [CommRing R]
@@ -901,7 +902,7 @@ private theorem isPerfect_of_biproduct_common
       (K ⊞ L) 0).2.1.mpr
       ⟨P, ⟨b, hPle⟩, fun n => ⟨hPfin n, hPproj n⟩, ⟨eP.symm⟩⟩
   have hKL :=
-    (_root_.PseudoCoherence.isPseudoCoherentFrom_and_pseudoCoherent_of_biproduct K L 0).2 hpseudo
+    (PseudoCoherence.isPseudoCoherentFrom_and_pseudoCoherent_of_biproduct K L 0).2 hpseudo
   exact ⟨isPerfect_of_retract biprod.inl biprod.fst biprod.inl_fst hKL.1 h,
     isPerfect_of_retract biprod.inr biprod.snd biprod.inr_snd hKL.2 h⟩
 
@@ -1071,3 +1072,4 @@ theorem isPerfect_iff_pseudoCoherent_and_finiteTorDimension
 end PseudoCoherenceAndTorDimension
 
 end StacksDraft.Perfect
+end Stacks

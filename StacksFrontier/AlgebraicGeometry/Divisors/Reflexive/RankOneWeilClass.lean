@@ -34,18 +34,20 @@ modules to `Cl(X)`, and it is injective.
 * [Stacks Project, Tag 0EBM](https://stacks.math.columbia.edu/tag/0EBM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- Invertibility on an open passes to a smaller open. -/
 theorem isInvertible_restrict_of_le {U V : X.Opens} (h : U ≤ V) (F : X.Modules)
     (hF : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
@@ -60,14 +62,14 @@ theorem isInvertible_restrict_of_le {U V : X.Opens} (h : U ≤ V) (F : X.Modules
 /-- **The class of an invertible restriction does not depend on the open subscheme**, among
 opens whose complement has codimension at least two. -/
 theorem weilClassOfCodimTwoInvertible_restrict_independent (F : X.Modules) (U V : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hFU) (hFV) :
     weilClassOfCodimTwoInvertible U hU (F.restrict U.ι) hFU =
       weilClassOfCodimTwoInvertible V hV (F.restrict V.ι) hFV := by
   have hW := two_le_codimension_compl_inf U V hU hV
   have key : ∀ (T : X.Opens) (hT : ∀ x : X, x ∉ T →
-        (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+        (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
       (hWT : U ⊓ V ≤ T) (hFT), weilClassOfCodimTwoInvertible (U ⊓ V) hW
         (F.restrict (U ⊓ V).ι) (isInvertible_restrict_of_le hWT F hFT) =
         weilClassOfCodimTwoInvertible T hT (F.restrict T.ι) hFT := by
@@ -97,7 +99,7 @@ def rankOneWeilClass (F : RankOneReflexiveModules X) : weilDivisorClassGroup X :
 /-- The Weil divisor class of a rank one coherent reflexive module is computed on *any* open
 subscheme whose complement has codimension at least two and on which it is invertible. -/
 theorem rankOneWeilClass_eq (F : RankOneReflexiveModules X) (U : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hFU) : rankOneWeilClass F = weilClassOfCodimTwoInvertible U hU (F.module.restrict U.ι) hFU :=
   weilClassOfCodimTwoInvertible_restrict_independent F.module _ U _ hU _ hFU
 
@@ -149,7 +151,7 @@ class of an invertible module on an open whose complement has codimension at lea
 theorem rankOneSkeletonToWeilClass_surjective_iff :
     Function.Surjective (rankOneSkeletonToWeilClass (X := X)) ↔
       ∀ c : weilDivisorClassGroup X, ∃ (U : X.Opens)
-        (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+        (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
         (L : U.toScheme.Modules) (hL : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
           U.toScheme.ringCatSheaf.property L), weilClassOfCodimTwoInvertible U hU L hL = c := by
   constructor
@@ -170,3 +172,4 @@ theorem rankOneSkeletonToWeilClass_surjective_iff :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

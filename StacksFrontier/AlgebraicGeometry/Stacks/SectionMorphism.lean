@@ -103,9 +103,10 @@ is in the library in any case, by way of the same half of Stacks 050H in
 * [Stacks Project, Tag 050T](https://stacks.math.columbia.edu/tag/050T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -189,7 +190,7 @@ theorem snd_isEquivalence_identityFst (pA : A ⥤ C) (pX : X ⥤ C) (F : X ⥤ A
 
 end CategoryTheory.TwoFibreProductOver
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Bicategory
+open CategoryTheory _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -499,3 +500,4 @@ theorem isQuasiSeparated_section (f : 𝒳 ⟶ 𝒯) (s : 𝒯 ⟶ 𝒳) (hs : N
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

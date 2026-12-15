@@ -135,14 +135,14 @@ theorem descHom_id (g : X ⟶ S) (M : S.Modules) :
 `AlgebraicGeometry.modulePullbackPseudofunctor`, written out. -/
 theorem pullHom_eq (g : X ⟶ S) (h : X' ⟶ X) {M N : S.Modules}
     (φ : (pullback g).obj M ⟶ (pullback g).obj N) :
-    pullHom (F := modulePullbackPseudofunctor) (M₁ := M) (M₂ := N) (f₁ := g) (f₂ := g)
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M) (M₂ := N) (f₁ := g) (f₂ := g)
         φ h (h ≫ g) (h ≫ g) rfl rfl =
       (pullbackComp h g).inv.app M ≫ (pullback h).map φ ≫ (pullbackComp h g).hom.app N :=
   rfl
 
 /-- The identity morphism of a pullback pulls back to the identity. -/
 theorem pullHom_id_eq (g : X ⟶ S) (h : X' ⟶ X) (N : S.Modules) :
-    pullHom (F := modulePullbackPseudofunctor) (M₁ := N) (M₂ := N) (f₁ := g) (f₂ := g)
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := N) (M₂ := N) (f₁ := g) (f₂ := g)
         (𝟙 ((pullback g).obj N)) h (h ≫ g) (h ≫ g) rfl rfl = 𝟙 _ := by
   change (pullbackComp h g).inv.app N ≫ (pullback h).map (𝟙 _) ≫
     (pullbackComp h g).hom.app N = 𝟙 _
@@ -163,7 +163,7 @@ This is the mate computation that the whole file rests on: `pullbackComp` conjug
 `AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv`. -/
 theorem descHom_pullHom (g : X ⟶ S) (h : X' ⟶ X) {M N : S.Modules}
     (φ : (pullback g).obj M ⟶ (pullback g).obj N) :
-    descHom (h ≫ g) (pullHom (F := modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
+    descHom (h ≫ g) (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
         (f₁ := g) (f₂ := g) φ h (h ≫ g) (h ≫ g) rfl rfl) =
       descHom g φ ≫ compHom g h N := by
   have key := unit_conjugateEquiv (CategoryTheory.Adjunction.comp
@@ -187,7 +187,7 @@ theorem exists_descHomComparison (g : X ⟶ S) (h : X' ⟶ X) (g' : X' ⟶ S) (h
     (N : S.Modules) :
     ∃ c : (pullback g ⋙ pushforward g).obj N ⟶ (pullback g' ⋙ pushforward g').obj N,
       (∀ {M : S.Modules} (φ : (pullback g).obj M ⟶ (pullback g).obj N),
-          descHom g' (pullHom (F := modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
+          descHom g' (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
             (f₁ := g) (f₂ := g) φ h g' g' hg' hg') = descHom g φ ≫ c) ∧
         (pullbackPushforwardAdjunction g').unit.app N =
           (pullbackPushforwardAdjunction g).unit.app N ≫ c := by
@@ -259,7 +259,7 @@ theorem locApp_pullHom (g : X ⟶ S) [IsOpenImmersion g] (h : X' ⟶ X) (g' : X'
     [IsOpenImmersion g'] (hg' : h ≫ g = g') {M N : S.Modules}
     (φ : (pullback g).obj M ⟶ (pullback g).obj N) (V : S.Opens) (hV : V ≤ g'.opensRange)
     (hVg : V ≤ g.opensRange) :
-    locApp g' (pullHom (F := modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
+    locApp g' (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M) (M₂ := N)
         (f₁ := g) (f₂ := g) φ h g' g' hg' hg') V hV = locApp g φ V hVg := by
   obtain ⟨c, hc₁, hc₂⟩ := exists_descHomComparison g h g' hg' N
   have := isIso_unitApp g' N V hV
@@ -365,13 +365,13 @@ This is the compatibility hypothesis that the gluing of morphisms consumes.  It 
 datum's `CategoryTheory.Pseudofunctor.DescentData.Hom.comm` for the open subscheme `V`, read
 through `Stacks.Descent.locApp_pullHom`. -/
 theorem locApp_descentDataHom_eq {M N : S.Modules}
-    (φ : (modulePullbackPseudofunctor.toDescentData f).obj M ⟶
-      (modulePullbackPseudofunctor.toDescentData f).obj N)
+    (φ : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).obj M ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).obj N)
     (i j : I) (V : S.Opens) (hVi : V ≤ (f i).opensRange) (hVj : V ≤ (f j).opensRange) :
     locApp (f i) (φ.hom i) V hVi = locApp (f j) (φ.hom j) V hVj := by
   have hVV : V ≤ V.ι.opensRange := by rw [Scheme.Opens.opensRange_ι]
   have key : ∀ (k : I) (hk : V ≤ (f k).opensRange), ∃ (hk' : V.toScheme ⟶ Y k)
-      (e : hk' ≫ f k = V.ι), locApp V.ι (pullHom (F := modulePullbackPseudofunctor)
+      (e : hk' ≫ f k = V.ι), locApp V.ι (pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor)
         (M₁ := M) (M₂ := N) (f₁ := f k) (f₂ := f k) (φ.hom k) hk' V.ι V.ι e e) V hVV =
           locApp (f k) (φ.hom k) V hk := fun k hk ↦ by
     have hfac := IsOpenImmersion.lift_fac (f k) V.ι fun _ ⟨y, hy⟩ ↦ hy ▸ hk y.property
@@ -379,7 +379,7 @@ theorem locApp_descentDataHom_eq {M N : S.Modules}
   obtain ⟨hi, hfi, ei⟩ := key i hVi
   obtain ⟨hj, hfj, ej⟩ := key j hVj
   have hcompat := ((Pseudofunctor.DescentData.subtypeCompatibleHomEquiv
-    modulePullbackPseudofunctor f).symm φ).property i j (Over.mk V.ι)
+    AlgebraicGeometry.modulePullbackPseudofunctor f).symm φ).property i j (Over.mk V.ι)
       (Over.homMk hi (by simpa using hfi)) (Over.homMk hj (by simpa using hfj))
       (Over.OverMorphism.ext (by simpa using hfi.trans hfj.symm))
   rw [← ei, ← ej]
@@ -485,7 +485,7 @@ This is the gluing half of Sheaves, Section 00AK for sheaves of modules over a s
 and together with `Stacks.Descent.faithful_toDescentData_of_iSup_opensRange_eq_top` it is the
 full faithfulness that Stacks 023E asserts. -/
 theorem full_toDescentData (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (modulePullbackPseudofunctor.toDescentData f).Full where
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).Full where
   map_surjective {M N} φ := by
     obtain ⟨θ, hθ, -⟩ := existsUnique_hom_of_locally (M := M) (N := N)
       (U := fun i ↦ (f i).opensRange) hf
@@ -507,7 +507,7 @@ theorem full_toDescentData (hf : ⨆ i, (f i).opensRange = ⊤) :
 `Stacks.Descent.full_toDescentData` with the faithfulness
 `Stacks.Descent.faithful_toDescentData_of_iSup_opensRange_eq_top`. -/
 noncomputable def fullyFaithfulToDescentData (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (modulePullbackPseudofunctor.toDescentData f).FullyFaithful :=
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).FullyFaithful :=
   haveI := full_toDescentData hf
   haveI := faithful_toDescentData_of_iSup_opensRange_eq_top f hf
   Functor.FullyFaithful.ofFullyFaithful _
@@ -521,14 +521,14 @@ here. -/
 @[stacks 023E "zariski_full_faithfulness"]
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_zariski
     (hf : ⨆ i, (f i).opensRange = ⊤) :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful :=
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful :=
   nonempty_fullyFaithful_canonicalDescentFunctor_of_fullyFaithful
     (fullyFaithfulToDescentData hf)
 
 /-- **The full faithfulness half of Stacks 023E**, for an open covering of a scheme in the form of
 an `AlgebraicGeometry.Scheme.OpenCover`. -/
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_openCover (𝒰 : Scheme.OpenCover.{v} S) :
-    Nonempty (canonicalDescentFunctor 𝒰.f).FullyFaithful :=
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor 𝒰.f).FullyFaithful :=
   nonempty_fullyFaithful_canonicalDescentFunctor_zariski 𝒰.iSup_opensRange
 
 end Full
@@ -542,7 +542,7 @@ is enough to check the descent of morphisms for the presieves of the Zariski pre
 `Stacks.Descent.full_toDescentData` together with the faithfulness in
 `StacksFrontier/AlgebraicGeometry/Descent/QuasiCoherent/Zariski.lean`. -/
 instance isPrestack_modulePullbackPseudofunctor :
-    modulePullbackPseudofunctor.{u}.IsPrestack Scheme.zariskiTopology.{u} :=
+    AlgebraicGeometry.modulePullbackPseudofunctor.{u}.IsPrestack Scheme.zariskiTopology.{u} :=
   Pseudofunctor.IsPrestack.of_precoverage (J := Scheme.zariskiPrecoverage.{u}) fun _ R hR ↦ by
     obtain ⟨_, _, f, rfl⟩ := R.exists_eq_ofArrows
     have : ∀ i, IsOpenImmersion (f i) := isOpenImmersion_of_mem_zariskiPrecoverage hR
@@ -556,9 +556,9 @@ theorem nonempty_fullyFaithful_qcohToDescentData {I : Type v} {Y : I → Scheme.
     {f : ∀ i, Y i ⟶ S} [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤) :
     Nonempty (qcohPseudofunctor.toDescentData f).FullyFaithful := by
   refine (Functor.FullyFaithful.nonempty_iff_map_bijective _).2 fun M N ↦ ?_
-  have hb := (Functor.FullyFaithful.nonempty_iff_map_bijective (canonicalDescentFunctor f)).1
+  have hb := (Functor.FullyFaithful.nonempty_iff_map_bijective (AlgebraicGeometry.canonicalDescentFunctor f)).1
     (nonempty_fullyFaithful_canonicalDescentFunctor_zariski hf) M N
-  have hcomp : ((canonicalDescentFunctor f).map : (M ⟶ N) → _) =
+  have hcomp : ((AlgebraicGeometry.canonicalDescentFunctor f).map : (M ⟶ N) → _) =
       homForget ∘ ((qcohPseudofunctor.toDescentData f).map : (M ⟶ N) → _) :=
     funext fun φ ↦ canonicalDescentFunctor_map_eq φ
   rw [hcomp] at hb

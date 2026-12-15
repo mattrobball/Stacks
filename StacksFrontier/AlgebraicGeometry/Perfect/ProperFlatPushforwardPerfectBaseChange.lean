@@ -76,9 +76,10 @@ composes the invertible map of [Stacks, Tag 0A1H] with unit constraints and with
 * [Stacks Project, Tag 0D4E](https://stacks.math.columbia.edu/tag/0D4E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex derivedPullbackNatTrans
   derivedPullbackTensorIso)
@@ -89,6 +90,7 @@ open Stacks.Cohomology.PerfectPushforward (structureComplex)
 universe u
 
 namespace AlgebraicGeometry.ProperFlatBaseChange
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -98,7 +100,7 @@ attribute [local implicit_reducible] structureSheafRing
 
 /-- **The left unit constraint `𝒪_X ⊗^L E ≅ E`** of [Stacks, Tag 0FPT], with `𝒪_X` spelled as the
 complex `Stacks.Cohomology.PerfectPushforward.structureComplex`. -/
-def structureComplexTensorIso (X : Scheme.{u}) (E : DerivedCategory X.Modules) :
+def structureComplexTensorIso (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules) :
     ((derivedTensorProductFunctor X.sheaf).obj
       (DerivedCategory.Q.obj (structureComplex X))).obj E ≅ E :=
   ((derivedTensorProductFunctor X.sheaf).mapIso
@@ -107,7 +109,7 @@ def structureComplexTensorIso (X : Scheme.{u}) (E : DerivedCategory X.Modules) :
     Stacks.RingedSpace.derivedTensorLeftUnitIso X.toRingedSpace E
 
 /-- **`𝒪_X` in degree zero is a perfect object of `D(𝒪_X)`.** -/
-theorem isPerfect_structureComplex (X : Scheme.{u}) :
+theorem isPerfect_structureComplex (X : AlgebraicGeometry.Scheme.{u}) :
     RingedSpace.IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj (structureComplex X)) :=
   RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} (X := X.toRingedSpace)
     (E := (HomologicalComplex.single (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)
@@ -137,15 +139,15 @@ S' --g---> S
 
 the canonical map `Lg^*Rf_*E ⟶ Rf'_*L(g')^*E` of [Stacks, Tag 08HY] is an isomorphism. -/
 theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
-    (hflat : Flat f) (E : DerivedCategory X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
+    (hflat : AlgebraicGeometry.Flat f) (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
     RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforward f.toLRSHom.toShHom).obj E) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),
         IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
           g.toLRSHom.toShHom (comp_toShHom_of_comm hsq.w) E) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have := hproper
   have := hflat
   obtain ⟨hperf, hbc⟩ :=
@@ -194,12 +196,12 @@ theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat
 of finite presentation and an `𝒪_X`-module `ℱ` of finite presentation, flat over `S`, the object
 `Rf_*ℱ` of `D(𝒪_S)` is perfect. -/
 theorem isPerfect_derivedPushforward_module
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F)) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have := hproper
   exact Stacks.Perfect.BoundedLocallyFreeComplexes.isPerfect_of_iso
     ((derivedPushforward f.toLRSHom.toShHom).mapIso
@@ -213,16 +215,16 @@ theorem isPerfect_derivedPushforward_module
 presentation and an `𝒪_X`-module `ℱ` of finite presentation, flat over `S`, the objects `Lg^*Rf_*ℱ`
 and `Rf'_*(g')^*ℱ` of `D(𝒪_{S'})` are isomorphic. -/
 theorem nonempty_derivedPullback_derivedPushforward_module_iso
-    {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F)) ≅
       (derivedPushforward f'.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X'.Modules 0).obj
-          ((Scheme.Modules.pullback g').obj F))) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+          ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))) := by
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have := hproper
   have hT := (isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap f hf
       (DerivedCategory.Q.obj (structureComplex X))
@@ -238,7 +240,7 @@ theorem nonempty_derivedPullback_derivedPushforward_module_iso
             g'.toLRSHom.toShHom)).app _ ≪≫
         structureComplexTensorIso X' _ ≪≫
         DerivedCategory.Q.mapIso
-          ((HomologicalComplex.singleMapHomologicalComplex (Scheme.Modules.pullback g')
+          ((HomologicalComplex.singleMapHomologicalComplex (AlgebraicGeometry.Scheme.Modules.pullback g')
             (ComplexShape.up ℤ) 0).app F))⟩
 
 /-- **The canonical base-change map of [Stacks, Tag 0B91], clause (2), is invertible**, granted the
@@ -247,7 +249,7 @@ finite presentation and an `𝒪_X`-module `ℱ` of finite presentation, flat ov
 `Lg^*Rf_*ℱ ⟶ Rf'_*L(g')^*ℱ ⟶ Rf'_*(g')^*ℱ` — the map of [Stacks, Tag 08HY] followed by `Rf'_*` of
 the derived-to-ordinary comparison — is an isomorphism. -/
 theorem isIso_derivedBaseChangeComp_module
-    (h079Uunit : ∀ {Y' Y : RingedSpace.{u, u}} (h : Y' ⟶ Y),
+    (h079Uunit : ∀ {Y' Y : AlgebraicGeometry.RingedSpace.{u, u}} (h : Y' ⟶ Y),
       ∃ η : (derivedPullback h).obj (@MonoidalCategoryStruct.tensorUnit _ _
           (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
             Y.sheaf).toMonoidalCategoryStruct) ≅
@@ -263,13 +265,13 @@ theorem isIso_derivedBaseChangeComp_module
               (@MonoidalCategoryStruct.leftUnitor _ _
                 (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
                   Y'.sheaf).toMonoidalCategoryStruct ((derivedPullback h).obj K)).hom)
-    {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsIso (derivedBaseChangeComp f g f' g' hsq.w (DerivedCategory.Q.obj (singleDegreeComplex F))
       (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj (singleDegreeComplex F)))
       ((derivedPullbackNatTrans g'.toLRSHom.toShHom).app (singleDegreeComplex F))) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have := hproper
   let U := @MonoidalCategoryStruct.tensorUnit _ _
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
@@ -359,7 +361,7 @@ and its formation commutes with arbitrary base change: for every cartesian squar
 `Lg^*Rf_*ℱ ⟶ Rf'_*(g')^*ℱ` — the map of [Stacks, Tag 08HY] followed by `Rf'_*` of the
 derived-to-ordinary comparison `L(g')^*ℱ ⟶ (g')^*ℱ` — is an isomorphism. -/
 theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeComp_of_isFlatOver
-    (h079Uunit : ∀ {Y' Y : RingedSpace.{u, u}} (h : Y' ⟶ Y),
+    (h079Uunit : ∀ {Y' Y : AlgebraicGeometry.RingedSpace.{u, u}} (h : Y' ⟶ Y),
       ∃ η : (derivedPullback h).obj (@MonoidalCategoryStruct.tensorUnit _ _
           (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
             Y.sheaf).toMonoidalCategoryStruct) ≅
@@ -375,12 +377,12 @@ theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeComp_of_isFlatOv
               (@MonoidalCategoryStruct.leftUnitor _ _
                 (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
                   Y'.sheaf).toMonoidalCategoryStruct ((derivedPullback h).obj K)).hom)
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).obj
           (DerivedCategory.Q.obj (singleDegreeComplex F))) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),
         IsIso (derivedBaseChangeComp f g f' g' hsq.w (DerivedCategory.Q.obj (singleDegreeComplex F))
           (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj
@@ -393,3 +395,4 @@ theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeComp_of_isFlatOv
 end AlgebraicGeometry.ProperFlatBaseChange
 
 end
+end Stacks

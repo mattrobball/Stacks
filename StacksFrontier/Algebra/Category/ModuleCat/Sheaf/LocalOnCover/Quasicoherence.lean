@@ -137,7 +137,7 @@ theorem hasGlobalPresentation_map (M : SheafOfModules.{t} R)
         (SheafOfModules.unit R'))
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, t, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u, v, w, t, max u v w} (F₀.obj M)) :
-    M.HasGlobalPresentation → (F₀.obj M).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation M) → (Stacks.SheafOfModules.HasGlobalPresentation (F₀.obj M)) := by
   classical
   let : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
   rintro ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩
@@ -212,7 +212,7 @@ private theorem hasGlobalPresentation_iteratedSlice
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{t} R)
     (U : C) (f : Over U) :
-    ((M.over U).over f).HasGlobalPresentation → (M.over f.left).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation ((M.over U).over f)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over f.left)) := by
   let E := Over.iteratedSliceEquiv f
   let ψ : (R.over f.left) ⟶
       (E.inverse.sheafPushforwardContinuous RingCat (J.over _) ((J.over _).over _)).obj
@@ -241,7 +241,7 @@ private theorem hasGlobalPresentation_iteratedSlice
         (F₀.obj ((M.over U).over f)) :=
     pushforwardUliftIso.{max u v, v, w, t, max (max u v) v w} ψ ((M.over U).over f)
   intro h
-  have h' : (e₀.inverse.obj ((M.over U).over f)).HasGlobalPresentation :=
+  have h' : (Stacks.SheafOfModules.HasGlobalPresentation (e₀.inverse.obj ((M.over U).over f))) :=
     hasGlobalPresentation_map (F₀ := F₀) (F := F) ((M.over U).over f) hη₁ hηM h
   rw [← iteratedSliceBackward_obj_eq M U f] at h'
   exact SheafOfModules.HasGlobalPresentation.of_iso (e₀.unitIso.app (M.over f.left)).symm h'
@@ -251,7 +251,7 @@ private theorem hasGlobalPresentation_iteratedSlice_symm
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{t} R)
     (U : C) (f : Over U) :
-    (M.over f.left).HasGlobalPresentation → ((M.over U).over f).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over f.left)) → (Stacks.SheafOfModules.HasGlobalPresentation ((M.over U).over f)) := by
   let E := Over.iteratedSliceEquiv f
   let φ : ((R.over U).over f) ⟶
       (E.functor.sheafPushforwardContinuous RingCat ((J.over U).over f)
@@ -280,7 +280,7 @@ private theorem hasGlobalPresentation_iteratedSlice_symm
         (F₀.obj (M.over f.left)) :=
     pushforwardUliftIso.{max u v, v, w, t, max (max u v) v w} φ (M.over f.left)
   intro h
-  have h' : (F₀.obj (M.over f.left)).HasGlobalPresentation :=
+  have h' : (Stacks.SheafOfModules.HasGlobalPresentation (F₀.obj (M.over f.left))) :=
     hasGlobalPresentation_map (F₀ := F₀) (F := F) (M.over f.left) hη₁ hηM h
   rwa [iteratedSliceBackward_obj_eq M U f] at h'
 
@@ -291,11 +291,11 @@ theorem overFunctor_preservesColimits
     (R : Sheaf J RingCat.{w}) (U : C) : PreservesColimitsOfSize.{max u v w t, max u v w t}
     (SheafOfModules.overFunctor.{max u v w t} R U) := by
   have : HasSheafify J AddCommGrpCat.{max u v w t} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w t, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w t, v, u} J
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w t} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w t, u, v} J
   have : HasSheafify (J.over U) AddCommGrpCat.{max u v w t} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w t, v, max u v} (J.over U)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w t, v, max u v} (J.over U)
   have : (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v w t} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w t,
       max u v, v} (J.over U)
@@ -318,7 +318,7 @@ theorem hasGlobalPresentation_overMap
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{t} R)
     {X Y : C} (f : X ⟶ Y) :
-    (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X)) := by
   let T : Over Y := Over.mk f
   let R' := R.over Y
   let φ : R'.over T ⟶ (Over.forget T).sheafPushforwardContinuous RingCat
@@ -349,8 +349,8 @@ theorem hasGlobalPresentation_overMap
 private theorem isQuasicoherentOnSite_of_hasGlobalPresentation'
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{t} R)
-    (U : C) (hM : (M.over U).HasGlobalPresentation) :
-    (M.over U).IsQuasicoherentOnSite := by
+    (U : C) (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over U))) :
+    (IsQuasicoherentOnSite (M.over U)) := by
   constructor
   intro f
   let T : Over U := Over.mk (𝟙 U)
@@ -371,8 +371,8 @@ The universe of the module sections is independent of the universe of the coeffi
 theorem isQuasicoherent_over
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{t} R)
-    (hM : M.IsQuasicoherentOnSite) (U : C) :
-    (M.over U).IsQuasicoherentOnSite := by
+    (hM : (IsQuasicoherentOnSite M)) (U : C) :
+    (IsQuasicoherentOnSite (M.over U)) := by
   constructor
   intro f
   obtain ⟨I, V, g, hcover, hpres⟩ := hM.locally_hasGlobalPresentation f.left
@@ -390,9 +390,9 @@ is `Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherent
 module universe freed. -/
 theorem isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite'
     (M : SheafOfModules.{t} R) :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, (M.over (U i)).IsQuasicoherentOnSite := by
+        ∀ i : I, (IsQuasicoherentOnSite (M.over (U i))) := by
   classical
   constructor
   · intro hM
@@ -411,7 +411,7 @@ theorem isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite'
         (hcover i Z)
     let Z : (Σ i : I, Σ f : Over (U i), K i f) → C := fun k => (Y k.1 k.2.1 k.2.2).left
     have hZ : J.CoversTop Z := GrothendieckTopology.CoversTop.over hU hY
-    have hpres' : ∀ k, (M.over (Z k)).HasGlobalPresentation := fun k =>
+    have hpres' : ∀ k, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (Z k))) := fun k =>
       hasGlobalPresentation_iteratedSlice M (U k.1) (Y k.1 k.2.1 k.2.2)
         (hpres k.1 k.2.1 k.2.2)
     refine ⟨fun W => ?_⟩
@@ -435,13 +435,13 @@ presentation.  This is
 module universe freed. -/
 theorem isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation'
     (M : SheafOfModules.{t} R) :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, (M.over (U i)).HasGlobalPresentation := by
+        ∀ i : I, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (U i))) := by
   classical
   constructor
   · intro hM
-    let T : Set C := {V | (M.over V).HasGlobalPresentation}
+    let T : Set C := {V | (Stacks.SheafOfModules.HasGlobalPresentation (M.over V))}
     let U : T → C := fun i => i.val
     refine ⟨T, U, ?_, fun i => i.property⟩
     intro W
@@ -459,9 +459,9 @@ theorem isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation'
 restriction to each member of some covering family of the final object is quasi-coherent. -/
 @[stacks 03DN "quasi_coherent"]
 theorem isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, (M.over (U i)).IsQuasicoherentOnSite :=
+        ∀ i : I, (IsQuasicoherentOnSite (M.over (U i))) :=
   isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite' M
 
 /-- **Stacks 03DN, quasi-coherence.** A sheaf of modules is quasi-coherent if and only if its
@@ -469,9 +469,9 @@ restriction to each member of some covering family of the final object has a glo
 presentation. -/
 @[stacks 03DN "quasi_coherent"]
 theorem isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, (M.over (U i)).HasGlobalPresentation :=
+        ∀ i : I, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (U i))) :=
   isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation' M
 
 end Stacks.SheafOfModules

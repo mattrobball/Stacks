@@ -31,7 +31,7 @@ cohomology sheaf is the module in degree `n` and a zero object in every other de
 def singleQuasiCoherent (F : X.Modules) (hF : F.IsQuasicoherent) (n : ℤ) :
     quasiCoherentDerivedCategory X :=
   ⟨(DerivedCategory.singleFunctor X.Modules n).obj F, fun i => by
-    have := containsZero_isQuasicoherent X
+    have := AlgebraicGeometry.containsZero_isQuasicoherent X
     rcases lt_trichotomy i n with h | rfl | h
     · exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_isZero
         (DerivedCategory.isZero_of_isGE ((DerivedCategory.singleFunctor X.Modules n).obj F) n i h)

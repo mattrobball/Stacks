@@ -165,18 +165,18 @@ theorem leftDerived_zero_map_augmentationShortComplex_f :
 /-- **The connecting map `Tor₁^R(N, Λ) → Tor₀^R(I, Λ)` is an isomorphism**: `Tor₁^R(R, Λ) = 0`
 since `R` is projective, and `Tor₀^R(I, Λ) → Tor₀^R(R, Λ)` is zero. -/
 theorem isIso_leftDerivedδ_augmentationShortComplex :
-    IsIso ((coinvariantsFunctor Λ G).leftDerivedδ
-      (shortExact_augmentationShortComplex p hp hker) 0) := by
-  have h₁ := (coinvariantsFunctor Λ G).leftDerived_exact_δ₁
-    (shortExact_augmentationShortComplex p hp hker) 0
-  have h₂ := (coinvariantsFunctor Λ G).leftDerived_exact_δ₂
-    (shortExact_augmentationShortComplex p hp hker) 0
-  have : Mono ((coinvariantsFunctor Λ G).leftDerivedδ
-      (shortExact_augmentationShortComplex p hp hker) 0) :=
+    IsIso ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G)
+      (shortExact_augmentationShortComplex p hp hker) 0)) := by
+  have h₁ := (CategoryTheory.Functor.leftDerived_exact_δ₁ (coinvariantsFunctor Λ G)
+    (shortExact_augmentationShortComplex p hp hker) 0)
+  have h₂ := (CategoryTheory.Functor.leftDerived_exact_δ₂ (coinvariantsFunctor Λ G)
+    (shortExact_augmentationShortComplex p hp hker) 0)
+  have : Mono ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G)
+      (shortExact_augmentationShortComplex p hp hker) 0)) :=
     h₁.mono_g (IsZero.eq_of_src ((coinvariantsFunctor Λ G).isZero_leftDerived_obj_projective_succ 0
       (ModuleCat.of (CompletedGroupAlgebra Λ G) (CompletedGroupAlgebra Λ G))) _ _)
-  have : Epi ((coinvariantsFunctor Λ G).leftDerivedδ
-      (shortExact_augmentationShortComplex p hp hker) 0) :=
+  have : Epi ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G)
+      (shortExact_augmentationShortComplex p hp hker) 0)) :=
     h₂.epi_f (leftDerived_zero_map_augmentationShortComplex_f p hker)
   exact isIso_of_mono_of_epi _
 
@@ -187,15 +187,15 @@ def torOneIso :
     ((coinvariantsFunctor Λ G).leftDerived 1).obj N ≅
       (coinvariantsFunctor Λ G).obj (augmentationIdealModule Λ G) :=
   haveI := isIso_leftDerivedδ_augmentationShortComplex p hp hker
-  asIso ((coinvariantsFunctor Λ G).leftDerivedδ
-      (shortExact_augmentationShortComplex p hp hker) 0) ≪≫
+  asIso ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G)
+      (shortExact_augmentationShortComplex p hp hker) 0)) ≪≫
     (coinvariantsFunctor Λ G).leftDerivedZeroIsoSelf.app _
 
 /-- The inverse of `torOneIso`, followed by the connecting map, is the identification
 `Λ ⊗_R I = Tor₀^R(I, Λ)`. -/
 theorem torOneIso_inv_comp_leftDerivedδ :
     (torOneIso p hp hker).inv ≫
-        (coinvariantsFunctor Λ G).leftDerivedδ (shortExact_augmentationShortComplex p hp hker) 0 =
+        (CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G) (shortExact_augmentationShortComplex p hp hker) 0) =
       (coinvariantsFunctor Λ G).leftDerivedZeroIsoSelf.inv.app _ := by
   have := isIso_leftDerivedδ_augmentationShortComplex p hp hker
   simp [torOneIso]
@@ -203,7 +203,7 @@ theorem torOneIso_inv_comp_leftDerivedδ :
 /-- The connecting map sends `torOneMk x` (below) to the class of `x` in `Tor₀^R(I, Λ)`. -/
 theorem leftDerivedδ_torOneIso_inv_apply (x : (coinvariantsFunctor Λ G).obj
     (augmentationIdealModule Λ G)) :
-    ((coinvariantsFunctor Λ G).leftDerivedδ (shortExact_augmentationShortComplex p hp hker) 0).hom
+    ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G) (shortExact_augmentationShortComplex p hp hker) 0)).hom
         ((torOneIso p hp hker).inv.hom x) =
       ((coinvariantsFunctor Λ G).leftDerivedZeroIsoSelf.inv.app _).hom x := by
   rw [← torOneIso_inv_comp_leftDerivedδ p hp hker]
@@ -285,13 +285,13 @@ theorem leftDerived_map_torOneMk {N' : ModuleCat.{u} (CompletedGroupAlgebra Λ G
     (u : N ⟶ N') (hu : p ≫ u = p') (x : augmentationIdealModule Λ G) :
     (((coinvariantsFunctor Λ G).leftDerived 1).map u).hom (torOneMk p hp hker x) =
       torOneMk p' hp' hker' x := by
-  have nat := (coinvariantsFunctor Λ G).leftDerivedδ_naturality
+  have nat := (CategoryTheory.Functor.leftDerivedδ_naturality (coinvariantsFunctor Λ G)
     (shortExact_augmentationShortComplex p hp hker)
     (shortExact_augmentationShortComplex p' hp' hker')
-    (augmentationShortComplexMap p hker hker' u hu) 0
+    (augmentationShortComplexMap p hker hker' u hu) 0)
   have := isIso_leftDerivedδ_augmentationShortComplex p' hp' hker'
   have hinj := (ModuleCat.mono_iff_injective _).1 (inferInstance : Mono
-    ((coinvariantsFunctor Λ G).leftDerivedδ (shortExact_augmentationShortComplex p' hp' hker') 0))
+    ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor Λ G) (shortExact_augmentationShortComplex p' hp' hker') 0)))
   refine hinj ?_
   refine (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom nat) (torOneMk p hp hker x)).trans ?_
   refine (congrArg (((coinvariantsFunctor Λ G).leftDerived 0).map (𝟙 _)).hom

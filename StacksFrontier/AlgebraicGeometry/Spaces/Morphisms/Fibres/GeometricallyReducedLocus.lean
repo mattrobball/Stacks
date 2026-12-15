@@ -75,30 +75,32 @@ which is surjective and étale by `CategoryTheory.OverShriek.relative_relocalize
 * [Stacks Project, Tag 0DMS](https://stacks.math.columbia.edu/tag/0DMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level input: Stacks 0579 for a morphism of affine schemes -/
 
 /-- The base of an affine finite-type model is locally Noetherian, being of finite type over
 `ℤ`. -/
 private theorem isLocallyNoetherian_base_finiteTypeAffineModel
-    {P : MorphismProperty Scheme.{u}} {X S : Scheme.{u}} {f : X ⟶ S}
-    (m : FiniteTypeAffineModel P f) : IsLocallyNoetherian m.S₀ := by
-  let _ : IsAffine m.S₀ := m.base_affine
-  let _ : LocallyOfFiniteType (terminal.from m.S₀) := m.base_locallyOfFiniteType
-  let e : Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
-  let g : m.S₀ ⟶ Spec (.of (ULift.{u} ℤ)) := terminal.from m.S₀ ≫ e.inv
-  let _ : LocallyOfFiniteType g := by dsimp [g]; infer_instance
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (m : FiniteTypeAffineModel P f) : AlgebraicGeometry.IsLocallyNoetherian m.S₀ := by
+  let _ : AlgebraicGeometry.IsAffine m.S₀ := m.base_affine
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (terminal.from m.S₀) := m.base_locallyOfFiniteType
+  let e : AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
+  let g : m.S₀ ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) := terminal.from m.S₀ ≫ e.inv
+  let _ : AlgebraicGeometry.LocallyOfFiniteType g := by dsimp [g]; infer_instance
   let _ : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv (R := ℤ)).symm
-  exact LocallyOfFiniteType.isLocallyNoetherian g
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
 
 /-- **Stacks 0579 for a morphism of affine schemes.** For a morphism `g : X ⟶ S` of finite
 presentation between affine schemes the set of points of `S` whose fibre is geometrically
@@ -109,15 +111,15 @@ over a base of finite type over `ℤ`, hence of finite presentation over a local
 base; the locus commutes with base change by Stacks 0576, and the affine Noetherian case of
 Stacks 0579 together with Stacks 054I finishes the argument. -/
 @[ega "IV 9.7.7" "(iii), special case"]
-theorem isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_source {X S : Scheme.{u}}
-    (g : X ⟶ S) [IsAffine X] [IsAffine S] (hg : FinitePresentation g) :
-    IsLocallyConstructible {y : S | GeometricallyReduced (g.fiberToSpecResidueField y)} := by
+theorem isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_source {X S : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (hg : FinitePresentation g) :
+    IsLocallyConstructible {y : S | AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField y)} := by
   let m := finiteTypeAffineModel g hg
-  let _ : IsAffine m.X₀ := m.source_affine
-  let _ : IsAffine m.S₀ := m.base_affine
-  let _ : LocallyOfFiniteType m.f₀ := m.locallyOfFiniteType
-  let _ : QuasiCompact m.f₀ := m.quasiCompact
-  let _ : IsLocallyNoetherian m.S₀ := isLocallyNoetherian_base_finiteTypeAffineModel m
+  let _ : AlgebraicGeometry.IsAffine m.X₀ := m.source_affine
+  let _ : AlgebraicGeometry.IsAffine m.S₀ := m.base_affine
+  let _ : AlgebraicGeometry.LocallyOfFiniteType m.f₀ := m.locallyOfFiniteType
+  let _ : AlgebraicGeometry.QuasiCompact m.f₀ := m.quasiCompact
+  let _ : AlgebraicGeometry.IsLocallyNoetherian m.S₀ := isLocallyNoetherian_base_finiteTypeAffineModel m
   rw [geometricallyReduced_fiber_set_eq_preimage_of_isPullback m.f₀ g m.toSource m.toBase
     m.isPullback]
   exact isLocallyConstructible_preimage _
@@ -128,12 +130,12 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on a big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_geometricallyReducedLocus
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -158,7 +160,7 @@ private theorem isSurjective_of_isPullback_yoneda
     {f' : yoneda.obj R ⟶ yoneda.obj V} {g' : yoneda.obj R ⟶ F}
     (sq : IsPullback f' g' g f) (hg : IsSurjective B S hS g) : IsSurjective B S hS g' := by
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact (surjective_iff_surjective_pointsMap B S hS F hF R g').1
@@ -176,7 +178,7 @@ morphism of the big fppf site over `S`. -/
 private noncomputable abbrev fieldBase : B.obj p.contained ⟶ B.obj hS := ⟨p.toBase⟩
 
 /-- The final object of the big fppf site over the field spectrum of a field-valued point. -/
-private noncomputable abbrev fieldFinal : BigFppfOver B (Spec (.of p.carrier)) p.contained :=
+private noncomputable abbrev fieldFinal : BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained :=
   Over.mk (𝟙 (B.obj p.contained))
 
 /-- The section of `h_U` presenting a field-valued point, read as a morphism out of the image
@@ -192,8 +194,8 @@ private theorem fibreBaseHom_left : (fibreBaseHom B S hS p).left = p.value.left 
 site over the field spectrum: the fibre product `A ×_U Spec κ` formed over `S`, reindexed over
 `Spec κ`. -/
 private noncomputable def fibreObject :
-    BigFppfOver B (Spec (.of p.carrier)) p.contained :=
-  OverShriek.restrictReindex (fieldBase B S hS p)
+    BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained :=
+  CategoryTheory.OverShriek.restrictReindex (fieldBase B S hS p)
     (pullback.snd hAU (fibreBaseHom B S hS p))
 
 /-- The structure morphism of the fibre object is the second projection of the fibre product
@@ -210,10 +212,10 @@ private theorem map_fibreObject_hom :
 sections of a restriction with sections of the original, to the morphism of the site presenting
 the field-valued point. -/
 private theorem restrictYonedaEquiv_restrictedSection :
-    OverShriek.restrictYonedaEquiv (fieldBase B S hS p) (fieldFinal B S hS p) (yoneda.obj U)
+    CategoryTheory.OverShriek.restrictYonedaEquiv (fieldBase B S hS p) (fieldFinal B S hS p) (yoneda.obj U)
         (restrictedSection B S hS (yoneda.obj U) p.contained (fieldBase B S hS p) p.value) =
       yoneda.map (fibreBaseHom B S hS p) := by
-  unfold OverShriek.restrictYonedaEquiv restrictedSection
+  unfold CategoryTheory.OverShriek.restrictYonedaEquiv restrictedSection
   rw [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_eq, yonedaEquiv_yoneda_map]
   exact Over.OverMorphism.ext rfl
 
@@ -222,12 +224,12 @@ The fibre product of the restriction of `h_A ⟶ h_U` with the tautological sect
 restriction of `h_U` is represented by the fibre object. -/
 private theorem exists_isPullback_fibreObject :
     ∃ (c : yoneda.obj (fibreObject B S hS hAU p) ⟶
-        (OverShriek.relocalizeRestrict (fieldBase B S hS p)).obj (yoneda.obj A))
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).obj (yoneda.obj A))
       (d : yoneda.obj (fibreObject B S hS hAU p) ⟶ yoneda.obj (fieldFinal B S hS p)),
       IsPullback c d
-        ((OverShriek.relocalizeRestrict (fieldBase B S hS p)).map (yoneda.map hAU))
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map (yoneda.map hAU))
         (restrictedSection B S hS (yoneda.obj U) p.contained (fieldBase B S hS p) p.value) := by
-  refine ⟨_, _, OverShriek.isPullback_restrictReindex (V := fieldFinal B S hS p)
+  refine ⟨_, _, CategoryTheory.OverShriek.isPullback_restrictReindex (V := fieldFinal B S hS p)
     (fieldBase B S hS p) (pullback.snd hAU (fibreBaseHom B S hS p)) (yoneda.map hAU)
     (restrictedSection B S hS (yoneda.obj U) p.contained (fieldBase B S hS p) p.value)
     (fs := yoneda.map (pullback.fst hAU (fibreBaseHom B S hS p))) ?_⟩
@@ -240,11 +242,11 @@ the fibre of the morphism of schemes `A ⟶ U` at `x`, so the two are geometrica
 together. -/
 private theorem geometricallyReduced_fibreObject_iff
     (x : (BigFppfOver.toScheme B S hS).obj U) :
-    GeometricallyReduced (B.inclusion.map
+    AlgebraicGeometry.GeometricallyReduced (B.inclusion.map
         (fibreObject B S hS hAU (schemePointRepresentative B S hS U x)).hom) ↔
-      GeometricallyReduced
+      AlgebraicGeometry.GeometricallyReduced
         (((BigFppfOver.toScheme B S hS).map hAU).fiberToSpecResidueField x) := by
-  have _ : MorphismProperty.RespectsIso (@GeometricallyReduced : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyReduced : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     change PreservesLimitsOfShape WalkingCospan ((Over.forget (B.obj hS)) ⋙ B.inclusion)
@@ -282,30 +284,30 @@ variable {U A : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 of the restricted representable, preserves a relative property of morphisms of presheaves coming
 from a property of morphisms of schemes: reindexing leaves the underlying morphism of schemes
 untouched. -/
-private theorem presheaf_restrictYonedaIso_hom_comp_map (Q : MorphismProperty Scheme.{u})
+private theorem presheaf_restrictYonedaIso_hom_comp_map (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hQ : MorphismProperty.RespectsIso Q) {h : yoneda.obj A ⟶ F}
     (hh : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf h) :
     (MorphismProperty.inverseImage Q
-        (BigFppfOver.toScheme B (Spec (.of p.carrier)) p.contained)).presheaf
-      ((OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
-        (OverShriek.relocalizeRestrict (fieldBase B S hS p)).map h) :=
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)).presheaf
+      ((CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map h) :=
   let _ : (MorphismProperty.inverseImage Q
-      (BigFppfOver.toScheme B (Spec (.of p.carrier)) p.contained)).RespectsIso :=
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   MorphismProperty.RespectsIso.precomp _
-    (OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom _
-    (OverShriek.relative_relocalizeRestrict_map (fieldBase B S hS p)
-      (fun s hs => inverseImage_restrictReindexSnd B (Spec (.of p.carrier)) S p.contained hS
+    (CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom _
+    (CategoryTheory.OverShriek.relative_relocalizeRestrict_map (fieldBase B S hS p)
+      (fun s hs => inverseImage_restrictReindexSnd B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
         (fieldBase B S hS p) Q s hs) hh)
 
 /-- The restriction of an étale chart `i` to the fibre over a field-valued point is étale. -/
 private theorem isEtale_restrictYonedaIso_hom_comp_map (hiE : IsEtale B S hS i) :
-    IsEtale B (Spec (.of p.carrier)) p.contained
-      ((OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
-        (OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) :=
-  (isEtale_iff_presheaf_of_yoneda B (Spec (.of p.carrier)) p.contained _).2 <|
+    IsEtale B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+      ((CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) :=
+  (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained _).2 <|
     presheaf_restrictYonedaIso_hom_comp_map B S hS p
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       AlgebraicGeometry.etale_respectsIso
       ((isEtale_iff_presheaf_of_yoneda B S hS i).1 hiE)
 
@@ -314,14 +316,14 @@ include hF
 /-- The restriction of a surjective chart `i` to the fibre over a field-valued point is
 surjective. -/
 private theorem isSurjective_restrictYonedaIso_hom_comp_map (hiS : IsSurjective B S hS i) :
-    IsSurjective B (Spec (.of p.carrier)) p.contained
-      ((OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
-        (OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) :=
-  (presheafSurjective_iff_isSurjective_yoneda B (Spec (.of p.carrier)) p.contained _
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of p.carrier)) S p.contained hS
+    IsSurjective B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+      ((CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) :=
+  (presheafSurjective_iff_isSurjective_yoneda B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained _
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
         (fieldBase B S hS p) F hF) _ _).1 <|
     presheaf_restrictYonedaIso_hom_comp_map B S hS p
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) inferInstance
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) inferInstance
       ((presheafSurjective_iff_isSurjective_yoneda B S hS F hF A i).2 hiS)
 
 /-- **The fibre of a surjective étale chart is a surjective étale chart of the fibre.** If
@@ -336,31 +338,31 @@ private theorem exists_surjective_etale_chart_fibre
     (hiE : IsEtale B S hS i) (hiS : IsSurjective B S hS i)
     (hh : yoneda.map hAU = i ≫ f') :
     ∃ α : yoneda.obj (fibreObject B S hS hAU p) ⟶ fibreOverFieldValuedPoint B S hS f' p,
-      IsSurjective B (Spec (.of p.carrier)) p.contained α ∧
-        IsEtale B (Spec (.of p.carrier)) p.contained α := by
-  have hRF : IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
-      ((OverShriek.relocalizeRestrict (fieldBase B S hS p)).obj F) :=
-    isAlgebraicSpace_relocalizeRestrict B (Spec (.of p.carrier)) S p.contained hS
+      IsSurjective B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained α ∧
+        IsEtale B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained α := by
+  have hRF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+      ((CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).obj F) :=
+    isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
       (fieldBase B S hS p) F hF
-  have hFib : IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
+  have hFib : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fibreOverFieldValuedPoint B S hS f' p) :=
     isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f' hF (isAlgebraicSpace_yoneda B S hS U) p
   obtain ⟨c, d, hcd⟩ := exists_isPullback_fibreObject B S hS hAU p
-  have hs : IsPullback (c ≫ (OverShriek.restrictYonedaIso (fieldBase B S hS p) A).inv) d
-      (((OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
-          (OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) ≫
-        (OverShriek.relocalizeRestrict (fieldBase B S hS p)).map f')
+  have hs : IsPullback (c ≫ (CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).inv) d
+      (((CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A).hom ≫
+          (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map i) ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map f')
       (restrictedSection B S hS (yoneda.obj U) p.contained (fieldBase B S hS p) p.value) := by
-    refine hcd.of_iso' (Iso.refl _) (OverShriek.restrictYonedaIso (fieldBase B S hS p) A)
+    refine hcd.of_iso' (Iso.refl _) (CategoryTheory.OverShriek.restrictYonedaIso (fieldBase B S hS p) A)
       (Iso.refl _) (Iso.refl _) (by simp) (by simp) ?_ (by simp)
     rw [hh, Functor.map_comp]
     simp
   have hbot := IsPullback.of_bot' hs (IsPullback.of_hasPullback
-    ((OverShriek.relocalizeRestrict (fieldBase B S hS p)).map f')
+    ((CategoryTheory.OverShriek.relocalizeRestrict (fieldBase B S hS p)).map f')
     (restrictedSection B S hS (yoneda.obj U) p.contained (fieldBase B S hS p) p.value))
-  exact ⟨_, isSurjective_of_isPullback_yoneda B (Spec (.of p.carrier)) p.contained hFib hRF
+  exact ⟨_, isSurjective_of_isPullback_yoneda B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained hFib hRF
       hbot (isSurjective_restrictYonedaIso_hom_comp_map B S hS hF i p hiS),
-    isEtale_of_isPullback_yoneda B (Spec (.of p.carrier)) p.contained hbot
+    isEtale_of_isPullback_yoneda B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained hbot
       (isEtale_restrictYonedaIso_hom_comp_map B S hS i p hiE)⟩
 
 /-- **The fibre condition on the chart.** The fibre of `F ⟶ h_U` over the canonical
@@ -375,7 +377,7 @@ private theorem isGeometricallyReducedFibre_iff_geometricallyReduced_fiber
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     IsGeometricallyReducedFibre B S hS f' hF (isAlgebraicSpace_yoneda B S hS U)
         (schemePointRepresentative B S hS U x) ↔
-      GeometricallyReduced
+      AlgebraicGeometry.GeometricallyReduced
         (((BigFppfOver.toScheme B S hS).map hAU).fiberToSpecResidueField x) := by
   obtain ⟨α, hαS, hαE⟩ := exists_surjective_etale_chart_fibre B S hS f' hF i hAU
     (schemePointRepresentative B S hS U x) hiE hiS hh
@@ -401,7 +403,7 @@ theorem geometricallyReducedFibreLocus_eq_preimage_chart
     (hiE : IsEtale B S hS i) (hiS : IsSurjective B S hS i) (hh : yoneda.map hAU = i ≫ f') :
     geometricallyReducedFibreLocus B S hS f' hF (isAlgebraicSpace_yoneda B S hS U) =
       schemePointsHomeomorph B S hS U ⁻¹'
-        {x | GeometricallyReduced
+        {x | AlgebraicGeometry.GeometricallyReduced
           (((BigFppfOver.toScheme B S hS).map hAU).fiberToSpecResidueField x)} := by
   ext y
   obtain ⟨x, rfl⟩ := (schemePointsHomeomorph B S hS U).symm.surjective y
@@ -431,21 +433,21 @@ theorem isEtaleLocallyConstructible_geometricallyReducedFibreLocus
     (hf : IsQuasiCompact B S hS f) (hfp : IsLocallyOfFinitePresentation B S hS f) :
     IsEtaleLocallyConstructible B S hS Y (geometricallyReducedFibreLocus B S hS f hX hY) := by
   refine (forall_etale_iff_forall_affine_etale B S hS Y _).2 fun U hU g hg ↦ ?_
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hUalg := isAlgebraicSpace_yoneda B S hS U
   have hP := isAlgebraicSpace_pullback B S hS f g hX hUalg hY
   have hUqc : IsQuasiCompactSpace B S hS (yoneda.obj U) :=
     isQuasiCompactSpace_yoneda_obj B S hS
-      (Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj U))
-  have hPqc : IsQuasiCompactSpace B S hS (pullback f g) :=
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj U))
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback f g) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry g f)
       (hf (yoneda.obj U) hUalg hUqc g)
   obtain ⟨A, i, hA, hiSp, hiE⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (pullback f g) hP).1
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (Limits.pullback f g) hP).1
       hPqc
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
   have hiS : IsSurjective B S hS i :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS (pullback f g) hP A i).1 hiSp
+    (presheafSurjective_iff_isSurjective_yoneda B S hS (Limits.pullback f g) hP A i).1 hiSp
   obtain ⟨hAU, hh⟩ : ∃ hAU : A ⟶ U, yoneda.map hAU = i ≫ pullback.snd f g :=
     ⟨yoneda.preimage (i ≫ pullback.snd f g), yoneda.map_preimage _⟩
   have hfstE : IsEtale B S hS (pullback.fst f g) :=
@@ -456,18 +458,18 @@ theorem isEtaleLocallyConstructible_geometricallyReducedFibreLocus
           ⟨Y, hY⟩)).flip hg
   have hcomm : yoneda.map hAU ≫ g = (i ≫ pullback.fst f g) ≫ f := by
     rw [hh, Category.assoc, Category.assoc, pullback.condition]
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map hAU) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map hAU) :=
     hfp A U (i ≫ pullback.fst f g) g hAU
       ((isEtale_iff_presheaf_of_yoneda B S hS _).1 (isEtale_comp B S hS hiE hfstE))
       ((isEtale_iff_presheaf_of_yoneda B S hS g).1 hg) hcomm
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map hAU) := by
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map hAU) := by
     have _ : _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B S hS).map hAU) := inferInstance
     infer_instance
   have hcon := isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_source
     ((BigFppfOver.toScheme B S hS).map hAU) ⟨inferInstance, inferInstance, inferInstance⟩
   rw [← geometricallyReducedFibreLocus_pullback B S hS f g hX hY hUalg]
-  refine ((schemePointsHomeomorph B S hS U).symm.isConstructible_preimage_iff _).mp ?_
+  refine ((Homeomorph.isConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm _)).mp ?_
   rw [geometricallyReducedFibreLocus_eq_preimage_chart B S hS (pullback.snd f g) hP i hAU hiE hiS
     hh, Set.preimage_preimage]
   simpa using hcon.isConstructible
@@ -482,7 +484,7 @@ theorem isGeometricallyReducedFibreAt_yoneda_map_iff {U A : BigFppfOver B S hS} 
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     IsGeometricallyReducedFibreAt B S hS (yoneda.map g) (isAlgebraicSpace_yoneda B S hS A)
         (isAlgebraicSpace_yoneda B S hS U) ((schemePointsHomeomorph B S hS U).symm x) ↔
-      GeometricallyReduced
+      AlgebraicGeometry.GeometricallyReduced
         (((BigFppfOver.toScheme B S hS).map g).fiberToSpecResidueField x) := by
   rw [← class_schemePointRepresentative B S hS U x, isGeometricallyReducedFibreAt_class_iff]
   exact isGeometricallyReducedFibre_iff_geometricallyReduced_fiber B S hS (yoneda.map g)
@@ -495,12 +497,12 @@ theorem forall_isGeometricallyReducedFibreAt_yoneda_map_iff {U A : BigFppfOver B
     (g : A ⟶ U) :
     (∀ y, IsGeometricallyReducedFibreAt B S hS (yoneda.map g) (isAlgebraicSpace_yoneda B S hS A)
         (isAlgebraicSpace_yoneda B S hS U) y) ↔
-      GeometricallyReduced ((BigFppfOver.toScheme B S hS).map g) := by
-  have hfib : GeometricallyReduced ((BigFppfOver.toScheme B S hS).map g) ↔
-      ∀ x, GeometricallyReduced
+      AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B S hS).map g) := by
+  have hfib : AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B S hS).map g) ↔
+      ∀ x, AlgebraicGeometry.GeometricallyReduced
         (((BigFppfOver.toScheme B S hS).map g).fiberToSpecResidueField x) := by
-    simp only [GeometricallyReduced.eq_geometrically,
-      ← geometrically_iff_forall_fiberToSpecResidueField]
+    simp only [AlgebraicGeometry.GeometricallyReduced.eq_geometrically,
+      ← AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField]
   rw [hfib]
   refine ⟨fun h x => (isGeometricallyReducedFibreAt_yoneda_map_iff B S hS g x).1 (h _),
     fun h y => ?_⟩
@@ -512,3 +514,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

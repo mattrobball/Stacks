@@ -77,6 +77,7 @@ along an open immersion, neither of which is a declaration of this repository.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -84,6 +85,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A]
 
@@ -92,9 +94,9 @@ consumes it: an `A`-algebra whose spectrum morphism is a universal homeomorphism
 isomorphisms on all residue fields is a filtered colimit of finitely presented `A`-algebras with
 the same two properties. -/
 theorem ind_isFinitelyPresentedCandidateUnder (B : Type u) [CommRing B] [Algebra A B]
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
     ObjectProperty.ind.{u} (IsFinitelyPresentedCandidateUnder A)
       (Under.mk (CommRingCat.ofHom (algebraMap A B))) :=
   ind_finitePresentation_residueFieldMap_isIso_universalHomeomorphism (algebraMap A B) hres huh
@@ -104,18 +106,18 @@ isomorphisms on all residue fields admits exactly one `A`-algebra map to the sem
 `A`. -/
 @[instance_reducible]
 def uniqueHomToSeminormalization_of_candidate (B : Type u) [CommRing B] [Algebra A B]
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
     Unique (CommAlgCat.of A B ⟶ Algebra.seminormalization A) :=
   uniqueHomToSeminormalization_of_ind A B (ind_isFinitelyPresentedCandidateUnder A B huh hres)
 
 /-- The property of an `A`-algebra whose spectrum morphism is a universal homeomorphism inducing
 isomorphisms on all residue fields. -/
 def IsSeminormalizationCandidateAlgebra : ObjectProperty (CommAlgCat.{u} A) :=
-  fun B => UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))) ∧
+  fun B => UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) ∧
     Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
 
 /-- The category of `A`-algebras whose spectrum morphism is a universal homeomorphism inducing
 isomorphisms on all residue fields. -/
@@ -153,18 +155,18 @@ def isInitial_seminormalizationObject : IsInitial (seminormalizationObject A) :=
 /-- **Stacks 0EUS** over an affine base: the seminormalization category of `Spec A` has an
 initial object. -/
 instance hasInitial_seminormalizationCategory_spec :
-    HasInitial (SeminormalizationCategory (Spec (CommRingCat.of A))) :=
+    HasInitial (SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
   (isInitial_seminormalizationObject A).hasInitial
 
 section Transport
 
-variable {X X' Z : Scheme.{u}}
+variable {X X' Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- Postcomposing with an isomorphism does not change whether a morphism induces an isomorphism
 on the residue field at a point. -/
 theorem isIso_residueFieldMap_comp_isIso_iff (f : Z ⟶ X) (g : X ⟶ X') [IsIso g] (z : Z) :
     IsIso ((f ≫ g).residueFieldMap z) ↔ IsIso (f.residueFieldMap z) :=
-  (Scheme.residueFieldMap_comp f g z).symm ▸
+  (AlgebraicGeometry.Scheme.residueFieldMap_comp f g z).symm ▸
     isIso_comp_left_iff (g.residueFieldMap (f.base z)) (f.residueFieldMap z)
 
 /-- Postcomposing with an isomorphism does not change whether a morphism is a universal
@@ -187,14 +189,14 @@ theorem isSeminormalizationCandidate_map_isIso_iff (g : X ⟶ X') [IsIso g] (Y :
 
 /-- For an affine scheme `X`, the seminormalization category of `X` is equivalent to that of
 `Spec Γ(X, ⊤)`. -/
-def seminormalizationCategoryEquivSpec (X : Scheme.{u}) [IsAffine X] :
-    SeminormalizationCategory X ≌ SeminormalizationCategory (Spec Γ(X, ⊤)) :=
+def seminormalizationCategoryEquivSpec (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
+    SeminormalizationCategory X ≌ SeminormalizationCategory (AlgebraicGeometry.Spec Γ(X, ⊤)) :=
   Equivalence.congrFullSubcategory (Over.mapIso X.isoSpec)
     (by ext Y; exact isSeminormalizationCandidate_map_isIso_iff X.isoSpec.hom Y)
 
 /-- **Stacks 0EUS** for an affine scheme: the category of universal homeomorphisms onto `X` which
 induce isomorphisms on all residue fields has an initial object. -/
-instance hasInitial_seminormalizationCategory_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+instance hasInitial_seminormalizationCategory_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     HasInitial (SeminormalizationCategory X) :=
   ((isInitial_seminormalizationObject (Γ(X, ⊤) : Type u)).isInitialObj
     (seminormalizationCategoryEquivSpec X).inverse _).hasInitial
@@ -218,3 +220,4 @@ add_to_stacks 0EUR "sn_final" AlgebraicGeometry.seminormalization_universalHomeo
 add_to_stacks 0EUR "sn_final" AlgebraicGeometry.seminormalization_inducesResidueFieldIsomorphisms
 
 end
+end Stacks

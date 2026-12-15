@@ -55,9 +55,10 @@ needs, namely for the canonical quotient system of the completion.
 * [Stacks Project, Tag 04E7](https://stacks.math.columbia.edu/tag/04E7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -171,3 +172,4 @@ end Colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

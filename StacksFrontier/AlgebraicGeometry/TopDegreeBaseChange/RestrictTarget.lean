@@ -92,20 +92,20 @@ A quasi-coherent `F` on `f⁻¹(V)` is the restriction of a quasi-coherent `H` o
 theorem vanishes_above_morphismRestrict (S : TopDegreeBaseChangeSituation.{u}) (V : S.Y.Opens)
     (hV : IsCompact (V : Set S.Y)) (i : ℤ) (hi : (S.d : ℤ) < i)
     (F : (S.f ⁻¹ᵁ V).toScheme.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((Scheme.Modules.pushforward (S.f ∣_ V)).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f ∣_ V)) i)).obj F) := by
   have := hF
   have hj : QuasiCompact (S.f ⁻¹ᵁ V).ι := quasiCompact_preimage_ι S V hV
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) :=
     ⟨i.toNat, (Int.toNat_of_nonneg ((Int.natCast_nonneg S.d).trans hi.le)).symm⟩
   obtain ⟨H, hH, -, e, -⟩ := AlgebraicGeometry.exists_quasicoherent_extension
     (S.f ⁻¹ᵁ V).ι ((Scheme.Modules.pushforward (S.f ⁻¹ᵁ V).ι).obj F) F 0
-  have h1 : IsZero (((Scheme.Modules.pushforward (S.f ∣_ V)).rightDerivedPlus (n : ℤ)).obj
+  have h1 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f ∣_ V)) (n : ℤ))).obj
       ((Scheme.Modules.restrictFunctor (S.f ⁻¹ᵁ V).ι).obj H)) :=
     IsZero.of_iso
       (Functor.map_isZero (Scheme.Modules.restrictFunctor V.ι)
         (S.vanishes_above (n : ℤ) hi H hH))
       (rightDerivedPlusRestrictObjIso S.f V n H)
   exact h1.of_iso
-    (((Scheme.Modules.pushforward (S.f ∣_ V)).rightDerivedPlus (n : ℤ)).mapIso e).symm
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f ∣_ V)) (n : ℤ))).mapIso e).symm
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

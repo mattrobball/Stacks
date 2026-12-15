@@ -42,6 +42,7 @@ reduced.
   parts (1) and (4), in the section "Geometrically reduced algebras".
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -61,6 +62,7 @@ public instance Subalgebra.isGeometricallyReduced {k : Type u} {S : Type v} [Fie
   Algebra.IsGeometricallyReduced.of_injective B.val Subtype.val_injective
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- A localization of a geometrically reduced algebra over a field is geometrically reduced: if `S`
@@ -92,3 +94,4 @@ public theorem isGeometricallyReduced {k : Type u} {S : Type v} {S' : Type w} [F
 end IsLocalization
 
 end
+end Stacks

@@ -69,16 +69,18 @@ algebraic spaces **Stacks 02ZW**.
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
   {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : IsThickening i} {hj : IsThickening j}
@@ -147,9 +149,9 @@ theorem thickeningMorphism_inner_iff_outer (m : ThickeningMorphism i j hi hj) :
       (AlgebraicStacks.IsSeparated B S hS m.inner ↔
         AlgebraicStacks.IsSeparated B S hS m.outer)) ∧
     (Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor m.inner.hom) ↔
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom) ↔
       Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p 𝒴'.val.val.p
-        (CatFiberedInGroupoids.homFunctor m.outer.hom)) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom)) ∧
     (IsRepresentableByAlgebraicSpaces B S hS m.inner.hom.hom ↔
       IsRepresentableByAlgebraicSpaces B S hS m.outer.hom.hom) :=
   ⟨isAffineHom_inner_iff_outer B S hS m, isSurjective_inner_iff_outer m,
@@ -164,3 +166,4 @@ theorem thickeningMorphism_inner_iff_outer (m : ThickeningMorphism i j hi hj) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

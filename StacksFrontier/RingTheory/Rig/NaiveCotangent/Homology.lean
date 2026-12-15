@@ -52,6 +52,7 @@ corresponds to degree `-1`.  The names `Hneg`/`Hzero` follow the source.
 * [Stacks Project, Tag 0AL4](https://stacks.math.columbia.edu/tag/0AL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -114,3 +115,4 @@ end CompletedNaiveCotangentComplex
 end Rig
 
 end
+end Stacks

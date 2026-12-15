@@ -88,10 +88,11 @@ needed to form `(f')^*J` can be stated once as instance arguments.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
 
@@ -269,3 +270,4 @@ end Square
 end Deformation.ToposThickening
 
 end
+end Stacks

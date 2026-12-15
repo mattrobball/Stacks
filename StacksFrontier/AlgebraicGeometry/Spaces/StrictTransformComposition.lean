@@ -92,19 +92,21 @@ off `|Z|` and with it the splitting of the supported set of the composite centre
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {P₁ A' A'' : AlgebraicSpaces B S hS} (w : P₁ ⟶ A') (c : A'' ⟶ A')
 variable (Z' : ClosedSubspaces B S hS A'.obj)
 
@@ -166,7 +168,7 @@ theorem isEtale_offExceptional_toSource (hc : IsBlowupAlong B S hS Z' c) :
   have hiso : IsIso ((openComplementOfClosedSubspace B S hS A' Z').val.fromPreimage c.hom) :=
     isIso_fromPreimage_openComplement hc
   have hbase : IsEtale B S hS ((offCentrePreimage B S hS c Z').ι ≫ c.hom) := by
-    rw [← (Subfunctor.isPullback_preimage c.hom
+    rw [← (CategoryTheory.Subfunctor.isPullback_preimage c.hom
       (openComplementOfClosedSubspace B S hS A' Z').val).w]
     exact isEtale_comp B S hS (isEtale_of_isIso B S hS _)
       (isEtale_ι_of_isOpenSubspace (openComplementOfClosedSubspace B S hS A' Z').property)
@@ -177,7 +179,7 @@ theorem isEtale_offExceptional_toSource (hc : IsBlowupAlong B S hS Z' c) :
         (strictTransformPullbackToBlowUp B S hS w c).hom)
       (strictTransformPullbackToBlowUp B S hS w c).hom
       (offCentrePreimage B S hS c Z').ι :=
-    (Subfunctor.isPullback_preimage (strictTransformPullbackToBlowUp B S hS w c).hom
+    (CategoryTheory.Subfunctor.isPullback_preimage (strictTransformPullbackToBlowUp B S hS w c).hom
       (offCentrePreimage B S hS c Z')).flip
   have sq2 : IsPullback (strictTransformPullbackToSource B S hS w c).hom
       (strictTransformPullbackToBlowUp B S hS w c).hom w.hom c.hom :=
@@ -534,7 +536,7 @@ theorem injOn_pointsMap_of_isBlowupAlong {A A₁ : AlgebraicSpaces B S hS}
       (isImmersion_of_isOpenImmersion B S hS U.property.2)
   have hiso : IsIso (U.val.fromPreimage b.hom) := isIso_fromPreimage_openComplement hb
   have hsq : (U.val.preimage b.hom).ι ≫ b.hom = U.val.fromPreimage b.hom ≫ U.val.ι :=
-    ((Subfunctor.isPullback_preimage b.hom U.val).w).symm
+    ((CategoryTheory.Subfunctor.isPullback_preimage b.hom U.val).w).symm
   have hrange : Set.range (pointsMap B S hS (U.val.preimage b.hom).toFunctor
         (U.val.preimage b.hom).ι) =
       pointsMap B S hS A₁.obj b.hom ⁻¹'
@@ -659,3 +661,4 @@ end
 
 
 
+end Stacks

@@ -53,16 +53,18 @@ colimits (Stacks 0764 (4)).
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cover
 
@@ -73,22 +75,22 @@ affine open covering of the scheme, realised in the site by Stacks 03WX, is a fa
 morphisms from affine schemes which is jointly surjective and an étale covering family. -/
 private theorem exists_affine_etale_presieve₀_mem_etalePrecoverage (T : B.Schemes) :
     ∃ V : PreZeroHypercover.{u + 1} T,
-      (∀ j, IsAffine (B.inclusion.obj (V.X j))) ∧ (∀ j, Etale (B.inclusion.map (V.f j))) ∧
+      (∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j))) ∧ (∀ j, AlgebraicGeometry.Etale (B.inclusion.map (V.f j))) ∧
       (∀ t : B.inclusion.obj T, ∃ j, t ∈ Set.range (B.inclusion.map (V.f j))) ∧
       V.presieve₀ ∈ etalePrecoverage B T := by
   classical
   let U := (B.inclusion.obj T).affineOpenCover.openCover
   obtain ⟨V, hV, ⟨α, hα⟩, ⟨β, hβ⟩⟩ :=
     exists_isCovering_tautologicallyEquivalent_openCover B T U
-  have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := by
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := by
     intro j
     obtain ⟨e, -⟩ := hβ j
-    have : IsAffine (U.X (β j)) := isAffine_Spec _
-    exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
-  have hVet : ∀ j, Etale (B.inclusion.map (V.f j)) := by
+    have : AlgebraicGeometry.IsAffine (U.X (β j)) := AlgebraicGeometry.isAffine_Spec _
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance
+  have hVet : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (V.f j)) := by
     intro j
     obtain ⟨e, he⟩ := hβ j
-    change Etale ((V.map B.inclusion).f j)
+    change AlgebraicGeometry.Etale ((V.map B.inclusion).f j)
     rw [← he]
     infer_instance
   have hVsurj : ∀ t : B.inclusion.obj T,
@@ -98,18 +100,18 @@ private theorem exists_affine_etale_presieve₀_mem_etalePrecoverage (T : B.Sche
     obtain ⟨e, he⟩ := hα (U.idx t)
     refine ⟨α (U.idx t), e.hom s, ?_⟩
     change ((V.map B.inclusion).f (α (U.idx t))) (e.hom s) = t
-    rw [← Scheme.Hom.comp_apply, he, hs]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he, hs]
   exact ⟨V, hVaff, hVet, hVsurj, V, rfl, hV,
-    (Scheme.presieve₀_mem_precoverage_iff (P := @Etale) (V.map B.inclusion)).2 ⟨hVsurj, hVet⟩⟩
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale) (V.map B.inclusion)).2 ⟨hVsurj, hVet⟩⟩
 
 /-- **An object of a category fibred in groupoids is covered, for the étale topology, by objects
 over affine schemes**, along arrows lying over étale morphisms which are jointly surjective onto
 the scheme below the object. The family is the cartesian lift of an affine open covering of that
 scheme, which is a chosen étale covering family of the big site by Stacks 03WX. -/
-theorem exists_affine_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_etale_ofArrows (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
-      (∀ j, Etale (B.inclusion.map (p.map (φ j)).left)) ∧
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
+      (∀ j, AlgebraicGeometry.Etale (B.inclusion.map (p.map (φ j)).left)) ∧
       (∀ t : B.inclusion.obj (p.obj W).left,
         ∃ j, t ∈ Set.range (B.inclusion.map (p.map (φ j)).left)) ∧
       Sieve.ofArrows y φ ∈ associatedTopology B S hS p (etaleTopology B) W := by
@@ -138,12 +140,12 @@ theorem exists_affine_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
   · rw [hdom j]
     exact hVaff j
   · rw [hmap j, Over.comp_left, Functor.map_comp, Over.eqToHom_left]
-    exact (MorphismProperty.cancel_left_of_respectsIso @Etale _ _).2 (hVet j)
+    exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Etale _ _).2 (hVet j)
   · obtain ⟨j, s, hs⟩ := hVsurj t
     refine ⟨j, (inv (B.inclusion.map (eqToHom (congrArg Over.left (hdom j))))) s, ?_⟩
-    rwa [hmap j, Over.comp_left, Functor.map_comp, Over.eqToHom_left, ← Scheme.Hom.comp_apply,
+    rwa [hmap j, Over.comp_left, Functor.map_comp, Over.eqToHom_left, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       IsIso.inv_hom_id_assoc]
-  · refine (Functor.isInheritedTopology_inheritedTopology p
+  · refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       ((etaleTopology B).over (B.obj hS)) y φ fun j => hp.isStronglyCartesian (φ j)).2 ?_
     refine ((etaleTopology B).over (B.obj hS)).superset_covering ?_ hBcover
     intro Z g hg
@@ -155,7 +157,7 @@ end Cover
 
 section Presented
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A module with a global presentation has the flat base change property** (Stacks 0762), in
 the source's reading on sheaves: it is a cokernel of a map between two coproducts of copies of
@@ -166,7 +168,7 @@ colimits (Stacks 0764 (4),
 theorem hasFlatBaseChangePropertySheaf_of_isPresentedByGlobalSections
     {N : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))}
-    (hN : N.IsPresentedByGlobalSections) :
+    (hN : (Stacks.SheafOfModules.IsPresentedByGlobalSections N)) :
     HasFlatBaseChangePropertySheafUnivLE.{u, v, w, u} B E h S hS p hp N := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := hN
   have hO : HasFlatBaseChangePropertySheafUnivLE.{u, v, w, u} B E h S hS p hp
@@ -185,14 +187,14 @@ end Presented
 
 section Cartesian
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The slice `𝒳/z` of a category fibred in groupoids over the schemes is again one, through the
 forgetful functor. -/
-theorem isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids (hp : p.IsFiberedInGroupoids)
+theorem isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (z : 𝒳) :
-    (Over.forget z ⋙ p).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp _ _ (Functor.IsFiberedInGroupoids.over_forget z) hp
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget z ⋙ p)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget z) hp
 
 /-- An fppf sheaf of modules on `𝒳` read as an étale sheaf of modules: the underlying presheaf of
 modules is unchanged. -/
@@ -207,8 +209,8 @@ objects is a combination of restrictions of sections over the target.** -/
 private theorem exists_finsupp_sum_smul_of_isCartesianBetweenAffines
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsCartesianBetweenAffines hp F) {x y : 𝒳} (g : y ⟶ x)
-    (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) (m : F.val.obj (op y)) :
+    (hx : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) (m : F.val.obj (op y)) :
     letI := fibredSectionsModule hp F y
     ∃ c : F.val.obj (op x) →₀ fibredSectionRing B S hS p y,
       (c.sum fun i r ↦ r • (show F.val.obj (op y) from F.val.map g.op i)) = m := by
@@ -227,8 +229,8 @@ combination of the relations among those sections.** -/
 private theorem exists_finsupp_relations_of_isCartesianBetweenAffines
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsCartesianBetweenAffines hp F) {x y w : 𝒳} (f : w ⟶ x) (g : y ⟶ w) (k : y ⟶ x)
-    (hk : k = g ≫ f) (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
+    (hk : k = g ≫ f) (hx : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
     (c : F.val.obj (op x) →₀ fibredSectionRing B S hS p w)
     (hc : letI := fibredSectionsModule hp F w
       (c.sum fun i r ↦ r • (show F.val.obj (op w) from F.val.map f.op i)) = 0) :
@@ -265,14 +267,14 @@ whose arrows to `z` the module is cartesian. -/
 theorem isPresentedByGlobalSections_modulePullback_overForget
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsCartesianBetweenAffines hp F) {z : 𝒳}
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
-    ((modulePullback B S hS (Over.forget z ⋙ p) p
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections ((modulePullback B S hS (Over.forget z ⋙ p) p
         (isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp z)
       hp (Over.forget z) rfl (etaleTopology B) (etaleTopology_le_topology B)).obj
-        (etaleModuleOfFppf B S hS p hp F)).IsPresentedByGlobalSections := by
+        (etaleModuleOfFppf B S hS p hp F))) := by
   classical
   let q := Over.forget z ⋙ p
-  have hq : q.IsFiberedInGroupoids :=
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) :=
     isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp z
   have := hasSheafify_etaleAssociatedTopology B S hS q hq
   have := wEqualsLocallyBijective_etaleAssociatedTopology B S hS q hq
@@ -320,7 +322,7 @@ theorem hasFlatBaseChangePropertySheaf_of_isCartesianBetweenAffines
     HasFlatBaseChangePropertySheafUnivLE.{u, v, w, u} B E h S hS p hp
       (etaleModuleOfFppf B S hS p hp F) := by
   refine hasFlatBaseChangePropertySheaf_of_etaleLocal B E h S hS p hp
-    (ι := {z : 𝒳 // IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)})
+    (ι := {z : 𝒳 // AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)})
     (fun i ↦ Over.forget i.val)
     (fun i ↦ isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp i.val)
     (fun y ↦ ?_) _ (fun i ↦ ?_)
@@ -336,3 +338,4 @@ end Cartesian
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

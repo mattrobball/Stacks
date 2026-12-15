@@ -38,6 +38,7 @@ localization (`IsLocalization.isLocalizedModule_exteriorPowerMap`), and over a l
 invertible module is free of rank one, hence spanned by one element.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum TensorProduct
@@ -52,33 +53,34 @@ the product `F i₀ × F i₁`, through the two projections. -/
 noncomputable def linearEquivProdOfSubsingleton (i₀ i₁ : ι) (hne : i₀ ≠ i₁)
     (h : ∀ i, i ≠ i₀ → i ≠ i₁ → Subsingleton (F i)) :
     (⨁ i, F i) ≃ₗ[R] F i₀ × F i₁ :=
-  LinearEquiv.ofLinearMap ((component R ι F i₀).prod (component R ι F i₁))
-    ((lof R ι F i₀).coprod (lof R ι F i₁))
+  LinearEquiv.ofLinearMap ((DirectSum.component R ι F i₀).prod (DirectSum.component R ι F i₁))
+    ((DirectSum.lof R ι F i₀).coprod (DirectSum.lof R ι F i₁))
     (by
       refine LinearMap.ext fun p => ?_
       obtain ⟨x, y⟩ := p
       refine Prod.ext ?_ ?_
-      · change component R ι F i₀ (lof R ι F i₀ x + lof R ι F i₁ y) = x
-        rw [map_add, component.lof_self, component.of, dite_eq_right hne.symm, add_zero]
-      · change component R ι F i₁ (lof R ι F i₀ x + lof R ι F i₁ y) = y
-        rw [map_add, component.lof_self, component.of, dite_eq_right hne, zero_add])
+      · change DirectSum.component R ι F i₀ (DirectSum.lof R ι F i₀ x + DirectSum.lof R ι F i₁ y) = x
+        rw [map_add, DirectSum.component.lof_self, DirectSum.component.of, dite_eq_right hne.symm, add_zero]
+      · change DirectSum.component R ι F i₁ (DirectSum.lof R ι F i₀ x + DirectSum.lof R ι F i₁ y) = y
+        rw [map_add, DirectSum.component.lof_self, DirectSum.component.of, dite_eq_right hne, zero_add])
     (by
       apply DirectSum.linearMap_ext
       intro i
       apply LinearMap.ext
       intro x
-      change lof R ι F i₀ (component R ι F i₀ (lof R ι F i x)) +
-          lof R ι F i₁ (component R ι F i₁ (lof R ι F i x)) = lof R ι F i x
+      change DirectSum.lof R ι F i₀ (DirectSum.component R ι F i₀ (DirectSum.lof R ι F i x)) +
+          DirectSum.lof R ι F i₁ (DirectSum.component R ι F i₁ (DirectSum.lof R ι F i x)) = DirectSum.lof R ι F i x
       rcases eq_or_ne i i₀ with rfl | h0
-      · rw [component.lof_self, component.of, dite_eq_right hne, map_zero, add_zero]
+      · rw [DirectSum.component.lof_self, DirectSum.component.of, dite_eq_right hne, map_zero, add_zero]
       · rcases eq_or_ne i i₁ with rfl | h1
-        · rw [component.lof_self, component.of, dite_eq_right h0, map_zero, zero_add]
+        · rw [DirectSum.component.lof_self, DirectSum.component.of, dite_eq_right h0, map_zero, zero_add]
         · have := h i h0 h1
           simp only [Subsingleton.elim x 0, map_zero, add_zero])
 
 end DirectSum
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -145,9 +147,9 @@ noncomputable def prodEquivOfInvertible [Module.Invertible R L] (k : ℕ) :
       ⟨(k + 1, 0), rfl⟩ ⟨(k, 1), rfl⟩ (prodSummand_ne k)
       (fun i h0 h1 => subsingleton_prodSummand (M := M) (L := L) k i h0 h1) ≪≫ₗ
     LinearEquiv.prodCongr
-      (TensorProduct.congr (LinearEquiv.refl R (⋀[R]^(k + 1) M)) (zeroEquiv R L) ≪≫ₗ
+      (TensorProduct.congr (LinearEquiv.refl R (⋀[R]^(k + 1) M)) (exteriorPower.zeroEquiv R L) ≪≫ₗ
         TensorProduct.rid R (⋀[R]^(k + 1) M))
-      (TensorProduct.congr (LinearEquiv.refl R (⋀[R]^k M)) (oneEquiv R L))
+      (TensorProduct.congr (LinearEquiv.refl R (⋀[R]^k M)) (exteriorPower.oneEquiv R L))
 
 variable (R M) in
 /-- **The exterior powers of `M × R`.** `⋀ᵏ⁺¹ (M × R) ≃ ⋀ᵏ⁺¹ M × ⋀ᵏ M`. -/
@@ -159,3 +161,4 @@ noncomputable def prodRingEquiv (k : ℕ) :
 end exteriorPower
 
 end
+end Stacks

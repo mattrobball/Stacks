@@ -22,13 +22,15 @@ of Stacks 0E0R (at `i = 0`, for `𝓕 = 𝒪_X`) and of Stacks 0E6B part (a) for
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -54,7 +56,7 @@ theorem curvesSmoothH0_isOpenSubstack_and_factors_iff_and_tfae_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -78,10 +80,10 @@ theorem curvesSmoothH0_isOpenSubstack_and_factors_iff_and_tfae_of_h01Statements
           z ⋙ ObjectProperty.ι (IsSmoothH0CurveFamily B hZ) = y) ↔
         IsSmoothH0CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     ∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
       (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
       (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -94,21 +96,21 @@ theorem curvesSmoothH0_isOpenSubstack_and_factors_iff_and_tfae_of_h01Statements
         ∃ z : BigFppfOver B W.left.obj W.left.property ⥤
             ObjectProperty.FullSubcategory (IsSmoothH0CurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsSmoothH0CurveFamily B hZ) = y,
-        Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
             ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop),
-        Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 ∧
-          GeometricallyConnected ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW),
-        Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
+          AlgebraicGeometry.GeometricallyConnected ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW),
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 ∧
-          GeometricallyIntegral ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW),
+          AlgebraicGeometry.GeometricallyIntegral ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW),
         IsCurve (AlgebraicClosure k)
             (pullback.snd ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW)
-              (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ∧
-          Smooth (pullback.snd ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW)
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))] :=
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ∧
+          AlgebraicGeometry.Smooth (pullback.snd ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW)
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))] :=
   have hpush : ∀ X : CurveFamily B hZ,
       CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X := fun _ hX =>
@@ -123,3 +125,4 @@ theorem curvesSmoothH0_isOpenSubstack_and_factors_iff_and_tfae_of_h01Statements
 end AlgebraicGeometry
 
 end
+end Stacks

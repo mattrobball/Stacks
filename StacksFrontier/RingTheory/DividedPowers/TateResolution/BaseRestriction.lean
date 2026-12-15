@@ -46,9 +46,11 @@ stated for the bundled algebra, whose fields carry the instances.
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -128,3 +130,4 @@ end BaseRestriction
 end DividedPowers.TateResolution
 
 end
+end Stacks

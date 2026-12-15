@@ -45,9 +45,10 @@ Write `I ⊆ 𝒪` for the image of `2` computed in `Mod(𝒪_𝒳)`, on the big
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -252,7 +253,7 @@ abbrev commRingPresheaf := (FibredSite.structureSheaf site.{u} (Spec intRing.{u}
 /-- The image of `2` is cartesian along `Spec 𝔽₂ ⟶ Spec ℤ` if it is quasi-coherent, so its
 extension of scalars from `Spec ℤ` to `Spec 𝔽₂` vanishes. -/
 theorem subsingleton_extendScalars_of_isQuasicoherentOnSite
-    (hQC : (imageModule.{u, w}).IsQuasicoherentOnSite) :
+    (hQC : (SheafOfModules.IsQuasicoherentOnSite (imageModule.{u, w}))) :
     Subsingleton ((ModuleCat.extendScalars (commRingPresheaf.{u, w}.map arrow.{u, w}.op).hom).obj
       ((imageModule.{u, w}).val.obj (op yZ.{u, w}))) := by
   have hZ : IsAffine ((BigFppfOver.toScheme _ _ _).obj ((stack.{u, w}).val.val.p.obj yZ.{u, w})) :=
@@ -267,7 +268,7 @@ theorem subsingleton_extendScalars_of_isQuasicoherentOnSite
 
 /-- **The image of `2 : 𝒪 ⟶ 𝒪` computed in `Mod(𝒪)` is not quasi-coherent.** -/
 theorem not_isQuasicoherentOnSite_imageModule :
-    ¬ (imageModule.{u, w}).IsQuasicoherentOnSite := by
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (imageModule.{u, w})) := by
   intro hQC
   have hsub := subsingleton_extendScalars_of_isQuasicoherentOnSite hQC
   let f := commRingPresheaf.{u, w}.map arrow.{u, w}.op
@@ -314,7 +315,7 @@ theorem not_isQuasicoherentOnSite_imageModule :
 def structureQC :
     AlgebraicStacks.quasicoherentModules site.{u} (Spec intRing.{u}) site_contains_base
       stack.{u, w} :=
-  ⟨SheafOfModules.unit ringSheaf.{u, w}, SheafOfModules.isQuasicoherentOnSite_unit _⟩
+  ⟨SheafOfModules.unit ringSheaf.{u, w}, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 /-- **Stacks 0GQL, part (2), fails as written.** It is not true that for every map `φ` of
 quasi-coherent modules on an algebraic stack the image of `φ` computed in `Mod(𝒪_𝒳)` is
@@ -331,8 +332,8 @@ theorem not_forall_isQuasicoherentOnSite_image :
     ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (𝒳 : AlgebraicStacks.{u, w} B S hS) (F G : AlgebraicStacks.quasicoherentModules B S hS 𝒳)
       (φ : F ⟶ G),
-      (Abelian.image
-        ((AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).map φ)).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite (Abelian.image
+        ((AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).map φ))) :=
   fun h => not_isQuasicoherentOnSite_imageModule.{u, w}
     (h site.{u} (Spec intRing.{u}) site_contains_base stack.{u, w} structureQC structureQC
       (ObjectProperty.homMk two.{u, w}))
@@ -342,3 +343,4 @@ end Image
 end AlgebraicGeometry.Stack.ImageCounterexample
 
 end
+end Stacks

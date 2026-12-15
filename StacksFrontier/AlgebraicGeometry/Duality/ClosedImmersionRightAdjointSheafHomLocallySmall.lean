@@ -109,12 +109,12 @@ arbitrary object of `FTS S` does not go through compact generation at all: it bu
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -141,7 +141,7 @@ call site, where the two global instances agree by `rfl`.
 Only the `D_QCoh` half is returned: the boundedness below of `R ℰom(𝒪_Z, K)`, which is
 `Stacks.Duality.LocallySmall.isBoundedBelow_derivedSheafHomExactSupport_obj`, is not what the
 Yoneda argument needs. -/
-theorem derivedCategoryB_derivedSheafHomExactSupport_obj (hi : PseudoCoherent i)
+theorem derivedCategoryB_derivedSheafHomExactSupport_obj (hi : AlgebraicGeometry.PseudoCoherent i)
     (K : DerivedCategory (SheafOfModules.{u}
       (structureSheafRing W.toRingedSpace)))
     (hbdd : DerivedCategoryB.IsBoundedBelow K)
@@ -158,7 +158,7 @@ theorem derivedCategoryB_derivedSheafHomExactSupport_obj (hi : PseudoCoherent i)
 /-- `R ℰom(𝒪_Z, K)` as an object of `D_QCoh(𝒪_Z)`, for `K` a bounded-below object of
 `D_QCoh(𝒪_W)`: this is `derivedCategoryB_derivedSheafHomExactSupport_obj` packaged as the object
 the Yoneda argument of [Stacks, Tag 0A9X] tests the comparison map against. -/
-abbrev quasiCoherentDerivedSheafHomObj (hi : PseudoCoherent i)
+abbrev quasiCoherentDerivedSheafHomObj (hi : AlgebraicGeometry.PseudoCoherent i)
     (K : (isBoundedBelowQuasiCoherent W).FullSubcategory) : quasiCoherentDerivedCategory Z :=
   ⟨(derivedSheafHomExactSupport i).obj K.obj.obj,
     derivedCategoryB_derivedSheafHomExactSupport_obj i hi K.obj.obj K.property K.obj.property⟩
@@ -270,7 +270,7 @@ object of `D_QCoh(𝒪_W)`.** This is the Yoneda step of [Stacks, Tag 0A9X]: com
 map is a bijection on morphisms out of every object of `D_QCoh(𝒪_Z)`
 (`bijective_comp_rightAdjointToDerivedSheafHom_app`), and `R𝓗om(𝒪_Z, K)` is itself such an object
 by part (1) of [Stacks, Tag 0A78], so the map has a two-sided inverse. -/
-theorem isIso_rightAdjointToDerivedSheafHom_app (hpc : PseudoCoherent i)
+theorem isIso_rightAdjointToDerivedSheafHom_app (hpc : AlgebraicGeometry.PseudoCoherent i)
     (K : (isBoundedBelowQuasiCoherent W).FullSubcategory) :
     IsIso ((rightAdjointToDerivedSheafHom i hpush a adj).app K.obj) := by
   obtain ⟨s, hs⟩ := (bijective_comp_rightAdjointToDerivedSheafHom_app i hpush a adj K.obj
@@ -303,7 +303,7 @@ registered statement, at the canonical restriction
 `Stacks.Duality.LocallySmall.affineHomQuasiCoherentDerivedPushforward` with that preservation
 proved, is `Stacks.Duality.LocallySmall.isDerivedSheafHomRightAdjoint_of_isClosedImmersion`. -/
 theorem isDerivedSheafHomRightAdjoint_of_pseudoCoherent
-    (hpc : PseudoCoherent i)
+    (hpc : AlgebraicGeometry.PseudoCoherent i)
     (hpush : ∀ (K : quasiCoherentDerivedCategory Z) (n : ℤ),
       ((DerivedCategory.homologyFunctor W.Modules n).obj
         ((derivedPushforward i).obj K.obj)).IsQuasicoherent)
@@ -337,7 +337,7 @@ produce `a`, and the proof is uniqueness of adjoints against `R𝓗om(𝒪_Z, -)
 @[stacks 0A9X "at the locally small derived categories, the model at which the right adjoint \
   a of Ri_* exists (Tag 0A9E); the quasi-compactness and quasi-separatedness of X are dropped, \
   the source using them only to produce a"]
-theorem isDerivedSheafHomRightAdjoint_of_isClosedImmersion (hpc : PseudoCoherent i)
+theorem isDerivedSheafHomRightAdjoint_of_isClosedImmersion (hpc : AlgebraicGeometry.PseudoCoherent i)
     (a : quasiCoherentDerivedCategory W ⥤ quasiCoherentDerivedCategory Z)
     (adj : affineHomQuasiCoherentDerivedPushforward i ⊣ a) :
     IsDerivedSheafHomRightAdjoint i a :=
@@ -377,7 +377,7 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts` in
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem isDerivedSheafHomRightAdjoint_of_fts_closedImmersion
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left]
     (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left)
     (adj : affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) :
@@ -404,7 +404,7 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts` in
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem exists_isDerivedSheafHomRightAdjoint_of_fts_of_isAffine_unconditional
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left] [IsAffine X.left] :
     ∃ (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left),
       Nonempty (affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) ∧

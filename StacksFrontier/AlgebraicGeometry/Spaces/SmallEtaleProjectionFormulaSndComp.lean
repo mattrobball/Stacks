@@ -33,8 +33,8 @@ followed by `Rg_*` of the one of `f` at `(Lg^*K, W)`, through the composition is
   second argument.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -92,107 +92,107 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- **`Rf_* ⋙ Rg_* ⟶ R(f ≫ g)_*`**: the conjugate, under the composite adjunction
 `Lg^* ⋙ Lf^* ⊣ Rf_* ⋙ Rg_*` and `L(f ≫ g)^* ⊣ R(f ≫ g)_*`, of the inverse of the composition
 isomorphism `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*`. -/
-def smallEtaleDerivedPushforwardCompConjugate :=
-  conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS g).comp
-      (smallEtaleDerivedModuleAdjunction B S hS f))
-    (smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
-    (smallEtaleDerivedModulePullbackCompIso B S hS f g).inv
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompConjugate :=
+  conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g).comp
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).inv
 
 /-- **The projection formula map along a composite of algebraic spaces.** For `K ∈ D(𝒪_Z)` and
 `W ∈ D(𝒪_X)`, `K ⊗^𝐋 c_W` followed by the projection formula map of `f ≫ g` is the projection
 formula map of `g` at `(K, Rf_*W)`, then `Rg_*` of that of `f` at `(Lg^*K, W)` and of the
 composition isomorphism in the first factor, then `c`, where `c` is
 `smallEtaleDerivedPushforwardCompConjugate`. -/
-theorem smallEtaleProjectionFormulaMapSnd_comp
-    (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)))
-    (W : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    ((smallEtaleDerivedTensor B S hS Z).obj K).map
-        ((smallEtaleDerivedPushforwardCompConjugate f g).app W) ≫
-      smallEtaleProjectionFormulaMapSnd (f ≫ g) K W =
-    smallEtaleProjectionFormulaMapSnd g K
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMapSnd_comp
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Z)))
+    (W : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z).obj K).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompConjugate f g).app W) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMapSnd (f ≫ g) K W =
+    Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMapSnd g K
         ((Stacks.Cohomology.DerivedPushforward.derivedPushforward
-          (X := smallEtaleRingedTopos B S hS _) (Y := smallEtaleRingedTopos B S hS _)
-          (smallEtaleRingedToposHom B S hS f)).obj W) ≫
+          (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj W) ≫
       (Stacks.Cohomology.DerivedPushforward.derivedPushforward
-          (X := smallEtaleRingedTopos B S hS _) (Y := smallEtaleRingedTopos B S hS _)
-          (smallEtaleRingedToposHom B S hS g)).map
-        (smallEtaleProjectionFormulaMapSnd f
-            ((smallEtaleDerivedModulePullback B S hS g).obj K) W ≫
+          (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMapSnd f
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).obj K) W ≫
           (Stacks.Cohomology.DerivedPushforward.derivedPushforward
-            (X := smallEtaleRingedTopos B S hS _) (Y := smallEtaleRingedTopos B S hS _)
-            (smallEtaleRingedToposHom B S hS f)).map
-            (((smallEtaleDerivedTensor B S hS X).flip.obj W).map
-              ((smallEtaleDerivedModulePullbackCompIso B S hS f g).hom.app K))) ≫
-      (smallEtaleDerivedPushforwardCompConjugate f g).app
-        (((smallEtaleDerivedTensor B S hS X).obj
-          ((smallEtaleDerivedModulePullback B S hS (f ≫ g)).obj K)).obj W) := by
+            (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).map
+            (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.obj W).map
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).hom.app K))) ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompConjugate f g).app
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (f ≫ g)).obj K)).obj W) := by
   have h := Stacks.ProjectionFormula.adjunctionTensorMapSnd_comp_conjugateEquiv
-    (smallEtaleDerivedModuleAdjunction B S hS g) (smallEtaleDerivedModuleAdjunction B S hS f)
-    (smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
-    (smallEtaleDerivedModulePullbackCompIso B S hS f g)
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Z))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
-    (smallEtaleDerivedPullbackTensorIso g).hom (smallEtaleDerivedPullbackTensorIso f).hom
-    (smallEtaleDerivedPullbackTensorIso (f ≫ g)).hom
-    (fun H G => NatTrans.congr_app (smallEtaleDerivedPullbackTensorIso_comp f g) (H, G)) K W
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g)
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f).hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso (f ≫ g)).hom
+    (fun H G => NatTrans.congr_app (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp f g) (H, G)) K W
   simp only [Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, NatTrans.id_app,
     Category.id_comp, Category.comp_id] at h
   exact h
 
 /-- **`smallEtaleProjectionFormulaMapSnd_comp` as an equality of natural transformations** in the
 first factor `K`, for a fixed `W ∈ D(𝒪_X)`. -/
-theorem smallEtaleProjectionFormulaSndNatTrans_comp
-    (W : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    (smallEtaleDerivedTensor B S hS Z).flip.map
-        ((smallEtaleDerivedPushforwardCompConjugate f g).app W) ≫
-      smallEtaleProjectionFormulaSndNatTrans (f ≫ g) W =
-    smallEtaleProjectionFormulaSndNatTrans g
-        ((derivedModulePushforward B S hS f).obj W) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_comp
+    (W : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z).flip.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompConjugate f g).app W) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans (f ≫ g) W =
+    Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj W) ≫
       Functor.whiskerRight
-        (Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS g)
-            (smallEtaleProjectionFormulaSndNatTrans f W) ≫
-          Functor.whiskerRight (smallEtaleDerivedModulePullbackCompIso B S hS f g).hom
-            ((smallEtaleDerivedTensor B S hS X).flip.obj W ⋙
-              derivedModulePushforward B S hS f))
-        (derivedModulePushforward B S hS g) ≫
-      Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS (f ≫ g) ⋙
-          (smallEtaleDerivedTensor B S hS X).flip.obj W)
-        (smallEtaleDerivedPushforwardCompConjugate f g) :=
+        (Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans f W) ≫
+          Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).hom
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.obj W ⋙
+              Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f))
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g) ≫
+      Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (f ≫ g) ⋙
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.obj W)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompConjugate f g) :=
   Stacks.ProjectionFormula.adjunctionTensorMapSnd_comp_conjugateEquiv_natTrans
-    (smallEtaleDerivedModuleAdjunction B S hS g) (smallEtaleDerivedModuleAdjunction B S hS f)
-    (smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
-    (smallEtaleDerivedModulePullbackCompIso B S hS f g)
-    (smallEtaleDerivedTensor B S hS Z) (smallEtaleDerivedTensor B S hS Y)
-    (smallEtaleDerivedTensor B S hS X)
-    (smallEtaleDerivedPullbackTensorIso g).hom (smallEtaleDerivedPullbackTensorIso f).hom
-    (smallEtaleDerivedPullbackTensorIso (f ≫ g)).hom
-    (fun H G => NatTrans.congr_app (smallEtaleDerivedPullbackTensorIso_comp f g) (H, G)) W
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS (f ≫ g))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f).hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso (f ≫ g)).hom
+    (fun H G => NatTrans.congr_app (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp f g) (H, G)) W
     _ (fun _ => rfl) _ (fun _ => rfl) _ (fun _ => rfl)
 
 /-- **The Snd projection formula is natural in its second argument**: for `u : W₁ ⟶ W₂` in
 `D(𝒪_X)`, `- ⊗^𝐋 Rf_*u` followed by the projection formula at `W₂` is the projection formula at
 `W₁` followed by `Rf_*(Lf^*(-) ⊗^𝐋 u)`. -/
-theorem smallEtaleProjectionFormulaSndNatTrans_naturality {W₁ W₂ :
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))} (u : W₁ ⟶ W₂) :
-    (smallEtaleDerivedTensor B S hS Y).flip.map ((derivedModulePushforward B S hS f).map u) ≫
-        smallEtaleProjectionFormulaSndNatTrans f W₂ =
-      smallEtaleProjectionFormulaSndNatTrans f W₁ ≫
-        Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS f)
-          (Functor.whiskerRight ((smallEtaleDerivedTensor B S hS X).flip.map u)
-            (derivedModulePushforward B S hS f)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_naturality {W₁ W₂ :
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))} (u : W₁ ⟶ W₂) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y).flip.map ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).map u) ≫
+        Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans f W₂ =
+      Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans f W₁ ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f)
+          (Functor.whiskerRight ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.map u)
+            (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f)) := by
   refine NatTrans.ext (funext fun E => ?_)
   have h := Stacks.ProjectionFormula.adjunctionTensorMapSnd_natural
-    (smallEtaleDerivedModuleAdjunction B S hS f)
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
-    (smallEtaleDerivedPullbackTensorIso f).hom (𝟙 E) u
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f)
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f).hom (𝟙 E) u
   simp only [Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, NatTrans.id_app,
     Category.id_comp] at h
   exact h
@@ -200,38 +200,38 @@ theorem smallEtaleProjectionFormulaSndNatTrans_naturality {W₁ W₂ :
 /-- **`smallEtaleProjectionFormulaSndNatTrans_comp` along an equation** `f ≫ g = q`, with the
 comparison `Rf_* ⋙ Rg_* ⟶ Rq_*` the conjugate of the inverse of `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^* = Lq^*`.
 -/
-theorem smallEtaleProjectionFormulaSndNatTrans_comp_of_eq (q : X ⟶ Z) (hq : f ≫ g = q)
-    (W : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    (smallEtaleDerivedTensor B S hS Z).flip.map
-        ((conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS g).comp
-            (smallEtaleDerivedModuleAdjunction B S hS f))
-          (smallEtaleDerivedModuleAdjunction B S hS q)
-          (smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hq).inv).app W) ≫
-      smallEtaleProjectionFormulaSndNatTrans q W =
-    smallEtaleProjectionFormulaSndNatTrans g
-        ((derivedModulePushforward B S hS f).obj W) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_comp_of_eq (q : X ⟶ Z) (hq : f ≫ g = q)
+    (W : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z).flip.map
+        ((conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g).comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS q)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hq).inv).app W) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans q W =
+    Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj W) ≫
       Functor.whiskerRight
-        (Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS g)
-            (smallEtaleProjectionFormulaSndNatTrans f W) ≫
-          Functor.whiskerRight (smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
-              smallEtaleDerivedModulePullbackCongr B S hS hq).hom
-            ((smallEtaleDerivedTensor B S hS X).flip.obj W ⋙
-              derivedModulePushforward B S hS f))
-        (derivedModulePushforward B S hS g) ≫
-      Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS q ⋙
-          (smallEtaleDerivedTensor B S hS X).flip.obj W)
-        (conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS g).comp
-            (smallEtaleDerivedModuleAdjunction B S hS f))
-          (smallEtaleDerivedModuleAdjunction B S hS q)
-          (smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hq).inv) := by
+        (Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans f W) ≫
+          Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
+              Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hq).hom
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.obj W ⋙
+              Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f))
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g) ≫
+      Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS q ⋙
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).flip.obj W)
+        (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g).comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS q)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hq).inv) := by
   subst hq
-  have hr : smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS (rfl : f ≫ g = f ≫ g) =
-        smallEtaleDerivedModulePullbackCompIso B S hS f g := Iso.trans_refl _
+  have hr : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS (rfl : f ≫ g = f ≫ g) =
+        Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g := Iso.trans_refl _
   rw [hr]
-  exact smallEtaleProjectionFormulaSndNatTrans_comp f g W
+  exact Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_comp f g W
 
 end AlgebraicGeometry.Space
 

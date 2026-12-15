@@ -139,19 +139,21 @@ comparison transported across it.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-! ### The fibre of the constant coefficient ring sheaf -/
@@ -163,7 +165,7 @@ def constantCoefficientRingFiberEquiv
     Λ ≃+* (Φ.presheafFiber (A := CommRingCat.{max (u + 1) w r})).obj
       (constantCoefficientSheaf.{u, w, r} B X Λ).obj :=
   (ULift.ringEquiv (R := Λ)).symm.trans
-    (Sites.constantSheafFiberIso Φ
+    (CategoryTheory.Sites.constantSheafFiberIso Φ
       (CommRingCat.of (ULift.{max (u + 1) w} Λ))).symm.commRingCatIsoToRingEquiv
 
 /-- If an isomorphism of commutative rings sends `x` to `y`, its inverse sends `y` back to `x`. -/
@@ -181,8 +183,8 @@ lemma ringStalkGerm_constantCoefficientRingMap
         ((constantCoefficientRingMap.{u, w, r} B X Λ).app (op U) (ULift.up c)) =
       constantCoefficientRingFiberEquiv.{u, w, r} B X Λ Φ c := by
   exact eq_inv_apply_of_hom_apply_eq
-    (Sites.constantSheafFiberIso Φ (CommRingCat.of (ULift.{max (u + 1) w} Λ)))
-    (Sites.constantSheafFiberIso_toSheafify_app Φ
+    (CategoryTheory.Sites.constantSheafFiberIso Φ (CommRingCat.of (ULift.{max (u + 1) w} Λ)))
+    (CategoryTheory.Sites.constantSheafFiberIso_toSheafify_app Φ
       (CommRingCat.of (ULift.{max (u + 1) w} Λ)) U x (ULift.up c))
 
 /-! ### The fibre of a sheaf of `Λ`-modules -/
@@ -387,18 +389,18 @@ is the uplift of its fibre at the point itself.** The elements of the lifted fib
 the elements of the fibre functor, and the uplift of the sections commutes with the colimit over
 them. -/
 def uliftPointPresheafFiberIso :
-    ((p.ulift.{z'}).presheafFiber (A := ModuleCat.{max w w'} R)).obj
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).presheafFiber (A := ModuleCat.{max w w'} R)).obj
         (P ⋙ ModuleCat.uliftFunctor.{w'} R) ≅
       (ModuleCat.uliftFunctor.{w'} R).obj ((p.presheafFiber (A := ModuleCat.{w} R)).obj P) :=
-  haveI : (Functor.Elements.ulift.{z'} p.fiber).Initial :=
-    Functor.initial_of_adjunction (Functor.Elements.uliftEquiv.{z'} p.fiber).toAdjunction
+  haveI : (CategoryTheory.Functor.Elements.ulift.{z'} p.fiber).Initial :=
+    Functor.initial_of_adjunction (CategoryTheory.Functor.Elements.uliftEquiv.{z'} p.fiber).toAdjunction
   haveI : PreservesColimit ((Functor.Elements.π p.fiber).op ⋙ P)
       (ModuleCat.uliftFunctor.{w'} R) :=
     preservesColimit_moduleCatUliftFunctor R ((Functor.Elements.π p.fiber).op ⋙ P)
-  haveI hshape : HasColimitsOfShape ((p.ulift.{z'}).fiber.Elementsᵒᵖ)
+  haveI hshape : HasColimitsOfShape (((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).fiber.Elementsᵒᵖ)
       (ModuleCat.{max w w'} R) := hasColimitsOfShape_of_finallySmall _ _
-  (@Functor.Final.colimitIso _ _ _ _ (Functor.Elements.ulift.{z'} p.fiber).op _ _ _
-      ((Functor.Elements.π (p.ulift.{z'}).fiber).op ⋙ P ⋙
+  (@Functor.Final.colimitIso _ _ _ _ (CategoryTheory.Functor.Elements.ulift.{z'} p.fiber).op _ _ _
+      ((Functor.Elements.π ((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).fiber).op ⋙ P ⋙
         ModuleCat.uliftFunctor.{w'} R) (hshape.has_colimit _)).symm ≪≫
     (preservesColimitIso (ModuleCat.uliftFunctor.{w'} R)
       ((Functor.Elements.π p.fiber).op ⋙ P)).symm
@@ -406,22 +408,22 @@ def uliftPointPresheafFiberIso :
 /-- The comparison takes the germ at a lift of the point of a ulifted section to the uplift of
 the germ of that section. -/
 lemma uliftPointPresheafFiberIso_hom_toPresheafFiber (X : C) (x : p.fiber.obj X) :
-    (p.ulift.{z'}).toPresheafFiber X (ULift.up x) (P ⋙ ModuleCat.uliftFunctor.{w'} R) ≫
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).toPresheafFiber X (ULift.up x) (P ⋙ ModuleCat.uliftFunctor.{w'} R) ≫
         (uliftPointPresheafFiberIso p P).hom =
       (ModuleCat.uliftFunctor.{w'} R).map (p.toPresheafFiber X x P) :=
-  have : (Functor.Elements.ulift.{z'} p.fiber).Initial :=
-    Functor.initial_of_adjunction (Functor.Elements.uliftEquiv.{z'} p.fiber).toAdjunction
+  have : (CategoryTheory.Functor.Elements.ulift.{z'} p.fiber).Initial :=
+    Functor.initial_of_adjunction (CategoryTheory.Functor.Elements.uliftEquiv.{z'} p.fiber).toAdjunction
   have : PreservesColimit ((Functor.Elements.π p.fiber).op ⋙ P)
       (ModuleCat.uliftFunctor.{w'} R) :=
     preservesColimit_moduleCatUliftFunctor R ((Functor.Elements.π p.fiber).op ⋙ P)
-  have hshape : HasColimitsOfShape ((p.ulift.{z'}).fiber.Elementsᵒᵖ)
+  have hshape : HasColimitsOfShape (((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).fiber.Elementsᵒᵖ)
       (ModuleCat.{max w w'} R) := hasColimitsOfShape_of_finallySmall _ _
   Eq.trans (Category.assoc _ _ _).symm
     (Eq.trans
       (congrArg (fun k => k ≫ (preservesColimitIso (ModuleCat.uliftFunctor.{w'} R)
           ((Functor.Elements.π p.fiber).op ⋙ P)).inv)
-        (@Functor.Final.ι_colimitIso_inv _ _ _ _ (Functor.Elements.ulift.{z'} p.fiber).op _ _ _
-          ((Functor.Elements.π (p.ulift.{z'}).fiber).op ⋙ P ⋙
+        (@Functor.Final.ι_colimitIso_inv _ _ _ _ (CategoryTheory.Functor.Elements.ulift.{z'} p.fiber).op _ _ _
+          ((Functor.Elements.π ((CategoryTheory.GrothendieckTopology.Point.ulift.{z'} p)).fiber).op ⋙ P ⋙
             ModuleCat.uliftFunctor.{w'} R) (hshape.has_colimit _) (op (Functor.elementsMk _ X x))))
       (ι_preservesColimitIso_inv (ModuleCat.uliftFunctor.{w'} R)
         ((Functor.Elements.π p.fiber).op ⋙ P) (op (Functor.elementsMk _ X x))))
@@ -441,7 +443,7 @@ coefficients and the sections. -/
 def upliftedEtaleFiberIso (s : GeometricPoint X.obj)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) :
     (upliftedEtaleFiberFunctor.{u, w, r} B X Λ
-        ((geometricSitePoint B X s).ulift.{max (u + 1) w r})).obj F ≅
+        ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s)))).obj F ≅
       (ModuleCat.uliftFunctor.{max (u + 1) r} Λ).obj
         ((etaleModuleStalkFunctor B X Λ s).obj F) :=
   uliftPointPresheafFiberIso.{w, u, max (u + 1) w r, max (u + 1) r}
@@ -457,13 +459,13 @@ def etaleModuleStalkFiberIso (s : GeometricPoint X.obj)
         ((etaleModuleStalkFunctor B X Λ s).obj F) ≅
       (ModuleCat.restrictScalars
           (constantCoefficientRingFiberEquiv.{u, w, r} B X Λ
-            ((geometricSitePoint B X s).ulift.{max (u + 1) w r})).toRingHom).obj
-        (Stacks.moduleStalk ((geometricSitePoint B X s).ulift.{max (u + 1) w r})
+            ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s)))).toRingHom).obj
+        (Stacks.moduleStalk ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s)))
           (constantCoefficientSheaf.{u, w, r} B X Λ)
           ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).obj F)) :=
   (upliftedEtaleFiberIso.{u, w, r} B X Λ s F).symm ≪≫
     moduleSheafOverConstantCoefficientsFiberIso.{u, w, r} B X Λ
-      ((geometricSitePoint B X s).ulift.{max (u + 1) w r}) F
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (geometricSitePoint B X s))) F
 
 end EtaleStalk
 
@@ -483,9 +485,9 @@ section at `Φ` itself: the pointed neighbourhoods of the lift are initial among
 lemma presheafFiberOverIso_hom_toPresheafFiber (P : Cᵒᵖ ⥤ A) (W : Over V)
     (y : (Φ.over x).fiber.obj W) :
     (Φ.over x).toPresheafFiber W y ((Over.forget V).op ⋙ P) ≫
-        ((GrothendieckTopology.Point.presheafFiberOverIso Φ x A).app P).hom =
+        ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x A).app P).hom =
       Φ.toPresheafFiber W.left y.val P :=
-  Functor.Final.ι_colimitIso_hom (GrothendieckTopology.Point.overElements Φ x).op
+  Functor.Final.ι_colimitIso_hom (CategoryTheory.GrothendieckTopology.Point.overElements Φ x).op
     ((Functor.Elements.π Φ.fiber).op ⋙ P) (op (Functor.elementsMk _ W y))
 
 /-- A morphism of presheaves which the fibre functor at `Φ` inverts is inverted, after
@@ -494,7 +496,7 @@ fibre functors agree, by Stacks 04H2. -/
 lemma isIso_presheafFiber_over_map_whiskerLeft {P Q : Cᵒᵖ ⥤ A} (τ : P ⟶ Q)
     [IsIso (Φ.presheafFiber.map τ)] :
     IsIso ((Φ.over x).presheafFiber.map (Functor.whiskerLeft (Over.forget V).op τ)) :=
-  (NatIso.isIso_map_iff (GrothendieckTopology.Point.presheafFiberOverIso Φ x A) τ).2
+  (NatIso.isIso_map_iff (CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x A) τ).2
     inferInstance
 
 end SliceSite
@@ -514,7 +516,7 @@ def constantCoefficientRingOverFiberEquiv :
     Λ ≃+* ((Φ.over x).presheafFiber (A := CommRingCat.{max (u + 1) w r})).obj
       ((constantCoefficientRingedSite.{u, w, r} B X Λ).over V).O.obj :=
   (constantCoefficientRingFiberEquiv.{u, w, r} B X Λ Φ).trans
-    ((GrothendieckTopology.Point.presheafFiberOverIso Φ x
+    ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
       CommRingCat.{max (u + 1) w r}).app
         (constantCoefficientSheaf.{u, w, r} B X Λ).obj).symm.commRingCatIsoToRingEquiv
 
@@ -528,7 +530,7 @@ lemma ringStalkGerm_over_constantCoefficientRingMap (W : Over V)
         ((constantCoefficientRingMap.{u, w, r} B X Λ).app (op W.left) (ULift.up c)) =
       constantCoefficientRingOverFiberEquiv.{u, w, r} B X Λ Φ x c := by
   exact eq_inv_apply_of_hom_apply_eq
-    ((GrothendieckTopology.Point.presheafFiberOverIso Φ x
+    ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
       CommRingCat.{max (u + 1) w r}).app (constantCoefficientSheaf.{u, w, r} B X Λ).obj)
     ((ConcreteCategory.congr_hom
       (presheafFiberOverIso_hom_toPresheafFiber Φ x CommRingCat.{max (u + 1) w r}
@@ -551,7 +553,7 @@ def moduleSheafOverConstantCoefficientsOverFiberIso
               (Stacks.commRingSheafToRingSheaf.{u, u + 1, max (u + 1) w r}
                 (constantCoefficientSheaf.{u, w, r} B X Λ)) V).obj
             ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).obj F))) :=
-  ((GrothendieckTopology.Point.presheafFiberOverIso Φ x
+  ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
       (ModuleCat.{max (u + 1) w r} Λ)).app
         (F.obj ⋙ ModuleCat.uliftFunctor.{max (u + 1) r} Λ)).symm ≪≫
     @Stacks.moduleStalkIso _ _ _ _ _ (Φ.over x)
@@ -592,17 +594,17 @@ def moduleSheafOverConstantCoefficientsOverFiberNatIso :
     (moduleSheafOverConstantCoefficientsOverFiberIso.{u, w, r} B X Λ Φ x)
     (fun {F F'} f => by
       have hfiber : (upliftedEtaleFiberFunctor.{u, w, r} B X Λ Φ).map f ≫
-            ((GrothendieckTopology.Point.presheafFiberOverIso Φ x
+            ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
               (ModuleCat.{max (u + 1) w r} Λ)).app
                 (F'.obj ⋙ ModuleCat.uliftFunctor.{max (u + 1) r} Λ)).inv =
-          ((GrothendieckTopology.Point.presheafFiberOverIso Φ x
+          ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
               (ModuleCat.{max (u + 1) w r} Λ)).app
                 (F.obj ⋙ ModuleCat.uliftFunctor.{max (u + 1) r} Λ)).inv ≫
             (Φ.over x).presheafFiber.map (Functor.whiskerLeft (Over.forget V).op
               (Functor.whiskerRight ((sheafToPresheaf
                 (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)).map f)
                   (ModuleCat.uliftFunctor.{max (u + 1) r} Λ))) :=
-        (GrothendieckTopology.Point.presheafFiberOverIso Φ x
+        (CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ x
           (ModuleCat.{max (u + 1) w r} Λ)).inv.naturality _
       have hstalk := @Stacks.moduleStalkIso_naturality _ _ _ _ _ (Φ.over x)
         ((constantCoefficientRingedSite.{u, w, r} B X Λ).over V).O _ _
@@ -825,3 +827,4 @@ end LocalTorAmplitude
 end AlgebraicGeometry
 
 end
+end Stacks

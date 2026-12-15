@@ -100,7 +100,7 @@ at most `κ` sections, is `κ`-generated. This is the definition of
 public theorem isCardinalGenerated_of_coversTop (M : SheafOfModules.{u} R) (κ : Cardinal.{u})
     {I : Type u'} (Xc : I → C) (hX : J.CoversTop Xc)
     (h : ∀ i, ∃ g : (M.over (Xc i)).GeneratingSections, Cardinal.mk g.I ≤ κ) :
-    IsCardinalGenerated M κ := by
+    Stacks.SheafOfModules.IsCardinalGenerated M κ := by
   classical
   exact ⟨{ I := I, X := Xc, coversTop := hX, generators := fun i ↦ (h i).choose },
     fun i ↦ (h i).choose_spec⟩
@@ -165,7 +165,7 @@ omit [HasPullbacks C] [HasSheafify J AddCommGrpCat.{u}]
 all the index types are unchanged — only the sections are replaced by their images — so this needs
 no hypothesis on `κ`. -/
 public theorem isCardinalGenerated_of_epi {M N : SheafOfModules.{u} R} (p : M ⟶ N) [Epi p]
-    {κ : Cardinal.{u}} (h : IsCardinalGenerated M κ) : IsCardinalGenerated N κ := by
+    {κ : Cardinal.{u}} (h : Stacks.SheafOfModules.IsCardinalGenerated M κ) : Stacks.SheafOfModules.IsCardinalGenerated N κ := by
   obtain ⟨σ, hσ⟩ := h
   exact ⟨Stacks.SheafOfModules.localGeneratorsDataOfEpi σ p, fun i ↦ hσ i⟩
 
@@ -178,8 +178,8 @@ carry their generators globally, by restriction along the two inclusions, and th
 generated there by the `κ + κ = κ` sections `generatingSectionsOverCoprod` assembles from them.
 This is the only place in Gabber's directedness argument where infinitude of `κ` is used. -/
 public theorem isCardinalGenerated_coprod {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)
-    {M N : SheafOfModules.{u} R} (hM : IsCardinalGenerated M κ)
-    (hN : IsCardinalGenerated N κ) : IsCardinalGenerated (M ⨿ N) κ := by
+    {M N : SheafOfModules.{u} R} (hM : Stacks.SheafOfModules.IsCardinalGenerated M κ)
+    (hN : Stacks.SheafOfModules.IsCardinalGenerated N κ) : Stacks.SheafOfModules.IsCardinalGenerated (M ⨿ N) κ := by
   classical
   obtain ⟨σ, hσ⟩ := hM
   obtain ⟨τ, hτ⟩ := hN
@@ -205,7 +205,7 @@ family can be taken to consist of all the objects of the site, each of which car
 restrictions of those sections. -/
 public theorem isCardinalGenerated_of_generatingSections {M : SheafOfModules.{u} R}
     (G : M.GeneratingSections) {κ : Cardinal.{u}} (h : Cardinal.mk G.I ≤ κ) :
-    IsCardinalGenerated M κ :=
+    Stacks.SheafOfModules.IsCardinalGenerated M κ :=
   ⟨G.localGeneratorsData, fun _ ↦ h⟩
 
 end Site
@@ -242,15 +242,15 @@ variable {X : Scheme.{u}}
 biproduct is the coproduct. -/
 public theorem isCardinalGenerated_biprod (X : Scheme.{u})
     (M N : SheafOfModules.{u} X.ringCatSheaf) {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)
-    (hM : IsCardinalGenerated.{u, u, u} M κ) (hN : IsCardinalGenerated.{u, u, u} N κ) :
-    IsCardinalGenerated.{u, u, u} (M ⊞ N) κ :=
+    (hM : Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} M κ) (hN : Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} N κ) :
+    Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} (M ⊞ N) κ :=
   @isCardinalGenerated_of_epi _ _ _ _ _ _ _ _ _ (coprodIsoBiprod M N).hom
     (CategoryTheory.IsIso.epi_of_iso _) κ (isCardinalGenerated_coprod hκ hM hN)
 
 /-- The structure sheaf, as a module over itself, is `κ`-generated for every `κ ≥ 1`: it is the
 free module on a one-element index type. -/
 public theorem isCardinalGenerated_unit (X : Scheme.{u}) {κ : Cardinal.{u}} (hκ : 1 ≤ κ) :
-    IsCardinalGenerated.{u, u, u} (SheafOfModules.unit X.ringCatSheaf) κ := by
+    Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} (SheafOfModules.unit X.ringCatSheaf) κ := by
   let e : SheafOfModules.free (R := X.ringCatSheaf) PUnit.{u + 1} ≅
       SheafOfModules.unit X.ringCatSheaf := coproductUniqueIso _
   refine isCardinalGenerated_of_generatingSections
@@ -261,7 +261,7 @@ public theorem isCardinalGenerated_unit (X : Scheme.{u}) {κ : Cardinal.{u}} (h�
 quasi-coherent `κ`-generated subobject of `F`. -/
 private theorem property_imageSubobject {F S : X.Modules} [F.IsQuasicoherent]
     [S.IsQuasicoherent] {κ : Cardinal.{u}}
-    (f : S ⟶ F) (hS : IsCardinalGenerated.{u, u, u} S κ) :
+    (f : S ⟶ F) (hS : Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} S κ) :
     cardinalGeneratedQuasicoherentSubobjectProperty F κ (imageSubobject f) := by
   have : Epi (factorThruImageSubobject f) := by
     dsimp only [factorThruImageSubobject]
@@ -293,7 +293,7 @@ public theorem isFiltered_cardinalGeneratedQuasicoherentSubobject (F : X.Modules
       directSum_isQuasicoherent X.ringCatSheaf (A.obj : X.Modules) (B.obj : X.Modules)
     let : ((A.obj : X.Modules) ⊞ (B.obj : X.Modules)).IsQuasicoherent := hsumqc
     let S : X.Modules := (A.obj : X.Modules) ⊞ (B.obj : X.Modules)
-    have hsumgen : IsCardinalGenerated.{u, u, u} S κ :=
+    have hsumgen : Stacks.SheafOfModules.IsCardinalGenerated.{u, u, u} S κ :=
       isCardinalGenerated_biprod X (A.obj : X.Modules) (B.obj : X.Modules) hκ A.property.2
           B.property.2
     let f : S ⟶ F := biprod.desc A.obj.arrow B.obj.arrow

@@ -24,15 +24,17 @@ specialization of points.
   contained in the prime at `v` exactly when `u` specializes to `v`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback of the prime of a chart at a point, along the ring map of a diagram of étale
 charts, is the prime of the target chart at the image point: the germ maps intertwine the ring
@@ -47,7 +49,7 @@ theorem comap_chartPrimeAt {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   have h : ((chartScheme d.U).presheaf.germ ⊤ x trivial).hom
         ((chartDiagramPullback B S hS f d).hom a) =
       (r.stalkMap x).hom (((chartScheme d.V).presheaf.germ ⊤ (r.base x) trivial).hom a) :=
-    (Scheme.Hom.germ_stalkMap_apply r ⊤ x trivial a).symm
+    (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply r ⊤ x trivial a).symm
   change ((chartScheme d.U).presheaf.germ ⊤ x trivial).hom
       ((chartDiagramPullback B S hS f d).hom a) ∈ IsLocalRing.maximalIdeal _ ↔
     ((chartScheme d.V).presheaf.germ ⊤ (r.base x) trivial).hom a ∈ IsLocalRing.maximalIdeal _
@@ -56,27 +58,27 @@ theorem comap_chartPrimeAt {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- On an affine chart, the prime at `u` is the prime of `Spec Γ` corresponding to `u`. -/
-theorem chartPrimeAt_eq_primeIdealOf (W : SmallEtale B S hS X) (hW : IsAffine (chartScheme W))
+theorem chartPrimeAt_eq_primeIdealOf (W : SmallEtale B S hS X) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (u : chartScheme W) :
     chartPrimeAt B S hS hX W u =
-      ((isAffineOpen_top (chartScheme W)).primeIdealOf ⟨u, trivial⟩).asIdeal := by
-  rw [IsAffineOpen.primeIdealOf_eq_map_closedPoint]
+      ((AlgebraicGeometry.isAffineOpen_top (chartScheme W)).primeIdealOf ⟨u, trivial⟩).asIdeal := by
+  rw [AlgebraicGeometry.IsAffineOpen.primeIdealOf_eq_map_closedPoint]
   rfl
 
 /-- The homeomorphism of an affine chart scheme with the spectrum of its ring of functions. -/
 private noncomputable def chartIsoSpecHomeo (W : SmallEtale B S hS X)
-    (hW : IsAffine (chartScheme W)) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ((⊤ : (chartScheme W).Opens) : Type u) ≃ₜ PrimeSpectrum Γ(chartScheme W, ⊤) :=
-  TopCat.homeoOfIso (Scheme.forgetToTop.mapIso (isAffineOpen_top (chartScheme W)).isoSpec)
+  TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso (AlgebraicGeometry.isAffineOpen_top (chartScheme W)).isoSpec)
 
 /-- On an affine chart, the prime at `u` is the prime of `u` under `chartIsoSpecHomeo`. -/
 private theorem chartPrimeAt_eq_asIdeal_chartIsoSpecHomeo (W : SmallEtale B S hS X)
-    (hW : IsAffine (chartScheme W)) (u : chartScheme W) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (u : chartScheme W) :
     chartPrimeAt B S hS hX W u = (chartIsoSpecHomeo B S hS W hW ⟨u, trivial⟩).asIdeal :=
   chartPrimeAt_eq_primeIdealOf B S hS hX W hW u
 
 /-- On an affine chart every prime of the ring of the chart is the prime at exactly one point. -/
-theorem bijective_chartPrimeAt (W : SmallEtale B S hS X) (hW : IsAffine (chartScheme W)) :
+theorem bijective_chartPrimeAt (W : SmallEtale B S hS X) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     Function.Bijective (fun u : chartScheme W =>
       (⟨chartPrimeAt B S hS hX W u, inferInstance⟩ : PrimeSpectrum (chartRing B S hS X hX W))) := by
   refine ⟨fun u v h => ?_, fun P => ?_⟩
@@ -91,7 +93,7 @@ theorem bijective_chartPrimeAt (W : SmallEtale B S hS X) (hW : IsAffine (chartSc
 
 /-- On an affine chart, the prime at `u` is contained in the prime at `v` exactly when `u`
 specializes to `v`. -/
-theorem chartPrimeAt_le_chartPrime_iff (W : SmallEtale B S hS X) (hW : IsAffine (chartScheme W))
+theorem chartPrimeAt_le_chartPrime_iff (W : SmallEtale B S hS X) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (u v : chartScheme W) :
     chartPrimeAt B S hS hX W u ≤ chartPrimeAt B S hS hX W v ↔ u ⤳ v := by
   rw [chartPrimeAt_eq_asIdeal_chartIsoSpecHomeo B S hS hX W hW,
@@ -104,3 +106,4 @@ theorem chartPrimeAt_le_chartPrime_iff (W : SmallEtale B S hS X) (hW : IsAffine 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

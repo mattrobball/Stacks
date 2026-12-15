@@ -31,11 +31,13 @@ base-ring tensor product `𝒪_{X₁} ⊗_{R₁} lim Iₙ` of [Stacks Project, T
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A B : Type u} [CommRing A] [CommRing B] (ψ : A →+* B)
 
@@ -183,3 +185,4 @@ end Transport
 end RingHom
 
 end
+end Stacks

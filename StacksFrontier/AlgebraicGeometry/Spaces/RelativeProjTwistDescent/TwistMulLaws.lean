@@ -96,9 +96,10 @@ morphisms they exhaust the heartbeat budget.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 section AbstractAtlas
 
@@ -332,6 +333,7 @@ private theorem comp_eq_of_eq_comp_eqToHom {C' : Type*} [Category C'] (G : ℤ �
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjTwists (SchemeGradedAlgebra)
 open Stacks.AlgebraicGeometry (Tag07ZGTwist.twistAlgebra GluedTwistAlgebra.twistDataOfGradedAlgebra)
@@ -341,37 +343,37 @@ open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 equation of morphisms out of `(A_i ⊗ A_j) ⊗ A_k`, with the tensor products of morphisms spelled
 through the tensor bifunctor of Tag 0GMW and the associator that of the strict structure of
 Tag 01CA on the Zariski ringed site. -/
-theorem mulSheaf_assoc_zariskiRingedSite {W : Scheme.{u}} (G : SchemeGradedAlgebra W)
+theorem mulSheaf_assoc_zariskiRingedSite {W : AlgebraicGeometry.Scheme.{u}} (G : SchemeGradedAlgebra W)
     (i j k : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        W.zariskiRingedSite.toRingedTopos.O).map
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).map
           (SheafOfModules.GradedAlgebra.mulSheaf G i j)).app (G.piece k) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          W.zariskiRingedSite.toRingedTopos.O).obj (G.piece (i + j))).map (𝟙 (G.piece k))) ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).obj (G.piece (i + j))).map (𝟙 (G.piece k))) ≫
       SheafOfModules.GradedAlgebra.mulSheaf G (i + j) k =
     (MonoidalCategoryStruct.associator (self :=
         ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
-          W.zariskiRingedSite.toRingedTopos.O).toMonoidalCategoryStruct))
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).toMonoidalCategoryStruct))
         (G.piece i) (G.piece j) (G.piece k)).hom ≫
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          W.zariskiRingedSite.toRingedTopos.O).map (𝟙 (G.piece i))).app
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).map (𝟙 (G.piece i))).app
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            W.zariskiRingedSite.toRingedTopos.O).obj (G.piece j)).obj (G.piece k)) ≫
+            (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).obj (G.piece j)).obj (G.piece k)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          W.zariskiRingedSite.toRingedTopos.O).obj (G.piece i)).map
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).obj (G.piece i)).map
             (SheafOfModules.GradedAlgebra.mulSheaf G j k)) ≫
       SheafOfModules.GradedAlgebra.mulSheaf G i (j + k) ≫
       eqToHom (congrArg G.piece (add_assoc i j k).symm) := by
   have h1 := Stacks.SheafOfModules.Strict.whiskerRight_eq_tensorSheafBifunctor_map
-    W.zariskiRingedSite.toRingedTopos.O (SheafOfModules.GradedAlgebra.mulSheaf G i j) (G.piece k)
+    (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O (SheafOfModules.GradedAlgebra.mulSheaf G i j) (G.piece k)
   have h2 := Stacks.TensorSheafWorld.mulSheaf_assoc W.sheaf
       (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf W.sheaf) G i j k
   have h3 := Stacks.SheafOfModules.Strict.whiskerLeft_eq_tensorSheafBifunctor_map
-        W.zariskiRingedSite.toRingedTopos.O (G.piece i)
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O (G.piece i)
         (SheafOfModules.GradedAlgebra.mulSheaf G j k)
   have c2 : MonoidalCategoryStruct.associator (self :=
         ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
-          W.zariskiRingedSite.toRingedTopos.O).toMonoidalCategoryStruct))
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).toMonoidalCategoryStruct))
         (G.piece i) (G.piece j) (G.piece k) =
       MonoidalCategoryStruct.associator (self :=
         ((Stacks.TensorSheafWorld.monoidalCategory W.sheaf).toMonoidalCategoryStruct))
@@ -386,17 +388,17 @@ theorem mulSheaf_assoc_zariskiRingedSite {W : Scheme.{u}} (G : SchemeGradedAlgeb
 /-- **The multiplication of a sheaf of graded algebras on a scheme whose multiplication commutes on
 homogeneous local sections is commutative**, as an equation of morphisms out of `A_i ⊗ A_j`, with
 the symmetry constraint of the strict structure of Tag 01CA on the Zariski ringed site. -/
-theorem mulSheaf_comm_zariskiRingedSite {W : Scheme.{u}} (G : SchemeGradedAlgebra W)
+theorem mulSheaf_comm_zariskiRingedSite {W : AlgebraicGeometry.Scheme.{u}} (G : SchemeGradedAlgebra W)
     (hG : ∀ (p q : ℤ) (U : (TopologicalSpace.Opens W.carrier)ᵒᵖ) (x : (G.piece p).val.obj U)
       (y : (G.piece q).val.obj U), HEq ((G.mul p q).app U x y) ((G.mul q p).app U y x))
     (i j : ℤ) :
     (BraidedCategory.braiding (self := Stacks.SheafOfModules.Strict.braidedUnderlyingRingSheaf
-        W.zariskiRingedSite.toRingedTopos.O) (G.piece i) (G.piece j)).hom ≫
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O) (G.piece i) (G.piece j)).hom ≫
         SheafOfModules.GradedAlgebra.mulSheaf G j i =
       SheafOfModules.GradedAlgebra.mulSheaf G i j ≫ eqToHom (congrArg G.piece (add_comm i j)) := by
   have h := Stacks.TensorSheafWorld.mulSheaf_eq_braiding_comp W.toRingedSpace G i j hG
   have c : BraidedCategory.braiding (self := Stacks.SheafOfModules.Strict.braidedUnderlyingRingSheaf
-        W.zariskiRingedSite.toRingedTopos.O) (G.piece i) (G.piece j) =
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O) (G.piece i) (G.piece j) =
       BraidedCategory.braiding (self := Stacks.PullbackTensorCoherence.braidedCategory
         W.toRingedSpace) (G.piece i) (G.piece j) := rfl
   exact comp_eq_of_eq_comp_eqToHom G.piece _ _ _
@@ -408,24 +410,24 @@ theorem mulSheaf_comm_zariskiRingedSite {W : Scheme.{u}} (G : SchemeGradedAlgebr
 out of `𝒪 ⊗ A_n`, with the tensor products of morphisms spelled through the tensor bifunctor of
 Tag 0GMW and the left unitor that of the strict structure of Tag 01CA on the Zariski ringed
 site. -/
-theorem oneHom_mulSheaf_zariskiRingedSite {W : Scheme.{u}} (G : SchemeGradedAlgebra W) (n : ℤ) :
+theorem oneHom_mulSheaf_zariskiRingedSite {W : AlgebraicGeometry.Scheme.{u}} (G : SchemeGradedAlgebra W) (n : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        W.zariskiRingedSite.toRingedTopos.O).map
+        (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).map
           (SheafOfModules.GradedAlgebra.oneHom G)).app (G.piece n) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          W.zariskiRingedSite.toRingedTopos.O).obj (G.piece 0)).map (𝟙 (G.piece n))) ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).obj (G.piece 0)).map (𝟙 (G.piece n))) ≫
       SheafOfModules.GradedAlgebra.mulSheaf G 0 n =
     (MonoidalCategoryStruct.leftUnitor (self :=
         ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
-          W.zariskiRingedSite.toRingedTopos.O).toMonoidalCategoryStruct)) (G.piece n)).hom ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).toMonoidalCategoryStruct)) (G.piece n)).hom ≫
       eqToHom (congrArg G.piece (zero_add n).symm) := by
   have h1 := Stacks.SheafOfModules.Strict.whiskerRight_eq_tensorSheafBifunctor_map
-    W.zariskiRingedSite.toRingedTopos.O (SheafOfModules.GradedAlgebra.oneHom G) (G.piece n)
+    (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O (SheafOfModules.GradedAlgebra.oneHom G) (G.piece n)
   have h2 := SheafOfModules.GradedAlgebra.mulSheaf_one_mul (Osharp := W.sheaf) G
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf W.sheaf) n
   have c2 : MonoidalCategoryStruct.leftUnitor (self :=
         ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
-          W.zariskiRingedSite.toRingedTopos.O).toMonoidalCategoryStruct)) (G.piece n) =
+          (AlgebraicGeometry.Scheme.zariskiRingedSite W).toRingedTopos.O).toMonoidalCategoryStruct)) (G.piece n) =
       MonoidalCategoryStruct.leftUnitor (self :=
         ((Stacks.TensorSheafWorld.monoidalCategory W.sheaf).toMonoidalCategoryStruct))
         (G.piece n) := rfl
@@ -438,7 +440,7 @@ section Chart
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **Associative multiplications of quasi-coherent modules on a scheme give associative
 multiplications of the attached modules.**  For a degreewise family `M_n` of quasi-coherent
@@ -556,7 +558,7 @@ end Chart
 
 section QuasicoherentPieces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
   (G : SchemeGradedAlgebra ((BigFppfOver.toScheme B S hS).obj U))
   (hq : ∀ n, (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf) (G.piece n))
@@ -711,7 +713,7 @@ section AtlasReduction
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : Y ⟶ X) {G : ℤ → Modules.{u, u} B S hS X.obj X.property}
   {H : ℤ → Modules.{u, u} B S hS Y.obj Y.property}
   (c : ∀ n, (modulePullback B S hS f).obj (G n) ≅ H n)
@@ -771,7 +773,7 @@ section PresentationLaws
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property) {Mn : ℤ → (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory}
   (τ : ∀ n, quasicoherentPullbackObj B S hS P.target (Mn n) ⟶
@@ -889,7 +891,7 @@ theorem presentationDescendedUnit_mul (ν : quasicoherentUnitObj B S hS P.U ⟶ 
   have := @isQuasicoherentOnSite_tensorObj B S hS X.obj X.property
     (SheafOfModules.unit (structureRingSheaf B S hS X))
     (presentationDescendedModule P (Mn n) (τ n) (hc n) (hu n)).obj
-    (SheafOfModules.isQuasicoherentOnSite_unit _) inferInstance
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) inferInstance
   refine presentationAtlas_map_injective P ?_
   refine modulePullback_map_one_mul_of_chart (presentationAtlas P)
     (G := fun n => (presentationDescendedModule P (Mn n) (τ n) (hc n) (hu n)).obj)
@@ -943,7 +945,7 @@ namespace RelativeProjPoints
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P) {Mn : ℤ → (SheafOfModules.isQuasicoherent
@@ -1122,3 +1124,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

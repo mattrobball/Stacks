@@ -32,13 +32,15 @@ map of sheaves `AlgebraicGeometry.comparisonSheafHom`.
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -48,8 +50,8 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (e : (geometricPointSitePoint B Y.obj Y.property y).sheafFiber (A := Type u) ≅
     g.toToposHom.inverseImage ⋙
       (geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))
-  [IsAffine Y.obj] {V : SmallEtale B Y.obj Y.property}
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine Y.obj] {V : SmallEtale B Y.obj Y.property}
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
 
 /-- **[Stacks Project, Tag 04GX] for the two étale local rings of [Stacks Project, Tag 04I6].**
@@ -102,3 +104,4 @@ theorem bijOn_etaleLocalSolutions_etaleLocalRingHom
 end AlgebraicGeometry
 
 end
+end Stacks

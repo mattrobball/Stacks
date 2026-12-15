@@ -80,15 +80,17 @@ the conclusion across that composition.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 open scoped TensorProduct
 
 universe u
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 /-- **Bijectivity of a base change is invariant under isomorphisms of source and target.** A map
 obtained from another by composing with a linear equivalence on each side has bijective base
@@ -110,34 +112,36 @@ public theorem bijective_baseChange_comp {R : Type u} [CommRing R] (κ : Type u)
 end LinearMap
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The direct image of modules along an isomorphism of schemes is an equivalence of categories,
 with the direct image along the inverse isomorphism as its inverse. -/
-public def pushforwardEquivOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : X.Modules ≌ Y.Modules :=
-  CategoryTheory.Equivalence.mk (pushforward e.hom) (pushforward e.inv)
-    ((pushforwardComp e.hom e.inv) ≪≫ pushforwardCongr e.hom_inv_id ≪≫ pushforwardId X).symm
-    ((pushforwardComp e.inv e.hom) ≪≫ pushforwardCongr e.inv_hom_id ≪≫ pushforwardId Y)
+public def pushforwardEquivOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) : X.Modules ≌ Y.Modules :=
+  CategoryTheory.Equivalence.mk (AlgebraicGeometry.Scheme.Modules.pushforward e.hom) (AlgebraicGeometry.Scheme.Modules.pushforward e.inv)
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp e.hom e.inv) ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardCongr e.hom_inv_id ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardId X).symm
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp e.inv e.hom) ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardCongr e.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardId Y)
 
 /-- **The inverse image along an isomorphism of schemes is the direct image along its inverse.**
 Both are left adjoint to the direct image along `e.inv`, the second because the direct images
 along `e.hom` and `e.inv` are quasi-inverse. -/
-public def pullbackIsoPushforward {X Y : Scheme.{u}} (e : X ≅ Y) :
-    pullback e.inv ≅ pushforward e.hom :=
-  (pullbackPushforwardAdjunction e.inv).leftAdjointUniq (pushforwardEquivOfIso e).toAdjunction
+public def pullbackIsoPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
+    AlgebraicGeometry.Scheme.Modules.pullback e.inv ≅ AlgebraicGeometry.Scheme.Modules.pushforward e.hom :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction e.inv).leftAdjointUniq (pushforwardEquivOfIso e).toAdjunction
 
 /-- **The inverse image of modules along an isomorphism of schemes reflects isomorphisms**: it is
 the direct image along an open immersion, which is fully faithful. -/
-public theorem isIso_of_isIso_pullback_map {X Y : Scheme.{u}} (ρ : X ⟶ Y) [IsIso ρ]
-    {M N : Y.Modules} (ψ : M ⟶ N) (h : IsIso ((pullback ρ).map ψ)) : IsIso ψ := by
-  have h2 : IsIso ((pushforward (asIso ρ).inv).map ψ) :=
+public theorem isIso_of_isIso_pullback_map {X Y : AlgebraicGeometry.Scheme.{u}} (ρ : X ⟶ Y) [IsIso ρ]
+    {M N : Y.Modules} (ψ : M ⟶ N) (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ρ).map ψ)) : IsIso ψ := by
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward (asIso ρ).inv).map ψ) :=
     (NatIso.isIso_map_iff (pullbackIsoPushforward (asIso ρ).symm) ψ).mp h
-  have := (pushforward (asIso ρ).inv).Full
-  have := (pushforward (asIso ρ).inv).Faithful
-  have : (pushforward (asIso ρ).inv).ReflectsIsomorphisms :=
+  have := (AlgebraicGeometry.Scheme.Modules.pushforward (asIso ρ).inv).Full
+  have := (AlgebraicGeometry.Scheme.Modules.pushforward (asIso ρ).inv).Faithful
+  have : (AlgebraicGeometry.Scheme.Modules.pushforward (asIso ρ).inv).ReflectsIsomorphisms :=
     reflectsIsomorphisms_of_full_and_faithful _
-  exact let := h2; isIso_of_reflects_iso ψ (pushforward (asIso ρ).inv)
+  exact let := h2; isIso_of_reflects_iso ψ (AlgebraicGeometry.Scheme.Modules.pushforward (asIso ρ).inv)
 
 end Scheme.Modules
 
@@ -145,15 +149,15 @@ end Scheme.Modules
 `T.isoSpec.hom` is the module of global sections of `M`.** Both are the same type; the scalar
 structures agree because the composite `A ⟶ Γ(Spec A, ⊤) ⟶ Γ(T, ⊤)` of
 `(ΓSpecIso A).inv` with `T.isoSpec.hom.appTop` is the identity. -/
-public def specΓSectionsEquiv (T : Scheme.{u}) [IsAffine T] (M : T.Modules) :
-    ↥(moduleSpecΓFunctor.obj ((Scheme.Modules.pushforward T.isoSpec.hom).obj M)) ≃ₗ[Γ(T, ⊤)]
+public def specΓSectionsEquiv (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (M : T.Modules) :
+    ↥(AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M)) ≃ₗ[Γ(T, ⊤)]
       Γ(M, (⊤ : T.Opens)) where
   toFun x := x
   map_add' _ _ := rfl
   map_smul' a x := by
-    change (T.isoSpec.hom.appTop ((Scheme.ΓSpecIso Γ(T, (⊤ : T.Opens))).inv a)) •
+    change (T.isoSpec.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, (⊤ : T.Opens))).inv a)) •
       (show Γ(M, (⊤ : T.Opens)) from x) = a • _
-    rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     simp
   invFun x := x
   left_inv _ := rfl
@@ -161,40 +165,40 @@ public def specΓSectionsEquiv (T : Scheme.{u}) [IsAffine T] (M : T.Modules) :
 
 /-- The map of global sections induced by `φ`, read through the Spec–Γ dictionary, is the map of
 global sections induced by `φ`. -/
-public theorem specΓSectionsEquiv_naturality {T : Scheme.{u}} [IsAffine T] {M N : T.Modules}
+public theorem specΓSectionsEquiv_naturality {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {M N : T.Modules}
     (φ : M ⟶ N) :
     Scheme.Modules.sectionsLinearMap φ ⊤ =
       ((specΓSectionsEquiv T N) : _ →ₗ[Γ(T, ⊤)] Γ(N, (⊤ : T.Opens))) ∘ₗ
-        ((moduleSpecΓFunctor.map ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom ∘ₗ
+        ((AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom ∘ₗ
           ((specΓSectionsEquiv T M).symm : Γ(M, (⊤ : T.Opens)) →ₗ[Γ(T, ⊤)] _)) := by
   ext x
   rfl
 
 /-- The direct image of a quasi-coherent module along `T.isoSpec.hom` is quasi-coherent. -/
-private theorem isQuasicoherent_pushforward_isoSpec (T : Scheme.{u}) [IsAffine T] (M : T.Modules)
+private theorem isQuasicoherent_pushforward_isoSpec (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (M : T.Modules)
     [M.IsQuasicoherent] :
-    ((Scheme.Modules.pushforward T.isoSpec.hom).obj M).IsQuasicoherent :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso T.isoSpec M
 
 /-- The counit of the tilde–sections adjunction is invertible at a quasi-coherent module. -/
-private theorem isIso_fromTildeΓNatTrans_app {R : CommRingCat.{u}} (M : (Spec R).Modules)
-    [M.IsQuasicoherent] : IsIso (Scheme.Modules.fromTildeΓNatTrans.app M) :=
-  (inferInstance : IsIso (Scheme.Modules.fromTildeΓ M))
+private theorem isIso_fromTildeΓNatTrans_app {R : CommRingCat.{u}} (M : (AlgebraicGeometry.Spec R).Modules)
+    [M.IsQuasicoherent] : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app M) :=
+  (inferInstance : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ M))
 
 /-- The canonical morphism from the spectrum of the residue field of a point `t` of an affine
 scheme `T` factors through the spectrum of the residue field of the prime of `Γ(T, ⊤)`
 corresponding to `t`, by an isomorphism followed by `Spec κ(p) ⟶ Spec Γ(T, ⊤) ≅ T`. -/
-public theorem fromSpecResidueField_eq_comp {T : Scheme.{u}} [IsAffine T] (t : T)
+public theorem fromSpecResidueField_eq_comp {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (t : T)
     [h : (T.isoSpec.hom t).asIdeal.IsPrime] :
     T.fromSpecResidueField t =
-      Spec.map ((Scheme.Spec.residueFieldIso Γ(T, (⊤ : T.Opens)) (T.isoSpec.hom t)).inv ≫
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Spec.residueFieldIso Γ(T, (⊤ : T.Opens)) (T.isoSpec.hom t)).inv ≫
           T.isoSpec.hom.residueFieldMap t) ≫
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap Γ(T, (⊤ : T.Opens)) (T.isoSpec.hom t).asIdeal.ResidueField)) ≫
           T.isoSpec.inv) := by
-  rw [Spec.map_comp, Category.assoc,
-    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField_assoc,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField_assoc,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
   simp
 
 /-- **A map of quasi-coherent modules on an affine scheme which becomes an isomorphism over the
@@ -205,60 +209,60 @@ This is the converse direction of the affine dictionary used by the translation 
 scheme-theoretic complete dévissage into a ring-theoretic one: the generic-fibre condition of
 `AlgebraicGeometry.DevissageStage` becomes the condition
 `Module.CompleteDevissage.fiber_bijective`. -/
-public theorem bijective_baseChange_sectionsLinearMap_of_isIso_pullback {T : Scheme.{u}}
-    [IsAffine T] {M N : T.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (t : T)
+public theorem bijective_baseChange_sectionsLinearMap_of_isIso_pullback {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] {M N : T.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (t : T)
     (p : Ideal Γ(T, (⊤ : T.Opens))) [p.IsPrime] (hp : (T.isoSpec.hom t).asIdeal = p)
-    (h : IsIso ((Scheme.Modules.pullback (T.fromSpecResidueField t)).map φ)) :
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (T.fromSpecResidueField t)).map φ)) :
     Function.Bijective
       ((Scheme.Modules.sectionsLinearMap φ (⊤ : T.Opens)).baseChange p.ResidueField) := by
   subst hp
   set A := Γ(T, (⊤ : T.Opens)) with hA
   set q := T.isoSpec.hom t with hq
-  set c : Spec (CommRingCat.of q.asIdeal.ResidueField) ⟶ Spec A :=
-    Spec.map (CommRingCat.ofHom (algebraMap A q.asIdeal.ResidueField)) with hc
-  set ρ : Spec (T.residueField t) ⟶ Spec (CommRingCat.of q.asIdeal.ResidueField) :=
-    Spec.map ((Scheme.Spec.residueFieldIso A q).inv ≫ T.isoSpec.hom.residueFieldMap t) with hρ
+  set c : AlgebraicGeometry.Spec (CommRingCat.of q.asIdeal.ResidueField) ⟶ AlgebraicGeometry.Spec A :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A q.asIdeal.ResidueField)) with hc
+  set ρ : AlgebraicGeometry.Spec (T.residueField t) ⟶ AlgebraicGeometry.Spec (CommRingCat.of q.asIdeal.ResidueField) :=
+    AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Spec.residueFieldIso A q).inv ≫ T.isoSpec.hom.residueFieldMap t) with hρ
   rw [fromSpecResidueField_eq_comp t] at h
-  have h1 : IsIso ((Scheme.Modules.pullback ρ).map
-      ((Scheme.Modules.pullback (c ≫ T.isoSpec.inv)).map φ)) :=
-    (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp ρ (c ≫ T.isoSpec.inv)) φ).mpr h
-  have h2 : IsIso ((Scheme.Modules.pullback (c ≫ T.isoSpec.inv)).map φ) :=
+  have h1 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ρ).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (c ≫ T.isoSpec.inv)).map φ)) :=
+    (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp ρ (c ≫ T.isoSpec.inv)) φ).mpr h
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (c ≫ T.isoSpec.inv)).map φ) :=
     Scheme.Modules.isIso_of_isIso_pullback_map ρ _ h1
-  have h3 : IsIso ((Scheme.Modules.pullback c).map
-      ((Scheme.Modules.pullback T.isoSpec.inv).map φ)) :=
-    (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp c T.isoSpec.inv) φ).mpr h2
-  have h4 : IsIso ((Scheme.Modules.pullback c).map
-      ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)) :=
+  have h3 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback c).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.isoSpec.inv).map φ)) :=
+    (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp c T.isoSpec.inv) φ).mpr h2
+  have h4 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback c).map
+      ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)) :=
     (NatIso.isIso_map_iff (Functor.isoWhiskerRight
-      (Scheme.Modules.pullbackIsoPushforward T.isoSpec) (Scheme.Modules.pullback c)) φ).mp h3
+      (Scheme.Modules.pullbackIsoPushforward T.isoSpec) (AlgebraicGeometry.Scheme.Modules.pullback c)) φ).mp h3
   have := isQuasicoherent_pushforward_isoSpec T M
   have := isQuasicoherent_pushforward_isoSpec T N
-  set ψ := (Scheme.Modules.pushforward T.isoSpec.hom).map φ with hψ
-  set Q := Scheme.Modules.pullback c with hQ
-  have key := congrArg Q.map (Scheme.Modules.fromTildeΓNatTrans.naturality ψ)
+  set ψ := (AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ with hψ
+  set Q := AlgebraicGeometry.Scheme.Modules.pullback c with hQ
+  have key := congrArg Q.map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality ψ)
   rw [Q.map_comp, Q.map_comp] at key
-  have := isIso_fromTildeΓNatTrans_app ((Scheme.Modules.pushforward T.isoSpec.hom).obj M)
-  have := isIso_fromTildeΓNatTrans_app ((Scheme.Modules.pushforward T.isoSpec.hom).obj N)
-  have hcomp : IsIso (Q.map ((moduleSpecΓFunctor ⋙ tilde.functor A).map ψ) ≫
-      Q.map (Scheme.Modules.fromTildeΓNatTrans.app
-        ((Scheme.Modules.pushforward T.isoSpec.hom).obj N))) := by
+  have := isIso_fromTildeΓNatTrans_app ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M)
+  have := isIso_fromTildeΓNatTrans_app ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj N)
+  have hcomp : IsIso (Q.map ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor A).map ψ) ≫
+      Q.map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj N))) := by
     rw [key]
     exact let := h4; IsIso.comp_isIso' inferInstance h4
-  have h5 : IsIso (Q.map ((tilde.functor A).map (moduleSpecΓFunctor.map ψ))) :=
+  have h5 : IsIso (Q.map ((AlgebraicGeometry.tilde.functor A).map (AlgebraicGeometry.moduleSpecΓFunctor.map ψ))) :=
     let := hcomp
-    IsIso.of_isIso_comp_right (Q.map ((moduleSpecΓFunctor ⋙ tilde.functor A).map ψ))
-      (Q.map (Scheme.Modules.fromTildeΓNatTrans.app _))
+    IsIso.of_isIso_comp_right (Q.map ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor A).map ψ))
+      (Q.map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app _))
   have h6 := bijective_rTensor_of_isIso_pullback_map_tilde ↥A q.asIdeal.ResidueField
-    (algebraMap ↥A q.asIdeal.ResidueField) _ _ (moduleSpecΓFunctor.map ψ) h5
+    (algebraMap ↥A q.asIdeal.ResidueField) _ _ (AlgebraicGeometry.moduleSpecΓFunctor.map ψ) h5
   have hm : @Algebra.toModule ↥A q.asIdeal.ResidueField _ _
       (algebraMap ↥A q.asIdeal.ResidueField).toAlgebra =
       (inferInstance : Module ↥A q.asIdeal.ResidueField) :=
     Module.ext' _ _ fun b x => (Algebra.smul_def b x).symm
   rw [hm] at h6
   have h7 : Function.Bijective
-      ((moduleSpecΓFunctor.map ψ).hom.baseChange q.asIdeal.ResidueField) := by
+      ((AlgebraicGeometry.moduleSpecΓFunctor.map ψ).hom.baseChange q.asIdeal.ResidueField) := by
     have hl := (LinearMap.lTensor_bij_iff_rTensor_bij q.asIdeal.ResidueField
-      (moduleSpecΓFunctor.map ψ).hom).2 h6
+      (AlgebraicGeometry.moduleSpecΓFunctor.map ψ).hom).2 h6
     rwa [← LinearMap.baseChange_eq_lTensor] at hl
   exact LinearMap.bijective_baseChange_comp _ _ _ (specΓSectionsEquiv T M).symm
     (specΓSectionsEquiv T N) (specΓSectionsEquiv_naturality φ) h7
@@ -267,39 +271,39 @@ public theorem bijective_baseChange_sectionsLinearMap_of_isIso_pullback {T : Sch
 quasi-coherent modules: the counit of the tilde–sections adjunction is invertible at both
 modules, so `tilde.functor` carries the induced map to an epimorphism, and `tilde.functor` is
 faithful, hence reflects epimorphisms. -/
-public theorem epi_moduleSpecΓFunctor_map {R : CommRingCat.{u}} {M N : (Spec R).Modules}
+public theorem epi_moduleSpecΓFunctor_map {R : CommRingCat.{u}} {M N : (AlgebraicGeometry.Spec R).Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (ψ : M ⟶ N) [Epi ψ] :
-    Epi (moduleSpecΓFunctor.map ψ) := by
+    Epi (AlgebraicGeometry.moduleSpecΓFunctor.map ψ) := by
   have := isIso_fromTildeΓNatTrans_app M
   have := isIso_fromTildeΓNatTrans_app N
-  have hlhs : Epi ((moduleSpecΓFunctor ⋙ tilde.functor R).map ψ ≫
-      Scheme.Modules.fromTildeΓNatTrans.app N) := by
-    rw [Scheme.Modules.fromTildeΓNatTrans.naturality ψ]
+  have hlhs : Epi ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor R).map ψ ≫
+      AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app N) := by
+    rw [AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality ψ]
     exact epi_comp _ _
-  exact (tilde.functor R).epi_of_epi_map
-    ((epi_comp_iff_of_isIso _ (Scheme.Modules.fromTildeΓNatTrans.app N)).mp hlhs)
+  exact (AlgebraicGeometry.tilde.functor R).epi_of_epi_map
+    ((epi_comp_iff_of_isIso _ (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app N)).mp hlhs)
 
 /-- **An epimorphism of quasi-coherent modules on an affine scheme induces a surjection on
 global sections.** -/
-public theorem surjective_sectionsLinearMap_of_epi {T : Scheme.{u}} [IsAffine T]
+public theorem surjective_sectionsLinearMap_of_epi {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     {M N : T.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) [Epi φ] :
     Function.Surjective (Scheme.Modules.sectionsLinearMap φ (⊤ : T.Opens)) := by
-  have hpe : (Scheme.Modules.pushforward T.isoSpec.hom).PreservesEpimorphisms :=
+  have hpe : (AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction
       (Scheme.Modules.pushforwardEquivOfIso T.isoSpec).toAdjunction
-  have hepi : Epi ((Scheme.Modules.pushforward T.isoSpec.hom).map φ) := hpe.preserves φ
+  have hepi : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ) := hpe.preserves φ
   have := isQuasicoherent_pushforward_isoSpec T M
   have := isQuasicoherent_pushforward_isoSpec T N
-  have h3 := epi_moduleSpecΓFunctor_map ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)
+  have h3 := epi_moduleSpecΓFunctor_map ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)
   have h4 : Function.Surjective
-      (moduleSpecΓFunctor.map ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom :=
+      (AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom :=
     LinearMap.range_eq_top.1 (let := h3; ModuleCat.range_eq_top_of_epi _)
   intro y
   obtain ⟨x, hx⟩ := h4 ((specΓSectionsEquiv T N).symm y)
   refine ⟨specΓSectionsEquiv T M x, ?_⟩
   have hnat : (Scheme.Modules.sectionsLinearMap φ (⊤ : T.Opens)) ((specΓSectionsEquiv T M) x) =
-      specΓSectionsEquiv T N ((moduleSpecΓFunctor.map
-        ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom x) :=
+      specΓSectionsEquiv T N ((AlgebraicGeometry.moduleSpecΓFunctor.map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom x) :=
     DFunLike.congr_fun (specΓSectionsEquiv_naturality φ) x
   rw [hnat, hx]
   exact (specΓSectionsEquiv T N).apply_symm_apply y
@@ -308,41 +312,42 @@ public theorem surjective_sectionsLinearMap_of_epi {T : Scheme.{u}} [IsAffine T]
 quasi-coherent modules to the cokernel of the induced map of modules of sections:
 `tilde.functor` is a left adjoint, hence preserves cokernels, and the naturality square of the
 counit at the map has invertible verticals. -/
-public def cokernelSpecΓIso {R : CommRingCat.{u}} {M N : (Spec R).Modules}
+public def cokernelSpecΓIso {R : CommRingCat.{u}} {M N : (AlgebraicGeometry.Spec R).Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (ψ : M ⟶ N) :
-    cokernel (moduleSpecΓFunctor.map ψ) ≅ moduleSpecΓFunctor.obj (cokernel ψ) :=
-  let iM := asIso (Scheme.Modules.fromTildeΓ M)
-  let iN := asIso (Scheme.Modules.fromTildeΓ N)
-  tilde.toTildeΓNatIso.app (cokernel (moduleSpecΓFunctor.map ψ)) ≪≫
-    moduleSpecΓFunctor.mapIso (PreservesCokernel.iso (tilde.functor R) _ ≪≫
-      cokernel.mapIso _ ψ iM iN (Scheme.Modules.fromTildeΓNatTrans.naturality ψ))
+    cokernel (AlgebraicGeometry.moduleSpecΓFunctor.map ψ) ≅ AlgebraicGeometry.moduleSpecΓFunctor.obj (cokernel ψ) :=
+  let iM := asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ M)
+  let iN := asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ N)
+  AlgebraicGeometry.tilde.toTildeΓNatIso.app (cokernel (AlgebraicGeometry.moduleSpecΓFunctor.map ψ)) ≪≫
+    AlgebraicGeometry.moduleSpecΓFunctor.mapIso (PreservesCokernel.iso (AlgebraicGeometry.tilde.functor R) _ ≪≫
+      cokernel.mapIso _ ψ iM iN (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality ψ))
 
 /-- **On an affine scheme the global sections of the cokernel of a map of quasi-coherent modules
 are the cokernel of the induced map of global sections.** -/
-public def sectionsCokernelEquiv {T : Scheme.{u}} [IsAffine T] {M N : T.Modules}
+public def sectionsCokernelEquiv {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {M N : T.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) :
     (Γ(N, (⊤ : T.Opens)) ⧸ LinearMap.range (Scheme.Modules.sectionsLinearMap φ (⊤ : T.Opens)))
       ≃ₗ[Γ(T, ⊤)] Γ(cokernel φ, (⊤ : T.Opens)) :=
-  letI : (Scheme.Modules.pushforward T.isoSpec.hom).IsLeftAdjoint :=
+  letI : (AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).IsLeftAdjoint :=
     (Scheme.Modules.pushforwardEquivOfIso T.isoSpec).toAdjunction.isLeftAdjoint
-  haveI : ((Scheme.Modules.pushforward T.isoSpec.hom).obj M).IsQuasicoherent :=
+  haveI : ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso T.isoSpec M
-  haveI : ((Scheme.Modules.pushforward T.isoSpec.hom).obj N).IsQuasicoherent :=
+  haveI : ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj N).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso T.isoSpec N
   have hrange : Submodule.map (specΓSectionsEquiv T N).toLinearMap
-      (LinearMap.range (moduleSpecΓFunctor.map
-        ((Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom) =
+      (LinearMap.range (AlgebraicGeometry.moduleSpecΓFunctor.map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ)).hom) =
       LinearMap.range (Scheme.Modules.sectionsLinearMap φ (⊤ : T.Opens)) := by
     rw [specΓSectionsEquiv_naturality φ, LinearMap.range_comp, LinearMap.range_comp]
     simp
   (Submodule.Quotient.equiv _ _ (specΓSectionsEquiv T N) hrange).symm.trans
     (((ModuleCat.cokernelIsoRangeQuotient
-          (moduleSpecΓFunctor.map ((Scheme.Modules.pushforward T.isoSpec.hom).map φ))).symm ≪≫
-        cokernelSpecΓIso ((Scheme.Modules.pushforward T.isoSpec.hom).map φ) ≪≫
-        moduleSpecΓFunctor.mapIso
-          (PreservesCokernel.iso (Scheme.Modules.pushforward T.isoSpec.hom) φ).symm)
+          (AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ))).symm ≪≫
+        cokernelSpecΓIso ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).map φ) ≪≫
+        AlgebraicGeometry.moduleSpecΓFunctor.mapIso
+          (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom) φ).symm)
       |>.toLinearEquiv.trans (specΓSectionsEquiv T (cokernel φ)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,7 +42,7 @@ universe w v u
 
 namespace Stacks.ExtCup
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.{w} C]
   [EnoughInjectives C] (Φ Ψ : C ⥤ C) [Φ.LaxMonoidal] [Φ.Additive] [PreservesFiniteLimits Φ]

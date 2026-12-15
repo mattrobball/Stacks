@@ -55,17 +55,17 @@ variable {X : Scheme.{u}}
 
 /-- Sections of a composite of morphisms of algebra sheaves over an open: the composite of the
 maps on sections. -/
-theorem comp_right_app {A B C : X.QuasicoherentAlgebra} (f : A ⟶ B) (g : B ⟶ C) (U : X.Opens)
+theorem comp_right_app {A B C : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (f : A ⟶ B) (g : B ⟶ C) (U : X.Opens)
     (z : A.right.obj.obj (op U)) :
     ((f ≫ g).right.hom.app (op U)).hom z =
       (g.right.hom.app (op U)).hom ((f.right.hom.app (op U)).hom z) :=
   rfl
 
-variable (𝒜 : X.QuasicoherentAlgebra) [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent 𝒜]
+variable (𝒜 : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent 𝒜]
   {I : Type u} [PartialOrder I] {D : I ⥤ SheafOfModules.{u} X.ringCatSheaf}
   [∀ i, (D.obj i).IsQuasicoherent]
   (φ : D ⟶ (Functor.const I).obj
-    (Scheme.QuasicoherentAlgebra.underlyingModule 𝒜 : SheafOfModules.{u} X.ringCatSheaf))
+    (AlgebraicGeometry.Scheme.QuasicoherentAlgebra.underlyingModule 𝒜 : SheafOfModules.{u} X.ringCatSheaf))
 
 /-- **The surjection `Sym(ℱᵢ) ⟶ Sym(ℱᵢ)/ℐ` followed by the cocone component is the extension
 `Sym(ℱᵢ) ⟶ 𝒜` of `φᵢ`**, read through the comparison isomorphism
@@ -73,9 +73,9 @@ variable (𝒜 : X.QuasicoherentAlgebra) [Stacks.RelativeSpec.AlgebraSheaf.IsQua
 theorem quotIncl_comp_coconeApp (a : Index (proj 𝒜 φ)) :
     pushforwardAlgebraMap (quotIncl (D.obj a.idx) a.ideal) ≫
         coconeApp (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜) a =
-      (Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj a.idx)).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj a.idx)).hom ≫
         symLift 𝒜 φ a.idx := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := D.obj a.idx)
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := D.obj a.idx)
   have h : coconeApp (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜) a =
       quotientAlgebraLift (D.obj a.idx) a.ideal (proj 𝒜 φ a.idx) a.le_ker ≫
         (relativeSpecOverIso 𝒜).hom := rfl
@@ -85,7 +85,7 @@ theorem quotIncl_comp_coconeApp (a : Index (proj 𝒜 φ)) :
 /-- The same identity with the comparison isomorphism moved to the other side: the cocone
 component, precomposed with the comparison and the surjection, is the extension of `φᵢ`. -/
 theorem pushforwardIso_inv_comp_coconeApp (a : Index (proj 𝒜 φ)) :
-    (Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj a.idx)).inv ≫
+    (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj a.idx)).inv ≫
         pushforwardAlgebraMap (quotIncl (D.obj a.idx) a.ideal) ≫
           coconeApp (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜) a =
       symLift 𝒜 φ a.idx :=
@@ -98,22 +98,22 @@ theorem exists_section_of_section (U : X.Opens)
     (x : 𝒜.right.obj.obj (op U)) (i : I)
     (t : (D.obj i).val.obj (op U))
     (ht : ((symLift 𝒜 φ i).right.hom.app (op U)).hom
-      ((Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
-        ((Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)) = x) :
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)) = x) :
     ∃ (a : Index (proj 𝒜 φ)) (y : ((system (proj 𝒜 φ)).obj a).right.obj.obj (op U)),
       ((cocone (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜)
         (fun _ _ h => proj_comp 𝒜 φ h)).app a).right.hom.app (op U) y = x := by
   refine ⟨⟨i, ⊥, Stacks.FiniteTypeIdealSheaf.isFiniteType_bot, bot_le⟩, ?_, ?_⟩
   · exact ((pushforwardAlgebraMap (quotIncl (D.obj i) ⊥)).right.hom.app (op U)).hom
-      (((Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj i)).inv.right.hom.app
-        (op U)).hom ((Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
-          ((Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)))
+      (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := D.obj i)).inv.right.hom.app
+        (op U)).hom ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)))
   · refine Eq.trans ?_ ht
     exact congrArg
-      (fun k : (Scheme.Modules.symmetricAlgebraSheaf X (D.obj i) : X.QuasicoherentAlgebra) ⟶ 𝒜 =>
+      (fun k : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X (D.obj i) : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) ⟶ 𝒜 =>
         (k.right.hom.app (op U)).hom
-          ((Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
-            ((Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)))
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (D.obj i)).ungradedIncl 1
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (D.obj i)).val.app (op U) t)))
       (pushforwardIso_inv_comp_coconeApp 𝒜 φ
         ⟨i, ⊥, Stacks.FiniteTypeIdealSheaf.isFiniteType_bot, bot_le⟩)
 

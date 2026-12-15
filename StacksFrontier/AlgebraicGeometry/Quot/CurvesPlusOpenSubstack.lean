@@ -62,13 +62,15 @@ with parts (1) and (2), in `AlgebraicGeometry.exists_openSubstack_curvesPlus`
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -83,7 +85,7 @@ theorem hasFiniteNonSmoothLocus_eq_isFiniteNonSmoothLocus :
 /-- `Curves⁺`, the strictly full subcategory of the stack of curves cut out by finiteness of the
 singular locus, as a category fibred in groupoids over the big fppf site. -/
 abbrev curvesPlusFiberedCategory :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubFiberedCategory B hZ (IsFiniteNonSmoothLocus B hZ)
     (prop_of_hom_of_exists_isOpenSubspace B hZ _
       (CurveFamily.exists_isOpenSubspace_finiteNonSmoothLocus B hZ))
@@ -124,16 +126,16 @@ to the stack of curves, read on the big fppf site of the base through the iterat
 theorem exists_classifyingMorphism (X : CurveFamily B hZ) :
     ∃ y : BasedCategory.ofFunctor (Over.map X.base.hom) ⥤ᵇ (curvesFiberedCategory B hZ).val,
       IsClassifyingMorphism B hZ X y := by
-  have hp : (curvesProjectionOver B hZ).IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)) :=
     (curvesFiberedCategory B hZ).property
   let x : (curvesProjectionOver B hZ).Fiber X.base := Functor.Fiber.mk (a := X) rfl
-  let L := Functor.TwoYoneda.liftFunctor (curvesProjectionOver B hZ) hp X.base x
+  let L := CategoryTheory.Functor.TwoYoneda.liftFunctor (curvesProjectionOver B hZ) hp X.base x
   refine ⟨⟨Over.iteratedSliceBackward X.base ⋙ L, ?_⟩, ⟨?_⟩⟩
   · change Over.iteratedSliceBackward X.base ⋙ L ⋙ curvesProjectionOver B hZ = _
-    rw [Functor.TwoYoneda.liftFunctor_w]
+    rw [CategoryTheory.Functor.TwoYoneda.liftFunctor_w]
     rfl
   · let a := (Over.iteratedSliceBackward X.base).obj (Over.mk (𝟙 X.base.left))
-    let c := Functor.TwoYoneda.chosenLift (curvesProjectionOver B hZ) hp X.base x a
+    let c := CategoryTheory.Functor.TwoYoneda.chosenLift (curvesProjectionOver B hZ) hp X.base x a
     have : (curvesProjectionOver B hZ).IsStronglyCartesian a.hom c.φ := c.isStronglyCartesian
     have : IsIso a.hom := by
       have : IsIso ((Over.forget _).map a.hom) := by
@@ -197,22 +199,22 @@ theorem curvesPlus_classifying_factors_iff (X : CurveFamily B hZ)
 section Field
 
 variable (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-  (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ Spec (.of k))
-  (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ AlgebraicGeometry.Spec (.of k))
+  (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
 
 include e hproper in
 /-- A proper morphism to the spectrum of a field is locally of finite presentation: it is of
 finite type, and the target is Noetherian. -/
 theorem locallyOfFinitePresentation_of_isProper_of_field :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := by
-  have : LocallyOfFinitePresentation
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
       (((BigFppfOver.toScheme B integerBase hZ).map g ≫ e.hom) ≫ e.inv) := inferInstance
   simpa only [Category.assoc, Iso.hom_inv_id, Category.comp_id] using this
 
 include e in
 /-- Every morphism to the spectrum of a field is flat. -/
-theorem flat_of_field : Flat ((BigFppfOver.toScheme B integerBase hZ).map g) := by
-  have : Flat (((BigFppfOver.toScheme B integerBase hZ).map g ≫ e.hom) ≫ e.inv) := inferInstance
+theorem flat_of_field : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g) := by
+  have : AlgebraicGeometry.Flat (((BigFppfOver.toScheme B integerBase hZ).map g ≫ e.hom) ≫ e.inv) := inferInstance
   simpa only [Category.assoc, Iso.hom_inv_id, Category.comp_id] using this
 
 /-- The family of curves attached to a proper scheme `X = T` of dimension at most one over a field
@@ -236,12 +238,12 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfProperOverField_iff
       {x : (BigFppfOver.toScheme B integerBase hZ).obj T |
         ¬ InfinitesimalLifting.SmoothAt
           ((BigFppfOver.toScheme B integerBase hZ).map g) x}.Finite := by
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) :=
     locallyOfFinitePresentation_of_isProper_of_field B hZ k g e hproper
   let X := curveFamilyOfProperOverField B hZ k g e hproper hdim
   change IsFiniteNonSmoothLocus B hZ X ↔ _
   have hsub : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj X.base) :=
-    ⟨fun _ _ => (Scheme.Hom.homeomorph e.hom).injective (Subsingleton.elim _ _)⟩
+    ⟨fun _ _ => (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom).injective (Subsingleton.elim _ _)⟩
   rw [CurveFamily.isFiniteNonSmoothLocus_iff_forall_finite_nonSmoothLocus_fibre]
   have hns : CurveFamily.nonSmoothLocus B hZ X =
       Space.pointsToScheme B integerBase hZ T ⁻¹'
@@ -332,8 +334,8 @@ theorem exists_curvesPlus :
                 CurveFamily.nonSmoothLocus B hZ X →
               Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom))) ∧
       (∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-        (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ Spec (.of k))
-        (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+        (e : (BigFppfOver.toScheme B integerBase hZ).obj W ≅ AlgebraicGeometry.Spec (.of k))
+        (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
         (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
         (y : BasedCategory.ofFunctor (Over.map W.hom) ⥤ᵇ (curvesFiberedCategory B hZ).val),
         IsClassifyingMorphism B hZ (curveFamilyOfProperOverField B hZ k g e hproper hdim) y →
@@ -353,3 +355,4 @@ theorem exists_curvesPlus :
 end AlgebraicGeometry
 
 end
+end Stacks

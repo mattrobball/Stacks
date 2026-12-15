@@ -121,10 +121,10 @@ equivalent: (1) `S` is geometrically integral over `k`; (2) `S ⊗[k] k'` is a d
 field extension `k'/k`; (3) `S ⊗[k] k'` is a domain for every finite extension `k'/k`;
 (4) `S ⊗[k] AlgebraicClosure k` is a domain. -/
 @[stacks 0FWF]
-public theorem Algebra.isGeometricallyIntegral_tfae (k S : Type u) [Field k] [CommRing S]
+public theorem _root_.Stacks.Algebra.isGeometricallyIntegral_tfae (k S : Type u) [Field k] [CommRing S]
     [Algebra k S] :
     List.TFAE
-      [ Algebra.IsGeometricallyIntegral k S,
+      [ Stacks.Algebra.IsGeometricallyIntegral k S,
         ∀ (k' : Type u) [Field k'] [Algebra k k'], IsDomain (S ⊗[k] k'),
         ∀ (k' : Type u) [Field k'] [Algebra k k'] [Module.Finite k k'], IsDomain (S ⊗[k] k'),
         IsDomain (S ⊗[k] AlgebraicClosure k) ] :=

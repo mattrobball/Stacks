@@ -23,7 +23,8 @@ proof of Proposition 0FMR reduces to the case of affine `Y` and `S`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open scoped Stacks.StandardDerivedModel
 
@@ -189,13 +190,14 @@ theorem bijective_map_of_comp_eq {C : Type*} [Category* C] {R : Type u} [Ring R]
 end CategoryTheory
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardCompIso)
 
 /-- The transport between the derived direct images along two equal morphisms commutes with the
 shift. -/
-theorem derivedPushforward_eqToHom_shift {A B : RingedSpace.{u, u}} {k k' : A ⟶ B} (h : k = k')
+theorem derivedPushforward_eqToHom_shift {A B : AlgebraicGeometry.RingedSpace.{u, u}} {k k' : A ⟶ B} (h : k = k')
     {M : DerivedCategory (SheafOfModules.{u} (structureSheafRing B))}
     {K : DerivedCategory (SheafOfModules.{u} (structureSheafRing A))}
     (c : M ⟶ (derivedPushforward k).obj K) (n : ℤ) (φ : K ⟶ K⟦n⟧) :
@@ -208,16 +210,16 @@ theorem derivedPushforward_eqToHom_shift {A B : RingedSpace.{u, u}} {k k' : A �
   subst h
   simp
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (V : Y.Opens) (W : S.Opens)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (V : Y.Opens) (W : S.Opens)
   (hVW : V ≤ g ⁻¹ᵁ W)
 
 /-- The square `(V ⟶ Y, W ⟶ S)`. -/
 theorem restrictBase_w : V.ι ≫ g = g.resLE W V hVW ≫ W.ι :=
-  (Scheme.Hom.resLE_comp_ι g hVW).symm
+  (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g hVW).symm
 
 /-- The square `(f⁻¹V ⟶ X, W ⟶ S)`. -/
 theorem restrict_w : (f ⁻¹ᵁ V).ι ≫ (f ≫ g) = (f ∣_ V ≫ g.resLE W V hVW) ≫ W.ι := by
-  rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc, restrictBase_w g V W hVW]
+  rw [← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc, restrictBase_w g V W hVW]
   simp only [Category.assoc]
 
 /-- The outer square `(f⁻¹V ⟶ Y, W ⟶ S)`. -/
@@ -257,7 +259,7 @@ theorem baseMap_comp_restrictMapY :
     baseMap (f ∣_ V) (g.resLE W V hVW) ≫ restrictMapY g V W hVW = restrictMapOuter f g V W hVW :=
   inverseImageBaseMap_comp V.ι g (g.resLE W V hVW) W.ι (restrictBase_w g V W hVW) (f ∣_ V)
     (f ∣_ V ≫ g.resLE W V hVW) (𝟙 W.toScheme) (Category.comp_id _).symm ((f ⁻¹ᵁ V).ι ≫ f) W.ι
-    (restrictOuter_w f g V W hVW) (morphismRestrict_ι f V) (Category.id_comp _)
+    (restrictOuter_w f g V W hVW) (AlgebraicGeometry.morphismRestrict_ι f V) (Category.id_comp _)
 
 /-- The canonical map of the square `(f⁻¹V ⟶ X, W ⟶ S)`. -/
 abbrev restrictComparisonX := deRhamComparisonQ (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW) (f ≫ g) W.ι
@@ -304,7 +306,7 @@ theorem restrictComparisonY_comp_deRhamDirectImageMap :
       restrictComparisonOuter f g V W hVW :=
   deRhamComparisonQ_comp V.ι g (g.resLE W V hVW) W.ι (restrictBase_w g V W hVW) (f ∣_ V)
     (f ∣_ V ≫ g.resLE W V hVW) (𝟙 W.toScheme) (Category.comp_id _).symm ((f ⁻¹ᵁ V).ι ≫ f) W.ι
-    (restrictOuter_w f g V W hVW) (morphismRestrict_ι f V) (Category.id_comp _)
+    (restrictOuter_w f g V W hVW) (AlgebraicGeometry.morphismRestrict_ι f V) (Category.id_comp _)
 
 /-- **`ξ̃` followed by the canonical map of `(f⁻¹V ⟶ X, W ⟶ S)`** is the canonical map of the
 outer square followed by `(ξ|_{f⁻¹V})'`, by Remark 0FU7 for the square. -/
@@ -322,7 +324,7 @@ theorem classDirectImageMorphism_comp_restrictComparisonX (m : ℤ)
         ((derivedPushforward (restrictMapOuter f g V W hVW)).commShiftIso m).hom.app _) := by
   have hstar := deRhamComparisonQ_comp_classMorphism (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW)
     (f ≫ g) W.ι (restrict_w f g V W hVW) m ξ
-  have e₁ := comp_map_commShiftIso_hom_app_shift_eq
+  have e₁ := CategoryTheory.comp_map_commShiftIso_hom_app_shift_eq
     (derivedPushforwardCompIso (restrictMapX f g V W hVW) (baseMap f g)).hom
     (deRhamDirectImageMap f g ≫ (relativeDirectImage f g).map (restrictComparisonX f g V W hVW)) _
     rfl m (classMorphism (f ∣_ V ≫ g.resLE W V hVW) m (restrictClass f g V W hVW m ξ))
@@ -331,12 +333,12 @@ theorem classDirectImageMorphism_comp_restrictComparisonX (m : ℤ)
       (derivedPushforwardCompIso (restrictMapX f g V W hVW) (baseMap f g)).hom.app _) m
     (classMorphism (f ∣_ V ≫ g.resLE W V hVW) m (restrictClass f g V W hVW m ξ))
   have hDC := deRhamDirectImageMap_comp_restrictComparisonX f g V W hVW
-  have hs := map_comp_eq_of_eq_comp_inv (relativeDirectImage f g) _ _ _ _
+  have hs := CategoryTheory.map_comp_eq_of_eq_comp_inv (relativeDirectImage f g) _ _ _ _
     (((derivedPushforward (restrictMapX f g V W hVW)).commShiftIso m).app
       (deRhamObject (f ∣_ V ≫ g.resLE W V hVW))) hstar
   have h'' := Functor.commShiftIso_comp_hom_app (derivedPushforward (restrictMapX f g V W hVW))
     (relativeDirectImage f g) m (deRhamObject (f ∣_ V ≫ g.resLE W V hVW))
-  exact restrict_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.restrict_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by simp only [Functor.map_comp]) (Functor.commShiftIso_hom_naturality _ _ _) hs h'' e₁ e₂ hDC
 
 /-- **The canonical map of `(V ⟶ Y, W ⟶ S)` followed by the direct image of the morphism `ξ̃` of
@@ -354,7 +356,7 @@ theorem restrictComparisonY_comp_classDirectImageMorphism (m : ℤ)
         (derivedPushforward (restrictMapOuter f g V W hVW)).map
           (classMorphism (f ∣_ V ≫ g.resLE W V hVW) m (restrictClass f g V W hVW m ξ)) ≫
         ((derivedPushforward (restrictMapOuter f g V W hVW)).commShiftIso m).hom.app _) := by
-  have e₁ := comp_map_commShiftIso_hom_app_shift_eq
+  have e₁ := CategoryTheory.comp_map_commShiftIso_hom_app_shift_eq
     (derivedPushforwardCompIso (baseMap (f ∣_ V) (g.resLE W V hVW)) (restrictMapY g V W hVW)).hom
     (restrictComparisonY g V W hVW ≫ (derivedPushforward (restrictMapY g V W hVW)).map
       (deRhamDirectImageMap (f ∣_ V) (g.resLE W V hVW))) _ rfl m
@@ -369,7 +371,7 @@ theorem restrictComparisonY_comp_classDirectImageMorphism (m : ℤ)
   have h'' := Functor.commShiftIso_comp_hom_app (derivedPushforward (baseMap (f ∣_ V)
     (g.resLE W V hVW))) (derivedPushforward (restrictMapY g V W hVW)) m
     (deRhamObject (f ∣_ V ≫ g.resLE W V hVW))
-  exact restrict_paste₂ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.restrict_paste₂ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by simp only [classDirectImageMorphism, Functor.map_comp, Functor.comp_map]; rfl) h''
     (Functor.map_comp _ _ _) e₁ e₂ hDC
 
@@ -387,12 +389,12 @@ theorem classDirectImageSummand_comp_restrict (m : ℤ)
         (derivedPushforward (restrictMapY g V W hVW)).map
           (classDirectImageSummand (f ∣_ V) (g.resLE W V hVW) m (restrictClass f g V W hVW m ξ)) ≫
         restrictCompY f g V W hVW := by
-  have l2a := shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m (classDirectImageMorphism f g m ξ)
+  have l2a := CategoryTheory.shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m (classDirectImageMorphism f g m ξ)
     ((relativeDirectImage f g).map (restrictComparisonX f g V W hVW) ≫ restrictCompX f g V W hVW)
-  have l3 := shift_comp_shiftFunctorCompIsoId_hom_app_eq_map
+  have l3 := CategoryTheory.shift_comp_shiftFunctorCompIsoId_hom_app_eq_map
     (derivedPushforward (restrictMapY g V W hVW)) m
     (classDirectImageMorphism (f ∣_ V) (g.resLE W V hVW) m (restrictClass f g V W hVW m ξ))
-  have l2b := shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
+  have l2b := CategoryTheory.shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
     ((derivedPushforward (restrictMapY g V W hVW)).map
       (classDirectImageMorphism (f ∣_ V) (g.resLE W V hVW) m (restrictClass f g V W hVW m ξ)) ≫
       ((derivedPushforward (restrictMapY g V W hVW)).commShiftIso m).hom.app _)
@@ -401,7 +403,7 @@ theorem classDirectImageSummand_comp_restrict (m : ℤ)
   have hB := restrictComparisonY_comp_classDirectImageMorphism f g V W hVW m ξ
   refine (Category.assoc _ _ _).trans (l2a.trans ((congrArg (fun z => z⟦-m⟧' ≫
     (shiftFunctorCompIsoId _ m (-m) (add_neg_cancel m)).hom.app _) (hT.trans hB.symm)).trans ?_))
-  exact summand_paste (shiftFunctor _ (-m)) _ _ _ _ _ _ _ _ _ l3 l2b
+  exact CategoryTheory.summand_paste (shiftFunctor _ (-m)) _ _ _ _ _ _ _ _ _ l3 l2b
 
 variable {N : ℕ} (n : Fin N → ℕ)
   (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
@@ -415,18 +417,18 @@ theorem lerayHirschMorphism_comp_restrict :
         (relativeDirectImage f g).map (restrictComparisonX f g V W hVW) ≫
           restrictCompX f g V W hVW =
       biproduct.map (fun i => (restrictComparisonY g V W hVW)⟦-(n i : ℤ)⟧') ≫
-        biproductShiftComparison (derivedPushforward (restrictMapY g V W hVW))
+        CategoryTheory.biproductShiftComparison (derivedPushforward (restrictMapY g V W hVW))
           (fun i => -(n i : ℤ)) (deRhamObject (g.resLE W V hVW)) ≫
         (derivedPushforward (restrictMapY g V W hVW)).map
           (lerayHirschMorphism (f ∣_ V) (g.resLE W V hVW) n
             fun i => restrictClass f g V W hVW (n i) (ξ i)) ≫
         restrictCompY f g V W hVW :=
-  biproduct_desc_comp_eq (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ)) _ _ _ _
+  CategoryTheory.biproduct_desc_comp_eq (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ)) _ _ _ _
     _ fun i => classDirectImageSummand_comp_restrict f g V W hVW (n i) (ξ i)
 
 /-- A morphism whose image under derived sections over `V` is an isomorphism keeps this property
 after a shift. -/
-theorem isIso_derivedSectionsOverOpen_map_shift {Z : RingedSpace.{u, u}}
+theorem isIso_derivedSectionsOverOpen_map_shift {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     (U : TopologicalSpace.Opens Z.carrier)
     {K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z))} (c : K ⟶ L)
     (hc : IsIso ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen Z U).map c))
@@ -448,7 +450,7 @@ theorem isIso_derivedSectionsOverOpen_map_restrictComparisonY :
         (inverseImageBase g) V).map
       (restrictComparisonY g V W hVW)) :=
   isIso_derivedSectionsOverOpen_map_deRhamComparisonQ V.ι (g.resLE W V hVW) g W.ι
-    (restrictBase_w g V W hVW) V (Scheme.Opens.opensRange_ι V).ge
+    (restrictBase_w g V W hVW) V (AlgebraicGeometry.Scheme.Opens.opensRange_ι V).ge
 
 /-- The derived sections over `f⁻¹V` of the canonical map of `(f⁻¹V ⟶ X, W ⟶ S)` are an
 isomorphism. -/
@@ -458,7 +460,7 @@ theorem isIso_derivedSectionsOverOpen_map_restrictComparisonX :
         ((RingedSpaceModuleAdjunction.opensMap (baseMap f g)).obj V)).map
       (restrictComparisonX f g V W hVW)) :=
   isIso_derivedSectionsOverOpen_map_deRhamComparisonQ (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW) (f ≫ g)
-    W.ι (restrict_w f g V W hVW) _ fun x hx => by rwa [Scheme.Opens.opensRange_ι]
+    W.ι (restrict_w f g V W hVW) _ fun x hx => by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-- **Over an open `V ⊆ g⁻¹W`, the map induced by `ξ̃` on `H^k(V, -)` is bijective as soon as
 the morphism `ξ̃` of `f ∣_ V` over `W`, for the restricted classes, induces bijections on
@@ -475,7 +477,7 @@ theorem bijective_homology_lerayHirschMorphism_of_restrict
   have hX := isIso_derivedSectionsOverOpen_map_restrictComparisonX f g V W hVW
   have h₁ : Function.Bijective (H.map (biproduct.map fun i =>
       (restrictComparisonY g V W hVW)⟦-(n i : ℤ)⟧')) := by
-    refine bijective_map_biproduct_map H _ fun i => ?_
+    refine CategoryTheory.bijective_map_biproduct_map H _ fun i => ?_
     have := isIso_derivedSectionsOverOpen_map_shift (Z := inverseImageBase g) V _
       (isIso_derivedSectionsOverOpen_map_restrictComparisonY g V W hVW) (-(n i : ℤ))
     exact (ConcreteCategory.isIso_iff_bijective _).1 <| Functor.map_isIso
@@ -495,17 +497,18 @@ theorem bijective_homology_lerayHirschMorphism_of_restrict
               fun i => restrictClass f g V W hVW (n i) (ξ i)))) := by
       rintro _ rfl
       exact h k
-    exact key _ (Scheme.Opens.ι_preimage_self V)
+    exact key _ (AlgebraicGeometry.Scheme.Opens.ι_preimage_self V)
   have h₅ : Function.Bijective (H.map ((relativeDirectImage f g).map
       (restrictComparisonX f g V W hVW))) :=
     (Stacks.Cohomology.OpenImmersionSections.bijective_homology_map_derivedPushforward_iff
       (baseMap f g) V _ k).2 (ConcreteCategory.bijective_of_isIso _)
-  have h₂ : Function.Bijective (H.map (biproductShiftComparison
+  have h₂ : Function.Bijective (H.map (CategoryTheory.biproductShiftComparison
       (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ))
         (deRhamObject (g.resLE W V hVW)))) :=
     ConcreteCategory.bijective_of_isIso _
-  exact bijective_map_of_comp_eq H _ _ _ _ _ _ _
+  exact CategoryTheory.bijective_map_of_comp_eq H _ _ _ _ _ _ _
     (lerayHirschMorphism_comp_restrict f g V W hVW n ξ) h₅
     (ConcreteCategory.bijective_of_isIso _) h₁ h₂ h₃ (ConcreteCategory.bijective_of_isIso _)
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end Stacks

@@ -165,7 +165,7 @@ end Plumbing
 
 section PlumbingStalk
 
-open TopCat.Presheaf
+open _root_.TopCat.Presheaf
 
 attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
@@ -193,7 +193,7 @@ end PlumbingStalk
 
 section Square
 
-open TopCat.Presheaf
+open _root_.TopCat.Presheaf
 
 attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
@@ -578,20 +578,20 @@ section Scheme
 variable {X Y X' Y' : Scheme.{u}}
 
 /-- The two spellings of the stalk of `(f')⁻¹𝒪_{Y'}` agree. -/
-theorem stalkInverseImageSheafIso_eq (f' : X' ⟶ Y') (x' : X'.carrier) :
-    stalkInverseImageSheafIso f' x' = stalkInverseImageMiddleRingIso f' x' := rfl
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageSheafIso_eq (f' : X' ⟶ Y') (x' : X'.carrier) :
+    Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageSheafIso f' x' = Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageMiddleRingIso f' x' := rfl
 
 /-- `stalkInverseImageBaseRingIso` written out as the composite of the two inverse-image stalk
 comparisons. -/
-theorem stalkInverseImageBaseRingIso_hom (f : X ⟶ Y) (g' : X' ⟶ X) (x' : X'.carrier) :
-    (stalkInverseImageBaseRingIso f g' x').hom =
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso_hom (f : X ⟶ Y) (g' : X' ⟶ X) (x' : X'.carrier) :
+    (Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso f g' x').hom =
       (Stacks.SheafifyStalk.stalkSheafPullbackIso CommRingCat.{u} g'.base
           ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf) x').hom ≫
         (Stacks.SheafifyStalk.stalkSheafPullbackIso CommRingCat.{u} f.base Y.sheaf
           (g'.base x')).hom := rfl
 
 /-- **The canonical base-ring comparison of a commutative square of schemes.** -/
-noncomputable def baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
     (w : g' ≫ f = f' ≫ g) :
     inverseImageBaseRing g'.toLRSHom.toShHom f.toLRSHom.toShHom ⟶
       inverseImageSheaf f'.toLRSHom.toShHom :=
@@ -600,32 +600,32 @@ noncomputable def baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶
     (congrArg (fun t : X' ⟶ Y => t.toLRSHom.toShHom) w)
 
 /-- `baseRingComparison` written out. -/
-theorem baseRingComparison_eq (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison_eq (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
     (w : g' ≫ f = f' ≫ g) :
-    baseRingComparison f f' g' g w =
+    Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison f f' g' g w =
       Stacks.SheafifyStalk.pullbackSquareComparison CommRingCat.{u} g'.base f.base f'.base g.base
           (congrArg (fun t : X' ⟶ Y => t.base) w) Y.sheaf ≫
         inverseImageFirstRingMap f'.toLRSHom.toShHom g.toLRSHom.toShHom := rfl
 
 /-- **The canonical base-ring comparison identifies the two towers.** -/
-theorem baseRingComparison_comp (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison_comp (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (g : Y' ⟶ Y)
     (w : g' ≫ f = f' ≫ g) :
     inverseImageFirstRingMap g'.toLRSHom.toShHom f.toLRSHom.toShHom ≫
         ringedSpaceStructureMap g'.toLRSHom.toShHom =
-      baseRingComparison f f' g' g w ≫ ringedSpaceStructureMap f'.toLRSHom.toShHom :=
+      Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison f f' g' g w ≫ ringedSpaceStructureMap f'.toLRSHom.toShHom :=
   Stacks.NaiveCotangentFlatBaseChange.baseRingComparisonRingedSpace_comp g'.toLRSHom.toShHom
     f.toLRSHom.toShHom f'.toLRSHom.toShHom g.toLRSHom.toShHom
     (congrArg (fun t : X' ⟶ Y => t.toLRSHom.toShHom) w)
 
 /-- **The stalk of the canonical base-ring comparison is the stalk map of `g`.** -/
-theorem stalkFunctor_map_baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeStalk.stalkFunctor_map_baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
     (g : Y' ⟶ Y) (w : g' ≫ f = f' ≫ g) (x' : X'.carrier) :
-    (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x').map (baseRingComparison f f' g' g w).hom ≫
-        (stalkInverseImageSheafIso f' x').hom =
-      (stalkInverseImageBaseRingIso f g' x').hom ≫
+    (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x').map (Stacks.AlgebraicGeometry.BaseChangeStalk.baseRingComparison f f' g' g w).hom ≫
+        (Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageSheafIso f' x').hom =
+      (Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso f g' x').hom ≫
         eqToHom (congrArg Y.presheaf.stalk (congrArg (fun k : X' ⟶ Y => k.base x') w)) ≫
           g.stalkMap (f'.base x') := by
-  refine (congrArg (fun z => z ≫ (stalkInverseImageSheafIso f' x').hom)
+  refine (congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageSheafIso f' x').hom)
     (CategoryTheory.Functor.map_comp (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x')
       (Stacks.SheafifyStalk.pullbackSquareComparison CommRingCat.{u} g'.base f.base f'.base
         g.base (congrArg (fun t : X' ⟶ Y => t.base) w) Y.sheaf).hom
@@ -634,7 +634,7 @@ theorem stalkFunctor_map_baseRingComparison (f : X ⟶ Y) (f' : X' ⟶ Y') (g' :
   refine (congrArg (fun z => (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x').map
       (Stacks.SheafifyStalk.pullbackSquareComparison CommRingCat.{u} g'.base f.base f'.base
         g.base (congrArg (fun t : X' ⟶ Y => t.base) w) Y.sheaf).hom ≫ z)
-    (stalkInverseImageBaseRingIso_hom_comp_stalkMap g f' x')).trans ?_
+    (Stacks.AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso_hom_comp_stalkMap g f' x')).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun z => z ≫ g.stalkMap (f'.base x'))
     (Stacks.SheafifyStalk.pullbackSquareComparison_stalk CommRingCat.{u} g'.base f.base f'.base

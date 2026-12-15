@@ -53,15 +53,17 @@ isomorphisms produced by the descent this is the hypothesis
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An identification of a scheme `Z` over `Q` with the base change of `W` along `q : Q ⟶ T`
 exhibits `Z` as a fibre product of `W` and `Q` over `T`. -/
-public lemma isPullback_left_fst_of_overIso {Q T Z : Scheme.{u}} {q : Q ⟶ T} {f : Z ⟶ Q}
+public lemma isPullback_left_fst_of_overIso {Q T Z : AlgebraicGeometry.Scheme.{u}} {q : Q ⟶ T} {f : Z ⟶ Q}
     (W : Over T) (E : Over.mk f ≅ (Over.pullback q).obj W) :
     IsPullback (E.hom.left ≫ pullback.fst W.hom q) f W.hom q := by
   have hw : E.hom.left ≫ pullback.snd W.hom q = f := by simpa using Over.w E.hom
@@ -70,7 +72,7 @@ public lemma isPullback_left_fst_of_overIso {Q T Z : Scheme.{u}} {q : Q ⟶ T} {
 
 /-- An identity comparing two presentations of `Z` as a base change, read on the first pullback
 projections. -/
-public lemma left_fst_comp_of_overIso_eq {Q T Z : Scheme.{u}} {q : Q ⟶ T} {f : Z ⟶ Q}
+public lemma left_fst_comp_of_overIso_eq {Q T Z : AlgebraicGeometry.Scheme.{u}} {q : Q ⟶ T} {f : Z ⟶ Q}
     {WA WB : Over T} (ψ : WA ≅ WB)
     (EA : Over.mk f ≅ (Over.pullback q).obj WA) (EB : Over.mk f ≅ (Over.pullback q).obj WB)
     (hkey : EA.hom ≫ (Over.pullback q).map ψ.hom = EB.hom) :
@@ -82,7 +84,7 @@ public lemma left_fst_comp_of_overIso_eq {Q T Z : Scheme.{u}} {q : Q ⟶ T} {f :
 
 /-- An isomorphism between an iterated base change and a direct base change that is compatible
 with the first pullback projections has an inverse compatible with them the other way round. -/
-public lemma overPullback_inv_left_comp_fst {S S' T : Scheme.{u}} {p : S ⟶ T} {q : S' ⟶ S}
+public lemma overPullback_inv_left_comp_fst {S S' T : AlgebraicGeometry.Scheme.{u}} {p : S ⟶ T} {q : S' ⟶ S}
     {r : S' ⟶ T} {X : Over T}
     (α : (Over.pullback q).obj ((Over.pullback p).obj X) ≅ (Over.pullback r).obj X)
     (hα : α.hom.left ≫ pullback.fst X.hom r =
@@ -94,8 +96,8 @@ public lemma overPullback_inv_left_comp_fst {S S' T : Scheme.{u}} {p : S ⟶ T} 
 
 /-- The transported presentation of `Z` over stage `k` induces the original one through the first
 pullback projections. -/
-private lemma transport_left_comp_fst {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
-    (c : Cone D) {i j k : I} (e : j ⟶ i) (h : k ⟶ j) {Z : Scheme.{u}} (fZ : Z ⟶ c.pt)
+private lemma transport_left_comp_fst {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    (c : Cone D) {i j k : I} (e : j ⟶ i) (h : k ⟶ j) {Z : AlgebraicGeometry.Scheme.{u}} (fZ : Z ⟶ c.pt)
     (X : Over (D.obj i)) (E : Over.mk fZ ≅ (Over.pullback (c.π.app i)).obj X)
     (E' : (Over.pullback (c.π.app j)).obj ((Over.pullback (D.map e)).obj X) ≅
       (Over.pullback (c.π.app i)).obj X)
@@ -124,12 +126,12 @@ with a fixed scheme over the limit have isomorphic base changes to some later st
 isomorphism compatible with the two identifications.  The identifications at the later stage
 induce the given ones through the first pullback projections. -/
 private lemma exists_iso_over_after_baseChange {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (XA XB : Over (D.obj i))
     (hpA : FinitePresentation XA.hom) (hpB : FinitePresentation XB.hom)
-    {Z : Scheme.{u}} (fZ : Z ⟶ c.pt)
+    {Z : AlgebraicGeometry.Scheme.{u}} (fZ : Z ⟶ c.pt)
     (eA : Over.mk fZ ≅ (Over.pullback (c.π.app i)).obj XA)
     (eB : Over.mk fZ ≅ (Over.pullback (c.π.app i)).obj XB) :
     ∃ (m : I) (a : m ⟶ i)
@@ -165,16 +167,16 @@ private lemma exists_iso_over_after_baseChange {I : Type u} [Category.{u} I] [Is
       exact ⟨inferInstance, inferInstance, inferInstance⟩
     have ⟨_, _, _⟩ := hF
     exact ⟨hF,
-      QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map e)).obj X).hom,
-      quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map e)).obj X).hom⟩
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map e)).obj X).hom,
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map e)).obj X).hom⟩
   obtain ⟨hXA', _, _⟩ := hX' XA hpA
   obtain ⟨hXB', _, _⟩ := hX' XB hpB
   have ⟨_, _, _⟩ := hXA'
   have ⟨_, _, _⟩ := hXB'
-  have hcomp : LocallyOfFinitePresentation
+  have hcomp : AlgebraicGeometry.LocallyOfFinitePresentation
       (g.left ≫ ((Over.pullback (D.map e)).obj XB).hom) := by
     rw [Over.w g]; infer_instance
-  have : LocallyOfFinitePresentation g.left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left :=
     locallyOfFinitePresentation_of_comp g.left ((Over.pullback (D.map e)).obj XB).hom
   obtain ⟨k, h, hkiso⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc j
     ((Over.pullback (D.map e)).obj XA) ((Over.pullback (D.map e)).obj XB) g
@@ -208,14 +210,14 @@ private lemma exists_iso_over_after_baseChange {I : Type u} [Category.{u} I] [Is
 /-- Two models over one stage of the same scheme over the limit become isomorphic over a later
 stage. -/
 public theorem exists_iso_of_isPullback_of_isPullback
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) {YA YB Z : Scheme.{u}} {pA : YA ⟶ D.obj i} {pB : YB ⟶ D.obj i}
+    (i : I) {YA YB Z : AlgebraicGeometry.Scheme.{u}} {pA : YA ⟶ D.obj i} {pB : YB ⟶ D.obj i}
     (hpA : FinitePresentation pA) (hpB : FinitePresentation pB)
     {fZ : Z ⟶ c.pt} {gA : Z ⟶ YA} {gB : Z ⟶ YB}
     (hA : IsPullback gA fZ pA (c.π.app i)) (hB : IsPullback gB fZ pB (c.π.app i)) :
-    ∃ (m : I) (e : m ⟶ i) (YA' YB' : Scheme.{u}) (pA' : YA' ⟶ D.obj m) (pB' : YB' ⟶ D.obj m)
+    ∃ (m : I) (e : m ⟶ i) (YA' YB' : AlgebraicGeometry.Scheme.{u}) (pA' : YA' ⟶ D.obj m) (pB' : YB' ⟶ D.obj m)
       (rA : YA' ⟶ YA) (rB : YB' ⟶ YB) (gA' : Z ⟶ YA') (gB' : Z ⟶ YB') (φ : YA' ≅ YB'),
       IsPullback rA pA' pA (D.map e) ∧ IsPullback rB pB' pB (D.map e) ∧
       IsPullback gA' fZ pA' (c.π.app m) ∧ IsPullback gB' fZ pB' (c.π.app m) ∧
@@ -237,3 +239,4 @@ public theorem exists_iso_of_isPullback_of_isPullback
     simp
 
 end AlgebraicGeometry
+end Stacks

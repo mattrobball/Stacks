@@ -39,7 +39,7 @@ finite locally free of rank `c`. The proof:
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -50,18 +50,18 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (U : Y.left.Opens) (i : X.left ⟶ U.toScheme) [IsClosedImmersion i] (hf : i ≫ U.ι = f.left)
   (hi : IsKoszulRegularImmersion i) (c : ℕ)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf i) c]
-  (j : CompactificationOf (Over.mk f.left))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 include hf hi in
 /-- A morphism of `FTS S` which is a Koszul-regular closed immersion into an open is perfect. -/
-theorem perfect_left_of_isKoszulRegularImmersion : Perfect f.left := by
-  have := perfect_of_isKoszulRegularImmersion i hi
+theorem perfect_left_of_isKoszulRegularImmersion : AlgebraicGeometry.Perfect f.left := by
+  have := AlgebraicGeometry.perfect_of_isKoszulRegularImmersion i hi
   rw [← hf]
   infer_instance
 
@@ -71,7 +71,7 @@ conormal sheaf has rank `c`, at any compactification: the factorization `f = i �
 def upperShriekStructureSheafIsoOfKoszulRegular :
     ((upperShriek f j).obj (DerivedPushforward.derivedStructureSheaf Y.left)).obj ≅
       (DerivedCategory.singleFunctor X.left.Modules (c : ℤ)).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c) :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c) :=
   haveI : CompactSpace U.toScheme := QuasiCompact.compactSpace_of_compactSpace U.ι
   haveI : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
   have hf' : i ≫ U.ι ≫ 𝟙 Y.left = f.left := by rw [Category.comp_id, hf]
@@ -92,7 +92,7 @@ def upperShriekIsoPullbackTensorOfKoszulRegular :
         quasiCoherentDerivedPullback' f.left ⋙ ObjectProperty.ι _) ⋙
       (derivedTensor X.left).flip.obj
         ((DerivedCategory.singleFunctor X.left.Modules (c : ℤ)).obj
-          (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)) ≅
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)) ≅
       (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         upperShriek f j ⋙ ObjectProperty.ι _ :=
   haveI := perfect_left_of_isKoszulRegularImmersion f U i hf hi
@@ -141,7 +141,7 @@ theorem nonempty_upperShriekIsoPullbackTensorOfKoszulRegular [IsImmersion f.left
         quasiCoherentDerivedPullback' f.left ⋙ ObjectProperty.ι _) ⋙
       (derivedTensor X.left).flip.obj
         ((DerivedCategory.singleFunctor X.left.Modules (c : ℤ)).obj
-          (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf f.left.liftCoborder) c)) ≅
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf f.left.liftCoborder) c)) ≅
       (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         upperShriek f j ⋙ ObjectProperty.ι _) :=
   ⟨upperShriekIsoPullbackTensorOfKoszulRegular f f.left.coborderRange f.left.liftCoborder

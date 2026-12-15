@@ -9,10 +9,12 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperRepresentableDirectI
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentSubmoduleColimitNoetherian
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentChartSchemeNonAffine
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -52,17 +54,17 @@ conclusion.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 08BD.**  For a representable proper morphism `f : X ⟶ Y` of Noetherian algebraic
 spaces which is an isomorphism over the complement of the closed subspace `Z = V(𝒦)`, a coherent
@@ -71,13 +73,13 @@ spaces which is an isomorphism over the complement of the closed subspace `Z = V
 `f_*𝓕` is coherent and there is a map `α : (𝒢_n) ⟶ (f_*𝓕)^∧` of coherent `𝒥`-adic systems whose
 kernel and cokernel are annihilated by a power of `𝒦`. -/
 theorem C1573.exists_hom_completion_modulePushforward_annihilated
-    (hZ0 : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ0 : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherian B S hS hZ0 X.obj) (hY : IsNoetherian B S hS hZ0 Y.obj)
     (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom) (hfp : IsProper B S hS f.hom)
     (J K : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
-    (hJ : J.toSheafOfModules.IsQuasicoherentOnSite)
+    (hJ : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
     (Z : ClosedSubspaces B S hS Y.obj) (hZ : definingIdealSheaf B S hS Y Z = K)
     (hiso : IsIso ((openComplement B S hS Z.val).fromPreimage f.hom))
     (G : CoherentAdicSystems B S hS Y.obj Y.property J)
@@ -85,23 +87,23 @@ theorem C1573.exists_hom_completion_modulePushforward_annihilated
     (β : G.obj ⋙ modulePullback B S hS f ≅
       adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F) :
     haveI : Fact (HasEtaleLocalProperty B S hS Y.obj
-        (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hY.2.2⟩
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hY.2.2⟩
     ∃ hP : IsCoherent B S hS Y.obj Y.property ((modulePushforward B S hS f).obj F),
       ∃ α : G ⟶ (completionFunctor B S hS Y.obj Y.property J hJ).obj
           ⟨(modulePushforward B S hS f).obj F, hP⟩,
         IsSystemKernelCokernelAnnihilatedByPower B S hS Y.obj Y.property K α.hom := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hY.2.2⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hY.2.2⟩
   have hP := isCoherent_modulePushforward_of_isProper B S hS f hf hfp hY.2.2 F hF
   have hJcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _ hJ
   have hMcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _
     hP.toIsQuasicoherentOnSite
-  have hJfg : ∀ Q : SmallEtale B S hS Y.obj, IsAffine (chartScheme Q) →
+  have hJfg : ∀ Q : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS Y J Q).FG := fun Q hQ => by
     have : IsNoetherianRing (chartSectionsRing B S hS Y Q) :=
       isNoetherianRing_chartRing_of_isAffine (hX := Y.property) hY.2.2 hQ
     exact IsNoetherian.noetherian _
-  have hc : ∀ V : (smallEtaleRingedSite B S hS Y.obj Y.property).C, IsAffine (chartScheme V) →
+  have hc : ∀ V : (smallEtaleRingedSite B S hS Y.obj Y.property).C, AlgebraicGeometry.IsAffine (chartScheme V) →
       Function.Bijective (adicSectionLimitMap B S hS Y.obj Y.property V
         (directImageCompletionComparison B S hS f hf J F)) := fun V hV => by
     have := hV
@@ -123,7 +125,7 @@ theorem C1573.exists_hom_completion_modulePushforward_annihilated
   have hUsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj Y.property U.obj.left
         U.obj.hom).1 hUsurjP
-  have : IsAffine (chartScheme U) := hUaff
+  have : AlgebraicGeometry.IsAffine (chartScheme U) := hUaff
   have : IsNoetherianRing Γ(chartScheme U, ⊤) := hUnoeth
   have := isLocallyNoetherian_chartScheme B S hS X hX.2.2 ((smallBaseChange B S hS f hf).obj U)
   have hK := isIso_chartBaseChangeSchemeHom_restrict_compl_support B S hS f hf K Z hZ hiso U
@@ -147,3 +149,4 @@ theorem C1573.exists_hom_completion_modulePushforward_annihilated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

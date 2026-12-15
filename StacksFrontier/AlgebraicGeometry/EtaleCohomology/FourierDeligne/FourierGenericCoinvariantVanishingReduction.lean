@@ -86,11 +86,11 @@ coefficients in a finite ring in which `#k` is a unit. At a geometric point `t̄
 `π₁(V_t̄)`, which vanish for all but finitely many `t̄`. -/
 def FourierExtensionByZeroGenericVanishingInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-    (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X)),
     ∑ a : k, ψ a = 0 → IsUnit (Fintype.card k : Λ) →
-    ∀ (j : CompactificationOf (Over.mk (affineLineStructureMap k))) {V : Scheme.{u}}
+    ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {V : Scheme.{u}}
       (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV] [Nonempty V]
       (M : EtaleModules.{u, 0} Λ V),
       Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
@@ -102,7 +102,7 @@ def FourierExtensionByZeroGenericVanishingInput : Prop :=
 attribute [local instance] etaleModuleInverseImage_preservesFiniteColimits in
 /-- **The cokernel of `j_! j⁻¹ H ⟶ H` vanishes on the open `j`**, for an open immersion `j`:
 `j⁻¹` is right exact and carries the counit to an isomorphism. -/
-theorem isZero_etaleModuleInverseImage_cokernel_counit (Λ : Type) [Ring Λ] {U X : Scheme.{u}}
+theorem isZero_etaleModuleInverseImage_cokernel_counit (Λ : Type) [_root_.Ring Λ] {U X : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] (H : EtaleModules.{u, 0} Λ X) :
     IsZero ((etaleModuleInverseImage.{u, 0} Λ j).obj
       (cokernel ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).counit.app H))) := by

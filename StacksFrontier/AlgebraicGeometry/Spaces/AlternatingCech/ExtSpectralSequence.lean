@@ -111,17 +111,19 @@ made a local instance here, which fixes that universe at `u + 2`, the level at w
 * [Stacks, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Abelian sheaves on the spaces-étale site of an algebraic space have enough injectives,
@@ -148,8 +150,8 @@ def singleKoszulCochainComplexXIso (U : SpacesEtale B S hS X) (p : ℕ) :
 def zExtKoszulCochainComplexXIso (U : SpacesEtale B S hS X)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (p : ℕ) (q : ℤ) :
     AddCommGrpCat.of
-        (Abelian.zExt ((koszulCochainComplex B S hS X U).X (-(p : ℤ))) F q) ≅
-      AddCommGrpCat.of (Abelian.zExt ((koszulComplex B S hS X U).X p) F q) :=
+        (CategoryTheory.Abelian.zExt ((koszulCochainComplex B S hS X U).X (-(p : ℤ))) F q) ≅
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q) :=
   (preadditiveYoneda.obj ((shiftFunctor _ q).obj
       ((DerivedCategory.singleFunctor
         (Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) 0).obj F))).mapIso
@@ -168,9 +170,9 @@ theorem exists_alternatingCechExtSpectralSequence (U : SpacesEtale B S hS X)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 2} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
-        (DerivedCategory.Ext (DerivedCategory.Q.obj (koszulCochainComplex B S hS X U))
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (koszulCochainComplex B S hS X U))
           ((DerivedCategory.singleFunctor
             (Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) 0).obj F) n)) := by
   obtain ⟨E, hE, hAbuts⟩ := CochainComplex.exists_termwiseExtSpectralSequence
@@ -227,11 +229,11 @@ def koszulCochainComplexQIso (U : SpacesEtale B S hS X)
 def extKoszulCochainComplexIso (U : SpacesEtale B S hS X)
     (hsurj : IsSurjective B S hS U.obj.hom.hom)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (n : ℤ) :
-    AddCommGrpCat.of (DerivedCategory.Ext
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (koszulCochainComplex B S hS X U))
         ((DerivedCategory.singleFunctor
           (Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) 0).obj F) n) ≅
-      AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F n) :=
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F n) :=
   (preadditiveYoneda.obj ((shiftFunctor _ n).obj
       ((DerivedCategory.singleFunctor
         (Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) 0).obj F))).mapIso
@@ -241,7 +243,7 @@ def extKoszulCochainComplexIso (U : SpacesEtale B S hS X)
 `Ext` group `Ext^n(ℤ, ℱ)` out of the constant sheaf of integers, read in the derived category. -/
 def sheafHIsoZExt (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (n : ℕ) :
     AddCommGrpCat.of (Sheaf.H F n) ≅
-      AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ)) :=
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ)) :=
   Abelian.Ext.homAddEquiv.toAddCommGrpIso
 
 /-- **Stacks 0725.** Let `X` be an algebraic space over a scheme `S`, let `U` be an algebraic
@@ -258,12 +260,12 @@ theorem exists_alternatingCechCohomologySpectralSequence (U : SpacesEtale B S hS
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 2} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
-      SpectralSequence.AbutsTo E
-        (fun n ↦ AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F n)) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E
+        (fun n ↦ AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F n)) ∧
       ∀ n : ℕ, Nonempty (AddCommGrpCat.of (Sheaf.H F n) ≅
-        AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ))) := by
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ))) := by
   obtain ⟨E, hE, hAbuts⟩ := CochainComplex.exists_termwiseExtSpectralSequence
     (koszulCochainComplex B S hS X U) (koszulCochainComplex_minus B S hS X U) F
   refine ⟨E, fun p q => ?_, fun p q hpq => ?_,
@@ -273,7 +275,7 @@ theorem exists_alternatingCechCohomologySpectralSequence (U : SpacesEtale B S hS
     exact ⟨e ≪≫ zExtKoszulCochainComplexXIso B S hS X U F p q⟩
   · obtain ⟨e⟩ := hE p q
     refine IsZero.of_iso ?_ e
-    have : Subsingleton (Abelian.zExt ((koszulCochainComplex B S hS X U).X (-p)) F q) := by
+    have : Subsingleton (CategoryTheory.Abelian.zExt ((koszulCochainComplex B S hS X U).X (-p)) F q) := by
       refine subsingleton_of_forall_eq 0 fun f => ?_
       rcases hpq with hp | hq
       · have hterm : IsZero ((koszulCochainComplex B S hS X U).X (-p)) :=
@@ -299,8 +301,8 @@ theorem exists_alternatingCechCohomologySpectralSequence (U : SpacesEtale B S hS
 /-- The `Ext` group in degree `0` between two abelian sheaves is the group of morphisms between
 them. -/
 def zExtZeroAddEquivHom (A F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
-    Abelian.zExt A F 0 ≃+ (A ⟶ F) :=
-  (show Abelian.zExt A F 0 ≃+ Abelian.Ext A F 0 from
+    CategoryTheory.Abelian.zExt A F 0 ≃+ (A ⟶ F) :=
+  (show CategoryTheory.Abelian.zExt A F 0 ≃+ Abelian.Ext A F 0 from
     Abelian.Ext.homAddEquiv.symm).trans Abelian.Ext.addEquiv₀
 
 /-- The `Ext` group in degree `0` out of `K^p` is the group of `S_{p+1}`-anti-invariant sections
@@ -308,8 +310,8 @@ of `ℱ` over `W_p`, by the identification of [Stacks 0726]. -/
 def zExtZeroKoszulSignSectionsAddEquiv (U : SpacesEtale B S hS X) (p : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
-    Abelian.zExt ((koszulComplex B S hS X U).X p) F 0 ≃+
-      characterSections (diagonalComplement B S hS X U (p + 1) hsep)
+    CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F 0 ≃+
+      CategoryTheory.characterSections (diagonalComplement B S hS X U (p + 1) hsep)
         (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign F.obj :=
   (zExtZeroAddEquivHom B S hS X ((koszulComplex B S hS X U).X p) F).trans
     (koszulHomSignSectionsEquiv B S hS X U p hsep F)
@@ -333,15 +335,15 @@ theorem exists_alternatingCechSignTwistedSpectralSequence (U : SpacesEtale B S h
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 2} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
       (∀ p : ℕ, Nonempty ((E.page 1).X ((p : ℤ), 0) ≃+
-        characterSections (diagonalComplement B S hS X U (p + 1) hsep)
+        CategoryTheory.characterSections (diagonalComplement B S hS X U (p + 1) hsep)
           (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign F.obj)) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
-      SpectralSequence.AbutsTo E
-        (fun n ↦ AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F n)) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E
+        (fun n ↦ AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F n)) ∧
       ∀ n : ℕ, Nonempty (AddCommGrpCat.of (Sheaf.H F n) ≅
-        AddCommGrpCat.of (Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ))) := by
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ))) := by
   obtain ⟨E, hE, hvanish, hAbuts, hH⟩ :=
     exists_alternatingCechCohomologySpectralSequence B S hS X U hsurj F
   refine ⟨E, hE, fun p => ?_, hvanish, hAbuts, hH⟩
@@ -352,3 +354,4 @@ theorem exists_alternatingCechSignTwistedSpectralSequence (U : SpacesEtale B S h
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

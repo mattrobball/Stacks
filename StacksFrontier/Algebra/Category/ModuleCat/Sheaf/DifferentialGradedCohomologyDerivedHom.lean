@@ -90,11 +90,13 @@ rings, over which `(O, 0)` (`SheafOfModules.unitDGAlgebra`) is built.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -105,7 +107,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J (Type u)]
-  (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+  (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- The tensor product `- ⊗_{(O, 0)} A` along the unit `(O, 0) ⟶ A`. -/
 noncomputable abbrev structureExtensionData :=
@@ -250,7 +252,7 @@ theorem structureAdjunction_homEquiv_extensionRegularHom :
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J (Type u)] in
 /-- Morphisms out of the regular module agree as soon as they agree at the unit. -/
-theorem hom_ext_regularModule {B : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+theorem hom_ext_regularModule {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     {M : DifferentialGradedModule.{u, u, u} B} {f f' : regularModule B ⟶ M}
     (h : ∀ U, (f.toHomologicalComplex.f 0).val.app U (B.one.eval U) =
       (f'.toHomologicalComplex.f 0).val.app U (B.one.eval U)) : f = f' :=
@@ -375,9 +377,9 @@ precomposition with `t ≫ s` is bijective on homotopy classes of morphisms into
 complex of a graded injective and K-injective right differential graded `A`-module. -/
 theorem exists_quasiIso_bijective_precomp
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
-    {P : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ}
+    {P : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ}
     (s : P ⟶ unitComplex X.O) (hs : QuasiIso s) :
-    ∃ (P' : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ) (t : P' ⟶ P),
+    ∃ (P' : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ) (t : P' ⟶ P),
       QuasiIso t ∧
         (∀ f : P' ⟶ I.complex, ∃ g : unitComplex X.O ⟶ I.complex,
           (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (t ≫ s ≫ g) =
@@ -515,11 +517,11 @@ theorem bijective_Qh_map_unitComplex
     Function.Bijective (fun g : (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (unitComplex X.O) ⟶ (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           I.complex => DerivedCategory.Qh.map g) := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
-  let W := _root_.HomotopyCategory.quasiIso (SheafOfModules.{u} (toRingCat X.J X.O))
+  let W := _root_.HomotopyCategory.quasiIso (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
-  have hqi : ∀ {P Q : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} (s : P ⟶ Q),
+  have hqi : ∀ {P Q : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} (s : P ⟶ Q),
       W (q.map s) ↔ QuasiIso s := fun s =>
     (_root_.HomotopyCategory.quotient_map_mem_quasiIso_iff s).trans
       (HomologicalComplex.mem_quasiIso_iff _)
@@ -668,7 +670,7 @@ noncomputable def cohomologyAddEquivDerivedHom
     (CategoryTheory.Linear.homCongr ℤ
       ((DerivedCategory.quotientCompQhIso _).app _).symm
       ((DerivedCategory.quotientCompQhIso _).app _).symm).toAddEquiv
-  let A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O) := A
+  let A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O) := A
   let I' : DifferentialGradedModule.{u, u, u} A' := I
   let e₄ : (DerivedCategory.Qh.obj (qO.obj (unitComplex X.O)) ⟶
         DerivedCategory.Qh.obj (qO.obj I.complex)) ≃+
@@ -703,3 +705,4 @@ noncomputable def cohomologyAddEquivDerivedHom
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

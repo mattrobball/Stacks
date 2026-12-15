@@ -78,7 +78,7 @@ runs the induction through `Stacks.BlowupTwistUnit.ChainTopFormData` rather than
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -90,7 +90,7 @@ universe u
 
 namespace Stacks.BlowupTwistUnit
 
-variable {S₀ S W : Scheme.{u}} [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+variable {S₀ S W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
 
 /-! ### The degree-zero computation on the twisted branch -/
 
@@ -148,10 +148,10 @@ def pushforwardIsoOfTensorBranch [CompactSpace W] (hreg : AlgebraicGeometry.IsRe
     (hdim : topologicalKrullDim W = 2) (w : W) (hw : IsClosed ({w} : Set W))
     [IsRegularLocalRing (W.presheaf.stalk w)]
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
     (hqcohUp : (hullForms p (r : ℤ)
       (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h)).IsQuasicoherent)
     (hqcoh : (hullForms p (r : ℤ) h).IsQuasicoherent)
@@ -198,24 +198,24 @@ dichotomy itself carries survives. -/
 theorem nonempty_pushforwardIso_hullForms [CompactSpace W] (hreg : AlgebraicGeometry.IsRegular W)
     (hdim : topologicalKrullDim W = 2) (w : W) (hw : IsClosed ({w} : Set W))
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))))]
     (U : (AlgebraicGeometry.blowUp (pointIdeal w hw)).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp (pointIdeal w hw), x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).over U) r]
     (V : W.Opens) (hV : ∃ x : W, x ∈ V)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
-    (hrefl : IsReflexive (Scheme.Modules.exteriorPower
-      (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ)))
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
+    (hrefl : IsReflexive (AlgebraicGeometry.Scheme.Modules.exteriorPower
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ)))
     (hqcohUp : (hullForms p (r : ℤ)
       (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h)).IsQuasicoherent)
     (hqcoh : (hullForms p (r : ℤ) h).IsQuasicoherent) :

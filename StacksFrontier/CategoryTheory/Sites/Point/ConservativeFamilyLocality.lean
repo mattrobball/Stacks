@@ -35,13 +35,15 @@ covering family is likewise unrestricted, whereas Mathlib's version needs it to 
 * [Stacks Project, Tag 00YK](https://stacks.math.columbia.edu/tag/00YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{w} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C} [CategoryTheory.LocallySmall.{w} C]
   {I : Type*} (Ui : I → C)
 
 /-- **Stacks 06UL** for `CategoryTheory.GrothendieckTopology.HasConservativeFamily`. If a family
@@ -49,8 +51,8 @@ of objects covers the final object and each localization at a member of the fami
 conservative family of points, then so does the site itself. -/
 @[stacks 06UL]
 theorem HasConservativeFamily.of_coversTop (hU : J.CoversTop Ui)
-    (hP : ∀ i, (J.over (Ui i)).HasConservativeFamily.{w}) :
-    J.HasConservativeFamily.{w} := by
+    (hP : ∀ i, (GrothendieckTopology.HasConservativeFamily.{w} (J.over (Ui i)))) :
+    (GrothendieckTopology.HasConservativeFamily.{w} J) := by
   choose P hP using fun i ↦ (hasConservativeFamily_iff_exists (J.over (Ui i))).1 (hP i)
   exact (hasConservativeFamily_iff_exists J).2
     ⟨pointsOfLocalizations Ui P,
@@ -59,3 +61,4 @@ theorem HasConservativeFamily.of_coversTop (hU : J.CoversTop Ui)
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

@@ -31,8 +31,8 @@ variable {F : Type*} [Field F] (F' : Type*) [Field F'] [Algebra F F']
   {V : Type*} [AddCommGroup V] [Module F V]
 
 /-- `v ↦ 1 ⊗ v`, `V → F' ⊗_F V`, is injective. -/
-theorem injective_one_tmul : Injective fun v : V => (1 : F') ⊗ₜ[F] v := by
-  have h : Injective ((Algebra.linearMap F F').rTensor V) :=
+theorem injective_one_tmul : Function.Injective fun v : V => (1 : F') ⊗ₜ[F] v := by
+  have h : Function.Injective ((Algebra.linearMap F F').rTensor V) :=
     Module.Flat.rTensor_preserves_injective_linearMap _ (algebraMap F F').injective
   intro v w hvw
   apply (TensorProduct.lid F V).symm.injective
@@ -59,7 +59,7 @@ theorem iso_tmul (X : (SmoothProjectiveScheme k).FullSubcategory) (a : F') (v : 
 theorem iso_comp_baseChange_pull {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (f : X ⟶ Y) :
     (Φ.iso X).toLinearMap ∘ₗ (𝔇.pull f).toLinearMap.baseChange F' =
-      (𝔇'.pull ((baseChange k k').map f)).toLinearMap ∘ₗ (Φ.iso Y).toLinearMap := by
+      (𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f)).toLinearMap ∘ₗ (Φ.iso Y).toLinearMap := by
   refine LinearMap.ext fun x => x.inductionOn (fun a v => ?_) (fun x y hx hy => ?_)
   · simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul,
       AlgHom.toLinearMap_apply, AlgEquiv.toLinearMap_apply]
@@ -77,7 +77,7 @@ theorem coproductAxiom (h : 𝔇'.CoproductAxiom) : 𝔇.CoproductAxiom := by
   · let g : 𝔇.H Z →ₗ[F] 𝔇.H X × 𝔇.H Y :=
       (𝔇.pull i).toLinearMap.prod (𝔇.pull j).toLinearMap
     let e : F' ⊗[F] (𝔇.H X × 𝔇.H Y) ≃ₗ[F']
-        𝔇'.H ((baseChange k k').obj X) × 𝔇'.H ((baseChange k k').obj Y) :=
+        𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) × 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj Y) :=
       (TensorProduct.prodRight F F' F' (𝔇.H X) (𝔇.H Y)).trans
         ((Φ.iso X).toLinearEquiv.prodCongr (Φ.iso Y).toLinearEquiv)
     have hpr : ∀ x : F' ⊗[F] 𝔇.H Z, TensorProduct.prodRight F F' F' (𝔇.H X) (𝔇.H Y)
@@ -86,8 +86,8 @@ theorem coproductAxiom (h : 𝔇'.CoproductAxiom) : 𝔇.CoproductAxiom := by
       x.inductionOn (fun a v => by simp [g])
         (fun x y hx hy => by simp only [map_add, hx, hy]; rfl)
     have hg : e.toLinearMap ∘ₗ g.baseChange F' =
-        ((𝔇'.pull ((baseChange k k').map i)).toLinearMap.prod
-          (𝔇'.pull ((baseChange k k').map j)).toLinearMap) ∘ₗ (Φ.iso Z).toLinearMap := by
+        ((𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map i)).toLinearMap.prod
+          (𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map j)).toLinearMap) ∘ₗ (Φ.iso Z).toLinearMap := by
       refine LinearMap.ext fun x => ?_
       have h1 := LinearMap.congr_fun (Φ.iso_comp_baseChange_pull i) x
       have h2 := LinearMap.congr_fun (Φ.iso_comp_baseChange_pull j) x

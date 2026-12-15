@@ -71,13 +71,15 @@ they are unfolded locally below, as in
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FiniteFreeAlgebra.groupoid
 
@@ -85,7 +87,7 @@ attribute [local implicit_reducible] Functor.toPseudofunctor'
   pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc FiniteFreeAlgebra.map
   specCoverObject
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
 
 /-! ### The fibre of the pointwise groupoid fibration over an object of the site -/
 
@@ -173,7 +175,7 @@ theorem fiberInclusion_map_map_fibreHomOfStructureIso {V : BigFppfOver 𝒞 S hS
 injectivity of `AlgebraicGeometry.FiniteFreeAlgebra.structureIsoEquivCoverIso`, read through the
 agreement of that identification with `AlgebraicGeometry.FiniteFreeAlgebra.coverMap`. -/
 theorem specCoverHom_id_injective (V : BigFppfOver 𝒞 S hS)
-    [IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
     (m₁ m₂ : FiniteFreeAlgebra Γ((BigFppfOver.toScheme 𝒞 S hS).obj V, ⊤) d) :
     Function.Injective (fun e : StructureIso m₁ m₂ => specCoverHom (𝟙 V) e) := by
   intro e₁ e₂ h
@@ -190,7 +192,7 @@ sits in a cartesian square over an isomorphism, hence is an isomorphism, and
 `AlgebraicGeometry.FiniteFreeAlgebra.structureIsoEquivCoverIso` turns the resulting isomorphism of
 covers into an isomorphism of structures. -/
 theorem exists_structureIso_of_hom (V : BigFppfOver 𝒞 S hS)
-    [IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
     (m₁ m₂ : FiniteFreeAlgebra Γ((BigFppfOver.toScheme 𝒞 S hS).obj V, ⊤) d)
     (Ψ : specCoverObject V m₁ ⟶ specCoverObject V m₂) (hf : Ψ.f = 𝟙 V) :
     ∃ e : StructureIso m₁ m₂, specCoverHom (𝟙 V) e = Ψ := by
@@ -221,7 +223,7 @@ theorem exists_structureIso_of_hom (V : BigFppfOver 𝒞 S hS)
 /-- **Over an affine base `Spec` is bijective on the morphisms of a fibre attached to
 isomorphisms of structures.** -/
 theorem bijective_map_fibreHomOfStructureIso (V : BigFppfOver 𝒞 S hS)
-    [IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
     (m₁ m₂ : FiniteFreeAlgebra Γ((BigFppfOver.toScheme 𝒞 S hS).obj V, ⊤) d) :
     Function.Bijective (fun e : StructureIso m₁ m₂ =>
       (CategoryTheory.Functor.fiberFunctorOfCompEq
@@ -241,7 +243,7 @@ that is of clause (a) of the proof of 05YQ. Over an object `V` of the big fppf s
 underlying scheme is affine, the functor induced by `Spec` on the fibres over `V` is bijective on
 every hom-set. -/
 theorem bijective_fiberFunctorOfCompEq_map (V : BigFppfOver 𝒞 S hS)
-    [IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj V)]
     (x y : (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p.Fiber V) :
     Function.Bijective (fun m : x ⟶ y =>
       (CategoryTheory.Functor.fiberFunctorOfCompEq
@@ -257,3 +259,4 @@ theorem bijective_fiberFunctorOfCompEq_map (V : BigFppfOver 𝒞 S hS)
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

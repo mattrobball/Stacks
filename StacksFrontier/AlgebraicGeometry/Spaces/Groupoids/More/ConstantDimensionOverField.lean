@@ -83,13 +83,15 @@ all of the dimension and point vocabulary it speaks (`points`, `FieldValuedPoint
 * [Stacks Project, Tag 01TE](https://stacks.math.columbia.edu/tag/01TE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of functors into types, supplied directly: instance search for them times out. -/
 private instance (priority := high) hasPullback_functorToTypes {D : Type v} [Category.{w} D]
@@ -118,8 +120,8 @@ variable {D : Type v} [Category.{w} D] (G : Deformation.GroupoidInFunctors.{v, w
 /-- Left translation by a family `a` of arrows indexed by `F`: on the space of pairs of a point
 `y` of `F` and an arrow whose target is the source of `a y`, compose with `a y`. -/
 private noncomputable def leftTranslate :
-    pullback G.target (a ≫ G.source) ⟶ G.arrows :=
-  (show pullback G.target (a ≫ G.source) ⟶
+    Limits.pullback G.target (a ≫ G.source) ⟶ G.arrows :=
+  (show Limits.pullback G.target (a ≫ G.source) ⟶
       Deformation.composableArrows G.objects G.arrows G.source G.target from
     { app := fun T => ↾ fun z =>
         ⟨(a.app T ((pullback.snd G.target (a ≫ G.source)).app T z),
@@ -179,7 +181,7 @@ private theorem leftTranslate_isPullback :
 /-- The identity arrow at the source of `a y` lifts to the apex of the left translation square,
 where left translation sends it to `a y`. -/
 private theorem exists_leftTranslate_eq_of_identity (T : D) (y : F.obj T) :
-    ∃ w : (pullback G.target (a ≫ G.source)).obj T,
+    ∃ w : (Limits.pullback G.target (a ≫ G.source)).obj T,
       (pullback.snd G.target (a ≫ G.source)).app T w = y ∧
       (pullback.fst G.target (a ≫ G.source)).app T w =
         G.identity T (G.source.app T (a.app T y)) ∧
@@ -201,7 +203,7 @@ end LeftTranslate
 
 /-! ### The dimension at a point over a field -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism locally of finite type stays locally of finite type after its target is
 identified with another presheaf. -/
@@ -215,8 +217,8 @@ private theorem isLocallyOfFiniteType_comp_eqToHom
 /-- The presheaf represented by the spectrum of a field over the base has exactly one point:
 every field-valued point of it dominates the canonical one. -/
 private theorem points_subsingleton_of_eq_yoneda_field
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : F = yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (y₁ y₂ : points B S hS F) : y₁ = y₂ := by
@@ -273,10 +275,10 @@ arrows with prescribed source onto the square cutting out the arrows with prescr
 both squares are cartesian over the spectrum of the field, so both of their apex dimensions
 agree with the dimension at the given point. -/
 private theorem dimensionAtPoint_eq_identity_image
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_eq : G.objects = _root_.AlgebraicGeometry.schemeSpace
+    (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (ht : IsLocallyOfFiniteType B S hS G.target.hom)
     (e : G.objects.obj ⟶ G.arrows.obj)
@@ -294,7 +296,7 @@ private theorem dimensionAtPoint_eq_identity_image
   have hU : G.objects.obj = yoneda.obj V := congrArg (fun Z => Z.obj) objects_eq
   let T : BigFppfOver B S hS := p.siteObject B S hS G.arrows.obj
   let a : yoneda.obj T ⟶ G.arrows.obj := yonedaEquiv.symm p.value
-  let P := pullback G.target.hom (a ≫ G.source.hom)
+  let P := Limits.pullback G.target.hom (a ≫ G.source.hom)
   let π := pullback.fst G.target.hom (a ≫ G.source.hom)
   let q := pullback.snd G.target.hom (a ≫ G.source.hom)
   let τ : P ⟶ G.arrows.obj := leftTranslate H a
@@ -353,10 +355,10 @@ and target are locally of finite type. Then the dimension of the space of arrows
 its dimension at every one of its points. -/
 @[stacks 06FD "constant dimension of the arrow space"]
 theorem dimension_eq_dimensionAtPoint
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_eq : G.objects = _root_.AlgebraicGeometry.schemeSpace
+    (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (_hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom)
@@ -398,7 +400,7 @@ its source, the chart of the target being the representable presheaf itself. -/
 private noncomputable abbrev identityTargetChart {V : BigFppfOver B S hS}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ yoneda.obj V) {x : points B S hS F}
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ F}
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x) :
@@ -412,11 +414,11 @@ private theorem locallyOfFiniteType_identityTargetChart
     {V : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ yoneda.obj V}
     (hf : IsLocallyOfFiniteType B S hS f) {x : points B S hS F}
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ F}
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (identityTargetChart B S hS f ha p hp).h) :=
   hf U V a (𝟙 (yoneda.obj V)) _ ha (presheaf_etale_id B S hS V)
     (identityTargetChart B S hS f ha p hp).comm
@@ -442,10 +444,10 @@ field spectrum itself, where they become the two transcendence degrees of the re
 a point of a scheme over two morphisms to the spectrum of a field. -/
 @[stacks 06FD "part (2): the transcendence degree through the source and through the target"]
 theorem hasTranscendenceDegreeAt_source_iff_target
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_eq : G.objects = _root_.AlgebraicGeometry.schemeSpace
+    (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom)
@@ -460,13 +462,13 @@ theorem hasTranscendenceDegreeAt_source_iff_target
   let ft : G.arrows.obj ⟶ yoneda.obj V := G.target.hom ≫ eqToHom hU
   let cs := identityTargetChart B S hS fs ha p hp
   let ct := identityTargetChart B S hS ft ha p hp
-  have hfs : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map cs.h) :=
+  have hfs : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map cs.h) :=
     locallyOfFiniteType_identityTargetChart B S hS
       (isLocallyOfFiniteType_comp_eqToHom B S hS G.source.hom hU hs) ha p hp
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ct.h) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ct.h) :=
     locallyOfFiniteType_identityTargetChart B S hS
       (isLocallyOfFiniteType_comp_eqToHom B S hS G.target.hom hU ht) ha p hp
-  let e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (CommRingCat.of k) := Iso.refl _
+  let e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (CommRingCat.of k) := Iso.refl _
   have hkey := congrArg Cardinal.toENat (trdeg_residueField_eq_of_target_isSpec_field e
     ((BigFppfOver.toScheme B S hS).map cs.h) ((BigFppfOver.toScheme B S hS).map ct.h)
     (cs.sourcePoint B S hS))
@@ -482,13 +484,13 @@ theorem hasTranscendenceDegreeAt_source_iff_target
 over the residue field of its image, the local dimension of the scheme is the Krull dimension of
 its local ring: such a point is closed, the spectrum of a field having a single point. -/
 private theorem topologicalKrullDimAt_eq_ringKrullDim_stalk_of_isAlgebraic (k : Type u) [Field k]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [LocallyOfFiniteType f] (u : U)
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (u : U)
     (halg : letI := (f.residueFieldMap u).hom.toAlgebra
-      Algebra.IsAlgebraic ((Spec (.of k)).residueField (f u)) (U.residueField u)) :
+      Algebra.IsAlgebraic ((AlgebraicGeometry.Spec (.of k)).residueField (f u)) (U.residueField u)) :
     topologicalKrullDimAt U u = ringKrullDim (U.presheaf.stalk u) := by
-  have huniv : ({f u} : Set (Spec (.of k))) = Set.univ :=
+  have huniv : ({f u} : Set (AlgebraicGeometry.Spec (.of k))) = Set.univ :=
     Set.eq_univ_of_forall fun z => Subsingleton.elim z (f u)
-  have hclosed : IsClosed ({f u} : Set (Spec (.of k))) := huniv ▸ isClosed_univ
+  have hclosed : IsClosed ({f u} : Set (AlgebraicGeometry.Spec (.of k))) := huniv ▸ isClosed_univ
   exact topologicalKrullDimAt_eq_krullDimOfRing_stalk k U f u
     (isClosed_of_isAlgebraic_residueField f u halg hclosed)
 
@@ -502,7 +504,7 @@ local ring is the Krull dimension of the chart's stalk, and the two agree becaus
 transcendence degree zero is a closed point of the chart. -/
 theorem dimensionAtPoint_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero
     {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (f : F ⟶ yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS F)
@@ -511,14 +513,14 @@ theorem dimensionAtPoint_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero
   obtain ⟨U, a, ha, p, hp⟩ := exists_etale_chart_at_point B S hS F hF x
   let V : BigFppfOver B S hS := Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)
   let c := identityTargetChart B S hS f ha p hp
-  let g : (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (.of k) :=
+  let g : (BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec (.of k) :=
     (BigFppfOver.toScheme B S hS).map c.h
   let u : (BigFppfOver.toScheme B S hS).obj U := c.sourcePoint B S hS
-  have hft : LocallyOfFiniteType g := locallyOfFiniteType_identityTargetChart B S hS hf ha p hp
+  have hft : AlgebraicGeometry.LocallyOfFiniteType g := locallyOfFiniteType_identityTargetChart B S hS hf ha p hp
   have htr0 := MorphismOfGerms.hasResidueFieldTranscendenceDegree_unique (htr c)
     (MorphismOfGerms.hasResidueFieldTranscendenceDegree_ofSchemeHom g u)
   have halg : let := (g.residueFieldMap u).hom.toAlgebra
-      Algebra.IsAlgebraic ((Spec (.of k)).residueField (g u))
+      Algebra.IsAlgebraic ((AlgebraicGeometry.Spec (.of k)).residueField (g u))
         (((BigFppfOver.toScheme B S hS).obj U).residueField u) := by
     let _ := (g.residueFieldMap u).hom.toAlgebra
     exact trdeg_eq_zero_iff.mp (Cardinal.toENat_eq_zero.mp htr0.symm)
@@ -533,10 +535,10 @@ transcendence degree over `k` is zero, the dimension of the space of arrows is t
 the local ring there. -/
 @[stacks 06FD "part (3): the dimension of the local ring at a point of transcendence degree 0"]
 theorem dimension_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_eq : G.objects = _root_.AlgebraicGeometry.schemeSpace
+    (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom)
@@ -555,3 +557,4 @@ theorem dimension_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

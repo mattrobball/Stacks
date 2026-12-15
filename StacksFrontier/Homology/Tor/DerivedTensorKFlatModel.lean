@@ -47,7 +47,7 @@ form `StacksDraft.TorAmplitude.quasiIso_tensorRight_map`).
 
 open CategoryTheory CategoryTheory.Limits ZeroObject
 open CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor StacksDraft.TorAmplitude
+open _root_.Stacks.CochainComplex.DerivedTensor _root_.Stacks.StacksDraft.TorAmplitude
 
 universe u
 
@@ -80,7 +80,7 @@ theorem isZero_Q_obj_of_acyclic (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK :
 /-- **The ordinary total tensor product with a K-flat complex computes the derived tensor
 product.** The other factor is an arbitrary cochain complex. -/
 theorem nonempty_derivedTensor_iso_tensor_of_kFlat_right
-    (C L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : L.KFlat) :
+    (C L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     Nonempty (((canonicalDerivedTensorProductFunctor A).obj (DerivedCategory.Q.obj C)).obj
       (DerivedCategory.Q.obj L) ≅ DerivedCategory.Q.obj (tensorObj C L)) := by
   obtain ⟨C', π, hC', -, hπ, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution C
@@ -98,7 +98,7 @@ theorem nonempty_derivedTensor_iso_tensor_of_kFlat_right
 `C` an arbitrary cochain complex, acyclicity of `C ⊗ L` makes the derived tensor product of the
 classes of `C` and `L` a zero object. -/
 theorem isZero_derivedTensor_of_acyclic_tensor_kFlat
-    (C L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : L.KFlat) (hacyclic : (tensorObj C L).Acyclic) :
+    (C L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) (hacyclic : (tensorObj C L).Acyclic) :
     IsZero (((canonicalDerivedTensorProductFunctor A).obj (DerivedCategory.Q.obj C)).obj
       (DerivedCategory.Q.obj L)) := by
   obtain ⟨e⟩ := nonempty_derivedTensor_iso_tensor_of_kFlat_right A C L hL
@@ -110,7 +110,7 @@ need be K-flat; the left-hand one is arbitrary. This is the form in which an exp
 object — an injective resolution, a Koszul complex — is fed to the vanishing. -/
 theorem isZero_derivedTensor_of_acyclic_tensor_kFlat_of_iso
     {X Y : DerivedCategory (ModuleCat.{u} A)} (C L : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hL : L.KFlat) (eC : DerivedCategory.Q.obj C ≅ X) (eL : DerivedCategory.Q.obj L ≅ Y)
+    (hL : (Stacks.CochainComplex.KFlat L)) (eC : DerivedCategory.Q.obj C ≅ X) (eL : DerivedCategory.Q.obj L ≅ Y)
     (hacyclic : (tensorObj C L).Acyclic) :
     IsZero (((canonicalDerivedTensorProductFunctor A).obj X).obj Y) :=
   (isZero_derivedTensor_of_acyclic_tensor_kFlat A C L hL hacyclic).of_iso

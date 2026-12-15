@@ -31,13 +31,15 @@ algebraic spaces.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open surjection from a scheme of the site onto a compact space is refined by an affine
 scheme of the site, smoothly.** For an open surjection `m` from the underlying scheme of `U`
@@ -48,8 +50,8 @@ theorem exists_affine_smooth_refinement_of_isOpenMap_surjective
     (m : (BigFppfOver.toScheme B S hS).obj U → Z)
     (hmOpen : IsOpenMap m) (hmSurj : Function.Surjective m) :
     ∃ (A : BigFppfOver B S hS) (k : A ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-        Smooth ((BigFppfOver.toScheme B S hS).map k) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k) ∧
         Function.Surjective (m ∘ ((BigFppfOver.toScheme B S hS).map k).base) := by
   classical
   let T := BigFppfOver.toScheme B S hS
@@ -65,7 +67,7 @@ theorem exists_affine_smooth_refinement_of_isOpenMap_surjective
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
     (fun i : X.affineOpens => m '' (i.val : Set X)) (fun i => hmOpen _ i.val.isOpen) hcover
   let _ : Finite { i : X.affineOpens // i ∈ s } := s.finite_toSet
-  let Y (i : s) : Scheme.{u} := i.val.val.toScheme
+  let Y (i : s) : AlgebraicGeometry.Scheme.{u} := i.val.val.toScheme
   let d : (∐ Y) ⟶ X := Limits.Sigma.desc (fun i : s => i.val.val.ι)
   have hY : B.Contains (∐ Y) := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
     B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 Y (fun i => hv i.val)
@@ -73,12 +75,12 @@ theorem exists_affine_smooth_refinement_of_isOpenMap_surjective
     Over.mk (⟨d ≫ B.inclusion.map U.hom⟩ : B.obj hY ⟶ B.obj hS)
   let k : A ⟶ U := Over.homMk ⟨d⟩ (by rfl)
   refine ⟨A, k, ?_, ?_, ?_⟩
-  · change IsAffine (∐ Y)
-    let instAff (i : s) : IsAffine (Y i) := i.val.property
+  · change AlgebraicGeometry.IsAffine (∐ Y)
+    let instAff (i : s) : AlgebraicGeometry.IsAffine (Y i) := i.val.property
     infer_instance
-  · change Smooth d
-    let : IsZariskiLocalAtSource @Smooth := HasRingHomProperty.instIsZariskiLocalAtSource
-    exact IsZariskiLocalAtSource.sigmaDesc (fun i => inferInstance)
+  · change AlgebraicGeometry.Smooth d
+    let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Smooth := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i => inferInstance)
   · intro z
     obtain ⟨i, hi, x, hx, hmx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ z))
     have hdesc : Limits.Sigma.ι Y (⟨i, hi⟩ : s) ≫ d = i.val.ι := Limits.Sigma.ι_comp_desc _ _
@@ -96,7 +98,7 @@ theorem exists_affine_smooth_surjective_of_isQuasiCompactStack
     (𝒯 : AlgebraicStacks.{u, w} B S hS)
     (h𝒯 : IsQuasiCompactStack.{u, w} B S hS 𝒯.val 𝒯.property) :
     ∃ (A : BigFppfOver B S hS) (α : schemeStack.{u, w} B S hS A ⟶ 𝒯),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧ AlgebraicStacks.IsSmooth B S hS α ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧ AlgebraicStacks.IsSmooth B S hS α ∧
         IsSurjective B S hS α ∧ IsRepresentableByAlgebraicSpaces B S hS α.hom.hom := by
   classical
   obtain ⟨U, a₁, ha₁sm, ha₁su⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
@@ -142,3 +144,4 @@ theorem exists_affine_smooth_surjective_of_isQuasiCompactStack
       h𝒯diag (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS A) (kk ≫ a₁).hom
 
 end AlgebraicGeometry.Stack
+end Stacks

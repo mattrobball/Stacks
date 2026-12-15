@@ -29,9 +29,10 @@ reduction is the integral closure of `O` in the reduction of `F ⊗[K] L`.**
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped nonZeroDivisors TensorProduct
+open scoped nonZeroDivisors _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -107,3 +108,4 @@ theorem nonempty_algEquiv_integralClosure_fractionRing_tensorProduct [IsArtinian
       map_smul' := fun _ _ ↦ rfl }⟩
 
 end
+end Stacks

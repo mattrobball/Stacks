@@ -32,8 +32,8 @@ the last map being `Rf_*` of multiplication by `g`. This is the identification
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -110,50 +110,50 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The isomorphism `Lf^*𝒪_S ≅ 𝒪_X ≅ Ω^0_{X/S}` in `D(𝒪_X)`: the unit comparison of the derived
 pullback followed by the identification of forms of degree zero with the structure sheaf. -/
-def formsZeroUnitComparison :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroUnitComparison :
     (derivedPullback f.toLRSHom.toShHom).obj
         (Stacks.Cohomology.DerivedProjectionFormula.singleUnit S.toRingedSpace) ≅
-      formsInDegreeZero f 0 :=
+      Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f 0 :=
   Stacks.Cohomology.DerivedProjectionFormula.derivedPullbackUnitIso f.toLRSHom.toShHom ≪≫
     DerivedCategory.Q.mapIso ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).mapIso
-      (formsZeroIsoUnit f).symm)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroIsoUnit f).symm)
 
 /-- **The class in `Hom(𝒪_S, Rf_*Ω^0_{X/S})` of a global function** `g ∈ Γ(X, 𝒪_X)`: the map
 `𝒪_S ⟶ Rf_*Ω^0_{X/S}` adjoint to `Lf^*𝒪_S ≅ Ω^0_{X/S}` followed by multiplication by `g`. -/
-def globalFunctionClass (g : Γ(X, ⊤)) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.globalFunctionClass (g : Γ(X, ⊤)) :
     Stacks.Cohomology.DerivedProjectionFormula.singleUnit S.toRingedSpace ⟶
-      (derivedPushforward f.toLRSHom.toShHom).obj (formsInDegreeZero f 0) :=
+      (derivedPushforward f.toLRSHom.toShHom).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f 0) :=
   (derivedAdjunction f.toLRSHom.toShHom).homEquiv _ _
-    ((formsZeroUnitComparison f).hom ≫ f.formsInDegreeZeroSMul g 0)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroUnitComparison f).hom ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZeroSMul f g 0))
 
 /-- **`Γ(X, 𝒪_X) ≅ Hom_{D(𝒪_S)}(𝒪_S, Rf_*Ω^0_{X/S})`**: every map `𝒪_S ⟶ Rf_*Ω^0_{X/S}` is the
 class of a unique global function. Under `Lf^* ⊣ Rf_*` and `Lf^*𝒪_S ≅ Ω^0_{X/S} ≅ 𝒪_X` such maps
 are the endomorphisms of `𝒪_X` in degree zero of `D(𝒪_X)`, which are those of the module `𝒪_X`
 (the single-degree embedding is fully faithful), that is, multiplications by global functions. -/
-theorem bijective_globalFunctionClass : Function.Bijective (globalFunctionClass f) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.bijective_globalFunctionClass : Function.Bijective (Stacks.AlgebraicGeometry.Scheme.Hom.globalFunctionClass f) := by
   have h1 := Stacks.Cohomology.InvertibleDerived.bijective_smulHom_of_iso (X := X.toRingedSpace)
-    (formsZeroIsoUnit f)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroIsoUnit f)
   have h2 : Function.Bijective
-      (fun φ : relativeDifferentialForms f 0 ⟶ relativeDifferentialForms f 0 =>
+      (fun φ : Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0 ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0 =>
       DerivedCategory.Q.map ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).map φ)) :=
     ⟨(DerivedCategory.singleFunctor X.Modules 0).map_injective,
       (DerivedCategory.singleFunctor X.Modules 0).map_surjective⟩
-  have h3 : Function.Bijective (fun ψ : formsInDegreeZero f 0 ⟶ formsInDegreeZero f 0 =>
-      (formsZeroUnitComparison f).hom ≫ ψ) :=
-    (formsZeroUnitComparison f).symm.homFromEquiv.bijective
+  have h3 : Function.Bijective (fun ψ : Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f 0 ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f 0 =>
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroUnitComparison f).hom ≫ ψ) :=
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroUnitComparison f).symm.homFromEquiv.bijective
   exact ((derivedAdjunction f.toLRSHom.toShHom).homEquiv _ _).bijective.comp (h3.comp (h2.comp h1))
 
 
 /-- The class `𝒪_S ⟶ Rf_*Ω^0_{X/S}` of the unit: the map adjoint to `Lf^*𝒪_S ≅ Ω^0_{X/S}`. -/
-def structureSheafClass :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.structureSheafClass :
     Stacks.Cohomology.DerivedProjectionFormula.singleUnit S.toRingedSpace ⟶
-      (derivedPushforward f.toLRSHom.toShHom).obj (formsInDegreeZero f 0) :=
-  (derivedAdjunction f.toLRSHom.toShHom).homEquiv _ _ (formsZeroUnitComparison f).hom
+      (derivedPushforward f.toLRSHom.toShHom).obj (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f 0) :=
+  (derivedAdjunction f.toLRSHom.toShHom).homEquiv _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.formsZeroUnitComparison f).hom
 
 /-- The class of `g` is the class of the unit followed by `Rf_*` of multiplication by `g`. -/
-theorem globalFunctionClass_eq (g : Γ(X, ⊤)) :
-    globalFunctionClass f g = structureSheafClass f ≫
-      (Stacks.Duality.derivedPushforward f).map (f.formsInDegreeZeroSMul g 0) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.globalFunctionClass_eq (g : Γ(X, ⊤)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.globalFunctionClass f g = Stacks.AlgebraicGeometry.Scheme.Hom.structureSheafClass f ≫
+      (Stacks.Duality.derivedPushforward f).map ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZeroSMul f g 0)) :=
   (derivedAdjunction f.toLRSHom.toShHom).homEquiv_naturality_right _ _
 
 end AlgebraicGeometry.Scheme.Hom

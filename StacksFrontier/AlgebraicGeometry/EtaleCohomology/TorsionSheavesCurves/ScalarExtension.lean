@@ -66,18 +66,18 @@ integral, universally injective, and surjective because its target is a point. -
 theorem specMap_universalHomeomorphism_of_isPurelyInseparable
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     [IsPurelyInseparable k K] :
-    UniversalHomeomorphism
+    AlgebraicGeometry.UniversalHomeomorphism
       (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-  (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
+  (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
     ⟨IsIntegralHom.SpecMap_iff.mpr fun x => Algebra.IsIntegral.isIntegral x,
-      universallyInjective_specMap_algebraMap k K, ⟨Function.surjective_to_subsingleton _⟩⟩
+      AlgebraicGeometry.universallyInjective_specMap_algebraMap k K, ⟨Function.surjective_to_subsingleton _⟩⟩
 
 /-- Along a purely inseparable field extension the projection from the scalar extension of a
 scheme is a universal homeomorphism. -/
 theorem scalarExtensionFst_universalHomeomorphism_of_isPurelyInseparable
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     [IsPurelyInseparable k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    UniversalHomeomorphism (scalarExtensionFst k K f) :=
+    AlgebraicGeometry.UniversalHomeomorphism (scalarExtensionFst k K f) :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).flip
     (specMap_universalHomeomorphism_of_isPurelyInseparable k K).universally_isHomeomorph⟩

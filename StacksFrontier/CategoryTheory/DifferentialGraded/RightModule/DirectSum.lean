@@ -63,6 +63,7 @@ saying that the morphism commutes with the two differentials.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -363,3 +364,4 @@ def rightModuleDirectSumAxiom (C : DGCategory.{v, u} R) :
   binaryBiproduct M N := ⟨RightModule.binaryBiproductData M N⟩
 
 end DGCategory
+end Stacks

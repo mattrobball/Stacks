@@ -60,9 +60,10 @@ together with the syntomic precoverage of schemes.
 * [Stacks Project, Tag 07IB](https://stacks.math.columbia.edu/tag/07IB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -171,3 +172,4 @@ abbrev topos (S : GlobalCrystallineSituation.{u}) := Sheaf (topology S) (Type (u
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

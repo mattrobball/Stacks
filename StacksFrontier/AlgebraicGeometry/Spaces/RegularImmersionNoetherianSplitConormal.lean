@@ -195,8 +195,8 @@ end Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z Y X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Koszul-regularity of `j` near the image of `i`, read on the étale charts of `X`.**  For
 representable morphisms `i : Z ⟶ Y` and `j : Y ⟶ X` of algebraic spaces over `S`, the condition
@@ -207,29 +207,29 @@ of `j` Koszul-regular on a neighbourhood of every point of the image of the base
 This is the second clause of condition (1) of Stacks tag 09S2, corrected as the module
 documentation explains, and stated in the shape in which the conditions of Stacks tags 06BM,
 06BN and 03MJ are stated for algebraic spaces. -/
-abbrev IsKoszulRegularImmersionNearImageOnEtaleCharts (i : Z ⟶ Y) (j : Y ⟶ X) : Prop :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersionNearImageOnEtaleCharts (i : Z ⟶ Y) (j : Y ⟶ X) : Prop :=
   ∃ (hi : yoneda.relativelyRepresentable i) (hj : yoneda.relativelyRepresentable j),
-    ∀ (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
+    ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf c →
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c →
       ∃ (hic : _root_.AlgebraicGeometry.IsImmersion
-          ((BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst c))))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst c))))
         (hjc : _root_.AlgebraicGeometry.IsImmersion
-          ((BigFppfOver.toScheme B S hS).map (hj.snd c))),
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hj.snd c))),
         @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersionNearImage _ _ _
-          ((BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst c)))
-          ((BigFppfOver.toScheme B S hS).map (hj.snd c)) hic hjc
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst c)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hj.snd c)) hic hjc
 
 /-! #### The chart-level content of Stacks tag 0690 -/
 
 /-- An étale chart of a locally Noetherian algebraic space is a locally Noetherian scheme. -/
-private theorem isLocallyNoetherian_obj_of_etale_chart (hX : IsAlgebraicSpace B S hS X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_obj_of_etale_chart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hnoeth : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf c) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
-  (exists_atlas_iff_forall_etale B S hS X
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c) :
+    IsLocallyNoetherian ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) :=
+  (Stacks.AlgebraicGeometry.Space.exists_atlas_iff_forall_etale B S hS X
     (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).1 hnoeth W c hc
 
 /-- **Stacks tag 0690, `(3) ⇒ (1)`, on one étale chart of `X`.**  Over an étale chart `c` of a
@@ -240,52 +240,52 @@ the base change of `j` near the image of that of `i`.
 The chart is a locally Noetherian scheme by Stacks tag 03E8, the base change of `i ≫ j` is the
 composite of the two base changes up to the comparison isomorphism, and the scheme statement is
 `Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_and_nearImage_of_comp`. -/
-private theorem exists_koszul_and_nearImage_on_chart (hX : IsAlgebraicSpace B S hS X)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_koszul_and_nearImage_on_chart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     {i : Z ⟶ Y} {j : Y ⟶ X}
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
     (hri : yoneda.relativelyRepresentable i) (hrj : yoneda.relativelyRepresentable j)
     (hrij : yoneda.relativelyRepresentable (i ≫ j))
-    (hseq : ∀ (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
+    (hseq : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf c →
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c →
       ∃ (hic : _root_.AlgebraicGeometry.IsImmersion
-          ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c))))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c))))
         (hjc : _root_.AlgebraicGeometry.IsImmersion
-          ((BigFppfOver.toScheme B S hS).map (hrj.snd c))),
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c))),
         @Stacks.AlgebraicGeometry.IsSplitExactConormalSequence _ _ _
-          ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)))
-          ((BigFppfOver.toScheme B S hS).map (hrj.snd c)) hic hjc)
-    (hij : ∀ (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c)) hic hjc)
+    (hij : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf c →
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c →
       ∃ hf : _root_.AlgebraicGeometry.IsImmersion
-          ((BigFppfOver.toScheme B S hS).map (hrij.snd c)),
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrij.snd c)),
         @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion _ _ _ hf)
-    (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf c) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c) :
     ∃ (hic : _root_.AlgebraicGeometry.IsImmersion
-        ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c))))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c))))
       (hjc : _root_.AlgebraicGeometry.IsImmersion
-        ((BigFppfOver.toScheme B S hS).map (hrj.snd c))),
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c))),
       @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion _ _ _ hic ∧
         @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersionNearImage _ _ _
-          ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)))
-          ((BigFppfOver.toScheme B S hS).map (hrj.snd c)) hic hjc := by
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c)) hic hjc := by
   obtain ⟨hic, hjc, hseqc⟩ := hseq W c hc
   obtain ⟨hImmOut, hOut⟩ := hij W c hc
-  obtain ⟨e, heSch⟩ := exists_toSchemeIso_comp B S hS hri hrj hrij c
-  have := isLocallyNoetherian_obj_of_etale_chart B S hS hX hnoeth W c hc
+  obtain ⟨e, heSch⟩ := Stacks.AlgebraicGeometry.Space.exists_toSchemeIso_comp B S hS hri hrj hrij c
+  have := Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_obj_of_etale_chart B S hS hX hnoeth W c hc
   have := hic
   have := hjc
   have := hImmOut
-  have heInv : e.inv ≫ (BigFppfOver.toScheme B S hS).map (hrij.snd c) =
-      (BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)) ≫
-        (BigFppfOver.toScheme B S hS).map (hrj.snd c) := by
+  have heInv : e.inv ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrij.snd c) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c) := by
     rw [← heSch, Iso.inv_hom_id_assoc]
   have hcomp : ∃ hf : _root_.AlgebraicGeometry.IsImmersion
-      ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)) ≫
-        (BigFppfOver.toScheme B S hS).map (hrj.snd c)),
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst c)) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd c)),
       @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion _ _ _ hf := by
     rw [← heInv]
     exact ⟨inferInstance,
@@ -315,16 +315,16 @@ of j — localized to a neighbourhood of the image of i and read on the étale c
 source states that clause on all of Y, which is false:  for Z empty, conditions (2) and (3) hold \
 for every j, while j need not be Koszul-regular.  The localized clause is what the cited \
 scheme-level Tag 0690 proves, that tag being stated at a point of Z"]
-theorem isKoszulRegularImmersion_tfae_of_isLocallyNoetherian (hZ : IsAlgebraicSpace B S hS Z)
-    (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ Y) (j : Y ⟶ X)
-    (_hi : IsImmersion B S hS i) (hj : IsImmersion B S hS j)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isKoszulRegularImmersion_tfae_of_isLocallyNoetherian (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : Z ⟶ Y) (j : Y ⟶ X)
+    (_hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (hj : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS j)
+    (hnoeth : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
     List.TFAE
-      [IsKoszulRegularImmersion B S hS i ∧
-          IsKoszulRegularImmersionNearImageOnEtaleCharts B S hS i j,
-        IsKoszulRegularImmersion B S hS i ∧ IsKoszulRegularImmersion B S hS (i ≫ j),
-        IsKoszulRegularImmersion B S hS (i ≫ j) ∧
-          IsSplitExactConormalSequenceOnEtaleCharts B S hS i j] := by
+      [Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS i ∧
+          Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersionNearImageOnEtaleCharts B S hS i j,
+        Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS i ∧ Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS (i ≫ j),
+        Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS (i ≫ j) ∧
+          Stacks.AlgebraicGeometry.Space.IsSplitExactConormalSequenceOnEtaleCharts B S hS i j] := by
   tfae_have 1 → 2 := by
     rintro ⟨⟨hri, hiall⟩, hrinear, hrj, hnearall⟩
     have hrc : yoneda.relativelyRepresentable (i ≫ j) :=
@@ -332,28 +332,28 @@ theorem isKoszulRegularImmersion_tfae_of_isLocallyNoetherian (hZ : IsAlgebraicSp
     refine ⟨⟨hri, hiall⟩, hrc, fun V q hq => ?_⟩
     obtain ⟨hic, hjc, hnearc⟩ := hnearall V q hq
     obtain ⟨_, hIn⟩ := hiall (hrj.pullback q) (hrj.fst q)
-      (presheaf_of_isPullback B S hS (hrj.isPullback q).flip hq)
-    obtain ⟨e, heSch⟩ := exists_toSchemeIso_comp B S hS hri hrj hrc q
-    have := isLocallyNoetherian_obj_of_etale_chart B S hS hX hnoeth V q hq
+      (Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (hrj.isPullback q).flip hq)
+    obtain ⟨e, heSch⟩ := Stacks.AlgebraicGeometry.Space.exists_toSchemeIso_comp B S hS hri hrj hrc q
+    have := Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_obj_of_etale_chart B S hS hX hnoeth V q hq
     have := hic
     have := hjc
     have hsch :=
       Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_comp_of_nearImage
-        ((BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst q)))
-        ((BigFppfOver.toScheme B S hS).map (hrj.snd q)) hIn hnearc
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hri.snd (hrj.fst q)))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrj.snd q)) hIn hnearc
     rw [← heSch]
     exact ⟨inferInstance,
       Stacks.AlgebraicGeometry.isKoszulRegularImmersion_iso_hom_comp e _ hsch⟩
   tfae_have 2 → 3 := by
     rintro ⟨hiK, hijK⟩
-    exact ⟨hijK, isSplitExactConormalSequenceOnEtaleCharts_of_isH1RegularImmersion B S hS i j hj
-      (isH1RegularImmersion_of_isKoszulRegularImmersion B S hS i hiK)⟩
+    exact ⟨hijK, Stacks.AlgebraicGeometry.Space.isSplitExactConormalSequenceOnEtaleCharts_of_isH1RegularImmersion B S hS i j hj
+      (Stacks.AlgebraicGeometry.Space.isH1RegularImmersion_of_isKoszulRegularImmersion B S hS i hiK)⟩
   tfae_have 3 → 1 := by
     rintro ⟨⟨hrij, hijall⟩, hri, hrj, hseqall⟩
-    have core := exists_koszul_and_nearImage_on_chart B S hS hX hnoeth hri hrj hrij
+    have core := Stacks.AlgebraicGeometry.Space.exists_koszul_and_nearImage_on_chart B S hS hX hnoeth hri hrj hrij
       hseqall hijall
-    refine ⟨⟨hri, forall_etale_chart_of_atlas B S hS _
-      _root_.AlgebraicGeometry.isLocalAtTarget_koszulRegularImmersion_etale.{u}
+    refine ⟨⟨hri, Stacks.AlgebraicGeometry.Space.forall_etale_chart_of_atlas B S hS _
+      Stacks.AlgebraicGeometry.isLocalAtTarget_koszulRegularImmersion_etale.{u}
       hZ hY hX hri hrj fun W c _ hcEtale => ?_⟩, hri, hrj, fun W c hc => ?_⟩
     · obtain ⟨hic, _, hKi, _⟩ := core W c hcEtale
       exact ⟨hic, hKi⟩

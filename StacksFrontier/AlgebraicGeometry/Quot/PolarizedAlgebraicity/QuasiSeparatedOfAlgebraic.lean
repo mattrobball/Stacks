@@ -51,15 +51,17 @@ is quasi-compact and separated, so quasi-separated.
 * [Stacks Project, Tag 04YW](https://stacks.math.columbia.edu/tag/04YW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.PolarizedAlgebraicity
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **`𝒫olarized` as an algebraic stack, from a proof that it is one.** The stack of polarized
 proper schemes over a terminal base of the site, as an object of the 2-category of algebraic
@@ -137,3 +139,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_polarizedAlgebraicSta
 end AlgebraicGeometry.PolarizedAlgebraicity
 
 end
+end Stacks

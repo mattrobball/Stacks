@@ -49,11 +49,13 @@ has, since it builds `T` as a graded product in its own category and not as
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- The forgetful functor from cochain complexes of `R`-modules to cochain complexes of abelian
 groups, degreewise `forget₂ (ModuleCat R) AddCommGrpCat`. -/
@@ -64,6 +66,7 @@ abbrev forget₂AddCommGrpCat (R : Type u) [Ring R] :
 end CochainComplex
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 /-- The forgetful functor from double complexes of `R`-modules, with first index in `ℕ` and
 second index in `ℤ`, to double complexes of abelian groups. -/
@@ -102,7 +105,7 @@ lemma acyclic_augment_forget₂ (hA : (CochainComplex.augment K ε w).Acyclic) :
     (CochainComplex.augment ((forget₂AddCommGrpCat.{u} R).obj K)
       ((CochainComplex.forget₂AddCommGrpCat.{u} R).map ε)
       (forget₂AddCommGrpCat_w ε w)).Acyclic :=
-  fun i => ((hA i).map _).of_iso (forget₂AddCommGrpCatAugmentIso ε w)
+  fun i => ((HomologicalComplex.ExactAt.map (hA i) _)).of_iso (forget₂AddCommGrpCatAugmentIso ε w)
 
 /-- The second hypothesis of Stacks 09J0 pushes forward along the forgetful functor: if the
 complexes of cokernels `0 → Coker(d_M^q) → Coker(d_{A_0}^q) → ⋯` of `R`-modules are exact, so
@@ -118,10 +121,10 @@ lemma acyclic_opcycles_augment_forget₂
       (CochainComplex.augment ((forget₂AddCommGrpCat.{u} R).obj K)
         ((CochainComplex.forget₂AddCommGrpCat.{u} R).map ε)
         (forget₂AddCommGrpCat_w ε w))).Acyclic :=
-  fun i => ((hC q i).map (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).of_iso
+  fun i => ((HomologicalComplex.ExactAt.map (hC q i) (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}))).of_iso
     ((NatIso.mapHomologicalComplex
-        ((forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}).mapHomologicalComplexOpcyclesFunctorIso
-          (ComplexShape.up ℤ) q).symm (ComplexShape.up ℕ)).app
+        ((CategoryTheory.Functor.mapHomologicalComplexOpcyclesFunctorIso (F := (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}))
+          (ComplexShape.up ℤ) q)).symm (ComplexShape.up ℕ)).app
         (CochainComplex.augment K ε w) ≪≫
       ((HomologicalComplex.opcyclesFunctor AddCommGrpCat.{u} (ComplexShape.up ℤ)
         q).mapHomologicalComplex (ComplexShape.up ℕ)).mapIso
@@ -160,7 +163,7 @@ theorem quasiIso_of_isProductTotal {T : CochainComplex (ModuleCat.{u} R) ℤ} (�
         (ComplexShape.up ℤ) q).mapHomologicalComplex (ComplexShape.up ℕ)).obj
       (CochainComplex.augment K ε w)).Acyclic)
     (e : (CochainComplex.forget₂AddCommGrpCat.{u} R).obj T ≅
-      ((forget₂AddCommGrpCat.{u} R).obj K).productTotal)
+      (productTotal ((forget₂AddCommGrpCat.{u} R).obj K)))
     (he : (CochainComplex.forget₂AddCommGrpCat.{u} R).map φ ≫ e.hom =
       toProductTotal (K := (forget₂AddCommGrpCat.{u} R).obj K)
         ((CochainComplex.forget₂AddCommGrpCat.{u} R).map ε) (forget₂AddCommGrpCat_w ε w)) :
@@ -177,3 +180,4 @@ theorem quasiIso_of_isProductTotal {T : CochainComplex (ModuleCat.{u} R) ℤ} (�
   rw [Category.id_comp, ← he, Category.assoc, e.hom_inv_id, Category.comp_id]
 
 end HomologicalComplex₂
+end Stacks

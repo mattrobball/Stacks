@@ -46,15 +46,17 @@ with a coordinate in `V` comes from `V ×_U V`.
 
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -75,14 +77,14 @@ diagonal. -/
 theorem mem_range_diagonal_of_mem_reducedClosedSubspace {U₁ U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (f : U₁ ⟶ U) (Z : Set (points B S hS U)) (hZ : IsClosed Z)
     (hf : IsIso ((reducedClosedSubspace B S hS U hU Z hZ).fromPreimage f))
-    (k : points B S hS (pullback f f))
+    (k : points B S hS (Limits.pullback f f))
     (hk : pointsMap B S hS U₁ f (pointsMap B S hS _ (pullback.fst f f) k) ∈ Z) :
     k ∈ Set.range (pointsMap B S hS U₁ (pullback.diagonal f)) := by
   classical
   obtain ⟨p, rfl⟩ := Quot.exists_rep k
   obtain ⟨c, cont, tb, v⟩ := p
   let T : BigFppfOver B S hS := Over.mk (⟨tb⟩ : B.obj cont ⟶ B.obj hS)
-  set m : yoneda.obj T ⟶ pullback f f := yonedaEquiv.symm v with hm
+  set m : yoneda.obj T ⟶ Limits.pullback f f := yonedaEquiv.symm v with hm
   set a := m ≫ pullback.fst f f
   set b := m ≫ pullback.snd f f
   have hab : a ≫ f = b ≫ f := by simp only [a, b, Category.assoc, pullback.condition]
@@ -145,7 +147,7 @@ theorem isOpenImmersion_snd_of_isPullback {P X Y Z : (BigFppfOver B S hS)ᵒᵖ 
     (hf : IsOpenImmersion B S hS f) : IsOpenImmersion B S hS snd :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sq hf
 
 /-- The map on points of an open immersion of presheaves is an open embedding. -/
@@ -179,7 +181,7 @@ theorem isOpenImmersion_pullbackMap_of_isOpenImmersion (hj : IsOpenImmersion B S
   exact isOpenImmersion_comp B S hS _ _ hB hA
 
 /-- **Points of `V ×_U V` with both coordinates in `U₁` come from `U₁ ×_U U₁`.** -/
-theorem mem_range_pullbackMap_of_mem_range (v : points B S hS (pullback ψ ψ))
+theorem mem_range_pullbackMap_of_mem_range (v : points B S hS (Limits.pullback ψ ψ))
     (h₁ : pointsMap B S hS _ (pullback.fst ψ ψ) v ∈ Set.range (pointsMap B S hS U₁ j))
     (h₂ : pointsMap B S hS _ (pullback.snd ψ ψ) v ∈ Set.range (pointsMap B S hS U₁ j)) :
     v ∈ Set.range (pointsMap B S hS _
@@ -297,7 +299,7 @@ section StepOne
 
 variable {X Y : AlgebraicSpaces B S hS} {π : X ⟶ Y} {V U U₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {ι : V ⟶ X.obj} {ψ : V ⟶ U} {q : U ⟶ Y.obj} {j : U₁ ⟶ V}
-  {ρ : pullback (j ≫ ψ) (j ≫ ψ) ⟶ pullback π.hom π.hom}
+  {ρ : Limits.pullback (j ≫ ψ) (j ≫ ψ) ⟶ Limits.pullback π.hom π.hom}
   (hρ₁ : ρ ≫ pullback.fst π.hom π.hom = pullback.fst (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι)
   (hρ₂ : ρ ≫ pullback.snd π.hom π.hom = pullback.snd (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι)
 
@@ -323,7 +325,7 @@ theorem mono_of_fst_snd [Mono j] [Mono ι] : Mono ρ := by
 
 /-- **The off-diagonal points are symmetric.** The swap of `X ×_Y X` maps the image of the
 complement of the diagonal of `U₁ ×_U U₁` into itself. -/
-theorem pointsMap_pullbackSymmetry_mem_offDiagonal {w : points B S hS (pullback π.hom π.hom)}
+theorem pointsMap_pullbackSymmetry_mem_offDiagonal {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ) :
     pointsMap B S hS _ (pullbackSymmetry π.hom π.hom).hom w ∈ pointsMap B S hS _ ρ ''
@@ -353,7 +355,7 @@ variable (hV : IsAlgebraicSpace B S hS V) (hU : IsAlgebraicSpace B S hS U)
 include hV hU hψ hπ hι h in
 /-- **Lemma 1 of the repaired proof of Stacks 0F4B, for the off-diagonal.** A point in the closure
 of the off-diagonal points whose first coordinate lies in `V` comes from `V ×_U V`. -/
-theorem mem_range_of_mem_closure_offDiagonal_of_fst_mem {w : points B S hS (pullback π.hom π.hom)}
+theorem mem_range_of_mem_closure_offDiagonal_of_fst_mem {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ))
     (hw₁ : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ Set.range (pointsMap B S hS V ι)) :
@@ -370,7 +372,7 @@ include hV hU hψ hπ hι h in
 /-- **Lemma 1 for the second coordinate.** A point in the closure of the off-diagonal points
 whose second coordinate lies in `V` comes from `V ×_U V`; this is the first-coordinate form
 applied after the swap of `X ×_Y X`, which preserves both sets. -/
-theorem mem_range_of_mem_closure_offDiagonal_of_snd_mem {w : points B S hS (pullback π.hom π.hom)}
+theorem mem_range_of_mem_closure_offDiagonal_of_snd_mem {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ))
     (hw₂ : pointsMap B S hS _ (pullback.snd π.hom π.hom) w ∈ Set.range (pointsMap B S hS V ι)) :
@@ -407,7 +409,7 @@ both coordinates in `U₁` lies in `O`: by Lemma 1 it comes from `V ×_U V`, who
 `U₁ ×_U U₁`, where the diagonal is open because `f` is étale. -/
 theorem mem_offDiagonal_of_mem_closure (hU₁ : IsAlgebraicSpace B S hS U₁)
     (hj : IsOpenImmersion B S hS j) (hf : IsEtale B S hS (j ≫ ψ))
-    {w : points B S hS (pullback π.hom π.hom)}
+    {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ))
     (hw₁ : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈
@@ -464,7 +466,7 @@ theorem notMem_range_of_mem_closure_offDiagonal (hU₁ : IsAlgebraicSpace B S hS
     (hj : IsOpenImmersion B S hS j) (hf : IsEtale B S hS (j ≫ ψ))
     (Z : Set (points B S hS U)) (hZ : IsClosed Z)
     (hiso : IsIso ((reducedClosedSubspace B S hS U hU Z hZ).fromPreimage (j ≫ ψ)))
-    {w : points B S hS (pullback π.hom π.hom)}
+    {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ))
     (h₁ : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈
@@ -536,7 +538,7 @@ include hρ₁ hV hU hψ hι in
 theorem fst_notMem_closure_of_mem_offDiagonal (hU₁ : IsAlgebraicSpace B S hS U₁)
     (hj : IsOpenImmersion B S hS j) (Z : Set (points B S hS U)) (hZ : IsClosed Z)
     (hiso : IsIso ((reducedClosedSubspace B S hS U hU Z hZ).fromPreimage (j ≫ ψ)))
-    {w : points B S hS (pullback π.hom π.hom)}
+    {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ) :
     pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∉
@@ -562,7 +564,7 @@ include hρ₁ hρ₂ hV hU hψ hι in
 theorem snd_notMem_closure_of_mem_offDiagonal (hU₁ : IsAlgebraicSpace B S hS U₁)
     (hj : IsOpenImmersion B S hS j) (Z : Set (points B S hS U)) (hZ : IsClosed Z)
     (hiso : IsIso ((reducedClosedSubspace B S hS U hU Z hZ).fromPreimage (j ≫ ψ)))
-    {w : points B S hS (pullback π.hom π.hom)}
+    {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ) :
     pointsMap B S hS _ (pullback.snd π.hom π.hom) w ∉
@@ -576,3 +578,4 @@ end StepOne
 end AlgebraicGeometry.Space
 
 end
+end Stacks

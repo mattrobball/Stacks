@@ -120,7 +120,7 @@ section Local
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B]
 
-open Module.Flat
+open _root_.Module.Flat
 
 /-- **Stacks Tag 00MF at a prime of a flat algebra.** Let `A → B` be flat with `A` and `B`
 Noetherian, let `q` be a prime of `B` and `p = q ∩ A` its contraction. If the image of `h` in the
@@ -153,7 +153,7 @@ theorem mem_nonZeroDivisors_atPrime_and_flat_quotient_of_fibre (q : Ideal B) [q.
     rw [Localization.AtPrime.algebraMap_eq]
     infer_instance
   have key :=
-    mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
+    Module.Flat.mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
       (R := Localization.AtPrime p) (S := Localization.AtPrime q)
       (f := algebraMap B (Localization.AtPrime q) h) (by rwa [hmap])
   exact ⟨key.1, (Module.flat_iff_of_isLocalization (R := A) (Localization.AtPrime p)
@@ -236,7 +236,7 @@ theorem exists_notMem_mem_nonZeroDivisors_away [IsNoetherianRing B] (q : Ideal B
       [algebraMap B (Localization.AtPrime q) h] := by
     rw [isWeaklyRegular_cons_iff]
     exact ⟨(isRegular_iff_mem_nonZeroDivisors.mpr hreg).left, IsWeaklyRegular.nil _ _⟩
-  have hpreg : IsRegular (LocalizedModule q.primeCompl B)
+  have hpreg : RingTheory.Sequence.IsRegular (LocalizedModule q.primeCompl B)
       [algebraMap B (Localization.AtPrime q) h] :=
     IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal _
       (by simpa using hmax) hweak

@@ -56,12 +56,12 @@ For the source's `𝒳 = Mor_S(X, [S/A])`, Stacks 0AFC is
 public theorem not_isAlgebraicStack_of_not_essSurj
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (𝒳 : CategoryTheory.BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (hnotEssSurj : ¬ (Deformation.Artin.approximationFunctor B S hS 𝒳.p hp).EssSurj) :
     ¬ AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳 :=
   fun h𝒳 => hnotEssSurj
     (Deformation.Artin.isEquivalence_approximationFunctor_algebraicStacks
-      (⟨CatFiberedInGroupoids.mk 𝒳 hp, h𝒳⟩ :
+      (⟨CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hp, h𝒳⟩ :
         AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)).essSurj
 
 /-- The deduction of Stacks 0AFC in the vocabulary of effective formal objects, with Stacks 07X8
@@ -71,7 +71,7 @@ of Stacks 07X7, is not an algebraic stack. See the module documentation. -/
 public theorem not_isAlgebraicStack_of_not_isEffective
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (𝒳 : CategoryTheory.BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (hnotEffective : ∃ ξ : Deformation.Artin.FormalObject B S hS 𝒳.p,
       ¬ Deformation.Artin.FormalObject.IsEffective B S hS 𝒳.p hp ξ) :
     ¬ AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳 := by
@@ -88,7 +88,7 @@ public theorem not_isAlgebraicStack_powerSeriesBase_of_not_isEffective
     (hS : B.Contains (base k))
     (𝒳 : CategoryTheory.BasedCategory.{u, u + 1}
       (AlgebraicGeometry.BigFppfOver B (base k) hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (hnotEffective : ∃ ξ : Deformation.Artin.FormalObject B (base k) hS 𝒳.p,
       ¬ Deformation.Artin.FormalObject.IsEffective B (base k) hS 𝒳.p hp ξ) :
     ¬ AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B (base k) hS 𝒳 :=

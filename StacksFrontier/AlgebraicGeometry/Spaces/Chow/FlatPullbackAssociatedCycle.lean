@@ -72,19 +72,21 @@ component of the support through the image of the generic point of `W'`.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The length of the structure sheaf of an inverse image -/
 
 /-- The image of a geometric point under a composite is the image of its image. -/
-private theorem geometricPointMap_comp_aux {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem geometricPointMap_comp_aux {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (α : F ⟶ G) (β : G ⟶ H)
     (z : GeometricPoint B S hS F) :
     geometricPointMap (α ≫ β) z = geometricPointMap β (geometricPointMap α z) :=
@@ -137,7 +139,7 @@ end Algebra
 
 section Length
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure sheaf of an inverse image closed subspace, at a geometric point.** Let
 `f : X ⟶ Y` be a flat morphism of algebraic spaces, let `Z ⊆ Y` be a closed subspace and let
@@ -178,7 +180,7 @@ theorem geometricLength_unit_preimage_eq_mul {X Y : (BigFppfOver B S hS)ᵒᵖ �
       (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f Z)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f Z)
   have hcart := cartesian_etaleStalk_tensor_flat B S hS _ _ _ _ hpb0.flip z
   dsimp only [IsEtaleStalkTensorFlat] at hcart
   obtain ⟨φ, hφl, -, hφflat⟩ := hcart
@@ -737,7 +739,7 @@ theorem flatPullback_associatedCycle_modulePullback (sX : X ⟶ D.space) (hX : D
           (ObjectProperty.homMk f :
             (⟨X, hX.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y, hY.1⟩)).obj F) :=
       haveI : Fact (HasEtaleLocalProperty D.site D.base D.base_mem X
-          (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+          (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
         ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base
           D.base_mem hX.1 D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian⟩
       isCoherent_modulePullback D.site D.base D.base_mem
@@ -763,7 +765,7 @@ theorem flatPullback_associatedCycle_modulePullback (sX : X ⟶ D.space) (hX : D
         (ObjectProperty.homMk f :
           (⟨X, hX.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y, hY.1⟩)).obj F) :=
     have : Fact (HasEtaleLocalProperty D.site D.base D.base_mem X
-        (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+        (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
       ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base
         D.base_mem hX.1 D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian⟩
     isCoherent_modulePullback D.site D.base D.base_mem
@@ -860,3 +862,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

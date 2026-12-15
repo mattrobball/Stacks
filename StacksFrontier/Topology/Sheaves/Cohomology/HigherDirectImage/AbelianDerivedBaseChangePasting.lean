@@ -174,7 +174,7 @@ def derivedPaste :
     P₀.rightDerivedFunctorPlus ⋙ U.rightDerivedFunctorPlus ⟶
       V.rightDerivedFunctorPlus ⋙ P₂.rightDerivedFunctorPlus :=
   Functor.whiskerLeft P₀.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv ≫
     (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight (derived P₀ P₁ U₁ V₁ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith))
       U₂.rightDerivedFunctorPlus ≫
@@ -182,21 +182,21 @@ def derivedPaste :
     Functor.whiskerLeft V₁.rightDerivedFunctorPlus
       (derived P₁ P₂ U₂ V₂ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)) ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom
+    Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom
       P₂.rightDerivedFunctorPlus
 
 omit [PreservesFiniteLimits U] [PreservesFiniteColimits U] in
 /-- The components of `Stacks.Cohomology.BaseChange.derivedPaste`. -/
 theorem derivedPaste_app (M : DerivedCategory.Plus A₀) :
     (derivedPaste P₀ P₁ P₂ U₁ U₂ U V₁ V₂ V cU cV τ₁ τ₂).app M =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
           (P₀.rightDerivedFunctorPlus.obj M) ≫
         U₂.rightDerivedFunctorPlus.map
             ((derived P₀ P₁ U₁ V₁ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith)).app M) ≫
           (derived P₁ P₂ U₂ V₂ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
               (V₁.rightDerivedFunctorPlus.obj M) ≫
             P₂.rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) := by
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) := by
   simp only [derivedPaste, NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator, Category.id_comp]
 
@@ -212,7 +212,7 @@ theorem derivedPaste_target_fac (K : HomotopyCategory.Plus A₀) :
           P₂.rightDerivedFunctorPlus.map
               (V₂.rightDerivedFunctorPlus.map (V₁.rightDerivedFunctorPlusUnith.app K)) ≫
             P₂.rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app
                 (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
           (P₂.mapHomotopyCategoryPlus.map
@@ -221,7 +221,7 @@ theorem derivedPaste_target_fac (K : HomotopyCategory.Plus A₀) :
           P₂.rightDerivedFunctorPlus.map (V.rightDerivedFunctorPlusUnith.app K) := by
   rw [reassoc_of% (P₂.rightDerivedFunctorPlusUnith.naturality _), ← Functor.map_comp,
     ← Functor.map_comp, ← Functor.map_comp,
-    Functor.rightDerivedFunctorPlusCompIsoOfExact_fac V₁ V₂ V cV K]
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac V₁ V₂ V cV K]
   rfl
 
 /-- The computation that the descent of the pasting law reduces to: after the derived-functor
@@ -234,7 +234,7 @@ theorem onHomotopy_eq_unit_comp_derivedPaste_app
       U.rightDerivedFunctorPlus.map (P₀.rightDerivedFunctorPlusUnith.app K) ≫
         (derivedPaste P₀ P₁ P₂ U₁ U₂ U V₁ V₂ V cU cV τ₁ τ₂).app
           (DerivedCategory.Plus.Qh.obj K) := by
-  have hnat0 := (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.naturality
+  have hnat0 := (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.naturality
     (P₀.rightDerivedFunctorPlusUnith.app K)
   have hfac1 := derived_fac_app P₀ P₁ U₁ V₁ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith) K
   have hfac2 := derived_fac_app P₁ P₂ U₂ V₂ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)
@@ -254,7 +254,7 @@ theorem onHomotopy_eq_unit_comp_derivedPaste_app
     rw [reassoc_of% hnat2, reassoc_of% hfac2, onHomotopy_app_mapSquarePlus]
     simp only [Category.assoc]
     rw [reassoc_of% hnatU,
-      reassoc_of% (Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app U₁ U₂ U cU
+      reassoc_of% (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app U₁ U₂ U cU
         (P₀.mapHomotopyCategoryPlus.obj K))]
 
 /-- **The pasting law for the derived base change comparison.** For two horizontally composable
@@ -287,14 +287,14 @@ theorem derived_eq_derivedPaste_app
       τ₂.app (V₁.obj X) ≫ P₂.map (cV.hom.app X))
     (M : DerivedCategory.Plus A₀) :
     (derived P₀ P₂ U V τ (asIso U.rightDerivedFunctorPlusUnith)).app M =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
           (P₀.rightDerivedFunctorPlus.obj M) ≫
         U₂.rightDerivedFunctorPlus.map
             ((derived P₀ P₁ U₁ V₁ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith)).app M) ≫
           (derived P₁ P₂ U₂ V₂ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
               (V₁.rightDerivedFunctorPlus.obj M) ≫
             P₂.rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) := by
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) := by
   rw [derived_eq_derivedPaste P₀ P₁ P₂ U₁ U₂ U V₁ V₂ V cU cV τ τ₁ τ₂ hτ, derivedPaste_app]
 
 end Paste

@@ -65,10 +65,12 @@ sit directly in `AlgebraicGeometry`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AlgebraicGeometry.InseparableHypersurface
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -92,8 +94,8 @@ public abbrev hypersurfaceRing :=
 
 /-- The structure morphism of the hypersurface over `𝔽ₚ(s,t)`. -/
 public noncomputable def hypersurfaceToSpec :
-    Spec (.of (hypersurfaceRing p)) ⟶ Spec (.of (rationalFunctionField p)) :=
-  Spec.map (CommRingCat.ofHom (algebraMap (rationalFunctionField p) (hypersurfaceRing p)))
+    AlgebraicGeometry.Spec (.of (hypersurfaceRing p)) ⟶ AlgebraicGeometry.Spec (.of (rationalFunctionField p)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (rationalFunctionField p) (hypersurfaceRing p)))
 
 /-- The same hypersurface equation over an extension field. -/
 public noncomputable def extendedEquation (K : Type*) [Field K]
@@ -318,16 +320,16 @@ public theorem hypersurface_isVariety :
     (Ideal.span_singleton_prime hf.ne_zero).2
       (UniqueFactorizationMonoid.irreducible_iff_prime.mp hf)
   let : IsDomain (hypersurfaceRing p) := inferInstance
-  have : IsIntegral (Spec (.of (hypersurfaceRing p))) := inferInstance
-  have : IsSeparated (hypersurfaceToSpec p) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of (hypersurfaceRing p))) := inferInstance
+  have : AlgebraicGeometry.IsSeparated (hypersurfaceToSpec p) := inferInstance
   have : Algebra.FiniteType k (hypersurfaceRing p) := by
     dsimp [hypersurfaceRing]
     infer_instance
-  have : LocallyOfFiniteType (hypersurfaceToSpec p) := by
-    change LocallyOfFiniteType (Spec (.of (hypersurfaceRing p)) ↘ Spec (.of k))
+  have : AlgebraicGeometry.LocallyOfFiniteType (hypersurfaceToSpec p) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec (.of (hypersurfaceRing p)) ↘ AlgebraicGeometry.Spec (.of k))
     infer_instance
-  have : IsAffineHom (hypersurfaceToSpec p) := inferInstance
-  have : QuasiCompact (hypersurfaceToSpec p) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (hypersurfaceToSpec p) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (hypersurfaceToSpec p) := inferInstance
   exact IsVariety.mk
 
 private noncomputable def baseChangeCoordinateRingEquiv (p : ℕ) [Fact p.Prime]
@@ -465,18 +467,18 @@ public theorem baseChange_not_isReduced (K : Type) [Field K]
     [Algebra (rationalFunctionField p) K] (a b : K)
     (ha : a ^ p = algebraMap (rationalFunctionField p) K (transcendentalGenerator p 0))
     (hb : b ^ p = algebraMap (rationalFunctionField p) K (transcendentalGenerator p 1)) :
-    ¬ IsReduced (pullback (hypersurfaceToSpec p)
-      (Spec.map (CommRingCat.ofHom (algebraMap (rationalFunctionField p) K)))) := by
+    ¬ AlgebraicGeometry.IsReduced (pullback (hypersurfaceToSpec p)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (rationalFunctionField p) K)))) := by
   let k := rationalFunctionField p
   let R := hypersurfaceRing p
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let : CommRing (R ⊗[k] K) := baseChangeTensorCommRing p K
-  let iso : pullback (hypersurfaceToSpec p) g ≅ Spec (.of (R ⊗[k] K)) := pullbackSpecIso k R K
+  let iso : pullback (hypersurfaceToSpec p) g ≅ AlgebraicGeometry.Spec (.of (R ⊗[k] K)) := AlgebraicGeometry.pullbackSpecIso k R K
   intro hred
-  have hSpec : IsReduced (Spec (.of (R ⊗[k] K))) :=
-    @isReduced_of_isOpenImmersion _ _ iso.inv (IsOpenImmersion.of_isIso _) hred
+  have hSpec : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (R ⊗[k] K))) :=
+    @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ iso.inv (AlgebraicGeometry.IsOpenImmersion.of_isIso _) hred
   have hTensor : _root_.IsReduced (R ⊗[k] K) :=
-    (affine_isReduced_iff (.of (R ⊗[k] K))).mp hSpec
+    (AlgebraicGeometry.affine_isReduced_iff (.of (R ⊗[k] K))).mp hSpec
   have hExtended : _root_.IsReduced (extendedRing p K) :=
     let : _root_.IsReduced (R ⊗[k] K) := hTensor
     isReduced_of_injective (baseChangeCoordinateRingEquiv p K).symm.toRingHom
@@ -486,3 +488,4 @@ public theorem baseChange_not_isReduced (K : Type) [Field K]
     (eq_zero_of_pow_eq_zero (nilpotentElement_pow_eq_zero p K a b ha hb))
 
 end AlgebraicGeometry.InseparableHypersurface
+end Stacks

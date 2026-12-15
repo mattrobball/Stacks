@@ -10,9 +10,10 @@ import all StacksFrontier.AlgebraicGeometry.CoherentSubquotients.Basic
 /-! # Quasi-coherent submodules (Stacks Tag 01Y1)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -31,7 +32,7 @@ private noncomputable def restrictFunctorRestrictIso {X Y : Scheme.{u}} (a : X �
     (Scheme.Modules.restrictFunctorId (X := X)).app M
 
 private theorem mono_quasicoherent_isFiniteTildeOn {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {F G : X.Modules} [F.IsCoherent]
+    [IsLocallyNoetherian X] {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)]
     [G.IsQuasicoherent] (f : G ⟶ F) [Mono f]
     (U : X.Opens) (hU : IsAffineOpen U) :
     StacksDraft.AlgebraicGeometry.CoherenceCriteria.FiniteTildeTFAE.IsFiniteTildeOn G U hU := by
@@ -46,7 +47,7 @@ private theorem mono_quasicoherent_isFiniteTildeOn {X : Scheme.{u}}
     ((Scheme.Modules.restrictFunctor U.ι).map f)
   have hFtildeAll :=
     ((StacksDraft.AlgebraicGeometry.CoherenceCriteria.FiniteTildeTFAE.coherent_tfae X F).out 1 4).mp
-      ‹F.IsCoherent›
+      ‹(Root.SheafOfModules.IsCoherent F)›
   obtain ⟨M, hM, ⟨eM⟩⟩ := hFtildeAll U hU
   have : Module.Finite A M := hM
   have eM' : F₀ ≅ (Scheme.Modules.restrictFunctor e.hom).obj (tilde M) :=
@@ -95,11 +96,12 @@ private theorem mono_quasicoherent_isFiniteTildeOn {X : Scheme.{u}}
 /-- A quasi-coherent submodule of a coherent module on a locally Noetherian
 scheme is coherent. -/
 theorem isCoherent_of_mono {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsCoherent] [G.IsQuasicoherent]
-    (f : G ⟶ F) [Mono f] : G.IsCoherent :=
+    {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent]
+    (f : G ⟶ F) [Mono f] : (Root.SheafOfModules.IsCoherent G) :=
   ((StacksDraft.AlgebraicGeometry.CoherenceCriteria.FiniteTildeTFAE.coherent_tfae X G).out 1 4).mpr
     (mono_quasicoherent_isFiniteTildeOn f)
 
 end StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule
 
 end
+end Stacks

@@ -126,7 +126,7 @@ universe v u'
 
 namespace Stacks.SheafOfModules
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 variable {X : TopCat.{v}} {R : Sheaf (Opens.grothendieckTopology (X : Type v)) RingCat.{v}}
 

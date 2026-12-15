@@ -45,9 +45,10 @@ through `AlgebraicGeometry.Space.pointsEquivScheme`.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
@@ -55,10 +56,11 @@ universe u
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {x : points B S hS X.obj}
     (hx : localRingDimension B S hS x = 0)
 
@@ -116,12 +118,12 @@ scheme: it is a flat preimmersion over `U`, its local rings have dimension zero,
 finitely many generic points. -/
 theorem discreteTopology_genericPointChart
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     DiscreteTopology ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (P.specStalkSpace hx).obj).obj (P.genericPointChart hx U))) := by
   have := P.flat_genericPointProjection hx U
   have := P.isPreimmersion_genericPointProjection hx U
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   exact (finite_and_discreteTopology_of_flat_isPreimmersion
     ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U))
     (P.ringKrullDim_stalk_specStalkChart hx X.property (P.genericPointChart hx U))
@@ -130,7 +132,7 @@ theorem discreteTopology_genericPointChart
         B S hS hfin U.obj.left U.obj.hom (isEtale_of_presheaf_etale B S hS U.property)))).2
 
 /-- **`X⁰`**, the set of points of codimension `0` of an algebraic space, as a type. -/
-abbrev CodimensionZeroPoints (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev CodimensionZeroPoints (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Type (u + 1) :=
   {y : points B S hS F // localRingDimension B S hS y = 0}
 
@@ -204,7 +206,7 @@ sections of the discrete scheme `U ×_X Spec(𝒪_{X, η})`, hence the product o
 theorem isLocalization_pi_genericPointSections
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     letI : ∀ η : CodimensionZeroPoints B S hS X.obj,
         Algebra ((structurePresheaf B S hS X.obj).obj (op U))
           ((P.genericPointStructureSheaf η.property).obj.obj (op U)) := fun η =>
@@ -214,10 +216,10 @@ theorem isLocalization_pi_genericPointSections
         (P.genericPointStructureSheaf η.property).obj.obj (op U)) := by
   have := hU
   have (η : CodimensionZeroPoints B S hS X.obj) :
-      Flat ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection η.property U)) :=
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection η.property U)) :=
     P.flat_genericPointProjection η.property U
   have (η : CodimensionZeroPoints B S hS X.obj) :
-      IsPreimmersion ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection η.property U)) :=
+      AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection η.property U)) :=
     P.isPreimmersion_genericPointProjection η.property U
   have (η : CodimensionZeroPoints B S hS X.obj) : DiscreteTopology
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS
@@ -243,7 +245,7 @@ and the comparison is a map of `𝒪_X(U)`-algebras between them. -/
 theorem bijective_pi_genericPointComparison_app
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     Function.Bijective (fun s : (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U) =>
       fun η : CodimensionZeroPoints B S hS X.obj =>
         ((P.genericPointComparison η.property).hom.app (op U)).hom s) := by
@@ -276,3 +278,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

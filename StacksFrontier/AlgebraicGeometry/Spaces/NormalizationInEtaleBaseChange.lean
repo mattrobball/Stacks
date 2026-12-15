@@ -65,19 +65,21 @@ normalization of itself in `W ×_X Y`, and an integral `P ⟶ W` then makes it t
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Integral closedness of the structure sheaf in an algebra -/
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The structure sheaf is integrally closed in the algebra sheaf `𝒜`**: on every étale chart
@@ -137,7 +139,7 @@ theorem IsIntegrallyClosed.of_iso {A C : AlgebraSheaf.{u, m} B S hS F hF} (φ : 
 
 end AlgebraSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -403,3 +405,4 @@ theorem isRelativeNormalization_of_isPullback_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

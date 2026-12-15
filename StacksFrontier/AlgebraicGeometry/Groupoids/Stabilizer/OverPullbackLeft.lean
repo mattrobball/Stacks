@@ -41,6 +41,7 @@ one in the ambient category, so that the isomorphism is about whichever fibre pr
 caller's instance provides.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -106,3 +107,4 @@ theorem overPullbackLeftIso_hom_snd_apply {S : Scheme.{u}} {X X' Z : Over S}
 end AlgebraicGeometry
 
 end
+end Stacks

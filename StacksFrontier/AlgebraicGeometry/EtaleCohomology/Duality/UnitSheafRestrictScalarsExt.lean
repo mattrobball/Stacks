@@ -44,29 +44,29 @@ variable {C : Type*} [Category C] [Abelian C] [HasExt.{w} C] {D : Type*} [Catego
   {A : C} {A' : D} (ρ : A ⟶ F.obj A')
 
 /-- The map `Ext^n(A', M) → Ext^n(A, F M)`, `y ↦ F(y) ∘ ρ`. -/
-def mk₀CompMapExactFunctor (M : D) (n : ℕ) : Ext.{w'} A' M n →+ Ext.{w} A (F.obj M) n :=
+def _root_.Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor (M : D) (n : ℕ) : Ext.{w'} A' M n →+ Ext.{w} A (F.obj M) n :=
   ((Ext.mk₀ ρ).precomp (F.obj M) (zero_add n)).comp (F.mapExtAddHom A' M n)
 
 /-- The image of `y` under `mk₀CompMapExactFunctor F ρ M n` is `F(y)` precomposed with `ρ`. -/
-theorem mk₀CompMapExactFunctor_apply (M : D) (n : ℕ) (y : Ext.{w'} A' M n) :
-    mk₀CompMapExactFunctor F ρ M n y = (Ext.mk₀ ρ).comp (y.mapExactFunctor F) (zero_add n) :=
+theorem _root_.Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply (M : D) (n : ℕ) (y : Ext.{w'} A' M n) :
+    Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ M n y = (Ext.mk₀ ρ).comp (y.mapExactFunctor F) (zero_add n) :=
   rfl
 
 /-- The map `y ↦ F(y) ∘ ρ` commutes with postcomposition by a morphism `g : M ⟶ M'` and by
 `F(g)`. -/
-theorem mk₀CompMapExactFunctor_comp_mk₀ {M M' : D} (g : M ⟶ M') (n : ℕ) (y : Ext.{w'} A' M n) :
-    mk₀CompMapExactFunctor F ρ M' n (y.comp (Ext.mk₀ g) (add_zero n)) =
-      (mk₀CompMapExactFunctor F ρ M n y).comp (Ext.mk₀ (F.map g)) (add_zero n) := by
-  rw [mk₀CompMapExactFunctor_apply, mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_comp,
+theorem _root_.Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_comp_mk₀ {M M' : D} (g : M ⟶ M') (n : ℕ) (y : Ext.{w'} A' M n) :
+    Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ M' n (y.comp (Ext.mk₀ g) (add_zero n)) =
+      (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ M n y).comp (Ext.mk₀ (F.map g)) (add_zero n) := by
+  rw [Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_comp,
     Ext.mapExactFunctor_mk₀, Ext.comp_assoc_of_third_deg_zero]
 
 /-- The map `y ↦ F(y) ∘ ρ` commutes with postcomposition by the extension class of a short
 exact sequence `S` and by that of its image under `F`. -/
-theorem mk₀CompMapExactFunctor_comp_extClass {S : ShortComplex D} (hS : S.ShortExact) (n : ℕ)
+theorem _root_.Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_comp_extClass {S : ShortComplex D} (hS : S.ShortExact) (n : ℕ)
     (y : Ext.{w'} A' S.X₃ n) :
-    mk₀CompMapExactFunctor F ρ S.X₁ (n + 1) (y.comp hS.extClass rfl) =
-      (mk₀CompMapExactFunctor F ρ S.X₃ n y).comp (hS.map_of_exact F).extClass rfl := by
-  rw [mk₀CompMapExactFunctor_apply, mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_comp,
+    Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ S.X₁ (n + 1) (y.comp hS.extClass rfl) =
+      (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ S.X₃ n y).comp (hS.map_of_exact F).extClass rfl := by
+  rw [Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_comp,
     Ext.mapExactFunctor_extClass]
   exact (Ext.comp_assoc _ _ _ (zero_add n) rfl (by omega)).symm
 
@@ -74,10 +74,10 @@ attribute [local instance] Ext.subsingleton_of_injective in
 /-- **Dimension shifting for `y ↦ F(y) ∘ ρ`.** If `F` is exact, the map is bijective in degree
 zero, and `Ext^{p+1}(A, F I) = 0` for every injective `I`, then it is bijective in every
 degree. -/
-theorem bijective_mk₀_comp_mapExactFunctor_of_subsingleton [EnoughInjectives D]
-    (h0 : ∀ M : D, Function.Bijective (mk₀CompMapExactFunctor F ρ M 0))
+theorem _root_.Stacks.CategoryTheory.Abelian.bijective_mk₀_comp_mapExactFunctor_of_subsingleton [EnoughInjectives D]
+    (h0 : ∀ M : D, Function.Bijective (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ M 0))
     (hI : ∀ (I : D) [Injective I] (p : ℕ), Subsingleton (Ext.{w} A (F.obj I) (p + 1)))
-    (n : ℕ) (M : D) : Function.Bijective (mk₀CompMapExactFunctor F ρ M n) := by
+    (n : ℕ) (M : D) : Function.Bijective (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ M n) := by
   induction n generalizing M with
   | zero => exact h0 M
   | succ n hn =>
@@ -87,10 +87,10 @@ theorem bijective_mk₀_comp_mapExactFunctor_of_subsingleton [EnoughInjectives D
     have : Injective S.X₂ := I.injective
     have : Subsingleton (Ext.{w} A (S.map F).X₂ (n + 1)) := hI S.X₂ n
     exact AddMonoidHom.bijective_of_surjective_of_bijective_of_right_exact _ _ _ _
-      (mk₀CompMapExactFunctor F ρ S.X₂ n) (mk₀CompMapExactFunctor F ρ S.X₃ n)
-      (mk₀CompMapExactFunctor F ρ S.X₁ (n + 1))
-      (by ext e; exact (mk₀CompMapExactFunctor_comp_mk₀ F ρ S.g n e).symm)
-      (by ext e; exact (mk₀CompMapExactFunctor_comp_extClass F ρ hS n e).symm)
+      (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ S.X₂ n) (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ S.X₃ n)
+      (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor F ρ S.X₁ (n + 1))
+      (by ext e; exact (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_comp_mk₀ F ρ S.g n e).symm)
+      (by ext e; exact (Stacks.CategoryTheory.Abelian.mk₀CompMapExactFunctor_comp_extClass F ρ hS n e).symm)
       ((ShortComplex.ab_exact_iff_function_exact _).mp
         (Ext.covariant_sequence_exact₃' A' hS n (n + 1) rfl))
       ((ShortComplex.ab_exact_iff_function_exact _).mp
@@ -146,13 +146,13 @@ variable {Y}
 /-- In degree zero, `y ↦ res(y) ∘ ρ_Y` is bijective: both sides are the global sections. -/
 theorem bijective_mk₀CompMapExactFunctor_unitSheafReduction_zero
     (M : EtaleModules.{u, 0} (ZMod N') Y) :
-    Function.Bijective (mk₀CompMapExactFunctor
+    Function.Bijective (CategoryTheory.Abelian.mk₀CompMapExactFunctor
       (etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) Y) (unitSheafReduction Y h) M 0) := by
   let R := etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) Y
-  have key : ∀ f : unitSheaf (X := Y) N' ⟶ M, mk₀CompMapExactFunctor R (unitSheafReduction Y h)
+  have key : ∀ f : unitSheaf (X := Y) N' ⟶ M, CategoryTheory.Abelian.mk₀CompMapExactFunctor R (unitSheafReduction Y h)
       M 0 (Ext.mk₀ f) = Ext.mk₀ (unitSheafReduction Y h ≫ R.map f) := by
     intro f
-    rw [mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀]
+    rw [CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀]
   have hf : ∀ f : unitSheaf (X := Y) N' ⟶ M,
       homUnitSheafEquiv N (R.obj M) (unitSheafReduction Y h ≫ R.map f) =
         homUnitSheafEquiv N' M f := by
@@ -205,12 +205,12 @@ theorem exists_comp_eq_id_freeYonedaSheaf (N : ℕ) :
 `Ext^{p+1}_{ℤ/N}(Λ_Y, res I) = 0` for `I` an injective sheaf of `ℤ/N'`-modules. -/
 theorem subsingleton_ext_unitSheaf_restrictScalars_of_injective
     (I : EtaleModules.{u, 0} (ZMod N') Y) [Injective I] (p : ℕ) :
-    Subsingleton (Ext.{u + 1} (unitSheaf (X := Y) N)
+    Subsingleton (CategoryTheory.Abelian.Ext.{u + 1} (unitSheaf (X := Y) N)
       ((etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) Y).obj I) (p + 1)) := by
   have h0 := (rightAcyclic_sections_iff_ext_eq_zero _ _).1
     (isAcyclicEverywhere_restrictScalars' (ZMod.castHom h (ZMod N')) I (etaleSiteTerminal Y)) p
   obtain ⟨f, g, hfg⟩ := exists_comp_eq_id_freeYonedaSheaf (Y := Y) N
-  have key : ∀ a : Ext.{u + 1} (unitSheaf (X := Y) N)
+  have key : ∀ a : CategoryTheory.Abelian.Ext.{u + 1} (unitSheaf (X := Y) N)
       ((etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) Y).obj I) (p + 1), a = 0 := by
     intro a
     have : a = (Ext.mk₀ f).comp ((Ext.mk₀ g).comp a (zero_add _)) (zero_add _) := by
@@ -223,11 +223,11 @@ theorem subsingleton_ext_unitSheaf_restrictScalars_of_injective
 `Ext^q_{ℤ/N'}(Λ'_Y, M) → Ext^q_{ℤ/N}(Λ_Y, res M)`. -/
 theorem bijective_mk₀_unitSheafReduction_comp_mapExactFunctor (q : ℕ)
     (M : EtaleModules.{u, 0} (ZMod N') Y) :
-    Function.Bijective (fun y : Ext.{u + 1} (unitSheaf (X := Y) N') M q =>
+    Function.Bijective (fun y : CategoryTheory.Abelian.Ext.{u + 1} (unitSheaf (X := Y) N') M q =>
       (Ext.mk₀ (unitSheafReduction Y h)).comp
         (y.mapExactFunctor (etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) Y))
         (zero_add q)) :=
-  bijective_mk₀_comp_mapExactFunctor_of_subsingleton _ (unitSheafReduction Y h)
+  CategoryTheory.Abelian.bijective_mk₀_comp_mapExactFunctor_of_subsingleton _ (unitSheafReduction Y h)
     (bijective_mk₀CompMapExactFunctor_unitSheafReduction_zero h)
     (fun I _ p => subsingleton_ext_unitSheaf_restrictScalars_of_injective h I p) q M
 

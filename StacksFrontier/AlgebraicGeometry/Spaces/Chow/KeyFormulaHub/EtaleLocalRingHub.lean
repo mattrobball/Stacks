@@ -80,24 +80,26 @@ consumer holding a chart `V` and a point `q` reads it on `𝒪_{V, q}` itself.
 * [Stacks Project, Tag 0EQU](https://stacks.math.columbia.edu/tag/0EQU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring map making the target a henselization is flat, local and extends the maximal ideal. -/
 private theorem flat_isLocalHom_map_maximalIdeal_of_isHenselization {R S L : Type*} [CommRing R]
     [IsLocalRing R] [Field L] [Algebra (ResidueField R) L] [CommRing S] [IsLocalRing S]
-    (f : R →+* S) (h : @IsHenselization R _ _ L _ _ S _ _ f.toAlgebra) :
+    (f : R →+* S) (h : @Stacks.IsLocalRing.IsHenselization R _ _ L _ _ S _ _ f.toAlgebra) :
     f.Flat ∧ IsLocalHom f ∧ (maximalIdeal R).map f = maximalIdeal S :=
   let := f.toAlgebra
-  ⟨IsHenselization.flat (L := L), IsHenselization.isLocalHom (L := L),
-    IsHenselization.map_maximalIdeal (L := L)⟩
+  ⟨Stacks.IsLocalRing.IsHenselization.flat (L := L), Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L),
+    Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (L := L)⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 include hX
@@ -140,7 +142,7 @@ henselization of the stalk of the chart at `p` along
 residue field. -/
 theorem isHenselization_chartStalkToEtaleLocalRing {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) {p : chartScheme V.chart} (hp : chartPoint B S hS X V = p) :
-    @IsHenselization ((chartScheme V.chart).presheaf.stalk p) _ _
+    @Stacks.IsLocalRing.IsHenselization ((chartScheme V.chart).presheaf.stalk p) _ _
       (SeparableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk p))) _ _
       (etaleLocalRing B S hS X x : Type (u + 1)) _ (isLocalRing_etaleLocalRing B S hS X hX x)
       (chartStalkToEtaleLocalRing B S hS hX V hp).toAlgebra := by
@@ -150,12 +152,12 @@ theorem isHenselization_chartStalkToEtaleLocalRing {x : GeometricPoint B S hS X}
     isLocalRing_etaleLocalRing B S hS X hX x
   let : Algebra ↥(chartLocalRing B S hS X V) (etaleLocalRing B S hS X x : Type (u + 1)) :=
     (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
-  let : IsHenselization ↥(chartLocalRing B S hS X V)
+  let : Stacks.IsLocalRing.IsHenselization ↥(chartLocalRing B S hS X V)
       (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
         (chartGeometricPoint V).residueField)
       (etaleLocalRing B S hS X x : Type (u + 1)) :=
     isHenselization_chartLocalRingToEtaleLocalRing B S hS X hX V
-  exact IsHenselization.of_algEquiv
+  exact Stacks.IsLocalRing.IsHenselization.of_algEquiv
     (IsSepClosure.equiv (ResidueField ↥(chartLocalRing B S hS X V))
       (SeparableClosure (ResidueField ↥(chartLocalRing B S hS X V)))
       (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
@@ -290,7 +292,7 @@ abbrev PrimeDivisor.genericStalkToEtaleLocalRing :
 /-- The étale local ring at a geometric point over the generic point is a strict henselization of
 `𝒪_{U, u}` along `AlgebraicGeometry.Space.PrimeDivisor.genericStalkToEtaleLocalRing`. -/
 theorem PrimeDivisor.isHenselization_genericStalkToEtaleLocalRing :
-    @IsHenselization ↥(Z.genericStalkRing B S hS hX hdec) _ _
+    @Stacks.IsLocalRing.IsHenselization ↥(Z.genericStalkRing B S hS hX hdec) _ _
       (SeparableClosure (ResidueField ↥(Z.genericStalkRing B S hS hX hdec))) _ _
       (etaleLocalRing B S hS X xbar : Type (u + 1)) _
       (isLocalRing_etaleLocalRing B S hS X hX xbar)
@@ -307,7 +309,7 @@ abbrev PrimeDivisor.genericStalkAlgebra :
 
 /-- The henselian local ring at the generic point is a henselization of `𝒪_{U, u}`. -/
 theorem PrimeDivisor.isHenselization_genericHenselianLocalRing :
-    @IsHenselization ↥(Z.genericStalkRing B S hS hX hdec) _ _
+    @Stacks.IsLocalRing.IsHenselization ↥(Z.genericStalkRing B S hS hX hdec) _ _
       (ResidueField ↥(Z.genericStalkRing B S hS hX hdec)) _ _
       ↥(Z.genericHenselianLocalRing B S hS hX hdec) _
       (henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec)
@@ -324,7 +326,7 @@ theorem PrimeDivisor.isLocalHom_genericStalkAlgebra :
   let := henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
   let := Z.genericStalkAlgebra B S hS hX hdec
   let := Z.isHenselization_genericHenselianLocalRing B S hS hX hdec
-  IsHenselization.isLocalHom (L := ResidueField ↥(Z.genericStalkRing B S hS hX hdec))
+  Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField ↥(Z.genericStalkRing B S hS hX hdec))
 
 /-- The instances under which Stacks 04GS produces the map `𝒪^h_{X, ξ} → 𝒪_{X, x̄}`: the
 structure map of the strict henselization `𝒪_{U, u} → 𝒪_{X, x̄}` is local, its target is
@@ -349,14 +351,14 @@ theorem PrimeDivisor.henselianToEtaleLocalRing_aux :
   let := Z.isLocalHom_genericStalkAlgebra B S hS hX hdec
   let hH := Z.isHenselization_genericHenselianLocalRing B S hS hX hdec
   let hR := Z.isHenselization_genericStalkToEtaleLocalRing B S hS hX hdec hxbar
-  exact ⟨IsHenselization.isLocalHom
+  exact ⟨Stacks.IsLocalRing.IsHenselization.isLocalHom
       (L := SeparableClosure (ResidueField ↥(Z.genericStalkRing B S hS hX hdec))),
-    IsHenselization.henselian
+    Stacks.IsLocalRing.IsHenselization.henselian
       (L := SeparableClosure (ResidueField ↥(Z.genericStalkRing B S hS hX hdec)))
       (R := ↥(Z.genericStalkRing B S hS hX hdec)),
-    IsHenselization.ind_etale (L := ResidueField ↥(Z.genericStalkRing B S hS hX hdec))
+    Stacks.IsLocalRing.IsHenselization.ind_etale (L := ResidueField ↥(Z.genericStalkRing B S hS hX hdec))
       (R := ↥(Z.genericStalkRing B S hS hX hdec)),
-    (IsHenselization.residueField_map_bijective (R := ↥(Z.genericStalkRing B S hS hX hdec))
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := ↥(Z.genericStalkRing B S hS hX hdec))
       (Rh := ↥(Z.genericHenselianLocalRing B S hS hX hdec))).2⟩
 
 /-- **The map `𝒪^h_{X, ξ} → 𝒪_{X, x̄}` of Stacks 0EMZ.** For a geometric point `x̄` over the
@@ -463,7 +465,7 @@ theorem PrimeDivisor.isHenselization_henselianToEtaleLocalRing :
     letI := isLocalRing_etaleLocalRing B S hS X hX xbar
     letI := Z.henselianToEtaleLocalRingResidueAlgebra B S hS hX hdec hxbar
     letI := (Z.henselianToEtaleLocalRing B S hS hX hdec hxbar).toAlgebra
-    IsHenselization ↥(Z.genericHenselianLocalRing B S hS hX hdec)
+    Stacks.IsLocalRing.IsHenselization ↥(Z.genericHenselianLocalRing B S hS hX hdec)
       (ResidueField (etaleLocalRing B S hS X xbar : Type (u + 1)))
       (etaleLocalRing B S hS X xbar : Type (u + 1)) := by
   let := henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
@@ -482,7 +484,7 @@ theorem PrimeDivisor.isHenselization_henselianToEtaleLocalRing :
     IsScalarTower.of_algebraMap_eq fun r ↦
       (Z.henselianToEtaleLocalRing_stalkToHenselianLocalRing B S hS hX hdec hxbar r).symm
   refine ⟨h.2.1, StacksDraft.indEtale_of_comp h.2.2.1
-    (IsHenselization.ind_etale
+    (Stacks.IsLocalRing.IsHenselization.ind_etale
       (L := SeparableClosure (ResidueField ↥(Z.genericStalkRing B S hS hX hdec)))
       (R := ↥(Z.genericStalkRing B S hS hX hdec))), RingEquiv.refl _,
     fun y ↦ (ResidueField.map_residue _ y).symm⟩
@@ -521,7 +523,7 @@ theorem PrimeDivisor.henselianToEtaleLocalRing_mem_nonZeroDivisors
   let := Z.henselianToEtaleLocalRingResidueAlgebra B S hS hX hdec hxbar
   let := (Z.henselianToEtaleLocalRing B S hS hX hdec hxbar).toAlgebra
   let := Z.isHenselization_henselianToEtaleLocalRing B S hS hX hdec hxbar
-  IsHenselization.algebraMap_mem_nonZeroDivisors
+  Stacks.IsLocalRing.IsHenselization.algebraMap_mem_nonZeroDivisors
     (ResidueField (etaleLocalRing B S hS X xbar : Type (u + 1))) hr
 
 /-! ### Dimension one -/
@@ -536,7 +538,7 @@ theorem PrimeDivisor.ringKrullDim_etaleLocalRing_eq_one :
     PrimeDivisor.localRingDimension_genericPoint B S hS hX hdec Z]
   rfl
 
-variable (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+variable (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hdec hxbar hN in
 /-- **The local ring of an étale chart at a point over the generic point of a prime divisor has
@@ -548,8 +550,8 @@ theorem PrimeDivisor.ringKrullDim_chartStalk_eq_one (V : SmallEtaleNeighborhood 
     ringKrullDim ((chartScheme V.chart).presheaf.stalk p) = 1 := by
   let := isLocalRing_etaleLocalRing B S hS X hX xbar
   let := isNoetherianRing_etaleLocalRing_of_isLocallyNoetherian B S hS X hX hN xbar
-  let : IsLocallyNoetherian (chartScheme V.chart) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hX).mp
+  let : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hX).mp
     hN V.chart.obj.left V.chart.obj.hom V.chart.property
   let := (chartStalkToEtaleLocalRing B S hS hX V hp).toAlgebra
   let : Module.Flat ((chartScheme V.chart).presheaf.stalk p)
@@ -583,3 +585,4 @@ theorem PrimeDivisor.ringKrullDim_stalk_eq_one (V : SmallEtale B S hS X) (q : ch
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -282,57 +282,57 @@ namespace AlgebraicGeometry.SmallEtale
 
 /-- **The forward direction of the comparison of the two composite restrictions is restriction
 along the base change of an open.** -/
-theorem induced_restrictModuleBaseChangeIso_hom (B : BigEtaleSite.{u}) {X Y : B.Scheme}
-    (a : X ⟶ Y) (M : SheafOfModules.{u} (structureSheaf B X.obj X.property))
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.induced_restrictModuleBaseChangeIso_hom (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme}
+    (a : X ⟶ Y) (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property))
     (V : Y.obj.Opens) :
     Stacks.SectionsComponents.Induced M
-      ((restrictModuleBaseChangeIso B a).hom.app M) (op V)
-      ((smallEtaleBaseChange B a).obj (opensObj B Y.obj Y.property V))
-      (opensObj B X.obj X.property ((schemeHom B a) ⁻¹ᵁ V)) :=
-  ⟨(baseChangeOpensIso B a).hom.app V, rfl, rfl, fun _ => rfl⟩
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso B a).hom.app M) (op V)
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).obj (Stacks.AlgebraicGeometry.SmallEtale.opensObj B Y.obj Y.property V))
+      (Stacks.AlgebraicGeometry.SmallEtale.opensObj B X.obj X.property ((Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) ⁻¹ᵁ V)) :=
+  ⟨(Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a).hom.app V, rfl, rfl, fun _ => rfl⟩
 
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse of the unit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the counit of the equivalence of sites.**  Over an object `T` of
 the small étale site of the scheme underlying `C`, the unit is restriction along
 `AlgebraicGeometry.Space.representedModuleSiteEquivalence_unit_app_val_app`; that arrow of the
 site is invertible, so the inverse of the unit is restriction along its inverse. -/
-theorem induced_representedModuleSiteEquivalence_unitIso_inv (C : BigFppfOver B S hS)
-    (M : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
-      (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj C) C.left.property))
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj C) C.left.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModuleSiteEquivalence_unitIso_inv (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property))
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property) :
     Stacks.SectionsComponents.Induced M
-      ((representedModuleSiteEquivalence B S hS C).unitIso.inv.app M) (op T)
-      ((representedSmallEtaleEquivalence B S hS C).functor.obj
-        ((representedSmallEtaleEquivalence B S hS C).inverse.obj T)) T :=
+      ((Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).unitIso.inv.app M) (op T)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.obj T)) T :=
   Stacks.SectionsComponents.Induced.pushforwardPushforwardEquivalenceUnitIsoInv
-    (representedSmallEtaleEquivalence B S hS C) (representedStructureMap B S hS C)
-    (representedStructureMapInverse B S hS C)
-    (representedStructureMap_counit_coherence B S hS C)
-    (representedStructureMap_unit_coherence B S hS C) M (op T)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C) (Stacks.AlgebraicGeometry.Space.representedStructureMap B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_counit_coherence B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_unit_coherence B S hS C) M (op T)
 
 /-- **The inverse of the counit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the unit of the equivalence of sites.**  Over an object `Z` of
 the small étale site of the represented algebraic space the counit is restriction along the unit
 of the equivalence of sites, and that arrow is invertible. -/
-theorem induced_representedModuleSiteEquivalence_counitIso_inv (C : BigFppfOver B S hS)
-    (N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property)
-    (Z : SmallEtale B S hS (schemeSpace C).obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModuleSiteEquivalence_counitIso_inv (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj (Stacks.AlgebraicGeometry.schemeSpace C).property)
+    (Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace C).obj) :
     Stacks.SectionsComponents.Induced N
-      ((representedModuleSiteEquivalence B S hS C).counitIso.inv.app N) (op Z) Z
-      ((representedSmallEtaleEquivalence B S hS C).inverse.obj
-        ((representedSmallEtaleEquivalence B S hS C).functor.obj Z)) :=
+      ((Stacks.AlgebraicGeometry.Space.representedModuleSiteEquivalence B S hS C).counitIso.inv.app N) (op Z) Z
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.obj Z)) :=
   Stacks.SectionsComponents.Induced.pushforwardPushforwardEquivalenceCounitIsoInv
-    (representedSmallEtaleEquivalence B S hS C) (representedStructureMap B S hS C)
-    (representedStructureMapInverse B S hS C)
-    (representedStructureMap_counit_coherence B S hS C)
-    (representedStructureMap_unit_coherence B S hS C) N (op Z)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C) (Stacks.AlgebraicGeometry.Space.representedStructureMap B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_counit_coherence B S hS C)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMap_unit_coherence B S hS C) N (op Z)
 
 /-- **The inverse of the counit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the unit of the equivalence of sites**, in the spelling
@@ -347,27 +347,27 @@ in their own spelling.  Both are instances of
 `Stacks.SectionsComponents.Induced.pushforwardPushforwardEquivalenceCounitIsoInv`; here the two
 structure comparisons are the identity and
 `Stacks.SheafOfModules.reindexBackSharp`. -/
-theorem induced_representedSmallEtaleModuleEquivalence_counitIso_inv (C : BigFppfOver B S hS)
-    (N : SheafOfModules.{u} (representedStructureRingSheaf B S hS C))
-    (Z : SmallEtale B S hS (yoneda.obj C)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_counitIso_inv (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS C))
+    (Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj C)) :
     Stacks.SectionsComponents.Induced N
-      ((representedSmallEtaleModuleEquivalence B S hS C).counitIso.inv.app N) (op Z) Z
-      ((representedSmallEtaleEquivalence B S hS C).inverse.obj
-        ((representedSmallEtaleEquivalence B S hS C).functor.obj Z)) :=
-  induced_representedModuleSiteEquivalence_counitIso_inv B S hS C N Z
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS C).counitIso.inv.app N) (op Z) Z
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.obj Z)) :=
+  Stacks.AlgebraicGeometry.Space.induced_representedModuleSiteEquivalence_counitIso_inv B S hS C N Z
 
 /-- **The inverse of the unit of the equivalence of module categories of Stacks 03DX (2) is
 restriction along the inverse of the counit of the equivalence of sites**, in the spelling
 `AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence` of that equivalence. -/
-theorem induced_representedSmallEtaleModuleEquivalence_unitIso_inv (C : BigFppfOver B S hS)
-    (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS C))
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj C) C.left.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_unitIso_inv (C : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS C))
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C) C.left.property) :
     Stacks.SectionsComponents.Induced M
-      ((representedSmallEtaleModuleEquivalence B S hS C).unitIso.inv.app M) (op T)
-      ((representedSmallEtaleEquivalence B S hS C).functor.obj
-        ((representedSmallEtaleEquivalence B S hS C).inverse.obj T)) T :=
-  induced_representedModuleSiteEquivalence_unitIso_inv B S hS C M T
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS C).unitIso.inv.app M) (op T)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS C).inverse.obj T)) T :=
+  Stacks.AlgebraicGeometry.Space.induced_representedModuleSiteEquivalence_unitIso_inv B S hS C M T
 
 /-! ### The comparison of the two composite right adjoints, read on sections
 
@@ -396,7 +396,7 @@ statement and exhausts the heartbeat budget inside `Induced M (·.inv.app M) …
 
 section Sections
 
-variable {U V : BigFppfOver B S hS} (ψ : U ⟶ V)
+variable {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (ψ : U ⟶ V)
 
 /-- **The restriction half of the square of direct images, in its `inv` direction, is restriction
 along an arrow of the small étale site of the scheme underlying `U`.**  Over an object `Zv` of the
@@ -410,17 +410,17 @@ sections, and the transport of a direct image along
 isomorphism of sites — so this is the content of the claim that every factor of
 `AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso` is a restriction of
 sections. -/
-theorem induced_representedModulePushforwardSquareRestrictIso_inv
-    (N : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U))
-    (Zv : SmallEtale B S hS (yoneda.obj V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareRestrictIso_inv
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U))
+    (Zv : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj V)) :
     Stacks.SectionsComponents.Induced N
-      ((representedModulePushforwardSquareRestrictIso B S hS ψ
-        (relativelyRepresentable_yoneda_map B S hS ψ)).inv.app N) (op Zv)
-      ((representedSmallEtaleEquivalence B S hS U).functor.obj
-        ((smallBaseChange B S hS (representedSpaceMap B S hS ψ)
-          (relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv))
-      ((representedSchemeBaseChange B S hS ψ).obj
-        ((representedSmallEtaleEquivalence B S hS V).functor.obj Zv)) :=
+      ((Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).inv.app N) (op Zv)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv))
+      ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj Zv)) :=
   Stacks.SectionsComponents.Induced.isoTransInv N _ _
     (Stacks.SectionsComponents.Induced.isoTransInv N _ _
       (Stacks.SectionsComponents.Induced.isoSymmInv _ _
@@ -435,43 +435,43 @@ of that arrow on the small étale site of `yoneda.obj U`.**  This is
 categories of `U`, with the two sheaves of modules pinned: applied directly to a concrete morphism
 it leaves the sheaf of rings of those modules to unification and exhausts the heartbeat budget at
 `whnf`. -/
-theorem induced_of_induced_representedSmallEtaleModuleEquivalence_inverse
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Zv : SmallEtale B S hS (yoneda.obj V))
-    {N₁ N₂ : SheafOfModules.{u} (representedStructureRingSheaf B S hS V)} (f : N₁ ⟶ N₂)
-    (a a' : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_of_induced_representedSmallEtaleModuleEquivalence_inverse
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Zv : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj V))
+    {N₁ N₂ : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS V)} (f : N₁ ⟶ N₂)
+    (a a' : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (h : Stacks.SectionsComponents.Induced
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M) f (op Zv) a a') :
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M) f (op Zv) a a') :
     Stacks.SectionsComponents.Induced M f (op Zv)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj a)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj a') :=
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj a)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj a') :=
   Stacks.SectionsComponents.Induced.descendReindex
-    (J := SmallEtale.topology B S hS (yoneda.obj U))
-    (representedSmallEtaleEquivalence B S hS U) (representedSchemeStructureSheaf B S hS U) M h
+    (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U) (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U) M h
 
 /-- **The restriction half of the square of direct images at the transported module, read on the
 small étale site of `yoneda.obj U`.**  This is
 `AlgebraicGeometry.Space.induced_representedModulePushforwardSquareRestrictIso_inv` with its arrow
 carried from the small étale site of the scheme underlying `U` to the small étale site of
 `yoneda.obj U`. -/
-theorem induced_representedModulePushforwardSquareRestrictIso_inv_app
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Zv : SmallEtale B S hS (yoneda.obj V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareRestrictIso_inv_app
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Zv : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj V)) :
     Stacks.SectionsComponents.Induced M
-      ((representedModulePushforwardSquareRestrictIso B S hS ψ
-          (relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) (op Zv)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSmallEtaleEquivalence B S hS U).functor.obj
-          ((smallBaseChange B S hS (representedSpaceMap B S hS ψ)
-            (relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv)))
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj
-          ((representedSmallEtaleEquivalence B S hS V).functor.obj Zv))) :=
-  induced_of_induced_representedSmallEtaleModuleEquivalence_inverse B S hS M Zv _ _ _
-    (induced_representedModulePushforwardSquareRestrictIso_inv B S hS ψ
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M) Zv)
+      ((Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso B S hS ψ
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) (op Zv)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).functor.obj
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv)))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj Zv))) :=
+  Stacks.AlgebraicGeometry.Space.induced_of_induced_representedSmallEtaleModuleEquivalence_inverse B S hS M Zv _ _ _
+    (Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareRestrictIso_inv B S hS ψ
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M) Zv)
 
 /-- **The two factors of the collapsing half of the square which sit beside the chart comparison
 are, together, restriction along an arrow of the small étale site of `yoneda.obj U`.**  They are
@@ -479,27 +479,27 @@ the base-change direct image of the inverse of the counit of the equivalence of 
 of `U`, which is restriction along the unit of the equivalence of sites over the base-changed
 chart, and the restriction half of the square; and the arrow of the first ends where the arrow of
 the second begins. -/
-theorem induced_smallBaseChangeModulePushforward_counitInv_comp
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Zv : SmallEtale B S hS (yoneda.obj V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_smallBaseChangeModulePushforward_counitInv_comp
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Zv : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj V)) :
     Stacks.SectionsComponents.Induced M
-      ((smallBaseChangeModulePushforward.{u, u} B S hS (representedSpaceMap B S hS ψ)
-              (relativelyRepresentable_yoneda_map B S hS ψ)).map
-            ((representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
-        (representedModulePushforwardSquareRestrictIso B S hS ψ
-              (relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
-            ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) (op Zv)
-      ((smallBaseChange B S hS (representedSpaceMap B S hS ψ)
-        (relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj
-          ((representedSmallEtaleEquivalence B S hS V).functor.obj Zv))) :=
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).map
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso B S hS ψ
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) (op Zv)
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).obj Zv)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj Zv))) :=
   Stacks.SectionsComponents.Induced.comp
     (Stacks.SectionsComponents.Induced.pushforwardMap
-      (smallBaseChangeSharp B S hS (representedSpaceMap B S hS ψ)
-        (relativelyRepresentable_yoneda_map B S hS ψ)) _
-      (induced_representedSmallEtaleModuleEquivalence_counitIso_inv B S hS U M _))
-    (induced_representedModulePushforwardSquareRestrictIso_inv_app B S hS ψ M Zv)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)) _
+      (Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_counitIso_inv B S hS U M _))
+    (Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareRestrictIso_inv_app B S hS ψ M Zv)
 
 /-- **A morphism of `𝒪`-modules on the small étale site of `yoneda.obj V` which is restriction
 along an arrow of the small étale site of `yoneda.obj U` stays one after the comparison equivalence
@@ -507,56 +507,56 @@ of module categories of `V` has read it on the small étale site of the scheme u
 This is `Stacks.SectionsComponents.Induced.reindexInverseMap` at that equivalence, with the two
 sheaves of modules pinned for the same reason as in
 `AlgebraicGeometry.Space.induced_of_induced_representedSmallEtaleModuleEquivalence_inverse`. -/
-theorem induced_representedSmallEtaleModuleEquivalence_inverse_map
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Tv : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    {N₁ N₂ : SheafOfModules.{u} (representedStructureRingSheaf B S hS V)} (f : N₁ ⟶ N₂)
-    (a a' : SmallEtale B S hS (yoneda.obj U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_inverse_map
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Tv : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property)
+    {N₁ N₂ : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS V)} (f : N₁ ⟶ N₂)
+    (a a' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U))
     (h : Stacks.SectionsComponents.Induced M f
-      (op ((representedSmallEtaleEquivalence B S hS V).inverse.obj Tv)) a a') :
+      (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).inverse.obj Tv)) a a') :
     Stacks.SectionsComponents.Induced M
-      ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map f) (op Tv) a a' :=
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse.map f) (op Tv) a a' :=
   Stacks.SectionsComponents.Induced.reindexInverseMap
-    (J₀ := SmallEtale.topology B S hS (yoneda.obj V))
-    (representedSmallEtaleEquivalence B S hS V) (representedSchemeStructureSheaf B S hS V) f h
+    (J₀ := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj V))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V) (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS V) f h
 
 /-- **A morphism of modules on the small étale site of the scheme underlying `V` which is
 restriction along an arrow of the small étale site of `yoneda.obj U` is one over an open of that
 scheme.**  This is `Stacks.SectionsComponents.Induced.pushforwardMap` at the restriction to the
 small Zariski site, with the two sheaves of modules pinned. -/
-theorem induced_restrictModule_map
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (O : ((BigFppfOver.toScheme B S hS).obj V).Opens)
-    {N₁ N₂ : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS V)} (f : N₁ ⟶ N₂)
-    (a a' : SmallEtale B S hS (yoneda.obj U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_restrictModule_map
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens)
+    {N₁ N₂ : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS V)} (f : N₁ ⟶ N₂)
+    (a a' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U))
     (h : Stacks.SectionsComponents.Induced M f
-      (op (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)) a a') :
+      (op (Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property O)) a a') :
     Stacks.SectionsComponents.Induced M
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map f) (op O) a a' :=
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property).map f) (op O) a a' :=
   Stacks.SectionsComponents.Induced.pushforwardMap
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj V) V.left.property) f h
+    (Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property) f h
 
 /-- **The unit of the equivalence of module categories of `V`, taken inside the direct image along
 the morphism of small étale ringed sites of `ψ`, is restriction along the base change of the counit
 of the equivalence of sites of `V`.** -/
-theorem induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_unitIso_inv
-    (N : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U))
-    (Tv : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_unitIso_inv
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U))
+    (Tv : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property) :
     Stacks.SectionsComponents.Induced N ((Functor.isoWhiskerLeft
-        (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ))
-        (representedSmallEtaleModuleEquivalence B S hS V).unitIso).inv.app N) (op Tv)
-      ((representedSchemeBaseChange B S hS ψ).obj
-        ((representedSmallEtaleEquivalence B S hS V).functor.obj
-          ((representedSmallEtaleEquivalence B S hS V).inverse.obj Tv)))
-      ((representedSchemeBaseChange B S hS ψ).obj Tv) :=
+        (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ))
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).unitIso).inv.app N) (op Tv)
+      ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).inverse.obj Tv)))
+      ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj Tv) :=
   Stacks.SectionsComponents.Induced.isoWhiskerLeftInv N
-    (representedSchemeStructureMapRing B S hS ψ) _
-    (induced_representedSmallEtaleModuleEquivalence_unitIso_inv B S hS V _ Tv)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ) _
+    (Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_unitIso_inv B S hS V _ Tv)
 
 /-- **An isomorphism of functors out of the modules on the small étale site of the scheme
 underlying `U` which is restriction along an arrow of that site, whiskered on the left by the
@@ -569,46 +569,46 @@ The ringed site the isomorphism lands on is a variable too: the whiskering arise
 small étale site of the scheme underlying `V` for its target, in the unit half of the square of
 direct images, and with the small Zariski site of that scheme, in the base-change half of the
 comparison of the two composite right adjoints. -/
-theorem induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv
     {C' : Type*} [Category C'] {J' : GrothendieckTopology C'} {S' : Sheaf J' RingCat.{u}}
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U)) (Z : C'ᵒᵖ)
-    {F' G' : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U) ⥤
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)) (Z : C'ᵒᵖ)
+    {F' G' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U) ⥤
       SheafOfModules.{u} S'} (α : F' ≅ G')
-    (a a' : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (a a' : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (h : Stacks.SectionsComponents.Induced
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)
-      (α.inv.app ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)
+      (α.inv.app ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M))
       Z a a') :
     Stacks.SectionsComponents.Induced M ((Functor.isoWhiskerLeft
-        (representedSmallEtaleModuleEquivalence B S hS U).inverse α).inv.app M) Z
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj a)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj a') :=
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse α).inv.app M) Z
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj a)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj a') :=
   Stacks.SectionsComponents.Induced.isoWhiskerLeftReindexInv
-    (J := SmallEtale.topology B S hS (yoneda.obj U))
-    (representedSmallEtaleEquivalence B S hS U) (representedSchemeStructureSheaf B S hS U) M α h
+    (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U) (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U) M α h
 
 /-- **The one factor of the unit half of the square of direct images which moves a section**: the
 unit of the equivalence of module categories of `V`, inserted on the right of the composite and
 whiskered by the two direct images, is restriction along the base change of the counit of the
 equivalence of sites of `V`, read on the small étale site of `yoneda.obj U`. -/
-theorem induced_representedModulePushforwardSquareInverseIsoUnit_unitFactor_inv
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Tv : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareInverseIsoUnit_unitFactor_inv
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Tv : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property) :
     Stacks.SectionsComponents.Induced M ((Functor.isoWhiskerLeft
-        (representedSmallEtaleModuleEquivalence B S hS U).inverse
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse
         (Functor.isoWhiskerLeft
-          (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ))
-          (representedSmallEtaleModuleEquivalence B S hS V).unitIso)).inv.app M) (op Tv)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj
-          ((representedSmallEtaleEquivalence B S hS V).functor.obj
-            ((representedSmallEtaleEquivalence B S hS V).inverse.obj Tv))))
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj Tv)) :=
-  induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv B S hS M (op Tv) _ _ _
-    (induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_unitIso_inv B S hS ψ _ Tv)
+          (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).unitIso)).inv.app M) (op Tv)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).inverse.obj Tv))))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj Tv)) :=
+  Stacks.AlgebraicGeometry.Space.induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv B S hS M (op Tv) _ _ _
+    (Stacks.AlgebraicGeometry.Space.induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_unitIso_inv B S hS ψ _ Tv)
 
 /-- **The unit half of the square of direct images, with its four factors written out.**  It holds
 by `rfl`, the half being *defined* as that chain, and it is needed because the identification is
@@ -616,24 +616,24 @@ free only at the top level of a statement: inside
 `Stacks.SectionsComponents.Induced M (·.inv.app M) …` the unifier reduces the sheaves of modules
 instead of the functors and exhausts the heartbeat budget at `whnf`, at all three of the
 `Stacks.SectionsComponents.Induced` combinators that consume this chain. -/
-theorem representedModulePushforwardSquareInverseIsoUnit_eq_explicit :
-    representedModulePushforwardSquareInverseIsoUnit B S hS ψ =
-      Functor.isoWhiskerLeft (representedSmallEtaleModuleEquivalence B S hS U).inverse
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit_eq_explicit :
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit B S hS ψ =
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse
           (Functor.rightUnitor
-            (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ))).symm ≪≫
-        (Functor.isoWhiskerLeft (representedSmallEtaleModuleEquivalence B S hS U).inverse
+            (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ))).symm ≪≫
+        (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse
             (Functor.isoWhiskerLeft
-              (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ))
-              (representedSmallEtaleModuleEquivalence B S hS V).unitIso) ≪≫
-          (Functor.isoWhiskerLeft (representedSmallEtaleModuleEquivalence B S hS U).inverse
+              (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ))
+              (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).unitIso) ≪≫
+          (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse
               (Functor.associator
-                (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ))
-                (representedSmallEtaleModuleEquivalence B S hS V).functor
-                (representedSmallEtaleModuleEquivalence B S hS V).inverse).symm ≪≫
-            (Functor.associator (representedSmallEtaleModuleEquivalence B S hS U).inverse
-              (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS ψ) ⋙
-                (representedSmallEtaleModuleEquivalence B S hS V).functor)
-              (representedSmallEtaleModuleEquivalence B S hS V).inverse).symm)) :=
+                (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ))
+                (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).functor
+                (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse).symm ≪≫
+            (Functor.associator (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse
+              (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS ψ) ⋙
+                (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).functor)
+              (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse).symm)) :=
   rfl
 
 /-- **The unit half of the square of direct images, in its `inv` direction, is restriction along
@@ -642,22 +642,22 @@ right unitor and two associators — are the identity on sections and are absorb
 `Stacks.SectionsComponents.Induced.isoTransInvIdRight` and `…IdLeft`, which name no object of the
 site for the factor they absorb; the fourth is the unit of the equivalence of module categories of
 `V`, which is not. -/
-theorem induced_representedModulePushforwardSquareInverseIsoUnit_inv
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (Tv : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareInverseIsoUnit_inv
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (Tv : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property) :
     Stacks.SectionsComponents.Induced M
-      ((representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) (op Tv)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj
-          ((representedSmallEtaleEquivalence B S hS V).functor.obj
-            ((representedSmallEtaleEquivalence B S hS V).inverse.obj Tv))))
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj Tv)) := by
-  rw [representedModulePushforwardSquareInverseIsoUnit_eq_explicit]
+      ((Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) (op Tv)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.obj
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).inverse.obj Tv))))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj Tv)) := by
+  rw [Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit_eq_explicit]
   exact Stacks.SectionsComponents.Induced.isoTransInvIdRight M _ _ rfl (fun _ => rfl)
     (Stacks.SectionsComponents.Induced.isoTransInvIdLeft M _ _ rfl (fun _ => rfl)
-      (induced_representedModulePushforwardSquareInverseIsoUnit_unitFactor_inv B S hS ψ M Tv))
+      (Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareInverseIsoUnit_unitFactor_inv B S hS ψ M Tv))
 
 /-- **The base-change half of the comparison of the two composite right adjoints, in its `inv`
 direction, is restriction along the base change of an open.**  Over an open `O` of the scheme
@@ -667,27 +667,27 @@ underlying `U`, to the sections over the open `ψ^{-1}O`.
 Its outer two factors are associators, which are the identity on sections; the middle one is
 `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso`, read by
 `AlgebraicGeometry.SmallEtale.induced_restrictModuleBaseChangeIso_hom`. -/
-theorem induced_representedRestrictModuleBaseChangeIsoBaseChange_inv
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (O : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedRestrictModuleBaseChangeIsoBaseChange_inv
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens) :
     Stacks.SectionsComponents.Induced M
-      ((representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M) (op O)
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((representedSchemeBaseChange B S hS ψ).obj
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)))
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj U) U.left.property
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ψ.left ⁻¹ᵁ
+      ((Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M) (op O)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS ψ).obj
+          (Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property O)))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        (Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ψ.left ⁻¹ᵁ
             O))) :=
   Stacks.SectionsComponents.Induced.isoTransInvIdRight M _ _ rfl (fun _ => rfl)
     (Stacks.SectionsComponents.Induced.isoTransInvIdLeft M _ _ rfl (fun _ => rfl)
-      (induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv B S hS M (op O) _
+      (Stacks.AlgebraicGeometry.Space.induced_isoWhiskerLeft_representedSmallEtaleModuleEquivalence_inverse_inv B S hS M (op O) _
         _ _
         (Stacks.SectionsComponents.Induced.isoSymmInv _ _
-          (_root_.AlgebraicGeometry.SmallEtale.induced_restrictModuleBaseChangeIso_hom
-            (associatedBigEtaleSite B) ψ.left _ O))))
+          (Stacks.AlgebraicGeometry.SmallEtale.induced_restrictModuleBaseChangeIso_hom
+            (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ψ.left _ O))))
 
 /-- **The tail of the comparison of the two composite right adjoints round the square of
 Stacks 03LC (1), in its `inv` direction, is restriction along a single arrow of the small étale
@@ -708,38 +708,38 @@ Its six factors are, in order: the base-change direct image of the inverse of th
 equivalence of module categories of `U`; the three factors of
 `AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso`; the unit half of the
 square of direct images; and the base-change half of the comparison. -/
-theorem induced_representedRestrictModuleBaseChangeIso_inv_tail
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U))
-    (O : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.induced_representedRestrictModuleBaseChangeIso_inv_tail
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+    (O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens) :
     Stacks.SectionsComponents.Induced M
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
-            ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
-                ((smallBaseChangeModulePushforward.{u, u} B S hS (representedSpaceMap B S hS ψ)
-                        (relativelyRepresentable_yoneda_map B S hS ψ)).map
-                      ((representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
-                  (representedModulePushforwardSquareRestrictIso B S hS ψ
-                        (relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
-                      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) ≫
-              (representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) ≫
-        (representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M) (op O)
-      ((smallBaseChange B S hS (representedSpaceMap B S hS ψ)
-          (relativelyRepresentable_yoneda_map B S hS ψ)).obj
-        ((representedSmallEtaleEquivalence B S hS V).inverse.obj
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)))
-      ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj U) U.left.property
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ψ.left ⁻¹ᵁ
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property).map
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse.map
+                ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+                        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).map
+                      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
+                  (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso B S hS ψ
+                        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
+                      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) ≫
+              (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M) (op O)
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).inverse.obj
+          (Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property O)))
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj
+        (Stacks.AlgebraicGeometry.SmallEtale.opensObj (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ψ.left ⁻¹ᵁ
             O))) :=
   Stacks.SectionsComponents.Induced.comp
-    (induced_restrictModule_map B S hS M O _ _ _
+    (Stacks.AlgebraicGeometry.Space.induced_restrictModule_map B S hS M O _ _ _
       (Stacks.SectionsComponents.Induced.comp
-        (induced_representedSmallEtaleModuleEquivalence_inverse_map B S hS M _ _ _ _
-          (induced_smallBaseChangeModulePushforward_counitInv_comp B S hS ψ M _))
-        (induced_representedModulePushforwardSquareInverseIsoUnit_inv B S hS ψ M _)))
-    (induced_representedRestrictModuleBaseChangeIsoBaseChange_inv B S hS ψ M O)
+        (Stacks.AlgebraicGeometry.Space.induced_representedSmallEtaleModuleEquivalence_inverse_map B S hS M _ _ _ _
+          (Stacks.AlgebraicGeometry.Space.induced_smallBaseChangeModulePushforward_counitInv_comp B S hS ψ M _))
+        (Stacks.AlgebraicGeometry.Space.induced_representedModulePushforwardSquareInverseIsoUnit_inv B S hS ψ M _)))
+    (Stacks.AlgebraicGeometry.Space.induced_representedRestrictModuleBaseChangeIsoBaseChange_inv B S hS ψ M O)
 
 /-- **The three-way split of the comparison of the two composite right adjoints round the square
 of Stacks 03LC (1), in its `inv` direction at a module**: it is the chart comparison
@@ -767,39 +767,39 @@ by one reassociation, `CategoryTheory.map_map_comp_assoc`, which peels the chart
 front through the two direct images.  That reassociation has to be a lemma stated on variables:
 `CategoryTheory.Category.assoc` and `CategoryTheory.Functor.map_comp` with metavariable
 arguments both exhaust the heartbeat budget at `whnf` at these two module categories. -/
-theorem representedRestrictModuleBaseChangeIso_inv_app_chartFirst
-    (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS U)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIso_inv_app_chartFirst
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)) :
     (Iso.inv
-          (X := ((representedSmallEtaleModuleEquivalence B S hS U).inverse ⋙
-                _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-                  ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⋙
-              Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map ψ))
-          (Y := modulePushforward B S hS (representedSpaceMap B S hS ψ) ⋙
-            ((representedSmallEtaleModuleEquivalence B S hS V).inverse ⋙
-              _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj V) V.left.property))
-          (representedRestrictModuleBaseChangeIso B S hS ψ)).app M =
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
-          ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
-            ((modulePushforwardChartIso B S hS (representedSpaceMap B S hS ψ)
-              (relativelyRepresentable_yoneda_map B S hS ψ)).hom.app M)) ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
-              ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
-                  ((smallBaseChangeModulePushforward.{u, u} B S hS (representedSpaceMap B S hS ψ)
-                          (relativelyRepresentable_yoneda_map B S hS ψ)).map
-                        ((representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
-                    (representedModulePushforwardSquareRestrictIso B S hS ψ
-                          (relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
-                        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) ≫
-                (representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) ≫
-          (representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M := by
-  rw [representedRestrictModuleBaseChangeIso_inv_app,
-    representedRestrictModuleBaseChangeIsoSquare_inv_app,
-    representedModulePushforwardSquareInverseIso_inv_app,
-    representedModulePushforwardSquareInverseIsoCollapse_inv_app_chartFirst]
-  exact map_map_comp_assoc _ _ _ _ _ _
+          (X := ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse ⋙
+                Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) ⋙
+              Scheme.Modules.pushforward ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ))
+          (Y := Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ) ⋙
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse ⋙
+              Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property))
+          (Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIso B S hS ψ)).app M =
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property).map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse.map
+            ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).hom.app M)) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) V.left.property).map
+              ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS V).inverse.map
+                  ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS ψ)
+                          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).map
+                        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).counitInv.app M) ≫
+                    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareRestrictIso B S hS ψ
+                          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS ψ)).inv.app
+                        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)) ≫
+                (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoUnit B S hS ψ).inv.app M) ≫
+          (Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIsoBaseChange B S hS ψ).inv.app M := by
+  rw [Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIso_inv_app,
+    Stacks.AlgebraicGeometry.Space.representedRestrictModuleBaseChangeIsoSquare_inv_app,
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIso_inv_app,
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareInverseIsoCollapse_inv_app_chartFirst]
+  exact Stacks.CategoryTheory.map_map_comp_assoc _ _ _ _ _ _
 
 end Sections
 

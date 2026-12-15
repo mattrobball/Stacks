@@ -34,25 +34,27 @@ section `σ : V ⟶ V'`, and `y = x' ∘ σ` restricts to `u'` on `V ∖ Z` and 
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ContractionSolutionModificationMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ContractionSolutionModificationMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_ContractionSolutionModificationMap.has_limit _
@@ -60,17 +62,17 @@ local instance (priority := high) hasPullback_presheaf_ContractionSolutionModifi
 /-- Pullbacks of fppf sheaves in `Type (u + 1)` on `BigFppfOver B S hS`: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionSolutionModificationMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks (Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) := by
   infer_instance
 
 local instance (priority := high) hasLimit_cospan_sheaf_ContractionSolutionModificationMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)
     {hX : IsAlgebraicSpace B S hS X}
@@ -81,7 +83,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 morphism out of the completion of `X''` along `T'' = |h|⁻¹ T`. -/
 noncomputable def Algebraization.eLeft :
     Space.completionSheaf B S hS A.Y (Space.pointsMap B S hS A.Y A.h ⁻¹' contractedLocus c α) ⟶
-      pullback c.g (completionSheafIsoWExt c α hX hft).hom :=
+      Limits.pullback c.g (completionSheafIsoWExt c α hX hft).hom :=
   A.e.hom.left
 
 /-- The isomorphism of the algebraization lies over `X_{/T}`. -/
@@ -143,7 +145,7 @@ theorem exists_mor_restrict_completion (V : LocallyNoetherianOver B S hS)
           Space.sheafifiedULiftMap B S hS y =
         modificationCompletion c α A V ξ ≫ Space.completionSheafInclusion B S hS c.X' c.T' := by
   obtain ⟨w⟩ := (tripleOfMor c α V (ξ ≫ A.h)).compatible
-  have hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
   have hN := Space.hasEtaleLocalProperty_isLocallyNoetherian_yoneda hVN
   have hYV := isAlgebraicSpace_yoneda B S hS V.obj
   have hpb := w.isPullback_j.flip
@@ -289,7 +291,7 @@ theorem eq_of_restrict_completion (V : LocallyNoetherianOver B S hS)
     (h₂' : Space.completionSheafInclusion B S hS (yoneda.obj V.obj) Z ≫
         Space.sheafifiedULiftMap B S hS y₂ = s ≫ Space.completionSheafInclusion B S hS c.X' c.T') :
     y₁ = y₂ := by
-  have hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
   have hFu := FormalSpace.isSheaf_comp_uliftFunctor B S hS c.isAlgebraicSpace_X'
   refine Space.eq_of_eq_on_compl_of_completionSubfunctorMap_eq B S hS
     (isAlgebraicSpace_yoneda B S hS V.obj) c.isAlgebraicSpace_X'
@@ -404,10 +406,10 @@ theorem Algebraization.isLocallyOfFiniteType_Y :
 from `X''` to `X'`. -/
 noncomputable def modificationTrans :
     (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ A.Y ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ A.Y ⋙
           uliftFunctor.{u + 1} ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.X' ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.X' ⋙
           uliftFunctor.{u + 1} where
   app V := ↾fun a => ULift.up (yonedaEquiv (modificationMor c α A V.unop
     (yonedaEquiv.symm a.down)))
@@ -431,7 +433,7 @@ the transformation `AlgebraicGeometry.Artin.ContractionSituation.modificationTra
 theorem existsUnique_modificationHom :
     ∃! x : A.Y ⟶ c.X', Functor.whiskerRight (Functor.whiskerLeft
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op x)
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op x)
         uliftFunctor.{u + 1} = modificationTrans c α A := by
   have := c.isLocallyNoetherian_base
   exact Space.existsUnique_hom_whiskerRight_whiskerLeft_eq B S hS A.isAlgebraicSpace_Y
@@ -456,3 +458,4 @@ theorem comp_modificationHom (V : LocallyNoetherianOver B S hS) (ξ : yoneda.obj
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

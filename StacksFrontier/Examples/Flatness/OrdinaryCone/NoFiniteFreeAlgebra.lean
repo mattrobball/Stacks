@@ -93,7 +93,7 @@ theorem isEmpty_algHom_tensorProduct_of_cocycle [CharP k p] [IsSepClosed k] [IsD
     (ha : ∀ j n, (a j).coeff n ∈ awaySubring (FractionRing Γ) (w j))
     (hb : ∀ i j n, (b i j).coeff n ∈ awaySubring (FractionRing Γ) (w i * w j))
     (hcoc : ∀ i j k, b i j + b j k = b i k)
-    (hab : ∀ i j, frobenius (b i j) - b i j = a i - a j) (j₀ : ι) {d : ℕ} {α β : Γ}
+    (hab : ∀ i j, WittVector.frobenius (b i j) - b i j = a i - a j) (j₀ : ι) {d : ℕ} {α β : Γ}
     (hα : α ∈ 𝒜 d) (hβ : β ∈ 𝒜 d) (hβ0 : β ≠ 0)
     (ha₀ : (a j₀).coeff 0 = algebraMap Γ (FractionRing Γ) α / algebraMap Γ (FractionRing Γ) β)
     (h₀ : ∀ (d' : ℕ) (α' β' : Γ), α' ∈ 𝒜 d' → β' ∈ 𝒜 d' → β' ≠ 0 →
@@ -138,7 +138,7 @@ theorem isEmpty_algHom_tensorProduct_of_cocycle [CharP k p] [IsSepClosed k] [IsD
   have hβS : algebraMap S (FractionRing S) (ι' β) ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective S (FractionRing S))).2
       ((map_ne_zero_iff _ hinj).2 hβ0)
-  have h₀' : ∀ h : FractionRing S, h ^ p - h ≠ (map ψ (a j₀)).coeff 0 := by
+  have h₀' : ∀ h : FractionRing S, h ^ p - h ≠ (WittVector.map ψ (a j₀)).coeff 0 := by
     intro h hh
     rw [map_coeff, ha₀, map_div₀, hψ, hψ] at hh
     obtain ⟨d', α', β', hα', hβ', hβ'0, heq⟩ := exists_div_eq_pow_sub_of_fractionRing hX
@@ -148,11 +148,11 @@ theorem isEmpty_algHom_tensorProduct_of_cocycle [CharP k p] [IsSepClosed k] [IsD
     (x := fun i => (MvPowerSeries.X i : R)) (fun i h => by
       simpa [MvPowerSeries.coeff_X] using congrArg (MvPowerSeries.coeff (Finsupp.single i 1)) h)
     S (fun j => ι' (w j)) hxw'
-    (fun j => map ψ (a j)) (fun i j => map ψ (b i j))
+    (fun j => WittVector.map ψ (a j)) (fun i j => WittVector.map ψ (b i j))
     (fun j n => by rw [map_coeff]; exact hmem _ _ (ha j n))
     (fun i j n => by rw [map_coeff, ← map_mul]; exact hmem _ _ (hb i j n))
     (fun i j k => by rw [← map_add, hcoc])
-    (fun i j => by rw [← map_frobenius, ← map_sub, ← map_sub, hab]) j₀ h₀' T
+    (fun i j => by rw [← WittVector.map_frobenius, ← map_sub, ← map_sub, hab]) j₀ h₀' T
 
 end Stacks.GradedCompletion
 

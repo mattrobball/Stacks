@@ -181,14 +181,14 @@ of `Y`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ u
 
@@ -225,7 +225,7 @@ def homologyDerivedPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y)
       (DerivedCategory.homologyFunctor X.Modules i).obj ((derivedPullback f).obj E) :=
   haveI : PreservesFiniteColimits (Scheme.Modules.pullback f) :=
     AlgebraicGeometry.preservesFiniteColimits_modulesPullback f
-  derivedHomologyMapIso (Scheme.Modules.pullback f) E i ≪≫
+  AlgebraicGeometry.derivedHomologyMapIso (Scheme.Modules.pullback f) E i ≪≫
     (DerivedCategory.homologyFunctor X.Modules i).mapIso
       ((derivedPullbackMapDerivedIso f).app E).symm
 
@@ -268,26 +268,26 @@ sheafification of `S ⊗ᴸ_R M^•`, whose cohomology sheaves are quasi-coheren
 
 This is the only place where Tag 06Z0 is used, here and in the Stacks proof both. -/
 theorem isQuasicoherent_homology_derivedPullback_specMap
-    {R S : CommRingCat.{u}} (hess : (derivedTilde R).EssSurj) (φ : R ⟶ S)
+    {R S : CommRingCat.{u}} (hess : (AlgebraicGeometry.derivedTilde R).EssSurj) (φ : R ⟶ S)
     (E : DerivedCategory (Spec R).Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsQuasicoherent)
     (i : ℤ) :
     ((DerivedCategory.homologyFunctor (Spec S).Modules i).obj
       ((derivedPullback (Spec.map φ)).obj E)).IsQuasicoherent := by
   have := hess
-  obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := derivedTilde R)
+  obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := AlgebraicGeometry.derivedTilde R)
     (⟨E, hE⟩ : quasiCoherentDerivedCategory (Spec R))
   have e₁ : (tilde.functor R).mapDerivedCategory.obj M ≅ E :=
-    ((derivedTildeCompι R).app M).symm ≪≫
+    ((AlgebraicGeometry.derivedTildeCompι R).app M).symm ≪≫
       (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.mapIso e
   have e₂ : (derivedPullback (Spec.map φ)).obj E ≅
       (tilde.functor S).mapDerivedCategory.obj
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars
           (CommRingCat.Hom.hom φ)).functor.obj M) :=
-    (derivedPullback (Spec.map φ)).mapIso e₁.symm ≪≫ (affinePullbackComparison R S φ).app M
+    (derivedPullback (Spec.map φ)).mapIso e₁.symm ≪≫ (AlgebraicGeometry.affinePullbackComparison R S φ).app M
   exact isQuasicoherent_homology_of_iso e₂ i
-    (isQuasicoherent_homology_mapDerivedCategory_obj S _ i)
+    (AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj S _ i)
 
 /-- **Tag 08DW part (1) for a morphism of affine schemes**, given essential surjectivity of
 derived sheafification.
@@ -297,7 +297,7 @@ immersions and so have exact pullback, and the middle map is handled by
 `isQuasicoherent_homology_derivedPullback_specMap`. The three derived pullbacks are composed by
 `derivedPullbackCompIso`. -/
 theorem isQuasicoherent_homology_derivedPullback_of_isAffine
-    (hess : ∀ R : CommRingCat.{u}, (derivedTilde R).EssSurj)
+    (hess : ∀ R : CommRingCat.{u}, (AlgebraicGeometry.derivedTilde R).EssSurj)
     {A B : Scheme.{u}} [IsAffine A] [IsAffine B] (g : A ⟶ B)
     (E : DerivedCategory B.Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor B.Modules n).obj E).IsQuasicoherent)
@@ -344,7 +344,7 @@ pullbacks are composed by `derivedPullbackCompIso`, the open immersion `V.ι` is
 `isQuasicoherent_homology_derivedPullback_of_isAffine`, and the restriction commutes with the
 cohomology by `homologyDerivedPullbackIso` because `U.ι` has exact pullback. -/
 theorem isQuasicoherent_pullback_homology_derivedPullback_of_isAffineOpen
-    (hess : ∀ R : CommRingCat.{u}, (derivedTilde R).EssSurj)
+    (hess : ∀ R : CommRingCat.{u}, (AlgebraicGeometry.derivedTilde R).EssSurj)
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (E : DerivedCategory Y.Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj E).IsQuasicoherent)
@@ -384,7 +384,7 @@ This is exactly the hypothesis `hpull` of `Stacks.Duality.quasiCoherentDerivedPu
 `Stacks.Duality.DerivedPushforward`, so an unconditional Tag 06Z0 discharges all three by
 `exact`. -/
 theorem isQuasicoherent_homology_derivedPullback
-    (hess : ∀ R : CommRingCat.{u}, (derivedTilde R).EssSurj)
+    (hess : ∀ R : CommRingCat.{u}, (AlgebraicGeometry.derivedTilde R).EssSurj)
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (K : quasiCoherentDerivedCategory Y) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj
@@ -524,9 +524,9 @@ given the tag here because this is the first module in which part (1) of the tag
 available, and the repository attaches a tag only once its whole statement is covered. -/
 
 add_to_stacks 08DW "part (2): the affine comparison square Lf^*(M̃^•) ≅ (S ⊗ᴸ_R M^•)~"
-  AlgebraicGeometry.affinePullbackComparison
+  Stacks.AlgebraicGeometry.affinePullbackComparison
 
 add_to_stacks 08DW "part (2): the canonical normalisation of the affine comparison square"
-  AlgebraicGeometry.affinePullbackComparison_fac
+  Stacks.AlgebraicGeometry.affinePullbackComparison_fac
 
 end

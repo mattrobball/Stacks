@@ -50,7 +50,7 @@ variable {B : Type u} [CommRing B] (n : ℕ)
 
 /-- The `m`-th variable of `B[a₀, …, aₙ]`, read as zero when `m > n`. -/
 def var (m : ℕ) : MvPolynomial (Fin (n + 1)) B :=
-  if h : m < n + 1 then X ⟨m, h⟩ else 0
+  if h : m < n + 1 then _root_.MvPolynomial.X ⟨m, h⟩ else 0
 
 /-- The `m`-th variable `var n m` is homogeneous of degree `1`. -/
 theorem var_mem (m : ℕ) : var (B := B) n m ∈ homogeneousSubmodule (Fin (n + 1)) B 1 := by
@@ -88,7 +88,7 @@ def mulHom (p q : B) : polyGrading (ULift.{u} ℤ) (n + 1) →+*ᵍ polyGrading 
 
 /-- `mulHom n p q` sends the variable `c_k` to `mulForm n p q k`. -/
 @[simp] theorem mulHom_X (p q : B) (k : Fin (n + 2)) :
-    mulHom n p q (X k) = mulForm n p q k := by
+    mulHom n p q (_root_.MvPolynomial.X k) = mulForm n p q k := by
   simp [mulHom, Stacks.AlgebraicGeometry.RelativeProjChain.polyGradedHom]
 
 /-- `mulHom n p q` sends a constant `r` to the constant `C r` of `B[a₀, …, aₙ]`. -/
@@ -107,7 +107,7 @@ theorem polyGradedMap_comp_mulHom {S : Type u} [CommRing S] (f : B →+* S) (p q
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun k => ?_)
     · change MvPolynomial.map f (mulHom n p q (C r)) = mulHom n (f p) (f q) (C r)
       rw [mulHom_C, mulHom_C, map_C, ← RingHom.comp_apply f, comp_fromULiftInt]
-    · change MvPolynomial.map f (mulHom n p q (X k)) = mulHom n (f p) (f q) (X k)
+    · change MvPolynomial.map f (mulHom n p q (_root_.MvPolynomial.X k)) = mulHom n (f p) (f q) (_root_.MvPolynomial.X k)
       rw [mulHom_X, mulHom_X]
       simp only [mulForm, var, map_add, map_mul, map_C]
       split_ifs <;> simp
@@ -151,7 +151,7 @@ private abbrev imageSpan (p q : B) : Ideal (MvPolynomial (Fin (n + 1)) B) :=
 
 private theorem mulForm_mem_imageSpan (p q : B) (k : Fin (n + 2)) :
     mulForm n p q k ∈ imageSpan n p q := by
-  refine Ideal.subset_span ⟨X k, Set.mem_iUnion₂.2 ⟨1, Nat.one_pos, ?_⟩, mulHom_X n p q k⟩
+  refine Ideal.subset_span ⟨_root_.MvPolynomial.X k, Set.mem_iUnion₂.2 ⟨1, Nat.one_pos, ?_⟩, mulHom_X n p q k⟩
   exact (mem_homogeneousSubmodule _ _).2 (isHomogeneous_X _ _)
 
 private theorem irrelevant_le_of_var_mem (p q : B) (h : ∀ m, var n m ∈ imageSpan n p q) :
@@ -206,15 +206,15 @@ theorem projModelMap_comp_mulMapX_eq {Bx By D : Type u} [CommRing Bx] [CommRing 
       (polyGradedMap_comp_mulHom n ix 1 t),
     Proj_map_congr _ _ _ (by rw [map_one]; exact irrelevant_le_map_mulHom_one_right n (iy σ))
       (polyGradedMap_comp_mulHom n iy σ 1)]
-  refine Proj.map_eq_of_eq_mul_pow _ _ _ _ (C (iy σ))
+  refine AlgebraicGeometry.Proj.map_eq_of_eq_mul_pow _ _ _ _ (C (iy σ))
     (C_mem_homogeneousSubmodule_zero _) fun d a ha => ?_
   have hform : mulForm n (iy σ) (iy 1) = fun k => C (iy σ) * mulForm n (ix 1) (ix t) k := by
     funext k
     simp only [mulForm, map_one, mul_add, ← mul_assoc, ← map_mul, mul_comm (iy σ) (ix t), h,
       map_one, one_mul]
-  have key := ((mem_homogeneousSubmodule d a).1 ha).eval₂Hom_const_mul
+  have key := (Stacks.MvPolynomial.IsHomogeneous.eval₂Hom_const_mul ((mem_homogeneousSubmodule d a).1 ha)
     ((C : D →+* MvPolynomial (Fin (n + 1)) D).comp (fromULiftInt D)) (mulForm n (ix 1) (ix t))
-    (C (iy σ))
+    (C (iy σ)))
   have hφ (p q : D) (b : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ)) : mulHom n p q b =
       MvPolynomial.eval₂Hom ((C : D →+* MvPolynomial (Fin (n + 1)) D).comp (fromULiftInt D))
         (mulForm n p q) b := rfl

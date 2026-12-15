@@ -45,11 +45,12 @@ the big fppf site `AlgebraicGeometry.BigEtaleSpaceSite.bigFppfSpaceSite`.
 * [Stacks Project, Tag 0DGN](https://stacks.math.columbia.edu/tag/0DGN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe v w₀ w₁ w₂ w₃ u
 
@@ -96,17 +97,18 @@ end ConjHomAdditive
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DGN (7): the higher direct images of `a_X^*𝓕` along `ε_X` and `a_X` vanish.**  For a
 quasi-coherent `𝒪_X`-module `𝓕` on the spaces-étale site of an algebraic space `X` of a big fppf
 site, `R^iε_{X,*}(a_X^*𝓕) = 0` and `R^ia_{X,*}(a_X^*𝓕) = 0` for every `i > 0`. -/
 theorem BigFppfSpaceSite.isZero_rightDerived_pushforward_pullback_of_quasicoherent
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
     (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] (i : ℕ) (hi : 0 < i) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (i : ℕ) (hi : 0 < i) :
     Limits.IsZero
       (((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos.rightDerived i).obj
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) ∧
@@ -121,12 +123,12 @@ theorem BigFppfSpaceSite.isZero_rightDerived_pushforward_pullback_of_quasicohere
 direct image along `ε_X` of `a_X^*𝓕` is `π_X^*𝓕` (with `𝓕` read on the spaces-étale site of `X`
 as an object of the big étale site `E`), and the unit `𝓕 ⟶ a_{X,*}a_X^*𝓕` is an isomorphism. -/
 theorem BigFppfSpaceSite.pushforward_pullback_of_quasicoherent
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
     (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     Nonempty ((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos.obj
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F) ≅
       (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
@@ -152,7 +154,7 @@ faithful with essential image the modules with `u`-small sections
 modules on `(Spaces/X)_étale` need not be that small; this is why `𝓕ᵃ` is compared with modules
 read through `ι` only in clauses (2) and (3). -/
 noncomputable def BigEtaleSpaceSite.quasicoherentPullbackEquivalence
-    {S : Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces) :
+    {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem X).O)).FullSubcategory ≌
@@ -161,7 +163,7 @@ noncomputable def BigEtaleSpaceSite.quasicoherentPullbackEquivalence
   let adj := (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
     X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
   haveI := BigEtaleSpaceSite.isIso_spacesEtaleRestriction_unit E X
-  adj.restrictEquivalence
+  (CategoryTheory.Adjunction.restrictEquivalence adj
     (fun F hF ↦ haveI := hF
       BigEtaleSpaceSite.isQuasicoherentOnSite_spacesEtaleRestriction_pullbackTopos E X F)
     (fun G hG ↦ haveI := hG
@@ -176,11 +178,11 @@ noncomputable def BigEtaleSpaceSite.quasicoherentPullbackEquivalence
         (BigEtaleSpaceSite.isIso_spacesEtaleRestriction_counit_app_of_isQuasicoherentOnSite E X
           G').1
       rw [(IsIso.eq_inv_comp _).2 (adj.counit_naturality g).symm]
-      infer_instance)
+      infer_instance))
 
 /-- The functor of the equivalence of Stacks 0DGN (4) is `π_X^*`. -/
 theorem BigEtaleSpaceSite.quasicoherentPullbackEquivalence_functor_comp_ι
-    {S : Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces) :
+    {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces) :
     (quasicoherentPullbackEquivalence E X).functor ⋙ ObjectProperty.ι _ =
       ObjectProperty.ι _ ⋙
         (spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos :=
@@ -189,13 +191,13 @@ theorem BigEtaleSpaceSite.quasicoherentPullbackEquivalence_functor_comp_ι
 /-- **The pullback along `a_X` of a quasi-coherent module is quasi-coherent** (Stacks 03DO):
 every object of `(Spaces/X)_fppf` maps to `X`, which is an object of the spaces-étale site. -/
 theorem BigFppfSpaceSite.isQuasicoherentOnSite_pullbackTopos_of_isQuasicoherentOnSite
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] :
-    ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
-      F).IsQuasicoherentOnSite :=
+    [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
+      F)) :=
   Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
     (fppfToSpacesEtaleRingedSiteHom T X)
     (fun A ↦ ⟨Space.SpacesEtale.final T.schemeSite S T.scheme_mem X, ⟨Over.homMk A.hom⟩⟩) hF
@@ -214,7 +216,7 @@ faithful with essential image the modules with `u`-small sections
 modules on `(Spaces/X)_fppf` need not be that small; this is why `𝓕ᵃ` is compared with modules
 read through `ι` only in clauses (2) and (3). -/
 noncomputable def BigFppfSpaceSite.quasicoherentPullbackEquivalence
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces) :
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)).FullSubcategory ≌
@@ -222,7 +224,7 @@ noncomputable def BigFppfSpaceSite.quasicoherentPullbackEquivalence
         (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfRingedSite T X).O)).FullSubcategory :=
   let adj :=
     (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-  adj.restrictEquivalence
+  (CategoryTheory.Adjunction.restrictEquivalence adj)
     (fun F hF ↦ haveI := hF; isQuasicoherentOnSite_pullbackTopos_of_isQuasicoherentOnSite T X F)
     (fun H hH ↦ haveI := hH; isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite H)
     (fun F hF ↦ haveI := hF; isIso_unit_app_of_isQuasicoherentOnSite F)
@@ -235,25 +237,25 @@ noncomputable def BigFppfSpaceSite.quasicoherentPullbackEquivalence
 
 /-- The functor of the equivalence of Stacks 0DGN (5) is `a_X^*`. -/
 theorem BigFppfSpaceSite.quasicoherentPullbackEquivalence_functor_comp_ι
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces) :
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces) :
     (quasicoherentPullbackEquivalence T X).functor ⋙ ObjectProperty.ι _ =
       ObjectProperty.ι _ ⋙
         (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos :=
   rfl
 
 /-- The restriction maps of `𝓕ᵃ` on the big étale site, as conjugations. -/
-theorem BigEtaleSpaceSite.associatedPresheaf_map_eq {S : Scheme.{u}}
+theorem BigEtaleSpaceSite.associatedPresheaf_map_eq {S : AlgebraicGeometry.Scheme.{u}}
     (T : BigEtaleSpaceSite S) (X : T.Spaces)
     (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj
         X.property) {Y Y' : Over X} (m : Y' ⟶ Y) :
     (T.associatedPresheaf X F).map m.op =
-      conjGrpHom (Space.modulePullbackTriangle T.fppfSite S T.fppf_mem (Over.w m))
+      CategoryTheory.Functor.conjGrpHom (Space.modulePullbackTriangle T.fppfSite S T.fppf_mem (Over.w m))
         (SheafOfModules.unit _ : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj
             X.property) F := rfl
 
 /-- The inverse of the equivalence of slices induced by the identity equivalence is isomorphic
 to the identity functor. -/
-def _root_.CategoryTheory.Over.postEquivReflInverseIso {C : Type w₀} [Category.{v} C] (X : C) :
+def _root_.Stacks.CategoryTheory.Over.postEquivReflInverseIso {C : Type w₀} [Category.{v} C] (X : C) :
     (Over.postEquiv (X := X) (CategoryTheory.Equivalence.refl (C := C))).inverse ≅ 𝟭 (Over X) :=
   NatIso.ofComponents
     (fun Y ↦ Over.isoMk (Iso.refl Y.left) ((Category.id_comp _).trans (Category.comp_id _).symm))
@@ -280,15 +282,15 @@ modules with `u`-small sections
 (`AlgebraicGeometry.Space.toSpacesEtaleModules_full_faithful_essImage`). The component at
 `(f : Y ⟶ X)` sends `α : f^*𝒪_X ⟶ f^*𝓕` to its image under `ι`, transported through
 `f_{small}^*(ι𝓕) ≅ ι(f^*𝓕)` and `f_{small}^*(ι𝓕) ≅ i_f^*π_X^*(ι𝓕)`, evaluated at `1`. -/
-noncomputable def BigEtaleSpaceSite.associatedPresheafIsoPullback {S : Scheme.{u}}
+noncomputable def BigEtaleSpaceSite.associatedPresheafIsoPullback {S : AlgebraicGeometry.Scheme.{u}}
     (T : BigEtaleSpaceSite S) (X : T.Spaces)
-    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property) [F.IsQuasicoherentOnSite] :
+    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     T.associatedPresheaf X F ≅ ((BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom T
       X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem X).obj F)).val.presheaf :=
   NatIso.ofComponents (fun Y ↦ (associatedSectionsAddEquiv T F Y.unop).toAddCommGrpIso)
     (fun m ↦ (eq_whisker (associatedPresheaf_map_eq T X F m.unop) _).trans
-      (AddCommGrpCat.comp_toAddCommGrpIso_hom _ _ _ _ fun α ↦
+      (CategoryTheory.AddCommGrpCat.comp_toAddCommGrpIso_hom _ _ _ _ fun α ↦
         associatedSectionsAddEquiv_naturality T F m.unop α))
 
 /-- **Stacks 0DGN (3): `𝓕ᵃ = a_X^*𝓕` on `(Spaces/X)_fppf`.**  For a quasi-coherent `𝒪_X`-module
@@ -303,9 +305,9 @@ from clause (2) and the isomorphism `ε_{X,*}a_X^*𝓕 ≅ π_X^*𝓕` of clause
 stated as an existence, both applied to the big étale site
 `AlgebraicGeometry.BigFppfSpaceSite.bigEtaleSpaceSite` built on the algebraic spaces of `T`. -/
 theorem BigFppfSpaceSite.nonempty_associatedPresheaf_iso_pullback
-    {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+    {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
     (F : Space.Modules.{u, u} T.schemeSite S T.scheme_mem X.obj X.property)
-    [hF : F.IsQuasicoherentOnSite] :
+    [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     Nonempty (Space.associatedPresheaf F ≅
       ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules T.schemeSite S T.scheme_mem X).obj F)).val.presheaf) := by
@@ -328,7 +330,7 @@ theorem BigFppfSpaceSite.nonempty_associatedPresheaf_iso_pullback
       (fppfToBigEtaleRingedHom T E' rfl X).toRingedToposSiteHom
       ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
           ((Space.toSpacesEtaleModules T.schemeSite S T.scheme_mem X).obj F))) ≪≫ ?_⟩
-    exact Functor.isoWhiskerRight (NatIso.op (Over.postEquivReflInverseIso X :
+    exact Functor.isoWhiskerRight (NatIso.op (CategoryTheory.Over.postEquivReflInverseIso X :
       (fppfToBigEtaleRingedHom T E' rfl X).toRingedToposSiteHom.u ≅ 𝟭 _)).symm
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
           ((Space.toSpacesEtaleModules T.schemeSite S T.scheme_mem X).obj F)).val.presheaf ≪≫
@@ -337,3 +339,4 @@ theorem BigFppfSpaceSite.nonempty_associatedPresheaf_iso_pullback
 end AlgebraicGeometry
 
 end
+end Stacks

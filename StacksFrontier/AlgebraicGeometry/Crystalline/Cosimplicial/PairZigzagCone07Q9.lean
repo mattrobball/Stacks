@@ -25,6 +25,7 @@ cohomology of the mapping cone of the second kills that of the first
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -34,7 +35,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology DividedPowers
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology _root_.DividedPowers
 
 universe u v w w'
 
@@ -76,8 +77,8 @@ theorem smul_id_homology_columnZeroMooreMap_of_degreeDeRhamMap (q : ℤ)
     W'.zigzagRowZero F.zigzagRowZero_naturality.symm).symm ?_
   exact (coneHomologyKilled_Q_map_iff q _).2 h
 
-variable [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
-  [∀ b, IsAdicComplete (pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)]
+variable [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
+  [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)]
 
 /-- **The cone of the morphism of Moore complexes of the cosimplicial modules has its cohomology
 killed by every scalar killing the cohomology of the cone of the morphism of the rows zero.**  The
@@ -135,13 +136,13 @@ theorem smul_id_homology_of_arrowIso_ulift_carrierMooreMap (q : ℤ)
   smul_id_homology_mappingCone_of_arrowIso_map AddCommGrpCat.uliftFunctor.{w', max v w} q φ _ i
     (F.smul_id_homology_carrierMooreMap_of_degreeDeRhamMap q hcol hrow hcol' hrow' h) j
 
-omit [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
-  [∀ b, IsAdicComplete (pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)] in
+omit [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
+  [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)] in
 /-- `smul_id_homology_of_arrowIso_ulift_carrierMooreMap` with the completeness of the modules of
 the two pairs as explicit hypotheses. -/
 theorem smul_id_homology_of_arrowIso_ulift_carrierMooreMap_of_complete (q : ℤ)
-    (hc : ∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b))
-    (hc' : ∀ b, IsAdicComplete (pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b))
+    (hc : ∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b))
+    (hc' : ∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b))
     (hcol : ∀ n : ℕ, 0 < n → ∀ j : ℕ,
       IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{max v w}).obj
         (W.doubleComplex.X n)).homology j))
@@ -163,3 +164,5 @@ theorem smul_id_homology_of_arrowIso_ulift_carrierMooreMap_of_complete (q : ℤ)
   F.smul_id_homology_of_arrowIso_ulift_carrierMooreMap q hcol hrow hcol' hrow' φ i h j
 
 end Crystalline.CosimplicialCompletedPair.Hom
+end
+end Stacks

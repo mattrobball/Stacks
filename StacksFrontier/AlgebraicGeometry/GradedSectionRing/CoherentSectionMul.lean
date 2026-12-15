@@ -201,7 +201,7 @@ theorem tensorObjIso_hom_val_app_sectionTensor
 
 namespace Invertible
 
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 variable (L : _root_.SheafOfModules.{w} (structureSheaf O hO)) [IsInvertible O hO L]
 

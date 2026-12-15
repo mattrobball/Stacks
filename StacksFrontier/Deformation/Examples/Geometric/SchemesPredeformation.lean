@@ -80,9 +80,10 @@ of a clause, and the consumer of this file is the infinitesimal-automorphism cla
 * [Stacks Project, Tag 06GC](https://stacks.math.columbia.edu/tag/06GC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -155,7 +156,7 @@ a field are fields, followed by the invertible residue point. -/
 theorem flat_toBase_residueTrivialDeformation :
     Flat (X.hom ≫ residueSpecMap (residueFieldObject.{u, u, u} Λ k)) := by
   have : Flat X.hom :=
-    flat_of_isField_stalk X.hom fun _ => isField_stalk_Spec_field k _
+    AlgebraicGeometry.flat_of_isField_stalk X.hom fun _ => AlgebraicGeometry.isField_stalk_Spec_field k _
   have := isIso_residueSpecMap_residueFieldObject (Λ := Λ) (k := k)
   infer_instance
 
@@ -299,3 +300,4 @@ theorem schemeDeformationCategoryProjection_isPredeformationCategory
 end Deformation.Examples
 
 end
+end Stacks

@@ -44,11 +44,13 @@ change: this happens exactly when `C_A` is finite locally free of rank `r`, that
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open Module
+open _root_.Module
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {R S : Type*} [CommRing R] [CommRing S] {m n : ℕ}
 
@@ -67,8 +69,8 @@ def HasFreeKernelSplittingKernelRankStratum (A : Matrix (Fin m) (Fin n) R) (r : 
 
 /-- A free kernel splitting survives every ring homomorphism. -/
 theorem HasFreeKernelSplittingKernelRankStratum.map {A : Matrix (Fin m) (Fin n) R} {r : ℕ}
-    (h : A.HasFreeKernelSplittingKernelRankStratum r) (f : R →+* S) :
-    (A.map f).HasFreeKernelSplittingKernelRankStratum r := by
+    (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A r)) (f : R →+* S) :
+    (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum (A.map f) r) := by
   obtain ⟨U, V, W, h₁, h₂, h₃⟩ := h
   refine ⟨U.map f, V.map f, W.map f, ?_, ?_, ?_⟩
   · rw [← Matrix.map_mul, h₁, Matrix.map_one f f.map_zero f.map_one]
@@ -79,8 +81,8 @@ theorem HasFreeKernelSplittingKernelRankStratum.map {A : Matrix (Fin m) (Fin n) 
 /-- **A basis of the cokernel of `Aᵀ` gives a free kernel splitting.** If `C_A` is free of rank
 `r`, then `A` has a free kernel splitting of rank `r`. -/
 theorem hasFreeKernelSplitting_of_basis_kernelRankStratum (A : Matrix (Fin m) (Fin n) R) {r : ℕ}
-    (b : Basis (Fin r) R A.cokerTransposeKernelRankStratum) :
-    A.HasFreeKernelSplittingKernelRankStratum r := by
+    (b : Basis (Fin r) R (Stacks.Matrix.cokerTransposeKernelRankStratum A)) :
+    (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A r) := by
   classical
   let N := LinearMap.range Aᵀ.mulVecLin
   let q : (Fin n → R) →ₗ[R] (Fin r → R) := b.equivFun.toLinearMap ∘ₗ N.mkQ
@@ -174,8 +176,8 @@ theorem range_transpose_mulVecLin_localized_kernelRankStratum (A : Matrix (Fin m
 
 /-- The localization map `C_A → C_{A_p}`. -/
 def cokerTransposeLocalizationKernelRankStratum (A : Matrix (Fin m) (Fin n) R) :
-    A.cokerTransposeKernelRankStratum →ₗ[R]
-      (A.map (algebraMap R (Localization p))).cokerTransposeKernelRankStratum :=
+    (Stacks.Matrix.cokerTransposeKernelRankStratum A) →ₗ[R]
+      (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map (algebraMap R (Localization p)))) :=
   (Submodule.quotEquivOfEq _ _
       (range_transpose_mulVecLin_localized_kernelRankStratum p A)).toLinearMap.restrictScalars R ∘ₗ
     (LinearMap.range Aᵀ.mulVecLin).toLocalizedQuotient' (Localization p) p
@@ -190,9 +192,9 @@ instance (A : Matrix (Fin m) (Fin n) R) :
 
 /-- The localization of `C_A` is `C_{A_p}`, as modules over the localized ring. -/
 def localizedCokerTransposeEquivKernelRankStratum (A : Matrix (Fin m) (Fin n) R) :
-    LocalizedModule p A.cokerTransposeKernelRankStratum ≃ₗ[Localization p]
-      (A.map (algebraMap R (Localization p))).cokerTransposeKernelRankStratum :=
-  (IsLocalizedModule.linearEquiv p (LocalizedModule.mkLinearMap p A.cokerTransposeKernelRankStratum)
+    LocalizedModule p (Stacks.Matrix.cokerTransposeKernelRankStratum A) ≃ₗ[Localization p]
+      (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map (algebraMap R (Localization p)))) :=
+  (IsLocalizedModule.linearEquiv p (LocalizedModule.mkLinearMap p (Stacks.Matrix.cokerTransposeKernelRankStratum A))
     (cokerTransposeLocalizationKernelRankStratum p A)).extendScalarsOfIsLocalization p
       (Localization p)
 
@@ -202,16 +204,16 @@ end Localization
 
 /-- The Fitting ideals of `C_A` are minor ideals of `Aᵀ`. -/
 theorem fittingIdeal_cokerTranspose_kernelRankStratum (A : Matrix (Fin m) (Fin n) R) (k : ℕ) :
-    fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (k : ℤ) =
-      _root_.minorIdeal Aᵀ (n - k) :=
+    fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (k : ℤ) =
+      Stacks.minorIdeal Aᵀ (n - k) :=
   fittingIdeal_eq_minorIdeal_of_presentation Aᵀ k
     (Submodule.quotEquivOfEq _ _ (Matrix.range_mulVecLin Aᵀ).symm)
 
 /-- The Fitting ideals of `C_A` commute with every base change. -/
 theorem fittingIdeal_cokerTranspose_map_kernelRankStratum (A : Matrix (Fin m) (Fin n) R)
     (f : R →+* S) (k : ℤ) :
-    fittingIdeal (R := S) (M := (A.map f).cokerTransposeKernelRankStratum) k =
-      Ideal.map f (fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) k) := by
+    fittingIdeal (R := S) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map f))) k =
+      Ideal.map f (fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) k) := by
   rcases lt_or_ge k 0 with hk | hk
   · rw [fittingIdeal_eq_bot_of_lt_zero hk, fittingIdeal_eq_bot_of_lt_zero hk, Ideal.map_bot]
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hk
@@ -220,7 +222,7 @@ theorem fittingIdeal_cokerTranspose_map_kernelRankStratum (A : Matrix (Fin m) (F
 
 /-- The Fitting ideals of `C_A` are finitely generated. -/
 theorem fg_fittingIdeal_cokerTranspose_kernelRankStratum (A : Matrix (Fin m) (Fin n) R) (k : ℤ) :
-    (fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) k).FG := by
+    (fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) k).FG := by
   rcases lt_or_ge k 0 with hk | hk
   · rw [fittingIdeal_eq_bot_of_lt_zero hk]
     exact Submodule.fg_bot
@@ -235,13 +237,13 @@ theorem fg_fittingIdeal_cokerTranspose_kernelRankStratum (A : Matrix (Fin m) (Fi
 family of elements generating the unit ideal. -/
 theorem exists_span_hasFreeKernelSplitting_kernelRankStratum {R : Type u} [CommRing R]
     (A : Matrix (Fin m) (Fin n) R) (r : ℕ)
-    (h₁ : fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) ((r : ℤ) - 1) = ⊥)
-    (h₂ : fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤) :
+    (h₁ : fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) ((r : ℤ) - 1) = ⊥)
+    (h₂ : fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤) :
     ∃ (ι : Type u) (f : ι → R), Ideal.span (Set.range f) = ⊤ ∧
-      ∀ i, (A.map (algebraMap R (Localization.Away (f i)))).HasFreeKernelSplittingKernelRankStratum
+      ∀ i, (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (algebraMap R (Localization.Away (f i)))))
         r := by
-  have hfl : Module.IsFiniteLocallyFreeOfRank R A.cokerTransposeKernelRankStratum r :=
-    ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := A.cokerTransposeKernelRankStratum)
+  have hfl : Module.IsFiniteLocallyFreeOfRank R (Stacks.Matrix.cokerTransposeKernelRankStratum A) r :=
+    ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A))
       r).out 1 2).mpr (And.intro h₁ h₂)
   obtain ⟨ι, f, hf, hb⟩ := hfl
   exact ⟨ι, f, hf, fun i => hasFreeKernelSplitting_of_basis_kernelRankStratum _
@@ -252,7 +254,7 @@ theorem exists_span_hasFreeKernelSplitting_kernelRankStratum {R : Type u} [CommR
 /-- Over a field, the dimension of `C_A` is that of the kernel of `A`. -/
 theorem finrank_cokerTranspose_kernelRankStratum {K : Type*} [Field K]
     (A : Matrix (Fin m) (Fin n) K) :
-    Module.finrank K A.cokerTransposeKernelRankStratum =
+    Module.finrank K (Stacks.Matrix.cokerTransposeKernelRankStratum A) =
       Module.finrank K (LinearMap.ker A.mulVecLin) := by
   have h₁ := Submodule.finrank_quotient_add_finrank (LinearMap.range Aᵀ.mulVecLin)
   have h₂ := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
@@ -269,14 +271,14 @@ theorem finrank_cokerTranspose_kernelRankStratum {K : Type*} [Field K]
 theorem not_fittingIdeal_cokerTranspose_le_kernelRankStratum {K : Type*} [Field K]
     (A : Matrix (Fin m) (Fin n) R) (φ : R →+* K) (r : ℕ)
     (hr : Module.finrank K (LinearMap.ker (A.map φ).mulVecLin) ≤ r) :
-    ¬ fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) ≤ RingHom.ker φ := by
+    ¬ fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) ≤ RingHom.ker φ := by
   intro hle
-  have htop : fittingIdeal (R := K) (M := (A.map φ).cokerTransposeKernelRankStratum) (r : ℤ) = ⊤ :=
+  have htop : fittingIdeal (R := K) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map φ))) (r : ℤ) = ⊤ :=
     (fittingIdeal_eq_top_iff_finrank_le r).2
       ((finrank_cokerTranspose_kernelRankStratum _).trans_le hr)
   rw [fittingIdeal_cokerTranspose_map_kernelRankStratum] at htop
   have hbot :
-      Ideal.map φ (fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ)) = ⊥ :=
+      Ideal.map φ (fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ)) = ⊥ :=
     (Ideal.map_eq_bot_iff_le_ker φ).mpr hle
   rw [hbot] at htop
   exact bot_ne_top htop
@@ -288,7 +290,7 @@ theorem fittingIdeal_cokerTranspose_eq_top_of_finrank_ker_le_kernelRankStratum
     (A : Matrix (Fin m) (Fin n) R) (r : ℕ)
     (h : ∀ p : Ideal R, p.IsPrime → ∃ (K : Type u) (_ : Field K) (φ : R →+* K),
       RingHom.ker φ = p ∧ Module.finrank K (LinearMap.ker (A.map φ).mulVecLin) ≤ r) :
-    fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤ := by
+    fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤ := by
   by_contra hne
   obtain ⟨p, hp, hle⟩ := Ideal.exists_le_maximal _ hne
   obtain ⟨K, _, φ, hker, hdim⟩ := h p hp.isPrime
@@ -301,7 +303,7 @@ elements and there is an injective `J : R^r → R^n` with `A J = 0`, then the su
 `R^r → C_A` is injective. -/
 theorem injective_linearCombination_of_mul_eq_zero_kernelRankStratum
     (A : Matrix (Fin m) (Fin n) R) {r : ℕ}
-    (g : Fin r → A.cokerTransposeKernelRankStratum) (hg : Submodule.span R (Set.range g) = ⊤)
+    (g : Fin r → (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (hg : Submodule.span R (Set.range g) = ⊤)
     (J : Matrix (Fin n) (Fin r) R) (hJ : A * J = 0) (hJinj : Function.Injective J.mulVec) :
     Function.Injective (Fintype.linearCombination R g) := by
   classical
@@ -380,9 +382,9 @@ theorem fittingIdeal_int_eq_of_linearEquiv_kernelRankStratum {M N : Type*} [AddC
 `A J = 0`, then the `(r - 1)`st Fitting ideal of `C_A` vanishes. -/
 theorem fittingIdeal_cokerTranspose_pred_eq_bot_kernelRankStratum
     (A : Matrix (Fin m) (Fin n) R) {r : ℕ}
-    (h : fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤)
+    (h : fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤)
     (J : Matrix (Fin n) (Fin r) R) (hJ : A * J = 0) (hJinj : Function.Injective J.mulVec) :
-    fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) ((r : ℤ) - 1) = ⊥ := by
+    fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) ((r : ℤ) - 1) = ⊥ := by
   classical
   rw [eq_bot_iff]
   intro x hx
@@ -399,11 +401,11 @@ theorem fittingIdeal_cokerTranspose_pred_eq_bot_kernelRankStratum
       · rw [add_mul, ha, hb, add_zero]
       · rw [smul_eq_mul, mul_assoc, hb, mul_zero]
     simpa using this 1 h1)
-  have hnot : ¬ fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) ≤ p := by
+  have hnot : ¬ fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) ≤ p := by
     rw [h, top_le_iff]
     exact hp.ne_top
   obtain ⟨f, hf, g, hg⟩ := ((fittingIdeal_local_generation_tfae (R := R)
-    (M := A.cokerTransposeKernelRankStratum) r p).out 1 4).1 hnot
+    (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) r p).out 1 4).1 hnot
   let P := Submonoid.powers f
   let e := localizedCokerTransposeEquivKernelRankStratum P A
   let Af := A.map (algebraMap R (Localization P))
@@ -426,7 +428,7 @@ theorem fittingIdeal_cokerTranspose_pred_eq_bot_kernelRankStratum
   have hsurj : Function.Surjective (Fintype.linearCombination (Localization P) (e ∘ g)) := by
     rw [← LinearMap.range_eq_top, Fintype.range_linearCombination, hg']
   let eq := LinearEquiv.ofBijective _ ⟨hinj, hsurj⟩
-  have hbot : fittingIdeal (R := Localization P) (M := Af.cokerTransposeKernelRankStratum)
+  have hbot : fittingIdeal (R := Localization P) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum Af))
       ((r : ℤ) - 1) = ⊥ := by
     rw [← fittingIdeal_int_eq_of_linearEquiv_kernelRankStratum eq, fittingIdeal_fin_eq_bot_or_top,
       ite_eq_left (by omega)]
@@ -440,12 +442,12 @@ theorem fittingIdeal_cokerTranspose_pred_eq_bot_kernelRankStratum
 ideal of `C_A = coker Aᵀ`, then there is a matrix `N` with `N A = x · 1`. -/
 theorem exists_mul_eq_smul_one_of_mem_fittingIdeal_zero_kernelRankStratum
     (A : Matrix (Fin m) (Fin n) R) {x : R}
-    (hx : x ∈ fittingIdeal (R := R) (M := A.cokerTransposeKernelRankStratum) 0) :
+    (hx : x ∈ fittingIdeal (R := R) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) 0) :
     ∃ N : Matrix (Fin n) (Fin m) R, N * A = x • (1 : Matrix (Fin n) (Fin n) R) := by
   classical
   have hann :=
     (fittingIdeal_basic_properties.{_, _, 0, 0} (R := R)
-      (M := A.cokerTransposeKernelRankStratum)).2.2.2.2.2.1 hx
+      (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A))).2.2.2.2.2.1 hx
   rw [Module.mem_annihilator] at hann
   have hv : ∀ j : Fin n, ∃ v : Fin m → R, Aᵀ *ᵥ v = x • Pi.single j 1 := by
     intro j
@@ -465,3 +467,4 @@ theorem exists_mul_eq_smul_one_of_mem_fittingIdeal_zero_kernelRankStratum
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 end Matrix
+end Stacks

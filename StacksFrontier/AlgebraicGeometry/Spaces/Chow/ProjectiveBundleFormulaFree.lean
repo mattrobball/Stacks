@@ -36,19 +36,21 @@ infinity and the isomorphism `𝐏(𝒪_X) ≅ X`, are explicit arguments.
 * [Stacks Project, Tag 02TX](https://stacks.math.columbia.edu/tag/02TX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (X : AlgebraicSpaces B S hS)
 
 /-- **The structure sheaf has rank `1`** on the small étale site (Stacks 0409). -/
@@ -209,3 +211,4 @@ end Formula
 end AlgebraicGeometry.Space
 
 end
+end Stacks

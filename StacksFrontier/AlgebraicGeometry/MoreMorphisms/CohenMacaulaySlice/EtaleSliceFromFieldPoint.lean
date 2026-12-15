@@ -184,13 +184,13 @@ subscheme of `E ×_U V(f₁, …, f_r)` which is étale over `W` and contains a 
 theorem exists_etale_slice_of_regular_fieldPoint
     {E U W : Scheme.{u}} [IsAffine U] (s : E ⟶ U) (t : E ⟶ W) [Smooth t]
     (w : W) {K : Type u} [Field K] (φ : W.residueField w ⟶ CommRingCat.of K)
-    (v : ↥(pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
+    (v : ↥(Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
     (hsep : letI := ((Scheme.ΓSpecIso (.of K)).inv ≫
         (pullback.snd (t.fiberToSpecResidueField w) (Spec.map φ)).appTop ≫
-        (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation v).hom.toAlgebra
-      Module.Finite K ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v) ∧
+        (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation v).hom.toAlgebra
+      Module.Finite K ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v) ∧
         Algebra.IsSeparable K
-          ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v))
+          ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v))
     (xs : List (U.presheaf.stalk
       ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s) v)))
     (hxm : ∀ x ∈ xs, x ∈ maximalIdeal (U.presheaf.stalk
@@ -198,20 +198,20 @@ theorem exists_etale_slice_of_regular_fieldPoint
     (hgen : Ideal.ofList (xs.map
         ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s).stalkMap
           v).hom) =
-      maximalIdeal ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v))
+      maximalIdeal ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v))
     (hreg : RingTheory.Sequence.IsRegular
-      ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)
+      ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)
       (xs.map ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫
         s).stalkMap v).hom)) :
     ∃ (r : ℕ) (f : Fin r → Γ(U, ⊤)) (P : Scheme.{u})
-      (p : P ⟶ pullback s
+      (p : P ⟶ Limits.pullback s
         (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn f))).subschemeι),
       IsOpenImmersion p ∧ Etale (p ≫ pullback.fst _ _ ≫ t) ∧
         ∃ x : P, (p ≫ pullback.fst _ _ ≫ t) x = w := by
   revert xs hxm hgen hreg
-  set pV : pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ t.fiber w := pullback.fst _ _
+  set pV : Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ t.fiber w := pullback.fst _ _
     with hpV
-  set gV : pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ Spec (.of K) :=
+  set gV : Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ Spec (.of K) :=
     pullback.snd _ _ with hgV
   set φV := pV ≫ t.fiberι w ≫ s with hφVdef
   intro xs hxm hgen hreg
@@ -232,13 +232,13 @@ theorem exists_etale_slice_of_regular_fieldPoint
   choose a b hb hab using key
   let f : Fin xs.length → Γ(U, ⊤) := fun i => a (xs.get i)
   have hgermφ : ∀ y : Γ(U, ⊤), (φV.stalkMap v).hom (U.presheaf.germ ⊤ (φV v) trivial y) =
-      (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ ⊤ v trivial
+      (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ ⊤ v trivial
         (φV.appTop y) := fun y => Scheme.Hom.germ_stalkMap_apply φV ⊤ v trivial y
-  set gs := List.ofFn fun i => (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ
+  set gs := List.ofFn fun i => (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ
     ⊤ v trivial (φV.appTop (f i)) with hgs
   have hrel : List.Forall₂
-      (fun x y : (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v =>
-        ∃ c : ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)ˣ,
+      (fun x y : (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v =>
+        ∃ c : ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)ˣ,
           y = (c : _) * x)
       (xs.map (φV.stalkMap v).hom) gs := by
     rw [List.forall₂_iff_get]
@@ -292,7 +292,7 @@ theorem exists_etale_slice_of_regular_fieldPoint
   obtain ⟨z, hz₁, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := φV) (g := I.subschemeι)
     v y₀ hy₀.symm
   have hφV : φV = (pV ≫ t.fiberι w) ≫ s := by simp [φV]
-  let zY : pullback φV I.subschemeι ⟶ pullback s I.subschemeι :=
+  let zY : Limits.pullback φV I.subschemeι ⟶ Limits.pullback s I.subschemeι :=
     pullback.lift (pullback.fst _ _ ≫ pV ≫ t.fiberι w) (pullback.snd _ _)
       (by rw [Category.assoc, ← hφV, pullback.condition])
   have sqA : IsPullback (pV ≫ t.fiberι w) gV t (Spec.map φ ≫ W.fromSpecResidueField w) :=
@@ -318,17 +318,17 @@ theorem exists_etale_slice_of_regular_fieldPoint
     simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at hc
     rw [hc, h0, map_zero]
   have hgenz : Ideal.ofList (List.ofFn fun i =>
-      (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ ⊤
+      (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.germ ⊤
         (pullback.fst φV I.subschemeι z) trivial (φV.appTop (f i))) =
-      maximalIdeal ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk
+      maximalIdeal ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk
         (pullback.fst φV I.subschemeι z)) := by
     rw [hz₁]; exact hgen'
   have hsepz : let := ((Scheme.ΓSpecIso (.of K)).inv ≫ gV.appTop ≫
-      (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation
+      (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation
         (pullback.fst φV I.subschemeι z)).hom.toAlgebra
-      Module.Finite K ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField
+      Module.Finite K ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField
           (pullback.fst φV I.subschemeι z)) ∧
-        Algebra.IsSeparable K ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField
+        Algebra.IsSeparable K ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField
           (pullback.fst φV I.subschemeι z)) := by
     rw [hz₁]; exact hsep
   have hunrZ : UnramifiedAt (pullback.fst φV I.subschemeι ≫ gV) z :=
@@ -353,32 +353,32 @@ functions `f₁, …, f_r` of `U` and an open subscheme of `E ×_U V(f₁, …, 
 theorem exists_etale_slice_of_map_maximalIdeal_fieldPoint
     {E U W : Scheme.{u}} [IsAffine U] (s : E ⟶ U) (t : E ⟶ W) [Smooth t]
     (w : W) {K : Type u} [Field K] (φ : W.residueField w ⟶ CommRingCat.of K)
-    (v : ↥(pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
+    (v : ↥(Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
     (hsep : letI := ((Scheme.ΓSpecIso (.of K)).inv ≫
         (pullback.snd (t.fiberToSpecResidueField w) (Spec.map φ)).appTop ≫
-        (pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation v).hom.toAlgebra
-      Module.Finite K ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v) ∧
+        (Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).Γevaluation v).hom.toAlgebra
+      Module.Finite K ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v) ∧
         Algebra.IsSeparable K
-          ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v))
+          ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).residueField v))
     (hmap : Ideal.map
         ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s).stalkMap
           v).hom (maximalIdeal (U.presheaf.stalk
             ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s) v))) =
-      maximalIdeal ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)) :
+      maximalIdeal ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v)) :
     ∃ (r : ℕ) (f : Fin r → Γ(U, ⊤)) (P : Scheme.{u})
-      (p : P ⟶ pullback s
+      (p : P ⟶ Limits.pullback s
         (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn f))).subschemeι),
       IsOpenImmersion p ∧ Etale (p ≫ pullback.fst _ _ ≫ t) ∧
         ∃ x : P, (p ≫ pullback.fst _ _ ≫ t) x = w := by
   have := smooth_snd_fiberToSpecResidueField t w φ
   have hregL : IsRegularLocalRing
-      ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v) :=
+      ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk v) :=
     (isRegular_of_smooth_over_field
       (pullback.snd (t.fiberToSpecResidueField w) (Spec.map φ))).isRegularLocalRing_stalk v
   obtain ⟨xs, hxs, hlen, hgen⟩ := IsLocalRing.exists_list_map_eq_maximalIdeal _ hmap
   have hlen' : (xs.map ((pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫
       t.fiberι w ≫ s).stalkMap v).hom).length =
-      (maximalIdeal ((pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk
+      (maximalIdeal ((Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)).presheaf.stalk
         v)).spanFinrank := by
     rw [List.length_map, hlen]
   exact exists_etale_slice_of_regular_fieldPoint s t w φ v hsep xs hxs hgen
@@ -395,17 +395,17 @@ theorem exists_etale_slice_of_unramifiedAt_fieldPoint
     (w : W) {K : Type u} [Field K] (φ : W.residueField w ⟶ CommRingCat.of K)
     [LocallyOfFiniteType
       (pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s)]
-    (v₀ : ↥(pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
+    (v₀ : ↥(Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ)))
     (hv₀ : UnramifiedAt
       (pullback.fst (t.fiberToSpecResidueField w) (Spec.map φ) ≫ t.fiberι w ≫ s) v₀) :
     ∃ (r : ℕ) (f : Fin r → Γ(U, ⊤)) (P : Scheme.{u})
-      (p : P ⟶ pullback s
+      (p : P ⟶ Limits.pullback s
         (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn f))).subschemeι),
       IsOpenImmersion p ∧ Etale (p ≫ pullback.fst _ _ ≫ t) ∧
         ∃ x : P, (p ≫ pullback.fst _ _ ≫ t) x = w := by
-  set pV : pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ t.fiber w := pullback.fst _ _
+  set pV : Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ t.fiber w := pullback.fst _ _
     with hpV
-  set gV : pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ Spec (.of K) :=
+  set gV : Limits.pullback (t.fiberToSpecResidueField w) (Spec.map φ) ⟶ Spec (.of K) :=
     pullback.snd _ _ with hgV
   set φV := pV ≫ t.fiberι w ≫ s with hφVdef
   have : Smooth gV := smooth_snd_fiberToSpecResidueField t w φ
@@ -418,8 +418,8 @@ theorem exists_etale_slice_of_unramifiedAt_fieldPoint
 immersion. Then the image `O` of `P` in `Y` is open, and `p` factors through an open immersion
 `P ⟶ E ×_U O` whose composite to `O` is surjective. -/
 theorem exists_isOpenImmersion_surjective_pullback_opens {E U Y P : Scheme.{u}} (s : E ⟶ U)
-    [UniversallyOpen s] (ι : Y ⟶ U) (p : P ⟶ pullback s ι) [IsOpenImmersion p] :
-    ∃ (O : Y.Opens) (p' : P ⟶ pullback s (O.ι ≫ ι)),
+    [UniversallyOpen s] (ι : Y ⟶ U) (p : P ⟶ Limits.pullback s ι) [IsOpenImmersion p] :
+    ∃ (O : Y.Opens) (p' : P ⟶ Limits.pullback s (O.ι ≫ ι)),
       IsOpenImmersion p' ∧ Function.Surjective (p' ≫ pullback.snd s (O.ι ≫ ι)) ∧
         p' ≫ pullback.lift (pullback.fst s (O.ι ≫ ι)) (pullback.snd s (O.ι ≫ ι) ≫ O.ι)
           (by rw [pullback.condition, Category.assoc]) = p := by
@@ -433,10 +433,10 @@ theorem exists_isOpenImmersion_surjective_pullback_opens {E U Y P : Scheme.{u}} 
     exact le_rfl
   let q : P ⟶ O := IsOpenImmersion.lift O.ι (p ≫ pullback.snd s ι) hfac
   have hq : q ≫ O.ι = p ≫ pullback.snd s ι := IsOpenImmersion.lift_fac _ _ _
-  let m : pullback s (O.ι ≫ ι) ⟶ pullback s ι :=
+  let m : Limits.pullback s (O.ι ≫ ι) ⟶ Limits.pullback s ι :=
     pullback.lift (pullback.fst s (O.ι ≫ ι)) (pullback.snd s (O.ι ≫ ι) ≫ O.ι)
       (by rw [pullback.condition, Category.assoc])
-  let p' : P ⟶ pullback s (O.ι ≫ ι) := pullback.lift (p ≫ pullback.fst s ι) q
+  let p' : P ⟶ Limits.pullback s (O.ι ≫ ι) := pullback.lift (p ≫ pullback.fst s ι) q
     (by rw [Category.assoc, pullback.condition, ← Category.assoc q, hq, Category.assoc])
   have hp' : p' ≫ m = p := by
     apply pullback.hom_ext

@@ -397,15 +397,15 @@ theorem capCompatible_powerSumTotal (p : ℕ) :
         TotalChowClass.homComponent i (totalChern _ (pullback.snd sX (B₀).g)
           ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E) r)),
         Subring.subset_closure ⟨i, rfl⟩⟩
-    have h1 : chernPairFst k k' sX E r (powerSumEval a p) = powerSumEval (chernSeq _ sX E r) p := by
-      rw [map_powerSumEval]
+    have h1 : chernPairFst k k' sX E r (AlgebraicGeometry.powerSumEval a p) = AlgebraicGeometry.powerSumEval (chernSeq _ sX E r) p := by
+      rw [AlgebraicGeometry.map_powerSumEval]
       rfl
-    have h2 : chernPairSnd k k' sX E r (powerSumEval a p) =
-        powerSumEval (chernSeq _ _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E) r)
+    have h2 : chernPairSnd k k' sX E r (AlgebraicGeometry.powerSumEval a p) =
+        AlgebraicGeometry.powerSumEval (chernSeq _ _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E) r)
           p := by
-      rw [map_powerSumEval]
+      rw [AlgebraicGeometry.map_powerSumEval]
       rfl
-    have hmem := chernPairRing_le_capCompatibleSubring k k' sX E r (powerSumEval a p).property
+    have hmem := chernPairRing_le_capCompatibleSubring k k' sX E r (AlgebraicGeometry.powerSumEval a p).property
     simp only [powerSumTotal, ite_eq_right hp, ← h1, ← h2]
     exact hmem
 
@@ -427,18 +427,18 @@ include r in
 theorem rationalChowBaseChange_chernCharacterCap_of_rank
     (t : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) :
     rationalChowBaseChange k k' sX
-        (chernCharacterCap (fieldChowSituation k) sX (VectorBundleKZero.classOf X E) t) =
+        (chernCharacterCap (fieldChowSituation k) sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) t) =
       chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
         (rationalChowBaseChange k k' sX t) := by
   have hE' := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (pullback.fst sX (B₀).g) E r
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E) r
   refine LinearMap.congr_fun (f := rationalChowBaseChange k k' sX ∘ₗ
-      chernCharacterCap (fieldChowSituation k) sX (VectorBundleKZero.classOf X E))
+      chernCharacterCap (fieldChowSituation k) sX (AlgebraicGeometry.VectorBundleKZero.classOf X E))
     (g := chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E)) ∘ₗ
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E)) ∘ₗ
       rationalChowBaseChange k k' sX)
     (DirectSum.linearMap_ext ℚ fun n => LinearMap.ext fun t => ?_) t
   simp only [LinearMap.comp_apply]
@@ -525,10 +525,10 @@ theorem rationalChowBaseChange_chernCharacterCap_rationalProperChowPushforward
       ((Scheme.Modules.pullback V.ι).obj E) r]
     (z : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) (V.ι ≫ sX) j) :
     rationalChowBaseChange k k' sX (chernCharacterCap (fieldChowSituation k) sX
-        (VectorBundleKZero.classOf X E)
+        (AlgebraicGeometry.VectorBundleKZero.classOf X E)
         (rationalProperChowPushforward (fieldChowSituation k) (V.ι ≫ sX) sX rfl z)) =
       chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
         (rationalChowBaseChange k k' sX
           (rationalProperChowPushforward (fieldChowSituation k) (V.ι ≫ sX) sX rfl z)) := by
   have : IsProper (baseChangeMorphism B₀ sX V.ι) := isProper_baseChangeMorphism B₀ sX V.ι
@@ -542,23 +542,23 @@ theorem rationalChowBaseChange_chernCharacterCap_rationalProperChowPushforward
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E) :=
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry _).mp
-      (VectorBundleKZero.isFiniteLocallyFree_pullback _ E hE)
+      (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback _ E hE)
   -- the class of the base change of `ℰ|_V`, read along `V_{k'} → X_{k'}`
-  have hK : VectorBundleKZero.classOf _ ((Scheme.Modules.pullback
+  have hK : AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback
         (pullback.fst (V.ι ≫ sX) (B₀).g)).obj ((Scheme.Modules.pullback V.ι).obj E)) =
-      VectorBundleKZero.pullback (baseChangeMorphism B₀ sX V.ι)
-        (VectorBundleKZero.classOf _
+      AlgebraicGeometry.VectorBundleKZero.pullback (baseChangeMorphism B₀ sX V.ι)
+        (AlgebraicGeometry.VectorBundleKZero.classOf _
           ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E)) := by
-    refine Eq.trans ?_ (VectorBundleKZero.pullback_eq_pullbackRingHom _ _).symm
-    change _ = VectorBundleKZero.pullbackRingHom (baseChangeMorphism B₀ sX V.ι) _
-    rw [← VectorBundleKZero.pullbackRingHom_classOf (pullback.fst sX (B₀).g) E hE,
-      ← VectorBundleKZero.pullbackRingHom_classOf (pullback.fst (V.ι ≫ sX) (B₀).g) _
-        (VectorBundleKZero.isFiniteLocallyFree_pullback V.ι E hE),
-      ← VectorBundleKZero.pullbackRingHom_classOf V.ι E hE,
-      ← VectorBundleKZero.pullbackRingHom_comp_apply,
-      ← VectorBundleKZero.pullbackRingHom_comp_apply, baseChangeMorphism_comp_fst]
+    refine Eq.trans ?_ (AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom _ _).symm
+    change _ = AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (baseChangeMorphism B₀ sX V.ι) _
+    rw [← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (pullback.fst sX (B₀).g) E hE,
+      ← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (pullback.fst (V.ι ≫ sX) (B₀).g) _
+        (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback V.ι E hE),
+      ← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf V.ι E hE,
+      ← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply,
+      ← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply, baseChangeMorphism_comp_fst]
   rw [← rationalProperChowPushforward_chernCharacterCap _ _ _ rfl (hb _) (hb _),
-    VectorBundleKZero.pullback_classOf, rationalChowBaseChange_rationalProperChowPushforward,
+    AlgebraicGeometry.VectorBundleKZero.pullback_classOf, rationalChowBaseChange_rationalProperChowPushforward,
     rationalChowBaseChange_chernCharacterCap_of_rank k k' (V.ι ≫ sX) _ r, hK,
     rationalProperChowPushforward_chernCharacterCap _ _ _ _ (hb _) (hb _),
     rationalChowBaseChange_rationalProperChowPushforward]
@@ -571,18 +571,18 @@ theorem rationalChowBaseChange_chernCharacterCap_classOf [CompactSpace X] (E : X
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (t : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) :
     rationalChowBaseChange k k' sX (chernCharacterCap (fieldChowSituation k) sX
-        (VectorBundleKZero.classOf X E) t) =
+        (AlgebraicGeometry.VectorBundleKZero.classOf X E) t) =
       chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E))
         (rationalChowBaseChange k k' sX t) := by
   have hU := isClopenDecomposition_rankLociFamily E
   let S := (finite_nonempty_of_isClopenDecomposition hU).toFinset
   have hS : ∀ i, ((rankLociFamily E i : X.Opens) : Set X).Nonempty → i ∈ S :=
     fun i hi => (Set.Finite.mem_toFinset _).mpr hi
   refine LinearMap.congr_fun (f := rationalChowBaseChange k k' sX ∘ₗ
-      chernCharacterCap (fieldChowSituation k) sX (VectorBundleKZero.classOf X E))
+      chernCharacterCap (fieldChowSituation k) sX (AlgebraicGeometry.VectorBundleKZero.classOf X E))
     (g := chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E)) ∘ₗ
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ ((Scheme.Modules.pullback (pullback.fst sX (B₀).g)).obj E)) ∘ₗ
       rationalChowBaseChange k k' sX)
     (rationalChowHomology_linearMap_ext _ _ fun n q α => ?_) t
   rw [← sum_properChowPushforward_chowGroupRestrict (fieldChowSituation k) sX hU S hS n α,
@@ -597,13 +597,13 @@ theorem rationalChowBaseChange_chernCharacterCap_classOf [CompactSpace X] (E : X
 /-- **Tag 0FVN for the Chern character**: `g^*(ch(β) ∩ α) = ch((X_{k'} → X)^*β) ∩ g^*α` on
 `CH_*(X) ⊗ 𝐐`, for every `β ∈ K₀(Vect(X))` and `X` quasi-compact. -/
 theorem rationalChowBaseChange_chernCharacterCap [CompactSpace X]
-    (a : VectorBundleKZero X)
+    (a : AlgebraicGeometry.VectorBundleKZero X)
     (t : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) :
     rationalChowBaseChange k k' sX (chernCharacterCap (fieldChowSituation k) sX a t) =
       chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        (VectorBundleKZero.pullback (pullback.fst sX (B₀).g) a)
+        (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX (B₀).g) a)
         (rationalChowBaseChange k k' sX t) := by
-  let φ : VectorBundleKZero X →+ ((DirectSum ℤ fun j : ℤ =>
+  let φ : AlgebraicGeometry.VectorBundleKZero X →+ ((DirectSum ℤ fun j : ℤ =>
       ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) →ₗ[ℚ]
         DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k')
           (pullback.snd sX (B₀).g) j) :=
@@ -611,21 +611,21 @@ theorem rationalChowBaseChange_chernCharacterCap [CompactSpace X]
       chernCharacterCap (fieldChowSituation k) sX a) fun a b => by
         rw [← chernCharacterCapHom_apply, map_add, chernCharacterCapHom_apply,
           chernCharacterCapHom_apply, LinearMap.comp_add]
-  let ψ : VectorBundleKZero X →+ ((DirectSum ℤ fun j : ℤ =>
+  let ψ : AlgebraicGeometry.VectorBundleKZero X →+ ((DirectSum ℤ fun j : ℤ =>
       ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) →ₗ[ℚ]
         DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k')
           (pullback.snd sX (B₀).g) j) :=
     AddMonoidHom.mk' (fun a => chernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-      (VectorBundleKZero.pullback (pullback.fst sX (B₀).g) a) ∘ₗ rationalChowBaseChange k k' sX)
+      (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX (B₀).g) a) ∘ₗ rationalChowBaseChange k k' sX)
       fun a b => by
         rw [map_add, ← chernCharacterCapHom_apply, map_add, chernCharacterCapHom_apply,
           chernCharacterCapHom_apply, LinearMap.add_comp]
-  have hφψ : φ = ψ := VectorBundleKZero.addHom_ext fun M hM => by
+  have hφψ : φ = ψ := AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM => by
     have := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp hM
     refine LinearMap.ext fun t => ?_
     change rationalChowBaseChange k k' sX (chernCharacterCap _ sX _ t) =
-      chernCharacterCap _ _ (VectorBundleKZero.pullback _ _) (rationalChowBaseChange k k' sX t)
-    rw [VectorBundleKZero.pullback_classOf]
+      chernCharacterCap _ _ (AlgebraicGeometry.VectorBundleKZero.pullback _ _) (rationalChowBaseChange k k' sX t)
+    rw [AlgebraicGeometry.VectorBundleKZero.pullback_classOf]
     exact rationalChowBaseChange_chernCharacterCap_classOf k k' sX M t
   exact LinearMap.congr_fun (DFunLike.congr_fun hφψ a) t
 
@@ -704,7 +704,7 @@ variable [Smooth sX]
 
 /-- A point of `X_{k'}` lying over the part `X_d` lies in the part of dimension `d` of `X_{k'}`:
 `(X_d)_{k'}` is an open subscheme of `X_{k'}` of relative dimension `d` over `k'`. -/
-theorem mem_dimPart_of_fst_mem {d : ℕ} {x : (pullback sX (B₀).g : Scheme.{u})}
+theorem mem_dimPart_of_fst_mem {d : ℕ} {x : (Limits.pullback sX (B₀).g : Scheme.{u})}
     (hx : (pullback.fst sX (B₀).g).base x ∈ dimPart sX d) :
     x ∈ dimPart (pullback.snd sX (B₀).g) d := by
   have hrange : x ∈ (baseChangeMorphism B₀ sX (dimPart sX d).ι).opensRange := by
@@ -716,16 +716,16 @@ theorem mem_dimPart_of_fst_mem {d : ℕ} {x : (pullback sX (B₀).g : Scheme.{u}
       (B₀).g := by
     rw [baseChangeMorphism_comp_snd]
     exact IsPullback.of_hasPullback _ _
-  have hrel : RelativeDimension (baseChangeMorphism B₀ sX (dimPart sX d).ι ≫
+  have hrel : AlgebraicGeometry.RelativeDimension (baseChangeMorphism B₀ sX (dimPart sX d).ι ≫
       pullback.snd sX (B₀).g) d :=
-    RelativeDimension.of_isPullback hsq (Stacks.WeilCohomology.relativeDimension_partBase sX d)
-  have h1 := topologicalKrullDimAt_fiber_eq_of_relativeDimension _ ⊤ d
+    AlgebraicGeometry.RelativeDimension.of_isPullback hsq (Stacks.WeilCohomology.relativeDimension_partBase sX d)
+  have h1 := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension _ ⊤ d
     (hrel.comp_isOpenImmersion (⊤ : Scheme.Opens _).ι) y trivial
-  rw [fiberDimensionAt_comp_openImmersion] at h1
-  have h2 := relativeDimensionFunction_apply (pullback.snd sX (B₀).g)
-    (fun s ↦ isCohenMacaulay_fiber_of_smooth (pullback.snd sX (B₀).g) s)
+  rw [AlgebraicGeometry.fiberDimensionAt_comp_openImmersion] at h1
+  have h2 := AlgebraicGeometry.relativeDimensionFunction_apply (pullback.snd sX (B₀).g)
+    (fun s ↦ AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth (pullback.snd sX (B₀).g) s)
     ((baseChangeMorphism B₀ sX (dimPart sX d).ι).base y)
-  rw [Stacks.WeilCohomology.dimPart, mem_relativeDimensionOpen]
+  rw [Stacks.WeilCohomology.dimPart, AlgebraicGeometry.mem_relativeDimensionOpen]
   exact_mod_cast h2.symm.trans h1
 
 /-- **The part of dimension `d` of `X_{k'}` is the preimage of the part `X_d` of `X`.** -/
@@ -753,7 +753,7 @@ open Stacks.WeilCohomology (dimPart partBase isClopenDecomposition_dimPart)
 structure morphism equal to the given one is used. -/
 private theorem schemeDeltaDimension_le_of_eq_of_relativeDimension {Y : Scheme.{u}}
     {q q' : Y ⟶ (fieldChowSituation k).S} [LocallyOfFiniteType q] [Flat q]
-    [LocallyOfFiniteType q'] [Flat q'] (h : q = q') {d : ℕ} (hq' : RelativeDimension q' d) :
+    [LocallyOfFiniteType q'] [Flat q'] (h : q = q') {d : ℕ} (hq' : AlgebraicGeometry.RelativeDimension q' d) :
     schemeDeltaDimension (fieldChowSituation k) q ≤ ((d : ℤ) : EInt) := by
   subst h
   exact Stacks.WeilCohomology.schemeDeltaDimension_le_of_relativeDimension q hq'
@@ -763,11 +763,11 @@ private theorem schemeDeltaDimension_le_of_eq_of_relativeDimension {Y : Scheme.{
 vanish. -/
 theorem chowBaseChange_fundamentalChowClass_of_relativeDimension {Y : Scheme.{u}}
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] [Flat sY] {d : ℕ}
-    (hY : RelativeDimension sY d) (n : ℤ) :
+    (hY : AlgebraicGeometry.RelativeDimension sY d) (n : ℤ) :
     chowBaseChange k k' sY n (fundamentalChowClass (fieldChowSituation k) sY n) =
       fundamentalChowClass (fieldChowSituation k') (pullback.snd sY (B₀).g) n := by
-  have hY' : RelativeDimension (pullback.snd sY (B₀).g) d :=
-    RelativeDimension.of_isPullback (IsPullback.of_hasPullback sY (B₀).g) hY
+  have hY' : AlgebraicGeometry.RelativeDimension (pullback.snd sY (B₀).g) d :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback sY (B₀).g) hY
   by_cases hn : n = d
   · subst hn
     rw [chowBaseChange_apply, fundamentalChowClass, baseChangeChowPullback_mk, fundamentalCycle,
@@ -812,13 +812,13 @@ theorem chowBaseChange_fundamentalChowClass (n : ℤ) :
     (Stacks.WeilCohomology.relativeDimension_partBase sX i.down) n
 
 /-- **`g^*[X] = [X_{k'}]`** in `CH_*(-) ⊗ 𝐐`, for `X` smooth over `k`. -/
-theorem rationalChowBaseChange_rationalFundamentalClass [IsNoetherian X]
-    [IsNoetherian (pullback sX (B₀).g : Scheme.{u})] :
+theorem rationalChowBaseChange_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian (Limits.pullback sX (B₀).g : Scheme.{u})] :
     rationalChowBaseChange k k' sX (rationalFundamentalClass (fieldChowSituation k) sX) =
       rationalFundamentalClass (fieldChowSituation k') (pullback.snd sX (B₀).g) := by
   classical
   have hsum : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (s : Z ⟶ (fieldChowSituation K).S)
-      [LocallyOfFiniteType s] [IsNoetherian Z] (T : Finset ℤ),
+      [LocallyOfFiniteType s] [AlgebraicGeometry.IsNoetherian Z] (T : Finset ℤ),
       (fundamentalClassDegrees_finite (fieldChowSituation K) s).toFinset ⊆ T →
       rationalFundamentalClass (fieldChowSituation K) s = ∑ n ∈ T,
         DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation K) s j) n
@@ -837,13 +837,13 @@ theorem rationalChowBaseChange_rationalFundamentalClass [IsNoetherian X]
 
 /-- **`g^*(ch(β) ∩ [X]) = ch((X_{k'} → X)^*β) ∩ [X_{k'}]`** in `CH_*(X_{k'}) ⊗ 𝐐`, for
 `β ∈ K₀(Vect(X)) ⊗ 𝐐` and `X` smooth and Noetherian over `k`. -/
-theorem rationalChowBaseChange_rationalChernCharacterCap [IsNoetherian X]
-    [IsNoetherian (pullback sX (B₀).g : Scheme.{u})]
-    (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+theorem rationalChowBaseChange_rationalChernCharacterCap [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian (Limits.pullback sX (B₀).g : Scheme.{u})]
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChowBaseChange k k' sX (rationalChernCharacterCap (fieldChowSituation k) sX a
         (rationalFundamentalClass (fieldChowSituation k) sX)) =
       rationalChernCharacterCap (fieldChowSituation k') (pullback.snd sX (B₀).g)
-        ((VectorBundleKZero.pullback (pullback.fst sX (B₀).g)).toIntLinearMap.baseChange ℚ a)
+        ((AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX (B₀).g)).toIntLinearMap.baseChange ℚ a)
         (rationalFundamentalClass (fieldChowSituation k') (pullback.snd sX (B₀).g)) := by
   induction a using TensorProduct.inductionOn with
   | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
@@ -936,7 +936,7 @@ theorem chowGroupRestrict_dimPart_chowBaseChange_eq_zero {n : ℤ} {e : ℕ}
   have hW : (baseChangeMorphism B₀ sX (dimPart sX e).ι).opensRange =
       dimPart (pullback.snd sX (B₀).g) e := by
     rw [opensRange_baseChangeMorphism, preimage_dimPart]
-  have key : ∀ W : (pullback sX (B₀).g : Scheme.{u}).Opens,
+  have key : ∀ W : (Limits.pullback sX (B₀).g : Scheme.{u}).Opens,
       W = dimPart (pullback.snd sX (B₀).g) e →
       chowGroupOpensRestrictOfIsOpenImmersion (fieldChowSituation k') (pullback.snd sX (B₀).g) W n
         (chowBaseChange k k' sX n z) = 0 →
@@ -983,7 +983,7 @@ theorem chowCodimTotal_codimensionChowBaseChange (i : ℕ) (n : ℤ)
 /-- **`g^*` on `CH^i` and on `CH_*(-) ⊗ 𝐐` agree**: the class in `CH_*(X_{k'}) ⊗ 𝐐` of `g^*α` is
 `g^*` of the class of `α`. -/
 theorem codimensionToRationalChow_codimensionChowBaseChange [CompactSpace X]
-    [CompactSpace (pullback sX (B₀).g : Scheme.{u})] (i : ℕ) (α : codimensionChowGroup k sX i) :
+    [CompactSpace (Limits.pullback sX (B₀).g : Scheme.{u})] (i : ℕ) (α : codimensionChowGroup k sX i) :
     codimensionToRationalChow k' (pullback.snd sX (B₀).g) i
         (codimensionChowBaseChange k k' sX i α) =
       rationalChowBaseChange k k' sX (codimensionToRationalChow k sX i α) := by
@@ -1030,7 +1030,7 @@ theorem codimensionClass_chowCodimBaseChange (X : (SmoothProjectiveScheme k).Ful
           (chowCodimBaseChange X i α)) =
       rationalChowRingBaseChange X
         (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom i α)) := by
-  have : CompactSpace (pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
+  have : CompactSpace (Limits.pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
       Scheme.{u}) := compactSpace_left ((fieldBaseChange k k').obj X)
   exact codimensionToRationalChow_codimensionChowBaseChange k k' X.obj.hom i α
 
@@ -1038,16 +1038,16 @@ theorem codimensionClass_chowCodimBaseChange (X : (SmoothProjectiveScheme k).Ful
 `β ∈ K₀(Vect(X)) ⊗ 𝐐`: Chow Homology, Lemmas 0FVN and 0FVI. -/
 theorem rationalChowRingBaseChange_rationalChernCharacterEquiv
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero ((toScheme k).obj X)) :
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) :
     rationalChowRingBaseChange X (rationalChernCharacterAlgEquiv
-        (isRegular_of_smooth_over_field X.obj.hom)
+        (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) a) =
       rationalChernCharacterAlgEquiv
-        (isRegular_of_smooth_over_field ((fieldBaseChange k k').obj X).obj.hom)
+        (AlgebraicGeometry.isRegular_of_smooth_over_field ((fieldBaseChange k k').obj X).obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k'
           ((fieldBaseChange k k').obj X).obj.hom)
-        ((VectorBundleKZero.pullback (fieldBaseChangeProj X)).toIntLinearMap.baseChange ℚ a) := by
-  have : IsNoetherian (pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
+        ((AlgebraicGeometry.VectorBundleKZero.pullback (fieldBaseChangeProj X)).toIntLinearMap.baseChange ℚ a) := by
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
       Scheme.{u}) := isNoetherian_left ((fieldBaseChange k k').obj X)
   exact rationalChowBaseChange_rationalChernCharacterCap k k' X.obj.hom a
 
@@ -1057,8 +1057,8 @@ theorem chowBaseChange_properChowPushforward_of_base {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f]
     (hbase : f ≫ sY = sX)
-    (f' : (pullback sX (fieldExtensionBaseChangeSituation k k').g : Scheme.{u}) ⟶
-      (pullback sY (fieldExtensionBaseChangeSituation k k').g : Scheme.{u})) [IsProper f']
+    (f' : (Limits.pullback sX (fieldExtensionBaseChangeSituation k k').g : Scheme.{u}) ⟶
+      (Limits.pullback sY (fieldExtensionBaseChangeSituation k k').g : Scheme.{u})) [IsProper f']
     (hfst : f' ≫ pullback.fst sY (fieldExtensionBaseChangeSituation k k').g =
       pullback.fst sX (fieldExtensionBaseChangeSituation k k').g ≫ f)
     (hsnd : f' ≫ pullback.snd sY (fieldExtensionBaseChangeSituation k k').g =
@@ -1122,8 +1122,8 @@ theorem chowCodimBaseChange_diagonalChowClass {X P : (SmoothProjectiveScheme k).
         (w ((fieldBaseChange k k').map δ)) 0 d
         (chowCodimFundamental k' ((fieldBaseChange k k').obj X).obj.hom) := by
   have hP : IsProper ((toScheme k').map ((fieldBaseChange k k').map δ)) := inferInstance
-  have : IsProper (show (pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
-      Scheme.{u}) ⟶ pullback P.obj.hom (fieldExtensionBaseChangeSituation k k').g from
+  have : IsProper (show (Limits.pullback X.obj.hom (fieldExtensionBaseChangeSituation k k').g :
+      Scheme.{u}) ⟶ Limits.pullback P.obj.hom (fieldExtensionBaseChangeSituation k k').g from
         (toScheme k').map ((fieldBaseChange k k').map δ)) := hP
   change codimensionChowBaseChange k k' P.obj.hom d (chowCodimPart k P.obj.hom
       (fun n => properChowPushforward (fieldChowSituation k) X.obj.hom P.obj.hom
@@ -1175,13 +1175,13 @@ closed subscheme `Z` is the class of its scheme-theoretic inverse image `Z ×_X 
 (Tag 0FVI, part (1), on each part of `X_{k'}`). -/
 theorem codimensionChowBaseChange_closedSubschemeClass {X Z : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] (i : Z ⟶ X) [IsClosedImmersion i] (c : ℕ)
-    {e : ℕ} (hX : RelativeDimension sX e)
+    {e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX e)
     (hZ : schemeDeltaDimension (fieldChowSituation k) (i ≫ sX) ≤ (((e : ℤ) - c : ℤ) : EInt)) :
     codimensionChowBaseChange k k' sX c (closedSubschemeClass sX i c) =
       closedSubschemeClass (pullback.snd sX (fieldExtensionBaseChangeSituation k k').g)
         (pullback.snd i (pullback.fst sX (fieldExtensionBaseChangeSituation k k').g)) c := by
-  have hX' : RelativeDimension (pullback.snd sX (fieldExtensionBaseChangeSituation k k').g) e :=
-    RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX _) hX
+  have hX' : AlgebraicGeometry.RelativeDimension (pullback.snd sX (fieldExtensionBaseChangeSituation k k').g) e :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback sX _) hX
   have h1 : closedSubschemeClass sX i c = chowCodimPart k sX (fun n => QuotientAddGroup.mk
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX i n)) c := rfl
   rw [h1, codimensionChowBaseChange_chowCodimPart]
@@ -1201,7 +1201,7 @@ is the class of the closed subscheme `δ_{k'} : Z_{k'} ⟶ P_{k'}`. -/
 theorem chowCodimBaseChange_closedSubschemeClass {Z P : (SmoothProjectiveScheme k).FullSubcategory}
     (δ : Z ⟶ P) [IsClosedImmersion δ.hom.left]
     [IsClosedImmersion ((fieldBaseChange k k').map δ).hom.left] (c : ℕ) {e n : ℕ}
-    (hP : RelativeDimension P.obj.hom e) (hZ : RelativeDimension Z.obj.hom n)
+    (hP : AlgebraicGeometry.RelativeDimension P.obj.hom e) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom n)
     (hn : (n : ℤ) = e - c) :
     chowCodimBaseChange P c (closedSubschemeClass P.obj.hom δ.hom.left c) =
       closedSubschemeClass ((fieldBaseChange k k').obj P).obj.hom

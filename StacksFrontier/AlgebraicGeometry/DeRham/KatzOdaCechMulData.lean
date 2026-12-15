@@ -20,20 +20,22 @@ product of Kähler forms ([Stacks, Tag 0FUM], the multiplication of the complex 
 * `AlgebraicGeometry.DeRhamKatzOdaCech.formsMulDataTotal`: `formsDataTotal` with the wedge product.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.AlgebraicGeometry.SectionsBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The wedge product of forms on sections -/
 
 section Forms
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- **The wedge product of relative differential forms over an open**, in degree `a + b`. -/
 def sectionsMul (a b : ℕ) (V : X.Opens)
@@ -72,11 +74,11 @@ end Forms
 
 section Affine
 
-variable {X T : Scheme.{u}} [IsAffine T] (q : X ⟶ T)
+variable {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T)
 
 /-- **Over an affine open, the identification with Kähler forms is multiplicative.** -/
-theorem formsEquiv_sectionsEquiv_mul {V : X.Opens} (hV : IsAffineOpen V) (a b : ℕ)
-    (y : (q.sectionsDeRhamComplex.X a).obj (op V)) (y' : (q.sectionsDeRhamComplex.X b).obj (op V)) :
+theorem formsEquiv_sectionsEquiv_mul {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (a b : ℕ)
+    (y : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).obj (op V)) (y' : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X b).obj (op V)) :
     formsEquiv q hV (a + b) (sectionsEquiv q (a + b) V ((sectionsEquiv q (a + b) V).symm
         (sectionsMul q a b V (sectionsEquiv q a V y) (sectionsEquiv q b V y')))) =
       exteriorPower.wedgeMul a b (formsEquiv q hV a (sectionsEquiv q a V y))
@@ -91,21 +93,21 @@ theorem formsEquiv_sectionsEquiv_mul {V : X.Opens} (hV : IsAffineOpen V) (a b : 
         (a : ℤ) b).app (op V) (sectionsEquiv q a V y) (sectionsEquiv q b V y')) := rfl
   rw [hs]
   exact Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_mul q hV
-    (isAffineOpen_top T) (le_preimage_top q V) a b _ _
+    (AlgebraicGeometry.isAffineOpen_top T) (le_preimage_top q V) a b _ _
 
 end Affine
 
 section Intersections
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t))
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t))
 
 /-- **The forms of `X/S` on the Čech intersections, with their wedge product**: the data
 `formsDataTotal` together with the wedge product of sections. -/
 def formsMulDataTotal :
     Stacks.KatzOda.Cech.FormsMulData (U := U) (chartData f g U haff)
-      (P := (f ≫ g).sectionsDeRhamComplex) where
+      (P := (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g))) where
   L a _ t := Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), inter U t)
   instAddCommGroup _ _ _ := inferInstance
   instModule a _ t := baseModule (f ≫ g) (Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ))
@@ -130,3 +132,4 @@ end Intersections
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

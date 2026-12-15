@@ -84,15 +84,15 @@ theorem inverseImage_map_evalSystemHom_pullback (κ : Type) [Finite κ] {ν : Ty
       Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)))
     (hc₁ : ∀ r, c₁ r = Functor.LaxMonoidal.ε f.inverseImage ≫ f.inverseImage.map (c r))
     (P : ν → MvPolynomial κ Γ) :
-    f.inverseImage.map (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) ≫
         piComparison f.inverseImage (fun _ : ν => Stacks.underlyingRingSheaf K O) =
       piComparison f.inverseImage (fun _ : κ => Stacks.underlyingRingSheaf K O) ≫
-        CommRingObj.evalSystemHom
+        CategoryTheory.CommRingObj.evalSystemHom
           (Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)) c₁ κ P := by
   revert c₁
   rw [← commRingObjObj_eq_sheafCommRingObj J f.inverseImage O]
   intro c₁ hc₁
-  obtain rfl : c₁ = (f.inverseImage.mapGlobalRingHom (Stacks.underlyingRingSheaf K O)).comp c :=
+  obtain rfl : c₁ = ((CategoryTheory.Functor.mapGlobalRingHom f.inverseImage (Stacks.underlyingRingSheaf K O))).comp c :=
     RingHom.ext hc₁
   exact inverseImage_map_evalSystemHom f O κ c P
 
@@ -102,10 +102,10 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 rings.**  The companion of `Stacks.Sheaves.inverseImage_map_evalSystemHom_pullback` for the other
 leg of the equalizer presentation. -/
 theorem inverseImage_map_zeroSystemHom_pullback (κ ν : Type) [Finite κ] [Finite ν] :
-    f.inverseImage.map (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) ≫
         piComparison f.inverseImage (fun _ : ν => Stacks.underlyingRingSheaf K O) =
       piComparison f.inverseImage (fun _ : κ => Stacks.underlyingRingSheaf K O) ≫
-        CommRingObj.zeroSystemHom
+        CategoryTheory.CommRingObj.zeroSystemHom
           (Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)) κ ν := by
   rw [← commRingObjObj_eq_sheafCommRingObj J f.inverseImage O]
   exact inverseImage_map_zeroSystemHom f O κ ν
@@ -132,12 +132,12 @@ theorem inverseImage_evalSystemHom_comp_fSharp
     (c' : Γ →+* (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O'))
     (hc' : ∀ r, c' r = c₁ r ≫ PolynomialSystem.underlyingMap α)
     (P : ν → MvPolynomial κ Γ) :
-    f.inverseImage.map (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) ≫
         piComparison f.inverseImage (fun _ : ν => Stacks.underlyingRingSheaf K O) ≫
         Limits.Pi.map (fun _ : ν => PolynomialSystem.underlyingMap α) =
       piComparison f.inverseImage (fun _ : κ => Stacks.underlyingRingSheaf K O) ≫
         Limits.Pi.map (fun _ : κ => PolynomialSystem.underlyingMap α) ≫
-        CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P := by
+        CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P := by
   have hc : (PolynomialSystem.postcompRingHom α (𝟙_ (Sheaf J (Type w)))).comp c₁ = c' :=
     RingHom.ext fun r => (PolynomialSystem.postcompRingHom_apply α _ (c₁ r)).trans (hc' r).symm
   rw [← hc, reassoc_of% inverseImage_map_evalSystemHom_pullback f O κ c c₁ hc₁ P]
@@ -151,12 +151,12 @@ The companion of `Stacks.Sheaves.inverseImage_evalSystemHom_comp_fSharp` for the
 equalizer presentation. -/
 theorem inverseImage_zeroSystemHom_comp_fSharp
     (α : pullbackCommRingSheaf J f.inverseImage O ⟶ O') (κ ν : Type) [Finite κ] [Finite ν] :
-    f.inverseImage.map (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) ≫
         piComparison f.inverseImage (fun _ : ν => Stacks.underlyingRingSheaf K O) ≫
         Limits.Pi.map (fun _ : ν => PolynomialSystem.underlyingMap α) =
       piComparison f.inverseImage (fun _ : κ => Stacks.underlyingRingSheaf K O) ≫
         Limits.Pi.map (fun _ : κ => PolynomialSystem.underlyingMap α) ≫
-        CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
+        CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
   rw [reassoc_of% inverseImage_map_zeroSystemHom_pullback f O κ ν]
   exact (Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) (PolynomialSystem.zeroSystemHom_comp_piMap α κ ν))

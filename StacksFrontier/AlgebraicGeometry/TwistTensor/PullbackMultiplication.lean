@@ -107,7 +107,7 @@ the unit laws are stated through `twistRS`, `twistUnitRS` and `twistMulRS`.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction PresheafOfModules
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.CommonDegreeTwist
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -546,10 +546,10 @@ theorem twistMulHom_eq_pullbackTwistMul (n m : ℤ) :
   have hinv : inv (pullbackTensorComparison (degreeOpenHom 𝒮 d)
         (twist 𝒮 ((d : ℤ) * n)) (twist 𝒮 ((d : ℤ) * m))) =
       (pullbackTensorModulesIso (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).ι
-        (twistingSheaf 𝒮 ((d : ℤ) * n)) (twistingSheaf 𝒮 ((d : ℤ) * m))).inv :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * m))).inv :=
     IsIso.inv_eq_of_hom_inv_id (pullbackTensorModulesIso
       (AlgebraicGeometry.Proj.degreeOpen 𝒮 d).ι
-      (twistingSheaf 𝒮 ((d : ℤ) * n)) (twistingSheaf 𝒮 ((d : ℤ) * m))).hom_inv_id
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * m))).hom_inv_id
   rw [twistMulHom, pullbackTwistMul, hinv]
   rfl
 

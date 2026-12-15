@@ -38,66 +38,66 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
 /-! ### The Galois module and the abelian stalk -/
 
 section GaloisModule
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
-  (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
+  (sbar : AlgebraicGeometry.GeometricPoint (Spec (.of K)))
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1})
 
 /-- The counit of `continuousGModuleEquivContinuousGAddCommGrp` on underlying abelian groups. -/
 def continuousGModuleCounitAddEquiv {G : Type u} [Group G] [TopologicalSpace G]
-    (E : ContinuousGAddCommGrp.{u, u + 1} G) :
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.V ≃+
+    (E : CategoryTheory.ContinuousGAddCommGrp.{u, u + 1} G) :
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.V ≃+
       E.obj.obj.V :=
-  Iso.addCommGroupIsoToAddEquiv ((ContinuousGAddCommGrp.forget G).mapIso
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).counitIso.app E))
+  Iso.addCommGroupIsoToAddEquiv ((CategoryTheory.ContinuousGAddCommGrp.forget G).mapIso
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).counitIso.app E))
 
 /-- The counit of `continuousGModuleEquivContinuousGAddCommGrp` is equivariant. -/
 theorem continuousGModuleCounitAddEquiv_rho {G : Type u} [Group G] [TopologicalSpace G]
-    (E : ContinuousGAddCommGrp.{u, u + 1} G) (g : G)
-    (v : ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.V) :
+    (E : CategoryTheory.ContinuousGAddCommGrp.{u, u + 1} G) (g : G)
+    (v : ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.V) :
     continuousGModuleCounitAddEquiv E
-        ((((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.ρ
+        ((((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).inverse.obj E).obj.obj.ρ
           g).asHom.hom v) =
       ConcreteCategory.hom (E.obj.obj.ρ g).asHom (continuousGModuleCounitAddEquiv E v) :=
   ConcreteCategory.congr_hom
-    (((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).counitIso.hom.app E).hom.hom.comm
+    (((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1} G).counitIso.hom.app E).hom.hom.comm
       g) v
 
 /-- **The Galois action on the module of Tag 04JQ is the map of Tag 04FN on the abelian stalk**:
 if `τ` extends `σ` and `a` is the automorphism `Spec τ` of the geometric point. -/
-theorem etaleGaloisModuleAddEquivStalk_rho (σ : GeometricPoint.absoluteGaloisGroup sbar)
+theorem etaleGaloisModuleAddEquivStalk_rho (σ : AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup sbar)
     (τ : Gal(sbar.residueField/(Spec (.of K)).residueField (sbar.hom default)))
-    (hτ : ∀ a : GeometricPoint.separableClosure sbar,
+    (hτ : ∀ a : AlgebraicGeometry.GeometricPoint.separableClosure sbar,
       (σ a : sbar.residueField) = τ (a : sbar.residueField))
-    (a : GeometricPoint.Hom sbar sbar) (ha : a.hom = Spec.map (CommRingCat.ofHom τ.toRingHom))
-    (w : (etaleGaloisModule.{u, u + 1} B K hK sbar F).obj.obj.V) :
-    etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar F
-        (ConcreteCategory.hom ((etaleGaloisModule.{u, u + 1} B K hK sbar F).obj.obj.ρ σ).asHom w) =
-      ConcreteCategory.hom ((geometricPointStalkMap B (Spec (.of K)) hK a
+    (a : AlgebraicGeometry.GeometricPoint.Hom sbar sbar) (ha : a.hom = Spec.map (CommRingCat.ofHom τ.toRingHom))
+    (w : (AlgebraicGeometry.etaleGaloisModule.{u, u + 1} B K hK sbar F).obj.obj.V) :
+    AlgebraicGeometry.etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar F
+        (ConcreteCategory.hom ((AlgebraicGeometry.etaleGaloisModule.{u, u + 1} B K hK sbar F).obj.obj.ρ σ).asHom w) =
+      ConcreteCategory.hom ((AlgebraicGeometry.geometricPointStalkMap B (Spec (.of K)) hK a
         AddCommGrpCat.{u + 1}).app F.obj)
-        (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar F w) := by
-  have hfib : PreservesColimitsOfShape (geometricPointFiber B (Spec (.of K)) hK sbar).Elementsᵒᵖ
+        (AlgebraicGeometry.etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar F w) := by
+  have hfib : PreservesColimitsOfShape (AlgebraicGeometry.geometricPointFiber B (Spec (.of K)) hK sbar).Elementsᵒᵖ
       (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
-    forget_preservesFiberColimits.{u, u + 1} B (Spec (.of K)) hK sbar
-  change ConcreteCategory.hom ((abelianEtaleStalkForgetIso.{u, u + 1} B (Spec (.of K)) hK
-      sbar).hom.app F) (ConcreteCategory.hom (etaleStalkSmul.{u, u + 1} B K hK sbar
-        (abelianEtaleSheafOfSets.{u, u + 1} B K hK F) σ) w) =
-    ConcreteCategory.hom ((geometricPointStalkMap B (Spec (.of K)) hK a
+    AlgebraicGeometry.forget_preservesFiberColimits.{u, u + 1} B (Spec (.of K)) hK sbar
+  change ConcreteCategory.hom ((AlgebraicGeometry.abelianEtaleStalkForgetIso.{u, u + 1} B (Spec (.of K)) hK
+      sbar).hom.app F) (ConcreteCategory.hom (AlgebraicGeometry.etaleStalkSmul.{u, u + 1} B K hK sbar
+        (AlgebraicGeometry.abelianEtaleSheafOfSets.{u, u + 1} B K hK F) σ) w) =
+    ConcreteCategory.hom ((AlgebraicGeometry.geometricPointStalkMap B (Spec (.of K)) hK a
       AddCommGrpCat.{u + 1}).app F.obj)
-      (ConcreteCategory.hom ((abelianEtaleStalkForgetIso.{u, u + 1} B (Spec (.of K)) hK
+      (ConcreteCategory.hom ((AlgebraicGeometry.abelianEtaleStalkForgetIso.{u, u + 1} B (Spec (.of K)) hK
         sbar).hom.app F) w)
-  rw [etaleStalkSmul_eq_geometricPointStalkMap.{u, u + 1} B K hK sbar _ σ τ hτ a ha]
-  have hpre := geometricPointStalkMap_preservesColimitIso B (Spec (.of K)) hK
+  rw [AlgebraicGeometry.etaleStalkSmul_eq_geometricPointStalkMap.{u, u + 1} B K hK sbar _ σ τ hτ a ha]
+  have hpre := AlgebraicGeometry.geometricPointStalkMap_preservesColimitIso B (Spec (.of K)) hK
     (CategoryTheory.forget AddCommGrpCat.{u + 1}) a F.obj
   let P := preservesColimitIso (CategoryTheory.forget AddCommGrpCat.{u + 1})
-    ((Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK sbar)).op ⋙ F.obj)
-  let g := (geometricPointStalkMap B (Spec (.of K)) hK a AddCommGrpCat.{u + 1}).app F.obj
-  let g' := (geometricPointStalkMap B (Spec (.of K)) hK a (Type (u + 1))).app
+    ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of K)) hK sbar)).op ⋙ F.obj)
+  let g := (AlgebraicGeometry.geometricPointStalkMap B (Spec (.of K)) hK a AddCommGrpCat.{u + 1}).app F.obj
+  let g' := (AlgebraicGeometry.geometricPointStalkMap B (Spec (.of K)) hK a (Type (u + 1))).app
     (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1})
   have h1 : ∀ z, ConcreteCategory.hom P.hom
       (ConcreteCategory.hom ((CategoryTheory.forget AddCommGrpCat.{u + 1}).map g) z) =
@@ -121,62 +121,62 @@ end GaloisModule
 
 section SiteAb
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian stalk at `x` of a sheaf on the bounded site, read on Mathlib's site, is its
 stalk at `x`. -/
-def sheafEquivFunctorSheafFiberIsoAb (x : GeometricPoint S) :
-    (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor ⋙
+def sheafEquivFunctorSheafFiberIsoAb (x : AlgebraicGeometry.GeometricPoint S) :
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor ⋙
         (pointSmallEtale x.hom).sheafFiber (A := AddCommGrpCat.{u + 1}) ≅
-      (geometricPointSitePoint B S hS x).sheafFiber :=
-  sheafFiberIsoOfAdjOfFiberIso (geometricPointSitePoint B S hS x) (pointSmallEtale x.hom)
-    (SmallEtale.toEtaleSite B S hS) (toEtaleSiteFiberIso B S hS x)
-    (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).toAdjunction
+      (AlgebraicGeometry.geometricPointSitePoint B S hS x).sheafFiber :=
+  AlgebraicGeometry.sheafFiberIsoOfAdjOfFiberIso (AlgebraicGeometry.geometricPointSitePoint B S hS x) (pointSmallEtale x.hom)
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) (AlgebraicGeometry.toEtaleSiteFiberIso B S hS x)
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).toAdjunction
 
 /-- The inverse of `sheafEquivFunctorSheafFiberIsoAb` sends the image in the stalk of a section
 over `U` at a point `y` of the fibre to the image, in the stalk on Mathlib's site, of the
 corresponding section of the sheaf transported along `SmallEtale.sheafEquiv`. -/
-theorem toPresheafFiber_sheafEquivFunctorSheafFiberIsoAb_inv (x : GeometricPoint S)
-    (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1})
-    (U : SmallEtale B S hS) (y : (geometricPointFiber B S hS x).obj U) :
-    (geometricPointSitePoint B S hS x).toPresheafFiber U y F.obj ≫
+theorem toPresheafFiber_sheafEquivFunctorSheafFiberIsoAb_inv (x : AlgebraicGeometry.GeometricPoint S)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1})
+    (U : AlgebraicGeometry.SmallEtale B S hS) (y : (AlgebraicGeometry.geometricPointFiber B S hS x).obj U) :
+    (AlgebraicGeometry.geometricPointSitePoint B S hS x).toPresheafFiber U y F.obj ≫
         (sheafEquivFunctorSheafFiberIsoAb B S hS x).inv.app F =
-      ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unit.app F).hom.app (op U) ≫
-        (pointSmallEtale x.hom).toPresheafFiber ((SmallEtale.toEtaleSite B S hS).obj U)
-          ((toEtaleSiteFiberIso B S hS x).inv.app U y)
-          ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F).obj :=
-  (congrArg ((geometricPointSitePoint B S hS x).toPresheafFiber U y F.obj ≫ ·)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unit.app F).hom.app (op U) ≫
+        (pointSmallEtale x.hom).toPresheafFiber ((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj U)
+          ((AlgebraicGeometry.toEtaleSiteFiberIso B S hS x).inv.app U y)
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F).obj :=
+  (congrArg ((AlgebraicGeometry.geometricPointSitePoint B S hS x).toPresheafFiber U y F.obj ≫ ·)
       (Category.id_comp _)).symm.trans
-    (toPresheafFiber_sheafFiberIsoOfAdjOfFiberIso_inv (geometricPointSitePoint B S hS x)
-      (pointSmallEtale x.hom) (SmallEtale.toEtaleSite B S hS)
-      (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).toAdjunction
-      (toEtaleSiteFiberIso B S hS x) F U y)
+    (AlgebraicGeometry.toPresheafFiber_sheafFiberIsoOfAdjOfFiberIso_inv (AlgebraicGeometry.geometricPointSitePoint B S hS x)
+      (pointSmallEtale x.hom) (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS)
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).toAdjunction
+      (AlgebraicGeometry.toEtaleSiteFiberIso B S hS x) F U y)
 
 /-- Naturality of the abelian stalk comparison in the geometric point. -/
-theorem sheafEquivFunctorSheafFiberIsoAb_inv_naturality {x y : GeometricPoint S}
-    (a : GeometricPoint.Hom x y) (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :
+theorem sheafEquivFunctorSheafFiberIsoAb_inv_naturality {x y : AlgebraicGeometry.GeometricPoint S}
+    (a : AlgebraicGeometry.GeometricPoint.Hom x y) (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :
     (sheafEquivFunctorSheafFiberIsoAb B S hS y).inv.app F ≫
-        (smallEtalePointHom S a).sheafFiber.app
-          ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F) =
-      (geometricPointStalkMap B S hS a AddCommGrpCat.{u + 1}).app F.obj ≫
+        (AlgebraicGeometry.smallEtalePointHom S a).sheafFiber.app
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F) =
+      (AlgebraicGeometry.geometricPointStalkMap B S hS a AddCommGrpCat.{u + 1}).app F.obj ≫
         (sheafEquivFunctorSheafFiberIsoAb B S hS x).inv.app F := by
-  refine (geometricPointSitePoint B S hS y).presheafFiber_hom_ext (fun U z => ?_)
-  let L := (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor
+  refine (AlgebraicGeometry.geometricPointSitePoint B S hS y).presheafFiber_hom_ext (fun U z => ?_)
+  let L := (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor
   have h2 := (pointSmallEtale y.hom).toPresheafFiber_presheafFiberDesc
     (A := AddCommGrpCat.{u + 1}) (P := (L.obj F).obj)
     (fun V v => (pointSmallEtale x.hom).toPresheafFiber V
-      ((smallEtalePointHom S a).hom.app V v) (L.obj F).obj)
+      ((AlgebraicGeometry.smallEtalePointHom S a).hom.app V v) (L.obj F).obj)
     (fun V W g v => ((pointSmallEtale x.hom).toPresheafFiber_w g _ _).trans (by congr 1))
-    ((SmallEtale.toEtaleSite B S hS).obj U) ((toEtaleSiteFiberIso B S hS y).inv.app U z)
+    ((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj U) ((AlgebraicGeometry.toEtaleSiteFiberIso B S hS y).inv.app U z)
   have hl := (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ (smallEtalePointHom S a).sheafFiber.app (L.obj F))
+    ((congrArg (· ≫ (AlgebraicGeometry.smallEtalePointHom S a).sheafFiber.app (L.obj F))
       (toPresheafFiber_sheafEquivFunctorSheafFiberIsoAb_inv B S hS y F U z)).trans
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) h2)))
   have hr := (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ (sheafEquivFunctorSheafFiberIsoAb B S hS x).inv.app F)
-      (colimit.ι_pre ((Functor.Elements.π (geometricPointFiber B S hS x)).op ⋙
-        F.obj) (neighborhoodFunctor B S hS a).op
-        (op ((geometricPointFiber B S hS y).elementsMk U z)))).trans
+      (colimit.ι_pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS x)).op ⋙
+        F.obj) (AlgebraicGeometry.neighborhoodFunctor B S hS a).op
+        (op ((AlgebraicGeometry.geometricPointFiber B S hS y).elementsMk U z)))).trans
     (toPresheafFiber_sheafEquivFunctorSheafFiberIsoAb_inv B S hS x F U _))
   refine hl.trans (Eq.trans ?_ hr.symm)
   congr 2
@@ -184,42 +184,42 @@ theorem sheafEquivFunctorSheafFiberIsoAb_inv_naturality {x y : GeometricPoint S}
 /-- **The abelian stalk comparison of the two small étale sites, for sheaves on Mathlib's
 site**: the stalk at `x` of an abelian sheaf on Mathlib's small étale site is the stalk at `x` of
 its restriction to the bounded site. -/
-def pointSmallEtaleSheafFiberIsoAb (x : GeometricPoint S) :
+def pointSmallEtaleSheafFiberIsoAb (x : AlgebraicGeometry.GeometricPoint S) :
     (pointSmallEtale x.hom).sheafFiber (A := AddCommGrpCat.{u + 1}) ≅
-      (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse ⋙
-        (geometricPointSitePoint B S hS x).sheafFiber :=
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse ⋙
+        (AlgebraicGeometry.geometricPointSitePoint B S hS x).sheafFiber :=
   (Functor.leftUnitor _).symm ≪≫
-    Functor.isoWhiskerRight (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).counitIso.symm _ ≪≫
+    Functor.isoWhiskerRight (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).counitIso.symm _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (sheafEquivFunctorSheafFiberIsoAb B S hS x)
 
 /-- The component at `F` of `pointSmallEtaleSheafFiberIsoAb` is the stalk of the inverse counit
 of `SmallEtale.sheafEquiv` at `F` followed by the component of
 `sheafEquivFunctorSheafFiberIsoAb`. -/
-theorem pointSmallEtaleSheafFiberIsoAb_hom_app (x : GeometricPoint S)
+theorem pointSmallEtaleSheafFiberIsoAb_hom_app (x : AlgebraicGeometry.GeometricPoint S)
     (F : Sheaf (smallEtaleTopology S) AddCommGrpCat.{u + 1}) :
     (pointSmallEtaleSheafFiberIsoAb B S hS x).hom.app F =
       (pointSmallEtale x.hom).sheafFiber.map
-          ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).counitIso.inv.app F) ≫
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).counitIso.inv.app F) ≫
         (sheafEquivFunctorSheafFiberIsoAb B S hS x).hom.app
-          ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj F) := by
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj F) := by
   simp [pointSmallEtaleSheafFiberIsoAb]
 
 /-- Naturality in the geometric point of `pointSmallEtaleSheafFiberIsoAb`. -/
-theorem pointSmallEtaleSheafFiberIsoAb_hom_naturality {x y : GeometricPoint S}
-    (a : GeometricPoint.Hom x y) (F : Sheaf (smallEtaleTopology S) AddCommGrpCat.{u + 1}) :
+theorem pointSmallEtaleSheafFiberIsoAb_hom_naturality {x y : AlgebraicGeometry.GeometricPoint S}
+    (a : AlgebraicGeometry.GeometricPoint.Hom x y) (F : Sheaf (smallEtaleTopology S) AddCommGrpCat.{u + 1}) :
     (pointSmallEtaleSheafFiberIsoAb B S hS y).hom.app F ≫
-        (geometricPointStalkMap B S hS a AddCommGrpCat.{u + 1}).app
-          ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj F).obj =
-      (smallEtalePointHom S a).sheafFiber.app F ≫
+        (AlgebraicGeometry.geometricPointStalkMap B S hS a AddCommGrpCat.{u + 1}).app
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj F).obj =
+      (AlgebraicGeometry.smallEtalePointHom S a).sheafFiber.app F ≫
         (pointSmallEtaleSheafFiberIsoAb B S hS x).hom.app F := by
-  let E := SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}
   have h1 := sheafEquivFunctorSheafFiberIsoAb_inv_naturality B S hS a (E.inverse.obj F)
   have e1 := (Iso.inv_comp_eq ((sheafEquivFunctorSheafFiberIsoAb B S hS y).app
     (E.inverse.obj F))).1 h1
   have h1' := ((Iso.eq_comp_inv ((sheafEquivFunctorSheafFiberIsoAb B S hS x).app
     (E.inverse.obj F))).1 (e1.trans (Category.assoc _ _ _).symm)).symm
-  have h2 := ((smallEtalePointHom S a).sheafFiber (A := AddCommGrpCat.{u + 1})).naturality
+  have h2 := ((AlgebraicGeometry.smallEtalePointHom S a).sheafFiber (A := AddCommGrpCat.{u + 1})).naturality
     (E.counitIso.inv.app F)
   rw [pointSmallEtaleSheafFiberIsoAb_hom_app, pointSmallEtaleSheafFiberIsoAb_hom_app]
   exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h1').trans
@@ -231,31 +231,31 @@ end SiteAb
 
 section PullbackAb
 
-variable {X X' : Scheme.{u}} (g : X' ⟶ X) {s t : GeometricPoint X'} (a : GeometricPoint.Hom s t)
+variable {X X' : Scheme.{u}} (g : X' ⟶ X) {s t : AlgebraicGeometry.GeometricPoint X'} (a : AlgebraicGeometry.GeometricPoint.Hom s t)
 
 /-- **The stalk of an inverse image of abelian sheaves is natural in the geometric point.** -/
 theorem smallEtalePointHom_sheafFiber_comp_smallEtaleStalkPullbackAbIso_inv
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}) :
-    (smallEtalePointHom X (a.map g)).sheafFiber.app F ≫
+    (AlgebraicGeometry.smallEtalePointHom X (a.map g)).sheafFiber.app F ≫
         (smallEtaleStalkPullbackAbIso g s.hom).inv.app F =
       (smallEtaleStalkPullbackAbIso g t.hom).inv.app F ≫
-        (smallEtalePointHom X' a).sheafFiber.app ((smallEtalePullbackAb g).obj F) := by
+        (AlgebraicGeometry.smallEtalePointHom X' a).sheafFiber.app ((smallEtalePullbackAb g).obj F) := by
   refine Point.presheafFiber_hom_ext _ (fun W v => ?_)
   have h₁ : (Scheme.pointSmallEtale (t.hom ≫ g)).toPresheafFiber W v F.obj ≫
-      (smallEtalePointHom X (a.map g)).sheafFiber.app F =
+      (AlgebraicGeometry.smallEtalePointHom X (a.map g)).sheafFiber.app F =
         (Scheme.pointSmallEtale (s.hom ≫ g)).toPresheafFiber W
-          ((smallEtalePointHom X (a.map g)).hom.app W v) F.obj := by
+          ((AlgebraicGeometry.smallEtalePointHom X (a.map g)).hom.app W v) F.obj := by
     change _ ≫ Point.presheafFiberDesc (A := AddCommGrpCat.{u + 1}) _ _ _ = _
     exact Point.toPresheafFiber_presheafFiberDesc _ _ _ _ _
   have h₂ := toPresheafFiber_comp_smallEtaleStalkPullbackAbIso_inv g s.hom F W
-    ((smallEtalePointHom X (a.map g)).hom.app W v)
+    ((AlgebraicGeometry.smallEtalePointHom X (a.map g)).hom.app W v)
   have h₃ := toPresheafFiber_comp_smallEtaleStalkPullbackAbIso_inv g t.hom F W v
   have h₄ : (Scheme.pointSmallEtale t.hom).toPresheafFiber ((smallEtaleBaseChange g).obj W)
       ((pointSmallEtaleComapFiberIso g t.hom).hom.app W v)
       ((smallEtalePullbackAb g).obj F).obj ≫
-        (smallEtalePointHom X' a).sheafFiber.app ((smallEtalePullbackAb g).obj F) =
+        (AlgebraicGeometry.smallEtalePointHom X' a).sheafFiber.app ((smallEtalePullbackAb g).obj F) =
       (Scheme.pointSmallEtale s.hom).toPresheafFiber ((smallEtaleBaseChange g).obj W)
-        ((smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
+        ((AlgebraicGeometry.smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g t.hom).hom.app W v))
         ((smallEtalePullbackAb g).obj F).obj := by
     change _ ≫ Point.presheafFiberDesc (A := AddCommGrpCat.{u + 1}) _ _ _ = _

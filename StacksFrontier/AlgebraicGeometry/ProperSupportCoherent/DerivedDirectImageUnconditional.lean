@@ -74,16 +74,16 @@ The dévissage `derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp`
   ega "III 3.2.4" "special case",
   ega "III 4.1.10" "more general", sga "6 0 3.1" "partial", sga "6 III 2.2.1" "special case"]
 theorem derivedCategoryBBounded_derivedPushforward_of_properSupp {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsNoetherian S] [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) :=
   derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp f E hcoh hsupp
-    _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
+    ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
     a b hGE hLE
 
 end Stacks.AlgebraicGeometry.ProperSupportCoherent

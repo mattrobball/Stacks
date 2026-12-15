@@ -26,11 +26,13 @@ transported action, with `P` the direct image of sheaves of sets followed by sec
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite Functor
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite Functor
 
 universe w t v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -51,8 +53,8 @@ theorem idealSetInclusion_prodMap_moduleSMulHom
     prod.map (idealSetInclusion R I) (𝟙 _) ≫ moduleSMulHom R G =
       terminal.from _ ≫ moduleZeroHom R G := by
   refine hom_ext_sections (fun X s => ?_)
-  rw [← prodObjMk_map_fst_map_snd (P := sectionsFunctor J X) s, Functor.map_comp_apply,
-    Functor.map_comp_apply, map_prodMap_apply, map_fst_prodObjMk, map_snd_prodObjMk,
+  rw [← Functor.prodObjMk_map_fst_map_snd (P := sectionsFunctor J X) s, Functor.map_comp_apply,
+    Functor.map_comp_apply, Functor.map_prodMap_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk,
     sectionsFunctor_map_moduleSMulHom, sectionsFunctor_map_moduleZeroHom]
   set a := (sectionsFunctor J X).map prod.fst s
   exact hI X _ a.property _
@@ -65,12 +67,13 @@ theorem moduleSMulObj_map_idealSetInclusion_of_smul_eq_zero
     (hI : ∀ (X : Cᵒᵖ) (r : R.obj.obj X), r ∈ I.obj X → ∀ q : G.val.obj X, r • q = 0)
     (k : P.obj (moduleSheaf R I.toSheafOfModules)) (x : P.obj (moduleSheaf R G)) :
     moduleSMulObj R G P (P.map (idealSetInclusion R I) k) x = moduleZeroObj R G P := by
-  have h1 : prodObjMk (P := P) (P.map (idealSetInclusion R I) k) x =
-      P.map (prod.map (idealSetInclusion R I) (𝟙 _)) (prodObjMk k x) := by
-    rw [map_prodMap_apply, map_fst_prodObjMk, map_snd_prodObjMk, P.map_id, types_id_apply]
+  have h1 : Functor.prodObjMk (P := P) (P.map (idealSetInclusion R I) k) x =
+      P.map (prod.map (idealSetInclusion R I) (𝟙 _)) (Functor.prodObjMk k x) := by
+    rw [Functor.map_prodMap_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk, P.map_id, types_id_apply]
   rw [moduleSMulObj, h1, ← Functor.map_comp_apply,
     idealSetInclusion_prodMap_moduleSMulHom R G I hI, Functor.map_comp_apply, moduleZeroObj]
   congr 1
   exact Subsingleton.elim _ _
 
 end CategoryTheory.Sheaf
+end Stacks

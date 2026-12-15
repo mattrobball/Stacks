@@ -51,15 +51,17 @@ statement below has no hypothesis beyond the source's.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) (G : Type v) [Group G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) (G : Type v) [Group G]
 
 /-- An action of an abstract group on a scheme over `S` *acts freely on nonempty points* when
 it is free on the `T`-valued points of the scheme for every scheme `T` over `S` with nonempty
@@ -87,7 +89,7 @@ theorem actsNontriviallyOnFixedResidueFields_of_actsFreelyOnNonemptyPoints
   apply Over.OverMorphism.ext
   change U.left.fromSpecResidueField x ≫ (a g).asIso.hom.left = U.left.fromSpecResidueField x
   have h := ((a g).asIso.hom.left).SpecMap_residueFieldMap_fromSpecResidueField x
-  rw [hres, Scheme.residueFieldCongr_fromSpecResidueField hx] at h
+  rw [hres, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hx] at h
   exact h.symm
 
 /-- An action of an abstract group on a scheme over `S` with residue-field-faithful stabilizers
@@ -116,7 +118,7 @@ theorem actsFreelyOnNonemptyPoints_of_actsNontriviallyOnFixedResidueFields
       (RingHom.injective (x.left.residueFieldMap t).hom)
   have hres : (a d).asIso.hom.left.residueFieldMap (x.left t) ≫ x.left.residueFieldMap t =
       (U.left.residueFieldCongr hbase).hom ≫ x.left.residueFieldMap t := by
-    rw [← Scheme.residueFieldMap_comp, Scheme.Hom.residueFieldMap_congr hfixl t]
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr hfixl t]
     rfl
   have hd1 : d = 1 := by
     by_contra hne
@@ -156,3 +158,4 @@ theorem isAlgebraicSpace_actionQuotient_of_actsFreelyOnNonemptyPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

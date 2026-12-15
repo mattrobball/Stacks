@@ -120,9 +120,10 @@ Comparison with condition (4) uses three further inputs.
 * [Stacks Project, Tag 0GC7](https://stacks.math.columbia.edu/tag/0GC7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -141,10 +142,11 @@ theorem finiteTypeOnReductionsProperty_iff {R₁ R₂ : Type u} [CommRing R₁] 
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GC7, condition (4).** A morphism of fppf sheaves on the big fppf site of `S` is
 *locally of finite type on reductions* when every morphism between a reduction of its source and
@@ -203,7 +205,7 @@ abbrev IsLocallyOfFiniteTypeOnReductionsOfTargetCover : Prop :=
     (∃ (J : Type (u + 1)) (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y),
       IsAffineEtaleCover B S hS V v ∧
         ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS)
-          (w : ∀ i, U i ⟶ pullback (v j) f),
+          (w : ∀ i, U i ⟶ Limits.pullback (v j) f),
           IsAffineEtaleCover B S hS U w ∧
             ∀ i, IsLocallyOfFiniteTypeOnReductions B S hS (w i ≫ pullback.fst (v j) f)) →
     IsLocallyOfFiniteTypeOnReductions B S hS f
@@ -234,7 +236,7 @@ one, so the derivation cannot be made here. -/
 theorem isLocallyOfFiniteTypeOnReductions_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyCountablyIndexed B S hS X) (hY : IsLocallyCountablyIndexed B S hS Y)
     (hpb : ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f))
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f))
     (hasc : ChartPropertyAscendsAlongAffineEtale B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible
       TopologicalRing.FiniteTypeOnReductionsProperty)
@@ -288,3 +290,4 @@ theorem isLocallyOfFiniteTypeOnReductions_tfae {X Y : FppfSheaf B S hS} (f : X �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

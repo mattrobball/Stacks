@@ -68,7 +68,7 @@ public theorem associatedNumericalType_spec_and_genus (n : ℕ)
         (S.specialFiberComponentWeight (e i) : ℤ)) ∧
       (∀ i, (S.associatedNumericalType n e).componentGenus i =
         (S.specialFiberComponentGenus (e i) : ℤ))) ∧
-    (S.associatedNumericalType n e).genus = (genus S.C_to_K : ℤ) :=
+    (S.associatedNumericalType n e).genus = (AlgebraicGeometry.genus S.C_to_K : ℤ) :=
   ⟨S.associatedNumericalType_spec n e, by
     exact_mod_cast (S.cast_genus_associatedNumericalType n e).trans
       S.cast_genus_eq_one_add_sum_specialFiberComponent.symm⟩

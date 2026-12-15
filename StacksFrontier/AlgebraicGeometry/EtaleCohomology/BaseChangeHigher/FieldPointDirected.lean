@@ -29,12 +29,14 @@ directed sets implies the one for cofiltered diagrams.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A property passing to directed limits passes to cofiltered limits.** Let `P` be a property
 of schemes over `B` which holds at the limit of every directed inverse system of quasi-compact
@@ -44,11 +46,11 @@ stage. Then it holds at the limit of every small cofiltered diagram of such sche
 By Deligne's lemma the filtered category `Iᵒᵖ` receives a final functor `F : α ⥤ Iᵒᵖ` from a
 directed partial order `α`, so `F.leftOp : αᵒᵖ ⥤ I` is initial and the limit cone of `D`
 restricts to a limit cone of `F.leftOp ⋙ D`, with the same cone point. -/
-public theorem limit_property_of_isCofiltered {B : Scheme.{u}}
-    (P : ∀ Y : Scheme.{u}, (Y ⟶ B) → Prop)
+public theorem limit_property_of_isCofiltered {B : AlgebraicGeometry.Scheme.{u}}
+    (P : ∀ Y : AlgebraicGeometry.Scheme.{u}, (Y ⟶ B) → Prop)
     (hLimit : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
-      (D : Iᵒᵖ ⥤ Scheme.{u})
-      [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+      [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
       [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
       (c : Cone D) (_ : IsLimit c)
       [CompactSpace c.pt] [QuasiSeparatedSpace c.pt]
@@ -56,8 +58,8 @@ public theorem limit_property_of_isCofiltered {B : Scheme.{u}}
       (∀ {i j : Iᵒᵖ} (a : i ⟶ j), D.map a ≫ fi j = fi i) →
       (∀ i, c.π.app i ≫ fi i = f) →
       (∀ i, P (D.obj i) (fi i)) → P c.pt f)
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (a : i ⟶ j), IsAffineHom (D.map a)]
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (c : Cone D) (hc : IsLimit c) [CompactSpace c.pt] [QuasiSeparatedSpace c.pt]
     (f : c.pt ⟶ B) (fi : ∀ i, D.obj i ⟶ B)
@@ -72,8 +74,8 @@ public theorem limit_property_of_isCofiltered {B : Scheme.{u}}
     exact ⟨k, leOfHom f, leOfHom g⟩⟩
   have : Nonempty α := IsFiltered.nonempty
   have : F.leftOp.Initial := inferInstance
-  have : ∀ {i j : αᵒᵖ} (a : i ⟶ j), IsAffineHom ((F.leftOp ⋙ D).map a) :=
-    fun a => inferInstanceAs (IsAffineHom (D.map (F.leftOp.map a)))
+  have : ∀ {i j : αᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom ((F.leftOp ⋙ D).map a) :=
+    fun a => inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map (F.leftOp.map a)))
   have : ∀ i, CompactSpace ((F.leftOp ⋙ D).obj i) :=
     fun i => inferInstanceAs (CompactSpace (D.obj (F.leftOp.obj i)))
   have : ∀ i, QuasiSeparatedSpace ((F.leftOp ⋙ D).obj i) :=
@@ -104,14 +106,14 @@ The limit hypothesis is the source's, for directed inverse systems; it is reduce
 `AlgebraicGeometry.limit_property_of_isCofiltered`. The `[Nonempty T]` hypothesis is necessary,
 as recorded at `AlgebraicGeometry.exists_field_point`. -/
 @[stacks 0F06 "the limit hypothesis for directed inverse systems, as in the source"]
-public theorem exists_field_point_of_isDirected {T : Scheme.{u}} [Nonempty T] [CompactSpace T]
-    [QuasiSeparatedSpace T] (P : ∀ X : Scheme.{u}, (X ⟶ T) → Prop)
-    (hThickening : ∀ {X X' : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+public theorem exists_field_point_of_isDirected {T : AlgebraicGeometry.Scheme.{u}} [Nonempty T] [CompactSpace T]
+    [QuasiSeparatedSpace T] (P : ∀ X : AlgebraicGeometry.Scheme.{u}, (X ⟶ T) → Prop)
+    (hThickening : ∀ {X X' : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
       [CompactSpace X'] [QuasiSeparatedSpace X'] (i : X ⟶ X') (f : X' ⟶ T),
       IsThickening i → (P X (i ≫ f) ↔ P X' f))
     (hLimit : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
-      (D : Iᵒᵖ ⥤ Scheme.{u})
-      [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+      [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
       [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
       (c : Cone D) (_ : IsLimit c)
       [CompactSpace c.pt] [QuasiSeparatedSpace c.pt]
@@ -119,7 +121,7 @@ public theorem exists_field_point_of_isDirected {T : Scheme.{u}} [Nonempty T] [C
       (∀ {i j : Iᵒᵖ} (a : i ⟶ j), D.map a ≫ fi j = fi i) →
       (∀ i, c.π.app i ≫ fi i = f) →
       (∀ i, P (D.obj i) (fi i)) → P c.pt f)
-    (hClosedOrOpen : ∀ {X : Scheme.{u}} [CompactSpace X]
+    (hClosedOrOpen : ∀ {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
       [QuasiSeparatedSpace X] (f : X ⟶ T) (J : X.IdealSheafData)
       [CompactSpace J.subscheme] [QuasiSeparatedSpace J.subscheme]
       (V : X.Opens) (_hV : (V : Set X) = (J.support : Set X)ᶜ)
@@ -127,11 +129,12 @@ public theorem exists_field_point_of_isDirected {T : Scheme.{u}} [Nonempty T] [C
       P X f → (P V.toScheme (V.ι ≫ f) ∨
         P J.subscheme (J.subschemeι ≫ f)))
     (hP : P T (𝟙 T)) :
-    ∃ (K : Type u) (_ : Field K) (g : Spec (.of K) ⟶ T),
-      P (Spec (.of K)) g :=
+    ∃ (K : Type u) (_ : Field K) (g : AlgebraicGeometry.Spec (.of K) ⟶ T),
+      P (AlgebraicGeometry.Spec (.of K)) g :=
   exists_field_point P hThickening
     (fun D _ _ _ c hc _ _ f fi hfi hcf hPi =>
       limit_property_of_isCofiltered P hLimit D c hc f fi hfi hcf hPi)
     hClosedOrOpen hP
 
 end AlgebraicGeometry
+end Stacks

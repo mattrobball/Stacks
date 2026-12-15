@@ -111,7 +111,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {C' C D' D : RingedSite.{u, u, u}}
+variable {C' C D' D : AlgebraicGeometry.RingedSite.{u, u, u}}
   [C'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [C.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [D'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -132,8 +132,8 @@ variable {C' C D' D : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf C.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} C.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom C D) (h : RingedToposSiteHom C' C)
-  (f' : RingedToposSiteHom C' D') (g : RingedToposSiteHom D' D)
+  (f : AlgebraicGeometry.RingedToposSiteHom C D) (h : AlgebraicGeometry.RingedToposSiteHom C' C)
+  (f' : AlgebraicGeometry.RingedToposSiteHom C' D') (g : AlgebraicGeometry.RingedToposSiteHom D' D)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf D.O))
       (ComplexShape.up ℤ))]
@@ -152,8 +152,8 @@ variable {C' C D' D : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy (f.comp h)).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf D.O))
       (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites D.J C.J) (hmosh : h.u.IsMorphismOfSites C.J C'.J)
-  (hmosf' : f'.u.IsMorphismOfSites D'.J C'.J) (hmosg : g.u.IsMorphismOfSites D.J D'.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u D.J C.J)) (hmosh : (CategoryTheory.Functor.IsMorphismOfSites h.u C.J C'.J))
+  (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u D'.J C'.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u D.J D'.J))
   (sq : g.comp f' = f.comp h)
   (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf C.O)))
 
@@ -174,15 +174,15 @@ Stacks.Cohomology.DerivedInternalHomBaseChangeOfToposHom.derivedBaseChangeSheafH
 def derivedBaseChangeSheafHomMap :
     (derivedPullback g).obj
         ((derivedPushforward f).obj
-          (((RingedSite.derivedSheafHomBifunctor
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
             C).obj (op K)).obj L)) ⟶
       (derivedPushforward f').obj
-        (((RingedSite.derivedSheafHomBifunctor C').obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor C').obj
             (op ((derivedPullback h).obj K))).obj ((derivedPullback h).obj L)) :=
   derivedBaseChangeMap f h f' g hmosf hmosh hmosf' hmosg sq
-      (((RingedSite.derivedSheafHomBifunctor C).obj (op K)).obj L) ≫
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor C).obj (op K)).obj L) ≫
     (derivedPushforward f').map
-      (RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L)
+      (AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L)
 
 /-- The adjoint characterization of the base change map (Stacks 08JG), for a square of morphisms
 of sites.  Under the derived adjunction
@@ -200,30 +200,30 @@ Stacks.Cohomology.DerivedInternalHomBaseChangeOfToposHom.derivedBaseChangeSheafH
 theorem derivedBaseChangeSheafHomMap_adjoint :
     ((derivedAdjunction f' hmosf').homEquiv
         ((derivedPullback g).obj ((derivedPushforward f).obj
-          (((RingedSite.derivedSheafHomBifunctor
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
             C).obj (op K)).obj L)))
-        (((RingedSite.derivedSheafHomBifunctor C').obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor C').obj
             (op ((derivedPullback h).obj K))).obj ((derivedPullback h).obj L))).symm
         (derivedBaseChangeSheafHomMap f h f' g hmosf hmosh hmosf' hmosg sq K L) =
       (derivedPullbackCompIsoLeft f' g hmosf' hmosg).hom.app
           ((derivedPushforward f).obj
-            (((RingedSite.derivedSheafHomBifunctor
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
               C).obj (op K)).obj L)) ≫
         (derivedPullbackCompIsoRight f h f' g hmosf hmosh sq).inv.app
           ((derivedPushforward f).obj
-            (((RingedSite.derivedSheafHomBifunctor
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
               C).obj (op K)).obj L)) ≫
         (derivedPullback h).map ((derivedAdjunction f hmosf).counit.app
-          (((RingedSite.derivedSheafHomBifunctor
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
             C).obj (op K)).obj L)) ≫
-        RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L := by
+        AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L := by
   refine (Adjunction.homEquiv_naturality_right_symm _ _ _).trans
-    ((congrArg (· ≫ RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L)
+    ((congrArg (· ≫ AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap h hmosh K L)
       (Stacks.CategoryTheory.BaseChange.homEquiv_symm_map
         (derivedAdjunction f hmosf) (derivedAdjunction f' hmosf')
         (derivedPullbackCompIsoLeft f' g hmosf' hmosg)
         (derivedPullbackCompIsoRight f h f' g hmosf hmosh sq)
-        (((RingedSite.derivedSheafHomBifunctor
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
           C).obj (op K)).obj L))).trans ?_)
   simp only [Category.assoc]
 

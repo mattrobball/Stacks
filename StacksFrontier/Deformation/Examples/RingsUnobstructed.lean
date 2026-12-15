@@ -62,10 +62,11 @@ description of `A'/IA'`.
 * [Stacks Project, Tag 0DZH](https://stacks.math.columbia.edu/tag/0DZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -343,3 +344,4 @@ public theorem ringDeformationCategory_isSmooth_of_isLocalCompleteIntersection
 end Deformation.Examples
 
 end
+end Stacks

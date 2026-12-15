@@ -60,10 +60,11 @@ decides the inclusion on either side.
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -82,7 +83,7 @@ theorem nonempty_pullback_iso_free_of_over {Z : Scheme.{u}} (G : Z.Modules) (U :
     Nonempty ((Scheme.Modules.pullback U.ι).obj G ≅ SheafOfModules.free.{u} ι) :=
   h.elim fun e ↦ ⟨((Scheme.Modules.restrictFunctorIsoPullback U.ι).app G).symm ≪≫
     (_root_.Stacks.AlgebraicGeometry.IrreducibleDevissage.restrictFunctorIsoOfOverIso
-      U ι G e).symm ≪≫ _root_.restrictFunctor_obj_free_iso U.ι ι⟩
+      U ι G e).symm ≪≫ restrictFunctor_obj_free_iso U.ι ι⟩
 
 /-- A trivialisation of the pullback of `G` along the inclusion of an open `U`, read as a
 trivialisation of `G.over U`. The passage back is possible because
@@ -107,7 +108,7 @@ theorem nonempty_pullback_iso_free_comp {Z A C : Scheme.{u}} (G : Z.Modules) (ι
   h.elim fun e ↦ ⟨((Scheme.Modules.pullbackComp u v).app G).symm ≪≫
     (Scheme.Modules.pullback u).mapIso e ≪≫
     ((Scheme.Modules.restrictFunctorIsoPullback u).app (SheafOfModules.free.{u} ι)).symm ≪≫
-      _root_.restrictFunctor_obj_free_iso u ι⟩
+      restrictFunctor_obj_free_iso u ι⟩
 
 /-- **Freeness on an open pulls back along an open immersion.** If `Q'` is the pullback of `Q`
 along an open immersion `k` and `Q` is free of rank `n` on `W`, then `Q'` is free of rank `n` on
@@ -315,3 +316,4 @@ theorem freeNearFibreGeneric_of_restrict (f : X ⟶ S) (I : S.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,11 +32,13 @@ locality is stable under infima of morphism properties.
 * [Stacks Project, Tag 02LA](https://stacks.math.columbia.edu/tag/02LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,18 +47,19 @@ target. -/
 @[ega "IV 2.7.1" "more general", sga "1 VIII 5.7" "more general", sga "4 IV 8.5.5"]
 instance isIntegralHom_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      (@IsIntegralHom : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage := by
-  rw [IsIntegralHom.eq_universallyClosed_inf_isAffineHom]
+      (@AlgebraicGeometry.IsIntegralHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  rw [AlgebraicGeometry.IsIntegralHom.eq_universallyClosed_inf_isAffineHom]
   exact .inf _ _
 
 /-- **Stacks Project, Tag 02LA.** Finite morphisms of schemes are fpqc local on the target. -/
 @[ega "II 6.3.10" "more general", sga "4 IV 8.5.5"]
 instance isFinite_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      (@IsFinite : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage := by
-  rw [IsFinite.eq_inf]
+      (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  rw [AlgebraicGeometry.IsFinite.eq_inf]
   exact .inf _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

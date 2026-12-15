@@ -95,7 +95,7 @@ site — are found by instance search at this size, so no instance binder is add
 
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
-open StacksPullbackFactorization
+open _root_.Stacks.StacksPullbackFactorization
 
 noncomputable section
 
@@ -147,7 +147,7 @@ end Stacks.SheafOfModules.FlatRingTransport
 
 namespace AlgebraicGeometry.RingedToposSiteHom
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -163,8 +163,8 @@ This is `Stacks.Sheaves.ToposPullback.isFlat_pullbackModuleObj_of_isFlat` with i
 hypotheses on the functor supplied from the morphism of topoi: left exactness is a field of it,
 and preservation of colimits and of epimorphisms come from its being a left adjoint. -/
 @[sga "4 V 1.7.1" "special case", sga "4 VI 8.6.4" "special case"]
-theorem isFlat_inverseImageModules
-    (φ : MorphismOfTopoi (Sheaf X.J (Type u)) (Sheaf Y.J (Type u)))
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.isFlat_inverseImageModules
+    (φ : Stacks.MorphismOfTopoi (Sheaf X.J (Type u)) (Sheaf Y.J (Type u)))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (hM : Stacks.SheafOfModules.IsFlat (O := Y.O) M) :
     Stacks.SheafOfModules.IsFlat
@@ -186,17 +186,17 @@ inverse images of the structure sheaf; the first factor preserves flatness by
 `isFlat_inverseImageModules` and the second by
 `Stacks.SheafOfModules.FlatRingTransport.isFlat_restrictScalarsEquivalenceOfIso`. -/
 @[sga "4 V 1.7.1" "Case A′ = u⁻¹A", sga "4 V 8.2.9" "special case", sga "4 VI 8.6.4" "special case"]
-theorem isFlat_pullbackTopos_auxHomG (f : RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.isFlat_pullbackTopos_auxHomG (f : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y)
+    (hmos : (Stacks.CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) M) :
-    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (auxTopos f).O)
+    (hM : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) M) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (auxTopos f).O)
       ((auxHomG f).pullbackTopos.obj M) := by
-  refine AlgebraicGeometry.SheafOfModules.IsFlat.of_iso (invRing f)
+  refine Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.of_iso (invRing f)
     ((Stacks.Sheaves.InverseImageExactness.pullbackIsoInverseImageModules f hmos).app M).symm ?_
   exact Stacks.SheafOfModules.FlatRingTransport.isFlat_restrictScalarsEquivalenceOfIso
     ((Stacks.Sheaves.InverseImageExactness.invCommRingIso f hmos).app Y.O) _
-    (isFlat_inverseImageModules (Stacks.Sheaves.InverseImageExactness.toposHom f hmos) M hM)
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.isFlat_inverseImageModules (Stacks.Sheaves.InverseImageExactness.toposHom f hmos) M hM)
 
 open Stacks.Sheaves.DerivedPullback.FlatExtendScalars in
 /-- **Stacks 05VD for the abstract module pullback.**  For a morphism of ringed topoi whose
@@ -207,10 +207,10 @@ This is the geometric half above followed by the change-of-rings half, which is 
 the assembly along `StacksPullbackFactorization.pullbackFactorIso` is
 `isFlat_pullbackTopos_of_isFlat_pullbackTopos_auxHomG` of
 `Stacks.Sheaves.DerivedPullback.FlatExtendScalars`. -/
-theorem pullbackPreservesIsFlat (f : RingedToposSiteHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat (f : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y) :
     Stacks.Sheaves.DerivedPullback.KFlatPullback.PullbackPreservesIsFlat f := fun hmos M hM =>
   isFlat_pullbackTopos_of_isFlat_pullbackTopos_auxHomG f M
-    (isFlat_pullbackTopos_auxHomG f hmos M hM)
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.isFlat_pullbackTopos_auxHomG f hmos M hM)
 
 end AlgebraicGeometry.RingedToposSiteHom
 
@@ -220,12 +220,12 @@ namespace AlgebraicGeometry.RingedToposSiteHom
 reduction of Stacks 0G6R consumes Stacks 05VD, since the source applies it not to `f` but to the
 geometric half of its factorization. -/
 @[sga "4 VI 8.6.4" "special case"]
-theorem pullbackPreservesIsFlatUniv :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlatUniv :
     Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u} := by
   intro X Y _ _ _ _ _ _ f
-  exact pullbackPreservesIsFlat f
+  exact Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat f
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -238,10 +238,10 @@ modules short exact when its third term is flat.
 
 `Stacks.Sheaves.InverseImageExactness.pullbackPreservesShortExact` reduces this to universally
 quantified Stacks 05VD, which is `pullbackPreservesIsFlatUniv`. -/
-theorem pullbackPreservesShortExact (f : RingedToposSiteHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesShortExact (f : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y) :
     Stacks.Sheaves.DerivedPullback.KFlatPullback.PullbackPreservesShortExact f :=
   Stacks.Sheaves.InverseImageExactness.pullbackPreservesShortExact f
-    pullbackPreservesIsFlatUniv.{u}
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlatUniv.{u}
 
 end AlgebraicGeometry.RingedToposSiteHom
 

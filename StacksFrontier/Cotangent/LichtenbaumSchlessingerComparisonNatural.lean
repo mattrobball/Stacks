@@ -55,7 +55,7 @@ variable {A : Type u} {A' : Type u'} {B B' : Type (max u u' v)}
 
 variable (A A' B B') in
 /-- The commutative square of rings `A → A'`, `B → B'`. -/
-def algebraSquare : CommAlgCat.AlgebraSquare.{u, v, u'} A A' (CommAlgCat.of A B)
+def _root_.Stacks.Algebra.Presentation.algebraSquare : Stacks.CommAlgCat.AlgebraSquare.{u, v, u'} A A' (CommAlgCat.of A B)
     (CommAlgCat.of A' B') where
   base := algebraMap A A'
   map := algebraMap B B'
@@ -66,226 +66,226 @@ def algebraSquare : CommAlgCat.AlgebraSquare.{u, v, u'} A A' (CommAlgCat.of A B)
 variable (A A' B B') in
 /-- **The map of cotangent complexes `L_{B/A} → L_{B'/A'}`** of the square, lifted to the module
 universe of the Lichtenbaum–Schlessinger complexes. -/
-def cotangentComplexULiftSquareMap : cotangentComplexULift.{u, max u' v, w} A B ⟶
+def _root_.Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap : Stacks.Algebra.Presentation.cotangentComplexULift.{u, max u' v, w} A B ⟶
     ((ModuleCat.restrictScalars (algebraMap B B')).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj (cotangentComplexULift.{u', max u v, w} A' B') :=
+      (ComplexShape.up ℤ)).obj (Stacks.Algebra.Presentation.cotangentComplexULift.{u', max u v, w} A' B') :=
   ((ModuleCat.uliftFunctor.{w} B).mapHomologicalComplex (ComplexShape.up ℤ)).map
-    (CommAlgCat.squareCotangentComplexMap.{u, v, u'} (algebraSquare A A' B B'))
+    (Stacks.CommAlgCat.squareCotangentComplexMap.{u, v, u'} (Stacks.Algebra.Presentation.algebraSquare A A' B B'))
 
 variable (A B) in
 /-- The two universe lifts of the cotangent complex used here. -/
-def cotangentComplexULiftIso : cotangentComplexULift.{u, max u' v, w} A B ≅
-    cotangentComplexULift.{u, max u' v, max u' w} A B :=
+def _root_.Stacks.Algebra.Presentation.cotangentComplexULiftIso : Stacks.Algebra.Presentation.cotangentComplexULift.{u, max u' v, w} A B ≅
+    Stacks.Algebra.Presentation.cotangentComplexULift.{u, max u' v, max u' w} A B :=
   HomologicalComplex.Hom.isoOfComponents
     (fun _ => (ULift.moduleEquiv.trans ULift.moduleEquiv.symm).toModuleIso)
     (fun _ _ _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-! ### The choice through `L_{B'/A'}` -/
 
-local notation "𝓊" n => CommAlgCat.standardResolutionSquareMap
-  (algebraSquare A A' B B') (op ⦋n⦌)
+local notation "𝓊" n => Stacks.CommAlgCat.standardResolutionSquareMap
+  (Stacks.Algebra.Presentation.algebraSquare A A' B B') (op ⦋n⦌)
 
 variable {X' T' : Type w}
 
 variable (A B) in
 /-- `P₀ → P'₀ → P'`. -/
-def innerSection (P' : Presentation A' B' X' T') :
-    (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj (op ⦋0⦌) →ₐ[A]
+def _root_.Stacks.Algebra.Presentation.innerSection (P' : Presentation A' B' X' T') :
+    (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj (op ⦋0⦌) →ₐ[A]
       P'.Ring where
-  toRingHom := (lsSection.{u', max u v, w} P').toRingHom.comp (𝓊 0)
+  toRingHom := (Stacks.Algebra.Presentation.lsSection.{u', max u v, w} P').toRingHom.comp (𝓊 0)
   commutes' a := by
-    change lsSection.{u', max u v, w} P' ((𝓊 0) (algebraMap A _ a)) = _
-    rw [CommAlgCat.standardResolutionSquareMap_algebraMap, AlgHom.commutes]
+    change Stacks.Algebra.Presentation.lsSection.{u', max u v, w} P' ((𝓊 0) (algebraMap A _ a)) = _
+    rw [Stacks.CommAlgCat.standardResolutionSquareMap_algebraMap, AlgHom.commutes]
     exact (IsScalarTower.algebraMap_apply A A' P'.Ring a).symm
 
 /-- `innerSection A B P'` sends `p` to the image of `(P₀ → P'₀) p` under `P'₀ → P'`. -/
-theorem innerSection_apply (P' : Presentation A' B' X' T') (p) :
-    innerSection A B P' p = lsSection.{u', max u v, w} P' ((𝓊 0) p) := rfl
+theorem _root_.Stacks.Algebra.Presentation.innerSection_apply (P' : Presentation A' B' X' T') (p) :
+    Stacks.Algebra.Presentation.innerSection A B P' p = Stacks.Algebra.Presentation.lsSection.{u', max u v, w} P' ((𝓊 0) p) := rfl
 
 /-- The composite of `P₁ → P'₁` with `lsBiderivation P'` is `A`-linear. -/
-theorem lsBiderivation_squareMap_smul (P' : Presentation A' B' X' T') (a : A)
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.lsBiderivation_squareMap_smul (P' : Presentation A' B' X' T') (a : A)
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋1⦌)) :
-    lsBiderivation.{u', max u v, w} P' ((𝓊 1) (a • x)) =
-      a • lsBiderivation.{u', max u v, w} P' ((𝓊 1) x) := by
-  rw [Algebra.smul_def, map_mul, CommAlgCat.standardResolutionSquareMap_algebraMap,
-    ← Algebra.smul_def, lsBiderivation_smul]
+    Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' ((𝓊 1) (a • x)) =
+      a • Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' ((𝓊 1) x) := by
+  rw [Algebra.smul_def, map_mul, Stacks.CommAlgCat.standardResolutionSquareMap_algebraMap,
+    ← Algebra.smul_def, Stacks.Algebra.Presentation.lsBiderivation_smul]
   exact algebraMap_smul A' a _
 
 variable (A B) in
 /-- **The relative choice `((P'₀ → P') ∘ (P₀ → P'₀), λ' ∘ (P₁ → P'₁))`**: the composite
 `L_{B/A} → L_{B'/A'} → L'`. -/
-def innerChoice (P' : Presentation A' B' X' T') :
-    LichtenbaumSchlessingerRelativeChoice.{u, u', max u' v, w} A B P' where
-  ψ := innerSection A B P'
+def _root_.Stacks.Algebra.Presentation.innerChoice (P' : Presentation A' B' X' T') :
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerRelativeChoice.{u, u', max u' v, w} A B P' where
+  ψ := Stacks.Algebra.Presentation.innerSection A B P'
   algebraMap_ψ p := by
-    rw [innerSection_apply, algebraMap_lsSection]
-    exact CommAlgCat.standardResolutionSquareMap_augmentation_app (algebraSquare A A' B B') _ p
+    rw [Stacks.Algebra.Presentation.innerSection_apply, Stacks.Algebra.Presentation.algebraMap_lsSection]
+    exact Stacks.CommAlgCat.standardResolutionSquareMap_augmentation_app (Stacks.Algebra.Presentation.algebraSquare A A' B B') _ p
   lam :=
-    { toFun := fun x => lsBiderivation.{u', max u v, w} P' ((𝓊 1) x)
-      map_add' := fun x y => by rw [map_add, lsBiderivation_add]
-      map_smul' := fun a x => lsBiderivation_squareMap_smul P' a x }
+    { toFun := fun x => Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' ((𝓊 1) x)
+      map_add' := fun x y => by rw [map_add, Stacks.Algebra.Presentation.lsBiderivation_add]
+      map_smul' := fun a x => Stacks.Algebra.Presentation.lsBiderivation_squareMap_smul P' a x }
   lam_mul x y := by
-    change lsBiderivation.{u', max u v, w} P' ((𝓊 1) (x * y)) = _
-    rw [map_mul, lsBiderivation_mul, ← CommAlgCat.standardResolutionSquareMap_δ,
-      ← CommAlgCat.standardResolutionSquareMap_δ]
+    change Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' ((𝓊 1) (x * y)) = _
+    rw [map_mul, Stacks.Algebra.Presentation.lsBiderivation_mul, ← Stacks.CommAlgCat.standardResolutionSquareMap_δ,
+      ← Stacks.CommAlgCat.standardResolutionSquareMap_δ]
     rfl
   freeQuotientRelationMap_lam x := by
-    change freeQuotientRelationMap P' (lsBiderivation.{u', max u v, w} P' ((𝓊 1) x)) = _
-    rw [freeQuotientRelationMap_lsBiderivation, ← CommAlgCat.standardResolutionSquareMap_δ,
-      ← CommAlgCat.standardResolutionSquareMap_δ]
+    change Stacks.Algebra.Presentation.freeQuotientRelationMap P' (Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' ((𝓊 1) x)) = _
+    rw [Stacks.Algebra.Presentation.freeQuotientRelationMap_lsBiderivation, ← Stacks.CommAlgCat.standardResolutionSquareMap_δ,
+      ← Stacks.CommAlgCat.standardResolutionSquareMap_δ]
     rfl
 
 /-! ### The two composites are given by the formulas of the source -/
 
 /-- The map `L_{B/A} → L_{B'/A'}` sends the generator `d x` of degree `-n` to `d ((𝓊 n) x)`. -/
-private theorem squareCotangentComplexMap_f_degreeIso_inv (n : ℕ)
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+private theorem _root_.Stacks.Algebra.Presentation.squareCotangentComplexMap_f_degreeIso_inv (n : ℕ)
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋n⦌)) :
-    (CommAlgCat.squareCotangentComplexMap.{u, v, u'} (algebraSquare A A' B B')).f (-(n : ℤ))
-        ((CommAlgCat.cotangentComplex_degreeIso A (CommAlgCat.of A B) n).inv
-          (CommAlgCat.cotangentTermDifferential A (CommAlgCat.of A B) (op ⦋n⦌) x)) =
-      (CommAlgCat.cotangentComplex_degreeIso A' (CommAlgCat.of A' B') n).inv
-        (CommAlgCat.cotangentTermDifferential A' (CommAlgCat.of A' B') (op ⦋n⦌) ((𝓊 n) x)) :=
-  (Iso.hom_inv_id_apply (CommAlgCat.cotangentComplex_degreeIso A' (CommAlgCat.of A' B') n)
+    (Stacks.CommAlgCat.squareCotangentComplexMap.{u, v, u'} (Stacks.Algebra.Presentation.algebraSquare A A' B B')).f (-(n : ℤ))
+        ((Stacks.CommAlgCat.cotangentComplex_degreeIso A (CommAlgCat.of A B) n).inv
+          (Stacks.CommAlgCat.cotangentTermDifferential A (CommAlgCat.of A B) (op ⦋n⦌) x)) =
+      (Stacks.CommAlgCat.cotangentComplex_degreeIso A' (CommAlgCat.of A' B') n).inv
+        (Stacks.CommAlgCat.cotangentTermDifferential A' (CommAlgCat.of A' B') (op ⦋n⦌) ((𝓊 n) x)) :=
+  (Iso.hom_inv_id_apply (Stacks.CommAlgCat.cotangentComplex_degreeIso A' (CommAlgCat.of A' B') n)
     _).symm.trans
-    (congrArg _ (CommAlgCat.squareCotangentComplexMap_differential (algebraSquare A A' B B') n x))
+    (congrArg _ (Stacks.CommAlgCat.squareCotangentComplexMap_differential (Stacks.Algebra.Presentation.algebraSquare A A' B B') n x))
 
 /-- In degree `0`, the map `L_{B/A} → L_{B'/A'}` sends `generatorZero x` to
 `generatorZero ((P₀ → P'₀) x)`. -/
-theorem cotangentComplexULiftSquareMap_generatorZero
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorZero
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋0⦌)) :
-    (cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f 0 (generatorZero x) =
-      generatorZero.{u', max u v, w} ((𝓊 0) x) := by
-  exact congrArg ULift.up (squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 0 x)
+    (Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f 0 (Stacks.Algebra.Presentation.generatorZero x) =
+      Stacks.Algebra.Presentation.generatorZero.{u', max u v, w} ((𝓊 0) x) := by
+  exact congrArg ULift.up (Stacks.Algebra.Presentation.squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 0 x)
 
 /-- In degree `-1`, the map `L_{B/A} → L_{B'/A'}` sends `generatorOne x` to
 `generatorOne ((P₁ → P'₁) x)`. -/
-theorem cotangentComplexULiftSquareMap_generatorOne
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorOne
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋1⦌)) :
-    (cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f (-1) (generatorOne x) =
-      generatorOne.{u', max u v, w} ((𝓊 1) x) := by
-  exact congrArg ULift.up (squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 1 x)
+    (Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f (-1) (Stacks.Algebra.Presentation.generatorOne x) =
+      Stacks.Algebra.Presentation.generatorOne.{u', max u v, w} ((𝓊 1) x) := by
+  exact congrArg ULift.up (Stacks.Algebra.Presentation.squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 1 x)
 
 /-- In degree `-2`, the map `L_{B/A} → L_{B'/A'}` sends `generatorTwo x` to
 `generatorTwo ((P₂ → P'₂) x)`. -/
-theorem cotangentComplexULiftSquareMap_generatorTwo
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorTwo
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋2⦌)) :
-    (cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f (-2) (generatorTwo x) =
-      generatorTwo.{u', max u v, w} ((𝓊 2) x) := by
-  exact congrArg ULift.up (squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 2 x)
+    (Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B').f (-2) (Stacks.Algebra.Presentation.generatorTwo x) =
+      Stacks.Algebra.Presentation.generatorTwo.{u', max u v, w} ((𝓊 2) x) := by
+  exact congrArg ULift.up (Stacks.Algebra.Presentation.squareCotangentComplexMap_f_degreeIso_inv (A' := A') (B' := B') 2 x)
 
 /-- The maps `P₂ → P'₂` and `P₁ → P'₁` intertwine `CommAlgCat.faceSumTwo`. -/
-theorem faceSumTwo_squareMap
-    (g : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.faceSumTwo_squareMap
+    (g : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋2⦌)) :
-    CommAlgCat.faceSumTwo A' (CommAlgCat.of A' B') ((𝓊 2) g) =
-      (𝓊 1) (CommAlgCat.faceSumTwo A (CommAlgCat.of A B) g) := by
-  rw [CommAlgCat.faceSumTwo_apply, CommAlgCat.faceSumTwo_apply, map_add, map_sub,
-    CommAlgCat.standardResolutionSquareMap_δ, CommAlgCat.standardResolutionSquareMap_δ,
-    CommAlgCat.standardResolutionSquareMap_δ]
+    Stacks.CommAlgCat.faceSumTwo A' (CommAlgCat.of A' B') ((𝓊 2) g) =
+      (𝓊 1) (Stacks.CommAlgCat.faceSumTwo A (CommAlgCat.of A B) g) := by
+  rw [Stacks.CommAlgCat.faceSumTwo_apply, Stacks.CommAlgCat.faceSumTwo_apply, map_add, map_sub,
+    Stacks.CommAlgCat.standardResolutionSquareMap_δ, Stacks.CommAlgCat.standardResolutionSquareMap_δ,
+    Stacks.CommAlgCat.standardResolutionSquareMap_δ]
 
 variable (A B) in
 /-- The composite `L_{B/A} → L_{B'/A'} → L'`. -/
-def innerComposite (P' : Presentation A' B' X' T') :
-    cotangentComplexULift.{u, max u' v, w} A B ⟶
+def _root_.Stacks.Algebra.Presentation.innerComposite (P' : Presentation A' B' X' T') :
+    Stacks.Algebra.Presentation.cotangentComplexULift.{u, max u' v, w} A B ⟶
       ((ModuleCat.restrictScalars (algebraMap B B')).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj (lichtenbaumSchlessingerComplex P').complex :=
-  cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B' ≫
+        (ComplexShape.up ℤ)).obj (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').complex :=
+  Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B' ≫
     ((ModuleCat.restrictScalars (algebraMap B B')).mapHomologicalComplex
-      (ComplexShape.up ℤ)).map (lsChainMap.{u', max u v, w} P')
+      (ComplexShape.up ℤ)).map (Stacks.Algebra.Presentation.lsChainMap.{u', max u v, w} P')
 
 omit [Algebra A' B'] [Algebra B B'] [Algebra A B'] [IsScalarTower A A' B']
   [IsScalarTower A B B'] in
 /-- The inverse of `cotangentComplexULiftIso A B` sends `generatorZero x` to `generatorZero x`. -/
-theorem cotangentComplexULiftIso_inv_generatorZero
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorZero
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋0⦌)) :
-    (cotangentComplexULiftIso.{u, u', v, w} A B).inv.f 0 (generatorZero x) =
-      generatorZero.{u, max u' v, w} x := rfl
+    (Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv.f 0 (Stacks.Algebra.Presentation.generatorZero x) =
+      Stacks.Algebra.Presentation.generatorZero.{u, max u' v, w} x := rfl
 
 omit [Algebra A' B'] [Algebra B B'] [Algebra A B'] [IsScalarTower A A' B']
   [IsScalarTower A B B'] in
 /-- The inverse of `cotangentComplexULiftIso A B` sends `generatorOne x` to `generatorOne x`. -/
-theorem cotangentComplexULiftIso_inv_generatorOne
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorOne
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋1⦌)) :
-    (cotangentComplexULiftIso.{u, u', v, w} A B).inv.f (-1) (generatorOne x) =
-      generatorOne.{u, max u' v, w} x := rfl
+    (Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv.f (-1) (Stacks.Algebra.Presentation.generatorOne x) =
+      Stacks.Algebra.Presentation.generatorOne.{u, max u' v, w} x := rfl
 
 omit [Algebra A' B'] [Algebra B B'] [Algebra A B'] [IsScalarTower A A' B']
   [IsScalarTower A B B'] in
 /-- The inverse of `cotangentComplexULiftIso A B` sends `generatorTwo x` to `generatorTwo x`. -/
-theorem cotangentComplexULiftIso_inv_generatorTwo
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorTwo
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋2⦌)) :
-    (cotangentComplexULiftIso.{u, u', v, w} A B).inv.f (-2) (generatorTwo x) =
-      generatorTwo.{u, max u' v, w} x := rfl
+    (Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv.f (-2) (Stacks.Algebra.Presentation.generatorTwo x) =
+      Stacks.Algebra.Presentation.generatorTwo.{u, max u' v, w} x := rfl
 
 /-- In degree `0`, `innerComposite A B P'` sends `generatorZero x` to `1 ⊗ dψ(x)`, where `ψ` is
 the section of `innerChoice A B P'`. -/
-theorem innerComposite_zero (P' : Presentation A' B' X' T')
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.innerComposite_zero (P' : Presentation A' B' X' T')
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋0⦌)) :
-    (lichtenbaumSchlessingerComplex P').differentialIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ innerComposite A B P').f 0
-        (generatorZero x)) = (1 : B') ⊗ₜ D A' P'.Ring (innerChoice A B P' |>.ψ x) := by
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').differentialIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ Stacks.Algebra.Presentation.innerComposite A B P').f 0
+        (Stacks.Algebra.Presentation.generatorZero x)) = (1 : B') ⊗ₜ D A' P'.Ring (Stacks.Algebra.Presentation.innerChoice A B P' |>.ψ x) := by
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorZero, innerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, cotangentComplexULiftSquareMap_generatorZero]
-  exact (isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').zero ((𝓊 0) x)
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorZero, Stacks.Algebra.Presentation.innerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorZero]
+  exact (Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').zero ((𝓊 0) x)
 
 /-- In degree `-1`, `innerComposite A B P'` sends `generatorOne x` to the image of `λ x`, where
 `λ` is the linear map of `innerChoice A B P'`. -/
-theorem innerComposite_negOne (P' : Presentation A' B' X' T')
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.innerComposite_negOne (P' : Presentation A' B' X' T')
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋1⦌)) :
-    (lichtenbaumSchlessingerComplex P').freeIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ innerComposite A B P').f (-1)
-        (generatorOne x)) = freeQuotientToTensor P' (innerChoice A B P' |>.lam x) := by
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').freeIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ Stacks.Algebra.Presentation.innerComposite A B P').f (-1)
+        (Stacks.Algebra.Presentation.generatorOne x)) = Stacks.Algebra.Presentation.freeQuotientToTensor P' (Stacks.Algebra.Presentation.innerChoice A B P' |>.lam x) := by
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorOne, innerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, cotangentComplexULiftSquareMap_generatorOne]
-  exact (isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').negOne ((𝓊 1) x)
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorOne, Stacks.Algebra.Presentation.innerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorOne]
+  exact (Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').negOne ((𝓊 1) x)
 
 /-- In degree `-2`, `innerComposite A B P'` sends `generatorTwo g` to `1 ⊗ r(g)`, where `r` is
 the relation map of `innerChoice A B P'`. -/
-theorem innerComposite_negTwo (P' : Presentation A' B' X' T')
-    (g : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.innerComposite_negTwo (P' : Presentation A' B' X' T')
+    (g : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋2⦌)) :
-    (lichtenbaumSchlessingerComplex P').relationIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ innerComposite A B P').f (-2)
-        (generatorTwo g)) = (1 : B') ⊗ₜ (innerChoice A B P' |>.relation g) := by
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').relationIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ Stacks.Algebra.Presentation.innerComposite A B P').f (-2)
+        (Stacks.Algebra.Presentation.generatorTwo g)) = (1 : B') ⊗ₜ (Stacks.Algebra.Presentation.innerChoice A B P' |>.relation g) := by
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorTwo, innerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, cotangentComplexULiftSquareMap_generatorTwo]
-  refine ((isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').negTwo
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorTwo, Stacks.Algebra.Presentation.innerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap_generatorTwo]
+  refine ((Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u', max u v, w} P').negTwo
     ((𝓊 2) g)).trans (congrArg _ ?_)
-  apply relationQuotientToFree_injective P'
-  rw [LichtenbaumSchlessingerChoice.relationQuotientToFree_relation,
-    LichtenbaumSchlessingerRelativeChoice.relationQuotientToFree_relation]
-  change lsBiderivation.{u', max u v, w} P' _ = lsBiderivation.{u', max u v, w} P' _
-  rw [faceSumTwo_squareMap]
+  apply Stacks.Algebra.Presentation.relationQuotientToFree_injective P'
+  rw [Stacks.Algebra.Presentation.LichtenbaumSchlessingerChoice.relationQuotientToFree_relation,
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerRelativeChoice.relationQuotientToFree_relation]
+  change Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' _ = Stacks.Algebra.Presentation.lsBiderivation.{u', max u v, w} P' _
+  rw [Stacks.Algebra.Presentation.faceSumTwo_squareMap]
 
 /-- `innerComposite A B P'` is given by the formulas of the relative choice
 `innerChoice A B P'`. -/
-theorem isLichtenbaumSchlessingerRelativeComparison_inner (P' : Presentation A' B' X' T') :
-    IsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' (innerChoice A B P')
-      ((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ innerComposite A B P') where
-  zero := innerComposite_zero P'
-  negOne := innerComposite_negOne P'
-  negTwo := innerComposite_negTwo P'
+theorem _root_.Stacks.Algebra.Presentation.isLichtenbaumSchlessingerRelativeComparison_inner (P' : Presentation A' B' X' T') :
+    Stacks.Algebra.Presentation.IsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' (Stacks.Algebra.Presentation.innerChoice A B P')
+      ((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ Stacks.Algebra.Presentation.innerComposite A B P') where
+  zero := Stacks.Algebra.Presentation.innerComposite_zero P'
+  negOne := Stacks.Algebra.Presentation.innerComposite_negOne P'
+  negTwo := Stacks.Algebra.Presentation.innerComposite_negTwo P'
 
 namespace LichtenbaumSchlessingerHom
 
 variable {X X' T S : Type w} {P : Presentation A B X T} {P' : Presentation A' B' X' (T ⊕ S)}
-  (f : LichtenbaumSchlessingerHom P P')
+  (f : Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom P P')
 
 /-- `F/TrivRel → F'/TrivRel'` as an `A`-linear map. -/
-def freeQuotientMapₗ : freeQuotient P →ₗ[A] freeQuotient P' where
+def _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.freeQuotientMapₗ : Stacks.Algebra.Presentation.freeQuotient P →ₗ[A] Stacks.Algebra.Presentation.freeQuotient P' where
   toFun := f.freeQuotientMap
   map_add' := map_add _
   map_smul' a m := by
@@ -295,92 +295,92 @@ def freeQuotientMapₗ : freeQuotient P →ₗ[A] freeQuotient P' where
 
 /-- **The relative choice `(P → P') ∘ ψ`, with `λ` pushed forward**: the composite
 `L_{B/A} → L → L'`. -/
-def outerChoice : LichtenbaumSchlessingerRelativeChoice.{u, u', max u' v, w} A B P' where
-  ψ := f.toHom.toAlgHom.comp (lsSection.{u, max u' v, w} P)
+def _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerChoice : Stacks.Algebra.Presentation.LichtenbaumSchlessingerRelativeChoice.{u, u', max u' v, w} A B P' where
+  ψ := f.toHom.toAlgHom.comp (Stacks.Algebra.Presentation.lsSection.{u, max u' v, w} P)
   algebraMap_ψ p := by
     rw [AlgHom.comp_apply]
-    exact (f.algebraMap_ringHom _).trans (congrArg _ (algebraMap_lsSection.{u, max u' v, w} P p))
+    exact (f.algebraMap_ringHom _).trans (congrArg _ (Stacks.Algebra.Presentation.algebraMap_lsSection.{u, max u' v, w} P p))
   lam := f.freeQuotientMapₗ ∘ₗ
-    { toFun := lsBiderivation.{u, max u' v, w} P
-      map_add' := lsBiderivation_add.{u, max u' v, w} P
-      map_smul' := lsBiderivation_smul.{u, max u' v, w} P }
+    { toFun := Stacks.Algebra.Presentation.lsBiderivation.{u, max u' v, w} P
+      map_add' := Stacks.Algebra.Presentation.lsBiderivation_add.{u, max u' v, w} P
+      map_smul' := Stacks.Algebra.Presentation.lsBiderivation_smul.{u, max u' v, w} P }
   lam_mul x y := by
-    change f.freeQuotientMap (lsBiderivation.{u, max u' v, w} P (x * y)) = _
-    rw [lsBiderivation_mul, map_add, map_smulₛₗ, map_smulₛₗ]
+    change f.freeQuotientMap (Stacks.Algebra.Presentation.lsBiderivation.{u, max u' v, w} P (x * y)) = _
+    rw [Stacks.Algebra.Presentation.lsBiderivation_mul, map_add, map_smulₛₗ, map_smulₛₗ]
     rfl
   freeQuotientRelationMap_lam x := by
-    change freeQuotientRelationMap P' (f.freeQuotientMap (lsBiderivation.{u, max u' v, w} P x)) = _
-    rw [freeQuotientRelationMap_freeQuotientMap, freeQuotientRelationMap_lsBiderivation, map_sub]
+    change Stacks.Algebra.Presentation.freeQuotientRelationMap P' (f.freeQuotientMap (Stacks.Algebra.Presentation.lsBiderivation.{u, max u' v, w} P x)) = _
+    rw [Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.freeQuotientRelationMap_freeQuotientMap, Stacks.Algebra.Presentation.freeQuotientRelationMap_lsBiderivation, map_sub]
     rfl
 
 /-- The composite `L_{B/A} → L → L'`. -/
-def outerComposite : cotangentComplexULift.{u, max u' v, w} A B ⟶
+def _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite : Stacks.Algebra.Presentation.cotangentComplexULift.{u, max u' v, w} A B ⟶
     ((ModuleCat.restrictScalars (algebraMap B B')).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj (lichtenbaumSchlessingerComplex P').complex :=
-  lsChainMap.{u, max u' v, w} P ≫ f.complexMap
+      (ComplexShape.up ℤ)).obj (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').complex :=
+  Stacks.Algebra.Presentation.lsChainMap.{u, max u' v, w} P ≫ f.complexMap
 
 /-- In degree `0`, `f.outerComposite` sends `generatorZero x` to `1 ⊗ dψ(x)`, where `ψ` is the
 section of `f.outerChoice`. -/
-theorem outerComposite_zero
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite_zero
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋0⦌)) :
-    (lichtenbaumSchlessingerComplex P').differentialIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f 0
-        (generatorZero x)) = (1 : B') ⊗ₜ D A' P'.Ring (f.outerChoice.ψ x) := by
-  have e : (lichtenbaumSchlessingerComplex P).differentialIso.hom
-      ((lsChainMap.{u, max u' v, w} P).f 0 (generatorZero x)) =
-      (1 : B) ⊗ₜ D A P.Ring (lsSection.{u, max u' v, w} P x) :=
-    (isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).zero x
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').differentialIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f 0
+        (Stacks.Algebra.Presentation.generatorZero x)) = (1 : B') ⊗ₜ D A' P'.Ring (f.outerChoice.ψ x) := by
+  have e : (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P).differentialIso.hom
+      ((Stacks.Algebra.Presentation.lsChainMap.{u, max u' v, w} P).f 0 (Stacks.Algebra.Presentation.generatorZero x)) =
+      (1 : B) ⊗ₜ D A P.Ring (Stacks.Algebra.Presentation.lsSection.{u, max u' v, w} P x) :=
+    (Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).zero x
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorZero, outerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, complexMap_f, complexMapComponent_zero, complexMapZero_apply, e,
-    differentialTensorMap_tmul_D, map_one]
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorZero, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMap_f, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapComponent_zero, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapZero_apply, e,
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.differentialTensorMap_tmul_D, map_one]
   rfl
 
 /-- In degree `-1`, `f.outerComposite` sends `generatorOne x` to the image of `λ x`, where `λ`
 is the linear map of `f.outerChoice`. -/
-theorem outerComposite_negOne
-    (x : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite_negOne
+    (x : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋1⦌)) :
-    (lichtenbaumSchlessingerComplex P').freeIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f (-1)
-        (generatorOne x)) = freeQuotientToTensor P' (f.outerChoice.lam x) := by
-  have e : (lichtenbaumSchlessingerComplex P).freeIso.hom
-      ((lsChainMap.{u, max u' v, w} P).f (-1) (generatorOne x)) =
-      freeQuotientToTensor P (lsBiderivation.{u, max u' v, w} P x) :=
-    (isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).negOne x
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').freeIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f (-1)
+        (Stacks.Algebra.Presentation.generatorOne x)) = Stacks.Algebra.Presentation.freeQuotientToTensor P' (f.outerChoice.lam x) := by
+  have e : (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P).freeIso.hom
+      ((Stacks.Algebra.Presentation.lsChainMap.{u, max u' v, w} P).f (-1) (Stacks.Algebra.Presentation.generatorOne x)) =
+      Stacks.Algebra.Presentation.freeQuotientToTensor P (Stacks.Algebra.Presentation.lsBiderivation.{u, max u' v, w} P x) :=
+    (Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).negOne x
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorOne, outerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, complexMap_f, complexMapComponent_negOne, complexMapOne_apply, e,
-    freeTensorMap_freeQuotientToTensor]
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorOne, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMap_f, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapComponent_negOne, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapOne_apply, e,
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.freeTensorMap_freeQuotientToTensor]
   rfl
 
 /-- In degree `-2`, `f.outerComposite` sends `generatorTwo g` to `1 ⊗ r(g)`, where `r` is the
 relation map of `f.outerChoice`. -/
-theorem outerComposite_negTwo
-    (g : (CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite_negTwo
+    (g : (Stacks.CommAlgCat.standardResolution.{u, max u' v} A (CommAlgCat.of A B)).left.obj
       (op ⦋2⦌)) :
-    (lichtenbaumSchlessingerComplex P').relationIso.hom
-      (((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f (-2)
-        (generatorTwo g)) = (1 : B') ⊗ₜ f.outerChoice.relation g := by
-  have e : (lichtenbaumSchlessingerComplex P).relationIso.hom
-      ((lsChainMap.{u, max u' v, w} P).f (-2) (generatorTwo g)) =
-      (1 : B) ⊗ₜ lsRelation.{u, max u' v, w} P g :=
-    (isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).negTwo g
+    (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').relationIso.hom
+      (((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite).f (-2)
+        (Stacks.Algebra.Presentation.generatorTwo g)) = (1 : B') ⊗ₜ f.outerChoice.relation g := by
+  have e : (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P).relationIso.hom
+      ((Stacks.Algebra.Presentation.lsChainMap.{u, max u' v, w} P).f (-2) (Stacks.Algebra.Presentation.generatorTwo g)) =
+      (1 : B) ⊗ₜ Stacks.Algebra.Presentation.lsRelation.{u, max u' v, w} P g :=
+    (Stacks.Algebra.Presentation.isLichtenbaumSchlessingerComparison_lsChainMap.{u, max u' v, w} P).negTwo g
   rw [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
-    cotangentComplexULiftIso_inv_generatorTwo, outerComposite, HomologicalComplex.comp_f,
-    ConcreteCategory.comp_apply, complexMap_f, complexMapComponent_negTwo, complexMapTwo_apply, e,
-    relationTensorMap_tmul, map_one]
+    Stacks.Algebra.Presentation.cotangentComplexULiftIso_inv_generatorTwo, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite, HomologicalComplex.comp_f,
+    ConcreteCategory.comp_apply, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMap_f, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapComponent_negTwo, Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.complexMapTwo_apply, e,
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.relationTensorMap_tmul, map_one]
   congr 1
-  apply relationQuotientToFree_injective P'
-  rw [relationQuotientToFree_relationQuotientMap, relationQuotientToFree_lsRelation,
-    LichtenbaumSchlessingerRelativeChoice.relationQuotientToFree_relation]
+  apply Stacks.Algebra.Presentation.relationQuotientToFree_injective P'
+  rw [Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.relationQuotientToFree_relationQuotientMap, Stacks.Algebra.Presentation.relationQuotientToFree_lsRelation,
+    Stacks.Algebra.Presentation.LichtenbaumSchlessingerRelativeChoice.relationQuotientToFree_relation]
   rfl
 
 /-- `f.outerComposite` is given by the formulas of the relative choice `f.outerChoice`. -/
-theorem isLichtenbaumSchlessingerRelativeComparison_outer :
-    IsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' f.outerChoice
-      ((cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite) := by
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.isLichtenbaumSchlessingerRelativeComparison_outer :
+    Stacks.Algebra.Presentation.IsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' f.outerChoice
+      ((Stacks.Algebra.Presentation.cotangentComplexULiftIso.{u, u', v, w} A B).inv ≫ f.outerComposite) := by
   constructor
   · intro x
     refine Eq.trans ?_ (f.outerComposite_zero x)
@@ -393,11 +393,11 @@ theorem isLichtenbaumSchlessingerRelativeComparison_outer :
     rfl
 
 /-- The two composites `L_{B/A} → L'` are homotopic, hence equal in `D(B)`. -/
-theorem Q_map_outerComposite :
-    DerivedCategory.Q.map f.outerComposite = DerivedCategory.Q.map (innerComposite A B P') := by
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.Q_map_outerComposite :
+    DerivedCategory.Q.map f.outerComposite = DerivedCategory.Q.map (Stacks.Algebra.Presentation.innerComposite A B P') := by
   have h₁ := f.isLichtenbaumSchlessingerRelativeComparison_outer
-  have h₂ := isLichtenbaumSchlessingerRelativeComparison_inner (A := A) (B := B) P'
-  have H := homotopyOfIsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' h₁ h₂
+  have h₂ := Stacks.Algebra.Presentation.isLichtenbaumSchlessingerRelativeComparison_inner (A := A) (B := B) P'
+  have H := Stacks.Algebra.Presentation.homotopyOfIsLichtenbaumSchlessingerRelativeComparison.{u, u', max u' v, w} P' h₁ h₂
   have h := DerivedCategory.Q_map_eq_of_homotopy _ H
   rw [Functor.map_comp, Functor.map_comp] at h
   exact (cancel_epi _).1 h
@@ -408,22 +408,22 @@ with `f'_t` the image of `f_t`, the canonical maps `L_{B/A} → L` and `L_{B'/A'
 Lichtenbaum–Schlessinger complexes, the objects over `B'` being read over `B` along `B → B'`. -/
 @[stacks 09D7 "the second commutative diagram: L_{B/A} → L, L → L' equals
 L_{B/A} → L_{B'/A'}, L_{B'/A'} → L' in D(B)"]
-theorem canonicalCotangentToLichtenbaumSchlessinger_naturality :
-    DerivedCategory.Q.map (cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B') ≫
+theorem _root_.Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.canonicalCotangentToLichtenbaumSchlessinger_naturality :
+    DerivedCategory.Q.map (Stacks.Algebra.Presentation.cotangentComplexULiftSquareMap.{u, u', v, w} A A' B B') ≫
         (ModuleCat.restrictScalars (algebraMap B B')).mapDerivedCategoryFactors.inv.app
-          (cotangentComplexULift.{u', max u v, w} A' B') ≫
+          (Stacks.Algebra.Presentation.cotangentComplexULift.{u', max u v, w} A' B') ≫
         (ModuleCat.restrictScalars (algebraMap B B')).mapDerivedCategory.map
-          (canonicalCotangentToLichtenbaumSchlessinger.{u', max u v, w} P') ≫
+          (Stacks.Algebra.Presentation.canonicalCotangentToLichtenbaumSchlessinger.{u', max u v, w} P') ≫
         (ModuleCat.restrictScalars (algebraMap B B')).mapDerivedCategoryFactors.hom.app
-          (lichtenbaumSchlessingerComplex P').complex =
-      canonicalCotangentToLichtenbaumSchlessinger.{u, max u' v, w} P ≫
+          (Stacks.Algebra.Presentation.lichtenbaumSchlessingerComplex P').complex =
+      Stacks.Algebra.Presentation.canonicalCotangentToLichtenbaumSchlessinger.{u, max u' v, w} P ≫
         DerivedCategory.Q.map f.complexMap := by
-  rw [canonicalCotangentToLichtenbaumSchlessinger, canonicalCotangentToLichtenbaumSchlessinger,
-    cotangentToLichtenbaumSchlessinger, cotangentToLichtenbaumSchlessinger,
+  rw [Stacks.Algebra.Presentation.canonicalCotangentToLichtenbaumSchlessinger, Stacks.Algebra.Presentation.canonicalCotangentToLichtenbaumSchlessinger,
+    Stacks.Algebra.Presentation.cotangentToLichtenbaumSchlessinger, Stacks.Algebra.Presentation.cotangentToLichtenbaumSchlessinger,
     Functor.mapDerivedCategoryFactors_hom_naturality, Iso.inv_hom_id_app_assoc,
     ← Functor.map_comp, ← Functor.map_comp]
   have h := f.Q_map_outerComposite
-  rw [outerComposite, innerComposite] at h
+  rw [Stacks.Algebra.Presentation.LichtenbaumSchlessingerHom.outerComposite, Stacks.Algebra.Presentation.innerComposite] at h
   exact h.symm
 
 end LichtenbaumSchlessingerHom

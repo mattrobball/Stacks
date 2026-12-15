@@ -47,7 +47,8 @@ the ground field.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry
 open scoped DualNumber
 open DualNumber TrivSqZeroExt
 
@@ -542,3 +543,4 @@ public theorem exists_no_quotient_mvPowerSeries_algEquiv_completedLocalRing :
   exact no_cube_in_liftedRing (completedStalkToRing (e q)) hring
 
 end AlgebraicGeometry
+end Stacks

@@ -44,15 +44,17 @@ other one along the comparison equivalence.
 * [Stacks Project, Tag 0CII](https://stacks.math.columbia.edu/tag/0CII)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CII.** Let `P` be a property of morphisms of algebraic spaces over `S` which is
 étale-smooth local on the source-and-target and stable under base change. If a Deligne–Mumford
@@ -65,7 +67,7 @@ theorem hasEtaleSmoothLocalProperty_snd_of_isTwoFibreProduct_of_isStableUnderBas
     (hP : Space.IsEtaleSmoothLocalOnSourceAndTarget B S hS P)
     [P.IsStableUnderBaseChange]
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : HasEtaleSmoothLocalProperty B S hS P f) :
     HasEtaleSmoothLocalProperty B S hS P R.snd :=
   hasEtaleSmoothLocalProperty_snd_of_isTwoFibreProduct B S hS P f g R hR
@@ -74,3 +76,4 @@ theorem hasEtaleSmoothLocalProperty_snd_of_isTwoFibreProduct_of_isStableUnderBas
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

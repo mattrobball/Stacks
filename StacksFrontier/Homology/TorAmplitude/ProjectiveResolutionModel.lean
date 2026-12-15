@@ -32,8 +32,9 @@ corresponding two Tor-amplitude predicates.
 * [Stacks Project, Tag 0DJF](https://stacks.math.columbia.edu/tag/0DJF)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -63,7 +64,7 @@ set_option backward.isDefEq.respectTransparency false in
 `StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomology P M i` of `H^i(P ⊗ᴸ_R M)` is the
 degree-`i` cohomology of the termwise tensor product complex `P ⊗ M`. -/
 private noncomputable def derivedTensorHomologyIsoTermwise
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (M : ModuleCat.{u} R) (i : ℤ) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (M : ModuleCat.{u} R) (i : ℤ) :
     StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomology P M i ≅
       (StacksDraft.TorAmplitude.Termwise.tensorComplex P M).homology i := by
   have : QuasiIso ((tensorLeft P).map (ProjectiveResolution.of M).π') :=
@@ -92,7 +93,7 @@ public theorem hasTorAmplitude_iff_hasTorAmplitude0DJF
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N)).IsLeftDerivedFunctor
           (comparison N)
           (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)))
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hKFlat : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hKFlat : (Stacks.CochainComplex.KFlat P))
     (hbounded : ∃ n : ℤ, ∀ i : ℤ, n < i → IsZero (P.X i))
     (hflat : ∀ i : ℤ, Module.Flat R (P.X i)) (a b : ℤ) :
     HasTorAmplitude derivedTensor comparison isLeftDerived (DerivedCategory.Q.obj P) a b ↔
@@ -104,3 +105,4 @@ public theorem hasTorAmplitude_iff_hasTorAmplitude0DJF
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

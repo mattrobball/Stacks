@@ -59,15 +59,17 @@ stack by **Stacks 05UM**.
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Points of the big fppf site of a scheme, read as a category fibred in groupoids -/
 
@@ -91,7 +93,7 @@ theorem schemeSlicePointOfField_eq_of_hom
     (p q : FieldValuedPoint B S hS (schemeSlice B S hS U).val) (a : p.obj ⟶ q.obj) :
     schemeSlicePointOfField U p = schemeSlicePointOfField U q := by
   let T := BigFppfOver.toScheme B S hS
-  let e : T.obj ((schemeSlice B S hS U).val.p.obj q.obj) ≅ Spec (.of q.carrier) :=
+  let e : T.obj ((schemeSlice B S hS U).val.p.obj q.obj) ≅ AlgebraicGeometry.Spec (.of q.carrier) :=
     T.mapIso (eqToIso q.over) ≪≫ q.isSpec
   have : Subsingleton (T.obj ((schemeSlice B S hS U).val.p.obj q.obj)) :=
     ⟨fun x y => e.schemeIsoToHomeo.injective (Subsingleton.elim _ _)⟩
@@ -160,7 +162,7 @@ seen by `a` does: a field-valued point of `𝒳` with a morphism to `F a` is, up
 refinement, the image of a field-valued point of `𝒜` with a morphism to `a`, obtained by lifting
 the underlying morphism of the site. -/
 theorem pointsWithin_obj_iff
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (F : 𝒜.val ⥤ᵇ 𝒳.val.val)
     (Ω : Set (points B S hS 𝒳.val.val 𝒳.val.property)) (a : 𝒜.val.obj) :
     pointsWithin 𝒳 Ω (F.obj a) ↔
@@ -284,8 +286,8 @@ theorem exists_openSubstack_property_eq (𝒳 : AlgebraicStacks.{u, w} B S hS)
     isRepresentableByAlgebraicSpaces_fullSubcategoryBasedInclusion 𝒳 hP fun U y hy => by
       obtain ⟨V, -, ⟨e⟩⟩ := hiso U y hy
       exact (isAlgebraicSpace_yoneda B U.left.obj U.left.property V).of_iso e.symm
-  let 𝒳P : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
+  let 𝒳P : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
       (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP)
   let j : 𝒳P ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 P)
   have halg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P) :=
@@ -293,7 +295,7 @@ theorem exists_openSubstack_property_eq (𝒳 : AlgebraicStacks.{u, w} B S hS)
   refine ⟨⟨P, ⟨fun e h => hP e.inv h⟩, halg, hrep, fun U y hy F hF he => ?_⟩, rfl⟩
   obtain ⟨V, hV, ⟨e⟩⟩ := hiso U y hy
   exact isOpenImmersion_algebraicSpaceMap_of_iso_yoneda B S hS U F hF V
-    (PresheafOfCategories.isoOfEquivalenceOver he.some
+    (CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver he.some
       (nonempty_equivalenceOver_fullSubcategoryBaseChange 𝒳 hP y hy).some ≪≫ e) hV
 
 /-- **The open locus of a set of points along a scheme-valued point.** For an open set `Ω` of
@@ -376,3 +378,4 @@ theorem pointSet_openSubstackOfPoints (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

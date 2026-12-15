@@ -114,7 +114,7 @@ public instance : (finiteAssociatedSheafFunctor.{u, w} 𝒮).Additive :=
 /-- The restriction of `M ↦ M̃` to `Mod^fg_A` preserves finite limits. -/
 public theorem preservesFiniteLimits_finiteAssociatedSheafFunctor :
     PreservesFiniteLimits (finiteAssociatedSheafFunctor.{u, w} 𝒮) :=
-  have := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
+  have := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
     (C := GradedModuleCat.{u, u, w} 𝒮) (fun M => Module.Finite S M.carrier)
   have := preservesFiniteLimits_associatedModuleSheafFunctor.{u, w} 𝒮
   inferInstanceAs (PreservesFiniteLimits
@@ -124,7 +124,7 @@ public theorem preservesFiniteLimits_finiteAssociatedSheafFunctor :
 /-- The restriction of `M ↦ M̃` to `Mod^fg_A` preserves finite colimits. -/
 public theorem preservesFiniteColimits_finiteAssociatedSheafFunctor :
     PreservesFiniteColimits (finiteAssociatedSheafFunctor.{u, w} 𝒮) :=
-  have := ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
     (C := GradedModuleCat.{u, u, w} 𝒮) (fun M => Module.Finite S M.carrier)
   have := preservesFiniteColimits_associatedModuleSheafFunctor.{u, w} 𝒮
   inferInstanceAs (PreservesFiniteColimits

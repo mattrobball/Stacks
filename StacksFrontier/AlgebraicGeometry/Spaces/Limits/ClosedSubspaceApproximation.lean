@@ -130,17 +130,19 @@ Descent, Proposition 03DX(2) would be needed again.
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Chartwise ideal sheaves -/
 
@@ -149,7 +151,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `AlgebraicGeometry.Space.chartKer` at the structure morphism of the chart. -/
 noncomputable abbrev etaleChartKer (Y : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS Y.obj) (U : SmallEtale B S hS Y.obj) :
-    Scheme.IdealSheafData ((BigFppfOver.toScheme B S hS).obj U.obj.left) :=
+    AlgebraicGeometry.Scheme.IdealSheafData ((BigFppfOver.toScheme B S hS).obj U.obj.left) :=
   chartKer B S hS Y Z U.obj.hom
 
 /-- **Membership in a closed subspace is detected on a single surjective étale chart.** A point
@@ -158,7 +160,7 @@ is contained in the ideal of the resulting point. -/
 private theorem mem_obj_of_chartKer_le (Y : AlgebraicSpaces B S hS)
     (X : ClosedSubspaces B S hS Y.obj) (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom)
     {T : (BigFppfOver B S hS)ᵒᵖ} (x : Y.obj.obj T)
     (h : ∀ {T' : BigFppfOver B S hS} (q : T' ⟶ T.unop) (k : T' ⟶ U.obj.left),
@@ -351,14 +353,14 @@ noncomputable def ClosedSubspaceApproximation.ofEtaleChartKer {I : Type u} [Preo
 
 /-- **Two monomorphisms of schemes defining the same subobject have the same ideal sheaf.** Each
 factors through the other, so `AlgebraicGeometry.Scheme.Hom.le_ker_comp` applies both ways. -/
-private theorem ker_eq_of_subobject_mk_eq {A A' W : Scheme.{u}} (p : A ⟶ W) (q : A' ⟶ W)
+private theorem ker_eq_of_subobject_mk_eq {A A' W : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ W) (q : A' ⟶ W)
     [Mono p] [Mono q] (h : Subobject.mk p = Subobject.mk q) :
     p.ker = q.ker := by
   refine le_antisymm ?_ ?_
   · rw [← Subobject.ofMkLEMk_comp (f := q) (g := p) h.ge]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   · rw [← Subobject.ofMkLEMk_comp (f := p) (g := q) h.le]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 /-- **A closed subspace is recovered from the chartwise ideal sheaf of its base change along a
 single surjective étale chart.** If the chart ideal of `W` at one surjective étale scheme chart
@@ -370,7 +372,7 @@ surjective étale base change along `U`, where Stacks 03MB turns it into the sta
 theorem le_of_etaleChartKer_le_of_chart (Y : AlgebraicSpaces B S hS)
     (Z W : ClosedSubspaces B S hS Y.obj) (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom)
     (h : etaleChartKer B S hS Y W U ≤ etaleChartKer B S hS Y Z U) :
     Z.val ≤ W.val := by
@@ -387,7 +389,7 @@ theorem iInf_le_of_etaleChartKer_le_iSup_of_chart (Y : AlgebraicSpaces B S hS)
     (Z : ι → ClosedSubspaces B S hS Y.obj) (X : ClosedSubspaces B S hS Y.obj)
     (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom)
     (h : etaleChartKer B S hS Y X U ≤ ⨆ i, etaleChartKer B S hS Y (Z i) U) :
     (⨅ i, (Z i).val) ≤ X.val := by
@@ -404,7 +406,7 @@ theorem subfunctor_eq_iInf_of_etaleChartKer_eq_iSup_of_chart (Y : AlgebraicSpace
     (Z : ι → ClosedSubspaces B S hS Y.obj) (X : ClosedSubspaces B S hS Y.obj)
     (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom)
     (h : etaleChartKer B S hS Y X U = ⨆ i, etaleChartKer B S hS Y (Z i) U) :
     X.val = ⨅ i, (Z i).val :=
@@ -419,10 +421,10 @@ section Invariant
 
 variable (Y : AlgebraicSpaces B S hS) {V : BigFppfOver B S hS} {φ : yoneda.obj V ⟶ Y.obj}
   (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) φ)
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 /-- The surjective étale chart of `Y` given by a surjective étale morphism out of a
 representable object of the big fppf category over `S`. -/
@@ -487,7 +489,7 @@ theorem etaleChartKer_invariantSubspace_subschemeι
     rw [Scheme.IdealSheafData.pullback_subobject_mk_subschemeι]
     exact inferInstance
   exact (ker_eq_of_subobject_mk_eq _ _ hobj).trans
-    (Scheme.IdealSheafData.ker_subschemeι _)
+    (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _)
 
 /-! ### Stacks 0A0U from an approximating family of invariant ideal sheaves -/
 
@@ -511,7 +513,7 @@ theorem etaleChartKer_invariantStage (i : I) :
     (isClosedSubspace_invariantSubspace_subschemeι B S hS Y hs he (K i) (hKinv i))
     (chartOfSurjectiveEtale B S hS Y he) (𝟙 (chartOfSurjectiveEtale B S hS Y he))
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
-    Scheme.IdealSheafData.comap_id] at h
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_id] at h
   exact h
 
 include he in
@@ -589,3 +591,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

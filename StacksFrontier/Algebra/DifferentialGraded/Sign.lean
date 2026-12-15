@@ -31,6 +31,7 @@ differential of a Hom complex, rather than the cast of `Int.negOnePow`; the two 
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGraded
 
 universe u
@@ -57,3 +58,4 @@ theorem gradedSign_succ (n : ℤ) : gradedSign R (n + 1) = -gradedSign R n := by
   rw [gradedSign_add]; simp [gradedSign]
 
 end DifferentialGraded
+end Stacks

@@ -69,20 +69,22 @@ introduction that Stacks 0DNC refers to, so it is added here rather than imposed
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : CoherentSituation B S hS)
     [HasSheafify (smallEtaleRingedSite B S hS D.X.obj D.X.property).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS D.X.obj D.X.property).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -149,3 +151,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

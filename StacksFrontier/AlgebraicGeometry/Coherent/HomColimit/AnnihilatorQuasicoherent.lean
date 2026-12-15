@@ -99,7 +99,7 @@ The type `X.Modules` is a definition for `SheafOfModules X.ringCatSheaf` that do
 instance-reducible transparency, so without this bundling the `Module Γ(X, U) Γ(_, U)` instance
 of `AlgebraicGeometry.Scheme.Modules` is not found for the underlying sheaf of modules. -/
 noncomputable def annihilatorModule (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) : X.Modules :=
-  (idealPowerAnnihilator I.unitSubmodule F n).toSheafOfModules
+  (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSheafOfModules
 
 /-- The underlying section of `F` of a section of the annihilator subsheaf. -/
 noncomputable def annihilatorVal {I : X.IdealSheafData} {F : X.Modules} {n : ℕ} {W : X.Opens}
@@ -109,14 +109,14 @@ noncomputable def annihilatorVal {I : X.IdealSheafData} {F : X.Modules} {n : ℕ
 /-- An annihilated section of `F`, viewed as a section of the annihilator subsheaf. -/
 noncomputable def annihilatorMk (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) {W : X.Opens}
     (s : Γ(F, W))
-    (hs : s ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W)) :
+    (hs : s ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W)) :
     Γ(annihilatorModule I F n, W) :=
   ⟨s, hs⟩
 
 /-- A section of the annihilator subsheaf is an annihilated section of `F`. -/
 theorem annihilatorVal_mem {I : X.IdealSheafData} {F : X.Modules} {n : ℕ} {W : X.Opens}
     (z : Γ(annihilatorModule I F n, W)) :
-    annihilatorVal z ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W) :=
+    annihilatorVal z ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W) :=
   z.property
 
 /-- Sections of the annihilator subsheaf are determined by the underlying sections of `F`. -/
@@ -135,7 +135,7 @@ theorem annihilatorVal_eq {I : X.IdealSheafData} {F : X.Modules} {n : ℕ} {W : 
 @[simp]
 theorem annihilatorVal_annihilatorMk (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) {W : X.Opens}
     (s : Γ(F, W))
-    (hs : s ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W)) :
+    (hs : s ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W)) :
     annihilatorVal (annihilatorMk I F n s hs) = s :=
   rfl
 
@@ -247,7 +247,7 @@ This is [Stacks, Tag 01PO] (1) for the ideal sheaf `Iⁿ`; the tag is placed on 
 below, where the ideal is `I` itself, as the source states it. -/
 theorem isQuasicoherent_annihilatorModule_of_fg (I : X.IdealSheafData) (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) (hFG : ∀ U : X.affineOpens, (I.ideal U).FG) :
-    (idealPowerAnnihilator I.unitSubmodule F n).toSheafOfModules.IsQuasicoherent :=
+    (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSheafOfModules.IsQuasicoherent :=
   isQuasicoherent_of_isLocalizedModule_restrictₗ (annihilatorModule I F n)
     fun U hU a ↦ isLocalizedModule_annihilatorModule I F n hU (hFG ⟨U, hU⟩).pow a
 
@@ -258,7 +258,7 @@ This is the hypothesis in the form the ascending-chain argument of [Stacks, Tag 
 the chain being `Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowerAnnihilator_monotone`. -/
 instance isQuasicoherent_idealPowerAnnihilator [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
-    (idealPowerAnnihilator I.unitSubmodule F n).toSheafOfModules.IsQuasicoherent :=
+    (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSheafOfModules.IsQuasicoherent :=
   isQuasicoherent_annihilatorModule_of_fg I F n fun U ↦
     letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     IsNoetherian.noetherian _
@@ -276,20 +276,20 @@ annihilators: Artin-Rees supplies a `c` with `Iᵐ F ∩ F_n = I^(m-c)(I^c F ∩
 The quasi-coherence of `F_n` required by Artin-Rees is
 `isQuasicoherent_idealPowerAnnihilator`, so this result is a consequence of the localization
 statement above. -/
-theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot [IsNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (I : X.IdealSheafData) (n : ℕ) :
+theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot [AlgebraicGeometry.IsNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (I : X.IdealSheafData) (n : ℕ) :
     ∃ m : ℕ, n ≤ m ∧ ∀ U : X.affineOpens,
       (I.ideal U ^ m • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val))) ⊓
-          (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op U.val) = ⊥ := by
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+          (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op U.val) = ⊥ := by
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨c, hc⟩ :=
-    exists_ideal_pow_smul_inf_eq_ideal F (idealPowerAnnihilator I.unitSubmodule F n) I
+    exists_ideal_pow_smul_inf_eq_ideal F (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n) I
   refine ⟨n + c, Nat.le_add_right n c, fun U ↦ ?_⟩
   rw [← hc (n + c) (Nat.le_add_left c n) U, Nat.add_sub_cancel]
   refine le_antisymm (Submodule.smul_le.mpr fun a ha s hs ↦ ?_) bot_le
   have hmem : a • s ∈ (I.ideal U ^ n : Ideal Γ(X, U.val)) •
       (show Submodule Γ(X, U.val) Γ(F, U.val) from
-        (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op U.val)) :=
+        (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op U.val)) :=
     Submodule.smul_mem_smul ha hs.2
   rwa [idealPow_smul_idealPowerAnnihilator_affineOpen I F n U] at hmem
 
@@ -301,7 +301,7 @@ so that the case `n = 1` of the results above concerns the sections annihilated 
 This is `idealPower_unitSubmodule` at `n = 1`, since `I.unitSubmodule` is by definition
 `I ^ 1 • 𝒪_X`. -/
 theorem idealPower_unitSubmodule_one (I : X.IdealSheafData) :
-    AlgebraicGeometry.idealPower I.unitSubmodule 1 = I.unitSubmodule :=
+    AlgebraicGeometry.idealPower (Scheme.IdealSheafData.unitSubmodule I) 1 = (Scheme.IdealSheafData.unitSubmodule I) :=
   (idealPower_unitSubmodule I 1).trans (idealPowerMultiple_one_eq_unitSubmodule I)
 
 /-- **[Stacks, Tag 01PO] (1).** For a quasi-coherent sheaf of ideals `I` of finite type on a
@@ -313,7 +313,7 @@ description of the stalks, is not proved, so this is a clause tag. -/
 @[stacks 01PO "(1)"]
 theorem isQuasicoherent_idealAnnihilator (I : X.IdealSheafData) (F : X.Modules)
     [F.IsQuasicoherent] (hFG : ∀ U : X.affineOpens, (I.ideal U).FG) :
-    (idealPowerAnnihilator I.unitSubmodule F 1).toSheafOfModules.IsQuasicoherent :=
+    (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F 1).toSheafOfModules.IsQuasicoherent :=
   isQuasicoherent_annihilatorModule_of_fg I F 1 hFG
 
 /-- **[Stacks, Tag 01PO] (2).** On an affine open `U` the subsheaf of sections annihilated by `I`
@@ -325,7 +325,7 @@ the ideal sheaf being annihilated with `I` rather than its first power. -/
 @[stacks 01PO "(2)"]
 theorem mem_idealAnnihilator_affineOpen (I : X.IdealSheafData) (F : X.Modules)
     (V : X.affineOpens) (s : Γ(F, V.val)) :
-    s ∈ (idealPowerAnnihilator I.unitSubmodule F 1).toSubmodule.obj (op V.val) ↔
+    s ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F 1).toSubmodule.obj (op V.val) ↔
       ∀ a ∈ (I.ideal V : Ideal Γ(X, V.val)), a • s = 0 := by
   refine (mem_idealPowerAnnihilator_affineOpen I F 1 V s).trans ?_
   rw [pow_one]

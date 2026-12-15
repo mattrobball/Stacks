@@ -62,79 +62,81 @@ unramified over `k` and has dimension `⊥`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- An algebraic space `G` locally of finite type over a field `k` is unramified over `k` if and
 only if it is geometrically reduced over `k` and has dimension at most zero. -/
 theorem isUnramified_iff_isGeometricallyReduced_and_dimension_le_zero
-    {G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hG : IsAlgebraicSpace B (Spec (.of k)) hk G)
-    (g : G ⟶ yoneda.obj (⊤_ (BigFppfOver B (Spec (.of k)) hk)))
-    (hlft : IsLocallyOfFiniteType B (Spec (.of k)) hk g) :
-    IsUnramified B (Spec (.of k)) hk g ↔
-      IsGeometricallyReduced k B hk G hG ∧ dimension B (Spec (.of k)) hk G hG ≤ 0 := by
-  let T := ⊤_ (BigFppfOver B (Spec (.of k)) hk)
+    {G : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk G)
+    (g : G ⟶ yoneda.obj (⊤_ (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)))
+    (hlft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk g) :
+    IsUnramified B (AlgebraicGeometry.Spec (.of k)) hk g ↔
+      IsGeometricallyReduced k B hk G hG ∧ dimension B (AlgebraicGeometry.Spec (.of k)) hk G hG ≤ 0 := by
+  let T := ⊤_ (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
   let eT : T ≅ Over.mk (𝟙 (B.obj hk)) := terminalIsoIsTerminal Over.mkIdTerminal
   have hTiso : IsIso T.hom := by
     have : IsIso eT.hom.left := inferInstanceAs (IsIso ((Over.forget _).map eT.hom))
     rw [← Over.w eT.hom]
     exact inferInstanceAs (IsIso (eT.hom.left ≫ 𝟙 _))
-  let τ : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T ≅ Spec (.of k) :=
+  let τ : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T ≅ AlgebraicGeometry.Spec (.of k) :=
     asIso (B.inclusion.map T.hom)
-  have hsub : Subsingleton ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :=
+  have hsub : Subsingleton ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T) :=
     ⟨fun a b => τ.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
-  rw [← isLocallyQuasiFinite_iff_dimension_le_zero B (Spec (.of k)) hk hG hsub g hlft]
-  suffices key : IsLocallyQuasiFinite B (Spec (.of k)) hk g →
-      (IsUnramified B (Spec (.of k)) hk g ↔
-        IsGeometricallyReduced k B hk G hG ∧ IsLocallyQuasiFinite B (Spec (.of k)) hk g) by
+  rw [← isLocallyQuasiFinite_iff_dimension_le_zero B (AlgebraicGeometry.Spec (.of k)) hk hG hsub g hlft]
+  suffices key : IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk g →
+      (IsUnramified B (AlgebraicGeometry.Spec (.of k)) hk g ↔
+        IsGeometricallyReduced k B hk G hG ∧ IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk g) by
     refine ⟨fun h => (key ?_).mp h, fun h => (key h.2).mpr h⟩
-    exact holdsOnEveryEtaleChart_mono B (Spec (.of k)) hk
+    exact holdsOnEveryEtaleChart_mono B (AlgebraicGeometry.Spec (.of k)) hk
       (fun f hf => by have := hf; exact ⟨inferInstance, inferInstance⟩) h
   intro hlqf
   have : G.IsRepresentable :=
-    isRepresentable_of_isLocallyQuasiFinite_to_field B (Spec (.of k)) hk τ hG g hlqf
+    isRepresentable_of_isLocallyQuasiFinite_to_field B (AlgebraicGeometry.Spec (.of k)) hk τ hG g hlqf
   let w := G.reprW
   let φ : G.reprX ⟶ T := yoneda.preimage (w.hom ≫ g)
   have hφ : yoneda.map φ = w.hom ≫ g := Functor.map_preimage _ _
-  have htr : ∀ P : MorphismProperty Scheme.{u},
-      HoldsOnEveryEtaleChart B (Spec (.of k)) hk P g ↔
-        HoldsOnEveryEtaleChart B (Spec (.of k)) hk P (yoneda.map φ) := by
+  have htr : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u},
+      HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk P g ↔
+        HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk P (yoneda.map φ) := by
     intro P
-    have := holdsOnEveryEtaleChart_respectsIso_presheaf B (Spec (.of k)) hk P
+    have := holdsOnEveryEtaleChart_respectsIso_presheaf B (AlgebraicGeometry.Spec (.of k)) hk P
     rw [hφ]
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (fun ⦃F G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
-        HoldsOnEveryEtaleChart B (Spec (.of k)) hk P f) w.hom g).symm
-  let ψ : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj G.reprX ⟶ Spec (.of k) :=
+      (fun ⦃F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
+        HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk P f) w.hom g).symm
+  let ψ : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj G.reprX ⟶ AlgebraicGeometry.Spec (.of k) :=
     B.inclusion.map G.reprX.hom
-  have hψ : ψ = (BigFppfOver.toScheme B (Spec (.of k)) hk).map φ ≫ τ.hom := by
+  have hψ : ψ = (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map φ ≫ τ.hom := by
     simp only [ψ, τ, asIso_hom, BigFppfOver.toScheme, Functor.comp_map, Over.forget_map,
       ← Functor.map_comp, Over.w φ]
-  have hcancel : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange],
-      P ψ ↔ P ((BigFppfOver.toScheme B (Spec (.of k)) hk).map φ) := fun P _ => by
+  have hcancel : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange],
+      P ψ ↔ P ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map φ) := fun P _ => by
     rw [hψ, MorphismProperty.cancel_right_of_respectsIso P]
-  have hU : IsUnramified B (Spec (.of k)) hk g ↔ Unramified ψ := by
-    exact (htr _).trans ((holdsOnEveryEtaleChart_yoneda_map_iff B (Spec (.of k)) hk
+  have hU : IsUnramified B (AlgebraicGeometry.Spec (.of k)) hk g ↔ Unramified ψ := by
+    exact (htr _).trans ((holdsOnEveryEtaleChart_yoneda_map_iff B (AlgebraicGeometry.Spec (.of k)) hk
       unramified_isEtaleLocalOnSourceAndTarget φ).trans (hcancel @Unramified.{u}).symm)
-  have hLφ : LocallyOfFiniteType ((BigFppfOver.toScheme B (Spec (.of k)) hk).map φ) :=
-    (isLocallyOfFiniteType_yoneda_map_iff B (Spec (.of k)) hk φ).mp ((htr _).mp hlft)
-  have hL : LocallyOfFiniteType ψ := by
+  have hLφ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map φ) :=
+    (isLocallyOfFiniteType_yoneda_map_iff B (AlgebraicGeometry.Spec (.of k)) hk φ).mp ((htr _).mp hlft)
+  have hL : AlgebraicGeometry.LocallyOfFiniteType ψ := by
     rw [hψ]
     infer_instance
-  have hQ : IsLocallyQuasiFinite B (Spec (.of k)) hk g ↔ LocallyQuasiFinite ψ := by
-    refine (htr _).trans ((isLocallyQuasiFinite_yoneda_map_iff B (Spec (.of k)) hk φ).trans ?_)
-    exact (and_iff_right hLφ).trans (hcancel @LocallyQuasiFinite.{u}).symm
-  have hR : IsGeometricallyReduced k B hk G hG ↔ GeometricallyReduced ψ := by
-    have hwet : IsEtale B (Spec (.of k)) hk w.hom := isEtale_of_isIso B (Spec (.of k)) hk w.hom
-    have hwsurj : IsSurjective B (Spec (.of k)) hk w.hom := fun y => by
-      refine ⟨pointsMap B (Spec (.of k)) hk G w.inv y, ?_⟩
-      have h := congrFun (pointsMap_comp B (Spec (.of k)) hk G w.inv w.hom) y
+  have hQ : IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk g ↔ AlgebraicGeometry.LocallyQuasiFinite ψ := by
+    refine (htr _).trans ((isLocallyQuasiFinite_yoneda_map_iff B (AlgebraicGeometry.Spec (.of k)) hk φ).trans ?_)
+    exact (and_iff_right hLφ).trans (hcancel @AlgebraicGeometry.LocallyQuasiFinite.{u}).symm
+  have hR : IsGeometricallyReduced k B hk G hG ↔ AlgebraicGeometry.GeometricallyReduced ψ := by
+    have hwet : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk w.hom := isEtale_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk w.hom
+    have hwsurj : IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk w.hom := fun y => by
+      refine ⟨pointsMap B (AlgebraicGeometry.Spec (.of k)) hk G w.inv y, ?_⟩
+      have h := congrFun (pointsMap_comp B (AlgebraicGeometry.Spec (.of k)) hk G w.inv w.hom) y
       rw [w.inv_hom_id, pointsMap_id] at h
       exact h.symm
     exact ⟨fun h => (isGeometricallyReduced_iff_forall_etaleChart k B hk G hG).mp h _ w.hom hwet,
@@ -149,21 +151,21 @@ dimension at most zero. A field-valued point of an algebraic stack records its f
 up to such an isomorphism, so this is the form of the criterion its automorphism group algebraic
 space meets. -/
 theorem isUnramified_iff_isGeometricallyReduced_viewOver_and_dimension_le_zero
-    {W : Scheme.{u}} (hW : B.Contains W) (ι : B.obj hW ⟶ B.obj hk) [IsIso ι]
+    {W : AlgebraicGeometry.Scheme.{u}} (hW : B.Contains W) (ι : B.obj hW ⟶ B.obj hk) [IsIso ι]
     {G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B W hW G)
     (g : G ⟶ yoneda.obj (⊤_ (BigFppfOver B W hW)))
     (hlft : IsLocallyOfFiniteType B W hW g) :
     IsUnramified B W hW g ↔
-      IsGeometricallyReduced k B hk ((OverShriek.relocalizePresheafFunctor ι).obj G)
-          (isAlgebraicSpace_viewOver B W (Spec (.of k)) hW hk ι G hG) ∧
-        dimension B (Spec (.of k)) hk ((OverShriek.relocalizePresheafFunctor ι).obj G)
-          (isAlgebraicSpace_viewOver B W (Spec (.of k)) hW hk ι G hG) ≤ 0 := by
+      IsGeometricallyReduced k B hk ((CategoryTheory.OverShriek.relocalizePresheafFunctor ι).obj G)
+          (isAlgebraicSpace_viewOver B W (AlgebraicGeometry.Spec (.of k)) hW hk ι G hG) ∧
+        dimension B (AlgebraicGeometry.Spec (.of k)) hk ((CategoryTheory.OverShriek.relocalizePresheafFunctor ι).obj G)
+          (isAlgebraicSpace_viewOver B W (AlgebraicGeometry.Spec (.of k)) hW hk ι G hG) ≤ 0 := by
   have hT : IsTerminal (Over.mk ι) :=
     Over.mkIdTerminal.ofIso (Over.isoMk (asIso ι) (by simp)).symm
   have : IsIso (terminal.from (Over.mk ι)) := isIso_of_isTerminal hT terminalIsTerminal _
-  let g' := OverShriek.relocalizeToYoneda ι G ≫ yoneda.map (terminal.from (Over.mk ι))
-  have key : ∀ P : MorphismProperty Scheme.{u},
-      HoldsOnEveryEtaleChart B W hW P g ↔ HoldsOnEveryEtaleChart B (Spec (.of k)) hk P g' := by
+  let g' := CategoryTheory.OverShriek.relocalizeToYoneda ι G ≫ yoneda.map (terminal.from (Over.mk ι))
+  have key : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u},
+      HoldsOnEveryEtaleChart B W hW P g ↔ HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk P g' := by
     intro P
     have hg : g = toYonedaId B W hW G ≫ yoneda.map (terminal.from _) := by
       ext Z x
@@ -173,6 +175,7 @@ theorem isUnramified_iff_isGeometricallyReduced_viewOver_and_dimension_le_zero
     rw [holdsOnEveryEtaleChart_comp_iso_iff, holdsOnEveryEtaleChart_relocalizeToYoneda_iff, hg,
       holdsOnEveryEtaleChart_comp_iso_iff]
   exact (key _).trans (isUnramified_iff_isGeometricallyReduced_and_dimension_le_zero k B hk
-    (isAlgebraicSpace_viewOver B W (Spec (.of k)) hW hk ι G hG) g' ((key _).mp hlft))
+    (isAlgebraicSpace_viewOver B W (AlgebraicGeometry.Spec (.of k)) hW hk ι G hG) g' ((key _).mp hlft))
 
 end AlgebraicGeometry.Space
+end Stacks

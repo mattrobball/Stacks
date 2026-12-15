@@ -49,7 +49,7 @@ the twists to the twists. This file transports along it:
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -68,8 +68,8 @@ shift carries `G` to `G'`, then `G'` is a weak generator of `D`. -/
 theorem isWeakTriangulatedGenerator_of_equivalence {C D : Type*} [Category C] [Category D]
     [Preadditive C] [Preadditive D] [HasShift C ℤ] [HasShift D ℤ] (E : C ≌ D)
     [E.functor.CommShift ℤ] {G : C} {G' : D} (e : E.functor.obj G ≅ G')
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton G').IsWeakTriangulatedGenerator := by
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G')) := by
   intro K hK
   have hz : IsZero (E.inverse.obj K) := by
     refine hG _ fun Y f hY => ?_
@@ -172,7 +172,7 @@ def projCompareTwistGeneratorIso :
       ⟨⨁ fun k : Fin (m + 2) =>
           (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj
             (Stacks.ProjectiveCohomology.polyGrading ↥(Γ(S, ⊤)) (m + 1))).Modules 0).obj
-            (ProjectiveSpectrum.Proj.twistingSheaf
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
               (Stacks.ProjectiveCohomology.polyGrading ↥(Γ(S, ⊤)) (m + 1)) (-(k : ℤ))),
         derivedCategoryB_biproduct_singleFunctor _ fun _k =>
           Stacks.AlgebraicGeometry.TwistChartLocality.isQuasicoherent_twistingSheaf _ _⟩ ≅

@@ -22,23 +22,24 @@ is transport along a functor: a groupoid admitting a faithful functor to a setoi
   conditions along a faithful functor, respectively an equivalence.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
 
 /-- A morphism lying over an isomorphism in a category fibred in groupoids is an isomorphism. -/
-private theorem isIso_of_isHomLift {p : 𝒞 ⥤ 𝒟} (hp : p.IsFiberedInGroupoids) {R S : 𝒟} {a b : 𝒞}
+private theorem isIso_of_isHomLift {p : 𝒞 ⥤ 𝒟} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R S : 𝒟} {a b : 𝒞}
     {f : R ⟶ S} (φ : a ⟶ b) [p.IsHomLift f φ] [IsIso f] : IsIso φ :=
   have := hp.isStronglyCartesian_homLift f φ
   Functor.IsStronglyCartesian.isIso_of_base_isIso (p := p) (f := f) φ
 
 /-- **Descent of the setoid condition along a category fibred in groupoids.** If `p : 𝒞 ⥤ 𝒟` is
 fibred in groupoids, `𝒟` is a setoid and every fibre of `p` is a setoid, then so is `𝒞`. -/
-theorem IsSetoidCategory.of_isFiberedInGroupoids (p : 𝒞 ⥤ 𝒟) (hp : p.IsFiberedInGroupoids)
+theorem IsSetoidCategory.of_isFiberedInGroupoids (p : 𝒞 ⥤ 𝒟) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h𝒟 : IsSetoidCategory 𝒟) (hfib : ∀ d : 𝒟, IsSetoidCategory (p.Fiber d)) :
     IsSetoidCategory 𝒞 := by
   refine ⟨fun g => ?_, fun x g => ?_⟩
@@ -52,7 +53,7 @@ theorem IsSetoidCategory.of_isFiberedInGroupoids (p : 𝒞 ⥤ 𝒟) (hp : p.IsF
 /-- **Descent of "any two objects are isomorphic" along a category fibred in groupoids.** If
 `p : 𝒞 ⥤ 𝒟` is fibred in groupoids, any two objects of `𝒟` are isomorphic and any two objects
 of each fibre of `p` are isomorphic, then any two objects of `𝒞` are isomorphic. -/
-theorem nonempty_iso_of_isFiberedInGroupoids (p : 𝒞 ⥤ 𝒟) (hp : p.IsFiberedInGroupoids)
+theorem nonempty_iso_of_isFiberedInGroupoids (p : 𝒞 ⥤ 𝒟) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h𝒟 : ∀ a b : 𝒟, Nonempty (a ≅ b))
     (hfib : ∀ (d : 𝒟) (a b : p.Fiber d), Nonempty (a ≅ b)) :
     ∀ x y : 𝒞, Nonempty (x ≅ y) := by
@@ -81,3 +82,4 @@ theorem nonempty_iso_of_isEquivalence (E : 𝒞 ⥤ 𝒟) (hE : E.IsEquivalence)
   exact (h𝒟 (E.obj x) (E.obj y)).map E.preimageIso
 
 end
+end Stacks

@@ -44,15 +44,17 @@ groupoid to an affine étale neighbourhood.
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The binary product in the slice category over `S`, read on underlying schemes, is the fibre
 product over `S`. -/
@@ -65,7 +67,7 @@ theorem isPullback_prod_left (X Y : Over S) :
   · exact Over.prodLeftIsoPullback_hom_snd X Y
 
 /-- A scheme with a separated morphism to a separated scheme is separated. -/
-private theorem isSeparated_of_isSeparated_hom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f]
+private theorem isSeparated_of_isSeparated_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsSeparated f]
     [Y.IsSeparated] : X.IsSeparated := by
   constructor
   rw [← terminal.comp_from f]
@@ -74,10 +76,10 @@ private theorem isSeparated_of_isSeparated_hom {X Y : Scheme.{u}} (f : X ⟶ Y) 
 /-- The product of two objects of the slice over `S` with affine underlying schemes is a
 separated scheme: the second projection is a base change of a separated structure morphism, and
 an affine scheme is separated. -/
-theorem isSeparated_prod_left_of_isAffine (X Y : Over S) [IsAffine X.left] [IsAffine Y.left] :
+theorem isSeparated_prod_left_of_isAffine (X Y : Over S) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] :
     (X ⨯ Y : Over S).left.IsSeparated := by
-  have : IsSeparated (prod.snd : (X ⨯ Y : Over S) ⟶ Y).left :=
-    MorphismProperty.of_isPullback (P := @IsSeparated) (isPullback_prod_left X Y) inferInstance
+  have : AlgebraicGeometry.IsSeparated (prod.snd : (X ⨯ Y : Over S) ⟶ Y).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsSeparated) (isPullback_prod_left X Y) inferInstance
   exact isSeparated_of_isSeparated_hom (prod.snd : (X ⨯ Y : Over S) ⟶ Y).left
 
 namespace PreRelation
@@ -86,7 +88,7 @@ variable {R U : Over S}
 
 /-- The relation scheme of a monic pre-relation on an affine object of the slice over `S` is a
 separated scheme. -/
-theorem isSeparated_left_of_isAffine (j : PreRelation R U) [IsAffine U.left] [Mono j] :
+theorem isSeparated_left_of_isAffine (j : PreRelation R U) [AlgebraicGeometry.IsAffine U.left] [Mono j] :
     R.left.IsSeparated := by
   have := isSeparated_prod_left_of_isAffine U U
   have : Mono j.left := mono_left_of_mono_over j
@@ -94,8 +96,8 @@ theorem isSeparated_left_of_isAffine (j : PreRelation R U) [IsAffine U.left] [Mo
 
 /-- A monic pre-relation on an affine object of the slice over `S` is a separated morphism of
 schemes: its source is a separated scheme. -/
-theorem isSeparated_of_isAffine (j : PreRelation R U) [IsAffine U.left] [Mono j] :
-    IsSeparated j.left := by
+theorem isSeparated_of_isAffine (j : PreRelation R U) [AlgebraicGeometry.IsAffine U.left] [Mono j] :
+    AlgebraicGeometry.IsSeparated j.left := by
   have := isSeparated_left_of_isAffine j
   infer_instance
 
@@ -107,20 +109,21 @@ private theorem left_comp_snd_left (j : PreRelation R U) :
 /-- A pre-relation is locally of finite type when its source map is: the source map is the
 pre-relation followed by the second projection. -/
 theorem locallyOfFiniteType_of_source (j : PreRelation R U)
-    [LocallyOfFiniteType j.source.left] : LocallyOfFiniteType j.left := by
-  have : LocallyOfFiniteType (j.left ≫ (prod.snd : (U ⨯ U : Over S) ⟶ U).left) :=
+    [AlgebraicGeometry.LocallyOfFiniteType j.source.left] : AlgebraicGeometry.LocallyOfFiniteType j.left := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (j.left ≫ (prod.snd : (U ⨯ U : Over S) ⟶ U).left) :=
     left_comp_snd_left j ▸ inferInstance
-  exact locallyOfFiniteType_of_comp j.left (prod.snd : (U ⨯ U : Over S) ⟶ U).left
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp j.left (prod.snd : (U ⨯ U : Over S) ⟶ U).left
 
 /-- A pre-relation is locally quasi-finite when its source map is. -/
 theorem locallyQuasiFinite_of_source (j : PreRelation R U)
-    [LocallyQuasiFinite j.source.left] : LocallyQuasiFinite j.left := by
-  have : LocallyQuasiFinite (j.left ≫ (prod.snd : (U ⨯ U : Over S) ⟶ U).left) :=
+    [AlgebraicGeometry.LocallyQuasiFinite j.source.left] : AlgebraicGeometry.LocallyQuasiFinite j.left := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (j.left ≫ (prod.snd : (U ⨯ U : Over S) ⟶ U).left) :=
     left_comp_snd_left j ▸ inferInstance
-  exact LocallyQuasiFinite.of_comp j.left (prod.snd : (U ⨯ U : Over S) ⟶ U).left
+  exact AlgebraicGeometry.LocallyQuasiFinite.of_comp j.left (prod.snd : (U ⨯ U : Over S) ⟶ U).left
 
 end PreRelation
 
 end AlgebraicGeometry
 
 end
+end Stacks

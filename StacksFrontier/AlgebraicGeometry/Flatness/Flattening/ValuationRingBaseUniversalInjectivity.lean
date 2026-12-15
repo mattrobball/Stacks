@@ -48,11 +48,13 @@ is universally injective (`LinearMap.lTensor_injective_of_exact_of_flat`).
 * [Stacks Project, Tag 0ASC](https://stacks.math.columbia.edu/tag/0ASC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In Situation 0AT0 over a valuation ring, `u(x) ∈ J M` implies `x ∈ J N` for every ideal
 `J ⊆ A`: the content ideal of `x` (Stacks 0ASX) is also that of `u(x)` (Stacks 0ASC). -/
@@ -127,3 +129,4 @@ theorem injectiveModuloMaximalIdealConclusion_of_valuationRing
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -120,8 +120,8 @@ ring's universe -- so it is established here from
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -201,7 +201,7 @@ equivalence is `CategoryTheory.sheafCompose` of a forgetful functor, so it is th
 sections. -/
 def etaleIntCoefficientEquivalence :
     EtaleAbelianSheaves.{u, r} X ≌ EtaleIntModules.{u, r} X :=
-  Sheaf.coefficientEquivalence X.smallEtaleTopology
+  CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
     AddCommGrpCat.moduleCatIntEquivalence.{max (u + 1) r}
 
 end Category
@@ -237,7 +237,7 @@ instance etaleModuleForgetToInt_preservesFiniteColimits :
         (ModuleCat.restrictScalars.{max (u + 1) r, 0, r} (Int.castRingHom Λ)) :=
       Sheaf.preservesSheafification_of_adjunction _
         (ModuleCat.restrictCoextendScalarsAdj.{max (u + 1) r, 0, r} (Int.castRingHom Λ))
-    Sheaf.preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
+    CategoryTheory.Sheaf.preservesColimitsOfShape_sheafCompose X.smallEtaleTopology
       (ModuleCat.restrictScalars.{max (u + 1) r, 0, r} (Int.castRingHom Λ))
 
 /-- **Extension to `Λ`-coefficients.**  The left adjoint of forgetting to integral

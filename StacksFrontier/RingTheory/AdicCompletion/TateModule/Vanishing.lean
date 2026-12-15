@@ -26,7 +26,7 @@ annihilates `M`, then every `x_n` vanishes and the Tate module is zero.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits PrincipalTorsionTower
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.PrincipalTorsionTower
 
 universe u v
 

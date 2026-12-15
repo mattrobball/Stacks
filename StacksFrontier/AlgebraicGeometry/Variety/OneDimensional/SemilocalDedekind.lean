@@ -56,7 +56,8 @@ declared alongside the normalization stalk.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -140,6 +141,7 @@ public theorem isFiniteProductOfDedekindDomains_integralClosure_minimalPrimeResi
       (RingEquiv.piCongrLeft _ eFin).symm⟩⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.NormalizationQuotient
 
@@ -149,12 +151,12 @@ normalization of a Nagata scheme is semilocal: it has finitely many maximal idea
 The point is not assumed closed, and the dimension hypothesis of the source is not used. -/
 @[stacks 0C1R "semilocal_dedekind"]
 public theorem finite_maximalSpectrum_normalizationPushforwardStalk
-    (X : Scheme.{u}) (hNagata : IsNagataScheme X)
+    (X : AlgebraicGeometry.Scheme.{u}) (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
     Finite (MaximalSpectrum (normalizationPushforwardStalk X hX x)) := by
-  have : IsFinite (Scheme.normalization X hX) := Scheme.isFinite_normalization hNagata hX
+  have : AlgebraicGeometry.IsFinite (Scheme.normalization X hX) := Scheme.isFinite_normalization hNagata hX
   have : Finite {y : Scheme.normalizationScheme X hX //
       y ∈ (Scheme.normalization X hX).base ⁻¹' ({x} : Set X)} :=
     ((Scheme.normalization X hX).finite_preimage_singleton x).to_subtype
@@ -172,7 +174,7 @@ domains.
 The point is not assumed closed. -/
 @[stacks 0C1R "semilocal_dedekind"]
 public theorem isFiniteProductOfDedekindDomains_normalizationPushforwardStalk
-    (X : Scheme.{u}) (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
+    (X : AlgebraicGeometry.Scheme.{u}) (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     IsDiscreteValuationRing.IsFiniteProductOfDedekindDomains
       (normalizationPushforwardStalk X hX x) := by
@@ -192,3 +194,4 @@ public theorem isFiniteProductOfDedekindDomains_normalizationPushforwardStalk
     ⟨(normalizationStalkAlgEquivIntegralClosureMinimalPrimes X hX x).toRingEquiv.trans e⟩⟩
 
 end AlgebraicGeometry
+end Stacks

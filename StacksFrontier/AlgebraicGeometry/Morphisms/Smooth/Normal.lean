@@ -42,26 +42,29 @@ equal.
 * [Stacks Project, Tag 0390](https://stacks.math.columbia.edu/tag/0390)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks Project, Tag 056W.** A smooth morphism of schemes is normal: it is flat at every
 point and all of its fibres are geometrically normal. -/
 @[stacks 056W, ega "IV 18.10.5" "more general"]
-public theorem isNormal_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] : f.IsNormal := by
+public theorem isNormal_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f] : (IsNormal f) := by
   intro x
-  refine ⟨(Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩
-  have hsm : Smooth (f.fiberToSpecResidueField (f.base x)) := by
-    change Smooth (pullback.snd f (Y.fromSpecResidueField (f.base x)))
-    exact MorphismProperty.of_isPullback (P := @Smooth)
-      (IsPullback.of_hasPullback f (Y.fromSpecResidueField (f.base x))) ‹Smooth f›
+  refine ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩
+  have hsm : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField (f.base x)) := by
+    change AlgebraicGeometry.Smooth (pullback.snd f (Y.fromSpecResidueField (f.base x)))
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
+      (IsPullback.of_hasPullback f (Y.fromSpecResidueField (f.base x))) ‹AlgebraicGeometry.Smooth f›
   exact (@isGeometricallyNormal_of_smooth _ _ _ _ hsm) (f.asFiber x)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

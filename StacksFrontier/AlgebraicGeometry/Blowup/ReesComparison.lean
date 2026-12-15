@@ -72,9 +72,10 @@ they are identities between monomials in a commutative ring.
 * [Stacks Project, Tag 01NQ](https://stacks.math.columbia.edu/tag/01NQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace Opposite
+open CategoryTheory Limits _root_.AlgebraicGeometry TopologicalSpace Opposite
   Stacks.RelativeProj Stacks.Blowup
 
 universe u
@@ -445,3 +446,4 @@ public theorem relativeProjChart_blowUpIso_hom (U : X.affineOpens) :
 end AlgebraicGeometry
 
 end
+end Stacks

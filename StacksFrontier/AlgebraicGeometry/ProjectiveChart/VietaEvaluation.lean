@@ -45,7 +45,7 @@ variable {R : Type u} [CommRing R]
 `∏ᵢ (T + rᵢ)`, the product running over `n + 1` indeterminates, is the elementary symmetric
 polynomial of degree `n + 1 - k`. -/
 theorem coeff_prod_X_add_C_X (n : ℕ) {k : ℕ} (hk : k ≤ n + 1) :
-    (∏ i : Fin (n + 1), (Polynomial.X + Polynomial.C (X i : MvPolynomial (Fin (n + 1)) R))).coeff
+    (∏ i : Fin (n + 1), (Polynomial.X + Polynomial.C (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R))).coeff
         k = esymm (Fin (n + 1)) R (n + 1 - k) := by
   have hcard : (Finset.univ : Finset (Fin (n + 1))).card = n + 1 := by
     rw [Finset.card_univ, Fintype.card_fin]
@@ -54,7 +54,7 @@ theorem coeff_prod_X_add_C_X (n : ℕ) {k : ℕ} (hk : k ≤ n + 1) :
 
 /-- The leading coefficient: `∏ᵢ (T + rᵢ)` is monic of degree `n + 1`. -/
 theorem coeff_prod_X_add_C_X_self (n : ℕ) :
-    (∏ i : Fin (n + 1), (Polynomial.X + Polynomial.C (X i : MvPolynomial (Fin (n + 1)) R))).coeff
+    (∏ i : Fin (n + 1), (Polynomial.X + Polynomial.C (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R))).coeff
         (n + 1) = 1 := by
   rw [coeff_prod_X_add_C_X n le_rfl, Nat.sub_self, esymm_zero]
 
@@ -66,10 +66,10 @@ theorem aeval_coeff_prod_X_add_C_ne_zero [IsDomain R] {n d : ℕ}
     (hF : F ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 2)) R d) (hF0 : F ≠ 0) :
     aeval (fun k : Fin (n + 2) =>
       (∏ i : Fin (n + 1),
-        (Polynomial.X + Polynomial.C (X i : MvPolynomial (Fin (n + 1)) R))).coeff k) F ≠ 0 := by
+        (Polynomial.X + Polynomial.C (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R))).coeff k) F ≠ 0 := by
   set c : Fin (n + 2) → MvPolynomial (Fin (n + 1)) R := fun k =>
     (∏ i : Fin (n + 1),
-      (Polynomial.X + Polynomial.C (X i : MvPolynomial (Fin (n + 1)) R))).coeff k with hc
+      (Polynomial.X + Polynomial.C (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R))).coeff k with hc
   have hG := Stacks.Curves.dehomCoeff_ne_zero (Fin.last (n + 1)) F (by simpa using hF) hF0
   -- evaluating `F` is evaluating its dehomogenization, because `c (last) = 1`
   have hdehom : aeval c F = aeval (c ∘ Fin.castSucc) (dehomCoeff R (Fin.last (n + 1)) F) := by
@@ -77,7 +77,7 @@ theorem aeval_coeff_prod_X_add_C_ne_zero [IsDomain R] {n d : ℕ}
     have hcomp := congrArg (fun φ : MvPolynomial (Fin (n + 2)) R →ₐ[R]
         MvPolynomial (Fin (n + 1)) R => φ F)
       (MvPolynomial.comp_aeval (R := R)
-        (fun k => (finSuccEquiv' (Fin.last (n + 1)) k).elim 1 X)
+        (fun k => (finSuccEquiv' (Fin.last (n + 1)) k).elim 1 MvPolynomial.X)
         (aeval (c ∘ Fin.castSucc)))
     simp only [AlgHom.comp_apply] at hcomp
     rw [hcomp]

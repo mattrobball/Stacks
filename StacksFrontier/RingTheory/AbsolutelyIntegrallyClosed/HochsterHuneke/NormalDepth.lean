@@ -32,7 +32,8 @@ domain integral over `R`.
   parameters form a weakly regular sequence on a normal Noetherian domain integral over `R`.
 -/
 
-open IsLocalRing RingTheory.Sequence
+namespace Stacks
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 open scoped Pointwise
 
@@ -220,3 +221,4 @@ theorem isWeaklyRegular_take_two_of_isIntegrallyClosed {R T : Type*} [CommRing R
     rw [Algebra.smul_def] at hm
     exact mem_span_singleton_of_two_le_height hx0
       (fun q hq hxq hyq => IsRegularLocalRing.two_le_height_of_mem hxs hlen hxq hyq) hm
+end Stacks

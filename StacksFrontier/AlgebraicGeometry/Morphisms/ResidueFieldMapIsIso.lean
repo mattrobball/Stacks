@@ -17,6 +17,7 @@ instance search would chain through at the point.
   isomorphism on the residue field at every point of the source.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -24,13 +25,15 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of schemes induces an isomorphism on every residue field. -/
-public theorem residueFieldMap_isIso_of_isIso {A B : Scheme.{u}}
+public theorem residueFieldMap_isIso_of_isIso {A B : AlgebraicGeometry.Scheme.{u}}
     (g : A ⟶ B) [IsIso g] (x : A) : IsIso (g.residueFieldMap x) := by
-  let : IsOpenImmersion g := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion g := inferInstance
   exact inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

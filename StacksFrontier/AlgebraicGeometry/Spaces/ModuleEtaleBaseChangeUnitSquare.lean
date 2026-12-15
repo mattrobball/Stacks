@@ -96,15 +96,17 @@ tags of Stacks 03LX and Stacks 071Z stay where they were.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -152,7 +154,7 @@ theorem moduleEtaleBaseChangeComparison_eq_of_unitSquare (sq : IsPullback i f' f
               (isEtale_of_isPullback B S hS f' i g f sq.flip hg)).obj K)) :
     moduleEtaleBaseChangeComparison B S hS i f' f g sq hg =
       (modulePushforwardEtaleBaseChangeIso B S hS i f' f g sq hg).inv :=
-  mateEquiv_symm_whisker_eq_of_unit (modulePullbackAdjunction B S hS i)
+  CategoryTheory.mateEquiv_symm_whisker_eq_of_unit (modulePullbackAdjunction B S hS i)
     (modulePullbackAdjunction B S hS g)
     (modulePullbackIsoEtaleModulePullback B S hS i
       (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
@@ -188,3 +190,4 @@ theorem isIso_moduleEtaleBaseChangeComparison_of_unitSquare (sq : IsPullback i f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

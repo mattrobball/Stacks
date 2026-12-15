@@ -62,10 +62,10 @@ open TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsUnitQ)
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens TensorProduct
 
-attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u
 
@@ -465,7 +465,7 @@ theorem nonempty_godementData
     (K : CochainComplex (SheafOfModules.{u} (ringSheaf.{u, u, u} S.sheaf)) ℤ)
     (hK : ∃ n : ℤ, K.IsStrictlyGE n) : Nonempty (GodementData K) := by
   obtain ⟨K₁, a, haqi, hKge, hKfl, hKst⟩ :=
-    GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
+    AlgebraicGeometry.GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
       S K hK
   exact ⟨⟨K₁, a, haqi, hKge, hKfl, fun y => by obtain ⟨e, he⟩ := hKst y; exact ⟨e, he⟩⟩⟩
 

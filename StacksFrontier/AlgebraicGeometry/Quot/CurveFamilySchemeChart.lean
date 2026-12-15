@@ -69,17 +69,19 @@ needed here, so the bound is stated for étale `φ` only.
 * [Stacks Project, Tag 04NC](https://stacks.math.columbia.edu/tag/04NC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A bound on the dimension of the fibre of `f ≫ q` bounds the dimension of every fibre of the
 induced morphism of fibres `(f ≫ q)_s ⟶ q_s`. -/
-theorem topologicalKrullDim_fiber_fiberHom_le {A C U : Scheme.{u}} (f : A ⟶ C) (q : C ⟶ U)
+theorem topologicalKrullDim_fiber_fiberHom_le {A C U : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C) (q : C ⟶ U)
     (s : U) {n : WithBot ℕ∞} (h : topologicalKrullDim ((f ≫ q).fiber s) ≤ n)
     (y : q.fiber s) : topologicalKrullDim ((Stacks.Flatness.fiberHom f q s).fiber y) ≤ n :=
   (Topology.IsInducing.topologicalKrullDim_le
@@ -96,7 +98,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} (X : CurveFamily B 
 morphism of the site it is flatness of the underlying morphism of schemes. -/
 theorem flat_toScheme_map_of_isPullback
     (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)) :
-    Flat ((BigFppfOver.toScheme B integerBase hZ).map q) := by
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map q) := by
   have h : Space.IsFlat B integerBase hZ (schemeSpaceMap q).hom :=
     (Space.isFlat_isStableUnderBaseChange B integerBase hZ).of_isPullback sq X.flat
   exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
@@ -106,7 +108,7 @@ theorem flat_toScheme_map_of_isPullback
 `U`, then `Z ⟶ U` is locally of finite presentation (Stacks 03XR). -/
 theorem locallyOfFinitePresentation_toScheme_map_of_isPullback
     (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) := by
   have h : Space.IsLocallyOfFinitePresentation B integerBase hZ (schemeSpaceMap q).hom :=
     (Space.isLocallyOfFinitePresentation_isStableUnderBaseChange B integerBase hZ).of_isPullback
       sq X.finitePresentation.1
@@ -117,7 +119,7 @@ theorem locallyOfFinitePresentation_toScheme_map_of_isPullback
 `U`, then `Z ⟶ U` is proper (Stacks 04WP). -/
 theorem isProper_toScheme_map_of_isPullback_schemeSpaceMap
     (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) := by
   have h : Space.IsProper B integerBase hZ (schemeSpaceMap q).hom :=
     (Space.isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback sq X.proper
   exact Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ q h
@@ -128,7 +130,7 @@ one there. The square is a pair of étale charts of the family, so the relative-
 of the family, read on it (Stacks 04NC), is the fibre dimension of `Z ⟶ U` at the point. -/
 theorem topologicalKrullDimAt_fiber_toScheme_map_le_of_isPullback
     (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
-    (hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ))
+    (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ))
     (z : (BigFppfOver.toScheme B integerBase hZ).obj Z) :
     topologicalKrullDimAt (((BigFppfOver.toScheme B integerBase hZ).map q).fiber
         (((BigFppfOver.toScheme B integerBase hZ).map q) z))
@@ -161,7 +163,7 @@ theorem topologicalKrullDimAt_fiber_toScheme_map_le_of_isPullback
 `Z` over `U`, then every fibre of `Z ⟶ U` has dimension at most one. -/
 theorem topologicalKrullDim_fiber_toScheme_map_le_of_isPullback
     (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
-    (hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ))
+    (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ))
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U) :
     topologicalKrullDim (((BigFppfOver.toScheme B integerBase hZ).map q).fiber u) ≤
       ((1 : ℕ) : WithBot ℕ∞) :=
@@ -173,3 +175,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

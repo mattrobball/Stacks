@@ -71,9 +71,10 @@ the second.
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.GroupCohomology Stacks.ContinuousCohomology Stacks.GroupHomology Stacks.Frobenius
 open Stacks.EtaleCohomology
 
@@ -82,6 +83,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section TransportGeneric
 
@@ -111,8 +113,8 @@ abbrev continuousModuleDerivedTransport :
     (ContinuousMonoidHom.ofClass e)
   haveI := preservesFiniteColimits_continuousModuleRes.{0, u, u + 1} Λ
     (ContinuousMonoidHom.ofClass e)
-  (continuousModuleRes.{0, u, u + 1} Λ
-    (ContinuousMonoidHom.ofClass e)).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (continuousModuleRes.{0, u, u + 1} Λ
+    (ContinuousMonoidHom.ofClass e)))
 
 end TransportGeneric
 
@@ -141,8 +143,8 @@ abbrev perfectClosureGaloisModulesTransport :
 
 end Transport
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ]
   [Finite Λ]
 
@@ -206,8 +208,8 @@ the module docstring. -/
 `Λ[[Aut(k̄/k)]]`-modules, natural in `(M, ρ)`, for an arbitrary base field `k`"]
 def compactSupportDerivedHomologyIsoOfAlgClosure (j : CompactificationOf (Over.mk f))
     (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     perfectClosureCompactSupportDerived B X f K y Λ j ≅
       perfectClosureDerivedHomologyTwist B X f K y Λ ⋙ shiftFunctor _ (-2 : ℤ) :=
@@ -297,8 +299,8 @@ in the bounded below derived category of discrete `Λ`-modules with a continuous
 `π₁(X)`. The two sides are read on `X' = X ×_k k'`, `k'` the perfect closure of `k` in `k̄`; see
 the module docstring. -/
 def geometricGaloisDerivedInvariantsIsoOfAlgClosure (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     perfectClosureGaloisDerivedInvariants B X f K y Λ ≅
       perfectClosureGaloisDerivedSections B X f K y Λ :=
@@ -315,3 +317,4 @@ end GaloisInvariants
 end AlgebraicGeometry
 
 end
+end Stacks

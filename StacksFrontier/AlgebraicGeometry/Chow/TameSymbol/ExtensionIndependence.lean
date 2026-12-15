@@ -90,7 +90,7 @@ theorem preparationSymbolValue_eq_of_extensions
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
     [∀ q' : MaximalSpectrum B', IsLocalHom (algebraMap A (Localization.AtPrime q'.asIdeal))]
     {n : ℕ} {a : Fin n → A}
-    (P : TameSymbolPreparation a B) (P' : TameSymbolPreparation a B')
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (P' : AlgebraicGeometry.TameSymbolPreparation a B')
     (hB : ¬ IsAssociatedPrime (maximalIdeal A) B)
     (hB' : ¬ IsAssociatedPrime (maximalIdeal A) B')
     (i j : Fin n) :

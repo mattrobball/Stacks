@@ -48,7 +48,8 @@ over the spectrum of a field it is the groupoid of Stacks 06DZ, in the situation
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace Deformation.GroupoidObject
@@ -116,8 +117,9 @@ end Deformation.GroupoidObject
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace C S hS B}
 
 /-- **The groupoid `(B, G, p, p, m)` of a group algebraic space.** For a group algebraic space
@@ -174,7 +176,7 @@ theorem groupoidOfGroup_overPairsComparison :
 
 /-! ### The situation of Stacks 06DX -/
 
-variable {k : Type u} [Field k] (hk : C.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **Stacks 06DZ.** In the situation of Stacks 06DX — a scheme `S`, a field `k` over `S` and a
 group algebraic space `(G, m)` over `Spec k` — the quintuple `(Spec k, G, p, p, m)`, where
@@ -202,3 +204,4 @@ def groupoidOverFieldOfGroup
   objects_eq := rfl
 
 end AlgebraicGeometry.Space
+end Stacks

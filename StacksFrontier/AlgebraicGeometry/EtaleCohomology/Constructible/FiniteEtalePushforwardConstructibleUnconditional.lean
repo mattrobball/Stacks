@@ -43,21 +43,24 @@ quasi-compact quasi-separated schemes.
   a constructible abelian sheaf along a finite étale morphism is constructible.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u w r t
 
 namespace Stacks.Etale
+open scoped _root_.Stacks.Etale
 
 end Stacks.Etale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -78,7 +81,7 @@ end Restriction
 
 section EtaleLocal
 
-variable [Etale (B.inclusion.map p)]
+variable [AlgebraicGeometry.Etale (B.inclusion.map p)]
 
 section Modules
 
@@ -110,7 +113,7 @@ constructible (`AlgebraicGeometry.SetConstructibilityDescendsAlongSurjective`). 
 public theorem setConstructibilityDescendsAlongSurjective (B : BigEtaleSite.{u}) :
     SetConstructibilityDescendsAlongSurjective B :=
   fun _ _ f hf hXc hXq hYc hYq G hG =>
-    (_root_.AlgebraicGeometry.isConstructibleSetSheaf_pullback_iff_unconditional
+    (isConstructibleSetSheaf_pullback_iff_unconditional
       B f hf hXc hXq hYc hYq G).2 hG
 
 /-- Let `p : T ⟶ S` be a finite étale morphism of a big étale site with `S` quasi-compact and
@@ -118,7 +121,7 @@ quasi-separated and let `ℱ` be a constructible sheaf of sets on `T_étale`. Th
 constructible. -/
 @[sga "4 IX 2.14" "(i), special case"]
 public theorem isConstructibleSetSheaf_pushforward_of_compactSpace_unconditional
-    [IsFinite (B.inclusion.map p)] [Etale (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.Etale (B.inclusion.map p)]
     (hSc : CompactSpace (B.inclusion.obj S)) (hSq : QuasiSeparatedSpace (B.inclusion.obj S))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
@@ -135,7 +138,7 @@ public theorem isConstructibleSetSheaf_pushforward_of_compactSpace_unconditional
     (((smallEtaleSheafPullbackCompIso B _ _ _ (k a) g (Type (u + 1))).app
       ((B.smallPushforward p (Type (u + 1))).obj F)).symm) ?_
   rw [hkg a]
-  have hEt : Etale (B.inclusion.map (V (σ a)).obj.hom) := (V (σ a)).property
+  have hEt : AlgebraicGeometry.Etale (B.inclusion.map (V (σ a)).obj.hom) := (V (σ a)).property
   exact isConstructibleSetSheaf_congr B _
     ((smallInverseImageIsoPostcomposePushforward B (V (σ a)).obj.hom
       (Type (u + 1))).app _).symm
@@ -151,14 +154,14 @@ constructible sheaf of sets on `T_étale`. Then `p_*ℱ` is a constructible shea
   sga "4 XIV 1.11" "partial",
   sga "4 XIV 1.5" "special case"]
 public theorem isConstructibleSetSheaf_pushforward_unconditional
-    [IsFinite (B.inclusion.map p)] [Etale (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.Etale (B.inclusion.map p)]
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
   classical
-  have hUaff : ∀ i, IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
-    Scheme.isAffine_affineCover (B.inclusion.obj S) i
-  have hUopen : ∀ i, IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
+  have hUaff : ∀ i, AlgebraicGeometry.IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
+    AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj S) i
+  have hUopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
     fun i => (B.inclusion.obj S).affineOpenCover.openCover.map_prop i
   have hUc : ∀ i, B.Contains ((B.inclusion.obj S).affineOpenCover.openCover.X i) := by
     intro i
@@ -171,17 +174,17 @@ public theorem isConstructibleSetSheaf_pushforward_unconditional
       ((B.inclusion.obj S).affineOpenCover.openCover.f i) :
         B.obj _ (hUc i) ⟶ B.obj S.obj S.property), by
       have := hUopen i
-      change Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
+      change AlgebraicGeometry.Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       infer_instance⟩
   refine isConstructibleFiniteSheaf_of_openCover B S _
     (fun i => (W i).obj.left) (fun i => (W i).obj.hom) (fun i => hUopen i) ?_ fun i => ?_
   · exact ((B.inclusion.obj S).affineOpenCover.openCover.iUnion_range).symm
-  · have hEtW : Etale (B.inclusion.map (W i).obj.hom) := (W i).property
-    have : IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+  · have hEtW : AlgebraicGeometry.Etale (B.inclusion.map (W i).obj.hom) := (W i).property
+    have : AlgebraicGeometry.IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
-    have : Etale (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+    have : AlgebraicGeometry.Etale (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
-    have : IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
     refine isConstructibleSetSheaf_congr B _
       ((smallInverseImageIsoPostcomposePushforward B (W i).obj.hom
         (Type (u + 1))).app _).symm ?_
@@ -189,7 +192,7 @@ public theorem isConstructibleSetSheaf_pushforward_unconditional
       ((smallEtaleRestrictionPushforwardBaseChangeIso B p (W i) (Type (u + 1))).app F) ?_
     exact isConstructibleSetSheaf_pushforward_of_compactSpace_unconditional B
       (baseChangedEtaleProjection B p (W i))
-      (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _
       (isConstructibleFiniteSheaf_smallEtaleRestriction B T
         ((smallEtaleBaseChange B p).obj (W i)) F hF)
 
@@ -197,7 +200,7 @@ public theorem isConstructibleSetSheaf_pushforward_unconditional
 quasi-separated and let `ℱ` be a constructible abelian sheaf on `T_étale`. Then `p_*ℱ` is
 constructible. -/
 public theorem isConstructibleAbelianSheaf_pushforward_of_compactSpace_unconditional
-    [IsFinite (B.inclusion.map p)] [Etale (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.Etale (B.inclusion.map p)]
     (hSc : CompactSpace (B.inclusion.obj S)) (hSq : QuasiSeparatedSpace (B.inclusion.obj S))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleAbelianSheaf B T F) :
@@ -216,7 +219,7 @@ public theorem isConstructibleAbelianSheaf_pushforward_of_compactSpace_unconditi
     (((smallEtaleSheafPullbackCompIso B _ _ _ (k a) g AddCommGrpCat.{u + 1}).app
       ((B.smallPushforward p AddCommGrpCat.{u + 1}).obj F)).symm) ?_
   rw [hkg a]
-  have hEt : Etale (B.inclusion.map (V (σ a)).obj.hom) := (V (σ a)).property
+  have hEt : AlgebraicGeometry.Etale (B.inclusion.map (V (σ a)).obj.hom) := (V (σ a)).property
   exact isConstructibleAbelianSheaf_congr B _
     ((smallInverseImageIsoPostcomposePushforward B (V (σ a)).obj.hom
       AddCommGrpCat.{u + 1}).app _).symm
@@ -228,15 +231,15 @@ constructible abelian sheaf on `T_étale`. Then `p_*ℱ` is a constructible abel
 `S_étale`. -/
 @[stacks 095H "sheaves of abelian groups; no hypothesis on S or T, no torsion hypothesis"]
 public theorem isConstructibleAbelianSheaf_pushforward_unconditional
-    [IsFinite (B.inclusion.map p)] [Etale (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.Etale (B.inclusion.map p)]
     (F : Sheaf (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleAbelianSheaf B T F) :
     IsConstructibleAbelianSheaf B S
       ((B.smallPushforward p AddCommGrpCat.{u + 1}).obj F) := by
   classical
-  have hUaff : ∀ i, IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
-    Scheme.isAffine_affineCover (B.inclusion.obj S) i
-  have hUopen : ∀ i, IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
+  have hUaff : ∀ i, AlgebraicGeometry.IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
+    AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj S) i
+  have hUopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
     fun i => (B.inclusion.obj S).affineOpenCover.openCover.map_prop i
   have hUc : ∀ i, B.Contains ((B.inclusion.obj S).affineOpenCover.openCover.X i) := by
     intro i
@@ -249,17 +252,17 @@ public theorem isConstructibleAbelianSheaf_pushforward_unconditional
       ((B.inclusion.obj S).affineOpenCover.openCover.f i) :
         B.obj _ (hUc i) ⟶ B.obj S.obj S.property), by
       have := hUopen i
-      change Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
+      change AlgebraicGeometry.Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       infer_instance⟩
   refine isConstructibleFiniteSheaf_of_openCover B S _
     (fun i => (W i).obj.left) (fun i => (W i).obj.hom) (fun i => hUopen i) ?_ fun i => ?_
   · exact ((B.inclusion.obj S).affineOpenCover.openCover.iUnion_range).symm
-  · have hEtW : Etale (B.inclusion.map (W i).obj.hom) := (W i).property
-    have : IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+  · have hEtW : AlgebraicGeometry.Etale (B.inclusion.map (W i).obj.hom) := (W i).property
+    have : AlgebraicGeometry.IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
-    have : Etale (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+    have : AlgebraicGeometry.Etale (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
-    have : IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
     refine isConstructibleAbelianSheaf_congr B _
       ((smallInverseImageIsoPostcomposePushforward B (W i).obj.hom
         AddCommGrpCat.{u + 1}).app _).symm ?_
@@ -268,7 +271,7 @@ public theorem isConstructibleAbelianSheaf_pushforward_unconditional
         AddCommGrpCat.{u + 1}).app F) ?_
     exact isConstructibleAbelianSheaf_pushforward_of_compactSpace_unconditional B
       (baseChangedEtaleProjection B p (W i))
-      (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _
       (isConstructibleFiniteSheaf_smallEtaleRestriction B T
         ((smallEtaleBaseChange B p).obj (W i)) F hF)
 
@@ -277,3 +280,4 @@ end SetDescent
 end AlgebraicGeometry
 
 end
+end Stacks

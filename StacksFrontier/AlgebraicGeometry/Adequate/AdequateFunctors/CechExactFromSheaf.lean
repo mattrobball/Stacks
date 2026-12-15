@@ -182,8 +182,8 @@ algebras whose spectra belong to the site, so the condition is asked of the obje
 domain and the two coproducts are required in all `A`-algebras, where they are computed. The
 two Čech faces are compared by an ordinary equality, as in
 `AdequateFunctor.cechExact_iff_eq`. -/
-public abbrev CechExactOn {A : Type u} [CommRing A] {D : Type u₁} [Category.{v₁} D]
-    (ι : D ⥤ CommAlgCat.{max u v} A) (F : ModuleValuedFunctorOn.{w} ι) (A' : D) : Prop :=
+public abbrev _root_.Stacks.AdequateFunctor.CechExactOn {A : Type u} [CommRing A] {D : Type u₁} [Category.{v₁} D]
+    (ι : D ⥤ CommAlgCat.{max u v} A) (F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{w} ι) (A' : D) : Prop :=
   ∀ (B B₁ B₂ : D) (iB : B ⟶ B₁) (iA : A' ⟶ B₁)
     (jB : B₁ ⟶ B₂) (jA : A' ⟶ B₂) (q : B₁ ⟶ B₂),
     IsColimit (BinaryCofan.mk (ι.map iB) (ι.map iA)) →
@@ -196,25 +196,25 @@ public abbrev CechExactOn {A : Type u} [CommRing A] {D : Type u₁} [Category.{v
 
 /-- On the full domain of all `A`-algebras, `AdequateFunctor.CechExactOn` is the Čech condition
 of [Stacks, Tag 06VH] that `AdequateFunctor.isAdequate_of_descent` consumes. -/
-public theorem cechExact_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (F : PresheafOfModules.{w} (algebraRingDiagram.{u} A))
-    (h : CechExactOn (𝟭 (CommAlgCat.{u} A)) F (baseAlgebra f)) :
-    CechExact f F :=
-  (cechExact_iff_eq f F).2 fun B B₁ B₂ iB iA jB jA q hc₁ hc₂ e₁ e₂ =>
+public theorem _root_.Stacks.AdequateFunctor.cechExact_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
+    (f : A →+* A') (F : PresheafOfModules.{w} (Stacks.AdequateFunctor.algebraRingDiagram.{u} A))
+    (h : Stacks.AdequateFunctor.CechExactOn (𝟭 (CommAlgCat.{u} A)) F (Stacks.AdequateFunctor.baseAlgebra f)) :
+    Stacks.AdequateFunctor.CechExact f F :=
+  (Stacks.AdequateFunctor.cechExact_iff_eq f F).2 fun B B₁ B₂ iB iA jB jA q hc₁ hc₂ e₁ e₂ =>
     h B B₁ B₂ iB iA jB jA q hc₁ hc₂ e₁ e₂
 
 /-- [Stacks, Tag 06VH] with its Čech hypothesis in the form
 `AdequateFunctor.CechExactOn`, which is the form the sheaf condition delivers. -/
-public theorem isAdequate_of_descent_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (F : PresheafOfModules.{w} (algebraRingDiagram.{u} A))
-    (F' : PresheafOfModules.{w} (algebraRingDiagram.{u} A'))
-    (hF' : IsAdequate (𝟭 _) F')
+public theorem _root_.Stacks.AdequateFunctor.isAdequate_of_descent_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
+    (f : A →+* A') (F : PresheafOfModules.{w} (Stacks.AdequateFunctor.algebraRingDiagram.{u} A))
+    (F' : PresheafOfModules.{w} (Stacks.AdequateFunctor.algebraRingDiagram.{u} A'))
+    (hF' : Stacks.AdequateFunctor.IsAdequate (𝟭 _) F')
     (hrestrict : Nonempty
-      (F' ≅ (PresheafOfModules.pushforward₀ (restrictScalars f).op
-        (algebraRingDiagram A)).obj F))
-    (hexact : CechExactOn (𝟭 (CommAlgCat.{u} A)) F (baseAlgebra f)) :
-    IsAdequate (𝟭 _) F :=
-  isAdequate_of_descent f F F' hF' hrestrict (cechExact_of_cechExactOn f F hexact)
+      (F' ≅ (PresheafOfModules.pushforward₀ (Stacks.AdequateFunctor.restrictScalars f).op
+        (Stacks.AdequateFunctor.algebraRingDiagram A)).obj F))
+    (hexact : Stacks.AdequateFunctor.CechExactOn (𝟭 (CommAlgCat.{u} A)) F (Stacks.AdequateFunctor.baseAlgebra f)) :
+    Stacks.AdequateFunctor.IsAdequate (𝟭 _) F :=
+  Stacks.AdequateFunctor.isAdequate_of_descent f F F' hF' hrestrict (Stacks.AdequateFunctor.cechExact_of_cechExactOn f F hexact)
 
 /-- **The Čech condition of [Stacks, Tag 06VH] from the sheaf condition.**
 
@@ -234,9 +234,9 @@ data `jB, q : B₁ ⟶ B₂` of [Stacks, Tag 06VH] *is* a pushout of `iB` along 
 `Stacks.CechSite.isPushout_of_isColimit_binaryCofan`, and the passage from the sheaf condition
 to the equalizer statement about elements is
 `Stacks.CechSite.injective_and_exists_eq_of_isSheafFor_singleton`. -/
-public theorem cechExactOn_of_isSheafFor {A : Type u} [CommRing A] {D : Type u₁}
+public theorem _root_.Stacks.AdequateFunctor.cechExactOn_of_isSheafFor {A : Type u} [CommRing A] {D : Type u₁}
     [Category.{v₁} D]
-    (ι : D ⥤ CommAlgCat.{max u v} A) (F : ModuleValuedFunctorOn.{w} ι) (A' : D)
+    (ι : D ⥤ CommAlgCat.{max u v} A) (F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{w} ι) (A' : D)
     {C : Type u₂} [Category.{v₂} C] (Sp : Dᵒᵖ ⥤ C) (G : Cᵒᵖ ⥤ Type w)
     (ε : ∀ X : D, F.obj (op (op X)) ≃ G.obj (op (Sp.obj (op X))))
     (hε : ∀ {X Y : D} (u : X ⟶ Y) (x : F.obj (op (op X))),
@@ -247,7 +247,7 @@ public theorem cechExactOn_of_isSheafFor {A : Type u} [CommRing A] {D : Type u�
     (hpb : ∀ {B B₁ B₂ : D} (iB : B ⟶ B₁) (jB q : B₁ ⟶ B₂),
       IsPushout (ι.map iB) (ι.map iB) (ι.map jB) (ι.map q) →
       IsPullback (Sp.map jB.op) (Sp.map q.op) (Sp.map iB.op) (Sp.map iB.op)) :
-    CechExactOn ι F A' := by
+    Stacks.AdequateFunctor.CechExactOn ι F A' := by
   intro B B₁ B₂ iB iA jB jA q hc₁ hc₂ e₁ e₂
   have hpush : IsPushout (ι.map iB) (ι.map iB) (ι.map jB) (ι.map q) :=
     Stacks.CechSite.isPushout_of_isColimit_binaryCofan hc₁ hc₂
@@ -266,8 +266,8 @@ public theorem cechExactOn_of_isSheafFor {A : Type u} [CommRing A] {D : Type u�
 /-- `AdequateFunctor.cechExactOn_of_isSheafFor` for a sheaf on a site, the covering hypothesis
 being that the one-element presieve of each base change of `Spec A' → Spec B` generates a
 covering sieve. -/
-public theorem cechExactOn_of_isSheaf {A : Type u} [CommRing A] {D : Type u₁} [Category.{v₁} D]
-    (ι : D ⥤ CommAlgCat.{max u v} A) (F : ModuleValuedFunctorOn.{w} ι) (A' : D)
+public theorem _root_.Stacks.AdequateFunctor.cechExactOn_of_isSheaf {A : Type u} [CommRing A] {D : Type u₁} [Category.{v₁} D]
+    (ι : D ⥤ CommAlgCat.{max u v} A) (F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{w} ι) (A' : D)
     {C : Type u₂} [Category.{v₂} C] (J : GrothendieckTopology C) (Sp : Dᵒᵖ ⥤ C)
     (G : Cᵒᵖ ⥤ Type w) (hG : Presieve.IsSheaf J G)
     (ε : ∀ X : D, F.obj (op (op X)) ≃ G.obj (op (Sp.obj (op X))))
@@ -279,8 +279,8 @@ public theorem cechExactOn_of_isSheaf {A : Type u} [CommRing A] {D : Type u₁} 
     (hpb : ∀ {B B₁ B₂ : D} (iB : B ⟶ B₁) (jB q : B₁ ⟶ B₂),
       IsPushout (ι.map iB) (ι.map iB) (ι.map jB) (ι.map q) →
       IsPullback (Sp.map jB.op) (Sp.map q.op) (Sp.map iB.op) (Sp.map iB.op)) :
-    CechExactOn ι F A' :=
-  cechExactOn_of_isSheafFor ι F A' Sp G ε hε
+    Stacks.AdequateFunctor.CechExactOn ι F A' :=
+  Stacks.AdequateFunctor.cechExactOn_of_isSheafFor ι F A' Sp G ε hε
     (fun iB iA hc => (Presieve.isSheafFor_iff_generate _).2 (hG _ (hcov iB iA hc))) hpb
 
 end AdequateFunctor

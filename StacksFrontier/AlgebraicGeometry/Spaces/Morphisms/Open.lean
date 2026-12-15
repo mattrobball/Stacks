@@ -96,19 +96,21 @@ affine `n`-space over a scheme in the site is again in the site.
 * [Stacks Project, Tag 0F31](https://stacks.math.columbia.edu/tag/0F31)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Open and universally open morphisms -/
 
 section Defs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of algebraic spaces over `S` is *open* when the map it induces on points is an
@@ -134,7 +136,7 @@ section Comparisons
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a morphism of presheaves on the big fppf site of `S` becomes, after precomposition
 with an isomorphism, a morphism whose map on points is open, then its own map on points is
@@ -187,7 +189,7 @@ section Permanence
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A universally open morphism of algebraic spaces over `S` is open. -/
@@ -238,7 +240,7 @@ section Local
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Let `m i : α i → β` be continuous maps whose ranges cover `β`. If each composite
@@ -269,15 +271,15 @@ private theorem isOpenMap_pointsMap_pullback_fst_of_eq
 private theorem presheaf_etale_pullback_fst {Z V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : Z ⟶ Y) (v : V ⟶ Y)
     (hv : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst g v) := by
   have := inverseImage_isStableUnderBaseChange B S hS
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.pullback_fst g v hv
@@ -322,7 +324,7 @@ private theorem isOpenMap_pointsMap_pullback_fst_of_cover {Z : (BigFppfOver B S 
 /-- If every base change of `f : X ⟶ Y` along a morphism from an affine scheme in the site is
 open on points, then `f` is universally open. -/
 theorem universallyOpen_of_isOpenMorphism_affine (f : X ⟶ Y)
-    (h : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (h : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ g : yoneda.obj V ⟶ Y, IsOpenMorphism B S hS (pullback.fst g f)) :
     UniversallyOpen B S hS f := by
   classical
@@ -425,7 +427,7 @@ theorem universallyOpen_tfae (hX : IsAlgebraicSpace B S hS X)
       [UniversallyOpen B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
           IsOpenMorphism B S hS (pullback.fst g f),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ g : yoneda.obj Z ⟶ Y, IsOpenMorphism B S hS (pullback.fst g f),
         ∃ (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ Y),
           IsSurjective B S hS v ∧ IsEtale B S hS v ∧
@@ -477,14 +479,14 @@ section OverField
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism from an algebraic space over `S` to a representable presheaf whose representing
 scheme receives only universally open morphisms of schemes is universally open. -/
 theorem universallyOpen_of_universallyOpen_scheme_hom (hX : IsAlgebraicSpace B S hS X)
     {K : BigFppfOver B S hS}
-    (hK : ∀ (W : Scheme.{u}) (q : W ⟶ (BigFppfOver.toScheme B S hS).obj K),
+    (hK : ∀ (W : AlgebraicGeometry.Scheme.{u}) (q : W ⟶ (BigFppfOver.toScheme B S hS).obj K),
       AlgebraicGeometry.UniversallyOpen q)
     (p : X ⟶ yoneda.obj K) :
     UniversallyOpen B S hS p := by
@@ -506,7 +508,7 @@ theorem universallyOpen_of_universallyOpen_scheme_hom (hX : IsAlgebraicSpace B S
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @AlgebraicGeometry.UniversallyOpen)
         ((IsPullback.of_hasPullback uK z).map (BigFppfOver.toScheme B S hS)) (hK _ _)
-    exact Scheme.Hom.isOpenMap _
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap _
   refine IsOpenMap.of_comp
     (continuous_pointsMap B S hS ((IsPullback.of_hasPullback (yoneda.map z) p).lift
       (yoneda.map (pullback.snd uK z)) (yoneda.map (pullback.fst uK z) ≫ a)
@@ -522,7 +524,7 @@ scheme is the spectrum of a field is universally open. -/
 @[stacks 06DN, ega "IV 2.4.10", ega "IV 2.4.9" "Y = Spec k", sga "4 VIII 9.4.4" "more general"]
 theorem universallyOpen_to_field (hX : IsAlgebraicSpace B S hS X)
     {K : BigFppfOver B S hS} {k : Type u} [Field k]
-    (e : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (CommRingCat.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (p : X ⟶ yoneda.obj K) :
     UniversallyOpen B S hS p :=
   universallyOpen_of_universallyOpen_scheme_hom B S hS hX
@@ -538,23 +540,23 @@ section Cutoff
 /-- A morphism of schemes whose target lies inside a big fppf site is universally open as soon
 as its base changes along morphisms from schemes inside that site are open maps. -/
 private theorem universallyOpen_of_bounded_isOpenMap_baseChanges (B : BigFppfSite.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : B.Contains Y)
-    (hopen : ∀ (Z : Scheme.{u}), B.Contains Z → ∀ g : Z ⟶ Y,
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hY : B.Contains Y)
+    (hopen : ∀ (Z : AlgebraicGeometry.Scheme.{u}), B.Contains Z → ∀ g : Z ⟶ Y,
       IsOpenMap (pullback.snd f g)) :
     AlgebraicGeometry.UniversallyOpen f := by
   rw [universallyOpen_iff_forall_isOpenMap_affineSpaceMap]
   intro n
-  let proj : AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y := AffineSpace (ULift.{u} (Fin n)) Y ↘ Y
-  let sq := (AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f).flip
+  let proj : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y
+  let sq := (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f).flip
   let e := sq.isoIsPullback _ _ (IsPullback.of_hasPullback f proj)
   have hEq : ⇑(pullback.snd f proj) ∘ ⇑e.hom =
-      ⇑(AffineSpace.map (ULift.{u} (Fin n)) f) := by
+      ⇑(AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) := by
     funext x
-    exact congrFun (congrArg (fun k : AffineSpace (ULift.{u} (Fin n)) X ⟶
-      AffineSpace (ULift.{u} (Fin n)) Y => (k : _ → _))
+    exact congrFun (congrArg (fun k : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) X ⟶
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y => (k : _ → _))
         (sq.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback f proj))) x
   simpa [hEq] using (hopen _ (B.contains_affineSpace hY n) proj).comp
-    (Scheme.Hom.isOpenMap e.hom)
+    (AlgebraicGeometry.Scheme.Hom.isOpenMap e.hom)
 
 end Cutoff
 
@@ -564,28 +566,28 @@ section Representable
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of the big fppf site whose underlying morphism of schemes is universally open
 has underlying map of schemes an open map. -/
 theorem inverseImage_universallyOpen_le_inverseImage_isOpenMap :
     MorphismProperty.inverseImage
-        (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.inverseImage
-        (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+        (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
   intro U V i hi
   have : AlgebraicGeometry.UniversallyOpen ((BigFppfOver.toScheme B S hS).map i) := hi
-  exact Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map i)
+  exact AlgebraicGeometry.Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map i)
 
 /-- If `f` is representable and every represented base change of `f` is a universally open
 morphism of schemes, then every base change of `f` by an algebraic space over `S` is open on
 points. -/
 theorem universallyOpen_of_presheaf_universallyOpen (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     UniversallyOpen B S hS f := fun _ _ g ↦
   isOpenMap_pointsMap_pullback_fst_of_presheafIsOpenMap B S hS f
@@ -614,7 +616,7 @@ morphism of schemes. -/
 theorem presheaf_universallyOpen_of_universallyOpen {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) (h : UniversallyOpen B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   refine ⟨hf, ?_⟩
   intro U V g fst snd sq
@@ -623,7 +625,7 @@ theorem presheaf_universallyOpen_of_universallyOpen {f : X ⟶ Y}
       IsOpenMap (T.map (hf.snd k)) := fun W k ↦
     isOpenMap_map_relativelyRepresentable_snd B S hS hf k
       (h (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W) k)
-  have hopenBounded : ∀ (W : Scheme.{u}), B.Contains W → ∀ k : W ⟶ T.obj U,
+  have hopenBounded : ∀ (W : AlgebraicGeometry.Scheme.{u}), B.Contains W → ∀ k : W ⟶ T.obj U,
       IsOpenMap (pullback.snd (T.map snd) k) := by
     intro W hW k
     let k' : B.inclusion.obj (B.obj hW) ⟶ B.inclusion.obj U.left := k
@@ -658,7 +660,7 @@ theorem presheaf_universallyOpen_of_universallyOpen {f : X ⟶ Y}
         (m : _ → _)) (hpbScheme.isoIsPullback_inv_snd _ _
           (IsPullback.of_hasPullback (T.map snd) (T.map kOver)))) z
     rw [← hfun]
-    exact (hrepresented Wov (yoneda.map kOver ≫ g)).comp (Scheme.Hom.isOpenMap eScheme.inv)
+    exact (hrepresented Wov (yoneda.map kOver ≫ g)).comp (AlgebraicGeometry.Scheme.Hom.isOpenMap eScheme.inv)
   exact universallyOpen_of_bounded_isOpenMap_baseChanges B (T.map snd)
     U.left.property hopenBounded
 
@@ -669,7 +671,7 @@ represented base changes is a universally open morphism of schemes. -/
 theorem presheaf_universallyOpen_iff {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔ UniversallyOpen B S hS f :=
   ⟨universallyOpen_of_presheaf_universallyOpen B S hS f,
     presheaf_universallyOpen_of_universallyOpen B S hS hf⟩
@@ -679,3 +681,4 @@ end Representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

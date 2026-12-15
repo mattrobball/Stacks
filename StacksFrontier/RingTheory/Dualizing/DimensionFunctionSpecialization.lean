@@ -50,9 +50,10 @@ heights of the two primes, which is finite because `A` is Noetherian.
 * [Stacks Project, Tag 0A7W](https://stacks.math.columbia.edu/tag/0A7W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.PseudoCoherence TopologicalSpace
+open _root_.CategoryTheory StacksDraft.PseudoCoherence _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -174,20 +175,20 @@ private theorem quotientBot_comap {A : Type u} [CommRing A] (p : PrimeSpectrum A
 /-- An immediate specialization `p ⤳ q` becomes an immediate specialization from the generic
 point of `Spec A/p`. -/
 private theorem quotient_immediate {A : Type u} [CommRing A] (p q : PrimeSpectrum A)
-    (hpq : p.asIdeal ≤ q.asIdeal) (himm : IsImmediateSpecialization p q) :
+    (hpq : p.asIdeal ≤ q.asIdeal) (himm : TopologicalSpace.IsImmediateSpecialization p q) :
     letI : IsDomain (A ⧸ p.asIdeal) := (Ideal.Quotient.isDomain_iff_prime _).2 p.isPrime
-    IsImmediateSpecialization (⊥ : PrimeSpectrum (A ⧸ p.asIdeal))
+    TopologicalSpace.IsImmediateSpecialization (⊥ : PrimeSpectrum (A ⧸ p.asIdeal))
       (quotientPrime p q hpq) := by
   let : IsDomain (A ⧸ p.asIdeal) := (Ideal.Quotient.isDomain_iff_prime _).2 p.isPrime
   let f := Ideal.Quotient.mk p.asIdeal
   let qbar := quotientPrime p q hpq
   have hcq : PrimeSpectrum.comap f qbar = q := comap_quotientPrime p q hpq
-  refine (isImmediateSpecialization_iff _ _).2 ⟨?_, ?_, ?_⟩
+  refine (TopologicalSpace.isImmediateSpecialization_iff _ _).2 ⟨?_, ?_, ?_⟩
   · exact (PrimeSpectrum.le_iff_specializes _ _).mp bot_le
   · intro h
     have h' := congrArg (PrimeSpectrum.comap f) h
     rw [quotientBot_comap, hcq] at h'
-    exact ((isImmediateSpecialization_iff p q).mp himm).2.1 h'
+    exact ((TopologicalSpace.isImmediateSpecialization_iff p q).mp himm).2.1 h'
   · intro z hz0 hzq
     let r := PrimeSpectrum.comap f z
     have hrlo : p ≤ r := by
@@ -199,7 +200,7 @@ private theorem quotient_immediate {A : Type u} [CommRing A] (p q : PrimeSpectru
       apply (PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr
       exact Ideal.comap_mono ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mp
         ((PrimeSpectrum.le_iff_specializes _ _).mpr hzq))
-    obtain hEq | hEq := ((isImmediateSpecialization_iff p q).mp himm).2.2 r
+    obtain hEq | hEq := ((TopologicalSpace.isImmediateSpecialization_iff p q).mp himm).2.2 r
         ((PrimeSpectrum.le_iff_specializes _ _).mp hrlo)
         ((PrimeSpectrum.le_iff_specializes _ _).mp hrhi)
     · left
@@ -217,8 +218,8 @@ private theorem quotient_immediate {A : Type u} [CommRing A] (p q : PrimeSpectru
 height one. -/
 private theorem height_eq_one_of_bot_immediate {B : Type u} [CommRing B]
     [IsNoetherianRing B] [IsDomain B] {q : PrimeSpectrum B}
-    (himm : IsImmediateSpecialization (⊥ : PrimeSpectrum B) q) : q.asIdeal.height = 1 := by
-  have hparts := (isImmediateSpecialization_iff (⊥ : PrimeSpectrum B) q).mp himm
+    (himm : TopologicalSpace.IsImmediateSpecialization (⊥ : PrimeSpectrum B) q) : q.asIdeal.height = 1 := by
+  have hparts := (TopologicalSpace.isImmediateSpecialization_iff (⊥ : PrimeSpectrum B) q).mp himm
   have hbotq : (⊥ : PrimeSpectrum B) < q := bot_lt_iff_ne_bot.mpr (Ne.symm hparts.2.1)
   have : q.asIdeal.FiniteHeight := Ideal.finiteHeight_of_isNoetherianRing _
   have hfinite : Order.height q < ⊤ := by
@@ -301,12 +302,12 @@ specialization. -/
 theorem dualizingDimension_eq_succ_of_isImmediateSpecialization
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (hK : IsDualizingComplex K)
-    {p q : PrimeSpectrum A} (himm : IsImmediateSpecialization p q) :
+    {p q : PrimeSpectrum A} (himm : TopologicalSpace.IsImmediateSpecialization p q) :
     dualizingDimension.{u, v} K p = dualizingDimension.{u, v} K q + 1 := by
   have hpq : p.asIdeal ≤ q.asIdeal :=
     (PrimeSpectrum.asIdeal_le_asIdeal p q).mpr
       ((PrimeSpectrum.le_iff_specializes p q).mpr
-        ((isImmediateSpecialization_iff p q).mp himm).1)
+        ((TopologicalSpace.isImmediateSpecialization_iff p q).mp himm).1)
   let f := Ideal.Quotient.mk p.asIdeal
   have : IsDomain (A ⧸ p.asIdeal) := (Ideal.Quotient.isDomain_iff_prime _).2 p.isPrime
   let qbar := quotientPrime p q hpq
@@ -345,7 +346,7 @@ private theorem height_toNat_lt {A : Type*} [CommRing A] [IsNoetherianRing A]
 every immediate specialization drops strictly along every non-trivial specialization. -/
 private theorem strictAnti_of_step {A : Type*} [CommRing A] [IsNoetherianRing A]
     (d : PrimeSpectrum A → ℤ)
-    (hstep : ∀ ⦃p q : PrimeSpectrum A⦄, IsImmediateSpecialization p q → d p = d q + 1) :
+    (hstep : ∀ ⦃p q : PrimeSpectrum A⦄, TopologicalSpace.IsImmediateSpecialization p q → d p = d q + 1) :
     ∀ ⦃p q : PrimeSpectrum A⦄, p ⤳ q → p ≠ q → d q < d p := by
   classical
   have hmain : ∀ n : ℕ, ∀ (p q : PrimeSpectrum A),
@@ -358,13 +359,13 @@ private theorem strictAnti_of_step {A : Type*} [CommRing A] [IsNoetherianRing A]
         lt_of_le_of_ne ((PrimeSpectrum.le_iff_specializes p q).2 hpq)
           fun h => hne (PrimeSpectrum.ext h)
       have hh : p.asIdeal.height.toNat < q.asIdeal.height.toNat := height_toNat_lt hpq'
-      by_cases himm : IsImmediateSpecialization p q
+      by_cases himm : TopologicalSpace.IsImmediateSpecialization p q
       · have h := hstep himm
         omega
       · obtain ⟨r, hpr, hrq, hrp, hrq'⟩ :
             ∃ r : PrimeSpectrum A, p ⤳ r ∧ r ⤳ q ∧ r ≠ p ∧ r ≠ q := by
           by_contra hcon
-          refine himm ((isImmediateSpecialization_iff p q).2 ⟨hpq, hne, fun r hpr hrq => ?_⟩)
+          refine himm ((TopologicalSpace.isImmediateSpecialization_iff p q).2 ⟨hpq, hne, fun r hpr hrq => ?_⟩)
           by_cases h1 : r = p
           · exact Or.inl h1
           · by_cases h2 : r = q
@@ -430,3 +431,4 @@ def dualizingDimensionFunctionOfArbitraryUniverse
 end Dualizing
 
 end
+end Stacks

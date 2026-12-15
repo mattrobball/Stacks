@@ -212,15 +212,15 @@ theorem exists_eq_idealOfGlobalSections_overIdeal_affine [IsLocallyNoetherian X]
     (U : X.affineOpens) :
     ∃ (n : ℕ) (g : Fin n → Γ(X, U.val)) (_hg : ∀ i, g i ∈ I.ideal U),
       Ideal.span (Set.range g) = I.ideal U ∧
-        RingedSite.overIdeal (idealSheafSiteSubmodule I) U.val =
-          RingedSite.idealOfGlobalSections
+        AlgebraicGeometry.RingedSite.overIdeal (idealSheafSiteSubmodule I) U.val =
+          AlgebraicGeometry.RingedSite.idealOfGlobalSections
             ((Stacks.SheafOfModules.opensRingedSite X.sheaf).over U.val)
-            (fun i => RingedSite.globalSectionOfSection
+            (fun i => AlgebraicGeometry.RingedSite.globalSectionOfSection
               (Stacks.SheafOfModules.opensRingedSite X.sheaf) U.val (g i)) := by
   obtain ⟨n, g, hspan⟩ := exists_fin_generators_ideal I U
   have hg : ∀ i, g i ∈ I.ideal U := fun i => hspan ▸ Ideal.subset_span ⟨i, rfl⟩
   refine ⟨n, g, hg, hspan, ?_⟩
-  exact RingedSite.overIdeal_eq_idealOfGlobalSections_of_generates
+  exact AlgebraicGeometry.RingedSite.overIdeal_eq_idealOfGlobalSections_of_generates
     (Stacks.SheafOfModules.opensRingedSite X.sheaf) U.val (idealSheafSiteSubmodule I)
     (fun i => idealSheafSiteSection I U (g i) (hg i))
     (generates_idealSheafSiteSection I U g hg hspan)

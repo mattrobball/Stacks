@@ -40,13 +40,15 @@ the étale equivalence relation `∐ U'_{kk'}` (Stacks 02WW) descends the glued 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.Cardinal
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -65,8 +67,8 @@ theorem exists_ambient_representative (ξ : EtaleSmoothLift B S hS ι hι W x hx
       ⟨yoneda.obj Y₀, isAlgebraicSpace_yoneda B S hS Y₀⟩ ⟶ 𝒳')
     (hb : AlgebraicStacks.IsSmooth B S hS b) (hbs : IsSurjective B S hS b) :
     ∃ (A : BigFppfOver B S hS) (_ : yoneda.obj A ≅ ξ.ambient.obj),
-      ((BigFppfOver.toScheme B S hS).obj A).size ≤
-        (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj Y₀).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) ≤
+        (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀)) := by
   obtain ⟨T, -, ⟨eT⟩⟩ := id hbase
   have hrepB : ξ.base.obj.left.obj.IsRepresentable :=
     isRepresentable_of_natIso (yoneda.obj T) eT.symm
@@ -76,8 +78,8 @@ theorem exists_ambient_representative (ξ : EtaleSmoothLift B S hS ι hι W x hx
     (isThickeningHom_inclusion ξ).isClosedImmersion
     (isThickeningHom_inclusion ξ).surjective_pointsMap hbase
   let iA : ξ.ambient.obj.reprX ≅ T' := yoneda.preimageIso (ξ.ambient.obj.reprW ≪≫ e)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.ambient.obj.reprX) :=
-    IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).mapIso iA).hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.ambient.obj.reprX) :=
+    AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).mapIso iA).hom
   exact ⟨ξ.ambient.obj.reprX, ξ.ambient.obj.reprW, size_ambient_le Y₀ b hb hbs ξ hrep⟩
 
 /-- **The category of smooth lifts is a stack over the spaces-étale site of `W`**: the three
@@ -87,12 +89,12 @@ the sieve to a jointly surjective family of affine schemes of bounded size, form
 unions of the members and of the ambient spaces of the datum in the site, and descend along the
 single étale surjection from the disjoint union. -/
 theorem isStack_proj :
-    (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsStack
-      (Space.SpacesEtale.topology B S hS W) where
+    (CategoryTheory.Functor.IsStack (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+      (Space.SpacesEtale.topology B S hS W)) where
   isFibered := isFibered_proj
   isMorSheaf := fun U => isMorSheaf_proj U
   hasEffectiveDescent := by
-    refine Functor.hasEffectiveDescent_of_familyRefinements (fun U => isMorSheaf_proj U) ?_
+    refine CategoryTheory.Functor.hasEffectiveDescent_of_familyRefinements (fun U => isMorSheaf_proj U) ?_
     intro U R hR
     obtain ⟨T₀, nN, N, iN, f, hfR, hA, hsz, hjs⟩ :=
       Space.SpacesEtale.exists_affine_refinement U R hR
@@ -102,8 +104,8 @@ theorem isStack_proj :
       obtain ⟨τ, z, hz⟩ := hjs p
       exact ⟨N τ, f τ, Sieve.ofArrows_mk _ _ τ, z, hz⟩
     obtain ⟨Y₀, b, hb, hbs⟩ := exists_smooth_surjective_spaceChart 𝒳'
-    set κ := max ((BigFppfOver.toScheme B S hS).obj T₀).size
-      ((BigFppfOver.toScheme B S hS).obj Y₀).size with hκdef
+    set κ := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀))
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀)) with hκdef
     have hκ : κ < B.cutoff := max_lt T₀.left.property Y₀.left.property
     have hμ : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ κ < B.cutoff :=
       B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hκ)
@@ -115,7 +117,7 @@ theorem isStack_proj :
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ κ :=
       (Scheme.mk_le_two_pow_size _).trans
         ((power_le_power_left two_ne_zero (le_max_left _ _)).trans (cantor _).le)
-    have hsizeN : ∀ τ, ((BigFppfOver.toScheme B S hS).obj (nN τ)).size ≤
+    have hsizeN : ∀ τ, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (nN τ))) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ κ :=
       fun τ => ((hsz τ).trans (le_max_left _ _)).trans hle
     obtain ⟨VN, cN, ⟨hVN⟩⟩ := BigFppfOver.exists_isColimit_cofan_of_size_sigma_lt B S hS nN
@@ -127,7 +129,7 @@ theorem isStack_proj :
       exact ⟨nN τ, hA τ, ⟨(iN τ).symm⟩⟩
     choose nA iA hnA using fun τ =>
       exists_ambient_representative (famObj D τ).val (hbase τ) Y₀ b hb hbs
-    have hsizeA : ∀ τ, ((BigFppfOver.toScheme B S hS).obj (nA τ)).size ≤
+    have hsizeA : ∀ τ, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (nA τ))) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ κ :=
       fun τ => (hnA τ).trans (power_le_power_left two_ne_zero
         (power_le_power_left two_ne_zero (le_max_right _ _)))
@@ -146,10 +148,11 @@ There is no hypothesis beyond those of Stacks 0CJP. Condition (1) is
 effectivity. -/
 @[stacks 0CJU]
 theorem isStackInGroupoids_proj :
-    Functor.IsStackInGroupoids.{t} (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    CategoryTheory.Functor.IsStackInGroupoids.{t} (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (Space.SpacesEtale.topology B S hS W) :=
   isStack_proj.isStackInGroupoids isFiberedInGroupoids_proj
 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

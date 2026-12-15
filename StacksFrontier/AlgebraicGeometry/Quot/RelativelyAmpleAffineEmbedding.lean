@@ -34,13 +34,15 @@ This is the embedding of the proof of Stacks 0DPD and 0DPR over an affine base.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace Stacks.AmpleProjectiveImmersion
 
@@ -55,7 +57,7 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBa
 `U` with `h_U ≅ W` over `h_T`, an integer `d ≥ 1`, a quasi-compact open `V` of `ℙⁿ_T`, a closed
 immersion `c : U ⟶ V` and the open immersion `o : V ⟶ ℙⁿ_T`, with `M_U^{⊗ d} ≅ (c ≫ o)^*𝒪(1)`. -/
 theorem exists_immersionData_of_isRelativelyAmple (T : BigFppfOver B integerBase ℤS)
-    [hT : IsAffine ((𝒯).obj T)] {W : AlgebraicSpaces B integerBase ℤS} (f : W ⟶ schemeSpace T)
+    [hT : AlgebraicGeometry.IsAffine ((𝒯).obj T)] {W : AlgebraicSpaces B integerBase ℤS} (f : W ⟶ schemeSpace T)
     (hf : IsFinitePresentation B integerBase ℤS f.hom)
     (M : Modules.{u, u} B integerBase ℤS W.obj W.property) (hM : IsRelativelyAmple B integerBase
         ℤS f M) :
@@ -69,12 +71,12 @@ theorem exists_immersionData_of_isRelativelyAmple (T : BigFppfOver B integerBase
       c ≫ o ≫ projectiveSiteStructure B n T = q ∧
       Nonempty (Stacks.Ample.tensorPowModule ((𝒯).obj U) (baseChangeModule B integerBase ℤS M U p)
           (d : ℤ) ≅
-        (Scheme.Modules.pullback ((𝒯).map (c ≫ o))).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map (c ≫ o))).obj
           (projectiveSpaceTwistingSheaf n ((𝒯).obj T))) := by
   obtain ⟨U, q, p, hsq⟩ := hM.1 (yoneda.map (𝟙 T))
   obtain ⟨hinv, hamp⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hM T U hT _ p q hsq
   -- `U` is quasi-compact and `U ⟶ T` locally of finite type
-  have hqcU : IsQuasiCompactSpace B integerBase ℤS (pullback (yoneda.map (𝟙 T)) f.hom) :=
+  have hqcU : IsQuasiCompactSpace B integerBase ℤS (Limits.pullback (yoneda.map (𝟙 T)) f.hom) :=
     hf.2.1 _ (isAlgebraicSpace_yoneda B integerBase ℤS T)
       (isQuasiCompact_yoneda_of_compact B integerBase ℤS T inferInstance) _
   have hcU : CompactSpace ((𝒯).obj U) := compactSpace_of_isQuasiCompactSpace_yoneda_obj B
@@ -86,7 +88,7 @@ theorem exists_immersionData_of_isRelativelyAmple (T : BigFppfOver B integerBase
     have hw : p ≫ f.hom = yoneda.map q :=
       hsq.w.trans (Category.comp_id (yoneda.map q))
     rwa [asIso_hom, hw] at h
-  have : LocallyOfFiniteType ((𝒯).map q) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((𝒯).map q) :=
     (isLocallyOfFiniteType_yoneda_map_iff B integerBase ℤS q).1 hlft
   obtain ⟨d₀, hd₀, h⟩ := Stacks.StalkwiseGeneration.exists_immersion_projectiveSpaceOver_of_isAmple
     ((𝒯).map q) _ hamp
@@ -102,7 +104,7 @@ theorem exists_immersionData_of_isRelativelyAmple (T : BigFppfOver B integerBase
   refine ⟨U, p, q, hsq, hinv, n, d₀, hd₀, V, c, o, hc₀,
     inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion V₀.ι),
     isCompact_iff_compactSpace.1 hV₀,
-    ?_, ⟨e ≪≫ (Scheme.Modules.pullbackCongr hco.symm).app _⟩⟩
+    ?_, ⟨e ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hco.symm).app _⟩⟩
   apply (𝒯).map_injective
   rw [← Category.assoc, Functor.map_comp, hco]
   exact hover
@@ -110,3 +112,4 @@ theorem exists_immersionData_of_isRelativelyAmple (T : BigFppfOver B integerBase
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

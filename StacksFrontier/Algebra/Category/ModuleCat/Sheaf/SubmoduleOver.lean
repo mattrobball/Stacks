@@ -28,6 +28,7 @@ associated sheaf of modules is the restriction of the associated sheaf of module
 * `SheafOfModules.Submodule.over_mono`: restriction is monotone.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v₁ u₁ u
@@ -35,6 +36,7 @@ universe v v₁ u₁ u
 open CategoryTheory Opposite
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M : SheafOfModules.{v} R} (N : M.Submodule) (U : C)
@@ -50,40 +52,41 @@ noncomputable def over : (M.over U).Submodule where
 /-- The sections of `N.over U` over `V` are the sections of `N` over `V.left`. -/
 @[simp]
 lemma over_toSubmodule_obj (V : (Over U)ᵒᵖ) :
-    (N.over U).toSubmodule.obj V = N.toSubmodule.obj (op (unop V).left) :=
+    ((Submodule.over N U)).toSubmodule.obj V = N.toSubmodule.obj (op (unop V).left) :=
   rfl
 
 /-- A section lies in `N.over U` over `V` if and only if it lies in `N` over `V.left`. -/
 lemma mem_over_obj_iff {V : (Over U)ᵒᵖ} (s : (M.over U).val.obj V) :
-    s ∈ (N.over U).toSubmodule.obj V ↔ s ∈ N.toSubmodule.obj (op (unop V).left) :=
+    s ∈ ((Submodule.over N U)).toSubmodule.obj V ↔ s ∈ N.toSubmodule.obj (op (unop V).left) :=
   Iff.rfl
 
 /-- The sheaf of modules of a restricted submodule is equal to the restriction of the sheaf of
 modules of the submodule. -/
 theorem over_toSheafOfModules :
-    (N.over U).toSheafOfModules = N.toSheafOfModules.over U :=
+    ((Submodule.over N U)).toSheafOfModules = N.toSheafOfModules.over U :=
   rfl
 
 /-- `SheafOfModules.Submodule.over_toSheafOfModules` as an isomorphism. -/
 noncomputable def overIso :
-    (N.over U).toSheafOfModules ≅ N.toSheafOfModules.over U :=
+    ((Submodule.over N U)).toSheafOfModules ≅ N.toSheafOfModules.over U :=
   eqToIso (over_toSheafOfModules N U)
 
 /-- `overIso` carries the inclusion of the restricted submodule to the restricted inclusion. -/
 @[simp]
-lemma overIso_hom_ι : (overIso N U).hom ≫ N.ι.over U = (N.over U).ι :=
+lemma overIso_hom_ι : (overIso N U).hom ≫ N.ι.over U = ((Submodule.over N U)).ι :=
   rfl
 
 /-- The inverse of `overIso` carries the restricted inclusion to the inclusion of the restricted
 submodule. -/
 @[simp]
-lemma overIso_inv_ι : (overIso N U).inv ≫ (N.over U).ι = N.ι.over U :=
+lemma overIso_inv_ι : (overIso N U).inv ≫ ((Submodule.over N U)).ι = N.ι.over U :=
   rfl
 
 /-- Restriction of submodules to a slice site is monotone. -/
-lemma over_mono {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) : N₁.over U ≤ N₂.over U :=
+lemma over_mono {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) : (Submodule.over N₁ U) ≤ (Submodule.over N₂ U) :=
   fun V ↦ h (op (unop V).left)
 
 end SheafOfModules.Submodule
 
 end
+end Stacks

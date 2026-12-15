@@ -54,13 +54,15 @@ over `X`.
 * [Stacks Project, Tag 0GDB](https://stacks.math.columbia.edu/tag/0GDB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Algebra maps out of an étale neighbourhood of a closed fibre -/
 
@@ -107,7 +109,7 @@ theorem existsUnique_algHom_of_etale_of_bijective_quotientMap
 
 /-! ### Sections with point-set image in a closed subset -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `y : U ⟶ Y` over `h : Y ⟶ X` has point-set image in `|h|⁻¹ T` exactly when every
 point of `U` lands, in the scheme underlying `X`, in the image of `T`. -/
@@ -139,12 +141,12 @@ theorem hasImageIn_yoneda_preimage_iff {X Y U : BigFppfOver B S hS} (h : Y ⟶ X
 /-- If every point of an affine scheme `V` maps into the zero locus of an ideal `I` of global
 functions of `Z`, then `I` generates a nilpotent ideal of functions on `V`, provided `I` is
 finitely generated. -/
-theorem isNilpotent_map_appTop_of_range_subset_zeroLocus {V Z : Scheme.{u}} [IsAffine V]
+theorem isNilpotent_map_appTop_of_range_subset_zeroLocus {V Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V]
     (g : V ⟶ Z) (I : Ideal Γ(Z, ⊤)) (hI : I.FG)
     (hg : ∀ v, g v ∈ Z.zeroLocus (U := ⊤) (I : Set Γ(Z, ⊤))) :
     IsNilpotent (I.map g.appTop.hom) := by
   have huniv : V.zeroLocus (U := ⊤) (g.appTop.hom '' (I : Set Γ(Z, ⊤))) = Set.univ := by
-    have := Scheme.preimage_zeroLocus g (U := ⊤) (I : Set Γ(Z, ⊤))
+    have := AlgebraicGeometry.Scheme.preimage_zeroLocus g (U := ⊤) (I : Set Γ(Z, ⊤))
     change _ = V.zeroLocus (U := ⊤) (g.appTop.hom '' (I : Set Γ(Z, ⊤))) at this
     rw [← this]
     exact Set.eq_univ_of_forall hg
@@ -174,67 +176,67 @@ abbrev homTo {A₀ : Type u} [CommRing A₀] {R : CommRingCat.{u}} (f : A₀ →
 
 /-- On global sections, `Spec.map φ ≫ Z.isoSpec.inv` is `φ` followed by the inverse of
 `Γ(Spec R) ≅ R`. -/
-theorem appTop_SpecMap_comp_isoSpec_inv {Z : Scheme.{u}} [IsAffine Z] {R : CommRingCat.{u}}
+theorem appTop_SpecMap_comp_isoSpec_inv {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] {R : CommRingCat.{u}}
     (φ : Γ(Z, ⊤) ⟶ R) :
-    (Spec.map φ ≫ Z.isoSpec.inv).appTop = φ ≫ (Scheme.ΓSpecIso R).inv := by
-  have h1 : Z.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
-    rw [← cancel_mono (Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.inv_hom_id, ← Scheme.toSpecΓ_appTop,
-      ← Scheme.Hom.comp_appTop]
+    (AlgebraicGeometry.Spec.map φ ≫ Z.isoSpec.inv).appTop = φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).inv := by
+  have h1 : Z.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.inv_hom_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop]
     change (Z.isoSpec.hom ≫ Z.isoSpec.inv).appTop = _
-    rw [Iso.hom_inv_id, Scheme.Hom.id_appTop]
-  rw [Scheme.Hom.comp_appTop, h1, ← cancel_mono (Scheme.ΓSpecIso R).hom, Category.assoc,
-    Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc, Category.assoc, Iso.inv_hom_id,
+    rw [Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, h1, ← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso R).hom, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
 
 /-- On global sections, `V.toSpecΓ ≫ Spec.map ψ` is `ψ`, read through `Γ(Spec R) ≅ R`. -/
-theorem ΓSpecIso_inv_appTop_toSpecΓ_SpecMap {V : Scheme.{u}} {R : CommRingCat.{u}}
+theorem ΓSpecIso_inv_appTop_toSpecΓ_SpecMap {V : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
     (ψ : R ⟶ Γ(V, ⊤)) :
-    (Scheme.ΓSpecIso R).inv ≫ (V.toSpecΓ ≫ Spec.map ψ).appTop = ψ := by
-  rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, ← Category.assoc,
-    ← cancel_mono (Scheme.ΓSpecIso Γ(V, ⊤)).inv, Category.assoc, Iso.hom_inv_id,
-    Category.comp_id, ← cancel_epi (Scheme.ΓSpecIso R).hom, Iso.hom_inv_id_assoc]
-  exact (Iso.eq_comp_inv _).2 (Scheme.ΓSpecIso_naturality ψ)
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (V.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ).appTop = ψ := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← Category.assoc,
+    ← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ(V, ⊤)).inv, Category.assoc, Iso.hom_inv_id,
+    Category.comp_id, ← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso R).hom, Iso.hom_inv_id_assoc]
+  exact (Iso.eq_comp_inv _).2 (AlgebraicGeometry.Scheme.ΓSpecIso_naturality ψ)
 
 /-- If a morphism of affine Noetherian schemes, locally of finite type, is étale at every point
 lying over the complement of the zero locus of `I`, then on global sections it is étale away from
 `V(I)`. -/
-theorem isEtaleOutside_of_forall_etaleAt {X' X : Scheme.{u}} [IsAffine X'] [IsAffine X]
-    [IsNoetherian X] (f : X' ⟶ X) [LocallyOfFiniteType f] (I : Ideal Γ(X, ⊤))
+theorem isEtaleOutside_of_forall_etaleAt {X' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsNoetherian X] (f : X' ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] (I : Ideal Γ(X, ⊤))
     (h : ∀ x, f x ∉ X.zeroLocus (U := ⊤) (I : Set Γ(X, ⊤)) → EtaleAt f x) :
     letI := f.appTop.hom.toAlgebra
     Rig.IsEtaleOutside I Γ(X', ⊤) := by
   let := f.appTop.hom.toAlgebra
-  have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   intro p hp
   set x := X'.isoSpec.inv p with hx
-  have hprime : (isAffineOpen_top X').primeIdealOf ⟨x, trivial⟩ = p := by
+  have hprime : (AlgebraicGeometry.isAffineOpen_top X').primeIdealOf ⟨x, trivial⟩ = p := by
     apply (AlgebraicGeometry.Scheme.Hom.homeomorph X'.isoSpec.inv).injective
-    have h₁ := (isAffineOpen_top X').fromSpec_primeIdealOf ⟨x, trivial⟩
-    rwa [IsAffineOpen.fromSpec_top] at h₁
+    have h₁ := (AlgebraicGeometry.isAffineOpen_top X').fromSpec_primeIdealOf ⟨x, trivial⟩
+    rwa [AlgebraicGeometry.IsAffineOpen.fromSpec_top] at h₁
   have hfx : f x ∉ X.zeroLocus (U := ⊤) (I : Set Γ(X, ⊤)) := by
     intro hmem
     apply hp
     have h₁ : x ∈ f ⁻¹' X.zeroLocus (U := ⊤) (I : Set Γ(X, ⊤)) := hmem
-    rw [Scheme.preimage_zeroLocus] at h₁
+    rw [AlgebraicGeometry.Scheme.preimage_zeroLocus] at h₁
     have h₂ : p ∈ X'.isoSpec.inv ⁻¹' X'.zeroLocus (U := ⊤)
         ((f.app ⊤).hom '' (I : Set Γ(X, ⊤))) := h₁
-    rw [Scheme.isoSpec_inv_preimage_zeroLocus] at h₂
+    rw [AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus] at h₂
     exact fun a ha ↦ h₂ ⟨a, ha, rfl⟩
   have het : IsEtaleAt f x := (isEtaleAt_iff_etaleAt f x).2 (h x hfx)
-  have key := (isEtaleLocalHom_iff_isEtaleAt_affine f x ⊤ (isAffineOpen_top X') trivial ⊤
-    (isAffineOpen_top X) le_top).1 het
-  have happ : f.appLE ⊤ ⊤ le_top = f.appTop := Scheme.Hom.appLE_eq_app f
+  have key := (isEtaleLocalHom_iff_isEtaleAt_affine f x ⊤ (AlgebraicGeometry.isAffineOpen_top X') trivial ⊤
+    (AlgebraicGeometry.isAffineOpen_top X) le_top).1 het
+  have happ : f.appLE ⊤ ⊤ le_top = f.appTop := AlgebraicGeometry.Scheme.Hom.appLE_eq_app f
   rwa [happ, hprime] at key
 
 /-- A morphism into a scheme whose map on global sections makes every element of `I` nilpotent
 lands in the zero locus of `I`. -/
-theorem mem_zeroLocus_of_isNilpotent {W Z : Scheme.{u}} (g : W ⟶ Z) (I : Ideal Γ(Z, ⊤))
+theorem mem_zeroLocus_of_isNilpotent {W Z : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Z) (I : Ideal Γ(Z, ⊤))
     (hg : ∀ a ∈ I, IsNilpotent (g.appTop.hom a)) (w : W) :
     g w ∈ Z.zeroLocus (U := ⊤) (I : Set Γ(Z, ⊤)) := by
-  rw [Scheme.mem_zeroLocus_iff]
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
   intro a ha hw
   have : w ∈ g ⁻¹ᵁ Z.basicOpen a := hw
-  rw [Scheme.preimage_basicOpen_top] at this
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top] at this
   have h0 : W.basicOpen (g.appTop.hom a) = ⊥ :=
     W.toLocallyRingedSpace.basicOpen_eq_bot_of_isNilpotent ⊤ _ (hg a ha)
   rwa [show W.basicOpen (g.appTop a) = W.basicOpen (g.appTop.hom a) from rfl, h0] at this
@@ -261,7 +263,7 @@ include hI in
 /-- A morphism `y : V ⟶ Y` out of an affine `V` with point-set image in `|h|⁻¹ T` makes the
 finitely generated ideal `I` nilpotent on `V`, where `T` has image `V(I)` in `X`. -/
 theorem isNilpotent_of_hasImageIn {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (hIfg : I.FG) (y : V ⟶ Y)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (hIfg : I.FG) (y : V ⟶ Y)
     (hy : Space.HasImageIn B S hS (yoneda.obj Y)
       (Space.pointsMap B S hS (yoneda.obj Y) (yoneda.map h) ⁻¹' T) V y) :
     IsNilpotent (I.map ((BigFppfOver.toScheme B S hS).map (y ≫ h)).appTop.hom) := by
@@ -274,8 +276,8 @@ end ImageInClosed
 `Γ(Spec B₀) ≅ B₀` gives back `φ`. -/
 theorem ofHom_comp_ΓSpecIso_inv_comp_hom {A₀ B₀ : Type u} [CommRing A₀] [CommRing B₀]
     (φ : A₀ →+* B₀) {Z : CommRingCat.{u}} (ψ : Z ⟶ CommRingCat.of A₀) :
-    ((CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso (CommRingCat.of B₀)).inv) ≫
-      (Scheme.ΓSpecIso (CommRingCat.of B₀)).hom).hom.comp ψ.hom = φ.comp ψ.hom := by
+    ((CommRingCat.ofHom φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B₀)).inv) ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B₀)).hom).hom.comp ψ.hom = φ.comp ψ.hom := by
   rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rfl
 
@@ -296,134 +298,134 @@ theorem appTop_toScheme_map_comp {U V W : BigFppfOver B S hS} (g : U ⟶ V) (g' 
     ((BigFppfOver.toScheme B S hS).map (g ≫ g')).appTop =
       ((BigFppfOver.toScheme B S hS).map g').appTop ≫
         ((BigFppfOver.toScheme B S hS).map g).appTop := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
 
 /-- A morphism of the site commutes with the structure morphisms to `S`. -/
 theorem toScheme_map_comp_hom {U W : BigFppfOver B S hS} (g : U ⟶ W) :
     (BigFppfOver.toScheme B S hS).map g ≫ W.hom.hom = U.hom.hom :=
   congrArg (fun k ↦ k.hom) (Over.w g)
 
-variable (Y : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
+variable (Y : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
 
 /-- The spectrum of the global sections of an affine object of the site lies in the site. -/
 theorem contains_spec_globalSections :
-    B.Contains (Spec Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤)) :=
+    B.Contains (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤)) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact
     ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv) Y.left.property
 
 /-- The spectrum of an algebra `R` over the global sections of an affine object `Y` of the site,
 as an object of the site over `Y`. -/
 def specAlgOver {R : CommRingCat.{u}} (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) : BigFppfOver B S hS :=
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) : BigFppfOver B S hS :=
   BigFppfOver.siteObjectOver B S hS Y hR
-    (Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)
+    (AlgebraicGeometry.Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)
 
 /-- The structure morphism `Spec R ⟶ Y` of `specAlgOver`. -/
 def specAlgOverι {R : CommRingCat.{u}} (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) : specAlgOver B S hS Y φ hR ⟶ Y :=
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) : specAlgOver B S hS Y φ hR ⟶ Y :=
   BigFppfOver.siteMapOver B S hS Y hR _
 
 /-- The spectrum `specAlgOver φ hR` is affine. -/
 instance {R : CommRingCat.{u}} (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (specAlgOver B S hS Y φ hR)) :=
-  inferInstanceAs (IsAffine (Spec R))
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (specAlgOver B S hS Y φ hR)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R))
 
 /-- On global sections, the structure morphism `specAlgOverι φ hR : Spec R ⟶ Y` is `φ`
 followed by the inverse of `Γ(Spec R) ≅ R`. -/
 theorem appTop_specAlgOverι {R : CommRingCat.{u}}
     (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) :
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) :
     ((BigFppfOver.toScheme B S hS).map (specAlgOverι B S hS Y φ hR)).appTop =
-      φ ≫ (Scheme.ΓSpecIso R).inv :=
+      φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).inv :=
   appTop_SpecMap_comp_isoSpec_inv φ
 
 /-- The kernel of `φ` is contained in the kernel of the map on global sections of
 `specAlgOverι φ hR`. -/
 theorem ker_le_ker_appTop_specAlgOverι {R : CommRingCat.{u}}
-    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (Spec R)) :
+    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R)) :
     RingHom.ker φ.hom ≤
       RingHom.ker ((BigFppfOver.toScheme B S hS).map (specAlgOverι B S hS Y φ hR)).appTop.hom := by
   intro c hc
   rw [RingHom.mem_ker, appTop_specAlgOverι]
-  change (Scheme.ΓSpecIso R).inv.hom (φ.hom c) = 0
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom (φ.hom c) = 0
   rw [(RingHom.mem_ker).1 hc, map_zero]
 
 /-- A morphism `y : V ⟶ Y` whose map on global sections factors through `φ` lifts to
 `specAlgOver φ`. -/
 def specAlgOverLift {R : CommRingCat.{u}} (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
     (ψ : R ⟶ Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (hψ : φ ≫ ψ = ((BigFppfOver.toScheme B S hS).map y).appTop) :
     V ⟶ specAlgOver B S hS Y φ hR :=
   siteHom B S hS (W := specAlgOver B S hS Y φ hR)
-    (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ)
-    ((Category.assoc (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ)
-      (Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv) Y.hom.hom).symm.trans
-      ((congrArg (· ≫ Y.hom.hom) (ext_of_isAffine (by
-        rw [Scheme.Hom.comp_appTop, appTop_SpecMap_comp_isoSpec_inv, Category.assoc,
+    (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ)
+    ((Category.assoc (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ)
+      (AlgebraicGeometry.Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv) Y.hom.hom).symm.trans
+      ((congrArg (· ≫ Y.hom.hom) (AlgebraicGeometry.ext_of_isAffine (by
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_SpecMap_comp_isoSpec_inv, Category.assoc,
           ΓSpecIso_inv_appTop_toSpecΓ_SpecMap, hψ]) :
-        (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) ≫
-          (Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv) =
+        (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫
+          (AlgebraicGeometry.Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv) =
           (BigFppfOver.toScheme B S hS).map y)).trans (toScheme_map_comp_hom B S hS y)))
 
 /-- The lift `specAlgOverLift φ hR y ψ hψ` of `y` followed by `specAlgOverι φ hR` is `y`. -/
 theorem specAlgOverLift_comp_specAlgOverι {R : CommRingCat.{u}}
     (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
     (ψ : R ⟶ Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (hψ : φ ≫ ψ = ((BigFppfOver.toScheme B S hS).map y).appTop) :
     specAlgOverLift B S hS Y φ hR y ψ hψ ≫ specAlgOverι B S hS Y φ hR = y := by
   apply (BigFppfOver.toScheme B S hS).map_injective
-  apply ext_of_isAffine
-  change ((((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) ≫
-    (Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)).appTop = _
-  rw [Scheme.Hom.comp_appTop, appTop_SpecMap_comp_isoSpec_inv, Category.assoc,
+  apply AlgebraicGeometry.ext_of_isAffine
+  change ((((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫
+    (AlgebraicGeometry.Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)).appTop = _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_SpecMap_comp_isoSpec_inv, Category.assoc,
     ΓSpecIso_inv_appTop_toSpecΓ_SpecMap, hψ]
 
 /-- On global sections, the lift `specAlgOverLift φ hR y ψ hψ` is `ψ`, read through
 `Γ(Spec R) ≅ R`. -/
 theorem ΓSpecIso_inv_appTop_specAlgOverLift {R : CommRingCat.{u}}
     (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) {V : BigFppfOver B S hS} (y : V ⟶ Y)
     (ψ : R ⟶ Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (hψ : φ ≫ ψ = ((BigFppfOver.toScheme B S hS).map y).appTop) :
-    (Scheme.ΓSpecIso R).inv ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫
       ((BigFppfOver.toScheme B S hS).map (specAlgOverLift B S hS Y φ hR y ψ hψ)).appTop = ψ :=
   ΓSpecIso_inv_appTop_toSpecΓ_SpecMap ψ
 
 /-- Two morphisms into `specAlgOver φ` agree when they induce the same map on global sections. -/
 theorem specAlgOver_hom_ext {R : CommRingCat.{u}}
     (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) {V : BigFppfOver B S hS} {x₁ x₂ : V ⟶ specAlgOver B S hS Y φ hR}
-    (h : (Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x₁).appTop =
-      (Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x₂).appTop) :
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) {V : BigFppfOver B S hS} {x₁ x₂ : V ⟶ specAlgOver B S hS Y φ hR}
+    (h : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x₁).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x₂).appTop) :
     x₁ = x₂ :=
   (BigFppfOver.toScheme B S hS).map_injective
-    (ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso R).inv).1 h))
+    (AlgebraicGeometry.ext_of_isAffine ((cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).1 h))
 
 /-- On global sections, `x ≫ specAlgOverι φ hR` is `φ` followed by the map of `x`, read
 through `Γ(Spec R) ≅ R`. -/
 theorem appTop_comp_specAlgOverι {R : CommRingCat.{u}}
     (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R)
-    (hR : B.Contains (Spec R)) {V : BigFppfOver B S hS} (x : V ⟶ specAlgOver B S hS Y φ hR) :
-    φ ≫ (Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x).appTop =
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) {V : BigFppfOver B S hS} (x : V ⟶ specAlgOver B S hS Y φ hR) :
+    φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map x).appTop =
       ((BigFppfOver.toScheme B S hS).map (x ≫ specAlgOverι B S hS Y φ hR)).appTop := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, appTop_specAlgOverι]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_specAlgOverι]
   rfl
 
 /-- The map on global sections of a morphism `g : specAlgOver φ ⟶ Z`, read in `R` through
 `Γ(Spec R) ≅ R`. -/
 abbrev specAlgOverRingOut {R : CommRingCat.{u}}
-    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (Spec R))
+    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R))
     {Z : BigFppfOver B S hS} (g : specAlgOver B S hS Y φ hR ⟶ Z) :
     Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤) →+* R :=
-  (((BigFppfOver.toScheme B S hS).map g).appTop ≫ (Scheme.ΓSpecIso R).hom).hom
+  (((BigFppfOver.toScheme B S hS).map g).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom).hom
 
 /-- If `g ≫ f = specAlgOverι φ hR ≫ h`, then `specAlgOverRingOut g` precomposed with the map
 of `f` on global sections is `φ` precomposed with the map of `h`. -/
 theorem specAlgOverRingOut_comp_of_comp_eq {R : CommRingCat.{u}}
-    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (Spec R))
+    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R))
     {Z X : BigFppfOver B S hS} (g : specAlgOver B S hS Y φ hR ⟶ Z) (f : Z ⟶ X) (h : Y ⟶ X)
     (hg : g ≫ f = specAlgOverι B S hS Y φ hR ≫ h) :
     (specAlgOverRingOut B S hS Y φ hR g).comp ((BigFppfOver.toScheme B S hS).map f).appTop.hom =
@@ -431,41 +433,41 @@ theorem specAlgOverRingOut_comp_of_comp_eq {R : CommRingCat.{u}}
   have e := congrArg (fun k ↦ ((BigFppfOver.toScheme B S hS).map k).appTop) hg
   simp only [appTop_toScheme_map_comp, appTop_specAlgOverι] at e
   ext a
-  have ea := congrArg (fun k ↦ (Scheme.ΓSpecIso R).hom.hom (k.hom a)) e
-  exact ea.trans ((Scheme.ΓSpecIso R).inv_hom_id_apply _)
+  have ea := congrArg (fun k ↦ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom (k.hom a)) e
+  exact ea.trans ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv_hom_id_apply _)
 
 /-- The map on global sections of `specAlgOverLift φ' hR' y ψ hψ ≫ g`, read in `R`, is
 `specAlgOverRingOut g`, read in `R'`, followed by `ψ`. -/
 theorem specAlgOverRingOut_specAlgOverLift_comp {R R' : CommRingCat.{u}}
-    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (Spec R))
-    (φ' : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R') (hR' : B.Contains (Spec R'))
+    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R))
+    (φ' : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R') (hR' : B.Contains (AlgebraicGeometry.Spec R'))
     (y : specAlgOver B S hS Y φ hR ⟶ Y)
     (ψ : R' ⟶ Γ((BigFppfOver.toScheme B S hS).obj (specAlgOver B S hS Y φ hR), ⊤))
     (hψ : φ' ≫ ψ = ((BigFppfOver.toScheme B S hS).map y).appTop)
     {Z : BigFppfOver B S hS} (g : specAlgOver B S hS Y φ' hR' ⟶ Z) :
     specAlgOverRingOut B S hS Y φ hR (specAlgOverLift B S hS Y φ' hR' y ψ hψ ≫ g) =
-      ((ψ ≫ (Scheme.ΓSpecIso R).hom).hom).comp (specAlgOverRingOut B S hS Y φ' hR' g) := by
+      ((ψ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom).hom).comp (specAlgOverRingOut B S hS Y φ' hR' g) := by
   have e := ΓSpecIso_inv_appTop_specAlgOverLift B S hS Y φ' hR' y ψ hψ
   ext a
-  change (Scheme.ΓSpecIso R).hom.hom (((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom (((BigFppfOver.toScheme B S hS).map
       (specAlgOverLift B S hS Y φ' hR' y ψ hψ)).appTop.hom
       (((BigFppfOver.toScheme B S hS).map g).appTop.hom a)) =
-    (Scheme.ΓSpecIso R).hom.hom (ψ.hom ((Scheme.ΓSpecIso R').hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom (ψ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom
       (((BigFppfOver.toScheme B S hS).map g).appTop.hom a)))
   congr 1
   set z := ((BigFppfOver.toScheme B S hS).map g).appTop.hom a
-  have h1 := congrArg (fun k ↦ k.hom ((Scheme.ΓSpecIso R').hom.hom z)) e
+  have h1 := congrArg (fun k ↦ k.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom z)) e
   refine Eq.trans ?_ h1
   change _ = ((BigFppfOver.toScheme B S hS).map (specAlgOverLift B S hS Y φ' hR' y ψ hψ)).appTop.hom
-    ((Scheme.ΓSpecIso R').inv.hom ((Scheme.ΓSpecIso R').hom.hom z))
-  have h2 : (Scheme.ΓSpecIso R').inv.hom ((Scheme.ΓSpecIso R').hom.hom z) = z :=
-    (Scheme.ΓSpecIso R').hom_inv_id_apply z
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R').inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom z))
+  have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso R').inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom z) = z :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso R').hom_inv_id_apply z
   exact congrArg _ h2.symm
 
 /-- The map on global sections of `specAlgOverLift φ hR y ψ hψ ≫ g` is
 `specAlgOverRingOut g` followed by `ψ`. -/
 theorem appTop_specAlgOverLift_comp {R : CommRingCat.{u}}
-    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (Spec R))
+    (φ : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R))
     {V : BigFppfOver B S hS} (y : V ⟶ Y) (ψ : R ⟶ Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (hψ : φ ≫ ψ = ((BigFppfOver.toScheme B S hS).map y).appTop)
     {Z : BigFppfOver B S hS} (g : specAlgOver B S hS Y φ hR ⟶ Z) :
@@ -475,23 +477,23 @@ theorem appTop_specAlgOverLift_comp {R : CommRingCat.{u}}
   ext a
   change ((BigFppfOver.toScheme B S hS).map (specAlgOverLift B S hS Y φ hR y ψ hψ)).appTop.hom
       (((BigFppfOver.toScheme B S hS).map g).appTop.hom a) =
-    ψ.hom ((Scheme.ΓSpecIso R).hom.hom (((BigFppfOver.toScheme B S hS).map g).appTop.hom a))
+    ψ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom (((BigFppfOver.toScheme B S hS).map g).appTop.hom a))
   set z := ((BigFppfOver.toScheme B S hS).map g).appTop.hom a
-  have h1 := congrArg (fun k ↦ k.hom ((Scheme.ΓSpecIso R).hom.hom z)) e
+  have h1 := congrArg (fun k ↦ k.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom z)) e
   refine Eq.trans ?_ h1
   change _ = ((BigFppfOver.toScheme B S hS).map (specAlgOverLift B S hS Y φ hR y ψ hψ)).appTop.hom
-    ((Scheme.ΓSpecIso R).inv.hom ((Scheme.ΓSpecIso R).hom.hom z))
-  have h2 : (Scheme.ΓSpecIso R).inv.hom ((Scheme.ΓSpecIso R).hom.hom z) = z :=
-    (Scheme.ΓSpecIso R).hom_inv_id_apply z
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom z))
+  have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom z) = z :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).hom_inv_id_apply z
   exact congrArg _ h2.symm
 
 /-- A ring map `g : Γ(X') → C'` compatible with `f` and `h` on global sections is the map on
 global sections of a morphism `a : specAlgOver ⟶ X'` over `X`. -/
 theorem exists_hom_specAlgOver_of_algHom {X X' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X')]
     (f : X' ⟶ X) (h : Y ⟶ X) {Cp : Type u} [CommRing Cp]
-    [Algebra Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp] (hY' : B.Contains (Spec (.of Cp)))
+    [Algebra Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp] (hY' : B.Contains (AlgebraicGeometry.Spec (.of Cp)))
     (g : Γ((BigFppfOver.toScheme B S hS).obj X', ⊤) →+* Cp)
     (hg : g.comp ((BigFppfOver.toScheme B S hS).map f).appTop.hom =
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp).comp
@@ -500,20 +502,20 @@ theorem exists_hom_specAlgOver_of_algHom {X X' : BigFppfOver B S hS}
         (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY' ⟶ X',
       a ≫ f = specAlgOverι B S hS Y _ hY' ≫ h ∧
         ((BigFppfOver.toScheme B S hS).map a).appTop = homOf g ≫
-          (Scheme.ΓSpecIso (.of Cp)).inv := by
-  let a₀ : Spec (.of Cp) ⟶ (BigFppfOver.toScheme B S hS).obj X' :=
-    Spec.map (homOf g) ≫ ((BigFppfOver.toScheme B S hS).obj X').isoSpec.inv
-  have ha₀ : a₀.appTop = homOf g ≫ (Scheme.ΓSpecIso (.of Cp)).inv :=
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of Cp)).inv := by
+  let a₀ : AlgebraicGeometry.Spec (.of Cp) ⟶ (BigFppfOver.toScheme B S hS).obj X' :=
+    AlgebraicGeometry.Spec.map (homOf g) ≫ ((BigFppfOver.toScheme B S hS).obj X').isoSpec.inv
+  have ha₀ : a₀.appTop = homOf g ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of Cp)).inv :=
     appTop_SpecMap_comp_isoSpec_inv _
   have hab₀ : a₀ ≫ (BigFppfOver.toScheme B S hS).map f =
       (BigFppfOver.toScheme B S hS).map (specAlgOverι B S hS Y (homOf
         (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY') ≫
         (BigFppfOver.toScheme B S hS).map h := by
-    apply ext_of_isAffine
+    apply AlgebraicGeometry.ext_of_isAffine
     have e1 : (a₀ ≫ (BigFppfOver.toScheme B S hS).map f).appTop =
-        ((BigFppfOver.toScheme B S hS).map f).appTop ≫ a₀.appTop := Scheme.Hom.comp_appTop _ _
-    rw [e1, ha₀, Scheme.Hom.comp_appTop, appTop_specAlgOverι, ← Category.assoc]
-    refine (congrArg (· ≫ (Scheme.ΓSpecIso (.of Cp)).inv) (CommRingCat.hom_ext hg)).trans ?_
+        ((BigFppfOver.toScheme B S hS).map f).appTop ≫ a₀.appTop := AlgebraicGeometry.Scheme.Hom.comp_appTop _ _
+    rw [e1, ha₀, AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_specAlgOverι, ← Category.assoc]
+    refine (congrArg (· ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of Cp)).inv) (CommRingCat.hom_ext hg)).trans ?_
     rfl
   refine ⟨siteHom B S hS (U := specAlgOver B S hS Y _ hY') a₀ ?_, ?_, ha₀⟩
   · rw [← toScheme_map_comp_hom B S hS f]
@@ -528,12 +530,12 @@ lies in the site. -/
 theorem contains_spec_of_etale {Cp : Type u} [CommRing Cp]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp]
     [Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp] :
-    B.Contains (Spec (.of Cp)) := by
-  have : Etale (Spec.map (homOf
+    B.Contains (AlgebraicGeometry.Spec (.of Cp)) := by
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (homOf
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
   exact BigFppfSite.contains_of_locallyOfFinitePresentation B
-    (Spec.map (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)))
+    (AlgebraicGeometry.Spec.map (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)))
     (contains_spec_globalSections B S hS Y)
 
 /-- For an étale algebra `C'` over the global sections of `Y`, the structure morphism
@@ -541,13 +543,13 @@ theorem contains_spec_of_etale {Cp : Type u} [CommRing Cp]
 theorem etale_specAlgOverι {Cp : Type u} [CommRing Cp]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp]
     [Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp]
-    (hY' : B.Contains (Spec (.of Cp))) :
-    Etale ((BigFppfOver.toScheme B S hS).map (specAlgOverι B S hS Y
+    (hY' : B.Contains (AlgebraicGeometry.Spec (.of Cp))) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specAlgOverι B S hS Y
       (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY')) := by
-  have : Etale (Spec.map (homOf
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (homOf
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
-  change Etale (Spec.map _ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
+  change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map _ ≫ ((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv)
   infer_instance
 
 end SpecOver
@@ -574,8 +576,8 @@ theorem isNilpotent_appTop_comp_of_le_ker {V : BigFppfOver B S hS} (z : V ⟶ Y)
 include hI in
 /-- The `n`-th infinitesimal neighbourhood `Spec(C ⧸ (IC)ⁿ)` of the closed fibre of an affine
 `Y` over `X` has point-set image over `T`. -/
-theorem hasImageIn_specAlgOverι_quotient [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (n : ℕ)
-    (hR : B.Contains (Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⧸
+theorem hasImageIn_specAlgOverι_quotient [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (n : ℕ)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⧸
       (I.map ((BigFppfOver.toScheme B S hS).map h).appTop.hom) ^ n)))) :
     Space.HasImageIn B S hS (yoneda.obj Y)
       (Space.pointsMap B S hS (yoneda.obj Y) (yoneda.map h) ⁻¹' T) _
@@ -593,21 +595,21 @@ end Stages
 
 section EtaleNeighbourhood
 
-variable (Y : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
+variable (Y : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
   {Cp : Type u} [CommRing Cp] [Algebra Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp]
   [Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤))
   (hbij : Function.Bijective
     (Ideal.quotientMap (J.map (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp))
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp) Ideal.le_comap_map))
-  (hY' : B.Contains (Spec (.of Cp)))
+  (hY' : B.Contains (AlgebraicGeometry.Spec (.of Cp)))
 
 /-- The ring map `C' → Γ(V)` of a morphism `V ⟶ Spec C'`. -/
 abbrev specAlgOverRingHom {V : BigFppfOver B S hS}
     (x : V ⟶ specAlgOver B S hS Y
       (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY') :
     Cp →+* Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-  ((Scheme.ΓSpecIso (.of Cp)).inv ≫ ((BigFppfOver.toScheme B S hS).map x).appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Cp)).inv ≫ ((BigFppfOver.toScheme B S hS).map x).appTop).hom
 
 omit [Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp] in
 /-- The ring map `C' → Γ(V)` of `x : V ⟶ Spec C'`, restricted to the global sections of `Y`,
@@ -1041,7 +1043,7 @@ theorem isIso_completionSheafMap_of_isLocallyBijective {F G : (BigFppfOver B S h
 
 section EtaleNeighbourhoodCompletion
 
-variable {X Y : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (h : Y ⟶ X)
+variable {X Y : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (h : Y ⟶ X)
   (T : Set (Space.points B S hS (yoneda.obj X)))
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj X, ⊤)) (hIfg : I.FG)
   (hI : Space.pointsToScheme B S hS X '' T =
@@ -1053,22 +1055,22 @@ variable {X Y : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj
     (Ideal.quotientMap ((I.map ((BigFppfOver.toScheme B S hS).map h).appTop.hom).map
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp))
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp) Ideal.le_comap_map))
-  (hY' : B.Contains (Spec (.of Cp)))
+  (hY' : B.Contains (AlgebraicGeometry.Spec (.of Cp)))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] in
 /-- Extending `I` to `Y` along `h` and then to `V` along `z` is extending it along `z ≫ h`. -/
 theorem map_map_appTop {V : BigFppfOver B S hS} (z : V ⟶ Y) :
     (I.map ((BigFppfOver.toScheme B S hS).map h).appTop.hom).map
         ((BigFppfOver.toScheme B S hS).map z).appTop.hom =
       I.map ((BigFppfOver.toScheme B S hS).map (z ≫ h)).appTop.hom := by
-  rw [Ideal.map_map, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [Ideal.map_map, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] in
 include hIfg hI in
 /-- A morphism `z : V ⟶ Y` out of an affine `V` with point-set image in `|h|⁻¹ T` makes the
 ideal generated by `I` on `Y` nilpotent on `V`. -/
 theorem isNilpotent_map_of_hasImageIn {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (z : V ⟶ Y)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (z : V ⟶ Y)
     (hz : Space.HasImageIn B S hS (yoneda.obj Y)
       (Space.pointsMap B S hS (yoneda.obj Y) (yoneda.map h) ⁻¹' T) V z) :
     IsNilpotent ((I.map ((BigFppfOver.toScheme B S hS).map h).appTop.hom).map
@@ -1097,7 +1099,7 @@ theorem isLocallyInjective_completionMap_specAlgOverι :
       ((BigAffineFppf.inclusion B S hS).is_cover_of_isCoverDense
         (BigFppfOver.topology B S hS) U.unop)
     rintro W f ⟨V, f₁, f₂, rfl⟩
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
       V.property
     apply Subtype.ext
     apply ULift.ext
@@ -1131,7 +1133,7 @@ theorem isLocallySurjective_completionMap_specAlgOverι :
       ((BigAffineFppf.inclusion B S hS).is_cover_of_isCoverDense
         (BigFppfOver.topology B S hS) U)
     rintro W f ⟨V, f₁, f₂, rfl⟩
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
       V.property
     apply Sieve.downward_closed
     have hz : Space.HasImageIn B S hS (yoneda.obj Y)
@@ -1162,7 +1164,7 @@ end EtaleNeighbourhoodCompletion
 
 section StageMaps
 
-variable {X X' Y : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
+variable {X X' Y : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
   (T : Set (Space.points B S hS (yoneda.obj X)))
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj X, ⊤))
   (hI : Space.pointsToScheme B S hS X '' T =
@@ -1178,7 +1180,7 @@ abbrev fibreIdealPow (n : ℕ) : Ideal Γ((BigFppfOver.toScheme B S hS).obj Y, �
 
 /-- The spectrum of `C ⧸ (IC)ⁿ` lies in the site. -/
 theorem contains_spec_fibreQuotient (n : ℕ) :
-    B.Contains (Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⧸
+    B.Contains (AlgebraicGeometry.Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ⧸
       fibreIdealPow B S hS I h n))) :=
   B.contains_specQuotient (contains_spec_globalSections B S hS Y) _
 
@@ -1247,9 +1249,9 @@ theorem factor_comp_specAlgOverRingOut_stageMap {m n : ℕ} (hmn : m ≤ n) :
     exact Ideal.Quotient.factor_mk (Ideal.pow_le_pow_right hmn) x
   have hψ : homOf (Ideal.Quotient.mk (fibreIdealPow B S hS I h n)) ≫
       (CommRingCat.ofHom (Ideal.Quotient.factor (Ideal.pow_le_pow_right hmn)) ≫
-        (Scheme.ΓSpecIso _).inv) =
+        (AlgebraicGeometry.Scheme.ΓSpecIso _).inv) =
       ((BigFppfOver.toScheme B S hS).map (fibreStageι B S hS I h m)).appTop :=
-    (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (Scheme.ΓSpecIso _).inv) hmk).trans
+    (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv) hmk).trans
       (appTop_specAlgOverι B S hS Y _ _).symm)
   have ht := specAlgOverLift_comp_specAlgOverι B S hS Y _ (contains_spec_fibreQuotient B S hS I h n)
     (fibreStageι B S hS I h m) _ hψ
@@ -1353,22 +1355,22 @@ Here `g_{/T}` is the completion along `T`, `Space.completionOverFunctor`, which 
 to `V_{/g⁻¹T} ⟶ X_{/T}`. -/
 @[stacks 0AR3]
 theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
-    [IsNoetherian ((BigFppfOver.toScheme B S hS).obj X)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X')]
-    [IsNoetherian ((BigFppfOver.toScheme B S hS).obj X')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
-    [IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X')]
+    [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj X')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
+    [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
     (T : Set (Space.points B S hS (yoneda.obj X))) (T_closed : IsClosed T)
-    (f : X' ⟶ X) [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f)]
+    (f : X' ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f)]
     (hf : ∀ p : Space.points B S hS (yoneda.obj X'),
       Space.pointsMap B S hS (yoneda.obj X') (yoneda.map f) p ∉ T →
         EtaleAt ((BigFppfOver.toScheme B S hS).map f) (Space.pointsToScheme B S hS X' p))
     (h : Y ⟶ X)
     (α : (Space.completionOverFunctor B S hS T).obj (Over.mk (yoneda.map h)) ⟶
       (Space.completionOverFunctor B S hS T).obj (Over.mk (yoneda.map f))) :
-    ∃ (Y' : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y'))
-      (b : Y' ⟶ Y) (_ : Etale ((BigFppfOver.toScheme B S hS).map b))
+    ∃ (Y' : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y'))
+      (b : Y' ⟶ Y) (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b))
       (a : Y' ⟶ X') (comm_ab : a ≫ f = b ≫ h)
       (_ : IsIso ((Space.completionOverFunctor B S hS T).map
         (Over.homMk (yoneda.map b) : Over.mk (yoneda.map b ≫ yoneda.map h) ⟶
@@ -1387,14 +1389,14 @@ theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
       Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) :=
     ((BigFppfOver.toScheme B S hS).map h).appTop.hom.toAlgebra
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj X, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have : Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj X, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj X', ⊤) :=
     RingHom.finiteType_algebraMap.mp
-      ((HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mp inferInstance)
-  obtain ⟨I, hI⟩ := (Scheme.eq_zeroLocus_of_isClosed_of_isAffine _ _).1
+      ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp inferInstance)
+  obtain ⟨I, hI⟩ := (AlgebraicGeometry.Scheme.eq_zeroLocus_of_isClosed_of_isAffine _ _).1
     (Space.isClosed_image_pointsToScheme B S hS X T_closed)
   have hIfg : I.FG := I.fg_of_isNoetherianRing
   have hEt : Rig.IsEtaleOutside I Γ((BigFppfOver.toScheme B S hS).obj X', ⊤) :=
@@ -1409,7 +1411,7 @@ theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
   obtain ⟨Cp, _, _, _, _, _, g, k, hbij, hk⟩ := Rig.exists_etale_factorization_algHom_henselization
     Γ((BigFppfOver.toScheme B S hS).obj X, ⊤) Γ((BigFppfOver.toScheme B S hS).obj X', ⊤)
     Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) I ψ
-  have hY' : B.Contains (Spec (.of Cp)) := contains_spec_of_etale B S hS Y
+  have hY' : B.Contains (AlgebraicGeometry.Spec (.of Cp)) := contains_spec_of_etale B S hS Y
   obtain ⟨a, hab, ha⟩ := exists_hom_specAlgOver_of_algHom B S hS Y f h hY' g.toRingHom (by
     ext x
     change g (algebraMap _ _ x) = algebraMap _ Cp (algebraMap _ _ x)
@@ -1437,7 +1439,7 @@ theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
   apply Over.OverMorphism.ext
   refine completionSheaf_hom_ext B S hS (G := (Over.mk (yoneda.map f)).left)
     (isSheaf_yoneda_comp_uliftFunctor B S hS X') fun V x hx ↦ ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
     V.property
   have hxb := hasImageIn_over_left_app B S hS T
     (Over.homMk (yoneda.map b) : Over.mk (yoneda.map b ≫ yoneda.map h) ⟶ Over.mk (yoneda.map h))
@@ -1484,7 +1486,7 @@ theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
     rw [appTop_toScheme_map_comp, ha]
     rfl
   apply (BigFppfOver.toScheme B S hS).map_injective
-  apply ext_of_isAffine
+  apply AlgebraicGeometry.ext_of_isAffine
   apply CommRingCat.hom_ext
   refine hKx.trans ?_
   rw [e2, hx_eq]
@@ -1500,3 +1502,4 @@ theorem exists_etale_completion_factorization {X X' Y : BigFppfOver B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -122,8 +122,8 @@ sequence `0 ⟶ ℰ₁ ⟶ ℰ ⟶ ℰ₂ ⟶ 0` with `ℰ₁` of rank `r₁` an
 
 for every `p`, the rank of the middle term being `r₁ + r₂`. -/
 theorem modulePowerSum_eq_add_of_shortExact (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    (r₁ r₂ : ℕ) (h₁ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁)
-    (h₃ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ r₂) (p : ℕ) :
+    (r₁ r₂ : ℕ) (h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁)
+    (h₃ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ r₂) (p : ℕ) :
     modulePowerSum C sX S.X₂ (r₁ + r₂)
         (GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact S hS r₁ r₂ h₁ h₃) p =
       modulePowerSum C sX S.X₁ r₁ h₁ p + modulePowerSum C sX S.X₃ r₂ h₃ p := by
@@ -143,7 +143,7 @@ theorem modulePowerSum_eq_add_of_shortExact (S : ShortComplex X.Modules) (hS : S
 
 section ArbitraryRank
 
-variable (E : X.Modules) [hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+variable (E : X.Modules) [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 /-- **The component `ch_p(ℰ) = P_p(ℰ)/p! ∈ A^p(X) ⊗ 𝐐` of the Chern character** of a finite
 locally free module whose rank need not be constant. -/
@@ -170,19 +170,19 @@ end ArbitraryRank
 /-- Rank is preserved by pulling back along a composite when it is for the last factor. -/
 private theorem isFiniteLocallyFreeOfRank_pullback_comp {W Y Z : Scheme.{u}} (g : W ⟶ Y)
     (f : Y ⟶ Z) (M : Z.Modules) (n : ℕ)
-    (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback f).obj M) n) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback f).obj M) n) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (g ≫ f)).obj M) n :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((Scheme.Modules.pullbackComp g f).app M)
     (GenuineChern.isFiniteLocallyFreeOfRank_pullback g _ n)
 
 section ShortExact
 
 variable (S : ShortComplex X.Modules) (hS : S.ShortExact)
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₁]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₂]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₃]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₁]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₂]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₃]
 
 include hS
 
@@ -191,15 +191,15 @@ include hS
 along `γ` of the arbitrary-rank power sums satisfy `P_p(ℰ) = P_p(ℰ₁) + P_p(ℰ₂)`. -/
 theorem res_modulePowerSumArbitraryRank_eq_add_of_shortExact {Z : Scheme.{u}} {sZ : Z ⟶ C.S}
     [LocallyOfFiniteType sZ] (γ : Z ⟶ X) [LocallyOfFiniteType γ] (hs : γ ≫ sX = sZ) (a c : ℕ)
-    (ha : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (ha : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback γ).obj S.X₁) a)
-    (hc : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (hc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback γ).obj S.X₃) c) (p : ℕ) :
     TotalChowClass.res γ hs (modulePowerSumArbitraryRank C sX S.X₂ p) =
       TotalChowClass.res γ hs (modulePowerSumArbitraryRank C sX S.X₁ p) +
         TotalChowClass.res γ hs (modulePowerSumArbitraryRank C sX S.X₃ p) := by
   have hSZ : (S.map (Scheme.Modules.pullback γ)).ShortExact :=
-    Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree γ S hS
+    AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree γ S hS
   rw [res_modulePowerSumArbitraryRank_of_constantRank C sX S.X₁ γ hs a ha p,
     res_modulePowerSumArbitraryRank_of_constantRank C sX S.X₃ γ hs c hc p,
     res_modulePowerSumArbitraryRank_of_constantRank C sX S.X₂ γ hs (a + c)
@@ -229,10 +229,10 @@ theorem modulePowerSumArbitraryRank_eq_add_of_shortExact (p : ℕ) :
           (rankLociFamily S.X₃) id ha j ≫
         (rankLociFamily S.X₃ j).ι :=
     (pieceMap_comp_ι _ _ _ id ha j).symm
-  let : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (rankLociFamily S.X₁ i).ι).obj S.X₁) i.down :=
     isFiniteLocallyFreeOfRank_pullback_rankLocus S.X₁ i.down
-  let : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (rankLociFamily S.X₃ j).ι).obj S.X₃) j.down :=
     isFiniteLocallyFreeOfRank_pullback_rankLocus S.X₃ j.down
   rw [map_add, map_add, TotalChowClass.res_res, TotalChowClass.res_res, TotalChowClass.res_res]

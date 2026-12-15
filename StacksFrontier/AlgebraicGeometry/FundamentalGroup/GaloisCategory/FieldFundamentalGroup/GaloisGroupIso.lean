@@ -29,15 +29,17 @@ bijection whose inverse is continuous because the source is compact and the targ
 * [Stacks Project, Tag 0BNE](https://stacks.math.columbia.edu/tag/0BNE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 open scoped CategoryTheory.PreGaloisCategory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- For a functor `H` to finite sets, composing with the inclusion of finite sets into types is a
@@ -97,7 +99,7 @@ public def autFintypeInclContinuousMulEquiv {D : Type (u + 1)} [Category.{u, u +
       (f := me.toEquiv) hmcont }
 
 /-- A profinite completion map out of a profinite group is bijective. -/
-public theorem _root_.CategoryTheory.IsProfiniteCompletion.bijective
+public theorem _root_.Stacks.CategoryTheory.IsProfiniteCompletion.bijective
     {G : Type u} {P : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [Group P] [TopologicalSpace P] [IsTopologicalGroup P] {c : G →ₜ* P}
     (hcG : CategoryTheory.IsProfiniteCompletion.{u, v, u} c)
@@ -146,7 +148,7 @@ public def canonicalContinuousMulEquiv (G : Type u) [Group G] [TopologicalSpace 
 
 /-- The homomorphism induced along an equivalence and an isomorphism of fibre functors is an
 isomorphism of topological groups. -/
-public def _root_.CategoryTheory.Equivalence.autContinuousMulEquivOfFiberIso
+public def _root_.Stacks.CategoryTheory.Equivalence.autContinuousMulEquivOfFiberIso
     {C D : Type*} [Category C] [Category D] (E : C ≌ D)
     {F : C ⥤ FintypeCat.{u}} {F' : D ⥤ FintypeCat.{u}} (t : E.functor ⋙ F' ≅ F)
     [CompactSpace (Aut F')] [T2Space (Aut F)] : Aut F' ≃ₜ* Aut F :=
@@ -178,10 +180,10 @@ public noncomputable def galoisEquivEtaleFundamentalGroup
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω] :
     Gal(L/K) ≃ₜ*
-      EtaleFundamentalGroup (Spec (.of K))
+      EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of K))
         (algebraicClosureGeometricPoint K Ω) := by
   classical
-  let C := FiniteEtaleOver (Spec (.of K))
+  let C := FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))
   let G := Gal(L/K)
   let FType := finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)
   let E := finiteEtaleEquivalenceGaloisSets K L Ω
@@ -226,13 +228,13 @@ public noncomputable def galoisEquivEtaleFundamentalGroup
     (CategoryTheory.isProfiniteGrp_functorAutomorphismTopology (F ⋙ FintypeCat.incl)).2.1
   change G ≃ₜ* Aut FType
   exact eG.trans ((autFintypeInclContinuousMulEquiv F').symm.trans
-    ((E.autContinuousMulEquivOfFiberIso t).trans (autFintypeInclContinuousMulEquiv F)))
+    (((CategoryTheory.Equivalence.autContinuousMulEquivOfFiberIso E t)).trans (autFintypeInclContinuousMulEquiv F)))
 
 /-- The homomorphism of Galois-functor data intertwines the fibre isomorphism. -/
-public theorem _root_.CategoryTheory.GaloisFunctorData.hom_app_fiberIso_hom_apply
+public theorem _root_.Stacks.CategoryTheory.GaloisFunctorData.hom_app_fiberIso_hom_apply
     {C C' : Type*} [Category C] [Category C']
     {F : C ⥤ FintypeCat.{u}} {F' : C' ⥤ FintypeCat.{u}} {H : C ⥤ C'} {t : H ⋙ F' ≅ F}
-    (data : GaloisFunctorData F F' H t) (a : Aut F') (Y : C) (x : (F'.obj (H.obj Y)).obj) :
+    (data : CategoryTheory.GaloisFunctorData F F' H t) (a : Aut F') (Y : C) (x : (F'.obj (H.obj Y)).obj) :
     ConcreteCategory.hom ((data.hom a).asIso.hom.app Y) (ConcreteCategory.hom (t.hom.app Y) x) =
       ConcreteCategory.hom (t.hom.app Y) (ConcreteCategory.hom (a.asIso.hom.app (H.obj Y)) x) := by
   have hcomm := (data.actionIso.hom.app Y).hom.comm a
@@ -260,7 +262,7 @@ public theorem galoisEquivEtaleFundamentalGroup_app_finiteEtaleFiberIso_hom
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K))) (σ : Gal(L/K))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) (σ : Gal(L/K))
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj) :
     (((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app Y).hom
         ((finiteEtaleFiberIso K L Ω).hom.app Y y) =
@@ -277,7 +279,7 @@ public theorem galoisEquivEtaleFundamentalGroup_app_finiteEtaleFiberIso_hom
   let data := CategoryTheory.galoisFunctorDataOfFiberIso F F' E.functor tAction
   let eSource : Aut F ≃* Aut (F ⋙ FintypeCat.incl) :=
     ((Functor.FullyFaithful.ofFullyFaithful FintypeCat.incl).whiskeringRight
-      (FiniteEtaleOver (Spec (.of K)))).autMulEquivOfFullyFaithful F
+      (FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))).autMulEquivOfFullyFaithful F
   let eAction : Aut F' ≃* Aut (F' ⋙ FintypeCat.incl) :=
     ((Functor.FullyFaithful.ofFullyFaithful FintypeCat.incl).whiskeringRight
       (ContAction FintypeCat.{u} G)).autMulEquivOfFullyFaithful F'
@@ -316,25 +318,25 @@ public theorem galoisEquivEtaleFundamentalGroup_app_finiteEtaleFiberIso_hom
 public theorem comp_eq_spec_algebraMap_of_spec_comp_eq
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of K)) (f : Spec (.of L) ⟶ X)
-    (h : Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f ≫ g =
-      Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-    f ≫ g = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
-  have hgeom : Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (f ≫ g) =
-      Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
-    rw [h, ← Spec.map_comp, ← CommRingCat.ofHom_comp, Spec.map_inj]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of K)) (f : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f ≫ g =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+    f ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+  have hgeom : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (f ≫ g) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+    rw [h, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_inj]
     apply CommRingCat.hom_ext
     ext k
     exact IsScalarTower.algebraMap_apply K L Ω k
-  have hr : Spec.homEquiv (f ≫ g) ≫ CommRingCat.ofHom (algebraMap L Ω) =
+  have hr : AlgebraicGeometry.Spec.homEquiv (f ≫ g) ≫ CommRingCat.ofHom (algebraMap L Ω) =
       CommRingCat.ofHom (algebraMap K L) ≫ CommRingCat.ofHom (algebraMap L Ω) := by
-    simpa [Spec.homEquiv, Spec.preimage_comp] using congrArg Spec.preimage hgeom
-  have hr' : Spec.homEquiv (f ≫ g) = CommRingCat.ofHom (algebraMap K L) :=
+    simpa [AlgebraicGeometry.Spec.homEquiv, AlgebraicGeometry.Spec.preimage_comp] using congrArg AlgebraicGeometry.Spec.preimage hgeom
+  have hr' : AlgebraicGeometry.Spec.homEquiv (f ≫ g) = CommRingCat.ofHom (algebraMap K L) :=
     CommRingCat.hom_ext <| RingHom.ext fun k => (algebraMap L Ω).injective
       (congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of Ω => φ.hom k) hr)
-  apply Spec.homEquiv.injective
-  simpa [Spec.homEquiv] using hr'
+  apply AlgebraicGeometry.Spec.homEquiv.injective
+  simpa [AlgebraicGeometry.Spec.homEquiv] using hr'
 
 /-- The canonical group isomorphism acts on geometric fibres through the
 absolute Galois action on separable-closure points. -/
@@ -346,17 +348,17 @@ public theorem galoisEquivEtaleFundamentalGroup_apply
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (σ : Gal(L/K))
     (p : finiteEtaleFiber
       (algebraicClosureGeometricPoint K Ω) Y)
-    (f : Spec (.of L) ⟶ Y.left)
-    (hf : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f) :
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ Y.left)
+    (hf : p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f) :
     ((((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app Y).hom p).val =
-      Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
-        Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f := by
   classical
-  have hbase : f ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) :=
+  have hbase : f ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) :=
     comp_eq_spec_algebraMap_of_spec_comp_eq K L Ω Y.hom f (by
       rw [← Category.assoc, ← hf]
       exact p.property)
@@ -375,3 +377,4 @@ public theorem galoisEquivEtaleFundamentalGroup_apply
 end AlgebraicGeometry
 
 end
+end Stacks

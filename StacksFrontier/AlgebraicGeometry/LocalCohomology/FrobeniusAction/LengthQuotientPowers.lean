@@ -35,6 +35,7 @@ take values in `ℕ∞`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 /-- Independence stated with plain coefficient functions on a finite index type implies
@@ -226,3 +227,4 @@ lemma length_quotient_span_powers_eq_prod {A : Type*} [CommRing A] [IsLocalRing 
     Module.length A (A ⧸ Ideal.span (Set.range fun i ↦ x i ^ e i)) =
       ((∏ i, e i : ℕ) : ℕ∞) :=
   length_quotient_span_powers_eq_prod_aux _ x e rfl hx he (isIdealIndependent_of_forall_sum _ hind)
+end Stacks

@@ -71,7 +71,7 @@ namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRingCat.{w}]
-  (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B)
+  (A B : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B)
   (e : E ⟶ underlyingPresheaf J B)
 
 /-- The sheafification unit `A(-)[E(-)] ⟶ A[E]` of the presheaf of polynomial rings, read as a

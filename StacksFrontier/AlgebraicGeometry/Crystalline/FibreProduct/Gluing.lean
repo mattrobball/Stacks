@@ -10,11 +10,12 @@ functoriality of the charts under inclusion, the gluing of the chart-wise fibre 
 a divided power scheme, and the universal property of the glued scheme against an arbitrary cone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -189,7 +190,7 @@ private theorem DividedPowerPullbackChart.toOpen_isClosedImmersion
 
 private noncomputable abbrev DividedPowerPullbackChart.toBase
     {T T' S : DividedPowerScheme.{u}} {f : T ⟶ S} {g : T' ⟶ S}
-    (a : DividedPowerPullbackChart f g) : a.obj.scheme ⟶ pullback f.hom g.hom :=
+    (a : DividedPowerPullbackChart f g) : a.obj.scheme ⟶ Limits.pullback f.hom g.hom :=
   a.toOpen ≫ a.open.ι
 
 private theorem DividedPowerPullbackChart.toBase_fst
@@ -229,7 +230,7 @@ private theorem DividedPowerPullbackChart.map_toBase
 private theorem exists_dividedPowerPullbackChart_refinement
     {T T' S : DividedPowerScheme.{u}} (f : T ⟶ S) (g : T' ⟶ S)
     (U : S.scheme.Opens) (V : T.scheme.Opens) (W : T'.scheme.Opens)
-    (x : ↥(pullback f.hom g.hom)) (hU : f.hom (pullback.fst f.hom g.hom x) ∈ U)
+    (x : ↥(Limits.pullback f.hom g.hom)) (hU : f.hom (pullback.fst f.hom g.hom x) ∈ U)
     (hV : pullback.fst f.hom g.hom x ∈ V) (hW : pullback.snd f.hom g.hom x ∈ W) :
     ∃ a : DividedPowerPullbackChart f g,
       a.base.val ≤ U ∧ a.left.val ≤ V ∧ a.right.val ≤ W ∧ x ∈ a.open := by
@@ -238,7 +239,7 @@ private theorem exists_dividedPowerPullbackChart_refinement
   obtain ⟨B, hB, hxB, hBV⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     T.scheme.isBasis_affineOpens (U := V ⊓ f.hom ⁻¹ᵁ A) ⟨hV, hxA⟩
   have he : f.hom (pullback.fst f.hom g.hom x) = g.hom (pullback.snd f.hom g.hom x) :=
-    congrArg (fun k : pullback f.hom g.hom ⟶ S.scheme => k x) pullback.condition
+    congrArg (fun k : Limits.pullback f.hom g.hom ⟶ S.scheme => k x) pullback.condition
   obtain ⟨C, hC, hxC, hCW⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     T'.scheme.isBasis_affineOpens (U := W ⊓ g.hom ⁻¹ᵁ A)
       ⟨hW, by
@@ -250,7 +251,7 @@ private theorem exists_dividedPowerPullbackChart_refinement
 
 private abbrev dividedPowerPullbackBaseCover
     {T T' S : DividedPowerScheme.{u}} (f : T ⟶ S) (g : T' ⟶ S) :
-    (pullback f.hom g.hom).OpenCover where
+    (Limits.pullback f.hom g.hom).OpenCover where
   I₀ := DividedPowerPullbackChart f g
   X a := a.open
   f a := a.open.ι
@@ -265,7 +266,7 @@ private abbrev dividedPowerPullbackBaseCover
 private instance dividedPowerPullbackBaseCover_locallyDirected
     {T T' S : DividedPowerScheme.{u}} (f : T ⟶ S) (g : T' ⟶ S) :
     (dividedPowerPullbackBaseCover f g).LocallyDirected where
-  trans h := (pullback f.hom g.hom).homOfLE (DividedPowerPullbackChart.open_le_open (leOfHom h))
+  trans h := (Limits.pullback f.hom g.hom).homOfLE (DividedPowerPullbackChart.open_le_open (leOfHom h))
   trans_id _ := by simp
   trans_comp _ _ := by simp
   w _ := by simp
@@ -273,7 +274,7 @@ private instance dividedPowerPullbackBaseCover_locallyDirected
     let x := (pullback.fst a.open.ι b.open.ι z).val
     have ha : x ∈ a.open := (pullback.fst a.open.ι b.open.ι z).property
     have he : x = (pullback.snd a.open.ι b.open.ι z).val :=
-      congrArg (fun k : pullback a.open.ι b.open.ι ⟶ pullback f.hom g.hom => k z)
+      congrArg (fun k : Limits.pullback a.open.ι b.open.ι ⟶ Limits.pullback f.hom g.hom => k z)
         pullback.condition
     have hb : x ∈ b.open := he ▸ (pullback.snd a.open.ι b.open.ι z).property
     obtain ⟨c, hU, hV, hW, hc⟩ := exists_dividedPowerPullbackChart_refinement f g
@@ -351,7 +352,7 @@ private theorem DividedPowerPullbackChart.isPullback_toOpen
     {T T' S : DividedPowerScheme.{u}} {f : T ⟶ S} {g : T' ⟶ S}
     {a b : DividedPowerPullbackChart f g} (h : a ⟶ b) :
     IsPullback (DividedPowerPullbackChart.map h).hom a.toOpen b.toOpen
-      ((pullback f.hom g.hom).homOfLE (DividedPowerPullbackChart.open_le_open (leOfHom h))) := by
+      ((Limits.pullback f.hom g.hom).homOfLE (DividedPowerPullbackChart.open_le_open (leOfHom h))) := by
   have hi := (DividedPowerPullbackChart.map_isInducedOpen h).isOpenImmersion
   apply IsPullback.flip
   apply IsOpenImmersion.isPullback
@@ -359,7 +360,7 @@ private theorem DividedPowerPullbackChart.isPullback_toOpen
     simpa only [Category.assoc, Scheme.homOfLE_ι] using
       DividedPowerPullbackChart.map_toBase h
   · apply TopologicalSpace.Opens.coe_inj.mp
-    change b.toOpen ⁻¹' Set.range ((pullback f.hom g.hom).homOfLE
+    change b.toOpen ⁻¹' Set.range ((Limits.pullback f.hom g.hom).homOfLE
       (DividedPowerPullbackChart.open_le_open (leOfHom h))) =
       Set.range (DividedPowerPullbackChart.map h).hom
     rw [(DividedPowerPullbackChart.map_isInducedOpen_and_range h).2]
@@ -385,7 +386,7 @@ private noncomputable def dividedPowerPullbackGluing
     { app a := a.toOpen
       naturality a b h := by
         change (DividedPowerPullbackChart.map h).hom ≫ b.toOpen =
-          a.toOpen ≫ (pullback f.hom g.hom).homOfLE
+          a.toOpen ≫ (Limits.pullback f.hom g.hom).homOfLE
             (DividedPowerPullbackChart.open_le_open (leOfHom h))
         apply (cancel_mono b.open.ι).mp
         simpa only [Category.assoc, Scheme.homOfLE_ι] using
@@ -612,7 +613,7 @@ private theorem relativeGluing_cover_f_toBase {S : Scheme.{u}} {𝒰 : S.OpenCov
 at the type of the glued scheme. -/
 private noncomputable def dividedPowerPullbackComparison
     {T T' S : DividedPowerScheme.{u}} (f : T ⟶ S) (g : T' ⟶ S) :
-    (dividedPowerPullbackGluing f g).glued ⟶ pullback f.hom g.hom :=
+    (dividedPowerPullbackGluing f g).glued ⟶ Limits.pullback f.hom g.hom :=
   coneSchemeComparison (dividedPowerPullbackCone f g)
 
 private theorem dividedPowerPullbackComparison_fst
@@ -837,3 +838,4 @@ theorem nonempty_dividedPowerPullbackData
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

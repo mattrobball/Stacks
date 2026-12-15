@@ -44,15 +44,17 @@ directions.
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +62,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000] abelian_ringedToposStructureRingSheafModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `D(𝒪_X)`, in the spelling over the structure sheaf of the small étale ringed topos at which
 `Lf^*` and `R𝓗om` are stated, has countable direct sums ([Stacks, Tag 07D9]). -/
@@ -78,8 +80,8 @@ being a left adjoint, preserves direct sums. -/
 theorem isHomotopyColimit_smallEtaleDerivedModulePullback (g : X ⟶ Y)
     (F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))}
-    (hK : IsHomotopyColimit F K) :
-    IsHomotopyColimit (F ⋙ smallEtaleDerivedModulePullback B S hS g)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (F ⋙ smallEtaleDerivedModulePullback B S hS g)
       ((smallEtaleDerivedModulePullback B S hS g).obj K) := by
   let : (smallEtaleDerivedModulePullback B S hS g).CommShift ℤ :=
     commShift_smallEtaleDerivedModulePullback B S hS g
@@ -121,3 +123,4 @@ theorem isGE_smallEtaleDerivedSheafHom (K E : derivedModules B S hS X) (d b : �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

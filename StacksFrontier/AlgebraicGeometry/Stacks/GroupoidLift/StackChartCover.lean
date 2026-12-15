@@ -22,24 +22,26 @@ of `U₀` (`AlgebraicGeometry.BigFppfOver.exists_affine_surjective_etale_refinem
 * `AlgebraicGeometry.Stack.GroupoidLift.exists_affine_etale_chart_cover`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A smooth surjective morphism onto an affine is refined by a surjective étale one from a
 finite coproduct of objects of the site** (Stacks 055V and quasi-compactness). -/
 theorem exists_etale_surjective_factor_of_smooth {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) {T₁ : B.Schemes} (m : T₁ ⟶ T.left)
-    (hsm : Smooth (B.inclusion.map m)) (hsurj : Surjective (B.inclusion.map m)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) {T₁ : B.Schemes} (m : T₁ ⟶ T.left)
+    (hsm : AlgebraicGeometry.Smooth (B.inclusion.map m)) (hsurj : AlgebraicGeometry.Surjective (B.inclusion.map m)) :
     ∃ (c : BigFppfOver B S hS) (d : c ⟶ (Over.mk (m ≫ T.hom) : BigFppfOver B S hS)),
-      Surjective ((BigFppfOver.toScheme B S hS).map (d ≫ Over.homMk m rfl)) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map (d ≫ Over.homMk m rfl)) := by
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (d ≫ Over.homMk m rfl)) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (d ≫ Over.homMk m rfl)) := by
   classical
   obtain ⟨I, W, e, hetale, hjs, hfacs⟩ := exists_etaleRefinement_of_smooth_surjective B m hsm hsurj
   choose cc hcc using hfacs
@@ -61,29 +63,29 @@ theorem exists_etale_surjective_factor_of_smooth {T : BigFppfOver B S hS}
       rw [← Category.assoc, hcc]))
   refine ⟨c, d, ?_⟩
   have key : eiso.hom ≫ (BigFppfOver.toScheme B S hS).map (d ≫ Over.homMk m rfl) =
-      Sigma.desc fun k => B.inclusion.map (e (idx k)) := by
+      Limits.Sigma.desc fun k => B.inclusion.map (e (idx k)) := by
     refine Sigma.hom_ext _ _ fun k => ?_
     rw [← Category.assoc, he k, Sigma.ι_comp_desc, ← Functor.map_comp, ← Category.assoc, hd k]
     change B.inclusion.map (cc (idx k) ≫ m) = _
     rw [hcc]
-  have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   constructor
-  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Surjective.{u}) eiso.hom, key]
-    refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
+  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Surjective.{u}) eiso.hom, key]
+    refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
     refine ht.trans (Set.iUnion₂_subset fun i hi => ?_)
     exact Set.subset_iUnion_of_subset (ULift.up (t.equivFin ⟨i, hi⟩))
       (fun y hy => by
         change y ∈ Set.range (B.inclusion.map (e (t.equivFin.symm (t.equivFin ⟨i, hi⟩)).val))
         rw [Equiv.symm_apply_apply]
         exact hy)
-  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Etale.{u}) eiso.hom, key]
-    exact IsZariskiLocalAtSource.sigmaDesc fun k => hetale (idx k)
+  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Etale.{u}) eiso.hom, key]
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun k => hetale (idx k)
 
 /-- **An object over an affine comes, on an affine étale cover, from an affine étale piece of a
 chart.** -/
 theorem exists_affine_etale_chart_cover
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hprop : ∀ (V : BigFppfOver B S hS)
@@ -92,21 +94,21 @@ theorem exists_affine_etale_chart_cover
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U₀).val.p
-          𝒳.val.p yv (CatFiberedInGroupoids.homFunctor a))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U₀).val.p
+          𝒳.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor a))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = T) :
     ∃ (c W : BigFppfOver B S hS) (g : c ⟶ T) (s : W ⟶ U₀) (m : c ⟶ W)
-      (θ : (CatFiberedInGroupoids.homFunctor a).obj (Over.mk (m ≫ s)) ⟶ x),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map g) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) ∧ 𝒳.val.p.IsHomLift g θ := by
+      (θ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj (Over.mk (m ≫ s)) ⟶ x),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) ∧ 𝒳.val.p.IsHomLift g θ := by
   obtain ⟨T₁, m, hmsm, hmsurj, z, φ, hφ⟩ :=
     exists_scheme_lift_of_representable_isSurjective_isSmooth B S hS a hrep hprop T ⟨x, hx⟩
   have hz : z.left = (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) :=
@@ -125,13 +127,14 @@ theorem exists_affine_etale_chart_cover
       rfl)
   have hβ : (schemeFibredCategory B S hS U₀).val.p.IsHomLift (r ≫ d) β :=
     IsHomLift.map (Over.forget U₀) β
-  have hβ' : 𝒳.val.p.IsHomLift (r ≫ d) ((CatFiberedInGroupoids.homFunctor a).map β) :=
+  have hβ' : 𝒳.val.p.IsHomLift (r ≫ d) ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map β) :=
     BasedFunctor.preserves_isHomLift a.hom (r ≫ d) β
-  refine ⟨c', W, r ≫ d ≫ Over.homMk m rfl, s, m', (CatFiberedInGroupoids.homFunctor a).map β ≫ φ,
+  refine ⟨c', W, r ≫ d ≫ Over.homMk m rfl, s, m', (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map β ≫ φ,
     hc', hW, hrs, hre, hse, ?_⟩
   simpa only [Category.assoc] using IsHomLift.comp 𝒳.val.p (r ≫ d) (Over.homMk m rfl :
-    (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) ⟶ T) ((CatFiberedInGroupoids.homFunctor a).map β) φ
+    (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) ⟶ T) ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map β) φ
 
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

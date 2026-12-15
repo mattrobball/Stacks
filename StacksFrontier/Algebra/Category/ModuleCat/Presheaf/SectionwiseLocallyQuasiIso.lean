@@ -47,7 +47,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- **The sectionwise criterion for local injectivity**: for each pair of sections with the same
 image there is a covering sieve, depending on that pair, above which they already agree. -/
-theorem isLocallyInjective_of_forall_exists_mem_sieve
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallyInjective_of_forall_exists_mem_sieve
     (h : ∀ (X : C) (x y : ToType (F₁.obj (op X))), φ.app (op X) x = φ.app (op X) y →
       ∃ S : Sieve X, S ∈ J X ∧ ∀ ⦃Y : C⦄ (a : Y ⟶ X), S a →
         F₁.map a.op x = F₁.map a.op y) :
@@ -58,7 +58,7 @@ theorem isLocallyInjective_of_forall_exists_mem_sieve
 
 /-- **The sectionwise criterion for local surjectivity**: for each section of the target there is
 a covering sieve, depending on that section, above which it is in the image. -/
-theorem isLocallySurjective_of_forall_exists_mem_sieve
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_of_forall_exists_mem_sieve
     (h : ∀ (X : C) (s : ToType (F₂.obj (op X))), ∃ S : Sieve X, S ∈ J X ∧
       ∀ ⦃Y : C⦄ (a : Y ⟶ X), S a →
         ∃ t : ToType (F₁.obj (op Y)), φ.app (op Y) t = F₂.map a.op s) :
@@ -83,7 +83,7 @@ weakened to what its proof actually uses: the underlying map of presheaves of ab
 locally bijective, hence belongs to the class of maps sheafification inverts, and a map of
 sheaves of modules is invertible as soon as its underlying map of sheaves of abelian groups
 is. -/
-theorem isIso_sheafification_map_of_isLocallyBijective {M N : PresheafOfModules.{v} R₀}
+theorem _root_.Stacks.Root.PresheafOfModules.isIso_sheafification_map_of_isLocallyBijective {M N : PresheafOfModules.{v} R₀}
     (u : M ⟶ N)
     (hinj : Presheaf.IsLocallyInjective J ((toPresheaf.{v} R₀).map u))
     (hsurj : Presheaf.IsLocallySurjective J ((toPresheaf.{v} R₀).map u)) :
@@ -101,7 +101,7 @@ presheaves, which is `PresheafOfModules.isIso_sheafification_map_of_isLocallyBij
 `PresheafOfModules.quasiIso_sheafification_map_of_exists_mem_sieve` the covering sieves are
 allowed to depend on the sections, which is what a presheaf given as a colimit over an index
 varying with the object forces. -/
-theorem quasiIso_sheafification_map_of_isLocallyBijective {ι : Type*} {cs : ComplexShape ι}
+theorem _root_.Stacks.PresheafOfModules.quasiIso_sheafification_map_of_isLocallyBijective {ι : Type*} {cs : ComplexShape ι}
     {K L : HomologicalComplex (PresheafOfModules.{v} R₀) cs} (φ : K ⟶ L)
     (hinj : ∀ n : ι, Presheaf.IsLocallyInjective J
       ((toPresheaf.{v} R₀).map (HomologicalComplex.homologyMap φ n)))
@@ -110,8 +110,8 @@ theorem quasiIso_sheafification_map_of_isLocallyBijective {ι : Type*} {cs : Com
     QuasiIso (((sheafification.{v} α).mapHomologicalComplex cs).map φ) := by
   rw [quasiIso_iff]
   intro n
-  rw [HomologicalComplex.quasiIsoAt_map_iff_isIso_map_homologyMap]
-  exact isIso_sheafification_map_of_isLocallyBijective α _ (hinj n) (hsurj n)
+  rw [Stacks.HomologicalComplex.quasiIsoAt_map_iff_isIso_map_homologyMap]
+  exact Stacks.Root.PresheafOfModules.isIso_sheafification_map_of_isLocallyBijective α _ (hinj n) (hsurj n)
 
 end PresheafOfModules
 

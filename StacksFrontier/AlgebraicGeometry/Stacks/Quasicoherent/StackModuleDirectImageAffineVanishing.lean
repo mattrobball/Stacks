@@ -35,19 +35,21 @@ object lying over an affine scheme.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (τ : SiteKind)
 
 /-- The sections formula `AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal`
 read through `SheafOfModules.toSheaf` and the sections functors. -/
 def stackModuleDirectImageSheafSectionsIsoOfIsTerminal {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
     stackModuleDirectImage B S hS f τ ⋙
       SheafOfModules.toSheaf (Stacks.RelativeCech.moduleRingSheaf B S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids τ) ⋙
@@ -73,10 +75,10 @@ The higher direct image is computed by the sections formula
 `AlgebraicGeometry.FibredSite.isZero_rightDerived_evaluation_of_isAffine_etale`; the dimension
 shifting is `SheafOfModules.isZero_rightDerived_of_sectionsFormula`. -/
 theorem isZero_stackModuleHigherDirectImage_etale_of_isTerminal
-    (t : ∀ y : 𝒴.val.val.obj, IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y) →
-      CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y)
+    (t : ∀ y : 𝒴.val.val.obj, AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y) →
+      CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y)
     (ht : ∀ y hy, IsTerminal (t y hy))
-    (hx₀ : ∀ y hy, IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (t y hy).left))
+    (hx₀ : ∀ y hy, AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (t y hy).left))
     (F : SheafOfModules.{u} (Stacks.RelativeCech.moduleRingSheaf B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .etale))
     (hF : FibredSite.IsCartesianAlongEtaleAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F)
@@ -109,7 +111,7 @@ theorem isZero_stackModuleHigherDirectImage_etale_of_isTerminal
     inferInstance
   exact SheafOfModules.isZero_rightDerived_of_sectionsFormula
     (stackModuleDirectImage B S hS f .etale)
-    (fun y => IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
+    (fun y => AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
     (fun U T hT => FibredSite.mem_etale_of_forall_isAffine B S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids U T hT) (fun y hy => (t y hy).left)
     (fun y hy => stackModuleDirectImageSheafSectionsIsoOfIsTerminal B S hS f .etale (ht y hy)) F
@@ -117,3 +119,4 @@ theorem isZero_stackModuleHigherDirectImage_etale_of_isTerminal
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F hF (hx₀ y hy) n hn) i hi
 
 end AlgebraicGeometry.Stack
+end Stacks

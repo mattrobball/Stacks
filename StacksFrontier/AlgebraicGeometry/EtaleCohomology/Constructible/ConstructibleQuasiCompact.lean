@@ -59,13 +59,15 @@ Yoneda embedding, `CategoryTheory.Sheaf.sheafifiedYonedaCompSheafPullbackIso`.
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 attribute [local instance 2000] Sheaf.instHasFiniteColimits
@@ -99,14 +101,14 @@ private theorem exists_finite_affine_refinement
       SmallEtale.topology B P.obj P.property (SmallEtale.final B P.obj P.property)) :
     ∃ (k : ℕ) (V : Fin k → SmallEtale B P.obj P.property) (l : Fin k → I)
       (_ : ∀ j, V j ⟶ Y (l j)),
-      (∀ j, IsAffine ((SmallEtale.toScheme B P.obj P.property).obj (V j))) ∧
+      (∀ j, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B P.obj P.property).obj (V j))) ∧
       ∀ p : B.inclusion.obj (B.obj P.obj P.property), ∃ j : Fin k,
         p ∈ Set.range (B.inclusion.map (V j).obj.hom) := by
   classical
   let T := SmallEtale.toScheme B P.obj P.property
   let points := ULift.{u + 1, u} P.obj
   have key : ∀ p : points, ∃ (l : I) (V : SmallEtale B P.obj P.property)
-      (_ : V ⟶ Y l) (q : T.obj V), IsAffine (T.obj V) ∧
+      (_ : V ⟶ Y l) (q : T.obj V), AlgebraicGeometry.IsAffine (T.obj V) ∧
         (B.inclusion.map V.obj.hom) q = p.down := by
     intro p
     obtain ⟨V₀, arrow₀, harrow₀, pre₀, hpre₀⟩ := smallEtale_coveringSieve_pointwise B P
@@ -118,10 +120,10 @@ private theorem exists_finite_affine_refinement
     obtain ⟨μ, factor₁, rfl⟩ := (Sieve.mem_ofArrows_iff W arrowsW arrow₁).mp harrow₁
     refine ⟨l₀, W μ, arrowsW μ, T.map factor₁ pre₁, haffW μ, ?_⟩
     have h₁ : T.map (arrowsW μ) (T.map factor₁ pre₁) = T.map factor₀ pre₀ := by
-      rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     rw [← smallEtale_hom_left_to_final B P (W μ) (arrowsW μ ≫ f l₀)]
     change T.map (arrowsW μ ≫ f l₀) (T.map factor₁ pre₁) = p.down
-    rwa [Functor.map_comp, Scheme.Hom.comp_apply, h₁, ← Scheme.Hom.comp_apply,
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, h₁, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       ← Functor.map_comp]
   choose l V a q haffine hpoint using key
   have hopen : ∀ p : points, IsOpen (Set.range (B.inclusion.map (V p).obj.hom)) := by
@@ -150,15 +152,15 @@ private theorem isQuasiCompact_pullback_of_affine_refinement
     (B : BigEtaleSite.{u}) (P : B.Scheme)
     (G : Sheaf (SmallEtale.topology B P.obj P.property) (Type (u + 1)))
     (Y V : SmallEtale B P.obj P.property) (a : V ⟶ Y)
-    (haff : IsAffine ((SmallEtale.toScheme B P.obj P.property).obj V))
+    (haff : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B P.obj P.property).obj V))
     (U : SmallEtale B Y.obj.left.obj Y.obj.left.property)
-    (hU : IsFinite (B.inclusion.map U.obj.hom))
+    (hU : AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom))
     (e : ((smallEtaleBaseChange B Y.obj.hom).sheafPullback (Type (u + 1))
         (SmallEtale.topology B P.obj P.property)
         (SmallEtale.topology B Y.obj.left.obj Y.obj.left.property)).obj G ≅
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (SmallEtale.topology B Y.obj.left.obj Y.obj.left.property)).obj U) :
-    Sheaf.IsQuasiCompact
+    CategoryTheory.Sheaf.IsQuasiCompact
       (((smallEtaleBaseChange B V.obj.hom).sheafPullback (Type (u + 1))
         (SmallEtale.topology B P.obj P.property)
         (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj G) := by
@@ -169,25 +171,25 @@ private theorem isQuasiCompact_pullback_of_affine_refinement
   let U' := (smallEtaleBaseChange B a.hom.left).obj U
   let eComp := smallEtaleSheafPullbackCompIso B V.obj.left Y.obj.left P a.hom.left Y.obj.hom
     (Type (u + 1))
-  let eRep := (Sheaf.sheafifiedYonedaCompSheafPullbackIso (smallEtaleBaseChange B a.hom.left)
+  let eRep := (CategoryTheory.Sheaf.sheafifiedYonedaCompSheafPullbackIso (smallEtaleBaseChange B a.hom.left)
     (SmallEtale.topology B Y.obj.left.obj Y.obj.left.property)
     (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).app U
   have htotal : (((smallEtaleBaseChange B (a.hom.left ≫ Y.obj.hom)).sheafPullback
       (Type (u + 1)) (SmallEtale.topology B P.obj P.property)
       (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj G) ≅
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj U' :=
     (eComp.app G).symm ≪≫ pullbackA.mapIso e ≪≫ eRep
-  have hfin : IsFinite (B.inclusion.map U'.obj.hom) :=
+  have hfin : AlgebraicGeometry.IsFinite (B.inclusion.map U'.obj.hom) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback U.obj.hom a.hom.left).map B.inclusion) hU
-  have haffV : IsAffine (B.inclusion.obj V.obj.left) := haff
+  have haffV : AlgebraicGeometry.IsAffine (B.inclusion.obj V.obj.left) := haff
   have hcompV : CompactSpace (B.inclusion.obj V.obj.left) := inferInstance
   have hcompU : CompactSpace
       ((SmallEtale.toScheme B V.obj.left.obj V.obj.left.property).obj U') :=
-    QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map U'.obj.hom)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map U'.obj.hom)
   exact isQuasiCompact_of_iso _ htotal.symm
-    ((GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda _ _).mp
+    ((CategoryTheory.GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda _ _).mp
       (smallEtale_isQuasiCompactObject B V.obj.left U'))
 
 /-- **Quasi-compactness of a sheaf of sets may be checked after inverse image along the members
@@ -206,11 +208,11 @@ private theorem isQuasiCompact_of_finite_family
     (hsurj : ∀ x : X.obj, ∃ (i : Fin k) (y : (Z i).obj),
       (B.inclusion.map (g i)) y = x)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hqc : ∀ i, Sheaf.IsQuasiCompact
+    (hqc : ∀ i, CategoryTheory.Sheaf.IsQuasiCompact
       (((smallEtaleBaseChange B (g i)).sheafPullback (Type (u + 1))
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B (Z i).obj (Z i).property)).obj F)) :
-    Sheaf.IsQuasiCompact F := by
+    CategoryTheory.Sheaf.IsQuasiCompact F := by
   let restriction := fun i : Fin k =>
     (smallEtaleBaseChange B (g i)).sheafPullback (Type (u + 1))
       (SmallEtale.topology B X.obj X.property)
@@ -236,11 +238,11 @@ private theorem isQuasiCompact_of_fintype_family
     {ι : Type*} [Finite ι] (Z : ι → B.Scheme) (g : ∀ i, Z i ⟶ X)
     (hsurj : ∀ x : X.obj, ∃ (i : ι) (y : (Z i).obj), (B.inclusion.map (g i)) y = x)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hqc : ∀ i, Sheaf.IsQuasiCompact
+    (hqc : ∀ i, CategoryTheory.Sheaf.IsQuasiCompact
       (((smallEtaleBaseChange B (g i)).sheafPullback (Type (u + 1))
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B (Z i).obj (Z i).property)).obj F)) :
-    Sheaf.IsQuasiCompact F := by
+    CategoryTheory.Sheaf.IsQuasiCompact F := by
   obtain ⟨n, e, he⟩ := exists_fin_surjective ι
   refine isQuasiCompact_of_finite_family B X hjf (fun j => Z (e j)) (fun j => g (e j)) ?_ F
     (fun j => hqc (e j))
@@ -268,14 +270,14 @@ private theorem isQuasiCompact_of_isConstructibleSetSheaf_unconditional
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B (Y i).obj (Y i).property)))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hF : IsConstructibleSetSheaf B X F) : Sheaf.IsQuasiCompact F := by
+    (hF : IsConstructibleSetSheaf B X F) : CategoryTheory.Sheaf.IsQuasiCompact F := by
   classical
   obtain ⟨strat, hstrat⟩ := (isConstructibleFiniteSheaf_iff_exists_stratification B X F).mp hF
   have key : ∀ i : Fin strat.n, ∃ (k : ℕ) (V : Fin k → SmallEtale B
       (strat.piece i).obj (strat.piece i).property),
       (∀ p : B.inclusion.obj (B.obj (strat.piece i).obj (strat.piece i).property),
         ∃ j, p ∈ Set.range (B.inclusion.map (V j).obj.hom)) ∧
-      ∀ j, Sheaf.IsQuasiCompact
+      ∀ j, CategoryTheory.Sheaf.IsQuasiCompact
         (((smallEtaleBaseChange B ((V j).obj.hom ≫ strat.inclusion i)).sheafPullback
           (Type (u + 1)) (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B (V j).obj.left.obj (V j).obj.left.property)).obj F) := by
@@ -312,7 +314,7 @@ private theorem isQuasiCompact_of_isConstructibleSetSheaf_unconditional
   obtain ⟨i, z, hz⟩ := Set.mem_iUnion.mp hpoint
   obtain ⟨j, w, hw⟩ := hsurjP i z
   refine ⟨⟨i, j⟩, w, ?_⟩
-  rwa [Functor.map_comp, Scheme.Hom.comp_apply, hw]
+  rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
 
 /-- **Stacks 09Y9, the surjection half.** A constructible sheaf of sets on the small étale site
 of a quasi-compact and quasi-separated scheme receives an epimorphism from a finite coproduct of
@@ -332,7 +334,7 @@ public theorem exists_finite_representable_epi_of_isConstructibleSetSheaf
     ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
       (∀ i, CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U i)) ∧
         QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U i))) ∧
-      ∃ p : (∐ fun i ↦ (Sheaf.sheafifiedYoneda
+      ∃ p : (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda
         (SmallEtale.topology B X.obj X.property)).obj (U i)) ⟶ F, Epi p :=
   exists_finite_affineRepresentable_epi_of_isQuasiCompact B X F
     (isQuasiCompact_of_isConstructibleSetSheaf_unconditional B X
@@ -374,13 +376,13 @@ public theorem
                 (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
               HasFiniteColimits.out _
             ∃ p : (∐ fun i =>
-              (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
+              (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
                 ⟶ G, Epi p :=
       exists_finite_representable_epi_of_isConstructibleSetSheaf B X
     obtain ⟨n, U, hU, p, hp⟩ := hgen F hF
     have hsource := isConstructibleSetSheaf_colimit B X
       (Discrete.functor fun i =>
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
       (isConstructibleSetSheaf_sigma_sheafifiedYoneda B X hstrat U hU)
     have hkernelPair : IsConstructibleSetSheaf B X (pullback p p) := by
       apply isConstructibleSetSheaf_limit
@@ -397,13 +399,14 @@ public theorem
     rintro (_ | _)
     · exact isConstructibleSetSheaf_colimit B X
         (Discrete.functor fun j =>
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V j))
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V j))
         (isConstructibleSetSheaf_sigma_sheafifiedYoneda B X hstrat V hV)
     · exact isConstructibleSetSheaf_colimit B X
         (Discrete.functor fun i =>
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))
         (isConstructibleSetSheaf_sigma_sheafifiedYoneda B X hstrat U hU)
 
 end AlgebraicGeometry
 
 end
+end Stacks

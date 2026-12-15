@@ -35,15 +35,17 @@ these adjunctions that a Zariski gluing argument needs, at an arbitrary system:
   composite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
 
 /-- **Pushforward of sheaves of modules along an arrow** of the big h category over `S`. -/
 abbrev push {V U : BigHOver B S hS} (f : V ⟶ U) :
@@ -80,13 +82,13 @@ equality of functors with the sheaf of rings of the composite spelled through `h
 lemma pushforward_comp_eq {Y X U : BigHOver B S hS} (b : Y ⟶ X) (a : X ⟶ U) :
     SheafOfModules.pushforward.{u} (F := Opens.map ((toScheme B S hS).map a).base ⋙
         Opens.map ((toScheme B S hS).map b).base)
-      (𝓡.hom a ≫ (((toScheme B S hS).map a).ringSheafPushforward).map (𝓡.hom b)) =
+      (𝓡.hom a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((toScheme B S hS).map a))).map (𝓡.hom b)) =
     𝓡.push (b ≫ a) :=
   (rfl : SheafOfModules.pushforward.{u} (F := Opens.map ((toScheme B S hS).map a).base ⋙
         Opens.map ((toScheme B S hS).map b).base)
-      (𝓡.hom a ≫ (((toScheme B S hS).map a).ringSheafPushforward).map (𝓡.hom b)) =
+      (𝓡.hom a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((toScheme B S hS).map a))).map (𝓡.hom b)) =
     SheafOfModules.pushforward.{u} (F := Opens.map ((toScheme B S hS).map (b ≫ a)).base)
-      (𝓡.hom a ≫ (((toScheme B S hS).map a).ringSheafPushforward).map (𝓡.hom b))).trans
+      (𝓡.hom a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((toScheme B S hS).map a))).map (𝓡.hom b))).trans
     (congrArg (fun φ => SheafOfModules.pushforward.{u} φ) (𝓡.hom_comp b a).symm)
 
 /-- **Pushforward along a commuting triangle of arrows.** For `b ≫ a = q`, pushing forward along
@@ -269,13 +271,13 @@ lemma pushforwardCongr_refl {C : Type u} [Category.{u} C] {D : Type u} [Category
 composite given by an equation: the unit along `c`, followed by pushforward of the comparison
 `AlgebraicGeometry.Scheme.ringPullbackCompOfEq`, is the unit along `a` followed by pushforward
 of the unit along `b`. -/
-lemma unit_comp_ringPullbackCompOfEq_inv {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+lemma unit_comp_ringPullbackCompOfEq_inv {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
     {RZ : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}}
-    (a : RZ ⟶ (g.ringSheafPushforward).obj RY) (b : RY ⟶ (f.ringSheafPushforward).obj RX)
-    (c : RZ ⟶ ((f ≫ g).ringSheafPushforward).obj RX)
-    (hc : c = a ≫ (g.ringSheafPushforward).map b) (M : SheafOfModules.{u} RZ) :
+    (a : RZ ⟶ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj RY) (b : RY ⟶ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj RX)
+    (c : RZ ⟶ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g))).obj RX)
+    (hc : c = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map b) (M : SheafOfModules.{u} RZ) :
     (SheafOfModules.pullbackPushforwardAdjunction.{u} c).unit.app M ≫
         (SheafOfModules.pushforward.{u} c).map
           ((Scheme.ringPullbackCompOfEq f g a b c hc).inv.app M) =
@@ -337,3 +339,4 @@ lemma homEquiv_mapComp'_hom {Y X U : BigHOver B S hS} (a : X ⟶ U) (b : Y ⟶ X
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

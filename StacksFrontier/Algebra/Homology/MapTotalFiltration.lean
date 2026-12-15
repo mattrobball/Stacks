@@ -62,9 +62,10 @@ with directly; `HomologicalComplex₂.totalFiltrationStep_d_comp_arrow` restates
 commuting square with the inclusion into the total complex, and that is the only form used below.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Limits
 
@@ -175,6 +176,7 @@ end TwoCategories
 end CategoryTheory.Limits
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -185,18 +187,19 @@ of the image of the projector in degree `m`, equals the inclusion in degree `n` 
 differential of the total complex. -/
 lemma totalFiltrationStep_d_comp_arrow (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j)
     (h₂ : ∀ i j, w i j ≤ w i (j + 1)) (p n m : ℤ) :
-    (K.totalFiltrationStep w h₁ h₂ p).d n m ≫
-        (imageSubobject (K.totalProjector (fun i j => p ≤ w i j) m)).arrow =
-      (imageSubobject (K.totalProjector (fun i j => p ≤ w i j) n)).arrow ≫
+    ((totalFiltrationStep K w h₁ h₂ p)).d n m ≫
+        (imageSubobject ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) m))).arrow =
+      (imageSubobject ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) n))).arrow ≫
         (K.total (ComplexShape.up ℤ)).d n m :=
   Subobject.factorThru_arrow _ _
-    (imageSubobject_factors_arrow_comp_of_comp_eq _ _ _
-      (K.totalProjector_d (fun i j => p ≤ w i j) (fun i j h => h.trans (h₁ i j))
-        (fun i j h => h.trans (h₂ i j)) n m))
+    (CategoryTheory.Limits.imageSubobject_factors_arrow_comp_of_comp_eq _ _ _
+      ((totalProjector_d (K := K) (fun i j => p ≤ w i j) (fun i j h => h.trans (h₁ i j))
+        (fun i j h => h.trans (h₂ i j)) n m)))
 
 end HomologicalComplex₂
 
 namespace HomologicalComplex₂.TotalMap
+open scoped _root_.HomologicalComplex₂
 
 variable {A : Type*} {B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
   (G : A ⥤ B) [G.Additive]
@@ -208,8 +211,8 @@ variable {A : Type*} {B : Type*} [Category* A] [Category* B] [Abelian A] [Abelia
 `totalProjector P n` of the two total complexes. -/
 @[reassoc]
 lemma totalProjector_totalMapf (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (n : ℤ) :
-    (mapBicomplex G K).totalProjector P n ≫ totalMapf G K n =
-      totalMapf G K n ≫ G.map (K.totalProjector P n) := by
+    (HomologicalComplex₂.totalProjector (mapBicomplex G K) P n) ≫ totalMapf G K n =
+      totalMapf G K n ≫ G.map ((HomologicalComplex₂.totalProjector K P n)) := by
   refine HomologicalComplex₂.total.hom_ext _ fun i j h => ?_
   rw [ι_totalProjector_assoc, ι_totalMapf_assoc, ← G.map_comp, ι_totalProjector]
   split_ifs with hP
@@ -220,10 +223,10 @@ lemma totalProjector_totalMapf (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P
 by `P` are `G` of the summands of `Tot(K)^n` singled out by `P`. -/
 def imageTotalProjectorIso (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (n : ℤ)
     (hn : IsIso (totalMapf (c₁₂ := ComplexShape.up ℤ) G K n)) :
-    (imageSubobject ((mapBicomplex G K).totalProjector P n) : B) ≅
-      G.obj (imageSubobject (K.totalProjector P n) : A) :=
-  mapImageSubobjectIsoOfIdempotent G (K.totalProjector P n) (totalProjector_idempotent P n)
-    ((mapBicomplex G K).totalProjector P n) (totalProjector_idempotent P n)
+    (imageSubobject ((HomologicalComplex₂.totalProjector (mapBicomplex G K) P n)) : B) ≅
+      G.obj (imageSubobject ((HomologicalComplex₂.totalProjector K P n)) : A) :=
+  CategoryTheory.Limits.mapImageSubobjectIsoOfIdempotent G ((HomologicalComplex₂.totalProjector K P n)) (totalProjector_idempotent P n)
+    ((HomologicalComplex₂.totalProjector (mapBicomplex G K) P n)) (totalProjector_idempotent P n)
     (@asIso _ _ _ _ (totalMapf (c₁₂ := ComplexShape.up ℤ) G K n) hn)
     (totalProjector_totalMapf G K P n)
 
@@ -234,10 +237,10 @@ lemma imageTotalProjectorIso_hom_comp_map_arrow (P : ℤ → ℤ → Prop)
     [∀ i j, Decidable (P i j)] (n : ℤ)
     (hn : IsIso (totalMapf (c₁₂ := ComplexShape.up ℤ) G K n)) :
     (imageTotalProjectorIso G K P n hn).hom ≫
-        G.map (imageSubobject (K.totalProjector P n)).arrow =
-      (imageSubobject ((mapBicomplex G K).totalProjector P n)).arrow ≫
+        G.map (imageSubobject ((HomologicalComplex₂.totalProjector K P n))).arrow =
+      (imageSubobject ((HomologicalComplex₂.totalProjector (mapBicomplex G K) P n))).arrow ≫
         totalMapf (c₁₂ := ComplexShape.up ℤ) G K n :=
-  mapImageSubobjectIsoOfIdempotent_hom_comp_map_arrow _ _ _ _ _ _ _
+  CategoryTheory.Limits.mapImageSubobjectIsoOfIdempotent_hom_comp_map_arrow _ _ _ _ _ _ _
 
 section Weight
 
@@ -246,16 +249,16 @@ variable (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂
 /-- **An additive functor commutes with a step of the filtration of the total complex.** -/
 def totalFiltrationStepIso
     (hiso : ∀ n, IsIso (totalMapf (c₁₂ := ComplexShape.up ℤ) G K n)) (p : ℤ) :
-    (mapBicomplex G K).totalFiltrationStep w h₁ h₂ p ≅
-      (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj (K.totalFiltrationStep w h₁ h₂ p) :=
+    (totalFiltrationStep (mapBicomplex G K) w h₁ h₂ p) ≅
+      (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((totalFiltrationStep K w h₁ h₂ p)) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => imageTotalProjectorIso G K (fun i j => p ≤ w i j) n (hiso n))
     (fun n m _ => by
-      have := isSplitMono_map_imageSubobject_arrow_of_idempotent G
-        (K.totalProjector (fun i j => p ≤ w i j) m)
+      have := CategoryTheory.Limits.isSplitMono_map_imageSubobject_arrow_of_idempotent G
+        ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) m))
         (HomologicalComplex₂.totalProjector_idempotent (fun i j => p ≤ w i j) m)
       rw [Functor.mapHomologicalComplex_obj_d, ← cancel_mono (G.map (imageSubobject
-        (K.totalProjector (fun i j => p ≤ w i j) m)).arrow)]
+        ((HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) m))).arrow)]
       conv_rhs => rw [Category.assoc, imageTotalProjectorIso_hom_comp_map_arrow,
         ← Category.assoc, HomologicalComplex₂.totalFiltrationStep_d_comp_arrow,
         Category.assoc, d_totalMapf]
@@ -268,10 +271,10 @@ omit [(mapBicomplex G K).HasTotal (ComplexShape.up ℤ)] in
 monomorphisms**, because those inclusions are split: a step is the image of an idempotent. -/
 lemma mono_map_totalFiltration_ι (p : ℤᵒᵖ) :
     Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      ((K.totalFiltration w h₁ h₂).filtration.ι.app p)) := by
+      (((totalFiltration K w h₁ h₂)).filtration.ι.app p)) := by
   refine HomologicalComplex.mono_of_mono_f _ fun n => ?_
-  have := isSplitMono_map_imageSubobject_arrow_of_idempotent G
-    (K.totalProjector (fun i j => p.unop ≤ w i j) n)
+  have := CategoryTheory.Limits.isSplitMono_map_imageSubobject_arrow_of_idempotent G
+    ((HomologicalComplex₂.totalProjector K (fun i j => p.unop ≤ w i j) n))
     (HomologicalComplex₂.totalProjector_idempotent (fun i j => p.unop ≤ w i j) n)
   dsimp
   infer_instance
@@ -285,10 +288,10 @@ def totalFiltrationIsoOfFinite
     (hfin : ∀ n, {pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) pq = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
     (hmono : ∀ p, Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      ((K.totalFiltration w h₁ h₂).filtration.ι.app p))) :
-    (mapBicomplex G K).totalFiltration w h₁ h₂ ≅
-      (K.totalFiltration w h₁ h₂).mapOfMono
-        (G.mapHomologicalComplex (ComplexShape.up ℤ)) hmono :=
+      (((totalFiltration K w h₁ h₂)).filtration.ι.app p))) :
+    (totalFiltration (mapBicomplex G K) w h₁ h₂) ≅
+      (CategoryTheory.FilteredObject.mapOfMono (A := ((totalFiltration K w h₁ h₂)))
+        (G.mapHomologicalComplex (ComplexShape.up ℤ)) hmono) :=
   FilteredObject.isoMk (totalIsoOfFinite G K hfin)
     (fun p => totalFiltrationStepIso G K w h₁ h₂
       (fun n => isIso_totalMapf_of_finite G K n (hfin n)) p.unop)
@@ -302,7 +305,7 @@ theorem totalFiltrationIsoOfFinite_hom_hom
     (hfin : ∀ n, {pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) pq = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
     (hmono : ∀ p, Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      ((K.totalFiltration w h₁ h₂).filtration.ι.app p))) :
+      (((totalFiltration K w h₁ h₂)).filtration.ι.app p))) :
     (totalFiltrationIsoOfFinite G K w h₁ h₂ hfin hmono).hom.hom =
       (totalIsoOfFinite G K hfin).hom :=
   rfl
@@ -314,7 +317,7 @@ omit [(mapBicomplex G K).HasTotal (ComplexShape.up ℤ)] in
 monomorphisms.** -/
 lemma mono_map_totalFiltration₁_ι (p : ℤᵒᵖ) :
     Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (K.totalFiltration₁.filtration.ι.app p)) :=
+      ((totalFiltration₁ K).filtration.ι.app p)) :=
   mono_map_totalFiltration_ι G K _ _ _ p
 
 /-- **An additive functor commutes with the first total filtration** of a double complex with
@@ -326,9 +329,9 @@ def totalFiltration₁IsoOfFinite
     (hfin : ∀ n, {pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) pq = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
     (hmono : ∀ p, Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (K.totalFiltration₁.filtration.ι.app p))) :
-    (mapBicomplex G K).totalFiltration₁ ≅
-      K.totalFiltration₁.mapOfMono (G.mapHomologicalComplex (ComplexShape.up ℤ)) hmono :=
+      ((totalFiltration₁ K).filtration.ι.app p))) :
+    (totalFiltration₁ (mapBicomplex G K)) ≅
+      (CategoryTheory.FilteredObject.mapOfMono (A := (totalFiltration₁ K)) (G.mapHomologicalComplex (ComplexShape.up ℤ)) hmono) :=
   totalFiltrationIsoOfFinite G K _ _ _ hfin hmono
 
 /-- The underlying morphism of complexes of `totalFiltration₁IsoOfFinite` is
@@ -338,10 +341,11 @@ theorem totalFiltration₁IsoOfFinite_hom_hom
     (hfin : ∀ n, {pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) pq = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
     (hmono : ∀ p, Mono ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (K.totalFiltration₁.filtration.ι.app p))) :
+      ((totalFiltration₁ K).filtration.ι.app p))) :
     (totalFiltration₁IsoOfFinite G K hfin hmono).hom.hom = (totalIsoOfFinite G K hfin).hom :=
   rfl
 
 end HomologicalComplex₂.TotalMap
 
 end
+end Stacks

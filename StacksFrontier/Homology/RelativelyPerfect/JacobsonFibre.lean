@@ -35,9 +35,10 @@ change, and then from `R` to `R_{q ∩ R}`.
 * [Stacks Project, Lemma 37.71.3 (Tag 0DJZ)](https://stacks.math.columbia.edu/tag/0DJZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars StacksDraft.TorAmplitude
 
 namespace PseudoCoherence
@@ -282,3 +283,4 @@ theorem hasTorAmplitudeAt_of_derivedFibre_of_le
 end PseudoCoherence
 
 end
+end Stacks

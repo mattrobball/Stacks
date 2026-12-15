@@ -53,13 +53,15 @@ is stated for an arbitrary site.
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism into a sheaf factors through a subsheaf as soon as it does so after
 precomposition with a locally surjective morphism: the sieve of sections of the subfunctor at
@@ -95,11 +97,11 @@ theorem factorThroughSubfunctor_of_locallySurjective {C : Type*} [Category C]
 subspace if and only if its image on underlying points lies in that closed subspace. -/
 @[stacks 03JJ]
 theorem exists_lift_closedSubspace_iff_pointsMap_range_subset (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (Z : Subfunctor X) (hZ : IsClosedSubspace B S hS Z)
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (f : Y ⟶ X) :
     (∃ g : Y ⟶ Z.toFunctor, g ≫ Z.ι = f) ↔
       Set.range (pointsMap B S hS Y f) ⊆ Set.range (pointsMap B S hS Z.toFunctor Z.ι) := by
@@ -111,11 +113,11 @@ theorem exists_lift_closedSubspace_iff_pointsMap_range_subset (B : BigFppfSite.{
     classical
     let J := BigFppfOver.topology B S hS
     have hredAll :=
-      (exists_atlas_iff_forall_etale B S hS Y (fun T : Scheme.{u} => IsReduced T) hY).1 hred
+      (exists_atlas_iff_forall_etale B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hY).1 hred
     obtain ⟨V, a, haSurj, haEtale⟩ := hX.exists_atlas
     obtain ⟨T, p, α, hpα, hpSurj, hpEtale⟩ :=
       exists_surjective_etale_presentation_lift B S hS hY hX f V a haSurj haEtale
-    have : IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hredAll T p hpEtale
+    have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hredAll T p hpEtale
     let q : yoneda.obj T ⟶ X := yoneda.map α ≫ a
     have hpq : p ≫ f = q := hpα
     obtain ⟨P, j, i, hij⟩ := hZ.2.1 q
@@ -149,14 +151,14 @@ theorem exists_lift_closedSubspace_iff_pointsMap_range_subset (B : BigFppfSite.{
         (isAlgebraicSpace_yoneda B S hS T) P (yoneda.map j)).2 hsurjPoints
     have hsqId : IsPullback (𝟙 (yoneda.obj P)) (yoneda.map j) (yoneda.map j)
         (𝟙 (yoneda.obj T)) := IsPullback.of_id_fst
-    have hjSurj : Surjective ((BigFppfOver.toScheme B S hS).map j) :=
+    have hjSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) :=
       hsurjPresheaf.property (𝟙 (yoneda.obj T)) (𝟙 (yoneda.obj P)) j hsqId
     have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map j) := hjClosed
     have hjIso : IsIso ((BigFppfOver.toScheme B S hS).map j) := by
-      rw [IsClosedImmersion.isIso_iff_ker_eq_bot,
-        ← Scheme.IdealSheafData.support_eq_top_iff,
-        ← SetLike.coe_injective.eq_iff, Scheme.Hom.support_ker]
+      rw [AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot,
+        ← AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff,
+        ← SetLike.coe_injective.eq_iff, AlgebraicGeometry.Scheme.Hom.support_ker]
       have hmaprange : Set.range (Over.Hom.left j).hom = Set.univ :=
         Set.range_eq_univ.mpr (by simpa using hjSurj.surj)
       simp [hmaprange]
@@ -166,11 +168,11 @@ theorem exists_lift_closedSubspace_iff_pointsMap_range_subset (B : BigFppfSite.{
       simp
     have hpLocal : Presheaf.IsLocallySurjective J p := by
       have hpFppf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          ((fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f ∧ Surjective f) :
-            MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) p := by
+          ((fun _ _ f => AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.Surjective f) :
+            MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) p := by
         refine ⟨hpEtale.1, ?_⟩
         intro A C k b c hbc
-        have : Etale ((BigFppfOver.toScheme B S hS).map c) := hpEtale.2 k b c hbc
+        have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c) := hpEtale.2 k b c hbc
         exact ⟨inferInstance, inferInstance, hpSurj.2 k b c hbc⟩
       let psh : (⟨yoneda.obj T, (isAlgebraicSpace_yoneda B S hS T).isSheaf⟩ :
         Sheaf J (Type u)) ⟶ ⟨Y, hY.isSheaf⟩ := ⟨p⟩
@@ -185,3 +187,4 @@ theorem exists_lift_closedSubspace_iff_pointsMap_range_subset (B : BigFppfSite.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

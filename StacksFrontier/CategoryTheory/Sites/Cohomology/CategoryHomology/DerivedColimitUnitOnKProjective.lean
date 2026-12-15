@@ -120,8 +120,8 @@ theorem totalDerivedColimitAdjunction_unit_app_of_isIso_counit
     [IsIso ((totalDerivedColimitCounit C D).app X)] :
     (totalDerivedColimitAdjunction C D).unit.app (DerivedCategory.Qh.obj X) =
       DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
             (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) ≫
           (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategory.map
@@ -143,8 +143,8 @@ theorem totalDerivedColimitAdjunction_unit_app_single (G : Cᵒᵖ ⥤ D) [Proje
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ) 0).obj G))) =
       DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app
             ((HomotopyCategory.quotient (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ)).obj
               ((HomologicalComplex.single (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ) 0).obj G))) ≫
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
@@ -192,8 +192,8 @@ homotopy categories: the unit of `CategoryTheory.Adjunction.mapHomotopyCategory`
 `CategoryTheory.Functor.mapHomotopyCategory` are both `HomotopyCategory.quotient`-images of the
 degreewise data, so this is the degreewise identity under the quotient. -/
 private lemma quotient_colimConstAdj_unit_app_single (G : Cᵒᵖ ⥤ D) :
-    ((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app
           ((HomotopyCategory.quotient (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ)).obj
             ((HomologicalComplex.single (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ) 0).obj G)) ≫
         ((Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapHomotopyCategory (ComplexShape.up ℤ)).map
@@ -221,8 +221,8 @@ degreewise to `G[0]` with `colim G` placed in degree zero is moved across
 private lemma qh_colimConstAdj_unit_app_single_comp_mapDerivedCategoryFactorsh_inv
     (G : Cᵒᵖ ⥤ D) :
     DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app
             ((HomotopyCategory.quotient (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ)).obj
               ((HomologicalComplex.single (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ) 0).obj G))) ≫
         (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app

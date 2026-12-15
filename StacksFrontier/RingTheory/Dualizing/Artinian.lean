@@ -63,7 +63,8 @@ monomorphism `i : κ ⟶ E` in `ModuleCat R`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
@@ -528,3 +529,4 @@ public theorem injectiveHullDualEvaluation_isIso :
 end DualityFunctor
 
 end Dualizing
+end Stacks

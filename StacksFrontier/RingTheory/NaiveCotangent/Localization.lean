@@ -92,6 +92,7 @@ algebra.
 
 @[expose] public section
 
+namespace Stacks
 universe w u₁ u₂ u₃
 
 /-!
@@ -253,7 +254,7 @@ on `dx`, and its differential is multiplication by `g`, so it is contractible.
 
 section
 
-open TensorProduct MvPolynomial Algebra Algebra.Generators
+open TensorProduct MvPolynomial _root_.Algebra _root_.TensorProduct.Algebra Algebra.Generators
 
 variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] [Algebra R S]
 variable {T : Type u₃} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -572,7 +573,7 @@ complexes are recorded by the structure `TwoTermHomotopyEquiv`.
 
 section
 
-open TensorProduct Algebra Algebra.Generators
+open TensorProduct Algebra _root_.Algebra Algebra.Generators _root_.Algebra.Generators
 
 section TwoTerm
 
@@ -855,7 +856,7 @@ presentations, whichever presentations of `B` and of `B_g` are used.
 
 section
 
-open TensorProduct MvPolynomial Algebra Algebra.Generators
+open TensorProduct MvPolynomial Algebra _root_.Algebra Algebra.Generators _root_.Algebra.Generators
 
 section TwoTermHomotopic
 
@@ -1180,7 +1181,7 @@ the homotopy inverse is their inverse and the homotopies are zero.
 
 section
 
-open Algebra
+open Algebra _root_.Algebra
 
 /-- A chain map `(φ₁, φ₀)` of two-term complexes of `B`-modules whose two components
 are both bijective is a chain homotopy equivalence: its homotopy inverse is the
@@ -1549,3 +1550,4 @@ theorem natExt_toKaehler_bijective (A : Type*) [CommRing A] (ι : Type*) :
     rw [natExt_cotangentComplex_eq_zero] at hc
     simpa using hc.symm
   exact sub_eq_zero.mp hsub
+end Stacks

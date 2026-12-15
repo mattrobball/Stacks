@@ -57,15 +57,17 @@ morphism between two algebraic spaces étale over a third (Stacks 03FV) — is
 chart criteria of Stacks 03FS that they rest on.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cartesian squares of algebraic spaces and of the presheaves underlying them -/
 
@@ -110,3 +112,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -179,14 +179,14 @@ localization: both sides are `LocalizedModule.map` of the graded map, the right-
 `Stacks.SheafOfModules.degreeZeroLocalizationMap_coe`. -/
 theorem associatedModuleSheafMap_standardOpenEquiv (φ : M →ₗ[S] N)
     (hφ : ∀ i (m : M), m ∈ 𝒨 i → φ m ∈ 𝒩 i) {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+    (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
-    ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf hd
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf hd
         (ConcreteCategory.hom
           ((Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap
             𝒮 𝒨 𝒩 φ hφ).val.app (op (ProjectiveSpectrum.basicOpen 𝒮 f))) z)
       = Stacks.SheafOfModules.degreeZeroLocalizationMap 𝒮 𝒨 𝒩 φ hφ f
-          (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd z) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd z) :=
   Subtype.ext
     ((Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap_standardOpen
         𝒮 𝒨 𝒩 φ hφ hf hd z).trans
@@ -265,17 +265,17 @@ Tag 01M6's standard-open identification, the covariance
 theorem tildeFunctor_map_app_standardOpen {F G : X.Modules} (φ : F ⟶ G) {d : ℕ}
     (a : powSections L d) (hd : 0 < d)
     (z : ((tildeFunctor L).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a)))) :
-    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a)))) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
         (moduleGrading G L) (Stacks.ExternalGrading.of_mem_summand d a) hd
         (ConcreteCategory.hom (((tildeFunctor L).map φ).val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a)))) z)
-      = Stacks.SheafOfModules.degreeZeroLocalizationMap (grading L)
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a)))) z)
+      = Stacks.SheafOfModules.degreeZeroLocalizationMap (AmpleFiniteAvoidance.grading L)
           (moduleGrading F L) (moduleGrading G L) (twistModuleLinearMap φ)
           (twistModuleHom_mem_moduleGrading φ) (homogeneousSectionOfDegree a)
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
-            (grading L) (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) hd z) :=
-  associatedModuleSheafMap_standardOpenEquiv (grading L) (moduleGrading F L) (moduleGrading G L)
+            (AmpleFiniteAvoidance.grading L) (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) hd z) :=
+  associatedModuleSheafMap_standardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading F L) (moduleGrading G L)
     (twistModuleLinearMap φ) (twistModuleHom_mem_moduleGrading φ)
     (Stacks.ExternalGrading.of_mem_summand d a) hd z
 
@@ -285,20 +285,20 @@ theorem tildeFunctor_map_app_standardOpen {F G : X.Modules} (φ : F ⟶ G) {d : 
 which is the preimage of `D₊(a)` under the canonical morphism of Stacks Tag 01PZ. -/
 def standardOpenComparison (F : X.Modules) {d : ℕ} (a : powSections L d) (hd : 0 < d) :
     ((tildeFunctor L).obj F).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a))) →+
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a))) →+
       Γ(F, nvOpen L a) :=
   (localizationLiftSections F L a (nvOpen L a) le_rfl).comp
-    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
       (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) hd).toAddEquiv.toAddMonoidHom
 
 /-- The local comparison is Tag 0B5L's division after Tag 01M6's identification. -/
 theorem standardOpenComparison_apply (F : X.Modules) {d : ℕ} (a : powSections L d) (hd : 0 < d)
     (z : ((tildeFunctor L).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a)))) :
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a)))) :
     standardOpenComparison L F a hd z
       = localizationLiftSections F L a (nvOpen L a) le_rfl
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
-            (grading L) (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) hd z) :=
+            (AmpleFiniteAvoidance.grading L) (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) hd z) :=
   rfl
 
 /-- **Stacks Tag 0B5I's local comparison is natural in `ℱ`.** For `φ : ℱ ⟶ 𝒢`, the square formed
@@ -312,10 +312,10 @@ Stacks Tag 01QJ. A glued morphism `M̃ ⟶ f_* ℱ` is
 theorem standardOpenComparison_naturality {F G : X.Modules} (φ : F ⟶ G) {d : ℕ}
     (a : powSections L d) (hd : 0 < d)
     (z : ((tildeFunctor L).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a)))) :
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a)))) :
     standardOpenComparison L G a hd
         (ConcreteCategory.hom (((tildeFunctor L).map φ).val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (homogeneousSectionOfDegree a)))) z)
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (homogeneousSectionOfDegree a)))) z)
       = ConcreteCategory.hom (Scheme.Modules.Hom.app φ (nvOpen L a))
           (standardOpenComparison L F a hd z) :=
   (standardOpenComparison_apply L G a hd _).trans

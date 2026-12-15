@@ -44,16 +44,17 @@ of global dimension `n`, so every module over it has projective dimension at mos
 the `Ext`-form of Baer's criterion — injective dimension at most `n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 section MvPoly
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- Every module over a polynomial algebra in `n` variables over a field has injective dimension
 at most `n`: the algebra is regular of global dimension `n` by Stacks 00OQ, so every module has
@@ -63,7 +64,7 @@ public theorem Module.forall_hasInjectiveDimensionLE_mvPolynomial (K : Type u) [
     (M : ModuleCat.{u} (MvPolynomial (Fin n) K)) :
     HasInjectiveDimensionLE M n := by
   have hsup :=
-    (isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization.{u, 0, 0}
+    (Stacks.MvPolynomial.isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization.{u, 0, 0}
       K (Fin n)).2.1
   simp only [Nat.card_eq_fintype_card, Fintype.card_fin] at hsup
   refine CategoryTheory.hasInjectiveDimensionLT_of_enoughProjectives M (n + 1) fun Y => ?_
@@ -206,3 +207,4 @@ public theorem Module.hasInjectiveDimensionLE_extendScalars_of_injective
   exact ((retractCoextendScalars (algebraMap R A) I).map F).hasInjectiveDimensionLT (d + 1)
 
 end
+end Stacks

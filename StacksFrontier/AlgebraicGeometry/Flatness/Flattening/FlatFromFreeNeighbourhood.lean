@@ -49,24 +49,26 @@ same single field.
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A module free of finite rank near a point of the source of a flat morphism is flat over the
 base there.** This is `AlgebraicGeometry.isFlatOverAt_of_freeAtPointOfRank` with `Smooth`
 weakened to `Flat`, which is all its proof uses. -/
-public theorem isFlatOverAt_of_freeAtPointOfRank_of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+public theorem isFlatOverAt_of_freeAtPointOfRank_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
     (F : X.Modules) [F.IsQuasicoherent] (x : X) (r : ℕ) (hfree : FreeAtPointOfRank F x r) :
     IsFlatOverAt f.toLRSHom.toShHom F x := by
   obtain ⟨U, hxU, hRank⟩ := hfree
   have h1 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.restrict U.ι) r :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
       { exists_isFiniteLocallyFreeOfRankData := hRank.exists_isFiniteLocallyFreeOfRankData }
   have h2 : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (F.restrict U.ι) :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (F.restrict U.ι) r
@@ -80,7 +82,7 @@ makes `F` flat over the base at each point of `W`.
 
 This is the shape in which the affine engine of [Stacks, Tag 0810] delivers its conclusion, and
 the shape the flatness clause of `AlgebraicGeometry.GenericFibreFlatteningBlowup` asks for. -/
-public theorem isFlatOverAt_of_over_iso_free {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+public theorem isFlatOverAt_of_over_iso_free {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
     (F : X.Modules) [F.IsQuasicoherent] {x : X} {W : X.Opens} (hx : x ∈ W) (r : ℕ)
     (e : F.over W ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) :
     IsFlatOverAt f.toLRSHom.toShHom F x :=
@@ -90,3 +92,4 @@ public theorem isFlatOverAt_of_over_iso_free {X S : Scheme.{u}} (f : X ⟶ S) [F
 end AlgebraicGeometry
 
 end
+end Stacks

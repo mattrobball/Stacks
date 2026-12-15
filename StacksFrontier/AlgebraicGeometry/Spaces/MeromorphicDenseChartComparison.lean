@@ -78,15 +78,17 @@ require.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-! ### Bijectivity on the components of a product -/
@@ -100,10 +102,10 @@ theorem bijective_pi_of_isIso.{m, r, v', u'}
     {ι : Type m} (M : ι → SheafOfModules.{m} R) [HasProduct M] {A : SheafOfModules.{m} R}
     (f : A ⟶ ∏ᶜ M) [IsIso f] (U : Cᵒᵖ)
     [PreservesLimitsOfShape (Discrete ι)
-      (SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))] :
+      (_root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))] :
     Function.Bijective fun s : A.val.obj U =>
       fun i => (Pi.π M i).val.app U (f.val.app U s) := by
-  let E := SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
+  let E := _root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
   let q := piComparison E M ≫ (Types.productIso fun i => E.obj (M i)).hom
   have hqbij : Function.Bijective q := ConcreteCategory.bijective_of_isIso q
   have hfbij : Function.Bijective (E.map f) := ConcreteCategory.bijective_of_isIso (E.map f)
@@ -122,7 +124,7 @@ namespace CodimensionZeroPresentation
 
 section Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A generic chart for a presentation of the schematic locus at the codimension-zero
@@ -181,7 +183,7 @@ end Generic
 
 section Projections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {y : points B S hS X.obj}
     (hy : localRingDimension B S hS y = 0)
 
@@ -251,7 +253,7 @@ end Projections
 
 section Products
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (U C : SmallEtale B S hS X.obj)
 
 /-- The structure morphism of the fibre product `U ×_X C` of two étale charts is its projection
@@ -279,7 +281,7 @@ end Products
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     {P : CodimensionZeroPresentation B S hS X.obj} {C : SmallEtale B S hS X.obj}
     (hC : P.IsGenericChart C) {y : points B S hS X.obj}
     (hy : localRingDimension B S hS y = 0) (U : SmallEtale B S hS X.obj)
@@ -477,7 +479,7 @@ end BaseChange
 
 section Sections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj)
 
 /-- **The comparison of the first conclusion of Stacks 0ENA is bijective on the sections over
@@ -525,7 +527,7 @@ end Sections
 
 section Restriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     {P : CodimensionZeroPresentation B S hS X.obj} {C : SmallEtale B S hS X.obj}
     (hC : P.IsGenericChart C)
 
@@ -623,7 +625,7 @@ end CodimensionZeroPresentation
 
 section GlobalSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- Restriction of meromorphic functions is functorial. -/
 theorem meromorphicFunctionSheaf_map_comp_apply {U V W : SmallEtale B S hS X.obj} (k : U ⟶ V)
@@ -785,3 +787,4 @@ end GlobalSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

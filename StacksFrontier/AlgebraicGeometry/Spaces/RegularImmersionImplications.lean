@@ -52,16 +52,18 @@ left to the caller.
 * [Stacks Project, Lemma 31.21.3 (Tag 063L)](https://stacks.math.columbia.edu/tag/063L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks tag 06BP, the first implication.**  A Koszul-regular immersion of algebraic spaces
@@ -93,14 +95,14 @@ from the atlas witnessing it to every étale scheme chart of the target; the sch
 Stacks tag 063L then upgrades each chart condition from quasi-regular to Koszul-regular. -/
 theorem isKoszulRegularImmersion_of_isQuasiRegularImmersion
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (h : IsQuasiRegularImmersion B S hS i) : IsKoszulRegularImmersion B S hS i := by
   obtain ⟨hi, hcharts⟩ := h
   refine ⟨hi, fun V q hq ↦ ?_⟩
   obtain ⟨hj, hk⟩ := hcharts V q hq
-  have _hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have _hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).1 hnoeth V q hq
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).1 hnoeth V q hq
   exact ⟨hj, RegularIdealSheaf.isKoszulRegularImmersion_of_isQuasiRegularImmersion _ hk⟩
 
 /-- **Stacks tag 09RW.**  For an immersion of algebraic spaces over `S` into a locally Noetherian
@@ -108,7 +110,7 @@ algebraic space, Koszul-regularity, `H₁`-regularity and quasi-regularity agree
 @[stacks 09RW]
 theorem isKoszulRegularImmersion_tfae (_hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X) (_hi : IsImmersion B S hS i)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     List.TFAE
       [IsKoszulRegularImmersion B S hS i,
         IsH1RegularImmersion B S hS i,
@@ -121,3 +123,4 @@ theorem isKoszulRegularImmersion_tfae (_hZ : IsAlgebraicSpace B S hS Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

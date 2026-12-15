@@ -140,12 +140,14 @@ Faithfulness.
   is Stacks 00WX, and the morphism of topoi attached to a cocontinuous functor is Stacks 00XO.
 -/
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace Stacks.Sites.LowerShriekAdjoint
 
@@ -217,7 +219,7 @@ public theorem
       -- (3) if `w` is cocontinuous, then `g⁻¹ = h_*`
       (∀ [W.IsCocontinuous K J] [∀ F : Dᵒᵖ ⥤ A, W.op.HasPointwiseRightKanExtension F],
         Nonempty (G.sheafPushforwardContinuous A J K ≅ W.sheafPushforwardCocontinuous A K J)) := by
-  refine ⟨⟨sheafifiedRestrictionAdjunction A J K adj⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨Stacks.Sites.LowerShriekAdjoint.sheafifiedRestrictionAdjunction A J K adj⟩, ?_, ?_, ?_⟩
   · -- (1)(b) the three functors `Λ` is composed of are left exact.
     intro _ _
     have :
@@ -229,9 +231,9 @@ public theorem
     have e :
       sheafToPresheaf J A ⋙ (Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj W.op ⋙ presheafToSheaf K A ≅
         W.sheafPushforwardContinuous A K J :=
-      Adjunction.leftAdjointUniq (sheafifiedRestrictionAdjunction A J K adj)
+      Adjunction.leftAdjointUniq (Stacks.Sites.LowerShriekAdjoint.sheafifiedRestrictionAdjunction A J K adj)
         (adj.sheafPushforwardContinuous K J)
-    exact ((W.sheafAdjunctionLowerShriek A K J).ofNatIsoRight e.symm).isRightAdjoint
+    exact (((Functor.sheafAdjunctionLowerShriek W A K J)).ofNatIsoRight e.symm).isRightAdjoint
   · -- (3) `g⁻¹ = h_*`: both are restriction along `G` on underlying presheaves.
     intro _ _
     have e :
@@ -247,3 +249,4 @@ end
 end
 
 end CategoryTheory.Adjunction
+end Stacks

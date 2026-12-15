@@ -128,7 +128,7 @@ variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
 
 /-- Restriction along a continuous site functor acts on underlying presheaves by precomposition
 with the opposite functor. -/
-theorem Functor.sheafPushforwardContinuous_map_hom (F : C ⥤ D) (J : GrothendieckTopology C)
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuous_map_hom (F : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [F.IsContinuous J K] {X Y : Sheaf K (Type u)} (f : X ⟶ Y) :
     ((F.sheafPushforwardContinuous (Type u) J K).map f).hom =
       Functor.whiskerLeft F.op f.hom := rfl
@@ -149,7 +149,7 @@ variable {C₂ : Type u} [SmallCategory C₂] {C₁ : Type u} [SmallCategory C�
 omit [u.IsCocontinuous J₂ J₁] [v.IsCocontinuous J₁ J₀] [(u ⋙ v).IsCocontinuous J₂ J₀] in
 /-- The comparison of restrictions attached to a reflexivity proof is the identity: its inverse
 is the identity morphism of the restriction along `u ⋙ v`. -/
-theorem Functor.sheafPushforwardContinuousComp'_eqToIso_rfl_inv_app
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuousComp'_eqToIso_rfl_inv_app
     [(u ⋙ v).IsContinuous J₂ J₀] (M : Sheaf J₀ (Type u)) :
     (Functor.sheafPushforwardContinuousComp' (eqToIso (rfl : u ⋙ v = u ⋙ v))
         (Type u) J₂ J₁ J₀).inv.app M = 𝟙 _ := by
@@ -168,29 +168,29 @@ mates.** The comparison of right adjoints that the restriction-side compositor
 adjoints, is the inverse of the direct-image compositor `sheafPushforwardCocontinuousCompIso`
 followed by the transport along `h : u ⋙ v = w`. -/
 @[sga "4 VI 7.1.3" "c'_{g, special case"]
-theorem restrictionRightAdjointIso_sheafPushforwardContinuousComp' (h : u ⋙ v = w) :
+theorem _root_.Stacks.CategoryTheory.restrictionRightAdjointIso_sheafPushforwardContinuousComp' (h : u ⋙ v = w) :
     Stacks.CategoryTheory.restrictionRightAdjointIso
         (v.sheafAdjunctionCocontinuous (Type u) J₁ J₀)
         (w.sheafAdjunctionCocontinuous (Type u) J₂ J₀)
         (u.sheafAdjunctionCocontinuous (Type u) J₂ J₁)
         (Functor.sheafPushforwardContinuousComp' (eqToIso h) (Type u) J₂ J₁ J₀) =
-      ((sheafPushforwardCocontinuousCompIso J₂ J₁ J₀ u v).symm ≪≫
-        SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq J₂ J₀ h).symm := by
+      ((Stacks.sheafPushforwardCocontinuousCompIso J₂ J₁ J₀ u v).symm ≪≫
+        Stacks.CategoryTheory.SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq J₂ J₀ h).symm := by
   subst h
   refine Stacks.CategoryTheory.restrictionRightAdjointIso_eq_symm_of_counit
     _ _ _ _ _ (fun X => ?_)
   apply Sheaf.hom_ext
   simp only [Iso.trans_inv, Iso.symm_inv, Iso.refl_inv,
-    SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq_refl, Category.id_comp,
-    Functor.sheafPushforwardContinuousComp'_eqToIso_rfl_inv_app,
+    Stacks.CategoryTheory.SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq_refl, Category.id_comp,
+    Stacks.CategoryTheory.Functor.sheafPushforwardContinuousComp'_eqToIso_rfl_inv_app,
     ObjectProperty.FullSubcategory.comp_hom,
     Functor.sheafAdjunctionCocontinuous_counit_app_hom,
-    Functor.sheafPushforwardContinuous_map_hom,
-    sheafPushforwardCocontinuousCompIso_hom_app_hom]
+    Stacks.CategoryTheory.Functor.sheafPushforwardContinuous_map_hom,
+    Stacks.CategoryTheory.sheafPushforwardCocontinuousCompIso_hom_app_hom]
   have hp := Adjunction.rightAdjointUniq_hom_app_counit
       ((u.op ⋙ v.op).ranAdjunction (Type u))
       ((v.op.ranAdjunction (Type u)).comp (u.op.ranAdjunction (Type u))) X.obj
-  rw [← ranOpCompIso_def, Adjunction.comp_counit_app] at hp
+  rw [← Stacks.ranOpCompIso_def, Adjunction.comp_counit_app] at hp
   exact hp
 
 omit [(u ⋙ v).IsCocontinuous J₂ J₀] in
@@ -198,16 +198,16 @@ omit [(u ⋙ v).IsCocontinuous J₂ J₀] in
 Mathlib's `CategoryTheory.Adjunction.leftAdjointCompIso` builds from the direct-image compositor
 of `u` and `v`, transported along `h : u ⋙ v = w`, is
 `CategoryTheory.Functor.sheafPushforwardContinuousComp'` at `eqToIso h`. -/
-theorem leftAdjointCompIso_sheafPushforwardCocontinuousCompIso (h : u ⋙ v = w) :
+theorem _root_.Stacks.CategoryTheory.leftAdjointCompIso_sheafPushforwardCocontinuousCompIso (h : u ⋙ v = w) :
     haveI : (u ⋙ v).IsCocontinuous J₂ J₀ := isCocontinuous_comp u v J₂ J₁
     Adjunction.leftAdjointCompIso (v.sheafAdjunctionCocontinuous (Type u) J₁ J₀)
         (u.sheafAdjunctionCocontinuous (Type u) J₂ J₁)
         (w.sheafAdjunctionCocontinuous (Type u) J₂ J₀)
-        ((sheafPushforwardCocontinuousCompIso J₂ J₁ J₀ u v).symm ≪≫
-          SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq J₂ J₀ h) =
+        ((Stacks.sheafPushforwardCocontinuousCompIso J₂ J₁ J₀ u v).symm ≪≫
+          Stacks.CategoryTheory.SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq J₂ J₀ h) =
       Functor.sheafPushforwardContinuousComp' (eqToIso h) (Type u) J₂ J₁ J₀ :=
   Stacks.CategoryTheory.leftAdjointCompIso_eq_of_restrictionRightAdjointIso _ _ _ _ _
-    (restrictionRightAdjointIso_sheafPushforwardContinuousComp' J₂ J₁ J₀ u v h)
+    (Stacks.CategoryTheory.restrictionRightAdjointIso_sheafPushforwardContinuousComp' J₂ J₁ J₀ u v h)
 
 end
 

@@ -114,7 +114,7 @@ dimension `k + 1` at its generic points over the old base, then every point of i
 has relative dimension at most `k + c + 1` over the new base.
 
 This is the first hypothesis of Stacks 02S5 for the base-changed family. -/
-theorem relativeDimension_familyBase_baseChangedFamily_le [IsIntegral W.subscheme] {k : ℤ}
+theorem relativeDimension_familyBase_baseChangedFamily_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension B.base.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (ζ : (baseChangedFamily f B.g W).subscheme) :
@@ -180,7 +180,7 @@ new base.
 This is the second hypothesis of Stacks 02S5 for the base-changed family. The zero fibre of the
 base change is the inverse image of the zero fibre of `W`, whose delta-dimension is at most `k`
 by `Stacks.Chow.schemeDeltaDimension_zeroFiber_le`. -/
-theorem schemeDeltaDimension_zeroFiber_baseChangedFamily_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_zeroFiber_baseChangedFamily_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension B.base.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f)) :
@@ -194,7 +194,7 @@ theorem schemeDeltaDimension_zeroFiber_baseChangedFamily_le [IsIntegral W.subsch
 /-- **The infinity-fibre bound for a base-changed family.** The infinity-section twin of
 `Stacks.Chow.schemeDeltaDimension_zeroFiber_baseChangedFamily_le`, the third hypothesis of
 Stacks 02S5 for the base-changed family. -/
-theorem schemeDeltaDimension_infinityFiber_baseChangedFamily_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_infinityFiber_baseChangedFamily_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension B.base.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :

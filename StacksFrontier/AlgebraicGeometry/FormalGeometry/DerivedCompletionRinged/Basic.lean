@@ -53,13 +53,14 @@ the namespace.
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -77,7 +78,7 @@ theorem moduleHasSheafify
     {C : Type u} [Category.{v} C] [Small.{w} C] [LocallySmall.{w} C]
     (J : GrothendieckTopology C) :
     HasSheafify J AddCommGrpCat.{w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
 
 /-- Sheafification detects local bijections in the enlarged module universe.
 
@@ -101,7 +102,7 @@ theorem hasSheafifyAddCommGroup
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     [UnivLE.{u, w}] [UnivLE.{v, w}] :
     HasSheafify J AddCommGrpCat.{w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
 
 /-- Sheafification detects local bijections, for a site whose size is recorded by `UnivLE`. -/
 theorem wEqualsLocallyBijectiveAddCommGroup
@@ -235,3 +236,5 @@ theorem isDerivedComplete_iff_of_iso (X : RingedSite.{u, v, r})
     first | exact q.mp hComplete | exact q.mpr hComplete
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

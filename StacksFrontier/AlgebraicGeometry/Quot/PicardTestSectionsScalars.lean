@@ -39,9 +39,10 @@ module trivializes it. Together these are the inputs of the proof of Stacks 0D23
 * [Stacks Project, Tag 0D23](https://stacks.math.columbia.edu/tag/0D23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory Stacks.Cohomology.SiteModules
 
 universe u
 
@@ -73,15 +74,16 @@ theorem conj_map_conj_of_compIso {C_T C_V C_W : Type*} [Category C_T] [Category 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The value of `globalFunctionsOfMap (𝟙 _) r` on the identity chart is `r`. -/
 theorem globalFunctionsOfMap_id_selfChart (T : BigFppfOver B S hS) (r : baseRing B S hS T) :
     (show chartRing B S hS (schemeSpace T).obj (schemeSpace T).property (selfChart B S hS T) from
       (globalFunctionsOfMap (𝟙 (schemeSpace T)) r).val (op (selfChart B S hS T))) = r := by
   have h := chartToBase_id_selfChart B S hS (T := T)
-  have h2 : ∀ x, (CommRingCat.Hom.hom (Scheme.Γ.map
+  have h2 : ∀ x, (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map (𝟙 T)).op)) x = x := fun x => by
     simp only [op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, RingHom.id_apply]
   dsimp only [globalFunctionsOfMap, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
@@ -123,7 +125,7 @@ theorem modulePullbackUnitIso_inv_comp_map_unitModuleMul_comp {W V : AlgebraicSp
       (modulePullback B S hS q).map (modulePullbackUnitIso B S hS f).hom ≫
         (modulePullbackUnitIso B S hS q).hom :=
     modulePullbackCompIso_hom_app_comp_modulePullbackUnitIso_hom B S hS q f
-  have key := conj_map_conj_of_compIso (modulePullback B S hS f) (modulePullback B S hS q)
+  have key := CategoryTheory.conj_map_conj_of_compIso (modulePullback B S hS f) (modulePullback B S hS q)
     (modulePullback B S hS (q ≫ f)) (modulePullbackCompIso B S hS q f)
     (SheafOfModules.unit (structureRingSheaf B S hS (schemeSpace T)))
     (modulePullbackUnitIso B S hS f) (modulePullbackUnitIso B S hS q)
@@ -167,3 +169,4 @@ theorem bijective_unitModuleMul_globalFunctionsOfMap {X : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

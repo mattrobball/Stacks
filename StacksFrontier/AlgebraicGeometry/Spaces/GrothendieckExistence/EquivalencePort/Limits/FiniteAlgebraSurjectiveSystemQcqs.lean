@@ -54,24 +54,27 @@ All names are in the namespace `AlgebraicGeometry.Space.C1573`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -88,7 +91,7 @@ quotient of a module of finite presentation** (Stacks 086Y). -/
 theorem C1573.exists_isFinitePresentationOnSite_epi_underlyingModule {Y : AlgebraicSpaces B S hS}
     (A : QuasicoherentAlgebra B S hS Y) (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj) (hA : A.obj.IsFinite) :
-    ∃ (G : Modules.{u, u} B S hS Y.obj Y.property) (_ : G.IsQuasicoherentOnSite)
+    ∃ (G : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite G))
       (_ : SheafOfModules.IsFinitePresentationOnSite G)
       (p : G ⟶ AlgebraSheaf.underlyingModule A.obj), Epi p := by
   have := isFiniteTypeOnSite_underlyingModule_of_quasicoherentAlgebra_isFinite A hA
@@ -177,7 +180,7 @@ theorem C1573.exists_kernel_lift (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
           (symAlg (G := G)).right.obj.obj U) = a :=
   ((SheafOfModules.exact_kernel_ι_val_app (symLiftMod A p) U) a).1 ha
 
-variable (hG : G.IsQuasicoherentOnSite)
+variable (hG : (SheafOfModules.IsQuasicoherentOnSite G))
 include hG
 
 /-- The underlying module of `Sym(ℱ)` is cartesian on affine charts when `ℱ` is quasi-coherent. -/
@@ -206,7 +209,7 @@ abbrev C1573.kerIdeal (s : Finset (KernelIdealSystem.Gen (kernel (symLiftMod A p
 
 /-- **A section of `Sym(ℱ)` over an affine chart killed by `Sym(ℱ) ⟶ 𝒜` lies in one ideal of the
 system.** -/
-theorem C1573.exists_mem_kerIdeal {W : SmallEtale B S hS Y.obj} (hW : IsAffine (chartScheme W))
+theorem C1573.exists_mem_kerIdeal {W : SmallEtale B S hS Y.obj} (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (a : (symAlg (G := G)).right.obj.obj (op W))
     (ha : ((symLift A p).right.hom.app (op W)).hom a = 0) :
     ∃ x, a ∈ (kerIdeal A p hG hqc hqs {x}).obj (op W) := by
@@ -250,8 +253,8 @@ theorem C1573.isQuasicoherent_symAlg : (symAlg (G := G)).IsQuasicoherent :=
 quasi-coherent module. -/
 theorem C1573.isQuasicoherentOnSite_idealModule_kerIdeal
     (s : Finset (KernelIdealSystem.Gen (kernel (symLiftMod A p)))) :
-    (AlgebraSheaf.idealModule (symAlg (G := G))
-      (kerIdeal A p hG hqc hqs s)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (AlgebraSheaf.idealModule (symAlg (G := G))
+      (kerIdeal A p hG hqc hqs s))) :=
   KernelIdealSystem.isQuasicoherentOnSite_idealModule_ideal _ _ _ _
     (isCartesianOnAffineCharts_symAlg hG) s
 
@@ -285,8 +288,8 @@ theorem C1573.exists_isIntegral_idealQuotient_kerIdeal (hA : A.obj.IsFinite)
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj Y.property).mp hqc
   have hqe' := presheaf_etale_of_isEtale B S hS hqe
   set W0 : SmallEtale B S hS Y.obj := ⟨CostructuredArrow.mk q, hqe'⟩ with hW0def
-  have hW0 : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W0) := hU
-  have hW0c : IsAffine (chartScheme W0) := hU
+  have hW0 : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W0) := hU
+  have hW0c : AlgebraicGeometry.IsAffine (chartScheme W0) := hU
   clear_value W0
   have : Module.FinitePresentation (chartRing B S hS Y.obj Y.property W0)
       ((SymAlgSheaf.FM B S hS Y G).val.obj (op W0)) :=
@@ -350,3 +353,4 @@ end System
 end AlgebraicGeometry.Space
 
 end
+end Stacks

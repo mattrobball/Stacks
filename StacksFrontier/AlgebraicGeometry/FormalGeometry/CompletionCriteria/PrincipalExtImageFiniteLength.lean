@@ -152,7 +152,7 @@ open IsLocalRing
 open Stacks.RingTheory.PrincipalDivisorDepth
 
 /-- A factor of a finite product of modules has support inside the support of the product. -/
-theorem support_subset_support_pi {R : Type u} [CommRing R] {ι : Type*}
+theorem _root_.Stacks.Dualizing.support_subset_support_pi {R : Type u} [CommRing R] {ι : Type*}
     (E : ι → Type v) [∀ j, AddCommGroup (E j)] [∀ j, Module R (E j)] (k : ι) :
     Module.support R (E k) ⊆ Module.support R (∀ j, E j) := by
   classical
@@ -164,12 +164,12 @@ theorem support_subset_support_pi {R : Type u} [CommRing R] {ι : Type*}
 
 /-- The depth of the localization of `B` at a prime `𝔓`, taken on the model
 `LocalizedModule 𝔓ᶜ B`, is the self-depth of `B_𝔓`. -/
-theorem depth_localizedModule_self_eq {B : Type u} [CommRing B] (P : Ideal B) [P.IsPrime] :
-    Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
+theorem _root_.Stacks.Dualizing.depth_localizedModule_self_eq {B : Type u} [CommRing B] (P : Ideal B) [P.IsPrime] :
+    Stacks.Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
         (LocalizedModule P.primeCompl B) =
-      Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
+      Stacks.Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
         (Localization.AtPrime P) :=
-  Module.depth_eq_depth_of_linearEquiv _
+  Stacks.Module.depth_eq_depth_of_linearEquiv _
     ((IsLocalizedModule.linearEquiv P.primeCompl
         (LocalizedModule.mkLinearMap P.primeCompl B)
         (Algebra.linearMap B (Localization.AtPrime P))).extendScalarsOfIsLocalization
@@ -178,11 +178,11 @@ theorem depth_localizedModule_self_eq {B : Type u} [CommRing B] (P : Ideal B) [P
 /-- **A prime other than the closed point of a local ring has `dim(A/𝔮) ≥ 1`.**  This is the
 source's "`𝔮 ≠ 𝔪` so `dim(A/𝔮) ≥ 1`", which rules out the case `d = 0` of the three-way split on
 `dim(A/𝔮)` in the proof of [Stacks, Tag 0DXU]. -/
-theorem one_le_ringKrullDim_quotient_of_ne_closedPoint {A : Type u} [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.Dualizing.one_le_ringKrullDim_quotient_of_ne_closedPoint {A : Type u} [CommRing A] [IsLocalRing A]
     {q : PrimeSpectrum A} (hqm : q ≠ closedPoint A) : 1 ≤ ringKrullDim (A ⧸ q.asIdeal) := by
   have hle : q ≤ closedPoint A := le_maximalIdeal q.isPrime.ne_top
   have hnotmax : ¬ IsMax q := fun hmax => hqm (le_antisymm hle (hmax hle))
-  rw [← coheight_eq_ringKrullDim_quotient]
+  rw [← Stacks.coheight_eq_ringKrullDim_quotient]
   exact_mod_cast Order.one_le_iff_ne_zero.mpr (Order.coheight_ne_zero.mpr hnotmax)
 
 /-- **Transporting a vanishing precomposition map along a shift of the target.**  Let `g : X ⟶ Y`
@@ -193,7 +193,7 @@ This is how the proof of [Stacks, Tag 0DXU] reads its vanishing in degree `-2` i
 degree `-2 + dim(A/𝔮)`: the normalized dualizing complex of `A_𝔮` is `(ω^•_A)_𝔮⟦-dim(A/𝔮)⟧`
 ([Stacks, Tag 0A7Z]), and `shiftFunctorAdd'` identifies the two targets.  Precomposition is
 unaffected because the identification acts on the other side. -/
-theorem comp_eq_zero_of_comp_shift_eq_zero {C : Type*} [Category C] [Preadditive C]
+theorem _root_.Stacks.Dualizing.comp_eq_zero_of_comp_shift_eq_zero {C : Type*} [Category C] [Preadditive C]
     [HasShift C ℤ] {X Y : C} (g : X ⟶ Y) (W : C) (a b ab : ℤ) (hab : a + b = ab)
     (h : ∀ y : Y ⟶ (W⟦a⟧)⟦b⟧, g ≫ y = 0) (x : Y ⟶ W⟦ab⟧) : g ≫ x = 0 := by
   have hy := h (x ≫ ((shiftFunctorAdd' C a b ab hab).app W).hom)
@@ -218,20 +218,20 @@ a prime `𝔭 ⊆ 𝔮` of `A`, that reads `depth(A_𝔭) + dim((A/𝔭)_𝔮) �
 `f ∈ 𝔭`.  So the support lies in `V(f)` and
 `Stacks.RingTheory.PrincipalDivisorDepth.exists_pow_smul_eq_zero_of_support_subset` produces the
 power. -/
-theorem exists_pow_smul_moduleExtInto_eq_zero_of_depthDimOffDivisor {A : Type u} [CommRing A]
-    [IsNoetherianRing A] [IsLocalRing A] {f : A} (hcat : Ring.IsUniversallyCatenary A)
+theorem _root_.Stacks.Dualizing.exists_pow_smul_moduleExtInto_eq_zero_of_depthDimOffDivisor {A : Type u} [CommRing A]
+    [IsNoetherianRing A] [IsLocalRing A] {f : A} (hcat : Stacks.Ring.IsUniversallyCatenary A)
     (h6 : DepthDimOffDivisor f) {q : PrimeSpectrum A} (hfq : f ∈ q.asIdeal)
     (hqm : q ≠ closedPoint A) (k d : ℕ)
     (hd : ringKrullDim (A ⧸ q.asIdeal) = (d : WithBot ℕ∞)) (hkd : k + d ≤ 3)
     (KB : DerivedCategory (ModuleCat.{u} (Localization.AtPrime q.asIdeal)))
-    (hKB : IsNormalizedDualizingComplex.{u, u} KB) :
-    ∃ c : ℕ, ∀ x : moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ)),
+    (hKB : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} KB) :
+    ∃ c : ℕ, ∀ x : Stacks.Dualizing.moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ)),
       (algebraMap A (Localization.AtPrime q.asIdeal) f) ^ c • x = 0 := by
   have hfin : Module.Finite (Localization.AtPrime q.asIdeal)
-      (moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ))) :=
-    moduleExtInto_finite KB hKB k
+      (Stacks.Dualizing.moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ))) :=
+    Stacks.Dualizing.moduleExtInto_finite KB hKB k
   refine exists_pow_smul_eq_zero_of_support_subset
-    (N := moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ)))
+    (N := Stacks.Dualizing.moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(k : ℤ)))
     (f := algebraMap A (Localization.AtPrime q.asIdeal) f) fun P hP => ?_
   rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_singleton_le_iff_mem]
   have hPp : P.asIdeal.IsPrime := P.isPrime
@@ -250,16 +250,16 @@ theorem exists_pow_smul_moduleExtInto_eq_zero_of_depthDimOffDivisor {A : Type u}
   -- the support of `H^{-k}` sits inside the support of `H^0 ⊕ ⋯ ⊕ H^{-k}`
   have hPpi : P ∈ Module.support (Localization.AtPrime q.asIdeal)
       ((j : Fin (k + 1)) →
-        moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(j : ℤ))) :=
-    support_subset_support_pi _ (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) (by simpa using hP)
-  rw [mem_support_pi_moduleExtInto_iff_depth_add_ringKrullDim_le KB hKB P k,
-    depth_localizedModule_self_eq] at hPpi
+        Stacks.Dualizing.moduleExtInto (Localization.AtPrime q.asIdeal) KB (-(j : ℤ))) :=
+    Stacks.Dualizing.support_subset_support_pi _ (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) (by simpa using hP)
+  rw [Stacks.Dualizing.mem_support_pi_moduleExtInto_iff_depth_add_ringKrullDim_le KB hKB P k,
+    Stacks.Dualizing.depth_localizedModule_self_eq] at hPpi
   -- the depth over `A_𝔭` and the dimension of `(A/𝔭)_𝔮`
-  have hring : Module.depth (Localization.AtPrime P.asIdeal)
+  have hring : Stacks.Module.depth (Localization.AtPrime P.asIdeal)
         (maximalIdeal (Localization.AtPrime P.asIdeal)) (Localization.AtPrime P.asIdeal) =
-      Module.depth (Localization.AtPrime p.asIdeal)
+      Stacks.Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal)) (Localization.AtPrime p.asIdeal) :=
-    (Module.depth_self_eq_of_ringEquiv
+    (Stacks.Module.depth_self_eq_of_ringEquiv
       (IsLocalization.localizationLocalizationAtPrimeIsoLocalization
         q.asIdeal.primeCompl P.asIdeal).toRingEquiv).symm
   have hdimeq : ringKrullDim (Localization.AtPrime q.asIdeal ⧸ P.asIdeal) =
@@ -297,10 +297,10 @@ into `ω_{A_𝔮}`.
 
 In the last two cases hypothesis (6) supplies the `c` with `f^c` annihilating `H^{-k}(ω_{A_𝔮})`,
 and the vanishing holds for every `n ≥ c`.  The case `d = 0` does not occur: `𝔮 ≠ 𝔪`. -/
-theorem exists_forall_ext_precomp_localized_eq_zero {A : Type u} [CommRing A] [IsNoetherianRing A]
-    [IsLocalRing A] {f : A} (hf : f ∈ nonZeroDivisors A) (hcat : Ring.IsUniversallyCatenary A)
+theorem _root_.Stacks.Dualizing.exists_forall_ext_precomp_localized_eq_zero {A : Type u} [CommRing A] [IsNoetherianRing A]
+    [IsLocalRing A] {f : A} (hf : f ∈ nonZeroDivisors A) (hcat : Stacks.Ring.IsUniversallyCatenary A)
     (h5 : DepthDimOnDivisor f) (h6 : DepthDimOffDivisor f)
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsNormalizedDualizingComplex.{u, u} ω)
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     {q : PrimeSpectrum A} (hfq : f ∈ q.asIdeal) (hqm : q ≠ closedPoint A)
     (d : ℕ) (hd : ringKrullDim (A ⧸ q.asIdeal) = (d : WithBot ℕ∞))
     (L : ℕ → Type u) [∀ n, AddCommGroup (L n)]
@@ -315,51 +315,51 @@ theorem exists_forall_ext_precomp_localized_eq_zero {A : Type u} [CommRing A] [I
       LinearMap.ker (φ n) =
         (algebraMap A (Localization.AtPrime q.asIdeal) f) •
           (⊤ : Submodule (Localization.AtPrime q.asIdeal) (L n))) :
-    ∃ n : ℕ, ∀ x : moduleExtInto (L 0)
+    ∃ n : ℕ, ∀ x : Stacks.Dualizing.moduleExtInto (L 0)
         ((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).mapDerivedCategory.obj ω)
         (-2),
       (DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime q.asIdeal)) 0).map
         (ModuleCat.ofHom (φ n)) ≫ x = 0 := by
-  have hnorm : IsNormalizedDualizingComplex.{u, u}
+  have hnorm : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u}
       (((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).mapDerivedCategory.obj
         ω)⟦-(d : ℤ)⟧) :=
-    isNormalizedDualizingComplex_localizedModule_shift ω hω q.asIdeal d hd
+    Stacks.Dualizing.isNormalizedDualizingComplex_localizedModule_shift ω hω q.asIdeal d hd
   have hd1 : 1 ≤ d := by
-    have h := one_le_ringKrullDim_quotient_of_ne_closedPoint hqm
+    have h := Stacks.Dualizing.one_le_ringKrullDim_quotient_of_ne_closedPoint hqm
     rw [hd] at h
     exact_mod_cast h
   rcases lt_or_ge d 3 with hlt | hge
   · -- `d = 1` or `d = 2`: the long exact sequence, through the companion
     have hdepth : ((3 - d : ℕ) : ℕ∞) ≤
-        Module.depth (Localization.AtPrime q.asIdeal)
+        Stacks.Module.depth (Localization.AtPrime q.asIdeal)
           (maximalIdeal (Localization.AtPrime q.asIdeal)) (Localization.AtPrime q.asIdeal) := by
       obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
       · simpa using two_le_depth_localization_of_depthDimOnDivisor hf h5 hfq hqm (by simpa using hd)
       · simpa using one_le_depth_localization hf hfq
-    obtain ⟨c, hc⟩ := exists_pow_smul_moduleExtInto_eq_zero_of_depthDimOffDivisor
+    obtain ⟨c, hc⟩ := Stacks.Dualizing.exists_pow_smul_moduleExtInto_eq_zero_of_depthDimOffDivisor
       hcat h6 hfq hqm (3 - d) d hd (by omega) _ hnorm
     obtain ⟨r, ⟨e⟩, hsurj, hker⟩ := hstruct c
-    refine ⟨c, fun x => comp_eq_zero_of_comp_shift_eq_zero _ _ (-(d : ℤ))
+    refine ⟨c, fun x => Stacks.Dualizing.comp_eq_zero_of_comp_shift_eq_zero _ _ (-(d : ℤ))
       (-((3 - d : ℕ) : ℤ) + 1) (-2) (by omega) ?_ x⟩
-    have hvan := ext_precomp_eq_zero_of_isoQuotPow _ hnorm _
+    have hvan := Stacks.Dualizing.ext_precomp_eq_zero_of_isoQuotPow _ hnorm _
       (isSMulRegular_localization hf q) (3 - d) (by omega) hdepth c hc c le_rfl r e (φ c)
       hsurj hker
     intro y
     simpa only [Linear.leftComp_apply, LinearMap.zero_apply] using LinearMap.congr_fun hvan y
   · -- `d ≥ 3`: the degree is positive and both `Ext` modules vanish
-    refine ⟨0, fun x => comp_eq_zero_of_comp_shift_eq_zero _ _ (-(d : ℤ)) (-2 + (d : ℤ)) (-2)
+    refine ⟨0, fun x => Stacks.Dualizing.comp_eq_zero_of_comp_shift_eq_zero _ _ (-(d : ℤ)) (-2 + (d : ℤ)) (-2)
       (by omega) (fun y => ?_) x⟩
-    have : Subsingleton (moduleExtInto (L 0)
+    have : Subsingleton (Stacks.Dualizing.moduleExtInto (L 0)
         (((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).mapDerivedCategory.obj
           ω)⟦-(d : ℤ)⟧) (-2 + (d : ℤ))) :=
-      subsingleton_moduleExtInto_of_pos (M := L 0) _ hnorm (-2 + (d : ℤ)) (by omega)
+      Stacks.Dualizing.subsingleton_moduleExtInto_of_pos (M := L 0) _ hnorm (-2 + (d : ℤ)) (by omega)
     exact Subsingleton.elim _ _
 
 /-! ### Finiteness of the Krull dimension of a quotient -/
 
 /-- The Krull dimension of `A ⧸ 𝔭` over a Noetherian local ring is a natural number: it is at
 most `dim(A)`, which is finite, and it is not `⊥` because `A ⧸ 𝔭` is nonzero. -/
-theorem exists_ringKrullDim_quotient_eq_natCast {A : Type u} [CommRing A] [IsNoetherianRing A]
+theorem _root_.Stacks.Dualizing.exists_ringKrullDim_quotient_eq_natCast {A : Type u} [CommRing A] [IsNoetherianRing A]
     [IsLocalRing A] (p : Ideal A) [p.IsPrime] :
     ∃ d : ℕ, ringKrullDim (A ⧸ p) = (d : WithBot ℕ∞) := by
   have hlt : ringKrullDim (A ⧸ p) < ⊤ :=
@@ -380,9 +380,9 @@ multiplication by `a`, and `a • 𝟙 M` is zero when `a` annihilates `M`.
 The proof of [Stacks, Tag 0DXU] uses this for the primes off `V(f)`: `f^{n+1}` annihilates
 `Mₙ = H⁰(U, ℱₙ)`, hence annihilates `Ext^{-2}_A(Mₙ, ω)`, so the localization of that module — and
 with it the localized map — vanishes at any prime not containing `f`. -/
-theorem smul_ext_eq_zero_of_smul_eq_zero {A : Type u} [CommRing A] (M : ModuleCat.{u} A)
+theorem _root_.Stacks.Dualizing.smul_ext_eq_zero_of_smul_eq_zero {A : Type u} [CommRing A] (M : ModuleCat.{u} A)
     (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) {a : A} (ha : ∀ m : M, a • m = 0)
-    (x : DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) K i) :
+    (x : Stacks.CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) K i) :
     a • x = 0 := by
   have hzero : (a • 𝟙 M) = 0 := by
     ext m
@@ -396,7 +396,7 @@ end Dualizing
 
 namespace Stacks.Algebraization
 
-open _root_.Stacks.AlgebraicGeometry Dualizing IsLocalRing Opposite
+open _root_.Stacks.AlgebraicGeometry _root_.Dualizing _root_.IsLocalRing Opposite
 open Stacks.RingTheory.PrincipalDivisorDepth
 
 variable (S : AlgebraizationSituation.{u})
@@ -437,7 +437,7 @@ map at `𝔭` with the precomposition map over `A_𝔭` for the localized module
 complex, and `Dualizing.exists_forall_ext_precomp_localized_eq_zero` kills the latter.  The
 hypothesis `hgeo` is the local structure that hypothesis (4) of [Stacks, Tag 0DXU] provides. -/
 theorem exists_smul_extPrecompGlobalSections_eq_zero_of_mem [IsLocalRing S.A]
-    (ω : DerivedCategory (ModuleCat.{u} S.A)) (hω : IsNormalizedDualizingComplex.{u, u} ω)
+    (ω : DerivedCategory (ModuleCat.{u} S.A)) (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hωge : ∃ b : ℤ, ω.IsGE b) {f : S.A} (hf : f ∈ nonZeroDivisors S.A)
     (hcat : Ring.IsUniversallyCatenary S.A) (h5 : DepthDimOnDivisor f)
     (h6 : DepthDimOffDivisor f)
@@ -458,23 +458,23 @@ theorem exists_smul_extPrecompGlobalSections_eq_zero_of_mem [IsLocalRing S.A]
             (⊤ : Submodule (Localization.AtPrime p.asIdeal)
               (((globalSectionsSystem S F).obj (op n)).localizedModule
                 p.asIdeal.primeCompl)))
-    (y : moduleExtInto ((globalSectionsSystem S F).obj (op 0)) ω (-(2 : ℤ))) :
+    (y : Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op 0)) ω (-(2 : ℤ))) :
     ∃ n : ℕ, ∃ r ∉ p.asIdeal,
       r • extPrecompGlobalSections S F ω (-2) n y = 0 := by
-  obtain ⟨d, hd⟩ := exists_ringKrullDim_quotient_eq_natCast p.asIdeal
+  obtain ⟨d, hd⟩ := Dualizing.exists_ringKrullDim_quotient_eq_natCast p.asIdeal
   have hfinLoc : ∀ k : ℕ, Module.Finite (Localization.AtPrime p.asIdeal)
       ((((globalSectionsSystem S F).obj (op k)).localizedModule
         p.asIdeal.primeCompl : Type u)) := fun k =>
     Module.Finite.equiv (Shrink.linearEquiv (Localization.AtPrime p.asIdeal)
       (LocalizedModule p.asIdeal.primeCompl
         ((globalSectionsSystem S F).obj (op k)))).symm
-  obtain ⟨n, hn⟩ := exists_forall_ext_precomp_localized_eq_zero hf hcat h5 h6 ω hω hfp hp d hd
+  obtain ⟨n, hn⟩ := Dualizing.exists_forall_ext_precomp_localized_eq_zero hf hcat h5 h6 ω hω hfp hp d hd
     (fun k => (((globalSectionsSystem S F).obj (op k)).localizedModule
       p.asIdeal.primeCompl : Type u))
     (fun k => ((ModuleCat.localizedModuleFunctor.{u} p.asIdeal.primeCompl).map
       ((globalSectionsSystem S F).map (homOfLE (Nat.zero_le k)).op)).hom)
     hgeo
-  have hkey := @localizedExtLinearEquivOfDerivedHom_naturality.{u} S.A _ _ p.asIdeal.primeCompl
+  have hkey := @Dualizing.localizedExtLinearEquivOfDerivedHom_naturality.{u} S.A _ _ p.asIdeal.primeCompl
     ((globalSectionsSystem S F).obj (op n)) ((globalSectionsSystem S F).obj (op 0))
     inferInstance inferInstance (hMn n) inferInstance inferInstance (hMn 0)
     ((globalSectionsSystem S F).map (homOfLE (Nat.zero_le n)).op) ω hωge (-(2 : ℤ))
@@ -482,15 +482,15 @@ theorem exists_smul_extPrecompGlobalSections_eq_zero_of_mem [IsLocalRing S.A]
   have hzero := hkey.trans (hn _)
   have hmk : (LocalizedModule.mk (extPrecompGlobalSections S F ω (-2) n y) 1 :
       LocalizedModule p.asIdeal.primeCompl
-        (moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))) = 0 := by
-    refine (@localizedExtLinearEquivOfDerivedHom.{u} S.A _ _ p.asIdeal.primeCompl
+        (Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))) = 0 := by
+    refine (@Dualizing.localizedExtLinearEquivOfDerivedHom.{u} S.A _ _ p.asIdeal.primeCompl
       ((globalSectionsSystem S F).obj (op n)) inferInstance inferInstance (hMn n)
       ω hωge (-(2 : ℤ))).injective ?_
     rw [map_zero, ← LocalizedModule.map_mk]
     exact hzero
   refine ⟨n, ?_⟩
   rw [show (0 : LocalizedModule p.asIdeal.primeCompl
-      (moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))) =
+      (Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))) =
         LocalizedModule.mk 0 1 from (LocalizedModule.zero_mk 1).symm,
     LocalizedModule.mk_eq] at hmk
   obtain ⟨c, hc⟩ := hmk
@@ -531,13 +531,13 @@ surjective with kernel `f(Mₙ)_𝔮`.  No compatibility between the bases at di
 needed, which is why no rank or basis compatible with the transition maps has to be produced. -/
 theorem exists_isFiniteLength_range_extPrecompGlobalSections [IsLocalRing S.A]
     (ha : S.a = maximalIdeal S.A) (ω : DerivedCategory (ModuleCat.{u} S.A))
-    (hω : IsNormalizedDualizingComplex.{u, u} ω)
+    (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     {f : S.A} (hI : S.I = Ideal.span {f}) (hf : f ∈ nonZeroDivisors S.A)
     (hfree : IsFiniteLocallyFreeAdic (idealOnOpen S) F)
     (h5 : DepthDimOnDivisor f) (h6 : DepthDimOffDivisor f) :
     ∃ n : ℕ, IsFiniteLength S.A ↥(LinearMap.range (extPrecompGlobalSections S F ω (-2) n)) := by
-  have hcat : Ring.IsUniversallyCatenary S.A := isUniversallyCatenary_of_isDualizingComplex hω.1
-  have hωge : ∃ b : ℤ, ω.IsGE b := exists_isGE_of_isNormalizedDualizingComplex.{u, u} ω hω
+  have hcat : Ring.IsUniversallyCatenary S.A := Dualizing.isUniversallyCatenary_of_isDualizingComplex hω.1
+  have hωge : ∃ b : ℤ, ω.IsGE b := Dualizing.exists_isGE_of_isNormalizedDualizingComplex.{u, u} ω hω
   have hses : HasPrincipalShortExactSequences S F f :=
     hasPrincipalShortExactSequences_of_locallyFree S F f hI hf hfree
   have hM0 : Module.Finite S.A ((globalSectionsSystem S F).obj (op 0)) :=
@@ -545,8 +545,8 @@ theorem exists_isFiniteLength_range_extPrecompGlobalSections [IsLocalRing S.A]
   have hMn : ∀ n : ℕ, Module.Finite S.A ((globalSectionsSystem S F).obj (op n)) :=
     finite_globalSections_of_shortExactSequences S F f hses hM0
   have hfinExt : ∀ n : ℕ, Module.Finite S.A
-      (moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ))) :=
-    fun n => moduleExtInto_finite ω hω 2
+      (Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ))) :=
+    fun n => Dualizing.moduleExtInto_finite ω hω 2
   have hann0 : ∀ m : ((globalSectionsSystem S F).obj (op 0)), f • m = 0 := by
     intro m
     have hb := idealPow_smul_globalSections_eq_bot S F 0
@@ -581,14 +581,14 @@ theorem exists_isFiniteLength_range_extPrecompGlobalSections [IsLocalRing S.A]
       surjective_and_ker_localizedModule_map_globalSectionsSystem S F ha f hI q.asIdeal hqm' n
     exact ⟨r, he, hsurj, hker⟩
   refine Stacks.LocalCohomology.exists_isFiniteLength_range_of_forall_exists_smul_eq_zero
-    (P := moduleExtInto ((globalSectionsSystem S F).obj (op 0)) ω (-(2 : ℤ)))
-    (N := fun n => moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))
+    (P := Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op 0)) ω (-(2 : ℤ)))
+    (N := fun n => Dualizing.moduleExtInto ((globalSectionsSystem S F).obj (op n)) ω (-(2 : ℤ)))
     (extPrecompGlobalSections S F ω (-2))
     (fun _ _ hmn => ker_extPrecompGlobalSections_le S F ω (-2) hmn) (fun p hp y => ?_)
   by_cases hfp : f ∈ p.asIdeal
   · exact exists_smul_extPrecompGlobalSections_eq_zero_of_mem S F ω hω hωge hf hcat h5 h6 hfp hp
       (hgeo p hfp hp) y
-  · exact ⟨0, f, hfp, smul_ext_eq_zero_of_smul_eq_zero _ ω (-(2 : ℤ)) hann0 _⟩
+  · exact ⟨0, f, hfp, Dualizing.smul_ext_eq_zero_of_smul_eq_zero _ ω (-(2 : ℤ)) hann0 _⟩
 
 end Stacks.Algebraization
 

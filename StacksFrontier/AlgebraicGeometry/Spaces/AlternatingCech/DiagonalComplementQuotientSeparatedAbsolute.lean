@@ -72,16 +72,18 @@ the absolute notion is the one [Stacks, Tag 08GB] part (4) consumes.
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Separatedness of an algebraic space transports along an isomorphism of presheaves.**  An
 isomorphism is a monomorphism, hence a separated morphism, so this is [Stacks, Tag 04ZH]
@@ -170,10 +172,10 @@ theorem isAbsolutelySeparated_diagonalComplementQuotient (U : SpacesEtale B S hS
   have hQ := isAlgebraicSpace_actionQuotient_of_actsFreelyOnNonemptyPoints
     (Equiv.Perm (Fin (p + 1))) B hS V (diagonalComplementOverAut B S hS X U (p + 1) hsep V e) hfree
   have hle : (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ≤
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) := by
     intro A A' g hg
     have _ : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map g) := hg
@@ -202,3 +204,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

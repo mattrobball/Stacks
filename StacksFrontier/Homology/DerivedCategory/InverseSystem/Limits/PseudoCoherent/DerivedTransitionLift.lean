@@ -16,10 +16,11 @@ surjection with nilpotent kernel retaining a prescribed derived transition map.
   transition map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -181,7 +182,7 @@ private lemma exists_lift_of_reduction_quasiIso_of_lift
   exact h'
 
 private lemma exists_finiteFree_lift_of_reduction_quasiIso
-    {R : Type u} [CommRing R] (I : Ideal R) (hI : I.IsLocallyNilpotent)
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : (Stacks.Ideal.IsLocallyNilpotent I))
     (T : CochainComplex (ModuleCat.{max u v} R) ℤ) (hT : PseudoCoherence.IsBoundedAboveFiniteFree T)
     (E : CochainComplex (ModuleCat.{max u v} (R ⧸ I)) ℤ)
     (b : ℤ) [E.IsStrictlyLE b]
@@ -268,9 +269,9 @@ lemma exists_distTriang_of_degreewise_surjective
   let d := Pi.lift fun n ↦ Pi.π N n - Pi.π N (n + 1) ≫
     M.map (homOfLE (Nat.le_succ n)).op
   let p := Pi.lift fun n : ℕ ↦ limit.π M (op n)
-  have hpd : p ≫ d = 0 := (inverseSystemLimitKernelFork M).condition
+  have hpd : p ≫ d = 0 := (CategoryTheory.Limits.inverseSystemLimitKernelFork M).condition
   let S := ShortComplex.mk p d hpd
-  have hker : IsLimit (KernelFork.ofι p hpd) := inverseSystemLimitKernelForkIsLimit M
+  have hker : IsLimit (KernelFork.ofι p hpd) := CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit M
   have hS : S.ShortExact :=
     ShortComplex.ShortExact.mk' (S.exact_of_f_is_kernel hker)
       (mono_of_isLimit_fork hker) (epi_complex_pi_difference_of_surjective N _ hg)
@@ -334,7 +335,7 @@ private lemma finiteFree_restrictScalars_ringEquiv
 /-- Lift a finite free reduction along a surjection, retaining the prescribed derived chain map. -/
 public lemma exists_finiteFree_lift_of_surjective_reduction
     {R : Type u} {S : Type w} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : Function.Surjective f) (hI : (RingHom.ker f).IsLocallyNilpotent)
+    (hf : Function.Surjective f) (hI : (Stacks.Ideal.IsLocallyNilpotent (RingHom.ker f)))
     (T : CochainComplex (ModuleCat.{max u v w} R) ℤ) (hT : PseudoCoherence.IsBoundedAboveFiniteFree
       T)
     (E : CochainComplex (ModuleCat.{max u v w} S) ℤ) (b : ℤ) [E.IsStrictlyLE b]
@@ -488,7 +489,7 @@ private lemma exists_lift_of_derived_transition_of_lift
 
 lemma exists_finiteFree_lift_of_derived_transition
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : Function.Surjective f) (hI : (RingHom.ker f).IsLocallyNilpotent)
+    (hf : Function.Surjective f) (hI : (Stacks.Ideal.IsLocallyNilpotent (RingHom.ker f)))
     (K : DerivedCategory (ModuleCat.{max u v} R)) (hK : PseudoCoherence.IsPseudoCoherent K)
     (L : DerivedCategory (ModuleCat.{max u v} S))
     (φ : K ⟶ (ModuleCat.restrictScalars f).mapDerivedCategory.obj L)
@@ -754,3 +755,4 @@ public lemma exists_projective_lift_of_derived_transition
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

@@ -59,16 +59,18 @@ how the base-change functor computes.
 * [Stacks Project, Tag 04DF](https://stacks.math.columbia.edu/tag/04DF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
-  [LocallyOfFiniteType X.hom]
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
+  [AlgebraicGeometry.LocallyOfFiniteType X.hom]
 
 /- The quasi-compactness and quasi-separatedness facts needed to form the relative
 normalizations are `local instance`s in `NormalizationFieldExtension.Basic`, so their instance
@@ -93,7 +95,7 @@ public theorem baseChangeNormalization_eq :
 /-- The base change of the normalization morphism is integral, being a pullback projection of the
 normalization morphism. -/
 public instance isIntegralHom_baseChangeNormalization :
-    IsIntegralHom (baseChangeNormalization (k := k) (K := K) X) := by
+    AlgebraicGeometry.IsIntegralHom (baseChangeNormalization (k := k) (K := K) X) := by
   rw [baseChangeNormalization_eq]
   infer_instance
 
@@ -103,8 +105,8 @@ integral: composed with the base change of the normalization morphism it is the 
 morphism of `X_K`, which is integral, and integral morphisms cancel on the right against
 separated ones. -/
 public instance isIntegralHom_normalizationBaseChangeComparison :
-    IsIntegralHom (normalizationBaseChangeComparison (k := k) (K := K) X) :=
-  have : IsIntegralHom (normalizationBaseChangeComparison (k := k) (K := K) X ≫
+    AlgebraicGeometry.IsIntegralHom (normalizationBaseChangeComparison (k := k) (K := K) X) :=
+  have : AlgebraicGeometry.IsIntegralHom (normalizationBaseChangeComparison (k := k) (K := K) X ≫
       baseChangeNormalization X) := by
     rw [normalizationBaseChangeComparison_comp_baseChangeNormalization]
     infer_instance
@@ -113,11 +115,11 @@ public instance isIntegralHom_normalizationBaseChangeComparison :
 /-- Surjectivity of the comparison is equivalent to its dominance: the comparison is integral,
 hence universally closed, hence has closed range. -/
 public theorem surjective_normalizationBaseChangeComparison_iff :
-    Surjective (normalizationBaseChangeComparison (k := k) (K := K) X) ↔
-      IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) := by
-  refine ⟨fun _ ↦ inferInstance, fun _ ↦ surjective_of_isDominant_of_isClosed_range _ ?_⟩
+    AlgebraicGeometry.Surjective (normalizationBaseChangeComparison (k := k) (K := K) X) ↔
+      AlgebraicGeometry.IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) := by
+  refine ⟨fun _ ↦ inferInstance, fun _ ↦ AlgebraicGeometry.surjective_of_isDominant_of_isClosed_range _ ?_⟩
   have h : IsClosedMap (normalizationBaseChangeComparison (k := k) (K := K) X).base :=
-    UniversallyClosed.universally_isClosedMap _ _ _ IsPullback.of_id_snd
+    AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ IsPullback.of_id_snd
   exact Set.image_univ ▸ h _ isClosed_univ
 
 /-- **Stacks Project, Tag 0C3N**, the "universal homeomorphism" assertion reduced by Tag 04DF.
@@ -125,8 +127,8 @@ Integrality being established, the comparison is a universal homeomorphism exact
 universally injective and dominant. -/
 public theorem universalHomeomorphism_normalizationBaseChangeComparison_iff :
     UniversalHomeomorphism (normalizationBaseChangeComparison (k := k) (K := K) X) ↔
-      UniversallyInjective (normalizationBaseChangeComparison (k := k) (K := K) X) ∧
-        IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) := by
+      AlgebraicGeometry.UniversallyInjective (normalizationBaseChangeComparison (k := k) (K := K) X) ∧
+        AlgebraicGeometry.IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) := by
   rw [universalHomeomorphism_iff_integral_universallyInjective_surjective,
     and_iff_right (isIntegralHom_normalizationBaseChangeComparison X),
     surjective_normalizationBaseChangeComparison_iff]
@@ -146,7 +148,7 @@ public theorem toNormalization_normalizationBaseChangeComparison :
           pullback.snd X.hom (specMapAlgebraMap k K))
         (by
           dsimp only [Over.mk_hom]
-          simp only [Category.assoc, Scheme.Hom.toNormalization_fromNormalization_assoc]
+          simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization_assoc]
           rw [← Category.assoc, genericPointResidueSpectrumBaseChangeMap_comp,
             Category.assoc, pullback.condition]) := by
   have hfst : normalizationBaseChangeComparison X ≫
@@ -163,17 +165,18 @@ public theorem toNormalization_normalizationBaseChangeComparison :
     exact Scheme.Hom.toNormalization_normalizationMap _ _ _ _ _
   · dsimp only [Over.mk_hom]
     rw [Category.assoc, pullback.lift_snd, hsnd,
-      Scheme.Hom.toNormalization_fromNormalization_assoc]
+      AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization_assoc]
 
 /-- Dominance of the comparison is equivalent to dominance of its composite with the normalization
 morphism of the generic-point residue fields of `X_K`, which is dominant. -/
 public theorem isDominant_normalizationBaseChangeComparison_iff :
-    IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) ↔
-      IsDominant ((Scheme.fromGenericPointResidueFields
+    AlgebraicGeometry.IsDominant (normalizationBaseChangeComparison (k := k) (K := K) X) ↔
+      AlgebraicGeometry.IsDominant ((Scheme.fromGenericPointResidueFields
           (pullback X.hom (specMapAlgebraMap k K))).toNormalization ≫
         normalizationBaseChangeComparison (k := k) (K := K) X) :=
-  (IsDominant.comp_iff _ _).symm
+  (AlgebraicGeometry.IsDominant.comp_iff _ _).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

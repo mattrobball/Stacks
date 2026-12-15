@@ -34,18 +34,20 @@ itself is Descent, Proposition 03DW, in the form
   case.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A section over an affine chart which is locally in the members of a directed family of
@@ -53,7 +55,7 @@ submodules is in one of them.**  The covering refines to a finite one, and the f
 finitely many members used. -/
 theorem exists_mem_of_directed_of_locally {M : Modules.{u, u} B S hS F hF} {ι : Type w}
     [Nonempty ι] (N : ι → M.Submodule) (hdir : Directed (· ≤ ·) N) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
     (x : M.val.obj (op U)) {R : Sieve U} (hR : R ∈ SmallEtale.topology B S hS F U)
     (hx : ∀ ⦃V : SmallEtale B S hS F⦄ (g : V ⟶ U), R g →
       ∃ i, M.val.map g.op x ∈ (N i).obj (op V)) :
@@ -74,7 +76,7 @@ theorem exists_eq_of_isColimit_of_mono {K : Type w} [Category.{v} K] [IsFiltered
     {D : K ⥤ Modules.{u, u} B S hS F hF} {M : Modules.{u, u} B S hS F hF}
     (φ : D ⟶ (Functor.const K).obj M) (hc : IsColimit (Cocone.mk M φ))
     (hmono : ∀ k, Mono (φ.app k)) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
     (x : M.val.obj (op U)) :
     ∃ (k : K) (y : (D.obj k).val.obj (op U)), (φ.app k).val.app (op U) y = x := by
   have : Nonempty K := IsFiltered.nonempty
@@ -103,9 +105,9 @@ quasi-coherent modules, a section of `M` over an affine chart comes from a singl
 theorem exists_eq_of_isColimit_of_isQuasicoherentOnSite {K : Type w} [Category.{v} K]
     [IsFiltered K] {D : K ⥤ Modules.{u, u} B S hS F hF} {M : Modules.{u, u} B S hS F hF}
     (φ : D ⟶ (Functor.const K).obj M) (hc : IsColimit (Cocone.mk M φ))
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite)
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
     (x : M.val.obj (op U)) :
     ∃ (k : K) (y : (D.obj k).val.obj (op U)), (φ.app k).val.app (op U) y = x := by
   have : Nonempty K := IsFiltered.nonempty
@@ -131,7 +133,7 @@ theorem exists_eq_of_isColimit_of_isQuasicoherentOnSite {K : Type w} [Category.{
       rwa [← ConcreteCategory.comp_apply, ← PresheafOfModules.comp_app,
         ← SheafOfModules.comp_val, imageSubobject_arrow_comp]⟩)
   -- the image is quasi-coherent, and the factorization onto it is surjective on affine sections
-  have hIq : (Subobject.underlying.obj (I k)).IsQuasicoherentOnSite :=
+  have hIq : (SheafOfModules.IsQuasicoherentOnSite (Subobject.underlying.obj (I k))) :=
     isQuasicoherentOnSite_image B S hS F hF
       (isClosedUnderKernels_quasicoherentSheaves B S hS F hF
         (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS F hF))
@@ -148,3 +150,4 @@ theorem exists_eq_of_isColimit_of_isQuasicoherentOnSite {K : Type w} [Category.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

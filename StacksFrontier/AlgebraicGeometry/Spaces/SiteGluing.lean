@@ -125,17 +125,19 @@ there.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of morphisms of the site, reindexed into the universe where the site's covering
 families are indexed. -/
@@ -163,14 +165,14 @@ public theorem coverHypercover_isFppf {I : Type v} [Small.{u} I]
       (coverHypercover B S hS U V j).map (Over.forget (B.obj hS))⟩ := by
   have hZ : (Presieve.ofArrows (fun i => (toScheme B S hS).obj (U i))
       (fun i => (toScheme B S hS).map (j i))) ∈
-      Scheme.zariskiPrecoverage ((toScheme B S hS).obj V) :=
-    (Scheme.ofArrows_mem_precoverage_iff
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})).2
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((toScheme B S hS).obj V) :=
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).2
       ⟨hsurj, hopen⟩
   unfold IsFppfCovering
   rw [Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀_map,
     presieve₀_coverHypercover, Presieve.map_ofArrows, Presieve.map_ofArrows]
-  exact Scheme.zariskiPrecoverage_le_fppfPrecoverage ((toScheme B S hS).obj V) hZ
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage ((toScheme B S hS).obj V) hZ
 
 /-- **A jointly surjective family of open immersions of the site generates a covering sieve.**
 The family need not be one of the site's chosen covering families: it is a Zariski, hence an
@@ -215,13 +217,13 @@ supremum of the chart sizes by `AlgebraicGeometry.Cardinal.iSup_lt_of_lt_cof_ord
 a bound on the number of charts, while here every chart is bounded by one cardinal below the
 cutoff and the cutoff is a strong prelimit, so no bound on the number of charts beyond
 `size T ^ ℵ₀` is required. Neither hypothesis implies the other. -/
-theorem contains_glueData_glued_of_le_power (B : BigFppfSite.{u}) (D : Scheme.GlueData.{u})
-    {T : Scheme.{u}} (hT : B.Contains T) (hJ : #D.J ≤ T.size ^ ℵ₀)
-    (hU : ∀ i, (D.U i).size ≤ T.size ^ ℵ₀) : B.Contains D.glued := by
+theorem contains_glueData_glued_of_le_power (B : BigFppfSite.{u}) (D : AlgebraicGeometry.Scheme.GlueData.{u})
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hJ : #D.J ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
+    (hU : ∀ i, (AlgebraicGeometry.Scheme.size (D.U i)) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀) : B.Contains D.glued := by
   rcases isEmpty_or_nonempty D.J with hJe | hJn
   · have : IsEmpty D.glued := ⟨fun x ↦ (D.ι_jointly_surjective x).elim fun i _ ↦ hJe.elim i⟩
-    have e : D.glued ≅ (∅ : Scheme.{u}) :=
-      (isInitialOfIsEmpty (X := D.glued)).uniqueUpToIso emptyIsInitial
+    have e : D.glued ≅ (∅ : AlgebraicGeometry.Scheme.{u}) :=
+      (AlgebraicGeometry.isInitialOfIsEmpty (X := D.glued)).uniqueUpToIso AlgebraicGeometry.emptyIsInitial
     exact lt_of_le_of_lt ((Scheme.size_congr e).trans_le Scheme.size_empty_le_aleph0)
       B.aleph0_lt_cutoff
   · have hcov : ⨆ i, (D.ι i).opensRange = ⊤ := by
@@ -245,7 +247,7 @@ private theorem isPullback_congr {C : Type v} [Category C] {P A A' Z : C} {fst :
 
 section GlueData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {ι : Type u} {X : ι → BigFppfOver B S hS}
   (f : (i : ι) → yoneda.obj (X i) ⟶ F)
   (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i))
@@ -281,9 +283,9 @@ hypothesis on the index type weakened from `#ι < B.cutoff.ord.cof` to `#ι ≤ 
 This is the form which applies to a family indexed by the affine opens of an object `U` of the
 site: there `#ι ≤ U.size ≤ U.size ^ ℵ₀`, which is a bound by `B.cutoff` and not by
 `B.cutoff.ord.cof`. -/
-theorem contains_schemeGlueData_glued_of_le_power {T : Scheme.{u}} (hT : B.Contains T)
-    (hιT : #ι ≤ T.size ^ ℵ₀)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ T.size ^ ℵ₀) :
+theorem contains_schemeGlueData_glued_of_le_power {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
+    (hιT : #ι ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀) :
     B.Contains (schemeGlueData f hf).glued :=
   B.contains_glueData_glued_of_le_power (schemeGlueData f hf) hT hιT hX
 
@@ -457,7 +459,7 @@ end GlueData
 
 section Sheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} {ι : Type u}
   {X : ι → BigFppfOver B S hS}
   (f : (i : ι) → yoneda.obj (X i) ⟶ G.obj)
@@ -594,7 +596,7 @@ glued one.** The convenient repackaging of
 glued scheme only up to isomorphism, for instance as a base change whose size is bounded by a
 morphism property. -/
 theorem isRepresentable_of_openCover_of_size
-    (Z : Scheme.{u}) (hZ : Z.size < B.cutoff) (e : Z ≅ (schemeGlueData f hf).glued)
+    (Z : AlgebraicGeometry.Scheme.{u}) (hZ : (AlgebraicGeometry.Scheme.size Z) < B.cutoff) (e : Z ≅ (schemeGlueData f hf).glued)
     [HasCoproduct fun i => yoneda.obj (X i)]
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f)) :
     G.obj.IsRepresentable :=
@@ -612,9 +614,9 @@ site, which is bounded by `U.size` and so by `B.cutoff`, but not by `B.cutoff.or
 `AlgebraicGeometry.Space.isRepresentable_of_openCover_of_contains`, whose hypothesis is nearly
 recoverable from its conclusion once the remaining hypotheses are in force, the hypotheses here
 are cardinal inequalities about the given data and assert nothing about representability. -/
-theorem isRepresentable_of_openCover_of_le_power {T : Scheme.{u}} (hT : B.Contains T)
-    (hιT : #ι ≤ T.size ^ ℵ₀)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ T.size ^ ℵ₀)
+theorem isRepresentable_of_openCover_of_le_power {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
+    (hιT : #ι ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
     [HasCoproduct fun i => yoneda.obj (X i)]
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f)) :
     G.obj.IsRepresentable :=
@@ -649,3 +651,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

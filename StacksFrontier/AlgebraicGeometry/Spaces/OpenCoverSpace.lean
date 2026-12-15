@@ -47,15 +47,17 @@ both to the legs of a coproduct cofan and to their composites with the covering 
 * [Stacks Project, Tag 0024](https://stacks.math.columbia.edu/tag/0024)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The ranges of the legs of a colimit cofan of sheaves have sheafified supremum the whole
 sheaf: every section of the vertex lies locally in one of the summands. -/
@@ -218,7 +220,7 @@ theorem relativelyRepresentable_diag_of_openCover
       (BigFppfOver.topology B S hS) = ⊤ :=
     sheafify_iSup_range_comp B S hS (fun i => (jj i).hom) g
       (sheafify_iSup_range_hom_of_isColimit B S hS jj hcoprod) hsurj
-  refine ((yoneda_relativelyRepresentable_diag_tfae F).out 3 1).1 ?_
+  refine ((CategoryTheory.yoneda_relativelyRepresentable_diag_tfae F).out 3 1).1 ?_
   intro V W ξ ξ'
   set α : yoneda.obj V ⟶ F := yonedaEquiv.symm ξ
   set β : yoneda.obj W ⟶ F := yonedaEquiv.symm ξ'
@@ -275,7 +277,7 @@ theorem relativelyRepresentable_of_openCover
   have hcovG := sheafify_iSup_range_hom_of_isColimit B S hS jj hcoprod
   have hopenj (i : I) : (openImmersionOver B S hS).presheaf (jj i).hom :=
     isOpenImmersion_coproductInj B S hS I Fi G jj hcoprod i
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro V ξ
   set γ : yoneda.obj V ⟶ F := yonedaEquiv.symm ξ
   obtain ⟨H, fstH, sndH, hH⟩ := exists_isPullback_sheaf B S hS hF
@@ -305,3 +307,4 @@ theorem relativelyRepresentable_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

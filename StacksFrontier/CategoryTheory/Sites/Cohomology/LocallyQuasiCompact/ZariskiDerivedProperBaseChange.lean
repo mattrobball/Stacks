@@ -50,7 +50,7 @@ namespace CategoryTheory
 
 /-- Restriction of abelian sheaves along a continuous functor of sites is additive: addition of
 morphisms of sheaves is computed componentwise. -/
-instance sheafPushforwardContinuous_additive {C : Type*} [Category* C] {D : Type*} [Category* D]
+instance _root_.Stacks.CategoryTheory.sheafPushforwardContinuous_additive {C : Type*} [Category* C] {D : Type*} [Category* D]
     (u : C ⥤ D) {A : Type*} [Category* A] [Preadditive A] (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] :
     (u.sheafPushforwardContinuous A J K).Additive where
@@ -93,7 +93,7 @@ def derivedComparisonBaseChangeOnHomotopy :
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ PY))).hom
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight
-      (Functor.mapHomotopyCategoryPlusNatTrans (abelianZariskiComparisonBaseChangeMap S f))
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (abelianZariskiComparisonBaseChangeMap S f))
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (PX ⋙ G))).inv
       DerivedCategory.Plus.Qh ≫

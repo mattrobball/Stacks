@@ -49,11 +49,13 @@ so no individual comparison is canonical on the nose, while the family is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Small étale base change along `f` carries the final object `Y / Y` to a final object. -/
 public def smallEtaleBaseChange_finalIsTerminal (B : BigEtaleSite.{u}) {X Y : B.Scheme}
@@ -75,7 +77,7 @@ public def etalePullbackSectionsRestriction (B : BigEtaleSite.{u}) (S : B.Scheme
       (((smallEtaleBaseChange B Y.hom).sheafPullback (Type (u + 1))
         (SmallEtale.topology B S.obj S.property)
         (SmallEtale.topology B Y.left.obj Y.left.property)).obj F) :=
-  sheafPullbackSectionsRestriction
+  CategoryTheory.sheafPullbackSectionsRestriction
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (SmallEtale.topology B Y.left.obj Y.left.property)
@@ -164,7 +166,7 @@ public lemma etaleCounit_comp {R : B.Scheme} (g : R ⟶ T) (h : R ⟶ S) (w : g 
       pullback.fst U.obj.hom (g ≫ f)
   simp only [eqToIso_refl, Iso.trans_refl]
   rw [smallEtaleBaseChange_compIso_app B R T S g f U]
-  exact (Over.pullbackComp_inv_app_left_fst g f U.obj).symm
+  exact (CategoryTheory.Over.pullbackComp_inv_app_left_fst g f U.obj).symm
 
 end Geometry
 
@@ -205,7 +207,7 @@ public def etaleSmallPullbackIso (B : BigEtaleSite.{u}) (S : B.Scheme)
         (smallEtaleToBigEtaleFunctor B X.left S X.hom).sheafPushforwardContinuous
           (Type (u + 1)) (SmallEtale.topology B X.left.obj X.left.property)
           (BigEtaleOver.topology B S.obj S.property) :=
-  sheafPullbackIsoOfInitial
+  CategoryTheory.sheafPullbackIsoOfInitial
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (BigEtaleOver.topology B S.obj S.property)
@@ -230,7 +232,7 @@ public def etaleInverseImageSectionsComparisonAt (B : BigEtaleSite.{u}) (S : B.S
         (SmallEtale.topology B X.left.obj X.left.property) ⋙
       Sheaf.Γ (SmallEtale.topology B X.left.obj X.left.property)
         (Type (u + 1)) :=
-  sheafPullbackSectionsIso
+  CategoryTheory.sheafPullbackSectionsIso
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (BigEtaleOver.topology B S.obj S.property)
@@ -260,7 +262,7 @@ public noncomputable def etaleInverseImageSectionsComparison
           ((bigEtaleToSmallEtaleMorphism B S.obj S.property).inverseImage.obj F).obj.map g.op ≫
             (e Y).hom.app F } := by
   refine ⟨etaleInverseImageSectionsComparisonAt B S, fun {X Y} g F => ?_⟩
-  refine sheafPullbackSectionsIso_restriction
+  refine CategoryTheory.sheafPullbackSectionsIso_restriction
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (SmallEtale.topology B Y.left.obj Y.left.property)
@@ -278,7 +280,7 @@ public noncomputable def etaleInverseImageSectionsComparison
     (smallEtaleBaseChange_finalIsTerminal B g.left)
     (SmallEtale.finalIsTerminal B Y.left.obj Y.left.property) g
     (etaleTransition_final B S g) F ?_
-  exact sheafPullbackRestriction_comp
+  exact CategoryTheory.sheafPullbackRestriction_comp
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (SmallEtale.topology B Y.left.obj Y.left.property)
@@ -292,7 +294,7 @@ public noncomputable def etaleInverseImageSectionsComparison
     (bigEtaleToSmallEtaleMorphism B S.obj S.property).adj.unit
     (etaleCounit B X.hom) (etaleCounit B Y.hom)
     (etaleSmallPullbackIso B S X).hom (etaleSmallPullbackIso B S Y).hom
-    (sheafPullbackIsoOfInitial_unit
+    (CategoryTheory.sheafPullbackIsoOfInitial_unit
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B X.left.obj X.left.property)
       (BigEtaleOver.topology B S.obj S.property)
@@ -303,7 +305,7 @@ public noncomputable def etaleInverseImageSectionsComparison
       (bigEtaleToSmallEtaleMorphism B S.obj S.property).inverseImage
       (bigEtaleToSmallEtaleMorphism B S.obj S.property).adj
       (etaleCounitInitial B X.hom))
-    (sheafPullbackIsoOfInitial_unit
+    (CategoryTheory.sheafPullbackIsoOfInitial_unit
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B Y.left.obj Y.left.property)
       (BigEtaleOver.topology B S.obj S.property)
@@ -350,3 +352,4 @@ public theorem etaleInverseImageSectionsIso_naturality
   (etaleInverseImageSectionsComparison B S).property g F
 
 end AlgebraicGeometry
+end Stacks

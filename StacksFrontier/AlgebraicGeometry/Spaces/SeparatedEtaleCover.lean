@@ -69,15 +69,17 @@ and uses `AlgebraicGeometry.Space.isEtale_comp` to see that `a â‰« p` is again Ã
 * [Stacks Project, Tag 05ZH](https://stacks.math.columbia.edu/tag/05ZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every algebraic space is covered by a separated algebraic space.** An algebraic space
 over `S` admits a morphism from an algebraic space separated over `S` which is surjective, Tag
@@ -120,3 +122,4 @@ theorem Space.exists_isSeparatedOver_etale_surjective_cover (X : AlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

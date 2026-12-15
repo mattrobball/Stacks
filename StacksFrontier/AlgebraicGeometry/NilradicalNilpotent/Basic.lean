@@ -54,14 +54,16 @@ is an instance of its forward direction, so the tag would overstate it.
 * [Stacks Project, Tag 0AYW](https://stacks.math.columbia.edu/tag/0AYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The nilradical of a Noetherian scheme is nilpotent.** Some power of the ideal sheaf whose
 closed subscheme is `AlgebraicGeometry.Scheme.reduction X` is the zero ideal sheaf.
@@ -69,24 +71,24 @@ closed subscheme is `AlgebraicGeometry.Scheme.reduction X` is the zero ideal she
 The nilradical is the radical of `⊥`, so this is
 `AlgebraicGeometry.Scheme.IdealSheafData.exists_pow_le_of_le_radical` at `𝒥 = ⊥`. -/
 @[ega "I 6.1.6"]
-theorem Scheme.isNilpotent_nilradical (X : Scheme.{u}) [IsLocallyNoetherian X] [CompactSpace X] :
+theorem Scheme.isNilpotent_nilradical (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X] :
     IsNilpotent X.nilradical := by
   obtain ⟨n, hn⟩ := Scheme.IdealSheafData.exists_pow_le_of_le_radical
     (I := X.nilradical) (J := (⊥ : X.IdealSheafData))
-    (le_of_eq (Scheme.IdealSheafData.radical_bot (X := X)).symm)
+    (le_of_eq (AlgebraicGeometry.Scheme.IdealSheafData.radical_bot (X := X)).symm)
   exact ⟨n, le_antisymm hn bot_le⟩
 
 /-- Once a power of the nilradical vanishes, so does every larger power. -/
-theorem nilradical_pow_eq_bot_of_le {X : Scheme.{u}} {d e : ℕ} (hde : d ≤ e)
+theorem nilradical_pow_eq_bot_of_le {X : AlgebraicGeometry.Scheme.{u}} {d e : ℕ} (hde : d ≤ e)
     (h : X.nilradical ^ d = ⊥) : X.nilradical ^ e = ⊥ :=
   le_antisymm ((Scheme.IdealSheafData.pow_le_pow_of_le X.nilradical hde).trans h.le) bot_le
 
 /-- **The nilpotence of the nilradical with the exponent written `e + 1`** — the shape the
 induction of the second paragraph of [Stacks, Tag 0AYW] runs on, where `e` is an exponent with
 `ℐ^{e+1} = 0` and the induction is on `e`. -/
-theorem exists_nilradical_pow_succ_eq_bot (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem exists_nilradical_pow_succ_eq_bot (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     [CompactSpace X] : ∃ e : ℕ, X.nilradical ^ (e + 1) = ⊥ := by
-  obtain ⟨n, hn⟩ := X.isNilpotent_nilradical
+  obtain ⟨n, hn⟩ := (AlgebraicGeometry.Scheme.isNilpotent_nilradical X)
   exact ⟨n, nilradical_pow_eq_bot_of_le (Nat.le_succ n) hn⟩
 
 /-- **The module-level form: `ℐ^{e+1}·𝒪_X = 0`.** A power of the nilradical that vanishes as an
@@ -95,7 +97,7 @@ filtration of `𝒪_X` as well.
 
 Affine-locally the condition is that `ℐ(U)^{e+1}·Γ(X, U) = 0`, and `ℐ(U)^{e+1}` is the zero
 ideal. -/
-theorem idealPowerMultiple_nilradical_eq_bot {X : Scheme.{u}} {e : ℕ}
+theorem idealPowerMultiple_nilradical_eq_bot {X : AlgebraicGeometry.Scheme.{u}} {e : ℕ}
     (he : X.nilradical ^ (e + 1) = ⊥) :
     idealPowerMultiple X.nilradical (e + 1) (SheafOfModules.unit X.ringCatSheaf) = ⊥ := by
   refine (Stacks.Algebraization.idealPowerMultiple_eq_bot_iff_affine_smul_top
@@ -107,3 +109,4 @@ theorem idealPowerMultiple_nilradical_eq_bot {X : Scheme.{u}} {e : ℕ}
 end AlgebraicGeometry
 
 end
+end Stacks

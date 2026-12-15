@@ -60,7 +60,8 @@ a composite of isomorphisms.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 /-! ### Homology of the unit of an adjunction of exact functors -/
 
@@ -80,16 +81,16 @@ theorem homologyFunctor_map_unit_comp_mapHomologicalComplexHomologyIso {L : C �
     (HomologicalComplex.homologyFunctor C c i).map
           ((NatTrans.mapHomologicalComplex adj.unit c).app K ≫
             (G.mapHomologicalComplex c).map g) ≫
-        (G.mapHomologicalComplexHomologyIso c i).hom.app K' =
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.app K' =
       adj.unit.app ((HomologicalComplex.homologyFunctor C c i).obj K) ≫
-        G.map ((L.mapHomologicalComplexHomologyIso c i).inv.app K ≫
+        G.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L c i)).inv.app K ≫
           (HomologicalComplex.homologyFunctor D c i).map g) := by
-  have : (L ⋙ G).PreservesHomology := Functor.preservesHomology_comp L G
+  have : (L ⋙ G).PreservesHomology := CategoryTheory.Functor.preservesHomology_comp L G
   set S := (HomologicalComplex.shortComplexFunctor C c i).obj K with hS
   have hid : (S.mapHomologyIso (𝟭 C)).hom = CategoryStruct.id S.homology := by
     have hsq : (S.mapHomologyIso (𝟭 C)).hom
         = (S.mapHomologyIso (𝟭 C)).hom ≫ (S.mapHomologyIso (𝟭 C)).hom :=
-      ShortComplex.mapHomologyIso_comp_hom S (𝟭 C) (𝟭 C)
+      CategoryTheory.ShortComplex.mapHomologyIso_comp_hom S (𝟭 C) (𝟭 C)
     exact ((cancel_epi (S.mapHomologyIso (𝟭 C)).hom).mp
       ((Category.comp_id _).trans hsq)).symm
   have key : ShortComplex.homologyMap (S.mapNatTrans adj.unit) =
@@ -98,7 +99,7 @@ theorem homologyFunctor_map_unit_comp_mapHomologicalComplexHomologyIso {L : C �
     ShortComplex.homologyMap_mapNatTrans S adj.unit
   have hcomp : (S.mapHomologyIso (L ⋙ G)).hom =
       ((S.map L).mapHomologyIso G).hom ≫ G.map (S.mapHomologyIso L).hom :=
-    ShortComplex.mapHomologyIso_comp_hom S L G
+    CategoryTheory.ShortComplex.mapHomologyIso_comp_hom S L G
   have hgoal : ShortComplex.homologyMap (S.mapNatTrans adj.unit) ≫
       (S.mapHomologyIso (L ⋙ G)).hom = adj.unit.app S.homology := by
     rw [key, hid]
@@ -106,22 +107,22 @@ theorem homologyFunctor_map_unit_comp_mapHomologicalComplexHomologyIso {L : C �
   rw [hcomp] at hgoal
   have h0 : (HomologicalComplex.homologyFunctor C c i).map
           ((NatTrans.mapHomologicalComplex adj.unit c).app K) ≫
-        (G.mapHomologicalComplexHomologyIso c i).hom.app ((L.mapHomologicalComplex c).obj K) ≫
-          G.map ((L.mapHomologicalComplexHomologyIso c i).hom.app K) =
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.app ((L.mapHomologicalComplex c).obj K) ≫
+          G.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L c i)).hom.app K) =
       adj.unit.app ((HomologicalComplex.homologyFunctor C c i).obj K) :=
     hgoal
   have h1 : (HomologicalComplex.homologyFunctor C c i).map
           ((NatTrans.mapHomologicalComplex adj.unit c).app K) ≫
-        (G.mapHomologicalComplexHomologyIso c i).hom.app ((L.mapHomologicalComplex c).obj K) =
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.app ((L.mapHomologicalComplex c).obj K) =
       adj.unit.app ((HomologicalComplex.homologyFunctor C c i).obj K) ≫
-        G.map ((L.mapHomologicalComplexHomologyIso c i).inv.app K) :=
-    (Iso.eq_comp_inv (G.mapIso ((L.mapHomologicalComplexHomologyIso c i).app K))).mpr
+        G.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L c i)).inv.app K) :=
+    (Iso.eq_comp_inv (G.mapIso (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L c i)).app K))).mpr
       ((Category.assoc _ _ _).trans h0)
   have hn : (HomologicalComplex.homologyFunctor C c i).map ((G.mapHomologicalComplex c).map g) ≫
-        (G.mapHomologicalComplexHomologyIso c i).hom.app K' =
-      (G.mapHomologicalComplexHomologyIso c i).hom.app ((L.mapHomologicalComplex c).obj K) ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.app K' =
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.app ((L.mapHomologicalComplex c).obj K) ≫
         G.map ((HomologicalComplex.homologyFunctor D c i).map g) :=
-    (G.mapHomologicalComplexHomologyIso c i).hom.naturality g
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G c i)).hom.naturality g
   rw [CategoryTheory.Functor.map_comp, Category.assoc, hn, ← Category.assoc, h1, Category.assoc,
     ← G.map_comp]
 
@@ -151,10 +152,10 @@ noncomputable def torBaseChangeResolutionLift (N : ModuleCat.{u} R) :
       ((ModuleCat.restrictScalars.{u} (algebraMap R R')).mapHomologicalComplex
           (ComplexShape.down ℕ)).obj
         (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).complex :=
-  ProjectiveResolution.lift' ((ModuleCat.extendRestrictScalarsAdj (algebraMap R R')).unit.app N)
+  CategoryTheory.ProjectiveResolution.lift' ((ModuleCat.extendRestrictScalarsAdj (algebraMap R R')).unit.app N)
     (ProjectiveResolution.of N)
-    ((ModuleCat.restrictScalars.{u} (algebraMap R R')).mapAugmentation
-      (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).π)
+    ((CategoryTheory.Functor.mapAugmentation (ModuleCat.restrictScalars.{u} (algebraMap R R'))
+      (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).π))
 
 variable (R') in
 /-- The `R'`-linear adjoint `P ⊗_R R' ⟶ Q` of `torBaseChangeResolutionLift`, where `P` and `Q` are
@@ -221,8 +222,8 @@ noncomputable def torBaseChangeMap (i : ℕ) (M N : ModuleCat.{u} R) :
   ((ProjectiveResolution.of N).isoLeftDerivedObj (tensorLeft M) i).hom ≫
     (HomologicalComplex.homologyFunctor _ (ComplexShape.down ℕ) i).map
       (torBaseChangeChainMap R' M N) ≫
-      ((ModuleCat.restrictScalars.{u} (algebraMap R R')).mapHomologicalComplexHomologyIso
-          (ComplexShape.down ℕ) i).hom.app
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.restrictScalars.{u} (algebraMap R R'))
+          (ComplexShape.down ℕ) i)).hom.app
         (((tensorLeft ((torBaseChangeOfUniverse (S := R) (S' := R')).obj M)).mapHomologicalComplex
             (ComplexShape.down ℕ)).obj
           (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).complex) ≫
@@ -268,17 +269,17 @@ theorem torBaseChangeResolutionLiftAdj_comp_π [Module.Flat R R'] (N : ModuleCat
         ((ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).π.f 0) =
       (ProjectiveResolution.of N).π.f 0 ≫
         (ModuleCat.extendRestrictScalarsAdj (algebraMap R R')).unit.app N := by
-    have h := ProjectiveResolution.lift'_commutes_zero
+    have h := CategoryTheory.ProjectiveResolution.lift'_commutes_zero
       ((ModuleCat.extendRestrictScalarsAdj (algebraMap R R')).unit.app N)
       (ProjectiveResolution.of N)
-      ((ModuleCat.restrictScalars.{u} (algebraMap R R')).mapAugmentation
-        (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).π)
-    rw [Functor.mapAugmentation_f_zero] at h
+      ((CategoryTheory.Functor.mapAugmentation (ModuleCat.restrictScalars.{u} (algebraMap R R'))
+        (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).π))
+    rw [CategoryTheory.Functor.mapAugmentation_f_zero] at h
     exact h
   have hπ0 : ((torBaseChangeOfUniverse (S := R) (S' := R')).mapProjectiveResolution
         (ProjectiveResolution.of N)).π.f 0 =
       (torBaseChangeOfUniverse (S := R) (S' := R')).map ((ProjectiveResolution.of N).π.f 0) :=
-    Functor.mapAugmentation_f_zero _ (ProjectiveResolution.of N).π
+    CategoryTheory.Functor.mapAugmentation_f_zero _ (ProjectiveResolution.of N).π
   have htri : ∀ {X : ModuleCat.{u} R} (x : X ⟶ N),
       (torBaseChangeOfUniverse (S := R) (S' := R')).map
           (x ≫ (ModuleCat.extendRestrictScalarsAdj (algebraMap R R')).unit.app N) ≫
@@ -324,10 +325,10 @@ theorem isIso_homologyFunctor_map_torBaseChangeResolutionLiftAdj [Module.Flat R 
       (by rw [CategoryTheory.Functor.map_id, Category.comp_id])
   have hψ : torBaseChangeResolutionLiftAdj R' N ≫ Q.π = π' :=
     torBaseChangeResolutionLiftAdj_comp_π (R' := R') N
-  have h1 := ProjectiveResolution.homologyMap_map_eq_of_comp_eq π' F
+  have h1 := CategoryTheory.ProjectiveResolution.homologyMap_map_eq_of_comp_eq π' F
     (torBaseChangeResolutionLiftAdj R' N ≫ θ) (𝟙 _)
     (by rw [Category.assoc, hθ, hψ, Category.id_comp]) i
-  have h2 := ProjectiveResolution.homologyMap_map_eq_of_comp_eq Q.π F
+  have h2 := CategoryTheory.ProjectiveResolution.homologyMap_map_eq_of_comp_eq Q.π F
     (θ ≫ torBaseChangeResolutionLiftAdj R' N) (𝟙 _)
     (by rw [Category.assoc, hψ, hθ, Category.id_comp]) i
   rw [CategoryTheory.Functor.map_comp, HomologicalComplex.homologyMap_comp,
@@ -342,8 +343,8 @@ theorem torBaseChangeComparison_eq [Module.Flat R R'] (i : ℕ) (M N : ModuleCat
     torBaseChangeComparison R' i M N =
       (torBaseChangeOfUniverse (S := R) (S' := R')).map
           ((ProjectiveResolution.of N).isoLeftDerivedObj (tensorLeft M) i).hom ≫
-        (((torBaseChangeOfUniverse (S := R) (S' := R')).mapHomologicalComplexHomologyIso
-            (ComplexShape.down ℕ) i).inv.app
+        (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (torBaseChangeOfUniverse (S := R) (S' := R'))
+            (ComplexShape.down ℕ) i)).inv.app
           (((tensorLeft M).mapHomologicalComplex (ComplexShape.down ℕ)).obj
             (ProjectiveResolution.of N).complex) ≫
           (HomologicalComplex.homologyFunctor _ (ComplexShape.down ℕ) i).map
@@ -373,8 +374,8 @@ theorem torBaseChangeComparison_eq [Module.Flat R R'] (i : ℕ) (M N : ModuleCat
   have hΦ := habs ((ProjectiveResolution.of N).isoLeftDerivedObj (tensorLeft M) i).hom
     ((HomologicalComplex.homologyFunctor _ (ComplexShape.down ℕ) i).map
       (torBaseChangeChainMap R' M N))
-    (((ModuleCat.restrictScalars.{u} (algebraMap R R')).mapHomologicalComplexHomologyIso
-          (ComplexShape.down ℕ) i).hom.app
+    (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.restrictScalars.{u} (algebraMap R R'))
+          (ComplexShape.down ℕ) i)).hom.app
         (((tensorLeft ((torBaseChangeOfUniverse (S := R) (S' := R')).obj M)).mapHomologicalComplex
             (ComplexShape.down ℕ)).obj
           (ProjectiveResolution.of ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).complex))
@@ -418,9 +419,10 @@ theorem isIso_torBaseChangeComparison [Module.Flat R R'] (i : ℕ) (M N : Module
         ((torBaseChangeOfUniverse (S := R) (S' := R')).obj N)).isoLeftDerivedObj
         (tensorLeft ((torBaseChangeOfUniverse (S := R) (S' := R')).obj M)) i)))
   exact Iso.isIso_inv
-    (((torBaseChangeOfUniverse (S := R) (S' := R')).mapHomologicalComplexHomologyIso
-      (ComplexShape.down ℕ) i).app
+    (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (torBaseChangeOfUniverse (S := R) (S' := R'))
+      (ComplexShape.down ℕ) i)).app
         (((tensorLeft M).mapHomologicalComplex (ComplexShape.down ℕ)).obj
           (ProjectiveResolution.of N).complex))
 
 end ChangeOfRings
+end Stacks

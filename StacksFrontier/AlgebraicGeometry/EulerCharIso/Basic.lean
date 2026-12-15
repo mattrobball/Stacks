@@ -47,13 +47,15 @@ transport along an isomorphism by itself, so both instances are hypotheses.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Degree-`n` cohomology of modules on a scheme over `k`, as a functor to `k`-vector spaces:
 the right-derived functor of evaluation on the whole space, followed by restriction of scalars
@@ -61,7 +63,7 @@ along the structure morphism. Its value on objects is `AlgebraicGeometry.cohomol
 noncomputable def cohomologyOverFieldFunctor (n : ℕ) : X.Modules ⥤ ModuleCat.{u} k :=
   (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n ⋙
     ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
 
 /-- The functor's value on objects is `AlgebraicGeometry.cohomologyOverField`. -/
 theorem cohomologyOverFieldFunctor_obj (n : ℕ) (F : X.Modules) :
@@ -72,7 +74,7 @@ theorem cohomologyOverFieldFunctor_obj (n : ℕ) (F : X.Modules) :
 noncomputable def cohomologyOverFieldIso {F G : X.Modules} (e : F ≅ G) (n : ℕ) :
     cohomologyOverField k f F n ≅ cohomologyOverField k f G n :=
   (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
     (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).mapIso e)
 
 /-- Isomorphic modules have cohomology of the same dimension in every degree. -/
@@ -82,13 +84,13 @@ theorem finrank_cohomologyOverField_eq_of_iso {F G : X.Modules} (e : F ≅ G) (n
   (cohomologyOverFieldIso k f e n).toLinearEquiv.finrank_eq
 
 /-- **The Euler characteristic is an isomorphism invariant.** -/
-theorem eulerCharacteristic_eq_of_iso [IsProper f] {F G : X.Modules} [F.IsCoherent]
-    [G.IsCoherent] (e : F ≅ G) : eulerCharacteristic k f F = eulerCharacteristic k f G := by
+theorem eulerCharacteristic_eq_of_iso [AlgebraicGeometry.IsProper f] {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent G)] (e : F ≅ G) : eulerCharacteristic k f F = eulerCharacteristic k f G := by
   simp only [eulerCharacteristic_eq_finsum, finrank_cohomologyOverField_eq_of_iso k f e]
 
 /-- **The degree of a finite locally free sheaf of constant rank is an isomorphism
 invariant.** -/
-theorem curveDegree_eq_of_iso [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem curveDegree_eq_of_iso [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     {E E' : X.Modules} (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' rank] (e : E ≅ E') :
@@ -96,10 +98,11 @@ theorem curveDegree_eq_of_iso [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
   simp only [curveDegree, finrank_cohomologyOverField_eq_of_iso k f e]
 
 /-- **The degree of an invertible sheaf is an isomorphism invariant.** -/
-theorem invertibleCurveDegree_eq_of_iso [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem invertibleCurveDegree_eq_of_iso [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     {L L' : X.Modules} [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L'] (e : L ≅ L') :
     invertibleCurveDegree k f hdim L = invertibleCurveDegree k f hdim L' := by
   simp only [invertibleCurveDegree, finrank_cohomologyOverField_eq_of_iso k f e]
 
 end AlgebraicGeometry
+end Stacks

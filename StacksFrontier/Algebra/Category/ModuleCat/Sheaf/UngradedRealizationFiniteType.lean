@@ -113,28 +113,28 @@ namespace SheafOfModules.GradedModule
 open Stacks.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-  {A : SheafOfModules.GradedAlgebra.{w, w} R} [A.IsCommutative]
-  (M : SheafOfModules.GradedModule.{w, w, w} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R} [A.IsCommutative]
+  (M : GradedModule.{w, w, w} A)
 
 omit [A.IsCommutative] in
 /-- Transporting a homogeneous section along an equality of degrees does not change its image in
 the total module. -/
-theorem incl_castHom {i j : ℤ} (h : i = j) (X : Cᵒᵖ) (y : (M.piece i).val.obj X) :
+theorem _root_.Stacks.SheafOfModules.GradedModule.incl_castHom {i j : ℤ} (h : i = j) (X : Cᵒᵖ) (y : (M.piece i).val.obj X) :
     M.toPresheafGradedModule.incl i y =
-      M.toPresheafGradedModule.incl j (SheafOfModules.castHom M.piece h X y) := by
+      M.toPresheafGradedModule.incl j (castHom M.piece h X y) := by
   subst h
-  rw [SheafOfModules.castHom_rfl]
+  rw [castHom_rfl]
 
 omit [A.IsCommutative] in
 /-- Images in the total module of a finite family of homogeneous sections add up. -/
-theorem sum_incl {k : ℕ} (n : ℤ) (X : Cᵒᵖ) (y : Fin k → (M.piece n).val.obj X) :
+theorem _root_.Stacks.SheafOfModules.GradedModule.sum_incl {k : ℕ} (n : ℤ) (X : Cᵒᵖ) (y : Fin k → (M.piece n).val.obj X) :
     ∑ a, M.toPresheafGradedModule.incl n (y a) =
       M.toPresheafGradedModule.incl n (∑ a, y a) :=
   (map_sum (DirectSum.of (fun j : ℤ => ((M.piece j).val.obj X : Type w)) n) y Finset.univ).symm
 
 /-- Generation of a graded module by finitely many homogeneous sections, with homogeneous
 coefficients, is generation with coefficients in the ungraded realization. -/
-theorem generatesHomogeneous_of_generates {U : C} {k : ℕ} (d : Fin k → ℤ)
+theorem _root_.Stacks.SheafOfModules.GradedModule.generatesHomogeneous_of_generates {U : C} {k : ℕ} (d : Fin k → ℤ)
     (s : ∀ a, (M.piece (d a)).val.obj (op U)) (hs : M.Generates (J := J) d s) :
     M.toPresheafGradedModule.GeneratesHomogeneous J d s := by
   intro n V f x
@@ -151,19 +151,19 @@ theorem generatesHomogeneous_of_generates {U : C} {k : ℕ} (d : Fin k → ℤ)
     intro a
     rw [Stacks.GradedModule.totalRestrict_incl, Stacks.GradedModule.incl_smul_incl,
       M.smulSection_apply]
-    exact incl_castHom M (show d a + (n - d a) = n by omega) (op W) _
-  rw [Finset.sum_congr rfl fun a _ => hterm a, sum_incl, hc,
+    exact GradedModule.incl_castHom M (show d a + (n - d a) = n by omega) (op W) _
+  rw [Finset.sum_congr rfl fun a _ => hterm a, GradedModule.sum_incl, hc,
     Stacks.GradedModule.totalRestrict_incl]
   rfl
 
 /-- The presheaf total module of a graded module of finite type is of finite type. -/
-theorem isFiniteType_presheaf_totalPresheafMod (h : M.IsFiniteType (J := J)) :
-    PresheafOfModules.IsFiniteType J M.toPresheafGradedModule.totalPresheafMod := by
+theorem _root_.Stacks.SheafOfModules.GradedModule.isFiniteType_presheaf_totalPresheafMod (h : M.IsFiniteType (J := J)) :
+    Stacks.PresheafOfModules.IsFiniteType J M.toPresheafGradedModule.totalPresheafMod := by
   obtain ⟨I, U, hU, hgen⟩ := h.exists_generators
   refine Stacks.GradedModule.isFiniteType_totalPresheafMod
     (M := M.toPresheafGradedModule) J ⟨I, U, hU, fun i => ?_⟩
   obtain ⟨k, d, s, hs⟩ := hgen i
-  exact ⟨k, d, s, generatesHomogeneous_of_generates M d s hs⟩
+  exact ⟨k, d, s, GradedModule.generatesHomogeneous_of_generates M d s hs⟩
 
 section Sheaf
 
@@ -172,19 +172,19 @@ variable [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
 
 /-- The total module `⨁ₙ Mₙ` of a graded module of finite type is of finite type, in the
 sectionwise sense, as a sheaf of modules over the ungraded realization of the algebra. -/
-theorem isFiniteType_presheaf_ungradedSheaf (h : M.IsFiniteType (J := J)) :
-    PresheafOfModules.IsFiniteType J M.ungradedSheaf.val :=
+theorem _root_.Stacks.SheafOfModules.GradedModule.isFiniteType_presheaf_ungradedSheaf (h : M.IsFiniteType (J := J)) :
+    Stacks.PresheafOfModules.IsFiniteType J M.ungradedSheaf.val :=
   isFiniteType_presheaf_sheafification (A.toPresheafGradedAlgebra.toTotalSheaf J)
-    M.toPresheafGradedModule.totalPresheafMod (isFiniteType_presheaf_totalPresheafMod M h)
+    M.toPresheafGradedModule.totalPresheafMod (GradedModule.isFiniteType_presheaf_totalPresheafMod M h)
 
 /-- The total module `⨁ₙ Mₙ` of a graded module of finite type is of finite type in Mathlib's
 categorical sense. -/
-theorem isFiniteType_ungradedSheaf
+theorem _root_.Stacks.SheafOfModules.GradedModule.isFiniteType_ungradedSheaf
     [∀ Z : C, HasWeakSheafify (J.over Z) AddCommGrpCat.{w}]
     [∀ Z : C, (J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (h : M.IsFiniteType (J := J)) : M.ungradedSheaf.IsFiniteType :=
-  _root_.SheafOfModules.isFiniteType_of_presheaf_isFiniteType M.ungradedSheaf
-    (isFiniteType_presheaf_ungradedSheaf M h)
+  isFiniteType_of_presheaf_isFiniteType M.ungradedSheaf
+    (GradedModule.isFiniteType_presheaf_ungradedSheaf M h)
 
 end Sheaf
 

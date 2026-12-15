@@ -38,19 +38,21 @@ morphism `ι : 𝐏(ℱ) ⟶ 𝐏(ℰ)` vanishes: by
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.obj X.property}
-  [hE : E.IsQuasicoherentOnSite] [hF : F.IsQuasicoherentOnSite]
+  [hE : (SheafOfModules.IsQuasicoherentOnSite E)] [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
   (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V)) (i : L ⟶ E)
@@ -114,9 +116,9 @@ theorem moduleReadingMap_comp_moduleReadingMap_eq_zero (hiq : i ≫ q = 0)
   have := preservesZeroMorphisms_modulePullback B S hS ψ
   have : (representedSmallEtaleModuleEquivalence B S hS T).inverse.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
-  have : (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  have : (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).PreservesZeroMorphisms :=
-    have := (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    have := (AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
         T.left.property).isRightAdjoint
     Functor.preservesZeroMorphisms_of_isRightAdjoint _
@@ -128,13 +130,13 @@ short exact**: the inverse image along an étale morphism is exact (Stacks 03LV)
 restriction from the small étale site to the small Zariski site is exact on sequences with
 quasi-coherent kernel (Stacks 06VE). -/
 theorem shortExact_moduleReadingMap (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L))
     {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ X)
     (hψ : IsEtale B S hS ψ.hom) :
     (ShortComplex.mk (moduleReadingMap i ψ) (moduleReadingMap q ψ)
       (moduleReadingMap_comp_moduleReadingMap_eq_zero q i hiq ψ)).ShortExact := by
   let : Limits.HasZeroMorphisms (SheafOfModules.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)) :=
     Preadditive.preadditiveHasZeroMorphisms
   have hex : exactFunctor (Modules.{u, u} B S hS X.obj X.property)
@@ -160,10 +162,11 @@ theorem shortExact_moduleReadingMap (hiq : i ≫ q = 0)
     inferInstance
   have h4 := @ShortComplex.ShortExact.map_of_exact _ _ _ _ _ _ _ h₁'
       (representedSmallEtaleModuleEquivalence B S hS T).inverse _ _ _
-  have h5 := _root_.AlgebraicGeometry.SmallEtale.shortExact_restrictModule_map _ _ _ h4 h₃
+  have h5 := AlgebraicGeometry.SmallEtale.shortExact_restrictModule_map _ _ _ h4 h₃
   refine ShortComplex.shortExact_of_iso
     (ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp)) h5
 
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

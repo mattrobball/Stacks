@@ -95,15 +95,17 @@ objects carry the comparison isomorphism in `𝒵` that the last step of the arg
 * [Stacks Project, Tag 06MR](https://stacks.math.columbia.edu/tag/06MR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The substack of Stacks 06MR.** A property of the objects of an algebraic stack `𝒵` over `S`
 is closed under isomorphism and its full subcategory is an algebraic stack satisfying condition
@@ -243,3 +245,4 @@ theorem eq_of_isReducedLocallyNoetherianUniquePointSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -125,7 +125,7 @@ and `projectionFormulaMapAt` are reducible retypings across that equality.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.RingedSpace _root_.PresheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace _root_.PresheafOfModules
 open scoped TensorProduct CategoryTheory.Prod
 
 universe u

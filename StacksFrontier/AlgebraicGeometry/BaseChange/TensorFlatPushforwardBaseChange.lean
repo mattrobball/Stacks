@@ -81,9 +81,10 @@ category, which is the model the base-change map of Stacks 08HY is carried at.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeTensorComparison)
@@ -93,6 +94,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -109,7 +111,7 @@ The source asserts this to be equivalent to its conditions (2) and (3), which qu
 Cartesian affine-open charts; that equivalence is not carried by this library, so the three
 conclusions below that say "the equivalent conditions of Stacks 0DJ8 hold" are all read in this
 form. -/
-public def PointwiseBaseChangeIsIso {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public def PointwiseBaseChangeIsIso {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') : Prop :=
@@ -134,7 +136,7 @@ statement in the proof displays it: the derived base-change map of Stacks 08HY a
 followed by Rf'_* of the base-change comparison of Stacks 0DJA taken at the derived-to-ordinary \
 comparison L(g')^*𝒢^• ⟶ (g')^*𝒢^•. The target uses the ORDINARY pullback (g')^*𝒢^•, which the \
 source sets in bold, and the derived-to-ordinary comparison is not assumed invertible"]
-public def tensorFlatBaseChangeMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public def tensorFlatBaseChangeMap {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -163,8 +165,8 @@ pointwise condition, the composition `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'` i
 
 It is proved as `AlgebraicGeometry.globalBaseChangeIsIsoOfPointwise`. -/
 public def GlobalBaseChangeIsIsoOfPointwise : Prop :=
-  ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
-    IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f →
+  ∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+    IsPullback g' f' f g → AlgebraicGeometry.QuasiCompact f → AlgebraicGeometry.QuasiSeparated f →
     ∀ (w : g' ≫ f = f' ≫ g)
       (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
         f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -183,7 +185,7 @@ it holds for `L(g')^*(E ⊗^L_{𝒪_X} K) ⟶ L(g')^*E ⊗^L_{𝒪_{X'}} K'`, fo
 
 It is proved as `AlgebraicGeometry.pointwiseBaseChangeTensor`. -/
 public def PointwiseBaseChangeTensor : Prop :=
-  ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+  ∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
     IsPullback g' f' f g →
     ∀ (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules)
       (K' : DerivedCategory X'.Modules)
@@ -204,7 +206,7 @@ This is the one step the source performs rather than cites: it checks the condit
 where `𝒢^•_x ⊗_{𝒪_{S,s}} 𝒪_{S',s'}` computes the derived tensor product because the terms of
 `𝒢^•` are flat over `S`. It is proved as `AlgebraicGeometry.pointwiseBaseChangeOfFlatOver`. -/
 public def PointwiseBaseChangeOfFlatOver : Prop :=
-  ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+  ∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
     IsPullback g' f' f g →
     ∀ (w : g' ≫ f = f' ≫ g) (G : CochainComplex X.Modules ℤ),
       CochainComplex.minus X.Modules G →
@@ -224,7 +226,7 @@ Stacks 079U at `(E, K)`, then it holds for the base-change comparison
 This is `AlgebraicGeometry.isIso_baseChangeCohomologyMap_baseChangeTensorComparison` read
 through `PointwiseBaseChangeIsIso`. It is not conclusion (1) of Stacks 0DJA, whose hypothesis
 is the pointwise condition for `(K, K', φ)` itself and whose `φ` is arbitrary. -/
-public theorem pointwiseBaseChangeIsIso_tensor_of_isIso {X X' S S' : Scheme.{u}}
+public theorem pointwiseBaseChangeIsIso_tensor_of_isIso {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     (E K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') (hφ : IsIso φ)
@@ -251,8 +253,8 @@ This is **not** Stacks 0A1D. K-flatness over `𝒪_X` neither implies nor is imp
 of the terms over `S`, so this is a statement about a different class of complexes. -/
 public theorem isIso_tensorFlatBaseChangeMap_of_kFlat
     (h0DJ9 : GlobalBaseChangeIsIsoOfPointwise.{u})
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (w : g' ≫ f = f' ≫ g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -283,3 +285,4 @@ public theorem isIso_tensorFlatBaseChangeMap_of_kFlat
 end AlgebraicGeometry
 
 end
+end Stacks

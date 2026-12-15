@@ -262,7 +262,7 @@ sets: both are precomposition along a functor of small étale sites, and composi
 étale morphism is left adjoint to base change along it. -/
 public def smallEtaleSetsRestrictionAdjunction {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] :
     etaleRestrictionSets.{u, v} f ⊣ smallEtaleDirectImage.{u, v} f :=
-  (smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous _ _
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous _ _
 
 /-- The restriction/direct-image adjunction, abbreviated. -/
 private abbrev restrictionAdjunction {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] :
@@ -312,12 +312,12 @@ private lemma isIso_overPullback_of_restriction {X : Scheme.{u}} (U : X.Etale)
   rw [← ObjectProperty.isIso_hom_iff, NatTrans.isIso_iff_isIso_app]
   intro W
   let V : U.left.Etale := Scheme.Etale.mk W.unop.hom.left
-  let k : (smallEtaleCompose U.hom).obj V ≅ W.unop.left :=
+  let k : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj V ≅ W.unop.left :=
     MorphismProperty.Over.isoMk (Iso.refl _) (by
       change 𝟙 W.unop.left.left ≫ W.unop.left.hom = W.unop.hom.left ≫ U.hom
       rw [Category.id_comp]
       exact (MorphismProperty.Over.w W.unop.hom).symm)
-  have : IsIso (a.hom.app (op ((smallEtaleCompose U.hom).obj V))) := by
+  have : IsIso (a.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj V))) := by
     change IsIso (((restriction.{u, v} U.hom).map a).hom.app (op V))
     infer_instance
   change IsIso (a.hom.app (op W.unop.left))

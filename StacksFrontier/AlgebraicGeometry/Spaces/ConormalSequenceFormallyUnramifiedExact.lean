@@ -43,16 +43,18 @@ namespace `AlgebraicGeometry.Space`, of `UniversalThickeningDifferentialsIso.lea
 registrations of Stacks 060F stay where they are, in `ConormalSequenceFormallyUnramified.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-! ### The two clauses of Stacks 05ZA for the thickening -/
@@ -186,3 +188,4 @@ theorem thickeningConormalSequence_exact_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

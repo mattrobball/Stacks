@@ -70,31 +70,33 @@ already tagged at its own statement, and Tag 0E8Q's `equivalence` label has a si
 * [Stacks Project, Tag 081E](https://stacks.math.columbia.edu/tag/081E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An object of finite presentation over a quasi-compact, quasi-separated base is itself
 quasi-compact and quasi-separated as a space.  This is the hypothesis bundle that
 `AlgebraicGeometry.exists_isIso_baseChange_of_isIso_limitBaseChange` asks for on both of its
 objects, and each of the two stages of the proof below has to supply it. -/
-lemma compactSpace_and_quasiSeparatedSpace_left {T : Scheme.{u}} [CompactSpace T]
+lemma compactSpace_and_quasiSeparatedSpace_left {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
     [QuasiSeparatedSpace T] (X : Over T) (hX : FinitePresentation X.hom) :
     CompactSpace X.left ∧ QuasiSeparatedSpace X.left := by
-  have : QuasiCompact X.hom := hX.2.1
-  have : QuasiSeparated X.hom := hX.2.2
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace X.hom,
-    quasiSeparatedSpace_of_quasiSeparated X.hom⟩
+  have : AlgebraicGeometry.QuasiCompact X.hom := hX.2.1
+  have : AlgebraicGeometry.QuasiSeparated X.hom := hX.2.2
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom,
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom⟩
 
 section
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 include hc in
@@ -131,9 +133,9 @@ theorem exists_iso_after_baseChange (i : I) (X Y : Over (D.obj i))
     ⟨hZj, compactSpace_and_quasiSeparatedSpace_left _ hZj⟩
   obtain ⟨hXj, hXjc, hXjq⟩ := hfp X hX
   obtain ⟨hYj, hYjc, hYjq⟩ := hfp Y hY
-  have : LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj Y).hom := hYj.1
-  have : LocallyOfFinitePresentation g.left := by
-    have : LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e)).obj Y).hom) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj Y).hom := hYj.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e)).obj Y).hom) := by
       rw [Over.w g]; exact hXj.1
     exact locallyOfFinitePresentation_of_comp g.left ((Over.pullback (D.map e)).obj Y).hom
   obtain ⟨k, m, hk⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc j
@@ -151,3 +153,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

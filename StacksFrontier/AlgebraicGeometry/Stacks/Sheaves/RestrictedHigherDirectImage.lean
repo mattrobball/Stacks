@@ -122,14 +122,16 @@ because only `Dg` has to be pushed past `H^i`.
 * [Stacks Project, Tag 093Y](https://stacks.math.columbia.edu/tag/093Y)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe w w' v u v' u' dX dY
 
@@ -194,6 +196,7 @@ end AlgebraicGeometry.RingedToposHom
 /-! ### Stacks 0GQH -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' vX wX vY wY dU dV dF dG dX dY
 
@@ -202,23 +205,23 @@ open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type vX} [Category.{wX} 𝒳] {𝒴 : Type vY} [Category.{wY} 𝒴]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (fStack : 𝒳 ⥤ 𝒴) (hfStack : p𝒳.IsFibredOneMorphism p𝒴 fStack)
-  (fChart : 𝒰 ⥤ 𝒱) (hfChart : p.IsFibredOneMorphism q fChart)
-  (y : 𝒱 ⥤ 𝒴) (hy : q.IsFibredOneMorphism p𝒴 y)
-  (y' : 𝒰 ⥤ 𝒳) (hy' : p.IsFibredOneMorphism p𝒳 y')
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (fStack : 𝒳 ⥤ 𝒴) (hfStack : (CategoryTheory.Functor.IsFibredOneMorphism p𝒳 p𝒴 fStack))
+  (fChart : 𝒰 ⥤ 𝒱) (hfChart : (CategoryTheory.Functor.IsFibredOneMorphism p q fChart))
+  (y : 𝒱 ⥤ 𝒴) (hy : (CategoryTheory.Functor.IsFibredOneMorphism q p𝒴 y))
+  (y' : 𝒰 ⥤ 𝒳) (hy' : (CategoryTheory.Functor.IsFibredOneMorphism p p𝒳 y'))
   [∀ P : 𝒰ᵒᵖ ⥤ Type u, fChart.op.HasPointwiseRightKanExtension P]
   [∀ P : 𝒳ᵒᵖ ⥤ Type u, fStack.op.HasPointwiseRightKanExtension P]
   [∀ P : 𝒱ᵒᵖ ⥤ Type u, y.op.HasPointwiseRightKanExtension P]
@@ -356,3 +359,4 @@ noncomputable def restrictedHigherDirectImageChartIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,17 +36,19 @@ still factors through `p`.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `p : U ⟶ X` be a morphism of presheaves on the big fppf site of `S` and let
 `f : h_Y ⟶ X` be a morphism from the presheaf represented by an object `Y` of the site whose
@@ -64,7 +66,7 @@ theorem exists_finite_affine_cover_factoring
     ∃ (ι : Type u) (_ : Finite ι) (Z : ι → BigFppfOver B S hS) (q : ∀ i, Z i ⟶ Y),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (q i))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
       (∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (q i))) ∧
       ∀ i, ∃ g : yoneda.obj (Z i) ⟶ U, yoneda.map (q i) ≫ f = g ≫ p := by
@@ -72,7 +74,7 @@ theorem exists_finite_affine_cover_factoring
   have key : ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
       ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ Y),
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
         IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map q)) ∧
         y ∈ Set.range ((BigFppfOver.toScheme B S hS).map q) ∧
         ∃ g : yoneda.obj Z ⟶ U, yoneda.map q ≫ f = g ≫ p := by
@@ -108,9 +110,9 @@ theorem exists_finite_affine_cover_factoring
       exact injective_pointsToScheme B S hS Y hw'eq ▸ hw'O
     have hor : ((BigFppfOver.toScheme B S hS).map q).opensRange = V :=
       Opens.ext hqrange
-    have haff : IsAffine ((BigFppfOver.toScheme B S hS).map q).opensRange := by
+    have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).map q).opensRange := by
       rwa [hor]
-    refine ⟨Z, q, hqoi, IsAffine.of_isIso
+    refine ⟨Z, q, hqoi, AlgebraicGeometry.IsAffine.of_isIso
       ((BigFppfOver.toScheme B S hS).map q).isoOpensRange.hom, ?_, ?_,
       Subfunctor.lift (yoneda.map q) hle ≫ g₀, ?_⟩
     · rw [hqrange]; exact V.is_open'
@@ -138,7 +140,7 @@ theorem exists_finite_affine_cover_factoring_of_isQuasiCompactSpace
     ∃ (ι : Type u) (_ : Finite ι) (Z : ι → BigFppfOver B S hS) (q : ∀ i, Z i ⟶ Y),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (q i))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
       (∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (q i))) ∧
       ∀ i, ∃ g : yoneda.obj (Z i) ⟶ U, yoneda.map (q i) ≫ f = g ≫ p := by
@@ -206,3 +208,4 @@ theorem exists_isOpenSubspace_isRepresentable_factoring_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

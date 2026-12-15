@@ -123,6 +123,7 @@ then a cyclic `A'`-module.
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -296,3 +297,4 @@ theorem artinSchreier_three_legs :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

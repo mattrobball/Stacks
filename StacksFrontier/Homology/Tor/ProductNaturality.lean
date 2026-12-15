@@ -42,14 +42,16 @@ K-projective and K-flat.  No naturality at an arbitrary source is claimed.
 * [Stacks Project, Tag 068H](https://stacks.math.columbia.edu/tag/068H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Category
 open CochainComplex.DerivedTensor
 
 universe u
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -137,7 +139,7 @@ private lemma naturality_cancel {C : Type*} [Category C] [MonoidalCategory C]
 `Hⁱ⁺ʲ(u ⊗ v)` is the same as applying `Hⁱ(u) ⊗ Hʲ(v)` and then tensoring the classes. -/
 public theorem cohomologyTensorProduct_naturality_of_isKProjective
     (P₀ Q₀ : CochainComplex (ModuleCat.{u} R) ℤ) [P₀.IsKProjective] [Q₀.IsKProjective]
-    (hP₀ : P₀.KFlat) (hQ₀ : Q₀.KFlat) {K L : DObj R}
+    (hP₀ : (Stacks.CochainComplex.KFlat P₀)) (hQ₀ : (Stacks.CochainComplex.KFlat Q₀)) {K L : DObj R}
     (u : DerivedCategory.Q.obj P₀ ⟶ K) (v : DerivedCategory.Q.obj Q₀ ⟶ L) (i j : ℤ) :
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map u ⊗ₘ
           (DerivedCategory.homologyFunctor (ModuleCat.{u} R) j).map v) ≫
@@ -259,3 +261,4 @@ public theorem cohomologyTensorProduct_naturality_of_isKProjective
 end RingTheory.TorProducts
 
 end
+end Stacks

@@ -42,15 +42,17 @@ Part (2) is `AlgebraicGeometry.Space.strictTransformSheaf_preimage_sumClosedSubs
 * [Stacks Project, Tag 083U](https://stacks.math.columbia.edu/tag/083U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0867, part (1).** Let `Z ⊆ 𝔅` and `D ⊆ 𝔅` be closed subspaces of an algebraic
 space over `S` with `D` an effective Cartier divisor, and let `Z + D` be the closed subspace cut
@@ -126,3 +128,4 @@ theorem isBlowupAlong_sumClosedSubspaces_and_strictTransformSheaf_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

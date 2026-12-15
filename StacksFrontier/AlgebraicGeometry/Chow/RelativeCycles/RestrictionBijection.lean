@@ -290,10 +290,10 @@ theorem relativeDimension_le_of_restrictedFiberMap {X S T : Scheme.{u}} (f : X �
         ((pullback.snd f g).fiberToSpecResidueField t) x ≤
       relativeDimension (fieldChowSituation (S.residueField (g t))).dimensionFunction
         (f.fiberToSpecResidueField (g t))
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
   set B := residueFieldBaseChangeSituation g t
   set q := f.fiberToSpecResidueField (g t)
-  set y := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x
+  set y := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x
   set i := (integralComponentAt y).subschemeι with hi
   have hZ : schemeDeltaDimension B.base (i ≫ q) =
       ((relativeDimension B.base.dimensionFunction q y : ℤ) : EInt) :=
@@ -342,10 +342,10 @@ theorem ComplementFibreDimensionLT.baseChange {X S U T : Scheme.{u}} (f : X ⟶ 
     ComplementFibreDimensionLT (pullback.snd f g) (pullback.snd fU g)
       (pullbackRestrict f fU j h g) (pullbackRestrict_snd f fU j h g) r := by
   intro t x hx
-  set w := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x
+  set w := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x
   have hxw : f.fiberι (g t) w = pullback.fst f g ((pullback.snd f g).fiberι t x) := by
     have hmap := congrArg (fun m : (pullback.snd f g).fiber t ⟶ X => m x)
-      (restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
     simpa only [Scheme.Hom.comp_apply] using hmap
   have hxnot : (pullback.snd f g).fiberι t x ∉ Set.range (pullbackRestrict f fU j h g).base := by
     rwa [range_fiberRestrict (pullback.snd f g) (pullback.snd fU g)

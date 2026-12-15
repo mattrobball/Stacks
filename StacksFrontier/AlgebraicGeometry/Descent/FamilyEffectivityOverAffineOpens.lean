@@ -22,25 +22,27 @@ restricted datum are again affine, so the datum restricted to `U` is effective.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `𝒰` be an fpqc covering family of `S` and let `D` be a descent datum relative to it whose
 structure morphisms are affine. Then the restriction of `D` to any affine open of `S` is
 effective. -/
-theorem isFamilyEffective_restrictBase_of_isAffineHom {S : Scheme.{u}}
+theorem isFamilyEffective_restrictBase_of_isAffineHom {S : AlgebraicGeometry.Scheme.{u}}
     {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S)
-    (D : DescentData 𝒰.f) (hD : ∀ i, IsAffineHom (D.obj i).hom)
-    (U : S.Opens) (hU : IsAffineOpen U) :
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
+    (D : DescentData 𝒰.f) (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom)
+    (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ((MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U)).functor.obj D).IsFamilyEffective :=
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   isFamilyEffective_of_isAffineHom_of_affineBase
     (PreZeroHypercover.restrictBase 𝒰 U).f
     (PreZeroHypercover.mem_fpqcPrecoverage_restrictBase 𝒰 U h𝒰) _
@@ -49,3 +51,4 @@ theorem isFamilyEffective_restrictBase_of_isAffineHom {S : Scheme.{u}}
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

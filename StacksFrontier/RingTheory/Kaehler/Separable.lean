@@ -69,7 +69,7 @@ itself to be one of them.
   ega "0 19.6.1" "special case",
   ega "0 21.5.1" "special case",
   ega "0 22.2.1" "special case"]
-private theorem Algebra.FormallySmooth.of_isSeparablyGenerated (k K : Type*) [Field k] [Field K]
+private theorem _root_.Stacks.Algebra.FormallySmooth.of_isSeparablyGenerated (k K : Type*) [Field k] [Field K]
     [Algebra k K] [Algebra.IsSeparablyGenerated k K] : Algebra.FormallySmooth k K := by
   obtain ⟨s, hs, hsep⟩ :=
     Algebra.IsSeparablyGenerated.isSeparable (k := k) (K := K)
@@ -84,13 +84,13 @@ subextensions, hence separably generated, hence formally smooth by Stacks 00TW. 
   ega "0 19.6.1" "special case",
   ega "0 21.5.1" "special case",
   ega "0 22.2.1" "special case", sga "1 III 1.2" "field base, special case"]
-private theorem Algebra.FormallySmooth.of_isTranscendentalSeparable (k K : Type*) [Field k]
+private theorem _root_.Stacks.Algebra.FormallySmooth.of_isTranscendentalSeparable (k K : Type*) [Field k]
     [Field K] [Algebra k K] [Algebra.EssFiniteType k K] [Algebra.IsTranscendentalSeparable k K] :
     Algebra.FormallySmooth k K :=
   have : Algebra.EssFiniteType k (⊤ : IntermediateField k K) :=
     (Algebra.EssFiniteType.iff_of_algEquiv (IntermediateField.topEquiv (F := k) (E := K))).mpr
       inferInstance
-  have := Algebra.FormallySmooth.of_isSeparablyGenerated k (⊤ : IntermediateField k K)
+  have := Stacks.Algebra.FormallySmooth.of_isSeparablyGenerated k (⊤ : IntermediateField k K)
   .of_equiv IntermediateField.topEquiv
 
 namespace Stacks.KaehlerDifferential.ConormalKernel
@@ -196,11 +196,11 @@ space structure. Finitely generated separable is `Algebra.EssFiniteType` togethe
 of Stacks 030O (2). Generalized: the quotient is an arbitrary surjection onto a field rather than
 the residue field of a local ring, and `R` is not assumed Noetherian; the source's statement is
 the case `B := IsLocalRing.ResidueField R`. See the module docstring."]
-public theorem KaehlerDifferential.kerCotangentToTensor_injective_of_isTranscendentalSeparable
+public theorem _root_.Stacks.KaehlerDifferential.kerCotangentToTensor_injective_of_isTranscendentalSeparable
     (k R B : Type*) [Field k] [CommRing R] [Field B] [Algebra k R] [Algebra R B] [Algebra k B]
     [IsScalarTower k R B] [Algebra.EssFiniteType k B] [Algebra.IsTranscendentalSeparable k B]
     (h : Function.Surjective (algebraMap R B)) :
-    Function.Injective (kerCotangentToTensor k R B) := by exact
-        Stacks.KaehlerDifferential.ConormalKernel.solution k R B h
+    Function.Injective (KaehlerDifferential.kerCotangentToTensor k R B) := by exact
+                            Stacks.KaehlerDifferential.ConormalKernel.solution k R B h
 
 end

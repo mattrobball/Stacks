@@ -229,7 +229,7 @@ ring is free (`Module.free_of_flat_of_finrank_eq`). -/
 `Module.free_of_flat_of_finrank_eq`.",
   ega "IV 11.3.12" "more general",
   ega "IV 15.2.4" "Freeness clause"]
-public theorem Module.free_of_flat_of_preconnectedSpace (R : Type u) [CommRing R]
+public theorem _root_.Stacks.Module.free_of_flat_of_preconnectedSpace (R : Type u) [CommRing R]
     [Finite (MaximalSpectrum R)] [PreconnectedSpace (PrimeSpectrum R)] (M : Type v)
     [AddCommGroup M] [Module R M] [Module.FinitePresentation R M] [Module.Flat R M] :
     Module.Free R M := by apply Stacks.LocalRing.SemiLocalFreeness.solution

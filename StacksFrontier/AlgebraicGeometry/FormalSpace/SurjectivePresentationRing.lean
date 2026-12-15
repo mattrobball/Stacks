@@ -73,11 +73,13 @@ compose this result with the arrow (1) ⟹ (2) of
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -90,16 +92,16 @@ private theorem exists_small_representatives {α : Type v} [Nonempty α] {β : T
     ⟨equivShrink β (f a), (Function.invFun_eq ⟨a, (Equiv.symm_apply_apply _ _).symm⟩).trans
       (Equiv.symm_apply_apply _ _)⟩⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphisms into an fppf sheaf with `u`-small sections from a represented sheaf form a
 `u`-small set: by the Yoneda lemma for sheaves they are the sections over the representing
 object. -/
 private theorem small_hom_sheafifiedYoneda {X : FppfSheaf B S hS}
     (hsmall : FunctorToTypes.Small.{u} X.obj) (T : BigFppfOver B S hS) :
-    Small.{u} ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) := by
+    Small.{u} ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) := by
   have _ : Small.{u} (X.obj.obj (op T)) := hsmall (op T)
-  exact small_map (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+  exact small_map (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
 
 attribute [local instance] sheaf_hasColimits
 
@@ -110,18 +112,18 @@ theorem exists_small_cofinal_stages {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) {I : Type (u + 1)} [Preorder I] [Nonempty I]
     (D : I ⥤ BigAffineFppf B S hS)
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ (K : Type u) (κ : K → I), ∀ i : I, ∃ (k : K) (c : D.obj i ⟶ D.obj (κ k)),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map c) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (κ k) ≫ e.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (κ k) ≫ e.inv =
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv := by
   classical
   have _ : EssentiallySmall.{u} (BigFppfOver B S hS) := essentiallySmall_bigFppfOver B S hS
   let E := equivSmallModel.{u} (BigFppfOver B S hS)
-  let Fs := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Fs := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let Tf := BigAffineFppf.inclusion B S hS
   let ι : ∀ i : I, Fs.obj (Tf.obj (D.obj i)) ⟶ X := fun i ↦ colimit.ι (D ⋙ Tf ⋙ Fs) i ≫ e.inv
   let ξ : I → ((V : SmallModel (BigFppfOver B S hS)) → Set (Fs.obj (E.inverse.obj V) ⟶ X)) :=
@@ -151,23 +153,23 @@ theorem exists_stage_section_eq_of_factor {X : FppfSheaf B S hS} {I : Type (u + 
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {i j : I} (c : D.obj i ⟶ D.obj j)
-    (hc : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hc : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map c) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) j ≫ e.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) j ≫ e.inv =
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv)
     (y : Γ((BigAffineFppf.toScheme B S hS).obj (D.obj i), ⊤)) :
     ∃ z : Γ((BigAffineFppf.toScheme B S hS).obj (D.obj j), ⊤),
       ∀ s : (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections,
         s.val (op j) = z → s.val (op i) = y := by
-  have _ : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map c) :=
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map c) :=
     (isThickening_of_factor_stage B S hS X I D hD e I D hD e i j c hc).1
-  have _ : IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj i)) := (D.obj i).property
-  have _ : IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
-  obtain ⟨z, hz⟩ := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have _ : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj i)) := (D.obj i).property
+  have _ : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigAffineFppf.toScheme B S hS).map c)).2 y
   refine ⟨z, fun s hs ↦ ?_⟩
   have hkey := stageΓ_apply_eq_of_over' B S hS X I D hD e (𝟙 (D.obj i)) c (by simp) hc s
@@ -206,9 +208,9 @@ theorem exists_isPresentingRing_of_hasSomeSurjectivePresentation
   let τ : ∀ ⦃i j : I⦄, i ≤ j → Rst j →+* Rst i := fun {_ _} h ↦
     (((BigAffineFppf.toScheme B S hS).map (D.map (homOfLE h))).appTop).hom
   let ρ : ∀ i : I, Λ →+* Rst i := fun i ↦ (pr i).comp θ
-  have hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (τ h)).LocallyNilpotent := by
+  have hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Ideal.LocallyNilpotent (RingHom.ker (τ h))) := by
     intro i j h
-    have _ : IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
+    have _ : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
     exact locallyNilpotent_ker_appTop_of_isThickening (hD (homOfLE h))
   have hρcompat : ∀ ⦃i j : I⦄ (h : i ≤ j) (x : Λ), τ h (ρ j x) = ρ i x :=
     fun _ _ h x ↦ (θ x).property (homOfLE h).op
@@ -273,3 +275,4 @@ theorem hasAllSurjectivePresentations_iff_exists_isPresentingRing
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -66,15 +66,17 @@ The index type of a covering family is a free universe parameter of
 * [Stacks Project, Tag 0CG0](https://stacks.math.columbia.edu/tag/0CG0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étale postcomposition -/
 
@@ -128,7 +130,7 @@ theorem postcomp_of_etale
 source-and-target respects isomorphisms: an isomorphism is étale, so it may be precomposed by
 the first clause and postcomposed by `AlgebraicGeometry.Space.postcomp_of_etale`. -/
 theorem IsEtaleSmoothLocalOnSourceAndTarget.respectsIso
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {P : MorphismProperty (AlgebraicSpaces B S hS)}
     (hP : IsEtaleSmoothLocalOnSourceAndTarget B S hS P) : P.RespectsIso :=
   MorphismProperty.RespectsIso.mk P
@@ -236,3 +238,4 @@ theorem isLocalAtTarget_smooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

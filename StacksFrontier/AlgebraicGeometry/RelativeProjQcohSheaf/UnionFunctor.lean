@@ -85,7 +85,7 @@ open CategoryTheory MonoidalCategory TopologicalSpace
 
 open AlgebraicGeometry Stacks.RingedSpace Stacks.PullbackTensorCoherence
 open Stacks.SheafOfModules.TensorPower
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

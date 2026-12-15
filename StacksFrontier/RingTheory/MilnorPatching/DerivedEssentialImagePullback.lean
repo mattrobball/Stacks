@@ -64,13 +64,14 @@ associativity of the derived composition isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w₁ w₂ w₃ w₄ u
 
 namespace MilnorPatching
 
-open CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction
   totalDerivedExtensionScalars derivedExtensionScalarsAdjunction_unit_app
   derivedExtensionScalarsAdjunction_counit_app)
 
@@ -323,11 +324,11 @@ omit [HasDerivedCategory (ModuleCat R)] [HasDerivedCategory (ModuleCat A)]
 cochain complexes. -/
 theorem unit_comp_restrictScalars_map_unit_extendScalarsComp_complex
     (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P ≫
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).unit.app P ≫
       ((ModuleCat.restrictScalars.{u} f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
         ((ModuleCat.restrictScalars.{u} g).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -338,10 +339,10 @@ theorem unit_comp_restrictScalars_map_unit_extendScalarsComp_complex
         (ModuleCat.restrictScalarsComp'.{u} f g (g.comp f) rfl).symm (ComplexShape.up ℤ)).hom.app
           (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+        (ComplexShape.up ℤ))).unit.app P := by
   ext n : 1
-  simpa [Functor.mapHomologicalComplexCompIso, Adjunction.mapHomologicalComplex] using
+  simpa [Functor.mapHomologicalComplexCompIso, CategoryTheory.Adjunction.mapHomologicalComplex] using
     unit_comp_restrictScalars_map_unit_extendScalarsComp f g (P.X n)
 
 /-- **The unit of the composite derived adjunction, against the composite comparison.** -/
@@ -357,8 +358,8 @@ theorem comp_unit_app_comp_map_compComparisonOfEq (P : CochainComplex (ModuleCat
           (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P)) =
       DerivedCategory.Q.map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P) ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+          (ComplexShape.up ℤ))).unit.app P) ≫
         (ModuleCat.restrictScalars.{u} (g.comp f)).mapDerivedCategoryFactors.inv.app
           (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) := by
@@ -389,8 +390,8 @@ theorem comp_unit_app_comp_map_compComparisonOfEq (P : CochainComplex (ModuleCat
         ((StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{u, u, u, u, w₁, w₂, w₃}
             f g F α G β (g.comp f) rfl).app P) =
       α.app P ≫ DerivedCategory.Q.map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
         ((ModuleCat.restrictScalars.{u} g).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -410,8 +411,8 @@ theorem comp_unit_app_comp_map_compComparisonOfEq (P : CochainComplex (ModuleCat
     refine Eq.trans ?_ (congrArg (· ≫ _) (DerivedCategory.Q.map_comp _ _).symm)
     exact (congrArg (_ ≫ ·) e₅.symm).trans (Category.assoc _ _ _).symm
   have e₇ := ((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.inv.naturality
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
         ((ModuleCat.restrictScalars.{u} g).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -467,22 +468,22 @@ theorem conjugateEquiv_compModelIso_inv :
     (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P)
   have hγ := (totalDerivedExtensionScalars.{u, u, u} (g.comp f)).comparison.naturality
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app P)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+      (ComplexShape.up ℤ))).unit.app P)
   simp only [Functor.comp_obj, Functor.comp_map] at hγ
   have htri : DerivedCategory.Q.map
       (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P)) ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+          (ComplexShape.up ℤ))).unit.app P)) ≫
       DerivedCategory.Q.map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).counit.app
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+          (ComplexShape.up ℤ))).counit.app
           (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P)) = 𝟙 _ := by
     rw [← CategoryTheory.Functor.map_comp,
-      (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).left_triangle_components P)]
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+        (ComplexShape.up ℤ))).left_triangle_components P)]
     exact DerivedCategory.Q.map_id _
   refine (map_comp_counit_comp_eq_of_factorizations _ _ (c := _) (rrc := _) (σZ := _)
     (εZ := _) (hσ := ((derivedRestrictCompOfEqIso f g (g.comp f) rfl).hom.naturality _).symm)
@@ -840,3 +841,4 @@ theorem isIso_homEquiv_symm_of_isPullback_of_distinguished_glueingMap_derivedExt
 end Pullback
 
 end MilnorPatching
+end Stacks

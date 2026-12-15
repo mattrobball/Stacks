@@ -49,6 +49,7 @@ retraction. The complementary module in the conclusion is chosen as a submodule 
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open scoped Pointwise
@@ -802,3 +803,4 @@ theorem exists_linearEquiv_prod_of_local_free_summand_rank_gt_dimension
       simp [e, hphis]
 
 end RankOneSplitting
+end Stacks

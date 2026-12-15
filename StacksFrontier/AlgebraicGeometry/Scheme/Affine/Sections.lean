@@ -41,6 +41,7 @@ Mathlib's `tilde` places the ring and the module in the same universe.
 * [Stacks Project, Tag 01HV](https://stacks.math.columbia.edu/tag/01HV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -72,6 +73,7 @@ add_to_stacks 01HV "module_stalk"
 universe u
 
 namespace AlgebraicGeometry.StructureSheaf
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.StructureSheaf
 
 /-- Under the canonical identifications of sections on standard opens with localizations,
 restriction in the structure sheaf is the canonical map `R_f → R_g`. -/
@@ -109,6 +111,7 @@ theorem map_basicOpen {R : CommRingCat.{u}} (f g : R)
 end AlgebraicGeometry.StructureSheaf
 
 namespace AlgebraicGeometry.tilde
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.tilde
 
 /-- Sections of the associated sheaf on `D(f)` and `D(g)` are canonically isomorphic to `M_f`
 and `M_g`. The isomorphisms identify sheaf restriction with the canonical map `M_f → M_g`. -/
@@ -116,11 +119,11 @@ and `M_g`. The isomorphisms identify sheaf restriction with the canonical map `M
 theorem map_basicOpen {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (f g : R)
     (hfg : PrimeSpectrum.basicOpen g ≤ PrimeSpectrum.basicOpen f) :
     ∀ x : LocalizedModule.Away (R := R) f M,
-      (modulesSpecToSheaf.obj (tilde M)).presheaf.map (homOfLE hfg).op
+      (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.map (homOfLE hfg).op
           ((IsLocalizedModule.iso (Submonoid.powers f)
-            (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom) x) =
+            (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom) x) =
         (IsLocalizedModule.iso (Submonoid.powers g)
-          (tilde.toOpen M (PrimeSpectrum.basicOpen g)).hom)
+          (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen g)).hom)
             (PrimeSpectrum.moduleRestrictionMap f g hfg x) := by
   let φ := PrimeSpectrum.ringRestrictionMap f g hfg
   let := Module.compHom (R := Localization.Away g) (S := Localization.Away f)
@@ -131,11 +134,11 @@ theorem map_basicOpen {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (f g : R)
       change φ (algebraMap R (Localization.Away f) r) • m = r • m
       rw [φ.commutes]
       exact IsScalarTower.algebraMap_smul (Localization.Away g) r m
-  let ρ := ((modulesSpecToSheaf.obj (tilde M)).presheaf.map (homOfLE hfg).op).hom
+  let ρ := ((AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.map (homOfLE hfg).op).hom
   let ef := IsLocalizedModule.iso (Submonoid.powers f)
-    (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom
+    (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom
   let eg := IsLocalizedModule.iso (Submonoid.powers g)
-    (tilde.toOpen M (PrimeSpectrum.basicOpen g)).hom
+    (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen g)).hom
   let F := ρ.comp ef.toLinearMap
   let G := eg.toLinearMap.comp (LinearMap.restrictScalars (↑R)
       (PrimeSpectrum.moduleRestrictionMap f g hfg))
@@ -146,7 +149,7 @@ theorem map_basicOpen {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (f g : R)
         obtain ⟨n, hn⟩ := s.property
         rw [← hn, map_pow]
         exact (AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen
-          (M := tilde M) (U := PrimeSpectrum.basicOpen g) f hfg).pow n) ?_
+          (M := AlgebraicGeometry.tilde M) (U := PrimeSpectrum.basicOpen g) f hfg).pow n) ?_
     ext m
     change ρ (ef (LocalizedModule.mk m 1)) =
       eg (PrimeSpectrum.moduleRestrictionMap f g hfg
@@ -163,3 +166,4 @@ theorem map_basicOpen {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (f g : R)
 end AlgebraicGeometry.tilde
 
 end
+end Stacks

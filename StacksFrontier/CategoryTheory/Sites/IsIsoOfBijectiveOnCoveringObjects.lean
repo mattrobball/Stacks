@@ -16,6 +16,7 @@ isomorphism: it is locally injective and locally surjective.
 * `CategoryTheory.Sheaf.isIso_of_bijective_of_mem`: the criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -23,6 +24,7 @@ open CategoryTheory Opposite
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -32,7 +34,7 @@ property `P`. -/
 theorem isIso_of_bijective_of_mem {F G : Sheaf J (Type w)} (f : F ⟶ G) (P : ObjectProperty C)
     (hP : ∀ U : C, Sieve.generate (fun (V : C) (_ : V ⟶ U) ↦ P V) ∈ J U)
     (hf : ∀ V : C, P V → Function.Bijective (f.hom.app (op V))) : IsIso f := by
-  refine (isLocallyBijective_iff_isIso f).1 ⟨?_, ?_⟩
+  refine (CategoryTheory.Sheaf.isLocallyBijective_iff_isIso f).1 ⟨?_, ?_⟩
   · refine ⟨fun {U} x y h ↦ J.superset_covering ?_ (hP U.unop)⟩
     rintro V g ⟨W, a, b, hW, rfl⟩
     change F.obj.map (a ≫ b).op x = F.obj.map (a ≫ b).op y
@@ -50,3 +52,4 @@ theorem isIso_of_bijective_of_mem {F G : Sheaf J (Type w)} (f : F ⟶ G) (P : Ob
 end CategoryTheory.Sheaf
 
 end
+end Stacks

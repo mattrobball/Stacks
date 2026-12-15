@@ -107,9 +107,11 @@ and discrete, so `dim(S/R) = 0`.
 relative dimension, fibre, dimension at a point
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The **relative dimension of `S/R` at a prime `𝔮` of `S`**, `dim_𝔮(S/R)`: the dimension of
 the fibre of `Spec S → Spec R` through `𝔮` at the point `𝔮`. The fibre is the subspace
@@ -137,3 +139,4 @@ public noncomputable def relativeDimension (R S : Type*) [CommRing R] [CommRing 
 end Algebra
 
 end
+end Stacks

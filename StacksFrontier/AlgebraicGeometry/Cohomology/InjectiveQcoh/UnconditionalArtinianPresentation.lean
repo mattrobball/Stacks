@@ -51,9 +51,10 @@ is not stated here.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -61,8 +62,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07U6 in degree zero, read in `QCoh` at an affine chart.**  For a morphism
 `j : W ⟶ X` from an affine object of the site to a quasi-separated algebraic space, the direct
@@ -71,13 +73,13 @@ image of quasi-coherent modules preserves filtered colimits.
 The chart morphism is quasi-compact and quasi-separated by Stacks 073B, parts (1) and (2), its
 source being an affine, hence quasi-compact and absolutely quasi-separated, algebraic space. -/
 theorem preservesFilteredColimitsOfSize_chartQuasicoherentPushforward_of_isAffine
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (W : BigFppfOver B S hS) (j : schemeSpace W ⟶ X)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (hqcoh : ∀ M : QuasicoherentSheaves.{u, u} B S hS
         (schemeSpace W).obj (schemeSpace W).property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))) :
     PreservesFilteredColimitsOfSize.{u, u}
       (chartQuasicoherentPushforward B S hS j hqcoh) :=
   preservesFilteredColimitsOfSize_chartQuasicoherentPushforward_schemeSpace B S hS hZ W j
@@ -110,7 +112,7 @@ source. The containment `hZ` of the terminal scheme in the big fppf site is the 
 under which the absolute quasi-separatedness in `IsNoetherian` is phrased. Direct
 summand is `CategoryTheory.Retract`, and the colimit is a cocone with a colimit proof."]
 theorem exists_filtered_colimit_artinian_pushforwards_retract_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hX : IsNoetherian B S hS hZ X.obj)
     (J : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) [Injective J] :
     ∃ (I : Type u) (inst : SmallCategory I),
@@ -133,7 +135,7 @@ big fppf site and let `𝒥` be an injective object of `QCoh(𝒪_X)`.  Then `H^
 `p > 0` and every quasi-compact and quasi-separated algebraic space `U` étale over `X`. -/
 @[stacks 09TL "part (1)"]
 theorem isZero_etaleRestrictionCohomology_of_injective_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U : AlgebraicSpaces B S hS}
     (hX : IsNoetherian B S hS hZ X.obj)
     (J : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) [Injective J]
     (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
@@ -152,3 +154,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

@@ -57,33 +57,35 @@ private for their own cofiltration proofs.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of a scheme étale over `S` lies in an affine open which is an object of the
 chosen small étale site of `S`. The open immersion onto that affine open is a morphism over
 `S`, the structure morphism of the site object being its composite with the given étale
 morphism. -/
-public theorem exists_smallEtale_affine_open_of_etale {Y : Scheme.{u}} (g : Y ⟶ S) [Etale g]
+public theorem exists_smallEtale_affine_open_of_etale {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.Etale g]
     (y : Y) :
     ∃ (V : SmallEtale B S hS) (j : (SmallEtale.toScheme B S hS).obj V ⟶ Y),
-      IsAffine ((SmallEtale.toScheme B S hS).obj V) ∧ IsOpenImmersion j ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V) ∧ AlgebraicGeometry.IsOpenImmersion j ∧
         B.inclusion.map V.obj.hom = j ≫ g ∧ y ∈ Set.range j.base := by
   obtain ⟨R, j, hjopen, hy, -⟩ :=
-    Scheme.exists_affine_mem_range_and_range_subset (x := y) (U := ⊤) (by simp)
-  have hjg : Etale (j ≫ g) := inferInstance
-  have hR : B.Contains (Spec R) :=
+    AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset (x := y) (U := ⊤) (by simp)
+  have hjg : AlgebraicGeometry.Etale (j ≫ g) := inferInstance
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ g)).trans_lt hS
-  refine ⟨⟨Over.mk (ObjectProperty.homMk (j ≫ g) : B.obj (Spec R) hR ⟶ B.obj S hS), hjg⟩, j,
+  refine ⟨⟨Over.mk (ObjectProperty.homMk (j ≫ g) : B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj S hS), hjg⟩, j,
     ?_, hjopen, rfl, hy⟩
-  exact inferInstanceAs (IsAffine (Spec R))
+  exact inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R))
 
 /-- An étale neighbourhood of an ordinary point `x` of `S`, in the sense of Stacks 02LE, can be
 shrunk to an object of the chosen small étale site of `S` carrying a lift of any geometric
@@ -93,9 +95,9 @@ public theorem exists_smallEtale_lift_of_etaleNeighborhood {x : S} (s : Geometri
     (hs : s.LiesOver x) (U : EtaleNeighborhood S x) :
     ∃ (V : SmallEtale B S hS) (p : (geometricPointFiber B S hS s).obj V)
       (j : (SmallEtale.toScheme B S hS).obj V ⟶ U.scheme),
-      IsAffine ((SmallEtale.toScheme B S hS).obj V) ∧ IsOpenImmersion j ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V) ∧ AlgebraicGeometry.IsOpenImmersion j ∧
         B.inclusion.map V.obj.hom = j ≫ U.toBase ∧ (p.val ≫ j) default = U.point := by
-  obtain ⟨l, hl, hld⟩ := Scheme.exists_fac_of_etale_of_isSepClosed U.toBase s.hom U.point
+  obtain ⟨l, hl, hld⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed U.toBase s.hom U.point
     (U.map_point.trans hs.symm)
   obtain ⟨V, j, haffine, hjopen, hstruct, hy⟩ :=
     exists_smallEtale_affine_open_of_etale B S hS U.toBase U.point
@@ -103,8 +105,8 @@ public theorem exists_smallEtale_lift_of_etaleNeighborhood {x : S} (s : Geometri
     rintro _ ⟨a, rfl⟩
     rw [Subsingleton.elim a default]
     exact hld ▸ hy
-  have hfac : IsOpenImmersion.lift j l hrange ≫ j = l := IsOpenImmersion.lift_fac j l hrange
-  refine ⟨V, ⟨IsOpenImmersion.lift j l hrange, ?_⟩, j, haffine, hjopen, hstruct, ?_⟩
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift j l hrange ≫ j = l := AlgebraicGeometry.IsOpenImmersion.lift_fac j l hrange
+  refine ⟨V, ⟨AlgebraicGeometry.IsOpenImmersion.lift j l hrange, ?_⟩, j, haffine, hjopen, hstruct, ?_⟩
   · rw [hstruct, ← Category.assoc, hfac, hl]
   · rw [hfac]
     exact hld
@@ -112,3 +114,4 @@ public theorem exists_smallEtale_lift_of_etaleNeighborhood {x : S} (s : Geometri
 end AlgebraicGeometry
 
 end
+end Stacks

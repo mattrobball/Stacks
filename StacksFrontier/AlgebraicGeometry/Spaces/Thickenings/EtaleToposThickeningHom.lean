@@ -38,15 +38,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'}
 
 /-- **The cartesian projection from a chart base changed along a thickening is surjective.** For
@@ -120,7 +122,7 @@ theorem functorPushforward_mem_smallEtaleTopology_iff_of_isThickeningHom
       (BigFppfOver.toScheme B S hS).map (p ≫ q) y =
         (BigFppfOver.toScheme B S hS).map q ((BigFppfOver.toScheme B S hS).map p y) := by
     intro A₁ A₂ A₃ p q y
-    rw [(BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_apply]
+    rw [(BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   constructor
   · intro h u
     obtain ⟨z, hz⟩ := (surjective_projection_of_isThickeningHom B S hS hi U).surj u
@@ -144,7 +146,7 @@ theorem functorPushforward_mem_smallEtaleTopology_iff_of_isThickeningHom
   · intro h z
     obtain ⟨V, g, hgR, v, hvz⟩ := h ((BigFppfOver.toScheme B S hS).map
       (hi.isClosedImmersion.rep.snd U.obj.hom) z)
-    obtain ⟨w, hw, -⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       (representablePullbackMap_isPullback_scheme B S hS i
         hi.isClosedImmersion.rep g) z v hvz.symm
     exact ⟨(smallBaseChange B S hS i hi.isClosedImmersion.rep).obj V,
@@ -209,3 +211,4 @@ noncomputable def thickeningHomModuleEquivalence (hi : IsThickeningHom B S hS i)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

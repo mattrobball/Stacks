@@ -54,17 +54,17 @@ Both come from one criterion (Stacks 072W in the form
 * [Stacks Project, Tag 08H7](https://stacks.math.columbia.edu/tag/08H7)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
 
-attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
-  AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
-  AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtaleRingedSite
-  AlgebraicGeometry.Space.hasExt_sheaf_smallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
+  Stacks.AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
+  Stacks.AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtaleRingedSite
+  Stacks.AlgebraicGeometry.Space.hasExt_sheaf_smallEtaleRingedSite
 
 namespace Stacks.Cohomology
 
@@ -86,11 +86,11 @@ theorem isZero_rightDerived_evaluation_of_isTotallyAcyclic (M : _root_.SheafOfMo
     (p : ℕ) (hp : 0 < p) :
     IsZero (((_root_.SheafOfModules.evaluation R (op W)).rightDerived p).obj M) := by
   obtain ⟨n, rfl⟩ : ∃ n, p = n + 1 := ⟨p - 1, by omega⟩
-  have := Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J (yoneda.obj W))
+  have := CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J (yoneda.obj W))
     (J.W_toSheafify (yoneda.obj W))
-  have h : Subsingleton (Abelian.Ext.{max u' u} ((Presheaf.freeAbelianSheaf J).obj
+  have h : Subsingleton (Abelian.Ext.{max u' u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj
       (yoneda.obj W)) ((_root_.SheafOfModules.toSheaf R).obj M) (n + 1)) :=
-    subsingleton_ext_of_iso (asIso ((Presheaf.freeAbelianSheaf J).map
+    subsingleton_ext_of_iso (asIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map
       (toSheafify J (yoneda.obj W)))) (n + 1)
       (hM ((presheafToSheaf J (Type u)).obj (yoneda.obj W)) (n + 1) (by omega))
   exact ModuleCat.isZero_iff_subsingleton.2
@@ -103,126 +103,126 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The direct image to the Zariski site of a represented algebraic space.** A module on the
 small étale site of `h_U` is transported to the small étale site of the scheme `T` underlying `U`
 and then restricted to the Zariski opens of `T`; this is the direct image `ε_*` of Stacks 08H7. It
 is, definitionally, the direct image along the continuous functor taking an open of `T` to its
 étale chart of `h_U`. -/
-abbrev representedZariskiDirectImageSchemeModules :
-    Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⥤
-      ((BigFppfOver.toScheme B S hS).obj U).Modules :=
-  representedModuleRestriction B S hS U ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedZariskiDirectImageSchemeModules :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) ⥤
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules :=
+  Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U ⋙
+    Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- The direct image `ε_*` to the Zariski site is additive. -/
-theorem additive_representedZariskiDirectImageSchemeModules :
-    (representedZariskiDirectImageSchemeModules B S hS U).Additive :=
-  inferInstanceAs ((representedModuleRestriction B S hS U ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).Additive)
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules :
+    (Stacks.AlgebraicGeometry.Space.representedZariskiDirectImageSchemeModules B S hS U).Additive :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U ⋙
+    Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).Additive)
 
 attribute [local instance]
-  AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules
+  Stacks.AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules
 
 /-- The étale chart of `h_U` attached to an open of the scheme underlying `U`. -/
-abbrev representedOpenToChart :
-    ((BigFppfOver.toScheme B S hS).obj U).Opens ⥤ SmallEtale B S hS (yoneda.obj U) :=
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
-    (representedSmallEtaleEquivalence B S hS U).inverse
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedOpenToChart :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens ⥤ Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U) :=
+  Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse
 
 /-- The étale chart of an affine open is an affine chart. -/
-theorem isAffineChart_representedOpenToChart {W : ((BigFppfOver.toScheme B S hS).obj U).Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffineChart_representedOpenToChart {W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens}
     (hW : IsAffineOpen W) :
-    IsAffineChart B S hS (yoneda.obj U) ((representedOpenToChart B S hS U).obj W) :=
+    Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS (yoneda.obj U) ((Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U).obj W) :=
   hW
 
 /-- **The criterion for `ε_*`-acyclicity.** If the cohomology of `M` in degree `p` vanishes over
 the étale chart of every affine open of the scheme underlying `U`, then `R ᵖ ε_* M = 0`. -/
-theorem isZero_rightDerived_representedZariskiDirectImage_of_affine
-    (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) (p : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
-    (∀ W : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen W →
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_representedZariskiDirectImage_of_affine
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) (p : ℕ) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+    (∀ W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen W →
       IsZero (((SheafOfModules.evaluation
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
-          (isAlgebraicSpace_yoneda B S hS U)).O))
-        (op ((representedOpenToChart B S hS U).obj W))).rightDerived p).obj M)) →
-    IsZero (((representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj M) := by
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)).O))
+        (op ((Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U).obj W))).rightDerived p).obj M)) →
+    IsZero (((Stacks.AlgebraicGeometry.Space.representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj M) := by
   intro _ h
-  have : EnoughInjectives (SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U))) :=
-    enoughInjectives_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
-  have : (representedOpenToChart B S hS U).IsContinuous (Opens.grothendieckTopology _)
-      (SmallEtale.topology B S hS (yoneda.obj U)) :=
-    Functor.isContinuous_comp _ _ _ (_root_.AlgebraicGeometry.SmallEtale.topology
-      (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) _
-  let φ : ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⟶
-      ((representedOpenToChart B S hS U).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology _) (SmallEtale.topology B S hS (yoneda.obj U))).obj
-        (ringStructureSheaf B S hS (yoneda.obj U)) :=
-    _root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property ≫
-      ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).sheafPushforwardContinuous
-          RingCat.{u} _ _).map (representedStructureMapInverse B S hS U)
-  have : (SheafOfModules.pushforward.{u} (F := representedOpenToChart B S hS U)
-      (K := SmallEtale.topology B S hS (yoneda.obj U)) φ).Additive :=
+  have : EnoughInjectives (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj U))) :=
+    Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+  have : (Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U).IsContinuous (Opens.grothendieckTopology _)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) :=
+    Functor.isContinuous_comp _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.topology
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) _
+  let φ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⟶
+      ((Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology _) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))).obj
+        (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj U)) :=
+    Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property ≫
+      ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).sheafPushforwardContinuous
+          RingCat.{u} _ _).map (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+  have : (SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U)
+      (K := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) φ).Additive :=
     { map_add := rfl }
-  have : HasSheafify (SmallEtale.topology B S hS (yoneda.obj U)) AddCommGrpCat.{u} :=
-    SmallEtale.instHasSheafify B S hS (yoneda.obj U) AddCommGrpCat.{u}
-  have : (SmallEtale.topology B S hS (yoneda.obj U)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    SmallEtale.instWEqualsLocallyBijective B S hS (yoneda.obj U) AddCommGrpCat.{u}
+  have : HasSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) AddCommGrpCat.{u} :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify B S hS (yoneda.obj U) AddCommGrpCat.{u}
+  have : (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective B S hS (yoneda.obj U) AddCommGrpCat.{u}
   have key :=
     Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve
-      (representedOpenToChart B S hS U)
-      (ringStructureSheaf B S hS (yoneda.obj U)) ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf
-      φ p M (fun V ↦ ⟨_, generate_affineOpensPresieve_mem _ V, fun W _ hW ↦ h W hW⟩)
+      (Stacks.AlgebraicGeometry.Space.representedOpenToChart B S hS U)
+      (Stacks.AlgebraicGeometry.Space.ringStructureSheaf B S hS (yoneda.obj U)) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf
+      φ p M (fun V ↦ ⟨_, Stacks.AlgebraicGeometry.generate_affineOpensPresieve_mem _ V, fun W _ hW ↦ h W hW⟩)
   have e := SheafOfModules.pushforwardComp.{u}
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (representedStructureMapInverse B S hS U)
-  have : (SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U) ⋙
-      SheafOfModules.pushforward.{u} (_root_.AlgebraicGeometry.SmallEtale.structureMap
-        (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
+    (Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+  have : (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U) ⋙
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap
+        (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)
         U.left.property)).Additive :=
-    additive_representedZariskiDirectImageSchemeModules B S hS U
-  exact IsZero.of_iso key ((Functor.rightDerivedIsoOfNatIso e p).app M)
+    Stacks.AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules B S hS U
+  exact IsZero.of_iso key ((Stacks.CategoryTheory.Functor.rightDerivedIsoOfNatIso e p).app M)
 
 /-- **A quasi-coherent module is `ε_*`-acyclic.** Over the étale chart of an affine open of the
 scheme underlying `U` a quasi-coherent module has no higher cohomology (Stacks 03DW with 01XB,
 `AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isAffineChart`). -/
-theorem isZero_rightDerived_representedZariskiDirectImage_of_isQuasicoherentOnSite
-    (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
-    have := hasInjectiveResolutions_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
-    IsZero (((representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj M) :=
-  isZero_rightDerived_representedZariskiDirectImage_of_affine B S hS U M p fun _ hW ↦
-    isZero_rightDerived_evaluation_of_isAffineChart B S hS (yoneda.obj U)
-      (isAlgebraicSpace_yoneda B S hS U) M hM _ (isAffineChart_representedOpenToChart B S hS U hW)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_representedZariskiDirectImage_of_isQuasicoherentOnSite
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (p : ℕ) (hp : 0 < p) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+    IsZero (((Stacks.AlgebraicGeometry.Space.representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj M) :=
+  Stacks.AlgebraicGeometry.Space.isZero_rightDerived_representedZariskiDirectImage_of_affine B S hS U M p fun _ hW ↦
+    Stacks.AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isAffineChart B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) M hM _ (Stacks.AlgebraicGeometry.Space.isAffineChart_representedOpenToChart B S hS U hW)
       p hp
 
 /-- **The direct image of an injective module into a represented algebraic space is
 `ε_*`-acyclic.** Its underlying abelian sheaf is totally acyclic (Stacks 072Z), so it has no higher
 cohomology over any étale chart. -/
-theorem isZero_rightDerived_representedZariskiDirectImage_modulePushforward
-    {X : AlgebraicSpaces B S hS}
-    (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-    (I : Modules.{u, u} B S hS X.obj X.property) (hI : Injective I) (p : ℕ) (hp : 0 < p) :
-    have := hasInjectiveResolutions_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
-    IsZero (((representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj
-      ((modulePushforward B S hS f).obj I)) := by
-  have : HasWeakSheafify (smallEtaleRingedSite B S hS (yoneda.obj U)
-      (isAlgebraicSpace_yoneda B S hS U)).J (Type u) :=
-    inferInstanceAs (HasWeakSheafify (SmallEtale.topology B S hS (yoneda.obj U)) (Type u))
-  have := enoughInjectives_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
-  have : HasExt.{u + 1} (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_representedZariskiDirectImage_modulePushforward
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (f : X ⟶ ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+    (I : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hI : Injective I) (p : ℕ) (hp : 0 < p) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+    IsZero (((Stacks.AlgebraicGeometry.Space.representedZariskiDirectImageSchemeModules B S hS U).rightDerived p).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj I)) := by
+  have : HasWeakSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)).J (Type u) :=
+    inferInstanceAs (HasWeakSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) (Type u))
+  have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+  have : HasExt.{u + 1} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :=
     HasExt.standard _
-  exact isZero_rightDerived_representedZariskiDirectImage_of_affine B S hS U _ p fun W _ ↦
+  exact Stacks.AlgebraicGeometry.Space.isZero_rightDerived_representedZariskiDirectImage_of_affine B S hS U _ p fun W _ ↦
     Stacks.Cohomology.isZero_rightDerived_evaluation_of_isTotallyAcyclic.{u, u + 1}
-      (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).J _ _
-      (isTotallyAcyclic_modulePushforward_of_injective (hZ := hI) B S hS f I) _ p hp
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)).J _ _
+      (Stacks.AlgebraicGeometry.Space.isTotallyAcyclic_modulePushforward_of_injective (hZ := hI) B S hS f I) _ p hp
 
 end AlgebraicGeometry.Space
 

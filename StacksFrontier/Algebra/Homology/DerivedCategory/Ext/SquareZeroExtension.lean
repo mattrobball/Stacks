@@ -254,7 +254,7 @@ end EpsTrivial
 /-! ### Noetherianity -/
 
 /-- **A trivial square-zero extension of a Noetherian ring by a finite module is Noetherian**. -/
-instance _root_.TrivSqZeroExt.isNoetherianRing {R M : Type*} [CommRing R] [IsNoetherianRing R]
+instance _root_.Stacks.TrivSqZeroExt.isNoetherianRing {R M : Type*} [CommRing R] [IsNoetherianRing R]
     [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [Module.Finite R M] :
     IsNoetherianRing (TrivSqZeroExt R M) :=
   have : Module.Finite R (TrivSqZeroExt R M) := inferInstanceAs (Module.Finite R (R × M))

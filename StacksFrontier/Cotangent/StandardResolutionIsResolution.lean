@@ -58,14 +58,16 @@ the underlying simplicial set of the factored morphism is the same as that of th
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory
+open Opposite Simplicial _root_.AlgebraicTopology
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The standard resolution is a resolution -/
 
@@ -74,8 +76,8 @@ equivalence. -/
 private theorem homotopyEquivalences_whiskerRight
     {C : Type _} [Category C] {D : Type _} [Category D] (F : C ⥤ D)
     {X Y : SimplicialObject C} {f : X ⟶ Y}
-    (hf : SimplicialObject.homotopyEquivalences C f) :
-    SimplicialObject.homotopyEquivalences D (Functor.whiskerRight f F) := by
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences C f) :
+    CategoryTheory.SimplicialObject.homotopyEquivalences D (Functor.whiskerRight f F) := by
   obtain ⟨g, h₁, h₂⟩ := hf
   have hm {W : SimplicialObject C} {x y : W ⟶ W}
       (h : Relation.EqvGen (fun x y : W ⟶ W => Nonempty (SimplicialObject.Homotopy x y)) x y) :
@@ -89,8 +91,8 @@ private theorem homotopyEquivalences_whiskerRight
 homotopy equivalence. -/
 private theorem homotopyEquivalences_comp_iso
     {C : Type _} [Category C] {X Y Z : SimplicialObject C} {f : X ⟶ Y}
-    (hf : SimplicialObject.homotopyEquivalences C f) (e : Y ≅ Z) :
-    SimplicialObject.homotopyEquivalences C (f ≫ e.hom) := by
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences C f) (e : Y ≅ Z) :
+    CategoryTheory.SimplicialObject.homotopyEquivalences C (f ≫ e.hom) := by
   obtain ⟨g, hfg, hgf⟩ := hf
   refine ⟨e.inv ≫ g, ?_, ?_⟩
   · simpa [Category.assoc] using hfg
@@ -127,7 +129,7 @@ public theorem standardResolution_isResolution (A : Type u) [CommRing A]
   let C := CommAlgCat.{max u v} A
   let V := forget C
   let U := free.{u, v} A
-  let Z : ℕ → (C ⥤ C) := fun n => (adjA.toComonad : C ⥤ C).iterate n
+  let Z : ℕ → (C ⥤ C) := fun n => (CategoryTheory.Functor.iterate (adjA.toComonad : C ⥤ C) n)
   have hsurj : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective ((R.hom.app n).hom) := by
     intro n
     rw [show n = op ⦋n.unop.len⦌ by rw [SimplexCategory.mk_len]]
@@ -137,15 +139,15 @@ public theorem standardResolution_isResolution (A : Type u) [CommRing A]
   have hND := CategoryTheory.Adjunction.exists_homotopyInverse_whiskered_standardResolution
     adjA Z
     (fun _ => rfl)
-    (fun n j => Godement.face adjA.toComonad.ε n j)
-    (fun n j => Godement.degeneracy adjA.toComonad.δ n j)
+    (fun n j => CategoryTheory.Godement.face adjA.toComonad.ε n j)
+    (fun n j => CategoryTheory.Godement.degeneracy adjA.toComonad.δ n j)
     rfl
-    (fun n => (Godement.Prep.face_zero adjA.toComonad.ε n).trans (Category.id_comp _).symm)
-    (fun n j => (Godement.Prep.face_succ adjA.toComonad.ε n j).trans (by simp))
-    (fun n => (Godement.Prep.degeneracy_zero adjA.toComonad.δ n).trans
-      (eq_id_comp_comp_whiskerRight_id (K := (adjA.toComonad : C ⥤ C).iterate (n + 1))
+    (fun n => (CategoryTheory.Godement.Prep.face_zero adjA.toComonad.ε n).trans (Category.id_comp _).symm)
+    (fun n j => (CategoryTheory.Godement.Prep.face_succ adjA.toComonad.ε n j).trans (by simp))
+    (fun n => (CategoryTheory.Godement.Prep.degeneracy_zero adjA.toComonad.δ n).trans
+      (eq_id_comp_comp_whiskerRight_id (K := (CategoryTheory.Functor.iterate (adjA.toComonad : C ⥤ C) (n + 1)))
         (adjA.toComonad : C ⥤ C) (Functor.whiskerLeft (Z n) adjA.toComonad.δ)))
-    (fun n j => (Godement.Prep.degeneracy_succ adjA.toComonad.δ n j).trans (by simp))
+    (fun n j => (CategoryTheory.Godement.Prep.degeneracy_succ adjA.toComonad.δ n j).trans (by simp))
     X
     (standardEndofunctor_obj A)
     (standardEndofunctor_right A)
@@ -156,7 +158,7 @@ public theorem standardResolution_isResolution (A : Type u) [CommRing A]
     (fun _ => rfl)
     b
     (fun _ => rfl)
-  have hEval : SimplicialObject.homotopyEquivalences (Type (max u v))
+  have hEval : CategoryTheory.SimplicialObject.homotopyEquivalences (Type (max u v))
       (Functor.whiskerRight a ((evaluation C (Type (max u v))).obj B)) :=
     homotopyEquivalences_whiskerRight ((evaluation C (Type (max u v))).obj B) ⟨hND.1.choose,
       hND.1.choose_spec.1, hND.1.choose_spec.2⟩
@@ -167,7 +169,7 @@ public theorem standardResolution_isResolution (A : Type u) [CommRing A]
       Functor.whiskerRight X.hom (((evaluation C C).obj B) ⋙ V) := by
     ext n x
     rfl
-  have hEq : SimplicialObject.homotopyEquivalences (Type (max u v))
+  have hEq : CategoryTheory.SimplicialObject.homotopyEquivalences (Type (max u v))
       (Functor.whiskerRight R.hom V) := by
     have hmap : Functor.whiskerRight R.hom V =
         Functor.whiskerRight a ((evaluation C (Type (max u v))).obj B) ≫ e.hom := by
@@ -189,10 +191,11 @@ public theorem standardResolution_isResolution (A : Type u) [CommRing A]
     AlgebraicTopology.quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget
       f (hforget.symm ▸ hEq)
   have htriv :=
-    SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso f
+    CategoryTheory.SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso f
       (fun n y => hsurj n y)
   exact ⟨standardResolution_obj_isPolynomialAlgebra A B, hforget ▸ htriv⟩
 
 end CommAlgCat
 
 end
+end Stacks

@@ -20,14 +20,16 @@ small étale site of the algebraic space `yoneda.obj U` is invertible in the sen
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **An associated module on an affine algebraic space is invertible exactly when the module
 is.** -/
@@ -72,3 +74,4 @@ theorem isInvertibleModule_representedAffineAssociated_iff
           representedAffineAssociatedUnitIso B S hS U⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

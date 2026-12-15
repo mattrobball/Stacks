@@ -64,7 +64,8 @@ which it is an arbitrary derivation, so the identity `f ∘ σ = mk` does not by
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -160,14 +161,14 @@ public theorem exists_algHom_powQuotient_of_liftsAtResiduePoint
     (ε' : A' →ₐ[Λ] κ) (hε' : Function.Surjective ε')
     (φ : A' →ₐ[Λ] A) (hφ : ε.comp φ = ε') (hsurjφ : Function.Surjective φ)
     (n : ℕ) [NeZero n]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (toS : Spec (CommRingCat.of A) ⟶ S) (hA : B.Contains (Spec (CommRingCat.of A)))
     (hA' : B.Contains (Spec (CommRingCat.of A')))
     (baseMap : Spec (CommRingCat.of Λ) ⟶ S) [Mono baseMap]
     (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
     (hC : B.Contains (Spec (CommRingCat.of (A ⧸ RingHom.ker ε.toRingHom ^ n))))
     (hC' : B.Contains (Spec (CommRingCat.of (A' ⧸ RingHom.ker ε'.toRingHom ^ n))))
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x x' : X)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x x' : X)
     (hx : p.obj x = algebraOver A B S hS toS hA)
     (hxS : (p ⋙ Over.post B.inclusion).obj x = Over.mk toS)
     (hx' : p.obj x' = algebraOver A' B S hS
@@ -242,3 +243,4 @@ public theorem exists_algHom_powQuotient_of_liftsAtResiduePoint
 end SquareLift
 
 end Deformation.Artin
+end Stacks

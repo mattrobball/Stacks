@@ -43,30 +43,32 @@ irreducible components of `S` with no point of codimension one, is
 * [Stacks Project, Tag 0BXJ](https://stacks.math.columbia.edu/tag/0BXJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleCodimensionOne
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The spectrum of a field has a single point. -/
-theorem subsingleton_spec_field : Subsingleton (Spec (CommRingCat.of k)) :=
+theorem subsingleton_spec_field : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
   ⟨fun x y => PrimeSpectrum.ext ((@Ideal.eq_bot_of_prime _ _ x.asIdeal x.isPrime).trans
     (@Ideal.eq_bot_of_prime _ _ y.asIdeal y.isPrime).symm)⟩
 
 /-- Every local ring of the spectrum of a field has Krull dimension zero. -/
-theorem ringKrullDim_stalk_spec_field (s : Spec (CommRingCat.of k)) :
-    ringKrullDim ((Spec (CommRingCat.of k)).presheaf.stalk s) = 0 := by
+theorem ringKrullDim_stalk_spec_field (s : AlgebraicGeometry.Spec (CommRingCat.of k)) :
+    ringKrullDim ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk s) = 0 := by
   have := subsingleton_spec_field k
-  rw [ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   have h : Order.coheight s = 0 :=
     Order.coheight_eq_zero.mpr fun t _ => (Subsingleton.elim t s) ▸ le_rfl
   simp [h]
@@ -75,22 +77,22 @@ theorem ringKrullDim_stalk_spec_field (s : Spec (CommRingCat.of k)) :
 theorem isIso_c_projToSpecCoeff_one :
     IsIso (projToSpecCoeff k 1).toLRSHom.toHom.c := by
   have hsub := subsingleton_spec_field k
-  suffices h : ∀ V : (Spec (CommRingCat.of k)).Opens, IsIso ((projToSpecCoeff k 1).app V) by
+  suffices h : ∀ V : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens, IsIso ((projToSpecCoeff k 1).app V) by
     have : ∀ V, IsIso ((projToSpecCoeff k 1).toLRSHom.toHom.c.app V) := fun V => h V.unop
     exact NatIso.isIso_of_isIso_app _
   intro V
   by_cases hV : V = ⊤
   · subst hV
     have hb := Stacks.ProjectiveSpace.Cohomology.bijective_coeffToGlobalSections k 1
-    have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (projToSpecCoeff k 1).app ⊤) :=
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (projToSpecCoeff k 1).app ⊤) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr hb
-    exact IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
+    exact IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv _
   · have hV' : V = ⊥ :=
       eq_bot_iff.mpr fun x hx => hV (eq_top_iff.mpr fun y _ => (Subsingleton.elim x y) ▸ hx)
     subst hV'
-    have h1 : Subsingleton Γ(Spec (CommRingCat.of k), ⊥) := inferInstance
-    have hpre : (projToSpecCoeff k 1) ⁻¹ᵁ (⊥ : (Spec (CommRingCat.of k)).Opens) = ⊥ := by simp
-    have h2 : Subsingleton Γ(Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1),
+    have h1 : Subsingleton Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊥) := inferInstance
+    have hpre : (projToSpecCoeff k 1) ⁻¹ᵁ (⊥ : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens) = ⊥ := by simp
+    have h2 : Subsingleton Γ(AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1),
         (projToSpecCoeff k 1) ⁻¹ᵁ ⊥) := by
       rw [hpre]
       infer_instance
@@ -100,49 +102,49 @@ theorem isIso_c_projToSpecCoeff_one :
 /-- `𝒪(1)` on the projective line over a field is finite locally free, being invertible. -/
 theorem isFiniteLocallyFree_twistingSheaf_one :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1 :
-        (Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1)).Modules) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1 :
+        (AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1)).Modules) := by
   have h := Stacks.PicardUFD.isInvertible_twistingSheaf k 1 1
   have h1 := (Stacks.InvertibleRankOneScheme.stacksIsInvertible_iff_isFiniteLocallyFreeOfRank_one
-    (Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1))
-    (twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1)).mp h
+    (AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1))
+    (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1)).mp h
   exact SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (hM := h1) _ 1
 
 /-- **`𝒪(1)` on the projective line over a field is not pulled back from the base**: there is
 no `𝒪_{Spec k}`-module `M` with `f^*M ≅ 𝒪(1)`. -/
 theorem not_exists_pullback_iso_twistingSheaf_one :
-    ¬ ∃ M : (Spec (CommRingCat.of k)).Modules,
-      Nonempty ((Scheme.Modules.pullback (projToSpecCoeff k 1)).obj M ≅
-        twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1) := by
+    ¬ ∃ M : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules,
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (projToSpecCoeff k 1)).obj M ≅
+        ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1) := by
   rintro ⟨M, ⟨e⟩⟩
-  let P := Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1)
-  let S := Spec (CommRingCat.of k)
+  let P := AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1)
+  let S := AlgebraicGeometry.Spec (CommRingCat.of k)
   let f := projToSpecCoeff k 1
-  let L : P.Modules := twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1
+  let L : P.Modules := ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1
   have hL : Stacks.Ample.IsInvertibleModule P L := Stacks.PicardUFD.isInvertible_twistingSheaf k 1 1
-  have hfM : Stacks.Ample.IsInvertibleModule P ((Scheme.Modules.pullback f).obj M) :=
+  have hfM : Stacks.Ample.IsInvertibleModule P ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
     Stacks.SheafOfModules.isInvertible_of_iso _ _ e.symm
   let p := Stacks.FiniteMorphismProjective.chartImmersion k k 1 (fun _ => 0)
   have hpf : p ≫ f = 𝟙 S := by
     rw [Stacks.FiniteMorphismProjective.chartImmersion_projToSpecCoeff, Algebra.algebraMap_self,
       CommRingCat.ofHom_id]
-    exact Spec.map_id _
-  let eM : (Scheme.Modules.pullback p).obj ((Scheme.Modules.pullback f).obj M) ≅ M :=
-    (Scheme.Modules.pullbackComp p f).app M ≪≫ (Scheme.Modules.pullbackCongr hpf).app M ≪≫
-      (Scheme.Modules.pullbackId S).app M
+    exact AlgebraicGeometry.Spec.map_id _
+  let eM : (AlgebraicGeometry.Scheme.Modules.pullback p).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) ≅ M :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp p f).app M ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hpf).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId S).app M
   have hM : Stacks.Ample.IsInvertibleModule S M := Stacks.SheafOfModules.isInvertible_of_iso _ _ eM
   have hPic := Stacks.ProjectiveSpace.PicardChart.subsingleton_picardGroup_spectrum k
-  obtain ⟨eU⟩ := (S.picardClass_eq_iff M (Stacks.Ample.unitModule S) hM
-    (Stacks.Ample.isInvertibleModule_unit S)).mp (Subsingleton.elim _ _)
+  obtain ⟨eU⟩ := ((AlgebraicGeometry.Scheme.picardClass_eq_iff S M (Stacks.Ample.unitModule S) hM
+    (Stacks.Ample.isInvertibleModule_unit S))).mp (Subsingleton.elim _ _)
   let : (SheafOfModules.pushforward f.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
   have : (Opens.map f.base).Final := Stacks.Topology.final_opensMap _
-  let q : (Scheme.Modules.pullback f).obj (Stacks.Ample.unitModule S) ≅
+  let q : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (Stacks.Ample.unitModule S) ≅
       SheafOfModules.unit P.ringCatSheaf :=
     @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom)
       (SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal _)
-  have htriv : P.picardClass L hL = 0 :=
-    (P.picardClass_eq_zero_iff L hL).mpr ⟨e.symm ≪≫ (Scheme.Modules.pullback f).mapIso eU ≪≫ q⟩
+  have htriv : (AlgebraicGeometry.Scheme.picardClass P L hL) = 0 :=
+    ((AlgebraicGeometry.Scheme.picardClass_eq_zero_iff P L hL)).mpr ⟨e.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso eU ≪≫ q⟩
   have h0 : Stacks.PicardUFD.twistPicardHom k 1 1 = Stacks.PicardUFD.twistPicardHom k 1 0 := by
     rwa [map_zero, Stacks.PicardUFD.twistPicardHom_apply]
   exact one_ne_zero (Stacks.PicardUFD.twistPicardHom_injective k 1 Nat.one_pos h0)
@@ -153,26 +155,26 @@ finite locally free with free pullback to `X ×_S Spec 𝒪_{S,s}` at every poin
 one — does not hold. The corrected statement is
 `AlgebraicGeometry.VectorBundleCodimensionOne.exists_isFiniteLocallyFree_pullback_iso`. -/
 theorem not_forall_exists_isFiniteLocallyFree_pullback_iso_of_codimOne :
-    ¬ (∀ {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f] [IsNoetherian S] [IsNormal S]
+    ¬ (∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsNoetherian S] [IsNormal S]
       (E : X.Modules) [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
       (_hO : IsIso f.toLRSHom.toHom.c)
       (_hfree : ∀ s : S, ringKrullDim (S.presheaf.stalk s) = 1 →
         ∃ I : Type u, Nonempty
-          ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
             SheafOfModules.free I)),
       ∃ M : S.Modules, SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧
-        Nonempty ((Scheme.Modules.pullback f).obj M ≅ E)) := by
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ E)) := by
   intro h
   let k := ULift.{u} ℚ
-  have : Flat (projToSpecCoeff k 1) := by
+  have : AlgebraicGeometry.Flat (projToSpecCoeff k 1) := by
     have := Stacks.AlgebraicGeometry.ProjPolyChart.smooth_projToSpecCoeff k 1
     infer_instance
-  have : IsProper (projToSpecCoeff k 1) :=
+  have : AlgebraicGeometry.IsProper (projToSpecCoeff k 1) :=
     Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 1
-  have : IsNormal (Spec (CommRingCat.of k)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   obtain ⟨M, -, e⟩ := @h _ _ (projToSpecCoeff k 1) _ _ _ _
-    (twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1)
+    (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k 1) 1)
     (isFiniteLocallyFree_twistingSheaf_one k)
     (isIso_c_projToSpecCoeff_one k) fun s hs =>
       absurd ((ringKrullDim_stalk_spec_field k s).symm.trans hs) zero_ne_one
@@ -181,3 +183,4 @@ theorem not_forall_exists_isFiniteLocallyFree_pullback_iso_of_codimOne :
 end AlgebraicGeometry.VectorBundleCodimensionOne
 
 end
+end Stacks

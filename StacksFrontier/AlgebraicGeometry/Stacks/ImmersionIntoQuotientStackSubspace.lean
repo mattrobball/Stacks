@@ -159,9 +159,10 @@ formed directly, with `AlgebraicGeometry.Stack.quotientStackProjectionHom` as th
 * [Stacks Project, Tag 0505](https://stacks.math.columbia.edu/tag/0505)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -183,7 +184,7 @@ which is invertible because it lies over an isomorphism. -/
 theorem essImage_obj_iff_exists_x_eq {𝒮 : Type*} [Category 𝒮]
     {𝒰 : BasedCategory 𝒮} {𝒴 : BasedCategory 𝒮} {𝒳 : BasedCategory 𝒮}
     (f : 𝒰 ⥤ᵇ 𝒳) (g : 𝒴 ⥤ᵇ 𝒳)
-    (h𝒴 : 𝒴.p.IsFiberedInGroupoids) (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (a : 𝒰.obj) :
+    (h𝒴 : (Functor.IsFiberedInGroupoids 𝒴.p)) (h𝒳 : (Functor.IsFiberedInGroupoids 𝒳.p)) (a : 𝒰.obj) :
     g.toFunctor.essImage (f.obj a) ↔
       ∃ P : TwoFibreProductOver 𝒰.p 𝒴.p 𝒳.p f.toFunctor g.toFunctor, P.x = a := by
   constructor
@@ -212,8 +213,9 @@ theorem essImage_obj_iff_exists_x_eq {𝒮 : Type*} [Category 𝒮]
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The range of a monomorphism of presheaves on the big fppf site of `S` whose source is an
@@ -227,7 +229,7 @@ theorem isAlgebraicSpace_range_of_mono (p : F ⟶ G) [Mono p]
 /-- For a monomorphism `p` of presheaves on the big fppf site of `S`, the inclusion of the range
 of `p` has every relative property of scheme morphisms that `p` has: the two differ by
 precomposition with the inverse of `CategoryTheory.Subfunctor.toRange`. -/
-theorem prop_range_ι_of_mono (Pr : MorphismProperty Scheme.{u}) (p : F ⟶ G) [Mono p]
+theorem prop_range_ι_of_mono (Pr : MorphismProperty AlgebraicGeometry.Scheme.{u}) (p : F ⟶ G) [Mono p]
     (hp : (MorphismProperty.presheaf (MorphismProperty.inverseImage Pr
       (BigFppfOver.toScheme B S hS))) p) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage Pr
@@ -274,10 +276,11 @@ theorem isOpenSubspace_range_of_isOpenImmersion_of_isAlgebraicSpace (p : F ⟶ G
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The two ends of an arrow of a groupoid have isomorphic images in the quotient stack.** At a
@@ -401,13 +404,13 @@ This is the hypothesis `hmem` of
 `AlgebraicGeometry.Stack.isInvariantLocallyClosed_range_of_isImmersion_essImage`, in the shape
 Stacks 04Y6 states it. -/
 theorem essImage_quotientStackProjection_iff_exists_twoFibreProductOver
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (W : (BigFppfOver C S hS)ᵒᵖ)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (W : (BigFppfOver C S hS)ᵒᵖ)
     (x : G.objects.obj.obj W) :
     i.toFunctor.essImage ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk x⟩) ↔
-      ∃ P : TwoFibreProductOver (fibredCategory C S hS G.objects.obj).val.p 𝒵.p
+      ∃ P : CategoryTheory.TwoFibreProductOver (fibredCategory C S hS G.objects.obj).val.p 𝒵.p
           (quotientStack G).p (quotientStackProjection G).toFunctor i.toFunctor,
         P.x = ⟨W.unop, Discrete.mk x⟩ :=
-  TwoFibreProductOver.essImage_obj_iff_exists_x_eq _ i h𝒵
+  CategoryTheory.TwoFibreProductOver.essImage_obj_iff_exists_x_eq _ i h𝒵
     (isFiberedInGroupoids_quotientStack G) _
 
 end Subspace
@@ -424,16 +427,16 @@ canonical atlas `AlgebraicGeometry.Stack.quotientStackProjectionHom` of Stacks 0
 1-morphism `j : 𝒴 ⟶ [U/R]` of categories fibred in groupoids. That square is the
 `U' = 𝒰 ×_𝒳 𝒳'` of Stacks 04Y6, formed at the universes a quotient stack lives at. -/
 theorem essImage_quotientStackProjection_iff_exists_twoFibreProductSquare
-    (𝒴 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS))
-    (j : 𝒴 ⟶ CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS))
+    (j : 𝒴 ⟶ CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (W : (BigFppfOver C S hS)ᵒᵖ) (x : G.objects.obj.obj W) :
     j.hom.toFunctor.essImage
         ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk x⟩) ↔
-      ∃ P : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+      ∃ P : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
           (quotientStackProjectionHom G) j).pt.val.obj,
         P.x = ULiftHom.objUp ⟨W.unop, Discrete.mk x⟩ :=
-  TwoFibreProductOver.essImage_obj_iff_exists_x_eq
+  CategoryTheory.TwoFibreProductOver.essImage_obj_iff_exists_x_eq
     (𝒰 := (liftedObjectSpace G).val) (quotientStackProjectionHom G).hom j.hom
     𝒴.property (isFiberedInGroupoids_quotientStack G) _
 
@@ -442,3 +445,4 @@ end Square
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -25,7 +25,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.ConstantSheaf
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology Matrix
 
@@ -33,21 +33,21 @@ namespace Stacks.EtaleCohomology
 
 section ModuleStalk
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
   (R : Type) [Ring R]
 
 /-- `etaleStalkForget₂Iso` is natural in the sheaf of modules. -/
 public theorem etaleStalkForget₂Iso_hom_naturality
-    {M N : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} R)} (φ : M ⟶ N) :
+    {M N : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} R)} (φ : M ⟶ N) :
     (forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
         (colim.map (Functor.whiskerLeft
-          ((Functor.Elements.π (geometricPointFiber B S hS s)).op) φ.hom)) ≫
+          ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op) φ.hom)) ≫
         (etaleStalkForget₂Iso B S hS s R N).hom =
       (etaleStalkForget₂Iso B S hS s R M).hom ≫
-        (abelianEtaleStalkFunctor.{u, u + 1} B S hS s).map
-          ((sheafCompose (SmallEtale.topology B S hS)
+        (AlgebraicGeometry.abelianEtaleStalkFunctor.{u, u + 1} B S hS s).map
+          ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS)
             (forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1})).map φ) := by
-  let π := (Functor.Elements.π (geometricPointFiber B S hS s)).op
+  let π := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op
   let f := forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}
   let D := π ⋙ M.obj
   let D' := π ⋙ N.obj
@@ -61,7 +61,7 @@ public theorem etaleStalkForget₂Iso_hom_naturality
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   refine Eq.trans ?_ (congrArg (· ≫ _) (ι_preservesColimitIso_hom f D j)).symm
   exact (colimit.ι_map (Functor.whiskerLeft π
-    ((sheafCompose (SmallEtale.topology B S hS) f).map φ).hom) j).symm
+    ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS) f).map φ).hom) j).symm
 
 end ModuleStalk
 
@@ -69,16 +69,16 @@ section Levels
 
 open AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r r' : ℕ}
-  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+  {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
 
 /-- The morphism of level sheaves on underlying abelian sheaves is the image of the map of level
 modules under the inverse of `canonicalFiniteLocallyConstantAbelianSheafEquivalence`. -/
 public theorem forget₂_representationLevelMap (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
     (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (k : ℕ) :
-    (sheafCompose (SmallEtale.topology B X.obj X.property)
+    (sheafCompose (topology B X.obj X.property)
         (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1})).map
       (representationLevelMap B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) hρ hρ' A hA k) =
@@ -88,17 +88,17 @@ public theorem forget₂_representationLevelMap (A : Matrix (Fin r') (Fin r) ℤ
 
 /-- **The morphism of level sheaves induced by an intertwiner `A` acts on stalks by `A`**, under
 `representationLevelStalkIso`, as a commutative square of abelian groups. -/
-public theorem representationLevelStalkIso_hom_naturality {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+public theorem representationLevelStalkIso_hom_naturality {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (A : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (k : ℕ) :
     (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).map
         (colim.map (Functor.whiskerLeft
-          ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op)
+          ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op)
           (representationLevelMap B X x
             (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) hρ hρ' A hA k).hom)) ≫
         (representationLevelStalkIso B X x ρ' hρ' t k).hom =
       (representationLevelStalkIso B X x ρ hρ t k).hom ≫
-        (ObjectProperty.ι _ ⋙ ContinuousGAddCommGrp.forget (EtaleFundamentalGroup X.obj x)).map
+        (ObjectProperty.ι _ ⋙ CategoryTheory.ContinuousGAddCommGrp.forget (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).map
           (levelAbelianMap hρ hρ' A hA k) := by
   have h1 := etaleStalkForget₂Iso_hom_naturality B X.obj X.property s (ZMod (ℓ ^ k))
       (representationLevelMap B X x
@@ -110,7 +110,7 @@ public theorem representationLevelStalkIso_hom_naturality {s : GeometricPoint X.
   have h3 := (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x).counitIso.hom.naturality
     (levelAbelianMap hρ hρ' A hA k)
   have h3' := congrArg (fun g => (ObjectProperty.ι _ ⋙
-    ContinuousGAddCommGrp.forget (EtaleFundamentalGroup X.obj x)).map g) h3
+    CategoryTheory.ContinuousGAddCommGrp.forget (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).map g) h3
   simp only [Functor.map_comp] at h3'
   simp only [representationLevelStalkIso, Iso.trans_hom]
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -123,16 +123,16 @@ public theorem representationLevelStalkIso_hom_naturality {s : GeometricPoint X.
 
 /-- **The morphism of level sheaves induced by an intertwiner `A` acts on stalks by `A`**, on
 elements. -/
-public theorem representationLevelStalkIso_map {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+public theorem representationLevelStalkIso_map {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (A : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (k : ℕ)
     (y : (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).obj
-        (etaleStalk B X.obj X.property s (representationLevelSheaf B X x
+        (AlgebraicGeometry.etaleStalk B X.obj X.property s (representationLevelSheaf B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k).obj)) :
     ((representationLevelStalkIso B X x ρ' hρ' t k).hom
         ((forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).map
           (colim.map (Functor.whiskerLeft
-            ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op)
+            ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op)
             (representationLevelMap B X x
               (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) hρ hρ' A hA k).hom))
           y)).down =
@@ -147,31 +147,31 @@ section LAdic
 
 open AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r r' : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
-  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+  [AlgebraicGeometry.IsNoetherian X.obj]
+  {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The morphism `ℱ_ρ → ℱ_{ρ'}` of an intertwiner `A` acts on the level trivialisations of the
 stalks by `A`. -/
-public theorem representationLevelTrivialization_finiteLevelStalkMap {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+public theorem representationLevelTrivialization_finiteLevelStalkMap {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (A : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (n : ℕ)
     (y : finiteLevelStalk B X ℓ (representationLAdicSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ) s n) :
@@ -182,15 +182,15 @@ public theorem representationLevelTrivialization_finiteLevelStalkMap {s : Geomet
         (representationLevelTrivialization B X x ρ hρ t).equiv n y :=
   representationLevelStalkIso_map B X x hρ hρ' t A hA (n + 1) y
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **The morphism `ℱ_ρ → ℱ_{ρ'}` of an intertwiner `A` is multiplication by `A`** on the ℓ-adic
 stalks `ℤ_ℓ^r → ℤ_ℓ^{r'}` trivialised along a path `t`. -/
-public theorem representationLevelTrivialization_stalkEquiv_stalkMap {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+public theorem representationLevelTrivialization_stalkEquiv_stalkMap {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (A : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A)
     (v : LAdicSheaf.stalk B X ℓ (representationLAdicSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ) s) :
@@ -212,13 +212,13 @@ public theorem representationLevelTrivialization_stalkEquiv_stalkMap {s : Geomet
 /-- **An endomorphism `a` of the geometric point acts on the trivialised stalk of `ℱ_ρ` by
 `ρ(g)`**, `g` the transport along `t` of the automorphism `σ` of the fibre functor given by
 precomposition with `a`. -/
-public theorem representationLevelTrivialization_stalkEquiv_stalkEnd {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (σ : EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = finiteEtaleFiberMap a)
+public theorem representationLevelTrivialization_stalkEquiv_stalkEnd {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a)
     (v : LAdicSheaf.stalk B X ℓ (representationLAdicSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ) s) :
     (representationLevelTrivialization B X x ρ hρ t).stalkEquiv (LAdicSheaf.stalkEnd B X ℓ _ a v) =
-      (ρ (etaleFundamentalGroupMulEquiv t σ)).val *ᵥ
+      (ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).val *ᵥ
         (representationLevelTrivialization B X x ρ hρ t).stalkEquiv v := by
   set T := representationLevelTrivialization B X x ρ hρ t
   funext i

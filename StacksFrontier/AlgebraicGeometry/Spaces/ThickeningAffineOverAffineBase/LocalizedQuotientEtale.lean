@@ -32,11 +32,13 @@ relations (compare the proof of Stacks 07SQ, whose presentation comes from Stack
 * `Algebra.LocalizedQuotient.bijective_tensorLift`: its base change to `C₀` is `D₀`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial TensorProduct
 
 namespace Algebra.LocalizedQuotient
+open scoped _root_.Algebra
 
 universe u
 
@@ -48,8 +50,8 @@ abbrev quot : Type u := MvPolynomial τ P ⧸ Ideal.span (Set.range g)
 
 /-- The naive presentation of the quotient, with relations `g` and differential read along
 `m`. -/
-noncomputable abbrev pre : PreSubmersivePresentation P (quot g) τ ρ :=
-  PreSubmersivePresentation.naive m hm
+noncomputable abbrev pre : Algebra.PreSubmersivePresentation P (quot g) τ ρ :=
+  Algebra.PreSubmersivePresentation.naive m hm
 
 /-- The Jacobian of the naive presentation of the quotient. -/
 noncomputable abbrev jac : quot g := (pre g m hm).jacobian
@@ -100,15 +102,15 @@ include hmap in
 theorem quotToAlgHom_jac : quotToAlgHom g P₀ hrel (jac g m hm) = P₀.jacobian := by
   classical
   let := Fintype.ofFinite ρ
-  rw [jac, PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det,
+  rw [jac, Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det,
     P₀.jacobian_eq_jacobiMatrix_det]
   have hmat : P₀.jacobiMatrix =
       (MvPolynomial.map (algebraMap P C₀)).mapMatrix (pre g m hm).jacobiMatrix := by
     ext i j : 1
-    simp only [PreSubmersivePresentation.jacobiMatrix_apply, hmap, hrel,
+    simp only [Algebra.PreSubmersivePresentation.jacobiMatrix_apply, hmap, hrel,
       MvPolynomial.pderiv_map, RingHom.mapMatrix_apply, Matrix.map_apply]
     rfl
-  rw [hmat, ← RingHom.map_det, Generators.algebraMap_apply (P := P₀.toGenerators)]
+  rw [hmat, ← RingHom.map_det, Algebra.Generators.algebraMap_apply (P := P₀.toGenerators)]
   change quotToAlgHom g P₀ hrel (Ideal.Quotient.mk _ _) = _
   rw [quotToAlgHom_mk, MvPolynomial.aeval_map_algebraMap]
 
@@ -161,7 +163,7 @@ the elements `1 ⊗ xᵢ` of the base change. -/
 theorem tensorInv_aeval (p : MvPolynomial τ C₀) :
     tensorInv g m hm P₀ hrel (aeval P₀.val p) = aeval (R := C₀) (fun i ↦ (1 : C₀) ⊗ₜ[P]
         algebraMap (quot g) (ring g m hm) (Ideal.Quotient.mk _ (X i))) p := by
-  rw [← Generators.algebraMap_apply (P := P₀.toGenerators), ← P₀.quotientEquiv_mk]
+  rw [← Algebra.Generators.algebraMap_apply (P := P₀.toGenerators), ← P₀.quotientEquiv_mk]
   have h : ((P₀.quotientEquiv.symm.toAlgHom).restrictScalars C₀)
       (P₀.quotientEquiv (Ideal.Quotient.mk _ p)) = Ideal.Quotient.mk _ p :=
     P₀.quotientEquiv.symm_apply_apply _
@@ -239,3 +241,4 @@ end Roots
 end Algebra.LocalizedQuotient
 
 end
+end Stacks

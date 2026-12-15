@@ -24,15 +24,17 @@ smoothness and surjectivity of the projections of 2-fibre products of algebraic 
 algebraic stack.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A smooth surjective chart by a scheme of the site.** Every algebraic stack receives a
 smooth 1-morphism, surjective on points, from the algebraic stack of the algebraic space
@@ -91,12 +93,12 @@ of the second leg.** -/
 theorem prop_fst_of_isTwoFibreProduct (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     (hy : HasRelativeProperty.{u, u, u + 1, v} B S hS P y.hom
       (isRepresentableByAlgebraicSpaces_of_space_source y)) :
     P p := by
-  let Q := (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y).underlying
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  let Q := (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y).underlying
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_underlying_algebraicStacks B S hS _ hP
   have h := prop_representingMap_of_hasRelativeProperty.{u, v} B S hS P y.hom
     (isRepresentableByAlgebraicSpaces_of_space_source y) hy
@@ -113,14 +115,14 @@ theorem prop_fst_of_isTwoFibreProduct (P : MorphismProperty (AlgebraicSpaces B S
 /-- The second projection of a 2-fibre product of algebraic spaces is smooth when the first leg
 is. -/
 theorem isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     (hy : IsRelativelySmooth.{u, u, u + 1} B S hS y.hom) : Space.IsSmooth B S hS p.hom :=
   prop_fst_of_isTwoFibreProduct.{u, w, u + 1} (Space.smoothMorphismProperty B S hS) hP hy.2
 
 /-- The first projection of a 2-fibre product of algebraic spaces is surjective on points when
 the second leg is surjective in the relative sense. -/
 theorem isSurjective_fst_of_isTwoFibreProduct_space
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     (hy : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS)
       y.hom (isRepresentableByAlgebraicSpaces_of_space_source y)) :
     Space.IsSurjective B S hS p.hom :=
@@ -129,10 +131,11 @@ theorem isSurjective_fst_of_isTwoFibreProduct_space
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base change of a chart along a thickening.** For a thickening `ι : 𝒳 ⟶ 𝒳'` and a
 smooth surjective 1-morphism `b` out of the stack of an algebraic space `U'`, the 2-fibre product
@@ -145,21 +148,21 @@ theorem exists_thickeningChart {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (ι 
     ∃ (U : AlgebraicSpaces B S hS) (iU : U ⟶ U')
       (a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳)
       (γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU ≫ b ≅ a ≫ ι),
-      Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq b ι)) ∧
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq b ι)) ∧
       IsRelativelySmooth.{u, u, u + 1} B S hS a.hom ∧
       HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS) a.hom
         (isRepresentableByAlgebraicSpaces_of_space_source a) := by
   have hrep : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom ι.hom).pt :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom ι.hom).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ ι.hom b.hom _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         b.hom ι.hom) hι.1.1
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS U'.obj U'.property)
   obtain ⟨U, c, a, γ, ⟨hγ⟩⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj b ι hrep
   obtain ⟨iU, rfl⟩ : ∃ iU : U ⟶ U', (algebraicSpaceStackFunctor.{u, w} B S hS).map iU = c :=
     ⟨_, algebraicSpaceStackFunctor_map_homMk_representingMap c⟩
   have hsw' := isTwoFibreProduct_underlying_algebraicStacks B S hS _
-    (Bicategory.isTwoFibreProduct_swap hγ)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hγ)
   refine ⟨U, iU, a, γ, ⟨hγ⟩, ?_, ?_⟩
   · exact isRelativelySmooth_baseChange.{u, u, u + 1} B S hS _ _ _ b.hom ι.hom _ hsw'
       (isRelativelySmooth_of_isSmooth_space_source b hb)
@@ -182,7 +185,7 @@ theorem exists_smooth_surjective_twoFibreProduct {𝒳 : AlgebraicStacks.{u, w} 
     ∃ (V : AlgebraicSpaces B S hS) (p : V ⟶ W) (q : V ⟶ U)
       (γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map p ≫ x ≅
         (algebraicSpaceStackFunctor.{u, w} B S hS).map q ≫ a),
-      Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x a)) ∧
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x a)) ∧
       Space.IsSmooth B S hS p.hom ∧ Space.IsSurjective B S hS p.hom := by
   obtain ⟨V, p, q, γ, ⟨hγ⟩⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor x a
   exact ⟨V, p, q, γ, ⟨hγ⟩, isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth hγ ha,
@@ -191,3 +194,4 @@ theorem exists_smooth_surjective_twoFibreProduct {𝒳 : AlgebraicStacks.{u, w} 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

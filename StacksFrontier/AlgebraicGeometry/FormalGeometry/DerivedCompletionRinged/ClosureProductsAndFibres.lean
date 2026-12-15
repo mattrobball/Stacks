@@ -78,9 +78,10 @@ products; the tag is carried elsewhere for its inverse-image assertion.
 * [Stacks Project, Tag 091W](https://stacks.math.columbia.edu/tag/091W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -88,6 +89,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -199,7 +201,7 @@ by `isDerivedComplete_pi`, and two-out-of-three along the triangle gives the lim
 theorem isDerivedComplete_of_isDerivedLimit
     (F : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (L : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (hL : IsDerivedLimit F L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L)
     (hF : ∀ n : ℕ, IsDerivedComplete.{u, u, u, u} X I (F.obj ⟨n⟩)) :
     IsDerivedComplete.{u, u, u, u} X I L := by
   obtain ⟨p, δ, hT⟩ := hL
@@ -242,3 +244,4 @@ instance isTriangulated_isDerivedComplete :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -94,19 +94,19 @@ namespace Stacks.InvertiblePullback
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (s : MeromorphicSection X.sheaf L)
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     {ι : Type*} {A : ι → Y.Opens} {V : ι → Opens X.toRingedSpace.carrier}
     (hVA : ∀ i, (V i : X.Opens) ≤ (f ⁻¹ᵁ A i : X.Opens))
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op (V i)))
 
 /-- **The family `φ^*(g_i) s` of [Stacks, Tag 0BD7] on arbitrary opens.** As
 `Stacks.InvertiblePullback.IsPullMeromorphicFamily`, except that `t i` is a regular section of
 `ℒ` on an open `V i` of `φ^{-1}(A i)` and the equation is the restricted one. -/
 def IsPullMeromorphicFamilyOn : Prop :=
-  ∀ i, (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hVA i)).op
+  ∀ i, (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hVA i)).op
         ((pullbackMeromorphicMul f L s).val.app (op (A i)) (g i))
-    = (toMeromorphicSectionSheafAsModule X L).val.app (op (V i)) (t i)
+    = (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op (V i)) (t i)
 
 /-- **The opens of the family are as large as they can be.** Every open of `φ^{-1}(A i)` on which
 `φ^*(g_i) s` is a regular section is contained in `V i`, with that section the restriction of
@@ -121,9 +121,9 @@ def IsMaximalPullMeromorphicFamilyOn : Prop :=
   ∀ (i : ι) (W : Opens X.toRingedSpace.carrier)
       (hWA : W ≤ ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier))
       (v : L.val.obj (op W)),
-    (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hWA).op
+    (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE hWA).op
         ((pullbackMeromorphicMul f L s).val.app (op (A i)) (g i))
-      = (toMeromorphicSectionSheafAsModule X L).val.app (op W) v →
+      = (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W) v →
     ∃ hWV : W ≤ V i, L.val.restrictₛₗ (homOfLE hWV).op (t i) = v
 
 /-- **On the preimages themselves the two family predicates agree.** So
@@ -135,11 +135,11 @@ theorem isPullMeromorphicFamilyOn_preimage
         Opens X.toRingedSpace.carrier)) f L s (fun _ => le_rfl) g t'
       ↔ IsPullMeromorphicFamily f L s g t' := by
   refine forall_congr' fun i => ?_
-  have hid : (meromorphicSectionSheafAsModule X L).val.restrictₛₗ
+  have hid : (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ
         (homOfLE (le_refl ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier))).op
         ((pullbackMeromorphicMul f L s).val.app (op (A i)) (g i))
       = (pullbackMeromorphicMul f L s).val.app (op (A i)) (g i) := by
-    change (meromorphicSectionSheafAsModule X L).val.presheaf.map
+    change (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.presheaf.map
       (𝟙 (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier))) _ = _
     rw [CategoryTheory.Functor.map_id]
     rfl
@@ -163,7 +163,7 @@ theorem exists_isPullMeromorphicFamily_of_isPullMeromorphicFamilyOn
         (z ∈ generatingLocus L (t i) ↔ z ∈ generatingLocus L (t j)))
     (hfiber : ∀ y : Y, Nonempty (f.fiber y))
     (hfinite : QuasiCompact f ∨ LocallyOfFiniteType f) :
-    ∃ (A' : Y → Y.Opens) (g' : ∀ y, (totalQuotientSheafAsModule Y).val.obj (op (A' y)))
+    ∃ (A' : Y → Y.Opens) (g' : ∀ y, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A' y)))
       (t' : ∀ y, L.val.obj (op ((f ⁻¹ᵁ A' y : X.Opens) : Opens X.toRingedSpace.carrier))),
       IsPullMeromorphicFamily f L s g' t' ∧
         ∀ z : X.toRingedSpace.carrier, ∃ y, z ∈ generatingLocus L (t' y) := by
@@ -171,7 +171,7 @@ theorem exists_isPullMeromorphicFamily_of_isPullMeromorphicFamilyOn
   obtain ⟨chart, hmem, hpre⟩ :=
     exists_chart_coe_preimage_eq_generatingLocus f L t hex hirr hagree hfiber hfinite
   choose idx hidx using hpre
-  have hsurj : Function.Surjective f.base := (Surjective.of_nonempty_fiber f hfiber).surj
+  have hsurj : Function.Surjective f.base := (AlgebraicGeometry.Surjective.of_nonempty_fiber f hfiber).surj
   have hcV : ∀ y, ((f ⁻¹ᵁ chart y : X.Opens) : Opens X.toRingedSpace.carrier) ≤ V (idx y) := by
     intro y z hz
     exact generatingLocus_le L (t (idx y)) ((hidx y) ▸ hz)
@@ -185,31 +185,31 @@ theorem exists_isPullMeromorphicFamily_of_isPullMeromorphicFamilyOn
     change y' ∈ A (idx y)
     rw [← hz]; exact hzA
   refine ⟨chart,
-    fun y => (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE (hcA y)).op (g (idx y)),
+    fun y => (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE (hcA y)).op (g (idx y)),
     fun y => L.val.restrictₛₗ (homOfLE (hcV y)).op (t (idx y)), fun y => ?_, fun z => ?_⟩
   · have h1 : (pullbackMeromorphicMul f L s).val.app (op (chart y))
-          ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE (hcA y)).op (g (idx y)))
+          ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE (hcA y)).op (g (idx y)))
         = ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-            (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE (hcA y)).op
+            (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE (hcA y)).op
             ((pullbackMeromorphicMul f L s).val.app (op (A (idx y))) (g (idx y))) :=
       PresheafOfModules.naturality_apply _ _ _
     have h2 : ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-            (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE (hcA y)).op
+            (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE (hcA y)).op
             ((pullbackMeromorphicMul f L s).val.app (op (A (idx y))) (g (idx y)))
-        = (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hcV y)).op
-            ((meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hVA (idx y))).op
+        = (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hcV y)).op
+            ((AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hVA (idx y))).op
               ((pullbackMeromorphicMul f L s).val.app (op (A (idx y))) (g (idx y)))) :=
-      (meromorphicSectionSheafAsModule X L).val.map_comp_apply
+      (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.map_comp_apply
         (homOfLE (hVA (idx y))).op (homOfLE (hcV y)).op _
-    have h3 : (meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hcV y)).op
-            ((toMeromorphicSectionSheafAsModule X L).val.app (op (V (idx y))) (t (idx y)))
-        = (toMeromorphicSectionSheafAsModule X L).val.app
+    have h3 : (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ (homOfLE (hcV y)).op
+            ((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op (V (idx y))) (t (idx y)))
+        = (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app
             (op ((f ⁻¹ᵁ chart y : X.Opens) : Opens X.toRingedSpace.carrier))
             (L.val.restrictₛₗ (homOfLE (hcV y)).op (t (idx y))) :=
-      (PresheafOfModules.naturality_apply (toMeromorphicSectionSheafAsModule X L).val
+      (PresheafOfModules.naturality_apply (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val
         (homOfLE (hcV y)).op (t (idx y))).symm
     exact ((h1.trans h2).trans
-      (congrArg (fun x => (meromorphicSectionSheafAsModule X L).val.restrictₛₗ
+      (congrArg (fun x => (AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.restrictₛₗ
         (homOfLE (hcV y)).op x) (ht (idx y)))).trans h3
   · refine ⟨f.base z, ?_⟩
     have hz : z ∈ ((f ⁻¹ᵁ chart (f.base z) : X.Opens) : Opens X.toRingedSpace.carrier) :=

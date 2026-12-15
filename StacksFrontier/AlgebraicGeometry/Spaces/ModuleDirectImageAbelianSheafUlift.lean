@@ -57,11 +57,13 @@ time.
 * [Stacks Project, Tag 0AEX](https://stacks.math.columbia.edu/tag/0AEX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w w' v v' vv uu vv' uu'
 
@@ -85,36 +87,37 @@ def sheafComposeCompInvIso [(G.sheafPushforwardContinuous A J K).IsEquivalence]
     [(G.sheafPushforwardContinuous A' J K).IsEquivalence] :
     sheafCompose J F ⋙ (G.sheafPushforwardContinuous A' J K).inv ≅
       (G.sheafPushforwardContinuous A J K).inv ⋙ sheafCompose K F :=
-  isoWhiskerRight (leftUnitor (sheafCompose J F)).symm
+  Functor.isoWhiskerRight (Functor.leftUnitor (sheafCompose J F)).symm
         (G.sheafPushforwardContinuous A' J K).inv ≪≫
-    isoWhiskerRight
-      (isoWhiskerRight (G.sheafPushforwardContinuous A J K).asEquivalence.counitIso.symm
+    Functor.isoWhiskerRight
+      (Functor.isoWhiskerRight (G.sheafPushforwardContinuous A J K).asEquivalence.counitIso.symm
         (sheafCompose J F)) (G.sheafPushforwardContinuous A' J K).inv ≪≫
-    isoWhiskerRight
-      (associator (G.sheafPushforwardContinuous A J K).inv
+    Functor.isoWhiskerRight
+      (Functor.associator (G.sheafPushforwardContinuous A J K).inv
         (G.sheafPushforwardContinuous A J K) (sheafCompose J F))
       (G.sheafPushforwardContinuous A' J K).inv ≪≫
-    isoWhiskerRight
-      (isoWhiskerLeft (G.sheafPushforwardContinuous A J K).inv
+    Functor.isoWhiskerRight
+      (Functor.isoWhiskerLeft (G.sheafPushforwardContinuous A J K).inv
         (eqToIso (sheafPushforwardContinuous_comp_sheafCompose J K G F)))
       (G.sheafPushforwardContinuous A' J K).inv ≪≫
-    associator (G.sheafPushforwardContinuous A J K).inv
+    Functor.associator (G.sheafPushforwardContinuous A J K).inv
       (sheafCompose K F ⋙ G.sheafPushforwardContinuous A' J K)
       (G.sheafPushforwardContinuous A' J K).inv ≪≫
-    isoWhiskerLeft (G.sheafPushforwardContinuous A J K).inv
-      (associator (sheafCompose K F) (G.sheafPushforwardContinuous A' J K)
+    Functor.isoWhiskerLeft (G.sheafPushforwardContinuous A J K).inv
+      (Functor.associator (sheafCompose K F) (G.sheafPushforwardContinuous A' J K)
           (G.sheafPushforwardContinuous A' J K).inv ≪≫
-        isoWhiskerLeft (sheafCompose K F)
+        Functor.isoWhiskerLeft (sheafCompose K F)
           (G.sheafPushforwardContinuous A' J K).asEquivalence.unitIso.symm ≪≫
-        rightUnitor (sheafCompose K F))
+        Functor.rightUnitor (sheafCompose K F))
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w w' v v' u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 section Coefficients
@@ -160,7 +163,7 @@ def smallEtaleSheafDirectImageCompSheafComposeIso (f : X ⟶ Y) :
         Functor.isoWhiskerLeft
           ((spacesBaseChange B S hS f).functor.sheafPushforwardContinuous A
             (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X))
-          (eqToIso (Functor.sheafPushforwardContinuous_comp_sheafCompose
+          (eqToIso (CategoryTheory.Functor.sheafPushforwardContinuous_comp_sheafCompose
             (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS Y)
             (comparisonFunctor B S hS Y) F)) ≪≫
         (Functor.associator
@@ -170,7 +173,7 @@ def smallEtaleSheafDirectImageCompSheafComposeIso (f : X ⟶ Y) :
           ((comparisonFunctor B S hS Y).sheafPushforwardContinuous A'
             (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS Y))).symm ≪≫
         Functor.isoWhiskerRight
-          (eqToIso (Functor.sheafPushforwardContinuous_comp_sheafCompose
+          (eqToIso (CategoryTheory.Functor.sheafPushforwardContinuous_comp_sheafCompose
             (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X)
             (spacesBaseChange B S hS f).functor F))
           ((comparisonFunctor B S hS Y).sheafPushforwardContinuous A'
@@ -190,7 +193,7 @@ def smallEtaleSheafDirectImageCompSheafComposeIso (f : X ⟶ Y) :
         (comparisonFunctor B S hS Y).sheafPushforwardContinuous A'
           (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS Y))).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.sheafComposeCompInvIso (SmallEtale.topology B S hS X.obj)
+      (CategoryTheory.Functor.sheafComposeCompInvIso (SmallEtale.topology B S hS X.obj)
         (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X) F).symm
       ((spacesBaseChange B S hS f).functor.sheafPushforwardContinuous A'
           (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X) ⋙
@@ -253,3 +256,4 @@ def modulePushforwardCompToSheafAbelianDirectImageIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

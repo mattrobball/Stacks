@@ -60,9 +60,11 @@ category here, in the counterexample as in the corrected statement, is the one
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,18 +73,18 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- On a nonempty scheme a module isomorphic to the structure sheaf is not isomorphic to its own
 direct square: on global sections such an isomorphism would be a linear isomorphism
 `R ≃ R × R` over the nonzero ring `R = Γ(X, X)`, and the two sides have ranks `1` and `2`. -/
-theorem not_nonempty_iso_biprod_self_of_iso_unit (X : Scheme.{u}) [Nonempty X] (M : X.Modules)
+theorem not_nonempty_iso_biprod_self_of_iso_unit (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X] (M : X.Modules)
     (hM : Nonempty (M ≅ SheafOfModules.unit X.ringCatSheaf)) : ¬ Nonempty (M ≅ M ⊞ M) := by
   rintro ⟨e⟩
   obtain ⟨u⟩ := hM
   let F : X.Modules ⥤ ModuleCat (X.ringCatSheaf.obj.obj (Opposite.op (⊤ : X.Opens))) :=
-    SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))
+    _root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))
   have : F.Additive :=
     inferInstanceAs (SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _ _).Additive
   have : PreservesBinaryBiproducts F := preservesBinaryBiproducts_of_preservesBiproducts F
   let R := X.ringCatSheaf.obj.obj (Opposite.op (⊤ : X.Opens))
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Classical.arbitrary X, trivial⟩⟩
-  have : Nontrivial Γ(X, ⊤) := Scheme.component_nontrivial X ⊤
+  have : Nontrivial Γ(X, ⊤) := AlgebraicGeometry.Scheme.component_nontrivial X ⊤
   have : Nontrivial R := inferInstanceAs (Nontrivial Γ(X, ⊤))
   have : StrongRankCondition R := inferInstanceAs (StrongRankCondition Γ(X, ⊤))
   let l := (F.mapIso u.symm ≪≫ F.mapIso e ≪≫ F.mapBiprod _ _ ≪≫
@@ -95,7 +97,7 @@ theorem not_nonempty_iso_biprod_self_of_iso_unit (X : Scheme.{u}) [Nonempty X] (
 /-- On a nonempty scheme, the structure sheaf placed in degree `a` is not the direct sum of its
 truncations `τ^{≤ a}` and `τ^{≥ a}`: both truncations keep the degree-`a` cohomology, so the sum
 would have `𝒪_X ⊕ 𝒪_X` in degree `a` where the complex has `𝒪_X`. -/
-theorem not_nonempty_iso_biprod_truncLE_truncGE_singleFunctor_unit (X : Scheme.{u})
+theorem not_nonempty_iso_biprod_truncLE_truncGE_singleFunctor_unit (X : AlgebraicGeometry.Scheme.{u})
     [Nonempty X] (M : X.Modules) (hM : Nonempty (M ≅ SheafOfModules.unit X.ringCatSheaf))
     (a : ℤ) :
     ¬ Nonempty ((DerivedCategory.singleFunctor X.Modules a).obj M ≅
@@ -113,7 +115,7 @@ theorem not_nonempty_iso_biprod_truncLE_truncGE_singleFunctor_unit (X : Scheme.{
   have hGE : IsIso ((DerivedCategory.homologyFunctor X.Modules a).map
       ((DerivedCategory.TStructure.t.truncGEπ a).app
         ((DerivedCategory.singleFunctor X.Modules a).obj M))) :=
-    DerivedCategory.isIso_homologyMap_truncGEπ_app a a le_rfl _
+    Root.DerivedCategory.isIso_homologyMap_truncGEπ_app a a le_rfl _
   have : PreservesBinaryBiproducts (DerivedCategory.homologyFunctor X.Modules a) :=
     preservesBinaryBiproducts_of_preservesBiproducts _
   let u : (DerivedCategory.homologyFunctor X.Modules a).obj
@@ -132,17 +134,17 @@ the complex is not `τ^{≤ a} K ⊕ τ^{≥ a + 0} K`
 (`not_nonempty_iso_biprod_truncLE_truncGE_singleFunctor_unit`). The source's proof uses
 `τ^{≤ a} K = τ^{≤ a + d - 1} K`, which is where `d ≥ 1` is needed. -/
 theorem not_forall_nonempty_iso_biprod_truncLE_truncGE_of_dim_zero :
-    ¬ ∀ (X : Scheme.{u}) [IsNoetherian X], IsRegular X →
+    ¬ ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsRegular X →
       topologicalKrullDim X = ((0 : ℕ) : WithBot ℕ∞) →
       ∀ K : DerivedCategory X.Modules, DerivedCategory.TStructure.t.bounded K →
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K))) →
       ∀ a : ℤ, (∀ i : ℤ, a < i → i < a + ((0 : ℕ) : ℤ) →
         IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) →
       Nonempty (K ≅ (DerivedCategory.TStructure.t.truncLE a).obj K ⊞
         (DerivedCategory.TStructure.t.truncGE (a + ((0 : ℕ) : ℤ))).obj K) := by
   intro h
   let k : Type u := ULift.{u} (ZMod 2)
-  let X : Scheme.{u} := Spec (CommRingCat.of k)
+  let X : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of k)
   have hX : IsRegular X := (isRegular_spec_iff k).2 inferInstance
   have hd : topologicalKrullDim X = ((0 : ℕ) : WithBot ℕ∞) := by
     change topologicalKrullDim (PrimeSpectrum k) = _
@@ -154,8 +156,8 @@ theorem not_forall_nonempty_iso_biprod_truncLE_truncGE_of_dim_zero :
   have hbdd : DerivedCategory.TStructure.t.bounded
       ((DerivedCategory.singleFunctor X.Modules 0).obj M) :=
     ⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩
-  have hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj
-      ((DerivedCategory.singleFunctor X.Modules 0).obj M)).IsCoherent := by
+  have hcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj
+      ((DerivedCategory.singleFunctor X.Modules 0).obj M))) := by
     intro i
     rcases lt_trichotomy i 0 with hi | rfl | hi
     · exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero
@@ -182,11 +184,11 @@ connecting morphism of the truncation triangle vanishes by [Stacks, Tag 0FZ3] pa
   (`not_forall_nonempty_iso_biprod_truncLE_truncGE_of_dim_zero`), so it is concluded for
   `0 < d`, together with the form `K = τ^{≤ a + d - 1} K ⊕ τ^{≥ a + d} K`, which holds for every
   `d` and agrees with the source's for `0 < d`"]
-theorem exists_iso_biprod_truncations_of_isRegular (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_iso_biprod_truncations_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (K : DerivedCategory X.Modules)
     (hKbdd : DerivedCategory.TStructure.t.bounded K)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
     (a : ℤ)
     (hgap : ∀ i : ℤ, a < i → i < a + (d : ℤ) →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :
@@ -199,3 +201,4 @@ theorem exists_iso_biprod_truncations_of_isRegular (X : Scheme.{u}) [IsNoetheria
     fun hd0 => exists_iso_biprod_truncations X hX d hd hd0 K hKbdd hKcoh a hgap⟩
 
 end AlgebraicGeometry
+end Stacks

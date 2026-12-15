@@ -110,7 +110,7 @@ objects in the image of `J`.
 Faithfulness of `L` makes every component of the unit `T ⟶ J.obj (L.obj T)` a monomorphism, and
 `Q` preserves it; naturality of `θ` at the unit then expresses `θ.app T` through the component of
 `J.whiskerLeft θ` at `L.obj T`. -/
-theorem NatTrans.ext_of_whiskerLeft {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
+theorem _root_.Stacks.CategoryTheory.NatTrans.ext_of_whiskerLeft {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
     {P Q : B ⥤ D} [Q.PreservesMonomorphisms] {θ θ' : P ⟶ Q}
     (h : Functor.whiskerLeft J θ = Functor.whiskerLeft J θ') : θ = θ' := by
   ext T
@@ -123,19 +123,19 @@ theorem NatTrans.ext_of_whiskerLeft {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) 
   rw [← cancel_mono (Q.map (adj.unit.app T)), ← h1, ← h2, key]
 
 /-- `CategoryTheory.NatTrans.ext_of_whiskerLeft` for isomorphisms of functors. -/
-theorem Iso.ext_of_isoWhiskerLeft {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
+theorem _root_.Stacks.CategoryTheory.Iso.ext_of_isoWhiskerLeft {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
     {P Q : B ⥤ D} [Q.PreservesMonomorphisms] {γ γ' : P ≅ Q}
     (h : Functor.isoWhiskerLeft J γ = Functor.isoWhiskerLeft J γ') : γ = γ' :=
-  Iso.ext (NatTrans.ext_of_whiskerLeft adj (congrArg Iso.hom h))
+  Iso.ext (Stacks.CategoryTheory.NatTrans.ext_of_whiskerLeft adj (congrArg Iso.hom h))
 
 /-- `CategoryTheory.Iso.ext_of_isoWhiskerLeft` after composing with a fixed isomorphism. This is
 the shape in which a comparison isomorphism is pinned down by a compatibility equation: the
 equation determines the whiskering of the comparison, and the whiskering determines the
 comparison. -/
-theorem Iso.ext_of_isoWhiskerLeft_trans {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
+theorem _root_.Stacks.CategoryTheory.Iso.ext_of_isoWhiskerLeft_trans {L : B ⥤ A} {J : A ⥤ B} (adj : L ⊣ J) [L.Faithful]
     {P Q : B ⥤ D} [Q.PreservesMonomorphisms] {R : A ⥤ D} (Φ : J ⋙ Q ≅ R) {γ γ' : P ≅ Q}
     (h : Functor.isoWhiskerLeft J γ ≪≫ Φ = Functor.isoWhiskerLeft J γ' ≪≫ Φ) : γ = γ' := by
-  refine Iso.ext_of_isoWhiskerLeft adj (Iso.ext ?_)
+  refine Stacks.CategoryTheory.Iso.ext_of_isoWhiskerLeft adj (Iso.ext ?_)
   have h' : Functor.whiskerLeft J γ.hom ≫ Φ.hom = Functor.whiskerLeft J γ'.hom ≫ Φ.hom :=
     congrArg Iso.hom h
   exact (cancel_mono Φ.hom).1 h'
@@ -160,7 +160,7 @@ canonical equivalence of Tag 0791, taken from
 noncomputable def sliceEquivalence (X : RingedTopos.{u}) (F : X.Topos) :
     (localizedRingedTopos X F).Topos ≌ Over F :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec
-    (Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))
+    (CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))
 
 /-- **Stacks 04IE**, part (3): the lower shriek of the localization morphism on sheaves of sets is
 the forgetful functor of the slice. Concretely, `Sh(C/F) ≌ Sh(C)/F` followed by `Over.forget F` is
@@ -171,7 +171,7 @@ noncomputable def shriekAdjunction (X : RingedTopos.{u}) (F : X.Topos) :
     (sliceEquivalence X F).functor ⋙ Over.forget F ⊣
       (localizationToposMorphism X F).inverseImage :=
   (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))).2.some
+    (CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))).2.some
 
 /-- **Stacks 04IE**: the equivalence with the slice topos is the canonical fibre construction and
 not merely an abstract equivalence. On underlying presheaves, the inverse of `sliceEquivalence`
@@ -183,7 +183,7 @@ noncomputable def sliceEquivalenceFibers (X : RingedTopos.{u}) (F : X.Topos) :
       Over.post (X := F) (sheafToPresheaf X.J (Type u)) ⋙
         (overEquivPresheafCostructuredArrow F.obj).functor :=
   (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))).1.some
+    (CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property).2.2))).1.some
 
 /-- **Stacks 04J4**, the uniqueness half of the identification of the relocalization inverse image
 with base change. Fix an identification `eF` of the localization of `X` at `F` with the slice topos
@@ -205,7 +205,7 @@ theorem relocalization_inverseImage_unique (s : G ⟶ F)
     (h : Functor.isoWhiskerLeft (localizationToposMorphism X F).inverseImage γ
       = Functor.isoWhiskerLeft (localizationToposMorphism X F).inverseImage γ') :
     γ = γ' :=
-  Iso.ext_of_isoWhiskerLeft adjF h
+  CategoryTheory.Iso.ext_of_isoWhiskerLeft adjF h
 
 /-- **Stacks 04J4**, the uniqueness half in the shape of the source's `∃!`: a comparison of the
 relocalization inverse image with base change is determined by a compatibility equation with the
@@ -223,7 +223,7 @@ theorem relocalization_inverseImage_unique_of_eq (s : G ⟶ F)
     (hγ : Functor.isoWhiskerLeft (localizationToposMorphism X F).inverseImage γ ≪≫ Φ = Ψ)
     (hγ' : Functor.isoWhiskerLeft (localizationToposMorphism X F).inverseImage γ' ≪≫ Φ = Ψ) :
     γ = γ' :=
-  Iso.ext_of_isoWhiskerLeft_trans adjF Φ (hγ.trans hγ'.symm)
+  CategoryTheory.Iso.ext_of_isoWhiskerLeft_trans adjF Φ (hγ.trans hγ'.symm)
 
 end Stacks.Sheaves.LocalizedRingedTopos
 

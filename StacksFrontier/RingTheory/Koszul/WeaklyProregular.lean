@@ -77,9 +77,10 @@ transition morphisms; this puts no size condition on the index category.
 * [Stacks Project, Tag 0G3D](https://stacks.math.columbia.edu/tag/0G3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u w
 
@@ -500,3 +501,4 @@ theorem exists_proInverse_powAugmentationDerived (f : Fin r → R)
 end Koszul
 
 end
+end Stacks

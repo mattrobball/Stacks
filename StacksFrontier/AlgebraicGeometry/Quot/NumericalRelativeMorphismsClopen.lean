@@ -78,6 +78,7 @@ the condition defining `Coh^{P, L}_{Z ×_Q X / Q}` in Stacks 0DNF.
 * [Stacks Project, Tag 04MF](https://stacks.math.columbia.edu/tag/04MF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -87,15 +88,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Topology
+open _root_.CategoryTheory _root_.Opposite _root_.Topology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Suppose every section `x ∈ F(U)` carries functions `χ_x i : |U| → β`, compatible with
 restriction, and that `x` lies in `G` exactly when `χ_x i t = P i` for all `i` and `t`. If for
@@ -265,7 +267,7 @@ theorem isOpenImmersion_and_isClosedImmersion_numericalSituationRelativeHom_ι_o
         (isLocallyConstant_graphNumericalInvariant B S hS hsep hx_fp hfp hflat hproper N)
         (fun _ _ => graphNumericalInvariant_map B S hS hsep hx_fp hfp hflat hproper N) N.P)
   exact ⟨MorphismProperty.relative_monotone (fun _ _ _ h => h.1) _
-      ((MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
+      ((CategoryTheory.MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
         (relative_openImmersion_closedImmersion_ι _ hcut)),
     (isFlat_and_isClosedImmersion_numericalSituationRelativeHom_ι B S hS hsep hx_fp hfp hflat
       hproper N).2⟩
@@ -343,3 +345,4 @@ end HilbertPolynomial
 end AlgebraicGeometry.Space
 
 end
+end Stacks

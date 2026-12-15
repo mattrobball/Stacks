@@ -58,15 +58,17 @@ space of anything.
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The universe lift of the fibred category of an algebraic space is represented, over the big
 fppf site, by that algebraic space itself. -/
@@ -87,9 +89,10 @@ theorem isRepresentableByAlgebraicSpace_liftedSpace (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The composite `𝒮_R ⟶ 𝒳` of the source map of the presenting groupoid, on universe-lifted
 fibred categories, with the presenting 1-morphism `𝒮_U ⟶ 𝒳`. -/
@@ -100,13 +103,13 @@ noncomputable def arrowSpaceMap (P : GroupoidPresentation B S hS 𝒳.val) :
 /-- The base-changed object space `U' = U ×_𝒳 𝒳'`: the canonical 2-fibre product of the
 presenting 1-morphism with `g`. -/
 noncomputable abbrev baseChangedObjectSpace (P : GroupoidPresentation B S hS 𝒳.val)
-    (g : 𝒳'.val ⥤ᵇ 𝒳.val) : CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    (g : 𝒳'.val ⥤ᵇ 𝒳.val) : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS 𝒳 (liftedSpace P.groupoid.objects) 𝒳' P.presentingMap g
 
 /-- The base-changed arrow space `R' = R ×_𝒳 𝒳'`: the canonical 2-fibre product of
 `AlgebraicGeometry.Stack.GroupoidPresentation.arrowSpaceMap` with `g`. -/
 noncomputable abbrev baseChangedArrowSpace (P : GroupoidPresentation B S hS 𝒳.val)
-    (g : 𝒳'.val ⥤ᵇ 𝒳.val) : CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    (g : 𝒳'.val ⥤ᵇ 𝒳.val) : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS 𝒳 (liftedSpace P.groupoid.arrows) 𝒳' (arrowSpaceMap P) g
 
 /-- The base change `U' = U ×_𝒳 𝒳'` of the object space of a presentation along a 1-morphism
@@ -130,3 +133,4 @@ theorem isRepresentableByAlgebraicSpace_baseChangedArrowSpace
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

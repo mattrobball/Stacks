@@ -39,7 +39,8 @@ conjugated endomorphism, both of which exist because such a representative is K-
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped BigOperators
 
 universe u v
@@ -345,3 +346,4 @@ public theorem perfectDerivedTrace_eq_alternatingTrace (R : Type u) [Ring R]
       alternatingTrace_eq_of_homotopy R P hP (Homotopy.compRightId hHomVU g)
 
 end CategoryTheory.FilteredDerived
+end Stacks

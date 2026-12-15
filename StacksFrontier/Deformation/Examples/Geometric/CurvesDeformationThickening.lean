@@ -62,7 +62,8 @@ theory of algebraic spaces enters.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -95,11 +96,11 @@ theorem range_pointsMap_pullback_fst_eq {F G P : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (W : Subfunctor G) (α : P ⟶ F) (hinj : Function.Injective (pointsMap B S hS F f))
     (hWpts : Set.range (pointsMap B S hS W.toFunctor W.ι) =
       pointsMap B S hS F f '' Set.range (pointsMap B S hS P α)) :
-    Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) =
+    Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) =
       Set.range (pointsMap B S hS P α) := by
   refine subset_antisymm ?_ ?_
   · rintro z ⟨w, rfl⟩
-    have hmem : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+    have hmem : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
         (pullback.fst f W.ι) w) ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
       rw [pointsMap_apply_comm B S hS pullback.condition w]
       exact ⟨_, rfl⟩
@@ -189,7 +190,7 @@ theorem isRepresentable_of_isPullback_isFiniteOrderThickening
   have hpaste : IsPullback (pullback.snd f W.ι) (pullback.fst f W.ι ≫ g) (W.ι ≫ π)
       (yoneda.map k) :=
     (IsPullback.of_hasPullback f W.ι).flip.paste_vert sq
-  have hW₀aff : IsAffineSpace B S hS (pullback (W.ι ≫ π) (yoneda.map k)) := by
+  have hW₀aff : IsAffineSpace B S hS (Limits.pullback (W.ι ≫ π) (yoneda.map k)) := by
     obtain ⟨V', hV', ⟨e⟩⟩ := hQaff
     exact ⟨V', hV', ⟨hpaste.isoPullback.symm ≪≫ e⟩⟩
   obtain ⟨T', -, ⟨eT⟩⟩ :=
@@ -204,54 +205,54 @@ namespace Deformation.Examples
 open Deformation.Artin
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains AlgebraicGeometry.integerBase)
 variable (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
-  (hdim : topologicalKrullDim X.left ≤ 1) (iΛ : Spec (.of Λ) ⟶ integerBase)
+  (hdim : topologicalKrullDim X.left ≤ 1) (iΛ : Spec (.of Λ) ⟶ AlgebraicGeometry.integerBase)
 
 /-- **The total space of a deformation of `x₀` is a scheme.** The identification of the special
 fibre exhibits `X` as the base change of the total space along the closed point
 `Spec k ⟶ Spec A`, a finite-order thickening, and `X` is a scheme. -/
 theorem exists_iso_schemeSpace_total
-    (y : DeformationObject iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    (y : DeformationObject iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)) :
-    ∃ T : BigFppfOver B integerBase hZ, Nonempty (y.point.total ≅ schemeSpace T) := by
+    ∃ T : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ, Nonempty (y.point.total ≅ AlgebraicGeometry.schemeSpace T) := by
   obtain ⟨A, ⟨⟨⟨S, hS⟩, ⟨⟨⟩⟩, sHom⟩, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
     harrow⟩ := y
   obtain rfl : S = Spec (.of A) := congrArg Over.left hbase
   obtain rfl : sHom = ObjectProperty.homMk (specULiftZIsTerminal.from _) :=
     ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _)
   have hA : B.Contains (baseSpec A) := hS
-  have hb : arrow.baseMap = integerSiteMap B hZ hk hA (residueSpecMap A) := by
-    change 𝟙 _ ≫ (BigFppfOver.toScheme B integerBase hZ).map arrow.baseMap ≫ 𝟙 _ = _ at harrow
+  have hb : arrow.baseMap = AlgebraicGeometry.integerSiteMap B hZ hk hA (residueSpecMap A) := by
+    change 𝟙 _ ≫ (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map arrow.baseMap ≫ 𝟙 _ = _ at harrow
     rw [Category.id_comp, Category.comp_id] at harrow
-    rw [← integerSiteMap_toScheme_map arrow.baseMap]
+    rw [← AlgebraicGeometry.integerSiteMap_toScheme_map arrow.baseMap]
     exact congrArg _ harrow
-  have hci : Space.IsClosedImmersion B integerBase hZ (schemeSpaceMap arrow.baseMap).hom := by
+  have hci : AlgebraicGeometry.Space.IsClosedImmersion B AlgebraicGeometry.integerBase hZ (AlgebraicGeometry.schemeSpaceMap arrow.baseMap).hom := by
     rw [hb]
-    exact Space.presheaf_yoneda_map_of_inverseImage B integerBase hZ
+    exact AlgebraicGeometry.Space.presheaf_yoneda_map_of_inverseImage B AlgebraicGeometry.integerBase hZ
       (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance _
       (residueSpecMap_isClosedImmersion A)
-  have hsurj : Space.IsSurjective B integerBase hZ (schemeSpaceMap arrow.baseMap).hom := by
+  have hsurj : AlgebraicGeometry.Space.IsSurjective B AlgebraicGeometry.integerBase hZ (AlgebraicGeometry.schemeSpaceMap arrow.baseMap).hom := by
     rw [hb]
-    exact Space.isSurjective_yoneda_map B integerBase hZ _ ⟨residueSpecMap_surjective A⟩
-  have hi : Space.IsThickeningHom B integerBase hZ arrow.totalMap :=
-    (Space.isThickeningHom_iff_isClosedImmersion_and_isSurjective B integerBase hZ _).2
-      ⟨Space.isClosedImmersion_of_isPullback B integerBase hZ arrow.cartesian.flip hci,
-        Space.isSurjective_of_isPullback B integerBase hZ arrow.cartesian.flip hsurj⟩
+    exact AlgebraicGeometry.Space.isSurjective_yoneda_map B AlgebraicGeometry.integerBase hZ _ ⟨residueSpecMap_surjective A⟩
+  have hi : AlgebraicGeometry.Space.IsThickeningHom B AlgebraicGeometry.integerBase hZ arrow.totalMap :=
+    (AlgebraicGeometry.Space.isThickeningHom_iff_isClosedImmersion_and_isSurjective B AlgebraicGeometry.integerBase hZ _).2
+      ⟨AlgebraicGeometry.Space.isClosedImmersion_of_isPullback B AlgebraicGeometry.integerBase hZ arrow.cartesian.flip hci,
+        AlgebraicGeometry.Space.isSurjective_of_isPullback B AlgebraicGeometry.integerBase hZ arrow.cartesian.flip hsurj⟩
   have hthick : Stacks.Thickenings.IsFiniteOrderThickening
-      ((BigFppfOver.toScheme B integerBase hZ).map arrow.baseMap) := by
+      ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map arrow.baseMap) := by
     rw [hb]
     exact residueSpecMap_isFiniteOrderThickening A
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (integerSiteObject B hZ hA)) :=
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).obj (AlgebraicGeometry.integerSiteObject B hZ hA)) :=
     inferInstanceAs (IsAffine (Spec (.of A)))
   have := hi.mono
   have hrep : total.obj.IsRepresentable :=
-    Space.isRepresentable_of_isPullback_isFiniteOrderThickening B integerBase hZ
-      (T₀ := integerSiteObject B hZ hk) (T := integerSiteObject B hZ hA)
-      (curveFamilyOfScheme X B hZ hk hdim).total.property total.property arrow.baseMap hthick
-      arrow.totalMap.hom (curveFamilyOfScheme X B hZ hk hdim).toBase.hom toBase.hom
-      (AlgebraicSpaces.isPullback_hom B integerBase hZ arrow.cartesian) hi.isClosedImmersion
-      ⟨Space.pointsMap_injective_of_mono B integerBase hZ _, hi.surjective_pointsMap⟩
+    AlgebraicGeometry.Space.isRepresentable_of_isPullback_isFiniteOrderThickening B AlgebraicGeometry.integerBase hZ
+      (T₀ := AlgebraicGeometry.integerSiteObject B hZ hk) (T := AlgebraicGeometry.integerSiteObject B hZ hA)
+      (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim).total.property total.property arrow.baseMap hthick
+      arrow.totalMap.hom (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim).toBase.hom toBase.hom
+      (AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B AlgebraicGeometry.integerBase hZ arrow.cartesian) hi.isClosedImmersion
+      ⟨AlgebraicGeometry.Space.pointsMap_injective_of_mono B AlgebraicGeometry.integerBase hZ _, hi.surjective_pointsMap⟩
       (inferInstanceAs (yoneda.obj _).IsRepresentable)
   exact ⟨total.obj.reprX,
     ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.obj.reprW.symm⟩⟩
@@ -307,3 +308,4 @@ theorem isSmooth_baseProjection_schemeDeformation_iff_curves :
   exact isSmooth_of_essSurj_comp (schemeDeformationToCurvesBased B hZ X hk hdim iΛ) _ h
 
 end Deformation.Examples
+end Stacks

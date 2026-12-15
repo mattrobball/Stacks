@@ -303,27 +303,27 @@ end Reflect
 restrictions to a component is. Finiteness is `AlgebraicGeometry.isFinite_sigmaDesc` and étaleness
 holds because étale morphisms are Zariski-local at the source. -/
 theorem finiteEtale_sigmaDesc {ι : Type v} [Finite ι] {X : Scheme.{u}} {Y : ι → Scheme.{u}}
-    {f : ∀ i, Y i ⟶ X} (hf : ∀ i, finiteEtale (f i)) :
-    finiteEtale (Sigma.desc f) :=
+    {f : ∀ i, Y i ⟶ X} (hf : ∀ i, AlgebraicGeometry.finiteEtale (f i)) :
+    AlgebraicGeometry.finiteEtale (Sigma.desc f) :=
   have : ∀ i, IsFinite (f i) := fun i ↦ (hf i).1
   have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
-  ⟨isFinite_sigmaDesc, IsZariskiLocalAtSource.sigmaDesc fun i ↦ (hf i).2⟩
+  ⟨AlgebraicGeometry.isFinite_sigmaDesc, IsZariskiLocalAtSource.sigmaDesc fun i ↦ (hf i).2⟩
 
 /-- A split covering, that is, a finite disjoint union of copies of the base, is finite étale. -/
 theorem finiteEtale_of_isSplitCover {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : Stacks.Etale.IsSplitCover f) : finiteEtale f := by
+    (hf : Stacks.Etale.IsSplitCover f) : AlgebraicGeometry.finiteEtale f := by
   obtain ⟨ι, _, e, he⟩ := hf
   rw [← he]
   exact (MorphismProperty.cancel_left_of_respectsIso
-      (finiteEtale : MorphismProperty Scheme.{u}) e.hom _).mpr
+      (AlgebraicGeometry.finiteEtale : MorphismProperty Scheme.{u}) e.hom _).mpr
     (finiteEtale_sigmaDesc fun _ ↦ MorphismProperty.id_mem _ _)
 
 /-! ### Finite coproducts of finite étale covers -/
 
 section Coproducts
 
-variable (X : Scheme.{u}) {α : Type v} [Finite α] (D : Discrete α ⥤ FiniteEtaleOver X)
+variable (X : Scheme.{u}) {α : Type v} [Finite α] (D : Discrete α ⥤ AlgebraicGeometry.FiniteEtaleOver X)
 
 /-- The disjoint union of a finite family of finite étale covers of `X`, as a cocone on the
 corresponding discrete diagram in `FÉt_X`. -/
@@ -342,13 +342,13 @@ noncomputable def isColimitSigmaCocone : IsColimit (sigmaCocone X D) :=
 /-- A finite discrete diagram of finite étale covers of `X` has a colimit, namely its disjoint
 union. -/
 theorem hasColimitsOfShape_discrete_finiteEtaleOver :
-    HasColimitsOfShape (Discrete α) (FiniteEtaleOver X) where
+    HasColimitsOfShape (Discrete α) (AlgebraicGeometry.FiniteEtaleOver X) where
   has_colimit D := ⟨_, isColimitSigmaCocone X D⟩
 
 /-- **Stacks 0BN9**, the coproduct half of right exactness: the category of schemes finite étale
 over a scheme has finite coproducts, given by disjoint unions, the empty coproduct being the empty
 scheme. -/
-instance hasFiniteCoproducts_finiteEtaleOver : HasFiniteCoproducts (FiniteEtaleOver X) where
+instance hasFiniteCoproducts_finiteEtaleOver : HasFiniteCoproducts (AlgebraicGeometry.FiniteEtaleOver X) where
   out n := hasColimitsOfShape_discrete_finiteEtaleOver X (α := Fin n)
 
 end Coproducts
@@ -362,7 +362,7 @@ variable (X : Scheme.{u}) {ι κ : Type u} [Finite ι] [Finite κ]
 /-- The split finite étale cover `∐_{i : ι} X` of `X`, with its fold map, as an object of
 `FÉt_X`. -/
 @[reducible] noncomputable def splitCover (X : Scheme.{u}) (ι : Type u) [Finite ι] :
-    FiniteEtaleOver X :=
+    AlgebraicGeometry.FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤ (Sigma.desc fun _ : ι ↦ 𝟙 X)
     (finiteEtale_sigmaDesc fun _ ↦ MorphismProperty.id_mem _ _)
 

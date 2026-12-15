@@ -408,7 +408,7 @@ theorem invariantSeries_orbitFinset (hx : x ∈ periodicPts σ) :
 
 /-- The logarithmic derivative of `∑_n T ^ (n e)` is `e ∑_{n ≥ 1} T ^ (n e)`. -/
 theorem coeff_logDerivative_geometric (e : ℕ) (he : 0 < e) (m : ℕ) :
-    coeff m (logDerivative (PowerSeries.mk (fun d => if e ∣ d then (1 : ℤ) else 0))) =
+    coeff m (PowerSeries.logDerivative (PowerSeries.mk (fun d => if e ∣ d then (1 : ℤ) else 0))) =
       if e ∣ m ∧ m ≠ 0 then (e : ℤ) else 0 := by
   set u := PowerSeries.mk (fun d => if e ∣ d then (1 : ℤ) else 0)
   have hu : constantCoeff u = 1 := by
@@ -416,19 +416,19 @@ theorem coeff_logDerivative_geometric (e : ℕ) (he : 0 < e) (m : ℕ) :
   have hv : constantCoeff (1 - X ^ e : ℤ⟦X⟧) = 1 := by
     simp [he.ne']
   have hmul := mk_dvd_mul_one_sub_X_pow e he
-  have hsum := logDerivative_mul hu hv
-  rw [hmul, logDerivative_one] at hsum
+  have hsum := PowerSeries.logDerivative_mul hu hv
+  rw [hmul, PowerSeries.logDerivative_one] at hsum
   have hinv : invOfUnit (1 - X ^ e : ℤ⟦X⟧) 1 = u := by
     calc invOfUnit (1 - X ^ e : ℤ⟦X⟧) 1 = u * (1 - X ^ e) * invOfUnit (1 - X ^ e) 1 := by
           rw [hmul, one_mul]
-      _ = u := by rw [mul_assoc, mul_invOfUnit_one hv, mul_one]
-  have hv' : logDerivative (1 - X ^ e : ℤ⟦X⟧) = -((e : ℤ⟦X⟧) * X ^ e * u) := by
-    rw [logDerivative, hinv, map_sub, derivative_one, derivative_pow, derivative_X]
+      _ = u := by rw [mul_assoc, PowerSeries.mul_invOfUnit_one hv, mul_one]
+  have hv' : PowerSeries.logDerivative (1 - X ^ e : ℤ⟦X⟧) = -((e : ℤ⟦X⟧) * X ^ e * u) := by
+    rw [PowerSeries.logDerivative, hinv, map_sub, derivative_one, derivative_pow, derivative_X]
     obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
     simp only [Nat.add_sub_cancel, zero_sub]
     push_cast
     ring
-  have hu' : logDerivative u = (e : ℤ⟦X⟧) * X ^ e * u := by
+  have hu' : PowerSeries.logDerivative u = (e : ℤ⟦X⟧) * X ^ e * u := by
     linear_combination -hsum - hv'
   rw [hu', ← map_natCast (C (R := ℤ)), mul_assoc, coeff_C_mul, mul_comm (X ^ e),
     show coeff m (u * X ^ e) = _ from coeff_geometric_mul_X_pow e he m]
@@ -448,7 +448,7 @@ theorem card_filter_orbitFinset (hx : x ∈ periodicPts σ) (m : ℕ) :
 
 /-- **The formula on a single orbit.** -/
 theorem coeff_logDerivative_invariantSeries_orbit (hx : x ∈ periodicPts σ) (m : ℕ) :
-    coeff m (logDerivative (invariantSeries σ (orbitFinset σ x))) =
+    coeff m (PowerSeries.logDerivative (invariantSeries σ (orbitFinset σ x))) =
       if m = 0 then 0 else
         (((orbitFinset σ x).filter fun y => (⇑σ)^[m] y = y).card : ℤ) := by
   rw [invariantSeries_orbitFinset hx,
@@ -465,7 +465,7 @@ logarithmic derivative of the generating series of the invariant functions suppo
 the number of points of `F` fixed by `σ^[m]`. -/
 theorem coeff_logDerivative_invariantSeries [DecidableEq S] {F : Finset S} (hF : IsStable σ F)
     (m : ℕ) :
-    coeff m (logDerivative (invariantSeries σ F)) =
+    coeff m (PowerSeries.logDerivative (invariantSeries σ F)) =
       if m = 0 then 0 else ((F.filter fun y => (⇑σ)^[m] y = y).card : ℤ) := by
   induction h : F.card using Nat.strong_induction_on generalizing F with
   | _ n ih =>
@@ -500,7 +500,7 @@ theorem coeff_logDerivative_invariantSeries [DecidableEq S] {F : Finset S} (hF :
     have := Finset.card_le_card hOF
     omega
   rw [hunion, invariantSeries_union hO hF' hdisj,
-    logDerivative_mul (constantCoeff_invariantSeries σ O) (constantCoeff_invariantSeries σ F'),
+    PowerSeries.logDerivative_mul (constantCoeff_invariantSeries σ O) (constantCoeff_invariantSeries σ F'),
     map_add, coeff_logDerivative_invariantSeries_orbit hper, ih _ hcard hF' rfl,
     Finset.filter_union, Finset.card_union_of_disjoint (Finset.disjoint_filter_filter hdisj)]
   split_ifs
@@ -616,7 +616,7 @@ theorem invariantCount_zero : invariantCount σ 0 = 1 := by
 many fixed points for every `m ≥ 1`, then the coefficient of `T ^ m`, `m ≥ 1`, of
 `T d/dT log ∑_d A d T ^ d` is the number of fixed points of `σ^[m]`. -/
 theorem coeff_logDerivative_invariantCount {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (PowerSeries.mk fun d => (invariantCount σ d : ℤ))) =
+    coeff m (PowerSeries.logDerivative (PowerSeries.mk fun d => (invariantCount σ d : ℤ))) =
       Nat.card {y | (⇑σ)^[m] y = y} := by
   classical
   set F := periodLE σ hfin m
@@ -627,7 +627,7 @@ theorem coeff_logDerivative_invariantCount {m : ℕ} (hm : m ≠ 0) :
       natCard_invariant_eq_card hfin (periodLE_mono hfin (Nat.lt_succ_iff.1 hd)), sub_self]
   have h0 : constantCoeff (PowerSeries.mk fun d => (invariantCount σ d : ℤ)) = 1 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_mk, invariantCount_zero, Nat.cast_one]
-  rw [coeff_logDerivative_congr h0 (constantCoeff_invariantSeries σ F) hcongr,
+  rw [PowerSeries.coeff_logDerivative_congr h0 (constantCoeff_invariantSeries σ F) hcongr,
     coeff_logDerivative_invariantSeries (isStable_periodLE hfin m), ite_eq_right hm]
   have hsub : {y | (⇑σ)^[m] y = y} = ((F.filter fun y => (⇑σ)^[m] y = y : Finset S) : Set S) := by
     ext y

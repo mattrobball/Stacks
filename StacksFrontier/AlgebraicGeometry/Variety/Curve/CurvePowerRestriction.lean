@@ -39,8 +39,8 @@ restriction rules for intersection numbers on `C^m`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -164,13 +164,13 @@ theorem reindex_zero_one_eq (n : ℕ) :
 
 end Maps
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
   [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] (hC : topologicalKrullDim C.left = 1)
   (c₀ : power C 0 ⟶ C)
 
 /-- The Picard group of `C^m`. -/
 abbrev PowerPic (m : ℕ) : Type (u + 1) :=
-  Stacks.SheafOfModules.PicardGroup (power C m).left.presheaf (power C m).left.ringCatIsSheaf
+  Stacks.SheafOfModules.PicardGroup (power C m).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (power C m).left)
 
 /-- **The degree of a class on `C^1`**, as its intersection number. -/
 abbrev curveDeg (A : PowerPic C 1) : ℤ :=
@@ -215,7 +215,7 @@ theorem schemePullbackClass_firstProj_pointClass (m : ℕ) :
 omit [SmoothOfRelativeDimension 1 C.hom] in
 /-- **The empty intersection number of `C^0 = Spec k` is `1`.** -/
 theorem powerForm_zero (x : Fin 0 → PowerPic C 0) : powerForm C hC 0 x = 1 := by
-  rw [powerForm, picardIntersection_apply, intersectionNumber_zero_eq_finrank_globalSections]
+  rw [powerForm, AlgebraicGeometry.picardIntersection_apply, AlgebraicGeometry.intersectionNumber_zero_eq_finrank_globalSections]
   let : Algebra k Γ((power C 0).left, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (𝟙 (power C 0).left ≫ (power C 0).hom).appTop).hom.toAlgebra
   have hbij : Function.Bijective (algebraMap k Γ((power C 0).left, ⊤)) := by
@@ -249,7 +249,7 @@ theorem powerForm_cons_fibreClass (m : ℕ) (x : Fin m → PowerPic C (m + 1)) :
 omit [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 include hC in
 /-- `C^1` is a curve. -/
-theorem isCurve_power_one : IsCurve k (power C 1).hom :=
+theorem isCurve_power_one : AlgebraicGeometry.IsCurve k (power C 1).hom :=
   { toIsVariety := isVariety_power C 1
     topologicalKrullDim_eq_one := by rw [topologicalKrullDim_power hC 1]; rfl }
 
@@ -274,15 +274,15 @@ omit [SmoothOfRelativeDimension 1 C.hom] in
 /-- `curveDeg` is the degree on the curve `C^1`. -/
 theorem curveDeg_eq_picardDegree (A : PowerPic C 1) :
     haveI := isCurve_power_one C hC
-    curveDeg C hC A = picardDegree k (power C 1).hom (topologicalKrullDim_power_one_le C hC)
+    curveDeg C hC A = AlgebraicGeometry.picardDegree k (power C 1).hom (topologicalKrullDim_power_one_le C hC)
       (Stacks.GluePicard.picardModelAddEquiv (power C 1).left.toRingedSpace A) := by
   have := isCurve_power_one C hC
   rw [AlgebraicGeometry.CurveGraph.picardDegree_eq_invertibleCurveDegree_rep, curveDeg, powerForm,
-    picardIntersection_apply,
-    intersectionNumber_one_eq_invertibleCurveDegree k (power C 1).hom (𝟙 _)
+    AlgebraicGeometry.picardIntersection_apply,
+    AlgebraicGeometry.intersectionNumber_one_eq_invertibleCurveDegree k (power C 1).hom (𝟙 _)
       (topologicalKrullDim_power_one_le C hC),
     AlgebraicGeometry.CurveGraph.invertibleCurveDegree_congr (Category.id_comp _)]
-  exact invertibleCurveDegree_eq_of_iso k _ _ ((Scheme.Modules.pullbackId _).app _)
+  exact AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k _ _ ((Scheme.Modules.pullbackId _).app _)
 
 /-- `curveDeg` is additive. -/
 def curveDegHom : PowerPic C 1 →+ ℤ :=
@@ -309,9 +309,9 @@ theorem exists_nsmul_eq_of_curveDeg_eq_zero {ℓ : ℕ} (hℓ : IsUnit (ℓ : k)
   have := isCurve_power_one C hC
   have := smooth_power_one C
   set e := Stacks.GluePicard.picardModelAddEquiv (power C 1).left.toRingedSpace
-  have hA' : (e A : schemePicard (power C 1).left) ∈
-      picardDegreeZero k (power C 1).hom (topologicalKrullDim_power_one_le C hC) :=
-    (mem_picardDegreeZero_iff _ _ _ _).2 ((curveDeg_eq_picardDegree C hC A).symm.trans hA)
+  have hA' : (e A : AlgebraicGeometry.schemePicard (power C 1).left) ∈
+      AlgebraicGeometry.picardDegreeZero k (power C 1).hom (topologicalKrullDim_power_one_le C hC) :=
+    (AlgebraicGeometry.mem_picardDegreeZero_iff _ _ _ _).2 ((curveDeg_eq_picardDegree C hC A).symm.trans hA)
   obtain ⟨y, hy⟩ := AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible (power C 1).hom
     (topologicalKrullDim_power_one_le C hC) hℓ ⟨e A, hA'⟩
   refine ⟨e.symm y.val, ?_, ?_⟩
@@ -385,7 +385,7 @@ theorem powerForm_cons_firstProj (m : ℕ) (A : PowerPic C 1) (x : Fin m → Pow
   change _ - _ = (0 : ℤ) at this
   exact sub_eq_zero.1 this
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- Pulling back along a reindexing by a permutation and then along its inverse is the
 identity. -/
 theorem schemePullbackClass_reindex_symm (m : ℕ) (σ : Equiv.Perm (Fin m)) (z : PowerPic C m) :
@@ -395,7 +395,7 @@ theorem schemePullbackClass_reindex_symm (m : ℕ) (σ : Equiv.Perm (Fin m)) (z 
   have : (⇑σ ∘ ⇑σ.symm) = id := by funext j; simp
   rw [this, reindex_id, Over.id_left, Stacks.Picard.schemePullbackClass_id]
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- `ι_0` followed by the reindexing along `Fin.cycleRange i` is `ι_i`. -/
 theorem insertPoint_zero_comp_reindex (m : ℕ) (i : Fin (m + 1)) :
     insertPoint C c₀ m 0 ≫ reindex C (Fin.cycleRange i) = insertPoint C c₀ m i := by

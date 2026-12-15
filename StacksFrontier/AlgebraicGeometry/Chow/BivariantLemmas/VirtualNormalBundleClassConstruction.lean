@@ -311,7 +311,7 @@ def virtualNormalConeClass (𝒩 : VirtualNormalBundle i) :
 /-- **The flat pullback `p^* ∈ A^{-r}(N ⟶ Z)` along the projection of the vector bundle of a
 virtual normal bundle of constant rank `r`**, the bivariant class of Stacks 0B78. -/
 def VirtualNormalBundle.projectionPullbackClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     BivariantClass C (gysinSystemOfInvertible C) (𝒩.projection ≫ sZ) sZ 𝒩.projection rfl
       (-(r : ℤ)) :=
   haveI := 𝒩.flat_projection_of_rank r
@@ -324,25 +324,25 @@ test scheme `t : T ⟶ Z` the cap operation is flat pullback along `N ×_Z T ⟶
 vector bundle of `t^*(𝒩^∨)` over `T` (`AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackIso`).
 -/
 theorem VirtualNormalBundle.capBijective_projectionPullbackClass (𝒩 : VirtualNormalBundle i)
-    (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     (𝒩.projectionPullbackClass C sZ i r).CapBijective := by
   intro T t _ k
   have := 𝒩.flat_projection_of_rank r
   let M := Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf 𝒩.bundle
   let E := (Scheme.Modules.pullback t).obj M
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback t M r
   have := locallyOfFiniteType_vectorBundleToBase E r
   have := flat_vectorBundleToBase E r
   refine bijective_of_heq_chowGroup C (by ring) _ _
     (fun α ↦ (flatPullbackBivariantCap_heq C (𝒩.projection ≫ sZ) sZ 𝒩.projection rfl r
       (𝒩.relativeDimension_projection_of_rank r) (flatPullbackDescends C) t k α).symm) ?_
-  let φ : pullback 𝒩.projection t ≅ Scheme.Modules.vectorBundle T E :=
-    Scheme.Modules.vectorBundlePullbackIso t M
+  let φ : Limits.pullback 𝒩.projection t ≅ AlgebraicGeometry.Scheme.Modules.vectorBundle T E :=
+    AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackIso t M
   exact flatPullbackChow_bijective_of_isIso_comp C _
-    (Scheme.Modules.vectorBundleToBase T E ≫ t ≫ sZ)
-    (t ≫ sZ) (pullback.snd 𝒩.projection t) (Scheme.Modules.vectorBundleToBase T E) φ.hom
-    (Scheme.Modules.vectorBundlePullbackIso_hom_vectorBundleToBase t M) _ rfl r _
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase T E ≫ t ≫ sZ)
+    (t ≫ sZ) (pullback.snd 𝒩.projection t) (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase T E) φ.hom
+    (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackIso_hom_vectorBundleToBase t M) _ rfl r _
     (relativeDimension_vectorBundleToBase E r) k (flatPullbackDescends C _ _ _ _ _ _ _)
     (flatPullbackDescends C _ _ _ _ _ _ _)
     (flatPullbackChow_bijective_vectorBundleToBase_factorsGeneral C (t ≫ sZ) E r k)
@@ -354,7 +354,7 @@ pullback `p^*` along the bundle projection. -/
 @[stacks 0FBK "the bivariant class c(Z → X, 𝒩) ∈ A^r(Z → X) of a virtual normal bundle 𝒩 of \
 constant rank r for a closed immersion Z → X"]
 def virtualNormalBundleClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi (r : ℤ) :=
   bivariantDivision C (𝒩.projection ≫ sZ) sZ sX 𝒩.projection i rfl hi (-(r : ℤ)) r 0 (by ring)
     (𝒩.projectionPullbackClass C sZ i r) (𝒩.capBijective_projectionPullbackClass C sZ i r)
@@ -363,7 +363,7 @@ def virtualNormalBundleClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
 /-- The class `c(Z ⟶ X, 𝒩)` caps by the cap operation of the division of
 `ι_* ∘ j^* ∘ C` by `p^*`. -/
 theorem virtualNormalBundleClass_cap (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k) :
     (virtualNormalBundleClass C sZ sX i hi 𝒩 r).cap t k α =
       bivariantDivisionCap C (gysinSystemOfInvertible C) (𝒩.projection ≫ sZ) sZ sX
@@ -379,7 +379,7 @@ pullback along the bundle projection is the class `ι_* ∘ j^* ∘ C`, read in 
 @[stacks 0FBK "the construction: p^* ∘ c(Z → X, 𝒩) = i_* ∘ j^* ∘ C in A⁰(N → X), for 𝒩 of \
 constant rank r"]
 theorem projectionPullbackClass_comp_virtualNormalBundleClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     bivariantCompositeOfInvertible C (𝒩.projection ≫ sZ) sZ sX 𝒩.projection i rfl hi (-(r : ℤ))
         r (𝒩.projectionPullbackClass C sZ i r) (virtualNormalBundleClass C sZ sX i hi 𝒩 r) =
       BivariantClass.copy C (gysinSystemOfInvertible C) (𝒩.projection ≫ sZ) sX rfl
@@ -393,7 +393,7 @@ when `p^* ∘ c = ι_* ∘ j^* ∘ C`. -/
 @[stacks 0FBK "uniqueness: c(Z → X, 𝒩) is the only class in A^r(Z → X) with \
 p^* ∘ c = i_* ∘ j^* ∘ C (Stacks 02TY)"]
 theorem eq_virtualNormalBundleClass_iff (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     (c : BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi (r : ℤ)) :
     c = virtualNormalBundleClass C sZ sX i hi 𝒩 r ↔
       bivariantCompositeOfInvertible C (𝒩.projection ≫ sZ) sZ sX 𝒩.projection i rfl hi
@@ -408,7 +408,7 @@ theorem eq_virtualNormalBundleClass_iff (𝒩 : VirtualNormalBundle i) (r : ℕ)
 `t : T ⟶ X` and `α ∈ A_k(T)`, flat pullback along `N ×_X T ⟶ Z ×_X T` of `c(Z ⟶ X, 𝒩) ∩ α` is
 `(ι_* ∘ j^* ∘ C) ∩ α`; the two sides lie in degrees `(k - r) + r` and `k - 0`. -/
 theorem bundleFlatPullbackChow_virtualNormalBundleClass_cap (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k) :
     bundleFlatPullbackChow C sZ (𝒩.projection ≫ sZ) i 𝒩.projection rfl r
         (𝒩.flat_projection_of_rank r) (𝒩.relativeDimension_projection_of_rank r)
@@ -433,7 +433,7 @@ theorem bundleFlatPullbackChow_virtualNormalBundleClass_cap (𝒩 : VirtualNorma
 /-- **Stacks 02TY on a test scheme**: flat pullback along the base change `N ×_X T ⟶ Z ×_X T` of
 the bundle projection is bijective. -/
 theorem bijective_bundleFlatPullbackChow (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (m : ℤ) :
     Function.Bijective (bundleFlatPullbackChow C sZ (𝒩.projection ≫ sZ) i 𝒩.projection rfl r
       (𝒩.flat_projection_of_rank r) (𝒩.relativeDimension_projection_of_rank r)
@@ -460,7 +460,7 @@ for every `α ∈ A_k(T)`, flat pullback along `N ×_X T ⟶ Z ×_X T` of `c ∩
 `(ι_* ∘ j^* ∘ C) ∩ α`. The relation compares cap operations only, so it makes sense for a class
 with respect to any Gysin system. -/
 def IsVirtualNormalBundleClass (G : GysinSystem C) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     (c : BivariantClass C G sZ sX i hi (r : ℤ)) : Prop :=
   ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ) (α : chowGroup C (g ≫ sX) k),
     bundleFlatPullback C sZ (𝒩.projection ≫ sZ) i 𝒩.projection rfl r (𝒩.flat_projection_of_rank r)
@@ -470,7 +470,7 @@ def IsVirtualNormalBundleClass (G : GysinSystem C) (𝒩 : VirtualNormalBundle i
 /-- **Stacks 0FBK.** The class `c(Z ⟶ X, 𝒩)` satisfies the relation `p^* ∘ c = ι_* ∘ j^* ∘ C` on
 cap operations. -/
 theorem isVirtualNormalBundleClass_virtualNormalBundleClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     IsVirtualNormalBundleClass C sZ sX i hi (gysinSystemOfInvertible C) 𝒩 r
       (virtualNormalBundleClass C sZ sX i hi 𝒩 r) := by
   intro T g _ k α
@@ -482,7 +482,7 @@ theorem isVirtualNormalBundleClass_virtualNormalBundleClass (𝒩 : VirtualNorma
 for `i : Z ⟶ X`, with respect to any Gysin system, which satisfies `p^* ∘ c = ι_* ∘ j^* ∘ C` on
 cap operations caps as `c(Z ⟶ X, 𝒩)` does. -/
 theorem cap_eq_virtualNormalBundleClass_cap {G : GysinSystem C} (𝒩 : VirtualNormalBundle i)
-    (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     {c : BivariantClass C G sZ sX i hi (r : ℤ)}
     (hc : IsVirtualNormalBundleClass C sZ sX i hi G 𝒩 r c)
     {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ) (α : chowGroup C (g ≫ sX) k) :
@@ -496,7 +496,7 @@ theorem cap_eq_virtualNormalBundleClass_cap {G : GysinSystem C} (𝒩 : VirtualN
 /-- **Stacks 0FBK.** A class `c ∈ A^r(Z ⟶ X)` is `c(Z ⟶ X, 𝒩)` exactly when it satisfies the
 relation `p^* ∘ c = ι_* ∘ j^* ∘ C` on cap operations. -/
 theorem isVirtualNormalBundleClass_iff (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     (c : BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi (r : ℤ)) :
     IsVirtualNormalBundleClass C sZ sX i hi (gysinSystemOfInvertible C) 𝒩 r c ↔
       c = virtualNormalBundleClass C sZ sX i hi 𝒩 r := by

@@ -29,15 +29,17 @@ component of `AlgebraicGeometry.Space.modulePullbackIdIso` and `Fc = 𝟙`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The hypothesis `hcomp` of the target square at `r = 𝟙`**: for a section `c` of `q`
 (`c ≫ q = 𝟙`) and a quasi-coherent module `Z` on the scheme of `W`, the comparison
@@ -70,7 +72,7 @@ theorem compIso_hom_app_comp_pullbackTransport_comp_idIso_app_hom_eq_canHom
       ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
         (ObjectProperty.homMk (Stacks.AlgebraicGeometry.ModuleLimits.canHom
             ((BigFppfOver.toScheme B S hS).map c) ((BigFppfOver.toScheme B S hS).map q)
-            (𝟙 _) hcq' Z.obj ≫ (Scheme.Modules.pullbackId _).hom.app Z.obj) :
+            (𝟙 _) hcq' Z.obj ≫ (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app Z.obj) :
           quasicoherentPullbackObj B S hS c (quasicoherentPullbackObj B S hS q Z) ⟶ Z)).hom :=
   (congrArg (fun t => (modulePullbackCompIso B S hS (representedSpaceMap B S hS c)
         (representedSpaceMap B S hS q)).hom.app
@@ -114,3 +116,4 @@ theorem modulePullback_map_comp_idIso_app_hom_comp_id_eqToHom {T Y : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

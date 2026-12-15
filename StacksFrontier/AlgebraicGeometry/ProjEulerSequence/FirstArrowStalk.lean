@@ -139,7 +139,7 @@ private theorem germ_eq_associatedModuleSheafGerm (k : Fin (n + 1))
     (U : Opens (ProjectiveSpectrum.top (polyGrading R n))) (hxU : x ∈ U)
     (a : (twistMinusOneFamily R n k).val.obj (op U)) :
     (TopCat.Presheaf.germ (twistMinusOneFamily R n k).val.presheaf U x hxU).hom a =
-      associatedModuleSheafGerm (polyGrading R n) (twistGrading (polyGrading R n) (-1)) x
+      associatedModuleSheafGerm (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x
         U hxU a :=
   rfl
 
@@ -206,7 +206,7 @@ theorem val_tw_stalkMap_π_eulerFirstArrow
           (biproduct.π (twistMinusOneFamily R n) k)).hom
         ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
             (eulerFirstArrow R n)).hom (chartDiffGerm R n x i hxb j)) =
-      associatedModuleSheafGerm (polyGrading R n) (twistGrading (polyGrading R n) (-1)) x
+      associatedModuleSheafGerm (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x
         (ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i)) hxb
         (pderivApp R n k (ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))
           (chartFracSection R n i j)) :=

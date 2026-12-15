@@ -66,10 +66,11 @@ module `𝒢` over `g⁻¹𝒪_{𝒞'}` is the restriction of the `𝒪_𝒟`-mo
 * [Stacks Project, Tag 0GQ2](https://stacks.math.columbia.edu/tag/0GQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor
   commRingImageAdjunction)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafCompIso)
@@ -259,7 +260,7 @@ open Stacks.Sheaves.ToposPullback (pullbackRingSheafMap pullbackModuleUnitIso
   isPullback_terminal_of_sections existsUnique_sections_of_isPullback
   sections_comp_eq_zero_of_isPullback)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules pullbackModuleObjRestrictScalarsIso)
-open RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
 
 variable {f : RingedToposHom X B}
   {F : SheafOfModules.{u} ((sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).obj X.O)}
@@ -268,11 +269,11 @@ variable {f : RingedToposHom X B}
 /-- The inclusion `ℱ ⟶ 𝒪_{𝒞'}` of the square-zero ideal of a solution, on underlying sheaves of
 sets. -/
 noncomputable def kernelInclSheafSets :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose X.J
           (forget₂ CommRingCat.{u} RingCat.{u})).map Q.reduction)).obj F) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension) :=
-  (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension) :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
     Q.kernelInclusion
 
 /-- **The square-zero ideal `ℱ` of a solution is the kernel of its reduction**, as a pullback
@@ -281,10 +282,10 @@ theorem isPullback_kernelInclSheafSets :
     IsPullback (kernelInclSheafSets Q) (terminal.from _)
       ((sheafCompose X.J (forget RingCat.{u})).map
         ((Stacks.forgetCommRingSheaf X.J).map Q.reduction))
-      (Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) := by
+      (CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) := by
   refine isPullback_terminal_of_sections _ _ _ ?_ (fun U b b' h ↦ ?_) fun U a ha ↦ ?_
-  · refine Sheaf.hom_ext_sections fun U b ↦ ?_
-    rw [(Sheaf.sectionsFunctor X.J U).map_comp_apply]
+  · refine CategoryTheory.Sheaf.hom_ext_sections fun U b ↦ ?_
+    rw [(CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply]
     exact Q.kernelZero U b
   · obtain ⟨n, -, hn⟩ := Q.kernelUniversal U (Q.kernelInclusion.val.app U b) (Q.kernelZero U b)
     exact (hn b rfl).trans (hn b' h.symm).symm
@@ -330,7 +331,7 @@ noncomputable def invKernelIncl :
 /-- The inclusion of `g⁻¹ℱ` is, on sections, the inverse image of the inclusion of `ℱ`. -/
 theorem invKernelIncl_val_app (U : Y.Cᵒᵖ) (a : (invIdeal g (F := F)).val.obj U) :
     (invKernelIncl Q g).val.app U a =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (g.toToposHom.inverseImage.map (kernelInclSheafSets Q)) a :=
   congrArg (fun y ↦ (((pullbackModuleObjRestrictScalarsIso Y.J g.toToposHom.inverseImage
       ((Stacks.forgetCommRingSheaf X.J).map Q.reduction) F).hom ≫
@@ -359,7 +360,7 @@ theorem existsUnique_invKernelIncl (U : Y.Cᵒᵖ) (x : ((invImage g).obj Q.exte
     ∃! a : (invIdeal g (F := F)).val.obj U,
       (show ((invImage g).obj Q.extension).obj.obj U from (invKernelIncl Q g).val.app U a) =
         x := by
-  have hx' : (Sheaf.sectionsFunctor Y.J U).map ((sheafCompose Y.J (forget RingCat.{u})).map
+  have hx' : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map ((sheafCompose Y.J (forget RingCat.{u})).map
       (pullbackRingSheafMap Y.J g.toToposHom.inverseImage
         ((Stacks.forgetCommRingSheaf X.J).map Q.reduction))) x = 0 := by
     rw [← ringMap_invImage_map g Q.reduction]
@@ -765,3 +766,4 @@ end Deformation.ToposThickening.InverseImageExtension
 
 
 end
+end Stacks

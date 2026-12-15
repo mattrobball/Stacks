@@ -67,11 +67,13 @@ input standing for those same tags.
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -136,3 +138,4 @@ theorem isSurjective_polarizedCurvesToCurvesAlgebraicOfPolarized
 end AlgebraicGeometry
 
 end
+end Stacks

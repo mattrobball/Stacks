@@ -35,6 +35,7 @@ out of it classifying tuples that satisfy those relations.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u z u₁ v₁
 
@@ -417,3 +418,4 @@ public lemma universalSolutionAlgHom_variable {n m : ℕ} (A : Type u) (C : Type
     Submodule.liftQ_apply, linearMapOfTuple_single]
 
 end AdequateFunctor
+end Stacks

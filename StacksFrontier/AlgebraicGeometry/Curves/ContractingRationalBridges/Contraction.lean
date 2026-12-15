@@ -36,25 +36,27 @@ and `Spec k'` along their common intersection with `C`, and the contraction is t
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism contracting a rational bridge. The ambient scheme is the scheme-theoretic union
 of the bridge and the closure of its complement, and the morphism exhibits its target as the
 pushout of that closure and the spectrum of the global functions on the bridge along their
 common intersection with the bridge. -/
-def IsContractionOfRationalBridge {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] {C : X.IdealSheafData}
-    (_hC : IsRationalBridge k X C) {Y : Scheme.{u}} (c : X ⟶ Y) : Prop :=
+def IsContractionOfRationalBridge {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData}
+    (_hC : IsRationalBridge k X C) {Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Y) : Prop :=
   (C ⊓ complementaryCurveIdeal C = ⊥) ∧
-    ∃ (a : complementaryCurve C ⟶ Y) (b : Spec Γ(C.subscheme, ⊤) ⟶ Y),
+    ∃ (a : complementaryCurve C ⟶ Y) (b : AlgebraicGeometry.Spec Γ(C.subscheme, ⊤) ⟶ Y),
       IsPushout
-          (Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
+          (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
             (J := intersectionWithComplementaryCurveIdeal C) le_sup_right)
-          (Scheme.IdealSheafData.inclusion (I := C)
+          (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := C)
             (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
             C.subscheme.toSpecΓ) a b ∧
         complementaryCurveι C ≫ c = a ∧
@@ -62,16 +64,16 @@ def IsContractionOfRationalBridge {k : Type u} [Field k] {X : Scheme.{u}}
 
 /-- The scheme-theoretic union condition, the pushout square and the two restrictions
 characterize a contraction of a rational bridge. -/
-@[simp] theorem isContractionOfRationalBridge_iff {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] {C : X.IdealSheafData}
-    (hC : IsRationalBridge k X C) {Y : Scheme.{u}} (c : X ⟶ Y) :
+@[simp] theorem isContractionOfRationalBridge_iff {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData}
+    (hC : IsRationalBridge k X C) {Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Y) :
     IsContractionOfRationalBridge hC c ↔
       (C ⊓ complementaryCurveIdeal C = ⊥) ∧
-        ∃ (a : complementaryCurve C ⟶ Y) (b : Spec Γ(C.subscheme, ⊤) ⟶ Y),
+        ∃ (a : complementaryCurve C ⟶ Y) (b : AlgebraicGeometry.Spec Γ(C.subscheme, ⊤) ⟶ Y),
           IsPushout
-              (Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
+              (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
                 (J := intersectionWithComplementaryCurveIdeal C) le_sup_right)
-              (Scheme.IdealSheafData.inclusion (I := C)
+              (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := C)
                 (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
                 C.subscheme.toSpecΓ) a b ∧
             complementaryCurveι C ≫ c = a ∧
@@ -81,9 +83,9 @@ namespace IsContractionOfRationalBridge
 
 /-- The bridge and the closure of its complement have scheme-theoretic union the whole ambient
 scheme whenever a contraction exists. -/
-theorem schemeTheoreticUnion {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] {C : X.IdealSheafData}
-    {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+theorem schemeTheoreticUnion {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData}
+    {hC : IsRationalBridge k X C} {Y : AlgebraicGeometry.Scheme.{u}} {c : X ⟶ Y}
     (hc : IsContractionOfRationalBridge hC c) :
     C ⊓ complementaryCurveIdeal C = ⊥ := hc.1
 
@@ -95,14 +97,14 @@ end IsContractionOfRationalBridge
 morphisms; since rational bridges are defined on proper curves, the bridge and contraction
 conditions are asserted for the curve being contracted whenever it is proper. -/
 inductive IsIteratedContractionOfRationalBridges (k : Type u) [Field k] :
-    {X Y : Scheme.{u}} → (fX : X ⟶ Spec (.of k)) → (fY : Y ⟶ Spec (.of k)) → (c : X ⟶ Y) → Prop
-  | identity (X : Scheme.{u}) (fX : X ⟶ Spec (.of k)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} → (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) → (fY : Y ⟶ AlgebraicGeometry.Spec (.of k)) → (c : X ⟶ Y) → Prop
+  | identity (X : AlgebraicGeometry.Scheme.{u}) (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) :
       IsIteratedContractionOfRationalBridges k fX fX (𝟙 X)
-  | step {X Y Z : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
-      {fZ : Z ⟶ Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z} (C : X.IdealSheafData)
-      (hC : ∀ hp : IsProper fX,
-        letI : X.Over (Spec (.of k)) := ⟨fX⟩
-        haveI : IsProper (X ↘ Spec (.of k)) := hp
+  | step {X Y Z : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)}
+      {fZ : Z ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z} (C : X.IdealSheafData)
+      (hC : ∀ hp : AlgebraicGeometry.IsProper fX,
+        letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fX⟩
+        haveI : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := hp
         ∃ hC : IsRationalBridge k X C, IsContractionOfRationalBridge hC c)
       (hbase : c ≫ fY = fX) (hd : IsIteratedContractionOfRationalBridges k fY fZ d) :
       IsIteratedContractionOfRationalBridges k fX fZ (c ≫ d)
@@ -113,16 +115,16 @@ variable {k : Type u} [Field k]
 
 /-- The composite of a chain of contractions of rational bridges is compatible with the
 structure morphisms. -/
-theorem comp_structureMorphism {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)}
-    {fY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} (h : IsIteratedContractionOfRationalBridges k fX fY c) :
+theorem comp_structureMorphism {X Y : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)}
+    {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y} (h : IsIteratedContractionOfRationalBridges k fX fY c) :
     c ≫ fY = fX := by
   induction h with
   | identity => exact Category.id_comp _
   | step _ _ hbase _ ih => rw [Category.assoc, ih, hbase]
 
 /-- **Chains of contractions of rational bridges compose.** -/
-theorem comp {X Y Z : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
-    {fZ : Z ⟶ Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z}
+theorem comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)}
+    {fZ : Z ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z}
     (hc : IsIteratedContractionOfRationalBridges k fX fY c)
     (hd : IsIteratedContractionOfRationalBridges k fY fZ d) :
     IsIteratedContractionOfRationalBridges k fX fZ (c ≫ d) := by
@@ -133,3 +135,4 @@ theorem comp {X Y Z : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.o
 end IsIteratedContractionOfRationalBridges
 
 end AlgebraicGeometry
+end Stacks

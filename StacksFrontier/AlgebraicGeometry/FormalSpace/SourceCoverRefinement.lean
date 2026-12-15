@@ -102,15 +102,17 @@ countably indexed; the second this library does not carry. See the module docume
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The refinement of a covering of the source against an affine étale diagram, as
 constructed in the proof of Stacks 0ANG.** Let `f : X ⟶ Y` be a morphism of fppf sheaves on the
@@ -163,12 +165,12 @@ theorem exists_affineEtaleRefinement_of_sourceCover
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hUaffine, hUetale, hUsurjective⟩ := hUcover
   -- the first fibre product of the proof of Stacks 0ANG, and a chart cover of it
-  have hVfib : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (v i) b) := fun i ↦
+  have hVfib : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (v i) b) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_isEtale_of_isAffineFormal B S hS (v i) b
       (hVaffine i) (hVetale i).1 (hVetale i).2 hV₀
   choose J Zc e hZaffine hZetale hZsurjective using fun i ↦ (hVfib i).2
   -- the fibre product `Uᵢ ×_X U₀`
-  have hUfib : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (u i) a) := fun i ↦
+  have hUfib : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (u i) a) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_isEtale_of_isAffineFormal B S hS (u i) a
       (hUaffine i) (hUetale i).1 (hUetale i).2 hU₀
   -- the comparison map `Uᵢ ×_X U₀ ⟶ Vᵢ ×_Y V₀` induced by the two given squares
@@ -177,14 +179,14 @@ theorem exists_affineEtaleRefinement_of_sourceCover
     intro i
     rw [Category.assoc, Category.assoc, ← hVsquare i, ← hsquare, ← Category.assoc,
       ← Category.assoc, pullback.condition]
-  let g : ∀ i, pullback (u i) a ⟶ pullback (v i) b := fun i ↦
+  let g : ∀ i, Limits.pullback (u i) a ⟶ Limits.pullback (v i) b := fun i ↦
     pullback.lift (pullback.fst (u i) a ≫ t i) (pullback.snd (u i) a ≫ τ) (hcompat i)
   have hgfst : ∀ i, g i ≫ pullback.fst (v i) b = pullback.fst (u i) a ≫ t i := fun i ↦
     pullback.lift_fst _ _ _
   have hgsnd : ∀ i, g i ≫ pullback.snd (v i) b = pullback.snd (u i) a ≫ τ := fun i ↦
     pullback.lift_snd _ _ _
   -- the second fibre product of the proof of Stacks 0ANG, over `Vᵢ ×_Y V₀`
-  have hDfib : ∀ i (j : J i), IsFormalAlgebraicSpace B S hS (pullback (e i j) (g i)) :=
+  have hDfib : ∀ i (j : J i), IsFormalAlgebraicSpace B S hS (Limits.pullback (e i j) (g i)) :=
     fun i j ↦ isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS (e i j) (g i)
       (hVfib i) (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (hZaffine i j))
       (hUfib i)
@@ -210,7 +212,7 @@ theorem exists_affineEtaleRefinement_of_sourceCover
     IsRepresentableEtale.comp B S hS (hWetale i j l)
       (IsRepresentableEtale.comp B S hS (hetsndD i j) (hetsndU i))
   -- the cartesian square of the second fibre product, post-composed with an arbitrary map
-  have hkey : ∀ i (j : J i) {T : FppfSheaf B S hS} (h : pullback (v i) b ⟶ T),
+  have hkey : ∀ i (j : J i) {T : FppfSheaf B S hS} (h : Limits.pullback (v i) b ⟶ T),
       pullback.snd (e i j) (g i) ≫ g i ≫ h
         = pullback.fst (e i j) (g i) ≫ e i j ≫ h := by
     intro i j T h
@@ -245,7 +247,7 @@ theorem exists_affineEtaleRefinement_of_sourceCover
     -- its image in `Vᵢ ×_Y V₀` lifts to a chart `Vᵢⱼ`
     obtain ⟨j, z, hz⟩ := exists_pointsMapULift_eq_of_isLocallySurjective_sigmaDesc B S hS
       (e i) (hZsurjective i)
-      (Space.pointsMapULift.{u + 1} B S hS (pullback (u i) a).obj (g i).hom d)
+      (Space.pointsMapULift.{u + 1} B S hS (Limits.pullback (u i) a).obj (g i).hom d)
     -- so the two points assemble to a point of the second fibre product
     obtain ⟨n, -, hnsnd⟩ := Space.exists_point_of_isPullbackULift B S hS (hsq (e i j) (g i)) z d hz
     -- and that point lifts to a chart `Uᵢⱼₖ`
@@ -315,3 +317,4 @@ theorem exists_finite_affineEtaleRefinement_of_sourceCover
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -42,10 +42,11 @@ then gives normality of the localization of `Bˆ`.
 * [Stacks Project, Tag 0BGH](https://stacks.math.columbia.edu/tag/0BGH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing RingTheory.Sequence
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.RingTheory.Sequence
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -279,3 +280,4 @@ theorem isNormalRing_adicCompletion_of_finite_injective
   exact isNormalRing_of_flat_of_normal_tensorProduct B C (AdicCompletion I B) hBC hB hnC hT
 
 end
+end Stacks

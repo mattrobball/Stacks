@@ -26,15 +26,17 @@ This is the free half of the base-change step in the proof of Stacks 0DPA.
 * [Stacks Project, Tag 01XW](https://stacks.math.columbia.edu/tag/01XW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 open Stacks.AlgebraicGeometry.AffinePushforward (baseChangeNatTrans)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- **A natural transformation is invertible at a preserved coproduct** once it is invertible at
 every summand: through the comparison isomorphisms it is the coproduct of its components. -/
@@ -63,15 +65,15 @@ variable (n r : ℕ)
 `(𝒪_T[T₀, …, Tₙ])_d ⟶ π_* 𝒪(d)` is invertible over every base, and its base change, read through
 the base-change morphism and the identification of the twists, is the canonical morphism over
 `T'`; so the base-change morphism is invertible. -/
-theorem isIso_baseChangeNatTrans_twistingSheaf {T' T : Scheme.{u}} (g : T' ⟶ T) {d : ℤ}
+theorem isIso_baseChangeNatTrans_twistingSheaf {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {d : ℤ}
     (hd : 0 ≤ d) :
     IsIso ((baseChangeNatTrans (isPullback_projectiveSpaceOverMap n g).w).app
       (twistingSheaf n T d)) := by
   have hkey := toPushforwardTwistOver_baseChange n g d
   have h₂ : IsIso (toPushforwardTwistOver n T' d) := isIso_toPushforwardTwistOver n T' (Or.inl hd)
-  have ha : IsIso ((Scheme.Modules.pullback g).map (toPushforwardTwistOver n T d)) :=
+  have ha : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g).map (toPushforwardTwistOver n T d)) :=
     @Functor.map_isIso _ _ _ _ _ _ _ _ (isIso_toPushforwardTwistOver n T (Or.inl hd))
-  have hc : IsIso ((Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).map
+  have hc : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).map
       (twistOverPullbackIso n g d).hom) := Functor.map_isIso _ _
   have hrhs : IsIso ((pullbackBaseDegreeSheafIso n g d).hom ≫ toPushforwardTwistOver n T' d) :=
     inferInstance
@@ -82,7 +84,7 @@ theorem isIso_baseChangeNatTrans_twistingSheaf {T' T : Scheme.{u}} (g : T' ⟶ T
 /-- **Base change for `π_*(𝒪^{⊕ r}(m))` along any morphism**, `m ≥ 0`: the twist of the free
 module is the sum of `r` copies of `𝒪(m)`, and both sides of the base-change morphism commute
 with finite sums. -/
-theorem isIso_baseChangeNatTrans_twist_freeModule {T' T : Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
+theorem isIso_baseChangeNatTrans_twist_freeModule {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (m : ℕ) :
     IsIso ((baseChangeNatTrans (isPullback_projectiveSpaceOverMap n g).w).app
       (twist (m : ℤ) (freeModule n r T))) := by
   rw [NatTrans.isIso_app_iff_of_iso _ (twistFreeModuleIso n r T m)]
@@ -92,3 +94,4 @@ theorem isIso_baseChangeNatTrans_twist_freeModule {T' T : Scheme.{u}} (g : T' �
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

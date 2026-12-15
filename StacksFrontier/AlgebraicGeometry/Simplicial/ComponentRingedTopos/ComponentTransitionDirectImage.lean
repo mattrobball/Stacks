@@ -64,9 +64,10 @@ splitting of the adjunction of a composite morphism of topoi, exactly as in
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -108,17 +109,17 @@ theorem moduleSheafFunctor_map_unit_comp_pushforwardModules_map (f : RingedTopos
     (ι : f.toModulesHom.pullbackModules ≅ R)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))
     {v : f.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ⟶
-      Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ⟶
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
         (R.obj M)}
     (hv : (pullbackUnderlyingIsoOfIsIso f).inv.app M ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map (ι.hom.app M) = v) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         (f.pullbackAdjPushforwardModules.unit.app M ≫
           f.pushforwardModules.map (ι.hom.app M)) =
       f.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf.{u, u, u}
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
         f.toToposHom.pushforward.map v := by
   refine (Functor.map_comp _ _ _).trans ((congrArg₂ (· ≫ ·)
@@ -154,31 +155,31 @@ theorem unit_comp_pushforwardModulesMap_comp_compIso (f : RingedToposHom X Y)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)))
     (w : Rm.obj M ⟶ f.pushforwardModules.obj (Rn.obj M))
     {vn : gn.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ⟶
-      Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ⟶
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
         (Rn.obj M)}
     {vm : gm.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ⟶
-      Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ⟶
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))
         (Rm.obj M)}
     (hvn : (pullbackUnderlyingIsoOfIsIso gn).inv.app M ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map (ιn.hom.app M) = vn)
     (hvm : (pullbackUnderlyingIsoOfIsIso gm).inv.app M ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map (ιm.hom.app M) = vm)
     (hset : (gn.toToposHom.adj.unit.app
-              (Sheaf.moduleSheaf.{u, u, u}
+              (CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
                 ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ≫
             gn.toToposHom.pushforward.map vn) ≫
-          t.t.app (Sheaf.moduleSheaf.{u, u, u}
+          t.t.app (CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) (Rn.obj M)) =
         (gm.toToposHom.adj.unit.app
-              (Sheaf.moduleSheaf.{u, u, u}
+              (CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
                 ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)) M) ≫
             gm.toToposHom.pushforward.map vm) ≫
           gm.toToposHom.pushforward.map
-            ((Sheaf.moduleSheafFunctor
+            ((CategoryTheory.Sheaf.moduleSheafFunctor
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map w)) :
     (gn.pullbackAdjPushforwardModules.unit.app M ≫
           gn.pushforwardModules.map (ιn.hom.app M)) ≫
@@ -187,10 +188,10 @@ theorem unit_comp_pushforwardModulesMap_comp_compIso (f : RingedToposHom X Y)
       (gm.pullbackAdjPushforwardModules.unit.app M ≫
             gm.pushforwardModules.map (ιm.hom.app M)) ≫
         gm.pushforwardModules.map w := by
-  have e2 : (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
+  have e2 : (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
         (t.pushforwardModulesMap.app (Rn.obj M) ≫
           (pushforwardModulesCompIso f gm).hom.app (Rn.obj M)) =
-      t.t.app (Sheaf.moduleSheaf.{u, u, u}
+      t.t.app (CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) (Rn.obj M)) :=
     rfl
   refine hom_ext_moduleSheafFunctor ?_
@@ -488,3 +489,4 @@ theorem componentPushforwardModulesMap_adjunct (M : SheafOfModules.{u} (S.totalR
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

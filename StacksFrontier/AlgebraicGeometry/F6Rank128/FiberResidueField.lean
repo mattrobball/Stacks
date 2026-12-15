@@ -57,6 +57,7 @@ unfolding: both `Spec.map`s agree after composing with the monomorphism
 `Y.fromSpecResidueField (f x)`, and `Spec` is faithful.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
@@ -113,15 +114,15 @@ def Scheme.Hom.fiberResidueFieldHom :
 /-- The comparison map of residue fields along a fibre is bijective: the fibre projection is a
 base change of `Spec κ(f x) ⟶ Y`, hence a preimmersion, so it is surjective on stalks. -/
 theorem Scheme.Hom.bijective_fiberResidueFieldHom :
-    Function.Bijective (f.fiberResidueFieldHom x).hom := by
+    Function.Bijective ((fiberResidueFieldHom f x)).hom := by
   rw [Scheme.Hom.fiberResidueFieldHom, CommRingCat.hom_comp]
-  exact ((f.fiberι (f x)).bijective_residueFieldMap (f.asFiber x)).comp
+  exact ((bijective_residueFieldMap (f.fiberι (f x)) (f.asFiber x))).comp
     (ConcreteCategory.bijective_of_isIso (X.residueFieldCongr (f.fiberι_asFiber x).symm).hom)
 
 /-- Geometric characterisation of `Scheme.Hom.fiberResidueFieldHom`: it intertwines the
 canonical map from the spectrum of a residue field on `X` with the one on the fibre. -/
 theorem Scheme.Hom.SpecMap_fiberResidueFieldHom :
-    Spec.map (f.fiberResidueFieldHom x) ≫ X.fromSpecResidueField x =
+    Spec.map ((fiberResidueFieldHom f x)) ≫ X.fromSpecResidueField x =
       (f.fiber (f x)).fromSpecResidueField (f.asFiber x) ≫ f.fiberι (f x) := by
   rw [Scheme.Hom.fiberResidueFieldHom, Spec.map_comp, Category.assoc,
     Scheme.residueFieldCongr_fromSpecResidueField]
@@ -144,14 +145,14 @@ theorem Scheme.Hom.fiberResidueFieldHom_algebraMap :
           (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     CommRingCat.ofHom
         (algebraMap (Y.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x))) =
-      f.residueFieldMap x ≫ f.fiberResidueFieldHom x := by
+      f.residueFieldMap x ≫ (fiberResidueFieldHom f x) := by
   let _ := fiberAlgebra f x
   apply Spec.map_injective
   rw [Spec.map_comp, ← cancel_mono (Y.fromSpecResidueField (f x)),
     SpecMap_algebraMap_residueField (f.fiberToSpecResidueField (f x)) (f.asFiber x)]
   conv_rhs => rw [Category.assoc,
     Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x, ← Category.assoc,
-    f.SpecMap_fiberResidueFieldHom x, Category.assoc, Scheme.Hom.fiber_fac]
+    (SpecMap_fiberResidueFieldHom f x), Category.assoc, Scheme.Hom.fiber_fac]
   rw [Category.assoc]
 
 /-- The residue field of a scheme-theoretic fibre at `f.asFiber x` has the same transcendence
@@ -171,10 +172,10 @@ theorem Scheme.Hom.trdeg_residueField_fiber :
   let e : (X.residueField x : Type u) ≃ₐ[Y.residueField (f x)]
       ((f.fiber (f x)).residueField (f.asFiber x) : Type u) :=
     AlgEquiv.ofCommutes
-      (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
-        (f.bijective_fiberResidueFieldHom x)) (fun a => by
+      (RingEquiv.ofBijective ((fiberResidueFieldHom f x)).hom
+        ((bijective_fiberResidueFieldHom f x))) (fun a => by
       have h := DFunLike.congr_fun
-        (congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)) a
+        (congrArg CommRingCat.Hom.hom ((fiberResidueFieldHom_algebraMap f x))) a
       simp only [CommRingCat.hom_ofHom, CommRingCat.hom_comp, RingHom.coe_comp,
         Function.comp_apply] at h
       exact h.symm)
@@ -185,3 +186,4 @@ end Fiber
 end AlgebraicGeometry
 
 end
+end Stacks

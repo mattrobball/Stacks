@@ -16,10 +16,11 @@ presentation, the obstruction of `C'` as the boundary of the canonical element, 
 existence of the cotangent obstruction class (Stacks 07YY).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -31,20 +32,20 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Retraction
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Pulling a lift back along a map of base thickenings gives a lift with a strongly cartesian
 arrow over that map, compatible with the structure arrows. -/
-private theorem exists_cartesian_pullbackFiber (hp' : p.IsFiberedInGroupoids)
+private theorem exists_cartesian_pullbackFiber (hp' : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [(Under.post p : Under x ⥤ Under (p.obj x)).IsFibered] {a b : Under (p.obj x)} (g : a ⟶ b)
     (L : (Under.post p).Fiber b) :
-    ∃ c : (Functor.pullbackFiber (Under.post p) L g).val.right ⟶ L.val.right,
+    ∃ c : (CategoryTheory.Functor.pullbackFiber (Under.post p) L g).val.right ⟶ L.val.right,
       p.IsStronglyCartesian g.right c ∧
-        (Functor.pullbackFiber (Under.post p) L g).val.hom ≫ c = L.val.hom := by
-  let u : (Functor.pullbackFiber (Under.post p) L g).val ⟶ L.val :=
+        (CategoryTheory.Functor.pullbackFiber (Under.post p) L g).val.hom ≫ c = L.val.hom := by
+  let u : (CategoryTheory.Functor.pullbackFiber (Under.post p) L g).val ⟶ L.val :=
     Functor.IsPreFibered.pullbackMap L.property g
   have hu : (Under.post
       p).IsCartesian g u := Functor.IsPreFibered.pullbackMap.IsCartesian L.property g
@@ -58,7 +59,7 @@ include hp in
 the chosen pullback arrow lies over the retraction, so it is strongly cartesian because the
 category is fibred in groupoids, and it commutes with the structure arrows because it is a
 morphism of lifts. -/
-public theorem exists_cartesian_liftOfRetraction {Y : BigFppfOver B S hS}
+public theorem exists_cartesian_liftOfRetraction {Y : AlgebraicGeometry.BigFppfOver B S hS}
     (a : algebraOver A B S hS toS hA ⟶ Y) (r : Y ⟶ algebraOver A B S hS toS hA)
     (ha : a ≫ r = 𝟙 (algebraOver A B S hS toS hA)) :
     ∃ c : (liftOfRetraction A B S hS toS hA p x hx hp a r ha).val.right ⟶ x,
@@ -91,11 +92,11 @@ end Retraction
 section Canonical
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (baseMap : Spec (.of Λ) ⟶ S)
   (baseFactorization : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -131,8 +132,8 @@ two agree. -/
 public theorem eq_sectionScheme_of_toScheme_map_eq
     (f : squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ) ⟶
       algebraOver A B S hS toS hA)
-    (hf : (BigFppfOver.toScheme B S hS).map f =
-      (BigFppfOver.toScheme B S hS).map
+    (hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f =
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
           baseFactorization).sectionScheme) :
     f = (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
@@ -147,8 +148,8 @@ section `a ↦ (a, d a)` of 07YC as soon as the composite ring map is that secti
 public theorem eq_sectionScheme_of_ringHom (M : SiteModule A B)
     (e : M ⟶ differentialsSiteModule Λ A B hΩ) {A₂ : Type u} [CommRing A₂]
     (hA₂ : B.Contains (Spec (.of A₂))) (toS₂ : B.obj hA₂ ⟶ B.obj hS)
-    (dMap : squareZeroOver A B S hS toS M ⟶ (Over.mk toS₂ : BigFppfOver B S hS))
-    (ret : (Over.mk toS₂ : BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA)
+    (dMap : squareZeroOver A B S hS toS M ⟶ (Over.mk toS₂ : AlgebraicGeometry.BigFppfOver B S hS))
+    (ret : (Over.mk toS₂ : AlgebraicGeometry.BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA)
     (ψ : A₂ →+* (squareZeroRing A M.obj : Type u)) (sec : A →+* A₂)
     (hdMap : B.inclusion.map dMap.left = Spec.map (CommRingCat.ofHom ψ))
     (hret : B.inclusion.map ret.left = Spec.map (CommRingCat.ofHom sec))
@@ -160,10 +161,10 @@ public theorem eq_sectionScheme_of_ringHom (M : SiteModule A B)
         baseFactorization).sectionScheme := by
   refine eq_sectionScheme_of_toScheme_map_eq Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
     baseFactorization _ ?_
-  have h1 : (BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS e) =
+  have h1 : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS e) =
       Spec.map (squareZeroRingMap A B e) := rfl
-  have h2 : (BigFppfOver.toScheme B S hS).map dMap = Spec.map (CommRingCat.ofHom ψ) := hdMap
-  have h3 : (BigFppfOver.toScheme B S hS).map ret = Spec.map (CommRingCat.ofHom sec) := hret
+  have h2 : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map dMap = Spec.map (CommRingCat.ofHom ψ) := hdMap
+  have h3 : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ret = Spec.map (CommRingCat.ofHom sec) := hret
   have key : (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
         baseFactorization).sectionRing =
       ((squareZeroRingMap A B e).hom.comp ψ).comp sec :=
@@ -300,9 +301,9 @@ end EvaluationKernel
 section Boundary
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- **Under the boundary condition (iv) of 07YY, the obstruction element of `C'` is the
@@ -353,7 +354,7 @@ public theorem exists_obstruction_cotangentPushoutImage_eq_boundaryMap
   set g₃₂ := cotangentPushoutImageToPushoutHom B S hS toS hA E hC sit.affineOpen
     sit.factorization with hg₃₂
   -- the lift of `x` over `C` coming from the section of the pushout algebra
-  set ret : (Over.mk D₂.toS' : BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA :=
+  set ret : (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA :=
     thickeningOverBaseRetraction B S hS toS hA (cotangentPushout E)
       (cotangentPushoutProj E) (isDeformationSituation_cotangentPushout E) hC
       (cotangentPushoutBaseMap E) (cotangentPushoutBaseMap_spec E) sit.affineOpen
@@ -716,3 +717,4 @@ end Boundary
 end Deformation.Artin
 
 end
+end Stacks

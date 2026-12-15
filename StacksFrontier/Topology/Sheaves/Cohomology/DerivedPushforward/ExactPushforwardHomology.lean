@@ -46,7 +46,7 @@ Every consumer in this library has it to hand.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -69,7 +69,7 @@ def derivedPushforwardHomologyFunctorIso (n : ℤ) :
       DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) n ⋙
         modulePushforward f :=
   Functor.isoWhiskerRight (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory f) _ ≪≫
-    (modulePushforward f).mapDerivedCategoryHomologyIso n
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePushforward f) n)
 
 /-- `derivedPushforwardHomologyFunctorIso` at an object: `H^n(Rf_*K) ≅ f_*(H^nK)`. -/
 def derivedPushforwardHomologyFunctorObjIso (n : ℤ)

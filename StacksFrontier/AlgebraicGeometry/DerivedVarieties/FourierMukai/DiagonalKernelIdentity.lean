@@ -73,20 +73,22 @@ locally small model arriving with the imports does not compete.
 * [Stacks Project, Tag 0B55](https://stacks.math.columbia.edu/tag/0B55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the Fourier-Mukai
 -- functor of [Stacks, Tag 0FYQ] and the diagonal kernel of [Stacks, Tag 0FYV] are read at, over
 -- the locally small model arriving with the imports.
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
 
 /-- **The chain [Stacks, Tag 0FYV] displays.**  For a separated morphism of schemes `f : X ⟶ S`
 and any `M ∈ D(𝒪_X)`,
@@ -145,3 +147,4 @@ theorem isFourierMukaiKernel_diagonalKernel :
 end AlgebraicGeometry
 
 end
+end Stacks

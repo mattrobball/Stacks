@@ -35,9 +35,11 @@ Both conclusions are phrased with `Ideal.under`, so they compose along the tower
 without a `comap` of a composite appearing in the statement.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {R T L : Type*} [CommRing R] [CommRing T] [CommRing L]
   [Algebra R T] [Algebra T L] [Algebra R L] [IsScalarTower R T L]
@@ -70,7 +72,7 @@ public theorem isMaximal_map_of_under_eq {q : Ideal T} [q.IsPrime] (hq : q.under
   let : Algebra A L := localizationAlgebra p.primeCompl T
   obtain ⟨_, _⟩ := isScalarTower_isIntegral_localizationAlgebra (R := R) (T := T) (L := L) p
   have : (q.map (algebraMap T L)).IsPrime :=
-    isPrime_of_isPrime_disjoint _ _ q ‹q.IsPrime›
+    IsLocalization.isPrime_of_isPrime_disjoint _ _ q ‹q.IsPrime›
       (disjoint_algebraMapSubmonoid_of_under_eq p hq)
   refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) _ ?_
   have hle : p.map (algebraMap R A) ≤ (q.map (algebraMap T L)).under A := by
@@ -80,7 +82,7 @@ public theorem isMaximal_map_of_under_eq {q : Ideal T} [q.IsPrime] (hq : q.under
     rw [← IsScalarTower.algebraMap_apply R A L, IsScalarTower.algebraMap_apply R T L]
     have hrq : r ∈ q.under R := by rwa [hq]
     exact Ideal.mem_map_of_mem _ hrq
-  rw [AtPrime.map_eq_maximalIdeal p A] at hle
+  rw [IsLocalization.AtPrime.map_eq_maximalIdeal p A] at hle
   have heq : (q.map (algebraMap T L)).under A = IsLocalRing.maximalIdeal A :=
     le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top inferInstance)) hle
   rw [heq]
@@ -98,8 +100,9 @@ public theorem under_under_eq_of_isMaximal (Q : Ideal L) [Q.IsMaximal] :
   have hA : Q.under A = IsLocalRing.maximalIdeal A :=
     IsLocalRing.eq_maximalIdeal inferInstance
   rw [Ideal.under_under, ← Ideal.under_under (B := A), hA]
-  exact AtPrime.under_maximalIdeal A p
+  exact IsLocalization.AtPrime.under_maximalIdeal A p
 
 end IsLocalization
 
 end
+end Stacks

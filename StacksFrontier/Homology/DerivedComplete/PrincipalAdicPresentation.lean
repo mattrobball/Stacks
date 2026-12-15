@@ -45,9 +45,10 @@ complete. The converse is closure under cokernels.
 * [The Stacks Project, Tag 09AT](https://stacks.math.columbia.edu/tag/09AT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -386,3 +387,4 @@ end PrincipalAdicPresentation
 end
 
 end
+end Stacks

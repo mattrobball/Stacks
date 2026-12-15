@@ -45,21 +45,23 @@ All results are in the namespace `AlgebraicGeometry.Space`.
 No declaration here carries a `stacks` attribute: these are steps of the proof of Stacks 0DPJ.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
 
@@ -90,8 +92,8 @@ theorem localRingDimension_le_one_of_hasRelativeDimensionLE_one_of_subsingleton
     ((dimension_eq_iSup_localRingDimension B S hS X.obj X.property).symm.le.trans
       (dimension_le_one_of_hasRelativeDimensionLE_one_of_subsingleton f hd))
 
-variable [hAff : IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [hNoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+variable [hAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [hNoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
 
 include hU hAff hNoeth in
 /-- **A proper algebraic space of relative dimension at most one over an affine locally
@@ -158,9 +160,9 @@ theorem noetherianSpace_and_dim_le_chartScheme_smallBaseChange_idEtaleChart_of_s
       ((isProper_isStableUnderBaseChange B S hS).of_isPullback sq hf)
   let T := (BigFppfOver.toScheme B S hS).obj Z
   have : CompactSpace T :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map qZ)
-  have : IsLocallyNoetherian T :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map qZ)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map qZ)
+  have : AlgebraicGeometry.IsLocallyNoetherian T :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map qZ)
   have : _root_.AlgebraicGeometry.IsNoetherian T := ⟨⟩
   refine ⟨inferInstanceAs (NoetherianSpace T), ?_⟩
   change topologicalKrullDim T ≤ _
@@ -177,7 +179,7 @@ Noetherian scheme of dimension at most one which `X` is
 Stacks 02UZ). -/
 theorem isZero_rightDerived_modulePushforward_of_hasRelativeDimensionLE_one_of_subsingleton
     (hf : IsProper B S hS f.hom) (hd : HasRelativeDimensionLE 1 B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) [M.IsQuasicoherentOnSite] {q : ℕ} (hq : 2 ≤ q) :
+    (M : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite M)] {q : ℕ} (hq : 2 ≤ q) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := modulePushforward_additive B S hS f
     IsZero (((modulePushforward B S hS f).rightDerived q).obj M) := by
@@ -219,7 +221,7 @@ theorem isLE_one_derivedModulePushforward_structureModule_of_subsingleton
   rw [DerivedCategory.isLE_iff]
   intro n hn
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = n := ⟨n.toNat, by omega⟩
-  have : (structureModule X).IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
+  have : (SheafOfModules.IsQuasicoherentOnSite (structureModule X)) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
   refine IsZero.of_iso
     (isZero_rightDerived_modulePushforward_of_hasRelativeDimensionLE_one_of_subsingleton f hf hd
       (structureModule X) (q := q) (by omega))
@@ -232,3 +234,4 @@ end Dimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,7 +61,7 @@ universe u
 
 namespace Stacks.Chow
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IsIntegral X] [IsIntegral U]
+variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral U]
   [IsDominant j]
 
 /-! ### Restriction of rational functions -/
@@ -69,7 +69,7 @@ variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IsIntegral X] [Is
 /-- Restricting a rational function to a dominant open subscheme is the extension of function
 fields of the open immersion. -/
 theorem functionFieldEquiv_openImmersion_eq_dominantFunctionFieldMap (f : X.functionField) :
-    functionFieldEquiv_openImmersion j f = dominantFunctionFieldMap j f :=
+    functionFieldEquiv_openImmersion j f = AlgebraicGeometry.dominantFunctionFieldMap j f :=
   rfl
 
 /-- The restriction `R(X) ≃+* R(U)` of rational functions in the sense of Stacks 01RU along a

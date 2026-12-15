@@ -23,9 +23,11 @@ comparisons of the functors on cochain complexes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -62,3 +64,4 @@ theorem mapDerivedCategoryCompIso_isInducedBy
   simp
 
 end CategoryTheory.Functor
+end Stacks

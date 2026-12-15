@@ -72,21 +72,23 @@ leaving them to unification makes the elaborator identify `⟨_, _⟩.val` with
 * [Stacks Project, Tag 0DN6](https://stacks.math.columbia.edu/tag/0DN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04XB at an identity.** The identity 1-morphism of a category fibred in groupoids
 over the big fppf site of `S` which is representable by an algebraic space is smooth: it induces
 the identity of the representing algebraic space, which is smooth. -/
 theorem isRelativelySmooth_id
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRelativelySmooth.{u, u, u + 1} B S hS (𝟙 𝒳) := by
   obtain ⟨F, hF, ⟨eF⟩⟩ := h𝒳
@@ -128,10 +130,10 @@ representability equivalence — smooth and surjective on objects — whose righ
 the identity of `F`. -/
 theorem hasPropertyOnSomeSmoothDiagram_of_isRelativelySmooth
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (q : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (q : 𝒳 ⟶ 𝒴)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hq : IsRelativelySmooth.{u, u, u + 1} B S hS q)
     (hid : P (𝟙 F)) :
     HasPropertyOnSomeSmoothDiagram B S hS P q := by
@@ -151,9 +153,9 @@ theorem isFlat_representingMap_of_isFlat {𝒳 𝒴 : AlgebraicStacks.{u, w} B S
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B S hS f) :
     Space.IsFlat B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom) :=
   (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS _
@@ -162,7 +164,7 @@ theorem isFlat_representingMap_of_isFlat {𝒳 𝒴 : AlgebraicStacks.{u, w} B S
 
 /-- The equivalence of conditions (1) and (2) of **Stacks 06FM** at local finite presentation. -/
 private theorem hasPropertyOnEverySmoothDiagram_lfp_iff_some
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴) :
     HasPropertyOnEverySmoothDiagram B S hS
@@ -182,9 +184,9 @@ theorem isLocallyOfFinitePresentation_representingMap_of_isLocallyOfFinitePresen
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f) :
     Space.IsLocallyOfFinitePresentation B S hS
       (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom) :=
@@ -205,7 +207,7 @@ theorem isFlat_representingMap_comp_of_isRelativelySmooth
     (hgflat : AlgebraicStacks.IsFlat B S hS g)
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (c : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g c) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g c) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     {V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV' : IsAlgebraicSpace B S hS V')
     (b₁ : algebraicSpaceStack.{u, w} B S hS V' hV' ⟶ Q.pt)
     (hb₁sm : IsRelativelySmooth.{u, u, u + 1} B S hS b₁.hom) :
@@ -224,7 +226,7 @@ theorem isFlat_representingMap_comp_of_isRelativelySmooth
       (StacksRepresentableCFG.EquivalenceOver.refl _) hb₁sm (Space.isFlat_id B S hS hV')
   · exact hasPropertyOnSomeSmoothDiagram_baseChange.{u, w} B S hS _
       (Space.isSmoothLocalOnSourceAndTarget_flat B S hS) g c Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hgflat
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hgflat
 
 /-- **The companion of
 `AlgebraicGeometry.Stack.isFlat_representingMap_comp_of_isRelativelySmooth` for local finite
@@ -236,7 +238,7 @@ theorem isLocallyOfFinitePresentation_representingMap_comp_of_isRelativelySmooth
     (hglfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (c : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g c) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g c) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     {V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV' : IsAlgebraicSpace B S hS V')
     (b₁ : algebraicSpaceStack.{u, w} B S hS V' hV' ⟶ Q.pt)
     (hb₁sm : IsRelativelySmooth.{u, u, u + 1} B S hS b₁.hom) :
@@ -262,10 +264,11 @@ theorem isLocallyOfFinitePresentation_representingMap_comp_of_isRelativelySmooth
       Q.pt.property (algebraicSpaceStack.{u, w} B S hS V hV).property Q.snd.hom).2
         (hasPropertyOnSomeSmoothDiagram_baseChange.{u, w} B S hS _
           (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S hS) g c Q.swap
-          (Bicategory.isTwoFibreProduct_swap hQ)
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
           ((hasPropertyOnEverySmoothDiagram_lfp_iff_some.{u, w} B S hS
             𝒵.property 𝒴.property g.hom).1 hglfp))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

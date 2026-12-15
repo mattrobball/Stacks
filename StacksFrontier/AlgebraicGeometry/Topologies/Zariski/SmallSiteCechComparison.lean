@@ -34,26 +34,29 @@ has to be read on the big Zariski site through
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03FI part (3), case (c).** For an abelian sheaf on the small Zariski
 site of a scheme, read on the big Zariski site through its extension, the refinement of a finite
 family of morphisms by the single morphism from the coproduct of its members induces an
 isomorphism of Čech complexes. -/
 @[stacks 03FI "part (3), case (c)"]
-theorem isIso_cechComplexMap_coproductRefinement_smallZariski (S : Scheme.{u})
+theorem isIso_cechComplexMap_coproductRefinement_smallZariski (S : AlgebraicGeometry.Scheme.{u})
     (F : Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{max (u + 1) v})
     {T : Over S} (E : PreZeroHypercover.{w} T) [Finite E.I₀] :
     IsIso (Stacks.CechSite.cechComplexMap E
-      (PreZeroHypercover.singleton.{w} (Sigma.desc E.f))
+      (PreZeroHypercover.singleton.{w} (Limits.Sigma.desc E.f))
       (Stacks.CechSite.coproductRefinement E)
       ((SmallZariski.extension.{u, v} S F).obj ⋙
         AddCommGrpCat.uliftFunctor.{w, max (u + 1) v})) :=
-  isIso_cechComplexMap_coproductRefinement_over S (Scheme.zariskiTopology.over S) le_rfl E
+  isIso_cechComplexMap_coproductRefinement_over S (AlgebraicGeometry.Scheme.zariskiTopology.over S) le_rfl E
     (SmallZariski.extension.{u, v} S F).obj (SmallZariski.extension.{u, v} S F).property
 
 end AlgebraicGeometry
+end Stacks

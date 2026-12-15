@@ -81,10 +81,10 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 /-- If `i ⋙ q` is cocontinuous, the pullback along `i` of a sieve covering for the topology
 inherited along `q` is covering. -/
-private theorem functorPullback_mem_of_mem_inheritedTopology {𝒜 : Type u₁} [Category.{v₁} 𝒜]
+private theorem _root_.Stacks.CategoryTheory.Functor.functorPullback_mem_of_mem_inheritedTopology {𝒜 : Type u₁} [Category.{v₁} 𝒜]
     {ℰ : Type u₂} [Category.{v₂} ℰ] {ℬ : Type u₃} [Category.{v₃} ℬ]
     (i : 𝒜 ⥤ ℰ) (q : ℰ ⥤ ℬ) (J : GrothendieckTopology 𝒜) (K : GrothendieckTopology ℬ)
-    [(i ⋙ q).IsCocontinuous J K] : ∀ (X : ℰ) (R : Sieve X), R ∈ q.inheritedTopology K X →
+    [(i ⋙ q).IsCocontinuous J K] : ∀ (X : ℰ) (R : Sieve X), R ∈ (Stacks.CategoryTheory.Functor.inheritedTopology q K X) →
     ∀ (Y : 𝒜) (f : i.obj Y ⟶ X), (R.pullback f).functorPullback i ∈ J Y := by
   intro X R hR
   induction hR with
@@ -96,7 +96,7 @@ private theorem functorPullback_mem_of_mem_inheritedTopology {𝒜 : Type u₁} 
       K.pullback_stable (q.map f) ((GrothendieckTopology.mem_toPrecoverage_iff ..).mp hR₀.2)
     refine J.superset_covering ?_ ((i ⋙ q).cover_lift J K hcov)
     intro Z a ha
-    refine (generate_arrows_map_iff q R₀ hcart (i.map a ≫ f)).mpr ?_
+    refine (Stacks.CategoryTheory.Functor.generate_arrows_map_iff q R₀ hcart (i.map a ≫ f)).mpr ?_
     have ha' : (Sieve.generate (R₀.map q)).arrows ((i ⋙ q).map a ≫ q.map f) := ha
     simpa only [q.map_comp, Functor.comp_map] using ha'
   | top X => intro Y f; simp
@@ -117,43 +117,43 @@ private theorem functorPullback_mem_of_mem_inheritedTopology {𝒜 : Type u₁} 
 
 /-- The topology inherited from a topology `K` on the base along a functor `q` is coarser than
 every topology for which `q` is cocontinuous. -/
-theorem inheritedTopology_le_of_isCocontinuous {𝒜 : Type u₁} [Category.{v₁} 𝒜]
+theorem _root_.Stacks.CategoryTheory.Functor.inheritedTopology_le_of_isCocontinuous {𝒜 : Type u₁} [Category.{v₁} 𝒜]
     {ℬ : Type u₂} [Category.{v₂} ℬ] (q : 𝒜 ⥤ ℬ) (J : GrothendieckTopology 𝒜)
     (K : GrothendieckTopology ℬ) [q.IsCocontinuous J K] :
-    q.inheritedTopology K ≤ J := by
+    (Stacks.CategoryTheory.Functor.inheritedTopology q K) ≤ J := by
   intro X R hR
   have : (𝟭 𝒜 ⋙ q).IsCocontinuous J K := inferInstanceAs (q.IsCocontinuous J K)
-  simpa using functorPullback_mem_of_mem_inheritedTopology (𝟭 𝒜) q J K X R hR X (𝟙 _)
+  simpa using Stacks.CategoryTheory.Functor.functorPullback_mem_of_mem_inheritedTopology (𝟭 𝒜) q J K X R hR X (𝟙 _)
 
 /-- A functor `i` whose composite with `q` is cocontinuous is cocontinuous for the topology
 inherited along `q`. -/
-theorem isCocontinuous_inheritedTopology_of_comp {𝒜 : Type u₁} [Category.{v₁} 𝒜]
+theorem _root_.Stacks.CategoryTheory.Functor.isCocontinuous_inheritedTopology_of_comp {𝒜 : Type u₁} [Category.{v₁} 𝒜]
     {ℰ : Type u₂} [Category.{v₂} ℰ] {ℬ : Type u₃} [Category.{v₃} ℬ]
     (i : 𝒜 ⥤ ℰ) (q : ℰ ⥤ ℬ) (J : GrothendieckTopology 𝒜) (K : GrothendieckTopology ℬ)
     [(i ⋙ q).IsCocontinuous J K] :
-    i.IsCocontinuous J (q.inheritedTopology K) := by
+    i.IsCocontinuous J ((Stacks.CategoryTheory.Functor.inheritedTopology q K)) := by
   constructor
   intro X R hR
-  simpa using functorPullback_mem_of_mem_inheritedTopology i q J K _ R hR X (𝟙 _)
+  simpa using Stacks.CategoryTheory.Functor.functorPullback_mem_of_mem_inheritedTopology i q J K _ R hR X (𝟙 _)
 
 /-- The topology inherited along a composite of fibred categories is inherited in two steps. -/
-theorem inheritedTopology_comp {𝒜 : Type u₁} [Category.{v₁} 𝒜] {ℰ : Type u₂} [Category.{v₂} ℰ]
+theorem _root_.Stacks.CategoryTheory.Functor.inheritedTopology_comp {𝒜 : Type u₁} [Category.{v₁} 𝒜] {ℰ : Type u₂} [Category.{v₂} ℰ]
     {ℬ : Type u₃} [Category.{v₃} ℬ] (i : 𝒜 ⥤ ℰ) (q : ℰ ⥤ ℬ) [i.IsFibered] [q.IsFibered]
     [(i ⋙ q).IsFibered] (K : GrothendieckTopology ℬ) :
-    (i ⋙ q).inheritedTopology K = i.inheritedTopology (q.inheritedTopology K) := by
-  have hq : q.IsCocontinuous (q.inheritedTopology K) K :=
+    (Stacks.CategoryTheory.Functor.inheritedTopology (i ⋙ q) K) = (Stacks.CategoryTheory.Functor.inheritedTopology i ((Stacks.CategoryTheory.Functor.inheritedTopology q K))) := by
+  have hq : q.IsCocontinuous ((Stacks.CategoryTheory.Functor.inheritedTopology q K)) K :=
     Stacks.Sites.FibredCategory.isCocontinuous_inheritedTopology_of_isFibered q K
-  have hi : i.IsCocontinuous (i.inheritedTopology (q.inheritedTopology K))
-      (q.inheritedTopology K) :=
+  have hi : i.IsCocontinuous ((Stacks.CategoryTheory.Functor.inheritedTopology i ((Stacks.CategoryTheory.Functor.inheritedTopology q K))))
+      ((Stacks.CategoryTheory.Functor.inheritedTopology q K)) :=
     Stacks.Sites.FibredCategory.isCocontinuous_inheritedTopology_of_isFibered i
-      (q.inheritedTopology K)
-  have : (i ⋙ q).IsCocontinuous (i.inheritedTopology (q.inheritedTopology K)) K :=
-    isCocontinuous_comp i q _ (q.inheritedTopology K)
-  have : (i ⋙ q).IsCocontinuous ((i ⋙ q).inheritedTopology K) K :=
+      ((Stacks.CategoryTheory.Functor.inheritedTopology q K))
+  have : (i ⋙ q).IsCocontinuous ((Stacks.CategoryTheory.Functor.inheritedTopology i ((Stacks.CategoryTheory.Functor.inheritedTopology q K)))) K :=
+    isCocontinuous_comp i q _ ((Stacks.CategoryTheory.Functor.inheritedTopology q K))
+  have : (i ⋙ q).IsCocontinuous ((Stacks.CategoryTheory.Functor.inheritedTopology (i ⋙ q) K)) K :=
     Stacks.Sites.FibredCategory.isCocontinuous_inheritedTopology_of_isFibered (i ⋙ q) K
-  refine le_antisymm (inheritedTopology_le_of_isCocontinuous (i ⋙ q) _ K) ?_
-  have := isCocontinuous_inheritedTopology_of_comp i q ((i ⋙ q).inheritedTopology K) K
-  exact inheritedTopology_le_of_isCocontinuous i _ (q.inheritedTopology K)
+  refine le_antisymm (Stacks.CategoryTheory.Functor.inheritedTopology_le_of_isCocontinuous (i ⋙ q) _ K) ?_
+  have := Stacks.CategoryTheory.Functor.isCocontinuous_inheritedTopology_of_comp i q ((Stacks.CategoryTheory.Functor.inheritedTopology (i ⋙ q) K)) K
+  exact Stacks.CategoryTheory.Functor.inheritedTopology_le_of_isCocontinuous i _ ((Stacks.CategoryTheory.Functor.inheritedTopology q K))
 
 end CategoryTheory.Functor
 
@@ -285,9 +285,9 @@ attribute [local instance]
 /-- The topology the amelioration inherits from the total category is the one it inherits from
 the base. -/
 theorem amelioratedTopology_eq :
-    (amelioratedProjection S).inheritedTopology S.totalTopology =
-      (amelioratedStructure S).inheritedTopology S.base.J := by
-  rw [amelioratedStructure_eq, Functor.inheritedTopology_comp (amelioratedProjection S) S.p]
+    (CategoryTheory.Functor.inheritedTopology (amelioratedProjection S) S.totalTopology) =
+      (CategoryTheory.Functor.inheritedTopology (amelioratedStructure S) S.base.J) := by
+  rw [amelioratedStructure_eq, CategoryTheory.Functor.inheritedTopology_comp (amelioratedProjection S) S.p]
 
 /-- **The ameliorated situation.** The amelioration of `u`, as a fibred category over the total
 category with its inherited topology and the structure sheaf `O_C = π⁻¹O_D`; its fibre over `U`
@@ -302,30 +302,30 @@ abbrev amelioratedSituation :
 /-- The retraction of the amelioration is a 1-morphism of fibred categories over the base, from
 the amelioration to the source. -/
 theorem amelioratedRetraction_isFibredOneMorphism :
-    (amelioratedStructure S).IsFibredOneMorphism S.p' (amelioratedRetraction S) where
+    (CategoryTheory.Functor.IsFibredOneMorphism (amelioratedStructure S) S.p' (amelioratedRetraction S)) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro _ _ f _ _ φ h
     refine (CategoryTheory.Amelioration.retract_isFibredOneMorphism
         (hFq := S.isFibredOneMorphism.comp_eq) S.isFibredOneMorphism).map_isStronglyCartesian f
       (AsSmall.down.map φ) ?_
-    exact (AsSmall.equiv (C := amelioration S)).symm.isStronglyCartesian_map_functor
+    exact (CategoryTheory.Equivalence.isStronglyCartesian_map_functor (AsSmall.equiv (C := amelioration S)).symm
       (CategoryTheory.Amelioration.structureFunctor S.p' S.p S.u
-        S.isFibredOneMorphism.comp_eq) rfl f φ h
+        S.isFibredOneMorphism.comp_eq) rfl f φ h)
 
 /-- The inclusion of the amelioration is a 1-morphism of fibred categories over the base, from
 the source to the amelioration. -/
 theorem amelioratedInclusion_isFibredOneMorphism :
-    S.p'.IsFibredOneMorphism (amelioratedStructure S) (amelioratedInclusion S) where
+    (CategoryTheory.Functor.IsFibredOneMorphism S.p' (amelioratedStructure S) (amelioratedInclusion S)) where
   comp_eq :=
     (CategoryTheory.Amelioration.incl_isFibredOneMorphism
       (hFq := S.isFibredOneMorphism.comp_eq)).comp_eq
   map_isStronglyCartesian := by
     intro _ _ f _ _ φ h
-    exact (AsSmall.equiv (C := amelioration S)).isStronglyCartesian_map_functor
+    exact (CategoryTheory.Equivalence.isStronglyCartesian_map_functor (AsSmall.equiv (C := amelioration S))
       (amelioratedStructure S) rfl f _
       ((CategoryTheory.Amelioration.incl_isFibredOneMorphism
-        (hFq := S.isFibredOneMorphism.comp_eq)).map_isStronglyCartesian f φ h)
+        (hFq := S.isFibredOneMorphism.comp_eq)).map_isStronglyCartesian f φ h))
 
 /-- The inclusion of the amelioration is continuous for the topologies the source and the
 amelioration inherit from the base. -/
@@ -401,8 +401,8 @@ abbrev amelioratedLowerShriek :
 restriction along the inclusion. -/
 def amelioratedLowerShriekAdjunction :
     amelioratedLowerShriek S ⊣ amelioratedInverseImage S :=
-  (amelioratedAdjunction S).sheafPushforwardAdjunction
-    AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
+  (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (amelioratedAdjunction S))
+    AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂})
 
 /-- The projection of the amelioration is continuous for the inherited topologies. -/
 theorem amelioratedProjection_isContinuous :

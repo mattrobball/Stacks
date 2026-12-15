@@ -21,9 +21,11 @@ functional is determined by its values on the generators.
   multidegree of total degree `n`, for `q` homogeneous of degree `n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
@@ -33,7 +35,7 @@ theorem IsHomogeneous.coeff_mul_of_degree_eq {n : ℕ} {q : MvPolynomial σ R}
     (hq : q.IsHomogeneous n) (p : MvPolynomial σ R) {d : σ →₀ ℕ} (hd : d.degree = n) :
     (p * q).coeff d = p.coeff 0 * q.coeff d := by
   classical
-  rw [coeff_mul]
+  rw [_root_.MvPolynomial.coeff_mul]
   refine Finset.sum_eq_single (0, d) ?_ ?_
   · rintro ⟨a, b⟩ hab hne
     rw [Finset.mem_antidiagonal] at hab
@@ -51,3 +53,4 @@ theorem IsHomogeneous.coeff_mul_of_degree_eq {n : ℕ} {q : MvPolynomial σ R}
 end MvPolynomial
 
 end
+end Stacks

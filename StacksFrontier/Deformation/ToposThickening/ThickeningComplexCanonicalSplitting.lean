@@ -31,10 +31,11 @@ thickening, and therefore factors through its quotient `O'₃ ⟶ O`.
 * [Stacks Project, Tag 08ML](https://stacks.math.columbia.edu/tag/08ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u'
@@ -259,3 +260,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

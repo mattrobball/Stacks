@@ -60,10 +60,11 @@ exist.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Cohomology.DerivedPullbackOfToposHom (derivedPullback kFlatLeftDerivedPullback
   hasLeftDerivedFunctor_pullbackOnHomotopy)
 
@@ -97,7 +98,7 @@ noncomputable def moduleMapLiftObstruction (hi : FirstOrderThickening i)
     (F' G' : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (φ : (i.toRingedToposModulesHom.pullbackModules).obj F' ⟶
       (i.toRingedToposModulesHom.pullbackModules).obj G') :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((derivedPullback i).obj ((DerivedCategory.singleFunctor
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj F'))
       ((DerivedCategory.singleFunctor
@@ -120,3 +121,4 @@ theorem moduleMapLiftObstruction_eq_zero_iff (hi : FirstOrderThickening i)
 end Deformation.ToposThickening
 
 end
+end Stacks

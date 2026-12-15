@@ -97,15 +97,17 @@ named property of a morphism of schemes; write `_root_.AlgebraicGeometry.Etale` 
 * [Stacks Project, Tag 03KZ](https://stacks.math.columbia.edu/tag/03KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The absolute conditions -/
 
@@ -119,10 +121,10 @@ every étale chart of it by an affine scheme has universally bounded fibres. -/
 @[stacks 03I8 "reasonable"]
 abbrev IsReasonableSpace : Prop :=
   ∀ U : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ φ : yoneda.obj U ⟶ X,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) φ →
       HasUniversallyBoundedFibers B S hS U φ
 
@@ -141,10 +143,10 @@ abbrev IsVeryReasonableSpace : Prop :=
 /-- A reasonable algebraic space has universally bounded fibres, in the sense of
 Stacks 03JL, along each of its étale charts by an affine scheme. -/
 theorem IsReasonableSpace.hasUniversallyBoundedFibers (h : IsReasonableSpace B S hS X)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ) :
     HasUniversallyBoundedFibers B S hS U φ := h U hU φ hφ
 
@@ -196,10 +198,10 @@ abbrev IsVeryReasonable (f : X ⟶ Y) : Prop :=
 along each affine étale chart of each of its represented base changes. -/
 theorem IsReasonable.hasUniversallyBoundedFibers {f : X ⟶ Y} (h : IsReasonable B S hS f)
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y) (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (φ : yoneda.obj U ⟶ pullback g f)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ) :
     HasUniversallyBoundedFibers B S hS U φ :=
   (h T g).hasUniversallyBoundedFibers B S hS _ U hU φ hφ
@@ -219,3 +221,4 @@ end Relative
 end AlgebraicGeometry.Space
 
 end
+end Stacks

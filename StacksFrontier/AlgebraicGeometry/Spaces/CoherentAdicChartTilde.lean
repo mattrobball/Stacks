@@ -29,26 +29,28 @@ chart's scheme of `V` (and of `V ×_Y X`) the data the scheme-level Stacks 088B 
 * [Stacks Project, Tag 087W](https://stacks.math.columbia.edu/tag/087W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
     (J : (SheafOfModules.unit.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
     (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
-    (V : SmallEtale B S hS Y.obj) [hV : IsAffine (chartScheme V)]
+    (V : SmallEtale B S hS Y.obj) [hV : AlgebraicGeometry.IsAffine (chartScheme V)]
     [hVN : IsNoetherianRing Γ(chartScheme V, ⊤)]
     (G : CoherentAdicSystems B S hS Y.obj Y.property J)
 
 /-- A module all of whose elements are killed by an ideal power has vanishing ideal-power
 multiple. -/
-theorem _root_.ModuleCat.pow_smul_top_eq_bot_of_forall {R : Type u} [CommRing R]
+theorem _root_.Stacks.ModuleCat.pow_smul_top_eq_bot_of_forall {R : Type u} [CommRing R]
     (M : ModuleCat.{u} R)
     (I : Ideal R) (k : ℕ) (h : ∀ r ∈ I ^ k, ∀ x : M, r • x = 0) :
     I ^ k • (⊤ : Submodule R M) = ⊥ :=
@@ -59,7 +61,7 @@ include hJ hV in
 adic system on the chart's scheme.** -/
 def chartTildeSystem :
     Stacks.Coherent.CoherentAdicSystems
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)) := by
   refine ⟨chartSectionsSystem B S hS Y.obj Y.property G.obj V ⋙ Stacks.Coherent.affineTilde
       (chartScheme V),
     fun n => ?_, fun n => ?_, fun n => ?_⟩
@@ -88,7 +90,7 @@ def chartTildeSystem :
 
 /-- **The adjoint of a morphism of inverse systems along an adjunction**, levelwise. -/
 @[simps]
-def _root_.CategoryTheory.Adjunction.transposeSystem {C D : Type*} [Category* C] [Category* D]
+def _root_.Stacks.CategoryTheory.Adjunction.transposeSystem {C D : Type*} [Category* C] [Category* D]
     {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {E : ℕᵒᵖ ⥤ C} {P : ℕᵒᵖ ⥤ D} (φ : E ⟶ P ⋙ R) :
     E ⋙ L ⟶ P where
   app n := (adj.homEquiv _ _).symm (φ.app n)
@@ -105,31 +107,31 @@ def affineTildeChartGlobalSectionsAdjunction :
     Stacks.Coherent.affineTilde (chartScheme V) ⊣ chartGlobalSections B S hS V :=
   (Stacks.Coherent.affineTildeAdjunction (chartScheme V)).ofNatIsoRight
     ((Functor.rightUnitor _).symm ≪≫
-      Functor.isoWhiskerLeft (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤))
+      Functor.isoWhiskerLeft (_root_.SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤))
         (ModuleCat.restrictScalarsId' (RingHom.id Γ(chartScheme V, ⊤)) rfl).symm)
 
 /-- The transpose along `g^* ⊣ g_*` of a morphism `φ : M ⟶ g_*N`, on the pullback of a section,
 is the restriction of the value of `φ` on that section. -/
-theorem homEquiv_symm_pullbackSection {T T' : Scheme.{u}} (g : T' ⟶ T) {M : T.Modules}
-    {N : T'.Modules} (φ : M ⟶ (Scheme.Modules.pushforward g).obj N) (U : T.Opens) (O : T'.Opens)
+theorem homEquiv_symm_pullbackSection {T T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {M : T.Modules}
+    {N : T'.Modules} (φ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward g).obj N) (U : T.Opens) (O : T'.Opens)
     (h : O ≤ g ⁻¹ᵁ U) (a : M.val.obj (op U)) :
-    (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).symm φ).val.app (op O)
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).symm φ).val.app (op O)
         (Scheme.Modules.pullbackSection g M U O h a) =
       N.val.map (homOfLE h).op (φ.val.app (op U) a) := by
-  set ψ := ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).symm φ
-  have hφ : φ = (Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
-      (Scheme.Modules.pushforward g).map ψ :=
-    (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).apply_symm_apply φ).symm.trans
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_unit _ _ _)
+  set ψ := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).symm φ
+  have hφ : φ = (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g).map ψ :=
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N).apply_symm_apply φ).symm.trans
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_unit _ _ _)
   have h1 := congrArg (fun k => k a) (congrArg (fun t => (t.val.app (op U)).hom) hφ)
   have h2 := congrArg (fun k => k
-      (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a))
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a))
     (congrArg (fun t => t.hom) (ψ.val.naturality (homOfLE h).op))
   exact h2.trans (congrArg (N.val.map (homOfLE h).op) h1.symm)
 
 /-- The transpose along an adjunction, followed by the right adjoint and preceded by the unit, is
 the original morphism. -/
-theorem _root_.CategoryTheory.Adjunction.unit_comp_map_homEquiv_symm {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.unit_comp_map_homEquiv_symm {C D : Type*} [Category* C]
     [Category* D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {c : C} {d : D} (φ : c ⟶ R.obj d) :
     adj.unit.app c ≫ R.map ((adj.homEquiv c d).symm φ) = φ :=
   (adj.homEquiv_unit _ _ _).symm.trans ((adj.homEquiv c d).apply_symm_apply φ)
@@ -140,15 +142,15 @@ variable {X : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepre
     (hIcart : IsCartesianOnAffineCharts (hF := X.property)
       (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules)
     [hXloc : Fact
-        (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hIq : (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules.IsQuasicoherentOnSite)
-    [hWN : IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+        (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules))
+    [hWN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
-    [hVN : IsLocallyNoetherian (chartScheme V)]
+    [hVN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
     [hgp : _root_.AlgebraicGeometry.IsProper (chartBaseChangeMorphism B S hS f hf V)]
     [hYloc : Fact
-        (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hJq : J.toSheafOfModules.IsQuasicoherentOnSite)
+        (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
     (hFF : IsCoherent B S hS Y.obj Y.property ((baseChangeDirectImage B S hS f hf).obj F))
 
 include hJ hV in
@@ -157,13 +159,13 @@ morphism `α : (𝓖_n) ⟶ (f_*𝓕)^∧`, read through the base tower isomorph
 def chartTildeMap (α : G ⟶ (completionFunctor B S hS Y.obj Y.property J hJq).obj ⟨_, hFF⟩) :
     chartTildeSystem B S hS J hJ V G ⟶
       (Stacks.Algebraization.completionFunctor (chartScheme V)
-        (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))).obj
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))).obj
         (chartDirectImageCoherent B S hS f hf V F hF) :=
-  ObjectProperty.homMk ((affineTildeChartGlobalSectionsAdjunction B S hS V).transposeSystem
-    (Functor.whiskerRight α.hom (SheafOfModules.evaluation
+  ObjectProperty.homMk ((CategoryTheory.Adjunction.transposeSystem (affineTildeChartGlobalSectionsAdjunction B S hS V)
+    (Functor.whiskerRight α.hom (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
           (op V)) ≫
-      (completionDirectImageTowerIso B S hS f hf J hJ V F hF hJq hFF).hom))
+      (completionDirectImageTowerIso B S hS f hf J hJ V F hF hJq hFF).hom)))
 
 variable (β : G.obj ⋙ modulePullback B S hS f ≅
       ((completionFunctor B S hS X.obj X.property (pullbackIdealSubsheaf B S hS f hf J) hIq).obj
@@ -176,7 +178,7 @@ def chartGammaTower :
       chartCompletionTower B S hS f hf J V F hF :=
   Functor.whiskerRight (directImageChartComparison B S hS f hf (pullbackIdealSubsheaf B S hS f hf J)
       hIq G.obj ⟨F, hF⟩ β)
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
           (op V)) ≫
     (directImageCompletionTowerIso B S hS f hf J hJ hIcart hIq V F hF).hom
@@ -186,17 +188,18 @@ include hJ hV in
 `g^* ⊣ g_*`, a morphism `g^*𝓖̄_n ⟶ 𝓕̄^∧_n` on the chart's scheme of `V ×_Y X`. -/
 def chartBetaSystem :
     (chartTildeSystem B S hS J hJ V G).obj ⋙
-        Scheme.Modules.pullback (chartBaseChangeMorphism B S hS f hf V) ⟶
+        AlgebraicGeometry.Scheme.Modules.pullback (chartBaseChangeMorphism B S hS f hf V) ⟶
       ((Stacks.Algebraization.completionFunctor (chartScheme ((smallBaseChange B S hS f hf).obj V))
         (chartBaseChangeIdeal B S hS f hf J V)).obj
         (chartRestrictionCoherent B S hS X F hF ((smallBaseChange B S hS f hf).obj V))).obj :=
-  (Scheme.Modules.pullbackPushforwardAdjunction
-      (chartBaseChangeMorphism B S hS f hf V)).transposeSystem
-    ((affineTildeChartGlobalSectionsAdjunction B S hS V).transposeSystem
-      (chartGammaTower B S hS J hJ V G f hf hIcart hIq F hF β))
+  (CategoryTheory.Adjunction.transposeSystem (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+      (chartBaseChangeMorphism B S hS f hf V)))
+    ((CategoryTheory.Adjunction.transposeSystem (affineTildeChartGlobalSectionsAdjunction B S hS V)
+      (chartGammaTower B S hS J hJ V G f hf hIcart hIq F hF β)))
 
 end SchemeData
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

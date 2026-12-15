@@ -47,9 +47,10 @@ supplied by the algebraic stacks themselves.
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
@@ -60,7 +61,7 @@ universe u₁ u₂ u₃ v₁ v₂ v₃ w
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒴 : Type u₃} [Category.{v₃} 𝒴]
 
-variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (c : p𝒴.ChoiceOfPullbacks)
+variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (c : (Functor.ChoiceOfPullbacks p𝒴))
   {Q : ObjectProperty 𝒴} (y : Q.FullSubcategory)
 
 /-- The structure functor `V ×_{y, 𝒴} 𝒳 ⥤ 𝒞` of the 2-fibre product, sending an object to the
@@ -78,9 +79,9 @@ lemma ambientProjection_comp_eq :
 /-- **Stacks 0041 for the 2-fibre product `V ×_{y, 𝒴} 𝒳`.** It is fibred in groupoids over `𝒞`,
 the slice `𝒞/V` and the two structure functors being so and the two legs of the cospan being
 strictly over `𝒞`. -/
-theorem isFiberedInGroupoids_ambientStructureFunctor (h𝒳 : p𝒳.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) :
-    (ambientStructureFunctor p𝒳 p𝒴 f c y).IsFiberedInGroupoids :=
+theorem isFiberedInGroupoids_ambientStructureFunctor (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) :
+    (Functor.IsFiberedInGroupoids (ambientStructureFunctor p𝒳 p𝒴 f c y)) :=
   TwoFibreProductOver.isFiberedInGroupoids (Over.forget (p𝒴.obj y.obj)) p𝒳 p𝒴
     (c.sliceFunctor ⟨y.obj, rfl⟩) f (Functor.IsFiberedInGroupoids.over_forget _) h𝒳 h𝒴
     (c.sliceFunctor_comp ⟨y.obj, rfl⟩) hf
@@ -88,9 +89,9 @@ theorem isFiberedInGroupoids_ambientStructureFunctor (h𝒳 : p𝒳.IsFiberedInG
 /-- The projection `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳` is a 1-morphism of fibred categories over `𝒞`: it is
 strictly over `𝒞`, and its target is fibred in groupoids, so it preserves strongly cartesian
 morphisms. -/
-lemma isFibredOneMorphism_ambientProjection (h𝒳 : p𝒳.IsFiberedInGroupoids) :
-    (ambientStructureFunctor p𝒳 p𝒴 f c y).IsFibredOneMorphism p𝒳
-      (ambientProjection p𝒳 p𝒴 f c y) :=
+lemma isFibredOneMorphism_ambientProjection (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) :
+    (Functor.IsFibredOneMorphism (ambientStructureFunctor p𝒳 p𝒴 f c y) p𝒳
+      (ambientProjection p𝒳 p𝒴 f c y)) :=
   Functor.IsFiberedInGroupoids.isFibredOneMorphism h𝒳
     (ambientProjection_comp_eq p𝒳 p𝒴 f c y)
 
@@ -98,18 +99,18 @@ lemma isFibredOneMorphism_ambientProjection (h𝒳 : p𝒳.IsFiberedInGroupoids)
 structure functor from a topology `J` on the base `𝒞`. -/
 abbrev ambientInheritedTopology (J : GrothendieckTopology 𝒞) :
     GrothendieckTopology (ambientTwoFibreProduct p𝒳 p𝒴 f c y) :=
-  (ambientStructureFunctor p𝒳 p𝒴 f c y).inheritedTopology J
+  (Functor.inheritedTopology (ambientStructureFunctor p𝒳 p𝒴 f c y) J)
 
 /-- **Stacks 06NW for the projection `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳`.** It is continuous and
 cocontinuous between the topologies that the 2-fibre product and `𝒳` inherit from a topology `J`
 on the base. -/
 theorem isContinuous_and_isCocontinuous_ambientProjection [HasPullbacks 𝒞]
-    (J : GrothendieckTopology 𝒞) (h𝒳 : p𝒳.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) :
+    (J : GrothendieckTopology 𝒞) (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) :
     (ambientProjection p𝒳 p𝒴 f c y).IsContinuous
-        (ambientInheritedTopology p𝒳 p𝒴 f c y J) (p𝒳.inheritedTopology J) ∧
+        (ambientInheritedTopology p𝒳 p𝒴 f c y J) ((Functor.inheritedTopology p𝒳 J)) ∧
       (ambientProjection p𝒳 p𝒴 f c y).IsCocontinuous
-        (ambientInheritedTopology p𝒳 p𝒴 f c y J) (p𝒳.inheritedTopology J) :=
+        (ambientInheritedTopology p𝒳 p𝒴 f c y J) ((Functor.inheritedTopology p𝒳 J)) :=
   let : (ambientStructureFunctor p𝒳 p𝒴 f c y).IsFibered :=
     (isFiberedInGroupoids_ambientStructureFunctor p𝒳 p𝒴 f c y h𝒳 h𝒴 hf).isFibered
   let : p𝒳.IsFibered := h𝒳.isFibered
@@ -119,8 +120,8 @@ theorem isContinuous_and_isCocontinuous_ambientProjection [HasPullbacks 𝒞]
 /-- The restriction `pr^{-1}ℱ` of a sheaf `ℱ` of sets on `𝒳` along the projection of the
 2-fibre product is a sheaf for the inherited topology, the projection being continuous. -/
 theorem isSheaf_comp_ambientProjection [HasPullbacks 𝒞] (J : GrothendieckTopology 𝒞)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
-    (ℱ : 𝒳ᵒᵖ ⥤ Type w) (hℱ : Presieve.IsSheaf (p𝒳.inheritedTopology J) ℱ) :
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
+    (ℱ : 𝒳ᵒᵖ ⥤ Type w) (hℱ : Presieve.IsSheaf ((Functor.inheritedTopology p𝒳 J)) ℱ) :
     Presieve.IsSheaf (ambientInheritedTopology p𝒳 p𝒴 f c y J)
       ((ambientProjection p𝒳 p𝒴 f c y).op ⋙ ℱ) :=
   let := (isContinuous_and_isCocontinuous_ambientProjection p𝒳 p𝒴 f c y J h𝒳 h𝒴 hf).1
@@ -130,10 +131,11 @@ theorem isSheaf_comp_ambientProjection [HasPullbacks 𝒞] (J : GrothendieckTopo
 end CategoryTheory.SubsitePushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   {Q : ObjectProperty 𝒴.val.val.obj} (y : Q.FullSubcategory)
 
@@ -141,10 +143,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 one of the five topologies of Stacks 06TP: the topology the 2-fibre product inherits along its
 structure functor from the localization at `S` of that topology. -/
 abbrev ambientTwoFibreProductTopology (τ : SiteKind) :
-    GrothendieckTopology (SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
+    GrothendieckTopology (CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y) :=
   BigFppfOver.associatedTopology B S hS
-    (SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+    (CategoryTheory.SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
       (ambientChoiceOfPullbacks B S hS 𝒴) y) τ
 
 /-- For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks and a sheaf `ℱ` of sets on the associated
@@ -153,9 +155,9 @@ product `V ×_{y, 𝒴} 𝒳` is a sheaf for the associated topology of that 2-f
 theorem isSheaf_comp_ambientProjection (τ : SiteKind) (ℱ : (𝒳.val.val.obj)ᵒᵖ ⥤ Type a)
     (hℱ : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ℱ) :
     Presieve.IsSheaf (ambientTwoFibreProductTopology B S hS f y τ)
-      ((SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      ((CategoryTheory.SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
         (ambientChoiceOfPullbacks B S hS 𝒴) y).op ⋙ ℱ) :=
-  SubsitePushforward.isSheaf_comp_ambientProjection 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.isSheaf_comp_ambientProjection 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y
     (BigFppfOver.baseOverTopology B S hS τ) 𝒳.val.isFiberedInGroupoids
     𝒴.val.isFiberedInGroupoids f.hom.hom.w ℱ hℱ
@@ -163,3 +165,4 @@ theorem isSheaf_comp_ambientProjection (τ : SiteKind) (ℱ : (𝒳.val.val.obj)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

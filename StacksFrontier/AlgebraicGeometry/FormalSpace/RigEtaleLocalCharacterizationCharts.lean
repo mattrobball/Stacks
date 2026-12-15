@@ -50,15 +50,17 @@ with the source's reading.
 * [Stacks Project, Tag 0GCZ](https://stacks.math.columbia.edu/tag/0GCZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GCZ, condition (2).** For every commutative square with `U`, `V` affine formal
 algebraic spaces and `U ⟶ X`, `V ⟶ Y` representable by algebraic spaces and étale, the morphism
@@ -150,3 +152,4 @@ theorem isRigEtale_tfae_of_isLocallyNoetherian' {X Y : FppfSheaf B S hS} (f : X 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -168,7 +168,7 @@ end ExtensionByZero
 
 /-- A natural transformation between two functors preserving a coproduct is invertible at the
 coproduct as soon as it is invertible at each summand. -/
-theorem _root_.CategoryTheory.NatTrans.isIso_app_sigma {A B : Type*} [Category A] [Category B]
+theorem _root_.Stacks.CategoryTheory.NatTrans.isIso_app_sigma {A B : Type*} [Category A] [Category B]
     {F₁ F₂ : A ⥤ B} (α : F₁ ⟶ F₂) {ι : Type*} (X : ι → A) [HasCoproduct X]
     [PreservesColimit (Discrete.functor X) F₁] [PreservesColimit (Discrete.functor X) F₂]
     (h : ∀ i, IsIso (α.app (X i))) : IsIso (α.app (∐ X)) := by
@@ -209,7 +209,7 @@ theorem isIso_lowerShriekULiftComparison_app {M : SheafOfModules.{r} (inverseIma
       (Stacks.SheafOfModules.lowerShriek.{max u₁ r} J K f O) :=
     (Stacks.SheafOfModules.lowerShriekAdjunction.{max u₁ r} J K f O).leftAdjoint_preservesColimits
   exact (NatTrans.isIso_app_iff_of_iso (lowerShriekULiftComparison J K f O) φ).1
-    (NatTrans.isIso_app_sigma (F₁ := sourceULift J K f O ⋙
+    (CategoryTheory.NatTrans.isIso_app_sigma (F₁ := sourceULift J K f O ⋙
         Stacks.SheafOfModules.lowerShriek.{max u₁ r} J K f O)
       (F₂ := lowerShriekModules J K f O ⋙ targetULift K O)
       (lowerShriekULiftComparison J K f O) X

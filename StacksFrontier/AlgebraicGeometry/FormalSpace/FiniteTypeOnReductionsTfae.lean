@@ -82,15 +82,17 @@ so this is the condition on `f_red`.
 * [Stacks Project, Tag 0GC7](https://stacks.math.columbia.edu/tag/0GC7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local finite type for morphisms of algebraic spaces -/
 
@@ -130,7 +132,7 @@ theorem isLocallyOfFiniteTypeULift_of_etaleFamily {F G : FppfSheaf B S hS} (g : 
     (hp : ∀ i, IsRepresentableEtale B S hS (p i))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     (hlft : ∀ i, Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS (p i ≫ g).hom) :
     Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS g.hom := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -148,7 +150,7 @@ theorem isLocallyOfFiniteTypeULift_of_etaleFamily {F G : FppfSheaf B S hS} (g : 
     (E := (⟨(uliftYoneda.{u + 1}).obj A,
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS A).isSheaf⟩ : FppfSheaf B S hS))
     (𝟙 _) inferInstance (fun i ↦ w i ≫ pullback.fst α (p i).hom) hγe hsieve
-  have hmem : ∀ i, LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hmem : ∀ i, AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       ((uliftYoneda.{u + 1}).preimage
         ((w i ≫ pullback.fst α (p i).hom) ≫ (uliftYoneda.{u + 1}).map h))) := by
     intro i
@@ -159,7 +161,7 @@ theorem isLocallyOfFiniteTypeULift_of_etaleFamily {F G : FppfSheaf B S hS} (g : 
     rw [Functor.map_preimage, Category.assoc, Category.assoc, hsq, pullback.condition_assoc]
     rfl
   have hZ := hqP B' ((uliftYoneda.{u + 1}).map h) (@AlgebraicGeometry.LocallyOfFiniteType.{u})
-    (HasRingHomProperty.instIsZariskiLocalAtSource
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})) hmem
   obtain ⟨z, rfl⟩ : ∃ z : Z ⟶ A, (uliftYoneda.{u + 1}).map z = q :=
     ⟨(uliftYoneda.{u + 1}).preimage q, by simp⟩
@@ -192,7 +194,7 @@ theorem isLocallyOfFiniteTypeOnReductions_of_hasPropertyAfterSourceCover
   intro Xred Yred iX iY hXr hYr fred hfred
   have hred_pullback : ∀ {Z Zred : FppfSheaf B S hS} {iZ : Zred ⟶ Z} {W : FppfSheaf B S hS}
       (c : W ⟶ Z), IsReduction B S hS Z Zred iZ → IsRepresentableEtale B S hS c →
-      IsReduction B S hS W (pullback c iZ) (pullback.fst c iZ) :=
+      IsReduction B S hS W (Limits.pullback c iZ) (pullback.fst c iZ) :=
     fun c hZr hcE ↦ IsReduction.pullback_of_smooth B S hS hcE.1
       (hasPropertyULift_smooth_of_etale B S hS hcE.1 hcE.2) hZr
       (IsPullback.of_hasPullback c _)
@@ -219,7 +221,7 @@ theorem isLocallyOfFiniteTypeOnReductions_of_hasPropertyAfterSourceCover
       hYr.algebraic _ _ hred hr
   exact isLocallyOfFiniteTypeULift_of_etaleFamily B S hS fred (fun i ↦ pullback.snd (a i) iX)
     (fun i ↦ isRepresentableEtale_pullback_snd B S hS (a i) iX (haE i))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd iX a hcov) hlft
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd iX a hcov) hlft
 
 /-! ### Stacks 0GC7 -/
 
@@ -281,3 +283,4 @@ theorem isLocallyOfFiniteTypeOnReductions_tfae_of_isLocallyCountablyIndexed
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

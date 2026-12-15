@@ -16,6 +16,7 @@ Tags covered: 03CB.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w
@@ -52,3 +53,4 @@ theorem isMorphismOfSites_comp
   exact ⟨Lv ⋙ Lu, ⟨(adjV.comp adjU).ofNatIsoRight
       (Functor.sheafPushforwardContinuousComp v u (Type w) J₃ J₂ J₁)⟩,
     Limits.comp_preservesFiniteLimits Lv Lu⟩
+end Stacks

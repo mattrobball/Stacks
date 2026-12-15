@@ -50,14 +50,15 @@ by saying that the tensor product is the corresponding strict henselization.
 
 @[expose] public section
 
+namespace Stacks
 section
 
 section
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 private theorem strictHenselization_noetherian_and_completion_flat.{u, v}
     {R Rh Rsh : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
@@ -66,26 +67,26 @@ private theorem strictHenselization_noetherian_and_completion_flat.{u, v}
     [IsScalarTower R Rh Rsh] [IsLocalHom (algebraMap Rh Rsh)]
     (K : Type v) [Field K] [Algebra (ResidueField R) K]
     [IsSepClosure (ResidueField R) K]
-    [IsHenselization R (ResidueField R) Rh] [IsHenselization R K Rsh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] [Stacks.IsLocalRing.IsHenselization R K Rsh] :
     IsNoetherianRing Rsh ∧
       RingHom.Flat (algebraMap Rsh (AdicCompletion (maximalIdeal Rsh) Rsh)) := by
-  have := IsHenselization.henselian R (ResidueField R) (Rh := Rh)
-  have := IsHenselization.henselian R K (Rh := Rsh)
-  have := IsHenselization.isLocalHom (R := R) (L := ResidueField R) (Rh := Rh)
+  have := Stacks.IsLocalRing.IsHenselization.henselian R (ResidueField R) (Rh := Rh)
+  have := Stacks.IsLocalRing.IsHenselization.henselian R K (Rh := Rsh)
+  have := Stacks.IsLocalRing.IsHenselization.isLocalHom (R := R) (L := ResidueField R) (Rh := Rh)
   have := IsSepClosure.sep_closed (ResidueField R) (K := K)
-  obtain ⟨e, he⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := Rsh)
+  obtain ⟨e, he⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := Rsh)
   have := isSepClosed_of_ringEquiv e
   obtain ⟨_, _, _, hm, _, _, ι, x, hb⟩ :=
     henselization_faithfullyFlat_and_quotient_basis
       (R := R) (Rh := Rh) (Rsh := Rsh) (κsep := K)
-      (IsHenselization.ind_etale_of_universe_le (R := R) (ResidueField R))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (ResidueField R))
       residueField_map_bijective_of_isHenselization
-      (IsHenselization.ind_etale_of_universe_le (R := R) K) ⟨e, he⟩
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) K) ⟨e, he⟩
   have : Module.Flat R (AdicCompletion (maximalIdeal Rsh) Rsh) :=
     completion_flat_of_quotient_basis (maximalIdeal R) (maximalIdeal Rsh) hm x hb
   have hflat : Module.Flat Rsh (AdicCompletion (maximalIdeal Rsh) Rsh) :=
     flat_of_ind_etale_of_flat (AdicCompletion (maximalIdeal Rsh) Rsh)
-      (IsHenselization.ind_etale_of_universe_le (R := R) K (Rh := Rsh))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) K (Rh := Rsh))
   have hfg : (maximalIdeal Rsh).FG :=
     hm ▸ (maximalIdeal R).fg_of_isNoetherianRing.map _
   have := AdicCompletion.isLocalRing_of_fg hfg
@@ -103,19 +104,19 @@ private theorem noetherian_henselizations.{u, v}
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     (K : Type v) [Field K] [Algebra (ResidueField R) K]
     [IsSepClosure (ResidueField R) K]
-    [IsHenselization R (ResidueField R) Rh] [IsHenselization R K Rsh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] [Stacks.IsLocalRing.IsHenselization R K Rsh] :
     (IsNoetherianRing R ↔ IsNoetherianRing Rh) ∧
       (IsNoetherianRing R ↔ IsNoetherianRing Rsh) := by
-  have := IsHenselization.henselian R K (Rh := Rsh)
-  have := IsHenselization.isLocalHom (R := R) (L := ResidueField R) (Rh := Rh)
-  have := IsHenselization.isLocalHom (R := R) (L := K) (Rh := Rsh)
+  have := Stacks.IsLocalRing.IsHenselization.henselian R K (Rh := Rsh)
+  have := Stacks.IsLocalRing.IsHenselization.isLocalHom (R := R) (L := ResidueField R) (Rh := Rh)
+  have := Stacks.IsLocalRing.IsHenselization.isLocalHom (R := R) (L := K) (Rh := Rsh)
   let f : Rh →ₐ[R] Rsh := HenselianLocalRing.indEtaleAlgHom
     (Sh := Rsh)
-    (IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
     residueField_map_bijective_of_isHenselization.surjective
   have hf : IsLocalHom f := HenselianLocalRing.isLocalHom_indEtaleAlgHom
     (Sh := Rsh)
-    (IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
     residueField_map_bijective_of_isHenselization.surjective
   let : Algebra Rh Rsh := f.toRingHom.toAlgebra
   have : IsScalarTower R Rh Rsh := IsScalarTower.of_algebraMap_eq (fun r => (f.commutes r).symm)
@@ -126,7 +127,7 @@ private theorem noetherian_henselizations.{u, v}
   · exact (strictHenselization_noetherian_and_completion_flat (R := R) (Rh := Rh) (Rsh := Rsh) K).1
   · exact isNoetherianRing_of_henselization (R := R) (S := Rsh) K
 
-open scoped Topology
+open scoped _root_.Topology
 open Filter
 
 open Stacks.FormallySmooth.TopologicalRings
@@ -254,7 +255,7 @@ private theorem formallySmooth_completionMap.{u, v, w}
       ((show Continuous (Ideal.Quotient.mk K) from continuous_of_discreteTopology).comp hG) hb
     rw [RingHom.comp_assoc, hGg, hπg]
 
-open CategoryTheory CategoryTheory.Limits in
+open _root_.CategoryTheory _root_.CategoryTheory.Limits in
 private theorem ind_etale_of_base_equiv.{u}
     {R S A : Type u} [CommRing R] [CommRing S] [CommRing A]
     [Algebra R A] [Algebra S A] (e : S ≃+* R)
@@ -281,14 +282,14 @@ private theorem henselization_of_base_equiv.{u, v, w}
     [CommRing A] [IsLocalRing A] [Algebra R A] [Algebra S A]
     {K : Type v} [Field K] [Algebra (ResidueField R) K]
     {L : Type w} [Field L] [Algebra (ResidueField S) L]
-    [IsHenselization R K A]
+    [Stacks.IsLocalRing.IsHenselization R K A]
     (e : S ≃+* R) (he : ∀ s, algebraMap S A s = algebraMap R A (e s))
     (eL : L ≃+* K)
     (hL : ∀ s, eL (algebraMap (ResidueField S) L (residue S s)) =
-      algebraMap (ResidueField R) K (residue R (e s))) : IsHenselization S L A := by
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
-  apply IsHenselization.of_ind_etale.{u,w} (IsHenselization.henselian R K)
-    (ind_etale_of_base_equiv e he (IsHenselization.ind_etale_of_universe_le.{u,v} K))
+      algebraMap (ResidueField R) K (residue R (e s))) : Stacks.IsLocalRing.IsHenselization S L A := by
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
+  apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u,w} (Stacks.IsLocalRing.IsHenselization.henselian R K)
+    (ind_etale_of_base_equiv e he (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u,v} K))
   exact ⟨eL.trans a, fun s => by rw [RingEquiv.trans_apply, hL, ha, ← he]⟩
 
 private theorem henselization_of_algEquiv.{u, v}
@@ -296,21 +297,21 @@ private theorem henselization_of_algEquiv.{u, v}
     [CommRing A] [IsLocalRing A] [Algebra R A]
     [CommRing B] [IsLocalRing B] [Algebra R B]
     (K : Type v) [Field K] [Algebra (ResidueField R) K]
-    [IsHenselization R K A] (e : A ≃ₐ[R] B) : IsHenselization R K B := by
-  have := IsHenselization.henselian R K (Rh := A)
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
-  apply IsHenselization.of_ind_etale.{u,v}
+    [Stacks.IsLocalRing.IsHenselization R K A] (e : A ≃ₐ[R] B) : Stacks.IsLocalRing.IsHenselization R K B := by
+  have := Stacks.IsLocalRing.IsHenselization.henselian R K (Rh := A)
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
+  apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u,v}
     (Stacks.Henselian.henselianLocalRing_of_ringEquiv e.toRingEquiv)
     ((CommAlgCat.etale R).ind.prop_of_iso (CommAlgCat.isoMk e)
-      (IsHenselization.ind_etale_of_universe_le.{u,v} K))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u,v} K))
   refine ⟨a.trans (ResidueField.mapEquiv e.toRingEquiv), fun r => ?_⟩
   change ResidueField.map (e : A →+* B) (a _) = _
   rw [ha, ResidueField.map_residue]
   exact congrArg (residue B) (e.commutes r)
 
 private theorem isHenselization_self.{u} (R : Type u) [CommRing R] [HenselianLocalRing R] :
-    IsHenselization R (ResidueField R) R := by
-  apply IsHenselization.of_ind_etale.{u,u} inferInstance
+    Stacks.IsLocalRing.IsHenselization R (ResidueField R) R := by
+  apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u,u} inferInstance
     ((CommAlgCat.etale R).le_ind _ (show Algebra.Etale R R from inferInstance))
   exact ⟨RingEquiv.refl _, fun _ => rfl⟩
 
@@ -332,30 +333,30 @@ private theorem strictHenselization_tensorProduct.{u}
     [CommRing R] [IsLocalRing R] [CommRing S] [HenselianLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
     [Algebra Rh S] [IsScalarTower R Rh S] [IsLocalHom (algebraMap Rh S)]
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh] [Algebra Rh Rsh]
     [IsScalarTower R Rh Rsh] [Field K]
     [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K]
     [Algebra (ResidueField S) K] [IsSepClosure (ResidueField S) K]
-    [IsHenselization R K Rsh]
+    [Stacks.IsLocalRing.IsHenselization R K Rsh]
     (hres : Function.Bijective (ResidueField.map (algebraMap R S)))
     (hK : ∀ x, algebraMap (ResidueField S) K (ResidueField.map (algebraMap R S) x) =
       algebraMap (ResidueField R) K x) :
     ∃ hT : IsLocalRing (TensorProduct Rh S Rsh),
       letI := hT
-      IsHenselization S K (TensorProduct Rh S Rsh) := by
+      Stacks.IsLocalRing.IsHenselization S K (TensorProduct Rh S Rsh) := by
   classical
   have hself := isHenselization_self S
   obtain ⟨B, hB, hBloc, aSB, aSB', tSSB, hSB, hhB, hsB, hiB, hmB, eB, heB⟩ :=
     IsLocalRing.exists_strictHenselization S S
-      (IsHenselization.ind_etale_of_universe_le.{u,u} (ResidueField S))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u,u} (ResidueField S))
       (by simpa using
         (Function.surjective_id : Function.Surjective (id : ResidueField S → ResidueField S))) K
   let : CommRing B := hB
   let : IsLocalRing B := hBloc
   let : Algebra S B := aSB
-  have : IsHenselization S K B := IsHenselization.of_ind_etale.{u,u} hhB hiB ⟨eB, heB⟩
+  have : Stacks.IsLocalRing.IsHenselization S K B := Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u,u} hhB hiB ⟨eB, heB⟩
   let : Algebra R B := ((algebraMap S B).comp (algebraMap R S)).toAlgebra
   let : Algebra Rh B := ((algebraMap S B).comp (algebraMap Rh S)).toAlgebra
   have : IsScalarTower R S B := IsScalarTower.of_algebraMap_eq' rfl
@@ -422,13 +423,13 @@ private theorem strictHenselization_tensorProduct.{u}
   let : Algebra Rp Rsh := ((algebraMap R Rsh).comp er.symm.toRingHom).toAlgebra
   let : Algebra Sq B := ((algebraMap S B).comp es.symm.toRingHom).toAlgebra
   let : Algebra Rp B := ((algebraMap R B).comp er.symm.toRingHom).toAlgebra
-  have : IsHenselization Rp (ResidueField Rp) Rh :=
+  have : Stacks.IsLocalRing.IsHenselization Rp (ResidueField Rp) Rh :=
     henselization_of_base_equiv er.symm (fun _ => rfl) kr.symm (fun _ => rfl)
-  have : IsHenselization Sq (ResidueField Sq) S :=
+  have : Stacks.IsLocalRing.IsHenselization Sq (ResidueField Sq) S :=
     henselization_of_base_equiv es.symm (fun _ => rfl) ks.symm (fun _ => rfl)
-  have : IsHenselization Rp K Rsh :=
+  have : Stacks.IsLocalRing.IsHenselization Rp K Rsh :=
     henselization_of_base_equiv er.symm (fun _ => rfl) (RingEquiv.refl K) (fun _ => rfl)
-  have : IsHenselization Sq K B :=
+  have : Stacks.IsLocalRing.IsHenselization Sq K B :=
     henselization_of_base_equiv es.symm (fun _ => rfl) (RingEquiv.refl K) (fun _ => rfl)
   have : IsScalarTower Rp Rh S := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap R S (er.symm x) = algebraMap Rh S (algebraMap R Rh (er.symm x))
@@ -443,10 +444,10 @@ private theorem strictHenselization_tensorProduct.{u}
     rw [hloc]
   have : IsScalarTower Rp Rh B := IsScalarTower.of_algebraMap_eq fun x =>
     IsScalarTower.algebraMap_apply R Rh B _
-  obtain ⟨eRsh, heRsh⟩ := IsHenselization.exists_residueFieldEquiv (R := Rp) (L := K) (Rh := Rsh)
-  obtain ⟨eB', heB'⟩ := IsHenselization.exists_residueFieldEquiv (R := Sq) (L := K) (Rh := B)
+  obtain ⟨eRsh, heRsh⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := Rp) (L := K) (Rh := Rsh)
+  obtain ⟨eB', heB'⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := Sq) (L := K) (Rh := B)
   obtain ⟨g, hg, hgres, e, he⟩ :=
-    IsHenselization.exists_algEquiv_tensorProduct_strictHenselization_atPrime
+    Stacks.IsLocalRing.IsHenselization.exists_algEquiv_tensorProduct_strictHenselization_atPrime
       (R := R) (S := S) (maximalIdeal R) (maximalIdeal S) hbij K hKloc Rh S Rsh B
       eRsh heRsh eB' heB'
   let : IsLocalRing (TensorProduct Rh S Rsh) := e.toRingEquiv.isLocalRing
@@ -554,12 +555,12 @@ private theorem henselization_of_residue_equiv.{u, v, w}
     [CommRing A] [IsLocalRing A] [Algebra R A]
     {K : Type v} {L : Type w} [Field K] [Field L]
     [Algebra (ResidueField R) K] [Algebra (ResidueField R) L]
-    [IsHenselization R K A] (e : L ≃+* K)
+    [Stacks.IsLocalRing.IsHenselization R K A] (e : L ≃+* K)
     (he : ∀ x, e (algebraMap (ResidueField R) L x) = algebraMap (ResidueField R) K x) :
-    IsHenselization R L A := by
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
-  exact ⟨IsHenselization.henselian R K,
-    IsHenselization.ind_etale (R := R) (L := K), e.trans a,
+    Stacks.IsLocalRing.IsHenselization R L A := by
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
+  exact ⟨Stacks.IsLocalRing.IsHenselization.henselian R K,
+    Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := K), e.trans a,
     fun r => by rw [RingEquiv.trans_apply, he, ha]⟩
 
 private theorem strictHenselization_tensorProduct_of_residue_equiv.{u, v}
@@ -567,20 +568,20 @@ private theorem strictHenselization_tensorProduct_of_residue_equiv.{u, v}
     [CommRing R] [IsLocalRing R] [CommRing S] [HenselianLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
     [Algebra Rh S] [IsScalarTower R Rh S] [IsLocalHom (algebraMap Rh S)]
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh] [Algebra Rh Rsh]
     [IsScalarTower R Rh Rsh] [Field K]
     [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K]
     [Algebra (ResidueField S) K] [IsSepClosure (ResidueField S) K]
-    [IsHenselization R K Rsh]
+    [Stacks.IsLocalRing.IsHenselization R K Rsh]
     (hres : Function.Bijective (ResidueField.map (algebraMap R S)))
     (hK : ∀ x, algebraMap (ResidueField S) K (ResidueField.map (algebraMap R S) x) =
       algebraMap (ResidueField R) K x) :
     ∃ hT : IsLocalRing (TensorProduct Rh S Rsh),
       letI := hT
-      IsHenselization S K (TensorProduct Rh S Rsh) := by
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := Rsh)
+      Stacks.IsLocalRing.IsHenselization S K (TensorProduct Rh S Rsh) := by
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := Rsh)
   let L := ResidueField Rsh
   let : Algebra (ResidueField R) L := (a.toRingHom.comp (algebraMap (ResidueField R) K)).toAlgebra
   let : Algebra (ResidueField S) L := (a.toRingHom.comp (algebraMap (ResidueField S) K)).toAlgebra
@@ -588,7 +589,7 @@ private theorem strictHenselization_tensorProduct_of_residue_equiv.{u, v}
     AlgebraicGeometry.isSepClosure_of_equiv_equiv (RingEquiv.refl _) a (by ext x; rfl)
   have : IsSepClosure (ResidueField S) L :=
     AlgebraicGeometry.isSepClosure_of_equiv_equiv (RingEquiv.refl _) a (by ext x; rfl)
-  have : IsHenselization R L Rsh := henselization_of_residue_equiv a.symm
+  have : Stacks.IsLocalRing.IsHenselization R L Rsh := henselization_of_residue_equiv a.symm
     (fun x => a.symm_apply_apply _)
   have hL (x : ResidueField R) : algebraMap (ResidueField S) L
       (ResidueField.map (algebraMap R S) x) = algebraMap (ResidueField R) L x :=
@@ -644,8 +645,8 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     (κsep : Type v) [Field κsep] [Algebra (ResidueField R) κsep]
     [IsSepClosure (ResidueField R) κsep]
-    [IsHenselization R (ResidueField R) Rh]
-    [IsHenselization R κsep Rsh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R κsep Rsh] :
     let Rhat := AdicCompletion (maximalIdeal R) R
     let Rhhat := AdicCompletion (maximalIdeal Rh) Rh
     let Rshhat := AdicCompletion (maximalIdeal Rsh) Rsh
@@ -693,7 +694,7 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
            IsSepClosure (ResidueField Rhat) κsep ∧
            ∃ hTensorLocal : IsLocalRing (Rhat ⊗[Rh] Rsh),
            letI : IsLocalRing (Rhat ⊗[Rh] Rsh) := hTensorLocal
-           IsHenselization Rhat κsep (Rhat ⊗[Rh] Rsh) ∧
+           Stacks.IsLocalRing.IsHenselization Rhat κsep (Rhat ⊗[Rh] Rsh) ∧
            ∃ ef : AdicCompletion (maximalIdeal (Rhat ⊗[Rh] Rsh))
                (Rhat ⊗[Rh] Rsh) ≃+* Rshhat,
              ∀ x : Rsh,
@@ -717,7 +718,7 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
   let : IsLocalRing (AdicCompletion (maximalIdeal R) R) := inferInstance
   refine ⟨inferInstance, hRhLocal, hRshLocal, hRhNoeth, hRshNoeth,
     hRhComplete, hRshComplete, e, he, hRhFlat, hRshFlat, ?_, ?_⟩
-  · have := IsHenselization.isLocalHom (R := R) (L := κsep) (Rh := Rsh)
+  · have := Stacks.IsLocalRing.IsHenselization.isLocalHom (R := R) (L := κsep) (Rh := Rsh)
     let F := adicCompletionMap (algebraMap R Rsh)
       (maximalIdeal R) (maximalIdeal Rsh) (map_maximalIdeal_le _)
     refine ⟨F, ?_, ?_⟩
@@ -766,12 +767,12 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
       R C Rh Rsh κsep hres hK
     let T := C ⊗[Rh] Rsh
     let : IsLocalRing T := hT
-    let : IsHenselization C κsep T := hhenT
+    let : Stacks.IsLocalRing.IsHenselization C κsep T := hhenT
     refine ⟨hRMap, aK, hK, hsep, hT, hhenT, ?_⟩
     have hmB : (maximalIdeal Rh).map (algebraMap Rh Rsh) = maximalIdeal Rsh := by
-      rw [← IsHenselization.map_maximalIdeal (R := R) (L := ResidueField R) (Rh := Rh),
+      rw [← Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := ResidueField R) (Rh := Rh),
         Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rh Rsh]
-      exact IsHenselization.map_maximalIdeal (R := R) (L := κsep) (Rh := Rsh)
+      exact Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := κsep) (Rh := Rsh)
     have hmC : (maximalIdeal Rh).map (algebraMap Rh C) = maximalIdeal C := by
       change (maximalIdeal Rh).map (e.symm.toRingHom.comp (algebraMap Rh D)) = _
       rw [← Ideal.map_map, ← AdicCompletion.maximalIdeal_eq_map_of_fg
@@ -787,7 +788,7 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
         intro x
         exact (r.commutes x).trans (IsScalarTower.algebraMap_apply Rh C T x)
       rw [hc, ← Ideal.map_map, hmC]
-      exact IsHenselization.map_maximalIdeal (R := C) (L := κsep) (Rh := T)
+      exact Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := C) (L := κsep) (Rh := T)
     exact completion_tensor_equiv (maximalIdeal Rh).fg_of_isNoetherianRing hmB hmT E
 
 end
@@ -798,9 +799,9 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Noetherianity is equivalent for a local ring and either of its independently specified
 henselizations. The comparison map between the henselizations is unnecessary here. -/
@@ -811,8 +812,8 @@ public theorem isNoetherianRing_iff_henselizations.{u, v}
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     (κsep : Type v) [Field κsep] [Algebra (ResidueField R) κsep]
     [IsSepClosure (ResidueField R) κsep]
-    [IsHenselization R (ResidueField R) Rh]
-    [IsHenselization R κsep Rsh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R κsep Rsh] :
     (IsNoetherianRing R ↔ IsNoetherianRing Rh) ∧
       (IsNoetherianRing R ↔ IsNoetherianRing Rsh) :=
   (isNoetherianRing_iff_henselizations_and_completion_properties.{u, v, u}
@@ -823,3 +824,4 @@ end
 end
 
 end
+end Stacks

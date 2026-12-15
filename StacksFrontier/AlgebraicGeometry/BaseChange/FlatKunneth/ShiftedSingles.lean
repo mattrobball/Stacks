@@ -37,10 +37,11 @@ because its dévissage moves the degree.  This file supplies the chain at `ℱ[-
 * [Stacks Project, Tag 0A1D](https://stacks.math.columbia.edu/tag/0A1D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedProjectionFormula
@@ -105,7 +106,7 @@ theorem isIso_derivedTensor_derivedPullbackNatTrans_toTensor_ofIsoSingle
   obtain ⟨P, π, hP, -, hπ, -⟩ := Stacks.Cohomology.KFlatDerivedPullback.exists_kFlatResolution X K
   have : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).flip.obj
       B).Additive :=
-    Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf) B
+    CategoryTheory.Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf) B
   have : (modulePullback p ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).flip.obj B).Additive := by
     have : PreservesBinaryBiproducts (modulePullback p ⋙
@@ -174,17 +175,17 @@ theorem isIso_derivedTensor_derivedPullbackNatTrans_toTensor_fibre {S X Y : Sche
     (a : X ⟶ S) (b : Y ⟶ S) (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
     [G.IsQuasicoherent] (hG : IsFlatOver b.toLRSHom.toShHom G)
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ℤ)
-    (L : CochainComplex (SheafOfModules.{u} (structureSheafRing (pullback a b).toRingedSpace)) ℤ)
+    (L : CochainComplex (SheafOfModules.{u} (structureSheafRing (Limits.pullback a b).toRingedSpace)) ℤ)
     (j : ℤ) (eL : L ≅ (HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj
       ((modulePullback (pullback.snd a b).toLRSHom.toShHom).obj G)) :
-    IsIso (((derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf).map
+    IsIso (((derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf).map
           ((derivedPullbackNatTrans (pullback.fst a b).toLRSHom.toShHom).app K)).app
         (DerivedCategory.Q.obj L) ≫
-      (canonicalDerivedTensorProduct (pullback a b).toRingedSpace.sheaf).toTensor
+      (canonicalDerivedTensorProduct (Limits.pullback a b).toRingedSpace.sheaf).toTensor
         ((pullbackComplex (pullback.fst a b).toLRSHom.toShHom).obj K) L) := by
   have hex : exactFunctor _ _ (modulePullback (pullback.fst a b).toLRSHom.toShHom ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (pullback a b).toRingedSpace.sheaf).flip.obj
+        (Limits.pullback a b).toRingedSpace.sheaf).flip.obj
         ((modulePullback (pullback.snd a b).toLRSHom.toShHom).obj G)) :=
     Stacks.AlgebraicGeometry.ModuleBaseChange.exact_totalCoefficients
       (IsPullback.of_hasPullback a b) G hG
@@ -298,12 +299,12 @@ theorem isIso_kunnethMap_comp_toTensor_singleObj
         (DerivedCategory.Q.obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G))
             ≫
       (derivedPushforward ((pullback.fst a b).toLRSHom.toShHom ≫ a.toLRSHom.toShHom)).map
-        ((Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf)).map
+        ((Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf)).map
             ((derivedPullbackNatTrans (pullback.fst a b).toLRSHom.toShHom).app
                 ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F) ×ₘ
               (derivedPullbackNatTrans (pullback.snd a b).toLRSHom.toShHom).app
                 ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G)) ≫
-          (canonicalDerivedTensorProduct (pullback a b).toRingedSpace.sheaf).toTensor
+          (canonicalDerivedTensorProduct (Limits.pullback a b).toRingedSpace.sheaf).toTensor
             ((pullbackComplex (pullback.fst a b).toLRSHom.toShHom).obj
               ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F))
             ((pullbackComplex (pullback.snd a b).toLRSHom.toShHom).obj
@@ -323,7 +324,7 @@ theorem isIso_kunnethMap_comp_toTensor_singleObj
         ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G))) := by
     have h := isQCohAll_Q_singleObj ((Scheme.Modules.pullback (pullback.snd a b)).obj G) j
     intro k
-    exact (SheafOfModules.isQuasicoherent (pullback a b).ringCatSheaf).prop_of_iso
+    exact (SheafOfModules.isQuasicoherent (Limits.pullback a b).ringCatSheaf).prop_of_iso
       ((DerivedCategory.homologyFunctor _ k).mapIso (DerivedCategory.Q.mapIso eL)).symm (h k)
   -- the projection formula of Tag 08EU at `a`
   have h1 := isIso_adjunctionTensorMap_of_quasicoherent a _ hF0
@@ -367,3 +368,4 @@ end Schemes
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

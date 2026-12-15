@@ -36,13 +36,15 @@ shapes of the proof were tried.
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open MonoidalCategory
 
@@ -57,7 +59,7 @@ spellings. -/
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↑X) CommRingCat.{u}}
-  {F H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
+  {F H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↑X) F)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↑X) H)
 
@@ -101,3 +103,4 @@ theorem π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow (iF : F ⟶ H) (k m : �
 end SheafOfModules
 
 end
+end Stacks

@@ -99,6 +99,7 @@ commutativity `φ ∘ (R → R[t_1,…,t_n]) = (R → S_g)`, the right-hand stru
 the composite `R → S → S_g`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -1349,3 +1350,4 @@ theorem quasiFinite_over_polynomial_of_relativeDimension
 end
 
 end
+end Stacks

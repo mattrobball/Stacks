@@ -32,7 +32,7 @@ wedges pull back to each other.  The pulled-back chart is
 
 open CategoryTheory CategoryTheory.Limits Category Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Hom
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
@@ -49,7 +49,7 @@ theorem chartClsOfClassMap_congr_equations (i : Z ⟶ X) [IsClosedImmersion i] (
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf₁ : equationsClosedSet f₁ ⊆ W.ι ⁻¹' Set.range i.base)
     (hTf₂ : equationsClosedSet f₂ ⊆ W.ι ⁻¹' Set.range i.base) (V : X.Opens) (hV : V ≤ W)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
     chartClsOfClassMap i π p W f₁ hT hTf₁ V hV y =
       chartClsOfClassMap i π p W f₂ hT hTf₂ V hV y := by
   subst e
@@ -61,10 +61,10 @@ variable (i : Z ⟶ X) (i' : Z' ⟶ X') (h : Z' ⟶ Z) (g : X' ⟶ X)
 /-- The equation wedge of the pulled-back chart is the pullback of the equation wedge. -/
 theorem gysinWedgeOn_pullback_chart (right_comm : g ≫ π = π' ≫ t) {W : X.Opens} {c : ℕ}
     (f : Fin c → Γ(X, W)) (p : ℤ) {V : X.Opens} (hV : V ≤ W)
-    (ω : Γ(relativeDifferentialForms π p, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
     gysinWedgeOn π' (fun k => (g.app W).hom (f k)) p (show g ⁻¹ᵁ V ≤ g ⁻¹ᵁ W from fun _ hz => hV hz)
-        (relativeDifferentialFormsPullback g π π' t right_comm p V ω) =
-      relativeDifferentialFormsPullback g π π' t right_comm (p + (c : ℤ)) V
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm p V ω) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm (p + (c : ℤ)) V
         (gysinWedgeOn π f p hV ω) := by
   have hV' : g ⁻¹ᵁ V ≤ g ⁻¹ᵁ W := fun _ hz => hV hz
   rw [← gysinWedgeOn_restrict π' (fun k => (g.app W).hom (f k)) p hV',
@@ -73,7 +73,7 @@ theorem gysinWedgeOn_pullback_chart (right_comm : g ≫ π = π' ≫ t) {W : X.O
       (fun j => (X.presheaf.map (homOfLE hV).op).hom (f j)) p ω]
   exact congrArg
     (fun z : Fin c → Γ(X', g ⁻¹ᵁ V) => gysinWedgeOn π' z p (le_refl (g ⁻¹ᵁ V))
-      (relativeDifferentialFormsPullback g π π' t right_comm p V ω))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm p V ω))
     (funext fun j => (app_structurePresheaf_map g hV (f j)).symm)
 
 variable [IsClosedImmersion i] [LocallyOfFinitePresentation i] [IsClosedImmersion i']
@@ -87,7 +87,7 @@ to the equation wedge of the pulled-back equations. -/
 theorem conormalGysinHom_homEquiv_app_subschemeFormPullback (hcart : IsPullback h i' i g)
     (right_comm : g ≫ π = π' ≫ t) {c : ℕ} (p : ℕ) (hE : ConormalRank i c)
     (hE' : ConormalRank i' c) (a : EquationChart i c) (V : X.Opens) (hV : V ≤ a.ambient)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     Scheme.Modules.Hom.app (conormalGysinHom i π p hE ≫
         (modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
           (gysinBaseChangePull i i' h g π π' t hcart right_comm p hE)) V
@@ -102,7 +102,7 @@ theorem conormalGysinHom_homEquiv_app_subschemeFormPullback (hcart : IsPullback 
   have hT' : IsClosed ((g ⁻¹ᵁ a.ambient).ι ⁻¹' Set.range i'.base) :=
     (isClosed_range_base i').preimage (g ⁻¹ᵁ a.ambient).ι.continuous
   have hV' : g ⁻¹ᵁ V ≤ g ⁻¹ᵁ a.ambient := fun _ hz => hV hz
-  set ω' := relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω
+  set ω' := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω
   let a' := EquationChart.ofIsPullback hcart a
   have hcut' := isCutOutByEquationsOn_of_isGeneratedByOn i' a'.gen a'.vanish
   have hgT' := equationsClosedSet_restrictEquations i' a'.ambient hcut'

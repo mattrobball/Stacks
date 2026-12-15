@@ -34,6 +34,7 @@ group.
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2), the six-term sequence.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Algebra
@@ -79,3 +80,4 @@ theorem bijective_cotangentSpaceMap_self
 end NaiveCotangent
 
 end
+end Stacks

@@ -42,12 +42,14 @@ Three statements about local rings, used in the counterexample to Tags 0BRQ and 
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.ReducedFibreCurveCounterexample
+open scoped _root_.AlgebraicGeometry
 
 /-- **A formally smooth local homomorphism is unramified at a generic point of its fibre.** Let
 `A → B` be a local homomorphism of local rings with `B` Noetherian and formally smooth over `A`,
@@ -177,3 +179,4 @@ theorem algebraMap_notMem_maximalIdeal_pow {A : Type u} [CommRing A] [IsDedekind
   omega
 
 end AlgebraicGeometry.ReducedFibreCurveCounterexample
+end Stacks

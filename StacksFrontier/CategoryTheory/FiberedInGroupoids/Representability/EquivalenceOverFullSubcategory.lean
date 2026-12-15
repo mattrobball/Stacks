@@ -37,9 +37,10 @@ the coherence condition `EquivalenceOver` asks for.
   it is does.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -118,3 +119,4 @@ def EquivalenceOver.fullSubcategory :
 end StacksRepresentableCFG
 
 end
+end Stacks

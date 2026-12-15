@@ -133,16 +133,16 @@ lemma quasiIso_map_of_boundedBelow_acyclic
     (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
     {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f]
     (hK : CochainComplex.plus C K) (hL : CochainComplex.plus C L)
-    (hKa : ∀ n, F.rightAcyclic (K.X n)) (hLa : ∀ n, F.rightAcyclic (L.X n)) :
+    (hKa : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) (hLa : ∀ n, (CategoryTheory.Functor.rightAcyclic F (L.X n))) :
     QuasiIso ((F.mapHomologicalComplex (.up ℤ)).map f) := by
   let α := (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
     DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)
   let q := HomotopyCategory.Plus.quotient C
   let φ : (⟨K, hK⟩ : CochainComplex.Plus C) ⟶ ⟨L, hL⟩ := ObjectProperty.homMk f
   have hαK : IsIso (α.app (q.obj ⟨K, hK⟩)) :=
-    F.isIso_totalRightDerivedUnit_app_of_rightAcyclic K hK hKa
+    (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K hK hKa)
   have hαL : IsIso (α.app (q.obj ⟨L, hL⟩)) :=
-    F.isIso_totalRightDerivedUnit_app_of_rightAcyclic L hL hLa
+    (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F L hL hLa)
   have hφ : HomotopyCategory.Plus.quasiIso C (q.map φ) := by
     rw [HomotopyCategory.Plus.quasiIso_iff, HomotopyCategory.Plus.quotient_map_hom]
     exact (HomotopyCategory.quotient_map_mem_quasiIso_iff f).2
@@ -177,7 +177,7 @@ lemma isIso_derivedUnit_of_quasiIso_map
     IsIso (α.app ((HomotopyCategory.quotient C (.up ℤ)).obj K)) := by
   let q := HomotopyCategory.quotient C (.up ℤ)
   have hαI : IsIso (α.app (q.obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) hC).2
       DerivedCategory.Qh RF α I hI
   have hqf : IsIso (DerivedCategory.Qh.map (q.map f)) :=
@@ -198,7 +198,7 @@ end DerivedUnit
 
 section DerivedLimit
 
-open CategoryTheory.Pretriangulated Stacks.DerivedLimit
+open _root_.CategoryTheory.Pretriangulated Stacks.DerivedLimit
 
 variable {E : Type uC} [Category.{vC} E] [Abelian E]
   [HasProductsOfShape ℕ E] [HasLimitsOfShape ℕᵒᵖ E]
@@ -299,8 +299,8 @@ lemma isIso_of_eventually_isIso_homology
     rfl
   have : IsIso k := by
     let a : limit (F ⋙ H) ⟶ ∏ᶜ fun n : ℕ ↦ (F ⋙ H).obj ⟨n⟩ :=
-      (inverseSystemLimitKernelFork (F ⋙ H)).ι
-    have : Mono a := mono_of_isLimit_fork (inverseSystemLimitKernelForkIsLimit (F ⋙ H))
+      (CategoryTheory.Limits.inverseSystemLimitKernelFork (F ⋙ H)).ι
+    have : Mono a := mono_of_isLimit_fork (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (F ⋙ H))
     have hka : k ≫ a = H.map p ≫ e.hom := by
       apply Pi.hom_ext
       intro n
@@ -317,7 +317,7 @@ lemma isIso_of_eventually_isIso_homology
       apply (cancel_mono e.hom).1
       rw [Category.assoc, Category.assoc, he,
         ← Category.assoc e.inv, e.inv_hom_id, Category.id_comp, zero_comp]
-      exact (inverseSystemLimitKernelFork (F ⋙ H)).condition
+      exact (CategoryTheory.Limits.inverseSystemLimitKernelFork (F ⋙ H)).condition
     obtain ⟨l, hl⟩ := KernelFork.IsLimit.lift' hker (a ≫ e.inv) hzero
     change limit (F ⋙ H) ⟶ H.obj L at l
     change l ≫ H.map p = a ≫ e.inv at hl
@@ -385,11 +385,11 @@ lemma exists_distTriang_limit_of_degreewise_isSplitEpi
     X₃ := ∏ᶜ fun n : ℕ ↦ F.obj ⟨n⟩
     f := Pi.lift fun n : ℕ ↦ limit.π F ⟨n⟩
     g := inverseSystemDifference F
-    zero := (inverseSystemLimitKernelFork F).condition }
-  have hmono : Mono S.f := mono_of_isLimit_fork (inverseSystemLimitKernelForkIsLimit F)
+    zero := (CategoryTheory.Limits.inverseSystemLimitKernelFork F).condition }
+  have hmono : Mono S.f := mono_of_isLimit_fork (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit F)
   have hepi : Epi S.g := epi_difference_of_degreewise_isSplitEpi F ht
   have hS : S.ShortExact := {
-    exact := ShortComplex.exact_of_f_is_kernel _ (inverseSystemLimitKernelForkIsLimit F) }
+    exact := ShortComplex.exact_of_f_is_kernel _ (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit F) }
   have hdist := DerivedCategory.triangleOfSES_distinguished hS
   have : PreservesLimitsOfShape (Discrete ℕ) Q :=
     Stacks.DerivedProducts.preservesLimitsOfShape_Q
@@ -470,7 +470,7 @@ lemma exists_quasiIso_isKInjective_map_quasiIso
     (hF : ∀ {K L : CochainComplex C ℤ} (f : K ⟶ L),
       QuasiIso ((F.mapHomologicalComplex (.up ℤ)).map f) → QuasiIso f)
     (K : CochainComplex C ℤ)
-    (hacyclic : ∀ (n i : ℤ), F.rightAcyclic ((K.truncGE n).X i)) :
+    (hacyclic : ∀ (n i : ℤ), (CategoryTheory.Functor.rightAcyclic F ((K.truncGE n).X i))) :
     ∃ (I : CochainComplex C ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f ∧ QuasiIso ((F.mapHomologicalComplex (.up ℤ)).map f) := by
   let T := F.mapHomologicalComplex (.up ℤ)
@@ -515,10 +515,10 @@ lemma exists_quasiIso_isKInjective_map_quasiIso
       ⟨-(n : ℤ), inferInstance⟩ ⟨-(n : ℤ), inferInstance⟩ (hacyclic _)
     intro i
     have := hinj n i
-    apply ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus ((I n).X i)).2
+    apply (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F ((I n).X i))).2
       inferInstance).2
     intro p hp
-    exact F.isZero_rightDerivedPlus_obj_injective p (by omega) _
+    exact (CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F p (by omega) _)
   have hγT : QuasiIso (limit.lift (tower ⋙ T) (T.mapCone c)) := by
     apply quasiIso_limitLift_of_eventually_quasiIsoAt
     · intro n i

@@ -32,17 +32,19 @@ cartesian cohomology sheaves
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ModulesOnACategory.ChaoticComparison (IsCartesianPushforward cartesianSheaves)
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange (baseChangeDataOfComm)
 
 universe u m
 
 namespace AlgebraicGeometry.ZariskiCharts
+open scoped _root_.AlgebraicGeometry
 
 section Abelian
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- Presheaves of abelian groups with sections in `max (u + 1) m` on the opens of a scheme admit
 sheafification, the site of opens being essentially small.
@@ -54,15 +56,15 @@ site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered coli
 size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
 theorem opens_hasSheafify_addCommGrpCat :
     HasSheafify (Opens.grothendieckTopology S.carrier) AddCommGrpCat.{max (u + 1) m} :=
-  haveI : EssentiallySmall.{max (u + 1) m} S.Opens := essentiallySmall_lift.{max (u + 1) m, u} _
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max (u + 1) m} _
+  haveI : EssentiallySmall.{max (u + 1) m} S.Opens := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max (u + 1) m} _
 
 /-- On the opens of a scheme, the morphisms of presheaves of abelian groups with sections in
 `max (u + 1) m` inverted by sheafification are the locally bijective ones. -/
 instance opens_wEqualsLocallyBijective_addCommGrpCat :
     (Opens.grothendieckTopology S.carrier).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} := by
-  have : EssentiallySmall.{max (u + 1) m} S.Opens := essentiallySmall_lift.{max (u + 1) m, u} _
+  have : EssentiallySmall.{max (u + 1) m} S.Opens := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u} _
   have (X : S.Opensᵒᵖ) : HasLimitsOfShape
       (StructuredArrow X (equivSmallModel.{max (u + 1) m} S.Opens).inverse.op)
       AddCommGrpCat.{max (u + 1) m} :=
@@ -71,7 +73,7 @@ instance opens_wEqualsLocallyBijective_addCommGrpCat :
 
 end Abelian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor of the equivalence of module categories with the lifted chart site is
 additive. -/
@@ -134,3 +136,4 @@ noncomputable def zariskiChartCartesianEquivalenceQuasicoherentDerived
       (isCartesianPresheaf_zariskiChartModulesEquivalence_iff.{u, m} B S hS)).symm
 
 end AlgebraicGeometry.ZariskiCharts
+end Stacks

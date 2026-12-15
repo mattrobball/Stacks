@@ -76,13 +76,15 @@ comparison `Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff` of the two i
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -134,69 +136,69 @@ variable (R : CommRingCat.{u})
 
 /-- Sheafification is left adjoint to `R`-linear global sections over `Spec R`. -/
 private def tildeGlobalSectionsAdjunction :
-    tilde.functor R ⊣ globalSectionsOver (𝟙 (Spec R)) :=
-  tilde.adjunction
+    AlgebraicGeometry.tilde.functor R ⊣ globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)) :=
+  AlgebraicGeometry.tilde.adjunction
 
 private lemma tildeGlobalSectionsComplexUnit_eq :
     tildeGlobalSectionsComplexUnit R =
-      ((tildeGlobalSectionsAdjunction R).mapHomologicalComplex (ComplexShape.up ℤ)).unit := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (tildeGlobalSectionsAdjunction R) (ComplexShape.up ℤ))).unit := by
   apply NatTrans.ext
   funext M
   apply HomologicalComplex.Hom.ext
   funext n
-  dsimp [tildeGlobalSectionsComplexUnit, Adjunction.mapHomologicalComplex,
+  dsimp [tildeGlobalSectionsComplexUnit, CategoryTheory.Adjunction.mapHomologicalComplex,
     tildeGlobalSectionsAdjunction, moduleSpecΓIsoGlobalSectionsOver]
-  exact Category.comp_id ((tilde.adjunction (R := R)).unit.app (M.X n))
+  exact Category.comp_id ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app (M.X n))
 
-private lemma counit_degreewise_isIso (K : CochainComplex (Spec R).Modules ℤ)
+private lemma counit_degreewise_isIso (K : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
     (hqc : ∀ n : ℤ, (K.X n).IsQuasicoherent) :
-    IsIso (((tildeGlobalSectionsAdjunction R).mapHomologicalComplex
-      (ComplexShape.up ℤ)).counit.app K) := by
-  have (n : ℤ) : IsIso ((((tildeGlobalSectionsAdjunction R).mapHomologicalComplex
-      (ComplexShape.up ℤ)).counit.app K).f n) := by
+    IsIso (((CategoryTheory.Adjunction.mapHomologicalComplex (tildeGlobalSectionsAdjunction R)
+      (ComplexShape.up ℤ))).counit.app K) := by
+  have (n : ℤ) : IsIso ((((CategoryTheory.Adjunction.mapHomologicalComplex (tildeGlobalSectionsAdjunction R)
+      (ComplexShape.up ℤ))).counit.app K).f n) := by
     have := hqc n
-    exact Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (K.X n)
+    exact AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (K.X n)
   exact HomologicalComplex.Hom.isIso_of_components _
 
-variable [HasDerivedCategory.{w₁} (Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
+variable [HasDerivedCategory.{w₁} (AlgebraicGeometry.Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
 
 /-- The counit of the derived adjunction at `Q(K)` is invertible as soon as the comparison from
 termwise to derived global sections is invertible at `K` and the degreewise counit is. -/
 private lemma isIso_counit_app_Q
-    (K : CochainComplex (Spec R).Modules ℤ)
-    (hβ : IsIso ((globalSectionsComplexComparisonNatTrans (𝟙 (Spec R))).app K))
-    (hc : IsIso (((tildeGlobalSectionsAdjunction R).mapHomologicalComplex
-      (ComplexShape.up ℤ)).counit.app K)) :
+    (K : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
+    (hβ : IsIso ((globalSectionsComplexComparisonNatTrans (𝟙 (AlgebraicGeometry.Spec R))).app K))
+    (hc : IsIso (((CategoryTheory.Adjunction.mapHomologicalComplex (tildeGlobalSectionsAdjunction R)
+      (ComplexShape.up ℤ))).counit.app K)) :
     IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
       (DerivedCategory.Q.obj K)) :=
   IsIso.of_isIso_fac_left (counit_compatibility_of_unit
-    ((tildeGlobalSectionsAdjunction R).mapHomologicalComplex (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (tildeGlobalSectionsAdjunction R) (ComplexShape.up ℤ)))
     (derivedTildeGlobalSectionsAdjunction R).val DerivedCategory.Q DerivedCategory.Q
-    (derivedTildeFactors R) (globalSectionsComplexComparisonNatTrans (𝟙 (Spec R)))
+    (derivedTildeFactors R) (globalSectionsComplexComparisonNatTrans (𝟙 (AlgebraicGeometry.Spec R)))
     (fun M ↦ by
       rw [globalSectionsComplexComparisonNatTrans_app, ← tildeGlobalSectionsComplexUnit_eq]
       exact (derivedTildeGlobalSectionsAdjunction R).property M) K)
 
 /-- **The derived Spec–Γ counit is invertible on a quasi-coherent module placed in a single
 degree.** -/
-private lemma isIso_counit_app_singleFunctor (M : (Spec R).Modules)
+private lemma isIso_counit_app_singleFunctor (M : (AlgebraicGeometry.Spec R).Modules)
     (hM : M.IsQuasicoherent) (n : ℤ) :
     IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-      ((DerivedCategory.singleFunctor (Spec R).Modules n).obj M)) := by
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules n).obj M)) := by
   refine isIso_counit_app_of_iso _
-    ((DerivedCategory.singleFunctorIsoCompQ (Spec R).Modules n).app M) ?_
+    ((DerivedCategory.singleFunctorIsoCompQ (AlgebraicGeometry.Spec R).Modules n).app M) ?_
   have hqc : ∀ i : ℤ,
-      (((CochainComplex.singleFunctor (Spec R).Modules n).obj M).X i).IsQuasicoherent := by
+      (((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules n).obj M).X i).IsQuasicoherent := by
     intro i
     by_cases hi : i = n
     · subst hi
-      exact isQuasicoherent_of_iso (Spec R) M _
+      exact isQuasicoherent_of_iso (AlgebraicGeometry.Spec R) M _
         ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) i M).symm) hM
-    · exact isQuasicoherent_of_isZero (Spec R) _
+    · exact isQuasicoherent_of_isZero (AlgebraicGeometry.Spec R) _
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) n M i hi)
   refine isIso_counit_app_Q R _ ?_ (counit_degreewise_isIso R _ hqc)
   rw [globalSectionsComplexComparisonNatTrans_app]
-  exact isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent (𝟙 (Spec R)) _
+  exact isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent (𝟙 (AlgebraicGeometry.Spec R)) _
     ⟨n, inferInstance⟩ hqc
 
 /-- Derived sheafification turns a morphism of `D(R)` invertible on degree-`i` cohomology into
@@ -204,20 +206,20 @@ one invertible on degree-`i` cohomology: `~` is exact, so it commutes with cohom
 private lemma isIso_homologyFunctor_map_derivedTilde_map
     {M N : DerivedCategory (ModuleCat.{u} R)} (g : M ⟶ N) (i : ℤ)
     (hg : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map g)) :
-    IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map
-      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).map g)) := by
-  have hmid : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map
-      ((tilde.functor R).mapDerivedCategory.map g)) := by
+    IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map
+      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι).map g)) := by
+  have hmid : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map g)) := by
     have hnat := (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (tilde.functor R) i).hom.naturality g
+      (AlgebraicGeometry.tilde.functor R) i).hom.naturality g
     dsimp only [Functor.comp_map] at hnat
     exact IsIso.of_isIso_fac_right hnat
   have hcompι := (derivedTildeCompι R).hom.naturality g
   dsimp only [Functor.comp_map] at hcompι
-  have heq : (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).map g =
-    (derivedTildeCompι R).hom.app M ≫ (tilde.functor R).mapDerivedCategory.map g ≫
+  have heq : (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι).map g =
+    (derivedTildeCompι R).hom.app M ≫ (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map g ≫
       (derivedTildeCompι R).inv.app N := by
     rw [← Category.assoc, ← hcompι]
     simp [Functor.comp_map]
@@ -229,38 +231,38 @@ private lemma isIso_homologyFunctor_map_derivedTilde_map
 derived global sections are too, the degree-`i` cohomology of the derived counit is invertible at
 the source if and only if it is at the target. -/
 private lemma isIso_homologyFunctor_map_counit_iff
-    {A B : DerivedCategory (Spec R).Modules} (f : A ⟶ B) (i : ℤ)
+    {A B : DerivedCategory (AlgebraicGeometry.Spec R).Modules} (f : A ⟶ B) (i : ℤ)
     (hRG : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).map f)))
-    (hf : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map f)) :
-    IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).map f)))
+    (hf : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map f)) :
+    IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map
         ((derivedTildeGlobalSectionsAdjunction R).val.counit.app A)) ↔
-      IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map
+      IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map
         ((derivedTildeGlobalSectionsAdjunction R).val.counit.app B)) := by
-  have : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules i).map
-      ((derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTilde R ⋙
-        (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι)).map f)) :=
+  have : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).map
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)) ⋙ (derivedTilde R ⋙
+        (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι)).map f)) :=
     isIso_homologyFunctor_map_derivedTilde_map R _ i hRG
   have hsq := map_counit_naturality (derivedTildeGlobalSectionsAdjunction R).val
-    (DerivedCategory.homologyFunctor (Spec R).Modules i) f
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i) f
   dsimp only [Functor.id_obj] at hsq
   exact ⟨fun h ↦ IsIso.of_isIso_fac_left hsq.symm, fun h ↦ IsIso.of_isIso_fac_right hsq⟩
 
 
 /-- Serre vanishing in the form Stacks 08D4's upper half asks for: the higher right derived
 functors of `R`-linear global sections vanish on a quasi-coherent `𝒪_{Spec R}`-module. -/
-private lemma isZero_rightDerivedPlus_globalSectionsOver (M : (Spec R).Modules)
+private lemma isZero_rightDerivedPlus_globalSectionsOver (M : (AlgebraicGeometry.Spec R).Modules)
     (hM : M.IsQuasicoherent) (p : ℤ) (hp : (1 : ℤ) ≤ p) :
-    IsZero (((globalSectionsOver (𝟙 (Spec R))).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))) p)).obj M) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, by omega⟩
   refine (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl _).2 ?_
-  exact isZero_rightDerived_globalSectionsOver_of_isQuasicoherent (𝟙 (Spec R)) M n (by omega)
+  exact isZero_rightDerived_globalSectionsOver_of_isQuasicoherent (𝟙 (AlgebraicGeometry.Spec R)) M n (by omega)
 
 /-- The derived Spec–Γ counit is invertible at the pure piece `τ_{≥ i} τ_{≤ i} F` whenever its
 degree-`i` cohomology is quasi-coherent. -/
-private lemma isIso_counit_app_truncGE_truncLE (F : DerivedCategory (Spec R).Modules) (i : ℤ)
-    (hF : ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
+private lemma isIso_counit_app_truncGE_truncLE (F : DerivedCategory (AlgebraicGeometry.Spec R).Modules) (i : ℤ)
+    (hF : ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj
       ((DerivedCategory.TStructure.t.truncGE i).obj
         ((DerivedCategory.TStructure.t.truncLE i).obj F))).IsQuasicoherent) :
     IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
@@ -270,9 +272,9 @@ private lemma isIso_counit_app_truncGE_truncLE (F : DerivedCategory (Spec R).Mod
     ((DerivedCategory.TStructure.t.truncGE i).obj
       ((DerivedCategory.TStructure.t.truncLE i).obj F)) i
   refine isIso_counit_app_of_iso _ e (isIso_counit_app_singleFunctor R M ?_ i)
-  exact isQuasicoherent_of_iso (Spec R) _ M
-    ((DerivedCategory.homologyFunctor (Spec R).Modules i).mapIso e ≪≫
-      (DerivedCategory.singleFunctorCompHomologyFunctorIso (Spec R).Modules i).app M)
+  exact isQuasicoherent_of_iso (AlgebraicGeometry.Spec R) _ M
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).mapIso e ≪≫
+      (DerivedCategory.singleFunctorCompHomologyFunctorIso (AlgebraicGeometry.Spec R).Modules i).app M)
     hF
 
 end Affine
@@ -284,44 +286,44 @@ sections. -/
 @[stacks 06Z0 "canonical counit isomorphism"]
 theorem derivedTildeGlobalSectionsAdjunction_counit_isIso (R : CommRingCat.{u})
     [HasDerivedCategory.{w₂} (ModuleCat.{u} R)] :
-    let _inst : HasDerivedCategory (Spec R).Modules := HasDerivedCategory.standard _
-    ∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    let _inst : HasDerivedCategory (AlgebraicGeometry.Spec R).Modules := HasDerivedCategory.standard _
+    ∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-        ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E)) := by
+        ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E)) := by
   intro inst E
-  have hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules j).obj
+  have hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules j).obj
       E.obj).IsQuasicoherent := E.property
   rw [DerivedCategory.isIso_iff]
   intro i
-  have hE' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules j).obj
+  have hE' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules j).obj
       ((DerivedCategory.TStructure.t.truncLE i).obj E.obj)).IsQuasicoherent :=
-    fun j ↦ isQuasicoherent_homology_truncLE (Spec R) E.obj hE i j
+    fun j ↦ isQuasicoherent_homology_truncLE (AlgebraicGeometry.Spec R) E.obj hE i j
   have hRG_ι : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).map
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).map
         ((DerivedCategory.TStructure.t.truncLEι i).app E.obj))) :=
     -- The derived category of the `𝒪_{Spec R}`-modules is named by `inst`, at the spelling
     -- `AlgebraicGeometry.Scheme.Modules`; [Stacks, Tag 08D4] asks for it at the spelling
     -- `SheafOfModules …`, which instance search will not cross, so `inst` is handed over by
     -- name and the crossing is left to unification.
-    @isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι (Spec R) _ _ _ inst _
-      (globalSectionsOver (𝟙 (Spec R)))
-      (inferInstanceAs (globalSectionsOver (𝟙 (Spec R))).Additive)
-      (derivedGlobalSectionsOver (𝟙 (Spec R)))
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec R)))
-      (derivedGlobalSectionsOver_isRightDerivedFunctor (𝟙 (Spec R))) E.obj hE i i le_rfl
+    @isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι (AlgebraicGeometry.Spec R) _ _ _ inst _
+      (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
+      (inferInstanceAs (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).Additive)
+      (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec R)))
+      (derivedGlobalSectionsOver_isRightDerivedFunctor (𝟙 (AlgebraicGeometry.Spec R))) E.obj hE i i le_rfl
   have hι := isIso_homology_truncLE E.obj i i le_rfl
   refine (isIso_homologyFunctor_map_counit_iff R _ i hRG_ι hι).1 ?_
   have := isIso_counit_app_truncGE_truncLE R E.obj i
-    (isQuasicoherent_homology_truncGE (Spec R) _ hE' i i)
+    (isQuasicoherent_homology_truncGE (AlgebraicGeometry.Spec R) _ hE' i i)
   have hRG : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).map
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).map
         ((DerivedCategory.TStructure.t.truncGEπ i).app
           ((DerivedCategory.TStructure.t.truncLE i).obj E.obj)))) := by
-    have h := isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero (Spec R)
-      (globalSectionsOver (𝟙 (Spec R))) (derivedGlobalSectionsOver (𝟙 (Spec R)))
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec R))) 1
+    have h := isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero (AlgebraicGeometry.Spec R)
+      (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))) (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec R))) 1
       (fun M hM p hp ↦
         isZero_rightDerivedPlus_globalSectionsOver R M hM p (by exact_mod_cast hp))
       ((DerivedCategory.TStructure.t.truncLE i).obj E.obj) hE' i i le_rfl
@@ -332,3 +334,4 @@ theorem derivedTildeGlobalSectionsAdjunction_counit_isIso (R : CommRingCat.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

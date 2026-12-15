@@ -30,13 +30,15 @@ when `ε` is one.
 * [Stacks Project, Tag 08QT](https://stacks.math.columbia.edu/tag/08QT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The tower attached to a resolution -/
 
@@ -376,3 +378,4 @@ end Fibration
 end CommAlgCat
 
 end
+end Stacks

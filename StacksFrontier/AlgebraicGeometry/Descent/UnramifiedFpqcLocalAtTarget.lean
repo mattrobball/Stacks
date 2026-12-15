@@ -39,6 +39,7 @@ unramifiedness that property is the conjunction of formal unramifiedness and fin
 * [Stacks Project, Tag 02VM](https://stacks.math.columbia.edu/tag/02VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -46,12 +47,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02HE** read as an identity of morphism properties: unramifiedness is
 the conjunction of local finite type and formal unramifiedness. -/
 theorem unramified_eq_locallyOfFiniteType_inf_formallyUnramified :
-    (@Unramified : MorphismProperty Scheme.{u})
-      = (@LocallyOfFiniteType ⊓ @FormallyUnramified : MorphismProperty Scheme.{u}) :=
+    (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      = (@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.ext _ _ fun _ _ f =>
     unramified_iff_locallyOfFiniteType_and_formallyUnramified f
 
@@ -59,18 +61,19 @@ theorem unramified_eq_locallyOfFiniteType_inf_formallyUnramified :
 flat quasi-compact morphism is unramified, then so is the morphism. -/
 @[ega "IV 17.7.3" "(i), (ii)"]
 instance unramified_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@Unramified : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    MorphismProperty.DescendsAlong (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   rw [unramified_eq_locallyOfFiniteType_inf_formallyUnramified]
   exact MorphismProperty.DescendsAlong.inf
 
 /-- Unramifiedness of morphisms of schemes is Zariski local on the target. -/
 instance unramified_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget (@Unramified.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@Unramified.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
     (Q := fun {R T : Type u} [CommRing R] [CommRing T] (g : R →+* T) =>
       g.FormallyUnramified ∧ g.FiniteType)
 
 end AlgebraicGeometry
 
 end
+end Stacks

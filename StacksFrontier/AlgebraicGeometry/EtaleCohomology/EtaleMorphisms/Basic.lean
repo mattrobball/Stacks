@@ -28,7 +28,7 @@ A standard étale algebra is presented as a localization of `A[x]/(f)` at `g` wi
 @[expose] public section
 
 add_to_stacks 03PE "étale at a prime implies locally standard étale"
-  Algebra.exists_isStandardEtale_of_exists_etale
+  Stacks.Algebra.exists_isStandardEtale_of_exists_etale
 
 add_to_stacks 03PE "standard étale implies étale" Algebra.instEtaleOfIsStandardEtale
 add_to_sga "4½ Arcata 2.1.1" "special case" Algebra.instEtaleOfIsStandardEtale

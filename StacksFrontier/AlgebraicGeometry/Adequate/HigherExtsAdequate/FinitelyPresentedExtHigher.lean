@@ -31,9 +31,10 @@ adequate and `M̲` is adequate, so `Ext¹(ker d̲, M̲) = 0` by Tag 06V7, in the
 * [Stacks Project, Tag 06ZG](https://stacks.math.columbia.edu/tag/06ZG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u w
 
@@ -101,8 +102,8 @@ private theorem subsingleton_zExt_moduleExtension_add_three [Module.FinitePresen
     (k : ℕ)
     (hL : ∀ L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A),
         IsLinearlyAdequate (𝟭 _) L →
-      Subsingleton (Abelian.zExt L (moduleExtension.{max u v w, v} A M) ((k : ℤ) + 1))) :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+      Subsingleton (CategoryTheory.Abelian.zExt L (moduleExtension.{max u v w, v} A M) ((k : ℤ) + 1))) :
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
       (moduleExtension.{max u v w, v} A M) ((k : ℤ) + 3)) := by
   let _ : HasExt.{max (u + 1) (v + 1) (w + 1)}
       (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) :=
@@ -129,7 +130,7 @@ in the category of module-valued functors on the commutative `A`-algebras. -/
 @[stacks 06ZG "degree 3, by a double dimension shift to Ext¹ out of a linearly adequate \
 functor, which vanishes by Tag 06V7"]
 theorem subsingleton_zExt_moduleExtension_three [Module.FinitePresentation A P] :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
       (moduleExtension.{max u v w, v} A M) 3) := by
   simpa using subsingleton_zExt_moduleExtension_add_three A M P 0 fun L hL => by
     simpa using subsingleton_zExt_one_of_isLinearlyAdequate.{u, v, w} A L
@@ -142,9 +143,9 @@ is degree `k + 1` out of the kernel of a finite free presentation, by
 theorem subsingleton_zExt_moduleExtension_of_linearlyAdequate [Module.FinitePresentation A P]
     (hL : ∀ L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A),
         IsLinearlyAdequate (𝟭 _) L →
-      ∀ k : ℕ, Subsingleton (Abelian.zExt L (moduleExtension.{max u v w, v} A M) (k + 1)))
+      ∀ k : ℕ, Subsingleton (CategoryTheory.Abelian.zExt L (moduleExtension.{max u v w, v} A M) (k + 1)))
     (i : ℤ) (hi : 0 < i) :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
       (moduleExtension.{max u v w, v} A M) i) := by
   obtain ⟨k, rfl⟩ | rfl | rfl : (∃ k : ℕ, i = (k : ℤ) + 3) ∨ i = 1 ∨ i = 2 := by
     rcases (show i = 1 ∨ i = 2 ∨ 3 ≤ i by omega) with h | h | h
@@ -222,3 +223,4 @@ end DualUnit
 end AdequateFunctor
 
 end
+end Stacks

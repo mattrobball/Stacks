@@ -50,13 +50,15 @@ are variables, and the lemma is applied with every such object unified from the 
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The conjugation step of the pasting law in an arbitrary category: if isomorphisms `M`, `M₁`,
 `M₂` paste along `T` and `T'`, then so do their conjugates `N`, `N₁`, `N₂` by the
@@ -97,7 +99,7 @@ private theorem paste_unit {𝒳₀ 𝒳₁ 𝒳₂ : Type*} [Category 𝒳₀] 
   subst hb₁ hb₂ hb hgen
   simp [reassoc_of% hnat, hU]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X₀ X₁ X₂ Y₀ Y₁ Y₂ : AlgebraicSpaces B S hS} {π₀ : Y₀ ⟶ X₀} {π₁ : Y₁ ⟶ X₁} {π₂ : Y₂ ⟶ X₂}
   {g₁ : X₁ ⟶ X₀} {g₁' : Y₁ ⟶ Y₀} {g₂ : X₂ ⟶ X₁} {g₂' : Y₂ ⟶ Y₁}
 
@@ -107,8 +109,8 @@ private theorem moduleAffineBaseChangeIso_hom_paste
     {k : X₂ ⟶ X₀} {k' : Y₂ ⟶ Y₀} (hk : g₂ ≫ g₁ = k) (hk' : g₂' ≫ g₁' = k')
     (sq : IsPullback k' π₂ π₀ k)
     (hπa₀ : IsAffineHom B S hS π₀.hom) (hπa₁ : IsAffineHom B S hS π₁.hom)
-    (F : Modules.{u, u} B S hS Y₀.obj Y₀.property) (hF : F.IsQuasicoherentOnSite)
-    (hF' : ((modulePullback B S hS g₁').obj F).IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS Y₀.obj Y₀.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g₁').obj F))) :
     (moduleAffineBaseChangeIso sq hπa₀ F hF).hom =
       (modulePullbackTriangle B S hS hk).hom.app ((modulePushforward B S hS π₀).obj F) ≫
         (modulePullback B S hS g₂).map (moduleAffineBaseChangeIso sq₁ hπa₀ F hF).hom ≫
@@ -126,7 +128,7 @@ private theorem smallBaseChangeModuleAffineBaseChangeIso_eq {X Y X' Y' : Algebra
     {π : Y ⟶ X} {g : X' ⟶ X} {π' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g' π' π g)
     (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
     (hπ' : yoneda.relativelyRepresentable π'.hom) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' F hF =
       (modulePullback B S hS g).mapIso ((modulePushforwardChartIso B S hS π hπ).app F).symm ≪≫
         moduleAffineBaseChangeIso sq hπa F hF ≪≫
@@ -147,8 +149,8 @@ theorem smallBaseChangeModuleAffineBaseChangeIso_hom_paste
     (hπa₀ : IsAffineHom B S hS π₀.hom) (hπa₁ : IsAffineHom B S hS π₁.hom)
     (hπ₀ : yoneda.relativelyRepresentable π₀.hom) (hπ₁ : yoneda.relativelyRepresentable π₁.hom)
     (hπ₂ : yoneda.relativelyRepresentable π₂.hom) (F : Modules.{u, u} B S hS Y₀.obj Y₀.property)
-    (hF : F.IsQuasicoherentOnSite)
-    (hF' : ((modulePullback B S hS g₁').obj F).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g₁').obj F))) :
     (smallBaseChangeModuleAffineBaseChangeIso sq hπa₀ hπ₀ hπ₂ F hF).hom =
       (modulePullbackTriangle B S hS hk).hom.app
           ((smallBaseChangeModulePushforward.{u, u} B S hS π₀ hπ₀).obj F) ≫
@@ -226,20 +228,20 @@ theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_paste
         (modulePullback B S hS g₂).map
           (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq₁ hπa₀ hπ₀ hπ₁).hom ≫
         (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq₂ hπa₁ hπ₁ hπ₂).hom := by
-  have hF' : ((modulePullback B S hS g₁').obj
-      (SheafOfModules.unit (structureRingSheaf B S hS Y₀))).IsQuasicoherentOnSite :=
+  have hF' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g₁').obj
+      (SheafOfModules.unit (structureRingSheaf B S hS Y₀)))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (modulePullbackUnitIso B S hS g₁').symm
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   have hgen := smallBaseChangeModuleAffineBaseChangeIso_hom_paste sq₁ sq₂ hk hk' sq hπa₀ hπa₁
     hπ₀ hπ₁ hπ₂ (SheafOfModules.unit (structureRingSheaf B S hS Y₀))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hF'
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hF'
   have hb := modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq hπa₀ hπ₀ hπ₂
   have hb₁ := modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq₁ hπa₀ hπ₀ hπ₁
   have hb₂ := modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq₂ hπa₁ hπ₁ hπ₂
   have hnat := smallBaseChangeModuleAffineBaseChangeIso_hom_naturality sq₂ hπa₁ hπ₁ hπ₂
     (F := (modulePullback B S hS g₁').obj (SheafOfModules.unit (structureRingSheaf B S hS Y₀)))
     (G := SheafOfModules.unit (structureRingSheaf B S hS Y₁)) hF'
-    (SheafOfModules.isQuasicoherentOnSite_unit _) (modulePullbackUnitIso B S hS g₁').hom
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) (modulePullbackUnitIso B S hS g₁').hom
   refine paste_unit (modulePullbackTriangle B S hS hk) (n₁ := ?n₁) (p₁ := ?p₁) (n₂ := ?n₂)
     (p₂ := ?p₂) (n₂' := ?n₂') (r := ?r) (nout := ?nout) (qk := ?qk) (m := ?m)
     (A₀ := ?A₀) (V₁ := ?V₁) (V₁' := ?V₁') (R₁ := ?R₁) (R₂ := ?R₂) (R₃ := ?R₃) (R₄ := ?R₄)
@@ -260,3 +262,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

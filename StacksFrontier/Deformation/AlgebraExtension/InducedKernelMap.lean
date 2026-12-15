@@ -33,7 +33,8 @@ along the induced map exactly when `φ` is the induced map.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -210,3 +211,4 @@ noncomputable def mapAlongOfEq {φ : M ⟶ N} (ha : P.algebraMap ≫ h = Q.algeb
 end MapAlong
 
 end Deformation.AlgebraExtension
+end Stacks

@@ -5,6 +5,7 @@ public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
 public import StacksFrontier.AlgebraicGeometry.Modules.SpecFieldModules
 public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.PullbackPushforwardAdjunction
 
+namespace Stacks
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 /-!
@@ -48,10 +49,11 @@ and transporting along the two factorizations of the homology functors through `
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ u
 
@@ -85,7 +87,7 @@ functors of degreewise pullback followed by localization, so they are canonicall
 
 The two models of the derived categories are binders rather than the file's pinned
 `HasDerivedCategory.standard`: nothing in the argument looks at the model. -/
-public def derivedPullbackMapDerivedIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+public def derivedPullbackMapDerivedIso {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     [HasDerivedCategory.{w₁} (SheafOfModules.{u} (structureSheafRing X))]
     [HasDerivedCategory.{w₂} (SheafOfModules.{u} (structureSheafRing Y))]
     [PreservesFiniteLimits (modulePullback f)] [PreservesFiniteColimits (modulePullback f)]
@@ -110,26 +112,26 @@ include hR hS in
 /-- Degreewise pullback along a morphism of spectra of fields is left exact, in the
 ringed-space spelling that the derived machinery of Tag 079W consumes. -/
 public theorem preservesFiniteLimits_modulePullback_SpecMap :
-    PreservesFiniteLimits (modulePullback (Spec.map φ).toLRSHom.toShHom) :=
+    PreservesFiniteLimits (modulePullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom) :=
   preservesFiniteLimits_pullback hR hS φ
 
 /-- Degreewise pullback along a morphism of spectra of fields is right exact. -/
 public theorem preservesFiniteColimits_modulePullback_SpecMap :
-    PreservesFiniteColimits (modulePullback (Spec.map φ).toLRSHom.toShHom) :=
+    PreservesFiniteColimits (modulePullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom) :=
   preservesFiniteColimits_pullback φ
 
 include hR hS in
 /-- **The derived pullback along a morphism of spectra of fields exists.**  Degreewise pullback
 is exact, so the class of all complexes is a resolving datum for it. -/
 public theorem hasLeftDerivedFunctor_pullbackOnHomotopy_SpecMap :
-    (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy (Spec.map
+    (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy (AlgebraicGeometry.Spec.map
       φ).toLRSHom.toShHom).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
-        (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) (ComplexShape.up ℤ)) :=
+        (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) (ComplexShape.up ℤ)) :=
   have := preservesFiniteLimits_modulePullback_SpecMap hR hS φ
   have := preservesFiniteColimits_modulePullback_SpecMap φ
   pullbackOnHomotopy_hasLeftDerivedFunctor_of_exact
-    (Spec.map φ).toLRSHom.toShHom
+    (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom
 
 include hR hS in
 /-- **The dimension of the homology of a derived fibre is unchanged under extension of the
@@ -137,36 +139,36 @@ field.**  For a homomorphism of fields `R ⟶ S`, the `i`-th homology of the der
 the same dimension over `S` as the `i`-th homology has over `R`.  This is the fibrewise input
 to the base-change formula of Tag 0BDI. -/
 public theorem finrank_derivedPullback
-    [(Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy (Spec.map
+    [(Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy (AlgebraicGeometry.Spec.map
       φ).toLRSHom.toShHom).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
-        (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) (ComplexShape.up ℤ))]
-    (E : DerivedCategory (Spec R).Modules) (i : ℤ) :
-    Module.finrank S ((moduleSpecΓFunctor (R := S)).obj
-        ((DerivedCategory.homologyFunctor (Spec S).Modules i).obj
-          ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback (Spec.map
+        (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) (ComplexShape.up ℤ))]
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules) (i : ℤ) :
+    Module.finrank S ((AlgebraicGeometry.moduleSpecΓFunctor (R := S)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules i).obj
+          ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback (AlgebraicGeometry.Spec.map
             φ).toLRSHom.toShHom).obj E))) =
-      Module.finrank R ((moduleSpecΓFunctor (R := R)).obj
-        ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj E)) := by
+      Module.finrank R ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj E)) := by
   have hlim := preservesFiniteLimits_modulePullback_SpecMap hR hS φ
   have hcolim := preservesFiniteColimits_modulePullback_SpecMap φ
-  let Eκ := (DerivedCategory.homologyFunctor (Spec R).Modules i).obj E
-  let eD := derivedPullbackMapDerivedIso (Spec.map φ).toLRSHom.toShHom
-  let FF : (Spec R).Modules ⥤ (Spec S).Modules :=
-    modulePullback (Spec.map φ).toLRSHom.toShHom
+  let Eκ := (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj E
+  let eD := derivedPullbackMapDerivedIso (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom
+  let FF : (AlgebraicGeometry.Spec R).Modules ⥤ (AlgebraicGeometry.Spec S).Modules :=
+    modulePullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom
   have hadd : FF.Additive := modulePullback_additive _
   have hlim' : PreservesFiniteLimits FF := hlim
   have hcolim' : PreservesFiniteColimits FF := hcolim
   let eF := derivedHomologyMapIso FF E i
-  let eΓ : (moduleSpecΓFunctor (R := S)).obj
-      ((DerivedCategory.homologyFunctor (Spec S).Modules i).obj
-        ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback (Spec.map
+  let eΓ : (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).obj
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules i).obj
+        ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback (AlgebraicGeometry.Spec.map
           φ).toLRSHom.toShHom).obj E)) ≅
       (ModuleCat.extendScalars (CommRingCat.Hom.hom φ)).obj
-        ((moduleSpecΓFunctor (R := R)).obj Eκ) :=
-    (moduleSpecΓFunctor (R := S)).mapIso
-        ((DerivedCategory.homologyFunctor (Spec S).Modules i).mapIso (eD.app E)) ≪≫
-      (moduleSpecΓFunctor (R := S)).mapIso eF.symm ≪≫
+        ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj Eκ) :=
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).mapIso
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec S).Modules i).mapIso (eD.app E)) ≪≫
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).mapIso eF.symm ≪≫
       pullbackSectionsIso hR φ Eκ
   exact eΓ.toLinearEquiv.finrank_eq.trans (finrank_extendScalars hR hS φ _)
 
@@ -177,3 +179,4 @@ end SpecField
 end AlgebraicGeometry
 
 end
+end Stacks

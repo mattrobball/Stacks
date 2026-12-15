@@ -53,7 +53,8 @@ t-structure. Both inductions are fed by part (2) of Stacks 0655.
 * [Stacks Project, Tag 066I](https://stacks.math.columbia.edu/tag/066I)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open ComplexShape HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
@@ -395,3 +396,4 @@ theorem hasTorAmplitudeIn_of_cohomology (R : Type) [CommRing R]
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

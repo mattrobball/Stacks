@@ -48,58 +48,61 @@ tower's henselization are re-exported as instances for `henselizationRing`, so t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The étale local ring of `S` at a geometric point `s`: the stalk at `s` of the structure
 sheaf of the small étale site of `S`. -/
 @[stacks 03PS "part (1)",
   sga "7 I 0.0.4" "strict henselization",
   sga "4 VIII 4.3" "strictly local ring"]
-public abbrev etaleLocalRing (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public abbrev etaleLocalRing (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) : RingCat.{u} :=
   etaleStalk B S hS s (SmallEtale.structureSheaf B S hS).obj
 
 /-- The chosen henselization tower of the local ring of `S` at a point `x`, taken over the
 separable closure of its residue field. -/
-public abbrev localHenselizationTower (S : Scheme.{u}) (x : S) :=
-  henselizationTower (S.presheaf.stalk x)
+public abbrev localHenselizationTower (S : AlgebraicGeometry.Scheme.{u}) (x : S) :=
+  IsLocalRing.henselizationTower (S.presheaf.stalk x)
     (SeparableClosure (ResidueField (S.presheaf.stalk x)))
 
 /-- The henselization of the local ring of `S` at a point `x`. -/
 @[stacks 03PS "part (2)"]
-public abbrev henselizationRing (S : Scheme.{u}) (x : S) : Type u :=
+public abbrev henselizationRing (S : AlgebraicGeometry.Scheme.{u}) (x : S) : Type u :=
   (localHenselizationTower S x).henselization
 
 /-- The henselization of a local ring of a scheme is a commutative ring. -/
-public instance henselizationRingCommRing (S : Scheme.{u}) (x : S) :
+public instance henselizationRingCommRing (S : AlgebraicGeometry.Scheme.{u}) (x : S) :
     CommRing (henselizationRing S x) :=
-  HenselizationTower.instCommRingHenselization (localHenselizationTower S x)
+  IsLocalRing.HenselizationTower.instCommRingHenselization (localHenselizationTower S x)
 
 /-- The henselization of a local ring of a scheme is local. -/
-public instance henselizationRingIsLocalRing (S : Scheme.{u}) (x : S) :
+public instance henselizationRingIsLocalRing (S : AlgebraicGeometry.Scheme.{u}) (x : S) :
     IsLocalRing (henselizationRing S x) :=
-  HenselizationTower.instIsLocalRingHenselization (localHenselizationTower S x)
+  IsLocalRing.HenselizationTower.instIsLocalRingHenselization (localHenselizationTower S x)
 
 /-- The henselization of a local ring of a scheme is an algebra over that local ring. -/
-public instance henselizationRingAlgebra (S : Scheme.{u}) (x : S) :
+public instance henselizationRingAlgebra (S : AlgebraicGeometry.Scheme.{u}) (x : S) :
     Algebra (S.presheaf.stalk x) (henselizationRing S x) :=
-  HenselizationTower.instAlgebraHenselization (localHenselizationTower S x)
+  IsLocalRing.HenselizationTower.instAlgebraHenselization (localHenselizationTower S x)
 
 /-- The henselization of a scheme at an ordinary point: the spectrum of the henselization of
 its local ring. -/
 @[stacks 03PS "part (4)"]
-public abbrev henselization (S : Scheme.{u}) (x : S) : Scheme.{u} :=
-  Spec (.of (henselizationRing S x))
+public abbrev henselization (S : AlgebraicGeometry.Scheme.{u}) (x : S) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (henselizationRing S x))
 
 /-- The canonical morphism from the henselization of `S` at `x` to `S`, the spectrum of the
 canonical map `𝒪_{S,x} → 𝒪_{S,x}ʰ` followed by the canonical morphism from the local scheme
 at `x`. -/
-public def henselizationToBase (S : Scheme.{u}) (x : S) : henselization S x ⟶ S :=
-  Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk x)
+public def henselizationToBase (S : AlgebraicGeometry.Scheme.{u}) (x : S) : henselization S x ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk x)
     (henselizationRing S x))) ≫ S.fromSpecStalk x
 
 end AlgebraicGeometry
+end Stacks

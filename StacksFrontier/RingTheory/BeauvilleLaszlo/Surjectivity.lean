@@ -50,13 +50,14 @@ identified by `Ideal.map_pow` and `Ideal.map_span`.
 * [Stacks Project, Tag 0F9P](https://stacks.math.columbia.edu/tag/0F9P)
 -/
 
+namespace Stacks
 universe u v w x
 
 @[expose] public section
 
 namespace BeauvilleLaszlo
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A ring map `φ : R → R'` and an element `f : R` form a **glueing pair** when `φ` induces an
 isomorphism `R/fⁿR → R'/fⁿR'` for every `n > 0` and the Beauville--Laszlo sequence
@@ -194,3 +195,4 @@ lemma surjective_of_baseChange_and_awayMap_surjective
 end BeauvilleLaszlo
 
 end
+end Stacks

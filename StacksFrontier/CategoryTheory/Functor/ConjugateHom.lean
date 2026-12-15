@@ -42,9 +42,11 @@ then matches the consumer's goal with no unfolding, which matters when the categ
 are expensive to compare.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₀ : Type*} {D₁ : Type*} {D₂ : Type*}
   [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
@@ -58,13 +60,13 @@ def conjHom {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P�
 /-- **The unit law for conjugation.**  Conjugating by a comparison that is whiskering `P` with
 an isomorphism `𝟭 ≅ L` is the identity. -/
 theorem conjHom_id {P : C ⥤ D₁} {L : D₁ ⥤ D₁} (γ : 𝟭 D₁ ≅ L) (e : P ≅ P ⋙ L)
-    (hfac : e = (rightUnitor P).symm ≪≫ isoWhiskerLeft P γ) {M N : C}
+    (hfac : e = (CategoryTheory.Functor.rightUnitor P).symm ≪≫ CategoryTheory.Functor.isoWhiskerLeft P γ) {M N : C}
     (α : P.obj M ⟶ P.obj N) : conjHom e α = α := by
   subst hfac
-  simp only [conjHom, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
-    NatTrans.comp_app, isoWhiskerLeft_hom, isoWhiskerLeft_inv, whiskerLeft_app,
-    rightUnitor_hom_app, rightUnitor_inv_app, Category.id_comp]
-  rw [← Category.assoc, ← γ.hom.naturality α]
+  simp only [conjHom, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.symm_inv,
+    CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.isoWhiskerLeft_hom, CategoryTheory.Functor.isoWhiskerLeft_inv, CategoryTheory.Functor.whiskerLeft_app,
+    CategoryTheory.Functor.rightUnitor_hom_app, CategoryTheory.Functor.rightUnitor_inv_app, CategoryTheory.Category.id_comp]
+  rw [← CategoryTheory.Category.assoc, ← γ.hom.naturality α]
   simp
 
 /-- **The composition law for conjugation.**  If the comparison `c : P₂ ≅ P₀ ⋙ L` factors
@@ -73,15 +75,15 @@ through comparisons `c₁ : P₁ ≅ P₀ ⋙ L₁` and `c₂ : P₂ ≅ P₁ �
 theorem conjHom_comp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂}
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L) (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm)
+    (hfac : c = (c₂ ≪≫ CategoryTheory.Functor.isoWhiskerRight c₁ L₂ ≪≫ CategoryTheory.Functor.associator P₀ L₁ L₂) ≪≫
+      (CategoryTheory.Functor.isoWhiskerLeft P₀ τ).symm)
     {M N : C} (α : P₀.obj M ⟶ P₀.obj N) :
     conjHom c α = conjHom c₂ (conjHom c₁ α) := by
   subst hfac
-  simp only [conjHom, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
-    NatTrans.comp_app, isoWhiskerRight_hom, isoWhiskerRight_inv, whiskerRight_app,
-    isoWhiskerLeft_hom, isoWhiskerLeft_inv, whiskerLeft_app, associator_hom_app,
-    associator_inv_app, Category.id_comp, Category.assoc, Functor.map_comp]
+  simp only [conjHom, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.symm_inv,
+    CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.isoWhiskerRight_hom, CategoryTheory.Functor.isoWhiskerRight_inv, CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Functor.isoWhiskerLeft_hom, CategoryTheory.Functor.isoWhiskerLeft_inv, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.associator_hom_app,
+    CategoryTheory.Functor.associator_inv_app, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, CategoryTheory.Functor.map_comp]
   rw [← reassoc_of% (τ.inv.naturality α)]
   simp
 
@@ -90,7 +92,7 @@ the comparison itself. -/
 theorem conjHom_isoWhiskerLeft {C' : Type*} [Category* C'] (Q : C' ⥤ C)
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P₂ ≅ P₁ ⋙ L) {M N : C'}
     (α : (Q ⋙ P₁).obj M ⟶ (Q ⋙ P₁).obj N) :
-    conjHom (isoWhiskerLeft Q e ≪≫ (associator Q P₁ L).symm) α = conjHom e α := by
+    conjHom (CategoryTheory.Functor.isoWhiskerLeft Q e ≪≫ (CategoryTheory.Functor.associator Q P₁ L).symm) α = conjHom e α := by
   simp [conjHom]
 
 /-- Transport of a morphism between two values of `P` along an isomorphism `R ≅ P`: the case
@@ -112,16 +114,17 @@ def transportHomEquiv {P R : C ⥤ D₁} (u : R ≅ P) (M N : C) :
 conjugating and then transporting is transporting and then conjugating. -/
 theorem transportHom_conjHom {P₀ R₀ : C ⥤ D₁} {P₁ R₁ : C ⥤ D₂} {L : D₁ ⥤ D₂}
     (a : P₁ ≅ P₀ ⋙ L) (b : R₁ ≅ R₀ ⋙ L) (u₀ : R₀ ≅ P₀) (u₁ : R₁ ≅ P₁)
-    (h : u₁ ≪≫ a = b ≪≫ isoWhiskerRight u₀ L)
+    (h : u₁ ≪≫ a = b ≪≫ CategoryTheory.Functor.isoWhiskerRight u₀ L)
     {M N : C} (α : P₀.obj M ⟶ P₀.obj N) :
     transportHom u₁ (conjHom a α) = conjHom b (transportHom u₀ α) := by
-  have hM := NatTrans.congr_app (congrArg Iso.hom h) M
-  have hN := NatTrans.congr_app (congrArg Iso.inv h) N
-  simp only [Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app, isoWhiskerRight_hom,
-    isoWhiskerRight_inv, whiskerRight_app] at hM hN
-  simp only [transportHom, conjHom, Functor.id_map, Functor.map_comp, Category.assoc]
+  have hM := CategoryTheory.NatTrans.congr_app (congrArg CategoryTheory.Iso.hom h) M
+  have hN := CategoryTheory.NatTrans.congr_app (congrArg CategoryTheory.Iso.inv h) N
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.isoWhiskerRight_hom,
+    CategoryTheory.Functor.isoWhiskerRight_inv, CategoryTheory.Functor.whiskerRight_app] at hM hN
+  simp only [transportHom, conjHom, CategoryTheory.Functor.id_map, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [reassoc_of% hM, hN]
 
 end CategoryTheory.Functor
 
 end
+end Stacks

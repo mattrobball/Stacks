@@ -84,24 +84,24 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 This is the presheaf-level `PresheafOfModules.Submodule.homOfLE`; a morphism of sheaves of
 modules is a morphism of the underlying presheaves, so there is nothing further to check. -/
-public noncomputable def homOfLE {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
+public noncomputable def _root_.Stacks.Root.SheafOfModules.Submodule.homOfLE {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
     N₁.toSheafOfModules ⟶ N₂.toSheafOfModules :=
   ⟨PresheafOfModules.Submodule.homOfLE hle⟩
 
 @[simp]
-public lemma homOfLE_val {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
-    (homOfLE hle).val = PresheafOfModules.Submodule.homOfLE hle := rfl
+public lemma _root_.Stacks.Root.SheafOfModules.Submodule.homOfLE_val {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
+    (Stacks.Root.SheafOfModules.Submodule.homOfLE hle).val = PresheafOfModules.Submodule.homOfLE hle := rfl
 
 /-- The inclusion `N₁ ⟶ N₂` followed by the inclusion of `N₂` into `M` is the inclusion of
 `N₁` into `M`. -/
 @[simp]
-public lemma homOfLE_ι {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
-    homOfLE hle ≫ N₂.ι = N₁.ι :=
+public lemma _root_.Stacks.SheafOfModules.Submodule.homOfLE_ι {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
+    Stacks.Root.SheafOfModules.Submodule.homOfLE hle ≫ N₂.ι = N₁.ι :=
   Hom.ext (PresheafOfModules.Submodule.homOfLE_ι hle)
 
 /-- The inclusions between submodules of a sheaf of modules compose. -/
-public lemma homOfLE_comp {N₁ N₂ N₃ : M.Submodule} (h₁ : N₁ ≤ N₂) (h₂ : N₂ ≤ N₃) :
-    homOfLE h₁ ≫ homOfLE h₂ = homOfLE (h₁.trans h₂) := rfl
+public lemma _root_.Stacks.SheafOfModules.Submodule.homOfLE_comp {N₁ N₂ N₃ : M.Submodule} (h₁ : N₁ ≤ N₂) (h₂ : N₂ ≤ N₃) :
+    Stacks.Root.SheafOfModules.Submodule.homOfLE h₁ ≫ Stacks.Root.SheafOfModules.Submodule.homOfLE h₂ = Stacks.Root.SheafOfModules.Submodule.homOfLE (h₁.trans h₂) := rfl
 
 end SheafOfModules.Submodule
 
@@ -111,7 +111,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 `Scheme.Modules` is a `def`, so instance search does not unfold it to `SheafOfModules`; this
 transports Mathlib's `SheafOfModules.Submodule.instCompleteLattice` across that definition. -/
-public noncomputable instance instCompleteLatticeSubmodule {X : Scheme.{u}} {M : X.Modules} :
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instCompleteLatticeSubmodule {X : Scheme.{u}} {M : X.Modules} :
     CompleteLattice M.Submodule :=
   SheafOfModules.Submodule.instCompleteLattice
 
@@ -167,7 +167,7 @@ public lemma idealPowerMultiple_antitone (I : X.IdealSheafData) (M : X.Modules) 
 public noncomputable def idealPowerMultipleMap (I : X.IdealSheafData) (M : X.Modules) {n m : ℕ}
     (h : n ≤ m) :
     (idealPowerMultiple I m M).toSheafOfModules ⟶ (idealPowerMultiple I n M).toSheafOfModules :=
-  SheafOfModules.Submodule.homOfLE (idealPowerMultiple_antitone I M h)
+  Root.SheafOfModules.Submodule.homOfLE (idealPowerMultiple_antitone I M h)
 
 /-- The inclusion `I ^ m • M ⟶ I ^ n • M` followed by the inclusion of `I ^ n • M` into `M` is
 the inclusion of `I ^ m • M` into `M`. -/

@@ -36,7 +36,7 @@ given directly over `Λ[Γ]`, and its subgroup actions are restrictions of scala
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v w x
 

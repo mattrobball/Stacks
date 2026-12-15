@@ -27,13 +27,15 @@ This is the descent step used in the proof of Stacks 0GI5 to make the descended 
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **No point of a later stage maps into the image of a locally closed set** once no point of
 the limit does. Let `V = lim V_k` be a cofiltered limit of schemes with affine transition
@@ -44,40 +46,41 @@ The set `n(O ∩ K)` is the image of the quasi-compact scheme `C`, a closed subs
 subscheme `O` with support `O ∩ K`; emptiness of `C ×_{V_i} V` descends to a stage
 (`AlgebraicGeometry.exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app`). -/
 theorem exists_forall_notMem_image_inter_of_isLimit {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (c : Cone D) (hc : IsLimit c) (i : I) {N : Scheme.{u}} [IsLocallyNoetherian N]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (c : Cone D) (hc : IsLimit c) (i : I) {N : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian N]
     [CompactSpace N] (n : N ⟶ D.obj i) {O K : Set N} (hO : IsOpen O) (hK : IsClosed K)
     (h : ∀ v : c.pt, (c.π.app i).base v ∉ n.base '' (O ∩ K)) :
     ∃ (j : I) (F : j ⟶ i), ∀ v : D.obj j, (D.map F).base v ∉ n.base '' (O ∩ K) := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  have : IsNoetherian N := {}
+  have : AlgebraicGeometry.IsNoetherian N := {}
   let U : N.Opens := ⟨O, hO⟩
   obtain ⟨C, cl, hcl, hrange⟩ := exists_isClosedImmersion_range_eq (U.ι.base ⁻¹' K)
     (hK.preimage U.ι.base.hom.continuous)
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp
     (TopologicalSpace.NoetherianSpace.isCompact (U : Set N))
   have := hcl
-  have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace cl
+  have : CompactSpace C := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace cl
   let t : C ⟶ D.obj i := cl ≫ U.ι ≫ n
   have ht : Set.range t.base = n.base '' (O ∩ K) := by
     rw [show ⇑t.base = n.base ∘ U.ι.base ∘ cl.base from rfl, Set.range_comp, Set.range_comp,
-      hrange, Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι, Set.inter_comm K]
+      hrange, Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι, Set.inter_comm K]
     rfl
-  have hT : IsEmpty (pullback (c.π.app i) t : Scheme.{u}) := by
-    rw [Scheme.isEmpty_pullback_iff, ht, Set.disjoint_left]
+  have hT : IsEmpty (Limits.pullback (c.π.app i) t : AlgebraicGeometry.Scheme.{u}) := by
+    rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, ht, Set.disjoint_left]
     rintro _ ⟨v, rfl⟩
     exact h v
   obtain ⟨j, F, hF⟩ := exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app D c hc i t hT
-  rw [Scheme.isEmpty_pullback_iff, ht, Set.disjoint_left] at hF
+  rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, ht, Set.disjoint_left] at hF
   exact ⟨j, F, fun v => hF ⟨v, rfl⟩⟩
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **No point of a later stage maps into the image of a locally closed set of a quasi-compact
 algebraic space locally of finite type over a Noetherian stage**, once no point of the limit
@@ -92,8 +95,8 @@ inverse image of `O ∩ K` is `|q|(O ∩ K)`, and the scheme statement
 theorem exists_stage_forall_notMem_image_inter_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) (i : I)
-    (hEi : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) (i : I)
+    (hEi : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsQuasiCompactSpace B S hS Y)
     (q : Y ⟶ yoneda.obj (E.obj i)) (hq : IsLocallyOfFiniteType B S hS q)
     {O K : Set (points B S hS Y)} (hO : IsOpen O) (hK : IsClosed K)
@@ -102,20 +105,20 @@ theorem exists_stage_forall_notMem_image_inter_of_isLimit
     ∃ (j : I) (F : j ⟶ i), ∀ v : points B S hS (yoneda.obj (E.obj j)),
       pointsMap B S hS _ (yoneda.map (E.map F)) v ∉ pointsMap B S hS Y q '' (O ∩ K) := by
   let T := BigFppfOver.toScheme B S hS
-  have : ∀ i, IsAffine ((E ⋙ T).obj i) := hE
+  have : ∀ i, AlgebraicGeometry.IsAffine ((E ⋙ T).obj i) := hE
   have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((E ⋙ T).map f) := fun f =>
-    isAffineHom_of_isAffine _
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   obtain ⟨N, n, hNc, hnsurj, hnet⟩ := hY
   have hnet' := hnet N (yoneda.map (𝟙 N)) (presheaf_yoneda_map_id_etale B S hS N)
   rw [CategoryTheory.Functor.map_id, Category.id_comp] at hnet'
   let n₀ : N ⟶ E.obj i := yoneda.preimage (n ≫ q)
   have hn₀ : yoneda.map n₀ = n ≫ q := yoneda.map_preimage _
-  have hlft : LocallyOfFiniteType (T.map n₀) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (T.map n₀) :=
     hq N (E.obj i) n (yoneda.map (𝟙 (E.obj i))) n₀ hnet'
       (presheaf_yoneda_map_id_etale B S hS (E.obj i))
       (by rw [CategoryTheory.Functor.map_id, Category.comp_id, hn₀])
   have := hEi
-  have : IsLocallyNoetherian (T.obj N) := LocallyOfFiniteType.isLocallyNoetherian (T.map n₀)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj N) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map n₀)
   have : CompactSpace (T.obj N) := hNc
   let φ := schemePointsHomeomorph B S hS N
   let O' : Set (T.obj N) := φ.symm ⁻¹' (pointsMap B S hS _ n ⁻¹' O)
@@ -157,3 +160,4 @@ theorem exists_stage_forall_notMem_image_inter_of_isLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

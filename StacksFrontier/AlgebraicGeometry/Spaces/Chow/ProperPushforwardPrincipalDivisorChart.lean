@@ -12,13 +12,15 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Chow.GenericFibreFieldPush
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -150,3 +152,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

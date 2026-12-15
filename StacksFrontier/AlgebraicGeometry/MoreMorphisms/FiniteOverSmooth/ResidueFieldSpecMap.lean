@@ -47,61 +47,64 @@ and the proof is conducted with `change` and `exact`, which run at default trans
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field map of a morphism of affine schemes.** For a ring homomorphism
 `φ : R ⟶ S` and a prime `𝔮 ⊂ S`, the map `κ(Spec φ 𝔮) ⟶ κ(𝔮)` of residue fields of schemes
 induced by `Spec φ` agrees with the map `κ(φ⁻¹(𝔮)) → κ(𝔮)` of residue fields of ideals, under
 the canonical isomorphisms of `Scheme.Spec.residueFieldIso`. -/
 theorem residueFieldMap_specMap {R S : CommRingCat.{u}} (φ : R ⟶ S) (q : PrimeSpectrum S) :
-    (Spec.map φ).residueFieldMap q =
-      (Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom ≫
+    (AlgebraicGeometry.Spec.map φ).residueFieldMap q =
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom ≫
         CommRingCat.ofHom
           (Ideal.ResidueField.map (PrimeSpectrum.comap φ.hom q).asIdeal q.asIdeal φ.hom rfl) ≫
-        (Scheme.Spec.residueFieldIso S q).inv := by
-  let : IsLocalRing ((Spec S).presheaf.stalk q) := (Spec S).toLocallyRingedSpace.isLocalRing q
-  let : IsLocalRing ((Spec R).presheaf.stalk ((Spec.map φ).base q)) :=
-    (Spec R).toLocallyRingedSpace.isLocalRing _
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).inv := by
+  let : IsLocalRing ((AlgebraicGeometry.Spec S).presheaf.stalk q) := (AlgebraicGeometry.Spec S).toLocallyRingedSpace.isLocalRing q
+  let : IsLocalRing ((AlgebraicGeometry.Spec R).presheaf.stalk ((AlgebraicGeometry.Spec.map φ).base q)) :=
+    (AlgebraicGeometry.Spec R).toLocallyRingedSpace.isLocalRing _
   apply CommRingCat.hom_ext
   ext z
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective z
-  change IsLocalRing.residue _ ((Spec.map φ).stalkMap q w) =
-    IsLocalRing.residue _ ((Spec.stalkIso S q).inv.hom
+  change IsLocalRing.residue _ ((AlgebraicGeometry.Spec.map φ).stalkMap q w) =
+    IsLocalRing.residue _ ((AlgebraicGeometry.Spec.stalkIso S q).inv.hom
       (Localization.localRingHom (PrimeSpectrum.comap φ.hom q).asIdeal q.asIdeal φ.hom rfl
-        ((Spec.stalkIso R (PrimeSpectrum.comap φ.hom q)).hom.hom w)))
-  exact congrArg (IsLocalRing.residue _) (Scheme.localRingHom_comp_stalkIso_apply φ q w).symm
+        ((AlgebraicGeometry.Spec.stalkIso R (PrimeSpectrum.comap φ.hom q)).hom.hom w)))
+  exact congrArg (IsLocalRing.residue _) (AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso_apply φ q w).symm
 
 /-- The elementwise form of `AlgebraicGeometry.residueFieldMap_specMap`: the canonical
 isomorphisms of `Scheme.Spec.residueFieldIso` intertwine the residue field map of `Spec φ` with
 `Ideal.ResidueField.map`. -/
 theorem residueFieldMap_specMap_apply {R S : CommRingCat.{u}} (φ : R ⟶ S) (q : PrimeSpectrum S)
-    (z : (Spec R).residueField ((Spec.map φ).base q)) :
-    (Scheme.Spec.residueFieldIso S q).hom ((Spec.map φ).residueFieldMap q z) =
+    (z : (AlgebraicGeometry.Spec R).residueField ((AlgebraicGeometry.Spec.map φ).base q)) :
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom ((AlgebraicGeometry.Spec.map φ).residueFieldMap q z) =
       Ideal.ResidueField.map (PrimeSpectrum.comap φ.hom q).asIdeal q.asIdeal φ.hom rfl
-        ((Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom z) := by
-  have h : (Spec.map φ).residueFieldMap q z =
-      (Scheme.Spec.residueFieldIso S q).inv
+        ((AlgebraicGeometry.Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom z) := by
+  have h : (AlgebraicGeometry.Spec.map φ).residueFieldMap q z =
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).inv
         (Ideal.ResidueField.map (PrimeSpectrum.comap φ.hom q).asIdeal q.asIdeal φ.hom rfl
-          ((Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom z)) :=
+          ((AlgebraicGeometry.Scheme.Spec.residueFieldIso R (PrimeSpectrum.comap φ.hom q)).hom z)) :=
     congrArg (fun m : _ ⟶ _ => CommRingCat.Hom.hom m z) (residueFieldMap_specMap φ q)
   rw [h]
-  exact (Scheme.Spec.residueFieldIso S q).inv_hom_id_apply _
+  exact (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).inv_hom_id_apply _
 
 /-- `AlgebraicGeometry.residueFieldMap_specMap_apply` with the point of `Spec R` and the prime
 below presented separately, as they are at a call site: `𝔭` is any prime contracting from `𝔮`,
 and the point of `Spec R` below `𝔮` is identified with it by `hpt`. -/
 theorem residueFieldMap_specMap_apply_of_eq {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (p : PrimeSpectrum R) (q : PrimeSpectrum S) (hp : p.asIdeal = q.asIdeal.comap φ.hom)
-    (hpt : (Spec.map φ).base q = p) (z : (Spec R).residueField p) :
-    (Scheme.Spec.residueFieldIso S q).hom
-        ((Spec.map φ).residueFieldMap q (((Spec R).residueFieldCongr hpt).inv z)) =
+    (hpt : (AlgebraicGeometry.Spec.map φ).base q = p) (z : (AlgebraicGeometry.Spec R).residueField p) :
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom
+        ((AlgebraicGeometry.Spec.map φ).residueFieldMap q (((AlgebraicGeometry.Spec R).residueFieldCongr hpt).inv z)) =
       Ideal.ResidueField.map p.asIdeal q.asIdeal φ.hom hp
-        ((Scheme.Spec.residueFieldIso R p).hom z) := by
+        ((AlgebraicGeometry.Scheme.Spec.residueFieldIso R p).hom z) := by
   obtain rfl : p = PrimeSpectrum.comap φ.hom q := PrimeSpectrum.ext hp
   exact residueFieldMap_specMap_apply φ q z
 
 end AlgebraicGeometry
+end Stacks

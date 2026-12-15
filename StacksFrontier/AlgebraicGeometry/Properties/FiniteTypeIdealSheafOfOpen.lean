@@ -49,16 +49,18 @@ statement in `Cohomology/InjectiveQcoh/Basic.lean`.
 * [Stacks Project, Tag 01PF](https://stacks.math.columbia.edu/tag/01PF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.CategoryTheory _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A quasi-coherent sheaf of ideals which is the unit ideal on each member of a finite family of
 affine opens has a finite type quasi-coherent subsheaf of ideals with the same property. The
@@ -67,7 +69,7 @@ single-affine-open step is Stacks tag 01PF for sheaves of ideals,
 theorem exists_isFiniteType_forall_ideal_eq_top [CompactSpace X] [QuasiSeparatedSpace X]
     (K : X.IdealSheafData) {s : Set X.affineOpens} (hs : s.Finite)
     (hK : ∀ W ∈ s, K.ideal W = ⊤) :
-    ∃ J : X.IdealSheafData, J ≤ K ∧ J.IsFiniteType ∧ ∀ W ∈ s, J.ideal W = ⊤ := by
+    ∃ J : X.IdealSheafData, J ≤ K ∧ (Scheme.IdealSheafData.IsFiniteType J) ∧ ∀ W ∈ s, J.ideal W = ⊤ := by
   induction s, hs using Set.Finite.induction_on with
   | empty => exact ⟨⊥, bot_le, fun _ ↦ Submodule.fg_bot, by simp⟩
   | @insert W s hW hs ih =>
@@ -91,10 +93,10 @@ The vanishing ideal of the closed complement has the right support but need not 
 type; `AlgebraicGeometry.exists_isFiniteType_forall_ideal_eq_top` shrinks it to a finite type
 subsheaf which is still the unit ideal on a finite affine cover of the open, and that is enough
 to keep the support from meeting the open. -/
-theorem exists_isFiniteType_support_eq_compl (X : Scheme.{u}) [CompactSpace X]
+theorem exists_isFiniteType_support_eq_compl (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    ∃ I : X.IdealSheafData, I.IsFiniteType ∧ (I.support : Set X) = (U : Set X)ᶜ := by
-  obtain ⟨s, hs, hcover⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
+    ∃ I : X.IdealSheafData, (Scheme.IdealSheafData.IsFiniteType I) ∧ (I.support : Set X) = (U : Set X)ᶜ := by
+  obtain ⟨s, hs, hcover⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
   set Z : Closeds X := ⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩ with hZ
   have hsub : ∀ W ∈ s, (W : X.Opens) ≤ U := fun W hW ↦
     (le_iSup₂ (f := fun (i : X.affineOpens) (_ : i ∈ s) ↦ (i : X.Opens)) W hW).trans hcover.ge
@@ -118,3 +120,4 @@ theorem exists_isFiniteType_support_eq_compl (X : Scheme.{u}) [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

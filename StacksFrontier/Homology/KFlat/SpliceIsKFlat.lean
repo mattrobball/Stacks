@@ -55,12 +55,14 @@ split (`CochainComplex.mappingCone.triangleRotateShortComplexSplitting`), so
 * [Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
-open ComplexShape HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
+open ComplexShape _root_.HomologicalComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Preadditive A] [Preadditive B] [HasZeroObject B] [HasBinaryBiproducts B] [Abelian D]
@@ -87,3 +89,4 @@ theorem kFlat_splice (E L : CochainComplex B ℤ) (ψ : (L⟦(-1 : ℤ)⟧) ⟶ 
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

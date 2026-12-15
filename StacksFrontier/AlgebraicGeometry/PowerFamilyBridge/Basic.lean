@@ -139,7 +139,7 @@ def natIso : (k : ℕ) → tensorPower 𝒪 h𝒪 L (k : ℤ) ≅ tensorPow 𝒪
   | (k + 1) =>
       tensorPowerReindex 𝒪 h𝒪 L (show ((k + 1 : ℕ) : ℤ) = (k : ℤ) + 1 by push_cast; ring) ≪≫
         (tensorPowerSuccIso 𝒪 h𝒪 L (k : ℤ)).symm ≪≫
-        (tensorIso 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (k : ℤ)) L).symm ≪≫
+        (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (k : ℤ)) L).symm ≪≫
         whiskerRightIso (natIso k) L ≪≫
         (tensorPowSuccIso 𝒪 h𝒪 L (k : ℤ)).symm ≪≫
         tensorPowReindexIso 𝒪 h𝒪 L
@@ -165,7 +165,7 @@ def negIso : (k : ℕ) → tensorPower 𝒪 h𝒪 L (-(k : ℤ)) ≅ tensorPow �
             negIso k ≪≫
             tensorPowReindexIso 𝒪 h𝒪 L (show -(k : ℤ) = -((k : ℤ) + 1) + 1 by ring) ≪≫
             tensorPowSuccIso 𝒪 h𝒪 L (-((k : ℤ) + 1)) ≪≫
-            tensorIso 𝒪 h𝒪 (tensorPow 𝒪 h𝒪 L (-((k : ℤ) + 1))) L) ≪≫
+            AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (tensorPow 𝒪 h𝒪 L (-((k : ℤ) + 1))) L) ≪≫
         tensorPowReindexIso 𝒪 h𝒪 L
           (show -((k : ℤ) + 1) = -((k + 1 : ℕ) : ℤ) by push_cast; ring)
 

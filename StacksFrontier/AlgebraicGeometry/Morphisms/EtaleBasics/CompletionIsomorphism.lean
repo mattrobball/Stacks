@@ -33,13 +33,15 @@ every consumer here needs the canonical map itself to be invertible, so that a c
 between maps into the completion can be composed with its inverse.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A flat local homomorphism of local rings is injective. Flatness together with locality gives
 faithful flatness, and a faithfully flat algebra has injective structure map.
@@ -77,3 +79,4 @@ theorem bijective_adicCompletionMap_of_isEtaleLocalHom {A : Type u} {B : Type v}
 end RingHom
 
 end
+end Stacks

@@ -41,40 +41,43 @@ These are the cartesian squares in the hypotheses of Grothendieck's algebraizati
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On global sections, `Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec A` kills `Iⁿ⁺¹`. -/
 theorem adicThickeningι_appTop_ΓSpecIso_inv_eq_zero (A : Type u) [CommRing A] (I : Ideal A)
     (n : ℕ) {a : A} (ha : a ∈ I ^ (n + 1)) :
-    (adicThickeningι A I n).appTop ((Scheme.ΓSpecIso (.of A)).inv a) = 0 := by
+    (adicThickeningι A I n).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a) = 0 := by
   have h := ConcreteCategory.congr_hom
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) a
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) a
   rw [CommRingCat.comp_apply, CommRingCat.comp_apply, CommRingCat.ofHom_apply,
     Ideal.Quotient.eq_zero_iff_mem.2 ha, map_zero] at h
   exact h.symm
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- On global sections, `Cₙ ⟶ Spec A` is the projection `A ⟶ Γ(Cₙ, 𝒪)`. -/
 theorem ΓSpecIso_inv_comp_thickeningToSpec_appTop (n : ℕ) :
-    (Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ (thickeningToSpec D n).appTop =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ (thickeningToSpec D n).appTop =
       CommRingCat.ofHom (formalNeighborhoodProjection D n) := by
-  simp only [thickeningToSpec, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop]
+  simp only [thickeningToSpec, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
   exact (congrArg (_ ≫ ·)
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (formalNeighborhoodProjection D n)))).trans
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (formalNeighborhoodProjection D n)))).trans
     (Iso.inv_hom_id_assoc _ _)
 
 /-- On global sections, `Cₙ ⟶ Spec A` is the projection `A ⟶ Γ(Cₙ, 𝒪)`, elementwise. -/
 theorem thickeningToSpec_appTop_ΓSpecIso_inv (n : ℕ) (a : formalNeighborhoodRing D) :
-    (thickeningToSpec D n).appTop ((Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv a) =
+    (thickeningToSpec D n).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv a) =
       formalNeighborhoodProjection D n a := by
   rw [← CommRingCat.comp_apply, ΓSpecIso_inv_comp_thickeningToSpec_appTop]
   rfl
@@ -88,7 +91,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
     (hcof : D.ideal V ^ (m + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal V ^ (N + 1)))
         (Ideal.map (formalNeighborhoodChart D V N) J))
-    {T : Scheme.{u}} (f : T ⟶ thickening D N)
+    {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ thickening D N)
     (hf : ∀ a ∈ J, f.appTop (formalNeighborhoodProjection D N a) = 0) :
     D.ideal V ^ (m + 1) ≤ RingHom.ker ((f ≫ (D ^ (N + 1)).subschemeι).app V.val).hom := by
   intro b hb
@@ -100,7 +103,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
     intro a ha
     simp only [χ, formalNeighborhoodChart, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
       RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
-    rw [thickeningChartRestrict, ← CommRingCat.comp_apply, Scheme.Hom.naturality,
+    rw [thickeningChartRestrict, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.naturality,
       CommRingCat.comp_apply]
     change (T.presheaf.map _).hom (f.appTop (formalNeighborhoodProjection D N a)) = 0
     rw [hf a ha, map_zero]
@@ -127,11 +130,11 @@ theorem pow_le_ker_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborhoodRi
     (hcof : ∀ i, D.ideal (U i) ^ (m + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (N + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) N) J))
-    {T : Scheme.{u}} (f : T ⟶ thickening D N) [QuasiCompact f]
+    {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ thickening D N) [AlgebraicGeometry.QuasiCompact f]
     (hf : ∀ a ∈ J, f.appTop (formalNeighborhoodProjection D N a) = 0) :
     D ^ (m + 1) ≤ (f ≫ (D ^ (N + 1)).subschemeι).ker := by
-  refine le_of_iSup_eq_top U hU fun i => ?_
-  rw [Scheme.Hom.ker_apply, ideal_pow, Pi.pow_apply]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top U hU fun i => ?_
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
   exact pow_le_ker_app_comp_subschemeι D J (hcof i) f hf
 
 /-- **The cofinality condition is empty away from `C`**: over an affine open `V` with
@@ -147,16 +150,16 @@ variable (I : Ideal (formalNeighborhoodRing D))
 
 /-- A scheme over `C_N` whose map to `Spec A` factors through `Spec A ⧸ J` kills, on global
 sections, the projections of `J`. -/
-theorem appTop_formalNeighborhoodProjection_eq_zero {N n : ℕ} {T : Scheme.{u}}
+theorem appTop_formalNeighborhoodProjection_eq_zero {N n : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
     (u : T ⟶ thickening D N) (v : T ⟶ adicThickening (formalNeighborhoodRing D) I n)
     (huv : u ≫ thickeningToSpec D N = v ≫ adicThickeningι (formalNeighborhoodRing D) I n)
     {a : formalNeighborhoodRing D} (ha : a ∈ I ^ (n + 1)) :
     u.appTop (formalNeighborhoodProjection D N a) = 0 := by
   have key : CommRingCat.ofHom (formalNeighborhoodProjection D N) ≫ u.appTop =
-      (Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫
         (adicThickeningι (formalNeighborhoodRing D) I n).appTop ≫ v.appTop := by
-    rw [← ΓSpecIso_inv_comp_thickeningToSpec_appTop, Category.assoc, ← Scheme.Hom.comp_appTop,
-      huv, Scheme.Hom.comp_appTop]
+    rw [← ΓSpecIso_inv_comp_thickeningToSpec_appTop, Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      huv, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   have h2 := ConcreteCategory.congr_hom key a
   rw [CommRingCat.comp_apply, CommRingCat.comp_apply, CommRingCat.comp_apply,
     CommRingCat.ofHom_apply, adicThickeningι_appTop_ΓSpecIso_inv_eq_zero _ I n ha, map_zero] at h2
@@ -178,20 +181,20 @@ theorem isIso_pullbackMap_thickeningInclusion {m N n : ℕ} (h : m ≤ N)
   have hker := pow_le_ker_comp_subschemeι D (I ^ (n + 1)) U hU hcof
     (pullback.fst (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n))
     (fun a ha => appTop_formalNeighborhoodProjection_eq_zero D I _ _ pullback.condition ha)
-  let g : pullback (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) ⟶
+  let g : Limits.pullback (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) ⟶
       thickening D m :=
-    IsClosedImmersion.lift (D ^ (m + 1)).subschemeι
+    AlgebraicGeometry.IsClosedImmersion.lift (D ^ (m + 1)).subschemeι
       (pullback.fst (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) ≫
         (D ^ (N + 1)).subschemeι)
-      (by rwa [ker_subschemeι])
+      (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
   have hg₀ : g ≫ (D ^ (m + 1)).subschemeι =
       pullback.fst (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) ≫
         (D ^ (N + 1)).subschemeι :=
-    IsClosedImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hg : g ≫ thickeningInclusion D h =
       pullback.fst (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) := by
     rw [← cancel_mono (D ^ (N + 1)).subschemeι, Category.assoc, thickeningInclusion,
-      inclusion_subschemeι, hg₀]
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι, hg₀]
   have hw : g ≫ thickeningToSpec D m =
       pullback.snd (thickeningToSpec D N) (adicThickeningι (formalNeighborhoodRing D) I n) ≫
         adicThickeningι (formalNeighborhoodRing D) I n := by
@@ -204,7 +207,7 @@ theorem isIso_pullbackMap_thickeningInclusion {m N n : ℕ} (h : m ≤ N)
   · apply pullback.hom_ext
     · rw [← cancel_mono (D ^ (m + 1)).subschemeι, Category.assoc, Category.assoc,
         reassoc_of% he₁, hg₀, pullback.lift_fst_assoc, Category.assoc, thickeningInclusion,
-        inclusion_subschemeι, Category.id_comp]
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι, Category.id_comp]
     · rw [Category.assoc, he₂, pullback.lift_snd, Category.comp_id, Category.id_comp]
   · apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, reassoc_of% he₁, hg, Category.id_comp]
@@ -284,7 +287,7 @@ theorem IsPositiveConormal.isPullback_adicTowerSucc [IsEffectiveCartierDivisor D
       (adicThickeningSucc (formalNeighborhoodRing D) (IsLocalRing.maximalIdeal _) n) := by
   let _ := hD.isLocalRing
   exact Scheme.IdealSheafData.isPullback_adicTowerSucc D _ (monotone_positiveConormalTowerIndex N)
-    (fun V : X.affineOpens => V) (iSup_affineOpens_eq_top X)
+    (fun V : X.affineOpens => V) (AlgebraicGeometry.iSup_affineOpens_eq_top X)
     (hD.pow_le_comap_map_positiveConormalTowerIndex hgg) n
 
 end Scheme.IdealSheafData
@@ -292,3 +295,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

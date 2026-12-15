@@ -96,7 +96,7 @@ from the clause proved here because quasi-coherence is stable under colimits.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Cohomology.FormalFunctions
-open SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 open DirectSum
 
 universe u
@@ -230,7 +230,7 @@ This is `Stacks.Algebraization.isCohomologyReesFiniteOfGradedModule_affineBaseCh
 closure hypothesis is then trivial. The acting ring is Noetherian because `Γ(Y, V)` is. -/
 @[ega "III 2.4.2" "special case"]
 public theorem exists_chartHomogeneousGenerators [IsLocallyNoetherian Y] [IsProper f]
-    [F.IsCoherent] (V : Y.affineOpens) :
+    [(Root.SheafOfModules.IsCoherent F)] (V : Y.affineOpens) :
     ∃ (t : ℕ) (d' : Fin t → ℕ)
       (x' : ∀ i, gradedCohomologyPiece (I.ideal V) (affineBaseChart f V)
         (reesFiltrationModule (I.ideal V) (affineBaseChart f V)
@@ -283,7 +283,7 @@ This is the hypothesis of `SheafOfModules.GradedModule.isFiniteType_of_affine_sp
 implementation notes of this file for the three steps. -/
 @[ega "III 2.4.2" "special case"]
 public theorem exists_affine_span_pushforwardReesGradedModulePlus [IsLocallyNoetherian Y]
-    [IsProper f] [F.IsCoherent] (V : Y.affineOpens) :
+    [IsProper f] [(Root.SheafOfModules.IsCoherent F)] (V : Y.affineOpens) :
     ∃ (m : ℕ) (d : Fin m → ℤ)
       (s : ∀ i, ((Stacks.Blowup.pushforwardReesGradedModulePlus f I F p).piece
         (d i)).val.obj (op V.val)),
@@ -424,7 +424,7 @@ Quasi-compactness and quasi-separatedness of `f` and quasi-coherence of `ℱ` ar
 the source's hypotheses and are derived, not assumed. -/
 @[stacks 02O9, ega "III 2.4.2" "special case", sga "2 XII 5.8" "(ii), special case"]
 public theorem isQuasicoherent_and_isFiniteType_pushforwardReesGradedModulePlus
-    [IsLocallyNoetherian Y] [IsProper f] [F.IsCoherent] :
+    [IsLocallyNoetherian Y] [IsProper f] [(Root.SheafOfModules.IsCoherent F)] :
     (∀ n : ℤ, ((Stacks.Blowup.pushforwardReesGradedModulePlus f I F p).piece n).IsQuasicoherent) ∧
       (Stacks.Blowup.pushforwardReesGradedModulePlus f I F p).IsFiniteType
         (J := Opens.grothendieckTopology Y) := by

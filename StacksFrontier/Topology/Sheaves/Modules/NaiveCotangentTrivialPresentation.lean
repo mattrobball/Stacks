@@ -82,7 +82,7 @@ namespace CategoryTheory
 /-- A naturality square transported along equalities of the two objects of the target
 complex: the shape in which `HomologicalComplex.mkHomFromDouble` asks for the commutation of a
 chain map whose target has its terms given by equalities rather than by construction. -/
-theorem eqToHom_comm_of_naturality {C : Type*} [Category C] {K₁ K₂ L₁ L₂ M N : C}
+theorem _root_.Stacks.CategoryTheory.eqToHom_comm_of_naturality {C : Type*} [Category C] {K₁ K₂ L₁ L₂ M N : C}
     (h₁ : M = L₁) (h₀ : N = L₂) (c : K₁ ⟶ L₁) (F : L₁ ⟶ L₂) (tf : K₁ ⟶ K₂) (t : K₂ ⟶ L₂)
     (hnat : tf ≫ t = c ≫ F) :
     (c ≫ eqToHom h₁.symm) ≫ eqToHom h₁ ≫ F ≫ eqToHom h₀.symm =
@@ -95,7 +95,7 @@ end CategoryTheory
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
 variable {X : TopCat.{u}} (A B : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
   (a : A ⟶ B) [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) a.hom] (x : X)
@@ -523,25 +523,25 @@ theorem quasiIso_trivialNaiveCotangentComplexComparison :
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (trivialNaiveCotangentComplex_d_negOne_zero A B a)).trans
-      (Functor.map_eqToHom_comp_comp_eqToHom _
+      (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (trivialNaiveCotangentComplex_X_negOne A B a) _
         (trivialNaiveCotangentComplex_X_zero A B a)))
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (naiveCotangentComplex_d_negOne_zero (Opens.grothendieckTopology X) A B a)).trans
-      (Functor.map_eqToHom_comp_comp_eqToHom _
+      (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (naiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a) _
         (naiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a)))
   · refine (Functor.mapHomologicalComplex_map_f _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (trivialNaiveCotangentComplexComparison_f_negOne A B a)).trans
-      (Functor.map_eqToHom_comp_comp_eqToHom _
+      (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (trivialNaiveCotangentComplex_X_negOne A B a) _
         (naiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a)))
   · refine (Functor.mapHomologicalComplex_map_f _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (trivialNaiveCotangentComplexComparison_f_zero A B a)).trans
-      (Functor.map_eqToHom_comp_comp_eqToHom _
+      (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (trivialNaiveCotangentComplex_X_zero A B a) _
         (naiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a)))
   · exact CochainComplex.eq_zero_of_d_eq_zero_of_addEquiv (u₁ := u₁) (u₀ := u₀) (v₁ := v₁)

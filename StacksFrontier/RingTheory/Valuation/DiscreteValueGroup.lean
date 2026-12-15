@@ -24,14 +24,16 @@ The value group of `A` is `ValuationRing.ValueGroup A K`, the quotient of `K` by
 
 @[expose] public section
 
+namespace Stacks
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 variable (A : Type*) [CommRing A] [IsDomain A] [ValuationRing A]
   (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
 
 /-- The valuation of a valuation ring takes the value `1` exactly on the units of the ring. -/
 theorem valuation_eq_one_iff (x : K) :
-    valuation A K x = 1 ↔ ∃ u : Aˣ, algebraMap A K u = x := by
+    ValuationRing.valuation A K x = 1 ↔ ∃ u : Aˣ, algebraMap A K u = x := by
   constructor
   · intro h
     obtain ⟨u, hu⟩ := Quotient.exact' h
@@ -40,22 +42,22 @@ theorem valuation_eq_one_iff (x : K) :
     exact Quotient.sound' ⟨u, by simp [Units.smul_def, Algebra.smul_def]⟩
 
 /-- The valuation of an element of a valuation ring is at most `1`. -/
-theorem valuation_algebraMap_le_one (a : A) : valuation A K (algebraMap A K a) ≤ 1 :=
-  ((valuation A K).mem_integer_iff _).mp ((mem_integer_iff A K _).mpr ⟨a, rfl⟩)
+theorem valuation_algebraMap_le_one (a : A) : ValuationRing.valuation A K (algebraMap A K a) ≤ 1 :=
+  ((ValuationRing.valuation A K).mem_integer_iff _).mp ((ValuationRing.mem_integer_iff A K _).mpr ⟨a, rfl⟩)
 
 /-- An element of `K` of valuation at most `1` lies in the valuation ring. -/
-theorem exists_eq_algebraMap_of_valuation_le_one {x : K} (hx : valuation A K x ≤ 1) :
+theorem exists_eq_algebraMap_of_valuation_le_one {x : K} (hx : ValuationRing.valuation A K x ≤ 1) :
     ∃ a : A, algebraMap A K a = x :=
-  (mem_integer_iff A K x).mp (((valuation A K).mem_integer_iff x).mpr hx)
+  (ValuationRing.mem_integer_iff A K x).mp (((ValuationRing.valuation A K).mem_integer_iff x).mpr hx)
 
 variable {A K} in
 /-- Two nonzero elements of a valuation ring with the same valuation are associated. -/
 theorem exists_unit_mul_eq_of_valuation_eq {a b : A} (hb : b ≠ 0)
-    (h : valuation A K (algebraMap A K a) = valuation A K (algebraMap A K b)) :
+    (h : ValuationRing.valuation A K (algebraMap A K a) = ValuationRing.valuation A K (algebraMap A K b)) :
     ∃ u : Aˣ, a = u * b := by
   have hb' : algebraMap A K b ≠ 0 := (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero hb))
-  have hb'' : valuation A K (algebraMap A K b) ≠ 0 := by simpa using hb'
+  have hb'' : ValuationRing.valuation A K (algebraMap A K b) ≠ 0 := by simpa using hb'
   obtain ⟨u, hu⟩ := (valuation_eq_one_iff A K (algebraMap A K a / algebraMap A K b)).mp
     (by rw [map_div₀, h, div_self hb''])
   refine ⟨u, IsFractionRing.injective A K ?_⟩
@@ -72,33 +74,33 @@ such isomorphism with `1 ≥ 0`, so any group isomorphism is order preserving up
 group (ValuationRing.ValueGroup A K)ˣ = Kˣ/Aˣ is isomorphic to ℤ (as a group, written \
 multiplicatively)."]
 theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
-    IsDiscreteValuationRing A ↔ Nonempty ((ValueGroup A K)ˣ ≃* Multiplicative ℤ) := by
+    IsDiscreteValuationRing A ↔ Nonempty ((ValuationRing.ValueGroup A K)ˣ ≃* Multiplicative ℤ) := by
   have hinj : Function.Injective (algebraMap A K) := IsFractionRing.injective A K
-  have hne : ∀ {a : A}, a ≠ 0 → valuation A K (algebraMap A K a) ≠ 0 := fun ha ↦ by
+  have hne : ∀ {a : A}, a ≠ 0 → ValuationRing.valuation A K (algebraMap A K a) ≠ 0 := fun ha ↦ by
     simpa using (map_ne_zero_iff _ hinj).mpr ha
   constructor
   · intro hA
     obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible A
-    set g : (ValueGroup A K)ˣ := Units.mk0 _ (hne hϖ.ne_zero) with hg
+    set g : (ValuationRing.ValueGroup A K)ˣ := Units.mk0 _ (hne hϖ.ne_zero) with hg
     have hg1 : g ≠ 1 := by
       intro h
-      have h' : valuation A K (algebraMap A K ϖ) = 1 := by
+      have h' : ValuationRing.valuation A K (algebraMap A K ϖ) = 1 := by
         simpa [hg] using congrArg Units.val h
       obtain ⟨u, hu⟩ := (valuation_eq_one_iff A K _).mp h'
       exact hϖ.not_isUnit (hinj hu ▸ u.isUnit)
     have hpow : ∀ a : A, a ≠ 0 →
-        ∃ n : ℕ, valuation A K (algebraMap A K a) = (g : ValueGroup A K) ^ n := by
+        ∃ n : ℕ, ValuationRing.valuation A K (algebraMap A K a) = (g : ValuationRing.ValueGroup A K) ^ n := by
       intro a ha
       obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible ha hϖ
       refine ⟨n, ?_⟩
       rw [map_mul, map_mul, map_pow, map_pow,
         (valuation_eq_one_iff A K _).mpr ⟨u, rfl⟩, one_mul, hg, Units.val_mk0]
-    refine ⟨(MulEquiv.ofBijective (zpowersHom (ValueGroup A K)ˣ g) ⟨?_, ?_⟩).symm⟩
+    refine ⟨(MulEquiv.ofBijective (zpowersHom (ValuationRing.ValueGroup A K)ˣ g) ⟨?_, ?_⟩).symm⟩
     · intro a b hab
       exact Multiplicative.toAdd.injective
         (injective_zpow_iff_not_isOfFinOrder.mpr (fun h ↦ hg1 h.eq_one') hab)
     · intro y
-      obtain ⟨x, hx⟩ := Quotient.exists_rep (y : ValueGroup A K)
+      obtain ⟨x, hx⟩ := Quotient.exists_rep (y : ValuationRing.ValueGroup A K)
       obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective A x
       have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
       have ha0 : a ≠ 0 := by
@@ -107,8 +109,8 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
       obtain ⟨m, hm⟩ := hpow a ha0
       obtain ⟨k, hk⟩ := hpow b hb0
       refine ⟨Multiplicative.ofAdd ((m : ℤ) - k), Units.ext ?_⟩
-      have hy : (y : ValueGroup A K) =
-          valuation A K (algebraMap A K a / algebraMap A K b) := hx.symm
+      have hy : (y : ValuationRing.ValueGroup A K) =
+          ValuationRing.valuation A K (algebraMap A K a / algebraMap A K b) := hx.symm
       rw [hy, map_div₀, hm, hk, zpowersHom_apply, toAdd_ofAdd, Units.val_zpow_eq_zpow_val,
         zpow_sub₀ g.ne_zero, zpow_natCast, zpow_natCast]
   · rintro ⟨e⟩
@@ -123,7 +125,7 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
         rw [ht, ← map_zpow, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd,
           MulEquiv.symm_apply_apply]⟩
     -- a generator `g < 1` of the value group
-    obtain ⟨g, hg1, hggen⟩ : ∃ g : (ValueGroup A K)ˣ, g < 1 ∧ ∀ y, ∃ n : ℤ, y = g ^ n := by
+    obtain ⟨g, hg1, hggen⟩ : ∃ g : (ValuationRing.ValueGroup A K)ˣ, g < 1 ∧ ∀ y, ∃ n : ℤ, y = g ^ n := by
       rcases lt_or_gt_of_ne ht1 with h | h
       · exact ⟨t, h, htgen⟩
       · refine ⟨t⁻¹, inv_lt_one'.mpr h, fun y ↦ ?_⟩
@@ -138,8 +140,8 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
       · refine absurd hy (not_le.mpr ?_)
         rw [zpow_negSucc]
         exact one_lt_inv'.mpr (pow_lt_one' hg1 (Nat.succ_ne_zero n))
-    obtain ⟨x₀, hx₀⟩ := Quotient.exists_rep (g : ValueGroup A K)
-    have hvx₀ : valuation A K x₀ = g := hx₀
+    obtain ⟨x₀, hx₀⟩ := Quotient.exists_rep (g : ValuationRing.ValueGroup A K)
+    have hvx₀ : ValuationRing.valuation A K x₀ = g := hx₀
     obtain ⟨p, rfl⟩ := exists_eq_algebraMap_of_valuation_le_one A K
       (by rw [hvx₀]; exact_mod_cast hg1.le)
     have hp0 : p ≠ 0 := by
@@ -170,3 +172,4 @@ theorem isDiscreteValuationRing_iff_nonempty_mulEquiv_int :
         ⟨n, ⟨u, by rw [hu, mul_comm]⟩⟩⟩
 
 end ValuationRing
+end Stacks

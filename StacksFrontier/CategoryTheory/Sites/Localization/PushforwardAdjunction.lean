@@ -45,9 +45,11 @@ Tags covered: 03CE.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory Opposite Limits
+open CategoryTheory _root_.CategoryTheory Opposite Limits
 
 universe v₁ v₂ u₁ u₂ v' u'
 
@@ -97,7 +99,7 @@ noncomputable def Adjunction.sheafPullbackIso (adj : u ⊣ v)
     [u.IsContinuous J K] [v.IsContinuous K J]
     [∀ F : Dᵒᵖ ⥤ A, v.op.HasLeftKanExtension F] [HasWeakSheafify J A] :
     v.sheafPullback A K J ≅ u.sheafPushforwardContinuous A J K :=
-  (v.sheafAdjunctionContinuous A K J).leftAdjointUniq (adj.sheafPushforwardAdjunction A)
+  (v.sheafAdjunctionContinuous A K J).leftAdjointUniq ((sheafPushforwardAdjunction (adj := adj) A))
 
 end AdjointPair
 
@@ -105,7 +107,7 @@ end CategoryTheory
 
 namespace StacksLocalizationProducts
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -135,7 +137,7 @@ sites `C/U → C`: it is continuous, and the induced pullback on sheaves of sets
 Exactness holds because `v` is a right adjoint, hence representably flat, so this is the criterion
 `CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat` (Stacks 00X5). -/
 @[stacks 03CE]
-theorem isMorphismOfSites_star : (Over.star U).IsMorphismOfSites J (J.over U) :=
+theorem isMorphismOfSites_star : (Functor.IsMorphismOfSites (Over.star U) J (J.over U)) :=
   Functor.isMorphismOfSites_of_representablyFlat (Over.star U) J (J.over U)
 
 /-- **Stacks 03CE(2), second half.** The pushforward `j_{U*}` of the morphism of topoi attached to
@@ -145,7 +147,7 @@ sites given by `v = Over.star U`; that is, the two morphisms of topoi coincide. 
 noncomputable def sheafPushforwardOverForgetIso :
     (Over.forget U).sheafPushforwardCocontinuous (Type u) (J.over U) J ≅
       (Over.star U).sheafPushforwardContinuous (Type u) J (J.over U) :=
-  (Over.forgetAdjStar U).sheafPushforwardCocontinuousIso (Type u)
+  (Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.forgetAdjStar U)) (Type u))
 
 /-- **Stacks 03CE(2), second half.** Dually, the pullback `v_s = f⁻¹` of the morphism of sites
 given by `v = Over.star U` is the restriction functor `j_U⁻¹` along `j_U = Over.forget U`. -/
@@ -153,7 +155,7 @@ given by `v = Over.star U` is the restriction functor `j_U⁻¹` along `j_U = Ov
 noncomputable def sheafPullbackStarIso :
     (Over.star U).sheafPullback (Type u) J (J.over U) ≅
       (Over.forget U).sheafPushforwardContinuous (Type u) (J.over U) J :=
-  (Over.forgetAdjStar U).sheafPullbackIso (Type u)
+  (Adjunction.sheafPullbackIso (adj := (Over.forgetAdjStar U)) (Type u))
 
 /-- **Stacks 03CE(3).** For a sheaf `F` on `C/U` the sections of `j_{U*}F` over an object `X` of
 `C` are the sections of `F` over `X × U / U`. -/
@@ -165,3 +167,4 @@ noncomputable def sheafPushforwardObjEquiv (F : Sheaf (J.over U) (Type u)) (X : 
     (op X)).toEquiv
 
 end StacksLocalizationProducts
+end Stacks

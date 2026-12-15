@@ -23,15 +23,17 @@ Stacks 08HL, that approximation descends along an elementary distinguished squar
 * [Stacks Project, Tag 08HL](https://stacks.math.columbia.edu/tag/08HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of abelian sheaves on the small étale site of an algebraic space does not
 enlarge the support: it is a monomorphism, so Stacks 04KB applies. -/
@@ -45,3 +47,4 @@ theorem supportOfSheaf_subset_of_isIso (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

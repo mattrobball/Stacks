@@ -150,12 +150,12 @@ instance mono_submoduleι (N : F.Submodule) : Mono (submoduleι N) :=
 
 /-- The underlying module of `N.toSubobject` is the module of `N`. -/
 def toSubobjectIso (N : F.Submodule) :
-    ((N.toSubobject : Subobject F) : X.Modules) ≅ (N.toSheafOfModules : X.Modules) :=
+    (((SheafOfModules.Submodule.toSubobject N) : Subobject F) : X.Modules) ≅ (N.toSheafOfModules : X.Modules) :=
   @Subobject.underlyingIso _ _ _ _ (submoduleι N) (mono_submoduleι N)
 
 /-- The comparison of `N.toSubobject` with `N` carries the inclusion to the inclusion. -/
 theorem toSubobjectIso_hom_comp (N : F.Submodule) :
-    (toSubobjectIso N).hom ≫ submoduleι N = (N.toSubobject).arrow :=
+    (toSubobjectIso N).hom ≫ submoduleι N = ((SheafOfModules.Submodule.toSubobject N)).arrow :=
   @Subobject.underlyingIso_hom_comp_eq_mk _ _ _ _ (submoduleι N) (mono_submoduleι N)
 
 /-! ### Two identities relating the primitives -/
@@ -196,7 +196,7 @@ theorem exists_isQuasicoherent_submodule_restrictTo_eq [F.IsQuasicoherent] {W : 
       restrictTo W.ι M = restrictTo W.ι N₀ := by
   have := hqcW
   obtain ⟨H, hHqc, e, he⟩ := AlgebraicGeometry.exists_quasicoherentSubobject_restrict W.ι F
-    ((restrictTo W.ι N₀).toSubobject)
+    ((SheafOfModules.Submodule.toSubobject (restrictTo W.ι N₀)))
     (SubmoduleRelativeLocality.isQuasicoherent_of_iso
       (toSubobjectIso (restrictTo W.ι N₀)).symm hqc)
   refine ⟨ofSubobject H,

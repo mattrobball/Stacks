@@ -60,13 +60,15 @@ their restriction to polynomial algebras on at most `κ` variables.
 * [Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A']
   {B : CommAlgCat.{u} A} {B' : CommAlgCat.{u} A'}
@@ -273,3 +275,4 @@ end Resolution
 end CommAlgCat
 
 end
+end Stacks

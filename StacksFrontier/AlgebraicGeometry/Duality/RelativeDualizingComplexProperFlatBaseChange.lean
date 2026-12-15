@@ -50,33 +50,35 @@ dualizing complexes (Stacks 0E2T) and the complex `a(𝒪_S)` of Stacks 0E2Z are
 * [Stacks Project, Remark 48.28.9 (Tag 0E4P)](https://stacks.math.columbia.edu/tag/0E4P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The identity square `X = X ×_S S` of a morphism `f : X ⟶ S`. -/
-theorem isPullback_id {X S : Scheme.{u}} (f : X ⟶ S) : IsPullback (𝟙 X) f f (𝟙 S) :=
+theorem isPullback_id {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : IsPullback (𝟙 X) f f (𝟙 S) :=
   IsPullback.of_id_fst
 
 /-- Along the identity square, `g' × g'` is the identity of `X ×_S X`. -/
-theorem pullbackMapOfIsPullback_isPullback_id {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem pullbackMapOfIsPullback_isPullback_id {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     pullbackMapOfIsPullback (isPullback_id f) = 𝟙 _ := by
   ext <;> simp
 
 namespace DiagonalOpen
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- `L(𝟙_X)^* ≅ 𝟭` on `D(𝒪_X)`. -/
-def derivedPullbackIdIso (X : Scheme.{u}) :
-    derivedPullback (Scheme.Hom.toLRSHom (𝟙 X)).toShHom ≅
+def derivedPullbackIdIso (X : AlgebraicGeometry.Scheme.{u}) :
+    derivedPullback (AlgebraicGeometry.Scheme.Hom.toLRSHom (𝟙 X)).toShHom ≅
       𝟭 (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :=
   Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace
 
@@ -91,7 +93,7 @@ theorem comp_ι_eq_isPullback_id : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullbac
 /-- **Restriction of `ξ` to a smaller diagonal open.** For diagonal opens `W' ⊆ W` of `f`, given
 by `w : W' ⟶ W` over `X ×_S X`, the restriction of `ξ : Δ_*𝒪_X ⟶ L pr₁^*K|_W` to `W'`: the
 derived base change of `ξ` along the identity square of `f` followed by `L(𝟙_X)^*K ≅ K`. -/
-def restrictDiagonalMap [Flat f] (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+def restrictDiagonalMap [AlgebraicGeometry.Flat f] (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     D'.diagonalObject ⟶ D'.derivedPullbackProj K :=
   D.baseChangeDiagonalMap D' (𝟙 X) w
@@ -100,7 +102,7 @@ def restrictDiagonalMap [Flat f] (K : DerivedCategory (OXMod.{u, u} X.toRingedSp
     D'.derivedPullbackProjMap ((derivedPullbackIdIso X).hom.app K)
 
 /-- Composing the restriction of `ξ` with `L pr₁^*(a)|_{W'}` for `a : K ⟶ L`. -/
-theorem restrictDiagonalMap_comp_map [Flat f] {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+theorem restrictDiagonalMap_comp_map [AlgebraicGeometry.Flat f] {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) (a : K ⟶ L) :
     D.restrictDiagonalMap D' w hw K ξ ≫ D'.derivedPullbackProjMap a =
       D.baseChangeDiagonalMap D' (𝟙 X) w
@@ -116,7 +118,7 @@ end DiagonalOpen
 
 /-- For a separated `f`, every diagonal open `W` of `f` lies over the diagonal open
 `X ×_S X` given by `DiagonalOpen.ofIsSeparated f`, via its own inclusion. -/
-theorem DiagonalOpen.comp_ι_ofIsSeparated {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
+theorem DiagonalOpen.comp_ι_ofIsSeparated {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
     (D : DiagonalOpen f) : D.ι ≫ (DiagonalOpen.ofIsSeparated f).ι = D.ι :=
   Category.comp_id _
 
@@ -126,25 +128,25 @@ diagonal open `W`, and `X' = X ×_S S'` for `g : S' ⟶ S` with `S'` quasi-compa
 quasi-separated. For a diagonal open `W'` of `f' : X' ⟶ S'` mapped into `W` by `g' × g'`, there
 is a unique isomorphism `φ : a'(𝒪_{S'}) ≅ L(g')^*K` sending the map of Equation 0E2Q, restricted
 to `W'`, to the derived base change `L(g')^*ξ`. -/
-theorem existsUnique_relativeDualizingComplex_iso_baseChange {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f] {D : DiagonalOpen f}
+theorem existsUnique_relativeDualizingComplex_iso_baseChange {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] {D : DiagonalOpen f}
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
     (hK : IsRelativeDualizingComplex f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
       (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
-    {X' S' : Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] {g : S' ⟶ S}
+    {X' S' : AlgebraicGeometry.Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (hpb : IsPullback g' f' f g)
     (D' : DiagonalOpen f') (w : D'.W ⟶ D.W) (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb) :
-    haveI : IsProper f' := MorphismProperty.of_isPullback (P := @IsProper) hpb inferInstance
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-    haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
-    haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
-    haveI : CompactSpace (pullback f' f' : Scheme.{u}) :=
-      QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
-    haveI : QuasiSeparatedSpace (pullback f' f' : Scheme.{u}) :=
-      quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
+    haveI : AlgebraicGeometry.IsProper f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hpb inferInstance
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
+    haveI : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
+    haveI : QuasiSeparatedSpace X' := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f'
+    haveI : CompactSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
+    haveI : QuasiSeparatedSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
     ∃! φ : (Stacks.Duality.StandardModel.relativeDualizingComplex f').obj ≅
         DiagonalOpen.baseChangeComplex g' K,
       (DiagonalOpen.ofIsSeparated f').restrictDiagonalMap D' D'.ι
@@ -154,16 +156,16 @@ theorem existsUnique_relativeDualizingComplex_iso_baseChange {X S : Scheme.{u}} 
           D'.derivedPullbackProjMap φ.hom =
         D.baseChangeDiagonalMap D' g' w (DiagonalOpen.proj_baseChange hpb D D' w hw)
           (DiagonalOpen.baseChangeDiagonalIso hpb D D' w hw) K ξ := by
-  have : IsProper f' := MorphismProperty.of_isPullback (P := @IsProper) hpb inferInstance
-  have : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-  have : LocallyOfFinitePresentation f' :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-  have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
-  have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
-  have : CompactSpace (pullback f' f' : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
-  have : QuasiSeparatedSpace (pullback f' f' : Scheme.{u}) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
+  have : AlgebraicGeometry.IsProper f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hpb inferInstance
+  have : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
+  have : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
+  have : QuasiSeparatedSpace X' := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f'
+  have : CompactSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
+  have : QuasiSeparatedSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
   have h₁ := (Stacks.Duality.isRelativeDualizingComplex_relativeDualizingComplex f').baseChange
     (isPullback_id f') D' D'.ι
     (DiagonalOpen.comp_ι_eq_isPullback_id (DiagonalOpen.ofIsSeparated f') D' D'.ι
@@ -190,8 +192,8 @@ there is a unique isomorphism `ω_{X'/S'}^• = a'(𝒪_{S'}) ≅ L(g')^*ω_{X/S
 map of Equation 0E2Q (restricted to `W'`) and the derived base change `L(g')^*ξ` of
 Stacks 0E2Y. -/
 @[stacks 0E4P]
-theorem relativeDualizingComplex_baseChange_twistedInverseImage {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (D : DiagonalOpen f) :
+theorem relativeDualizingComplex_baseChange_twistedInverseImage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (D : DiagonalOpen f) :
     (∃ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
       IsRelativeDualizingComplex f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
@@ -200,20 +202,20 @@ theorem relativeDualizingComplex_baseChange_twistedInverseImage {X S : Scheme.{u
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
       IsRelativeDualizingComplex f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ →
-      ∀ {X' S' : Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] {g : S' ⟶ S}
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} [CompactSpace S'] [QuasiSeparatedSpace S'] {g : S' ⟶ S}
         {g' : X' ⟶ X} {f' : X' ⟶ S'} (hpb : IsPullback g' f' f g)
         (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
         (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb),
-        haveI : IsProper f' := MorphismProperty.of_isPullback (P := @IsProper) hpb inferInstance
-        haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-        haveI : LocallyOfFinitePresentation f' :=
-          MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-        haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
-        haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
-        haveI : CompactSpace (pullback f' f' : Scheme.{u}) :=
-          QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
-        haveI : QuasiSeparatedSpace (pullback f' f' : Scheme.{u}) :=
-          quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
+        haveI : AlgebraicGeometry.IsProper f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hpb inferInstance
+        haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+        haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+          MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
+        haveI : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
+        haveI : QuasiSeparatedSpace X' := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f'
+        haveI : CompactSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+          AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f' f')
+        haveI : QuasiSeparatedSpace (Limits.pullback f' f' : AlgebraicGeometry.Scheme.{u}) :=
+          AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst f' f')
         ∃! φ : (Stacks.Duality.StandardModel.relativeDualizingComplex f').obj ≅
             DiagonalOpen.baseChangeComplex g' K,
           (DiagonalOpen.ofIsSeparated f').restrictDiagonalMap D' D'.ι
@@ -229,3 +231,4 @@ theorem relativeDualizingComplex_baseChange_twistedInverseImage {X S : Scheme.{u
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

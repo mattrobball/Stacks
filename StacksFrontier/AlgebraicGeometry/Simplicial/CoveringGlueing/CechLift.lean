@@ -26,9 +26,10 @@ the second proof of Stacks 0GMG applies Stacks 0DCA.
   recovers the Čech object, on the nose.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -48,7 +49,7 @@ def family : FormalCoproduct.{u} (Over X₀) := ⟨ι, fun i => Over.mk (f i)⟩
 
 omit [HasPullbacks X.C] in
 /-- Applying an induced functor componentwise is faithful on morphisms of formal coproducts. -/
-theorem _root_.CategoryTheory.Limits.FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
+theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
     {C : Type*} {D : Type*} [Category D] {G : C → D}
     {X Y : FormalCoproduct.{u} (InducedCategory D G)} {a b : X ⟶ Y}
     (h : (Stacks.CategoryTheory.Hypercovering.mapFormalCoproduct (inducedFunctor G)).map a =
@@ -88,11 +89,11 @@ def cechLiftMap {n m : SimplexCategoryᵒᵖ} (φ : n ⟶ m) :
 def cechLift : SimplicialObject (FormalCoproduct.{u} (IndexCategory f)) where
   obj n := ⟨((family f).cech.obj n).I, cechIndex f n⟩
   map φ := cechLiftMap f φ
-  map_id n := FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
+  map_id n := CategoryTheory.Limits.FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
     ((family f).cech.map_id n |>.trans (CategoryTheory.Functor.map_id
       (Stacks.CategoryTheory.Hypercovering.mapFormalCoproduct (inducedFunctor _))
       (⟨((family f).cech.obj n).I, cechIndex f n⟩ : FormalCoproduct.{u} (IndexCategory f))).symm)
-  map_comp φ ψ := FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
+  map_comp φ ψ := CategoryTheory.Limits.FormalCoproduct.mapFormalCoproduct_inducedFunctor_map_injective
     ((family f).cech.map_comp φ ψ |>.trans (CategoryTheory.Functor.map_comp
       (Stacks.CategoryTheory.Hypercovering.mapFormalCoproduct (inducedFunctor _))
       (cechLiftMap f φ) (cechLiftMap f ψ)).symm)
@@ -106,3 +107,4 @@ theorem cechLift_comp_mapFormalCoproduct :
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

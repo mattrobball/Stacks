@@ -30,13 +30,15 @@ that restriction is extension along `b'`, the two functors being left adjoint to
 restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -113,3 +115,4 @@ def baseChangedCotangentComplexIsoOfTower :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

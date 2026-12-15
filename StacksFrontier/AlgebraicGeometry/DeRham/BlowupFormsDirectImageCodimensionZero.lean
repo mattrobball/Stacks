@@ -55,15 +55,15 @@ the blowup is attached to a section `a` of `I(U) = 0`, so `a = 0` and the chart 
 theorem isEmpty_blowUp_bot' (X : Scheme.{u}) :
     IsEmpty (AlgebraicGeometry.blowUp (⊥ : X.IdealSheafData)) := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨U, a, z, -⟩ := exists_mem_range_blowUpAffineChart (⊥ : X.IdealSheafData) x
+  obtain ⟨U, a, z, -⟩ := AlgebraicGeometry.exists_mem_range_blowUpAffineChart (⊥ : X.IdealSheafData) x
   have ha : (a : X.presheaf.obj (.op U.val)) = 0 := (Submodule.mem_bot _).1 a.property
-  exact (isEmpty_spec_blowUpAffineChartRing_of_eq_zero _ U a ha).elim z
+  exact (AlgebraicGeometry.isEmpty_spec_blowUpAffineChartRing_of_eq_zero _ U a ha).elim z
 
 /-- **The blowup in the zero ideal is empty**, for the glued construction `Stacks.Blowup.blowUp`;
 it is isomorphic to `AlgebraicGeometry.blowUp`, which is empty by `isEmpty_blowUp_bot'`. -/
 theorem isEmpty_blowUp_bot (X : Scheme.{u}) :
     IsEmpty (Stacks.Blowup.blowUp (⊥ : X.IdealSheafData)) :=
-  ⟨fun x => (isEmpty_blowUp_bot' X).elim ((blowUpIso (⊥ : X.IdealSheafData)).inv x)⟩
+  ⟨fun x => (isEmpty_blowUp_bot' X).elim ((AlgebraicGeometry.blowUpIso (⊥ : X.IdealSheafData)).inv x)⟩
 
 /-- On an empty scheme every module has subsingleton sections, since the rings of sections are
 zero. -/
@@ -76,10 +76,10 @@ scheme is never an isomorphism.  Its source has global sections `Γ(X, 𝒪_X) �
 has none. -/
 theorem not_isIso_of_isEmpty {S X Y : Scheme.{u}} [Nonempty X] (f : X ⟶ S) (g : Y ⟶ X)
     [IsEmpty Y] (M : Y.Modules)
-    (φ : Scheme.Hom.relativeDifferentialForms f 0 ⟶ (Scheme.Modules.pushforward g).obj M) :
+    (φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0 ⟶ (Scheme.Modules.pushforward g).obj M) :
     ¬ IsIso φ := by
   intro hφ
-  let e := (Scheme.Hom.relativeDifferentialFormsZeroIso f).symm ≪≫ asIso φ
+  let e := (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso f).symm ≪≫ asIso φ
   have : IsIso (e.hom.app ⊤) := Scheme.Modules.Hom.isIso_iff_isIso_app.1 (Iso.isIso_hom e) ⊤
   have : Subsingleton Γ((Scheme.Modules.pushforward g).obj M, ⊤) :=
     subsingleton_sections_of_isEmpty M (g ⁻¹ᵁ ⊤)
@@ -144,7 +144,7 @@ relative-`Proj` blowup `AlgebraicGeometry.blowUpToBase` and the comparison map
 `AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison`. -/
 theorem not_isIso_formsDirectImageComparison_blowUpToBase_of_isIso {S X Z : Scheme.{u}}
     (f : X ⟶ S) (i : Z ⟶ X) [IsIso i] [Nonempty Z] :
-    ¬ IsIso (Scheme.Hom.formsDirectImageComparison (blowUpToBase i.ker) f 0) := by
+    ¬ IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (AlgebraicGeometry.blowUpToBase i.ker) f 0) := by
   have : Nonempty X := ⟨i (Classical.arbitrary Z)⟩
   have := isEmpty_blowUp_ker_of_isIso' i
   exact not_isIso_of_isEmpty f _ _ _
@@ -154,7 +154,7 @@ exceptional divisor of `AlgebraicGeometry.blowUp` and its structure morphism
 `AlgebraicGeometry.exceptionalDivisorToCentre`. -/
 theorem not_isIso_formsDirectImageComparison_exceptionalDivisorToCentre_of_isIso
     {S X Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsIso i] [Nonempty Z] :
-    ¬ IsIso (Scheme.Hom.formsDirectImageComparison (exceptionalDivisorToCentre i) (i ≫ f) 0) := by
+    ¬ IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (AlgebraicGeometry.exceptionalDivisorToCentre i) (i ≫ f) 0) := by
   have := isEmpty_blowUp_ker_of_isIso' i
   have : IsEmpty (AlgebraicGeometry.exceptionalDivisor i.ker) :=
     ⟨fun x => isEmptyElim ((AlgebraicGeometry.exceptionalIdeal i.ker).subschemeι x)⟩
@@ -166,9 +166,9 @@ hold and neither comparison is an isomorphism in degree `0`. -/
 theorem exists_smooth_not_isIso_formsDirectImageComparison_blowUpToBase :
     ∃ (S X Z : Scheme.{u}) (f : X ⟶ S) (i : Z ⟶ X) (_ : IsClosedImmersion i) (_ : Smooth f)
       (_ : Smooth (i ≫ f)),
-      ¬ IsIso (Scheme.Hom.formsDirectImageComparison (blowUpToBase i.ker) f 0) ∧
+      ¬ IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (AlgebraicGeometry.blowUpToBase i.ker) f 0) ∧
         ¬ IsIso
-          (Scheme.Hom.formsDirectImageComparison (exceptionalDivisorToCentre i) (i ≫ f) 0) := by
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (AlgebraicGeometry.exceptionalDivisorToCentre i) (i ≫ f) 0) := by
   let X : Scheme.{u} := Spec (.of (ULift.{u} ℚ))
   exact ⟨X, X, X, 𝟙 X, 𝟙 X, inferInstance, inferInstance, inferInstance,
     not_isIso_formsDirectImageComparison_blowUpToBase_of_isIso (𝟙 X) (𝟙 X),

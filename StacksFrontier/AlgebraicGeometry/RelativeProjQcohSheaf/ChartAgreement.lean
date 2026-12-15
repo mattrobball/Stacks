@@ -97,7 +97,7 @@ untouched by this file, its chart-wise Veronese computation being
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
@@ -202,7 +202,7 @@ the only shape in which the two chart-wise classes of one class of quadruples fo
 be compared: the two factorizations `g_Z ≫ Z.ι` and `g_U ≫ U.ι` of one morphism `T ⟶ S` are
 *equal* and not identical, so the two quotients are different types. -/
 theorem eq_mk_congrBaseStrict_of_heq {g g' : T ⟶ S} (h : g = g') (P : Quadruple g B d)
-    (q : Quotient (Quadruple.setoid g' B d))
+    (q : _root_.Quotient (Quadruple.setoid g' B d))
     (hq : HEq q (Quotient.mk (Quadruple.setoid g B d) P)) :
     q = Quotient.mk (Quadruple.setoid g' B d) (congrBaseStrict h P) := by
   subst h
@@ -320,13 +320,13 @@ theorem Fd.chartHom_eq_of_le (P : RelativeProjData A) (hZU : Z ≤ U)
   have hbase : gU ≫ U.ι = gZ ≫ Z.ι := (congrArg Sigma.fst h).symm
   -- one quadruple for `𝒜` on `S`, over the factorization through `Z`
   obtain ⟨Pq, hPq⟩ := Quotient.exists_rep
-    (show Quotient (Quadruple.setoid (gZ ≫ Z.ι) (situationAlgebra A) (k : ℤ)) from
+    (show _root_.Quotient (Quadruple.setoid (gZ ≫ Z.ι) (situationAlgebra A) (k : ℤ)) from
       (Fd.chartClassInv A Z (⟨gZ, qZ⟩ : Fd (situationAlgebra (A.restrict Z.ι)) (k : ℤ) T)).2)
   have hZclass : (⟨gZ, qZ⟩ : Fd (situationAlgebra (A.restrict Z.ι)) (k : ℤ) T)
       = Fd.chartClass A Z gZ (Quotient.mk _ Pq) := by
     rw [hPq]
     exact (Fd.chartClass_chartClassInv A Z _).symm
-  have hq2 : (show Quotient (Quadruple.setoid (gU ≫ U.ι) (situationAlgebra A) (k : ℤ)) from
+  have hq2 : (show _root_.Quotient (Quadruple.setoid (gU ≫ U.ι) (situationAlgebra A) (k : ℤ)) from
         (Fd.chartClassInv A U (⟨gU, qU⟩ : Fd (situationAlgebra (A.restrict U.ι)) (k : ℤ) T)).2)
       = Quotient.mk _ (Quadruple.congrBaseStrict hbase.symm Pq) :=
     Quadruple.eq_mk_congrBaseStrict_of_heq hbase.symm Pq _

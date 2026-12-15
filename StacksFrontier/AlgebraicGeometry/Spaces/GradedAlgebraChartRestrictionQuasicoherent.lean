@@ -42,17 +42,19 @@ by `rfl`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The hypothesis, discharged -/
 
@@ -63,7 +65,7 @@ This is the étale-to-Zariski direction of Descent, Stacks 03DX, in the form
 `AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme`, read for a homogeneous piece. -/
 theorem isQuasicoherent_restrictToChartScheme_piece {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra (structureRingSheaf B S hS X))
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (n : ℤ) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (V : SmallEtale B S hS X.obj) (n : ℤ) :
     (restrictToChartScheme B S hS X.obj X.property (A.piece n) V).IsQuasicoherent :=
   isQuasicoherent_restrictToChartScheme B S hS X (A.piece n) (hA n) V
 
@@ -79,7 +81,7 @@ def relativeProjChartAlgebraOfQc {X : AlgebraicSpaces B S hS}
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) :
     SheafGradedAlgebra (chartScheme V) :=
   relativeProjChartAlgebra A V hcomm hneg hA
 
@@ -92,7 +94,7 @@ theorem relativeProjChartAlgebraOfQc_piece {X : AlgebraicSpaces B S hS}
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (n : ℤ) :
     (relativeProjChartAlgebraOfQc B S hS A V hcomm hneg hA).piece n =
       restrictToChartScheme B S hS X.obj X.property (A.piece n) V :=
   rfl
@@ -139,3 +141,4 @@ theorem relativeProjChartSituationOfSituation_algebra_piece (n : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

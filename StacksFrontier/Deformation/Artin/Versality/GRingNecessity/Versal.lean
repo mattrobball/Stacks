@@ -50,11 +50,12 @@ of Stacks 07XH, and it is pinned down by that compatibility.
 * [Stacks Project, Tag 0CXJ](https://stacks.math.columbia.edu/tag/0CXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -267,7 +268,7 @@ end Base
 section Thin
 
 variable (𝔪 : Ideal Λ) [𝔪.IsMaximal] (C : Type u) [CommRing C] [Algebra Λ C]
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
   {Λ' k : Type u} [CommRing Λ'] [Field k] [Algebra Λ' k] (iΛ : Spec (.of Λ') ⟶ Spec (.of Λ))
   {x₀ : (factorizationCategory 𝔪 C B hS).val.obj}
   {hx₀ : ((factorizationCategory 𝔪 C B hS).val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -434,7 +435,7 @@ end FormalObjects
 section Versality
 
 variable [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal] (C : Type u) [CommRing C]
-  [Algebra Λ C] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+  [Algebra Λ C] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
 
 /-- Morphisms into an object equal to `Y` form a subsingleton when those into `Y` do. -/
 theorem subsingleton_hom_of_eq {𝒞 : Type*} [Category 𝒞] {X Y Y' : 𝒞} (h : Y' = Y)
@@ -527,3 +528,4 @@ end Versality
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

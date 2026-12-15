@@ -56,9 +56,10 @@ covering set of the tag is carried.
 * [Stacks Project, Tag 09WC](https://stacks.math.columbia.edu/tag/09WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -84,8 +85,8 @@ structure SimplicialSite where
   coverage_isStableUnderComposition : ∀ n, (coverage n).IsStableUnderComposition
   /-- Every transition is a morphism of the associated Grothendieck sites. -/
   isMorphismOfSites : ∀ {m n} (φ : m ⟶ n),
-    (underlying.map φ).toFunctor.IsMorphismOfSites
-      ((coverage m).toGrothendieck) ((coverage n).toGrothendieck)
+    (Functor.IsMorphismOfSites (underlying.map φ).toFunctor
+      ((coverage m).toGrothendieck) ((coverage n).toGrothendieck))
   /-- A transition functor takes covering families to covering families. -/
   coverPreserving : ∀ {m n} (φ : m ⟶ n),
     coverage m ≤ (coverage n).comap (underlying.map φ).toFunctor
@@ -238,3 +239,4 @@ end SimplicialSite
 end CategoryTheory
 
 end
+end Stacks

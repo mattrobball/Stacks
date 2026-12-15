@@ -389,7 +389,7 @@ rather than as a directed system: the six clauses of the source are recovered by
 the subrings of `R` of finite type over `ℤ` containing `R₀` and base changing `S₀` and `M₀`
 along `R₀ → R_λ`, and conversely the source's system gives such an `R₀` as the image of any
 `R_λ` in `R`. See the module docstring."]
-public theorem Algebra.exists_subring_finiteType_int_isPushout_isBaseChange
+public theorem _root_.Stacks.Algebra.exists_subring_finiteType_int_isPushout_isBaseChange
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S]
     (M : Type v) [AddCommGroup M] [Module S M] [Module.FinitePresentation S M] :
     ∃ (R₀ : Subring R) (S₀ M₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀)

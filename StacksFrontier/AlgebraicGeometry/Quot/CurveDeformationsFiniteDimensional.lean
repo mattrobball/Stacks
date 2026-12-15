@@ -15,21 +15,23 @@ public import StacksFrontier.Deformation.CofiberedPresentation.Criteria
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Examples
 
 namespace AlgebraicGeometry.CurveDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} {Λ k : Type u} [CommRing Λ]
-  [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ integerBase} (x : CurveFamily B hZ)
-  (hx : (projection B hZ).obj x = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ integerBase} (x : CurveFamily B hZ)
+  (hx : (projection B hZ).obj x = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The category of families of curves is fibred in groupoids over the big fppf site of the
 integers, read in the slice over `Spec ℤ`. -/
 theorem curvesProjectionOver_isFiberedInGroupoids :
-    (curvesProjectionOver B hZ).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
     (curvesProjectionOver B hZ) rfl (curvesProjection_isFiberedInGroupoids B hZ)
 
 /-- The predeformation category of a family of curves over a field is a deformation category:
@@ -71,10 +73,10 @@ theorem finiteDimensional_predeformation :
       (letI : Fact (IsPredeformationCategory
           (BasedCategory.ofFunctor (predeformation x hx).projection).p) := ⟨hD.predeformation⟩;
         letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-          (isomorphismClasses (BasedCategory.ofFunctor (predeformation x hx).projection)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformation x hx).projection)
             hD.predeformation.cofibered))) := ⟨tangentConditionS2.{u, u, u} hD⟩;
         FiniteDimensional k (artinianTangentSpace Λ k
-          (isomorphismClasses (BasedCategory.ofFunctor (predeformation x hx).projection)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformation x hx).projection)
             hD.predeformation.cofibered))) ∧
       ∀ y, (predeformation x hx).projection.obj y = residueFieldObject.{u, u, u} Λ k →
         ∀ PF : ChosenPushforwardsAt (predeformation x hx).projection y,
@@ -105,3 +107,4 @@ theorem finiteDimensional_predeformation :
       (finiteDimensional_localizedAutomorphismFunctorTangent_schemeDeformation (scheme x hx) _)
 
 end AlgebraicGeometry.CurveDeformation
+end Stacks

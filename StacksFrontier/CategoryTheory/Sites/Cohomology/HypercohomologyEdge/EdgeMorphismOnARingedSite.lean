@@ -378,7 +378,7 @@ public theorem homologyPostcompose_isRightDerivedFunctor
   let H := DerivedCategory.homologyFunctor B q
   let G' := G ⋙ H
   have hpt :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective G' hA
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective G' hA
   have : G'.HasPointwiseRightDerivedFunctor W := hpt.1
   have : G'.HasRightDerivedFunctor W := inferInstance
   let R' := G'.totalRightDerived QA W
@@ -398,7 +398,7 @@ public theorem homologyPostcompose_isRightDerivedFunctor
     have hβ : IsIso (β.app (Q.obj I)) :=
       hpt.2 (D := DerivedCategory A) (L := QA) R' β I hI
     have hα : IsIso (α.app (Q.obj I)) :=
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
         G hA).2 (D := DerivedCategory A) (L := QA) R α I hI
     have hα' : IsIso (α'.app (Q.obj I)) := by
       dsimp [α']
@@ -574,7 +574,7 @@ public lemma isIso_derivedHomologyComparison_app_of_isKInjective
     IsIso ((derivedHomologyComparison F R α hA q).app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))) := by
   have hα : IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
       (D := DerivedCategory A) (L := DerivedCategory.Qh) R α I hI
   have htarget := isIso_homotopyHomologyComparisonToDerived_app F I q

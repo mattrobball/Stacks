@@ -14,19 +14,23 @@ transport of `f.asFiber x` along that proof: this is
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The point of `f.fiber y` determined by a point `x` of the source together with a proof
 that `f x = y`. For `h = rfl` this is `AlgebraicGeometry.Scheme.Hom.asFiber`. -/
-def asFiberAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
+def asFiberAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
     f.fiber y := h ▸ f.asFiber x
 
 end Scheme.Hom
 
 end AlgebraicGeometry
+end Stacks

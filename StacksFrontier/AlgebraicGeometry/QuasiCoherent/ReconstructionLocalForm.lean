@@ -36,17 +36,19 @@ business of `StacksFrontier/AlgebraicGeometry/QuasiCoherent/ReconstructionGlobal
 * [Stacks Project, Lemma 56.6.3 (Tag 0GPG)](https://stacks.math.columbia.edu/tag/0GPG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -60,11 +62,11 @@ are an equivalence `F_U : QCoh(𝒪_U) ≌ QCoh(𝒪_V)` compatible with `e` and
 isomorphism of schemes `f_U : V ≅ U` and an invertible sheaf `L_U` of `𝒪_V`-modules such that
 `F_U` is inverse image along `f_U` followed by `- ⊗_{𝒪_V} L_U`. -/
 theorem exists_isAffineOpen_schemeIso_invertibleSheaf_of_isFinitePresentation (U : X.Opens)
-    (hUaff : IsAffineOpen U)
+    (hUaff : AlgebraicGeometry.IsAffineOpen U)
     (G : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     [SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) G.obj]
     (hG : supportSet G.obj = (U : Set X)ᶜ) :
-    ∃ V : Y.Opens, IsAffineOpen V ∧ IsCompact (V : Set Y) ∧
+    ∃ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V ∧ IsCompact (V : Set Y) ∧
       ∃ (F : (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ⥤
           (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).FullSubcategory)
         (f : V.toScheme ≅ U.toScheme) (L : SheafOfModules.{u} V.toScheme.ringCatSheaf),
@@ -94,3 +96,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

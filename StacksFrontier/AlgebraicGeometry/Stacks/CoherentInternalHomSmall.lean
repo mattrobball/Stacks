@@ -51,9 +51,10 @@ object, the quasi-coherator's value on the internal Hom.
 * [Stacks Project, Tag 0GR6](https://stacks.math.columbia.edu/tag/0GR6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -80,7 +81,7 @@ theorem isCoherentOnSite_internalHomSheafSmall (𝒳 : AlgebraicStacks.{u, t} B 
     [hsm : EssentiallySmall.{u} 𝒳.val.val.obj]
     (ℱ 𝒢 : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hℱ : ℱ.IsFinitePresentationOnSite)
+    (hℱ : (SheafOfModules.IsFinitePresentationOnSite ℱ))
     (h𝒢 : SheafOfModules.IsCoherentOnSite 𝒢) :
     SheafOfModules.IsCoherentOnSite
       (@RingedSite.internalHomSheafSmall.{u, u, u + 1, u}
@@ -130,3 +131,4 @@ theorem isCoherent_internalHomSheafSmall (𝒳 : AlgebraicStacks.{u, t} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

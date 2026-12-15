@@ -64,7 +64,7 @@ E₂|_{X₁' ∩ X₂} zero are equal"]
 theorem localizedPowerSumOfClosedCover_eq
     (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ)
     (hcover' : Set.range i₁'.base ∪ Set.range i₂.base = Set.univ)
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂))
     (hzero' : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -89,15 +89,15 @@ with E₂|_{X₁ ∩ X₂} and E₂|_{X₁' ∩ X₂} finite locally free of ran
 theorem localizedChernClassOfClosedCover_eq
     (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ)
     (hcover' : Set.range i₁'.base ∪ Set.range i₂.base = Set.univ)
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M))
-    (hres' : ∃ M : (pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M))
+    (hres' : ∃ M : (Limits.pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁' i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁' i₂).Modules 0).obj M)) :
+        (DerivedCategory.singleFunctor (Limits.pullback i₁' i₂).Modules 0).obj M)) :
     localizedChernClassOfClosedCover C sX i₁ i₂ hcover hE₂ p hres =
       localizedChernClassOfClosedCover C sX i₁' i₂ hcover' hE₂ p hres' :=
   eq_of_isClosedCoverLocalizedClass C _ sX (i₁ ≫ sX) (i₁' ≫ sX) (i₂ ≫ sX) i₁ rfl i₁' rfl i₂

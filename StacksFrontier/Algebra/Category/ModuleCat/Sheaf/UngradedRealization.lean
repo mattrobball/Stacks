@@ -305,31 +305,31 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
   [HasSheafify J RingCat.{w}]
 
 /-- **The ungraded realization of a sheaf of graded algebras, as a sheaf of rings.** -/
-noncomputable def GradedAlgebra.ungradedSheaf (A : GradedAlgebra.{w, w} R) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedSheaf (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) :
     Sheaf J RingCat.{w} :=
   A.toPresheafGradedAlgebra.totalSheaf J
 
 /-- A homogeneous local section of a sheaf of graded algebras, viewed in its ungraded
 realization. -/
-noncomputable def GradedAlgebra.ungradedIncl (A : GradedAlgebra.{w, w} R) {X : Cᵒᵖ} (i : ℤ)
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) {X : Cᵒᵖ} (i : ℤ)
     (x : (A.piece i).val.obj X) : A.ungradedSheaf.obj.obj X :=
   A.toPresheafGradedAlgebra.inclSheaf J i x
 
 /-- The multiplication of the ungraded realization agrees with the graded multiplication on
 homogeneous local sections. -/
-lemma GradedAlgebra.ungradedIncl_mul (A : GradedAlgebra.{w, w} R) {X : Cᵒᵖ} (i j : ℤ)
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_mul (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) {X : Cᵒᵖ} (i j : ℤ)
     (x : (A.piece i).val.obj X) (y : (A.piece j).val.obj X) :
     A.ungradedIncl i x * A.ungradedIncl j y =
       A.ungradedIncl (i + j) ((A.mul i j).app X x y) :=
   A.toPresheafGradedAlgebra.inclSheaf_mul J i j x y
 
 /-- The unit of the ungraded realization is the image of the graded unit. -/
-lemma GradedAlgebra.ungradedIncl_one (A : GradedAlgebra.{w, w} R) (X : Cᵒᵖ) :
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_one (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) (X : Cᵒᵖ) :
     A.ungradedIncl 0 (A.one.eval X) = (1 : A.ungradedSheaf.obj.obj X) :=
   A.toPresheafGradedAlgebra.inclSheaf_one J X
 
 /-- **The structure map of the ungraded realization, as a morphism of sheaves of rings.** -/
-noncomputable def GradedAlgebra.ungradedStructureMap (A : GradedAlgebra.{w, w} R) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedStructureMap (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) :
     R ⟶ A.ungradedSheaf :=
   ObjectProperty.homMk (A.toPresheafGradedAlgebra.structureSheafHom J)
 
@@ -338,7 +338,7 @@ variable [J.WEqualsLocallyBijective RingCat.{w}]
 
 /-- The image of the structure map of the ungraded realization of a sheaf of graded algebras is
 central. -/
-lemma GradedAlgebra.ungradedStructureMap_commutes (A : GradedAlgebra.{w, w} R) (X : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedStructureMap_commutes (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) (X : Cᵒᵖ)
     (r : R.obj.obj X) (a : A.ungradedSheaf.obj.obj X) :
     (A.ungradedStructureMap.hom.app X).hom r * a =
       a * (A.ungradedStructureMap.hom.app X).hom r :=
@@ -353,45 +353,45 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   [HasSheafify J RingCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The ungraded tensor algebra of a sheaf of modules, as a sheaf of rings.** -/
-noncomputable def tensorRingSheaf : Sheaf J RingCat.{w} := A.tensor.ungradedSheaf
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorRingSheaf : Sheaf J RingCat.{w} := A.tensor.ungradedSheaf
 
 /-- **The ungraded exterior algebra of a sheaf of modules, as a sheaf of rings.** -/
-noncomputable def exteriorRingSheaf : Sheaf J RingCat.{w} := A.exterior.ungradedSheaf
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorRingSheaf : Sheaf J RingCat.{w} := A.exterior.ungradedSheaf
 
 /-- **The ungraded symmetric algebra of a sheaf of modules, as a sheaf of rings.** -/
-noncomputable def symmetricRingSheaf : Sheaf J RingCat.{w} := A.symmetric.ungradedSheaf
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricRingSheaf : Sheaf J RingCat.{w} := A.symmetric.ungradedSheaf
 
 /-- The structure map of the ungraded tensor algebra. -/
-noncomputable def tensorRingStructureMap : toRingCat J Osharp ⟶ A.tensorRingSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorRingStructureMap : Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ A.tensorRingSheaf :=
   A.tensor.ungradedStructureMap
 
 /-- The structure map of the ungraded exterior algebra. -/
-noncomputable def exteriorRingStructureMap : toRingCat J Osharp ⟶ A.exteriorRingSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorRingStructureMap : Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ A.exteriorRingSheaf :=
   A.exterior.ungradedStructureMap
 
 /-- The structure map of the ungraded symmetric algebra. -/
-noncomputable def symmetricRingStructureMap : toRingCat J Osharp ⟶ A.symmetricRingSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricRingStructureMap : Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ A.symmetricRingSheaf :=
   A.symmetric.ungradedStructureMap
 
 /-- The degree-one generator of the ungraded tensor algebra: a local section of `F`, viewed in
 the ungraded tensor ring sheaf. -/
-noncomputable def tensorRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.tensorRingSheaf.obj.obj X :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.tensorRingSheaf.obj.obj X :=
   A.tensor.ungradedIncl 1 (A.tensorGenerator.val.app X s)
 
 /-- The degree-one generator of the ungraded exterior algebra. -/
-noncomputable def exteriorRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.exteriorRingSheaf.obj.obj X :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.exteriorRingSheaf.obj.obj X :=
   A.exterior.ungradedIncl 1 (A.exteriorGenerator.val.app X s)
 
 /-- The degree-one generator of the ungraded symmetric algebra. -/
-noncomputable def symmetricRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.symmetricRingSheaf.obj.obj X :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricRingGen {X : Cᵒᵖ} (s : F.val.obj X) : A.symmetricRingSheaf.obj.obj X :=
   A.symmetric.ungradedIncl 1 (A.symmetricGenerator.val.app X s)
 
 /-- The product of two degree-one generators of the ungraded tensor algebra is the image of their
 graded product. -/
-lemma tensorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
     A.tensorRingGen s * A.tensorRingGen t =
       A.tensor.ungradedIncl (1 + 1)
         ((A.tensor.mul 1 1).app X (A.tensorGenerator.val.app X s)
@@ -399,7 +399,7 @@ lemma tensorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
   A.tensor.ungradedIncl_mul 1 1 _ _
 
 /-- The product of two degree-one generators of the ungraded exterior algebra. -/
-lemma exteriorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
     A.exteriorRingGen s * A.exteriorRingGen t =
       A.exterior.ungradedIncl (1 + 1)
         ((A.exterior.mul 1 1).app X (A.exteriorGenerator.val.app X s)
@@ -407,7 +407,7 @@ lemma exteriorRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
   A.exterior.ungradedIncl_mul 1 1 _ _
 
 /-- The product of two degree-one generators of the ungraded symmetric algebra. -/
-lemma symmetricRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricRingGen_mul {X : Cᵒᵖ} (s t : F.val.obj X) :
     A.symmetricRingGen s * A.symmetricRingGen t =
       A.symmetric.ungradedIncl (1 + 1)
         ((A.symmetric.mul 1 1).app X (A.symmetricGenerator.val.app X s)
@@ -423,8 +423,8 @@ open CategoryTheory.Sheaf PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   [HasSheafify J RingCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
@@ -433,36 +433,36 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 rings.** This instantiates `TensorExteriorSymmetricAlgebras.tensorRingSheaf` at the
 bundle `SheafOfModules.tensorExteriorSymmetricAlgebras`, which is what shows the hypothesis of
 the previous section to be satisfiable rather than vacuous. -/
-noncomputable def sectionwiseTensorRingSheaf : Sheaf J RingCat.{w} :=
-  (tensorExteriorSymmetricAlgebras J a F).tensorRingSheaf
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseTensorRingSheaf : Sheaf J RingCat.{w} :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).tensorRingSheaf
 
 /-- The ungraded exterior algebra of the sheafification of a presheaf of modules, as a sheaf of
 rings. -/
-noncomputable def sectionwiseExteriorRingSheaf : Sheaf J RingCat.{w} :=
-  (tensorExteriorSymmetricAlgebras J a F).exteriorRingSheaf
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseExteriorRingSheaf : Sheaf J RingCat.{w} :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).exteriorRingSheaf
 
 /-- The ungraded symmetric algebra of the sheafification of a presheaf of modules, as a sheaf of
 rings. -/
-noncomputable def sectionwiseSymmetricRingSheaf : Sheaf J RingCat.{w} :=
-  (tensorExteriorSymmetricAlgebras J a F).symmetricRingSheaf
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseSymmetricRingSheaf : Sheaf J RingCat.{w} :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).symmetricRingSheaf
 
 /-- The structure map of the ungraded tensor algebra of the sheafification of a presheaf of
 modules. -/
-noncomputable def sectionwiseTensorRingStructureMap :
-    toRingCat J Osharp ⟶ sectionwiseTensorRingSheaf J a F :=
-  (tensorExteriorSymmetricAlgebras J a F).tensorRingStructureMap
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseTensorRingStructureMap :
+    Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ Stacks.SheafOfModules.sectionwiseTensorRingSheaf J a F :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).tensorRingStructureMap
 
 /-- The structure map of the ungraded exterior algebra of the sheafification of a presheaf of
 modules. -/
-noncomputable def sectionwiseExteriorRingStructureMap :
-    toRingCat J Osharp ⟶ sectionwiseExteriorRingSheaf J a F :=
-  (tensorExteriorSymmetricAlgebras J a F).exteriorRingStructureMap
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseExteriorRingStructureMap :
+    Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ Stacks.SheafOfModules.sectionwiseExteriorRingSheaf J a F :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).exteriorRingStructureMap
 
 /-- The structure map of the ungraded symmetric algebra of the sheafification of a presheaf of
 modules. -/
-noncomputable def sectionwiseSymmetricRingStructureMap :
-    toRingCat J Osharp ⟶ sectionwiseSymmetricRingSheaf J a F :=
-  (tensorExteriorSymmetricAlgebras J a F).symmetricRingStructureMap
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseSymmetricRingStructureMap :
+    Stacks.CategoryTheory.Sheaf.toRingCat J Osharp ⟶ Stacks.SheafOfModules.sectionwiseSymmetricRingSheaf J a F :=
+  (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F).symmetricRingStructureMap
 
 end Inhabitant
 

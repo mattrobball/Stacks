@@ -186,7 +186,7 @@ theorem exists_isAffineOpen_lift_of_formallySmooth_appLE {X S T T' : Scheme.{u}}
     obtain ⟨y, hy, hxy⟩ := hV'le hx
     exact homeo.injective hxy ▸ hy
   have hV'a : IsAffine (V' : Scheme.{u}) := hV'
-  obtain ⟨b, hb₁, hb₂⟩ := exists_lift_of_range_subset_of_formallySmooth f
+  obtain ⟨b, hb₁, hb₂⟩ := AlgebraicGeometry.exists_lift_of_range_subset_of_formallySmooth f
     (isFirstOrderThickening_morphismRestrict hi V') ((i ⁻¹ᵁ V').ι ≫ a) (V'.ι ≫ h)
     (by rw [Category.assoc, hcomm, ← Category.assoc, ← morphismRestrict_ι, Category.assoc])
     hV hW hWV (hf W hW V hV hWV)

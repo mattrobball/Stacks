@@ -45,7 +45,7 @@ along the identity-on-objects equivalence `Stacks.Duality.TwistedInverseImageDua
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -68,8 +68,8 @@ def quasiCoherentDerivedTensorFlipCompιIso (Z : Scheme.{u}) (W : quasiCoherentD
       ((derivedTensor Z).map g.hom).app W.obj
     rw [CategoryTheory.Functor.map_id, Category.comp_id])
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y) [IsProper f.left]
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) [IsProper f.left]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- For a proper morphism `f` of `FTS S` and any compactification `j`, the upper shriek functor
 `f^! : D⁺_QCoh(𝒪_Y) ⥤ D⁺_QCoh(𝒪_X)` is the restriction to `D⁺_QCoh(𝒪_Y)` of any right adjoint `a`
@@ -88,16 +88,16 @@ def upperShriekPlusIsoRightAdjointOfIsProper
 small model. -/
 theorem isBoundedBelow_comparison_functor_obj {Z : Scheme.{u}} (M : Std Z)
     (hM : @DerivedCategoryB.IsBoundedBelow Z.Modules _ _
-      (PerfectApproximation.standardModel Z) M) :
+      (AlgebraicGeometry.PerfectApproximation.standardModel Z) M) :
     DerivedCategoryB.IsBoundedBelow ((comparison Z).functor.obj M) := by
   obtain ⟨n, hn⟩ := hM
-  exact ⟨n, fun i hi => (PerfectApproximation.isZero_homology_standard_iff M i).1 (hn i hi)⟩
+  exact ⟨n, fun i hi => (AlgebraicGeometry.PerfectApproximation.isZero_homology_standard_iff M i).1 (hn i hi)⟩
 
 /-- `f^!M`, read at the standard model, is `a(M)` read at the standard model, for `f` proper and
 `M` bounded below with quasi-coherent cohomology. -/
 def upperShriekObjStdIsoRightAdjointStd (M : (qcoh Y.left).FullSubcategory)
     (hM : @DerivedCategoryB.IsBoundedBelow Y.left.Modules _ _
-      (PerfectApproximation.standardModel Y.left) M.obj) :
+      (AlgebraicGeometry.PerfectApproximation.standardModel Y.left) M.obj) :
     (comparison X.left).inverse.obj
         ((upperShriek f j).obj ⟨(comparison Y.left).functor.obj M.obj, M.property⟩).obj ≅
       (rightAdjointStd f.left).obj M :=
@@ -118,11 +118,11 @@ with `f^!M ≅ a(M)`. The derived internal Homs and `Rf_*` are read at the stand
 def sheafHomUpperShriekIsoOfIsProper (K : Std X.left) (hK : minusCoh X.left K)
     (M : (qcoh Y.left).FullSubcategory)
     (hM : @DerivedCategoryB.IsBoundedBelow Y.left.Modules _ _
-      (PerfectApproximation.standardModel Y.left) M.obj) :
-    (push f.left).obj (((sheafHom X.left).obj (op K)).obj ((comparison X.left).inverse.obj
+      (AlgebraicGeometry.PerfectApproximation.standardModel Y.left) M.obj) :
+    (push f.left).obj (((TwistedInverseImageDuality.sheafHom X.left).obj (op K)).obj ((comparison X.left).inverse.obj
         ((upperShriek f j).obj ⟨(comparison Y.left).functor.obj M.obj, M.property⟩).obj)) ≅
-      ((sheafHom Y.left).obj (op ((push f.left).obj K))).obj M.obj :=
-  (push f.left).mapIso (((sheafHom X.left).obj (op K)).mapIso
+      ((TwistedInverseImageDuality.sheafHom Y.left).obj (op ((push f.left).obj K))).obj M.obj :=
+  (push f.left).mapIso (((TwistedInverseImageDuality.sheafHom X.left).obj (op K)).mapIso
       (upperShriekObjStdIsoRightAdjointStd f j M hM)) ≪≫
     sheafyTraceIsoStd f.left K hK M hM
 
@@ -152,11 +152,11 @@ theorem upperShriek_rightAdjoint_and_duality_of_isProper :
         Nonempty (upperShriekPlus f j ⋙ ObjectProperty.ι _ ≅ ObjectProperty.ι _ ⋙ a)) ∧
       ∀ (K : Std X.left) (_ : minusCoh X.left K) (M : (qcoh Y.left).FullSubcategory)
         (_ : @DerivedCategoryB.IsBoundedBelow Y.left.Modules _ _
-          (PerfectApproximation.standardModel Y.left) M.obj),
-        Nonempty ((push f.left).obj (((sheafHom X.left).obj (op K)).obj
+          (AlgebraicGeometry.PerfectApproximation.standardModel Y.left) M.obj),
+        Nonempty ((push f.left).obj (((TwistedInverseImageDuality.sheafHom X.left).obj (op K)).obj
             ((comparison X.left).inverse.obj
               ((upperShriek f j).obj ⟨(comparison Y.left).functor.obj M.obj, M.property⟩).obj)) ≅
-          ((sheafHom Y.left).obj (op ((push f.left).obj K))).obj M.obj) :=
+          ((TwistedInverseImageDuality.sheafHom Y.left).obj (op ((push f.left).obj K))).obj M.obj) :=
   ⟨fun M hM => isBoundedBelow_upperShriek_obj f j M hM,
     fun a adj => ⟨upperShriekPlusIsoRightAdjointOfIsProper f j a adj⟩,
     fun K hK M hM => ⟨sheafHomUpperShriekIsoOfIsProper f j K hK M hM⟩⟩
@@ -171,8 +171,8 @@ compactification) and `K ∈ D⁻_Coh(𝒪_X)`,
 This is clause (2) at `M = ω_Y`, which is bounded below with coherent cohomology. -/
 def sheafHomDualizingIsoOfIsProper {ω : Std Y.left} (hω : TwistedInverseImageDuality.IsDualizing ω)
     (K : Std X.left) (hK : minusCoh X.left K) :
-    (push f.left).obj (((sheafHom X.left).obj (op K)).obj (upperShriekDualizing f j hω)) ≅
-      ((sheafHom Y.left).obj (op ((push f.left).obj K))).obj ω :=
+    (push f.left).obj (((TwistedInverseImageDuality.sheafHom X.left).obj (op K)).obj (upperShriekDualizing f j hω)) ≅
+      ((TwistedInverseImageDuality.sheafHom Y.left).obj (op ((push f.left).obj K))).obj ω :=
   sheafHomUpperShriekIsoOfIsProper f j K hK (TwistedInverseImageDuality.dualizingObject hω)
     (isBoundedBelow_of_isDualizing_std hω)
 
@@ -186,9 +186,9 @@ open UpperShriekDuality in
   RHom(Rf_* K, omega_Y) for K in D^-_Coh(O_X); clause (2) at M = omega_Y"]
 theorem nonempty_sheafHomDualizingIsoOfIsProper {ω : Std Y.left}
     (hω : TwistedInverseImageDuality.IsDualizing ω) (K : Std X.left) (hK : minusCoh X.left K) :
-    Nonempty ((push f.left).obj (((sheafHom X.left).obj (op K)).obj
+    Nonempty ((push f.left).obj (((TwistedInverseImageDuality.sheafHom X.left).obj (op K)).obj
         (upperShriekDualizing f j hω)) ≅
-      ((sheafHom Y.left).obj (op ((push f.left).obj K))).obj ω) :=
+      ((TwistedInverseImageDuality.sheafHom Y.left).obj (op ((push f.left).obj K))).obj ω) :=
   ⟨sheafHomDualizingIsoOfIsProper f j hω K hK⟩
 
 end Stacks.Duality

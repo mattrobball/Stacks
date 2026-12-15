@@ -24,6 +24,7 @@ public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -1233,7 +1234,7 @@ private lemma isPseudoCoherentFrom_of_extColimitCondition
     have hL : L.IsLE (t - 1) :=
       @isLE_cone_of_epi_top_homology _ _ _ _ (Triangle.mk f g h) hT t hLE hKt hf
     have : L.IsLE (m - 1 + n) := by convert hL using 1; dsimp [t]; omega
-    exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m (Triangle.mk f g h) hT
+    exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m (Triangle.mk f g h) hT
       (isPseudoCoherentFrom_Q_of_boundedFiniteFree E hE m)
       (ih L (extColimitCondition_cone E hE f g h hT hK))
 
@@ -1359,3 +1360,4 @@ end DetectingCohomology
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

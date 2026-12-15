@@ -36,13 +36,15 @@ inputs are.
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -64,7 +66,7 @@ theorem isGenusCurveFamily_iff_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -102,7 +104,7 @@ theorem isOpenCurvesLocus_isGenusCurveFamily_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -136,7 +138,7 @@ theorem curvesGenus_decomposition_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -148,7 +150,7 @@ theorem curvesGenus_decomposition_of_h01Statements
     (G : CurveFamily B hZ)
     (hG : IsH01CurveFamily B hZ G) :
     ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         (⋃ g, Ω g) = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsGenusCurveFamily B hZ g F ↔
@@ -157,7 +159,7 @@ theorem curvesGenus_decomposition_of_h01Statements
   have hR := isFiniteLocallyFreeOnSite_firstHigherDirectImage_of h2 hG
   let Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj) :=
     fun g => Space.rankLocus (G.firstDirectImage B hZ) g
-  have hdisj : Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) := fun g g' hne =>
+  have hdisj : _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) := fun g g' hne =>
     Set.disjoint_left.mpr fun s hs hs' => hne (Space.eq_of_mem_rankLocus_of_mem_rankLocus hs hs')
   have hcov : (⋃ g, Ω g) = Set.univ :=
     Set.eq_univ_of_forall fun s => Set.mem_iUnion.mpr (Space.exists_mem_rankLocus hR s)
@@ -192,7 +194,7 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition_of_h01State
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -222,7 +224,7 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition_of_h01State
           IsGenusCurveFamily B hZ g (y.obj (Over.mk (𝟙 U.left))))) ∧
     ∀ G : CurveFamily B hZ, IsH01CurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsGenusCurveFamily B hZ g F ↔
@@ -238,3 +240,4 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition_of_h01State
 end AlgebraicGeometry
 
 end
+end Stacks

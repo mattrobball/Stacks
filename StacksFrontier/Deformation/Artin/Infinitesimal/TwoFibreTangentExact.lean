@@ -31,9 +31,10 @@ are isomorphic glues to a lift of `w`.
 * [Stacks Project, Tag 0DNN](https://stacks.math.columbia.edu/tag/0DNN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -87,20 +88,20 @@ end ExactAlgebra
 /-! ### Morphisms of lifts are isomorphisms -/
 
 section LiftIso
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
 
 /-- A morphism of lifts of `x` is an isomorphism: the lifts form a category fibred in
 groupoids. -/
-public theorem isIso_liftHom (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
+public theorem isIso_liftHom (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X}
     {U : Under (p.obj x)} {s t : (Under.post p).Fiber U} (m : s ⟶ t) : IsIso m := by
   have := (underPost_isFiberedInGroupoids p hp x).fiber_isGroupoid U
   exact IsGroupoid.all_isIso m
 
 /-- A morphism of lifts of `x`, as an isomorphism. -/
-public def liftHomIso (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
+public def liftHomIso (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X}
     {U : Under (p.obj x)} {s t : (Under.post p).Fiber U} (m : s ⟶ t) : s ≅ t :=
   have := isIso_liftHom p hp m
   asIso m
@@ -114,20 +115,20 @@ public theorem isHomLift_inv_vertical (p : X ⥤ C) (R : C) {a b : X} (φ : a �
 end LiftIso
 
 section TwoFibreTangentExact
-open Functor CategoryTheory.TwoFibreProductOver
+open _root_.Functor _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver
 universe u v₁ w₁ v₂ w₂ v₃ w₃
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒵 : Type v₂} [Category.{w₂} 𝒵]
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
-  {p𝒳 : 𝒳 ⥤ BigFppfOver B S hS} {p𝒵 : 𝒵 ⥤ BigFppfOver B S hS}
-  {p𝒴 : 𝒴 ⥤ BigFppfOver B S hS} {P : 𝒳 ⥤ 𝒴} {Q : 𝒵 ⥤ 𝒴}
+  {p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS} {p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  {p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS} {P : 𝒳 ⥤ 𝒴} {Q : 𝒵 ⥤ 𝒴}
   (hP : P ⋙ p𝒴 = p𝒳) (hQ : Q ⋙ p𝒴 = p𝒵)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids)
-  (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
-  (hw : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
+  (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+  (w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
+  (hw : (structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
 
 /-- The comparison isomorphism of a lift of `w`, read as a morphism of lifts of `y = P x`
 from the image of its `𝒳`-component to the image of its `𝒵`-component. -/
@@ -135,8 +136,8 @@ public def twoFibreLiftEta (M : SiteModule A B) (d : TwoFibreLift A B S hS toS h
     (squareZeroLiftPost A B S hS toS hA p𝒳 p𝒴 P hP w.x
         (twoFibreFstOver A B S hS toS hA w hw) M).obj
       ((squareZeroLiftPost A B S hS toS hA
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw M).obj d) ⟶
+        (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+        (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw M).obj d) ⟶
     (squareZeroLiftTransport A B S hS toS hA p𝒴 (P.obj w.x) (Q.obj w.y)
         (twoFibreFstImageOver A B S hS toS hA hP w hw)
         (twoFibreSndImageOver A B S hS toS hA hQ w hw) w.iso
@@ -144,8 +145,8 @@ public def twoFibreLiftEta (M : SiteModule A B) (d : TwoFibreLift A B S hS toS h
       ((squareZeroLiftPost A B S hS toS hA p𝒵 p𝒴 Q hQ w.y
         (twoFibreSndOver A B S hS toS hA w hw) M).obj
         ((squareZeroLiftPost A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-          (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw M).obj
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+          (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw M).obj
           d)) :=
   underFiberHomMk p𝒴 (twoFibreFstImageOver A B S hS toS hA hP w hw)
     (squareZeroArrow A B S hS toS hA M) ((d.val.right).iso).hom
@@ -160,22 +161,22 @@ public theorem twoFibreLift_image_class_eq (M : SiteModule A B)
     liftClassOfOneMorphism A B S hS toS hA p𝒳 p𝒴 P hP w.x
         (twoFibreFstOver A B S hS toS hA w hw) M
         (liftClassOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw M
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+          (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw M
           (Quotient.mk _ d)) =
       liftClassOfOneMorphismTransport A B S hS toS hA p𝒵 p𝒴 Q hQ w.y
         (twoFibreSndOver A B S hS toS hA w hw) (P.obj w.x)
         (twoFibreFstImageOver A B S hS toS hA hP w hw) w.iso
         (twoFibreIso_isHomLift A B S hS toS hA hP hQ w hw) M
         (liftClassOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-          (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw M
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+          (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw M
           (Quotient.mk _ d)) :=
   Quotient.sound ⟨liftHomIso p𝒴 h𝒴
     (twoFibreLiftEta A B S hS toS hA hP hQ w hw M d)⟩
 
 variable (TW : TangentFunctorData A B S hS toS hA
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw)
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw)
   (TX : TangentFunctorData A B S hS toS hA p𝒳 w.x (twoFibreFstOver A B S hS toS hA w hw))
   (TZ : TangentFunctorData A B S hS toS hA p𝒵 w.y (twoFibreSndOver A B S hS toS hA w hw))
   (TY : TangentFunctorData A B S hS toS hA p𝒴 (P.obj w.x)
@@ -189,12 +190,12 @@ public theorem exact_tangentProj_tangentLegDiff (M : SiteModule A B) :
     Function.Exact
       (LinearMap.prod
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+          (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX
           h𝒳 M)
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-          (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+          (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ
           h𝒵 M))
       (LinearMap.coprod
         (tangentLinearMapOfOneMorphism A B S hS toS hA p𝒳 p𝒴 P hP w.x
@@ -226,15 +227,15 @@ public theorem exact_tangentProj_tangentLegDiff (M : SiteModule A B) :
               (Under.w ψ.hom.val))), ?_, ?_⟩
     · apply (TX.liftEquiv M).injective
       refine Eq.trans (liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX M _)
+        (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+        (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX M _)
         ?_
       rw [Equiv.apply_symm_apply, ← hs]
       rfl
     · apply (TZ.liftEquiv M).injective
       refine Eq.trans (liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-        (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ M _)
+        (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+        (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ M _)
         ?_
       rw [Equiv.apply_symm_apply, ← ht]
       rfl
@@ -242,11 +243,11 @@ public theorem exact_tangentProj_tangentLegDiff (M : SiteModule A B) :
     apply (TY.liftEquiv M).injective
     obtain ⟨d, hd⟩ := Quotient.exists_rep (TW.liftEquiv M ζ)
     have e1 := liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX M ζ
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+      (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX M ζ
     have e2 := liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ M ζ
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+      (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ M ζ
     refine (liftEquiv_tangentMapOfOneMorphism A B S hS toS hA p𝒳 p𝒴 P hP w.x
       (twoFibreFstOver A B S hS toS hA w hw) TX TY M u).trans (Eq.trans ?_
         (liftEquiv_tangentMapOfOneMorphismTransport A B S hS toS hA p𝒵 p𝒴 Q hQ w.y
@@ -266,13 +267,13 @@ public theorem exact_tangentProj_tangentLegDiff (M : SiteModule A B) :
 /-- If a tangent vector goes to `0` under the map induced by a `1`-morphism, a representative of
 its lift class goes to the class of the trivial deformation. -/
 private theorem liftClass_eq_trivialDeformation_of_tangentMap_eq_zero {X : Type v₁}
-    [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y] (p : X ⥤ BigFppfOver B S hS)
-    (q : Y ⥤ BigFppfOver B S hS) (F : X ⥤ Y) (hF : F ⋙ q = p) (x : X)
+    [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (F : X ⥤ Y) (hF : F ⋙ q = p) (x : X)
     (hx : p.obj x = algebraOver A B S hS toS hA)
     (T : TangentFunctorData A B S hS toS hA p x hx)
     (T' : TangentFunctorData A B S hS toS hA q (F.obj x)
       (oneMorphism_obj_eq A B S hS toS hA p q F hF x hx))
-    (hq : q.IsFiberedInGroupoids) (M : SiteModule A B) (ζ : T.functor.obj M)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (M : SiteModule A B) (ζ : T.functor.obj M)
     (d : (Under.post p).Fiber
       (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M) : Under (p.obj x)))
     (hd : Quotient.mk _ d = T.liftEquiv M ζ)
@@ -297,24 +298,24 @@ public theorem exact_boundary_tangentProj
     Function.Exact (boundaryLinearMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M)
       (LinearMap.prod
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+          (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX
           h𝒳 M)
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-          (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+          (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ
           h𝒵 M)) := by
   refine exact_prod _ _ _ (fun ζ => ?_)
   constructor
   · rintro ⟨h1, h2⟩
     obtain ⟨d, hd⟩ := Quotient.exists_rep (TW.liftEquiv M ζ)
     have ha := liftClass_eq_trivialDeformation_of_tangentMap_eq_zero A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX h𝒳 M
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+      (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX h𝒳 M
       ζ d hd h1
     have hb := liftClass_eq_trivialDeformation_of_tangentMap_eq_zero A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ h𝒵 M
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+      (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ h𝒵 M
       ζ d hd h2
     obtain ⟨a⟩ := Quotient.exact ha
     obtain ⟨b⟩ := Quotient.exact hb
@@ -446,7 +447,7 @@ public theorem exact_boundary_tangentProj
     refine Eq.trans
       (liftEquiv_twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M _) ?_
     rw [Equiv.apply_symm_apply, ← hd]
-    exact Quotient.sound ⟨liftHomIso _ (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q
+    exact Quotient.sound ⟨liftHomIso _ (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q
       h𝒳 h𝒵 h𝒴 hP hQ) (twoFibreLiftHom A B S hS toS hA w hw M
         (boundaryLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M βa) d
         aI.inv bI.inv havi hbvi hsqf hdaf hdbf)⟩
@@ -462,3 +463,4 @@ end TwoFibreTangentExact
 end Deformation.Artin
 
 end
+end Stacks

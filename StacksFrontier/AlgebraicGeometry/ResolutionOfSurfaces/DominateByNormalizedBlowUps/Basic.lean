@@ -107,7 +107,7 @@ namespace Stacks.ResolutionOfSurfaces
 This is the hypothesis under which the normalization and the normalized blowups of the scheme
 are available. -/
 theorem finite_irreducibleComponents_isCompactOpen_of_isNoetherian {X : Scheme.{u}}
-    [IsNoetherian X] :
+    [AlgebraicGeometry.IsNoetherian X] :
     ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite := by
   intro U _
   have hNoetherian : NoetherianSpace (U : Set X) := NoetherianSpace.set (U : Set X)
@@ -124,15 +124,15 @@ generic point the local ring is a field, by birationality and reducedness of the
 isomorphism contains every point whose local ring is a normal domain of dimension at most one:
 such a point has a neighbourhood over which the morphism is finite, hence a finite fibre. -/
 private theorem mem_maximal_isomorphism_open_of_ringKrullDim_stalk_le_one
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
-    (hf : IsBirational f) (U : X.Opens)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [IsProper f] [AlgebraicGeometry.IsReduced Y]
+    (hf : AlgebraicGeometry.IsBirational f) (U : X.Opens)
     (hUmax : ∀ V : X.Opens, IsIso (f ∣_ V) → V ≤ U) (x : X)
     [IsDomain (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1) :
     x ∈ U := by
   obtain ⟨V, hxV, hfinite⟩ :=
-    exists_isFinite_morphismRestrict_of_ringKrullDim_stalk_le_one f x hdim
-      (Or.inl (residueField_isAlgebraic_of_isBirational f hf))
+    AlgebraicGeometry.exists_isFinite_morphismRestrict_of_ringKrullDim_stalk_le_one f x hdim
+      (Or.inl (AlgebraicGeometry.residueField_isAlgebraic_of_isBirational f hf))
   let xV : V.toScheme := ⟨x, hxV⟩
   have hglobalFiber : (f ⁻¹' {x}).Finite :=
     ((f ∣_ V).finite_preimage_singleton xV).of_injective
@@ -145,18 +145,18 @@ private theorem mem_maximal_isomorphism_open_of_ringKrullDim_stalk_le_one
         (Set.mem_singleton_iff.mp y.property))⟩)
     (fun y z h => Subtype.ext (congrArg (fun w => (w.val.val : Y)) h))
   obtain ⟨W, hxW, hWiso⟩ :=
-    exists_isIso_restrict_of_finite_fiber_of_normal f hf x hglobalFiber
+    AlgebraicGeometry.exists_isIso_restrict_of_finite_fiber_of_normal f hf x hglobalFiber
   exact hUmax W hWiso hxW
 
 /-- A point whose closure has codimension zero is a generic point of an irreducible
 component. -/
 private theorem mem_genericPoints_of_codimension_eq_zero {X : Scheme.{u}} {x : X}
-    (hx : codimension (IrreducibleCloseds.closureSingleton x) = 0) :
+    (hx : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 0) :
     x ∈ genericPoints X := by
-  have hmax : IsMax (IrreducibleCloseds.closureSingleton x) := by
+  have hmax : IsMax (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
     rwa [← Order.coheight_eq_zero, ← codimension_eq_coheight]
   refine ⟨isIrreducible_singleton.closure, fun s hs hsub => ?_⟩
-  have hle : IrreducibleCloseds.closureSingleton x ≤
+  have hle : TopologicalSpace.IrreducibleCloseds.closureSingleton x ≤
       (⟨closure s, hs.closure, isClosed_closure⟩ : IrreducibleCloseds X) :=
     hsub.trans subset_closure
   exact subset_closure.trans (hmax hle)
@@ -165,8 +165,8 @@ private theorem mem_genericPoints_of_codimension_eq_zero {X : Scheme.{u}} {x : X
 isomorphism contains every generic point of its target: the local ring there is a field, being
 isomorphic to the local ring at a generic point of the reduced source. -/
 private theorem mem_maximal_isomorphism_open_of_mem_genericPoints
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
-    (hf : IsBirational f) (U : X.Opens)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [IsProper f] [AlgebraicGeometry.IsReduced Y]
+    (hf : AlgebraicGeometry.IsBirational f) (U : X.Opens)
     (hU : IsGreatest {V : X.Opens | IsIso (f ∣_ V)} U) (x : X)
     (hx : x ∈ genericPoints X) :
     x ∈ U := by
@@ -185,10 +185,10 @@ private theorem mem_maximal_isomorphism_open_of_mem_genericPoints
 Noetherian scheme contains every codimension-one point whose local ring is a discrete valuation
 ring. -/
 private theorem mem_maximal_isomorphism_open_of_codimension_eq_one_of_isDiscreteValuationRing
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsNoetherian X] [IsProper f] [IsReduced Y]
-    (hf : IsBirational f) (U : X.Opens) (_hUiso : IsIso (f ∣_ U))
+    {X Y : Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsProper f] [AlgebraicGeometry.IsReduced Y]
+    (hf : AlgebraicGeometry.IsBirational f) (U : X.Opens) (_hUiso : IsIso (f ∣_ U))
     (hUmax : ∀ V : X.Opens, IsIso (f ∣_ V) → V ≤ U) (x : X)
-    (_hcodim : codimension (IrreducibleCloseds.closureSingleton x) = 1)
+    (_hcodim : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1)
     (hdvr : ∃ _ : IsDomain (X.presheaf.stalk x),
       IsDiscreteValuationRing (X.presheaf.stalk x)) :
     x ∈ U := by
@@ -212,12 +212,12 @@ then birational, and in general because the normalization of a scheme is the nor
 its reduction, whose closed immersion is a homeomorphism. -/
 private theorem bijOn_genericPoints_normalization (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    Set.BijOn (Scheme.normalization X hX)
-      (genericPoints (Scheme.normalizationScheme X hX)) (genericPoints X) := by
-  have hred : IsReduced X.nilradical.subscheme := by
+    Set.BijOn (AlgebraicGeometry.Scheme.normalization X hX)
+      (genericPoints (AlgebraicGeometry.Scheme.normalizationScheme X hX)) (genericPoints X) := by
+  have hred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
     simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
-      Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
+      AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hX)
   have hsurj : Function.Surjective X.nilradical.subschemeι := fun y ↦
     Set.mem_range.mp
       (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
@@ -226,25 +226,25 @@ private theorem bijOn_genericPoints_normalization (X : Scheme.{u})
     Homeomorph.bijOn_genericPoints
       (X.nilradical.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective hsurj)
   have hν : Set.BijOn
-      (X.nilradical.subscheme.normalization (X.finite_irreducibleComponents_reduction hX))
-      (genericPoints (X.nilradical.subscheme.normalizationScheme
-        (X.finite_irreducibleComponents_reduction hX)))
+      ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX))))
+      (genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme X.nilradical.subscheme
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)))))
       (genericPoints X.nilradical.subscheme) :=
-    (X.nilradical.subscheme.isBirational_normalization
-      (X.finite_irreducibleComponents_reduction hX)).bijOn
-  have hfun : ∀ z : Scheme.normalizationScheme X hX,
-      Scheme.normalization X hX z =
+    ((AlgebraicGeometry.Scheme.isBirational_normalization X.nilradical.subscheme
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)))).bijOn
+  have hfun : ∀ z : AlgebraicGeometry.Scheme.normalizationScheme X hX,
+      AlgebraicGeometry.Scheme.normalization X hX z =
         X.nilradical.subschemeι
-          (X.nilradical.subscheme.normalization
-            (X.finite_irreducibleComponents_reduction hX) (e.hom z)) := by
+          ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme
+            ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)) (e.hom z))) := by
     intro z
     rw [← he]
     rfl
-  have hiso : ∀ z : Scheme.normalizationScheme X hX,
-      z ∈ genericPoints (Scheme.normalizationScheme X hX) →
-      e.hom z ∈ genericPoints (X.nilradical.subscheme.normalizationScheme
-        (X.finite_irreducibleComponents_reduction hX)) :=
-    fun _ hz => mem_genericPoints_of_iso e hz
+  have hiso : ∀ z : AlgebraicGeometry.Scheme.normalizationScheme X hX,
+      z ∈ genericPoints (AlgebraicGeometry.Scheme.normalizationScheme X hX) →
+      e.hom z ∈ genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme X.nilradical.subscheme
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)))) :=
+    fun _ hz => AlgebraicGeometry.mem_genericPoints_of_iso e hz
   refine ⟨fun z hz => ?_, fun z hz z' hz' heq => ?_, fun x hx => ?_⟩
   · rw [hfun z]
     exact hι.mapsTo (hν.mapsTo (hiso z hz))
@@ -253,13 +253,13 @@ private theorem bijOn_genericPoints_normalization (X : Scheme.{u})
       (hι.injOn (hν.mapsTo (hiso z hz)) (hν.mapsTo (hiso z' hz')) heq))
   · obtain ⟨r, hr, hrx⟩ := hι.surjOn hx
     obtain ⟨w, hw, hwr⟩ := hν.surjOn hr
-    have hwgen : e.inv w ∈ genericPoints (Scheme.normalizationScheme X hX) := by
-      simpa using mem_genericPoints_of_iso e.symm hw
+    have hwgen : e.inv w ∈ genericPoints (AlgebraicGeometry.Scheme.normalizationScheme X hX) := by
+      simpa using AlgebraicGeometry.mem_genericPoints_of_iso e.symm hw
     refine ⟨e.inv w, hwgen, ?_⟩
     rw [hfun (e.inv w), show e.hom (e.inv w) = w by simp, hwr, hrx]
 
 private lemma isDominant_of_isBirational {X Y : Scheme} (f : X ⟶ Y)
-    (hf : IsBirational f) : IsDominant f := by
+    (hf : AlgebraicGeometry.IsBirational f) : IsDominant f := by
   apply (isDominant_iff f).mpr
   rw [denseRange_iff_closure_range]
   apply Set.eq_univ_of_univ_subset
@@ -267,21 +267,21 @@ private lemma isDominant_of_isBirational {X Y : Scheme} (f : X ⟶ Y)
   exact closure_mono fun y hy => (hf.bijOn.surjOn hy).imp fun _ hx => hx.2
 
 private lemma surjective_functionFieldMap_of_isBirational
-    {X Y : Scheme} [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [IsDominant f]
-    (hf : IsBirational f) : Function.Surjective (functionFieldMap f) := by
+    {X Y : Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [IsDominant f]
+    (hf : AlgebraicGeometry.IsBirational f) : Function.Surjective (AlgebraicGeometry.functionFieldMap f) := by
   have : IsIso (f.stalkMap (genericPoint X)) := hf.isIso_stalkMap _ (by
     rw [genericPoints_eq_singleton]
     rfl)
   exact (asIso ((Y.presheaf.stalkCongr
-    (Inseparable.of_eq (map_genericPoint_of_isDominant f).symm)).hom ≫
+    (Inseparable.of_eq (AlgebraicGeometry.map_genericPoint_of_isDominant f).symm)).hom ≫
       f.stalkMap (genericPoint X))).commRingCatIsoToRingEquiv.surjective
 
 private lemma topologicalKrullDim_le_of_isBirational
-    {X Y : Scheme} [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : IsBirational f) :
+    {X Y : Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y]
+    (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : AlgebraicGeometry.IsBirational f) :
     topologicalKrullDim X ≤ topologicalKrullDim Y := by
   have := isDominant_of_isBirational f hf
-  let := (functionFieldMap f).toAlgebra
+  let := (AlgebraicGeometry.functionFieldMap f).toAlgebra
   have : Algebra.IsAlgebraic Y.functionField X.functionField := ⟨fun x => by
     obtain ⟨a, rfl⟩ := surjective_functionFieldMap_of_isBirational f hf x
     exact isAlgebraic_algebraMap a⟩
@@ -339,31 +339,31 @@ private lemma isIso_morphismRestrict_of_le {X Y : Scheme} (f : Y ⟶ X)
     Scheme.Opens.opensRange_ι, inf_eq_right.mpr hVU] at hW
 
 private lemma isDiscreteValuationRing_stalk_of_codimension_eq_one
-    {X : Scheme} [IsLocallyNoetherian X] [IsNormal X]
-    (x : X) (hx : codimension (IrreducibleCloseds.closureSingleton x) = 1) :
+    {X : Scheme} [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X]
+    (x : X) (hx : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1) :
     ∃ _ : IsDomain (X.presheaf.stalk x),
       IsDiscreteValuationRing (X.presheaf.stalk x) := by
   apply ((isDiscreteValuationRing_tfae (X.presheaf.stalk x)).out 5 1).mp
   refine ⟨inferInstance, inferInstance, inferInstance,
-    IsNormal.stalk_normal x, ?_⟩
+    AlgebraicGeometry.IsNormal.stalk_normal x, ?_⟩
   rw [ringKrullDim_stalk_eq_coheight,
     ← Stacks.AlgebraicGeometry.CodimensionOneDivisor.codimension_closureSingleton_eq_coheight, hx]
   rfl
 
-private lemma isIso_of_finite_fibres {X Y : Scheme} [IsNoetherian X]
-    [IsNormal X] [IsReduced Y] (f : Y ⟶ X) [IsProper f]
-    (hf : IsBirational f) (hfin : ∀ x : X, (f ⁻¹' {x}).Finite) :
+private lemma isIso_of_finite_fibres {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) [IsProper f]
+    (hf : AlgebraicGeometry.IsBirational f) (hfin : ∀ x : X, (f ⁻¹' {x}).Finite) :
     IsIso f := by
   apply IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
     (P := MorphismProperty.isomorphisms Scheme)
   intro x
-  have := IsNormal.stalk_normal x
+  have := AlgebraicGeometry.IsNormal.stalk_normal x
   exact AlgebraicGeometry.exists_isIso_restrict_of_finite_fiber_of_normal
     f hf x (hfin x)
 
 private lemma isClosed_singleton_of_le_codimension {X : Scheme} (n : ℕ)
     (hdim : topologicalKrullDim X ≤ n) (x : X)
-    (hx : (n : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (hx : (n : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     IsClosed ({x} : Set X) := by
   let : PartialOrder X := specializationOrder X
   rw [Stacks.AlgebraicGeometry.CodimensionOneDivisor.codimension_closureSingleton_eq_coheight] at hx
@@ -381,9 +381,9 @@ private lemma isClosed_singleton_of_le_codimension {X : Scheme} (n : ℕ)
 
 private alias finite_of_isClosed_of_closedPoints := finite_of_forall_isClosed_singleton
 
-private lemma exists_finite_exceptional_set {X Y : Scheme} [IsNoetherian X]
-    [IsNormal X] [IsReduced Y] (f : Y ⟶ X) [IsProper f]
-    (hf : IsBirational f) (hdim : topologicalKrullDim X ≤ 2) :
+private lemma exists_finite_exceptional_set {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) [IsProper f]
+    (hf : AlgebraicGeometry.IsBirational f) (hdim : topologicalKrullDim X ≤ 2) :
     ∃ U : X.Opens, IsIso (f ∣_ U) ∧
       (Uᶜ : Set X).Finite ∧ (∀ x ∉ U, IsClosed ({x} : Set X)) ∧
       (∀ x ∉ U, ¬ (f ⁻¹' {x}).Finite) ∧
@@ -391,13 +391,13 @@ private lemma exists_finite_exceptional_set {X Y : Scheme} [IsNoetherian X]
   obtain ⟨U, hU⟩ := exists_maximal_isomorphism_open f
   have hclosed (x : X) (hx : x ∉ U) : IsClosed ({x} : Set X) := by
     apply isClosed_singleton_of_le_codimension 2 hdim x
-    have hzero : codimension (IrreducibleCloseds.closureSingleton x) ≠ 0 := fun h =>
+    have hzero : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) ≠ 0 := fun h =>
       hx (mem_maximal_isomorphism_open_of_mem_genericPoints f hf U hU x
         (mem_genericPoints_of_codimension_eq_zero h))
-    have hone : codimension (IrreducibleCloseds.closureSingleton x) ≠ 1 := fun h =>
+    have hone : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) ≠ 1 := fun h =>
       hx (mem_maximal_isomorphism_open_of_codimension_eq_one_of_isDiscreteValuationRing
         f hf U hU.1 hU.2 x h (isDiscreteValuationRing_stalk_of_codimension_eq_one x h))
-    cases he : codimension (IrreducibleCloseds.closureSingleton x) with
+    cases he : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) with
     | top => simp
     | coe n =>
       rw [he] at hzero hone
@@ -406,7 +406,7 @@ private lemma exists_finite_exceptional_set {X Y : Scheme} [IsNoetherian X]
   refine ⟨U, hU.1, finite_of_isClosed_of_closedPoints U.isOpen.isClosed_compl hclosed,
     hclosed, ?_, ?_⟩
   · intro x hx hfinite
-    have := IsNormal.stalk_normal x
+    have := AlgebraicGeometry.IsNormal.stalk_normal x
     obtain ⟨V, hxV, hV⟩ :=
       AlgebraicGeometry.exists_isIso_restrict_of_finite_fiber_of_normal
         f hf x hfinite
@@ -415,10 +415,10 @@ private lemma exists_finite_exceptional_set {X Y : Scheme} [IsNoetherian X]
     exact mem_maximal_isomorphism_open_of_mem_genericPoints f hf U hU x hx
 
 private lemma exists_common_finite_isomorphism_open
-    {X Y Z : Scheme} [IsNoetherian X] [IsNormal X]
-    [IsReduced Y] [IsReduced Z] (f : Y ⟶ X) (g : Z ⟶ X)
-    [IsProper f] [IsProper g] (hf : IsBirational f)
-    (hg : IsBirational g) (hdim : topologicalKrullDim X ≤ 2) :
+    {X Y Z : Scheme} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X]
+    [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsReduced Z] (f : Y ⟶ X) (g : Z ⟶ X)
+    [IsProper f] [IsProper g] (hf : AlgebraicGeometry.IsBirational f)
+    (hg : AlgebraicGeometry.IsBirational g) (hdim : topologicalKrullDim X ≤ 2) :
     ∃ U : X.Opens, IsIso (f ∣_ U) ∧ IsIso (g ∣_ U) ∧
       (Uᶜ : Set X).Finite ∧ ∀ x ∈ genericPoints X, x ∈ U := by
   obtain ⟨U, hUf, hUfin, _, _, hUgen⟩ :=
@@ -565,7 +565,7 @@ private lemma mem_genericPoints_of_isMax {X : Scheme} {x : X} (hx : IsMax x) :
   exact (hηx.antisymm (hx hηx)).eq ▸ hη
 
 private lemma finite_nonclosed_points_of_closed_disjoint_genericPoints
-    {X : Scheme} [IsNoetherian X] (hdim : topologicalKrullDim X ≤ 2)
+    {X : Scheme} [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≤ 2)
     {E : Set X} (hE : IsClosed E) (hgen : Disjoint E (genericPoints X)) :
     {x ∈ E | ¬ IsClosed ({x} : Set X)}.Finite := by
   let : PartialOrder X := specializationOrder X
@@ -613,9 +613,9 @@ private lemma genericPoint_mem_dense_open {X : Type u} [TopologicalSpace X]
   exact hxy.mem_open U.isOpen hyU
 
 private lemma finite_contracted_nonclosed_points
-    {X Y : Scheme} [IsNoetherian X] [IsNoetherian Y]
-    [IsReduced Y] (f : Y ⟶ X) [IsProper f]
-    (hf : IsBirational f) (hdim : topologicalKrullDim Y ≤ 2) :
+    {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) [IsProper f]
+    (hf : AlgebraicGeometry.IsBirational f) (hdim : topologicalKrullDim Y ≤ 2) :
     {y : Y | ¬ IsClosed ({y} : Set Y) ∧ IsClosed ({f y} : Set X)}.Finite := by
   obtain ⟨U, hU⟩ := exists_maximal_isomorphism_open f
   have : IsIso (f ∣_ U) := hU.1
@@ -628,9 +628,9 @@ private lemma finite_contracted_nonclosed_points
       (hf.bijOn.mapsTo hyg))
 
 private lemma isIso_of_no_contracted_nonclosed_points
-    {X Y : Scheme} [IsNoetherian X] [IsNoetherian Y]
-    [IsNormal X] [IsReduced Y] (f : Y ⟶ X) [IsProper f]
-    (hf : IsBirational f) (hdim : topologicalKrullDim X ≤ 2)
+    {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) [IsProper f]
+    (hf : AlgebraicGeometry.IsBirational f) (hdim : topologicalKrullDim X ≤ 2)
     (hcurves : ∀ y : Y, IsClosed ({f y} : Set X) → IsClosed ({y} : Set Y)) :
     IsIso f := by
   obtain ⟨U, hUiso, _, hclosed, hnotfinite, _⟩ := exists_finite_exceptional_set f hf hdim
@@ -647,8 +647,8 @@ private lemma isIso_of_no_contracted_nonclosed_points
     (P := MorphismProperty.isomorphisms Scheme) fun _ => ⟨⊤, trivial, hUiso⟩
 
 private lemma injOn_preimage_nonclosed_points
-    {X Y : Scheme} [IsNoetherian X] [IsNormal X] [IsReduced Y]
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (hdim : topologicalKrullDim X ≤ 2) :
     Set.InjOn f {y : Y | ¬ IsClosed ({f y} : Set X)} := by
   obtain ⟨U, hUiso, _, hclosed, _, _⟩ := exists_finite_exceptional_set f hf hdim
@@ -659,8 +659,8 @@ private lemma injOn_preimage_nonclosed_points
   exact eq_of_map_eq_of_isIso_restrict f U y z hyU hzU hyz
 
 private lemma isIso_stalkMap_over_nonclosed_point
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNormal X] [IsReduced Y]
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (hdim : topologicalKrullDim X ≤ 2) (y : Y)
     (hy : ¬ IsClosed ({f y} : Set X)) : IsIso (f.stalkMap y) := by
   obtain ⟨U, hUiso, _, hclosed, _, _⟩ :=
@@ -765,20 +765,20 @@ private lemma mapsTo_contracted_points_of_finite_comparison
     (nonclosed_image_of_finite_comparison f q p g h)
 
 private lemma injOn_contracted_points_of_finite_comparison
-    {X X' Y Y' : Scheme.{u}} [IsNoetherian Y] [IsNormal Y] [IsReduced Y']
+    {X X' Y Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNormal Y] [AlgebraicGeometry.IsReduced Y']
     (f : Y ⟶ X) (g : Y' ⟶ X') (p : Y' ⟶ Y) (q : X' ⟶ X)
     (h : p ≫ f = g ≫ q) [IsProper p] [IsProper q]
-    (hp : IsBirational p) (hdim : topologicalKrullDim Y ≤ 2)
+    (hp : AlgebraicGeometry.IsBirational p) (hdim : topologicalKrullDim Y ≤ 2)
     [IsFinite (Limits.pullback.lift p g h)] :
     Set.InjOn p {y : Y' | ¬ IsClosed ({y} : Set Y') ∧ IsClosed ({g y} : Set X')} :=
   (injOn_preimage_nonclosed_points p hp hdim).mono fun y hy =>
     nonclosed_image_of_finite_comparison f q p g h y hy.1 hy.2
 
 private lemma finite_contracted_points_of_finite_comparison
-    {X X' Y Y' : Scheme.{u}} [IsNoetherian Y] [IsNormal Y]
-    [IsReduced Y'] (f : Y ⟶ X) (g : Y' ⟶ X')
+    {X X' Y Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNormal Y]
+    [AlgebraicGeometry.IsReduced Y'] (f : Y ⟶ X) (g : Y' ⟶ X')
     (p : Y' ⟶ Y) (q : X' ⟶ X) (h : p ≫ f = g ≫ q)
-    [IsProper p] [IsProper q] (hp : IsBirational p)
+    [IsProper p] [IsProper q] (hp : AlgebraicGeometry.IsBirational p)
     (hdim : topologicalKrullDim Y ≤ 2)
     [IsFinite (Limits.pullback.lift p g h)]
     (ht : {y : Y | ¬ IsClosed ({y} : Set Y) ∧
@@ -861,23 +861,23 @@ Nagata, and every normalized point blowup of a Nagata scheme is proper. -/
 private theorem normalizedBlowUpChain_of_tail
     {X : Scheme.{u}} (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {Z : Scheme.{u}} {g : Z ⟶ Scheme.normalizationScheme X hX}
-    (s : NormalizedBlowUpTail (Scheme.normalizationScheme X hX) Z g) :
-    NormalizedBlowUpChain X hX Z (g ≫ Scheme.normalization X hX) := by
-  have : IsFinite (Scheme.normalization X hX) := Scheme.isFinite_normalization hNagata hX
-  have hνproper : IsProper (Scheme.normalization X hX) := inferInstance
-  have hNagata₀ : IsNagataScheme (Scheme.normalizationScheme X hX) :=
-    isNagataScheme_of_locallyOfFiniteType (Scheme.normalization X hX) hNagata
+    {Z : Scheme.{u}} {g : Z ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX}
+    (s : NormalizedBlowUpTail (AlgebraicGeometry.Scheme.normalizationScheme X hX) Z g) :
+    AlgebraicGeometry.NormalizedBlowUpChain X hX Z (g ≫ AlgebraicGeometry.Scheme.normalization X hX) := by
+  have : IsFinite (AlgebraicGeometry.Scheme.normalization X hX) := AlgebraicGeometry.Scheme.isFinite_normalization hNagata hX
+  have hνproper : IsProper (AlgebraicGeometry.Scheme.normalization X hX) := inferInstance
+  have hNagata₀ : IsNagataScheme (AlgebraicGeometry.Scheme.normalizationScheme X hX) :=
+    AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType (AlgebraicGeometry.Scheme.normalization X hX) hNagata
   induction s with
-  | refl => simpa using NormalizedBlowUpChain.normalization hνproper
+  | refl => simpa using AlgebraicGeometry.NormalizedBlowUpChain.normalization hνproper
   | @blow W h t hW w hw ih =>
       obtain ⟨hWnag, hhproper⟩ := t.isNagataScheme_and_isProper hNagata₀
       have : IsProper h := hhproper
       have : IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw) :=
         Stacks.Blowup.isProper_normalizedBlowUp hW w hw hWnag
       have hcomp : IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw ≫
-          (h ≫ Scheme.normalization X hX)) := inferInstance
-      simpa only [Category.assoc] using NormalizedBlowUpChain.blowUp ih hW w hw hcomp
+          (h ≫ AlgebraicGeometry.Scheme.normalization X hX)) := inferInstance
+      simpa only [Category.assoc] using AlgebraicGeometry.NormalizedBlowUpChain.blowUp ih hW w hw hcomp
 
 /-- Assemble a chain over `X` from a tail over the normalization of `X` that dominates a
 morphism factoring through the normalization. -/
@@ -886,16 +886,16 @@ private theorem exists_normalizedBlowUpChain_dominating_of_tail
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (f : Y ⟶ X)
-    (l : Y ⟶ Scheme.normalizationScheme X hX)
-    (hl : l ≫ Scheme.normalization X hX = f)
+    (l : Y ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX)
+    (hl : l ≫ AlgebraicGeometry.Scheme.normalization X hX = f)
     (hfactor : ∃ (Z : Scheme.{u})
-        (g : Z ⟶ Scheme.normalizationScheme X hX),
-      NormalizedBlowUpTail (Scheme.normalizationScheme X hX) Z g ∧
+        (g : Z ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX),
+      NormalizedBlowUpTail (AlgebraicGeometry.Scheme.normalizationScheme X hX) Z g ∧
         ∃ h : Z ⟶ Y, h ≫ l = g) :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X) (h : Z ⟶ Y),
-      NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
+      AlgebraicGeometry.NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
   obtain ⟨Z, g, hs, h, hh⟩ := hfactor
-  refine ⟨Z, g ≫ Scheme.normalization X hX, h,
+  refine ⟨Z, g ≫ AlgebraicGeometry.Scheme.normalization X hX, h,
     normalizedBlowUpChain_of_tail hNagata hX hs, ?_⟩
   rw [← hl, ← hh, Category.assoc]
 
@@ -906,31 +906,31 @@ private theorem exists_normalizedBlowUpChain_dominating_of_isIso
       (irreducibleComponents U).Finite)
     (f : Y ⟶ X) [IsIso f] :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X) (h : Z ⟶ Y),
-      NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
-  have : IsFinite (Scheme.normalization X hX) := Scheme.isFinite_normalization hNagata hX
-  refine ⟨Scheme.normalizationScheme X hX, Scheme.normalization X hX,
-    Scheme.normalization X hX ≫ (asIso f).inv,
-    NormalizedBlowUpChain.normalization inferInstance, ?_⟩
+      AlgebraicGeometry.NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
+  have : IsFinite (AlgebraicGeometry.Scheme.normalization X hX) := AlgebraicGeometry.Scheme.isFinite_normalization hNagata hX
+  refine ⟨AlgebraicGeometry.Scheme.normalizationScheme X hX, AlgebraicGeometry.Scheme.normalization X hX,
+    AlgebraicGeometry.Scheme.normalization X hX ≫ (asIso f).inv,
+    AlgebraicGeometry.NormalizedBlowUpChain.normalization inferInstance, ?_⟩
   simp
 
 @[ega "IV 4.4.1" "special case"]
 private theorem finite_irreducibleComponents_of_isProper
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] :
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [IsProper f] :
     ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite := by
-  have : IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
   exact finite_irreducibleComponents_isCompactOpen_of_isNoetherian
 
 private lemma finite_contracted_nonclosed_points_of_isIntegral
-    {X Y : Scheme} [IsNoetherian X] [IsIntegral X] [IsIntegral Y]
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (hdim : topologicalKrullDim X ≤ 2) :
     {y : Y | ¬ IsClosed ({y} : Set Y) ∧ IsClosed ({f y} : Set X)}.Finite := by
-  have : IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
   exact finite_contracted_nonclosed_points f hf
     ((topologicalKrullDim_le_of_isBirational f hf).trans hdim)
 
 private theorem normalized_point_blowup_preserves_admissibility
-    {X : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) :
@@ -940,37 +940,37 @@ private theorem normalized_point_blowup_preserves_admissibility
           (irreducibleComponents U).Finite) := by
   let f := Stacks.Blowup.normalizedBlowUp X hX x hx
   let : IsProper f := Stacks.Blowup.isProper_normalizedBlowUp hX x hx hNagata
-  have : IsNoetherian (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) :=
+  have : AlgebraicGeometry.IsNoetherian (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) :=
     isNoetherian_of_isProper_over_noetherian f
   refine ⟨Stacks.Blowup.isNagataScheme_normalizedBlowUpScheme hX x hx hNagata, ?_⟩
   exact finite_irreducibleComponents_of_isProper f
 
 /-- The normalization of a scheme proper over a Noetherian Nagata scheme is finite. -/
 private theorem isFinite_normalization_of_isProper_to_nagata
-    {X Y : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
     (f : Y ⟶ X) [IsProper f]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite) :
-    IsFinite (Scheme.normalization Y hY) := by
-  have : IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
-  exact Scheme.isFinite_normalization (isNagataScheme_of_locallyOfFiniteType f hNagata) hY
+    IsFinite (AlgebraicGeometry.Scheme.normalization Y hY) := by
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper_over_noetherian f
+  exact AlgebraicGeometry.Scheme.isFinite_normalization (AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType f hNagata) hY
 
 private theorem isProper_normalization_of_isProper_to_nagata
-    {X Y : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
     (f : Y ⟶ X) [IsProper f]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite) :
-    IsProper (Scheme.normalization Y hY) :=
+    IsProper (AlgebraicGeometry.Scheme.normalization Y hY) :=
   have := isFinite_normalization_of_isProper_to_nagata hNagata f hY
   inferInstance
 
 private theorem normalization_isProper_and_birational_of_isProper_to_nagata
-    {X Y : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
-    (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
+    (f : Y ⟶ X) [IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite) :
-    IsProper (Scheme.normalization Y hY) ∧
-      IsBirational (Scheme.normalization Y hY) :=
+    IsProper (AlgebraicGeometry.Scheme.normalization Y hY) ∧
+      AlgebraicGeometry.IsBirational (AlgebraicGeometry.Scheme.normalization Y hY) :=
   ⟨isProper_normalization_of_isProper_to_nagata hNagata f hY,
     AlgebraicGeometry.Scheme.isBirational_normalization Y hY⟩
 
@@ -978,10 +978,10 @@ private theorem exists_lift_to_normalization_of_isNormal
     {X Y : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
-    (f : Y ⟶ X) [IsNormal Y]
-    (hf : IsBirational f) :
-    ∃ g : Y ⟶ Scheme.normalizationScheme X hX,
-      g ≫ Scheme.normalization X hX = f := by
+    (f : Y ⟶ X) [AlgebraicGeometry.IsNormal Y]
+    (hf : AlgebraicGeometry.IsBirational f) :
+    ∃ g : Y ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX,
+      g ≫ AlgebraicGeometry.Scheme.normalization X hX = f := by
   obtain ⟨g, hg, _⟩ :=
     AlgebraicGeometry.Scheme.existsUnique_lift_normalization
       hX f (fun η => (hf.1).1 η.property)
@@ -1006,13 +1006,13 @@ private theorem blowUp_of_comap_factors_through_blowUp
   let J := I.comap f
   obtain ⟨hJ, _⟩ := Stacks.Blowup.isTerminal_blowUp J
   let b : (AlgebraicGeometry.blowUp J) ⟶ Y := by
-    simpa [AlgebraicGeometry.blowUp, reesSituation] using
+    simpa [AlgebraicGeometry.blowUp, AlgebraicGeometry.reesSituation] using
       (AlgebraicGeometry.blowUpToBase J)
   have hJ' : Stacks.Divisors.IsEffectiveCartierDivisor
       (J.comap b) := by
     change Stacks.Divisors.IsEffectiveCartierDivisor
       (J.comap (AlgebraicGeometry.blowUpToBase J)) at hJ
-    simpa [b, AlgebraicGeometry.blowUp, reesSituation] using hJ
+    simpa [b, AlgebraicGeometry.blowUp, AlgebraicGeometry.reesSituation] using hJ
   have hpull : Stacks.Divisors.IsEffectiveCartierDivisor
       (I.comap (b ≫ f)) := by
     rwa [Scheme.IdealSheafData.comap_comp]
@@ -1022,46 +1022,46 @@ private theorem blowUp_of_comap_factors_through_blowUp
 private lemma isBirational_blowUp_of_genericPoints_disjoint_support
     {X : Scheme.{u}} (I : X.IdealSheafData)
     (hgeneric : Disjoint (genericPoints X) I.supportSet) :
-    IsBirational (AlgebraicGeometry.blowUpToBase I) := by
+    AlgebraicGeometry.IsBirational (AlgebraicGeometry.blowUpToBase I) := by
   let b := (AlgebraicGeometry.blowUpToBase I)
   let U : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
   have hgen (x : X) (hx : x ∈ genericPoints X) : x ∈ U := Set.disjoint_left.mp hgeneric hx
   have hbU : IsIso (b ∣_ U) :=
     AlgebraicGeometry.isIso_blowUp_restrict_compl_support I
   obtain ⟨hmap, -⟩ := AlgebraicGeometry.bijOn_genericPoints_blowUpToBase I
-  exact isBirational_of_isIso_morphismRestrict b U hbU (fun x hx => hgen _ (hmap hx).1) hgen
+  exact AlgebraicGeometry.isBirational_of_isIso_morphismRestrict b U hbU (fun x hx => hgen _ (hmap hx).1) hgen
 
 private lemma isBirational_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ Z) (hf : IsBirational f)
-    (hg : IsBirational g) : IsBirational (f ≫ g) := by
+    (g : Y ⟶ Z) (hf : AlgebraicGeometry.IsBirational f)
+    (hg : AlgebraicGeometry.IsBirational g) : AlgebraicGeometry.IsBirational (f ≫ g) := by
   refine ⟨hg.bijOn.comp hf.bijOn, fun x hx => ?_⟩
   rw [Scheme.Hom.stalkMap_comp]
   exact IsIso.comp_isIso' (hg.isIso_stalkMap (f x) (hf.bijOn.mapsTo hx))
     (hf.isIso_stalkMap x hx)
 
 private lemma isBirational_normalizedBlowUp_of_genericPoints_disjoint_center
-    {X : Scheme.{u}} [IsReduced X]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X))
     (hgeneric : Disjoint (genericPoints X) ({x} : Set X)) :
-    IsBirational (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
+    AlgebraicGeometry.IsBirational (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
   have hsupport : I.supportSet = ({x} : Set X) := by
     change ((Scheme.IdealSheafData.vanishingIdeal
       (⟨{x}, hx⟩ : Closeds X)).support : Set X) = {x}
     exact Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  have hBlowUp : IsBirational (AlgebraicGeometry.blowUpToBase I) :=
+  have hBlowUp : AlgebraicGeometry.IsBirational (AlgebraicGeometry.blowUpToBase I) :=
     isBirational_blowUp_of_genericPoints_disjoint_support I
       (hsupport ▸ hgeneric)
-  have : IsReduced (AlgebraicGeometry.blowUp I) :=
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.blowUp I) :=
     AlgebraicGeometry.isReduced_blowUp I
-  have hNorm : IsBirational
-      (Scheme.normalization (AlgebraicGeometry.blowUp I)
+  have hNorm : AlgebraicGeometry.IsBirational
+      (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp I)
         (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX)) :=
     AlgebraicGeometry.Scheme.isBirational_normalization _ _
-  change IsBirational
-    (Scheme.normalization (AlgebraicGeometry.blowUp I)
+  change AlgebraicGeometry.IsBirational
+    (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp I)
       (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX) ≫
       (AlgebraicGeometry.blowUpToBase I))
   exact isBirational_comp _ _ hNorm hBlowUp
@@ -1071,10 +1071,10 @@ private theorem lift_to_normalizedBlowUp_of_normal
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X))
-    (p : Z ⟶ X) [IsNormal Z]
+    (p : Z ⟶ X) [AlgebraicGeometry.IsNormal Z]
     (q : Z ⟶ AlgebraicGeometry.blowUp
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
-    (hq : IsBirational q)
+    (hq : AlgebraicGeometry.IsBirational q)
     (hqp : q ≫ AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) = p) :
     ∃ q' : Z ⟶ Stacks.Blowup.normalizedBlowUpScheme X hX x hx,
@@ -1086,7 +1086,7 @@ private theorem lift_to_normalizedBlowUp_of_normal
     Stacks.Blowup.finite_irreducibleComponents_blowUp J hX
   obtain ⟨q', hq'⟩ := exists_lift_to_normalization_of_isNormal hBlowUp q hq
   refine ⟨q', ?_⟩
-  change (q' ≫ Scheme.normalization (AlgebraicGeometry.blowUp J) hBlowUp) ≫
+  change (q' ≫ AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp J) hBlowUp) ≫
     (AlgebraicGeometry.blowUpToBase J) = p
   rwa [hq']
 
@@ -1095,14 +1095,14 @@ private theorem exists_factor_through_normalized_pointBlowUp_of_effectiveCartier
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X))
-    (p : Z ⟶ X) [IsNormal Z]
+    (p : Z ⟶ X) [AlgebraicGeometry.IsNormal Z]
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor
       ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).comap p))
     (hbirational : ∀ q : Z ⟶ AlgebraicGeometry.blowUp
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
         q ≫ AlgebraicGeometry.blowUpToBase
             (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) = p →
-          IsBirational q) :
+          AlgebraicGeometry.IsBirational q) :
     ∃ q' : Z ⟶ Stacks.Blowup.normalizedBlowUpScheme X hX x hx,
       q' ≫ Stacks.Blowup.normalizedBlowUp X hX x hx = p := by
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
@@ -1182,21 +1182,21 @@ private theorem genericPoints_map_normalization
     {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
-    (η : genericPoints (Scheme.normalizationScheme X hX)) :
-    Scheme.normalization X hX η.val ∈ genericPoints X :=
-  Scheme.normalization_mem_genericPoints X hX η.property
+    (η : genericPoints (AlgebraicGeometry.Scheme.normalizationScheme X hX)) :
+    AlgebraicGeometry.Scheme.normalization X hX η.val ∈ genericPoints X :=
+  AlgebraicGeometry.Scheme.normalization_mem_genericPoints X hX η.property
 
 @[ega "II 6.3.9" "partial"]
 private theorem isNormal_normalizationScheme
     {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite) :
-    IsNormal (Scheme.normalizationScheme X hX) :=
-  Scheme.isNormal_normalizationScheme X hX
+    AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme X hX) :=
+  AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hX
 
 private lemma isNormal_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
-    (hX : IsNormal X) : IsNormal Y := by
-  rw [isNormal_iff_stalk_normal]
+    (hX : AlgebraicGeometry.IsNormal X) : AlgebraicGeometry.IsNormal Y := by
+  rw [AlgebraicGeometry.isNormal_iff_stalk_normal]
   intro y
   let r := (asIso (e.inv.stalkMap y)).commRingCatIsoToRingEquiv
   have : IsDomain (X.presheaf.stalk (e.inv y)) := hX.stalk_isDomain _
@@ -1205,8 +1205,8 @@ private lemma isNormal_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
   exact ⟨inferInstance, IsIntegrallyClosed.of_equiv r⟩
 
 private lemma isNormal_open {X : Scheme.{u}} (U : X.Opens)
-    (hX : IsNormal X) : IsNormal U.toScheme := by
-  rw [isNormal_iff_stalk_normal]
+    (hX : AlgebraicGeometry.IsNormal X) : AlgebraicGeometry.IsNormal U.toScheme := by
+  rw [AlgebraicGeometry.isNormal_iff_stalk_normal]
   intro z
   let x := U.ι z
   let e := (asIso (U.ι.stalkMap z)).commRingCatIsoToRingEquiv
@@ -1218,27 +1218,27 @@ private lemma isNormal_open {X : Scheme.{u}} (U : X.Opens)
 private lemma normalization_restrict_isIso_of_isNormal {X : Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) →
       (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsNormal U.toScheme) :
-    IsIso (Scheme.normalization X hX ∣_ U) := by
+    (U : X.Opens) (hU : AlgebraicGeometry.IsNormal U.toScheme) :
+    IsIso (AlgebraicGeometry.Scheme.normalization X hX ∣_ U) := by
   have hfiniteU : ∀ V : U.toScheme.Opens, IsCompact (V : Set U.toScheme) →
       (irreducibleComponents V).Finite :=
     AlgebraicGeometry.finite_irreducibleComponents_of_smooth U.ι hX
-  have hnormU : IsIso (Scheme.normalization U.toScheme hfiniteU) :=
+  have hnormU : IsIso (AlgebraicGeometry.Scheme.normalization U.toScheme hfiniteU) :=
     (AlgebraicGeometry.Scheme.isIso_normalization_iff_isNormal U.toScheme hfiniteU).2 hU
   have hpb := AlgebraicGeometry.isPullback_normalizationSchemeMap_of_etale U.ι hX
   let e := hpb.isoPullback
   have hcmp : e.hom ≫ Limits.pullback.snd
-      (Scheme.normalization X hX) U.ι =
-      Scheme.normalization U.toScheme hfiniteU :=
+      (AlgebraicGeometry.Scheme.normalization X hX) U.ι =
+      AlgebraicGeometry.Scheme.normalization U.toScheme hfiniteU :=
     hpb.isoPullback_hom_snd
-  have hpull : IsIso (Limits.pullback.snd (Scheme.normalization X hX) U.ι) :=
+  have hpull : IsIso (Limits.pullback.snd (AlgebraicGeometry.Scheme.normalization X hX) U.ι) :=
     IsIso.of_isIso_fac_left (f := e.hom) hcmp
-  change IsIso ((pullbackRestrictIsoRestrict (Scheme.normalization X hX) U).inv ≫
-    Limits.pullback.snd (Scheme.normalization X hX) U.ι)
+  change IsIso ((pullbackRestrictIsoRestrict (AlgebraicGeometry.Scheme.normalization X hX) U).inv ≫
+    Limits.pullback.snd (AlgebraicGeometry.Scheme.normalization X hX) U.ι)
   infer_instance
 
 private lemma isReduced_schemeTheoreticImage_of_isReduced
-    {S P : Scheme.{u}} (r : S ⟶ P) [IsReduced S] : IsReduced r.image := by
+    {S P : Scheme.{u}} (r : S ⟶ P) [AlgebraicGeometry.IsReduced S] : AlgebraicGeometry.IsReduced r.image := by
   have hker : r.ker = Scheme.IdealSheafData.vanishingIdeal
       (TopologicalSpace.Closeds.closure (Set.range r)) := by
     calc
@@ -1253,9 +1253,9 @@ private lemma isReduced_schemeTheoreticImage_of_isReduced
           (TopologicalSpace.Closeds.closure (Set.range r)) := by
         simpa using Scheme.IdealSheafData.map_vanishingIdeal r
           (⊤ : TopologicalSpace.Closeds S)
-  change IsReduced r.ker.subscheme
+  change AlgebraicGeometry.IsReduced r.ker.subscheme
   rw [hker]
-  exact Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
+  exact AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
     (TopologicalSpace.Closeds.closure (Set.range r))
 
 private lemma isIso_imageι_of_isIso
@@ -1278,32 +1278,32 @@ private lemma isIso_normalized_closed_subscheme_over_open
     (hI : ∀ W : I.subscheme.Opens, IsCompact (W : Set I.subscheme) →
       (irreducibleComponents W).Finite)
     (V : P.Opens) (hV : IsIso (I.subschemeι ∣_ V))
-    (hNormal : IsNormal (I.subschemeι ⁻¹ᵁ V).toScheme) :
-    IsIso ((Scheme.normalization I.subscheme hI ≫ I.subschemeι) ∣_ V) := by
+    (hNormal : AlgebraicGeometry.IsNormal (I.subschemeι ⁻¹ᵁ V).toScheme) :
+    IsIso ((AlgebraicGeometry.Scheme.normalization I.subscheme hI ≫ I.subschemeι) ∣_ V) := by
   rw [morphismRestrict_comp]
   exact IsIso.comp_isIso'
     (normalization_restrict_isIso_of_isNormal hI _ hNormal) hV
 
 private theorem exists_normalized_pullback_closed_subscheme
-    {X Y X' : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
+    {X Y X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
     (f : Y ⟶ X) (g : X' ⟶ X) [IsProper f] [IsProper g]
     (I : (Limits.pullback f g).IdealSheafData) :
     ∃ (Z : Scheme.{u}) (p : Z ⟶ Y) (q : Z ⟶ X') (h : p ≫ f = q ≫ g),
-      IsNormal Z ∧ IsProper p ∧ IsProper q ∧
+      AlgebraicGeometry.IsNormal Z ∧ IsProper p ∧ IsProper q ∧
         IsFinite (Limits.pullback.lift p q h) ∧
         (∀ V : (Limits.pullback f g).Opens,
           IsIso (I.subschemeι ∣_ V) →
-          IsNormal (I.subschemeι ⁻¹ᵁ V).toScheme →
+          AlgebraicGeometry.IsNormal (I.subschemeι ⁻¹ᵁ V).toScheme →
           IsIso (Limits.pullback.lift p q h ∣_ V)) ∧
         (∀ V : (Limits.pullback f g).Opens,
           Dense (I.subschemeι ⁻¹ᵁ V : Set I.subscheme) →
           ∀ z ∈ genericPoints Z, Limits.pullback.lift p q h z ∈ V) := by
   let w : I.subscheme ⟶ X := I.subschemeι ≫ Limits.pullback.fst f g ≫ f
   have : IsProper w := inferInstance
-  have : IsNoetherian I.subscheme := isNoetherian_of_isProper_over_noetherian w
+  have : AlgebraicGeometry.IsNoetherian I.subscheme := isNoetherian_of_isProper_over_noetherian w
   let hW := finite_irreducibleComponents_of_isProper w
   have := isFinite_normalization_of_isProper_to_nagata hNagata w hW
-  let r := Scheme.normalization I.subscheme hW ≫ I.subschemeι
+  let r := AlgebraicGeometry.Scheme.normalization I.subscheme hW ≫ I.subschemeι
   let p := r ≫ Limits.pullback.fst f g
   let q := r ≫ Limits.pullback.snd f g
   have h : p ≫ f = q ≫ g := by
@@ -1319,45 +1319,45 @@ private theorem exists_normalized_pullback_closed_subscheme
     exact isIso_normalized_closed_subscheme_over_open I hW V hV hNormal
   · intro V hDense z hz
     rw [heq]
-    change I.subschemeι (Scheme.normalization I.subscheme hW z) ∈ V
+    change I.subschemeι (AlgebraicGeometry.Scheme.normalization I.subscheme hW z) ∈ V
     exact genericPoint_mem_dense_open (I.subschemeι ⁻¹ᵁ V) hDense _
       (genericPoints_map_normalization hW ⟨z, hz⟩)
 
 private theorem exists_lift_normalization_of_proper_birational
-    {X Y : Scheme.{u}} [IsNoetherian X]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (hNagata : IsNagataScheme X) (f : Y ⟶ X) [IsProper f]
-    (hf : IsBirational f)
+    (hf : AlgebraicGeometry.IsBirational f)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite) :
-    ∃ g : Scheme.normalizationScheme Y hY ⟶
-        Scheme.normalizationScheme X hX,
-      IsProper g ∧ g ≫ Scheme.normalization X hX =
-        Scheme.normalization Y hY ≫ f := by
+    ∃ g : AlgebraicGeometry.Scheme.normalizationScheme Y hY ⟶
+        AlgebraicGeometry.Scheme.normalizationScheme X hX,
+      IsProper g ∧ g ≫ AlgebraicGeometry.Scheme.normalization X hX =
+        AlgebraicGeometry.Scheme.normalization Y hY ≫ f := by
   have := isFinite_normalization_of_isProper_to_nagata hNagata f hY
-  let : IsFinite (Scheme.normalization X hX) :=
+  let : IsFinite (AlgebraicGeometry.Scheme.normalization X hX) :=
     AlgebraicGeometry.Scheme.isFinite_normalization hNagata hX
-  let : IsProper (Scheme.normalization Y hY) :=
+  let : IsProper (AlgebraicGeometry.Scheme.normalization Y hY) :=
     isProper_normalization_of_isProper_to_nagata hNagata f hY
-  have : IsNormal (Scheme.normalizationScheme Y hY) :=
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme Y hY) :=
     isNormal_normalizationScheme hY
-  have hgeneric : ∀ η : genericPoints (Scheme.normalizationScheme Y hY),
-      (Scheme.normalization Y hY ≫ f) η.val ∈ genericPoints X :=
+  have hgeneric : ∀ η : genericPoints (AlgebraicGeometry.Scheme.normalizationScheme Y hY),
+      (AlgebraicGeometry.Scheme.normalization Y hY ≫ f) η.val ∈ genericPoints X :=
     fun η => hf.bijOn.mapsTo (genericPoints_map_normalization hY η)
   obtain ⟨g, hg, _⟩ :=
     AlgebraicGeometry.Scheme.existsUnique_lift_normalization
-      hX (Scheme.normalization Y hY ≫ f) hgeneric
-  have : IsProper (g ≫ Scheme.normalization X hX) := by
+      hX (AlgebraicGeometry.Scheme.normalization Y hY ≫ f) hgeneric
+  have : IsProper (g ≫ AlgebraicGeometry.Scheme.normalization X hX) := by
     rw [hg]
     infer_instance
-  let : IsSeparated (Scheme.normalization X hX) := inferInstance
-  exact ⟨g, IsProper.of_comp g (Scheme.normalization X hX), hg⟩
+  let : IsSeparated (AlgebraicGeometry.Scheme.normalization X hX) := inferInstance
+  exact ⟨g, IsProper.of_comp g (AlgebraicGeometry.Scheme.normalization X hX), hg⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma isNormal_spec_field (K : Type u) [Field K] :
-    IsNormal (Spec (.of K)) := by
-  apply (isNormal_iff_stalk_normal _).mpr
+    AlgebraicGeometry.IsNormal (Spec (.of K)) := by
+  apply (AlgebraicGeometry.isNormal_iff_stalk_normal _).mpr
   intro x
   have hx : closure ({x} : Set (Spec (.of K))) ∈ irreducibleComponents (Spec (.of K)) := by
     change x ∈ genericPoints (Spec (.of K))
@@ -1366,7 +1366,7 @@ private lemma isNormal_spec_field (K : Type u) [Field K] :
   let := (isField_stalk_of_closure_mem_irreducibleComponents (Spec (.of K)) x hx).toField
   exact ⟨inferInstance, inferInstance⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma exists_section_fromSpecStalk {X Y : Scheme.{u}} (f : Y ⟶ X)
     (y : Y) (x : X) (hxy : f y = x) [IsIso (f.stalkMap y)] :
     ∃ s : Spec (X.presheaf.stalk x) ⟶ Y,
@@ -1380,8 +1380,8 @@ private lemma exists_section_fromSpecStalk {X Y : Scheme.{u}} (f : Y ⟶ X)
   · change Y.fromSpecStalk y ((Spec.map (inv (f.stalkMap y))) (closedPoint _)) = y
     rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
 
-open IsLocalRing in
-private lemma isIso_stalkMap_of_generic_section {X Y : Scheme.{u}} [IsReduced Y]
+open _root_.IsLocalRing in
+private lemma isIso_stalkMap_of_generic_section {X Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (f : Y ⟶ X) (x : X) (s : Spec (X.presheaf.stalk x) ⟶ Y)
     (hs : s ≫ f = X.fromSpecStalk x)
     (hgeneric : s (closedPoint _) ∈ genericPoints Y) :
@@ -1400,8 +1400,8 @@ private lemma isIso_stalkMap_of_generic_section {X Y : Scheme.{u}} [IsReduced Y]
       (ConcreteCategory.bijective_of_isIso (f.stalkMap (s t) ≫ s.stalkMap t)).2
   exact IsIso.of_isIso_comp_right (f.stalkMap (s t)) (s.stalkMap t)
 
-open IsLocalRing in
-private lemma exists_spec_stalk_lift_of_generic {X Y X' : Scheme.{u}} [IsReduced X'] (f : Y ⟶ X)
+open _root_.IsLocalRing in
+private lemma exists_spec_stalk_lift_of_generic {X Y X' : Scheme.{u}} [AlgebraicGeometry.IsReduced X'] (f : Y ⟶ X)
     (q : X' ⟶ X) (y : Y) (x' : X') [IsIso (f.stalkMap y)] (hxy : f y = q x')
     (hx' : x' ∈ genericPoints X') :
     ∃ s : Spec (X'.presheaf.stalk x') ⟶ Y,
@@ -1423,29 +1423,29 @@ private lemma exists_spec_stalk_lift_of_generic {X Y X' : Scheme.{u}} [IsReduced
 
 private lemma eq_of_comp_normalization_eq {X S : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    [IsNormal S] {a b : S ⟶ Scheme.normalizationScheme X hX}
-    (hb : ∀ η : genericPoints S, (b ≫ Scheme.normalization X hX) η.val ∈ genericPoints X)
-    (hab : a ≫ Scheme.normalization X hX = b ≫ Scheme.normalization X hX) : a = b :=
+    [AlgebraicGeometry.IsNormal S] {a b : S ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX}
+    (hb : ∀ η : genericPoints S, (b ≫ AlgebraicGeometry.Scheme.normalization X hX) η.val ∈ genericPoints X)
+    (hab : a ≫ AlgebraicGeometry.Scheme.normalization X hX = b ≫ AlgebraicGeometry.Scheme.normalization X hX) : a = b :=
   (AlgebraicGeometry.Scheme.existsUnique_lift_normalization hX _ hb).unique hab rfl
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma isBirational_lift_normalizations
     {X Y : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite)
-    (f : Y ⟶ X) (hf : IsBirational f)
-    (l : Scheme.normalizationScheme Y hY ⟶ Scheme.normalizationScheme X hX)
-    (hl : l ≫ Scheme.normalization X hX = Scheme.normalization Y hY ≫ f)
-    [IsFinite (Scheme.normalization X hX)]
-    [IsFinite (Scheme.normalization Y hY)]
-    [IsReduced (Scheme.normalizationScheme X hX)]
-    [IsReduced (Scheme.normalizationScheme Y hY)] : IsBirational l := by
-  let X' := Scheme.normalizationScheme X hX
-  let Y' := Scheme.normalizationScheme Y hY
-  let p : Y' ⟶ Y := Scheme.normalization Y hY
-  let q : X' ⟶ X := Scheme.normalization X hX
+    (f : Y ⟶ X) (hf : AlgebraicGeometry.IsBirational f)
+    (l : AlgebraicGeometry.Scheme.normalizationScheme Y hY ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX)
+    (hl : l ≫ AlgebraicGeometry.Scheme.normalization X hX = AlgebraicGeometry.Scheme.normalization Y hY ≫ f)
+    [IsFinite (AlgebraicGeometry.Scheme.normalization X hX)]
+    [IsFinite (AlgebraicGeometry.Scheme.normalization Y hY)]
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.normalizationScheme X hX)]
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.normalizationScheme Y hY)] : AlgebraicGeometry.IsBirational l := by
+  let X' := AlgebraicGeometry.Scheme.normalizationScheme X hX
+  let Y' := AlgebraicGeometry.Scheme.normalizationScheme Y hY
+  let p : Y' ⟶ Y := AlgebraicGeometry.Scheme.normalization Y hY
+  let q : X' ⟶ X := AlgebraicGeometry.Scheme.normalization X hX
   have hp : Set.BijOn p (genericPoints Y') (genericPoints Y) :=
     bijOn_genericPoints_normalization Y hY
   have hq : Set.BijOn q (genericPoints X') (genericPoints X) :=
@@ -1465,7 +1465,7 @@ private lemma isBirational_lift_normalizations
     change Subsingleton (PrimeSpectrum K)
     infer_instance
   let t : S := closedPoint K
-  have : IsNormal S := isNormal_spec_field K
+  have : AlgebraicGeometry.IsNormal S := isNormal_spec_field K
   obtain ⟨s', hs', _⟩ :=
     AlgebraicGeometry.Scheme.existsUnique_lift_normalization hY s
       (fun η => by rw [hspoints]; exact hpy')
@@ -1488,7 +1488,7 @@ private lemma isBirational_lift_normalizations
   change IsIso (l.stalkMap (s' t)) at hiso
   rwa [heq] at hiso
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma nonunit_numerator_denominator_of_residue_not_mem_range
     {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
     (φ : A →+* B) [IsLocalHom φ] {a b : A} {u : B}
@@ -1505,7 +1505,7 @@ private lemma nonunit_numerator_denominator_of_residue_not_mem_range
     simp
   exact ⟨fun ha => hb ((isUnit_map_iff φ b).mp (isUnit_of_mul_isUnit_right (heq ▸ ha.map φ))), hb⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma min_addVal_pos_of_residue_not_mem_range
     {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A]
     [IsDomain B] [IsDiscreteValuationRing B]
@@ -1562,7 +1562,7 @@ private theorem exists_exceptionalIdeal_stalk_generator_on_affine
     (x : (AlgebraicGeometry.blowUp I))
     (hx : (AlgebraicGeometry.blowUpToBase I) x ∈ U.val) :
     ∃ a : I.ideal U,
-      IdealSheafData.stalk (AlgebraicGeometry.exceptionalIdeal I) x =
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.exceptionalIdeal I) x =
         Ideal.span {((AlgebraicGeometry.blowUpToBase I).stalkMap x)
                       (X.presheaf.germ U.val ((AlgebraicGeometry.blowUpToBase I) x) hx
                         (a : X.presheaf.obj (.op U.val)))} := by
@@ -1575,8 +1575,8 @@ private theorem exists_exceptionalIdeal_stalk_generator_on_affine
 private theorem exceptionalIdeal_stalk_eq_map
     {X : Scheme.{u}} (I : X.IdealSheafData)
     (z : (AlgebraicGeometry.blowUp I)) :
-    IdealSheafData.stalk (AlgebraicGeometry.exceptionalIdeal I) z =
-      (IdealSheafData.stalk I ((AlgebraicGeometry.blowUpToBase I) z)).map
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.exceptionalIdeal I) z =
+      (AlgebraicGeometry.IdealSheafData.stalk I ((AlgebraicGeometry.blowUpToBase I) z)).map
         ((AlgebraicGeometry.blowUpToBase I).stalkMap z).hom :=
   AlgebraicGeometry.stalk_comap I (AlgebraicGeometry.blowUpToBase I) z
 
@@ -1598,7 +1598,7 @@ private theorem enat_toNat_strict_of_lt {m n : ℕ∞} (h : m < n)
       | top => simp at hn
       | coe n => simpa using h
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma min_addVal_toNat_pos_of_residue_not_mem_range
     {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A]
     [IsDomain B] [IsDiscreteValuationRing B]
@@ -1700,20 +1700,20 @@ private theorem exists_normalizedBlowUpChain_dominating_of_normalizedTail
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) →
       (irreducibleComponents U).Finite)
     (f : Y ⟶ X)
-    (l : Scheme.normalizationScheme Y hY ⟶
-      Scheme.normalizationScheme X hX)
-    (hl : l ≫ Scheme.normalization X hX =
-      Scheme.normalization Y hY ≫ f)
+    (l : AlgebraicGeometry.Scheme.normalizationScheme Y hY ⟶
+      AlgebraicGeometry.Scheme.normalizationScheme X hX)
+    (hl : l ≫ AlgebraicGeometry.Scheme.normalization X hX =
+      AlgebraicGeometry.Scheme.normalization Y hY ≫ f)
     (hfactor : ∃ (Z : Scheme.{u})
-        (g : Z ⟶ Scheme.normalizationScheme X hX),
-      NormalizedBlowUpTail (Scheme.normalizationScheme X hX) Z g ∧
-        ∃ h : Z ⟶ Scheme.normalizationScheme Y hY, h ≫ l = g) :
+        (g : Z ⟶ AlgebraicGeometry.Scheme.normalizationScheme X hX),
+      NormalizedBlowUpTail (AlgebraicGeometry.Scheme.normalizationScheme X hX) Z g ∧
+        ∃ h : Z ⟶ AlgebraicGeometry.Scheme.normalizationScheme Y hY, h ≫ l = g) :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X) (h : Z ⟶ Y),
-      NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
+      AlgebraicGeometry.NormalizedBlowUpChain X hX Z g ∧ h ≫ f = g := by
   obtain ⟨Z, g, h, hs, hh⟩ :=
     exists_normalizedBlowUpChain_dominating_of_tail hNagata hX
-      (Scheme.normalization Y hY ≫ f) l hl hfactor
-  exact ⟨Z, g, h ≫ Scheme.normalization Y hY, hs, by rw [Category.assoc, hh]⟩
+      (AlgebraicGeometry.Scheme.normalization Y hY ≫ f) l hl hfactor
+  exact ⟨Z, g, h ≫ AlgebraicGeometry.Scheme.normalization Y hY, hs, by rw [Category.assoc, hh]⟩
 
 
 private alias isBirational_morphismRestrict := AlgebraicGeometry.birational_morphismRestrict
@@ -1722,16 +1722,16 @@ private alias isIntegral_of_reduced_birational_to_integral :=
   AlgebraicGeometry.integral_of_reduced_birational_to_integral
 
 private lemma topologicalKrullDim_le_of_birational_of_locally_integral
-    {X Y : Scheme.{u}} [IsLocallyNoetherian Y] [IsReduced X]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : IsBirational f)
-    (hY : ∀ y : Y, ∃ U : Y.Opens, y ∈ U ∧ IsIntegral U.toScheme) :
+    {X Y : Scheme.{u}} [IsLocallyNoetherian Y] [AlgebraicGeometry.IsReduced X]
+    (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : AlgebraicGeometry.IsBirational f)
+    (hY : ∀ y : Y, ∃ U : Y.Opens, y ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) :
     topologicalKrullDim X ≤ topologicalKrullDim Y := by
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   obtain ⟨U, hxU, hU⟩ := hY (f x)
-  have : IsIntegral U.toScheme := hU
+  have : AlgebraicGeometry.IsIntegral U.toScheme := hU
   have hbir := isBirational_morphismRestrict f hf U
-  have : IsIntegral (f ⁻¹ᵁ U).toScheme := isIntegral_of_reduced_birational_to_integral _ hbir
+  have : AlgebraicGeometry.IsIntegral (f ⁻¹ᵁ U).toScheme := isIntegral_of_reduced_birational_to_integral _ hbir
   calc
     TopologicalSpace.localKrullDim X x ≤ topologicalKrullDim (f ⁻¹ᵁ U) :=
       iInf_le_of_le _ (iInf_le_of_le (f ⁻¹ᵁ U).isOpen (iInf_le _ hxU))
@@ -1742,20 +1742,20 @@ private lemma exists_integral_open_normalization
     {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite)
-    (x : Scheme.normalizationScheme X hX) :
-    ∃ U : (Scheme.normalizationScheme X hX).Opens,
-      x ∈ U ∧ IsIntegral U.toScheme := by
-  obtain ⟨e, -⟩ := X.exists_iso_normalizationScheme_sigma_reducedComponent hX
+    (x : AlgebraicGeometry.Scheme.normalizationScheme X hX) :
+    ∃ U : (AlgebraicGeometry.Scheme.normalizationScheme X hX).Opens,
+      x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme := by
+  obtain ⟨e, -⟩ := (AlgebraicGeometry.Scheme.exists_iso_normalizationScheme_sigma_reducedComponent X hX)
   let Z : irreducibleComponents X → Scheme.{u} := fun W =>
-    (X.reducedComponent W).normalizationScheme
-      (X.finite_irreducibleComponents_reducedComponent W)
-  have hZint : ∀ i, IsIntegral (Z i) := fun i =>
-    Scheme.isIntegral_normalizationScheme (X.reducedComponent i)
-      (X.finite_irreducibleComponents_reducedComponent i)
+    (AlgebraicGeometry.Scheme.normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X W))
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X W)))
+  have hZint : ∀ i, AlgebraicGeometry.IsIntegral (Z i) := fun i =>
+    AlgebraicGeometry.Scheme.isIntegral_normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X i))
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X i))
   let 𝒰 := (sigmaOpenCover Z).pushforwardIso e.hom
   obtain ⟨i, z, hz⟩ := 𝒰.exists_eq x
   let j := 𝒰.f i
-  have : IsIntegral (𝒰.X i) := hZint i
+  have : AlgebraicGeometry.IsIntegral (𝒰.X i) := hZint i
   refine ⟨j.opensRange, ?_, ?_⟩
   · change x ∈ Set.range j
     exact ⟨z, hz⟩
@@ -1765,16 +1765,16 @@ private lemma exists_integral_open_normalization
 private lemma codimension_eq_one_of_nonclosed_of_not_generic
     {X : Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2) (x : X)
     (hx : ¬ IsClosed ({x} : Set X)) (hgen : x ∉ genericPoints X) :
-    codimension (IrreducibleCloseds.closureSingleton x) = 1 := by
-  have hzero : codimension (IrreducibleCloseds.closureSingleton x) ≠ 0 := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1 := by
+  have hzero : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) ≠ 0 := by
     intro h
     apply hgen
     apply mem_genericPoints_of_isMax
     rwa [← Order.coheight_eq_zero,
       ← Stacks.AlgebraicGeometry.CodimensionOneDivisor.codimension_closureSingleton_eq_coheight]
-  have hlt : ¬ (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := fun h =>
+  have hlt : ¬ (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := fun h =>
     hx (isClosed_singleton_of_le_codimension 2 hdim x h)
-  cases he : codimension (IrreducibleCloseds.closureSingleton x) with
+  cases he : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) with
   | top => simp [he] at hlt
   | coe n =>
     rw [he] at hzero hlt
@@ -1782,8 +1782,8 @@ private lemma codimension_eq_one_of_nonclosed_of_not_generic
     omega
 
 private lemma not_generic_image_of_contracted_nonclosed_point
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsReduced Y]
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (y : Y) (hy : ¬ IsClosed ({y} : Set Y))
     (hfy : IsClosed ({f y} : Set X)) :
     f y ∉ genericPoints X := by
@@ -1794,8 +1794,8 @@ private lemma not_generic_image_of_contracted_nonclosed_point
     (mem_maximal_isomorphism_open_of_mem_genericPoints f hf U hU (f y) hgen) hfy)
 
 private lemma not_generic_of_contracted_nonclosed_point
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsReduced Y]
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (y : Y) (hy : ¬ IsClosed ({y} : Set Y)) (hfy : IsClosed ({f y} : Set X)) :
     y ∉ genericPoints Y := fun hgen =>
   not_generic_image_of_contracted_nonclosed_point f hf y hy hfy (hf.bijOn.mapsTo hgen)
@@ -1835,8 +1835,8 @@ private lemma Transcendental.not_mem_range_algebraMap
   exact ha (isAlgebraic_algebraMap b)
 
 private lemma exists_stalk_numerator_denominator_of_birational
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    (f : Y ⟶ X) (hf : IsBirational f) (y : Y)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (f : Y ⟶ X) (hf : AlgebraicGeometry.IsBirational f) (y : Y)
     (u : Y.presheaf.stalk y) :
     ∃ a b : X.presheaf.stalk (f y), (f.stalkMap y).hom b ≠ 0 ∧
       (f.stalkMap y).hom a = u * (f.stalkMap y).hom b := by
@@ -1904,23 +1904,23 @@ private lemma exists_numerator_denominator_of_arrow_iso
     rw [heq]
 
 private lemma exists_stalk_numerator_denominator_of_locally_integral
-    {X Y : Scheme.{u}} [IsReduced Y]
-    (f : Y ⟶ X) (hf : IsBirational f)
-    (hX : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ IsIntegral U.toScheme)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) (hf : AlgebraicGeometry.IsBirational f)
+    (hX : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme)
     (y : Y) (u : Y.presheaf.stalk y) :
     ∃ a b : X.presheaf.stalk (f y), (f.stalkMap y).hom b ≠ 0 ∧
       (f.stalkMap y).hom a = u * (f.stalkMap y).hom b := by
   obtain ⟨U, hyU, hU⟩ := hX (f y)
-  have : IsIntegral U.toScheme := hU
+  have : AlgebraicGeometry.IsIntegral U.toScheme := hU
   have hbir := isBirational_morphismRestrict f hf U
-  have : IsIntegral (f ⁻¹ᵁ U).toScheme := isIntegral_of_reduced_birational_to_integral _ hbir
+  have : AlgebraicGeometry.IsIntegral (f ⁻¹ᵁ U).toScheme := isIntegral_of_reduced_birational_to_integral _ hbir
   let y' : (f ⁻¹ᵁ U).toScheme := ⟨y, hyU⟩
   exact exists_numerator_denominator_of_arrow_iso _ _ (morphismRestrictStalkMap f U y')
     (exists_stalk_numerator_denominator_of_birational (f ∣_ U) hbir y') u
 
 private theorem stalk_vanishingIdeal_singleton_eq_maximalIdeal
     {X : Scheme.{u}} (x : X) (hclosed : IsClosed ({x} : Set X)) :
-    IdealSheafData.stalk
+    AlgebraicGeometry.IdealSheafData.stalk
       (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hclosed⟩) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hUmem, rfl⟩, hxU, -⟩ :=
@@ -1947,21 +1947,21 @@ private theorem stalk_vanishingIdeal_singleton_eq_maximalIdeal
     (X.presheaf.germ U x hxU).hom.toAlgebra
   have : IsLocalization.AtPrime (X.presheaf.stalk x) p.asIdeal :=
     hU.isLocalization_stalk ⟨x, hxU⟩
-  rw [IdealSheafData.stalk_eq_map_germ _ x Ua hxU, hideal]
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x Ua hxU, hideal]
   exact IsLocalization.AtPrime.map_eq_maximalIdeal p.asIdeal (X.presheaf.stalk x)
 
 private theorem exists_principal_stalk_comap_blowUp
     {X Y : Scheme.{u}} (I : X.IdealSheafData)
     (t : Y ⟶ (AlgebraicGeometry.blowUp I)) (y : Y) :
     ∃ d : Y.presheaf.stalk y,
-      (IdealSheafData.stalk I ((t ≫ (AlgebraicGeometry.blowUpToBase I)) y)).map
+      (AlgebraicGeometry.IdealSheafData.stalk I ((t ≫ (AlgebraicGeometry.blowUpToBase I)) y)).map
         ((t ≫ (AlgebraicGeometry.blowUpToBase I)).stalkMap y).hom = Ideal.span {d} := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ ((AlgebraicGeometry.blowUpToBase I) (t y))) isOpen_univ
   obtain ⟨a, ha⟩ := exists_exceptionalIdeal_stalk_generator_on_affine I ⟨U, hU⟩ (t y) hxU
-  have hstep : (IdealSheafData.stalk I ((t ≫ (AlgebraicGeometry.blowUpToBase I)) y)).map
+  have hstep : (AlgebraicGeometry.IdealSheafData.stalk I ((t ≫ (AlgebraicGeometry.blowUpToBase I)) y)).map
       ((t ≫ (AlgebraicGeometry.blowUpToBase I)).stalkMap y).hom =
-      ((IdealSheafData.stalk I ((AlgebraicGeometry.blowUpToBase I) (t y))).map
+      ((AlgebraicGeometry.IdealSheafData.stalk I ((AlgebraicGeometry.blowUpToBase I) (t y))).map
         (((AlgebraicGeometry.blowUpToBase I).stalkMap (t y)).hom)).map
           ((t.stalkMap y).hom) := by
     rw [Ideal.map_map]
@@ -1983,12 +1983,12 @@ private theorem exists_principal_maximalIdeal_normalizedBlowUp
         ((Stacks.Blowup.normalizedBlowUp X hX x hx).stalkMap z).hom = Ideal.span {d} := by
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
   have hstalk (t : X) (ht : t = x) :
-      IdealSheafData.stalk I t = IsLocalRing.maximalIdeal (X.presheaf.stalk t) := by
+      AlgebraicGeometry.IdealSheafData.stalk I t = IsLocalRing.maximalIdeal (X.presheaf.stalk t) := by
     subst t
     exact stalk_vanishingIdeal_singleton_eq_maximalIdeal x hx
   rw [← hstalk _ hz]
   exact exists_principal_stalk_comap_blowUp I
-    (Scheme.normalization _ (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX)) z
+    (AlgebraicGeometry.Scheme.normalization _ (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX)) z
 
 private lemma isIntegral_residueFieldMap_of_closedPoint
     {X Y : Scheme.{u}} (f : Y ⟶ X) [IsProper f]
@@ -2001,7 +2001,7 @@ private lemma isIntegral_residueFieldMap_of_closedPoint
     IsFinite.of_comp _ (X.fromSpecResidueField (f y))
   exact IsIntegralHom.SpecMap_iff.mp inferInstance
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma transcendental_of_integral_residue_extension
     {A B R : Type*} [CommRing A] [CommRing B] [CommRing R]
     [IsLocalRing A] [IsLocalRing B] [IsLocalRing R]
@@ -2019,7 +2019,7 @@ private lemma transcendental_of_integral_residue_extension
   have : Algebra.IsIntegral (ResidueField A) (ResidueField B) := ⟨hψ⟩
   exact (Algebra.IsAlgebraic.transcendental_iff (ResidueField A) (ResidueField B)).mp hu
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private lemma exists_fraction_of_principal_maximalIdeal
     {A B R : Type*} [CommRing A] [CommRing B] [CommRing R]
     [IsLocalRing A] [IsLocalRing B] [IsDomain R] [IsDiscreteValuationRing R]
@@ -2144,9 +2144,9 @@ private lemma isBirational_of_isIso_restrict_comp {T' P T : Scheme.{u}} {c : T' 
     {π : P ⟶ T} {f : T' ⟶ T} (hfc : c ≫ π = f) (W : T.Opens)
     (hc : IsIso (c ∣_ π ⁻¹ᵁ W)) (hπ : IsIso (π ∣_ W))
     (hgen : ∀ z ∈ genericPoints T', c z ∈ π ⁻¹ᵁ W) (hW : ∀ z ∈ genericPoints T, z ∈ W) :
-    IsBirational f := by
+    AlgebraicGeometry.IsBirational f := by
   subst hfc
-  refine isBirational_of_isIso_morphismRestrict _ W ?_ (fun z hz => ?_) hW
+  refine AlgebraicGeometry.isBirational_of_isIso_morphismRestrict _ W ?_ (fun z hz => ?_) hW
   · rw [morphismRestrict_comp]
     exact IsIso.comp_isIso' hc hπ
   · rw [Scheme.Hom.comp_apply]
@@ -2162,16 +2162,16 @@ private lemma dense_imageι_preimage_opensRange {X Y : Scheme.{u}} (r : X ⟶ Y)
   exact ⟨w, rfl⟩
 
 private theorem exists_common_normal_modification
-    {S T S' : Scheme.{u}} [IsNoetherian S] [IsNoetherian T]
-    [IsNormal S] [IsNormal T] [IsNormal S']
-    [IsReduced T] [IsReduced S'] (hNagata : IsNagataScheme S)
+    {S T S' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T]
+    [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsNormal T] [AlgebraicGeometry.IsNormal S']
+    [AlgebraicGeometry.IsReduced T] [AlgebraicGeometry.IsReduced S'] (hNagata : IsNagataScheme S)
     (hdim : topologicalKrullDim S ≤ 2)
     (l : T ⟶ S) (q : S' ⟶ S) [IsProper l] [IsProper q]
-    (hlbir : IsBirational l) (hqbir : IsBirational q) :
+    (hlbir : AlgebraicGeometry.IsBirational l) (hqbir : AlgebraicGeometry.IsBirational q) :
     ∃ (T' : Scheme.{u}) (p : T' ⟶ T) (q' : T' ⟶ S') (h : p ≫ l = q' ≫ q),
-      IsNormal T' ∧ IsProper p ∧ IsProper q' ∧
+      AlgebraicGeometry.IsNormal T' ∧ IsProper p ∧ IsProper q' ∧
       IsFinite (Limits.pullback.lift p q' h) ∧
-      IsBirational p ∧ IsBirational q' := by
+      AlgebraicGeometry.IsBirational p ∧ AlgebraicGeometry.IsBirational q' := by
   obtain ⟨U, hUl, hUq, hUfinite, hUgeneric⟩ :=
     exists_common_finite_isomorphism_open l q hlbir hqbir hdim
   have hfpOpen : IsIso
@@ -2184,12 +2184,12 @@ private theorem exists_common_normal_modification
   have hrange : r.opensRange = Limits.pullback.fst l q ⁻¹ᵁ (l ⁻¹ᵁ U) :=
     opensRange_section_over_iso_open
       (Limits.pullback.fst l q) (l ⁻¹ᵁ U) hfpOpen r hrY
-  have : IsReduced (l ⁻¹ᵁ U).toScheme := inferInstance
+  have : AlgebraicGeometry.IsReduced (l ⁻¹ᵁ U).toScheme := inferInstance
   have : NoetherianSpace (l ⁻¹ᵁ U).toScheme :=
     NoetherianSpace.set (l ⁻¹ᵁ U : Set T)
   have : QuasiCompact r := inferInstance
   have : IsDominant r.toImage := inferInstance
-  have hImageReduced : IsReduced r.image :=
+  have hImageReduced : AlgebraicGeometry.IsReduced r.image :=
     isReduced_schemeTheoreticImage_of_isReduced r
   have hImageιOpen : IsIso (r.imageι ∣_ r.opensRange) :=
     isIso_imageι_morphismRestrict_of_isIso r r.opensRange
@@ -2198,14 +2198,14 @@ private theorem exists_common_normal_modification
     hcomparisonOpen, hcomparisonGeneric⟩ :=
     exists_normalized_pullback_closed_subscheme hNagata l q r.ker
   have : IsProper p := hpProper
-  have : IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
-  have : IsNormal T' := hT'normal
-  have : IsReduced T' := isReduced_of_isReduced_stalk _
+  have : AlgebraicGeometry.IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
+  have : AlgebraicGeometry.IsNormal T' := hT'normal
+  have : AlgebraicGeometry.IsReduced T' := isReduced_of_isReduced_stalk _
   have : IsProper q' := hq'Proper
   have : IsFinite (Limits.pullback.lift p q' hcomm) := hcomparison
   have hiso := hcomparisonOpen r.opensRange hImageιOpen <|
     isNormal_of_iso (asIso (r.imageι ∣_ r.opensRange)).symm <|
-      isNormal_of_iso r.isoOpensRange <| isNormal_open (l ⁻¹ᵁ U) (inferInstance : IsNormal T)
+      isNormal_of_iso r.isoOpensRange <| isNormal_open (l ⁻¹ᵁ U) (inferInstance : AlgebraicGeometry.IsNormal T)
   have hgen := hcomparisonGeneric r.opensRange (dense_imageι_preimage_opensRange r)
   rw [hrange] at hiso hgen
   refine ⟨T', p, q', hcomm, hT'normal, hpProper, hq'Proper, hcomparison,
@@ -2234,26 +2234,26 @@ private lemma hasDominatingTail_of_square
   rw [Category.assoc, hcomm, ← Category.assoc, hh]
 
 private lemma exists_normalizedBlowUp_at_closed_point
-    {S : Scheme.{u}} [IsNoetherian S] [IsNormal S]
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNormal S]
     (hNagata : IsNagataScheme S) (hdim : topologicalKrullDim S ≤ 2)
-    (hlocal : ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme)
+    (hlocal : ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme)
     (x : S) (hx : IsClosed ({x} : Set S)) (hgen : x ∉ genericPoints S) :
-    ∃ (S' : Scheme.{u}) (q : S' ⟶ S), IsProper q ∧ IsNoetherian S' ∧ IsNormal S' ∧
-      IsNagataScheme S' ∧ (∀ x : S', ∃ U : S'.Opens, x ∈ U ∧ IsIntegral U.toScheme) ∧
-      IsBirational q ∧ topologicalKrullDim S' ≤ 2 ∧ NormalizedBlowUpTail S S' q ∧
+    ∃ (S' : Scheme.{u}) (q : S' ⟶ S), IsProper q ∧ AlgebraicGeometry.IsNoetherian S' ∧ AlgebraicGeometry.IsNormal S' ∧
+      IsNagataScheme S' ∧ (∀ x : S', ∃ U : S'.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) ∧
+      AlgebraicGeometry.IsBirational q ∧ topologicalKrullDim S' ≤ 2 ∧ NormalizedBlowUpTail S S' q ∧
       ∀ w : S', q w = x → ∃ d : S'.presheaf.stalk w,
         (IsLocalRing.maximalIdeal (S.presheaf.stalk (q w))).map (q.stalkMap w).hom =
           Ideal.span {d} := by
-  have : IsReduced S := isReduced_of_isReduced_stalk S
+  have : AlgebraicGeometry.IsReduced S := isReduced_of_isReduced_stalk S
   let hS : ∀ U : S.Opens, IsCompact (U : Set S) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompactOpen_of_isNoetherian
   let S' := Stacks.Blowup.normalizedBlowUpScheme S hS x hx
   let q : S' ⟶ S := Stacks.Blowup.normalizedBlowUp S hS x hx
   have : IsProper q := Stacks.Blowup.isProper_normalizedBlowUp hS x hx hNagata
-  have : IsNoetherian S' := isNoetherian_of_isProper_over_noetherian q
-  have : IsNormal S' := Stacks.Blowup.isNormal_normalizedBlowUpScheme hS x hx
-  have : IsReduced S' := isReduced_of_isReduced_stalk S'
-  have hqbir : IsBirational q :=
+  have : AlgebraicGeometry.IsNoetherian S' := isNoetherian_of_isProper_over_noetherian q
+  have : AlgebraicGeometry.IsNormal S' := Stacks.Blowup.isNormal_normalizedBlowUpScheme hS x hx
+  have : AlgebraicGeometry.IsReduced S' := isReduced_of_isReduced_stalk S'
+  have hqbir : AlgebraicGeometry.IsBirational q :=
     isBirational_normalizedBlowUp_of_genericPoints_disjoint_center hS x hx
       (Set.disjoint_singleton_right.mpr hgen)
   refine ⟨S', q, inferInstance, inferInstance, inferInstance,
@@ -2267,15 +2267,15 @@ private lemma exists_normalizedBlowUp_at_closed_point
 
 private lemma hasDominatingTail_of_transcendental_residue (n : ℕ)
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (u : R)
-    (ih : ∀ {S T : Scheme.{u}} [IsNoetherian S] [IsNoetherian T] [IsNormal S] [IsNormal T],
+    (ih : ∀ {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsNormal T],
       IsNagataScheme S → topologicalKrullDim S ≤ 2 →
-      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme) →
-      ∀ (l : T ⟶ S) [IsProper l], IsBirational l → topologicalKrullDim T ≤ 2 →
+      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) →
+      ∀ (l : T ⟶ S) [IsProper l], AlgebraicGeometry.IsBirational l → topologicalKrullDim T ≤ 2 →
       (contractedPoints l).ncard < n → HasDominatingTail l) :
-    ∀ m {S T : Scheme.{u}} [IsNoetherian S] [IsNoetherian T] [IsNormal S] [IsNormal T],
+    ∀ m {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsNormal T],
       IsNagataScheme S → topologicalKrullDim S ≤ 2 →
-      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme) →
-      ∀ (l : T ⟶ S) [IsProper l], IsBirational l →
+      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) →
+      ∀ (l : T ⟶ S) [IsProper l], AlgebraicGeometry.IsBirational l →
       topologicalKrullDim T ≤ 2 →
       ∀ (y : T), ¬ IsClosed ({y} : Set T) → IsClosed ({l y} : Set S) →
       ∀ (e : T.presheaf.stalk y ≃+* R) (a b : S.presheaf.stalk (l y)),
@@ -2291,18 +2291,18 @@ private lemma hasDominatingTail_of_transcendental_residue (n : ℕ)
   induction m using Nat.strong_induction_on with
   | ind m ihm =>
     intro S T _ _ _ _ hNagataS hdimS hlocalS l _ hl hdimT y hy hly e a b hb hab hu hm hcard
-    have : IsReduced T := isReduced_of_isReduced_stalk T
+    have : AlgebraicGeometry.IsReduced T := isReduced_of_isReduced_stalk T
     obtain ⟨S', q, _, _, _, hNagataS', hlocalS', hqbir, hdimS', hs, hprincipal⟩ :=
       exists_normalizedBlowUp_at_closed_point hNagataS hdimS hlocalS (l y) hly
         (not_generic_image_of_contracted_nonclosed_point l hl y hy hly)
-    have : IsReduced S' := isReduced_of_isReduced_stalk S'
+    have : AlgebraicGeometry.IsReduced S' := isReduced_of_isReduced_stalk S'
     obtain ⟨T', p, g, hcomm, hnormal, hp, hg, hfin, hpbir, hgbir⟩ :=
       exists_common_normal_modification hNagataS hdimS l q hl hqbir
-    have : IsNormal T' := hnormal
+    have : AlgebraicGeometry.IsNormal T' := hnormal
     have : IsProper p := hp
     have : IsProper g := hg
-    have : IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
-    have : IsReduced T' := isReduced_of_isReduced_stalk T'
+    have : AlgebraicGeometry.IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
+    have : AlgebraicGeometry.IsReduced T' := isReduced_of_isReduced_stalk T'
     have : IsFinite (Limits.pullback.lift p g hcomm) := hfin
     have hdimT' : topologicalKrullDim T' ≤ 2 :=
       (topologicalKrullDim_le_of_birational_of_locally_integral g hgbir hlocalS').trans hdimS'
@@ -2329,17 +2329,17 @@ private lemma hasDominatingTail_of_transcendental_residue (n : ℕ)
         z hz.1 hz.2 e' a' b' hb' hab' hu' rfl (hbound.trans hcard)
 
 private theorem hasDominatingTail_of_normal
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    [IsNormal X] [IsNormal Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 2)
-    (hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ IsIntegral U.toScheme)
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    (hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme)
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (hdimY : topologicalKrullDim Y ≤ 2) : HasDominatingTail f := by
   classical
   generalize hn : (contractedPoints f).ncard = n
   induction n using Nat.strong_induction_on generalizing X Y with
   | ind n ih =>
-    have : IsReduced Y := isReduced_of_isReduced_stalk Y
+    have : AlgebraicGeometry.IsReduced Y := isReduced_of_isReduced_stalk Y
     by_cases hbad : (contractedPoints f).Nonempty
     · obtain ⟨y, hy, hfy⟩ := hbad
       have hycodim := codimension_eq_one_of_nonclosed_of_not_generic hdimY y hy
@@ -2368,11 +2368,11 @@ its structure morphism `g : Z ⟶ X` factors as `h ≫ f` for a morphism `h : Z 
 diagram commutes over `X`. -/
 @[stacks 0BBT]
 theorem exists_normalizedBlowUpChain_dominating
-    {X Y : Scheme.{u}} [IsNoetherian X] (hNagata : IsNagataScheme X)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hNagata : IsNagataScheme X)
     (hdim : topologicalKrullDim X = 2) (f : Y ⟶ X)
-    [IsProper f] (hf : IsBirational f) :
+    [IsProper f] (hf : AlgebraicGeometry.IsBirational f) :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X) (h : Z ⟶ Y),
-      NormalizedBlowUpChain X finite_irreducibleComponents_isCompactOpen_of_isNoetherian Z g ∧
+      AlgebraicGeometry.NormalizedBlowUpChain X finite_irreducibleComponents_isCompactOpen_of_isNoetherian Z g ∧
         h ≫ f = g := by
   classical
   let hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite :=
@@ -2383,25 +2383,25 @@ theorem exists_normalizedBlowUpChain_dominating
   let hY := finite_irreducibleComponents_of_isProper f
   obtain ⟨l, hlproper, hl⟩ :=
     exists_lift_normalization_of_proper_birational hX hNagata f hf hY
-  have : IsFinite (Scheme.normalization X hX) :=
-    Scheme.isFinite_normalization hNagata hX
-  have hdim₀ : topologicalKrullDim (Scheme.normalizationScheme X hX) ≤ 2 :=
-    (topologicalKrullDim_le_of_isIntegralHom (Scheme.normalization X hX)).trans hdim.le
-  have hNagata₀ : IsNagataScheme (Scheme.normalizationScheme X hX) :=
-    isNagataScheme_of_locallyOfFiniteType (Scheme.normalization X hX) hNagata
-  have : IsNormal (Scheme.normalizationScheme X hX) := isNormal_normalizationScheme hX
-  have : IsNormal (Scheme.normalizationScheme Y hY) := isNormal_normalizationScheme hY
-  have : IsReduced (Scheme.normalizationScheme Y hY) := isReduced_of_isReduced_stalk _
-  have : IsNoetherian (Scheme.normalizationScheme X hX) :=
-    isNoetherian_of_isProper_over_noetherian (Scheme.normalization X hX)
+  have : IsFinite (AlgebraicGeometry.Scheme.normalization X hX) :=
+    AlgebraicGeometry.Scheme.isFinite_normalization hNagata hX
+  have hdim₀ : topologicalKrullDim (AlgebraicGeometry.Scheme.normalizationScheme X hX) ≤ 2 :=
+    (topologicalKrullDim_le_of_isIntegralHom (AlgebraicGeometry.Scheme.normalization X hX)).trans hdim.le
+  have hNagata₀ : IsNagataScheme (AlgebraicGeometry.Scheme.normalizationScheme X hX) :=
+    AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType (AlgebraicGeometry.Scheme.normalization X hX) hNagata
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme X hX) := isNormal_normalizationScheme hX
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme Y hY) := isNormal_normalizationScheme hY
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.normalizationScheme Y hY) := isReduced_of_isReduced_stalk _
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Scheme.normalizationScheme X hX) :=
+    isNoetherian_of_isProper_over_noetherian (AlgebraicGeometry.Scheme.normalization X hX)
   have : IsProper l := hlproper
-  have : IsReduced (Scheme.normalizationScheme X hX) := isReduced_of_isReduced_stalk _
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.normalizationScheme X hX) := isReduced_of_isReduced_stalk _
   have := isFinite_normalization_of_isProper_to_nagata hNagata f hY
-  have hlbir : IsBirational l := isBirational_lift_normalizations hX hY f hf l hl
-  have hdimY₀ : topologicalKrullDim (Scheme.normalizationScheme Y hY) ≤ 2 :=
+  have hlbir : AlgebraicGeometry.IsBirational l := isBirational_lift_normalizations hX hY f hf l hl
+  have hdimY₀ : topologicalKrullDim (AlgebraicGeometry.Scheme.normalizationScheme Y hY) ≤ 2 :=
     (topologicalKrullDim_le_of_birational_of_locally_integral l hlbir
       (exists_integral_open_normalization hX)).trans hdim₀
-  have : IsNoetherian (Scheme.normalizationScheme Y hY) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Scheme.normalizationScheme Y hY) :=
     isNoetherian_of_isProper_over_noetherian l
   exact exists_normalizedBlowUpChain_dominating_of_normalizedTail hNagata hX hY f l hl
     (hasDominatingTail_of_normal hNagata₀ hdim₀ (exists_integral_open_normalization hX)
@@ -2427,8 +2427,8 @@ an isomorphism over a dense open subset of its target whose preimage is dense in
 private lemma isBirational_of_isIso_pullback_snd_of_dense {A B : Scheme.{u}}
     [NoetherianSpace A] [NoetherianSpace B] (p : A ⟶ B) (U : B.Opens)
     (hU : Dense (U : Set B)) (hV : Dense ((p ⁻¹ᵁ U : A.Opens) : Set A))
-    (hiso : IsIso (Limits.pullback.snd p U.ι)) : IsBirational p :=
-  isBirational_of_isIso_morphismRestrict p U
+    (hiso : IsIso (Limits.pullback.snd p U.ι)) : AlgebraicGeometry.IsBirational p :=
+  AlgebraicGeometry.isBirational_of_isIso_morphismRestrict p U
     (isIso_morphismRestrict_of_isIso_pullback_snd p U hiso)
     (fun x hx => genericPoint_mem_dense_open (p ⁻¹ᵁ U) hV x hx)
     (fun y hy => genericPoint_mem_dense_open U hU y hy)
@@ -2471,11 +2471,11 @@ after passing to the normalization of `X` followed by finitely many normalized b
 points, and the resulting morphism agrees with the rational map over its domain. -/
 @[stacks 0C5I]
 theorem exists_normalizedBlowUpChain_resolving_partialMap
-    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S] [IsNoetherian X] [IsProper (Y ↘ S)]
+    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S] [AlgebraicGeometry.IsNoetherian X] [IsProper (Y ↘ S)]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 2)
     (f : X.PartialMap Y) [f.IsOver (X ↘ S) (Y ↘ S)] :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X) (h : Z ⟶ Y),
-      NormalizedBlowUpChain X finite_irreducibleComponents_isCompactOpen_of_isNoetherian Z g ∧
+      AlgebraicGeometry.NormalizedBlowUpChain X finite_irreducibleComponents_isCompactOpen_of_isNoetherian Z g ∧
         h ≫ (Y ↘ S) = g ≫ (X ↘ S) ∧
           Limits.pullback.fst g f.domain.ι ≫ h =
             Limits.pullback.snd g f.domain.ι ≫ f.hom := by
@@ -2497,10 +2497,10 @@ theorem exists_normalizedBlowUpChain_resolving_partialMap
   have hiso : IsIso (Limits.pullback.snd p f.domain.ι) := by
     change IsIso (Limits.pullback.snd
       (q.imageι ≫ Limits.pullback.snd (Y ↘ S) (X ↘ S)) f.domain.ι)
-    exact isIso_pullback_snd_imageι_comp_of_section
+    exact AlgebraicGeometry.isIso_pullback_snd_imageι_comp_of_section
       (Limits.pullback.snd (Y ↘ S) (X ↘ S)) f.domain
       (fun _ _ _ ↦ NoetherianSpace.isCompact _) q hq
-  have : IsNoetherian q.image := isNoetherian_of_isProper_over_noetherian p
+  have : AlgebraicGeometry.IsNoetherian q.image := isNoetherian_of_isProper_over_noetherian p
   have hVdense : Dense ((p ⁻¹ᵁ f.domain : q.image.Opens) : Set q.image) := by
     apply q.toImage.denseRange.mono
     rintro z ⟨w, rfl⟩
@@ -2508,7 +2508,7 @@ theorem exists_normalizedBlowUpChain_resolving_partialMap
     change p (q.toImage w) ∈ f.domain
     rw [hpoint]
     exact w.property
-  have hpBir : IsBirational p :=
+  have hpBir : AlgebraicGeometry.IsBirational p :=
     isBirational_of_isIso_pullback_snd_of_dense p f.domain f.dense_domain hVdense hiso
   have hagree : Limits.pullback.fst p f.domain.ι ≫ f' =
       Limits.pullback.snd p f.domain.ι ≫ f.hom :=

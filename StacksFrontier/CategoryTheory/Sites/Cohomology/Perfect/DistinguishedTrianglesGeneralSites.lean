@@ -46,13 +46,15 @@ The three implications of Stacks 08G9 and the stability under shifts at these un
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u₁ u₂ v₁ v₂ u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Cone
 
@@ -158,3 +160,4 @@ theorem modelSieveGeneral_mem_of_iso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -37,10 +37,11 @@ degreewise projections, which commute with every homomorphism.
 * [Stacks Project, Tag 09JJ](https://stacks.math.columbia.edu/tag/09JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -168,3 +169,4 @@ theorem isIso_of_bijective {M N : DifferentialGradedModule A} (f : M ⟶ N)
 end DifferentialGradedModule
 
 end
+end Stacks

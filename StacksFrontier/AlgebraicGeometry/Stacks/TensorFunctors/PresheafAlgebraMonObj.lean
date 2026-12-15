@@ -21,18 +21,20 @@ objectwise): the multiplication is the objectwise multiplication of `A` and the 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {R A : Cᵒᵖ ⥤ CommRingCat.{u}} (α : R ⟶ A)
 
 /-- The presheaf of commutative rings `A`, read as a presheaf of modules over `R` along
 `α : R ⟶ A`. -/
 noncomputable def algebraPresheaf : PresheafOfModules.{u} (R ⋙ forget₂ _ RingCat) :=
-  (restrictScalars (Functor.whiskerRight α (forget₂ _ RingCat))).obj (unit (A ⋙ forget₂ _ RingCat))
+  (PresheafOfModules.restrictScalars (Functor.whiskerRight α (forget₂ _ RingCat))).obj (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat))
 
 /-- A section of `algebraPresheaf α`, read as an element of the ring `A(X)`. -/
 abbrev toRingElem {X : Cᵒᵖ} (a : (algebraPresheaf α).obj X) : A.obj X := a
@@ -71,13 +73,13 @@ noncomputable def algebraPresheafMul :
 
 /-- The global section `1` of `A`. -/
 noncomputable def algebraPresheafOneSection : (algebraPresheaf α).sections :=
-  sectionsMk (fun X => ofRingElem α (1 : A.obj X))
+  PresheafOfModules.sectionsMk (fun X => ofRingElem α (1 : A.obj X))
     (fun _ _ f => map_one (A.map f).hom)
 
 /-- The unit of `A`, a morphism of presheaves of `R`-modules out of the tensor unit. -/
 noncomputable def algebraPresheafOne : 𝟙_ (PresheafOfModules.{u} (R ⋙ forget₂ _ RingCat)) ⟶
     algebraPresheaf α :=
-  (unitHomEquiv _).symm (algebraPresheafOneSection α)
+  (PresheafOfModules.unitHomEquiv _).symm (algebraPresheafOneSection α)
 
 /-- The unit `algebraPresheafOne α` sends `r ∈ R(X)` to `α r ∈ A(X)`. -/
 lemma algebraPresheafOne_app (X : Cᵒᵖ) (r : (R ⋙ forget₂ _ RingCat).obj X) :
@@ -136,24 +138,24 @@ theorem algebraPresheafMulBy_whiskerRight_mul (σ : ∀ X, A.obj X)
   exact mul_assoc (σ X) (toRingElem α a) (toRingElem α b)
 
 /-- A section of the free presheaf of `A`-modules of rank one, read as an element of `A(X)`. -/
-abbrev unitToRing {X : Cᵒᵖ} (a : (unit (A ⋙ forget₂ _ RingCat)).obj X) : A.obj X := a
+abbrev unitToRing {X : Cᵒᵖ} (a : (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X) : A.obj X := a
 
 /-- An element of `A(X)`, read as a section of the free presheaf of `A`-modules of rank one. -/
-abbrev unitOfRing {X : Cᵒᵖ} (a : A.obj X) : (unit (A ⋙ forget₂ _ RingCat)).obj X := a
+abbrev unitOfRing {X : Cᵒᵖ} (a : A.obj X) : (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X := a
 
 /-- **Multiplication by a global section** `σ` of a presheaf of commutative rings `A`, an
 endomorphism of the free presheaf of `A`-modules of rank one. -/
 noncomputable def unitMulBy (σ : ∀ X, A.obj X)
     (hσ : ∀ {X Y : Cᵒᵖ} (f : X ⟶ Y), (A.map f).hom (σ X) = σ Y) :
-    unit (A ⋙ forget₂ _ RingCat) ⟶ unit (A ⋙ forget₂ _ RingCat) where
-  app X := @ModuleCat.ofHom _ _ ((unit (A ⋙ forget₂ _ RingCat)).obj X)
-    ((unit (A ⋙ forget₂ _ RingCat)).obj X) _ ((unit (A ⋙ forget₂ _ RingCat)).obj X).isModule _
-    ((unit (A ⋙ forget₂ _ RingCat)).obj X).isModule
+    PresheafOfModules.unit (A ⋙ forget₂ _ RingCat) ⟶ PresheafOfModules.unit (A ⋙ forget₂ _ RingCat) where
+  app X := @ModuleCat.ofHom _ _ ((PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X)
+    ((PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X) _ ((PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X).isModule _
+    ((PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X).isModule
     ({ toFun := fun a => unitOfRing (σ X * unitToRing a)
        map_add' := fun a b => mul_add (σ X) (unitToRing a) (unitToRing b)
        map_smul' := fun r a => mul_left_comm (σ X) (unitToRing (A := A) r) (unitToRing a) } :
-      (unit (A ⋙ forget₂ _ RingCat)).obj X →ₗ[(A ⋙ forget₂ _ RingCat).obj X]
-        (unit (A ⋙ forget₂ _ RingCat)).obj X)
+      (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X →ₗ[(A ⋙ forget₂ _ RingCat).obj X]
+        (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X)
   naturality {X Y} f := ModuleCat.hom_ext (LinearMap.ext fun a => by
     change σ Y * (A.map f).hom (unitToRing a) = (A.map f).hom (σ X * unitToRing a)
     rw [map_mul, hσ f])
@@ -161,7 +163,8 @@ noncomputable def unitMulBy (σ : ∀ X, A.obj X)
 /-- `unitMulBy σ hσ` sends a section `a` over `X` to `σ X * a`. -/
 lemma unitMulBy_app (σ : ∀ X, A.obj X)
     (hσ : ∀ {X Y : Cᵒᵖ} (f : X ⟶ Y), (A.map f).hom (σ X) = σ Y) (X : Cᵒᵖ)
-    (a : (unit (A ⋙ forget₂ _ RingCat)).obj X) :
+    (a : (PresheafOfModules.unit (A ⋙ forget₂ _ RingCat)).obj X) :
     unitToRing (((unitMulBy σ hσ).app X).hom a) = σ X * unitToRing a := rfl
 
 end PresheafOfModules
+end Stacks

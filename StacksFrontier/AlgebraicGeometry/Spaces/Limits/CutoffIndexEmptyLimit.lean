@@ -106,7 +106,7 @@ in the site's own universe, where no universe gap is available.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space Opposite
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space Opposite
 
 universe u
 
@@ -127,7 +127,7 @@ theorem le_mk_wideField (κ : Cardinal.{u}) : κ ≤ Cardinal.mk (wideField κ) 
       MvPolynomial.X_injective
   exact (Cardinal.mk_out κ).symm.trans_le (Cardinal.mk_le_of_injective hinj)
 
-variable (B : BigFppfSite.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- The ground field of the counterexample: a field with at least `B.cutoff` elements. -/
 abbrev ground : Type u := wideField B.cutoff
@@ -153,58 +153,58 @@ abbrev stageRing (T : Index B) : Type u := EmptyLimitCounterexample.stageUniv (g
 
 /-- A countable type has at most `(base).size ^ ℵ₀` elements. -/
 private theorem mk_le_size_pow_aleph0 (R : Type u) [Countable R] :
-    Cardinal.mk R ≤ (base).size ^ Cardinal.aleph0 :=
+    Cardinal.mk R ≤ (AlgebraicGeometry.Scheme.size (base)) ^ Cardinal.aleph0 :=
   (Cardinal.mk_le_aleph0 (α := R)).trans
-    ((Scheme.aleph0_le_size (base)).trans
+    ((AlgebraicGeometry.Scheme.aleph0_le_size (base)).trans
       (Cardinal.self_le_power _ Cardinal.one_lt_aleph0.le))
 
 /-- **A stage ring has at most `(base).size ^ ℵ₀` elements**, being countable. -/
 theorem mk_stageRing_le (T : Index B) :
-    Cardinal.mk (stageRing B T) ≤ (base).size ^ Cardinal.aleph0 :=
+    Cardinal.mk (stageRing B T) ≤ (AlgebraicGeometry.Scheme.size (base)) ^ Cardinal.aleph0 :=
   mk_le_size_pow_aleph0 _
 
 /-! ### The empty algebraic space -/
 
 /-- The empty algebraic space, as an object of the site: the site's own empty object. -/
-abbrev emptyObj : BigFppfOver B base B.contains_terminal :=
-  BigFppfOver.empty B base B.contains_terminal
+abbrev emptyObj : AlgebraicGeometry.BigFppfOver B base B.contains_terminal :=
+  AlgebraicGeometry.BigFppfOver.empty B base B.contains_terminal
 
 /-- The empty object is initial in the site. -/
 def isInitialEmptyObj : IsInitial (emptyObj B) :=
-  BigFppfOver.isInitialEmpty B base B.contains_terminal
+  AlgebraicGeometry.BigFppfOver.isInitialEmpty B base B.contains_terminal
 
 /-- The underlying scheme of the empty object has no points. -/
 instance isEmpty_emptyObj :
-    IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj (emptyObj B)) :=
+    IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj (emptyObj B)) :=
   inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
 
 /-- **An object of the site with no points is initial in the site.** Its underlying scheme is
 initial among schemes, and both the size-bounded subcategory and the slice over the base inherit
 that. -/
-def isInitialOfIsEmptyObj {Y : BigFppfOver B base B.contains_terminal}
-    (hY : IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj Y)) : IsInitial Y :=
-  Over.isInitialOfIsInitialLeft (isInitial_schemeBelow B (@isInitialOfIsEmpty _ hY))
+def isInitialOfIsEmptyObj {Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal}
+    (hY : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y)) : IsInitial Y :=
+  CategoryTheory.Over.isInitialOfIsInitialLeft (AlgebraicGeometry.isInitial_schemeBelow B (@isInitialOfIsEmpty _ hY))
 
 /-- There is at most one morphism of the site out of an object with no points. -/
-theorem subsingleton_hom_of_isEmpty {Y Z : BigFppfOver B base B.contains_terminal}
-    (hY : IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj Y)) :
+theorem subsingleton_hom_of_isEmpty {Y Z : AlgebraicGeometry.BigFppfOver B base B.contains_terminal}
+    (hY : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y)) :
     Subsingleton (Y ⟶ Z) :=
   ⟨fun f g => (isInitialOfIsEmptyObj B hY).hom_ext f g⟩
 
 /-- The morphism of the site from an object with no points to the empty object. -/
-def toEmptyObj (Y : BigFppfOver B base B.contains_terminal)
-    (hY : IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj Y)) :
+def toEmptyObj (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal)
+    (hY : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y)) :
     Y ⟶ emptyObj B :=
   (isInitialOfIsEmptyObj B hY).to _
 
 /-- **There is at most one morphism of the site to the empty object.** A morphism to a scheme
 with no points makes its source have none either, and out of such an object there is at most one
 morphism. -/
-instance subsingleton_toEmptyObj (Y : BigFppfOver B base B.contains_terminal) :
+instance subsingleton_toEmptyObj (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal) :
     Subsingleton (Y ⟶ emptyObj B) := by
   refine ⟨fun f g => ?_⟩
-  have hY : IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj Y) :=
-    Function.isEmpty ((BigFppfOver.toScheme B base B.contains_terminal).map f).base
+  have hY : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y) :=
+    Function.isEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map f).base
   exact (subsingleton_hom_of_isEmpty B hY).elim f g
 
 /-! ### A system of schemes of the site over the terminal base, and its limit
@@ -219,23 +219,23 @@ variable (E : (Index B)ᵒᵖ ⥤ Scheme.{u}) (hE : ∀ T, B.Contains (E.obj T))
 
 /-- The diagram `E`, read in the site over the terminal base: the objects are contained in the
 site by `hE`, and each carries exactly one morphism to the terminal scheme. -/
-def siteDiagramOf : (Index B)ᵒᵖ ⥤ BigFppfOver B base B.contains_terminal :=
-  Functor.toOver ((schemeSizeBelow B.cutoff).lift E hE) (B.obj B.contains_terminal)
+def siteDiagramOf : (Index B)ᵒᵖ ⥤ AlgebraicGeometry.BigFppfOver B base B.contains_terminal :=
+  Functor.toOver ((AlgebraicGeometry.schemeSizeBelow B.cutoff).lift E hE) (B.obj B.contains_terminal)
     (fun _ => ObjectProperty.homMk (terminal.from _))
     (fun _ => by apply ObjectProperty.hom_ext; exact terminalIsTerminal.hom_ext _ _)
 
 /-- The underlying scheme of the object of `siteDiagramOf B E hE` at `T` is `E.obj T`. -/
 @[simp] theorem toScheme_siteDiagramOf_obj (T : (Index B)ᵒᵖ) :
-    (BigFppfOver.toScheme B base B.contains_terminal).obj ((siteDiagramOf B E hE).obj T) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj ((siteDiagramOf B E hE).obj T) =
       E.obj T := rfl
 
 /-- The underlying morphism of schemes of `(siteDiagramOf B E hE).map g` is `E.map g`. -/
 @[simp] theorem toScheme_siteDiagramOf_map {T T' : (Index B)ᵒᵖ} (g : T ⟶ T') :
-    (BigFppfOver.toScheme B base B.contains_terminal).map ((siteDiagramOf B E hE).map g) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map ((siteDiagramOf B E hE).map g) =
       E.map g := rfl
 
 /-- The system of algebraic spaces: the presheaves represented by the objects of the diagram. -/
-def systemOf : (Index B)ᵒᵖ ⥤ (BigFppfOver B base B.contains_terminal)ᵒᵖ ⥤ Type u :=
+def systemOf : (Index B)ᵒᵖ ⥤ (AlgebraicGeometry.BigFppfOver B base B.contains_terminal)ᵒᵖ ⥤ Type u :=
   siteDiagramOf B E hE ⋙ yoneda
 
 /-- The cone over the diagram in the site with the empty object as vertex. -/
@@ -264,14 +264,14 @@ def limitConeOf : Cone (systemOf B E hE) where
 /-- The morphism of the site that an object `Y` and a morphism `yoneda Y ⟶ s.pt` name at the
 stage `T`: the Yoneda embedding of the site being fully faithful, a morphism of representable
 presheaves is a morphism of the site. -/
-def legOfHom (s : Cone (systemOf B E hE)) (Y : BigFppfOver B base B.contains_terminal)
+def legOfHom (s : Cone (systemOf B E hE)) (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal)
     (x : yoneda.obj Y ⟶ s.pt) (T : (Index B)ᵒᵖ) : Y ⟶ (siteDiagramOf B E hE).obj T :=
   Yoneda.fullyFaithful.preimage (x ≫ s.π.app T)
 
 /-- The morphisms `legOfHom B E hE s Y x T` are compatible with the transition morphisms of the
 diagram in the site. -/
 theorem legOfHom_comp (s : Cone (systemOf B E hE))
-    (Y : BigFppfOver B base B.contains_terminal) (x : yoneda.obj Y ⟶ s.pt)
+    (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal) (x : yoneda.obj Y ⟶ s.pt)
     {T T' : (Index B)ᵒᵖ} (g : T ⟶ T') :
     legOfHom B E hE s Y x T ≫ (siteDiagramOf B E hE).map g = legOfHom B E hE s Y x T' := by
   refine Yoneda.fullyFaithful.map_injective ?_
@@ -282,18 +282,18 @@ theorem legOfHom_comp (s : Cone (systemOf B E hE))
 
 /-- A morphism from a representable presheaf to the vertex of a cone over the system, read as a
 cone over the diagram of schemes with the representing object's underlying scheme as vertex. -/
-def coneOfHom (s : Cone (systemOf B E hE)) (Y : BigFppfOver B base B.contains_terminal)
+def coneOfHom (s : Cone (systemOf B E hE)) (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal)
     (x : yoneda.obj Y ⟶ s.pt) : Cone E where
-  pt := (BigFppfOver.toScheme B base B.contains_terminal).obj Y
+  pt := (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y
   π :=
-    { app := fun T => (BigFppfOver.toScheme B base B.contains_terminal).map
+    { app := fun T => (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map
         (legOfHom B E hE s Y x T)
       naturality := fun T T' g => by
-        change 𝟙 _ ≫ (BigFppfOver.toScheme B base B.contains_terminal).map
+        change 𝟙 _ ≫ (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map
               (legOfHom B E hE s Y x T')
-            = (BigFppfOver.toScheme B base B.contains_terminal).map
+            = (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map
                 (legOfHom B E hE s Y x T) ≫
-              (BigFppfOver.toScheme B base B.contains_terminal).map
+              (AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map
                 ((siteDiagramOf B E hE).map g)
         rw [Category.id_comp, ← Functor.map_comp, legOfHom_comp] }
 
@@ -305,13 +305,13 @@ an object of the site has fewer than `B.cutoff` global sections, the cutoff bein
 prelimit, and the ground field has at least that many elements. -/
 theorem isEmpty_of_hom
     (hcol : ∀ s : Cone E, Cardinal.mk Γ(s.pt, ⊤) < Cardinal.mk (ground B) → IsEmpty s.pt)
-    (s : Cone (systemOf B E hE)) (Y : BigFppfOver B base B.contains_terminal)
+    (s : Cone (systemOf B E hE)) (Y : AlgebraicGeometry.BigFppfOver B base B.contains_terminal)
     (x : yoneda.obj Y ⟶ s.pt) :
-    IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj Y) := by
+    IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y) := by
   refine hcol (coneOfHom B E hE s Y x) ?_
-  calc Cardinal.mk Γ((BigFppfOver.toScheme B base B.contains_terminal).obj Y, ⊤)
-      ≤ 2 ^ ((BigFppfOver.toScheme B base B.contains_terminal).obj Y).size :=
-        Scheme.mk_sections_le_two_pow_size _ _
+  calc Cardinal.mk Γ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y, ⊤)
+      ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj Y)) :=
+        AlgebraicGeometry.Scheme.mk_sections_le_two_pow_size _ _
     _ < B.cutoff := B.cutoff_isStrongPrelimit Y.left.property
     _ ≤ Cardinal.mk (ground B) := le_mk_wideField _
 
@@ -347,7 +347,7 @@ morphism from its own representable presheaf to the vertex of the cone's image i
 theorem isEmpty_cone_pt_univ
     (hcol : ∀ s : Cone E, Cardinal.mk Γ(s.pt, ⊤) < Cardinal.mk (ground B) → IsEmpty s.pt)
     (c : Cone (siteDiagramOf B E hE)) :
-    IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).obj c.pt) :=
+    IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj c.pt) :=
   isEmpty_of_hom B E hE hcol (yoneda.mapCone c) c.pt (𝟙 _)
 
 /-- **The cone with the empty object as vertex is a limit cone in the site.** -/
@@ -371,13 +371,13 @@ the affine plane over a countable ring, and a countable ring is small for the cu
 fppf site, the cutoff being uncountable. -/
 theorem contains_stageScheme (T : (Index B)ᵒᵖ) :
     B.Contains ((Refute09ZM.diagramUniv.{u, u} (ground B)).obj T) := by
-  have hcount : Countable (affinePlaneRing (stageRing B T.unop)) :=
+  have hcount : Countable (AlgebraicGeometry.affinePlaneRing (stageRing B T.unop)) :=
     Function.Injective.countable (f := AddMonoidAlgebra.coeff)
       fun a b h => by cases a; cases b; simp_all
-  have hplane : B.Contains (affinePlane (stageRing B T.unop)) :=
-    Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
+  have hplane : B.Contains (AlgebraicGeometry.affinePlane (stageRing B T.unop)) :=
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
       B.contains_terminal (mk_le_size_pow_aleph0 _)
-  have hopen := Scheme.size_lt_of_isOpenImmersion
+  have hopen := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion
     (Refute09ZM.stageOpenUniv.{u, u} (ground B) T).ι hplane
   exact hopen
 
@@ -387,12 +387,12 @@ theorem collapse_punctured (s : Cone (Refute09ZM.diagramUniv.{u, u} (ground B)))
   Refute09ZM.isEmpty_cone_pt_of_mk_lt s hs
 
 /-- The punctured system, read in the site over the terminal base. -/
-abbrev puncturedSiteDiagram : (Index B)ᵒᵖ ⥤ BigFppfOver B base B.contains_terminal :=
+abbrev puncturedSiteDiagram : (Index B)ᵒᵖ ⥤ AlgebraicGeometry.BigFppfOver B base B.contains_terminal :=
   siteDiagramOf B (Refute09ZM.diagramUniv.{u, u} (ground B)) (contains_stageScheme B)
 
 /-- The punctured system, as a system of algebraic spaces. -/
 abbrev puncturedSystem :
-    (Index B)ᵒᵖ ⥤ (BigFppfOver B base B.contains_terminal)ᵒᵖ ⥤ Type u :=
+    (Index B)ᵒᵖ ⥤ (AlgebraicGeometry.BigFppfOver B base B.contains_terminal)ᵒᵖ ⥤ Type u :=
   systemOf B (Refute09ZM.diagramUniv.{u, u} (ground B)) (contains_stageScheme B)
 
 /-- **The counterexample, as a descent situation.** Every field of
@@ -403,7 +403,7 @@ at least as large as the site's cutoff. -/
 def collapse :
     DescentSituation B base B.contains_terminal B.contains_terminal (Index B) where
   system := puncturedSystem B
-  algebraicSpace _ := isAlgebraicSpace_yoneda B base B.contains_terminal _
+  algebraicSpace _ := AlgebraicGeometry.isAlgebraicSpace_yoneda B base B.contains_terminal _
   transition_affine f :=
     isAffineHom_yoneda_map_of_isAffineHom ((puncturedSiteDiagram B).map f)
       (Refute09ZM.isAffineHom_diagram_map_univ (ground B) f)
@@ -419,7 +419,7 @@ def collapse :
         ⟨Functor.RepresentableBy.yoneda _⟩⟩
   limitCone := limitConeOf B _ (contains_stageScheme B)
   isLimit := isLimitLimitConeOf B _ (contains_stageScheme B) (collapse_punctured B)
-  limitAlgebraicSpace := isAlgebraicSpace_yoneda B base B.contains_terminal _
+  limitAlgebraicSpace := AlgebraicGeometry.isAlgebraicSpace_yoneda B base B.contains_terminal _
   base := ∅
 
 /-- The system of the descent situation `collapse B` is the punctured system. -/
@@ -440,7 +440,7 @@ theorem not_isAffineSpace_system_obj (T : Index B) :
   have hiso : (puncturedSiteDiagram B).obj (op T) ≅ W := Yoneda.fullyFaithful.preimageIso e
   have := hW
   have haff := IsAffine.of_isIso
-    ((BigFppfOver.toScheme B base B.contains_terminal).mapIso hiso).hom
+    ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).mapIso hiso).hom
   exact Refute09ZM.not_isAffine_punctured (stageRing B T) haff
 
 /-- **[Stacks, Tag 07SQ] with no bound on the index is false.**
@@ -472,7 +472,7 @@ theorem not_statement07SQ :
 countable. -/
 theorem contains_specStageRing (T : (Index B)ᵒᵖ) :
     B.Contains ((EmptyLimitCounterexample.schemeDiagramUniv.{u, u} (ground B)).obj T) :=
-  Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
     B.contains_terminal (mk_stageRing_le B T.unop)
 
 /-- The collapse for the system of spectra of the stage rings. -/
@@ -482,20 +482,20 @@ theorem collapse_affine (s : Cone (EmptyLimitCounterexample.schemeDiagramUniv.{u
 
 /-- The system of spectra of the stage rings, read in the site over the terminal base: a system
 of **affine** objects of the site with affine transition morphisms. -/
-abbrev affineSiteDiagram : (Index B)ᵒᵖ ⥤ BigFppfOver B base B.contains_terminal :=
+abbrev affineSiteDiagram : (Index B)ᵒᵖ ⥤ AlgebraicGeometry.BigFppfOver B base B.contains_terminal :=
   siteDiagramOf B (EmptyLimitCounterexample.schemeDiagramUniv.{u, u} (ground B))
     (contains_specStageRing B)
 
 /-- Every object of the affine system has affine underlying scheme. -/
 instance isAffine_affineSiteDiagram_obj (T : (Index B)ᵒᵖ) :
-    IsAffine ((BigFppfOver.toScheme B base B.contains_terminal).obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).obj
       ((affineSiteDiagram B).obj T)) :=
   inferInstanceAs (IsAffine ((EmptyLimitCounterexample.schemeDiagramUniv.{u, u} (ground B)).obj T))
 
 /-- Every transition morphism of the affine system is affine on underlying schemes. -/
 instance isAffineHom_affineSiteDiagram_map {T T' : (Index B)ᵒᵖ} (g : T ⟶ T') :
     _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B base B.contains_terminal).map ((affineSiteDiagram B).map g)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).map ((affineSiteDiagram B).map g)) :=
   inferInstanceAs (_root_.AlgebraicGeometry.IsAffineHom
     ((EmptyLimitCounterexample.schemeDiagramUniv.{u, u} (ground B)).map g))
 
@@ -507,7 +507,7 @@ def stageInclusion (T : Index B) : stageRing B T →+* ground B :=
 stage ring sits inside the ground field, compatibly with the transition homomorphisms, which are
 the inclusions of one subring in another. -/
 def specGroundCone : Cone (affineSiteDiagram B ⋙
-    BigFppfOver.toScheme B base B.contains_terminal) where
+    AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal) where
   pt := Spec (CommRingCat.of (ground B))
   π :=
     { app := fun T => Spec.map (CommRingCat.ofHom (stageInclusion B T.unop))
@@ -537,7 +537,7 @@ system with an index this large: affineness of the limit — here the limit is t
 space, which is affine — does not replace the bound on the index in
 `AlgebraicGeometry.BigFppfOver.hasLimit_of_isAffine_of_sizeBound`. -/
 theorem isEmpty_isLimit_mapCone_affineSiteDiagram (c : Cone (affineSiteDiagram B)) :
-    IsEmpty (IsLimit ((BigFppfOver.toScheme B base B.contains_terminal).mapCone c)) := by
+    IsEmpty (IsLimit ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).mapCone c)) := by
   refine ⟨fun hsch => ?_⟩
   have hempty :=
     isEmpty_cone_pt_univ B _ (contains_specStageRing B) (collapse_affine B) c
@@ -545,7 +545,7 @@ theorem isEmpty_isLimit_mapCone_affineSiteDiagram (c : Cone (affineSiteDiagram B
     inferInstanceAs (Nonempty (PrimeSpectrum (ground B)))
   have hmap := hsch.lift (specGroundCone B)
   have hemptyK : IsEmpty (Spec (CommRingCat.of (ground B))) :=
-    have : IsEmpty ((BigFppfOver.toScheme B base B.contains_terminal).mapCone c).pt := hempty
+    have : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B base B.contains_terminal).mapCone c).pt := hempty
     Function.isEmpty hmap.base
   exact hemptyK.elim hpoint.some
 

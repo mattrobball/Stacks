@@ -60,15 +60,17 @@ the one in which the structure maps are stated.
 * [Stacks Project, Tag 04KJ](https://stacks.math.columbia.edu/tag/04KJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T X' Y' : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj} {H : Subfunctor Y'.obj}
 
 /-- **Section 05ZJ: the structure map of a morphism of thickenings over a base.** Let
@@ -126,3 +128,4 @@ surjective)"
 end AlgebraicGeometry.Space
 
 end
+end Stacks

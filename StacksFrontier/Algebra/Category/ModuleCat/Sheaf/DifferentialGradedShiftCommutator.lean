@@ -34,13 +34,15 @@ and the reading of a right-linear family of any degree as a local homomorphism i
 * [Stacks Project, Tag 0FRN](https://stacks.math.columbia.edu/tag/0FRN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -53,7 +55,7 @@ noncomputable def toLocalGradedHom (k : ℤ)
     (g : (forgetToGradedModule A).obj X ⟶ ((forgetToGradedModule A).obj Y).shift k) (U : C) :
     LocalGradedHom X Y k U where
   app i _ hij V := (castHom Y.complex.X hij (Opposite.op V.left)).comp
-    (homSections (g.app i) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left))
   map_smul i _ hij V r x :=
     (congrArg (castHom Y.complex.X hij (Opposite.op V.left))
         (homSections_smul (g.app i) (Opposite.op V.left) r x)).trans
@@ -71,7 +73,7 @@ noncomputable def toLocalGradedHom (k : ℤ)
     (x : (X.complex.X i).val.obj (Opposite.op V.left)) :
     (toLocalGradedHom k g U).app i j hij V x =
       castHom Y.complex.X hij (Opposite.op V.left)
-        (homSections (g.app i) (Opposite.op V.left) x) :=
+        (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) :=
   rfl
 
 /-- **A right-linear family of degree `k`, read as a degree-`k` local homomorphism** over an
@@ -88,12 +90,12 @@ noncomputable def toLocalHom (k : ℤ)
           (Opposite.op V.left))
         ((g.map_smul i p (Opposite.op V.left) x b).trans
           (GradedModule.shift_smul ((forgetToGradedModule A).obj Y) k i p (Opposite.op V.left)
-            (homSections (g.app i) (Opposite.op V.left) x) b))) ?_
+            (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) b))) ?_
       refine Eq.trans (Cofree.castHom_castHom Y.complex.X _ _ (Opposite.op V.left) _) ?_
       refine Eq.trans ?_ (congrArg (fun z => (Y.mul j p).app (Opposite.op V.left) z b)
         (toLocalGradedHom_app k g U i j hij V x).symm)
       refine Eq.trans ?_ (mul_app_castHom Y hij p (Opposite.op V.left)
-        (homSections (g.app i) (Opposite.op V.left) x) b).symm
+        (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) b).symm
       exact Cofree.castHom_eq_castHom _ _ (Opposite.op V.left) (HEq.refl _) }
 
 /-- The value of `toLocalHom k g U` in degree `i` is the value of `g`, transported from `i + k`
@@ -104,7 +106,7 @@ to `j`. -/
     (x : (X.complex.X i).val.obj (Opposite.op V.left)) :
     (toLocalHom k g U).app i j hij V x =
       castHom Y.complex.X hij (Opposite.op V.left)
-        (homSections (g.app i) (Opposite.op V.left) x) :=
+        (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) :=
   rfl
 
 section Commutator
@@ -127,16 +129,16 @@ noncomputable def shiftDiffSnd (n : ℤ) :
 /-- The first half of the commutator acts on a local section by `x ↦ d (h x)`. -/
 theorem shiftDiffFst_apply (n : ℤ) (U : Cᵒᵖ)
     (x : (((forgetToGradedModule A).obj X).piece n).val.obj U) :
-    homSections (shiftDiffFst h n) U x =
-      homSections (Y.complex.d (n + -1) n) U (homSections (h.app n) U x) :=
+    Root.SheafOfModules.homSections (shiftDiffFst h n) U x =
+      Root.SheafOfModules.homSections (Y.complex.d (n + -1) n) U (Root.SheafOfModules.homSections (h.app n) U x) :=
   homSections_comp _ _ U x
 
 /-- The second half of the commutator acts on a local section by `x ↦ h (d x)`. -/
 theorem shiftDiffSnd_apply (n : ℤ) (U : Cᵒᵖ)
     (x : (((forgetToGradedModule A).obj X).piece n).val.obj U) :
-    homSections (shiftDiffSnd h n) U x =
+    Root.SheafOfModules.homSections (shiftDiffSnd h n) U x =
       castHom Y.complex.X (show n + 1 + -1 = n by omega) U
-        (homSections (h.app (n + 1)) U (homSections (X.complex.d n (n + 1)) U x)) :=
+        (Root.SheafOfModules.homSections (h.app (n + 1)) U (Root.SheafOfModules.homSections (X.complex.d n (n + 1)) U x)) :=
   (homSections_comp _ _ U x).trans
     ((homSections_comp _ _ U _).trans
       (degCastHom_val_app Y.complex.X (show n + 1 + -1 = n by omega) U _))
@@ -145,7 +147,7 @@ theorem shiftDiffSnd_apply (n : ℤ) (U : Cᵒᵖ)
 object of the site, the commutator of the attached local homomorphism. -/
 theorem shiftDiff_apply (n : ℤ) (U : Cᵒᵖ)
     (x : (((forgetToGradedModule A).obj X).piece n).val.obj U) :
-    homSections (shiftDiffFst h n + shiftDiffSnd h n) U x =
+    Root.SheafOfModules.homSections (shiftDiffFst h n + shiftDiffSnd h n) U x =
       (toLocalHom (-1) h U.unop).diffCommutator.app n n (add_zero n)
         (Over.mk (𝟙 U.unop)) x :=
   (homSections_add _ _ U x).trans
@@ -171,10 +173,10 @@ noncomputable def shiftDiffCommutator :
 local section by `x ↦ d (h x) + h (d x)`.** -/
 theorem shiftDiffCommutator_apply (n : ℤ) (U : Cᵒᵖ)
     (x : (((forgetToGradedModule A).obj X).piece n).val.obj U) :
-    homSections ((shiftDiffCommutator h).app n) U x =
-      homSections (Y.complex.d (n + -1) n) U (homSections (h.app n) U x) +
+    Root.SheafOfModules.homSections ((shiftDiffCommutator h).app n) U x =
+      Root.SheafOfModules.homSections (Y.complex.d (n + -1) n) U (Root.SheafOfModules.homSections (h.app n) U x) +
         castHom Y.complex.X (show n + 1 + -1 = n by omega) U
-          (homSections (h.app (n + 1)) U (homSections (X.complex.d n (n + 1)) U x)) :=
+          (Root.SheafOfModules.homSections (h.app (n + 1)) U (Root.SheafOfModules.homSections (X.complex.d n (n + 1)) U x)) :=
   shiftDiff_apply h n U x
 
 end Commutator
@@ -196,7 +198,7 @@ noncomputable def homotopyOfShiftDiffCommutator {f : X ⟶ Y}
   map_mul n q U x a := by
     refine HEq.trans (heq_of_eq ((h.map_smul n q U x a).trans
       (GradedModule.shift_smul ((forgetToGradedModule A).obj Y) (-1) n q U
-        (homSections (h.app n) U x) a))) ?_
+        (Root.SheafOfModules.homSections (h.app n) U x) a))) ?_
     exact heq_castHom Y.complex.X (show n + -1 + q = n + q + -1 by omega) U _
   comm n := by
     have hn := congrArg (fun α : (forgetToGradedModule A).obj X ⟶
@@ -226,8 +228,8 @@ two degrees related by a step of one, in whichever spelling that step is written
 theorem SemilinearHom.app_d {Z : DifferentialGradedModule.{t, a, m} A}
     {W : DifferentialGradedModule.{t, a', m'} A₁} (θ : SemilinearHom φ Z W) {i j : ℤ}
     (hij : i + 1 = j) (V : Cᵒᵖ) (x : (Z.complex.X i).val.obj V) :
-    θ.app j V (homSections (Z.complex.d i j) V x) =
-      homSections (W.complex.d i j) (w.op.obj V) (θ.app i V x) := by
+    θ.app j V (Root.SheafOfModules.homSections (Z.complex.d i j) V x) =
+      Root.SheafOfModules.homSections (W.complex.d i j) (w.op.obj V) (θ.app i V x) := by
   subst hij; exact θ.comm_d i V x
 
 /-- **The pullback of the commutator of a right-linear family of degree `-1` with the
@@ -247,14 +249,14 @@ theorem PullbackData.gradedShiftMap_shiftDiffCommutator
     (shiftDiffCommutator_apply h n V x)).symm
   refine Eq.trans ?_ (map_add ((PD.unit Y).app n V) _ _).symm
   refine congrArg₂ (· + ·) ?_ ?_
-  · refine Eq.trans (congrArg (homSections ((PD.obj Y).complex.d (n + -1) n) (w.op.obj V))
+  · refine Eq.trans (congrArg (Root.SheafOfModules.homSections ((PD.obj Y).complex.d (n + -1) n) (w.op.obj V))
       (PD.gradedShiftMap_unit (-1) h n V x)) ?_
-    exact (SemilinearHom.app_d (PD.unit Y) hdn V (homSections (h.app n) V x)).symm
+    exact (SemilinearHom.app_d (PD.unit Y) hdn V (Root.SheafOfModules.homSections (h.app n) V x)).symm
   · refine Eq.trans (congrArg (castHom (PD.obj Y).complex.X hup (w.op.obj V))
-      (Eq.trans (congrArg (homSections ((PD.gradedShiftMap (-1) h).app (n + 1)) (w.op.obj V))
+      (Eq.trans (congrArg (Root.SheafOfModules.homSections ((PD.gradedShiftMap (-1) h).app (n + 1)) (w.op.obj V))
           (SemilinearHom.app_d (PD.unit X) rfl V x).symm)
         (PD.gradedShiftMap_unit (-1) h (n + 1) V
-          (homSections (X.complex.d n (n + 1)) V x)))) ?_
+          (Root.SheafOfModules.homSections (X.complex.d n (n + 1)) V x)))) ?_
     exact (SemilinearHom.app_castHom (PD.unit Y) hup V _).symm
 
 end Pullback
@@ -264,3 +266,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

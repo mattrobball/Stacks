@@ -25,7 +25,8 @@ Tags covered: 00Y8.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe v u w
 
@@ -155,3 +156,4 @@ theorem isIso_presheafStalk_map_toSheafify [Limits.HasColimitsOfShape u.Elements
   exact (funext hΦ).symm
 
 end PresheafPushforwardStalkAdjunction
+end Stacks

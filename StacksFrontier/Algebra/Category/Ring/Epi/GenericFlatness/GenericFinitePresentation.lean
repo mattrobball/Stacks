@@ -35,6 +35,7 @@ section 051Q and its implementation notes are the module docstring of
 `StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.Noetherian`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -378,6 +379,7 @@ private theorem exists_ne_zero_isFinitePresentationFreeAway_of_surjective
           (LocalizedModule.mkLinearMap _ _)))⟩
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 051T** (generic freeness and generic finite presentation). Let `R` be a domain, let
 `S` be an `R`-algebra of finite type and let `M` be a finite `S`-module. Then some nonzero `f ∈ R`
@@ -425,3 +427,4 @@ end Algebra
 end
 
 end
+end Stacks

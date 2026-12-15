@@ -77,12 +77,12 @@ variable {C : Type u'} [Category.{u} C] (J : GrothendieckTopology C)
 /-- The free abelian sheaf `ℤ_*` on the final sheaf of sets, with coefficients at the universe
 of the morphisms of the site. -/
 abbrev freeFinal : Sheaf J AddCommGrpCat.{u} :=
-  (Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj
+  (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj
 
 /-- Morphisms out of `ℤ_*` are the sections of the underlying presheaf of sets. -/
 def homFreeFinalEquivSections (A : Sheaf J AddCommGrpCat.{u}) :
     (freeFinal J ⟶ A) ≃ (A.obj ⋙ forget AddCommGrpCat.{u}).sections :=
-  ((Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj A).trans
+  ((CategoryTheory.Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj A).trans
     (Functor.sectionsEquivHom (A.obj ⋙ forget AddCommGrpCat.{u}) PUnit).symm
 
 /-- The sections of the universe lift of a presheaf of abelian groups are its sections. -/
@@ -142,13 +142,13 @@ lemma homFreeFinalEquivSections_symm_comp {A A' : Sheaf J AddCommGrpCat.{u}} (g 
     (homFreeFinalEquivSections J A').symm
         ((Functor.sectionsFunctor _).map (Functor.whiskerRight g.hom (forget _)) s) =
       (homFreeFinalEquivSections J A).symm s ≫ g := by
-  change ((Presheaf.freeAbelianSheafAdj.{u} J).homEquiv _ A').symm
+  change ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J).homEquiv _ A').symm
       ((A'.obj ⋙ forget AddCommGrpCat.{u}).sectionsEquivHom PUnit
         ((Functor.sectionsFunctor _).map (Functor.whiskerRight g.hom (forget _)) s)) =
-    ((Presheaf.freeAbelianSheafAdj.{u} J).homEquiv _ A).symm
+    ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J).homEquiv _ A).symm
       ((A.obj ⋙ forget AddCommGrpCat.{u}).sectionsEquivHom PUnit s) ≫ g
   rw [Functor.sectionsEquivHom_naturality]
-  exact (Presheaf.freeAbelianSheafAdj.{u} J).homEquiv_naturality_right_symm _ g
+  exact (CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J).homEquiv_naturality_right_symm _ g
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u' u}] in
@@ -210,7 +210,7 @@ def rightDerivedGlobalSectionsULiftIso (M : SheafOfModules.{u} R) (n : ℕ) :
   have := SiteModules.preservesFiniteLimits_globalSectionsFunctor_ringUniverse R
   have : PreservesFiniteColimits (SheafOfModules.toSheaf.{u} R) :=
     ObjectSections.toSheaf_preservesFiniteColimits J R
-  ((Functor.rightDerivedCompIso (SiteModules.globalSectionsFunctor.{u', u, u, u} R)
+  ((CategoryTheory.Functor.rightDerivedCompIso (SiteModules.globalSectionsFunctor.{u', u, u, u} R)
       (forget₂ _ AddCommGrpCat.{max u' u}) n).app M).symm ≪≫
     ((ModuleSheafCohomology.extFunctorObjIsoRightDerived
       (SiteModules.globalSectionsFunctor.{u', u, u, u} R ⋙ forget₂ _ AddCommGrpCat.{max u' u})

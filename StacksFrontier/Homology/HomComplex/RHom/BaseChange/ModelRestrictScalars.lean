@@ -52,13 +52,13 @@ computes it there by the localized Hom-complex comparison.
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 section DerivedHomChangeOfRings
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -66,7 +66,7 @@ universe uR uA uM
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex HomComplex
+open _root_.CochainComplex HomComplex
 
 section DerivedHomModels
 
@@ -81,7 +81,7 @@ public noncomputable def homModelIso
     (K I : CochainComplex (ModuleCat.{u} R) ℤ) [I.IsKInjective] (eK : X ≅ DerivedCategory.Q.obj K)
     (eI : Y ≅ DerivedCategory.Q.obj I) :
     (DerivedInternalHom.Model.hom R).obj (Opposite.op X, Y) ≅
-      DerivedCategory.Q.obj (HomComplexR R K I) :=
+      DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R K I) :=
   (DerivedInternalHom.Model.hom R).mapIso (eK.symm.op.prod eI) ≪≫
     _root_.Stacks.DerivedHom.ScalarTransportedInternalHom.Model.homComplexIso K I
 
@@ -106,7 +106,7 @@ public noncomputable def derivedHomChangeOfRingsModelIso
     (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    [J.IsKInjective] [I.IsKInjective] [QuasiIso q] (hK : K.KFlat) :
+    [J.IsKInjective] [I.IsKInjective] [QuasiIso q] (hK : (Stacks.CochainComplex.KFlat K)) :
     (DerivedInternalHom.Model.hom R).obj
         (Opposite.op (DerivedCategory.Q.obj K),
           (ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategory.obj
@@ -124,7 +124,7 @@ public noncomputable def derivedHomChangeOfRingsModelIso
     (asIso (α.app K)) (Iso.refl _)
   exact eR ≪≫ (asIso (DerivedCategory.Q.map
       (homComplexChangeOfRingsMap.{u, u, u} f K J I q))).symm ≪≫
-    (β.app (HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)).symm ≪≫
+    (β.app (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)).symm ≪≫
     (U.mapIso eA).symm
 
 end DerivedHomModels
@@ -195,7 +195,7 @@ noncomputable section Descent
 set_option backward.isDefEq.respectTransparency false
 universe u
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 private abbrev C (R : Type u) [CommRing R] := CochainComplex (ModuleCat.{u} R) ℤ
 private abbrev KC (R : Type u) [CommRing R] := HomotopyCategory (ModuleCat.{u} R) (.up ℤ)
@@ -429,7 +429,7 @@ private theorem modelIso_inv_naturality
     [J.IsKInjective] [J'.IsKInjective] [I.IsKInjective] [I'.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I)
     (q' : (CochainComplex.restrictScalarsLarge f).obj J' ⟶ I') [QuasiIso q] [QuasiIso q']
-    (hK : K.KFlat) (hK' : K'.KFlat) (a : K' ⟶ K) (b : J ⟶ J') (c : I ⟶ I')
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (a : K' ⟶ K) (b : J ⟶ J') (c : I ⟶ I')
     (hc : DerivedCategory.Q.map ((CochainComplex.restrictScalarsLarge f).map b) ≫
         DerivedCategory.Q.map q' = DerivedCategory.Q.map q ≫ DerivedCategory.Q.map c) :
     (homRestrictTarget f F).map
@@ -561,7 +561,7 @@ public noncomputable def modelRestrictScalarsNatIso :
       let b := g.2.hom.out
       obtain ⟨c, hc⟩ :=
         StacksDraft.DerivedHom.Construction.Q_map_surjective_of_isKInjective (I X) (I Y)
-        (inv (DerivedCategory.Q.map (q X)) ≫ DerivedCategory.Q.map (Uc.map b) ≫
+        (CategoryTheory.inv (DerivedCategory.Q.map (q X)) ≫ DerivedCategory.Q.map (Uc.map b) ≫
           DerivedCategory.Q.map (q Y))
       apply StacksDraft.DerivedHom.Construction.naturality_transport (homRestrictTarget f F)
           (homRestrictSource f)
@@ -583,11 +583,11 @@ public theorem derivedHomChangeOfRingsModelIso_hom_eq
     (I I' : CochainComplex (ModuleCat.{u} R) ℤ) [J.IsKInjective] [I.IsKInjective] [I'.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I)
     (q' : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I') [QuasiIso q] [QuasiIso q']
-    (hK : K.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) :
     (derivedHomChangeOfRingsModelIso f F α K J I q hK).hom =
       (derivedHomChangeOfRingsModelIso f F α K J I' q' hK).hom := by
   obtain ⟨c, hc⟩ := StacksDraft.DerivedHom.Construction.Q_map_surjective_of_isKInjective I I'
-    (inv (DerivedCategory.Q.map q) ≫ DerivedCategory.Q.map q')
+    (CategoryTheory.inv (DerivedCategory.Q.map q) ≫ DerivedCategory.Q.map q')
   have h := modelIso_inv_naturality f F α q q' hK hK (𝟙 K) (𝟙 J) c
     (by rw [hc]; simp)
   have h' : (derivedHomChangeOfRingsModelIso f F α K J I' q' hK).inv =
@@ -607,7 +607,7 @@ the canonical comparison of Hom complexes, for any K-injective resolution of the
 public theorem modelRestrictScalarsNatIso_hom_app
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ) [J.IsKInjective] [I.IsKInjective]
-    (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I) [QuasiIso q] (hK : K.KFlat) :
+    (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I) [QuasiIso q] (hK : (Stacks.CochainComplex.KFlat K)) :
     (modelRestrictScalarsNatIso f F α).hom.app
         (Opposite.op (DerivedCategory.Q.obj K), DerivedCategory.Q.obj J) =
       (derivedHomChangeOfRingsModelIso f F α K J I q hK).hom := by
@@ -637,7 +637,7 @@ inverse model isomorphism over the larger ring. -/
 public theorem modelRestrictScalarsNatIso_hom_app_eq_homComplex
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ) [J.IsKInjective] [I.IsKInjective]
-    (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I) [QuasiIso q] (hK : K.KFlat) :
+    (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I) [QuasiIso q] (hK : (Stacks.CochainComplex.KFlat K)) :
     letI : IsIso (α.app K) := isIso_extendScalarsCounit_app_of_kFlat f F α K hK
     letI := quasiIso_homComplexChangeOfRingsMap_of_kFlat.{u, u, u} f K J I q F α hK
     (modelRestrictScalarsNatIso f F α).hom.app
@@ -645,9 +645,9 @@ public theorem modelRestrictScalarsNatIso_hom_app_eq_homComplex
       (homModelIso K I (Iso.refl _)
         ((ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategoryFactors.app J ≪≫
           asIso (DerivedCategory.Q.map q))).hom ≫
-      inv (DerivedCategory.Q.map (homComplexChangeOfRingsMap.{u, u, u} f K J I q)) ≫
+      CategoryTheory.inv (DerivedCategory.Q.map (homComplexChangeOfRingsMap.{u, u, u} f K J I q)) ≫
       ((ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategoryFactors.app
-        (HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)).inv ≫
+        (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)).inv ≫
       (ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategory.map
         (homModelIso ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
           (asIso (α.app K)) (Iso.refl _)).inv := by
@@ -657,7 +657,7 @@ public theorem modelRestrictScalarsNatIso_hom_app_eq_homComplex
 end Descent
 
 noncomputable section ScalarTransport
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 set_option backward.isDefEq.respectTransparency false
 /-- An isomorphism between exact composites induces the corresponding derived comparison. -/

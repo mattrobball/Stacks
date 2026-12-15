@@ -51,32 +51,34 @@ apply; that is where the padding step and the conormal sequence of Stacks 062S a
 * [The Stacks Project, Lemma 36.16.3 (04E3)](https://stacks.math.columbia.edu/tag/04E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The Koszul property of morphisms of schemes is preserved by precomposition with an étale
 morphism: an étale morphism is syntomic, hence Koszul by Stacks 069K, and Koszul morphisms
 compose by Stacks 069J. -/
 instance respectsLeft_etale_isLocalCompleteIntersectionMorphism :
     MorphismProperty.RespectsLeft
-      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   ⟨fun i hi f hf => by
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     exact isLocalCompleteIntersectionMorphism_comp i f
       (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_etale i)) hf⟩
 
 /-- A Koszul-regular immersion stays Koszul-regular when its name is rewritten: the
 `AlgebraicGeometry.IsImmersion` argument of `AlgebraicGeometry.IsKoszulRegularImmersion` is a
 proof, so the predicate transports along an equality of morphisms. -/
-private theorem isKoszulRegularImmersion_of_eq {A C : Scheme.{u}} {k l : A ⟶ C}
-    [IsImmersion k] [IsImmersion l] (h : k = l) (hk : IsKoszulRegularImmersion k) :
+private theorem isKoszulRegularImmersion_of_eq {A C : AlgebraicGeometry.Scheme.{u}} {k l : A ⟶ C}
+    [AlgebraicGeometry.IsImmersion k] [AlgebraicGeometry.IsImmersion l] (h : k = l) (hk : IsKoszulRegularImmersion k) :
     IsKoszulRegularImmersion l := by
   subst h
   exact hk
@@ -93,27 +95,27 @@ Stacks 0694 it is enough to see that each base change of `i` along `q_a` is Kosz
 base change, composed with the smooth morphism `q_a ≫ π`, is the restriction of `g ≫ f` along an
 open immersion, so Stacks 069G applies to it directly. -/
 theorem isLocalCompleteIntersectionMorphism_of_surjective_smooth_of_isAffine
-    {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
-    (hsurj : Surjective g) (hsm : Smooth g)
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
+    (hsurj : AlgebraicGeometry.Surjective g) (hsm : AlgebraicGeometry.Smooth g)
     (hlci : IsLocalCompleteIntersectionMorphism (g ≫ f)) :
     IsLocalCompleteIntersectionMorphism f := by
-  have : Flat g := flat (syntomic_of_smooth g)
+  have : AlgebraicGeometry.Flat g := flat (syntomic_of_smooth g)
   have := locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hlci
-  have : LocallyOfFinitePresentation f := by
-    rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := by
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
     refine RingHom.finitePresentation_of_comp_of_faithfullyFlat f.appTop.hom g.appTop.hom ?_ ?_
-      (Scheme.Hom.finitePresentation_appTop g)
-    · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-        Scheme.Hom.finitePresentation_appTop (g ≫ f)
-    · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+    · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+        AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop (g ≫ f)
+    · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨inferInstance, hsurj⟩
   obtain ⟨n, i, hi, hbase⟩ := exists_closedImmersion_affineSpace_of_lfp f
-  set π : AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y :=
-    AffineSpace (ULift.{u} (Fin n)) Y ↘ Y with hπ
-  have hπsm : Smooth π := smooth_affineSpace_over _ _
+  set π : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ⟶ Y :=
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y with hπ
+  have hπsm : AlgebraicGeometry.Smooth π := smooth_affineSpace_over _ _
   have hreg : IsKoszulRegularImmersion i := by
     obtain ⟨J, W, q, t, hq, ht, hcover⟩ :=
       exists_smooth_zariskiCover_baseChange_of_isClosedImmersion i g
-    have hcov := (Scheme.ofArrows_mem_precoverage_iff _).mp hcover
+    have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hcover
     apply isKoszulRegularImmersion_of_flat_covers_image i W q
       (fun a => have := hq a; flat (syntomic_of_smooth (q a)))
       (fun a => have := hq a; locallyOfFinitePresentation (syntomic_of_smooth (q a)))
@@ -125,15 +127,15 @@ theorem isLocalCompleteIntersectionMorphism_of_surjective_smooth_of_isAffine
         rw [← ht a]
         change g.base ((t a).base w) = z
         rw [hw, hz']
-      have hc := congrArg (fun k : pullback (q a) i ⟶ _ => k.base w)
+      have hc := congrArg (fun k : Limits.pullback (q a) i ⟶ _ => k.base w)
         (pullback.condition (f := q a) (g := i))
       change (q a).base ((pullback.fst (q a) i).base w) =
         i.base ((pullback.snd (q a) i).base w) at hc
       exact hc.trans (congrArg i.base htw)
     · intro a
-      let _ : IsOpenImmersion (t a) := hcov.2 a
-      let _ : Smooth (q a) := hq a
-      have : Smooth (q a ≫ π) := MorphismProperty.comp_mem _ _ _ (hq a) hπsm
+      let _ : AlgebraicGeometry.IsOpenImmersion (t a) := hcov.2 a
+      let _ : AlgebraicGeometry.Smooth (q a) := hq a
+      have : AlgebraicGeometry.Smooth (q a ≫ π) := MorphismProperty.comp_mem _ _ _ (hq a) hπsm
       have hkey : IsLocalCompleteIntersectionMorphism (pullback.fst (q a) i ≫ q a ≫ π) := by
         rw [pullback.condition_assoc, hbase, ← ht a, Category.assoc]
         exact isLocalCompleteIntersectionMorphism_comp (t a) (g ≫ f)
@@ -162,14 +164,15 @@ local on the source for the étale topology. The syntomic statement of the tag i
 here"]
 theorem isLocalCompleteIntersectionMorphism_isLocalAtSource_etale :
     MorphismProperty.IsLocalAtSource
-      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
+      (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   isLocalAtSource_etale_of_affine_descent
-    (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty Scheme.{u})
+    (@IsLocalCompleteIntersectionMorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     fun g f hsurj hetale hcomp =>
       isLocalCompleteIntersectionMorphism_of_surjective_smooth_of_isAffine g f hsurj
-        (have : Etale g := hetale; inferInstance) hcomp
+        (have : AlgebraicGeometry.Etale g := hetale; inferInstance) hcomp
 
 end AlgebraicGeometry
 
 end
+end Stacks

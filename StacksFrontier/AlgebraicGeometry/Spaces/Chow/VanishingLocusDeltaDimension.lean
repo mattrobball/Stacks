@@ -44,13 +44,15 @@ so that the cycle `[Z(s)]_{n-1}` of Stacks 0EE9 is an element of `Z_{n-1}(X)`.
 * [Stacks Project, Tag 0EQF](https://stacks.math.columbia.edu/tag/0EQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -58,7 +60,7 @@ attribute [local instance] pointTopology
 
 section Regular
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
@@ -203,3 +205,4 @@ end Bound
 end AlgebraicGeometry.Space
 
 end
+end Stacks

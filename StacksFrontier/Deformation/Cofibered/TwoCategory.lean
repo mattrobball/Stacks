@@ -40,9 +40,10 @@ a functor commuting with the projections to `C`, and categories cofibered in gro
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -81,7 +82,7 @@ the projections; Mor_C(F, F')"]
 def homEquiv (𝒳 𝒴 : Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} C)
       (Subtype.val (p := IsCofiberedBased (C := C)))) :
     (𝒳 ⟶ 𝒴) ≃ (𝒳.val ⥤ᵇ 𝒴.val) :=
-  CatFiberedInGroupoids.homEquivBasedFunctor 𝒳 𝒴
+  CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳 𝒴
 
 /-- **Stacks 06GK (7).** The functor underlying a 1-morphism of `Cof(C)` commutes with the
 projections: `p' ∘ G = p`. -/
@@ -94,7 +95,7 @@ underlying functors whose components satisfy `p'(t_x) = 𝟙 (p x)`, i.e. lie ov
 (a `BasedNatTrans`). -/
 @[stacks 06GK "(8) 2-morphisms are morphisms of functors t with p'(t_x) = id_{p(x)}"]
 def twoHomEquiv (G H : 𝒳 ⟶ 𝒴) : (G ⟶ H) ≃ BasedNatTrans G.hom H.hom :=
-  CatFiberedInGroupoids.homEquivBasedNatTrans G H
+  CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans G H
 
 /-- **Stacks 06GK (8).** Every 2-morphism of `Cof(C)` is invertible: its components lie over
 identities of `C`, hence are isomorphisms in the target, which is cofibered in groupoids. Thus
@@ -115,3 +116,4 @@ add_to_stacks 06GK "(8) p'(t_x) = id_{p(x)} for a 2-morphism t (stated for any f
 of categories over C, in particular Cof(C))" CategoryTheory.CatFiberedInGroupoids.map_app
 
 end Deformation
+end Stacks

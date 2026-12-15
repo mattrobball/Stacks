@@ -47,8 +47,9 @@ that `g` is a morphism of complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
-open CochainComplex (shiftFunctorObjXIso)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
+open _root_.CochainComplex (shiftFunctorObjXIso)
 
 namespace StacksDraft.StupidTruncation
 
@@ -254,7 +255,7 @@ theorem ι_gradedMul_f (p q : ℤ) (hpq : p + q = n) (k : ℤ)
       (F.map (singleObjXSelf (up ℤ) p (K.X p)).hom).app _ ≫
         (F.obj (K.X p)).map (singleObjXSelf (up ℤ) q (L.X q)).hom ≫
           ιMapBifunctor K L F (up ℤ) p q k h ≫ g.f k := by
-  rw [gradedMul, descOfSection_f, ι_mapBifunctorMapSection_assoc, comp_f, ι_mapBifunctorMap_assoc,
+  rw [gradedMul, HomologicalComplex.descOfSection_f, HomologicalComplex.ι_mapBifunctorMapSection_assoc, comp_f, ι_mapBifunctorMap_assoc,
     ι_truncMul_f F g hM p q hpq p q k h le_rfl le_rfl, stupidTruncGEπSection_self,
     stupidTruncLEι_f]
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp,
@@ -287,7 +288,7 @@ morphism out of the total complex. -/
 def mapBifunctorShiftedPairing {K' : CochainComplex C₁ ℤ} {L' : CochainComplex C₂ ℤ}
     (φ : mapBifunctor K' L' F (up ℤ) ⟶ M) (a b : ℤ) (h : a + b = 0) :
     mapBifunctor (K'⟦a⟧) (L'⟦b⟧) F (up ℤ) ⟶ M :=
-  F.map₂CochainComplex.shiftedPairing φ a b h
+  (CategoryTheory.Functor.shiftedPairing F.map₂CochainComplex φ a b h)
 
 variable {F} in
 /-- The shift of a pairing of total complexes on a summand: on `F(K[a]^i, L[b]^j)` it is
@@ -303,7 +304,7 @@ theorem ι_mapBifunctorShiftedPairing_f {K' : CochainComplex C₁ ℤ} {L' : Coc
           ιMapBifunctor K' L' F (up ℤ) i' j' k
             (by change i + j = k at hk; change i' + j' = k; omega) ≫
             φ.f k) :=
-  Functor.ι_shiftedPairing_map₂CochainComplex_f F φ a b h i j k hk i' j' hi' hj'
+  CategoryTheory.Functor.ι_shiftedPairing_map₂CochainComplex_f F φ a b h i j k hk i' j' hi' hj'
 
 /-- The homotopy for the compatibility of the products along the connecting map of
 `K^p[-p] ⟶ σ^{≤p}K ⟶ σ^{≤p'}K`: on the summand `F((σ^{≤p'}K)^i, (L^q[-q][-1])^{q+1})` of
@@ -514,7 +515,7 @@ def homotopyConnectingLE (p' q : ℤ) (hpq : p' + 1 + q = n) :
       abel⟩
 
 /-- The differential of a shifted complex, read through the identifications of terms. -/
-theorem _root_.CochainComplex.shift_d_comp_shiftFunctorObjXIso_hom {C : Type*} [Category* C]
+theorem _root_.Stacks.CochainComplex.shift_d_comp_shiftFunctorObjXIso_hom {C : Type*} [Category* C]
     [Preadditive C] (K : CochainComplex C ℤ) (a x y x₀ y₀ : ℤ) (hx : x₀ = x + a)
     (hy : y₀ = y + a) :
     (K⟦a⟧).d x y ≫ (K.shiftFunctorObjXIso a y y₀ hy).hom =
@@ -748,8 +749,8 @@ variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
 theorem Q_map_comp_connectingLE (p' q : ℤ) (hpq : p' + 1 + q = n) :
     (DerivedCategory.Q (C := D)).map (mapBifunctorMap (stupidTruncLEδ K p')
         (𝟙 (((single C₂ (up ℤ) q).obj (L.X q))⟦(-1 : ℤ)⟧)) F (up ℤ)) ≫
-      (DerivedCategory.Q (C := D)).map (F.map₂CochainComplex.shiftedPairing
-        (gradedMul F g hM (p' + 1) q hpq) 1 (-1) (by omega)) =
+      (DerivedCategory.Q (C := D)).map ((CategoryTheory.Functor.shiftedPairing F.map₂CochainComplex
+        (gradedMul F g hM (p' + 1) q hpq) 1 (-1) (by omega))) =
     (DerivedCategory.Q (C := D)).map (mapBifunctorMap (𝟙 (K.stupidTrunc (embeddingUpIntLE p')))
         (stupidTruncGEδShift L q) F (up ℤ)) ≫
       (DerivedCategory.Q (C := D)).map (truncMul F g hM p' (q + 1) (by omega)) :=
@@ -765,8 +766,8 @@ theorem Q_map_comp_connectingGE (p' q : ℤ) (hpq : p' + 1 + q = n) :
     -((DerivedCategory.Q (C := D)).map
         (mapBifunctorMap (𝟙 ((K.stupidTrunc (embeddingUpIntLE p'))⟦(-1 : ℤ)⟧))
           (stupidTruncGEδ L q) F (up ℤ)) ≫
-      (DerivedCategory.Q (C := D)).map (F.map₂CochainComplex.shiftedPairing
-        (truncMul F g hM p' (q + 1) (by omega)) (-1) 1 (by omega))) :=
+      (DerivedCategory.Q (C := D)).map ((CategoryTheory.Functor.shiftedPairing F.map₂CochainComplex
+        (truncMul F g hM p' (q + 1) (by omega)) (-1) 1 (by omega)))) :=
   (Functor.map_comp _ _ _).symm.trans
     ((DerivedCategory.Q_map_eq_of_homotopy D (homotopyConnectingGE F g hM p' q hpq)).trans
       ((Functor.map_neg _).trans (congrArg Neg.neg (Functor.map_comp _ _ _))))
@@ -774,3 +775,4 @@ theorem Q_map_comp_connectingGE (p' q : ℤ) (hpq : p' + 1 + q = n) :
 end Derived
 
 end StacksDraft.StupidTruncation
+end Stacks

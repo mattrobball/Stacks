@@ -69,9 +69,10 @@ of elements of a ring; that statement is `Cech.cechComplex_isColimit_koszulPower
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -92,6 +93,7 @@ theorem mapX_comp (α : F ⟶ G) (β : G ⟶ H) (p : ℤ) :
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open scoped IsMulCommutative
 
@@ -143,7 +145,7 @@ end Pi
 /-! ## The comparison of complexes -/
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The comparison of the Koszul complex on the `(n+1)`-st powers of `f_1, …, f_r` with the
 extended alternating Čech complex**, induced by
@@ -384,3 +386,4 @@ def isColimitKoszulCechComplexCocone : IsColimit (koszulCechComplexCocone X f) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -34,9 +34,10 @@ of [Stacks Project, Tag 07W3].
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -81,10 +82,11 @@ theorem isIso_adjunction_unit_app_of_isPullback {X X' Y Y' : C} (i : X ⟶ X') (
 end CategoryTheory.PushoutGluing
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (hlift : HasEtaleChartLifts B S hS) (hatlas : HasThickeningAffineAtlases B S hS)
   {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickeningHom B S hS i)
@@ -159,3 +161,4 @@ noncomputable def pushoutFlatEquivalence :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

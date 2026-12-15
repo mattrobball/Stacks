@@ -35,9 +35,11 @@ half of [Stacks, Tag 0GI3].
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R D : Type*} [CommRing R] [CommRing D] [Algebra R D]
 
@@ -146,3 +148,4 @@ theorem eq_zero_of_mem_map_pow_of_pow_mul_eq_zero [IsNoetherianRing R] [Module.F
   simpa using congrArg (TensorProduct.rid R D) hx0
 
 end Ideal
+end Stacks

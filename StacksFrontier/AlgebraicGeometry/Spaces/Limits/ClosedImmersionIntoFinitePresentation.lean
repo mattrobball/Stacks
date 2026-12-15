@@ -46,13 +46,15 @@ Absolute Noetherian approximation over `Spec ℤ` (Stacks 07SU) enters as the hy
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The product with a fixed object on the left, of a morphism `a`, is a base change of `a`. -/
 theorem isPullback_prod_snd_map {𝒞 : Type*} [Category 𝒞] [HasBinaryProducts 𝒞] (Y : 𝒞)
@@ -63,46 +65,46 @@ theorem isPullback_prod_snd_map {𝒞 : Type*} [Category 𝒞] [HasBinaryProduct
 
 /-- Over `Spec ℤ`, the projection `Y ⨯ Z ⟶ Y` is of finite presentation when `Z` is a
 quasi-separated algebraic space of finite type over `Spec ℤ`. -/
-private theorem isFinitePresentation_prod_fst_of_isFiniteType (hZ : B.Contains (⊤_ Scheme.{u}))
-    {Y Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y) (hZa : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z)
-    (hYZ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (Y ⨯ Z))
-    (hZft : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ Z)))
-    (hZqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z) :
-    IsFinitePresentation B (⊤_ Scheme.{u}) hZ (prod.fst : Y ⨯ Z ⟶ Y) :=
-  IsFinitePresentation.of_isPullback B (⊤_ Scheme.{u}) hZ hYZ hZa hY
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) (IsPullback.of_hasBinaryProduct' Y Z).flip
+private theorem isFinitePresentation_prod_fst_of_isFiniteType (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {Y Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y) (hZa : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z)
+    (hYZ : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Y ⨯ Z))
+    (hZft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)))
+    (hZqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z) :
+    IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (prod.fst : Y ⨯ Z ⟶ Y) :=
+  IsFinitePresentation.of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hYZ hZa hY
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (IsPullback.of_hasBinaryProduct' Y Z).flip
     ⟨isLocallyOfFinitePresentation_terminal_of_isLocallyOfFiniteType_viewOverIntegers B hZ hZa
       hZft.1, isQuasiCompact_terminal_of_isFiniteTypeOverIntegers B hZ hZft,
-    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ Scheme.{u}) hZ hZ hZa hZqs _⟩
+    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hZa hZqs _⟩
 
 /-- Over `Spec ℤ`, a morphism `f : X ⟶ Y` of algebraic spaces, locally of finite type, with `X`
 quasi-compact with a Noetherian approximation (Stacks 07SU) and `Y` quasi-separated, factors as a
 monomorphism followed by a morphism of finite presentation (Stacks 0828, part (4)). -/
 private theorem exists_mono_isFinitePresentation_fac_of_noetherianApproximation
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hft : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
-    (hXqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y)
-    (hA : HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X) :
-    ∃ (W : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (q : X ⟶ W) (p : W ⟶ Y),
-      Mono q ∧ IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ W ∧
-        IsFinitePresentation B (⊤_ Scheme.{u}) hZ p ∧ q ≫ p = f := by
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (f : X ⟶ Y) (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hft : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (hXqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y)
+    (hA : HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
+    ∃ (W : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (q : X ⟶ W) (p : W ⟶ Y),
+      Mono q ∧ IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W ∧
+        IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ p ∧ q ≫ p = f := by
   classical
   obtain ⟨A⟩ := hA
   let := A.preorder
   let := A.nonempty
   let := A.isDirected
-  have : IsConnected A.Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected A.Iᵒᵖ := IsCofiltered.isConnected _
   let P := prod.functor.obj Y
-  let W : A.Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u := A.diagram ⋙ P
+  let W : A.Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u := A.diagram ⋙ P
   let cW : Cone W := P.mapCone (Cone.mk X A.π)
   have hcW : IsLimit cW := by
     let e : A.Iᵒᵖ ≌ AsSmall.{u + 1} A.Iᵒᵖ := AsSmall.equiv
-    have : IsConnected (AsSmall.{u + 1} A.Iᵒᵖ) := isConnected_of_equivalent e
+    have : CategoryTheory.IsConnected (AsSmall.{u + 1} A.Iᵒᵖ) := isConnected_of_equivalent e
     have := prod_preservesConnectedLimits (J := AsSmall.{u + 1} A.Iᵒᵖ) Y
     exact IsLimit.ofWhiskerEquivalence e.symm
       (isLimitOfPreserves P (A.isLimit.whiskerEquivalence e.symm))
@@ -111,21 +113,21 @@ private theorem exists_mono_isFinitePresentation_fac_of_noetherianApproximation
       naturality := fun _ _ _ => prod.map_fst _ _ }
   have hcommW : cW.π ≫ tW = (Functor.const A.Iᵒᵖ).map prod.fst :=
     NatTrans.ext (funext fun _ => prod.map_fst _ _)
-  have hXi : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj j) := A.isAlgebraicSpace
-  have hW : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (W.obj j) := fun j =>
-    isAlgebraicSpace_prod B (⊤_ Scheme.{u}) hZ hY (hXi j)
-  have hWfp : ∀ j, IsFinitePresentation B (⊤_ Scheme.{u}) hZ (prod.fst : W.obj j ⟶ Y) := fun j =>
+  have hXi : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj j) := A.isAlgebraicSpace
+  have hW : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (W.obj j) := fun j =>
+    isAlgebraicSpace_prod B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hY (hXi j)
+  have hWfp : ∀ j, IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (prod.fst : W.obj j ⟶ Y) := fun j =>
     isFinitePresentation_prod_fst_of_isFiniteType B hZ hY (hXi j) (hW j)
       (A.isFiniteTypeOverIntegers j) (A.isAbsolutelyQuasiSeparated j)
   have hWaff : ∀ ⦃i k : A.I⦄ (h : i ≤ k),
-      IsAffineHom B (⊤_ Scheme.{u}) hZ (W.map (homOfLE h).op) := fun i k h =>
+      IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (W.map (homOfLE h).op) := fun i k h =>
     IsAffineHom.of_isPullback (isPullback_prod_snd_map Y (A.diagram.map (homOfLE h).op))
       (A.isAffineHom_map _)
   let f' : X ⟶ cW.pt := prod.lift f (𝟙 _)
   have : Mono f' := mono_of_mono_fac (prod.lift_snd f (𝟙 _))
-  obtain ⟨i, hi⟩ := (eventually_mono_comp_limitπ B (⊤_ Scheme.{u}) hZ Y hY W (fun _ => hW _) tW
+  obtain ⟨i, hi⟩ := (eventually_mono_comp_limitπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY W (fun _ => hW _) tW
     cW hcW prod.fst hcommW X hX hXqc f' hWaff
-    (fun _ => isAbsolutelyQuasiSeparated_of_isFinitePresentation B (⊤_ Scheme.{u}) hZ hZ (hW _)
+    (fun _ => isAbsolutelyQuasiSeparated_of_isFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (hW _)
       hYqs (hWfp _))
     (by rwa [show f' ≫ prod.fst = f from prod.lift_fst _ _])).exists
   have h₁ : (prod.map (𝟙 Y) (A.π.app (op i)) : cW.pt ⟶ W.obj (op i)) ≫ prod.fst =
@@ -137,19 +139,19 @@ private theorem exists_mono_isFinitePresentation_fac_of_noetherianApproximation
 followed by a morphism of finite presentation descends to such a factorization of `f` over `S`,
 through the equivalence of Stacks 04SG. -/
 private theorem exists_mono_isFinitePresentation_fac_of_relocalize
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    {W : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (q : (OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).obj X ⟶ W) [Mono q]
-    (p : W ⟶ (OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).obj Y)
-    (hqp : q ≫ p = (OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map f)
-    (hW : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ W)
-    (hp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ p) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
+    {W : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (q : (CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).obj X ⟶ W) [Mono q]
+    (p : W ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).obj Y)
+    (hqp : q ≫ p = (CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map f)
+    (hW : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W)
+    (hp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ p) :
     ∃ (W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q' : X ⟶ W') (p' : W' ⟶ Y),
       Mono q' ∧ IsAlgebraicSpace B S hS W' ∧ IsFinitePresentation B S hS p' ∧ q' ≫ p' = f := by
   let g := integersMap B S hS hZ
-  let E' := smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ g
-  let ι := smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ g
-  have hιf : ι.hom.app X ≫ (OverShriek.relocalizePresheafFunctor g).map f ≫ ι.inv.app Y =
+  let E' := smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+  let ι := smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+  have hιf : ι.hom.app X ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f ≫ ι.inv.app Y =
       (E'.functor.map f).left := by
     rw [← Category.assoc, ← ι.hom.naturality f]
     simp only [Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
@@ -175,11 +177,11 @@ private theorem exists_mono_isFinitePresentation_fac_of_relocalize
       Equivalence.inv_fun_map]
     simp
   have hpSfp : IsFinitePresentation B S hS pS := by
-    refine isFinitePresentation_of_relocalizeMap B S (⊤_ Scheme.{u}) hS hZ g pS ?_
+    refine isFinitePresentation_of_relocalizeMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g pS ?_
     let e := (counitArrowIso B S hS hZ pov).symm ≪≫ (unitInvArrowIso B S hS hZ pov).symm ≪≫
       (relocalizeArrowIso B S hS hZ pS).symm
-    exact isFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ _ _ e.hom.left e.hom.right
-      (Arrow.w e.hom) (isFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ p pov.left (𝟙 _)
+    exact isFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ e.hom.left e.hom.right
+      (Arrow.w e.hom) (isFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ p pov.left (𝟙 _)
         (ι.inv.app Y) (Category.id_comp _) hp)
   have : Mono qov.left := show Mono (ι.hom.app X ≫ q) from
     mono_comp' (@IsIso.mono_of_iso _ _ _ _ (ι.app X).hom (Iso.isIso_hom _)) ‹Mono q›
@@ -188,7 +190,7 @@ private theorem exists_mono_isFinitePresentation_fac_of_relocalize
     mono_comp' (@IsIso.mono_of_iso _ _ _ _ (E'.unitIso.app X).hom (Iso.isIso_hom _))
       ((Functor.preservesMonomorphisms_of_adjunction E'.toAdjunction).preserves qov)
   exact ⟨_, qS, pS, ‹Mono qS›,
-    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ Scheme.{u}) hS hZ g Wov hW,
+    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Wov hW,
     hpSfp, hqpS⟩
 
 /-- A monomorphism `q : X ⟶ W` followed by a morphism `p : W ⟶ Y` of finite presentation, with
@@ -202,11 +204,11 @@ private theorem exists_isFinitePresentation_isClosedImmersion_of_mono_of_noether
     (hp : IsFinitePresentation B S hS p) (hXqc : IsQuasiCompactSpace B S hS X)
     (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f' : X' ⟶ Y) (i : X ⟶ X'),
       IsAlgebraicSpace B S hS X' ∧ IsFinitePresentation B S hS f' ∧
         IsClosedImmersion B S hS i ∧ i ≫ f' = f := by
@@ -238,25 +240,25 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isLocallyOfFiniteType_o
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f' : X' ⟶ Y) (i : X ⟶ X'),
       IsAlgebraicSpace B S hS X' ∧ IsFinitePresentation B S hS f' ∧
         IsClosedImmersion B S hS i ∧ i ≫ f' = f := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let g := integersMap B S hS hZ
-  let Λ := OverShriek.relocalizePresheafFunctor g
-  have hΛX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (Λ.obj X) :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g X hX
-  have hΛXqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (Λ.obj X) :=
-    isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ Scheme.{u}) hS hZ g X hXqc
+  let Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  have hΛX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Λ.obj X) :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hX
+  have hΛXqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Λ.obj X) :=
+    isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hXqc
   obtain ⟨W, q, p, hq, hW, hp, hqp⟩ :=
     exists_mono_isFinitePresentation_fac_of_noetherianApproximation B hZ (Λ.map f) hΛX
-      (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY)
-      ((holdsOnEveryEtaleChart_relocalizeMap_iff B S (⊤_ Scheme.{u}) hS hZ g _ f).2 hft) hΛXqc
+      (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY)
+      ((holdsOnEveryEtaleChart_relocalizeMap_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _ f).2 hft) hΛXqc
       (isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs)
       (h07SU _ hΛX hΛXqc (isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X hXqs))
   obtain ⟨W', q', p', hq', hW', hp', hqp'⟩ :=
@@ -265,3 +267,4 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isLocallyOfFiniteType_o
     q' p' f hqp' hX hW' hY hft hp' hXqc hYqc hYqs h07SU
 
 end AlgebraicGeometry.Space
+end Stacks

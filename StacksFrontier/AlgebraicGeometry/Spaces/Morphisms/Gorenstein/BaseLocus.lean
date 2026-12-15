@@ -55,17 +55,19 @@ is the Gorenstein locus of the base change
 * [Stacks Project, Tag 0E1M](https://stacks.math.columbia.edu/tag/0E1M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -141,10 +143,10 @@ theorem setOf_isGorensteinAt_of_isPullback {X Y Y' : AlgebraicSpaces B S hS}
   rw [Set.mem_ofPred_eq, isGorensteinAt_iso_iff B S hS sq.isoPullback (Iso.refl Y'.obj) q
     (pullback.snd f.hom g.hom) hcomm w]
   have hmem : pointsMap B S hS W sq.isoPullback.hom w ∈
-      {x' : points B S hS (pullback f.hom g.hom) |
+      {x' : points B S hS (Limits.pullback f.hom g.hom) |
         IsGorensteinAt B S hS (pullback.snd f.hom g.hom) x'} ↔
       pointsMap B S hS W sq.isoPullback.hom w ∈
-        pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
+        pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
           {x : points B S hS X.obj | IsGorensteinAt B S hS f.hom x} := by
     rw [isGorensteinAt_pullback_locus B S hS f g hf_flat hf_lfp]
   rw [Set.mem_ofPred_eq] at hmem
@@ -183,3 +185,4 @@ theorem isGorenstein_of_isPullback {X Y Y' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

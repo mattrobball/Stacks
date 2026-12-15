@@ -34,9 +34,10 @@ No Stacks tag is attached.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,7 +70,7 @@ theorem finrank_cohomologyOverField_unit_baseChange [IsProper f] {K : Type u} [F
 smooth, proper and geometrically irreducible of relative dimension one over `k`, every base change
 to a field `K` has `χ(𝒪) = 1 - g`. -/
 theorem finsum_finrank_cohomologyOverField_unit_baseChange [SmoothOfRelativeDimension 1 f]
-    [IsProper f] [GeometricallyIrreducible f] {K : Type u} [Field K] [Algebra k K]
+    [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] {K : Type u} [Field K] [Algebra k K]
     {X' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
     (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     ∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
@@ -100,7 +101,7 @@ theorem finsum_finrank_cohomologyOverField_unit_baseChange [SmoothOfRelativeDime
 /-- **The degree of an invertible module with `h⁰ = 1` and no higher cohomology on a base change
 of a curve of genus `g` is `g`.** This is `deg ℒ = χ(ℒ) - χ(𝒪) = 1 - (1 - g)`. -/
 theorem invertibleCurveDegree_eq_genus_of_cohomology [SmoothOfRelativeDimension 1 f]
-    [IsProper f] [GeometricallyIrreducible f] {K : Type u} [Field K] [Algebra k K]
+    [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] {K : Type u} [Field K] [Algebra k K]
     {X' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
     (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) [IsProper f']
     (hdim : topologicalKrullDim X' ≤ 1) (L : X'.Modules)
@@ -146,3 +147,4 @@ theorem spec_map_algebraMap_overResidueFieldAlgebra (T : Over (Spec (.of k))) (t
 end AlgebraicGeometry
 
 end
+end Stacks

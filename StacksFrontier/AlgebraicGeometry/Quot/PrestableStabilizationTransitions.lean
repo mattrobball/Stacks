@@ -40,11 +40,13 @@ The uniqueness of the stabilization over the overlaps rests on Stacks 0E89, in t
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -128,7 +130,7 @@ theorem exists_transition_of_hasStableContractionFibres {X : CurveFamily B hZ}
     (h1 : ∀ i, (X.baseChangeAlong (φ i)).IsUniversalStructureContraction B hZ (Y i) (hY i) (c i))
     (h2 : ∀ i, (X.baseChangeAlong (φ i)).HasStableContractionFibres B hZ (Y i) (hY i) (c i))
     (i j : ι) :
-    ∃ Ψ : pullback (((Y i).toBase ≫ eqToHom (congrArg schemeSpace (hY i))).hom ≫
+    ∃ Ψ : Limits.pullback (((Y i).toBase ≫ eqToHom (congrArg schemeSpace (hY i))).hom ≫
         (schemeSpaceMap (φ i)).hom) (schemeSpaceMap (φ j)).hom ⟶ (Y j).total.obj,
       Ψ ≫ ((Y j).toBase ≫ eqToHom (congrArg schemeSpace (hY j))).hom = pullback.snd _ _ ∧
       ∀ {Z : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
@@ -153,7 +155,7 @@ theorem exists_transition_of_hasStableContractionFibres {X : CurveFamily B hZ}
   have hpX : ∀ k, IsPullback (pX k) (fX k) X.toBase (schemeSpaceMap (φ k)) := fun k =>
     AlgebraicSpaces.isPullback_fiberProduct B integerBase hZ X.toBase (schemeSpaceMap (φ k))
   -- the overlap
-  let V := pullback (φ i) (φ j)
+  let V := Limits.pullback (φ i) (φ j)
   let tᵢ : V ⟶ W i := pullback.fst (φ i) (φ j)
   let tⱼ : V ⟶ W j := pullback.snd (φ i) (φ j)
   have ht : tᵢ ≫ φ i = tⱼ ≫ φ j := pullback.condition
@@ -224,7 +226,7 @@ theorem exists_transition_of_hasStableContractionFibres {X : CurveFamily B hZ}
   have hm₁' : m.hom ≫ (pX j).hom = a₁.hom ≫ (pX i).hom := homEq hm₁
   have hm₂' : m.hom ≫ (fX j).hom = a₂.hom ≫ (schemeSpaceMap tⱼ).hom := homEq hm₂
   have hci' : (c i).hom ≫ (gY i).hom = (fX i).hom := homEq hci
-  let P := pullback ((gY i).hom ≫ (schemeSpaceMap (φ i)).hom) (schemeSpaceMap (φ j)).hom
+  let P := Limits.pullback ((gY i).hom ≫ (schemeSpaceMap (φ i)).hom) (schemeSpaceMap (φ j)).hom
   let v : P ⟶ (schemeSpace V).obj :=
     hyV.lift (pullback.fst _ _ ≫ (gY i).hom) (pullback.snd _ _)
       ((Category.assoc _ _ _).trans pullback.condition)
@@ -307,3 +309,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

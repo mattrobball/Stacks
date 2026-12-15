@@ -55,7 +55,7 @@ variable {R S T : Type r} [CommRing R] [CommRing S] [CommRing T]
 
 /-- The `g`-semilinear map `S ⊗_{R, f} M ⟶ T ⊗_{R, gf} M` fixing the generators `1 ⊗ x`, for a
 ring map `gf` equal to `g ∘ f`. -/
-noncomputable def extendScalarsSemilinear (f : R →+* S) (g : S →+* T) (gf : R →+* T)
+noncomputable def _root_.Stacks.ModuleCat.extendScalarsSemilinear (f : R →+* S) (g : S →+* T) (gf : R →+* T)
     (h : gf = g.comp f) (M : ModuleCat.{max m r} R) :
     (extendScalars f).obj M ⟶ (restrictScalars g).obj ((extendScalars gf).obj M) :=
   ((extendRestrictScalarsAdj f).homEquiv _ _).symm
@@ -63,9 +63,9 @@ noncomputable def extendScalarsSemilinear (f : R →+* S) (g : S →+* T) (gf : 
 
 /-- `extendScalarsSemilinear f g gf h M` sends the generator `1 ⊗ x` of `S ⊗_{R, f} M` to the
 generator `1 ⊗ x` of `T ⊗_{R, gf} M`. -/
-theorem extendScalarsSemilinear_one_tmul (f : R →+* S) (g : S →+* T) (gf : R →+* T)
+theorem _root_.Stacks.ModuleCat.extendScalarsSemilinear_one_tmul (f : R →+* S) (g : S →+* T) (gf : R →+* T)
     (h : gf = g.comp f) (M : ModuleCat.{max m r} R) (x : M) :
-    extendScalarsSemilinear f g gf h M ((1 : S) ⊗ₜ[R, f] x) = (1 : T) ⊗ₜ[R, gf] x :=
+    Stacks.ModuleCat.extendScalarsSemilinear f g gf h M ((1 : S) ⊗ₜ[R, f] x) = (1 : T) ⊗ₜ[R, gf] x :=
   congrArg (fun a => a x) (((extendRestrictScalarsAdj f).homEquiv M
     ((restrictScalars g).obj ((extendScalars gf).obj M))).apply_symm_apply
       ((extendRestrictScalarsAdj gf).unit.app M ≫ (restrictScalarsComp' f g gf h).hom.app _))

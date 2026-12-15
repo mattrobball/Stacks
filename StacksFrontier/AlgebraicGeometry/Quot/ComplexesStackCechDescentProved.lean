@@ -40,13 +40,15 @@ The four pieces of the proof of the Čech case of Stacks 0DLA
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
@@ -58,7 +60,7 @@ attribute [local instance] complexesCategory instModulesHasDerivedCategory
 `D` over `S`, a Čech covering datum of `Complexes_{X/Y}` whose members have no negative
 self-extensions on the fibres glues (`AlgebraicGeometry.Space.ComplexesSituation.CechDescent`). -/
 theorem cechDescent_proved :
-    ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS), D.CechDescent :=
+    ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS), D.CechDescent :=
   fun {S} hS D => cechDescent_of_pieces
     (fun C O => C.cartesianModuleSystemRealizes_unconditional O)
     (spacesEtaleHypercoverDescentOfRealization_of_strict B S hS
@@ -71,11 +73,12 @@ theorem cechDescent_proved :
 /-- In a `Complexes` situation `D` over `S`, the category `Complexes_{X/Y}` fibred in groupoids
 over `(Sch/S)_fppf` is a stack in groupoids. -/
 @[stacks 0DLH]
-theorem complexesFunctor_isStackInGroupoids_proved {S : Scheme.{u}} {hS : B.Contains S}
+theorem complexesFunctor_isStackInGroupoids_proved {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ComplexesSituation B S hS) :
-    (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)) :=
   D.complexesFunctor_isStackInGroupoids_of_cechDescent (cechDescent_proved hS D)
 
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

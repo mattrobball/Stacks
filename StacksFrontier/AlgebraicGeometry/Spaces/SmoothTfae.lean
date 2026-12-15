@@ -44,35 +44,37 @@ together with smoothness being preserved by restriction to an open subspace.
 * [Stacks Project, Tag 03ZF](https://stacks.math.columbia.edu/tag/03ZF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 private theorem etaleOver_isMultiplicative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsMultiplicative where
   id_mem U := by
-    change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
   comp_mem f g hf hg := by
-    change Etale ((BigFppfOver.toScheme B S hS).map f) at hf
-    change Etale ((BigFppfOver.toScheme B S hS).map g) at hg
-    change Etale ((BigFppfOver.toScheme B S hS).map (f ≫ g))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) at hf
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) at hg
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (f ≫ g))
     rw [CategoryTheory.Functor.map_comp]
-    exact Etale.etale_comp _ _
+    exact AlgebraicGeometry.Etale.etale_comp _ _
 
 attribute [local instance] etaleOver_isMultiplicative
 
 private theorem etaleOver_isStableUnderBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   let T := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan T := by
@@ -80,14 +82,14 @@ private theorem etaleOver_isStableUnderBaseChange
   refine ⟨?_⟩
   intro X Y Y' Z f g f' g' sq hg
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @Etale.{u}) (sq.map T) hg
+    (P := @AlgebraicGeometry.Etale.{u}) (sq.map T) hg
 
 attribute [local instance] etaleOver_isStableUnderBaseChange
 
 /-- Surjectivity of the underlying scheme morphism is stable under base change in the site. -/
 private instance surjectiveOver_isStableUnderBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   let T := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan T := by
@@ -95,23 +97,23 @@ private instance surjectiveOver_isStableUnderBaseChange
   refine ⟨?_⟩
   intro X Y Y' Z f g f' g' sq hg
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @Surjective.{u}) (sq.map T) hg
+    (P := @AlgebraicGeometry.Surjective.{u}) (sq.map T) hg
 
 private theorem source_chart_gives_surjective_etale_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X)
-    (hpSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hpSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hpEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hpEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hf : IsSmooth B S hS (p ≫ f)) :
     HoldsOnSurjectiveEtaleChart B S hS
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) f := by
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   let T := BigFppfOver.toScheme B S hS
-  let QSurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
-  let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let QSurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
+  let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : QEtale.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition QEtale
   let : QSurj.presheaf.IsStableUnderComposition :=
@@ -126,7 +128,7 @@ private theorem source_chart_gives_surjective_etale_chart
     MorphismProperty.comp_mem QEtale.presheaf _ _ hαEtale hpEtale
   have hsourceSurj : QSurj.presheaf (yoneda.map α ≫ p) :=
     MorphismProperty.comp_mem QSurj.presheaf _ _ hαSurj hpSurj
-  have hmapSmooth : Smooth (T.map (yoneda.preimage β)) := by
+  have hmapSmooth : AlgebraicGeometry.Smooth (T.map (yoneda.preimage β)) := by
     apply hf W V (yoneda.map α) q (yoneda.preimage β) hαEtale hqEtale
     simpa only [yoneda.map_preimage, Category.assoc] using hpb.w
   refine ⟨W, V, yoneda.map α ≫ p, q, yoneda.preimage β, hsourceEtale, hqEtale,
@@ -137,7 +139,7 @@ private theorem source_chart_gives_surjective_etale_chart
 public alias algebraicSpace_of_iso := isAlgebraicSpace_of_iso
 
 private theorem top_openSubspace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) :
     IsOpenSubspace B S hS (⊤ : Subfunctor F) := by
@@ -150,14 +152,14 @@ private theorem top_openSubspace
   refine ⟨algebraicSpace_of_iso B S hS topIso.symm hF, ?_⟩
   let Q := MorphismProperty.presheaf
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
   let : Q.IsMultiplicative := inferInstance
   let : Q.RespectsIso := inferInstance
   exact MorphismProperty.RespectsIso.postcomp Q topSub.ι
     (𝟙 topSub.toFunctor) (Q.id_mem _)
 
 private theorem top_singleton_zariskiCover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) :
     IsZariskiCover B S hS PUnit (fun _ => (⊤ : Subfunctor F)) := by
@@ -172,26 +174,26 @@ private theorem top_singleton_zariskiCover
   rfl
 
 private theorem open_immersion_presheaf_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G)
     (he : IsOpenImmersion B S hS e) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e := by
   let T := BigFppfOver.toScheme B S hS
   let QOpen := MorphismProperty.presheaf
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) T)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) T)
   change QOpen e at he
   change yoneda.relativelyRepresentable e ∧
     (∀ ⦃A C⦄ (g : yoneda.obj A ⟶ G) (fst : yoneda.obj C ⟶ F)
-      (snd : C ⟶ A), IsPullback fst (yoneda.map snd) e g → Etale (T.map snd))
+      (snd : C ⟶ A), IsPullback fst (yoneda.map snd) e g → AlgebraicGeometry.Etale (T.map snd))
   refine ⟨he.1, ?_⟩
   intro A C g fst snd sq
   have : AlgebraicGeometry.IsOpenImmersion (T.map snd) := he.2 g fst snd sq
   infer_instance
 
 private theorem smooth_implies_smooth_on_top_opens
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
@@ -217,13 +219,13 @@ private theorem smooth_implies_smooth_on_top_opens
     · intro j
       change IsSmooth B S hS (topPB.ι ≫ pullback.snd f topY.ι)
       change HoldsOnEveryEtaleChart B S hS
-        (@Smooth.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (topPB.ι ≫ pullback.snd f topY.ι)
       intro U V a b h ha hb hab
       let T := BigFppfOver.toScheme B S hS
-      let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+      let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
       let : MorphismProperty.IsStableUnderComposition
-          (@Etale.{u} : MorphismProperty Scheme.{u}) := etale_isStableUnderComposition
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := etale_isStableUnderComposition
       let : QEtale.IsStableUnderComposition :=
         MorphismProperty.IsStableUnderComposition.inverseImage (F := T)
       let : QEtale.presheaf.IsStableUnderComposition :=
@@ -251,17 +253,17 @@ private theorem smooth_implies_smooth_on_top_opens
         have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map _
         have : IsIso (T.map snd) := by infer_instance
         let : MorphismProperty.IsMultiplicative
-            (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-          HasRingHomProperty.isMultiplicative RingHom.Etale.stableUnderComposition
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+          AlgebraicGeometry.HasRingHomProperty.isMultiplicative RingHom.Etale.stableUnderComposition
             RingHom.Etale.containsIdentities
         let : MorphismProperty.ContainsIdentities
-            (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
           (inferInstance : MorphismProperty.IsMultiplicative
-            (@Etale.{u} : MorphismProperty Scheme.{u})).toContainsIdentities
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).toContainsIdentities
         let : MorphismProperty.RespectsIso
-            (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
           MorphismProperty.IsStableUnderBaseChange.respectsIso
-        exact MorphismProperty.isomorphisms_le_of_containsIdentities (@Etale.{u})
+        exact MorphismProperty.isomorphisms_le_of_containsIdentities (@AlgebraicGeometry.Etale.{u})
           (T.map snd) inferInstance
       have ha' : QEtale.presheaf a' := by
         dsimp [a']
@@ -280,7 +282,7 @@ private theorem smooth_implies_smooth_on_top_opens
       exact hf U V a' b' h ha' hb' hab'
 
 theorem isSmooth_precomp_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : F ≅ G) (f : G ⟶ H) (hf : IsSmooth B S hS f) :
     IsSmooth B S hS (e.hom ≫ f) := by
@@ -290,7 +292,7 @@ theorem isSmooth_precomp_iso
     (by simpa only [Category.assoc] using hw)
 
 private theorem isSmoothAt_of_openImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (q : F ⟶ X) [Mono q] (hq : IsOpenImmersion B S hS q)
@@ -311,21 +313,21 @@ private theorem isSmoothAt_of_openImmersion
 
 /-- Smoothness is checked on every étale chart iff it is checked on one surjective étale chart. -/
 private theorem isSmooth_iff_holdsOnSurjectiveEtaleChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsSmooth B S hS f ↔
-      HoldsOnSurjectiveEtaleChart B S hS (@Smooth.{u} : MorphismProperty Scheme.{u}) f := by
+      HoldsOnSurjectiveEtaleChart B S hS (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   simpa [IsSmooth] using
     (holdsOnEveryEtaleChart_iff_surjectiveChart
       (B := B) (S := S) (hS := hS)
-      (P := (@Smooth.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (hP := AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget)
       (hF := hX) (hG := hY) (f := f))
 
 private theorem isSmooth_of_zariskiCovers
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
@@ -385,26 +387,26 @@ private theorem isSmooth_of_zariskiCovers
   exact ⟨W, hW, ⟨z, hz⟩, hsW⟩
 
 private theorem etale_presheaf_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (_hG : IsAlgebraicSpace B S hS G)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (q : F ⟶ G)
-    (hq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (haq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a ≫ q)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
   let T := BigFppfOver.toScheme B S hS
-  let Q := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+  let Q := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hF.exists_atlas
   obtain ⟨W, c, h, hw, hcSurj, hcEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS
       (isAlgebraicSpace_yoneda B S hS U) hF a V b hbSurj hbEtale
   have hcq : Q (c ≫ (a ≫ q)) := MorphismProperty.comp_mem Q _ _ hcEtale haq
   have hbq : Q (b ≫ q) := MorphismProperty.comp_mem Q _ _ hbEtale hq
-  have hh : Etale (T.map h) := etale_of_etale_charts
+  have hh : AlgebraicGeometry.Etale (T.map h) := etale_of_etale_charts
     B S hS (c ≫ (a ≫ q)) (b ≫ q) hcq hbq h (by
       simpa only [Category.assoc] using congrArg (fun t => t ≫ q) hw.symm)
   have ha : IsEtale B S hS a :=
@@ -414,22 +416,22 @@ private theorem etale_presheaf_of_comp
   simpa using ha U (𝟙 _) (MorphismProperty.id_mem Q _)
 
 private theorem isSmooth_of_affine_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         IsSmooth B S hS (pullback.snd f g)) :
     IsSmooth B S hS f := by
   let T := BigFppfOver.toScheme B S hS
-  let Q := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+  let Q := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   let : PreservesLimitsOfShape WalkingCospan T := by
     apply comp_preservesLimitsOfShape
   intro U V a b h ha hb hw
-  let : IsZariskiLocalAtTarget (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth)
-  apply IsZariskiLocalAtTarget.of_openCover (P := @Smooth) (T.obj V).affineCover
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth)
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.Smooth) (T.obj V).affineCover
   intro i
   let Z₀ := (T.obj V).affineCover.X i
   let g₀ := (T.obj V).affineCover.f i
@@ -440,14 +442,14 @@ private theorem isSmooth_of_affine_baseChange
   let W := pullback h g
   let c : W ⟶ U := pullback.fst h g
   let k : W ⟶ Z := pullback.snd h g
-  have hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T) g := by
-    change Etale g₀
+  have hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) g := by
+    change AlgebraicGeometry.Etale g₀
     infer_instance
   have hbc : Q (yoneda.map g ≫ b) :=
     MorphismProperty.comp_mem Q _ _ (MorphismProperty.relative_map (F := yoneda) hg) hb
-  have hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T) c :=
+  have hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) c :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Etale.{u}) ((IsPullback.of_hasPullback h g).flip.map T) hg
+      (P := @AlgebraicGeometry.Etale.{u}) ((IsPullback.of_hasPullback h g).flip.map T) hg
   have hca : Q (yoneda.map c ≫ a) := MorphismProperty.comp_mem Q _ _
     (MorphismProperty.relative_map (F := yoneda) hc) ha
   let d := yoneda.map g ≫ b
@@ -462,22 +464,22 @@ private theorem isSmooth_of_affine_baseChange
       (IsPullback.of_hasPullback f d).flip hbc
   have hl : Q l := etale_presheaf_of_comp B S hS hP hX W l (pullback.fst f d)
     hfst (by simpa only [l, pullback.lift_fst] using hca)
-  have hsm : Smooth (T.map k) := hf Z d (Scheme.isAffine_affineCover (T.obj V) i) W Z l (𝟙 _) k hl
+  have hsm : AlgebraicGeometry.Smooth (T.map k) := hf Z d (AlgebraicGeometry.Scheme.isAffine_affineCover (T.obj V) i) W Z l (𝟙 _) k hl
     (MorphismProperty.id_mem Q _) (by simp only [Category.comp_id, l, pullback.lift_snd])
   have sq : IsPullback (T.map c) (T.map k) (T.map h) g₀ :=
     (IsPullback.of_hasPullback h g).map T
-  change Smooth (pullback.snd (T.map h) g₀)
+  change AlgebraicGeometry.Smooth (pullback.snd (T.map h) g₀)
   rw [← sq.isoPullback_inv_snd]
-  let : MorphismProperty.RespectsIso (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact MorphismProperty.RespectsIso.precomp (@Smooth) sq.isoPullback.inv (T.map k) hsm
+  exact MorphismProperty.RespectsIso.precomp (@AlgebraicGeometry.Smooth) sq.isoPullback.inv (T.map k) hsm
 
 
 /-- The pointwise, scheme-local, étale-local, and Zariski-local criteria for
 smoothness of a morphism of algebraic spaces. -/
 @[stacks 03ZF]
 theorem isSmooth_tfae
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
@@ -487,24 +489,24 @@ theorem isSmooth_tfae
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsSmooth B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsSmooth B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsSmooth B S hS (pullback.snd f g)),
       (∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         IsSmooth B S hS (p ≫ f)),
       HoldsOnEveryEtaleChart B S hS
-        (@Smooth.{u} : MorphismProperty Scheme.{u}) f,
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f,
       HoldsOnSurjectiveEtaleChart B S hS
-        (@Smooth.{u} : MorphismProperty Scheme.{u}) f,
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f,
       (∃ (I : Type u) (V : I → Subfunctor Y),
         IsZariskiCover B S hS I V ∧
         ∀ i, ∃ (J : Type u)
@@ -515,7 +517,7 @@ theorem isSmooth_tfae
     ] := by
   tfae_have 1 ↔ 7 := Iff.rfl
   tfae_have 1 ↔ 2 := by
-    change HoldsOnEveryEtaleChart B S hS (@Smooth.{u}) f ↔ _
+    change HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Smooth.{u}) f ↔ _
     rw [holdsOnEveryEtaleChart_iff_forall_atPoint B S hS _
       AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hX hY f]
     refine forall_congr' fun x => ?_
@@ -547,8 +549,8 @@ theorem isSmooth_tfae
         (isAlgebraicSpace_yoneda B S hS V) hY
     obtain ⟨U, a, haSurj, haEtale⟩ := hP.exists_atlas
     let T := BigFppfOver.toScheme B S hS
-    let QSurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
-    let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+    let QSurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
+    let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
     let : QEtale.presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition QEtale
     let : QSurj.presheaf.IsStableUnderComposition :=
@@ -566,7 +568,7 @@ theorem isSmooth_tfae
     let : QEtale.presheaf.IsMultiplicative :=
       MorphismProperty.relative_isMultiplicative QEtale
     let : QSurj.IsMultiplicative :=
-      MorphismProperty.IsMultiplicative.instInverseImage (P := @Surjective.{u}) T
+      MorphismProperty.IsMultiplicative.instInverseImage (P := @AlgebraicGeometry.Surjective.{u}) T
     let : QSurj.presheaf.IsMultiplicative :=
       MorphismProperty.relative_isMultiplicative QSurj
     have hidEtale : QEtale.presheaf (𝟙 (yoneda.obj V)) := QEtale.presheaf.id_mem _
@@ -574,7 +576,7 @@ theorem isSmooth_tfae
     have hidSurj : QSurj.presheaf (𝟙 (yoneda.obj U)) := QSurj.presheaf.id_mem _
     let p : yoneda.obj U ⟶ X := a ≫ pullback.fst f g
     let h := yoneda.preimage (a ≫ pullback.snd f g)
-    have hmapSmooth : Smooth (T.map h) := by
+    have hmapSmooth : AlgebraicGeometry.Smooth (T.map h) := by
       apply hSmooth U V a (𝟙 (yoneda.obj V)) h haEtale hidEtale
       simp [h]
     have hcomm : yoneda.map h ≫ g = p ≫ f := by
@@ -583,7 +585,7 @@ theorem isSmooth_tfae
       dsimp [p]
       simp [Category.assoc, pullback.condition]
     have hsurj : HoldsOnSurjectiveEtaleChart B S hS
-        (@Smooth.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (p ≫ f) := by
       exact ⟨U, V, 𝟙 (yoneda.obj U), g, h, hidEtaleU, hgEtale, hidSurj,
         hcomm, hmapSmooth⟩
@@ -603,3 +605,4 @@ theorem isSmooth_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

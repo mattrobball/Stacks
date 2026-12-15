@@ -19,13 +19,13 @@ tensor product.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open scoped TensorProduct ChangeOfRings
-open RingTheory.TorIndependence
+open _root_.Stacks.RingTheory.TorIndependence
 
 universe u
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
   Stacks.Cohomology.DerivedPullbackTensor.modulePullback_preservesAntidiagonalCoproducts

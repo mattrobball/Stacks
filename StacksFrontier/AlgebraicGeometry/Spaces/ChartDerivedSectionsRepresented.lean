@@ -31,6 +31,7 @@ categories both sides are computed on a K-injective complex `I`, because restric
   `RΓ(U, K) ≅ RΓ(h_U, u^*K)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
@@ -41,15 +42,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section SelfChart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The top chart of `h_T` is isomorphic to the self chart: its scheme is the open subscheme
 `⊤` of `T`. -/
@@ -59,7 +61,7 @@ instance isIso_toSelfChart_representedAffineTopChart :
       ((CostructuredArrow.proj yoneda (yoneda.obj T)).map
         ((IsEtaleChart B S hS (yoneda.obj T)).ι.map
           (toSelfChart B S hS T (representedAffineTopChart B S hS T))))) := by
-    change IsIso (Scheme.topIso _).hom
+    change IsIso (AlgebraicGeometry.Scheme.topIso _).hom
     infer_instance
   have h₁ : IsIso ((CostructuredArrow.proj yoneda (yoneda.obj T)).map
       ((IsEtaleChart B S hS (yoneda.obj T)).ι.map
@@ -70,7 +72,7 @@ instance isIso_toSelfChart_representedAffineTopChart :
     isIso_of_reflects_iso _ (CostructuredArrow.proj yoneda (yoneda.obj T))
   exact isIso_of_reflects_iso _ (IsEtaleChart B S hS (yoneda.obj T)).ι
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- A global function `r` acts on `Γ(h_T, F)`, the sections over the top chart, through its
 restriction to the top chart. -/
@@ -88,15 +90,15 @@ theorem smul_representedAffineSections
 abbrev selfChartEvaluation :
     Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) ⥤
       ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-  SheafOfModules.evaluation.{u}
+  _root_.SheafOfModules.evaluation.{u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).O))
     (op (selfChart B S hS T))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- Evaluation at the self chart is an additive functor. -/
 theorem additive_selfChartEvaluation : (selfChartEvaluation B S hS T).Additive :=
-  inferInstanceAs (SheafOfModules.evaluation.{u}
+  inferInstanceAs (_root_.SheafOfModules.evaluation.{u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).O))
     (op (selfChart B S hS T))).Additive
@@ -157,12 +159,12 @@ attribute [local instance] hasRightDerivedFunctor_chartSections
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
   (U : SmallEtale B S hS X.obj)
 
 variable [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
     [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
 
 /-- **`RΓ(U, K) ≅ RΓ(h_U, u^*K)`** for an affine étale chart `U` of `X`, `u : h_U ⟶ X` the
 chart morphism and any `K ∈ D(𝒪_X)`. -/
@@ -200,7 +202,7 @@ theorem nonempty_derivedSections_iso_representedAffineDerivedSections
   let e₀ : ((representedAffineSections B S hS T).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((etaleModulePullback.{u, u} B S hS u hu).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I) ≅
-      ((SheafOfModules.evaluation
+      ((_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
           (op U)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I :=
     (NatIso.mapHomologicalComplex (selfChartSectionsIso B S hS T) (ComplexShape.up ℤ)).symm.app
@@ -239,3 +241,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -93,7 +93,7 @@ restricted along `Stacks.ProjectiveSpace.Cohomology.coeffScalar`**, which is the
 that Serre's computation of the cohomology of the twists is stated in. -/
 def cohomologyOverFieldIsoRestrictScalarsCoeffScalar
     (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) (q : ℕ) :
-    cohomologyOverField k (projToSpecCoeff k n) F q ≅
+    AlgebraicGeometry.cohomologyOverField k (projToSpecCoeff k n) F q ≅
       (ModuleCat.restrictScalars.{u} (coeffScalar k n)).obj
         (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n))
           ⊤).rightDerived q).obj F) :=
@@ -108,9 +108,9 @@ def structureSheafCohomologyIsoTwistCohomology (d : ℤ) (q : ℕ)
           (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading k n)).ringCatSheaf) ≅
         ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n))
             ⊤).rightDerived q).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)) :
-    structureSheafCohomology (projToSpecCoeff k n) q ≅ twistCohomology k n d q :=
-  structureSheafCohomologyIsoCohomologyOverField k (projToSpecCoeff k n) q ≪≫
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)) :
+    AlgebraicGeometry.structureSheafCohomology (projToSpecCoeff k n) q ≅ twistCohomology k n d q :=
+  AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k (projToSpecCoeff k n) q ≪≫
     cohomologyOverFieldIsoRestrictScalarsCoeffScalar k n _ q ≪≫
       (ModuleCat.restrictScalars.{u} (coeffScalar k n)).mapIso e
 
@@ -118,8 +118,8 @@ def structureSheafCohomologyIsoTwistCohomology (d : ℤ) (q : ℕ)
 structure sheaf with the `k`-module of Serre's computation.** -/
 def structureSheafCohomologyIsoTwistCohomologyOfSheafIso (d : ℤ) (q : ℕ)
     (e : SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading k n)).ringCatSheaf ≅
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d) :
-    structureSheafCohomology (projToSpecCoeff k n) q ≅ twistCohomology k n d q :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d) :
+    AlgebraicGeometry.structureSheafCohomology (projToSpecCoeff k n) q ≅ twistCohomology k n d q :=
   structureSheafCohomologyIsoTwistCohomology k n d q
     (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n))
       ⊤).rightDerived q).mapIso e)
@@ -132,8 +132,8 @@ theorem finrank_structureSheafCohomology_eq_finrank_twistCohomology (d : ℤ) (q
           (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading k n)).ringCatSheaf) ≅
         ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n))
             ⊤).rightDerived q).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)) :
-    Module.finrank k (structureSheafCohomology (projToSpecCoeff k n) q) =
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)) :
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology (projToSpecCoeff k n) q) =
       Module.finrank k (twistCohomology k n d q) :=
   (structureSheafCohomologyIsoTwistCohomology k n d q e).toLinearEquiv.finrank_eq
 

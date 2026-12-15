@@ -62,15 +62,17 @@ topological space of the scheme along `AlgebraicGeometry.Stack.pointsHomeomorphS
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth chart by the algebraic stack of a scheme of the site is a smooth chart by the
 algebraic space that scheme represents**, compatibly with the two identifications of the points
@@ -185,3 +187,4 @@ theorem exists_dimensionAtPoint_eq_dimensionSubNat_of_isSmooth_schemeChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

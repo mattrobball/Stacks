@@ -44,7 +44,8 @@ spectrum to the base is of finite type.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 add_to_stacks 02HX InfinitesimalLifting.infinitesimal_lifting_criterion_for_smoothness
 
@@ -214,7 +215,7 @@ private theorem subsingleton_spec_of_isArtinianRing (R : CommRingCat.{u})
         ((IsArtinianRing.isPrime_iff_isMaximal q.asIdeal).mp q.isPrime)])⟩
 
 /-- The maximal ideal of an Artinian local ring is nilpotent. -/
-private theorem _root_.IsArtinianRing.exists_maximalIdeal_pow_succ_eq_bot (R : Type*) [CommRing R]
+private theorem _root_.Stacks.IsArtinianRing.exists_maximalIdeal_pow_succ_eq_bot (R : Type*) [CommRing R]
     [IsLocalRing R] [IsArtinianRing R] :
     ∃ n : ℕ, IsLocalRing.maximalIdeal R ^ (n + 1) = ⊥ := by
   obtain ⟨n, hn⟩ : IsNilpotent (IsLocalRing.maximalIdeal R) := by
@@ -273,7 +274,7 @@ private theorem ideal_pow_le_ker_app_of_closedPoint_mem {Y : Scheme.{u}} {R : Co
     rw [Ideal.map_le_iff_le_comap, show Ideal.comap (β.app V.val).hom q.asIdeal =
         (V.property.primeIdealOf ⟨β (IsLocalRing.closedPoint R), hyV⟩).asIdeal from
       congrArg PrimeSpectrum.asIdeal hcomap]
-    exact K.ideal_le_primeIdealOf_of_mem_support V hyV hyK
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.ideal_le_primeIdealOf_of_mem_support K V hyV hyK)
   have hle : Ideal.map (β.app V.val).hom (K.ideal V ^ (n + 1)) ≤ ⊥ := by
     rw [Ideal.map_pow, ← hqpow]
     gcongr
@@ -407,3 +408,4 @@ public theorem etaleAt_of_etale_infinitesimalNeighbourhoods
     ((etale_iff_forall_etaleAt (pullback.snd f t)).mp (by rw [ht]; exact hetale 0) x')).2)
 
 end AlgebraicGeometry
+end Stacks

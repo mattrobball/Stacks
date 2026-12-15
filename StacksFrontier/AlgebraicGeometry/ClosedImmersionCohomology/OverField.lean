@@ -49,43 +49,45 @@ from dimension `≤ 0` to finiteness over `k`, and neither is performed here.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {Z X : Scheme.{u}} (i : Z ⟶ X)
+variable (k : Type u) [Field k] {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
 
 /-- **Cohomology over a field is unchanged by pushing forward along a closed immersion**: the
 isomorphism `Hⁿ(Z, G) ≅ Hⁿ(X, i_* G)` of `k`-vector spaces, for `i : Z ⟶ X` a closed immersion
 and `f : X ⟶ Spec k` a structure morphism. -/
 noncomputable def cohomologyOverFieldPushforwardIsoOfIsClosedImmersion
-    [IsClosedImmersion i] (f : X ⟶ Spec (.of k)) (G : Z.Modules) (n : ℕ) :
+    [AlgebraicGeometry.IsClosedImmersion i] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (G : Z.Modules) (n : ℕ) :
     cohomologyOverField k (i ≫ f) G n ≅
-      cohomologyOverField k f ((Scheme.Modules.pushforward i).obj G) n :=
+      cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) n :=
   ModuleCat.restrictScalarsComp'App
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
       (i.app (⊤ : X.Opens)).hom
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appLE ⊤ ⊤ (by simp)).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appLE ⊤ ⊤ (by simp)).hom
       (by
         rw [← CommRingCat.hom_comp]
         refine congrArg CommRingCat.Hom.hom ?_
         rw [Category.assoc, Scheme.Hom.appLE_comp_top i f (by simp) (by simp)]
         rfl) _ ≪≫
     (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
       (Stacks.Cohomology.ClosedImmersion.cohomologyObjIsoPushforward i G n).symm
 
 /-- Finite dimensionality of cohomology transports along a closed immersion. -/
 theorem finiteDimensional_cohomologyOverField_pushforward_of_isClosedImmersion
-    [IsClosedImmersion i] (f : X ⟶ Spec (.of k)) (G : Z.Modules) (n : ℕ)
+    [AlgebraicGeometry.IsClosedImmersion i] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (G : Z.Modules) (n : ℕ)
     (h : FiniteDimensional k (cohomologyOverField k (i ≫ f) G n)) :
-    FiniteDimensional k (cohomologyOverField k f ((Scheme.Modules.pushforward i).obj G) n) :=
+    FiniteDimensional k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) n) :=
   Module.Finite.equiv
     (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f G n).toLinearEquiv
 
@@ -98,12 +100,13 @@ This is base case (2) of the [Stacks, Tag 01YH] dévissage of [Stacks, Tag 02O6]
 module supported on a proper closed subset of a curve, once that subset is presented as a closed
 subscheme finite over `k`. -/
 theorem finiteDimensional_cohomologyOverField_pushforward_of_isFinite
-    [IsClosedImmersion i] (f : X ⟶ Spec (.of k)) [IsFinite (i ≫ f)]
-    (G : Z.Modules) [G.IsCoherent] (n : ℕ) :
-    FiniteDimensional k (cohomologyOverField k f ((Scheme.Modules.pushforward i).obj G) n) :=
+    [AlgebraicGeometry.IsClosedImmersion i] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite (i ≫ f)]
+    (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] (n : ℕ) :
+    FiniteDimensional k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) n) :=
   finiteDimensional_cohomologyOverField_pushforward_of_isClosedImmersion k i f G n
     (finiteDimensional_cohomologyOverField_of_isFinite k (i ≫ f) G n)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,8 +55,8 @@ first restated for abstract modules in the spelling in which it is consumed.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 
 universe w u u' v'
 
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.AlgebraicGeometry.ProjAndSpec.Glue
@@ -457,7 +457,7 @@ namespace Stacks.AlgebraicGeometry.ProjAndSpec
 
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.Duality (derivedPushforward derivedPushforwardCompIso)
 
 /-! ### Coproducts preserved by a functor -/
@@ -602,11 +602,11 @@ sections sending the `m`-th summand to the `p m`-th one by `RΓ(P, b m)`. -/
 theorem derivedPushforwardPuncturedConeIso_hom_comp [CompactSpace (AlgebraicGeometry.Proj 𝒜)]
     {F G : (AlgebraicGeometry.Proj 𝒜).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : (Scheme.Modules.pushforward (puncturedConeProj c)).obj
-        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m)
+        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)
     (hG : (Scheme.Modules.pushforward (puncturedConeProj c)).obj
-        (puncturedConePullback c G) ≅ ∐ fun m : ℤ => twistSheafOfModules 𝒜 G m)
+        (puncturedConePullback c G) ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G m)
     (α : puncturedConePullback c F ⟶ puncturedConePullback c G) (p : ℤ → ℤ)
-    (b : ∀ m, twistSheafOfModules 𝒜 F m ⟶ twistSheafOfModules 𝒜 G (p m))
+    (b : ∀ m, ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m ⟶ ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G (p m))
     (h : (Scheme.Modules.pushforward (puncturedConeProj c)).map α ≫ hG.hom =
       hF.hom ≫ Sigma.map' p b) :
     (derivedPushforward (puncturedConeProj c ≫ AlgebraicGeometry.Proj.toSpecZero 𝒜)).map
@@ -621,19 +621,19 @@ theorem derivedPushforwardPuncturedConeIso_hom_comp [CompactSpace (AlgebraicGeom
     Stacks.Duality.DerivedPushforward.preservesColimitsOfShape_discrete_int_singleFunctor _ 0
   have hIF : IsIso (sigmaComparison
       (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-      (fun m : ℤ => twistSheafOfModules 𝒜 F m)) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+      (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
   have hIG : IsIso (sigmaComparison
       (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-      (fun m : ℤ => twistSheafOfModules 𝒜 G m)) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+      (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G m)) :=
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
   have hσ := Stacks.Duality.DerivedPushforward.sigmaComparison_map'
     (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0) p b
   have hσ' := Glue.inv_square
     (asIso (sigmaComparison (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-      (fun m : ℤ => twistSheafOfModules 𝒜 G m)))
+      (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 G m)))
     (asIso (sigmaComparison (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-      (fun m : ℤ => twistSheafOfModules 𝒜 F m))) hσ.symm
+      (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m))) hσ.symm
   have hS := Stacks.Duality.DerivedPushforward.sigmaIntSingleFunctorIso_hom_map'
     (AlgebraicGeometry.Proj.toSpecZero 𝒜) 0 p b
   have hS' := Glue.inv_square _ _ hS.symm
@@ -683,14 +683,14 @@ theorem puncturedConePushforwardTensorIso_hom_naturality
 theorem puncturedConePushforwardPullbackCoproductIso_hom_naturality
     {F G : (AlgebraicGeometry.Proj 𝒜).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G)
-    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m) :
+    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) :
     (Scheme.Modules.pushforward (puncturedConeProj c)).map
           ((Scheme.Modules.pullback (puncturedConeProj c)).map φ) ≫
         (puncturedConePushforwardPullbackCoproductIso c G h0).hom =
       (puncturedConePushforwardPullbackCoproductIso c F h0).hom ≫
         Limits.Sigma.map (fun m : ℤ => ((Stacks.SheafOfModules.Tensor.sheafTensor
           (J := (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒜)))
-          (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ).app (twistingSheaf 𝒜 m)) := by
+          (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)) := by
   have h1 := puncturedConePushforwardTensorIso_hom_naturality c φ
   have h2 := (((Stacks.SheafOfModules.Tensor.sheafTensor
     (J := (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒜)))
@@ -698,7 +698,7 @@ theorem puncturedConePushforwardPullbackCoproductIso_hom_naturality
   have h3 := preservesCoproductIso_hom_naturality (L := projTensorLeft 𝒜 F)
     (L' := projTensorLeft 𝒜 G) (((Stacks.SheafOfModules.Tensor.sheafTensor
     (J := (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒜)))
-    (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ)) (fun m : ℤ => twistingSheaf 𝒜 m)
+    (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ)) (fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)
   exact Glue.square_comp₃ h1 h2 h3
 
 end Cone
@@ -732,7 +732,7 @@ theorem derivedPushforwardPuncturedConeIsoTruncation_hom_naturality
           ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0).map
             (((Stacks.SheafOfModules.Tensor.sheafTensor
               (J := (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒜)))
-              (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ).app (twistingSheaf 𝒜 m)))) := by
+              (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).map φ).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)))) := by
   have h := puncturedConePushforwardPullbackCoproductIso_hom_naturality (truncationConeData 𝒜) φ
     (Stacks.AlgebraicGeometry.ProjConeTwist.puncturedConeStructurePushforwardCoproductIso 𝒜)
   have h' := h.trans (congrArg (_ ≫ ·) (Sigma.map'_id _).symm)

@@ -42,13 +42,14 @@ induced map on quotients by the distinguished ideals is an isomorphism
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DividedPowerRing
 
 section PushoutQuotient
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open scoped TensorProduct
 
 private noncomputable abbrev zeroDPRing (C : Type u) [CommRing C] : DividedPowerRing.{u} :=
@@ -194,3 +195,4 @@ public noncomputable def tensorProductQuotientEquivPushoutQuotient
 end PushoutQuotient
 
 end DividedPowerRing
+end Stacks

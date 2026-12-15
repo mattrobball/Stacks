@@ -52,6 +52,7 @@ All agreements are checked on germ sets at geometric points of `W`, with
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -59,32 +60,33 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The extension property of an algebraic space `Y`**: every quasi-coherent submodule of finite
 type of the restriction of a quasi-coherent `𝒪_Y`-module to a quasi-compact open subspace is the
 restriction of a quasi-coherent submodule of finite type of the module. -/
 def ExtensionProperty (Y : AlgebraicSpaces B S hS) : Prop :=
-  ∀ (F : Modules.{u, u} B S hS Y.obj Y.property), F.IsQuasicoherentOnSite →
+  ∀ (F : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsQuasicoherentOnSite F) →
     ∀ (U : Subfunctor Y.obj) (hU : IsOpenSubspace B S hS U),
       IsQuasiCompactSpace B S hS U.toFunctor →
       ∀ G : ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS U hU)
         (isEtale_openSubspaceHom B S hS U hU)).obj F).Submodule,
-        G.toSheafOfModules.IsQuasicoherentOnSite → G.toSheafOfModules.IsFiniteType →
-          ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+        (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules) → G.toSheafOfModules.IsFiniteType →
+          ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
             K.toSheafOfModules.IsFiniteType ∧
             etaleSubmoduleRestrict B S hS _ (isEtale_openSubspaceHom B S hS U hU) K = G
 
 /-- **The affine case of the extension property.** -/
-theorem extensionProperty_of_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extensionProperty_of_isAffineSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (V : AlgebraicSpaces B S hS) (hVa : IsAffineSpace B S hS V.obj) :
     ExtensionProperty B S hS V :=
   fun F hF U hU hUqc G hGq hGf =>
@@ -110,9 +112,9 @@ theorem isQuasicoherentOnSite_isFiniteType_of_etaleSubmoduleRestrict {X : Algebr
     (hcov : IsEtaleCovering B S hS (fun i => (Yi i).obj) (fun i => (f i).hom))
     {M : Modules.{u, u} B S hS X.obj X.property} (K : M.Submodule)
     (h : ∀ i,
-      (etaleSubmoduleRestrict B S hS (f i) (hf i) K).toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS (f i) (hf i) K).toSheafOfModules) ∧
       (etaleSubmoduleRestrict B S hS (f i) (hf i) K).toSheafOfModules.IsFiniteType) :
-    K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType := by
+    (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType := by
   have := QuasiCoherentDescent.isCoverDense_memberFunctor B S hS Yi f hf hcov
   refine ⟨QuasiCoherentDescent.isQuasicoherentOnSite_of_forall_etaleModulePullback B S hS Yi f hf
     _ fun i => ?_, QuasiCoherentDescent.isFiniteType_of_forall_etaleModulePullback B S hS Yi f hf
@@ -215,8 +217,8 @@ theorem etaleSubmoduleAlong_isQuasicoherentOnSite_isFiniteType {X Y Z : Algebrai
     {M : Modules.{u, u} B S hS X.obj X.property} (k : Y ⟶ Z) (hk : IsEtale B S hS k.hom)
     (h : Z ⟶ X) (hh : IsEtale B S hS h.hom) (hkh : IsEtale B S hS (k ≫ h).hom)
     (N : ((etaleModulePullback.{u, u} B S hS h hh).obj M).Submodule)
-    (hNq : N.toSheafOfModules.IsQuasicoherentOnSite) (hNf : N.toSheafOfModules.IsFiniteType) :
-    (etaleSubmoduleAlong B S hS k hk h hh hkh N).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (hNq : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) (hNf : N.toSheafOfModules.IsFiniteType) :
+    (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleAlong B S hS k hk h hh hkh N).toSheafOfModules) ∧
       (etaleSubmoduleAlong B S hS k hk h hh hkh N).toSheafOfModules.IsFiniteType :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
       (etaleSubmoduleAlongIso B S hS k hk h hh hkh N).symm
@@ -281,11 +283,11 @@ theorem isQuasicoherentOnSite_isFiniteType_of_pair {Y Y₁ Y₂ : AlgebraicSpace
     (hcov : ∀ z : points B S hS Y.obj, z ∈ Set.range (pointsMap B S hS Y₁.obj g₁.hom) ∨
       z ∈ Set.range (pointsMap B S hS Y₂.obj g₂.hom))
     {M : Modules.{u, u} B S hS Y.obj Y.property} (K : M.Submodule)
-    (h₁ : (etaleSubmoduleRestrict B S hS g₁ hg₁ K).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS g₁ hg₁ K).toSheafOfModules) ∧
       (etaleSubmoduleRestrict B S hS g₁ hg₁ K).toSheafOfModules.IsFiniteType)
-    (h₂ : (etaleSubmoduleRestrict B S hS g₂ hg₂ K).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS g₂ hg₂ K).toSheafOfModules) ∧
       (etaleSubmoduleRestrict B S hS g₂ hg₂ K).toSheafOfModules.IsFiniteType) :
-    K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType := by
+    (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType := by
   have hg : ∀ b, IsEtale B S hS (pairMemberHom B S hS g₁ g₂ b).hom
     | ⟨true⟩ => hg₁
     | ⟨false⟩ => hg₂
@@ -304,7 +306,7 @@ theorem isQuasicoherentOnSite_isFiniteType_of_pair {Y Y₁ Y₂ : AlgebraicSpace
 `(Uo ⊆ W, f : V ⟶ W)` be an elementary distinguished square with `W` quasi-separated and `V`
 affine with the extension property, and let `U'' ⊇ Uo` be a quasi-compact open subspace.  Then
 every quasi-coherent submodule of finite type over `U''` extends to `W`. -/
-theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -312,12 +314,12 @@ theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤
     (hPV : ExtensionProperty B S hS (edsEtale B S hS hsq))
     (U'' : Subfunctor W.obj) (hU'' : IsOpenSubspace B S hS U'') (hUoU'' : Uo ≤ U'')
     (hU''qc : IsQuasiCompactSpace B S hS U''.toFunctor)
-    (F : Modules.{u, u} B S hS W.obj W.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS W.obj W.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G'' : ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS U'' hU'')
       (isEtale_openSubspaceHom B S hS U'' hU'')).obj F).Submodule)
-    (hG''q : G''.toSheafOfModules.IsQuasicoherentOnSite)
+    (hG''q : (SheafOfModules.IsQuasicoherentOnSite G''.toSheafOfModules))
     (hG''f : G''.toSheafOfModules.IsFiniteType) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧
       etaleSubmoduleRestrict B S hS _ (isEtale_openSubspaceHom B S hS U'' hU'') K = G'' := by
   classical
@@ -330,7 +332,7 @@ theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤
     obtain ⟨T, hT, ⟨e⟩⟩ := hVa
     exact IsQuasiCompactSpace.of_iso B S hS (isQuasiCompactSpace_yoneda_of_isAffine B S hS T hT)
       e.symm
-  have hG'' : G''.toSheafOfModules.IsQuasicoherentOnSite ∧ G''.toSheafOfModules.IsFiniteType :=
+  have hG'' : (SheafOfModules.IsQuasicoherentOnSite G''.toSheafOfModules) ∧ G''.toSheafOfModules.IsFiniteType :=
     ⟨hG''q, hG''f⟩
   let Vs := edsEtale B S hS hsq
   have hfqc : IsQuasiCompact B S hS fV :=
@@ -354,7 +356,7 @@ theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤
   let CW := etaleSubmoduleCongr B S hS e₁ hσ₁j hι₁f
     (etaleSubmoduleAlong B S hS σ₁ hσ₁ j'' hj'' hσ₁j G'')
   let C := etaleSubmoduleCompToIter B S hS ι₁ hι₁ f hf hι₁f CW
-  have hC : C.toSheafOfModules.IsQuasicoherentOnSite ∧ C.toSheafOfModules.IsFiniteType := by
+  have hC : (SheafOfModules.IsQuasicoherentOnSite C.toSheafOfModules) ∧ C.toSheafOfModules.IsFiniteType := by
     obtain ⟨h1, h2⟩ := etaleSubmoduleAlong_isQuasicoherentOnSite_isFiniteType B S hS σ₁ hσ₁ j''
       hj'' hσ₁j G'' hG''.1 hG''.2
     have h1' := (isQuasicoherentOnSite_etaleSubmoduleCongr_iff B S hS e₁ hσ₁j hι₁f _).2 h1
@@ -408,7 +410,7 @@ theorem extension_of_isElementaryDistinguishedSquare_of_le (hZ : B.Contains (⊤
 /-- **The induction step.**  Let `(Uo ⊆ W, f : V ⟶ W)` be an elementary distinguished square with
 `W` quasi-separated, `Uo` quasi-compact and `V` affine.  If `Uo` and `V` have the extension
 property, so does `W`. -/
-theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -451,7 +453,7 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
   let G₀W := etaleSubmoduleCongr B S hS e₀.symm hmι hkj
     (etaleSubmoduleAlong B S hS m₀ hm₀ ι' hι' hmι G)
   let G₀ := etaleSubmoduleCompToIter B S hS k₀ hk₀ j hj hkj G₀W
-  have hG₀ : G₀.toSheafOfModules.IsQuasicoherentOnSite ∧ G₀.toSheafOfModules.IsFiniteType := by
+  have hG₀ : (SheafOfModules.IsQuasicoherentOnSite G₀.toSheafOfModules) ∧ G₀.toSheafOfModules.IsFiniteType := by
     obtain ⟨h1, h2⟩ := etaleSubmoduleAlong_isQuasicoherentOnSite_isFiniteType B S hS m₀ hm₀ ι'
       hι' hmι G hGq hGf
     have h1' := (isQuasicoherentOnSite_etaleSubmoduleCongr_iff B S hS e₀.symm hmι hkj _).2 h1
@@ -512,7 +514,7 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
     @isEtale_of_comp_mono B S hS _ _ _ aUo.hom U''.ι (Subfunctor.instMonoFunctorTypeι U'') haUoj
   have haU' : IsEtale B S hS aU'.hom :=
     @isEtale_of_comp_mono B S hS _ _ _ aU'.hom U''.ι (Subfunctor.instMonoFunctorTypeι U'') haU'j
-  have hG'' : G''.toSheafOfModules.IsQuasicoherentOnSite ∧ G''.toSheafOfModules.IsFiniteType := by
+  have hG'' : (SheafOfModules.IsQuasicoherentOnSite G''.toSheafOfModules) ∧ G''.toSheafOfModules.IsFiniteType := by
     refine isQuasicoherentOnSite_isFiniteType_of_pair B S hS aUo aU' haUo haU' ?_ G'' ?_ ?_
     · intro z
       have hz : pointsMap B S hS U''.toFunctor U''.ι z ∈
@@ -529,8 +531,8 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
         rw [Subfunctor.homOfLe_ι]
         exact hw
     · have h1 :
-          (etaleSubmoduleRestrict B S hS (aUo ≫ j'') haUoj
-            NW).toSheafOfModules.IsQuasicoherentOnSite ∧
+          (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS (aUo ≫ j'') haUoj
+            NW).toSheafOfModules) ∧
           (etaleSubmoduleRestrict B S hS (aUo ≫ j'') haUoj NW).toSheafOfModules.IsFiniteType := by
         rw [← isQuasicoherentOnSite_etaleSubmoduleCongr_iff B S hS eUo haUoj hj,
           ← isFiniteType_etaleSubmoduleCongr_iff B S hS eUo haUoj hj,
@@ -543,8 +545,8 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
           (etaleSubmoduleIterToCompIso B S hS aUo haUo j'' hj'' haUoj
             (etaleSubmoduleRestrict B S hS aUo haUo G'')) h1.2⟩
     · have h1 :
-          (etaleSubmoduleRestrict B S hS (aU' ≫ j'') haU'j
-            NW).toSheafOfModules.IsQuasicoherentOnSite ∧
+          (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleRestrict B S hS (aU' ≫ j'') haU'j
+            NW).toSheafOfModules) ∧
           (etaleSubmoduleRestrict B S hS (aU' ≫ j'') haU'j NW).toSheafOfModules.IsFiniteType := by
         rw [← isQuasicoherentOnSite_etaleSubmoduleCongr_iff B S hS eU' haU'j hι',
           ← isFiniteType_etaleSubmoduleCongr_iff B S hS eU' haU'j hι',
@@ -556,7 +558,7 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
         isFiniteType_of_iso' B S hS
           (etaleSubmoduleIterToCompIso B S hS aU' haU' j'' hj'' haU'j
             (etaleSubmoduleRestrict B S hS aU' haU' G'')) h1.2⟩
-  suffices hK : ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+  suffices hK : ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ etaleSubmoduleRestrict B S hS j'' hj'' K = G'' by
     obtain ⟨K, hKq, hKf, hK⟩ := hK
     refine ⟨K, hKq, hKf, ?_⟩
@@ -573,3 +575,4 @@ theorem extensionProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

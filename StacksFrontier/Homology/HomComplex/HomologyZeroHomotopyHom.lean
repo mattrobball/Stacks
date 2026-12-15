@@ -50,31 +50,31 @@ private theorem hom_apply_hom_apply_eq {M N P : ModuleCat.{v} R} {f : M ⟶ N} {
   rfl
 
 /-- The degree-zero cochain underlying a degree-zero cycle of the Hom complex. -/
-def cyclesCochain : (HomComplexR R K L).cycles 0 →ₗ[R] Cochain K L 0 :=
-  ((HomComplexR R K L).iCycles 0).hom
+def cyclesCochain : (Stacks.CochainComplex.HomComplexR R K L).cycles 0 →ₗ[R] Cochain K L 0 :=
+  ((Stacks.CochainComplex.HomComplexR R K L).iCycles 0).hom
 
 /-- The cochain underlying a degree-zero cycle of the Hom complex is a cocycle. -/
-lemma δ_cyclesCochain (c : (HomComplexR R K L).cycles 0) : δ 0 1 (cyclesCochain R K L c) = 0 := by
-  exact hom_apply_hom_apply_eq R ((HomComplexR R K L).iCycles_d 0 1) c
+lemma δ_cyclesCochain (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) : δ 0 1 (cyclesCochain R K L c) = 0 := by
+  exact hom_apply_hom_apply_eq R ((Stacks.CochainComplex.HomComplexR R K L).iCycles_d 0 1) c
 
 /-- A degree-zero cycle of the Hom complex is determined by its underlying cochain. -/
 lemma injective_cyclesCochain : Function.Injective (cyclesCochain R K L) :=
-  (ModuleCat.mono_iff_injective ((HomComplexR R K L).iCycles 0)).1 inferInstance
+  (ModuleCat.mono_iff_injective ((Stacks.CochainComplex.HomComplexR R K L).iCycles 0)).1 inferInstance
 
 /-- The degree-zero cocycle underlying a degree-zero cycle of the Hom complex. -/
-def cocycleOfCycles (c : (HomComplexR R K L).cycles 0) : Cocycle K L 0 :=
+def cocycleOfCycles (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) : Cocycle K L 0 :=
   Cocycle.mk (cyclesCochain R K L c) 1 (zero_add 1) (δ_cyclesCochain R K L c)
 
 /-- The cochain of the cocycle `cocycleOfCycles R K L c` is the cochain underlying `c`. -/
 @[simp]
-lemma coe_cocycleOfCycles (c : (HomComplexR R K L).cycles 0) :
+lemma coe_cocycleOfCycles (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) :
     (cocycleOfCycles R K L c : Cochain K L 0) = cyclesCochain R K L c :=
   rfl
 
 /-- **A degree-zero cycle of the Hom complex gives a morphism in the homotopy category**: the
 homotopy class of the morphism of complexes it is. -/
 def cyclesToHomotopyHom :
-    (HomComplexR R K L).cycles 0 →+
+    (Stacks.CochainComplex.HomComplexR R K L).cycles 0 →+
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K ⟶
         (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) where
   toFun c := (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
@@ -92,31 +92,31 @@ def cyclesToHomotopyHom :
 
 /-- `cyclesToHomotopyHom R K L c` is the image in the homotopy category of the morphism of
 complexes given by `c`. -/
-lemma cyclesToHomotopyHom_apply (c : (HomComplexR R K L).cycles 0) :
+lemma cyclesToHomotopyHom_apply (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) :
     cyclesToHomotopyHom R K L c = (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
       (Cocycle.homOf (cocycleOfCycles R K L c)) :=
   rfl
 
 /-- The inclusion of the degree-zero cocycles into `Hom^0(K, L)`, as a morphism of modules. -/
 def cocyclesSubtype :
-    ModuleCat.of R (LinearMap.ker ((HomComplexR R K L).d 0 1).hom) ⟶ (HomComplexR R K L).X 0 :=
-  ModuleCat.ofHom (LinearMap.ker ((HomComplexR R K L).d 0 1).hom).subtype
+    ModuleCat.of R (LinearMap.ker ((Stacks.CochainComplex.HomComplexR R K L).d 0 1).hom) ⟶ (Stacks.CochainComplex.HomComplexR R K L).X 0 :=
+  ModuleCat.ofHom (LinearMap.ker ((Stacks.CochainComplex.HomComplexR R K L).d 0 1).hom).subtype
 
 /-- The inclusion of the degree-zero cocycles composed with the differential `d 0 1` is zero. -/
-lemma cocyclesSubtype_comp_d : cocyclesSubtype R K L ≫ (HomComplexR R K L).d 0 1 = 0 := by
+lemma cocyclesSubtype_comp_d : cocyclesSubtype R K L ≫ (Stacks.CochainComplex.HomComplexR R K L).d 0 1 = 0 := by
   ext ⟨x, hx⟩
   exact hx
 
 /-- The degree-zero cycle attached to a degree-zero cocycle. -/
-def cyclesOfCocycle (z : Cocycle K L 0) : (HomComplexR R K L).cycles 0 :=
-  ((HomComplexR R K L).liftCycles (cocyclesSubtype R K L) 1 (by simp)
+def cyclesOfCocycle (z : Cocycle K L 0) : (Stacks.CochainComplex.HomComplexR R K L).cycles 0 :=
+  ((Stacks.CochainComplex.HomComplexR R K L).liftCycles (cocyclesSubtype R K L) 1 (by simp)
     (cocyclesSubtype_comp_d R K L)).hom ⟨(z : Cochain K L 0), Cocycle.δ_eq_zero z 1⟩
 
 /-- The cochain underlying the cycle attached to a degree-zero cocycle `z` is `z`. -/
 @[simp]
 lemma cyclesCochain_cyclesOfCocycle (z : Cocycle K L 0) :
     cyclesCochain R K L (cyclesOfCocycle R K L z) = (z : Cochain K L 0) := by
-  exact hom_apply_hom_apply_eq R ((HomComplexR R K L).liftCycles_i (cocyclesSubtype R K L) 1
+  exact hom_apply_hom_apply_eq R ((Stacks.CochainComplex.HomComplexR R K L).liftCycles_i (cocyclesSubtype R K L) 1
     (by simp) (cocyclesSubtype_comp_d R K L)) ⟨(z : Cochain K L 0), Cocycle.δ_eq_zero z 1⟩
 
 /-- Every morphism `K ⟶ L` in the homotopy category is the class of a degree-zero cycle of the
@@ -131,7 +131,7 @@ lemma surjective_cyclesToHomotopyHom : Function.Surjective (cyclesToHomotopyHom 
   simp
 
 /-- A degree-zero cycle has zero homotopy class exactly when it is a coboundary. -/
-lemma cyclesToHomotopyHom_eq_zero_iff (c : (HomComplexR R K L).cycles 0) :
+lemma cyclesToHomotopyHom_eq_zero_iff (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) :
     cyclesToHomotopyHom R K L c = 0 ↔
       ∃ y : Cochain K L (-1), δ (-1) 0 y = cyclesCochain R K L c := by
   rw [cyclesToHomotopyHom_apply, HomotopyCategory.quotient_map_eq_zero_iff]
@@ -148,27 +148,27 @@ lemma cyclesToHomotopyHom_eq_zero_iff (c : (HomComplexR R K L).cycles 0) :
     exact hy.symm
 
 /-- A degree-zero cycle has zero cohomology class exactly when it is a coboundary. -/
-lemma homologyπ_eq_zero_iff (c : (HomComplexR R K L).cycles 0) :
-    ((HomComplexR R K L).homologyπ 0).hom c = 0 ↔
+lemma homologyπ_eq_zero_iff (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) :
+    ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom c = 0 ↔
       ∃ y : Cochain K L (-1), δ (-1) 0 y = cyclesCochain R K L c := by
-  have hex : (ShortComplex.mk ((HomComplexR R K L).toCycles (-1) 0)
-      ((HomComplexR R K L).homologyπ 0)
-      ((HomComplexR R K L).toCycles_comp_homologyπ (-1) 0)).Exact :=
+  have hex : (ShortComplex.mk ((Stacks.CochainComplex.HomComplexR R K L).toCycles (-1) 0)
+      ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0)
+      ((Stacks.CochainComplex.HomComplexR R K L).toCycles_comp_homologyπ (-1) 0)).Exact :=
     ShortComplex.exact_of_g_is_cokernel _
-      ((HomComplexR R K L).homologyIsCokernel (-1) 0 (by simp))
+      ((Stacks.CochainComplex.HomComplexR R K L).homologyIsCokernel (-1) 0 (by simp))
   have h := hex.moduleCat_range_eq_ker
-  have hd (w : (HomComplexR R K L).X (-1)) :
-      ((HomComplexR R K L).iCycles 0).hom (((HomComplexR R K L).toCycles (-1) 0).hom w) =
-        ((HomComplexR R K L).d (-1) 0).hom w := by
-    exact hom_apply_hom_apply_eq R ((HomComplexR R K L).toCycles_i (-1) 0) w
+  have hd (w : (Stacks.CochainComplex.HomComplexR R K L).X (-1)) :
+      ((Stacks.CochainComplex.HomComplexR R K L).iCycles 0).hom (((Stacks.CochainComplex.HomComplexR R K L).toCycles (-1) 0).hom w) =
+        ((Stacks.CochainComplex.HomComplexR R K L).d (-1) 0).hom w := by
+    exact hom_apply_hom_apply_eq R ((Stacks.CochainComplex.HomComplexR R K L).toCycles_i (-1) 0) w
   constructor
   · intro hz
-    have hz' : c ∈ LinearMap.ker ((HomComplexR R K L).homologyπ 0).hom := hz
+    have hz' : c ∈ LinearMap.ker ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom := hz
     rw [← h] at hz'
     obtain ⟨w, hw⟩ := hz'
-    exact ⟨w, (hd w).symm.trans (congrArg ((HomComplexR R K L).iCycles 0).hom hw)⟩
+    exact ⟨w, (hd w).symm.trans (congrArg ((Stacks.CochainComplex.HomComplexR R K L).iCycles 0).hom hw)⟩
   · rintro ⟨w, hw⟩
-    have hz : c = ((HomComplexR R K L).toCycles (-1) 0).hom w :=
+    have hz : c = ((Stacks.CochainComplex.HomComplexR R K L).toCycles (-1) 0).hom w :=
       injective_cyclesCochain R K L (hw.symm.trans (hd w).symm)
     rw [hz]
     change _ ∈ LinearMap.ker _
@@ -177,12 +177,12 @@ lemma homologyπ_eq_zero_iff (c : (HomComplexR R K L).cycles 0) :
 
 /-- Every degree-zero cohomology class of the Hom complex is the class of a cycle. -/
 lemma surjective_homologyπ :
-    Function.Surjective ((HomComplexR R K L).homologyπ 0).hom :=
+    Function.Surjective ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
 /-- A degree-zero cycle has zero cohomology class exactly when its homotopy class is zero. -/
 lemma ker_homologyπ_eq_ker_cyclesToHomotopyHom :
-    (((HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom).ker =
+    (((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom).ker =
       (cyclesToHomotopyHom R K L).ker := by
   ext c
   simp only [AddMonoidHom.mem_ker, LinearMap.toAddMonoidHom_coe]
@@ -192,22 +192,22 @@ lemma ker_homologyπ_eq_ker_cyclesToHomotopyHom :
 category**: `H⁰(Hom^•(K, L)) ≃+ Hom_{K(C)}(K, L)`, the Hom complex being the complex of
 `R`-modules `CochainComplex.HomComplexR R K L`. -/
 def homologyZeroHomotopyHomEquiv :
-    (HomComplexR R K L).homology 0 ≃+
+    (Stacks.CochainComplex.HomComplexR R K L).homology 0 ≃+
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K ⟶
         (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) :=
   (QuotientAddGroup.quotientKerEquivOfSurjective
-      ((HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom (surjective_homologyπ R K L)).symm.trans
+      ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom (surjective_homologyπ R K L)).symm.trans
     ((QuotientAddGroup.quotientAddEquivOfEq (ker_homologyπ_eq_ker_cyclesToHomotopyHom R K L)).trans
       (QuotientAddGroup.quotientKerEquivOfSurjective _ (surjective_cyclesToHomotopyHom R K L)))
 
 /-- The identification sends the class of a cycle to the homotopy class of the morphism of
 complexes it is. -/
-lemma homologyZeroHomotopyHomEquiv_homologyπ (c : (HomComplexR R K L).cycles 0) :
-    homologyZeroHomotopyHomEquiv R K L (((HomComplexR R K L).homologyπ 0).hom c) =
+lemma homologyZeroHomotopyHomEquiv_homologyπ (c : (Stacks.CochainComplex.HomComplexR R K L).cycles 0) :
+    homologyZeroHomotopyHomEquiv R K L (((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom c) =
       cyclesToHomotopyHom R K L c := by
   have h : (QuotientAddGroup.quotientKerEquivOfSurjective
-      ((HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom (surjective_homologyπ R K L)).symm
-      (((HomComplexR R K L).homologyπ 0).hom c) = QuotientAddGroup.mk c := by
+      ((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom.toAddMonoidHom (surjective_homologyπ R K L)).symm
+      (((Stacks.CochainComplex.HomComplexR R K L).homologyπ 0).hom c) = QuotientAddGroup.mk c := by
     rw [AddEquiv.symm_apply_eq]
     rfl
   rw [homologyZeroHomotopyHomEquiv, AddEquiv.trans_apply, AddEquiv.trans_apply, h]
@@ -216,7 +216,7 @@ lemma homologyZeroHomotopyHomEquiv_homologyπ (c : (HomComplexR R K L).cycles 0)
 /-- **Naturality in the target complex**: postcomposition on the Hom complex is postcomposition
 in the homotopy category. -/
 lemma homologyZeroHomotopyHomEquiv_naturality {L L' : CochainComplex C ℤ} (g : L ⟶ L')
-    (x : (HomComplexR R K L).homology 0) :
+    (x : (Stacks.CochainComplex.HomComplexR R K L).homology 0) :
     homologyZeroHomotopyHomEquiv R K L'
         ((HomologicalComplex.homologyMap (postcomp R K L L' g) 0).hom x) =
       homologyZeroHomotopyHomEquiv R K L x ≫

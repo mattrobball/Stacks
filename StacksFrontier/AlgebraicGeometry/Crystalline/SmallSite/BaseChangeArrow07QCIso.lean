@@ -35,6 +35,7 @@ and checks the commutations and the ring facts: `A ⟶ Γ(S_e, ⊤)` is surjecti
   isomorphisms at one level `e ≠ 0`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,14 +48,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable (T : Crystalline.FCrystalSituation.{u})
 
@@ -468,3 +470,5 @@ end Models
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

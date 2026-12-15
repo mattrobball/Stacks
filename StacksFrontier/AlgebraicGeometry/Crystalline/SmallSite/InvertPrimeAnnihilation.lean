@@ -57,6 +57,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07QB](https://stacks.math.columbia.edu/tag/07QB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,14 +68,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u wA wP
 
 noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An additive functor carries an object annihilated by `n` to an object annihilated by
 `n`.**  `n • 𝟙 Z = 0` says that `n` times the identity of `Z` vanishes, and an additive functor
@@ -147,9 +149,9 @@ theorem isIso_extendScalars_map_of_annihilation {M N : ModuleCat.{u + 1} ↥Γ(S
     (ψ : M ⟶ N) {k : ℕ}
     (hker : (S.p ^ k) • 𝟙 (kernel ψ) = 0) (hcoker : (S.p ^ k) • 𝟙 (cokernel ψ) = 0) :
     IsIso ((ModuleCat.extendScalars.{u, u, u + 1} (invertPrimeRingHom S)).map ψ) :=
-  Functor.isIso_map_of_isZero_kernel_cokernel _ ψ
-    (isZero_of_nsmul_id_eq_zero S (Functor.nsmul_id_obj_eq_zero _ hker))
-    (isZero_of_nsmul_id_eq_zero S (Functor.nsmul_id_obj_eq_zero _ hcoker))
+  CategoryTheory.Functor.isIso_map_of_isZero_kernel_cokernel _ ψ
+    (isZero_of_nsmul_id_eq_zero S (CategoryTheory.Functor.nsmul_id_obj_eq_zero _ hker))
+    (isZero_of_nsmul_id_eq_zero S (CategoryTheory.Functor.nsmul_id_obj_eq_zero _ hcoker))
 
 variable [HasDerivedCategory.{wA} (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
   [HasDerivedCategory.{wP} (ModuleCat.{u + 1} (invertPrimeRing S))]
@@ -173,7 +175,7 @@ theorem becomesIsoAfterInvertingPrime_of_homology_annihilation
         (ModuleCat.{u + 1} ↥Γ(S.S.scheme, ⊤)) n).map φ)) = 0) :
     BecomesIsoAfterInvertingPrime S φ := by
   change IsIso ((invertPrime S).map φ)
-  rw [invertPrime, Functor.isIso_mapDerivedCategory_map_iff]
+  rw [invertPrime, CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff]
   intro n
   obtain ⟨k, hker, hcoker⟩ := h n
   exact isIso_extendScalars_map_of_annihilation S _ hker hcoker
@@ -183,3 +185,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

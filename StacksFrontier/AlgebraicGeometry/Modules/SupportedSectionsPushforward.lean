@@ -37,28 +37,30 @@ vanishing germ of the original section at `x`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A section of `F` over `f ⁻¹ U` has all its germs outside `f ⁻¹ Z` zero exactly when the
 corresponding section of `f_* F` over `U` has all its germs outside `Z` zero. -/
 private lemma supported_on_preimage_iff_pushforward_supported
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (Z : Set Y) (hZ : IsClosed Z)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (Z : Set Y) (hZ : IsClosed Z)
     (F : X.Modules) (U : Y.Opens) (s : Γ(F, f ⁻¹ᵁ U)) :
     (∀ (x : X) (hx : x ∈ f ⁻¹ᵁ U), x ∉ f.base ⁻¹' Z →
       F.presheaf.germ (f ⁻¹ᵁ U) x hx s = 0) ↔
     (∀ (y : Y) (hy : y ∈ U), y ∉ Z →
-      ((Scheme.Modules.pushforward f).obj F).presheaf.germ U y hy
-        ((Scheme.Modules.pushforward_obj_obj f F U).symm ▸ s) = 0) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ U y hy
+        ((AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f F U).symm ▸ s) = 0) := by
   classical
   let V : Y.Opens := U ⊓ ⟨Zᶜ, hZ.isOpen_compl⟩
   have hVU : V ≤ U := inf_le_left
   have hpre : f ⁻¹ᵁ V ≤ f ⁻¹ᵁ U := f.preimage_mono hVU
-  let sY : Γ((Scheme.Modules.pushforward f).obj F, U) :=
-    (Scheme.Modules.pushforward_obj_obj f F U).symm ▸ s
+  let sY : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f F U).symm ▸ s
   have hmap : (Opens.map f.base).map (homOfLE hVU) = homOfLE hpre := Subsingleton.elim _ _
   constructor
   · intro hs y hy hyZ
@@ -77,13 +79,13 @@ private lemma supported_on_preimage_iff_pushforward_supported
       have hI : iW = homOfLE iW.le := Subsingleton.elim _ _
       have hI0 : iW0 = homOfLE iW0.le := Subsingleton.elim _ _
       simpa only [hI, hI0] using heq
-    have hzero' : ((Scheme.Modules.pushforward f).obj F).presheaf.map
+    have hzero' : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.map
         (homOfLE hVU).op sY = 0 := by
-      simp only [Scheme.Modules.pushforward_obj_presheaf_map,
-        Scheme.Modules.pushforward_obj_obj, hmap, sY]
+      simp only [AlgebraicGeometry.Scheme.Modules.pushforward_obj_presheaf_map,
+        AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj, hmap, sY]
       exact hzero
     rw [← TopCat.Presheaf.germ_res_apply
-      ((Scheme.Modules.pushforward f).obj F).presheaf (homOfLE hVU) y hyV, hzero']
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf (homOfLE hVU) y hyV, hzero']
     exact map_zero _
   · intro hs x hx hxZ
     let y : Y := f.base x
@@ -91,15 +93,15 @@ private lemma supported_on_preimage_iff_pushforward_supported
     change f.base x ∉ Z at hxZ
     have hyU : y ∈ U := by simpa only [y] using hx
     have hyZ : y ∉ Z := by simpa only [y] using hxZ
-    have hy0 : ((Scheme.Modules.pushforward f).obj F).presheaf.germ U y hyU sY = 0 := hs y hyU hyZ
+    have hy0 : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ U y hyU sY = 0 := hs y hyU hyZ
     obtain ⟨W, hxW, iWU, iWU0, heq⟩ :=
-      ((Scheme.Modules.pushforward f).obj F).presheaf.germ_eq y hyU hyU sY 0
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ_eq y hyU hyU sY 0
         (hy0.trans (map_zero _).symm)
     have hpreW : f ⁻¹ᵁ W ≤ f ⁻¹ᵁ U := f.preimage_mono iWU.le
     have hxpreW : x ∈ f ⁻¹ᵁ W := hxW
     have hres : F.presheaf.map (homOfLE hpreW).op s = 0 := by
-      simp only [Scheme.Modules.pushforward_obj_presheaf_map,
-        Scheme.Modules.pushforward_obj_obj, sY] at heq
+      simp only [AlgebraicGeometry.Scheme.Modules.pushforward_obj_presheaf_map,
+        AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj, sY] at heq
       have hmapW : (Opens.map f.base).map iWU = homOfLE hpreW := Subsingleton.elim _ _
       have hmapW0 : (Opens.map f.base).map iWU0 = homOfLE hpreW := Subsingleton.elim _ _
       rw [hmapW, hmapW0] at heq
@@ -109,8 +111,8 @@ private lemma supported_on_preimage_iff_pushforward_supported
     exact map_zero _
 
 /-- The sections of a subsheaf of modules over an open are the range of its inclusion there. -/
-private lemma range_sheafSubmodule_inclusion {X : Scheme.{u}} {M : X.Modules}
-    (N : M.Submodule) (U : X.Opens) : Set.range (Scheme.Modules.Hom.app N.ι U) =
+private lemma range_sheafSubmodule_inclusion {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
+    (N : M.Submodule) (U : X.Opens) : Set.range (AlgebraicGeometry.Scheme.Modules.Hom.app N.ι U) =
       {s : Γ(M, U) | s ∈ N.toSubmodule.obj (op U)} := by
   ext s
   constructor
@@ -122,57 +124,58 @@ private lemma range_sheafSubmodule_inclusion {X : Scheme.{u}} {M : X.Modules}
 /-- The range of the pushforward of the inclusion of a subsheaf, on an open `U`, consists of the
 sections of the pushforward whose transport to `f ⁻¹ U` lies in the subsheaf. -/
 private lemma range_pushforward_sheafSubmodule_inclusion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {M : X.Modules}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {M : X.Modules}
     (N : M.Submodule) (U : Y.Opens) :
-    Set.range (((Scheme.Modules.pushforward f).map N.ι).app U) =
-      {s : Γ((Scheme.Modules.pushforward f).obj M, U) |
-        ((Scheme.Modules.pushforward_obj_obj f M U ▸ s : Γ(M, f ⁻¹ᵁ U))) ∈
+    Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).map N.ι).app U) =
+      {s : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M, U) |
+        ((AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f M U ▸ s : Γ(M, f ⁻¹ᵁ U))) ∈
         N.toSubmodule.obj (op (f ⁻¹ᵁ U))} := by
   classical
   ext s
   constructor
   · rintro ⟨t, ht⟩
     let tX : Γ(N.toSheafOfModules, f ⁻¹ᵁ U) :=
-      (Scheme.Modules.pushforward_obj_obj f N.toSheafOfModules U) ▸ t
-    let sX : Γ(M, f ⁻¹ᵁ U) := (Scheme.Modules.pushforward_obj_obj f M U) ▸ s
-    have hval : Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U) tX = sX := by
+      (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f N.toSheafOfModules U) ▸ t
+    let sX : Γ(M, f ⁻¹ᵁ U) := (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f M U) ▸ s
+    have hval : AlgebraicGeometry.Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U) tX = sX := by
       with_unfolding_all exact ht
-    have hmem : sX ∈ Set.range (Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U)) := ⟨tX, hval⟩
+    have hmem : sX ∈ Set.range (AlgebraicGeometry.Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U)) := ⟨tX, hval⟩
     rw [range_sheafSubmodule_inclusion] at hmem
     exact hmem
   · intro hs
-    let sX : Γ(M, f ⁻¹ᵁ U) := (Scheme.Modules.pushforward_obj_obj f M U) ▸ s
+    let sX : Γ(M, f ⁻¹ᵁ U) := (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f M U) ▸ s
     let tX : Γ(N.toSheafOfModules, f ⁻¹ᵁ U) := ⟨sX, hs⟩
-    let t : Γ((Scheme.Modules.pushforward f).obj N.toSheafOfModules, U) :=
-      (Scheme.Modules.pushforward_obj_obj f N.toSheafOfModules U).symm ▸ tX
+    let t : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj N.toSheafOfModules, U) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f N.toSheafOfModules U).symm ▸ tX
     refine ⟨t, ?_⟩
-    with_unfolding_all exact (show Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U) tX = sX from rfl)
+    with_unfolding_all exact (show AlgebraicGeometry.Scheme.Modules.Hom.app N.ι (f ⁻¹ᵁ U) tX = sX from rfl)
 
 /-- The pushforward of the subsheaf supported over `Z` is the subsheaf of
 the pushforward supported on `Z`, as subobjects of the pushforward sheaf. -/
 @[stacks 07ZQ]
 theorem range_pushforward_supportedSectionsSubmodule_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (Z : Set Y) (hZ : IsClosed Z) (F : X.Modules) (U : Y.Opens) :
-    Set.range (((Scheme.Modules.pushforward f).map
+    Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).map
       (supportedSectionsSubmodule (f.base ⁻¹' Z) F).ι).app U) =
       Set.range (((supportedSectionsSubmodule Z
-      ((Scheme.Modules.pushforward f).obj F)).ι).val.app (op U)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)).ι).val.app (op U)) := by
   let N := supportedSectionsSubmodule (f.base ⁻¹' Z) F
-  let P := supportedSectionsSubmodule Z ((Scheme.Modules.pushforward f).obj F)
+  let P := supportedSectionsSubmodule Z ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)
   have hP : Set.range (P.ι.val.app (op U)) =
-      Set.range (Scheme.Modules.Hom.app P.ι U) := by rfl
+      Set.range (AlgebraicGeometry.Scheme.Modules.Hom.app P.ι U) := by rfl
   rw [range_pushforward_sheafSubmodule_inclusion f N U, hP,
     range_sheafSubmodule_inclusion P U]
   ext s
-  change ((Scheme.Modules.pushforward_obj_obj f F U ▸ s : Γ(F, f ⁻¹ᵁ U)) ∈
+  change ((AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f F U ▸ s : Γ(F, f ⁻¹ᵁ U)) ∈
       N.toSubmodule.obj (op (f ⁻¹ᵁ U))) ↔
     s ∈ P.toSubmodule.obj (op U)
   rw [mem_supportedSectionsSubmodule_iff,
     mem_supportedSectionsSubmodule_iff]
-  let sX : Γ(F, f ⁻¹ᵁ U) := (Scheme.Modules.pushforward_obj_obj f F U) ▸ s
+  let sX : Γ(F, f ⁻¹ᵁ U) := (AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj f F U) ▸ s
   have h := supported_on_preimage_iff_pushforward_supported f Z hZ F U sX
-  simp only [sX, Scheme.Modules.presheaf] at h ⊢
+  simp only [sX, AlgebraicGeometry.Scheme.Modules.presheaf] at h ⊢
   exact h
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

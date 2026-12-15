@@ -35,11 +35,13 @@ together saying exactly that `X[0] ⟶ I` is a quasi-isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 open CategoryTheory Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [CategoryWithHomology C]
 
@@ -62,3 +64,4 @@ public structure InjectiveResolution (K : CochainComplex C ℤ) where
 attribute [instance] InjectiveResolution.injective InjectiveResolution.quasiIso
 
 end CochainComplex
+end Stacks

@@ -53,8 +53,8 @@ carries no monoidal unit comparison in the library.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -89,8 +89,8 @@ public theorem restrictedEvaluation_eq_uncurry_changeOfRingsMap
     (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj
           (CochainComplex.HomComplexR A
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)) ⊗ₘ
-        ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app K) ≫
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app K) ≫
       CochainComplex.ExtendScalars.restrictScalarsLaxTensor f
           (CochainComplex.HomComplexR A
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)
@@ -100,8 +100,8 @@ public theorem restrictedEvaluation_eq_uncurry_changeOfRingsMap
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J) ≫ q =
       DerivedInternalHom.Model.uncurry
         (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q) := by
-  set adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-    (ComplexShape.up ℤ)
+  set adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+    (ComplexShape.up ℤ))
   set Z := CochainComplex.HomComplexR A
     ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
   set P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -124,8 +124,8 @@ public theorem restrictedEvaluation_eq_tensorHom_evaluationMor
     (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj
           (CochainComplex.HomComplexR A
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)) ⊗ₘ
-        ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app K) ≫
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app K) ≫
       CochainComplex.ExtendScalars.restrictScalarsLaxTensor f
           (CochainComplex.HomComplexR A
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J)

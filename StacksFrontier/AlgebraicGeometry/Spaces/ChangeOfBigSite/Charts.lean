@@ -39,15 +39,17 @@ algebraic spaces over `S` on `B` to algebraic spaces over `S` on `B'`. This file
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **Enlarging the big fppf site preserves cartesian squares of algebraic spaces.** The inverse
@@ -83,7 +85,7 @@ identification of `V` with an object of the smaller site, the transport of a poi
 (Stacks 04W1). -/
 theorem exists_changeBigSiteChart_eq {X : AlgebraicSpaces B S hS}
     {V : BigFppfOver B' S (largerContains h hS)}
-    (hV : ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V).size < B.cutoff)
+    (hV : (Scheme.size ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V)) < B.cutoff)
     (v : yoneda.obj V ⟶ ((changeBigSite B B' h S hS).obj X).obj) :
     ∃ (T : BigFppfOver B S hS) (e : (inclusionOver h S hS).obj T ≅ V)
       (g : yoneda.obj T ⟶ X.obj),
@@ -105,7 +107,7 @@ every represented base change of `G f` has a property `P` of morphisms of scheme
 every represented base change of `f`: a represented base change of `f` along a point of `Y` is
 carried by `G` to the represented base change of `G f` along the transported point, which has
 the same underlying morphism of schemes. -/
-theorem presheaf_of_presheaf_changeBigSite_map (P : MorphismProperty Scheme.{u})
+theorem presheaf_of_presheaf_changeBigSite_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
     (h' : MorphismProperty.presheaf (P.inverseImage
       (BigFppfOver.toScheme B' S (largerContains h hS))) ((changeBigSite B B' h S hS).map f).hom) :
@@ -117,7 +119,7 @@ theorem presheaf_of_presheaf_changeBigSite_map (P : MorphismProperty Scheme.{u})
 charts.** If the transport of a chart `g : T ⟶ X` has every represented base change with a
 property `P` of morphisms of schemes, then so has `g`. In particular a chart is étale, or
 surjective, as soon as its transport is. -/
-theorem presheaf_of_presheaf_changeBigSiteChart (P : MorphismProperty Scheme.{u})
+theorem presheaf_of_presheaf_changeBigSiteChart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS} (g : yoneda.obj T ⟶ X.obj)
     (h' : MorphismProperty.presheaf (P.inverseImage
       (BigFppfOver.toScheme B' S (largerContains h hS)))
@@ -140,3 +142,4 @@ theorem presheaf_of_presheaf_changeBigSiteChart (P : MorphismProperty Scheme.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -119,7 +119,7 @@ variable [HasSheafify J AddCommGrpCat.{u}]
 abelian sheaf of a sheaf of modules are its global sections.** This is the sheafification
 adjunction followed by `freeHomAddEquivSections`. -/
 def homAddEquivSections (M : SheafOfModules.{u} R) :
-    ((Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj ⟶
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj ⟶
       (SheafOfModules.toSheaf R).obj M) ≃+ M.sections :=
   ((sheafificationAdjunction J AddCommGrpCat.{u}).homAddEquiv _ _).trans
     (freeHomAddEquivSections J R M)
@@ -127,7 +127,7 @@ def homAddEquivSections (M : SheafOfModules.{u} R) :
 /-- `homAddEquivSections` turns composition with the underlying morphism of abelian sheaves of
 a morphism of sheaves of modules into the induced map of global sections. -/
 lemma homAddEquivSections_naturality {M N : SheafOfModules.{u} R} (f : M ⟶ N)
-    (a : (Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj ⟶
+    (a : (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj ⟶
       (SheafOfModules.toSheaf R).obj M) :
     homAddEquivSections J R N (a ≫ (SheafOfModules.toSheaf R).map f) =
       SheafOfModules.sectionsMap f (homAddEquivSections J R M a) :=
@@ -141,7 +141,7 @@ def globalSectionsCorepresentation :
     globalSectionsFunctor.{u', u, u, u} R ⋙
         forget₂ (ModuleCat.{max u' u} (RingCat.sectionsSubring R.obj)) AddCommGrpCat.{max u' u} ≅
       SheafOfModules.toSheaf R ⋙ preadditiveCoyoneda.obj
-        (op ((Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj)) :=
+        (op ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj)) :=
   NatIso.ofComponents (fun M => (homAddEquivSections J R M).symm.toAddCommGrpIso) (by
     intro M N f
     ext s
@@ -156,7 +156,7 @@ def globalSectionsCorepresentation :
 
 /-- The free abelian sheaf on the terminal sheaf is sectionwise torsion free. -/
 lemma isTorsionFree_freeAbelianSheaf_terminal (U : Cᵒᵖ) :
-    Module.IsTorsionFree ℤ (((Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj).obj.obj U) :=
+    Module.IsTorsionFree ℤ (((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj).obj.obj U) :=
   ModuleSheafCohomology.isTorsionFree_sheafify J (terminalPresheaf ⋙ AddCommGrpCat.free)
     (fun V ↦ by
       change Module.IsTorsionFree ℤ (FreeAddCommGroup PUnit)
@@ -184,7 +184,7 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTotallyAcyclic
     (hn : 0 < n) :
     IsZero (((globalSectionsFunctor.{u', u, u, u} R).rightDerived n).obj M) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  let X := (Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj
+  let X := (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (terminalSheaf J).obj
   let G := SheafOfModules.toSheaf R
   let T := preadditiveCoyoneda.obj (op X)
   let E := globalSectionsFunctor.{u', u, u, u} R
@@ -198,7 +198,7 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTotallyAcyclic
   have hcollapse : IsZero (((G ⋙ T).rightDerived (n + 1)).obj M) :=
     (hT _ n (hM (terminalSheaf J) (n + 1) (by omega))).of_iso
       (Stacks.RightDerivedComp.objIsoOfAcyclicImage G T
-        (fun p hp => Functor.isZero_rightDerived_of_exact G M p hp) (fun Z _ p hp => by
+        (fun p hp => CategoryTheory.Functor.isZero_rightDerived_of_exact G M p hp) (fun Z _ p hp => by
           obtain ⟨p, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : p ≠ 0)
           have h := ObjectSections.ext_eq_zero_of_isTorsionFree.{max u' u} J R Z X
             (isTorsionFree_freeAbelianSheaf_terminal J) p

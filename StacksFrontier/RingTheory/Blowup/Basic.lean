@@ -64,6 +64,7 @@ structure that carries them as separate instances, such as an algebra isomorphis
 * [Stacks Project, Tag 0BIP](https://stacks.math.columbia.edu/tag/0BIP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {R : Type*} [CommRing R] (I : Ideal R) (a : R)
@@ -1444,3 +1445,4 @@ theorem affineBlowup_baseChange_iso :
 end
 
 end
+end Stacks

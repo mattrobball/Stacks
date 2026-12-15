@@ -60,9 +60,9 @@ proved, linear over `A ^∧`, from [Stacks, Tag 08AZ]
 * [Stacks Project, Tag 08AH](https://stacks.math.columbia.edu/tag/08AH)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -178,7 +178,7 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.AdicTowerComparison Stacks.IntertwinedFiltration
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The stalk of a higher direct image at a geometric point -/
 
@@ -188,33 +188,33 @@ spaces, the `p`-th right derived functor of the direct image `f_*` of [Stacks, T
 The injective resolutions used to form it are those of
 `AlgebraicGeometry.Space.hasInjectiveResolutions_modules`; the object produced does not depend
 on them, so the instance is introduced by `have`. -/
-noncomputable def moduleHigherPushforward {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (p : ℕ) :
-    Modules.{u, u} B S hS Y.obj Y.property :=
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  ((modulePushforward B S hS f).rightDerived p).obj F
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.moduleHigherPushforward {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (p : ℕ) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property :=
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
+  ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).rightDerived p).obj F
 
 /-- The stalk `(R ᵖ f_* ℱ)_ȳ` of a higher direct image at a geometric point of the target, as a
 module over the étale local ring `𝒪_{Y, ȳ}` of [Stacks, Tag 04KG]. -/
-noncomputable def moduleHigherPushforwardGeometricStalk {X Y : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) (p : ℕ)
-    (y : GeometricPoint B S hS Y.obj) :
-    ModuleCat (etaleLocalRing B S hS Y.obj y) :=
-  geometricModuleStalk B S hS Y y (moduleHigherPushforward B S hS f F p)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (f : X ⟶ Y) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (p : ℕ)
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Y.obj) :
+    ModuleCat (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) :=
+  Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS Y y (Stacks.AlgebraicGeometry.Space.moduleHigherPushforward B S hS f F p)
 
 /-- The maximal ideal `𝔪_ȳ` of the étale local ring of an algebraic space at a geometric point.
 That the étale local ring is local is [Stacks, Tag 08AH],
 `AlgebraicGeometry.Space.isLocalRing_etaleLocalRing`. -/
-noncomputable def geometricMaximalIdeal (Y : AlgebraicSpaces B S hS)
-    (y : GeometricPoint B S hS Y.obj) : Ideal (etaleLocalRing B S hS Y.obj y) :=
-  have := isLocalRing_etaleLocalRing B S hS Y.obj Y.property y
-  IsLocalRing.maximalIdeal (etaleLocalRing B S hS Y.obj y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Y.obj) : Ideal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) :=
+  have := Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS Y.obj Y.property y
+  IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y)
 
 /-! ### The theorem on formal functions at a geometric point -/
 
 section FormalFunctions
 
-variable {B S hS} {Y : AlgebraicSpaces B S hS} {y : GeometricPoint B S hS Y.obj}
+variable {B S hS} {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Y.obj}
 
 /-- **The sentence "`𝔪 ⁿ M ⊆ K n` because the `n`-th term is killed by `𝔪 ⁿ`" of the proof of
 [Stacks, Tag 08B1].**
@@ -223,18 +223,18 @@ If the `n`-th power of the maximal ideal at `ȳ` annihilates the `n`-th term of 
 it annihilates the image of the `n`-th projection, so `𝔪 ⁿ M` lies in the kernel of that
 projection.  For the tower of the source, `P n = H ᵖ (X_n, ℱ_n)` with `X_n` an algebraic space
 over `Spec (𝒪_{Y, ȳ}/𝔪 ⁿ)`, the annihilation holds. -/
-theorem pow_smul_top_le_ker_of_pow_smul_top_eq_bot {M : Type*} [AddCommGroup M]
-    [Module (etaleLocalRing B S hS Y.obj y) M] (P : ℕ → Type*) [∀ n, AddCommGroup (P n)]
-    [∀ n, Module (etaleLocalRing B S hS Y.obj y) (P n)]
-    (π : ∀ n, M →ₗ[etaleLocalRing B S hS Y.obj y] P n) (n : ℕ)
-    (hann : geometricMaximalIdeal B S hS Y y ^ n •
-      (⊤ : Submodule (etaleLocalRing B S hS Y.obj y) (P n)) = ⊥) :
-    geometricMaximalIdeal B S hS Y y ^ n •
-        (⊤ : Submodule (etaleLocalRing B S hS Y.obj y) M) ≤ LinearMap.ker (π n) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.pow_smul_top_le_ker_of_pow_smul_top_eq_bot {M : Type*} [AddCommGroup M]
+    [Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) M] (P : ℕ → Type*) [∀ n, AddCommGroup (P n)]
+    [∀ n, Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)]
+    (π : ∀ n, M →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P n) (n : ℕ)
+    (hann : Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y ^ n •
+      (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)) = ⊥) :
+    Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y ^ n •
+        (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) M) ≤ LinearMap.ker (π n) := by
   refine Submodule.smul_le.2 fun α hα x _ => ?_
   rw [LinearMap.mem_ker, map_smul]
-  have hmem : α • π n x ∈ geometricMaximalIdeal B S hS Y y ^ n •
-      (⊤ : Submodule (etaleLocalRing B S hS Y.obj y) (P n)) :=
+  have hmem : α • π n x ∈ Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y ^ n •
+      (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)) :=
     Submodule.smul_mem_smul hα Submodule.mem_top
   rw [hann] at hmem
   simpa using hmem
@@ -247,28 +247,28 @@ assemble into an isomorphism `M ^∧_𝔪 ≅ lim_n Q n`, and `e` is an isomorph
 carrying `ρ n` to `π n`, then the `π n` assemble into an isomorphism `M ^∧_𝔪 ≅ lim_n P n`.  The
 theorem on formal functions at `ȳ`, [Stacks, Tag 08B1], is
 `AlgebraicGeometry.Space.completionIsoLimitOfQuotientsOverCompletion_geometricStalk`. -/
-theorem completionIsoLimitOfQuotients_geometricStalk_of_towerIso
-    {X : AlgebraicSpaces B S hS} (f : X ⟶ Y) (_hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property)
-    (_hF : IsCoherent B S hS X.obj X.property F) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.completionIsoLimitOfQuotients_geometricStalk_of_towerIso
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (_hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (_hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F) (p : ℕ)
     (Q : ℕ → Type*) [∀ n, AddCommGroup (Q n)]
-    [∀ n, Module (etaleLocalRing B S hS Y.obj y) (Q n)]
-    (U : ∀ m n : ℕ, m ≤ n → Q n →ₗ[etaleLocalRing B S hS Y.obj y] Q m)
-    (ρ : ∀ n, moduleHigherPushforwardGeometricStalk B S hS f F p y
-      →ₗ[etaleLocalRing B S hS Y.obj y] Q n)
+    [∀ n, Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (Q n)]
+    (U : ∀ m n : ℕ, m ≤ n → Q n →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] Q m)
+    (ρ : ∀ n, Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y
+      →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] Q n)
     (P : ℕ → Type*) [∀ n, AddCommGroup (P n)]
-    [∀ n, Module (etaleLocalRing B S hS Y.obj y) (P n)]
-    (T : ∀ m n : ℕ, m ≤ n → P n →ₗ[etaleLocalRing B S hS Y.obj y] P m)
-    (π : ∀ n, moduleHigherPushforwardGeometricStalk B S hS f F p y
-      →ₗ[etaleLocalRing B S hS Y.obj y] P n)
-    (hQ : CompletionIsoLimitOfQuotients (geometricMaximalIdeal B S hS Y y)
-      (moduleHigherPushforwardGeometricStalk B S hS f F p y) Q U ρ)
-    (e : ∀ n, Q n ≃ₗ[etaleLocalRing B S hS Y.obj y] P n)
+    [∀ n, Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)]
+    (T : ∀ m n : ℕ, m ≤ n → P n →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P m)
+    (π : ∀ n, Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y
+      →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P n)
+    (hQ : CompletionIsoLimitOfQuotients (Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y)
+      (Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y) Q U ρ)
+    (e : ∀ n, Q n ≃ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P n)
     (he : ∀ (m n : ℕ) (h : m ≤ n) (x : Q n), T m n h (e n x) = e m (U m n h x))
-    (hπ : ∀ (n : ℕ) (x : moduleHigherPushforwardGeometricStalk B S hS f F p y),
+    (hπ : ∀ (n : ℕ) (x : Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y),
       π n x = e n (ρ n x)) :
-    CompletionIsoLimitOfQuotients (geometricMaximalIdeal B S hS Y y)
-      (moduleHigherPushforwardGeometricStalk B S hS f F p y) P T π :=
+    CompletionIsoLimitOfQuotients (Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y)
+      (Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y) P T π :=
   hQ.of_towerIso e he hπ
 
 /-- **The comparison from bounds on a tower under the stalk `(R ᵖ f_* ℱ)_ȳ`.**
@@ -281,28 +281,28 @@ assemble into an isomorphism `M ^∧_𝔪 ≅ lim_n P n`, by
 `Stacks.IntertwinedFiltration.adicCompletionEquivTowerLimitOfEventualRange`.  The theorem on formal
 functions at `ȳ`, [Stacks, Tag 08B1], is
 `AlgebraicGeometry.Space.completionIsoLimitOfQuotientsOverCompletion_geometricStalk`. -/
-theorem completionIsoLimitOfQuotients_geometricStalk_of_bounds
-    {X : AlgebraicSpaces B S hS} (f : X ⟶ Y) (_hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property)
-    (_hF : IsCoherent B S hS X.obj X.property F) (p : ℕ) (c : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.completionIsoLimitOfQuotients_geometricStalk_of_bounds
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (_hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (_hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F) (p : ℕ) (c : ℕ)
     (P : ℕ → Type*) [∀ n, AddCommGroup (P n)]
-    [∀ n, Module (etaleLocalRing B S hS Y.obj y) (P n)]
-    (T : ∀ m n : ℕ, m ≤ n → P n →ₗ[etaleLocalRing B S hS Y.obj y] P m)
-    (π : ∀ n, moduleHigherPushforwardGeometricStalk B S hS f F p y
-      →ₗ[etaleLocalRing B S hS Y.obj y] P n)
+    [∀ n, Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)]
+    (T : ∀ m n : ℕ, m ≤ n → P n →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P m)
+    (π : ∀ n, Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y
+      →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y] P n)
     (hπ : ∀ (m n : ℕ) (h : m ≤ n), (T m n h).comp (π n) = π m)
-    (hann : ∀ n, geometricMaximalIdeal B S hS Y y ^ n •
-      (⊤ : Submodule (etaleLocalRing B S hS Y.obj y) (P n)) = ⊥)
+    (hann : ∀ n, Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y ^ n •
+      (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y) (P n)) = ⊥)
     (hker : ∀ n : ℕ, c ≤ n → LinearMap.ker (π n) ≤
-      geometricMaximalIdeal B S hS Y y ^ (n - c) •
-        (⊤ : Submodule (etaleLocalRing B S hS Y.obj y)
-          (moduleHigherPushforwardGeometricStalk B S hS f F p y)))
+      Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y ^ (n - c) •
+        (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj y)
+          (Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y)))
     (hrange : ∀ n : ℕ, ∃ c₂ : ℕ, n ≤ c₂ ∧ ∀ (k : ℕ) (h : n ≤ k), c₂ ≤ k →
       LinearMap.range (T n k h) = LinearMap.range (π n)) :
-    CompletionIsoLimitOfQuotients (geometricMaximalIdeal B S hS Y y)
-      (moduleHigherPushforwardGeometricStalk B S hS f F p y) P T π :=
-  completionIsoLimitOfQuotients_of_bounds (geometricMaximalIdeal B S hS Y y) c P T π hπ
-    (fun n => pow_smul_top_le_ker_of_pow_smul_top_eq_bot P π n (hann n)) hker hrange
+    CompletionIsoLimitOfQuotients (Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y)
+      (Stacks.AlgebraicGeometry.Space.moduleHigherPushforwardGeometricStalk B S hS f F p y) P T π :=
+  completionIsoLimitOfQuotients_of_bounds (Stacks.AlgebraicGeometry.Space.geometricMaximalIdeal B S hS Y y) c P T π hπ
+    (fun n => Stacks.AlgebraicGeometry.Space.pow_smul_top_le_ker_of_pow_smul_top_eq_bot P π n (hann n)) hker hrange
 
 end FormalFunctions
 

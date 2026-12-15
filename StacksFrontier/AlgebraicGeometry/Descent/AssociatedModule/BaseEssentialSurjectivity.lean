@@ -38,15 +38,17 @@ and that a quasi-coherent module on `(Sch/S)_τ` is a sheaf for the fppf topolog
 * [Stacks Project, Tag 0GNE](https://stacks.math.columbia.edu/tag/0GNE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
 
 /-- The underlying presheaf of the restriction of a module to the localization at an object is
 the restriction of its underlying presheaf. -/
@@ -59,7 +61,7 @@ public theorem val_presheaf_over
 sheaf there.** -/
 public theorem isSheaf_fppf_over_of_hasGlobalPresentation (T : BigFppfOver B S hS)
     {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (h : (G.over T).HasGlobalPresentation) :
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
     Presheaf.IsSheaf ((topology B S hS).over T) (G.over T).val.presheaf := by
   obtain ⟨F, hF, ⟨e⟩⟩ :=
     exists_isQuasicoherent_iso_baseAssociatedModule_baseObjRestrict B S hS τ T h
@@ -87,7 +89,7 @@ public theorem isSheaf_fppf_over_of_hasGlobalPresentation (T : BigFppfOver B S h
 /-- **A quasi-coherent module on `(Sch/S)_τ` is a sheaf for the fppf topology.** -/
 public theorem isSheaf_fppf_of_isQuasicoherentOnSite
     (G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     Presheaf.IsSheaf (topology B S hS) G.val.presheaf := by
   obtain ⟨I, X, hX, hP⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation G).1 hG
@@ -98,7 +100,7 @@ public theorem isSheaf_fppf_of_isQuasicoherentOnSite
 /-- A quasi-coherent module on `(Sch/S)_fppf`, read for `τ`, is isomorphic to `𝓕^a` for a
 quasi-coherent `𝒪_S`-module `𝓕`. -/
 private theorem exists_isQuasicoherent_iso_restrictTopology
-    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     (baseAssociatedModuleQcoh B S hS τ).essImage ((restrictTopology B S hS τ).obj M) := by
   obtain ⟨F, ⟨iso⟩⟩ :=
     AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule' B S hS M hM
@@ -115,7 +117,7 @@ public theorem baseQuasicoherentIsEssImageAssociatedModule :
   intro G hG
   let G' : SheafOfModules.{u} (structureSheaf B S hS) :=
     ⟨G.val, isSheaf_fppf_of_isQuasicoherentOnSite B S hS τ G hG⟩
-  have hG' : G'.IsQuasicoherentOnSite :=
+  have hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G') :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_le (baseOverTopology_le_fppf B S hS τ)
       (structureSheaf B S hS) G' hG
   exact exists_isQuasicoherent_iso_restrictTopology B S hS τ G' hG'
@@ -123,8 +125,8 @@ public theorem baseQuasicoherentIsEssImageAssociatedModule :
 /-- **A quasi-coherent module on `(Sch/S)_fppf`, read for a coarser topology `τ`, is
 quasi-coherent on `(Sch/S)_τ`.** -/
 public theorem isQuasicoherentOnSite_restrictTopology
-    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : M.IsQuasicoherentOnSite) :
-    ((restrictTopology B S hS τ).obj M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((restrictTopology B S hS τ).obj M)) := by
   obtain ⟨F, ⟨iso⟩⟩ := exists_isQuasicoherent_iso_restrictTopology B S hS τ M hM
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso iso
     (isQuasicoherentOnSite_baseAssociatedModule_of_isQuasicoherent B S hS τ F.obj F.property)
@@ -136,3 +138,4 @@ essential surjectivity of 𝓕 ↦ 𝓕ᵃ onto the quasi-coherent 𝒪-modules 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

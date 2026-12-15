@@ -47,9 +47,9 @@ variable {X : Scheme.{u}}
 /-- On a Noetherian scheme, for a sheaf of ideals `I` whose first power is of finite type and a
 quasi-coherent `𝒪_X`-module `F`, every section of `F` over `X ∖ V(I)` is the value on the unit
 section of a morphism `I ^ n • 𝒪_X ⟶ F`. -/
-theorem canonicalMapToSections_surjective_of_isQuasicoherent [IsNoetherian X]
+theorem canonicalMapToSections_surjective_of_isQuasicoherent [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+    [((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     Function.Surjective (canonicalMapToSections I F).val := by
   rw [canonicalMapToSections_surjective_iff]
   intro s
@@ -57,7 +57,7 @@ theorem canonicalMapToSections_surjective_of_isQuasicoherent [IsNoetherian X]
     F (idealComplement I) (TopologicalSpace.NoetherianSpace.isCompact _) s
   have : (G : X.Modules).IsQuasicoherent := hGqc
   have : (G : X.Modules).IsFiniteType := hGft
-  have : (G : X.Modules).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (G : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
       (G : X.Modules)
   obtain ⟨n, φ, hφ⟩ := (canonicalMapToSections_surjective_iff I (G : X.Modules)).1
@@ -74,9 +74,9 @@ theorem canonicalMapToSections_surjective_of_isQuasicoherent [IsNoetherian X]
 /-- On a Noetherian scheme, for a sheaf of ideals `I` whose first power is of finite type and a
 quasi-coherent `𝒪_X`-module `F`, the canonical map `colim_n Hom(I ^ n • 𝒪_X, F) → Γ(F, X ∖ V(I))`
 is a bijection. -/
-theorem canonicalMapToSections_bijective_of_isQuasicoherent [IsNoetherian X]
+theorem canonicalMapToSections_bijective_of_isQuasicoherent [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+    [((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     Function.Bijective (canonicalMapToSections I F).val :=
   ⟨canonicalMapToSections_injective I F,
     canonicalMapToSections_surjective_of_isQuasicoherent I F⟩

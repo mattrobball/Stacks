@@ -36,9 +36,10 @@ Tags covered: 04GZ.
 
 @[expose] public section
 
+namespace Stacks
 namespace MorphismOfTopoi
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory Stacks.Topos.Localized
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory _root_.Stacks.CategoryTheory.Stacks.Topos.Localized
 universe u
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
@@ -57,7 +58,7 @@ noncomputable def sheafOverEquivalence (F : Sheaf J (Type u)) :
 `sheafOverEquivalence`. -/
 @[stacks 04GZ "the category Sh(C)/F is a topos: it is equivalent to Sh(C/F), sheaves on the site
   of pairs (U, s) with s ∈ F(U)"]
-theorem _root_.CategoryTheory.Sheaf.exists_over_equiv_sheaf (F : Sheaf J (Type u)) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.exists_over_equiv_sheaf (F : Sheaf J (Type u)) :
     ∃ (D : Type u) (_ : SmallCategory D) (K : GrothendieckTopology D),
       Nonempty (Over F ≌ Sheaf K (Type u)) :=
   ⟨_, inferInstance, _, ⟨sheafOverEquivalence J F⟩⟩
@@ -121,3 +122,4 @@ theorem sheafOverLocalization_isLocalization (F : Sheaf J (Type u)) :
   ⟨⟨sheafOverLocalizationShriek J F⟩, ⟨(sheafOverLocalization J F).adj⟩, rfl⟩
 
 end MorphismOfTopoi
+end Stacks

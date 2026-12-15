@@ -63,29 +63,29 @@ attribute [local instance 2000] HasDerivedCategory.standard in
 ([Stacks, Tag 06Y4]) and sheafify degreewise ([Stacks, Tag 08DV], [Stacks, Tag 05P0]). -/
 theorem exists_isKFlat_isQuasicoherent_model
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)))
     (hE : ∀ n : ℤ, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) n).obj
           E)) :
     ∃ F : CochainComplex (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) ℤ,
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) ℤ,
       Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-        (Y := (Spec A).zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj F) ∧
+        (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos) ((HomotopyCategory.quotient _ _).obj F) ∧
       (∀ n, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf (F.X n)) ∧
       Nonempty (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj F) ≅ E) := by
-  obtain ⟨M, ⟨eM⟩⟩ := StandardModel.exists_iso_mapDerivedCategory A E hE
+  obtain ⟨M, ⟨eM⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory A E hE
   obtain ⟨K, q, hK, hflat, hq, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage M)
   refine ⟨((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj K,
-    ⟨Stacks.TildeStalk.kFlatComplex_tilde A K hK, fun i ↦ (isFlat_tilde_iff_flat _).2 (hflat i)⟩,
+    ⟨Stacks.TildeStalk.kFlatComplex_tilde A K hK, fun i ↦ (AlgebraicGeometry.isFlat_tilde_iff_flat _).2 (hflat i)⟩,
     fun n ↦ inferInstanceAs ((tilde.functor A).obj (K.X n)).IsQuasicoherent, ⟨?_⟩⟩
   exact (DerivedCategory.quotientCompQhIso _).app _ ≪≫
     ((tilde.functor A).mapDerivedCategoryFactors.app K).symm ≪≫
     (tilde.functor A).mapDerivedCategory.mapIso
       (asIso (DerivedCategory.Q.map q) ≪≫ DerivedCategory.Q.objObjPreimageIso M) ≪≫ eM
 
-variable {A} {τ : CoveringTopology} (B : BigSite τ (Spec A))
+variable {A} {τ : AlgebraicGeometry.CoveringTopology} (B : BigSite τ (Spec A))
 
 attribute [local instance 2000] HasDerivedCategory.standard in
 /-- **[Stacks, Tag 070W] over an affine base: `Lf^*` carries `D_QCoh` into `D_Adeq`.** On a K-flat
@@ -94,10 +94,10 @@ adequate modules ([Stacks, Tag 06VK]), whose cohomology is adequate since adequa
 a weak Serre subcategory. -/
 theorem BigSite.isAdequate_homology_derivedZariskiPullback_of_affine
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)))
     (hE : ∀ n : ℤ, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) n).obj
           E)) (i : ℤ) :
     IsAdequate.{u, u} B ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)) i).obj
@@ -107,7 +107,7 @@ theorem BigSite.isAdequate_homology_derivedZariskiPullback_of_affine
     B.zariskiRingedToposHom
   have hc : IsIso (d.comparison.app ((HomotopyCategory.quotient _ _).obj F)) :=
     d.isIso_comparison _ hF
-  have hW : (adequate.{u, u} B).IsWeakSerreClass := adequate_isWeakSerreClass B
+  have hW : (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, u} B)) := adequate_isWeakSerreClass B
   have hX : ∀ n, IsAdequate.{u, u} B
       (((B.zariskiRingedToposHom.toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj F).X n) :=
@@ -132,10 +132,10 @@ by the comparison `f_*f^*F ⟶ Rf_*f^*F`, invertible because `f^*F` is a complex
 modules. -/
 theorem BigSite.isIso_derivedZariskiAdjunction_unit_app_of_affine
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)))
     (hE : ∀ n : ℤ, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) n).obj
           E)) :
     IsIso (B.derivedZariskiAdjunction.unit.app E) := by
   obtain ⟨F, hF, hFq, ⟨e⟩⟩ := exists_isKFlat_isQuasicoherent_model A E hE
@@ -147,16 +147,16 @@ theorem BigSite.isIso_derivedZariskiAdjunction_unit_app_of_affine
     f d M
   have hc : IsIso (d.comparison.app M) := d.isIso_comparison M hF
   have h₁ : IsIso ((NatTrans.mapHomologicalComplex
-      (RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F) := by
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F) := by
     have : ∀ n, IsIso (((NatTrans.mapHomologicalComplex
-        (RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F).f n) :=
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F).f n) :=
       fun n ↦ B.isIso_zariskiUnit_app _ (hFq n)
     exact HomologicalComplex.Hom.isIso_of_components _
   have h₂ : IsIso (DerivedCategory.Qh.map
       ((Stacks.Cohomology.DerivedPushforward.pullbackAdjPushforwardMapHomotopy f).unit.app M)) := by
     have : (Stacks.Cohomology.DerivedPushforward.pullbackAdjPushforwardMapHomotopy f).unit.app M =
         (HomotopyCategory.quotient _ _).map ((NatTrans.mapHomologicalComplex
-          (RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F) := rfl
+          (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit (ComplexShape.up ℤ)).app F) := rfl
     rw [this]
     exact @Functor.map_isIso _ _ _ _ _ _ DerivedCategory.Qh _
       (@Functor.map_isIso _ _ _ _ _ _ (HomotopyCategory.quotient _ _) _ h₁)

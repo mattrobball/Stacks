@@ -57,7 +57,7 @@ canonical isomorphisms of this library's making; it states no result of the sour
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -103,13 +103,13 @@ theorem derivedModulePushforwardCompToSheafIso_single (c : ℤ)
             (Sheaf (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}) c).map
           ((modulePushforwardCompToSheafIso f).inv.app A) :=
   Stacks.CounitGysinEdge.paste _ _ _ _ _ _ _ _ _ _ _
-    (Functor.mapDerivedCategorySingleFunctor_comp_app (modulePushforward f)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_comp_app (modulePushforward f)
       (_root_.SheafOfModules.toSheaf (structureSheafRing Y)) c A)
-    (Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app
       (modulePushforward f ⋙ _root_.SheafOfModules.toSheaf (structureSheafRing Y))
       (_root_.SheafOfModules.toSheaf (structureSheafRing X) ⋙ abelianPushforward f)
       (modulePushforwardCompToSheafIso f) c A)
-    (Functor.mapDerivedCategorySingleFunctor_comp_app
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_comp_app
       (_root_.SheafOfModules.toSheaf (structureSheafRing X)) (abelianPushforward f) c A)
     (Iso.hom_inv_id_app _ _)
     (Eq.trans ((DerivedCategory.singleFunctor

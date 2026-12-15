@@ -31,9 +31,10 @@ This is the algebra of the proof of Stacks 0DL5 at a geometric point `x̄` of `X
 * [Stacks Project, Lemma 76.54.5 (Tag 0DL5)](https://stacks.math.columbia.edu/tag/0DL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars StacksDraft.TorAmplitude
 
 namespace PseudoCoherence
@@ -113,3 +114,4 @@ theorem hasTorAmplitudeCanonical_restrictScalars_of_derivedFibre_of_le
 end PseudoCoherence
 
 end
+end Stacks

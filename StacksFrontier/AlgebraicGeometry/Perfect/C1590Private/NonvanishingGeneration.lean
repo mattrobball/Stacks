@@ -34,15 +34,17 @@ These are unregistered helpers.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Sections whose nonvanishing loci cover generate.** A finite family of global sections of an
 invertible module whose nonvanishing loci cover the scheme generates the module: over the
@@ -121,3 +123,4 @@ theorem mem_nonvanishingLocus_iso_iff {M N : Y.Modules} (e : M ≅ N) (s : Γ(M,
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

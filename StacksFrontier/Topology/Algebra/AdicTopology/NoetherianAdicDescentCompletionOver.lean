@@ -50,6 +50,7 @@ complete for the `J₀`-adic topology, is Noetherian by Stacks 05GH.
 * [Stacks Project, Tag 0GXQ](https://stacks.math.columbia.edu/tag/0GXQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -143,3 +144,4 @@ theorem isNoetherianAdic_of_faithfullyFlat [IsLinearTopology A A]
 end TopologicalRing.CompletionOver
 
 end
+end Stacks

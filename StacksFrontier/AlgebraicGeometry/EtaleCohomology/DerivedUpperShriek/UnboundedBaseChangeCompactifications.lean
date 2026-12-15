@@ -53,7 +53,7 @@ variable {X' X Y' Y : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
   [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace Y'] [QuasiSeparatedSpace Y']
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
-  (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
 
 omit [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace Y'] [QuasiSeparatedSpace Y'] in
 include sq in

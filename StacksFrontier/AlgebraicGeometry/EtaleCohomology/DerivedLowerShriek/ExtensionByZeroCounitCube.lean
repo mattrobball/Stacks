@@ -198,16 +198,16 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_left_hom_app {Y : Scheme.{u
         (etaleModuleDerivedInverseImagePlusIdIso Λ X).hom := by
     refine Localization.natTrans_ext DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso _)
       (fun K => ?_)
-    have F5 := Functor.mapDerivedCategoryPlusCompIsoh_compatible
+    have F5 := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible
       (etaleModuleInverseImageCompIso.{u, 0} Λ (𝟙 X) c).symm K
     have vι := etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh Λ X
       ((etaleModuleInverseImage.{u, 0} Λ c).mapHomotopyCategoryPlus.obj K)
     have nι := (etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.naturality
-      ((etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlusFactorsh.inv.app K)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ c)).inv.app K)
     simp only [Functor.id_map] at nι
-    have ht : (Functor.mapHomotopyCategoryPlusNatTrans
+    have ht : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (etaleModuleInverseImageCompIso.{u, 0} Λ (𝟙 X) c).symm.hom).app K =
-        (Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app
           ((etaleModuleInverseImage.{u, 0} Λ c).mapHomotopyCategoryPlus.obj K) := by
       apply (HomotopyCategory.Plus.ι _).map_injective
       change (NatTrans.mapHomotopyCategory
@@ -230,7 +230,7 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_left_hom_app {Y : Scheme.{u
       exact etaleModuleInverseImageCompIso_id_left_inv_app Λ c (K₀.X n)
     exact id_left_derived_chain _ _ _ _ _ _ _ _ _ F5 vι nι
       (congrArg (fun t => DerivedCategory.Plus.Qh.map t ≫
-        (etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlusFactorsh.inv.app K) ht)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ c)).inv.app K) ht)
   exact NatTrans.congr_app key N
 
 end IdComp

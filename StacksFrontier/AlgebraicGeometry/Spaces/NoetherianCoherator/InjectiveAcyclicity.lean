@@ -33,6 +33,7 @@ target, which is the form in which Stacks 09TM uses it.
 * `AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_of_injective`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,24 +41,25 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
   isGrothendieckAbelian_modules
 
 attribute [local instance 5000] modulePushforward_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Higher direct images of an injective quasi-coherent module on a Noetherian affine space
 vanish**, along any morphism to a quasi-compact quasi-separated algebraic space. -/
 theorem isZero_rightDerived_modulePushforward_of_injective_of_isAffine
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (W : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)]
     (hWN : IsNoetherian B S hS hZ (schemeSpace W).obj) {Y : AlgebraicSpaces B S hS}
     (g : schemeSpace W ⟶ Y) (hYqc : IsQuasiCompactSpace B S hS Y.obj)
@@ -85,14 +87,14 @@ theorem isZero_rightDerived_modulePushforward_of_injective_of_isAffine
         hWN J hJ)
   have := faithful_etaleModulePullback.{u, u} B S hS U c het hsurj
   have := etaleModulePullback_additive.{u, u} B S hS c het
-  refine (etaleModulePullback.{u, u} B S hS c het).isZero_of_isZero_obj_of_faithful ?_
+  refine (CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful (etaleModulePullback.{u, u} B S hS c het)) ?_
   exact IsZero.of_iso (hvan p)
     ((moduleHigherPushforwardEtaleBaseChangeIso B S hS _ _ g c sq het (p + 1)).app J.obj).symm
 
 /-- **Higher direct images of an injective quasi-coherent module on a Noetherian algebraic space
 vanish** along any morphism to a quasi-compact quasi-separated algebraic space (Stacks 09TL (2),
 for a quasi-compact target). -/
-theorem isZero_rightDerived_modulePushforward_of_injective (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isZero_rightDerived_modulePushforward_of_injective (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherian B S hS hZ X.obj) (f : X ⟶ Y)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (J : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) (hJ : Injective J) (p : ℕ) :
@@ -100,25 +102,25 @@ theorem isZero_rightDerived_modulePushforward_of_injective (hZ : B.Contains (⊤
   obtain ⟨W, j₀, hW, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX.1
   let j : schemeSpace W ⟶ X := ObjectProperty.homMk j₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
   have hWaff : IsAffineSpace B S hS (schemeSpace W).obj := isAffineSpace_yoneda B S hS W hW
   have hWN : IsNoetherian B S hS hZ (schemeSpace W).obj :=
     isNoetherian_of_isEtale_of_isAffineSpace B S hS hZ (schemeSpace
         W).property X.property j.hom het hWaff
       hX.2.2
-  have hWloc : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
+  have hWloc : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
     (exists_atlas_iff_forall_etale B S hS X.obj
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) X.property).mp hX.2.2 W j₀
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) X.property).mp hX.2.2 W j₀
       ((isEtale_iff_presheaf_of_yoneda B S hS j₀).1 het)
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hjqc : IsQuasiCompact B S hS j.hom :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.property hX.2.1 hWN.1 j.hom
   have hjqs : IsQuasiSeparated B S hS j.hom :=
     isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ (schemeSpace
         W).property hWN.2.1 j.hom
   have hqc : ∀ M : QuasicoherentSheaves.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite := fun M =>
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj)) := fun M =>
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS j hjqc hjqs M.obj M.property
   -- the retract of Stacks 09TJ
   have hinj := quasicoherentSheaves_enoughInjectives B S hS (schemeSpace W).obj (schemeSpace
@@ -143,9 +145,10 @@ theorem isZero_rightDerived_modulePushforward_of_injective (hZ : B.Contains (⊤
     (j ≫ f) hYqc hYqs P.J P.injective p
   have hpush := isZero_rightDerived_modulePushforward_obj_of_isEtale B S hS j het f P.J.obj hj0 p
     hjf
-  exact hpush.of_retract
-    (r.map (ObjectProperty.ι _ ⋙ (modulePushforward B S hS f).rightDerived (p + 1)))
+  exact (CategoryTheory.Limits.IsZero.of_retract hpush
+    (r.map (ObjectProperty.ι _ ⋙ (modulePushforward B S hS f).rightDerived (p + 1))))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

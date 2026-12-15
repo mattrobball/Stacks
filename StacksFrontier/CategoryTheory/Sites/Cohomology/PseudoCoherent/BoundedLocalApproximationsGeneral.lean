@@ -59,7 +59,7 @@ theorem isStrictlyPerfect_restrictComplexAlong_general {U V : C} (g : V ⟶ U)
     {P : CochainComplex (SheafOfModules.{w} (R.over U)) ℤ}
     (hP : IsStrictlyPerfect (R.over U) P) :
     IsStrictlyPerfect (R.over V) (restrictComplexAlongGeneral R g P) :=
-  _root_.SheafOfModules.isStrictlyPerfect_map (SheafOfModules.overMap.{w} R g)
+  isStrictlyPerfect_map (SheafOfModules.overMap.{w} R g)
     (SheafOfModules.overMapUnitIso (R := R) g) hP
 
 end Stacks.SheafOfModules

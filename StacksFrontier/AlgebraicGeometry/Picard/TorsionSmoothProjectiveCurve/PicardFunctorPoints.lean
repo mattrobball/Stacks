@@ -72,16 +72,16 @@ end Stacks.Picard
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-  (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
 
 include σ hσ hOiso in
 /-- **At a test scheme with trivial Picard group, `Pic(X_T) ⟶ Pic_{X/S}(T)` is bijective**: it is
 onto by [Stacks, Tag 0B9N], and its kernel is the image of `Pic(T) = 0` by
 [Stacks, Tag 0B9M]. -/
-theorem bijective_toPicardFunctorHom_of_subsingleton_overBase (T : BigFppfOver B S hS)
-    [Subsingleton (Stacks.Picard.ofScheme ((BigFppfOver.toScheme B S hS).obj T))] :
+theorem bijective_toPicardFunctorHom_of_subsingleton_overBase (T : AlgebraicGeometry.BigFppfOver B S hS)
+    [Subsingleton (Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))] :
     Function.Bijective (toPicardFunctorHom B hX hS f T) := by
   refine ⟨?_, surjective_toPicardFunctorHom B hX hS f σ hσ hOiso T⟩
   rw [injective_iff_map_eq_zero]
@@ -93,21 +93,21 @@ theorem bijective_toPicardFunctorHom_of_subsingleton_overBase (T : BigFppfOver B
   exact map_zero (Stacks.Picard.schemePullbackClassHom (baseChangeProj B hX hS f T))
 
 /-- **`Pic(X_T) ≃+ Pic_{X/S}(T)` at a test scheme `T` with trivial Picard group.** -/
-def picardAtAddEquivOfSubsingleton (T : BigFppfOver B S hS)
-    [Subsingleton (Stacks.Picard.ofScheme ((BigFppfOver.toScheme B S hS).obj T))] :
+def picardAtAddEquivOfSubsingleton (T : AlgebraicGeometry.BigFppfOver B S hS)
+    [Subsingleton (Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))] :
     picardAt B hX hS f T ≃+ (picardFunctor B hX hS f).obj (Opposite.op T) :=
   AddEquiv.ofBijective (toPicardFunctorHom B hX hS f T)
     (bijective_toPicardFunctorHom_of_subsingleton_overBase B hX hS f σ hσ hOiso T)
 
 /-- The isomorphism `picardAtAddEquivOfSubsingleton` is the map `toPicardFunctorHom`. -/
-@[simp] theorem picardAtAddEquivOfSubsingleton_apply (T : BigFppfOver B S hS)
-    [Subsingleton (Stacks.Picard.ofScheme ((BigFppfOver.toScheme B S hS).obj T))]
+@[simp] theorem picardAtAddEquivOfSubsingleton_apply (T : AlgebraicGeometry.BigFppfOver B S hS)
+    [Subsingleton (Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))]
     (x : picardAt B hX hS f T) :
     picardAtAddEquivOfSubsingleton B hX hS f σ hσ hOiso T x = toPicardFunctorHom B hX hS f T x :=
   rfl
 
 /-- The base `S` as the terminal `S`-scheme of the site. -/
-abbrev terminalTest : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
+abbrev terminalTest : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The base change `X ×_S S` of `X` along the identity of `S` is `X`. -/
 def baseChangeTerminalIso : baseChange B hX hS f (terminalTest B hS) ≅ X :=
@@ -121,7 +121,7 @@ isomorphism condition of [Stacks, Tag 0B9N], over a base `S` whose underlying sp
 def ofSchemeAddEquivPicardFunctorTerminal [DiscreteTopology S] :
     Stacks.Picard.ofScheme X ≃+ (picardFunctor B hX hS f).obj (Opposite.op (terminalTest B hS)) :=
   haveI : Subsingleton (Stacks.Picard.ofScheme
-      ((BigFppfOver.toScheme B S hS).obj (terminalTest B hS))) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (terminalTest B hS))) :=
     Stacks.Picard.subsingleton_ofScheme_of_discreteTopology S
   (Stacks.Picard.ofSchemeAddEquivOfIso (baseChangeTerminalIso B hX hS f)).trans
     (picardAtAddEquivOfSubsingleton B hX hS f σ hσ hOiso (terminalTest B hS))
@@ -137,8 +137,8 @@ theorem exists_section_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {Y 
 section Curve
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {hk : B.Contains (Spec (.of k))}
-  (g : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map g)]
-  [IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+  (g : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
 
 /-- **The Picard group of a smooth projective curve over an algebraically closed field is the
 group of `k`-points of its Picard functor**, `Pic(X) ≃+ Pic_{X/k}(Spec k)`.  A rational point
@@ -152,11 +152,11 @@ def ofSchemeAddEquivPicardFunctorOfCurve :
   haveI : CompactSpace (B.inclusion.obj (B.obj hX)) :=
     QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map g)
   haveI : Nonempty (B.inclusion.obj (B.obj hX)) :=
-    (inferInstance : IsIntegral (B.inclusion.obj (B.obj hX))).nonempty
+    (inferInstance : AlgebraicGeometry.IsIntegral (B.inclusion.obj (B.obj hX))).nonempty
   ofSchemeAddEquivPicardFunctorTerminal B hX hk g
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose
     (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose_spec
-    (fun U => isIso_c_baseChange_of_isCurve_of_section (B.inclusion.map g)
+    (fun U => AlgebraicGeometry.isIso_c_baseChange_of_isCurve_of_section (B.inclusion.map g)
       (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose
       (exists_section_of_isAlgClosed k (B.inclusion.map g)).choose_spec
       (B.inclusion.map U.hom))

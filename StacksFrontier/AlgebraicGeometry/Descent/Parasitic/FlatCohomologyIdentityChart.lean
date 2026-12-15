@@ -134,7 +134,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The object `(V ↪ X → S)` of the big fppf site over `S`** attached to an open `V` of the
 scheme `X` of an object `T`: the open read in the big fppf site of `X`, carried into the
@@ -143,29 +143,29 @@ localization at `T` by the equivalence of Stacks 06WI, and then read over `S`.
 This is the object over which the sections of `𝒢|_{X_Zar}` over `V` are taken: all three functors
 composing `objRestrict ⋙ restrictModule` are pushforwards of sheaves of modules, so the sections
 over `V` are the sections of `𝒢` over this object. -/
-public abbrev objOpensChart (V : (objScheme B S hS T).Opens) : BigFppfOver B S hS :=
-  (Over.forget T).obj ((objEquiv B S hS T).functor.obj
-    (opensObj B (objScheme B S hS T) (contains_objScheme B S hS T) V))
+public abbrev _root_.Stacks.AlgebraicGeometry.BigFppfOver.objOpensChart (V : (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).Opens) : Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+  (Over.forget T).obj ((Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T).functor.obj
+    (Stacks.AlgebraicGeometry.BigFppfOver.opensObj B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) V))
 
 /-- The identity chart `(⊤ ↪ X → S)` of the small Zariski site of the scheme `X` of `T`. -/
-public abbrev objTopChart : BigFppfOver B S hS := objOpensChart B S hS T ⊤
+public abbrev _root_.Stacks.AlgebraicGeometry.BigFppfOver.objTopChart : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.objOpensChart B S hS T ⊤
 
 /-- The identity chart is a final object of the localization of `(Sch/S)_fppf` at `T`: the open
 `⊤` of `X` is final in the big fppf site of `X`, and the equivalence of Stacks 06WI preserves
 final objects. -/
-public def isTerminal_objEquiv_opensObjTop :
-    IsTerminal ((objEquiv B S hS T).functor.obj
-      (opensObj B (objScheme B S hS T) (contains_objScheme B S hS T) ⊤)) :=
-  IsTerminal.isTerminalObj (objEquiv B S hS T).functor _
-    (isTerminalOpensObjTop B (objScheme B S hS T) (contains_objScheme B S hS T))
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.isTerminal_objEquiv_opensObjTop :
+    IsTerminal ((Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T).functor.obj
+      (Stacks.AlgebraicGeometry.BigFppfOver.opensObj B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) ⊤)) :=
+  IsTerminal.isTerminalObj (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv B S hS T).functor _
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
 
 /-- **The identity chart `(⊤ ↪ X → S)` is isomorphic to `T`.**  Both are final objects of the
 localization of `(Sch/S)_fppf` at `T`, so the unique morphisms between them are mutually inverse;
 the isomorphism of objects over `S` is the image of that one under
 `CategoryTheory.Over.forget`. -/
-public def objTopChartIso : objTopChart B S hS T ≅ T :=
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objTopChartIso : Stacks.AlgebraicGeometry.BigFppfOver.objTopChart B S hS T ≅ T :=
   (Over.forget T).mapIso
-    ((isTerminal_objEquiv_opensObjTop B S hS T).uniqueUpToIso Over.mkIdTerminal)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.isTerminal_objEquiv_opensObjTop B S hS T).uniqueUpToIso Over.mkIdTerminal)
 
 /-- **If the restriction of `φ` to the small Zariski site of the scheme `X` of `T` is an
 isomorphism, then `φ` is an isomorphism on sections over `T`.**
@@ -177,34 +177,34 @@ isomorphic to `T` by `AlgebraicGeometry.BigFppfOver.objTopChartIso`.
 Read at `T` of the form `U → S` with `U` flat and locally of finite presentation over `S`, this
 is the passage from the restricted form of clause (2) of [Stacks, Tag 0756] to the sectionwise
 hypothesis of `AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isIso_sections`. -/
-public theorem isIso_val_app_of_isIso_zariskiRestriction
-    {F G : SheafOfModules.{u} (structureSheaf B S hS)} (φ : F ⟶ G)
-    (hφ : IsIso ((restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      ((objRestrict B S hS T).map φ))) :
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_val_app_of_isIso_zariskiRestriction
+    {F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)} (φ : F ⟶ G)
+    (hφ : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map φ))) :
     IsIso (φ.val.app (op T)) := by
   have h₁ : Function.Bijective
-      (((restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-        ((objRestrict B S hS T).map φ)).val.app
-          (op (⊤ : (objScheme B S hS T).Opens))) :=
-    _root_.SheafOfModules.bijective_val_app_of_isIso _ hφ _
+      (((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map φ)).val.app
+          (op (⊤ : (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).Opens))) :=
+    Stacks.Root.SheafOfModules.bijective_val_app_of_isIso _ hφ _
   -- The sections of `φ|_{X_Zar}` over `⊤` are those of `φ` over the identity chart by unfolding
   -- three pushforwards and the equivalence of Stacks 06WI; the image object is named one functor
   -- at a time (`opensToBig`, `Over.iteratedSliceBackward`, `Over.forget`), since the unfolding in
   -- a single step exceeds the heartbeat budget.
   have h₂ : Function.Bijective
-      (((objRestrict B S hS T).map φ).val.app
-        (op ((opensToBig B (objScheme B S hS T) (contains_objScheme B S hS T)).obj ⊤))) := h₁
+      (((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map φ).val.app
+        (op ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).obj ⊤))) := h₁
   have h₃ : Function.Bijective
-      (((objRestrictFunctor B S hS T).map
-          ((SheafOfModules.overFunctor (structureSheaf B S hS) T).map φ)).val.app
-        (op ((opensToBig B (objScheme B S hS T) (contains_objScheme B S hS T)).obj ⊤))) := h₂
+      (((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T).map
+          ((SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T).map φ)).val.app
+        (op ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).obj ⊤))) := h₂
   have h₄ : Function.Bijective
-      (((SheafOfModules.overFunctor (structureSheaf B S hS) T).map φ).val.app
+      (((SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T).map φ).val.app
         (op ((Over.iteratedSliceBackward T).obj
-          ((opensToBig B (objScheme B S hS T) (contains_objScheme B S hS T)).obj ⊤)))) := h₃
-  have h₀ : Function.Bijective (φ.val.app (op (objTopChart B S hS T))) := h₄
+          ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).obj ⊤)))) := h₃
+  have h₀ : Function.Bijective (φ.val.app (op (Stacks.AlgebraicGeometry.BigFppfOver.objTopChart B S hS T))) := h₄
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    (Stacks.SheafOfModules.bijective_val_app_of_isoObj φ (objTopChartIso B S hS T) h₀)
+    (Stacks.SheafOfModules.bijective_val_app_of_isoObj φ (Stacks.AlgebraicGeometry.BigFppfOver.objTopChartIso B S hS T) h₀)
 
 end AlgebraicGeometry.BigFppfOver
 
@@ -230,28 +230,28 @@ identification of `H^p(U, ℱ)` with the small-site cohomology `H^p(U, 𝒢|_{U_
 [Stacks, Tag 03DW].  The hypothesis is supplied by clauses (1) and (2) of the source through
 `AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_zariskiComparisonMap`.  No
 `@[stacks 0756]` attribute is placed here. -/
-public theorem bigFppfCohomology_map_bijective_of_isIso_zariskiRestriction
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
-    [(AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
-    {F G : SheafOfModules.{u} (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)} (φ : F ⟶ G)
-    (hφ : ∀ Y : AlgebraicGeometry.BigFppfOver B S hS,
+public theorem _root_.Stacks.AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isIso_zariskiRestriction
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
+    {F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)} (φ : F ⟶ G)
+    (hφ : ∀ Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj Y).hom →
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom →
-      IsIso ((BigFppfOver.restrictModule B (BigFppfOver.objScheme B S hS Y)
-        (BigFppfOver.contains_objScheme B S hS Y)).map
-          ((BigFppfOver.objRestrict B S hS Y).map φ)))
-    (U : AlgebraicGeometry.BigFppfOver B S hS)
+      IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Y)).map
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS Y).map φ)))
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (hU : Flat ((Over.post B.inclusion).obj U).hom ∧
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom) (p : ℕ) :
     Function.Bijective
       (Stacks.Cohomology.LongExactSequence.map.{w}
-        ((SheafOfModules.toSheaf (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).map φ)
+        ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).map φ)
           p U) :=
-  bigFppfCohomology_map_bijective_of_isIso_sections B S hS φ
+  Stacks.AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isIso_sections B S hS φ
     (fun Y h₁ h₂ =>
-      BigFppfOver.isIso_val_app_of_isIso_zariskiRestriction B S hS Y φ (hφ Y h₁ h₂)) U hU p
+      Stacks.AlgebraicGeometry.BigFppfOver.isIso_val_app_of_isIso_zariskiRestriction B S hS Y φ (hφ Y h₁ h₂)) U hU p
 
 end AlgebraicGeometry
 

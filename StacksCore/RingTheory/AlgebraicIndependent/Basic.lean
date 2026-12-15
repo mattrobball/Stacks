@@ -7,6 +7,7 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 
 @[expose] public section
 
+namespace Stacks
 /-- The image of an algebraically independent set under an injective `R`-algebra
 homomorphism is algebraically independent. -/
 theorem AlgebraicIndepOn.image
@@ -19,3 +20,4 @@ theorem AlgebraicIndepOn.image
 @[simp] theorem algebraicIndependent_subtypeVal_iff
     (R : Type*) {A : Type*} [CommRing R] [CommRing A] [Algebra R A] (s : Set A) :
     AlgebraicIndependent R (Subtype.val : s → A) ↔ AlgebraicIndepOn R id s := Iff.rfl
+end Stacks

@@ -73,13 +73,13 @@ noncomputable def pullbackCommRingSheafIterateHom (O : Sheaf K CommRingCat.{w}) 
        CommRingCat.ofHom
          { toFun := id
            map_add' := fun x y ↦ Stacks.Sheaves.ToposPushforward.ringAddObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y
            map_mul' := fun x y ↦ Stacks.Sheaves.ToposPushforward.ringMulObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y
            map_zero' := Stacks.Sheaves.ToposPushforward.ringZeroObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
            map_one' := Stacks.Sheaves.ToposPushforward.ringOneObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) }
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) }
      naturality := fun _ _ _ ↦ rfl }⟩
 
 /-- The comparison in the other direction, again the identity on sections. -/
@@ -95,13 +95,13 @@ noncomputable def pullbackCommRingSheafIterateInv (O : Sheaf K CommRingCat.{w}) 
        CommRingCat.ofHom
          { toFun := id
            map_add' := fun x y ↦ (Stacks.Sheaves.ToposPushforward.ringAddObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y).symm
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y).symm
            map_mul' := fun x y ↦ (Stacks.Sheaves.ToposPushforward.ringMulObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y).symm
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y).symm
            map_zero' := (Stacks.Sheaves.ToposPushforward.ringZeroObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)).symm
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)).symm
            map_one' := (Stacks.Sheaves.ToposPushforward.ringOneObj_comp J₁ Φ₁
-             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)).symm }
+             (SheafOfModules.Tensor.ringSheaf O) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)).symm }
      naturality := fun _ _ _ ↦ rfl }⟩
 
 /-- **Transporting commutative ring operations along a composite is transporting them twice**,
@@ -165,19 +165,19 @@ variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 /-- The pair built from two lifted sections is the lift of the pair built from the sections. -/
 lemma down_prodObjMk_sheafCompose_uliftFunctor
     [J.HasSheafCompose uliftFunctor.{max u₁ v₁, w}] (X : Cᵒᵖ) {A B : Sheaf J (Type w)}
-    (x : (sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ Sheaf.sectionsFunctor J X).obj A)
-    (y : (sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ Sheaf.sectionsFunctor J X).obj B) :
+    (x : (sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj A)
+    (y : (sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj B) :
     ULift.down (CategoryTheory.Functor.prodObjMk
-        (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ Sheaf.sectionsFunctor J X) x y) =
-      CategoryTheory.Functor.prodObjMk (P := Sheaf.sectionsFunctor J X) x.down y.down :=
-  CategoryTheory.Functor.prodObjMk_ext (P := Sheaf.sectionsFunctor J X) (A := A) (B := B)
+        (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) x y) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X) x.down y.down :=
+  CategoryTheory.Functor.prodObjMk_ext (P := CategoryTheory.Sheaf.sectionsFunctor J X) (A := A) (B := B)
     ((congrArg ULift.down (CategoryTheory.Functor.map_fst_prodObjMk
-      (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ Sheaf.sectionsFunctor J X) x y)).trans
-        (CategoryTheory.Functor.map_fst_prodObjMk (P := Sheaf.sectionsFunctor J X)
+      (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) x y)).trans
+        (CategoryTheory.Functor.map_fst_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X)
           (A := A) (B := B) x.down y.down).symm)
     ((congrArg ULift.down (CategoryTheory.Functor.map_snd_prodObjMk
-      (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ Sheaf.sectionsFunctor J X) x y)).trans
-        (CategoryTheory.Functor.map_snd_prodObjMk (P := Sheaf.sectionsFunctor J X)
+      (P := sheafCompose J uliftFunctor.{max u₁ v₁, w} ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) x y)).trans
+        (CategoryTheory.Functor.map_snd_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X)
           (A := A) (B := B) x.down y.down).symm)
 
 variable [J.HasSheafCompose uliftFunctor.{max u₁ v₁, w}]
@@ -196,16 +196,16 @@ noncomputable def pullbackCommRingSheafULiftHom (O : Sheaf J CommRingCat.{w}) :
        CommRingCat.ofHom
          { toFun := id
            map_add' := fun x y ↦ congrArg ULift.up
-             ((congrArg ((Sheaf.sectionsFunctor J X).map
-                 (Sheaf.ringAddHom (SheafOfModules.Tensor.ringSheaf O)))
+             ((congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map
+                 (CategoryTheory.Sheaf.ringAddHom (SheafOfModules.Tensor.ringSheaf O)))
                (down_prodObjMk_sheafCompose_uliftFunctor J X x y)).trans
-               (Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) X
+               (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) X
                  x.down y.down))
            map_mul' := fun x y ↦ congrArg ULift.up
-             ((congrArg ((Sheaf.sectionsFunctor J X).map
-                 (Sheaf.ringMulHom (SheafOfModules.Tensor.ringSheaf O)))
+             ((congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map
+                 (CategoryTheory.Sheaf.ringMulHom (SheafOfModules.Tensor.ringSheaf O)))
                (down_prodObjMk_sheafCompose_uliftFunctor J X x y)).trans
-               (Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) X
+               (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) X
                  x.down y.down))
            map_zero' := rfl
            map_one' := rfl }

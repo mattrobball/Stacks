@@ -97,13 +97,15 @@ and `AlgebraicGeometry.Space.IsDecentSpace`.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -114,46 +116,46 @@ finite type over a field whose étale charts by affine schemes have finite fibre
 point — in particular a decent one — and whose point space is finite has locally quasi-finite
 structure morphism. This is condition (5). -/
 theorem locallyQuasiFiniteOverField_of_finitePoints (D : FiniteTypeOverField.{u})
-    (hα : HasFiniteChartFibersAtEveryPoint D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hα : HasFiniteChartFibersAtEveryPoint D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hfinite : D.FinitePoints) : D.LocallyQuasiFiniteOverField := by
   classical
-  have hpts : Finite (points D.B (Spec (.of D.k)) D.base_mem D.X.left) := hfinite
-  have hqc : IsQuasiCompactSpace D.B (Spec (.of D.k)) D.base_mem D.X.left :=
-    (isQuasiCompactSpace_iff_compactSpace_points D.B (Spec (.of D.k)) D.base_mem D.X.left
+  have hpts : Finite (points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left) := hfinite
+  have hqc : IsQuasiCompactSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left :=
+    (isQuasiCompactSpace_iff_compactSpace_points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left
       D.isAlgebraicSpace).2 inferInstance
   obtain ⟨U, φ, hU, hsurj, hetale⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover D.B (Spec (.of D.k))
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover D.B (AlgebraicGeometry.Spec (.of D.k))
       D.base_mem D.X.left D.isAlgebraicSpace).1 hqc
-  have hφ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme D.B (Spec (.of D.k)) D.base_mem)).presheaf φ := by
+  have hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem)).presheaf φ := by
     simpa using hetale U (𝟙 (yoneda.obj U))
-      (AlgebraicGeometry.Space.presheaf_etale_id D.B (Spec (.of D.k)) D.base_mem U)
-  have hUpts : Finite (points D.B (Spec (.of D.k)) D.base_mem (yoneda.obj U)) := by
+      (AlgebraicGeometry.Space.presheaf_etale_id D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem U)
+  have hUpts : Finite (points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem (yoneda.obj U)) := by
     refine Finite.of_finite_univ (Set.Finite.of_finite_fibers
-      (pointsMap D.B (Spec (.of D.k)) D.base_mem (yoneda.obj U) φ) (Set.toFinite _) ?_)
+      (pointsMap D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem (yoneda.obj U) φ) (Set.toFinite _) ?_)
     intro x _
     simpa using hα x U hU φ hφ
-  have hUfin : Finite ((BigFppfOver.toScheme D.B (Spec (.of D.k)) D.base_mem).obj U) :=
-    Finite.of_equiv _ (schemePointsHomeomorph D.B (Spec (.of D.k)) D.base_mem U).toEquiv
-  let T := BigFppfOver.toScheme D.B (Spec (.of D.k)) D.base_mem
-  let V : BigFppfOver D.B (Spec (.of D.k)) D.base_mem := Over.mk (𝟙 (D.B.obj D.base_mem))
+  have hUfin : Finite ((BigFppfOver.toScheme D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem).obj U) :=
+    Finite.of_equiv _ (schemePointsHomeomorph D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem U).toEquiv
+  let T := BigFppfOver.toScheme D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
+  let V : BigFppfOver D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem := Over.mk (𝟙 (D.B.obj D.base_mem))
   let h : U ⟶ V := baseChartMap D U φ
-  have hLft : LocallyOfFiniteType (T.map h) :=
+  have hLft : AlgebraicGeometry.LocallyOfFiniteType (T.map h) :=
     D.locallyOfFiniteType U V φ (𝟙 _) h hφ (etale_id_base D) (baseChartMap_commutes D U φ)
-  have hLqf : LocallyQuasiFinite (T.map h) :=
-    LocallyQuasiFinite.of_finite_preimage_singleton (T.map h) fun _ ↦ Set.toFinite _
-  refine (holdsOnEveryEtaleChart_iff_surjectiveChart D.B (Spec (.of D.k)) D.base_mem
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+  have hLqf : AlgebraicGeometry.LocallyQuasiFinite (T.map h) :=
+    AlgebraicGeometry.LocallyQuasiFinite.of_finite_preimage_singleton (T.map h) fun _ ↦ Set.toFinite _
+  refine (holdsOnEveryEtaleChart_iff_surjectiveChart D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
     D.isAlgebraicSpace
-    (isAlgebraicSpace_yoneda D.B (Spec (.of D.k)) D.base_mem V) D.X.hom).2
+    (isAlgebraicSpace_yoneda D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem V) D.X.hom).2
     ⟨U, V, φ, 𝟙 _, h, hφ, etale_id_base D, hsurj, baseChartMap_commutes D U φ, hLft, hLqf⟩
 
 /-- **Stacks 0ACA, condition (1) implies the others.** Condition (4): such an algebraic space
 has dimension zero. -/
 theorem zeroDimension_of_finitePoints (D : FiniteTypeOverField.{u})
-    (hα : HasFiniteChartFibersAtEveryPoint D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hα : HasFiniteChartFibersAtEveryPoint D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hfinite : D.FinitePoints) : D.ZeroDimension :=
   (zeroDimension_iff_locallyQuasiFinite D).2
     (locallyQuasiFiniteOverField_of_finitePoints D hα hfinite)
@@ -162,14 +164,14 @@ theorem zeroDimension_of_finitePoints (D : FiniteTypeOverField.{u})
 an algebraic space is discrete. -/
 @[ega "I 6.4.4" "(c') => (b)"]
 theorem discretePoints_of_finitePoints (D : FiniteTypeOverField.{u})
-    (hα : HasFiniteChartFibersAtEveryPoint D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hα : HasFiniteChartFibersAtEveryPoint D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hfinite : D.FinitePoints) : D.DiscretePoints :=
   (discretePoints_iff_zeroDimension D).2 (zeroDimension_of_finitePoints D hα hfinite)
 
 /-- **Stacks 0ACA, condition (1) implies the others.** Condition (3): the point space of such
 an algebraic space has Krull dimension zero. -/
 theorem zeroTopologicalDimension_of_finitePoints (D : FiniteTypeOverField.{u})
-    (hα : HasFiniteChartFibersAtEveryPoint D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hα : HasFiniteChartFibersAtEveryPoint D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hfinite : D.FinitePoints) : D.ZeroTopologicalDimension :=
   zeroTopologicalDimension_of_discretePoints D (discretePoints_of_finitePoints D hα hfinite)
 
@@ -183,10 +185,10 @@ Decency gives condition `(α)` of Stacks 03JX, finiteness of the fibre of every 
 chart above every point, which is what the argument consumes. -/
 @[stacks 0ACA "decent clause of the corrected statement: (1) implies the others"]
 theorem discretePoints_of_finitePoints_of_isDecentSpace (D : FiniteTypeOverField.{u})
-    (hdec : IsDecentSpace D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hdec : IsDecentSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hfinite : D.FinitePoints) : D.DiscretePoints :=
   discretePoints_of_finitePoints D
-    (hasFiniteChartFibersAtEveryPoint_of_isDecentSpace D.B (Spec (.of D.k)) D.base_mem hdec)
+    (hasFiniteChartFibersAtEveryPoint_of_isDecentSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem hdec)
     hfinite
 
 /-- **Stacks 0ACA, condition (3) implies condition (2) for a decent space.** The point space of
@@ -196,10 +198,10 @@ automatically. -/
 @[stacks 0ACA "corrected part (3) => (2): decency gives the Kolmogorov hypothesis, by 03K3"]
 theorem discretePoints_of_zeroTopologicalDimension_of_isDecentSpace
     (D : FiniteTypeOverField.{u})
-    (hdec : IsDecentSpace D.B (Spec (.of D.k)) D.base_mem D.X.left)
+    (hdec : IsDecentSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left)
     (hD : D.ZeroTopologicalDimension) : D.DiscretePoints :=
   discretePoints_of_zeroTopologicalDimension D
-    (t0Space_points_of_isDecentSpace D.B (Spec (.of D.k)) D.base_mem D.isAlgebraicSpace hdec) hD
+    (t0Space_points_of_isDecentSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.isAlgebraicSpace hdec) hD
 
 /-- **Stacks 0ACA, conditions (2), (4) and (5) are equivalent.** For a nonempty algebraic space
 locally of finite type over a field, with no separation hypothesis and no decency: the point
@@ -231,7 +233,7 @@ field, by `tfae_discretePoints_zeroDimension_locallyQuasiFinite`. Condition (3) 
 a separation hypothesis on `|X|`; see the implementation notes. -/
 @[stacks 0ACA "decent case: (2) <=> (3) <=> (4) <=> (5), the arrow out of (3) by 03K3"]
 theorem tfae_of_isDecentSpace (D : FiniteTypeOverField.{u})
-    (hdec : IsDecentSpace D.B (Spec (.of D.k)) D.base_mem D.X.left) :
+    (hdec : IsDecentSpace D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left) :
     [D.DiscretePoints, D.ZeroTopologicalDimension, D.ZeroDimension,
       D.LocallyQuasiFiniteOverField].TFAE := by
   tfae_have 1 → 2 := zeroTopologicalDimension_of_discretePoints D
@@ -245,3 +247,4 @@ end FiniteTypeOverField
 end AlgebraicGeometry.Space
 
 end
+end Stacks

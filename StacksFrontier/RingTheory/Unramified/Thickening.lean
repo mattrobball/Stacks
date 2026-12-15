@@ -150,13 +150,13 @@ agree on `P.ker`, whose `P.Ring`-action factors through `B` because `P.ker ^ 2 =
 universe u v w
 
 /-- The image of `K` in `P ⧸ J` has vanishing `n`-th power as soon as `K ^ n ≤ J`. -/
-private lemma Ideal.map_mk_pow_eq_bot_of_pow_le {P : Type*} [CommRing P] {J K : Ideal P} {n : ℕ}
+private lemma _root_.Stacks.Ideal.map_mk_pow_eq_bot_of_pow_le {P : Type*} [CommRing P] {J K : Ideal P} {n : ℕ}
     (h : K ^ n ≤ J) : K.map (Ideal.Quotient.mk J) ^ n = ⊥ := by
   rw [← Ideal.map_pow]
   exact le_bot_iff.1 ((Ideal.map_mono h).trans_eq (Ideal.map_quotient_self J))
 
 /-- The product of two elements of an ideal `I` with `I ^ 2 = ⊥` vanishes. -/
-private lemma Ideal.mul_eq_zero_of_pow_two_eq_bot {C : Type*} [CommRing C] {I : Ideal C}
+private lemma _root_.Stacks.Ideal.mul_eq_zero_of_pow_two_eq_bot {C : Type*} [CommRing C] {I : Ideal C}
     (hI : I ^ 2 = ⊥) {x y : C} (hx : x ∈ I) (hy : y ∈ I) : x * y = 0 := by
   have := Ideal.mul_mem_mul hx hy
   rwa [← pow_two, hI, Ideal.mem_bot] at this
@@ -172,7 +172,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι : Type*}
 /-- For a formally unramified `R → S` the map `d : J/J² → Ω[P⁄R] ⊗_P S` of the naive cotangent
 complex of a family of generators is surjective, its cokernel being `Ω[S⁄R] = 0`. In particular
 each basis element `1 ⊗ d(X j)` of `Ω[P⁄R] ⊗_P S` is `d g` for some `g ∈ J`. -/
-private lemma Algebra.Generators.exists_cotangentComplex_mk_eq [Algebra.FormallyUnramified R S]
+private lemma _root_.Stacks.Algebra.Generators.exists_cotangentComplex_mk_eq [Algebra.FormallyUnramified R S]
     (j : ι) :
     ∃ g : G.ker, G.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk g) =
       (1 : S) ⊗ₜ[G.toExtension.Ring] D R G.toExtension.Ring (X j) := by
@@ -191,7 +191,7 @@ class in `J/J²` mapping to the basis element `1 ⊗ d(X j)` of the cotangent sp
 differ on `x` exactly as they differ on the variable `X j`. This is the source's
 `β'(g) = β(g) + ∑ δ_i β(∂g/∂x_i)` in the case in which it is used, and it is Mathlib's homotopy
 identity `Algebra.Extension.Cotangent.map_sub_map` evaluated at the class of `x`. -/
-private lemma Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq (hI : I ^ 2 = ⊥)
+private lemma _root_.Stacks.Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq (hI : I ^ 2 = ⊥)
     (hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S))
     (hβ' : (Ideal.Quotient.mkₐ R I).comp β' = a.comp (IsScalarTower.toAlgHom R G.Ring S))
     (x : G.toExtension.ker) (j : ι)
@@ -216,33 +216,33 @@ private lemma Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq (hI : I ^ 
     Algebra.Extension.Cotangent.mk_eq_mk_iff_sub_mem, hker, Ideal.mem_bot, sub_eq_zero] at key
 
 /-- A family of lifts of the values `a (G.val j)` of `a` on the generators defines a lift of `a`. -/
-private lemma Algebra.Generators.mkₐ_comp_aeval (d : ι → A)
+private lemma _root_.Stacks.Algebra.Generators.mkₐ_comp_aeval (d : ι → A)
     (hd : ∀ j, Ideal.Quotient.mk I (d j) = a (G.val j)) :
     (Ideal.Quotient.mkₐ R I).comp (aeval (R := R) d) =
       a.comp (IsScalarTower.toAlgHom R G.Ring S) :=
   MvPolynomial.algHom_ext fun j => by simpa using hd j
 
 /-- A lift of `a : S →ₐ[R] A ⧸ I` through a family of generators maps `J` into `I`. -/
-private lemma Algebra.Generators.lift_mem_of_mem_ker
+private lemma _root_.Stacks.Algebra.Generators.lift_mem_of_mem_ker
     (hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S))
     {p : G.Ring} (hp : p ∈ G.ker) : β p ∈ I := by
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.mkₐ_eq_mk R I, ← AlgHom.comp_apply, hβ]
   simp [show algebraMap G.Ring S p = 0 from hp]
 
 /-- A lift of `a : S →ₐ[R] A ⧸ I` kills `J²` when `I ^ 2 = 0`, since it maps `J` into `I`. -/
-private lemma Algebra.Generators.ker_sq_le_ker (hI : I ^ 2 = ⊥)
+private lemma _root_.Stacks.Algebra.Generators.ker_sq_le_ker (hI : I ^ 2 = ⊥)
     (hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S)) :
     G.ker ^ 2 ≤ RingHom.ker (β : G.Ring →+* A) := by
   rw [pow_two, Ideal.mul_le]
   intro p hp q hq
   rw [RingHom.mem_ker, map_mul]
-  exact Ideal.mul_eq_zero_of_pow_two_eq_bot hI (G.lift_mem_of_mem_ker a β hβ hp)
-    (G.lift_mem_of_mem_ker a β hβ hq)
+  exact Stacks.Ideal.mul_eq_zero_of_pow_two_eq_bot hI ((Stacks.Algebra.Generators.lift_mem_of_mem_ker G a β hβ hp))
+    ((Stacks.Algebra.Generators.lift_mem_of_mem_ker G a β hβ hq))
 
 /-- **Existence half of the universal property.** Given elements `g j ∈ J` splitting the cotangent
 complex, every `a : S →ₐ[R] A ⧸ I` with `I ^ 2 = 0` has a lift `β` through the generators with
 `β (g j) = 0` for all `j`: take any lift `β₀` and correct it by `X j ↦ β₀ (X j) - β₀ (g j)`. -/
-private lemma Algebra.Generators.exists_lift_apply_eq_zero (hI : I ^ 2 = ⊥) (g : ι → G.ker)
+private lemma _root_.Stacks.Algebra.Generators.exists_lift_apply_eq_zero (hI : I ^ 2 = ⊥) (g : ι → G.ker)
     (hg : ∀ j, G.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk (g j)) =
       (1 : S) ⊗ₜ[G.toExtension.Ring] D R G.toExtension.Ring (X j)) :
     ∃ β : G.Ring →ₐ[R] A,
@@ -251,20 +251,20 @@ private lemma Algebra.Generators.exists_lift_apply_eq_zero (hI : I ^ 2 = ⊥) (g
   choose c hc using fun j : ι => Ideal.Quotient.mk_surjective (a (G.val j))
   let β₀ : G.Ring →ₐ[R] A := aeval c
   have hβ₀ : (Ideal.Quotient.mkₐ R I).comp β₀ = a.comp (IsScalarTower.toAlgHom R G.Ring S) :=
-    G.mkₐ_comp_aeval a c hc
+    (Stacks.Algebra.Generators.mkₐ_comp_aeval G a c hc)
   let β : G.Ring →ₐ[R] A := aeval fun j => c j - β₀ (g j : G.Ring)
   have hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S) :=
-    G.mkₐ_comp_aeval a _ fun j => by
+    (Stacks.Algebra.Generators.mkₐ_comp_aeval G a _) fun j => by
       rw [map_sub, Ideal.Quotient.eq_zero_iff_mem.2
-        (G.lift_mem_of_mem_ker a β₀ hβ₀ (g j).property), sub_zero, hc]
+        ((Stacks.Algebra.Generators.lift_mem_of_mem_ker G a β₀ hβ₀ (g j).property)), sub_zero, hc]
   refine ⟨β, hβ, fun j => ?_⟩
   have hX : β (X j) - β₀ (X j) = -β₀ (g j : G.Ring) := by simp [β, β₀]
-  linear_combination G.sub_eq_sub_of_cotangentComplex_mk_eq a β β₀ hI hβ hβ₀ (g j) j (hg j) + hX
+  linear_combination (Stacks.Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq G) a β β₀ hI hβ hβ₀ (g j) j (hg j) + hX
 
 /-- **Uniqueness half of the universal property.** Two lifts of `a : S →ₐ[R] A ⧸ I` through a
 family of generators that both kill elements `g j ∈ J` splitting the cotangent complex are equal:
 they agree on `g j`, hence on the variable `X j`, hence everywhere. -/
-private lemma Algebra.Generators.lift_eq_of_apply_eq_zero (hI : I ^ 2 = ⊥)
+private lemma _root_.Stacks.Algebra.Generators.lift_eq_of_apply_eq_zero (hI : I ^ 2 = ⊥)
     (hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S))
     (hβ' : (Ideal.Quotient.mkₐ R I).comp β' = a.comp (IsScalarTower.toAlgHom R G.Ring S))
     (g : ι → G.ker)
@@ -272,7 +272,7 @@ private lemma Algebra.Generators.lift_eq_of_apply_eq_zero (hI : I ^ 2 = ⊥)
       (1 : S) ⊗ₜ[G.toExtension.Ring] D R G.toExtension.Ring (X j))
     (hβg : ∀ j, β (g j : G.Ring) = 0) (hβ'g : ∀ j, β' (g j : G.Ring) = 0) : β = β' :=
   MvPolynomial.algHom_ext fun j => by
-    have h := G.sub_eq_sub_of_cotangentComplex_mk_eq a β β' hI hβ hβ' (g j) j (hg j)
+    have h := (Stacks.Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq G a β β' hI hβ hβ' (g j) j (hg j))
     rw [hβg j, hβ'g j] at h
     linear_combination -h
 
@@ -286,7 +286,7 @@ structure whose data is exactly a surjection onto `S` of `R`-algebras). The sour
 encoded by `A` being an `R`-algebra — its `b : R → A` is `algebraMap R A` — and `a` being an
 `R`-algebra map, so that commutativity of the square is `a`'s `R`-linearity. The test algebra
 lives in a universe of its own; see the module docstring."]
-theorem Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUnique_lift
+theorem _root_.Stacks.Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUnique_lift
     (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FormallyUnramified R S] :
     ∃ P : Algebra.Extension.{max u v} R S, P.ker ^ 2 = ⊥ ∧
@@ -295,7 +295,7 @@ theorem Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUniq
           (Ideal.Quotient.mkₐ R I).comp a' = a.comp (IsScalarTower.toAlgHom R P.Ring S) := by
   classical
   let G : Algebra.Generators R S S := Algebra.Generators.self R S
-  choose g hg using G.exists_cotangentComplex_mk_eq
+  choose g hg using (Stacks.Algebra.Generators.exists_cotangentComplex_mk_eq G)
   let J' : Ideal G.Ring := G.ker ^ 2 ⊔ Ideal.span (Set.range fun j => (g j : G.Ring))
   have hgJ' : ∀ j, (g j : G.Ring) ∈ J' := fun j =>
     Ideal.mem_sup_right (Ideal.subset_span ⟨j, rfl⟩)
@@ -308,11 +308,11 @@ theorem Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUniq
     exact ⟨Ideal.Quotient.mk J' p, hp⟩
   have hkerf : RingHom.ker (f : (G.Ring ⧸ J') →+* S) ^ 2 = ⊥ :=
     Ideal.ker_quotient_lift (algebraMap G.Ring S) hJ'le ▸
-      Ideal.map_mk_pow_eq_bot_of_pow_le (le_sup_left : G.ker ^ 2 ≤ J')
+      Stacks.Ideal.map_mk_pow_eq_bot_of_pow_le (le_sup_left : G.ker ^ 2 ≤ J')
   refine ⟨.ofSurjective f hfsurj, hkerf, ?_⟩
   intro A _ _ I hI a
-  obtain ⟨β, hβ, hβg⟩ := G.exists_lift_apply_eq_zero a hI g hg
-  have hker : J' ≤ RingHom.ker (β : G.Ring →+* A) := sup_le (G.ker_sq_le_ker a β hI hβ)
+  obtain ⟨β, hβ, hβg⟩ := (Stacks.Algebra.Generators.exists_lift_apply_eq_zero G a hI g hg)
+  have hker : J' ≤ RingHom.ker (β : G.Ring →+* A) := sup_le ((Stacks.Algebra.Generators.ker_sq_le_ker G a β hI hβ))
     (Ideal.span_le.2 <| by rintro _ ⟨j, rfl⟩; exact hβg j)
   let mkQ : G.Ring →ₐ[R] (Algebra.Extension.ofSurjective f hfsurj).Ring := Ideal.Quotient.mkₐ R J'
   refine ⟨Ideal.Quotient.liftₐ J' β fun _ hp => hker hp, ?_, ?_⟩
@@ -325,7 +325,7 @@ theorem Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUniq
     have hγg : ∀ j : S, (a''.comp mkQ) (g j : G.Ring) = 0 := fun j => by
       rw [AlgHom.comp_apply, show mkQ (g j : G.Ring) = 0 from
         Ideal.Quotient.eq_zero_iff_mem.2 (hgJ' j), map_zero]
-    have heq := G.lift_eq_of_apply_eq_zero a _ β hI hγ hβ g hg hγg hβg
+    have heq := (Stacks.Algebra.Generators.lift_eq_of_apply_eq_zero G a _ β hI hγ hβ g hg hγg hβg)
     refine AlgHom.ext fun x => ?_
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact congr($heq p)
@@ -340,7 +340,7 @@ uniquely through it: for every `R`-algebra `A`, every ideal `I ⊆ A` with `I ^ 
 `R`-algebra map `a : S → A ⧸ I`, there is a unique `R`-algebra map `a' : P.Ring → A` with
 `P.Ring → A → A ⧸ I` equal to `P.Ring → S → A ⧸ I`. Two such surjections are related by a unique
 isomorphism, whence the definite article. -/
-structure Extension.IsUniversalFirstOrderThickening {R : Type u} {S : Type v} [CommRing R]
+structure _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] (P : Extension.{w} R S) : Prop where
   /-- The kernel of the universal first order thickening is an ideal of square zero. -/
   ker_sq_eq_bot : P.ker ^ 2 = ⊥
@@ -365,14 +365,14 @@ whose data is exactly a surjection of `R`-algebras onto `S`; the surjection is
 `algebraMap S'.Ring S`. Only determined up to unique isomorphism, so defined by choosing one of
 the thickenings produced by Tag 04EB and used only through
 `Algebra.FormallyUnramified.isUniversalFirstOrderThickening`. See the module docstring."]
-noncomputable def universalFirstOrderThickening : Extension.{max u v} R S :=
-  (exists_extension_ker_sq_eq_bot_and_existsUnique_lift.{u, v, max u v} R S).choose
+noncomputable def _root_.Stacks.Algebra.FormallyUnramified.universalFirstOrderThickening : Extension.{max u v} R S :=
+  (Stacks.Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUnique_lift.{u, v, max u v} R S).choose
 
 /-- The universal first order thickening of `S` over `R` has square-zero kernel and lifts every
 square-zero situation over `S` uniquely. -/
-theorem isUniversalFirstOrderThickening :
-    (universalFirstOrderThickening R S).IsUniversalFirstOrderThickening :=
-  have h := (exists_extension_ker_sq_eq_bot_and_existsUnique_lift.{u, v, max u v} R S).choose_spec
+theorem _root_.Stacks.Algebra.FormallyUnramified.isUniversalFirstOrderThickening :
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Stacks.Algebra.FormallyUnramified.universalFirstOrderThickening R S)) :=
+  have h := (Stacks.Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUnique_lift.{u, v, max u v} R S).choose_spec
   ⟨h.1, h.2⟩
 
 /-- The **conormal module** `C_{S/R}` of a formally unramified ring map `R → S`: the kernel of
@@ -382,8 +382,8 @@ lives. -/
 @[stacks 04EC "Part (2). The kernel of `algebraMap S'.Ring S` seen as an `S`-module is
 `Algebra.Extension.Cotangent`, the quotient of the kernel by its square — equal to the kernel
 because the square is zero, and the object on which `S` acts. See the module docstring."]
-abbrev conormal : Type (max u v) :=
-  (universalFirstOrderThickening R S).Cotangent
+abbrev _root_.Stacks.Algebra.FormallyUnramified.conormal : Type (max u v) :=
+  (Stacks.Algebra.FormallyUnramified.universalFirstOrderThickening R S).Cotangent
 
 end FormallyUnramified
 
@@ -393,7 +393,7 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
   {P Q : Extension.{w} R S}
 
 /-- A hom of extensions `P → Q` lifts `S ≃ Q.Ring ⧸ Q.ker` along `P.Ring → S`. -/
-private lemma mkₐ_comp_toAlgHom (f : P.Hom Q) :
+private lemma _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.mkₐ_comp_toAlgHom (f : P.Hom Q) :
     (Ideal.Quotient.mkₐ R (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S))).comp f.toAlgHom =
       (Ideal.quotientKerAlgEquivOfSurjective (f := IsScalarTower.toAlgHom R Q.Ring S)
         Q.algebraMap_surjective).symm.toAlgHom.comp (IsScalarTower.toAlgHom R P.Ring S) := by
@@ -404,18 +404,18 @@ private lemma mkₐ_comp_toAlgHom (f : P.Hom Q) :
 
 /-- Out of a universal first order thickening there is at most one hom of extensions into an
 extension with square-zero kernel. -/
-theorem hom_ext (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = ⊥)
+theorem _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.hom_ext (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) (hQ : Q.ker ^ 2 = ⊥)
     (f g : P.Hom Q) : f = g := by
   have h := (hP.existsUnique_lift (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S)) hQ
     (Ideal.quotientKerAlgEquivOfSurjective
     (f := IsScalarTower.toAlgHom R Q.Ring S) Q.algebraMap_surjective).symm.toAlgHom).unique
-      (mkₐ_comp_toAlgHom f) (mkₐ_comp_toAlgHom g)
+      (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.mkₐ_comp_toAlgHom f) (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.mkₐ_comp_toAlgHom g)
   ext x
   exact AlgHom.congr_fun h x
 
 /-- Out of a universal first order thickening there is a hom of extensions into every extension
 with square-zero kernel. -/
-theorem nonempty_hom (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = ⊥) :
+theorem _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.nonempty_hom (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) (hQ : Q.ker ^ 2 = ⊥) :
     Nonempty (P.Hom Q) := by
   obtain ⟨a', ha', -⟩ := hP.existsUnique_lift (RingHom.ker (IsScalarTower.toAlgHom R Q.Ring S)) hQ
     (Ideal.quotientKerAlgEquivOfSurjective
@@ -428,8 +428,8 @@ theorem nonempty_hom (hP : P.IsUniversalFirstOrderThickening) (hQ : Q.ker ^ 2 = 
 
 /-- Two universal first order thickenings of `S` over `R` have isomorphic kernels: their
 cotangent modules, the conormal modules they define, are isomorphic as `S`-modules. -/
-noncomputable def cotangentEquiv (hP : P.IsUniversalFirstOrderThickening)
-    (hQ : Q.IsUniversalFirstOrderThickening) : P.Cotangent ≃ₗ[S] Q.Cotangent :=
+noncomputable def _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.cotangentEquiv (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
+    (hQ : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening Q)) : P.Cotangent ≃ₗ[S] Q.Cotangent :=
   let f := (hP.nonempty_hom hQ.ker_sq_eq_bot).some
   let g := (hQ.nonempty_hom hP.ker_sq_eq_bot).some
   LinearEquiv.ofLinearMap (Cotangent.map f) (Cotangent.map g)
@@ -451,7 +451,7 @@ section Localization
 /-- Two `S`-algebra maps out of a localization `R'` of `R` are equal as soon as they agree on the
 image of `R`. This is `IsLocalization.algHom_ext` for an `S` that is a base of `R'` only, and not
 of `R`. -/
-private lemma IsLocalization.algHom_ext' {R R' S E : Type*} [CommSemiring R] [CommSemiring R']
+private lemma _root_.Stacks.IsLocalization.algHom_ext' {R R' S E : Type*} [CommSemiring R] [CommSemiring R']
     [CommSemiring S] [CommSemiring E] [Algebra R R'] (T : Submonoid R) [IsLocalization T R']
     [Algebra S R'] [Algebra S E] {y z : R' →ₐ[S] E}
     (h : ∀ x : R, y (algebraMap R R' x) = z (algebraMap R R' x)) : y = z :=
@@ -463,7 +463,7 @@ compatible with `R → S`. Then the kernel of `h` is the extension of the kernel
 `IsLocalization.ker_map` with its canonical `IsLocalization.map` replaced by an arbitrary
 compatible map, the two agreeing because a ring map out of a localization is determined by its
 restriction. -/
-private lemma IsLocalization.ker_eq_map_ker {R S : Type*} [CommSemiring R] [CommSemiring S]
+private lemma _root_.Stacks.IsLocalization.ker_eq_map_ker {R S : Type*} [CommSemiring R] [CommSemiring S]
     [Algebra R S] (hsurj : Function.Surjective (algebraMap R S)) (N : Submonoid S)
     {Rₙ : Type*} [CommSemiring Rₙ] [Algebra R Rₙ]
     [IsLocalization (N.comap (algebraMap R S)) Rₙ]
@@ -484,12 +484,12 @@ square-zero situation over `Sₙ`. An `Rₘ`-algebra map `y : Q.Ring → D` lift
 restriction `b : P.Ring → D` lifts the square-zero situation over `S` obtained from `a` along
 `S → Sₙ`. Both conditions say that `b` and `a ∘ (S → Sₙ) ∘ φ` agree modulo `I`, the first because
 a map out of the localization `Q.Ring` is determined on the image of `P.Ring`. -/
-private lemma Algebra.Extension.isLift_iff_of_isLocalization {R S : Type*} [CommRing R]
-    [CommRing S] [Algebra R S] {P : Extension.{w} R S} (N : Submonoid S)
+private lemma _root_.Stacks.Algebra.Extension.isLift_iff_of_isLocalization {R S : Type*} [CommRing R]
+    [CommRing S] [Algebra R S] {P : _root_.Algebra.Extension.{w} R S} (N : Submonoid S)
     {Rₘ : Type*} [CommRing Rₘ] [Algebra R Rₘ]
     {Sₙ : Type*} [CommRing Sₙ] [Algebra S Sₙ]
     [Algebra R Sₙ] [IsScalarTower R S Sₙ] [Algebra Rₘ Sₙ] [IsScalarTower R Rₘ Sₙ]
-    {Q : Extension.{w} Rₘ Sₙ} [Algebra P.Ring Q.Ring]
+    {Q : _root_.Algebra.Extension.{w} Rₘ Sₙ} [Algebra P.Ring Q.Ring]
     [IsLocalization (N.comap (algebraMap P.Ring S)) Q.Ring]
     (hQS : ∀ x : P.Ring, algebraMap Q.Ring Sₙ (algebraMap P.Ring Q.Ring x)
       = algebraMap S Sₙ (algebraMap P.Ring S x))
@@ -506,7 +506,7 @@ private lemma Algebra.Extension.isLift_iff_of_isLocalization {R S : Type*} [Comm
     simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, IsScalarTower.coe_toAlgHom'] at hx ⊢
     rw [hb x, hx, hQS x]
     rfl
-  · refine fun h => IsLocalization.algHom_ext' (N.comap (algebraMap P.Ring S)) fun x => ?_
+  · refine fun h => Stacks.IsLocalization.algHom_ext' (N.comap (algebraMap P.Ring S)) fun x => ?_
     have hx := DFunLike.congr_fun h x
     simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, IsScalarTower.coe_toAlgHom',
       AlgHom.coe_restrictScalars'] at hx ⊢
@@ -527,22 +527,22 @@ by `algebraMap_comp`, because Mathlib's `Algebra.Extension.localization` does no
 base. The `In particular` on conormal modules is the ideal equation,
 `Algebra.idealMap_isLocalizedModule` supplying the rest. That `φ⁻¹(N)` is multiplicative is
 `Submonoid.comap`. See the module docstring."]
-theorem Algebra.Extension.IsUniversalFirstOrderThickening.localization {A : Type u} {B : Type v}
+theorem _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.localization {A : Type u} {B : Type v}
     [CommRing A] [CommRing B] [Algebra A B]
-    {P : Extension.{w} A B} (hP : P.IsUniversalFirstOrderThickening)
+    {P : _root_.Algebra.Extension.{w} A B} (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
     (M : Submonoid A) (N : Submonoid B)
     {Aₘ : Type*} [CommRing Aₘ] [Algebra A Aₘ] [IsLocalization M Aₘ]
     {Bₙ : Type*} [CommRing Bₙ] [Algebra B Bₙ] [IsLocalization N Bₙ]
     [Algebra A Bₙ] [IsScalarTower A B Bₙ] [Algebra Aₘ Bₙ] [IsScalarTower A Aₘ Bₙ]
-    (Q : Extension.{w} Aₘ Bₙ) [Algebra P.Ring Q.Ring] [IsScalarTower A P.Ring Q.Ring]
+    (Q : _root_.Algebra.Extension.{w} Aₘ Bₙ) [Algebra P.Ring Q.Ring] [IsScalarTower A P.Ring Q.Ring]
     [IsLocalization (N.comap (algebraMap P.Ring B)) Q.Ring]
     (algebraMap_comp : (algebraMap Q.Ring Bₙ).comp (algebraMap P.Ring Q.Ring)
       = (algebraMap B Bₙ).comp (algebraMap P.Ring B)) :
-    Q.IsUniversalFirstOrderThickening ∧ Q.ker = P.ker.map (algebraMap P.Ring Q.Ring) := by
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening Q) ∧ Q.ker = P.ker.map (algebraMap P.Ring Q.Ring) := by
   have hQB (x : P.Ring) : algebraMap Q.Ring Bₙ (algebraMap P.Ring Q.Ring x)
       = algebraMap B Bₙ (algebraMap P.Ring B x) := congr($algebraMap_comp x)
   have hker : Q.ker = P.ker.map (algebraMap P.Ring Q.Ring) :=
-    IsLocalization.ker_eq_map_ker P.algebraMap_surjective N _ algebraMap_comp
+    Stacks.IsLocalization.ker_eq_map_ker P.algebraMap_surjective N _ algebraMap_comp
   refine ⟨⟨?_, ?_⟩, hker⟩
   · rw [hker, ← Ideal.map_pow, hP.ker_sq_eq_bot, Ideal.map_bot]
   · intro D _ _ I hI a
@@ -555,11 +555,11 @@ theorem Algebra.Extension.IsUniversalFirstOrderThickening.localization {A : Type
         rw [show Ideal.Quotient.mk I (b t) = _ from DFunLike.congr_fun hb (t : P.Ring)]
         exact (IsLocalization.map_units Bₙ (⟨algebraMap P.Ring B t, t.property⟩ : N)).map a
     refine ⟨(IsLocalization.liftAlgHom hunit).extendScalarsOfIsLocalization Aₘ M,
-      (Extension.isLift_iff_of_isLocalization N hQB a _ b fun x =>
+      (Stacks.Algebra.Extension.isLift_iff_of_isLocalization N hQB a _ b fun x =>
         (IsLocalization.lift_eq hunit x).symm).2 hb, fun y hy => ?_⟩
     have hres := hbuniq ((y.restrictScalars A).comp (IsScalarTower.toAlgHom A P.Ring Q.Ring))
-      ((Extension.isLift_iff_of_isLocalization N hQB a y _ fun _ => rfl).1 hy)
-    exact IsLocalization.algHom_ext' (N.comap (algebraMap P.Ring B)) fun x =>
+      ((Stacks.Algebra.Extension.isLift_iff_of_isLocalization N hQB a y _ fun _ => rfl).1 hy)
+    exact Stacks.IsLocalization.algHom_ext' (N.comap (algebraMap P.Ring B)) fun x =>
       (DFunLike.congr_fun hres x).trans (IsLocalization.lift_eq hunit x).symm
 
 end Localization
@@ -636,7 +636,7 @@ universes of the statement is needed.
 
 namespace Stacks.Unramified.ThickeningDifferentials
 
-open Algebra Algebra.Extension
+open _root_.Algebra _root_.Algebra.Extension
 
 open scoped TensorProduct
 
@@ -656,7 +656,7 @@ private lemma exists_algHom_comp_eq {T : Type*} [CommRing T] [Algebra A T] (φ :
     RingHom.liftOfRightInverse_comp_apply (algebraMap P.Ring B) P.σ P.algebraMap_σ _⟩
 
 /-- The image of `ker (P.Ring → B)` under a ring map has square zero. -/
-private lemma map_ker_pow_two_eq_bot (hP : P.IsUniversalFirstOrderThickening) {C : Type*}
+private lemma map_ker_pow_two_eq_bot (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) {C : Type*}
     [CommRing C] (g : P.Ring →+* C) : Ideal.map g P.ker ^ 2 = ⊥ := by
   rw [← Ideal.map_pow, hP.ker_sq_eq_bot, Ideal.map_bot]
 
@@ -672,7 +672,7 @@ private lemma sub_mem_of_mkₐ_comp_eq {C : Type*} [CommRing C] [Algebra A C] {I
 /-- One step towards formal unramifiedness of the universal first order thickening: if two
 `A`-algebra maps `g₁ g₂ : B' → C` agree modulo a square-zero ideal `I`, then they agree modulo
 `𝔮 · I`, where `𝔮` is the ideal generated by the image of `ker (B' → B)` under `g₁`. -/
-private lemma sub_mem_map_ker_mul (hP : P.IsUniversalFirstOrderThickening) {C : Type w}
+private lemma sub_mem_map_ker_mul (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) {C : Type w}
     [CommRing C] [Algebra A C] {I : Ideal C} (hI : I ^ 2 = ⊥) (g₁ g₂ : P.Ring →ₐ[A] C)
     (h : ∀ x, g₁ x - g₂ x ∈ I) (x : P.Ring) :
     g₁ x - g₂ x ∈ Ideal.map (g₁ : P.Ring →+* C) P.ker * I := by
@@ -724,7 +724,7 @@ private lemma sub_mem_map_ker_mul (hP : P.IsUniversalFirstOrderThickening) {C : 
 
 /-- **The first half of Stacks 04EF.** The universal first order thickening `B' → B` of `B` over
 `A` has `B'` formally unramified over `A`. -/
-private lemma formallyUnramified (hP : P.IsUniversalFirstOrderThickening) :
+private lemma formallyUnramified (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     FormallyUnramified A P.Ring := by
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro C _ _ I hI g₁ g₂ hg
@@ -757,7 +757,7 @@ The derivation is read off from the second component of a lift of `B → C ⧸ I
 square-zero extension `C = B' ⋉ M`, given the `A`-algebra structure `a ↦ (algebraMap a, D a)` and
 the ideal `I` of pairs whose first component dies in `B`; that `I ^ 2 = 0` uses both
 `ker (B' → B) ^ 2 = 0` and the hypothesis on the action. -/
-private lemma exists_derivation_restrict_eq (hP : P.IsUniversalFirstOrderThickening) {M : Type w}
+private lemma exists_derivation_restrict_eq (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) {M : Type w}
     [AddCommGroup M] [Module R M] [Module A M] [Module P.Ring M] [IsScalarTower R P.Ring M]
     [IsScalarTower A P.Ring M] (hM : ∀ x ∈ P.ker, ∀ m : M, x • m = 0) (D : Derivation R A M) :
     ∃ D' : Derivation R P.Ring M, ∀ a : A, D' (algebraMap A P.Ring a) = D a := by
@@ -843,7 +843,7 @@ private lemma exists_derivation_restrict_eq (hP : P.IsUniversalFirstOrderThicken
 
 /-- **Every `A`-linear map out of `Ω_{A/R}` into a `B`-module in the universe of `B'` factors
 through `Ω_{B'/R}`.** This is the previous lemma restated for modules of differentials. -/
-private lemma exists_linearMap_comp_map_eq (hP : P.IsUniversalFirstOrderThickening) {M : Type w}
+private lemma exists_linearMap_comp_map_eq (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) {M : Type w}
     [AddCommGroup M] [Module R M] [Module A M] [Module P.Ring M] [Module B M]
     [IsScalarTower R A M] [IsScalarTower R P.Ring M] [IsScalarTower A P.Ring M]
     [IsScalarTower P.Ring B M] (ℓ : Ω[A⁄R] →ₗ[A] M) :
@@ -881,7 +881,7 @@ map, and it is where the universe of `B'` is reconciled with that of `A`: put
 `(L z) 1 = c z`, so it suffices that `L` factor through the canonical map. Since `L` is `B`-linear
 it is determined by `ℓ = L ∘ (1 ⊗ ·) : Ω_{A/R} → M`, and `exists_linearMap_comp_map_eq` applied to
 `ℓ` produces a `Φ` whose base change `Φ.liftBaseChange B` is the required factorization. -/
-private lemma character_apply_eq_zero (hP : P.IsUniversalFirstOrderThickening)
+private lemma character_apply_eq_zero (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
     (c : CharacterModule (B ⊗[A] Ω[A⁄R])) (z : B ⊗[A] Ω[A⁄R])
     (hz : (((TensorProduct.mk P.Ring B Ω[P.Ring⁄R] 1).restrictScalars A).comp
       (KaehlerDifferential.map R R A P.Ring)).liftBaseChange B z = 0) : c z = 0 := by
@@ -949,7 +949,7 @@ private lemma character_apply_eq_zero (hP : P.IsUniversalFirstOrderThickening)
   exact this.symm
 
 /-- Injectivity of the canonical map `Ω_{A/R} ⊗_A B → Ω_{B'/R} ⊗_{B'} B` of Stacks 04EF. -/
-private lemma injective_map (hP : P.IsUniversalFirstOrderThickening) :
+private lemma injective_map (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     Function.Injective
       ((((TensorProduct.mk P.Ring B Ω[P.Ring⁄R] 1).restrictScalars A).comp
         (KaehlerDifferential.map R R A P.Ring)).liftBaseChange B) := by
@@ -962,7 +962,7 @@ private lemma injective_map (hP : P.IsUniversalFirstOrderThickening) :
 /-- Surjectivity of the canonical map `Ω_{A/R} ⊗_A B → Ω_{B'/R} ⊗_{B'} B` of Stacks 04EF: it
 holds because `Ω_{B'/A} = 0`, so that `Ω_{B'/R}` is generated by the differentials of the image
 of `A`. -/
-private lemma surjective_map (hP : P.IsUniversalFirstOrderThickening) :
+private lemma surjective_map (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     Function.Surjective
       ((((TensorProduct.mk P.Ring B Ω[P.Ring⁄R] 1).restrictScalars A).comp
         (KaehlerDifferential.map R R A P.Ring)).liftBaseChange B) := by
@@ -994,7 +994,7 @@ end Map
 
 public theorem solution (R : Type u) {A : Type v} {B : Type*}
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B]
-    [IsScalarTower R A B] {P : Extension.{w} A B} (hP : P.IsUniversalFirstOrderThickening) :
+    [IsScalarTower R A B] {P : Extension.{w} A B} (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     FormallyUnramified A P.Ring ∧
       Function.Bijective
         ((((TensorProduct.mk P.Ring B Ω[P.Ring⁄R] 1).restrictScalars A).comp
@@ -1103,9 +1103,9 @@ an isomorphism. -/
 carry the scalars on the left, as in `KaehlerDifferential.mapBaseChange`, and the source's
 canonical map is spelled as the `B`-linear extension of `ω ↦ 1 ⊗ₜ KaehlerDifferential.map ω`.
 Formal unramifiedness of `A → B` is not assumed: it follows from `hP`. See the module docstring."]
-public theorem formallyUnramified_ring_and_bijective_map (R : Type u) {A : Type v} {B : Type*}
+public theorem _root_.Stacks.Algebra.Extension.IsUniversalFirstOrderThickening.formallyUnramified_ring_and_bijective_map (R : Type u) {A : Type v} {B : Type*}
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B]
-    [IsScalarTower R A B] {P : Extension.{w} A B} (hP : P.IsUniversalFirstOrderThickening) :
+    [IsScalarTower R A B] {P : Extension.{w} A B} (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     FormallyUnramified A P.Ring ∧
       Function.Bijective
         ((((TensorProduct.mk P.Ring B Ω[P.Ring⁄R] 1).restrictScalars A).comp
@@ -1166,45 +1166,45 @@ variable {R : Type*} [CommRing R] (I : Ideal R)
 square zero* if `J² = 0`, i.e. `x*y = 0` for all `x,y ∈ J`. We encode this
 as `J^2 = ⊥`. -/
 @[ega "IV 16.5.14"]
-def IsSquareZero {A : Type*} [CommRing A] (J : Ideal A) : Prop :=
+def _root_.Stacks.UniversalThickening.IsSquareZero {A : Type*} [CommRing A] (J : Ideal A) : Prop :=
   J ^ 2 = ⊥
 
 /-- The canonical `R`-algebra surjection `π : R/I² → R/I` induced by the
 inclusion `I² ⊆ I` (sending `r + I² ↦ r + I`). This is the candidate
 universal first order thickening of `R/I` over `R`. -/
-noncomputable def pi : (R ⧸ I ^ 2) →ₐ[R] (R ⧸ I) :=
+noncomputable def _root_.Stacks.UniversalThickening.pi : (R ⧸ I ^ 2) →ₐ[R] (R ⧸ I) :=
   Ideal.Quotient.factorₐ R (by
     simpa using Ideal.pow_le_self (n := 2) (by norm_num))
 
 /-- Correctness statement for `pi`: it sends the class `r + I²` to `r + I`,
 i.e. it is the canonical surjection described in the problem. -/
-theorem pi_apply_mk (y : R) :
-    (pi I) (Ideal.Quotient.mk (I ^ 2) y) = Ideal.Quotient.mk I y := by
-  rw [pi, Ideal.Quotient.factorₐ_apply, Ideal.Quotient.factor_mk]
+theorem _root_.Stacks.UniversalThickening.pi_apply_mk (y : R) :
+    (Stacks.UniversalThickening.pi I) (Ideal.Quotient.mk (I ^ 2) y) = Ideal.Quotient.mk I y := by
+  rw [Stacks.UniversalThickening.pi, Ideal.Quotient.factorₐ_apply, Ideal.Quotient.factor_mk]
 
 /-- The kernel-hypothesis: `I² ≤ I`. -/
-theorem pow_two_le : I ^ 2 ≤ I :=
+theorem _root_.Stacks.UniversalThickening.pow_two_le : I ^ 2 ≤ I :=
   by simpa using Ideal.pow_le_self (n := 2) (by norm_num : (2 : ℕ) ≠ 0)
 
 /-- `pi I`, as a ring homomorphism, equals `Ideal.Quotient.factor`. -/
-theorem pi_eq_factor :
-    (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = Ideal.Quotient.factor (pow_two_le I) := by
+theorem _root_.Stacks.UniversalThickening.pi_eq_factor :
+    (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = Ideal.Quotient.factor (Stacks.UniversalThickening.pow_two_le I) := by
   ext x
-  simp [pi]
+  simp [Stacks.UniversalThickening.pi]
 
 /-- The map `π : R/I² → R/I` is surjective. -/
-theorem pi_surjective : Function.Surjective (pi I) := by
+theorem _root_.Stacks.UniversalThickening.pi_surjective : Function.Surjective (Stacks.UniversalThickening.pi I) := by
   intro y
   obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
-  exact ⟨Ideal.Quotient.mk (I ^ 2) z, pi_apply_mk I z⟩
+  exact ⟨Ideal.Quotient.mk (I ^ 2) z, Stacks.UniversalThickening.pi_apply_mk I z⟩
 
 /-- The kernel of `π` (as an ideal of `R/I²`) is
 `I/I²`, i.e. `Ideal.cotangentIdeal I` (the image of `I` in `R/I²`). -/
-theorem ker_pi :
-    RingHom.ker (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = I.cotangentIdeal := by
-  rw [pi_eq_factor, Ideal.Quotient.factor]
+theorem _root_.Stacks.UniversalThickening.ker_pi :
+    RingHom.ker (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = I.cotangentIdeal := by
+  rw [Stacks.UniversalThickening.pi_eq_factor, Ideal.Quotient.factor]
   rw [Ideal.ker_quotient_lift (Ideal.Quotient.mk I)
-    (by rw [Ideal.mk_ker]; exact pow_two_le I)]
+    (by rw [Ideal.mk_ker]; exact Stacks.UniversalThickening.pow_two_le I)]
   rw [Ideal.mk_ker, Ideal.cotangentIdeal]
   ext x
   simp [Ideal.mem_map_iff_of_surjective, Ideal.Quotient.mk_surjective]
@@ -1212,9 +1212,9 @@ theorem ker_pi :
 /-- The kernel `I/I²` of `π` is an
 ideal of square zero, i.e. `(I/I²)² = 0`. -/
 @[ega "0 18.3.8" "Square-zero clause", ega "0 20.5.12" "partial"]
-theorem ker_pi_isSquareZero :
-    IsSquareZero (RingHom.ker (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I))) := by
-  rw [IsSquareZero, ker_pi, Ideal.cotangentIdeal_square]
+theorem _root_.Stacks.UniversalThickening.ker_pi_isSquareZero :
+    Stacks.UniversalThickening.IsSquareZero (RingHom.ker (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I))) := by
+  rw [Stacks.UniversalThickening.IsSquareZero, Stacks.UniversalThickening.ker_pi, Ideal.cotangentIdeal_square]
 
 /-- For any commutative ring `A` with a
 square-zero ideal `J ⊆ A`, and ring homomorphisms `b : R → A`,
@@ -1225,13 +1225,13 @@ by `A → A/J`), there exists a **unique** `R`-algebra homomorphism
 `a' ∘ (R → R/I²) = b` (the `R`-algebra condition), such that
 `(A → A/J) ∘ a' = a ∘ π`. Tag 04ED in the language of Tag 04EC is
 `UniversalThickening.isUniversalFirstOrderThickening_pi`. -/
-theorem universal_property
-    {A : Type*} [CommRing A] (J : Ideal A) (hJ : IsSquareZero J)
+theorem _root_.Stacks.UniversalThickening.universal_property
+    {A : Type*} [CommRing A] (J : Ideal A) (hJ : Stacks.UniversalThickening.IsSquareZero J)
     (b : R →+* A) (a : (R ⧸ I) →+* (A ⧸ J))
     (hcomm : a.comp (Ideal.Quotient.mk I) = (Ideal.Quotient.mk J).comp b) :
     ∃! a' : (R ⧸ I ^ 2) →+* A,
       a'.comp (Ideal.Quotient.mk (I ^ 2)) = b ∧
-      (Ideal.Quotient.mk J).comp a' = a.comp (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) := by
+      (Ideal.Quotient.mk J).comp a' = a.comp (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) := by
   -- For `x ∈ I`, `b x ∈ J`.
   have hbI : ∀ x ∈ I, b x ∈ J := by
     intro x hx
@@ -1244,15 +1244,15 @@ theorem universal_property
     rw [sq, Ideal.mul_le]
     intro r hr s hs
     rw [RingHom.mem_ker, map_mul]
-    exact Ideal.mul_eq_zero_of_pow_two_eq_bot hJ (hbI r hr) (hbI s hs)
+    exact Stacks.Ideal.mul_eq_zero_of_pow_two_eq_bot hJ (hbI r hr) (hbI s hs)
   -- Define `a'` by lifting `b`.
   refine ⟨Ideal.Quotient.lift (I ^ 2) b (fun x hx => RingHom.mem_ker.mp (hker hx)),
     ⟨?_, ?_⟩, ?_⟩
   · ext x; simp [Ideal.Quotient.lift_mk]
   · ext x
     simp only [RingHom.comp_apply, Ideal.Quotient.lift_mk]
-    have hpi : (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) (Ideal.Quotient.mk (I ^ 2) x)
-        = Ideal.Quotient.mk I x := pi_apply_mk I x
+    have hpi : (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) (Ideal.Quotient.mk (I ^ 2) x)
+        = Ideal.Quotient.mk I x := Stacks.UniversalThickening.pi_apply_mk I x
     rw [hpi]
     have := RingHom.congr_fun hcomm x
     simp only [RingHom.comp_apply] at this
@@ -1275,26 +1275,26 @@ the kernel description and the existence of such an `R`-linear equivalence. The 
 of Tag 04EC itself is identified with `I/I²` in
 `UniversalThickening.nonempty_conormal_linearEquiv_cotangent`. -/
 @[ega "0 20.5.12" "kernel of E → C is R/R²"]
-theorem conormal_module :
-    RingHom.ker (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = I.cotangentIdeal ∧
-    Nonempty (I.Cotangent ≃ₗ[R] (RingHom.ker (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)))) := by
-  refine ⟨ker_pi I, ?_⟩
-  rw [ker_pi]
+theorem _root_.Stacks.UniversalThickening.conormal_module :
+    RingHom.ker (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)) = I.cotangentIdeal ∧
+    Nonempty (I.Cotangent ≃ₗ[R] (RingHom.ker (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I)))) := by
+  refine ⟨Stacks.UniversalThickening.ker_pi I, ?_⟩
+  rw [Stacks.UniversalThickening.ker_pi]
   exact ⟨I.cotangentEquivIdeal⟩
 
 /-- The surjection `π : R/I² → R/I` as an extension of `R/I` by `R`-algebras. -/
-noncomputable abbrev piExtension : Algebra.Extension R (R ⧸ I) :=
-  .ofSurjective (pi I) (pi_surjective I)
+noncomputable abbrev _root_.Stacks.UniversalThickening.piExtension : Algebra.Extension R (R ⧸ I) :=
+  .ofSurjective (Stacks.UniversalThickening.pi I) (Stacks.UniversalThickening.pi_surjective I)
 
 /-- The surjection `π : R/I² → R/I` is the universal first order
 thickening of `R/I` over `R`: its kernel has square zero and every square-zero situation over
 `R/I` lifts uniquely through it. -/
-theorem isUniversalFirstOrderThickening_pi :
-    (piExtension I).IsUniversalFirstOrderThickening where
-  ker_sq_eq_bot := ker_pi_isSquareZero I
+theorem _root_.Stacks.UniversalThickening.isUniversalFirstOrderThickening_pi :
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Stacks.UniversalThickening.piExtension I)) where
+  ker_sq_eq_bot := Stacks.UniversalThickening.ker_pi_isSquareZero I
   existsUnique_lift := by
     intro A _ _ J hJ a
-    obtain ⟨a', ⟨h1, h2⟩, huniq⟩ := universal_property I J hJ (algebraMap R A)
+    obtain ⟨a', ⟨h1, h2⟩, huniq⟩ := Stacks.UniversalThickening.universal_property I J hJ (algebraMap R A)
       (a : (R ⧸ I) →+* (A ⧸ J)) (RingHom.ext fun x => by
         have h := a.commutes x
         rw [Ideal.Quotient.algebraMap_eq, ← Ideal.Quotient.mk_algebraMap] at h
@@ -1309,24 +1309,24 @@ theorem isUniversalFirstOrderThickening_pi :
 /-- The conormal module `C_{(R/I)/R}` of `R → R/I`, the kernel of
 the universal first order thickening of `R/I` over `R` as an `R/I`-module (Tag 04EC), is
 `I/I²`. -/
-theorem nonempty_conormal_linearEquiv_cotangent :
-    Nonempty (Algebra.FormallyUnramified.conormal R (R ⧸ I) ≃ₗ[R ⧸ I] I.Cotangent) := by
+theorem _root_.Stacks.UniversalThickening.nonempty_conormal_linearEquiv_cotangent :
+    Nonempty (Stacks.Algebra.FormallyUnramified.conormal R (R ⧸ I) ≃ₗ[R ⧸ I] I.Cotangent) := by
   let E : Algebra.Extension R (R ⧸ I) :=
     .ofSurjective (Ideal.Quotient.mkₐ R I) Ideal.Quotient.mk_surjective
   let K : Ideal R := E.ker
   have hE : K = I := by
     change RingHom.ker (Ideal.Quotient.mk I) = I
     exact Ideal.mk_ker
-  let h : E.Hom (piExtension I) := .ofAlgHom (Ideal.Quotient.mkₐ R (I ^ 2))
-    (AlgHom.ext fun x => pi_apply_mk I x)
+  let h : E.Hom (Stacks.UniversalThickening.piExtension I) := .ofAlgHom (Ideal.Quotient.mkₐ R (I ^ 2))
+    (AlgHom.ext fun x => Stacks.UniversalThickening.pi_apply_mk I x)
   have hsurj : Function.Surjective h := fun y => Ideal.Quotient.mk_surjective (I := I ^ 2) y
-  have hcomap : (piExtension I).ker.comap h.toRingHom = RingHom.ker h.toRingHom ⊔ E.ker := by
-    change (RingHom.ker (pi I : (R ⧸ I ^ 2) →+* (R ⧸ I))).comap (Ideal.Quotient.mk (I ^ 2)) =
+  have hcomap : (Stacks.UniversalThickening.piExtension I).ker.comap h.toRingHom = RingHom.ker h.toRingHom ⊔ E.ker := by
+    change (RingHom.ker (Stacks.UniversalThickening.pi I : (R ⧸ I ^ 2) →+* (R ⧸ I))).comap (Ideal.Quotient.mk (I ^ 2)) =
       RingHom.ker (Ideal.Quotient.mk (I ^ 2)) ⊔ E.ker
-    rw [ker_pi, Ideal.comap_cotangentIdeal, Ideal.mk_ker]
+    rw [Stacks.UniversalThickening.ker_pi, Ideal.comap_cotangentIdeal, Ideal.mk_ker]
     have key : ∀ L : Ideal R, L = I → I = I ^ 2 ⊔ L := by
       rintro L rfl
-      exact (sup_eq_right.2 (pow_two_le L)).symm
+      exact (sup_eq_right.2 (Stacks.UniversalThickening.pow_two_le L)).symm
     exact key K hE
   have hinj : Function.Injective (Algebra.Extension.Cotangent.map h) := by
     refine (injective_iff_map_eq_zero _).2 fun x hx => ?_
@@ -1342,8 +1342,8 @@ theorem nonempty_conormal_linearEquiv_cotangent :
       rintro L rfl
       exact hy2
     exact key K hE
-  let e₁ := (Algebra.FormallyUnramified.isUniversalFirstOrderThickening R (R ⧸ I)).cotangentEquiv
-    (isUniversalFirstOrderThickening_pi I)
+  let e₁ := (Stacks.Algebra.FormallyUnramified.isUniversalFirstOrderThickening R (R ⧸ I)).cotangentEquiv
+    (Stacks.UniversalThickening.isUniversalFirstOrderThickening_pi I)
   let e₂ := LinearEquiv.ofBijective (Algebra.Extension.Cotangent.map h)
     ⟨hinj, Algebra.Extension.Cotangent.map_surjective_of_comap_eq hsurj hcomap⟩
   let c : K.Cotangent ≃ₗ[R] I.Cotangent := Ideal.Cotangent.equivOfEq K I hE
@@ -1367,10 +1367,10 @@ is `I/I²`. -/
 being the universal first order thickening is `Algebra.Extension.IsUniversalFirstOrderThickening`
 (Tag 04EC); the conormal module is `Algebra.FormallyUnramified.conormal`, and `I/I²` is
 `Ideal.Cotangent I`, both as `R/I`-modules."]
-theorem isUniversalFirstOrderThickening_pi_and_nonempty_conormal_linearEquiv :
-    (piExtension I).IsUniversalFirstOrderThickening ∧
-      Nonempty (Algebra.FormallyUnramified.conormal R (R ⧸ I) ≃ₗ[R ⧸ I] I.Cotangent) :=
-  ⟨isUniversalFirstOrderThickening_pi I, nonempty_conormal_linearEquiv_cotangent I⟩
+theorem _root_.Stacks.UniversalThickening.isUniversalFirstOrderThickening_pi_and_nonempty_conormal_linearEquiv :
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Stacks.UniversalThickening.piExtension I)) ∧
+      Nonempty (Stacks.Algebra.FormallyUnramified.conormal R (R ⧸ I) ≃ₗ[R ⧸ I] I.Cotangent) :=
+  ⟨Stacks.UniversalThickening.isUniversalFirstOrderThickening_pi I, Stacks.UniversalThickening.nonempty_conormal_linearEquiv_cotangent I⟩
 
 end UniversalThickening
 

@@ -19,8 +19,9 @@ isomorphism for `M = R/(f₁, …, f_r)`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Module Set Set.powersetCard
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 namespace Koszul
 
@@ -158,3 +159,4 @@ theorem quasiIsoAt_koszulHomComplexMap_top (g : Fin (b + 1) → R) {M : ModuleCa
 end Top
 
 end Koszul
+end Stacks

@@ -29,10 +29,11 @@ its statement is about the absolute square.
 * [Stacks Project, Tag 0D2J](https://stacks.math.columbia.edu/tag/0D2J)
 -/
 
+namespace Stacks
 section
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings
 
 universe u
@@ -331,3 +332,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

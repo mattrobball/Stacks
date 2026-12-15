@@ -89,7 +89,7 @@ abbrev annihilatorPartSource : ModuleCat.{u} ↥R :=
 
 /-- The inclusion `partₙ ⟶ ⋀ⁿ_R M`, with the codomain in the `ℤ`-graded spelling the
 sectionwise exterior powers are built from. -/
-abbrev annihilatorPartι : annihilatorPartSource R M n ⟶ exteriorPowerSource R M n :=
+abbrev annihilatorPartι : annihilatorPartSource R M n ⟶ AlgebraicGeometry.exteriorPowerSource R M n :=
   ModuleCat.ofHom
     ((Stacks.ExteriorAnnihilator.part ↥R ↥M n).subtype :
       ↥(Stacks.ExteriorAnnihilator.part ↥R ↥M n) →ₗ[↥R]
@@ -98,7 +98,7 @@ abbrev annihilatorPartι : annihilatorPartSource R M n ⟶ exteriorPowerSource R
 /-- The presheaf-level inclusion `𝒪_X(V) ⊗_R partₙ ⟶ 𝒪_X(V) ⊗_R ⋀ⁿ_R M`. -/
 abbrev annihilatorPartPresheafι :
     associatedPresheaf X α (annihilatorPartSource R M n) ⟶
-      associatedPresheaf X α (exteriorPowerSource R M n) :=
+      associatedPresheaf X α (AlgebraicGeometry.exteriorPowerSource R M n) :=
   (Stacks.PresheafOfModules.ChangeOfRings.changeOfRings (globalSectionsMap X α)).map
     ((constantModuleFunctor X).map (annihilatorPartι R M n))
 
@@ -107,7 +107,7 @@ base-changed to `V`, followed by the presheaf-level base-change comparison of Ta
 def annihilatorPartPresheafHom :
     associatedPresheaf X α (annihilatorPartSource R M n) ⟶
       PresheafOfModules.exteriorAlgebraPiece (n : ℤ) (associatedPresheaf X α M) :=
-  annihilatorPartPresheafι R X α M n ≫ (specTildeExteriorPowerPresheafIso R X α M n).hom
+  annihilatorPartPresheafι R X α M n ≫ (AlgebraicGeometry.specTildeExteriorPowerPresheafIso R X α M n).hom
 
 /-- **The comparison `ℱ_{partₙ(det M)} ⟶ ⋀ⁿ(ℱ_M)`**, with the source in the
 `SheafOfModules.sheafifyModulePresheaf` spelling: the sheafification of

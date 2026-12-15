@@ -28,7 +28,7 @@ whose homogeneous components are what a trivialization of `L` over `V` needs in 
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open SheafOfModules.GradedAlgebra Stacks.RingedSpace MonoidalCategory Stacks.PullbackTensorCoherence
+open _root_.Stacks.SheafOfModules.GradedAlgebra Stacks.RingedSpace MonoidalCategory Stacks.PullbackTensorCoherence
 
 universe u
 

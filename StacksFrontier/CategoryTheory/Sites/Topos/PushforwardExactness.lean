@@ -25,7 +25,8 @@ with `Epi`, `Mono` and `IsIso`. The implications that need no topos structure co
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace MorphismOfTopoi
 
@@ -147,3 +148,4 @@ theorem pushforward_exactness_implications
       _ = q := by rw [h1]; simp
 
 end MorphismOfTopoi
+end Stacks

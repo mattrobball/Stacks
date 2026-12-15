@@ -31,9 +31,10 @@ Stacks 05ZT and is realized on the given site by the thickened quotient `X ⊂ X
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Deformation.AlgebraExtension
 
 universe u
@@ -41,10 +42,10 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- **The module `𝒪_X ⊗_k k`.** -/
@@ -63,7 +64,7 @@ abbrev spaceRankOneCoefficientIso :
 
 /-- `𝒪_X ⊗_k k` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_spaceRankOneCoefficient :
-    (spaceRankOneCoefficient B hΛ hSpec X hX toK).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (spaceRankOneCoefficient B hΛ hSpec X hX toK)) :=
   isQuasicoherentOnSite_baseRingTensorModule_self B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)
     (spaceDefoFieldHom B hΛ hSpec X hX toK)
 
@@ -90,7 +91,7 @@ def spaceSurjPresentation : Presentation B (Spec (.of Λ)) hΛ X hX :=
   presentationOverChart (spaceStructureMap B hΛ hSpec X hX toK).hom
     (presentationOfIsAlgebraicSpace B (Spec (.of Λ)) hΛ X hX)
     (presentationOfIsAlgebraicSpace B (Spec (.of Λ)) hΛ _
-      (isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ
         (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))))
 
 /-- The site contains the thickening of each chart `U` realizing the extension. -/
@@ -99,12 +100,12 @@ theorem contains_spaceSurj_chartRealizedScheme (U : SmallEtale B (Spec (.of Λ))
   (spaceSurjExtension B hΛ hSpec X hX toK P).contains_chartRealizedScheme_of_iso_modulePullback
     (isAffine_toScheme_spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))
     (spaceStructureMap B hΛ hSpec X hX toK) (SheafOfModules.unit _)
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
     (mk_sections_structureRingSheaf_lt_cutoff B (Spec (.of Λ)) hΛ _ _)
     (spaceSurjIdealIso B hΛ hSpec X hX toK P) U
 
 /-- **The thickening `X' = U'/R'` realizing the extension.** -/
-abbrev spaceSurjAmbient : AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+abbrev spaceSurjAmbient : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
   (spaceSurjExtension B hΛ hSpec X hX toK P).thickeningQuotient hΛ
     (spaceSurjPresentation B hΛ hSpec X hX toK)
     (contains_spaceSurj_chartRealizedScheme B hΛ hSpec X hX toK P _)
@@ -120,7 +121,7 @@ abbrev spaceSurjImmersion : spaceOf B hΛ X hX ⟶ spaceSurjAmbient B hΛ hSpec 
 /-- **The morphism `X' ⟶ Spec k` extending the structure morphism of `X`.** -/
 abbrev spaceSurjToBase :
     spaceSurjAmbient B hΛ hSpec X hX toK P ⟶
-      schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
+      AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
   (spaceSurjExtension B hΛ hSpec X hX toK P).thickeningQuotientToBase
     (spaceSurjPresentation B hΛ hSpec X hX toK) _ _
     (presentationOverChart_comm _ _ _) _
@@ -142,3 +143,4 @@ theorem spaceSurjImmersion_comp_toBase :
 end Deformation.Examples
 
 end
+end Stacks

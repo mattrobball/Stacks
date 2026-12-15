@@ -84,9 +84,10 @@ and the presheaf is obtained by restricting along `yoneda.map`.
 * [Stacks Project, Tag 05Y2](https://stacks.math.columbia.edu/tag/05Y2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ u₁
 
@@ -198,6 +199,7 @@ theorem pullback.isPullback_mapSnd {W X X' Y : C} (t : X' ⟶ X) (a : W ⟶ Y) (
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The presheaf category of the big fppf site of `S` is locally `u`-small.** The site is
 essentially small (Stacks 000J, through
@@ -207,7 +209,7 @@ faithful functor from the presheaf category to a locally small one.
 This is what makes the relative morphism functor of Stacks 05Y2 small-valued, and it needs no
 hypothesis on the presheaves involved: in particular the source's proof that a morphism out of an
 algebraic space is determined by its restriction to an étale atlas is not needed for smallness. -/
-theorem locallySmall_presheaf_bigFppfOver (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem locallySmall_presheaf_bigFppfOver (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : LocallySmall.{u} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   have := Stack.essentiallySmall_bigFppfOver B S hS
   locallySmall_of_faithful
@@ -215,13 +217,13 @@ theorem locallySmall_presheaf_bigFppfOver (B : BigFppfSite.{u}) (S : Scheme.{u})
       (equivSmallModel.{u} (BigFppfOver B S hS)).inverse.op)
 
 /-- Morphisms between presheaves of `u`-types on the big fppf site of `S` form a `u`-small type. -/
-theorem small_hom_presheaf {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem small_hom_presheaf {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (P X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Small.{u} (P ⟶ X) :=
   (locallySmall_presheaf_bigFppfOver B S hS).hom_small P X
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05Y1.** A pair `(a, b)` for the relative morphism functor of `z : Z ⟶ Q` and
 `x : X ⟶ Q` at a test presheaf `T`: a morphism `a : T ⟶ Q` together with a morphism
@@ -263,7 +265,7 @@ noncomputable def RelativeMorphism.restrict {Z X Q T T' : (BigFppfOver B S hS)�
   morphism :=
     pullback.map (t ≫ p.base) z p.base z t (𝟙 Z) (𝟙 Q) (by simp) (by simp) ≫ p.morphism
   commutes := by
-    rw [Category.assoc, p.commutes, ← Category.assoc, pullback.map_snd]
+    rw [Category.assoc, p.commutes, ← Category.assoc, CategoryTheory.Limits.pullback.map_snd]
     simp
 
 /-- The first component of a restricted pair. -/
@@ -565,3 +567,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

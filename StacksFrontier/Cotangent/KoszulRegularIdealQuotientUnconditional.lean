@@ -40,13 +40,15 @@ Tag 08SF, where its hypothesis that `S` map into `T` is automatic
 * [Stacks Project, Tag 08QX](https://stacks.math.columbia.edu/tag/08QX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -143,3 +145,4 @@ end KoszulRegularIdeal
 end CommAlgCat
 
 end
+end Stacks

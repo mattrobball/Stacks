@@ -68,11 +68,13 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₀ u
 
 namespace AlgebraicGeometry.C1783
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -101,9 +103,9 @@ attribute [local instance] locallySmall_cartesianProperFlatSpaces
 
 /-- **The small model of `𝒮paces'_{fp, flat, proper}`**, with morphisms in the universe of the
 site. -/
-def spacesSmall : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  ⟨(cartesianProperFlatFiberedCategory B integerBase hZ).val.shrinkHoms,
-    BasedCategory.isFiberedInGroupoids_shrinkHoms _
+def spacesSmall : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  ⟨(CategoryTheory.BasedCategory.shrinkHoms (cartesianProperFlatFiberedCategory B integerBase hZ).val),
+    CategoryTheory.BasedCategory.isFiberedInGroupoids_shrinkHoms _
       (cartesianProperFlatFiberedCategory B integerBase hZ).property⟩
 
 /-- The small model of `𝒮paces'_{fp, flat, proper}` is limit preserving (Stacks 0D1I). -/
@@ -111,14 +113,14 @@ private theorem isLimitPreserving_spacesSmall :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B integerBase hZ (spacesSmall B hZ) :=
   Stack.isLimitPreserving_of_equivalenceOver B integerBase hZ (spacesSmall B hZ)
     (cartesianProperFlatFiberedCategory B integerBase hZ)
-    (BasedCategory.shrinkHomsEquivalenceOver.{u}
+    (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver.{u}
       (cartesianProperFlatFiberedCategory B integerBase hZ).val).symm
     (isLimitPreserving_cartesianProperFlatFiberedCategory B integerBase hZ)
 
 /-- **The small model of `𝒫olarized`**: polarized families over the big fppf site of `Spec ℤ`,
 with their own morphisms. -/
-def polarizedSmall : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjection B ⋙ schemeOverIntegers B))
+def polarizedSmall : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjection B ⋙ schemeOverIntegers B))
     (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
 
 omit hZ in
@@ -138,11 +140,11 @@ private theorem isLimitPreserving_polarizedSmall :
   have h := isLimitPreservingPolarizedUnconditional B B.contains_integerBase
     (isTerminal_obj_specULiftZ B B.contains_integerBase)
   have key : ∀ (F G : PolarizedFamily B ⥤ BigFppfOver B integerBase hZ) (hFG : F = G)
-      (hF : F.IsFiberedInGroupoids) (hG : G.IsFiberedInGroupoids),
+      (hF : (CategoryTheory.Functor.IsFiberedInGroupoids F)) (hG : (CategoryTheory.Functor.IsFiberedInGroupoids G)),
       Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B integerBase hZ
-        (CatFiberedInGroupoids.mk (BasedCategory.ofFunctor F) hF) →
+        (CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor F) hF) →
       Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B integerBase hZ
-        (CatFiberedInGroupoids.mk (BasedCategory.ofFunctor G) hG) := by
+        (CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor G) hG) := by
     rintro F G rfl hF hG h
     exact h
   exact key _ _ (polarizedSliceProjection_eq B) _ _ h
@@ -155,7 +157,7 @@ theorem shrinkHoms_functor_comp_inverse_comp_cartesianProperFlatProjection :
         (ShrinkHoms.inverse.{u} (CartesianProperFlatSpaces B integerBase hZ) ⋙
           cartesianProperFlatProjection B integerBase hZ) =
       cartesianProperFlatProjection B integerBase hZ := by
-  have h := BasedCategory.shrinkHoms_functor_comp_inverse.{u}
+  have h := CategoryTheory.BasedCategory.shrinkHoms_functor_comp_inverse.{u}
     (cartesianProperFlatFiberedCategory B integerBase hZ).val
   exact (Functor.assoc _ _ _).symm.trans
     ((congrArg (· ⋙ cartesianProperFlatProjection B integerBase hZ) h).trans (Functor.id_comp _))
@@ -217,7 +219,7 @@ section Equivalence
 
 universe v w
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 omit hZ in
 /-- A morphism lies over `g` for a functor equal to a composite as soon as its image does. -/
@@ -234,17 +236,17 @@ with an object `y` at a stage `Tᵢ`, take an object `x'` over `Tᵢ` whose imag
 `y` by a vertical morphism `v`; the comparison `γ ≫ v⁻¹` is the image of a morphism `x ⟶ x'`,
 which is cartesian since every morphism of a category fibred in groupoids is. -/
 private theorem isLimitPreservingOnObjects_of_full_of_exists_isHomLift_id
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (e : 𝒳 ⟶ 𝒴)
-    [(CatFiberedInGroupoids.homFunctor e).Full]
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (e : 𝒳 ⟶ 𝒴)
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor e).Full]
     (hess : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.obj), 𝒴.val.p.obj y = U →
       ∃ (x : 𝒳.val.obj) (_ : 𝒳.val.p.obj x = U)
-          (t : (CatFiberedInGroupoids.homFunctor e).obj x ⟶ y),
+          (t : (CategoryTheory.CatFiberedInGroupoids.homFunctor e).obj x ⟶ y),
         𝒴.val.p.IsHomLift (𝟙 U) t) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳 𝒴 e := by
   intro I _ _ D c hc i y x γ hγ
   let inc := BigAffineFppf.inclusion B S hS
-  let F := CatFiberedInGroupoids.homFunctor e
-  have hFcomp : F ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p e
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor e
+  have hFcomp : F ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e
   obtain ⟨x', hx', t, ht⟩ := hess (inc.obj (D.obj i)) y.val y.property
   have := ht
   have : IsIso t := by
@@ -278,16 +280,16 @@ end Equivalence
 
 section Comparison
 
-variable (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
+variable (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
 
 attribute [local instance] locallySmall_polarizedCurves
 
 /-- The objects of the base change of forgetting the polarization along the inclusion of
 `𝒞urves`, on the small models. -/
 abbrev PolarizedCurveSmallObj :=
-  TwoFibreProductOver (polarizedSmall B hZ).val.p (curvesSmall B hZ).val.p (spacesSmall B hZ).val.p
-    (CatFiberedInGroupoids.homFunctor (forgetPolarizationSmall B hZ))
-    (CatFiberedInGroupoids.homFunctor (curvesToSpacesSmall B hZ))
+  CategoryTheory.TwoFibreProductOver (polarizedSmall B hZ).val.p (curvesSmall B hZ).val.p (spacesSmall B hZ).val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (forgetPolarizationSmall B hZ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToSpacesSmall B hZ))
 
 omit h3Z in
 /-- A morphism of the polarized side lies over `g` once it does after raising the hom universe. -/
@@ -353,22 +355,22 @@ def polarizedCurvesSmallComparisonFunctor :
     (polarizedCurvesSmall B hZ h3Z).val.obj ⥤ PolarizedCurveSmallObj B hZ where
   obj := polarizedCurvesSmallComparisonObj B hZ h3Z
   map := polarizedCurvesSmallComparisonMap B hZ h3Z
-  map_id W := TwoFibreProductOver.Hom.ext'
+  map_id W := CategoryTheory.TwoFibreProductOver.Hom.ext'
     (congrArg (fun ψ => ψ.a.down)
       ((ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map_id W))
     ((congrArg (fun ψ :
           (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W ⟶
           (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W =>
-          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (TwoFibreProductOver.Hom.b ψ))
+          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (CategoryTheory.TwoFibreProductOver.Hom.b ψ))
       ((ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map_id W)).trans
       ((ShrinkHoms.functor.{u} (CurveFamily B hZ)).map_id _))
-  map_comp {W _ W''} φ φ' := TwoFibreProductOver.Hom.ext'
+  map_comp {W _ W''} φ φ' := CategoryTheory.TwoFibreProductOver.Hom.ext'
     (congrArg (fun ψ => ψ.a.down)
       ((ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map_comp φ φ'))
     ((congrArg (fun ψ :
           (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W ⟶
           (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W'' =>
-          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (TwoFibreProductOver.Hom.b ψ))
+          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (CategoryTheory.TwoFibreProductOver.Hom.b ψ))
       ((ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map_comp
         φ φ')).trans
       ((ShrinkHoms.functor.{u} (CurveFamily B hZ)).map_comp _ _))
@@ -410,12 +412,12 @@ instance : (polarizedCurvesSmallComparisonFunctor B hZ h3Z).Full where
     have hψ : (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map
         ((ShrinkHoms.functor.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).map ψ) = ψ :=
       shrinkHomsInverse_map_functor_map.{u} ψ
-    refine TwoFibreProductOver.Hom.ext' ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · exact congrArg (fun χ => χ.a.down) hψ
     · exact (congrArg (fun χ :
             (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W ⟶
             (ShrinkHoms.inverse.{u} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj).obj W' =>
-          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (TwoFibreProductOver.Hom.b χ)) hψ).trans
+          (ShrinkHoms.functor.{u} (CurveFamily B hZ)).map (CategoryTheory.TwoFibreProductOver.Hom.b χ)) hψ).trans
         (shrinkHomsFunctor_map_inverse_map.{u} (C := CurveFamily B hZ) g.b)
 
 /-- Every object of the base change of the small models is, up to a vertical morphism, the image
@@ -425,7 +427,7 @@ private theorem exists_polarizedCurvesSmallComparison_obj (U : BigFppfOver B int
     ∃ (x : (polarizedCurvesSmall B hZ h3Z).val.obj)
       (_ : (polarizedCurvesSmall B hZ h3Z).val.p.obj x = U)
       (t : polarizedCurvesSmallComparisonObj B hZ h3Z x ⟶ y),
-      (TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift (𝟙 U) t := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift (𝟙 U) t := by
   subst hy
   let W0 : (polarizedCurvesFiberedCategory B hZ h3Z).val.obj :=
     { base := y.base
@@ -443,15 +445,15 @@ private theorem exists_polarizedCurvesSmallComparison_obj (U : BigFppfOver B int
       ha := IsHomLift.id y.hx
       hb := IsHomLift.id y.hy
       w := (congrArg (· ≫ y.iso.hom) (CategoryTheory.Functor.map_id
-          (CatFiberedInGroupoids.homFunctor (forgetPolarizationSmall B hZ)) y.x)).trans
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (forgetPolarizationSmall B hZ)) y.x)).trans
         ((Category.id_comp _).trans
           ((shrinkHomsFunctor_map_inverse_map.{u} (C := CartesianProperFlatSpaces B integerBase hZ)
             y.iso.hom).symm.trans
             ((Category.comp_id _).symm.trans
               (congrArg (_ ≫ ·) (CategoryTheory.Functor.map_id
-                (CatFiberedInGroupoids.homFunctor (curvesToSpacesSmall B hZ)) y.y).symm)))) }
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToSpacesSmall B hZ)) y.y).symm)))) }
   exact ⟨ShrinkHoms.toShrinkHoms W0, rfl, t,
-    IsHomLift.map (TwoFibreProductOver.structureFunctor _ _ _ _ _) t⟩
+    IsHomLift.map (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _) t⟩
 
 /-- The comparison from the small model of PolarizedCurves to the base change of the small models
 is limit preserving on objects: it is full and essentially surjective on fibres. -/
@@ -462,7 +464,7 @@ private theorem isLimitPreservingOnObjects_polarizedCurvesSmallComparison :
         (spacesSmall B hZ) (curvesSmall B hZ) (forgetPolarizationSmall B hZ)
         (curvesToSpacesSmall B hZ))
       (polarizedCurvesSmallComparison B hZ h3Z) := by
-  have : (CatFiberedInGroupoids.homFunctor (polarizedCurvesSmallComparison B hZ h3Z)).Full :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSmallComparison B hZ h3Z)).Full :=
     inferInstanceAs (polarizedCurvesSmallComparisonFunctor B hZ h3Z).Full
   exact isLimitPreservingOnObjects_of_full_of_exists_isHomLift_id B _
     (fun U y hy => exists_polarizedCurvesSmallComparison_obj B hZ h3Z U y hy)
@@ -486,7 +488,7 @@ end Comparison
 
 /-! ### Smoothness of the base changes -/
 
-variable (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
+variable (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
 
 /-- **The base changes of `PolarizedCurves ⟶ 𝒞urves` are smooth** (the second assertion of
 Stacks 0D5C, in the form consumed by
@@ -502,15 +504,16 @@ theorem hasPropertyOnSomeSmoothDiagram_baseChange_polarizedCurvesSmall
     (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesSmall B hZ).val.obj)
     (hz : z ⋙ (curvesSmall B hZ).val.p = Over.map Z.hom)
     (halg : Stack.IsAlgebraicStack.{u, w₀} B integerBase hZ
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Stack.schemeSliceMap B integerBase hZ Z z hz)
         (polarizedCurvesSmallToCurvesSmall B hZ h3Z)).pt.val) :
     Stack.HasPropertyOnSomeSmoothDiagram B integerBase hZ
       (fun _ _ h => Space.IsSmooth B integerBase hZ h)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Stack.schemeSliceMap B integerBase hZ Z z hz)
         (polarizedCurvesSmallToCurvesSmall B hZ h3Z)).fst :=
   hasPropertyOnSomeSmoothDiagram_baseChange_polarizedCurvesSmall_of_isLimitPreservingOnObjects B hZ
     h3Z (isLimitPreservingOnObjects_polarizedCurvesSmallToCurvesSmall B hZ h3Z) Z z hz halg
 
 end AlgebraicGeometry.C1783
+end Stacks

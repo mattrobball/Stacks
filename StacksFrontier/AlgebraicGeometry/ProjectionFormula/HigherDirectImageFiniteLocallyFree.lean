@@ -140,7 +140,7 @@ zero it *is* the canonical map, by construction.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -342,11 +342,11 @@ injective by [Stacks, Tag 01E7], `f^*ℰ` being finite locally free, and an inje
 right acyclic for every additive functor ([Stacks, Tag 0157]). -/
 theorem rightAcyclic_pushforward_tensorRightFiniteLocallyFree (I : X.Modules)
     (hI : Injective I) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      ((tensorRightInvertible X ((Scheme.Modules.pullback f).obj E)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      ((tensorRightInvertible X ((Scheme.Modules.pullback f).obj E)).obj I)) :=
   have := injective_tensorRightInvertible_obj_of_isFiniteLocallyFree X
     ((Scheme.Modules.pullback f).obj E) I hI
-  Functor.rightAcyclic_of_injective (Scheme.Modules.pushforward f) _
+  CategoryTheory.Functor.rightAcyclic_of_injective (Scheme.Modules.pushforward f) _
 
 end Zero
 
@@ -370,10 +370,10 @@ Tensoring by a finite locally free module is additive and exact, by the left dua
 formula `pushforwardTensorRightFiniteLocallyFreeNatIso` is then upgraded to the derived
 categories by `Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso`. -/
 def derivedPushforwardTensorRightFiniteLocallyFreePlusIso :
-    (tensorRightInvertible X ((Scheme.Modules.pullback f).obj E)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightInvertible X ((Scheme.Modules.pullback f).obj E))) ⋙
         (Scheme.Modules.pushforward f).rightDerivedFunctorPlus ≅
       (Scheme.Modules.pushforward f).rightDerivedFunctorPlus ⋙
-        (tensorRightInvertible Y E).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightInvertible Y E)) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso
     (tensorRightInvertible X ((Scheme.Modules.pullback f).obj E))
     (tensorRightInvertible Y E)
@@ -391,8 +391,8 @@ an exact functor satisfies on `D⁺`:
 `Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso`. -/
 def higherDirectImageTensorRightFiniteLocallyFreeIso (n : ℤ) :
     tensorRightInvertible X ((Scheme.Modules.pullback f).obj E) ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus n ≅
-      (Scheme.Modules.pushforward f).rightDerivedPlus n ⋙ tensorRightInvertible Y E :=
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n) ⋙ tensorRightInvertible Y E :=
   Functor.isoWhiskerRight
       (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (tensorRightInvertible X ((Scheme.Modules.pullback f).obj E)) 0).symm
@@ -417,11 +417,11 @@ def higherDirectImageTensorRightFiniteLocallyFreeIso (n : ℤ) :
 for every integer `n`. This is `higherDirectImageTensorRightFiniteLocallyFreeIso` evaluated at
 `ℱ`. The tag's `q ≥ 0` is the case `n = (q : ℤ)`; nothing in the argument restricts the degree. -/
 def higherDirectImageProjectionFormulaFiniteLocallyFreeIso (F : X.Modules) (n : ℤ) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus n).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj (F)).obj
           (((Scheme.Modules.pullback f).obj E)))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          ((((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F))).obj (E)) :=
+          ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj F))).obj (E)) :=
   (higherDirectImageTensorRightFiniteLocallyFreeIso f E n).app F
 
 end Higher

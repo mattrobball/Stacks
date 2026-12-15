@@ -50,7 +50,7 @@ sheafification and the Grothendieck abelian property supplied explicitly for tha
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry Stacks.Cohomology.SiteModules
+open _root_.Stacks.AlgebraicGeometry Stacks.Cohomology.SiteModules
 
 namespace Stacks.Cohomology
 
@@ -150,9 +150,9 @@ private theorem isDerivedLimit_map_rightDerived
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (K : ℕᵒᵖ ⥤ DerivedCategory A) [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (L : DerivedCategory A) (hL : IsDerivedLimit K L) :
+    (L : DerivedCategory A) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ RF.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit (DerivedCategory B) _ _ _ _ _ _ (K ⋙ RF) h (RF.obj L) := by
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory B) _ _ _ _ _ _ (K ⋙ RF) h (RF.obj L) := by
   obtain ⟨p, δ, hT⟩ := hL
   obtain ⟨h, a, b, hT', -⟩ := rightDerivedMapDerivedLimitTriangle F RF α K L p δ hT
   exact ⟨h, a, b, hT'⟩
@@ -262,7 +262,7 @@ private theorem derivedLimitMilnorSequence
   let i := cokernel.desc dprev (ePrev.inv ≫ c) hc
   let q₀ := kernel.lift dcur (H.map a ≫ eCur.hom) ha
   let eLim : limit homologySystem ≅ kernel dcur :=
-    (inverseSystemLimitKernelForkIsLimit homologySystem).conePointUniqueUpToIso
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit homologySystem).conePointUniqueUpToIso
       (limit.isLimit _)
   let q := q₀ ≫ eLim.inv
   have heLim : eLim.hom ≫ kernel.ι dcur =
@@ -405,9 +405,9 @@ public theorem isDerivedLimit_map_derivedSections
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (ModuleCat.{z} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)))
         _ _ _ _ _ _ (K ⋙ RGamma) h (RGamma.obj L) :=
   by
@@ -447,9 +447,9 @@ public theorem isDerivedLimit_map_derivedGlobalSections :
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory
       (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (_ : IsDerivedLimit K L),
+    (_ : CategoryTheory.Pretriangulated.IsDerivedLimit K L),
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (ModuleCat.{max u v w z}
           (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)))
         _ _ _ _ _ _ (K ⋙ RGamma) h (RGamma.obj L) :=

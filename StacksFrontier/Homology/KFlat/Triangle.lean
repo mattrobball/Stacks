@@ -5,6 +5,7 @@ public import StacksFrontier.Algebra.Homology.KFlat
 public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -45,6 +46,7 @@ open CategoryTheory Pretriangulated MonoidalCategory
 universe u
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- K-flatness is a two-out-of-three property in a distinguished triangle of the homotopy
 category. -/
@@ -59,9 +61,9 @@ theorem kFlat_two_out_of_three_of_distTriang
       ((HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ)).obj K₁)⟦(1 : ℤ)⟧)
     (hT : Triangle.mk f g h ∈
       distTriang (HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ))) :
-    (K₂.KFlat → K₃.KFlat → K₁.KFlat) ∧
-      (K₁.KFlat → K₃.KFlat → K₂.KFlat) ∧
-      (K₁.KFlat → K₂.KFlat → K₃.KFlat) := by
+    ((KFlat K₂) → (KFlat K₃) → (KFlat K₁)) ∧
+      ((KFlat K₁) → (KFlat K₃) → (KFlat K₂)) ∧
+      ((KFlat K₁) → (KFlat K₂) → (KFlat K₃)) := by
   let T := Triangle.mk f g h
   have hq := fun K : CochainComplex (ModuleCat.{u} R) ℤ =>
     HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic K
@@ -86,3 +88,4 @@ theorem kFlat_two_out_of_three_of_distTriang
 end CochainComplex.KFlat
 
 end
+end Stacks

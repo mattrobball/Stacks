@@ -78,7 +78,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
 
 omit [HasWeakSheafify (Opens.grothendieckTopology ↥X) CommRingCat.{u}] in
 /-- **The sheaf of ideals annihilates the internal Hom sheaf out of an exterior power into the
@@ -93,7 +93,7 @@ by `rfl`, but instance search does not cross the two spellings, so the action is
 one the sheaf of modules is indexed by. The ascription names it and changes nothing else. -/
 theorem smul_internalHomSheafExteriorPower_eq_zero (m : ℕ) (U : Opens ↥X)
     (a : Rc.obj.obj (op U)) (ha : a ∈ (idealOfHom φ).obj (op U))
-    (β : (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
+    (β : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
       (quotient Rc (φ := φ))).val.obj (op U)) :
     (show (Stacks.SheafOfModules.Tensor.ringSheaf Rc).obj.obj (op U) from a) • β = 0 :=
   smulHom_eq_zero_of_mem_idealOfHom φ (A.exteriorPower m) (quotient Rc (φ := φ))
@@ -105,7 +105,7 @@ into the quotient; that sheaf is annihilated by the sheaf of ideals, so it desce
 left to be inferred. -/
 def extDescended (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation] (m : ℕ) :=
   descendedModule φ
-    (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)))
+    (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)))
     (fun Y b hb β => smul_internalHomSheafExteriorPower_eq_zero Rc m Y.unop b hb β)
 
 /-- **The descended sheaf is the Ext sheaf.** Restriction of scalars takes `extDescended` to the
@@ -117,7 +117,7 @@ Only isomorphisms are composed here; no annihilation statement is transported. T
 to be inferred. -/
 def extDescendedIso (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation] (m : ℕ) :=
   restrictScalars_descendedModule_iso φ
-      (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)))
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)))
       (fun Y b hb β => smul_internalHomSheafExteriorPower_eq_zero Rc m Y.unop b hb β) ≪≫
     (extIsoInternalHomExteriorPower Rc K m).symm
 

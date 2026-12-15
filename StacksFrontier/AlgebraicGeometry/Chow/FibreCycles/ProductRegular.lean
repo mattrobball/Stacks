@@ -57,10 +57,10 @@ namespace Stacks.Chow
 
 /-- The projective line over the integers is smooth over the terminal scheme. -/
 theorem smooth_terminalFrom_projectiveLine :
-    Smooth (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
-  rw [← terminal.comp_from (projectiveLine (ULift.{u} ℤ) ↘ Spec (.of (ULift.{u} ℤ)))]
-  have := projectiveLine_smooth (ULift.{u} ℤ)
-  have := isIso_terminalFrom_specULiftZ.{u}
+    Smooth (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) := by
+  rw [← terminal.comp_from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) ↘ Spec (.of (ULift.{u} ℤ)))]
+  have := AlgebraicGeometry.projectiveLine_smooth (ULift.{u} ℤ)
+  have := AlgebraicGeometry.isIso_terminalFrom_specULiftZ.{u}
   infer_instance
 
 /-- **The relative projective line is smooth over its base.** It is the base change of `ℙ¹_ℤ`
@@ -84,10 +84,10 @@ This is the hypothesis `hY` of the Tag 0B07 statements of
 `StacksFrontier.AlgebraicGeometry.Intersection.TorFormula.FibreCycleRationalEquivalence`, derived
 from nonsingularity of `X`: the source's hypothesis on `X` already forces it. -/
 theorem isRegular_projectiveLineProduct {Kf : Type u} [Field Kf] [PerfectField Kf]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of Kf)) [LocallyOfFiniteType p] (hX : IsRegular X) :
-    IsRegular (projectiveLineProduct p) :=
-  have : Smooth p := smooth_of_isRegular_over_perfectField p hX
-  isRegular_of_smooth_over_field
+    {X : Scheme.{u}} (p : X ⟶ Spec (.of Kf)) [LocallyOfFiniteType p] (hX : AlgebraicGeometry.IsRegular X) :
+    AlgebraicGeometry.IsRegular (projectiveLineProduct p) :=
+  have : Smooth p := AlgebraicGeometry.smooth_of_isRegular_over_perfectField p hX
+  AlgebraicGeometry.isRegular_of_smooth_over_field
     (pullback.fst p (relativeProjectiveLine (Spec (.of Kf)) ↘ Spec (.of Kf)) ≫ p)
 
 /-- **The family of projective lines over a nonsingular variety is regular**, for a base scheme
@@ -96,8 +96,8 @@ form the Tag 0B07 statements consume, their base being the `C.S` of a Chow situa
 with `hS : C.S = Spec Kf`. -/
 theorem isRegular_projectiveLineProduct_of_eq {Kf : Type u} [Field Kf] [PerfectField Kf]
     {X S : Scheme.{u}} (p : X ⟶ S) [LocallyOfFiniteType p]
-    (hS : S = Spec (.of Kf)) (hX : IsRegular X) :
-    IsRegular (projectiveLineProduct p) := by
+    (hS : S = Spec (.of Kf)) (hX : AlgebraicGeometry.IsRegular X) :
+    AlgebraicGeometry.IsRegular (projectiveLineProduct p) := by
   subst hS
   exact isRegular_projectiveLineProduct p hX
 

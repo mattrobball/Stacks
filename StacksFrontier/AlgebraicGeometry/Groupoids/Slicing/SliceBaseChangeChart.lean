@@ -93,9 +93,10 @@ exceeds the elaborator's heartbeat budget while each separately is comfortably i
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe v u
 
@@ -110,6 +111,7 @@ public theorem IsPullback.isoVertex {C : Type u} [Category.{v} C] {P P' X Y Z : 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `AlgebraicGeometry.quotientBaseChangeIso` for a morphism of `CommRingCat` rather than for an
 algebra structure: the base change of `Spec(R/I) ⟶ Spec R` along `Spec ψ` is `Spec(S/ψ(I)S)`,
@@ -121,10 +123,10 @@ instance, and introducing the instance inside their proofs puts `algebraMap` int
 subsequent goal. -/
 public lemma exists_quotientBaseChangeIso_hom {R S : CommRingCat.{u}} (ψ : R ⟶ S)
     (I : Ideal ↥R) :
-    ∃ e : pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (Spec.map ψ) ≅
-      Spec (CommRingCat.of (↥S ⧸ I.map ψ.hom)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map ψ.hom))) =
-        pullback.snd (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (Spec.map ψ) := by
+    ∃ e : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (AlgebraicGeometry.Spec.map ψ) ≅
+      AlgebraicGeometry.Spec (CommRingCat.of (↥S ⧸ I.map ψ.hom)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map ψ.hom))) =
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (AlgebraicGeometry.Spec.map ψ) := by
   let _alg := ψ.hom.toAlgebra
   exact ⟨quotientBaseChangeIso I, quotientBaseChangeIso_hom_snd I⟩
 
@@ -141,29 +143,29 @@ that the open immersion `hV.fromSpec` is a monomorphism, so by
 `CategoryTheory.IsPullback.comp_mono` the affine square stays a pullback after both legs of its
 cospan are composed with it. The hypothesis `U ≤ t⁻¹V` is an inequality and not an equality, so
 the square comparing the two charts is itself not a pullback and the two cannot be pasted. -/
-public lemma exists_isPullback_quotientMk_appLE {X Y : Scheme.{u}} (t : X ⟶ Y) {V : Y.Opens}
-    (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ t ⁻¹ᵁ V)
+public lemma exists_isPullback_quotientMk_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ t ⁻¹ᵁ V)
     (I : Ideal ↥Γ(Y, V)) :
     ∃ c, IsPullback
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (t.appLE V U hUV).hom)))) c
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (t.appLE V U hUV).hom)))) c
       (hU.fromSpec ≫ t)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ hV.fromSpec) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ hV.fromSpec) := by
   obtain ⟨e, he⟩ := exists_quotientBaseChangeIso_hom (t.appLE V U hUV) I
   refine ⟨e.inv ≫ pullback.fst _ _, ?_⟩
-  have h1 := ((IsPullback.of_hasPullback
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-    (Spec.map (t.appLE V U hUV))).comp_mono hV.fromSpec).flip
+  have h1 := ((CategoryTheory.IsPullback.comp_mono (IsPullback.of_hasPullback
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+    (AlgebraicGeometry.Spec.map (t.appLE V U hUV))) hV.fromSpec)).flip
   rw [hV.SpecMap_appLE_fromSpec t hU hUV] at h1
-  have h2 := h1.isoVertex e.symm
+  have h2 := (CategoryTheory.IsPullback.isoVertex h1 e.symm)
   rwa [show (e.symm.hom ≫ pullback.snd
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (Spec.map (t.appLE V U hUV))) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (t.appLE V U hUV).hom))) from by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (AlgebraicGeometry.Spec.map (t.appLE V U hUV))) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (t.appLE V U hUV).hom))) from by
       rw [Iso.symm_hom, ← he, Iso.inv_hom_id_assoc]] at h2
 
 section Chart
 
-variable {X Y : Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : IsAffineOpen U) {Z : Scheme.{u}}
-  (gL : Z ⟶ Y) {S : CommRingCat.{u}} {ρ : Γ(X, U) ⟶ S} {c : Spec S ⟶ Z}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : AlgebraicGeometry.Scheme.{u}}
+  (gL : Z ⟶ Y) {S : CommRingCat.{u}} {ρ : Γ(X, U) ⟶ S} {c : AlgebraicGeometry.Spec S ⟶ Z}
 
 include hU in
 /-- **The preimage of an affine chart in an affine base change is an affine open.** If the base
@@ -176,16 +178,16 @@ cospan, so they are isomorphic. The square exhibiting the preimage as such a pul
 `AlgebraicGeometry.IsOpenImmersion.isPullback` applied to the two open immersions
 `hU.fromSpec` and the inclusion of the preimage, pasted onto the fibre square itself. -/
 public lemma isAffineOpen_preimage_of_isPullback_fromSpec
-    (hB : IsPullback (Spec.map ρ) c (hU.fromSpec ≫ t) gL) :
-    IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U) := by
+    (hB : IsPullback (AlgebraicGeometry.Spec.map ρ) c (hU.fromSpec ≫ t) gL) :
+    AlgebraicGeometry.IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U) := by
   have hbase : IsPullback (pullback.snd gL t) (pullback.fst gL t) t gL :=
     (IsPullback.of_hasPullback _ _).flip
   have hsq : IsPullback (pullback.snd gL t ∣_ U ≫ hU.isoSpec.hom)
       (pullback.snd gL t ⁻¹ᵁ U).ι hU.fromSpec (pullback.snd gL t) := by
-    refine IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
-    · rw [Category.assoc, hU.isoSpec_hom_fromSpec, morphismRestrict_ι]
-    · rw [hU.opensRange_fromSpec, Scheme.Opens.opensRange_ι]
-  exact IsAffine.of_isIso ((hsq.paste_vert hbase).isoIsPullback _ _ hB).hom
+    refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
+    · rw [Category.assoc, hU.isoSpec_hom_fromSpec, AlgebraicGeometry.morphismRestrict_ι]
+    · rw [hU.opensRange_fromSpec, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
+  exact AlgebraicGeometry.IsAffine.of_isIso ((hsq.paste_vert hbase).isoIsPullback _ _ hB).hom
 
 include hU in
 /-- **Reading the map on sections off a fibre square.** If the base change of `gL : Z ⟶ Y` along
@@ -198,27 +200,27 @@ second projection, by `AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec`; c
 pullback squares gives an isomorphism of spectra over `Spec Γ(X, U)`, and `Spec` is fully
 faithful. -/
 public lemma exists_isIso_app_of_isPullback_fromSpec
-    (hB : IsPullback (Spec.map ρ) c (hU.fromSpec ≫ t) gL)
-    (hW : IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U)) :
+    (hB : IsPullback (AlgebraicGeometry.Spec.map ρ) c (hU.fromSpec ≫ t) gL)
+    (hW : AlgebraicGeometry.IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U)) :
     ∃ α : S ⟶ Γ(pullback gL t, pullback.snd gL t ⁻¹ᵁ U), IsIso α ∧
       (pullback.snd gL t).app U = ρ ≫ α := by
   have hbase : IsPullback (pullback.snd gL t) (pullback.fst gL t) t gL :=
     (IsPullback.of_hasPullback _ _).flip
-  have hsq : IsPullback (Spec.map ((pullback.snd gL t).app U)) hW.fromSpec hU.fromSpec
+  have hsq : IsPullback (AlgebraicGeometry.Spec.map ((pullback.snd gL t).app U)) hW.fromSpec hU.fromSpec
       (pullback.snd gL t) := by
-    refine IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
-    · rw [← Scheme.Hom.appLE_eq_app]
+    refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
+    · rw [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
       exact (hU.SpecMap_appLE_fromSpec (pullback.snd gL t) hW le_rfl).symm
     · rw [hU.opensRange_fromSpec, hW.opensRange_fromSpec]
   have hp := hsq.paste_vert hbase
   have hfst := hp.isoIsPullback_hom_fst _ _ hB
   set e := hp.isoIsPullback _ _ hB with hedef
-  refine ⟨Spec.preimage e.hom, ⟨Spec.preimage e.inv, ?_, ?_⟩, ?_⟩
-  · exact Spec.map_injective (by
-      rw [Spec.map_comp, Spec.map_preimage, Spec.map_preimage, Spec.map_id, e.inv_hom_id])
-  · exact Spec.map_injective (by
-      rw [Spec.map_comp, Spec.map_preimage, Spec.map_preimage, Spec.map_id, e.hom_inv_id])
-  · exact Spec.map_injective (by rw [Spec.map_comp, Spec.map_preimage, hfst])
+  refine ⟨AlgebraicGeometry.Spec.preimage e.hom, ⟨AlgebraicGeometry.Spec.preimage e.inv, ?_, ?_⟩, ?_⟩
+  · exact AlgebraicGeometry.Spec.map_injective (by
+      rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_id, e.inv_hom_id])
+  · exact AlgebraicGeometry.Spec.map_injective (by
+      rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_id, e.hom_inv_id])
+  · exact AlgebraicGeometry.Spec.map_injective (by rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, hfst])
 
 end Chart
 
@@ -237,15 +239,15 @@ public lemma surjective_and_ker_of_eq_quotientMk_comp {R T : CommRingCat.{u}} {J
 
 section Keystone
 
-variable {X Y : Scheme.{u}} (t : X ⟶ Y) {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
-  (hU : IsAffineOpen U) (hUV : U ≤ t ⁻¹ᵁ V) (b : Γ(Y, V))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens}
+  (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ t ⁻¹ᵁ V) (b : Γ(Y, V))
 
 include hU hUV in
 /-- The map on sections over `U` of the second projection of the base change of the slice cut out
 by `b` is surjective. -/
 public lemma surjective_app_pullback_snd_quotientSpan :
     Function.Surjective ((pullback.snd
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
       t).app U).hom := by
   obtain ⟨c, hB⟩ := exists_isPullback_quotientMk_appLE t hV hU hUV (Ideal.span {b})
   obtain ⟨α, hα, happ⟩ := exists_isIso_app_of_isPullback_fromSpec t hU _ hB
@@ -257,7 +259,7 @@ include hU in
 by `b` has kernel generated by the image `t(b)` of the parameter. -/
 public lemma ker_app_pullback_snd_quotientSpan :
     RingHom.ker ((pullback.snd
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
       t).app U).hom = Ideal.span {t.appLE V U hUV b} := by
   obtain ⟨c, hB⟩ := exists_isPullback_quotientMk_appLE t hV hU hUV (Ideal.span {b})
   obtain ⟨α, hα, happ⟩ := exists_isIso_app_of_isPullback_fromSpec t hU _ hB
@@ -277,10 +279,10 @@ These are exactly the two hypotheses of
 this computes the local ring of the base change at a point over `U` as `𝒪_{X, x} ⧸ (t b)`. -/
 public theorem surjective_and_ker_app_pullback_snd_quotientSpan :
     Function.Surjective ((pullback.snd
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
           t).app U).hom ∧
       RingHom.ker ((pullback.snd
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
           t).app U).hom = Ideal.span {t.appLE V U hUV b} :=
   ⟨surjective_app_pullback_snd_quotientSpan t hV hU hUV b,
     ker_app_pullback_snd_quotientSpan t hV hU hUV b⟩
@@ -288,8 +290,8 @@ public theorem surjective_and_ker_app_pullback_snd_quotientSpan :
 include hU hUV in
 /-- The preimage of the affine chart `U` in the base change of the slice is an affine open. -/
 public lemma isAffineOpen_preimage_pullback_snd_quotientSpan :
-    IsAffineOpen (pullback.snd
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+    AlgebraicGeometry.IsAffineOpen (pullback.snd
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
       t ⁻¹ᵁ U) := by
   obtain ⟨c, hB⟩ := exists_isPullback_quotientMk_appLE t hV hU hUV (Ideal.span {b})
   exact isAffineOpen_preimage_of_isPullback_fromSpec t hU _ hB
@@ -298,8 +300,8 @@ end Keystone
 
 section Stalk
 
-variable {X Y : Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : IsAffineOpen U) {Z : Scheme.{u}}
-  (gL : Z ⟶ Y) (hW : IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : AlgebraicGeometry.Scheme.{u}}
+  (gL : Z ⟶ Y) (hW : AlgebraicGeometry.IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U))
   (hsurj : Function.Surjective ((pullback.snd gL t).app U).hom) {w : Γ(X, U)}
   (hker : RingHom.ker ((pullback.snd gL t).app U).hom = Ideal.span {w})
   {z : ↥(pullback gL t)} (hz : pullback.snd gL t z ∈ U)
@@ -342,6 +344,7 @@ end Stalk
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- **The slice's base change, read over an affine chart of the arrow scheme.** Let `A` be an
 affine open of the object scheme of a groupoid scheme, let `B` be an affine open of the arrow
@@ -354,14 +357,14 @@ of a groupoid scheme, which is the form Stacks 0461 clause (4) uses: the two con
 two hypotheses of `AlgebraicGeometry.quotientStalkEquivStalkOfSurjectiveApp`, so together with
 that identification they compute the local ring of `U' ×_{g,U,t} R` at `(u', e(u))` as
 `𝒪_{R, e(u)} ⧸ (t b)`. -/
-public theorem surjective_and_ker_app_pullback_snd_slice {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem surjective_and_ker_app_pullback_snd_slice {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (A : G.objects.left.affineOpens) (B : G.arrows.left.affineOpens)
     (hBA : B.val ≤ G.target.left ⁻¹ᵁ A.val) (b : Γ(G.objects.left, A.val)) :
     Function.Surjective ((pullback.snd
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ A.property.fromSpec)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ A.property.fromSpec)
           G.target.left).app B.val).hom ∧
       RingHom.ker ((pullback.snd
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ A.property.fromSpec)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ A.property.fromSpec)
           G.target.left).app B.val).hom =
         Ideal.span {G.target.left.appLE A.val B.val hBA b} :=
   surjective_and_ker_app_pullback_snd_quotientSpan G.target.left A.property B.property hBA b
@@ -369,3 +372,4 @@ public theorem surjective_and_ker_app_pullback_snd_slice {S : Scheme.{u}} (G : G
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

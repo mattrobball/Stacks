@@ -32,34 +32,37 @@ isomorphism for the stack of a scheme, with no further hypothesis.
 * [Stacks Project, Tag 0H0Z](https://stacks.math.columbia.edu/tag/0H0Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v u
 
 /-- A terminal object of `C` satisfying `P` is terminal in the full subcategory cut out by `P`. -/
 def isTerminalFullSubcategory {C : Type u} [Category.{v} C] (P : ObjectProperty C) {e : C}
     (he : IsTerminal e) (hPe : P e) : IsTerminal (⟨e, hPe⟩ : P.FullSubcategory) :=
-  IsTerminal.ofUniqueHom (fun y ↦ homMk (he.from y.obj))
-    (fun _ _ ↦ hom_ext _ (he.hom_ext _ _))
+  IsTerminal.ofUniqueHom (fun y ↦ CategoryTheory.ObjectProperty.homMk (he.from y.obj))
+    (fun _ _ ↦ CategoryTheory.ObjectProperty.hom_ext _ (he.hom_ext _ _))
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The identity of `U` is a flat object of the fppf site of the stack of `U`. -/
 theorem flatObject_schemeStack_id :
     flatObject B S hS (schemeStack.{u, w} B S hS U).val (Over.mk (𝟙 U)) := by
   have hsm : smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U) (Over.mk (𝟙 U)) := by
     rw [smoothObject_schemeStack_iff]
-    change Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 U))
+    change AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 U))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
   exact (AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS _).1
@@ -69,8 +72,8 @@ theorem flatObject_schemeStack_id :
 def isTerminalFlatObjectSchemeStackId :
     IsTerminal (⟨Over.mk (𝟙 U), flatObject_schemeStack_id.{u, w} B S hS U⟩ :
       (FlatFppf.objectProperty B S hS (schemeStack.{u, w} B S hS U)).FullSubcategory) :=
-  (FlatFppf.objectProperty B S hS (schemeStack.{u, w} B S hS U)).isTerminalFullSubcategory
-    Over.mkIdTerminal _
+  (CategoryTheory.ObjectProperty.isTerminalFullSubcategory (FlatFppf.objectProperty B S hS (schemeStack.{u, w} B S hS U))
+    Over.mkIdTerminal _)
 
 namespace FlatFppf
 
@@ -99,3 +102,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

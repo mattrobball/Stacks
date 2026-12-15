@@ -37,9 +37,10 @@ generator, `g^*Sym(ℰ)` being a symmetric algebra on `g^*ℰ` (Stacks 01CI).
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open SheafOfModules.GradedAlgebra
 open Stacks.AlgebraicGeometry.ModuleLimits Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
@@ -285,3 +286,4 @@ end Naturality
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

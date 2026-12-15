@@ -86,9 +86,10 @@ an unspecified equivalence.
 * [Stacks Project, Tag 0D89](https://stacks.math.columbia.edu/tag/0D89)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SemiRepresentable
 
@@ -619,3 +620,4 @@ theorem isEquivalence_assembleOver {C : Type u} [Category.{v} C]
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

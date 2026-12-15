@@ -46,17 +46,19 @@ source is closed and misses the point.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 section Restriction
 
-variable {T' T : B.Scheme} (k : T' ⟶ T) [Etale (B.inclusion.map k)]
+variable {T' T : B.Scheme} (k : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map k)]
 
 /-- Restriction of sheaves along an étale morphism `k : T' ⟶ T`: the direct image along
 composition with `k`, so that the sections over an étale `T'`-scheme `A` are the sections over
@@ -72,7 +74,7 @@ neighbourhood of a geometric point `x` of `T'` is a neighbourhood of any geometr
 with the same residue field and `x ∘ k = z`, with the same chosen lift. -/
 @[simps]
 def smallEtaleRestrictionNeighborhoods {K : Type u} [Field K] [IsAlgClosed K]
-    (x : Spec (.of K) ⟶ B.inclusion.obj T') (z : Spec (.of K) ⟶ B.inclusion.obj T)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T') (z : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T)
     (hz : x ≫ B.inclusion.map k = z) :
     (geometricPointFiber B T'.obj T'.property ⟨K, x⟩).Elements ⥤
       (geometricPointFiber B T.obj T.property ⟨K, z⟩).Elements where
@@ -98,7 +100,7 @@ def smallEtaleRestrictionNeighborhoods {K : Type u} [Field K] [IsAlgClosed K]
 morphism `k` to the stalk of the sheaf at `z = x ∘ k`, sending a germ to the germ of the same
 section. -/
 def smallEtaleRestrictionStalkMap {K : Type u} [Field K] [IsAlgClosed K]
-    (x : Spec (.of K) ⟶ B.inclusion.obj T') (z : Spec (.of K) ⟶ B.inclusion.obj T)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T') (z : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T)
     (hz : x ≫ B.inclusion.map k = z)
     (H : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     etaleStalk B T'.obj T'.property ⟨K, x⟩ ((smallEtaleRestrictionAlong B k _).obj H).obj ⟶
@@ -109,7 +111,7 @@ def smallEtaleRestrictionStalkMap {K : Type u} [Field K] [IsAlgClosed K]
 /-- **The restriction stalk map on germs.** The germ at a neighbourhood `A` of `x` of a section
 of the restriction is the germ, at `A` regarded as a neighbourhood of `z`, of the same section. -/
 theorem smallEtaleRestrictionStalkMap_germ {K : Type u} [Field K] [IsAlgClosed K]
-    (x : Spec (.of K) ⟶ B.inclusion.obj T') (z : Spec (.of K) ⟶ B.inclusion.obj T)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T') (z : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T)
     (hz : x ≫ B.inclusion.map k = z)
     (H : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (A : (geometricPointFiber B T'.obj T'.property ⟨K, x⟩).Elements)
@@ -130,7 +132,7 @@ section Empty
 /-- **A sheaf of sets has a section over an empty object.** The empty sieve covers an object with
 empty underlying scheme (`Stacks.EtaleCohomology.bot_mem_topology`), so the sections over it form
 a terminal object. -/
-theorem nonempty_sections_of_isEmpty (S : Scheme.{u}) (hS : B.Contains S)
+theorem nonempty_sections_of_isEmpty (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     (U : SmallEtale B S hS) (hU : IsEmpty ((SmallEtale.toScheme B S hS).obj U)) :
     Nonempty (F.obj.obj (op U)) :=
@@ -141,7 +143,7 @@ theorem nonempty_sections_of_isEmpty (S : Scheme.{u}) (hS : B.Contains S)
 The image of the source is closed and misses the point, so the point has an open neighbourhood
 over which the base change is empty, and the sheaf has a section over that empty base change. -/
 theorem nonempty_etaleStalk_pushforward_of_isEmpty_lifts {X Y : B.Scheme} (k : X ⟶ Y)
-    [IsIntegralHom (B.inclusion.map k)] (z : GeometricPoint Y.obj)
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map k)] (z : GeometricPoint Y.obj)
     (hz : IsEmpty {a : z.source ⟶ X.obj // a ≫ B.inclusion.map k = z.hom})
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     Nonempty (etaleStalk B Y.obj Y.property z ((B.smallPushforward k _).obj F).obj) := by
@@ -151,23 +153,23 @@ theorem nonempty_etaleStalk_pushforward_of_isEmpty_lifts {X Y : B.Scheme} (k : X
   have hsize : B.Contains O := (Scheme.size_coe_opens_le _ O).trans_lt Y.property
   let W : SmallEtale B Y.obj Y.property :=
     ⟨Over.mk (ObjectProperty.homMk O.ι : B.obj O hsize ⟶ Y), by
-      change Etale O.ι
+      change AlgebraicGeometry.Etale O.ι
       infer_instance⟩
   have hrange : Set.range z.hom ⊆ Set.range O.ι := by
     rintro _ ⟨a, rfl⟩
     refine ⟨⟨z.hom a, ?_⟩, rfl⟩
     rwa [Subsingleton.elim a default]
   let w : (geometricPointFiber B Y.obj Y.property z).obj W :=
-    ⟨IsOpenImmersion.lift O.ι z.hom hrange, IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι z.hom hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   have hempty : IsEmpty ((SmallEtale.toScheme B X.obj X.property).obj
       ((smallEtaleBaseChange B k).obj W)) := by
     refine ⟨fun p => ?_⟩
     let p' : B.inclusion.obj (pullback W.obj.hom k) := p
     have hw := (isPullback_smallEtaleBaseChange_inclusion B k W).w
     have hp : (B.inclusion.map (pullback.snd W.obj.hom k) ≫ B.inclusion.map k) p' ∈ O := by
-      rw [← hw, Scheme.Hom.comp_apply]
+      rw [← hw, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (B.inclusion.map (pullback.fst W.obj.hom k) p').property
-    rw [Scheme.Hom.comp_apply] at hp
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at hp
     exact hO hp
   obtain ⟨s⟩ := nonempty_sections_of_isEmpty B X.obj X.property F _ hempty
   exact ⟨colimit.ι ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property z)).op ⋙
@@ -202,7 +204,7 @@ structure SmallEtaleIntegralStages {X Y : B.Scheme} (f : X ⟶ Y) where
   /-- `X` is the limit of the underlying system of schemes. -/
   isLimit : IsLimit (B.inclusion.mapCone (Cone.mk X proj))
   /-- Every stage is finite over `Y`. -/
-  finite : ∀ i, IsFinite (B.inclusion.map (str.app i))
+  finite : ∀ i, AlgebraicGeometry.IsFinite (B.inclusion.map (str.app i))
 
 namespace SmallEtaleIntegralStages
 
@@ -211,35 +213,35 @@ attribute [instance] preorder nonempty directed
 variable {B} {X Y : B.Scheme} {f : X ⟶ Y} (P : SmallEtaleIntegralStages B f)
 
 /-- A stage is finite over `Y`. -/
-instance (i : P.indexᵒᵖ) : IsFinite (B.inclusion.map (P.str.app i)) := P.finite i
+instance (i : P.indexᵒᵖ) : AlgebraicGeometry.IsFinite (B.inclusion.map (P.str.app i)) := P.finite i
 
 /-- The transition morphisms between the stages are finite, being morphisms between schemes
 finite over `Y`. -/
 theorem isFinite_map {i j : P.indexᵒᵖ} (a : i ⟶ j) :
-    IsFinite (B.inclusion.map (P.diagram.map a)) := by
+    AlgebraicGeometry.IsFinite (B.inclusion.map (P.diagram.map a)) := by
   have h : B.inclusion.map (P.diagram.map a) ≫ B.inclusion.map (P.str.app j) =
       B.inclusion.map (P.str.app i) := by
     rw [← Functor.map_comp]
     exact congrArg B.inclusion.map ((P.str.naturality a).trans (Category.comp_id _))
-  have : IsFinite (B.inclusion.map (P.diagram.map a) ≫ B.inclusion.map (P.str.app j)) := by
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map (P.diagram.map a) ≫ B.inclusion.map (P.str.app j)) := by
     rw [h]
     infer_instance
-  exact IsFinite.of_comp _ (B.inclusion.map (P.str.app j))
+  exact AlgebraicGeometry.IsFinite.of_comp _ (B.inclusion.map (P.str.app j))
 
 /-- The transition morphisms between the stages are affine. -/
 instance isAffineHom_map {i j : P.indexᵒᵖ} (a : i ⟶ j) :
-    IsAffineHom ((P.diagram ⋙ B.inclusion).map a) := by
+    AlgebraicGeometry.IsAffineHom ((P.diagram ⋙ B.inclusion).map a) := by
   have := P.isFinite_map a
-  change IsAffineHom (B.inclusion.map (P.diagram.map a))
+  change AlgebraicGeometry.IsAffineHom (B.inclusion.map (P.diagram.map a))
   infer_instance
 
 /-- The projections to the stages are integral when `f` is. -/
-theorem isIntegralHom_proj [IsIntegralHom (B.inclusion.map f)] (i : P.indexᵒᵖ) :
-    IsIntegralHom (B.inclusion.map (P.proj.app i)) := by
-  have : IsIntegralHom (B.inclusion.map (P.proj.app i) ≫ B.inclusion.map (P.str.app i)) := by
+theorem isIntegralHom_proj [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] (i : P.indexᵒᵖ) :
+    AlgebraicGeometry.IsIntegralHom (B.inclusion.map (P.proj.app i)) := by
+  have : AlgebraicGeometry.IsIntegralHom (B.inclusion.map (P.proj.app i) ≫ B.inclusion.map (P.str.app i)) := by
     rw [← Functor.map_comp, P.fac i]
     infer_instance
-  exact IsIntegralHom.of_comp _ (B.inclusion.map (P.str.app i))
+  exact AlgebraicGeometry.IsIntegralHom.of_comp _ (B.inclusion.map (P.str.app i))
 
 /-- The cone of projections commutes with the transition morphisms. -/
 theorem proj_comp_map {i j : P.indexᵒᵖ} (a : i ⟶ j) :
@@ -260,8 +262,8 @@ theorem exists_stage_neighborhood (x : GeometricPoint X.obj)
         (SmallEtale.toScheme B X.obj X.property).map φ = U.val.val := by
   obtain ⟨b, hbaff, ⟨r⟩⟩ := exists_isAffine_refinement_geometricPointFiber B X.obj X.property x U
   let A : Over (B.inclusion.obj X) := Over.mk (B.inclusion.map b.obj.obj.hom)
-  have : IsAffine A.left := hbaff
-  have : Etale A.hom := b.obj.property
+  have : AlgebraicGeometry.IsAffine A.left := hbaff
+  have : AlgebraicGeometry.Etale A.hom := b.obj.property
   obtain ⟨i, Ai, hAaff, hAet, ⟨e⟩⟩ := Stacks.EtaleCohomology.exists_affine_etale_model_of_isLimit
     (P.diagram ⋙ B.inclusion) (B.inclusion.mapCone (Cone.mk X P.proj)) P.isLimit A
   have hsize : B.Contains Ai.left :=
@@ -313,7 +315,7 @@ theorem exists_stage_neighborhood (x : GeometricPoint X.obj)
 étale site with affine target is a limit of finite morphisms whose stages are again objects of the
 site. The stages are the spectra of the finitely generated subalgebras, finite over the affine
 target, so their size is bounded by that of the target. -/
-def ofIsAffine (f : X ⟶ Y) [IsIntegralHom (B.inclusion.map f)] [IsAffine (B.inclusion.obj Y)] :
+def ofIsAffine (f : X ⟶ Y) [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)] :
     SmallEtaleIntegralStages B f :=
   let p := Stacks.EtaleCohomology.integralLimitPresentation (B.inclusion.map f)
   let := p.indexPreorder
@@ -321,9 +323,9 @@ def ofIsAffine (f : X ⟶ Y) [IsIntegralHom (B.inclusion.map f)] [IsAffine (B.in
   let := p.indexDirected
   have hsize : ∀ i, B.Contains (p.diagram.obj i) := fun i => by
     have := p.stageFinite i
-    have : IsAffine (((Functor.const p.indexTypeᵒᵖ).obj (B.inclusion.obj Y)).obj i) :=
-      inferInstanceAs (IsAffine (B.inclusion.obj Y))
-    have : IsAffine (p.diagram.obj i) := isAffine_of_isAffineHom (p.structureMap.app i)
+    have : AlgebraicGeometry.IsAffine (((Functor.const p.indexTypeᵒᵖ).obj (B.inclusion.obj Y)).obj i) :=
+      inferInstanceAs (AlgebraicGeometry.IsAffine (B.inclusion.obj Y))
+    have : AlgebraicGeometry.IsAffine (p.diagram.obj i) := AlgebraicGeometry.isAffine_of_isAffineHom (p.structureMap.app i)
     exact (Scheme.size_le_of_locallyOfFiniteType (p.structureMap.app i)).trans_lt Y.property
   { index := p.indexType
     diagram := (schemeSizeBelow B.cutoff).lift p.diagram hsize
@@ -342,3 +344,4 @@ end SmallEtaleIntegralStages
 end Stages
 
 end AlgebraicGeometry
+end Stacks

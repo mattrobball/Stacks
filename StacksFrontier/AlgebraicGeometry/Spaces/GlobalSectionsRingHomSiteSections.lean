@@ -74,9 +74,10 @@ be computed.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules (fSharpSet)
 
 noncomputable section
@@ -84,8 +85,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The ring map on global regular functions of Stacks 0732 is `Γ` of the structure map of
@@ -105,16 +107,16 @@ Kan-extension form of the direct image by `AlgebraicGeometry.Space.structureShar
 `AlgebraicGeometry.Space.chartProjection_structureMapApp`. -/
 theorem ringSectionHom_globalSectionsRingHomSite (f : X ⟶ Y)
     (a : RingCat.sectionsSubring (structureRingSheaf B S hS Y).obj) :
-    Sheaf.ringSectionHom (structureRingSheaf B S hS X)
+    CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS X)
         (globalSectionsRingHomSite B S hS f a) =
       (smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforwardTerminalHomEquiv
           (structureSetSheaf B S hS X)
-        (Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ structureSharpSet B S hS f) :=
+        (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ structureSharpSet B S hS f) :=
   (Stacks.Cohomology.SiteModules.ringSectionHom_globalSectionsRingHom
       (smallEtaleRingedToposModulesHom B S hS f) a).trans
     (congrArg (fun m ↦ MorphismOfTopoi.pushforwardTerminalHomEquiv
         (smallEtaleRingedToposModulesHom B S hS f).toToposHom (structureSetSheaf B S hS X)
-        (Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ m))
+        (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ m))
       (fSharpSet_smallEtaleRingedToposModulesHom B S hS f))
 
 /-- **The ring map on global regular functions, in the inverse-image form of the structure
@@ -125,12 +127,12 @@ This is the form that reads off over a single étale chart of `X`, in
 `AlgebraicGeometry.Space.globalSectionsRingHomSite_val_apply`. -/
 theorem ringSectionHom_globalSectionsRingHomSite_inverseImage (f : X ⟶ Y)
     (a : RingCat.sectionsSubring (structureRingSheaf B S hS Y).obj) :
-    Sheaf.ringSectionHom (structureRingSheaf B S hS X)
+    CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS X)
         (globalSectionsRingHomSite B S hS f a) =
       (MorphismOfTopoi.inverseImageTerminalIso
             (smallEtaleRingedToposModulesHom B S hS f).toToposHom).inv ≫
         (smallEtaleRingedToposModulesHom B S hS f).toToposHom.inverseImage.map
-            (Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a) ≫
+            (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a) ≫
           (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
             (smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage :=
   Stacks.Cohomology.SiteModules.ringSectionHom_globalSectionsRingHom_inverseImage
@@ -147,8 +149,8 @@ theorem globalSectionsRingHomSite_val_apply (f : X ⟶ Y)
         (((MorphismOfTopoi.inverseImageTerminalIso
               (smallEtaleRingedToposModulesHom B S hS f).toToposHom).inv ≫
             (smallEtaleRingedToposModulesHom B S hS f).toToposHom.inverseImage.map
-              (Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a)).hom.app U
-          (Sheaf.terminalSheafSection (SmallEtale.topology B S hS X.obj) U)) :=
+              (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a)).hom.app U
+          (CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS X.obj) U)) :=
   Stacks.Cohomology.SiteModules.globalSectionsRingHom_val_apply_fSharpInverseImage
     (smallEtaleRingedToposModulesHom B S hS f) a U
 
@@ -166,11 +168,11 @@ theorem ringSectionHom_comp_structureSharpSet (f : X ⟶ Y)
     (α : ⊤_ (Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) ⟶
       (smallEtaleDirectImage B S hS f).obj
         (⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)))) :
-    Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ structureSharpSet B S hS f =
+    CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ structureSharpSet B S hS f =
       α ≫ (smallEtaleDirectImage B S hS f).map
-        (Sheaf.ringSectionHom (structureRingSheaf B S hS X)
+        (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS X)
           (globalSectionsRingHomSite B S hS f a)) :=
-  (congrArg (fun m ↦ Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ m)
+  (congrArg (fun m ↦ CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS Y) a ≫ m)
       (fSharpSet_smallEtaleRingedToposModulesHom B S hS f)).symm.trans
     (Stacks.Cohomology.SiteModules.ringSectionHom_comp_fSharpSet
       (smallEtaleRingedToposModulesHom B S hS f) a α)
@@ -201,14 +203,14 @@ theorem globalSectionsRingHomSite_val_chartPullback (f : X ⟶ Y)
         (smallEtaleDirectImage B S hS f).obj (structureSetSheaf B S hS X) ↦
       (moduleChartProjection B S hS f V j).app (structureSetSheaf B S hS X)
         (m.hom.app (op V)
-          (Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op V))))
+          (CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op V))))
     (ringSectionHom_comp_structureSharpSet B S hS f a
       (((smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforwardTerminalHomEquiv
         (⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)))).symm (𝟙 _)))
   refine Eq.trans ?_ (Eq.trans key.symm
     (moduleChartProjection_app_structureSharp B S hS f V j (a.val (op V))))
   exact (NatTrans.naturality_apply (moduleChartProjection B S hS f V j)
-    (Sheaf.ringSectionHom (structureRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.ringSectionHom (structureRingSheaf B S hS X)
       (globalSectionsRingHomSite B S hS f a)) _).symm
 
 /-- **The ring map on global regular functions, on a commutative diagram of étale scheme charts
@@ -237,3 +239,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

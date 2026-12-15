@@ -74,7 +74,7 @@ other is `Int.emod_def`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.GradedModule (shiftedGrading)
 open scoped Stacks.GradedLocalization
 
@@ -104,17 +104,17 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 /-- **Equal gradings have the same associated sheaf.** The construction takes no decomposition
 datum, and the compatibility `SetLike.GradedSMul` it does take is a proposition, so the two
 instance arguments agree by proof irrelevance. -/
-theorem associatedModuleSheaf_congr {𝒨₁ 𝒨₂ : ℤ → τ} [SetLike.GradedSMul 𝒜 𝒨₁]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf_congr {𝒨₁ 𝒨₂ : ℤ → τ} [SetLike.GradedSMul 𝒜 𝒨₁]
     [SetLike.GradedSMul 𝒜 𝒨₂] (h : 𝒨₁ = 𝒨₂) :
     associatedModuleSheaf 𝒜 𝒨₁ = associatedModuleSheaf 𝒜 𝒨₂ := by
   subst h
   rfl
 
 /-- **`M(q)(m)~ = M(m + q)~`**, the half of the source's identification that is an identity. -/
-theorem associatedModuleSheaf_shiftedGrading (𝒨 : ℤ → τ) [SetLike.GradedSMul 𝒜 𝒨] (q m : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf_shiftedGrading (𝒨 : ℤ → τ) [SetLike.GradedSMul 𝒜 𝒨] (q m : ℤ) :
     associatedModuleSheaf 𝒜 (shiftedGrading (shiftedGrading 𝒨 q) m)
       = associatedModuleSheaf 𝒜 (shiftedGrading 𝒨 (m + q)) :=
-  associatedModuleSheaf_congr 𝒜 (Stacks.GradedModule.shiftedGrading_shiftedGrading 𝒨 q m)
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf_congr 𝒜 (Stacks.GradedModule.shiftedGrading_shiftedGrading 𝒨 q m)
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

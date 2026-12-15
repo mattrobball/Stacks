@@ -92,7 +92,7 @@ variable {X W : Scheme.{u}} (N' N : X.Modules)
 /-- **The base change `N' ×_X W ⟶ N ×_X W` of the morphism `i : N' ⟶ N` of [Stacks, Tag 0FAA]**
 along `t : W ⟶ X`: it is `i` on the first factor and the identity on the second. -/
 def subbundleEmbeddingPullbackMap (inc : N' ⟶ N) :
-    pullback (dualVectorBundleToBase N') t ⟶ pullback (dualVectorBundleToBase N) t :=
+    Limits.pullback (dualVectorBundleToBase N') t ⟶ Limits.pullback (dualVectorBundleToBase N) t :=
   pullback.lift (pullback.fst _ _ ≫ subbundleEmbedding N' N inc) (pullback.snd _ _) <| by
     rw [Category.assoc, subbundleEmbedding_comp_dualVectorBundleToBase]
     exact pullback.condition
@@ -114,7 +114,7 @@ theorem subbundleEmbeddingPullbackMap_snd (inc : N' ⟶ N) :
 schemes over `X`. -/
 theorem subbundleEmbeddingPullbackMap_eq (inc : N' ⟶ N) :
     subbundleEmbeddingPullbackMap N' N t inc =
-      ((Over.pullback t).map (Scheme.Modules.vectorBundleMap X (dualMap inc))).left :=
+      ((Over.pullback t).map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap inc))).left :=
   rfl
 
 /-- The base change of `i` is a base change of `i` in the categorical sense. -/
@@ -159,48 +159,48 @@ of the dual base-change isomorphism `t^*(𝒩^∨) ≅ (t^*𝒩)^∨` of [Stacks
 @[ega "IV 18.5.1" "partial"]
 def dualVectorBundlePullbackOverIso (N : X.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] :
-    (Over.pullback t).obj (Scheme.Modules.vectorBundleOver X (F := dualSheaf N)) ≅
-      Scheme.Modules.vectorBundleOver W (F := dualSheaf ((Scheme.Modules.pullback t).obj N)) :=
-  Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N) ≪≫
-    ({ hom := Scheme.Modules.vectorBundleMap W
+    (Over.pullback t).obj (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N)) ≅
+      AlgebraicGeometry.Scheme.Modules.vectorBundleOver W (F := dualSheaf ((Scheme.Modules.pullback t).obj N)) :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N) ≪≫
+    ({ hom := AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
          (F := dualSheaf ((Scheme.Modules.pullback t).obj N))
          (G := (Scheme.Modules.pullback t).obj (dualSheaf N))
          (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).inv
-       inv := Scheme.Modules.vectorBundleMap W
+       inv := AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
          (F := (Scheme.Modules.pullback t).obj (dualSheaf N))
          (G := dualSheaf ((Scheme.Modules.pullback t).obj N))
          (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).hom
-       hom_inv_id := (Scheme.Modules.vectorBundleMap_comp W
+       hom_inv_id := (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp W
            (F := (Scheme.Modules.pullback t).obj (dualSheaf N))
            (G := dualSheaf ((Scheme.Modules.pullback t).obj N))
            (H := (Scheme.Modules.pullback t).obj (dualSheaf N))
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).hom
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).inv).symm.trans
-         ((congrArg (Scheme.Modules.vectorBundleMap W
+         ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
              (F := (Scheme.Modules.pullback t).obj (dualSheaf N))
              (G := (Scheme.Modules.pullback t).obj (dualSheaf N)))
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).hom_inv_id).trans
-           (Scheme.Modules.vectorBundleMap_id W
+           (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id W
              (F := (Scheme.Modules.pullback t).obj (dualSheaf N))))
-       inv_hom_id := (Scheme.Modules.vectorBundleMap_comp W
+       inv_hom_id := (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp W
            (F := dualSheaf ((Scheme.Modules.pullback t).obj N))
            (G := (Scheme.Modules.pullback t).obj (dualSheaf N))
            (H := dualSheaf ((Scheme.Modules.pullback t).obj N))
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).inv
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).hom).symm.trans
-         ((congrArg (Scheme.Modules.vectorBundleMap W
+         ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
              (F := dualSheaf ((Scheme.Modules.pullback t).obj N))
              (G := dualSheaf ((Scheme.Modules.pullback t).obj N)))
            (Stacks.FundamentalGroup.pullbackDualSheafIso t N hN).inv_hom_id).trans
-           (Scheme.Modules.vectorBundleMap_id W
+           (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id W
              (F := dualSheaf ((Scheme.Modules.pullback t).obj N)))) } :
-      Scheme.Modules.vectorBundleOver W (F := (Scheme.Modules.pullback t).obj (dualSheaf N)) ≅
-        Scheme.Modules.vectorBundleOver W (F := dualSheaf ((Scheme.Modules.pullback t).obj N)))
+      AlgebraicGeometry.Scheme.Modules.vectorBundleOver W (F := (Scheme.Modules.pullback t).obj (dualSheaf N)) ≅
+        AlgebraicGeometry.Scheme.Modules.vectorBundleOver W (F := dualSheaf ((Scheme.Modules.pullback t).obj N)))
 
 /-- **`𝐕(𝒩^∨) ×_X W ≅ 𝐕((t^*𝒩)^∨)`**, on underlying schemes. -/
 def dualVectorBundlePullbackIso (N : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] :
-    pullback (dualVectorBundleToBase N) t ≅ dualVectorBundle ((Scheme.Modules.pullback t).obj N) :=
+    Limits.pullback (dualVectorBundleToBase N) t ≅ dualVectorBundle ((Scheme.Modules.pullback t).obj N) :=
   (Over.forget W).mapIso (dualVectorBundlePullbackOverIso t N)
 
 /-- The identification `𝐕(𝒩^∨) ×_X W ≅ 𝐕((t^*𝒩)^∨)` is one of schemes over `W`. -/
@@ -227,39 +227,39 @@ theorem subbundleEmbeddingPullbackMap_comp_dualVectorBundlePullbackIso_hom (N' N
         (Stacks.FundamentalGroup.pullbackDualSheafIso t N' inferInstance).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
     exact pullbackDualMap_naturality t inc
-  have hover : (Over.pullback t).map (Scheme.Modules.vectorBundleMap X (dualMap inc)) ≫
-        (Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom ≫
-          Scheme.Modules.vectorBundleMap W
+  have hover : (Over.pullback t).map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap inc)) ≫
+        (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom ≫
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
             (Stacks.FundamentalGroup.pullbackDualSheafIso t N inferInstance).inv =
-      (Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N')).hom ≫
-        Scheme.Modules.vectorBundleMap W
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N')).hom ≫
+        AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
             (Stacks.FundamentalGroup.pullbackDualSheafIso t N' inferInstance).inv ≫
-          Scheme.Modules.vectorBundleMap W (dualMap ((Scheme.Modules.pullback t).map inc)) := by
-    have hnat := Scheme.Modules.vectorBundlePullbackOverIso_hom_naturality t (dualMap inc)
-    have hcomp : Scheme.Modules.vectorBundleMap W ((Scheme.Modules.pullback t).map (dualMap inc)) ≫
-          Scheme.Modules.vectorBundleMap W
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap W (dualMap ((Scheme.Modules.pullback t).map inc)) := by
+    have hnat := AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso_hom_naturality t (dualMap inc)
+    have hcomp : AlgebraicGeometry.Scheme.Modules.vectorBundleMap W ((Scheme.Modules.pullback t).map (dualMap inc)) ≫
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
             (Stacks.FundamentalGroup.pullbackDualSheafIso t N inferInstance).inv =
-        Scheme.Modules.vectorBundleMap W
+        AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
             (Stacks.FundamentalGroup.pullbackDualSheafIso t N' inferInstance).inv ≫
-          Scheme.Modules.vectorBundleMap W (dualMap ((Scheme.Modules.pullback t).map inc)) :=
-      (Scheme.Modules.vectorBundleMap_comp W _ _).symm.trans
-        ((congrArg (Scheme.Modules.vectorBundleMap W) hdual).trans
-          (Scheme.Modules.vectorBundleMap_comp W _ _))
-    calc _ = ((Over.pullback t).map (Scheme.Modules.vectorBundleMap X (dualMap inc)) ≫
-          (Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom) ≫
-            Scheme.Modules.vectorBundleMap W
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap W (dualMap ((Scheme.Modules.pullback t).map inc)) :=
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp W _ _).symm.trans
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap W) hdual).trans
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp W _ _))
+    calc _ = ((Over.pullback t).map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap inc)) ≫
+          (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom) ≫
+            AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
               (Stacks.FundamentalGroup.pullbackDualSheafIso t N inferInstance).inv :=
           (Category.assoc _ _ _).symm
       _ = _ := by rw [hnat, Category.assoc, hcomp]
   have h2 := congrArg CommaMorphism.left hover
   simp only [Over.comp_left] at h2
   have e1 : (dualVectorBundlePullbackIso t N).hom =
-      (Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom.left ≫
-        (Scheme.Modules.vectorBundleMap W
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N)).hom.left ≫
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
           (Stacks.FundamentalGroup.pullbackDualSheafIso t N inferInstance).inv).left := rfl
   have e2 : (dualVectorBundlePullbackIso t N').hom =
-      (Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N')).hom.left ≫
-        (Scheme.Modules.vectorBundleMap W
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackOverIso t (dualSheaf N')).hom.left ≫
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap W
           (Stacks.FundamentalGroup.pullbackDualSheafIso t N' inferInstance).inv).left := rfl
   rw [e1, e2, subbundleEmbeddingPullbackMap_eq]
   refine Eq.trans ?_ (h2.trans ?_)
@@ -424,7 +424,7 @@ theorem isClosedImmersion_subbundleEmbeddingRestrict (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (pr : N ⟶ E)
     (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact) :
     IsClosedImmersion (subbundleEmbeddingRestrict N' N inc U) := by
-  have hS := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq
+  have hS := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq
   have := subbundleEmbedding_isClosedImmersion_of_shortExact ((Scheme.Modules.pullback U.ι).obj N')
     ((Scheme.Modules.pullback U.ι).obj N) ((Scheme.Modules.pullback U.ι).obj E)
     ((Scheme.Modules.pullback U.ι).map inc) ((Scheme.Modules.pullback U.ι).map pr)
@@ -588,7 +588,7 @@ theorem subbundleEmbeddingPullbackMap_pushforward_flatPullback_eq_topChernCap (x
     rw [← Functor.map_comp, w, Functor.map_zero]
   have hseqW : (ShortComplex.mk ((Scheme.Modules.pullback t).map inc)
       ((Scheme.Modules.pullback t).map pr) wW).ShortExact :=
-    @Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree W X t
+    @AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree W X t
       (ShortComplex.mk inc pr w) hseq (inferInstanceAs
         (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E))
   let := subbundleEmbedding_isClosedImmersion_of_shortExact ((Scheme.Modules.pullback t).obj N')

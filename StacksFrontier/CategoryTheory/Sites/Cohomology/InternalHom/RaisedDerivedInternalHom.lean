@@ -75,13 +75,15 @@ is a `Prop`, so taking it as a hypothesis cannot create a diamond with any other
 * [Stacks Project, Tag 0A8X](https://stacks.math.columbia.edu/tag/0A8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u d e
 
 namespace AlgebraicGeometry.RingedSite.Raised
+open scoped _root_.AlgebraicGeometry
 
 /-- The chosen functorial K-injective resolution preserves quasi-isomorphisms, in any
 Grothendieck abelian category. This is not part of the interface of the resolution functor; it
@@ -306,3 +308,4 @@ end Agreement
 end AlgebraicGeometry.RingedSite.Raised
 
 end
+end Stacks

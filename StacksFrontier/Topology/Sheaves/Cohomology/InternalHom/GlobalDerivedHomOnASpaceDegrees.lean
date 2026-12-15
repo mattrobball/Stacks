@@ -69,7 +69,7 @@ of morphisms `K ⟶ L` in `D(O_X)`. -/
 @[stacks 0B6A "H^0(RHom_X(K, L)) = Hom_{D(O_X)}(K, L), for an arbitrary ringed space"]
 def globalDerivedHomHomologyZeroEquiv (K L : DerivedCategory (StructureSheafModules Rc)) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
           (((globalDerivedHom Rc).obj (op K)).obj L)) : Type u) ≃+ (K ⟶ L) :=
   globalDerivedHomDegreeZeroEquiv Rc K L
 
@@ -80,9 +80,9 @@ groups, is the group `Ext^p_{D(O_X)}(K, L) = Hom_{D(O_X)}(K, L[p])`. -/
 p ∈ ℤ, for an arbitrary ringed space"]
 def globalDerivedHomHomologyEquiv (K L : DerivedCategory (StructureSheafModules Rc)) (p : ℤ) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} p).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
           (((globalDerivedHom Rc).obj (op K)).obj L)) : Type u) ≃+ (K ⟶ L⟦p⟧) :=
-  RingedSite.globalDerivedHomModulesDegreeEquiv (ringedSite Rc) K L p
+  AlgebraicGeometry.RingedSite.globalDerivedHomModulesDegreeEquiv (ringedSite Rc) K L p
 
 end Stacks.SheafOfModules
 

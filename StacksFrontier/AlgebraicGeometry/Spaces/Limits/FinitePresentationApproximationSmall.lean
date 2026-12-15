@@ -35,15 +35,17 @@ base changing the stages back to `Y` concludes
 * [Stacks Project, Tag 09NS](https://stacks.math.columbia.edu/tag/09NS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism from a quasi-compact algebraic space factors through a quasi-compact open
 subspace of the target.** The image of `|X|` in `|Y|` is compact; it is covered by finitely many
@@ -80,27 +82,27 @@ theorem exists_quasiCompact_openSubspace_factor {X Y : (BigFppfOver B S hS)ᵒ�
 `Spec ℤ`, by the same scheme.** -/
 theorem exists_atlas_viewOverIntegers {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ X)
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
-    ∃ (U' : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)
+    ∃ (U' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
       (q' : yoneda.obj U' ⟶ viewOverIntegers B S hS B.contains_terminal X),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal)).presheaf q' ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal)).presheaf q' ∧
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj U' =
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)).presheaf q' ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)).presheaf q' ∧
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).obj U' =
         (BigFppfOver.toScheme B S hS).obj U := by
   let k : B.obj hS ⟶ B.obj B.contains_terminal := ⟨terminal.from S⟩
-  have := MorphismProperty.RespectsIso.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal)
-  exact ⟨(Over.map k).obj U, ((OverShriek.relocalizeYonedaIso k).app U).inv ≫
-    (OverShriek.relocalizePresheafFunctor k).map q,
+  have := MorphismProperty.RespectsIso.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+  exact ⟨(Over.map k).obj U, ((CategoryTheory.OverShriek.relocalizeYonedaIso k).app U).inv ≫
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map q,
     MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hqs),
+      (CategoryTheory.OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hqs),
     MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hqe), rfl⟩
+      (CategoryTheory.OverShriek.presheaf_map_relocalize k (fun _ hj => hj) hqe), rfl⟩
 
 /-- **Stacks 09NS, for spaces with small étale atlases.** Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S` with `X` quasi-compact and quasi-separated and `Y` quasi-separated, and
@@ -113,17 +115,17 @@ theorem exists_isLimit_finitePresentation_of_small {X Y : (BigFppfOver B S hS)�
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
     (hXsmall : ∃ (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ X),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff.ord.cof)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff.ord.cof)
     (hYsmall : ∃ (W : BigFppfOver B S hS) (b : yoneda.obj W ⟶ Y),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size < B.cutoff.ord.cof) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) < B.cutoff.ord.cof) :
     ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirectedOrder I)
       (D : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
       (t : D ⟶ (Functor.const Iᵒᵖ).obj Y) (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
@@ -133,16 +135,16 @@ theorem exists_isLimit_finitePresentation_of_small {X Y : (BigFppfOver B S hS)�
         (∀ i, IsFinitePresentation B S hS (t.app i)) ∧
         (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B S hS (D.map g)) := by
   classical
-  let hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  let hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let k : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let L := OverShriek.relocalizePresheafFunctor k
-  have hXZ := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ k X hX
-  have hYZ := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ k Y hY
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor k
+  have hXZ := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k X hX
+  have hYZ := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k Y hY
   have hXZqc := isQuasiCompactSpace_relocalize B S hS hZ k hXqc
   have hXZqs := isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X hXqs
   have hYZqs := isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs
   obtain ⟨V, hV, ⟨fV, hfV⟩, hVqc⟩ :=
-    exists_quasiCompact_openSubspace_factor B (⊤_ Scheme.{u}) hZ hXZ hYZ hXZqc (L.map f)
+    exists_quasiCompact_openSubspace_factor B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hXZ hYZ hXZqc (L.map f)
   obtain ⟨U, q, hqs, hqe, hU⟩ := hXsmall
   obtain ⟨UX, qX, hqXs, hqXe, hUX⟩ := exists_atlas_viewOverIntegers B S hS q hqs hqe
   obtain ⟨W, b, hbs, hbe, hW⟩ := hYsmall
@@ -151,20 +153,21 @@ theorem exists_isLimit_finitePresentation_of_small {X Y : (BigFppfOver B S hS)�
   have hO := hV.2
   have hsq := hO.rep.isPullback bY
   have _ : AlgebraicGeometry.IsOpenImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (hO.rep.snd bY)) := hO.property_snd bY
-  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ V.toFunctor :=
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (hO.rep.snd bY)) := hO.property_snd bY
+  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ V.toFunctor :=
     isAbsolutelyQuasiSeparated_of_mono _ _ _ _ hV.1 V.ι inferInstance hYZqs
   have hAX := hasSmallNoetherianApproximation_of_etaleAtlas hXZ hXZqc hXZqs UX qX hqXs
-    ((isEtale_iff_presheaf_of_yoneda B (⊤_ Scheme.{u}) hZ qX).mpr hqXe) (hUX ▸ hU)
+    ((isEtale_iff_presheaf_of_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ qX).mpr hqXe) (hUX ▸ hU)
   have hAV := hasSmallNoetherianApproximation_of_etaleAtlas hV.1 hVqc hVqs _ (hO.rep.fst bY)
-    (presheaf_of_isPullback B (⊤_ Scheme.{u}) hZ hsq.flip hbYs)
-    ((isEtale_iff_presheaf_of_yoneda B (⊤_ Scheme.{u}) hZ _).mpr
-      (presheaf_of_isPullback B (⊤_ Scheme.{u}) hZ hsq.flip hbYe))
+    (presheaf_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq.flip hbYs)
+    ((isEtale_iff_presheaf_of_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _).mpr
+      (presheaf_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq.flip hbYe))
     ((Scheme.size_le_of_isOpenImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (hO.rep.snd bY))).trans_lt (hWY ▸ hW))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (hO.rep.snd bY))).trans_lt (hWY ▸ hW))
   exact exists_isLimit_finitePresentation_of_hasRelativeApproximation B S hS f hY hYqs V hV
     hVqc fV hfV (hasRelativeApproximation_of_hasSmallNoetherianApproximation B hZ fV hXZ hAX hAV)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

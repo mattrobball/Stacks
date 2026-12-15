@@ -60,15 +60,17 @@ topologies and over both the big and the small sites, so this is a proper part o
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-- The pullback-sections sheaf of modules on `(Sch/S)_fppf` is the associated module `𝓕^a` of
@@ -99,3 +101,4 @@ public noncomputable def associatedModuleIsoOverAssociatedModule :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -93,7 +93,7 @@ and pullback of sheaves of modules are available only for `RingedSpace.{u, u}`.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion
 open scoped TensorProduct
 open Stacks.RingedSpace
@@ -113,21 +113,21 @@ merely over `R`.
 This is `TensorProduct.quotTensorEquivQuotSMulBase` retyped at `Ideal.Cotangent`; the
 retyping is an ascription because `I.Cotangent` and `I ⧸ (I • ⊤)` are definitionally but not
 syntactically the same. -/
-noncomputable def quotTensorEquivCotangent : ((R ⧸ I) ⊗[R] ↥I) ≃ₗ[R ⧸ I] I.Cotangent :=
-  TensorProduct.quotTensorEquivQuotSMulBase R ↥I I
+noncomputable def _root_.Stacks.Ideal.quotTensorEquivCotangent : ((R ⧸ I) ⊗[R] ↥I) ≃ₗ[R ⧸ I] I.Cotangent :=
+  Stacks.TensorProduct.quotTensorEquivQuotSMulBase R ↥I I
 
 /-- **The normalisation of the affine conormal identification.** It carries the generator
 `1 ⊗ a` to the class of `a` modulo `I²`.  Together with `R ⧸ I`-linearity this determines the
 isomorphism, since those generators generate: it cannot be altered by an automorphism of
 `I / I²`. -/
-theorem quotTensorEquivCotangent_one_tmul (a : ↥I) :
-    I.quotTensorEquivCotangent ((1 : R ⧸ I) ⊗ₜ[R] a) = I.toCotangent a :=
+theorem _root_.Stacks.Ideal.quotTensorEquivCotangent_one_tmul (a : ↥I) :
+    (Stacks.Ideal.quotTensorEquivCotangent I ((1 : R ⧸ I) ⊗ₜ[R] a)) = I.toCotangent a :=
   TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul I a
 
 /-- The inverse of the affine conormal identification carries the class of `a` modulo `I²` back
 to the generator `1 ⊗ a`. -/
-theorem quotTensorEquivCotangent_symm_toCotangent (a : ↥I) :
-    I.quotTensorEquivCotangent.symm (I.toCotangent a) = (1 : R ⧸ I) ⊗ₜ[R] a :=
+theorem _root_.Stacks.Ideal.quotTensorEquivCotangent_symm_toCotangent (a : ↥I) :
+    (Stacks.Ideal.quotTensorEquivCotangent I).symm (I.toCotangent a) = (1 : R ⧸ I) ⊗ₜ[R] a :=
   rfl
 
 end Ideal

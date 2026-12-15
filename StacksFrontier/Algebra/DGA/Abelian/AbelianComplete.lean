@@ -20,6 +20,7 @@ import all StacksFrontier.Algebra.DGA.Abelian.ProductCoproduct
 * [Stacks Project, Tag 09JJ](https://stacks.math.columbia.edu/tag/09JJ)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w w' w'' t
@@ -100,3 +101,4 @@ theorem differentialGradedModule_hasColimits (A : DifferentialGradedAlgebra.{u, 
   have : HasCoequalizers (DifferentialGradedModule.{u, v, w} A) :=
     Preadditive.hasCoequalizers_of_hasCokernels
   exact has_colimits_of_hasCoequalizers_and_coproducts
+end Stacks

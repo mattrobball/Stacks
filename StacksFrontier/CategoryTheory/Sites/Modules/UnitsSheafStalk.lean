@@ -70,9 +70,10 @@ than an instance; it is made a local instance here so that the statements can sp
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] CategoryTheory.Sheaf.ringObjRing
 
@@ -99,27 +100,27 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The inverse of a section of the units subsheaf, multiplied by the section itself, is
 one. -/
 theorem unitsInv_mul_unitsIncl (Z : X.Cᵒᵖ)
-    (s : (Sheaf.sectionsFunctor X.J Z).obj (units X)) :
-    (Sheaf.sectionsFunctor X.J Z).map (unitsIncl X)
-          ((Sheaf.sectionsFunctor X.J Z).map (unitsInv X) s) *
-        (Sheaf.sectionsFunctor X.J Z).map (unitsIncl X) s = 1 :=
+    (s : (CategoryTheory.Sheaf.sectionsFunctor X.J Z).obj (units X)) :
+    (CategoryTheory.Sheaf.sectionsFunctor X.J Z).map (unitsIncl X)
+          ((CategoryTheory.Sheaf.sectionsFunctor X.J Z).map (unitsInv X) s) *
+        (CategoryTheory.Sheaf.sectionsFunctor X.J Z).map (unitsIncl X) s = 1 :=
   Units.inv_mul _
 
 /-- A section of the units subsheaf, paired with its inverse in the order `(u⁻¹, u)`. -/
 noncomputable def unitsInvPair :
-    units X ⟶ Sheaf.ringSheaf (ringStructureSheaf X) ⨯ Sheaf.ringSheaf (ringStructureSheaf X) :=
+    units X ⟶ CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X) ⨯ CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X) :=
   prod.lift (unitsInv X ≫ unitsIncl X) (unitsIncl X)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The square of the units subsheaf over multiplication and the unit section commutes also
 when the unit and its inverse are taken in the other order. -/
 theorem unitsInvPair_comp_ringMulHom :
-    unitsInvPair X ≫ Sheaf.ringMulHom (ringStructureSheaf X) =
-      terminal.from (units X) ≫ Sheaf.ringOneHom (ringStructureSheaf X) := by
-  refine Sheaf.hom_ext_sections (fun Z s ↦ ?_)
+    unitsInvPair X ≫ CategoryTheory.Sheaf.ringMulHom (ringStructureSheaf X) =
+      terminal.from (units X) ≫ CategoryTheory.Sheaf.ringOneHom (ringStructureSheaf X) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun Z s ↦ ?_)
   rw [Functor.map_comp, types_comp_apply, Functor.map_comp, types_comp_apply, unitsInvPair,
-    Functor.map_lift_apply, Sheaf.sectionsFunctor_map_ringMulHom,
-    Sheaf.sectionsFunctor_map_ringOneHom, Functor.map_comp, types_comp_apply]
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom, Functor.map_comp, types_comp_apply]
   exact unitsInv_mul_unitsIncl X Z s
 
 /-! ### Transport along a left-exact functor to sets -/
@@ -133,57 +134,57 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 is the whole content of the finite-limit description of the units subsheaf. -/
 theorem isPullback_map_unitsPair :
     IsPullback (P.map (unitsPair X)) (P.map (terminal.from (units X)))
-      (P.map (Sheaf.ringMulHom (ringStructureSheaf X)))
-      (P.map (Sheaf.ringOneHom (ringStructureSheaf X))) :=
+      (P.map (CategoryTheory.Sheaf.ringMulHom (ringStructureSheaf X)))
+      (P.map (CategoryTheory.Sheaf.ringOneHom (ringStructureSheaf X))) :=
   (unitsPair_isPullback X).map P
 
 /-- The section of the structure sheaf underlying the image of a section of the units
 subsheaf. -/
 noncomputable def unitsObjVal (u : P.obj (units X)) :
-    P.obj (Sheaf.ringSheaf (ringStructureSheaf X)) :=
+    P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X)) :=
   P.map (unitsIncl X) u
 
 /-- The inverse section underlying the image of a section of the units subsheaf. -/
 noncomputable def unitsObjInv (u : P.obj (units X)) :
-    P.obj (Sheaf.ringSheaf (ringStructureSheaf X)) :=
+    P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X)) :=
   P.map (unitsInv X ≫ unitsIncl X) u
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 private theorem map_unitsPair_apply (u : P.obj (units X)) :
-    P.map (unitsPair X) u = Functor.prodObjMk (unitsObjVal X P u) (unitsObjInv X P u) := by
-  rw [unitsPair, Functor.map_lift_apply]
+    P.map (unitsPair X) u = CategoryTheory.Functor.prodObjMk (unitsObjVal X P u) (unitsObjInv X P u) := by
+  rw [unitsPair, CategoryTheory.Functor.map_lift_apply]
   rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 private theorem map_unitsInvPair_apply (u : P.obj (units X)) :
-    P.map (unitsInvPair X) u = Functor.prodObjMk (unitsObjInv X P u) (unitsObjVal X P u) := by
-  rw [unitsInvPair, Functor.map_lift_apply]
+    P.map (unitsInvPair X) u = CategoryTheory.Functor.prodObjMk (unitsObjInv X P u) (unitsObjVal X P u) := by
+  rw [unitsInvPair, CategoryTheory.Functor.map_lift_apply]
   rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The image of a section of the units subsheaf is invertible in the transported ring. -/
 theorem unitsObjVal_mul_unitsObjInv (u : P.obj (units X)) :
     unitsObjVal X P u * unitsObjInv X P u = 1 := by
-  change Sheaf.ringMulObj (ringStructureSheaf X) P (unitsObjVal X P u) (unitsObjInv X P u) =
-    Sheaf.ringOneObj (ringStructureSheaf X) P
-  rw [Sheaf.ringMulObj, ← map_unitsPair_apply, ← Functor.map_comp_apply,
-    unitsPair_comp_ringMulHom, Functor.map_comp_apply, Functor.map_terminalFrom_apply,
-    Sheaf.ringOneObj]
+  change CategoryTheory.Sheaf.ringMulObj (ringStructureSheaf X) P (unitsObjVal X P u) (unitsObjInv X P u) =
+    CategoryTheory.Sheaf.ringOneObj (ringStructureSheaf X) P
+  rw [CategoryTheory.Sheaf.ringMulObj, ← map_unitsPair_apply, ← Functor.map_comp_apply,
+    unitsPair_comp_ringMulHom, Functor.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply,
+    CategoryTheory.Sheaf.ringOneObj]
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The inverse section is a two-sided inverse in the transported ring. -/
 theorem unitsObjInv_mul_unitsObjVal (u : P.obj (units X)) :
     unitsObjInv X P u * unitsObjVal X P u = 1 := by
-  change Sheaf.ringMulObj (ringStructureSheaf X) P (unitsObjInv X P u) (unitsObjVal X P u) =
-    Sheaf.ringOneObj (ringStructureSheaf X) P
-  rw [Sheaf.ringMulObj, ← map_unitsInvPair_apply, ← Functor.map_comp_apply,
-    unitsInvPair_comp_ringMulHom, Functor.map_comp_apply, Functor.map_terminalFrom_apply,
-    Sheaf.ringOneObj]
+  change CategoryTheory.Sheaf.ringMulObj (ringStructureSheaf X) P (unitsObjInv X P u) (unitsObjVal X P u) =
+    CategoryTheory.Sheaf.ringOneObj (ringStructureSheaf X) P
+  rw [CategoryTheory.Sheaf.ringMulObj, ← map_unitsInvPair_apply, ← Functor.map_comp_apply,
+    unitsInvPair_comp_ringMulHom, Functor.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply,
+    CategoryTheory.Sheaf.ringOneObj]
 
 /-- The image under a left-exact functor to sets of a section of the units subsheaf, as a unit
 of the transported ring. -/
 noncomputable def unitsObjToUnits (u : P.obj (units X)) :
-    (P.obj (Sheaf.ringSheaf (ringStructureSheaf X)))ˣ where
+    (P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X)))ˣ where
   val := unitsObjVal X P u
   inv := unitsObjInv X P u
   val_inv := unitsObjVal_mul_unitsObjInv X P u
@@ -194,7 +195,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 inclusion of the units subsheaf. -/
 @[simp]
 theorem unitsObjToUnits_val (u : P.obj (units X)) :
-    (unitsObjToUnits X P u : P.obj (Sheaf.ringSheaf (ringStructureSheaf X))) =
+    (unitsObjToUnits X P u : P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X))) =
       P.map (unitsIncl X) u :=
   rfl
 
@@ -208,25 +209,25 @@ theorem bijective_unitsObjToUnits : Function.Bijective (unitsObjToUnits X P) := 
   · intro u u' h
     refine Types.ext_of_isPullback (isPullback_map_unitsPair X P) ?_ (Subsingleton.elim _ _)
     rw [map_unitsPair_apply, map_unitsPair_apply]
-    exact congrArg₂ Functor.prodObjMk (congrArg Units.val h) (congrArg Units.inv h)
+    exact congrArg₂ CategoryTheory.Functor.prodObjMk (congrArg Units.val h) (congrArg Units.inv h)
   · intro v
     obtain ⟨u, hu, -⟩ :=
       Types.exists_of_isPullback (isPullback_map_unitsPair X P)
-        (Functor.prodObjMk (v : P.obj (Sheaf.ringSheaf (ringStructureSheaf X)))
-          (↑v⁻¹ : P.obj (Sheaf.ringSheaf (ringStructureSheaf X))))
+        (CategoryTheory.Functor.prodObjMk (v : P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X)))
+          (↑v⁻¹ : P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X))))
         default
         (by
-          change Sheaf.ringMulObj (ringStructureSheaf X) P _ _ =
-            Sheaf.ringOneObj (ringStructureSheaf X) P
+          change CategoryTheory.Sheaf.ringMulObj (ringStructureSheaf X) P _ _ =
+            CategoryTheory.Sheaf.ringOneObj (ringStructureSheaf X) P
           exact v.val_inv)
     refine ⟨u, Units.ext ?_⟩
-    rw [unitsObjToUnits_val, ← unitsObjVal, ← Functor.map_fst_prodObjMk (unitsObjVal X P u)
-      (unitsObjInv X P u), ← map_unitsPair_apply, hu, Functor.map_fst_prodObjMk]
+    rw [unitsObjToUnits_val, ← unitsObjVal, ← CategoryTheory.Functor.map_fst_prodObjMk (unitsObjVal X P u)
+      (unitsObjInv X P u), ← map_unitsPair_apply, hu, CategoryTheory.Functor.map_fst_prodObjMk]
 
 /-- **The image of the units subsheaf under a left-exact functor to sets is the unit group of
 the transported ring.** -/
 noncomputable def unitsObjEquiv :
-    P.obj (units X) ≃ (P.obj (Sheaf.ringSheaf (ringStructureSheaf X)))ˣ :=
+    P.obj (units X) ≃ (P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X)))ˣ :=
   Equiv.ofBijective _ (bijective_unitsObjToUnits X P)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -239,7 +240,7 @@ theorem unitsObjEquiv_apply (u : P.obj (units X)) :
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The bijection is compatible with the inclusion of the units subsheaf.** -/
 theorem unitsObjEquiv_apply_val (u : P.obj (units X)) :
-    (unitsObjEquiv X P u : P.obj (Sheaf.ringSheaf (ringStructureSheaf X))) =
+    (unitsObjEquiv X P u : P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X))) =
       P.map (unitsIncl X) u :=
   rfl
 
@@ -250,7 +251,7 @@ subsheaf are exactly the units.** This is the transported form of
 statement that an element of a stalk of the structure sheaf is invertible exactly when it comes
 from the corresponding stalk of the units subsheaf. -/
 theorem isUnit_iff_exists_map_unitsIncl
-    (a : P.obj (Sheaf.ringSheaf (ringStructureSheaf X))) :
+    (a : P.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X))) :
     IsUnit a ↔ ∃ u : P.obj (units X), P.map (unitsIncl X) u = a := by
   constructor
   · rintro ⟨v, rfl⟩
@@ -268,7 +269,7 @@ transported along the stalk functor. This is `PointOfTopos.stalk` of the underly
 sets of the structure sheaf, spelled through `inverseImage` so that the transported ring
 structure is found by instance search. -/
 noncomputable abbrev stalkRingObj (p : PointOfTopos.{w, v, u} X.J) : Type w :=
-  p.inverseImage.obj (Sheaf.ringSheaf (ringStructureSheaf X))
+  p.inverseImage.obj (CategoryTheory.Sheaf.ringSheaf (ringStructureSheaf X))
 
 /-- **The stalk of the units subsheaf is the unit group of the stalk ring.** The stalk functor
 of a point of a topos is left exact, so it carries the cartesian square describing the units
@@ -299,3 +300,4 @@ theorem isUnit_stalk_iff (p : PointOfTopos.{w, v, u} X.J) (a : stalkRingObj X p)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

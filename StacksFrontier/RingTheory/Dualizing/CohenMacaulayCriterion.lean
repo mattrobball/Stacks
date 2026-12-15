@@ -51,7 +51,8 @@ category and needs no hypothesis on `ω`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -63,7 +64,7 @@ namespace Dualizing
 private abbrev extAt {A : Type u} [CommRing A] {M : Type (max v u)}
     [AddCommGroup M] [Module A M] (K : DerivedCategory (ModuleCat.{max v u} A))
     (i : ℤ) :=
-  DerivedCategory.Ext
+  CategoryTheory.DerivedCategory.Ext
     ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i
 
 /-- Morphisms from a module placed in degree `-d` are `Ext^{-d}` out of the same module placed in
@@ -72,11 +73,11 @@ private noncomputable def singleShiftExtLinearEquiv
     {A : Type u} [CommRing A]
     (E : Type (max v u)) [AddCommGroup E] [Module A E]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (d : ℕ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           ((CochainComplex.singleFunctor (ModuleCat.{max v u} A) (-(d : ℤ))).obj
             (ModuleCat.of A E))) K 0 ≃ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A E))
         K (-(d : ℤ)) := by
   let eSrc := (DerivedCategory.singleFunctors (ModuleCat.{max v u} A)).shiftIso
@@ -88,10 +89,10 @@ private noncomputable def singleShiftExtLinearEquiv
       (ModuleCat.of A E))
   have hsource : Xd = (DerivedCategory.singleFunctor
       (ModuleCat.{max v u} A) (-(d : ℤ))).obj (ModuleCat.of A E) := rfl
-  let e0 : DerivedCategory.Ext Xd K 0 ≃ (Xd ⟶ K) :=
+  let e0 : CategoryTheory.DerivedCategory.Ext Xd K 0 ≃ (Xd ⟶ K) :=
     (ShiftedHom.homEquiv (C := DerivedCategory (ModuleCat.{max v u} A))
       (X := Xd) (Y := K) (0 : ℤ) rfl).symm
-  let e0Lin : DerivedCategory.Ext Xd K 0 ≃ₗ[A] (Xd ⟶ K) :=
+  let e0Lin : CategoryTheory.DerivedCategory.Ext Xd K 0 ≃ₗ[A] (Xd ⟶ K) :=
     e0.toLinearEquiv ⟨by
       intro x y
       simp [e0, ShiftedHom.homEquiv, ShiftedHom.mk₀], by
@@ -203,7 +204,7 @@ private theorem ext_unique_imp_cm
   have hDSub : ∀ j : ℤ, j ≠ -(d : ℤ) →
       Subsingleton (((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) j).obj D)) := by
     intro j hj
-    let : Subsingleton (DerivedCategory.Ext (DerivedCategory.Q.obj L) K j) := hExtSub j hj
+    let : Subsingleton (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K j) := hExtSub j hj
     exact Equiv.subsingleton.symm (extDerivedHomLinearEquiv A K j X).toEquiv
   let : D.IsGE (-(d : ℤ)) := (DerivedCategory.isGE_iff D _).2 fun j hj => by
     exact ModuleCat.isZero_iff_subsingleton.mpr (hDSub j (ne_of_lt hj))
@@ -243,7 +244,7 @@ private theorem ext_unique_imp_cm
   have hDfinite := dualizingDerivedHom_finiteCohomology A K hK.1 X hXfinite
   have hEfinite : Module.Finite A E := hDfinite (-(d : ℤ))
   have hEne : Nontrivial E := by
-    let : Nontrivial (DerivedCategory.Ext (DerivedCategory.Q.obj L) K (-(d : ℤ))) := hExtd
+    let : Nontrivial (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K (-(d : ℤ))) := hExtd
     exact (extDerivedHomLinearEquiv A K (-(d : ℤ)) X).toEquiv.symm.nontrivial
   let Lᵢ := (CochainComplex.singleFunctor (ModuleCat.{max v u} A) (-(d : ℤ))).obj E
   let eM₂ : X ≅ (dualizingDerivedHomFunctor A K).obj
@@ -292,15 +293,15 @@ public theorem isCohenMacaulay_iff_ext_concentrated
     List.TFAE [
       Module.IsCohenMacaulayAtMaximalIdeal A M,
       ∀ i j : ℤ,
-        Nontrivial (DerivedCategory.Ext
+        Nontrivial (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A M)) K i) →
-        Nontrivial (DerivedCategory.Ext
+        Nontrivial (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A M)) K j) → i = j,
       ∀ i : ℤ,
         ¬ (0 ≤ i ∧ Module.supportDim A M = ((i.toNat : ℕ∞) : WithBot ℕ∞)) →
-          Subsingleton (DerivedCategory.Ext
+          Subsingleton (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
               (ModuleCat.of A M)) K (-i))] := by
   tfae_have 1 → 3 := cm_imp_ext_concentrated K hK
@@ -309,3 +310,4 @@ public theorem isCohenMacaulay_iff_ext_concentrated
   tfae_finish
 
 end Dualizing
+end Stacks

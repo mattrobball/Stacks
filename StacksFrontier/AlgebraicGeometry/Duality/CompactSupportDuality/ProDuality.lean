@@ -31,9 +31,10 @@ and `Hom(A, M_n)` is finite dimensional:
   above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -575,3 +576,4 @@ end Values
 end CategoryTheory.ProSeq
 
 end
+end Stacks

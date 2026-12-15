@@ -37,6 +37,7 @@ homotopy-level pullbacks.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 attribute [local instance]
@@ -47,18 +48,19 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of derived and underived pullback on the small étale sites, transported to
 the models.**  The identification `AlgebraicGeometry.Space.spacesEtaleModelModulesFactorsh` of the
@@ -96,7 +98,7 @@ theorem smallEtaleDerivedPullbackDataModelIso_hom_app_comp {X Y : AlgebraicSpace
       (spacesEtaleModelModulesDerivedFunctor B S hS X).map
         ((derivedPullbackComparison (spacesEtaleModelHom B S hS f)).app M) := by
   have := hasDerivedModulePullbacks B S hS f
-  have h := Functor.totalLeftDerivedConjugateIso_hom_app_comp
+  have h := CategoryTheory.Functor.totalLeftDerivedConjugateIso_hom_app_comp
     (spacesEtaleModelModulesDerivedFunctor B S hS X) _ _
     (HomotopyCategory.quasiIso (spacesEtaleModelRingedTopos B S hS Y).Modules
       (ComplexShape.up ℤ))
@@ -113,3 +115,4 @@ theorem smallEtaleDerivedPullbackDataModelIso_hom_app_comp {X Y : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

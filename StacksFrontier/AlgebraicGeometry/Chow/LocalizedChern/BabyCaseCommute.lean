@@ -108,7 +108,7 @@ theorem BivariantClass.cap_chowPush_eq {X Z T T₀ : Scheme.{u}} {sX : X ⟶ C.S
     [LocallyOfFiniteType sX] {sZ : Z ⟶ C.S} [LocallyOfFiniteType sZ] {f : Z ⟶ X}
     [LocallyOfFiniteType f] {hf : f ≫ sX = sZ} {q : ℤ} (c : BivariantClass C G sZ sX f hf q)
     (t : T ⟶ X) [LocallyOfFiniteType t] (e : T₀ ⟶ T) [IsProper e] {sT₀ : T₀ ⟶ C.S}
-    [LocallyOfFiniteType sT₀] (he : e ≫ (t ≫ sX) = sT₀) {sB : pullback f (e ≫ t) ⟶ C.S}
+    [LocallyOfFiniteType sT₀] (he : e ≫ (t ≫ sX) = sT₀) {sB : Limits.pullback f (e ≫ t) ⟶ C.S}
     [LocallyOfFiniteType sB] (hB : pullback.fst f (e ≫ t) ≫ sZ = sB) (k : ℤ)
     (γ : chowGroup C sT₀ k) :
     c.cap t k (chowPush C sT₀ (t ≫ sX) e he k γ) =
@@ -369,7 +369,7 @@ theorem closedCoverPowerSum_commutesWithEveryClass
 
 /-- **`c'_p(E₂)` commutes with every bivariant class**, in the sense of Stacks 0FA2. -/
 theorem closedCoverChernClass_commutesWithEveryClass
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M)) :
@@ -416,7 +416,7 @@ theorem bivariantRestriction_closedCoverPowerSum
 generic form of Stacks 0GUG), for the base-changed cover `Y = Y₁ ∪ Y₂`, `Yᵢ = Xᵢ ×_X Y`, and
 `f₂ : Y₂ ⟶ X₂` the base change of `f`. -/
 theorem bivariantRestriction_closedCoverChernClass
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M)) :
@@ -623,7 +623,7 @@ where `Y₂ = X₂ ×_X Y`, `f₂ : Y₂ ⟶ X₂` is the base change of `f`, `c
 the class of Stacks 0F9H for the base-changed cover of `Y`, and `c ∘ c'_p(E₂)` is the composite of
 the restriction of `c` to `X₂` with `c'_p(E₂)`, carried from `Y ×_X X₂` to `Y₂`. -/
 theorem bivariantTransport_bivariantCompositeOfInvertible_closedCoverChernClass
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M)) :
@@ -723,7 +723,7 @@ the restriction of `c` to `X₂` with `c'_p(E₂)`, carried from `Y ×_X X₂` t
 @[stacks 0FAJ "for c'_p: c ∘ c'_p(E₂) = c'_p(Lf₂^*E₂) ∘ c in A^*(Y₂ → X), for every c in \
 A^*(Y → X)"]
 theorem nonhomogeneousBivariantTransport_compositeOfInvertible_closedCoverChernClass
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M))

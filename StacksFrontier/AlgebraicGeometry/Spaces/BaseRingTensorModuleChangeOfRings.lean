@@ -44,20 +44,22 @@ composite of the datum of `X ⟶ T` with pullback of functions along `T ⟶ T'`
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} {R' : Type u} [CommRing R] [CommRing R'] (ψ : R →+* R')
 
 /-- **Restriction of scalars along a surjective ring map is fully faithful**: an `R`-linear map
 of `R'`-modules is `R'`-linear, every element of `R'` being the image of one of `R`. -/
 def restrictScalarsFullyFaithfulOfSurjective (hψ : Function.Surjective ψ) :
-    (restrictScalars.{u} ψ).FullyFaithful where
+    (ModuleCat.restrictScalars.{u} ψ).FullyFaithful where
   preimage {M N} g := ModuleCat.ofHom
     { toFun := g.hom
       map_add' := g.hom.map_add
@@ -68,14 +70,15 @@ def restrictScalarsFullyFaithfulOfSurjective (hψ : Function.Surjective ψ) :
   preimage_map _ := rfl
 
 /-- Restriction of scalars along a surjective ring map is full. -/
-instance [hψ : Fact (Function.Surjective ψ)] : (restrictScalars.{u} ψ).Full :=
+instance [hψ : Fact (Function.Surjective ψ)] : (ModuleCat.restrictScalars.{u} ψ).Full :=
   (restrictScalarsFullyFaithfulOfSurjective ψ hψ.out).full
 
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R R' : Type u} [CommRing R] [CommRing R'] (ψ : R →+* R')
   (φ : R' →+* modelGlobalFunctions B S hS X)
 
@@ -127,15 +130,16 @@ pullback of functions along `T ⟶ T'`. -/
 theorem baseRingHomOfMap_comp (f : X ⟶ schemeSpace T) (j : T ⟶ T') :
     baseRingHomOfMap (f ≫ (schemeSpaceFunctor B S hS).map j) =
       (baseRingHomOfMap f).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
   refine RingHom.ext fun r => Subtype.ext (funext fun V => ?_)
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap
       (f ≫ (schemeSpaceFunctor B S hS).map j) _)).op).hom r =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f _)).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom r)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f _)).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom r)
   rw [chartToBaseOfMap_comp, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

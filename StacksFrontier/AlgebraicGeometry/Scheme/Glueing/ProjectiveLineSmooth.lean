@@ -31,13 +31,15 @@ field it has relative dimension one.
 * [Stacks Project, Tag 02NJ](https://stacks.math.columbia.edu/tag/02NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -46,8 +48,8 @@ variable (k : Type u) [CommRing k]
 /-- The structure morphism `Spec k[X] ⟶ Spec k` of either affine chart of the projective line is
 smooth. -/
 theorem projectiveLineAffineStructureMorphism_smooth :
-    Smooth (projectiveLineAffineStructureMorphism k) := by
-  apply (HasRingHomProperty.Spec_iff (P := @Smooth)).mpr
+    AlgebraicGeometry.Smooth (projectiveLineAffineStructureMorphism k) := by
+  apply (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).mpr
   change RingHom.Smooth (algebraMap k (Polynomial k))
   rw [RingHom.smooth_algebraMap]
   have : Algebra.Smooth k (MvPolynomial PUnit.{1} k) :=
@@ -55,17 +57,17 @@ theorem projectiveLineAffineStructureMorphism_smooth :
   exact Algebra.Smooth.of_equiv (MvPolynomial.uniqueAlgEquiv.{u, 0} k PUnit)
 
 /-- **The structure morphism of the projective line is smooth.** -/
-theorem projectiveLine_smooth : Smooth (projectiveLine k ↘ Spec (.of k)) := by
-  have hloc : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
-  refine IsZariskiLocalAtSource.of_openCover (projectiveLineGluingData k).openCover fun i ↦ ?_
-  have h : (projectiveLineGluingData k).openCover.f i ≫ (projectiveLine k ↘ Spec (.of k)) =
+theorem projectiveLine_smooth : AlgebraicGeometry.Smooth (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
+  have hloc : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (projectiveLineGluingData k).openCover fun i ↦ ?_
+  have h : (projectiveLineGluingData k).openCover.f i ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
       projectiveLineAffineStructureMorphism k := (projectiveLineStructureMorphism k).property i
   rw [h]
   exact projectiveLineAffineStructureMorphism_smooth k
 
 /-- The structure morphism of the projective line is smooth. -/
-instance projectiveLine_smooth_inst : Smooth (projectiveLine k ↘ Spec (.of k)) :=
+instance projectiveLine_smooth_inst : AlgebraicGeometry.Smooth (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   projectiveLine_smooth k
 
 end
@@ -76,30 +78,30 @@ variable (k : Type u) [Field k]
 
 /-- At the point of the spectrum of a field, the canonical morphism from the spectrum of the
 residue field is an isomorphism. -/
-theorem isIso_fromSpecResidueField_spec_field (s : Spec (CommRingCat.of k)) :
-    IsIso ((Spec (CommRingCat.of k)).fromSpecResidueField s) := by
-  have hclosed : IsClosed (Set.range ((Spec (CommRingCat.of k)).fromSpecResidueField s)) := by
-    rw [Scheme.range_fromSpecResidueField, (Set.singleton_nonempty s).eq_univ]
+theorem isIso_fromSpecResidueField_spec_field (s : AlgebraicGeometry.Spec (CommRingCat.of k)) :
+    IsIso ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s) := by
+  have hclosed : IsClosed (Set.range ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s)) := by
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField, (Set.singleton_nonempty s).eq_univ]
     exact isClosed_univ
-  have : IsClosedImmersion ((Spec (CommRingCat.of k)).fromSpecResidueField s) :=
-    IsClosedImmersion.of_isPreimmersion _ hclosed
-  have : Surjective ((Spec (CommRingCat.of k)).fromSpecResidueField s) :=
-    ⟨fun z => ⟨IsLocalRing.closedPoint ((Spec (CommRingCat.of k)).residueField s),
+  have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s) :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ hclosed
+  have : AlgebraicGeometry.Surjective ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s) :=
+    ⟨fun z => ⟨IsLocalRing.closedPoint ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField s),
       Subsingleton.elim _ z⟩⟩
-  exact isIso_of_isClosedImmersion_of_surjective _
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
 
 /-- **The projective line over a field has relative dimension one.** -/
 theorem projectiveLine_relativeDimension :
-    RelativeDimension (projectiveLine k ↘ Spec (.of k)) 1 := by
+    RelativeDimension (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) 1 := by
   intro s _
-  have : IsIso ((Spec (CommRingCat.of k)).fromSpecResidueField s) :=
+  have : IsIso ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s) :=
     isIso_fromSpecResidueField_spec_field k s
-  have hiso : IsIso ((projectiveLine k ↘ Spec (.of k)).fiberι s) := by
-    change IsIso (pullback.fst (projectiveLine k ↘ Spec (.of k))
-      ((Spec (CommRingCat.of k)).fromSpecResidueField s))
+  have hiso : IsIso ((projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)).fiberι s) := by
+    change IsIso (pullback.fst (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
+      ((AlgebraicGeometry.Spec (CommRingCat.of k)).fromSpecResidueField s))
     infer_instance
   have _ : IrreducibleSpace (projectiveLine k) := projectiveLine_irreducibleSpace k
-  let e := Scheme.homeoOfIso (asIso ((projectiveLine k ↘ Spec (.of k)).fiberι s))
+  let e := AlgebraicGeometry.Scheme.homeoOfIso (asIso ((projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)).fiberι s))
   refine ⟨TopologicalSpace.Equidimensional.of_homeomorph e
     (TopologicalSpace.Equidimensional.of_preirreducibleSpace _), ?_⟩
   rw [IsHomeomorph.topologicalKrullDim_eq _ e.isHomeomorph]
@@ -110,3 +112,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

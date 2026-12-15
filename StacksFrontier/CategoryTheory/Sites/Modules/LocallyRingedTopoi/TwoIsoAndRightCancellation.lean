@@ -71,9 +71,10 @@ than threaded by hand.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -169,3 +170,4 @@ end RightCancellation
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

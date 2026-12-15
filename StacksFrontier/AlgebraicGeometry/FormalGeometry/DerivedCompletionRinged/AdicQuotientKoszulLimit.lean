@@ -131,13 +131,15 @@ sheaves is whiskered into a pro-isomorphism of the towers in `D(𝒪)` by
 * [Stacks Project, Tag 0FPR](https://stacks.math.columbia.edu/tag/0FPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -148,10 +150,10 @@ has this for an isomorphism of the *system*
 private theorem isDerivedLimit_of_objIso {D : Type*} [Category D] [HasZeroObject D]
     [HasShift D ℤ] [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K L : D} (e : K ≅ L)
-    (hL : IsDerivedLimit F L) : IsDerivedLimit F K := by
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) : CategoryTheory.Pretriangulated.IsDerivedLimit F K := by
   obtain ⟨p, δ, hT⟩ := hL
   refine ⟨e.hom ≫ p, δ ≫ (shiftFunctor D (1 : ℤ)).map e.inv,
-    isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e (Iso.refl _) (Iso.refl _) ?_ ?_ ?_)⟩ <;>
+    Pretriangulated.isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e (Iso.refl _) (Iso.refl _) ?_ ?_ ?_)⟩ <;>
     simp
 
 section Towers
@@ -170,7 +172,7 @@ This is the system the source of [Stacks, Tag 0A0E] and [Stacks, Tag 099M] calls
 `-r, …, 0`. Tensoring it with `K` gives the tower
 `AlgebraicGeometry.RingedSite.tensorDerivedDualSystem` of [Stacks, Tag 0A0A]. -/
 abbrev koszulPowerDualSystem {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   (koszulPowerSystem X f ⋙ DerivedCategory.Q).op ⋙
     (derivedSheafHomBifunctor X).flip.obj (derivedStructureSheaf X)
@@ -198,7 +200,7 @@ representing complex are not available, and this is therefore not an identificat
 with a Koszul complex. -/
 def koszulPowerDualIsoSheafHomComplex {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
     [X.J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (n : ℕ) :
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (n : ℕ) :
     (koszulPowerDualSystem X f).obj (op n) ≅
       DerivedCategory.Q.obj
         (sheafHomComplex X (koszulPowerComplex X f n) (structureSheafComplex X)).obj :=
@@ -224,7 +226,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **A pro-isomorphism of the dual Koszul tower with the adic quotient tower is carried to one
 of the two towers tensored with `K`.** Both towers of [Stacks, Tag 099M] are obtained from towers
@@ -262,9 +264,9 @@ theorem isDerivedLimit_adicReductionTower_completionFunctor_of_proIso
     [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
     (a : InverseSequence.ProIso (koszulPowerDualSystem X f)
       (adicQuotientDerivedTower X (idealOfGlobalSections X f))) :
-    IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K)
       ((completionFunctor X f).obj K) := by
-  obtain ⟨M, hM⟩ := exists_isDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K)
+  obtain ⟨M, hM⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K)
   obtain ⟨e⟩ := Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism _ _ _ M
     (isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_canonical X f K) hM
     (proIso_tensor_adicReductionTower X f (idealOfGlobalSections X f) K a)
@@ -289,7 +291,7 @@ theorem isDerivedComplete_iff_isDerivedLimit_adicReductionTower_of_proIso
     (a : InverseSequence.ProIso (koszulPowerDualSystem X f)
       (adicQuotientDerivedTower X (idealOfGlobalSections X f))) :
     IsDerivedComplete.{u, u, u, u} X (idealOfGlobalSections X f) K ↔
-      IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K) K := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X f) K) K := by
   have hcompl := isDerivedLimit_adicReductionTower_completionFunctor_of_proIso X f K a
   refine ⟨fun hK ↦ ?_, fun hK ↦ ?_⟩
   · have := isIso_completionUnit_app_of_isDerivedComplete_idealOfGlobalSections X f K hK
@@ -304,3 +306,4 @@ end Formula
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

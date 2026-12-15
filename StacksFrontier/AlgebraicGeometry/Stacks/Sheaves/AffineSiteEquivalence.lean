@@ -61,20 +61,22 @@ topologies `AlgebraicGeometry.BigFppfOver.baseOverTopology`.
 * [Stacks Project, Tag 0H0B](https://stacks.math.columbia.edu/tag/0H0B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 /-- The topology a category inherits from one of its own topologies along the identity functor
 is that topology. -/
 theorem inheritedTopology_id {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C) :
-    (𝟭 C).inheritedTopology J = J := by
+    (inheritedTopology (𝟭 C) J) = J := by
   have hidPre : inheritedPrecoverage (𝟭 C) J.toPrecoverage = J.toPrecoverage := by
     ext X R
     exact ⟨fun hR => by simpa using hR.2,
@@ -92,8 +94,8 @@ theorem inheritedTopology_id {C : Type u₁} [Category.{v₁} C] (J : Grothendie
 the inherited topology and the original one. -/
 private theorem isContinuous_and_isCocontinuous_inheritedTopology_of_isFiberedInGroupoids
     {C : Type u₁} [Category.{v₁} C] {Y : Type u₂} [Category.{v₂} Y] (p : Y ⥤ C) [HasPullbacks C]
-    (J : GrothendieckTopology C) (hp : p.IsFiberedInGroupoids) :
-    p.IsContinuous (p.inheritedTopology J) J ∧ p.IsCocontinuous (p.inheritedTopology J) J := by
+    (J : GrothendieckTopology C) (hp : (IsFiberedInGroupoids p)) :
+    p.IsContinuous ((inheritedTopology p J)) J ∧ p.IsCocontinuous ((inheritedTopology p J)) J := by
   let : p.IsFibered := hp.isFibered
   let : (𝟭 C).IsFibered := isFiberedInGroupoids_id.isFibered
   have hpair := (isFibredOneMorphism_id p).isContinuous_and_isCocontinuous_inheritedTopology J
@@ -102,27 +104,27 @@ private theorem isContinuous_and_isCocontinuous_inheritedTopology_of_isFiberedIn
 /-- In a category fibred in groupoids, a morphism whose image factors through the image of
 `g` factors through `g`. -/
 private theorem exists_comp_eq_of_isFiberedInGroupoids {C : Type u₁} [Category.{v₁} C]
-    {Y : Type u₂} [Category.{v₂} Y] {p : Y ⥤ C} (hp : p.IsFiberedInGroupoids) {a b c : Y}
+    {Y : Type u₂} [Category.{v₂} Y] {p : Y ⥤ C} (hp : (IsFiberedInGroupoids p)) {a b c : Y}
     (g : b ⟶ c) (f : a ⟶ c) (χ : p.obj a ⟶ p.obj b) (h : p.map f = χ ≫ p.map g) :
     ∃ θ : a ⟶ b, θ ≫ g = f := by
   have := hp.isStronglyCartesian g
-  obtain ⟨θ, ⟨_, hθ⟩, _⟩ := IsStronglyCartesian.universal_property p (p.map g) g χ (p.map f) h f
+  obtain ⟨θ, ⟨_, hθ⟩, _⟩ := Functor.IsStronglyCartesian.universal_property p (p.map g) g χ (p.map f) h f
   exact ⟨θ, hθ⟩
 
 /-- For a category fibred in groupoids, a sieve is covering for the inherited topology exactly
 when its pushforward is covering for the original one. -/
 theorem mem_inheritedTopology_iff_functorPushforward {C : Type u₁} [Category.{v₁} C]
     {Y : Type u₂} [Category.{v₂} Y] (p : Y ⥤ C) [HasPullbacks C]
-    (J : GrothendieckTopology C) (hp : p.IsFiberedInGroupoids) {x : Y} (R : Sieve x) :
-    R ∈ p.inheritedTopology J x ↔ R.functorPushforward p ∈ J (p.obj x) := by
+    (J : GrothendieckTopology C) (hp : (IsFiberedInGroupoids p)) {x : Y} (R : Sieve x) :
+    R ∈ (inheritedTopology p J x) ↔ R.functorPushforward p ∈ J (p.obj x) := by
   obtain ⟨hcont, hco⟩ :=
     isContinuous_and_isCocontinuous_inheritedTopology_of_isFiberedInGroupoids p J hp
-  have : p.IsContinuous (p.inheritedTopology J) J := hcont
-  refine ⟨fun hR => (CoverPreserving.of_isContinuous p (p.inheritedTopology J) J).cover_preserve
+  have : p.IsContinuous ((inheritedTopology p J)) J := hcont
+  refine ⟨fun hR => (CoverPreserving.of_isContinuous p ((inheritedTopology p J)) J).cover_preserve
     hR, fun hR => ?_⟩
-  have hpb : (R.functorPushforward p).functorPullback p ∈ p.inheritedTopology J x :=
+  have hpb : (R.functorPushforward p).functorPullback p ∈ (inheritedTopology p J x) :=
     hco.cover_lift hR
-  refine (p.inheritedTopology J).superset_covering ?_ hpb
+  refine ((inheritedTopology p J)).superset_covering ?_ hpb
   intro y f hf
   obtain ⟨z, g, χ, hg, hfac⟩ := hf
   obtain ⟨θ, hθ⟩ := exists_comp_eq_of_isFiberedInGroupoids hp g f χ hfac
@@ -136,14 +138,14 @@ theorem isDenseSubsite_inheritedTopology {A : Type u₁} [Category.{v₁} A] {C 
     [Category.{v₂} C] {Y : Type u₃} [Category.{v₃} Y] {X : Type u₄} [Category.{v₄} X]
     [HasPullbacks A] [HasPullbacks C] (q : Y ⥤ A) (j : A ⥤ C) (i : Y ⥤ X) (p : X ⥤ C)
     (J : GrothendieckTopology A) (K : GrothendieckTopology C)
-    (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids) (hbase : j.IsDenseSubsite J K)
+    (hq : (IsFiberedInGroupoids q)) (hp : (IsFiberedInGroupoids p)) (hbase : j.IsDenseSubsite J K)
     (hpush : ∀ (y : Y) (R : Sieve y),
       (R.functorPushforward i).functorPushforward p ∈ K (p.obj (i.obj y)) ↔
         (R.functorPushforward q).functorPushforward j ∈ K (j.obj (q.obj y)))
-    [i.Full] [i.Faithful] (hcover : i.IsCoverDense (p.inheritedTopology K)) :
-    i.IsDenseSubsite (q.inheritedTopology J) (p.inheritedTopology K) := by
-  let : q.IsFiberedInGroupoids := hq
-  let : p.IsFiberedInGroupoids := hp
+    [i.Full] [i.Faithful] (hcover : i.IsCoverDense ((inheritedTopology p K))) :
+    i.IsDenseSubsite ((inheritedTopology q J)) ((inheritedTopology p K)) := by
+  let : (IsFiberedInGroupoids q) := hq
+  let : (IsFiberedInGroupoids p) := hp
   let : j.IsDenseSubsite J K := hbase
   refine ⟨hcover, ?_, ?_, ?_⟩
   · infer_instance
@@ -158,15 +160,16 @@ theorem isDenseSubsite_inheritedTopology {A : Type u₁} [Category.{v₁} A] {C 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 0H0B.** The structure functor of the affine subcategory of a category fibred in
 groupoids is again fibred in groupoids, over the big affine fppf category of `S`. -/
 @[stacks 0H0B "the affine structure functor is fibred in groupoids"]
-theorem isFiberedInGroupoids_toAffine (hp : p.IsFiberedInGroupoids) :
-    (toAffine B S hS p).IsFiberedInGroupoids := by
+theorem isFiberedInGroupoids_toAffine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (toAffine B S hS p)) := by
   let q := toAffine B S hS p
   let i := inclusion B S hS p
   let j := BigAffineFppf.inclusion B S hS
@@ -174,7 +177,7 @@ theorem isFiberedInGroupoids_toAffine (hp : p.IsFiberedInGroupoids) :
   · have hcod : p.obj (i.obj a) = j.obj U :=
       (congrArg j.obj ha : j.obj (q.obj a) = j.obj U)
     obtain ⟨z, φ, hφ⟩ := hp.exists_lift (j.map f) (i.obj a) hcod
-    have hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := by
+    have hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := by
       rw [IsHomLift.domain_eq p (j.map f) φ]
       exact V.property
     let zA : AffineCategory B S hS p := ⟨z, hz⟩
@@ -202,25 +205,25 @@ theorem isFiberedInGroupoids_toAffine (hp : p.IsFiberedInGroupoids) :
 the inherited topology, as soon as the affine inclusion of the big fppf category over `S` is
 cover dense. -/
 @[stacks 0H0B "cover density"]
-theorem isCoverDense_inclusion (hp : p.IsFiberedInGroupoids)
+theorem isCoverDense_inclusion (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (K : GrothendieckTopology (BigFppfOver B S hS))
     (hj : (BigAffineFppf.inclusion B S hS).IsCoverDense K) :
-    (inclusion B S hS p).IsCoverDense (p.inheritedTopology K) := by
+    (inclusion B S hS p).IsCoverDense ((CategoryTheory.Functor.inheritedTopology p K)) := by
   classical
   refine ⟨fun a => ?_⟩
-  have hco := (Functor.isContinuous_and_isCocontinuous_inheritedTopology_of_isFiberedInGroupoids
+  have hco := (CategoryTheory.Functor.isContinuous_and_isCocontinuous_inheritedTopology_of_isFiberedInGroupoids
     p K hp).2
-  refine (p.inheritedTopology K).superset_covering ?_
+  refine ((CategoryTheory.Functor.inheritedTopology p K)).superset_covering ?_
     (hco.cover_lift (hj.is_cover (p.obj a)))
   intro b f hf
   obtain ⟨⟨V, k, l, hfac⟩⟩ := hf
   obtain ⟨z, φ, hφ⟩ := hp.exists_lift l a rfl
-  have hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := by
+  have hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := by
     rw [IsHomLift.domain_eq p l φ]
     exact V.property
   have hl : eqToHom (IsHomLift.domain_eq p l φ).symm ≫ p.map φ = l := by
     simpa using (IsHomLift.fac p l φ).symm
-  obtain ⟨θ, hθ⟩ := Functor.exists_comp_eq_of_isFiberedInGroupoids hp φ f
+  obtain ⟨θ, hθ⟩ := CategoryTheory.Functor.exists_comp_eq_of_isFiberedInGroupoids hp φ f
     (k ≫ eqToHom (IsHomLift.domain_eq p l φ).symm) (by rw [Category.assoc, hl, hfac])
   exact ⟨⟨⟨z, hz⟩, θ, φ, hθ⟩⟩
 
@@ -232,16 +235,16 @@ over `S` for which the affine inclusion downstairs is a dense subsite inclusion.
 Consequently the inclusion induces an equivalence of sheaf topoi. The five topologies of the
 source are the five instances. -/
 @[stacks 0H0B]
-theorem inclusion_isSpecialCocontinuous (hp : p.IsFiberedInGroupoids)
+theorem inclusion_isSpecialCocontinuous (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (J : GrothendieckTopology (BigAffineFppf B S hS))
     (K : GrothendieckTopology (BigFppfOver B S hS))
     (hbase : (BigAffineFppf.inclusion B S hS).IsDenseSubsite J K) :
-    IsSpecialCocontinuous (associatedAffineTopology B S hS p J) (p.inheritedTopology K)
+    IsSpecialCocontinuous (associatedAffineTopology B S hS p J) ((CategoryTheory.Functor.inheritedTopology p K))
       (inclusion B S hS p) := by
   classical
-  let : p.IsFiberedInGroupoids := hp
+  let : (CategoryTheory.Functor.IsFiberedInGroupoids p) := hp
   let : HasPullbacks (BigAffineFppf B S hS) := hasPullbacks_bigAffineFppf B S hS
-  have hq : (toAffine B S hS p).IsFiberedInGroupoids := isFiberedInGroupoids_toAffine B S hS p hp
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids (toAffine B S hS p)) := isFiberedInGroupoids_toAffine B S hS p hp
   have hpush : ∀ (a : AffineCategory B S hS p) (R : Sieve a),
       (R.functorPushforward (inclusion B S hS p)).functorPushforward p ∈
           K (p.obj ((inclusion B S hS p).obj a)) ↔
@@ -252,19 +255,19 @@ theorem inclusion_isSpecialCocontinuous (hp : p.IsFiberedInGroupoids)
     rw [← Sieve.functorPushforward_comp, ← Sieve.functorPushforward_comp]
     exact Iff.rfl
   have hdense : (inclusion B S hS p).IsDenseSubsite
-      (associatedAffineTopology B S hS p J) (p.inheritedTopology K) :=
-    Functor.isDenseSubsite_inheritedTopology (toAffine B S hS p)
+      (associatedAffineTopology B S hS p J) ((CategoryTheory.Functor.inheritedTopology p K)) :=
+    CategoryTheory.Functor.isDenseSubsite_inheritedTopology (toAffine B S hS p)
       (BigAffineFppf.inclusion B S hS) (inclusion B S hS p) p J K hq hp hbase hpush
       (isCoverDense_inclusion B S hS p hp K hbase.isCoverDense)
   let : (inclusion B S hS p).IsDenseSubsite
-    (associatedAffineTopology B S hS p J) (p.inheritedTopology K) := hdense
+    (associatedAffineTopology B S hS p J) ((CategoryTheory.Functor.inheritedTopology p K)) := hdense
   exact ⟨inferInstance, hdense⟩
 
 /-- **Stacks 0H0B** for the fppf topology: the inclusion of the affine subcategory into a
 category fibred in groupoids is special cocontinuous from the associated affine fppf site to
 the associated fppf site, and so induces an equivalence of the sheaf topoi. -/
 @[stacks 0H0B "the fppf topology"]
-theorem inclusion_isSpecialCocontinuous_fppf (hp : p.IsFiberedInGroupoids) :
+theorem inclusion_isSpecialCocontinuous_fppf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsSpecialCocontinuous
       (associatedAffineTopology B S hS p (BigAffineFppf.topology B S hS))
       (associatedTopology B S hS p B.topology) (inclusion B S hS p) :=
@@ -274,3 +277,4 @@ theorem inclusion_isSpecialCocontinuous_fppf (hp : p.IsFiberedInGroupoids) :
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

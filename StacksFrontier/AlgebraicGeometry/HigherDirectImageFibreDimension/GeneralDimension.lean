@@ -93,7 +93,7 @@ theorem topologicalKrullDim_fiber_comp_iso_le {X₀ Y₀ Y₁ : Scheme.{u}} (h :
     simp
   refine le_trans (le_of_eq ?_) (hfib (e.inv.base s))
   exact IsHomeomorph.topologicalKrullDim_eq _
-    (_root_.AlgebraicGeometry.fiberHomeoOfSquare h (h ≫ e.hom)
+    (fiberHomeoOfSquare h (h ≫ e.hom)
       (Homeomorph.refl (X₀ : Type u)) e.inv hinj hcomm s).isHomeomorph
 
 /-- **[Stacks, Tag 02V7] over an affine locally Noetherian base, in its cohomological form.**
@@ -108,7 +108,7 @@ locally Noetherian scheme is Noetherian, and composing `g` with the isomorphism
 theorem isZero_rightDerived_moduleGlobalSections_of_affine_base {X₀ Y₀ : Scheme.{u}}
     (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀] [IsLocallyNoetherian Y₀] {d : ℕ}
     (hfib : ∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
-    (F : X₀.Modules) [F.IsCoherent] {p : ℕ} (hp : d < p) :
+    (F : X₀.Modules) [(Root.SheafOfModules.IsCoherent F)] {p : ℕ} (hp : d < p) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived p).obj F) := by
   have : IsNoetherianRing ↥Γ(Y₀, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Y₀⟩
@@ -133,20 +133,20 @@ direct image vanishes as soon as the cohomology of `f ⁻¹ V` does; and that va
 theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsLocallyNoetherian Y] (y : Y) (d : ℕ)
     (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] (p : ℤ) (hp : (d : ℤ) < p) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) := by
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) (hp : (d : ℤ) < p) :
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨V, hyV, hVaff, hVdim⟩ :=
-    _root_.AlgebraicGeometry.exists_isAffineOpen_forall_topologicalKrullDim_fiber_le f
+    exists_isAffineOpen_forall_topologicalKrullDim_fiber_le f
       f.isClosedMap y d hdim
   let : IsAffine V.toScheme := hVaff
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) :=
     ⟨p.toNat, (Int.toNat_of_nonneg ((Int.natCast_nonneg d).trans hp.le)).symm⟩
   have hn : d < n := by exact_mod_cast hp
   set F' := (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F with hF'
-  have : F'.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F') :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion (f ⁻¹ᵁ V).ι F
-  have : F'.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F'
+  have : F'.IsQuasicoherent := isQuasicoherent_of_isCoherent F'
   refine SchemeHigherDirectImage.isZero_stalk_of_isZero_rightDerivedPlus_restrict f V y hyV F
     (Int.natCast_nonneg n)
     (TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
@@ -155,7 +155,7 @@ theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_le
     ← Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
       (R := (f ⁻¹ᵁ V).toScheme.ringCatSheaf) (U := ⊤) n F']
   exact isZero_rightDerived_moduleGlobalSections_of_affine_base (f ∣_ V)
-    (fun s => _root_.AlgebraicGeometry.topologicalKrullDim_fiber_morphismRestrict_le f V d
+    (fun s => topologicalKrullDim_fiber_morphismRestrict_le f V d
       (fun z hz => hVdim z hz) s) F' hn
 
 end Stacks.AlgebraicGeometry.FibreDimension

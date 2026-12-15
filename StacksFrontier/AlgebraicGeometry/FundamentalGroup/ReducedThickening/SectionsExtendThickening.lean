@@ -64,11 +64,11 @@ of `U` over `g` is determined by its restriction along `j`, and every section ov
 this way: base change along a thickening is an equivalence of categories of finite étale covers,
 and a section is a morphism out of the cover of the base by itself. -/
 theorem bijective_restrictSection_of_isThickening {Z T T' : Scheme.{u}} (g : T ⟶ Z)
-    {j : T' ⟶ T} (hj : IsThickening j) (U : FiniteEtaleOver Z) :
+    {j : T' ⟶ T} (hj : IsThickening j) (U : AlgebraicGeometry.FiniteEtaleOver Z) :
     Function.Bijective (fun s : {s : T ⟶ U.left // s ≫ U.hom = g} =>
       (⟨j ≫ s.val, by rw [Category.assoc, s.property]⟩ :
         {t : T' ⟶ U.left // t ≫ U.hom = j ≫ g})) :=
-  have := finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
+  have := AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
   bijective_restrictSection_of_fullyFaithful g j (j ≫ g) rfl (.ofFullyFaithful _) U
 
 /-! ### The neighbourhood of `Y` matching a neighbourhood of `Y'` -/
@@ -139,12 +139,12 @@ theorem morphismRestrict_image_comp_homOfLE {V : Neighborhood X Y} {V' : Neighbo
 /-- **Sections over a closed subscheme extend near it as soon as they do after a thickening of the
 ambient scheme.**  The existence half of `sectionsExtendNearSubscheme_of_isThickening`. -/
 theorem sectionsExtendNearSubscheme_exists_of_isThickening
-    (hext : ∀ (V : Neighborhood X' Y') (U : FiniteEtaleOver (Neighborhood.open X' Y' V).toScheme)
+    (hext : ∀ (V : Neighborhood X' Y') (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X' Y' V).toScheme)
       (t : Y'.subscheme ⟶ U.left), t ≫ U.hom = Neighborhood.toSchemeHom X' Y' V →
       ∃ (V' : Neighborhood X' Y') (e : V ⟶ V')
         (s : (Neighborhood.open X' Y' V').toScheme ⟶ U.left),
         s ≫ U.hom = X'.homOfLE e.le ∧ Neighborhood.toSchemeHom X' Y' V' ≫ s = t) :
-    ∀ (V : Neighborhood X Y) (U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
+    ∀ (V : Neighborhood X Y) (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
       (t : Y.subscheme ⟶ U.left), t ≫ U.hom = Neighborhood.toSchemeHom X Y V →
       ∃ (V' : Neighborhood X Y) (e : V ⟶ V')
         (s : (Neighborhood.open X Y V').toScheme ⟶ U.left),
@@ -157,29 +157,29 @@ theorem sectionsExtendNearSubscheme_exists_of_isThickening
       Category.assoc, ht]
   obtain ⟨V'', j, s'', hs''hom, hs''t⟩ := hext
     (Neighborhood.preimage hi Y Y' jY hjY hjYt V)
-    ((finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U)
+    ((AlgebraicGeometry.finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U)
     (baseChangeLift U (i ∣_ Neighborhood.open X Y V) hab)
     (baseChangeLift_hom U (i ∣_ Neighborhood.open X Y V) hab)
   have hjle : Neighborhood.open X' Y' V'' ≤ i ⁻¹ᵁ Neighborhood.open X Y V := j.le
-  have hs''hom' : s'' ≫ ((finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U).hom
+  have hs''hom' : s'' ≫ ((AlgebraicGeometry.finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U).hom
       = X'.homOfLE hjle := hs''hom
   have hVle : V ≤ Neighborhood.image hi Y Y' jY hjY hjYt V'' :=
     Neighborhood.le_image hi Y Y' jY hjY hjYt hjle
   have hWle : Neighborhood.open X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'') ≤
     Neighborhood.open X Y V := hVle
   have hsigma : (X'.homOfLE (Neighborhood.preimage_open_image hi Y Y' jY hjY hjYt V'').le ≫
-        s'' ≫ finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U) ≫ U.hom
+        s'' ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U) ≫ U.hom
       = (i ∣_ Neighborhood.open X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'')) ≫
         X.homOfLE hWle := by
     rw [morphismRestrict_comp_homOfLE (i := i) hWle, Category.assoc,
-      Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc s'', hs''hom',
+      Category.assoc, AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc s'', hs''hom',
       ← Category.assoc, Scheme.homOfLE_homOfLE]
   obtain ⟨⟨s, hs⟩, hsval⟩ := (bijective_restrictSection_of_isThickening (X.homOfLE hWle)
     (hi.morphismRestrict (Neighborhood.open X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'')))
     U).2 ⟨_, hsigma⟩
   have hsv : (i ∣_ Neighborhood.open X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'')) ≫ s
       = X'.homOfLE (Neighborhood.preimage_open_image hi Y Y' jY hjY hjYt V'').le ≫
-        s'' ≫ finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U :=
+        s'' ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U :=
     congrArg Subtype.val hsval
   refine ⟨Neighborhood.image hi Y Y' jY hjY hjYt V'', homOfLE hVle, s, hs, ?_⟩
   have hfac : (Neighborhood.toSchemeHom X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'') ≫ s)
@@ -195,16 +195,16 @@ theorem sectionsExtendNearSubscheme_exists_of_isThickening
         ((congrArg (fun k => Neighborhood.toSchemeHom X' Y' (Neighborhood.preimage hi Y Y'
               jY hjY hjYt (Neighborhood.image hi Y Y' jY hjY hjYt V'')) ≫ k) hsv).trans
           (((reassoc_of% (Neighborhood.toSchemeHom_comp_homOfLE_image hi Y Y' jY hjY hjYt V''))
-              (s'' ≫ finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
+              (s'' ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
             (((reassoc_of% hs''t)
-                (finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
+                (AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
               (baseChangeLift_proj U (i ∣_ Neighborhood.open X Y V) hab)))))))
 
 /-- **Two sections over a neighbourhood `V'` of `Y` agreeing over `Y` induce sections over the
 inverse image of `V'` that agree over `Y'`.**  The sections over the inverse image are the lifts
 into the base change of the cover along the restriction of the thickening. -/
 theorem toSchemeHom_preimage_comp_baseChangeLift_eq {V V' : Neighborhood X Y} (e : V ⟶ V')
-    {U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme}
+    {U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme}
     {s₁ s₂ : (Neighborhood.open X Y V').toScheme ⟶ U.left}
     (h₁ : ((i ∣_ Neighborhood.open X Y V') ≫ s₁) ≫ U.hom
       = X'.homOfLE (opens_preimage_mono i e.le) ≫ (i ∣_ Neighborhood.open X Y V))
@@ -220,7 +220,7 @@ theorem toSchemeHom_preimage_comp_baseChangeLift_eq {V V' : Neighborhood X Y} (e
         = X'.homOfLE (opens_preimage_mono i e.le) ≫ (i ∣_ Neighborhood.open X Y V)),
       (Neighborhood.toSchemeHom X' Y' (Neighborhood.preimage hi Y Y' jY hjY hjYt V') ≫
           baseChangeLift U (i ∣_ Neighborhood.open X Y V) h) ≫
-          finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U
+          AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U
         = jY ≫ Neighborhood.toSchemeHom X Y V' ≫ s := fun s h =>
     (Category.assoc _ _ _).trans
       ((congrArg (fun k => Neighborhood.toSchemeHom X' Y'
@@ -229,7 +229,7 @@ theorem toSchemeHom_preimage_comp_baseChangeLift_eq {V V' : Neighborhood X Y} (e
         ((Category.assoc _ _ _).symm.trans
           ((congrArg (fun k => k ≫ s) (Neighborhood.subschemeHom_comp_morphismRestrict
               hi Y Y' jY hjY hjYt V')).trans (Category.assoc _ _ _))))
-  refine finiteEtaleBaseChangeProj_hom_ext (i ∣_ Neighborhood.open X Y V) U ?_ ?_
+  refine AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext (i ∣_ Neighborhood.open X Y V) U ?_ ?_
   · exact (hcommon s₁ h₁).trans ((congrArg (fun k => jY ≫ k) hs).trans (hcommon s₂ h₂).symm)
   · exact (Category.assoc _ _ _).trans
       ((congrArg (fun k => Neighborhood.toSchemeHom X' Y'
@@ -245,14 +245,14 @@ a thickening of the ambient scheme.**  The uniqueness half of
 `sectionsExtendNearSubscheme_of_isThickening`. -/
 theorem sectionsExtendNearSubscheme_eq_of_isThickening
     (huniq : ∀ (V V' : Neighborhood X' Y') (e : V ⟶ V')
-      (U : FiniteEtaleOver (Neighborhood.open X' Y' V).toScheme)
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X' Y' V).toScheme)
       (s₁ s₂ : (Neighborhood.open X' Y' V').toScheme ⟶ U.left),
       s₁ ≫ U.hom = X'.homOfLE e.le → s₂ ≫ U.hom = X'.homOfLE e.le →
       Neighborhood.toSchemeHom X' Y' V' ≫ s₁ = Neighborhood.toSchemeHom X' Y' V' ≫ s₂ →
       ∃ (V'' : Neighborhood X' Y') (j : V' ⟶ V''),
         X'.homOfLE j.le ≫ s₁ = X'.homOfLE j.le ≫ s₂) :
     ∀ (V V' : Neighborhood X Y) (e : V ⟶ V')
-      (U : FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y V).toScheme)
       (s₁ s₂ : (Neighborhood.open X Y V').toScheme ⟶ U.left),
       s₁ ≫ U.hom = X.homOfLE e.le → s₂ ≫ U.hom = X.homOfLE e.le →
       Neighborhood.toSchemeHom X Y V' ≫ s₁ = Neighborhood.toSchemeHom X Y V' ≫ s₂ →
@@ -269,7 +269,7 @@ theorem sectionsExtendNearSubscheme_eq_of_isThickening
   obtain ⟨V'', j, hju⟩ := huniq (Neighborhood.preimage hi Y Y' jY hjY hjYt V)
     (Neighborhood.preimage hi Y Y' jY hjY hjYt V')
     (homOfLE (Neighborhood.preimage_le_preimage hi Y Y' jY hjY hjYt iVV'.le))
-    ((finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U)
+    ((AlgebraicGeometry.finiteEtaleBaseChange (i ∣_ Neighborhood.open X Y V)).obj U)
     (baseChangeLift U (i ∣_ Neighborhood.open X Y V) (hlift s₁ hs₁))
     (baseChangeLift U (i ∣_ Neighborhood.open X Y V) (hlift s₂ hs₂))
     (baseChangeLift_hom U (i ∣_ Neighborhood.open X Y V) (hlift s₁ hs₁))
@@ -287,7 +287,7 @@ theorem sectionsExtendNearSubscheme_eq_of_isThickening
   have hstar : X'.homOfLE hjle ≫ (i ∣_ Neighborhood.open X Y V') ≫ s₁
       = X'.homOfLE hjle ≫ (i ∣_ Neighborhood.open X Y V') ≫ s₂ :=
     (congrArg (X'.homOfLE hjle ≫ ·) (baseChangeLift_proj U _ (hlift s₁ hs₁)).symm).trans
-      (((reassoc_of% hju') (finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
+      (((reassoc_of% hju') (AlgebraicGeometry.finiteEtaleBaseChangeProj (i ∣_ Neighborhood.open X Y V) U)).trans
         (congrArg (X'.homOfLE hjle ≫ ·) (baseChangeLift_proj U _ (hlift s₂ hs₂))))
   have hmid : ∀ s : (Neighborhood.open X Y V').toScheme ⟶ U.left,
       (i ∣_ Neighborhood.open X Y (Neighborhood.image hi Y Y' jY hjY hjYt V'')) ≫
@@ -343,7 +343,7 @@ This is the shape in which the hypothesis of [Stacks, Tag 0ELA] is available aft
 scheme by a closed subscheme with the same underlying space: the completion hypothesis is checked
 on `X'`, where it may hold for reasons that fail on `X`, and the conclusion is read on `X`. -/
 theorem finiteEtaleColimitFullyFaithful_of_completionComplete_of_isThickening
-    [IsNoetherian X']
+    [AlgebraicGeometry.IsNoetherian X']
     (h : Stacks.Algebraization.NeighbourhoodCompletion.CompletionFullyFaithfulComplete
       Y'.subschemeι) : FiniteEtaleColimitFullyFaithful X Y :=
   finiteEtaleColimitFullyFaithful_of_isThickening hi Y Y' jY hjY hjYt

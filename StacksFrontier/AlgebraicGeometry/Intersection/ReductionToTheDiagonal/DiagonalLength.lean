@@ -83,7 +83,7 @@ theorem localIntersectionMultiplicity_eq_tsum_length {B : Type u} [CommRing B] (
     [∀ i, IsScalarTower B A (T i)]
     (e : ∀ i : ℕ, (((Tor (ModuleCat.{u} B) i).obj (ModuleCat.of B (B ⧸ I))).obj
       (ModuleCat.of B N)) ≃ₗ[B] T i) :
-    I.localIntersectionMultiplicity N =
+    (Stacks.Ideal.localIntersectionMultiplicity I N) =
       ∑' i : ℕ, (-1 : ℚ) ^ i * ((Module.length A (T i)).toNat : ℚ) := by
   rw [← tsum_alternating_length_eq_of_surjective hsurj T]
   exact tsum_congr fun i => by rw [(e i).length_eq]
@@ -108,7 +108,7 @@ theorem localIntersectionMultiplicity_eq_of_tor_linearEquiv {B A : Type u} [Comm
         (ModuleCat.of B N)) ≃ₗ[B]
       ((((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I₀))).obj
         (ModuleCat.of A M)) : Type u)) :
-    I.localIntersectionMultiplicity N = I₀.localIntersectionMultiplicity M :=
+    (Stacks.Ideal.localIntersectionMultiplicity I N) = (Stacks.Ideal.localIntersectionMultiplicity I₀ M) :=
   localIntersectionMultiplicity_eq_tsum_length I N hsurj _ e
 
 end Stacks.Intersection.Diagonal

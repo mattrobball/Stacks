@@ -81,34 +81,36 @@ cohomology over an object `U` is `Ext` out of the free abelian sheaf on `U`.  Th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Affine morphisms of schemes are stable under composition. -/
 local instance : MorphismProperty.IsStableUnderComposition
-    (@IsAffineHom : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.IsAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Étale morphisms of schemes are stable under composition. -/
-local instance : MorphismProperty.IsStableUnderComposition (@Etale : MorphismProperty Scheme.{u}) :=
+local instance : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Weakly étale morphisms of schemes are stable under composition. -/
 local instance : MorphismProperty.IsStableUnderComposition
-    (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- The class of affine morphisms of schemes respects isomorphisms. -/
-local instance : MorphismProperty.RespectsIso (@IsAffineHom : MorphismProperty Scheme.{u}) :=
+local instance : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- The class of étale morphisms of schemes respects isomorphisms. -/
-local instance : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+local instance : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-! ### Iterated fibre products in the small pro-étale site -/
@@ -118,27 +120,27 @@ products of a family. -/
 private lemma preservesLimit_overPost_forget {U : X.ProEt} (E : PreZeroHypercover.{w} U) :
     ∀ (n : ℕ) (t : Fin (n + 1) → E.I₀),
       PreservesLimit (Discrete.functor fun a ↦ Over.mk (E.f (t a)))
-        (Over.post (Scheme.ProEt.forget X ⋙ Over.forget X)) :=
+        (Over.post (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X)) :=
   Stacks.Sites.preservesLimit_fibreProducts_overPost _ E (fun _ _ _ ↦ inferInstance)
     (fun _ _ _ ↦ inferInstance)
 
 /-- The underlying morphism of schemes of the structure morphism of an iterated fibre product of
 a family in the small pro-étale site has every property of the underlying morphisms of the
 members which is stable under base change and composition. -/
-lemma prop_left_hom_prod (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+lemma prop_left_hom_prod (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] [P.RespectsIso] {U : X.ProEt} (E : PreZeroHypercover.{w} U)
     (hE : ∀ k, P (E.f k).left) (n : ℕ) (t : Fin (n + 1) → E.I₀) :
     P (∏ᶜ fun a ↦ Over.mk (E.f (t a))).hom.left := by
   have := preservesLimit_overPost_forget E n t
-  exact P.prop_hom_pt_of_isLimit_fan (isLimitFanMkObjOfIsLimit
-    (Over.post (Scheme.ProEt.forget X ⋙ Over.forget X)) _ _ (productIsProduct _))
+  exact (CategoryTheory.MorphismProperty.prop_hom_pt_of_isLimit_fan P (isLimitFanMkObjOfIsLimit
+    (Over.post (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X)) _ _ (productIsProduct _)))
     fun a ↦ hE (t a)
 
 /-- The projection of an iterated fibre product of a family in the small pro-étale site to its
 first factor, on underlying schemes, has every property of the underlying morphisms of the members
 which is stable under base change and composition and satisfies cancellation against the
 underlying morphism of the first member. -/
-lemma prop_left_π_zero (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+lemma prop_left_π_zero (P W : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] [P.RespectsIso] [P.HasOfPostcompProperty W] {U : X.ProEt}
     (E : PreZeroHypercover.{w} U) (hE : ∀ k, P (E.f k).left) (n : ℕ) (t : Fin (n + 1) → E.I₀)
     (hW : W (E.f (t 0)).left) :
@@ -154,43 +156,43 @@ lemma prop_left_π_zero (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderBase
 underlying schemes, over an object with separated underlying scheme, has affine underlying
 scheme. -/
 lemma isAffine_left_prod {U : X.ProEt} [U.left.IsSeparated] (E : PreZeroHypercover.{w} U)
-    (hE : ∀ k, IsAffine (E.X k).left) (n : ℕ) (t : Fin (n + 1) → E.I₀) :
-    IsAffine (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left.left := by
-  have hA (k : E.I₀) : IsAffineHom (E.f k).left := by
+    (hE : ∀ k, AlgebraicGeometry.IsAffine (E.X k).left) (n : ℕ) (t : Fin (n + 1) → E.I₀) :
+    AlgebraicGeometry.IsAffine (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left.left := by
+  have hA (k : E.I₀) : AlgebraicGeometry.IsAffineHom (E.f k).left := by
     have := hE k
-    have : IsAffineHom ((E.f k).left ≫ terminal.from U.left) := by
+    have : AlgebraicGeometry.IsAffineHom ((E.f k).left ≫ terminal.from U.left) := by
       rw [terminal.comp_from]
       infer_instance
-    exact IsAffineHom.of_comp _ (terminal.from U.left)
-  have : IsAffine (Over.mk (E.f (t 0))).left.left := hE (t 0)
-  have := prop_left_π_zero @IsAffineHom @IsSeparated E hA n t inferInstance
-  exact isAffine_of_isAffineHom (Pi.π (fun a ↦ Over.mk (E.f (t a))) 0).left.left
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (terminal.from U.left)
+  have : AlgebraicGeometry.IsAffine (Over.mk (E.f (t 0))).left.left := hE (t 0)
+  have := prop_left_π_zero @AlgebraicGeometry.IsAffineHom @AlgebraicGeometry.IsSeparated E hA n t inferInstance
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (Pi.π (fun a ↦ Over.mk (E.f (t a))) 0).left.left
 
 /-- An iterated fibre product of a family of objects of the small pro-étale site with affine
 underlying schemes, over an object with quasi-separated underlying scheme, has quasi-compact and
 separated underlying scheme: its projection to the first factor is quasi-compact and
 separated. -/
 lemma isSeparated_left_prod {U : X.ProEt} [QuasiSeparatedSpace U.left]
-    (E : PreZeroHypercover.{w} U) (hE : ∀ k, IsAffine (E.X k).left) (n : ℕ)
+    (E : PreZeroHypercover.{w} U) (hE : ∀ k, AlgebraicGeometry.IsAffine (E.X k).left) (n : ℕ)
     (t : Fin (n + 1) → E.I₀) :
     (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left.left.IsSeparated ∧
       CompactSpace (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left.left := by
-  have hS (k : E.I₀) : IsSeparated (E.f k).left := by
+  have hS (k : E.I₀) : AlgebraicGeometry.IsSeparated (E.f k).left := by
     have := hE k
     infer_instance
-  have hC (k : E.I₀) : QuasiCompact (E.f k).left := by
+  have hC (k : E.I₀) : AlgebraicGeometry.QuasiCompact (E.f k).left := by
     have := hE k
-    have : QuasiCompact ((E.f k).left ≫ terminal.from U.left) := by
+    have : AlgebraicGeometry.QuasiCompact ((E.f k).left ≫ terminal.from U.left) := by
       rw [terminal.comp_from]
       infer_instance
-    exact QuasiCompact.of_comp _ (terminal.from U.left)
-  have : IsAffine (Over.mk (E.f (t 0))).left.left := hE (t 0)
-  have : MorphismProperty.RespectsIso (@QuasiCompact : MorphismProperty Scheme.{u}) :=
+    exact AlgebraicGeometry.QuasiCompact.of_comp _ (terminal.from U.left)
+  have : AlgebraicGeometry.IsAffine (Over.mk (E.f (t 0))).left.left := hE (t 0)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsSeparated (Pi.π (fun a ↦ Over.mk (E.f (t a))) 0).left.left :=
-    prop_left_π_zero @IsSeparated ⊤ E hS n t trivial
-  have hπC := prop_left_π_zero @QuasiCompact @QuasiSeparated E hC n t inferInstance
-  refine ⟨⟨?_⟩, @QuasiCompact.compactSpace_of_compactSpace _ _ _ hπC _⟩
+  have : AlgebraicGeometry.IsSeparated (Pi.π (fun a ↦ Over.mk (E.f (t a))) 0).left.left :=
+    prop_left_π_zero @AlgebraicGeometry.IsSeparated ⊤ E hS n t trivial
+  have hπC := prop_left_π_zero @AlgebraicGeometry.QuasiCompact @AlgebraicGeometry.QuasiSeparated E hC n t inferInstance
+  refine ⟨⟨?_⟩, @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ hπC _⟩
   rw [← terminal.comp_from (Pi.π (fun a ↦ Over.mk (E.f (t a))) 0).left.left]
   infer_instance
 
@@ -202,26 +204,26 @@ ind-étale over an affine object `U₀` of the small étale site: `V` maps to `U
 inducing an ind-étale ring map `Γ(U₀) → Γ(V)`.  If `X` is affine, `X` itself is one, and so is
 every affine object of `X_étale`. -/
 def IsAffineIndEtaleOverEtale : ObjectProperty X.ProEt := fun V ↦
-  IsAffine V.left ∧ ∃ (U₀ : X.Etale) (g : V ⟶ X.etaleToProetale.obj U₀),
-    IsAffine U₀.left ∧ MorphismProperty.ind.{u} CommRingCat.etale g.left.appTop
+  AlgebraicGeometry.IsAffine V.left ∧ ∃ (U₀ : X.Etale) (g : V ⟶ (Scheme.etaleToProetale X).obj U₀),
+    AlgebraicGeometry.IsAffine U₀.left ∧ MorphismProperty.ind.{u} CommRingCat.etale g.left.appTop
 
 /-- An affine object of the small étale site is ind-étale over itself. -/
-lemma isAffineIndEtaleOverEtale_etaleToProetale_obj (U₀ : X.Etale) [IsAffine U₀.left] :
-    IsAffineIndEtaleOverEtale X (X.etaleToProetale.obj U₀) :=
-  ⟨inferInstanceAs (IsAffine U₀.left), U₀, 𝟙 _, inferInstance, by
-    change MorphismProperty.ind.{u} CommRingCat.etale (Scheme.Hom.appTop (𝟙 U₀.left))
-    rw [Scheme.Hom.id_appTop]
+lemma isAffineIndEtaleOverEtale_etaleToProetale_obj (U₀ : X.Etale) [AlgebraicGeometry.IsAffine U₀.left] :
+    IsAffineIndEtaleOverEtale X ((Scheme.etaleToProetale X).obj U₀) :=
+  ⟨inferInstanceAs (AlgebraicGeometry.IsAffine U₀.left), U₀, 𝟙 _, inferInstance, by
+    change MorphismProperty.ind.{u} CommRingCat.etale (AlgebraicGeometry.Scheme.Hom.appTop (𝟙 U₀.left))
+    rw [AlgebraicGeometry.Scheme.Hom.id_appTop]
     exact indEtale_of_isIso _⟩
 
 /-- An affine object of the small pro-étale site which is ind-étale over one which is ind-étale
 over an affine étale `X`-scheme is again ind-étale over that scheme (Stacks 097K). -/
 lemma IsAffineIndEtaleOverEtale.of_hom {U V : X.ProEt} (hU : IsAffineIndEtaleOverEtale X U)
-    [IsAffine V.left] (f : V ⟶ U) (hf : MorphismProperty.ind.{u} CommRingCat.etale f.left.appTop) :
+    [AlgebraicGeometry.IsAffine V.left] (f : V ⟶ U) (hf : MorphismProperty.ind.{u} CommRingCat.etale f.left.appTop) :
     IsAffineIndEtaleOverEtale X V := by
   obtain ⟨-, U₀, g, hU₀, hg⟩ := hU
   refine ⟨inferInstance, U₀, f ≫ g, hU₀, ?_⟩
   change MorphismProperty.ind.{u} CommRingCat.etale (f.left ≫ g.left).appTop
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact CommRingCat.ind_etale_comp _ _ hg hf
 
 /-- An object ind-étale over an affine étale `X`-scheme is the limit of a cofiltered system of
@@ -229,16 +231,16 @@ affine objects of the small étale site. -/
 theorem IsAffineIndEtaleOverEtale.exists_isLimit {V : X.ProEt}
     (hV : IsAffineIndEtaleOverEtale X V) :
     ∃ (A : Type u) (_ : SmallCategory A) (_ : IsCofiltered A) (Ub : A ⥤ X.Etale)
-      (πU : (Functor.const A).obj V ⟶ Ub ⋙ X.etaleToProetale),
-      (∀ a, IsAffine (Ub.obj a).left) ∧
-        Nonempty (IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk V πU))) := by
-  let : Category.{u} (MorphismProperty.Over (@Etale : MorphismProperty Scheme.{u}) ⊤ X) :=
+      (πU : (Functor.const A).obj V ⟶ Ub ⋙ (Scheme.etaleToProetale X)),
+      (∀ a, AlgebraicGeometry.IsAffine (Ub.obj a).left) ∧
+        Nonempty (IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk V πU))) := by
+  let : Category.{u} (MorphismProperty.Over (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ X) :=
     inferInstanceAs (Category X.Etale)
   obtain ⟨hVa, U₀, g, hU₀, hg⟩ := hV
-  have : IsAffine (X.etaleToProetale.obj U₀).left := hU₀
+  have : AlgebraicGeometry.IsAffine ((Scheme.etaleToProetale X).obj U₀).left := hU₀
   obtain ⟨A, _, _, D, d, p, hDa, hd, hpd, ⟨hc⟩⟩ := exists_isLimit_of_indEtale_appTop g.left hg
-  let Ub : A ⥤ X.Etale := MorphismProperty.Over.systemOver (@Etale) U₀ D d hd
-  let πU : (Functor.const A).obj V ⟶ Ub ⋙ X.etaleToProetale :=
+  let Ub : A ⥤ X.Etale := CategoryTheory.MorphismProperty.Over.systemOver (@AlgebraicGeometry.Etale) U₀ D d hd
+  let πU : (Functor.const A).obj V ⟶ Ub ⋙ (Scheme.etaleToProetale X) :=
     { app a := MorphismProperty.Over.homMk (p.app a) (by
           change p.app a ≫ d.app a ≫ U₀.hom = V.hom
           exact ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ U₀.hom) (hpd a))).trans
@@ -251,14 +253,14 @@ theorem IsAffineIndEtaleOverEtale.exists_isLimit {V : X.ProEt}
 /-- A single morphism of the small pro-étale site which is surjective, quasi-compact and weakly
 étale on underlying schemes generates a covering sieve. -/
 private lemma generate_singleton_mem_topology {V W : X.ProEt} (qo : W ⟶ V)
-    [Surjective ((Scheme.ProEt.forget X ⋙ Over.forget X).map qo)]
-    [QuasiCompact ((Scheme.ProEt.forget X ⋙ Over.forget X).map qo)] (hqw : WeaklyEtale qo.left) :
-    Sieve.generate (Presieve.singleton qo) ∈ Scheme.ProEt.topology X V := by
+    [AlgebraicGeometry.Surjective ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map qo)]
+    [AlgebraicGeometry.QuasiCompact ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map qo)] (hqw : AlgebraicGeometry.WeaklyEtale qo.left) :
+    Sieve.generate (Presieve.singleton qo) ∈ AlgebraicGeometry.Scheme.ProEt.topology X V := by
   refine Precoverage.generate_mem_toGrothendieck ?_
-  change Presieve.map (Scheme.ProEt.forget X ⋙ Over.forget X) (Presieve.singleton qo) ∈
-    Scheme.proetalePrecoverage _
+  change Presieve.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) (Presieve.singleton qo) ∈
+    AlgebraicGeometry.Scheme.proetalePrecoverage _
   rw [Presieve.map_singleton]
-  exact Scheme.Hom.singleton_mem_propQCPrecoverage (P := @WeaklyEtale) hqw
+  exact AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) hqw
 
 variable (X) in
 /-- **Every object of the small pro-étale site is covered by objects ind-étale over affine étale
@@ -266,63 +268,63 @@ variable (X) in
 refine each of them by a single affine object ind-étale over that affine open (Stacks 097Z). -/
 theorem generate_isAffineIndEtaleOverEtale_mem (V : X.ProEt) :
     Sieve.generate (fun (W : X.ProEt) (_ : W ⟶ V) ↦ IsAffineIndEtaleOverEtale X W) ∈
-      Scheme.ProEt.topology X V := by
+      AlgebraicGeometry.Scheme.ProEt.topology X V := by
   let S := Sieve.generate (fun (W : X.ProEt) (_ : W ⟶ V) ↦
     IsAffineIndEtaleOverEtale X W)
   let 𝒰 : V.left.OpenCover := (X.affineCover.pullback₁ V.hom).bind
     fun i ↦ (pullback V.hom (X.affineCover.f i)).affineCover
-  have hwe (k : 𝒰.I₀) : WeaklyEtale (𝒰.f k ≫ V.hom) :=
-    have : WeaklyEtale V.hom := V.prop
+  have hwe (k : 𝒰.I₀) : AlgebraicGeometry.WeaklyEtale (𝒰.f k ≫ V.hom) :=
+    have : AlgebraicGeometry.WeaklyEtale V.hom := V.prop
     inferInstance
-  let W (k : 𝒰.I₀) : X.ProEt := @Scheme.ProEt.mk _ _ (𝒰.f k ≫ V.hom) (hwe k)
+  let W (k : 𝒰.I₀) : X.ProEt := @AlgebraicGeometry.Scheme.ProEt.mk _ _ (𝒰.f k ≫ V.hom) (hwe k)
   let ι (k : 𝒰.I₀) : W k ⟶ V := MorphismProperty.Over.homMk (𝒰.f k) rfl trivial
-  have hT : Sieve.generate (Presieve.ofArrows W ι) ∈ Scheme.ProEt.topology X V := by
+  have hT : Sieve.generate (Presieve.ofArrows W ι) ∈ AlgebraicGeometry.Scheme.ProEt.topology X V := by
     refine Precoverage.generate_mem_toGrothendieck ?_
-    change Presieve.map (Scheme.ProEt.forget X ⋙ Over.forget X) (Presieve.ofArrows W ι) ∈
-      Scheme.proetalePrecoverage _
+    change Presieve.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) (Presieve.ofArrows W ι) ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage _
     rw [Presieve.map_ofArrows]
-    have : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+    have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       ⟨fun _ ↦ inferInstance⟩
-    exact Scheme.zariskiPrecoverage_le_propQCPrecoverage _ 𝒰.mem₀
-  refine (Scheme.ProEt.topology X).transitive hT S fun Y f hf ↦ ?_
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage _ 𝒰.mem₀
+  refine (AlgebraicGeometry.Scheme.ProEt.topology X).transitive hT S fun Y f hf ↦ ?_
   obtain ⟨Z, a, b, ⟨k⟩, rfl⟩ := hf
   rw [Sieve.pullback_comp]
-  refine (Scheme.ProEt.topology X).pullback_stable a ?_
+  refine (AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable a ?_
   obtain ⟨i, j⟩ := k
-  have hXi : IsAffine (X.affineCover.X i) := inferInstanceAs (IsAffine (Spec _))
-  have : IsOpenImmersion (X.affineCover.f i) := X.affineCover.map_prop i
-  have hWk : IsAffine (W ⟨i, j⟩).left := inferInstanceAs (IsAffine (Spec _))
+  have hXi : AlgebraicGeometry.IsAffine (X.affineCover.X i) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsOpenImmersion (X.affineCover.f i) := X.affineCover.map_prop i
+  have hWk : AlgebraicGeometry.IsAffine (W ⟨i, j⟩).left := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   let h : (W ⟨i, j⟩).left ⟶ X.affineCover.X i :=
     (pullback V.hom (X.affineCover.f i)).affineCover.f j ≫ pullback.snd _ _
   have hh : h ≫ X.affineCover.f i = (W ⟨i, j⟩).hom := by
     change _ = ((pullback V.hom (X.affineCover.f i)).affineCover.f j ≫ pullback.fst _ _) ≫ V.hom
     simp only [h, Category.assoc, pullback.condition]
     rfl
-  have hhwe : WeaklyEtale h := by
-    have h₁ : WeaklyEtale (h ≫ X.affineCover.f i) := hh ▸ (W ⟨i, j⟩).prop
-    have h₂ : WeaklyEtale (X.affineCover.f i) := inferInstance
-    exact MorphismProperty.of_postcomp (W := @WeaklyEtale) (W' := @WeaklyEtale) h
+  have hhwe : AlgebraicGeometry.WeaklyEtale h := by
+    have h₁ : AlgebraicGeometry.WeaklyEtale (h ≫ X.affineCover.f i) := hh ▸ (W ⟨i, j⟩).prop
+    have h₂ : AlgebraicGeometry.WeaklyEtale (X.affineCover.f i) := inferInstance
+    exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.WeaklyEtale) (W' := @AlgebraicGeometry.WeaklyEtale) h
       (X.affineCover.f i) h₂ h₁
   obtain ⟨W', q, hW'a, hqs, hqwe, hind⟩ := exists_surjective_weaklyEtale_indEtale_appTop h
-  have hqwe' : WeaklyEtale (q ≫ (W ⟨i, j⟩).hom) :=
-    have : WeaklyEtale (W ⟨i, j⟩).hom := (W ⟨i, j⟩).prop
+  have hqwe' : AlgebraicGeometry.WeaklyEtale (q ≫ (W ⟨i, j⟩).hom) :=
+    have : AlgebraicGeometry.WeaklyEtale (W ⟨i, j⟩).hom := (W ⟨i, j⟩).prop
     inferInstance
-  let W'' : X.ProEt := @Scheme.ProEt.mk _ _ (q ≫ (W ⟨i, j⟩).hom) hqwe'
+  let W'' : X.ProEt := @AlgebraicGeometry.Scheme.ProEt.mk _ _ (q ≫ (W ⟨i, j⟩).hom) hqwe'
   let qo : W'' ⟶ W ⟨i, j⟩ := MorphismProperty.Over.homMk q rfl trivial
   have hW'' : IsAffineIndEtaleOverEtale X W'' := by
-    have : Etale (X.affineCover.f i) := inferInstance
-    refine ⟨hW'a, Scheme.Etale.mk (X.affineCover.f i),
+    have : AlgebraicGeometry.Etale (X.affineCover.f i) := inferInstance
+    refine ⟨hW'a, AlgebraicGeometry.Scheme.Etale.mk (X.affineCover.f i),
       MorphismProperty.Over.homMk (q ≫ h) (by
         change (q ≫ h) ≫ X.affineCover.f i = q ≫ (W ⟨i, j⟩).hom
         rw [Category.assoc, hh]) trivial, hXi, hind⟩
-  refine (Scheme.ProEt.topology X).superset_covering ?_ (?_ : Sieve.generate
-    (Presieve.singleton qo) ∈ Scheme.ProEt.topology X (W ⟨i, j⟩))
+  refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ (?_ : Sieve.generate
+    (Presieve.singleton qo) ∈ AlgebraicGeometry.Scheme.ProEt.topology X (W ⟨i, j⟩))
   · rw [Sieve.generate_le_iff]
     rintro _ _ ⟨⟩
     exact Sieve.le_generate _ _ _ hW''
-  · have : Surjective ((Scheme.ProEt.forget X ⋙ Over.forget X).map qo) := hqs
-    have : QuasiCompact ((Scheme.ProEt.forget X ⋙ Over.forget X).map qo) :=
-      inferInstanceAs (QuasiCompact q)
+  · have : AlgebraicGeometry.Surjective ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map qo) := hqs
+    have : AlgebraicGeometry.QuasiCompact ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map qo) :=
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact q)
     exact generate_singleton_mem_topology qo hqwe
 
 /-! ### Families of affine objects ind-étale over the base as limits -/
@@ -332,36 +334,36 @@ affine `U`, is the limit of a cofiltered system of families `{U_{k,λ} → U}` o
 étale over `U`: the index category is the product of index categories of limit presentations of
 the members. -/
 theorem exists_cofilteredSystem_of_indEtale {U : X.ProEt} (E : PreZeroHypercover.{u} U)
-    [Finite E.I₀] [IsAffine U.left] [∀ k, IsAffine (E.X k).left]
+    [Finite E.I₀] [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left]
     (hE : ∀ k, MorphismProperty.ind.{u} CommRingCat.etale (E.f k).left.appTop) :
     ∃ (Λ : Type u) (_ : SmallCategory Λ) (_ : IsCofiltered Λ) (M : E.I₀ → Λ ⥤ X.ProEt)
       (m : ∀ k, M k ⟶ (Functor.const Λ).obj U)
       (πM : ∀ k, (Functor.const Λ).obj (E.X k) ⟶ M k)
       (_ : ∀ k j, (πM k).app j ≫ (m k).app j =
         E.f k ≫ NatTrans.app (𝟙 ((Functor.const Λ).obj U)) j),
-      Nonempty (IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+      Nonempty (IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
           (Cone.mk U (𝟙 ((Functor.const Λ).obj U))))) ∧
-        (∀ k, Nonempty (IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+        (∀ k, Nonempty (IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
           (Cone.mk (E.X k) (πM k))))) ∧
-        (∀ k j, IsAffine ((M k).obj j).left) ∧ (∀ k j, Etale ((m k).app j).left) := by
-  let : Category.{u} (MorphismProperty.Over (@WeaklyEtale : MorphismProperty Scheme.{u}) ⊤ X) :=
+        (∀ k j, AlgebraicGeometry.IsAffine ((M k).obj j).left) ∧ (∀ k j, AlgebraicGeometry.Etale ((m k).app j).left) := by
+  let : Category.{u} (MorphismProperty.Over (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ X) :=
     inferInstanceAs (Category X.ProEt)
   choose Ak hAk hAk' D d pk hDa hde hpd hlim using
     fun k ↦ exists_isLimit_of_indEtale_appTop (E.f k).left (hE k)
   let : ∀ k, SmallCategory (Ak k) := hAk
   have : ∀ k, IsCofiltered (Ak k) := hAk'
-  have hdw (k : E.I₀) (a : Ak k) : WeaklyEtale ((d k).app a) :=
+  have hdw (k : E.I₀) (a : Ak k) : AlgebraicGeometry.WeaklyEtale ((d k).app a) :=
     have := hde k a
     inferInstance
   let N (k : E.I₀) : Ak k ⥤ X.ProEt :=
-    MorphismProperty.Over.systemOver (@WeaklyEtale) U (D k) (d k) (hdw k)
+    CategoryTheory.MorphismProperty.Over.systemOver (@AlgebraicGeometry.WeaklyEtale) U (D k) (d k) (hdw k)
   let Λ := ∀ k, Ak k
   let πN (k : E.I₀) : N k ⟶ (Functor.const (Ak k)).obj U :=
-    MorphismProperty.Over.systemOverπ (@WeaklyEtale) U (D k) (d k) (hdw k)
+    CategoryTheory.MorphismProperty.Over.systemOverπ (@AlgebraicGeometry.WeaklyEtale) U (D k) (d k) (hdw k)
   let cM (k : E.I₀) : (Functor.const (Ak k)).obj (E.X k) ⟶ N k :=
-    (MorphismProperty.Over.systemOverCone (@WeaklyEtale) U (D k) (d k) (hdw k)
+    (CategoryTheory.MorphismProperty.Over.systemOverCone (@AlgebraicGeometry.WeaklyEtale) U (D k) (d k) (hdw k)
       (E.X k) (E.f k) (pk k) (hpd k)).π
-  have : IsConnected Λ := IsCofiltered.isConnected Λ
+  have : CategoryTheory.IsConnected Λ := IsCofiltered.isConnected Λ
   refine ⟨Λ, inferInstance, inferInstance, fun k ↦ Pi.eval Ak k ⋙ N k,
     fun k ↦ Functor.whiskerLeft (Pi.eval Ak k) (πN k),
     fun k ↦ Functor.whiskerLeft (Pi.eval Ak k) (cM k), fun k j ↦ ?_,
@@ -376,29 +378,29 @@ theorem exists_cofilteredSystem_of_indEtale {U : X.ProEt} (E : PreZeroHypercover
 is ind-étale over an affine étale `X`-scheme is again ind-étale over that scheme: it is the limit
 of the iterated fibre products of affine schemes étale over the base. -/
 lemma IsAffineIndEtaleOverEtale.prod {U : X.ProEt} (hU : IsAffineIndEtaleOverEtale X U)
-    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, IsAffine (E.X k).left]
+    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left]
     (hE : ∀ k, MorphismProperty.ind.{u} CommRingCat.etale (E.f k).left.appTop) (n : ℕ)
     (t : Fin (n + 1) → E.I₀) :
     IsAffineIndEtaleOverEtale X (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left := by
-  have : IsAffine U.left := hU.1
-  have := isAffine_left_prod E (fun k ↦ ‹∀ k, IsAffine (E.X k).left› k) n t
+  have : AlgebraicGeometry.IsAffine U.left := hU.1
+  have := isAffine_left_prod E (fun k ↦ ‹∀ k, AlgebraicGeometry.IsAffine (E.X k).left› k) n t
   refine hU.of_hom (∏ᶜ fun a ↦ Over.mk (E.f (t a))).hom ?_
   obtain ⟨Λ, _, _, M, m, πM, hπ, ⟨hB⟩, hM, hMa, hMe⟩ := exists_cofilteredSystem_of_indEtale E hE
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
   let B : Λ ⥤ X.ProEt := (Functor.const Λ).obj U
   have := preservesLimit_overPost_forget E
   have := fun j ↦ preservesLimit_overPost_forget (stageFamily E B M m j)
   have hlim := isLimitMapConeStageFibreProductCone E B M m (𝟙 B) πM hπ q hB
     (fun k ↦ (hM k).some) n t
-  have : ∀ j, IsAffine ((stageFibreProduct E B M m n t ⋙ q).obj j) := fun j ↦
-    have : IsAffine (B.obj j).left := ‹IsAffine U.left›
+  have : ∀ j, AlgebraicGeometry.IsAffine ((stageFibreProduct E B M m n t ⋙ q).obj j) := fun j ↦
+    have : AlgebraicGeometry.IsAffine (B.obj j).left := ‹AlgebraicGeometry.IsAffine U.left›
     isAffine_left_prod (stageFamily E B M m j) (fun k ↦ hMa k j) n t
   let d : stageFibreProduct E B M m n t ⋙ q ⟶ (Functor.const Λ).obj U.left :=
     { app j := (∏ᶜ fun a ↦ Over.mk ((stageFamily E B M m j).f (t a))).hom.left
       naturality {j j'} g := congrArg (fun f ↦ f.left) (cechProductMap_comp_hom
         (stageFamily E B M m j) (stageFamily E B M m j') (stageFamilyHomOver E B M m g) n t) }
   exact indEtale_appTop_of_isLimit _ (stageFibreProduct E B M m n t ⋙ q) d _
-    (fun j ↦ prop_left_hom_prod @Etale (stageFamily E B M m j) (fun k ↦ hMe k j) n t)
+    (fun j ↦ prop_left_hom_prod @AlgebraicGeometry.Etale (stageFamily E B M m j) (fun k ↦ hMe k j) n t)
     (fun j ↦ (congrArg (fun f ↦ f.left) (cechProductMap_comp_hom E (stageFamily E B M m j)
       (toStageFamily E B M m (𝟙 B) πM hπ j) n t)).trans
         (Category.comp_id (∏ᶜ fun a ↦ Over.mk (E.f (t a))).hom.left)) hlim
@@ -407,13 +409,13 @@ lemma IsAffineIndEtaleOverEtale.prod {U : X.ProEt} (hU : IsAffineIndEtaleOverEta
 pro-étale site is refined by a finite covering family of affine objects ind-étale over it: refine
 it by a finite covering by affine objects, and each of those by a single affine object ind-étale
 over the base, by Proposition 097Z. -/
-theorem exists_indEtale_covering_le {U : X.ProEt} [IsAffine U.left] (R : Sieve U)
-    (hR : R ∈ Scheme.ProEt.topology X U) :
-    ∃ E : PreZeroHypercover.{u} U, Finite E.I₀ ∧ E.sieve₀ ∈ Scheme.ProEt.topology X U ∧
-      E.sieve₀ ≤ R ∧ ∀ k, IsAffine (E.X k).left ∧
+theorem exists_indEtale_covering_le {U : X.ProEt} [AlgebraicGeometry.IsAffine U.left] (R : Sieve U)
+    (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology X U) :
+    ∃ E : PreZeroHypercover.{u} U, Finite E.I₀ ∧ E.sieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧
+      E.sieve₀ ≤ R ∧ ∀ k, AlgebraicGeometry.IsAffine (E.X k).left ∧
         MorphismProperty.ind.{u} CommRingCat.etale (E.f k).left.appTop := by
   obtain ⟨E', hfin, hcov, hle, haff⟩ := exists_finite_affine_covering_le U R hR
-  have hw (j : E'.I₀) : WeaklyEtale (E'.f j).left :=
+  have hw (j : E'.I₀) : AlgebraicGeometry.WeaklyEtale (E'.f j).left :=
     MorphismProperty.of_postcomp _ _ U.hom U.prop (by
       rw [MorphismProperty.Over.w (E'.f j)]
       exact (E'.X j).prop)
@@ -421,32 +423,32 @@ theorem exists_indEtale_covering_le {U : X.ProEt} [IsAffine U.left] (R : Sieve U
   choose W qj hWa hsurj hqw hind using fun j ↦ exists_surjective_weaklyEtale_indEtale_appTop
     (E'.f j).left
   let σ : ULift.{u} (Fin (Nat.card E'.I₀)) ≃ E'.I₀ := Equiv.ulift.trans (Finite.equivFin E'.I₀).symm
-  have hwq (i : ULift.{u} (Fin (Nat.card E'.I₀))) : WeaklyEtale (qj (σ i) ≫ (E'.X (σ i)).hom) :=
+  have hwq (i : ULift.{u} (Fin (Nat.card E'.I₀))) : AlgebraicGeometry.WeaklyEtale (qj (σ i) ≫ (E'.X (σ i)).hom) :=
     have := hqw (σ i)
-    have : WeaklyEtale (E'.X (σ i)).hom := (E'.X (σ i)).prop
+    have : AlgebraicGeometry.WeaklyEtale (E'.X (σ i)).hom := (E'.X (σ i)).prop
     inferInstance
   let Y (i : ULift.{u} (Fin (Nat.card E'.I₀))) : X.ProEt :=
-    @Scheme.ProEt.mk _ _ (qj (σ i) ≫ (E'.X (σ i)).hom) (hwq i)
+    @AlgebraicGeometry.Scheme.ProEt.mk _ _ (qj (σ i) ≫ (E'.X (σ i)).hom) (hwq i)
   let qo (i : ULift.{u} (Fin (Nat.card E'.I₀))) : Y i ⟶ E'.X (σ i) :=
     MorphismProperty.Over.homMk (qj (σ i)) rfl trivial
   let E : PreZeroHypercover.{u} U :=
     ⟨ULift.{u} (Fin (Nat.card E'.I₀)), Y, fun i ↦ qo i ≫ E'.f (σ i)⟩
   have hqcov (i : ULift.{u} (Fin (Nat.card E'.I₀))) :
-      Sieve.generate (Presieve.singleton (qo i)) ∈ Scheme.ProEt.topology X (E'.X (σ i)) := by
+      Sieve.generate (Presieve.singleton (qo i)) ∈ AlgebraicGeometry.Scheme.ProEt.topology X (E'.X (σ i)) := by
     have := hWa (σ i)
     have := haff (σ i)
-    have : Surjective ((Scheme.ProEt.forget X ⋙ Over.forget X).map (qo i)) := hsurj (σ i)
-    have : QuasiCompact ((Scheme.ProEt.forget X ⋙ Over.forget X).map (qo i)) :=
-      inferInstanceAs (QuasiCompact (qj (σ i)))
+    have : AlgebraicGeometry.Surjective ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map (qo i)) := hsurj (σ i)
+    have : AlgebraicGeometry.QuasiCompact ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map (qo i)) :=
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact (qj (σ i)))
     exact generate_singleton_mem_topology (qo i) (hqw (σ i))
   refine ⟨E, inferInstance, ?_, ?_, fun i ↦ ⟨hWa (σ i), hind (σ i)⟩⟩
-  · refine (Scheme.ProEt.topology X).transitive (Precoverage.generate_mem_toGrothendieck hcov)
+  · refine (AlgebraicGeometry.Scheme.ProEt.topology X).transitive (Precoverage.generate_mem_toGrothendieck hcov)
       _ fun Z f hf ↦ ?_
     obtain ⟨T, h, _, ⟨j⟩, rfl⟩ := hf
     obtain ⟨i, rfl⟩ := σ.surjective j
     rw [Sieve.pullback_comp]
-    refine (Scheme.ProEt.topology X).pullback_stable h
-      ((Scheme.ProEt.topology X).superset_covering ?_ (hqcov i))
+    refine (AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable h
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ (hqcov i))
     rw [Sieve.generate_le_iff]
     rintro _ _ ⟨⟩
     exact Sieve.le_generate _ _ _ (Presieve.ofArrows.mk i)
@@ -486,9 +488,9 @@ end Composites
 section Etale
 
 variable {L : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
-  (adj : L ⊣ X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    X.smallEtaleTopology (Scheme.ProEt.topology X))
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
+  (adj : L ⊣ (Scheme.etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+    X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
   (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Injective I]
 
 include adj in
@@ -497,15 +499,15 @@ positive degrees, for an injective abelian sheaf `ℐ` on the small étale site:
 complex of `ε_*ε⁻¹ℐ = ℐ` along the family (Stacks 099T). -/
 lemma isZero_cechCohomology_map_etaleToProetale {V : X.Etale} (E : PreZeroHypercover.{u} V)
     (p : ℕ) (hp : 0 < p) :
-    IsZero (cechCohomology (E.map X.etaleToProetale) (L.obj I).obj p) := by
+    IsZero (cechCohomology (E.map (Scheme.etaleToProetale X)) (L.obj I).obj p) := by
   have hcomp (n : ℕ) (i : Fin (n + 1) → E.I₀) :
-      IsIso (cechProductMapOfFunctor X.etaleToProetale E n i) := by
-    have := Stacks.Sites.preservesLimit_fibreProducts_overPost X.etaleToProetale E
+      IsIso (cechProductMapOfFunctor (Scheme.etaleToProetale X) E n i) := by
+    have := Stacks.Sites.preservesLimit_fibreProducts_overPost (Scheme.etaleToProetale X) E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) n i
     exact isIso_cechProductMapOfFunctor _ _ n i
-  refine IsZero.of_iso ?_ (cechCohomologyIsoOfFunctor X.etaleToProetale E (L.obj I).obj hcomp p)
+  refine IsZero.of_iso ?_ (cechCohomologyIsoOfFunctor (Scheme.etaleToProetale X) E (L.obj I).obj hcomp p)
   have := Scheme.isIso_unit_of_etaleToProetale_addCommGrp.{u, v} X adj
-  have e : I.obj ≅ X.etaleToProetale.op ⋙ (L.obj I).obj :=
+  have e : I.obj ≅ (Scheme.etaleToProetale X).op ⋙ (L.obj I).obj :=
     (sheafToPresheaf _ _).mapIso (asIso (adj.unit.app I))
   exact IsZero.of_iso (injective_sheaf_cechCohomology_isZero E I p hp)
     ((HomologicalComplex.homologyFunctor _ _ p).mapIso
@@ -525,23 +527,23 @@ theorem isZero_cechCohomology_of_isLimit {U : X.ProEt} (E : PreZeroHypercover.{u
     (M : E.I₀ → Λ ⥤ X.ProEt) (m : ∀ k, M k ⟶ B) (πB : (Functor.const Λ).obj U ⟶ B)
     (πM : ∀ k, (Functor.const Λ).obj (E.X k) ⟶ M k)
     (hπ : ∀ k j, (πM k).app j ≫ (m k).app j = E.f k ≫ πB.app j)
-    (hB : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πB)))
-    (hM : ∀ k, IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+    (hB : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πB)))
+    (hM : ∀ k, IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
       (Cone.mk (E.X k) (πM k))))
     (hSc : ∀ n t j, CompactSpace ((stageFibreProduct E B M m n t).obj j).left)
     (hSq : ∀ n t j, QuasiSeparatedSpace ((stageFibreProduct E B M m n t).obj j).left)
     (hSa : ∀ n t {i j : Λ} (f : i ⟶ j),
-      IsAffineHom ((stageFibreProduct E B M m n t).map f).left) (p : ℕ)
+      AlgebraicGeometry.IsAffineHom ((stageFibreProduct E B M m n t).map f).left) (p : ℕ)
     (hp : ∀ j, IsZero (cechCohomology (stageFamily E B M m j) (L.obj I).obj p)) :
     IsZero (cechCohomology E (L.obj I).obj p) := by
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
   have := preservesLimit_overPost_forget E
   have := fun j ↦ preservesLimit_overPost_forget (stageFamily E B M m j)
   refine isZero_cechCohomology_of_isColimit E B M m πB πM hπ (L.obj I).obj (fun n t ↦ ?_) p hp
   have hlim := isLimitMapConeStageFibreProductCone E B M m πB πM hπ q hB hM n t
   have : ∀ j, CompactSpace ((stageFibreProduct E B M m n t).obj j).left := hSc n t
   have : ∀ j, QuasiSeparatedSpace ((stageFibreProduct E B M m n t).obj j).left := hSq n t
-  have : ∀ {i j : Λ} (f : i ⟶ j), IsAffineHom ((stageFibreProduct E B M m n t).map f).left :=
+  have : ∀ {i j : Λ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((stageFibreProduct E B M m n t).map f).left :=
     hSa n t
   exact Scheme.proetaleInverseImageIsColimitForget.{u, v} X (stageFibreProduct E B M m n t)
     (stageFibreProductCone E B M m πB πM hπ n t) hlim adj I
@@ -556,43 +558,43 @@ pro-étale site whose members are the base changes `U_k = W_k ×_{U_{b₀}} U` o
 families `{W_k ×_{U_{b₀}} U_b → U_b}` of affine objects of `X_étale` étale over the later stages
 `U_b`, and the squares formed by their transition morphisms are cartesian. -/
 theorem exists_isLimit_baseChange_of_isPullback {U : X.ProEt} {A : Type u} [SmallCategory A]
-    [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ {a b : A} (f : a ⟶ b), IsAffineHom (Ub.map f).left]
-    (πU : (Functor.const A).obj U ⟶ Ub ⋙ X.etaleToProetale)
-    (hUlim : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
-    (E : PreZeroHypercover.{u} U) (b₀ : A) (W : E.I₀ → Scheme.{u}) [∀ k, IsAffine (W k)]
-    (w : ∀ k, W k ⟶ (Ub.obj b₀).left) [∀ k, Etale (w k)] (g : ∀ k, (E.X k).left ⟶ W k)
+    [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ {a b : A} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (Ub.map f).left]
+    (πU : (Functor.const A).obj U ⟶ Ub ⋙ (Scheme.etaleToProetale X))
+    (hUlim : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
+    (E : PreZeroHypercover.{u} U) (b₀ : A) (W : E.I₀ → AlgebraicGeometry.Scheme.{u}) [∀ k, AlgebraicGeometry.IsAffine (W k)]
+    (w : ∀ k, W k ⟶ (Ub.obj b₀).left) [∀ k, AlgebraicGeometry.Etale (w k)] (g : ∀ k, (E.X k).left ⟶ W k)
     (hpb : ∀ k, IsPullback (g k) (E.f k).left (w k) (πU.app b₀).left) :
     ∃ (Met : E.I₀ → Over b₀ ⥤ X.Etale) (met : ∀ k, Met k ⟶ Over.forget b₀ ⋙ Ub)
-      (πM : ∀ k, (Functor.const (Over b₀)).obj (E.X k) ⟶ Met k ⋙ X.etaleToProetale)
-      (_ : ∀ k a, (πM k).app a ≫ (Functor.whiskerRight (met k) X.etaleToProetale).app a =
+      (πM : ∀ k, (Functor.const (Over b₀)).obj (E.X k) ⟶ Met k ⋙ (Scheme.etaleToProetale X))
+      (_ : ∀ k a, (πM k).app a ≫ (Functor.whiskerRight (met k) (Scheme.etaleToProetale X)).app a =
         E.f k ≫ (Functor.whiskerLeft (Over.forget b₀) πU).app a),
-      (∀ k, Nonempty (IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+      (∀ k, Nonempty (IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
         (Cone.mk (E.X k) (πM k))))) ∧
-      (∀ k a, IsAffine ((Met k).obj a).left) ∧ (∀ k a, Etale ((met k).app a).left) ∧
+      (∀ k a, AlgebraicGeometry.IsAffine ((Met k).obj a).left) ∧ (∀ k a, AlgebraicGeometry.Etale ((met k).app a).left) ∧
       ∀ k {a a' : Over b₀} (f : a ⟶ a'), IsPullback ((Met k).map f).left ((met k).app a).left
         ((met k).app a').left (Ub.map f.left).left := by
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
-  let D : A ⥤ Scheme.{u} := Ub ⋙ X.etaleToProetale ⋙ q
-  have : ∀ {a b : A} (f : a ⟶ b), IsAffineHom (D.map f) := fun f ↦
-    inferInstanceAs (IsAffineHom (Ub.map f).left)
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
+  let D : A ⥤ AlgebraicGeometry.Scheme.{u} := Ub ⋙ (Scheme.etaleToProetale X) ⋙ q
+  have : ∀ {a b : A} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map f) := fun f ↦
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (Ub.map f).left)
   let c := q.mapCone (Cone.mk U πU)
   let w' (k : E.I₀) : W k ⟶ D.obj b₀ := w k
-  have : ∀ k, Etale (w' k) := fun k ↦ inferInstanceAs (Etale (w k))
+  have : ∀ k, AlgebraicGeometry.Etale (w' k) := fun k ↦ inferInstanceAs (AlgebraicGeometry.Etale (w k))
   have hpb' (k : E.I₀) : IsPullback (g k) (E.f k).left (w' k) (c.π.app b₀) := hpb k
   let Y (k : E.I₀) : Over (D.obj b₀) := Over.mk (w' k)
-  have hd (k : E.I₀) (a : Over b₀) : Etale ((baseChangeStructureMap D b₀ (Y k)).app a) := by
-    have : Etale (D.map a.hom) := by
+  have hd (k : E.I₀) (a : Over b₀) : AlgebraicGeometry.Etale ((baseChangeStructureMap D b₀ (Y k)).app a) := by
+    have : AlgebraicGeometry.Etale (D.map a.hom) := by
       have h := MorphismProperty.Over.w (Ub.map a.hom)
-      have : Etale ((Ub.map a.hom).left ≫ (Ub.obj b₀).hom) := by
+      have : AlgebraicGeometry.Etale ((Ub.map a.hom).left ≫ (Ub.obj b₀).hom) := by
         rw [h]; exact (Ub.obj a.left).prop
       exact MorphismProperty.of_postcomp _ _ _ (Ub.obj b₀).prop this
-    have : Etale (Y k).hom := inferInstanceAs (Etale (w' k))
+    have : AlgebraicGeometry.Etale (Y k).hom := inferInstanceAs (AlgebraicGeometry.Etale (w' k))
     rw [baseChangeStructureMap_app]
-    have : Etale (pullback.snd (D.map a.hom) (Y k).hom) :=
+    have : AlgebraicGeometry.Etale (pullback.snd (D.map a.hom) (Y k).hom) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback (D.map a.hom) (Y k).hom) inferInstance
-    exact MorphismProperty.comp_mem (@Etale) _ _ this ‹_›
-  let Met (k : E.I₀) : Over b₀ ⥤ X.Etale := MorphismProperty.Over.systemOver (@Etale) (Ub.obj b₀)
+    exact MorphismProperty.comp_mem (@AlgebraicGeometry.Etale) _ _ this ‹_›
+  let Met (k : E.I₀) : Over b₀ ⥤ X.Etale := CategoryTheory.MorphismProperty.Over.systemOver (@AlgebraicGeometry.Etale) (Ub.obj b₀)
     (baseChangeDiagram D b₀ (Y k)) (baseChangeStructureMap D b₀ (Y k)) (hd k)
   let met (k : E.I₀) : Met k ⟶ Over.forget b₀ ⋙ Ub :=
     { app a := MorphismProperty.Over.homMk (pullback.fst (D.map a.hom) (w' k)) (by
@@ -628,7 +630,7 @@ theorem exists_isLimit_baseChange_of_isPullback {U : X.ProEt} {A : Type u} [Smal
     (hpb' k).flip.isoPullback_hom_snd
   have hiso_fst (k : E.I₀) : (iso k).hom ≫ pullback.fst (c.π.app b₀) (w' k) = (E.f k).left :=
     (hpb' k).flip.isoPullback_hom_fst
-  let πM (k : E.I₀) : (Functor.const (Over b₀)).obj (E.X k) ⟶ Met k ⋙ X.etaleToProetale :=
+  let πM (k : E.I₀) : (Functor.const (Over b₀)).obj (E.X k) ⟶ Met k ⋙ (Scheme.etaleToProetale X) :=
     { app a := MorphismProperty.Over.homMk ((iso k).hom ≫ (bc k).π.app a) (by
           exact comp_comp_eq_of_eq _ _ _ _ (δ b₀) _ _ _ _ _ _ (hbc_snd k a) (hiso_snd k)
             (hpb' k).w (hδ b₀) (hηU k)) trivial
@@ -639,9 +641,9 @@ theorem exists_isLimit_baseChange_of_isPullback {U : X.ProEt} {A : Type u} [Smal
     fun k a ↦ ?_, fun k a ↦ ?_, fun k a a' f ↦ ?_⟩
   · exact IsLimit.ofIsoLimit (baseChangeConeIsLimit D hUlim b₀ (Y k))
       (Cone.ext (iso k).symm fun a ↦ (Iso.inv_hom_id_assoc (iso k) _).symm)
-  · have : IsAffine (Y k).left := inferInstanceAs (IsAffine (W k))
+  · have : AlgebraicGeometry.IsAffine (Y k).left := inferInstanceAs (AlgebraicGeometry.IsAffine (W k))
     exact isAffine_baseChangeDiagram_obj D b₀ (Y k) a
-  · change Etale (pullback.fst (D.map a.hom) (w' k))
+  · change AlgebraicGeometry.Etale (pullback.fst (D.map a.hom) (w' k))
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (D.map a.hom) (w' k)).flip inferInstance
   · have hf : D.map f.left ≫ D.map a'.hom = D.map a.hom := by rw [← D.map_comp, Over.w f]
@@ -656,9 +658,9 @@ theorem exists_isLimit_baseChange_of_isPullback {U : X.ProEt} {A : Type u} [Smal
 section Etale
 
 variable {L : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
-  (adj : L ⊣ X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    X.smallEtaleTopology (Scheme.ProEt.topology X))
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
+  (adj : L ⊣ (Scheme.etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+    X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
   (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Injective I]
 
 include adj in
@@ -675,20 +677,20 @@ transition morphisms because iterated fibre products of cartesian squares are ca
 are Čech complexes of families of the small étale site, acyclic because `ℐ` is injective. -/
 theorem isZero_cechCohomology_of_isPullback {U : X.ProEt} {A : Type u} [SmallCategory A]
     [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ a, QuasiSeparatedSpace (Ub.obj a).left]
-    [∀ {a b : A} (f : a ⟶ b), IsAffineHom (Ub.map f).left]
-    (πU : (Functor.const A).obj U ⟶ Ub ⋙ X.etaleToProetale)
-    (hUlim : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
-    (E : PreZeroHypercover.{u} U) [Finite E.I₀] (b₀ : A) (W : E.I₀ → Scheme.{u})
-    [∀ k, IsAffine (W k)] (w : ∀ k, W k ⟶ (Ub.obj b₀).left) [∀ k, Etale (w k)]
+    [∀ {a b : A} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (Ub.map f).left]
+    (πU : (Functor.const A).obj U ⟶ Ub ⋙ (Scheme.etaleToProetale X))
+    (hUlim : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
+    (E : PreZeroHypercover.{u} U) [Finite E.I₀] (b₀ : A) (W : E.I₀ → AlgebraicGeometry.Scheme.{u})
+    [∀ k, AlgebraicGeometry.IsAffine (W k)] (w : ∀ k, W k ⟶ (Ub.obj b₀).left) [∀ k, AlgebraicGeometry.Etale (w k)]
     (g : ∀ k, (E.X k).left ⟶ W k) (hpb : ∀ k, IsPullback (g k) (E.f k).left (w k) (πU.app b₀).left)
     (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology E (L.obj I).obj p) := by
   obtain ⟨Met, met, πM, hπ, hM, hMa, -, hMpb⟩ :=
     exists_isLimit_baseChange_of_isPullback Ub πU hUlim E b₀ W w g hpb
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
-  let B : Over b₀ ⥤ X.ProEt := (Over.forget b₀ ⋙ Ub) ⋙ X.etaleToProetale
-  let M (k : E.I₀) : Over b₀ ⥤ X.ProEt := Met k ⋙ X.etaleToProetale
-  let m (k : E.I₀) : M k ⟶ B := Functor.whiskerRight (met k) X.etaleToProetale
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
+  let B : Over b₀ ⥤ X.ProEt := (Over.forget b₀ ⋙ Ub) ⋙ (Scheme.etaleToProetale X)
+  let M (k : E.I₀) : Over b₀ ⥤ X.ProEt := Met k ⋙ (Scheme.etaleToProetale X)
+  let m (k : E.I₀) : M k ⟶ B := Functor.whiskerRight (met k) (Scheme.etaleToProetale X)
   let πB : (Functor.const (Over b₀)).obj U ⟶ B := Functor.whiskerLeft (Over.forget b₀) πU
   have hB : IsLimit (q.mapCone (Cone.mk U πB)) :=
     IsLimit.ofIsoLimit ((Functor.Initial.isLimitWhiskerEquiv (Over.forget b₀)
@@ -705,7 +707,7 @@ theorem isZero_cechCohomology_of_isPullback {U : X.ProEt} {A : Type u} [SmallCat
   · exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_map_cechProductMap q (stageFamily E B M m i) (stageFamily E B M m j)
         (stageFamilyHomOver E B M m f) n t fun a ↦ hMpb (t a) f).flip
-      (inferInstanceAs (IsAffineHom (Ub.map f.left).left))
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom (Ub.map f.left).left))
   · let Eet : PreZeroHypercover.{u} (Ub.obj j.left) :=
       ⟨E.I₀, fun k ↦ (Met k).obj j, fun k ↦ (met k).app j⟩
     exact isZero_cechCohomology_map_etaleToProetale adj I Eet p hp
@@ -718,26 +720,26 @@ schemes étale over `U`, the Čech complex of `ε⁻¹ℐ` is acyclic in positiv
 The family is the base change of a family of affine schemes étale over a stage `U_{b₀}`, and this
 is `AlgebraicGeometry.ProEtale.isZero_cechCohomology_of_isPullback`. -/
 theorem isZero_cechCohomology_of_etale {U : X.ProEt} {A : Type u} [SmallCategory A]
-    [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ a, IsAffine (Ub.obj a).left]
-    (πU : (Functor.const A).obj U ⟶ Ub ⋙ X.etaleToProetale)
-    (hUlim : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
-    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, IsAffine (E.X k).left]
-    [∀ k, Etale (E.f k).left] (p : ℕ) (hp : 0 < p) :
+    [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ a, AlgebraicGeometry.IsAffine (Ub.obj a).left]
+    (πU : (Functor.const A).obj U ⟶ Ub ⋙ (Scheme.etaleToProetale X))
+    (hUlim : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
+    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left]
+    [∀ k, AlgebraicGeometry.Etale (E.f k).left] (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology E (L.obj I).obj p) := by
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
-  let D : A ⥤ Scheme.{u} := Ub ⋙ X.etaleToProetale ⋙ q
-  have : ∀ a, IsAffine (D.obj a) := fun a ↦ inferInstanceAs (IsAffine (Ub.obj a).left)
-  have : ∀ {a b : A} (g : a ⟶ b), IsAffineHom (D.map g) := fun _ ↦ inferInstance
-  have : ∀ {a b : A} (g : a ⟶ b), IsAffineHom (Ub.map g).left := fun g ↦
-    inferInstanceAs (IsAffineHom (D.map g))
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
+  let D : A ⥤ AlgebraicGeometry.Scheme.{u} := Ub ⋙ (Scheme.etaleToProetale X) ⋙ q
+  have : ∀ a, AlgebraicGeometry.IsAffine (D.obj a) := fun a ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (Ub.obj a).left)
+  have : ∀ {a b : A} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun _ ↦ inferInstance
+  have : ∀ {a b : A} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (Ub.map g).left := fun g ↦
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map g))
   let e (k : E.I₀) : (E.X k).left ⟶ (q.mapCone (Cone.mk U πU)).pt := (E.f k).left
-  have : ∀ k, Etale (e k) := fun k ↦ inferInstanceAs (Etale (E.f k).left)
+  have : ∀ k, AlgebraicGeometry.Etale (e k) := fun k ↦ inferInstanceAs (AlgebraicGeometry.Etale (E.f k).left)
   obtain ⟨b₀, hb₀⟩ := exists_stage_forall_etale_isPullback_of_isLimit D (q.mapCone (Cone.mk U πU))
     hUlim (fun k ↦ (E.X k).left) e
   choose W w g hW hw hpb using hb₀
-  have : ∀ k, IsAffine (W k) := hW
+  have : ∀ k, AlgebraicGeometry.IsAffine (W k) := hW
   let w' (k : E.I₀) : W k ⟶ (Ub.obj b₀).left := w k
-  have : ∀ k, Etale (w' k) := hw
+  have : ∀ k, AlgebraicGeometry.Etale (w' k) := hw
   exact isZero_cechCohomology_of_isPullback adj I Ub πU hUlim E b₀ W w' g hpb p hp
 
 include adj in
@@ -750,11 +752,11 @@ Each `U_k` is a limit of affine schemes étale over `U`; the Čech complex along
 colimit of the Čech complexes along the families of those étale stages
 (`AlgebraicGeometry.ProEtale.exists_cofilteredSystem_of_indEtale`, Stacks 099S), and these are
 acyclic by `AlgebraicGeometry.ProEtale.isZero_cechCohomology_of_etale`. -/
-theorem isZero_cechCohomology_of_indEtale {U : X.ProEt} [IsAffine U.left] {A : Type u}
-    [SmallCategory A] [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ a, IsAffine (Ub.obj a).left]
-    (πU : (Functor.const A).obj U ⟶ Ub ⋙ X.etaleToProetale)
-    (hUlim : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
-    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, IsAffine (E.X k).left]
+theorem isZero_cechCohomology_of_indEtale {U : X.ProEt} [AlgebraicGeometry.IsAffine U.left] {A : Type u}
+    [SmallCategory A] [IsCofiltered A] (Ub : A ⥤ X.Etale) [∀ a, AlgebraicGeometry.IsAffine (Ub.obj a).left]
+    (πU : (Functor.const A).obj U ⟶ Ub ⋙ (Scheme.etaleToProetale X))
+    (hUlim : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk U πU)))
+    (E : PreZeroHypercover.{u} U) [Finite E.I₀] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left]
     (hE : ∀ k, MorphismProperty.ind.{u} CommRingCat.etale (E.f k).left.appTop) (p : ℕ)
     (hp : 0 < p) :
     IsZero (cechCohomology E (L.obj I).obj p) := by
@@ -762,13 +764,13 @@ theorem isZero_cechCohomology_of_indEtale {U : X.ProEt} [IsAffine U.left] {A : T
   let B : Λ ⥤ X.ProEt := (Functor.const Λ).obj U
   have : ∀ j, (B.obj j).left.IsSeparated := fun _ ↦ inferInstanceAs U.left.IsSeparated
   have hS (n : ℕ) (t : Fin (n + 1) → E.I₀) (j : Λ) :
-      IsAffine ((stageFibreProduct E B M m n t).obj j).left :=
+      AlgebraicGeometry.IsAffine ((stageFibreProduct E B M m n t).obj j).left :=
     isAffine_left_prod (stageFamily E B M m j) (fun k ↦ hMa k j) n t
   refine isZero_cechCohomology_of_isLimit adj I E _ M m _ πM hπ hB (fun k ↦ (hM k).some)
     (fun n t j ↦ have := hS n t j; inferInstance) (fun n t j ↦ have := hS n t j; inferInstance)
-    (fun n t i j f ↦ have := hS n t i; have := hS n t j; isAffineHom_of_isAffine _) p fun j ↦ ?_
-  have : ∀ k, IsAffine ((stageFamily E _ M m j).X k).left := fun k ↦ hMa k j
-  have : ∀ k, Etale ((stageFamily E _ M m j).f k).left := fun k ↦ hMe k j
+    (fun n t i j f ↦ have := hS n t i; have := hS n t j; AlgebraicGeometry.isAffineHom_of_isAffine _) p fun j ↦ ?_
+  have : ∀ k, AlgebraicGeometry.IsAffine ((stageFamily E _ M m j).X k).left := fun k ↦ hMa k j
+  have : ∀ k, AlgebraicGeometry.Etale ((stageFamily E _ M m j).f k).left := fun k ↦ hMe k j
   exact isZero_cechCohomology_of_etale adj I Ub πU hUlim (stageFamily E _ M m j) p hp
 
 include adj in
@@ -784,30 +786,30 @@ products are again of this kind, and the Čech complexes of `ε⁻¹ℐ` along t
 positive degrees (`AlgebraicGeometry.ProEtale.isZero_cechCohomology_of_indEtale`). -/
 theorem subsingleton_ext_proetaleInverseImage_of_injective
     [haveI := hasSheafify_proetale.{u, v} X;
-      HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})]
+      HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})]
     {V : X.ProEt} (hV : IsAffineIndEtaleOverEtale X V) (p : ℕ) (hp : 0 < p) :
     haveI := hasSheafify_proetale.{u, v} X
-    Subsingleton (Abelian.Ext ((presheafToSheaf (Scheme.ProEt.topology X)
+    Subsingleton (Abelian.Ext ((presheafToSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).obj (uliftYoneda.{max (u + 1) v}.obj V ⋙
         AddCommGrpCat.free)) (L.obj I) p) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  refine subsingleton_ext_of_cechCohomology_isZero.{w, v, u, u, u + 1} (Scheme.ProEt.topology X)
+  refine subsingleton_ext_of_cechCohomology_isZero.{w, v, u, u, u + 1} (AlgebraicGeometry.Scheme.ProEt.topology X)
     (Set.ofPred (IsAffineIndEtaleOverEtale X))
-    (fun U ↦ {E | Finite E.val.I₀ ∧ IsAffineIndEtaleOverEtale X U ∧ ∀ k, IsAffine (E.val.X k).left ∧
+    (fun U ↦ {E | Finite E.val.I₀ ∧ IsAffineIndEtaleOverEtale X U ∧ ∀ k, AlgebraicGeometry.IsAffine (E.val.X k).left ∧
       MorphismProperty.ind.{u} CommRingCat.etale (E.val.f k).left.appTop})
     (fun _ _ _ _ ↦ inferInstance) ?_ ?_ (L.obj I) ?_ V hV p hp
   · rintro U ⟨E, hEJ⟩ ⟨hfin, hU, hE⟩
-    have : ∀ k, IsAffine (E.X k).left := fun k ↦ (hE k).1
+    have : ∀ k, AlgebraicGeometry.IsAffine (E.X k).left := fun k ↦ (hE k).1
     exact ⟨hU, fun k ↦ hU.of_hom (E.f k) (hE k).2, fun n t ↦ hU.prod E (fun k ↦ (hE k).2) n t⟩
   · intro U hU R hR
-    have : IsAffine U.left := hU.1
+    have : AlgebraicGeometry.IsAffine U.left := hU.1
     obtain ⟨E, hfin, hEJ, hle, hE⟩ := exists_indEtale_covering_le R hR
     exact ⟨⟨E, hEJ⟩, ⟨hfin, hU, hE⟩, hle⟩
   · rintro U ⟨E, hEJ⟩ ⟨hfin, hU, hE⟩ q hq
     obtain ⟨A, _, _, Ub, πU, hUa, ⟨hUlim⟩⟩ := hU.exists_isLimit
-    have : IsAffine U.left := hU.1
-    have : ∀ k, IsAffine (E.X k).left := fun k ↦ (hE k).1
+    have : AlgebraicGeometry.IsAffine U.left := hU.1
+    have : ∀ k, AlgebraicGeometry.IsAffine (E.X k).left := fun k ↦ (hE k).1
     exact isZero_cechCohomology_of_indEtale adj I Ub πU hUlim E (fun k ↦ (hE k).2) q hq
 
 include adj in
@@ -819,25 +821,26 @@ Pro-étale cohomology is `CategoryTheory.Sheaf.H`, `Ext` out of the constant she
 constant sheaf `ℤ` is the free abelian sheaf on the final object `X` of `X_proétale`, which is an
 affine object ind-étale over the affine étale `X`-scheme `X`, so this is
 `AlgebraicGeometry.ProEtale.subsingleton_ext_proetaleInverseImage_of_injective` at `X`. -/
-theorem subsingleton_sheafH_proetaleInverseImage_of_injective [IsAffine X]
+theorem subsingleton_sheafH_proetaleInverseImage_of_injective [AlgebraicGeometry.IsAffine X]
     [haveI := hasSheafify_proetale.{u, v} X;
-      HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})] (p : ℕ)
+      HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})] (p : ℕ)
     (hp : 0 < p) :
     haveI := hasSheafify_proetale.{u, v} X
     Subsingleton (Sheaf.H (L.obj I) p) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  let : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
-  let T : X.ProEt := X.etaleToProetale.obj (Scheme.Etale.mk (𝟙 X))
-  have : IsAffine (Scheme.Etale.mk (𝟙 X)).left := ‹IsAffine X›
-  have hT : IsTerminal T := MorphismProperty.Over.mkIdTerminal (@WeaklyEtale) X
+  let T : X.ProEt := (Scheme.etaleToProetale X).obj (AlgebraicGeometry.Scheme.Etale.mk (𝟙 X))
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Etale.mk (𝟙 X)).left := ‹AlgebraicGeometry.IsAffine X›
+  have hT : IsTerminal T := MorphismProperty.Over.mkIdTerminal (@AlgebraicGeometry.WeaklyEtale) X
   have hsub := subsingleton_ext_proetaleInverseImage_of_injective.{w} adj I
-    (isAffineIndEtaleOverEtale_etaleToProetale_obj (Scheme.Etale.mk (𝟙 X))) p hp
+    (isAffineIndEtaleOverEtale_etaleToProetale_obj (AlgebraicGeometry.Scheme.Etale.mk (𝟙 X))) p hp
   exact (((Abelian.extFunctor p).mapIso
-    (freeSheafIsoConstantSheaf.{max (u + 1) v} (Scheme.ProEt.topology X) hT).op).app
+    (freeSheafIsoConstantSheaf.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology X) hT).op).app
       (L.obj I)).addCommGroupIsoToAddEquiv.subsingleton_congr.mpr hsub
 
 end Etale
 
 end AlgebraicGeometry.ProEtale
+end Stacks

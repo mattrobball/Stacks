@@ -74,17 +74,19 @@ presheaf being the universe lift of the Yoneda presheaf.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology pointTopologyULift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the map on points, elementwise -/
 
@@ -191,7 +193,7 @@ open map of schemes, is open on the point sets of Stacks 03BU. This is
 theorem isOpenMap_pointsMapULift_of_relativeIsOpenMap
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f) :
     IsOpenMap (pointsMapULift.{w} B S hS F f) := by
   intro C hC
@@ -210,14 +212,14 @@ flat and locally of finite presentation, hence universally open. -/
 @[sga "3 X 4.7" "more general"]
 theorem relativeIsOpenMap_of_relativeEtale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f) :
     (MorphismProperty.inverseImage
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f :=
   ⟨hf.rep, fun _ _ g fst snd sq ↦ by
-    have : Etale ((BigFppfOver.toScheme B S hS).map snd) := hf.property g fst snd sq
-    exact Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map snd)⟩
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) := hf.property g fst snd sq
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map snd)⟩
 
 /-- **Stacks 03BX, clause (3)** for a value universe `max w u` independent of the universe `u`
 of the schemes: a morphism of presheaves on the big fppf site of `S` each of whose represented
@@ -227,7 +229,7 @@ Clause (3) of Stacks 03BX is the case of a universe-lifted represented source an
 space as target; neither hypothesis is used. -/
 theorem isOpenMap_pointsMapULift_of_relativeEtale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f) :
     IsOpenMap (pointsMapULift.{w} B S hS F f) :=
   isOpenMap_pointsMapULift_of_relativeIsOpenMap.{w} B S hS f
@@ -239,7 +241,7 @@ open and continuous, so the point topology of the target is the quotient topolog
 @[sga "1 IX 2.2" "special case"]
 theorem isQuotientMap_pointsMapULift_of_relativeEtale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
     (hsurj : Function.Surjective (pointsMapULift.{w} B S hS F f)) :
     Topology.IsQuotientMap (pointsMapULift.{w} B S hS F f) :=
@@ -251,7 +253,7 @@ universe `u` of the schemes which receives an étale morphism, surjective on poi
 quotient topology of the point topology of the source. -/
 theorem pointTopologyULift_eq_coinduced_of_relativeEtale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f)
     (hsurj : Function.Surjective (pointsMapULift.{w} B S hS F f)) :
     pointTopologyULift.{w} B S hS G =
@@ -262,3 +264,4 @@ theorem pointTopologyULift_eq_coinduced_of_relativeEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

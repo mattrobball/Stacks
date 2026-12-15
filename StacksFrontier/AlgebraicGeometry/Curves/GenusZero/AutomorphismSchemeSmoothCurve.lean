@@ -45,14 +45,16 @@ the glued model `AlgebraicGeometry.projectiveLine`, identified with `Proj k[T₀
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GenusZero
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsProper f] [Smooth f] [IsCurve k f]
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [IsCurve k f]
 
 /-- **A smooth proper curve of genus zero over an algebraically closed field is the projective
 line.** A closed point has residue field `k` and a normal local ring, which gives an invertible
@@ -60,10 +62,10 @@ module of degree one, and `H⁰(X, 𝒪_X) = k`; hence `X ≅ ℙ¹_k` by [Stack
 theorem nonempty_iso_projectiveLineOver_of_genus_eq_zero (hg : genus f = 0) :
     Nonempty (Over.mk f ≅ projectiveLineOver k) := by
   have hdim : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (f := f)
-  have : IsNormal (Spec (.of k)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   have : IsNormal X := isNormal_of_smooth f
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   obtain ⟨x, hx⟩ : (closedPoints X).Nonempty := by
     rw [← Set.ne_empty_iff_nonempty]
     intro h
@@ -77,7 +79,7 @@ theorem nonempty_iso_projectiveLineOver_of_genus_eq_zero (hg : genus f = 0) :
   obtain ⟨e, he⟩ := ((projectiveLine_tfae f).out 6 1).mp
     (by exact ⟨GenusOne.isIso_globalSections_of_isAlgClosed f, hg, L, hL, hdeg⟩)
   refine ⟨Over.isoMk (e ≪≫ (projectiveLineIsoProj k).symm) ?_⟩
-  change (e.hom ≫ (projectiveLineIsoProj k).inv) ≫ (projectiveLine k ↘ Spec (.of k)) = f
+  change (e.hom ≫ (projectiveLineIsoProj k).inv) ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = f
   rw [← projectiveLineIsoProj_hom_comp_projToSpecCoeff, Category.assoc, Iso.inv_hom_id_assoc, he]
 
 /-- **Stacks Project, Tag 0DSV**, genus zero. **The automorphism group scheme of a smooth proper
@@ -90,10 +92,11 @@ dimension three"]
 theorem autScheme_topologicalKrullDim_eq_three_of_genus_eq_zero (hg : genus f = 0) :
     Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy
         (projectiveGeneralLinearTwoScheme k)) ∧
-      ∀ G : Over (Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
+      ∀ G : Over (AlgebraicGeometry.Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
         topologicalKrullDim G.left = 3 := by
   obtain ⟨e⟩ := nonempty_iso_projectiveLineOver_of_genus_eq_zero f hg
   exact ⟨⟨(projectiveLineAutFunctorRepresentableBy k).ofIso (Scheme.autFunctorIsoOfIso e).symm⟩,
     (autScheme_topologicalKrullDim_eq_three_of_iso_projectiveLine k f e).2⟩
 
 end AlgebraicGeometry.GenusZero
+end Stacks

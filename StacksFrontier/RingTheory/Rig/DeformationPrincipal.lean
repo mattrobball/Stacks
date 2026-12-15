@@ -56,9 +56,10 @@ precomplete ring.
 * [Stacks Project, Tag 0AK6](https://stacks.math.columbia.edu/tag/0AK6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -243,7 +244,7 @@ public theorem exists_algHom_lift_of_torsion_disjoint
     (P : CompletedPolynomialPresentation I B)
     (c : ℕ)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0)
@@ -313,3 +314,4 @@ end Main
 end Rig
 
 end
+end Stacks

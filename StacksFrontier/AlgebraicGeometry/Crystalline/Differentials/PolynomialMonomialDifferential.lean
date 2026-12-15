@@ -46,9 +46,10 @@ is nontrivial, and the monomial computation is the part of it that is unchanged 
 * [Stacks Project, Tag 07LC](https://stacks.math.columbia.edu/tag/07LC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe uA uB uW
 
@@ -92,54 +93,54 @@ x_w^{[n]} · d x_w`.  This is the divided power rule of [Stacks, Tag 07HZ] appli
 variable `x_w`, which lies in the divided power ideal `IP + P₊` of `P` whatever the ideal `I`
 of the base is. -/
 public theorem dividedPowerDifferential_variableMonomial (w : W) (n : ℕ) :
-    dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-        (dividedPowerPolynomialVariableMonomial (B : Type uB) w (n + 1)) =
-      dividedPowerPolynomialVariableMonomial (B : Type uB) w n •
+    dividedPowerDifferential (A := A) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+        (Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w (n + 1)) =
+      Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w n •
         dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (dividedPowerPolynomialVariable (B : Type uB) w) := by
-  rw [← setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B w (n + 1),
-    ← setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B w n]
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) := by
+  rw [← Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B w (n + 1),
+    ← Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B w n]
   exact dividedPowerDifferential_dpow (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W)
-    ⟨dividedPowerPolynomialVariable (B : Type uB) w, variable_mem_polynomialIdeal B w⟩ n
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+    ⟨Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w, Stacks.DividedPowers.variable_mem_polynomialIdeal B w⟩ n
 
 /-- The monomial `x^{[K.erase w + single w n]}` is the product of `x^{[K.erase w]}`, which does
 not involve `x_w`, and `x_w^{[n]}`.  The two exponent vectors have disjoint supports, which is
 what makes the divided power monomial of their sum the product of their monomials. -/
 public theorem dividedPowerPolynomialMonomial_erase_add_single {W : Type uW} (K : W →₀ ℕ)
     (w : W) (n : ℕ) :
-    dividedPowerPolynomialMonomial (B : Type uB) (K.erase w + Finsupp.single w n) =
-      dividedPowerPolynomialMonomial (B : Type uB) (K.erase w) *
-        dividedPowerPolynomialVariableMonomial (B : Type uB) w n := by
+    Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) (K.erase w + Finsupp.single w n) =
+      Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) (K.erase w) *
+        Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w n := by
   classical
   have hd : Disjoint (K.erase w).support (Finsupp.single w n).support := by
     refine Finset.disjoint_left.mpr fun a ha hna ↦ ?_
     rw [Finsupp.support_erase, Finset.mem_erase] at ha
     rw [Finsupp.mem_support_iff, Finsupp.single_apply_ne_zero] at hna
     exact ha.1 hna.1
-  unfold dividedPowerPolynomialMonomial dividedPowerPolynomialVariableMonomial
+  unfold Stacks.DividedPowers.dividedPowerPolynomialMonomial Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial
   rw [Finsupp.prod_add_index_of_disjoint hd,
     Finsupp.prod_single_index (by simp [DividedPowerAlgebra.dp_zero])]
 
 /-- **The differential of a divided power monomial**, with the Leibniz cofactors left as
 products: `d (x^{[K]}) = ∑_{w ∈ supp K} (∏_{u ≠ w} x_u^{[K u]}) · d (x_w^{[K w]})`. -/
 public theorem dividedPowerDifferential_monomial [DecidableEq W] (K : W →₀ ℕ) :
-    dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-        (dividedPowerPolynomialMonomial (B : Type uB) K) =
+    dividedPowerDifferential (A := A) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+        (Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) K) =
       ∑ w ∈ K.support,
         (∏ u ∈ K.support.erase w,
-            dividedPowerPolynomialVariableMonomial (B : Type uB) u (K u)) •
+            Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) u (K u)) •
           dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w)) := by
+            (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w)) := by
   classical
-  have hprod : dividedPowerPolynomialMonomial (B : Type uB) K =
-      ∏ w ∈ K.support, dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w) := rfl
+  have hprod : Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) K =
+      ∏ w ∈ K.support, Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w) := rfl
   rw [hprod]
   exact dividedPowerDifferential_finsetProd (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) K.support
-    fun w ↦ dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w)
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) K.support
+    fun w ↦ Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) w (K w)
 
 /-- **The differential of a divided power monomial over a nontrivial divided power base:**
 
@@ -150,14 +151,14 @@ the de Rham complex runs on: it says that `d` lowers the exponent vector by one 
 vector and produces the corresponding `d x_w`, so the total multi-index
 `K + (the wedge's subset)` is preserved. -/
 public theorem dividedPowerDifferential_monomial_shift (K : W →₀ ℕ) :
-    dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-        (dividedPowerPolynomialMonomial (B : Type uB) K) =
+    dividedPowerDifferential (A := A) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+        (Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) K) =
       ∑ w ∈ K.support,
-        dividedPowerPolynomialMonomial (B : Type uB)
+        Stacks.DividedPowers.dividedPowerPolynomialMonomial (B : Type uB)
             (K.erase w + Finsupp.single w (K w - 1)) •
           dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (dividedPowerPolynomialVariable (B : Type uB) w) := by
+            (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) := by
   classical
   rw [dividedPowerDifferential_monomial]
   refine Finset.sum_congr rfl fun w hw ↦ ?_
@@ -167,15 +168,15 @@ public theorem dividedPowerDifferential_monomial_shift (K : W →₀ ℕ) :
   rw [dividedPowerDifferential_variableMonomial A B W w (K w - 1), smul_smul]
   refine congrArg
     (· • dividedPowerDifferential (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W)
-      (dividedPowerPolynomialVariable (B : Type uB) w)) ?_
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+      (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) ?_
   have hprod : (K.erase w).prod (fun u m ↦
         DividedPowerAlgebra.dp (B : Type uB) m (Finsupp.single u (1 : (B : Type uB)))) =
       ∏ u ∈ K.support.erase w,
-        dividedPowerPolynomialVariableMonomial (B : Type uB) u (K u) := by
+        Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type uB) u (K u) := by
     rw [Finsupp.prod, Finsupp.support_erase]
     refine Finset.prod_congr rfl fun u hu ↦ ?_
-    simp only [dividedPowerPolynomialVariableMonomial,
+    simp only [Stacks.DividedPowers.dividedPowerPolynomialVariableMonomial,
       Finsupp.erase_ne (Finset.mem_erase.mp hu).1]
   rw [← hprod]
   exact (dividedPowerPolynomialMonomial_erase_add_single B K w (K w - 1)).symm
@@ -187,3 +188,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

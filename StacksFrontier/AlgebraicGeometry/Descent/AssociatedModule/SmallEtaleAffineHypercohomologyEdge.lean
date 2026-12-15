@@ -89,15 +89,17 @@ restated at an instance.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quasi-coherent `𝒪`-module on the small étale site has no higher cohomology over an
 affine object**, in the module-valued spelling: `R^pΓ(U, 𝒢) = 0` for `p > 0`, where `R^pΓ(U, -)`
@@ -108,15 +110,15 @@ transported along the counit of the associated-module adjunction, which is inver
 because `𝒢` is quasi-coherent on the site; the direct image `ε_*𝒢` is then a quasi-coherent
 `𝒪_S`-module and `𝒢` is its associated module. -/
 theorem isZero_rightDerived_evaluation_of_isQuasicoherentOnSite
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (V : SmallEtale B S hS) (hV : SmallEtale.IsAffine B S hS V) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).obj G) := by
+    IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).obj G) := by
   have : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj G) := isQuasicoherent_restrictModule B S hS G hG
   have : IsIso ((associatedModuleAdjunction B S hS).counit.app G) :=
     isIso_counit' B S hS G hG
   refine IsZero.of_iso ?_
-    (((SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).mapIso
+    (((_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).mapIso
       (asIso ((associatedModuleAdjunction B S hS).counit.app G)).symm)
   exact isZero_rightDerived_evaluation_associatedModule B S hS _ V hV p hp
 
@@ -133,8 +135,8 @@ sheaves are acyclic over every member of it by
 theorem isIso_hypercohomologyEdge_app_of_isAffine
     (U : SmallEtale B S hS) (hU : SmallEtale.IsAffine B S hS U)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) m).obj K).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) m).obj K)))
     (q : ℤ) :
     IsIso ((Stacks.Cohomology.HypercohomologyEdge.hypercohomologyEdge
       (structureSheaf B S hS) U q).app K) :=
@@ -148,3 +150,4 @@ theorem isIso_hypercohomologyEdge_app_of_isAffine
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

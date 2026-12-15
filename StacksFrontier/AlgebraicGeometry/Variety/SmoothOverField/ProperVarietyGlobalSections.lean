@@ -48,12 +48,14 @@ constant global functions — holds without the variety hypothesis and is stated
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProperSectionsGeom
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 04L2 "part (1), field" AlgebraicGeometry.isField_of_universallyClosed
 add_to_stacks 04L2 "part (1), finite extension"
@@ -61,25 +63,25 @@ add_to_stacks 04L2 "part (1), finite extension"
 
 /-- The global sections of a proper variety over `k` form a finite `k`-module. -/
 private theorem finite_globalSections_of_isProperVariety
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProperVariety k f] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k f] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Module.Finite k Γ(X, ⊤) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   rw [← RingHom.finite_algebraMap]
-  exact (finite_appTop_of_universallyClosed k f).comp
-    (RingHom.Finite.of_surjective (Scheme.ΓSpecIso (.of k)).inv.hom fun x =>
-      ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
+  exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k f).comp
+    (RingHom.Finite.of_surjective (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom fun x =>
+      ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
 
 /-- **Stacks Project, Tag 04L2, part (2).** For a geometrically reduced proper variety over a
 field `k`, the field of global functions is separable over `k`. -/
 @[stacks 04L2 "part (2)"]
 theorem isSeparable_globalSections_of_isProperVariety
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] [GeometricallyReduced f] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsProperVariety k f] [AlgebraicGeometry.GeometricallyReduced f] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Algebra.IsSeparable k Γ(X, ⊤) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := finite_globalSections_of_isProperVariety k f
   obtain ⟨x⟩ : Nonempty X := inferInstance
   have : Algebra.IsTranscendentalSeparable k Γ(X, ⊤) :=
@@ -92,15 +94,15 @@ theorem isSeparable_globalSections_of_isProperVariety
 field `k`, the field of global functions is purely inseparable over `k`. -/
 @[stacks 04L2 "part (3)"]
 theorem isPurelyInseparable_globalSections_of_isProperVariety
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] [GeometricallyIrreducible f] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsProperVariety k f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     IsPurelyInseparable k Γ(X, ⊤) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := finite_globalSections_of_isProperVariety k f
-  have : GeometricallyConnected f := ⟨fun _ _ y Z fst snd h ↦
-    (GeometricallyIrreducible.geometrically_irreducibleSpace y fst snd h).connectedSpace⟩
+  have : AlgebraicGeometry.GeometricallyConnected f := ⟨fun _ _ y Z fst snd h ↦
+    (AlgebraicGeometry.GeometricallyIrreducible.geometrically_irreducibleSpace y fst snd h).connectedSpace⟩
   exact (separableClosure.eq_bot_iff (F := k) (E := Γ(X, ⊤))).1
     ((separableClosure.eq_bot_iff_geometricallyIrreducible k Γ(X, ⊤)).2
       (isGeometricallyIrreducible_globalSections_of_isProper k f))
@@ -108,3 +110,4 @@ theorem isPurelyInseparable_globalSections_of_isProperVariety
 add_to_stacks 04L2 "part (4)" AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral
 
 end AlgebraicGeometry
+end Stacks

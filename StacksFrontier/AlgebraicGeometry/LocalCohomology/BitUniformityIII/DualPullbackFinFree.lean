@@ -152,7 +152,7 @@ spelling, several times over — `isMulCommutative_ringSheaf` of
 more — and the family should be collapsed onto one declaration when it is next touched.  It is
 repeated here rather than imported because every one of those files sits in an unrelated part
 of the development, and it is a `local instance` so that no further global copy is added. -/
-local instance isMulCommutative_ringSheaf (Z : RingedSite.{u, u, u}) (U : Z.Cᵒᵖ) :
+local instance isMulCommutative_ringSheaf (Z : AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.Cᵒᵖ) :
     IsMulCommutative (((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O).obj.obj U) :=
   inferInstanceAs (IsMulCommutative (Z.O.obj.obj U))
 
@@ -161,7 +161,7 @@ local instance isMulCommutative_ringSheaf (Z : RingedSite.{u, u, u}) (U : Z.Cᵒ
 /-- **Dualizing is additive**: `(c + d)^∨ = c^∨ + d^∨`.  The dual of a morphism is
 precomposition with it on the internal Hom sheaf, and precomposition in the first variable of
 the internal Hom presheaf is additive. -/
-theorem dualModuleSheafMap_add (Z : RingedSite.{u, u, u})
+theorem dualModuleSheafMap_add (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     {F F' : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)}
     (c d : F' ⟶ F) :
     dualModuleSheafMap Z (c + d) = dualModuleSheafMap Z c + dualModuleSheafMap Z d := by
@@ -173,17 +173,17 @@ theorem dualModuleSheafMap_add (Z : RingedSite.{u, u, u})
 
 /-- **The dual `(-)^∨` is an additive functor.** -/
 @[ega "0 4.1.5" "partial"]
-instance dualSheafFunctor_additive (Z : RingedSite.{u, u, u}) :
+instance dualSheafFunctor_additive (Z : AlgebraicGeometry.RingedSite.{u, u, u}) :
     (dualSheafFunctor Z).Additive where
   map_add := dualModuleSheafMap_add Z _ _
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- **The pullback of sheaves of modules along a morphism of ringed sites is additive.**  This
 is `AlgebraicGeometry.RingedToposHom.pullbackModules_additive`, which is an instance, restated
 at the `ringedSitePullback` spelling, where instance synthesis does not find it. -/
 theorem ringedSitePullback_additive : (ringedSitePullback f).Additive :=
-  RingedToposHom.pullbackModules_additive f.ringedToposHom
+  AlgebraicGeometry.RingedToposHom.pullbackModules_additive f.ringedToposHom
 
 attribute [local instance] ringedSitePullback_additive
 
@@ -245,7 +245,7 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 of the structure sheaf.  This is the sheaf-level counterpart of
 `Stacks.LocalCohomology.UniformityIII.finFreeModule`. -/
 @[ega "0 5.1.1" "special case"]
-noncomputable abbrev finFreeSheaf (Z : RingedSite.{u, u, u}) (r : ℕ) :
+noncomputable abbrev finFreeSheaf (Z : AlgebraicGeometry.RingedSite.{u, u, u}) (r : ℕ) :
     _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O) :=
   ⨁ fun _ : Fin r =>
     _root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)

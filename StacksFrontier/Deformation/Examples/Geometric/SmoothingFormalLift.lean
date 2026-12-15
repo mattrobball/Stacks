@@ -36,9 +36,10 @@ exists a formal object `(X_n)` in `Def_X` mapping to the formal object `∏ (B_i
 * [Stacks Project, Tag 06HN](https://stacks.math.columbia.edu/tag/06HN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -140,3 +141,4 @@ end Curve
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

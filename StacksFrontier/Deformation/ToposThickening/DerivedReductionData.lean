@@ -128,9 +128,10 @@ asks for, but which asks short exactness at every object rather than at the flat
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ v' u u'
 
@@ -188,7 +189,7 @@ noncomputable def extendRestrictAdjunctionHomotopy :
     (extensionOfScalars f).mapHomotopyCategory (ComplexShape.up ℤ) ⊣
       (SheafOfModules.restrictScalars.{u} (ringSheafMapOf J f)).mapHomotopyCategory
         (ComplexShape.up ℤ) :=
-  (extendRestrictAdjunction f).mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory (extendRestrictAdjunction f) (ComplexShape.up ℤ))
 
 /-- The comparison exhibiting `Deformation.ComplexLift.restrictionOnDerived` as the right derived
 functor of restriction of scalars along `Qh`. It is an isomorphism, restriction of scalars being
@@ -281,3 +282,4 @@ theorem modules_ringedSiteOf :
 end Deformation.ComplexLift
 
 end
+end Stacks

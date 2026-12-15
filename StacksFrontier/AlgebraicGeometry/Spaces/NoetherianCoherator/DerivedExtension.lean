@@ -48,6 +48,7 @@ standard model of the derived categories; that is why this file installs
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -65,15 +66,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every complex of quasi-coherent modules on an algebraic space admits a quasi-isomorphism to a
 K-injective complex of quasi-coherent modules (Stacks 079P, `QCoh(𝒪_Z)` being Grothendieck
@@ -132,7 +134,7 @@ theorem quasicoherentPushforwardToDerivedCategory_hasPointwiseRightDerivedFuncto
     (quasicoherentPushforwardToDerivedCategory B S hS f hpush).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (QuasicoherentSheaves.{u, u} B S hS X.obj X.property)
         (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (quasicoherentPushforwardToDerivedCategory B S hS f hpush)
     (exists_quasiIso_isKInjective_quasicoherentSheaves B S hS X)).1
@@ -263,7 +265,7 @@ def quasicoherentPushforwardExtensionComparison
       IsIso (αR.app ((HomotopyCategory.quotient C c).obj K)) := by
     intro K hK
     have : IsIso (η.app ((HomotopyCategory.quotient C c).obj K)) :=
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
           u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
         (quasicoherentPushforwardToDerivedCategory B S hS f hpush)
         (exists_quasiIso_isKInjective_quasicoherentSheaves B S hS X)).2
@@ -286,3 +288,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

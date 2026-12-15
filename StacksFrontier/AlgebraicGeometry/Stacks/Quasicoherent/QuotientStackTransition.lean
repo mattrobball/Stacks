@@ -44,22 +44,24 @@ and both comparison maps are isomorphisms.
 * [Stacks Project, Tag 044S](https://stacks.math.columbia.edu/tag/044S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Stacks.PresheafOfModules
+open _root_.CategoryTheory Opposite Stacks.PresheafOfModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒳 : Type*} [Category 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
 
 /-- The coefficient homomorphism of `f^*ℱ|_{U_étale}` is an isomorphism at every chart. -/
 theorem isIso_etaleChartStructureHom_app (Z : (SmallEtale B S hS U.obj)ᵒᵖ) :
@@ -74,7 +76,7 @@ by an algebraic space `U` and a quasi-coherent module `ℱ` on the fppf site of 
 `f^*ℱ|_{U_étale}` has bijective base change comparisons between affine étale charts. -/
 theorem isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore B S hS r hr B.topology le_rfl))
-    (hℱ : ℱ.IsQuasicoherentOnSite) :
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) :
     IsCartesianOnAffineCharts (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
       (FibredSite.restrictSiteModules B S hS r hr .etale ℱ)) := by
   intro V W hV hW g
@@ -85,10 +87,10 @@ theorem isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage
     (structurePresheaf B S hS U.obj) (etaleChartStructureHom B S hS p r hp hr eU f hf).hom
     (isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) ℱ.val g.op).2 ?_
   have hc := etaleChartToFibred_comp B S hS p r eU f hf
-  have hAff : ∀ X, IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj X) →
-      IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj
+  have hAff : ∀ X, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj
         ((etaleChartToFibred B S hS p eU f).obj X)) := fun X hX => by
-    have : IsAffine (((etaleChartToFibred B S hS p eU f ⋙ r) ⋙
+    have : AlgebraicGeometry.IsAffine (((etaleChartToFibred B S hS p eU f ⋙ r) ⋙
         BigFppfOver.toScheme B S hS).obj X) := by rwa [hc]
     exact this
   exact Stack.bijective_restrictionBaseChange_fibredRings_of_isQuasicoherentOnSite B S hS r hr ℱ hℱ
@@ -98,29 +100,30 @@ theorem isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage
 chart is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_etaleRestrictedModuleInverseImage
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore B S hS r hr B.topology le_rfl))
-    (hℱ : ℱ.IsQuasicoherentOnSite) :
-    (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
-      (FibredSite.restrictSiteModules B S hS r hr .etale ℱ)).IsQuasicoherentOnSite :=
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) :
+    (SheafOfModules.IsQuasicoherentOnSite (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
+      (FibredSite.restrictSiteModules B S hS r hr .etale ℱ))) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱ hℱ)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- **`x^*ℱ|_{U_étale}` is quasi-coherent** for a quasi-coherent module `ℱ` on `[U/R]`. -/
 theorem isQuasicoherentOnSite_quotientStackObjectRestriction (F : QuotientStackModules G)
-    (hF : F.IsQuasicoherentOnSite) :
-    (quotientStackObjectRestriction G F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (quotientStackObjectRestriction G F)) :=
   Space.isQuasicoherentOnSite_etaleRestrictedModuleInverseImage C S hS _ _ _ _ _ _ _ F hF
 
 /-- **The comparison map of the triangle through the source is an isomorphism** for a
 quasi-coherent module on `[U/R]`. -/
 theorem isIso_quotientStackSourceComparison (F : QuotientStackModules G)
-    (hF : F.IsQuasicoherentOnSite) : IsIso (quotientStackSourceComparison G F) :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : IsIso (quotientStackSourceComparison G F) :=
   Space.isIso_comparisonAlgebraicSpacesModules C S hS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun _ _ k hx hy => bijective_restrictionBaseChange_fibredRings_of_isQuasicoherentOnSite C S hS
       (quotientStack G).p (isFiberedInGroupoids_quotientStack G) F hF k hx hy)
@@ -129,7 +132,7 @@ theorem isIso_quotientStackSourceComparison (F : QuotientStackModules G)
 /-- **The comparison map of the triangle through the target is an isomorphism** for a
 quasi-coherent module on `[U/R]`. -/
 theorem isIso_quotientStackTargetComparison (F : QuotientStackModules G)
-    (hF : F.IsQuasicoherentOnSite) : IsIso (quotientStackTargetComparison G F) :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : IsIso (quotientStackTargetComparison G F) :=
   Space.isIso_comparisonAlgebraicSpacesModules C S hS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun _ _ k hx hy => bijective_restrictionBaseChange_fibredRings_of_isQuasicoherentOnSite C S hS
       (quotientStack G).p (isFiberedInGroupoids_quotientStack G) F hF k hx hy)
@@ -140,7 +143,7 @@ morphism `α : t_small^*(x^*ℱ|_{U_étale}) ⟶ s_small^*(x^*ℱ|_{U_étale})`:
 equation 076R of the triangle through the target, carried by the 2-morphism of Stacks 044S,
 followed by the inverse of the comparison map of the triangle through the source. -/
 noncomputable def quotientStackTransition (F : QuotientStackModules G)
-    (hF : F.IsQuasicoherentOnSite) :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :=
   haveI := isIso_quotientStackSourceComparison G F hF
   quotientStackTargetComparison G F ≫ inv (quotientStackSourceComparison G F)
 
@@ -148,7 +151,7 @@ noncomputable def quotientStackTransition (F : QuotientStackModules G)
 through the target. -/
 @[reassoc]
 theorem quotientStackTransition_comp_sourceComparison (F : QuotientStackModules G)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     quotientStackTransition G F hF ≫ quotientStackSourceComparison G F =
       quotientStackTargetComparison G F := by
   have := isIso_quotientStackSourceComparison G F hF
@@ -157,7 +160,7 @@ theorem quotientStackTransition_comp_sourceComparison (F : QuotientStackModules 
 /-- **The transition morphism is natural in the module**: the restriction `x^*ψ|_{U_étale}` of a
 morphism of quasi-coherent modules on `[U/R]` commutes with the two transition morphisms. -/
 theorem quotientStackTransition_naturality {F H : QuotientStackModules G}
-    (hF : F.IsQuasicoherentOnSite) (hH : H.IsQuasicoherentOnSite) (ψ : F ⟶ H) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (ψ : F ⟶ H) :
     quotientStackTransition G F hF ≫
         (Space.modulePullback C S hS G.source).map (quotientStackObjectRestrictionMap G ψ) =
       (Space.modulePullback C S hS G.target).map (quotientStackObjectRestrictionMap G ψ) ≫
@@ -179,3 +182,4 @@ theorem quotientStackTransition_naturality {F H : QuotientStackModules G}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

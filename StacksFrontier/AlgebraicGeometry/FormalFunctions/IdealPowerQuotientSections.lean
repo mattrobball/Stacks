@@ -138,17 +138,17 @@ private theorem comp_app_apply {W : Scheme.{u}} {M N K : W.Modules} (f : M ⟶ N
 `𝒪_Z`-modules, which on sections is restriction of functions along `j`. -/
 public def pushforwardUnitComparison {W V : Scheme.{u}} (j : V ⟶ W) (w : W ⟶ Z) {v : V ⟶ Z}
     (hw : j ≫ w = v) :
-    (Scheme.Modules.pushforward w).obj (Scheme.unitModule W) ⟶
-      (Scheme.Modules.pushforward v).obj (Scheme.unitModule V) :=
-  (Scheme.Modules.pushforward w).map (Scheme.Modules.unitToPushforwardUnit j) ≫
-    (Scheme.Modules.pushforwardComp j w).hom.app (Scheme.unitModule V) ≫
+    (Scheme.Modules.pushforward w).obj (AlgebraicGeometry.Scheme.unitModule W) ⟶
+      (Scheme.Modules.pushforward v).obj (AlgebraicGeometry.Scheme.unitModule V) :=
+  (Scheme.Modules.pushforward w).map (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit j) ≫
+    (Scheme.Modules.pushforwardComp j w).hom.app (AlgebraicGeometry.Scheme.unitModule V) ≫
       eqToHom (congrArg
-        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (Scheme.unitModule V)) hw)
+        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule V)) hw)
 
 /-- On global sections the comparison is restriction of functions along `j`. -/
 public theorem pushforwardUnitComparison_app_top {W V : Scheme.{u}} (j : V ⟶ W) (w : W ⟶ Z)
     {v : V ⟶ Z} (hw : j ≫ w = v)
-    (x : Γ((Scheme.Modules.pushforward w).obj (Scheme.unitModule W), (⊤ : Z.Opens))) :
+    (x : Γ((Scheme.Modules.pushforward w).obj (AlgebraicGeometry.Scheme.unitModule W), (⊤ : Z.Opens))) :
     (pushforwardUnitComparison j w hw).app ⊤ x = j.appTop x := by
   subst hw
   rfl
@@ -157,11 +157,11 @@ public theorem pushforwardUnitComparison_app_top {W V : Scheme.{u}} (j : V ⟶ W
 followed by the comparison along `j ≫ w = v` is the one for `v`. -/
 public theorem unitToPushforwardUnit_comp_pushforwardUnitComparison {W V : Scheme.{u}}
     (j : V ⟶ W) (w : W ⟶ Z) {v : V ⟶ Z} (hw : j ≫ w = v) :
-    Scheme.Modules.unitToPushforwardUnit w ≫ pushforwardUnitComparison j w hw =
-      Scheme.Modules.unitToPushforwardUnit v := by
+    AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit w ≫ pushforwardUnitComparison j w hw =
+      AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit v := by
   subst hw
   rw [pushforwardUnitComparison, eqToHom_refl, Category.comp_id, ← Category.assoc]
-  exact Scheme.Modules.unitToPushforwardUnit_comp j w
+  exact AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit_comp j w
 
 end Comparison
 
@@ -176,39 +176,39 @@ This is [Stacks, Tag 0EL1] at the closed immersion `(J ^ n).subschemeι`, whose 
 `J ^ n`, composed with the identification of the restriction of `𝒪_Z` to that subscheme with the
 structure sheaf of the subscheme. -/
 public def idealPowerQuotientSubschemeIso (n : ℕ) :
-    idealPowerQuotient J n (Scheme.unitModule Z) ≅
+    idealPowerQuotient J n (AlgebraicGeometry.Scheme.unitModule Z) ≅
       (Scheme.Modules.pushforward (J ^ n).subschemeι).obj
-        (Scheme.unitModule (J ^ n).subscheme) :=
-  idealQuotientPushforwardIso J n (Scheme.unitModule Z) (J ^ n).subschemeι
+        (AlgebraicGeometry.Scheme.unitModule (J ^ n).subscheme) :=
+  idealQuotientPushforwardIso J n (AlgebraicGeometry.Scheme.unitModule Z) (J ^ n).subschemeι
       (Scheme.IdealSheafData.ker_subschemeι _) ≪≫
     (Scheme.Modules.pushforward (J ^ n).subschemeι).mapIso
-      (Scheme.Modules.pullbackUnitIso _)
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _)
 
 /-- **The identification is compatible with the quotient projection**, at sheaf level: the
 projection `𝒪_Z ⟶ 𝒪_Z / 𝓘 ⁿ 𝒪_Z` followed by the identification is the canonical morphism
 `𝒪_Z ⟶ (ι_n)_* 𝒪_{(𝓘 ^ n).subscheme}`. -/
 public theorem cokernel_π_comp_idealPowerQuotientSubschemeIso_hom (n : ℕ) :
-    cokernel.π (C := Z.Modules) (idealPowerMultiple J n (Scheme.unitModule Z)).ι ≫
+    cokernel.π (C := Z.Modules) (idealPowerMultiple J n (AlgebraicGeometry.Scheme.unitModule Z)).ι ≫
         (idealPowerQuotientSubschemeIso J n).hom =
-      Scheme.Modules.unitToPushforwardUnit (J ^ n).subschemeι := by
+      AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (J ^ n).subschemeι := by
   rw [idealPowerQuotientSubschemeIso, Iso.trans_hom, Functor.mapIso_hom, ← Category.assoc,
     idealQuotientPushforwardIso_hom, idealQuotientPushforwardMap_π]
-  exact Scheme.Modules.pullbackUnitIso_homEquiv (J ^ n).subschemeι
+  exact AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv (J ^ n).subschemeι
 
 /-- The closed immersion `(J ^ n).subscheme ⟶ (J ^ m).subscheme` of `n ≤ m`, induced by the
 inclusion `J ^ m ≤ J ^ n` of ideal sheaves. -/
 public abbrev idealPowerSubschemeInclusion {n m : ℕ} (h : n ≤ m) :
     (J ^ n).subscheme ⟶ (J ^ m).subscheme :=
-  Scheme.IdealSheafData.inclusion (Scheme.IdealSheafData.pow_le_pow_of_le J h)
+  Scheme.IdealSheafData.inclusion (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J h)
 
 /-- Restriction of functions along the closed immersion `(J ^ n).subscheme ⟶ (J ^ m).subscheme`
 of `n ≤ m`, as a morphism `(ι_m)_* 𝒪_{(𝓘 ^ m).subscheme} ⟶ (ι_n)_* 𝒪_{(𝓘 ^ n).subscheme}` of
 `𝒪_Z`-modules. -/
 public def idealPowerQuotientSubschemeDrop {n m : ℕ} (h : n ≤ m) :
     (Scheme.Modules.pushforward (J ^ m).subschemeι).obj
-        (Scheme.unitModule (J ^ m).subscheme) ⟶
+        (AlgebraicGeometry.Scheme.unitModule (J ^ m).subscheme) ⟶
       (Scheme.Modules.pushforward (J ^ n).subschemeι).obj
-        (Scheme.unitModule (J ^ n).subscheme) :=
+        (AlgebraicGeometry.Scheme.unitModule (J ^ n).subscheme) :=
   pushforwardUnitComparison (idealPowerSubschemeInclusion J h) (J ^ m).subschemeι
     (Scheme.IdealSheafData.inclusion_subschemeι _)
 
@@ -216,7 +216,7 @@ public def idealPowerQuotientSubschemeDrop {n m : ℕ} (h : n ≤ m) :
 immersion `(J ^ n).subscheme ⟶ (J ^ m).subscheme`. -/
 public theorem idealPowerQuotientSubschemeDrop_app_top {n m : ℕ} (h : n ≤ m)
     (y : Γ((Scheme.Modules.pushforward (J ^ m).subschemeι).obj
-      (Scheme.unitModule (J ^ m).subscheme), (⊤ : Z.Opens))) :
+      (AlgebraicGeometry.Scheme.unitModule (J ^ m).subscheme), (⊤ : Z.Opens))) :
     (idealPowerQuotientSubschemeDrop J h).app ⊤ y =
       (idealPowerSubschemeInclusion J h).appTop y :=
   pushforwardUnitComparison_app_top _ _ _ y
@@ -229,11 +229,11 @@ Both composites are determined by their restriction along the quotient projectio
 epimorphism, and there both are the canonical morphism
 `𝒪_Z ⟶ (ι_n)_* 𝒪_{(𝓘 ^ n).subscheme}`. -/
 public theorem idealPowerQuotientSubschemeIso_naturality {n m : ℕ} (h : n ≤ m) :
-    idealPowerQuotientDrop J h (Scheme.unitModule Z) ≫
+    idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z) ≫
         (idealPowerQuotientSubschemeIso J n).hom =
       (idealPowerQuotientSubschemeIso J m).hom ≫ idealPowerQuotientSubschemeDrop J h := by
   rw [← cancel_epi (cokernel.π (C := Z.Modules)
-    (idealPowerMultiple J m (Scheme.unitModule Z)).ι), ← Category.assoc,
+    (idealPowerMultiple J m (AlgebraicGeometry.Scheme.unitModule Z)).ι), ← Category.assoc,
     idealPowerQuotientDrop_π, cokernel_π_comp_idealPowerQuotientSubschemeIso_hom,
     ← Category.assoc, cokernel_π_comp_idealPowerQuotientSubschemeIso_hom,
     idealPowerQuotientSubschemeDrop,
@@ -248,7 +248,7 @@ public def idealPowerQuotientSubschemeSectionsIso (n : ℕ) :
     letI : Module Γ(Z, ⊤) Γ((J ^ n).subscheme, ⊤) :=
       Module.compHom _ ((J ^ n).subschemeι.appTop).hom
     (AlgebraicGeometry.moduleGlobalSections Z).obj
-        (idealPowerQuotient J n (Scheme.unitModule Z)) ≅
+        (idealPowerQuotient J n (AlgebraicGeometry.Scheme.unitModule Z)) ≅
       ModuleCat.of Γ(Z, ⊤) Γ((J ^ n).subscheme, ⊤) :=
   (AlgebraicGeometry.moduleGlobalSections Z).mapIso (idealPowerQuotientSubschemeIso J n)
 
@@ -264,7 +264,7 @@ public theorem idealPowerQuotientSubschemeSectionsIso_hom (n : ℕ) :
 isomorphism does.  This is what makes the two squares below squares for
 `Stacks.Cohomology.FormalFunctions.idealPowerQuotientSubschemeSectionsIso`. -/
 public theorem idealPowerQuotientSubschemeSectionsIso_hom_apply (n : ℕ)
-    (x : Γ(idealPowerQuotient J n (Scheme.unitModule Z), (⊤ : Z.Opens))) :
+    (x : Γ(idealPowerQuotient J n (AlgebraicGeometry.Scheme.unitModule Z), (⊤ : Z.Opens))) :
     (idealPowerQuotientSubschemeSectionsIso J n).hom x =
       (idealPowerQuotientSubschemeIso J n).hom.app ⊤ x :=
   rfl
@@ -275,18 +275,18 @@ identification, is its restriction to the closed subscheme of `𝓘 ⁿ`. -/
 public theorem idealPowerQuotientSubschemeSectionsIso_hom_app_top_π (n : ℕ) (x : Γ(Z, ⊤)) :
     (idealPowerQuotientSubschemeIso J n).hom.app ⊤
         ((cokernel.π (C := Z.Modules)
-          (idealPowerMultiple J n (Scheme.unitModule Z)).ι).app ⊤ x) =
+          (idealPowerMultiple J n (AlgebraicGeometry.Scheme.unitModule Z)).ι).app ⊤ x) =
       (J ^ n).subschemeι.appTop x :=
-  congrArg (fun φ : Scheme.unitModule Z ⟶ _ => φ.app ⊤ x)
+  congrArg (fun φ : AlgebraicGeometry.Scheme.unitModule Z ⟶ _ => φ.app ⊤ x)
     (cokernel_π_comp_idealPowerQuotientSubschemeIso_hom J n)
 
 /-- **Naturality in `n`**, on global sections: for `n ≤ m`, the identification carries the
 exponent-lowering map `Γ(Z, 𝒪_Z / 𝓘 ᵐ 𝒪_Z) ⟶ Γ(Z, 𝒪_Z / 𝓘 ⁿ 𝒪_Z)` to restriction of functions
 along the closed immersion `(J ^ n).subscheme ⟶ (J ^ m).subscheme`. -/
 public theorem idealPowerQuotientSubschemeSectionsIso_hom_app_top_drop {n m : ℕ} (h : n ≤ m)
-    (x : Γ(idealPowerQuotient J m (Scheme.unitModule Z), (⊤ : Z.Opens))) :
+    (x : Γ(idealPowerQuotient J m (AlgebraicGeometry.Scheme.unitModule Z), (⊤ : Z.Opens))) :
     (idealPowerQuotientSubschemeIso J n).hom.app ⊤
-        ((idealPowerQuotientDrop J h (Scheme.unitModule Z)).app ⊤ x) =
+        ((idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z)).app ⊤ x) =
       (idealPowerSubschemeInclusion J h).appTop
         ((idealPowerQuotientSubschemeIso J m).hom.app ⊤ x) := by
   rw [← comp_app_apply, idealPowerQuotientSubschemeIso_naturality, comp_app_apply,
@@ -296,7 +296,7 @@ public theorem idealPowerQuotientSubschemeSectionsIso_hom_app_top_drop {n m : �
 public theorem map_idealPowerQuotientDrop_comp_idealPowerQuotientSubschemeSectionsIso
     {n m : ℕ} (h : n ≤ m) :
     (AlgebraicGeometry.moduleGlobalSections Z).map
-          (idealPowerQuotientDrop J h (Scheme.unitModule Z)) ≫
+          (idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z)) ≫
         (AlgebraicGeometry.moduleGlobalSections Z).map
           (idealPowerQuotientSubschemeIso J n).hom =
       (AlgebraicGeometry.moduleGlobalSections Z).map
@@ -331,16 +331,16 @@ public theorem idealPowerQuotientSectionsIso_hom_app_top_π (n : ℕ) (x : Γ(Z,
     (idealPowerQuotientSubschemeIso (baseIdealSheaf A I g) n).hom.app ⊤
         ((cokernel.π (C := Z.Modules)
           (idealPowerMultiple (baseIdealSheaf A I g) n
-            (Scheme.unitModule Z)).ι).app ⊤ x) =
+            (AlgebraicGeometry.Scheme.unitModule Z)).ι).app ⊤ x) =
       (baseIdealSheaf A I g ^ n).subschemeι.appTop x :=
   idealPowerQuotientSubschemeSectionsIso_hom_app_top_π _ n x
 
 /-- **Naturality in `n`** for the ideal sheaf of an affine base. -/
 public theorem idealPowerQuotientSectionsIso_hom_app_top_drop {n m : ℕ} (h : n ≤ m)
-    (x : Γ(idealPowerQuotient (baseIdealSheaf A I g) m (Scheme.unitModule Z),
+    (x : Γ(idealPowerQuotient (baseIdealSheaf A I g) m (AlgebraicGeometry.Scheme.unitModule Z),
       (⊤ : Z.Opens))) :
     (idealPowerQuotientSubschemeIso (baseIdealSheaf A I g) n).hom.app ⊤
-        ((idealPowerQuotientDrop (baseIdealSheaf A I g) h (Scheme.unitModule Z)).app ⊤ x) =
+        ((idealPowerQuotientDrop (baseIdealSheaf A I g) h (AlgebraicGeometry.Scheme.unitModule Z)).app ⊤ x) =
       (idealPowerSubschemeInclusion (baseIdealSheaf A I g) h).appTop
         ((idealPowerQuotientSubschemeIso (baseIdealSheaf A I g) m).hom.app ⊤ x) :=
   idealPowerQuotientSubschemeSectionsIso_hom_app_top_drop _ h x
@@ -351,7 +351,7 @@ public theorem idealPowerQuotientSectionsIso_hom_app_top_drop {n m : ℕ} (h : n
 sheaf of an ideal of the base is the base change of its vanishing locus. -/
 public def idealPowerSubschemeIsoPullback (n : ℕ) :
     (baseIdealSheaf A I g ^ n).subscheme ≅
-      pullback g (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n)))) :=
+      Limits.pullback g (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n)))) :=
   eqToIso (congrArg Scheme.IdealSheafData.subscheme
       (baseIdealSheaf_pow A I g n).symm) ≪≫
     Stacks.PuncturedSpectrumPicard.baseIdealSubschemeIsoPullback A (I ^ n) g

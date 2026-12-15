@@ -13,7 +13,7 @@ public import StacksFrontier.AlgebraicGeometry.TopDegreeBaseChange.TopDegreeTens
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 

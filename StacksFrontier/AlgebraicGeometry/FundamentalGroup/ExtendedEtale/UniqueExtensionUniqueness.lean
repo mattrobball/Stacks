@@ -195,7 +195,7 @@ public theorem isIso_app_of_depth {T Y : Scheme.{u}} [IsLocallyNoetherian Y] (g 
       (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))
     (W : Y.Opens) : IsIso (g.app W) := by
-  have : _root_.SheafOfModules.IsCoherent (unitModule Y) :=
+  have : Root.SheafOfModules.IsCoherent (unitModule Y) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       g.opensRange.ι).unit.app (unitModule Y)) :=

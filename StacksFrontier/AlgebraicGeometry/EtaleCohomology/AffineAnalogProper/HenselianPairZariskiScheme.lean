@@ -119,13 +119,13 @@ public theorem zariskiGlobalSectionsMapAt_eq {Y X : Scheme.{u}} (f : Y ⟶ X)
 
 section Bridge
 
-open TopCat _root_.Stacks.Topology
+open _root_.TopCat _root_.Stacks.Topology
 
 /-- Restriction of global sections of a sheaf of sets along a continuous map of topological
 spaces: the component at the largest open of the unit of the inverse-image/direct-image
 adjunction of the two Zariski sites. -/
 private def topGlobalSectionsMap {W X : TopCat.{u}} (g : W ⟶ X)
-    (F : Sheaf (Opens.grothendieckTopology X) (Type u)) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type u)) :
     F.obj.obj (op ⊤) →
       (((Opens.map g).sheafPullback (Type u) (Opens.grothendieckTopology X)
         (Opens.grothendieckTopology W)).obj F).obj.obj (op ⊤) :=
@@ -169,13 +169,13 @@ private theorem isIso_sheafAdjunctionContinuous_unit_of_isIso {W S : TopCat.{u}}
 
 /-- An isomorphism of sheaves of sets is an isomorphism on sections over every object. -/
 theorem isIso_sheafHom_app_of_isIso {C : Type*} [Category C] {J : GrothendieckTopology C}
-    {F G : Sheaf J (Type u)} (φ : F ⟶ G) [IsIso φ] (U : Cᵒᵖ) : IsIso (φ.hom.app U) := by
+    {F G : CategoryTheory.Sheaf J (Type u)} (φ : F ⟶ G) [IsIso φ] (U : Cᵒᵖ) : IsIso (φ.hom.app U) := by
   have : IsIso φ.hom := inferInstanceAs (IsIso ((sheafToPresheaf J (Type u)).map φ))
   infer_instance
 
 /-- Restriction of global sections along an isomorphism of topological spaces is bijective. -/
 private theorem bijective_topGlobalSectionsMap_of_isIso {W S : TopCat.{u}} (c : W ⟶ S) [IsIso c]
-    (G : Sheaf (Opens.grothendieckTopology S) (Type u)) :
+    (G : CategoryTheory.Sheaf (Opens.grothendieckTopology S) (Type u)) :
     Function.Bijective (topGlobalSectionsMap c G) := by
   have := isIso_sheafAdjunctionContinuous_unit_of_isIso c
   exact (isIso_iff_bijective _).mp (isIso_sheafHom_app_of_isIso
@@ -187,7 +187,7 @@ bijective as soon as it is bijective along each factor: the unit of the composit
 the first unit followed by the direct image of the second, and it agrees with the unit of the
 adjunction for the composite up to the isomorphism of the two left adjoints. -/
 private theorem bijective_topGlobalSectionsMap_comp {W S X : TopCat.{u}} (a : W ⟶ S) (b : S ⟶ X)
-    (F : Sheaf (Opens.grothendieckTopology X) (Type u))
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type u))
     (hb : Function.Bijective (topGlobalSectionsMap b F))
     (ha : Function.Bijective (topGlobalSectionsMap a
       (((Opens.map b).sheafPullback (Type u) (Opens.grothendieckTopology X)
@@ -224,7 +224,7 @@ restriction map along `g` itself: `g` factors as a homeomorphism onto its range 
 inclusion of that range. -/
 private theorem bijective_topGlobalSectionsMap_of_isEmbedding {W X : TopCat.{u}} (g : W ⟶ X)
     (hg : Topology.IsEmbedding (ConcreteCategory.hom g))
-    (F : Sheaf (Opens.grothendieckTopology X) (Type u))
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type u))
     (h : Function.Bijective
       (Stacks.globalSectionsRestriction (Set.range (ConcreteCategory.hom g)) F)) :
     Function.Bijective (topGlobalSectionsMap g F) := by

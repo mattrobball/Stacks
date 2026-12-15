@@ -41,8 +41,8 @@ standard model of the derived category, in which flat base change is stated.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -120,10 +120,10 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 the exponent is at least two. -/
 theorem isZero_Hgroup_blowUp_nodalModelOriginPoint {R' : Type u} [CommRing R'] {π : R'}
     (hπ : (Ideal.span {π}).IsMaximal) {n : ℕ} (h1 : 1 ≤ n) (hn : 2 ≤ n) (q : ℕ) (hq : 0 < q) :
-    IsZero (Hgroup (blowUp (vanishingIdeal (⟨{nodalModelOriginPoint hπ h1},
+    IsZero (Hgroup (AlgebraicGeometry.blowUp (vanishingIdeal (⟨{nodalModelOriginPoint hπ h1},
         isClosed_singleton_nodalModelOriginPoint hπ h1⟩ :
           Closeds (nodalModel R' π n)))).ringCatSheaf ⊤ q
-      (SheafOfModules.unit (blowUp (vanishingIdeal
+      (SheafOfModules.unit (AlgebraicGeometry.blowUp (vanishingIdeal
         (⟨{nodalModelOriginPoint hπ h1}, isClosed_singleton_nodalModelOriginPoint hπ h1⟩ :
             Closeds (nodalModel R' π n)))).ringCatSheaf)) := by
   -- through the statement for a general ring: proved here at the nodal chart ring, its steps
@@ -149,13 +149,13 @@ private theorem nonempty_iso_pullback_rightDerivedPlus_pushforward_unit {X Y X' 
     [QuasiCompact f] [QuasiSeparated f] [(SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent]
     (q : ℕ) :
     Nonempty ((Scheme.Modules.pullback g).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus q).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).obj
           (SheafOfModules.unit X.ringCatSheaf))
-      ≅ ((Scheme.Modules.pushforward f').rightDerivedPlus q).obj
+      ≅ ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') q)).obj
         (SheafOfModules.unit X'.ringCatSheaf)) :=
   ⟨(Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso H _ q) ≪≫
-    ((Scheme.Modules.pushforward f').rightDerivedPlus q).mapIso
-      (Scheme.Modules.pullbackUnitIso g')⟩
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') q)).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g')⟩
 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 /-- **`R^q b_*𝒪_{X'} = 0` for `q > 0` along the blowup `b : X' ⟶ X` of a nodal family at a closed
@@ -163,12 +163,12 @@ point with an étale nodal chart of exponent `n ≥ 2`.** -/
 theorem isZero_rightDerivedPlus_pushforward_blowUp_of_nodalChartAt {X : Scheme.{u}}
     {f : X ⟶ Spec (.of R)} {x : X} (hx : IsClosed ({x} : Set X)) {n : ℕ}
     (c : NodalChartAt f x n) (hn : 2 ≤ n) [IsLocallyNoetherian X] (q : ℕ) (hq : 0 < q) :
-    IsZero (((Scheme.Modules.pushforward
-        (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))).rightDerivedPlus q).obj
-      (SheafOfModules.unit (blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).ringCatSheaf)) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))) q)).obj
+      (SheafOfModules.unit (AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).ringCatSheaf)) := by
   set M := vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hM
-  set b := blowUpToBase M with hb
-  have hqc : (SheafOfModules.unit (blowUp M).ringCatSheaf).IsQuasicoherent :=
+  set b := AlgebraicGeometry.blowUpToBase M with hb
+  have hqc : (SheafOfModules.unit (AlgebraicGeometry.blowUp M).ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ (fun y => ?_)
   by_cases hy : y = x
@@ -184,9 +184,9 @@ theorem isZero_rightDerivedPlus_pushforward_blowUp_of_nodalChartAt {X : Scheme.{
     set Mo := vanishingIdeal (⟨{nodalModelOriginPoint hmax h1}, hoC⟩ :
       Closeds (nodalModel c.R' c.π n)) with hMo
     have hcomap : M.comap c.toX = Mo.comap c.toModel := by
-      rw [comap_vanishingIdeal_of_smooth c.toX _
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toX _
           ⟨c.toX.base ⁻¹' {y}, hx.preimage c.toX.continuous⟩ rfl,
-        comap_vanishingIdeal_of_smooth c.toModel _
+        AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toModel _
           ⟨c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}, hoC.preimage c.toModel.continuous⟩
           rfl]
       congr 1
@@ -194,35 +194,35 @@ theorem isZero_rightDerivedPlus_pushforward_blowUp_of_nodalChartAt {X : Scheme.{
       change c.toX.base ⁻¹' {y} = c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}
       rw [hcX, ← hwo, hcM]
     set I := M.comap c.toX with hI
-    obtain ⟨h₁, sq₁⟩ := exists_isPullback_blowUpToBase_comap c.toX M
-    obtain ⟨h₂, sq₂⟩ : ∃ h₂ : blowUp I ⟶ blowUp Mo,
-        IsPullback (blowUpToBase I) h₂ c.toModel (blowUpToBase Mo) := by
+    obtain ⟨h₁, sq₁⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toX M
+    obtain ⟨h₂, sq₂⟩ : ∃ h₂ : AlgebraicGeometry.blowUp I ⟶ AlgebraicGeometry.blowUp Mo,
+        IsPullback (AlgebraicGeometry.blowUpToBase I) h₂ c.toModel (AlgebraicGeometry.blowUpToBase Mo) := by
       rw [hcomap]
-      exact exists_isPullback_blowUpToBase_comap c.toModel Mo
+      exact AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toModel Mo
     have : IsAffine (nodalModel c.R' c.π n) := by
       unfold nodalModel; infer_instance
     have : IsLocallyNoetherian (nodalModel c.R' c.π n) := by
       unfold nodalModel; infer_instance
-    have : IsProper (blowUpToBase Mo) :=
+    have : IsProper (AlgebraicGeometry.blowUpToBase Mo) :=
       AlgebraicGeometry.isProper_blowUpToBase_of_fg _ fun U =>
         have := IsLocallyNoetherian.component_noetherian U
         Ideal.fg_of_isNoetherianRing _
     have hloc := isZero_Hgroup_blowUp_nodalModelOriginPoint hmax h1 hn q hq
-    have hqcMo : (SheafOfModules.unit (blowUp Mo).ringCatSheaf).IsQuasicoherent :=
+    have hqcMo : (SheafOfModules.unit (AlgebraicGeometry.blowUp Mo).ringCatSheaf).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
-    have hMo0 : IsZero (((Scheme.Modules.pushforward (blowUpToBase Mo)).rightDerivedPlus q).obj
-        (SheafOfModules.unit (blowUp Mo).ringCatSheaf)) :=
+    have hMo0 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase Mo)) q)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.blowUp Mo).ringCatSheaf)) :=
       AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
-        (blowUpToBase Mo) q _
+        (AlgebraicGeometry.blowUpToBase Mo) q _
         ((Cohomology.AffineBase.isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup
           _ _ q).2 hloc)
-    have hI0 : IsZero (((Scheme.Modules.pushforward (blowUpToBase I)).rightDerivedPlus q).obj
-        (SheafOfModules.unit (blowUp I).ringCatSheaf)) := by
+    have hI0 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase I)) q)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.blowUp I).ringCatSheaf)) := by
       obtain ⟨e₂⟩ := nonempty_iso_pullback_rightDerivedPlus_pushforward_unit sq₂.flip q
       exact (Functor.map_isZero _ hMo0).of_iso e₂.symm
     have hpull : IsZero ((Scheme.Modules.pullback c.toX).obj
-        (((Scheme.Modules.pushforward b).rightDerivedPlus q).obj
-          (SheafOfModules.unit (blowUp M).ringCatSheaf))) := by
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) q)).obj
+          (SheafOfModules.unit (AlgebraicGeometry.blowUp M).ringCatSheaf))) := by
       obtain ⟨e₁⟩ := nonempty_iso_pullback_rightDerivedPlus_pushforward_unit sq₁.flip q
       exact hI0.of_iso e₁
     have := Stacks.AlgebraicGeometry.FlatPullbackStalk.isZero_stalk_of_isZero_pullback c.toX _ c.pt
@@ -234,10 +234,10 @@ theorem isZero_rightDerivedPlus_pushforward_blowUp_of_nodalChartAt {X : Scheme.{
       change y ∉ (M.support : Set X)
       rw [hM, Stacks.GenericFlatness.support_vanishingIdeal]
       exact hy
-    have hiso : IsIso (b ∣_ V) := isIso_blowUp_restrict_compl_support M
+    have hiso : IsIso (b ∣_ V) := AlgebraicGeometry.isIso_blowUp_restrict_compl_support M
     have : IsAffineHom (b ∣_ V) := inferInstance
     have : ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ V).ι).obj
-        (SheafOfModules.unit (blowUp M).ringCatSheaf)).IsQuasicoherent :=
+        (SheafOfModules.unit (AlgebraicGeometry.blowUp M).ringCatSheaf)).IsQuasicoherent :=
       Scheme.Modules.isQuasicoherent_restrictFunctor _ _
     exact AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_rightDerivedPlus_restrict
       b V y hyV _ (by positivity)

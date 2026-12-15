@@ -41,7 +41,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A flat preimmersion induces an isomorphism on every stalk. -/
-theorem isIso_stalkMap_of_flat_of_isPreimmersion {X Y : Scheme.{u}} (w : X ⟶ Y) [Flat w]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stalkMap_of_flat_of_isPreimmersion {X Y : Scheme.{u}} (w : X ⟶ Y) [Flat w]
     [IsPreimmersion w] (x : X) : IsIso (w.stalkMap x) := by
   have hinj : Function.Injective (w.stalkMap x).hom := by
     algebraize [(w.stalkMap x).hom]
@@ -59,7 +59,7 @@ variable (X : Scheme.{u}) [IrreducibleSpace X]
 
 /-- The inclusion of the generic point of an irreducible scheme is flat. -/
 instance flat_genericPointInclusion : Flat (genericPointInclusion X) :=
-  flat_fromSpecStalk X _
+  AlgebraicGeometry.flat_fromSpecStalk X _
 
 variable {U : Scheme.{u}} (g : U ⟶ X)
 
@@ -68,7 +68,7 @@ stalk. -/
 theorem isIso_stalkMap_pullback_fst_genericPointInclusion
     (z : ↥(pullback g (genericPointInclusion X))) :
     IsIso ((pullback.fst g (genericPointInclusion X)).stalkMap z) :=
-  isIso_stalkMap_of_flat_of_isPreimmersion _ z
+  AlgebraicGeometry.isIso_stalkMap_of_flat_of_isPreimmersion _ z
 
 /-- The projection `U ×_X Spec K ⟶ U` from the generic fibre is injective on points. -/
 theorem injective_base_pullback_fst_genericPointInclusion :

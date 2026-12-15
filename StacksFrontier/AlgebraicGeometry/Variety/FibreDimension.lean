@@ -86,18 +86,20 @@ lies in an irreducible component of `Y` through `f x`.
 * [Stacks Project, Tag 0356](https://stacks.math.columbia.edu/tag/0356)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generic point of a generic fibre.** The generic point of an irreducible source is the
 generic point of the fibre through it: every point of that fibre is a specialization of it, and
 the fibre carries the subspace topology. -/
-public theorem isGenericPoint_asFiber_of_isGenericPoint {X Y : Scheme.{u}}
+public theorem isGenericPoint_asFiber_of_isGenericPoint {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (η : X)
     (hη : IsGenericPoint η (Set.univ : Set X)) :
     IsGenericPoint (f.asFiber η) (Set.univ : Set (f.fiber (f η))) := by
@@ -106,16 +108,16 @@ public theorem isGenericPoint_asFiber_of_isGenericPoint {X Y : Scheme.{u}}
     (isGenericPoint_iff_specializes.mp hη x).2 (Set.mem_univ x)
   have hsub : f.fiberHomeo (f η) (f.asFiber η) ⤳ f.fiberHomeo (f η) y := by
     apply Topology.IsInducing.subtypeVal.specializes_iff.mp
-    simpa [Scheme.Hom.fiberι_asFiber] using hηspec (f.fiberHomeo (f η) y).val
+    simpa [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hηspec (f.fiberHomeo (f η) y).val
   exact iff_of_true ((f.fiberHomeo (f η)).isInducing.specializes_iff.mp hsub) (Set.mem_univ y)
 
 /-- A morphism of schemes is locally of finite type if its composite with a morphism to a base
 is, with the composite equal to a given structure morphism. -/
-private theorem locallyOfFiniteType_of_comp_eq_left {X Y S : Scheme.{u}} (pX : X ⟶ S)
-    (pY : Y ⟶ S) [LocallyOfFiniteType pX] (f : X ⟶ Y) (hf : f ≫ pY = pX) :
-    LocallyOfFiniteType f :=
-  have : LocallyOfFiniteType (f ≫ pY) := hf.symm ▸ inferInstance
-  locallyOfFiniteType_of_comp f pY
+private theorem locallyOfFiniteType_of_comp_eq_left {X Y S : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S)
+    (pY : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType pX] (f : X ⟶ Y) (hf : f ≫ pY = pX) :
+    AlgebraicGeometry.LocallyOfFiniteType f :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ pY) := hf.symm ▸ inferInstance
+  AlgebraicGeometry.locallyOfFiniteType_of_comp f pY
 
 /-- A space with a generic point of the whole space is irreducible. -/
 private theorem irreducibleSpace_of_isGenericPoint {T : Type*} [TopologicalSpace T] {t : T}
@@ -131,21 +133,21 @@ private theorem closure_range_eq_closure_singleton_of_isGenericPoint {T U : Type
   rw [← Set.image_univ, ← (hη.image hf).def]
 
 private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) [IrreducibleSpace X]
     (η : X) (hη : IsGenericPoint η Set.univ) :
     topologicalKrullDimAt (f.fiber (f η)) (f.asFiber η) =
       ((((topologicalKrullDim X).unbotD 0).toNat -
         ((topologicalKrullDim
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range f.base))).subscheme).unbotD 0).toNat : ℕ) :
         WithBot ℕ∞) := by
   let ξ : Y := f η
   let C : Closeds Y := Closeds.closure (Set.range f.base)
-  let I : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal C
-  let Z : Scheme.{u} := I.subscheme
+  let I : Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
+  let Z : AlgebraicGeometry.Scheme.{u} := I.subscheme
   have hCeq : (C : Set Y) = closure ({ξ} : Set Y) :=
     closure_range_eq_closure_singleton_of_isGenericPoint f.base f.continuous hη
   have hξC : ξ ∈ (C : Set Y) := by
@@ -175,10 +177,10 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
     eZ.irreducibleSpace_iff.mpr (Subtype.irreducibleSpace hCirr)
   have := locallyOfFiniteType_of_comp_eq_left pX pY f hf
   let : Algebra k (X.residueField η) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
   have hdimX := topologicalKrullDim_eq_trdeg_residueField k X pX η hη
-  let pZ : Z ⟶ Spec (.of k) := I.subschemeι ≫ pY
-  let : LocallyOfFiniteType pZ := inferInstance
+  let pZ : Z ⟶ AlgebraicGeometry.Spec (.of k) := I.subschemeι ≫ pY
+  let : AlgebraicGeometry.LocallyOfFiniteType pZ := inferInstance
   have hdimZ := topologicalKrullDim_eq_trdeg_residueField k Z pZ z hz
   have htrdegZ := trdeg_residueField_of_surjectiveOnStalks k pY I.subschemeι z
   rw [← htrdegZ] at hdimZ
@@ -186,7 +188,7 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
     let : FinTrdeg k (X.residueField η) := residueField_finTrdeg k pX η
     exact trdeg_lt_aleph0 k _
   let : Algebra k (Y.residueField ξ) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ).hom.toAlgebra
   have hξtrdeg : Algebra.trdeg k (Y.residueField ξ) < Cardinal.aleph0 := by
     let : FinTrdeg k (Y.residueField ξ) := residueField_finTrdeg k pY ξ
     exact trdeg_lt_aleph0 k _
@@ -194,14 +196,14 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
     (f.residueFieldMap η).hom.toAlgebra
   let : IsScalarTower k (Y.residueField ξ) (X.residueField η) := by
     apply IsScalarTower.of_algebraMap_eq'
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom =
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom =
       (f.residueFieldMap η).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ).hom
-    have hcat : (Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η =
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ) ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ).hom
+    have hcat : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop ≫ Y.Γevaluation ξ) ≫
           f.residueFieldMap η := by
-      rw [← hf, Scheme.Hom.comp_appTop, Category.assoc,
-        ← Scheme.Γevaluation_naturality f η]
+      rw [← hf, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
+        ← AlgebraicGeometry.Scheme.Γevaluation_naturality f η]
       rfl
     simpa [CommRingCat.hom_comp, RingHom.comp_assoc] using
       congrArg CommRingCat.Hom.hom hcat
@@ -214,16 +216,16 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
     apply lt_of_le_of_lt _ hηtrdeg
     rw [← htrdegTower]
     exact le_add_of_nonneg_left zero_le
-  let F : Scheme.{u} := f.fiber ξ
+  let F : AlgebraicGeometry.Scheme.{u} := f.fiber ξ
   let xF : F := f.asFiber η
-  let pF : F ⟶ Spec (.of (Y.residueField ξ)) := f.fiberToSpecResidueField ξ
-  let : LocallyOfFiniteType pF :=
+  let pF : F ⟶ AlgebraicGeometry.Spec (.of (Y.residueField ξ)) := f.fiberToSpecResidueField ξ
+  let : AlgebraicGeometry.LocallyOfFiniteType pF :=
     locallyOfFiniteType_fiberToSpecResidueField k pX pY f hf ξ
   have hFgeneric : IsGenericPoint xF (Set.univ : Set F) :=
     isGenericPoint_asFiber_of_isGenericPoint f η hη
   have := irreducibleSpace_of_isGenericPoint hFgeneric
   let : Algebra (Y.residueField ξ) (F.residueField xF) :=
-    ((Scheme.ΓSpecIso (.of (Y.residueField ξ))).inv ≫ pF.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Y.residueField ξ))).inv ≫ pF.appTop ≫
       F.Γevaluation xF).hom.toAlgebra
   have hdimF :=
     topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible (Y.residueField ξ) F pF xF
@@ -231,7 +233,7 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
     topologicalKrullDim_eq_trdeg_residueField (Y.residueField ξ) F pF xF hFgeneric
   have htrdegFη : Algebra.trdeg (Y.residueField ξ) (F.residueField xF) =
       Algebra.trdeg (Y.residueField ξ) (X.residueField η) :=
-    f.trdeg_residueField_fiber η
+    (AlgebraicGeometry.Scheme.Hom.trdeg_residueField_fiber f η)
   rw [← hdimF, htrdegF, htrdegFη]
   have hNat := congrArg Cardinal.toNat htrdegTower
   rw [Cardinal.toNat_add hξtrdeg hreltrdeg] at hNat
@@ -263,20 +265,20 @@ The generic point of `X` is a generic point of that fibre, so the fibre is irred
 dimension is its local dimension there. This is the dimension of the generic fibre read by
 `AlgebraicGeometry.Scheme.Hom.fiberDimension`, which is `topologicalKrullDim` of the fibre. -/
 public theorem topologicalKrullDim_fiber_genericPoint_eq_imageClosure_sub
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) [IrreducibleSpace X]
     (η : X) (hη : IsGenericPoint η Set.univ) :
     topologicalKrullDim (f.fiber (f η)) =
       ((((topologicalKrullDim X).unbotD 0).toNat -
         ((topologicalKrullDim
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range f.base))).subscheme).unbotD 0).toNat : ℕ) :
         WithBot ℕ∞) := by
   have := locallyOfFiniteType_of_comp_eq_left pX pY f hf
   have := irreducibleSpace_of_isGenericPoint (isGenericPoint_asFiber_of_isGenericPoint f η hη)
-  let : LocallyOfFiniteType (f.fiberToSpecResidueField (f η)) :=
+  let : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f η)) :=
     locallyOfFiniteType_fiberToSpecResidueField k pX pY f hf (f η)
   rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible (Y.residueField (f η))
     (f.fiber (f η)) (f.fiberToSpecResidueField (f η)) (f.asFiber η)]
@@ -286,7 +288,7 @@ public theorem topologicalKrullDim_fiber_genericPoint_eq_imageClosure_sub
 the local fibre dimension at every point, because the locus where the local fibre dimension is
 at most a given natural number is open. -/
 private lemma fiberDimension_lower_bound_of_genericPoint
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IrreducibleSpace X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X]
     (η : X) (hη : IsGenericPoint η Set.univ) (d : ℕ)
     (hgeneric : topologicalKrullDimAt (f.fiber (f η)) (f.asFiber η) = (d : WithBot ℕ∞))
     (x : X) :
@@ -323,27 +325,27 @@ least the dimension of `X` minus the dimension of the reduced closure of the ima
 bound is stated additively, since `WithBot ℕ∞` has no subtraction. -/
 @[stacks 0B2L "part (2a): dim_x(X_{f(x)}) ≥ d", ega "IV 10.6.1" "(iii), special case"]
 public theorem topologicalKrullDim_le_fiber_add_imageClosure
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [IrreducibleSpace X]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [IrreducibleSpace X]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (x : X) :
     topologicalKrullDim X ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) +
         topologicalKrullDim
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range (fun x : X => f x)))).subscheme := by
   have := locallyOfFiniteType_of_comp_eq_left pX pY f hf
   let η : X := genericPoint X
   have hη : IsGenericPoint η Set.univ := genericPoint_spec X
   have hgeneric :=
     topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub k pX pY f hf η hη
-  let Z := (Scheme.IdealSheafData.vanishingIdeal
+  let Z := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure (Set.range (fun x : X => f x)))).subscheme
   let A := topologicalKrullDim X
   let B := topologicalKrullDim Z
   have hAfinite : A ≠ ⊤ := by
     let : Algebra k (X.residueField η) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫ X.Γevaluation η).hom.toAlgebra
     let : FinTrdeg k (X.residueField η) := residueField_finTrdeg k pX η
     change topologicalKrullDim X ≠ ⊤
     rw [topologicalKrullDim_eq_trdeg_residueField k X pX η hη]
@@ -371,11 +373,11 @@ public theorem topologicalKrullDim_le_fiber_add_imageClosure
   · have hBbot : B ≠ ⊥ := by
       have hZne : Nonempty Z := by
         refine ⟨⟨f η, ?_⟩⟩
-        have hsupp : ((Scheme.IdealSheafData.vanishingIdeal
+        have hsupp : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range (fun x : X => f x)))).support : Set Y) =
               closure (Set.range (fun x : X => f x)) :=
-          Scheme.IdealSheafData.coe_support_vanishingIdeal _
-        change f η ∈ ((Scheme.IdealSheafData.vanishingIdeal
+          AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
+        change f η ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).support : Set Y)
         rw [hsupp]
         exact subset_closure ⟨η, rfl⟩
@@ -402,13 +404,13 @@ the reduced closure of the image of `f`, and `d` is the difference of the two di
 `ℕ`, since `WithBot ℕ∞` has no subtraction. -/
 @[stacks 0B2L "part (2b): {x | dim_x(X_{f(x)}) = d} is dense open"]
 public theorem isOpen_and_dense_setOf_topologicalKrullDimAt_fiber_eq
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [IrreducibleSpace X]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [IrreducibleSpace X]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (d : ℕ)
     (hd : d = ((topologicalKrullDim X).unbotD 0).toNat -
       ((topologicalKrullDim
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).subscheme).unbotD 0).toNat) :
     IsOpen {x : X | topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)} ∧
       Dense {x : X |
@@ -435,7 +437,7 @@ public theorem isOpen_and_dense_setOf_topologicalKrullDimAt_fiber_eq
 
 /-- The local dimension of a fibre is unchanged when the source is replaced by a scheme mapping
 homeomorphically onto it: the two set-theoretic fibres correspond under the homeomorphism. -/
-private lemma fiberDimensionAt_comp_isHomeomorph {X' X S : Scheme.{u}}
+private lemma fiberDimensionAt_comp_isHomeomorph {X' X S : AlgebraicGeometry.Scheme.{u}}
     (ρ : X' ⟶ X) (hρ : IsHomeomorph ρ.base) (f : X ⟶ S) (x' : X') :
     topologicalKrullDimAt ((ρ ≫ f).fiber ((ρ ≫ f) x')) ((ρ ≫ f).asFiber x') =
       topologicalKrullDimAt (f.fiber (f (ρ x'))) (f.asFiber (ρ x')) := by
@@ -444,7 +446,7 @@ private lemma fiberDimensionAt_comp_isHomeomorph {X' X S : Scheme.{u}}
   let B : Set X := f ⁻¹' {f (ρ x')}
   have hmem : ∀ y : X', y ∈ A ↔ eρ y ∈ B := by
     intro y
-    simp only [A, B, Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.comp_apply]
+    simp only [A, B, Set.mem_preimage, Set.mem_singleton_iff, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact Iff.rfl
   rw [topologicalKrullDimAt_eq_of_homeomorph ((ρ ≫ f).fiberHomeo _) _,
     topologicalKrullDimAt_eq_of_homeomorph (f.fiberHomeo _) _]
@@ -456,10 +458,10 @@ private lemma fiberDimensionAt_comp_isHomeomorph {X' X S : Scheme.{u}}
   rfl
 
 /-- The reduction map `X_red ⟶ X` carries a generic point of `X_red` to a generic point of `X`. -/
-private theorem isGenericPoint_reductionι {X : Scheme.{u}} [IrreducibleSpace X]
-    {η : X.reduction} (hη : IsGenericPoint η (Set.univ : Set X.reduction)) :
-    IsGenericPoint (X.reductionι η) (Set.univ : Set X) := by
-  rw [hη.eq (genericPoint_spec X.reduction), Scheme.reductionι_genericPoint X]
+private theorem isGenericPoint_reductionι {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    {η : (AlgebraicGeometry.Scheme.reduction X)} (hη : IsGenericPoint η (Set.univ : Set (AlgebraicGeometry.Scheme.reduction X))) :
+    IsGenericPoint ((AlgebraicGeometry.Scheme.reductionι X η)) (Set.univ : Set X) := by
+  rw [hη.eq (genericPoint_spec (AlgebraicGeometry.Scheme.reduction X)), Scheme.reductionι_genericPoint X]
   exact genericPoint_spec X
 
 /-- **The factorization of a morphism through the reduced closure of its image.** The reduction
@@ -470,60 +472,60 @@ as `f`, and it carries a generic point of `X_red` to a generic point of `Z`.
 This is what lets parts (2c) and (2d) of Tag 0B2L be read off Tags 0B2K and 0B2I, whose
 hypotheses and conclusions are about the local rings of the *target*: those local rings have to
 be the local rings of `Z`, not of `Y`. -/
-private theorem exists_lift_reduction_imageClosure {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IrreducibleSpace X] :
-    ∃ g : X.reduction ⟶ (Scheme.IdealSheafData.vanishingIdeal
+private theorem exists_lift_reduction_imageClosure {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X] :
+    ∃ g : (AlgebraicGeometry.Scheme.reduction X) ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure (Set.range (fun x : X => f x)))).subscheme,
-      LocallyOfFiniteType g ∧
-      (∀ w : X.reduction,
-        (Scheme.IdealSheafData.vanishingIdeal
+      AlgebraicGeometry.LocallyOfFiniteType g ∧
+      (∀ w : (AlgebraicGeometry.Scheme.reduction X),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range (fun x : X => f x)))).subschemeι (g w) =
-          f (X.reductionι w)) ∧
-      (∀ w : X.reduction,
+          f ((AlgebraicGeometry.Scheme.reductionι X w))) ∧
+      (∀ w : (AlgebraicGeometry.Scheme.reduction X),
         topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) =
-          topologicalKrullDimAt (f.fiber (f (X.reductionι w)))
-            (f.asFiber (X.reductionι w))) ∧
-      (∀ η : X.reduction, IsGenericPoint η (Set.univ : Set X.reduction) →
-        g η ∈ genericPoints (Scheme.IdealSheafData.vanishingIdeal
+          topologicalKrullDimAt (f.fiber (f ((AlgebraicGeometry.Scheme.reductionι X w))))
+            (f.asFiber ((AlgebraicGeometry.Scheme.reductionι X w)))) ∧
+      (∀ η : (AlgebraicGeometry.Scheme.reduction X), IsGenericPoint η (Set.univ : Set (AlgebraicGeometry.Scheme.reduction X)) →
+        g η ∈ genericPoints (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).subscheme) := by
   set I : Y.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (Closeds.closure (Set.range (fun x : X => f x)))
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure (Set.range (fun x : X => f x)))
     with hIdef
   have hIsupp : (I.support : Set Y) = closure (Set.range (fun x : X => f x)) :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
   have hιinj : Function.Injective (I.subschemeι).base :=
-    (Scheme.Hom.isClosedEmbedding I.subschemeι).injective
-  have hrange : Set.range (X.reductionι ≫ f) ⊆ (I.support : Set Y) := by
+    (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding I.subschemeι).injective
+  have hrange : Set.range ((AlgebraicGeometry.Scheme.reductionι X) ≫ f) ⊆ (I.support : Set Y) := by
     rw [hIsupp]
     rintro y ⟨w, rfl⟩
-    exact subset_closure ⟨X.reductionι w, by simp⟩
+    exact subset_closure ⟨(AlgebraicGeometry.Scheme.reductionι X w), by simp⟩
   obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support I
-    (X.reductionι ≫ f)).2 hrange
-  have hgι : ∀ w : X.reduction, I.subschemeι (g w) = f (X.reductionι w) := by
+    ((AlgebraicGeometry.Scheme.reductionι X) ≫ f)).2 hrange
+  have hgι : ∀ w : (AlgebraicGeometry.Scheme.reduction X), I.subschemeι (g w) = f ((AlgebraicGeometry.Scheme.reductionι X w)) := by
     intro w
-    have h := congrArg (fun m : X.reduction ⟶ Y => m w) hg
+    have h := congrArg (fun m : (AlgebraicGeometry.Scheme.reduction X) ⟶ Y => m w) hg
     simpa using h
-  have hgft : LocallyOfFiniteType g := by
-    have : LocallyOfFiniteType (g ≫ I.subschemeι) := by rw [hg]; infer_instance
-    exact locallyOfFiniteType_of_comp g I.subschemeι
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType g := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ I.subschemeι) := by rw [hg]; infer_instance
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp g I.subschemeι
   refine ⟨g, hgft, hgι, ?_, ?_⟩
   · intro w
     calc topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w)
         = topologicalKrullDimAt ((g ≫ I.subschemeι).fiber ((g ≫ I.subschemeι) w))
             ((g ≫ I.subschemeι).asFiber w) :=
           (fiberDimensionAt_comp_embedding g I.subschemeι hιinj w).symm
-      _ = topologicalKrullDimAt ((X.reductionι ≫ f).fiber ((X.reductionι ≫ f) w))
-            ((X.reductionι ≫ f).asFiber w) := by rw [hg]
-      _ = topologicalKrullDimAt (f.fiber (f (X.reductionι w))) (f.asFiber (X.reductionι w)) :=
-          fiberDimensionAt_comp_isHomeomorph X.reductionι (Scheme.isHomeomorph_reductionι X) f w
+      _ = topologicalKrullDimAt (((AlgebraicGeometry.Scheme.reductionι X) ≫ f).fiber (((AlgebraicGeometry.Scheme.reductionι X) ≫ f) w))
+            (((AlgebraicGeometry.Scheme.reductionι X) ≫ f).asFiber w) := by rw [hg]
+      _ = topologicalKrullDimAt (f.fiber (f ((AlgebraicGeometry.Scheme.reductionι X w)))) (f.asFiber ((AlgebraicGeometry.Scheme.reductionι X w))) :=
+          fiberDimensionAt_comp_isHomeomorph (AlgebraicGeometry.Scheme.reductionι X) (Scheme.isHomeomorph_reductionι X) f w
   · intro η hη
-    have hcl : closure ({f (X.reductionι η)} : Set Y) =
+    have hcl : closure ({f ((AlgebraicGeometry.Scheme.reductionι X η))} : Set Y) =
         closure (Set.range (fun x : X => f x)) :=
       (closure_range_eq_closure_singleton_of_isGenericPoint (fun x : X => f x) f.continuous
         (isGenericPoint_reductionι hη)).symm
     have hgen : IsGenericPoint (g η) (Set.univ : Set I.subscheme) := by
       have hind : Topology.IsInducing (I.subschemeι).base :=
-        (Scheme.Hom.isClosedEmbedding I.subschemeι).isEmbedding.isInducing
+        (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding I.subschemeι).isEmbedding.isInducing
       change closure ({g η} : Set I.subscheme) = Set.univ
       rw [hind.closure_eq_preimage_closure_image, Set.image_singleton, hgι η, hcl, ← hIsupp]
       refine Set.eq_univ_of_forall fun p => ?_
@@ -535,17 +537,17 @@ private theorem exists_lift_reduction_imageClosure {X Y : Scheme.{u}} (f : X ⟶
 /-- The factorization `g : X_red ⟶ Z` of `f` has fibre dimension `dim X - dim Z` at every
 generic point of `X_red`. -/
 private theorem topologicalKrullDimAt_fiber_reduction_genericPoint
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [IrreducibleSpace X]
-    (f : X ⟶ Y) (hf : f ≫ pY = pX) (g : X.reduction ⟶ Z)
-    (hgdim : ∀ w : X.reduction, topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) =
-      topologicalKrullDimAt (f.fiber (f (X.reductionι w))) (f.asFiber (X.reductionι w)))
-    (η : X.reduction) (hη : IsGenericPoint η (Set.univ : Set X.reduction)) :
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [IrreducibleSpace X]
+    (f : X ⟶ Y) (hf : f ≫ pY = pX) (g : (AlgebraicGeometry.Scheme.reduction X) ⟶ Z)
+    (hgdim : ∀ w : (AlgebraicGeometry.Scheme.reduction X), topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) =
+      topologicalKrullDimAt (f.fiber (f ((AlgebraicGeometry.Scheme.reductionι X w)))) (f.asFiber ((AlgebraicGeometry.Scheme.reductionι X w))))
+    (η : (AlgebraicGeometry.Scheme.reduction X)) (hη : IsGenericPoint η (Set.univ : Set (AlgebraicGeometry.Scheme.reduction X))) :
     topologicalKrullDimAt (g.fiber (g η)) (g.asFiber η) =
       ((((topologicalKrullDim X).unbotD 0).toNat -
         ((topologicalKrullDim
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure (Set.range f.base))).subscheme).unbotD 0).toNat : ℕ) :
         WithBot ℕ∞) := by
   rw [hgdim η]
@@ -554,9 +556,9 @@ private theorem topologicalKrullDimAt_fiber_reduction_genericPoint
 
 /-- A scheme locally of finite type over a field has Noetherian stalks. -/
 private theorem isNoetherianRing_stalk_of_locallyOfFiniteType {k : Type u} [Field k]
-    {Z : Scheme.{u}} (pZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType pZ] (z : Z) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pZ] (z : Z) :
     IsNoetherianRing (Z.presheaf.stalk z) :=
-  have := LocallyOfFiniteType.isLocallyNoetherian pZ
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pZ
   inferInstance
 
 /-- **Upper bound for the fibre dimension over a point of higher codimension.** For a morphism
@@ -569,35 +571,35 @@ where `d = dim X - dim Z`. Since `WithBot ℕ∞` has no subtraction, the bound 
 one to the left-hand side, as in Tag 0B2K. The point of `Z` over `f x` is given by `z`. -/
 @[stacks 0B2L "part (2c): dim_x(X_{f(x)}) ≤ d + dim O_{Z,f(x)} - 1"]
 public theorem topologicalKrullDimAt_fiber_add_one_le_of_one_le_ringKrullDim_imageClosure
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [IrreducibleSpace X]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [IrreducibleSpace X]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (d : ℕ)
     (hd : d = ((topologicalKrullDim X).unbotD 0).toNat -
       ((topologicalKrullDim
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).subscheme).unbotD 0).toNat)
     (x : X)
-    (z : (Scheme.IdealSheafData.vanishingIdeal
+    (z : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure (Set.range (fun x : X => f x)))).subscheme)
-    (hz : (Scheme.IdealSheafData.vanishingIdeal
+    (hz : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure (Set.range (fun x : X => f x)))).subschemeι z = f x)
     (h1 : 1 ≤ ringKrullDim
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure (Set.range (fun x : X => f x)))).subscheme.presheaf.stalk z)) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) + 1 ≤
       (d : WithBot ℕ∞) + ringKrullDim
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).subscheme.presheaf.stalk z) := by
   have := locallyOfFiniteType_of_comp_eq_left pX pY f hf
   obtain ⟨g, hgft, hgι, hgdim, hggen⟩ := exists_lift_reduction_imageClosure f
-  obtain ⟨w, rfl⟩ := X.surjective_reductionι x
+  obtain ⟨w, rfl⟩ := (AlgebraicGeometry.Scheme.surjective_reductionι X x)
   have hgw : g w = z :=
-    (Scheme.Hom.isClosedEmbedding (Scheme.IdealSheafData.subschemeι _)).injective
+    (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _)).injective
       (by rw [hgι w, hz])
   have := isNoetherianRing_stalk_of_locallyOfFiniteType
-    (Scheme.IdealSheafData.subschemeι _ ≫ pY) (g w)
-  have hhyp : ∀ C ∈ irreducibleComponents X.reduction, w ∈ C → ∀ η : X.reduction,
+    (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _ ≫ pY) (g w)
+  have hhyp : ∀ C ∈ irreducibleComponents (AlgebraicGeometry.Scheme.reduction X), w ∈ C → ∀ η : (AlgebraicGeometry.Scheme.reduction X),
       IsGenericPoint η C →
         (g η ≠ g w ∧ topologicalKrullDimAt (g.fiber (g η)) (g.asFiber η) = (d : WithBot ℕ∞)) := by
     intro C hC _ η hηC
@@ -619,36 +621,36 @@ locally of finite type over a field with `X` irreducible, if the local ring of t
 `d = dim X - dim Z`. The point of `Z` over `f x` is given by `z`. -/
 @[stacks 0B2L "part (2d): dim O_{Z,f(x)} = 1 implies dim_x(X_{f(x)}) = d"]
 public theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_imageClosure_eq_one
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [IrreducibleSpace X]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [IrreducibleSpace X]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (d : ℕ)
     (hd : d = ((topologicalKrullDim X).unbotD 0).toNat -
       ((topologicalKrullDim
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range (fun x : X => f x)))).subscheme).unbotD 0).toNat)
     (x : X)
-    (z : (Scheme.IdealSheafData.vanishingIdeal
+    (z : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure (Set.range (fun x : X => f x)))).subscheme)
-    (hz : (Scheme.IdealSheafData.vanishingIdeal
+    (hz : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure (Set.range (fun x : X => f x)))).subschemeι z = f x)
     (h1 : ringKrullDim
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure (Set.range (fun x : X => f x)))).subscheme.presheaf.stalk z) = 1) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) := by
   have := locallyOfFiniteType_of_comp_eq_left pX pY f hf
   obtain ⟨g, hgft, hgι, hgdim, hggen⟩ := exists_lift_reduction_imageClosure f
-  obtain ⟨w, rfl⟩ := X.surjective_reductionι x
+  obtain ⟨w, rfl⟩ := (AlgebraicGeometry.Scheme.surjective_reductionι X x)
   have hgw : g w = z :=
-    (Scheme.Hom.isClosedEmbedding (Scheme.IdealSheafData.subschemeι _)).injective
+    (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _)).injective
       (by rw [hgι w, hz])
   have hnoeth := isNoetherianRing_stalk_of_locallyOfFiniteType
-    (Scheme.IdealSheafData.subschemeι _ ≫ pY) (g w)
-  have hle : ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _ ≫ pY) (g w)
+  have hle : ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure (Set.range (fun x : X => f x)))).subscheme.presheaf.stalk (g w)) ≤ 1 := by
     rw [hgw, h1]
-  have hhyp : ∀ η : X.reduction, closure ({η} : Set X.reduction) ∈
-      irreducibleComponents X.reduction → w ∈ closure ({η} : Set X.reduction) →
+  have hhyp : ∀ η : (AlgebraicGeometry.Scheme.reduction X), closure ({η} : Set (AlgebraicGeometry.Scheme.reduction X)) ∈
+      irreducibleComponents (AlgebraicGeometry.Scheme.reduction X) → w ∈ closure ({η} : Set (AlgebraicGeometry.Scheme.reduction X)) →
       topologicalKrullDimAt (g.fiber (g η)) (g.asFiber η) = (d : WithBot ℕ∞) := by
     intro η hηC _
     rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hηC
@@ -659,17 +661,17 @@ public theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_imageClosure_eq_on
 
 /-- The reduced induced subscheme on a closed subset is homeomorphic to that subset: its
 inclusion is a closed embedding with image the subset. -/
-private noncomputable def homeomorphSubschemeVanishingIdeal {T : Scheme.{u}} (C : Closeds T) :
-    (Scheme.IdealSheafData.vanishingIdeal C).subscheme ≃ₜ (C : Set T) :=
-  (Scheme.Hom.isClosedEmbedding
-      (Scheme.IdealSheafData.vanishingIdeal C).subschemeι).isEmbedding.toHomeomorph.trans
+private noncomputable def homeomorphSubschemeVanishingIdeal {T : AlgebraicGeometry.Scheme.{u}} (C : Closeds T) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme ≃ₜ (C : Set T) :=
+  (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr (by
-      rw [Scheme.IdealSheafData.range_subschemeι,
-        Scheme.IdealSheafData.coe_support_vanishingIdeal]))
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+        AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]))
 
 /-- The reduced induced subscheme on a closed subset has the dimension of that subset. -/
-private lemma topologicalKrullDim_subscheme_vanishingIdeal {T : Scheme.{u}} (C : Closeds T) :
-    topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal C).subscheme =
+private lemma topologicalKrullDim_subscheme_vanishingIdeal {T : AlgebraicGeometry.Scheme.{u}} (C : Closeds T) :
+    topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme =
       topologicalKrullDim (C : Set T) :=
   (homeomorphSubschemeVanishingIdeal C).isHomeomorph.topologicalKrullDim_eq
 
@@ -684,9 +686,9 @@ irreducible component of `X` through `x`, carrying the reduced induced structure
 the statement is additive because `WithBot ℕ∞` has no subtraction. -/
 @[stacks 0B2L "part (3): dim_x(X_y) ≥ dim_x(X) - dim_y(Y)"]
 public theorem topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (x : X) :
     topologicalKrullDimAt X x ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) + topologicalKrullDimAt Y (f x) := by
@@ -698,15 +700,15 @@ public theorem topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target
   refine iSup_le fun C => iSup_le fun hC => ?_
   obtain ⟨hCcomp, hxC⟩ := hC
   let CC : Closeds X := ⟨C, isClosed_of_mem_irreducibleComponents C hCcomp⟩
-  let J : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal CC
+  let J : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal CC
   let ι : J.subscheme ⟶ X := J.subschemeι
   have hJsupp : (J.support : Set X) = C :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal CC
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal CC
   let : IrreducibleSpace J.subscheme :=
     (homeomorphSubschemeVanishingIdeal CC).irreducibleSpace_iff.mpr
       (Subtype.irreducibleSpace hCcomp.1)
-  let pW : J.subscheme ⟶ Spec (.of k) := ι ≫ pX
-  let : LocallyOfFiniteType pW := inferInstance
+  let pW : J.subscheme ⟶ AlgebraicGeometry.Spec (.of k) := ι ≫ pX
+  let : AlgebraicGeometry.LocallyOfFiniteType pW := inferInstance
   let g : J.subscheme ⟶ Y := ι ≫ f
   have hg : g ≫ pY = pW := by
     change (ι ≫ f) ≫ pY = ι ≫ pX
@@ -731,7 +733,7 @@ public theorem topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target
   have hfxV : f x ∈ closure (Set.range (fun w : J.subscheme => g w)) :=
     subset_closure ⟨xW, hιxW ▸ rfl⟩
   have himg : topologicalKrullDim
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure (Set.range (fun w : J.subscheme => g w)))).subscheme ≤
       topologicalKrullDimAt Y (f x) := by
     rw [topologicalKrullDim_subscheme_vanishingIdeal,
@@ -745,3 +747,4 @@ public theorem topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target
 end AlgebraicGeometry
 
 end
+end Stacks

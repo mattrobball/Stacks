@@ -79,15 +79,17 @@ they name are not the same type, so neither statement follows from the other wit
 * [Stacks Project, Tag 07AS](https://stacks.math.columbia.edu/tag/07AS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
@@ -168,3 +170,4 @@ end Modules
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

@@ -56,14 +56,16 @@ locally quasi-finite and `M` a torsion sheaf of `Λ`-modules, `R^q h_*(f_! M) = 
 * [Stacks Project, Tag 0F7B](https://stacks.math.columbia.edu/tag/0F7B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.SheafOfModules.ConstantRing
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ]
 
@@ -113,7 +115,7 @@ the underlying abelian groups. -/
 abbrev moduleSheafULiftCoefficientEquivalence :
     ModuleSheaf.{u, u, u} B X Λ ≌
       Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} (ULift.{u + 1} Λ)) :=
-  Sheaf.coefficientEquivalence (A := ModuleCat.{u + 1} Λ)
+  CategoryTheory.Sheaf.coefficientEquivalence (A := ModuleCat.{u + 1} Λ)
     (B := ModuleCat.{u + 1} (ULift.{u + 1} Λ)) (SmallEtale.topology B X.obj X.property)
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u + 1}
       (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))
@@ -224,8 +226,8 @@ along `h` of the direct image with compact support `f_! M` vanish. On underlying
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_etalePushforward_fShriekFunctor`. -/
 @[sga "4½ Arcata 4.6.1" "special case"]
 theorem isZero_rightDerived_etalePushforwardMod_fShriekMod (f : X ⟶ Y) (h : Y ⟶ Z)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsProper (B.inclusion.map h)] [LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
     (M : ModuleSheaf.{u, u, u} B X Λ) (hM : moduleTorsionSheafProperty.{u, u, u} B X Λ M)
     (q : ℕ) (hq : 0 < q) :
     IsZero (((etalePushforwardMod B Λ h).rightDerived q).obj
@@ -237,3 +239,4 @@ theorem isZero_rightDerived_etalePushforwardMod_fShriekMod (f : X ⟶ Y) (h : Y 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

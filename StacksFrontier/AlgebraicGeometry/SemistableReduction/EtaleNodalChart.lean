@@ -133,7 +133,7 @@ public theorem nonempty_transfer (c : NodalChartAt f x n) {Y X' : Scheme.{u}} (�
     R' := c.R'
     π := c.π
     irreducible := c.irreducible
-    U := pullback c.toX ψ
+    U := Limits.pullback c.toX ψ
     toX := pullback.snd c.toX ψ ≫ φ
     toModel := pullback.fst c.toX ψ ≫ c.toModel
     etale_toX := inferInstance
@@ -201,9 +201,9 @@ public theorem two_le_of_not_isRegularLocalRing (c : NodalChartAt f x n)
   have := c.etale_toX
   have := c.etale_toModel
   have hU : ¬ IsRegularLocalRing (c.U.presheaf.stalk c.pt) := by
-    rw [isRegularLocalRing_stalk_iff_of_etale c.toX, c.pt_mem]
+    rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale c.toX, c.pt_mem]
     exact hx
-  rw [isRegularLocalRing_stalk_iff_of_etale c.toModel] at hU
+  rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale c.toModel] at hU
   by_contra hn
   interval_cases n
   · have hprime := (c.toModel.base c.pt).isPrime
@@ -222,8 +222,8 @@ private def complOpen : X.Opens := ⟨{x}ᶜ, hx.isOpen_compl⟩
 
 /-- Away from the centre the blowup of a closed point is an isomorphism. -/
 private theorem isIso_blowUpToBase_restrict_complOpen :
-    IsIso (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ∣_ complOpen hx) := by
-  refine isIso_blowUpToBase_restrict_of_subset_compl_support _ _ ?_
+    IsIso (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ∣_ complOpen hx) := by
+  refine AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support _ _ ?_
   rw [coe_support_vanishingIdeal]
   exact fun z hz ↦ hz
 
@@ -237,11 +237,11 @@ private theorem complOpen_ι_base_morphismRestrict {Y : Scheme.{u}} (b : Y ⟶ X
 
 /-- **Away from the centre the blowup of a closed point is injective on points.** -/
 public theorem blowUpToBase_injective_of_ne
-    {y₁ y₂ : blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))}
-    (h₁ : (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₁ ≠ x)
-    (h : (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₁ =
-      (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₂) : y₁ = y₂ := by
-  set b := blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
+    {y₁ y₂ : AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))}
+    (h₁ : (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₁ ≠ x)
+    (h : (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₁ =
+      (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y₂) : y₁ = y₂ := by
+  set b := AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   have := isIso_blowUpToBase_restrict_complOpen hx
   have hy₁ : y₁ ∈ b ⁻¹ᵁ complOpen hx := h₁
   have hy₂ : y₂ ∈ b ⁻¹ᵁ complOpen hx := show b.base y₂ ∈ ({x}ᶜ : Set X) from h ▸ h₁
@@ -254,9 +254,9 @@ public theorem blowUpToBase_injective_of_ne
 
 /-- **Away from the centre the blowup of a closed point is surjective on points.** -/
 public theorem exists_blowUpToBase_eq_of_ne {t : X} (ht : t ≠ x) :
-    ∃ y : blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
-      (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y = t := by
-  set b := blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
+    ∃ y : AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
+      (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y = t := by
+  set b := AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   have := isIso_blowUpToBase_restrict_complOpen hx
   obtain ⟨z, hz⟩ := (b ∣_ complOpen hx).surjective (⟨t, ht⟩ : (complOpen hx).toScheme)
   refine ⟨z.val, ?_⟩
@@ -267,18 +267,18 @@ public theorem exists_blowUpToBase_eq_of_ne {t : X} (ht : t ≠ x) :
 point of the blowup not lying over `x`, its local ring is regular exactly when the local ring of
 `X` at the image point is. -/
 public theorem isRegularLocalRing_stalk_blowUp_iff_of_ne
-    (y : blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
-    (hy : (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y ≠ x) :
-    IsRegularLocalRing ((blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).presheaf.stalk y) ↔
+    (y : AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
+    (hy : (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y ≠ x) :
+    IsRegularLocalRing ((AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).presheaf.stalk y) ↔
       IsRegularLocalRing (X.presheaf.stalk
-        ((blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y)) := by
-  set b := blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
+        ((AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y)) := by
+  set b := AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   have := isIso_blowUpToBase_restrict_complOpen hx
   have hyU : y ∈ b ⁻¹ᵁ complOpen hx := hy
   let y₀ : (b ⁻¹ᵁ complOpen hx).toScheme := ⟨y, hyU⟩
-  have h₁ := isRegularLocalRing_stalk_iff_of_isOpenImmersion (b ⁻¹ᵁ complOpen hx).ι y₀
-  have h₂ := isRegularLocalRing_stalk_iff_of_etale (b ∣_ complOpen hx) y₀
-  have h₃ := isRegularLocalRing_stalk_iff_of_isOpenImmersion (complOpen hx).ι
+  have h₁ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (b ⁻¹ᵁ complOpen hx).ι y₀
+  have h₂ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale (b ∣_ complOpen hx) y₀
+  have h₃ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (complOpen hx).ι
     ((b ∣_ complOpen hx).base y₀)
   rw [complOpen_ι_base_morphismRestrict hx b y₀] at h₃
   exact h₁.symm.trans (h₂.trans h₃)
@@ -286,11 +286,11 @@ public theorem isRegularLocalRing_stalk_blowUp_iff_of_ne
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 /-- **Away from the centre charts lift to the blowup of a closed point.** -/
 public theorem NodalChartAt.nonempty_blowUp_of_ne
-    (y : blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
-    (hy : (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y ≠ x) {m : ℕ}
-    (c : NodalChartAt f ((blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y) m) :
-    Nonempty (NodalChartAt (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) y m) := by
-  set b := blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
+    (y : AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))
+    (hy : (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y ≠ x) {m : ℕ}
+    (c : NodalChartAt f ((AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y) m) :
+    Nonempty (NodalChartAt (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) y m) := by
+  set b := AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   have := isIso_blowUpToBase_restrict_complOpen hx
   have hyU : y ∈ b ⁻¹ᵁ complOpen hx := hy
   let y₀ : (b ⁻¹ᵁ complOpen hx).toScheme := ⟨y, hyU⟩
@@ -313,20 +313,20 @@ model at its origin, which is described by [Stacks, Tag 0CDC]: it is at-worst-no
 hence over `R` ([Stacks, Tag 0CD8]), and regular away from the origin of its central chart, the
 local model of exponent `n - 2`. Being at-worst-nodal is étale local on the source
 ([Stacks, Tag 0C5D]), and off `x` the blowup is an isomorphism. -/
-public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f) {n : ℕ}
+public theorem blowUp_nodalChartAt (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {n : ℕ}
     (c : NodalChartAt f x n) (hn : 2 ≤ n) :
-    IsAtWorstNodalOfRelativeDimensionOne
-        (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) ∧
-      ∀ y : blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
-        (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y = x →
-        ¬ IsRegularLocalRing ((blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).presheaf.stalk y) →
-          Nonempty (NodalChartAt (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f)
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
+        (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) ∧
+      ∀ y : AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
+        (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).base y = x →
+        ¬ IsRegularLocalRing ((AlgebraicGeometry.blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).presheaf.stalk y) →
+          Nonempty (NodalChartAt (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f)
             y (n - 2)) := by
   obtain ⟨c, hcX, hcM⟩ := c.exists_preimage_eq_singleton
   have := c.etale_toX
   have := c.etale_toModel
   set M := vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hM
-  set b := blowUpToBase M with hb
+  set b := AlgebraicGeometry.blowUpToBase M with hb
   have hπ := c.irreducible
   have hmax : (Ideal.span {c.π}).IsMaximal := isMaximal_span_singleton_of_irreducible hπ
   have h1 : 1 ≤ n := by omega
@@ -336,9 +336,9 @@ public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f)
     Closeds (nodalModel c.R' c.π n)) with hMo
   -- The two inverse images of the centres agree.
   have hcomap : M.comap c.toX = Mo.comap c.toModel := by
-    rw [comap_vanishingIdeal_of_smooth c.toX _
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toX _
         ⟨c.toX.base ⁻¹' {x}, hx.preimage c.toX.continuous⟩ rfl,
-      comap_vanishingIdeal_of_smooth c.toModel _
+      AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toModel _
         ⟨c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}, hoC.preimage c.toModel.continuous⟩
         rfl]
     congr 1
@@ -346,20 +346,20 @@ public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f)
     change c.toX.base ⁻¹' {x} = c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}
     rw [hcX, ← hwo, hcM]
   set I := M.comap c.toX with hI
-  obtain ⟨h₁, sq₁⟩ := exists_isPullback_blowUpToBase_comap c.toX M
-  obtain ⟨h₂, sq₂⟩ : ∃ h₂ : blowUp I ⟶ blowUp Mo,
-      IsPullback (blowUpToBase I) h₂ c.toModel (blowUpToBase Mo) := by
+  obtain ⟨h₁, sq₁⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toX M
+  obtain ⟨h₂, sq₂⟩ : ∃ h₂ : AlgebraicGeometry.blowUp I ⟶ AlgebraicGeometry.blowUp Mo,
+      IsPullback (AlgebraicGeometry.blowUpToBase I) h₂ c.toModel (AlgebraicGeometry.blowUpToBase Mo) := by
     rw [hcomap]
-    exact exists_isPullback_blowUpToBase_comap c.toModel Mo
+    exact AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toModel Mo
   have he₁ : Etale h₁ := MorphismProperty.of_isPullback (P := @Etale) sq₁ inferInstance
   have he₂ : Etale h₂ := MorphismProperty.of_isPullback (P := @Etale) sq₂ inferInstance
   -- The blowup of the local model at its origin.
   obtain ⟨κ⟩ := nonempty_over_iso_blowUpToBase_nodalModelOriginPoint hmax h1
   let e := (Over.forget _).mapIso κ
-  have he : e.inv ≫ nodalModelBlowupHom c.R' c.π n = blowUpToBase Mo := by
-    have : e.hom ≫ blowUpToBase Mo = nodalModelBlowupHom c.R' c.π n := Over.w κ.hom
+  have he : e.inv ≫ nodalModelBlowupHom c.R' c.π n = AlgebraicGeometry.blowUpToBase Mo := by
+    have : e.hom ≫ AlgebraicGeometry.blowUpToBase Mo = nodalModelBlowupHom c.R' c.π n := Over.w κ.hom
     rw [← this, Iso.inv_hom_id_assoc]
-  let τ : blowUp I ⟶ nodalModelBlowup c.R' c.π n := h₂ ≫ e.inv
+  let τ : AlgebraicGeometry.blowUp I ⟶ nodalModelBlowup c.R' c.π n := h₂ ≫ e.inv
   have hτE : Etale τ := inferInstance
   have hSpec : Etale (Spec.map (CommRingCat.ofHom (algebraMap R c.R'))) :=
     HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
@@ -367,25 +367,25 @@ public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f)
       Spec.map (CommRingCat.ofHom (algebraMap R c.R')) = h₁ ≫ b ≫ f := by
     rw [← reassoc_of% sq₁.w, c.comm, reassoc_of% sq₂.w, ← reassoc_of% he]
     simp only [τ, nodalModelBlowupToBase, Category.assoc]
-  have hnodal₁ : IsAtWorstNodalOfRelativeDimensionOne (h₁ ≫ b ≫ f) := by
+  have hnodal₁ : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (h₁ ≫ b ≫ f) := by
     rw [← hτ]
-    exact isAtWorstNodalOfRelativeDimensionOne_comp_etale _ τ
-      (isAtWorstNodalOfRelativeDimensionOne_comp_etale_base _ _
+    exact AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale _ τ
+      (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale_base _ _
         (isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupToBase hπ.ne_zero hn))
   -- The points over `x` come from the chart.
-  have hlift : ∀ y : blowUp M, b.base y = x → ∃ y' : blowUp I,
-      (blowUpToBase I).base y' = c.pt ∧ h₁.base y' = y := fun y hy ↦
+  have hlift : ∀ y : AlgebraicGeometry.blowUp M, b.base y = x → ∃ y' : AlgebraicGeometry.blowUp I,
+      (AlgebraicGeometry.blowUpToBase I).base y' = c.pt ∧ h₁.base y' = y := fun y hy ↦
     AlgebraicGeometry.Scheme.exists_preimage_of_isPullback sq₁ c.pt y (c.pt_mem.trans hy.symm)
   have hiso := isIso_blowUpToBase_restrict_complOpen hx
   refine ⟨?_, fun y hy hyreg ↦ ?_⟩
   · -- Nodality, étale locally on the source.
     let V : ULift.{u} Bool → Scheme.{u} := fun i ↦
-      if i.down then blowUp I else (b ⁻¹ᵁ complOpen hx).toScheme
-    let g : ∀ i, V i ⟶ blowUp M := fun i ↦
+      if i.down then AlgebraicGeometry.blowUp I else (b ⁻¹ᵁ complOpen hx).toScheme
+    let g : ∀ i, V i ⟶ AlgebraicGeometry.blowUp M := fun i ↦
       match i with
       | ⟨true⟩ => h₁
       | ⟨false⟩ => (b ⁻¹ᵁ complOpen hx).ι
-    have hcov : Presieve.ofArrows V g ∈ Scheme.etalePrecoverage (blowUp M) := by
+    have hcov : Presieve.ofArrows V g ∈ Scheme.etalePrecoverage (AlgebraicGeometry.blowUp M) := by
       refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mpr ⟨fun z ↦ ?_, fun i ↦ ?_⟩
       · by_cases hz : b.base z = x
         · obtain ⟨y', -, hy'⟩ := hlift z hz
@@ -394,19 +394,19 @@ public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f)
       · rcases i with ⟨_ | _⟩
         · exact (inferInstance : Etale (b ⁻¹ᵁ complOpen hx).ι)
         · exact he₁
-    refine (isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ g hcov).mpr fun i ↦ ?_
+    refine (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ g hcov).mpr fun i ↦ ?_
     rcases i with ⟨_ | _⟩
-    · change IsAtWorstNodalOfRelativeDimensionOne ((b ⁻¹ᵁ complOpen hx).ι ≫ b ≫ f)
+    · change AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne ((b ⁻¹ᵁ complOpen hx).ι ≫ b ≫ f)
       rw [← morphismRestrict_ι_assoc]
-      exact isAtWorstNodalOfRelativeDimensionOne_comp_etale _ _
-        (isAtWorstNodalOfRelativeDimensionOne_comp_etale f (complOpen hx).ι hf)
+      exact AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale _ _
+        (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale f (complOpen hx).ι hf)
     · exact hnodal₁
   · -- A singular point over `x` lifts to the chart, and then lies at the central origin.
     obtain ⟨y', -, hy'⟩ := hlift y hy
-    have hy'reg : ¬ IsRegularLocalRing ((blowUp I).presheaf.stalk y') := by
-      rw [isRegularLocalRing_stalk_iff_of_etale h₁, hy']
+    have hy'reg : ¬ IsRegularLocalRing ((AlgebraicGeometry.blowUp I).presheaf.stalk y') := by
+      rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale h₁, hy']
       exact hyreg
-    rw [isRegularLocalRing_stalk_iff_of_etale τ] at hy'reg
+    rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale τ] at hy'reg
     obtain ⟨jc, hjcoi, hjcw, hjc⟩ :=
       exists_isOpenImmersion_nodalModel_sub_two_of_not_isRegularLocalRing hπ hn
     obtain ⟨z, hz₁, hz₂⟩ := hjc (τ.base y') hy'reg
@@ -416,7 +416,7 @@ public theorem blowUp_nodalChartAt (hf : IsAtWorstNodalOfRelativeDimensionOne f)
       R' := c.R'
       π := c.π
       irreducible := hπ
-      U := pullback τ jc
+      U := Limits.pullback τ jc
       toX := pullback.fst τ jc ≫ h₁
       toModel := pullback.snd τ jc
       etale_toX := inferInstance

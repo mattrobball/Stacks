@@ -124,13 +124,15 @@ part of either conclusion is behind a `Nonempty`.
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The diagram of images of a cocone -/
 
@@ -319,11 +321,11 @@ private theorem exists_isClosed_of_isConstructible_subset {Y : Type*} [Topologic
 
 /-- The underlying space of a Noetherian scheme is spectral. -/
 private theorem spectralSpace_of_isNoetherian (B : BigEtaleSite.{u}) (X : B.Scheme)
-    [IsNoetherian X.obj] : SpectralSpace X.obj := by
-  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : IsNoetherian X.obj)
-  let : IsLocallyNoetherian X.obj := hNoeth.1
+    [AlgebraicGeometry.IsNoetherian X.obj] : SpectralSpace X.obj := by
+  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : AlgebraicGeometry.IsNoetherian X.obj)
+  let : AlgebraicGeometry.IsLocallyNoetherian X.obj := hNoeth.1
   let : CompactSpace X.obj := hNoeth.2
-  let : QuasiSeparatedSpace X.obj := IsLocallyNoetherian.quasiSeparatedSpace
+  let : QuasiSeparatedSpace X.obj := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   let : TopologicalSpace.NoetherianSpace X.obj := inferInstance
   exact { toT0Space := inferInstance
           toCompactSpace := inferInstance
@@ -378,7 +380,7 @@ Stacks 0903 puts its closure inside `E` as well, and the closure is the required
 Part (1) without the hypothesis is
 `exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_support_of_torsion`. -/
 public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_support
-    [IsNoetherian X.obj]
+    [AlgebraicGeometry.IsNoetherian X.obj]
     (h03SA : TorsionAbelianSheavesAreFilteredColimitsOfConstructibles B X)
     (E : Set X.obj) (hE : StableUnderSpecialization E)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
@@ -459,7 +461,7 @@ assumes nothing. -/
   Stacks 09BH (3), Stacks 09YS (3), Stacks 0903, Stacks 095E, Stacks 09YR and \
   Stacks 03RZ (3) are all discharged from the library"]
 public theorem exists_isFilteredColimit_isConstructibleModuleSheaf_isClosed_support
-    [IsNoetherian X.obj]
+    [AlgebraicGeometry.IsNoetherian X.obj]
     (E : Set X.obj) (hE : StableUnderSpecialization E)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hsupp : supportModuleSheaf B X Λ F ⊆ E) :
@@ -490,3 +492,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

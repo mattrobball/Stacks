@@ -56,9 +56,10 @@ and the resulting `Λ_r`-algebras are read back over `Λ`.
 * [Stacks Project, Tag 07WX](https://stacks.math.columbia.edu/tag/07WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -149,7 +150,7 @@ theorem exists_isVersalRingAt_fieldExtension_of_finite
     D.B D.hS iΛ D.𝒳.val.val.p xₗ hxₗ D.𝒳.val.property).cofibered
   obtain ⟨A', f, hloc, hres, hsmooth, ξ', hξ'A, hξ'⟩ :=
     Deformation.exists_versal_formalObject_changeOfFields.{u, u, u, u} T C₀.projection hp₀ ξ hξ
-  have hp : D.𝒳.val.val.p.IsFiberedInGroupoids := D.𝒳.val.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids D.𝒳.val.val.p) := D.𝒳.val.property
   have hη : D.𝒳.val.val.p.IsCartesian (D.𝒳.val.val.p.map η) η :=
     (hp.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian
   let Fn := Deformation.Artin.Site.changeOfFieldFunctor T iΛ D.B D.hS D.𝒳.val.val.p
@@ -292,3 +293,4 @@ theorem exists_isVersalRingAt_fieldExtension
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

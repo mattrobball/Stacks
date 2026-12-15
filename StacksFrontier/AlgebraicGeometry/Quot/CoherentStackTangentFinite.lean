@@ -26,11 +26,12 @@ bounds the tangent space of `𝓕_{Coh_{X/Y}, k, x₀}`.
 * `AlgebraicGeometry.Space.CoherentSituation.finiteDimensional_tangentModuleAt_cohDef_uLift`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe u
 
@@ -45,22 +46,23 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar 
   Module.isCentralScalar_oppositeOfCommSemiring k V
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 include hx₀ in
 /-- **`X₀ = X ×_Y Spec k` is locally Noetherian.** -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_basePoint :
-    HasEtaleLocalProperty B S hS (D.space x₀.T).obj (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+    HasEtaleLocalProperty B S hS (D.space x₀.T).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_toScheme_eq (D.space x₀.T) (D.projection x₀.T)
     x₀.properSupport.choose (D.toScheme_basePoint (k := k) iΛ x₀ hx₀)
 
@@ -69,7 +71,7 @@ include hx₀ in
 theorem isCoherent_basePoint : IsCoherent B S hS (D.space x₀.T).obj (D.space
     x₀.T).property x₀.F := by
   have : Fact (HasEtaleLocalProperty B S hS (D.space x₀.T).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨D.hasEtaleLocalProperty_isLocallyNoetherian_basePoint iΛ x₀ hx₀⟩
   exact (isCoherent_iff_isFinitePresentationOnSite B S hS _ _ x₀.F).2 x₀.finitePresentation
 
@@ -87,12 +89,12 @@ theorem finiteDimensional_ext_one_and_hom_basePoint :
 
 /-- **Stacks 08W8, the tangent space.** The tangent module of `𝓕_{Coh_{X/Y}, k, x₀}` at the
 rank-one module is finite-dimensional. -/
-theorem finiteDimensional_tangentModuleAt_cohDef_uLift [IsLocallyNoetherian S]
+theorem finiteDimensional_tangentModuleAt_cohDef_uLift [AlgebraicGeometry.IsLocallyNoetherian S]
     (hlfp : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj)) [Module.Finite Λ k]
     (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
     (hfinite : AlgebraicGeometry.LocallyOfFiniteType
-        (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      AlgebraicGeometry.QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (h𝓕 : IsDeformationCategory.{u, u, u} (D.cohDef iΛ x₀ hx₀).projection) :
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u}
       (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection) h𝓕
@@ -119,3 +121,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

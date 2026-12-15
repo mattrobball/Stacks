@@ -284,24 +284,24 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- Extending the scalars of the geometric stalk map of a morphism that is injective on sections
 along the ring isomorphism `pointStalkRingEquiv` gives an injective map. -/
-private theorem injective_extendScalars_moduleStalkLargeMap (xbar : GeometricPoint B S hS X.obj)
-    {F₁ F₂ : Modules.{u, m} B S hS X.obj X.property} (f : F₁ ⟶ F₂)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.injective_extendScalars_moduleStalkLargeMap (xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    {F₁ F₂ : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property} (f : F₁ ⟶ F₂)
     (hf : ∀ U, Function.Injective (f.val.app U).hom) :
     Function.Injective (((ModuleCat.extendScalars
-      (pointStalkRingEquiv B S hS X xbar).toRingHom).map
-        (Stacks.moduleStalkLargeMap (etaleSitePoint B S hS X.obj xbar X.property)
-          (smallEtaleRingedTopos B S hS X).O f)).hom) := by
-  let p := etaleSitePoint B S hS X.obj xbar X.property
-  let O := (smallEtaleRingedTopos B S hS X).O
-  let e := pointStalkRingEquiv B S hS X xbar
-  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar).toRingHom).map
+        (Stacks.moduleStalkLargeMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O f)).hom) := by
+  let p := Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property
+  let O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+  let e := Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar
+  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
     e.toRingHom.toAlgebra
-  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
+  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
     RingHom.Flat.of_bijective e.bijective
   exact Module.Flat.lTensor_preserves_injective_linearMap _
     (Stacks.injective_moduleStalkLargeMap p O f hf)
@@ -310,45 +310,45 @@ private theorem injective_extendScalars_moduleStalkLargeMap (xbar : GeometricPoi
 algebraic space, every weakly associated point of the first module is weakly associated to the
 middle module. -/
 @[stacks 0CTZ "subsheaf"]
-theorem weaklyAssociatedPoints_subset_of_shortExact
-    (σ : ShortComplex (Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
-    weaklyAssociatedPoints B S hS X σ.X₁ ⊆ weaklyAssociatedPoints B S hS X σ.X₂ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints_subset_of_shortExact
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
+    Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints B S hS X σ.X₁ ⊆ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints B S hS X σ.X₂ := by
   rintro x ⟨xbar, hxbar, hweak⟩
   refine ⟨xbar, hxbar, ?_⟩
   have : Mono σ.f := hσ.mono_f
   have : Mono σ.f.val := (SheafOfModules.forget _).map_mono σ.f
-  exact Module.weaklyAssociatedPrimes_subset_of_injective
-    (injective_extendScalars_moduleStalkLargeMap B S hS X xbar σ.f
+  exact Stacks.Module.weaklyAssociatedPrimes_subset_of_injective
+    (Stacks.AlgebraicGeometry.Space.injective_extendScalars_moduleStalkLargeMap B S hS X xbar σ.f
       (fun U => PresheafOfModules.injective_of_mono σ.f.val U)) hweak
 
 /-- **Stacks 0CTZ, second inclusion.** In a short exact sequence of `𝒪_X`-modules on an
 algebraic space, every weakly associated point of the middle module is weakly associated to one
 of the outer modules. -/
 @[stacks 0CTZ "middle_term"]
-theorem weaklyAssociatedPoints_subset_union_of_shortExact
-    [Balanced (Modules.{u, m} B S hS X.obj X.property)]
-    (σ : ShortComplex (Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
-    weaklyAssociatedPoints B S hS X σ.X₂ ⊆
-      weaklyAssociatedPoints B S hS X σ.X₁ ∪ weaklyAssociatedPoints B S hS X σ.X₃ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints_subset_union_of_shortExact
+    [CategoryTheory.Balanced (Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property)]
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
+    Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints B S hS X σ.X₂ ⊆
+      Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints B S hS X σ.X₁ ∪ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPoints B S hS X σ.X₃ := by
   rintro x ⟨xbar, hxbar, hweak⟩
-  let p := etaleSitePoint B S hS X.obj xbar X.property
-  let O := (smallEtaleRingedTopos B S hS X).O
-  let e := pointStalkRingEquiv B S hS X xbar
+  let p := Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property
+  let O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+  let e := Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar
   let φ := Stacks.moduleStalkLargeMap p O σ.f
   let ψ := Stacks.moduleStalkLargeMap p O σ.g
   have hexact := Stacks.exact_moduleStalkLargeMap p O σ.f σ.g
-    (SheafOfModules.exact_val_app_of_shortExact hσ :
+    (Stacks.SheafOfModules.exact_val_app_of_shortExact hσ :
       ∀ U, Function.Exact (σ.f.val.app U).hom (σ.g.val.app U).hom)
-  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
+  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
     e.toRingHom.toAlgebra
-  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
+  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
     RingHom.Flat.of_bijective e.bijective
   have hgexact : Function.Exact (((ModuleCat.extendScalars e.toRingHom).map φ).hom)
       (((ModuleCat.extendScalars e.toRingHom).map ψ).hom) :=
-    Module.Flat.lTensor_exact ↑(etaleLocalRing B S hS X.obj xbar) hexact
-  have hginj := injective_extendScalars_moduleStalkLargeMap B S hS X xbar σ.f
-    (SheafOfModules.injective_f_val_app_of_shortExact hσ)
-  rcases Module.weaklyAssociatedPrimes_subset_union_of_exact hginj hgexact hweak with h₁ | h₃
+    Module.Flat.lTensor_exact ↑(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) hexact
+  have hginj := Stacks.AlgebraicGeometry.Space.injective_extendScalars_moduleStalkLargeMap B S hS X xbar σ.f
+    (Stacks.SheafOfModules.injective_f_val_app_of_shortExact hσ)
+  rcases Stacks.Module.weaklyAssociatedPrimes_subset_union_of_exact hginj hgexact hweak with h₁ | h₃
   · exact Or.inl ⟨xbar, hxbar, h₁⟩
   · exact Or.inr ⟨xbar, hxbar, h₃⟩
 

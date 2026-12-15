@@ -173,7 +173,7 @@ theorem noetherianSpace_of_isProper (f : X ⟶ Spec (.of k)) [IsProper f] :
     NoetherianSpace X := by
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   infer_instance
 
 /-- If `X` is proper over a field, then every fibre of the canonical morphism

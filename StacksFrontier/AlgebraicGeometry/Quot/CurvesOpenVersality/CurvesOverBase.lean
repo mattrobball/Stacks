@@ -50,11 +50,12 @@ pullback squares, and the first of the properties of morphisms preserved by relo
 étale charts (presheaf properties, quasi-compactness, separatedness).
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -190,7 +191,7 @@ private noncomputable def curveOverS_spaceFamily_arrowIso
     (S : Scheme.{u}) (hS : B.Contains S)
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
-    Arrow.mk ((OverShriek.relocalizePresheafFunctor
+    Arrow.mk ((CategoryTheory.OverShriek.relocalizePresheafFunctor
       ((B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)) :
         B.obj hS ⟶ B.obj hZ)).map
         (curveOverS_spaceFamily B hZ S hS X).hom) ≅
@@ -216,13 +217,13 @@ private noncomputable def curveOverS_asProperFlat
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   let e := curveOverS_spaceFamily_arrowIso B hZ S hS X
   have hfpR : AlgebraicGeometry.Space.IsFinitePresentation B integerBase hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     finitePresentation_of_arrowIso B integerBase hZ e
       X.left.finitePresentation
   have hfp : AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom :=
     finitePresentation_of_relocalize B S integerBase hS hZ g f hfpR
   have hflatR : Space.IsFlat B integerBase hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     holdsOnEveryEtaleChart_of_arrowIso B integerBase hZ
       (@Flat : MorphismProperty Scheme.{u}) e X.left.flat
   have hflat : Space.IsFlat B S hS f.hom :=
@@ -232,7 +233,7 @@ private noncomputable def curveOverS_asProperFlat
         C.left.obj C.left.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S integerBase hS hZ g
         (schemeSpace_ C.right).obj (schemeSpace_ C.right).property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     proper_of_arrowIso B integerBase hZ _ _
       X.left.total.property (schemeSpace_ X.left.base).property
       e X.left.proper
@@ -254,7 +255,7 @@ private theorem curveOverS_relativeDimensionLE
   let C := curveOverS_spaceFamily B hZ S hS X
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   have hR : Space.HasRelativeDimensionLE 1 B integerBase hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     relativeDimensionLE_of_arrowIso B integerBase hZ
       (curveOverS_spaceFamily_arrowIso B hZ S hS X)
       X.left.relativeDimensionLE
@@ -605,27 +606,27 @@ private noncomputable def curveOverS_toProperFlatCurves
 
 private theorem relocalize_faithful
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U) :
-    (OverShriek.relocalizePresheafFunctor g).Faithful := by
-  let F := OverShriek.presheafFunctorToOver (U := V)
-  let G := OverShriek.presheafFunctorToOver (U := U)
-  let : (OverShriek.presheafFunctorToOver (U := V)).IsEquivalence :=
-    (OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
-  let : (OverShriek.presheafFunctorToOver (U := U)).IsEquivalence :=
-    (OverShriek.presheafEquivalence (U := U)).isEquivalence_functor
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).Faithful := by
+  let F := CategoryTheory.OverShriek.presheafFunctorToOver (U := V)
+  let G := CategoryTheory.OverShriek.presheafFunctorToOver (U := U)
+  let : (CategoryTheory.OverShriek.presheafFunctorToOver (U := V)).IsEquivalence :=
+    (CategoryTheory.OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
+  let : (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)).IsEquivalence :=
+    (CategoryTheory.OverShriek.presheafEquivalence (U := U)).isEquivalence_functor
   let : (Over.map (yoneda.map g)).Faithful := ⟨by
     intro X Y f f' h
     have hh := congrArg (fun k => k.left) h
     exact Over.OverMorphism.ext hh⟩
-  exact Functor.Faithful.of_comp_iso (OverShriek.relocalizePresheafFunctorToOverIso g)
+  exact Functor.Faithful.of_comp_iso (CategoryTheory.OverShriek.relocalizePresheafFunctorToOverIso g)
 
 attribute [local instance] relocalize_faithful
 
 private theorem relocalizedChartMap_fac'
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u} {T : Over U}
-    (f : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) :
+    (f : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :
     (relocalizedYonedaIso g (relocalizedChartBase g f)).hom ≫
-      (OverShriek.relocalizePresheafFunctor g).map (relocalizedChartMap g f) =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (relocalizedChartMap g f) =
         yoneda.map (relocalizedChartIso g f).hom ≫ f := by
   have hh := congrArg (fun k => yoneda.map (relocalizedChartIso g f).hom ≫ k)
     (relocalizedChartMap_fac g f)
@@ -635,10 +636,10 @@ private theorem relocalizedChartMap_fac'
 private noncomputable def relocalizedChartHom
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F G : (Over V)ᵒᵖ ⥤ Type u} (f : F ⟶ G) {T T' : Over U}
-    (a : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F)
-    (b : yoneda.obj T' ⟶ (OverShriek.relocalizePresheafFunctor g).obj G)
+    (a : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+    (b : yoneda.obj T' ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G)
     (h : T ⟶ T')
-    (hw : yoneda.map h ≫ b = a ≫ (OverShriek.relocalizePresheafFunctor g).map f) :
+    (hw : yoneda.map h ≫ b = a ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) :
     relocalizedChartBase g a ⟶ relocalizedChartBase g b := by
   refine Over.homMk h.left ?_
   have hh := congrArg yonedaEquiv hw
@@ -648,13 +649,13 @@ private noncomputable def relocalizedChartHom
 private theorem relocalizedChartHom_comm
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F G : (Over V)ᵒᵖ ⥤ Type u} (f : F ⟶ G) {T T' : Over U}
-    (a : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F)
-    (b : yoneda.obj T' ⟶ (OverShriek.relocalizePresheafFunctor g).obj G)
+    (a : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+    (b : yoneda.obj T' ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G)
     (h : T ⟶ T')
-    (hw : yoneda.map h ≫ b = a ≫ (OverShriek.relocalizePresheafFunctor g).map f) :
+    (hw : yoneda.map h ≫ b = a ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) :
     yoneda.map (relocalizedChartHom g f a b h hw) ≫ relocalizedChartMap g b =
       relocalizedChartMap g a ≫ f := by
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let h' := relocalizedChartHom g f a b h hw
   have hb : (Over.map g).map h' ≫ (relocalizedChartIso g b).hom =
       (relocalizedChartIso g a).hom ≫ h := by
@@ -679,7 +680,7 @@ private theorem holdsOnEveryEtaleChart_relocalize
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.HoldsOnEveryEtaleChart B S hS P f.hom) :
     Space.HoldsOnEveryEtaleChart B S' hS' P
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
   intro U V a b h ha hb hw
   let U' := relocalizedChartBase g a
   let V' := relocalizedChartBase g b
@@ -706,8 +707,8 @@ private theorem presheaf_property_relocalize
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f) :
     (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf
-      ((OverShriek.relocalizePresheafFunctor g).map f) := by
-  let R := OverShriek.relocalizePresheafFunctor g
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) := by
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   apply MorphismProperty.relative.of_exists
   intro T a
   let U := relocalizedChartBase g a
@@ -746,9 +747,9 @@ private theorem quasiCompact_relocalize
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom) :
     AlgebraicGeometry.Space.IsQuasiCompact B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
   intro Z hZ hZqc a
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   obtain ⟨X, e, b, hb⟩ := exists_space_over_relocalized B S S' hS hS' g G Z hZ a
   have hXqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj :=
     (isQuasiCompact_relocalize_iff B S S' hS hS' g X).mp
@@ -774,8 +775,8 @@ private theorem separated_relocalize
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsSeparated B S hS f.hom) :
     AlgebraicGeometry.Space.IsSeparated B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
-  let R := OverShriek.relocalizePresheafFunctor g
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let Q := (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u})
     (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf
   let e := (IsPullback.of_hasPullback f.hom f.hom).map R |>.isoPullback
@@ -794,3 +795,4 @@ end CurvesVersality
 end AlgebraicGeometry
 
 end
+end Stacks

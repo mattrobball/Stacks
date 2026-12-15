@@ -120,10 +120,10 @@ It is the instance at `Z = O_X` of the identification of `RSheafHom(O_X, Z)` wit
 derived internal Hom out of the structure sheaf being the identity functor. This is the
 unitality input to the biduality map of Stacks 08DQ. -/
 abbrev derivedDualStructureSheafIso :
-    derivedDual Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) ≅
-      RingedSite.derivedStructureSheaf (ringedSite Rc) :=
-  RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
-    (RingedSite.derivedStructureSheaf (ringedSite Rc))
+    derivedDual Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ≅
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) :=
+  AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
 
 /-- **The canonical biduality map `K ⟶ (K^∨)^∨`** on a ringed space, for an arbitrary object `K`
 of `D(O_X)`.
@@ -141,8 +141,8 @@ def derivedBidualMap (K : DerivedCategory (StructureSheafModules Rc)) :
     K ⟶ derivedDual Rc (derivedDual Rc K) :=
   (λ_ K).inv ≫
     (((derivedTensor Rc).mapIso (derivedDualStructureSheafIso Rc).symm).app K).hom ≫
-      derivedSheafHomEvaluation Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc))
-        (RingedSite.derivedStructureSheaf (ringedSite Rc))
+      derivedSheafHomEvaluation Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
 
 /-- The biduality map is the left unitor, the trivialisation of `RSheafHom(O_X, O_X)` and the
 derived evaluation morphism of Stacks 0A8U, in that order. This pins the map down and is the
@@ -151,8 +151,8 @@ theorem derivedBidualMap_eq (K : DerivedCategory (StructureSheafModules Rc)) :
     derivedBidualMap Rc K =
       (λ_ K).inv ≫
         (((derivedTensor Rc).mapIso (derivedDualStructureSheafIso Rc).symm).app K).hom ≫
-          derivedSheafHomEvaluation Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc))
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+          derivedSheafHomEvaluation Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
   rfl
 
 variable [∀ V : Opens X, HasSheafify ((Opens.grothendieckTopology X).over V) AddCommGrpCat.{u}]
@@ -182,12 +182,12 @@ def derivedBidualIso (K : DerivedCategory (StructureSheafModules Rc))
   -- `RingedSite.derivedInternalHomOfBifunctor` are unfolded, which instance search does not do.
   -- So the instance is handed to `asIso` rather than searched for.
   haveI h := derivedSheafHomEvaluation_isIso_of_isPerfect Rc K
-    (RingedSite.derivedStructureSheaf (ringedSite Rc))
-    (RingedSite.derivedStructureSheaf (ringedSite Rc)) hK
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) hK
   (λ_ K).symm ≪≫ ((derivedTensor Rc).mapIso (derivedDualStructureSheafIso Rc).symm).app K ≪≫
     @asIso _ _ _ _ (derivedSheafHomEvaluation Rc K
-      (RingedSite.derivedStructureSheaf (ringedSite Rc))
-      (RingedSite.derivedStructureSheaf (ringedSite Rc))) h
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) h
 
 /-- The isomorphism `derivedBidualIso` is carried by the canonical map `derivedBidualMap`. -/
 @[sga "6 I 7.2" "special case"]

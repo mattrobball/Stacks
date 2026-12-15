@@ -119,11 +119,11 @@ variable {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
 `M`.** Over an affine base the relative homogeneous spectrum is the `Proj` of its graded ring of
 global sections, and that ring is `Sym_R(M)`. -/
 def projectiveBundleIsoProjectiveSpaceOfModule :
-    (projectiveBundle M).scheme ≅ projectiveSpaceOfModule R M :=
+    (projectiveBundle M).scheme ≅ AlgebraicGeometry.projectiveSpaceOfModule R M :=
   haveI : IsIso (Proj.map (gradedGlobalSectionsHom M)
       (Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id
         (gradedGlobalSectionsHom_comp_inv M))) :=
-    Proj.isIso_map _
+    AlgebraicGeometry.Proj.isIso_map _
       (Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id
         (gradedGlobalSectionsInv_comp_hom M))
       (gradedGlobalSectionsInv_comp_hom M) (gradedGlobalSectionsHom_comp_inv M)
@@ -189,7 +189,7 @@ identification over `Spec R`.** The structure morphism of
 to its base. -/
 theorem projectiveBundleIsoProjectiveSpaceOfModule_hom_toSpec :
     (projectiveBundleIsoProjectiveSpaceOfModule M).hom ≫
-        projectiveSpaceOfModuleToSpec R M =
+        AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M =
       projectiveBundleToBase M := by
   have hS : IsAffineOpen (⊤ : (Spec R).Opens) := isAffineOpen_top (Spec R)
   have hiso : (projectiveBundleIsoProjectiveSpaceOfModule M).hom =
@@ -204,11 +204,11 @@ theorem projectiveBundleIsoProjectiveSpaceOfModule_hom_toSpec :
   have hL : Proj.map (gradedGlobalSectionsHom M)
           (Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id
             (gradedGlobalSectionsHom_comp_inv M)) ≫
-        projectiveSpaceOfModuleToSpec R M =
+        AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M =
       Proj.toSpecZero ((symSheafGradedAlgebra M).grading (⊤ : (Spec R).Opens)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R (SymPow.symmetricPower 0 R M)) ≫
           CommRingCat.ofHom (gradedGlobalSectionsHom M).gradedZeroRingHom) := by
-    rw [projectiveSpaceOfModuleToSpec, ← Category.assoc, Proj.map_toSpecZero,
+    rw [AlgebraicGeometry.projectiveSpaceOfModuleToSpec, ← Category.assoc, AlgebraicGeometry.Proj.map_toSpecZero,
       Category.assoc, ← Spec.map_comp]
   have hR : projInclusionToOpen (symSheafGradedAlgebra M) (⊤ : (Spec R).Opens) hS ≫
         (⊤ : (Spec R).Opens).ι =
@@ -280,9 +280,9 @@ theorem gradedSectionsMvPolynomialInv_comp_hom :
 `n`-space.** This is Tag 01OE for an affine base; see the `Not done here` section of this file
 for what the arbitrary-base case still needs. -/
 def projectiveBundleIsoProjectiveSpaceOverRing :
-    (projectiveBundle M).scheme ≅ projectiveSpaceOverRing n R :=
+    (projectiveBundle M).scheme ≅ AlgebraicGeometry.projectiveSpaceOverRing n R :=
   projectiveBundleIsoProjectiveSpaceOfModule M ≪≫
-    projectiveSpaceOfModuleIsoProjMvPolynomial b ≪≫
+    AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial b ≪≫
     (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison R n).iso.symm
 
 end Basis

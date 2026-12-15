@@ -60,10 +60,10 @@ comparison identity `h` is untouched, and its frontier remains
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
 open Stacks.DerivedHom.ScalarTransportedInternalHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -123,8 +123,8 @@ public theorem derivedExtensionScalarsAdjunction_unit_comp_scalarLiftTransport :
           (ModuleCat.restrictScalars.{max uR uA uM, uR,
             uA} f).mapDerivedCategoryFactors.hom.app CZ =
       DerivedCategory.Q.map
-        (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app L ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).unit.app L ≫
           ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map (scalarLiftCounitInv.{uA, max uR uA uM} A YP)) := by
   intro F comparison hF L adj S U YP ZZ CZ
@@ -252,15 +252,15 @@ public theorem scalarLiftExtendTransposeValue :
   have hs8 := derivedExtensionScalarsAdjunction_unit_comp_scalarLiftTransport.{uR, uA, uM}
     f F comparison L
   have hs9 := scalarEquivalence_functor_map_Q_map_comp_scalarLiftQObjIso.{uR, max uR uA uM} R
-    (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app L ≫
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+        (ComplexShape.up ℤ))).unit.app L ≫
       ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
         (ComplexShape.up ℤ)).map (scalarLiftCounitInv.{uA, max uR uA uM} A YP))
   have hfin : DerivedCategory.Q.map (((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app L ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+              (ComplexShape.up ℤ))).unit.app L ≫
             ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
               (ComplexShape.up ℤ)).map (scalarLiftCounitInv.{uA, max uR uA uM} A YP))) ≫
         DerivedCategory.Q.map (scalarRestrictionChainComparison.{uR, uA, uM} f ZZ) =
@@ -306,8 +306,8 @@ public theorem liftedExtensionUnit_comp_alphaB_eq
         (ComplexShape.up ℤ)).obj L)
     ∀ (c₀ : ((ModuleCat.extendScalars.{max uR uA uM, max uR uA uM,
           max uR uA uM} f').mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀ ⟶ ZZ)
-      (_hc₀ : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K₀ ≫
+      (_hc₀ : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+              (ComplexShape.up ℤ))).unit.app K₀ ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ)).map c₀ =
         (scalarLiftExtendUnitChain.{uR, uA, uM} f L :
@@ -323,7 +323,7 @@ public theorem liftedExtensionUnit_comp_alphaB_eq
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).obj ZZ) := by
   intro f' T K₀ ZZ c₀ hc₀
-  refine (Adjunction.unit_comp_map_comp_iso_hom_eq
+  refine (CategoryTheory.Adjunction.unit_comp_map_comp_iso_hom_eq
       (@derivedExtensionScalarsAdjunction _ _ _ _ f' (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _) T.B T.alphaB T.isLeftDerivedB)
       ((ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.app ZZ)
@@ -399,8 +399,8 @@ public theorem derivedExtensionScalarsLiftIso_hom_app_comp_comparison :
       (ComplexShape.up ℤ)).obj YP
     ∀ (c₀ : ((ModuleCat.extendScalars.{max uR uA uM, max uR uA uM,
           max uR uA uM} f').mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀ ⟶ ZZ)
-      (_hc₀ : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K₀ ≫
+      (_hc₀ : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+              (ComplexShape.up ℤ))).unit.app K₀ ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ)).map c₀ =
         (scalarLiftExtendUnitChain.{uR, uA, uM} f L :
@@ -414,11 +414,11 @@ public theorem derivedExtensionScalarsLiftIso_hom_app_comp_comparison :
   intro F comparison hF L f' adj E S U V T adj' δ eF K₀ YP ZZ c₀ hc₀
   have := hF
   have := T.isLeftDerivedB
-  have hA := Adjunction.unit_comp_map_leftAdjointUniq_comp_ofNatIsoRight_hom_app_iso_comp
+  have hA := CategoryTheory.Adjunction.unit_comp_map_leftAdjointUniq_comp_ofNatIsoRight_hom_app_iso_comp
     E S adj' adj δ (DerivedCategory.Q.obj L) (scalarLiftQObjIso.{uR, max uR uA uM} R L)
     (DerivedCategory.Q.obj ZZ) (S.functor.map (comparison.app L) ≫
       (scalarLiftQObjIso.{uA, max uR uA uM} A YP).hom) _ rfl
-  exact Adjunction.eq_comp_of_transpose_value adj' E.functor
+  exact CategoryTheory.Adjunction.eq_comp_of_transpose_value adj' E.functor
     (scalarLiftQObjIso.{uR, max uR uA uM} R L)
     ((ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.app ZZ)
     hA (scalarLiftExtendTransposeValue.{uR, uA, uM} f F comparison L)
@@ -501,8 +501,8 @@ public theorem derivedExtensionScalarsLiftIso_hom_app_comp_comparison_eq :
       (ComplexShape.up ℤ)).obj YP
     ∀ (c₀ : ((ModuleCat.extendScalars.{max uR uA uM, max uR uA uM,
           max uR uA uM} f').mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀ ⟶ ZZ)
-      (_hc₀ : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K₀ ≫
+      (_hc₀ : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+              (ComplexShape.up ℤ))).unit.app K₀ ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ)).map c₀ =
         (scalarLiftExtendUnitChain.{uR, uA, uM} f L :
@@ -583,8 +583,8 @@ public theorem derivedExtensionScalarsLiftIso_hom_app_of_kFlat
       isIso_comparison_app_of_kFlat.{uR, uA, uM} f F comparison L hL
     ∀ (c₀ : ((ModuleCat.extendScalars.{max uR uA uM, max uR uA uM,
           max uR uA uM} f').mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀ ⟶ ZZ)
-      (_hc₀ : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K₀ ≫
+      (_hc₀ : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+              (ComplexShape.up ℤ))).unit.app K₀ ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ)).map c₀ =
         (scalarLiftExtendUnitChain.{uR, uA, uM} f L :
@@ -594,7 +594,7 @@ public theorem derivedExtensionScalarsLiftIso_hom_app_of_kFlat
       ((T.B.map (scalarLiftQObjIso.{uR, max uR uA uM} R L).hom ≫
               (T.alphaB.app K₀ ≫ DerivedCategory.Q.map c₀)) ≫
           (scalarLiftQObjIso.{uA, max uR uA uM} A YP).inv) ≫
-        S.functor.map (inv (comparison.app L)) := by
+        S.functor.map (CategoryTheory.inv (comparison.app L)) := by
   intro F comparison hF f' adj E S U V T adj' δ eF K₀ YP ZZ c₀ hc₀
   have := hF
   have : IsIso (comparison.app L) :=

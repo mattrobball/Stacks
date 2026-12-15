@@ -38,6 +38,7 @@ splits their cohomology by idempotents; these local splittings glue.
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_additive
 attribute [local instance]
@@ -45,7 +46,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
@@ -64,7 +65,7 @@ variable {X : RingedSite.{u, u, u}} [HasSheafify X.J AddCommGrpCat.{u}]
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Over `V`, the complexes `E` and `E'` have strictly perfect models. -/
-def GoodModels (E E' : CochainComplex (Mod X.O) ℤ) (V : X.C) : Prop :=
+def GoodModels (E E' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ) (V : X.C) : Prop :=
   ∃ (P P' : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) ℤ),
     IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) P ∧
@@ -85,7 +86,7 @@ instance overMap_preservesHomology' {V W : X.C} (a : W ⟶ V) :
 private theorem exists_strictlyPerfect_model_restr {X : RingedSite.{u, u, u}}
     [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
     [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {E : CochainComplex (Mod X.O) ℤ} {V W : X.C} (a : W ⟶ V) {P : CochainComplex
+    {E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ} {V W : X.C} (a : W ⟶ V) {P : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) ℤ}
     (hP : IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) P)
     (q : P ⟶ X.restrictComplex E V) [QuasiIso q] :
@@ -98,7 +99,7 @@ private theorem exists_strictlyPerfect_model_restr {X : RingedSite.{u, u, u}}
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- If `E` and `E'` have strictly perfect models over `V`, they have them over any `V₀ ⟶ V`. -/
-theorem GoodModels.map {E E' : CochainComplex (Mod X.O) ℤ} {V : X.C} (h : GoodModels E E' V)
+theorem GoodModels.map {E E' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ} {V : X.C} (h : GoodModels E E' V)
     {V₀ : X.C} (a : V₀ ⟶ V) : GoodModels E E' V₀ := by
   obtain ⟨P, P', hP, hP', ⟨q, hq⟩, ⟨q', hq'⟩⟩ := h
   obtain ⟨R, hR, r⟩ := exists_strictlyPerfect_model_restr a hP q
@@ -106,13 +107,13 @@ theorem GoodModels.map {E E' : CochainComplex (Mod X.O) ℤ} {V : X.C} (h : Good
   exact ⟨R, R', hR, hR', r, r'⟩
 
 /-- The sieve of arrows over whose source two complexes have strictly perfect models. -/
-def goodModelsSieve (E E' : CochainComplex (Mod X.O) ℤ) (U : X.C) : Sieve U where
+def goodModelsSieve (E E' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ) (U : X.C) : Sieve U where
   arrows V _ := GoodModels E E' V
   downward_closed h a := h.map a
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Two perfect complexes have strictly perfect models on a covering of every object. -/
-theorem goodModelsSieve_mem {E E' : CochainComplex (Mod X.O) ℤ} (hE : X.IsPerfectComplex E)
+theorem goodModelsSieve_mem {E E' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ} (hE : X.IsPerfectComplex E)
     (hE' : X.IsPerfectComplex E') (U : X.C) : goodModelsSieve E E' U ∈ X.J U := by
   obtain ⟨S, hS, hd⟩ := hE U
   obtain ⟨S', hS', hd'⟩ := hE' U
@@ -126,16 +127,16 @@ theorem goodModelsSieve_mem {E E' : CochainComplex (Mod X.O) ℤ} (hE : X.IsPerf
 
 section Local
 
-variable [HasDerivedCategory.{d} (Mod X.O)]
+variable [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- An isomorphism in `D(O)` between the images of two complexes, restricted to the localized site
 over `V`. -/
-def restrictDerivedIso (V : X.C) {A B : CochainComplex (Mod X.O) ℤ}
+def restrictDerivedIso (V : X.C) {A B : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ}
     (e : DerivedCategory.Q.obj A ≅ DerivedCategory.Q.obj B) :
-    letI : HasDerivedCategory (Mod (X.over V).O) := HasDerivedCategory.standard _
+    letI : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.over V).O) := HasDerivedCategory.standard _
     DerivedCategory.Q.obj ((ovF X V).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj A) ≅
       DerivedCategory.Q.obj ((ovF X V).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj B) :=
-  letI : HasDerivedCategory (Mod (X.over V).O) := HasDerivedCategory.standard _
+  letI : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.over V).O) := HasDerivedCategory.standard _
   haveI : PreservesFiniteLimits (ovF X V) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
       (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) V
@@ -147,7 +148,7 @@ def restrictDerivedIso (V : X.C) {A B : CochainComplex (Mod X.O) ℤ}
 
 /-- **Over an object with strictly perfect models, the derived pairing gives paired splittings
 on a covering.** -/
-theorem pairedPresieve_mem_of_goodModels {E E' Mc Nc : CochainComplex (Mod X.O) ℤ}
+theorem pairedPresieve_mem_of_goodModels {E E' Mc Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ}
     (hMc : KFlat X.O Mc) (hNc : KFlat X.O Nc)
     (αE : DerivedCategory.Q.obj E ≅ DerivedCategory.Q.obj Mc)
     (αE' : DerivedCategory.Q.obj E' ≅ DerivedCategory.Q.obj Nc)
@@ -155,9 +156,9 @@ theorem pairedPresieve_mem_of_goodModels {E E' Mc Nc : CochainComplex (Mod X.O) 
       DerivedCategory.Q.obj (X.structureSheafComplex))
     {V : X.C} (hV : GoodModels E E' V) : Sieve.generate (pairedPresieve E E' V) ∈ X.J V := by
   obtain ⟨P, P', hP, hP', ⟨q, hq⟩, ⟨q', hq'⟩⟩ := hV
-  let : HasDerivedCategory (Mod (X.over V).O) := HasDerivedCategory.standard _
-  let PY : CochainComplex (Mod (X.over V).O) ℤ := P
-  let PY' : CochainComplex (Mod (X.over V).O) ℤ := P'
+  let : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.over V).O) := HasDerivedCategory.standard _
+  let PY : CochainComplex (SheafOfModules.DerivedMonoidal.Mod (X.over V).O) ℤ := P
+  let PY' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod (X.over V).O) ℤ := P'
   have hPY : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (X.over V).O) PY := hP
   have hPY' : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (X.over V).O) PY' := hP'
   let qY : PY ⟶ restrictMod E V := q
@@ -203,7 +204,7 @@ theorem pairedPresieve_mem_of_goodModels {E E' Mc Nc : CochainComplex (Mod X.O) 
 perfect objects of `D(O)` with `M ⊗^L N ≅ O`. Then `M` admits a locally finite direct product
 decomposition `O = ∏ O_n` of the structure sheaf together with invertible `O_n`-modules `ℋ^n`
 such that `M = ⨁ ℋ^n[-n]`. -/
-theorem hasInvertibleModuleDecomposition_of_tensorIsoUnit (M N : DerivedCategory (Mod X.O))
+theorem hasInvertibleModuleDecomposition_of_tensorIsoUnit (M N : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O))
     (e : letI := derivedMonoidal X.O; M ⊗ N ≅ 𝟙_ _) (hM : X.IsPerfect M) (hN : X.IsPerfect N) :
     HasInvertibleModuleDecomposition X M := by
   let := derivedMonoidal X.O
@@ -236,3 +237,4 @@ end Local
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

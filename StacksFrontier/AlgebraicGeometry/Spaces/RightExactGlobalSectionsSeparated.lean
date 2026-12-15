@@ -91,17 +91,19 @@ separated (Stacks 07V5).
 * [Stacks Project, Tag 07U5](https://stacks.math.columbia.edu/tag/07U5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed points above a closed point of a scheme of the site -/
 
@@ -109,17 +111,17 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 of `W` with algebraic residue field extension, and let `j ≫ v = q ≫ b` with `q : Z ⟶ Spec K`
 étale. Then the image under `j` of every point of `Z` is a closed point of `V`. -/
 private theorem isClosed_singleton_image_of_etale_of_isAlgebraic_residueFieldMap
-    {W : Scheme.{u}} {K : Type u} [Field K] {Z V : Scheme.{u}}
-    (b : Spec (CommRingCat.of K) ⟶ W) (q : Z ⟶ Spec (CommRingCat.of K)) (j : Z ⟶ V)
-    (v : V ⟶ W) (hq : Etale q) (hcomm : j ≫ v = q ≫ b) (z : Z)
+    {W : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] {Z V : AlgebraicGeometry.Scheme.{u}}
+    (b : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ W) (q : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (j : Z ⟶ V)
+    (v : V ⟶ W) (hq : AlgebraicGeometry.Etale q) (hcomm : j ≫ v = q ≫ b) (z : Z)
     (hclosed : IsClosed ({b (IsLocalRing.closedPoint K)} : Set W))
     (halg : letI := (b.residueFieldMap (IsLocalRing.closedPoint K)).hom.toAlgebra
       Algebra.IsAlgebraic (W.residueField (b (IsLocalRing.closedPoint K)))
-        ((Spec (CommRingCat.of K)).residueField (IsLocalRing.closedPoint K))) :
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (IsLocalRing.closedPoint K))) :
     IsClosed ({j z} : Set V) := by
   have := hq
   have hqz : q z = IsLocalRing.closedPoint K :=
-    Subsingleton.elim (α := Spec (CommRingCat.of K)) _ _
+    Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of K)) _ _
   have hbase : v (j z) = b (IsLocalRing.closedPoint K) := by
     have hpt := congrArg (fun k : Z ⟶ W ↦ k z) hcomm
     change v (j z) = b (q z) at hpt
@@ -153,7 +155,7 @@ private theorem isClosed_singleton_pointsToScheme_of_isAlgebraic_residueFieldMap
           (IsLocalRing.closedPoint p.carrier)))
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (a : points B S hS (yoneda.obj U))
     (ha : pointsMap B S hS (yoneda.obj U) φ a = p.class B S hS X) :
@@ -161,7 +163,7 @@ private theorem isClosed_singleton_pointsToScheme_of_isAlgebraic_residueFieldMap
       Set ((BigFppfOver.toScheme B S hS).obj U)) := by
   obtain ⟨T', m, j, hmEtale, hpb⟩ :
       ∃ (T' : BigFppfOver B S hS) (m : T' ⟶ p.siteObject) (j : T' ⟶ U),
-        Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
         IsPullback (yoneda.map j) (yoneda.map m) φ (fieldMorphism B S hS X p) := by
     have hrep : yoneda.relativelyRepresentable φ :=
       (Functor.relativelyRepresentable.diag_iff (F := yoneda) (X := X)).1
@@ -233,7 +235,7 @@ theorem isClosed_singleton_class_of_isAlgebraic_residueFieldMap
   rw [← ha, haa', ha']
 
 /-- The residue field extension of the identity is algebraic. -/
-private theorem isAlgebraic_residueFieldMap_id (Y : Scheme.{u}) (y : Y) :
+private theorem isAlgebraic_residueFieldMap_id (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) :
     letI := ((𝟙 Y : Y ⟶ Y).residueFieldMap y).hom.toAlgebra
     Algebra.IsAlgebraic (Y.residueField ((𝟙 Y : Y ⟶ Y) y)) (Y.residueField y) := by
   let := ((𝟙 Y : Y ⟶ Y).residueFieldMap y).hom.toAlgebra
@@ -261,7 +263,7 @@ theorem isClosed_singleton_class_of_comp_eq_id
   · rw [hid]
     convert isClosed_univ
     exact Set.eq_univ_of_forall fun _ =>
-      Subsingleton.elim (α := Spec (CommRingCat.of p.carrier)) _ _
+      Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of p.carrier)) _ _
   · generalize (BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (fieldMorphism B S hS X p ≫ π)) = b at hid ⊢
     subst hid
@@ -273,7 +275,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 attribute [local instance] HasDerivedCategory.standard
@@ -281,10 +283,11 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Comaximal defining ideals and the structure projection -/
@@ -302,13 +305,13 @@ of `𝓘_{W₀}` over every étale chart and whose difference from `1` is a sect
 every étale chart. -/
 theorem exists_mem_definingIdealAt_and_sub_one_mem_of_surjective_sectionsMap
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (W₀ W₁ : ClosedSubspaces B S hS X.obj)
     (Uc : SmallEtale B S hS X.obj)
     (hsurj : IsSurjective B S hS Uc.obj.hom)
     (hcom : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ Uc) →
       definingIdealAt B S hS X W₀ (op A) ⊔ definingIdealAt B S hS X W₁ (op A) = ⊤) :
@@ -340,7 +343,7 @@ modules. Two disjoint closed subsets `Z₀, Z₁` of the points of `X` are separ
 regular function: there is `a ∈ Γ(X, 𝒪_X)` with `Z₀ ⊆ V(a)` and `Z₁ ⊆ V(a - 1)`. -/
 theorem exists_subset_compl_sectionSupport_of_disjoint_of_surjective_sectionsMap
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     {Z₀ Z₁ : Set (points B S hS X.obj)}
     (hZ₀ : IsClosed Z₀) (hZ₁ : IsClosed Z₁) (hdisj : Disjoint Z₀ Z₁) :
@@ -374,17 +377,18 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (f : X ⟶ _root_.AlgebraicGeometry.schemeSpace T)
+    (f : X ⟶ schemeSpace T)
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -401,13 +405,13 @@ section RightExact
 
 attribute [local instance] pointTopology
 
-variable {B S hS} (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+variable {B S hS} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-    {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    (p : X ⟶ _root_.AlgebraicGeometry.schemeSpace V)
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (p : X ⟶ schemeSpace V)
     (hp : Function.Surjective (pullbackToGlobalFunctions B S hS X V p))
 
 include hX hp in
@@ -417,11 +421,11 @@ right exact on quasi-coherent modules, and let `p : X ⟶ V` be a morphism to an
 the site such that every global function on `X` is pulled back from `V`. Then `p` is universally
 injective. -/
 theorem universallyInjective_of_surjective_pullbackToGlobalFunctions :
-    _root_.AlgebraicGeometry.Space.UniversallyInjective B S hS
+    UniversallyInjective B S hS
       p.hom := by
   refine universallyInjective_of_fieldPoints B S hS p.hom fun pt y hpy => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (pt.siteObject B S hS X.obj)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of pt.carrier)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (pt.siteObject B S hS X.obj)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of pt.carrier)))
   let τ : pt.siteObject B S hS X.obj ⟶ V := p.hom.app (op _) pt.value
   let XK := AlgebraicSpaces.fiberProduct B S hS (schemeSpaceMap τ) p
   let pr' : XK ⟶ schemeSpace (pt.siteObject B S hS X.obj) :=
@@ -475,11 +479,11 @@ theorem universallyInjective_of_surjective_pullbackToGlobalFunctions :
     rw [Set.mem_compl_iff, ← map_one (pullbackToGlobalFunctions B S hS XK _ pr'), ← map_sub,
       mem_sectionSupport_pullbackToGlobalFunctions_iff] at h₂
     let t : (yoneda.obj (pt.siteObject B S hS X.obj) ⟶ XK.obj) →
-        Spec (CommRingCat.of pt.carrier) := fun m =>
+        AlgebraicGeometry.Spec (CommRingCat.of pt.carrier) := fun m =>
       pointsToScheme B S hS _ (pointsMap B S hS XK.obj pr'.hom ((P m).class B S hS XK.obj))
     rcases Scheme.mem_basicOpen_or_mem_basicOpen_sub_one _ μ (t xm) with h | h
     · exact h₁ h
-    · have hpt : t ym = t xm := Subsingleton.elim (α := Spec (CommRingCat.of pt.carrier)) _ _
+    · have hpt : t ym = t xm := Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of pt.carrier)) _ _
       exact h₂ (by change t ym ∈ _; rwa [hpt])
   obtain ⟨r, ⟨f₁, hf₁⟩, ⟨f₂, hf₂⟩⟩ :=
     (FieldValuedPoint.class_eq_class_iff B S hS XK.obj (P xm) (P ym)).1 hcl
@@ -513,13 +517,14 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace NormalizationInData
 
@@ -543,24 +548,24 @@ theorem eq_zero_of_forall_val_eq_zero (N : NormalizationInData B S hS f)
       ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((isSeparated_iff_presheaf B S hS f hX hY hrep).1 hsep).property w (hrep.fst w)
       (hrep.snd w) hsq
-  have hgqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+  have hgqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((presheaf_quasiCompact_iff_isQuasiCompact B S hS hrep).2 hqf.2).property w (hrep.fst w)
       (hrep.snd w) hsq
-  have hgqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) := inferInstance
+  have hgqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) := inferInstance
   obtain ⟨W', q, b, r, e, hbq, hrb, hre, -⟩ :=
     N.chart W (hrep.pullback w) w (hrep.snd w) (hrep.fst w) hwet hsq
   have hbcE := MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hbcS := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hbet := hbcE.of_isPullback hbq.flip hwet
   have hbsurj := hbcS.of_isPullback hbq.flip hwsurj
   have haet := hbcE.of_isPullback hsq.flip hwet
   have hcet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst w ≫ N.toNorm) :=
     MorphismProperty.comp_mem _ _ _ haet (presheaf_etale_of_isOpenImmersion B S hS hopen)
   let Vb : SmallEtale B S hS N.space := ⟨CostructuredArrow.mk b, hbet⟩
@@ -569,20 +574,20 @@ theorem eq_zero_of_forall_val_eq_zero (N : NormalizationInData B S hS f)
   have hc : t.val (op Vc) = 0 := ht Vc (hrep.fst w) rfl
   have hcomp := t.property m.op
   rw [hc] at hcomp
-  have : IsSchemeTheoreticallyDominant
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant
       ((BigFppfOver.toScheme B S hS).map (hrep.snd w)).toNormalization :=
-    ⟨Scheme.Hom.ker_toNormalization _⟩
+    ⟨AlgebraicGeometry.Scheme.Hom.ker_toNormalization _⟩
   have key : ∀ z, e.hom.appTop (e.inv.appTop z) = z := by
     intro z
     have h := congrArg (fun φ => φ.appTop) e.hom_inv_id
-    simp only [Scheme.Hom.comp_appTop, Scheme.Hom.id_appTop] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.id_appTop] at h
     exact congrArg (fun φ => φ.hom z) h
   have hinj : Function.Injective ((BigFppfOver.toScheme B S hS).map r).appTop := by
     intro x y hxy
     have hn : Function.Injective
         ((BigFppfOver.toScheme B S hS).map (hrep.snd w)).toNormalization.appTop :=
-      Scheme.Hom.app_injective _ ⊤
-    rw [← hre, Scheme.Hom.comp_appTop] at hn
+      AlgebraicGeometry.Scheme.Hom.app_injective _ ⊤
+    rw [← hre, AlgebraicGeometry.Scheme.Hom.comp_appTop] at hn
     have hxy' : e.inv.appTop x = e.inv.appTop y := hn (by
       change ((BigFppfOver.toScheme B S hS).map r).appTop (e.hom.appTop (e.inv.appTop x)) =
         ((BigFppfOver.toScheme B S hS).map r).appTop (e.hom.appTop (e.inv.appTop y))
@@ -603,8 +608,8 @@ section of `q` which is quasi-finite and separated, and let `Y'` be the normaliz
 `T` along `s`, with `ν : Y' ⟶ Y` and `s' : T ⟶ Y'` an open immersion. Then every global function
 on `Y'` is pulled back from `T` along `ν ≫ q`. -/
 theorem surjective_pullbackToGlobalFunctions_of_section {Y : AlgebraicSpaces B S hS}
-    {T : BigFppfOver B S hS} (q : Y ⟶ _root_.AlgebraicGeometry.schemeSpace T)
-    (s : _root_.AlgebraicGeometry.schemeSpace T ⟶ Y) (hs : s ≫ q = 𝟙 _)
+    {T : BigFppfOver B S hS} (q : Y ⟶ schemeSpace T)
+    (s : schemeSpace T ⟶ Y) (hs : s ≫ q = 𝟙 _)
     (N : NormalizationInData B S hS s.hom) (hqf : IsQuasiFinite B S hS s.hom)
     (hsep : IsSeparated B S hS s.hom) (hopen : IsOpenImmersion B S hS N.toNorm) :
     Function.Surjective (pullbackToGlobalFunctions B S hS N.toAlgebraicSpaces T
@@ -644,13 +649,13 @@ end NormalizationInData
 
 section RightExact
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {Y : AlgebraicSpaces B S hS}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y : AlgebraicSpaces B S hS}
     (hY : ∀ ⦃M N : Modules.{u, u} B S hS Y.obj Y.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (hqc : IsQuasiCompactSpace B S hS Y.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (q : Y ⟶ _root_.AlgebraicGeometry.schemeSpace T)
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (q : Y ⟶ schemeSpace T)
     (hq : Function.Surjective (pullbackToGlobalFunctions B S hS Y T q))
 
 include hY hqc hqs in
@@ -658,7 +663,7 @@ include hY hqc hqs in
 exact on quasi-coherent modules, and let `q : Y ⟶ T` be a morphism to an affine object of the
 site such that every global function on `Y` is pulled back along `q`. Then every section of `q`
 is a closed immersion. -/
-theorem isClosedImmersion_of_section (s : _root_.AlgebraicGeometry.schemeSpace T ⟶ Y)
+theorem isClosedImmersion_of_section (s : schemeSpace T ⟶ Y)
     (hs : s ≫ q = 𝟙 _) : IsClosedImmersion B S hS s.hom := by
   have hsq : s.hom ≫ q.hom = 𝟙 _ := congrArg (fun k => k.hom) hs
   have hTalg := isAlgebraicSpace_yoneda B S hS T
@@ -700,11 +705,11 @@ theorem isClosedImmersion_of_section (s : _root_.AlgebraicGeometry.schemeSpace T
   have hint' := (isIntegralHom_iff_representable B S hS N.fromNorm N.isAlgebraicSpace
       Y.property).1 hint
   have hUC : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf s.hom := by
     rw [← N.fac]
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       N.toNorm N.fromNorm).2 ?_
     exact MorphismProperty.relative_monotone (fun _ _ _ h => by
@@ -719,8 +724,8 @@ include hY hqc hqs hq in
 exact on quasi-coherent modules, and let `q : Y ⟶ T` be a morphism to a reduced affine object of
 the site such that every global function on `Y` is pulled back along `q`. Then any two sections
 of `q` are equal. -/
-theorem eq_of_section [IsReduced ((BigFppfOver.toScheme B S hS).obj T)]
-    (a b : _root_.AlgebraicGeometry.schemeSpace T ⟶ Y) (ha : a ≫ q = 𝟙 _) (hb : b ≫ q = 𝟙 _) :
+theorem eq_of_section [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T)]
+    (a b : schemeSpace T ⟶ Y) (ha : a ≫ q = 𝟙 _) (hb : b ≫ q = 𝟙 _) :
     a = b := by
   have hTalg := isAlgebraicSpace_yoneda B S hS T
   let a' : yoneda.obj T ⟶ Y.obj := a.hom
@@ -750,12 +755,12 @@ theorem eq_of_section [IsReduced ((BigFppfOver.toScheme B S hS).obj T)]
     exact ⟨w, hw⟩
   have hsurj : _root_.AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
     MorphismProperty.of_relative_map (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
       ((presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj T) hTalg E
         (yoneda.map snd)).2 hsurjE)
   have : IsIso ((BigFppfOver.toScheme B S hS).map snd) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have : IsIso snd := isIso_of_reflects_iso snd (BigFppfOver.toScheme B S hS)
   have hfs : fst = yoneda.map snd := by
     simpa [hsa, hsb] using hpb.w =≫ q'
@@ -776,15 +781,15 @@ theorem valuativeCriterion_uniqueness_of_surjective_pullbackToGlobalFunctions :
   refine ⟨fun l₁ l₂ => ?_⟩
   let R := vs.R
   let U := siteObject B S hS vs.ring_mem vs.base
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of R)))
-  have hUred : IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
-    inferInstanceAs (IsReduced (Spec (CommRingCat.of R)))
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R)))
+  have hUred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of R)))
   let τ : U ⟶ T := yoneda.preimage vs.special
-  let YU := AlgebraicSpaces.fiberProduct B S hS (_root_.AlgebraicGeometry.schemeSpaceMap τ) q
-  let pr' : YU ⟶ _root_.AlgebraicGeometry.schemeSpace U := ObjectProperty.homMk (pullback.fst _ _)
+  let YU := AlgebraicSpaces.fiberProduct B S hS (schemeSpaceMap τ) q
+  let pr' : YU ⟶ schemeSpace U := ObjectProperty.homMk (pullback.fst _ _)
   let pr : YU ⟶ Y := ObjectProperty.homMk (pullback.snd _ _)
-  have sq : IsPullback pr' pr (_root_.AlgebraicGeometry.schemeSpaceMap τ) q :=
+  have sq : IsPullback pr' pr (schemeSpaceMap τ) q :=
     AlgebraicSpaces.isPullback_fiberProduct B S hS _ _
   have hpr : IsAffineHom B S hS pr.hom :=
     IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _ sq)
@@ -799,7 +804,7 @@ theorem valuativeCriterion_uniqueness_of_surjective_pullbackToGlobalFunctions :
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ YU.property hqs
       (isQuasiSeparated_of_isAffineHom B S hS pr.hom YU.property Y.property hpr)
   have hτ : yoneda.map τ = vs.special := yoneda.map_preimage _
-  let sec : vs.Lift → (_root_.AlgebraicGeometry.schemeSpace U ⟶ YU) := fun l =>
+  let sec : vs.Lift → (schemeSpace U ⟶ YU) := fun l =>
     ObjectProperty.homMk (pullback.lift (𝟙 _) l.map (by
       change 𝟙 _ ≫ yoneda.map τ = l.map ≫ q.hom
       rw [Category.id_comp, l.special_comm]
@@ -830,3 +835,4 @@ end RightExact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

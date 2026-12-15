@@ -199,9 +199,9 @@ theorem exists_affineOpen_forall_ideal_eq_span {ι : Type*} (s : Finset ι)
 
 /-! ### The product of distinct integral divisors is radical -/
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The support of a sheaf of ideals with integral closed subscheme is irreducible: it is the
 range of the closed immersion of that subscheme. -/
 theorem isIrreducible_support_of_isIntegral_subscheme (D : X.IdealSheafData)
@@ -212,7 +212,7 @@ theorem isIrreducible_support_of_isIntegral_subscheme (D : X.IdealSheafData)
   rw [Set.image_univ, Scheme.IdealSheafData.range_subschemeι] at h
   exact h
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- **Away from its support a sheaf of ideals is the unit ideal.**  The zero locus of the ideal
 cut out on an affine open is the part of the support lying over that open. -/
 theorem ideal_eq_top_of_support_inter_eq_empty (D : X.IdealSheafData) (U : X.affineOpens)
@@ -247,8 +247,8 @@ theorem radical_prod_eq_prod_of_pairwise_ne {ι : Type*} (s : Finset ι)
     have hvan : ∀ i ∈ s, C i = Scheme.IdealSheafData.vanishingIdeal (C i).support := by
       intro i hi
       have := hint i hi
-      have : IsReduced (C i).subscheme := inferInstance
-      exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme (C i) (C i).support rfl
+      have : AlgebraicGeometry.IsReduced (C i).subscheme := inferInstance
+      exact AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme (C i) (C i).support rfl
     have hirr : ∀ i ∈ s, IsIrreducible (((C i).support : Closeds X) : Set X) := by
       intro i hi
       have := hint i hi
@@ -294,7 +294,7 @@ theorem radical_prod_eq_prod_of_pairwise_ne {ι : Type*} (s : Finset ι)
     have hts : t ⊆ s := Finset.filter_subset _ _
     have htmem : ∀ i ∈ t, (C i).ideal U ≠ ⊤ := fun i hi => (Finset.mem_filter.mp hi).2
     have hprodU : (∏ i ∈ s, C i).ideal U = Ideal.span {∏ i ∈ t, f i} := by
-      rw [ideal_finsetProd]
+      rw [AlgebraicGeometry.ideal_finsetProd]
       rw [← Finset.prod_subset hts (fun i hi hit => by
         have : (C i).ideal U = ⊤ := by
           by_contra hcon
@@ -367,7 +367,7 @@ theorem radical_specialFiberIdeal_eq_prod_of_pairwise_ne {ι : Type*} (s : Finse
     (hm : ∀ i ∈ s, 0 < m i)
     (hdec : S.specialFiberIdeal = ∏ i ∈ s, C i ^ m i) :
     S.specialFiberIdeal.radical = ∏ i ∈ s, C i := by
-  have : IsIntegral S.X := S.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.isIntegral_X
   rw [hdec]
   exact radical_prod_pow_eq_prod_of_pairwise_ne s C m hC hint hne fun i hi => (hm i hi).ne'
 

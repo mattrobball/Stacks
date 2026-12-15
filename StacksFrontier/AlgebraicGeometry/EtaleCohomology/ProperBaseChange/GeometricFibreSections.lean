@@ -136,7 +136,7 @@ def isInitialPointSmallEtaleIdElement :
 /-- The germ at the canonical point of `Spec Ω` of a section over the final object of the small
 étale site, as a natural transformation in the presheaf. -/
 def sectionsToPresheafFiberId :
-    (evaluation (Spec (.of Ω)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
+    (CategoryTheory.evaluation (Spec (.of Ω)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of Ω))))) ⟶
       (pointSmallEtale (𝟙 (Spec (.of Ω)))).presheafFiber :=
   (pointSmallEtale (𝟙 (Spec (.of Ω)))).toPresheafFiberNatTrans
@@ -146,7 +146,7 @@ def sectionsToPresheafFiberId :
 at the final object.** The étale neighbourhoods of that point have an initial object, so the
 colimit computing the fibre of a presheaf is attained there. -/
 def presheafFiberIdIsoSections :
-    (evaluation (Spec (.of Ω)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
+    (CategoryTheory.evaluation (Spec (.of Ω)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of Ω))))) ≅
       (pointSmallEtale (𝟙 (Spec (.of Ω)))).presheafFiber := by
   letI : ∀ P, IsIso ((sectionsToPresheafFiberId.{u, v} Ω).app P) := fun P ↦
@@ -230,7 +230,7 @@ def properGeometricFibreComparison :
           (smallEtaleTopology S) (smallEtaleTopology X) ⋙
         (pointSmallEtale x).sheafFiber ⟶
       smallEtaleInverseImage.{u, v} (pullback.fst f x) ⋙
-        Sheaf.Γ (smallEtaleTopology (pullback f x)) (Type (max (u + 1) v)) :=
+        Sheaf.Γ (smallEtaleTopology (Limits.pullback f x)) (Type (max (u + 1) v)) :=
   (Functor.isoWhiskerLeft _ (stalkIsoInverseImageGamma.{u, v} x)).hom ≫
     (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight
@@ -324,7 +324,7 @@ def isInitialPointSmallEtaleClosedPointElement :
         t ≫ U.obj.hom = 𝟙 (Spec (.of R)) ∧ x ≫ t = U.val.left := fun U ↦ by
     let : Etale U.obj.hom := U.obj.prop
     exact AlgebraicGeometry.exists_hom_of_strictlyHenselian
-      ({ residueField := Ω, hom := x } : GeometricPoint (Spec (.of R)))
+      ({ residueField := Ω, hom := x } : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
       (𝟙 (Spec (.of R))) x (Category.comp_id x) hx U.obj.hom U.val.left
       (CategoryTheory.Over.w U.val)
   refine IsInitial.ofUniqueHom (fun U ↦ Functor.Elements.homMk
@@ -343,7 +343,7 @@ def isInitialPointSmallEtaleClosedPointElement :
 /-- The germ at the geometric point of a section over the final object of the small étale site
 of `Spec R`, as a natural transformation in the presheaf. -/
 def sectionsToPresheafFiberClosedPoint :
-    (evaluation (Spec (.of R)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
+    (CategoryTheory.evaluation (Spec (.of R)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of R))))) ⟶
       (pointSmallEtale x).presheafFiber :=
   (pointSmallEtale x).toPresheafFiberNatTrans
@@ -353,7 +353,7 @@ def sectionsToPresheafFiberClosedPoint :
 is evaluation at the final object**, for presheaves: the étale neighbourhoods of that point have
 an initial object, so the colimit computing the fibre is attained there. -/
 def presheafFiberClosedPointIsoSections :
-    (evaluation (Spec (.of R)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
+    (CategoryTheory.evaluation (Spec (.of R)).Etaleᵒᵖ (Type (max (u + 1) v))).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of R))))) ≅
       (pointSmallEtale x).presheafFiber := by
   letI : ∀ P, IsIso ((sectionsToPresheafFiberClosedPoint.{u, v} x).app P) := fun P ↦
@@ -482,7 +482,7 @@ def pushforwardSheafFiberClosedPointIsoGeometricFibreGamma [IsProper f]
           (pullback.fst (closedFibreProjection R f)
             (Spec.map (CommRingCat.ofHom
               (algebraMap (IsLocalRing.ResidueField R) Ω))) ≫ closedFibreInclusion R f) ⋙
-        Sheaf.Γ (smallEtaleTopology (pullback (closedFibreProjection R f)
+        Sheaf.Γ (smallEtaleTopology (Limits.pullback (closedFibreProjection R f)
           (Spec.map (CommRingCat.ofHom (algebraMap (IsLocalRing.ResidueField R) Ω)))))
           (Type (max (u + 1) v)) :=
   pushforwardSheafFiberClosedPointIsoClosedFibreGamma.{u, v} x hx f hcompat ≪≫

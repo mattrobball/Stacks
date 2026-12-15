@@ -63,7 +63,7 @@ dimension at most zero, hence Artinian
 itself; length over the base ring is the same, the module structures agreeing through the
 quotient map. -/
 @[ega "IV 21.10.13" "(i) for M = A", sga "3 VIA 1.1.2" "special case"]
-theorem Module.length_quotient_span_ne_top_of_ringKrullDim_le_one
+theorem _root_.Stacks.Module.length_quotient_span_ne_top_of_ringKrullDim_le_one
     {R : Type*} [CommRing R] [IsNoetherianRing R] {z : R}
     (hz : z ∈ nonZeroDivisors R) (hdim : ringKrullDim R ≤ 1) :
     Module.length R (R ⧸ Ideal.span {z}) ≠ ⊤ := by
@@ -120,12 +120,12 @@ end Stacks.Chow
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable (D : BaseSpaceDimensionSituation.{u})
-    {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
+variable (D : Stacks.AlgebraicGeometry.Space.BaseSpaceDimensionSituation.{u})
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
     (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (L : Modules.{u, u} D.site D.base D.base_mem X hX.1) (s : L.sections)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1) (s : L.sections)
 
 /-- **The identity of Stacks 0EQL on an algebraic space carrying a surjective affine étale chart
 which trivialises `ℒ`.**  In Situation 0EDT let `X/B` be good, let `ℒ` be an invertible
@@ -179,95 +179,95 @@ chain over a non-affine chart: `AlgebraicGeometry.Space.sectionEvaluationIdealAt
 `Γ(V, ⊤)` and enters every step through
 `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop`, which determines an ideal sheaf by its
 global sections only over an affine scheme. -/
-theorem cycleCoeffOfClosedSubspace_vanishingLocus_eq_componentZeroCycleSumCoeff_of_trivialisingChart
-    (k : ℤ) (hL : IsInvertibleSheaf D sX hX L)
-    (hsreg : AlgebraicGeometry.IsRegularSection
-      (structureCommRings D.site D.base D.base_mem ⟨X, hX.1⟩)
-      (structureRingSheaf D.site D.base D.base_mem ⟨X, hX.1⟩).property s)
-    (hdim : deltaDimensionClosed D sX hX Set.univ isClosed_univ ≤ ((k + 1 : ℤ) : EInt))
-    (V : SmallEtale D.site D.base D.base_mem X) [IsAffine (chartScheme V)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace_vanishingLocus_eq_componentZeroCycleSumCoeff_of_trivialisingChart
+    (k : ℤ) (hL : Stacks.AlgebraicGeometry.Space.IsInvertibleSheaf D sX hX L)
+    (hsreg : Stacks.AlgebraicGeometry.IsRegularSection
+      (Stacks.AlgebraicGeometry.Space.structureCommRings D.site D.base D.base_mem ⟨X, hX.1⟩)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf D.site D.base D.base_mem ⟨X, hX.1⟩).property s)
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX Set.univ isClosed_univ ≤ ((k + 1 : ℤ) : EInt))
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale D.site D.base D.base_mem X) [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)]
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
-    (e : (T : SmallEtale D.site D.base D.base_mem X) → (T ⟶ V) → L.val.obj (op T))
-    (hcompat : ∀ (T T' : SmallEtale D.site D.base D.base_mem X) (j : T ⟶ V) (g : T' ⟶ T),
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
+    (e : (T : Stacks.AlgebraicGeometry.Space.SmallEtale D.site D.base D.base_mem X) → (T ⟶ V) → L.val.obj (op T))
+    (hcompat : ∀ (T T' : Stacks.AlgebraicGeometry.Space.SmallEtale D.site D.base D.base_mem X) (j : T ⟶ V) (g : T' ⟶ T),
       (L.val.map g.op).hom (e T j) = e T' (g ≫ j))
-    (hfree : ∀ (T : SmallEtale D.site D.base D.base_mem X) (j : T ⟶ V),
-      Function.Bijective fun r : chartRing D.site D.base D.base_mem X hX.1 T ↦ r • e T j)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+    (hfree : ∀ (T : Stacks.AlgebraicGeometry.Space.SmallEtale D.site D.base D.base_mem X) (j : T ⟶ V),
+      Function.Bijective fun r : Stacks.AlgebraicGeometry.Space.chartRing D.site D.base D.base_mem X hX.1 T ↦ r • e T j)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).image = x)
-    (γW : ComponentGeometricRepresentatives D sX hX L s k)
-    (hγW : ∀ (W : ComponentsOfDeltaDimension D sX hX (k + 1)) y, (γW W y).image = y)
-    (γZ : points D.site D.base D.base_mem (vanishingLocus D sX hX L s).val.toFunctor →
-      GeometricPoint D.site D.base D.base_mem (vanishingLocus D sX hX L s).val.toFunctor)
+    (γW : Stacks.AlgebraicGeometry.Space.ComponentGeometricRepresentatives D sX hX L s k)
+    (hγW : ∀ (W : Stacks.AlgebraicGeometry.Space.ComponentsOfDeltaDimension D sX hX (k + 1)) y, (γW W y).image = y)
+    (γZ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).val.toFunctor →
+      Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).val.toFunctor)
     (hγZ : ∀ y, (γZ y).image = y) :
-    cycleCoeffOfClosedSubspace D sX hX (vanishingLocus D sX hX L s).val
-        (vanishingLocus D sX hX L s).property k γZ =
-      componentZeroCycleSumCoeff D sX hX L s k γ γW := by
+    Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace D sX hX (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).val
+        (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).property k γZ =
+      Stacks.AlgebraicGeometry.Space.componentZeroCycleSumCoeff D sX hX L s k γ γW := by
   classical
-  have hft := locallyOfFiniteType_id_chartChowSituation D sX hX V hs
-  have hEgood : D.IsGood ((vanishingLocus D sX hX L s).val.ι ≫ sX) :=
-    isGood_closedSubspace D sX hX (vanishingLocus D sX hX L s)
-  have hVLgood : ∀ W : ComponentsOfDeltaDimension D sX hX (k + 1),
-      D.IsGood ((componentVanishingLocus D sX hX L s W.val).val.ι ≫ W.val.subspace.ι ≫ sX) :=
-    fun W => isGood_closedSubspace D (W.val.subspace.ι ≫ sX)
-      (isGood_integralClosedSubspace D sX hX W.val) (componentVanishingLocus D sX hX L s W.val)
-  have hsurjpt : Function.Surjective (chartSchemeToPoints D.site D.base D.base_mem X V) :=
-    surjective_chartSchemeToPoints D.site D.base D.base_mem X V
-      ((surjective_iff_surjective_pointsMap D.site D.base D.base_mem X hX.1 V.obj.left
+  have hft := Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_id_chartChowSituation D sX hX V hs
+  have hEgood : D.IsGood ((Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).val.ι ≫ sX) :=
+    Stacks.AlgebraicGeometry.Space.isGood_closedSubspace D sX hX (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s)
+  have hVLgood : ∀ W : Stacks.AlgebraicGeometry.Space.ComponentsOfDeltaDimension D sX hX (k + 1),
+      D.IsGood ((Stacks.AlgebraicGeometry.Space.componentVanishingLocus D sX hX L s W.val).val.ι ≫ W.val.subspace.ι ≫ sX) :=
+    fun W => Stacks.AlgebraicGeometry.Space.isGood_closedSubspace D (W.val.subspace.ι ≫ sX)
+      (Stacks.AlgebraicGeometry.Space.isGood_integralClosedSubspace D sX hX W.val) (Stacks.AlgebraicGeometry.Space.componentVanishingLocus D sX hX L s W.val)
+  have hsurjpt : Function.Surjective (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints D.site D.base D.base_mem X V) :=
+    Stacks.AlgebraicGeometry.Space.surjective_chartSchemeToPoints D.site D.base D.base_mem X V
+      ((Stacks.AlgebraicGeometry.Space.surjective_iff_surjective_pointsMap D.site D.base D.base_mem X hX.1 V.obj.left
         V.obj.hom).mp hs)
-  have hYdim : Stacks.Chow.schemeDeltaDimension (chartChowSituation D sX hX V hs)
-      (𝟙 (chartScheme V)) ≤ (((k + 1 : ℤ) : ℤ) : EInt) :=
-    schemeDeltaDimension_id_chartChowSituation_le D sX hX V hs (k + 1) hdim
-  have hDdim := schemeDeltaDimension_subschemeι_sectionEvaluationIdealAt_le D sX hX L s hsreg
+  have hYdim : Stacks.Chow.schemeDeltaDimension (Stacks.AlgebraicGeometry.Space.chartChowSituation D sX hX V hs)
+      (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V)) ≤ (((k + 1 : ℤ) : ℤ) : EInt) :=
+    Stacks.AlgebraicGeometry.Space.schemeDeltaDimension_id_chartChowSituation_le D sX hX V hs (k + 1) hdim
+  have hDdim := Stacks.AlgebraicGeometry.Space.schemeDeltaDimension_subschemeι_sectionEvaluationIdealAt_le D sX hX L s hsreg
     V hs (e V (𝟙 V)) (hfree V (𝟙 V)) k hdim
   funext Z
-  by_cases hZk : deltaDimension D sX Z = k
+  by_cases hZk : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k
   · obtain ⟨v, hv⟩ := hsurjpt (Z.ambientGenericPoint D.site D.base D.base_mem)
-    have hvdim : Stacks.Chow.relativeDimension (chartChowSituation D sX hX V hs).dimensionFunction
-        (𝟙 (chartScheme V)) v = k :=
-      (deltaDimension_eq_relativeDimension_id_chartChowSituation D sX hX V hs Z v hv).symm.trans
+    have hvdim : Stacks.Chow.relativeDimension (Stacks.AlgebraicGeometry.Space.chartChowSituation D sX hX V hs).dimensionFunction
+        (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V)) v = k :=
+      (Stacks.AlgebraicGeometry.Space.deltaDimension_eq_relativeDimension_id_chartChowSituation D sX hX V hs Z v hv).symm.trans
         hZk
     by_cases hvD : v ∈ (Scheme.IdealSheafData.ofIdealTop
-        (sectionEvaluationIdealAt D.site D.base D.base_mem ⟨X, hX.1⟩ L s V)).support
+        (Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt D.site D.base D.base_mem ⟨X, hX.1⟩ L s V)).support
     · obtain ⟨a, haD, ha, ham⟩ :=
-        exists_germ_generates_stalk_sectionEvaluationIdealAt_of_free_generator D sX hX L s hsreg
+        Stacks.AlgebraicGeometry.Space.exists_germ_generates_stalk_sectionEvaluationIdealAt_of_free_generator D sX hX L s hsreg
           V (e V (𝟙 V)) (hfree V (𝟙 V)) v hvD
-      exact cycleCoeffOfClosedSubspace_eq_componentZeroCycleSumCoeff_chart_of_trivialisingChart
+      exact Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace_eq_componentZeroCycleSumCoeff_chart_of_trivialisingChart
         D sX hX L s k hL hEgood hVLgood V hs e hcompat hfree γ hγ γW hγW γZ hγZ Z v hv hvD
-        ⟨⊤, isAffineOpen_top (chartScheme V)⟩ trivial a haD ha ham
-        (Stacks.Chow.length_quotient_span_germ_stalk_ne_top (chartChowSituation D sX hX V hs)
-          (𝟙 (chartScheme V)) hYdim v hvdim ⟨⊤, isAffineOpen_top (chartScheme V)⟩ trivial a ha)
+        ⟨⊤, isAffineOpen_top (Stacks.AlgebraicGeometry.Space.chartScheme V)⟩ trivial a haD ha ham
+        (Stacks.Chow.length_quotient_span_germ_stalk_ne_top (Stacks.AlgebraicGeometry.Space.chartChowSituation D sX hX V hs)
+          (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V)) hYdim v hvdim ⟨⊤, isAffineOpen_top (Stacks.AlgebraicGeometry.Space.chartScheme V)⟩ trivial a ha)
         hdim hZk hDdim
     · -- `v` lies off the chart of `Z(s)`: both sides vanish at `Z`
-      have hLHS : cycleCoeffOfClosedSubspace D sX hX (vanishingLocus D sX hX L s).val
-          (vanishingLocus D sX hX L s).property k γZ Z = 0 := by
-        rw [cycleCoeffOfClosedSubspace_zeroScheme_eq_cycleAssociatedToClosedSubscheme_chart
+      have hLHS : Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace D sX hX (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).val
+          (Stacks.AlgebraicGeometry.Space.vanishingLocus D sX hX L s).property k γZ Z = 0 := by
+        rw [Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace_zeroScheme_eq_cycleAssociatedToClosedSubscheme_chart
           D sX hX L hL s hEgood V hs k γZ hγZ Z v hv]
         refine Stacks.Chow.cycleAssociatedToClosedSubscheme_apply_eq_zero_of_notMem_range _ _ _
           k ?_
         rw [Scheme.IdealSheafData.range_subschemeι]
         exact hvD
-      have hRHS : componentZeroCycleSumCoeff D sX hX L s k γ γW Z = 0 := by
-        choose wpt hwpt using fun Xi : ComponentsOfDeltaDimension D sX hX (k + 1) =>
+      have hRHS : Stacks.AlgebraicGeometry.Space.componentZeroCycleSumCoeff D sX hX L s k γ γW Z = 0 := by
+        choose wpt hwpt using fun Xi : Stacks.AlgebraicGeometry.Space.ComponentsOfDeltaDimension D sX hX (k + 1) =>
           hsurjpt (Xi.val.ambientGenericPoint D.site D.base D.base_mem)
-        rw [componentZeroCycleSumCoeff_eq_finsum_cycleAssociatedToClosedSubscheme_chart
+        rw [Stacks.AlgebraicGeometry.Space.componentZeroCycleSumCoeff_eq_finsum_cycleAssociatedToClosedSubscheme_chart
           D sX hX L s k γ hγ γW hγW hVLgood V hs wpt hwpt Z v hv]
         refine finsum_eq_zero_of_forall_eq_zero fun W => mul_eq_zero_of_right _ ?_
-        have hci := isClosedImmersion_componentVanishingLocusChartImmersion D sX hX L s W.val V
+        have hci := Stacks.AlgebraicGeometry.Space.isClosedImmersion_componentVanishingLocusChartImmersion D sX hX L s W.val V
         refine Stacks.Chow.cycleAssociatedToClosedSubscheme_apply_eq_zero_of_notMem_range _ _ _
           k fun hmem => ?_
-        have h1 : v ∈ (componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support := by
-          change v ∈ (((componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support :
-            _) : Set (chartScheme V))
+        have h1 : v ∈ (Stacks.AlgebraicGeometry.Space.componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support := by
+          change v ∈ (((Stacks.AlgebraicGeometry.Space.componentVanishingLocusChartImmersion D sX hX L s W.val V).ker.support :
+            _) : Set (Stacks.AlgebraicGeometry.Space.chartScheme V))
           rw [Scheme.Hom.support_ker]
           exact subset_closure hmem
-        rw [ker_componentVanishingLocusChartImmersion D sX hX L s hL W.val V e hcompat hfree,
+        rw [Stacks.AlgebraicGeometry.Space.ker_componentVanishingLocusChartImmersion D sX hX L s hL W.val V e hcompat hfree,
           Scheme.IdealSheafData.support_sup] at h1
         exact hvD h1.2
       rw [hLHS, hRHS]
-  · rw [cycleCoeffOfClosedSubspace, ite_eq_right hZk,
-      componentZeroCycleSumCoeff_eq_zero_of_deltaDimension_ne D sX hX L s k γ γW hZk]
+  · rw [Stacks.AlgebraicGeometry.Space.cycleCoeffOfClosedSubspace, ite_eq_right hZk,
+      Stacks.AlgebraicGeometry.Space.componentZeroCycleSumCoeff_eq_zero_of_deltaDimension_ne D sX hX L s k γ γW hZk]
 
 end AlgebraicGeometry.Space
 

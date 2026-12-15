@@ -80,10 +80,11 @@ file supplies the rest.
 * [Stacks Project, Tag 0FM3](https://stacks.math.columbia.edu/tag/0FM3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open TopologicalSpace ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.TopologicalSpace _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -92,19 +93,20 @@ open Stacks.Cohomology.DerivedRelativeCupProduct (relativeCupProduct derivedAsso
 open Stacks.Cohomology.LerayCupPairing
 open Stacks.SheafOfModules.DerivedMonoidal (canonicalWhiskerRight canonicalWhiskerLeft
   canonicalAssociatorHom complexAssociatorHom toTensorHom)
-open scoped TensorProduct CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiveOnOpens
+open scoped _root_.TensorProduct CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
 
 attribute [local implicit_reducible] structureSheafRing
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -137,9 +139,9 @@ theorem summandValue_wedgeProduct_heq_mul (p q : ℕ) (U : (Opens X.carrier)ᵒ�
 
 section Monoidal
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
 
 attribute [local instance 100000]
@@ -188,7 +190,7 @@ theorem deRhamDerivedMul_assoc :
       (congrArg (fun g => derivedAssociator (baseRingedSpace A) _ _ _ ≫ g ≫ deRhamDerivedMul B D)
         (uncurry_map_id_prod _ _ _).symm))
 
-variable {Y : RingedSpace.{u, u}} (F : baseRingedSpace A ⟶ Y)
+variable {Y : AlgebraicGeometry.RingedSpace.{u, u}} (F : baseRingedSpace A ⟶ Y)
 
 /-- **The relative cup product of the de Rham complex**
 `μ : Rf_*Ω^• ⊗^𝐋 Rf_*Ω^• ⟶ Rf_*(Ω^• ⊗^𝐋 Ω^•) ⟶ Rf_*Ω^•` in `D(Y, 𝒪_Y)`, for a morphism of ringed
@@ -237,12 +239,13 @@ theorem lerayMap_deRhamRelativeCupProduct (i j : ℤ)
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] SheafOfModules.abelianModules SheafOfModules.hasSheafifyOpens
   SheafOfModules.wEqualsLocallyBijectiveOpens
 
-variable {X Y S T : Scheme.{u}} {f : X ⟶ Y} {p : X ⟶ S} {q : Y ⟶ T} {h : S ⟶ T}
+variable {X Y S T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {p : X ⟶ S} {q : Y ⟶ T} {h : S ⟶ T}
 
 /-- For a commutative square `f ≫ q = p ≫ h`, the two ways of pushing a sheaf on `X` forward to
 `T` agree. -/
@@ -253,7 +256,7 @@ theorem pushforward_pushforward_eq_of_comm (w : f ≫ q = p ≫ h)
       (TopCat.Sheaf.pushforward CommRingCat.{u} q.base).obj
         ((TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj N) := by
   have hb : p.base ≫ h.base = f.base ≫ q.base := by
-    rw [← Scheme.Hom.comp_base, ← w, Scheme.Hom.comp_base]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_base, ← w, AlgebraicGeometry.Scheme.Hom.comp_base]
   change (TopCat.Sheaf.pushforward CommRingCat.{u} (p.base ≫ h.base)).obj N =
     (TopCat.Sheaf.pushforward CommRingCat.{u} (f.base ≫ q.base)).obj N
   rw [hb]
@@ -365,3 +368,4 @@ theorem lerayMap_deRhamRelativeCupProduct (w : f ≫ q = p ≫ h) (i j : ℤ)
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -49,9 +49,10 @@ so it is a proper closed subset of such a component.
 * [Stacks Project, Tag 0AZP](https://stacks.math.columbia.edu/tag/0AZP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Chow
 
 universe u
@@ -163,3 +164,4 @@ public theorem exists_isFinite_excess_clauses_of_le_of_isOpenImmersion [IsAlgClo
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

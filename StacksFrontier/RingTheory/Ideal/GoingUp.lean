@@ -28,6 +28,7 @@ commutative ring which is a field, the base `k` of the source giving `Field.toIs
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00GS "(1) If `S` is a domain and finite dimensional over the field `k`, then `S` is \
 a field; finite dimensionality is `Module.Finite k S`." IsField.of_isDomain_of_finite
 
@@ -43,3 +44,4 @@ theorem Algebra.IsIntegral.isMaximal_of_isPrime {k S : Type*} [Field k] [CommRin
   Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := k) P <| by
     rw [Ideal.eq_bot_of_prime (P.under k)]
     exact Ideal.bot_isMaximal
+end Stacks

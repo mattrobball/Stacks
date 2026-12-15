@@ -125,13 +125,15 @@ carried on the point, so no universe lift intervenes.
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
@@ -630,7 +632,7 @@ def smallBoundedPolynomialTowerFirstTopos :
       (Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialTowerSite A B C κ μ)) (Type u))
       (Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialSite A (towerBaseAlgebra A B) κ))
         (Type u)) :=
-  Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
     (smallBoundedPolynomialTowerFirst A B C κ μ) _ _
 
 /-- `g₂ : Sh(C_{C/B/A}) ⟶ Sh(C_{C/A})` for the small models. -/
@@ -639,7 +641,7 @@ def smallBoundedPolynomialTowerSecondTopos :
       (Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialTowerSite A B C κ μ)) (Type u))
       (Sheaf (GrothendieckTopology.trivial
         (smallBoundedPolynomialSite A (towerTotalAlgebra A C) (μ + κ))) (Type u)) :=
-  Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
     (smallBoundedPolynomialTowerSecond A B C κ μ) _ _
 
 /-- `g₃ : Sh(C_{C/B/A}) ⟶ Sh(C_{C/B})` for the small models. -/
@@ -648,7 +650,7 @@ def smallBoundedPolynomialTowerThirdTopos :
       (Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialTowerSite A B C κ μ)) (Type u))
       (Sheaf (GrothendieckTopology.trivial
         (smallBoundedPolynomialSite B (towerRelativeAlgebra B C) μ)) (Type u)) :=
-  Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u, u, u, u, u}
     (smallBoundedPolynomialTowerThird A B C κ μ) _ _
 
 /-- The inverse image of `g₁` is restriction along `u₁`. -/
@@ -780,3 +782,4 @@ def smallBoundedPolynomialTowerThirdProjection_comp_pushforwardIso :
 end CommAlgCat
 
 end
+end Stacks

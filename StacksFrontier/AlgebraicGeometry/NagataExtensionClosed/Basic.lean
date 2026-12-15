@@ -116,7 +116,7 @@ theorem extension_of_affineSpace
 /-- A morphism out of an integral scheme sending the generic point into a closed set sends
 every point into it, by stability of a closed set under specialization. -/
 theorem map_mem_closed_of_genericPoint_mem
-    {C X : Scheme.{u}} [IsIntegral C] (a : C ⟶ X)
+    {C X : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (a : C ⟶ X)
     (Z : Set X) (hZ : IsClosed Z)
     (hη : a (genericPoint C) ∈ Z) :
     ∀ c : C, a c ∈ Z := by
@@ -144,7 +144,7 @@ theorem extension_closedPoint_mem
     {S X Y C : Scheme.{u}} (f : X ⟶ Y) (hY : Y ⟶ S)
     (hext : HasEssentiallyFiniteTypeValuativeExtension f hY)
     (p : C ⟶ S) (hp : LocallyOfFiniteType p) (hpc : QuasiCompact p)
-    (hnormal : IsNormal C) (hintegral : IsIntegral C)
+    (hnormal : IsNormal C) (hintegral : AlgebraicGeometry.IsIntegral C)
     (c : C) (hc : IsClosed ({c} : Set C))
     (hdim : ringKrullDim (C.presheaf.stalk c) = 1)
     (U : C.Opens) (hU : U = ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩)
@@ -190,7 +190,7 @@ theorem extension_closedPoint_mem
 an open neighbourhood whose puncture lies in any given open containing the generic point.  The
 dimension hypothesis is what makes every point strictly between the two equal to one of them. -/
 theorem exists_open_punctured_subset
-    {C : Scheme.{u}} [IsIntegral C] [NoetherianSpace C]
+    {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] [NoetherianSpace C]
     (c : C) (hc : IsClosed ({c} : Set C))
     (hdim : ringKrullDim (C.presheaf.stalk c) = 1)
     (U : C.Opens) (hη : genericPoint C ∈ U) (hcU : c ∉ U) :
@@ -219,7 +219,7 @@ theorem exists_open_punctured_subset
 generic point to the generic point. -/
 @[ega "I 7.2.8" "Case 1°"]
 theorem fromSpecStalk_genericPoint
-    {C : Scheme.{u}} [IsIntegral C] (c : C) :
+    {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (c : C) :
     C.fromSpecStalk c (genericPoint (Spec (C.presheaf.stalk c))) = genericPoint C := by
   have hη : genericPoint C ∈ Set.range (C.fromSpecStalk c) := by
     rw [Scheme.range_fromSpecStalk]
@@ -232,7 +232,7 @@ theorem fromSpecStalk_genericPoint
 /-- On an integral scheme the generic morphism of a local ring — the spectrum of its fraction
 field mapping to the scheme — lands on the generic point. -/
 theorem fractionRing_fromSpecStalk_apply
-    {C : Scheme.{u}} [IsIntegral C] (c : C)
+    {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (c : C)
     (z : Spec (.of (FractionRing (C.presheaf.stalk c)))) :
     (Spec.map (CommRingCat.ofHom
       (algebraMap (C.presheaf.stalk c) (FractionRing (C.presheaf.stalk c)))) ≫
@@ -262,7 +262,7 @@ theorem image_mem_of_partialMap
     {S X Y C : Scheme.{u}} (f : X ⟶ Y) (hY : Y ⟶ S)
     (hext : HasEssentiallyFiniteTypeValuativeExtension f hY)
     (p : C ⟶ S) [LocallyOfFiniteType p]
-    [IsNormal C] [IsIntegral C] [NoetherianSpace C]
+    [IsNormal C] [AlgebraicGeometry.IsIntegral C] [NoetherianSpace C]
     (c : C) (hc : IsClosed ({c} : Set C))
     (hdim : ringKrullDim (C.presheaf.stalk c) = 1)
     (q : C ⟶ Y) (hq : q ≫ hY = p)
@@ -340,7 +340,7 @@ covered by the image of the generic point, then the local ring at `c` has dimens
 covering relation and discreteness of the fibres force every point strictly above `c` to be the
 generic point. -/
 theorem ringKrullDim_stalk_eq_one_of_covBy
-    {C Y : Scheme.{u}} [IsIntegral C]
+    {C Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral C]
     (q : C ⟶ Y) [LocallyQuasiFinite q] (c : C)
     (hcov : q c ⋖ q (genericPoint C)) :
     ringKrullDim (C.presheaf.stalk c) = 1 := by
@@ -379,7 +379,7 @@ theorem image_mem_of_fromFunctionField
     {S X Y C : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
     (hY : Y ⟶ S) (hext : HasEssentiallyFiniteTypeValuativeExtension f hY)
     (p : C ⟶ S) [LocallyOfFiniteType p]
-    [IsNormal C] [IsIntegral C] [NoetherianSpace C]
+    [IsNormal C] [AlgebraicGeometry.IsIntegral C] [NoetherianSpace C]
     (c : C) (hc : IsClosed ({c} : Set C))
     (hdim : ringKrullDim (C.presheaf.stalk c) = 1)
     (q : C ⟶ Y) (hq : q ≫ hY = p)
@@ -428,7 +428,7 @@ theorem image_mem_of_fractionRing
     (Z : Set X) (hZ : IsClosed Z) (hφZ : ∀ z, φ z ∈ Z) :
     q c ∈ f '' Z := by
   let C := Spec (.of B)
-  have : IsNormal C := _root_.AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed B
+  have : IsNormal C := isNormal_spec_of_isIntegrallyClosed B
   let : Algebra B C.functionField := instAlgebraCarrierFunctionFieldSpec (.of B)
   have : IsFractionRing B C.functionField := functionField_isFractionRing_of_affine (.of B)
   let e : K ≃ₐ[B] C.functionField :=
@@ -691,7 +691,7 @@ theorem isClosedMap_of_extension_of_noetherianSpace
   intro Z hZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   let E := f '' Z
   have hE : Topology.IsConstructible E := f.isConstructible_image (isConstructible_of_isClosed hZ)
   by_contra hclosed
@@ -755,7 +755,7 @@ theorem isClosedMap_of_extension
   apply hcover.isClosedMap_iff_restrictPreimage.mpr
   intro U
   have : IsAffine U.val.toScheme := U.property
-  have : IsNoetherian U.val.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U.val.toScheme := ⟨⟩
   have h := isClosedMap_of_extension_of_noetherianSpace (f ∣_ U.val) (U.val.ι ≫ hY)
     (isNagataScheme_of_locallyOfFiniteType U.val.ι hNag)
     (extension_of_isPullback hY f hext (f ∣_ U.val) (f ⁻¹ᵁ U.val).ι U.val.ι

@@ -16,15 +16,17 @@ in the maximal ideal of the local ring. When the scheme of `W` is affine this is
   a point of its scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The prime ideal of the ring of an étale chart `W` cut out by a point `u` of its scheme: the
 preimage of the maximal ideal of the local ring at `u` under the germ map. -/
@@ -44,3 +46,4 @@ instance chartPrimeAt_isPrime {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

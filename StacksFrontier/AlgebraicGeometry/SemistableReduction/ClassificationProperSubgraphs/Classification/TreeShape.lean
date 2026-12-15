@@ -36,11 +36,13 @@ exactly `I`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 private lemma minusTwoGraph_neighbor_ncard_le_three (T : NumericalType)
     (I : Finset (Fin T.componentCount)) (hproper : I.card < T.componentCount)
@@ -654,3 +656,4 @@ private lemma minusTwoGraph_isTree (T : NumericalType)
     minusTwoGraph_isAcyclic T I hcard hproper hminus⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -68,18 +68,20 @@ of two equivalent fibred categories.
 * [Stacks Project, Tag 04WR](https://stacks.math.columbia.edu/tag/04WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe uc ux uy uz vc vx vy vz
 
 section FibredMor
 
-variable {C : Type uc} [Category.{vc} C] {X : Type ux} [Category.{vx} X]
-  {Y : Type uy} [Category.{vy} Y] {Z : Type uz} [Category.{vz} Z]
+variable {C : Type uc} [CategoryTheory.Category.{vc} C] {X : Type ux} [CategoryTheory.Category.{vx} X]
+  {Y : Type uy} [CategoryTheory.Category.{vy} Y] {Z : Type uz} [CategoryTheory.Category.{vz} Z]
 
 /-- The identity 1-morphism of fibred categories. -/
 abbrev Functor.fibredMorId (p : X ⥤ C) : Functor.FibredMor p p :=
@@ -96,7 +98,7 @@ abbrev Functor.fibredMorPostcomp {p : X ⥤ C} {q : Y ⥤ C} {r : Z ⥤ C}
     (G : Functor.FibredMor q r) : Functor.FibredMor p q ⥤ Functor.FibredMor p r where
   obj F := Functor.fibredMorComp F G
   map α :=
-    { trans := Functor.whiskerRight α.trans G.functor
+    { trans := CategoryTheory.Functor.whiskerRight α.trans G.functor
       isHomLift x := by
         have := α.isHomLift x
         exact G.isFibredOneMorphism.map_isHomLift _ _ }
@@ -127,12 +129,12 @@ def Functor.equivalenceOverOfFibredMor {p : X ⥤ C} {q : Y ⥤ C}
     ext x
     have := η.hom.isHomLift x
     simpa [Functor.fibredMorNatIso, Functor.fibredMorId, Functor.fibredMorComp] using
-      IsHomLift.fac' p (𝟙 (p.obj x)) (η.hom.trans.app x)
+      CategoryTheory.IsHomLift.fac' p (𝟙 (p.obj x)) (η.hom.trans.app x)
   counit_over := by
     ext y
     have := ε.hom.isHomLift y
     simpa [Functor.fibredMorNatIso, Functor.fibredMorId, Functor.fibredMorComp] using
-      IsHomLift.fac' q (𝟙 (q.obj y)) (ε.hom.trans.app y)
+      CategoryTheory.IsHomLift.fac' q (𝟙 (q.obj y)) (ε.hom.trans.app y)
 
 /-- The forward 1-morphism of an equivalence over the base, as a 1-morphism of fibred
 categories. -/
@@ -140,7 +142,7 @@ abbrev Functor.FibredMor.ofEquivalenceOver {p : X ⥤ C} {q : Y ⥤ C}
     (e : StacksRepresentableCFG.EquivalenceOver p q) : Functor.FibredMor p q :=
   ⟨e.hom.functor, ⟨e.hom.w, by
     intro R T f a b g hg
-    exact e.toEquivalence.isStronglyCartesian_map_functor q e.hom.w f g hg⟩⟩
+    exact (Equivalence.isStronglyCartesian_map_functor e.toEquivalence q e.hom.w f g hg)⟩⟩
 
 /-- The backward 1-morphism of an equivalence over the base, as a 1-morphism of fibred
 categories. -/
@@ -148,7 +150,7 @@ abbrev Functor.FibredMor.ofEquivalenceOverSymm {p : X ⥤ C} {q : Y ⥤ C}
     (e : StacksRepresentableCFG.EquivalenceOver p q) : Functor.FibredMor q p :=
   ⟨e.inv.functor, ⟨e.inv.w, by
     intro R T f a b g hg
-    exact e.toEquivalence.symm.isStronglyCartesian_map_functor p e.inv.w f g hg⟩⟩
+    exact (Equivalence.isStronglyCartesian_map_functor e.toEquivalence.symm p e.inv.w f g hg)⟩⟩
 
 /-- The unit of an equivalence over the base, in the category of 1-morphisms of fibred
 categories. -/
@@ -172,13 +174,13 @@ private def restrictMorUnitIso {p : X ⥤ C} {q : Y ⥤ C} (r : Z ⥤ C)
     𝟭 _ ≅ Functor.restrictMor (q := r) (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism ⋙
       Functor.restrictMor (q := r)
         (Functor.FibredMor.ofEquivalenceOverSymm e).isFibredOneMorphism :=
-  NatIso.ofComponents (fun H =>
-    Functor.FibredMor.isoMk (Functor.isoWhiskerRight e.counitIso.symm H.functor) (by
+  CategoryTheory.NatIso.ofComponents (fun H =>
+    Functor.FibredMor.isoMk (CategoryTheory.Functor.isoWhiskerRight e.counitIso.symm H.functor) (by
       intro x
       have h₁ : q.IsHomLift (𝟙 (q.obj x)) (e.counitIso.app x).hom :=
         e.isHomLift_counitIso_hom_app x
       have h₂ : q.IsHomLift (𝟙 (q.obj x)) (e.counitIso.inv.app x) :=
-        IsHomLift.lift_id_inv q (q.obj x) (e.counitIso.app x)
+        CategoryTheory.IsHomLift.lift_id_inv q (q.obj x) (e.counitIso.app x)
       exact H.isFibredOneMorphism.map_isHomLift (𝟙 (q.obj x)) (e.counitIso.inv.app x))) (by
         intro H H' α
         apply Functor.FibredMor.Hom.ext'
@@ -193,7 +195,7 @@ theorem Functor.restrictMor_isEquivalence_of_equivalenceOver {p : X ⥤ C} {q : 
     (e : StacksRepresentableCFG.EquivalenceOver p q) :
     (Functor.restrictMor (q := r)
       (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism).IsEquivalence :=
-  (Equivalence.mk _ _ (restrictMorUnitIso r e)
+  (CategoryTheory.Equivalence.mk _ _ (restrictMorUnitIso r e)
     (restrictMorUnitIso r e.symm).symm).isEquivalence_functor
 
 /-- **Two stackifications of one fibred category are equivalent over the base.** If restriction
@@ -228,14 +230,14 @@ section StageThree
 
 universe w t₁ t₂ t₃ vb
 
-variable {C : Type t₁} [Category.{vb} C] {X : Type t₂} [Category.{max t₁ t₂ w vb} X]
-  {Y : Type t₃} [Category.{max t₁ t₂ w vb} Y]
+variable {C : Type t₁} [CategoryTheory.Category.{vb} C] {X : Type t₂} [CategoryTheory.Category.{max t₁ t₂ w vb} X]
+  {Y : Type t₃} [CategoryTheory.Category.{max t₁ t₂ w vb} Y]
 
 /-- **Stacks 04W9 for the explicit stackification of Stacks 02ZN.** Restriction along the
 canonical 1-morphism of a fibred category into its three-stage stackification is an equivalence of
 morphism categories into any stack over the site. -/
 theorem Functor.restrictMor_toStageThree_isEquivalence (p : X ⥤ C) [p.IsFibered]
-    (J : GrothendieckTopology C) {t : Y ⥤ C} (ht : t.IsStack J) :
+    (J : CategoryTheory.GrothendieckTopology C) {t : Y ⥤ C} (ht : (IsStack t J)) :
     (Functor.restrictMor (q := t) (Functor.isFibredOneMorphism_toStageThree p J)).IsEquivalence :=
   have := ht.isFibered
   Functor.Stackification.restrict_isEquivalence
@@ -246,17 +248,17 @@ theorem Functor.restrictMor_toStageThree_isEquivalence (p : X ⥤ C) [p.IsFibere
 /-- **A fibred category equivalent over the site to a stack is equivalent over the site to its own
 three-stage stackification.** -/
 noncomputable def Functor.stageThreeEquivalenceOfEquivalence {p : X ⥤ C} {q : Y ⥤ C}
-    [p.IsFibered] (J : GrothendieckTopology C) (hq : q.IsStack J)
+    [p.IsFibered] (J : CategoryTheory.GrothendieckTopology C) (hq : (IsStack q J))
     (e : StacksRepresentableCFG.EquivalenceOver p q) :
-    StacksRepresentableCFG.EquivalenceOver (p.stageThreeProj J) q := by
-  let A : Functor.FibredMor p (p.stageThreeProj J) :=
-    ⟨p.toStageThree J, Functor.isFibredOneMorphism_toStageThree p J⟩
+    StacksRepresentableCFG.EquivalenceOver ((stageThreeProj p J)) q := by
+  let A : Functor.FibredMor p ((stageThreeProj p J)) :=
+    ⟨(toStageThree p J), Functor.isFibredOneMorphism_toStageThree p J⟩
   let B := Functor.FibredMor.ofEquivalenceOver e
   have hP := Functor.isStack_stageThreeProj p J
   have h₁ := Functor.restrictMor_toStageThree_isEquivalence p J hq
   have h₂ := Functor.restrictMor_toStageThree_isEquivalence p J hP
   have h₃ := Functor.restrictMor_isEquivalence_of_equivalenceOver q e
-  have h₄ := Functor.restrictMor_isEquivalence_of_equivalenceOver (p.stageThreeProj J) e
+  have h₄ := Functor.restrictMor_isEquivalence_of_equivalenceOver ((stageThreeProj p J)) e
   exact Functor.equivalenceOverOfUniversalMorphisms A B
 
 end StageThree
@@ -265,36 +267,36 @@ section StageThreeCongr
 
 universe w t₁ t₂ t₃ vb
 
-variable {C : Type t₁} [Category.{vb} C] {X : Type t₂} [Category.{max t₁ t₂ w vb} X]
-  {Y : Type t₂} [Category.{max t₁ t₂ w vb} Y]
+variable {C : Type t₁} [CategoryTheory.Category.{vb} C] {X : Type t₂} [CategoryTheory.Category.{max t₁ t₂ w vb} X]
+  {Y : Type t₂} [CategoryTheory.Category.{max t₁ t₂ w vb} Y]
 
 /-- **Equivalent fibred categories have equivalent three-stage stackifications.** -/
 noncomputable def Functor.stageThreeCongr {p : X ⥤ C} {q : Y ⥤ C} [p.IsFibered] [q.IsFibered]
-    (J : GrothendieckTopology C) (e : StacksRepresentableCFG.EquivalenceOver p q) :
-    StacksRepresentableCFG.EquivalenceOver (p.stageThreeProj J) (q.stageThreeProj J) := by
-  let A : Functor.FibredMor p (p.stageThreeProj J) :=
-    ⟨p.toStageThree J, Functor.isFibredOneMorphism_toStageThree p J⟩
-  let Q : Functor.FibredMor q (q.stageThreeProj J) :=
-    ⟨q.toStageThree J, Functor.isFibredOneMorphism_toStageThree q J⟩
+    (J : CategoryTheory.GrothendieckTopology C) (e : StacksRepresentableCFG.EquivalenceOver p q) :
+    StacksRepresentableCFG.EquivalenceOver ((stageThreeProj p J)) ((stageThreeProj q J)) := by
+  let A : Functor.FibredMor p ((stageThreeProj p J)) :=
+    ⟨(toStageThree p J), Functor.isFibredOneMorphism_toStageThree p J⟩
+  let Q : Functor.FibredMor q ((stageThreeProj q J)) :=
+    ⟨(toStageThree q J), Functor.isFibredOneMorphism_toStageThree q J⟩
   let B := Functor.fibredMorComp (Functor.FibredMor.ofEquivalenceOver e) Q
   have hP := Functor.isStack_stageThreeProj p J
   have hQ := Functor.isStack_stageThreeProj q J
   have h₁ := Functor.restrictMor_toStageThree_isEquivalence p J hP
   have h₂ := Functor.restrictMor_toStageThree_isEquivalence p J hQ
-  have h₃ : (Functor.restrictMor (q := p.stageThreeProj J)
+  have h₃ : (Functor.restrictMor (q := (stageThreeProj p J))
       B.isFibredOneMorphism).IsEquivalence := by
     have hq₁ := Functor.restrictMor_toStageThree_isEquivalence q J hP
-    have hq₂ := Functor.restrictMor_isEquivalence_of_equivalenceOver (p.stageThreeProj J) e
-    change (Functor.restrictMor (q := p.stageThreeProj J) Q.isFibredOneMorphism ⋙
-      Functor.restrictMor (q := p.stageThreeProj J)
+    have hq₂ := Functor.restrictMor_isEquivalence_of_equivalenceOver ((stageThreeProj p J)) e
+    change (Functor.restrictMor (q := (stageThreeProj p J)) Q.isFibredOneMorphism ⋙
+      Functor.restrictMor (q := (stageThreeProj p J))
         (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism).IsEquivalence
     infer_instance
-  have h₄ : (Functor.restrictMor (q := q.stageThreeProj J)
+  have h₄ : (Functor.restrictMor (q := (stageThreeProj q J))
       B.isFibredOneMorphism).IsEquivalence := by
     have hq₁ := Functor.restrictMor_toStageThree_isEquivalence q J hQ
-    have hq₂ := Functor.restrictMor_isEquivalence_of_equivalenceOver (q.stageThreeProj J) e
-    change (Functor.restrictMor (q := q.stageThreeProj J) Q.isFibredOneMorphism ⋙
-      Functor.restrictMor (q := q.stageThreeProj J)
+    have hq₂ := Functor.restrictMor_isEquivalence_of_equivalenceOver ((stageThreeProj q J)) e
+    change (Functor.restrictMor (q := (stageThreeProj q J)) Q.isFibredOneMorphism ⋙
+      Functor.restrictMor (q := (stageThreeProj q J))
         (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism).IsEquivalence
     infer_instance
   exact Functor.equivalenceOverOfUniversalMorphisms A B
@@ -305,20 +307,20 @@ section Pullback
 
 universe t₁ t₂ t₃ t₄ vb vt vt'
 
-variable {C : Type t₁} [Category.{vb} C] {X : Type t₂} [Category.{vt} X]
-  {Y : Type t₃} [Category.{vt'} Y] {Z : Type t₄} [Category.{vb} Z]
+variable {C : Type t₁} [CategoryTheory.Category.{vb} C] {X : Type t₂} [CategoryTheory.Category.{vt} X]
+  {Y : Type t₃} [CategoryTheory.Category.{vt'} Y] {Z : Type t₄} [CategoryTheory.Category.{vb} Z]
 
 /-- **An equivalence over the base lifts to an equivalence over the base of the identity functor
 on the comma categories of Stacks 04WF.** -/
 noncomputable def Comma.commaUnitIsoOfEquivalenceOver {p : X ⥤ C} {q : Y ⥤ C} (i : C ⥤ Z)
     (e : StacksRepresentableCFG.EquivalenceOver p q) :
-    𝟭 (Comma (𝟭 Z) (p ⋙ i)) ≅ commaMapOver i e.hom.w ⋙ commaMapOver i e.inv.w :=
-  NatIso.ofComponents (fun x => Comma.isoMk (Iso.refl _) (e.unitIso.app x.right) (by
+    𝟭 (CategoryTheory.Comma (𝟭 Z) (p ⋙ i)) ≅ commaMapOver i e.hom.w ⋙ commaMapOver i e.inv.w :=
+  CategoryTheory.NatIso.ofComponents (fun x => CategoryTheory.Comma.isoMk (CategoryTheory.Iso.refl _) (e.unitIso.app x.right) (by
     have he := congrArg (fun α => α.app x.right) e.unit_over
     dsimp at he
-    simp [commaMapOver, he, eqToHom_map])) (by
+    simp [commaMapOver, he, CategoryTheory.eqToHom_map])) (by
       intro x y f
-      apply Comma.hom_ext
+      apply CategoryTheory.Comma.hom_ext
       · simp
       · exact e.unitIso.hom.naturality f.right)
 
@@ -336,27 +338,27 @@ theorem Comma.pullbackLocalizationMap_isEquivalence {p : X ⥤ C} {q : Y ⥤ C} 
     (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism
   let Q := pullbackLocalizationMap i
     (Functor.FibredMor.ofEquivalenceOverSymm e).isFibredOneMorphism
-  have liftP : Localization.Lifting A.Q A (M ⋙ B.Q) P :=
-    ⟨eqToIso (pullbackLocalizationMap_fac i
+  have liftP : CategoryTheory.Localization.Lifting A.Q A (M ⋙ B.Q) P :=
+    ⟨CategoryTheory.eqToIso (pullbackLocalizationMap_fac i
       (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)⟩
-  have liftQ : Localization.Lifting B.Q B (N ⋙ A.Q) Q :=
-    ⟨eqToIso (pullbackLocalizationMap_fac i
+  have liftQ : CategoryTheory.Localization.Lifting B.Q B (N ⋙ A.Q) Q :=
+    ⟨CategoryTheory.eqToIso (pullbackLocalizationMap_fac i
       (Functor.FibredMor.ofEquivalenceOverSymm e).isFibredOneMorphism)⟩
-  apply Localization.isEquivalence A.Q A B.Q B (M ⋙ B.Q) P (N ⋙ A.Q) Q
-  · exact Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft M
-        (eqToIso (pullbackLocalizationMap_fac i
+  apply CategoryTheory.Localization.isEquivalence A.Q A B.Q B (M ⋙ B.Q) P (N ⋙ A.Q) Q
+  · exact CategoryTheory.Functor.associator _ _ _ ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft M
+        (CategoryTheory.eqToIso (pullbackLocalizationMap_fac i
           (Functor.FibredMor.ofEquivalenceOverSymm e).isFibredOneMorphism)) ≪≫
-      (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (Comma.commaUnitIsoOfEquivalenceOver i e).symm A.Q ≪≫
-      Functor.leftUnitor _
-  · exact Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft N
-        (eqToIso (pullbackLocalizationMap_fac i
+      (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (Comma.commaUnitIsoOfEquivalenceOver i e).symm A.Q ≪≫
+      CategoryTheory.Functor.leftUnitor _
+  · exact CategoryTheory.Functor.associator _ _ _ ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft N
+        (CategoryTheory.eqToIso (pullbackLocalizationMap_fac i
           (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)) ≪≫
-      (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (Comma.commaUnitIsoOfEquivalenceOver i e.symm).symm B.Q ≪≫
-      Functor.leftUnitor _
+      (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (Comma.commaUnitIsoOfEquivalenceOver i e.symm).symm B.Q ≪≫
+      CategoryTheory.Functor.leftUnitor _
 
 /-- **A functor over the base which is an equivalence of categories is an equivalence over the
 base**, when its source is fibred. -/
@@ -371,9 +373,9 @@ theorem Functor.nonempty_equivalenceOver_of_isEquivalence {p : X ⥤ C} {q : Y �
     let x := F.objPreimage y
     let ε := F.objObjPreimageIso y
     let f := (q.mapIso ε).inv
-    let g := Functor.IsPreFibered.pullbackMap (p := F ⋙ q) (a := x) rfl f
-    have hiso : IsIso g := Functor.IsStronglyCartesian.isIso_of_base_isIso (p := F ⋙ q) f g
-    let k := F.mapIso (asIso g) ≪≫ ε
+    let g := CategoryTheory.Functor.IsPreFibered.pullbackMap (p := F ⋙ q) (a := x) rfl f
+    have hiso : CategoryTheory.IsIso g := CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso (p := F ⋙ q) f g
+    let k := F.mapIso (CategoryTheory.asIso g) ≪≫ ε
     refine ⟨_, k, ?_⟩
     have hlift : q.IsHomLift f (F.map g) :=
       Functor.isHomLift_map_of_comp_eq rfl f g
@@ -391,8 +393,8 @@ section PullbackCongr
 
 universe c₁ c₂ c₄ wb wx
 
-variable {C : Type c₁} [Category.{wb} C] {Z : Type c₄} [Category.{wb} Z]
-  {X : Type c₂} [Category.{wx} X] {Y : Type c₂} [Category.{wx} Y]
+variable {C : Type c₁} [CategoryTheory.Category.{wb} C] {Z : Type c₄} [CategoryTheory.Category.{wb} Z]
+  {X : Type c₂} [CategoryTheory.Category.{wx} X] {Y : Type c₂} [CategoryTheory.Category.{wx} Y]
 
 /-- **Equivalent fibred categories have equivalent pullbacks along a morphism of sites.** The
 pullback is taken in the explicit form of Stacks 04WJ: the three-stage stackification of the
@@ -403,14 +405,14 @@ category under two different names, so an instance supplied under one name is in
 phrased under the other; passing the witnesses explicitly makes the statement usable from either
 spelling. -/
 theorem Comma.nonempty_equivalenceOver_stageThreeProj_pullbackProj
-    (p : X ⥤ C) (q : Y ⥤ C) (i : C ⥤ Z) (K : GrothendieckTopology Z)
+    (p : X ⥤ C) (q : Y ⥤ C) (i : C ⥤ Z) (K : CategoryTheory.GrothendieckTopology Z)
     (hp : p.IsFibered) (hq : q.IsFibered) (hC : HasFiniteLimits C)
     (hi : PreservesFiniteLimits i) (hpi : (Comma.pullbackProj p i).IsFibered)
     (hqi : (Comma.pullbackProj q i).IsFibered)
     (e : StacksRepresentableCFG.EquivalenceOver p q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (letI := hpi; (Comma.pullbackProj p i).stageThreeProj K)
-      (letI := hqi; (Comma.pullbackProj q i).stageThreeProj K)) := by
+      (letI := hpi; (Functor.stageThreeProj (Comma.pullbackProj p i) K))
+      (letI := hqi; (Functor.stageThreeProj (Comma.pullbackProj q i) K))) := by
   have hp' := hp
   have hq' := hq
   have hC' := hC
@@ -428,3 +430,4 @@ end PullbackCongr
 end CategoryTheory
 
 end
+end Stacks

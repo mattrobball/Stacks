@@ -38,10 +38,11 @@ left exact).
 * [Stacks Project, Tag 0CZU](https://stacks.math.columbia.edu/tag/0CZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
@@ -147,7 +148,7 @@ theorem relBase_fSharpSetComp :
     fSharpSetComp (relBaseRight f').toRingedToposModulesHom
         (relBaseProjection f').toRingedToposModulesHom ≫
         (Functor.leftUnitor f'.toToposHom.pushforward).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) =
       fSharpSet f'.toRingedToposModulesHom := by
   have hψ := AlgebraicGeometry.RingedToposHom.ringFsharp_forget (relBaseProjection f')
   have hφ := AlgebraicGeometry.RingedToposHom.ringFsharp_forget (relBaseRight f')
@@ -163,7 +164,7 @@ theorem relBase_fSharpSetComp :
   have e1 : fSharpSetComp (relBaseRight f').toRingedToposModulesHom
         (relBaseProjection f').toRingedToposModulesHom ≫
         (Functor.leftUnitor f'.toToposHom.pushforward).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) =
       (sheafCompose S'.J (forget CommRingCat.{w})).map
           ((commRingImageAdjunction f'.toToposHom).unit.app S'.O) ≫
         f'.toToposHom.pushforward.map ((sheafCompose X'.J (forget CommRingCat.{w})).map
@@ -317,3 +318,4 @@ end RelativeBase
 end Deformation.ToposThickening
 
 end
+end Stacks

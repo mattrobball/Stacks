@@ -79,7 +79,7 @@ presheaf of units of the structure presheaf of the site, recorded additively so 
 abelian presheaf. -/
 @[sga "4 IX 3.0" "presheaf of sections Γ(U", sga "4½ Arcata 2.2.2"]
 abbrev multiplicativeGroupPresheaf : Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  unitsPresheaf (toOver ⋙ Over.forget S)
+  AlgebraicGeometry.unitsPresheaf (toOver ⋙ Over.forget S)
 
 /-- The multiplicative group presheaf of a site of schemes over `S` is a sheaf as soon as the
 restriction to the site of the presheaf of types of invertible global functions is a sheaf: the
@@ -103,7 +103,7 @@ global functions on the site. -/
 @[simp, sga "4½ Arcata 2.2.2"]
 theorem multiplicativeGroupSheaf_obj (J : GrothendieckTopology C)
     (h : Presheaf.IsSheaf J (toOver.op ⋙ globalUnitsOver S)) :
-    (multiplicativeGroupSheaf S toOver J h).obj = unitsPresheaf (toOver ⋙ Over.forget S) :=
+    (multiplicativeGroupSheaf S toOver J h).obj = AlgebraicGeometry.unitsPresheaf (toOver ⋙ Over.forget S) :=
   rfl
 
 end Stacks.Sites
@@ -116,101 +116,101 @@ variable (S : Scheme.{u})
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the big fppf site over `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
       ((Over.post (X := B.obj hS) B.inclusion).op ⋙ Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_bigFppf_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_bigFppf_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the big fppf site.**  `𝐆_m` as an abelian sheaf on
 `(Sch/S)_{fppf}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the big fppf site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.BigFppfOver.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S (Over.post (X := B.obj hS) B.inclusion)
-    (topology B S hS) (isSheaf_globalUnits S B hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_globalUnits S B hS)
 
 end BigFppfOver
 
 namespace BigSyntomicOver
 
-variable (B : BigSyntomicSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the big syntomic site over `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.BigSyntomicOver.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigSyntomicOver.topology B S hS)
       ((Over.post (X := B.obj S hS) B.inclusion).op ⋙ Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_bigSyntomic_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_bigSyntomic_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the big syntomic site.**  `𝐆_m` as an abelian sheaf on
 `(Sch/S)_{syntomic}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the big syntomic site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.BigSyntomicOver.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigSyntomicOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S (Over.post (X := B.obj S hS) B.inclusion)
-    (topology B S hS) (isSheaf_globalUnits S B hS)
+    (Stacks.AlgebraicGeometry.BigSyntomicOver.topology B S hS) (Stacks.AlgebraicGeometry.BigSyntomicOver.isSheaf_globalUnits S B hS)
 
 end BigSyntomicOver
 
 namespace BigSmoothOver
 
-variable (B : BigSmoothSite.{u}) (hS : S.size < B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
 
 /-- Invertible global functions are a sheaf of types on the big smooth site over `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.BigSmoothOver.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigSmoothOver.topology B S hS)
       ((Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)).op ⋙
         Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_bigSmooth_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_bigSmooth_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the big smooth site.**  `𝐆_m` as an abelian sheaf on
 `(Sch/S)_{smooth}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the big smooth site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.BigSmoothOver.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S
-    (Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)) (topology B S hS)
-    (isSheaf_globalUnits S B hS)
+    (Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)) (Stacks.AlgebraicGeometry.BigSmoothOver.topology B S hS)
+    (Stacks.AlgebraicGeometry.BigSmoothOver.isSheaf_globalUnits S B hS)
 
 end BigSmoothOver
 
 namespace BigEtaleOver
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the big étale site over `S`. -/
 @[sga "4 IX 3.0" "partial"]
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleOver.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS)
       ((Over.post (X := B.obj S hS) B.inclusion).op ⋙ Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_chosenBigEtale_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_chosenBigEtale_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the big étale site.**  `𝐆_m` as an abelian sheaf on
 `(Sch/S)_{étale}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the big étale site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.BigEtaleOver.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S (Over.post (X := B.obj S hS) B.inclusion)
-    (topology B S hS) (isSheaf_globalUnits S B hS)
+    (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) (Stacks.AlgebraicGeometry.BigEtaleOver.isSheaf_globalUnits S B hS)
 
 end BigEtaleOver
 
 namespace BigZariskiOver
 
-variable (B : BigZariskiSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the big Zariski site over `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.BigZariskiOver.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS)
       ((Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).op ⋙
         Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_bigZariski_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_bigZariski_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the big Zariski site.**  `𝐆_m` as an abelian sheaf on
 `(Sch/S)_{Zar}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the big Zariski site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.BigZariskiOver.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S
-    (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion) (topology B S hS)
-    (isSheaf_globalUnits S B hS)
+    (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion) (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS)
+    (Stacks.AlgebraicGeometry.BigZariskiOver.isSheaf_globalUnits S B hS)
 
 end BigZariskiOver
 
@@ -218,44 +218,44 @@ end BigZariskiOver
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the small étale site of `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
-      ((inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion).op ⋙
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion).op ⋙
         Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_chosenSmallEtale_of_isSheaf_fpqc B S hS _
+  Stacks.AlgebraicGeometry.isSheaf_chosenSmallEtale_of_isSheaf_fpqc B S hS _
     (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the small étale site.**  `𝐆_m` as an abelian sheaf on
 `S_{étale}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the small étale site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S
-    (inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) (topology B S hS)
-    (isSheaf_globalUnits S B hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.isSheaf_globalUnits S B hS)
 
 end SmallEtale
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (hS : B.Contains S)
 
 /-- Invertible global functions are a sheaf of types on the small Zariski site of `S`. -/
-theorem isSheaf_globalUnits :
-    Presheaf.IsSheaf (topology B S hS)
-      ((inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).op ⋙
+theorem _root_.Stacks.AlgebraicGeometry.SmallZariski.isSheaf_globalUnits :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallZariski.topology B S hS)
+      ((Stacks.AlgebraicGeometry.SmallZariski.inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).op ⋙
         Stacks.Sites.globalUnitsOver S) :=
-  isSheaf_smallZariski_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
+  Stacks.AlgebraicGeometry.isSheaf_smallZariski_of_isSheaf_fpqc B S hS _ (Stacks.Sites.isSheaf_fpqcOver_globalUnits S)
 
 /-- **Stacks 03P4, part (2), the small Zariski site.**  `𝐆_m` as an abelian sheaf on
 `S_{Zar}`. -/
 @[stacks 03P4 "part (2), 𝐆_m on the small Zariski site"]
-def multiplicativeGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.SmallZariski.multiplicativeGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.SmallZariski.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.multiplicativeGroupSheaf S
-    (inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion)
-    (topology B S hS) (isSheaf_globalUnits S B hS)
+    (Stacks.AlgebraicGeometry.SmallZariski.inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion)
+    (Stacks.AlgebraicGeometry.SmallZariski.topology B S hS) (Stacks.AlgebraicGeometry.SmallZariski.isSheaf_globalUnits S B hS)
 
 end SmallZariski
 

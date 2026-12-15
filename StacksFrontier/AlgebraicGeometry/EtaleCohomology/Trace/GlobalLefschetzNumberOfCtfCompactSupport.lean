@@ -77,9 +77,9 @@ theorem frobeniusBaseChangeDerivedMap_app_Q
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left)) :
     (frobeniusBaseChangeDerivedMap.{u, r} Λ Y kbar p q hcard).app (DerivedCategory.Plus.Q.obj C) ≫
         (etaleModuleDerivedDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard)).map
-          ((Functor.mapDerivedCategoryPlusQIso
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
             (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar))).hom.app C) =
-      (Functor.mapDerivedCategoryPlusQIso
+      (CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar))).hom.app C ≫
         frobeniusRestrictionDerivedMap.{u, r} Λ Y kbar p q hcard C := by
   let i := etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)
@@ -89,10 +89,10 @@ theorem frobeniusBaseChangeDerivedMap_app_Q
   let q' := (DerivedCategory.Plus.quotientCompQhIso _).app (i.mapCochainComplexPlus.obj C)
   let q₂ := (DerivedCategory.Plus.quotientCompQhIso _).app
     (P.mapCochainComplexPlus.obj (i.mapCochainComplexPlus.obj C))
-  have hι : (Functor.mapDerivedCategoryPlusQIso i).hom.app C =
-      i.mapDerivedCategoryPlus.map qC.inv ≫ i.mapDerivedCategoryPlusFactorsh.hom.app X₀ ≫
+  have hι : (CategoryTheory.Functor.mapDerivedCategoryPlusQIso i).hom.app C =
+      (CategoryTheory.Functor.mapDerivedCategoryPlus i).map qC.inv ≫ (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh i).hom.app X₀ ≫
         q'.hom := by
-    simp only [Functor.mapDerivedCategoryPlusQIso, Iso.trans_hom, NatTrans.comp_app,
+    simp only [CategoryTheory.Functor.mapDerivedCategoryPlusQIso, Iso.trans_hom, NatTrans.comp_app,
       Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
       Functor.whiskerRight_app, Iso.symm_hom, Functor.associator_hom_app,
       Functor.associator_inv_app, Category.id_comp, mapHomotopyCategoryPlusFactors_hom_app]
@@ -112,7 +112,7 @@ theorem frobeniusBaseChangeDerivedMap_app_Q
   have hmQ : m.app (DerivedCategory.Plus.Q.obj C) =
       F.map qC.inv ≫ m.app (DerivedCategory.Plus.Qh.obj X₀) ≫ RP.map (F.map qC.hom) := by
     rw [← hnat, ← Category.assoc, ← F.map_comp, Iso.inv_hom_id, F.map_id, Category.id_comp]
-  have hτ : (Functor.mapHomotopyCategoryPlusNatTrans
+  have hτ : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard)).app X₀ ≫
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (i ⋙ P))).inv.app X₀ =
       (HomotopyCategory.Plus.quotient _).map tw := by
@@ -139,12 +139,12 @@ theorem frobeniusBaseChangeDerivedMap_app_Q
           ((HomotopyCategory.Plus.quotient _).obj (i.mapCochainComplexPlus.obj C)) ≫
         RP.map q'.hom := rfl
   rw [hmQ, hm, hι, hD, hH]
-  have hc : RP.map (i.mapDerivedCategoryPlusFactorsh.inv.app X₀) ≫ RP.map (F.map qC.hom) ≫
-      RP.map (i.mapDerivedCategoryPlus.map qC.inv ≫ i.mapDerivedCategoryPlusFactorsh.hom.app X₀ ≫
+  have hc : RP.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh i).inv.app X₀) ≫ RP.map (F.map qC.hom) ≫
+      RP.map ((CategoryTheory.Functor.mapDerivedCategoryPlus i).map qC.inv ≫ (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh i).hom.app X₀ ≫
         q'.hom) = RP.map q'.hom := by
     rw [← RP.map_comp, ← RP.map_comp]
     exact congrArg RP.map (cancel_two_inverses _ _ _ _ _ (F.mapIso qC).hom_inv_id
-      (i.mapDerivedCategoryPlusFactorsh.inv_hom_id_app X₀))
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh i).inv_hom_id_app X₀))
   exact assemble_frobenius _ _ _ _ _ _ _ _ _ _ _ hc hq
 
 /-- Pasting the image under `G` of a commutative square with two commutative squares in `𝒟`. -/
@@ -172,7 +172,7 @@ def frobeniusCohomologyModelsIso (C : CochainComplex.Plus (EtaleModules.{u, r} �
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)) :=
   (etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange Y kbar)).mapIso
-      ((Functor.mapDerivedCategoryPlusQIso
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
         (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar))).app C) ≪≫
     (etaleModuleDerivedGlobalSectionsCompIso.{u, r} Λ
       (pullback.snd Y.hom (specAlgebraMap k kbar))).app
@@ -192,7 +192,7 @@ theorem frobeniusGlobalSectionsEndo_comp_frobeniusCohomologyModelsIso_hom
   let s := pullback.snd Y.hom (specAlgebraMap k kbar)
   let π := geometricFrobeniusBaseChange Y kbar p q hcard
   let hπ := geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard
-  let ι := (Functor.mapDerivedCategoryPlusQIso
+  let ι := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso
     (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar))).app C
   let RΓ := etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange Y kbar)
   let gπ := etaleModuleDerivedGlobalSectionsCompIso.{u, r} Λ π

@@ -39,9 +39,10 @@ finite type point as a formal base (`Deformation.Artin.completedFormalBase`), an
 lifting of compatible reductions of formal objects to complete local bases.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -180,7 +181,7 @@ private theorem formalBaseQuotient_transition
 /-- Every arrow in a category fibred in groupoids is strongly Cartesian. -/
 theorem stronglyCartesian_of_fibered
     {C D : Type*} [Category C] [Category D] {p : C ⥤ D}
-    (hp : p.IsFiberedInGroupoids) {a b : C} (φ : a ⟶ b) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {a b : C} (φ : a ⟶ b) :
     p.IsStronglyCartesian (p.map φ) φ := by
   refine ⟨fun {a'} f ψ hψ => ?_⟩
   have hcomm : f ≫ p.map φ = p.map ψ := IsHomLift.eq_of_isHomLift p _ ψ
@@ -203,7 +204,7 @@ private theorem formal_restriction_isHomLift
     (ht : (eqToHom (Y.level_eq n).symm ≫ p.map t ≫ eqToHom hx).left.hom =
       AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n ≫
         eqToHom (congrArg (fun A : Deformation.Artin.FormalBase S => Spec (.of A.R)) hbase))
-    (i : siteObject B S hS hN (A.truncationToS n) ⟶
+    (i : AlgebraicGeometry.siteObject B S hS hN (A.truncationToS n) ⟶
       Deformation.Artin.baseOver B S hS A hA)
     (hi : i.left.hom = AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n) :
     p.IsHomLift i t := by
@@ -217,7 +218,7 @@ private theorem formal_restriction_isHomLift
 /-- Two lifts of morphisms over isomorphic base maps are related by a lift of the isomorphism. -/
 private theorem exists_iso_of_isHomLift_of_baseIso
     {C E : Type*} [Category C] [Category E] {p : E ⥤ C}
-    (hp : p.IsFiberedInGroupoids) {c c' d : C} (g : c' ≅ c)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {c c' d : C} (g : c' ≅ c)
     (i : c ⟶ d) (i' : c' ⟶ d) (h : i' = g.hom ≫ i)
     {x y z : E} (r : x ⟶ z) (s : y ⟶ z)
     (hr : p.IsHomLift i r) (hs : p.IsHomLift i' s) :
@@ -242,7 +243,7 @@ private theorem exists_iso_of_isHomLift_of_baseIso
 theorem formal_restriction_iso
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids) (Y : Deformation.Artin.FormalObject B S hS p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (Y : Deformation.Artin.FormalObject B S hS p)
     (A : Deformation.Artin.FormalBase S) (hbase : Y.base = A)
     (hA : B.Contains (Spec (.of A.R))) (n : ℕ)
     (hN : B.Contains (A.truncation n))
@@ -251,19 +252,19 @@ theorem formal_restriction_iso
     (ht : (eqToHom (Y.level_eq n).symm ≫ p.map t ≫ eqToHom hx).left.hom =
       AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n ≫
         eqToHom (congrArg (fun A : Deformation.Artin.FormalBase S => Spec (.of A.R)) hbase))
-    (y : p.Fiber (siteObject B S hS hN (A.truncationToS n)))
-    (i : siteObject B S hS hN (A.truncationToS n) ⟶
+    (y : p.Fiber (AlgebraicGeometry.siteObject B S hS hN (A.truncationToS n)))
+    (i : AlgebraicGeometry.siteObject B S hS hN (A.truncationToS n) ⟶
       Deformation.Artin.baseOver B S hS A hA)
     (hi : i.left.hom = AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n)
     (r : y.val ⟶ x) (hr : p.IsHomLift i r) :
     ∃ e : Y.level n ≅ y.val, e.hom ≫ r = t ∧
-      p.IsHomLift (𝟙 (siteObject B S hS hN (A.truncationToS n))) e.hom := by
+      p.IsHomLift (𝟙 (AlgebraicGeometry.siteObject B S hS hN (A.truncationToS n))) e.hom := by
   have htt := formal_restriction_isHomLift Y A hbase hA n hN x hx t ht i hi
   simpa using exists_iso_of_isHomLift_of_baseIso hp (Iso.refl _) i i (by simp) r t hr htt
 
 theorem restriction_iso_of_baseIso
     {C E : Type*} [Category C] [Category E] {p : E ⥤ C}
-    (hp : p.IsFiberedInGroupoids) {c c' d : C} (g : c' ≅ c)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {c c' d : C} (g : c' ≅ c)
     (i : c ⟶ d) (i' : c' ⟶ d) (h : i' = g.hom ≫ i)
     {x y z : E} (r : x ⟶ z) (s : y ⟶ z)
     (hr : p.IsHomLift i r) (hs : p.IsHomLift i' s) :
@@ -294,7 +295,7 @@ theorem exists_chosenBase_ringEquiv
 /-- Pullbacks of an object along a compatible sequence of base maps form a tower. -/
 private theorem exists_restriction_tower
     {C E : Type*} [Category C] [Category E] {p : E ⥤ C}
-    (hp : p.IsFiberedInGroupoids) {c : C} (x : E) (hx : p.obj x = c)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {c : C} (x : E) (hx : p.obj x = c)
     (b : ℕ → C) (d : ∀ n, b n ⟶ b (n + 1)) (i : ∀ n, b n ⟶ c)
     (hi : ∀ n, d n ≫ i (n + 1) = i n) :
     ∃ (y : ℕ → E) (r : ∀ n, y n ⟶ x) (t : ∀ n, y n ⟶ y (n + 1)),
@@ -322,7 +323,7 @@ private theorem exists_restriction_tower
 private theorem exists_formal_restriction
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids) (A : Deformation.Artin.FormalBase S)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (A : Deformation.Artin.FormalBase S)
     (hA : B.Contains (Spec (.of A.R)))
     (hAn : ∀ n, B.Contains (A.truncation n))
     (x : F) (hx : p.obj x = Deformation.Artin.baseOver B S hS A hA) :
@@ -666,3 +667,4 @@ theorem isIso_of_bijective_artinianLocalHom
 end Deformation.Artin
 
 end
+end Stacks

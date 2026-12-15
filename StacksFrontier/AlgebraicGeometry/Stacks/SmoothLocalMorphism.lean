@@ -92,15 +92,17 @@ same proposition on the nose; `isFlat_iff_hasPropertyOnSomeSmoothDiagram` record
 * [Stacks Project, Tag 06PW](https://stacks.math.columbia.edu/tag/06PW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A property of morphisms of presheaves on the big fppf site of `S`, read as a property of
 morphisms in the category of algebraic spaces over `S` by applying it to the underlying morphism
@@ -125,13 +127,13 @@ apex is the category fibred in groupoids of `U`, its first projection is the 1-m
 by `h`, its second projection is `a`, and its invertible 2-cell is the given one. This is the
 source of the comparison 1-morphisms that condition (1) tests for smoothness. -/
 abbrev diagramCone
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : fibredCategory B S hS U ⟶ 𝒳)
     (b : fibredCategory B S hS V ⟶ 𝒴)
     (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b ≅ a ≫ f) :
-    Bicategory.TwoCommSq b f where
+    CategoryTheory.Bicategory.TwoCommSq b f where
   pt := fibredCategory B S hS U
   fst := (associatedMap B S hS h).val
   snd := a
@@ -145,7 +147,7 @@ The comparison is tested on every morphism of 2-commutative squares into every 2
 which makes the condition independent of the chosen product. -/
 abbrev HasPropertyOnEverySmoothDiagram
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     Prop :=
   ∀ (U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hU : IsAlgebraicSpace B S hS U)
@@ -156,9 +158,9 @@ abbrev HasPropertyOnEverySmoothDiagram
     (η : (associatedMap B S hS h).val ≫ b ≅ a ≫ f),
       IsRelativelySmooth B S hS a →
       IsRelativelySmooth B S hS b →
-      (∀ (Q : Bicategory.TwoCommSq b f)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q),
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b f)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q),
           IsRelativelySmooth B S hS k.hom) →
       P h
 
@@ -176,7 +178,7 @@ diagram data its consumers need. -/
 @[stacks 06FN "the definition, as condition (2) of Stacks 06FM"]
 abbrev HasPropertyOnSomeSmoothDiagram
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     Prop :=
   ∃ (U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hU : IsAlgebraicSpace B S hS U)
@@ -188,7 +190,7 @@ abbrev HasPropertyOnSomeSmoothDiagram
       IsRelativelySmooth B S hS a ∧
       IsSurjectiveOnObjects B S hS
         (fibredCategory B S hS U).val.p 𝒳.val.p
-        (CatFiberedInGroupoids.homFunctor a) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a) ∧
       IsRelativelySmooth B S hS b ∧ P h
 
 /-- **The forward half of the third assertion of Stacks 06FM.** If `𝒳` and `𝒴` are representable
@@ -209,13 +211,13 @@ The converse is not proved here; see the implementation notes. -/
 theorem prop_representingMap_of_hasPropertyOnSomeSmoothDiagram
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     (hP : Space.IsSmoothLocalOnSourceAndTarget B S hS P)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS P f) :
     P (representingMap B S hS 𝒳 𝒴 F G eX eY f) := by
@@ -255,3 +257,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

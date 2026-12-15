@@ -73,9 +73,10 @@ morphism is again a colimit cocone.
 * [Stacks Project, Tag 0AMS](https://stacks.math.columbia.edu/tag/0AMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -86,7 +87,7 @@ section Bridges
 /-- A morphism into a filtered colimit factors through a monomorphism as soon as each of its
 base changes to a colimit stage does, provided colimits of that shape are exact. -/
 private theorem factor_through_mono_of_colimit_pullbacks
-    {D : Type*} [Category D] {I : Type*} [Category I] [IsConnected I]
+    {D : Type*} [Category D] {I : Type*} [Category I] [CategoryTheory.IsConnected I]
     [HasPullbacks D] [HasColimitsOfShape I D] [HasExactColimitsOfShape I D]
     {G : I ⥤ D} {c : Cocone G} (hc : IsColimit c)
     {X K : D} (p : X ⟶ c.pt) (m : K ⟶ c.pt) [Mono m]
@@ -173,9 +174,9 @@ private theorem formalSpectrumInclusion_mono
     weakIdeals_nonempty' hR
   let : IsDirected (OrderDual { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I })
       (· ≤ ·) := weakIdeals_directed'
-  apply Sheaf.mono_colimit_ι_of_mono_transition
+  apply CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition
   intro J K g
-  apply Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
+  apply CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
     (BigFppfOver.topology B S hS) (BigFppfOver.toScheme B S hS)
   change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
   let : IsClosedImmersion
@@ -188,7 +189,7 @@ stage inclusion of the smaller ideal. -/
 private theorem formalSpectrumInclusion_comp_transition
     (D : QuotientSystem B S hS R)
     (I J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) (h : I.val ≤ J.val) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.transition h)) ≫
       formalSpectrumInclusion D I = formalSpectrumInclusion D J :=
   colimit.w (formalSpectrumDiagram D) (homOfLE h)
@@ -200,7 +201,7 @@ theorem formalSpectrumInclusion_isThickening_stage
     (D : QuotientSystem B S hS R)
     (I : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
     (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
@@ -239,10 +240,10 @@ theorem ideal_le_of_stage_factorization_weakIdeal
     (I J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I })
     (g : (BigAffineFppf.inclusion B S hS).obj (D.stage I) ⟶
       (BigAffineFppf.inclusion B S hS).obj (D.stage J))
-    (hg : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+    (hg : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
       formalSpectrumInclusion D J = formalSpectrumInclusion D I) :
     J.val ≤ I.val := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let Q := BigFppfOver.toScheme B S hS
   let L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I } :=
@@ -292,10 +293,10 @@ theorem map_ideal_le_of_formalSpectrum_square_weakIdeal
     (g : (BigAffineFppf.inclusion B S hS).obj (E.stage J) ⟶
       (BigAffineFppf.inclusion B S hS).obj (D.stage I))
     (hg : formalSpectrumInclusion E J ≫ formalSpectrumMap hA f =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
         formalSpectrumInclusion D I) :
     I.val.map f.toRingHom ≤ J.val := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let Q := BigFppfOver.toScheme B S hS
   let L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
@@ -346,19 +347,19 @@ private theorem factor_through_closure_stage
     (K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K })
     (hK : K.val = (I.val.map f.toRingHom).closure)
     (U : BigFppfOver B S hS)
-    (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum E)
+    (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum E)
     (q : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
     (hp : (MorphismProperty.inverseImage
       (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p)
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p)
     (hw : p ≫ formalSpectrumMap hA f =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q ≫
         formalSpectrumInclusion D I) :
-    ∃ l : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶
+    ∃ l : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶
         (formalSpectrumDiagram E).obj K,
       l ≫ formalSpectrumInclusion E K = p := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   obtain ⟨J, e, he⟩ := (existsUnique_weakIdeal_quotient B S hS C (formalSpectrum E)
     E.weakIdealColimitPresentation hC U p hp.rep hp).exists
@@ -386,11 +387,11 @@ theorem isPullback_formalSpectrumMap_stage
     (hK : K.val = (I.val.map f.toRingHom).closure)
     (hIK : I.val ≤ Ideal.comap f.toRingHom K.val) :
     IsPullback (formalSpectrumInclusion E K)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (f.stageMap I K hIK)))
       (formalSpectrumMap hA f) (formalSpectrumInclusion D I) := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigAffineFppf.inclusion B S hS
   let Q := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
@@ -450,7 +451,7 @@ theorem isPullback_formalSpectrumMap_stage
     exact (Category.assoc _ _ _).symm
   let : IsFiltered (OrderDual { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I }) :=
     inferInstance
-  let : IsConnected (OrderDual { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I }) :=
+  let : CategoryTheory.IsConnected (OrderDual { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I }) :=
     IsFiltered.isConnected _
   let : HasExactColimitsOfShape
       (OrderDual { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I })
@@ -504,7 +505,7 @@ theorem isPullback_formalSpectrumMap_stage_of_isTaut
       (_hK : K.val = (I.val.map f.toRingHom).closure)
       (hIK : I.val ≤ Ideal.comap f.toRingHom K.val),
       IsPullback (formalSpectrumInclusion E K)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (f.stageMap I K hIK)))
         (formalSpectrumMap hA f) (formalSpectrumInclusion D I) := by
   let K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K } :=
@@ -556,18 +557,18 @@ theorem isWeakIdealOfDefinition_closure_map_of_isPullback
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (W : BigFppfOver B S hS)
     (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ formalSpectrum E)
-    (hpb : IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+    (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ formalSpectrum E)
+    (hpb : IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
       (formalSpectrumMap hA f) (formalSpectrumInclusion D I)) :
     TopologicalRing.IsWeakIdealOfDefinition
       (Ideal.closure ((I : Ideal A).map f.toRingHom)) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let Q := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hsub : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
+  let _ : F.Full := CategoryTheory.Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
   -- the stage inclusion is a representable thickening, by Stacks 0AIC
   have hxi : Q.relative F (formalSpectrumInclusion D I) :=
     formalSpectrumInclusion_isThickening B S hS hA D I
@@ -625,7 +626,7 @@ theorem exists_isWeakIdealOfDefinition_map_le
     ∃ I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
       (I : Ideal A).map f.toRingHom ≤ (L : Ideal C) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let _ : Nonempty (OrderDual { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :=
     weakIdeals_nonempty' hA.1
   let _ : IsDirected
@@ -642,3 +643,4 @@ theorem exists_isWeakIdealOfDefinition_map_le
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

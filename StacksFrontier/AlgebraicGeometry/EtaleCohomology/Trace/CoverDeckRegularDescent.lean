@@ -57,7 +57,7 @@ end RestrictionForm
 section Descent
 
 variable (A : Type) [CommRing A] {U : Scheme.{u}} {H : Type} [Group H] [Fintype H]
-  (G : EtaleGaloisCovering U H) {Vb : Scheme.{u}} (jV : G.cover.left ⟶ Vb) [Etale jV] [Mono jV]
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) {Vb : Scheme.{u}} (jV : G.cover.left ⟶ Vb) [Etale jV] [Mono jV]
   (g : H) (σ : Vb ⟶ Vb) [IsIntegralHom σ] (sq : IsPullback (G.act g) jV jV σ)
 
 /-- The module `A`, in the universe of sheaves on the small étale sites. -/
@@ -73,7 +73,7 @@ def coverDescentIso :
   (etaleModuleDirectImage.{u, 0} A G.cover.hom).mapIso
       (restrictionConstantIso A (uliftCoefficientModule.{u} A) jV) ≪≫
     (etaleModuleDirectImage.{u, 0} A G.cover.hom).mapIso
-      (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} A G.cover.left
+      (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} A G.cover.left
         (uliftCoefficientModule.{u} A)) ≪≫
     (G.regularDescentRestrictScalarsIso (A := A)).symm
 
@@ -106,7 +106,7 @@ theorem directImageTwist_comp_coverDescentIso_hom :
     (restrictionConstantIso_hom_comp_constantSelfMapTwist_eq_restrictionTwist A
       (uliftCoefficientModule.{u} A) jV (G.act g) σ sq)
   have h₂ := directImageTwist_naturality A G.cover.hom (G.act g) (G.act_comp_hom g) _ _
-    (constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} A G.cover.left
+    (AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} A G.cover.left
       (uliftCoefficientModule.{u} A))
     (constantSheafToLocallyConstant_comp_locallyConstantToDirectImage A
       (uliftCoefficientModule.{u} A) (G.act g))

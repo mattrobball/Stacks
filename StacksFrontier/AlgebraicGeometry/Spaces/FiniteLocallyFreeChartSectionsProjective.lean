@@ -52,10 +52,11 @@ coproduct of copies of the structure sheaf
 * [Stacks Project, Tag 058S](https://stacks.math.columbia.edu/tag/058S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -110,8 +111,9 @@ noncomputable def Module.Basis.ofIsLocalizedModuleAway {R : Type*} [CommRing R] 
   (b.map eM).mapCoeffs e.toRingEquiv fun _ _ => rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 variable (hF) in
@@ -119,7 +121,7 @@ variable (hF) in
 projective module over the chart ring.** -/
 theorem module_finite_projective_sections_of_isFiniteLocallyFreeOnSite
     (G : Modules.{u, u} B S hS F hF) (hG : SheafOfModules.IsFiniteLocallyFreeOnSite G)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U)) ∧
       Module.Projective (chartRing B S hS F hF U) (G.val.obj (op U)) := by
   classical
@@ -198,19 +200,19 @@ of finite rank the module is a finite coproduct of copies of the structure sheaf
 (`AlgebraicGeometry.Space.exists_isColimitCofan_of_basis`). -/
 theorem isFiniteLocallyFreeOnSite_of_finite_projective_sections
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (h : ∀ U : SmallEtale B S hS F, IsAffine (chartScheme U) →
+    (h : ∀ U : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme U) →
       Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U)) ∧
         Module.Projective (chartRing B S hS F hF U) (G.val.obj (op U))) :
     SheafOfModules.IsFiniteLocallyFreeOnSite G := by
   classical
   let P : ∀ U : SmallEtale B S hS F, Presieve U := fun _ V _ =>
-    IsAffine (chartScheme V) ∧ ∃ r : ℕ,
+    AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ r : ℕ,
       Nonempty (Module.Basis (Fin r) (chartRing B S hS F hF V) (G.val.obj (op V)))
   have hcov : ∀ U, Sieve.generate (P U) ∈ SmallEtale.topology B S hS F U := by
     intro U
     refine smallEtale_sieve_of_pointwise_covering B S hS F U _ fun z => ?_
     obtain ⟨T₀, j, hT₀, w₀, hw₀⟩ := exists_affine_chart_at B S hS F U z
-    have hT₀' : IsAffine (chartScheme T₀) := hT₀
+    have hT₀' : AlgebraicGeometry.IsAffine (chartScheme T₀) := hT₀
     obtain ⟨hfin, hproj⟩ := h T₀ hT₀'
     have hmid : Module.Finite (chartRing B S hS F hF T₀) (G.val.obj (op T₀)) ∧
         Module.Projective (chartRing B S hS F hF T₀) (G.val.obj (op T₀)) := ⟨hfin, hproj⟩
@@ -219,7 +221,7 @@ theorem isFiniteLocallyFreeOnSite_of_finite_projective_sections
         (G.val.obj (op T₀))).out 2 7).mp hmid
     have hz : w₀ ∈ (⨆ i ∈ s, (chartScheme T₀).basicOpen i) := by
       have he : (⨆ i ∈ s, (chartScheme T₀).basicOpen i) = (⊤ : (chartScheme T₀).Opens) :=
-        iSup_basicOpen_of_span_eq_top (X := chartScheme T₀) ⊤ s hs
+        AlgebraicGeometry.iSup_basicOpen_of_span_eq_top (X := chartScheme T₀) ⊤ s hs
       exact he.ge (show w₀ ∈ (⊤ : (chartScheme T₀).Opens) from trivial)
     simp only [TopologicalSpace.Opens.mem_iSup] at hz
     obtain ⟨g, hg, hwg⟩ := hz
@@ -265,3 +267,4 @@ theorem isFiniteLocallyFreeOnSite_of_finite_projective_sections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

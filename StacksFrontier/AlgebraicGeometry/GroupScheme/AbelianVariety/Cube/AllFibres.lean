@@ -110,10 +110,10 @@ theorem good_eA (e3 : SheafOfModules.unit (B A).ringCatSheaf ≅
 
 section Trichotomy
 
-variable [IsAbelianVariety k A] (N)
+variable [AlgebraicGeometry.IsAbelianVariety k A] (N)
   [hN : AlgebraicGeometry.SheafOfModules.IsInvertible (P A).presheaf (P A).ringCatSheaf.property N]
 
-omit [GrpObj A] [IsAbelianVariety k A] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- The pullback of an invertible module `N` along `jz z hzk` is invertible. -/
 theorem isInvertible_jz (z : Spec (.of k) ⟶ A.left) (hzk : z ≫ A.hom = 𝟙 _) :
     AlgebraicGeometry.SheafOfModules.IsInvertible (B A).presheaf (B A).ringCatSheaf.property
@@ -123,9 +123,9 @@ theorem isInvertible_jz (z : Spec (.of k) ⟶ A.left) (hzk : z ≫ A.hom = 𝟙 
 
 /-- The section `Scheme.Modules.sectionsTopEquiv L x` evaluates to `x` on `⊤`. -/
 theorem sections_eval_top {X : Scheme.{u}} (L : X.Modules) (x : Γ(L, ⊤)) :
-    (Scheme.Modules.sectionsTopEquiv L x).eval (op ⊤) = x := by
-  change (Scheme.Modules.sectionsTopEquiv L x).val (op ⊤) = x
-  rw [Scheme.Modules.sectionsTopEquiv_val]
+    (AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv L x).eval (op ⊤) = x := by
+  change (AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv L x).val (op ⊤) = x
+  rw [AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val]
   change L.presheaf.map (𝟙 _) x = x
   rw [CategoryTheory.Functor.map_id]
   rfl
@@ -143,12 +143,12 @@ theorem fibre_trichotomy (z : Spec (.of k) ⟶ A.left) (hzk : z ≫ A.hom = 𝟙
   have ht' : Scheme.Modules.Hom.app e.hom ⊤ t ≠ 0 := fun h0 => ht (eq_zero_of_app_hom_eq_zero e h0)
   obtain ⟨e'⟩ := AlgebraicGeometry.isTrivial_of_eval_top_ne_zero_of_inverse k (A ⊗ A).hom
     ((Scheme.Modules.pullback (jz z hzk)).obj N)
-    (Scheme.Modules.sectionsTopEquiv _ s) (by rwa [sections_eval_top])
-    (Scheme.Modules.sectionsTopEquiv _ (Scheme.Modules.Hom.app e.hom ⊤ t))
+    (AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv _ s) (by rwa [sections_eval_top])
+    (AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv _ (Scheme.Modules.Hom.app e.hom ⊤ t))
     (by rwa [sections_eval_top])
   exact hng (exists_isGen_of_iso e'.symm)
 
-omit [GrpObj A] [IsAbelianVariety k A] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- If the fibre of `N` over `z` is trivial, so is the fibre of `N^{⊗ -1}` over `z`. -/
 theorem good_inv {z : Spec (.of k) ⟶ A.left} {hzk : z ≫ A.hom = 𝟙 _} (h : Good N z hzk) :
     Good (tensorPowerModule N (-1)) z hzk := by
@@ -165,7 +165,7 @@ end Trichotomy
 
 section Propagation
 
-variable [IsAlgClosed k] [IsAbelianVariety k A] (N)
+variable [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A] (N)
   [hN : AlgebraicGeometry.SheafOfModules.IsInvertible (P A).presheaf (P A).ringCatSheaf.property N]
   {ι : Type u} [Finite ι] {U : ι → A.left.Opens} {a₀ : ι}
   (ha₀ : eA (A := A) ⁻¹ᵁ U a₀ = ⊤) (hUaff : ∀ a, IsAffineOpen (U a))
@@ -179,7 +179,7 @@ variable [IsAlgClosed k] [IsAbelianVariety k A] (N)
   (hg₂' : IsGen _ g₂')
   (hnorm' : Normalized (tensorPowerModule N (-1)) (g₁ := g₁') (g₂ := g₂'))
 
-omit [GrpObj A] [IsAlgClosed k] [IsAbelianVariety k A] in
+omit [GrpObj A] [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- The tensor power `N^{⊗ -1}` of an invertible module `N` is invertible. -/
 theorem isInvertible_inv :
     AlgebraicGeometry.SheafOfModules.IsInvertible (P A).presheaf (P A).ringCatSheaf.property
@@ -188,7 +188,7 @@ theorem isInvertible_inv :
   (Stacks.SheafOfModules.Invertible.tensorPower_isInvertible (P A).presheaf
     (P A).ringCatSheaf.property N (-1)).toAlgebraicGeometry
 
-omit [GrpObj A] [IsAlgClosed k] [IsAbelianVariety k A] in
+omit [GrpObj A] [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- If `z ⁻¹ᵁ V = ⊤`, then the image of the rational point `z` lies in `V`. -/
 theorem mem_of_preimage_top {z : Spec (.of k) ⟶ A.left} {V : A.left.Opens} (hzV : z ⁻¹ᵁ V = ⊤) :
     z default ∈ V := by

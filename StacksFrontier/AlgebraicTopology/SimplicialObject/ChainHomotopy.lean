@@ -60,17 +60,19 @@ component is the displayed sum, literally, and its components in the other bideg
 * [Stacks, Tag 019R](https://stacks.math.columbia.edu/tag/019R)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite SSet
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SSet
 
 open scoped Simplicial
 
 universe w v u
 
 namespace CategoryTheory.SimplicialObject.HtpyRel
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] {U V : SimplicialObject C} {a b : U ⟶ V}
   {hc : ∀ (n : ℕ), Fin (n + 2) →
@@ -108,7 +110,7 @@ private lemma degen_le' (hrel : HtpyRel a b hc) (n : ℕ) (j : Fin (n + 1)) (i :
 satisfying the relations of [Stacks, Tag 019L]: its `i`-th component in degree `n`, for
 `0 ≤ i ≤ n`, is the composite `h_{n+1,i+1} ∘ sⁿᵢ : Uₙ ⟶ V_{n+1}` of the footnote to
 [Stacks, Tag 019M]. -/
-noncomputable def toHomotopy (hrel : HtpyRel a b hc) : Homotopy a b where
+noncomputable def toHomotopy (hrel : HtpyRel a b hc) : CategoryTheory.SimplicialObject.Homotopy a b where
   h i := U.σ i ≫ hc _ i.succ.castSucc
   h_zero_comp_δ_zero n := by
     rw [Category.assoc, hrel.face_gt' n 0 _ 0 (by simp) (by simp),
@@ -159,8 +161,8 @@ from `a` to `b` in the form of [Stacks, Tag 019M]. Then the degree-`n` component
 theorem toChainHomotopy_hom_eq (hrel : HtpyRel a b hc) (n : ℕ) :
     hrel.toHomotopy.toChainHomotopy.hom n (n + 1) =
       ∑ i : Fin (n + 1), ((-1 : ℤ) ^ ((i : ℕ) + 1)) • (U.σ i ≫ hc (n + 1) i.succ.castSucc) := by
-  change Homotopy.ToChainHomotopy.hom hrel.toHomotopy n (n + 1) = _
-  rw [Homotopy.ToChainHomotopy.hom_eq, ← Finset.sum_neg_distrib]
+  change CategoryTheory.SimplicialObject.Homotopy.ToChainHomotopy.hom hrel.toHomotopy n (n + 1) = _
+  rw [CategoryTheory.SimplicialObject.Homotopy.ToChainHomotopy.hom_eq, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [pow_succ, mul_neg_one, neg_smul]
   rfl
@@ -168,6 +170,7 @@ theorem toChainHomotopy_hom_eq (hrel : HtpyRel a b hc) (n : ℕ) :
 end CategoryTheory.SimplicialObject.HtpyRel
 
 namespace CategoryTheory.SimplicialObject.IsHomotopy
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {U V : SimplicialObject C} {a b : U ⟶ V}
   [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m]
@@ -181,7 +184,7 @@ homotopy from `a` to `b` in the sense of [Stacks, Tag 019K], with components
   section 019Q, and `h_{n,i}` is `homotopyComponent h n i`; the chain homotopy `s(h)` is \
   `toChainHomotopy` of the Mathlib homotopy `(htpy_forward a b h hh).toHomotopy` built from \
   these components through 019L"]
-theorem toChainHomotopy_hom_eq {h : U.copower Δ[1] ⟶ V} (hh : IsHomotopy h a b) (n : ℕ) :
+theorem toChainHomotopy_hom_eq {h : (Functor.copower U Δ[1]) ⟶ V} (hh : IsHomotopy h a b) (n : ℕ) :
     (htpy_forward a b h hh).toHomotopy.toChainHomotopy.hom n (n + 1) =
       ∑ i : Fin (n + 1),
         ((-1 : ℤ) ^ ((i : ℕ) + 1)) • (U.σ i ≫ homotopyComponent h (n + 1) i.succ.castSucc) :=
@@ -253,7 +256,7 @@ section
 
 universe v u
 
-open CategoryTheory CategoryTheory.SimplicialObject AlgebraicTopology
+open CategoryTheory _root_.CategoryTheory CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject AlgebraicTopology
 
 namespace AlgebraicTopology
 
@@ -266,7 +269,7 @@ variable [Preadditive A] {U V : SimplicialObject A}
 /-- If `a, b : U ⟶ V` are homotopic morphisms of simplicial objects of a preadditive category,
 then `s(a), s(b) : s(U) ⟶ s(V)` are chain homotopic. -/
 private theorem homotopic_alternatingFaceMapComplex_map {a b : U ⟶ V}
-    (h : Relation.EqvGen (fun a b : U ⟶ V => Nonempty (Homotopy a b)) a b) :
+    (h : Relation.EqvGen (fun a b : U ⟶ V => Nonempty (CategoryTheory.SimplicialObject.Homotopy a b)) a b) :
     homotopic A (ComplexShape.down ℕ)
       ((alternatingFaceMapComplex A).map a) ((alternatingFaceMapComplex A).map b) :=
   ((homotopy_congruence A _).equivalence.comap (alternatingFaceMapComplex A).map).eqvGen_iff.mp
@@ -275,7 +278,7 @@ private theorem homotopic_alternatingFaceMapComplex_map {a b : U ⟶ V}
 /-- If `a ≫ b : U ⟶ U` is homotopic to `𝟙 U`, then `s(a) ≫ s(b)` is chain homotopic to
 `𝟙 s(U)`. -/
 private theorem homotopic_alternatingFaceMapComplex_map_comp_id (a : U ⟶ V) (b : V ⟶ U)
-    (h : Relation.EqvGen (fun f g : U ⟶ U => Nonempty (Homotopy f g)) (a ≫ b) (𝟙 U)) :
+    (h : Relation.EqvGen (fun f g : U ⟶ U => Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) (a ≫ b) (𝟙 U)) :
     homotopic A (ComplexShape.down ℕ)
       ((alternatingFaceMapComplex A).map a ≫ (alternatingFaceMapComplex A).map b)
       (𝟙 ((alternatingFaceMapComplex A).obj U)) := by
@@ -325,7 +328,7 @@ Moore complexes are chain homotopic. -/
   `Relation.EqvGen fun a b => Nonempty (Homotopy a b)` as in 019W",
   sga "4½ Fonctions_L 1.4" "N preserves homotopy"]
 public theorem homotopic_normalizedMooreComplex_map
-    (h : Relation.EqvGen (fun a b : U ⟶ V => Nonempty (Homotopy a b)) a b) :
+    (h : Relation.EqvGen (fun a b : U ⟶ V => Nonempty (CategoryTheory.SimplicialObject.Homotopy a b)) a b) :
     homotopic A (ComplexShape.down ℕ)
       ((normalizedMooreComplex A).map a) ((normalizedMooreComplex A).map b) := by
   rw [normalizedMooreComplex_map_eq a, normalizedMooreComplex_map_eq b]
@@ -382,3 +385,4 @@ end AlgebraicTopology
 end
 
 end
+end Stacks

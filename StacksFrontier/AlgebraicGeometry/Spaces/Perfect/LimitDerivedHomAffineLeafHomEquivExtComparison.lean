@@ -47,20 +47,22 @@ localization of a termwise extension of scalars — which is
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /- No affineness is needed anywhere in this file: the chosen derived extension of scalars along
 `g` is the one along the map of rings of global functions, and the comparison with termwise
 extension of scalars is a statement about that ring map alone. -/
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U' U : BigFppfOver B S hS} (g : U' ⟶ U)
 
 /-- **The comparison of the chosen derived extension of scalars goes to the localization of the
@@ -81,7 +83,7 @@ complex.**  This is the structure field `comparison_isIso_of_kFlat` of
 extension of scalars, which is how Section 06Y5 defines the functor. -/
 theorem isIso_representedAffineDerivedExtension_comparison_app_of_kFlat
     (C : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hC : C.KFlat) :
+    (hC : (Stacks.CochainComplex.KFlat C)) :
     IsIso ((representedAffineDerivedExtension B S hS g).comparison.app C) :=
   (representedAffineDerivedExtension B S hS g).comparison_isIso_of_kFlat C hC
 
@@ -93,7 +95,7 @@ total left derived functor of the termwise one, and a complex that is not K-flat
 compute it. -/
 def representedAffineDerivedExtensionObjIsoQExt
     (C : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hC : C.KFlat) :
+    (hC : (Stacks.CochainComplex.KFlat C)) :
     (representedAffineDerivedExtension B S hS g).functor.obj (DerivedCategory.Q.obj C) ≅
       DerivedCategory.Q.obj ((Stacks.LimitHomDescent.Affine.ext
         (representedAffineCommRingCatHom B S hS g)).obj C) :=
@@ -104,7 +106,7 @@ def representedAffineDerivedExtensionObjIsoQExt
 @[simp]
 theorem representedAffineDerivedExtensionObjIsoQExt_hom
     (C : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hC : C.KFlat) :
+    (hC : (Stacks.CochainComplex.KFlat C)) :
     (representedAffineDerivedExtensionObjIsoQExt B S hS g C hC).hom =
       (representedAffineDerivedExtension B S hS g).comparison.app C :=
   rfl
@@ -116,7 +118,7 @@ the affine leaf of Stacks 09RI consumes, and why the K-flatness in
 `AlgebraicGeometry.Space.representedAffineDerivedExtensionObjIsoQExt` costs nothing there. -/
 theorem exists_kFlat_iso_representedAffineDerivedExtension
     (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :
-    ∃ C : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ, C.KFlat ∧
+    ∃ C : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ, (Stacks.CochainComplex.KFlat C) ∧
       Nonempty (DerivedCategory.Q.obj C ≅ M) ∧
       Nonempty ((representedAffineDerivedExtension B S hS g).functor.obj M ≅
         DerivedCategory.Q.obj ((Stacks.LimitHomDescent.Affine.ext
@@ -128,3 +130,4 @@ theorem exists_kFlat_iso_representedAffineDerivedExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

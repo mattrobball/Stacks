@@ -57,8 +57,9 @@ tensor product.
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  CategoryTheory.MonoidalCategory _root_.HomologicalComplex
   CochainComplex.DerivedTensor CochainComplex.DerivedTensor.KFlatDerived
 
 namespace StacksDraft.TorAmplitude
@@ -73,7 +74,7 @@ variable {R : Type u} [CommRing R]
 
 /-- Tensoring on the right with a K-flat complex inverts quasi-isomorphisms, so it descends
 along the localization `Q`. -/
-private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (tensorRight P ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -83,21 +84,21 @@ private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP
 
 /-- The descent of `tensorRight P`, for `P` K-flat, to an endofunctor of `D(R)`. -/
 private noncomputable abbrev liftedTensor (P : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) :
+    (hP : (Stacks.CochainComplex.KFlat P)) :
     DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R) :=
   Localization.lift (tensorRight P ⋙ DerivedCategory.Q) (tensorRight_inverts P hP)
     DerivedCategory.Q
 
 /-- The isomorphism `Q ⋙ liftedTensor P ≅ tensorRight P ⋙ Q`. -/
 private noncomputable def liftedTensorFactors (P : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) :
+    (hP : (Stacks.CochainComplex.KFlat P)) :
     DerivedCategory.Q ⋙ liftedTensor P hP ≅ tensorRight P ⋙ DerivedCategory.Q :=
   Localization.fac _ (tensorRight_inverts P hP) DerivedCategory.Q
 
 /-- On the K-flat objects of the homotopy category, the derived tensor product with `Q P` is the
 descent of the ordinary tensor product with `P`. -/
 private noncomputable def tensorFlatComparison (T : DerivedTensorProduct R)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     kFlatHomotopyQ R ⋙ T.tensor.flip.obj (DerivedCategory.Q.obj P) ≅
       kFlatHomotopyQ R ⋙ liftedTensor P hP := by
   refine NatIso.ofComponents (fun X =>
@@ -145,7 +146,7 @@ private noncomputable def tensorFlatComparison (T : DerivedTensorProduct R)
 /-- The isomorphism of `- ⊗ᴸ Q P` with the descent `liftedTensor P` of `- ⊗ P` on the whole
 derived category, restricting to `tensorFlatComparison` on the K-flat objects. -/
 private noncomputable def tensorFlatIso (T : DerivedTensorProduct R)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     T.tensor.flip.obj (DerivedCategory.Q.obj P) ≅ liftedTensor P hP :=
   letI := kFlatHomotopyQ_isLocalization R
   (Localization.fullyFaithfulWhiskeringLeft (kFlatHomotopyQ R) (kFlatHomotopyQuasiIso R)
@@ -155,7 +156,7 @@ private noncomputable def tensorFlatIso (T : DerivedTensorProduct R)
 private lemma exists_projRes (M : ModuleCat.{u} R) :
     ∃ (P : CochainComplex (ModuleCat.{u} R) ℤ)
       (π : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M),
-      P.KFlat ∧ QuasiIso π := by
+      (Stacks.CochainComplex.KFlat P) ∧ QuasiIso π := by
   obtain ⟨P, m, π, hLE, hproj, hπ⟩ := exists_projective_resolution
     ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M) 0
   have := hLE
@@ -170,7 +171,8 @@ private noncomputable def projResπ (M : ModuleCat.{u} R) :
     projRes M ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M :=
   (exists_projRes M).choose_spec.choose
 
-private lemma projRes_kFlat (M : ModuleCat.{u} R) : (projRes M).KFlat :=
+private lemma projRes_kFlat (M : ModuleCat.{u} R) :
+    Stacks.CochainComplex.KFlat.{u, u} (projRes M) :=
   (exists_projRes M).choose_spec.choose_spec.1
 
 private instance quasiIso_projResπ (M : ModuleCat.{u} R) : QuasiIso (projResπ M) :=
@@ -203,7 +205,7 @@ private noncomputable def tensorModuleComparison (T : DerivedTensorProduct R)
 
 /-- At a K-flat complex the comparison map is invertible. -/
 private lemma tensorModuleComparison_isIso (T : DerivedTensorProduct R)
-    (M : ModuleCat.{u} R) (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (M : ModuleCat.{u} R) (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     IsIso ((tensorModuleComparison T M).app K) := by
   have : QuasiIso ((tensorLeft K).map (projResπ M)) :=
     quasiIso_tensorLeft_map K hK (projResπ M)
@@ -368,3 +370,4 @@ public theorem hasTorAmplitudeCanonical_of_faithfullyFlat
     (canonicalTensorIsLeftDerived (ULift.{max u w} S)) K a b h
 
 end StacksDraft.TorAmplitude
+end Stacks

@@ -41,13 +41,15 @@ a filtered colimit of coherent ones), taken in the form `hgen` that Stacks 0GRJ 
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory MonObj
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory MonObj
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **The triangle identity on rings of functions.**  For an adjunction `F ⊣ G` and a presheaf of
 commutative rings `RC` on the source which is the restriction of `RD` on the target, restriction
@@ -72,7 +74,7 @@ theorem counit_comp_unit_eq_id_of_eq {C D : Type*} [Category C] [Category D] {F 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
   AlgebraicStacks.quasicoherentSymmetricCategory monObjAffineQuasicoherentStructureSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -147,9 +149,9 @@ theorem hasFlatLocalUnitRetractions_affineQuasicoherentStructureSheaf
   have : _root_.AlgebraicGeometry.Flat f := flat_map_affineAdjunction_counit g hg hflat y
   have : _root_.AlgebraicGeometry.Surjective f :=
     surjective_map_affineAdjunction_counit g hg hsurj y
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) := hyaff
-  have hy'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y')) :=
-    isAffine_of_isAffineHom f
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) := hyaff
+  have hy'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y')) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom f
   refine ⟨g.hom.hom.toFunctor.obj (r.obj y), ε,
     flatObject_of_flat B S hS 𝒳 ε (flat_map_affineAdjunction_counit g hg hflat y) hy, hy'aff,
     ?_, ?_⟩
@@ -187,8 +189,8 @@ proof is proved: the factorization of the unit through a coherent `𝓕` (Stacks
 factorization, from the splitting of the unit after pulling back to `U`
 (`AlgebraicGeometry.Stack.hasFlatLocalUnitRetractions_affineQuasicoherentStructureSheaf`). -/
 theorem universallyInjective_affineTensorAlgebra_of_coherentGeneration
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS 𝒳) (hUaff : IsAffineOver B S hS U)
     {R : Type u} [CommRing R]
@@ -211,3 +213,4 @@ theorem universallyInjective_affineTensorAlgebra_of_coherentGeneration
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

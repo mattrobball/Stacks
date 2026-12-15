@@ -103,15 +103,17 @@ arbitrary object of the site.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-! ### A lift over a chart as a morphism of algebraic spaces -/
@@ -224,3 +226,4 @@ def chartLiftPairGlobalSection (p : X' ⟶ Bb) (q : Y ⟶ Bb) {Z : Subfunctor X'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,15 +53,17 @@ equation 076R through the source and through the target.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' v'' w''
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite of two morphisms each lying over an identity lies over an identity. -/
 theorem isHomLift_id_comp' {𝒜 : Type*} [Category 𝒜] {𝒮 : Type*} [Category 𝒮]
@@ -99,13 +101,13 @@ variable {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hf : p.IsFibredOneMorphism r f) (hg : q.IsFibredOneMorphism r g) (aSpace : U ⟶ V)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g)) (aSpace : U ⟶ V)
 
 /-- The morphism of charts underlying the comparison morphism lies over the vertical morphism of
 the chart diagram. -/
@@ -122,7 +124,7 @@ theorem isHomLift_comparisonChartHom_ofUniv (a : 𝒰 ⥤ 𝒱)
     IsHomLift.map (CostructuredArrow.proj yoneda V.obj) (chartDiagramChartHom B S hS aSpace d)
   have : q.IsHomLift d.g ((schemeChartFunctor B S hS V.obj q eV).map
       (chartDiagramChartHom B S hS aSpace d)) :=
-    Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS V.obj q eV) d.g _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS V.obj q eV) d.g _
   have := hab d.U.obj
   exact IsHomLift.comp_lift_id_left' q
     (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj d.U.obj)))
@@ -205,10 +207,11 @@ end General
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### The category of an algebraic space -/
 
@@ -225,13 +228,13 @@ abbrev spaceProj (X : AlgebraicSpaces C S hS) : spaceCat X ⥤ BigFppfOver C S h
 
 /-- The category `𝒮_X` of an algebraic space is fibred in groupoids over `(Sch/S)_{fppf}`. -/
 theorem isFiberedInGroupoids_spaceProj (X : AlgebraicSpaces C S hS) :
-    (spaceProj X).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (spaceProj X)) :=
   (fibredCategory C S hS X.obj).property
 
 /-- The tautological presentation of `𝒮_X` by the algebraic space `X`. -/
 abbrev spacePresentation (X : AlgebraicSpaces C S hS) :
     StacksRepresentableCFG.EquivalenceOver (spaceProj X)
-      (presheafOfCategories (X.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.refl _
 
 /-- The 1-morphism `𝒮_X ⥤ 𝒮_Y` associated with a morphism of algebraic spaces (Stacks 0458). -/
@@ -241,7 +244,7 @@ abbrev spaceFunctor (h : X ⟶ Y) : spaceCat X ⥤ spaceCat Y :=
 /-- The 1-morphism `𝒮_X ⥤ 𝒮_Y` attached to `h : X ⟶ Y` is a 1-morphism of categories over
 `(Sch/S)_{fppf}`. -/
 theorem isFibredOneMorphism_spaceFunctor (h : X ⟶ Y) :
-    (spaceProj X).IsFibredOneMorphism (spaceProj Y) (spaceFunctor h) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Y) (spaceFunctor h)) :=
   (isFiberedInGroupoids_spaceProj Y).isFibredOneMorphism (associatedMap C S hS h.hom).val.hom.w
 
 /-- The structure functor `𝒮_X ⥤ (Sch/S)_{fppf}` is faithful. -/
@@ -266,24 +269,24 @@ theorem isHomLift_spaceFunctorChartIso_hom_app (h : X ⟶ Y)
 
 /-- The category `𝒮_U` of the object space of a groupoid is fibred in groupoids. -/
 theorem isFiberedInGroupoids_objects {A : AlgebraicSpaces C S hS}
-    (G : GroupoidInAlgebraicSpaces C S hS A) : (spaceProj G.objects).IsFiberedInGroupoids :=
+    (G : GroupoidInAlgebraicSpaces C S hS A) : (CategoryTheory.Functor.IsFiberedInGroupoids (spaceProj G.objects)) :=
   isFiberedInGroupoids_spaceProj G.objects
 
 /-- The category `𝒮_R` of the arrow space of a groupoid is fibred in groupoids. -/
 theorem isFiberedInGroupoids_arrows {A : AlgebraicSpaces C S hS}
-    (G : GroupoidInAlgebraicSpaces C S hS A) : (spaceProj G.arrows).IsFiberedInGroupoids :=
+    (G : GroupoidInAlgebraicSpaces C S hS A) : (CategoryTheory.Functor.IsFiberedInGroupoids (spaceProj G.arrows)) :=
   isFiberedInGroupoids_spaceProj G.arrows
 
 /-- The 1-morphism `𝒮_R ⥤ 𝒮_U` of the source `s` is a 1-morphism over `(Sch/S)_{fppf}`. -/
 theorem isFibredOneMorphism_source {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) :
-    (spaceProj G.arrows).IsFibredOneMorphism (spaceProj G.objects) (spaceFunctor G.source) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj G.arrows) (spaceProj G.objects) (spaceFunctor G.source)) :=
   isFibredOneMorphism_spaceFunctor G.source
 
 /-- The 1-morphism `𝒮_R ⥤ 𝒮_U` of the target `t` is a 1-morphism over `(Sch/S)_{fppf}`. -/
 theorem isFibredOneMorphism_target {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) :
-    (spaceProj G.arrows).IsFibredOneMorphism (spaceProj G.objects) (spaceFunctor G.target) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj G.arrows) (spaceProj G.objects) (spaceFunctor G.target)) :=
   isFibredOneMorphism_spaceFunctor G.target
 
 /-- The components of the presentation of the 1-morphism attached to the source `s` lie over
@@ -345,9 +348,9 @@ end Spaces
 section Presentation
 
 variable {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} {hp : p.IsFiberedInGroupoids}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
 
 /-- The 1-morphism `x : 𝒮_U ⥤ 𝒳` of a pointwise presentation. -/
 abbrev pointwisePresentationObject : spaceCat G.objects ⥤ 𝒳 := pointwiseObjectInclusion G ⋙ F
@@ -362,8 +365,8 @@ theorem pointwisePresentationObject_comp :
 
 include hF in
 /-- The 1-morphism `x : 𝒮_U ⥤ 𝒳` is a 1-morphism of categories fibred in groupoids. -/
-theorem isFibredOneMorphism_pointwisePresentationObject (hp : p.IsFiberedInGroupoids) :
-    (spaceProj G.objects).IsFibredOneMorphism p (pointwisePresentationObject F) :=
+theorem isFibredOneMorphism_pointwisePresentationObject (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj G.objects) p (pointwisePresentationObject F)) :=
   hp.isFibredOneMorphism (pointwisePresentationObject_comp F hF)
 
 /-- The 1-morphism `x ∘ s : 𝒮_R ⥤ 𝒳`. -/
@@ -372,8 +375,8 @@ abbrev pointwisePresentationSource : spaceCat G.arrows ⥤ 𝒳 :=
 
 include hF in
 /-- The 1-morphism `x ∘ s : 𝒮_R ⥤ 𝒳` is a 1-morphism of categories fibred in groupoids. -/
-theorem isFibredOneMorphism_pointwisePresentationSource (hp : p.IsFiberedInGroupoids) :
-    (spaceProj G.arrows).IsFibredOneMorphism p (pointwisePresentationSource F) :=
+theorem isFibredOneMorphism_pointwisePresentationSource (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj G.arrows) p (pointwisePresentationSource F)) :=
   hp.isFibredOneMorphism (by
     rw [Functor.assoc, pointwisePresentationObject_comp F hF]
     exact (associatedMap C S hS G.source.hom).val.hom.w)
@@ -398,7 +401,7 @@ theorem isHomLift_pointwisePresentationTwoArrow_app (Y : spaceCat G.arrows) :
       ((pointwisePresentationTwoArrow F).app Y) := by
   have := pointwiseTwoArrow_isHomLift G Y
   have : p.IsHomLift (𝟙 ((spaceProj G.arrows).obj Y)) (F.map ((pointwiseTwoArrow G).app Y)) :=
-    Functor.isHomLift_map_of_comp_eq hF _ ((pointwiseTwoArrow G).app Y)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hF _ ((pointwiseTwoArrow G).app Y)
   have h := IsHomLift.domain_eq p (𝟙 ((spaceProj G.arrows).obj Y))
     (F.map ((pointwiseTwoArrow G).app Y))
   exact h ▸ this
@@ -523,7 +526,7 @@ theorem isHomLift_objectsChartIso (G : GroupoidInAlgebraicSpaces C S hS A)
 `k_small^*(x^*ℱ|_{U_étale}) ⟶ f^*ℱ|_{X_étale}`, for a 2-isomorphism `φ : x ∘ k ≅ f` over the
 identity. -/
 abbrev pointwisePresentationComparison {X : AlgebraicSpaces C S hS} (k : X ⟶ G.objects)
-    (f : spaceCat X ⥤ 𝒳) (hf : (spaceProj X).IsFibredOneMorphism p f)
+    (f : spaceCat X ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p f))
     (φ : spaceFunctor k ⋙ pointwisePresentationObject F ≅ f)
     (hφ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ.inv.app Z))
     (ℱ : Space.inheritedEtaleModules.{u, v, w, u} C S hS p hp) :=
@@ -535,7 +538,7 @@ abbrev pointwisePresentationComparison {X : AlgebraicSpaces C S hS} (k : X ⟶ G
 
 /-- Unfolding the comparison map along `k : X ⟶ U` as a comparison map of equation 076R. -/
 theorem pointwisePresentationComparison_eq {X : AlgebraicSpaces C S hS} (k : X ⟶ G.objects)
-    (f : spaceCat X ⥤ 𝒳) (hf : (spaceProj X).IsFibredOneMorphism p f)
+    (f : spaceCat X ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p f))
     (φ : spaceFunctor k ⋙ pointwisePresentationObject F ≅ f)
     (hφ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ.inv.app Z))
     (ℱ : Space.inheritedEtaleModules.{u, v, w, u} C S hS p hp) :
@@ -549,7 +552,7 @@ theorem pointwisePresentationComparison_eq {X : AlgebraicSpaces C S hS} (k : X �
 /-- The comparison map along `k : X ⟶ U` depends only on the components of the inverse of its
 2-isomorphism `φ : x ∘ k ≅ f`. -/
 theorem pointwisePresentationComparison_congr {X : AlgebraicSpaces C S hS} (k : X ⟶ G.objects)
-    (f : spaceCat X ⥤ 𝒳) (hf : (spaceProj X).IsFibredOneMorphism p f)
+    (f : spaceCat X ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p f))
     (φ φ' : spaceFunctor k ⋙ pointwisePresentationObject F ≅ f)
     (hφ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ.inv.app Z))
     (hφ' : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ'.inv.app Z))
@@ -576,7 +579,7 @@ abbrev pointwisePresentationTransportIso {X : AlgebraicSpaces C S hS} {k₁ k₂
 /-- **Transporting the comparison map along an equality of morphisms.** -/
 theorem pullbackTransport_comp_pointwisePresentationComparison {X : AlgebraicSpaces C S hS}
     {k₁ k₂ : X ⟶ G.objects} (e : k₁ = k₂) (f : spaceCat X ⥤ 𝒳)
-    (hf : (spaceProj X).IsFibredOneMorphism p f)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p f))
     (φ : spaceFunctor k₂ ⋙ pointwisePresentationObject F ≅ f)
     (hφ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ.inv.app Z))
     (hφ' : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z)))
@@ -626,8 +629,8 @@ abbrev pointwisePresentationReindex : spaceCat X ⥤ 𝒳 :=
 
 include hF in
 /-- The 1-morphism `y ⋙ x ∘ s : 𝒮_X ⥤ 𝒳` is a 1-morphism of categories fibred in groupoids. -/
-theorem isFibredOneMorphism_pointwisePresentationReindex (hp : p.IsFiberedInGroupoids) :
-    (spaceProj X).IsFibredOneMorphism p (pointwisePresentationReindex F y) :=
+theorem isFibredOneMorphism_pointwisePresentationReindex (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p (pointwisePresentationReindex F y)) :=
   hp.isFibredOneMorphism (by
     rw [Functor.assoc, (isFibredOneMorphism_pointwisePresentationSource F hF hp).comp_eq]
     exact (associatedMap C S hS y.hom).val.hom.w)
@@ -970,7 +973,7 @@ theorem groupoidPullbackTransition_comp_pointwisePresentationComparison
           (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ))
     (hα : α ≫ pointwisePresentationSourceComparison F hF ℱ =
       pointwisePresentationTargetComparison F hF ℱ)
-    (f : spaceCat X ⥤ 𝒳) (hf : (spaceProj X).IsFibredOneMorphism p f)
+    (f : spaceCat X ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) p f))
     (ψ : spaceFunctor (y ≫ G.source) ⋙ pointwisePresentationObject F ≅ f)
     (hψ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (ψ.inv.app Z))
     (hψ' : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z)))
@@ -1182,7 +1185,7 @@ theorem pointwisePresentationTwoArrow_app_comp
 /-- **The comparison map along the identity of the object space is an isomorphism**, for a
 2-isomorphism `x ≅ f` whose components are transports. -/
 theorem isIso_pointwisePresentationComparison_id (f : spaceCat G.objects ⥤ 𝒳)
-    (h : f = pointwisePresentationObject F) (hf : (spaceProj G.objects).IsFibredOneMorphism p f)
+    (h : f = pointwisePresentationObject F) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj G.objects) p f))
     (φ : spaceFunctor (𝟙 G.objects) ⋙ pointwisePresentationObject F ≅ f)
     (hφ : ∀ Z, p.IsHomLift (𝟙 (p.obj (f.obj Z))) (φ.inv.app Z))
     (hφe : ∀ Z, ∃ H, φ.inv.app Z = eqToHom H)
@@ -1291,13 +1294,13 @@ omit [Category.{w} 𝒳] in
 /-- The composite of the reindexings of a groupoid transition morphism along the two projections of
 the space of composable pairs is the threefold composite of these reindexings with the transports
 along the endpoint equations of the composition diagram. -/
-theorem _root_.AlgebraicGeometry.Space.groupoidTransitionComposite_eq_comp₃
+theorem _root_.Stacks.AlgebraicGeometry.Space.groupoidTransitionComposite_eq_comp₃
     (M : Space.Modules.{u, u} C S hS G.objects.obj G.objects.property)
     (α : (Space.modulePullback C S hS G.target).obj M ⟶
       (Space.modulePullback C S hS G.source).obj M) :
     Space.groupoidTransitionComposite C S hS G M α =
-      comp₃ (Space.pullbackTransport M (GroupoidInAlgebraicSpaces.comp_comp_target G))
-        (comp₃ (Space.groupoidPullbackTransition C S hS G M α
+      CategoryTheory.comp₃ (Space.pullbackTransport M (GroupoidInAlgebraicSpaces.comp_comp_target G))
+        (CategoryTheory.comp₃ (Space.groupoidPullbackTransition C S hS G M α
             (GroupoidInAlgebraicSpaces.firstArrow G))
           (Space.pullbackTransport M (GroupoidInAlgebraicSpaces.firstArrow_comp_source G))
           (Space.groupoidPullbackTransition C S hS G M α (GroupoidInAlgebraicSpaces.secondArrow G)))
@@ -1438,13 +1441,13 @@ through the target are isomorphisms, and so is the comparison map along the comp
 `c : R ×_{s,U,t} R ⟶ R`. -/
 def IsPointwiseDescentAdmissible (ℱ : Space.inheritedEtaleModules.{u, v, w, u} C S hS p hp) :
     Prop :=
-  (pointwisePresentationRestriction F hF ℱ).IsQuasicoherentOnSite ∧
+  (SheafOfModules.IsQuasicoherentOnSite (pointwisePresentationRestriction F hF ℱ)) ∧
     IsIso (pointwisePresentationSourceComparison F hF ℱ) ∧
     IsIso (pointwisePresentationTargetComparison F hF ℱ) ∧
     IsIso (pointwisePresentationArrowComparison F hF G.comp ℱ)
 
 /-- The admissible modules, as an object property. -/
-def pointwiseDescentAdmissible (hp : p.IsFiberedInGroupoids) :
+def pointwiseDescentAdmissible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     ObjectProperty (Space.inheritedEtaleModules.{u, v, w, u} C S hS p hp) :=
   fun ℱ => IsPointwiseDescentAdmissible F hF ℱ
 
@@ -1524,7 +1527,7 @@ theorem pointwisePresentationTransition_naturality
 
 /-- **The functor `ℱ ↦ (x^*ℱ|_{U_étale}, c_t ≫ c_s⁻¹)`** from the modules admissible for
 pointwise descent to the quasi-coherent modules on the groupoid (Stacks 0441). -/
-def pointwiseDescentFunctor (hp : p.IsFiberedInGroupoids) :
+def pointwiseDescentFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (pointwiseDescentAdmissible F hF hp).FullSubcategory ⥤
       Space.QuasicoherentModule C S hS G where
   obj ℱ := pointwiseDescentObj F hF ℱ.obj ℱ.property
@@ -1566,7 +1569,7 @@ theorem isPointwiseDescentAdmissible_of_quasicoherent
 
 /-- **The functor on quasi-coherent modules**: `QCoh(𝒪_𝒳) ⥤ QCoh(U, R, s, t, c)`,
 `ℱ ↦ (x^*ℱ|_{U_étale}, c_t ≫ c_s⁻¹)`. -/
-def pointwiseQuasicoherentDescentFunctor (hp : p.IsFiberedInGroupoids) :
+def pointwiseQuasicoherentDescentFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     FibredSite.quasicoherentModules.{u, v, w, u} C S hS p hp ⥤
       Space.QuasicoherentModule C S hS G :=
   ObjectProperty.lift (pointwiseDescentAdmissible F hF hp)
@@ -1580,3 +1583,4 @@ def pointwiseQuasicoherentDescentFunctor (hp : p.IsFiberedInGroupoids) :
 end Presentation
 
 end AlgebraicGeometry.Stack
+end Stacks

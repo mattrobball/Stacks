@@ -11,9 +11,10 @@ immersion `Spec A ⟶ Spec A[M]` is a deformation situation on global sections
 (`Deformation.Artin.isDeformationSituation_squareZeroArrow`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace Deformation.Artin
 
@@ -39,13 +40,13 @@ theorem isDeformationSituation_appTop_specMap {R S : CommRingCat.{u}} (φ : R �
 
 section SquareZeroArrow
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S)
+variable (A : Type u) [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- **The square-zero immersion `Spec A ⟶ Spec A[M]` is a deformation situation** on global
 sections: `A[M] → A` is surjective with kernel `M`, of square zero. -/
 theorem isDeformationSituation_squareZeroArrow (M : SiteModule A B) :
-    IsDeformationSituation ((BigFppfOver.toScheme B S hS).map
+    IsDeformationSituation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (squareZeroArrow A B S hS toS hA M)).appTop.hom := by
   have hs : Function.Surjective (TrivSqZeroExt.fstHom A A M.obj) := fun r ↦
     ⟨(TrivSqZeroExt.inl r : TrivSqZeroExt A M.obj), TrivSqZeroExt.fst_inl M.obj r⟩
@@ -66,7 +67,7 @@ end SquareZeroArrow
 
 section Pushout
 
-open CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory.Limits _root_.TensorProduct
 
 variable {A A₁ : Type u} [CommRing A] [CommRing A₁] [Algebra A A₁]
   {M : ModuleCat.{u} A} {M₁ : ModuleCat.{u} A₁}
@@ -258,10 +259,10 @@ end Pasting
 
 section Site
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {A A₁ A₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A₂]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {toS₁ : Spec (.of A₁) ⟶ S} {toS₂ : Spec (.of A₂) ⟶ S}
   {hA : B.Contains (Spec (.of A))} {hA₁ : B.Contains (Spec (.of A₁))}
   {hA₂ : B.Contains (Spec (.of A₂))}
@@ -280,7 +281,7 @@ theorem isPullback_squareZeroArrow_of_isPushout
     IsPullback (algebraOverMapOfRingHom f B S hS toS toS₁ hA hA₁ hf)
       (squareZeroArrow A₁ B S hS toS₁ hA₁ M₁) (squareZeroArrow A B S hS toS hA M)
       (tangentPullbackBase f hf ψ) := by
-  apply BigFppfOver.isPullback_of_toScheme
+  apply AlgebraicGeometry.BigFppfOver.isPullback_of_toScheme
   refine isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_reduction_of_isPushout h ?_ ?_ ?_)
   all_goals exact CommRingCat.hom_ext (RingHom.ext fun _ ↦ rfl)
 
@@ -293,7 +294,7 @@ theorem squareZero_of_isPushout (P : MorphismProperty Scheme.{u}) [P.IsStableUnd
       (CommRingCat.ofHom (squareZeroRingBaseMap f (restrictScalarsAddHom f ψ)
         (restrictScalarsAddHom_smul f ψ))))
     (hP : P (Spec.map (CommRingCat.ofHom f))) :
-    P ((BigFppfOver.toScheme B S hS).map (tangentPullbackBase f hf ψ)) :=
+    P ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tangentPullbackBase f hf ψ)) :=
   P.of_isPullback (isPullback_SpecMap_of_isPushout _ _ _ _ h) hP
 
 variable {a b : A₁ →+* A₂} (hfa : Spec.map (CommRingCat.ofHom a) ≫ toS₁ = toS₂)
@@ -317,7 +318,7 @@ theorem isPullback_doubleOverlap_of_isPushout
       (X := squareZeroOver A₁ B S hS toS₁ M₁) (Y := squareZeroOver A₁ B S hS toS₁ M₁)
       (Z := squareZeroOver A B S hS toS M) (tangentPullbackBase a hfa ψa)
       (tangentPullbackBase b hfb ψb) (tangentPullbackBase f hf ψ) (tangentPullbackBase f hf ψ) :=
-  BigFppfOver.isPullback_of_toScheme B S hS (isPullback_SpecMap_of_isPushout _ _ _ _ h)
+  AlgebraicGeometry.BigFppfOver.isPullback_of_toScheme B S hS (isPullback_SpecMap_of_isPushout _ _ _ _ h)
 
 include hf hfa in
 /-- **The reduction of the double overlap, `Spec A₂ = Spec A ×_{Spec A[M]} Spec A₂[M₂]`**, in
@@ -334,7 +335,7 @@ theorem isPullback_squareZeroArrow_comp_of_isPushout
         algebraOverMapOfRingHom f B S hS toS toS₁ hA hA₁ hf)
       (squareZeroArrow A₂ B S hS toS₂ hA₂ M₂) (squareZeroArrow A B S hS toS hA M)
       (tangentPullbackBase a hfa ψa ≫ tangentPullbackBase f hf ψ) := by
-  apply BigFppfOver.isPullback_of_toScheme
+  apply AlgebraicGeometry.BigFppfOver.isPullback_of_toScheme
   have h' := isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_reduction_of_isPushout h
     (r := CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom)
     (r₁ := CommRingCat.ofHom (TrivSqZeroExt.fstHom A₂ A₂ M₂.obj).toRingHom)
@@ -350,22 +351,22 @@ end Site
 
 section TensorCoeff
 
-open TensorProduct
+open _root_.TensorProduct
 
 variable {A A₁ A₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A₂] [Algebra A A₁]
-  [Algebra A A₂] {B : BigFppfSite.{u}}
+  [Algebra A A₂] {B : AlgebraicGeometry.BigFppfSite.{u}}
 
 /-- The base change `A₁ ⊗_A M` of a site module along `A → A₁` is a site module as soon as
 `Spec A₁` is in the site. -/
 theorem isSiteModule_tensor (hA₁ : B.Contains (Spec (.of A₁))) (M : SiteModule A B) :
     IsSiteModule A₁ B (ModuleCat.of A₁ (A₁ ⊗[A] M.obj)) := by
   have h₁ : Cardinal.mk A₁ < B.cutoff := by
-    have h : (Spec (.of A₁)).size < B.cutoff := hA₁
-    rw [Scheme.size_Spec] at h
+    have h : (AlgebraicGeometry.Scheme.size (Spec (.of A₁))) < B.cutoff := hA₁
+    rw [AlgebraicGeometry.Scheme.size_Spec] at h
     exact lt_of_le_of_lt (le_max_right _ _) h
   have hM : Cardinal.mk (M.obj : Type u) < B.cutoff := by
-    have h : (Spec (squareZeroRing A M.obj)).size < B.cutoff := M.property
-    rw [Scheme.size_Spec] at h
+    have h : (AlgebraicGeometry.Scheme.size (Spec (squareZeroRing A M.obj))) < B.cutoff := M.property
+    rw [AlgebraicGeometry.Scheme.size_Spec] at h
     refine lt_of_le_of_lt ?_ (lt_of_le_of_lt (le_max_right _ _) h)
     change Cardinal.mk (M.obj : Type u) ≤ Cardinal.mk (A × (M.obj : Type u))
     exact Cardinal.mk_le_of_injective (f := fun m : M.obj ↦ ((0 : A), m))
@@ -380,8 +381,8 @@ theorem isSiteModule_tensor (hA₁ : B.Contains (Spec (.of A₁))) (M : SiteModu
     change Cardinal.mk (A₁ × (A₁ ⊗[A] M.obj)) < B.cutoff
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
     exact lt_of_le_of_lt (Cardinal.mul_le_max _ _) (max_lt (max_lt h₁ hT) B.aleph0_lt_cutoff)
-  change (Spec (squareZeroRing A₁ (ModuleCat.of A₁ (A₁ ⊗[A] M.obj)))).size < B.cutoff
-  rw [Scheme.size_Spec]
+  change (AlgebraicGeometry.Scheme.size (Spec (squareZeroRing A₁ (ModuleCat.of A₁ (A₁ ⊗[A] M.obj))))) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff hR
 
 /-- The coefficient map `M → A₁ ⊗_A M`, `m ↦ 1 ⊗ m`, over `algebraMap A A₁`. -/
@@ -448,13 +449,13 @@ end TensorCoeff
 
 section RowExact
 
-open CategoryTheory.Limits TensorProduct AlgebraicGeometry.Stack
+open _root_.CategoryTheory.Limits _root_.TensorProduct AlgebraicGeometry.Stack
 open AlgebraicGeometry.Stack.GroupoidLift
 
 universe w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
   {A A₁ A₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A₂] [Algebra A A₁] [Algebra A A₂]
   {a b : A₁ →+* A₂}
   {toS : Spec (.of A) ⟶ S} {toS₁ : Spec (.of A₁) ⟶ S} {toS₂ : Spec (.of A₂) ⟶ S}
@@ -506,9 +507,9 @@ finite presentation, `A₂ = A₁ ⊗_A A₁` through `a`, `b`, and the coeffici
 sheaf condition of Stacks 0DNS for the covering `A[M] → A₁[M₁]`, the input of the first paragraph
 of the proof of Stacks 0DNT. -/
 theorem liftClassRowExact_of_tensor (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hFl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hSu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hLp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
@@ -526,9 +527,9 @@ theorem liftClassRowExact_of_tensor (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
     (hγ : α ≫ φ₀₁ = β ≫ φ₀₁) :
     LiftClassRowExact 𝒳.isFiberedInGroupoids hφ₀₁ hα hβ ψ₀₁ ψa ψb (hx := hx) (hx₁ := hx₁)
       (hx₂ := hx₂) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver A B S hS toS M)) :=
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (squareZeroOver A B S hS toS M)) :=
     inferInstanceAs (IsAffine (Spec _))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver A₁ B S hS toS₁ M₁)) :=
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (squareZeroOver A₁ B S hS toS₁ M₁)) :=
     inferInstanceAs (IsAffine (Spec _))
   have P0f := isPushout_squareZero_of_addEquiv ψ₀₁ e₁ he₁
   have P02 := isPushout_squareZero_of_addEquiv (coeffCompOfEq ha ψ₀₁ ψa) e₂
@@ -582,7 +583,7 @@ theorem liftClassRowExact_of_tensor (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
       algebraOverMapOfRingHom (algebraMap A A₁) B S hS toS toS₁ hA hA₁ hf₀₁ =
       algebraOverMapOfRingHom a B S hS toS₁ toS₂ hA₁ hA₂ hfa ≫
       algebraOverMapOfRingHom (algebraMap A A₁) B S hS toS toS₁ hA hA₁ hf₀₁ := by
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, Functor.map_comp]
     change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
     rw [← Spec.map_comp, ← Spec.map_comp, hcA, hcB]
@@ -600,13 +601,13 @@ end RowExact
 
 section RowExactTensor
 
-open CategoryTheory.Limits TensorProduct AlgebraicGeometry.Stack
+open _root_.CategoryTheory.Limits _root_.TensorProduct AlgebraicGeometry.Stack
 open AlgebraicGeometry.Stack.GroupoidLift
 
 universe w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
   {A A₁ A₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A₂] [Algebra A A₁] [Algebra A A₂]
   {a b : A₁ →ₐ[A] A₂}
   {toS : Spec (.of A) ⟶ S} {toS₁ : Spec (.of A₁) ⟶ S} {toS₂ : Spec (.of A₂) ⟶ S}
@@ -632,9 +633,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `a`, `b`. This is the form in which the first paragraph of the proof of Stacks 0DNT uses the
 sheaf property of Stacks 0DNS. -/
 theorem liftClassRowExact_of_tensorProduct (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hFl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hSu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hLp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
@@ -661,3 +662,4 @@ end RowExactTensor
 end Deformation.Artin
 
 end
+end Stacks

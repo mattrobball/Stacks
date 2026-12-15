@@ -55,13 +55,15 @@ still carrying `?R`.
 * [Stacks Project, Tag 02TX](https://stacks.math.columbia.edu/tag/02TX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.PresheafOfModules TopologicalSpace
 
 universe v u w
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -96,19 +98,19 @@ presheaf of modules by `PresheafOfModules.symPowIntZeroIso`, and
 `PresheafOfModules.sheafificationObjUnitIso` carries that across the sheafification. -/
 noncomputable def symmetricAlgebraSheafifyPieceZeroIso :
     (symmetricAlgebraSheafify α F).piece 0 ≅ SheafOfModules.unit R :=
-  ((sheafification α).mapIso (symPowIntZeroIso F)).symm ≪≫ sheafificationObjUnitIso α
+  ((PresheafOfModules.sheafification α).mapIso (symPowIntZeroIso F)).symm ≪≫ sheafificationObjUnitIso α
 
 /-- The inverse of the degree-zero identification of `Sym(F)`, unfolded. -/
 theorem symmetricAlgebraSheafifyPieceZeroIso_inv :
     (symmetricAlgebraSheafifyPieceZeroIso α F).inv =
-      sheafificationObjUnitInv α ≫ (sheafification α).map (symPowIntZeroIso F).hom := rfl
+      sheafificationObjUnitInv α ≫ (PresheafOfModules.sheafification α).map (symPowIntZeroIso F).hom := rfl
 
 /-- The degree-zero identification of `Sym(F)` carries `1` to the unit of `Sym(F)`. -/
 theorem symmetricAlgebraSheafifyPieceZeroIso_inv_one (W : Cᵒᵖ) :
     (symmetricAlgebraSheafifyPieceZeroIso α F).inv.val.app W (1 : R.obj.obj W) =
       (symmetricAlgebraSheafify α F).one.eval W := by
   have e₁ : (symmetricAlgebraSheafifyPieceZeroIso α F).inv.val.app W (1 : R.obj.obj W) =
-      ((sheafification α).map (symPowIntZeroIso F).hom).val.app W
+      ((PresheafOfModules.sheafification α).map (symPowIntZeroIso F).hom).val.app W
         ((sheafificationObjUnitInv α).val.app W (1 : R.obj.obj W)) := rfl
   have e₂ : (symmetricAlgebraSheafify α F).one.eval W =
       Hom.app (sheafifyUnit α (symPowInt 0 F)) W ((symPowIntOne F).eval W) := rfl
@@ -136,8 +138,9 @@ theorem bijective_smul_one_symmetricAlgebraSheafify (W : Cᵒᵖ) :
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
 
 /-- **Degree zero of the symmetric algebra of a module sheaf on a scheme is the structure
 sheaf.** -/
@@ -159,3 +162,4 @@ theorem bijective_smul_one_symmetricAlgebra (U : X.Opens) :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

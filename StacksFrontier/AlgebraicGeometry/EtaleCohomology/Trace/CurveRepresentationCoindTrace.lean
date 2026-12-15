@@ -27,21 +27,23 @@ bijectivity of the map `H²_c(X_k̄, ℱ) → M_{π₁}` of Tag 03VK needs.
   `AlgebraicGeometry.curveExtensionByZeroCoindTrace` — `H²(C, j_! ℱ_{N[π/H]}) ≃ₗ[Λ] N`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup Stacks.GroupCohomology
   Stacks.EtaleCohomology
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
 section Galois
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- **The Galois cover attached to an open subgroup, with stabilizer exactly the subgroup.** For
 an open subgroup `H` of `π₁(X, x)` there is a finite étale cover `W` of `X` with a point `w` of its
@@ -54,8 +56,8 @@ theorem exists_finiteEtaleOver_transitive_stabilizer_eq
         ∀ σ : EtaleFundamentalGroup X x, σ • w = w ↔ σ ∈ H := by
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   let G := EtaleFundamentalGroup X x
-  let Q0 := quotientContAction H
-  let Q : ContAction FintypeCat.{u} G := quotientContActionSwitch H
+  let Q0 := CategoryTheory.quotientContAction H
+  let Q : ContAction FintypeCat.{u} G := CategoryTheory.quotientContActionSwitch H
   let e := FintypeCat.uSwitchEquiv Q0.obj.V
   let q₀ : Q.obj.V := e.symm (⟦1⟧ : G ⧸ H.toSubgroup)
   let E := finiteEtaleEquivalenceOfIsGaloisCategory X x
@@ -83,7 +85,7 @@ theorem exists_finiteEtaleOver_transitive_stabilizer_eq
   have htransQ : MulAction.IsPretransitive G Q.obj.V := by
     have : MulAction.IsPretransitive G Q0.obj.V :=
       MulAction.isPretransitive_quotient G H.toSubgroup
-    exact pretransitive_uSwitch (A := Q0.obj)
+    exact CategoryTheory.pretransitive_uSwitch (A := Q0.obj)
   have hq : e q₀ = (⟦1⟧ : G ⧸ H.toSubgroup) := Equiv.apply_symm_apply _ _
   have hstabQ : ∀ σ : G, σ • q₀ = q₀ ↔ σ ∈ H := by
     intro σ
@@ -113,7 +115,7 @@ variable (B : BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace 
 connected schemes, a geometric point `v` of `V` and `H` the image of `π₁(V, v)` in `π₁(X, φ(v))`,
 the sheaf of the induced module `N[π/H] = Coind_H N` of a finite `Λ`-module `N` (with trivial
 action) is the direct image of the constant sheaf `N_V`. -/
-def representationSheafCoindTrivialIso [IsFinite φ.hom] [Etale φ.hom] :
+def representationSheafCoindTrivialIso [AlgebraicGeometry.IsFinite φ.hom] [AlgebraicGeometry.Etale φ.hom] :
     finiteTypeContinuousModuleTrivial Λ (EtaleFundamentalGroup X.obj (v.map φ.hom)) ⋙
         finiteTypeContinuousModuleCoind Λ H ⋙ representationSheaf B X (v.map φ.hom) Λ ≅
       ObjectProperty.ι _ ⋙ ModuleCat.uliftFunctor.{0, u + 1} Λ ⋙
@@ -137,10 +139,10 @@ attribute [local instance] HasDerivedCategory.standard etaleModulesEnoughInjecti
 
 variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : GeometricPoint U.obj)
   (H : OpenSubgroup (EtaleFundamentalGroup U.obj y))
-  {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  {K : Type u} [Field K] [IsAlgClosed K] {C : AlgebraicGeometry.Scheme.{u}} (q : C ⟶ AlgebraicGeometry.Spec (.of K))
+  [IsCurve K q] [AlgebraicGeometry.Smooth q] [AlgebraicGeometry.IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
-  (jC : U.obj ⟶ C) [IsOpenImmersion jC]
+  (jC : U.obj ⟶ C) [AlgebraicGeometry.IsOpenImmersion jC]
 
 include q hn hζ in
 /-- **`H²(C, j_! ℱ_{N[π/H]}) ≃ N`** for an open `j : U ⟶ C` of a smooth proper curve over an
@@ -150,20 +152,20 @@ algebraically closed field, a geometric point `y` of `U` (connected), an open su
 `H²(C, j_! φ_* N_V) = N` through the compactification of `V`. -/
 theorem nonempty_curveExtensionByZeroCoindTrace
     (N : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ)) :
-    Nonempty (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    Nonempty (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((representationSheaf B U y Λ).obj ((finiteTypeContinuousModuleCoind Λ H).obj
             ((finiteTypeContinuousModuleTrivial Λ _).obj N)))) ≃ₗ[Λ] N.obj) := by
   obtain ⟨W, w, htrans, hstab⟩ := exists_finiteEtaleOver_transitive_stabilizer_eq y H
   have : ConnectedSpace W.left := connectedSpace_left_of_exists_smul_eq htrans
   have hf : finiteEtale W.hom := W.prop
-  have : IsFinite W.hom := W.prop.1
-  have : Etale W.hom := W.prop.2
+  have : AlgebraicGeometry.IsFinite W.hom := W.prop.1
+  have : AlgebraicGeometry.Etale W.hom := W.prop.2
   let Vb : B.Scheme := ⟨W.left, contains_of_locallyOfFiniteType_of_quasiCompact B W.hom U.property⟩
   let g : Vb ⟶ U := ObjectProperty.homMk W.hom
   have : ConnectedSpace Vb.obj := inferInstanceAs (ConnectedSpace W.left)
-  have : IsFinite g.hom := inferInstanceAs (IsFinite W.hom)
-  have : Etale g.hom := inferInstanceAs (Etale W.hom)
+  have : AlgebraicGeometry.IsFinite g.hom := inferInstanceAs (AlgebraicGeometry.IsFinite W.hom)
+  have : AlgebraicGeometry.Etale g.hom := inferInstanceAs (AlgebraicGeometry.Etale W.hom)
   let t : GeometricPoint Vb.obj := ⟨y.residueField, w.val⟩
   have hy : t.map g.hom = y := by
     change (⟨y.residueField, w.val ≫ W.hom⟩ : GeometricPoint U.obj) = y
@@ -176,7 +178,7 @@ theorem nonempty_curveExtensionByZeroCoindTrace
   suffices key : ∀ (y' : GeometricPoint U.obj) (_ : t.map g.hom = y')
       (H' : OpenSubgroup (EtaleFundamentalGroup U.obj y')) (w' : (finiteEtaleFiberFunctor y').obj W)
       (_ : HEq w'.val w.val) (_ : ∀ σ : EtaleFundamentalGroup U.obj y', σ • w' = w' ↔ σ ∈ H'),
-      Nonempty (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+      Nonempty (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((representationSheaf B U y' Λ).obj ((finiteTypeContinuousModuleCoind Λ H').obj
             ((finiteTypeContinuousModuleTrivial Λ _).obj N)))) ≃ₗ[Λ] N.obj) from
@@ -192,7 +194,7 @@ theorem nonempty_curveExtensionByZeroCoindTrace
     exact hstab' σ
   have hφ : ∀ τ, etaleFundamentalGroupMap g.hom t τ ∈ H' := fun τ ↦ (hmem _).mp ⟨τ, rfl⟩
   have hH : ∀ h ∈ H', ∃ τ, etaleFundamentalGroupMap g.hom t τ = h := fun h hh ↦ (hmem h).mpr hh
-  exact ⟨(((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).mapIso
+  exact ⟨(((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).mapIso
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).mapIso
         ((representationSheafCoindTrivialIso B g Λ t H' hφ hH).app N))).toLinearEquiv.trans
     ((curveExtensionByZeroDirectImageConstantTrace q Λ hn hζ jC g.hom _).trans
@@ -201,7 +203,7 @@ theorem nonempty_curveExtensionByZeroCoindTrace
 /-- **`H²(C, j_! ℱ_{N[π/H]}) ≃ₗ[Λ] N`**, a choice of the isomorphism of
 `AlgebraicGeometry.nonempty_curveExtensionByZeroCoindTrace`. -/
 def curveExtensionByZeroCoindTrace (N : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ)) :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((representationSheaf B U y Λ).obj ((finiteTypeContinuousModuleCoind Λ H).obj
             ((finiteTypeContinuousModuleTrivial Λ _).obj N)))) ≃ₗ[Λ] N.obj :=
@@ -212,3 +214,4 @@ end Curve
 end AlgebraicGeometry
 
 end
+end Stacks

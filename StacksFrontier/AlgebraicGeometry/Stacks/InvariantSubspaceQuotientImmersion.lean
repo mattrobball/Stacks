@@ -80,17 +80,19 @@ locality of the three properties at the target for the fppf precoverage is Stack
 * [Stacks Project, Tag 06DV](https://stacks.math.columbia.edu/tag/06DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The swapped square of Stacks 04ZN for the restriction to an invariant subspace is a 2-fibre
@@ -99,9 +101,9 @@ private noncomputable def isTwoFibreProduct_swap_functorialitySquareFibred_restr
     (G : GroupoidInAlgebraicSpaces C S hS B) (Z : Subfunctor G.objects.obj)
     (hZ : IsAlgebraicSpace C S hS Z.toFunctor)
     (hinv : Z.preimage G.source.hom ≤ Z.preimage G.target.hom) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (functorialitySquareFibred (G.restrict (subspaceInclusion G Z hZ)).hom).swap :=
-  Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_functorialitySquareFibred _
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_functorialitySquareFibred _
     (AlgebraicSpaces.isPullback_hom C S hS
       (isPullback_restrictionSource_of_preimage_le G Z hZ hinv)))
 
@@ -113,7 +115,7 @@ theorem faithful_homFunctor_quotientStackMapHom_restrict
     (G : GroupoidInAlgebraicSpaces C S hS B) (Z : Subfunctor G.objects.obj)
     (hZ : IsAlgebraicSpace C S hS Z.toFunctor)
     (hinv : Z.preimage G.source.hom ≤ Z.preimage G.target.hom) :
-    (CatFiberedInGroupoids.homFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ)).hom)).Faithful := by
   let R := G.restrict (subspaceInclusion G Z hZ)
   let Q := (functorialitySquareFibred R.hom).swap
@@ -123,7 +125,7 @@ theorem faithful_homFunctor_quotientStackMapHom_restrict
     (isStack_quotientStack R.groupoid)
     (locallyEssSurjOnFibers_of_localEssSurj C S hS _ (localEssSurj_quotientStackProjectionHom G))
     Q (isTwoFibreProduct_swap_functorialitySquareFibred_restrict G Z hZ hinv)
-    (Functor.Faithful.of_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p Q.fst))
+    (Functor.Faithful.of_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Q.fst))
 
 /-- **The 1-morphism `[Z/R_Z] ⟶ [U/R]` is representable by algebraic spaces** for a smooth
 groupoid `G` in algebraic spaces and an invariant subspace `Z` of its object space: this is the
@@ -156,7 +158,7 @@ theorem isRepresentableByAlgebraicSpaces_quotientStackMapHom_restrict
         w := by rw [Functor.assoc, Functor.assoc, eY.hom.w, m.w, eX.inv.w] })
   have := eX.isEquivalence_inv_functor
   have := eY.isEquivalence_hom_functor
-  have hfs : (CatFiberedInGroupoids.homFunctor fs.hom).Faithful :=
+  have hfs : (CategoryTheory.CatFiberedInGroupoids.homFunctor fs.hom).Faithful :=
     inferInstanceAs (eX.inv.functor ⋙ m.toFunctor ⋙ eY.hom.functor).Faithful
   -- Stacks 04Y5 for the small models, and Stacks 0457 back
   let a : (AlgebraicStacks.smallModel C S hS _ h𝒳).val.val ⥤ᵇ
@@ -285,3 +287,4 @@ theorem isClosedImmersion_quotientStackMap_of_invariantRestrictionBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

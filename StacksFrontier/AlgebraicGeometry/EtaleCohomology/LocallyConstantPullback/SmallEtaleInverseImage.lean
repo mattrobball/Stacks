@@ -61,13 +61,15 @@ merely essentially small, so the two are hypotheses here.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe wc w' w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -99,7 +101,7 @@ latter generality the instances behind
 `CategoryTheory.hasSheafifyEssentiallySmallSite` are not found inside the heartbeat budget, which is
 the same obstruction recorded for the unsliced site in
 `StacksFrontier.AlgebraicGeometry.Topologies.SmallEtaleAbelian`. -/
-public noncomputable instance hasSheafifyOverSmallEtale (S : Scheme.{u}) (hS : B.Contains S)
+public noncomputable instance hasSheafifyOverSmallEtale (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : SmallEtale B S hS) :
     HasSheafify ((SmallEtale.topology B S hS).over U) AddCommGrpCat.{u} :=
   letI : EssentiallySmall.{u} (Over U) := inferInstance
@@ -252,3 +254,4 @@ end Stratification
 end AlgebraicGeometry
 
 end
+end Stacks

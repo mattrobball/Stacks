@@ -35,6 +35,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,8 +45,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -297,7 +298,7 @@ theorem crisBaseChangeAlongEquiv_apply
 on `Cris(X/S)`**, when the two ambient schemes of `k` are affine. -/
 theorem bijective_crisBaseChangeAlong_of_isQuasicoherentOnSite
     [IsAffine A₀.obj.thickening.target.scheme] [IsAffine A₁.obj.thickening.target.scheme]
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Function.Bijective (crisBaseChangeAlong F k) :=
   bijective_crisBaseChangeAlong F k ((isQuasicoherentOnSite_iff F).1 hF).1
     ((isQuasicoherentOnSite_iff F).1 hF).2
@@ -328,3 +329,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -60,9 +60,10 @@ with the homology of the underlying cochain complex by
 * [Stacks Project, Tag 09KW](https://stacks.math.columbia.edu/tag/09KW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -198,3 +199,4 @@ def homCohomologyZeroNatIso :
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -88,16 +88,18 @@ small Zariski site, which are the same presheaf only up to unfolding `TopCat.She
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry Opposite Simplicial
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Functoriality of the cotangent complex in a composite of squares -/
 
@@ -200,6 +202,7 @@ theorem cotangentComplexAbMap_comp (sq : AlgebraSquare.{u, u, u} A A' B B')
 end CommAlgCat
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
@@ -252,7 +255,7 @@ abbrev zariskiSectionsRestrictionSquare (hU' : U' ≤ U) :
       ((zariskiInverseImageStructureSheaf f).obj.obj (op U'))
       (inverseImageSectionsAlgebra f U) (inverseImageSectionsAlgebra f U') :=
   CategoryTheory.Sheaf.sectionsRestrictionSquare (Opens.grothendieckTopology ↥X)
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (homOfLE hU').op
+    (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (homOfLE hU').op
 
 /-- **The two ways of composing the squares agree.** Passing from `𝒪_Y(V)` to `(f⁻¹𝒪_Y)(U)` and
 then restricting to `U'` is the same square of ring maps as restricting to `V'` and `U'` and
@@ -280,14 +283,14 @@ restriction maps, and the target's is the restriction map of the sheaf of module
 theorem cotangentSectionsComparison_restriction (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hU' : U' ≤ U) (hV' : V' ≤ V) (j : ℤ)
     (x : (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e)).X j) :
-    (f.cotangentComplex.X j).val.map (homOfLE hU').op
+    ((Hom.cotangentComplex f).X j).val.map (homOfLE hU').op
         ((cotangentSectionsComparison f e).f j x) =
       (cotangentSectionsComparison f e').f j
         ((CommAlgCat.squareCotangentComplexMap.{u, u, u}
           (affineRestrictionSquare f e e' hU' hV')).f j x) := by
   have h08SX := CategoryTheory.Sheaf.sectionsCotangentComplexComparison_restriction.{u, u, u}
     (Opens.grothendieckTopology ↥X)
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (homOfLE hU').op j
+    (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (homOfLE hU').op j
     ((CommAlgCat.squareCotangentComplexMap.{u, u, u} (affineAlgebraSquare f e)).f j x)
   have hleft := CommAlgCat.squareCotangentComplexMap_apply_of_eq_comp.{u}
     (affineAlgebraSquare f e) (zariskiSectionsRestrictionSquare f hU') rfl j x
@@ -297,7 +300,7 @@ theorem cotangentSectionsComparison_restriction (e : U ≤ f ⁻¹ᵁ V) (e' : U
   refine h08SX.trans (congrArg (fun z =>
     (CategoryTheory.Sheaf.sectionsCotangentComplexComparison.{u, u, u}
       (Opens.grothendieckTopology ↥X)
-      (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (op U')).f j z) ?_)
+      (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (op U')).f j z) ?_)
   exact hleft.symm.trans hright
 
 /-- **Stacks 08T3, the compatibility with restriction**, as an equality of maps of
@@ -306,7 +309,7 @@ read over `𝒪_X(U)` along the restriction map `𝒪_X(U) → 𝒪_X(U')`. -/
 theorem cotangentSectionsComparison_restriction_degree (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hU' : U' ≤ U) (hV' : V' ≤ V) (j : ℤ) :
     (cotangentSectionsComparison f e).f j ≫
-        (f.cotangentComplex.X j).val.map (homOfLE hU').op =
+        ((Hom.cotangentComplex f).X j).val.map (homOfLE hU').op =
       (CommAlgCat.squareCotangentComplexMap.{u, u, u}
           (affineRestrictionSquare f e e' hU' hV')).f j ≫
         (ModuleCat.restrictScalars (affineRestrictionSquare f e e' hU' hV').map).map
@@ -319,3 +322,4 @@ end Comparison
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

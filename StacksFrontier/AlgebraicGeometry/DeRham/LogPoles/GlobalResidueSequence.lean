@@ -187,14 +187,16 @@ and not of an unrelated quotient.
   effective Cartier divisor
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.RelativeDifferentialStalkMap
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- Composing `g ↦ g · v` with a linear map carrying `v` to `w` gives `g ↦ g · w`. -/
@@ -211,25 +213,26 @@ the kernel of `𝒪_{X, y} → 𝒪_{Y, y}`.
 By the forward direction of [Stacks, Tag 01WS] the divisor is cut out on an affine open
 neighbourhood by one section, and the stalk ideal is the image of the ideal of sections under the
 germ map. -/
-theorem exists_germ_span_eq_ker_stalkMap {X : Scheme.{u}} {I : X.IdealSheafData}
+theorem exists_germ_span_eq_ker_stalkMap {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (y : I.subscheme) :
     ∃ (U : X.Opens) (hy : I.subschemeι y ∈ U) (t : Γ(X, U)),
       RingHom.ker (I.subschemeι.stalkMap y).hom =
         Ideal.span {(X.presheaf.germ U (I.subschemeι y) hy).hom t} := by
   obtain ⟨V, hxV, g, _, hgen⟩ :=
     Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor I hI (I.subschemeι y)
-  have hW : IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.property.preimage I.subschemeι
+  have hW : AlgebraicGeometry.IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.property.preimage I.subschemeι
   have hsurj : Function.Surjective
       (I.subschemeι.appLE (V : X.Opens) (I.subschemeι ⁻¹ᵁ (V : X.Opens)) le_rfl).hom := by
-    rw [Scheme.Hom.appLE_eq_app]
-    exact Scheme.Hom.app_surjective _ (V : X.Opens) V.property
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact AlgebraicGeometry.Scheme.Hom.app_surjective _ (V : X.Opens) V.property
   refine ⟨(V : X.Opens), hxV, g, ?_⟩
   rw [Stacks.Flatness.ker_stalkMap_eq_map_germ I.subschemeι V.property hW le_rfl hxV hxV hsurj,
-    Scheme.Hom.appLE_eq_app, I.ker_subschemeι_app V, hgen, Ideal.map_span, Set.image_singleton]
+    AlgebraicGeometry.Scheme.Hom.appLE_eq_app, I.ker_subschemeι_app V, hgen, Ideal.map_span, Set.image_singleton]
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
 
 /-- **The splitting condition of Stacks Tag 0FMV, read on the Kähler differentials of the local
 ring.** At a point `y` of the divisor and for a local equation `t` there, the map
@@ -240,7 +243,7 @@ Tag 0FMV asserts this for the stalk of the sheaf `Ω_{X/S}` and the germ of `dt`
 the inverse of
 `Stacks.RelativeDifferentialStalkMap.relativeDifferentialsStalkKaehlerEquiv`, which carries that
 germ to `d` of the germ of `t`, moves it onto `Ω[𝒪_{X, y}⁄𝒪_{S, f y}]`. -/
-theorem HasLogPolesDeRhamComplex.exists_retraction_D (h : f.HasLogPolesDeRhamComplex I)
+theorem HasLogPolesDeRhamComplex.exists_retraction_D (h : (HasLogPolesDeRhamComplex f I))
     (y : I.subscheme) (U : X.Opens) (hy : I.subschemeι y ∈ U) (t : Γ(X, U))
     (ht : RingHom.ker (I.subschemeι.stalkMap y).hom =
       Ideal.span {(X.presheaf.germ U (I.subschemeι y) hy).hom t}) :
@@ -284,7 +287,7 @@ Kähler differentials of the local ring.** At a point `y` of the divisor and for
 Tag 0FMV asserts this for the stalk of the sheaf `Ω^p_{X/S}`, which
 `Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv` identifies with
 that exterior power. -/
-theorem HasLogPolesDeRhamComplex.isSMulRegular_exteriorPower (h : f.HasLogPolesDeRhamComplex I)
+theorem HasLogPolesDeRhamComplex.isSMulRegular_exteriorPower (h : (HasLogPolesDeRhamComplex f I))
     (y : I.subscheme) (U : X.Opens) (hy : I.subschemeι y ∈ U) (t : Γ(X, U))
     (ht : RingHom.ker (I.subschemeι.stalkMap y).hom =
       Ideal.span {(X.presheaf.germ U (I.subschemeι y) hy).hom t}) :
@@ -348,7 +351,7 @@ owed is their composite. -/
 @[stacks 0FMW "for an arbitrary morphism of schemes and an effective Cartier divisor whose log \
 poles complex is defined in the sense of 0FMV, the short exactness of the residue sequence of \
 complexes at each point of the divisor and each local equation there"]
-theorem shortExact_logShortComplex_stalk (h : f.HasLogPolesDeRhamComplex I) (y : I.subscheme)
+theorem shortExact_logShortComplex_stalk (h : (HasLogPolesDeRhamComplex f I)) (y : I.subscheme)
     (U : X.Opens) (hy : I.subschemeι y ∈ U) (t : Γ(X, U))
     (ht : RingHom.ker (I.subschemeι.stalkMap y).hom =
       Ideal.span {(X.presheaf.germ U (I.subschemeι y) hy).hom t}) :
@@ -370,3 +373,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

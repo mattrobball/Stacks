@@ -127,8 +127,8 @@ isomorphism on `H^j` for `j ≤ -m-1` has zero target there.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -257,7 +257,7 @@ run degree by degree inside
 `Stacks.Duality.isLE_derivedPushforwardSections_single`. -/
 abbrev derivedPushforwardSections (K : quasiCoherentDerivedCategory X) :
     DerivedCategory (ModuleCat.{u} A) :=
-  (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
+  (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
     ((quasiCoherentDerivedPushforward f hpush).obj K)
 
 /-- **`RΓ(Spec A, Rf_*(K⟦m⟧)) = (RΓ(Spec A, Rf_*K))⟦m⟧`**: derived direct image and derived
@@ -265,9 +265,9 @@ global sections both commute with the shift. -/
 def derivedPushforwardSectionsShiftIso (K : quasiCoherentDerivedCategory X) (m : ℤ) :
     derivedPushforwardSections f hpush (shiftQuasiCoherent K m) ≅
       (derivedPushforwardSections f hpush K)⟦m⟧ :=
-  (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
+  (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
       (((derivedPushforward f).commShiftIso m).app K.obj) ≪≫
-    ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).app
+    ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).app
       ((derivedPushforward f).obj K.obj)
 
 /-- **The chain of [Stacks, Tag 0AWP] over an arbitrary affine base.** For a quasi-compact
@@ -288,15 +288,15 @@ def affineBaseDualityAddEquiv (ωS : quasiCoherentDerivedCategory (Spec (CommRin
     (m e : ℤ) (F : X.Modules) (hF : F.IsQuasicoherent)
     (hge : (relativeDualizingComplex f hpush ωS).obj.IsGE (-m))
     (hle : (derivedPushforwardSections f hpush (singleQuasiCoherent F hF 0)).IsLE (m - e))
-    (hgeA : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
+    (hgeA : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
     (F ⟶ (DerivedCategory.homologyFunctor X.Modules (-m)).obj
         (relativeDualizingComplex f hpush ωS).obj) ≃+
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (m - e)).obj
           (derivedPushforwardSections f hpush (singleQuasiCoherent F hF 0)) ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-e)).obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
   have := derivedGlobalSectionsQuasicoherent_additive (CommRingCat.of A)
-  have := derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
+  have := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
   have := DerivedCategory.TStructure.t.isLE_shift
     (derivedPushforwardSections f hpush (singleQuasiCoherent F hF 0)) (m - e) m (-e) (by omega)
   (singleShiftHomAddEquiv _ m hge F).trans <|
@@ -306,7 +306,7 @@ def affineBaseDualityAddEquiv (ωS : quasiCoherentDerivedCategory (Spec (CommRin
     (((twistedInverseImageAdjunction f hpush).homAddEquiv
         (shiftQuasiCoherent (singleQuasiCoherent F hF 0) m) ωS).symm).trans <|
     (fullyFaithfulHomAddEquiv (Functor.FullyFaithful.ofFullyFaithful
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)))
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)))
         ((quasiCoherentDerivedPushforward f hpush).obj
           (shiftQuasiCoherent (singleQuasiCoherent F hF 0) m)) ωS).trans <|
     (precompAddEquiv
@@ -363,25 +363,25 @@ omit [QuasiCompact f] [QuasiSeparated f]
 theorem derivedPushforwardSectionsShiftIso_inv_naturality {K L : quasiCoherentDerivedCategory X}
     (U : K ⟶ L) (m : ℤ) :
     (derivedPushforwardSectionsShiftIso f hpush K m).inv ≫
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
           ((quasiCoherentDerivedPushforward f hpush).map
             (ObjectProperty.homMk (U.hom⟦m⟧') :
               shiftQuasiCoherent K m ⟶ shiftQuasiCoherent L m)) =
-      ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
+      ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
           ((quasiCoherentDerivedPushforward f hpush).map U))⟦m⟧' ≫
         (derivedPushforwardSectionsShiftIso f hpush L m).inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
-  change (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
+  change (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
         ((derivedPushforward f).map (U.hom⟦m⟧')) ≫
-      ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
           (((derivedPushforward f).commShiftIso m).hom.app L.obj) ≫
-        ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).hom.app
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).hom.app
           ((derivedPushforward f).obj L.obj)) =
-    ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
+    ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
           (((derivedPushforward f).commShiftIso m).hom.app K.obj) ≫
-        ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).hom.app
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).commShiftIso m).hom.app
           ((derivedPushforward f).obj K.obj)) ≫
-      ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
         ((derivedPushforward f).map U.hom))⟦m⟧'
   rw [← Functor.map_comp_assoc, Functor.commShiftIso_hom_naturality, Functor.map_comp,
     Category.assoc, Category.assoc, Functor.commShiftIso_hom_naturality]
@@ -394,7 +394,7 @@ theorem affineBaseDualityAddEquiv_apply
     (m e : ℤ) (F : X.Modules) (hF : F.IsQuasicoherent)
     (hge : (relativeDualizingComplex f hpush ωS).obj.IsGE (-m))
     (hle : (derivedPushforwardSections f hpush (singleQuasiCoherent F hF 0)).IsLE (m - e))
-    (hgeA : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e))
+    (hgeA : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e))
     (φ : F ⟶ (DerivedCategory.homologyFunctor X.Modules (-m)).obj
       (relativeDualizingComplex f hpush ωS).obj) :
     affineBaseDualityAddEquiv f hpush ωS m e F hF hge hle hgeA φ =
@@ -402,7 +402,7 @@ theorem affineBaseDualityAddEquiv_apply
           (-e) m (m - e) (by omega)).inv ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-e)).map
           ((derivedPushforwardSectionsShiftIso f hpush (singleQuasiCoherent F hF 0) m).inv ≫
-            (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
+            (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
               ((quasiCoherentDerivedPushforward f hpush).map
                   (ObjectProperty.homMk (singleShiftHomAddEquiv _ m hge F φ) :
                     shiftQuasiCoherent (singleQuasiCoherent F hF 0) m ⟶
@@ -420,23 +420,23 @@ theorem affineBaseDualityAddEquiv_naturality
     (hge : (relativeDualizingComplex f hpush ωS).obj.IsGE (-m))
     (hleF : (derivedPushforwardSections f hpush (singleQuasiCoherent F hF 0)).IsLE (m - e))
     (hleG : (derivedPushforwardSections f hpush (singleQuasiCoherent G hG 0)).IsLE (m - e))
-    (hgeA : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e))
+    (hgeA : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e))
     (u : F ⟶ G)
     (φ : G ⟶ (DerivedCategory.homologyFunctor X.Modules (-m)).obj
       (relativeDualizingComplex f hpush ωS).obj) :
     affineBaseDualityAddEquiv f hpush ωS m e F hF hge hleF hgeA (u ≫ φ) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (m - e)).map
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
             ((quasiCoherentDerivedPushforward f hpush).map
               (ObjectProperty.homMk ((DerivedCategory.singleFunctor X.Modules 0).map u) :
                 singleQuasiCoherent F hF 0 ⟶ singleQuasiCoherent G hG 0))) ≫
         affineBaseDualityAddEquiv f hpush ωS m e G hG hge hleG hgeA φ := by
   let := derivedGlobalSectionsQuasicoherent_additive (CommRingCat.of A)
-  let := derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
+  let := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
   rw [affineBaseDualityAddEquiv_apply, affineBaseDualityAddEquiv_apply]
   exact chain_naturality_of_squares
     (quasiCoherentDerivedPushforward f hpush)
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of A))
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A))
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-e))
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (m - e)) m
     ((twistedInverseImageAdjunction f hpush).counit.app ωS)
@@ -473,10 +473,10 @@ theorem isZero_moduleGlobalSections_rightDerived_pushforward [IsNoetherianRing A
     [IsProper f] (d : ℕ)
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (p : ℕ) (hp : d < p) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero ((moduleGlobalSections (Spec (CommRingCat.of A))).obj
+    IsZero ((AlgebraicGeometry.moduleGlobalSections (Spec (CommRingCat.of A))).obj
       (((Scheme.Modules.pushforward f).rightDerived p).obj F)) := by
   let := hF
-  have hvan : IsZero (((moduleGlobalSections X).rightDerived p).obj F) :=
+  have hvan : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived p).obj F) :=
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerived_of_closedFibre_dim_le
       f hdim p hp F hF
   refine IsZero.of_iso ?_
@@ -492,7 +492,7 @@ private theorem isLE_derivedPushforwardSections_of_isZero_globalSections
       ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
         ((derivedPushforward g).obj K.obj)).IsQuasicoherent)
     (K : quasiCoherentDerivedCategory X) (b : ℤ)
-    (h : ∀ j > b, IsZero ((globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj
+    (h : ∀ j > b, IsZero ((AlgebraicGeometry.globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj
       ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules j).obj
         ((derivedPushforward g).obj K.obj)))) :
     (derivedPushforwardSections g hq K).IsLE b := by
@@ -514,10 +514,10 @@ theorem isLE_derivedPushforwardSections_single [IsNoetherianRing A] [IsLocalRing
   refine isLE_derivedPushforwardSections_of_isZero_globalSections f hpush _ _ fun j hj => ?_
   obtain ⟨p, rfl⟩ : ∃ p : ℕ, (p : ℤ) = j := ⟨j.toNat, by omega⟩
   refine IsZero.of_iso ?_
-    ((globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
+    ((AlgebraicGeometry.globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
       ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
-        (Scheme.Modules.pushforward f) (derivedPushforward f) (derivedPushforwardUnitAtModel f)
-        (Scheme.Modules.exists_quasiIso_isKInjective X) p).app F))
+        (Scheme.Modules.pushforward f) (derivedPushforward f) (AlgebraicGeometry.derivedPushforwardUnitAtModel f)
+        (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) p).app F))
   exact isZero_of_isZero_of_subsingleton
     (isZero_moduleGlobalSections_rightDerived_pushforward f d hdim p (by exact_mod_cast hj) F hF)
     id
@@ -532,7 +532,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_closedFibre_dim_le [IsNoetherianR
     [IsLocalRing A] [IsProper f] (d : ℕ)
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) (hF : F.IsQuasicoherent) (p : ℤ) (hp : ((d + 1 : ℕ) : ℤ) ≤ p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   let := hF
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = p := ⟨p.toNat, by omega⟩
   have hnat : IsZero (((Scheme.Modules.pushforward f).rightDerived q).obj F) :=
@@ -552,8 +552,8 @@ theorem isLE_derivedPushforward_singleFunctor [IsNoetherianRing A] [IsLocalRing 
     ((derivedPushforward f).obj
       ((DerivedCategory.singleFunctor X.Modules n).obj F)).IsLE (n + (d : ℤ)) :=
   have := Stacks.SmallDerivedCategory.isLE_obj_singleFunctor_obj_of_isZero_rightDerivedPlus
-    (Scheme.Modules.pushforward f) (derivedPushforward f) (derivedPushforwardUnitAtModel f)
-    (Scheme.Modules.exists_quasiIso_isKInjective X) F (d + 1)
+    (Scheme.Modules.pushforward f) (derivedPushforward f) (AlgebraicGeometry.derivedPushforwardUnitAtModel f)
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) F (d + 1)
     (isZero_rightDerivedPlus_pushforward_of_closedFibre_dim_le f d hdim F hF) n
   DerivedCategory.TStructure.t.isLE_of_le _ (n + ((d + 1 : ℕ) : ℤ) - 1) (n + (d : ℤ))
     (by push_cast; omega)
@@ -574,7 +574,7 @@ theorem isLE_derivedPushforward_of_isGE [IsNoetherianRing A] [IsLocalRing A] [Is
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
     ((derivedPushforward f).obj E).IsLE (b + (d : ℤ)) :=
-  Stacks.SmallDerivedCategory.isLE_obj_of_isGE (isQuasicoherentModules X)
+  Stacks.SmallDerivedCategory.isLE_obj_of_isGE (AlgebraicGeometry.isQuasicoherentModules X)
     (derivedPushforward f) (d : ℤ)
     (fun M hM n => isLE_derivedPushforward_singleFunctor f d hdim M hM n) E hE a b
 
@@ -590,7 +590,7 @@ theorem isLE_derivedPushforwardSections (K : quasiCoherentDerivedCategory X) (b 
     (derivedPushforwardSections f hpush K).IsLE b := by
   refine isLE_derivedPushforwardSections_of_isZero_globalSections f hpush K b fun j hj => ?_
   let := h
-  exact (globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map_isZero
+  exact (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map_isZero
     (DerivedCategory.isZero_of_isLE _ b j hj)
 
 omit [(quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint] in
@@ -618,12 +618,12 @@ theorem isGE_relativeDualizingComplex_of_isGE [IsNoetherianRing A] [IsLocalRing 
       (d : WithBot ℕ∞))
     (m e c₀ : ℤ) (hm : m = (d : ℤ) + e)
     (hb : (relativeDualizingComplex f hpush ωS).obj.IsGE c₀)
-    (hgeA : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
+    (hgeA : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
     (relativeDualizingComplex f hpush ωS).obj.IsGE (-m) := by
   let := hb
   let := hgeA
   let := derivedGlobalSectionsQuasicoherent_additive (CommRingCat.of A)
-  let := derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
+  let := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
   set ωX := relativeDualizingComplex f hpush ωS with hωX
   have hτLE : ((DerivedCategory.TStructure.t.truncLE (-m - 1)).obj ωX.obj).IsLE (-m - 1) :=
     DerivedCategory.TStructure.t.isLE_truncLE_obj ωX.obj (-m - 1) (-m - 1) le_rfl
@@ -644,7 +644,7 @@ theorem isGE_relativeDualizingComplex_of_isGE [IsNoetherianRing A] [IsLocalRing 
       (((twistedInverseImageAdjunction f hpush).homAddEquiv
         (truncLEQuasiCoherent ωX (-m - 1)) ωS).symm).trans <|
       fullyFaithfulHomAddEquiv (Functor.FullyFaithful.ofFullyFaithful
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)))
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)))
         ((quasiCoherentDerivedPushforward f hpush).obj
           (truncLEQuasiCoherent ωX (-m - 1))) ωS)
     refine Φ.injective (Eq.trans ?_ (map_zero Φ).symm)
@@ -698,15 +698,15 @@ the quasi-coherent sheaf `H^j(ω_S^•)`
 module on an affine scheme with no global sections is zero. -/
 theorem isGE_obj_of_isGE_derivedGlobalSectionsQuasicoherent {A : Type u} [CommRing A]
     (ωS : quasiCoherentDerivedCategory (Spec (CommRingCat.of A))) (c : ℤ)
-    (h : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE c) :
+    (h : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE c) :
     ωS.obj.IsGE c := by
   rw [DerivedCategory.isGE_iff]
   intro j hj
   let := ωS.property j
   have hz : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
-      ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
+      ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
     DerivedCategory.isZero_of_isGE _ c j hj
-  have hΓ : IsZero ((globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj
+  have hΓ : IsZero ((AlgebraicGeometry.globalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj
       ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules j).obj ωS.obj)) :=
     IsZero.of_iso hz ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherentCompHomologyIso
       (CommRingCat.of A) j).app ωS).symm
@@ -728,7 +728,7 @@ theorem isGE_relativeDualizingComplex_of_closedFibre_dim_le {A : Type u} [CommRi
     (d : ℕ) (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤
       (d : WithBot ℕ∞))
     (m e : ℤ) (hm : m = (d : ℤ) + e)
-    (hgeA : ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
+    (hgeA : ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS).IsGE (-e)) :
     (relativeDualizingComplex f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS).obj.IsGE (-m) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -762,7 +762,7 @@ def relativeDualizingModuleRepresentabilityOverLocalBase {A : Type u} [CommRing 
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u}
       ((StacksDraft.DerivedModel.modelEquiv (ModuleCat.hasDerivedCategory (R := A))
         (HasDerivedCategory.standard (ModuleCat.{u} A))).functor.obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
     (d e : ℕ) (he : ringKrullDim A = (e : WithBot ℕ∞))
     (hfib : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (hdimX : topologicalKrullDim X = ((d + e : ℕ) : WithBot ℕ∞))
@@ -774,7 +774,7 @@ def relativeDualizingModuleRepresentabilityOverLocalBase {A : Type u} [CommRing 
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
             (singleQuasiCoherent F hF 0)) ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(e : ℤ))).obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
   (homCongrAddEquiv (Iso.refl F) (eqToIso (relativeDualizingModule_eq_homology f
     (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS hdimX))).trans <|
   (homCongrAddEquiv (Iso.refl F) (eqToIso (congrArg
@@ -819,7 +819,7 @@ theorem relativeDualizingModuleRepresentabilityOverLocalBase_naturality {A : Typ
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u}
       ((StacksDraft.DerivedModel.modelEquiv (ModuleCat.hasDerivedCategory (R := A))
         (HasDerivedCategory.standard (ModuleCat.{u} A))).functor.obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
     (d e : ℕ) (he : ringKrullDim A = (e : WithBot ℕ∞))
     (hfib : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (hdimX : topologicalKrullDim X = ((d + e : ℕ) : WithBot ℕ∞))
@@ -829,7 +829,7 @@ theorem relativeDualizingModuleRepresentabilityOverLocalBase_naturality {A : Typ
     relativeDualizingModuleRepresentabilityOverLocalBase f ωS hωA d e he hfib hdimX F hF
         (u ≫ φ) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (d : ℤ)).map
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).map
             ((quasiCoherentDerivedPushforward f
                 (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map
               (ObjectProperty.homMk ((DerivedCategory.singleFunctor X.Modules 0).map u) :
@@ -885,7 +885,7 @@ along `A ⟶ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)` is restriction along the compos
 right derivation (`Stacks.LocalCohomology.rightDerivedSectionsOverBaseIso`). -/
 def derivedPushforwardSectionsHomologyIso (d : ℕ) :
     singleQuasiCoherentFunctor ⋙ quasiCoherentDerivedPushforward f hpush ⋙
-        derivedGlobalSectionsQuasicoherent (CommRingCat.of A) ⋙
+        AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A) ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} A) (d : ℤ) ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
         Stacks.LocalCohomology.cohomologyOverBaseFunctor.{u, u} A f d :=
@@ -894,14 +894,14 @@ def derivedPushforwardSectionsHomologyIso (d : ℕ) :
     Functor.isoWhiskerLeft (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
       (Functor.isoWhiskerRight
         (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
-          (Scheme.Modules.pushforward f) (derivedPushforward f) (derivedPushforwardUnitAtModel f)
-          (Scheme.Modules.exists_quasiIso_isKInjective X) d)
-        (globalSectionsOver (𝟙 (Spec (CommRingCat.of A))))) ≪≫
+          (Scheme.Modules.pushforward f) (derivedPushforward f) (AlgebraicGeometry.derivedPushforwardUnitAtModel f)
+          (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) d)
+        (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec (CommRingCat.of A))))) ≪≫
     Functor.isoWhiskerRight (Stacks.Cohomology.AffineBase.affineBaseHigherDirectImageIso f d).symm
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
         (𝟙 (Spec (CommRingCat.of A)) : Spec (CommRingCat.of A) ⟶ _).appTop).hom) ≪≫
     Functor.isoWhiskerLeft ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (moduleGlobalSections X).rightDerived d)
+        (AlgebraicGeometry.moduleGlobalSections X).rightDerived d)
       (ModuleCat.restrictScalarsComp' _ _ _ (baseScalars_eq_comp f)).symm ≪≫
     Functor.isoWhiskerLeft (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
       (Stacks.LocalCohomology.rightDerivedSectionsOverBaseIso.{u, u} A f d).symm
@@ -918,7 +918,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A] {X : Sch
   (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u}
     ((StacksDraft.DerivedModel.modelEquiv (ModuleCat.hasDerivedCategory (R := A))
       (HasDerivedCategory.standard (ModuleCat.{u} A))).functor.obj
-        ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
+        ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)))
   (d e : ℕ) (he : ringKrullDim A = (e : WithBot ℕ∞))
   (hfib : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
   (hdimX : topologicalKrullDim X = ((d + e : ℕ) : WithBot ℕ∞))
@@ -934,7 +934,7 @@ def dualizingModuleHomAddEquiv (F : X.Modules) (hF : F.IsQuasicoherent) :
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) ≃+
       ((Stacks.LocalCohomology.cohomologyOverBaseFunctor.{u, u} A f d).obj F ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(e : ℤ))).obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
   (relativeDualizingModuleRepresentabilityOverLocalBase f ωS hωA d e he hfib hdimX F hF).trans
     (precompAddEquiv ((derivedPushforwardSectionsHomologyIso f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f) d).app ⟨F, hF⟩))
@@ -945,7 +945,7 @@ def dualizingModuleHomEquivCohomologyOverBase (F : X.Modules) (hF : F.IsQuasicoh
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) ≃
       ((Stacks.LocalCohomology.cohomologyOverBaseFunctor.{u, u} A f d).obj F ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(e : ℤ))).obj
-          ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
+          ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS)) :=
   (dualizingModuleHomAddEquiv f ωS hωA d e he hfib hdimX F hF).toEquiv
 
 /-- **The identification `Hom_{𝒪_X}(ℱ, ω_X) = Hom_A(H^d(X, ℱ), ω_A)` is natural in `ℱ`**:
@@ -995,7 +995,7 @@ def dualizingModuleRepresentableBy :
     (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
         Stacks.LocalCohomology.cohomologyOverBaseFunctor.{u, u} A f d).op ⋙
       yoneda.obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(e : ℤ))).obj
-        ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS))).RepresentableBy
+        ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj ωS))).RepresentableBy
       (⟨relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS,
         isQuasicoherent_relativeDualizingModule f
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS⟩ :

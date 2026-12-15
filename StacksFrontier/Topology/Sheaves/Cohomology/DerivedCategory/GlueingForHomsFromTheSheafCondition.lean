@@ -91,12 +91,12 @@ to an open, and neither takes objects given only over that open.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.UnboundedHigherDirectImage (preimageRestrict
   derivedPreimageCohomologyPresheaf derivedPreimageHomPresheafValueEquiv
   isSheaf_derivedPreimageHomPresheaf)
 open Stacks.SheafOfModules (homSheafObject ringedSite)
-open AlgebraicGeometry.RingedSite (restrictDerivedHom)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (restrictDerivedHom)
 
 namespace Stacks.DerivedGlueing
 

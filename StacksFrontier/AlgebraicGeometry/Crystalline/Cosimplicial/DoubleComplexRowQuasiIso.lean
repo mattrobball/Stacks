@@ -77,9 +77,10 @@ about the rows as they stand.
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 universe u
 
@@ -344,7 +345,7 @@ public theorem quasiIso_row_of_quasiIso_flipMap (rho : K ⟶ K') (b : ℕ)
 
 /-- The rowwise hypothesis from sections of `rho` which are quasi-isomorphisms. -/
 private theorem quasiIso_flipMap_of_quasiIso_section {R : CochainComplex AddCommGrpCat.{u} ℕ}
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (iotaRow : ∀ b : ℕ, R ⟶ cosimplicialRowComplex K b) [∀ b, QuasiIso (iotaRow b)]
     (hsec : ∀ b : ℕ, iotaRow b ≫ cosimplicialRowMap rho b = 𝟙 R) (b : ℤ) :
     QuasiIso ((StacksDraft.TotalRowComparison.flipMap
@@ -361,7 +362,7 @@ retraction `piRow b` with `iotaRow b ≫ piRow b = 𝟙` and a chain homotopy fr
 That is exactly the data the completed clause of [Stacks, Lemma 60.21.2, Tag 07LD]
 produces, and `hsec` is the retraction property of the codiagonal. -/
 public theorem quasiIso_flipMap_of_rowHomotopyEquiv {R : CochainComplex AddCommGrpCat.{u} ℕ}
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (iotaRow : ∀ b : ℕ, R ⟶ cosimplicialRowComplex K b)
     (piRow : ∀ b : ℕ, cosimplicialRowComplex K b ⟶ R)
     (hretract : ∀ b : ℕ, iotaRow b ≫ piRow b = 𝟙 R)
@@ -381,7 +382,7 @@ given as a degree-lowering family `hh` and the two contraction identities rather
 `Homotopy`. -/
 public theorem quasiIso_flipMap_of_rowDegreewiseHomotopyEquiv
     {R : CochainComplex AddCommGrpCat.{u} ℕ}
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (iotaRow : ∀ b : ℕ, R ⟶ cosimplicialRowComplex K b)
     (piRow : ∀ b : ℕ, cosimplicialRowComplex K b ⟶ R)
     (hh : ∀ (b : ℕ) (i : ℕ),
@@ -404,3 +405,4 @@ public theorem quasiIso_flipMap_of_rowDegreewiseHomotopyEquiv
 end Crystalline
 
 end
+end Stacks

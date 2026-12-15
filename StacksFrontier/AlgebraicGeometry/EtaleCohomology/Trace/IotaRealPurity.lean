@@ -418,7 +418,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock (ι : K →+* ℂ) (H 
     have hi' : d i = t := hi
     rw [hi'] at hni
     rw [hβ_def, ← hni]
-    exact norm_pos_iff.mpr ((map_ne_zero ι).mpr h0)
+    exact norm_pos_iff.mpr ((_root_.map_ne_zero ι).mpr h0)
   have hroot : ∀ (P : ℤ → Prop) [DecidablePred P] (x : K),
       x ∈ ((exp B).toBlock (fun i => P (d i)) fun i => P (d i)).charpoly.roots →
         ∃ i, P (d i) ∧ ‖ι x‖ = rr (d i) := fun P _ x hx =>

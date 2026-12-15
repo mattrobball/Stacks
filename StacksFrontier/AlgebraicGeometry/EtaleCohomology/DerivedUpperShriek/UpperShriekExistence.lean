@@ -59,7 +59,7 @@ variable (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
 in high degrees**: for `Y` quasi-compact there is `d` with `R^q fbar_* G = 0` for `q > d` and
 every torsion abelian sheaf `G` on `Xbar_étale` ([Stacks, Tags 0A3V and 095U]). -/
 theorem exists_isZero_rightDerived_etaleAbelianDirectImage_toBase {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [CompactSpace Y] (j : CompactificationOf (Over.mk f)) :
+    {f : X ⟶ Y} [CompactSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     ∃ d : ℕ, ∀ G : Sheaf j.space.smallEtaleTopology AddCommGrpCat.{u + 1},
       Stacks.Torsion.torsionSheafProperty j.space.smallEtaleTopology G → ∀ q : ℕ, d < q →
         IsZero (((etaleAbelianDirectImage.{u, u + 1} j.toBase).rightDerived q).obj G) := by
@@ -77,7 +77,7 @@ schemes), let `j` be a compactification of `f` and let `Λ` be a torsion ring, t
 in `Λ` for some `n ≥ 1`. Then the derived lower shriek
 `Rf_! = R(fbar)_* ∘ j_! : D(X_étale, Λ) ⟶ D(Y_étale, Λ)` has a right adjoint `Rf^!`. -/
 theorem isLeftAdjoint_derivedLowerShriekUnbounded {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [CompactSpace Y] (j : CompactificationOf (Over.mk f)) :
+    [CompactSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekUnbounded.{u, 0} f j Λ).IsLeftAdjoint := by
   obtain ⟨d, hd⟩ := exists_isZero_rightDerived_etaleAbelianDirectImage_toBase j
   exact isLeftAdjoint_derivedLowerShriekUnbounded_of_isZero_rightDerived Λ f j (d + 1)
@@ -95,7 +95,7 @@ if `K ∈ D(Y_étale, Λ)` has `H^i(K) = 0` for `i < a`, then `H^i(Rf^!K) = 0` f
 theorem exists_isZero_homology_derivedUpperShriek_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     letI := isLeftAdjoint_derivedLowerShriekUnbounded Λ n hn hΛ f j
     (∀ K : DerivedCategory (EtaleModules.{u, 0} Λ Y),
       (∃ a : ℤ, ∀ i < a, IsZero ((DerivedCategory.homologyFunctor _ i).obj K)) →

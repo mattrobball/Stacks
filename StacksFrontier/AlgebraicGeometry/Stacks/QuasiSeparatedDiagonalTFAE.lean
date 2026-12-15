@@ -43,13 +43,15 @@ locally of finite type, part (2) of Stacks 04YQ.
 * [Stacks Project, Tag 04YW](https://stacks.math.columbia.edu/tag/04YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒯 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04YT.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` which is
@@ -79,3 +81,4 @@ theorem isQuasiSeparated_relativeDiagonal_tfae (f : 𝒵 ⟶ 𝒯)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

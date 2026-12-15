@@ -28,25 +28,27 @@ of `h^♯`, followed by a localization); flatness over the source then passes to
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A]
 
 /-- The `A`-algebra structure on a local ring of a scheme over `Spec A`, through the structure
 morphism. -/
-noncomputable abbrev stalkAlgebraOver {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (x : X) :
+noncomputable abbrev stalkAlgebraOver {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (x : X) :
     Algebra A (X.presheaf.stalk x) :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
 
 /-- A ring map out of a tensor product of local rings of two schemes over `Spec A`, exhibiting its
 target as a localization at a prime, may be moved along equalities of the two points. -/
-lemma exists_tensor_stalk_transport₂ {X Y : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (g : Y ⟶ Spec (CommRingCat.of A)) {S : Type u} [CommRing S] [IsLocalRing S] (x₁ x₂ : X)
+lemma exists_tensor_stalk_transport₂ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) {S : Type u} [CommRing S] [IsLocalRing S] (x₁ x₂ : X)
     (y₁ y₂ : Y) (hx : x₁ = x₂) (hy : y₁ = y₂)
     (ψ : letI := stalkAlgebraOver A f x₁; letI := stalkAlgebraOver A g y₁
       X.presheaf.stalk x₁ ⊗[A] Y.presheaf.stalk y₁ →+* S)
@@ -66,35 +68,35 @@ lemma exists_tensor_stalk_transport₂ {X Y : Scheme.{u}} (f : X ⟶ Spec (CommR
   let := stalkAlgebraOver A f x₁
   let := stalkAlgebraOver A g y₁
   refine ⟨ψ, fun a b => ?_, hloc⟩
-  rw [stalkCongr_hom_self, stalkCongr_hom_self]
+  rw [Root.AlgebraicGeometry.stalkCongr_hom_self, Root.AlgebraicGeometry.stalkCongr_hom_self]
   exact ringHom_tensorProduct_tmul ψ a b
 
 /-- The map on local rings along the trivial equality of points is the map on local rings. -/
-lemma Scheme.Hom.stalkMapOfEq_rfl {Y Z : Scheme.{u}} (g : Y ⟶ Z) (y : Y) :
-    g.stalkMapOfEq y (g y) rfl = g.stalkMap y := by
-  rw [Scheme.Hom.stalkMapOfEq, stalkCongr_hom_self, Category.id_comp]
+lemma Scheme.Hom.stalkMapOfEq_rfl {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) (y : Y) :
+    (stalkMapOfEq g y (g y) rfl) = g.stalkMap y := by
+  rw [Scheme.Hom.stalkMapOfEq, Root.AlgebraicGeometry.stalkCongr_hom_self, Category.id_comp]
 
 /-- The map on local rings of `h : B ⟶ C` over `Spec A`, as a map of `A`-algebras. -/
-noncomputable def stalkMapAlgHom {B C : Scheme.{u}} (b : B ⟶ Spec (CommRingCat.of A))
-    (c : C ⟶ Spec (CommRingCat.of A)) (h : B ⟶ C) (hb : h ≫ c = b) (y : B) :
+noncomputable def stalkMapAlgHom {B C : AlgebraicGeometry.Scheme.{u}} (b : B ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    (c : C ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (h : B ⟶ C) (hb : h ≫ c = b) (y : B) :
     letI := stalkAlgebraOver A c (h y); letI := stalkAlgebraOver A b y
     C.presheaf.stalk (h y) →ₐ[A] B.presheaf.stalk y :=
   letI := stalkAlgebraOver A c (h y); letI := stalkAlgebraOver A b y
   { toRingHom := (h.stalkMap y).hom
     commutes' r := by
-      change ((Scheme.ΓSpecIso (.of A)).inv ≫ c.appTop ≫ C.presheaf.germ ⊤ (h y) trivial ≫
-        h.stalkMap y).hom r = ((Scheme.ΓSpecIso (.of A)).inv ≫ b.appTop ≫
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ c.appTop ≫ C.presheaf.germ ⊤ (h y) trivial ≫
+        h.stalkMap y).hom r = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ b.appTop ≫
           B.presheaf.germ ⊤ y trivial).hom r
       rw [← Scheme.Hom.stalkMapOfEq_rfl, Scheme.Hom.germ_stalkMapOfEq,
-        ← Scheme.Hom.comp_appTop_assoc, hb] }
+        ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, hb] }
 
 /-- **A product map `1 × h` is flat at a point where `h` is flat.**  Let `P`, `B`, `C` be schemes
 over `Spec A` and `h : B ⟶ C` a morphism over `Spec A`.  If `h` is flat at the second projection
 of a point `p` of `P ×_A B`, then `1 × h : P ×_A B ⟶ P ×_A C` is flat at `p`. -/
-theorem flat_stalkMap_pullbackMap_of_flat_stalkMap {P B C : Scheme.{u}}
-    (a : P ⟶ Spec (CommRingCat.of A)) (b : B ⟶ Spec (CommRingCat.of A))
-    (c : C ⟶ Spec (CommRingCat.of A)) (h : B ⟶ C) (hb : h ≫ c = b)
-    (p : (pullback a b : Scheme.{u}))
+theorem flat_stalkMap_pullbackMap_of_flat_stalkMap {P B C : AlgebraicGeometry.Scheme.{u}}
+    (a : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (b : B ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    (c : C ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (h : B ⟶ C) (hb : h ≫ c = b)
+    (p : (pullback a b : AlgebraicGeometry.Scheme.{u}))
     (hflat : (h.stalkMap (pullback.snd a b p)).hom.Flat) :
     ((pullback.map a b a c (𝟙 P) h (𝟙 _) (by simp) (by simp [hb])).stalkMap p).hom.Flat := by
   let m := pullback.map a b a c (𝟙 P) h (𝟙 _) (by simp) (by simp [hb])
@@ -124,14 +126,14 @@ theorem flat_stalkMap_pullbackMap_of_flat_stalkMap {P B C : Scheme.{u}}
     (stalkMapAlgHom A b c h hb y)
   have hτ : τ.toRingHom.Flat := RingHom.Flat.tensorProductMap (RingHom.Flat.id _) hflat
   -- the square
-  have hfst : (pullback.fst a c).stalkMapOfEq q x e1 ≫ m.stalkMap p =
+  have hfst : (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq (pullback.fst a c) q x e1) ≫ m.stalkMap p =
       (pullback.fst a b).stalkMap p := by
     rw [← Scheme.Hom.stalkMapOfEq_rfl m p,
       ← Scheme.Hom.stalkMapOfEq_comp m (pullback.fst a c) p q x rfl e1 e1,
       Scheme.Hom.stalkMapOfEq_congr hmfst p x e1 rfl, Scheme.Hom.stalkMapOfEq_rfl]
-  have hsnd : (pullback.snd a c).stalkMapOfEq q (h y) e2 ≫ m.stalkMap p =
+  have hsnd : (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq (pullback.snd a c) q (h y) e2) ≫ m.stalkMap p =
       h.stalkMap y ≫ (pullback.snd a b).stalkMap p := by
-    have h2 : (pullback.snd a b ≫ h) p = h y := Scheme.Hom.comp_apply _ _ _
+    have h2 : (pullback.snd a b ≫ h) p = h y := AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
     rw [← Scheme.Hom.stalkMapOfEq_rfl m p,
       ← Scheme.Hom.stalkMapOfEq_comp m (pullback.snd a c) p q (h y) rfl e2 e2,
       Scheme.Hom.stalkMapOfEq_congr hmsnd p (h y) e2 h2,
@@ -151,22 +153,23 @@ theorem flat_stalkMap_pullbackMap_of_flat_stalkMap {P B C : Scheme.{u}}
     | add s t hs ht => rw [map_add, map_add, hs, ht]
   -- flatness of the composite, then over the localization
   let : Algebra (P.presheaf.stalk x ⊗[A] B.presheaf.stalk y)
-    ((pullback a b : Scheme.{u}).presheaf.stalk p) := ψ₁.toAlgebra
+    ((pullback a b : AlgebraicGeometry.Scheme.{u}).presheaf.stalk p) := ψ₁.toAlgebra
   have hψ₁flat : ψ₁.Flat := IsLocalization.flat _
     (Ideal.comap ψ₁ (IsLocalRing.maximalIdeal _)).primeCompl
   have hcomp : ((m.stalkMap p).hom.comp ψ₂').Flat := hsq ▸ hτ.comp hψ₁flat
   let : Algebra (P.presheaf.stalk x ⊗[A] C.presheaf.stalk (h y))
-    ((pullback a c : Scheme.{u}).presheaf.stalk q) := ψ₂'.toAlgebra
-  let : Algebra ((pullback a c : Scheme.{u}).presheaf.stalk q)
-    ((pullback a b : Scheme.{u}).presheaf.stalk p) := (m.stalkMap p).hom.toAlgebra
+    ((pullback a c : AlgebraicGeometry.Scheme.{u}).presheaf.stalk q) := ψ₂'.toAlgebra
+  let : Algebra ((pullback a c : AlgebraicGeometry.Scheme.{u}).presheaf.stalk q)
+    ((pullback a b : AlgebraicGeometry.Scheme.{u}).presheaf.stalk p) := (m.stalkMap p).hom.toAlgebra
   let : Algebra (P.presheaf.stalk x ⊗[A] C.presheaf.stalk (h y))
-    ((pullback a b : Scheme.{u}).presheaf.stalk p) := ((m.stalkMap p).hom.comp ψ₂').toAlgebra
+    ((pullback a b : AlgebraicGeometry.Scheme.{u}).presheaf.stalk p) := ((m.stalkMap p).hom.comp ψ₂').toAlgebra
   have : IsScalarTower (P.presheaf.stalk x ⊗[A] C.presheaf.stalk (h y))
-      ((pullback a c : Scheme.{u}).presheaf.stalk q)
-      ((pullback a b : Scheme.{u}).presheaf.stalk p) := IsScalarTower.of_algebraMap_eq' rfl
+      ((pullback a c : AlgebraicGeometry.Scheme.{u}).presheaf.stalk q)
+      ((pullback a b : AlgebraicGeometry.Scheme.{u}).presheaf.stalk p) := IsScalarTower.of_algebraMap_eq' rfl
   have : Module.Flat (P.presheaf.stalk x ⊗[A] C.presheaf.stalk (h y))
-      ((pullback a b : Scheme.{u}).presheaf.stalk p) := hcomp
-  exact (Module.flat_iff_of_isLocalization ((pullback a c : Scheme.{u}).presheaf.stalk q)
+      ((pullback a b : AlgebraicGeometry.Scheme.{u}).presheaf.stalk p) := hcomp
+  exact (Module.flat_iff_of_isLocalization ((pullback a c : AlgebraicGeometry.Scheme.{u}).presheaf.stalk q)
     (Ideal.comap ψ₂' (IsLocalRing.maximalIdeal _)).primeCompl _).mpr this
 
 end AlgebraicGeometry
+end Stacks

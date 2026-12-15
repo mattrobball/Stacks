@@ -68,33 +68,35 @@ coverage note of `StacksFrontier.AlgebraicGeometry.Descent.QuasiCoherentModulesA
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sites
 
 /-! ### The small affine Zariski site -/
 
 /-- The presenting functor of the small affine Zariski site of `S`. -/
-public noncomputable abbrev smallAffineZariskiToOver (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public noncomputable abbrev smallAffineZariskiToOver (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : SmallAffineZariski B S hS ⥤ Over S :=
   SmallAffineZariski.inclusion B S hS ⋙ SmallZariski.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.smallAffineZariskiRingedSite` is the presheaf
 of global functions of its presenting functor. -/
-public theorem smallAffineZariskiRingedSite_O_obj (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem smallAffineZariskiRingedSite_O_obj (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (smallAffineZariskiRingedSite B S hS).O.obj =
       commStructurePresheaf S (smallAffineZariskiToOver B S hS) := rfl
 
-public instance isAffine_smallAffineZariskiToOver (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public instance isAffine_smallAffineZariskiToOver (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : SmallAffineZariski B S hS) :
-    IsAffine ((smallAffineZariskiToOver B S hS).obj X).left := X.property
+    AlgebraicGeometry.IsAffine ((smallAffineZariskiToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZX, condition (4) implies condition (1) at `τ = Zariski`.** The presheaf `𝒢ᵃ` of
 Descent, Section 35.8 attached to a quasi-coherent `𝒪_S`-module `𝒢` has all its base-change
@@ -102,7 +104,7 @@ comparisons `𝒢ᵃ(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝒢ᵃ(U)` isomorphisms on 
 of `S`. -/
 @[stacks 0GZX "(4) ⇒ (1) at τ = Zariski"]
 public theorem smallAffineZariski_isIso_restrictionBaseChange_associatedModule
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : S.Modules) [G.IsQuasicoherent] {X Y : (SmallAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (smallAffineZariskiRingedSite B S hS).O.obj)
@@ -112,20 +114,20 @@ public theorem smallAffineZariski_isIso_restrictionBaseChange_associatedModule
 /-! ### The small affine étale site -/
 
 /-- The presenting functor of the small affine étale site of `S`. -/
-public noncomputable abbrev smallAffineEtaleToOver (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public noncomputable abbrev smallAffineEtaleToOver (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : SmallAffineEtale B S hS ⥤ Over S :=
   SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.smallAffineEtaleRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem smallAffineEtaleRingedSite_O_obj (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem smallAffineEtaleRingedSite_O_obj (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (smallAffineEtaleRingedSite B S hS).O.obj =
       commStructurePresheaf S (smallAffineEtaleToOver B S hS) := rfl
 
-public instance isAffine_smallAffineEtaleToOver (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public instance isAffine_smallAffineEtaleToOver (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : SmallAffineEtale B S hS) :
-    IsAffine ((smallAffineEtaleToOver B S hS).obj X).left := X.property
+    AlgebraicGeometry.IsAffine ((smallAffineEtaleToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZX, condition (4) implies condition (1) at `τ = étale`.** The presheaf `𝒢ᵃ` of
 Descent, Section 35.8 attached to a quasi-coherent `𝒪_S`-module `𝒢` has all its base-change
@@ -133,7 +135,7 @@ comparisons `𝒢ᵃ(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝒢ᵃ(U)` isomorphisms on 
 of `S`. -/
 @[stacks 0GZX "(4) ⇒ (1) at τ = étale"]
 public theorem smallAffineEtale_isIso_restrictionBaseChange_associatedModule
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : S.Modules) [G.IsQuasicoherent] {X Y : (SmallAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (smallAffineEtaleRingedSite B S hS).O.obj)
@@ -143,3 +145,4 @@ public theorem smallAffineEtale_isIso_restrictionBaseChange_associatedModule
 end AlgebraicGeometry
 
 end
+end Stacks

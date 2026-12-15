@@ -33,13 +33,15 @@ degree.
 * [Stacks Project, Tag 08A3](https://stacks.math.columbia.edu/tag/08A3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The category of module sheaves on projective space over a field has enough injectives,
 being Grothendieck abelian. -/
@@ -51,7 +53,7 @@ noncomputable scoped instance modulesEnoughInjectives (k : Type u) [Field k] (n 
 cohomology in degree `i` vanishes after the twist by `m - i`, for `1 ≤ i ≤ n`. -/
 @[stacks 08A3]
 public noncomputable abbrev IsMRegular (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ) : Prop :=
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ) : Prop :=
   ∀ i : ℕ, 1 ≤ i → i ≤ n →
     IsZero (Hgroup (projectiveSpaceOverRing n (.of k)).ringCatSheaf ⊤ i
       (projectiveTwist n F (m - i)))
@@ -59,3 +61,4 @@ public noncomputable abbrev IsMRegular (k : Type u) [Field k] (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

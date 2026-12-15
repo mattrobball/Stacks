@@ -71,15 +71,17 @@ precoverage is therefore already a sieve-level condition, which is the content o
 * [Stacks Project, Tag 04TS](https://stacks.math.columbia.edu/tag/04TS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SpacesEtale
 
@@ -210,7 +212,7 @@ theorem isEquivalence_toDescentData_spacesEtale {X : AlgebraicSpaces B S hS}
       = Set.univ) :
     (((topology B S hS X).pseudofunctorOver (Type (u + 1))).toDescentData
       (fun i ↦ toFinal B S hS (U i))).IsEquivalence :=
-  GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
+  CategoryTheory.GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
     (topology B S hS X) (Type (u + 1)) _
     (ofArrows_toFinal_mem_topology B S hS U hsurj)
 
@@ -573,3 +575,4 @@ theorem spacesEtaleLocalization_inverse_isContinuous :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

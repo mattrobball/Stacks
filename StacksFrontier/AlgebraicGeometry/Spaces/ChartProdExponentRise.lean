@@ -70,9 +70,10 @@ of `ℱ` is unconditional.
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -111,7 +112,7 @@ variable (I : IdealSheaves B S hS X.obj X.property)
     (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
     (G F : Modules.{u, u} B S hS X.obj X.property)
     (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
     (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj)
 
 /-- **The chart transport at a raised exponent is the chart transport at the original exponent
@@ -313,3 +314,4 @@ theorem exists_homRestr_prod_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,14 +55,16 @@ for the squares `(R → B, A → A ⊗_R B)` and `(R → A, B → A ⊗_R B)`.
 * [Stacks Project, Tag 05R0](https://stacks.math.columbia.edu/tag/05R0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] HasDerivedCategory.standard
@@ -258,3 +260,4 @@ theorem canonicalTensorProductNineDiagram_spec :
 end CommAlgCat
 
 end
+end Stacks

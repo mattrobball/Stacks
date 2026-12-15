@@ -53,9 +53,10 @@ of `A` is maximal; the closed point of `Spec k` is the zero ideal.
 * [Stacks Project, Tag 0DZM](https://stacks.math.columbia.edu/tag/0DZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -406,3 +407,4 @@ theorem special_stalk_pushout_any
 end Deformation.Examples
 
 end
+end Stacks

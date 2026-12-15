@@ -36,35 +36,37 @@ the source of the canonical map `𝒪_{X₀} ⊗ lim Iₙ ⟶ lim 𝒪_{X₀} �
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 include hsurj hsq hcR hc in
 /-- **`Γ(Y) ⟶ Γ(Y₀)` is surjective with square-zero kernel**, `Y = Spec(lim Rₙ)`: it is
 `lim Rₙ ⟶ R₀` up to isomorphisms. -/
 theorem surjective_and_ker_sq_eq_bot_limitBase_Γ :
-    Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom ∧
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom ^ 2 = ⊥ :=
+    Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom ∧
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom ^ 2 = ⊥ :=
   surjective_and_ker_sq_eq_bot_Γ_map_of_specIso
     (CommRingCat.ofHom (CommAlgCat.towerLimitProjection cR))
     (CommAlgCat.surjective_towerLimit_π_zero hsurj cR hcR)
@@ -72,27 +74,27 @@ theorem surjective_and_ker_sq_eq_bot_limitBase_Γ :
 
 /-- **`Γ(Y) ≅ lim Rₙ`**, through the identification `Y ≅ Spec(lim Rₙ)`. -/
 def towerLimitΓIso :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj c.pt)) ≅ CommRingCat.of cR.pt :=
-  (Scheme.Γ.mapIso eLimit.op).symm ≪≫ Scheme.ΓSpecIso _
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj c.pt)) ≅ CommRingCat.of cR.pt :=
+  (AlgebraicGeometry.Scheme.Γ.mapIso eLimit.op).symm ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso _
 
 include hc in
 /-- Pullback of functions along `Y₀ ⟶ Y` is `lim Rₙ ⟶ R₀` under `Γ(Y) ≅ lim Rₙ`, `Γ(Y₀) ≅ R₀`. -/
 theorem towerLimitΓIso_hom_comp_towerLimitProjection :
     (towerLimitΓIso ξ cR c eLimit).hom ≫ CommRingCat.ofHom (CommAlgCat.towerLimitProjection cR) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op ≫
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op ≫
         (towerBaseΓIso ξ e 0).hom := by
   have hf : (BigFppfOver.toScheme B S hS).map (c.ι.app 0) =
-      (e 0).hom ≫ Spec.map (CommRingCat.ofHom (CommAlgCat.towerLimitProjection cR)) ≫
+      (e 0).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (CommAlgCat.towerLimitProjection cR)) ≫
         eLimit.inv :=
     ((Iso.eq_comp_inv _).2 (hc 0)).trans (Category.assoc _ _ _)
   have hc' : (e 0).hom.appTop ≫ (e 0).inv.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.inv_hom_id]
     rfl
-  change eLimit.inv.appTop ≫ (Scheme.ΓSpecIso _).hom ≫ _ =
+  change eLimit.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ _ =
     ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).appTop ≫ (e 0).inv.appTop ≫
-      (Scheme.ΓSpecIso _).hom
-  simp only [hf, Scheme.Hom.comp_appTop, Category.assoc]
-  rw [reassoc_of% hc', Scheme.ΓSpecIso_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom
+  simp only [hf, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
+  rw [reassoc_of% hc', AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
 
 /-- **`Ker(Γ(Y) → Γ(Y₀)) ≅ lim Iₙ`** as `Γ(Y₀)`-modules, `Iₙ = Ker(Rₙ → R₀)`: through
 `Γ(Y) ≅ lim Rₙ` the kernel is `Ker(lim Rₙ → R₀)`, which is `lim Iₙ`. -/
@@ -130,7 +132,7 @@ def towerProblemKernelIso :
       (limitBaseRangeIso ξ hsurj hsq e cR hcR c eLimit hc).hom).app _ ≪≫
     Space.conormalModuleRangePullbackIso B S hS (c.ι.app 0)
       (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1
-      (IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0) ≪≫
+      (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0) ≪≫
     (Space.baseRingTensorModule B S hS (towerSpace ξ 0)
       (Space.baseRingHomOfMap (towerStructureMap ξ 0))).mapIso
       (Space.rangeConormalBaseModuleIso B S hS (c.ι.app 0)
@@ -172,3 +174,4 @@ def towerIdealSystemObjIso (n : ℕ) :
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

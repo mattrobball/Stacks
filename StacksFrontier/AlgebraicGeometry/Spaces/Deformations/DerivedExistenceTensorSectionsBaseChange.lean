@@ -30,23 +30,23 @@ projection) is an isomorphism, and `M` is pseudo-coherent.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
-attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
-attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
-attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
-attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
-attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
-attribute [local instance] AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
-attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_representedAffineSections
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.derivedModulePushforward_commShift
+attribute [local instance] Stacks.AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
@@ -55,43 +55,43 @@ namespace StacksDraft.DerivedInverseLimit
 attribute [local instance] HasDerivedCategory.standard
 
 /-- **The base change comparison of 0CQF is natural in its source.** -/
-theorem derivedBaseChangeComparison_comp {R : Type u} {S : Type u} [CommRing R] [CommRing S]
+theorem _root_.Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison_comp {R : Type u} {S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) {X X' : DerivedCategory (ModuleCat.{u} R)}
     {Y : DerivedCategory (ModuleCat.{u} S)} (a : X' ⟶ X)
     (g : X ⟶ (ModuleCat.restrictScalars f).mapDerivedCategory.obj Y) :
-    derivedBaseChangeComparison.{u, u, u} f (a ≫ g) =
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        f).functor.map a ≫ derivedBaseChangeComparison.{u, u, u} f g := by
-  rw [derivedBaseChangeComparison_eq_adjunction_homEquiv_symm,
-    derivedBaseChangeComparison_eq_adjunction_homEquiv_symm,
+    Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f (a ≫ g) =
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        f).functor.map a ≫ Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f g := by
+  rw [Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison_eq_adjunction_homEquiv_symm,
+    Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison_eq_adjunction_homEquiv_symm,
     Adjunction.homEquiv_naturality_left_symm]
 
 /-- `IsIso` of a base change comparison is insensitive to rewriting `p ≫ q ≫ r` as `b`. -/
-theorem isIso_derivedBaseChangeComparison_of_comp_eq {R : Type u} {S : Type u} [CommRing R]
+theorem _root_.Stacks.StacksDraft.DerivedInverseLimit.isIso_derivedBaseChangeComparison_of_comp_eq {R : Type u} {S : Type u} [CommRing R]
     [CommRing S] (f : R →+* S) {X₀ X₁ X₂ Z : DerivedCategory (ModuleCat.{u} R)}
     {Y : DerivedCategory (ModuleCat.{u} S)} (p : X₀ ⟶ X₁) (q : X₁ ⟶ X₂) (r : X₂ ⟶ Z)
     (b : X₀ ⟶ Z) (g : Z ⟶ (ModuleCat.restrictScalars f).mapDerivedCategory.obj Y)
     (h : p ≫ q ≫ r = b)
-    (hi : IsIso (derivedBaseChangeComparison.{u, u, u} f ((p ≫ q) ≫ r ≫ g))) :
-    IsIso (derivedBaseChangeComparison.{u, u, u} f (b ≫ g)) := by
+    (hi : IsIso (Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f ((p ≫ q) ≫ r ≫ g))) :
+    IsIso (Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f (b ≫ g)) := by
   subst h
   simpa only [Category.assoc] using hi
 
 /-- **A map out of a base change whose transpose is `a ≫ b ≫ g`, with `a` invertible and the base
 change comparison of `b ≫ g` invertible, is invertible.** -/
-theorem isIso_of_homEquiv_eq_comp {R : Type u} {S : Type u} [CommRing R] [CommRing S]
+theorem _root_.Stacks.StacksDraft.DerivedInverseLimit.isIso_of_homEquiv_eq_comp {R : Type u} {S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) {X X' Z : DerivedCategory (ModuleCat.{u} R)}
     {Y : DerivedCategory (ModuleCat.{u} S)}
-    (c : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    (c : (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       f).functor.obj X ⟶ Y) (a : X ⟶ X') (b : X' ⟶ Z)
     (g : Z ⟶ (ModuleCat.restrictScalars f).mapDerivedCategory.obj Y)
-    (hc : (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction f).homEquiv _ _ c =
+    (hc : (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction f).homEquiv _ _ c =
       a ≫ b ≫ g) (ha : IsIso a)
-    (hg : IsIso (derivedBaseChangeComparison.{u, u, u} f (b ≫ g))) : IsIso c := by
-  have e : c = derivedBaseChangeComparison.{u, u, u} f (a ≫ b ≫ g) := by
-    rw [derivedBaseChangeComparison_eq_adjunction_homEquiv_symm, ← hc]
+    (hg : IsIso (Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f (b ≫ g))) : IsIso c := by
+  have e : c = Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} f (a ≫ b ≫ g) := by
+    rw [Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison_eq_adjunction_homEquiv_symm, ← hc]
     exact (Equiv.symm_apply_apply _ _).symm
-  rw [e, derivedBaseChangeComparison_comp]
+  rw [e, Stacks.StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison_comp]
   exact IsIso.comp_isIso' inferInstance hg
 
 end StacksDraft.DerivedInverseLimit
@@ -171,81 +171,81 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace SeparatedDerivedExistenceSystem
 
-variable (D : SeparatedDerivedExistenceSystem.{u})
+variable (D : Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.{u})
 
 /-- **The shift structure of `Ψ = RΓ(X, E ⊗^L -)`**, composed from those of `E ⊗^L -`, `Rf_*`
 and `RΓ(Spec A, -)`. -/
-abbrev limitTensorSectionsCommShift
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left) :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.limitTensorSectionsCommShift
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left) :
     (D.limitTensorSections E).CommShift ℤ :=
-  @Functor.CommShift.comp _ _ _ _ _ _ ((smallEtaleDerivedTensor D.B (limitBase D.system)
+  @Functor.CommShift.comp _ _ _ _ _ _ ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system)
       D.containsLimitBase D.X.left).obj E) D.limitSectionsFunctor ℤ _ _ _ _
-    ((smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
       D.X.left).commShift_right E)
-    (@Functor.CommShift.comp _ _ _ _ _ _ (derivedModulePushforward D.B (limitBase D.system)
-        D.containsLimitBase D.X.hom) (representedAffineDerivedSections D.B (limitBase D.system)
-        D.containsLimitBase (limitBaseObject D.system D.B D.containsLimitBase)) ℤ _ _ _ _
-      (inferInstance : (derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
+    (@Functor.CommShift.comp _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system)
+        D.containsLimitBase D.X.hom) (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system)
+        D.containsLimitBase (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)) ℤ _ _ _ _
+      (inferInstance : (Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
         D.X.hom).CommShift ℤ)
-      (inferInstance : (representedAffineDerivedSections D.B (limitBase D.system)
-        D.containsLimitBase (limitBaseObject D.system D.B D.containsLimitBase)).CommShift ℤ))
+      (inferInstance : (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system)
+        D.containsLimitBase (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)).CommShift ℤ))
 
 /-- **`Ψ = RΓ(X, E ⊗^L -)` is triangulated.** -/
-theorem limitTensorSections_isTriangulated
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.limitTensorSections_isTriangulated
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left) :
     letI := D.limitTensorSectionsCommShift E
     (D.limitTensorSections E).IsTriangulated := by
-  let hT : ((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
+  let hT : ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
       E).CommShift ℤ :=
-    (smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
       D.X.left).commShift_right E
-  have hTtri : ((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
+  have hTtri : ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
       D.X.left).obj E).IsTriangulated :=
-    (smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct D.B (limitBase D.system) D.containsLimitBase
       D.X.left).exact_right E
-  let hRf : (derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
+  let hRf : (Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
       D.X.hom).CommShift ℤ := inferInstance
-  let hRΓ : (representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
-      (limitBaseObject D.system D.B D.containsLimitBase)).CommShift ℤ := inferInstance
+  let hRΓ : (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)).CommShift ℤ := inferInstance
   let h₁ : D.limitSectionsFunctor.CommShift ℤ :=
-    @Functor.CommShift.comp _ _ _ _ _ _ (derivedModulePushforward D.B (limitBase D.system)
-        D.containsLimitBase D.X.hom) (representedAffineDerivedSections D.B (limitBase D.system)
+    @Functor.CommShift.comp _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system)
+        D.containsLimitBase D.X.hom) (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system)
         D.containsLimitBase
-      (limitBaseObject D.system D.B D.containsLimitBase)) ℤ _ _ _ _ hRf hRΓ
+      (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)) ℤ _ _ _ _ hRf hRΓ
   have : D.limitSectionsFunctor.IsTriangulated := ⟨fun Tr hTr ↦
     Pretriangulated.isomorphic_distinguished _
-    ((representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
-      (limitBaseObject D.system D.B D.containsLimitBase)).map_distinguished _
-          ((derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)).map_distinguished _
+          ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
           D.X.hom).map_distinguished Tr hTr)) _
-      ((@Functor.mapTriangleCompIso _ _ _ _ _ _ _ _ _ (derivedModulePushforward D.B (limitBase
-          D.system) D.containsLimitBase D.X.hom) hRf (representedAffineDerivedSections D.B
+      ((@Functor.mapTriangleCompIso _ _ _ _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase
+          D.system) D.containsLimitBase D.X.hom) hRf (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B
           (limitBase D.system) D.containsLimitBase
-      (limitBaseObject D.system D.B D.containsLimitBase)) hRΓ).app Tr)⟩
+      (Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)) hRΓ).app Tr)⟩
   let h₂ : (D.limitTensorSections E).CommShift ℤ := D.limitTensorSectionsCommShift E
   exact ⟨fun Tr hTr ↦ Pretriangulated.isomorphic_distinguished _
     (D.limitSectionsFunctor.map_distinguished _ (hTtri.map_distinguished Tr hTr)) _
-      ((@Functor.mapTriangleCompIso _ _ _ _ _ _ _ _ _ ((smallEtaleDerivedTensor D.B (limitBase
+      ((@Functor.mapTriangleCompIso _ _ _ _ _ _ _ _ _ ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase
           D.system) D.containsLimitBase D.X.left).obj E) hT D.limitSectionsFunctor h₁).app Tr)⟩
 
 
 section Coherator
 
-variable (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
-    (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).FullSubcategory)
-  (adj : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
+variable (DQ : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
+    (Stacks.AlgebraicGeometry.Space.spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).FullSubcategory)
+  (adj : (Stacks.AlgebraicGeometry.Space.spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
 
 /-- **The adjoint of `τₙ : Lpₙ^* K ⟶ Kₙ` along `Lpₙ^* ⊣ Rpₙ,*`** is the projection
 `K ⟶ Rpₙ,* Kₙ`, read through `Rpₙ,* ≅ Rjₙ,*`. -/
-theorem smallEtaleDerivedModuleAdjunction_homEquiv_coheratorLimitPullbackMap (n : ℕ) :
-    (smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).homEquiv _ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.smallEtaleDerivedModuleAdjunction_homEquiv_coheratorLimitPullbackMap (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).homEquiv _ _
         (D.coheratorLimitPullbackMap DQ adj n) =
       D.coheratorLimitProjection DQ adj n ≫
         (D.stageToposDerivedPushforwardIso n).inv.app (D.K n) := by
   change (D.stageToposDerivedAdjunction n).homEquiv _ _
     (((D.stageAdjunction n).homEquiv _ _).symm (D.coheratorLimitProjection DQ adj n)) = _
-  unfold stageAdjunction
+  unfold Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.stageAdjunction
   exact (congrArg ((D.stageToposDerivedAdjunction n).homEquiv _ _)
     (Adjunction.homEquiv_ofNatIsoRight_symm_apply (D.stageToposDerivedAdjunction n)
       (D.stageToposDerivedPushforwardIso n) (D.coheratorLimitProjection DQ adj n))).trans
@@ -254,50 +254,50 @@ theorem smallEtaleDerivedModuleAdjunction_homEquiv_coheratorLimitPullbackMap (n 
 /-- **The canonical map `cₙ : M ⊗^L_A Aₙ ⟶ RΓ(Xₙ, Lpₙ^*E ⊗^L Kₙ)` of Stacks 0DIM**, with
 `M = RΓ(X, E ⊗^L K)` and `K = DQ_X(R lim Kₙ)`: the base change map of `RΓ` along
 `Spec Aₙ ⟶ Spec A`, then `RΓ(Xₙ, -)` of Stacks 07A4 and of `Lpₙ^*E ⊗^L τₙ`. -/
-def stageTensorSectionsBaseChange (E : smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
+def _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.stageTensorSectionsBaseChange (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
   Stacks.CategoryTheory.TowerStep.baseChangeTensorRight
-    (Γ := affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom)
-    (Γ' := affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase
-      (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
-    (Lh := smallEtaleDerivedModulePullback D.B (limitBase D.system) D.containsLimitBase
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
-    (affineBaseDerivedSectionsAdjunction D.B (limitBase D.system) D.containsLimitBase D.X.hom)
-    (affineBaseDerivedSectionsAdjunction D.B (limitBase D.system) D.containsLimitBase
-      (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
-    (affineBaseDerivedSectionsSquareIso D.B (limitBase D.system) D.containsLimitBase
-      (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
-      (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-      (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w)
-    (smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
-      (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
-    (smallEtaleDerivedPullbackTensorIso
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).hom E
+    (Γ := Stacks.AlgebraicGeometry.Space.affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom)
+    (Γ' := Stacks.AlgebraicGeometry.Space.affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
+    (Lh := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction D.B (limitBase D.system) D.containsLimitBase D.X.hom)
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
+      (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+      (Stacks.AlgebraicGeometry.Space.isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).hom E
     (D.coheratorLimitPullbackMap DQ adj n)
 
 /-- **The transpose of `cₙ`** is `RΓ(X, E ⊗^L -)` of the projection `K ⟶ Rjₙ,* Kₙ`, followed by
 `RΓ(X, E ⊗^L Rpₙ,* Kₙ) ≅ res Mₙ`. -/
-theorem homEquiv_stageTensorSectionsBaseChange (E : smallEtaleToposDerivedCategory D.X.left)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.homEquiv_stageTensorSectionsBaseChange (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory D.X.left)
     (n : ℕ) :
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-        (representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
-          (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom).homEquiv
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
+          (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom).homEquiv
         _ _ (D.stageTensorSectionsBaseChange DQ adj E n) =
-      (affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom).map
-          (((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
+      (Stacks.AlgebraicGeometry.Space.affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom).map
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
             E).map (D.coheratorLimitProjection DQ adj n)) ≫
         D.towerTensorSectionsHom E n :=
   Stacks.CategoryTheory.TowerStep.homEquiv_baseChangeTensorRight _ _ _ _ _ _ _ _ _ _
-    (smallEtaleProjectionFormulaSndNatTrans
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n) (D.K n)) rfl
+    (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n) (D.K n)) rfl
     (D.stageToposDerivedPushforwardIso n) (D.coheratorLimitProjection DQ adj n)
     (D.smallEtaleDerivedModuleAdjunction_homEquiv_coheratorLimitPullbackMap DQ adj n)
 
 /-- **`cₙ` is an isomorphism** for `E` perfect ([Stacks, Tag 0DIM], second half). -/
-theorem isIso_stageTensorSectionsBaseChange (hpc : D.StageSectionsPseudoCoherent)
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hE : spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.isIso_stageTensorSectionsBaseChange (hpc : D.StageSectionsPseudoCoherent)
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
+    (hE : Stacks.AlgebraicGeometry.Space.spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) (n : ℕ) :
     IsIso (D.stageTensorSectionsBaseChange DQ adj E n) := by
   let := D.limitTensorSectionsCommShift E
   have := D.limitTensorSections_isTriangulated E
@@ -309,7 +309,7 @@ theorem isIso_stageTensorSectionsBaseChange (hpc : D.StageSectionsPseudoCoherent
   obtain ⟨δ, hT⟩ := Stacks.Injectives.isDerivedLimit_map_of_preservesProduct
     (D.limitTensorSections E) D.spaceTower D.derivedLimit D.derivedLimitToProduct
     D.exists_distTriang_derivedLimitToProduct
-  have hq := qcohDerived_of_isPerfect _ _ _ _ _ hE
+  have hq := Stacks.AlgebraicGeometry.Space.qcohDerived_of_isPerfect _ _ _ _ _ hE
   have hc := (D.isPseudoCoherent_and_isIso_of_distTriang E hpc hE
     (fun n ↦ (D.limitTensorSections E).obj (D.spaceTower.obj ⟨n⟩))
     (fun n ↦ (D.limitTensorSections E).map (D.spaceTower.map (homOfLE (Nat.le_succ n)).op))
@@ -322,41 +322,41 @@ theorem isIso_stageTensorSectionsBaseChange (hpc : D.StageSectionsPseudoCoherent
       (D.limitTensorSections E).map (D.derivedLimitProjection n) := by
     rw [piComparison_comp_π, ← Functor.map_comp]
     rfl
-  have hg := StacksDraft.DerivedInverseLimit.isIso_derivedBaseChangeComparison_of_comp_eq _ _ _ _
+  have hg := Stacks.StacksDraft.DerivedInverseLimit.isIso_derivedBaseChangeComparison_of_comp_eq _ _ _ _
     _ (D.towerTensorSectionsHom E n) e₁ hc
-  exact StacksDraft.DerivedInverseLimit.isIso_of_homEquiv_eq_comp _ _
+  exact Stacks.StacksDraft.DerivedInverseLimit.isIso_of_homEquiv_eq_comp _ _
     ((D.limitTensorSections E).map (adj.counit.app D.derivedLimit))
     ((D.limitTensorSections E).map (D.derivedLimitProjection n)) (D.towerTensorSectionsHom E n)
     ((D.homEquiv_stageTensorSectionsBaseChange DQ adj E n).trans
       (Functor.map_comp_assoc (D.limitTensorSections E) _ _ _))
-    (Adjunction.isIso_map_counit_app_of_forall adj (D.limitTensorSectionsAdjunction E hE)
+    (Stacks.CategoryTheory.Adjunction.isIso_map_counit_app_of_forall adj (D.limitTensorSectionsAdjunction E hE)
       (D.qcohDerived_limitTensorSections_leftAdjoint_obj E hE) D.derivedLimit) hg
 
 /-- **`RΓ_{Aₙ}(Xₙ, Lpₙ^*E ⊗^L τₙ)` is invertible** for `E` perfect: `cₙ` is, and so is its
 first factor, the base change map of `RΓ` along `Spec Aₙ ⟶ Spec A` (`X` is flat over `A`, so
 `X` and `Spec Aₙ` are Tor independent over `Spec A`). -/
-theorem isIso_stageSections_map_tensor_coheratorLimitPullbackMap
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.isIso_stageSections_map_tensor_coheratorLimitPullbackMap
     (hpc : D.StageSectionsPseudoCoherent) (n : ℕ)
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hE : spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
-    IsIso ((derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
-        (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n) ⋙
-      representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
-        (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).map
-      (((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase (D.stage n)).obj
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
+    (hE : Stacks.AlgebraicGeometry.Space.spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
+        (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n) ⋙
+      Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
+        (Stacks.AlgebraicGeometry.Space.baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).map
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase (D.stage n)).obj
         ((D.stageDerivedPullback n).obj E)).map (D.coheratorLimitPullbackMap DQ adj n))) := by
-  have hq := qcohDerived_of_isPerfect _ _ _ _ _ hE
+  have hq := Stacks.AlgebraicGeometry.Space.qcohDerived_of_isPerfect _ _ _ _ _ hE
   exact Stacks.CategoryTheory.TowerStep.isIso_map_of_isIso_baseChangeTensorRight
     _ _ _ _ _ _ _ _
     (D.isIso_stageTensorSectionsBaseChange DQ adj hpc E hE n)
-    (isIso_affineBaseDerivedSectionsBaseChangeMap D.B (limitBase D.system) D.containsLimitBase
-      (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
-      (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-      (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-      (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip
+    (Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap D.B (limitBase D.system) D.containsLimitBase
+      (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
+      (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+      (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+      (Stacks.AlgebraicGeometry.Space.isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip
       D.finitePresentation.2.1 D.finitePresentation.2.2
-      (torIndependent_of_isFlat_left _ _ D.flat) _
-      (qcohDerived_smallEtaleDerivedTensor _ _ _ hq (DQ.obj D.derivedLimit).property))
+      (Stacks.AlgebraicGeometry.Space.torIndependent_of_isFlat_left _ _ D.flat) _
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor _ _ _ hq (DQ.obj D.derivedLimit).property))
     (Iso.isIso_hom _)
 
 end Coherator
@@ -370,12 +370,12 @@ pseudo-coherent object of `D(A)`, and for every `n` the canonical map
 `Lpₙ^*E ⊗^L τₙ`, with `τₙ : Lpₙ^*K ⟶ Kₙ` adjoint to the projection) is an isomorphism in
 `D(Aₙ)`. Here `K` is `D.quasicoherentLimit`, with `R lim Kₙ = D.derivedLimit` and `DQ_X` the
 right adjoint `D.coherator` of the inclusion `D_QCoh(𝒪_X) ⥤ D(𝒪_X)`. -/
-theorem isPseudoCoherent_and_isIso_stageTensorSectionsBaseChange
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.isPseudoCoherent_and_isIso_stageTensorSectionsBaseChange
     (hpc : D.StageSectionsPseudoCoherent)
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hE : spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent
-        ((D.limitTensorSections E).obj ((spaceQuasicoherentProp D.B (limitBase D.system)
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
+    (hE : Stacks.AlgebraicGeometry.Space.spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent
+        ((D.limitTensorSections E).obj ((Stacks.AlgebraicGeometry.Space.spaceQuasicoherentProp D.B (limitBase D.system)
           D.containsLimitBase D.X.left).ι.obj D.quasicoherentLimit)) ∧
       ∀ n : ℕ, IsIso (D.stageTensorSectionsBaseChange D.coherator D.coheratorAdjunction E n) := by
   obtain ⟨h, hK⟩ := D.isDerivedLimit_quasicoherentLimit
@@ -401,11 +401,11 @@ site containing Spec A and every Spec Aₙ, X proper, flat and of finite present
 pseudo-coherent Kₙ, and the comparison isomorphisms Liₙ^* Kₙ₊₁ ≅ Kₙ; no result is a field. \
 K = DQ_X(R lim Kₙ) is the object of 0DIL, built from the coherator (the right adjoint of \
 D_QCoh(𝒪_X) ⥤ D(𝒪_X)) and a derived limit, both constructed and not assumed"]
-theorem isPseudoCoherent_and_isIso_stageTensorSectionsBaseChange (D : DerivedExistenceSystem.{u})
-    (E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hE : spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent
-        ((D.toSeparated.limitTensorSections E).obj ((spaceQuasicoherentProp D.B (limitBase D.system)
+theorem _root_.Stacks.AlgebraicGeometry.Space.DerivedExistenceSystem.isPseudoCoherent_and_isIso_stageTensorSectionsBaseChange (D : Stacks.AlgebraicGeometry.Space.DerivedExistenceSystem.{u})
+    (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
+    (hE : Stacks.AlgebraicGeometry.Space.spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent
+        ((D.toSeparated.limitTensorSections E).obj ((Stacks.AlgebraicGeometry.Space.spaceQuasicoherentProp D.B (limitBase D.system)
           D.containsLimitBase D.X.left).ι.obj D.toSeparated.quasicoherentLimit)) ∧
       ∀ n : ℕ, IsIso (D.toSeparated.stageTensorSectionsBaseChange D.toSeparated.coherator
         D.toSeparated.coheratorAdjunction E n) :=

@@ -41,7 +41,7 @@ theorem mem_of_dense_of_mem_irreducibleComponents {α : Type*} [TopologicalSpace
     [NoetherianSpace α] {V : Set α} (hVo : IsOpen V) (hV : Dense V) {η : α}
     (hη : closure {η} ∈ irreducibleComponents α) : η ∈ V := by
   obtain ⟨W, hWo, hηW, hWsub⟩ :=
-    exists_isOpen_mem_subset_closure_of_mem_irreducibleComponents hη
+    AlgebraicGeometry.exists_isOpen_mem_subset_closure_of_mem_irreducibleComponents hη
   obtain ⟨y, hyW, hyV⟩ := hV.inter_open_nonempty W hWo ⟨η, hηW⟩
   have hsp : η ⤳ y := specializes_iff_mem_closure.mpr (hWsub hyW)
   exact hsp.mem_open hVo hyV
@@ -53,7 +53,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 /-- **Stacks Tag 03SC for constructible sheaves killed by a prime**, from generic local
 constancy, Tag 0A3R and Tag 0A5B. -/
 theorem of_genericLocalConstancy
-    (hD1 : ∀ (Y : Scheme.{u}) [IsNoetherian Y] [IsReduced Y]
+    (hD1 : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced Y]
       (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}), IsConstructibleSmallEtaleSheaf G →
       ∀ η : Y, closure {η} ∈ irreducibleComponents Y → ∀ N : Set Y, IsOpen N → η ∈ N →
       ∃ U : Y.Opens, η ∈ U ∧ (U : Set Y) ⊆ closure {η} ∧ (U : Set Y) ⊆ N ∧
@@ -70,7 +70,7 @@ theorem of_genericLocalConstancy
     (h0A5B : ∀ {ℓ : ℕ}, ℓ.Prime → ∀ (Yb : Scheme.{u}) (pY : Yb ⟶ Spec (.of k)) [IsSeparated pY]
       [LocallyOfFiniteType pY] [QuasiCompact pY]
       [HasExt.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})],
-      topologicalKrullDim Yb ≤ 1 → IsNormal Yb →
+      topologicalKrullDim Yb ≤ 1 → AlgebraicGeometry.IsNormal Yb →
         TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Yb ℓ))
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -78,7 +78,7 @@ theorem of_genericLocalConstancy
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hG : IsConstructibleSmallEtaleSheaf G)
     (hℓG : ℓ • 𝟙 G = 0) : TorsionCurveAssertions f G := by
   refine of_genericStep (fun Y g _ _ _ _ _ hdimY ℓ hℓ G hG hℓG η hη => ?_) f hdim ℓ hℓ G hG hℓG
-  have : IsNoetherian Y := isNoetherian_of_finiteType g
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_finiteType g
   have : IsLocallyNoetherian (Spec (.of k)) := inferInstance
   have hsmo := g.dense_smoothLocus_of_perfectField
   have hηN : η ∈ (g.smoothLocus : Set Y) :=
@@ -93,10 +93,10 @@ theorem of_genericLocalConstancy
   have hsm : Smooth (U.ι ≫ g) := by
     rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq]
     exact eq_top_iff.mpr fun x _ => hUN x.property
-  have hnormal : ∀ (T : Scheme.{u}) (t : T ⟶ (U : Scheme.{u})), Etale t → IsNormal T := by
+  have hnormal : ∀ (T : Scheme.{u}) (t : T ⟶ (U : Scheme.{u})), Etale t → AlgebraicGeometry.IsNormal T := by
     intro T t ht
     have : Smooth (t ≫ U.ι ≫ g) := inferInstance
-    exact isNormal_of_isRegular _ (isRegular_of_smooth_over_field (t ≫ U.ι ≫ g))
+    exact AlgebraicGeometry.isNormal_of_isRegular _ (AlgebraicGeometry.isRegular_of_smooth_over_field (t ≫ U.ι ≫ g))
   refine ⟨U, U.ι, inferInstance, ⟨⟨η, hηU⟩, rfl⟩, ?_⟩
   exact extensionByZero_of_isFiniteLocallyConstant g hdimY hℓ G hℓG U hlcc
     (fun F hF => h0A3R hℓ U F hF) hnormal (fun Yb pY _ _ _ _ h1 h2 => h0A5B hℓ Yb pY h1 h2)
@@ -104,7 +104,7 @@ theorem of_genericLocalConstancy
 /-- **Stacks Tag 03SC for torsion sheaves**, from generic local constancy, Tag 0A3R and
 Tag 0A5B. -/
 theorem of_genericLocalConstancy_of_torsion
-    (hD1 : ∀ (Y : Scheme.{u}) [IsNoetherian Y] [IsReduced Y]
+    (hD1 : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced Y]
       (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}), IsConstructibleSmallEtaleSheaf G →
       ∀ η : Y, closure {η} ∈ irreducibleComponents Y → ∀ N : Set Y, IsOpen N → η ∈ N →
       ∃ U : Y.Opens, η ∈ U ∧ (U : Set Y) ⊆ closure {η} ∧ (U : Set Y) ⊆ N ∧
@@ -121,14 +121,14 @@ theorem of_genericLocalConstancy_of_torsion
     (h0A5B : ∀ {ℓ : ℕ}, ℓ.Prime → ∀ (Yb : Scheme.{u}) (pY : Yb ⟶ Spec (.of k)) [IsSeparated pY]
       [LocallyOfFiniteType pY] [QuasiCompact pY]
       [HasExt.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})],
-      topologicalKrullDim Yb ≤ 1 → IsNormal Yb →
+      topologicalKrullDim Yb ≤ 1 → AlgebraicGeometry.IsNormal Yb →
         TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Yb ℓ))
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (hdim : topologicalKrullDim X ≤ 1) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) :
     TorsionCurveAssertions f F := by
-  have : IsNoetherian X := isNoetherian_of_finiteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_finiteType f
   exact of_constructible f (fun ℓ hℓ G hG hℓG =>
     of_genericLocalConstancy hD1 h0A3R h0A5B f hdim ℓ hℓ G hG hℓG) F hF
 

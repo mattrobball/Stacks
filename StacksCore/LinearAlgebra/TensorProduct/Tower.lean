@@ -64,19 +64,19 @@ transported along `RingEquiv.toOpposite S : S ≃+* Sᵈᵐᵃ`; see the module 
 Mathlib indexes it by `Sᵈᵐᵃ`. Note the `_` is load-bearing — spelling it `RingEquiv.toOpposite S`
 makes elaboration settle on `Sᵐᵒᵖ` and instance search then fails. -/
 @[instance_reducible]
-def homSourceModule : Module S (N →ₗ[R] P) :=
+def _root_.Stacks.homSourceModule : Module S (N →ₗ[R] P) :=
   fast_instance% Module.compHom (N →ₗ[R] P) (RingEquiv.toOpposite _ |>.toRingHom : S →+* Sᵈᵐᵃ)
 
-attribute [local instance] homSourceModule
+attribute [local instance] Stacks.homSourceModule
 
 @[simp]
-theorem homSourceModule_smul_apply (s : S) (f : N →ₗ[R] P) (n : N) : (s • f) n = f (s • n) := rfl
+theorem _root_.Stacks.homSourceModule_smul_apply (s : S) (f : N →ₗ[R] P) (n : N) : (s • f) n = f (s • n) := rfl
 
 suppress_compilation
 
 /-- Currying: an `R`-linear map out of `M ⊗_S N` is `S`-linear in the first slot. -/
 @[simps]
-def tensorHomCurry (f : M ⊗[S] N →ₗ[R] P) : M →ₗ[S] (N →ₗ[R] P) where
+def _root_.Stacks.Root.tensorHomCurry (f : M ⊗[S] N →ₗ[R] P) : M →ₗ[S] (N →ₗ[R] P) where
   toFun m := f ∘ₗ (TensorProduct.mk S M N m).restrictScalars R
   map_add' m m' := by ext n; simp
   map_smul' s m := by ext n; simp
@@ -88,21 +88,21 @@ Worth doing before building the equivalence rather than after: both fields are `
 `map_add'` and `map_smul'` itself — the latter otherwise needs the tensor balancing
 `TensorProduct.smul_tmul`. -/
 @[simps]
-def tensorHomCurryL : (M ⊗[S] N →ₗ[R] P) →ₗ[S] (M →ₗ[S] (N →ₗ[R] P)) where
-  toFun := tensorHomCurry
+def _root_.Stacks.tensorHomCurryL : (M ⊗[S] N →ₗ[R] P) →ₗ[S] (M →ₗ[S] (N →ₗ[R] P)) where
+  toFun := Stacks.Root.tensorHomCurry
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 /-- Uncurrying, via `TensorProduct.liftAddHom`: the balancing hypothesis is `g`'s `S`-linearity. -/
-def tensorHomUncurry (g : M →ₗ[S] (N →ₗ[R] P)) : M ⊗[S] N →ₗ[R] P where
+def _root_.Stacks.tensorHomUncurry (g : M →ₗ[S] (N →ₗ[R] P)) : M ⊗[S] N →ₗ[R] P where
   toFun := TensorProduct.liftAddHom {
     toFun m := (g m).toAddMonoidHom
     map_zero' := by simp
-    map_add' := by simp [LinearMap.add_toAddMonoidHom]} (by simp)
+    map_add' := by simp [Stacks.LinearMap.add_toAddMonoidHom]} (by simp)
   map_add' := map_add _
   map_smul' r x := by
     induction x with
-    | tmul m n => simp [TensorProduct.smul_tmul', IsScalarTower.map_smul]
+    | tmul m n => simp [TensorProduct.smul_tmul', Stacks.IsScalarTower.map_smul]
     | add x y hu hv => simp [hu, hv]
 
 /-- **Stacks 08YQ**: `Hom_R(M ⊗_S N, P) = Hom_S(M, Hom_R(N, P))` for `S`-modules `M`, `N` and an
@@ -113,9 +113,9 @@ the left through `M ⊗_S N`, the right through `Hom_R(N, P)` — so `S` is the 
 `R`-linearity is its restriction. This matches how Mathlib states the sibling tag 05DQ, where
 `LinearMap.liftBaseChangeEquiv` is linear over the *bigger* ring. -/
 @[stacks 08YQ]
-noncomputable def tensorHomAdjEquiv : (M ⊗[S] N →ₗ[R] P) ≃ₗ[S] (M →ₗ[S] (N →ₗ[R] P)) where
-  __ := tensorHomCurryL
-  invFun := tensorHomUncurry
+noncomputable def _root_.Stacks.tensorHomAdjEquiv : (M ⊗[S] N →ₗ[R] P) ≃ₗ[S] (M →ₗ[S] (N →ₗ[R] P)) where
+  __ := Stacks.tensorHomCurryL
+  invFun := Stacks.tensorHomUncurry
   left_inv _ := LinearMap.ext fun x ↦ TensorProduct.inductionOn x (fun _ _ ↦ rfl) <| by
     simp +contextual
   right_inv _ := rfl

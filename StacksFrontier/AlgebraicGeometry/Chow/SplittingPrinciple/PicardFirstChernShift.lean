@@ -65,40 +65,40 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 variable (n : ℤ)
 
 /-- The shift operator of a chosen representative of a Picard class. -/
-def picardFirstChernShiftFun (x : X.picardGroup) : AddMonoid.End (ChowGradedProduct C p n) :=
+def picardFirstChernShiftFun (x : (AlgebraicGeometry.Scheme.picardGroup X)) : AddMonoid.End (ChowGradedProduct C p n) :=
   @firstChernShift C X p _ n
-    (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf X.ringCatIsSheaf x).choose
-    (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf X.ringCatIsSheaf x).choose_spec.choose
+    (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) x).choose
+    (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) x).choose_spec.choose
     (@invertibleChernCapDescends C X p _ _
-      (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf X.ringCatIsSheaf
+      (Stacks.SheafOfModules.exists_picardClass_eq X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
         x).choose_spec.choose)
 
 /-- The shift operator of any invertible module computes the chosen one at its class. -/
 theorem picardFirstChernShiftFun_picardClass (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
-    picardFirstChernShiftFun C p n (X.picardClass L hL) =
+    picardFirstChernShiftFun C p n ((AlgebraicGeometry.Scheme.picardClass X L hL)) =
       firstChernShift C p n L (invertibleChernCapDescends C p L) := by
-  set h := Stacks.SheafOfModules.exists_picardClass_eq X.presheaf X.ringCatIsSheaf
-    (X.picardClass L hL)
+  set h := Stacks.SheafOfModules.exists_picardClass_eq X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
+    ((AlgebraicGeometry.Scheme.picardClass X L hL))
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       h.choose := h.choose_spec.choose
-  obtain ⟨e⟩ := (Stacks.SheafOfModules.picardClass_eq_iff X.presheaf X.ringCatIsSheaf _ _ _ _).1
+  obtain ⟨e⟩ := (Stacks.SheafOfModules.picardClass_eq_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ _ _).1
     h.choose_spec.choose_spec
   exact firstChernShift_congr C p n _ L e _ _
 
 /-- **The first Chern class as a homomorphism out of the Picard group**, `[ℒ] ↦ c₁(ℒ) ∩ -`. It is
 well defined by the isomorphism invariance of the cap product and additive by Stacks 02SP. -/
-def picardFirstChernShift : X.picardGroup →+ AddMonoid.End (ChowGradedProduct C p n) :=
+def picardFirstChernShift : (AlgebraicGeometry.Scheme.picardGroup X) →+ AddMonoid.End (ChowGradedProduct C p n) :=
   AddMonoidHom.mk' (picardFirstChernShiftFun C p n) fun x y => by
     obtain ⟨L, hL, rfl⟩ := Stacks.SheafOfModules.exists_picardClass_eq X.presheaf
-      X.ringCatIsSheaf x
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf X) x
     obtain ⟨N, hN, rfl⟩ := Stacks.SheafOfModules.exists_picardClass_eq X.presheaf
-      X.ringCatIsSheaf y
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf X) y
     have hLN := @Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ _ _ _ _ _ _ hL hN
     rw [Stacks.SheafOfModules.picardClass_tensorSheaf _ _ _ _ hL hN hLN]
-    change picardFirstChernShiftFun C p n (X.picardClass _ hLN) =
-      picardFirstChernShiftFun C p n (X.picardClass L hL) +
-        picardFirstChernShiftFun C p n (X.picardClass N hN)
+    change picardFirstChernShiftFun C p n ((AlgebraicGeometry.Scheme.picardClass X _ hLN)) =
+      picardFirstChernShiftFun C p n ((AlgebraicGeometry.Scheme.picardClass X L hL)) +
+        picardFirstChernShiftFun C p n ((AlgebraicGeometry.Scheme.picardClass X N hN))
     rw [@picardFirstChernShiftFun_picardClass C X p _ n _ hLN,
       @picardFirstChernShiftFun_picardClass C X p _ n L hL,
       @picardFirstChernShiftFun_picardClass C X p _ n N hN]
@@ -107,14 +107,14 @@ def picardFirstChernShift : X.picardGroup →+ AddMonoid.End (ChowGradedProduct 
     have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N :=
       hN
     have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-        (Scheme.Modules.tensorObj L N) := hLN
+        (AlgebraicGeometry.Scheme.Modules.tensorObj L N) := hLN
     exact firstChernShift_eq_add_of_iso_tensorObj (C := C) (p := p) (n := n)
-      (A := L) (B := N) (D := Scheme.Modules.tensorObj L N) (Iso.refl _) _ _ _
+      (A := L) (B := N) (D := AlgebraicGeometry.Scheme.Modules.tensorObj L N) (Iso.refl _) _ _ _
 
 /-- **The homomorphism on the class of `ℒ` is the shift operator of `ℒ`.** -/
 theorem picardFirstChernShift_picardClass (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
-    picardFirstChernShift C p n (X.picardClass L hL) =
+    picardFirstChernShift C p n ((AlgebraicGeometry.Scheme.picardClass X L hL)) =
       firstChernShift C p n L (invertibleChernCapDescends C p L) :=
   picardFirstChernShiftFun_picardClass C p n L
 
@@ -126,7 +126,7 @@ theorem firstChernShift_eq_nsmul_sum_of_picardClass {r : ℕ} (M : X.Modules)
     (L : Fin r → X.Modules)
     [hL : ∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (L i)] (m : ℕ)
-    (h : X.picardClass M hM = m • ∑ i, X.picardClass (L i) (hL i)) :
+    (h : (AlgebraicGeometry.Scheme.picardClass X M hM) = m • ∑ i, (AlgebraicGeometry.Scheme.picardClass X (L i) (hL i))) :
     firstChernShift C p n M (invertibleChernCapDescends C p M) =
       m • ∑ i, firstChernShift C p n (L i) (invertibleChernCapDescends C p (L i)) := by
   rw [← picardFirstChernShift_picardClass, h, map_nsmul, map_sum]

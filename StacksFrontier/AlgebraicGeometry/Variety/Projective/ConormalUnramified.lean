@@ -67,9 +67,10 @@ replacement.
 * [Stacks Project, Tag 0B2E](https://stacks.math.columbia.edu/tag/0B2E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance] AlgebraicGeometry.stalkResidueAlgebra
   AlgebraicGeometry.stalkMapAlgebra AlgebraicGeometry.stalkMapIsLocalHom
@@ -244,7 +245,7 @@ public theorem unramifiedAt_projection_of_sup_eq
       (X.residueField x)) :
     UnramifiedAt (j ≫ projection k V W) x := by
   rw [unramifiedAt_iff_subsingleton_relativeCotangentSpace _ x hsep,
-    subsingleton_relativeCotangentSpace_iff]
+    IsLocalRing.subsingleton_relativeCotangentSpace_iff]
   refine le_trans
     (maximalIdeal_le_span_chartGerm (j ≫ (projectionDomain k V W).ι) x hf hv₀ hfw₀)
     (sup_le ?_ le_sup_right)
@@ -282,3 +283,4 @@ end Projection
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

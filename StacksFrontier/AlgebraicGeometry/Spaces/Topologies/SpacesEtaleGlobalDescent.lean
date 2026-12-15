@@ -71,9 +71,10 @@ arbitrary.
 * [Stacks Project, Tag 03LQ](https://stacks.math.columbia.edu/tag/03LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Bicategory Opposite
 
 universe t u
 
@@ -129,8 +130,9 @@ theorem glueComp {Dv : Type*} [Category Dv] {Cv : Type*} [Category Cv]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-! ### The two halves of the strong naturality constraint -/
@@ -469,21 +471,21 @@ and the strong naturality constraint identifying their inverse images is the com
 slice pullback with the spaces-étale inverse image. -/
 noncomputable def spacesEtaleSheafSystemStrongTrans :
     Pseudofunctor.StrongTrans (spacesEtaleSheafSystem B S hS (X := X))
-      ((spacesEtalePseudofunctor B S hS).restrict (toSpaces B S hS X)) where
+      ((CategoryTheory.Pseudofunctor.restrict (spacesEtalePseudofunctor B S hS) (toSpaces B S hS X))) where
   app a := 𝟙 _
   naturality {a b} φ := Cat.Hom.isoMk (sheafOverEquivSmall_overMapPullback_iso B S hS φ.as.unop)
   naturality_naturality := by
     intro a b f g η
     obtain rfl := LocallyDiscrete.eq_of_hom η
     obtain rfl : η = 𝟙 _ := Subsingleton.elim _ _
-    rw [Pseudofunctor.map₂_eq_eqToHom (spacesEtaleSheafSystem B S hS (X := X)),
-      Pseudofunctor.map₂_eq_eqToHom ((spacesEtalePseudofunctor B S hS).restrict
-        (toSpaces B S hS X))]
+    rw [CategoryTheory.Pseudofunctor.map₂_eq_eqToHom (spacesEtaleSheafSystem B S hS (X := X)),
+      CategoryTheory.Pseudofunctor.map₂_eq_eqToHom ((CategoryTheory.Pseudofunctor.restrict (spacesEtalePseudofunctor B S hS)
+        (toSpaces B S hS X)))]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
   naturality_id := by
     intro a
     ext M
-    exact glueCounit (sheafOverEquivSmall B S hS (unop a.as) (Type (u + 1)))
+    exact CategoryTheory.glueCounit (sheafOverEquivSmall B S hS (unop a.as) (Type (u + 1)))
       ((overMapPullback_spacesEtaleInverseImageIso B S hS (𝟙 (unop a.as))).hom.app M)
       ((spacesEtaleInverseImage_id B S hS ((toSpaces B S hS X).obj (unop a.as))).hom.app M)
       (((topology B S hS X).overMapPullbackId (Type (u + 1)) (unop a.as)).hom.app
@@ -493,13 +495,13 @@ noncomputable def spacesEtaleSheafSystemStrongTrans :
   naturality_comp := by
     intro a b c f g
     ext M
-    exact (glueCounit (sheafOverEquivSmall B S hS (unop c.as) (Type (u + 1)))
+    exact (CategoryTheory.glueCounit (sheafOverEquivSmall B S hS (unop c.as) (Type (u + 1)))
         ((overMapPullback_spacesEtaleInverseImageIso B S hS
           (g.as.unop ≫ f.as.unop)).hom.app M)
         ((spacesEtaleInverseImage_comp B S hS ((toSpaces B S hS X).map g.as.unop)
           ((toSpaces B S hS X).map f.as.unop)).hom.app M) _
         (overMapPullback_spacesEtaleInverseImageIso_comp B S hS f.as.unop g.as.unop M)).trans
-      (glueComp (sheafOverEquivSmall B S hS (unop b.as) (Type (u + 1)))
+      (CategoryTheory.glueComp (sheafOverEquivSmall B S hS (unop b.as) (Type (u + 1)))
         (sheafOverEquivSmall B S hS (unop c.as) (Type (u + 1)))
         ((topology B S hS X).overMapPullback (Type (u + 1)) g.as.unop)
         (spacesEtaleInverseImage B S hS ((toSpaces B S hS X).map g.as.unop))
@@ -529,19 +531,19 @@ theorem isEquivalence_toDescentData_spacesEtalePseudofunctor_of_jointlySurjectiv
       (fun i => (U i).obj.hom)).IsEquivalence := by
   have h0 : (((topology B S hS X).pseudofunctorOver (Type (u + 1))).toDescentData
       (fun i => toFinal B S hS (U i))).IsEquivalence :=
-    GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
+    CategoryTheory.GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
       (topology B S hS X) (Type (u + 1)) _
       (ofArrows_toFinal_mem_topology_of_jointlySurjective B S hS U hsurj)
   have h1 : ((spacesEtaleSheafSystem B S hS (X := X)).toDescentData
       (fun i => toFinal B S hS (U i))).IsEquivalence :=
-    (Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp h0
-  have h2 : (((spacesEtalePseudofunctor B S hS).restrict
-      (toSpaces B S hS X)).toDescentData
+    (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp h0
+  have h2 : (((CategoryTheory.Pseudofunctor.restrict (spacesEtalePseudofunctor B S hS)
+      (toSpaces B S hS X))).toDescentData
         (fun i => toFinal B S hS (U i))).IsEquivalence :=
-    ((spacesEtaleSheafSystemStrongTrans B S hS (X := X)).isEquivalence_toDescentData_iff
+    ((CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_toDescentData_iff (spacesEtaleSheafSystemStrongTrans B S hS (X := X))
       (fun i => toFinal B S hS (U i))
-      (isEquivalence_spacesEtaleSheafSystemStrongTrans_app B S hS)).mp h1
-  exact (Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves
+      (isEquivalence_spacesEtaleSheafSystemStrongTrans_app B S hS))).mp h1
+  exact (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves
     (spacesEtalePseudofunctor B S hS) (toSpaces B S hS X)
     (fun i => toFinal B S hS (U i))).mp h2
 
@@ -562,3 +564,4 @@ theorem isEquivalence_toDescentData_spacesEtalePseudofunctor_of_isEtaleCovering
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

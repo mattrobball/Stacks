@@ -20,13 +20,13 @@ tensor product of sheaves, `multiplicationInt_leftUnitor`.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 

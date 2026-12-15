@@ -16,13 +16,15 @@ the cutoff taken from `Cardinal.exists_isStrongPrelimit_gt_of_lt_cof`.
   cutoff has cofinality above a prescribed cardinal.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big fppf site is dominated by one of arbitrarily large cofinality.** For a big fppf site
 `B` and a cardinal `lam` there is a big fppf site whose cutoff and covering bound dominate those
@@ -100,3 +102,4 @@ theorem exists_bigFppfSite_le_of_lt_cof (B : AlgebraicGeometry.BigFppfSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

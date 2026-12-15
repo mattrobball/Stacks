@@ -63,6 +63,7 @@ coverings" says, while the statement on all schemes is made for the honest Groth
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -70,22 +71,23 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The *functor of points* of a formal scheme on the category of all schemes: the presheaf
 `h_𝔛(S) = Mor_{Formal Schemes}(S, 𝔛)`, a scheme being viewed as a formal scheme through the
 functor of Stacks 0AI0. Restricting it along the inclusion of the schemes of size below `κ`
 gives `AlgebraicGeometry.formalSchemeFunctorOfPoints`. -/
-noncomputable def formalSchemePoints (X : FormalScheme.{u}) : (Scheme.{u})ᵒᵖ ⥤ Type u :=
+noncomputable def formalSchemePoints (X : FormalScheme.{u}) : (AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u :=
   schemeToFormalScheme.op ⋙ yoneda.obj X
 
 /-- The points of `𝔛` on a scheme `T` are the morphisms of formal schemes from `T` to `𝔛`. -/
 @[simp]
-theorem formalSchemePoints_obj (X : FormalScheme.{u}) (T : Scheme.{u}) :
+theorem formalSchemePoints_obj (X : FormalScheme.{u}) (T : AlgebraicGeometry.Scheme.{u}) :
     (formalSchemePoints X).obj (op T) = (schemeToFormalScheme.obj T ⟶ X) := rfl
 
 /-- A morphism of schemes acts on points by precomposition. -/
 @[simp]
-theorem formalSchemePoints_map (X : FormalScheme.{u}) {T T' : Scheme.{u}} (g : T' ⟶ T)
+theorem formalSchemePoints_map (X : FormalScheme.{u}) {T T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     (f : schemeToFormalScheme.obj T ⟶ X) :
     (formalSchemePoints X).map g.op f = schemeToFormalScheme.map g ≫ f := rfl
 
@@ -101,8 +103,8 @@ The underlying maps of the family are jointly surjective by hypothesis, and the 
 the sections of `𝒪_T` because a flat morphism of schemes is injective on stalks. Nothing is
 asked of the target beyond being a locally topologically ringed space, so the statement applies
 to a formal scheme à la EGA and to one in the sense of McQuillan alike. -/
-theorem ltrs_hom_ext_of_flat_of_jointlySurjective {T : Scheme.{u}} {X : LTRS.{u}}
-    {J : Type*} {V : J → Scheme.{u}} (π : ∀ j, V j ⟶ T) (hflat : ∀ j, Flat (π j))
+theorem ltrs_hom_ext_of_flat_of_jointlySurjective {T : AlgebraicGeometry.Scheme.{u}} {X : LTRS.{u}}
+    {J : Type*} {V : J → AlgebraicGeometry.Scheme.{u}} (π : ∀ j, V j ⟶ T) (hflat : ∀ j, AlgebraicGeometry.Flat (π j))
     (hsurj : ∀ t : T, ∃ j, ∃ y : V j, π j y = t)
     {f g : schemeToLTRS.obj T ⟶ X}
     (h : ∀ j, schemeToLTRS.map (π j) ≫ f = schemeToLTRS.map (π j) ≫ g) :
@@ -124,19 +126,19 @@ theorem ltrs_hom_ext_of_flat_of_jointlySurjective {T : Scheme.{u}} {X : LTRS.{u}
     exact congrArg (fun m : schemeToLTRS.obj (V (idx x)) ⟶ X => m.toHom) (h (idx x))
 
 /-- The members of an fpqc covering family are jointly surjective and flat. -/
-private theorem jointlySurjective_and_flat_of_mem_fpqcPrecoverage {T : Scheme.{u}} {J : Type*}
-    {V : J → Scheme.{u}} {π : ∀ j, V j ⟶ T}
-    (hR : Presieve.ofArrows V π ∈ Scheme.fpqcPrecoverage.{u} T) :
-    (∀ t : T, ∃ j, ∃ y : V j, π j y = t) ∧ ∀ j, Flat (π j) :=
-  (Scheme.presieve₀_mem_precoverage_iff (P := @Flat) (⟨J, V, π⟩ : PreZeroHypercover T)).mp
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) T hR)
+private theorem jointlySurjective_and_flat_of_mem_fpqcPrecoverage {T : AlgebraicGeometry.Scheme.{u}} {J : Type*}
+    {V : J → AlgebraicGeometry.Scheme.{u}} {π : ∀ j, V j ⟶ T}
+    (hR : Presieve.ofArrows V π ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T) :
+    (∀ t : T, ∃ j, ∃ y : V j, π j y = t) ∧ ∀ j, AlgebraicGeometry.Flat (π j) :=
+  (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Flat) (⟨J, V, π⟩ : PreZeroHypercover T)).mp
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) T hR)
 
 /-- A morphism from a scheme `T` to an object of `LTRS` is determined by its restrictions along
 the arrows of any fpqc covering sieve of `T`: such a sieve contains an fpqc covering family,
 whose members are flat and jointly surjective. -/
-theorem ltrs_hom_ext_of_mem_fpqcTopology {T : Scheme.{u}} {X : LTRS.{u}} {S : Sieve T}
-    (hS : S ∈ Scheme.fpqcTopology.{u} T) {f g : schemeToLTRS.obj T ⟶ X}
-    (h : ∀ ⦃Z : Scheme.{u}⦄ (π : Z ⟶ T), S.arrows π →
+theorem ltrs_hom_ext_of_mem_fpqcTopology {T : AlgebraicGeometry.Scheme.{u}} {X : LTRS.{u}} {S : Sieve T}
+    (hS : S ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} T) {f g : schemeToLTRS.obj T ⟶ X}
+    (h : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (π : Z ⟶ T), S.arrows π →
       schemeToLTRS.map π ≫ f = schemeToLTRS.map π ≫ g) :
     f = g := by
   rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hS
@@ -148,8 +150,8 @@ theorem ltrs_hom_ext_of_mem_fpqcTopology {T : Scheme.{u}} {X : LTRS.{u}} {S : Si
 
 /-- A morphism from a scheme `T` to a formal scheme is determined by its restrictions along a
 jointly surjective family of flat morphisms to `T`. -/
-theorem formalSchemeHom_ext_of_flat_of_jointlySurjective {T : Scheme.{u}} {X : FormalScheme.{u}}
-    {J : Type*} {V : J → Scheme.{u}} (π : ∀ j, V j ⟶ T) (hflat : ∀ j, Flat (π j))
+theorem formalSchemeHom_ext_of_flat_of_jointlySurjective {T : AlgebraicGeometry.Scheme.{u}} {X : FormalScheme.{u}}
+    {J : Type*} {V : J → AlgebraicGeometry.Scheme.{u}} (π : ∀ j, V j ⟶ T) (hflat : ∀ j, AlgebraicGeometry.Flat (π j))
     (hsurj : ∀ t : T, ∃ j, ∃ y : V j, π j y = t)
     {f g : schemeToFormalScheme.obj T ⟶ X}
     (h : ∀ j, schemeToFormalScheme.map (π j) ≫ f = schemeToFormalScheme.map (π j) ≫ g) :
@@ -165,7 +167,7 @@ A covering sieve of the fpqc topology contains an fpqc covering family, whose me
 and jointly surjective, so this is
 `AlgebraicGeometry.formalSchemeHom_ext_of_flat_of_jointlySurjective`. -/
 theorem isSeparated_fpqcTopology_formalSchemePoints (X : FormalScheme.{u}) :
-    Presieve.IsSeparated Scheme.fpqcTopology.{u} (formalSchemePoints X) := by
+    Presieve.IsSeparated AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) := by
   intro T S hS x t₁ t₂ h₁ h₂
   refine InducedCategory.hom_ext (ltrs_hom_ext_of_mem_fpqcTopology hS fun Z π hπ => ?_)
   exact congrArg (fun m : schemeToFormalScheme.obj Z ⟶ X => m.hom)
@@ -179,7 +181,7 @@ The fpqc coverings of `Sch_κ` are those families whose image in the category of
 an fpqc covering, that is, the ones in the precoverage pulled back along the inclusion. -/
 theorem isSeparatedFor_formalSchemeFunctorOfPoints {κ : Cardinal.{u}} (X : FormalScheme.{u})
     {T : (schemeCutoff κ).FullSubcategory} {R : Presieve T}
-    (hR : R ∈ Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
     Presieve.IsSeparatedFor ((formalSchemeFunctorOfPoints κ).obj X) R := by
   obtain ⟨J, S, u, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
@@ -193,3 +195,4 @@ theorem isSeparatedFor_formalSchemeFunctorOfPoints {κ : Cardinal.{u}} (X : Form
 end AlgebraicGeometry
 
 end
+end Stacks

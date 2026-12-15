@@ -75,6 +75,7 @@ bookkeeping, `isRegular_cons_iff`, and the dimension drop
 `ringKrullDim_le_ringKrullDim_quotSMulTop_succ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **CM no-embedded-primes / prime-avoidance step (Stacks 02JN + 00DS).**
@@ -544,3 +545,4 @@ theorem depth_self_ne_top {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocal
   exact depthSup_ne_top_of_supportDim_eq d (by rw [Module.supportDim_self_eq_ringKrullDim, hd])
 
 end
+end Stacks

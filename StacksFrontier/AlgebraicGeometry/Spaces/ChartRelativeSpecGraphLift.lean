@@ -86,17 +86,19 @@ be descended both through the relation of that chart over `Y` and through the qu
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Graph
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS} (p : Z ⟶ X)
     (hp : yoneda.relativelyRepresentable p.hom) (V : SmallEtale B S hS X.obj)
     (T : BigFppfOver B S hS) (t : T ⟶ (SmallEtale.toOver B S hS X.obj).obj V)
@@ -170,7 +172,7 @@ end Graph
 
 section Over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} (f : Y ⟶ X) (p : Z ⟶ X) (τ : Z ⟶ Y)
     (hτ : τ ≫ f = p) (hp : yoneda.relativelyRepresentable p.hom)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
@@ -258,3 +260,4 @@ end Over
 end AlgebraicGeometry.Space
 
 end
+end Stacks

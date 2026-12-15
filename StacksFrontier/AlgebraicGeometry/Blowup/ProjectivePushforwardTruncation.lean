@@ -98,7 +98,7 @@ The elided prefix is `Stacks.Blowup`.
 
 open CategoryTheory Opposite TopologicalSpace DirectSum
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistedSectionsComponent
   twistedGlobalSectionsGrading homogeneousScalarTwistedSections twistedDegree_zero
   TwistedGlobalSectionsModule fg_span_twistedGlobalSectionsGrading_of_span_eq_top
@@ -375,8 +375,8 @@ theorem moduleFinite_twistedSectionsComponent_reesGrading [IsNoetherianRing A] (
         (surjective_reesPresentation I x hx hspan))) :=
     isClosedImmersion_blowUpSpecToProjSpace I x hx hspan
   have : IsLocallyNoetherian (blowUpSpec I) :=
-    isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (blowUpSpec I)
   let : Module A (pushforwardUnitSections (polyGrading A m) (reesGrading I)
       (reesPresentation I x hx) (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
@@ -390,7 +390,7 @@ theorem moduleFinite_twistedSectionsComponent_reesGrading [IsNoetherianRing A] (
     (Stacks.ProjectiveSpace.Cohomology.moduleFinite_twistedSectionsComponent A m
       ((Scheme.Modules.pushforward (blowUpSpecToProjSpace I x hx hspan)).obj
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
-      (isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+      (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf)) d)
 
 include x hx hspan in

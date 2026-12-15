@@ -31,6 +31,7 @@ after restriction along every arrow of some covering sieve of `X` are equal.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksSheafification
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -77,3 +78,4 @@ theorem isSheaf_plusObj_plusObj : Presheaf.IsSheaf J (J.plusObj (J.plusObj P)) :
   GrothendieckTopology.Plus.isSheaf_plus_plus J P
 
 end StacksSheafification
+end Stacks

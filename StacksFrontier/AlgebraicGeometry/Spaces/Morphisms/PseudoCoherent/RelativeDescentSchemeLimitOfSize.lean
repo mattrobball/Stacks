@@ -34,13 +34,15 @@ functor preserves it (Stacks 07SF), so the situation satisfies
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The base change of a limit cone along a morphism to its initial stage is a limit cone.**
 Let `L` be a limit cone over a system `Y'` indexed by a preorder with a least element `k₀`, and
@@ -106,8 +108,8 @@ def isLimitOfIsPullbackOfIsLimit {C : Type*} [Category C] {K : Type*} [Preorder 
 
 namespace RelativeDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- The inclusion of the stages at or beyond the chosen one into all stages. -/
@@ -157,14 +159,14 @@ def isLimit_c : IsLimit R.c :=
 /-- Each object of a representation of the base changes has affine underlying scheme: it
 represents the base change of the affine transition morphism `Yᵢ ⟶ Y₀` along `z`. -/
 theorem isAffine_W (i : D.LaterIndex) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (R.W.obj (op i))) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (R.W.obj (op i))) := by
   obtain ⟨W', p', q', hpb'⟩ := D.transition_isAffine D.i₀ i.val i.property Z z
   let e : yoneda.obj (R.W.obj (op i)) ≅ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W') :=
     (R.isPullback i).isoIsPullback _ _ hpb'
   let e' := Yoneda.fullyFaithful.preimageIso e
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj W')) := W'.property
-  exact IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map e'.hom)
+  exact AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map e'.hom)
 
 end AffineBaseChangeRepresentation
 
@@ -172,8 +174,8 @@ end RelativeDescentSituation
 
 section Size
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- **Situation 0DKU indexed by a small enough set is a limit of schemes on affine charts.** If
@@ -213,3 +215,4 @@ end Size
 end AlgebraicGeometry.Space
 
 end
+end Stacks

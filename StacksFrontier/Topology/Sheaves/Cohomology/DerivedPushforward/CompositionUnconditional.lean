@@ -81,7 +81,7 @@ chosen localized category.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedPushforwardComposition
@@ -202,16 +202,16 @@ theorem mapHomologicalComplex_pullbackComp_hom_app_comp_counit
           (((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).map
               ((Functor.mapHomologicalComplexCompIso (modulePushforwardComp f g)
                 (ComplexShape.up ℤ)).inv.app K) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                 (modulePullbackPushforwardAdjunction g) (ComplexShape.up ℤ)).counit.app
               (((modulePushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (modulePullbackPushforwardAdjunction f) (ComplexShape.up ℤ)).counit.app K =
       (Functor.mapHomologicalComplexCompIso (Stacks.DerivedPullback.Composition.modulePullbackComp f
         g)
             (ComplexShape.up ℤ)).hom.app
           (((modulePushforward (f ≫ g)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (modulePullbackPushforwardAdjunction (f ≫ g)) (ComplexShape.up ℤ)).counit.app K :=
   HomologicalComplex.hom_ext _ _ fun n => modulePullbackComp_hom_app_comp_counit f g (K.X n)
 

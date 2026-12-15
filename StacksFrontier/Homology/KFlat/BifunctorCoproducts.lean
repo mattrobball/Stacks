@@ -25,11 +25,13 @@ functor does too (`preservesColimitsOfShape_discrete_of_essSurj_comp`).
 * `CochainComplex.KFlatBifunctor.derivedBifunctor_obj_preservesColimitsOfShape_discrete`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -95,3 +97,4 @@ theorem derivedBifunctor_obj_preservesColimitsOfShape_discrete (J : Type*)
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

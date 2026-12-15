@@ -119,14 +119,14 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
 
 /-- **The coefficients `O_Y` of [Stacks, Tag 0BQZ]**: the structure sheaf, as a module over
 itself, read as a complex concentrated in degree zero. These are the coefficients of the Ext
 sheaves of the tag, in contrast with the quotient `O_X` which carries its self-Ext sheaves. -/
 abbrev unitSingleComplex : CochainComplex (StructureSheafModules Rc) ℤ :=
   (single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
-    (SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc))
+    (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc))
 
 /-- **The Ext sheaves of `O_X` into `O_Y` are the cohomology sheaves of the Hom complex out of
 the Koszul complex.** For `φ` whose Koszul complex resolves the quotient `O_X = O_Y/ℐ`, and for
@@ -145,7 +145,7 @@ def structureSheafExtIsoHomologyCochain (K : KoszulChainData.{u, u, u} A φ)
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
             (quotient Rc (φ := φ))))
         (DerivedCategory.Q.obj (unitSingleComplex Rc)) n ≅
-      (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
         (unitSingleComplex Rc)).obj.homology n :=
   derivedSheafExtIsoHomologyCochain Rc K (unitSingleComplex Rc) n
 
@@ -155,16 +155,16 @@ Hom complex into a complex concentrated in degree zero, and the exterior powers 
 of rank `r` vanish in negative degrees and above `r`. -/
 theorem isZero_sheafHomComplex_unit_X_of_notMem_Icc (K : KoszulChainData.{u, u, u} A φ) {n : ℤ}
     (hn : n < 0 ∨ (r : ℤ) < n) :
-    IsZero ((RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
+    IsZero ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
       (unitSingleComplex Rc)).obj.X n) := by
-  refine IsZero.of_iso ?_ (RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
-    (SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)) n)
-  refine RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) ?_
+  refine IsZero.of_iso ?_ (AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K)
+    (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)) n)
+  refine AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) ?_
   change IsZero (K.chain.X (-(-n)))
   rw [neg_neg]
   rcases hn with hn | hn
   · exact K.isZero_chain_X_of_neg hn
-  · refine IsZero.of_iso (RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
+  · refine IsZero.of_iso (AlgebraicGeometry.RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
       (ULift.{u} (Fin r)) (Iso.refl _) n ?_) (eqToIso (K.chain_X n))
     simpa using hn
 
@@ -196,7 +196,7 @@ theorem isZero_derivedSheafExt_unit_of_notMem_Icc (K : KoszulChainData.{u, u, u}
       (DerivedCategory.Q.obj (unitSingleComplex Rc)) n) :=
   IsZero.of_iso
     (ShortComplex.isZero_homology_of_isZero_X₂
-      ((RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (unitSingleComplex Rc)).obj.sc n)
+      ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (unitSingleComplex Rc)).obj.sc n)
       (isZero_sheafHomComplex_unit_X_of_notMem_Icc Rc K hn))
     (structureSheafExtIsoHomologyCochain Rc K n)
 

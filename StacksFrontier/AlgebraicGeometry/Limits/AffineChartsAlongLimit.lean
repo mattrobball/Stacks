@@ -43,9 +43,11 @@ empty although every stage is a nonempty affine scheme.
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -54,18 +56,18 @@ universe u
 /-- **A finite affine cover subordinate to a morphism.** A quasi-compact scheme mapping to a
 scheme `X` is covered by finitely many affine opens, each contained in the inverse image of an
 affine open of `X`. -/
-theorem exists_finite_affineOpenCover_subordinate {Y X : Scheme.{u}} [CompactSpace Y]
+theorem exists_finite_affineOpenCover_subordinate {Y X : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     (p : Y ⟶ X) :
     ∃ (n : ℕ) (W : Fin n → X.Opens) (U : Fin n → Y.Opens),
-      (∀ j, IsAffineOpen (W j)) ∧ (∀ j, IsAffineOpen (U j)) ∧ iSup U = ⊤ ∧
+      (∀ j, AlgebraicGeometry.IsAffineOpen (W j)) ∧ (∀ j, AlgebraicGeometry.IsAffineOpen (U j)) ∧ iSup U = ⊤ ∧
         ∀ j, U j ≤ p ⁻¹ᵁ W j := by
   classical
   have hlocal (y : Y) : ∃ (W : X.affineOpens) (U : Y.affineOpens),
       y ∈ U.val ∧ U.val ≤ p ⁻¹ᵁ W.val := by
     obtain ⟨W, hW, hyW, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := X) (x := p.base y) (U := ⊤) (Set.mem_univ _)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := p.base y) (U := ⊤) (Set.mem_univ _)
     obtain ⟨U, hU, hyU, hUpre⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := p ⁻¹ᵁ W) hyW
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := p ⁻¹ᵁ W) hyW
     exact ⟨⟨W, hW⟩, ⟨U, hU⟩, hyU, hUpre⟩
   choose W₀ U₀ hmem hsub₀ using hlocal
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => ((U₀ y).val : Set Y))
@@ -80,21 +82,21 @@ theorem exists_finite_affineOpenCover_subordinate {Y X : Scheme.{u}} [CompactSpa
 an affine open `W` of a scheme and a morphism `f` into it from an affine scheme, conjugating `f`
 by the canonical identifications of both ends with spectra gives the spectrum of the map of rings
 of sections of `f`. -/
-theorem IsAffineOpen.isoSpec_inv_comp {X Y : Scheme.{u}} {W : X.Opens} (hW : IsAffineOpen W)
-    [IsAffine Y] (f : Y ⟶ W.toScheme) :
-    Y.isoSpec.inv ≫ f = Spec.map (W.topIso.inv ≫ f.appTop) ≫ hW.isoSpec.inv := by
-  have : IsAffine W.toScheme := hW
-  calc Y.isoSpec.inv ≫ f = Spec.map f.appTop ≫ W.toScheme.isoSpec.inv :=
-        (Scheme.isoSpec_inv_naturality f).symm
-    _ = Spec.map (W.topIso.inv ≫ f.appTop) ≫ hW.isoSpec.inv := by
-        change Spec.map f.appTop ≫ W.toScheme.isoSpec.inv =
-          Spec.map (W.topIso.inv ≫ f.appTop) ≫
-            (Scheme.Spec.mapIso W.topIso.symm.op).inv ≫ W.toScheme.isoSpec.inv
-        rw [Spec.map_comp,
-          show Spec.map W.topIso.inv = (Scheme.Spec.mapIso W.topIso.symm.op).hom from rfl,
+theorem IsAffineOpen.isoSpec_inv_comp {X Y : AlgebraicGeometry.Scheme.{u}} {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
+    [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ W.toScheme) :
+    Y.isoSpec.inv ≫ f = AlgebraicGeometry.Spec.map (W.topIso.inv ≫ f.appTop) ≫ hW.isoSpec.inv := by
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  calc Y.isoSpec.inv ≫ f = AlgebraicGeometry.Spec.map f.appTop ≫ W.toScheme.isoSpec.inv :=
+        (AlgebraicGeometry.Scheme.isoSpec_inv_naturality f).symm
+    _ = AlgebraicGeometry.Spec.map (W.topIso.inv ≫ f.appTop) ≫ hW.isoSpec.inv := by
+        change AlgebraicGeometry.Spec.map f.appTop ≫ W.toScheme.isoSpec.inv =
+          AlgebraicGeometry.Spec.map (W.topIso.inv ≫ f.appTop) ≫
+            (AlgebraicGeometry.Scheme.Spec.mapIso W.topIso.symm.op).inv ≫ W.toScheme.isoSpec.inv
+        rw [AlgebraicGeometry.Spec.map_comp,
+          show AlgebraicGeometry.Spec.map W.topIso.inv = (AlgebraicGeometry.Scheme.Spec.mapIso W.topIso.symm.op).hom from rfl,
           Category.assoc, Iso.hom_inv_id_assoc]
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
 
 /-- **Global sections of an affine chart on the limit are the colimit of those at the stages.**
 For an affine open `U` of a stage of a cofiltered inverse system of schemes with affine
@@ -103,11 +105,12 @@ schemes whose limit is the inverse image of `U` on the limit, so their rings of 
 form a filtered colimit. -/
 @[sga "4 VII 5.1" "partial"]
 noncomputable def isColimitΓMapCoconeOpensConeOp [IsCofiltered I]
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (i : I) {U : (D.obj i).Opens}
-    (hU : IsAffineOpen U) : IsColimit (Scheme.Γ.mapCocone (opensCone D c i U).op) :=
-  have (k : (Over i)ᵒᵖ) : IsAffine ((opensDiagram D i U).op.obj k).unop := hU.preimage _
-  isColimitOfPreserves Scheme.Γ (isLimitOpensCone D c hc i U).op
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] (i : I) {U : (D.obj i).Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone (AlgebraicGeometry.opensCone D c i U).op) :=
+  have (k : (Over i)ᵒᵖ) : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i U).op.obj k).unop := hU.preimage _
+  isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (AlgebraicGeometry.isLimitOpensCone D c hc i U).op
 
 end AlgebraicGeometry
 
 end
+end Stacks

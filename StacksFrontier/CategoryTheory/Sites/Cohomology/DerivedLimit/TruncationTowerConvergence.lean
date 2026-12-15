@@ -167,7 +167,7 @@ private def rightDerivedSingleIso
   have hI : I.cochainComplex.IsKInjective :=
     CochainComplex.isKInjective_of_injective I.cochainComplex 0
   have : IsIso (α.app K) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) hres).2
         DerivedCategory.Qh RF α I.cochainComplex hI
   let e : (DerivedCategory.singleFunctor A 0).obj M ≅ DerivedCategory.Qh.obj K :=
@@ -589,10 +589,10 @@ private noncomputable def moduleTotalDerivedHomologyPostcompIso
       Functor.whiskerRight αF (Hq ⋙ G) ≫
       (Functor.associator DerivedCategory.Qh R (Hq ⋙ G)).hom
   have hpt :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       S (Stacks.Injectives.exists_kInjective_resolution_of_grothendieck (C := A))
   have hptF :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       F (Stacks.Injectives.exists_kInjective_resolution_of_grothendieck (C := A))
   let t := R0.rightDerivedDesc α0 W T β
   have ht : ∀ Y : DerivedCategory A, IsIso (t.app Y) := by
@@ -936,11 +936,11 @@ private lemma mono_homology_projection_of_eventually_iso
   have : Epi (F.map ((DerivedCategory.homologyFunctor A (m - 1)).map
       (R.mapTriangle.obj T).mor₂)) := hep
   have hmono : Mono (H₁.map p) :=
-    _root_.mono_homology_eval_of_epi F (R.mapTriangle.obj T) (R.map_distinguished T hT) m
+    mono_homology_eval_of_epi F (R.mapTriangle.obj T) (R.map_distinguished T hT) m
   apply mono_projection_of_difference K p (comp_distTriang_mor_zero₁₂ T hT) H₁ N
   intro n hn
   have : IsIso (H₁.map (K.map (homOfLE hn).op)) :=
-    _root_.isIso_map_to_of_successive_isIso (K ⋙ H₁) N
+    isIso_map_to_of_successive_isIso (K ⋙ H₁) N
     (hiso _ (by omega) (by omega)) n hn
   infer_instance
 
@@ -1198,7 +1198,7 @@ private lemma isIso_rightDerived_truncGEPlusMap
   let α := F.rightDerivedFunctorPlusUnith
   let := Functor.IsRightDerivedFunctor.commShift R α (HomotopyCategory.Plus.quasiIso A) ℤ
   let : R.IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F R α
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F R α
   obtain ⟨f, d, hT⟩ := exists_successive_truncation_triangle E a
   let S := (DerivedCategory.Plus.singleFunctor A a).obj
     ((DerivedCategory.homologyFunctor A a).obj E)

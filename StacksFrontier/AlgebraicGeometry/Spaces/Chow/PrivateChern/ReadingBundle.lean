@@ -34,23 +34,25 @@ bundle of `ℰ` is glued; over an arbitrary scheme over `X` they describe its ba
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The scheme morphism underlying a morphism of the big fppf site, in the spelling of the
 associated big étale site, between the schemes underlying its source and target. -/
 abbrev siteSchemeHom {T' T : BigFppfOver B S hS} (g : T' ⟶ T) :
     (BigFppfOver.toScheme B S hS).obj T' ⟶ (BigFppfOver.toScheme B S hS).obj T :=
-  _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left
+  AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 include hE
 
 /-- The reading `ℰ_ψ` of `ℰ` on a scheme `T` over `X` is quasi-coherent. -/
@@ -60,7 +62,7 @@ instance instIsQuasicoherentSchemeReading {T : BigFppfOver B S hS}
 
 /-- **The projective bundle `𝐏(ℰ_ψ)`** of the reading of `ℰ` on a scheme `T` over `X`. -/
 abbrev readingBundle {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ X) :
-    Scheme.{u} :=
+    AlgebraicGeometry.Scheme.{u} :=
   Stacks.RelativeProj.projectiveBundle ((BigFppfOver.toScheme B S hS).obj T) (schemeReading E ψ)
 
 /-- Its projection to `T`. -/
@@ -210,3 +212,4 @@ end Site
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

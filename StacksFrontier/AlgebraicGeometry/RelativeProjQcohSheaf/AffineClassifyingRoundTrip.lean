@@ -97,7 +97,7 @@ irrelevance.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (VeroneseSections)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenUniversalTriple (universalVeroneseSections

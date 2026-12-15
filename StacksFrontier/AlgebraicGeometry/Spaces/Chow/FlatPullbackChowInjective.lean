@@ -28,13 +28,15 @@ with operations on `CH_*(Y)` descends from `Y` to `X`.
 * [Stacks Project, Tag 0EQB](https://stacks.math.columbia.edu/tag/0EQB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X Y : D.Ambient}
 
@@ -94,3 +96,4 @@ theorem flatPullbackChow_injective (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

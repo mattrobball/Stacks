@@ -94,7 +94,7 @@ open CategoryTheory Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace Stacks.Adjunction
 
@@ -113,67 +113,67 @@ end Stacks.Adjunction
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The composite chart functor -/
 
 section Continuity
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Base change of charts followed by postcomposition is continuous.**  For an étale
 representable morphism `g : X ⟶ Y` of algebraic spaces the composite `V ↦ (V ×_Y X : Y_étale)`
 of the functors of Stacks 03G2, part (4) and Stacks 03LP is a continuous functor of the small
 étale site of `Y` to itself, being a composite of two continuous functors. -/
-theorem isContinuous_smallBaseChange_comp_smallEtalePostcomp (g : X ⟶ Y)
-    (hg : IsEtale B S hS g.hom) (hrep : yoneda.relativelyRepresentable g.hom) :
-    (smallBaseChange B S hS g hrep ⋙ smallEtalePostcomp B S hS g hg).IsContinuous
-      (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Y.obj) :=
-  Functor.isContinuous_comp _ _ _ (SmallEtale.topology B S hS X.obj) _
+theorem _root_.Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange_comp_smallEtalePostcomp (g : X ⟶ Y)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (hrep : yoneda.relativelyRepresentable g.hom) :
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrep ⋙ Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) :=
+  Functor.isContinuous_comp _ _ _ (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) _
 
 end Continuity
 
-attribute [local instance] isContinuous_smallBaseChange_comp_smallEtalePostcomp
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange_comp_smallEtalePostcomp
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (het : IsEtale B S hS f.hom)
-  (hsep : IsSeparated B S hS f.hom)
-  (M : Modules.{u, u} B S hS (selfFibreSquare B S hS f).obj (selfFibreSquare B S hS f).property)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (het : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+  (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f.hom)
+  (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).property)
 
 /-- **The structure map of the composite chart functor at the diagonal:** restriction of regular
 functions along the cartesian projection `V ×_{X ×_Y X} X ⟶ V`, which is the counit of
 `AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction`. -/
-noncomputable def diagonalChartSharp :
-    smallEtaleRingSheaf B S hS (selfFibreSquare B S hS f).obj (selfFibreSquare B S hS f).property ⟶
-      ((smallBaseChange B S hS (selfFibreDiagonal B S hS f)
-              (relativelyRepresentable_selfFibreDiagonal B S hS f hsep) ⋙
-            smallEtalePostcomp B S hS (selfFibreDiagonal B S hS f)
-              (isEtale_selfFibreDiagonal B S hS f het)).sheafPushforwardContinuous RingCat.{u}
-          (SmallEtale.topology B S hS (selfFibreSquare B S hS f).obj)
-          (SmallEtale.topology B S hS (selfFibreSquare B S hS f).obj)).obj
-        (smallEtaleRingSheaf B S hS (selfFibreSquare B S hS f).obj
-          (selfFibreSquare B S hS f).property) where
-  hom := Functor.whiskerRight (NatTrans.op (smallEtalePostcompBaseChangeAdjunction B S hS
-      (selfFibreDiagonal B S hS f) (isEtale_selfFibreDiagonal B S hS f het)
-      (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).counit)
-    (smallEtaleRingSheaf B S hS (selfFibreSquare B S hS f).obj
-      (selfFibreSquare B S hS f).property).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.diagonalChartSharp :
+    Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).property ⟶
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep) ⋙
+            Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+              (Stacks.AlgebraicGeometry.Space.isEtale_selfFibreDiagonal B S hS f het)).sheafPushforwardContinuous RingCat.{u}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj)).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj
+          (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).property) where
+  hom := Functor.whiskerRight (NatTrans.op (Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS
+      (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f) (Stacks.AlgebraicGeometry.Space.isEtale_selfFibreDiagonal B S hS f het)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).counit)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj
+      (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).property).obj
 
 /-- **The two structure maps of the double restriction compose to the structure map of the
 composite chart functor.**  This is `AlgebraicGeometry.Space.smallBaseChangeSharp_counit`, read
 at the diagonal and as an equation of morphisms of sheaves of rings. -/
-theorem smallBaseChangeSharp_comp_etaleRestrictionRingMap :
-    smallBaseChangeSharp B S hS (selfFibreDiagonal B S hS f)
-          (relativelyRepresentable_selfFibreDiagonal B S hS f hsep) ≫
-        ((smallBaseChange B S hS (selfFibreDiagonal B S hS f)
-            (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).sheafPushforwardContinuous
-          RingCat.{u} (SmallEtale.topology B S hS (selfFibreSquare B S hS f).obj)
-            (SmallEtale.topology B S hS X.obj)).map
-          (etaleRestrictionSharp B S hS (selfFibreDiagonal B S hS f)
-            (isEtale_selfFibreDiagonal B S hS f het)) =
-      diagonalChartSharp B S hS f het hsep :=
-  Sheaf.hom_ext (smallBaseChangeSharp_counit B S hS (selfFibreDiagonal B S hS f)
-    (isEtale_selfFibreDiagonal B S hS f het)
-    (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_comp_etaleRestrictionRingMap :
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).sheafPushforwardContinuous
+          RingCat.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.selfFibreSquare B S hS f).obj)
+            (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map
+          (Stacks.AlgebraicGeometry.Space.etaleRestrictionSharp B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+            (Stacks.AlgebraicGeometry.Space.isEtale_selfFibreDiagonal B S hS f het)) =
+      Stacks.AlgebraicGeometry.Space.diagonalChartSharp B S hS f het hsep :=
+  Sheaf.hom_ext (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_counit B S hS (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+    (Stacks.AlgebraicGeometry.Space.isEtale_selfFibreDiagonal B S hS f het)
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep)).symm
 
 /-- **`Δ_*^{bc}Δ^*_{ét}` is the restriction along the composite chart functor.**  Restriction of
 modules along the diagonal is `SheafOfModules.pushforward` for the identity structure map and
@@ -185,22 +185,22 @@ structure map (`SheafOfModules.pushforwardComp`), which is
 
 Both isomorphisms are the identity on sections; the point of the identification is that it
 replaces two successive restrictions of scalars by one, see the implementation notes. -/
-noncomputable def diagonalPushforwardRestrictIso :
-    SheafOfModules.pushforward.{u} (etaleRestrictionSharp B S hS
-          (selfFibreDiagonal B S hS f) (isEtale_selfFibreDiagonal B S hS f het)) ⋙
-        SheafOfModules.pushforward.{u} (smallBaseChangeSharp B S hS
-          (selfFibreDiagonal B S hS f)
-          (relativelyRepresentable_selfFibreDiagonal B S hS f hsep)) ≅
-      SheafOfModules.pushforward.{u} (diagonalChartSharp B S hS f het hsep) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIso :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.etaleRestrictionSharp B S hS
+          (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f) (Stacks.AlgebraicGeometry.Space.isEtale_selfFibreDiagonal B S hS f het)) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS
+          (Stacks.AlgebraicGeometry.Space.selfFibreDiagonal B S hS f)
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_selfFibreDiagonal B S hS f hsep)) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.diagonalChartSharp B S hS f het hsep) :=
   SheafOfModules.pushforwardComp _ _ ≪≫
     SheafOfModules.pushforwardCongr
-      (smallBaseChangeSharp_comp_etaleRestrictionRingMap B S hS f het hsep)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_comp_etaleRestrictionRingMap B S hS f het hsep)
 
 /-- `Δ_*Δ^*ℳ`, read as the restriction of `ℳ` along the composite chart functor. -/
-noncomputable def diagonalPushforwardRestrictIsoApp :
-    diagonalPushforwardRestrict B S hS f het hsep M ≅
-      (SheafOfModules.pushforward.{u} (diagonalChartSharp B S hS f het hsep)).obj M :=
-  (diagonalPushforwardRestrictIso B S hS f het hsep).app M
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIsoApp :
+    Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrict B S hS f het hsep M ≅
+      (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.diagonalChartSharp B S hS f het hsep)).obj M :=
+  (Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIso B S hS f het hsep).app M
 
 /-! ### Extension by zero splits the unit -/
 
@@ -210,13 +210,13 @@ functor.**  Over an étale chart `V` of `X ×_Y X` this is
 the cartesian projection, and extension by zero is a section of that restriction.  Both sides of
 the equation are typed over the single ring map `𝒪(V) ⟶ 𝒪(V ×_{X ×_Y X} X)`, which is what makes
 the identification cheap; see the implementation notes. -/
-theorem diagonalExtendByZeroHom_comp_unit_chart :
-    (diagonalPushforwardRestrictIsoApp B S hS f het hsep M).inv ≫
-      (diagonalExtendByZeroHom B S hS f het hsep M ≫
-        ((diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M ≫
-          (diagonalPushforwardRestrictIsoApp B S hS f het hsep M).hom)) = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom_comp_unit_chart :
+    (Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIsoApp B S hS f het hsep M).inv ≫
+      (Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom B S hS f het hsep M ≫
+        ((Stacks.AlgebraicGeometry.Space.diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M ≫
+          (Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIsoApp B S hS f het hsep M).hom)) = 𝟙 _ := by
   ext V x
-  exact diagonalExtendByZero_res B S hS f het hsep M V.unop _
+  exact Stacks.AlgebraicGeometry.Space.diagonalExtendByZero_res B S hS f het hsep M V.unop _
 
 /-- **Extension by zero across the diagonal splits the unit `ℳ ⟶ Δ_*Δ^*ℳ`.**  This is the
 identity that Stacks 0HAP needs: composed with the unit of
@@ -226,19 +226,19 @@ identity that Stacks 0HAP needs: composed with the unit of
 The content is `AlgebraicGeometry.Space.diagonalExtendByZeroHom_comp_unit_chart`; what is done
 here is to cancel the identification of the double restriction with the single one, which is an
 isomorphism. -/
-theorem diagonalExtendByZeroHom_comp_unit :
-    diagonalExtendByZeroHom B S hS f het hsep M ≫
-      (diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom_comp_unit :
+    Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom B S hS f het hsep M ≫
+      (Stacks.AlgebraicGeometry.Space.diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M = 𝟙 _ := by
   refine Stacks.Adjunction.eq_id_of_comp_iso
-    (diagonalPushforwardRestrictIsoApp B S hS f het hsep M) _ _ ?_
-  exact diagonalExtendByZeroHom_comp_unit_chart B S hS f het hsep M
+    (Stacks.AlgebraicGeometry.Space.diagonalPushforwardRestrictIsoApp B S hS f het hsep M) _ _ ?_
+  exact Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom_comp_unit_chart B S hS f het hsep M
 
 /-- **The unit `ℳ ⟶ Δ_*Δ^*ℳ` of the chart-level adjunction at the diagonal of a separated étale
 morphism is a split epimorphism**, split by extension by zero across the diagonal. -/
-noncomputable def splitEpiDiagonalChartUnit :
-    SplitEpi ((diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M) where
-  section_ := diagonalExtendByZeroHom B S hS f het hsep M
-  id := diagonalExtendByZeroHom_comp_unit B S hS f het hsep M
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.splitEpiDiagonalChartUnit :
+    SplitEpi ((Stacks.AlgebraicGeometry.Space.diagonalSmallBaseChangeAdjunction B S hS f het hsep).unit.app M) where
+  section_ := Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom B S hS f het hsep M
+  id := Stacks.AlgebraicGeometry.Space.diagonalExtendByZeroHom_comp_unit B S hS f het hsep M
 
 /-! ### Stacks 0HAP -/
 
@@ -254,10 +254,10 @@ clopen diagonal.
 Stacks 0HAP assumes `f` quasi-compact and `ℱ` quasi-coherent; neither hypothesis is used here,
 see the implementation notes. -/
 @[stacks 0HAP]
-noncomputable def counitSplitEpiOfSeparatedEtale (F : Modules.{u, u} B S hS X.obj X.property) :
-    SplitEpi ((modulePullbackAdjunction B S hS f).counit.app F) :=
-  counitSplitEpiOfSplitEpiChartUnit B S hS f het hsep F
-    (splitEpiDiagonalChartUnit B S hS f het hsep _)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.counitSplitEpiOfSeparatedEtale (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    SplitEpi ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).counit.app F) :=
+  Stacks.AlgebraicGeometry.Space.counitSplitEpiOfSplitEpiChartUnit B S hS f het hsep F
+    (Stacks.AlgebraicGeometry.Space.splitEpiDiagonalChartUnit B S hS f het hsep _)
 
 end AlgebraicGeometry.Space
 

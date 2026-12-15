@@ -47,7 +47,7 @@ trace of the pullback `π̄^*` on `RΓ(Y_k̄, N)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u r
 
@@ -189,7 +189,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_constant_eq_selfM
           (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)
           (etaleModuleConstantComplex Λ kbar N))) := by
   rw [frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
-  refine Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso
+  refine CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -214,7 +214,7 @@ omit [Finite Λ] [Fintype k] in
 `RΓ(Spec k̄, Rf_*(f^{-1} N_{k̄}))`. -/
 theorem isPerfect_selfMapCohomology_constant_of_ofProper
     (hX : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      (compactSupportFrobeniusCohomology.{u, 0} Λ f (CompactificationOf.ofProper f) kbar
+      (compactSupportFrobeniusCohomology.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         (etaleModuleConstantComplexOver Λ (Over.mk f) N)))) :
     StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
       (selfMapCohomology.{u, 0} Λ (pullback.snd f (specAlgebraMap k kbar))
@@ -234,12 +234,12 @@ constant complex `N_X`,
 where on the right `π̄ = π_X × id` acts by pullback. -/
 theorem canonicalCompactSupportLefschetzNumber_ofProper_constant_eq_selfMap
     (hX : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      (compactSupportFrobeniusCohomology.{u, 0} Λ f (CompactificationOf.ofProper f) kbar
+      (compactSupportFrobeniusCohomology.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         (etaleModuleConstantComplexOver Λ (Over.mk f) N))))
     (h₂ : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
       (selfMapCohomology.{u, 0} Λ (pullback.snd f (specAlgebraMap k kbar))
         (etaleModuleConstantComplex Λ kbar N)))) :
-    canonicalCompactSupportLefschetzNumber.{u, 0} Λ f (CompactificationOf.ofProper f) kbar p q
+    canonicalCompactSupportLefschetzNumber.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q
         hcard (etaleModuleConstantComplexOver Λ (Over.mk f) N) hX =
       perfectDerivedTrace Λ ⟨_, h₂⟩ (DerivedCategory.Plus.ι.map
         (selfMapCohomologyEndo.{u, 0} Λ (pullback.snd f (specAlgebraMap k kbar))

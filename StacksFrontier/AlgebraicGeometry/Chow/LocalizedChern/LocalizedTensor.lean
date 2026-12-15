@@ -159,8 +159,8 @@ theorem modificationInfinityPowerSum_derivedTensor (p : ℕ) :
         (mem_range_reducedUnion_of_notMem_range_pullbackFst f b z₁ z₂ t₁ t₂ hT₁ hT₂)
         (hasDefinedChernClasses_derivedTensor hQ₁ hQ₂) p
         (isZero_derivedPullback_reducedUnion_derivedTensor f b t₁ t₂ hQp₁ hQp₂ hzero₁ hzero₂) =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (modificationInfinityMul C f b z₁ z₂
             (modificationInfinityPowerSum C f b z₁ t₁ hT₁ hQ₁ q.val.1 hzero₁)
             (modificationInfinityPowerSum C f b z₂ t₂ hT₂ hQ₂ q.val.2 hzero₂)) := by
@@ -170,9 +170,9 @@ theorem modificationInfinityPowerSum_derivedTensor (p : ℕ) :
   have hQ := hasDefinedChernClasses_derivedTensor hQ₁ hQ₂
   have hsι : ι ≫ (modificationProjection f b ≫ f) = π ≫ f := (Category.assoc _ _ _).symm
   have hD : perfectPowerSumComponent C (iW ≫ π ≫ f) ((hQ.derivedPullback ι).derivedPullback iW) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
         bivariantClassDegreeCongr C _ _ _ (𝟙 _) (Category.id_comp _)
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           ((TotalChowClass.res iW rfl (perfectPowerSum C (π ≫ f) (hQ₁.derivedPullback ι) q.val.1)
               q.val.1).mulId C (iW ≫ π ≫ f)
             (TotalChowClass.res iW rfl (perfectPowerSum C (π ≫ f) (hQ₂.derivedPullback ι) q.val.2)
@@ -187,7 +187,7 @@ theorem modificationInfinityPowerSum_derivedTensor (p : ℕ) :
       res_perfectPowerSum_derivedPullback C _ hQ₁ ι hsι (hQ₁.derivedPullback ι),
       res_perfectPowerSum_derivedPullback C _ hQ₂ ι hsι (hQ₂.derivedPullback ι), map_mul,
       ((isHomogeneous_perfectPowerSum C (π ≫ f) (hQ₁.derivedPullback ι) q.val.1).res iW
-        rfl).mul_apply _ (mem_antidiagonal.1 q.property)]
+        rfl).mul_apply _ (HasAntidiagonal.mem_antidiagonal.1 q.property)]
   refine IsClosedCoverExtension.eq (range_union_range_pullbackFst_eq_univ _ _
       (mem_range_reducedUnion_of_notMem_range_pullbackFst f b z₁ z₂ t₁ t₂ hT₁ hT₂))
     (isClosedCoverExtension_closedCoverPowerSum C (π ≫ f) _ iW _ rfl _ _ _ _) ?_
@@ -196,7 +196,7 @@ theorem modificationInfinityPowerSum_derivedTensor (p : ℕ) :
   refine IsClosedCoverExtension.zsmul C (π ≫ f) _ iW ?_ _
   refine IsClosedCoverExtension.bivariantClassDegreeCongr C (π ≫ f) _ iW _ ?_
   have hd := fun {Z : Scheme.{u}} (z : Z ⟶ X) [IsClosedImmersion z] {Q : DerivedCategory W.Modules}
-      (hQ' : HasDefinedChernClasses Q) (k : ℕ) (w : _ ⟶ pullback π z)
+      (hQ' : HasDefinedChernClasses Q) (k : ℕ) (w : _ ⟶ Limits.pullback π z)
       [LocallyOfFiniteType w] (hw : w ≫ pullback.fst π z = iW) ↦
     res_perfectPowerSum_derivedPullback C (π ≫ f) (hQ'.derivedPullback ι) (pullback.fst π z) rfl
       ((hQ'.derivedPullback ι).derivedPullback _) k ▸
@@ -245,8 +245,8 @@ theorem modificationPowerSum_derivedTensor
         (hasDefinedChernClasses_derivedTensor hQ₁ hQ₂) p
         (mem_range_reducedUnion_of_notMem_range_pullbackFst f b z₁ z₂ t₁ t₂ hT₁ hT₂)
         (isZero_derivedPullback_reducedUnion_derivedTensor f b t₁ t₂ hQp₁ hQp₂ hzero₁ hzero₂) =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C f z₁ z₂ (IsPullback.of_hasPullback z₁ z₂)
             (pullback.fst z₁ z₂ ≫ z₁) pullback.condition.symm
             (modificationPowerSum C f b hA z₁ t₁ hQ₁ q.val.1 hT₁ hzero₁)

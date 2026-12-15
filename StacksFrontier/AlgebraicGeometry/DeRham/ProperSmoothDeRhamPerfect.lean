@@ -21,14 +21,15 @@ for the de Rham complex. It is deduced from the perfectness of the `Rf_*Ω^p_{X/
 stupid filtration.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+open _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.DeRhamDirectImage
 
 universe u
@@ -266,3 +267,5 @@ theorem isPerfect_derivedPushforward_deRhamComplex [IsProper f] [Smooth f] :
 end
 
 end AlgebraicGeometry.ProperSmoothDeRham
+end
+end Stacks

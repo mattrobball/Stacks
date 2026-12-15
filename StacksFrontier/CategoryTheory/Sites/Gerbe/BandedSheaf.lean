@@ -101,12 +101,14 @@ property applies to it verbatim.
 * [Stacks 0CJY](https://stacks.math.columbia.edu/tag/0CJY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory.Gerbe
+open scoped _root_.CategoryTheory
 
-open CategoryTheory Opposite CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory Opposite _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -212,13 +214,13 @@ private instance : Monoid (Band p V) where
 
 section Inv
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- Every value of a band section is invertible: it lies over an identity, and the fibres of a
 category fibred in groupoids are groupoids. -/
 private lemma isIso_hom (a : Band p V) (x : 𝒮) (h : p.obj x ⟶ V) : IsIso (a.hom x h) :=
-  isIso_of_isHomLift_id p hp _ (a.isHomLift rfl h)
+  Functor.isIso_of_isHomLift_id p hp _ (a.isHomLift rfl h)
 
 /-- The pointwise inverse of a value of a band section. -/
 private noncomputable def invHom (a : Band p V) (x : 𝒮) (h : p.obj x ⟶ V) : x ⟶ x :=
@@ -287,7 +289,7 @@ private lemma mul_comm (a b : Band p V) : a * b = b * a := by
 
 /-- The group of band sections over `V` is commutative when the endomorphisms of the objects of the
 fibres are. -/
-@[instance_reducible] private noncomputable def commGroup (hp : p.IsFiberedInGroupoids) :
+@[instance_reducible] private noncomputable def commGroup (hp : (Functor.IsFiberedInGroupoids p)) :
     CommGroup (Band p V) :=
   { group hp with mul_comm := mul_comm habel }
 
@@ -362,11 +364,11 @@ band section at `z` is its value at the chosen pullback of `z` along `k`. This i
 sheaf property of `Mor(z, z)` be applied to a band section. -/
 private lemma pullbackFiberHom_fiberHom [p.IsFibered] (a : Band p V) {W Z : 𝒞} (z : p.Fiber W)
     (h : W ⟶ V) (k : Z ⟶ W) :
-    pullbackFiberHom (a.fiberHom z h) k = a.fiberHom (pullbackFiber p z k) (k ≫ h) := by
-  refine (pullbackFiberHom_uniq (a.fiberHom z h) k _ ?_).symm
+    Functor.pullbackFiberHom (a.fiberHom z h) k = a.fiberHom (Functor.pullbackFiber p z k) (k ≫ h) := by
+  refine (Functor.pullbackFiberHom_uniq (a.fiberHom z h) k _ ?_).symm
   simp only [fiberInclusion_map_fiberHom]
   refine a.natural _ _ (IsPreFibered.pullbackMap z.property k) ?_
-  exact map_comp_eqToHom k _ inferInstance (pullbackFiber p z k).property z.property h
+  exact map_comp_eqToHom k _ inferInstance (Functor.pullbackFiber p z k).property z.property h
 
 /-- **Clause (1) of Stacks 0CJY**: the comparison is multiplicative. -/
 private lemma fiberHom_mul (a b : Band p V) {W : 𝒞} (z : p.Fiber W) (h : W ⟶ V) :
@@ -381,31 +383,31 @@ private lemma fiberHom_conj (a : Band p V) {W : 𝒞} {z z' : p.Fiber W} (e : z 
 
 /-- Base change preserves being an isomorphism. -/
 private lemma isIso_pullbackFiberHom [p.IsFibered] {W : 𝒞} {z z' : p.Fiber W} (φ : z ⟶ z')
-    [IsIso φ] {Z : 𝒞} (b : Z ⟶ W) : IsIso (pullbackFiberHom φ b) :=
-  ⟨pullbackFiberHom (CategoryTheory.inv φ) b, by
-    rw [← pullbackFiberHom_comp, IsIso.hom_inv_id, pullbackFiberHom_id], by
-    rw [← pullbackFiberHom_comp, IsIso.inv_hom_id, pullbackFiberHom_id]⟩
+    [IsIso φ] {Z : 𝒞} (b : Z ⟶ W) : IsIso (Functor.pullbackFiberHom φ b) :=
+  ⟨Functor.pullbackFiberHom (CategoryTheory.inv φ) b, by
+    rw [← Functor.pullbackFiberHom_comp, IsIso.hom_inv_id, Functor.pullbackFiberHom_id], by
+    rw [← Functor.pullbackFiberHom_comp, IsIso.inv_hom_id, Functor.pullbackFiberHom_id]⟩
 
 /-- The base change of the inverse is the inverse of the base change. -/
 private lemma pullbackFiberHom_inv [p.IsFibered] {W : 𝒞} {z z' : p.Fiber W} (φ : z ⟶ z') [IsIso φ]
     {Z : 𝒞} (b : Z ⟶ W) :
     have := isIso_pullbackFiberHom φ b
-    pullbackFiberHom (CategoryTheory.inv φ) b = CategoryTheory.inv (pullbackFiberHom φ b) := by
+    Functor.pullbackFiberHom (CategoryTheory.inv φ) b = CategoryTheory.inv (Functor.pullbackFiberHom φ b) := by
   have := isIso_pullbackFiberHom φ b
   refine (IsIso.inv_eq_of_hom_inv_id ?_).symm
-  rw [← pullbackFiberHom_comp, IsIso.hom_inv_id, pullbackFiberHom_id]
+  rw [← Functor.pullbackFiberHom_comp, IsIso.hom_inv_id, Functor.pullbackFiberHom_id]
 
 /-- **Clause (2) of Stacks 0CJY**: for a morphism `φ : x ⟶ y` of the fibre over `U` and an object
 `g` of `𝒞/U`, the comparison at `y` on sections over `g` is the comparison at `x` conjugated by the
 base change of `φ` along `g`. -/
 private lemma fiberHom_pullbackFiber_conj [p.IsFibered] {U : 𝒞} {x y : p.Fiber U} (φ : x ⟶ y)
     [IsIso φ] (g : Over U) (a : Band p g.left) :
-    a.fiberHom (pullbackFiber p y g.hom) (𝟙 g.left) =
-      pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-        a.fiberHom (pullbackFiber p x g.hom) (𝟙 g.left) ≫ pullbackFiberHom φ g.hom := by
+    a.fiberHom (Functor.pullbackFiber p y g.hom) (𝟙 g.left) =
+      Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+        a.fiberHom (Functor.pullbackFiber p x g.hom) (𝟙 g.left) ≫ Functor.pullbackFiberHom φ g.hom := by
   have := isIso_pullbackFiberHom φ g.hom
   rw [pullbackFiberHom_inv φ g.hom]
-  exact a.fiberHom_conj (pullbackFiberHom φ g.hom) (𝟙 g.left)
+  exact a.fiberHom_conj (Functor.pullbackFiberHom φ g.hom) (𝟙 g.left)
 
 /-- **The comparisons of Stacks 0CJY agree over varying base object.** The comparison attached to
 `y` over `U`, read on sections over `g : Over U`, is the comparison attached to the chosen pullback
@@ -417,18 +419,18 @@ that section at the isomorphism `Functor.pullbackFiberIdIso`. This is the compat
 local comparisons "over varying `U`" that the source's proof of Stacks 0CJY leaves out. -/
 private lemma fiberHom_pullbackFiber_base [p.IsFibered] {U : 𝒞} (y : p.Fiber U) (g : Over U)
     (a : Band p g.left) :
-    a.fiberHom (pullbackFiber p y g.hom) (𝟙 g.left) =
-      (pullbackFiberIdIso (pullbackFiber p y g.hom)).inv ≫
-        a.fiberHom (pullbackFiber p (pullbackFiber p y g.hom) (𝟙 g.left)) (𝟙 g.left) ≫
-          (pullbackFiberIdIso (pullbackFiber p y g.hom)).hom := by
-  have h := a.fiberHom_conj (pullbackFiberIdIso (pullbackFiber p y g.hom)).hom (𝟙 g.left)
+    a.fiberHom (Functor.pullbackFiber p y g.hom) (𝟙 g.left) =
+      (Functor.pullbackFiberIdIso (Functor.pullbackFiber p y g.hom)).inv ≫
+        a.fiberHom (Functor.pullbackFiber p (Functor.pullbackFiber p y g.hom) (𝟙 g.left)) (𝟙 g.left) ≫
+          (Functor.pullbackFiberIdIso (Functor.pullbackFiber p y g.hom)).hom := by
+  have h := a.fiberHom_conj (Functor.pullbackFiberIdIso (Functor.pullbackFiber p y g.hom)).hom (𝟙 g.left)
   rwa [IsIso.Iso.inv_hom] at h
 
 /-! ### Rigidity: a band section is determined by one of its values -/
 
 section Rigidity
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- Two band sections agreeing at `w` agree at the source of every morphism into `w`: every
@@ -456,14 +458,14 @@ end Rigidity
 
 section Injective
 
-variable [p.IsFibered] (hp : p.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞}
+variable [p.IsFibered] (hp : (Functor.IsFiberedInGroupoids p)) {J : GrothendieckTopology 𝒞}
 
 include hp in
 /-- **A band section over `V` is determined by its value at a single object of the fibre over
 `V`**, so the comparison of Stacks 0CJY is injective on sections. Locally on `𝒞` every object over
 `V` is isomorphic to a restriction of the given one — this is local connectedness — and a morphism
 of a fibre is determined by its base changes along a covering because `Mor` is a sheaf. -/
-private theorem eq_of_fiberHom_eq (hst : p.IsStack J) (hlc : p.LocallyConnected J) {V : 𝒞}
+private theorem eq_of_fiberHom_eq (hst : (Functor.IsStack p J)) (hlc : (Functor.LocallyConnected p J)) {V : 𝒞}
     (x : p.Fiber V) {a b : Band p V} (hab : a.fiberHom x (𝟙 V) = b.fiberHom x (𝟙 V)) : a = b := by
   have habh : a.hom x.val (eqToHom x.property ≫ 𝟙 V) = b.hom x.val (eqToHom x.property ≫ 𝟙 V) :=
     congrArg Fiber.fiberInclusion.map hab
@@ -471,16 +473,16 @@ private theorem eq_of_fiberHom_eq (hst : p.IsStack J) (hlc : p.LocallyConnected 
   -- Agreement propagates to the chosen restriction of `x` along `hz`.
   have hA := hom_eq_of_hom_eq_base hp (IsPreFibered.pullbackMap x.property
       hz) hz inferInstance x.property
-    (pullbackFiber p x hz).property (𝟙 V) habh
+    (Functor.pullbackFiber p x hz).property (𝟙 V) habh
   -- It suffices to prove the goal in the fibre over `p.obj z`.
   rw [hom_eq_fiberInclusion_map_fiberHom a, hom_eq_fiberInclusion_map_fiberHom b]
   refine congrArg _ ?_
-  obtain ⟨S, hS, hiso⟩ := hlc z (pullbackFiber p x hz).val rfl (pullbackFiber p x hz).property
-  refine eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) hS ?_
+  obtain ⟨S, hS, hiso⟩ := hlc z (Functor.pullbackFiber p x hz).val rfl (Functor.pullbackFiber p x hz).property
+  refine Functor.eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) hS ?_
   intro W' k hk
   obtain ⟨z₁, y₁, ξ, υ, e, hξ, hυ, he⟩ := hiso k hk
   -- Down to `y₁` along `υ`, across to `z₁` along `e`, and then to the chosen restriction of `z`.
-  have hB := hom_eq_of_hom_eq_base hp υ k hυ (pullbackFiber p x hz).property
+  have hB := hom_eq_of_hom_eq_base hp υ k hυ (Functor.pullbackFiber p x hz).property
     (IsHomLift.domain_eq p k υ) (hz ≫ 𝟙 V) hA
   have hC := hom_eq_of_hom_eq_base hp e.hom (𝟙 W') he (IsHomLift.domain_eq p k υ)
     (IsHomLift.domain_eq p (𝟙 W') e.hom) (k ≫ hz ≫ 𝟙 V) hB
@@ -490,7 +492,7 @@ private theorem eq_of_fiberHom_eq (hst : p.IsStack J) (hlc : p.LocallyConnected 
     (IsStronglyCartesian.map p k ξ (g := 𝟙 W') (f' := k) (Category.id_comp k).symm
       (IsPreFibered.pullbackMap (Fiber.mk (rfl : p.obj z = p.obj z)).property k))
     (𝟙 W') inferInstance (IsHomLift.domain_eq p (𝟙 W') e.hom)
-    (pullbackFiber p (Fiber.mk (rfl : p.obj z = p.obj z)) k).property (k ≫ hz ≫ 𝟙 V) hC
+    (Functor.pullbackFiber p (Fiber.mk (rfl : p.obj z = p.obj z)) k).property (k ≫ hz ≫ 𝟙 V) hC
   rw [pullbackFiberHom_fiberHom, pullbackFiberHom_fiberHom]
   refine Fiber.hom_ext ?_
   simp only [fiberInclusion_map_fiberHom]
@@ -556,23 +558,23 @@ variable {p : 𝒮 ⥤ 𝒞} [p.IsFibered] {J : GrothendieckTopology 𝒞} {V : 
 /-- **Two band sections whose values in the fibres agree locally agree.** The values of a band
 section at the chosen restrictions of `z` are the base changes of its value at `z`, so this is the
 separatedness half of condition (2) of Stacks 026F for `Mor(z, z)`. -/
-private lemma fiberHom_eq_of_locally (hst : p.IsStack J) {a b : Band p V} {W : 𝒞} (z : p.Fiber W)
+private lemma fiberHom_eq_of_locally (hst : (Functor.IsStack p J)) {a b : Band p V} {W : 𝒞} (z : p.Fiber W)
     (h : W ⟶ V) {R : Sieve W} (hR : R ∈ J W)
     (hab : ∀ ⦃W' : 𝒞⦄ (f : W' ⟶ W), R.arrows f →
-      a.fiberHom (pullbackFiber p z f) (f ≫ h) = b.fiberHom (pullbackFiber p z f) (f ≫ h)) :
+      a.fiberHom (Functor.pullbackFiber p z f) (f ≫ h) = b.fiberHom (Functor.pullbackFiber p z f) (f ≫ h)) :
     a.fiberHom z h = b.fiberHom z h := by
-  refine eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) hR ?_
+  refine Functor.eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) hR ?_
   intro W' f hf
   rw [pullbackFiberHom_fiberHom, pullbackFiberHom_fiberHom]
   exact hab f hf
 
 /-- **A band section is determined by its restrictions to a covering sieve.** -/
-private lemma eq_of_restrict_eq (hst : p.IsStack J) {S : Sieve V} (hS : S ∈ J V) {a b : Band p V}
+private lemma eq_of_restrict_eq (hst : (Functor.IsStack p J)) {S : Sieve V} (hS : S ∈ J V) {a b : Band p V}
     (h : ∀ ⦃W : 𝒞⦄ (f : W ⟶ V) (_ : S.arrows f), a.restrict f = b.restrict f) : a = b := by
   refine ext_of_fiberHom fun {W} z j => ?_
   refine fiberHom_eq_of_locally hst z j (J.pullback_stable j hS) ?_
   intro W' f hf
-  have h1 := congrArg (fun c : Band p W' => c.fiberHom (pullbackFiber p z f) (𝟙 W'))
+  have h1 := congrArg (fun c : Band p W' => c.fiberHom (Functor.pullbackFiber p z f) (𝟙 W'))
     (h (f ≫ j) hf)
   simpa [fiberHom_restrict] using h1
 
@@ -589,15 +591,15 @@ is, up to it, the morphism itself. The library states the compatibility of base 
 composite of base morphisms, `CategoryTheory.Functor.pullbackFiberHom_comp_base`, but not this one
 for the identity. -/
 private lemma pullbackFiberHom_id_base {W : 𝒞} {y y' : p.Fiber W} (α : y ⟶ y') :
-    pullbackFiberHom α (𝟙 W) ≫ (pullbackFiberIdIso y').hom = (pullbackFiberIdIso y).hom ≫ α := by
+    Functor.pullbackFiberHom α (𝟙 W) ≫ (Functor.pullbackFiberIdIso y').hom = (Functor.pullbackFiberIdIso y).hom ≫ α := by
   refine Fiber.hom_ext ?_
-  rw [Functor.map_comp, Functor.map_comp, pullbackFiberIdIso_hom_fac, pullbackFiberIdIso_hom_fac,
-    pullbackFiberHom_fac]
+  rw [Functor.map_comp, Functor.map_comp, Functor.pullbackFiberIdIso_hom_fac, Functor.pullbackFiberIdIso_hom_fac,
+    Functor.pullbackFiberHom_fac]
 
 /-- `Band.pullbackFiberHom_id_base` as a conjugation: base change along an identity is conjugation
 by `CategoryTheory.Functor.pullbackFiberIdIso`. -/
 private lemma eq_conj_pullbackFiberHom_id_base {W : 𝒞} (y : p.Fiber W) (α : y ⟶ y) :
-    α = (pullbackFiberIdIso y).inv ≫ pullbackFiberHom α (𝟙 W) ≫ (pullbackFiberIdIso y).hom := by
+    α = (Functor.pullbackFiberIdIso y).inv ≫ Functor.pullbackFiberHom α (𝟙 W) ≫ (Functor.pullbackFiberIdIso y).hom := by
   rw [pullbackFiberHom_id_base α]
   simp
 
@@ -613,10 +615,10 @@ variable {p : 𝒮 ⥤ 𝒞} [p.IsFibered] {V : 𝒞}
 morphisms of the fibres, commutes with every morphism of `𝒮`.** A morphism `φ` of `𝒮` over
 `k : W ⟶ T` factors as an isomorphism of the fibre over `W` followed by the chosen cartesian lift
 of `k`, and the two hypotheses dispose of the two factors in turn. -/
-private lemma comp_eq_of_fiberwise (hp : p.IsFiberedInGroupoids)
+private lemma comp_eq_of_fiberwise (hp : (Functor.IsFiberedInGroupoids p))
     (m : ∀ (W : 𝒞) (z : p.Fiber W), (W ⟶ V) → (z ⟶ z))
     (hmbase : ∀ (W Z : 𝒞) (z : p.Fiber W) (h : W ⟶ V) (k : Z ⟶ W),
-      pullbackFiberHom (m W z h) k = m Z (pullbackFiber p z k) (k ≫ h))
+      Functor.pullbackFiberHom (m W z h) k = m Z (Functor.pullbackFiber p z k) (k ≫ h))
     (hmnat : ∀ (W : 𝒞) (z z' : p.Fiber W) (e : z ⟶ z') (h : W ⟶ V),
       m W z h ≫ e = e ≫ m W z' h)
     {W T : 𝒞} (z : p.Fiber W) (y : p.Fiber T) (k : W ⟶ T) (φ : z.val ⟶ y.val)
@@ -624,30 +626,30 @@ private lemma comp_eq_of_fiberwise (hp : p.IsFiberedInGroupoids)
     Fiber.fiberInclusion.map (m W z (k ≫ h)) ≫ φ =
       φ ≫ Fiber.fiberInclusion.map (m T y h) := by
   have hcart : p.IsStronglyCartesian k φ := hp.isStronglyCartesian_homLift k φ
-  obtain ⟨χ, hχ⟩ : ∃ χ : z ≅ pullbackFiber p y k,
+  obtain ⟨χ, hχ⟩ : ∃ χ : z ≅ Functor.pullbackFiber p y k,
       Fiber.fiberInclusion.map χ.hom ≫ IsPreFibered.pullbackMap y.property k = φ :=
-    ⟨fiberIsoOfCartesian k φ (IsPreFibered.pullbackMap y.property k) inferInstance
-      (IsPreFibered.pullbackMap.IsCartesian y.property k), fiberIsoOfCartesian_hom_fac _ _ _ _ _⟩
+    ⟨Functor.fiberIsoOfCartesian k φ (IsPreFibered.pullbackMap y.property k) inferInstance
+      (IsPreFibered.pullbackMap.IsCartesian y.property k), Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _⟩
   calc Fiber.fiberInclusion.map (m W z (k ≫ h)) ≫ φ
       = Fiber.fiberInclusion.map (m W z (k ≫ h) ≫ χ.hom) ≫
           IsPreFibered.pullbackMap y.property k := by
         rw [Functor.map_comp, Category.assoc, hχ]
-    _ = Fiber.fiberInclusion.map (χ.hom ≫ m W (pullbackFiber p y k) (k ≫ h)) ≫
+    _ = Fiber.fiberInclusion.map (χ.hom ≫ m W (Functor.pullbackFiber p y k) (k ≫ h)) ≫
           IsPreFibered.pullbackMap y.property k := by
         rw [hmnat]
     _ = Fiber.fiberInclusion.map χ.hom ≫
-          Fiber.fiberInclusion.map (pullbackFiberHom (m T y h) k) ≫
+          Fiber.fiberInclusion.map (Functor.pullbackFiberHom (m T y h) k) ≫
           IsPreFibered.pullbackMap y.property k := by
         rw [← hmbase, Functor.map_comp, Category.assoc]
     _ = φ ≫ Fiber.fiberInclusion.map (m T y h) := by
-        rw [pullbackFiberHom_fac, ← Category.assoc, hχ]
+        rw [Functor.pullbackFiberHom_fac, ← Category.assoc, hχ]
 
 /-- **A fibrewise family of endomorphisms is a band section**, as soon as it is compatible with
 base change and commutes with the morphisms of the fibres. -/
-private lemma exists_band_of_fiberwise (hp : p.IsFiberedInGroupoids)
+private lemma exists_band_of_fiberwise (hp : (Functor.IsFiberedInGroupoids p))
     (m : ∀ (W : 𝒞) (z : p.Fiber W), (W ⟶ V) → (z ⟶ z))
     (hmbase : ∀ (W Z : 𝒞) (z : p.Fiber W) (h : W ⟶ V) (k : Z ⟶ W),
-      pullbackFiberHom (m W z h) k = m Z (pullbackFiber p z k) (k ≫ h))
+      Functor.pullbackFiberHom (m W z h) k = m Z (Functor.pullbackFiber p z k) (k ≫ h))
     (hmnat : ∀ (W : 𝒞) (z z' : p.Fiber W) (e : z ⟶ z') (h : W ⟶ V),
       m W z h ≫ e = e ≫ m W z' h) :
     ∃ a : Band p V, ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V), a.fiberHom z h = m W z h := by
@@ -686,15 +688,15 @@ The values are glued from the local data by the sheaf property of `Mor(z, z)`,
 `CategoryTheory.Functor.exists_fiberHom_of_locally`, and the two hypotheses of
 `Band.exists_band_of_fiberwise` are then verified for the glued family by separatedness, the local
 data being canonical. -/
-private theorem exists_band_of_local (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
+private theorem exists_band_of_local (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
     (P : ∀ ⦃W : 𝒞⦄, (W ⟶ V) → ∀ z : p.Fiber W, (z ⟶ z) → Prop)
     (hbase : ∀ ⦃W Z : 𝒞⦄ (h : W ⟶ V) (z : p.Fiber W) (β : z ⟶ z) (k : Z ⟶ W),
-      P h z β → P (k ≫ h) (pullbackFiber p z k) (pullbackFiberHom β k))
+      P h z β → P (k ≫ h) (Functor.pullbackFiber p z k) (Functor.pullbackFiberHom β k))
     (hconj : ∀ ⦃W : 𝒞⦄ (h : W ⟶ V) {z z' : p.Fiber W} (β : z ⟶ z) (e : z ≅ z'),
       P h z β → P h z' (e.inv ≫ β ≫ e.hom))
     (huniq : ∀ ⦃W : 𝒞⦄ (h : W ⟶ V) (z : p.Fiber W) (β β' : z ⟶ z), P h z β → P h z β' → β = β')
     (hlocal : ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V), ∃ R ∈ J W,
-      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (pullbackFiber p z f) β) :
+      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (Functor.pullbackFiber p z f) β) :
     ∃ a : Band p V,
       ∀ ⦃W : 𝒞⦄ (z : p.Fiber W) (h : W ⟶ V) (β : z ⟶ z), P h z β → a.fiberHom z h = β := by
   -- `P` depends on the morphism to `V` only through its value.
@@ -706,58 +708,58 @@ private theorem exists_band_of_local (hp : p.IsFiberedInGroupoids) (hst : p.IsSt
   -- Glue the local data at every object of every fibre.
   have hglue : ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V), ∃ β : z ⟶ z, ∃ R ∈ J W,
       ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f →
-        P (f ≫ h) (pullbackFiber p z f) (pullbackFiberHom β f) := by
+        P (f ≫ h) (Functor.pullbackFiber p z f) (Functor.pullbackFiberHom β f) := by
     intro W z h
     obtain ⟨R, hR, hex⟩ := hlocal W z h
     choose θ hθ using hex
     have hcompat : ∀ ⦃V' W' : 𝒞⦄ (f : V' ⟶ W) (hf : R.arrows f) (γ : W' ⟶ V') (b : W' ⟶ W)
         (hb : γ ≫ f = b) (hb' : R.arrows b),
-        θ W' b hb' = (pullbackFiberCompIso' z f γ b hb).inv ≫
-          pullbackFiberHom (θ V' f hf) γ ≫ (pullbackFiberCompIso' z f γ b hb).hom := by
+        θ W' b hb' = (Functor.pullbackFiberCompIso' z f γ b hb).inv ≫
+          Functor.pullbackFiberHom (θ V' f hf) γ ≫ (Functor.pullbackFiberCompIso' z f γ b hb).hom := by
       intro V' W' f hf γ b hb hb'
       refine huniq (b ≫ h) _ _ _ (hθ W' b hb') ?_
       refine hPcongr _ _ _ _ _ (by rw [← hb, Category.assoc]) ?_
-      exact hconj (γ ≫ f ≫ h) _ (pullbackFiberCompIso' z f γ b hb)
+      exact hconj (γ ≫ f ≫ h) _ (Functor.pullbackFiberCompIso' z f γ b hb)
         (hbase (f ≫ h) _ _ γ (hθ V' f hf))
-    obtain ⟨β, hβ⟩ := exists_fiberHom_of_locally p (hst.isMorSheaf _ _ _) hR
+    obtain ⟨β, hβ⟩ := Functor.exists_fiberHom_of_locally p (hst.isMorSheaf _ _ _) hR
       (fun {W'} f hf => θ W' f hf) hcompat
     exact ⟨β, R, hR, fun W' f hf => by rw [hβ f hf]; exact hθ W' f hf⟩
   choose loc R hR hlocP using hglue
   -- The glued value is the unique one satisfying `P`, when `P` holds globally.
   have hdet : ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V) (β : z ⟶ z), P h z β → loc W z h = β := by
     intro W z h β hβ
-    refine eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) (hR W z h) ?_
+    refine Functor.eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _) (hR W z h) ?_
     intro W' f hf
     exact huniq (f ≫ h) _ _ _ (hlocP W z h W' f hf) (hbase h z β f hβ)
   -- The glued values are compatible with base change.
   have hlocbase : ∀ (W Z : 𝒞) (z : p.Fiber W) (h : W ⟶ V) (k : Z ⟶ W),
-      pullbackFiberHom (loc W z h) k = loc Z (pullbackFiber p z k) (k ≫ h) := by
+      Functor.pullbackFiberHom (loc W z h) k = loc Z (Functor.pullbackFiber p z k) (k ≫ h) := by
     intro W Z z h k
-    refine eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _)
+    refine Functor.eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _)
       (J.intersection_covering (J.pullback_stable k (hR W z h))
-        (hR Z (pullbackFiber p z k) (k ≫ h))) ?_
+        (hR Z (Functor.pullbackFiber p z k) (k ≫ h))) ?_
     intro W'' γ hγ
     obtain ⟨hγ1, hγ2⟩ := hγ
     have h1 := hlocP W z h W'' (γ ≫ k) hγ1
-    rw [pullbackFiberHom_comp_base (loc W z h) k γ] at h1
-    have h2 := hconj ((γ ≫ k) ≫ h) _ (pullbackFiberCompIso z k γ).symm h1
+    rw [Functor.pullbackFiberHom_comp_base (loc W z h) k γ] at h1
+    have h2 := hconj ((γ ≫ k) ≫ h) _ (Functor.pullbackFiberCompIso z k γ).symm h1
     simp only [Iso.symm_inv, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc,
       Iso.hom_inv_id, Category.comp_id] at h2
-    exact huniq _ _ _ _ h2 (hlocP Z (pullbackFiber p z k) (k ≫ h) W'' γ hγ2)
+    exact huniq _ _ _ _ h2 (hlocP Z (Functor.pullbackFiber p z k) (k ≫ h) W'' γ hγ2)
   -- The glued values commute with the morphisms of the fibres.
   have hlocnat : ∀ (W : 𝒞) (z z' : p.Fiber W) (e : z ⟶ z') (h : W ⟶ V),
       loc W z h ≫ e = e ≫ loc W z' h := by
     intro W z z' e h
     have : IsGroupoid (p.Fiber W) := hp.fiber_isGroupoid W
     have : IsIso e := inferInstance
-    refine eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _)
+    refine Functor.eq_of_pullbackFiberHom_locally_eq p (hst.isMorSheaf _ _ _)
       (J.intersection_covering (hR W z h) (hR W z' h)) ?_
     intro W' f hf
     obtain ⟨hf1, hf2⟩ := hf
-    have : IsIso (pullbackFiberHom e f) := isIso_pullbackFiberHom e f
+    have : IsIso (Functor.pullbackFiberHom e f) := isIso_pullbackFiberHom e f
     have h4 := huniq (f ≫ h) _ _ _ (hlocP W z' h W' f hf2)
-      (hconj (f ≫ h) _ (asIso (pullbackFiberHom e f)) (hlocP W z h W' f hf1))
-    rw [pullbackFiberHom_comp, pullbackFiberHom_comp, h4]
+      (hconj (f ≫ h) _ (asIso (Functor.pullbackFiberHom e f)) (hlocP W z h W' f hf1))
+    rw [Functor.pullbackFiberHom_comp, Functor.pullbackFiberHom_comp, h4]
     simp
   obtain ⟨a, ha⟩ := exists_band_of_fiberwise hp loc hlocbase hlocnat
   exact ⟨a, fun {W} z h β hβ => by rw [ha W z h]; exact hdet W z h β hβ⟩
@@ -778,10 +780,10 @@ over `W` there is a covering sieve of `W` along every member `f` of which the ch
 together with an isomorphism between them; every morphism of a category fibred in groupoids is
 strongly cartesian, so `z₁` and `y₁` are compared with the chosen pullbacks by
 `CategoryTheory.Functor.fiberIsoOfCartesian`. -/
-private lemma exists_iso_pullbackFiber_locally (hp : p.IsFiberedInGroupoids)
-    (hlc : p.LocallyConnected J) {W : 𝒞} (z x' : p.Fiber W) :
+private lemma exists_iso_pullbackFiber_locally (hp : (Functor.IsFiberedInGroupoids p))
+    (hlc : (Functor.LocallyConnected p J)) {W : 𝒞} (z x' : p.Fiber W) :
     ∃ R ∈ J W, ∀ ⦃W' : 𝒞⦄ (f : W' ⟶ W), R.arrows f →
-      Nonempty (pullbackFiber p z f ≅ pullbackFiber p x' f) := by
+      Nonempty (Functor.pullbackFiber p z f ≅ Functor.pullbackFiber p x' f) := by
   obtain ⟨S, hS, hiso⟩ := hlc z.val x'.val z.property x'.property
   refine ⟨S, hS, ?_⟩
   intro W' f hf
@@ -790,14 +792,14 @@ private lemma exists_iso_pullbackFiber_locally (hp : p.IsFiberedInGroupoids)
   have := hυ
   have hξc : p.IsStronglyCartesian f ξ := hp.isStronglyCartesian_homLift f ξ
   have hυc : p.IsStronglyCartesian f υ := hp.isStronglyCartesian_homLift f υ
-  have i₁ : pullbackFiber p z f ≅ (Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber W') :=
-    fiberIsoOfCartesian f (IsPreFibered.pullbackMap z.property f) ξ
+  have i₁ : Functor.pullbackFiber p z f ≅ (Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber W') :=
+    Functor.fiberIsoOfCartesian f (IsPreFibered.pullbackMap z.property f) ξ
       (IsPreFibered.pullbackMap.IsCartesian _ _) inferInstance
-  have i₂ : (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber W') ≅ pullbackFiber p x' f :=
-    fiberIsoOfCartesian f υ (IsPreFibered.pullbackMap x'.property f) inferInstance
+  have i₂ : (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber W') ≅ Functor.pullbackFiber p x' f :=
+    Functor.fiberIsoOfCartesian f υ (IsPreFibered.pullbackMap x'.property f) inferInstance
       (IsPreFibered.pullbackMap.IsCartesian _ _)
   have e' : (Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber W') ≅
-      (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber W') := Fiber.isoMk e he
+      (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber W') := Functor.Fiber.isoMk e he
   exact ⟨i₁ ≪≫ e' ≪≫ i₂⟩
 
 end LocallyConnected
@@ -815,22 +817,22 @@ isomorphic to a restriction of `x`, conjugating the restriction of `α` gives an
 each of those restrictions of `z` — one not depending on the conjugating isomorphism, by
 `conj_eq_conj_of_comm` — and those glue by the sheaf property of `Mor(z, z)`,
 `CategoryTheory.Functor.exists_fiberHom_of_locally`. -/
-private theorem exists_band_fiberHom_eq (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hlc : p.LocallyConnected J)
+private theorem exists_band_fiberHom_eq (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hlc : (Functor.LocallyConnected p J))
     (habel : ∀ (U : 𝒞) (x : p.Fiber U) (α β : x ⟶ x), α ≫ β = β ≫ α)
     {V : 𝒞} (x : p.Fiber V) (α : x ⟶ x) : ∃ a : Band p V, a.fiberHom x (𝟙 V) = α := by
   -- `β` is the conjugate of the base change of `α` by *some* — hence by every — isomorphism
   -- identifying `z` with the chosen pullback of `x`.
   set P : ∀ ⦃W : 𝒞⦄, (W ⟶ V) → ∀ z : p.Fiber W, (z ⟶ z) → Prop :=
-    fun ⦃W⦄ h z β => ∃ e : z ≅ pullbackFiber p x h,
-      β = e.hom ≫ pullbackFiberHom α h ≫ e.inv with hPdef
+    fun ⦃W⦄ h z β => ∃ e : z ≅ Functor.pullbackFiber p x h,
+      β = e.hom ≫ Functor.pullbackFiberHom α h ≫ e.inv with hPdef
   have hbase : ∀ ⦃W Z : 𝒞⦄ (h : W ⟶ V) (z : p.Fiber W) (β : z ⟶ z) (k : Z ⟶ W),
-      P h z β → P (k ≫ h) (pullbackFiber p z k) (pullbackFiberHom β k) := by
+      P h z β → P (k ≫ h) (Functor.pullbackFiber p z k) (Functor.pullbackFiberHom β k) := by
     rintro W Z h z β k ⟨e, rfl⟩
-    refine ⟨pullbackFiberIso e k ≪≫ pullbackFiberCompIso x h k, ?_⟩
-    have hc := pullbackFiberHom_comp_base (p := p) α h k
-    simp only [Iso.trans_hom, Iso.trans_inv, pullbackFiberIso_hom, pullbackFiberIso_inv,
-      pullbackFiberHom_comp, hc, Category.assoc]
+    refine ⟨Functor.pullbackFiberIso e k ≪≫ Functor.pullbackFiberCompIso x h k, ?_⟩
+    have hc := Functor.pullbackFiberHom_comp_base (p := p) α h k
+    simp only [Iso.trans_hom, Iso.trans_inv, Functor.pullbackFiberIso_hom, Functor.pullbackFiberIso_inv,
+      Functor.pullbackFiberHom_comp, hc, Category.assoc]
     simp [← Category.assoc]
   have hconj : ∀ ⦃W : 𝒞⦄ (h : W ⟶ V) {z z' : p.Fiber W} (β : z ⟶ z) (e : z ≅ z'),
       P h z β → P h z' (e.inv ≫ β ≫ e.hom) := by
@@ -839,24 +841,24 @@ private theorem exists_band_fiberHom_eq (hp : p.IsFiberedInGroupoids) (hst : p.I
   have huniq : ∀ ⦃W : 𝒞⦄ (h : W ⟶ V) (z : p.Fiber W) (β β' : z ⟶ z),
       P h z β → P h z β' → β = β' := by
     rintro W h z β β' ⟨e, rfl⟩ ⟨f, rfl⟩
-    exact conj_eq_conj_of_comm habel e.symm f.symm (pullbackFiberHom α h)
+    exact conj_eq_conj_of_comm habel e.symm f.symm (Functor.pullbackFiberHom α h)
   have hlocal : ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V), ∃ R ∈ J W,
-      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (pullbackFiber p z f) β := by
+      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (Functor.pullbackFiber p z f) β := by
     intro W z h
-    obtain ⟨R, hR, hiso⟩ := exists_iso_pullbackFiber_locally hp hlc z (pullbackFiber p x h)
+    obtain ⟨R, hR, hiso⟩ := exists_iso_pullbackFiber_locally hp hlc z (Functor.pullbackFiber p x h)
     refine ⟨R, hR, ?_⟩
     intro W' f hf
     obtain ⟨e⟩ := hiso f hf
-    exact ⟨_, ⟨e ≪≫ pullbackFiberCompIso x h f, rfl⟩⟩
+    exact ⟨_, ⟨e ≪≫ Functor.pullbackFiberCompIso x h f, rfl⟩⟩
   obtain ⟨a, ha⟩ := exists_band_of_local hp hst P hbase hconj huniq hlocal
-  exact ⟨a, ha x (𝟙 V) α ⟨(pullbackFiberIdIso x).symm, eq_conj_pullbackFiberHom_id_base x α⟩⟩
+  exact ⟨a, ha x (𝟙 V) α ⟨(Functor.pullbackFiberIdIso x).symm, eq_conj_pullbackFiberHom_id_base x α⟩⟩
 
 /-- **The band is a sheaf.** A family of band sections over the members of a covering sieve of `V`,
 compatible with restriction, comes from a unique band section over `V`: at an object `z` over `V`
 the values of the family give a family of endomorphisms of the restrictions of `z` along the
 covering sieve of `p z` obtained by base change, and that family glues by the sheaf property of
 `Mor(z, z)`. Only the stack condition is used, not the two local conditions on a gerbe. -/
-private theorem existsUnique_band_of_compatible (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
+private theorem existsUnique_band_of_compatible (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
     {V : 𝒞} {S : Sieve V} (hS : S ∈ J V) (t : ∀ ⦃W : 𝒞⦄ (f : W ⟶ V), S.arrows f → Band p W)
     (ht : ∀ ⦃W W' : 𝒞⦄ (f : W ⟶ V) (hf : S.arrows f) (γ : W' ⟶ W) (hγ : S.arrows (γ ≫ f)),
       (t f hf).restrict γ = t (γ ≫ f) hγ) :
@@ -865,7 +867,7 @@ private theorem existsUnique_band_of_compatible (hp : p.IsFiberedInGroupoids) (h
   set P : ∀ ⦃W : 𝒞⦄, (W ⟶ V) → ∀ z : p.Fiber W, (z ⟶ z) → Prop :=
     fun ⦃W⦄ h z β => ∃ hh : S.arrows h, β = (t h hh).fiberHom z (𝟙 W) with hPdef
   have hbase : ∀ ⦃W Z : 𝒞⦄ (h : W ⟶ V) (z : p.Fiber W) (β : z ⟶ z) (k : Z ⟶ W),
-      P h z β → P (k ≫ h) (pullbackFiber p z k) (pullbackFiberHom β k) := by
+      P h z β → P (k ≫ h) (Functor.pullbackFiber p z k) (Functor.pullbackFiberHom β k) := by
     rintro W Z h z β k ⟨hh, rfl⟩
     refine ⟨S.downward_closed hh k, ?_⟩
     rw [pullbackFiberHom_fiberHom, ← ht h hh k (S.downward_closed hh k), fiberHom_restrict]
@@ -881,7 +883,7 @@ private theorem existsUnique_band_of_compatible (hp : p.IsFiberedInGroupoids) (h
     rintro W h z β β' ⟨hh, rfl⟩ ⟨hh', rfl⟩
     rfl
   have hlocal : ∀ (W : 𝒞) (z : p.Fiber W) (h : W ⟶ V), ∃ R ∈ J W,
-      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (pullbackFiber p z f) β := by
+      ∀ (W' : 𝒞) (f : W' ⟶ W), R.arrows f → ∃ β, P (f ≫ h) (Functor.pullbackFiber p z f) β := by
     intro W z h
     exact ⟨S.pullback h, J.pullback_stable h hS, fun W' f hf => ⟨_, ⟨hf, rfl⟩⟩⟩
   obtain ⟨a, ha⟩ := exists_band_of_local hp hst P hbase hconj huniq hlocal
@@ -906,8 +908,8 @@ over such an object a band section is determined by its single value there, by
 `Band.eq_of_fiberHom_eq`. So the band embeds into a product, indexed by the arrows of that sieve —
 a type in `Type (max u₁ v₁)` — of endomorphism groups of objects of `𝒮`, which are types in
 `Type v₂`. This is the whole smallness content of Stacks 0CJY. -/
-private theorem exists_injection_band (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J) (V : 𝒞) :
+private theorem exists_injection_band (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J)) (V : 𝒞) :
     ∃ (ι : Type (max u₁ v₁)) (κ : ι → Type v₂) (F : Band p V → ∀ i, κ i),
       Function.Injective F := by
   classical
@@ -925,8 +927,8 @@ private theorem exists_injection_band (hp : p.IsFiberedInGroupoids) (hst : p.IsS
 /-- **The band is small**, with no hypothesis on the universes: the band sections over `V` are a
 type in `Type (max u₂ v₁ v₂)`, being indexed by the objects of `𝒮` over `V`, and they are in
 bijection with a type in `Type (max u₁ v₁ v₂)`, where the objects of `𝒮` no longer appear. -/
-private theorem small_band (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J) (V : 𝒞) :
+private theorem small_band (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J)) (V : 𝒞) :
     Small.{max u₁ v₁ v₂} (Band p V) := by
   obtain ⟨ι, κ, F, hF⟩ := exists_injection_band hp hst hne hlc V
   exact small_of_injective hF
@@ -935,8 +937,8 @@ private theorem small_band (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
 `UnivLE.{max u₁ v₁, v₂}`. Without it the conclusion is false: `Type 0`-many copies of a nontrivial
 `ℤ/2`-gerbe give a band whose sections over the top object have cardinality `2 ^ |Type 0|`, which
 is the cardinality of no `Type 0`. -/
-private theorem small_band_of_univLE [UnivLE.{max u₁ v₁, v₂}] (hp : p.IsFiberedInGroupoids)
-    (hst : p.IsStack J) (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J) (V : 𝒞) :
+private theorem small_band_of_univLE [UnivLE.{max u₁ v₁, v₂}] (hp : (Functor.IsFiberedInGroupoids p))
+    (hst : (Functor.IsStack p J)) (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J)) (V : 𝒞) :
     Small.{v₂} (Band p V) := by
   obtain ⟨ι, κ, F, hF⟩ := exists_injection_band hp hst hne hlc V
   exact small_of_injective hF
@@ -963,14 +965,14 @@ private def restrictMonoidHom {V V' : 𝒞} (k : V' ⟶ V) : Band p V →* Band 
 arrow of `𝒞/U` corresponds to restricting a section of `Mor(x, x)`. -/
 private lemma fiberHom_morRestrict {U : 𝒞} (x : p.Fiber U) {g g' : Over U} (k : g' ⟶ g)
     (a : Band p g.left) :
-    (a.restrict k.left).fiberHom (pullbackFiber p x g'.hom) (𝟙 g'.left) =
-      morRestrict p x x k (a.fiberHom (pullbackFiber p x g.hom) (𝟙 g.left)) := by
-  rw [morRestrict_eq_pullbackFiberHom, pullbackFiberHom_fiberHom, fiberHom_restrict,
+    (a.restrict k.left).fiberHom (Functor.pullbackFiber p x g'.hom) (𝟙 g'.left) =
+      Functor.morRestrict p x x k (a.fiberHom (Functor.pullbackFiber p x g.hom) (𝟙 g.left)) := by
+  rw [Functor.morRestrict_eq_pullbackFiberHom, pullbackFiberHom_fiberHom, fiberHom_restrict,
     Category.id_comp, Category.comp_id]
-  have h := a.fiberHom_conj (pullbackFiberCompIso' x g.hom k.left g'.hom (Over.w k)).hom k.left
+  have h := a.fiberHom_conj (Functor.pullbackFiberCompIso' x g.hom k.left g'.hom (Over.w k)).hom k.left
   simpa using h
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (Functor.IsFiberedInGroupoids p))
   (habel : ∀ (U : 𝒞) (x : p.Fiber U) (α β : x ⟶ x), α ≫ β = β ≫ α)
 
 include hp habel
@@ -1017,7 +1019,7 @@ private lemma bandSections_mul (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) (V : �
   exact equivShrink_symm_mul a b
 
 /-- **The band presheaf is a sheaf**, by `Band.existsUnique_band_of_compatible`. -/
-private theorem isSheaf_bandPresheaf (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) (hst : p.IsStack J)
+private theorem isSheaf_bandPresheaf (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) (hst : (Functor.IsStack p J))
     [ReflectsLimitsOfSize.{v₁, max v₁ u₁} (forget CommGrpCat.{w})] :
     Presheaf.IsSheaf J (bandPresheaf hp habel hsm) := by
   refine Presheaf.isSheaf_of_isSheaf_comp J _ (forget CommGrpCat.{w}) ?_
@@ -1048,22 +1050,22 @@ private theorem isSheaf_bandPresheaf (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) 
       (congrArg (bandSections hp habel hsm W) (hb f hf))
 
 /-- **The band, as a sheaf of abelian groups on `𝒞`.** This is the sheaf `𝒢` of Stacks 0CJY. -/
-private noncomputable def bandSheaf (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) (hst : p.IsStack J)
+private noncomputable def bandSheaf (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) (hst : (Functor.IsStack p J))
     [ReflectsLimitsOfSize.{v₁, max v₁ u₁} (forget CommGrpCat.{w})] :
     Sheaf J CommGrpCat.{w} :=
   ⟨bandPresheaf hp habel hsm, isSheaf_bandPresheaf hp habel hsm hst⟩
 
 /-! ### The comparison isomorphism `𝒢|_U ≅ Aut(x)` -/
 
-variable (hst : p.IsStack J) (hlc : p.LocallyConnected J)
+variable (hst : (Functor.IsStack p J)) (hlc : (Functor.LocallyConnected p J))
 
 /-- The comparison of Stacks 0CJY on sections over an object `g` of `𝒞/U`: the value of a band
 section at the chosen pullback of `x` along `g`. -/
 private noncomputable def compFun (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) {U : 𝒞} (x : p.Fiber U)
     (g : Over U) :
     ToType ((bandPresheaf hp habel hsm).obj (op g.left)) →
-      (pullbackFiber p x g.hom ⟶ pullbackFiber p x g.hom) :=
-  fun a => (bandSections hp habel hsm g.left a).fiberHom (pullbackFiber p x g.hom) (𝟙 g.left)
+      (Functor.pullbackFiber p x g.hom ⟶ Functor.pullbackFiber p x g.hom) :=
+  fun a => (bandSections hp habel hsm g.left a).fiberHom (Functor.pullbackFiber p x g.hom) (𝟙 g.left)
 
 /-- The comparison is multiplicative. -/
 private lemma compFun_mul (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) {U : 𝒞} (x : p.Fiber U)
@@ -1076,7 +1078,7 @@ private lemma compFun_mul (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) {U : 𝒞} 
 private lemma compFun_map (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) {U : 𝒞} (x : p.Fiber U)
     {g g' : Over U} (k : g' ⟶ g) (a : ToType ((bandPresheaf hp habel hsm).obj (op g.left))) :
     compFun hp habel hsm x g' ((bandPresheaf hp habel hsm).map k.left.op a) =
-      morRestrict p x x k (compFun hp habel hsm x g a) := by
+      Functor.morRestrict p x x k (compFun hp habel hsm x g a) := by
   unfold compFun
   rw [bandSections_map]
   exact fiberHom_morRestrict x k _
@@ -1090,9 +1092,9 @@ private lemma compFun_bijective (hsm : ∀ V : 𝒞, Small.{w} (Band p V)) {U : 
   constructor
   · intro a b hab
     exact (bandSections hp habel hsm g.left).injective
-      (eq_of_fiberHom_eq hp hst hlc (pullbackFiber p x g.hom) hab)
+      (eq_of_fiberHom_eq hp hst hlc (Functor.pullbackFiber p x g.hom) hab)
   · intro α
-    obtain ⟨c, hc⟩ := exists_band_fiberHom_eq hp hst hlc habel (pullbackFiber p x g.hom) α
+    obtain ⟨c, hc⟩ := exists_band_fiberHom_eq hp hst hlc habel (Functor.pullbackFiber p x g.hom) α
     refine ⟨(bandSections hp habel hsm g.left).symm c, ?_⟩
     unfold compFun
     rwa [Equiv.apply_symm_apply]
@@ -1103,7 +1105,7 @@ universe `v₂` of the morphisms of `𝒮`. Its components are `Band.compFun`, b
 private noncomputable def bandCompIso (hsm : ∀ V : 𝒞, Small.{v₂} (Band p V)) {U : 𝒞}
     (x : p.Fiber U) :
     (Over.forget U).op ⋙ bandPresheaf hp habel hsm ⋙ forget CommGrpCat.{v₂} ≅
-      p.morPresheaf x x :=
+      (Functor.morPresheaf p x x) :=
   NatIso.ofComponents
     (fun g => (Equiv.ofBijective _ (compFun_bijective hp habel hst hlc hsm x g.unop)).toIso)
     (by
@@ -1117,7 +1119,7 @@ universe lift of `Aut(x)`. -/
 private noncomputable def bandCompIsoULift (hsm : ∀ V : 𝒞, Small.{max u₁ v₁ v₂} (Band p V))
     {U : 𝒞} (x : p.Fiber U) :
     (Over.forget U).op ⋙ bandPresheaf hp habel hsm ⋙ forget CommGrpCat.{max u₁ v₁ v₂} ≅
-      p.morPresheaf x x ⋙ uliftFunctor.{max u₁ v₁, v₂} :=
+      (Functor.morPresheaf p x x) ⋙ uliftFunctor.{max u₁ v₁, v₂} :=
   NatIso.ofComponents
     (fun g => ((Equiv.ofBijective _ (compFun_bijective hp habel hst hlc hsm x g.unop)).trans
       Equiv.ulift.symm).toIso)
@@ -1154,22 +1156,22 @@ universe `v₂` of `Aut(x)`; the isomorphism of (2) is therefore stated against 
 `UnivLE.{max u₁ v₁, v₂}` and is false without it. -/
 @[stacks 0CJY]
 public theorem exists_sheaf_iso_morPresheaf_self_uliftFunctor (p : 𝒮 ⥤ 𝒞)
-    (J : GrothendieckTopology 𝒞) (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J)
+    (J : GrothendieckTopology 𝒞) (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J))
     (habel : ∀ (U : 𝒞) (x : p.Fiber U) (α β : x ⟶ x), α ≫ β = β ≫ α) :
     haveI : p.IsFibered := hp.isFibered
     haveI : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
     ∃ (𝒢 : Sheaf J CommGrpCat.{max u₁ v₁ v₂})
       (θ : ∀ (U : 𝒞) (x : p.Fiber U),
         (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{max u₁ v₁ v₂} ≅
-          p.morPresheaf x x ⋙ uliftFunctor.{max u₁ v₁, v₂}),
+          (Functor.morPresheaf p x x) ⋙ uliftFunctor.{max u₁ v₁, v₂}),
       (∀ (U : 𝒞) (x : p.Fiber U) (g : Over U) (a b : 𝒢.obj.obj (op g.left)),
           ((θ U x).hom.app (op g) (a * b)).down =
             ((θ U x).hom.app (op g) a).down ≫ ((θ U x).hom.app (op g) b).down) ∧
         ∀ (U : 𝒞) (x y : p.Fiber U) (φ : x ⟶ y) (g : Over U) (a : 𝒢.obj.obj (op g.left)),
           ((θ U y).hom.app (op g) a).down =
-            pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ ((θ U x).hom.app (op g) a).down ≫
-              pullbackFiberHom φ g.hom := by
+            Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ ((θ U x).hom.app (op g) a).down ≫
+              Functor.pullbackFiberHom φ g.hom := by
   have : p.IsFibered := hp.isFibered
   have : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
   refine ⟨Band.bandSheaf hp habel (Band.small_band hp hst hne hlc) hst,
@@ -1192,21 +1194,21 @@ no `Type 0`. Without it the statement still holds in the form
 the universe `𝒢` is valued in. -/
 @[stacks 0CJY]
 public theorem exists_sheaf_iso_morPresheaf_self [UnivLE.{max u₁ v₁, v₂}] (p : 𝒮 ⥤ 𝒞)
-    (J : GrothendieckTopology 𝒞) (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J)
+    (J : GrothendieckTopology 𝒞) (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J))
     (habel : ∀ (U : 𝒞) (x : p.Fiber U) (α β : x ⟶ x), α ≫ β = β ≫ α) :
     haveI : p.IsFibered := hp.isFibered
     haveI : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
     ∃ (𝒢 : Sheaf J CommGrpCat.{v₂})
       (θ : ∀ (U : 𝒞) (x : p.Fiber U),
-        (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{v₂} ≅ p.morPresheaf x x),
+        (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{v₂} ≅ (Functor.morPresheaf p x x)),
       (∀ (U : 𝒞) (x : p.Fiber U) (g : Over U) (a b : 𝒢.obj.obj (op g.left)),
           (θ U x).hom.app (op g) (a * b) =
             (θ U x).hom.app (op g) a ≫ (θ U x).hom.app (op g) b) ∧
         ∀ (U : 𝒞) (x y : p.Fiber U) (φ : x ⟶ y) (g : Over U) (a : 𝒢.obj.obj (op g.left)),
           (θ U y).hom.app (op g) a =
-            pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ (θ U x).hom.app (op g) a ≫
-              pullbackFiberHom φ g.hom := by
+            Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ (θ U x).hom.app (op g) a ≫
+              Functor.pullbackFiberHom φ g.hom := by
   have : p.IsFibered := hp.isFibered
   have : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
   refine ⟨Band.bandSheaf hp habel (Band.small_band_of_univLE hp hst hne hlc) hst,
@@ -1236,27 +1238,27 @@ hypothesis of
 `CategoryTheory.Gerbe.exists_band_nonempty_fiber_of_cohomology_vanishing` has to be assumed. -/
 @[stacks 0CJY]
 public theorem exists_sheaf_iso_morPresheaf_self_uliftFunctor_base (p : 𝒮 ⥤ 𝒞)
-    (J : GrothendieckTopology 𝒞) (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J)
+    (J : GrothendieckTopology 𝒞) (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J))
     (habel : ∀ (U : 𝒞) (x : p.Fiber U) (α β : x ⟶ x), α ≫ β = β ≫ α) :
     haveI : p.IsFibered := hp.isFibered
     haveI : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
     ∃ (𝒢 : Sheaf J CommGrpCat.{max u₁ v₁ v₂})
       (θ : ∀ (U : 𝒞) (x : p.Fiber U),
         (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{max u₁ v₁ v₂} ≅
-          p.morPresheaf x x ⋙ uliftFunctor.{max u₁ v₁, v₂}),
+          (Functor.morPresheaf p x x) ⋙ uliftFunctor.{max u₁ v₁, v₂}),
       (∀ (U : 𝒞) (x : p.Fiber U) (g : Over U) (a b : 𝒢.obj.obj (op g.left)),
           ((θ U x).hom.app (op g) (a * b)).down =
             ((θ U x).hom.app (op g) a).down ≫ ((θ U x).hom.app (op g) b).down) ∧
         (∀ (U : 𝒞) (x y : p.Fiber U) (φ : x ⟶ y) (g : Over U) (a : 𝒢.obj.obj (op g.left)),
           ((θ U y).hom.app (op g) a).down =
-            pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ ((θ U x).hom.app (op g) a).down ≫
-              pullbackFiberHom φ g.hom) ∧
+            Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫ ((θ U x).hom.app (op g) a).down ≫
+              Functor.pullbackFiberHom φ g.hom) ∧
         ∀ (U : 𝒞) (x : p.Fiber U) (g : Over U) (a : 𝒢.obj.obj (op g.left)),
           ((θ U x).hom.app (op g) a).down =
-            (pullbackFiberIdIso (pullbackFiber p x g.hom)).inv ≫
-              ((θ g.left (pullbackFiber p x g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-                (pullbackFiberIdIso (pullbackFiber p x g.hom)).hom := by
+            (Functor.pullbackFiberIdIso (Functor.pullbackFiber p x g.hom)).inv ≫
+              ((θ g.left (Functor.pullbackFiber p x g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
+                (Functor.pullbackFiberIdIso (Functor.pullbackFiber p x g.hom)).hom := by
   have : p.IsFibered := hp.isFibered
   have : ∀ U : 𝒞, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
   refine ⟨Band.bandSheaf hp habel (Band.small_band hp hst hne hlc) hst,
@@ -1272,3 +1274,4 @@ public theorem exists_sheaf_iso_morPresheaf_self_uliftFunctor_base (p : 𝒮 ⥤
 end CategoryTheory.Gerbe
 
 end
+end Stacks

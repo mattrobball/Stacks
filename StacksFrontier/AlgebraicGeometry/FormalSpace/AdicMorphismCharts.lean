@@ -47,15 +47,17 @@ is adic by Stacks 0GBS.
 * [Stacks Project, Tag 0GBS](https://stacks.math.columbia.edu/tag/0GBS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Definition 0AQ3 on the upper horizontal map of a chart square.** Let `f : X ⟶ Y` be an
 adic morphism of formal algebraic spaces over `S` and let `a : U ⟶ X`, `b : V ⟶ Y`,
@@ -113,3 +115,4 @@ theorem isAdicOnEveryAffineEtaleDiagram_of_isAdicMorphism' {X Y : FppfSheaf B S 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

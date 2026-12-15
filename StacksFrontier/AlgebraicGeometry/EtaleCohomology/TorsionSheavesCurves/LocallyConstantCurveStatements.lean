@@ -39,8 +39,8 @@ the statement keeps them because the source does.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -65,7 +65,7 @@ use them. -/
 @[stacks 03SD, sga "4 XVI 5.2" "partial"]
 theorem curveStatements_extensionByZero_forget₂_of_isFiniteLocallyConstant {k : Type u}
     [Field k] [IsAlgClosed k] {X U : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π]
-    [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
+    [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
     (j : U ⟶ X) [IsOpenImmersion j] [ConnectedSpace U] {ℓ : ℕ} (hℓ : ℓ.Prime)
     (G : Sheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) v} (ZMod ℓ)))
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant U.smallEtaleTopology G]

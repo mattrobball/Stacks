@@ -318,14 +318,14 @@ theorem subsingleton_hom_of_isGE_sheafHomComplex
     Subsingleton (DerivedCategory.Q.obj K ⟶ DerivedCategory.Q.obj I) := by
   have hW : (DerivedCategory.Q.obj (sheafHomComplex Rc K I).obj).IsGE 1 := by
     rwa [DerivedCategory.isGE_Q_obj_iff]
-  have hW' : (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+  have hW' : (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
       (op (DerivedCategory.Q.obj K))).obj (DerivedCategory.Q.obj I)).IsGE 1 :=
     DerivedCategory.TStructure.t.isGE_of_iso (derivedSheafHomComparison Rc K I).symm 1
-  let _ : (RingedSite.abelianGlobalSectionsFunctor (ringedSite Rc)).Additive :=
-    RingedSite.abelianGlobalSectionsFunctor_additive _
+  let _ : (AlgebraicGeometry.RingedSite.abelianGlobalSectionsFunctor (ringedSite Rc)).Additive :=
+    AlgebraicGeometry.RingedSite.abelianGlobalSectionsFunctor_additive _
   have hGE := Stacks.DerivedFunctor.isGE_totalRightDerived_obj
     (moduleGlobalSections (ringedSite Rc))
-    (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
       (op (DerivedCategory.Q.obj K))).obj (DerivedCategory.Q.obj I)) 1
   exact (Equiv.subsingleton_congr
     (derivedSheafHomGlobalSectionsEquiv Rc (DerivedCategory.Q.obj K)

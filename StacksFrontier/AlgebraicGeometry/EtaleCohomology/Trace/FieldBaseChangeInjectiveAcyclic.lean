@@ -93,7 +93,7 @@ theorem subsingleton_H_fieldBaseChange_of_injective (I : EtaleModules.{u, 0} Λ 
   let D := W ⋙ Scheme.Etale.forget Y.left ⋙ Over.forget Y.left
   let c := fieldStageCone Y kbar
   have hc : IsLimit c := fieldStageConeIsLimit Y kbar
-  have : ∀ {i j : (FExt k kbar)ᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) :=
+  have : ∀ {i j : (AlgebraicGeometry.FExt k kbar)ᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) :=
     fun a => isAffineHom_fieldStageMap Y kbar a
   have : CompactSpace (D.obj (op ⊥)) := compactSpace_fieldStage Y kbar ⊥
   have : QuasiSeparatedSpace (D.obj (op ⊥)) := quasiSeparatedSpace_fieldStage Y kbar ⊥

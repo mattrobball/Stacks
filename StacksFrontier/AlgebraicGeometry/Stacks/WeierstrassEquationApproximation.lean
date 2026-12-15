@@ -67,15 +67,17 @@ of the field (Stacks 0BY9).
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
-variable {W S B : Scheme.{u}}
+variable {W S B : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Local comparisons with a fixed family -/
 
@@ -94,14 +96,14 @@ theorem of_restrict (V : S.Opens) (v : V.toScheme)
     (h : HasLocalComparison F (E.pullback V.ι) v) : HasLocalComparison F E (V.ι v) := by
   obtain ⟨U', hvU', x', hx'⟩ := h
   have hrange : Set.range (V.ι ''ᵁ U').ι = Set.range (U'.ι ≫ V.ι) := by
-    rw [Scheme.Opens.range_ι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-      Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+      AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
-  let e := IsOpenImmersion.isoOfRangeEq (V.ι ''ᵁ U').ι (U'.ι ≫ V.ι) hrange
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (V.ι ''ᵁ U').ι (U'.ι ≫ V.ι) hrange
   refine ⟨V.ι ''ᵁ U', ⟨v, hvU', rfl⟩,
     (Comparison.toRestrictSnd V.ι x').baseChange e.hom, ?_⟩
   rw [Comparison.baseChange_snd, Comparison.toRestrictSnd_snd, hx',
-    IsOpenImmersion.isoOfRangeEq_hom_fac]
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
 
 /-- A local comparison transported along base change: if `E` is the pullback of a family `E₀`
 over `B` along `π : S ⟶ B`, presented by a cartesian square compatible with the sections, then a
@@ -121,23 +123,23 @@ theorem of_isPullback {E₀ : PointedFamily B} (π : S ⟶ B) (q : E.total ⟶ E
   let U : S.Opens := π ⁻¹ᵁ U₀
   let y := x₀.baseChange (π ∣_ U₀)
   have hb : y.snd = U.ι ≫ π := by
-    rw [Comparison.baseChange_snd, hx₀, morphismRestrict_ι]
+    rw [Comparison.baseChange_snd, hx₀, AlgebraicGeometry.morphismRestrict_ι]
   refine ⟨U, hsU₀, Comparison.ofFamilyIso y.fst U.ι
     ((y.familyIso.trans (E₀.pullbackPullbackIso π U.ι hb).symm).trans (e.pullback U.ι).symm),
     rfl⟩
 
 /-- A local comparison of the restriction of `E` along an open immersion `j : T ⟶ S` at `t` is a
 local comparison of `E` at `j t`. -/
-theorem of_isOpenImmersion {T : Scheme.{u}} (j : T ⟶ S) [IsOpenImmersion j] (t : T)
+theorem of_isOpenImmersion {T : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] (t : T)
     (h : HasLocalComparison F (E.pullback j) t) : HasLocalComparison F E (j t) := by
-  let e := IsOpenImmersion.isoOfRangeEq j j.opensRange.ι (by rw [Scheme.Opens.range_ι]; rfl)
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j j.opensRange.ι (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; rfl)
   have he : j.opensRange.ι = e.inv ≫ j := by
-    rw [Iso.eq_inv_comp, IsOpenImmersion.isoOfRangeEq_hom_fac]
+    rw [Iso.eq_inv_comp, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
   have h' : HasLocalComparison F (E.pullback j.opensRange.ι) (e.hom t) :=
     of_isPullback e.inv (E.pullbackMap e.inv he) (E.isPullback_pullbackMap e.inv he)
-      (E.zero_pullbackMap e.inv he) (e.hom t) (by rwa [Scheme.hom_inv_apply])
+      (E.zero_pullbackMap e.inv he) (e.hom t) (by rwa [AlgebraicGeometry.Scheme.hom_inv_apply])
   have hj : j.opensRange.ι (e.hom t) = j t := by
-    rw [← Scheme.Hom.comp_apply, IsOpenImmersion.isoOfRangeEq_hom_fac]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
   exact hj ▸ of_restrict j.opensRange (e.hom t) h'
 
 end HasLocalComparison
@@ -147,9 +149,9 @@ end HasLocalComparison
 /-- The dimensions of the cohomology groups of the structure sheaf of a proper scheme over a
 field are unchanged by extension of the ground field. -/
 theorem finrank_structureSheafCohomology_baseChange (k k' : Type u) [Field k] [Field k']
-    [Algebra k k'] {X' X : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of k'))
-    (f : X ⟶ Spec (.of k))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) [IsProper f]
+    [Algebra k k'] {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of k'))
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) [AlgebraicGeometry.IsProper f]
     (i : ℕ) :
     Module.finrank k' (structureSheafCohomology f' i) =
       Module.finrank k (structureSheafCohomology f i) := by
@@ -159,7 +161,7 @@ theorem finrank_structureSheafCohomology_baseChange (k k' : Type u) [Field k] [F
             (SheafOfModules.unit X'.ringCatSheaf) i) :=
       (structureSheafCohomologyIsoCohomologyOverField k' f' i).toLinearEquiv.finrank_eq
     _ = Module.finrank k' (cohomologyOverField k' f'
-          ((Scheme.Modules.pullback g').obj (SheafOfModules.unit X.ringCatSheaf)) i) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (SheafOfModules.unit X.ringCatSheaf)) i) :=
       (finrank_cohomologyOverField_eq_of_iso k' f' (Scheme.Modules.pullbackUnitIso g') i).symm
     _ = Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i) :=
       finrank_cohomologyOverField_baseChange_field k k' g' f' f h _ i
@@ -176,13 +178,13 @@ def PointedFamily.IsGenusOneAt (E : PointedFamily S) (s : S) : Prop :=
 /-- The genus-one conditions at a point are invariant along a cartesian square: if `E` is a base
 change of `E₀` along `π`, then `E` satisfies them at `s` exactly when `E₀` does at `π s`. -/
 theorem PointedFamily.isGenusOneAt_iff_of_isPullback {E : PointedFamily S} {E₀ : PointedFamily B}
-    (π : S ⟶ B) (q : E.total ⟶ E₀.total) (hq : IsPullback q E.map E₀.map π) [IsProper E₀.map]
+    (π : S ⟶ B) (q : E.total ⟶ E₀.total) (hq : IsPullback q E.map E₀.map π) [AlgebraicGeometry.IsProper E₀.map]
     (s : S) : E.IsGenusOneAt s ↔ E₀.IsGenusOneAt (π s) := by
   let : Algebra (B.residueField (π s)) (S.residueField s) := (π.residueFieldMap s).hom.toAlgebra
   have hfib' : IsPullback _ (E.map.fiberToSpecResidueField s) (E₀.map.fiberToSpecResidueField (π s))
-      (Spec.map (CommRingCat.ofHom (algebraMap (B.residueField (π s)) (S.residueField s)))) :=
-    isPullback_fiberToSpecResidueField_of_isPullback hq s
-  have : IsProper (E₀.map.fiberToSpecResidueField (π s)) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (B.residueField (π s)) (S.residueField s)))) :=
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hq s
+  have : AlgebraicGeometry.IsProper (E₀.map.fiberToSpecResidueField (π s)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback E₀.map (B.fromSpecResidueField (π s))) ‹_›
   have h₀ := finrank_structureSheafCohomology_baseChange (B.residueField (π s))
@@ -196,8 +198,8 @@ theorem PointedFamily.isGenusOneAt_iff_of_isPullback {E : PointedFamily S} {E₀
 /-- A property of morphisms respecting isomorphisms holds for the base change, in the `Over`
 idiom, of the structure morphism of `X₀` along `g` exactly when it holds for the second
 projection `X₀ ×_{B,g} B' ⟶ B'`. -/
-theorem overPullback_structure_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {B B' : Scheme.{u}} (g : B' ⟶ B) (X₀ : Over B) :
+theorem overPullback_structure_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {B B' : AlgebraicGeometry.Scheme.{u}} (g : B' ⟶ B) (X₀ : Over B) :
     P ((Over.pullback g).map (Over.homMk X₀.hom (by simp) : X₀ ⟶ Over.mk (𝟙 B))).left ↔
       P (Limits.pullback.snd X₀.hom g) := by
   have h : ((Over.pullback g).map (Over.homMk X₀.hom (by simp) : X₀ ⟶ Over.mk (𝟙 B))).left ≫
@@ -208,7 +210,7 @@ theorem overPullback_structure_iff (P : MorphismProperty Scheme.{u}) [P.Respects
 
 /-- A model of a pointed family `E` over `S`: a pointed family over `B` together with a cartesian
 square exhibiting `E` as its base change along `π : S ⟶ B`, compatibly with the sections. -/
-structure PointedFamily.Model (E : PointedFamily S) (B : Scheme.{u}) where
+structure PointedFamily.Model (E : PointedFamily S) (B : AlgebraicGeometry.Scheme.{u}) where
   /-- The morphism to the base of the model. -/
   π : S ⟶ B
   /-- The model family. -/
@@ -225,7 +227,7 @@ namespace PointedFamily.Model
 variable {E : PointedFamily S}
 
 /-- The base change of a model along a morphism of bases through which `π` factors. -/
-def pullback (M : E.Model B) {B' : Scheme.{u}} (g : B' ⟶ B) (π' : S ⟶ B') (hπ : π' ≫ g = M.π) :
+def pullback (M : E.Model B) {B' : AlgebraicGeometry.Scheme.{u}} (g : B' ⟶ B) (π' : S ⟶ B') (hπ : π' ≫ g = M.π) :
     E.Model B' where
   π := π'
   family := M.family.pullback g
@@ -243,13 +245,13 @@ def pullback (M : E.Model B) {B' : Scheme.{u}} (g : B' ⟶ B) (π' : S ⟶ B') (
         Category.id_comp, Category.assoc, Limits.pullback.lift_snd, Category.comp_id]
 
 /-- A family with a proper model is proper. -/
-theorem isProper_of_isProper (M : E.Model B) [IsProper M.family.map] : IsProper E.map :=
+theorem isProper_of_isProper (M : E.Model B) [AlgebraicGeometry.IsProper M.family.map] : AlgebraicGeometry.IsProper E.map :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback M.isPullback ‹_›
 
 /-- A property of morphisms stable under base change and respecting isomorphisms holds for the
 base change, in the `Over` idiom, of the structure morphism of the model to the limit as soon as
 it holds for `E`. -/
-theorem overPullback_iff (M : E.Model B) (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+theorem overPullback_iff (M : E.Model B) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
     P ((Over.pullback M.π).map (Over.homMk (Over.mk M.family.map).hom (by simp) :
         Over.mk M.family.map ⟶ Over.mk (𝟙 B))).left ↔ P E.map := by
   rw [overPullback_structure_iff P M.π (Over.mk M.family.map)]
@@ -269,19 +271,19 @@ variable {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)]
 /-- The first step of the approximation: a model of `E`, without any property, at some stage of a
 Noetherian approximation of the base. -/
 theorem exists_model_stage (E : PointedFamily D.limitScheme) (hE : FinitePresentation E.map)
-    (hft : ∀ i : J, LocallyOfFiniteType (terminal.from (D.system.obj (op i)))) :
+    (hft : ∀ i : J, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.system.obj (op i)))) :
     ∃ (j : Jᵒᵖ) (M : E.Model (D.system.obj j)), M.π = D.limitCone.π.app j ∧
       FinitePresentation M.family.map := by
-  have htr : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (D.system.map g) :=
+  have htr : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map g) :=
     fun g => D.transition_affine g
-  have hn : ∀ i : Jᵒᵖ, IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
-  have hlft : ∀ i : Jᵒᵖ, LocallyOfFiniteType (terminal.from (D.system.obj i)) :=
+  have hn : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
+  have hlft : ∀ i : Jᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.system.obj i)) :=
     fun i => hft i.unop
   let c := D.limitCone
   obtain ⟨i, Xi, hXi, ⟨φ⟩⟩ := LimitFPObjectDescent.exists_model_of_finitePresentation D.system c
     D.isLimit (Over.mk E.map) hE
-  have : LocallyOfFinitePresentation Xi.hom := hXi.1
-  have : LocallyOfFinitePresentation (terminal.from Xi.left) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xi.hom := hXi.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from Xi.left) := by
     rw [← terminal.comp_from Xi.hom]
     infer_instance
   have hφ : φ.hom.left ≫ Limits.pullback.snd Xi.hom (c.π.app i) = E.map := Over.w φ.hom
@@ -290,13 +292,13 @@ theorem exists_model_stage (E : PointedFamily D.limitScheme) (hE : FinitePresent
   have ha : a ≫ Xi.hom = c.π.app i := by
     simp only [a, Category.assoc, Limits.pullback.condition, reassoc_of% hφ,
       reassoc_of% E.zero_map]
-  let t : D.system ⟶ (Functor.const Jᵒᵖ).obj (⊤_ Scheme.{u}) :=
+  let t : D.system ⟶ (Functor.const Jᵒᵖ).obj (⊤_ AlgebraicGeometry.Scheme.{u}) :=
     { app := fun _ => terminal.from _, naturality := fun _ _ _ => terminal.hom_ext _ _ }
-  obtain ⟨j₁, g₁, hg₁, -⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D.system
+  obtain ⟨j₁, g₁, hg₁, -⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D.system
     t (terminal.from Xi.left) c D.isLimit a (by ext; exact terminal.hom_ext _ _)
   let j₂ := IsCofiltered.min i j₁
   let g₂ : D.system.obj j₂ ⟶ Xi.left := D.system.map (IsCofiltered.minToRight i j₁) ≫ g₁
-  obtain ⟨j, e₂, he₂⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType D.system t
+  obtain ⟨j, e₂, he₂⟩ := AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType D.system t
     (terminal.from (D.system.obj i)) c D.isLimit (g₂ ≫ Xi.hom)
     (D.system.map (IsCofiltered.minToLeft i j₁)) (terminal.hom_ext _ _) (terminal.hom_ext _ _)
     (by
@@ -341,13 +343,13 @@ theorem exists_model_stage (E : PointedFamily D.limitScheme) (hE : FinitePresent
               Limits.pullback.snd _ _
           rw [Limits.pullback.lift_snd, Limits.pullback.lift_snd, reassoc_of% E.zero_map,
             Category.comp_id] }, rfl, ?_⟩
-  have : QuasiCompact Xi.hom := hXi.2.1
-  have : QuasiSeparated Xi.hom := hXi.2.2
+  have : AlgebraicGeometry.QuasiCompact Xi.hom := hXi.2.1
+  have : AlgebraicGeometry.QuasiSeparated Xi.hom := hXi.2.2
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- Three properties stable under base change, holding for the base changes of `f` to three
 stages of a Noetherian approximation, hold together for its base change to a common later stage. -/
-private theorem exists_stage_overPullback_map (P₁ P₂ P₃ : MorphismProperty Scheme.{u})
+private theorem exists_stage_overPullback_map (P₁ P₂ P₃ : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P₁.IsStableUnderBaseChange] [P₂.IsStableUnderBaseChange] [P₃.IsStableUnderBaseChange]
     {j : Jᵒᵖ} {X Y : Over (D.system.obj j)} (f : X ⟶ Y) {k₁ k₂ k₃ : Jᵒᵖ}
     (g₁ : k₁ ⟶ j) (g₂ : k₂ ⟶ j) (g₃ : k₃ ⟶ j)
@@ -357,7 +359,7 @@ private theorem exists_stage_overPullback_map (P₁ P₂ P₃ : MorphismProperty
     ∃ (k : Jᵒᵖ) (g : k ⟶ j), P₁ ((Over.pullback (D.system.map g)).map f).left ∧
       P₂ ((Over.pullback (D.system.map g)).map f).left ∧
       P₃ ((Over.pullback (D.system.map g)).map f).left := by
-  have later (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] {k k' : Jᵒᵖ}
+  have later (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] {k k' : Jᵒᵖ}
       (g : k' ⟶ j) (a : k ⟶ k') (h : P ((Over.pullback (D.system.map g)).map f).left) :
       P ((Over.pullback (D.system.map (a ≫ g))).map f).left := by
     rw [D.system.map_comp]
@@ -376,39 +378,39 @@ private theorem exists_stage_overPullback_map (P₁ P₂ P₃ : MorphismProperty
 /-- Properness, smoothness and the fibre dimension of a family descend from the limit of a
 Noetherian approximation to a later stage of a model. -/
 theorem exists_model_isProper_smoothOfRelativeDimension (E : PointedFamily D.limitScheme)
-    [IsProper E.map] [SmoothOfRelativeDimension 1 E.map] (j : Jᵒᵖ) (M : E.Model (D.system.obj j))
+    [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] (j : Jᵒᵖ) (M : E.Model (D.system.obj j))
     (hM : M.π = D.limitCone.π.app j) (hfp : FinitePresentation M.family.map) :
     ∃ (k : Jᵒᵖ) (M' : E.Model (D.system.obj k)),
-      IsProper M'.family.map ∧ SmoothOfRelativeDimension 1 M'.family.map := by
-  have htr : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (D.system.map g) :=
+      AlgebraicGeometry.IsProper M'.family.map ∧ AlgebraicGeometry.SmoothOfRelativeDimension 1 M'.family.map := by
+  have htr : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map g) :=
     fun g => D.transition_affine g
-  have hn : ∀ i : Jᵒᵖ, IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
+  have hn : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
   let c := D.limitCone
   let X₀ : Over (D.system.obj j) := Over.mk M.family.map
   let f₀ : X₀ ⟶ Over.mk (𝟙 (D.system.obj j)) := Over.homMk X₀.hom (by simp)
-  have : LocallyOfFinitePresentation f₀.left := hfp.1
-  have : QuasiCompact M.family.map := hfp.2.1
-  have : QuasiSeparated M.family.map := hfp.2.2
-  have : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace M.family.map
-  have : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated M.family.map
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left := hfp.1
+  have : AlgebraicGeometry.QuasiCompact M.family.map := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated M.family.map := hfp.2.2
+  have : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace M.family.map
+  have : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated M.family.map
   have : CompactSpace (Over.mk (𝟙 (D.system.obj j))).left :=
     inferInstanceAs (CompactSpace (D.system.obj j))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.system.obj j))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.system.obj j))
-  have hlim (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (hP : P E.map) :
+  have hlim (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (hP : P E.map) :
       P ((Over.pullback (c.π.app j)).map f₀).left := by
     have := (M.overPullback_iff P).2 hP
     rwa [hM] at this
-  have : Smooth E.map := SmoothOfRelativeDimension.smooth 1 E.map
+  have : AlgebraicGeometry.Smooth E.map := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 E.map
   have hsynbc : MorphismProperty.IsStableUnderBaseChange
-      (@SyntomicOfRelativeDimension 1 : MorphismProperty Scheme.{u}) :=
+      (@SyntomicOfRelativeDimension 1 : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     syntomicOfRelativeDimension_isStableUnderBaseChange 1
   have : MorphismProperty.RespectsIso
-      (@SyntomicOfRelativeDimension 1 : MorphismProperty Scheme.{u}) := hsynbc.respectsIso
-  have : MorphismProperty.RespectsIso (@Smooth : MorphismProperty Scheme.{u}) :=
+      (@SyntomicOfRelativeDimension 1 : MorphismProperty AlgebraicGeometry.Scheme.{u}) := hsynbc.respectsIso
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsProper ((Over.pullback (c.π.app j)).map f₀).left := hlim @IsProper inferInstance
-  have : Smooth ((Over.pullback (c.π.app j)).map f₀).left := hlim @Smooth inferInstance
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app j)).map f₀).left := hlim @AlgebraicGeometry.IsProper inferInstance
+  have : AlgebraicGeometry.Smooth ((Over.pullback (c.π.app j)).map f₀).left := hlim @AlgebraicGeometry.Smooth inferInstance
   obtain ⟨k₁, g₁, h₁⟩ := exists_isProper_baseChange_of_isLimit D.system c j D.isLimit X₀ _ f₀
   obtain ⟨k₂, g₂, h₂⟩ := exists_smooth_baseChange_of_smooth_limitBaseChange D.system c j X₀ _ f₀
     D.isLimit
@@ -416,14 +418,14 @@ theorem exists_model_isProper_smoothOfRelativeDimension (E : PointedFamily D.lim
     D.system c j X₀ _ f₀ D.isLimit
     (hlim (@SyntomicOfRelativeDimension 1) ⟨syntomic_of_smooth E.map,
       fiberDimensionAt_eq_of_smoothOfRelativeDimension E.map 1⟩)
-  obtain ⟨k, gk, hp, hs, hd⟩ := exists_stage_overPullback_map D @IsProper @Smooth
+  obtain ⟨k, gk, hp, hs, hd⟩ := exists_stage_overPullback_map D @AlgebraicGeometry.IsProper @AlgebraicGeometry.Smooth
     (@SyntomicOfRelativeDimension 1) f₀ g₁ g₂ g₃ h₁ h₂ h₃
-  have hp' := (overPullback_structure_iff @IsProper (D.system.map gk) X₀).1 hp
-  have hs' := (overPullback_structure_iff @Smooth (D.system.map gk) X₀).1 hs
+  have hp' := (overPullback_structure_iff @AlgebraicGeometry.IsProper (D.system.map gk) X₀).1 hp
+  have hs' := (overPullback_structure_iff @AlgebraicGeometry.Smooth (D.system.map gk) X₀).1 hs
   have hd' := (overPullback_structure_iff (@SyntomicOfRelativeDimension 1)
     (D.system.map gk) X₀).1 hd
   refine ⟨k, M.pullback (D.system.map gk) (c.π.app k) (by rw [hM]; exact c.w gk), hp', ?_⟩
-  have : Smooth (M.pullback (D.system.map gk) (c.π.app k)
+  have : AlgebraicGeometry.Smooth (M.pullback (D.system.map gk) (c.π.app k)
       (by rw [hM]; exact c.w gk)).family.map := hs'
   exact Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ 1 hd'.2
 
@@ -432,13 +434,13 @@ end Approximation
 /-- **A family over an affine base, proper and smooth of relative dimension one with a section,
 is a base change of such a family over a Noetherian affine base.** The Noetherian base is a stage
 of the Noetherian approximation of the affine base by spectra of finitely generated subrings. -/
-theorem exists_noetherian_model {S : Scheme.{u}} [IsAffine S] (E : PointedFamily S)
-    [IsProper E.map] [SmoothOfRelativeDimension 1 E.map] :
-    ∃ (B : Scheme.{u}) (_ : IsAffine B) (_ : IsNoetherian B) (M : E.Model B),
-      IsProper M.family.map ∧ SmoothOfRelativeDimension 1 M.family.map := by
+theorem exists_noetherian_model {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (E : PointedFamily S)
+    [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] :
+    ∃ (B : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine B) (_ : AlgebraicGeometry.IsNoetherian B) (M : E.Model B),
+      AlgebraicGeometry.IsProper M.family.map ∧ AlgebraicGeometry.SmoothOfRelativeDimension 1 M.family.map := by
   obtain ⟨J, _, _, _, D, hD, haff, hft⟩ := exists_limitNoetherianSituation_of_isAffine S
   subst hD
-  have : Smooth E.map := SmoothOfRelativeDimension.smooth 1 E.map
+  have : AlgebraicGeometry.Smooth E.map := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 E.map
   have hE : FinitePresentation E.map := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨j, M, hM, hfp⟩ := exists_model_stage D E hE hft
   obtain ⟨k, M', hp, hs⟩ := exists_model_isProper_smoothOfRelativeDimension D E j M hM hfp
@@ -452,19 +454,19 @@ abbrev Weierstrass.LocalWeierstrassAt (E : PointedFamily S) (s : S) : Prop :=
 /-- The local Weierstrass equation over Noetherian affine bases, at a point where the fibre is a
 curve of genus one: the statement which the construction of the Weierstrass equation proves. -/
 def Weierstrass.LocalWeierstrassNoetherian : Prop :=
-  ∀ {S : Scheme.{u}} [IsAffine S] [IsNoetherian S] (E : PointedFamily S), IsProper E.map →
-    SmoothOfRelativeDimension 1 E.map → ∀ s : S, E.IsGenusOneAt s → LocalWeierstrassAt E s
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsNoetherian S] (E : PointedFamily S), AlgebraicGeometry.IsProper E.map →
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map → ∀ s : S, E.IsGenusOneAt s → LocalWeierstrassAt E s
 
 /-- The pullback of a proper, smooth family of relative dimension one along `j` is again such a
 family, and it satisfies the genus-one conditions at `t` as soon as `E` does at `j t`. -/
-private theorem pullback_isProper_smooth_isGenusOneAt {T : Scheme.{u}} (E : PointedFamily S)
-    (j : T ⟶ S) (hproper : IsProper E.map) (hsmooth : SmoothOfRelativeDimension 1 E.map) (t : T)
+private theorem pullback_isProper_smooth_isGenusOneAt {T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S)
+    (j : T ⟶ S) (hproper : AlgebraicGeometry.IsProper E.map) (hsmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map) (t : T)
     (hg : E.IsGenusOneAt (j t)) :
-    IsProper (E.pullback j).map ∧ SmoothOfRelativeDimension 1 (E.pullback j).map ∧
+    AlgebraicGeometry.IsProper (E.pullback j).map ∧ AlgebraicGeometry.SmoothOfRelativeDimension 1 (E.pullback j).map ∧
       (E.pullback j).IsGenusOneAt t :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback E.map j) hproper,
-    (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
       (IsPullback.of_hasPullback E.map j) hsmooth,
     (PointedFamily.isGenusOneAt_iff_of_isPullback j (Limits.pullback.fst E.map j)
       (IsPullback.of_hasPullback E.map j) t).2 hg⟩
@@ -477,8 +479,8 @@ theorem Weierstrass.localWeierstrassAt_of_noetherian (H : LocalWeierstrassNoethe
     (E : PointedFamily S) (hE : E.IsElliptic) (s : S) : LocalWeierstrassAt E s := by
   obtain ⟨hproper, hsmooth, hfib⟩ := hE
   obtain ⟨V', hV, hsV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show s ∈ (⊤ : S.Opens) from trivial)
-  have : IsAffine V'.toScheme := hV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show s ∈ (⊤ : S.Opens) from trivial)
+  have : AlgebraicGeometry.IsAffine V'.toScheme := hV
   let EV := E.pullback V'.ι
   let v : V'.toScheme := ⟨s, hsV⟩
   have hv : V'.ι v = s := rfl
@@ -495,18 +497,18 @@ theorem Weierstrass.localWeierstrassAt_of_noetherian (H : LocalWeierstrassNoethe
 Noetherian rings.** An affine scheme is isomorphic to the spectrum of its global sections, and
 the local Weierstrass equation is transported along this isomorphism. -/
 theorem Weierstrass.localWeierstrassNoetherian_of_spec
-    (H : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] (E : PointedFamily (Spec (.of A))),
-      IsProper E.map → SmoothOfRelativeDimension 1 E.map → ∀ x, E.IsGenusOneAt x →
+    (H : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] (E : PointedFamily (AlgebraicGeometry.Spec (.of A))),
+      AlgebraicGeometry.IsProper E.map → AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map → ∀ x, E.IsGenusOneAt x →
         LocalWeierstrassAt E x) :
     LocalWeierstrassNoetherian.{u} := by
   intro S _ _ E hproper hsmooth s hs
-  let j : Spec (.of Γ(S, ⊤)) ⟶ S := S.isoSpec.inv
+  let j : AlgebraicGeometry.Spec (.of Γ(S, ⊤)) ⟶ S := S.isoSpec.inv
   let EA := E.pullback j
-  have ht : j (S.isoSpec.hom s) = s := Scheme.hom_inv_apply S.isoSpec s
+  have ht : j (S.isoSpec.hom s) = s := AlgebraicGeometry.Scheme.hom_inv_apply S.isoSpec s
   obtain ⟨hEA, hEA', hg⟩ := pullback_isProper_smooth_isGenusOneAt E j hproper hsmooth _
     (by rwa [ht])
   have : IsNoetherianRing Γ(S, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top S⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
   rw [← ht]
   exact HasLocalComparison.of_isOpenImmersion j _ (H Γ(S, ⊤) EA hEA hEA' _ hg)
 
@@ -514,3 +516,4 @@ theorem Weierstrass.localWeierstrassNoetherian_of_spec
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

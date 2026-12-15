@@ -21,6 +21,7 @@ every pro-etale covering of `T` being refined by a finite Zariski decomposition
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits
 
@@ -919,3 +920,4 @@ theorem main_theorem (A : Type u) [CommRing A] :
   tfae_finish
 
 end ProetaleWContractible
+end Stacks

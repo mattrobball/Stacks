@@ -109,11 +109,13 @@ quasi-finiteness carry no tag: they would duplicate a registration that already 
 * [Stacks Project, Tag 0GWS](https://stacks.math.columbia.edu/tag/0GWS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -123,22 +125,22 @@ universe u
 morphism is flat and locally of finite presentation, so Tag 02KL applies. -/
 @[sga "4 IV 8.5.5" "special case"]
 private theorem locallyOfFinitePresentation_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : Surjective α) (het : Etale α)
-    (hαk : LocallyOfFinitePresentation (α ≫ k)) : LocallyOfFinitePresentation k :=
-  have : Surjective α := hs
-  have : Etale α := het
-  have : LocallyOfFinitePresentation (α ≫ k) := hαk
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : AlgebraicGeometry.Surjective α) (het : AlgebraicGeometry.Etale α)
+    (hαk : AlgebraicGeometry.LocallyOfFinitePresentation (α ≫ k)) : AlgebraicGeometry.LocallyOfFinitePresentation k :=
+  have : AlgebraicGeometry.Surjective α := hs
+  have : AlgebraicGeometry.Etale α := het
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (α ≫ k) := hαk
   locallyOfFinitePresentation_of_comp_of_fppf α k
 
 /-- Local finite presentation of a morphism of schemes is étale local on the source. -/
 instance isLocalAtSource_etalePrecoverage_locallyOfFinitePresentation :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
-    (fun g f hg hf => have : Etale g := hg; have : LocallyOfFinitePresentation f := hf;
+    (fun g f hg hf => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf;
       inferInstance)
     locallyOfFinitePresentation_of_comp_surjective_etale
 
@@ -146,12 +148,12 @@ instance isLocalAtSource_etalePrecoverage_locallyOfFinitePresentation :
 @[sga "4 IV 8.5.5" "special case"]
 instance isLocalAtTarget_etalePrecoverage_locallyOfFinitePresentation :
     MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFinitePresentation.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
-    (fun f g hf hg => have : Etale g := hg; have : LocallyOfFinitePresentation f := hf;
+    (fun f g hf hg => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf;
       inferInstance)
     locallyOfFinitePresentation_of_comp_surjective_etale
 
@@ -159,18 +161,18 @@ instance isLocalAtTarget_etalePrecoverage_locallyOfFinitePresentation :
 immersion is étale, hence locally of finite presentation. -/
 instance respectsRight_isOpenImmersion_locallyOfFinitePresentation :
     MorphismProperty.RespectsRight
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf := by
-    have : IsOpenImmersion g := hg
-    have : LocallyOfFinitePresentation f := hf
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
     infer_instance
 
 /-- **Local finite presentation is étale local on the source and target.** -/
 @[sga "4 IV 8.5.5" "special case"]
 theorem isEtaleLocalOnSourceAndTarget_locallyOfFinitePresentation :
     IsEtaleLocalOnSourceAndTarget
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 /-! ### Smoothness -/
@@ -178,47 +180,47 @@ theorem isEtaleLocalOnSourceAndTarget_locallyOfFinitePresentation :
 /-- Smoothness descends along a surjective étale morphism of sources: an étale morphism is
 flat and locally of finite presentation, so Tag 05B5 applies. -/
 private theorem smooth_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : Surjective α) (het : Etale α)
-    (hαk : Smooth (α ≫ k)) : Smooth k :=
-  have : Surjective α := hs
-  have : Etale α := het
-  have : Smooth (α ≫ k) := hαk
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : AlgebraicGeometry.Surjective α) (het : AlgebraicGeometry.Etale α)
+    (hαk : AlgebraicGeometry.Smooth (α ≫ k)) : AlgebraicGeometry.Smooth k :=
+  have : AlgebraicGeometry.Surjective α := hs
+  have : AlgebraicGeometry.Etale α := het
+  have : AlgebraicGeometry.Smooth (α ≫ k) := hαk
   Stacks.Smooth.smooth_of_comp_of_fppf α k
 
 /-- Smoothness of a morphism of schemes is étale local on the source. -/
 instance isLocalAtSource_etalePrecoverage_smooth :
-    MorphismProperty.IsLocalAtSource (@Smooth.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth.{u})
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Smooth.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
-    (fun g f hg hf => have : Etale g := hg; have : Smooth f := hf; inferInstance)
+    (fun g f hg hf => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Smooth f := hf; inferInstance)
     smooth_of_comp_surjective_etale
 
 /-- Smoothness of a morphism of schemes is étale local on the target. -/
 @[ega "IV 17.3.2" "partial"]
 instance isLocalAtTarget_etalePrecoverage_smooth :
-    MorphismProperty.IsLocalAtTarget (@Smooth.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
-    (fun f g hf hg => have : Etale g := hg; have : Smooth f := hf; inferInstance)
+    (fun f g hf hg => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Smooth f := hf; inferInstance)
     smooth_of_comp_surjective_etale
 
 /-- Postcomposition with an open immersion preserves smoothness: an open immersion is étale,
 hence smooth. -/
 instance respectsRight_isOpenImmersion_smooth :
-    MorphismProperty.RespectsRight (@Smooth.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf := by
-    have : IsOpenImmersion g := hg
-    have : Smooth f := hf
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
+    have : AlgebraicGeometry.Smooth f := hf
     infer_instance
 
 /-- **Smoothness is étale local on the source and target.** -/
 theorem isEtaleLocalOnSourceAndTarget_smooth :
-    IsEtaleLocalOnSourceAndTarget (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 /-! ### Flatness -/
@@ -226,46 +228,46 @@ theorem isEtaleLocalOnSourceAndTarget_smooth :
 /-- Flatness descends along a surjective étale morphism of sources: an étale morphism is
 flat, so Tag 02JZ applies. -/
 private theorem flat_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : Surjective α) (het : Etale α)
-    (hαk : Flat (α ≫ k)) : Flat k :=
-  have : Surjective α := hs
-  have : Etale α := het
-  have : Flat (α ≫ k) := hαk
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : AlgebraicGeometry.Surjective α) (het : AlgebraicGeometry.Etale α)
+    (hαk : AlgebraicGeometry.Flat (α ≫ k)) : AlgebraicGeometry.Flat k :=
+  have : AlgebraicGeometry.Surjective α := hs
+  have : AlgebraicGeometry.Etale α := het
+  have : AlgebraicGeometry.Flat (α ≫ k) := hαk
   flat_of_comp_of_surjective_flat α k
 
 /-- Flatness of a morphism of schemes is étale local on the source. -/
 instance isLocalAtSource_etalePrecoverage_flat :
-    MorphismProperty.IsLocalAtSource (@Flat.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{u})
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
-    (fun g f hg hf => have : Etale g := hg; have : Flat f := hf; inferInstance)
+    (fun g f hg hf => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Flat f := hf; inferInstance)
     flat_of_comp_surjective_etale
 
 /-- Flatness of a morphism of schemes is étale local on the target. -/
 instance isLocalAtTarget_etalePrecoverage_flat :
-    MorphismProperty.IsLocalAtTarget (@Flat.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Flat.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Flat.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
-    (fun f g hf hg => have : Etale g := hg; have : Flat f := hf; inferInstance)
+    (fun f g hf hg => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Flat f := hf; inferInstance)
     flat_of_comp_surjective_etale
 
 /-- Postcomposition with an open immersion preserves flatness: an open immersion is étale,
 hence flat. -/
 instance respectsRight_isOpenImmersion_flat :
-    MorphismProperty.RespectsRight (@Flat.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf := by
-    have : IsOpenImmersion g := hg
-    have : Flat f := hf
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
+    have : AlgebraicGeometry.Flat f := hf
     infer_instance
 
 /-- **Flatness is étale local on the source and target.** -/
 theorem isEtaleLocalOnSourceAndTarget_flat :
-    IsEtaleLocalOnSourceAndTarget (@Flat.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 /-! ### Local quasi-finiteness together with local finite type -/
@@ -273,30 +275,30 @@ theorem isEtaleLocalOnSourceAndTarget_flat :
 /-- An étale morphism of schemes is locally of finite type and locally quasi-finite, which is
 Tag 03II. -/
 private theorem locallyOfFiniteType_inf_locallyQuasiFinite_of_etale
-    {X Y : Scheme.{u}} (g : X ⟶ Y) (hg : Etale g) :
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) g :=
-  have : Etale g := hg
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (hg : AlgebraicGeometry.Etale g) :
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) g :=
+  have : AlgebraicGeometry.Etale g := hg
   locallyQuasiFinite_of_etale g
 
 /-- Local finite type together with local quasi-finiteness of a morphism of schemes is étale
 local on the source. -/
 instance isLocalAtSource_etalePrecoverage_locallyOfFiniteType_inf_locallyQuasiFinite :
     MorphismProperty.IsLocalAtSource
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType.{u})
-  have _ : IsZariskiLocalAtSource (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyQuasiFinite.{u})
-  have _ : IsZariskiLocalAtSource
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtSource.inf _ _
   have _ : MorphismProperty.IsStableUnderComposition
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsStableUnderComposition.inf
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
     (fun g f hg hf =>
@@ -308,24 +310,24 @@ instance isLocalAtSource_etalePrecoverage_locallyOfFiniteType_inf_locallyQuasiFi
 local on the target. -/
 instance isLocalAtTarget_etalePrecoverage_locallyOfFiniteType_inf_locallyQuasiFinite :
     MorphismProperty.IsLocalAtTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFiniteType.{u})
-  have _ : IsZariskiLocalAtTarget (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyQuasiFinite.{u})
-  have _ : IsZariskiLocalAtTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtTarget.inf _ _
   have _ : MorphismProperty.IsStableUnderComposition
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsStableUnderComposition.inf
   have _ : MorphismProperty.IsStableUnderBaseChange
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
     (fun f g hf hg =>
@@ -337,14 +339,14 @@ instance isLocalAtTarget_etalePrecoverage_locallyOfFiniteType_inf_locallyQuasiFi
 quasi-finiteness: an open immersion is étale, hence has both properties. -/
 instance respectsRight_isOpenImmersion_locallyOfFiniteType_inf_locallyQuasiFinite :
     MorphismProperty.RespectsRight
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf :=
-    have : IsOpenImmersion g := hg
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
     have _ : MorphismProperty.IsStableUnderComposition
-        ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
       MorphismProperty.IsStableUnderComposition.inf
     MorphismProperty.comp_mem _ f g hf
       (locallyOfFiniteType_inf_locallyQuasiFinite_of_etale g inferInstance)
@@ -353,48 +355,48 @@ instance respectsRight_isOpenImmersion_locallyOfFiniteType_inf_locallyQuasiFinit
 target.** -/
 theorem isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite :
     IsEtaleLocalOnSourceAndTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 /-! ### Étaleness -/
 
 /-- Étaleness of a morphism of schemes is étale local on the source. -/
 instance isLocalAtSource_etalePrecoverage_etale :
-    MorphismProperty.IsLocalAtSource (@Etale.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u})
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
-    (fun g f hg hf => have : Etale g := hg; have : Etale f := hf; inferInstance)
+    (fun g f hg hf => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Etale f := hf; inferInstance)
     (fun α k hs het hαk =>
-      have : Surjective α := hs
-      have : Etale α := het
-      have : Etale (α ≫ k) := hαk
+      have : AlgebraicGeometry.Surjective α := hs
+      have : AlgebraicGeometry.Etale α := het
+      have : AlgebraicGeometry.Etale (α ≫ k) := hαk
       Stacks.Etale.etale_of_comp_surjective_etale α k)
 
 /-- Étaleness of a morphism of schemes is étale local on the target. -/
 instance isLocalAtTarget_etalePrecoverage_etale :
-    MorphismProperty.IsLocalAtTarget (@Etale.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Etale.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Etale.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
-    (fun f g hf hg => have : Etale g := hg; have : Etale f := hf; inferInstance)
+    (fun f g hf hg => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.Etale f := hf; inferInstance)
     (fun α k hs het hαk =>
-      have : Surjective α := hs
-      have : Etale α := het
-      have : Etale (α ≫ k) := hαk
+      have : AlgebraicGeometry.Surjective α := hs
+      have : AlgebraicGeometry.Etale α := het
+      have : AlgebraicGeometry.Etale (α ≫ k) := hαk
       Stacks.Etale.etale_of_comp_surjective_etale α k)
 
 /-- Postcomposition with an open immersion preserves étaleness: an open immersion is
 étale. -/
 instance respectsRight_isOpenImmersion_etale :
-    MorphismProperty.RespectsRight (@Etale.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf := by
-    have : IsOpenImmersion g := hg
-    have : Etale f := hf
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
+    have : AlgebraicGeometry.Etale f := hf
     infer_instance
 
 /-! ### Unramifiedness -/
@@ -402,9 +404,9 @@ instance respectsRight_isOpenImmersion_etale :
 /-- Formal unramifiedness descends along a surjective étale morphism of sources, stalkwise along
 a surjective smooth morphism. -/
 private theorem formallyUnramified_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) [Surjective α] [Etale α]
-    [FormallyUnramified (α ≫ k)] : FormallyUnramified k :=
-  HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) [AlgebraicGeometry.Surjective α] [AlgebraicGeometry.Etale α]
+    [AlgebraicGeometry.FormallyUnramified (α ≫ k)] : AlgebraicGeometry.FormallyUnramified k :=
+  AlgebraicGeometry.HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime
     (Stacks.Etale.formallyUnramified_stalkMap α k)
 
 /-- Unramifiedness descends along a surjective étale morphism of sources: unramifiedness is
@@ -413,46 +415,46 @@ Tag 02KL because an étale morphism is flat and locally of finite presentation, 
 half descends stalkwise along a surjective smooth morphism, an étale morphism being smooth. -/
 @[ega "IV 17.7.7" "special case"]
 private theorem unramified_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : Surjective α) (het : Etale α)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : AlgebraicGeometry.Surjective α) (het : AlgebraicGeometry.Etale α)
     (hαk : Unramified (α ≫ k)) : Unramified k := by
-  have : Surjective α := hs
-  have : Etale α := het
+  have : AlgebraicGeometry.Surjective α := hs
+  have : AlgebraicGeometry.Etale α := het
   have h := (unramified_iff_locallyOfFiniteType_and_formallyUnramified (α ≫ k)).mp hαk
-  have : LocallyOfFiniteType (α ≫ k) := h.1
-  have : FormallyUnramified (α ≫ k) := h.2
+  have : AlgebraicGeometry.LocallyOfFiniteType (α ≫ k) := h.1
+  have : AlgebraicGeometry.FormallyUnramified (α ≫ k) := h.2
   exact (unramified_iff_locallyOfFiniteType_and_formallyUnramified k).mpr
     ⟨locallyOfFiniteType_of_comp_of_fppf α k, formallyUnramified_of_comp_surjective_etale α k⟩
 
 /-- Unramifiedness of a morphism of schemes is étale local on the source. The clause of
 Tag 03YV is recorded on `AlgebraicGeometry.unramified_isLocalAtSource`. -/
 instance isLocalAtSource_etalePrecoverage_unramified :
-    MorphismProperty.IsLocalAtSource (@Unramified.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Unramified.{u})
+    MorphismProperty.IsLocalAtSource (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @Unramified.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
     (fun g f hg hf =>
-      MorphismProperty.comp_mem _ g f (have : Etale g := hg; inferInstance) hf)
+      MorphismProperty.comp_mem _ g f (have : AlgebraicGeometry.Etale g := hg; inferInstance) hf)
     unramified_of_comp_surjective_etale
 
 /-- Unramifiedness of a morphism of schemes is étale local on the target. -/
 instance isLocalAtTarget_etalePrecoverage_unramified :
-    MorphismProperty.IsLocalAtTarget (@Unramified.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
+    MorphismProperty.IsLocalAtTarget (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
     (fun f g hf hg =>
-      MorphismProperty.comp_mem _ f g hf (have : Etale g := hg; inferInstance))
+      MorphismProperty.comp_mem _ f g hf (have : AlgebraicGeometry.Etale g := hg; inferInstance))
     unramified_of_comp_surjective_etale
 
 /-- Postcomposition with an open immersion preserves unramifiedness: an open immersion is
 étale, hence unramified. -/
 instance respectsRight_isOpenImmersion_unramified :
-    MorphismProperty.RespectsRight (@Unramified.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf :=
-    have : IsOpenImmersion g := hg
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
     MorphismProperty.comp_mem _ f g hf (inferInstance : Unramified g)
 
 /-! ### G-unramifiedness -/
@@ -466,13 +468,13 @@ smooth. -/
   ega "IV 17.7.7" "special case",
   sga "4 IV 8.5.5" "special case"]
 private theorem gUnramified_of_comp_surjective_etale
-    {X Y Z : Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : Surjective α) (het : Etale α)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y) (k : Y ⟶ Z) (hs : AlgebraicGeometry.Surjective α) (het : AlgebraicGeometry.Etale α)
     (hαk : GUnramified (α ≫ k)) : GUnramified k := by
-  have : Surjective α := hs
-  have : Etale α := het
+  have : AlgebraicGeometry.Surjective α := hs
+  have : AlgebraicGeometry.Etale α := het
   have h := (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified (α ≫ k)).mp hαk
-  have : LocallyOfFinitePresentation (α ≫ k) := h.1
-  have : FormallyUnramified (α ≫ k) := h.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (α ≫ k) := h.1
+  have : AlgebraicGeometry.FormallyUnramified (α ≫ k) := h.2
   exact (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified k).mpr
     ⟨locallyOfFinitePresentation_of_comp_of_fppf α k,
       formallyUnramified_of_comp_surjective_etale α k⟩
@@ -481,34 +483,34 @@ private theorem gUnramified_of_comp_surjective_etale
 Tag 03YV is recorded on `AlgebraicGeometry.gUnramified_isLocalAtSource_etale`. -/
 @[ega "IV 17.3.2" "Remark 17.3.2(iii)", sga "4 IV 8.5.5" "special case"]
 instance isLocalAtSource_etalePrecoverage_gUnramified :
-    MorphismProperty.IsLocalAtSource (@GUnramified.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@GUnramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @GUnramified.{u})
+    MorphismProperty.IsLocalAtSource (@GUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@GUnramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @GUnramified.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
     (fun g f hg hf =>
-      MorphismProperty.comp_mem _ g f (have : Etale g := hg; inferInstance) hf)
+      MorphismProperty.comp_mem _ g f (have : AlgebraicGeometry.Etale g := hg; inferInstance) hf)
     gUnramified_of_comp_surjective_etale
 
 /-- G-unramifiedness of a morphism of schemes is étale local on the target. -/
 @[ega "IV 17.3.2" "Remark 17.3.2(iii)"]
 instance isLocalAtTarget_etalePrecoverage_gUnramified :
-    MorphismProperty.IsLocalAtTarget (@GUnramified.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@GUnramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @GUnramified.{u})
+    MorphismProperty.IsLocalAtTarget (@GUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@GUnramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @GUnramified.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
     (fun f g hf hg =>
-      MorphismProperty.comp_mem _ f g hf (have : Etale g := hg; inferInstance))
+      MorphismProperty.comp_mem _ f g hf (have : AlgebraicGeometry.Etale g := hg; inferInstance))
     gUnramified_of_comp_surjective_etale
 
 /-- Postcomposition with an open immersion preserves G-unramifiedness: an open immersion is
 étale, hence G-unramified. -/
 instance respectsRight_isOpenImmersion_gUnramified :
-    MorphismProperty.RespectsRight (@GUnramified.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@GUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf :=
-    have : IsOpenImmersion g := hg
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
     MorphismProperty.comp_mem _ f g hf (inferInstance : GUnramified g)
 
 /-- **Stacks Project, Tag 04R3, item (10).** Being a G-unramified morphism of schemes is étale
@@ -521,9 +523,10 @@ localities used here are the ones proved in this file, which is enough, since Ta
 étale locality only. -/
 @[stacks 04R3 "g_unramified", ega "IV 17.3.2" "Remark 17.3.2(iii)"]
 theorem isEtaleLocalOnSourceAndTarget_gUnramified :
-    IsEtaleLocalOnSourceAndTarget (@GUnramified.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@GUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,11 +65,11 @@ a presentation whose generators all lie in a given maximal ideal.**
 This is `Algebra.Presentation.exists_centred_of_isAlgClosed` over a base that is only isomorphic to
 the algebraically closed field, which is the shape in which the base occurs for a scheme over
 `Spec k`: the sections `Γ(Spec k, ⊤)` are isomorphic to `k`, not equal to it. -/
-theorem exists_centred_of_ringEquiv_isAlgClosed {R : Type u} {A : Type v} [CommRing R]
+theorem _root_.Stacks.Algebra.Presentation.exists_centred_of_ringEquiv_isAlgClosed {R : Type u} {A : Type v} [CommRing R]
     [IsNoetherianRing R] [CommRing A] [Algebra R A] [Algebra.FiniteType R A] (K : Type u)
     [Field K] [IsAlgClosed K] (e : R ≃+* K) (p : Ideal A) [p.IsMaximal] :
     ∃ (n m : ℕ) (P : Algebra.Presentation R A (Fin n) (Fin m)), ∀ i, P.val i ∈ p := by
-  refine exists_centred_of_surjective_algebraMap_quotient R A p ?_
+  refine Stacks.Algebra.Presentation.exists_centred_of_surjective_algebraMap_quotient R A p ?_
   let : Field (A ⧸ p) := Ideal.Quotient.field p
   let : Algebra K R := (e.symm : K →+* R).toAlgebra
   let : Algebra K (A ⧸ p) := ((algebraMap R (A ⧸ p)).comp (algebraMap K R)).toAlgebra
@@ -113,7 +113,7 @@ theorem isNode_of_depth_eq_one_and_stalk_fittingIdeal_eq_maximalIdeal_of_isAlgCl
     Algebra.IsTranscendentalSeparable k (X.residueField x) →
       Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
           (X.presheaf.stalk x) = 1 →
-        IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+        AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
             maximalIdeal (X.presheaf.stalk x) →
           IsNode k X x := by
   intro f kToStalk hsep hdepth hfit
@@ -144,7 +144,7 @@ theorem isNode_of_depth_eq_one_and_stalk_fittingIdeal_eq_maximalIdeal_of_isAlgCl
     (stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation f x U' hxU hx
       (isAffineOpen_top (AlgebraicGeometry.Spec (.of k))) hUV k e P hv).mp hfit
   have : IsNoetherianRing (X.presheaf.stalk x) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType k f x).isNoetherianRing
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k f x).isNoetherianRing
   -- depth one plus the nodal relation is the nodal-algebra condition, which is the node condition
   have key : (Algebra.IsTranscendentalSeparable k (ResidueField (X.presheaf.stalk x)) ∧
       Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))

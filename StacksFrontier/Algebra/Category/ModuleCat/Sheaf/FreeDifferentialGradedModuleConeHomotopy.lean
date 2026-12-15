@@ -69,6 +69,7 @@ No closedness is assumed of `g`. It follows — `d g_s = d d μ_s = 0` — and i
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
@@ -76,6 +77,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 universe w t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -95,7 +97,7 @@ theorem degEqSubOneSucc (j : ℤ) : j = (j - 1) + 1 := by omega
 local sections as `SheafOfModules.castHom`. -/
 theorem homSections_eqToHom (X : ℤ → SheafOfModules.{a} R) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
     (y : (X i).val.obj U) :
-    homSections (eqToHom (congrArg X h)) U y = castHom X h U y := by
+    Root.SheafOfModules.homSections (eqToHom (congrArg X h)) U y = castHom X h U y := by
   subst h
   rfl
 
@@ -103,7 +105,7 @@ theorem homSections_eqToHom (X : ℤ → SheafOfModules.{a} R) {i j : ℤ} (h : 
 degree. -/
 theorem castHom_homSections_d (N : CochainComplex (SheafOfModules.{a} R) ℤ) (p : ℤ) {q q' : ℤ}
     (h : q = q') (U : Cᵒᵖ) (y : (N.X p).val.obj U) :
-    castHom N.X h U (homSections (N.d p q) U y) = homSections (N.d p q') U y := by
+    castHom N.X h U (Root.SheafOfModules.homSections (N.d p q) U y) = Root.SheafOfModules.homSections (N.d p q') U y := by
   subst h
   rfl
 
@@ -136,8 +138,8 @@ noncomputable def ofShiftDownHom
 theorem ofShiftDownHom_homSections
     (Φ : GradedModule.Hom (GradedModule.ofDifferentialGraded K) (gradedShiftDown N)) (n : ℤ)
     (U : Cᵒᵖ) (z : (K.complex.X (n + 1)).val.obj U) :
-    homSections (ofShiftDownHom Φ n) U z =
-      castHom N.complex.X (degSuccSubOne n) U (homSections (Φ.app (n + 1)) U z) :=
+    Root.SheafOfModules.homSections (ofShiftDownHom Φ n) U z =
+      castHom N.complex.X (degSuccSubOne n) U (Root.SheafOfModules.homSections (Φ.app (n + 1)) U z) :=
   homSections_eqToHom N.complex.X (degSuccSubOne n) U _
 
 /-- **The family carried by a homomorphism of graded modules is right `A`-linear**, in the
@@ -156,8 +158,8 @@ theorem ofShiftDownHom_mul
       ((GradedModule.ofDifferentialGraded K).smul (n + 1) i U x y) :=
     (castHom_apply (GradedModule.ofDifferentialGraded K).piece (add_right_comm n 1 i) U _).symm
   rw [hcast]
-  change homSections (ofShiftDownHom Φ (n + i)) U _ =
-    (N.mul n i).app U (homSections (ofShiftDownHom Φ n) U x) y
+  change Root.SheafOfModules.homSections (ofShiftDownHom Φ (n + i)) U _ =
+    (N.mul n i).app U (Root.SheafOfModules.homSections (ofShiftDownHom Φ n) U x) y
   refine Eq.trans (ofShiftDownHom_homSections Φ (n + i) U _) ?_
   refine Eq.trans (congrArg
     (fun z => castHom N.complex.X (degSuccSubOne (n + i)) U z)
@@ -300,15 +302,15 @@ noncomputable def freeHomotopy (n : ℤ) :
 `M^{(n+1)-1}` to `M^n`. -/
 theorem freeHomotopy_homSections (n : ℤ) (U : Cᵒᵖ)
     (z : ((freeDGModule S D).complex.X (n + 1)).val.obj U) :
-    homSections (freeHomotopy S D M μ n) U z =
+    Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U z =
       castHom M.complex.X (degSuccSubOne n) U
-        (homSections ((liftHom D.toGradedAlgebra S (gradedShiftDown M) μ).app (n + 1)) U z) :=
+        (Root.SheafOfModules.homSections ((liftHom D.toGradedAlgebra S (gradedShiftDown M) μ).app (n + 1)) U z) :=
   ofShiftDownHom_homSections _ n U z
 
 /-- The homotopy on the image of the presentation of `D[S]`. -/
 theorem freeHomotopy_freeUnit (n : ℤ) (U : Cᵒᵖ)
     (ζ : freeSections D.toGradedAlgebra S (n + 1) U) :
-    homSections (freeHomotopy S D M μ n) U
+    Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U
         ((freeUnit D.toGradedAlgebra S (n + 1)).app U ζ) =
       castHom M.complex.X (degSuccSubOne n) U
         (liftAdd D.toGradedAlgebra S (gradedShiftDown M) μ (n + 1) U ζ) :=
@@ -320,7 +322,7 @@ theorem freeHomotopy_freeUnit (n : ℤ) (U : Cᵒᵖ)
 the primitive attached to that section, acted on by the coefficient. -/
 theorem freeHomotopy_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U)
     (hs : S.HasDegree U s j) (x : (D.toGradedAlgebra.piece ((n + 1) - j)).val.obj U) :
-    homSections (freeHomotopy S D M μ n) U
+    Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U
         ((freeUnit D.toGradedAlgebra S (n + 1)).app U
           (freeOf D.toGradedAlgebra S (n + 1) U j s hs x)) =
       castHom (GradedModule.ofDifferentialGraded M).piece
@@ -340,7 +342,7 @@ theorem freeHomotopy_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U)
 of that section.** -/
 theorem freeHomotopy_generator (n : ℤ) (V : Cᵒᵖ) (s : S.sheaf.obj.obj V)
     (hs : S.HasDegree V s (n + 1)) :
-    homSections (freeHomotopy S D M μ n) V
+    Root.SheafOfModules.homSections (freeHomotopy S D M μ n) V
         (freeGeneratorSection D.toGradedAlgebra S (n + 1) V s hs) =
       castHom M.complex.X (degSuccSubOne n) V (μ.app (n + 1) V s hs) :=
   (freeHomotopy_homSections S D M μ n V _).trans
@@ -367,14 +369,14 @@ theorem freeHomotopy_mul (n i : ℤ) (U : Cᵒᵖ)
 
 variable (g : GradedGeneratorFamily S (GradedModule.ofDifferentialGraded M))
   (hg : ∀ (j : ℤ) (V : Cᵒᵖ) (s : S.sheaf.obj.obj V) (hs : S.HasDegree V s j),
-    homSections (M.complex.d (j - 1) ((j - 1) + 1)) V (μ.app j V s hs) =
+    Root.SheafOfModules.homSections (M.complex.d (j - 1) ((j - 1) + 1)) V (μ.app j V s hs) =
       castHom (GradedModule.ofDifferentialGraded M).piece (degEqSubOneSucc j) V
         (g.app j V s hs))
 
 /-- The lift of `g` on the summand of the presentation named by a local section of degree `j`. -/
 theorem liftHom_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U)
     (hs : S.HasDegree U s j) (x : (D.toGradedAlgebra.piece ((n + 1) - j)).val.obj U) :
-    homSections ((liftHom D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g).app
+    Root.SheafOfModules.homSections ((liftHom D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g).app
           (n + 1)) U
         ((freeUnit D.toGradedAlgebra S (n + 1)).app U
           (freeOf D.toGradedAlgebra S (n + 1) U j s hs x)) =
@@ -392,18 +394,18 @@ contributes, the signs `(-1)^{j-1}` and `(-1)^j` being opposite, and its first t
 `g` attaches to that local section, acted on by the coefficient. -/
 theorem freeHomotopy_delta_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U)
     (hs : S.HasDegree U s j) (x : (D.toGradedAlgebra.piece ((n + 1) - j)).val.obj U) :
-    homSections (M.complex.d n (n + 1)) U
-        (homSections (freeHomotopy S D M μ n) U
+    Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U
+        (Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U
           ((freeUnit D.toGradedAlgebra S (n + 1)).app U
             (freeOf D.toGradedAlgebra S (n + 1) U j s hs x)))
-      + homSections (freeHomotopy S D M μ (n + 1)) U
-          (homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
+      + Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U
+          (Root.SheafOfModules.homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
             ((freeUnit D.toGradedAlgebra S (n + 1)).app U
               (freeOf D.toGradedAlgebra S (n + 1) U j s hs x)))
       = castHom (GradedModule.ofDifferentialGraded M).piece (freeDegAdd (n + 1) j) U
           ((GradedModule.ofDifferentialGraded M).smul j ((n + 1) - j) U (g.app j U s hs) x) := by
   have hfirst : (GradedModule.ofDifferentialGraded M).smul ((j - 1) + 1) ((n + 1) - j) U
-        (homSections (M.complex.d (j - 1) ((j - 1) + 1)) U (μ.app j U s hs)) x =
+        (Root.SheafOfModules.homSections (M.complex.d (j - 1) ((j - 1) + 1)) U (μ.app j U s hs)) x =
       castHom (GradedModule.ofDifferentialGraded M).piece
         (show j + ((n + 1) - j) = ((j - 1) + 1) + ((n + 1) - j) by omega) U
         ((GradedModule.ofDifferentialGraded M).smul j ((n + 1) - j) U (g.app j U s hs) x) :=
@@ -411,8 +413,8 @@ theorem freeHomotopy_delta_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj
         z x) (hg j U s hs)).trans
       (Cofree.smul_castHom_left (GradedModule.ofDifferentialGraded M)
         (degEqSubOneSucc j) U _ x)
-  have hT1 : homSections (M.complex.d n (n + 1)) U
-        (homSections (freeHomotopy S D M μ n) U
+  have hT1 : Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U
+        (Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U
           ((freeUnit D.toGradedAlgebra S (n + 1)).app U
             (freeOf D.toGradedAlgebra S (n + 1) U j s hs x))) =
       castHom (GradedModule.ofDifferentialGraded M).piece
@@ -423,8 +425,8 @@ theorem freeHomotopy_delta_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj
               (show (j - 1) + (((n + 1) - j) + 1) = n + 1 by omega) U
               ((GradedModule.ofDifferentialGraded M).smul (j - 1) (((n + 1) - j) + 1) U
                 (μ.app j U s hs)
-                (homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x)) := by
-    refine Eq.trans (congrArg (fun z => homSections (M.complex.d n (n + 1)) U z)
+                (Root.SheafOfModules.homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x)) := by
+    refine Eq.trans (congrArg (fun z => Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U z)
       (freeHomotopy_freeOf S D M μ n j U s hs x)) ?_
     refine Eq.trans (dgD_castHom M (show (j - 1) + ((n + 1) - j) = n by omega)
       (show (j - 1) + ((n + 1) - j) + 1 = n + 1 by omega) U _) ?_
@@ -434,8 +436,8 @@ theorem freeHomotopy_delta_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj
     rw [hfirst, map_add, AddMonoidHom.map_zsmul]
     simp only [Cofree.castHom_castHom]
     rfl
-  have hT2 : homSections (freeHomotopy S D M μ (n + 1)) U
-        (homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
+  have hT2 : Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U
+        (Root.SheafOfModules.homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
           ((freeUnit D.toGradedAlgebra S (n + 1)).app U
             (freeOf D.toGradedAlgebra S (n + 1) U j s hs x))) =
       ((Int.negOnePow j : ℤˣ) : ℤ) •
@@ -443,47 +445,47 @@ theorem freeHomotopy_delta_freeOf (n j : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj
           (show (j - 1) + (((n + 1) - j) + 1) = n + 1 by omega) U
           ((GradedModule.ofDifferentialGraded M).smul (j - 1) (((n + 1) - j) + 1) U
             (μ.app j U s hs)
-            (homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x)) := by
-    refine Eq.trans (congrArg (fun z => homSections (freeHomotopy S D M μ (n + 1)) U z)
+            (Root.SheafOfModules.homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x)) := by
+    refine Eq.trans (congrArg (fun z => Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U z)
       ((homSections_congr (freeDGModule_complex_d S D (n + 1)) U _).trans
         ((freeD_unit S D (n + 1) U _).trans
           (congrArg
             (fun z => (freeUnit D.toGradedAlgebra S ((n + 1) + 1)).app U z)
             (dPres_freeOf S D (n + 1) U j s hs x))))) ?_
-    refine Eq.trans (congrArg (fun z => homSections (freeHomotopy S D M μ (n + 1)) U z)
+    refine Eq.trans (congrArg (fun z => Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U z)
       (freeUnit_zsmul D.toGradedAlgebra S ((n + 1) + 1) U
         ((Int.negOnePow j : ℤˣ) : ℤ) _)) ?_
-    refine Eq.trans (AddMonoidHom.map_zsmul (homSections (freeHomotopy S D M μ (n + 1)) U) _ _) ?_
+    refine Eq.trans (AddMonoidHom.map_zsmul (Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U) _ _) ?_
     refine congrArg (fun z => ((Int.negOnePow j : ℤˣ) : ℤ) • z) ?_
     refine Eq.trans (freeHomotopy_freeOf S D M μ (n + 1) j U s hs _) ?_
     refine Eq.trans (congrArg (fun z => castHom (GradedModule.ofDifferentialGraded M).piece
         (show (j - 1) + (((n + 1) + 1) - j) = n + 1 by omega) U z)
       (Cofree.smul_castHom_right (GradedModule.ofDifferentialGraded M)
         (show ((n + 1) - j) + 1 = ((n + 1) + 1) - j by omega) U (μ.app j U s hs)
-        (homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x))) ?_
+        (Root.SheafOfModules.homSections (D.complex.d ((n + 1) - j) (((n + 1) - j) + 1)) U x))) ?_
     exact Cofree.castHom_castHom (GradedModule.ofDifferentialGraded M).piece _ _ U _
   exact (congrArg₂ (fun c b => c + b) hT1 hT2).trans (add_negOnePow_zsmul_cancel j _ _)
 
 /-- **The homotopy identity on the image of the presentation of `D[S]`.** -/
 theorem freeHomotopy_delta_freeUnit (n : ℤ) (U : Cᵒᵖ)
     (ζ : freeSections D.toGradedAlgebra S (n + 1) U) :
-    homSections (M.complex.d n (n + 1)) U
-        (homSections (freeHomotopy S D M μ n) U
+    Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U
+        (Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U
           ((freeUnit D.toGradedAlgebra S (n + 1)).app U ζ))
-      + homSections (freeHomotopy S D M μ (n + 1)) U
-          (homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
+      + Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U
+          (Root.SheafOfModules.homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U
             ((freeUnit D.toGradedAlgebra S (n + 1)).app U ζ))
-      = homSections ((liftHom D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g).app
+      = Root.SheafOfModules.homSections ((liftHom D.toGradedAlgebra S (GradedModule.ofDifferentialGraded M) g).app
             (n + 1)) U
           ((freeUnit D.toGradedAlgebra S (n + 1)).app U ζ) := by
   have key :
-      ((homSections (M.complex.d n (n + 1)) U).comp
-            ((homSections (freeHomotopy S D M μ n) U).comp
+      ((Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U).comp
+            ((Root.SheafOfModules.homSections (freeHomotopy S D M μ n) U).comp
               (((freeUnit D.toGradedAlgebra S (n + 1)).app U).hom.toAddMonoidHom))
-          + (homSections (freeHomotopy S D M μ (n + 1)) U).comp
-              ((homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U).comp
+          + (Root.SheafOfModules.homSections (freeHomotopy S D M μ (n + 1)) U).comp
+              ((Root.SheafOfModules.homSections ((freeDGModule S D).complex.d (n + 1) ((n + 1) + 1)) U).comp
                 (((freeUnit D.toGradedAlgebra S (n + 1)).app U).hom.toAddMonoidHom))) =
-        (homSections ((liftHom D.toGradedAlgebra S
+        (Root.SheafOfModules.homSections ((liftHom D.toGradedAlgebra S
               (GradedModule.ofDifferentialGraded M) g).app (n + 1)) U).comp
           (((freeUnit D.toGradedAlgebra S (n + 1)).app U).hom.toAddMonoidHom) := by
     refine freeSections_addHom_ext D.toGradedAlgebra S ?_
@@ -508,3 +510,4 @@ end FreeHomotopy
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

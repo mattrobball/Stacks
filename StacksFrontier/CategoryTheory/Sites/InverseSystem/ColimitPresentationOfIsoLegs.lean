@@ -25,7 +25,7 @@ universe v u w w' v' u'
 
 namespace Stacks.WeakSites.ExtColimit
 
-open CategoryTheory.Sites.InverseSystem InverseSystemOfFiniteSites
+open InverseSystemOfFiniteSites
   Stacks.WeakSites.ColimitSiteCohomology Stacks.Homology
 
 variable {D : InverseSystemOfFiniteSites.{v, u, max u v w}}

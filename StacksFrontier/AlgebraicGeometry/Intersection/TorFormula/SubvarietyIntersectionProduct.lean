@@ -65,9 +65,10 @@ field throughout (Section 43.2), and so does that theorem.
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -405,3 +406,4 @@ theorem subvarietyIntersectionProduct_apply (K : Type u) [Field K] [IsAlgClosed 
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

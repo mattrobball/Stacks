@@ -52,11 +52,13 @@ finite type.
 * [Stacks Project, Tag 04XR](https://stacks.math.columbia.edu/tag/04XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -74,28 +76,28 @@ variable {𝒞 : Type u₁} [Category.{vb} 𝒞]
 /-- The morphism presheaf of two objects of a fibre of a category fibred in groupoids is
 isomorphic to their isomorphism presheaf. -/
 noncomputable def morPresheafIsoIsomPresheaf {𝒟 : Type u₄} [Category.{v₄} 𝒟]
-    (q : 𝒟 ⥤ 𝒞) [q.IsFibered] (hq : q.IsFiberedInGroupoids) {U : 𝒞} (x y : q.Fiber U) :
-    q.morPresheaf x y ≅ q.isomPresheaf x y := by
-  have htop : q.isomSubpresheaf x y = ⊤ := by
+    (q : 𝒟 ⥤ 𝒞) [q.IsFibered] (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U : 𝒞} (x y : q.Fiber U) :
+    (CategoryTheory.Functor.morPresheaf q x y) ≅ (CategoryTheory.Functor.isomPresheaf q x y) := by
+  have htop : (CategoryTheory.Functor.isomSubpresheaf q x y) = ⊤ := by
     refine le_antisymm le_top fun V f _ => ?_
     have _ := hq.fiber_isGroupoid V.unop.left
     change IsIso f
     infer_instance
-  have _ := (q.isomSubpresheaf x y).eq_top_iff_isIso.1 htop
-  exact (asIso (q.isomSubpresheaf x y).ι).symm
+  have _ := ((CategoryTheory.Functor.isomSubpresheaf q x y)).eq_top_iff_isIso.1 htop
+  exact (asIso ((CategoryTheory.Functor.isomSubpresheaf q x y)).ι).symm
 
 variable {𝒳 : Type u₂} [Category.{v} 𝒳] {𝒮 : Type u₃} [Category.{max v v'} 𝒮]
   {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} [p.IsFibered] [r.IsFibered]
 
 /-- The map of morphism presheaves induced by a 1-morphism of fibred categories `F`, from the
 universe lift of the morphism presheaf of `a` and `b` to the morphism presheaf of their images. -/
-noncomputable def liftedMorPresheafMap (hF : p.IsFibredOneMorphism r F)
+noncomputable def liftedMorPresheafMap (hF : (CategoryTheory.Functor.IsFibredOneMorphism p r F))
     {U : 𝒞} (a b : p.Fiber U) :
-    p.morPresheaf a b ⋙ uliftFunctor.{v'} ⟶
-      r.morPresheaf ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a)
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b) where
+    (CategoryTheory.Functor.morPresheaf p a b) ⋙ uliftFunctor.{v'} ⟶
+      (CategoryTheory.Functor.morPresheaf r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b)) where
   app g := ↾fun m => (hF.mapPullbackFiberIso a g.unop.hom).hom ≫
-    (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m.down ≫
+    (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m.down ≫
     (hF.mapPullbackFiberIso b g.unop.hom).inv
   naturality := by
     rintro ⟨g₂⟩ ⟨g₁⟩ ⟨h⟩
@@ -104,16 +106,16 @@ noncomputable def liftedMorPresheafMap (hF : p.IsFibredOneMorphism r F)
 
 /-- The map `liftedMorPresheafMap` of morphism presheaves of a fully faithful 1-morphism is an
 isomorphism. -/
-theorem isIso_liftedMorPresheafMap (hF : p.IsFibredOneMorphism r F)
+theorem isIso_liftedMorPresheafMap (hF : (CategoryTheory.Functor.IsFibredOneMorphism p r F))
     [F.Full] [F.Faithful] {U : 𝒞} (a b : p.Fiber U) :
     IsIso (liftedMorPresheafMap.{_, _, _, _, _, v'} hF a b) := by
   have happ : ∀ g, IsIso ((liftedMorPresheafMap.{_, _, _, _, _, v'} hF a b).app g) := by
     intro g
     rw [isIso_iff_bijective]
-    have hfull : (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Full :=
-      Functor.Fiber.full_mapOfComp hF.comp_eq g.unop.left
-    have hfaith : (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Faithful :=
-      Functor.Fiber.faithful_mapOfComp hF.comp_eq g.unop.left
+    have hfull : (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Full :=
+      CategoryTheory.Functor.Fiber.full_mapOfComp hF.comp_eq g.unop.left
+    have hfaith : (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Faithful :=
+      CategoryTheory.Functor.Fiber.faithful_mapOfComp hF.comp_eq g.unop.left
     constructor
     · intro m m' hmm
       exact ULift.ext (hfaith.map_injective ((cancel_mono _).1 ((cancel_epi _).1 hmm)))
@@ -129,12 +131,12 @@ theorem isIso_liftedMorPresheafMap (hF : p.IsFibredOneMorphism r F)
 
 /-- **The isomorphism sheaves of two objects of a fibre agree with those of their images** under
 a fully faithful 1-morphism of categories fibred in groupoids, after a universe lift. -/
-noncomputable def liftedIsomPresheafIso (hF : p.IsFibredOneMorphism r F)
-    [F.Full] [F.Faithful] (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+noncomputable def liftedIsomPresheafIso (hF : (CategoryTheory.Functor.IsFibredOneMorphism p r F))
+    [F.Full] [F.Faithful] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     {U : 𝒞} (a b : p.Fiber U) :
-    p.isomPresheaf a b ⋙ uliftFunctor.{v'} ≅
-      r.isomPresheaf ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a)
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b) :=
+    (CategoryTheory.Functor.isomPresheaf p a b) ⋙ uliftFunctor.{v'} ≅
+      (CategoryTheory.Functor.isomPresheaf r ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj a)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj b)) :=
   have _ := isIso_liftedMorPresheafMap.{_, _, _, _, _, v'} hF a b
   Functor.isoWhiskerRight (morPresheafIsoIsomPresheaf p hp a b).symm uliftFunctor ≪≫
     asIso (liftedMorPresheafMap.{_, _, _, _, _, v'} hF a b) ≪≫
@@ -158,7 +160,7 @@ fppf covering of the base.** Let `Q` be local on the target for the fpqc topolog
 change of `F ⟶ yoneda Z` along each `yoneda (V i) ⟶ yoneda Z` has `Q` on every étale chart, then
 so does the structural morphism of `F`. -/
 theorem holdsOnEveryEtaleChart_terminal_of_fppfFamily
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Q : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.IsLocalAtTarget
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         Space.HoldsOnEveryEtaleChart B S hS Q f.hom)
@@ -199,10 +201,10 @@ sieve the restriction of `Isom(x, y)` is isomorphic to a presheaf whose structur
 `V` has `Q` on every étale chart, then the structural morphism of `Isom(x, y)` over `T` has `Q` on
 every étale chart. -/
 theorem holdsOnEveryEtaleChart_isomPresheaf_of_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (Q : MorphismProperty Scheme.{u})
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [∀ T : BigFppfOver B S hS, MorphismProperty.IsLocalAtTarget
       (fun ⦃F G : AlgebraicSpaces B T.left.obj T.left.property⦄ (f : F ⟶ G) =>
         Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q f.hom)
@@ -215,16 +217,16 @@ theorem holdsOnEveryEtaleChart_isomPresheaf_of_local
           ∃ F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
             Space.HoldsOnEveryEtaleChart B V.left.obj V.left.property Q (terminal.from F) ∧
               Nonempty (F ≅ (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
-                𝒳.val.p.isomPresheaf x y)) →
+                (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))) →
       Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q
-        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf x y)) := by
+        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))) := by
   classical
   let _ : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   obtain ⟨_hFib, _hStack, hDiag, _hAtlas⟩ := id h𝒳
   intro x y ⟨Rsieve, hRsieve, hlocal⟩
   obtain ⟨Fisom, hFisom, ⟨eIsom⟩⟩ :=
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp hDiag T x y
-  set I := (Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf x y with hIdef
+  set I := (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) with hIdef
   have hI : IsAlgebraicSpace B T.left.obj T.left.property I :=
     isAlgebraicSpace_of_iso B T.left.obj T.left.property
       (((Functor.whiskeringRight _ _ _).obj uliftFunctor.{u, u}).preimageIso eIsom).symm hFisom
@@ -237,8 +239,8 @@ theorem holdsOnEveryEtaleChart_isomPresheaf_of_local
     (Space.isFppfCovering_yoneda_map B T.left.obj T.left.property Vi k hflat hlfp
       hsurj) ?_
   intro i
-  have hsq := OverShriek.isPullback_relocalizeRestrictCounit (m i) I
-    (fun W => OverShriek.subsingleton_yoneda_obj_mkId W)
+  have hsq := CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit (m i) I
+    (fun W => CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId W)
     ((Over.mkIdTerminal.isTerminalObj yoneda Z).from I) (yoneda.map (k i))
   let P : MorphismProperty ((BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u) :=
     fun _ _ q => Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q q
@@ -250,8 +252,8 @@ theorem holdsOnEveryEtaleChart_isomPresheaf_of_local
   obtain ⟨Fi, hFiQ, ⟨eLocal⟩⟩ := hlocal (hmem i)
   let Vi' : BigFppfOver B S hS := Over.mk (m i ≫ T.hom)
   let gi : Vi' ⟶ T := Over.homMk (m i)
-  let eFi : (OverShriek.relocalizeRestrict (m i)).obj I ≅ Fi :=
-    OverShriek.relocalizeRestrictIteratedSliceIso gi (𝒳.val.p.isomPresheaf x y) ≪≫ eLocal.symm
+  let eFi : (CategoryTheory.OverShriek.relocalizeRestrict (m i)).obj I ≅ Fi :=
+    CategoryTheory.OverShriek.relocalizeRestrictIteratedSliceIso gi ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) ≪≫ eLocal.symm
   exact Space.holdsOnEveryEtaleChart_of_isTerminal B (Wv i).obj (Wv i).property terminalIsTerminal
     (Over.mkIdTerminal.isTerminalObj yoneda _) _ _
     ((Space.holdsOnEveryEtaleChart_terminal_iff_of_iso B (Wv i).obj (Wv i).property Q eFi).mpr hFiQ)
@@ -264,12 +266,12 @@ that the presheaf of arrows from `x'` to `y'` has `Q` on every étale chart for 
 `y'` of the object space over a common test object which are equal whenever `x = y`. Then the
 structural morphism of `Isom(x, y)`, read over `T`, has `Q` on every étale chart. -/
 theorem holdsOnEveryEtaleChart_isomPresheaf_of_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     {Z₀ : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Z₀)
     (eQ : StacksRepresentableCFG.EquivalenceOver (quotientStack G).p 𝒳.val.p)
-    (Q : MorphismProperty Scheme.{u})
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [∀ T : BigFppfOver B S hS, MorphismProperty.IsLocalAtTarget
       (fun ⦃F G : AlgebraicSpaces B T.left.obj T.left.property⦄ (f : F ⟶ G) =>
         Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q f.hom)
@@ -283,21 +285,21 @@ theorem holdsOnEveryEtaleChart_isomPresheaf_of_presentation
             (pullback.fst (prod.lift (yonedaEquiv.symm y') (yonedaEquiv.symm x'))
               (prod.lift G.target.hom G.source.hom))) →
       Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q
-        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf x y)) := by
+        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))) := by
   classical
   let _ : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro x y hQ
-  have hLift : 𝒳.val.p.IsFibredOneMorphism (quotientStack G).p eQ.inv.functor :=
+  have hLift : (CategoryTheory.Functor.IsFibredOneMorphism 𝒳.val.p (quotientStack G).p eQ.inv.functor) :=
     { comp_eq := eQ.inv.w
       map_isStronglyCartesian := by
         intro A A' g a b k hk
-        exact eQ.toEquivalence.symm.isStronglyCartesian_map_functor
-          (quotientStack G).p eQ.inv.w g k hk }
+        exact (CategoryTheory.Equivalence.isStronglyCartesian_map_functor eQ.toEquivalence.symm
+          (quotientStack G).p eQ.inv.w g k hk) }
   let _ : eQ.inv.functor.Full := eQ.toEquivalence.fullyFaithfulInverse.full
   let _ : eQ.inv.functor.Faithful := eQ.toEquivalence.fullyFaithfulInverse.faithful
-  let lift := Functor.fiberFunctorOfCompEq hLift.comp_eq T
-  let eC : 𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u + 1, u} ≅
-      (quotientStack G).p.isomPresheaf (lift.obj x) (lift.obj y) :=
+  let lift := CategoryTheory.Functor.fiberFunctorOfCompEq hLift.comp_eq T
+  let eC : (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u + 1, u} ≅
+      (CategoryTheory.Functor.isomPresheaf (quotientStack G).p (lift.obj x) (lift.obj y)) :=
     liftedIsomPresheafIso hLift 𝒳.isFiberedInGroupoids
       (isFiberedInGroupoids_quotientStack G) x y
   obtain ⟨Rsieve, hRsieve, hlocal⟩ :=
@@ -317,25 +319,25 @@ let `x`, `y` be two objects of the fibre of `𝒳` over `T`. Then the structural
 isomorphism sheaf `Isom(x, y)`, read over `T`, is locally of finite type. -/
 @[stacks 04XR]
 theorem isLocallyOfFiniteType_isomPresheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (T : BigFppfOver B S hS) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∀ x y : 𝒳.val.p.Fiber T,
       Space.IsLocallyOfFiniteType B T.left.obj T.left.property
-        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf x y)) := by
+        (terminal.from ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))) := by
   classical
   let _ : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   obtain ⟨_hFib, _hStack, _hDiag, hAtlas⟩ := id h𝒳
   obtain ⟨U, fU, hfU, hprop⟩ := hAtlas
   intro x y
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS U
   let Uspace : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let eU : StacksRepresentableCFG.EquivalenceOver 𝒰.val.p
-      (presheafOfCategories (Uspace.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      (CategoryTheory.presheafOfCategories (Uspace.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let Fmor : 𝒰 ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom fU
   have hFmor : IsRepresentableByAlgebraicSpaces B S hS Fmor.hom := hfU
   obtain ⟨Rsp, hRsp, hER⟩ :=
@@ -345,7 +347,7 @@ theorem isLocallyOfFiniteType_isomPresheaf
   let Rspace : AlgebraicSpaces B S hS := ⟨Rsp, hRsp⟩
   obtain ⟨eR⟩ : Nonempty (StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳 Fmor.hom).val.p
-      (presheafOfCategories (Rspace.obj ⋙ typeToCat)).p) := hER
+      (CategoryTheory.presheafOfCategories (Rspace.obj ⋙ typeToCat)).p) := hER
   have hsmoothRel : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) Fmor hFmor :=
     fun V z hz F' hF' hE => (hprop V z hz F' hF' hE).2
@@ -361,3 +363,4 @@ theorem isLocallyOfFiniteType_isomPresheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

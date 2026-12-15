@@ -99,9 +99,10 @@ reading.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.SemiCartesianMonoidalCategory.toMonoidalCategory
 
@@ -179,12 +180,12 @@ def abelianInverseImageSquareIso
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₃).symm
   let E₄ : CommGrp (Sheaf J₄ (Type w)) ≌ Sheaf J₄ AddCommGrpCat.{w} :=
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₄).symm
-  Equivalence.conjugateCompIso E₁ E₂ E₄
+  CategoryTheory.Equivalence.conjugateCompIso E₁ E₂ E₄
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₂ a)
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₄ b) ≪≫
     Functor.isoWhiskerLeft E₁.inverse
       (Functor.isoWhiskerRight (commGrpInverseImageSquareIso a b c d α) E₄.functor) ≪≫
-    (Equivalence.conjugateCompIso E₁ E₃ E₄
+    (CategoryTheory.Equivalence.conjugateCompIso E₁ E₃ E₄
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₃ c)
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₄ d)).symm
 
@@ -228,7 +229,7 @@ def abelianInverseImageCompIso
   exact Functor.isoWhiskerLeft E₁.inverse
       (Functor.isoWhiskerRight
         (Functor.mapCommGrpNatIso α ≪≫ Functor.mapCommGrpCompIso) E₃.functor) ≪≫
-    (Equivalence.conjugateCompIso E₁ E₂ E₃
+    (CategoryTheory.Equivalence.conjugateCompIso E₁ E₂ E₃
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₂ a)
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₃ b)).symm
 
@@ -237,10 +238,11 @@ end Comp
 end StacksTag03LR
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The abelian inverse image is compatible with composition -/
 
@@ -256,9 +258,9 @@ It is `AlgebraicGeometry.Space.smallToposMorphism_comp_inverseImage`, the same s
 sheaves of sets, carried over by `StacksTag03LR.abelianInverseImageCompIso`. -/
 @[stacks 03G2 "part (3), inverse-image composition at abelian coefficients"]
 def smallToposMorphism_comp_abelianInverseImage (f : X ⟶ Y) (g : Y ⟶ Z) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS (f ≫ g)) ≅
-      Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS f) :=
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS (f ≫ g)) ≅
+      CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f) :=
   StacksTag03LR.abelianInverseImageCompIso _ _ _
     (smallToposMorphism_comp_inverseImage B S hS f g)
 
@@ -294,10 +296,10 @@ def smallEtaleInverseImageSquareIsoOfComm (hw : i ≫ f = f' ≫ g) :
 It is `AlgebraicGeometry.Space.smallEtaleInverseImageSquareIsoOfComm` carried to abelian
 coefficients by `StacksTag03LR.abelianInverseImageSquareIso`. -/
 def smallEtaleAbelianInverseImageSquareIsoOfComm (hw : i ≫ f = f' ≫ g) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS f') ≅
-      Sites.abelianInverseImage (smallToposMorphism B S hS f) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS i) :=
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f') ≅
+      CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS i) :=
   StacksTag03LR.abelianInverseImageSquareIso _ _ _ _
     (smallEtaleInverseImageSquareIsoOfComm B S hS i f' f g hw)
 
@@ -316,10 +318,10 @@ sheaves of sets, this is the datum of which the inverse of
 adjunction mate; that identification is not proved here either. -/
 @[stacks 03LR "the inverse-image footnote, at abelian coefficients"]
 def smallEtaleAbelianInverseImageSquareIso (sq : IsPullback i f' f g) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS f') ≅
-      Sites.abelianInverseImage (smallToposMorphism B S hS f) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS i) :=
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f') ≅
+      CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS i) :=
   smallEtaleAbelianInverseImageSquareIsoOfComm B S hS i f' f g sq.w
 
 end Square
@@ -356,17 +358,17 @@ def closedHigherSectionsWithSupportOnSubspaceIso {W Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) (iY : Z ⟶ Y) (iX : W ⟶ X) (k : W ⟶ Z)
     (hk : IsPullback k.hom iX.hom iY.hom f.hom) (q : ℕ) :
     (closedSectionsWithSupport.{u + 1} B S hS iY).rightDerived q ⋙
-        (Sites.abelianInverseImage (smallToposMorphism B S hS iY) ⋙
-          Sites.abelianInverseImage (smallToposMorphism B S hS k)) ≅
+        (CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iY) ⋙
+          CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS k)) ≅
       etaleAbelianRestriction.{u + 1} B S hS f hf ⋙
         ((closedSectionsWithSupport.{u + 1} B S hS iX).rightDerived q ⋙
-          Sites.abelianInverseImage (smallToposMorphism B S hS iX)) :=
+          CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iX)) :=
   let Pq := (closedSectionsWithSupport.{u + 1} B S hS iY).rightDerived q
   let Qq := (closedSectionsWithSupport.{u + 1} B S hS iX).rightDerived q
   let Rf := etaleAbelianRestriction.{u + 1} B S hS f hf
-  let LX := Sites.abelianInverseImage (smallToposMorphism B S hS iX)
-  let e₀ : Sites.abelianInverseImage (smallToposMorphism B S hS iY) ⋙
-      Sites.abelianInverseImage (smallToposMorphism B S hS k) ≅ Rf ⋙ LX :=
+  let LX := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iX)
+  let e₀ : CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iY) ⋙
+      CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS k) ≅ Rf ⋙ LX :=
     (smallEtaleAbelianInverseImageSquareIsoOfComm B S hS k iX iY f
         (by apply ObjectProperty.hom_ext; exact hk.w)).symm ≪≫
       Functor.isoWhiskerRight (smallToposMorphism_abelianInverseImageIso B S hS f hf) LX
@@ -406,28 +408,28 @@ def closedHigherSectionsWithSupportOnZIso {W Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) (iY : Z ⟶ Y) (iX : W ⟶ X) (k : W ⟶ Z) [IsIso k]
     (hk : IsPullback k.hom iX.hom iY.hom f.hom) (q : ℕ) :
     (closedSectionsWithSupport.{u + 1} B S hS iY).rightDerived q ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS iY) ≅
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iY) ≅
       etaleAbelianRestriction.{u + 1} B S hS f hf ⋙
         ((closedSectionsWithSupport.{u + 1} B S hS iX).rightDerived q ⋙
-          (Sites.abelianInverseImage (smallToposMorphism B S hS iX) ⋙
-            Sites.abelianInverseImage (smallToposMorphism B S hS (inv k)))) :=
+          (CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iX) ⋙
+            CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS (inv k)))) :=
   let Pq := (closedSectionsWithSupport.{u + 1} B S hS iY).rightDerived q
   let Qq := (closedSectionsWithSupport.{u + 1} B S hS iX).rightDerived q
   let Rf := etaleAbelianRestriction.{u + 1} B S hS f hf
-  let LY := Sites.abelianInverseImage (smallToposMorphism B S hS iY)
-  let LX := Sites.abelianInverseImage (smallToposMorphism B S hS iX)
-  let LK := Sites.abelianInverseImage (smallToposMorphism B S hS k)
-  let LKi := Sites.abelianInverseImage (smallToposMorphism B S hS (inv k))
-  let TZ := Sites.abelianInverseImage (smallToposMorphism B S hS (𝟙 Z))
+  let LY := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iY)
+  let LX := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS iX)
+  let LK := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS k)
+  let LKi := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS (inv k))
+  let TZ := CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS (𝟙 Z))
   let c₁ : LK ⋙ LKi ≅ TZ :=
     (smallToposMorphism_comp_abelianInverseImage B S hS (inv k) k).symm ≪≫
       eqToIso (congrArg
-        (fun h : Z ⟶ Z => Sites.abelianInverseImage (smallToposMorphism B S hS h))
+        (fun h : Z ⟶ Z => CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS h))
         (IsIso.inv_hom_id k))
   let c₂ : LY ⋙ TZ ≅ LY :=
     (smallToposMorphism_comp_abelianInverseImage B S hS (𝟙 Z) iY).symm ≪≫
       eqToIso (congrArg
-        (fun h : Z ⟶ Y => Sites.abelianInverseImage (smallToposMorphism B S hS h))
+        (fun h : Z ⟶ Y => CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS h))
         (Category.id_comp iY))
   let a₁ : Pq ⋙ LY ≅ Pq ⋙ (LY ⋙ TZ) := Functor.isoWhiskerLeft Pq c₂.symm
   let a₂ : Pq ⋙ (LY ⋙ TZ) ≅ Pq ⋙ (LY ⋙ (LK ⋙ LKi)) :=
@@ -450,3 +452,4 @@ end OnSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

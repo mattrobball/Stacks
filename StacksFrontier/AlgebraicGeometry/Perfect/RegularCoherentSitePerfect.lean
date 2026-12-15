@@ -98,14 +98,16 @@ by `attribute [local instance]`.
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace.PerfectComplexes
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 open AlgebraicGeometry.RingedSpace.PseudoCoherence
 
@@ -117,7 +119,7 @@ over the slice sheaf of rings `O_X|_W`, in the sense of [Stacks, Tag 08FL], toge
 quasi-isomorphism from it to the restriction of `E` to the site over `W`. -/
 def HasSitePerfectModel (E : CochainComplex (OXMod.{u} X) ℤ) (W : Opens X.carrier) : Prop :=
   ∃ P : CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over W)) ℤ,
-    _root_.IsStrictlyPerfect ((structureSheafOfRings X).over W) P ∧
+    IsStrictlyPerfect ((structureSheafOfRings X).over W) P ∧
     ∃ q : P ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E W, QuasiIso q
 
 /-- An exact functor of sheaves of modules carrying the unit sheaf to the unit sheaf transports a
@@ -131,11 +133,11 @@ private theorem exists_strictlyPerfect_quasiIso_of_exact
     (F : SheafOfModules.{u} R ⥤ SheafOfModules.{u} S) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (η : SheafOfModules.unit S ≅ F.obj (SheafOfModules.unit R))
-    {P : CochainComplex (SheafOfModules.{u} R) ℤ} (hP : _root_.IsStrictlyPerfect R P)
+    {P : CochainComplex (SheafOfModules.{u} R) ℤ} (hP : IsStrictlyPerfect R P)
     {E' : CochainComplex (SheafOfModules.{u} R) ℤ} {E : CochainComplex (SheafOfModules.{u} S) ℤ}
     (q : P ⟶ E') [QuasiIso q]
     (e : (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj E' ≅ E) :
-    ∃ P' : CochainComplex (SheafOfModules.{u} S) ℤ, _root_.IsStrictlyPerfect S P' ∧
+    ∃ P' : CochainComplex (SheafOfModules.{u} S) ℤ, IsStrictlyPerfect S P' ∧
       ∃ q' : P' ⟶ E, QuasiIso q' := by
   have : F.PreservesHomology := Functor.preservesHomologyOfExact F
   exact ⟨_, Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex F η hP,
@@ -236,7 +238,7 @@ It is `AlgebraicGeometry.isPerfect_single_of_isCoherent_of_isRegular`, the same 
 underlying ringed space, carried across `isPerfect_ringedSite`; no quasi-compactness is needed,
 for the same reason as there. -/
 theorem isPerfect_singleFunctor_of_isCoherent_of_isRegular {X : Scheme.{u}} (hX : IsRegular X)
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (Stacks.SheafOfModules.ringedSite X.sheaf).IsPerfect
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -247,3 +249,4 @@ theorem isPerfect_singleFunctor_of_isCoherent_of_isRegular {X : Scheme.{u}} (hX 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -27,28 +27,30 @@ affine étale chart `U` of `X` and a prime `𝔭` of `Γ(U)` (the point of `U` o
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The prime of `Γ(Z, ⊤)` of a point of a scheme `Z` lies over the prime of its image. -/
-theorem toSpecΓ_asIdeal_map {Z Y : Scheme.{u}} (f : Z ⟶ Y) (z : Z) :
+theorem toSpecΓ_asIdeal_map {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y) (z : Z) :
     (Y.toSpecΓ (f z)).asIdeal = Ideal.comap f.appTop.hom (Z.toSpecΓ z).asIdeal := by
-  have := congrArg (fun k => k z) (Scheme.toSpecΓ_naturality f)
-  simp only [Scheme.Hom.comp_apply] at this
+  have := congrArg (fun k => k z) (AlgebraicGeometry.Scheme.toSpecΓ_naturality f)
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at this
   rw [this]
   rfl
 
 /-- A point of a scheme lies in the basic open of `g` exactly when `g` is outside its prime. -/
-theorem mem_basicOpen_iff_not_mem_toSpecΓ {Z : Scheme.{u}} (z : Z) (g : Γ(Z, ⊤)) :
+theorem mem_basicOpen_iff_not_mem_toSpecΓ {Z : AlgebraicGeometry.Scheme.{u}} (z : Z) (g : Γ(Z, ⊤)) :
     z ∈ Z.basicOpen g ↔ g ∉ (Z.toSpecΓ z).asIdeal := by
-  rw [← Scheme.toSpecΓ_preimage_basicOpen]
+  rw [← AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen]
   rfl
 
 /-- **An affine chart and a prime at a point lying over `T₀`.** -/
@@ -59,14 +61,14 @@ theorem exists_isAffineChart_prime_of_pointsMap_mem_range (X : AlgebraicSpaces B
       Set.range (pointsMap B S hS (yoneda.obj T₀) (yoneda.map p₀))) :
     ∃ (U : SmallEtale B S hS X.obj) (_ : IsAffineChart B S hS X.obj U)
       (P : Ideal Γ(chartScheme U, ⊤)), P.IsPrime ∧
-      RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map p₀)).hom ≤
-        P.comap (Scheme.Hom.appTop
+      RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map p₀)).hom ≤
+        P.comap (AlgebraicGeometry.Scheme.Hom.appTop
           ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (U.obj.hom ≫ h)))).hom ∧
       ∀ g : Γ(chartScheme U, ⊤), g ∉ P →
         x ∈ chartPointsRange (X := X) (openChart B S hS X.obj U ((chartScheme U).basicOpen g)) := by
   obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.obj X.property x
   let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
-  let Z : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj W
+  let Z : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj W
   let s : Z := pointsToScheme B S hS W w
   refine ⟨U, hWaff, (Z.toSpecΓ s).asIdeal, (Z.toSpecΓ s).isPrime, ?_, fun g hg => ?_⟩
   · obtain ⟨t, ht⟩ := hx
@@ -76,19 +78,19 @@ theorem exists_isAffineChart_prime_of_pointsMap_mem_range (X : AlgebraicSpaces B
       rfl
     have e2 := congrArg (pointsToScheme B S hS T) (ht.trans e1)
     rw [pointsToScheme_pointsMap_yoneda, pointsToScheme_pointsMap_yoneda] at e2
-    have key : Ideal.comap (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map p₀)).hom
+    have key : Ideal.comap (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map p₀)).hom
           (((BigFppfOver.toScheme B S hS).obj T₀).toSpecΓ
             (pointsToScheme B S hS T₀ t)).asIdeal =
-        Ideal.comap (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+        Ideal.comap (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (U.obj.hom ≫ h)))).hom (Z.toSpecΓ s).asIdeal :=
       (toSpecΓ_asIdeal_map _ _).symm.trans
-        ((congrArg (fun z => (Scheme.toSpecΓ _ z).asIdeal) e2).trans (toSpecΓ_asIdeal_map _ _))
+        ((congrArg (fun z => (AlgebraicGeometry.Scheme.toSpecΓ _ z).asIdeal) e2).trans (toSpecΓ_asIdeal_map _ _))
     intro a ha
     rw [← key, Ideal.mem_comap, RingHom.mem_ker.1 ha]
     exact Ideal.zero_mem _
   · let O := (chartScheme U).basicOpen g
     obtain ⟨s', hs'⟩ : s ∈ Set.range O.ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact (mem_basicOpen_iff_not_mem_toSpecΓ s g).2 hg
     let w' := (pointsEquivScheme B S hS (openSub W O)).symm s'
     refine ⟨w', ?_⟩
@@ -103,3 +105,4 @@ theorem exists_isAffineChart_prime_of_pointsMap_mem_range (X : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

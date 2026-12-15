@@ -79,15 +79,17 @@ of its proof, and the tag belongs on the general statement, which is
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Z Q : AlgebraicSpaces B S hS}
 
 /-- Pullbacks in presheaves on the big fppf site over `S` (instance search times out without
@@ -112,7 +114,7 @@ variable (x : X ⟶ Z) (z : Z ⟶ Q)
 `T ×_Q Z`**: the inclusion of the open subspace followed by the base change of `x`. -/
 noncomputable def finitePairZComparison {T : BigFppfOver B S hS}
     (q : FiniteOpenSubspace B S hS (x ≫ z) (schemeSpace T)) :
-    q.subspace.toFunctor ⟶ pullback q.toBase.hom z.hom :=
+    q.subspace.toFunctor ⟶ Limits.pullback q.toBase.hom z.hom :=
   q.subspace.ι ≫ pairAmbientProjection x z q.toBase.hom
 
 /-- **The projection of the open subspace of a pair of Stacks 04PC to the base.** -/
@@ -205,9 +207,9 @@ theorem finitePairZComparison_restrictionPairFinitePart (hx : IsEtale B S hS x.h
 image of the lift of a pair.** The inverse of the comparison, followed by the projection to `X`,
 is the second component of the pair, and the image of its lift is the given subspace. -/
 theorem exists_pairLift_range_eq {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q.obj)
-    (Sq : Subfunctor (pullback a (x ≫ z).hom))
+    (Sq : Subfunctor (Limits.pullback a (x ≫ z).hom))
     (hiso : IsIso (Sq.ι ≫ pairAmbientProjection x z a)) :
-    ∃ (l : pullback a z.hom ⟶ X.obj) (hl : l ≫ x.hom = pullback.snd a z.hom),
+    ∃ (l : Limits.pullback a z.hom ⟶ X.obj) (hl : l ≫ x.hom = pullback.snd a z.hom),
       Subfunctor.range
           (pairLift (⟨a, l, hl⟩ : RestrictionPair B S hS x z (yoneda.obj T))) = Sq := by
   set e := Sq.ι ≫ pairAmbientProjection x z a with he
@@ -525,3 +527,4 @@ end Separated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,15 +29,17 @@ preserves epimorphisms; and the formal argument of
 * `AlgebraicGeometry.Stack.universallyInjective_algebraMap_tensorFunctor_of_coherentGeneration`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory MonObj
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
 
@@ -67,8 +69,8 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_coherentGeneration
         ∃ (𝓓 : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
             𝒳.val.isFiberedInGroupoids) (ev : 𝓕 ⊗ 𝓓 ⟶ 𝟙_ _),
           Epi ((λ_ 𝓓).inv ≫ s ▷ 𝓓 ≫ ev)) :
-    letI := Functor.tensorFunctorCommRing F G
-    letI := Functor.tensorFunctorAlgebraStr F G
+    letI := CategoryTheory.Functor.tensorFunctorCommRing F G
+    letI := CategoryTheory.Functor.tensorFunctorAlgebraStr F G
     Algebra.UniversallyInjective R (F.obj G) := by
   have := FibredSite.hasColimitsOfSize_quasicoherentModules' B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
@@ -87,7 +89,7 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_coherentGeneration
     PreservesFiniteColimits.preservesFiniteColimits WalkingSpan
   have : F.PreservesEpimorphisms := preservesEpimorphisms_of_preservesColimitsOfShape F
   have := coherentQuasicoherent_isMonoidal B S hS 𝒳 h𝒳.2.2
-  exact Functor.universallyInjective_algebraMap_tensorFunctor_of_ind F
+  exact CategoryTheory.Functor.universallyInjective_algebraMap_tensorFunctor_of_ind F
     (coherentQuasicoherent B S hS 𝒳) G
     (isFinitelyPresentable_of_isCoherent B S hS 𝒳 h𝒳 _
       ((coherentQuasicoherent B S hS 𝒳).prop_unit))
@@ -96,3 +98,4 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_coherentGeneration
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -67,8 +67,8 @@ are those of the integers, the alternating rank of a complex being any integer.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -142,7 +142,7 @@ theorem isFiniteLocallyFree_biproduct (n : ℕ) {ι : Type} [Fintype ι]
     exact @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u}
       _ _ _ _
       _ _ _ 0 (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero.{u}
-        (isZero_biproduct_of_isEmpty f))
+        (CategoryTheory.Limits.isZero_biproduct_of_isEmpty f))
   | succ n ih =>
     obtain ⟨i⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
     have h₃ := ih (ι := {j // j ≠ i}) (by have := card_subtype_ne i; omega)
@@ -165,7 +165,7 @@ theorem isFiniteLocallyFreeOfRank_biproduct (n : ℕ) {ι : Type} [Fintype ι]
   | zero =>
     have : IsEmpty ι := Fintype.card_eq_zero_iff.1 hn
     exact GenuineChern.rank_of_iso (Iso.refl _) (by simp)
-      (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_biproduct_of_isEmpty f))
+      (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (CategoryTheory.Limits.isZero_biproduct_of_isEmpty f))
   | succ n ih =>
     obtain ⟨i⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
     have h₃ := ih (ι := {j // j ≠ i}) (by have := card_subtype_ne i; omega)
@@ -206,7 +206,7 @@ private theorem sum_biproduct_of_additive {A : Type*} [AddCommMonoid A]
   induction n generalizing ι t with
   | zero =>
     have : IsEmpty ι := Fintype.card_eq_zero_iff.1 hn
-    rw [hzero ht (isZero_biproduct_of_isEmpty f), Finset.univ_eq_empty, Finset.sum_empty]
+    rw [hzero ht (CategoryTheory.Limits.isZero_biproduct_of_isEmpty f), Finset.univ_eq_empty, Finset.sum_empty]
   | succ n ih =>
     obtain ⟨i⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
     have h₃ := isFiniteLocallyFreeOfRank_biproduct _ rfl (fun j : {j // j ≠ i} ↦ f j)
@@ -444,7 +444,7 @@ theorem moduleChernPair_congr {M M' : T.Modules} {r r' : ℕ}
   rcases isEmpty_or_nonempty T with hT | ⟨⟨y⟩⟩
   · have := TotalChowClass.subsingleton_of_isEmpty sT
     exact ChernPair.ext (Subtype.ext (Subsingleton.elim _ _)) (Subtype.ext (Subsingleton.elim _ _))
-  · obtain rfl : r = r' := Scheme.Modules.isFiniteLocallyFreeOfRank_unique M'
+  · obtain rfl : r = r' := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique M'
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e hM) hM' y
     exact chernPairOf_congr C sT (totalChern_congr C sT e rfl) _ _
 
@@ -783,14 +783,14 @@ theorem powerSumComplexBounded_tensorTotal (τ : ℤ →₀ ℕ)
     (hτ : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((pullbackComplex g (tensorTotal P Q)).X n) (τ n)) (p : ℕ) :
     powerSumComplexBounded C sT (pullbackComplex g (tensorTotal P Q)) τ hτ p =
-      ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
         (powerSumComplexBounded C sT (pullbackComplex g P) ρ hρ q.1 *
           powerSumComplexBounded C sT (pullbackComplex g Q) σ hσ q.2) := by
   have hT := isFiniteLocallyFreeOfRank_pullbackComplex_tensorTotal g P Q ρ σ hρ hσ
   rw [powerSumComplexBounded_congr C sT _ (fun n ↦ Iso.refl _) τ (tensorRank ρ σ) hτ hT p,
     powerSumComplexBounded_eq_sum C sT _ _ hT p _ (tensorRank_eq_zero_of_notMem ρ σ)]
   have hterm : ∀ n, (let := hT n; powerSumTotal C sT ((pullbackComplex g (tensorTotal P Q)).X n)
-      (tensorRank ρ σ n) p) = ∑ j : tensorSupport ρ σ n, ∑ q ∈ antidiagonal p,
+      (tensorRank ρ σ n) p) = ∑ j : tensorSupport ρ σ n, ∑ q ∈ HasAntidiagonal.antidiagonal p,
         (p.choose q.1 : ℤ) • ((let := hρ j.val.val.1; powerSumTotal C sT
           ((pullbackComplex g P).X j.val.val.1) (ρ j.val.val.1) q.1) *
           (let := hσ j.val.val.2; powerSumTotal C sT ((pullbackComplex g Q).X j.val.val.2)
@@ -811,7 +811,7 @@ theorem powerSumComplexBounded_tensorTotal (τ : ℤ →₀ ℕ)
       (@powerSumTotal_sheafTensor C T sT _ _ _ (ρ j.val.val.1) (σ j.val.val.2) (hρ j.val.val.1)
           (hσ j.val.val.2) p)
   simp_rw [hterm]
-  rw [sum_tensorSupport ρ σ (fun a b ↦ ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+  rw [sum_tensorSupport ρ σ (fun a b ↦ ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
       ((let := hρ a; powerSumTotal C sT ((pullbackComplex g P).X a) (ρ a) q.1) *
         (let := hσ b; powerSumTotal C sT ((pullbackComplex g Q).X b) (σ b) q.2))) _
       fun a ha b hb ↦ mem_image_add_of_mem_support ρ σ a b ha hb]
@@ -929,7 +929,7 @@ theorem pullback_tensorTotal_X (g : T ⟶ Y) (P Q : CochainComplex Y.Modules ℤ
       simp only [Set.mem_preimage, Set.mem_singleton_iff] at h
       change j.val.val.1 + j.val.val.2 = n at h
       omega⟩
-    exact (isZero_biproduct_of_isEmpty _).of_iso e
+    exact (CategoryTheory.Limits.isZero_biproduct_of_isEmpty _).of_iso e
 
 /-- **The total tensor complex of two locally bounded complexes of finite locally free modules is
 one again.** Near a point both complexes are bounded, and there the terms of the total complex
@@ -940,7 +940,7 @@ theorem isLocallyBoundedFiniteLocallyFree_tensorTotal {P Q : CochainComplex Y.Mo
   choose U hyU lo hi hU using hP.2
   choose V hyV lo' hi' hV using hQ.2
   let W : Y → Y.Opens := fun y ↦ U y ⊓ V y
-  let e : ∀ (y : Y) (M : Y.Modules), (RingedSpace.restrictModules Y.toRingedSpace (W y)).obj M ≅
+  let e : ∀ (y : Y) (M : Y.Modules), (AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace (W y)).obj M ≅
       (Scheme.Modules.pullback (W y).ι).obj M := fun y M ↦
     (Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Y (W y)).app M ≪≫
       (Scheme.Modules.restrictFunctorIsoPullback (W y).ι).app M
@@ -993,7 +993,7 @@ bounded complexes of finite locally free modules are
 `P_p(Tot(P ⊗ Q)) = ∑_{p₁ + p₂ = p} C(p, p₁) P_{p₁}(P) P_{p₂}(Q)`. -/
 theorem powerSumComplex_tensorTotal (p : ℕ) :
     powerSumComplex C sY (isLocallyBoundedFiniteLocallyFree_tensorTotal hP hQ) p =
-      ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
         (powerSumComplex C sY hP q.1 * powerSumComplex C sY hQ q.2) := by
   refine TotalChowClass.eq_of_res_eq_of_complexRank₂ C sY hP hQ
     fun {T sT _} g _ hs ρ σ hρ hσ ↦ ?_

@@ -159,30 +159,30 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Fibre products of étale charts -/
 
 /-- Being an étale chart of `F` is invariant under isomorphism of scheme charts, because the
 representable étale morphisms to `F` are closed under isomorphism. -/
-instance isEtaleChart_isClosedUnderIsomorphisms :
-    (IsEtaleChart B S hS F).IsClosedUnderIsomorphisms :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isEtaleChart_isClosedUnderIsomorphisms :
+    (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).IsClosedUnderIsomorphisms :=
   inferInstanceAs (((MorphismProperty.inverseImage
     (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B S hS)).presheaf.costructuredArrowObj
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.costructuredArrowObj
       yoneda (X := F)).IsClosedUnderIsomorphisms)
 
 /-- A fibre product of two étale charts of `F`, formed in the scheme charts of `F`, is again an
 étale chart: the projection to the first factor is a base change of the morphism of charts
 induced by the second, hence étale by part (2) of Stacks 03EC and stability of étaleness under
 base change, and part (1) of Stacks 03EC composes it with a chart to give a chart. -/
-instance isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan :
-    (IsEtaleChart B S hS F).IsClosedUnderLimitsOfShape WalkingCospan := by
+instance _root_.Stacks.AlgebraicGeometry.Space.isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan :
+    (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).IsClosedUnderLimitsOfShape WalkingCospan := by
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   intro X hX
   obtain ⟨D, hD⟩ := hX
-  set G := BigFppfOver.toScheme B S hS
+  set G := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let pl := limit.π D WalkingCospan.left
   have hpb : IsPullback (G.map pl.left) (G.map (limit.π D WalkingCospan.right).left)
       (G.map (D.map WalkingCospan.Hom.inl).left)
@@ -190,7 +190,7 @@ instance isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan :
     IsPullback.of_isLimit_cone
       (isLimitOfPreserves (CostructuredArrow.proj yoneda F ⋙ G) (limit.isLimit D))
   have hr : Etale (G.map (D.map WalkingCospan.Hom.inr).left) :=
-    etale_of_comp_etale_chart B S hS (hD WalkingCospan.right) (hD WalkingCospan.one)
+    Stacks.AlgebraicGeometry.Space.etale_of_comp_etale_chart B S hS (hD WalkingCospan.right) (hD WalkingCospan.one)
       (D.map WalkingCospan.Hom.inr).w
   have hpl : Etale (G.map pl.left) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hr
@@ -198,33 +198,33 @@ instance isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan :
     (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) G)) (limit D).hom
   rw [show (limit D).hom = yoneda.map pl.left ≫ (D.obj WalkingCospan.left).hom by
     simp [pl]]
-  exact etale_comp_of_scheme B S hS pl.left (D.obj WalkingCospan.left).hom hpl
+  exact Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS pl.left (D.obj WalkingCospan.left).hom hpl
     (hD WalkingCospan.left)
 
 namespace SmallEtale
 
 /-- The small étale site of `F` has fibre products. -/
-instance instHasPullbacks : HasPullbacks (SmallEtale B S hS F) :=
-  inferInstanceAs (HasPullbacks (IsEtaleChart B S hS F).FullSubcategory)
+instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.instHasPullbacks : HasPullbacks (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :=
+  inferInstanceAs (HasPullbacks (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).FullSubcategory)
 
 /-- The inclusion of the étale charts into all scheme charts of `F` creates fibre products. -/
-noncomputable instance instCreatesPullbacksInclusion :
-    CreatesLimitsOfShape WalkingCospan (inclusion B S hS F) :=
-  inferInstanceAs (CreatesLimitsOfShape WalkingCospan (IsEtaleChart B S hS F).ι)
+noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.instCreatesPullbacksInclusion :
+    CreatesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.SmallEtale.inclusion B S hS F) :=
+  inferInstanceAs (CreatesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).ι)
 
 /-- The object of the big fppf site of `S` underlying a fibre product of étale charts is the
 fibre product of the underlying objects. -/
-instance instPreservesPullbacksToOver :
-    PreservesLimitsOfShape WalkingCospan (toOver B S hS F) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.instPreservesPullbacksToOver :
+    PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F) :=
   inferInstanceAs (PreservesLimitsOfShape WalkingCospan
-    (inclusion B S hS F ⋙ CostructuredArrow.proj yoneda F))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.inclusion B S hS F ⋙ CostructuredArrow.proj yoneda F))
 
 /-- The scheme underlying a fibre product of étale charts is the fibre product of the
 underlying schemes. -/
-instance instPreservesPullbacksToSchemes :
-    PreservesLimitsOfShape WalkingCospan (toSchemes B S hS F) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.instPreservesPullbacksToSchemes :
+    PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS F) :=
   inferInstanceAs (PreservesLimitsOfShape WalkingCospan
-    (toOver B S hS F ⋙ BigFppfOver.forget B S hS))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS))
 
 /-! ### Continuity of the canonical functor to all schemes -/
 
@@ -232,9 +232,9 @@ instance instPreservesPullbacksToSchemes :
 generating an fpqc covering sieve: it is an étale covering family by the definition of
 `AlgebraicGeometry.Space.SmallEtale.IsCovering`, and the étale topology is coarser than the
 fpqc topology. -/
-theorem precoverage_le_comap_fpqcTopology :
-    precoverage B S hS F ≤
-      Scheme.fpqcTopology.toPrecoverage.comap (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_le_comap_fpqcTopology :
+    Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage B S hS F ≤
+      Scheme.fpqcTopology.toPrecoverage.comap (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) := by
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
   rw [Precoverage.mem_comap_iff, GrothendieckTopology.mem_toPrecoverage_iff,
@@ -245,11 +245,11 @@ theorem precoverage_le_comap_fpqcTopology :
 /-- The canonical functor from the small étale site of `F` to all schemes is continuous for the
 small étale topology of `F` and the fpqc topology: it preserves fibre products and carries
 covering families of charts to fpqc covering families. -/
-theorem isContinuous_toScheme :
-    (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).IsContinuous
-      (topology B S hS F) Scheme.fpqcTopology :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isContinuous_toScheme :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) Scheme.fpqcTopology :=
   Stacks.Sites.isContinuous_toGrothendieck_of_le_comap _ _ _
-    (precoverage_le_comap_fpqcTopology B S hS F)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_le_comap_fpqcTopology B S hS F)
 
 end SmallEtale
 
@@ -258,8 +258,8 @@ end SmallEtale
 /-- The presheaf of global regular functions on the étale charts of `F`: the chart
 `φ : yoneda.obj U ⟶ F` is sent to `Γ(U, 𝒪_U)`, with the canonical pullback maps on global
 sections as restrictions. -/
-def structurePresheaf : (SmallEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+def _root_.Stacks.AlgebraicGeometry.Space.structurePresheaf : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
 
 /-- **The structure presheaf carries a fibre product of étale charts with affine underlying
 schemes to a pushout of rings**: for a fibre product square `Pb = Y ×_W Z` of the small étale
@@ -273,28 +273,28 @@ product, which is `AlgebraicGeometry.isPushout_appTop_of_isPullback`.
 
 No affineness is asked of `Pb` itself: it is automatic, and is
 `AlgebraicGeometry.Space.SmallEtale.isAffine_of_isPullback` in the form for a slice. -/
-theorem SmallEtale.isPushout_structurePresheaf_map_of_isPullback
-    {W Y Z Pb : SmallEtale B S hS F} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z}
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isPushout_structurePresheaf_map_of_isPullback
+    {W Y Z Pb : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z}
     {g₁ : Y ⟶ W} {g₂ : Z ⟶ W} (h : IsPullback fst snd g₁ g₂)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj Y)))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj Z))) :
-    IsPushout ((structurePresheaf B S hS F).map g₁.op)
-      ((structurePresheaf B S hS F).map g₂.op)
-      ((structurePresheaf B S hS F).map fst.op)
-      ((structurePresheaf B S hS F).map snd.op) :=
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj W)))
+    (hY : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj Y)))
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj Z))) :
+    IsPushout ((Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map g₁.op)
+      ((Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map g₂.op)
+      ((Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map fst.op)
+      ((Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map snd.op) :=
   @AlgebraicGeometry.isPushout_appTop_of_isPullback _ _ _ _ _ _ _ _ hY hZ hW
-    ((h.map (SmallEtale.toOver B S hS F)).map (BigFppfOver.toScheme B S hS))
+    ((h.map (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F)).map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))
 
 /-- Global regular functions on the étale charts of `F` form a sheaf of types for the small
 étale topology: the canonical functor to all schemes is continuous for the fpqc topology, and
 global functions are an fpqc sheaf on all schemes. -/
-theorem isSheaf_globalSections :
-    Presieve.IsSheaf (SmallEtale.topology B S hS F)
-      (structurePresheaf B S hS F ⋙ CategoryTheory.forget CommRingCat.{u}) :=
-  have := SmallEtale.isContinuous_toScheme B S hS F
-  (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op_comp_isSheaf_of_isSheaf_type
-    (SmallEtale.topology B S hS F) Stacks.Sites.isSheaf_fpqcTopology_globalSections
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_globalSections :
+    Presieve.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F ⋙ CategoryTheory.forget CommRingCat.{u}) :=
+  have := Stacks.AlgebraicGeometry.Space.SmallEtale.isContinuous_toScheme B S hS F
+  (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op_comp_isSheaf_of_isSheaf_type
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) Stacks.Sites.isSheaf_fpqcTopology_globalSections
 
 /-- Global regular functions form a sheaf of commutative rings on the small étale site of an
 arbitrary presheaf.
@@ -303,9 +303,9 @@ This is the general form of `structurePresheaf_isSheaf` (Stacks 03G6), which it 
 `AlgebraicGeometry.IsAlgebraicSpace` hypothesis of 03G6 is genuinely unnecessary, because the
 étale-chart condition already bundles representability of each chart and the diagonal never
 enters the argument. See the implementation notes. -/
-theorem structurePresheaf_isSheaf' :
-    Presheaf.IsSheaf (SmallEtale.topology B S hS F) (structurePresheaf B S hS F) :=
-  Stacks.Sites.isSheaf_commRingCat_of_isSheaf_forget _ _ (isSheaf_globalSections B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structurePresheaf_isSheaf' :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F) :=
+  Stacks.Sites.isSheaf_commRingCat_of_isSheaf_forget _ _ (Stacks.AlgebraicGeometry.Space.isSheaf_globalSections B S hS F)
 
 /-- **Stacks 03G6.** Global regular functions form a sheaf of commutative rings on the small
 étale site of an algebraic space.
@@ -314,14 +314,14 @@ Stated with 03G6's own hypotheses, in their original binder order, so that depen
 it positionally; the hypothesis is discarded, and `structurePresheaf_isSheaf'` is the general
 statement. -/
 @[stacks 03G6]
-theorem structurePresheaf_isSheaf (_hF : IsAlgebraicSpace B S hS F) :
-    Presheaf.IsSheaf (SmallEtale.topology B S hS F) (structurePresheaf B S hS F) :=
-  structurePresheaf_isSheaf' B S hS F
+theorem _root_.Stacks.AlgebraicGeometry.Space.structurePresheaf_isSheaf (_hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F) :=
+  Stacks.AlgebraicGeometry.Space.structurePresheaf_isSheaf' B S hS F
 
 /-- The structure sheaf of commutative rings on the small étale site of an arbitrary presheaf
 `F`. This is the general form of `structureSheaf`, which needs no algebraicity hypothesis. -/
-def structureSheaf' : Sheaf (SmallEtale.topology B S hS F) CommRingCat.{u} :=
-  ⟨structurePresheaf B S hS F, structurePresheaf_isSheaf' B S hS F⟩
+def _root_.Stacks.AlgebraicGeometry.Space.structureSheaf' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) CommRingCat.{u} :=
+  ⟨Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F, Stacks.AlgebraicGeometry.Space.structurePresheaf_isSheaf' B S hS F⟩
 
 /-- The structure sheaf of commutative rings on the small étale site of the algebraic space `F`.
 
@@ -329,21 +329,21 @@ Stated with 03G6's own hypotheses, in their original binder order, so that a rin
 it applies this positionally; `structureSheaf'` is the general form, and the two are equal by
 `rfl`. -/
 @[stacks 03G7 "the structure sheaf of an algebraic space"]
-def structureSheaf (_hF : IsAlgebraicSpace B S hS F) :
-    Sheaf (SmallEtale.topology B S hS F) CommRingCat.{u} :=
-  structureSheaf' B S hS F
+def _root_.Stacks.AlgebraicGeometry.Space.structureSheaf (_hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) CommRingCat.{u} :=
+  Stacks.AlgebraicGeometry.Space.structureSheaf' B S hS F
 
 /-- The structure sheaf of the small étale site of `F` has the presheaf of global regular
 functions as its underlying presheaf. -/
 @[simp]
-theorem structureSheaf'_obj :
-    (structureSheaf' B S hS F).obj = structurePresheaf B S hS F := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSheaf'_obj :
+    (Stacks.AlgebraicGeometry.Space.structureSheaf' B S hS F).obj = Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F := rfl
 
 /-- The structure sheaf of the small étale site of an algebraic space `F` has the presheaf of
 global regular functions as its underlying presheaf. -/
 @[simp]
-theorem structureSheaf_obj (hF : IsAlgebraicSpace B S hS F) :
-    (structureSheaf B S hS F hF).obj = structurePresheaf B S hS F := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSheaf_obj (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj = Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F := rfl
 
 /-! ### Restriction of global sections to a surjective étale chart -/
 
@@ -362,16 +362,16 @@ family. The bounded site admits only *selected* covering families, so that famil
 by a combinatorially equivalent selected one, whose members then each factor through it; two
 sections agreeing on `V` therefore agree on a covering family of `W`. Separatedness of the
 sheaf of global functions concludes. -/
-theorem injective_sections_apply_of_presheafSurjective
-    (V : SmallEtale B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.injective_sections_apply_of_presheafSurjective
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     (hV : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) V.obj.hom) :
-    Function.Injective (fun s : (structurePresheaf B S hS F ⋙
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) V.obj.hom) :
+    Function.Injective (fun s : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F ⋙
       CategoryTheory.forget CommRingCat.{u}).sections ↦ s.val (op V)) := by
   classical
   intro s t hst
-  let O := structurePresheaf B S hS F
+  let O := Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F
   apply Functor.sections_ext_iff.mpr
   intro Wop
   let W := unop Wop
@@ -379,10 +379,10 @@ theorem injective_sections_apply_of_presheafSurjective
   -- only selected covering families, so that one-arrow family is replaced by a selected one,
   -- every arrow of which still factors through it.
   obtain ⟨E, hE, hfactor⟩ : ∃ E : PreZeroHypercover W,
-      E.presieve₀ ∈ (SmallEtale.precoverage B S hS F) W ∧
+      E.presieve₀ ∈ (Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage B S hS F) W ∧
       ∀ i, s.val (op (E.X i)) = t.val (op (E.X i)) := by
-    let C₀ := BigFppfOver B S hS
-    let T := BigFppfOver.toScheme B S hS
+    let C₀ := Stacks.AlgebraicGeometry.BigFppfOver B S hS
+    let T := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
     let Q := MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
     let : HasPullbacks B.Schemes := inferInstance
@@ -421,42 +421,42 @@ theorem injective_sections_apply_of_presheafSurjective
       fun x z hx hz ↦ MorphismProperty.comp_mem _ _ _
         ((MorphismProperty.relative_map_iff (P := Q)).2 hx) hz
     have hP₀chart : Q.presheaf (yoneda.map a ≫ V.obj.hom) := hchart a _ haEtale hVQ
-    let Pchart : SmallEtale B S hS F :=
+    let Pchart : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F :=
       ⟨CostructuredArrow.mk (yoneda.map a ≫ V.obj.hom), hP₀chart⟩
     let qchart : Pchart ⟶ W :=
       ObjectProperty.homMk (CostructuredArrow.homMk q (by
         change yoneda.map q ≫ W.obj.hom = yoneda.map a ≫ V.obj.hom
         exact hPB.w.symm))
-    let TS := SmallEtale.toSchemes B S hS F
+    let TS := Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS F
     let qS := TS.map qchart
-    have hqS_eq : qS = (BigFppfOver.forget B S hS).map q := rfl
+    have hqS_eq : qS = (Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map q := rfl
     have hqS_etale : AlgebraicGeometry.Etale (B.inclusion.map qS) := by
       change AlgebraicGeometry.Etale (T.map q)
       exact hqEtale
     have hqS_surjective : AlgebraicGeometry.Surjective (B.inclusion.map qS) := by
       change AlgebraicGeometry.Surjective (T.map q)
       exact hqSurjective
-    let E₀ : Covering B.Schemes := ⟨TS.obj W, PreZeroHypercover.singleton qS⟩
-    have hE₀ : IsEtaleCovering E₀ := by
+    let E₀ : Stacks.Covering B.Schemes := ⟨TS.obj W, PreZeroHypercover.singleton qS⟩
+    have hE₀ : Stacks.AlgebraicGeometry.IsEtaleCovering E₀ := by
       change (PreZeroHypercover.singleton (B.inclusion.map qS)).presieve₀ ∈
         Scheme.precoverage (@AlgebraicGeometry.Etale) (B.inclusion.obj (TS.obj W))
       rw [PreZeroHypercover.presieve₀_singleton,
         Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)]
       exact ⟨hqS_surjective.surj, hqS_etale⟩
-    obtain ⟨E', hE'cover, hComb⟩ := etaleCovering_has_representative B E₀ hE₀
+    obtain ⟨E', hE'cover, hComb⟩ := Stacks.AlgebraicGeometry.etaleCovering_has_representative B E₀ hE₀
     rcases E' with ⟨E'target, E'⟩
     change ∃ hTarget : E₀.1 = E'target,
-      PreZeroHypercover.CombinatoriallyEquivalent (hTarget ▸ E₀.2) E' at hComb
+      Stacks.CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (hTarget ▸ E₀.2) E' at hComb
     rcases hComb with ⟨hTarget, hComb⟩
     cases hTarget
     have hPresieve : E'.presieve₀ = (PreZeroHypercover.singleton qS).presieve₀ :=
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb).symm
+      (Stacks.CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb).symm
     have hEtale (i : E'.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (E'.f i)) := by
       have hmem : (E'.map B.inclusion).presieve₀ ∈
           Scheme.etalePrecoverage (B.inclusion.obj (TS.obj W)) := hE'cover.2
       exact (Scheme.ofArrows_mem_precoverage_iff
         (P := @AlgebraicGeometry.Etale)).mp hmem |>.2 i
-    let Wover := (SmallEtale.toOver B S hS F).obj W
+    let Wover := (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj W
     have singletonFactor (i : E'.I₀) :
         (PreZeroHypercover.singleton qS).presieve₀ (E'.f i) := by
       rw [← hPresieve]
@@ -482,13 +482,13 @@ theorem injective_sections_apply_of_presheafSurjective
     have liftToPullback_comp (i : E'.I₀) :
         liftToPullback i ≫ q = Over.homMk (E'.f i) := by
       apply Over.OverMorphism.ext
-      change chartArrow i ≫ (BigFppfOver.forget B S hS).map q = E'.f i
+      change chartArrow i ≫ (Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map q = E'.f i
       rw [← hqS_eq, chartArrow_fac i]
-    let familyObj : ∀ i : E'.I₀, SmallEtale B S hS F := fun i ↦ by
+    let familyObj : ∀ i : E'.I₀, Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F := fun i ↦ by
       have hriEtale : AlgebraicGeometry.Etale (T.map (liftToPullback i)) := by
         have hcomp : T.map (liftToPullback i) ≫ T.map q = B.inclusion.map (E'.f i) := by
           change B.inclusion.map (chartArrow i ≫
-            (BigFppfOver.forget B S hS).map q) = _
+            (Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map q) = _
           rw [← hqS_eq, chartArrow_fac i]
         let : AlgebraicGeometry.Etale (T.map q) := hqEtale
         let : AlgebraicGeometry.Etale (T.map (liftToPullback i) ≫ T.map q) := by
@@ -521,8 +521,8 @@ theorem injective_sections_apply_of_presheafSurjective
         funext i
         change TS.map (familyMap i) = E'.f i
         apply B.inclusion.map_injective
-        simp [TS, SmallEtale.toSchemes, SmallEtale.toOver, familyMap]
-    have hcover : SmallEtale.IsCovering B S hS F ⟨W, Esmall⟩ := by
+        simp [TS, Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes, Stacks.AlgebraicGeometry.Space.SmallEtale.toOver, familyMap]
+    have hcover : Stacks.AlgebraicGeometry.Space.SmallEtale.IsCovering B S hS F ⟨W, Esmall⟩ := by
       change B.etaleCovering ⟨TS.obj W, Esmall.map TS⟩
       rw [hmap]
       exact hE'cover
@@ -537,7 +537,7 @@ theorem injective_sections_apply_of_presheafSurjective
           simp [Functor.map_comp, Category.assoc])
     exact (s.property hi.op).symm.trans
       ((congrArg (O.map hi.op).hom hst).trans (t.property hi.op))
-  refine ((isSheaf_globalSections B S hS F).isSheafFor_of_mem_precoverage
+  refine ((Stacks.AlgebraicGeometry.Space.isSheaf_globalSections B S hS F).isSheafFor_of_mem_precoverage
     hE).isSeparatedFor.ext ?_
   rintro _ _ ⟨i⟩
   exact (s.property (E.f i).op).trans ((hfactor i).trans (t.property (E.f i).op).symm)
@@ -551,19 +551,19 @@ Applied to reducedness — an étale-local property of schemes by
 `AlgebraicGeometry.isReduced_isLocal_etale` — this says that a reduced algebraic
 space has a reduced surjective étale chart on which global regular functions restrict
 injectively. -/
-theorem exists_surjective_etale_chart_injective_sections
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_surjective_etale_chart_injective_sections
     (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-    (hP : HasEtaleLocalProperty B S hS F P) :
-    ∃ V : SmallEtale B S hS F,
+    (hP : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F P) :
+    ∃ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) V.obj.hom ∧
-      P ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)) ∧
-      Function.Injective (fun s : (structurePresheaf B S hS F ⋙
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) V.obj.hom ∧
+      P ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj V)) ∧
+      Function.Injective (fun s : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F ⋙
         CategoryTheory.forget CommRingCat.{u}).sections ↦ s.val (op V)) := by
   obtain ⟨U, f, hsurj, hetale, hPU⟩ := hP
   exact ⟨⟨CostructuredArrow.mk f, hetale⟩, hsurj, hPU,
-    injective_sections_apply_of_presheafSurjective B S hS F _ hsurj⟩
+    Stacks.AlgebraicGeometry.Space.injective_sections_apply_of_presheafSurjective B S hS F _ hsurj⟩
 
 end SurjectiveChart
 

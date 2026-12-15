@@ -78,14 +78,16 @@ site-level theorem is applied.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
   (F G : _root_.SheafOfModules.{u} (structureSheafRing X))
@@ -171,3 +173,4 @@ theorem tensorSheaf_isLocallyFree [_root_.SheafOfModules.IsLocallyFree.{u, u, u}
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

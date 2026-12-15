@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09FZ "finitely generated field extension: correctness" IntermediateField.fg_top_iff
 
 open IntermediateField
@@ -22,3 +23,4 @@ theorem IntermediateField.iSup_toSubalgebra_of_isAlgebraic
   induction s using Finset.induction with
   | empty => simp
   | insert _ _ _ ih => simp [sup_toSubalgebra_of_isAlgebraic_left, ih]
+end Stacks

@@ -34,9 +34,10 @@ for a smooth projective scheme `X` of dimension `d` the counit of the duality of
   morphisms (`exactPairingOfObjTensorTwist_evaluation_val`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory MonObj Category
+open _root_.CategoryTheory MonoidalCategory MonObj Category
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -166,3 +167,4 @@ theorem exactPairingOfObjTensorTwist_evaluation_val (X : C) [ExactPairing X X] {
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

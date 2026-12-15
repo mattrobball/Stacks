@@ -24,13 +24,15 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `HasAffineStageDescent`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 07SQ.** In the situation of Stacks 084R, if the limit of the inverse system is an
 affine algebraic space then some stage beyond the distinguished one is an affine algebraic
@@ -51,8 +53,8 @@ affine limit is `AlgebraicGeometry.Space.exists_coordinateHom_bijective_of_isEta
 This property holds of every big fppf site: `AlgebraicGeometry.Space.hasAffineStageDescent` of
 `StacksFrontier/AlgebraicGeometry/Spaces/DescendingProperties/AffineStageDescent.lean` proves it,
 and that declaration carries the tag. -/
-def HasAffineStageDescent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
+def HasAffineStageDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : Prop :=
   ∀ {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] (E : DescentSituation B S hS hZ J),
     ChartsBounded B S hS E.system → IsAffineSpace B S hS E.limitCone.pt →
       ∃ j, E.base ≤ j ∧ IsAffineSpace B S hS (E.system.obj (Opposite.op j))
@@ -60,3 +62,4 @@ def HasAffineStageDescent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 end AlgebraicGeometry.Space
 
 end
+end Stacks

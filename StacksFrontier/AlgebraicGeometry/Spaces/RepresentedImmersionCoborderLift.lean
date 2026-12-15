@@ -113,15 +113,17 @@ the two spellings is a dedup worth doing and is not done here.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring a morphism of the site through an open of its target -/
 
@@ -137,8 +139,8 @@ mentions `AlgebraicGeometry.Space.openSub` the elaborator replaces `↑O` by
 noncomputable def openLiftScheme {A A' : BigFppfOver B S hS} (a : A' ⟶ A)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens)
     (ha : Set.range ⇑((BigFppfOver.toScheme B S hS).map a) ⊆ (O : Set _)) :
-    (BigFppfOver.toScheme B S hS).obj A' ⟶ (O : Scheme) :=
-  IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a) (by rwa [O.range_ι])
+    (BigFppfOver.toScheme B S hS).obj A' ⟶ (O : AlgebraicGeometry.Scheme) :=
+  AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a) (by rwa [O.range_ι])
 
 variable {B S hS} in
 /-- `AlgebraicGeometry.Space.openLiftScheme` followed by the inclusion of the open is the
@@ -147,7 +149,7 @@ theorem openLiftScheme_comp_ι {A A' : BigFppfOver B S hS} (a : A' ⟶ A)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens)
     (ha : Set.range ⇑((BigFppfOver.toScheme B S hS).map a) ⊆ (O : Set _)) :
     openLiftScheme a O ha ≫ O.ι = (BigFppfOver.toScheme B S hS).map a :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 variable {B S hS} in
 /-- The underlying morphism of schemes of the base's `AlgebraicGeometry.Space.openSubLift` is
@@ -169,7 +171,7 @@ theorem toScheme_map_openSubLift (A : BigFppfOver B S hS)
 /-- **An immersion of schemes is a closed immersion into its coborder.**  Mathlib's instance,
 given a name: instance search does not reach it at the spellings below, where the morphism is
 `(BigFppfOver.toScheme B S hS).map j` rather than a bare morphism of schemes. -/
-theorem isClosedImmersion_liftCoborder {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isClosedImmersion_liftCoborder {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [AlgebraicGeometry.IsImmersion f] :
     AlgebraicGeometry.IsClosedImmersion f.liftCoborder :=
   inferInstance
@@ -199,7 +201,7 @@ noncomputable def immersionCoborderLiftLeft (j : R ⟶ V)
     [AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)] :
     R.left ⟶ (immersionCoborderObj B S hS j).left :=
   ObjectProperty.homMk (openLiftScheme j ((BigFppfOver.toScheme B S hS).map j).coborderRange
-    (by rw [Scheme.Hom.coborderRange]; exact subset_coborder))
+    (by rw [AlgebraicGeometry.Scheme.Hom.coborderRange]; exact subset_coborder))
 
 /-- `AlgebraicGeometry.Space.immersionCoborderLiftLeft` followed by the inclusion of the ambient
 open is `j`. -/
@@ -213,7 +215,7 @@ theorem immersionCoborderLiftLeft_comp_left (j : R ⟶ V)
       (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange) =
     (BigFppfOver.toScheme B S hS).map j
   rw [toScheme_map_openSubHom]
-  exact Scheme.Hom.liftCoborder_ι _
+  exact AlgebraicGeometry.Scheme.Hom.liftCoborder_ι _
 
 /-- **A represented immersion factors through its ambient open, in the site.** -/
 noncomputable def immersionCoborderLift (j : R ⟶ V)
@@ -326,7 +328,7 @@ theorem range_pointsMap_ι_immersionAmbient_eq_openSubHom_coborder (j : R ⟶ V)
         (immersionAmbient B S hS (isAlgebraicSpace_yoneda B S hS V)
             (isAlgebraicSpace_yoneda B S hS R) (yoneda.map j)
             ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) j).2 hj)).obj
+              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) j).2 hj)).obj
         (boundaryComplement B S hS (yoneda.obj V)
           (Set.range (pointsMap B S hS (yoneda.obj R) (yoneda.map j)))).ι) =
       Set.range (pointsMap B S hS (yoneda.obj (immersionCoborderObj B S hS j))
@@ -341,3 +343,4 @@ theorem range_pointsMap_ι_immersionAmbient_eq_openSubHom_coborder (j : R ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

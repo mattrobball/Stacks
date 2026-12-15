@@ -49,7 +49,7 @@ theorem isHomLift_map_comparison {n : ℕ} (a : Tuple p f n) (i : Fin (n + 1)) :
     q.IsHomLift (𝟙 (q.obj (g.obj a.target))) (g.map (a.comparison i).hom) := by
   subst hg
   have := a.comparison_lift i
-  exact Functor.isHomLift_map_of_comp_eq (p := g ⋙ q) rfl (𝟙 ((g ⋙ q).obj a.target)) _
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := g ⋙ q) rfl (𝟙 ((g ⋙ q).obj a.target)) _
 
 include hg in
 /-- **The pushforward of Čech tuples along `g`**: a tuple of `f` over `x` goes to the tuple of

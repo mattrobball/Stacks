@@ -16,24 +16,27 @@ A primed name `X'` is a variant of the declaration `X` there.
 * `completionOfFiniteTypeModification_obj'`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 variable {B S hS}
@@ -82,3 +85,4 @@ end Completion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

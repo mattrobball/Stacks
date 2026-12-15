@@ -12,17 +12,19 @@ the given span; this module states that form, for a single `ThickeningAffineAtla
 proof of the base theorem.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -47,13 +49,13 @@ theorem pushout_inr_isThickening_of_thickeningAffineAtlas
   have hbRT : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map A.bR) :=
     isThickening_inr_of_isPushout _ _ A.isThickening_kR A.isPushout_relation
   -- the two first projections are étale
-  have hEs : Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
+  have hEs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
     have h : (relation B S hS A.s A.t).source = (Over.post B.inclusion).map A.s :=
       prod.lift_snd _ _
     have hrel := A.etaleRelation.etale_source
     rw [h] at hrel
     exact hrel
-  have hEsY : Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
+  have hEsY : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
     A.etale_q.property A.q (yoneda.map A.tY) A.sY A.kernelPair_Y.flip
   -- the relation square over the first projections is cartesian
   have hcartScheme : IsPullback ((BigFppfOver.toScheme B S hS).map A.bR)
@@ -70,26 +72,26 @@ theorem pushout_inr_isThickening_of_thickeningAffineAtlas
       A.bR_s A.bR_t hcart hb₀
   -- `b` is a closed immersion, by the étale-local criterion on the chart `qm`
   have hstabCI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hstabS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hbCI : IsClosedImmersion B S hS (yoneda.map A.b) :=
     MorphismProperty.relative_map hbT.1
   have hbS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map A.b) :=
     MorphismProperty.relative_map (show (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) A.b from ⟨hbT.2⟩)
   have hsnd : IsClosedImmersion B S hS (pullback.snd b.hom qm) := by
     have heq : hbase.flip.isoPullback.inv ≫ yoneda.map A.b = pullback.snd b.hom qm := by simp
     have h := MorphismProperty.RespectsIso.precomp
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) hbase.flip.isoPullback.inv _ hbCI
     rwa [heq] at h
   have hclosed : IsClosedImmersion B S hS b.hom := by
@@ -122,3 +124,4 @@ theorem pushout_inr_isThickening_of_thickeningAffineAtlas
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

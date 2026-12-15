@@ -57,11 +57,13 @@ through `AlgebraicGeometry.Stack.schemeStack`.
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁
 
@@ -71,16 +73,17 @@ functor.** For an object `X`, the backward functor of
 slice over `Over.mk (𝟙 X)` is the identity of `Over X`, since that forgetful composite is
 `CategoryTheory.Over.map` of the identity. -/
 theorem iteratedSliceBackward_mk_id_comp_forget {C : Type u₁} [Category.{v₁} C] (X : C) :
-    iteratedSliceBackward (Over.mk (𝟙 X)) ⋙ forget (Over.mk (𝟙 X)) = 𝟭 (Over X) :=
-  (iteratedSliceBackward_forget (Over.mk (𝟙 X))).trans (mapId_eq X)
+    Over.iteratedSliceBackward (Over.mk (𝟙 X)) ⋙ Over.forget (Over.mk (𝟙 X)) = 𝟭 (Over X) :=
+  (Over.iteratedSliceBackward_forget (Over.mk (𝟙 X))).trans (Over.mapId_eq X)
 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure morphism of Stacks 050D.** The canonical 1-morphism from an algebraic stack
 `𝒳` over `S` to the algebraic stack represented by `S` itself, namely the big fppf site of the
@@ -94,7 +97,7 @@ noncomputable def structureMorphism (𝒳 : AlgebraicStacks.{u, w} B S hS) :
       { toFunctor := 𝒳.val.val.p ⋙ (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).inverse
         w := (congrArg
           (fun F : BigFppfOver B S hS ⥤ BigFppfOver B S hS => 𝒳.val.val.p ⋙ F)
-          (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))).trans
+          (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))).trans
             (Functor.comp_id 𝒳.val.val.p) }
 
 /-- **Naturality of the structure morphism of Stacks 050D.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of
@@ -106,7 +109,7 @@ and the structure functor of `𝒳` is the one of `𝒴` precomposed with `f`, w
 theorem comp_structureMorphism {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     f ≫ structureMorphism B S hS 𝒴 = structureMorphism B S hS 𝒳 :=
   Bicategory.InducedBicategory.hom_ext <| Bicategory.InducedBicategory.hom_ext <|
-    BasedCategory.BasedFunctor.ext' <|
+    CategoryTheory.BasedCategory.BasedFunctor.ext' <|
       (Functor.assoc f.hom.hom.toFunctor 𝒴.val.val.p
         (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).inverse).symm.trans
         (congrArg (· ⋙ (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).inverse)
@@ -115,3 +118,4 @@ theorem comp_structureMorphism {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

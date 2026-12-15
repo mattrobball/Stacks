@@ -132,39 +132,42 @@ transported along `carriedOverTopology_eq_baseOverTopology`.
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `ι : W ⟶ S` be an open immersion whose image lies in the open `V`, and `l : W ⟶ V` the
 factorization of `ι` through `V`.  Then the identification `𝒪_S(V) ≅ Γ(V, 𝒪_V)` followed by
 `l^♯` is restriction from `V` to the image of `ι` followed by the identification
 `Γ(S, ι(W)) ≅ Γ(W, 𝒪_W)`: both are `ι^♯` on sections over `V`. -/
-public theorem Scheme.Opens.topIso_inv_comp_appTop_eq {S W : Scheme.{u}} (ι : W ⟶ S)
-    [IsOpenImmersion ι] (V : S.Opens) (h : ι.opensRange ≤ V) (l : W ⟶ V.toScheme)
+public theorem Scheme.Opens.topIso_inv_comp_appTop_eq {S W : AlgebraicGeometry.Scheme.{u}} (ι : W ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion ι] (V : S.Opens) (h : ι.opensRange ≤ V) (l : W ⟶ V.toScheme)
     (hl : l ≫ V.ι = ι) :
     V.topIso.inv ≫ l.appTop =
-      S.presheaf.map (homOfLE h).op ≫ (IsOpenImmersion.ΓIsoTop ι).inv := by
+      S.presheaf.map (homOfLE h).op ≫ (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop ι).inv := by
   have hf : l.appTop = l.appLE ⊤ ⊤ (by simp) := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     congr 1
   have ht : V.topIso.inv = V.ι.appLE V ⊤ V.ι_preimage_self.ge := by
-    simp only [Scheme.Opens.topIso_inv, Scheme.Opens.ι_appLE]
+    simp only [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.ι_appLE]
     congr 1
-  rw [openImmersion_ΓIsoTop_inv, Scheme.Hom.map_appLE, ht, hf]
-  refine (Scheme.Hom.appLE_comp_appLE l V.ι V ⊤ ⊤ _ _).trans ?_
+  rw [openImmersion_ΓIsoTop_inv, AlgebraicGeometry.Scheme.Hom.map_appLE, ht, hf]
+  refine (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE l V.ι V ⊤ ⊤ _ _).trans ?_
   subst hl
   rfl
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The topology of the localization at `S` of the big `τ`-site carried by `B` is the
 localization at `S` of the `τ`-topology of `B`'s category, `baseOverTopology`.  At `τ = fppf` the
@@ -226,7 +229,7 @@ It has the functor and the structure map of
 `AlgebraicGeometry.BigFppfOver.baseToZariskiRingedSiteHom`; only the topology of the source is
 spelled as the carried one. -/
 public def carriedOverToZariskiRingedSiteHom (τ : CoveringTopology) :
-    RingedSite.HomGeneral (B.carriedOverRingedSite S hS τ) S.zariskiRingedSite where
+    RingedSite.HomGeneral (B.carriedOverRingedSite S hS τ) (AlgebraicGeometry.Scheme.zariskiRingedSite S) where
   u := BigFppfOver.opensToBig B S hS
   isMorphismOfSites := B.isMorphismOfSites_opensToBig S hS τ
   fsharp := ObjectProperty.homMk (BigFppfOver.baseCommStructureMap B S hS τ.toSiteKind).hom
@@ -246,7 +249,7 @@ public theorem pullbackModulesGeneral_carriedOverToZariskiRingedSiteHom_fppf :
 /-- An open `U` of `S` as an object of the small Zariski site of the big Zariski site carried by
 `B`: the open immersion `U ⟶ S`. -/
 public def opensSmallZariskiObj (U : S.Opens) : SmallZariski B.toBigZariskiSite S hS :=
-  ⟨BigFppfOver.opensObj B S hS U, (inferInstance : IsOpenImmersion U.ι)⟩
+  ⟨BigFppfOver.opensObj B S hS U, (inferInstance : AlgebraicGeometry.IsOpenImmersion U.ι)⟩
 
 /-- The object of the small Zariski site chosen over an open `U` by the inverse of the
 equivalence of Stacks 020X is isomorphic to `U ⟶ S` itself, both having open image `U`. -/
@@ -255,7 +258,7 @@ public def opensToSmallZariskiObjIso (U : S.Opens) :
       opensSmallZariskiObj B S hS U :=
   (smallZariskiSiteEquiv B.toBigZariskiSite S hS).fullyFaithfulFunctor.preimageIso
     (eqToIso ((smallZariskiToOpens_opensToSmallZariski_obj B.toBigZariskiSite S hS U).trans
-      (Scheme.Opens.opensRange_ι U).symm))
+      (AlgebraicGeometry.Scheme.Opens.opensRange_ι U).symm))
 
 /-- The inclusion of the opens of `S` into the small Zariski site followed by the inclusion of
 the small site into the big one is the inclusion of the opens of `S` into the big site, up to
@@ -291,7 +294,7 @@ public def smallZariskiPiRingedSiteHomPullbackIso :
         ext U : 3
         have hl := (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map
           (Over.w ((opensToSmallZariskiInclusionIso B S hS).hom.app U.unop)))
-        have : IsOpenImmersion (smallZariskiOpenImmersion B.toBigZariskiSite S hS
+        have : AlgebraicGeometry.IsOpenImmersion (smallZariskiOpenImmersion B.toBigZariskiSite S hS
             ((SmallZariski.opensToSmallZariski B.toBigZariskiSite S hS).obj U.unop)) :=
           ((SmallZariski.opensToSmallZariski B.toBigZariskiSite S hS).obj U.unop).property
         refine (Scheme.Opens.topIso_inv_comp_appTop_eq _ U.unop
@@ -300,7 +303,7 @@ public def smallZariskiPiRingedSiteHomPullbackIso :
           hl).trans ?_
         rfl)
 
-variable {S} {T : Scheme.{u}} {hS} {hT : B.Contains T}
+variable {S} {T : AlgebraicGeometry.Scheme.{u}} {hS} {hT : B.Contains T}
 
 /-- **Stacks 03FH, part (2), for the morphism of ringed sites
 `f_big : ((Sch/T)_τ, 𝒪_T) ⟶ ((Sch/S)_τ, 𝒪_S)` of Remark 070R** — entries (1), (6), (10), (13),
@@ -323,14 +326,14 @@ registered morphism bigBaseChangeRingedSiteHom, for each of the five topologies:
 (f^*𝓕)^a ≅ f_big^*(𝓕^a), naturally in 𝓕"]
 public def associatedModuleBigBaseChangeRingedSiteHomPullbackIso (τ : CoveringTopology)
     (f : B.obj hT ⟶ B.obj hS) :
-    Scheme.Modules.pullback f.hom ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback f.hom ⋙
         (B.carriedOverToZariskiRingedSiteHom T hT τ).pullbackModulesGeneral ≅
       (B.carriedOverToZariskiRingedSiteHom S hS τ).pullbackModulesGeneral ⋙
         (B.bigBaseChangeRingedSiteHom τ f).pullbackModulesGeneral :=
   ((B.carriedOverToZariskiRingedSiteHom T hT τ).pullbackModulesGeneralCompIso
-      f.hom.zariskiRingedSiteHom).symm ≪≫
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom f.hom)).symm ≪≫
     RingedSite.HomGeneral.pullbackModulesGeneralIsoOfIso
-      ((B.carriedOverToZariskiRingedSiteHom T hT τ).comp f.hom.zariskiRingedSiteHom)
+      ((B.carriedOverToZariskiRingedSiteHom T hT τ).comp (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom f.hom))
       ((B.bigBaseChangeRingedSiteHom τ f).comp (B.carriedOverToZariskiRingedSiteHom S hS τ))
       (BigFppfOver.opensBaseChangeIso B hT hS f.hom) (by
         ext U : 3
@@ -402,7 +405,7 @@ with `AlgebraicGeometry.BigFppfSite.idRingedSiteHomPullbackIso` finishes. -/
 at the registered morphism bigRingedSiteHom: (f^*𝓕)^a ≅ f_sites^*(𝓕^a), naturally in 𝓕"]
 public def associatedModuleBigRingedSiteHomPullbackIso {τ τ' : CoveringTopology} (h : τ.IsFiner τ')
     (f : B.obj hT ⟶ B.obj hS) :
-    Scheme.Modules.pullback f.hom ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback f.hom ⋙
         (B.carriedOverToZariskiRingedSiteHom T hT τ).pullbackModulesGeneral ≅
       (B.carriedOverToZariskiRingedSiteHom S hS τ').pullbackModulesGeneral ⋙
         (B.bigRingedSiteHom h f).pullbackModulesGeneral :=
@@ -433,7 +436,7 @@ reduces the clause to that for `f_sites`,
 morphism bigToSmallEtaleRingedSiteHom: (f^*𝓕)^a ≅ f_sites^*(𝓕^a), naturally in 𝓕"]
 public def associatedModuleBigToSmallEtaleRingedSiteHomPullbackIso {τ : CoveringTopology}
     (h : τ.IsFiner .etale) (f : B.obj hT ⟶ B.obj hS) :
-    Scheme.Modules.pullback f.hom ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback f.hom ⋙
         (B.carriedOverToZariskiRingedSiteHom T hT τ).pullbackModulesGeneral ≅
       SmallEtale.associatedModule B.toBigEtaleSite S hS ⋙
         (B.bigToSmallEtaleRingedSiteHom h f).pullbackModulesGeneral :=
@@ -464,7 +467,7 @@ reduces the clause to that for `f_sites`,
 morphism bigToSmallZariskiRingedSiteHom: (f^*𝓕)^a ≅ f_sites^*(𝓕^a), naturally in 𝓕"]
 public def associatedModuleBigToSmallZariskiRingedSiteHomPullbackIso {τ : CoveringTopology}
     (h : τ.IsFiner .zariski) (f : B.obj hT ⟶ B.obj hS) :
-    Scheme.Modules.pullback f.hom ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback f.hom ⋙
         (B.carriedOverToZariskiRingedSiteHom T hT τ).pullbackModulesGeneral ≅
       SmallZariski.associatedModule B.toBigZariskiSite S hS ⋙
         (B.bigToSmallZariskiRingedSiteHom h f).pullbackModulesGeneral :=
@@ -494,6 +497,7 @@ registered morphisms of ringed sites `AlgebraicGeometry.smallEtaleRingedSiteHom`
 `AlgebraicGeometry.smallZariskiRingedSiteHom` on the nose. -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback of modules along the morphism of ringed small étale sites of Remark 070R (2) is
 `SheafOfModules.pullback` of its structure map
@@ -514,3 +518,4 @@ public theorem pullbackModulesGeneral_smallZariskiRingedSiteHom (B : BigZariskiS
 end AlgebraicGeometry
 
 end
+end Stacks

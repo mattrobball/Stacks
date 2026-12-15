@@ -81,12 +81,12 @@ theorem geometricallyConnected_zeroScheme_of_isAmple
     (hdepth : ∀ x : X, IsClosed ({x} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
     [ConnectedSpace X]
-    (g : (zeroScheme X L (s.eval (op ⊤))).subscheme ⟶ Spec (.of k))
-    (σ : Spec (.of k) ⟶ (zeroScheme X L (s.eval (op ⊤))).subscheme) (hσ : σ ≫ g = 𝟙 _) :
+    (g : (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme ⟶ Spec (.of k))
+    (σ : Spec (.of k) ⟶ (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme) (hσ : σ ≫ g = 𝟙 _) :
     GeometricallyConnected g :=
-  have : ConnectedSpace (zeroScheme X L (s.eval (op ⊤))).subscheme :=
+  have : ConnectedSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme :=
     connectedSpace_zeroScheme_of_isAmple k f L hL s hs hdepth
-  geometricallyConnected_of_connectedSpace_of_section g σ hσ
+  AlgebraicGeometry.geometricallyConnected_of_connectedSpace_of_section g σ hσ
 
 /-- **The zero scheme of [Stacks, Tag 0FD9] is irreducible once it is quasi-compact and smooth
 over the base field.** Under the hypotheses of that tag, a structure morphism `g` of `Z(s)` over
@@ -98,12 +98,12 @@ theorem irreducibleSpace_zeroScheme_of_isAmple
     (hdepth : ∀ x : X, IsClosed ({x} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
     [ConnectedSpace X]
-    (g : (zeroScheme X L (s.eval (op ⊤))).subscheme ⟶ Spec (.of k)) [Smooth g]
-    [CompactSpace (zeroScheme X L (s.eval (op ⊤))).subscheme] :
-    IrreducibleSpace (zeroScheme X L (s.eval (op ⊤))).subscheme :=
-  have : ConnectedSpace (zeroScheme X L (s.eval (op ⊤))).subscheme :=
+    (g : (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme ⟶ Spec (.of k)) [Smooth g]
+    [CompactSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme] :
+    IrreducibleSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme :=
+  have : ConnectedSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme :=
     connectedSpace_zeroScheme_of_isAmple k f L hL s hs hdepth
-  irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace g
+  AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace g
 
 end Stacks.AmpleSectionConnected
 

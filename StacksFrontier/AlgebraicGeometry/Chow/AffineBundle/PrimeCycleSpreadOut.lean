@@ -54,7 +54,7 @@ for. The affine opens form a basis of the topology, so the open produced there c
 one which still contains the generic point; restricting the coefficients to it changes neither
 monicity nor the degree, because the germ map at the generic point of an integral scheme is
 injective. -/
-theorem exists_isAffineOpen_monic_polynomial_map_eq (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_isAffineOpen_monic_polynomial_map_eq (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     {p : Polynomial ↑Y.functionField} (hp : p.Monic) :
     ∃ (U : Y.Opens) (_ : IsAffineOpen U) (hU : genericPoint ↥Y ∈ U) (q : Polynomial ↑Γ(Y, U)),
       q.Monic ∧ q.natDegree = p.natDegree ∧ q.map (germFunctionField Y hU).hom = p := by
@@ -92,7 +92,7 @@ that
 
 This is the datum the fourth step of the proof of Stacks 02TT uses to exhibit `W`, restricted to
 `𝔸¹_U`, as the principal divisor of `Q`. -/
-theorem exists_opens_monic_isPrime_genericFibre (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_opens_monic_isPrime_genericFibre (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :

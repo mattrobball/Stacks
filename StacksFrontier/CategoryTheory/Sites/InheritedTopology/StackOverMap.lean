@@ -67,15 +67,17 @@ when `p ⋙ Over.map g` is one for the localized topology at `W`.
 * [Stacks Project, Tag 04X5](https://stacks.math.columbia.edu/tag/04X5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
 universe w v₁ u₁ v₂ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒟 : Type u₁} [Category.{v₁} 𝒟] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
 
@@ -167,6 +169,7 @@ lemma fibreHom_congr (p : 𝒮 ⥤ 𝒟) {U U' : 𝒟} {a b : 𝒮} (ha : p.obj 
 end Functor
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u₁} [Category.{v₁} C] {V W : C}
 
@@ -315,6 +318,7 @@ lemma mem_over_mk (J : GrothendieckTopology C) {U' : Over W} (c : U'.left ⟶ V)
 end Over
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {V W : C} {𝒮 : Type u₂} [Category.{v₂} 𝒮]
   (p : 𝒮 ⥤ Over V) (g : V ⟶ W)
@@ -501,7 +505,7 @@ lemma compTo_overMap {A B D : Over V} (k : A ⟶ B) (f : B ⟶ D) {h : A ⟶ D} 
     have := hlift
     have h0 : p.IsHomLift (eqToHom xrA.hpt ≫ k ≫ eqToHom xr.hpt.symm)
         (Restriction.compTo p k f hh xr xrA) :=
-      IsStronglyCartesian.map_isHomLift p (eqToHom xr.hpt ≫ f ≫ eqToHom hx.symm) xr.hom
+      Functor.IsStronglyCartesian.map_isHomLift p (eqToHom xr.hpt ≫ f ≫ eqToHom hx.symm) xr.hom
         rfl xrA.hom
     have := h0
     refine CategoryTheory.IsHomLift.of_fac' p k _ xrA.hpt xr.hpt ?_
@@ -556,8 +560,8 @@ subcanonical topology, if `𝒮`, viewed over the slice at `W` along `g : V ⟶ 
 groupoids for the localized topology there, then it is a stack in groupoids over the slice at
 `V`. -/
 theorem isStackInGroupoids_of_comp_overMap (J : GrothendieckTopology C) [J.Subcanonical]
-    (h : (p ⋙ Over.map g).IsStackInGroupoids.{w} (J.over W)) :
-    p.IsStackInGroupoids.{w} (J.over V) where
+    (h : (Functor.IsStackInGroupoids.{w} (p ⋙ Over.map g) (J.over W))) :
+    (Functor.IsStackInGroupoids.{w} p (J.over V)) where
   isFiberedInGroupoids :=
     (isFiberedInGroupoids_comp_overMap_iff g p).1 h.isFiberedInGroupoids
   isom_isSheaf := by
@@ -899,8 +903,8 @@ subcanonical topology, if `𝒮` is a stack in groupoids over the slice at `V` f
 topology there, then, viewed over the slice at `W` along `g : V ⟶ W`, it is a stack in groupoids
 over the slice at `W`. -/
 theorem isStackInGroupoids_comp_overMap (J : GrothendieckTopology C) [J.Subcanonical]
-    (h : p.IsStackInGroupoids.{w} (J.over V)) :
-    (p ⋙ Over.map g).IsStackInGroupoids.{w} (J.over W) where
+    (h : (Functor.IsStackInGroupoids.{w} p (J.over V))) :
+    (Functor.IsStackInGroupoids.{w} (p ⋙ Over.map g) (J.over W)) where
   isFiberedInGroupoids := (isFiberedInGroupoids_comp_overMap_iff g p).2 h.isFiberedInGroupoids
   isom_isSheaf := by
     have : p.IsFibered := h.isFiberedInGroupoids.isFibered
@@ -1106,3 +1110,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

@@ -353,55 +353,55 @@ variable (F : Type*) [Field F] (p : ℕ) [ExpChar F p]
 
 /-- The subfield `F ^ (p ^ n)` of `p ^ n`-th powers of `F`, as the range of the `n`-fold
 Frobenius endomorphism. -/
-def frobeniusPowRange (n : ℕ) : Subfield F := (iterateFrobenius F p n).fieldRange
+def _root_.Stacks.frobeniusPowRange (n : ℕ) : Subfield F := (iterateFrobenius F p n).fieldRange
 
 variable {F p}
 
 /-- Membership in `F ^ (p ^ n)` is being a `p ^ n`-th power. -/
-theorem mem_frobeniusPowRange {n : ℕ} {x : F} :
-    x ∈ frobeniusPowRange F p n ↔ ∃ y : F, y ^ p ^ n = x := by
-  simp only [frobeniusPowRange, RingHom.mem_fieldRange, iterateFrobenius_def]
+theorem _root_.Stacks.mem_frobeniusPowRange {n : ℕ} {x : F} :
+    x ∈ Stacks.frobeniusPowRange F p n ↔ ∃ y : F, y ^ p ^ n = x := by
+  simp only [Stacks.frobeniusPowRange, RingHom.mem_fieldRange, iterateFrobenius_def]
 
 /-- `F ^ (p ^ 0) = F`. -/
-theorem mem_frobeniusPowRange_zero (x : F) : x ∈ frobeniusPowRange F p 0 :=
-  mem_frobeniusPowRange.mpr ⟨x, by simp⟩
+theorem _root_.Stacks.mem_frobeniusPowRange_zero (x : F) : x ∈ Stacks.frobeniusPowRange F p 0 :=
+  Stacks.mem_frobeniusPowRange.mpr ⟨x, by simp⟩
 
 /-- The tower `F ⊇ F ^ p ⊇ F ^ (p ^ 2) ⊇ ⋯` is decreasing. -/
-theorem frobeniusPowRange_antitone : Antitone (frobeniusPowRange F p) := by
+theorem _root_.Stacks.frobeniusPowRange_antitone : Antitone (Stacks.frobeniusPowRange F p) := by
   refine antitone_nat_of_succ_le fun n => ?_
   intro x hx
-  obtain ⟨y, hy⟩ := mem_frobeniusPowRange.mp hx
-  refine mem_frobeniusPowRange.mpr ⟨y ^ p, ?_⟩
+  obtain ⟨y, hy⟩ := Stacks.mem_frobeniusPowRange.mp hx
+  refine Stacks.mem_frobeniusPowRange.mpr ⟨y ^ p, ?_⟩
   rw [← pow_mul, ← pow_succ']
   exact hy
 
 /-- The perfect core is the intersection of the tower `F ^ (p ^ n)`. -/
-theorem mem_perfectCore_iff_forall_mem_frobeniusPowRange {x : F} :
-    x ∈ perfectCore F p ↔ ∀ n : ℕ, x ∈ frobeniusPowRange F p n := by
-  simp only [perfectCore, frobeniusPowRange, Subfield.mem_iInf]
+theorem _root_.Stacks.mem_perfectCore_iff_forall_mem_frobeniusPowRange {x : F} :
+    x ∈ Stacks.perfectCore F p ↔ ∀ n : ℕ, x ∈ Stacks.frobeniusPowRange F p n := by
+  simp only [Stacks.perfectCore, Stacks.frobeniusPowRange, Subfield.mem_iInf]
 
 /-- The perfect core sits inside every stage of the Frobenius tower. -/
-theorem perfectCore_le_frobeniusPowRange (n : ℕ) :
-    perfectCore F p ≤ frobeniusPowRange F p n :=
-  fun _ hx => mem_perfectCore_iff_forall_mem_frobeniusPowRange.mp hx n
+theorem _root_.Stacks.perfectCore_le_frobeniusPowRange (n : ℕ) :
+    Stacks.perfectCore F p ≤ Stacks.frobeniusPowRange F p n :=
+  fun _ hx => Stacks.mem_perfectCore_iff_forall_mem_frobeniusPowRange.mp hx n
 
 /-- An element outside the perfect core lies in only finitely many stages of the Frobenius
 tower.  This is the finiteness that makes Kuhlmann's `ν_m` well defined. -/
-theorem bddAbove_setOf_mem_frobeniusPowRange {x : F} (hx : x ∉ perfectCore F p) :
-    BddAbove {n : ℕ | x ∈ frobeniusPowRange F p n} := by
-  have hne : ¬ ∀ n : ℕ, x ∈ frobeniusPowRange F p n := fun h =>
-    hx (mem_perfectCore_iff_forall_mem_frobeniusPowRange.mpr h)
+theorem _root_.Stacks.bddAbove_setOf_mem_frobeniusPowRange {x : F} (hx : x ∉ Stacks.perfectCore F p) :
+    BddAbove {n : ℕ | x ∈ Stacks.frobeniusPowRange F p n} := by
+  have hne : ¬ ∀ n : ℕ, x ∈ Stacks.frobeniusPowRange F p n := fun h =>
+    hx (Stacks.mem_perfectCore_iff_forall_mem_frobeniusPowRange.mpr h)
   obtain ⟨n₀, hn₀⟩ := not_forall.mp hne
   refine ⟨n₀, fun n hn => ?_⟩
   by_contra hlt
-  exact hn₀ (frobeniusPowRange_antitone (le_of_lt (not_le.mp hlt)) hn)
+  exact hn₀ (Stacks.frobeniusPowRange_antitone (le_of_lt (not_le.mp hlt)) hn)
 
 /-- Taking `p`-th powers does not move an element into the perfect core. -/
-theorem pow_notMem_perfectCore {x : F} (hx : x ∉ perfectCore F p) :
-    x ^ p ∉ perfectCore F p := by
+theorem _root_.Stacks.pow_notMem_perfectCore {x : F} (hx : x ∉ Stacks.perfectCore F p) :
+    x ^ p ∉ Stacks.perfectCore F p := by
   intro h
-  refine hx (mem_perfectCore_iff.mpr fun n => ?_)
-  obtain ⟨y, hy⟩ := mem_perfectCore_iff.mp h (n + 1)
+  refine hx (Stacks.mem_perfectCore_iff.mpr fun n => ?_)
+  obtain ⟨y, hy⟩ := Stacks.mem_perfectCore_iff.mp h (n + 1)
   have hinj : (y ^ p ^ n) ^ p = x ^ p := by rw [← pow_mul, ← pow_succ]; exact hy
   exact ⟨y, frobenius_inj F p (by simpa [frobenius_def] using hinj)⟩
 
@@ -410,41 +410,41 @@ theorem pow_notMem_perfectCore {x : F} (hx : x ∉ perfectCore F p) :
 Kuhlmann writes `ν_m := max {i | a₋ₘ ∈ 𝔏 ^ (p ^ i)}` and notes that it is finite for every
 `m ∈ J`, precisely because `𝔏 ^ (p ^ ∞) = 𝔎` and `a₋ₘ ∉ 𝔎`.  The junk value at an element of
 the perfect core is `0`; every lemma below carries the hypothesis `x ∉ perfectCore F p`. -/
-noncomputable def frobeniusDepth (F : Type*) [Field F] (p : ℕ) [ExpChar F p] (x : F) : ℕ :=
-  sSup {n : ℕ | x ∈ frobeniusPowRange F p n}
+noncomputable def _root_.Stacks.frobeniusDepth (F : Type*) [Field F] (p : ℕ) [ExpChar F p] (x : F) : ℕ :=
+  sSup {n : ℕ | x ∈ Stacks.frobeniusPowRange F p n}
 
 /-- `x` is a `p ^ (ν_x)`-th power. -/
-theorem mem_frobeniusPowRange_frobeniusDepth {x : F} (hx : x ∉ perfectCore F p) :
-    x ∈ frobeniusPowRange F p (frobeniusDepth F p x) :=
-  Nat.sSup_mem ⟨0, mem_frobeniusPowRange_zero x⟩ (bddAbove_setOf_mem_frobeniusPowRange hx)
+theorem _root_.Stacks.mem_frobeniusPowRange_frobeniusDepth {x : F} (hx : x ∉ Stacks.perfectCore F p) :
+    x ∈ Stacks.frobeniusPowRange F p (Stacks.frobeniusDepth F p x) :=
+  Nat.sSup_mem ⟨0, Stacks.mem_frobeniusPowRange_zero x⟩ (Stacks.bddAbove_setOf_mem_frobeniusPowRange hx)
 
 /-- `x` is not a `p ^ (ν_x + 1)`-th power. -/
-theorem notMem_frobeniusPowRange_frobeniusDepth_succ {x : F} (hx : x ∉ perfectCore F p) :
-    x ∉ frobeniusPowRange F p (frobeniusDepth F p x + 1) := by
+theorem _root_.Stacks.notMem_frobeniusPowRange_frobeniusDepth_succ {x : F} (hx : x ∉ Stacks.perfectCore F p) :
+    x ∉ Stacks.frobeniusPowRange F p (Stacks.frobeniusDepth F p x + 1) := by
   intro h
-  have h2 : frobeniusDepth F p x + 1 ≤ frobeniusDepth F p x :=
-    le_csSup (bddAbove_setOf_mem_frobeniusPowRange hx) h
+  have h2 : Stacks.frobeniusDepth F p x + 1 ≤ Stacks.frobeniusDepth F p x :=
+    le_csSup (Stacks.bddAbove_setOf_mem_frobeniusPowRange hx) h
   omega
 
 /-- Kuhlmann's characterisation of `ν_m`: it is the unique `n` with
 `a₋ₘ ∈ 𝔏 ^ (p ^ n) ∖ 𝔏 ^ (p ^ (n + 1))`. -/
-theorem frobeniusDepth_eq_iff {x : F} (hx : x ∉ perfectCore F p) {n : ℕ} :
-    frobeniusDepth F p x = n ↔
-      x ∈ frobeniusPowRange F p n ∧ x ∉ frobeniusPowRange F p (n + 1) := by
-  refine ⟨fun h => h ▸ ⟨mem_frobeniusPowRange_frobeniusDepth hx,
-    notMem_frobeniusPowRange_frobeniusDepth_succ hx⟩, fun h => ?_⟩
-  have hle : n ≤ frobeniusDepth F p x :=
-    le_csSup (bddAbove_setOf_mem_frobeniusPowRange hx) h.1
-  have hge : frobeniusDepth F p x ≤ n := by
+theorem _root_.Stacks.frobeniusDepth_eq_iff {x : F} (hx : x ∉ Stacks.perfectCore F p) {n : ℕ} :
+    Stacks.frobeniusDepth F p x = n ↔
+      x ∈ Stacks.frobeniusPowRange F p n ∧ x ∉ Stacks.frobeniusPowRange F p (n + 1) := by
+  refine ⟨fun h => h ▸ ⟨Stacks.mem_frobeniusPowRange_frobeniusDepth hx,
+    Stacks.notMem_frobeniusPowRange_frobeniusDepth_succ hx⟩, fun h => ?_⟩
+  have hle : n ≤ Stacks.frobeniusDepth F p x :=
+    le_csSup (Stacks.bddAbove_setOf_mem_frobeniusPowRange hx) h.1
+  have hge : Stacks.frobeniusDepth F p x ≤ n := by
     by_contra hc
-    exact h.2 (frobeniusPowRange_antitone (by omega : n + 1 ≤ frobeniusDepth F p x)
-      (mem_frobeniusPowRange_frobeniusDepth hx))
+    exact h.2 (Stacks.frobeniusPowRange_antitone (by omega : n + 1 ≤ Stacks.frobeniusDepth F p x)
+      (Stacks.mem_frobeniusPowRange_frobeniusDepth hx))
   omega
 
 /-- `ν_x = 0` exactly when `x` is not a `p`-th power. -/
-theorem frobeniusDepth_eq_zero_iff {x : F} (hx : x ∉ perfectCore F p) :
-    frobeniusDepth F p x = 0 ↔ x ∉ frobeniusPowRange F p 1 := by
-  rw [frobeniusDepth_eq_iff hx, zero_add, and_iff_right (mem_frobeniusPowRange_zero x)]
+theorem _root_.Stacks.frobeniusDepth_eq_zero_iff {x : F} (hx : x ∉ Stacks.perfectCore F p) :
+    Stacks.frobeniusDepth F p x = 0 ↔ x ∉ Stacks.frobeniusPowRange F p 1 := by
+  rw [Stacks.frobeniusDepth_eq_iff hx, zero_add, and_iff_right (Stacks.mem_frobeniusPowRange_zero x)]
 
 namespace Stacks.EppTheorem
 

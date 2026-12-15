@@ -42,7 +42,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable {k : Type u} [Field k] {W : Scheme.{u}} (g : W ⟶ Spec (.of k))
-  (jc : CompactificationOf (Over.mk g)) (N : ℕ)
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk g)) (N : ℕ)
 
 /-- `π⁻¹(Λ_k[0]) ≅ Λ_X̄[0]` for the derived inverse image along `π : X̄ → Spec k`. -/
 def derivedInverseImageUnitSingleIso :
@@ -67,7 +67,7 @@ def unitHomEquivLowerShriek (M : DerivedCategory.Plus (EtaleModules.{u, 0} (ZMod
   haveI : (etaleModuleInverseImage.{u, 0} (ZMod N) jc.toBase).PreservesHomology :=
     Functor.preservesHomologyOfExact _
   (Iso.homCongr (derivedInverseImageUnitSingleIso g jc N).symm (Iso.refl _)).trans
-    (((etaleModuleInverseImageAdj.{u, 0} (ZMod N) jc.toBase).rightDerivedFunctorPlus).homEquiv
+    (((CategoryTheory.Adjunction.rightDerivedFunctorPlus (etaleModuleInverseImageAdj.{u, 0} (ZMod N) jc.toBase))).homEquiv
       _ _)
 
 /-- **The correspondence is natural in `M`.** -/
@@ -84,7 +84,7 @@ theorem unitHomEquivLowerShriek_comp
   simp only [unitHomEquivLowerShriek, Equiv.trans_apply, Iso.homCongr_apply, Iso.refl_hom,
     Category.comp_id]
   rw [← Category.assoc]
-  exact ((etaleModuleInverseImageAdj.{u, 0} (ZMod N) jc.toBase).rightDerivedFunctorPlus
+  exact ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (etaleModuleInverseImageAdj.{u, 0} (ZMod N) jc.toBase))
     ).homEquiv_naturality_right _ _
 
 /-- **A class is zero exactly when its transpose is.** -/

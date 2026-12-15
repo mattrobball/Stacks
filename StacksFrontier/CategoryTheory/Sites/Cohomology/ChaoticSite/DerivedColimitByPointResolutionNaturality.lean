@@ -92,7 +92,7 @@ of the double complex is set up through that comparison.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open Stacks.CategoryHomology StacksDraft.TotalComplexQuasiIso
+open Stacks.CategoryHomology _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 /-! ### Naturality of the comparison `single ⋙ F.mapHomologicalComplex ≅ F ⋙ single` -/
 
@@ -106,7 +106,7 @@ functor `F`.** For a natural transformation `τ : F ⟶ G` of functors preservin
 the square relating the two comparisons commutes: in the degree `j` it is the naturality of `τ`
 at the identification of the degree-`j` term of `(single X)` with `X`, and in every other degree
 both composites leave a zero object. -/
-lemma singleMapHomologicalComplex_hom_naturality (c : ComplexShape ι) (j : ι)
+lemma _root_.Stacks.HomologicalComplex.singleMapHomologicalComplex_hom_naturality (c : ComplexShape ι) (j : ι)
     {F G : W₁ ⥤ W₂} [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms] (τ : F ⟶ G) (X : W₁) :
     (NatTrans.mapHomologicalComplex τ c).app ((single W₁ c j).obj X) ≫
         (singleMapHomologicalComplex G c j).hom.app X =

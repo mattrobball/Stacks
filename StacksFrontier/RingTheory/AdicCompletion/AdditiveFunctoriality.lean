@@ -67,9 +67,10 @@ Both constructions are pinned by their behaviour on the dense image of the uncom
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u u' u'' v w t
 
@@ -90,12 +91,12 @@ variable {X : Type v} [AddCommGroup X] [Module R X]
 multiplying by it is taking an `ℕ`-multiple.  This is the reason additive maps descend to the
 levels. -/
 public theorem mem_pow_smul_top_iff (n : ℕ) (z : X) :
-    z ∈ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) ↔ ∃ y : X, z = (p ^ n : ℕ) • y := by
+    z ∈ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) ↔ ∃ y : X, z = (p ^ n : ℕ) • y := by
   constructor
   · intro hz
     refine Submodule.smul_induction_on hz ?_ ?_
     · intro c hc y _
-      rw [pAdicIdeal, Ideal.span_singleton_pow] at hc
+      rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow] at hc
       obtain ⟨e, rfl⟩ := Ideal.mem_span_singleton'.mp hc
       exact ⟨e • y, by rw [mul_comm, mul_smul, ← Nat.cast_pow, Nat.cast_smul_eq_nsmul]⟩
     · rintro a b ⟨u, rfl⟩ ⟨v, rfl⟩
@@ -103,7 +104,7 @@ public theorem mem_pow_smul_top_iff (n : ℕ) (z : X) :
   · rintro ⟨y, rfl⟩
     rw [← Nat.cast_smul_eq_nsmul R]
     refine Submodule.smul_mem_smul ?_ Submodule.mem_top
-    rw [pAdicIdeal, Ideal.span_singleton_pow, Nat.cast_pow]
+    rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow, Nat.cast_pow]
     exact Ideal.mem_span_singleton_self _
 
 /-- **An additive map preserves the levels of a `p`-adic filtration, even between modules over
@@ -113,14 +114,14 @@ multiplication by the integer `pⁿ`, which is what makes the two filtrations co
 compatibility between the two scalar actions. -/
 public theorem map_mem_pow_smul_top (S : Type u') [CommRing S] {Y : Type w} [AddCommGroup Y]
     [Module S Y] (f : X →+ Y) (n : ℕ) {z : X}
-    (hz : z ∈ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
-    f z ∈ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) := by
+    (hz : z ∈ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
+    f z ∈ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) := by
   obtain ⟨y, rfl⟩ := (mem_pow_smul_top_iff p R n z).mp hz
   exact (mem_pow_smul_top_iff p S n _).mpr ⟨f y, by rw [map_nsmul]⟩
 
 /-- The transition map of a `p`-adic completion fixes the class of an element. -/
 public theorem transitionMap_mk {m n : ℕ} (hmn : m ≤ n) (y : X) :
-    AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X hmn (Submodule.Quotient.mk y) =
+    AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X hmn (Submodule.Quotient.mk y) =
       Submodule.Quotient.mk y := by
   simp [AdicCompletion.transitionMap]
 
@@ -137,13 +138,13 @@ variable (S : Type u') [CommRing S] {X : Type v} [AddCommGroup X] [Module R X]
 *different* base rings: the reduction exists all the same, because on either side the level is
 cut out by the integer `pⁿ`. -/
 public noncomputable def levelMap (f : X →+ Y) (n : ℕ) :
-    X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) →+
-      Y ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) :=
-  QuotientAddGroup.lift (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X).toAddSubgroup
-    (((pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y).mkQ).toAddMonoidHom.comp f)
+    X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) →+
+      Y ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) :=
+  QuotientAddGroup.lift (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X).toAddSubgroup
+    (((DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y).mkQ).toAddMonoidHom.comp f)
     (fun y hy ↦ by
       rw [AddMonoidHom.mem_ker]
-      change Submodule.Quotient.mk (f y) = (0 : Y ⧸ (pAdicIdeal (A := S) p ^ n • ⊤))
+      change Submodule.Quotient.mk (f y) = (0 : Y ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤))
       rw [Submodule.Quotient.mk_eq_zero]
       exact map_mem_pow_smul_top p R S f n hy)
 
@@ -155,33 +156,33 @@ public theorem levelMap_add (f g : X →+ Y) (n : ℕ) :
     levelMap p R S (f + g) n = levelMap p R S f n + levelMap p R S g n := by
   refine AddMonoidHom.ext fun z ↦ ?_
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) z
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) z
   simp only [levelMap_mk, AddMonoidHom.add_apply, Submodule.Quotient.mk_add]
 
 /-- The level-`pⁿ` reduction of the zero map is zero. -/
 public theorem levelMap_zero (n : ℕ) : levelMap p R S (0 : X →+ Y) n = 0 := by
   refine AddMonoidHom.ext fun z ↦ ?_
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) z
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) z
   simpa only [levelMap_mk, AddMonoidHom.zero_apply] using
     (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.zero_mem _)
 
 /-- **The `p`-adic completion of an additive map**, as a function: at every level `pⁿ` it is the
 level-`pⁿ` reduction of the map. -/
-public noncomputable def mapAddHomFun (f : X →+ Y) (z : AdicCompletion (pAdicIdeal (A := R) p) X) :
-    AdicCompletion (pAdicIdeal (A := S) p) Y :=
+public noncomputable def mapAddHomFun (f : X →+ Y) (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) :
+    AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y :=
   ⟨fun n ↦ levelMap p R S f n (z.val n), by
     intro m n hmn
     obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
     have hzm : z.val m = Submodule.Quotient.mk y := by
       rw [← z.property hmn, ← hy, transitionMap_mk p R hmn]
-    change AdicCompletion.transitionMap (pAdicIdeal (A := S) p) Y hmn
+    change AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := S) p) Y hmn
         (levelMap p R S f n (z.val n)) = levelMap p R S f m (z.val m)
     rw [hzm, ← hy, levelMap_mk, levelMap_mk, transitionMap_mk]⟩
 
 @[simp] public theorem mapFun_val (f : X →+ Y) (n : ℕ)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) :
     (mapAddHomFun p R S f z).val n = levelMap p R S f n (z.val n) := rfl
 
 /-- **The `p`-adic completion of an additive map.**  Completion along an arbitrary ideal is
@@ -192,7 +193,7 @@ modules over two different rings `R` and `S`, with nothing relating the two scal
 `Crystalline.adicCompletionMapₛₗ`, which handles a semilinear map along a ring map carrying one
 ideal into the other, asks for that ring map, which this does not. -/
 public noncomputable def mapAddHom (f : X →+ Y) :
-    AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) Y :=
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y :=
   AddMonoidHom.mk' (mapAddHomFun p R S f) (fun z w ↦ by
     refine AdicCompletion.ext fun n ↦ ?_
     rw [AdicCompletion.val_add_apply]
@@ -201,26 +202,26 @@ public noncomputable def mapAddHom (f : X →+ Y) :
     rw [AdicCompletion.val_add_apply, map_add])
 
 @[simp] public theorem mapAddHom_val (f : X →+ Y) (n : ℕ)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) :
     (mapAddHom p R S f z).val n = levelMap p R S f n (z.val n) := rfl
 
 /-- The completion of an additive map commutes with the canonical map from the uncompleted
 module. -/
 @[simp] public theorem mapAddHom_of (f : X →+ Y) (y : X) :
-    mapAddHom p R S f (AdicCompletion.of (pAdicIdeal (A := R) p) X y) =
-      AdicCompletion.of (pAdicIdeal (A := S) p) Y (f y) :=
+    mapAddHom p R S f (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X y) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := S) p) Y (f y) :=
   AdicCompletion.ext fun _ ↦ rfl
 
 /-- **The completion of an additive map is determined** by its locality at the levels together
 with the value of the map on a representative.  Nothing in the construction is a choice. -/
 public theorem mapAddHom_eq_of_val (f : X →+ Y)
-    (g : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) Y)
-    (h : ∀ (n : ℕ) (z : AdicCompletion (pAdicIdeal (A := R) p) X) (y : X),
+    (g : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y)
+    (h : ∀ (n : ℕ) (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) (y : X),
       z.val n = Submodule.Quotient.mk y → (g z).val n = Submodule.Quotient.mk (f y)) :
     g = mapAddHom p R S f := by
   refine AddMonoidHom.ext fun z ↦ AdicCompletion.ext fun n ↦ ?_
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
   rw [h n z y hy.symm, mapAddHom_val, ← hy, levelMap_mk]
 
 /-- The completion of a composite is the composite of the completions, across three base
@@ -264,10 +265,10 @@ second completion of an existing notion but an extension of it to maps that are 
 additive. -/
 public theorem mapAddHom_eq_adicCompletionMap (f : X →ₗ[R] Y) :
     mapAddHom p R R f.toAddMonoidHom =
-      (AdicCompletion.map (pAdicIdeal (A := R) p) f).toAddMonoidHom := by
+      (AdicCompletion.map (DividedPowers.pAdicIdeal (A := R) p) f).toAddMonoidHom := by
   refine (mapAddHom_eq_of_val p R R f.toAddMonoidHom _ ?_).symm
   intro n z y hz
-  change (AdicCompletion.map (pAdicIdeal (A := R) p) f z).val n = Submodule.Quotient.mk (f y)
+  change (AdicCompletion.map (DividedPowers.pAdicIdeal (A := R) p) f z).val n = Submodule.Quotient.mk (f y)
   rw [AdicCompletion.map_val_apply, hz]
   rfl
 
@@ -295,7 +296,7 @@ family of ring maps `R →+* S ⧸ Iⁿ` into a map `R →+* S^∧`, for one ide
 nothing about a ring map between two completions taken along two ideals. -/
 @[sga "1 IV 5.8" "special case"]
 public noncomputable def mapRingHom (f : R →+* S) :
-    AdicCompletion (pAdicIdeal (A := R) p) R →+* AdicCompletion (pAdicIdeal (A := S) p) S where
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R →+* AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) S where
   toFun := mapAddHom p R S f.toAddMonoidHom
   map_zero' := map_zero _
   map_add' := map_add _
@@ -305,33 +306,33 @@ public noncomputable def mapRingHom (f : R →+* S) :
     change levelMap p R S f.toAddMonoidHom n (Submodule.Quotient.mk 1) = _
     rw [levelMap_mk]
     change (Submodule.Quotient.mk (f 1) :
-      S ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) = _
+      S ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) = _
     rw [map_one]
     rfl
   map_mul' x y := by
     refine AdicCompletion.ext fun n ↦ ?_
     obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (x.val n)
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (x.val n)
     obtain ⟨b, hb⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (y.val n)
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (y.val n)
     have hxy : (x * y).val n = Submodule.Quotient.mk (a * b) := by
       rw [AdicCompletion.val_mul, ← ha, ← hb]
       rfl
     rw [mapAddHom_val, hxy, levelMap_mk, AdicCompletion.val_mul, mapAddHom_val,
       mapAddHom_val, ← ha, ← hb, levelMap_mk, levelMap_mk]
     change (Submodule.Quotient.mk (f (a * b)) :
-      S ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) = _
+      S ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) = _
     rw [map_mul]
     rfl
 
 @[simp] public theorem mapRingHom_val (f : R →+* S) (n : ℕ)
-    (x : AdicCompletion (pAdicIdeal (A := R) p) R) :
+    (x : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R) :
     (mapRingHom p R S f x).val n = levelMap p R S f.toAddMonoidHom n (x.val n) := rfl
 
 /-- The completion of a ring map commutes with the canonical map from the uncompleted ring. -/
 @[simp] public theorem mapRingHom_of (f : R →+* S) (a : R) :
-    mapRingHom p R S f (AdicCompletion.of (pAdicIdeal (A := R) p) R a) =
-      AdicCompletion.of (pAdicIdeal (A := S) p) S (f a) :=
+    mapRingHom p R S f (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) R a) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := S) p) S (f a) :=
   mapAddHom_of p R S f.toAddMonoidHom a
 
 /-- The completion of a ring map is its completion as an additive map. -/
@@ -350,10 +351,10 @@ variable {X : Type v} [AddCommGroup X] [Module R X] {Y : Type w} [AddCommGroup Y
 /-- The level-`pⁿ` reduction of a bilinear map.  A bi-additive map kills `pⁿ` in either slot, so
 it descends to the levels in both variables at once. -/
 public noncomputable def levelMapBilinear (b : X →ₗ[R] Y →ₗ[R] Z) (n : ℕ) :
-    X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) →+
-      (Y ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) →+
-        Z ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Z)) :=
-  QuotientAddGroup.lift (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X).toAddSubgroup
+    X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) →+
+      (Y ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) →+
+        Z ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Z)) :=
+  QuotientAddGroup.lift (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X).toAddSubgroup
     (AddMonoidHom.mk' (fun x ↦ levelMap p R R (b x).toAddMonoidHom n) (fun x x' ↦ by
       have hsum : (b (x + x')).toAddMonoidHom =
           (b x).toAddMonoidHom + (b x').toAddMonoidHom := by
@@ -365,13 +366,13 @@ public noncomputable def levelMapBilinear (b : X →ₗ[R] Y →ₗ[R] Z) (n : �
       rw [AddMonoidHom.mem_ker]
       refine AddMonoidHom.ext fun z ↦ ?_
       obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) z
+        (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) z
       obtain ⟨x', rfl⟩ := (mem_pow_smul_top_iff p R n x).mp hx
       have hval : b ((p ^ n : ℕ) • x') y = (p ^ n : ℕ) • b x' y := by
         rw [map_nsmul]
         rfl
       change Submodule.Quotient.mk (b ((p ^ n : ℕ) • x') y) =
-        (0 : Z ⧸ (pAdicIdeal (A := R) p ^ n • ⊤))
+        (0 : Z ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤))
       rw [hval, Submodule.Quotient.mk_eq_zero]
       exact (mem_pow_smul_top_iff p R n _).mpr ⟨b x' y, rfl⟩)
 
@@ -382,60 +383,60 @@ public noncomputable def levelMapBilinear (b : X →ₗ[R] Y →ₗ[R] Z) (n : �
 /-- The level-`pⁿ` reduction of a bilinear map is linear over `R ⧸ (p)ⁿ` in its first
 variable. -/
 public theorem levelMapBilinear_smul_left (b : X →ₗ[R] Y →ₗ[R] Z) (n : ℕ)
-    (c : R ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R))
-    (u : X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X))
-    (v : Y ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y)) :
+    (c : R ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R))
+    (u : X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X))
+    (v : Y ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y)) :
     levelMapBilinear p R b n (c • u) v = c • levelMapBilinear p R b n u v := by
   obtain ⟨r, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) c
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) c
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) u
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) u
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) v
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) v
   change Submodule.Quotient.mk (b (r • x) y) = Submodule.Quotient.mk (r • b x y)
   rw [map_smul, LinearMap.smul_apply]
 
 /-- The level-`pⁿ` reduction of a bilinear map is linear over `R ⧸ (p)ⁿ` in its second
 variable. -/
 public theorem levelMapBilinear_smul_right (b : X →ₗ[R] Y →ₗ[R] Z) (n : ℕ)
-    (c : R ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R))
-    (u : X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X))
-    (v : Y ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y)) :
+    (c : R ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R))
+    (u : X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X))
+    (v : Y ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y)) :
     levelMapBilinear p R b n u (c • v) = c • levelMapBilinear p R b n u v := by
   obtain ⟨r, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) c
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) c
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) u
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) u
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) v
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) v
   change Submodule.Quotient.mk (b x (r • y)) = Submodule.Quotient.mk (r • b x y)
   rw [map_smul]
 
 /-- **The `p`-adic completion of a bilinear map**, as a function of two completed arguments: at
 every level `pⁿ` it is the level-`pⁿ` reduction of the map. -/
 public noncomputable def mapBilinearFun (b : X →ₗ[R] Y →ₗ[R] Z)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (w : AdicCompletion (pAdicIdeal (A := R) p) Y) :
-    AdicCompletion (pAdicIdeal (A := R) p) Z :=
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Z :=
   ⟨fun n ↦ levelMapBilinear p R b n (z.val n) (w.val n), by
     intro m n hmn
     obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
     obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) (w.val n)
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) (w.val n)
     have hzm : z.val m = Submodule.Quotient.mk x := by
       rw [← z.property hmn, ← hx, transitionMap_mk p R hmn]
     have hwm : w.val m = Submodule.Quotient.mk y := by
       rw [← w.property hmn, ← hy, transitionMap_mk p R hmn]
-    change AdicCompletion.transitionMap (pAdicIdeal (A := R) p) Z hmn
+    change AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) Z hmn
         (levelMapBilinear p R b n (z.val n) (w.val n)) =
       levelMapBilinear p R b m (z.val m) (w.val m)
     rw [hzm, hwm, ← hx, ← hy, levelMapBilinear_mk_mk, levelMapBilinear_mk_mk,
       transitionMap_mk]⟩
 
 @[simp] public theorem mapBilinearFun_val (b : X →ₗ[R] Y →ₗ[R] Z) (n : ℕ)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (w : AdicCompletion (pAdicIdeal (A := R) p) Y) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
     (mapBilinearFun p R b z w).val n = levelMapBilinear p R b n (z.val n) (w.val n) := rfl
 
 /-- **The `p`-adic completion of an `R`-bilinear map**, as a bilinear map over the completed ring
@@ -443,9 +444,9 @@ public noncomputable def mapBilinearFun (b : X →ₗ[R] Y →ₗ[R] Z)
 level by level, and the resulting bilinearity over `R^∧` is read off from the level-`pⁿ`
 bilinearity over `R ⧸ (p)ⁿ`. -/
 public noncomputable def mapBilinear (b : X →ₗ[R] Y →ₗ[R] Z) :
-    AdicCompletion (pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (pAdicIdeal (A := R) p) R]
-      AdicCompletion (pAdicIdeal (A := R) p) Y →ₗ[AdicCompletion (pAdicIdeal (A := R) p) R]
-        AdicCompletion (pAdicIdeal (A := R) p) Z where
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R]
+        AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Z where
   toFun z :=
     { toFun := mapBilinearFun p R b z
       map_add' := fun w w' ↦ by
@@ -481,22 +482,22 @@ public noncomputable def mapBilinear (b : X →ₗ[R] Y →ₗ[R] Z) :
     exact levelMapBilinear_smul_left p R b n (c.val n) (z.val n) (w.val n)
 
 @[simp] public theorem mapBilinear_apply (b : X →ₗ[R] Y →ₗ[R] Z)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (w : AdicCompletion (pAdicIdeal (A := R) p) Y) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
     mapBilinear p R b z w = mapBilinearFun p R b z w := rfl
 
 @[simp] public theorem mapBilinear_val (b : X →ₗ[R] Y →ₗ[R] Z) (n : ℕ)
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (w : AdicCompletion (pAdicIdeal (A := R) p) Y) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
     (mapBilinear p R b z w).val n = levelMapBilinear p R b n (z.val n) (w.val n) := by
   rw [mapBilinear_apply, mapBilinearFun_val]
 
 /-- The completion of a bilinear map commutes with the canonical maps from the uncompleted
 modules. -/
 @[simp] public theorem mapBilinear_of_of (b : X →ₗ[R] Y →ₗ[R] Z) (x : X) (y : Y) :
-    mapBilinear p R b (AdicCompletion.of (pAdicIdeal (A := R) p) X x)
-        (AdicCompletion.of (pAdicIdeal (A := R) p) Y y) =
-      AdicCompletion.of (pAdicIdeal (A := R) p) Z (b x y) := by
+    mapBilinear p R b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X x)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) Y y) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) Z (b x y) := by
   refine AdicCompletion.ext fun n ↦ ?_
   rw [mapBilinear_val]
   rfl
@@ -504,20 +505,20 @@ modules. -/
 /-- **The completion of a bilinear map is determined** by its locality at the levels together
 with the value of the map on representatives. -/
 public theorem mapBilinear_eq_of_val (b : X →ₗ[R] Y →ₗ[R] Z)
-    (g : AdicCompletion (pAdicIdeal (A := R) p) X →
-      AdicCompletion (pAdicIdeal (A := R) p) Y → AdicCompletion (pAdicIdeal (A := R) p) Z)
-    (h : ∀ (n : ℕ) (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-      (w : AdicCompletion (pAdicIdeal (A := R) p) Y) (x : X) (y : Y),
+    (g : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →
+      AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y → AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Z)
+    (h : ∀ (n : ℕ) (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+      (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) (x : X) (y : Y),
       z.val n = Submodule.Quotient.mk x → w.val n = Submodule.Quotient.mk y →
         (g z w).val n = Submodule.Quotient.mk (b x y))
-    (z : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (w : AdicCompletion (pAdicIdeal (A := R) p) Y) :
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (w : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
     g z w = mapBilinear p R b z w := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) (z.val n)
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) (w.val n)
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R Y) (w.val n)
   rw [h n z w x y hx.symm hy.symm, mapBilinear_val, ← hx, ← hy, levelMapBilinear_mk_mk]
 
 end Bilinear
@@ -527,3 +528,4 @@ end PAdicCompletion
 end Crystalline
 
 end
+end Stacks

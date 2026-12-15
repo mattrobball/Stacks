@@ -72,21 +72,23 @@ map of `NormalizedDualizingTrace.lean`, for the `ω_X` of [Stacks, Remark 0B4R].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace RationalSingularitySituation
 
-variable (S : RationalSingularitySituation.{u}) [IsLocallyNoetherian S.X]
+variable (S : RationalSingularitySituation.{u}) [AlgebraicGeometry.IsLocallyNoetherian S.X]
   {ωA : ModuleCat.{u} S.A} {ωX : S.X.Modules}
 
 /-- **The canonical map of [Stacks, Tag 0BBU] is split on global sections.** The unit of
@@ -97,9 +99,9 @@ theorem normalizedPullbackMap_globalSections_split
     (e : (S.relativeDualizingComplex ωA).obj ≅
       (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX) :
     ((S.normalizedTraceIso hωA e).hom ≫ S.globalSectionsAdjunction.unit.app ωA) ≫
-        (Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).map
           (S.normalizedPullbackMap hωA e) =
-      𝟙 ((Scheme.Modules.pushforward S.f ⋙ moduleSpecΓFunctor).obj ωX) := by
+      𝟙 ((AlgebraicGeometry.Scheme.Modules.pushforward S.f ⋙ AlgebraicGeometry.moduleSpecΓFunctor).obj ωX) := by
   rw [Category.assoc, normalizedPullbackMap, ← Adjunction.homEquiv_unit, Equiv.apply_symm_apply,
     Iso.hom_inv_id_assoc]
   rfl
@@ -127,10 +129,10 @@ ideals of the closed point is the closed point. -/
 theorem range_exceptionalImmersion (A : Type u) [CommRing A] [IsLocalRing A] :
     Set.range (exceptionalImmersion A).base =
       (blowUpToBase (centre A)).base ⁻¹' {IsLocalRing.closedPoint A} := by
-  rw [Scheme.IdealSheafData.range_subschemeι,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
     show exceptionalIdeal (centre A) = (centre A).comap (blowUpToBase (centre A)) from rfl,
-    Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
-  exact congrArg (fun T : Set (Spec (CommRingCat.of A)) =>
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+  exact congrArg (fun T : Set (AlgebraicGeometry.Spec (CommRingCat.of A)) =>
     (blowUpToBase (centre A)).base ⁻¹' T) (supportSet_ker_residuePoint A)
 
 variable (S : RationalSingularitySituation.{u})
@@ -150,21 +152,21 @@ sections of `ω_X` and then of `f^*ω_A`, so `φ` is an epimorphism after restri
 (`Scheme.Modules.epi_of_epi_pullback_of_range_eq_fibre`). -/
 theorem epi_of_surjective_appTop_of_generatingSections (ωA : ModuleCat.{u} S.A)
     (ωX : (blowUpScheme S.A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
       Stacks.Duality.IsDualizingModule ωX)
-    (φ : (Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (tilde ωA) ⟶ ωX)
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (AlgebraicGeometry.tilde ωA) ⟶ ωX)
     (hφ : Function.Surjective (φ.val.app (op ⊤)))
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
     Epi φ := by
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  let : IsProper (blowUpToBase (centre S.A)) := isProper_blowUpToBase (centre S.A)
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  let : AlgebraicGeometry.IsProper (blowUpToBase (centre S.A)) := isProper_blowUpToBase (centre S.A)
   have hft : ωX.IsFiniteType := hωX.1.isFiniteType
   -- the restriction sequence, with the canonical restriction map as its second map
   obtain ⟨fseq, w, hS⟩ := exists_shortExact_schemeTwist_dualizing_unit S.A ωX hωX
   -- the curve vanishing `H¹(E, (ω_X|_E)(n)) = 0`, from the global generation `G`
   have hcurve : ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve S.A)).functor 1).obj
-      (curveTwist S.A ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))) :=
+      (curveTwist S.A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))) :=
     fun n => isZero_firstCohomology_curveTwist_of_generatingSections S _ G n
   -- `H¹(X, ω_X(1)) = 0`, in the group-valued cohomology the long exact sequence is extracted for
   have h₂ := isZero_firstCohomology_dualizingTwist_of_restrictionVanishing S.A ωX hωX hcurve 1
@@ -177,9 +179,9 @@ theorem epi_of_surjective_appTop_of_generatingSections (ωA : ModuleCat.{u} S.A)
     (blowUpScheme S.A) ⊤ hS hH
   -- each generator of `ω_X|_E` lifts to a global section of `f^*ω_A`, restricted to `E`
   have hlift : ∀ j : G.I, ∃ b : SheafOfModules.sections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj
-        ((Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (tilde ωA))),
-      SheafOfModules.sectionsMap ((Scheme.Modules.pullback (exceptionalImmersion S.A)).map φ) b =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (AlgebraicGeometry.tilde ωA))),
+      SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).map φ) b =
         G.s j := by
     intro j
     obtain ⟨t, ht⟩ := Scheme.Modules.exists_restrictSections_eq
@@ -201,18 +203,18 @@ coherent. -/
 theorem isCoherent_dualizingSheafOverField_exceptionalDivisor
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
-    (Stacks.Duality.dualizingSheafOverField
+    (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField
       (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
-      (cohenMacaulayCurveSituationExceptionalDivisor S).f).IsCoherent := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+      (cohenMacaulayCurveSituationExceptionalDivisor S).f)) := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  let : IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
-  let : ωX.IsCoherent := N.isDualizing.1
-  let : ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsCoherent :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  let : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
+  let : (Root.SheafOfModules.IsCoherent ωX) := N.isDualizing.1
+  let : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :=
     isCoherent_pullback (exceptionalImmersion S.A) ωX
   obtain ⟨e⟩ := nonempty_dualizingSheafOverField_iso_curveTwist S ωA hωA ωX N
   exact Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_of_iso' e
@@ -231,10 +233,10 @@ theorem nonempty_generatingSections_pullback_of_isoAlgebraicClosure
     (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
-    (e : (Scheme.Modules.pullback
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -242,7 +244,7 @@ theorem nonempty_generatingSections_pullback_of_isoAlgebraicClosure
         Stacks.Duality.dualizingSheafOverField
           (X := (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.X)
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.f) :
-    Nonempty ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
   obtain ⟨g⟩ := nonempty_pullback_iso_dualizingSheafOverField_twist S ωA hωA ωX N
   obtain ⟨G⟩ := (cohenMacaulayCurveSituationExceptionalDivisor S)
     |>.nonempty_generatingSections_dualizing_tensorSheaf_of_isoAlgebraicClosure
@@ -260,15 +262,15 @@ global sections (`surjective_appTop_normalizedPullbackMap`), and
 theorem epi_normalizedPullbackMap_of_generatingSections
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
-    letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
       isLocallyNoetherian_blowUpScheme S.A
     Epi ((rationalSingularitySituationBlowUp S).normalizedPullbackMap hωA N.normalizedIso) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   exact epi_of_surjective_appTop_of_generatingSections S ωA ωX N.isDualizing _
     ((rationalSingularitySituationBlowUp S).surjective_appTop_normalizedPullbackMap hωA
@@ -283,10 +285,10 @@ theorem epi_normalizedPullbackMap_of_isoAlgebraicClosure
     (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
-    (e : (Scheme.Modules.pullback
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -294,7 +296,7 @@ theorem epi_normalizedPullbackMap_of_isoAlgebraicClosure
         Stacks.Duality.dualizingSheafOverField
           (X := (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.X)
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.f) :
-    letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
       isLocallyNoetherian_blowUpScheme S.A
     Epi ((rationalSingularitySituationBlowUp S).normalizedPullbackMap hωA N.normalizedIso) :=
   epi_normalizedPullbackMap_of_generatingSections S ωA hωA ωX N
@@ -325,10 +327,10 @@ theorem epi_normalizedPullbackMap
     (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
-    letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
       isLocallyNoetherian_blowUpScheme S.A
     Epi ((rationalSingularitySituationBlowUp S).normalizedPullbackMap hωA N.normalizedIso) :=
   epi_normalizedPullbackMap_of_isoAlgebraicClosure S hnot ωA hωA ωX N
@@ -355,13 +357,13 @@ theorem isZero_firstCohomology_schemeTwist_of_dualizingNormalization
     (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
     (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX n)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   obtain ⟨G⟩ := nonempty_generatingSections_pullback_of_isoAlgebraicClosure S hnot ωA hωA ωX N
     (CohenMacaulayCurveSituation.pullbackDualizingSheafOverFieldIso
@@ -375,3 +377,4 @@ end BlowUpDualizing
 end AlgebraicGeometry
 
 end
+end Stacks

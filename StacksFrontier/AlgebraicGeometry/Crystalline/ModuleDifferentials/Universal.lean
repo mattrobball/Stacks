@@ -30,6 +30,7 @@ condition is the defining relation of `Ω_{B/A, δ}` itself.
 * [Stacks Project, Tag 07HR](https://stacks.math.columbia.edu/tag/07HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -67,3 +68,4 @@ public noncomputable def universalDividedPowerDerivation
 end Crystalline
 
 end
+end Stacks

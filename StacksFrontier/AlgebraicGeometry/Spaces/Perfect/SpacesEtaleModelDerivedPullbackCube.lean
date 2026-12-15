@@ -26,6 +26,7 @@ Stacks 09RJ use.
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,18 +36,19 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A square of derived pullbacks followed by the composition isomorphism of its lower path is
 the composition isomorphism of its upper path. -/
@@ -108,7 +110,7 @@ private theorem isPerfect_spacesEtaleModel_of_iso_derivedPullback {X Y : Algebra
 sides are coherent comparisons, in the sense of `CategoryTheory.RestrictionSquare.Coherent`,
 between the square of the top face and the square of the bottom face. -/
 theorem coherent_spacesEtaleModelDerivedPullbackSquareIso :
-    RestrictionSquare.Coherent (eX := derivedPullback.{u} (spacesEtaleModelHom B S hS gW))
+    CategoryTheory.RestrictionSquare.Coherent (eX := derivedPullback.{u} (spacesEtaleModelHom B S hS gW))
       (spacesEtaleModelDerivedPullbackSquareIso B S hS jV jUP jU jVP cT)
       (spacesEtaleModelDerivedPullbackSquareIso B S hS jV' jUP' jU' jVP' cB)
       (spacesEtaleModelDerivedPullbackSquareIso B S hS gW gU jU jU' sU)
@@ -218,7 +220,7 @@ omit [IsIso τU] [IsIso τV] [IsIso τP] in
 include hU hV hUP hVP in
 /-- The cube between a square isomorphic to an elementary distinguished square and that square. -/
 theorem coherent_spacesEtaleModel_isoEds :
-    RestrictionSquare.Coherent (eX := derivedPullback.{u} (spacesEtaleModelHom B S hS (𝟙 Wo)))
+    CategoryTheory.RestrictionSquare.Coherent (eX := derivedPullback.{u} (spacesEtaleModelHom B S hS (𝟙 Wo)))
       (spacesEtaleModelDerivedPullbackSquareIso B S hS iV iUP iU iVP cS)
       (spacesEtaleModelEdsSquareIso B S hS hsq)
       (spacesEtaleModelDerivedPullbackSquareIso B S hS (𝟙 Wo) τU iU (edsOpenHom B S hS hsq)
@@ -236,7 +238,7 @@ include hU hV hUP hVP in
 distinguished square**, given the compatibility of the comparisons of Stacks 03G1 with
 composition. -/
 theorem homsGlue_spacesEtaleModel_isoEds (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.HomsGlue _ _ _ _
+    CategoryTheory.RestrictionSquare.HomsGlue _ _ _ _
       (spacesEtaleModelDerivedPullbackSquareIso B S hS iV iUP iU iVP cS) :=
   (homsGlue_spacesEtaleModel_eds hsq hT).transport
     (coherent_spacesEtaleModel_isoEds hsq iU iV iUP iVP cS τU τV τP hU hV hUP hVP)
@@ -246,7 +248,7 @@ include hU hV hUP hVP in
 distinguished square**, given the compatibility of the comparisons of Stacks 03G1 with
 composition. -/
 theorem objectsGlue_spacesEtaleModel_isoEds (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.ObjectsGlue _ _ _ _
+    CategoryTheory.RestrictionSquare.ObjectsGlue _ _ _ _
       (spacesEtaleModelDerivedPullbackSquareIso B S hS iV iUP iU iVP cS) :=
   (objectsGlue_spacesEtaleModel_eds hsq hT).transport
     (coherent_spacesEtaleModel_isoEds hsq iU iV iUP iVP cS τU τV τP hU hV hUP hVP)
@@ -256,7 +258,7 @@ include hU hV in
 /-- The derived pullbacks to the two members of a square isomorphic to an elementary distinguished
 square jointly reflect isomorphisms. -/
 theorem reflectsIso_spacesEtaleModel_isoEds :
-    RestrictionSquare.ReflectsIso (derivedPullback.{u} (spacesEtaleModelHom B S hS iU))
+    CategoryTheory.RestrictionSquare.ReflectsIso (derivedPullback.{u} (spacesEtaleModelHom B S hS iU))
       (derivedPullback.{u} (spacesEtaleModelHom B S hS iV)) :=
   (reflectsIso_spacesEtaleModel_eds B S hS hsq).transport
     (spacesEtaleModelDerivedPullbackSquareIso B S hS (𝟙 Wo) τU iU (edsOpenHom B S hS hsq)
@@ -288,10 +290,10 @@ section BaseChangeOver
 variable {X₀ W₀ V₀ T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {w : W₀ ⟶ X₀} {U : Subfunctor W₀}
   {f : V₀ ⟶ W₀} {hW₀ : IsAlgebraicSpace B S hS W₀}
   (hsq : IsElementaryDistinguishedSquare B S hS hW₀ U f) (p : T ⟶ X₀)
-  (hWp : IsAlgebraicSpace B S hS (pullback p w))
-  (hUp : IsAlgebraicSpace B S hS (pullback p (U.ι ≫ w)))
-  (hVp : IsAlgebraicSpace B S hS (pullback p (f ≫ w)))
-  (hPp : IsAlgebraicSpace B S hS (pullback p (pullback.fst U.ι f ≫ U.ι ≫ w)))
+  (hWp : IsAlgebraicSpace B S hS (Limits.pullback p w))
+  (hUp : IsAlgebraicSpace B S hS (Limits.pullback p (U.ι ≫ w)))
+  (hVp : IsAlgebraicSpace B S hS (Limits.pullback p (f ≫ w)))
+  (hPp : IsAlgebraicSpace B S hS (Limits.pullback p (pullback.fst U.ι f ≫ U.ι ≫ w)))
 
 include hsq in
 /-- **Stacks 08HB, glueing of objects, on the models, for the base change over `T ⟶ X₀` of an
@@ -299,7 +301,7 @@ elementary distinguished square over `X₀`**, given the compatibility of the co
 Stacks 03G1 with composition. -/
 theorem objectsGlue_spacesEtaleModel_baseChangeOver
     (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.ObjectsGlue _ _ _ _
+    CategoryTheory.RestrictionSquare.ObjectsGlue _ _ _ _
       (spacesEtaleModelDerivedPullbackSquareIso B S hS
         (baseChangeOverEtaleHom B S hS w f p hVp hWp)
         (baseChangeOverInterFstHom B S hS w U f p hPp hUp)
@@ -322,7 +324,7 @@ elementary distinguished square over `X₀`**, given the compatibility of the co
 Stacks 03G1 with composition. -/
 theorem homsGlue_spacesEtaleModel_baseChangeOver
     (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.HomsGlue _ _ _ _
+    CategoryTheory.RestrictionSquare.HomsGlue _ _ _ _
       (spacesEtaleModelDerivedPullbackSquareIso B S hS
         (baseChangeOverEtaleHom B S hS w f p hVp hWp)
         (baseChangeOverInterFstHom B S hS w U f p hPp hUp)
@@ -343,7 +345,7 @@ include hsq in
 /-- The derived pullbacks to the two members of the base change over `T ⟶ X₀` of an elementary
 distinguished square jointly reflect isomorphisms. -/
 theorem reflectsIso_spacesEtaleModel_baseChangeOver :
-    RestrictionSquare.ReflectsIso
+    CategoryTheory.RestrictionSquare.ReflectsIso
       (derivedPullback.{u} (spacesEtaleModelHom B S hS
         (baseChangeOverOpenHom B S hS w U p hUp hWp)))
       (derivedPullback.{u} (spacesEtaleModelHom B S hS
@@ -361,14 +363,14 @@ include hsq in
 /-- Perfectness on the models is checked on the two members of the base change over `T ⟶ X₀` of an
 elementary distinguished square. -/
 theorem isPerfect_of_isPerfect_spacesEtaleModel_baseChangeOver
-    (F : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p w, hWp⟩).Modules)
-    (hFU : (spacesEtaleModelRingedSite B S hS ⟨pullback p (U.ι ≫ w), hUp⟩).IsPerfect
+    (F : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p w, hWp⟩).Modules)
+    (hFU : (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p (U.ι ≫ w), hUp⟩).IsPerfect
       ((derivedPullback.{u} (spacesEtaleModelHom B S hS
         (baseChangeOverOpenHom B S hS w U p hUp hWp))).obj F))
-    (hFV : (spacesEtaleModelRingedSite B S hS ⟨pullback p (f ≫ w), hVp⟩).IsPerfect
+    (hFV : (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p (f ≫ w), hVp⟩).IsPerfect
       ((derivedPullback.{u} (spacesEtaleModelHom B S hS
         (baseChangeOverEtaleHom B S hS w f p hVp hWp))).obj F)) :
-    (spacesEtaleModelRingedSite B S hS ⟨pullback p w, hWp⟩).IsPerfect F :=
+    (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p w, hWp⟩).IsPerfect F :=
   isPerfect_of_isPerfect_spacesEtaleModel_isoEds
     (isElementaryDistinguishedSquare_baseChangeOver B S hS hsq p hWp)
     (iU := baseChangeOverOpenHom B S hS w U p hUp hWp)
@@ -383,12 +385,12 @@ theorem isPerfect_of_isPerfect_spacesEtaleModel_baseChangeOver
 the restrictions of `E`: the comparison of `αU` and `αV` through the square of `T`. -/
 def spacesEtaleModelBaseChangeOverInterIso {T₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p₁ : T₁ ⟶ X₀)
     (a₁ : T ⟶ T₁) (ha₁ : a₁ ≫ p₁ = p)
-    (hUp₁ : IsAlgebraicSpace B S hS (pullback p₁ (U.ι ≫ w)))
-    (hVp₁ : IsAlgebraicSpace B S hS (pullback p₁ (f ≫ w)))
-    (hPp₁ : IsAlgebraicSpace B S hS (pullback p₁ (pullback.fst U.ι f ≫ U.ι ≫ w)))
-    (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p w, hWp⟩).Modules)
-    (A : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p₁ (U.ι ≫ w), hUp₁⟩).Modules)
-    (Bo : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p₁ (f ≫ w), hVp₁⟩).Modules)
+    (hUp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (U.ι ≫ w)))
+    (hVp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (f ≫ w)))
+    (hPp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (pullback.fst U.ι f ≫ U.ι ≫ w)))
+    (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p w, hWp⟩).Modules)
+    (A : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p₁ (U.ι ≫ w), hUp₁⟩).Modules)
+    (Bo : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p₁ (f ≫ w), hVp₁⟩).Modules)
     (αU : (derivedPullback.{u} (spacesEtaleModelHom B S hS
         (baseChangeOverMapHom B S hS p p₁ a₁ ha₁ _ hUp hUp₁))).obj A ≅
       (derivedPullback.{u} (spacesEtaleModelHom B S hS
@@ -441,18 +443,18 @@ theorem exists_isPerfect_iso_spacesEtaleModel_baseChangeOver
     (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) {T' T₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p' : T' ⟶ X₀) (p₁ : T₁ ⟶ X₀) (a : T ⟶ T') (a' : T' ⟶ T₁) (a₁ : T ⟶ T₁)
     (ha : a ≫ p' = p) (ha' : a' ≫ p₁ = p') (ha₁ : a₁ ≫ p₁ = p) (hcomp : a ≫ a' = a₁)
-    (hWp' : IsAlgebraicSpace B S hS (pullback p' w))
-    (hUp' : IsAlgebraicSpace B S hS (pullback p' (U.ι ≫ w)))
-    (hVp' : IsAlgebraicSpace B S hS (pullback p' (f ≫ w)))
-    (hPp' : IsAlgebraicSpace B S hS (pullback p' (pullback.fst U.ι f ≫ U.ι ≫ w)))
-    (hUp₁ : IsAlgebraicSpace B S hS (pullback p₁ (U.ι ≫ w)))
-    (hVp₁ : IsAlgebraicSpace B S hS (pullback p₁ (f ≫ w)))
-    (hPp₁ : IsAlgebraicSpace B S hS (pullback p₁ (pullback.fst U.ι f ≫ U.ι ≫ w)))
-    (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p w, hWp⟩).Modules)
-    (A : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p₁ (U.ι ≫ w), hUp₁⟩).Modules)
-    (Bo : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p₁ (f ≫ w), hVp₁⟩).Modules)
-    (hA : (spacesEtaleModelRingedSite B S hS ⟨pullback p₁ (U.ι ≫ w), hUp₁⟩).IsPerfect A)
-    (hBo : (spacesEtaleModelRingedSite B S hS ⟨pullback p₁ (f ≫ w), hVp₁⟩).IsPerfect Bo)
+    (hWp' : IsAlgebraicSpace B S hS (Limits.pullback p' w))
+    (hUp' : IsAlgebraicSpace B S hS (Limits.pullback p' (U.ι ≫ w)))
+    (hVp' : IsAlgebraicSpace B S hS (Limits.pullback p' (f ≫ w)))
+    (hPp' : IsAlgebraicSpace B S hS (Limits.pullback p' (pullback.fst U.ι f ≫ U.ι ≫ w)))
+    (hUp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (U.ι ≫ w)))
+    (hVp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (f ≫ w)))
+    (hPp₁ : IsAlgebraicSpace B S hS (Limits.pullback p₁ (pullback.fst U.ι f ≫ U.ι ≫ w)))
+    (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p w, hWp⟩).Modules)
+    (A : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p₁ (U.ι ≫ w), hUp₁⟩).Modules)
+    (Bo : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p₁ (f ≫ w), hVp₁⟩).Modules)
+    (hA : (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p₁ (U.ι ≫ w), hUp₁⟩).IsPerfect A)
+    (hBo : (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p₁ (f ≫ w), hVp₁⟩).IsPerfect Bo)
     (αU : (derivedPullback.{u} (spacesEtaleModelHom B S hS
         (baseChangeOverMapHom B S hS p p₁ a₁ ha₁ _ hUp hUp₁))).obj A ≅
       (derivedPullback.{u} (spacesEtaleModelHom B S hS
@@ -485,14 +487,14 @@ theorem exists_isPerfect_iso_spacesEtaleModel_baseChangeOver
             (baseChangeOverInterSndHom B S hS w U f p₁ hPp₁ hVp₁))).obj Bo)).hom =
       (spacesEtaleModelBaseChangeOverInterIso p hWp hUp hVp hPp p₁ a₁ ha₁ hUp₁ hVp₁ hPp₁ E A Bo αU
         αV).hom) :
-    ∃ F : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨pullback p' w, hWp'⟩).Modules,
-      (spacesEtaleModelRingedSite B S hS ⟨pullback p' w, hWp'⟩).IsPerfect F ∧
+    ∃ F : DerivedCategory (spacesEtaleModelRingedTopos B S hS ⟨Limits.pullback p' w, hWp'⟩).Modules,
+      (spacesEtaleModelRingedSite B S hS ⟨Limits.pullback p' w, hWp'⟩).IsPerfect F ∧
         Nonempty ((derivedPullback.{u} (spacesEtaleModelHom B S hS
           (baseChangeOverMapHom B S hS p p' a ha w hWp hWp'))).obj F ≅ E) := by
   have eU := baseChangeOverMapHom_comp B S hS p p' p₁ a a' a₁ ha ha' ha₁ hcomp _ hUp hUp' hUp₁
   have eV := baseChangeOverMapHom_comp B S hS p p' p₁ a a' a₁ ha ha' ha₁ hcomp _ hVp hVp' hVp₁
   have eP := baseChangeOverMapHom_comp B S hS p p' p₁ a a' a₁ ha ha' ha₁ hcomp _ hPp hPp' hPp₁
-  have hc := RestrictionSquare.compat_of_stageTransition
+  have hc := CategoryTheory.RestrictionSquare.compat_of_stageTransition
     (derivedPullback.{u} (spacesEtaleModelHom B S hS
       (baseChangeOverInterFstHom B S hS w U f p hPp hUp)))
     (derivedPullback.{u} (spacesEtaleModelHom B S hS
@@ -589,7 +591,7 @@ theorem exists_isPerfect_iso_spacesEtaleModel_baseChangeOver
       (baseChangeOverMapHom_comp_interSndHom B S hS w U f p p' a ha hVp hVp' hPp hPp')
       (baseChangeOverMapHom_comp_interSndHom B S hS w U f p p₁ a₁ ha₁ hVp hVp₁ hPp hPp₁) eP eV Bo)
     hψ
-  obtain ⟨F, fU, fV, ⟨e⟩⟩ := RestrictionSquare.exists_iso_of_objectsGlue_of_homsGlue
+  obtain ⟨F, fU, fV, ⟨e⟩⟩ := CategoryTheory.RestrictionSquare.exists_iso_of_objectsGlue_of_homsGlue
     (objectsGlue_spacesEtaleModel_baseChangeOver hsq p' hWp' hUp' hVp' hPp' hT)
     (homsGlue_spacesEtaleModel_baseChangeOver hsq p hWp hUp hVp hPp hT)
     (reflectsIso_spacesEtaleModel_baseChangeOver hsq p hWp hUp hVp)
@@ -646,3 +648,4 @@ end BaseChangeOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

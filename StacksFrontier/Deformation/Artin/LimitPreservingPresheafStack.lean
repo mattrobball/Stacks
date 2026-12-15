@@ -30,9 +30,10 @@ a section at some stage, and the stage may be taken below any prescribed index.
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
 
@@ -104,7 +105,7 @@ public theorem isLimitPreservingOnObjects_fibredCategory (F : (BigFppfOver B S h
           (BigAffineFppf.inclusion B S hS).map (D.map j) ≫ (eqToIso y.property).inv) ≫
           (eqToIso y.property).hom
       simp
-    exact Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
+    exact CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
       (Deformation.Artin.Approximation.baseFiberedCategory B S hS).isFiberedInGroupoids
       ((BigAffineFppf.inclusion B S hS).map (D.map j))
       (eqToHom hxbase ≫ (BigAffineFppf.inclusion B S hS).map (D.map j) ≫
@@ -132,3 +133,4 @@ public theorem isLimitPreservingOnObjects_fibredCategory (F : (BigFppfOver B S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

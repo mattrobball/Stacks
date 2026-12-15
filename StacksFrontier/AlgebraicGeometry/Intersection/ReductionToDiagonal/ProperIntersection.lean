@@ -90,14 +90,14 @@ its proof also needs the higher `Tor_i` of Stacks 0B0T, which is \
 `Stacks.Intersection.Diagonal.torDiagonalIso`"]
 theorem intersectProperly_coherentSheafCycle (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (F G : X.Modules)
-    [F.IsCoherent] [G.IsCoherent] (r s : ℕ)
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (r s : ℕ)
     (hF : schemeDeltaDimension (fieldChowSituation k)
       ((reducedSupport F).subschemeι ≫ f) ≤ ((r : ℤ) : EInt))
     (hG : schemeDeltaDimension (fieldChowSituation k)
       ((reducedSupport G).subschemeι ≫ f) ≤ ((s : ℤ) : EInt))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set X) +
       topologicalKrullDim X ≤ (r : WithBot ℕ∞) + (s : WithBot ℕ∞)) :
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (coherentSheafCycle (fieldChowSituation k) f F (r : ℤ) hF)
       (coherentSheafCycle (fieldChowSituation k) f G (s : ℤ) hG) := by
   classical
@@ -136,30 +136,30 @@ private noncomputable def homeoRange {A B : Type u} [TopologicalSpace A] [Topolo
 /-- The cycle `[Δ]` of the diagonal of a variety: the prime cycle on `X ×_k X` carried by the
 image of the diagonal morphism, with coefficient one. -/
 noncomputable def diagonalCycle {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
-    AlgebraicCycle (pullback f f) ℤ :=
-  letI := Classical.decEq (pullback f f : Scheme.{u})
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] :
+    AlgebraicCycle (Limits.pullback f f) ℤ :=
+  letI := Classical.decEq (Limits.pullback f f : Scheme.{u})
   Function.locallyFinsuppWithin.single ((pullback.diagonal f) (genericPoint X)) 1
 
 /-- The coefficient of `[Δ]` at the generic point of the diagonal is one. -/
 @[simp]
 theorem diagonalCycle_apply_genericPoint {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] :
     diagonalCycle f ((pullback.diagonal f) (genericPoint X)) = 1 := by
   classical
   simp [diagonalCycle, Function.locallyFinsuppWithin.single_apply]
 
 /-- The cycle of the diagonal is not the zero cycle. -/
 theorem diagonalCycle_ne_zero {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] : diagonalCycle f ≠ 0 := by
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] : diagonalCycle f ≠ 0 := by
   intro h
   simpa [h] using diagonalCycle_apply_genericPoint f
 
 /-- The only point carrying a nonzero coefficient in `[Δ]` is the generic point of the
 diagonal. -/
 private theorem eq_of_diagonalCycle_ne_zero {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f]
-    {z : (pullback f f : Scheme.{u})} (hz : diagonalCycle f z ≠ 0) :
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f]
+    {z : (Limits.pullback f f : Scheme.{u})} (hz : diagonalCycle f z ≠ 0) :
     z = (pullback.diagonal f) (genericPoint X) := by
   classical
   by_contra h
@@ -174,11 +174,11 @@ nonsingularity is used. Parts (2) and (3), `Δ_*(α · β) = [Δ] · α × β` a
 on a nonsingular variety is not defined in this library; their proof also needs the higher \
 `Tor_i` of Stacks 0B0T, which is `Stacks.Intersection.Diagonal.torDiagonalIso`"]
 theorem intersectProperly_exteriorProduct_diagonalCycle (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (r s : ℕ)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) f (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) f (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val) :
-    AlgebraicCycle.IntersectProperly
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val) :
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (exteriorProduct (fieldChowSituation k) f f (r : ℤ) (s : ℤ) α β).val
       (diagonalCycle f) := by
   classical
@@ -194,13 +194,13 @@ theorem intersectProperly_exteriorProduct_diagonalCycle (k : Type u) [Field k] {
   set z := W.isIrreducible.genericPoint
   set v := (pullback.fst f f) z
   set w := (pullback.snd f f) z
-  set Cv : IrreducibleCloseds X := IrreducibleCloseds.closureSingleton v
-  set Cw : IrreducibleCloseds X := IrreducibleCloseds.closureSingleton w
-  have hVset : (V : Set (pullback f f : Scheme.{u})) = Set.range ⇑(pullback.diagonal f) := by
+  set Cv : IrreducibleCloseds X := TopologicalSpace.IrreducibleCloseds.closureSingleton v
+  set Cw : IrreducibleCloseds X := TopologicalSpace.IrreducibleCloseds.closureSingleton w
+  have hVset : (V : Set (Limits.pullback f f : Scheme.{u})) = Set.range ⇑(pullback.diagonal f) := by
     rw [coe_eq_closure_genericPoint V, eq_of_diagonalCycle_ne_zero f hV, ← Set.image_singleton,
       (pullback.diagonal f).isClosedEmbedding.closure_image_eq, genericPoint_spec X,
       Set.image_univ]
-  have hdimV : topologicalKrullDim (V : Set (pullback f f : Scheme.{u})) =
+  have hdimV : topologicalKrullDim (V : Set (Limits.pullback f f : Scheme.{u})) =
       topologicalKrullDim X := by
     rw [hVset]
     exact ((homeoRange hemb).isHomeomorph.topologicalKrullDim_eq).symm
@@ -224,7 +224,7 @@ theorem intersectProperly_exteriorProduct_diagonalCycle (k : Type u) [Field k] {
     topologicalKrullDim_closure_singleton_of_relativeDimension_eq k f w s
       ((mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k) f (s : ℤ) β.val).1
           β.property w hβ)
-  have hdimW : topologicalKrullDim (W : Set (pullback f f : Scheme.{u})) =
+  have hdimW : topologicalKrullDim (W : Set (Limits.pullback f f : Scheme.{u})) =
       (r : WithBot ℕ∞) + (s : WithBot ℕ∞) := by
     have hrs := (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k)
       (pullback.fst f f ≫ f) ((r : ℤ) + (s : ℤ))
@@ -233,29 +233,29 @@ theorem intersectProperly_exteriorProduct_diagonalCycle (k : Type u) [Field k] {
     rw [coe_eq_closure_genericPoint W]
     exact_mod_cast topologicalKrullDim_closure_singleton_of_relativeDimension_eq k
       (pullback.fst f f ≫ f) z (r + s) (by rw [hrs]; push_cast; rfl)
-  set S : Set X := ⇑(pullback.diagonal f) ⁻¹' ((W : Set (pullback f f : Scheme.{u})) ∩
-    (V : Set (pullback f f : Scheme.{u}))) with hS
+  set S : Set X := ⇑(pullback.diagonal f) ⁻¹' ((W : Set (Limits.pullback f f : Scheme.{u})) ∩
+    (V : Set (Limits.pullback f f : Scheme.{u}))) with hS
   have hSsub : S ⊆ (Cv : Set X) ∩ (Cw : Set X) := by
     intro x hx
-    have hxW : (pullback.diagonal f) x ∈ (W : Set (pullback f f : Scheme.{u})) := hx.1
+    have hxW : (pullback.diagonal f) x ∈ (W : Set (Limits.pullback f f : Scheme.{u})) := hx.1
     have hspec : z ⤳ (pullback.diagonal f) x :=
       specializes_iff_mem_closure.2 (by rwa [← coe_eq_closure_genericPoint W])
     exact ⟨specializes_iff_mem_closure.1 (hfst x ▸ hspec.map (pullback.fst f f).continuous),
       specializes_iff_mem_closure.1 (hsnd x ▸ hspec.map (pullback.snd f f).continuous)⟩
-  have himg : ⇑(pullback.diagonal f) '' S = (W : Set (pullback f f : Scheme.{u})) ∩
-      (V : Set (pullback f f : Scheme.{u})) := by
+  have himg : ⇑(pullback.diagonal f) '' S = (W : Set (Limits.pullback f f : Scheme.{u})) ∩
+      (V : Set (Limits.pullback f f : Scheme.{u})) := by
     rw [hS, Set.image_preimage_eq_inter_range]
     exact Set.inter_eq_self_of_subset_left (hVset ▸ Set.inter_subset_right)
-  have hdimInter : topologicalKrullDim ((W : Set (pullback f f : Scheme.{u})) ∩
-      (V : Set (pullback f f : Scheme.{u})) : Set (pullback f f : Scheme.{u})) ≤
+  have hdimInter : topologicalKrullDim ((W : Set (Limits.pullback f f : Scheme.{u})) ∩
+      (V : Set (Limits.pullback f f : Scheme.{u})) : Set (Limits.pullback f f : Scheme.{u})) ≤
       topologicalKrullDim ((Cv : Set X) ∩ (Cw : Set X) : Set X) := by
     exact (IsHomeomorph.topologicalKrullDim_eq _
       ((hemb.homeomorphImage S).trans (Homeomorph.setCongr himg)).isHomeomorph).symm.trans_le
       (topologicalKrullDim_le_of_subset hSsub)
   rw [AlgebraicGeometry.intersectProperly_iff, hdimV, hdimW,
-    topologicalKrullDim_pullback_of_isVariety k f f]
-  calc topologicalKrullDim ((W : Set (pullback f f : Scheme.{u})) ∩
-        (V : Set (pullback f f : Scheme.{u})) : Set (pullback f f : Scheme.{u})) +
+    AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety k f f]
+  calc topologicalKrullDim ((W : Set (Limits.pullback f f : Scheme.{u})) ∩
+        (V : Set (Limits.pullback f f : Scheme.{u})) : Set (Limits.pullback f f : Scheme.{u})) +
         (topologicalKrullDim X + topologicalKrullDim X)
       ≤ topologicalKrullDim ((Cv : Set X) ∩ (Cw : Set X) : Set X) +
           (topologicalKrullDim X + topologicalKrullDim X) := add_le_add_left hdimInter _

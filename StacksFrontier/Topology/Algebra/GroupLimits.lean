@@ -23,11 +23,13 @@ composite `Grp.forget TopCat ⋙ forget TopCat`, and `Grp.forget (Type _)` refle
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace TopCat
+open scoped _root_.TopCat
 
 /-- The forgetful functor `TopCat ⥤ Type` is (strong) monoidal for the cartesian monoidal
 structures on both sides, since it preserves finite products. -/
@@ -64,3 +66,4 @@ theorem preservesLimits_forgetGrp : PreservesLimits (forgetGrp.{u}) where
     preservesLimitsOfShape_of_reflects_of_preserves forgetGrp (Grp.forget (Type u))
 
 end TopCat
+end Stacks

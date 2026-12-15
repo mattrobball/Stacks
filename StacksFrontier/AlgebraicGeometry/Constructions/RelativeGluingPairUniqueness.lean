@@ -227,7 +227,7 @@ lemma transport_compatible {X Y : Scheme.{u}}
 quasi-coherent module on the total space of `G` whose inverse image on the `i`-th chart of `G` is
 identified with the `i`-th prescribed module, compatibly with the prescribed transition
 isomorphisms.  On the canonical gluing this is `RelativeSheafGluingData.Realization`. -/
-structure RealizationOn (G : Gluing d) where
+structure RealizationOn (G : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d) where
   /-- The glued module. -/
   sheaf : G.pt.Modules
   /-- The glued module is quasi-coherent. -/
@@ -243,7 +243,7 @@ structure RealizationOn (G : Gluing d) where
 
 namespace RealizationOn
 
-variable {G G' : Gluing d}
+variable {G G' : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d}
 
 /-- **The inverse image of a realization along an isomorphism of gluings.**  Given a realization
 on `G'` and an isomorphism `e : G.pt ≅ G'.pt` carrying the charts of `G` to the charts of `G'`,
@@ -299,11 +299,11 @@ end RealizationOn
 `AlgebraicGeometry.Scheme.Cover.RelativeGluingData.existsUnique_iso` at the canonical gluing
 `AlgebraicGeometry.Scheme.Cover.RelativeGluingData.gluingGlued`, spelled with the colimit
 charts. -/
-lemma exists_glued_iso (G : Gluing d) :
+lemma exists_glued_iso (G : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d) :
     ∃ e : d.glued ≅ G.pt, (∀ i, colimit.ι d.functor i ≫ e.hom = G.chart i) ∧
       e.hom ≫ G.toBase = d.toBase :=
-  ⟨(gluingGlued d).iso G, fun i => (gluingGlued d).chart_glue G i,
-    (gluingGlued d).glue_toBase G⟩
+  ⟨(AlgebraicGeometry.Scheme.Cover.RelativeGluingData.gluingGlued d).iso G, fun i => (AlgebraicGeometry.Scheme.Cover.RelativeGluingData.gluingGlued d).chart_glue G i,
+    (AlgebraicGeometry.Scheme.Cover.RelativeGluingData.gluingGlued d).glue_toBase G⟩
 
 omit [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀] in
 /-- **Transport does not change which isomorphisms are compatible with the local
@@ -344,7 +344,7 @@ lemma compatible_transportOn_iff {X Y : Scheme.{u}} (cX : ∀ i, d.functor.obj i
   · rw [← Category.assoc, h, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   · rw [← h, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
-variable {G G' : Gluing d}
+variable {G G' : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d}
 
 /-- `RelativeSheafGluingData.compatible_transport_iff` for the charts of the canonical relatively
 glued scheme: the compatibility that `RelativeSheafGluingData.existsUnique_iso_realization` asks
@@ -445,7 +445,7 @@ theorem existsUnique_pairIso (R : D.RealizationOn G) (R' : D.RealizationOn G') :
   refine ⟨⟨G.iso G', htb, he, φ, (pairIso_sheaf_condition_iff D R R' _ he φ).1 hφ⟩, ?_⟩
   rintro ⟨b, hb1, hb2, s, hs⟩
   obtain rfl : b = G.iso G' :=
-    (existsUnique_iso G G').unique ⟨hb1, hb2⟩ ⟨htb, he⟩
+    (AlgebraicGeometry.Scheme.Cover.RelativeGluingData.existsUnique_iso G G').unique ⟨hb1, hb2⟩ ⟨htb, he⟩
   obtain rfl : s = φ := huniq s ((pairIso_sheaf_condition_iff D R R' _ he s).2 hs)
   rfl
 
@@ -479,7 +479,7 @@ theorem exists_glued_and_existsUnique_pairIso :
               (Scheme.Modules.pullback (d.functor.map hab)).map (θ b).hom ≫
                 (Scheme.Modules.pullbackComp (d.functor.map hab) (i b)).hom.app F ≫
                   (Scheme.Modules.pullbackCongr (hi hab)).hom.app F) ∧
-      ∀ (H H' : Gluing d) (R : D.RealizationOn H) (R' : D.RealizationOn H'),
+      ∀ (H H' : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d) (R : D.RealizationOn H) (R' : D.RealizationOn H'),
         ∃ p : D.PairIso R R', ∀ q : D.PairIso R R', q = p :=
   ⟨D.exists_isPullback_localIso, fun _ _ R R' => D.existsUnique_pairIso R R'⟩
 

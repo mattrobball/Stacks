@@ -28,7 +28,8 @@ a neighbourhood of `x`.
 
 @[expose] public section
 
-open TopCat CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.TopCat CategoryTheory Opposite TopologicalSpace
 
 universe u
 
@@ -37,26 +38,26 @@ variable (X : TopCat.{u}) (A : Type u) (x : X)
 /-- The map on stalks `c_x : (A_p)_x → A̲_x` induced by functoriality of stalks from
 `c = TopCat.constantPresheafToLocallyConstant`. -/
 noncomputable def locallyConstantStalkMap :
-    (constPresheaf X A).stalk x ⟶ (locallyConstantSheaf X A).presheaf.stalk x :=
-  (TopCat.Presheaf.stalkFunctor (Type u) x).map (constantPresheafToLocallyConstant X A)
+    (constPresheaf X A).stalk x ⟶ (Stacks.TopCat.locallyConstantSheaf X A).presheaf.stalk x :=
+  (TopCat.Presheaf.stalkFunctor (Type u) x).map (Stacks.TopCat.constantPresheafToLocallyConstant X A)
 
 /-- Evaluating at `x` the germ `c_x (α_x a)` of the constant function with value `a` gives
 back `a`. -/
 theorem stalkToFiber_locallyConstantStalkMap_alphaX (a : A) :
-    stalkToFiber (isLocallyConstantLocal X A) x
+    stalkToFiber (Stacks.TopCat.isLocallyConstantLocal X A) x
       (locallyConstantStalkMap X A x (alphaX X A x a)) = a := by
   have h : locallyConstantStalkMap X A x (alphaX X A x a) =
-      (locallyConstantSheaf X A).presheaf.germ ⊤ x trivial
-        ((constantPresheafToLocallyConstant X A).app (op ⊤) a) :=
-    TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x trivial
-      (constantPresheafToLocallyConstant X A) a
+      (Stacks.TopCat.locallyConstantSheaf X A).presheaf.germ ⊤ x _root_.trivial
+        ((Stacks.TopCat.constantPresheafToLocallyConstant X A).app (op ⊤) a) :=
+    TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial
+      (Stacks.TopCat.constantPresheafToLocallyConstant X A) a
   rw [h]
-  exact stalkToFiber_germ (isLocallyConstantLocal X A) ⊤ x trivial _
+  exact stalkToFiber_germ (Stacks.TopCat.isLocallyConstantLocal X A) ⊤ x _root_.trivial _
 
 /-- Two locally constant functions defined near `x` with the same value at `x` agree on a
 neighbourhood of `x`; hence evaluation at `x` is injective on the stalk `A̲_x`. -/
 theorem stalkToFiber_isLocallyConstantLocal_injective :
-    Function.Injective (stalkToFiber (isLocallyConstantLocal X A) x) := by
+    Function.Injective (stalkToFiber (Stacks.TopCat.isLocallyConstantLocal X A) x) := by
   apply stalkToFiber_injective
   intro U V fU hU fV hV e
   let S : Set X := Subtype.val '' {y | fU y = fU ⟨x, U.property⟩} ∩
@@ -87,10 +88,10 @@ its value at `x`. -/
 @[stacks 007B "`A̲` is the sheaf of locally constant functions of 006W; this is `A = A̲_x`"]
 theorem locallyConstantStalkMap_comp_alphaX_bijective :
     Function.Bijective (fun a => locallyConstantStalkMap X A x (alphaX X A x a)) := by
-  have hl : Function.LeftInverse (stalkToFiber (isLocallyConstantLocal X A) x)
+  have hl : Function.LeftInverse (stalkToFiber (Stacks.TopCat.isLocallyConstantLocal X A) x)
       (fun a => locallyConstantStalkMap X A x (alphaX X A x a)) :=
     stalkToFiber_locallyConstantStalkMap_alphaX X A x
-  refine ⟨hl.injective, fun z => ⟨stalkToFiber (isLocallyConstantLocal X A) x z, ?_⟩⟩
+  refine ⟨hl.injective, fun z => ⟨stalkToFiber (Stacks.TopCat.isLocallyConstantLocal X A) x z, ?_⟩⟩
   apply stalkToFiber_isLocallyConstantLocal_injective X A x
   exact hl _
 
@@ -110,3 +111,4 @@ theorem alphaX_bijective_and_locallyConstantStalkMap_bijective :
     exact congrArg (alphaX X A x) (hβ.1 hst)
   · obtain ⟨a, ha⟩ := hβ.2 z
     exact ⟨alphaX X A x a, ha⟩
+end Stacks

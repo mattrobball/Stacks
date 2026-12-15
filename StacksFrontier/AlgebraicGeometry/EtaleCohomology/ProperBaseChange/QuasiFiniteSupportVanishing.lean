@@ -61,7 +61,7 @@ locally quasi-finite. Then `a(t)` is a closed point of `W` for every `t : T`: th
 is all of `T`, which is therefore discrete, so `{t}` is an open subscheme finite over `Spec Ω`;
 it is then proper over `Spec Ω`, hence proper over the separated `W`, and its image `{a(t)}` is
 closed. -/
-public theorem isClosed_singleton_apply_of_locallyQuasiFinite {Ω : Type u} [Field Ω]
+public theorem _root_.Stacks.AlgebraicGeometry.isClosed_singleton_apply_of_locallyQuasiFinite {Ω : Type u} [Field Ω]
     {T W : Scheme.{u}} (a : T ⟶ W) (b : W ⟶ Spec (.of Ω)) [IsSeparated b]
     [LocallyQuasiFinite (a ≫ b)] (t : T) : IsClosed ({a t} : Set W) := by
   have hpre : (a ≫ b) ⁻¹' {(a ≫ b) t} = Set.univ :=
@@ -93,23 +93,23 @@ namespace Stacks.EtaleCohomology
 
 open Stacks.Cohomology.DenseSubsiteSheaf
 
-attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
+attribute [local instance] AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf_succ
 
 section Bounded
 
-variable (B : BigEtaleSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
 
 /-- The embedding of the size-bounded small étale site in Mathlib's carries the final object
 `W / W` to the final object of Mathlib's site, the identity of `W`. -/
 private def isTerminal_toEtaleSite_final :
-    IsTerminal ((SmallEtale.toEtaleSite B W hW).obj (SmallEtale.final B W hW)) :=
+    IsTerminal ((AlgebraicGeometry.SmallEtale.toEtaleSite B W hW).obj (AlgebraicGeometry.SmallEtale.final B W hW)) :=
   have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
   MorphismProperty.Over.mkIdTerminal _ _
 
 private theorem hasLimitsOfShape_structuredArrow_toEtaleSite :
     ∀ T : (W.Etale)ᵒᵖ, HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B W hW).op) AddCommGrpCat.{u + 1} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B W hW).op) AddCommGrpCat.{u + 1} :=
   fun _ => hasLimitsOfShape_of_essentiallySmall.{u} _ _
 
 end Bounded
@@ -121,12 +121,12 @@ which is locally quasi-finite over the field of `ȳ`, so it lies over a closed p
 private theorem isZero_sheafFiber_inverseImage_of_not_isClosed {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (h : Y ⟶ Z) [IsSeparated h] [LocallyQuasiFinite (f ≫ h)] {Ω : Type u} [Field Ω]
     (y : Spec (.of Ω) ⟶ Z) (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hsupp : ∀ p : GeometricPoint Y, p.hom default ∉ Set.range f →
-      IsZero ((((pointSmallEtale p.hom).ulift.{u + 1}).sheafFiber
+    (hsupp : ∀ p : AlgebraicGeometry.GeometricPoint Y, p.hom default ∉ Set.range f →
+      IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale p.hom))).sheafFiber
         (A := AddCommGrpCat.{u + 1})).obj G))
-    (p : GeometricPoint (pullback h y))
-    (hp : ¬ IsClosed ({p.hom default} : Set ↥(pullback h y))) :
-    IsZero ((((pointSmallEtale p.hom).ulift.{u + 1}).sheafFiber
+    (p : AlgebraicGeometry.GeometricPoint (Limits.pullback h y))
+    (hp : ¬ IsClosed ({p.hom default} : Set ↥(Limits.pullback h y))) :
+    IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale p.hom))).sheafFiber
       (A := AddCommGrpCat.{u + 1})).obj
         ((etaleAbelianInverseImage.{u, 0} (pullback.fst h y)).obj G)) := by
   refine IsZero.of_iso (hsupp (p.map (pullback.fst h y)) fun ⟨x, hx⟩ ↦ hp ?_)
@@ -139,7 +139,7 @@ private theorem isZero_sheafFiber_inverseImage_of_not_isClosed {X Y Z : Scheme.{
     rw [← pullbackRightPullbackFstIso_hom_snd]
     infer_instance
   rw [← ht]
-  exact isClosed_singleton_apply_of_locallyQuasiFinite (pullback.snd f (pullback.fst h y))
+  exact AlgebraicGeometry.isClosed_singleton_apply_of_locallyQuasiFinite (pullback.snd f (pullback.fst h y))
     (pullback.snd h y) t
 
 /-- **The higher direct images along a proper morphism of a torsion sheaf supported on a
@@ -160,38 +160,38 @@ public theorem isZero_rightDerived_etaleAbelianDirectImage_of_support_range
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (h : Y ⟶ Z) [IsProper h] [LocallyQuasiFinite (f ≫ h)]
     (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty Y.smallEtaleTopology G)
-    (hsupp : ∀ p : GeometricPoint Y, p.hom default ∉ Set.range f →
-      IsZero ((((pointSmallEtale p.hom).ulift.{u + 1}).sheafFiber
+    (hsupp : ∀ p : AlgebraicGeometry.GeometricPoint Y, p.hom default ∉ Set.range f →
+      IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale p.hom))).sheafFiber
         (A := AddCommGrpCat.{u + 1})).obj G))
     (q : ℕ) (hq : 0 < q) :
     IsZero (((etaleAbelianDirectImage.{u, 0} h).rightDerived q).obj G) := by
   refine isZero_of_forall_isZero_sheafFiber_residueGeometricPoint.{u, 0} _ fun z ↦ ?_
   let y := residueGeometricPoint Z z
-  let W := pullback h y
+  let W := Limits.pullback h y
   let := hasExt_sheaf_smallEtale_succ W
   let P := (etaleAbelianInverseImage.{u, 0} (pullback.fst h y)).obj G
-  let B := BigEtaleSite.containing W
-  have hW : B.Contains W := BigEtaleSite.contains_containing W
-  let ρ := (SmallEtale.toEtaleSite B W hW).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    (SmallEtale.topology B W hW) W.smallEtaleTopology
-  have hclosed : supportSheaf B W hW (ρ.obj P) ⊆ {w : W | IsClosed ({w} : Set W)} := by
-    refine supportSheaf_subset_closedPoints_of_forall_isZero_etaleStalk B W hW (ρ.obj P)
+  let B := AlgebraicGeometry.BigEtaleSite.containing W
+  have hW : B.Contains W := AlgebraicGeometry.BigEtaleSite.contains_containing W
+  let ρ := (AlgebraicGeometry.SmallEtale.toEtaleSite B W hW).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+    (AlgebraicGeometry.SmallEtale.topology B W hW) W.smallEtaleTopology
+  have hclosed : AlgebraicGeometry.supportSheaf B W hW (ρ.obj P) ⊆ {w : W | IsClosed ({w} : Set W)} := by
+    refine AlgebraicGeometry.supportSheaf_subset_closedPoints_of_forall_isZero_etaleStalk B W hW (ρ.obj P)
       fun p hp ↦ ?_
-    refine IsZero.of_iso ?_ (smallEtaleStalkAb_sheafEquiv_obj_iso B
-      (BigEtaleSite.obj B W hW) p (ρ.obj P)).symm
+    refine IsZero.of_iso ?_ (AlgebraicGeometry.smallEtaleStalkAb_sheafEquiv_obj_iso B
+      (AlgebraicGeometry.BigEtaleSite.obj B W hW) p (ρ.obj P)).symm
     refine IsZero.of_iso ?_ ((smallEtaleStalkAb p.hom).mapIso
-      ((SmallEtale.sheafEquiv B W hW AddCommGrpCat.{u + 1}).counitIso.app P))
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B W hW AddCommGrpCat.{u + 1}).counitIso.app P))
     refine IsZero.of_iso ?_
-      ((GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
+      ((CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
         (pointSmallEtale p.hom)).app P.obj).symm
     exact isZero_sheafFiber_inverseImage_of_not_isClosed f h y G hsupp p hp
   have hsub : Subsingleton (Sheaf.H.{u + 1} P q) := by
     have := hasLimitsOfShape_structuredArrow_toEtaleSite B W hW
     refine subsingleton_H_of_subsingleton_H_restriction_of_isDenseSubsite
-      (SmallEtale.topology B W hW) W.smallEtaleTopology (SmallEtale.toEtaleSite B W hW)
-      (SmallEtale.finalIsTerminal B W hW) (isTerminal_toEtaleSite_final B W hW) P q ?_
-    exact (subsingleton_sheafH_and_epi_counit_of_supportSheaf_subset_closedPoints B
-      (SeparableClosure (Z.residueField z)) (BigEtaleSite.obj B W hW) (pullback.snd h y)
+      (AlgebraicGeometry.SmallEtale.topology B W hW) W.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B W hW)
+      (AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW) (isTerminal_toEtaleSite_final B W hW) P q ?_
+    exact (AlgebraicGeometry.subsingleton_sheafH_and_epi_counit_of_supportSheaf_subset_closedPoints B
+      (SeparableClosure (Z.residueField z)) (AlgebraicGeometry.BigEtaleSite.obj B W hW) (pullback.snd h y)
       (ρ.obj P) hclosed).1 q hq
   exact (AddCommGrpCat.isZero_of_subsingleton _).of_iso
     (etaleAbelianSheafFiberRightDerivedDirectImageIsoOfIsProper h y G hG q)

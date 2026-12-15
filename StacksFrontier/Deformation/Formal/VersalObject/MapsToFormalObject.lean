@@ -45,10 +45,11 @@ of `restrictedCoyoneda ξ.base`. The two index types agree only after unfolding
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
@@ -329,3 +330,4 @@ public theorem nonempty_hom_of_isVersal (hp : IsPredeformationCategory p)
   exact ⟨g ≫ i.hom⟩
 
 end Deformation
+end Stacks

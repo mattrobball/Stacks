@@ -34,15 +34,17 @@ naturally in `F`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.SheafSection
 open scoped Stacks.Sites.SheafSection.OfEssentiallySmall
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The preimage of a Zariski open of the scheme underlying `T` along the scheme morphism of
 `τ : T' ⟶ T`. -/
@@ -120,9 +122,9 @@ theorem subsingleton_inverseImage_selfOpens {T : BigFppfOver B S hS}
 def directImageSelfOpensNatTrans {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
     (O : (chartScheme (idEtaleChart B S hS T)).Opens) :
     (testToposHom τ).toToposHom.pushforward ⋙
-        Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj T))
+        CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj T))
           (op ((selfOpensFunctor B S hS T).obj O)) ⟶
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj T'))
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj T'))
         (op ((selfOpensFunctor B S hS T').obj (preimageOpens τ O))) where
   app F := TypeCat.ofHom (directImageSelfOpensSection τ O F)
   naturality _ _ g := by
@@ -144,9 +146,9 @@ theorem selfOpensStructureMap_hom_app (T : BigFppfOver B S hS)
     (selfOpensStructureMap B S hS T).hom.app (op O) r =
       (representedSchemeStructureSheaf B S hS T).obj.map
         ((representedSmallEtaleEquivalence B S hS T).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property O)).op
-        ((forget₂ CommRingCat RingCat).map (Scheme.Opens.topIso O).inv r) :=
+        ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Opens.topIso O).inv r) :=
   rfl
 
 /-- The base change of the chart of an open, read on schemes, lies over the restriction of
@@ -158,11 +160,11 @@ theorem baseChangeSelfOpensIso_inv_snd_counit {T T' : BigFppfOver B S hS} (τ : 
         ((selfOpensFunctor B S hS T).obj O).obj.hom) ≫
       (associatedBigEtaleSite B).inclusion.map
         ((representedSmallEtaleEquivalence B S hS T).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property O)).hom.left =
     (associatedBigEtaleSite B).inclusion.map
         ((representedSmallEtaleEquivalence B S hS T').counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property
             (preimageOpens τ O))).hom.left ≫
       ((BigFppfOver.toScheme B S hS).map τ).resLE O (preimageOpens τ O) le_rfl := by
@@ -170,7 +172,7 @@ theorem baseChangeSelfOpensIso_inv_snd_counit {T T' : BigFppfOver B S hS} (τ : 
   have ha : ∀ (U : BigFppfOver B S hS) (W : ((BigFppfOver.toScheme B S hS).obj U).Opens),
       (associatedBigEtaleSite B).inclusion.map
           ((representedSmallEtaleEquivalence B S hS U).counit.app
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property W)).hom.left ≫ W.ι =
         (BigFppfOver.toScheme B S hS).map
           (yonedaEquiv ((selfOpensFunctor B S hS U).obj W).obj.hom) := by
@@ -178,7 +180,7 @@ theorem baseChangeSelfOpensIso_inv_snd_counit {T T' : BigFppfOver B S hS} (τ : 
     exact ((associatedBigEtaleSite B).inclusion.map_comp _ _).symm.trans
       (congrArg (associatedBigEtaleSite B).inclusion.map
         (Over.w ((representedSmallEtaleEquivalence B S hS U).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property W)).hom))
   have hsq : yonedaEquiv ((relativelyRepresentable_yoneda_map B S hS τ).fst
         ((selfOpensFunctor B S hS T).obj O).obj.hom) ≫ τ =
@@ -202,7 +204,7 @@ theorem baseChangeSelfOpensIso_inv_snd_counit {T T' : BigFppfOver B S hS} (τ : 
         ((selfOpensFunctor B S hS T).obj O).obj.hom) ≫
       (associatedBigEtaleSite B).inclusion.map
         ((representedSmallEtaleEquivalence B S hS T).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property O)).hom.left) ≫ O.ι =
       (BigFppfOver.toScheme B S hS).map
         (yonedaEquiv ((selfOpensFunctor B S hS T').obj (preimageOpens τ O)).obj.hom ≫ τ) := by
@@ -216,14 +218,14 @@ theorem baseChangeSelfOpensIso_inv_snd_counit {T T' : BigFppfOver B S hS} (τ : 
   refine (congrArg (· ≫ (BigFppfOver.toScheme B S hS).map τ) h2.symm).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
-  exact congrArg _ (Scheme.Hom.resLE_comp_ι _ _).symm
+  exact congrArg _ (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).symm
 
 /-- **The structure map, on sections over a Zariski open.** -/
 theorem directImageSelfOpensSection_structureSharp {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
     (O : (chartScheme (idEtaleChart B S hS T)).Opens)
     (r : Γ((BigFppfOver.toScheme B S hS).obj T, O)) :
     directImageSelfOpensSection τ O
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS (yonedaSpace B S hS T')).O))
         ((structureSharp B S hS (representedSpaceMap B S hS τ)).hom.app _
           ((selfOpensStructureMap B S hS T).hom.app (op O) r)) =
@@ -235,53 +237,54 @@ theorem directImageSelfOpensSection_structureSharp {T T' : BigFppfOver B S hS} (
       (relativelyRepresentable_yoneda_map B S hS τ))
   change _ = (ConcreteCategory.hom ((smallBaseChangeSharp B S hS (representedSpaceMap B S hS τ)
       (relativelyRepresentable_yoneda_map B S hS τ)).hom.app _)) _ at h
-  refine (congrArg ((Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+  refine (congrArg ((CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS (yonedaSpace B S hS T')).O)).obj.map
         (baseChangeSelfOpensIso τ O).inv.op) h).trans ?_
-  change Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (baseChangeSelfOpensIso τ O).inv.hom.left).op
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((relativelyRepresentable_yoneda_map B S hS τ).snd
           ((selfOpensFunctor B S hS T).obj O).obj.hom)).op
-        (Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
+        (AlgebraicGeometry.Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
           ((representedSmallEtaleEquivalence B S hS T).counit.app
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property O)).hom.left).op
-          ((Scheme.Opens.topIso O).inv r))) =
-    Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
+          ((AlgebraicGeometry.Scheme.Opens.topIso O).inv r))) =
+    AlgebraicGeometry.Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
           ((representedSmallEtaleEquivalence B S hS T').counit.app
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property
               (preimageOpens τ O))).hom.left).op
-      ((Scheme.Opens.topIso (preimageOpens τ O)).inv
+      ((AlgebraicGeometry.Scheme.Opens.topIso (preimageOpens τ O)).inv
         (((BigFppfOver.toScheme B S hS).map τ).app O r))
   have hl := Scheme.Opens.topIso_inv_appTop_of_comp ((BigFppfOver.toScheme B S hS).map τ) O
     (((BigFppfOver.toScheme B S hS).map τ).resLE O (preimageOpens τ O) le_rfl)
-    (Scheme.Hom.resLE_comp_ι _ _)
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _)
   have hkey := baseChangeSelfOpensIso_inv_snd_counit τ O
-  have hr := congrArg (fun g => g.appTop ((Scheme.Opens.topIso O).inv r)) hkey
-  simp only [Scheme.Hom.comp_appTop] at hr
+  have hr := congrArg (fun g => g.appTop ((AlgebraicGeometry.Scheme.Opens.topIso O).inv r)) hkey
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at hr
   refine hr.trans ?_
   have hl' := congrArg (fun g => (ConcreteCategory.hom g) r) hl
   simp only [CommRingCat.comp_apply] at hl'
-  exact congrArg (ConcreteCategory.hom (Scheme.Hom.appTop ((associatedBigEtaleSite B).inclusion.map
+  exact congrArg (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop ((associatedBigEtaleSite B).inclusion.map
     ((representedSmallEtaleEquivalence B S hS T').counit.app
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T') T'.left.property
         (preimageOpens τ O))).hom.left))) hl'
 
 /-- A natural transformation to a sections functor carries the transported scalar action to the
 scalar action on sections. -/
-theorem _root_.CategoryTheory.Sheaf.natTrans_moduleSMulObj {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.natTrans_moduleSMulObj {C : Type*} [Category C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget RingCat.{u})]
     [J.HasSheafCompose (forget AddCommGrpCat.{u})] (R : Sheaf J RingCat.{u})
     (M : SheafOfModules.{u} R) {P : Sheaf J (Type u) ⥤ Type u} [Limits.PreservesFiniteProducts P]
-    {X : Cᵒᵖ} (θ : P ⟶ Sheaf.sectionsFunctor J X) (a : P.obj (Sheaf.ringSheaf R))
-    (x : P.obj (Sheaf.moduleSheaf R M)) (b : R.obj.obj X) (hab : θ.app _ a = b) :
-    θ.app _ (Sheaf.moduleSMulObj R M P a x) =
+    {X : Cᵒᵖ} (θ : P ⟶ CategoryTheory.Sheaf.sectionsFunctor J X) (a : P.obj (CategoryTheory.Sheaf.ringSheaf R))
+    (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R M)) (b : R.obj.obj X) (hab : θ.app _ a = b) :
+    θ.app _ (CategoryTheory.Sheaf.moduleSMulObj R M P a x) =
       (b • (show M.val.obj X from θ.app _ x) : M.val.obj X) := by
-  rw [Sheaf.moduleSMulObj_naturality, hab]
-  exact Sheaf.sectionsFunctor_map_moduleSMulHom _ _ _ _ _
+  rw [CategoryTheory.Sheaf.moduleSMulObj_naturality, hab]
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ _ _ _ _
 
 
 end AlgebraicGeometry.Space
+end Stacks

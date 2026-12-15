@@ -61,15 +61,17 @@ from a scheme is a scheme.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 05W6.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over a scheme `S`. The
@@ -113,3 +115,4 @@ theorem isUnramified_mono_tfae_and_relativelyRepresentable_isSeparated_isLocally
 end AlgebraicGeometry.Space
 
 end
+end Stacks

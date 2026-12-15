@@ -84,7 +84,7 @@ adjoint transports them back: if `U.map (b.asHom.app N) = a.asHom.app (U.obj N)`
 `L.map (a.asHom.app X) = b.asHom.app (L.obj X)` for every `X`. Both sides correspond, under the
 adjunction,
 to `a.asHom.app X ≫ unit.app X`, by the naturality of the unit and of `a`. -/
-theorem map_endOfId {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {U : D ⥤ C}
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_endOfId {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {U : D ⥤ C}
     (adj : L ⊣ U) {a : End (𝟭 C)} {b : End (𝟭 D)}
     (h : ∀ N : D, U.map (b.asHom.app N) = a.asHom.app (U.obj N)) (X : C) :
     L.map (a.asHom.app X) = b.asHom.app (L.obj X) := by
@@ -164,7 +164,7 @@ theorem sheafification_map_presheafSmul (R : Sheaf J RingCat.{w})
         ((presheafSectionToEnd R.obj f).asHom.app P) =
       (SheafOfModules.globalSectionToEnd R f).asHom.app
         ((PresheafOfModules.sheafification (𝟙 R.obj)).obj P) :=
-  Adjunction.map_endOfId (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj))
+  CategoryTheory.Adjunction.map_endOfId (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj))
     (fun _ => rfl) P
 
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] {O : Sheaf J CommRingCat.{w}}
@@ -181,7 +181,7 @@ theorem SheafOfModules.Tensor.sheafification_map_presheafSmul
         ((presheafSectionToEnd (commRingSheafToRingSheaf O).obj f).asHom.app P) =
       (SheafOfModules.globalSectionToEnd (commRingSheafToRingSheaf O) f).asHom.app
         ((SheafOfModules.Tensor.sheafification O).obj P) :=
-  Adjunction.map_endOfId (SheafOfModules.Tensor.sheafificationForgetAdjunction O)
+  CategoryTheory.Adjunction.map_endOfId (SheafOfModules.Tensor.sheafificationForgetAdjunction O)
     (fun _ => rfl) P
 
 variable (F : _root_.SheafOfModules.{w} (commRingSheafToRingSheaf O))

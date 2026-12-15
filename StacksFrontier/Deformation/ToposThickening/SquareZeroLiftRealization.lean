@@ -33,9 +33,10 @@ morphism of `H`, which is that of `P` minus `t`.
 * [Stacks Project, Tag 0DIV](https://stacks.math.columbia.edu/tag/0DIV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe d d₀ v' u u'
 
@@ -679,3 +680,4 @@ end Realization
 end Deformation.ComplexLift
 
 end
+end Stacks

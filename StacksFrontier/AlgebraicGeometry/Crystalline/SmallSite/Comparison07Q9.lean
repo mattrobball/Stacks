@@ -41,6 +41,7 @@ tensor factor `f_cris^{-1}𝒪_{X/S} ⟶ 𝒪_{X'/S}`.  The library's comparison
 * [Stacks Project, Tag 07IJ](https://stacks.math.columbia.edu/tag/07IJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,8 +54,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-  TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -216,3 +217,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

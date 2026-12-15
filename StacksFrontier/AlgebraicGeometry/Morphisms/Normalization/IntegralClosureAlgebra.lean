@@ -55,6 +55,7 @@ sections of `A` over `X.basicOpen r` are the localization of the sections over `
 * [Stacks Project, Tag 035F](https://stacks.math.columbia.edu/tag/035F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
@@ -62,32 +63,33 @@ open CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
 universe u
 
 namespace AlgebraicGeometry.Scheme.QuasicoherentAlgebra
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 section
-open Scheme.Modules CategoryTheory.Limits
+open _root_.AlgebraicGeometry.Scheme.Modules CategoryTheory.Limits
 
 /-- The germ at `x` of a section of `A` over `U` is integral over the local ring of `X` at `x`. -/
-def integralAt (X : Scheme.{u}) (A : X.QuasicoherentAlgebra)
-     (U : Opens X) (x : X) (hx : x ∈ U)
+def integralAt (X : AlgebraicGeometry.Scheme.{u}) (A : (QuasicoherentAlgebra X))
+     (U : AlgebraicGeometry.Scheme.Opens X) (x : X) (hx : x ∈ U)
     (s : A.right.presheaf.obj (.op U)) : Prop :=
   RingHom.IsIntegralElem ((TopCat.Presheaf.stalkFunctor CommRingCat x).map A.hom.hom).hom
     (A.right.presheaf.germ U x hx s)
 
 
 private lemma isLocalizedModule_basicOpen_iff
-    {X : Scheme.{u}} (M : X.Modules)
-    {U : X.Opens} (hU : IsAffineOpen U) (r : Γ(X, U)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (r : Γ(X, U)) :
     letI : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
       (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
     letI : Module Γ(X, U) Γ(M, X.basicOpen r) :=
       Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen r))
     IsLocalizedModule.Away r (basicOpenSectionMap M r) ↔
-      IsLocalizedModule.Away r (((modulesSpecToSheaf.obj (M.restrict hU.fromSpec)).obj.map
+      IsLocalizedModule.Away r (((AlgebraicGeometry.modulesSpecToSheaf.obj (M.restrict hU.fromSpec)).obj.map
         (PrimeSpectrum.basicOpen r).leTop.op).hom) := by
   let N := M.restrict hU.fromSpec
-  let Q := modulesSpecToSheaf.obj N
+  let Q := AlgebraicGeometry.modulesSpecToSheaf.obj N
   have hImage : U = hU.fromSpec ''ᵁ ⊤ := by
-    rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
   let eTopAb : Γ(N, ⊤) ≅ Γ(M, U) :=
     M.restrictAppIso hU.fromSpec ⊤ ≪≫
       M.presheaf.mapIso (eqToIso hImage).op
@@ -96,31 +98,31 @@ private lemma isLocalizedModule_basicOpen_iff
   let eRing : Γ(X, hU.fromSpec ''ᵁ ⊤) ≅ Γ(X, U) :=
     X.presheaf.mapIso (eqToIso hImage).op
   have hR (a : Γ(X, U)) :
-      eRing.hom ((hU.fromSpec.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
-    have hAEq : eRing.hom ≫ (Scheme.ΓSpecIso Γ(X, U)).inv =
+      eRing.hom ((hU.fromSpec.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
+    have hAEq : eRing.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv =
         (hU.fromSpec.appIso ⊤).hom := by
-      simp only [eRing, Functor.mapIso_hom, Iso.op_hom, Scheme.Hom.appIso_hom']
+      simp only [eRing, Functor.mapIso_hom, Iso.op_hom, AlgebraicGeometry.Scheme.Hom.appIso_hom']
       have hAppLE : hU.fromSpec.appLE U ⊤ (by simp [hU.fromSpec_preimage_self]) =
-          (Scheme.ΓSpecIso Γ(X, U)).inv := by
-        simp only [Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv := by
+        simp only [AlgebraicGeometry.Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
           ← Functor.map_comp]
         simp
       rw [← hAppLE]
       simpa only [eqToIso.hom] using
         (hU.fromSpec.map_appLE' (V := ⊤) (by simp) hImage)
     have hAEq' : eRing.hom =
-        (hU.fromSpec.appIso ⊤).hom ≫ (Scheme.ΓSpecIso Γ(X, U)).hom := by
+        (hU.fromSpec.appIso ⊤).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).hom := by
       rw [← hAEq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     simp only [hAEq', ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   have htop (a : Γ(X, U)) (m : Γ(N, ⊤)) :
       eTop0 (a • m) = a • eTop0 m := by
     change eTopAb.hom (a • m) = a • eTopAb.hom m
-    rw [Scheme.Modules.smul_Spec_def]
-    have hres : (Spec Γ(X, U)).presheaf.map (⊤ : (Spec Γ(X, U)).Opens).leTop.op = 𝟙 _ := by rfl
+    rw [smul_Spec_def]
+    have hres : (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens).leTop.op = 𝟙 _ := by rfl
     rw [hres]
     simp only [CategoryTheory.id_apply]
     simp only [eTopAb, Iso.trans_hom, ConcreteCategory.comp_apply]
-    rw [Scheme.Modules.smul_restrictAppIso_hom_apply]
+    rw [smul_restrictAppIso_hom_apply]
     simp only [Functor.mapIso_hom, Iso.op_hom] at *
     rw [M.map_smul]
     congr 1
@@ -140,16 +142,16 @@ private lemma isLocalizedModule_basicOpen_iff
     X.presheaf.mapIso (eqToIso hBasicImage).op
   have hRBasic (a : Γ(X, U)) :
       eRingBasic.hom ((hU.fromSpec.appIso (PrimeSpectrum.basicOpen r)).inv
-        ((Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
-          ((Scheme.ΓSpecIso Γ(X, U)).inv a))) =
+        ((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
+          ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a))) =
       X.presheaf.map (homOfLE (X.basicOpen_le r)).op a := by
     have hNatRing :
-        (Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op ≫
+        (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op ≫
             (hU.fromSpec.appIso (PrimeSpectrum.basicOpen r)).inv ≫ eRingBasic.hom =
           (hU.fromSpec.appIso ⊤).inv ≫ eRing.hom ≫
             X.presheaf.map (homOfLE (X.basicOpen_le r)).op := by
       have hNat0 := hU.fromSpec.appIso_inv_naturality
-        (i := ((PrimeSpectrum.basicOpen r : (Spec Γ(X, U)).Opens).leTop).op)
+        (i := ((PrimeSpectrum.basicOpen r : (AlgebraicGeometry.Spec Γ(X, U)).Opens).leTop).op)
       have hEq :
           X.presheaf.map ((hU.fromSpec.opensFunctor).op.map
               (PrimeSpectrum.basicOpen r).leTop.op) ≫ eRingBasic.hom =
@@ -158,7 +160,7 @@ private lemma isLocalizedModule_basicOpen_iff
         rw [← Functor.map_comp, ← Functor.map_comp]
         rfl
       calc
-        _ = ((Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op ≫
+        _ = ((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op ≫
               (hU.fromSpec.appIso (PrimeSpectrum.basicOpen r)).inv) ≫ eRingBasic.hom := by
                 rw [Category.assoc]
         _ = ((hU.fromSpec.appIso ⊤).inv ≫
@@ -166,32 +168,32 @@ private lemma isLocalizedModule_basicOpen_iff
                 (PrimeSpectrum.basicOpen r).leTop.op)) ≫ eRingBasic.hom :=
               congrArg (fun φ => φ ≫ eRingBasic.hom) hNat0
         _ = _ := by rw [Category.assoc, hEq, ← Category.assoc]
-    have hEval := congrArg (fun φ => φ ((Scheme.ΓSpecIso Γ(X, U)).inv a)) hNatRing
+    have hEval := congrArg (fun φ => φ ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) hNatRing
     simp only [ConcreteCategory.comp_apply, hR] at hEval
     exact hEval
   let : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
     (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
   let : Module Γ(X, U) Γ(M, X.basicOpen r) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen r))
-  let : Module Γ(Spec Γ(X, U), PrimeSpectrum.basicOpen r)
+  let : Module Γ(AlgebraicGeometry.Spec Γ(X, U), PrimeSpectrum.basicOpen r)
       Γ(N, PrimeSpectrum.basicOpen r) :=
     (N.val.obj (.op (PrimeSpectrum.basicOpen r))).isModule
   let : Module Γ(X, U) Γ(N, PrimeSpectrum.basicOpen r) :=
     Module.compHom _
-      (((Spec Γ(X, U)).presheaf.map
+      (((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map
         (PrimeSpectrum.basicOpen r).leTop.op).hom.comp
-        (Scheme.ΓSpecIso Γ(X, U)).inv.hom)
+        (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv.hom)
   have hbasic (a : Γ(X, U)) (m : Γ(N, PrimeSpectrum.basicOpen r)) :
       eBasic0 (a • m) = a • eBasic0 m := by
     change eBasicAb.hom (a • m) = a • eBasicAb.hom m
     change eBasicAb.hom
-      (((Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
-        ((Scheme.ΓSpecIso Γ(X, U)).inv a)) • m) = a • eBasicAb.hom m
+      (((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) • m) = a • eBasicAb.hom m
     simp only [eBasicAb, Iso.trans_hom, ConcreteCategory.comp_apply]
-    have hsmul := Scheme.Modules.smul_restrictAppIso_hom_apply hU.fromSpec M
+    have hsmul := smul_restrictAppIso_hom_apply hU.fromSpec M
       (PrimeSpectrum.basicOpen r)
-      ((Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
-        ((Scheme.ΓSpecIso Γ(X, U)).inv a)) m
+      ((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (PrimeSpectrum.basicOpen r).leTop.op
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) m
     rw [hsmul]
     simp only [Functor.mapIso_hom, Iso.op_hom]
     rw [M.map_smul]
@@ -203,11 +205,11 @@ private lemma isLocalizedModule_basicOpen_iff
       eBasic ((N.presheaf.map (PrimeSpectrum.basicOpen r).leTop.op) m) =
         (M.presheaf.map (homOfLE (X.basicOpen_le r)).op) (eTop m) := by
     have hNat0 := M.map_restrictAppIso_hom (f := hU.fromSpec)
-      ((PrimeSpectrum.basicOpen r : (Spec Γ(X, U)).Opens).leTop.op)
+      ((PrimeSpectrum.basicOpen r : (AlgebraicGeometry.Spec Γ(X, U)).Opens).leTop.op)
     have hEq :
         M.presheaf.map
             ((homOfLE (hU.fromSpec.image_mono
-              (show PrimeSpectrum.basicOpen r ≤ (⊤ : (Spec Γ(X, U)).Opens) from le_top))).op) ≫
+              (show PrimeSpectrum.basicOpen r ≤ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) from le_top))).op) ≫
           (M.presheaf.mapIso (eqToIso hBasicImage).op).hom =
         (M.presheaf.mapIso (eqToIso hImage).op).hom ≫
           M.presheaf.map (homOfLE (X.basicOpen_le r)).op := by
@@ -223,8 +225,8 @@ private lemma isLocalizedModule_basicOpen_iff
     simp only [eBasicAb, eTopAb, Iso.trans_hom, ConcreteCategory.comp_apply]
     rw [hNatElem]
     exact hEqElem
-  let ψ := ((modulesSpecToSheaf.obj N).obj.map
-    ((PrimeSpectrum.basicOpen r : (Spec Γ(X, U)).Opens).leTop.op)).hom
+  let ψ := ((AlgebraicGeometry.modulesSpecToSheaf.obj N).obj.map
+    ((PrimeSpectrum.basicOpen r : (AlgebraicGeometry.Spec Γ(X, U)).Opens).leTop.op)).hom
   let φ : Γ(M, U) →ₗ[Γ(X, U)] Γ(M, X.basicOpen r) := by
     refine { (M.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom with
       map_smul' := ?_ }
@@ -246,20 +248,20 @@ private lemma isLocalizedModule_basicOpen_iff
         (f := ψ) eTop.symm.toLinearMap eTop.symm.bijective)
 
 private lemma isLocalizedModule_basicOpenSectionMap
-    {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (r : Γ(X, U)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (r : Γ(X, U)) :
     letI : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
       (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
     letI : Module Γ(X, U) Γ(M, X.basicOpen r) :=
       Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen r))
     IsLocalizedModule.Away r (basicOpenSectionMap M r) :=
   (isLocalizedModule_basicOpen_iff M hU r).mpr
-    ((isIso_fromTildeΓ_iff_isLocalizing (M.restrict hU.fromSpec)).mp inferInstance r)
+    ((AlgebraicGeometry.isIso_fromTildeΓ_iff_isLocalizing (M.restrict hU.fromSpec)).mp inferInstance r)
 
-private theorem isLocalization_algebraSections_basicOpen (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra)
+private theorem isLocalization_algebraSections_basicOpen (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X))
     [((underlyingModule A)).IsQuasicoherent]
-    (U : Opens X) (hU : IsAffineOpen U) (f : X.presheaf.obj (.op U)) :
+    (U : AlgebraicGeometry.Scheme.Opens X) (hU : AlgebraicGeometry.IsAffineOpen U) (f : X.presheaf.obj (.op U)) :
     letI : Algebra (A.right.presheaf.obj (.op U))
         (A.right.presheaf.obj (.op (X.basicOpen f))) :=
       (A.right.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom.toAlgebra
@@ -301,8 +303,8 @@ private theorem isLocalization_algebraSections_basicOpen (X : Scheme.{u})
 
 /-- The subring of sections of `A` over `U` whose germ at every point of `U` is integral over
 the local ring of `X` there. -/
-def integralSectionsSubring (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) (U : Opens X) :
+def integralSectionsSubring (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) (U : AlgebraicGeometry.Scheme.Opens X) :
     Subring (A.right.presheaf.obj (.op U)) := by
   classical
   let carrier : Set (A.right.presheaf.obj (.op U)) :=
@@ -345,9 +347,9 @@ def integralSectionsSubring (X : Scheme.{u})
   }
 
 /-- Restricting a section with everywhere integral germs to a smaller open keeps that property. -/
-theorem integralSectionsSubring_map_le (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra)
-    {U V : Opens X} (h : U ≤ V) :
+theorem integralSectionsSubring_map_le (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X))
+    {U V : AlgebraicGeometry.Scheme.Opens X} (h : U ≤ V) :
     integralSectionsSubring X A V ≤
       (integralSectionsSubring X A U).comap (A.right.presheaf.map (homOfLE h).op).hom := by
   intro s hs
@@ -376,10 +378,10 @@ private lemma isIntegral_map_of_commutes {R S T V : Type*}
   exact ⟨p.map f, hp.map f, by rw [← map_eval₂_of_commutes h, he, map_zero]⟩
 
 /-- Sections with the same germ at `x` agree on every open below a common neighbourhood of `x`. -/
-private lemma exists_map_eq_of_germ_eq {X : Scheme.{u}} (F : TopCat.Presheaf CommRingCat.{u} X)
-    {x : X} {U V : Opens X} (hU : x ∈ U) (hV : x ∈ V) (s : F.obj (.op U)) (t : F.obj (.op V))
+private lemma exists_map_eq_of_germ_eq {X : AlgebraicGeometry.Scheme.{u}} (F : TopCat.Presheaf CommRingCat.{u} X)
+    {x : X} {U V : AlgebraicGeometry.Scheme.Opens X} (hU : x ∈ U) (hV : x ∈ V) (s : F.obj (.op U)) (t : F.obj (.op V))
     (h : F.germ U x hU s = F.germ V x hV t) :
-    ∃ (W : Opens X) (_ : x ∈ W) (hWU : W ≤ U) (hWV : W ≤ V), ∀ (O : Opens X) (hO : O ≤ W),
+    ∃ (W : AlgebraicGeometry.Scheme.Opens X) (_ : x ∈ W) (hWU : W ≤ U) (hWV : W ≤ V), ∀ (O : AlgebraicGeometry.Scheme.Opens X) (hO : O ≤ W),
       F.map (homOfLE (hO.trans hWU)).op s = F.map (homOfLE (hO.trans hWV)).op t := by
   obtain ⟨W, hxW, i, j, e⟩ := F.germ_eq x hU hV s t h
   refine ⟨W, hxW, i.le, j.le, fun O hO => ?_⟩
@@ -389,26 +391,26 @@ private lemma exists_map_eq_of_germ_eq {X : Scheme.{u}} (F : TopCat.Presheaf Com
     congrArg (F.map (homOfLE hO).op) e
 
 /-- Taking germs commutes with the structure map `𝒪_X → A` and the induced map on stalks. -/
-private lemma germ_comp_app_eq {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) (U : Opens X) (x : X)
+private lemma germ_comp_app_eq {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X)) (U : AlgebraicGeometry.Scheme.Opens X) (x : X)
     (hx : x ∈ U) :
     (A.right.presheaf.germ U x hx).hom.comp (A.hom.hom.app (.op U)).hom =
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map A.hom.hom).hom.comp
         (X.presheaf.germ U x hx).hom :=
   RingHom.ext fun t => (TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx A.hom.hom t).symm
 
-private theorem exists_integral_section_near (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) (x : X)
+private theorem exists_integral_section_near (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) (x : X)
     (y : A.right.presheaf.stalk x)
     (hy : RingHom.IsIntegralElem
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map A.hom.hom).hom y) :
-    ∃ (U : Opens X) (hx : x ∈ U) (s : A.right.presheaf.obj (.op U)),
+    ∃ (U : AlgebraicGeometry.Scheme.Opens X) (hx : x ∈ U) (s : A.right.presheaf.obj (.op U)),
       A.right.presheaf.germ U x hx s = y ∧ s ∈ integralSectionsSubring X A U ∧
         RingHom.IsIntegralElem (A.hom.hom.app (.op U)).hom s := by
   classical
   obtain ⟨p, hp, hpy⟩ := hy
   obtain ⟨U₀, hx₀, s₀, hs₀⟩ := A.right.presheaf.exists_germ_eq y
   choose V hVU hxV c hc using fun i : ℕ => X.presheaf.exists_le_germ_eq (p.coeff i) hx₀
-  let W : Opens X := U₀ ⊓ p.support.inf V
+  let W : AlgebraicGeometry.Scheme.Opens X := U₀ ⊓ p.support.inf V
   have hxInf (s : Finset ℕ) : x ∈ s.inf V := by
     induction s using Finset.induction_on with
     | empty => simp
@@ -546,10 +548,10 @@ private lemma exists_integral_numerator
     ← IsScalarTower.algebraMap_apply, ← e]
   ring
 
-private lemma integral_restriction_basicOpen_multiple (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra)
+private lemma integral_restriction_basicOpen_multiple (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X))
     [(underlyingModule A).IsQuasicoherent]
-    (U : Opens X) (hU : IsAffineOpen U) (f : X.presheaf.obj (.op U))
+    (U : AlgebraicGeometry.Scheme.Opens X) (hU : AlgebraicGeometry.IsAffineOpen U) (f : X.presheaf.obj (.op U))
     (s : A.right.presheaf.obj (.op U))
     (hs : (A.hom.hom.app (.op (X.basicOpen f))).hom.IsIntegralElem
       (A.right.presheaf.map (homOfLE (X.basicOpen_le f)).op s)) :
@@ -580,10 +582,10 @@ private lemma integral_restriction_basicOpen_multiple (X : Scheme.{u})
       exact hs)
   exact ⟨n, hm⟩
 
-private lemma integralSectionsSubring_mem_iff (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra)
+private lemma integralSectionsSubring_mem_iff (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X))
     [(underlyingModule A).IsQuasicoherent]
-    (U : Opens X) (hU : IsAffineOpen U) (s : A.right.presheaf.obj (.op U)) :
+    (U : AlgebraicGeometry.Scheme.Opens X) (hU : AlgebraicGeometry.IsAffineOpen U) (s : A.right.presheaf.obj (.op U)) :
     s ∈ integralSectionsSubring X A U ↔ (A.hom.hom.app (.op U)).hom.IsIntegralElem s := by
   constructor
   · intro hs
@@ -612,8 +614,8 @@ private lemma integralSectionsSubring_mem_iff (X : Scheme.{u})
     exact isIntegral_map_of_commutes (germ_comp_app_eq A U x hx) hs
 
 /-- The presheaf of sections of `A` whose germs are everywhere integral over the local rings. -/
-def integralSectionsPresheaf (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+def integralSectionsPresheaf (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     TopCat.Presheaf CommRingCat.{u} X where
   obj U := CommRingCat.of (integralSectionsSubring X A U.unop)
   map {U V} i := by
@@ -641,8 +643,8 @@ def integralSectionsPresheaf (X : Scheme.{u})
     simp only [ConcreteCategory.comp_apply]
 
 /-- The inclusion of the presheaf of integral sections into the presheaf underlying `A`. -/
-def integralSectionsInclusion (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+def integralSectionsInclusion (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     integralSectionsPresheaf X A ⟶ A.right.presheaf where
   app U := CommRingCat.ofHom (integralSectionsSubring X A U.unop).subtype
   naturality {U V} i := by
@@ -653,8 +655,8 @@ def integralSectionsInclusion (X : Scheme.{u})
 
 /-- Integrality of all germs is a local condition, so the integral sections form a sheaf. -/
 @[ega "II 6.3.2" "partial"]
-theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+theorem integralSectionsPresheaf_isSheaf (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     (integralSectionsPresheaf X A).IsSheaf := by
   classical
   apply (TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing _).2
@@ -719,22 +721,22 @@ theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
 
 /-- The sheaf of sections of `A` whose germs are everywhere integral over the local rings. -/
 @[ega "II 6.3.2"]
-noncomputable def integralSectionsSheaf (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+noncomputable def integralSectionsSheaf (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     TopCat.Sheaf CommRingCat.{u} X :=
   ⟨integralSectionsPresheaf X A, integralSectionsPresheaf_isSheaf X A⟩
 
 /-- The inclusion of the sheaf of integral sections into `A`. -/
 @[ega "II 6.3.2" "special case"]
-noncomputable def integralSectionsSheafInclusion (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+noncomputable def integralSectionsSheafInclusion (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     integralSectionsSheaf X A ⟶ A.right where
   hom := integralSectionsInclusion X A
 
 /-- The structure sheaf maps to the sheaf of integral sections, since the germ of a function on
 `X` is integral over the local ring it lies in. -/
-noncomputable def integralSectionsStructureMap (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+noncomputable def integralSectionsStructureMap (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     X.sheaf ⟶ integralSectionsSheaf X A where
   hom := {
     app U := CommRingCat.ofHom <|
@@ -753,8 +755,8 @@ noncomputable def integralSectionsStructureMap (X : Scheme.{u})
       exact congrArg (fun f => f s) (congrArg CommRingCat.Hom.hom (A.hom.hom.naturality i))
   }
 
-private theorem integralSectionsInclusion_mono (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra) :
+private theorem integralSectionsInclusion_mono (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X)) :
     Mono (integralSectionsSheafInclusion X A) := by
   apply (Sheaf.Hom.mono_iff_presheaf_mono _ _ _).mpr
   apply (NatTrans.mono_iff_mono_app _).mpr
@@ -762,8 +764,8 @@ private theorem integralSectionsInclusion_mono (X : Scheme.{u})
   apply ConcreteCategory.mono_of_injective
   exact fun s t h => Subtype.ext h
 
-private lemma quasicoherent_of_basicOpen_localization {X : Scheme.{u}} (M : X.Modules)
-    (h : ∀ (U : X.Opens) (_ : IsAffineOpen U) (r : Γ(X, U)),
+private lemma quasicoherent_of_basicOpen_localization {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    (h : ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (r : Γ(X, U)),
       letI : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
         (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
       letI : Module Γ(X, U) Γ(M, X.basicOpen r) :=
@@ -776,14 +778,14 @@ private lemma quasicoherent_of_basicOpen_localization {X : Scheme.{u}} (M : X.Mo
     exact (sSup_eq_iSup' S).symm.trans hcov.symm
   refine SheafOfModules.QuasicoherentData.isQuasicoherent.{u, u, u, u} (M := M)
     (SheafOfModules.QuasicoherentData.mk (M := M) S U cov (fun i => ?_))
-  let hU : IsAffineOpen (U i) := hS i.property
+  let hU : AlgebraicGeometry.IsAffineOpen (U i) := hS i.property
   let N := M.restrict hU.fromSpec
   let fN := N.fromTildeΓ
-  have : IsIso fN := (isIso_fromTildeΓ_iff_isLocalizing N).mpr fun r =>
+  have : IsIso fN := (AlgebraicGeometry.isIso_fromTildeΓ_iff_isLocalizing N).mpr fun r =>
     (isLocalizedModule_basicOpen_iff M hU r).mp (h (U i) hU r)
   let P := @SheafOfModules.Presentation.ofIsIso _ _ _ _ _ _ _ _ fN
     ‹IsIso fN›
-    (presentationTilde (moduleSpecΓFunctor.obj N) Set.univ (by simp) _
+    (AlgebraicGeometry.presentationTilde (AlgebraicGeometry.moduleSpecΓFunctor.obj N) Set.univ (by simp) _
       (Submodule.span_eq _))
   let P' := presentationRestrict hU.isoSpec.hom P
   let isoQ := ((restrictFunctorComp hU.isoSpec.hom hU.fromSpec).symm ≪≫
@@ -802,8 +804,8 @@ private lemma quasicoherent_of_basicOpen_localization {X : Scheme.{u}} (M : X.Mo
     ((overFunctorEquiv (U i)).app M).symm) ≪≫
       ((overEquiv (U i)).unitIso.app (M.over (U i))).symm).hom
 
-private lemma integralSections_quasicoherent (X : Scheme.{u})
-    (A : X.QuasicoherentAlgebra)
+private lemma integralSections_quasicoherent (X : AlgebraicGeometry.Scheme.{u})
+    (A : (QuasicoherentAlgebra X))
     [(underlyingModule A).IsQuasicoherent] :
     (underlyingModule (Under.mk (integralSectionsStructureMap X A))).IsQuasicoherent := by
   let M := underlyingModule A
@@ -855,13 +857,13 @@ end
 sections of `A` whose germs are everywhere integral over the local rings of `X`, with the
 `𝒪_X`-algebra structure induced from `A`. -/
 @[ega "II 6.3.2" "special case"]
-def integralClosureAlgebra {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
-    X.QuasicoherentAlgebra :=
+def integralClosureAlgebra {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X)) :
+    (QuasicoherentAlgebra X) :=
   Under.mk (integralSectionsStructureMap X A)
 
 /-- The inclusion of the integral closure of the structure sheaf in `A` into `A`, as a morphism
 of sheaves of `𝒪_X`-algebras. -/
-def integralClosureAlgebraι {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
+def integralClosureAlgebraι {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X)) :
     integralClosureAlgebra A ⟶ A :=
   Under.homMk (integralSectionsSheafInclusion X A) (by
     apply Sheaf.hom_ext
@@ -870,22 +872,22 @@ def integralClosureAlgebraι {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
 
 /-- The inclusion of the integral closure of the structure sheaf in `A` is a monomorphism of
 sheaves of `𝒪_X`-algebras. -/
-instance mono_integralClosureAlgebraι {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
+instance mono_integralClosureAlgebraι {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X)) :
     Mono (integralClosureAlgebraι A) :=
   haveI : Mono (integralClosureAlgebraι A).right := integralSectionsInclusion_mono X A
   Under.mono_of_mono_right _
 
 /-- The inclusion of the integral closure of the structure sheaf in `A` is injective on
 sections over every open. -/
-theorem injective_integralClosureAlgebraι_app {X : Scheme.{u}} (A : X.QuasicoherentAlgebra)
-    (U : Opens X) :
+theorem injective_integralClosureAlgebraι_app {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X))
+    (U : AlgebraicGeometry.Scheme.Opens X) :
     Function.Injective ((integralClosureAlgebraι A).right.hom.app (.op U)) :=
   fun _ _ h => Subtype.ext h
 
 /-- The inclusion of the integral closure of the structure sheaf in `A` is injective on every
 stalk, so the stalk of the subalgebra is identified with its image in the stalk of `A`. -/
-theorem injective_stalkFunctor_map_integralClosureAlgebraι {X : Scheme.{u}}
-    (A : X.QuasicoherentAlgebra) (x : X) :
+theorem injective_stalkFunctor_map_integralClosureAlgebraι {X : AlgebraicGeometry.Scheme.{u}}
+    (A : (QuasicoherentAlgebra X)) (x : X) :
     Function.Injective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
       (integralClosureAlgebraι A).right.hom) :=
   TopCat.Presheaf.stalkFunctor_map_injective_of_app_injective
@@ -894,8 +896,8 @@ theorem injective_stalkFunctor_map_integralClosureAlgebraι {X : Scheme.{u}}
 /-- A section of `A` over `U` lies in the integral closure of the structure sheaf exactly when
 its germ at every point of `U` is integral over the local ring of `X` at that point. -/
 @[stacks 035F "the defining rule"]
-theorem mem_range_integralClosureAlgebraι_app_iff {X : Scheme.{u}}
-    (A : X.QuasicoherentAlgebra) (U : Opens X) (s : A.right.presheaf.obj (.op U)) :
+theorem mem_range_integralClosureAlgebraι_app_iff {X : AlgebraicGeometry.Scheme.{u}}
+    (A : (QuasicoherentAlgebra X)) (U : AlgebraicGeometry.Scheme.Opens X) (s : A.right.presheaf.obj (.op U)) :
     s ∈ Set.range ((integralClosureAlgebraι A).right.hom.app (.op U)) ↔
       ∀ (x : X) (hx : x ∈ U),
         ((TopCat.Presheaf.stalkFunctor CommRingCat x).map A.hom.hom).hom.IsIntegralElem
@@ -909,7 +911,7 @@ theorem mem_range_integralClosureAlgebraι_app_iff {X : Scheme.{u}}
 /-- The integral closure of the structure sheaf in a quasi-coherent sheaf of `𝒪_X`-algebras is
 itself a quasi-coherent sheaf of `𝒪_X`-algebras. -/
 @[stacks 035F "quasi-coherence", ega "II 6.3.4" "quasi-coherence"]
-theorem isQuasicoherent_integralClosureAlgebra {X : Scheme.{u}} (A : X.QuasicoherentAlgebra)
+theorem isQuasicoherent_integralClosureAlgebra {X : AlgebraicGeometry.Scheme.{u}} (A : (QuasicoherentAlgebra X))
     [(underlyingModule A).IsQuasicoherent] :
     (underlyingModule (integralClosureAlgebra A)).IsQuasicoherent :=
   integralSections_quasicoherent X A
@@ -917,8 +919,8 @@ theorem isQuasicoherent_integralClosureAlgebra {X : Scheme.{u}} (A : X.Quasicohe
 /-- The stalk at `x` of the integral closure of the structure sheaf in `A` is the integral
 closure of the local ring `𝒪_{X,x}` in the stalk `A_x`. -/
 @[stacks 035F "stalks", ega "II 6.3.2" "special case"]
-theorem range_stalkFunctor_map_integralClosureAlgebraι {X : Scheme.{u}}
-    (A : X.QuasicoherentAlgebra) (x : X) :
+theorem range_stalkFunctor_map_integralClosureAlgebraι {X : AlgebraicGeometry.Scheme.{u}}
+    (A : (QuasicoherentAlgebra X)) (x : X) :
     letI : Algebra ((TopCat.Presheaf.stalkFunctor CommRingCat x).obj X.presheaf)
         ((TopCat.Presheaf.stalkFunctor CommRingCat x).obj A.right.presheaf) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map A.hom.hom).hom.toAlgebra
@@ -952,9 +954,9 @@ theorem range_stalkFunctor_map_integralClosureAlgebraι {X : Scheme.{u}}
 /-- Over an affine open `U`, the sections of the integral closure of the structure sheaf in a
 quasi-coherent `A` form the integral closure of `𝒪_X(U)` in `A(U)`. -/
 @[stacks 035F "affine sections", ega "II 6.3.4" "affine sections"]
-theorem range_integralClosureAlgebraι_app_of_isAffineOpen {X : Scheme.{u}}
-    (A : X.QuasicoherentAlgebra) [(underlyingModule A).IsQuasicoherent]
-    (U : Opens X) (hU : IsAffineOpen U) :
+theorem range_integralClosureAlgebraι_app_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}}
+    (A : (QuasicoherentAlgebra X)) [(underlyingModule A).IsQuasicoherent]
+    (U : AlgebraicGeometry.Scheme.Opens X) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra (X.presheaf.obj (.op U)) (A.right.presheaf.obj (.op U)) :=
       (A.hom.hom.app (.op U)).hom.toAlgebra
     Set.range ((integralClosureAlgebraι A).right.hom.app (.op U)) =
@@ -971,3 +973,4 @@ end AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 add_to_stacks 035G AlgebraicGeometry.Scheme.QuasicoherentAlgebra.integralClosureAlgebra
 
 end
+end Stacks

@@ -106,11 +106,12 @@ case of `B` concentrated in degree zero with `B^0 = R`.
 * [Stacks Project, Tag 09LS](https://stacks.math.columbia.edu/tag/09LS)
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -374,8 +375,8 @@ theorem nonempty_iso_of_proIsoDerived {S : AlgebraSystem R}
     (M : BimoduleSystem S B)
     [HasProduct fun n : ℕ => (M.tower N).obj (op n)]
     [HasProduct fun n : ℕ => (M.tower N').obj (op n)] (K K' : derivedCategory' B)
-    (hK : Pretriangulated.IsDerivedLimit (M.tower N) K)
-    (hK' : Pretriangulated.IsDerivedLimit (M.tower N') K') :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (M.tower N) K)
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit (M.tower N') K') :
     Nonempty (K ≅ K') :=
   Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism _ _ K K' hK hK' (p.proIso M)
 
@@ -384,3 +385,4 @@ end DifferentialGraded
 end
 
 end
+end Stacks

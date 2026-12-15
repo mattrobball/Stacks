@@ -29,6 +29,7 @@ is an isomorphism.
   second variable**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -37,6 +38,7 @@ open scoped TensorProduct ChangeOfRings
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- The canonical `R' ⊗[R] A`-module structure on `Tor_i^R(R', A)`. -/
 private instance torTensorModule (R A R' : Type u) [CommRing R] [CommRing A] [CommRing R']
@@ -541,3 +543,4 @@ theorem isIso_torModuleFlatBaseChange (hflat : (algebraMap A A₂).Flat) (i : �
 end RingTheory.TorIndependence
 
 end
+end Stacks

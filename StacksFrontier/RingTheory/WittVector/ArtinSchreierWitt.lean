@@ -31,7 +31,7 @@ local notation "𝕎" => WittVector p
 
 /-- The ring of Witt vectors over a nontrivial ring of characteristic `p` has characteristic
 zero. -/
-instance charZero_of_charP {R : Type*} [CommRing R] [CharP R p] [Nontrivial R] :
+instance _root_.Stacks.WittVector.charZero_of_charP {R : Type*} [CommRing R] [CharP R p] [Nontrivial R] :
     CharZero (𝕎 R) where
   cast_injective m n h := by
     have hinj : Function.Injective (map (p := p) (ZMod.castHom (dvd_refl p) R)) :=
@@ -42,7 +42,7 @@ instance charZero_of_charP {R : Type*} [CommRing R] [CharP R p] [Nontrivial R] :
 /-- Over a finite extension `L` of a field `K` of characteristic `p`, the Artin–Schreier–Witt
 equation `F θ - θ = a` has no solution when the zeroth coefficient of `a` is not of the form
 `b ^ p - b` with `b ∈ K`. -/
-theorem frobenius_sub_self_ne_map_of_coeff_zero_not_mem {K L : Type*} [Field K] [Field L]
+theorem _root_.Stacks.WittVector.frobenius_sub_self_ne_map_of_coeff_zero_not_mem {K L : Type*} [Field K] [Field L]
     [CharP K p] [Algebra K L] [FiniteDimensional K L] (a : 𝕎 K)
     (ha : ∀ b : K, b ^ p - b ≠ a.coeff 0) (θ : 𝕎 L) :
     frobenius θ - θ ≠ map (algebraMap K L) a := by
@@ -66,8 +66,8 @@ theorem frobenius_sub_self_ne_map_of_coeff_zero_not_mem {K L : Type*} [Field K] 
     linear_combination this
   have ha' : ∀ x : K, x ^ p ≠ x + a.coeff 0 := fun x hx ↦ ha x (by rw [hx]; ring)
   have hmin : minpoly K (b + 1) = minpoly K b := by
-    rw [minpoly_eq_X_pow_sub_X_sub_C hb ha',
-      minpoly_eq_X_pow_sub_X_sub_C _ ha']
+    rw [Stacks.minpoly_eq_X_pow_sub_X_sub_C hb ha',
+      Stacks.minpoly_eq_X_pow_sub_X_sub_C _ ha']
     rw [add_pow_char, one_pow, hb]
     ring
   obtain ⟨g, hg⟩ := (Normal.minpoly_eq_iff_mem_orbit (F := K) (E := Ω)).1 hmin
@@ -86,7 +86,7 @@ theorem frobenius_sub_self_ne_map_of_coeff_zero_not_mem {K L : Type*} [Field K] 
     ext n
     have hn : u.coeff n ^ p - u.coeff n = (0 : Ω) ^ p - 0 := by
       rw [← coeff_frobenius_charP, hu, zero_pow hp.out.ne_zero, sub_self, sub_self]
-    obtain ⟨i, -, hi⟩ := exists_eq_add_of_pow_sub_eq_pow_sub hn
+    obtain ⟨i, -, hi⟩ := Stacks.exists_eq_add_of_pow_sub_eq_pow_sub hn
     rw [map_coeff, hi, map_add, map_natCast, map_zero]
   have hu0 : u.coeff 0 = 1 := by
     have h : u.coeff 0 = g b - b := by

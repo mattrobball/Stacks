@@ -73,7 +73,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -93,18 +93,18 @@ public theorem isCoherentAdicSystem_pushforward_opens_of_image_supp_subset {X : 
     (F : ℕᵒᵖ ⥤ (U : Scheme.{u}).Modules)
     (hF : Stacks.Coherent.IsCoherentAdicSystem (I.comap U.ι) F)
     (T : Set X) (hT : IsClosed T) (hTU : T ⊆ (U : Set X))
-    (hFT : U.ι.base '' _root_.SheafOfModules.supp (F.obj (op 0)) ⊆ T) :
+    (hFT : U.ι.base '' SheafOfModules.supp (F.obj (op 0)) ⊆ T) :
     Stacks.Coherent.IsCoherentAdicSystem I (F ⋙ Scheme.Modules.pushforward U.ι) := by
   have hNU : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
-  have hsupp : ∀ n : ℕ, U.ι.base '' _root_.SheafOfModules.supp (F.obj (op n)) ⊆ T := fun n =>
+  have hsupp : ∀ n : ℕ, U.ι.base '' SheafOfModules.supp (F.obj (op n)) ⊆ T := fun n =>
     (Set.image_mono (supp_subset_supp_obj_zero (I.comap U.ι) ⟨F, hF⟩ n)).trans hFT
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
-  · have : _root_.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := hF.isCoherent n
+  · have : Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := hF.isCoherent n
     exact Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
       U T hT hTU (F.obj (op n)) (hsupp n)
   · exact idealPowerMultiple_pushforward_eq_bot_of_comap U.ι I (n + 1) (F.obj (op n))
       (hF.idealPowerMultiple_eq_bot n)
-  · have : _root_.SheafOfModules.IsCoherent.{u} (F.obj (op (n + 1))) := hF.isCoherent (n + 1)
+  · have : Root.SheafOfModules.IsCoherent.{u} (F.obj (op (n + 1))) := hF.isCoherent (n + 1)
     have : IsIso (C := X.Modules)
         (Stacks.Coherent.directImageQuotientComparison U.ι I (n + 1) (F.obj (op (n + 1)))) :=
       isIso_directImageQuotientComparison_of_supp_subset U I n (F.obj (op (n + 1)))
@@ -126,18 +126,18 @@ subset of that open proper over the base has support proper over the base.** The
 `T ⊆ U` carrying the support given, so that no separatedness is needed. -/
 public theorem hasProperSupport_pushforward_opens_of_image_supp_subset {X S : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens) (p : X ⟶ S) [LocallyOfFiniteType p]
-    (N : (U : Scheme.{u}).Modules) [N.IsCoherent] (T : Closeds X)
-    (hTU : (T : Set X) ⊆ (U : Set X)) (hT : IsProperOver p T)
-    (hN : U.ι.base '' _root_.SheafOfModules.supp N ⊆ (T : Set X)) :
+    (N : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent N)] (T : Closeds X)
+    (hTU : (T : Set X) ⊆ (U : Set X)) (hT : AlgebraicGeometry.IsProperOver p T)
+    (hN : U.ι.base '' SheafOfModules.supp N ⊆ (T : Set X)) :
     HasProperSupport p ((Scheme.Modules.pushforward U.ι).obj N) := by
-  have : ((Scheme.Modules.pushforward U.ι).obj N).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj N)) :=
     Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
       U T T.isClosed' hTU N hN
   have : ((Scheme.Modules.pushforward U.ι).obj N).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
       (M := (Scheme.Modules.pushforward U.ι).obj N)
-  exact ⟨⟨_root_.SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
-    _root_.SheafOfModules.isClosed_supp _⟩, rfl, isProperOver_of_le p
+  exact ⟨⟨SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
+    SheafOfModules.isClosed_supp _⟩, rfl, AlgebraicGeometry.isProperOver_of_le p
     (supp_pushforward_subset_of_isClosed U (T : Set X) T.isClosed' N hN) hT⟩
 
 /-- On an affine scheme, if `K ^ k` kills `𝒪 / K ^ (k + 1)`, then `K(X) ^ k ≤ K(X) ^ (k + 1)`
@@ -145,7 +145,7 @@ for the ideal `K(X)` of global functions: `r • 1 = 0` in the quotient for `r �
 kernel of `Γ(X, 𝒪) ⟶ Γ(X, 𝒪 / K ^ (k + 1))` is `K ^ (k + 1)` over `X`. -/
 public theorem ideal_top_pow_le_of_idealPowerMultiple_unitQuotient_eq_bot {Y : Scheme.{u}}
     [IsAffine Y] (K : Y.IdealSheafData) (k : ℕ)
-    (h : idealPowerMultiple K k (idealPowerQuotient K (k + 1) Y.unitModule) = ⊥) :
+    (h : idealPowerMultiple K k (idealPowerQuotient K (k + 1) (AlgebraicGeometry.Scheme.unitModule Y)) = ⊥) :
     K.ideal ⟨⊤, isAffineOpen_top Y⟩ ^ k ≤ (K ^ (k + 1)).ideal ⟨⊤, isAffineOpen_top Y⟩ := by
   intro r hr
   have h0 := affine_sections_annihilated_of_idealPowerMultiple_eq_bot h ⟨⊤, isAffineOpen_top Y⟩
@@ -235,7 +235,7 @@ public def doubledClosedPointFirstClosedPoint : Closeds (doubledClosedPoint k).t
 /-- The first copy of the closed point is proper over `k⟦t⟧`: it is the image of the closed
 immersion `Spec k ⟶ X` through the first chart, which is finite over the base. -/
 public theorem isProperOver_doubledClosedPointFirstClosedPoint :
-    IsProperOver (doubledClosedPoint k).proj (doubledClosedPointFirstClosedPoint k) := by
+    AlgebraicGeometry.IsProperOver (doubledClosedPoint k).proj (doubledClosedPointFirstClosedPoint k) := by
   set m := IsLocalRing.maximalIdeal (PowerSeries k) with hm
   let i : Spec (.of (PowerSeries k ⧸ m)) ⟶ Spec (.of (PowerSeries k)) :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))
@@ -269,12 +269,12 @@ public theorem isProperOver_doubledClosedPointFirstClosedPoint :
   have : IsClosedImmersion (q ≫ (doubledClosedPoint k).proj) := by
     rw [hqf]
     infer_instance
-  have hZ : IsProperOver (q ≫ (doubledClosedPoint k).proj) ⊤ := by
+  have hZ : AlgebraicGeometry.IsProperOver (q ≫ (doubledClosedPoint k).proj) ⊤ := by
     change IsProper ((Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫
       q ≫ (doubledClosedPoint k).proj)
     exact inferInstance
-  have himg := isProperOver_closedImage q (doubledClosedPoint k).proj ⊤ hZ
-  have hle : doubledClosedPointFirstClosedPoint k ≤ q.closedImage ⊤ := by
+  have himg := AlgebraicGeometry.isProperOver_closedImage q (doubledClosedPoint k).proj ⊤ hZ
+  have hle : doubledClosedPointFirstClosedPoint k ≤ (AlgebraicGeometry.Scheme.Hom.closedImage q) ⊤ := by
     intro x hx
     have hx' : x ∈ Set.range q := by
       rw [hrange]
@@ -283,7 +283,7 @@ public theorem isProperOver_doubledClosedPointFirstClosedPoint :
     change x ∈ q.base '' ((⊤ : Closeds (Spec (.of (PowerSeries k ⧸ m)))) : Set _)
     rw [Closeds.coe_top]
     exact ⟨z, Set.mem_univ z, hz⟩
-  exact isProperOver_of_le (doubledClosedPoint k).proj hle himg
+  exact AlgebraicGeometry.isProperOver_of_le (doubledClosedPoint k).proj hle himg
 
 /-- The ideal sheaf `t 𝒪_X` on the doubled closed point. -/
 public abbrev doubledClosedPointIdealSheaf : (doubledClosedPoint k).total.IdealSheafData :=
@@ -308,7 +308,7 @@ public def doubledClosedPointChartCompletion :
     Stacks.Coherent.CoherentAdicSystems
       ((doubledClosedPointIdealSheaf k).comap (doubledClosedPointFirstChart k).ι) :=
   (completionFunctor (doubledClosedPointFirstChart k) _).obj
-    ⟨Scheme.unitModule _,
+    ⟨AlgebraicGeometry.Scheme.unitModule _,
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent _⟩
 
 /-- The terms of the completion of `𝒪` on the first chart are the quotients `𝒪 / t ^ (n + 1)`. -/
@@ -316,7 +316,7 @@ public theorem doubledClosedPointChartCompletion_obj (n : ℕ) :
     (doubledClosedPointChartCompletion k).obj.obj (op n) =
       idealPowerQuotient
         ((doubledClosedPointIdealSheaf k).comap (doubledClosedPointFirstChart k).ι) (n + 1)
-        (Scheme.unitModule (doubledClosedPointFirstChart k : Scheme.{u})) :=
+        (AlgebraicGeometry.Scheme.unitModule (doubledClosedPointFirstChart k : Scheme.{u})) :=
   completionFunctor_obj _ _ _ n
 
 /-- The first copy of the closed point lies on the first chart. -/
@@ -331,13 +331,13 @@ public theorem doubledClosedPointFirstClosedPoint_subset :
 the closed point. -/
 public theorem image_supp_doubledClosedPointChartCompletion_subset :
     (doubledClosedPointFirstChart k).ι.base ''
-        _root_.SheafOfModules.supp ((doubledClosedPointChartCompletion k).obj.obj (op 0)) ⊆
+        SheafOfModules.supp ((doubledClosedPointChartCompletion k).obj.obj (op 0)) ⊆
       (doubledClosedPointFirstClosedPoint k : Set (doubledClosedPoint k).total) := by
   set U := doubledClosedPointFirstChart k
   set Q := doubledClosedPointChartCompletion k
-  have : IsNoetherian (U : Scheme.{u}) := ⟨⟩
-  have : _root_.SheafOfModules.IsCoherent.{u} (Q.obj.obj (op 0)) := Q.property.isCoherent 0
-  have hsupp := (exists_idealPowerMultiple_eq_bot_iff_supp_subset (Q.obj.obj (op 0))
+  have : AlgebraicGeometry.IsNoetherian (U : Scheme.{u}) := ⟨⟩
+  have : Root.SheafOfModules.IsCoherent.{u} (Q.obj.obj (op 0)) := Q.property.isCoherent 0
+  have hsupp := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset (Q.obj.obj (op 0))
     ((doubledClosedPointIdealSheaf k).comap U.ι)).1 ⟨1, Q.property.idealPowerMultiple_eq_bot 0⟩
   intro y hy
   obtain ⟨x, hx, hxy⟩ := hy
@@ -371,7 +371,7 @@ extended by zero to the doubled closed point, as an object of
 public def doubledClosedPointFormalObject :
     CoherentAdicSystemsProperOver (doubledClosedPoint k).proj (doubledClosedPointIdealSheaf k) :=
   ⟨⟨_, isCoherentAdicSystem_doubledClosedPointFormalSystem k⟩, by
-    have : _root_.SheafOfModules.IsCoherent.{u}
+    have : Root.SheafOfModules.IsCoherent.{u}
         ((doubledClosedPointChartCompletion k).obj.obj (op 0)) :=
       (doubledClosedPointChartCompletion k).property.isCoherent 0
     exact hasProperSupport_pushforward_opens_of_image_supp_subset _ _ _ _
@@ -386,13 +386,13 @@ public theorem chart_false_closedPoint_notMem_supp_of_iso
     (e : (completionFunctorProperOver (PowerSeries k) (Ideal.span {PowerSeries.X})
       (doubledClosedPoint k).proj).obj G ≅ doubledClosedPointFormalObject k) :
     (doubledClosedPoint k).chart false (IsLocalRing.closedPoint (PowerSeries k)) ∉
-      _root_.SheafOfModules.supp G.obj.obj := by
+      SheafOfModules.supp G.obj.obj := by
   intro hx
   have h1 := mem_supp_completionFunctor_obj_of_mem_supp (doubledClosedPointIdealSheaf k) G.obj 0
     hx ((mem_support_baseIdealSheaf_doubledClosedPoint_iff k _).2
       (doubledClosedPoint_proj_chart_apply k false _))
   have e0 := ((ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso e)).app (op 0)
-  have h2 := (_root_.SheafOfModules.supp_eq_of_iso e0).subset h1
+  have h2 := (SheafOfModules.supp_eq_of_iso e0).subset h1
   exact doubledClosedPoint_chart_false_ne k _
     (supp_pushforward_subset_of_isClosed _ _ (doubledClosedPointFirstClosedPoint k).isClosed' _
       (image_supp_doubledClosedPointChartCompletion_subset k) h2)
@@ -479,7 +479,7 @@ public theorem idealPowerMultiple_chart_unitQuotient_ne_bot (m : ℕ) :
         ((doubledClosedPointIdealSheaf k).comap (doubledClosedPointFirstChart k).ι) m
       (idealPowerQuotient
         ((doubledClosedPointIdealSheaf k).comap (doubledClosedPointFirstChart k).ι) (m + 1)
-        (doubledClosedPointFirstChart k : Scheme.{u}).unitModule) ≠ ⊥ := by
+        (AlgebraicGeometry.Scheme.unitModule (doubledClosedPointFirstChart k : Scheme.{u}))) ≠ ⊥ := by
   intro h
   have hle := ideal_top_pow_le_of_idealPowerMultiple_unitQuotient_eq_bot _ m h
   have hpow : ((doubledClosedPointIdealSheaf k).comap (doubledClosedPointFirstChart k).ι ^
@@ -493,7 +493,7 @@ public theorem idealPowerMultiple_chart_unitQuotient_ne_bot (m : ℕ) :
 
 /-- The doubled closed point is a Noetherian scheme. -/
 public instance isNoetherian_doubledClosedPoint_total :
-    IsNoetherian (doubledClosedPoint k).total := by
+    AlgebraicGeometry.IsNoetherian (doubledClosedPoint k).total := by
   have : CompactSpace (Spec (.of (PowerSeries k))) := PrimeSpectrum.compactSpace
   have : CompactSpace (doubledClosedPoint k).total :=
     QuasiCompact.compactSpace_of_compactSpace (doubledClosedPoint k).proj
@@ -508,17 +508,17 @@ public theorem false_of_completionFunctorProperOver_obj_iso
   set J := doubledClosedPointIdealSheaf k
   set U := doubledClosedPointFirstChart k
   set Q := doubledClosedPointChartCompletion k
-  have hG : _root_.SheafOfModules.IsCoherent.{u} G.obj.obj := G.obj.property
+  have hG : Root.SheafOfModules.IsCoherent.{u} G.obj.obj := G.obj.property
   have hGq : G.obj.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G.obj.obj).1
   have hGf : G.obj.obj.IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := G.obj.obj)
-  have hsupp : _root_.SheafOfModules.supp G.obj.obj ⊆ (J.support : Set _) :=
-    subset_support_of_isClosed_of_chart_false_notMem k _ (_root_.SheafOfModules.isClosed_supp _)
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := G.obj.obj)
+  have hsupp : SheafOfModules.supp G.obj.obj ⊆ (J.support : Set _) :=
+    subset_support_of_isClosed_of_chart_false_notMem k _ (SheafOfModules.isClosed_supp _)
       (chart_false_closedPoint_notMem_supp_of_iso k G e)
-  obtain ⟨N, hN⟩ := (exists_idealPowerMultiple_eq_bot_iff_supp_subset G.obj.obj J).2 hsupp
+  obtain ⟨N, hN⟩ := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset G.obj.obj J).2 hsupp
   -- the `N`-th term of the completion of `G` is killed by `J ^ N`
-  have hT : _root_.SheafOfModules.IsCoherent.{u}
+  have hT : Root.SheafOfModules.IsCoherent.{u}
       (((completionFunctor _ J).obj G.obj).obj.obj (op N)) :=
     ((completionFunctor _ J).obj G.obj).property.isCoherent N
   have hTq : (((completionFunctor _ J).obj G.obj).obj.obj (op N)).IsQuasicoherent :=
@@ -538,7 +538,7 @@ public theorem false_of_completionFunctorProperOver_obj_iso
   have hTq' : (((ObjectProperty.ι _).obj ((ObjectProperty.ι _).obj
       ((completionFunctorProperOver (PowerSeries k) (Ideal.span {PowerSeries.X})
         (doubledClosedPoint k).proj).obj G))).obj (op N)).IsQuasicoherent := hTq
-  have hP : _root_.SheafOfModules.IsCoherent.{u}
+  have hP : Root.SheafOfModules.IsCoherent.{u}
       ((Scheme.Modules.pushforward U.ι).obj (Q.obj.obj (op N))) :=
     (doubledClosedPointFormalObject k).obj.property.isCoherent N
   have hPq : ((Scheme.Modules.pushforward U.ι).obj (Q.obj.obj (op N))).IsQuasicoherent :=
@@ -550,7 +550,7 @@ public theorem false_of_completionFunctorProperOver_obj_iso
     @idealPowerMultiple_eq_bot_of_epi _ J N _ _ hTq' hPq e0.hom he0 h1
   -- restrict to the first chart
   have h3 := idealPowerMultiple_restrict_eq_bot U.ι J N _ h2
-  have hQN : _root_.SheafOfModules.IsCoherent.{u} (Q.obj.obj (op N)) := Q.property.isCoherent N
+  have hQN : Root.SheafOfModules.IsCoherent.{u} (Q.obj.obj (op N)) := Q.property.isCoherent N
   have hQNq : (Q.obj.obj (op N)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have hRq : ((Scheme.Modules.restrictFunctor U.ι).obj

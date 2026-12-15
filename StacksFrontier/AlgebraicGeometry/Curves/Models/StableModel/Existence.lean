@@ -44,13 +44,13 @@ fraction field `K` and `C` a smooth projective curve over `K` with `H⁰(C, 𝒪
 stable curves of genus `g`. -/
 theorem exists_stableModel_of_hasSemistableReduction (R K : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K] {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ genus c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus c)
     (h : HasSemistableReduction R c hc) :
     ∃ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel c p e ∧ IsProper p ∧ IsAtWorstNodalOfRelativeDimensionOne p ∧
-        ∀ s, IsStableFibreOfGenus (genus c) p s := by
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel c p e ∧ IsProper p ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p ∧
+        ∀ s, AlgebraicGeometry.IsStableFibreOfGenus (AlgebraicGeometry.genus c) p s := by
   -- a minimal model, at-worst-nodal ([Stacks, Tag 0CDG])
   obtain ⟨X, p, e, hmin, hnod⟩ := ((tfae_hasSemistableReduction (R := R) c hc).out 1 2).mp h
   have := hmin.isProper
@@ -60,16 +60,16 @@ theorem exists_stableModel_of_hasSemistableReduction (R K : Type u) [CommRing R]
     S.specialFiber_standing hmin.not_hasExceptionalCurveOfFirstKind hnod
   have := hprop
   have := hglob
-  have hgS : 2 ≤ genus S.specialFiberToSpec := hgen ▸ hg
+  have hgS : 2 ≤ AlgebraicGeometry.genus S.specialFiberToSpec := hgen ▸ hg
   -- the stable contraction of the special fibre ([Stacks, Tag 0E3Q])
   obtain ⟨Y₀, g₀, c₀, hseq, -, hbridge⟩ :=
-    IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge (k := S.k)
+    AlgebraicGeometry.IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge (k := S.k)
       (fX := S.specialFiberToSpec) hdim hnodal
   have hc₀ := hseq.isStableContraction hdim hnodal htail hgS hbridge
   obtain ⟨hYp, hYdim, hYglob, hYnodal, hYgenus, -, -⟩ :=
     hseq.standing_target inferInstance hdim inferInstance hnodal
   have hYtail : let : Y₀.Over (Spec (.of S.k)) := ⟨g₀⟩
-      ∀ D : Y₀.IdealSheafData, ¬ IsRationalTail S.k Y₀ D := by
+      ∀ D : Y₀.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail S.k Y₀ D := by
     let : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
     let : Y₀.Over (Spec (.of S.k)) := ⟨g₀⟩
     have : IsProper (Y₀ ↘ Spec (.of S.k)) := hYp
@@ -84,7 +84,7 @@ theorem exists_stableModel_of_hasSemistableReduction (R K : Type u) [CommRing R]
     obtain ⟨eω⟩ := hseq.nonempty_pullback_dualizingSheafOverField_iso hdim hnodal
     exact Stacks.Curves.forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
       hdim hnodal hYdim hYnodal htail hgS c₀ hseq.comp_structureMorphism
-      (c₀.surjective_of_isIso_app fun U =>
+      ((AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c₀) fun U =>
         Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c₀
           hc₀.isIso_unitToPushforwardObjUnit U).surj eω
   -- an invertible module on the model restricting to a pullback of an ample module on `Y₀`
@@ -95,9 +95,9 @@ theorem exists_stableModel_of_hasSemistableReduction (R K : Type u) [CommRing R]
     S.exists_projectiveSpace_pullback_iso hc₀ M L₀ hL₀ α
   -- the contraction of its Stein factorization
   obtain ⟨Y, pY, eK, hmod, hpY, e₀, he₀⟩ : ∃ (Y : Scheme.{u}) (pY : Y ⟶ Spec (.of R))
-      (eK : C ≅ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (eK : C ≅ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsModel c pY eK ∧ IsProper pY ∧
-        ∃ e₀ : pullback pY
+        ∃ e₀ : Limits.pullback pY
             (Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R)))) ≅ Y₀,
           e₀.hom ≫ g₀ = pullback.snd _ _ :=
     S.exists_model_of_isStableContraction hc₀ L₀' hL₀' q φ hφ A hA α'

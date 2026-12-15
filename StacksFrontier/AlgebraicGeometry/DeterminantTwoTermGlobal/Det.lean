@@ -35,23 +35,25 @@ identified with the value of the determinant functor
   to `δ(M_V)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory TopologicalSpace Opposite TwoTermDeterminant
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite TwoTermDeterminant
 open AlgebraicGeometry.StandardModel
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}} (K : PerfectTwoTermAmplitude X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (K : PerfectTwoTermAmplitude X)
 
 /-- The map of local determinants along a ring map depends only on the ring map, not on the
 proofs of compatibility with the maps to `X`. -/
-theorem localDetMap_congr {A B : CommRingCat.{u}} {g g' : A ⟶ B} (hg : g = g') (u : Spec A ⟶ X)
-    (u' : Spec B ⟶ X) (h : Spec.map g ≫ u = u') (h' : Spec.map g' ≫ u = u')
+theorem localDetMap_congr {A B : CommRingCat.{u}} {g g' : A ⟶ B} (hg : g = g') (u : AlgebraicGeometry.Spec A ⟶ X)
+    (u' : AlgebraicGeometry.Spec B ⟶ X) (h : AlgebraicGeometry.Spec.map g ≫ u = u') (h' : AlgebraicGeometry.Spec.map g' ≫ u = u')
     (x : localDet K u) : localDetMap K g u u' h x = localDetMap K g' u u' h' x := by
   subst hg
   rfl
@@ -67,9 +69,9 @@ theorem presheaf_map_comp {V W W' : X.Opens} (h : W ≤ V) (h' : W' ≤ W) :
 /-- An identity of local determinants: the map along a ring map which is the identity on
 elements is the identity. -/
 theorem localDetMap_eq_self_of_idem {A : CommRingCat.{u}} (g : A ⟶ A) (hg : g ≫ g = g)
-    (hg' : ∀ a, g a = a) (u : Spec A ⟶ X) (h : Spec.map g ≫ u = u) (x : localDet K u) :
+    (hg' : ∀ a, g a = a) (u : AlgebraicGeometry.Spec A ⟶ X) (h : AlgebraicGeometry.Spec.map g ≫ u = u) (x : localDet K u) :
     localDetMap K g u u h x = x := by
-  have hh : Spec.map (g ≫ g) ≫ u = u := by rw [hg, h]
+  have hh : AlgebraicGeometry.Spec.map (g ≫ g) ≫ u = u := by rw [hg, h]
   have hcomp := localDetMap_comp K g g u u u h h hh x
   rw [localDetMap_congr K hg u u hh h] at hcomp
   -- the map is injective, being a base change along a ring map which is the identity on elements
@@ -90,14 +92,14 @@ def detSystem : AffineLineSystem X where
   obj V := localDet K V.property.fromSpec
   map {V W} h := localDetMap K (X.presheaf.map
       (homOfLE h).op) V.property.fromSpec W.property.fromSpec
-    (IsAffineOpen.map_fromSpec _ _ _)
+    (AlgebraicGeometry.IsAffineOpen.map_fromSpec _ _ _)
   map_id V x := localDetMap_eq_self_of_idem K _ (by rw [presheaf_map_comp])
     (fun a => AffineLineSystem.map_presheaf_id _ a) _ _ x
   map_map {V W W'} h h' x := by
-    have hh : Spec.map (X.presheaf.map (homOfLE h).op ≫ X.presheaf.map (homOfLE h').op) ≫
+    have hh : AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE h).op ≫ X.presheaf.map (homOfLE h').op) ≫
         V.property.fromSpec = W'.property.fromSpec := by
       rw [presheaf_map_comp]
-      exact IsAffineOpen.map_fromSpec _ _ _
+      exact AlgebraicGeometry.IsAffineOpen.map_fromSpec _ _ _
     rw [← localDetMap_comp K _ _ _ _ _ _ _ hh]
     exact localDetMap_congr K (presheaf_map_comp h h') _ _ _ _ x
   isBaseChange h := isBaseChangeAlong_localDetMap K _ _ _ _
@@ -134,7 +136,7 @@ theorem detSectionsEquiv_restrict {V W : X.affineOpens} (h : (W : X.Opens) ≤ V
     (a : Γ(detModule K, V)) :
     detSectionsEquiv K W ((detModule K).presheaf.map (homOfLE h).op a) =
       localDetMap K (X.presheaf.map (homOfLE h).op) V.property.fromSpec W.property.fromSpec
-        (IsAffineOpen.map_fromSpec _ _ _) (detSectionsEquiv K V a) :=
+        (AlgebraicGeometry.IsAffineOpen.map_fromSpec _ _ _) (detSectionsEquiv K V a) :=
   (detSystem K).sectionsEquiv_restrict h a
 
 /-- **Rank zero.** `K` has rank zero when its derived pullback to every affine scheme over `X` has
@@ -142,7 +144,7 @@ rank zero, that is, admits a two-term finite-projective presentation whose two t
 rank at every prime. It is equivalent to `IsRankZeroOn`, rank zero on the affine charts
 (`isRankZero_iff_isRankZeroOn`). -/
 def IsRankZero : Prop :=
-  ∀ (A : CommRingCat.{u}) (u : Spec A ⟶ X), IsLocallyRankZero K u
+  ∀ (A : CommRingCat.{u}) (u : AlgebraicGeometry.Spec A ⟶ X), IsLocallyRankZero K u
 
 /-- **The canonical global section `δ(K)`** of the determinant of a rank-zero object: the
 canonical elements of More on Algebra, Section 0FJI of the local avatars, glued. -/
@@ -161,3 +163,4 @@ theorem detSectionsEquiv_deltaSection (hK : IsRankZero K) (V : X.affineOpens) :
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

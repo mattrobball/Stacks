@@ -21,24 +21,26 @@ in the stage `Spec(A/𝔞)`: `Spf A ×_W W_red = Spec(A/𝔞)`, the reduction of
 * `AlgebraicGeometry.FormalSpace.mem_range_nilStage_iff`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The affine open subschemes of an object of the big fppf site, as objects of the site, form a
 covering family of open immersions. -/
 theorem exists_affineOpenCover_mem (V : BigFppfOver B S hS) :
     ∃ (ι : Type u) (U : ι → BigFppfOver B S hS) (k : ∀ i, U i ⟶ V),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (U i))) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))) ∧
       Sieve.ofArrows U k ∈ BigFppfOver.topology B S hS V := by
   let X := (BigFppfOver.toScheme B S hS).obj V
   let 𝒰 := X.affineCover
@@ -47,10 +49,10 @@ theorem exists_affineOpenCover_mem (V : BigFppfOver B S hS) :
       (Scheme.size_le_of_isOpenImmersion (𝒰.f x)).trans_lt V.left.property⟩) (Y := B.obj hS)
       (𝒰.f x ≫ V.hom.hom))
   let k : ∀ x, U x ⟶ V := fun x => Over.homMk (ObjectProperty.homMk (𝒰.f x)) rfl
-  refine ⟨𝒰.I₀, U, k, fun x => inferInstanceAs (IsAffine (Spec _)), fun x =>
-    inferInstanceAs (IsOpenImmersion (𝒰.f x)), ?_⟩
-  exact fppf_ofArrows_mem B S hS U k (fun x => inferInstanceAs (Flat (𝒰.f x)))
-    (fun x => inferInstanceAs (LocallyOfFinitePresentation (𝒰.f x)))
+  refine ⟨𝒰.I₀, U, k, fun x => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)), fun x =>
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝒰.f x)), ?_⟩
+  exact fppf_ofArrows_mem B S hS U k (fun x => inferInstanceAs (AlgebraicGeometry.Flat (𝒰.f x)))
+    (fun x => inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝒰.f x)))
     (fun y => ⟨𝒰.idx y, 𝒰.covers y⟩)
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
@@ -67,7 +69,7 @@ theorem isSheaf_range_nilStage (hA : IsWeaklyAdmissible A) (D : QuotientSystem B
     (sheafToPresheaf Jt (Type (u + 1))).map_mono _
   exact (isSheaf_iff_isSheaf_of_type Jt _).1 ((Presheaf.isSheaf_of_iso_iff (asIso
     (Subfunctor.toRange (stageIncl D (nilWeakIdeal hA)).hom))).1
-      ((Sheaf.sheafifiedYoneda Jt).obj _).property)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).obj _).property)
 
 /-- If the restriction of `σ` along `k` lies in a subfunctor, so does its restriction along
 `g ≫ k`. -/
@@ -90,7 +92,7 @@ theorem mem_range_nilStage_of_mem (hA : IsWeaklyAdmissible A) (D : QuotientSyste
 /-- **A section of a formal spectrum over a reduced object lies in the reduction stage.** -/
 theorem mem_range_nilStage_of_isReduced (hA : IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) {V : BigFppfOver B S hS}
-    (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
     (σ : (formalSpectrum D).obj.obj (op V)) :
     σ ∈ (Subfunctor.range (stageIncl D (nilWeakIdeal hA)).hom).obj (op V) := by
   let Jt := BigFppfOver.topology B S hS
@@ -101,14 +103,14 @@ theorem mem_range_nilStage_of_isReduced (hA : IsWeaklyAdmissible A)
   have := haff i
   have := hopen i
   have := hV
-  have hred : IsReduced ((BigFppfOver.toScheme B S hS).obj (U i)) :=
-    isReduced_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))
+  have hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (U i)) :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map (k i))
   obtain ⟨z, hz⟩ := exists_factor_nilStage_of_isReduced hA D hred
-    ((Sheaf.sectionEquiv Jt).symm ((formalSpectrum D).obj.map (k i).op σ))
+    ((CategoryTheory.Sheaf.sectionEquiv Jt).symm ((formalSpectrum D).obj.map (k i).op σ))
   have hmemi : (formalSpectrum D).obj.map (k i).op σ ∈
       (Subfunctor.range (stageIncl D (nilWeakIdeal hA)).hom).obj (op (U i)) := by
-    refine ⟨Sheaf.sectionEquiv Jt ((Sheaf.sheafifiedYoneda Jt).map z), ?_⟩
-    rw [← Sheaf.sectionEquiv_comp, hz, Equiv.apply_symm_apply]
+    refine ⟨CategoryTheory.Sheaf.sectionEquiv Jt ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).map z), ?_⟩
+    rw [← CategoryTheory.Sheaf.sectionEquiv_comp, hz, Equiv.apply_symm_apply]
   exact map_comp_mem_subfunctor _ g (k i) σ hmemi
 
 /-- **A section of an affine formal chart mapping into the reduction lies in the reduction
@@ -138,7 +140,7 @@ theorem mem_range_nilStage_of_mapsTo_reduction (hA : IsWeaklyAdmissible A)
   let a : uliftYoneda.{u + 1}.obj Uc ⟶ W.obj := c ≫ i.hom
   obtain ⟨Ve, e, hes, hee, hVred⟩ :=
     hasEtaleLocalPropertyULift_isReduced_of_isEtale_over_isReduced B S hS Uc hcred
-      (pullback a f.hom) (hfrep Uc a) (pullback.fst a f.hom) (hfet Uc a)
+      (Limits.pullback a f.hom) (hfrep Uc a) (pullback.fst a f.hom) (hfet Uc a)
   have hpt : a.app (op T1) u = f.hom.app (op T1) ((formalSpectrum D).obj.map h1.op s) := by
     change i.hom.app _ (c.app _ u) = _
     rw [hu, NatTrans.naturality_apply i.hom, hr, NatTrans.naturality_apply f.hom]
@@ -166,7 +168,7 @@ theorem mem_range_nilStage_of_mapsTo_reduction (hA : IsWeaklyAdmissible A)
           rw [op_comp, Functor.map_comp_apply]
       _ = (formalSpectrum D).obj.map h2.op ((pullback.snd a f.hom).app (op T1) p) :=
           congrArg _ hp2.symm
-      _ = (pullback.snd a f.hom).app (op T2) ((pullback a f.hom).map h2.op p) :=
+      _ = (pullback.snd a f.hom).app (op T2) ((Limits.pullback a f.hom).map h2.op p) :=
           (NatTrans.naturality_apply (pullback.snd a f.hom) h2.op p).symm
       _ = (pullback.snd a f.hom).app (op T2) (e.app (op T2) (ULift.up w)) := by rw [hv]
       _ = _ := h3
@@ -175,8 +177,8 @@ theorem mem_range_nilStage_of_mapsTo_reduction (hA : IsWeaklyAdmissible A)
 /-- The reduction stage `Spec(A/𝔞)` is reduced. -/
 theorem isReduced_stageObj_nilWeakIdeal (hA : IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj (D.stageObj (nilWeakIdeal hA))) := by
-  change IsReduced (Spec (.of (A ⧸ topologicalNilradical A)))
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (D.stageObj (nilWeakIdeal hA))) := by
+  change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (A ⧸ topologicalNilradical A)))
   have : _root_.IsReduced (A ⧸ topologicalNilradical A) :=
     (Ideal.isRadical_iff_quotient_reduced _).mp
       (TopologicalRing.topologicalNilradical_isRadical (B := A))
@@ -211,3 +213,4 @@ theorem exists_mapsTo_reduction_of_mem_range_nilStage (hA : IsWeaklyAdmissible A
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -58,19 +58,21 @@ the finitely supported families of germs into all families.
 * [Stacks Project, Tag 0F79](https://stacks.math.columbia.edu/tag/0F79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Points
 
-variable {A C : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K]
+variable {A C : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K]
 
 /-- **Finiteness of the geometric points of a quasi-finite subscheme.** Let `h : A ⟶ C` be locally
 of finite type, `i : Zs ⟶ A` an immersion with `i ≫ h` quasi-compact and locally quasi-finite, and
@@ -79,26 +81,26 @@ of finite type, `i : Zs ⟶ A` an immersion with `i ≫ h` quasi-compact and loc
 `A ×_C Spec K ⟶ Spec K`, which is determined by the closed point it hits, and those points lie in
 the image of `Zs ×_C Spec K`, which is quasi-compact and quasi-finite over `Spec K`, hence
 finite. -/
-public theorem finite_setOf_comp_eq_of_isImmersion (h : A ⟶ C) [LocallyOfFiniteType h]
-    {Zs : Scheme.{u}} (i : Zs ⟶ A) [IsImmersion i] [LocallyQuasiFinite (i ≫ h)]
-    [QuasiCompact (i ≫ h)] (c : Spec (.of K) ⟶ C) :
-    {e : Spec (.of K) ⟶ A | e ≫ h = c ∧ e (IsLocalRing.closedPoint K) ∈ Set.range i}.Finite := by
+public theorem finite_setOf_comp_eq_of_isImmersion (h : A ⟶ C) [AlgebraicGeometry.LocallyOfFiniteType h]
+    {Zs : AlgebraicGeometry.Scheme.{u}} (i : Zs ⟶ A) [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.LocallyQuasiFinite (i ≫ h)]
+    [AlgebraicGeometry.QuasiCompact (i ≫ h)] (c : AlgebraicGeometry.Spec (.of K) ⟶ C) :
+    {e : AlgebraicGeometry.Spec (.of K) ⟶ A | e ≫ h = c ∧ e (IsLocalRing.closedPoint K) ∈ Set.range i}.Finite := by
   have hRsq : IsPullback (pullback.fst h c) (pullback.snd h c) h c := IsPullback.of_hasPullback _ _
   have hbig : IsPullback (pullback.fst i (pullback.fst h c))
       (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) (i ≫ h) c :=
     (IsPullback.of_hasPullback _ _).paste_vert hRsq
-  have : LocallyQuasiFinite (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) :=
     MorphismProperty.of_isPullback hbig inferInstance
-  have : QuasiCompact (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) :=
+  have : AlgebraicGeometry.QuasiCompact (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) :=
     MorphismProperty.of_isPullback hbig inferInstance
   have hfinite : Finite ↥(pullback i (pullback.fst h c)) :=
-    Set.finite_univ_iff.mp ((Scheme.Hom.finite_preimage_singleton
+    Set.finite_univ_iff.mp ((AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton
       (pullback.snd i (pullback.fst h c) ≫ pullback.snd h c) (IsLocalRing.closedPoint K)).subset
         fun _ _ => Subsingleton.elim _ _)
-  have hlift : ∀ e : {e : Spec (.of K) ⟶ A //
+  have hlift : ∀ e : {e : AlgebraicGeometry.Spec (.of K) ⟶ A //
       e ≫ h = c ∧ e (IsLocalRing.closedPoint K) ∈ Set.range i}, e.val ≫ h = 𝟙 _ ≫ c := fun e =>
     e.property.1.trans (Category.id_comp c).symm
-  let φ : {e : Spec (.of K) ⟶ A // e ≫ h = c ∧ e (IsLocalRing.closedPoint K) ∈ Set.range i} →
+  let φ : {e : AlgebraicGeometry.Spec (.of K) ⟶ A // e ≫ h = c ∧ e (IsLocalRing.closedPoint K) ∈ Set.range i} →
       Set.range (pullback.snd i (pullback.fst h c)) := fun e =>
     ⟨(hRsq.lift e.val (𝟙 _) (hlift e)) (IsLocalRing.closedPoint K), by
       obtain ⟨z, hz⟩ := e.property.2
@@ -106,14 +108,14 @@ public theorem finite_setOf_comp_eq_of_isImmersion (h : A ⟶ C) [LocallyOfFinit
           (IsLocalRing.closedPoint K)) = e.val (IsLocalRing.closedPoint K) :=
         congrArg (fun m => m.base (IsLocalRing.closedPoint K))
           (hRsq.lift_fst e.val (𝟙 _) (hlift e))
-      obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback (f := i)
+      obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := i)
         (g := pullback.fst h c) z _ (hz.trans he.symm)
       exact ⟨w, hw⟩⟩
   have : Finite (Set.range (pullback.snd i (pullback.fst h c))) :=
     (Set.finite_range _).to_subtype
   have hinj : Function.Injective φ := by
     intro e₁ e₂ h12
-    have heq := ext_of_apply_closedPoint_eq (pullback.snd h c)
+    have heq := AlgebraicGeometry.ext_of_apply_closedPoint_eq (pullback.snd h c)
       (hRsq.lift_snd e₁.val (𝟙 _) (hlift e₁))
       (hRsq.lift_snd e₂.val (𝟙 _) (hlift e₂)) (congrArg Subtype.val h12)
     apply Subtype.ext
@@ -124,7 +126,7 @@ public theorem finite_setOf_comp_eq_of_isImmersion (h : A ⟶ C) [LocallyOfFinit
 /-- A quasi-compact morphism locally of finite type whose residue field extensions are all finite
 has finite fibres. -/
 public theorem finite_preimage_singleton_of_finite_residueFieldMap (h : A ⟶ C)
-    [QuasiCompact h] [LocallyOfFiniteType h] (hres : ∀ x, (h.residueFieldMap x).hom.Finite)
+    [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.LocallyOfFiniteType h] (hres : ∀ x, (h.residueFieldMap x).hom.Finite)
     (c : C) :
     (h ⁻¹' {c}).Finite := by
   have hcl : ∀ (x) (hx : h x = c), IsClosed {(h.fiberHomeo c).symm ⟨x, hx⟩} := by
@@ -135,19 +137,19 @@ public theorem finite_preimage_singleton_of_finite_residueFieldMap (h : A ⟶ C)
     have H := hcl (h.fiberι c z) hz
     have he : (⟨h.fiberι c z, hz⟩ : h ⁻¹' {c}) = h.fiberHomeo c z := Subtype.ext rfl
     rwa [he, Homeomorph.symm_apply_apply] at H⟩
-  have : LocallyOfFiniteType (h.fiberToSpecResidueField c) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd h (C.fromSpecResidueField c)))
-  have : IsLocallyNoetherian (h.fiber c) :=
-    LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField c)
-  have : IsNoetherian (h.fiber c) := {}
+  have : AlgebraicGeometry.LocallyOfFiniteType (h.fiberToSpecResidueField c) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd h (C.fromSpecResidueField c)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (h.fiber c) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField c)
+  have : AlgebraicGeometry.IsNoetherian (h.fiber c) := {}
   have : Finite (h.fiber c) := Stacks.SteinFactorization.finite_of_noetherianSpace_of_t1Space _
   exact Set.finite_coe_iff.mp (Finite.of_equiv _ (h.fiberHomeo c).toEquiv)
 
 /-- The residue field map of a composite is the composite of the residue field maps. -/
-private theorem residueFieldMap_comp_hom {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
+private theorem residueFieldMap_comp_hom {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     ((f ≫ g).residueFieldMap x).hom =
       (f.residueFieldMap x).hom.comp (g.residueFieldMap (f x)).hom := by
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   rfl
 
 /-- **A closed subset proper over the base with finite residue field extensions is finite over
@@ -157,22 +159,22 @@ with its reduced structure, is finite over `C`: every fibre of `T` is a Noetheri
 whose points are closed (Stacks 01TF), hence finite, so `T ⟶ C` is locally quasi-finite, and
 proper plus locally quasi-finite is finite. -/
 public theorem isFinite_of_isProperOver_of_finite_residueFieldMap (q : A ⟶ C)
-    [LocallyOfFiniteType q] (T : Closeds A) (hP : IsProperOver q T)
+    [AlgebraicGeometry.LocallyOfFiniteType q] (T : Closeds A) (hP : IsProperOver q T)
     (hres : ∀ t ∈ (T : Set A), (q.residueFieldMap t).hom.Finite) :
-    IsFinite ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ q) := by
-  let ι := (Scheme.IdealSheafData.vanishingIdeal T).subschemeι
-  have : IsProper (ι ≫ q) := hP
+    AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ q) := by
+  let ι := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι
+  have : AlgebraicGeometry.IsProper (ι ≫ q) := hP
   have hrange : ∀ x, ι x ∈ (T : Set A) := fun x => by
     have : ι x ∈ Set.range ι.base := ⟨x, rfl⟩
-    rwa [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal] at this
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at this
   have hresh : ∀ x, ((ι ≫ q).residueFieldMap x).hom.Finite := fun x => by
     rw [residueFieldMap_comp_hom]
     exact RingHom.Finite.comp (residueFieldMap_finite_of_surjectiveOnStalks ι x)
       (hres _ (hrange x))
-  have := LocallyQuasiFinite.of_finite_preimage_singleton (ι ≫ q)
+  have := AlgebraicGeometry.LocallyQuasiFinite.of_finite_preimage_singleton (ι ≫ q)
     (finite_preimage_singleton_of_finite_residueFieldMap (ι ≫ q) hresh)
-  exact IsFinite.of_isProper_of_locallyQuasiFinite (ι ≫ q)
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite (ι ≫ q)
 
 end Points
 
@@ -181,7 +183,7 @@ namespace SmallEtale
 section Presentation
 
 variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The image in `V` of a support of `X_V` finite over `V`. -/
@@ -189,14 +191,14 @@ public abbrev finiteSupportImage (V : SmallEtale B Y.obj Y.property) (E : Finite
     Set ((SmallEtale.toScheme B Y.obj Y.property).obj V) :=
   (B.inclusion.map (baseChangeObjProjection B f V)).base '' E.val
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The image in `V` of a support finite over `V` is closed. -/
 public theorem isClosed_finiteSupportImage (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f V) : IsClosed (finiteSupportImage f V E) := by
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := E.property
-  have : IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
+  have : AlgebraicGeometry.IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
   have h := (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)).isClosedMap.isClosed_range
-  rwa [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange] at h
+  rwa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange] at h
 
 /-- A finite sum of sheafified generators of `f_{p!} F` is supported in the union of the images
 of their supports. -/
@@ -249,8 +251,8 @@ public theorem exists_affine_presentation (V : SmallEtale B Y.obj Y.property)
     AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y.obj Y.property
   let J := SmallEtale.topology B Y.obj Y.property
   let P := (finiteSupportPushforward.{u, max (u + 1) v} B f (fun _ => inferInstance)).val.obj F
-  have := GrothendieckTopology.preservesSheafification_forget_addCommGrpCat.{max (u + 1) v} J
-  have := GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE.{max (u + 1) v} J
+  have := CategoryTheory.GrothendieckTopology.preservesSheafification_forget_addCommGrpCat.{max (u + 1) v} J
+  have := CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE.{max (u + 1) v} J
     (P ⋙ forget AddCommGrpCat.{max (u + 1) v})
   have : Presheaf.IsLocallySurjective J (toSheafify J P) := by
     rw [Presheaf.isLocallySurjective_iff_whisker_forget, ← sheafComposeIso_hom_fac,
@@ -277,7 +279,7 @@ public theorem exists_affine_presentation (V : SmallEtale B Y.obj Y.property)
   obtain ⟨x, hx⟩ := (Presheaf.imageSieve (toSheafify J P) t).downward_closed hj₁ ι
   obtain ⟨n, E, a, hxa⟩ := exists_finiteSupport_sum B f F (openObject B Y.obj Y.property U₁ U₀) x
   refine ⟨openObject B Y.obj Y.property U₁ U₀, ι ≫ j₁, q, hU₀, ?_, n, E, a, ?_⟩
-  · rwa [Functor.map_comp, Scheme.Hom.comp_apply, hq]
+  · rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hq]
   · refine hx.symm.trans ?_
     rw [hxa]
     exact map_sum ((toSheafify J P).app (op (openObject B Y.obj Y.property U₁ U₀))).hom _ _
@@ -287,19 +289,19 @@ end Presentation
 section Finite
 
 variable {B : BigEtaleSite.{u}} {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- For an étale `U ⟶ W ×_Z Y`, the composite `X_U ⟶ U ⟶ W ×_Z Y ⟶ W` is locally quasi-finite:
 it is `X_U ⟶ X_{W ×_Z Y} = X_W ⟶ W`, an étale morphism followed by the base change of the locally
 quasi-finite `f ≫ g`. -/
 public theorem locallyQuasiFinite_baseChangeObjProjection_comp (W : SmallEtale B Z.obj Z.property)
     {U : SmallEtale B Y.obj Y.property} (j : U ⟶ baseChange B g W) :
-    LocallyQuasiFinite ((B.inclusion.map (baseChangeObjProjection B f U) ≫
+    AlgebraicGeometry.LocallyQuasiFinite ((B.inclusion.map (baseChangeObjProjection B f U) ≫
       (SmallEtale.toScheme B Y.obj Y.property).map j) ≫
         B.inclusion.map (pullback.fst W.obj.hom g)) := by
   have e : (B.inclusion.map (baseChangeObjProjection B f U) ≫
@@ -311,19 +313,19 @@ public theorem locallyQuasiFinite_baseChangeObjProjection_comp (W : SmallEtale B
       (toScheme_baseChange_comp_fst B f (baseChange B g W) U j).symm).trans
         ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (sepCompMap_fst B f g W).symm))
   rw [e]
-  have : Etale ((SmallEtale.toScheme B X.obj X.property).map ((smallEtaleBaseChange B f).map j)) :=
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B X.obj X.property).map ((smallEtaleBaseChange B f).map j)) :=
     etale_toScheme_map _
   have := (locallyQuasiFinite_of_etale
     ((SmallEtale.toScheme B X.obj X.property).map ((smallEtaleBaseChange B f).map j))).2
   have : IsIso (sepCompMap B f g W) :=
     ((SmallEtale.toScheme B X.obj X.property).mapIso
       ((smallEtaleBaseChange_compIso B X Y Z f g).val.app W)).isIso_hom
-  have : IsOpenImmersion (sepCompMap B f g W) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (sepCompMap B f g W) := inferInstance
   exact MorphismProperty.comp_mem _ _ _ inferInstance
     (MorphismProperty.comp_mem _ _ _ inferInstance
       (locallyQuasiFinite_baseChangeProjection B (f ≫ g) W))
 
-omit [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] in
 /-- **The points of the support of a section of `f_! F` over `W ×_Z Y` have residue fields
 finite over `W`.** Étale locally around a point `t` of the support the section is a finite sum
 of generators, so a point `u` over `t` is the image of a point `e` of a support finite over the
@@ -344,13 +346,13 @@ public theorem finite_residueFieldMap_of_mem_supportSection (W : SmallEtale B Z.
   let ψ := B.inclusion.map (baseChangeObjProjection B f U) ≫
     (SmallEtale.toScheme B Y.obj Y.property).map j
   let q := B.inclusion.map (pullback.fst W.obj.hom g)
-  have : LocallyQuasiFinite (ψ ≫ q) := locallyQuasiFinite_baseChangeObjProjection_comp f g W j
+  have : AlgebraicGeometry.LocallyQuasiFinite (ψ ≫ q) := locallyQuasiFinite_baseChangeObjProjection_comp f g W j
   have hφ : ((ψ ≫ q).residueFieldMap e).hom.Finite :=
     residueField_finite_of_locallyQuasiFinite (ψ ≫ q) e
   rw [residueFieldMap_comp_hom ψ q e] at hφ
   exact Stacks.SteinFactorization.ringHom_finite_of_comp _ _ (ψ.residueFieldMap e).hom.injective hφ
 
-omit [IsSeparated (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] in
 /-- **The support of a section of `g_!(f_! F)` is finite over the base.** For a section `τ` of
 `g_!(f_! F)` over `W`, the support of the corresponding section of `f_! F` over `W ×_Z Y` is
 proper over `W`, and its points have residue fields finite over `W`, so it is an eligible
@@ -364,11 +366,11 @@ public theorem isFiniteSupport_properSupportSection (W : SmallEtale B Z.obj Z.pr
   let T : Closeds ((SmallEtale.toScheme B Y.obj Y.property).obj (baseChange B g W)) :=
     ⟨_, isClosed_supportSection B Y.obj Y.property _ _ (properSupportSection B g _ W τ)⟩
   have hP : IsProperOver (B.inclusion.map (pullback.fst W.obj.hom g)) T := τ.property
-  refine ⟨_, (Scheme.IdealSheafData.vanishingIdeal T).subschemeι, inferInstance,
+  refine ⟨_, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι, inferInstance,
     isFinite_of_isProperOver_of_finite_residueFieldMap (B.inclusion.map
       (pullback.fst W.obj.hom g)) T hP fun t ht =>
       finite_residueFieldMap_of_mem_supportSection f g F W _ t ht, ?_⟩
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 end Finite
@@ -378,11 +380,11 @@ section Stalk
 /-- A point of a scheme finite over `S` lying over the image of a geometric point `s` is hit by a
 lift of `s`: the fibre product with `Spec κ(s)` is finite over `Spec κ(s)`, so discrete, and its
 closed points are `κ(s)`-points. -/
-public theorem exists_comp_eq_of_isFinite {T : Scheme.{u}} (s : GeometricPoint T)
-    {Q S : Scheme.{u}} (h : Q ⟶ S) [IsFinite h] (c : s.source ⟶ S) (q : Q)
+public theorem exists_comp_eq_of_isFinite {T : AlgebraicGeometry.Scheme.{u}} (s : GeometricPoint T)
+    {Q S : AlgebraicGeometry.Scheme.{u}} (h : Q ⟶ S) [AlgebraicGeometry.IsFinite h] (c : s.source ⟶ S) (q : Q)
     (hq : h q = c (IsLocalRing.closedPoint s.residueField)) :
     ∃ e : s.source ⟶ Q, e ≫ h = c := by
-  obtain ⟨r, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := h) (g := c) q
+  obtain ⟨r, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := h) (g := c) q
     (IsLocalRing.closedPoint s.residueField) hq
   have hd := (pullback.snd h c).isDiscrete_preimage_singleton
     (IsLocalRing.closedPoint s.residueField)
@@ -390,17 +392,17 @@ public theorem exists_comp_eq_of_isFinite {T : Scheme.{u}} (s : GeometricPoint T
       Set.univ := Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _
   have hd' : _root_.IsDiscrete (Set.univ : Set ↥(pullback h c)) := huniv ▸ hd
   rw [isDiscrete_univ_iff] at hd'
-  refine ⟨pointOfClosedPoint (pullback.snd h c) r (isClosed_discrete _) ≫ pullback.fst h c, ?_⟩
-  rw [Category.assoc, pullback.condition, ← Category.assoc, pointOfClosedPoint_comp,
+  refine ⟨AlgebraicGeometry.pointOfClosedPoint (pullback.snd h c) r (isClosed_discrete _) ≫ pullback.fst h c, ?_⟩
+  rw [Category.assoc, pullback.condition, ← Category.assoc, AlgebraicGeometry.pointOfClosedPoint_comp,
     Category.id_comp]
 
 variable {B : BigEtaleSite.{u}} {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] in
 /-- A lift of a geometric point `s` of `Z` to `W ×_Z Y` through the projection to an étale
 neighbourhood `(W, w)` of `s` is the lift of the point of the geometric fibre of `g` it defines. -/
 public theorem exists_fiberPointLift_eq (s : GeometricPoint Z.obj)
@@ -416,7 +418,7 @@ public theorem exists_fiberPointLift_eq (s : GeometricPoint Z.obj)
     · exact (fiberPointLift_comp_fst B g s W w _).trans hq.symm
     · exact fiberPointLift_comp_snd B g s W w _
 
-omit [IsSeparated (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] in
 /-- **Germs at the geometric fibre determine germs of `g_!(f_! F)`.** An element of the stalk of
 `g_!(f_! F)` at a geometric point `s` of `Z` whose germs at all the points of the geometric fibre
 of `g` over `s` vanish is zero: the support of a representing section is finite over the étale
@@ -432,8 +434,8 @@ public theorem properSupportStalkEval_injective (s : GeometricPoint Z.obj)
   let G := (fShriekFunctor.{u, v} B f).obj F
   let π := B.inclusion.map (pullback.fst W.obj.hom g)
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := isFiniteSupport_properSupportSection f g F W t
-  have : IsImmersion i := hi
-  have : IsFinite (i ≫ π) := hfin
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.IsFinite (i ≫ π) := hfin
   have hnot : ∀ z : Zs, (i ≫ π) z ≠ w.val (IsLocalRing.closedPoint s.residueField) := by
     intro z hz
     obtain ⟨e, he⟩ := exists_comp_eq_of_isFinite s (i ≫ π) w.val z hz
@@ -474,7 +476,7 @@ public theorem properSupportStalkEval_injective (s : GeometricPoint Z.obj)
   rw [← etaleGerm_openObjectLift B Z.obj Z.property s _ W w W₀ hw t, h0]
   exact etaleGerm_zero B Z.obj Z.property s _ _ _
 
-omit [IsSeparated (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] in
 /-- **Only finitely many germs at the geometric fibre are nonzero.** For an element of the stalk
 of `g_!(f_! F)` at `s`, the points of the geometric fibre of `g` over `s` at which its germ is
 nonzero correspond to lifts of `s` into the support of a representing section, which is finite
@@ -489,10 +491,10 @@ public theorem finite_properSupportStalkEval_ne_zero (s : GeometricPoint Z.obj)
   let π : (SmallEtale.toScheme B Y.obj Y.property).obj (baseChange B g W) ⟶
       (SmallEtale.toScheme B Z.obj Z.property).obj W :=
     B.inclusion.map (pullback.fst W.obj.hom g)
-  have : LocallyOfFiniteType π := locallyOfFiniteType_baseChangeProjection B g W
+  have : AlgebraicGeometry.LocallyOfFiniteType π := locallyOfFiniteType_baseChangeProjection B g W
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := isFiniteSupport_properSupportSection f g F W t
-  have : IsImmersion i := hi
-  have : IsFinite (i ≫ π) := hfin
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.IsFinite (i ≫ π) := hfin
   refine Set.Finite.of_finite_image (f := fun y => fiberPointLift B g s W w y)
     ((finite_setOf_comp_eq_of_isImmersion π i w.val).subset ?_) ?_
   · rintro _ ⟨y, hy, rfl⟩
@@ -514,9 +516,9 @@ end Stalk
 section Iso
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The stalk map of `c'` at a geometric point of `Z`. -/
@@ -617,3 +619,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

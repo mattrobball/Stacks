@@ -62,11 +62,13 @@ support above `q` is either the closed point or `q` itself.
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry
+open Stacks.AlgebraicGeometry
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -110,7 +112,7 @@ theorem exists_pow_smul_mem_ker_mkLinearMap [IsNoetherianRing R] [Module.Finite 
       a • x ∈ LinearMap.ker (LocalizedModule.mkLinearMap q.asIdeal.primeCompl M) := by
   have hfin : IsFiniteLength (Localization.AtPrime q.asIdeal)
       (LocalizedModule q.asIdeal.primeCompl M) :=
-    Module.length_ne_top_iff.mp (localized_length_ne_top q hq)
+    Module.length_ne_top_iff.mp (AlgebraicGeometry.localized_length_ne_top q hq)
   have hsupp : Module.support (Localization.AtPrime q.asIdeal)
       (LocalizedModule q.asIdeal.primeCompl M) ⊆
       PrimeSpectrum.zeroLocus
@@ -173,7 +175,7 @@ theorem support_quotient_ker_subset_pair [IsNoetherianRing R] [IsLocalRing R] [M
   by_cases hcl : p = IsLocalRing.closedPoint R
   · exact Set.mem_insert_iff.mpr (Or.inl hcl)
   · have hpmin : Minimal (· ∈ Module.support R M) p :=
-      (Set.ext_iff.mp (minimal_support_eq_nonclosed (R := R) (M := M) hdim) p).mpr ⟨hpM, hcl⟩
+      (Set.ext_iff.mp (AlgebraicGeometry.minimal_support_eq_nonclosed (R := R) (M := M) hdim) p).mpr ⟨hpM, hcl⟩
     exact Set.mem_insert_iff.mpr (Or.inr (le_antisymm (hpmin.2 hq.1 hqp) hqp))
 
 /-- Distinct minimal points of the support are incomparable. -/
@@ -366,3 +368,4 @@ theorem exact_map_of_isFiniteLength_quotient_range_codRestrict
 end Module.FiniteLength
 
 end
+end Stacks

@@ -61,13 +61,15 @@ statement free of auxiliary instances.
 * [Stacks Project, Tag 091R](https://stacks.math.columbia.edu/tag/091R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w z
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
@@ -172,3 +174,4 @@ end Lifting
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

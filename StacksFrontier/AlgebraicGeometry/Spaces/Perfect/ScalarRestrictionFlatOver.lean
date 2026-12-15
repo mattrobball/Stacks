@@ -32,6 +32,7 @@ scalars along `f⁻¹𝒪_Y ⟶ 𝒪_X`, is a flat sheaf of `f⁻¹𝒪_Y`-modul
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -39,13 +40,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The structure map `f⁻¹𝒪_Y ⟶ 𝒪_X` of sheaves of commutative rings on the small étale site of
@@ -180,7 +182,7 @@ theorem isFlatModuleStalk_scalarRestriction (G : Modules.{u, u} B S hS X.obj X.p
 restriction of scalars along `f⁻¹𝒪_Y ⟶ 𝒪_X`, is a flat sheaf of modules on the small étale site
 of `X` ringed by `f⁻¹𝒪_Y`. -/
 theorem isFlat_scalarRestriction_of_isFlatOver (G : Modules.{u, u} B S hS X.obj X.property)
-    [G.IsQuasicoherentOnSite] (hG : IsFlatOver B S hS X.property f.hom G) :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] (hG : IsFlatOver B S hS X.property f.hom G) :
     AlgebraicGeometry.SheafOfModules.IsFlat (O := (inverseImageRingedSite B S hS f).O)
       ((scalarRestriction B S hS f).obj G) := by
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint] at hG
@@ -192,3 +194,4 @@ theorem isFlat_scalarRestriction_of_isFlatOver (G : Modules.{u, u} B S hS X.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

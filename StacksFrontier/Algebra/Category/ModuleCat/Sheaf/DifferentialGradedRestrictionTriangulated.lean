@@ -38,11 +38,13 @@ categories inherits both properties along the localization functors.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A B : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (φ : A ⟶ B)
@@ -118,3 +120,4 @@ instance derivedRestriction_isTriangulated :
 end Derived
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

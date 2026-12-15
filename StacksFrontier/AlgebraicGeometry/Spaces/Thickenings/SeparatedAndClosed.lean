@@ -60,9 +60,10 @@ whose vertical arrows are closed immersions, the left one surjective.
 * [Stacks Project, Tag 03KN](https://stacks.math.columbia.edu/tag/03KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
@@ -190,9 +191,9 @@ theorem isSeparated_iff_isSeparated_of_isClosedImmersion_square
     (hi : IsClosedImmersion B S hS i) (hisurj : IsSurjective B S hS i)
     (hj : IsClosedImmersion B S hS j) (hw : a ≫ j = i ≫ b) :
     IsSeparated B S hS a ↔ IsSeparated B S hS b := by
-  have hXX : IsAlgebraicSpace B S hS (pullback a a) :=
+  have hXX : IsAlgebraicSpace B S hS (Limits.pullback a a) :=
     isAlgebraicSpace_pullback B S hS a a hX hX hY
-  have hX'X' : IsAlgebraicSpace B S hS (pullback b b) :=
+  have hX'X' : IsAlgebraicSpace B S hS (Limits.pullback b b) :=
     isAlgebraicSpace_pullback B S hS b b hX' hX' hY'
   refine ⟨fun ha ↦ (isSeparated_iff_universallyClosed_pullback_diagonal B S hS hX' hY' b).mpr ?_,
     fun hb ↦ isSeparated_of_comp B S hS a j
@@ -251,3 +252,4 @@ end Thickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

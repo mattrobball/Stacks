@@ -42,13 +42,14 @@ transport.
 * [Stacks Project, Tag 0GZJ](https://stacks.math.columbia.edu/tag/0GZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Koszul
 
 universe u
 
-open CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule
 
 variable {R : Type u} [CommRing R] {r : ℕ}
 
@@ -181,3 +182,4 @@ end Chain
 end Koszul
 
 end
+end Stacks

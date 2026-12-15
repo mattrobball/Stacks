@@ -56,17 +56,19 @@ morphism locally of finite type, cut out of `f_*` by properness of supports.
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Sheafification
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- Abelian sheafification is available on the chosen small étale site as soon as the
 coefficient universe is large enough for the site to be essentially small in it.
@@ -138,7 +140,7 @@ end Sheafification
 namespace SmallEtale
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0F6R.** The direct image with compact support `f_!` of a locally quasi-finite
 morphism, on abelian sheaves on the small étale sites: the sheafification of the finite-support
@@ -166,3 +168,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

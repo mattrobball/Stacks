@@ -29,11 +29,13 @@ bijections `Ob(𝒮_U)/≅ ≃ Mor_𝒞(U, X)` (Stacks 02Y3).
 
 @[expose] public section
 
-open Opposite CategoryTheory
+namespace Stacks
+open Opposite _root_.CategoryTheory
 
 universe u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{u₂} 𝒞] {𝒮 : Type u₂} [Category.{u₂} 𝒮] {𝒯 : Type u₂}
   [Category.{u₂} 𝒯]
@@ -43,10 +45,10 @@ isomorphic as soon as there are 1-morphisms `Φ`, `Ψ` over `𝒞` between them 
 inverse on objects. The two maps are `[x] ↦ [Φ x]` and `[z] ↦ [Ψ z]`
 (`CategoryTheory.Functor.isoClassMap`). -/
 noncomputable def isoClassPresheafIso {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} [p.IsFibered] [q.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
     {Φ : 𝒮 ⥤ 𝒯} (hΦ : Φ ⋙ q = p) {Ψ : 𝒯 ⥤ 𝒮} (hΨ : Ψ ⋙ p = q)
     (hΨΦ : ∀ x : 𝒮, Ψ.obj (Φ.obj x) = x) (hΦΨ : ∀ z : 𝒯, Φ.obj (Ψ.obj z) = z) :
-    p.isoClassPresheaf ≅ q.isoClassPresheaf where
+    (isoClassPresheaf p) ≅ (isoClassPresheaf q) where
   hom := isoClassMap (isFibredOneMorphism_of_isFiberedInGroupoids hq hΦ)
   inv := isoClassMap (isFibredOneMorphism_of_isFiberedInGroupoids hp hΨ)
   hom_inv_id := by
@@ -72,16 +74,17 @@ variable {𝒞 : Type u₁} [Category.{u₂} 𝒞] {𝒮 : Type u₂} [Category.
 `CategoryTheory.Functor.RepresentableBy`, is a representing object in the sense of Stacks 02Y3,
 with bijections the inverses of `homEquiv`. -/
 def isoClassRepresentableBy_of_representableBy {p : 𝒮 ⥤ 𝒞} [p.IsFibered] {X : 𝒞}
-    (h : p.isoClassPresheaf.RepresentableBy X) : IsoClassRepresentableBy p X where
+    (h : (CategoryTheory.Functor.isoClassPresheaf p).RepresentableBy X) : IsoClassRepresentableBy p X where
   equiv U := (h.homEquiv (X := U)).symm
   naturality {U V} f x y hpb := by
     obtain ⟨φ, hφ, hsc⟩ := hpb
-    have hy : Functor.isoClassMk p y = p.isoClassPresheaf.map f.op (Functor.isoClassMk p x) := by
-      rw [Functor.isoClassPresheaf_map_isoClassMk]
-      exact Functor.isoClassMk_eq_pullbackFiber_of_isCartesian f x y φ hφ inferInstance
-    have hcomp : h.homEquiv (f ≫ h.homEquiv.symm (Functor.isoClassMk p x))
-        = p.isoClassPresheaf.map f.op (Functor.isoClassMk p x) := by
+    have hy : CategoryTheory.Functor.isoClassMk p y = (CategoryTheory.Functor.isoClassPresheaf p).map f.op (CategoryTheory.Functor.isoClassMk p x) := by
+      rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
+      exact CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian f x y φ hφ inferInstance
+    have hcomp : h.homEquiv (f ≫ h.homEquiv.symm (CategoryTheory.Functor.isoClassMk p x))
+        = (CategoryTheory.Functor.isoClassPresheaf p).map f.op (CategoryTheory.Functor.isoClassMk p x) := by
       rw [h.homEquiv_comp, Equiv.apply_symm_apply]
     exact (Equiv.symm_apply_eq _).2 (hy.trans hcomp.symm)
 
 end StacksRepresentableCFG
+end Stacks

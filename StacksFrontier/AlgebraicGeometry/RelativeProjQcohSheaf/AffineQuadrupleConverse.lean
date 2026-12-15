@@ -110,7 +110,7 @@ carries an attribute claiming the composite, the bijection, or the representabil
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.CoherentMulSections
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (pullbackTwist)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (IsCompatible psiSection unitorPow)

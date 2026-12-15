@@ -56,6 +56,7 @@ for the concrete inverse image is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
@@ -172,3 +173,4 @@ theorem homEquiv_pullback_pushforward
         (G ⟶ (SheafOfModules.pushforward.{u} (adjunctionUnit f O)).obj F)) :=
   ⟨homEquivPullbackPushforward f O G F⟩
 
+end Stacks

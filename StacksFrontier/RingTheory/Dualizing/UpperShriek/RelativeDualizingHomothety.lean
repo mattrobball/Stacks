@@ -17,9 +17,10 @@ represented by a bounded below complex `J` of injective `A`-modules whose scalar
   injective representative whose scalar homothety is a quasi-isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,3 +72,4 @@ theorem upperShriekFunctor_unit_exists_quasiIso_homothety [IsNoetherianRing R]
 end Dualizing
 
 end
+end Stacks

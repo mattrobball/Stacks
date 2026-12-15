@@ -69,7 +69,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
 /-- Transport of a degreewise family along an equality of degrees acts on local sections as the
 corresponding transport of types. -/
 private theorem eqToHom_val_app_eq_mp
-    (Y : ℤ → SheafOfModules.{w} (toRingCat J Osharp)) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
+    (Y : ℤ → SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
     (y : (Y i).val.obj U) :
     (eqToHom (congrArg Y h)).val.app U y =
       Eq.mp (congrArg (fun k : ℤ => ((Y k).val.obj U : Type w)) h) y := by
@@ -108,7 +108,7 @@ private theorem map_app_comp_eq_id {D E K : Type*} [Category D] [Category E] [Ca
     (G.map a).app P ≫ (G.map b).app P = 𝟙 ((G.obj X).obj P) := by
   rw [← NatTrans.comp_app, ← G.map_comp, h, G.map_id, NatTrans.id_app]
 
-variable {F : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (B : SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- Multiplication by the degree-one generator of a tensor algebra, read through the canonical
@@ -190,12 +190,12 @@ public theorem isIso_generatorMul_tensorGenerator (m : ℕ) :
       (B.tensorPieceIso (m + 2)) (eqToHom (congrArg B.tensor.piece hc.symm)))
       (Eq.trans (eqToHom_trans _ _) (eqToHom_refl _ _))
 
-variable {A' : SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A' : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Multiplication by a degree-one generator commutes with a homomorphism of graded
 algebras. -/
-public theorem generatorMul_comp_app {M : SheafOfModules.{w} (toRingCat J Osharp)}
-    {A : SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp)}
+public theorem generatorMul_comp_app {M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {A : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (g : SheafOfModules.GradedAlgebra.Hom A A') (ι : M ⟶ A.piece 1) (k : ℤ) :
     SheafOfModules.GradedAlgebra.generatorMul ι k ≫ g.app (1 + k) =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj M).map (g.app k) ≫
@@ -219,7 +219,7 @@ public theorem generatorMul_comp_app {M : SheafOfModules.{w} (toRingCat J Osharp
 
 /-- Multiplication by a degree-one generator is the generator tensored into the graded
 multiplication. -/
-public theorem generatorMul_eq {M : SheafOfModules.{w} (toRingCat J Osharp)}
+public theorem generatorMul_eq {M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (ι : M ⟶ A'.piece 1) (k : ℤ) :
     SheafOfModules.GradedAlgebra.generatorMul ι k =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).map ι).app (A'.piece k) ≫
@@ -262,7 +262,7 @@ private theorem isIso_bifunctorMapSnd
 
 /-- Multiplication by an invertible degree-one generator is an isomorphism whenever the graded
 multiplication in that bidegree is. -/
-private theorem isIso_generatorMul {M : SheafOfModules.{w} (toRingCat J Osharp)}
+private theorem isIso_generatorMul {M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (ι : M ⟶ A'.piece 1) [hι : IsIso ι] (k : ℤ)
     [hmul : IsIso (SheafOfModules.GradedAlgebra.mulSheaf A' 1 k)] :
     IsIso (SheafOfModules.GradedAlgebra.generatorMul ι k) := by
@@ -312,7 +312,7 @@ end Abstract
 
 section Relative
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists

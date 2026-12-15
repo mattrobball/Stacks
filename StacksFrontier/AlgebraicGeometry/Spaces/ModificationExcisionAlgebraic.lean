@@ -31,15 +31,17 @@ the proof of Stacks 0BGY.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Algebraicity of a sheaf over an algebraic space is detected on a finite Zariski covering
 of that space.** Let `W` be an algebraic space over `S`, let `g : N ⟶ W` be a morphism from an
@@ -50,7 +52,7 @@ theorem isAlgebraicSpace_of_isZariskiCover_pullback
     (hN : Presheaf.IsSheaf (BigFppfOver.topology B S hS) N)
     {ι : Type u} [Finite ι] (Ufam : ι → Subfunctor W)
     (hcov : IsZariskiCover B S hS ι Ufam)
-    (halg : ∀ i, IsAlgebraicSpace B S hS (pullback g (Ufam i).ι)) :
+    (halg : ∀ i, IsAlgebraicSpace B S hS (Limits.pullback g (Ufam i).ι)) :
     IsAlgebraicSpace B S hS N := by
   classical
   have _ : EssentiallySmall.{u} (BigFppfOver B S hS) := essentiallySmall_bigFppfOver B S hS
@@ -60,9 +62,9 @@ theorem isAlgebraicSpace_of_isZariskiCover_pullback
   have _ : HasColimitsOfShape (Discrete ι) (Sheaf (BigFppfOver.topology B S hS) (Type u)) :=
     CategoryTheory.Limits.hasColimitsOfShape_discrete _ ι
   set Fs : ι → Sheaf (BigFppfOver.topology B S hS) (Type u) :=
-    fun i ↦ ⟨pullback g (Ufam i).ι, (halg i).isSheaf⟩
+    fun i ↦ ⟨Limits.pullback g (Ufam i).ι, (halg i).isSheaf⟩
   set gsh : (∐ Fs) ⟶ (⟨N, hN⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) :=
-    Sigma.desc fun i ↦ ObjectProperty.homMk (pullback.fst g (Ufam i).ι)
+    Limits.Sigma.desc fun i ↦ ObjectProperty.homMk (pullback.fst g (Ufam i).ι)
   have hιdesc : ∀ i, (Sigma.ι Fs i).hom ≫ gsh.hom = pullback.fst g (Ufam i).ι := fun i ↦
     Sheaf.hom_ext_iff.mp (Sigma.ι_comp_desc (fun i ↦ ObjectProperty.homMk
       (pullback.fst g (Ufam i).ι) :
@@ -72,11 +74,11 @@ theorem isAlgebraicSpace_of_isZariskiCover_pullback
     refine ⟨fun {X} s ↦ ?_⟩
     refine (BigFppfOver.topology B S hS).superset_covering ?_
       (Presheaf.imageSieve_mem (BigFppfOver.topology B S hS)
-        (Sigma.desc fun i ↦ (Ufam i).ι) (g.app (op X) s))
+        (Limits.Sigma.desc fun i ↦ (Ufam i).ι) (g.app (op X) s))
     rintro Z φ ⟨t, ht⟩
     obtain ⟨⟨i⟩, t', rfl⟩ :=
       FunctorToTypes.jointly_surjective' (Discrete.functor fun i ↦ (Ufam i).toFunctor) (op Z) t
-    have hdesc : Sigma.ι (fun j ↦ (Ufam j).toFunctor) i ≫ (Sigma.desc fun j ↦ (Ufam j).ι) =
+    have hdesc : Sigma.ι (fun j ↦ (Ufam j).toFunctor) i ≫ (Limits.Sigma.desc fun j ↦ (Ufam j).ι) =
         (Ufam i).ι := Sigma.ι_comp_desc _ i
     have htt : (Ufam i).ι.app (op Z) t' = g.app (op Z) (N.map φ.op s) := by
       rw [NatTrans.naturality_apply g φ.op s, ← ht, ← hdesc]
@@ -89,13 +91,13 @@ theorem isAlgebraicSpace_of_isZariskiCover_pullback
     refine ⟨yonedaEquiv (pullback.lift _ _ hcomm ≫ (Sigma.ι Fs i).hom), ?_⟩
     rw [← yonedaEquiv_comp, Category.assoc, hιdesc i, pullback.lift_fst,
       Equiv.apply_symm_apply]
-  refine _root_.AlgebraicGeometry.isAlgebraicSpace_of_open_cover B S hS N hN ι Fs
+  refine isAlgebraicSpace_of_open_cover B S hS N hN ι Fs
     (fun i ↦ halg i) (∐ Fs) (Sigma.ι Fs) (coproductIsCoproduct Fs) gsh.hom (fun i ↦ ?_) hlocsurj
-    (isAlgebraicSpace_finiteCoproduct B S hS (fun i ↦ pullback g (Ufam i).ι) halg
+    (isAlgebraicSpace_finiteCoproduct B S hS (fun i ↦ Limits.pullback g (Ufam i).ι) halg
       (∐ Fs) (Sigma.ι Fs) (coproductIsCoproduct Fs))
   rw [hιdesc i]
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -125,11 +127,11 @@ theorem isAlgebraicSpace_of_isIso_pullback_snd_of_isAlgebraicSpace_pullback
   have hqI' : q ≫ I.ι = a ≫ f := hqI
   have hIalg : IsAlgebraicSpace B S hS I.toFunctor := hIopen.1
   have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  have hgf : IsAlgebraicSpace B S hS (pullback g f) := isAlgebraicSpace_of_iso B S hS e.symm hY
-  have hNU : IsAlgebraicSpace B S hS (pullback g (a ≫ f)) :=
+  have hgf : IsAlgebraicSpace B S hS (Limits.pullback g f) := isAlgebraicSpace_of_iso B S hS e.symm hY
+  have hNU : IsAlgebraicSpace B S hS (Limits.pullback g (a ≫ f)) :=
     isAlgebraicSpace_of_iso B S hS (pullbackLeftPullbackSndIso g f a)
       (isAlgebraicSpace_pullback B S hS (pullback.snd g f) a hgf hUalg hV)
-  have hX : IsAlgebraicSpace B S hS (pullback (pullback.snd g I.ι) q) :=
+  have hX : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd g I.ι) q) :=
     isAlgebraicSpace_of_iso B S hS
       ((pullbackLeftPullbackSndIso g I.ι q).trans (pullback.congrHom rfl hqI')).symm hNU
   have hqrep : IsRepresentableByAlgebraicSpaces B S hS q :=
@@ -143,13 +145,13 @@ theorem isAlgebraicSpace_of_isIso_pullback_snd_of_isAlgebraicSpace_pullback
     (IsPullback.of_hasPullback (pullback.snd g I.ι) q).flip
   have _ : (etaleMorphisms B S hS).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hPI : IsAlgebraicSpace B S hS (pullback g I.ι) :=
+  have hPI : IsAlgebraicSpace B S hS (Limits.pullback g I.ι) :=
     isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces_surjective_etale
-      (Presheaf.isSheaf_pullback _ g I.ι hN hIalg.isSheaf hW.isSheaf) hX _
+      (CategoryTheory.Presheaf.isSheaf_pullback _ g I.ι hN hIalg.isSheaf hW.isSheaf) hX _
       (IsRepresentableByAlgebraicSpaces.of_isPullback hsq hqrep)
       (HasProperty.of_isPullback hsq hqrep hqS) (HasProperty.of_isPullback hsq hqrep hqE)
   have _ := hNW₀
-  have hPW₀ : IsAlgebraicSpace B S hS (pullback g (openComplement B S hS T).ι) :=
+  have hPW₀ : IsAlgebraicSpace B S hS (Limits.pullback g (openComplement B S hS T).ι) :=
     isAlgebraicSpace_of_iso B S hS
       (asIso (pullback.snd g (openComplement B S hS T).ι)).symm
       (isOpenSubspace_openComplement B S hS hW T hT).1
@@ -162,3 +164,4 @@ theorem isAlgebraicSpace_of_isIso_pullback_snd_of_isAlgebraicSpace_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

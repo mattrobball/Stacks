@@ -59,7 +59,7 @@ theorem isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen
     IsLocalization (nonZeroDivisors Γ(X, U))
       ((X.presheaf.totalQuotientPresheaf).obj (Opposite.op U)) := by
   let S := X.presheaf.submonoidPresheafOfStalk (fun x ↦ nonZeroDivisors (X.presheaf.stalk x))
-  have hS := submonoidPresheafOfStalk_obj_eq_nonZeroDivisors X U hU
+  have hS := AlgebraicGeometry.submonoidPresheafOfStalk_obj_eq_nonZeroDivisors X U hU
   let Astd : Algebra Γ(X, U) (S.localizationPresheaf.obj (Opposite.op U)) := inferInstance
   have hAlg : (X.presheaf.toTotalQuotientPresheaf.app (Opposite.op U)).hom.toAlgebra = Astd :=
     Algebra.algebra_ext _ _ fun _ ↦ rfl
@@ -75,7 +75,7 @@ theorem isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen
 /-- On a reduced scheme whose quasi-compact opens have finitely many
 irreducible components, the germs of regular sections at a point are exactly the
 nonzerodivisors of the local ring there. -/
-theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     (⨆ (U : Opens X) (hx : x ∈ U),
@@ -83,33 +83,33 @@ theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [Is
         (fun y ↦ nonZeroDivisors (X.presheaf.stalk y))).obj (Opposite.op U)).map
           (X.presheaf.germ U x hx).hom) =
       nonZeroDivisors (X.presheaf.stalk x) :=
-  regularSectionGerms_eq_nonZeroDivisors_of_weaklyAssociatedPoints_subset_genericPoints X
-    (le_of_eq (weaklyAssociatedPointsOfScheme_eq_genericPoints X)) hfinite x
+  AlgebraicGeometry.regularSectionGerms_eq_nonZeroDivisors_of_weaklyAssociatedPoints_subset_genericPoints X
+    (le_of_eq (AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints X)) hfinite x
 
 /-- On a reduced scheme whose quasi-compact opens have finitely many
 irreducible components, the stalk of the presheaf of meromorphic functions at a point is the
 total quotient ring of the local ring there. -/
-theorem stalk_totalQuotientPresheaf_isFractionRing_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem stalk_totalQuotientPresheaf_isFractionRing_of_isReduced (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     letI : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
         X.presheaf.toTotalQuotientPresheaf).hom.toAlgebra
     IsFractionRing (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
-  stalk_totalQuotientPresheaf_isFractionRing_of_weaklyAssociatedPoints_subset_genericPoints X
-    (le_of_eq (weaklyAssociatedPointsOfScheme_eq_genericPoints X)) hfinite x
+  AlgebraicGeometry.stalk_totalQuotientPresheaf_isFractionRing_of_weaklyAssociatedPoints_subset_genericPoints X
+    (le_of_eq (AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints X)) hfinite x
 
 /-- The regular germs of the structure sheaf of a reduced scheme whose quasi-compact opens have
 finitely many irreducible components are the nonzerodivisors of the local ring. -/
 @[ega "IV 20.1.3" "special case"]
-theorem regularGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem regularGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     regularGerms X.sheaf x = nonZeroDivisors (X.sheaf.presheaf.stalk x) :=
   regularSectionGerms_eq_nonZeroDivisors_of_isReduced X hfinite x
 
 /-- Every open subscheme of an integral scheme has finitely many irreducible components. -/
-theorem finite_irreducibleComponents_opens (X : Scheme.{u}) [IsIntegral X] (U : X.Opens) :
+theorem finite_irreducibleComponents_opens (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (U : X.Opens) :
     (irreducibleComponents U).Finite := by
   rcases isEmpty_or_nonempty U with h | h
   · exact Set.toFinite _
@@ -118,7 +118,7 @@ theorem finite_irreducibleComponents_opens (X : Scheme.{u}) [IsIntegral X] (U : 
 /-- On an integral scheme the regular germs at a point are the nonzerodivisors of the local
 ring. -/
 @[ega "IV 20.1.3" "special case"]
-theorem regularGerms_eq_nonZeroDivisors_of_isIntegral (X : Scheme.{u}) [IsIntegral X] (x : X) :
+theorem regularGerms_eq_nonZeroDivisors_of_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (x : X) :
     regularGerms X.sheaf x = nonZeroDivisors (X.sheaf.presheaf.stalk x) :=
   regularGerms_eq_nonZeroDivisors_of_isReduced X
     (fun U _ ↦ finite_irreducibleComponents_opens X U) x

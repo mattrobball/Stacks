@@ -42,38 +42,40 @@ the punctured spectrum.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-theoretic closure of an open, over that open -/
 
 /-- **The closed subscheme cut out by the kernel of the inclusion of an open `W` is `W` again
 over `W`.** -/
-theorem isIso_ker_subschemeι_morphismRestrict {T : Scheme.{u}} (W : T.Opens) :
+theorem isIso_ker_subschemeι_morphismRestrict {T : AlgebraicGeometry.Scheme.{u}} (W : T.Opens) :
     IsIso (W.ι.ker.subschemeι ∣_ W) := by
   set ι := W.ι.ker.subschemeι with hι
   have hrange : Set.range W.ι.toImage ⊆ Set.range (ι ⁻¹ᵁ W).ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change ι (W.ι.toImage x) ∈ W
-    rw [← Scheme.Hom.comp_apply, hι, Scheme.Hom.toImage_imageι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hι, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact x.property
-  let t : W.toScheme ⟶ (ι ⁻¹ᵁ W).toScheme := IsOpenImmersion.lift (ι ⁻¹ᵁ W).ι W.ι.toImage hrange
-  have ht : t ≫ (ι ⁻¹ᵁ W).ι = W.ι.toImage := IsOpenImmersion.lift_fac _ _ _
+  let t : W.toScheme ⟶ (ι ⁻¹ᵁ W).toScheme := AlgebraicGeometry.IsOpenImmersion.lift (ι ⁻¹ᵁ W).ι W.ι.toImage hrange
+  have ht : t ≫ (ι ⁻¹ᵁ W).ι = W.ι.toImage := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have h₁ : t ≫ (ι ∣_ W) = 𝟙 _ := by
-    rw [← cancel_mono W.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc, ht, hι,
-      Scheme.Hom.toImage_imageι, Category.id_comp]
+    rw [← cancel_mono W.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, ht, hι,
+      AlgebraicGeometry.Scheme.Hom.toImage_imageι, Category.id_comp]
   have h₂ : (ι ∣_ W) ≫ t = 𝟙 _ := by
     rw [← cancel_mono ((ι ⁻¹ᵁ W).ι ≫ ι), Category.assoc, ← Category.assoc t, ht, hι,
-      Scheme.Hom.toImage_imageι, Category.id_comp, ← hι, morphismRestrict_ι]
+      AlgebraicGeometry.Scheme.Hom.toImage_imageι, Category.id_comp, ← hι, AlgebraicGeometry.morphismRestrict_ι]
   exact ⟨t, h₂, h₁⟩
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Over the complement of the exceptional divisor the strict transform is an isomorphism.**
 If `f` is an isomorphism over `U` and the inverse image of `U` in the blowup of `S` in `K` is the
@@ -90,17 +92,17 @@ theorem isIso_strictTransformToBlowUp_morphismRestrict_of_exceptionalComplement_
     exact isIso_ker_subschemeι_morphismRestrict _
   have h₂ : IsIso (pullback.snd f (blowUpToBase K) ∣_ (exceptionalIdeal K).support.compl) := by
     rw [hUK]
-    have h := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f (blowUpToBase K))
+    have h := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f (blowUpToBase K))
       (US := U) (UT := blowUpToBase K ⁻¹ᵁ U) (UX := f ⁻¹ᵁ U) le_rfl le_rfl
       (UY := pullback.snd f (blowUpToBase K) ⁻¹ᵁ (blowUpToBase K ⁻¹ᵁ U)) (by
-        rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition,
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition,
           inf_idem])
     have hU' : IsIso (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
-      rw [Scheme.Hom.resLE_eq_morphismRestrict]
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       infer_instance
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using
-      (MorphismProperty.isomorphisms Scheme).of_isPullback h hU'
-  rw [strictTransformToBlowUp, morphismRestrict_comp]
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+      (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).of_isPullback h hU'
+  rw [strictTransformToBlowUp, AlgebraicGeometry.morphismRestrict_comp]
   exact IsIso.comp_isIso' h₁ h₂
 
 /-! ### Dominating admissible blowups -/
@@ -109,9 +111,9 @@ theorem isIso_strictTransformToBlowUp_morphismRestrict_of_exceptionalComplement_
 quasi-separated scheme, which is an isomorphism over a quasi-compact open `U`, is dominated by a
 `U`-admissible blowup. -/
 theorem exists_isAdmissibleBlowup_dominating_of_locallyOfFinitePresentation [CompactSpace S]
-    [QuasiSeparatedSpace S] (f : X ⟶ S) [IsProper f] [LocallyOfFinitePresentation f]
+    [QuasiSeparatedSpace S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (U : S.Opens) (hU : IsCompact (U : Set S)) [IsIso (f ∣_ U)] :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∃ g : S' ⟶ X, g ≫ f = b :=
   exists_isAdmissibleBlowup_dominating_of_isCompact f U hU
     (strictTransformOpenImmersion_of_isIso_morphismRestrict f U hU)
@@ -128,7 +130,7 @@ because `S = Spec(A)` is Noetherian. -/
 theorem strictTransformOpenImmersion (V : VanishingSituation.{u}) :
     StrictTransformOpenImmersion V.f V.puncturedSpectrumOpen := by
   have : IsIso (V.f ∣_ V.puncturedSpectrumOpen) := V.isIso_morphismRestrict_puncturedSpectrumOpen
-  have : IsProper V.f := V.modification.isProper
+  have : AlgebraicGeometry.IsProper V.f := V.modification.isProper
   have hnoeth : NoetherianSpace V.base := inferInstanceAs (NoetherianSpace (PrimeSpectrum V.A))
   exact strictTransformOpenImmersion_of_isIso_morphismRestrict V.f V.puncturedSpectrumOpen
     (NoetherianSpace.isCompact _)
@@ -145,7 +147,7 @@ discussion that the special fibre has positive dimension is not needed. -/
 @[stacks 0B4M "the full statement in Situation 0AX8: the inputs 080Y and 081S of 081T are \
 proved, by `cartierBoundaryReduction` and `VanishingSituation.strictTransformOpenImmersion`"]
 theorem exists_isAdmissibleBlowup_dominating_of_noetherian (V : VanishingSituation.{u}) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ V.base),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ V.base),
       Stacks.Blowup.IsAdmissibleBlowup V.puncturedSpectrumOpen b ∧
         ∃ g : S' ⟶ V.X, g ≫ V.f = b := by
   have hnoeth : NoetherianSpace V.base := inferInstanceAs (NoetherianSpace (PrimeSpectrum V.A))
@@ -158,3 +160,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

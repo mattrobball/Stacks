@@ -55,8 +55,8 @@ theorem isFiniteLocallyFreeOfRank_X₁_of_shortExact {X : Scheme.{u}} (S : Short
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ (a - c) := by
   choose U hx r hr using fun x : X ↦
     Stacks.ProjectiveBundleSplitting.exists_isFiniteLocallyFreeOfRank_restrict S.X₁ h₁ x
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₁ (a - c)).mp ?_
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₁ (a - c)).mp ?_
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
   · refine eq_top_iff.mpr fun y _ ↦ ?_
     rw [TopologicalSpace.Opens.mem_iSup]
     exact ⟨y, hx y⟩
@@ -65,15 +65,15 @@ theorem isFiniteLocallyFreeOfRank_X₁_of_shortExact {X : Scheme.{u}} (S : Short
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.map G).X₁
         (r x) := hr x
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.map G).X₂ a :=
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-        (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₂ a).mpr h₂).restrict (U x).ι)
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+        (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₂ a).mpr h₂).restrict (U x).ι)
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.map G).X₃ c :=
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-        (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₃ c).mpr h₃).restrict (U x).ι)
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+        (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff S.X₃ c).mpr h₃).restrict (U x).ι)
     have h := AlgebraicGeometry.SheafOfModules.rank_add_of_shortExact (S.map G) hS' (r x) a c
       (⟨x, hx x⟩ : (U x).toScheme)
     have hrx : r x = a - c := by omega
-    exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hrx ▸ hr x)
+    exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hrx ▸ hr x)
 
 /-- **The conormal sheaf of an immersion of smooth schemes has rank `d - e`.** For an immersion
 `i : Z ⟶ X` over `p : X ⟶ S` with `p` smooth of relative dimension `d` and `i ≫ p` smooth of
@@ -110,15 +110,15 @@ immersion of smooth equidimensional schemes of dimensions `e` and `d` has conorm
 constant rank the codimension `d - e`. -/
 theorem isFiniteLocallyFreeOfRank_conormalSheaf_of_relativeDimension {Z X S : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S) [Smooth p] [Smooth (i ≫ p)] (d e : ℕ)
-    (hp : RelativeDimension p d) (hZ : RelativeDimension (i ≫ p) e) :
+    (hp : AlgebraicGeometry.RelativeDimension p d) (hZ : AlgebraicGeometry.RelativeDimension (i ≫ p) e) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := Z.ringCatSheaf)
       (conormalSheaf i : Z.Modules) (d - e) := by
   have : SmoothOfRelativeDimension d p :=
     Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq p d
-      ((relativeDimension_iff_forall_topologicalKrullDimAt p d).mp hp)
+      ((AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt p d).mp hp)
   have : SmoothOfRelativeDimension e (i ≫ p) :=
     Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq (i ≫ p) e
-      ((relativeDimension_iff_forall_topologicalKrullDimAt (i ≫ p) e).mp hZ)
+      ((AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt (i ≫ p) e).mp hZ)
   exact isFiniteLocallyFreeOfRank_conormalSheaf_of_smoothOfRelativeDimension i p d e
 
 end Stacks.Conormal

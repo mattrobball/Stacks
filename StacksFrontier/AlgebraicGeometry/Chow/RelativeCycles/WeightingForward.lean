@@ -59,9 +59,9 @@ theorem isWeighting_relativeCycleWeight_of_dvr_case {X S : Scheme.{u}} (f : X �
     (hdvr : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
       {W : Scheme.{u}} (p : W ⟶ Spec (.of R)) [LocallyOfFiniteType p] [LocallyQuasiFinite p]
       [QuasiCompact p] (γ : FamilyOfCycles p 0), IsRelativeCycle p 0 γ →
-      IsWeighting p (relativeCycleWeight p γ)) :
-    IsWeighting f (relativeCycleWeight f α) := by
-  refine isWeighting_of_forall_isFinite_over_isDiscreteValuationRing f _ ?_
+      AlgebraicGeometry.IsWeighting p (relativeCycleWeight p γ)) :
+    AlgebraicGeometry.IsWeighting f (relativeCycleWeight f α) := by
+  refine AlgebraicGeometry.isWeighting_of_forall_isFinite_over_isDiscreteValuationRing f _ ?_
   intro R _ _ _ c W ι hι hfinite
   have := hι
   have := hfinite
@@ -73,7 +73,7 @@ theorem isWeighting_relativeCycleWeight_of_dvr_case {X S : Scheme.{u}} (f : X �
     (fun s ↦ fiberCycleRestrict f' (ι ≫ f') ι rfl s 0 (α' s)) with hγdef
   have hγrel : IsRelativeCycle (ι ≫ f') 0 γ :=
     isRelativeCycle_fiberCycleRestrict f' (ι ≫ f') ι rfl 0 hα'rel
-  have hwγ : IsWeighting (ι ≫ f') (relativeCycleWeight (ι ≫ f') γ) :=
+  have hwγ : AlgebraicGeometry.IsWeighting (ι ≫ f') (relativeCycleWeight (ι ≫ f') γ) :=
     hdvr R (ι ≫ f') γ hγrel
   have hfun : relativeCycleWeight (ι ≫ f') γ =
       relativeCycleWeight f α ∘ pullback.fst f c ∘ ι := by

@@ -32,15 +32,17 @@ source of `f` where `f` is quasi-finite.
 * [Stacks Project, Tag 0ABM](https://stacks.math.columbia.edu/tag/0ABM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-finiteness at a point is relative dimension zero -/
 
@@ -53,7 +55,7 @@ theorem isQuasiFiniteAt_iff_hasRelativeDimensionAt_zero
     IsQuasiFiniteAt B S hS f x ↔ HasRelativeDimensionAt 0 B S hS f x := by
   constructor
   · rintro ⟨U, hU, x', rfl, hqf⟩
-    have hι : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hι : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf U.ι :=
       presheaf_etale_of_isOpenImmersion B S hS hU.2
     refine (hasRelativeDimensionAt_comp_iff B S hS 0 U.ι f hι hU.1 hY x').mp ?_
@@ -120,3 +122,4 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

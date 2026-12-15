@@ -62,13 +62,15 @@ on points.
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -81,14 +83,14 @@ The relative properties of **Stacks 03YK** are stated at the fppf precoverage an
 at the target as an instance argument, so this is what instance search needs in order to state
 them for this property; the content is the fpqc statement
 `AlgebraicGeometry.Space.universallyOpen_isLocalAtTarget_fpqc`. -/
-instance universallyOpen_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance universallyOpen_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (universallyOpenMorphismProperty B S hS).IsLocalAtTarget
       (Topology.fppf.precoverage.{u, u} B S hS) :=
   (universallyOpen_isLocalAtTarget_fpqc.{u, u} B S hS).of_le
     (fppfPrecoverage_le_fpqcPrecoverage.{u, u} B S hS)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -157,9 +159,9 @@ theorem exists_isSurjective_comp_pullback_fst
     (hT : IsAlgebraicSpace B S hS T) (f : X ⟶ Y) (q : Y ⟶ T)
     (hf : IsSurjective B S hS f) {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (k : W ⟶ T) :
-    ∃ r : pullback k (f ≫ q) ⟶ pullback k q,
+    ∃ r : Limits.pullback k (f ≫ q) ⟶ Limits.pullback k q,
       r ≫ pullback.fst k q = pullback.fst k (f ≫ q) ∧ IsSurjective B S hS r := by
-  set r : pullback k (f ≫ q) ⟶ pullback k q :=
+  set r : Limits.pullback k (f ≫ q) ⟶ Limits.pullback k q :=
     pullback.lift (pullback.fst k (f ≫ q)) (pullback.snd k (f ≫ q) ≫ f)
       (by rw [Category.assoc, pullback.condition])
   have hrfst : r ≫ pullback.fst k q = pullback.fst k (f ≫ q) := pullback.lift_fst _ _ _
@@ -168,8 +170,8 @@ theorem exists_isSurjective_comp_pullback_fst
       (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback k q)
   refine ⟨r, hrfst, ?_⟩
   let Rₐ : AlgebraicSpaces B S hS :=
-    ⟨pullback k (f ≫ q), isAlgebraicSpace_pullback B S hS k (f ≫ q) hW hX hT⟩
-  let Pₐ : AlgebraicSpaces B S hS := ⟨pullback k q, isAlgebraicSpace_pullback B S hS k q hW hY hT⟩
+    ⟨Limits.pullback k (f ≫ q), isAlgebraicSpace_pullback B S hS k (f ≫ q) hW hX hT⟩
+  let Pₐ : AlgebraicSpaces B S hS := ⟨Limits.pullback k q, isAlgebraicSpace_pullback B S hS k q hW hY hT⟩
   let Xₐ : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let Yₐ : AlgebraicSpaces B S hS := ⟨Y, hY⟩
   have hA : IsPullback
@@ -200,7 +202,7 @@ theorem universallyOpen_of_isSurjective_comp
   obtain ⟨r, hrfst, hrsurj⟩ :=
     exists_isSurjective_comp_pullback_fst B S hS hX hY hT f q hf hW k
   refine IsOpenMap.of_comp (continuous_pointsMap B S hS r) hrsurj ?_
-  have hgoal : IsOpenMap (pointsMap B S hS (pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
+  have hgoal : IsOpenMap (pointsMap B S hS (Limits.pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
     rw [hrfst]
     exact hfq W hW k
   rwa [pointsMap_comp] at hgoal
@@ -210,3 +212,4 @@ end Cancel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

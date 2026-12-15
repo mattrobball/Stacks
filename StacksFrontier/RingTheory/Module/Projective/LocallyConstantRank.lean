@@ -78,7 +78,7 @@ The last step is the implication (7) ⇒ (1) ⇒ (2) of Lemma 00NX, spelled out 
 
 namespace Stacks.FiniteProjective.ConstantFibreRank
 
-open Module PrimeSpectrum TensorProduct
+open _root_.Module PrimeSpectrum TensorProduct
 
 
 
@@ -403,7 +403,7 @@ in the list of characterizations of finite projective modules. -/
   sga "6 III 5.6" "affine, E = M in deg 0",
   sga "6 I 6.0" "special case",
   sga "6 III 5.4.1" "special case"]
-public theorem Module.projective_iff_isLocallyConstant_finrank_fiber (R : Type u) [CommRing R]
+public theorem _root_.Stacks.Module.projective_iff_isLocallyConstant_finrank_fiber (R : Type u) [CommRing R]
     [IsReduced R] (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] :
     Module.Projective R M ↔
       IsLocallyConstant fun p : PrimeSpectrum R ↦

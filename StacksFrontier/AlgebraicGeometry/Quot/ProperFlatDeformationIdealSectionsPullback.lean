@@ -43,21 +43,23 @@ the kernel unfold the module categories. Likewise the identifications are unfold
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Range
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 variable {X : AlgebraicSpaces B S hS} (q : X ⟶ schemeSpace T)
 
@@ -116,7 +118,7 @@ def conormalModuleRangeSchemeBaseIso :
         (rangeConormalModule B S hS j hj) ≅
       (baseRingTensorModule B S hS (schemeSpace T) (baseRingHomOfMap (𝟙 (schemeSpace T)))).obj
         ((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
           (ModuleCat.of (baseRing B S hS T')
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))) :=
   conormalModuleRangeSchemeIso B S hS j hj hT' ≪≫
@@ -125,7 +127,7 @@ def conormalModuleRangeSchemeBaseIso :
         (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
       (baseRingHomOfMap_schemeSpaceMap B S hS j)) ≪≫
     baseRingTensorModuleExtendScalarsIso B S hS (schemeSpace T)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
       (baseRingHomOfMap (𝟙 (schemeSpace T)))
       (ModuleCat.of (baseRing B S hS T')
         (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))
@@ -142,7 +144,7 @@ theorem conormalModuleRangeSchemeBaseIso_inv_eq :
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
           (baseRingHomOfMap_schemeSpaceMap B S hS j)) ≪≫
         ((baseRingTensorModuleCompIso B S hS (schemeSpace T)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
           (baseRingHomOfMap (𝟙 (schemeSpace T)))).app _).symm).inv := rfl
 
 /-- The section `1 ⊗ (1 ⊗ c)` of `𝒪_T ⊗_R (R ⊗_{R'} I)` is the class of `c` in the conormal
@@ -151,7 +153,7 @@ theorem baseRingTensorSection_conormalModuleRangeSchemeBaseIso_inv
     (c : closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)) :
     baseRingTensorSection B S hS (schemeSpace T) (baseRingHomOfMap (𝟙 (schemeSpace T)))
       ((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
           (ModuleCat.of (baseRing B S hS T')
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
         (rangeConormalBaseElement B S hS j hj c) ≫
@@ -168,7 +170,7 @@ def conormalModuleRangeSchemeBasePullbackIso :
         (rangeConormalModule B S hS j hj) ≅
       (baseRingTensorModule B S hS X (baseRingHomOfMap q)).obj
         ((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
           (ModuleCat.of (baseRing B S hS T')
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))) :=
   ((modulePullbackCompIso B S hS q (rangeSchemeSpaceIso B S hS j hj).hom).app
@@ -176,7 +178,7 @@ def conormalModuleRangeSchemeBasePullbackIso :
     (modulePullback B S hS q).mapIso (conormalModuleRangeSchemeBaseIso B S hS j hj hT') ≪≫
     (baseRingTensorModulePullbackIso B S hS q).app
       ((ModuleCat.extendScalars.{u, u, u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
         (ModuleCat.of (baseRing B S hS T')
           (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
 
@@ -189,7 +191,7 @@ theorem conormalModuleRangeSchemeBasePullbackIso_inv_eq :
       (modulePullback B S hS q).mapIso (conormalModuleRangeSchemeBaseIso B S hS j hj hT') ≪≫
       (baseRingTensorModulePullbackIso B S hS q).app
       ((ModuleCat.extendScalars.{u, u, u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
         (ModuleCat.of (baseRing B S hS T')
           (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))).inv :=
   rfl
@@ -201,7 +203,7 @@ theorem baseRingTensorSection_conormalModuleRangeSchemeBasePullbackIso_inv
     (c : closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)) :
     baseRingTensorSection B S hS X (baseRingHomOfMap q)
       ((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
           (ModuleCat.of (baseRing B S hS T')
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
         (rangeConormalBaseElement B S hS j hj c) ≫
@@ -212,7 +214,7 @@ theorem baseRingTensorSection_conormalModuleRangeSchemeBasePullbackIso_inv
   have ht := baseRingTensorSection_conormalModuleRangeSchemeBaseIso_inv B S hS j hj hT' c
   have hσ := baseRingTensorSection_comp_pullbackIso_app_inv B S hS q
     ((ModuleCat.extendScalars.{u, u, u}
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
       (ModuleCat.of (baseRing B S hS T')
         (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
     (rangeConormalBaseElement B S hS j hj c)
@@ -234,14 +236,14 @@ theorem baseRingTensorSection_rangeConormalBaseModule_comp
     {Q : Modules.{u, u} B S hS X.obj X.property}
     (f : (baseRingTensorModule B S hS X (baseRingHomOfMap q)).obj
       ((ModuleCat.extendScalars.{u, u, u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
         (ModuleCat.of (baseRing B S hS T')
           (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))) ⟶ Q) :
     baseRingTensorSection B S hS X (baseRingHomOfMap q) (rangeConormalBaseModule B S hS j hj) m ≫
         f =
       baseRingTensorSection B S hS X (baseRingHomOfMap q)
         ((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
           (ModuleCat.of (baseRing B S hS T')
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))) m ≫ f :=
   rfl
@@ -265,3 +267,4 @@ end Range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

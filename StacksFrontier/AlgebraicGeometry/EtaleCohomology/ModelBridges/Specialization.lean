@@ -52,43 +52,43 @@ universe u r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (s : GeometricPoint S)
-  (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S)
+  (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- **The two specialization maps of an abelian étale sheaf agree.** For an abelian sheaf `F`
 on Mathlib's small étale site of `S`, the specialization map on stalks (Tag 040R) of its
 restriction to the small étale site of Tag 021B is the specialization map on stalks of `F`, under
 the identifications `AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb` at `s` and at the
 specialized point. -/
-theorem specializationMapOnStalks_comp_etaleStalkIsoSmallEtaleStalkAb_hom
+theorem _root_.Stacks.AlgebraicGeometry.specializationMapOnStalks_comp_etaleStalkIsoSmallEtaleStalkAb_hom
     (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    specializationMapOnStalks (GeometricSpecialization.ofPoint B S hS s t)
-        (((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F).obj ≫
-        (etaleStalkIsoSmallEtaleStalkAb B hS
-          (GeometricSpecialization.ofPoint B S hS s t).target F).hom =
-      (etaleStalkIsoSmallEtaleStalkAb B hS s F).hom ≫
-        (smallEtaleSpecializationStalkAb B S hS s t).app F := by
+    Stacks.AlgebraicGeometry.specializationMapOnStalks (Stacks.AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t)
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F).obj ≫
+        (Stacks.AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS
+          (Stacks.AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t).target F).hom =
+      (Stacks.AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS s F).hom ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t).app F := by
   refine colimit.hom_ext fun e => ?_
   obtain ⟨@⟨U, x⟩⟩ := e
-  let σ := GeometricSpecialization.ofPoint B S hS s t
+  let σ := Stacks.AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun k => k ≫ (etaleStalkIsoSmallEtaleStalkAb B hS σ.target F).hom)
-    (ι_comp_specializationMapOnStalks σ _ ⟨x⟩)).trans ?_
-  refine (ι_etaleStalkIsoSmallEtaleStalkAb_hom B hS σ.target F U
-    ((specializationFiberHom σ).app U x)).trans ?_
+  refine (congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS σ.target F).hom)
+    (Stacks.AlgebraicGeometry.ι_comp_specializationMapOnStalks σ _ ⟨x⟩)).trans ?_
+  refine (Stacks.AlgebraicGeometry.ι_etaleStalkIsoSmallEtaleStalkAb_hom B hS σ.target F U
+    ((Stacks.AlgebraicGeometry.specializationFiberHom σ).app U x)).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
-  refine Eq.trans ?_ (congrArg (fun k => k ≫ (smallEtaleSpecializationStalkAb B S hS s t).app F)
-    (ι_etaleStalkIsoSmallEtaleStalkAb_hom B hS s F U x).symm)
-  refine Eq.trans ?_ (smallEtaleSpecializationStalkAb_toPresheafFiber B S hS s t F _ _).symm
-  have hfac : strictHenselizationEtaleFactor B S hS s U x =
-      strictHenselizationNeighborhoodLift B S hS s ((SmallEtale.toEtaleSite B S hS).obj U)
+  refine Eq.trans ?_ (congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t).app F)
+    (Stacks.AlgebraicGeometry.ι_etaleStalkIsoSmallEtaleStalkAb_hom B hS s F U x).symm)
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb_toPresheafFiber B S hS s t F _ _).symm
+  have hfac : Stacks.AlgebraicGeometry.strictHenselizationEtaleFactor B S hS s U x =
+      Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj U)
         (Over.homMk x.val x.property) :=
-    strictHenselizationNeighborhoodLift_eq B S hS s ((SmallEtale.toEtaleSite B S hS).obj U)
-      (Over.homMk x.val x.property) _ (strictHenselizationEtaleFactor_comp B S hS s U x)
-      (geometricPointToStrictHenselization_comp_strictHenselizationEtaleFactor B S hS s U x)
+    Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_eq B S hS s ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj U)
+      (Over.homMk x.val x.property) _ (Stacks.AlgebraicGeometry.strictHenselizationEtaleFactor_comp B S hS s U x)
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_strictHenselizationEtaleFactor B S hS s U x)
   exact congrArg (fun w => (Scheme.pointSmallEtale (t.hom ≫
-    strictHenselizationToBase B S hS s)).toPresheafFiber ((SmallEtale.toEtaleSite B S hS).obj U)
+    Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)).toPresheafFiber ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj U)
       w F.obj) (Over.OverMorphism.ext (congrArg (fun r => t.hom ≫ r) hfac))
 
 end AlgebraicGeometry
@@ -99,8 +99,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (Λ : Type r) [Ring Λ] (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (Λ : Type r) [Ring Λ] (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+  (s : AlgebraicGeometry.GeometricPoint S) (t : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- **The two specialization maps of a sheaf of `Λ`-modules agree on underlying abelian
 groups.** For a sheaf `M` of `Λ`-modules on Mathlib's small étale site of `S`, the
@@ -112,46 +112,46 @@ at `s` and at the specialized point. -/
 theorem forget₂_map_specializationMapOnStalks_comp_etaleStalkForgetIso
     (M : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ)) :
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
-        (specializationMapOnStalks (GeometricSpecialization.ofPoint B S hS s t)
-          ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) ≫
+        (AlgebraicGeometry.specializationMapOnStalks (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t)
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) ≫
         (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS
-          (GeometricSpecialization.ofPoint B S hS s t).target M).hom =
+          (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t).target M).hom =
       (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS s M).hom ≫
-        (smallEtaleSpecializationStalkAb B S hS s t).app
+        (AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t).app
           ((sheafCompose S.smallEtaleTopology
             (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M) := by
-  let σ := GeometricSpecialization.ofPoint B S hS s t
-  let P := ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj
+  let σ := AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t
+  let P := ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj
   let Φ := forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}
   let M' := (sheafCompose S.smallEtaleTopology Φ).obj M
   refine (isColimitOfPreserves Φ (colimit.isColimit
-    ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙ P))).hom_ext fun e => ?_
+    ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op ⋙ P))).hom_ext fun e => ?_
   obtain ⟨@⟨U, x⟩⟩ := e
   change Φ.map (colimit.ι _ _) ≫ _ = Φ.map (colimit.ι _ _) ≫ _
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun k => k ≫ (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS σ.target M).hom)
     ((Φ.map_comp _ _).symm.trans (congrArg Φ.map
-      (ι_comp_specializationMapOnStalks σ P ⟨x⟩)))).trans ?_
+      (AlgebraicGeometry.ι_comp_specializationMapOnStalks σ P ⟨x⟩)))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun k => k ≫ (etaleStalkIsoSmallEtaleStalkAb B hS σ.target M').hom)
+  refine (congrArg (fun k => k ≫ (AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS σ.target M').hom)
     (ι_preservesColimitIso_hom Φ
-      ((Functor.Elements.π (geometricPointFiber B S hS σ.target)).op ⋙ P)
-      (op ((NatTrans.mapElements (specializationFiberHom σ)).obj ⟨x⟩)))).trans ?_
+      ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS σ.target)).op ⋙ P)
+      (op ((NatTrans.mapElements (AlgebraicGeometry.specializationFiberHom σ)).obj ⟨x⟩)))).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
-  refine Eq.trans ?_ (congrArg (fun k => k ≫ (smallEtaleSpecializationStalkAb B S hS s t).app M')
+  refine Eq.trans ?_ (congrArg (fun k => k ≫ (AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t).app M')
     ((Category.assoc _ _ _).symm.trans (congrArg (fun k => k ≫
-      (etaleStalkIsoSmallEtaleStalkAb B hS s M').hom)
+      (AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS s M').hom)
       (ι_preservesColimitIso_hom Φ
-        ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙ P) (op ⟨x⟩)))).symm)
+        ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op ⋙ P) (op ⟨x⟩)))).symm)
   have h := congrArg (fun k => colimit.ι ((Functor.Elements.π
-    (geometricPointFiber B S hS s)).op ⋙
-      (((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous
-      AddCommGrpCat.{u + 1} (SmallEtale.topology B S hS) S.smallEtaleTopology).obj M').obj)
+    (AlgebraicGeometry.geometricPointFiber B S hS s)).op ⋙
+      (((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous
+      AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj M').obj)
       (op ⟨x⟩) ≫ k)
-    (specializationMapOnStalks_comp_etaleStalkIsoSmallEtaleStalkAb_hom B hS s t M')
+    (AlgebraicGeometry.specializationMapOnStalks_comp_etaleStalkIsoSmallEtaleStalkAb_hom B hS s t M')
   refine Eq.trans ?_ ((Category.assoc _ _ _).symm.trans (h.trans (Category.assoc _ _ _).symm))
-  refine Eq.trans ?_ (congrArg (fun k => k ≫ (etaleStalkIsoSmallEtaleStalkAb B hS σ.target M').hom)
-    (ι_comp_specializationMapOnStalks σ _ ⟨x⟩).symm)
+  refine Eq.trans ?_ (congrArg (fun k => k ≫ (AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hS σ.target M').hom)
+    (AlgebraicGeometry.ι_comp_specializationMapOnStalks σ _ ⟨x⟩).symm)
   rfl
 
 /-- The specialization map of the transport of `M` at the geometric specialization attached to
@@ -159,22 +159,22 @@ a geometric point `t` of the strict henselization is bijective as soon as the ab
 is invertible. -/
 private theorem bijective_specializationMapOnStalks_ofPoint_of_isIso
     (M : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ))
-    (h : IsIso ((smallEtaleSpecializationStalkAb B S hS s t).app
+    (h : IsIso ((AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t).app
       ((sheafCompose S.smallEtaleTopology
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M))) :
-    Function.Bijective (specializationMapOnStalks (GeometricSpecialization.ofPoint B S hS s t)
-      ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
-  let f := specializationMapOnStalks (GeometricSpecialization.ofPoint B S hS s t)
-    ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj
+    Function.Bijective (AlgebraicGeometry.specializationMapOnStalks (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
+  let f := AlgebraicGeometry.specializationMapOnStalks (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj
   have h₁ : IsIso ((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map f ≫
       (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS
-        (GeometricSpecialization.ofPoint B S hS s t).target M).hom) :=
+        (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t).target M).hom) :=
     (congrArg IsIso (forget₂_map_specializationMapOnStalks_comp_etaleStalkForgetIso
       Λ B hS s t M)).mpr (IsIso.comp_isIso' inferInstance h)
   have h₂ : IsIso ((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map f) :=
     IsIso.of_isIso_comp_right _
       (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS
-        (GeometricSpecialization.ofPoint B S hS s t).target M).hom
+        (AlgebraicGeometry.GeometricSpecialization.ofPoint B S hS s t).target M).hom
   have := isIso_of_reflects_iso f (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
   exact ConcreteCategory.bijective_of_isIso f
 
@@ -183,14 +183,14 @@ separately, reduced to the case of `Stacks.EtaleCohomology.GeometricSpecializati
 private theorem bijective_specializationMapOnStalks_mk_of_isIso
     (M : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ))
     (k : Type u) [Field k] [IsAlgClosed k]
-    (lift : Spec (.of k) ⟶ strictHenselization B S hS s) (hom : Spec (.of k) ⟶ S)
-    (hlift : lift ≫ strictHenselizationToBase B S hS s = hom)
-    (h : IsIso ((smallEtaleSpecializationStalkAb B S hS s ⟨k, lift⟩).app
+    (lift : Spec (.of k) ⟶ AlgebraicGeometry.strictHenselization B S hS s) (hom : Spec (.of k) ⟶ S)
+    (hlift : lift ≫ AlgebraicGeometry.strictHenselizationToBase B S hS s = hom)
+    (h : IsIso ((AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s ⟨k, lift⟩).app
       ((sheafCompose S.smallEtaleTopology
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M))) :
-    Function.Bijective (specializationMapOnStalks
-      (⟨⟨k, hom⟩, lift, hlift⟩ : GeometricSpecialization B S hS s)
-      ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
+    Function.Bijective (AlgebraicGeometry.specializationMapOnStalks
+      (⟨⟨k, hom⟩, lift, hlift⟩ : AlgebraicGeometry.GeometricSpecialization B S hS s)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
   subst hlift
   exact bijective_specializationMapOnStalks_ofPoint_of_isIso Λ B hS s ⟨k, lift⟩ M h
 
@@ -200,13 +200,13 @@ on Mathlib's small étale site is invertible, then the specialization map on sta
 the transport of `M` to the small étale site of Tag 021B is bijective. -/
 theorem bijective_specializationMapOnStalks_of_isIso
     (M : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ))
-    (σ : GeometricSpecialization B S hS s)
-    (h : IsIso ((smallEtaleSpecializationStalkAb B S hS s σ.point).app
+    (σ : AlgebraicGeometry.GeometricSpecialization B S hS s)
+    (h : IsIso ((AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s σ.point).app
       ((sheafCompose S.smallEtaleTopology
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M))) :
     Function.Bijective
-      (specializationMapOnStalks σ
-        ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
+      (AlgebraicGeometry.specializationMapOnStalks σ
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.obj M).obj) := by
   cases σ with
   | mk target lift hlift =>
     cases target with

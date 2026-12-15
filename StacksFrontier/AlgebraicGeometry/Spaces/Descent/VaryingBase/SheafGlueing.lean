@@ -61,15 +61,17 @@ datum read on sections through the chosen cartesian lifts.
 * [Stacks Project, Tag 0ADV](https://stacks.math.columbia.edu/tag/0ADV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SpacesDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure morphism of an object of the fibre of `spacesProjection` over `V`, read as a
 morphism to the presheaf represented by `V`. -/
@@ -109,7 +111,7 @@ def fiberOverHom {V : BigFppfOver B S hS} {X Y : (spacesProjection B S hS).Fiber
 over `T` lying over `T ⟶ V`. -/
 def fiberSheaf {V : BigFppfOver B S hS} (X : (spacesProjection B S hS).Fiber V) :
     Sheaf ((BigFppfOver.topology B S hS).over V) (Type u) :=
-  ⟨OverShriek.fiber (𝟙 (yoneda.obj V)) (fiberHom X), by
+  ⟨CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) (fiberHom X), by
     let J := BigFppfOver.topology B S hS
     have hX' : Presheaf.IsSheaf (J.over V) ((Over.forget V).op ⋙ X.val.left.obj) :=
       (Over.forget V).op_comp_isSheaf_of_isSheaf (J.over V) J X.val.left.obj
@@ -118,14 +120,14 @@ def fiberSheaf {V : BigFppfOver B S hS} (X : (spacesProjection B S hS).Fiber V) 
       (Over.forget V).op_comp_isSheaf_of_isSheaf (J.over V) J (yoneda.obj V)
         (isAlgebraicSpace_yoneda B S hS V).isSheaf
     rw [isSheaf_iff_isSheaf_of_type]
-    exact OverShriek.isSheaf_fiber (K := J.over V) (𝟙 (yoneda.obj V)) (fiberHom X)
+    exact CategoryTheory.OverShriek.isSheaf_fiber (K := J.over V) (𝟙 (yoneda.obj V)) (fiberHom X)
       ((isSheaf_iff_isSheaf_of_type (J.over V) _).1 hX')
       (((isSheaf_iff_isSheaf_of_type (J.over V) _).1 hU').isSeparated)⟩
 
 /-- The morphism of sheaves on `C/V` induced by a morphism of the fibre over `V`. -/
 def fiberSheafMap {V : BigFppfOver B S hS} {X Y : (spacesProjection B S hS).Fiber V}
     (m : X ⟶ Y) : fiberSheaf X ⟶ fiberSheaf Y :=
-  ⟨OverShriek.fiberMap (𝟙 (yoneda.obj V)) (fiberOverHom m)⟩
+  ⟨CategoryTheory.OverShriek.fiberMap (𝟙 (yoneda.obj V)) (fiberOverHom m)⟩
 
 /-- The morphism of sheaves of a morphism of the fibre, read on sections. -/
 @[simp]
@@ -166,7 +168,7 @@ of presheaves over the representables. -/
 theorem isPullback_pullbackMap [(spacesProjection B S hS).IsFibered] {U V : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U) :
     IsPullback (Functor.IsPreFibered.pullbackMap X.property f).left.hom
-      (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) X f)) (fiberHom X)
+      (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)) (fiberHom X)
       (yoneda.map f) := by
   have : (spacesProjection B S hS).IsCartesian f (Functor.IsPreFibered.pullbackMap X.property f) :=
     Functor.IsPreFibered.pullbackMap.IsCartesian X.property f
@@ -180,10 +182,10 @@ theorem isPullback_pullbackMap [(spacesProjection B S hS).IsFibered] {U V : BigF
 @[no_expose]
 def pullbackFiberSheafIso [(spacesProjection B S hS).IsFibered] {U V : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U) :
-    fiberSheaf (Functor.pullbackFiber (spacesProjection B S hS) X f) ≅
+    fiberSheaf (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) ≅
       ((BigFppfOver.topology B S hS).overMapPullback (Type u) f).obj (fiberSheaf X) :=
   let e := Space.SheafTorsors.fiberIsoOfPullback f (fiberOver X)
-    (fiberOver (Functor.pullbackFiber (spacesProjection B S hS) X f))
+    (fiberOver (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f))
     (Functor.IsPreFibered.pullbackMap X.property f).left.hom (isPullback_pullbackMap X f)
   ⟨⟨e.hom⟩, ⟨e.inv⟩, Sheaf.hom_ext e.hom_inv_id, Sheaf.hom_ext e.inv_hom_id⟩
 
@@ -192,7 +194,7 @@ def pullbackFiberSheafIso [(spacesProjection B S hS).IsFibered] {U V : BigFppfOv
 theorem pullbackFiberSheafIso_hom_app_val [(spacesProjection B S hS).IsFibered]
     {U V : BigFppfOver B S hS} (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U)
     (T : (Over V)ᵒᵖ)
-    (s : (fiberSheaf (Functor.pullbackFiber (spacesProjection B S hS) X f)).obj.obj T) :
+    (s : (fiberSheaf (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)).obj.obj T) :
     ((pullbackFiberSheafIso X f).hom.hom.app T s).val =
       (Functor.IsPreFibered.pullbackMap X.property f).left.hom.app (op T.unop.left) s.val :=
   by exact rfl
@@ -215,9 +217,9 @@ theorem pullbackFiberSheafIso_inv_app_val_eq [(spacesProjection B S hS).IsFibere
     (T : (Over V)ᵒᵖ)
     (s : (((BigFppfOver.topology B S hS).overMapPullback (Type u) f).obj
       (fiberSheaf X)).obj.obj T)
-    (v : (Functor.pullbackFiber (spacesProjection B S hS) X f).val.left.obj.obj
+    (v : (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f).val.left.obj.obj
       (op T.unop.left))
-    (hv : (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) X f)).app
+    (hv : (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)).app
       (op T.unop.left) v = T.unop.hom)
     (hvs : (Functor.IsPreFibered.pullbackMap X.property f).left.hom.app (op T.unop.left) v
         = s.val) :
@@ -250,12 +252,12 @@ theorem fiberHom_app_map {V : BigFppfOver B S hS} {X Y : (spacesProjection B S h
 theorem fiberHom_app_pullbackMap [(spacesProjection B S hS).IsFibered]
     {U V : BigFppfOver B S hS} (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U)
     (T : (BigFppfOver B S hS)ᵒᵖ)
-    (x : (Functor.pullbackFiber (spacesProjection B S hS) X f).val.left.obj.obj T) :
+    (x : (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f).val.left.obj.obj T) :
     (fiberHom X).app T ((Functor.IsPreFibered.pullbackMap X.property f).left.hom.app T x) =
-      (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) X f)).app T x ≫ f :=
+      (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)).app T x ≫ f :=
   congrArg (fun k => k.app T x) (isPullback_pullbackMap X f).w
 
-open GrothendieckTopology.Stacks.SheafGluing.DescentDataEssSurj in
+open _root_.Stacks.CategoryTheory.GrothendieckTopology.Stacks.SheafGluing.DescentDataEssSurj in
 /-- Restricting a section of the sheaf of an object of the fibre along an identity of objects of
 the site does not change the underlying section of the algebraic space. -/
 private theorem rest_fiberSheaf_val {V : BigFppfOver B S hS} (X : (spacesProjection B S hS).Fiber V)
@@ -305,7 +307,7 @@ theorem isStronglyCartesian_of_isPullback {U V : BigFppfOver B S hS} (f : V ⟶ 
 section DescentData
 
 variable [(spacesProjection B S hS).IsFibered] {U : BigFppfOver B S hS} {R : Sieve U}
-  (D : (spacesProjection B S hS).SieveDescentDatum R)
+  (D : (CategoryTheory.Functor.SieveDescentDatum (spacesProjection B S hS) R))
 
 /-- The index type of the tautological family of a sieve: its arrows. -/
 abbrev Arrows (R : Sieve U) := Σ V : BigFppfOver B S hS, {f : V ⟶ U // R.arrows f}
@@ -368,12 +370,12 @@ theorem pullbackMap_app_iso_base_change {Y Y' Z : BigFppfOver B S hS}
     {V₁ V₂ : BigFppfOver B S hS}
     (Xi : (spacesProjection B S hS).Fiber V₁) (Xj : (spacesProjection B S hS).Fiber V₂)
     (f₁ : Y ⟶ V₁) (f₂ : Y ⟶ V₂) (g : Y' ⟶ Y)
-    (α : Functor.pullbackFiber (spacesProjection B S hS) Xi f₁ ≅
-      Functor.pullbackFiber (spacesProjection B S hS) Xj f₂)
-    (α' : Functor.pullbackFiber (spacesProjection B S hS) Xi (g ≫ f₁) ⟶
-      Functor.pullbackFiber (spacesProjection B S hS) Xj (g ≫ f₂))
-    (hα' : α' = (Functor.pullbackFiberCompIso Xi f₁ g).inv ≫
-      (Functor.pullbackFiberIso α g).hom ≫ (Functor.pullbackFiberCompIso Xj f₂ g).hom)
+    (α : CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xi f₁ ≅
+      CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xj f₂)
+    (α' : CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xi (g ≫ f₁) ⟶
+      CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xj (g ≫ f₂))
+    (hα' : α' = (CategoryTheory.Functor.pullbackFiberCompIso Xi f₁ g).inv ≫
+      (CategoryTheory.Functor.pullbackFiberIso α g).hom ≫ (CategoryTheory.Functor.pullbackFiberCompIso Xj f₂ g).hom)
     (z : Z ⟶ Y')
     (x : (((BigFppfOver.topology B S hS).overMapPullback (Type u) f₁).obj
       (fiberSheaf Xi)).obj.obj (op (Over.mk (z ≫ g))))
@@ -384,21 +386,21 @@ theorem pullbackMap_app_iso_base_change {Y Y' Z : BigFppfOver B S hS}
         (α.hom.val.left.hom.app (op Z) ((pullbackFiberSheafIso Xi f₁).inv.hom.app _ x).val) =
       (Functor.IsPreFibered.pullbackMap Xj.property (g ≫ f₂)).left.hom.app (op Z)
         (α'.val.left.hom.app (op Z) ((pullbackFiberSheafIso Xi (g ≫ f₁)).inv.hom.app _ s).val) := by
-  set ci := Functor.pullbackFiberCompIso Xi f₁ g
-  set cj := Functor.pullbackFiberCompIso Xj f₂ g
+  set ci := CategoryTheory.Functor.pullbackFiberCompIso Xi f₁ g
+  set cj := CategoryTheory.Functor.pullbackFiberCompIso Xj f₂ g
   set u := ((pullbackFiberSheafIso Xi (g ≫ f₁)).inv.hom.app _ s).val with hu
   have hu1 : (Functor.IsPreFibered.pullbackMap Xi.property (g ≫ f₁)).left.hom.app (op
       Z) u = s.val :=
     pullbackMap_pullbackFiberSheafIso_inv_app_val Xi (g ≫ f₁) _ s
-  have hu2 : (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) Xi (g ≫ f₁))).app
+  have hu2 : (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xi (g ≫ f₁))).app
       (op Z) u = z :=
     ((pullbackFiberSheafIso Xi (g ≫ f₁)).inv.hom.app _ s).property
   set w := ci.inv.val.left.hom.app (op Z) u with hw
   set v := (Functor.IsPreFibered.pullbackMap
-    (Functor.pullbackFiber (spacesProjection B S hS) Xi f₁).property g).left.hom.app (op
+    (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xi f₁).property g).left.hom.app (op
         Z) w with hv
-  have hci := Functor.pullbackFiberCompIso_hom_fac Xi f₁ g
-  have hcj := Functor.pullbackFiberCompIso_hom_fac Xj f₂ g
+  have hci := CategoryTheory.Functor.pullbackFiberCompIso_hom_fac Xi f₁ g
+  have hcj := CategoryTheory.Functor.pullbackFiberCompIso_hom_fac Xj f₂ g
   have hxv : ((pullbackFiberSheafIso Xi f₁).inv.hom.app _ x).val = v := by
     refine pullbackFiberSheafIso_inv_app_val_eq Xi f₁ _ x v ?_ ?_
     · exact (fiberHom_app_pullbackMap _ g (op Z) w).trans
@@ -408,21 +410,21 @@ theorem pullbackMap_app_iso_base_change {Y Y' Z : BigFppfOver B S hS}
           (op Z) y) (fiber_inv_hom_app ci (op Z) u))).trans hu1).trans hxs.symm
   set πj := fun y => (Functor.IsPreFibered.pullbackMap Xj.property f₂).left.hom.app (op Z) y
   set πj' := fun y => (Functor.IsPreFibered.pullbackMap Xj.property (g ≫ f₂)).left.hom.app (op Z) y
-  set pα := Functor.pullbackFiberHom α.hom g
+  set pα := CategoryTheory.Functor.pullbackFiberHom α.hom g
   calc πj (α.hom.val.left.hom.app (op Z) ((pullbackFiberSheafIso Xi f₁).inv.hom.app _ x).val)
       = πj (α.hom.val.left.hom.app (op Z) v) :=
         congrArg (fun y => πj (α.hom.val.left.hom.app (op Z) y)) hxv
     _ = πj ((Functor.IsPreFibered.pullbackMap
-          (Functor.pullbackFiber (spacesProjection B S hS) Xj f₂).property g).left.hom.app (op Z)
+          (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Xj f₂).property g).left.hom.app (op Z)
           (pα.val.left.hom.app (op Z) w)) :=
         congrArg πj (congrArg (fun k => k.left.hom.app (op Z) w)
-          (Functor.pullbackFiberHom_fac α.hom g)).symm
+          (CategoryTheory.Functor.pullbackFiberHom_fac α.hom g)).symm
     _ = πj' (cj.hom.val.left.hom.app (op Z) (pα.val.left.hom.app (op Z) w)) :=
         (congrArg (fun k => k.left.hom.app (op Z) (pα.val.left.hom.app (op Z) w)) hcj).symm
     _ = πj' (α'.val.left.hom.app (op Z) u) :=
         congrArg πj' (congrArg (fun k => k.val.left.hom.app (op Z) u) hα').symm
 
-open GrothendieckTopology.Stacks.SheafGluing.DescentDataEssSurj in
+open _root_.Stacks.CategoryTheory.GrothendieckTopology.Stacks.SheafGluing.DescentDataEssSurj in
 /-- The glueing morphisms are compatible with base change. -/
 theorem sheafDescentHom_pullHom {Y Y' : BigFppfOver B S hS} {i₁ i₂ : Arrows R} (f₁ : Y ⟶ i₁.1)
     (f₂ : Y ⟶ i₂.1) (h : f₁ ≫ i₁.2.val = f₂ ≫ i₂.2.val) (g : Y' ⟶ Y)
@@ -496,27 +498,27 @@ theorem nonempty_sheafGlueing (hR : R ∈ BigFppfOver.topology B S hS U) :
     Nonempty (SheafGlueing D) := by
   classical
   obtain ⟨A, a, ha⟩ := bigFppfOver_small_subcover
-    (fun i : Arrows R => i.2.val) (Functor.mem_of_generate_ofArrows_arrows _ hR)
+    (fun i : Arrows R => i.2.val) (CategoryTheory.Functor.mem_of_generate_ofArrows_arrows _ hR)
   obtain ⟨H, ⟨e⟩⟩ := small_sheaf_descent
     (BigFppfOver.topology B S hS) (fun i : Arrows R => i.2.val)
-    (Functor.mem_of_generate_ofArrows_arrows _ hR) A a ha
+    (CategoryTheory.Functor.mem_of_generate_ofArrows_arrows _ hR) A a ha
     (sheafDescentData D)
-  let ei : ∀ i : Arrows R, OverShriek.fiber (𝟙 (yoneda.obj i.1)) (fiberHom
+  let ei : ∀ i : Arrows R, CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj i.1)) (fiberHom
       (D.obj i.2.val i.2.property)) ≅
       (Over.map i.2.val).op ⋙ H.obj := fun i =>
     ((sheafToPresheaf _ _).mapIso (descentComponentIso _ H
       (sheafDescentData D) e i)).symm
-  refine ⟨{ obj := OverShriek.presheaf H.obj
-            isSheaf := (isSheaf_iff_isSheaf_of_type _ _).2 (OverShriek.isSheaf_presheaf _ H.obj
+  refine ⟨{ obj := CategoryTheory.OverShriek.presheaf H.obj
+            isSheaf := (isSheaf_iff_isSheaf_of_type _ _).2 (CategoryTheory.OverShriek.isSheaf_presheaf _ H.obj
               ((isSheaf_iff_isSheaf_of_type _ _).1 (isAlgebraicSpace_yoneda B S hS U).isSheaf)
               ((isSheaf_iff_isSheaf_of_type _ _).1 H.property))
-            π := OverShriek.presheafToYoneda H.obj
+            π := CategoryTheory.OverShriek.presheafToYoneda H.obj
             ι := fun V f hf => sheafChart f H.obj (fiberOver (D.obj f hf)) (ei ⟨V, f, hf⟩)
             isPullback := fun V f hf => sheafChart_isPullback _ _ _ _
             comp_ι := ?_ }⟩
   intro V W Z f hf g hg ε ε' heq
   ext ⟨T⟩ y
-  set z : T ⟶ Z := (fiberHom (Functor.pullbackFiber (spacesProjection B S hS)
+  set z : T ⟶ Z := (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS)
     (D.obj f hf) ε)).app (op T) y
   set xv := (Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε).left.hom.app (op T) y
   have hxv : (fiberHom (D.obj f hf)).app (op T) xv = z ≫ ε :=
@@ -543,7 +545,7 @@ theorem nonempty_sheafGlueing (hR : R ∈ BigFppfOver.topology B S hS U) :
       (fiberOver (D.obj f hf)) (ei ⟨V, f, hf⟩) (Over.mk (z ≫ ε)) x).symm)
   refine Eq.trans ?_ key
   exact congrArg (fun w => (⟨(z ≫ ε') ≫ g, (e.inv.hom ⟨W, g, hg⟩).hom.app
-    (op (Over.mk (z ≫ ε'))) w⟩ : (OverShriek.presheaf H.obj).obj (op T))) hD.symm
+    (op (Over.mk (z ≫ ε'))) w⟩ : (CategoryTheory.OverShriek.presheaf H.obj).obj (op T))) hD.symm
 
 /-- **A glueing as sheaves whose glued sheaf is an algebraic space makes the datum effective.**
 The glued sheaf with its structure morphism to `h_U` is an object of the fibre of
@@ -600,3 +602,4 @@ end DescentData
 end AlgebraicGeometry.SpacesDescent
 
 end
+end Stacks

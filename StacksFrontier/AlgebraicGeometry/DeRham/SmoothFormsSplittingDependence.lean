@@ -38,9 +38,10 @@ else.
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 /-! `Stacks.SheafOfModules.Tensor.sheafTensor` is indexed by
@@ -52,6 +53,7 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe v₁ u₁ w u
 
 namespace CategoryTheory.ShortComplex.Splitting
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.Splitting
 
 variable {C : Type*} [Category C] [Preadditive C] {T : ShortComplex C}
 
@@ -64,32 +66,32 @@ def transition (sp sp' : T.Splitting) : T.X₂ ⟶ T.X₂ :=
 /-- **The transition endomorphism is the identity modulo `T.f`**: it differs from the identity by
 a morphism factoring through `T.f`, so it acts trivially on anything `T.f` is divided out of. -/
 theorem transition_sub_id (sp sp' : T.Splitting) :
-    sp.transition sp' - 𝟙 T.X₂ = (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f := by
+    (Splitting.transition sp sp') - 𝟙 T.X₂ = (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f := by
   rw [transition, sub_sub_cancel_left, Preadditive.neg_comp,
     Category.assoc T.g (sp.s ≫ sp'.r) T.f]
 
 /-- The transition endomorphism fixes the inclusion of the sub. -/
 @[reassoc]
-theorem f_comp_transition (sp sp' : T.Splitting) : T.f ≫ sp.transition sp' = T.f := by
+theorem f_comp_transition (sp sp' : T.Splitting) : T.f ≫ (Splitting.transition sp sp') = T.f := by
   rw [transition, Preadditive.comp_sub, Category.comp_id,
     ← Category.assoc T.f T.g ((sp.s ≫ sp'.r) ≫ T.f), T.zero, zero_comp, sub_zero]
 
 /-- The transition endomorphism fixes the projection onto the quotient. -/
 @[reassoc]
-theorem transition_comp_g (sp sp' : T.Splitting) : sp.transition sp' ≫ T.g = T.g := by
+theorem transition_comp_g (sp sp' : T.Splitting) : (Splitting.transition sp sp') ≫ T.g = T.g := by
   rw [transition, Preadditive.sub_comp, Category.id_comp, Category.assoc, Category.assoc, T.zero,
     comp_zero, comp_zero, sub_zero]
 
 /-- The transition endomorphism takes one section to the other. -/
 @[reassoc]
-theorem s_comp_transition (sp sp' : T.Splitting) : sp.s ≫ sp.transition sp' = sp'.s := by
+theorem s_comp_transition (sp sp' : T.Splitting) : sp.s ≫ (Splitting.transition sp sp') = sp'.s := by
   rw [transition, Preadditive.comp_sub, Category.comp_id,
     ← Category.assoc sp.s T.g ((sp.s ≫ sp'.r) ≫ T.f), sp.s_g, Category.id_comp, ← s_sub_s sp sp',
     sub_sub_cancel]
 
 /-- **The transition endomorphism is an automorphism**, with inverse
 `𝟙 + T.g ≫ (sp.s ≫ sp'.r) ≫ T.f`. -/
-theorem isIso_transition (sp sp' : T.Splitting) : IsIso (sp.transition sp') := by
+theorem isIso_transition (sp sp' : T.Splitting) : IsIso ((Splitting.transition sp sp')) := by
   have hNN : (T.g ≫ (sp.s ≫ sp'.r) ≫ T.f) ≫ T.g ≫ (sp.s ≫ sp'.r) ≫ T.f = 0 := by
     rw [Category.assoc, Category.assoc, ← Category.assoc T.f T.g ((sp.s ≫ sp'.r) ≫ T.f), T.zero,
       zero_comp, comp_zero, comp_zero]
@@ -103,6 +105,7 @@ theorem isIso_transition (sp sp' : T.Splitting) : IsIso (sp.transition sp') := b
 end CategoryTheory.ShortComplex.Splitting
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] {Osharp : Sheaf J CommRingCat.{w}}
@@ -112,7 +115,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 multiplications**: `(g_i ⊗ g_j) ≫ μ_B = μ_A ≫ g_{i+j}` as morphisms out of the tensor product
 sheaf. -/
 theorem tensorSheafBifunctor_map_app_comp_mulSheaf
-    {A B : GradedAlgebra.{w, w} (Sheaf.toRingCat J Osharp)} (g : UnitalHom A B) (i j : ℤ) :
+    {A B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : UnitalHom A B) (i j : ℤ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
           ((g.app i, g.app j) : (A.piece i, A.piece j) ⟶ (B.piece i, B.piece j)) ≫
         mulSheaf B i j =
@@ -128,8 +131,8 @@ theorem tensorSheafBifunctor_map_app_comp_mulSheaf
 /-- **The map induced on exterior powers by a morphism of sheaves of modules intertwines the
 multiplications of the two exterior algebras.** -/
 theorem IsExteriorAlgebra.tensorSheafBifunctor_map_pieceMap_comp_mulSheaf
-    {M N : SheafOfModules.{w} (Sheaf.toRingCat J Osharp)}
-    {A B : GradedAlgebra.{w, w} (Sheaf.toRingCat J Osharp)} {ι : M ⟶ A.piece 1}
+    {M N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {A B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)} {ι : M ⟶ A.piece 1}
     {κ : N ⟶ B.piece 1} (hA : IsExteriorAlgebra A ι) (hB : IsExteriorAlgebra B κ) (θ : M ⟶ N)
     (i j : ℤ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
@@ -141,9 +144,10 @@ theorem IsExteriorAlgebra.tensorSheafBifunctor_map_pieceMap_comp_mulSheaf
 end SheafOfModules.GradedAlgebra
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {Z : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥Z) CommRingCat.{u}}
-  {F G H H' : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥Z) Osharp)}
+  {F G H H' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Z) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Z) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Z) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥Z) H)
@@ -213,6 +217,7 @@ theorem exteriorPowerProdHom_eq_of_comp (iF : F ⟶ H) (iG : G ⟶ H) (θ : H �
 end SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The Künneth comparison of exterior powers depends on the chosen splitting only through an
 automorphism of `⋀^n ℋ` which fixes the sub and the quotient.** For two splittings `sp`, `sp'`
@@ -225,33 +230,36 @@ differs from the identity by a morphism factoring through `f`
 (`CategoryTheory.ShortComplex.Splitting.transition_sub_id`). -/
 theorem exteriorPowerProdHom_splitting_eq {Z : Scheme.{u}} {T : ShortComplex Z.Modules}
     (sp sp' : T.Splitting)
-    (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (AF : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₁)
-    (AG : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (AG : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₃)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₂) (n : ℕ) :
-    _root_.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp'.s n =
-      _root_.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s n ≫
+    SheafOfModules.exteriorPowerProdHom AF AG A T.f sp'.s n =
+      SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s n ≫
         A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra
-          (sp.transition sp') (n : ℤ) :=
-  _root_.SheafOfModules.exteriorPowerProdHom_eq_of_comp AF AG A A T.f sp.s
-    (sp.transition sp') T.f sp'.s (sp.f_comp_transition sp') (sp.s_comp_transition sp') n
+          (CategoryTheory.ShortComplex.Splitting.transition (C := Z.Modules) sp sp') (n : ℤ) :=
+  SheafOfModules.exteriorPowerProdHom_eq_of_comp AF AG A A T.f sp.s
+    (CategoryTheory.ShortComplex.Splitting.transition (C := Z.Modules) sp sp') T.f sp'.s
+    (CategoryTheory.ShortComplex.Splitting.f_comp_transition (C := Z.Modules) sp sp')
+    (CategoryTheory.ShortComplex.Splitting.s_comp_transition (C := Z.Modules) sp sp') n
 
 /-- The automorphism of `⋀^n ℋ` through which the Künneth comparison depends on the splitting
 (`AlgebraicGeometry.Scheme.Modules.exteriorPowerProdHom_splitting_eq`) is an isomorphism. -/
 theorem isIso_pieceMap_transition {Z : Scheme.{u}} {T : ShortComplex Z.Modules}
     (sp sp' : T.Splitting)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₂) (n : ℤ) :
     IsIso (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra
-      (sp.transition sp') n) :=
+      (CategoryTheory.ShortComplex.Splitting.transition (C := Z.Modules) sp sp') n) :=
   A.exterior_isExteriorAlgebra.isIso_pieceMap A.exterior_isExteriorAlgebra _
-    (sp.isIso_transition sp') n
+    (CategoryTheory.ShortComplex.Splitting.isIso_transition (C := Z.Modules) sp sp') n
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -268,30 +276,32 @@ is the automorphism of `Ω_{X/S}|_U` carrying `sp` to `sp'`: it fixes `f^*Ω_{Y/
 theorem exteriorPowerProdHom_relativeDifferentials_splitting_eq (f : X ⟶ Y) (g : Y ⟶ S)
     (U : X.Opens) (sp sp' : (relativeDifferentialsShortComplexRestrict f g U).Splitting)
     (n : ℕ) :
-    _root_.SheafOfModules.exteriorPowerProdHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+    SheafOfModules.exteriorPowerProdHom
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₃)
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₂)
         (relativeDifferentialsShortComplexRestrict f g U).f sp'.s n =
-      _root_.SheafOfModules.exteriorPowerProdHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+      SheafOfModules.exteriorPowerProdHom
+          (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
             (relativeDifferentialsShortComplexRestrict f g U).X₁)
-          (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+          (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
             (relativeDifferentialsShortComplexRestrict f g U).X₃)
-          (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+          (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
             (relativeDifferentialsShortComplexRestrict f g U).X₂)
           (relativeDifferentialsShortComplexRestrict f g U).f sp.s n ≫
-        _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
-          (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+        SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
+          (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
             (relativeDifferentialsShortComplexRestrict f g U).X₂).exterior_isExteriorAlgebra
-          (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+          (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
             (relativeDifferentialsShortComplexRestrict f g U).X₂).exterior_isExteriorAlgebra
-          (sp.transition sp') (n : ℤ) :=
+          (CategoryTheory.ShortComplex.Splitting.transition
+            (C := (U : Scheme.{u}).Modules) sp sp') (n : ℤ) :=
   Scheme.Modules.exteriorPowerProdHom_splitting_eq sp sp' _ _ _ n
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

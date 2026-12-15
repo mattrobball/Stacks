@@ -61,17 +61,19 @@ statement proved here.
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Every global section of `𝒦_X`, read as a `𝒦_X`-module, is a global meromorphic function
@@ -128,7 +130,7 @@ theorem nonempty_iso_meromorphicUnitModule_of_isTrivialAtCodimensionZeroPoints
     (X := (⟨X, hX⟩ : AlgebraicSpaces B S hS)) L hτ hwa hfin hMinv
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **Stacks 0EPT, the first conclusion; the algebraic-space analogue of Stacks 02SH.** On a
@@ -227,3 +229,4 @@ theorem existsUnique_units_smul_eq_of_isRegularMeromorphicSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

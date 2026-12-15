@@ -78,7 +78,7 @@ namespace Dualizing
 /-- **Quotients of base changes compose.** For ring homomorphisms `φ : A ⟶ R` and
 `ψ : R ⟶ S`, a surjection `R ⊗_A M ↠ N` and a surjection `S ⊗_R N ↠ P` give a surjection
 `S ⊗_A M ↠ P`, through `S ⊗_A M = S ⊗_R (R ⊗_A M)`. -/
-theorem exists_surjective_tensor_trans {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
+theorem _root_.Stacks.Dualizing.exists_surjective_tensor_trans {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
     (φ : A →+* R) (ψ : R →+* S) (χ : A →+* S) (hχ : ψ.comp φ = χ) (M N P : Type u)
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module S P]
     (hπ : letI := φ.toAlgebra; ∃ π : R ⊗[A] M →ₗ[R] N, Function.Surjective π)
@@ -99,7 +99,7 @@ theorem exists_surjective_tensor_trans {A R S : Type u} [CommRing A] [CommRing R
 `ψ : R ⟶ S` of Noetherian rings, if some dualizing module of `R` is a quotient of `R ⊗_A M`,
 and for every dualizing module `N` of `R` some dualizing module of `S` is a quotient of
 `S ⊗_R N`, then some dualizing module of `S` is a quotient of `S ⊗_A M`. -/
-theorem exists_isDualizingRingModule_quotient_trans {A R S : Type u} [CommRing A] [CommRing R]
+theorem _root_.Stacks.Dualizing.exists_isDualizingRingModule_quotient_trans {A R S : Type u} [CommRing A] [CommRing R]
     [CommRing S] [IsNoetherianRing R] [IsNoetherianRing S] (φ : A →+* R) (ψ : R →+* S)
     (χ : A →+* S) (hχ : ψ.comp φ = χ) (M : Type u) [AddCommGroup M] [Module A M]
     (hR : letI := φ.toAlgebra
@@ -118,11 +118,11 @@ theorem exists_isDualizingRingModule_quotient_trans {A R S : Type u} [CommRing A
         ∃ τ : S ⊗[A] M →ₗ[S] P, Function.Surjective τ := by
   obtain ⟨N, _, _, hN, hπ⟩ := hR
   obtain ⟨P, _, _, hP, hσ⟩ := hS N hN
-  exact ⟨P, _, _, hP, exists_surjective_tensor_trans φ ψ χ hχ M N P hπ hσ⟩
+  exact ⟨P, _, _, hP, Stacks.Dualizing.exists_surjective_tensor_trans φ ψ χ hχ M N P hπ hσ⟩
 
 /-- **Along a localization, `S ⊗_R N` is a dualizing quotient of itself** for every dualizing
 module `N` of `R` ([Stacks, Tag 0A7G]). -/
-theorem exists_isDualizingRingModule_quotient_of_isLocalization {R S : Type u} [CommRing R]
+theorem _root_.Stacks.Dualizing.exists_isDualizingRingModule_quotient_of_isLocalization {R S : Type u} [CommRing R]
     [CommRing S] [IsNoetherianRing R] [IsNoetherianRing S] (ψ : R →+* S) (L : Submonoid R)
     (hψ : letI := ψ.toAlgebra; IsLocalization L S) (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Stacks.Duality.IsDualizingRingModule R N) :
@@ -135,7 +135,7 @@ theorem exists_isDualizingRingModule_quotient_of_isLocalization {R S : Type u} [
 
 /-- **Along an isomorphism of rings, `S ⊗_R N` is a dualizing quotient of itself** for every
 dualizing module `N` of `R`. -/
-theorem exists_isDualizingRingModule_quotient_of_bijective {R S : Type u} [CommRing R]
+theorem _root_.Stacks.Dualizing.exists_isDualizingRingModule_quotient_of_bijective {R S : Type u} [CommRing R]
     [CommRing S] [IsNoetherianRing R] [IsNoetherianRing S] (ψ : R →+* S)
     (hψ : Function.Bijective ψ) (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Stacks.Duality.IsDualizingRingModule R N) :

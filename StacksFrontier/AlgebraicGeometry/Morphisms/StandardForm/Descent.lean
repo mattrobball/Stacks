@@ -57,33 +57,35 @@ refining morphism be used in place of the refining morphism itself.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (P : MorphismProperty Scheme.{u})
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- Base changing `f` along `u` and then along `h` is base changing it along `h ≫ u`. -/
 private theorem pullback_snd_comp_iff [P.RespectsIso]
-    {X S U W : Scheme.{u}} (f : X ⟶ S) (u : U ⟶ S) (h : W ⟶ U) :
+    {X S U W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (u : U ⟶ S) (h : W ⟶ U) :
     P (pullback.snd (pullback.snd f u) h) ↔ P (pullback.snd f (h ≫ u)) := by
   simpa using P.cancel_left_of_respectsIso (pullbackLeftPullbackSndIso f u h).hom
     (pullback.snd f (h ≫ u))
 
 /-- `P` is preserved by base change of `f` along a `Q`-morphism, when `P` is stable under base
 change against `Q`. -/
-private theorem pullback_snd_of_isStableUnderBaseChangeAgainst {Q : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChangeAgainst Q] {X S Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private theorem pullback_snd_of_isStableUnderBaseChangeAgainst {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChangeAgainst Q] {X S Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (hg : Q g) (hf : P f) : P (pullback.snd f g) :=
   (MorphismProperty.IsStableUnderBaseChangeAgainst.isStableUnderBaseChangeAlong
     g hg).of_isPullback (IsPullback.of_hasPullback f g) hf
 
 /-- Refining the morphism one base changes along by a `Q`-morphism preserves `P`. -/
-private theorem pullback_snd_refine {Q : MorphismProperty Scheme.{u}}
+private theorem pullback_snd_refine {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.RespectsIso] [P.IsStableUnderBaseChangeAgainst Q]
-    {X S S' Y : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (e : Y ⟶ S')
+    {X S S' Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (e : Y ⟶ S')
     (he : Q e) (hp : P (pullback.snd f g)) :
     P (pullback.snd f (e ≫ g)) :=
   (pullback_snd_comp_iff (P := P) f g e).mp
@@ -92,7 +94,7 @@ private theorem pullback_snd_refine {Q : MorphismProperty Scheme.{u}}
 /-- Two iterated base changes of `f` along morphisms with the same composite to the base agree
 on `P`. -/
 private theorem pullback_snd_parallel_iff [P.RespectsIso]
-    {X S U W A : Scheme.{u}} (f : X ⟶ S) (u : U ⟶ S) (w : W ⟶ S)
+    {X S U W A : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (u : U ⟶ S) (w : W ⟶ S)
     (h : A ⟶ U) (q : A ⟶ W) (heq : h ≫ u = q ≫ w) :
     P (pullback.snd (pullback.snd f u) h) ↔ P (pullback.snd (pullback.snd f w) q) := by
   calc
@@ -105,58 +107,58 @@ in the class `R` reduces to descent along *surjective* `R`-morphisms: the open i
 member of the covering is covered by affine opens over which the member becomes surjective after
 base change. -/
 private theorem descent_of_standardCover
-    {Q R : MorphismProperty Scheme.{u}}
+    {Q R : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [Q.IsStableUnderBaseChange]
     [P.IsStableUnderBaseChangeAgainst Q]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
-    (hdesc : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S']
-      (g : S' ⟶ S) [Surjective g] (_ : R g) (f : X ⟶ S),
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (hdesc : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
+      (g : S' ⟶ S) [AlgebraicGeometry.Surjective g] (_ : R g) (f : X ⟶ S),
         P (pullback.snd f g) → P f)
-    (hopenQ : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), IsOpenImmersion g → Q g)
-    (hRbase : ∀ {U S W : Scheme.{u}} [IsAffine U] [IsAffine S] [IsAffine W]
+    (hopenQ : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.IsOpenImmersion g → Q g)
+    (hRbase : ∀ {U S W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W]
       (g : U ⟶ S) (w : W ⟶ S), R g → R (pullback.fst w g))
-    (hRopen : ∀ {U S : Scheme.{u}} [IsAffine U] [IsAffine S]
+    (hRopen : ∀ {U S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S]
       (g : U ⟶ S), R g → IsOpenMap g)
-    {S X : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
-    (V : S.Cover.{v} (Scheme.precoverage Q))
-    (hAffine : ∀ j, IsAffine (V.X j))
+    {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (V : S.Cover.{v} (AlgebraicGeometry.Scheme.precoverage Q))
+    (hAffine : ∀ j, AlgebraicGeometry.IsAffine (V.X j))
     (hR : ∀ j, R (V.f j))
     (hdata : ∀ j, P (pullback.snd f (V.f j))) : P f := by
   let U (j : V.I₀) : S.Opens := by
-    have : IsAffine (V.X j) := hAffine j
+    have : AlgebraicGeometry.IsAffine (V.X j) := hAffine j
     exact ⟨Set.range (V.f j).base, (hRopen (V.f j) (hR j)).isOpen_range⟩
-  let O : S.Cover.{v} Scheme.zariskiPrecoverage :=
-    Scheme.Cover.mkOfCovers (P := @IsOpenImmersion) V.I₀
+  let O : S.Cover.{v} AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.IsOpenImmersion) V.I₀
       (fun j => (U j).toScheme) (fun j => (U j).ι)
       (fun s => by
         obtain ⟨y, hy⟩ := V.covers s
         exact ⟨V.idx s, ⟨s, ⟨y, hy⟩⟩, rfl⟩)
   have hO (j : O.I₀) : P (pullback.snd f (O.f j)) := by
-    have : IsAffine (V.X j) := hAffine j
+    have : AlgebraicGeometry.IsAffine (V.X j) := hAffine j
     let B := (O.X j).affineCover
     have hB (i : B.I₀) : P (pullback.snd (pullback.snd f (O.f j)) (B.f i)) := by
       let w := B.f i ≫ O.f j
       let q := pullback.fst w (V.f j)
       let q' := pullback.snd w (V.f j)
-      have : IsOpenImmersion (O.f j) := O.map_prop j
-      have : IsOpenImmersion (B.f i) := B.map_prop i
+      have : AlgebraicGeometry.IsOpenImmersion (O.f j) := O.map_prop j
+      have : AlgebraicGeometry.IsOpenImmersion (B.f i) := B.map_prop i
       have hQ : Q q' :=
         Q.of_isPullback (IsPullback.of_hasPullback w (V.f j)) (hopenQ w inferInstance)
       have hpull : P (pullback.snd (pullback.snd f (V.f j)) q') :=
         pullback_snd_of_isStableUnderBaseChangeAgainst P _ q' hQ (hdata j)
-      have hsurj : Surjective q := by
-        rw [surjective_iff]
+      have hsurj : AlgebraicGeometry.Surjective q := by
+        rw [AlgebraicGeometry.surjective_iff]
         intro x
         obtain ⟨y, hy⟩ : ∃ y, (V.f j).base y = w.base x := (B.f i x).property
         obtain ⟨z, hz₁, -⟩ :=
-          Scheme.exists_preimage_of_isPullback
+          AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
             (IsPullback.of_hasPullback w (V.f j)) x y hy.symm
         exact ⟨z, hz₁⟩
       refine (pullback_snd_comp_iff (P := P) f (O.f j) (B.f i)).mpr ?_
       simpa [w] using hdesc q (hRbase (V.f j) w (hR j)) (pullback.snd f w)
         ((pullback_snd_parallel_iff (P := P) f (V.f j) w q' q pullback.condition.symm).mp hpull)
-    exact (inferInstance : P.IsLocalAtTarget Scheme.zariskiPrecoverage).of_zeroHypercover B hB
-  exact (inferInstance : P.IsLocalAtTarget Scheme.zariskiPrecoverage).of_zeroHypercover O hO
+    exact (inferInstance : P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage).of_zeroHypercover B hB
+  exact (inferInstance : P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage).of_zeroHypercover O hO
 
 /-- The criterion behind the three cases of Tag 034G: a property which is Zariski local on the
 target, stable under base change along `Q`, and which descends along surjective `R`-morphisms of
@@ -164,29 +166,29 @@ affine schemes, is local on the target for the topology generated by `Q`, provid
 `Q`-covering of an affine scheme is refined through open immersions by a covering by affine
 schemes with structure morphisms in `R`. -/
 theorem isLocalAtTarget_of_standardRefinement
-    {Q R : MorphismProperty Scheme.{u}}
+    {Q R : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [Q.IsStableUnderBaseChange]
     [P.IsStableUnderBaseChangeAgainst Q]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
-    (hdesc : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S']
-      (g : S' ⟶ S) [Surjective g] (_ : R g) (f : X ⟶ S),
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (hdesc : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
+      (g : S' ⟶ S) [AlgebraicGeometry.Surjective g] (_ : R g) (f : X ⟶ S),
         P (pullback.snd f g) → P f)
-    (hopenQ : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), IsOpenImmersion g → Q g)
-    (hRbase : ∀ {U S W : Scheme.{u}} [IsAffine U] [IsAffine S] [IsAffine W]
+    (hopenQ : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.IsOpenImmersion g → Q g)
+    (hRbase : ∀ {U S W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W]
       (g : U ⟶ S) (w : W ⟶ S), R g → R (pullback.fst w g))
-    (hRopen : ∀ {U S : Scheme.{u}} [IsAffine U] [IsAffine S]
+    (hRopen : ∀ {U S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S]
       (g : U ⟶ S), R g → IsOpenMap g)
-    (hrefine : ∀ {T : Scheme.{u}} [IsAffine T] (W : T.Cover.{u} (Scheme.precoverage Q)),
-      ∃ (V : T.Cover.{u} (Scheme.precoverage Q))
+    (hrefine : ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (W : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q)),
+      ∃ (V : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q))
         (r : V.toPreZeroHypercover.Hom W.toPreZeroHypercover),
-        (∀ j, IsAffine (V.X j)) ∧ (∀ j, R (V.f j)) ∧
-          ∀ j, IsOpenImmersion (r.h₀ j)) :
-    P.IsLocalAtTarget (Scheme.precoverage Q) := by
+        (∀ j, AlgebraicGeometry.IsAffine (V.X j)) ∧ (∀ j, R (V.f j)) ∧
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (r.h₀ j)) :
+    P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage Q) := by
   have := precoverage_isStableUnderBaseChange Q
   refine MorphismProperty.IsLocalAtTarget.mk_of_small
-    (P := P) (K := Scheme.precoverage Q) (fun {X Y f} 𝒲 hf i => ?_) (fun {X Y f} 𝒲 hdata => ?_)
+    (P := P) (K := AlgebraicGeometry.Scheme.precoverage Q) (fun {X Y f} 𝒲 hf i => ?_) (fun {X Y f} 𝒲 hdata => ?_)
   · have hq : Q (𝒲.f i) :=
-      ((Scheme.presieve₀_mem_precoverage_iff 𝒲.toPreZeroHypercover).mp 𝒲.mem₀).2 i
+      ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff 𝒲.toPreZeroHypercover).mp 𝒲.mem₀).2 i
     exact pullback_snd_of_isStableUnderBaseChangeAgainst P f (𝒲.f i) hq hf
   · let A := Y.affineCover
     rw [MorphismProperty.IsLocalAtTarget.iff_of_zeroHypercover (P := P) A]
@@ -208,21 +210,21 @@ theorem isLocalAtTarget_of_standardRefinement
 /-- An étale covering of an affine scheme is refined, through open immersions, by a covering by
 affine schemes which are standard étale over the target. This is the étale analogue of Tags
 0222 and 0228, and follows from the local structure of an étale morphism, Tag 02GT. -/
-theorem exists_affine_standardEtale_refinement {T : Scheme.{u}} [IsAffine T]
-    (W : T.Cover.{u} Scheme.etalePrecoverage) :
-    ∃ (V : T.Cover.{u} Scheme.etalePrecoverage)
+theorem exists_affine_standardEtale_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (W : T.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage) :
+    ∃ (V : T.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage)
       (r : V.toPreZeroHypercover.Hom W.toPreZeroHypercover),
-      (∀ j, IsAffine (V.X j)) ∧
-        (∀ j, ∀ (_ : IsAffine (V.X j)) (_ : IsAffine T), IsStandardEtale (V.f j)) ∧
-          ∀ j, IsOpenImmersion (r.h₀ j) := by
-  obtain ⟨hcov, hEt⟩ := (Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
-  have : IsAffine (⊤ : T.Opens).toScheme := isAffineOpen_top T
+      (∀ j, AlgebraicGeometry.IsAffine (V.X j)) ∧
+        (∀ j, ∀ (_ : AlgebraicGeometry.IsAffine (V.X j)) (_ : AlgebraicGeometry.IsAffine T), IsStandardEtale (V.f j)) ∧
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (r.h₀ j) := by
+  obtain ⟨hcov, hEt⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
+  have : AlgebraicGeometry.IsAffine (⊤ : T.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top T
   choose idx pt hpt using hcov
   choose O hO hmem hle hstd using fun t =>
     (etaleAt_iff_exists_isStandardEtale_restrict (W.f (idx t)) (pt t) ⊤
-      (isAffineOpen_top T) (by simp)).mp
+      (AlgebraicGeometry.isAffineOpen_top T) (by simp)).mp
       ((etale_iff_forall_etaleAt (W.f (idx t))).mp (hEt (idx t)) (pt t))
-  have : ∀ t : T, IsAffine (O t).toScheme := hO
+  have : ∀ t : T, AlgebraicGeometry.IsAffine (O t).toScheme := hO
   let chart (t : T) : (O t).toScheme ⟶ T :=
     (W.f (idx t)).resLE (⊤ : T.Opens) (O t) (hle t) ≫ T.topIso.hom
   have hfactor (t : T) : (O t).ι ≫ W.f (idx t) = chart t :=
@@ -233,34 +235,34 @@ theorem exists_affine_standardEtale_refinement {T : Scheme.{u}} [IsAffine T]
       (Arrow.isoMk (Iso.refl _) T.topIso.symm ?_)).mpr (hstd t)
     dsimp only [Arrow.mk_hom, Iso.refl_hom, Iso.symm_hom]
     rw [Category.id_comp, Category.assoc, T.topIso.hom_inv_id, Category.comp_id]
-  have hetale (t : T) : Etale (chart t) := by
+  have hetale (t : T) : AlgebraicGeometry.Etale (chart t) := by
     rw [← hfactor t]
-    have : Etale (W.f (idx t)) := hEt (idx t)
+    have : AlgebraicGeometry.Etale (W.f (idx t)) := hEt (idx t)
     infer_instance
   have hcovers (t : T) : ∃ j y, (chart j) y = t := by
     refine ⟨t, ⟨pt t, hmem t⟩, ?_⟩
     rw [← hfactor t]
     exact hpt t
-  exact ⟨Scheme.Cover.mkOfCovers (P := @Etale) (T : Type u)
+  exact ⟨AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.Etale) (T : Type u)
       (fun t => (O t).toScheme) chart hcovers hetale,
     ⟨idx, fun t => (O t).ι, hfactor⟩, hO,
-    fun t _ _ => hchart t, fun t => show IsOpenImmersion (O t).ι from inferInstance⟩
+    fun t _ _ => hchart t, fun t => show AlgebraicGeometry.IsOpenImmersion (O t).ι from inferInstance⟩
 
 /-- **Stacks Project, Tag 034G, étale case.** A property of morphisms of schemes which is
 Zariski local on the target and stable under étale base change is étale local on the target as
 soon as it descends along surjective standard étale morphisms of affine schemes. -/
 @[stacks 034G "étale case"]
 theorem isLocalAtTarget_etale_of_standard_descent
-    [P.IsStableUnderBaseChangeAgainst (@Etale)]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
-    (h : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S']
-      (g : S' ⟶ S) [Surjective g] (_hg : IsStandardEtale g)
+    [P.IsStableUnderBaseChangeAgainst (@AlgebraicGeometry.Etale)]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (h : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
+      (g : S' ⟶ S) [AlgebraicGeometry.Surjective g] (_hg : IsStandardEtale g)
       (f : X ⟶ S), P (pullback.snd f g) → P f) :
-    P.IsLocalAtTarget Scheme.etalePrecoverage := by
-  refine isLocalAtTarget_of_standardRefinement P (Q := @Etale)
-    (R := fun {A B} g => ∀ (_ : IsAffine A) (_ : IsAffine B), IsStandardEtale g)
+    P.IsLocalAtTarget AlgebraicGeometry.Scheme.etalePrecoverage := by
+  refine isLocalAtTarget_of_standardRefinement P (Q := @AlgebraicGeometry.Etale)
+    (R := fun {A B} g => ∀ (_ : AlgebraicGeometry.IsAffine A) (_ : AlgebraicGeometry.IsAffine B), IsStandardEtale g)
     (fun {A B Y} _ _ g _ hg f hp => h g (hg inferInstance inferInstance) f hp)
-    (fun {A B} g hi => by have : IsOpenImmersion g := hi; infer_instance)
+    (fun {A B} g hi => by have : AlgebraicGeometry.IsOpenImmersion g := hi; infer_instance)
     (fun {A B C} _ _ _ g w hg _ _ =>
       isStandardEtale_pullback_fst g w (hg inferInstance inferInstance))
     (fun {A B} _ _ g hg => ?_) (fun {T} _ W => ?_)
@@ -268,7 +270,7 @@ theorem isLocalAtTarget_etale_of_standard_descent
     let : Algebra.IsStandardEtale Γ(B, ⊤) Γ(A, ⊤) := hg inferInstance inferInstance
     have hring : g.appTop.hom.Etale :=
       RingHom.etale_algebraMap.mpr (inferInstance : Algebra.Etale _ _)
-    have : Etale g := (HasRingHomProperty.iff_of_isAffine (P := @Etale)).2 hring
+    have : AlgebraicGeometry.Etale g := (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).2 hring
     exact g.isOpenMap
   · exact exists_affine_standardEtale_refinement W
 
@@ -277,25 +279,25 @@ Zariski local on the target and stable under smooth base change is smooth local 
 soon as it descends along surjective standard smooth morphisms of affine schemes. -/
 @[stacks 034G "smooth case"]
 theorem isLocalAtTarget_smooth_of_standard_descent
-    [P.IsStableUnderBaseChangeAgainst (@Smooth)]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
-    (h : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S']
-      (g : S' ⟶ S) [Surjective g] (_hg : IsStandardSmooth g)
+    [P.IsStableUnderBaseChangeAgainst (@AlgebraicGeometry.Smooth)]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (h : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
+      (g : S' ⟶ S) [AlgebraicGeometry.Surjective g] (_hg : IsStandardSmooth g)
       (f : X ⟶ S), P (pullback.snd f g) → P f) :
-    P.IsLocalAtTarget (Scheme.precoverage (@Smooth)) := by
-  refine isLocalAtTarget_of_standardRefinement P (Q := @Smooth)
-    (R := fun {A B} g => ∀ (_ : IsAffine A) (_ : IsAffine B), IsStandardSmooth g)
+    P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth)) := by
+  refine isLocalAtTarget_of_standardRefinement P (Q := @AlgebraicGeometry.Smooth)
+    (R := fun {A B} g => ∀ (_ : AlgebraicGeometry.IsAffine A) (_ : AlgebraicGeometry.IsAffine B), IsStandardSmooth g)
     (fun {A B Y} _ _ g _ hg f hp => h g (hg inferInstance inferInstance) f hp)
-    (fun {A B} g hi => by have : IsOpenImmersion g := hi; infer_instance)
+    (fun {A B} g hi => by have : AlgebraicGeometry.IsOpenImmersion g := hi; infer_instance)
     (fun {A B C} _ _ _ g w hg _ _ =>
       isStandardSmooth_pullback_fst g w (hg inferInstance inferInstance))
     (fun {A B} _ _ g hg => ?_) (fun {T} _ W => ?_)
-  · have : Smooth g :=
-      (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).2
+  · have : AlgebraicGeometry.Smooth g :=
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).2
         (RingHom.IsStandardSmooth.smooth (hg inferInstance inferInstance))
     exact g.isOpenMap
   · obtain ⟨V, r, -, hstd, hopen⟩ := exists_finite_affine_standardSmooth_refinement W
-    exact ⟨V.cover, r, fun j => inferInstanceAs (IsAffine (Spec (V.X j))),
+    exact ⟨V.cover, r, fun j => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X j))),
       fun j _ _ => hstd j, hopen⟩
 
 /-- **Stacks Project, Tag 034G, syntomic case.** A property of morphisms of schemes which is
@@ -305,29 +307,30 @@ schemes. -/
 @[stacks 034G "syntomic case"]
 theorem isLocalAtTarget_syntomic_of_standard_descent
     [P.IsStableUnderBaseChangeAgainst (@Syntomic)]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
-    (h : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S']
-      (g : S' ⟶ S) [Surjective g] (_hg : IsStandardSyntomic g)
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (h : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
+      (g : S' ⟶ S) [AlgebraicGeometry.Surjective g] (_hg : IsStandardSyntomic g)
       (f : X ⟶ S), P (pullback.snd f g) → P f) :
-    P.IsLocalAtTarget (Scheme.precoverage (@Syntomic)) := by
+    P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage (@Syntomic)) := by
   refine isLocalAtTarget_of_standardRefinement P (Q := @Syntomic)
-    (R := fun {A B} g => ∀ (_ : IsAffine A) (_ : IsAffine B), IsStandardSyntomic g)
+    (R := fun {A B} g => ∀ (_ : AlgebraicGeometry.IsAffine A) (_ : AlgebraicGeometry.IsAffine B), IsStandardSyntomic g)
     (fun {A B Y} _ _ g _ hg f hp => h g (hg inferInstance inferInstance) f hp)
-    (fun {A B} g hi => by have : IsOpenImmersion g := hi; exact syntomic_of_isOpenImmersion g)
+    (fun {A B} g hi => by have : AlgebraicGeometry.IsOpenImmersion g := hi; exact syntomic_of_isOpenImmersion g)
     (fun {A B C} _ _ _ g w hg _ _ =>
       isStandardSyntomic_pullback_fst g w (hg inferInstance inferInstance))
     (fun {A B} _ _ g hg => ?_) (fun {T} _ W => ?_)
-  · have : UniversallyOpen g :=
+  · have : AlgebraicGeometry.UniversallyOpen g :=
       universallyOpen_of_syntomic
         (syntomic_of_standardSyntomic (hg inferInstance inferInstance))
     exact g.isOpenMap
   · have hcover : IsSyntomicCovering W.X W.f := by
       obtain ⟨hcov, hsyn⟩ :=
-        (Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
+        (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
       exact ⟨hsyn, Set.eq_univ_iff_forall.mpr fun x => Set.mem_iUnion.mpr (hcov x)⟩
     obtain ⟨V, r, -, hstd, hopen⟩ :=
       exists_finite_affine_standardSyntomic_refinement W.toPreZeroHypercover hcover
-    exact ⟨V.cover, r, fun j => inferInstanceAs (IsAffine (Spec (V.X j))),
+    exact ⟨V.cover, r, fun j => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X j))),
       fun j _ _ => hstd j, hopen⟩
 
 end AlgebraicGeometry
+end Stacks

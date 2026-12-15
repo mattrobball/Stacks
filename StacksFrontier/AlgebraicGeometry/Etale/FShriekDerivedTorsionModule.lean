@@ -52,16 +52,18 @@ statement be about that functor, and
 * [Stacks Project, Tag 0F59](https://stacks.math.columbia.edu/tag/0F59)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w r
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The direct image with compact support with coefficients in a ring `Λ` sends torsion étale
 sheaves of `Λ`-modules to torsion étale sheaves of `Λ`-modules: on underlying abelian sheaves it
@@ -99,3 +101,4 @@ public theorem moduleTorsionCohomologyProperty_moduleFShriekDerivedFunctor_fShri
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

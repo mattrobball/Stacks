@@ -102,9 +102,10 @@ implementation notes record what the arrows touching these two terms would need.
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap
   moduleOfDifferentials)
@@ -285,3 +286,4 @@ def schemeMorphismObstructionExtTwistedModule (M : FGModuleCat.{u} k) :
 end Deformation.Examples
 
 end
+end Stacks

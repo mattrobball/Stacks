@@ -39,13 +39,15 @@ recorded there.
 * [Stacks Project, Tag 0ANV](https://stacks.math.columbia.edu/tag/0ANV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The equivalences of **Stacks 0ANV** with tautness of the homomorphism derived instead of
 assumed. Let `φ : A ⟶ C` be a continuous homomorphism of weakly admissible topological rings
@@ -91,3 +93,4 @@ theorem formalSpectrumMap_finiteType_tfae_deriving_taut {A C : Type u} [CommRing
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

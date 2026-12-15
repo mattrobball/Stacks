@@ -57,7 +57,7 @@ Noetherian scheme. -/
 theorem coherent_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
     (F : X.Modules) :
     List.TFAE [
-      F.IsCoherent,
+      (Root.SheafOfModules.IsCoherent F),
       F.IsQuasicoherent ∧ F.IsFiniteType,
       F.IsFinitePresentation,
       ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU,
@@ -81,7 +81,7 @@ theorem coherent_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
 coherent. -/
 @[instance, stacks 01XZ "the structure sheaf is coherent"]
 theorem structureSheaf_isCoherent (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    (SheafOfModules.unit X.ringCatSheaf).IsCoherent := isCoherent_unit X
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) := isCoherent_unit X
 
 /-- **Stacks Project, Tag 01XZ.** A finite locally free module on a locally Noetherian scheme is
 coherent. -/
@@ -89,7 +89,7 @@ coherent. -/
 theorem isCoherent_of_isFiniteLocallyFree (X : Scheme.{u}) [IsLocallyNoetherian X]
     (F : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (C := Opens X) (J := Opens.grothendieckTopology X) F] :
-    F.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent F) := by
   obtain ⟨q, hlocal, hfinite⟩ :=
     (inferInstance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (C := Opens X) (J := Opens.grothendieckTopology X) F).exists_isFiniteLocallyFreeData

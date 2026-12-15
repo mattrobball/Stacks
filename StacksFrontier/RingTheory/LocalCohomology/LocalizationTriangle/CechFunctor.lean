@@ -132,7 +132,7 @@ theorem cechι_cechModMap (g : M ⟶ N) {s t : Finset (Fin r)} (hst : s ⊆ t)
 
 /-- The map induced by `g : M ⟶ N` on the degree-`p` term of the extended alternating Čech
 complex: `g` acts on each localized summand. -/
-def cechTermMap (g : M ⟶ N) (p : ℕ) : Cech.cechTerm f M p →ₗ[R] Cech.cechTerm f N p :=
+def cechTermMap (g : M ⟶ N) (p : ℕ) : Root.Cech.cechTerm f M p →ₗ[R] Root.Cech.cechTerm f N p :=
   DirectSum.toModule R _ _ fun s =>
     (DirectSum.lof R {t : Finset (Fin r) // t.card = p}
       (fun t => Cech.cechMod f N t.val) s).comp (cechModMap f g s.val)
@@ -181,14 +181,14 @@ universe. -/
 variable {M N P : ModuleCat.{max u v} R}
 
 /-- The map of extended alternating Čech complexes induced by a module map. -/
-def cechComplexMap (g : M ⟶ N) : Cech.cechComplex f M ⟶ Cech.cechComplex f N where
+def cechComplexMap (g : M ⟶ N) : Root.Cech.cechComplex f M ⟶ Root.Cech.cechComplex f N where
   f p := ModuleCat.ofHom (cechTermMap f g p)
   comm' p q hpq := by
     obtain rfl : p + 1 = q := hpq
-    have hM : (Cech.cechComplex f M).d p (p + 1) = ModuleCat.ofHom (Cech.cechD f M p) := by
-      simp only [Cech.cechComplex, CochainComplex.of_d]
-    have hN : (Cech.cechComplex f N).d p (p + 1) = ModuleCat.ofHom (Cech.cechD f N p) := by
-      simp only [Cech.cechComplex, CochainComplex.of_d]
+    have hM : (Root.Cech.cechComplex f M).d p (p + 1) = ModuleCat.ofHom (Cech.cechD f M p) := by
+      simp only [Root.Cech.cechComplex, CochainComplex.of_d]
+    have hN : (Root.Cech.cechComplex f N).d p (p + 1) = ModuleCat.ofHom (Cech.cechD f N p) := by
+      simp only [Root.Cech.cechComplex, CochainComplex.of_d]
     rw [hM, hN]
     exact ModuleCat.hom_ext (cechTermMap_comp_cechD f g p)
 
@@ -199,7 +199,7 @@ def cechComplexMap (g : M ⟶ N) : Cech.cechComplex f M ⟶ Cech.cechComplex f N
 /-- The extended alternating Čech complex `C^•(f₁, …, f_r; -)` as a functor from `R`-modules to
 `ℕ`-indexed cochain complexes of `R`-modules. -/
 def cechFunctor : ModuleCat.{max u v} R ⥤ CochainComplex (ModuleCat.{max u v} R) ℕ where
-  obj M := Cech.cechComplex f M
+  obj M := Root.Cech.cechComplex f M
   map g := cechComplexMap f g
   map_id M := HomologicalComplex.hom_ext _ _ fun p => by
     rw [cechComplexMap_f, cechTermMap_id, HomologicalComplex.id_f]
@@ -210,7 +210,7 @@ def cechFunctor : ModuleCat.{max u v} R ⥤ CochainComplex (ModuleCat.{max u v} 
     rfl
 
 /-- The Čech functor at a module is the Čech complex of that module. -/
-@[simp] theorem cechFunctor_obj : (cechFunctor.{v} f).obj M = Cech.cechComplex f M := rfl
+@[simp] theorem cechFunctor_obj : (cechFunctor.{v} f).obj M = Root.Cech.cechComplex f M := rfl
 
 /-- The Čech functor on a module map is the induced map of complexes. -/
 @[simp] theorem cechFunctor_map (g : M ⟶ N) :

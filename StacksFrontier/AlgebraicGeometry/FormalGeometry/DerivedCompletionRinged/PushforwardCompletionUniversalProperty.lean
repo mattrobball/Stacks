@@ -68,43 +68,43 @@ universe u
 namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 section Reflector
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-  [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
+  [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
 
 /-- **The universal property of derived completion as a bijection of hom-sets.** For a
 derived-complete `N`, composition with the unit `K ⟶ K^∧` is a bijection
 `Hom(K^∧, N) ≃ Hom(K, N)`. This is the hom-set bijection of the reflector adjunction of
 [Stacks, Tag 099F], read through the fully faithful inclusion of the derived-complete
 objects. -/
-theorem bijective_derivedCompletionUnit_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_derivedCompletionUnit_comp
     {K N : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    (hN : IsDerivedComplete.{u, u, u, u} X I N) :
-    Function.Bijective (fun g : (derivedCompletion X I).obj K ⟶ N ↦
-      (derivedCompletionUnit X I).app K ≫ g) := by
-  refine ⟨fun g g' e ↦ derivedCompletion_hom_ext X I hN e, fun h ↦ ⟨?_, ?_⟩⟩
-  · exact (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).map
-      (((derivedCompletionAdjunction X I).homEquiv K
+    (hN : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I N) :
+    Function.Bijective (fun g : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K ⟶ N ↦
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app K ≫ g) := by
+  refine ⟨fun g g' e ↦ Stacks.AlgebraicGeometry.RingedSite.derivedCompletion_hom_ext X I hN e, fun h ↦ ⟨?_, ?_⟩⟩
+  · exact (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).map
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdjunction X I).homEquiv K
         (⟨N, hN⟩ : ObjectProperty.FullSubcategory
-          (IsDerivedComplete.{u, u, u, u} X I))).symm h)
-  · exact ((derivedCompletionAdjunction X I).homEquiv_unit _ _ _).symm.trans
+          (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I))).symm h)
+  · exact ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdjunction X I).homEquiv_unit _ _ _).symm.trans
       (Equiv.apply_symm_apply _ _)
 
 end Reflector
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y)
   (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
   (I' : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-  (hI : PushforwardIdealCompatible f I I')
-  [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I')).IsRightAdjoint]
-  [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} Y I)).IsRightAdjoint]
+  (hI : Stacks.AlgebraicGeometry.RingedSite.PushforwardIdealCompatible f I I')
+  [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I')).IsRightAdjoint]
+  [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} Y I)).IsRightAdjoint]
 
 include hI
 
@@ -121,43 +121,43 @@ The two halves use nothing beyond the reflector adjunction: forwards, compositio
 bijections; backwards, the bijection at `N = (Rf_*K)^∧` produces the inverse, and the two
 identities it has to satisfy are checked by the uniqueness halves of the two universal
 properties, that of `(Rf_*K)^∧` and the assumed one of `Rf_*(K^∧)`. -/
-theorem isIso_derivedCompletionPushforwardComparison_iff_bijective
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_iff_bijective
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
-    IsIso ((derivedCompletionPushforwardComparison f I I' hI).app K) ↔
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison f I I' hI).app K) ↔
       ∀ N : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))),
-        IsDerivedComplete.{u, u, u, u} Y I N →
+        Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} Y I N →
           Function.Bijective (fun φ : (derivedPushforward.{u} f.toRingedToposSiteHom).obj
-              ((derivedCompletion X I').obj K) ⟶ N ↦
+              ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I').obj K) ⟶ N ↦
             (derivedPushforward.{u} f.toRingedToposSiteHom).map
-              ((derivedCompletionUnit X I').app K) ≫ φ) := by
+              ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I').app K) ≫ φ) := by
   refine ⟨fun hc N hN ↦ ?_, fun hb ↦ ?_⟩
   · have key : (fun φ : (derivedPushforward.{u} f.toRingedToposSiteHom).obj
-          ((derivedCompletion X I').obj K) ⟶ N ↦
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I').obj K) ⟶ N ↦
         (derivedPushforward.{u} f.toRingedToposSiteHom).map
-          ((derivedCompletionUnit X I').app K) ≫ φ) =
-        (fun ψ : (derivedCompletion Y I).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I').app K) ≫ φ) =
+        (fun ψ : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Y I).obj
             ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) ⟶ N ↦
-          (derivedCompletionUnit Y I).app
+          (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit Y I).app
             ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) ≫ ψ) ∘
         (fun φ : (derivedPushforward.{u} f.toRingedToposSiteHom).obj
-            ((derivedCompletion X I').obj K) ⟶ N ↦
-          (derivedCompletionPushforwardComparison f I I' hI).app K ≫ φ) := by
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I').obj K) ⟶ N ↦
+          (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison f I I' hI).app K ≫ φ) := by
       funext φ
       rw [Function.comp_apply, ← Category.assoc,
-        derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K]
+        Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K]
     rw [key]
-    exact (bijective_derivedCompletionUnit_comp Y I hN).comp
-      ⟨fun _ _ e ↦ (cancel_epi ((derivedCompletionPushforwardComparison f I I' hI).app K)).mp e,
-        fun ψ ↦ ⟨inv ((derivedCompletionPushforwardComparison f I I' hI).app K) ≫ ψ, by simp⟩⟩
-  · have hc := isDerivedComplete_derivedCompletion_obj Y I
+    exact (Stacks.AlgebraicGeometry.RingedSite.bijective_derivedCompletionUnit_comp Y I hN).comp
+      ⟨fun _ _ e ↦ (cancel_epi ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison f I I' hI).app K)).mp e,
+        fun ψ ↦ ⟨inv ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison f I I' hI).app K) ≫ ψ, by simp⟩⟩
+  · have hc := Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj Y I
       ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K)
     obtain ⟨ψ, hψ⟩ := (hb _ hc).2
-      ((derivedCompletionUnit Y I).app ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K))
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit Y I).app ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K))
     beta_reduce at hψ
-    have hcomp := derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K
-    refine ⟨ψ, derivedCompletion_hom_ext Y I hc ?_, ?_⟩
+    have hcomp := Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K
+    refine ⟨ψ, Stacks.AlgebraicGeometry.RingedSite.derivedCompletion_hom_ext Y I hc ?_, ?_⟩
     · rw [← Category.assoc, hcomp, hψ]; simp
-    · refine (hb _ (isDerivedComplete_derivedPushforward_derivedCompletion f I I' hI K)).1 ?_
+    · refine (hb _ (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion f I I' hI K)).1 ?_
       beta_reduce
       rw [← Category.assoc, hψ, hcomp]; simp
 
@@ -170,20 +170,20 @@ So that criterion is strictly stronger than its conclusion, and the objects it c
 exactly those with `Rf_*K` derived complete — for which the unit `Rf_*K ⟶ (Rf_*K)^∧` is
 invertible anyway. In particular it cannot be used to reach the general case of
 [Stacks, Tag 0A0G]. -/
-theorem isIso_map_derivedCompletionUnit_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_map_derivedCompletionUnit_iff
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
     IsIso ((derivedPushforward.{u} f.toRingedToposSiteHom).map
-        ((derivedCompletionUnit X I').app K)) ↔
-      IsDerivedComplete.{u, u, u, u} Y I
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I').app K)) ↔
+      Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} Y I
           ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) ∧
-        IsIso ((derivedCompletionPushforwardComparison f I I' hI).app K) := by
-  refine ⟨fun h ↦ ⟨(isDerivedComplete_iff_of_iso Y I (asIso ((derivedPushforward.{u}
-      f.toRingedToposSiteHom).map ((derivedCompletionUnit X I').app K)))).mpr
-      (isDerivedComplete_derivedPushforward_derivedCompletion f I I' hI K),
-    isIso_derivedCompletionPushforwardComparison_of_isIso_map_unit f I I' hI h⟩, ?_⟩
+        IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison f I I' hI).app K) := by
+  refine ⟨fun h ↦ ⟨(Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_of_iso Y I (asIso ((derivedPushforward.{u}
+      f.toRingedToposSiteHom).map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I').app K)))).mpr
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion f I I' hI K),
+    Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_of_isIso_map_unit f I I' hI h⟩, ?_⟩
   rintro ⟨hcomplete, hc⟩
-  have := isIso_derivedCompletionUnit_app Y I hcomplete
-  rw [← derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K]
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionUnit_app Y I hcomplete
+  rw [← Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionPushforwardComparison f I I' hI K]
   infer_instance
 
 end AlgebraicGeometry.RingedSite

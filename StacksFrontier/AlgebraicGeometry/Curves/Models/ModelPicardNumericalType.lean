@@ -61,7 +61,7 @@ normalized degree, hence degree, zero.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.NumericalType (picardRelationMap picardRelationMatrix picardGroup)
+open _root_.Stacks.AlgebraicGeometry.NumericalType (picardRelationMap picardRelationMatrix picardGroup)
 
 universe u
 

@@ -66,7 +66,7 @@ the computation is elementwise and why `cycle_connecting_apply` is stated under 
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap stalkObj stalkAddCommGroupFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap stalkObj stalkAddCommGroupFunctor)
 open Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.NaiveCotangentStalkBaseChange
 open Stacks.NaiveCotangentStalkJacobiZariski
@@ -81,7 +81,7 @@ noncomputable section
 
 namespace Stacks.SheafOfModules
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})
@@ -272,8 +272,8 @@ theorem stalk_connecting_cotangent_mk (z : T)
             (-1) ≫
           spaceJacobiZariskiConnecting A B C a b) ξ =
       (stalkAddCommGroupFunctor (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} C) z).map
-        ((spaceBaseChangeNaiveCotangentComplex A B C a b).toHomologyZero
-          (isZero_spaceBaseChangeNaiveCotangentComplex_X_one A B C a b))
+        ((CochainComplex.toHomologyZero (spaceBaseChangeNaiveCotangentComplex A B C a b)
+          (isZero_spaceBaseChangeNaiveCotangentComplex_X_one A B C a b)))
         ((stalkBaseChangeAddEquivZero A B C a b z).symm
           (-((1 : ToType (TopCat.Presheaf.stalk C.obj z)) ⊗ₜ
             (Algebra.Generators.self (ToType (TopCat.Presheaf.stalk A.obj z))

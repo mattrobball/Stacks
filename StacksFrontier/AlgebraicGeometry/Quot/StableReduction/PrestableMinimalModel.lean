@@ -47,90 +47,90 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
 /-- **`f_*𝒪 = 𝒪` universally for the family of curves of a morphism of schemes with fibres of
 dimension at most one**, as soon as the structure map of every base change along a scheme of the
 site is invertible. -/
-theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE_of_isIso_c
-    {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hfib : ∀ x, topologicalKrullDimAt
-      (((BigFppfOver.toScheme B integerBase hZ).map g).fiber
-        (((BigFppfOver.toScheme B integerBase hZ).map g) x))
-      (((BigFppfOver.toScheme B integerBase hZ).map g).asFiber x) ≤ 1)
-    (hc : ∀ (V : BigFppfOver B integerBase hZ) (v : V ⟶ U),
-      IsIso ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd g v)).c) :
-    HasUniversallyBijectiveGlobalFunctions B hZ
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) := by
+theorem _root_.Stacks.AlgebraicGeometry.hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE_of_isIso_c
+    {T U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (g : T ⟶ U)
+    (hflat : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g))
+    (hproper : IsProper ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g))
+    (hlfp : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g))
+    (hfib : ∀ x, Stacks.topologicalKrullDimAt
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g).fiber
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g) x))
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map g).asFiber x) ≤ 1)
+    (hc : ∀ (V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (v : V ⟶ U),
+      IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map (pullback.snd g v)).c) :
+    Stacks.AlgebraicGeometry.HasUniversallyBijectiveGlobalFunctions B hZ
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) := by
   intro Y' g'
-  refine Space.bijective_globalFunctionsMap_of_forall_schemeSpace _ fun V t => ?_
-  let hff := schemeSpaceFunctorFullyFaithful B (S := integerBase) hZ
+  refine Stacks.AlgebraicGeometry.Space.bijective_globalFunctionsMap_of_forall_schemeSpace _ fun V t => ?_
+  let hff := Stacks.AlgebraicGeometry.schemeSpaceFunctorFullyFaithful B (S := Stacks.AlgebraicGeometry.integerBase) hZ
   let v : V ⟶ U := hff.preimage (t ≫ g')
-  have hv : schemeSpaceMap v = t ≫ g' := hff.map_preimage _
+  have hv : Stacks.AlgebraicGeometry.schemeSpaceMap v = t ≫ g' := hff.map_preimage _
   have hsite : IsPullback (yoneda.map (pullback.fst g v)) (yoneda.map (pullback.snd g v))
       (yoneda.map g) (yoneda.map v) :=
     Functor.map_isPullback yoneda (IsPullback.of_hasPullback g v)
-  have hsp0 : IsPullback (schemeSpaceMap (pullback.fst g v)) (schemeSpaceMap (pullback.snd g v))
-      (schemeSpaceMap g) (schemeSpaceMap v) :=
+  have hsp0 : IsPullback (Stacks.AlgebraicGeometry.schemeSpaceMap (pullback.fst g v)) (Stacks.AlgebraicGeometry.schemeSpaceMap (pullback.snd g v))
+      (Stacks.AlgebraicGeometry.schemeSpaceMap g) (Stacks.AlgebraicGeometry.schemeSpaceMap v) :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hsite.w) hsite
-  have hsp : IsPullback (schemeSpaceMap (pullback.fst g v)) (schemeSpaceMap (pullback.snd g v))
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase
+  have hsp : IsPullback (Stacks.AlgebraicGeometry.schemeSpaceMap (pullback.fst g v)) (Stacks.AlgebraicGeometry.schemeSpaceMap (pullback.snd g v))
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase
       (t ≫ g') := hv ▸ hsp0
-  have sq := (AlgebraicSpaces.isPullback_fiberProduct B integerBase hZ
+  have sq := (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase hZ
     (ObjectProperty.homMk (pullback.snd
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
         g'.hom) :
-      AlgebraicSpaces.fiberProduct B integerBase hZ
-        (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g' ⟶
+      Stacks.AlgebraicGeometry.AlgebraicSpaces.fiberProduct B Stacks.AlgebraicGeometry.integerBase hZ
+        (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g' ⟶
           Y') t).paste_horiz
-    (AlgebraicSpaces.isPullback_fiberProduct B integerBase hZ
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g')
+    (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B Stacks.AlgebraicGeometry.integerBase hZ
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g')
   let e := sq.isoIsPullback _ _ hsp
   have he : (ObjectProperty.homMk (pullback.snd (ObjectProperty.homMk (pullback.snd
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
         g'.hom) :
-        AlgebraicSpaces.fiberProduct B integerBase hZ
-          (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g' ⟶
+        Stacks.AlgebraicGeometry.AlgebraicSpaces.fiberProduct B Stacks.AlgebraicGeometry.integerBase hZ
+          (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase g' ⟶
             Y').hom t.hom) :
-      AlgebraicSpaces.fiberProduct B integerBase hZ _ t ⟶ schemeSpace V) =
-      e.hom ≫ schemeSpaceMap (pullback.snd g v) :=
+      Stacks.AlgebraicGeometry.AlgebraicSpaces.fiberProduct B Stacks.AlgebraicGeometry.integerBase hZ _ t ⟶ Stacks.AlgebraicGeometry.schemeSpace V) =
+      e.hom ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (pullback.snd g v) :=
     (IsPullback.isoIsPullback_hom_snd _ _ _ _).symm
-  rw [he, Space.globalFunctionsMap_comp, RingHom.coe_comp]
-  refine ((Space.globalFunctionsMapEquiv B integerBase hZ e).bijective.of_comp_iff' _).2 ?_
-  rw [Space.bijective_globalFunctionsMap_schemeSpaceMap_iff]
+  rw [he, Stacks.AlgebraicGeometry.Space.globalFunctionsMap_comp, RingHom.coe_comp]
+  refine ((Stacks.AlgebraicGeometry.Space.globalFunctionsMapEquiv B Stacks.AlgebraicGeometry.integerBase hZ e).bijective.of_comp_iff' _).2 ?_
+  rw [Stacks.AlgebraicGeometry.Space.bijective_globalFunctionsMap_schemeSpaceMap_iff]
   have := hc V v
   exact (ConcreteCategory.isIso_iff_bijective _).1
-    (inferInstanceAs (IsIso (((BigFppfOver.toScheme B integerBase hZ).map
+    (inferInstanceAs (IsIso (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ).map
       (pullback.snd g v)).c.app (Opposite.op ⊤))))
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
 /-- The fibres of a morphism of schemes which is at-worst-nodal of relative dimension one, with
 geometrically connected fibres, have local dimension at most one. -/
-theorem topologicalKrullDimAt_fiber_le_one_of_isAtWorstNodal {X S : Scheme.{u}} (f : X ⟶ S)
-    [GeometricallyConnected f] (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
-    topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ 1 :=
-  (topologicalKrullDimAt_le_topologicalKrullDim _).trans
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_le_one_of_isAtWorstNodal {X S : Scheme.{u}} (f : X ⟶ S)
+    [GeometricallyConnected f] (hf : Stacks.AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
+    Stacks.topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ 1 :=
+  (Stacks.AlgebraicGeometry.topologicalKrullDimAt_le_topologicalKrullDim _).trans
     (Stacks.AlgebraicGeometry.NodalFamilyCohomology.topologicalKrullDim_fiber_le_one f hf (f x))
 
 /-- **The family of curves of a nodal morphism with geometrically connected fibres is
 prestable** ([Stacks, Tag 0E6T]). -/
-theorem isPrestableCurveFamily_curveFamilyOfFiberDimensionLE_of_isAtWorstNodal
-    {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.isPrestableCurveFamily_curveFamilyOfFiberDimensionLE_of_isAtWorstNodal
+    {T U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (g : T ⟶ U)
     (hflat : Flat ((𝒯).map g)) (hproper : IsProper ((𝒯).map g))
     (hlfp : LocallyOfFinitePresentation ((𝒯).map g))
-    (hfib : ∀ x, topologicalKrullDimAt (((𝒯).map g).fiber (((𝒯).map g) x))
+    (hfib : ∀ x, Stacks.topologicalKrullDimAt (((𝒯).map g).fiber (((𝒯).map g) x))
       (((𝒯).map g).asFiber x) ≤ 1)
     [GeometricallyConnected ((𝒯).map g)]
-    (hn : IsAtWorstNodalOfRelativeDimensionOne ((𝒯).map g)) :
-    IsPrestableCurveFamily B hZ
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) := by
-  refine ⟨(Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
-    isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget g).2 hn, ?_⟩
-  refine hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE_of_isIso_c g
+    (hn : Stacks.AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne ((𝒯).map g)) :
+    Stacks.AlgebraicGeometry.IsPrestableCurveFamily B hZ
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) := by
+  refine ⟨(Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase hZ
+    Stacks.AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget g).2 hn, ?_⟩
+  refine Stacks.AlgebraicGeometry.hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE_of_isIso_c g
     hflat hproper hlfp hfib fun V v => ?_
   open Stacks.AlgebraicGeometry.NodalFamilyCohomology in
   exact (isIso_c_and_isIso_c_of_isPullback_of_isAtWorstNodal ((𝒯).map g) hn).2
@@ -138,7 +138,7 @@ theorem isPrestableCurveFamily_curveFamilyOfFiberDimensionLE_of_isAtWorstNodal
 
 /-- A pullback of `g` along a map factoring through a residue field point is the pullback of
 the fibre over that point along the map to the residue field. -/
-private theorem exists_isPullback_fiberToSpecResidueField {X S W P : Scheme.{u}} (g : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isPullback_fiberToSpecResidueField {X S W P : Scheme.{u}} (g : X ⟶ S)
     (x : S) (a : W ⟶ Spec (S.residueField x)) {f : P ⟶ X} {h : P ⟶ W}
     (hP : IsPullback f h g (a ≫ S.fromSpecResidueField x)) :
     ∃ l, IsPullback l h (g.fiberToSpecResidueField x) a := by
@@ -147,36 +147,36 @@ private theorem exists_isPullback_fiberToSpecResidueField {X S W P : Scheme.{u}}
   convert hP using 1
   exact pullback.lift_fst _ _ _
 
-open ProperFlatFibreEulerCharacteristic in
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic in
 /-- **The genus of the fibres of a proper flat family over a connected base is constant**, when
 every fibre has dimension at most one and only constant global functions. -/
-theorem genus_fiberToSpecResidueField_eq_of_preconnectedSpace {Y S : Scheme.{u}} (g : Y ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.genus_fiberToSpecResidueField_eq_of_preconnectedSpace {Y S : Scheme.{u}} (g : Y ⟶ S)
     [IsProper g] [Flat g] [LocallyOfFinitePresentation g] [PreconnectedSpace S]
     (hdim : ∀ s, topologicalKrullDim (g.fiber s) ≤ 1)
     (h0 : ∀ s, IsIso ((Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫
       (g.fiberToSpecResidueField s).appTop)) (s t : S) :
-    genus (g.fiberToSpecResidueField s) = genus (g.fiberToSpecResidueField t) := by
+    Stacks.AlgebraicGeometry.genus (g.fiberToSpecResidueField s) = Stacks.AlgebraicGeometry.genus (g.fiberToSpecResidueField t) := by
   obtain ⟨hOfp, hOflat⟩ := isFinitePresentation_and_isFlatOver_of_isInvertible g
     (SheafOfModules.unit Y.ringCatSheaf) (Stacks.SheafOfModules.isInvertible_unit _ _)
-  have hfp : FinitePresentation g :=
-    FinitePresentation.mk inferInstance inferInstance inferInstance
+  have hfp : Stacks.AlgebraicGeometry.FinitePresentation g :=
+    Stacks.AlgebraicGeometry.FinitePresentation.mk inferInstance inferInstance inferInstance
   have hlc := isLocallyConstant_fibreEulerCharacteristic g hfp _ hOfp hOflat
   have hprop : ∀ y, IsProper (g.fiberToSpecResidueField y) := fun y =>
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback g (S.fromSpecResidueField y))
       inferInstance
   have hχ : ∀ y, fibreEulerCharacteristic g (SheafOfModules.unit Y.ringCatSheaf) y =
       (Module.finrank (S.residueField y)
-        (cohomologyOverField (S.residueField y) (g.fiberToSpecResidueField y)
+        (Stacks.AlgebraicGeometry.cohomologyOverField (S.residueField y) (g.fiberToSpecResidueField y)
         (SheafOfModules.unit (g.fiber y).ringCatSheaf) 0) : ℤ) -
-        (genus (g.fiberToSpecResidueField y) : ℤ) := fun y => by
+        (Stacks.AlgebraicGeometry.genus (g.fiberToSpecResidueField y) : ℤ) := fun y => by
     have := hprop y
-    exact (eulerSum_congr _ _ (Scheme.Modules.pullbackUnitIso (g.fiberι y))).trans
-      (PowerSeriesFamily.eulerSum_unit_eq_finrank_sub_genus _ (hdim y))
+    exact (eulerSum_congr _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (g.fiberι y))).trans
+      (Stacks.AlgebraicGeometry.PowerSeriesFamily.eulerSum_unit_eq_finrank_sub_genus _ (hdim y))
   have h1 : ∀ y, Module.finrank (S.residueField y)
-      (cohomologyOverField (S.residueField y) (g.fiberToSpecResidueField y)
+      (Stacks.AlgebraicGeometry.cohomologyOverField (S.residueField y) (g.fiberToSpecResidueField y)
         (SheafOfModules.unit (g.fiber y).ringCatSheaf) 0) = 1 := fun y => by
     have := h0 y
-    exact finrank_cohomologyOverField_unit_zero_eq_one _
+    exact Stacks.AlgebraicGeometry.finrank_cohomologyOverField_unit_zero_eq_one _
   have hconst := hlc.apply_eq_of_preconnectedSpace s t
   rw [hχ, hχ, h1, h1] at hconst
   omega
@@ -184,21 +184,21 @@ theorem genus_fiberToSpecResidueField_eq_of_preconnectedSpace {Y S : Scheme.{u}}
 /-- **The genus of a fibre of the family of curves of a morphism of schemes over a field-valued
 point.** If every fibre of `g` over a point of its base has genus `g₀`, so does every scheme `V`
 presenting the fibre of the family of curves of `g` over a field-valued point `Spec L ⟶ U`. -/
-theorem genus_eq_of_isPullback_curveFamilyOfFiberDimensionLE
-    {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.genus_eq_of_isPullback_curveFamilyOfFiberDimensionLE
+    {T U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (g : T ⟶ U)
     (hflat : Flat ((𝒯).map g)) (hproper : IsProper ((𝒯).map g))
     (hlfp : LocallyOfFinitePresentation ((𝒯).map g))
-    (hfib : ∀ x, topologicalKrullDimAt (((𝒯).map g).fiber (((𝒯).map g) x))
+    (hfib : ∀ x, Stacks.topologicalKrullDimAt (((𝒯).map g).fiber (((𝒯).map g) x))
       (((𝒯).map g).asFiber x) ≤ 1) {g₀ : ℕ}
-    (hg : ∀ s, genus (((𝒯).map g).fiberToSpecResidueField s) = g₀)
-    {p : Space.FieldValuedPoint B integerBase hZ
-      (schemeSpace (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).base).obj}
-    {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject}
-    {q : yoneda.obj V ⟶ (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).total.obj}
+    (hg : ∀ s, Stacks.AlgebraicGeometry.genus (((𝒯).map g).fiberToSpecResidueField s) = g₀)
+    {p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B Stacks.AlgebraicGeometry.integerBase hZ
+      (Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).base).obj}
+    {V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} {v : V ⟶ p.siteObject}
+    {q : yoneda.obj V ⟶ (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).total.obj}
     (hq : IsPullback q (yoneda.map v)
-      (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
+      (Stacks.AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib).toBase.hom
       (yonedaEquiv.symm p.value)) :
-    genus ((𝒯).map v) = g₀ := by
+    Stacks.AlgebraicGeometry.genus ((𝒯).map v) = g₀ := by
   have hval : yonedaEquiv.symm p.value = yoneda.map p.value :=
     yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map _).symm
   rw [hval] at hq
@@ -218,11 +218,11 @@ theorem genus_eq_of_isPullback_curveFamilyOfFiberDimensionLE
     ((Scheme.SpecToEquivOfField p.carrier _).symm_apply_apply t).symm
   have hright := IsPullback.of_hasPullback ((𝒯).map g) (((𝒯).obj U).fromSpecResidueField x)
   have hright := IsPullback.of_hasPullback ((𝒯).map g) (((𝒯).obj U).fromSpecResidueField x)
-  obtain ⟨l, hleft⟩ := exists_isPullback_fiberToSpecResidueField ((𝒯).map g) x (Spec.map ψ)
+  obtain ⟨l, hleft⟩ := Stacks.AlgebraicGeometry.exists_isPullback_fiberToSpecResidueField ((𝒯).map g) x (Spec.map ψ)
     (by rw [← hφ]; exact hsch)
   have : IsProper (((𝒯).map g).fiberToSpecResidueField x) :=
     MorphismProperty.of_isPullback hright inferInstance
-  rw [genus_eq_of_isPullback _ _ ψ.hom l ((𝒯).map v) _ hleft]
+  rw [Stacks.AlgebraicGeometry.genus_eq_of_isPullback _ _ ψ.hom l ((𝒯).map v) _ hleft]
   exact hg x
 
 end AlgebraicGeometry
@@ -234,20 +234,20 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The spectrum of the fraction field of a discrete valuation ring lies in every big fppf site
 containing the spectrum of the ring. -/
-theorem contains_spec_of_isFractionRing {B : BigFppfSite.{u}} (hR : B.Contains (Spec (.of R))) :
+theorem contains_spec_of_isFractionRing {B : AlgebraicGeometry.BigFppfSite.{u}} (hR : B.Contains (Spec (.of R))) :
     B.Contains (Spec (.of K)) := by
   have := genericFiberSpec_isOpenImmersion (R := R) (K := K)
   exact lt_of_le_of_lt
-    (Scheme.size_le_of_mono_quasiCompact (Spec.map (CommRingCat.ofHom (algebraMap R K)))) hR
+    (AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact (Spec.map (CommRingCat.ofHom (algebraMap R K)))) hR
 
 /-- A curve with semistable reduction has a minimal model which is at-worst-nodal of relative
 dimension one, with geometrically connected fibres. -/
 theorem exists_isMinimalModel_isAtWorstNodal_geometricallyConnected {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (h : HasSemistableReduction R c hc) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of R))
-      (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsMinimalModel c q eY ∧ IsAtWorstNodalOfRelativeDimensionOne q ∧
+      (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsMinimalModel c q eY ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q ∧
         GeometricallyConnected q := by
   obtain ⟨Y, q, eY, hY, hn⟩ := exists_isMinimalModel_isAtWorstNodal_of_hasSemistableReduction c hc h
   refine ⟨Y, q, eY, hY, hn, ?_⟩
@@ -268,12 +268,12 @@ connected fibres. Every fibre of `q` has dimension at most one, only constant gl
 ([Stacks, Tag 0GKA] (a)), and the genus of `C`. -/
 theorem fibres_of_isAtWorstNodal {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsProper c]
     {Y : Scheme.{u}} {q : Y ⟶ Spec (.of R)}
-    {eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))} (hY : IsModel c q eY)
-    [IsProper q] [GeometricallyConnected q] (hn : IsAtWorstNodalOfRelativeDimensionOne q) :
+    {eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))} (hY : IsModel c q eY)
+    [IsProper q] [GeometricallyConnected q] (hn : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) :
     (∀ s, topologicalKrullDim (q.fiber s) ≤ 1) ∧
       (∀ s, IsIso ((Scheme.ΓSpecIso (.of ((Spec (.of R)).residueField s))).inv ≫
         (q.fiberToSpecResidueField s).appTop)) ∧
-      ∀ s, genus (q.fiberToSpecResidueField s) = genus c := by
+      ∀ s, AlgebraicGeometry.genus (q.fiberToSpecResidueField s) = AlgebraicGeometry.genus c := by
   have hdim : ∀ s, topologicalKrullDim (q.fiber s) ≤ 1 := fun s =>
     Stacks.AlgebraicGeometry.NodalFamilyCohomology.topologicalKrullDim_fiber_le_one q hn s
   have h0 : ∀ s, IsIso ((Scheme.ΓSpecIso (.of ((Spec (.of R)).residueField s))).inv ≫
@@ -283,15 +283,15 @@ theorem fibres_of_isAtWorstNodal {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsPr
         q hn).2 (IsPullback.of_hasPullback q ((Spec (.of R)).fromSpecResidueField s) :
           IsPullback (q.fiberι s) (q.fiberToSpecResidueField s) q _)
     have : IsIso (q.fiberToSpecResidueField s).appTop :=
-      PowerSeriesFamily.isIso_appTop_of_isIso_c _
+      AlgebraicGeometry.PowerSeriesFamily.isIso_appTop_of_isIso_c _
     infer_instance
   refine ⟨hdim, h0, fun s => ?_⟩
   have : Flat q := hY.1
   have : LocallyOfFinitePresentation q :=
     (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff q).mpr hn |>.2.1
-  rw [genus_fiberToSpecResidueField_eq_of_preconnectedSpace q hdim h0 s
+  rw [AlgebraicGeometry.genus_fiberToSpecResidueField_eq_of_preconnectedSpace q hdim h0 s
     (genericPoint (Spec (.of R)))]
-  have := isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
+  have := AlgebraicGeometry.isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
   obtain ⟨φ, hφ⟩ :=
     Stacks.EtaleCohomology.SmoothBaseChange.exists_spec_map_comp_fromSpecResidueField_eq
       (genericPointInclusion R K)
@@ -304,14 +304,14 @@ theorem fibres_of_isAtWorstNodal {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsPr
       (Spec.map φ ≫ (Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R)))) := by
     rw [hφ]
     exact IsPullback.of_hasPullback q _
-  obtain ⟨l, hl⟩ := exists_isPullback_fiberToSpecResidueField q _ _ hP
+  obtain ⟨l, hl⟩ := AlgebraicGeometry.exists_isPullback_fiberToSpecResidueField q _ _ hP
   have : IsProper (q.fiberToSpecResidueField (genericPoint (Spec (.of R)))) :=
     MorphismProperty.of_isPullback hsq inferInstance
-  have hgen := genus_eq_of_isPullback ((Spec (.of R)).residueField (genericPoint (Spec (.of R))))
+  have hgen := AlgebraicGeometry.genus_eq_of_isPullback ((Spec (.of R)).residueField (genericPoint (Spec (.of R))))
     K φ.hom l (pullback.snd q (genericPointInclusion R K)) _ hl
   have : IsProper (pullback.snd q (genericPointInclusion R K)) := inferInstance
   refine hgen.symm.trans ?_
-  rw [← hY.2.2.2, genus_comp_iso_eq K _ eY]
+  rw [← hY.2.2.2, AlgebraicGeometry.genus_comp_iso_eq K _ eY]
 
 /-- **A curve with semistable reduction is the generic fibre of a prestable family of curves of
 its genus.** Let `C` be a smooth projective curve over `K` with `H⁰(C, 𝒪_C) = K` which has
@@ -319,32 +319,32 @@ semistable reduction. Its minimal model `q : Y ⟶ Spec R` defines a family of c
 which is prestable ([Stacks, Tag 0E6T]), all of whose fibres over fields have the genus of `C`,
 and of which `C` is the generic fibre: a morphism of families of curves from the family of `C`
 over `Spec K` lying over `Spec K ⟶ Spec R`. -/
-theorem exists_isPrestableCurveFamily_of_hasSemistableReduction (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+theorem exists_isPrestableCurveFamily_of_hasSemistableReduction (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (h : HasSemistableReduction R c hc) :
     ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (q : Y ⟶ Spec (.of R)) (hflat : Flat q)
       (hproper : IsProper q) (hlfp : LocallyOfFinitePresentation q)
       (hfib : ∀ x, topologicalKrullDimAt (q.fiber (q x)) (q.asFiber x) ≤ 1),
-      IsPrestableCurveFamily B hZ
-          (curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hR q) hflat hproper hlfp
+      AlgebraicGeometry.IsPrestableCurveFamily B hZ
+          (AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ (AlgebraicGeometry.integerSiteMap B hZ hY hR q) hflat hproper hlfp
             hfib) ∧
-        (∀ (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace
-            (curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hR q) hflat hproper hlfp
+        (∀ (p : AlgebraicGeometry.Space.FieldValuedPoint B AlgebraicGeometry.integerBase hZ (AlgebraicGeometry.schemeSpace
+            (AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ (AlgebraicGeometry.integerSiteMap B hZ hY hR q) hflat hproper hlfp
               hfib).base).obj)
-          (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject)
-          (q' : yoneda.obj V ⟶ (curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hR q)
+          (V : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ) (v : V ⟶ p.siteObject)
+          (q' : yoneda.obj V ⟶ (AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ (AlgebraicGeometry.integerSiteMap B hZ hY hR q)
             hflat hproper hlfp hfib).total.obj),
-          IsPullback q' (yoneda.map v) (curveFamilyOfFiberDimensionLE B hZ
-            (integerSiteMap B hZ hY hR q) hflat hproper hlfp hfib).toBase.hom
+          IsPullback q' (yoneda.map v) (AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ
+            (AlgebraicGeometry.integerSiteMap B hZ hY hR q) hflat hproper hlfp hfib).toBase.hom
             (yonedaEquiv.symm p.value) →
-          genus ((BigFppfOver.toScheme B integerBase hZ).map v) = genus c) ∧
-        ∃ φ : @curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
+          AlgebraicGeometry.genus ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map v) = AlgebraicGeometry.genus c) ∧
+        ∃ φ : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
             (contains_spec_of_isFractionRing hR)
-            (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶
-            curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hR q) hflat hproper hlfp
+            (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶
+            AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ (AlgebraicGeometry.integerSiteMap B hZ hY hR q) hflat hproper hlfp
               hfib,
-          φ.baseMap = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
+          φ.baseMap = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
             (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
   have : IsProper c := hc.isProper
   have hK : B.Contains (Spec (.of K)) := contains_spec_of_isFractionRing hR
@@ -353,15 +353,15 @@ theorem exists_isPrestableCurveFamily_of_hasSemistableReduction (B : BigFppfSite
   have := hYm.isProper
   have := hgc
   obtain ⟨hflat, hlfp, -⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff q).mpr hn
-  have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hR
-  have hfib := topologicalKrullDimAt_fiber_le_one_of_isAtWorstNodal q hn
+  have hY : B.Contains Y := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hR
+  have hfib := AlgebraicGeometry.topologicalKrullDimAt_fiber_le_one_of_isAtWorstNodal q hn
   obtain ⟨-, -, hgen⟩ := fibres_of_isAtWorstNodal c hYm.isModel hn
   have : GeometricallyConnected
-      ((BigFppfOver.toScheme B integerBase hZ).map (integerSiteMap B hZ hY hR q)) := hgc
+      ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map (AlgebraicGeometry.integerSiteMap B hZ hY hR q)) := hgc
   refine ⟨Y, hY, q, hflat, inferInstance, hlfp, hfib,
-    isPrestableCurveFamily_curveFamilyOfFiberDimensionLE_of_isAtWorstNodal _ _ _ _ _ hn,
-    fun p V v q' hq' => genus_eq_of_isPullback_curveFamilyOfFiberDimensionLE
-      (integerSiteMap B hZ hY hR q) _ _ _ _ hgen hq',
+    AlgebraicGeometry.isPrestableCurveFamily_curveFamilyOfFiberDimensionLE_of_isAtWorstNodal _ _ _ _ _ hn,
+    fun p V v q' hq' => AlgebraicGeometry.genus_eq_of_isPullback_curveFamilyOfFiberDimensionLE
+      (AlgebraicGeometry.integerSiteMap B hZ hY hR q) _ _ _ _ hgen hq',
     ?_⟩
   have he : eY.hom ≫ pullback.snd q (Spec.map (CommRingCat.ofHom (algebraMap R K))) = c :=
     hYm.isModel.2.2.2
@@ -369,11 +369,11 @@ theorem exists_isPrestableCurveFamily_of_hasSemistableReduction (B : BigFppfSite
       (algebraMap R K)))) c q (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
     IsPullback.of_iso_pullback ⟨by rw [Category.assoc, pullback.condition, ← he,
       Category.assoc]⟩ eY rfl he
-  exact ⟨{ baseMap := integerSiteMap B hZ hK hR (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-           totalMap := schemeSpaceMap (integerSiteMap B hZ
-             (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c hK) hY
+  exact ⟨{ baseMap := AlgebraicGeometry.integerSiteMap B hZ hK hR (Spec.map (CommRingCat.ofHom (algebraMap R K)))
+           totalMap := AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ
+             (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c hK) hY
              (eY.hom ≫ pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K)))))
-           cartesian := isPullback_schemeSpaceMap_integerSiteMap hcart }, rfl⟩
+           cartesian := AlgebraicGeometry.isPullback_schemeSpaceMap_integerSiteMap hcart }, rfl⟩
 
 end Stacks.Models
 

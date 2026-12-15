@@ -124,14 +124,16 @@ remains unproved.
 * [Stacks Project, Tag 08YT](https://stacks.math.columbia.edu/tag/08YT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-! ### The augmentation ideal and its Koszul class -/
 
@@ -145,18 +147,18 @@ kernel of `aeval g`; this file imports it rather than restating it. -/
 
 /-- The generators `X s - g s` of the augmentation ideal lie in it. -/
 lemma X_sub_C_mem_augmentationIdeal (s : σ) :
-    X s - C (g s) ∈ augmentationIdeal g := by
+    _root_.MvPolynomial.X s - _root_.MvPolynomial.C (g s) ∈ augmentationIdeal g := by
   simp [mem_augmentationIdeal]
 
 /-- The generator `X i - g i` of the augmentation ideal is nonzero: its coefficient at the
 monomial `X i` is `1`. -/
 lemma X_sub_C_ne_zero [Nontrivial B] (i : σ) :
-    (X i - C (g i) : MvPolynomial σ B) ≠ 0 := by
+    (_root_.MvPolynomial.X i - _root_.MvPolynomial.C (g i) : MvPolynomial σ B) ≠ 0 := by
   classical
   intro h
   have h3 : (Finsupp.single i 1 : σ →₀ ℕ) ≠ 0 := by simp [Finsupp.single_eq_zero]
-  have h1 : (X i - C (g i) : MvPolynomial σ B).coeff (Finsupp.single i 1) = 1 := by
-    rw [AddMonoidAlgebra.coeff_sub_apply, coeff_X_same, coeff_C,
+  have h1 : (_root_.MvPolynomial.X i - _root_.MvPolynomial.C (g i) : MvPolynomial σ B).coeff (Finsupp.single i 1) = 1 := by
+    rw [AddMonoidAlgebra.coeff_sub_apply, _root_.MvPolynomial.coeff_X_same, _root_.MvPolynomial.coeff_C,
       ite_eq_right (fun hh => h3 hh.symm), sub_zero]
   rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h1
   exact zero_ne_one h1
@@ -189,14 +191,14 @@ residue ring: the Leibniz rule produces the extra term `a · ∂t/∂X i`, which
 because `a` does. -/
 def augmentationPderiv (i : σ) :
     augmentationIdeal g →ₗ[MvPolynomial σ B] MvPolynomial σ B ⧸ augmentationIdeal g where
-  toFun a := Ideal.Quotient.mk _ (pderiv i (a : MvPolynomial σ B))
+  toFun a := Ideal.Quotient.mk _ (_root_.MvPolynomial.pderiv i (a : MvPolynomial σ B))
   map_add' a b := by
-    change Ideal.Quotient.mk _ (pderiv i ((a : MvPolynomial σ B) + (b : MvPolynomial σ B))) = _
+    change Ideal.Quotient.mk _ (_root_.MvPolynomial.pderiv i ((a : MvPolynomial σ B) + (b : MvPolynomial σ B))) = _
     rw [map_add, map_add]
   map_smul' t a := by
-    change Ideal.Quotient.mk _ (pderiv i (t * (a : MvPolynomial σ B))) = _
-    rw [pderiv_mul, map_add,
-      show (Ideal.Quotient.mk (augmentationIdeal g)) (pderiv i t * (a : MvPolynomial σ B)) = 0 from
+    change Ideal.Quotient.mk _ (_root_.MvPolynomial.pderiv i (t * (a : MvPolynomial σ B))) = _
+    rw [_root_.MvPolynomial.pderiv_mul, map_add,
+      show (Ideal.Quotient.mk (augmentationIdeal g)) (_root_.MvPolynomial.pderiv i t * (a : MvPolynomial σ B)) = 0 from
         (Ideal.Quotient.eq_zero_iff_mem).2 (Ideal.mul_mem_left _ _ a.property),
       zero_add]
     rfl
@@ -213,18 +215,18 @@ def augmentationPairing (i j : σ) :
 /-- The pairing sends `a ⊗ b` to the product of the residues of `∂a/∂X i` and `∂b/∂X j`. -/
 lemma augmentationPairing_tmul (i j : σ) (a b : augmentationIdeal g) :
     augmentationPairing g i j (a ⊗ₜ b) =
-      Ideal.Quotient.mk _ (pderiv i (a : MvPolynomial σ B)) *
-        Ideal.Quotient.mk _ (pderiv j (b : MvPolynomial σ B)) := by
+      Ideal.Quotient.mk _ (_root_.MvPolynomial.pderiv i (a : MvPolynomial σ B)) *
+        Ideal.Quotient.mk _ (_root_.MvPolynomial.pderiv j (b : MvPolynomial σ B)) := by
   simp [augmentationPairing, augmentationPderiv]
 
 /-- **The Koszul class** `(X i - g i) ⊗ (X j - g j) - (X j - g j) ⊗ (X i - g i)` of the
 augmentation ideal. -/
 def augmentationKoszulClass (i j : σ) :
     augmentationIdeal g ⊗[MvPolynomial σ B] augmentationIdeal g :=
-  ⟨X i - C (g i), X_sub_C_mem_augmentationIdeal g i⟩ ⊗ₜ
-      ⟨X j - C (g j), X_sub_C_mem_augmentationIdeal g j⟩ -
-    ⟨X j - C (g j), X_sub_C_mem_augmentationIdeal g j⟩ ⊗ₜ
-      ⟨X i - C (g i), X_sub_C_mem_augmentationIdeal g i⟩
+  ⟨_root_.MvPolynomial.X i - _root_.MvPolynomial.C (g i), X_sub_C_mem_augmentationIdeal g i⟩ ⊗ₜ
+      ⟨_root_.MvPolynomial.X j - _root_.MvPolynomial.C (g j), X_sub_C_mem_augmentationIdeal g j⟩ -
+    ⟨_root_.MvPolynomial.X j - _root_.MvPolynomial.C (g j), X_sub_C_mem_augmentationIdeal g j⟩ ⊗ₜ
+      ⟨_root_.MvPolynomial.X i - _root_.MvPolynomial.C (g i), X_sub_C_mem_augmentationIdeal g i⟩
 
 /-- The Koszul class is killed by multiplication `𝒦 ⊗_Ō 𝒦 → Ō`, the ring being commutative. -/
 lemma mulMap_augmentationKoszulClass (i j : σ) :
@@ -237,7 +239,7 @@ lemma mulMap_augmentationKoszulClass (i j : σ) :
 lemma augmentationPairing_augmentationKoszulClass {i j : σ} (hij : i ≠ j) :
     augmentationPairing g i j (augmentationKoszulClass g i j) = 1 := by
   rw [augmentationKoszulClass, map_sub, augmentationPairing_tmul, augmentationPairing_tmul]
-  simp [pderiv_X_of_ne hij, pderiv_X_of_ne hij.symm]
+  simp [_root_.MvPolynomial.pderiv_X_of_ne hij, _root_.MvPolynomial.pderiv_X_of_ne hij.symm]
 
 /-- The Koszul class is nonzero, being detected by the pairing. -/
 lemma augmentationKoszulClass_ne_zero [Nontrivial B] {i j : σ} (hij : i ≠ j) :
@@ -329,14 +331,14 @@ variable (k : Type u) [CommRing k] (σ : Type u)
 variable `X s` of `𝒪(U)` to the variable `X s` of `Ō(U)`. -/
 abbrev diagonalCoeffMap :
     MvPolynomial σ k →+* MvPolynomial σ (MvPolynomial σ k) :=
-  MvPolynomial.map (C : k →+* MvPolynomial σ k)
+  MvPolynomial.map (_root_.MvPolynomial.C : k →+* MvPolynomial σ k)
 
 /-- The augmentation `Ō(U) = B[S] ⟶ B̲(U) = B` of the **diagonal object** `U = (S, g)` of the
 site, the one with `g s = X s`: evaluation of a polynomial over `B = k[S]` at the variables
 of `B`. -/
 abbrev diagonalAug :
     MvPolynomial σ (MvPolynomial σ k) →+* MvPolynomial σ k :=
-  eval₂Hom (RingHom.id (MvPolynomial σ k)) (X : σ → MvPolynomial σ k)
+  _root_.MvPolynomial.eval₂Hom (RingHom.id (MvPolynomial σ k)) (_root_.MvPolynomial.X : σ → MvPolynomial σ k)
 
 /-- **At the diagonal object the augmentation `𝒪(U) ⟶ B̲(U)` is the identity of `k[S]`.** Two
 consequences, both used: `B̲(U)` is free of rank one over `𝒪(U)`, and the coefficient map
@@ -383,16 +385,17 @@ theorem baseChange_diagonal_counterexample [Nontrivial k] {i j : σ} (hij : i �
     ¬ IsZero (((Tor' (ModuleCat.{u} (MvPolynomial σ (MvPolynomial σ k))) 1).obj
         (ModuleCat.of (MvPolynomial σ (MvPolynomial σ k))
           (MvPolynomial σ (MvPolynomial σ k) ⧸
-            augmentationIdeal (X : σ → MvPolynomial σ k)))).obj
+            augmentationIdeal (_root_.MvPolynomial.X : σ → MvPolynomial σ k)))).obj
       (ModuleCat.of (MvPolynomial σ (MvPolynomial σ k))
-        (augmentationIdeal (X : σ → MvPolynomial σ k)))) :=
+        (augmentationIdeal (_root_.MvPolynomial.X : σ → MvPolynomial σ k)))) :=
   ⟨diagonalAug_comp_diagonalCoeffMap k σ,
     fun M n => isZero_tor_succ_of_bijective_augmentation _
       (bijective_diagonalAugmentation k σ) M n,
-    not_isZero_tor_one_augmentationQuotient (X : σ → MvPolynomial σ k) hij⟩
+    not_isZero_tor_one_augmentationQuotient (_root_.MvPolynomial.X : σ → MvPolynomial σ k) hij⟩
 
 end Diagonal
 
 end MvPolynomial
 
 end
+end Stacks

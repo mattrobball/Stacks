@@ -91,15 +91,17 @@ declaration that carries the tag.
 * [Stacks Project, Tag 050K](https://stacks.math.columbia.edu/tag/050K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **The relative diagonal of a composite factors through the comparison 1-morphism.** For
@@ -111,11 +113,11 @@ theorem relativeDiagonal_comp (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
       relativeDiagonal B S hS f ≫ mapBase B S hS f f g := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  apply BasedCategory.BasedFunctor.ext'
-  exact (TwoFibreProductOver.diagonal_comp_mapBase
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom)).symm
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
+  exact (CategoryTheory.TwoFibreProductOver.diagonal_comp_mapBase
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom)).symm
 
 /-- **The comparison 1-morphism is representable by algebraic spaces.** It is a base change of the
 relative diagonal `Δ_{𝒵/𝒯}` (`AlgebraicGeometry.Stack.AlgebraicStacks.mapBaseSquare`), which is
@@ -126,14 +128,14 @@ theorem isRepresentableByAlgebraicSpaces_mapBase {𝒯 : Stack.AlgebraicStacks.{
     IsRepresentableByAlgebraicSpaces B S hS (mapBase B S hS f g h).hom.hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, u, u} B S hS 𝒵.val
     (twoFibreProduct B S hS h h).val (twoFibreProduct B S hS (f ≫ h) (g ≫ h)).val
-    (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒵.val 𝒯.val h.hom)
+    (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒵.val 𝒯.val h.hom)
     (mapCospan B S hS f g h).hom
     (mapBaseSquare B S hS f g h) (isTwoFibreProduct_mapBaseSquare B S hS f g h)
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS h)
 
 /-- The underlying functor of `Δ_{f ≫ g}` is that of `Δ_f` followed by that of `i`. -/
 private theorem relativeDiagonal_comp_hom (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
-    _root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
+    Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
         (f ≫ g).hom =
       (relativeDiagonal B S hS f).hom ≫ (mapBase B S hS f f g).hom := by
   rw [← Bicategory.InducedBicategory.bicategory_comp_hom]
@@ -180,10 +182,10 @@ theorem prop_relativeDiagonal_comp
     (hatlas : ∀ {X Y : AlgebraicSpaces B S hS} (k : X ⟶ Y) {T : BigFppfOver B S hS}
       {a : yoneda.obj T ⟶ Y.obj},
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       P (Limits.pullback.snd k (ObjectProperty.homMk a :
         (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)) → P k)
@@ -194,12 +196,12 @@ theorem prop_relativeDiagonal_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS f f).val.val.p y
-            (CatFiberedInGroupoids.homFunctor
-              (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
+              (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
                 𝒴.val f.hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (hPi : ∀ (U : BigFppfOver B S hS)
@@ -209,11 +211,11 @@ theorem prop_relativeDiagonal_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (twoFibreProduct B S hS f f).val.val.p
             (twoFibreProduct B S hS (f ≫ g) (f ≫ g)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor (mapBase B S hS f f g).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapBase B S hS f f g).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -223,12 +225,12 @@ theorem prop_relativeDiagonal_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS (f ≫ g) (f ≫ g)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor
-              (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
+              (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
                 𝒵.val (f ≫ g).hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
@@ -298,3 +300,4 @@ theorem isQuasiSeparated_comp (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) (hf : IsQu
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

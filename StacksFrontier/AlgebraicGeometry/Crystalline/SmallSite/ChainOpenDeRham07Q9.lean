@@ -39,6 +39,7 @@ zero `M ⊗̂_D Ω^•_D ⟶ M' ⊗̂_{D'} Ω^•_{D'}`.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,18 +52,19 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable (S : GlobalCrystallineSituation.{u}) {V : S.S.scheme.Opens} {W : S.X.Opens}
   (hV : IsAffineOpen V) (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase S ⁻¹ᵁ V)
   {X' : Scheme.{u}} (f : X' ⟶ S.X) (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ}
-  (ch : AlphaPChain p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
+  (ch : AlgebraicGeometry.AlphaPChain p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
   (he : f.app W ≫ e.hom = ch.toTop)
   (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsQuasiCoherentCrystal S F)
   [IsAffine (restrict S V W hVW).X] [IsAffine (restrict S V W hVW).S.scheme]
@@ -165,3 +167,6 @@ theorem smul_id_homology_sectionsMap_of_rowZero07Q9 (q : ℤ)
     (sectionsMapArrowIso07Q9 S hV hW hVW f hW₂ ch e he F hF) h j
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

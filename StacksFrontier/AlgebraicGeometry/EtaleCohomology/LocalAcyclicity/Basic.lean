@@ -112,12 +112,12 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **Every base change of a morphism of schemes lies, together with its target, in a big étale
 site.** -/
-public theorem exists_bigEtaleSite_contains_pullback {X S S' : Scheme.{u}} (f : X ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_bigEtaleSite_contains_pullback {X S S' : Scheme.{u}} (f : X ⟶ S)
     (g : S' ⟶ S) :
-    ∃ B : BigEtaleSite.{u}, B.Contains (pullback f g) ∧ B.Contains S' :=
+    ∃ B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}, B.Contains (pullback f g) ∧ B.Contains S' :=
   have := small_pair.{u} (pullback f g) S'
-  ⟨BigEtaleSite.ofSet {pullback f g, S'},
-    BigEtaleSite.contains_ofSet _ (by simp), BigEtaleSite.contains_ofSet _ (by simp)⟩
+  ⟨Stacks.AlgebraicGeometry.BigEtaleSite.ofSet {pullback f g, S'},
+    Stacks.AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp), Stacks.AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)⟩
 
 /-! ### Local acyclicity relative to an object of the derived category -/
 
@@ -132,19 +132,19 @@ to the derived sections of `K` on the variety of vanishing cycles `F_{x,t}` is a
 The geometric point `t` is not assumed to be an algebraic geometric point of
 `Spec 𝒪^{sh}_{S,f(x)}`, and `GeometricPoint` imposes no such condition. -/
 @[sga "4½ Th_finitude 2.12"]
-def IsLocallyAcyclicAt (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
-    (hS : B.Contains S) (f : X ⟶ S) (K : smallEtaleDerivedCategory X) (x : GeometricPoint X) :
+def _root_.Stacks.AlgebraicGeometry.IsLocallyAcyclicAt (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
+    (hS : B.Contains S) (f : X ⟶ S) (K : smallEtaleDerivedCategory X) (x : Stacks.AlgebraicGeometry.GeometricPoint X) :
     Prop :=
-  ∀ t : GeometricPoint (strictHenselization B S hS (x.map f)),
-    IsIso ((vanishingCyclesFibreMap B hX hS f x t).app K)
+  ∀ t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)),
+    IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app K)
 
 /-- **Part (2) of [Stacks, Tag 0GJP].** A morphism of schemes `f : X ⟶ S` is *locally acyclic
 relative to* an object `K` of `D(X_étale)` if it is locally acyclic relative to `K` at every
 geometric point of `X`. -/
 @[sga "4½ Th_finitude 2.12"]
-def IsLocallyAcyclicRelative (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
+def _root_.Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
     (hS : B.Contains S) (f : X ⟶ S) (K : smallEtaleDerivedCategory X) : Prop :=
-  ∀ x : GeometricPoint X, IsLocallyAcyclicAt B hX hS f K x
+  ∀ x : Stacks.AlgebraicGeometry.GeometricPoint X, Stacks.AlgebraicGeometry.IsLocallyAcyclicAt B hX hS f K x
 
 /-- **Part (3) of [Stacks, Tag 0GJP].** A morphism of schemes `f : X ⟶ S` is *universally
 locally acyclic relative to* an object `K` of `D(X_étale)` if for every morphism `g : S' ⟶ S` of
@@ -156,11 +156,11 @@ site containing the base change and its target: local acyclicity of a morphism i
 relative to such a site, and no site contains all schemes. There always is one, by
 `AlgebraicGeometry.exists_bigEtaleSite_contains_pullback`. -/
 @[sga "4½ Th_finitude 2.12"]
-def IsUniversallyLocallyAcyclicRelative {X S : Scheme.{u}} (f : X ⟶ S)
+def _root_.Stacks.AlgebraicGeometry.IsUniversallyLocallyAcyclicRelative {X S : Scheme.{u}} (f : X ⟶ S)
     (K : smallEtaleDerivedCategory X) : Prop :=
-  ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B : BigEtaleSite.{u})
+  ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (hX' : B.Contains (pullback f g)) (hS' : B.Contains S'),
-    IsLocallyAcyclicRelative B hX' hS' (pullback.snd f g)
+    Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative B hX' hS' (pullback.snd f g)
       ((smallEtaleDerivedPullbackAb (pullback.fst f g)).obj K)
 
 /-! ### Local acyclicity with constant torsion coefficients -/
@@ -174,11 +174,11 @@ Primality to the characteristic is spelled out: either `κ(x)` has characteristi
 case no condition on `n` beyond positivity is imposed, or `n` is coprime to that characteristic.
 Together with `0 < n` this says exactly that `n` is invertible in `κ(x)`. -/
 @[sga "4½ Arcata 5.1.3" "partial"]
-def IsLocallyAcyclic (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
+def _root_.Stacks.AlgebraicGeometry.IsLocallyAcyclic (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X)
     (hS : B.Contains S) (f : X ⟶ S) : Prop :=
-  ∀ (x : GeometricPoint X) (n : ℕ), 0 < n →
+  ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X) (n : ℕ), 0 < n →
     (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) →
-      IsLocallyAcyclicAt B hX hS f (smallEtaleConstantZModComplex X n) x
+      Stacks.AlgebraicGeometry.IsLocallyAcyclicAt B hX hS f (smallEtaleConstantZModComplex X n) x
 
 /-- **Part (5) of [Stacks, Tag 0GJP].** A morphism of schemes `f : X ⟶ S` is *universally locally
 acyclic* if for every morphism `g : S' ⟶ S` of schemes the base change `X ×_S S' ⟶ S'` of `f` is
@@ -187,10 +187,10 @@ locally acyclic.
 As in `AlgebraicGeometry.IsUniversallyLocallyAcyclicRelative` the condition is asked of every
 morphism `g : S' ⟶ S`, inside every big étale site containing the base change and its target;
 `AlgebraicGeometry.exists_bigEtaleSite_contains_pullback` provides one for each `g`. -/
-def IsUniversallyLocallyAcyclic {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B : BigEtaleSite.{u})
+def _root_.Stacks.AlgebraicGeometry.IsUniversallyLocallyAcyclic {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+  ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (hX' : B.Contains (pullback f g)) (hS' : B.Contains S'),
-    IsLocallyAcyclic B hX' hS' (pullback.snd f g)
+    Stacks.AlgebraicGeometry.IsLocallyAcyclic B hX' hS' (pullback.snd f g)
 
 /-! ### The definition -/
 
@@ -218,39 +218,39 @@ The varieties of vanishing cycles are formed inside a big étale site, so clause
 étale sites containing `X ×_S S'` and `S'`, of which there is always at least one
 (`AlgebraicGeometry.exists_bigEtaleSite_contains_pullback`). -/
 @[stacks 0GJP]
-public theorem localAcyclicity_iff_isIso_vanishingCyclesFibreMap (B : BigEtaleSite.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.localAcyclicity_iff_isIso_vanishingCyclesFibreMap (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S)
     (K : smallEtaleDerivedCategory X) :
-    (∀ x : GeometricPoint X, IsLocallyAcyclicAt B hX hS f K x ↔
-        ∀ t : GeometricPoint (strictHenselization B S hS (x.map f)),
-          IsIso ((vanishingCyclesFibreMap B hX hS f x t).app K)) ∧
-      (IsLocallyAcyclicRelative B hX hS f K ↔
-        ∀ (x : GeometricPoint X)
-          (t : GeometricPoint (strictHenselization B S hS (x.map f))),
-          IsIso ((vanishingCyclesFibreMap B hX hS f x t).app K)) ∧
-      (IsUniversallyLocallyAcyclicRelative f K ↔
-        ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B' : BigEtaleSite.{u})
+    (∀ x : Stacks.AlgebraicGeometry.GeometricPoint X, Stacks.AlgebraicGeometry.IsLocallyAcyclicAt B hX hS f K x ↔
+        ∀ t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)),
+          IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app K)) ∧
+      (Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative B hX hS f K ↔
+        ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+          (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f))),
+          IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app K)) ∧
+      (Stacks.AlgebraicGeometry.IsUniversallyLocallyAcyclicRelative f K ↔
+        ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B' : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
           (hX' : B'.Contains (pullback f g)) (hS' : B'.Contains S')
-          (x' : GeometricPoint (pullback f g))
-          (t' : GeometricPoint
-            (strictHenselization B' S' hS' (x'.map (pullback.snd f g)))),
-          IsIso ((vanishingCyclesFibreMap B' hX' hS'
+          (x' : Stacks.AlgebraicGeometry.GeometricPoint (pullback f g))
+          (t' : Stacks.AlgebraicGeometry.GeometricPoint
+            (Stacks.AlgebraicGeometry.strictHenselization B' S' hS' (x'.map (pullback.snd f g)))),
+          IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B' hX' hS'
               (pullback.snd f g) x' t').app
             ((smallEtaleDerivedPullbackAb (pullback.fst f g)).obj K))) ∧
-      (IsLocallyAcyclic B hX hS f ↔
-        ∀ (x : GeometricPoint X) (n : ℕ), 0 < n →
+      (Stacks.AlgebraicGeometry.IsLocallyAcyclic B hX hS f ↔
+        ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X) (n : ℕ), 0 < n →
           (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) →
-            ∀ t : GeometricPoint (strictHenselization B S hS (x.map f)),
-              IsIso ((vanishingCyclesFibreMap B hX hS f x t).app
+            ∀ t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)),
+              IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
                 (smallEtaleConstantZModComplex X n))) ∧
-      (IsUniversallyLocallyAcyclic f ↔
-        ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B' : BigEtaleSite.{u})
+      (Stacks.AlgebraicGeometry.IsUniversallyLocallyAcyclic f ↔
+        ∀ (S' : Scheme.{u}) (g : S' ⟶ S) (B' : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
           (hX' : B'.Contains (pullback f g)) (hS' : B'.Contains S')
-          (x' : GeometricPoint (pullback f g)) (n : ℕ), 0 < n →
+          (x' : Stacks.AlgebraicGeometry.GeometricPoint (pullback f g)) (n : ℕ), 0 < n →
           (ringChar x'.residueField = 0 ∨ n.Coprime (ringChar x'.residueField)) →
-            ∀ t' : GeometricPoint
-              (strictHenselization B' S' hS' (x'.map (pullback.snd f g))),
-              IsIso ((vanishingCyclesFibreMap B' hX' hS'
+            ∀ t' : Stacks.AlgebraicGeometry.GeometricPoint
+              (Stacks.AlgebraicGeometry.strictHenselization B' S' hS' (x'.map (pullback.snd f g))),
+              IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B' hX' hS'
                   (pullback.snd f g) x' t').app
                 (smallEtaleConstantZModComplex (pullback f g) n))) :=
   ⟨fun _ => Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩

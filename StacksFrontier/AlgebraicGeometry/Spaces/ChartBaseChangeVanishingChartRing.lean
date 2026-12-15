@@ -65,15 +65,17 @@ matter, without it.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The map on sections of the restriction of a map of modules to an étale scheme chart `V`,
@@ -99,11 +101,11 @@ diagram.  The two `AlgebraicGeometry.Space.chartDiagramAlgebra` instances are th
 because `AlgebraicGeometry.Space.chartSpaceIdChartDiagram` carries the same vertical morphism
 and `AlgebraicGeometry.Space.chartDiagramPullback` sees nothing else. -/
 private theorem val_app_eq_zero_iff_lTensor_chartDiagramAlgebra (f : X ⟶ Y)
-    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) (u : F ⟶ G)
+    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : F ⟶ G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI : Algebra
         (chartRing B S hS (chartSpace B S hS Y d.V).obj (chartSpace B S hS Y d.V).property
           (chartSpaceIdChartDiagram B S hS f d).V)
@@ -130,11 +132,11 @@ affine chart of the source.  The base ring of the tensor product, and with it th
 map on sections of `u`, stay in the chart-space reading; see the implementation notes of this
 file for why, and for why nothing is lost. -/
 theorem val_app_eq_zero_iff_lTensor_chartRing (f : X ⟶ Y)
-    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) (u : F ⟶ G)
+    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : F ⟶ G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI : Algebra
         (chartRing B S hS (chartSpace B S hS Y d.V).obj (chartSpace B S hS Y d.V).property
           (chartSpaceIdChartDiagram B S hS f d).V)
@@ -149,3 +151,4 @@ theorem val_app_eq_zero_iff_lTensor_chartRing (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

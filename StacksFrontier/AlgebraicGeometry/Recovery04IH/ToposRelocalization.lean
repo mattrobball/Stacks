@@ -66,9 +66,10 @@ identities is the observation recorded in
 * [Stacks Project, Tag 04J4](https://stacks.math.columbia.edu/tag/04J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.LocalizedRingedTopos
 
@@ -212,3 +213,4 @@ theorem sheafRelocalizationMorphism_isLocallyRinged (s : G ⟶ F) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

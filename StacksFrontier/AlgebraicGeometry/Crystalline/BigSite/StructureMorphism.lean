@@ -130,13 +130,15 @@ is recorded in the first of them.
 * [Stacks Project, Tag 07MG](https://stacks.math.columbia.edu/tag/07MG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe v₁ v₂ v₃ w w' u₁ u₂ u₃ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E] (A : Type w) [Category.{w'} A]
@@ -186,10 +188,10 @@ noncomputable def zariskiOverMorphism {X Y : Scheme.{u}} (f : X ⟶ Y) :
       (Sheaf (Scheme.zariskiTopology.over Y) (Type (u + 1))) where
   pushforward := (Over.map f).sheafPushforwardCocontinuous (Type (u + 1))
     (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y)
-  inverseImage := (Over.map f).sheafPullbackCocontinuous (Type (u + 1))
-    (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y)
-  adj := (Over.map f).sheafAdjunctionPullbackCocontinuous (Type (u + 1))
-    (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y)
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map f) (Type (u + 1))
+    (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f) (Type (u + 1))
+    (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y))
   preservesFiniteLimits := inferInstance
 
 /-- **The morphisms of big Zariski topoi compose.**  Both composites are the sheaf pushforward
@@ -200,10 +202,10 @@ noncomputable def zariskiOverMorphismComp {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b 
   have : (Over.map a ⋙ Over.map b).IsCocontinuous (Scheme.zariskiTopology.over X)
       (Scheme.zariskiTopology.over Z) :=
     CategoryTheory.isCocontinuous_comp _ _ _ (Scheme.zariskiTopology.over Y)
-  (Functor.sheafPushforwardCocontinuousComp (Type (u + 1))
+  (CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1))
       (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Y)
       (Scheme.zariskiTopology.over Z) (Over.map a) (Over.map b)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousCongr (Type (u + 1))
+    CategoryTheory.Functor.sheafPushforwardCocontinuousCongr (Type (u + 1))
       (Scheme.zariskiTopology.over X) (Scheme.zariskiTopology.over Z)
       (Over.map a ⋙ Over.map b) (Over.map (a ≫ b)) (Over.mapComp_eq a b).symm
 
@@ -212,7 +214,6 @@ end AlgebraicGeometry
 namespace Crystalline.GlobalCrystallineSituation
 
 open Thickening
-open _root_.Crystalline.Stacks.Thickenings
 
 /-- **Stacks Project, Tag 07ID.**  The forgetful functor `CRIS(X/S) ⥤ Sch/X` is cocontinuous for
 the Zariski topologies.  A Zariski covering of the thickened scheme `U` of an object `(U, T, δ)`
@@ -270,10 +271,10 @@ noncomputable def zariskiComparison (S : GlobalCrystallineSituation.{u}) :
     MorphismOfTopoi (topos S) (Sheaf (Scheme.zariskiTopology.over S.X) (Type (u + 1))) where
   pushforward := (forget S).sheafPushforwardCocontinuous (Type (u + 1)) (topology S)
     (Scheme.zariskiTopology.over S.X)
-  inverseImage := (forget S).sheafPullbackCocontinuous (Type (u + 1)) (topology S)
-    (Scheme.zariskiTopology.over S.X)
-  adj := (forget S).sheafAdjunctionPullbackCocontinuous (Type (u + 1)) (topology S)
-    (Scheme.zariskiTopology.over S.X)
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (forget S) (Type (u + 1)) (topology S)
+    (Scheme.zariskiTopology.over S.X))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (forget S) (Type (u + 1)) (topology S)
+    (Scheme.zariskiTopology.over S.X))
   preservesFiniteLimits := inferInstance
 
 /-- **Stacks Project, Tag 07IE.**  The functor `CRIS(X/S) ⥤ Sch/S`, `(U, T, δ)/S ↦ U/S`: forget
@@ -302,10 +303,10 @@ noncomputable def structureMorphism (S : GlobalCrystallineSituation.{u}) :
       (Sheaf (Scheme.zariskiTopology.over S.S.scheme) (Type (u + 1))) where
   pushforward := (structureFunctor S).sheafPushforwardCocontinuous (Type (u + 1)) (topology S)
     (Scheme.zariskiTopology.over S.S.scheme)
-  inverseImage := (structureFunctor S).sheafPullbackCocontinuous (Type (u + 1)) (topology S)
-    (Scheme.zariskiTopology.over S.S.scheme)
-  adj := (structureFunctor S).sheafAdjunctionPullbackCocontinuous (Type (u + 1)) (topology S)
-    (Scheme.zariskiTopology.over S.S.scheme)
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (structureFunctor S) (Type (u + 1)) (topology S)
+    (Scheme.zariskiTopology.over S.S.scheme))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (structureFunctor S) (Type (u + 1)) (topology S)
+    (Scheme.zariskiTopology.over S.S.scheme))
   preservesFiniteLimits := inferInstance
 
 section Compatibility
@@ -347,7 +348,7 @@ the cocontinuous functor `(U, T, δ) ↦ U/Y`. -/
 noncomputable def changeBaseZariskiSquare (S S' : GlobalCrystallineSituation.{u})
     (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
-    ((zariskiOverMorphism g).comp (zariskiComparison S)).pushforward ≅
+    ((AlgebraicGeometry.zariskiOverMorphism g).comp (zariskiComparison S)).pushforward ≅
       ((zariskiComparison S').comp (changeBaseMorphism S S' f g h)).pushforward :=
   have : (forget S ⋙ Over.map g).IsCocontinuous (topology S)
       (Scheme.zariskiTopology.over S'.X) :=
@@ -355,13 +356,13 @@ noncomputable def changeBaseZariskiSquare (S S' : GlobalCrystallineSituation.{u}
   have : (changeBase S S' f g h ⋙ forget S').IsCocontinuous (topology S)
       (Scheme.zariskiTopology.over S'.X) :=
     CategoryTheory.isCocontinuous_comp _ _ _ (topology S')
-  (Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
+  (CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
       (Scheme.zariskiTopology.over S.X) (Scheme.zariskiTopology.over S'.X)
       (forget S) (Over.map g)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (topology S)
+    CategoryTheory.Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (topology S)
       (Scheme.zariskiTopology.over S'.X) (forget S ⋙ Over.map g)
       (changeBase S S' f g h ⋙ forget S') (changeBase_comp_forget (h := h)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S) (topology S')
+    CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S) (topology S')
       (Scheme.zariskiTopology.over S'.X) (changeBase S S' f g h) (forget S')
 
 /-- **Stacks Project, Tag 07IE.**  The closed fibre `S₀ = V(I)` of a divided power scheme on which
@@ -405,7 +406,7 @@ noncomputable def closedFiberMorphism (S : GlobalCrystallineSituation.{u})
 noncomputable def comparisonSquare (S : GlobalCrystallineSituation.{u})
     (hp : ∀ x : DividedPowerScheme.closedFiber S.S,
       IsNilpotent (S.p : (DividedPowerScheme.closedFiber S.S).presheaf.stalk x)) :
-    ((zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).pushforward ≅
+    ((AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).pushforward ≅
       ((zariskiComparison (closedFiberSituation S hp)).comp
         (closedFiberMorphism S hp)).pushforward :=
   changeBaseZariskiSquare S (closedFiberSituation S hp) (𝟙 S.S) S.toClosedFiber
@@ -415,18 +416,18 @@ noncomputable def comparisonSquare (S : GlobalCrystallineSituation.{u})
 along `X ⟶ S₀` and `S₀ ⟶ S` compose to the one along `X ⟶ S`. -/
 @[stacks 07IE "the big Zariski triangle of the diagram, as topoi"]
 noncomputable def zariskiStructureTriangle (S : GlobalCrystallineSituation.{u}) :
-    ((zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
-        (zariskiOverMorphism S.toClosedFiber)).pushforward ≅
-      (zariskiOverMorphism (sourceToBase S)).pushforward :=
-  zariskiOverMorphismComp S.toClosedFiber (DividedPowerScheme.closedFiberι S.S)
+    ((AlgebraicGeometry.zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
+        (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)).pushforward ≅
+      (AlgebraicGeometry.zariskiOverMorphism (sourceToBase S)).pushforward :=
+  AlgebraicGeometry.zariskiOverMorphismComp S.toClosedFiber (DividedPowerScheme.closedFiberι S.S)
 
 /-- **Stacks Project, Tag 07IE.**  The structure morphism is the composite of the
 crystalline-to-Zariski comparison `U_{X/S}` with the big Zariski morphism along `X ⟶ S`. -/
 @[stacks 07IE "the structure morphism through the big Zariski topos of X, as topoi"]
 noncomputable def structureTriangle (S : GlobalCrystallineSituation.{u}) :
-    ((zariskiOverMorphism (sourceToBase S)).comp (zariskiComparison S)).pushforward ≅
+    ((AlgebraicGeometry.zariskiOverMorphism (sourceToBase S)).comp (zariskiComparison S)).pushforward ≅
       (structureMorphism S).pushforward :=
-  (Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
+  (CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
     (Scheme.zariskiTopology.over S.X) (Scheme.zariskiTopology.over S.S.scheme)
     (forget S) (Over.map (sourceToBase S))).symm
 
@@ -437,12 +438,12 @@ as the definition of the structure morphism when `p` is locally nilpotent on `S�
 noncomputable def closedFiberStructureTriangle (S : GlobalCrystallineSituation.{u})
     (hp : ∀ x : DividedPowerScheme.closedFiber S.S,
       IsNilpotent (S.p : (DividedPowerScheme.closedFiber S.S).presheaf.stalk x)) :
-    ((zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
+    ((AlgebraicGeometry.zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
         ((zariskiComparison (closedFiberSituation S hp)).comp
           (closedFiberMorphism S hp))).pushforward ≅
       (structureMorphism S).pushforward :=
   Functor.isoWhiskerRight (comparisonSquare S hp).symm
-      (zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).pushforward ≪≫
+      (AlgebraicGeometry.zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).pushforward ≪≫
     Functor.isoWhiskerLeft (zariskiComparison S).pushforward
       (zariskiStructureTriangle S) ≪≫
     structureTriangle S
@@ -456,7 +457,7 @@ the nose. -/
 noncomputable def changeBaseStructureSquare (S S' : GlobalCrystallineSituation.{u})
     (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
-    ((zariskiOverMorphism f.hom).comp (structureMorphism S)).pushforward ≅
+    ((AlgebraicGeometry.zariskiOverMorphism f.hom).comp (structureMorphism S)).pushforward ≅
       ((structureMorphism S').comp (changeBaseMorphism S S' f g h)).pushforward :=
   have : (structureFunctor S ⋙ Over.map f.hom).IsCocontinuous (topology S)
       (Scheme.zariskiTopology.over S'.S.scheme) :=
@@ -464,16 +465,17 @@ noncomputable def changeBaseStructureSquare (S S' : GlobalCrystallineSituation.{
   have : (changeBase S S' f g h ⋙ structureFunctor S').IsCocontinuous (topology S)
       (Scheme.zariskiTopology.over S'.S.scheme) :=
     CategoryTheory.isCocontinuous_comp _ _ _ (topology S')
-  (Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
+  (CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S)
       (Scheme.zariskiTopology.over S.S.scheme) (Scheme.zariskiTopology.over S'.S.scheme)
       (structureFunctor S) (Over.map f.hom)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (topology S)
+    CategoryTheory.Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (topology S)
       (Scheme.zariskiTopology.over S'.S.scheme) (structureFunctor S ⋙ Over.map f.hom)
       (changeBase S S' f g h ⋙ structureFunctor S')
       (changeBase_comp_structureFunctor (h := h)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S) (topology S')
+    CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (topology S) (topology S')
       (Scheme.zariskiTopology.over S'.S.scheme) (changeBase S S' f g h) (structureFunctor S')
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

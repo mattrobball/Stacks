@@ -41,9 +41,11 @@ identifies the degree-zero boundaries with that kernel.
 * [Stacks Project, Tag 0BZ9](https://stacks.math.columbia.edu/tag/0BZ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -152,3 +154,4 @@ end GradedDividedPowerPolynomial
 end DividedPowers.TateResolution
 
 end
+end Stacks

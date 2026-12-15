@@ -21,9 +21,10 @@ section of `F`: a family `t P ∈ F(P)` indexed by the objects `P` of `El Z` wit
 * `CategoryTheory.PresheafOfCategories.elementsTotalSectionEquiv`: the bijection between the two.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -144,3 +145,4 @@ lemma elementsTotalSectionEquiv_symm_apply_coe (t : ElementsGlobalSection Z F) :
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

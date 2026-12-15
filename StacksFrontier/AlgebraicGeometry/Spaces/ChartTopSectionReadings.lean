@@ -96,15 +96,17 @@ Stacks 0GUT and Stacks 0GUU, not assertions of either tag.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The global section of the chart restriction `𝓕|_A` attached to a section of `𝓕` over the
@@ -196,12 +198,12 @@ The sections over the chart are produced by
 theorem exists_chartSections_mem_span_chartSectionsToRestrict (A : SmallEtale B S hS X.obj)
     {I : Type*} (t : I → (restrictToChartScheme B S hS X.obj X.property M A).val.obj
       (op (⊤ : (chartScheme A).Opens)))
-    (hgen : ∀ O : (chartScheme A).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme A).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property M A).val.obj (op O),
         y ∈ Submodule.span ((chartScheme A).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => (restrictToChartScheme B S hS X.obj X.property M A).val.map
             (homOfLE (le_top : O ≤ ⊤)).op (t i))) :
-    ∃ a : I → M.val.obj (op A), ∀ O : (chartScheme A).Opens, IsAffineOpen O →
+    ∃ a : I → M.val.obj (op A), ∀ O : (chartScheme A).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property M A).val.obj (op O),
         y ∈ Submodule.span ((chartScheme A).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => chartSectionsToRestrict X M A O
@@ -228,9 +230,9 @@ The two inputs are global generation spanning the sections over an affine open, 
 `AlgebraicGeometry.Space.exists_chartSections_mem_span_chartSectionsToRestrict`.
 Quasi-coherence of `𝓕` is what makes `𝓕|_A` quasi-coherent, which the first input needs. -/
 theorem exists_chartSections_hgen_of_generatingSections (A : SmallEtale B S hS X.obj)
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (σ : (restrictToChartScheme B S hS X.obj X.property M A).GeneratingSections) :
-    ∃ a : σ.I → M.val.obj (op A), ∀ O : (chartScheme A).Opens, IsAffineOpen O →
+    ∃ a : σ.I → M.val.obj (op A), ∀ O : (chartScheme A).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property M A).val.obj (op O),
         y ∈ Submodule.span ((chartScheme A).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => chartSectionsToRestrict X M A O
@@ -247,3 +249,4 @@ theorem exists_chartSections_hgen_of_generatingSections (A : SmallEtale B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

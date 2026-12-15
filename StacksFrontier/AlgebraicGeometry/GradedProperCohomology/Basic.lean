@@ -175,28 +175,28 @@ finiteness over the ring `B` itself. -/
 def Tag02O6 : Prop :=
   ∀ (R : Type u) [CommRing R], IsNoetherianRing R →
     ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of R)), IsProper g →
-      ∀ G : Y.Modules, _root_.SheafOfModules.IsCoherent G → ∀ i : ℕ,
+      ∀ G : Y.Modules, Root.SheafOfModules.IsCoherent G → ∀ i : ℕ,
         Module.Finite R
           ↥((ModuleCat.restrictScalars (specAlgebraRingHom R g)).obj (cohomologyOf Y i G))
 
 /-! ### The homogeneous pieces of a graded module, and their twists -/
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-- The degree-`n` homogeneous piece `Fₙ` of a graded module, read as an `𝒪_X`-module. -/
-abbrev pieceModule (F : _root_.SheafOfModules.GradedModule 𝓑) (n : ℤ) : X.Modules :=
+abbrev pieceModule (F : SheafOfModules.GradedModule 𝓑) (n : ℤ) : X.Modules :=
   F.piece n
 
 /-- The twist `Fₙ ⊗ L^{⊗d}` of the degree-`n` homogeneous piece of a graded module by a
 tensor power of an invertible `𝒪_X`-module. -/
-abbrev pieceTwist (F : _root_.SheafOfModules.GradedModule 𝓑) (L : X.Modules)
+abbrev pieceTwist (F : SheafOfModules.GradedModule 𝓑) (L : X.Modules)
     [IsInvertibleModule X L] (n d : ℤ) : X.Modules :=
   tensorModules X (pieceModule F n) (tensorPowModule X L d)
 
 /-- The graded cohomology `H^p(X, F) = ⨁ₙ H^p(X, Fₙ)` of a graded module: the object whose
 finiteness is [Stacks, Tag 0897] part (1). -/
-abbrev gradedCohomologySum (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ) : Type u :=
+abbrev gradedCohomologySum (F : SheafOfModules.GradedModule 𝓑) (p : ℕ) : Type u :=
   DirectSum ℤ fun n : ℤ => ↥(cohomologyOf X p (pieceModule F n))
 
 /-! ### Part (2): vanishing of the higher cohomology of the twists -/
@@ -237,14 +237,14 @@ theorem exists_isZero_pieceTwistCohomology
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (_hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (_hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L)
     (hvan : Stacks.AlgebraicGeometry.RelativeAmpleTwistVanishing.VanishingOverAffineBase.{u})
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
     (π : X' ⟶ X) [_root_.AlgebraicGeometry.IsAffineHom π]
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (hcmp : ∀ p d : ℕ,
       IsZero ((ModuleCat.restrictScalars f'.appTop.hom).obj
           (cohomologyOf X' p
@@ -273,21 +273,21 @@ theorem exists_isZero_pieceTwistCohomology
     RelativeAmpleTwistVanishing.isQuasicoherent_tensorPowTwist F' _ (d : ℤ)
   -- [Stacks, Tag 02O1]: the higher direct image vanishes.
   have hz :
-      IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus (p : ℤ)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (p : ℤ))).obj
         (tensorModules X' F' (tensorPowModule X'
           (Stacks.AmpleLocallyClosed.pullbackModule π L) (d : ℤ)))) := hd₀ d p hd hp
   -- Its global sections on the affine base vanish with it.
   have hz0 :
       IsZero ((Stacks.Cohomology.AffineBase.moduleGlobalSections (Spec (.of B))).obj
-        (((Scheme.Modules.pushforward f').rightDerivedPlus (p : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (p : ℤ))).obj
           (tensorModules X' F' (tensorPowModule X'
             (Stacks.AmpleLocallyClosed.pullbackModule π L) (d : ℤ))))) :=
     Functor.map_isZero _ hz
   -- [Stacks, Tag 01XK]: those global sections are the cohomology upstairs.
   have hz1 :
       IsZero ((ModuleCat.restrictScalars f'.appTop.hom).obj
-        (((Stacks.Cohomology.AffineBase.moduleGlobalSections X').rightDerivedPlus
-          (p : ℤ)).obj (tensorModules X' F' (tensorPowModule X'
+        (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X')
+          (p : ℤ))).obj (tensorModules X' F' (tensorPowModule X'
             (Stacks.AmpleLocallyClosed.pullbackModule π L) (d : ℤ))))) :=
     hz0.of_iso
       ((Stacks.Cohomology.AffineBase.cohomologyIsoGlobalSectionsRightDerivedPushforward f'

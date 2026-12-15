@@ -78,7 +78,7 @@ public theorem isGorenstein_subscheme_of_isEffectiveCartierDivisor {X : Scheme.{
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D hD (D.subschemeι y)
   set x := D.subschemeι y with hx
   set g : X.presheaf.stalk x := (X.presheaf.germ U x hxU).hom f with hg
-  have hstalk : IdealSheafData.stalk D x = Ideal.span {g} := by
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk D x = Ideal.span {g} := by
     rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ D x ⟨U, hU⟩ hxU, hspan, Ideal.map_span,
       Set.image_singleton]
   have hgnzd : g ∈ nonZeroDivisors (X.presheaf.stalk x) :=
@@ -102,7 +102,7 @@ public theorem isGorenstein_subscheme_of_isEffectiveCartierDivisor {X : Scheme.{
       (X.presheaf.stalk x) g hgmax hgnzd).mp
       (AlgebraicGeometry.IsGorenstein.isGorensteinLocalRing x)
   have hker : RingHom.ker (D.subschemeι.stalkMap y).hom = Ideal.span {g} := by
-    have h := (IdealSheafData.stalk_ker_of_isClosedImmersion D.subschemeι y).symm
+    have h := (AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion D.subschemeι y).symm
     rw [D.ker_subschemeι] at h
     exact h.trans hstalk
   let : IsLocallyNoetherian D.subscheme := hN
@@ -114,10 +114,10 @@ public theorem isGorenstein_subscheme_of_isEffectiveCartierDivisor {X : Scheme.{
 
 /-- **An effective Cartier divisor on a regular scheme is Gorenstein.** -/
 public theorem isGorenstein_subscheme_of_isRegular_of_isEffectiveCartierDivisor
-    {X : Scheme.{u}} (D : X.IdealSheafData) (hX : IsRegular X)
+    {X : Scheme.{u}} (D : X.IdealSheafData) (hX : AlgebraicGeometry.IsRegular X)
     (hD : IsEffectiveCartierDivisor D) :
     AlgebraicGeometry.IsGorenstein D.subscheme :=
-  let : AlgebraicGeometry.IsGorenstein X := isGorenstein_of_isRegular X hX
+  let : AlgebraicGeometry.IsGorenstein X := AlgebraicGeometry.isGorenstein_of_isRegular X hX
   isGorenstein_subscheme_of_isEffectiveCartierDivisor D hD
 
 end Stacks.Divisors

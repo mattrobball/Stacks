@@ -58,6 +58,7 @@ modules (Stacks 03D6, `F' ↦ 𝒪_{X/S} ⊗_{f_cris^{-1}𝒪_{X'/S'}} f_cris^{-
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -70,7 +71,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -95,7 +96,7 @@ def bigCommStructureSheafULift : Sheaf (topology S) CommRingCat.{u + 1} :=
 
 /-- **The big crystalline topos `(X/S)_CRIS` as a ringed topos**: the big crystalline site with
 the structure sheaf `𝒪_{X/S}`, its sections raised to the universe `u + 1` of the topos. -/
-abbrev bigCrisRingedTopos : RingedSite.{u + 1, u, u + 1} :=
+abbrev bigCrisRingedTopos : AlgebraicGeometry.RingedSite.{u + 1, u, u + 1} :=
   ⟨Thickening S, topology S, bigCommStructureSheafULift S⟩
 
 /-- The sheaf of rings underlying the structure sheaf of `bigCrisRingedTopos` is
@@ -156,8 +157,8 @@ def crisToBigStructureSheafIso (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
 the identification of `(f_CRIS ∘ i_X)^{-1}𝒪_{X'/S'}`, a restriction, with `𝒪_{X/S}`. -/
 def smallChangeBaseRingedHom (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
-    RingedToposHom (crisRingedTopos S) (bigCrisRingedTopos S') :=
-  RingedToposHom.ofInverseImageIso (X := crisRingedTopos S) (Y := bigCrisRingedTopos S')
+    AlgebraicGeometry.RingedToposHom (crisRingedTopos S) (bigCrisRingedTopos S') :=
+  AlgebraicGeometry.RingedToposHom.ofInverseImageIso (X := crisRingedTopos S) (Y := bigCrisRingedTopos S')
     (crisToBigMorphism f g h)
     (Stacks.Sheaves.ToposPullback.inverseImageCommRingRestrictionIso
       (smallTopology S) (topology S') (CrystallineThickening.ι S ⋙ changeBase S S' f g h)
@@ -168,7 +169,7 @@ variable (S') in
 /-- **The retraction `π_{X'} : (X'/S')_CRIS ⟶ (X'/S')_cris` of [Stacks, Tag 07IJ] as a morphism
 of ringed topoi**: its direct image is restriction `i^{-1}`, and its structure map
 `𝒪_{X'/S'} ⟶ π_*𝒪_{X'/S'} = i^{-1}𝒪_{X'/S'}` is the identity on sections. -/
-def retractionRingedHom : RingedToposHom (bigCrisRingedTopos S') (crisRingedTopos S') where
+def retractionRingedHom : AlgebraicGeometry.RingedToposHom (bigCrisRingedTopos S') (crisRingedTopos S') where
   toToposHom := CrystallineThickening.retractionMorphism S'
   fSharp := (Iso.refl _ : commStructureSheafULift S' ≅
       ((CrystallineThickening.ι S').sheafPushforwardContinuous CommRingCat.{u + 1}
@@ -180,8 +181,8 @@ def retractionRingedHom : RingedToposHom (bigCrisRingedTopos S') (crisRingedTopo
 `((X/S)_cris, 𝒪_{X/S}) ⟶ ((X'/S')_cris, 𝒪_{X'/S'})`, for an arbitrary `g : X ⟶ X'`. -/
 def crisRingedHomComp (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
-    RingedToposHom (crisRingedTopos S) (crisRingedTopos S') :=
-  RingedToposHom.comp (X := crisRingedTopos S) (Y := bigCrisRingedTopos S')
+    AlgebraicGeometry.RingedToposHom (crisRingedTopos S) (crisRingedTopos S') :=
+  AlgebraicGeometry.RingedToposHom.comp (X := crisRingedTopos S) (Y := bigCrisRingedTopos S')
     (Z := crisRingedTopos S') (retractionRingedHom S') (smallChangeBaseRingedHom f g h)
 
 /-- The underlying morphism of topoi of `crisRingedHomComp` is `...crisMorphism`, the morphism of
@@ -243,9 +244,9 @@ theorem smallChangeBaseRingedHom_fSharpInverseImageRing_comp :
           (CrystallineThickening.ι S ⋙ changeBase S S' f g h)
           ((Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u + 1} (J := (topology S')))
             (bigCommStructureSheafULift S'))).hom := by
-  have h1 := RingedToposHom.forgetCommRingSheaf_map_fSharpInverseImage
+  have h1 := AlgebraicGeometry.RingedToposHom.forgetCommRingSheaf_map_fSharpInverseImage
     (smallChangeBaseRingedHom f g h)
-  have h2 := RingedToposHom.ofInverseImageIso_fSharpInverseImage (X := crisRingedTopos S)
+  have h2 := AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage (X := crisRingedTopos S)
     (Y := bigCrisRingedTopos S') (crisToBigMorphism f g h)
     (Stacks.Sheaves.ToposPullback.inverseImageCommRingRestrictionIso
       (smallTopology S) (topology S') (CrystallineThickening.ι S ⋙ changeBase S S' f g h)
@@ -262,7 +263,7 @@ theorem smallChangeBaseRingedHom_fSharpInverseImageRing_comp :
 /-- The structure map of `smallChangeBaseRingedHom` is invertible in inverse-image form. -/
 theorem isIso_smallChangeBaseRingedHom_fSharpInverseImage :
     IsIso (smallChangeBaseRingedHom f g h).fSharpInverseImage :=
-  RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso (X := crisRingedTopos S)
+  AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso (X := crisRingedTopos S)
     (Y := bigCrisRingedTopos S') _ _
 
 attribute [local instance]
@@ -272,7 +273,7 @@ attribute [local instance]
 level of sheaves of rings. -/
 theorem isIso_smallChangeBaseRingedHom_fSharpInverseImageRing :
     IsIso (smallChangeBaseRingedHom f g h).fSharpInverseImageRing :=
-  RingedToposHom.isIso_fSharpInverseImageRing_of_hasSheafCompose_forgetCommRingCat
+  AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImageRing_of_hasSheafCompose_forgetCommRingCat
     (X := crisRingedTopos S) (Y := bigCrisRingedTopos S') _
 
 attribute [local instance] isIso_smallChangeBaseRingedHom_fSharpInverseImageRing
@@ -392,7 +393,7 @@ theorem retractionRingedHom_structureRingMap_comp :
 
 /-- **The direct image of modules along `π` is restriction** from `CRIS(X/S)` to `Cris(X/S)`. -/
 def pushforwardModulesRetractionIso :
-    RingedToposHom.pushforwardModules (X := bigCrisRingedTopos S) (Y := crisRingedTopos S)
+    AlgebraicGeometry.RingedToposHom.pushforwardModules (X := bigCrisRingedTopos S) (Y := crisRingedTopos S)
         (retractionRingedHom S) ≅
       Stacks.Sheaves.ToposPullback.restrictionModules (smallTopology S) (topology S)
         (CrystallineThickening.ι S)
@@ -436,7 +437,7 @@ def pullbackModulesRetractionEquivIso :
         (retractionRingedHom S).toModulesHom.pullbackModules ≅
       moduleLowerShriek S ⋙ (bigCrisModuleEquivalence S).functor :=
   (((crisModuleEquivalence S).toAdjunction.comp
-      (RingedToposHom.pullbackAdjPushforwardModules (retractionRingedHom S))).ofNatIsoRight
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (retractionRingedHom S))).ofNatIsoRight
     (Functor.isoWhiskerRight (pushforwardModulesRetractionIso S) _ ≪≫
       eqToIso (restrictScalarsRetraction_comp_inverse S))).leftAdjointUniq
     ((moduleLowerShriekAdjunction S).comp (bigCrisModuleEquivalence S).toAdjunction)
@@ -458,7 +459,7 @@ def pullbackModulesCrisRingedHomCompIso (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
         (crisRingedHomComp f g h).toModulesHom.pullbackModules ≅
       crisModuleInverseImage f g h ⋙ (crisModuleEquivalence S).functor :=
   Functor.isoWhiskerLeft _
-      (RingedToposHom.pullbackModulesCompIso (X := crisRingedTopos S)
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (X := crisRingedTopos S)
         (Y := bigCrisRingedTopos S') (Z := crisRingedTopos S')
         (smallChangeBaseRingedHom f g h) (retractionRingedHom S')) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -522,7 +523,7 @@ variable (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
 composite adjunction `(ι ⋙ changeBase)^{-1} ⊣ changeBase_* ∘ ι_*` of restriction and right Kan
 extension, at the underlying sheaf of `𝒪_{X'/S'}`. -/
 theorem forgetFSharp_smallChangeBaseRingedHom :
-    RingedToposHom.forgetFSharp (smallChangeBaseRingedHom f g h) =
+    AlgebraicGeometry.RingedToposHom.forgetFSharp (smallChangeBaseRingedHom f g h) =
       (((changeBase S S' f g h).sheafAdjunctionCocontinuous (Type (u + 1)) (topology S)
           (topology S')).comp
         ((CrystallineThickening.ι S).sheafAdjunctionCocontinuous (Type (u + 1))
@@ -550,14 +551,14 @@ theorem forgetFSharp_smallChangeBaseRingedHom :
 
 /-- The structure map of the retraction `π` is the identity on sections. -/
 theorem forgetFSharp_retractionRingedHom_app (U : (CrystallineThickening S')ᵒᵖ) :
-    (RingedToposHom.forgetFSharp (retractionRingedHom S')).hom.app U = 𝟙 _ :=
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (retractionRingedHom S')).hom.app U = 𝟙 _ :=
   rfl
 
 /-- **The structure map of `f_cris` on sections over an object `A'` of `Cris(X'/S')`**: the unit of
 the right Kan extension along change of base, followed by the right Kan extension of the unit of
 the right Kan extension along the inclusion `Cris(X/S) ⥤ CRIS(X/S)`. -/
 theorem crisRingedHomComp_forgetFSharp_app (A' : CrystallineThickening S') :
-    (RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom.app (op A') =
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom.app (op A') =
       (((changeBase S S' f g h).op.ranAdjunction (Type (u + 1))).unit.app
           ((bigCrisRingedTopos S').forgetRing.obj (bigCrisRingedTopos S').O).obj).app
           (op ((CrystallineThickening.ι S').obj A')) ≫
@@ -566,7 +567,7 @@ theorem crisRingedHomComp_forgetFSharp_app (A' : CrystallineThickening S') :
             ((changeBase S S' f g h).op ⋙
               ((bigCrisRingedTopos S').forgetRing.obj (bigCrisRingedTopos S').O).obj))).app
           (op ((CrystallineThickening.ι S').obj A')) := by
-  have h1 := RingedToposHom.forgetFSharp_comp (A := crisRingedTopos S)
+  have h1 := AlgebraicGeometry.RingedToposHom.forgetFSharp_comp (A := crisRingedTopos S)
     (B := bigCrisRingedTopos S') (C := crisRingedTopos S') (retractionRingedHom S')
     (smallChangeBaseRingedHom f g h)
   have h2 := congrArg (fun m => m.hom.app (op ((CrystallineThickening.ι S').obj A')))
@@ -590,7 +591,7 @@ theorem crisRingedHomComp_forgetFSharp_chain (A' : CrystallineThickening S')
     (A : CrystallineThickening S)
     (k : (CrystallineThickening.ι S ⋙ changeBase S S' f g h).obj A ⟶
       (CrystallineThickening.ι S').obj A') :
-    (RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom.app (op A') ≫
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom.app (op A') ≫
         ((changeBase S S' f g h).op.ran.obj ((CrystallineThickening.ι S).op.ran.obj
           ((crisRingedTopos S).forgetRing.obj (crisRingedTopos S).O).obj)).map k.op ≫
         ((changeBase S S' f g h).op.ranCounit.app ((CrystallineThickening.ι S).op.ran.obj
@@ -611,3 +612,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

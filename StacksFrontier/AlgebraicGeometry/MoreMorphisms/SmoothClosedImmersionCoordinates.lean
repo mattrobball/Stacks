@@ -185,7 +185,7 @@ are `H₁`-regular, the ideal they generate is proper, and the induced map of qu
 private theorem flat_of_h1Regular_of_flat_quotient
     {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
     [Algebra A B] [IsLocalHom (algebraMap A B)]
-    (hB : (algebraMap A B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap A B)))
     {n : ℕ} (a : Fin n → A) (ha : Koszul.IsH1Regular (fun k => algebraMap A B (a k)))
     (hI : Ideal.span (Set.range a) ≠ ⊤)
     (hflat : Module.Flat (A ⧸ Ideal.span (Set.range a))
@@ -699,7 +699,7 @@ private lemma flat_stalkMap_of_isPullback_of_isH1Regular
   have hquot := flat_quotient_of_surjective_square (j.stalkMap (q v)).hom
     (j.stalkMap_surjective _) (i.stalkMap v).hom (i.stalkMap_surjective _)
     (q.stalkMap v).hom (Flat.stalkMap q v) hw hk
-  have hefp : e.hom.hom.EssentiallyOfFinitePresentation := by
+  have hefp : (RingHom.EssentiallyOfFinitePresentation e.hom.hom) := by
     let := e.hom.hom.toAlgebra
     have : Algebra.FinitePresentation (A.presheaf.stalk (j (q v)))
         (A.presheaf.stalk (π (i v))) :=
@@ -708,7 +708,7 @@ private lemma flat_stalkMap_of_isPullback_of_isH1Regular
         (A.presheaf.stalk (π (i v))) := IsLocalization.self bot_le
     exact RingHom.EssentiallyOfFinitePresentation.of_isLocalization
       (C := A.presheaf.stalk (π (i v))) ⊥
-  have hfp : φ.hom.EssentiallyOfFinitePresentation :=
+  have hfp : (RingHom.EssentiallyOfFinitePresentation φ.hom) :=
     essFinitePresentation_comp hefp
       (LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap π (i v))
   rw [hker] at hquot
@@ -919,7 +919,7 @@ private theorem etale_fiber_of_isPullback_closedImmersion
     {V U B A : Scheme.{u}} {i : V ⟶ U} {q : V ⟶ B} {π : U ⟶ A} {j : B ⟶ A}
     [SurjectiveOnStalks j] [Etale q] (h : IsPullback i q π j) (b : B) :
     Etale (π.fiberToSpecResidueField (j b)) := by
-  have hres : IsIso (j.residueFieldMap b) := j.isIso_residueFieldMap_of_surjectiveOnStalks b
+  have hres : IsIso (j.residueFieldMap b) := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks j b)
   have hpb := isPullback_fiberToSpecResidueField_of_isPullback h b
   have hqa : Etale (q.fiberToSpecResidueField b) := by
     change Etale (pullback.snd q (B.fromSpecResidueField b))

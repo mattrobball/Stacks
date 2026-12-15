@@ -33,16 +33,18 @@ algebraic space over `S` and `g_n : X_n ⟶ Y_n` a compatible system, with compo
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Algebraizing the closure of an étale chart over the source.** Let `A` be Noetherian and
 `I`-adically complete, `X` proper over `S = Spec A`, `g_n : X_n ⟶ Y_n` a compatible system with
@@ -53,7 +55,7 @@ subspace `i : W ⟶ F ×_S P` proper over `S` whose adic fibres are identified, 
 transitions, with the closed subspaces `(F ×_S P)_n ×_{V̄ ×_S P} Ṽ` of the adic fibres of
 `F ×_S P`, where `(F ×_S P)_n ⟶ V̄ ×_S P` is induced by `u_n`. -/
 theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete I A]
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hpX : IsProper B _ hS fX)
@@ -61,12 +63,12 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
       adicFibre A I B hS (contains_adicThickening A I B hS) fY n)
     (hgc : ∀ n, adicFibreSucc A I B hS (contains_adicThickening A I B hS) fX n ≫ g (n + 1) =
       g n ≫ adicFibreSucc A I B hS (contains_adicThickening A I B hS) fY n)
-    {P : BigFppfOver B (Spec (.of A)) hS} (p : P ⟶ baseObject A B hS)
+    {P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS} (p : P ⟶ baseObject A B hS)
     (hp : IsProper B _ hS (yoneda.map p))
-    {Vb Vt : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hVb : IsAlgebraicSpace B _ hS Vb)
+    {Vb Vt : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hVb : IsAlgebraicSpace B _ hS Vb)
     (hVt : IsAlgebraicSpace B _ hS Vt) (πb : Vb ⟶ Y) (hπb : IsFinite B _ hS πb)
-    (c : Vt ⟶ pullback (πb ≫ fY) (yoneda.map p)) (hc : IsClosedImmersion B _ hS c) :
-    ∃ (F : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS F)
+    (c : Vt ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p)) (hc : IsClosedImmersion B _ hS c) :
+    ∃ (F : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS F)
       (π : F ⟶ X)
       (u : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) (π ≫ fX) n ⟶ Vb),
       IsFinite B _ hS π ∧ IsProper B _ hS (π ≫ fX) ∧
@@ -75,11 +77,11 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
           (yoneda.map (adicThickeningMap A I B hS (contains_adicThickening A I B hS) n)))) ∧
       ∃ (hu : ∀ n, adicFibreSucc A I B hS (contains_adicThickening A I B hS) (π ≫ fX) n ≫
           u (n + 1) = u n)
-        (W : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS W)
-        (i : W ⟶ pullback (π ≫ fX) (yoneda.map p)),
+        (W : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS W)
+        (i : W ⟶ Limits.pullback (π ≫ fX) (yoneda.map p)),
         IsClosedImmersion B _ hS i ∧
         IsProper B _ hS (i ≫ pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX) ∧
-        ∃ e : ∀ n, pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
+        ∃ e : ∀ n, Limits.pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
             adicFibre A I B hS (contains_adicThickening A I B hS)
               (i ≫ pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX) n,
           (∀ n, (e n).hom ≫ adicFibreMap A I B hS (contains_adicThickening A I B hS) i rfl n =
@@ -104,7 +106,7 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
   have hXn : ∀ n, IsAlgebraicSpace B _ hS
       (adicFibre A I B hS (contains_adicThickening A I B hS) fX n) :=
     isAlgebraicSpace_adicFibre A I B hS _ hX fX
-  have hTn : ∀ n, IsAlgebraicSpace B _ hS (pullback (φ n) πb) := fun n =>
+  have hTn : ∀ n, IsAlgebraicSpace B _ hS (Limits.pullback (φ n) πb) := fun n =>
     isAlgebraicSpace_pullback B _ hS _ _ (hXn n) hVb hY
   -- Stacks 0A01 for the finite tower `X_n ×_Y V̄`
   have hfin0 : IsFinite B _ hS (pullback.fst (φ 0) πb) :=
@@ -115,15 +117,15 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
       (isProper_pullback_snd B _ hS hX hbase (hTh 0) fX _ hpX)
   obtain ⟨Fs, π, hπfin, hπprop, e, he1, he2, -⟩ :=
     exists_isFinite_adicFibre_iso_of_tower A I B hS hX fX hpX.1 hpX.2.1
-      (fun n => ⟨pullback (φ n) πb, hTn n⟩)
+      (fun n => ⟨Limits.pullback (φ n) πb, hTn n⟩)
       (fun n => ObjectProperty.homMk (pullback.fst (φ n) πb))
       (fun n => ObjectProperty.homMk (fibreTowerSucc φ hφ πb n))
       (fun n => IsPullback.of_map_of_faithful
-        (F := ObjectProperty.ι (fun F : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u =>
-          IsAlgebraicSpace B (Spec (.of A)) hS F))
+        (F := ObjectProperty.ι (fun F : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u =>
+          IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS F))
         (isPullback_fibreTowerSucc φ hφ πb n))
       hfin0 hprop0
-  let ε : ∀ n, pullback (φ n) πb ≅
+  let ε : ∀ n, Limits.pullback (φ n) πb ≅
       adicFibre A I B hS (contains_adicThickening A I B hS) (π.hom ≫ fX) n := fun n =>
     (ObjectProperty.ι _).mapIso (e n)
   let u : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) (π.hom ≫ fX) n ⟶ Vb :=
@@ -156,10 +158,10 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
   -- the adic fibres of `M = F ×_S P`
   let fF := π.hom ≫ fX
   let h : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS)
-      (pullback.fst fF (yoneda.map p) ≫ fF) n ⟶ pullback (πb ≫ fY) (yoneda.map p) :=
+      (pullback.fst fF (yoneda.map p) ≫ fF) n ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p) :=
     fun n => adicFibreProdMap (fQ := πb ≫ fY) p n (u n)
   have hh := adicFibreSucc_adicFibreProdMap (fQ := πb ≫ fY) p u hu
-  have hM : IsAlgebraicSpace B _ hS (pullback fF (yoneda.map p)) :=
+  have hM : IsAlgebraicSpace B _ hS (Limits.pullback fF (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ Fs.property hPyo hbase
   let fM := pullback.fst fF (yoneda.map p) ≫ fF
   have hfstM : IsProper B _ hS (pullback.fst fF (yoneda.map p)) :=
@@ -171,12 +173,12 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
   have hFn : ∀ n, IsAlgebraicSpace B _ hS
       (adicFibre A I B hS (contains_adicThickening A I B hS) fF n) :=
     isAlgebraicSpace_adicFibre A I B hS _ Fs.property fF
-  have hVbP : IsAlgebraicSpace B _ hS (pullback (πb ≫ fY) (yoneda.map p)) :=
+  have hVbP : IsAlgebraicSpace B _ hS (Limits.pullback (πb ≫ fY) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hVb hPyo hbase
-  have hZ' : ∀ n, IsAlgebraicSpace B _ hS (pullback (h n) c) := fun n =>
+  have hZ' : ∀ n, IsAlgebraicSpace B _ hS (Limits.pullback (h n) c) := fun n =>
     isAlgebraicSpace_pullback B _ hS _ _ (hMn n) hVt hVbP
   have hj0 : IsClosedImmersion B _ hS (pullback.fst (h 0) c) := by
-    have := isClosedImmersion_isStableUnderBaseChange B (Spec (.of A)) hS
+    have := isClosedImmersion_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hS
     exact MorphismProperty.of_isPullback (IsPullback.of_hasPullback (h 0) c).flip hc
   -- the bottom of the closed tower is proper over `S_0`
   have haM : IsProper B _ hS
@@ -206,10 +208,11 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
   -- Stacks 08BG for the closed tower `M_n ×_{V̄ ×_S P} Ṽ`
   obtain ⟨W, hW, i, hi, hWp, e', he'1, he'2⟩ :=
     exists_isClosedImmersion_adicFibre_iso A I B hS (contains_adicThickening A I B hS) hM fM
-      hfM.2.1 hfM.1 (fun n => pullback (h n) c) hZ' (fun n => pullback.fst (h n) c)
+      hfM.2.1 hfM.1 (fun n => Limits.pullback (h n) c) hZ' (fun n => pullback.fst (h n) c)
       (fibreTowerSucc h hh c) (isPullback_fibreTowerSucc h hh c) hj0 hprop'
   exact ⟨Fs.obj, Fs.property, π.hom, u, hπfin, hπprop, hsqu, hu, W, hW, i, hi, hWp, e', he'1, he'2⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,6 +43,7 @@ variable that the weighted grading there must not see.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 /-- The universal polynomial ring `ℤ[r, c₁, c₂, …]`. The index `none` denotes the rank
@@ -74,3 +75,4 @@ theorem degreeZeroPowerSum_mem_homogeneousSubmodule :
   MvPolynomial.isWeightedHomogeneous_X ℤ chernPolynomialWeight none
 
 end AlgebraicGeometry
+end Stacks

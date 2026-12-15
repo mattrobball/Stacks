@@ -77,9 +77,10 @@ target given, every functor is concrete before the comparison starts.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -98,10 +99,11 @@ theorem heq_of_eq_eqToHom_comp {C : Type*} [Category* C] {X Y Z : C} (e : X = Y)
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -130,14 +132,14 @@ theorem id_comp (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation 
     {A A' : CoherentObject D} (m : CoherentHom A A') :
     (CoherentHom.id hc A).comp m = m := by
   have hb : ((CoherentHom.id hc A).comp m).base = m.base := Category.id_comp m.base
-  have key := Functor.fibreComp_id_left (D.idComparison hc A.T)
+  have key := CategoryTheory.Functor.fibreComp_id_left (D.idComparison hc A.T)
     (D.compComparison (𝟙 A.T) m.base)
     (D.relativeMapComparison (Category.id_comp m.base))
     (idComparison_comp_fac hc D m.base) m.fibre
   rw [D.relativeMapComparison_hom_app] at key
   refine coherentHom_eq_of_heq hb ?_
   simp only [CoherentHom.comp_fibre, CoherentHom.id_fibre]
-  exact heq_of_eq_eqToHom_comp _ m.fibre key
+  exact CategoryTheory.heq_of_eq_eqToHom_comp _ m.fibre key
 
 /-- **Stacks 08KB, the unit law at the target.**  Composing a morphism of `Coh_{X/Y}` before the
 identity of its target is that morphism.
@@ -148,14 +150,14 @@ theorem comp_id (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation 
     {A A' : CoherentObject D} (m : CoherentHom A A') :
     m.comp (CoherentHom.id hc A') = m := by
   have hb : (m.comp (CoherentHom.id hc A')).base = m.base := Category.comp_id m.base
-  have key := Functor.fibreComp_id_right (D.idComparison hc A'.T)
+  have key := CategoryTheory.Functor.fibreComp_id_right (D.idComparison hc A'.T)
     (D.compComparison m.base (𝟙 A'.T))
     (D.relativeMapComparison (Category.comp_id m.base))
     (comp_idComparison_fac hc D m.base) m.fibre
   rw [D.relativeMapComparison_hom_app] at key
   refine coherentHom_eq_of_heq hb ?_
   simp only [CoherentHom.comp_fibre, CoherentHom.id_fibre]
-  exact heq_of_eq_eqToHom_comp _ m.fibre key
+  exact CategoryTheory.heq_of_eq_eqToHom_comp _ m.fibre key
 
 /-- **Stacks 08KB, associativity.**  Composition of morphisms of `Coh_{X/Y}` is associative.
 
@@ -167,7 +169,7 @@ theorem assoc (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation B 
     (m.comp n).comp p = m.comp (n.comp p) := by
   have hb : ((m.comp n).comp p).base = (m.comp (n.comp p)).base :=
     Category.assoc m.base n.base p.base
-  have key := Functor.fibreComp_assoc (D.compComparison m.base n.base)
+  have key := CategoryTheory.Functor.fibreComp_assoc (D.compComparison m.base n.base)
     (D.compComparison (m.base ≫ n.base) p.base) (D.compComparison n.base p.base)
     (D.compComparison m.base (n.base ≫ p.base))
     (D.relativeMapComparison (Category.assoc m.base n.base p.base))
@@ -175,9 +177,9 @@ theorem assoc (hc : ModulePushforwardCoherence B S hS) {D : CoherentSituation B 
   rw [D.relativeMapComparison_hom_app] at key
   refine coherentHom_eq_of_heq hb ?_
   simp only [CoherentHom.comp_fibre]
-  exact heq_of_eq_eqToHom_comp _
-    (Functor.fibreComp (D.compComparison m.base (n.base ≫ p.base)) m.fibre
-      (Functor.fibreComp (D.compComparison n.base p.base) n.fibre p.fibre)) key
+  exact CategoryTheory.heq_of_eq_eqToHom_comp _
+    (CategoryTheory.Functor.fibreComp (D.compComparison m.base (n.base ≫ p.base)) m.fibre
+      (CategoryTheory.Functor.fibreComp (D.compComparison n.base p.base) n.fibre p.fibre)) key
 
 end CoherentHom
 
@@ -232,3 +234,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

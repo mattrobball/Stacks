@@ -28,17 +28,19 @@ points induced by the morphisms of `Coh_{X/Y}`.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace CoherentSituation
 
@@ -75,7 +77,7 @@ theorem isOpenAndClosedCondition_of_locally_factors_points {ι : Type*} {β : Ty
     (hfac : ∀ (A : CoherentObject D) (t : points B S hS (yoneda.obj A.T.left)), ∃ (X' : Type u)
       (_ : TopologicalSpace X') (p : X' → points B S hS (yoneda.obj A.T.left)) (t' : X'),
         p t' = t ∧ IsOpenMap p ∧
-        ∃ V ∈ 𝓝 t', ∃ (T₀ : Scheme.{u}) (_ : IsLocallyNoetherian T₀) (g : X' → T₀)
+        ∃ V ∈ 𝓝 t', ∃ (T₀ : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsLocallyNoetherian T₀) (g : X' → T₀)
           (χ₀ : ι → T₀ → β), ContinuousAt g t' ∧ (∀ i, IsLocallyConstant (χ₀ i)) ∧
             ∀ i, ∀ y ∈ V, χ A i (p y) = χ₀ i (g y)) :
     IsOpenAndClosedCondition D fun A => ∀ i t, χ A i t = c i := by
@@ -91,3 +93,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

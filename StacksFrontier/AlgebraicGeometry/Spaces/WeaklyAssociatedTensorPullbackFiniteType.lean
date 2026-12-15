@@ -96,18 +96,20 @@ exist, so the chart descent below lives there too.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Flatness over the target at every point -/
 
@@ -153,7 +155,7 @@ right-hand side differs from the one here only in the order of its two conjuncts
 theorem isBourbakiFormulaAtFlatPoints_of_finiteType (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsBourbakiFormulaAtFlatPoints B S hS f F G := fun x hx =>
   (isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finiteType B S hS f hf F G x hx).trans
     and_comm
@@ -213,7 +215,7 @@ quasi-coherent of finite type, G quasi-coherent, and F flat over Y"]
 theorem weaklyAssociatedPoints_tensor_modulePullback_eq_inter_preimage (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] [G.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] [(SheafOfModules.IsQuasicoherentOnSite G)]
     (hF : IsFlatOver B S hS X.property f.hom F) :
     weaklyAssociatedPoints B S hS X (F ⊗ (modulePullback B S hS f).obj G) =
       relativeWeaklyAssociatedPoints B S hS f F ∩
@@ -224,3 +226,4 @@ theorem weaklyAssociatedPoints_tensor_modulePullback_eq_inter_preimage (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

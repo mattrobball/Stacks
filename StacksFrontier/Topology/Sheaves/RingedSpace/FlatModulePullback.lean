@@ -59,7 +59,7 @@ composing with bijections on either side
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -112,40 +112,40 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 of modules are detected on stalks, and on stalks `f^*` is the stalk at `f x` followed by base
 change along the germ map (Stacks 0098) — the first factor exact, the second exact by
 flatness. -/
-theorem preservesMonomorphisms_modulePullback_of_isFlat
-    (h : AlgebraicGeometry.IsFlat f) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesMonomorphisms_modulePullback_of_isFlat
+    (h : Stacks.AlgebraicGeometry.IsFlat f) :
     (modulePullback f).PreservesMonomorphisms := by
   refine ⟨fun {A B} g _ => mono_of_stalk_mono _ _ fun x => ?_⟩
   have := Stacks.RingedSpace.preservesFiniteLimits_stalkBaseChange_of_isFlatAt f x (h x)
-  have : (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing Y)
+  have : (stalkFunctor (Stacks.structureSheafRing Y)
       (f.hom.base x)).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have : (Stacks.RingedSpace.stalkBaseChange f x).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have : (modulePullback f ⋙
-      AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X)
+      stalkFunctor (Stacks.structureSheafRing X)
         x).PreservesMonomorphisms :=
     Functor.PreservesMonomorphisms.of_iso
       (Stacks.RingedSpace.stalkModulePullbackFunctorIso f x).symm
   exact (modulePullback f ⋙
-    AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X) x).map_mono g
+    stalkFunctor (Stacks.structureSheafRing X) x).map_mono g
 
 /-- **Module pullback along a flat morphism preserves homology.** Right exactness is
 unconditional (`preservesColimits_modulePullback`), so with monomorphisms preserved the functor
 preserves monomorphisms and cokernels, hence homology. -/
-theorem preservesHomology_modulePullback_of_isFlat
-    (h : AlgebraicGeometry.IsFlat f) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesHomology_modulePullback_of_isFlat
+    (h : Stacks.AlgebraicGeometry.IsFlat f) :
     (modulePullback f).PreservesHomology := by
   have := preservesMonomorphisms_modulePullback_of_isFlat f h
   have : PreservesColimits (modulePullback f) := preservesColimits_modulePullback f
-  have : ∀ {A B : _root_.SheafOfModules.{u} (structureSheafRing Y)} (u : A ⟶ B),
+  have : ∀ {A B : _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y)} (u : A ⟶ B),
       PreservesColimit (parallelPair u 0) (modulePullback f) := fun _ => inferInstance
   exact Functor.preservesHomology_of_preservesMonos_and_cokernels _
 
 /-- **Module pullback along a flat morphism is left exact.** A functor preserving homology
 between abelian categories preserves finite limits. -/
-theorem preservesFiniteLimits_modulePullback_of_isFlat
-    (h : AlgebraicGeometry.IsFlat f) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesFiniteLimits_modulePullback_of_isFlat
+    (h : Stacks.AlgebraicGeometry.IsFlat f) :
     PreservesFiniteLimits (modulePullback f) := by
   have := preservesHomology_modulePullback_of_isFlat f h
   exact Functor.preservesFiniteLimits_of_preservesHomology _

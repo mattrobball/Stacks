@@ -41,9 +41,10 @@ between the two opens is `AlgebraicGeometry.Scheme.Hom.resLE` of `j`, which is s
 * [Stacks Project, Tag 01V9](https://stacks.math.columbia.edu/tag/01V9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -107,3 +108,4 @@ public theorem smoothAt_of_isomorphicArrow {A₁ B₁ A₂ B₂ : Scheme.{u}} (f
 end InfinitesimalLifting
 
 end
+end Stacks

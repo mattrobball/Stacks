@@ -110,9 +110,10 @@ taken in the universe of `S`.
 * [StacksProject 00RL](https://stacks.math.columbia.edu/tag/00RL), Lemma 10.130.9
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing Algebra.TensorProduct TensorProduct
+open _root_.IsLocalRing _root_.Algebra.TensorProduct _root_.TensorProduct
 
 universe u v
 
@@ -344,8 +345,8 @@ theorem essentiallyOfFinitePresentation_localRingHom {R X : Type*} [CommRing R] 
     [Algebra R X] [Algebra.FinitePresentation R X] (p : Ideal R) [p.IsPrime] (r : Ideal X)
     [r.IsPrime] [r.LiesOver p] :
     letI := Localization.AtPrime.algebraOfLiesOver p r
-    (algebraMap (Localization.AtPrime p)
-      (Localization.AtPrime r)).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap (Localization.AtPrime p)
+      (Localization.AtPrime r))) := by
   let := Localization.AtPrime.algebraOfLiesOver p r
   let : Algebra X (Localization.AtPrime p ⊗[R] X) := Algebra.TensorProduct.rightAlgebra
   let f : Localization.AtPrime p ⊗[R] X →ₐ[Localization.AtPrime p] Localization.AtPrime r :=
@@ -495,7 +496,7 @@ theorem flat_localization_iff [Module.Flat R T] [Algebra.FinitePresentation R T]
     Module.isMaximalCohenMacaulay_self_iff_of_ringEquiv
       ((Ideal.quotEquivOfEq hIM).trans (fiberRingEquiv R r (Localization.AtPrime r)))
   have hdim : Algebra.relativeDimensionAt p.ResidueField PT = Algebra.relativeDimensionAt R r := by
-    rw [relativeDimensionAt_eq_localKrullDim_of_field,
+    rw [Stacks.IsLocalRing.relativeDimensionAt_eq_localKrullDim_of_field,
       Algebra.relativeDimensionAt_eq_localKrullDim r p rfl PT hPTr]
   rw [← hCM, ← hdim, ← hRE]
   -- `B_𝔪 = R[t]_{𝔯'}/𝔭R[t]_{𝔯'}` is a localization of `κ(𝔭)[t_1, …, t_d]`
@@ -635,9 +636,9 @@ theorem Algebra.isOpen_setOf_isMaximalCohenMacaulay_fiber_and_relativeDimensionA
   rintro q ⟨hCM, hdim⟩
   -- Lemma 00QE: after localizing, `S` is quasi-finite over `R[t_1, …, t_d]`
   obtain ⟨Q, hQ, hQq⟩ := Ideal.Fiber.exists_comap_includeRight_eq q.asIdeal (q.asIdeal.under R) rfl
-  have hQE : _root_.relativeDimensionAt R S (q.asIdeal.under R) ⟨Q, hQ⟩ =
+  have hQE : Stacks.relativeDimensionAt R S (q.asIdeal.under R) ⟨Q, hQ⟩ =
       ((d : ℕ∞) : WithBot ℕ∞) := by
-    rw [_root_.relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
+    rw [Stacks.relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
       TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
       ← Algebra.relativeDimensionAt_eq_localKrullDim q.asIdeal _ rfl Q hQq, hdim]
     rfl
@@ -905,3 +906,4 @@ theorem Algebra.exists_algEquiv_pi_of_isMaximalCohenMacaulay_fiber (R : Type u) 
       exact ⟨q, rfl⟩
     exact hq
 end
+end Stacks

@@ -34,10 +34,12 @@ functor (Mathlib's `IsSplitCoequalizer.map`). The counterexample transports
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 universe w v u
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 variable {R E : Type w} (f g : R ⟶ E)
 
@@ -95,7 +97,7 @@ are preserved by every functor (Mathlib's `IsSplitCoequalizer.map`). -/
 theorem preservesColimit_pushforward_of_equivalence {R E : Type w} (f g : R ⟶ E)
     (h : _root_.Equivalence (Function.Coequalizer.Rel f g)) :
     PreservesColimit (parallelPair f g) p.pushforward :=
-  let t := Types.isSplitCoequalizerOfEquivalence f g h
+  let t := CategoryTheory.Limits.Types.isSplitCoequalizerOfEquivalence f g h
   preservesColimit_of_preserves_colimit_cocone t.isCoequalizer
     ((isColimitMapCoconeCoforkEquiv p.pushforward t.condition).symm
       (t.map p.pushforward).isCoequalizer)
@@ -103,6 +105,7 @@ theorem preservesColimit_pushforward_of_equivalence {R E : Type w} (f g : R ⟶ 
 end PointOfTopos
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 /-- **The coequalizer clause of Stacks 05UY is false.** There is a point `p` of a topos whose
 pushforward `p_* : Set ⥤ Sh(C)` does not commute with coequalizers: take
@@ -117,18 +120,19 @@ would make the skyscraper presheaf functor preserve them, which
   clause is `PointOfTopos.preservesColimit_pushforward_of_equivalence`"]
 theorem not_preservesCoequalizers_pushforward_pointOfTopos_pointBot :
     ¬PreservesColimitsOfShape WalkingParallelPair
-      (pointBot.{0} (C := WalkingParallelPair) .zero).pointOfTopos.pushforward := by
+      (pointOfTopos (CategoryTheory.GrothendieckTopology.pointBot.{0} (C := WalkingParallelPair) .zero)).pushforward := by
   intro hp
   have : (sheafToPresheaf (⊥ : GrothendieckTopology WalkingParallelPair) (Type)).IsEquivalence :=
     (sheafBotEquivalence (C := WalkingParallelPair) (A := Type)).isEquivalence_functor
   have hcomp : PreservesColimitsOfShape WalkingParallelPair
-      ((pointBot.{0} (C := WalkingParallelPair) .zero).pointOfTopos.pushforward ⋙
+      ((pointOfTopos (CategoryTheory.GrothendieckTopology.pointBot.{0} (C := WalkingParallelPair) .zero)).pushforward ⋙
         sheafToPresheaf (⊥ : GrothendieckTopology WalkingParallelPair) (Type)) :=
     inferInstance
   have hsub := subsingleton_fiber_of_preservesCoequalizers
-    (pointBot.{0} (C := WalkingParallelPair) .zero) hcomp .one
+    (CategoryTheory.GrothendieckTopology.pointBot.{0} (C := WalkingParallelPair) .zero) hcomp .one
   have hlr := hsub.elim (shrinkYonedaObjObjEquiv.symm WalkingParallelPairHom.left)
     (shrinkYonedaObjObjEquiv.symm WalkingParallelPairHom.right)
   exact absurd (shrinkYonedaObjObjEquiv.symm.injective hlr) (fun h => by cases h)
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

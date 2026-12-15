@@ -33,6 +33,7 @@ neighbourhood of the support of `𝒢^•`, the associativity of `⊗^L`, and
   isomorphism on `D_QCoh(𝒪_B)`, where `Ψ M = 𝒢^• ⊗^L Lf^*M`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -49,11 +50,12 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
@@ -62,7 +64,7 @@ attribute [local instance] pointTopology
 maps: for `Φ : F ⋙ G ⟶ F' ⋙ G'` with `F`, `F'` commuting with the shifts, the transformations
 `G (F(-)[i]) ⟶ G' (F'(-)[i])` obtained from `Φ` at `-[i]` and the commutation isomorphisms carry
 composition with `(F a)[i]` (followed by `-[1][i] ≅ -[1 + i]`) to composition with `(F' a)[i]`. -/
-theorem _root_.CategoryTheory.Functor.shiftedNatTrans_delta_aux {C D D' A : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.shiftedNatTrans_delta_aux {C D D' A : Type*} [Category C]
     [Category D] [Category D'] [Category A] [HasShift C ℤ] [HasShift D ℤ] [HasShift D' ℤ]
     (F : C ⥤ D) (F' : C ⥤ D') [F.CommShift ℤ] [F'.CommShift ℤ] (G : D ⥤ A) (G' : D' ⥤ A)
     (Φ : F ⋙ G ⟶ F' ⋙ G') {M₁ M₃ : C} (a : M₃ ⟶ M₁⟦(1 : ℤ)⟧) (i j : ℤ) (h : 1 + i = j) :
@@ -78,7 +80,7 @@ theorem _root_.CategoryTheory.Functor.shiftedNatTrans_delta_aux {C D D' A : Type
         (shiftFunctorAdd' D 1 i j h).inv.app (F.obj M₁) ≫ (F.commShiftIso j).inv.app M₁ =
       (F.commShiftIso i).inv.app M₃ ≫ F.map (a⟦i⟧' ≫ (shiftFunctorAdd' C 1 i j h).inv.app M₁) := by
     rw [← cancel_epi ((F.commShiftIso i).hom.app M₃), Iso.hom_inv_id_app_assoc,
-      ← reassoc_of% (Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso F a i j h),
+      ← reassoc_of% (CategoryTheory.Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso F a i j h),
       Iso.hom_inv_id_app]
     simp
   have hΦ := Φ.naturality (a⟦i⟧' ≫ (shiftFunctorAdd' C 1 i j h).inv.app M₁)
@@ -102,11 +104,11 @@ theorem _root_.CategoryTheory.Functor.shiftedNatTrans_delta_aux {C D D' A : Type
           rw [hΦ, G'.map_comp]
           simp only [Category.assoc]
     _ = _ := by
-          rw [Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso F' a i j h, G'.map_comp]
+          rw [CategoryTheory.Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso F' a i j h, G'.map_comp]
           simp only [Category.assoc]
 
 /-- `d ≫ α ≫ μ = (α' ≫ μ') ≫ ν` from `d ≫ α = α' ≫ m` and `m ≫ μ = μ' ≫ ν`. -/
-theorem _root_.CategoryTheory.comp_comp_eq_of_eq_of_eq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_comp_eq_of_eq_of_eq {C : Type*} [Category C]
     {P Q R S P' R' : C} (d : P ⟶ Q) (α : Q ⟶ R) (μ : R ⟶ S) (α' : P ⟶ P') (m : P' ⟶ R)
     (μ' : P' ⟶ R') (ν : R' ⟶ S) (h₁ : d ≫ α = α' ≫ m) (h₂ : m ≫ μ = μ' ≫ ν) :
     d ≫ α ≫ μ = (α' ≫ μ') ≫ ν := by
@@ -114,7 +116,7 @@ theorem _root_.CategoryTheory.comp_comp_eq_of_eq_of_eq {C : Type*} [Category C]
 
 /-- Transport of a commutative square along a fully faithful functor: if `U x ≫ e' = e ≫ U y`
 then `x ≫ preimage e' = preimage e ≫ y`. -/
-theorem _root_.CategoryTheory.Functor.FullyFaithful.preimageIso_hom_comm {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.FullyFaithful.preimageIso_hom_comm {C D : Type*}
     [Category C] [Category D] {U : C ⥤ D} (hU : U.FullyFaithful) {X X' Y Y' : C}
     (e : U.obj X ≅ U.obj Y) (e' : U.obj X' ≅ U.obj Y') (x : X ⟶ X') (y : Y ⟶ Y')
     (h : U.map x ≫ e'.hom = e.hom ≫ U.map y) :
@@ -122,34 +124,34 @@ theorem _root_.CategoryTheory.Functor.FullyFaithful.preimageIso_hom_comm {C D : 
   hU.map_injective (by simpa using h)
 
 /-- Pasting two commutative squares horizontally. -/
-theorem _root_.CategoryTheory.comp_comp_eq_comp_comp_of_eq_of_eq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_comp_eq_comp_comp_of_eq_of_eq {C : Type*} [Category C]
     {P P' Q Q' R R' : C} (x : P ⟶ P') (e₁ : P ⟶ Q) (e₁' : P' ⟶ Q') (y : Q ⟶ Q') (e₂ : Q ⟶ R)
     (e₂' : Q' ⟶ R') (z : R ⟶ R') (h₁ : x ≫ e₁' = e₁ ≫ y) (h₂ : y ≫ e₂' = e₂ ≫ z) :
     x ≫ e₁' ≫ e₂' = (e₁ ≫ e₂) ≫ z :=
-  comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ h₁ h₂
+  CategoryTheory.comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ h₁ h₂
 
 /-- A square through the preimage, under a fully faithful functor, of a composite of an
 isomorphism with the image of an isomorphism. -/
-theorem _root_.CategoryTheory.Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
+theorem _root_.Stacks.CategoryTheory.Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
     {C D : Type*} [Category C] [Category D] {U : C ⥤ D} (hU : U.FullyFaithful)
     {H H' W W' X X' : C} (L : U.obj H ≅ U.obj W) (L' : U.obj H' ≅ U.obj W') (t : W ≅ X)
     (t' : W' ≅ X') (hm : H ⟶ H') (wm : W ⟶ W') (xm : X ⟶ X')
     (hL : U.map hm ≫ L'.hom = L.hom ≫ U.map wm) (ht : wm ≫ t'.hom = t.hom ≫ xm) :
     hm ≫ (hU.preimageIso (L' ≪≫ U.mapIso t')).hom =
       (hU.preimageIso (L ≪≫ U.mapIso t)).hom ≫ xm := by
-  apply hU.preimageIso_hom_comm
+  apply (CategoryTheory.Functor.FullyFaithful.preimageIso_hom_comm hU)
   simp only [Iso.trans_hom, Functor.mapIso_hom]
   rw [reassoc_of% hL, ← U.map_comp, ht, U.map_comp, Category.assoc]
 
 /-- The image of a commutative square under a functor. -/
-theorem _root_.CategoryTheory.Functor.map_comp_eq_map_comp_of_eq {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_eq_map_comp_of_eq {C D : Type*} [Category C]
     [Category D] (G : C ⥤ D) {P Q Q' R : C} {a : P ⟶ Q} {b : Q ⟶ R} {c : P ⟶ Q'} {d : Q' ⟶ R}
     (h : a ≫ b = c ≫ d) : G.map a ≫ G.map b = G.map c ≫ G.map d := by
   rw [← G.map_comp, h, G.map_comp]
 
 /-- Shifting a commutative square `a ≫ t[1] = t' ≫ d` by `i` and composing with
 `-[1][i] ≅ -[1 + i]`. -/
-theorem _root_.CategoryTheory.shift_comp_shiftFunctorAdd'_inv_eq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.shift_comp_shiftFunctorAdd'_inv_eq {C : Type*} [Category C]
     [HasShift C ℤ] {P Q R Z : C} {a : P ⟶ Q⟦(1 : ℤ)⟧} {t : Q ⟶ R} {t' : P ⟶ Z}
     {d : Z ⟶ R⟦(1 : ℤ)⟧} (h : a ≫ t⟦(1 : ℤ)⟧' = t' ≫ d) (i j : ℤ) (hij : 1 + i = j) :
     (a⟦i⟧' ≫ (shiftFunctorAdd' C 1 i j hij).inv.app Q) ≫ t⟦j⟧' =
@@ -159,11 +161,11 @@ theorem _root_.CategoryTheory.shift_comp_shiftFunctorAdd'_inv_eq {C : Type*} [Ca
   rw [Category.assoc, ← hn, ← Category.assoc, ← Functor.map_comp, h, Functor.map_comp,
     Category.assoc]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 section Comparison
 
-variable (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+variable (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
   (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsNoetherian B S hS hTop Y.obj)
   (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
   (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E)
@@ -324,7 +326,7 @@ theorem extPerfectShiftedNatTrans_delta
             (shiftFunctorAdd' _ 1 i j h).inv.app
               ((extPerfectCoefficientFunctor B S hS f G).obj M₁)) := by
   rw [extPerfectShiftedNatTrans_app, extPerfectShiftedNatTrans_app]
-  exact Functor.shiftedNatTrans_delta_aux _ _ _ _ _ a i j h
+  exact CategoryTheory.Functor.shiftedNatTrans_delta_aux _ _ _ _ _ a i j h
 
 attribute [local instance 20000] ModuleCat.hasDerivedCategory in
 /-- **`H^i(Y, K ⊗^L M) ≅ Ext^i(E, 𝒢^• ⊗^L Lf^*M)` for `M ∈ D_QCoh(𝒪_Y)`**, read through the
@@ -378,7 +380,7 @@ theorem extPerfectCohomologyIsoLifted_homologySequenceδ
     (extPerfectShiftedNatTrans_delta B S hS hTop f hf hfqs hY E hE G hG T.mor₃ i j (by omega))
   rw [AddCommGrpCat.uliftFunctor.{u + 1, u + 1}.map_comp,
     AddCommGrpCat.uliftFunctor.{u + 1, u + 1}.map_comp] at hΦ
-  exact comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ hδ hΦ
+  exact CategoryTheory.comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ hδ hΦ
 
 attribute [local instance 20000] ModuleCat.hasDerivedCategory in
 /-- **The identification `H^i(Y, K ⊗^L M) ≅ Ext^i(E, 𝒢^• ⊗^L Lf^*M)` is natural in
@@ -401,12 +403,12 @@ theorem extPerfectCohomologyIsoLifted_naturality
   have hΦ := congrArg (AddCommGrpCat.uliftFunctor.{u + 1, u + 1}.map)
     ((extPerfectShiftedNatTrans B S hS hTop f hf hfqs hY E hE G hG i).naturality q)
   simp only [Functor.map_comp] at hΦ
-  exact comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ hα hΦ
+  exact CategoryTheory.comp_comp_eq_of_eq_of_eq _ _ _ _ _ _ _ hα hΦ
 
 /-- The class of a quasi-coherent module placed in degree zero lies in `D_QCoh`. -/
 theorem qcohDerived_Q_singleFunctor_obj {Z : AlgebraicSpaces B S hS}
     (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     QcohDerived B S hS Z (DerivedCategory.Q.obj
       ((HomologicalComplex.single (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z))
         (ComplexShape.up ℤ) 0).obj F)) := by
@@ -475,7 +477,7 @@ abbrev extPerfectCohomologyIsoOfCoefficient
     (hτ : ∀ F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y),
       IsIso (extPerfectCoefficientComparison B S hS f G τ F))
     (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hF : F.IsQuasicoherentOnSite) (i : ℤ) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ) :
     extPerfectBaseCohomology B S hS f E G F i ≅ extPerfectExtGroup B S hS f E G F i :=
   AddCommGrpCat.uliftFunctorFullyFaithful.preimageIso
     (extPerfectCohomologyIsoLifted B S hS hTop f hf hfqs hY E hE G hG
@@ -493,7 +495,7 @@ theorem extPerfectCohomologyIsoOfCoefficient_naturality
     (hτ : ∀ F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y),
       IsIso (extPerfectCoefficientComparison B S hS f G τ F))
     {F F' : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)}
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ) :
     (forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
         AddCommGrpCat.{u + 1}).map (((DerivedCategory.homologyFunctor
           (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property)) 0).shift i).map
@@ -507,12 +509,12 @@ theorem extPerfectCohomologyIsoOfCoefficient_naturality
       extPerfectCoefficientComparison B S hS f G τ F' =
       extPerfectCoefficientComparison B S hS f G τ F ≫ extPerfectCoefficientMap B S hS f G q :=
     τ.naturality _
-  exact Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
+  exact CategoryTheory.Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
     AddCommGrpCat.uliftFunctorFullyFaithful _ _ _ _ _ _ _
     (extPerfectCohomologyIsoLifted_naturality B S hS hTop f hf hfqs hY E hE G hG
       (qcohDerived_Q_singleFunctor_obj B S hS F hF) (qcohDerived_Q_singleFunctor_obj B S hS F' hF')
       (extPerfectSingleMap B S hS q) i)
-    (Functor.map_comp_eq_map_comp_of_eq (shiftFunctor _ i ⋙ preadditiveCoyoneda.obj (op E)) hτq)
+    (CategoryTheory.Functor.map_comp_eq_map_comp_of_eq (shiftFunctor _ i ⋙ preadditiveCoyoneda.obj (op E)) hτq)
 
 attribute [local instance 20000] ModuleCat.hasDerivedCategory in
 /-- The boundary map `H^i(Y, K ⊗^L ℱ₃) ⟶ H^{i+1}(Y, K ⊗^L ℱ₁)` of a short exact sequence
@@ -537,7 +539,7 @@ attribute [local instance 20000] ModuleCat.hasDerivedCategory in
 modules placed in degree zero. -/
 theorem extPerfectCohomologyIsoLifted_homologySequenceδ_shortExact
     (T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
+    (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
     (i j : ℤ) (h : i + 1 = j) :
     AddCommGrpCat.uliftFunctor.{u + 1, u + 1}.map
         (extPerfectBaseDelta B S hS f E G T hT i j h) ≫
@@ -585,7 +587,7 @@ theorem extPerfectCohomologyIsoOfCoefficient_delta
       extPerfectCoefficientComparison B S hS f G τ T.X₃ ≫
         DerivedCategory.triangleOfSESδ (hex T hT))
     (T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
+    (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
     (i j : ℤ) (h : i + 1 = j) :
     extPerfectBaseDelta B S hS f E G T hT i j h ≫
       (extPerfectCohomologyIsoOfCoefficient B S hS hTop f hf hfqs hY E hE G hG τ hτ T.X₁ h₁ j).hom =
@@ -602,12 +604,12 @@ theorem extPerfectCohomologyIsoOfCoefficient_delta
     extPerfectCoefficientComparison B S hS f G τ T.X₃ ≫
       DerivedCategory.triangleOfSESδ (hex T hT) :=
     (Category.assoc _ _ _).trans (hδ T hT)
-  exact Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
+  exact CategoryTheory.Functor.FullyFaithful.preimageIso_trans_mapIso_hom_comm
     AddCommGrpCat.uliftFunctorFullyFaithful _ _ _ _ _ _ _
     (extPerfectCohomologyIsoLifted_homologySequenceδ_shortExact B S hS hTop f hf hfqs hY E hE G hG
       T hT h₁ h₃ i j h)
-    (Functor.map_comp_eq_map_comp_of_eq (preadditiveCoyoneda.obj (op E))
-      (shift_comp_shiftFunctorAdd'_inv_eq hδT i j (by omega)))
+    (CategoryTheory.Functor.map_comp_eq_map_comp_of_eq (preadditiveCoyoneda.obj (op E))
+      (CategoryTheory.shift_comp_shiftFunctorAdd'_inv_eq hδT i j (by omega)))
 
 attribute [local instance 20000] ModuleCat.hasDerivedCategory in
 include hTop hf hfqs hY hE hG in
@@ -637,10 +639,10 @@ theorem exists_extPerfectCohomologyIso_of_coefficient
       extPerfectCoefficientComparison B S hS f G τ T.X₃ ≫
         DerivedCategory.triangleOfSESδ (hex T hT)) :
     ∃ c : ∀ (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)),
-        F.IsQuasicoherentOnSite → ∀ i : ℤ,
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → ∀ i : ℤ,
         extPerfectBaseCohomology B S hS f E G F i ≅ extPerfectExtGroup B S hS f E G F i,
       (∀ (F F' : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-          (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ),
+          (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ),
           (forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
               AddCommGrpCat.{u + 1}).map (((DerivedCategory.homologyFunctor
                 (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
@@ -652,7 +654,7 @@ theorem exists_extPerfectCohomologyIso_of_coefficient
           (c F hF i).hom ≫
             (preadditiveCoyoneda.obj (op E)).map ((extPerfectCoefficientMap B S hS f G q)⟦i⟧')) ∧
       (∀ (T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-          (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
+          (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
           (i j : ℤ) (h : i + 1 = j),
           extPerfectBaseDelta B S hS f E G T hT i j h ≫
             (c T.X₁ h₁ j).hom =
@@ -672,3 +674,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

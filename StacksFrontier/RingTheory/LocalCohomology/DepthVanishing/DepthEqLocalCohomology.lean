@@ -62,7 +62,7 @@ depth, local cohomology, ext, Rees theorem
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
-open Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
+open _root_.Stacks.Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
   localCohomology quotientPowerSucc extPowers)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -76,13 +76,13 @@ namespace Module
   sga "2 III 2.2" "(a), Noetherian f.g.",
   sga "2 IV 5.3" "Ext^i(M,A)=0 for i<n",
   sga "2 III 3.3" "affine (iv)⇒(v)"]
-theorem subsingleton_ext_of_lt_depth
+theorem _root_.Stacks.Module.subsingleton_ext_of_lt_depth
     (R : Type u) [CommRing R] [IsNoetherianRing R] [Small.{v} R]
     (I : Ideal R) (M N : ModuleCat.{v} R)
     [Module.Finite R M] [Module.Finite R N]
     (hIM : I • (⊤ : Submodule R M) ≠ ⊤)
     (hN : ∃ n : ℕ, I ^ n ≤ Module.annihilator R N)
-    (i : ℕ) (hi : (i : ℕ∞) < Module.depth R I M) :
+    (i : ℕ) (hi : (i : ℕ∞) < Stacks.Module.depth R I M) :
     Subsingleton (Ext N M i) := by
   obtain ⟨n, hn⟩ := hN
   have hsupp : Module.support R N ⊆ PrimeSpectrum.zeroLocus I := by
@@ -93,8 +93,8 @@ theorem subsingleton_ext_of_lt_depth
     intro j hj
     apply not_nontrivial_iff_subsingleton.mp
     intro hnt
-    have hdepth : Module.depth R I (M : Type v) ≤ (j : ℕ∞) := by
-      rw [Module.depth_eq_sInf_nontrivial_ext (R := R) (I := I) (M := (M : Type v))]
+    have hdepth : Stacks.Module.depth R I (M : Type v) ≤ (j : ℕ∞) := by
+      rw [Stacks.Module.depth_eq_sInf_nontrivial_ext (R := R) (I := I) (M := (M : Type v))]
       exact sInf_le ⟨j, rfl, hnt⟩
     have hji : (j : ℕ∞) ≤ i := by exact_mod_cast (Nat.lt_succ_iff.mp hj)
     exact (not_le_of_gt (lt_of_le_of_lt hji hi)) hdepth
@@ -281,7 +281,7 @@ private lemma quotientPowerSucc_hom_mk (R : Type u) [CommRing R] (I : Ideal R) (
 lemma extPowers_succ_apply
     (R : Type u) [CommRing R] (I : Ideal R) (K : DerivedCategory (ModuleCat.{u} R))
     (q : ℤ) (n : ℕ)
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R (R ⧸ I ^ n))) K q) :
     (extPowers R I K q).map (homOfLE (Nat.le_succ n)) x =
@@ -481,7 +481,7 @@ theorem depth_eq_sInf_nontrivial_localCohomologyWithSupportIn
     let eExt := Abelian.Ext.homAddEquiv (X := Qsmall) (Y := M₀) (n := d)
     have : Nontrivial (Abelian.Ext Qsmall M₀ d) := hExt
     obtain ⟨z, hz⟩ := exists_ne (0 : Abelian.Ext Qsmall M₀ d)
-    let zStage1 : DerivedCategory.Ext
+    let zStage1 : CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj Qone) K₀ (d : ℤ) :=
       eSingle.inv ≫ eExt z
     have hzStage1 : zStage1 ≠ 0 := fun h =>
@@ -493,7 +493,7 @@ theorem depth_eq_sInf_nontrivial_localCohomologyWithSupportIn
       rw [pow_one])
     let ePowSingle := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).mapIso ePow
     let z₁ : F.obj 1 := by
-      change DerivedCategory.Ext
+      change CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj Qpow1) K₀ (d : ℤ)
       exact ePowSingle.hom ≫ zStage1
     have hz₁ : z₁ ≠ 0 := fun h =>

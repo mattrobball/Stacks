@@ -84,8 +84,8 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 definition: an ideal of definition contains a power of an ideal defining the topology, so its
 powers are open, and its powers tend to zero by definition. -/
 @[ega "0 7.2.3" "special case"]
-theorem isAdic_of_isIdealOfDefinition (hA : TopologicalRing.IsAdic A) {I : Ideal A}
-    (hI : TopologicalRing.IsIdealOfDefinition I) : _root_.IsAdic I := by
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAdic_of_isIdealOfDefinition (hA : Stacks.TopologicalRing.IsAdic A) {I : Ideal A}
+    (hI : Stacks.TopologicalRing.IsIdealOfDefinition I) : _root_.IsAdic I := by
   obtain ⟨⟨J, -, hJ⟩, -, -⟩ := hA
   obtain ⟨hJopen, hJbasis⟩ := isAdic_iff.mp hJ
   obtain ⟨m, hm⟩ := hJbasis _ (hI.1.mem_nhds I.zero_mem)
@@ -96,9 +96,9 @@ theorem isAdic_of_isIdealOfDefinition (hA : TopologicalRing.IsAdic A) {I : Ideal
   exact Submodule.isOpen_mono hle (hJopen _)
 
 /-- An adic topological ring is adically complete for each of its ideals of definition. -/
-theorem isAdicComplete_of_isIdealOfDefinition (hA : TopologicalRing.IsAdic A) {I : Ideal A}
-    (hI : TopologicalRing.IsIdealOfDefinition I) : IsAdicComplete I A := by
-  have hIadic := isAdic_of_isIdealOfDefinition hA hI
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAdicComplete_of_isIdealOfDefinition (hA : Stacks.TopologicalRing.IsAdic A) {I : Ideal A}
+    (hI : Stacks.TopologicalRing.IsIdealOfDefinition I) : IsAdicComplete I A := by
+  have hIadic := Stacks.AlgebraicGeometry.FormalSpace.isAdic_of_isIdealOfDefinition hA hI
   obtain ⟨-, hT2, hCompl⟩ := hA
   let _ : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
   have _ : IsUniformAddGroup A := isUniformAddGroup_of_addCommGroup
@@ -106,7 +106,7 @@ theorem isAdicComplete_of_isIdealOfDefinition (hA : TopologicalRing.IsAdic A) {I
 
 /-- A ring homomorphism between adic topological rings sending the `n`-th power of the defining
 ideal into the `n`-th power of the defining ideal, for every `n`, is continuous. -/
-private theorem continuous_of_pow_mem_pow {R T : Type*} [CommRing R] [TopologicalSpace R]
+private theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.continuous_of_pow_mem_pow {R T : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [CommRing T] [TopologicalSpace T] [IsTopologicalRing T] (f : R →+* T)
     {J : Ideal R} {K : Ideal T} (hJ : _root_.IsAdic J) (hK : _root_.IsAdic K)
     (h : ∀ n, ∀ x ∈ J ^ n, f x ∈ K ^ n) : Continuous f := by
@@ -121,23 +121,23 @@ variable (I : Ideal A) [IsAdicComplete I A]
 /-- For an ideal `I` of a topological ring whose topology is the `I`-adic one, the identification
 of an `I`-adically complete ring with its `I`-adic completion is continuous for the `I`-adic
 topology of the completion. -/
-theorem continuous_adicCompletion_ofAlgEquiv (hIadic : _root_.IsAdic I) (hI : I.FG) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.continuous_adicCompletion_ofAlgEquiv (hIadic : _root_.IsAdic I) (hI : I.FG) :
     letI : TopologicalSpace (AdicCompletion I A) := I.adicModuleTopology (AdicCompletion I A)
     Continuous (AdicCompletion.ofAlgEquiv I : A →+* AdicCompletion I A) := by
   let : TopologicalSpace (AdicCompletion I A) := I.adicModuleTopology (AdicCompletion I A)
-  obtain ⟨_, _, hJ, -, -⟩ := exists_isTopologicalRing_isAdic_adicCompletion I hI
-  refine continuous_of_pow_mem_pow _ hIadic hJ fun n x hx => ?_
+  obtain ⟨_, _, hJ, -, -⟩ := Stacks.AlgebraicGeometry.FormalSpace.exists_isTopologicalRing_isAdic_adicCompletion I hI
+  refine Stacks.AlgebraicGeometry.FormalSpace.continuous_of_pow_mem_pow _ hIadic hJ fun n x hx => ?_
   rw [← Ideal.map_pow]
   exact Ideal.mem_map_of_mem (algebraMap A (AdicCompletion I A)) hx
 
 /-- The inverse of the identification of an `I`-adically complete ring with its `I`-adic
 completion is continuous for the `I`-adic topology of the completion. -/
-theorem continuous_adicCompletion_ofAlgEquiv_symm (hIadic : _root_.IsAdic I) (hI : I.FG) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.continuous_adicCompletion_ofAlgEquiv_symm (hIadic : _root_.IsAdic I) (hI : I.FG) :
     letI : TopologicalSpace (AdicCompletion I A) := I.adicModuleTopology (AdicCompletion I A)
     Continuous ((AdicCompletion.ofAlgEquiv I).symm : AdicCompletion I A →+* A) := by
   let : TopologicalSpace (AdicCompletion I A) := I.adicModuleTopology (AdicCompletion I A)
-  obtain ⟨_, _, hJ, -, -⟩ := exists_isTopologicalRing_isAdic_adicCompletion I hI
-  refine continuous_of_pow_mem_pow _ hJ hIadic fun n y hy => ?_
+  obtain ⟨_, _, hJ, -, -⟩ := Stacks.AlgebraicGeometry.FormalSpace.exists_isTopologicalRing_isAdic_adicCompletion I hI
+  refine Stacks.AlgebraicGeometry.FormalSpace.continuous_of_pow_mem_pow _ hJ hIadic fun n y hy => ?_
   rw [← Ideal.map_pow] at hy
   have hsurj : Function.Surjective (algebraMap A (AdicCompletion I A)) := fun y =>
     ⟨(AdicCompletion.ofAlgEquiv I).symm y, AdicCompletion.of_ofAlgEquiv_symm I y⟩
@@ -151,50 +151,50 @@ end Rings
 
 section Terminal
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- A continuous ring homomorphism between topological rings with quotient systems over the
 terminal scheme is a continuous homomorphism of quotient systems: every structure morphism has
 the terminal scheme as target. -/
-def continuousHomOfTerminal {A C : Type u} [CommRing A] [TopologicalSpace A] [CommRing C]
-    [TopologicalSpace C] (D : QuotientSystem B (⊤_ Scheme.{u}) hZ A)
-    (E : QuotientSystem B (⊤_ Scheme.{u}) hZ C) (φ : A →+* C) (hφ : Continuous φ) :
-    ContinuousHom D E where
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal {A C : Type u} [CommRing A] [TopologicalSpace A] [CommRing C]
+    [TopologicalSpace C] (D : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B (⊤_ Scheme.{u}) hZ A)
+    (E : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B (⊤_ Scheme.{u}) hZ C) (φ : A →+* C) (hφ : Continuous φ) :
+    Stacks.AlgebraicGeometry.FormalSpace.ContinuousHom D E where
   toRingHom := φ
   continuous := hφ
   overS _ _ _ := terminal.hom_ext _ _
 
 /-- Over the terminal base, a ring isomorphism of weakly admissible topological rings which is
 continuous with continuous inverse identifies their formal spectra. -/
-def formalSpectrumIsoOfRingEquivOfTerminal {A C : Type u} [CommRing A] [TopologicalSpace A]
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumIsoOfRingEquivOfTerminal {A C : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsLinearTopology A A] [CommRing C] [TopologicalSpace C]
-    [IsTopologicalRing C] [IsLinearTopology C C] (hA : TopologicalRing.IsWeaklyAdmissible A)
-    (hC : TopologicalRing.IsWeaklyAdmissible C) (D : QuotientSystem B (⊤_ Scheme.{u}) hZ A)
-    (E : QuotientSystem B (⊤_ Scheme.{u}) hZ C) (φ : A ≃+* C) (hφ : Continuous φ)
-    (hφ' : Continuous φ.symm) : formalSpectrum E ≅ formalSpectrum D where
-  hom := formalSpectrumMap hA (continuousHomOfTerminal B hZ D E φ hφ)
-  inv := formalSpectrumMap hC (continuousHomOfTerminal B hZ E D φ.symm hφ')
-  hom_inv_id := (formalSpectrumMap_comp hC hA (continuousHomOfTerminal B hZ E D φ.symm hφ')
-    (continuousHomOfTerminal B hZ D E φ hφ)
-    (continuousHomOfTerminal B hZ E E (RingHom.id C) continuous_id)
-    (by ext x; simp [continuousHomOfTerminal])).trans (formalSpectrumMap_id hC _ rfl)
-  inv_hom_id := (formalSpectrumMap_comp hA hC (continuousHomOfTerminal B hZ D E φ hφ)
-    (continuousHomOfTerminal B hZ E D φ.symm hφ')
-    (continuousHomOfTerminal B hZ D D (RingHom.id A) continuous_id)
-    (by ext x; simp [continuousHomOfTerminal])).trans (formalSpectrumMap_id hA _ rfl)
+    [IsTopologicalRing C] [IsLinearTopology C C] (hA : Stacks.TopologicalRing.IsWeaklyAdmissible A)
+    (hC : Stacks.TopologicalRing.IsWeaklyAdmissible C) (D : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B (⊤_ Scheme.{u}) hZ A)
+    (E : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B (⊤_ Scheme.{u}) hZ C) (φ : A ≃+* C) (hφ : Continuous φ)
+    (hφ' : Continuous φ.symm) : Stacks.AlgebraicGeometry.FormalSpace.formalSpectrum E ≅ Stacks.AlgebraicGeometry.FormalSpace.formalSpectrum D where
+  hom := Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap hA (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ D E φ hφ)
+  inv := Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap hC (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ E D φ.symm hφ')
+  hom_inv_id := (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap_comp hC hA (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ E D φ.symm hφ')
+    (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ D E φ hφ)
+    (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ E E (RingHom.id C) continuous_id)
+    (by ext x; simp [Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal])).trans (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap_id hC _ rfl)
+  inv_hom_id := (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap_comp hA hC (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ D E φ hφ)
+    (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ E D φ.symm hφ')
+    (Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal B hZ D D (RingHom.id A) continuous_id)
+    (by ext x; simp [Stacks.AlgebraicGeometry.FormalSpace.continuousHomOfTerminal])).trans (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap_id hA _ rfl)
 
 variable (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of `S` to the terminal scheme `Spec ℤ`, as a morphism of the site. -/
-abbrev toTerminalBase : B.obj hS ⟶ B.obj hZ :=
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase : B.obj hS ⟶ B.obj hZ :=
   ⟨terminal.from S⟩
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] (hAB : B.Contains (Spec (.of A)))
 
 /-- `Spec A` as a scheme over the terminal scheme `Spec ℤ`. -/
-abbrev specOverTerminal : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
-  affineOver B (⊤_ Scheme.{u}) hZ hAB (terminal.from _)
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.specOverTerminal : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+  Stacks.AlgebraicGeometry.FormalSpace.affineOver B (⊤_ Scheme.{u}) hZ hAB (terminal.from _)
 
 /-- **The formal spectrum of an adic Noetherian ring is a completion of its spectrum.** Let `A`
 be an adic Noetherian topological ring presented over `S` by the quotient system `D`, and let `I`
@@ -204,36 +204,36 @@ be an ideal of definition of `A`. Viewed over `Spec ℤ` (Stacks 04SG), the form
 (`AlgebraicGeometry.FormalSpace.smallerBaseFormalSpectrumIso`), `A` is its own `I`-adic completion
 (`AdicCompletion.ofAlgEquiv`), and the formal spectrum of the completion is the completion along
 `V(I)` (**Stacks 0GBA (2)**, `AlgebraicGeometry.FormalSpace.completionComparison`). -/
-def formalSpectrumCompletionIso (hA : TopologicalRing.IsNoetherianAdic A) (I : Ideal A)
-    (hI : TopologicalRing.IsIdealOfDefinition I) (D : QuotientSystem B S hS A) :
-    (smallerBaseSheafFunctor B S (⊤_ Scheme.{u}) hS hZ (toTerminalBase B hZ S hS)).obj
-        (formalSpectrum D) ≅
-      Space.completionSheaf B (⊤_ Scheme.{u}) hZ (yoneda.obj (specOverTerminal B hZ hAB))
-        (zeroLocusPoints B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I) :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso (hA : Stacks.TopologicalRing.IsNoetherianAdic A) (I : Ideal A)
+    (hI : Stacks.TopologicalRing.IsIdealOfDefinition I) (D : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS A) :
+    (Stacks.AlgebraicGeometry.FormalSpace.smallerBaseSheafFunctor B S (⊤_ Scheme.{u}) hS hZ (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS)).obj
+        (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrum D) ≅
+      Stacks.AlgebraicGeometry.Space.completionSheaf B (⊤_ Scheme.{u}) hZ (yoneda.obj (Stacks.AlgebraicGeometry.FormalSpace.specOverTerminal B hZ hAB))
+        (Stacks.AlgebraicGeometry.FormalSpace.zeroLocusPoints B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I) :=
   have := hA.2
-  have : IsAdicComplete I A := isAdicComplete_of_isIdealOfDefinition hA.1 hI
+  have : IsAdicComplete I A := Stacks.AlgebraicGeometry.FormalSpace.isAdicComplete_of_isIdealOfDefinition hA.1 hI
   let : TopologicalSpace (AdicCompletion I A) := I.adicModuleTopology (AdicCompletion I A)
-  let := (exists_isTopologicalRing_isAdic_adicCompletion I I.fg_of_isNoetherianRing).choose
+  let := (Stacks.AlgebraicGeometry.FormalSpace.exists_isTopologicalRing_isAdic_adicCompletion I I.fg_of_isNoetherianRing).choose
   let :=
-    (exists_isTopologicalRing_isAdic_adicCompletion I I.fg_of_isNoetherianRing).choose_spec.choose
-  smallerBaseFormalSpectrumIso B S (⊤_ Scheme.{u}) hS hZ (toTerminalBase B hZ S hS) D ≪≫
-    formalSpectrumIsoOfRingEquivOfTerminal B hZ
-      (exists_isTopologicalRing_isAdic_adicCompletion I
+    (Stacks.AlgebraicGeometry.FormalSpace.exists_isTopologicalRing_isAdic_adicCompletion I I.fg_of_isNoetherianRing).choose_spec.choose
+  Stacks.AlgebraicGeometry.FormalSpace.smallerBaseFormalSpectrumIso B S (⊤_ Scheme.{u}) hS hZ (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS) D ≪≫
+    Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumIsoOfRingEquivOfTerminal B hZ
+      (Stacks.AlgebraicGeometry.FormalSpace.exists_isTopologicalRing_isAdic_adicCompletion I
         I.fg_of_isNoetherianRing).choose_spec.choose_spec.2.2
-      (TopologicalRing.isWeaklyAdmissible_of_isAdic (isAdic_of_isIdealOfDefinition hA.1 hI)
-        (isAdicComplete_of_isIdealOfDefinition hA.1 hI))
-      (adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I I.fg_of_isNoetherianRing)
-      (smallerBaseQuotientSystem B S (⊤_ Scheme.{u}) hS hZ (toTerminalBase B hZ S hS) D)
+      (Stacks.TopologicalRing.isWeaklyAdmissible_of_isAdic (Stacks.AlgebraicGeometry.FormalSpace.isAdic_of_isIdealOfDefinition hA.1 hI)
+        (Stacks.AlgebraicGeometry.FormalSpace.isAdicComplete_of_isIdealOfDefinition hA.1 hI))
+      (Stacks.AlgebraicGeometry.FormalSpace.adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I I.fg_of_isNoetherianRing)
+      (Stacks.AlgebraicGeometry.FormalSpace.smallerBaseQuotientSystem B S (⊤_ Scheme.{u}) hS hZ (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS) D)
       (AdicCompletion.ofAlgEquiv I).symm.toRingEquiv
-      (continuous_adicCompletion_ofAlgEquiv_symm I (isAdic_of_isIdealOfDefinition hA.1 hI)
+      (Stacks.AlgebraicGeometry.FormalSpace.continuous_adicCompletion_ofAlgEquiv_symm I (Stacks.AlgebraicGeometry.FormalSpace.isAdic_of_isIdealOfDefinition hA.1 hI)
         I.fg_of_isNoetherianRing)
-      (continuous_adicCompletion_ofAlgEquiv I (isAdic_of_isIdealOfDefinition hA.1 hI)
+      (Stacks.AlgebraicGeometry.FormalSpace.continuous_adicCompletion_ofAlgEquiv I (Stacks.AlgebraicGeometry.FormalSpace.isAdic_of_isIdealOfDefinition hA.1 hI)
         I.fg_of_isNoetherianRing) ≪≫
-    @asIso _ _ _ _ (completionComparison B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
-        (adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I I.fg_of_isNoetherianRing)
-        (quotientSystemCompatible_adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
+    @asIso _ _ _ _ (Stacks.AlgebraicGeometry.FormalSpace.completionComparison B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
+        (Stacks.AlgebraicGeometry.FormalSpace.adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I I.fg_of_isNoetherianRing)
+        (Stacks.AlgebraicGeometry.FormalSpace.quotientSystemCompatible_adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
           I.fg_of_isNoetherianRing))
-      (isIso_completionComparison_adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
+      (Stacks.AlgebraicGeometry.FormalSpace.isIso_completionComparison_adicQuotientSystem B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I
         I.fg_of_isNoetherianRing)
 
 end Terminal
@@ -242,13 +242,13 @@ end Terminal
 
 section Main
 
-attribute [local instance] Space.pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (hZ : B.Contains (⊤_ Scheme.{u}))
 
 local notation "Ψ" =>
-  smallerBaseSheafFunctor B S (⊤_ Scheme) hS hZ (toTerminalBase B hZ S hS)
+  Stacks.AlgebraicGeometry.FormalSpace.smallerBaseSheafFunctor B S (⊤_ Scheme) hS hZ (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS)
 
 /-- **Stacks 0GDV.** Let `f : 𝔛' ⟶ 𝔛` be a formal modification (Definition 0GDK) of locally
 Noetherian formal algebraic spaces over `S`. Let `A` be an adic Noetherian topological ring and
@@ -270,53 +270,53 @@ The statement holds for every ideal of definition `I`.
 As in the source: the base change `Spf A ×_𝔛 𝔛' ⟶ Spf A` is a formal modification by Stacks
 0GDN, and Theorem 0GDU applies to it. -/
 @[stacks 0GDV]
-theorem exists_isProper_completionOverFunctor_iso_of_isFormalModification
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_isProper_completionOverFunctor_iso_of_isFormalModification
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    (hA : TopologicalRing.IsNoetherianAdic A) (hAB : B.Contains (Spec (.of A)))
-    (I : Ideal A) (hI : TopologicalRing.IsIdealOfDefinition I)
-    {X' X : FppfSheaf B S hS} (f : X' ⟶ X) (hf : IsFormalModification B S hS f)
-    (D : QuotientSystem B S hS A) (g : formalSpectrum D ⟶ X) (hg : IsAdicMorphism B S hS g) :
-    ∃ (Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-      (p : Y ⟶ yoneda.obj (specOverTerminal B hZ hAB)),
-      Space.IsProper B (⊤_ Scheme.{u}) hZ p ∧
-        Nonempty ((Space.completionOverFunctor B (⊤_ Scheme.{u}) hZ
-            (zeroLocusPoints B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I)).obj (Over.mk p) ≅
+    (hA : Stacks.TopologicalRing.IsNoetherianAdic A) (hAB : B.Contains (Spec (.of A)))
+    (I : Ideal A) (hI : Stacks.TopologicalRing.IsIdealOfDefinition I)
+    {X' X : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (f : X' ⟶ X) (hf : Stacks.AlgebraicGeometry.FormalSpace.IsFormalModification B S hS f)
+    (D : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS A) (g : Stacks.AlgebraicGeometry.FormalSpace.formalSpectrum D ⟶ X) (hg : Stacks.AlgebraicGeometry.FormalSpace.IsAdicMorphism B S hS g) :
+    ∃ (Y : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+      (_ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
+      (p : Y ⟶ yoneda.obj (Stacks.AlgebraicGeometry.FormalSpace.specOverTerminal B hZ hAB)),
+      Stacks.AlgebraicGeometry.Space.IsProper B (⊤_ Scheme.{u}) hZ p ∧
+        Nonempty ((Stacks.AlgebraicGeometry.Space.completionOverFunctor B (⊤_ Scheme.{u}) hZ
+            (Stacks.AlgebraicGeometry.FormalSpace.zeroLocusPoints B (⊤_ Scheme.{u}) hZ hAB (terminal.from _) I)).obj (Over.mk p) ≅
           Over.mk ((Ψ).map (pullback.snd f g) ≫
-            (formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).hom)) := by
+            (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).hom)) := by
   have := hA.2
-  have hFM : IsFormalModification B (⊤_ Scheme.{u}) hZ ((Ψ).map f) :=
-    isFormalModification_smallerBaseSheafFunctor B S (⊤_ Scheme.{u}) hS hZ
-      (toTerminalBase B hZ S hS) f hf
-  have hg' : IsAdicMorphism B (⊤_ Scheme.{u}) hZ ((Ψ).map g) :=
-    (isRepresentableByAlgebraicSpacesULift_smallerBaseULiftMap_iff B S (⊤_ Scheme.{u}) hS hZ
-      (toTerminalBase B hZ S hS) g.hom).mpr hg
-  have hc₀ : IsAdicMorphism B (⊤_ Scheme.{u}) hZ
-      ((formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) :=
-    Space.isRepresentableByAlgebraicSpacesULift_comp B (⊤_ Scheme.{u}) hZ _ _
-      (isAdicMorphism_of_isIso B (⊤_ Scheme.{u}) hZ _) hg'
-  have hXsp := isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ (specOverTerminal B hZ hAB)
-  have hXN : Space.IsLocallyNoetherian B (⊤_ Scheme.{u}) hZ
-      (yoneda.obj (specOverTerminal B hZ hAB)) :=
-    Space.isLocallyNoetherian_yoneda_affineOver hAB (terminal.from _)
-  have hT := isClosed_zeroLocusPoints (B := B) (hS := hZ) I hAB (terminal.from _)
-  have hCN := isLocallyNoetherian_completionSheaf_of_isLocallyNoetherian hXsp hXN _ hT
-  have h𝔣 := isFormalModification_pullback_snd_of_isAdicMorphism B (⊤_ Scheme.{u}) hZ
+  have hFM : Stacks.AlgebraicGeometry.FormalSpace.IsFormalModification B (⊤_ Scheme.{u}) hZ ((Ψ).map f) :=
+    Stacks.AlgebraicGeometry.FormalSpace.isFormalModification_smallerBaseSheafFunctor B S (⊤_ Scheme.{u}) hS hZ
+      (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS) f hf
+  have hg' : Stacks.AlgebraicGeometry.FormalSpace.IsAdicMorphism B (⊤_ Scheme.{u}) hZ ((Ψ).map g) :=
+    (Stacks.AlgebraicGeometry.FormalSpace.isRepresentableByAlgebraicSpacesULift_smallerBaseULiftMap_iff B S (⊤_ Scheme.{u}) hS hZ
+      (Stacks.AlgebraicGeometry.FormalSpace.toTerminalBase B hZ S hS) g.hom).mpr hg
+  have hc₀ : Stacks.AlgebraicGeometry.FormalSpace.IsAdicMorphism B (⊤_ Scheme.{u}) hZ
+      ((Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) :=
+    Stacks.AlgebraicGeometry.Space.isRepresentableByAlgebraicSpacesULift_comp B (⊤_ Scheme.{u}) hZ _ _
+      (Stacks.AlgebraicGeometry.FormalSpace.isAdicMorphism_of_isIso B (⊤_ Scheme.{u}) hZ _) hg'
+  have hXsp := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ (Stacks.AlgebraicGeometry.FormalSpace.specOverTerminal B hZ hAB)
+  have hXN : Stacks.AlgebraicGeometry.Space.IsLocallyNoetherian B (⊤_ Scheme.{u}) hZ
+      (yoneda.obj (Stacks.AlgebraicGeometry.FormalSpace.specOverTerminal B hZ hAB)) :=
+    Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_yoneda_affineOver hAB (terminal.from _)
+  have hT := Stacks.AlgebraicGeometry.FormalSpace.isClosed_zeroLocusPoints (B := B) (hS := hZ) I hAB (terminal.from _)
+  have hCN := Stacks.AlgebraicGeometry.FormalSpace.isLocallyNoetherian_completionSheaf_of_isLocallyNoetherian hXsp hXN _ hT
+  have h𝔣 := Stacks.AlgebraicGeometry.FormalSpace.isFormalModification_pullback_snd_of_isAdicMorphism B (⊤_ Scheme.{u}) hZ
     ((Ψ).map f) _ hCN hc₀ hFM
   obtain ⟨Y, hY, p, hp, -, ⟨E⟩⟩ :=
-    exists_isProper_completion_iso_of_isFormalModification hXsp hXN _ hT h𝔣
+    Stacks.AlgebraicGeometry.FormalSpace.exists_isProper_completion_iso_of_isFormalModification hXsp hXN _ hT h𝔣
   let φ : pullback ((Ψ).map f)
-        ((formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) ≅
+        ((Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) ≅
       (Ψ).obj (pullback f g) :=
     asIso (pullback.map ((Ψ).map f)
-        ((formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g)
-        ((Ψ).map f) ((Ψ).map g) (𝟙 _) (formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv
+        ((Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g)
+        ((Ψ).map f) ((Ψ).map g) (𝟙 _) (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv
         (𝟙 _) (by simp) (by simp)) ≪≫
       (PreservesPullback.iso (Ψ) f g).symm
   have hφ : φ.hom ≫ (Ψ).map (pullback.snd f g) ≫
-      (formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).hom =
+      (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).hom =
       pullback.snd ((Ψ).map f)
-        ((formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) := by
+        ((Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumCompletionIso B hZ S hS hAB hA I hI D).inv ≫ (Ψ).map g) := by
     simp only [φ, Iso.trans_hom, asIso_hom, Iso.symm_hom, Category.assoc,
       PreservesPullback.iso_inv_snd_assoc, pullback.lift_snd_assoc, Iso.inv_hom_id,
       Category.comp_id]

@@ -30,7 +30,7 @@ are treated in the same way. The concrete applications are in `BasisData`.
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare Stacks.AlgebraicGeometry.ProjTwistSections
@@ -56,21 +56,21 @@ along `r_φ` of the homogeneous section of `a` to the pullback along the inclusi
 homogeneous section of `φ a`. -/
 theorem twistMap_pullbackSection_top (φ : 𝒜 →+*ᵍ ℬ) (k : ℕ) (a : 𝒜 k) :
     (twistMap 𝒜 ℬ φ (k : ℤ)).val.app (op ⊤)
-        (pullbackSection (mapHom 𝒜 ℬ φ) (twistingSheaf 𝒜 (k : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
-          (degreeSection 𝒜 k a)) =
-      pullbackSection (mapDomain 𝒜 ℬ φ).ι (twistingSheaf ℬ (k : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
-        (degreeSection ℬ k ⟨φ a, φ.map_mem a.property⟩) := by
+        (pullbackSection (mapHom 𝒜 ℬ φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)) =
+      pullbackSection (mapDomain 𝒜 ℬ φ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ (k : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
+        (ProjectiveSpectrum.Proj.degreeSection ℬ k ⟨φ a, φ.map_mem a.property⟩) := by
   refine Eq.trans (congrArg _ (Scheme.Modules.pullbackSection_top (mapHom 𝒜 ℬ φ)
-    (twistingSheaf 𝒜 (k : ℤ)) (fun _ _ => trivial) (degreeSection 𝒜 k a))) ?_
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) (fun _ _ => trivial) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a))) ?_
   refine Eq.trans (ProjTwistTheta.twistMap_degreeSection 𝒜 ℬ φ k a) ?_
-  exact (Scheme.Modules.pullbackSection_top (mapDomain 𝒜 ℬ φ).ι (twistingSheaf ℬ (k : ℤ))
-    (fun _ _ => trivial) (degreeSection ℬ k ⟨φ a, φ.map_mem a.property⟩)).symm
+  exact (Scheme.Modules.pullbackSection_top (mapDomain 𝒜 ℬ φ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ (k : ℤ))
+    (fun _ _ => trivial) (ProjectiveSpectrum.Proj.degreeSection ℬ k ⟨φ a, φ.map_mem a.property⟩)).symm
 
 /-- The restriction maps of a twisting sheaf, read in the category of modules of `Proj`. -/
 theorem twistingSheaf_val_map_modules (n : ℤ) {U V : (AlgebraicGeometry.Proj 𝒜).Opens}
-    (f : U ⟶ V) (x : (twistingSheaf 𝒜 n).val.obj (op V)) :
-    (@id (AlgebraicGeometry.Proj 𝒜).Modules (twistingSheaf 𝒜 n)).val.map f.op x =
-      (twistingSheaf 𝒜 n).val.map f.op x :=
+    (f : U ⟶ V) (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) :
+    (@id (AlgebraicGeometry.Proj 𝒜).Modules (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)).val.map f.op x =
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map f.op x :=
   rfl
 
 end Generic
@@ -350,7 +350,7 @@ variable {R₁ : Type u} {σ : Type w} [CommRing R₁] [SetLike σ R₁] [AddSub
   (N : ℤ → Vv.Modules)
   (χ : ∀ n, (Scheme.Modules.pullback c).obj (G.piece n) ≅ N n)
   (tw : ∀ n, (Scheme.Modules.pullback hU).obj (N n) ⟶
-    (Scheme.Modules.pullback ι).obj (twistingSheaf 𝒜 n))
+    (Scheme.Modules.pullback ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
   (htwIso : ∀ n, IsIso (tw n))
 
 /-- **The chart identification of `h^*G` is multiplicative**, in the form of the canonical
@@ -369,8 +369,8 @@ theorem genChartIso_field_mul
         ((tw i, tw j) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul ι
           (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap 𝒜 i j))
-    (χ' : ∀ n, Scheme.Modules.restrict ((pbAlgS h G).piece n) k ≅ twistingSheaf 𝒜 n)
-    (hχ' : χ' = fun n => genChartIso G h k ρ hU c ι e hρι N (fun n => twistingSheaf 𝒜 n)
+    (χ' : ∀ n, Scheme.Modules.restrict ((pbAlgS h G).piece n) k ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
+    (hχ' : χ' = fun n => genChartIso G h k ρ hU c ι e hρι N (fun n => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
       χ tw htwIso n)
     (i j : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
     (x : ((pbAlgS h G).piece i).val.obj (op (k ''ᵁ U)))
@@ -379,16 +379,16 @@ theorem genChartIso_field_mul
       RelativeProjTwists.absoluteTwistProduct 𝒜 i j U ((χ' i).hom.val.app (op U) x)
         ((χ' j).hom.val.app (op U) y) := by
   subst hχ'
-  have H := genChartIso_hom_mul G h k ρ hU c ι e hρι N (fun n => twistingSheaf 𝒜 n) χ tw htwIso
+  have H := genChartIso_hom_mul G h k ρ hU c ι e hρι N (fun n => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) χ tw htwIso
     mulV (fun i j => Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap 𝒜 i j)
     hχm htwm i j U x y
   beta_reduce
-  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => twistingSheaf 𝒜 n) χ tw htwIso
+  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) χ tw htwIso
     (i + j) = C₃
     at H ⊢
-  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => twistingSheaf 𝒜 n) χ tw htwIso i = C₁
+  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) χ tw htwIso i = C₁
     at H ⊢
-  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => twistingSheaf 𝒜 n) χ tw htwIso j = C₂
+  generalize genChartIso G h k ρ hU c ι e hρι N (fun n => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) χ tw htwIso j = C₂
     at H ⊢
   exact H
 
@@ -418,8 +418,8 @@ theorem chartTwistIso_pullbackSection_psi (V : baseChangeBasis g) (k : ℕ)
           ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A).toBase ⁻¹ᵁ (baseOpen V).toOpens)
           _ le_rfl (((GluedTwistAlgebra.twistDataOfGradedAlgebra A).ψ k).val.app
             (op (baseOpen V).toOpens) a)) =
-      (twistingSheaf (A.grading (affOf V).val) (k : ℤ)).val.map (homOfLE le_top).op
-        (degreeSection (A.grading (affOf V).val) k
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) (k : ℤ)).val.map (homOfLE le_top).op
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading (affOf V).val) k
           ⟨DirectSum.of (A.sectionPieces (affOf V).val) k a,
               A.of_mem_grading (affOf V).val a⟩) := by
   have h' : chartU A g V ''ᵁ (chartU A g V ⁻¹ᵁ

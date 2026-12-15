@@ -28,15 +28,17 @@ composite of two morphisms locally of finite type is again locally of finite typ
 * [Stacks Project, Tag 06LT](https://stacks.math.columbia.edu/tag/06LT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An étale morphism of presheaves on the big fppf site of `S` is locally of finite type; neither
@@ -45,7 +47,7 @@ the source nor the target has to be an algebraic space. -/
 theorem isLocallyOfFiniteType_of_isEtale' (f : F ⟶ G) (hf : IsEtale B S hS f) :
     IsLocallyOfFiniteType B S hS f := by
   intro U V a b h ha hb comm
-  have : Etale ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) :=
     etale_of_comp_etale_chart B S hS (hf U a ha) hb comm
   infer_instance
 
@@ -71,37 +73,37 @@ theorem isLocallyOfFiniteType_comp' (f : F ⟶ G) (g : G ⟶ H)
     ⟨_, hdE.rep.fst' u, hdE.rep.snd u, hdE.rep.isPullback' u⟩
   have hqE' := presheaf_of_isPullback B S hS hsq hdE
   have hqS' := presheaf_of_isPullback B S hS hsq hdS
-  have hqE : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     MorphismProperty.of_relative_map (P := MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) hqE'
-  have hqS : Surjective ((BigFppfOver.toScheme B S hS).map q) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) hqE'
+  have hqS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) :=
     MorphismProperty.of_relative_map (P := MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) hqS'
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) hqS'
   have hfstE : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst g c) :=
     presheaf_of_isPullback B S hS (IsPullback.of_hasPullback g c).flip hc
   have hdGE : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (d ≫ pullback.fst g c) :=
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ hdE hfstE
   obtain ⟨β, hβ⟩ : ∃ β : V ⟶ W, yoneda.map β = d ≫ pullback.snd g c :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
-  have hgβ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) := by
+  have hgβ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) := by
     refine hg V W (d ≫ pullback.fst g c) c β hdGE hc ?_
     rw [hβ, Category.assoc, Category.assoc, ← pullback.condition]
   have hAE : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ a) :=
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ hqE' ha
-  have hfp : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := by
+  have hfp : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := by
     refine hf Z V (yoneda.map q ≫ a) (d ≫ pullback.fst g c) p hAE hdGE ?_
     rw [← Category.assoc, hsq.w, Category.assoc, hu₁, Category.assoc]
   have hcomp : p ≫ β = q ≫ h := by
     apply yoneda.map_injective
     rw [Functor.map_comp, Functor.map_comp, hβ, ← Category.assoc, hsq.w,
       Category.assoc, hu₂]
-  have hqh : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q ≫
+  have hqh : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q ≫
       (BigFppfOver.toScheme B S hS).map h) := by
     rw [← Functor.map_comp, ← hcomp, Functor.map_comp]
     infer_instance
@@ -111,3 +113,4 @@ theorem isLocallyOfFiniteType_comp' (f : F ⟶ G) (g : G ⟶ H)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

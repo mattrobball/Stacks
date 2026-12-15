@@ -36,13 +36,15 @@ from the first by Stacks 0DPF and Stacks 0D1B.
 * [Stacks Project, Tag 0D1B](https://stacks.math.columbia.edu/tag/0D1B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -54,19 +56,19 @@ algebraic space with a surjective étale atlas of size at most `κ`. -/
 def ProjectiveSpaceHilbertModelsBounded : Prop :=
   ∀ (n : ℕ) (μ : Cardinal.{u}), μ < B.cutoff → ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
     ∀ (U : BigFppfOver B integerBase hZ),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      ((BigFppfOver.toScheme B integerBase hZ).obj U).size ≤ μ →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj U)) ≤ μ →
       ∃ (M : Space.HilbertPresheafModel
           (schemeSpaceMap (ProjectiveQuot.projectiveSiteStructure B n U)))
         (A : BigFppfOver B integerBase hZ) (a : yoneda.obj A ⟶ M.presheaf),
         IsAlgebraicSpace B integerBase hZ M.presheaf ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B integerBase hZ))) a ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B integerBase hZ))) a ∧
-        ((BigFppfOver.toScheme B integerBase hZ).obj A).size ≤ κ
+        (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj A)) ≤ κ
 
 /-- **Relative morphism functors of H-projective schemes with atlases of bounded size.** For
 every cardinal `μ` below the cutoff of the site there is a cardinal `κ` below the cutoff with the
@@ -78,8 +80,8 @@ most `κ`. -/
 def ProjectiveMorFunctorsBounded : Prop :=
   ∀ μ : Cardinal.{u}, μ < B.cutoff → ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
     ∀ (U Z₁ Z₂ : BigFppfOver B integerBase hZ) (q₁ : Z₁ ⟶ U) (q₂ : Z₂ ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      ((BigFppfOver.toScheme B integerBase hZ).obj U).size ≤ μ →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj U)) ≤ μ →
       IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q₁) →
       IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q₂) →
       Space.IsFlat B integerBase hZ (yoneda.map q₁) →
@@ -99,13 +101,14 @@ def ProjectiveMorFunctorsBounded : Prop :=
             (isAlgebraicSpace_yoneda B integerBase hZ Z₂)
             (isAlgebraicSpace_yoneda B integerBase hZ U)),
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B integerBase hZ))) a ∧
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B integerBase hZ))) a ∧
-          ((BigFppfOver.toScheme B integerBase hZ).obj A).size ≤ κ
+          (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj A)) ≤ κ
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -25,7 +25,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -39,35 +39,35 @@ namespace Stacks.Duality
 
 open CategoryTheory.Bicategory
 
-variable (S : Scheme.{u}) [IsNoetherian S]
+variable (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S]
 
 variable {S} in
 /-- **Every morphism of `FTS S` has a compactification**: Nagata's theorem, More on Flatness,
 Theorem 0F41, for the separated morphism of finite type `f` with quasi-compact quasi-separated
 target. -/
-theorem nonempty_compactificationOf {X Y : FTS S} (f : X ⟶ Y) :
-    Nonempty (CompactificationOf (Over.mk f.left)) := by
+theorem nonempty_compactificationOf {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) :
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f.left)) := by
   have : QuasiCompact f.left := quasiCompact_of_compactSpace _
-  obtain ⟨j, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f.left
+  obtain ⟨j, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f.left
   exact ⟨j⟩
 
 variable {S} in
 /-- A chosen compactification of each morphism of `FTS S`; which one does not matter, by
 [Stacks, Tag 0AA0]. -/
-noncomputable def chosenCompactification {X Y : FTS S} (f : X ⟶ Y) :
-    CompactificationOf (Over.mk f.left) :=
+noncomputable def chosenCompactification {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) :
+    AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
   Classical.choice (nonempty_compactificationOf f)
 
 variable {S} in
 /-- `X` itself, as a compactification of the identity of `X`. -/
-noncomputable def idCompactification (X : FTS S) :
-    CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left) :=
-  CompactificationOf.ofFactorization X.left (𝟙 X.left) (𝟙 X.left) (Category.comp_id _)
+noncomputable def idCompactification (X : AlgebraicGeometry.FTS S) :
+    AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left) :=
+  AlgebraicGeometry.CompactificationOf.ofFactorization X.left (𝟙 X.left) (𝟙 X.left) (Category.comp_id _)
 
 variable {S} in
 /-- **`(𝟙_X)^! ≅ id`** on `D⁺_QCoh(𝒪_X)`, for the compactification `X` of the identity: the
 twisted inverse image and the derived pullback along the identity are the identity. -/
-noncomputable def upperShriekPlusAtModelIdIso (X : FTS S) :
+noncomputable def upperShriekPlusAtModelIdIso (X : AlgebraicGeometry.FTS S) :
     upperShriekPlusAtModel (idCompactification X) ≅ 𝟭 _ :=
   liftIsoOf (isBoundedBelowQuasiCoherentAtModel X.left)
       (isBoundedBelow_compactificationUpperShriek_obj (idCompactification X))
@@ -82,7 +82,7 @@ noncomputable def upperShriekPlusAtModelIdIso (X : FTS S) :
 variable {S} in
 /-- **`(𝟙_X)^! ≅ id`** on `D⁺_QCoh(𝒪_X)` for the chosen compactification of the identity, through
 the comparison of [Stacks, Tag 0AA0] with the compactification `X` of the identity. -/
-noncomputable def chosenUpperShriekPlusIdIso (X : FTS S) :
+noncomputable def chosenUpperShriekPlusIdIso (X : AlgebraicGeometry.FTS S) :
     upperShriekPlusAtModel (chosenCompactification (𝟙 X)) ≅ 𝟭 _ :=
   basePlusIsoAPI (chosenCompactification (𝟙 X)) (idCompactification X) ≪≫
       upperShriekPlusAtModelIdIso X
@@ -91,23 +91,23 @@ local notation "cc" => chosenCompactification
 
 variable {S} in
 /-- The category `D⁺_QCoh(𝒪_X)` of an object of `(FTS S)ᵒᵖ`, as an object of `Cat`. -/
-abbrev shriekObj (X : (FTS S)ᵒᵖ) : Cat.{u, u + 1} :=
+abbrev shriekObj (X : (AlgebraicGeometry.FTS S)ᵒᵖ) : Cat.{u, u + 1} :=
   Cat.of (quasiCoherentDerivedCategoryPlusAtModel X.unop.left)
 
 variable {S} in
 /-- `f^! : D⁺_QCoh(𝒪_Y) ⥤ D⁺_QCoh(𝒪_X)` at the chosen compactification, as a morphism of `Cat`. -/
-abbrev shriekMap {X Y : (FTS S)ᵒᵖ} (f : X ⟶ Y) : shriekObj X ⟶ shriekObj Y :=
+abbrev shriekMap {X Y : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y) : shriekObj X ⟶ shriekObj Y :=
   (upperShriekPlusAtModel (cc f.unop)).toCatHom
 
 variable {S} in
 /-- The isomorphism `(g ∘ f)^! ≅ f^! ∘ g^!` of [Stacks, Tag 0ATX], as a 2-isomorphism of `Cat`. -/
-abbrev shriekMapComp {X Y Z : (FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
+abbrev shriekMapComp {X Y Z : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
     shriekMap (f ≫ g) ≅ shriekMap f ≫ shriekMap g :=
   Cat.Hom.isoMk (upperShriekCompIsoAtModelPlus (cc (g.unop ≫ f.unop)) (cc g.unop) (cc f.unop))
 
 variable {S} in
 /-- The unit `(𝟙_X)^! ≅ id` determined by the compositor of `𝟙_X`, as a 2-isomorphism of `Cat`. -/
-abbrev shriekMapId (X : (FTS S)ᵒᵖ) : shriekMap (𝟙 X) ≅ 𝟙 _ :=
+abbrev shriekMapId (X : (AlgebraicGeometry.FTS S)ᵒᵖ) : shriekMap (𝟙 X) ≅ 𝟙 _ :=
   Cat.Hom.isoMk (unitOf
     (upperShriekCompIsoAtModelPlus (g := 𝟙 X.unop) (h := 𝟙 X.unop) (cc (𝟙 X.unop)) (cc (𝟙 X.unop))
       (cc (𝟙 X.unop)))
@@ -115,7 +115,7 @@ abbrev shriekMapId (X : (FTS S)ᵒᵖ) : shriekMap (𝟙 X) ≅ 𝟙 _ :=
 
 variable {S} in
 /-- **The cocycle condition (d)** of a pseudofunctor for `f ↦ f^!`. -/
-theorem shriekMapComp_assoc {A B C D : (FTS S)ᵒᵖ} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
+theorem shriekMapComp_assoc {A B C D : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : A ⟶ B) (g : B ⟶ C) (h : C ⟶ D) :
     (shriekMapComp (f ≫ g) h).hom ≫ (shriekMapComp f g).hom ▷ shriekMap h ≫
         (α_ (shriekMap f) (shriekMap g) (shriekMap h)).hom ≫
           shriekMap f ◁ (shriekMapComp g h).inv ≫ (shriekMapComp f (g ≫ h)).inv =
@@ -135,7 +135,7 @@ theorem shriekMapComp_assoc {A B C D : (FTS S)ᵒᵖ} (f : A ⟶ B) (g : B ⟶ C
 
 variable {S} in
 /-- **The left unit condition (b)** of a pseudofunctor for `f ↦ f^!`. -/
-theorem shriekMapComp_id_left {A B : (FTS S)ᵒᵖ} (f : A ⟶ B) :
+theorem shriekMapComp_id_left {A B : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : A ⟶ B) :
     (shriekMapComp (𝟙 A) f).hom ≫ (shriekMapId A).hom ▷ shriekMap f ≫
         (λ_ (shriekMap f)).hom = eqToHom (by simp) :=
   (catLeft (isBoundedBelowQuasiCoherentAtModel B.unop.left)
@@ -151,7 +151,7 @@ theorem shriekMapComp_id_left {A B : (FTS S)ᵒᵖ} (f : A ⟶ B) :
 
 variable {S} in
 /-- **The right unit condition (c)** of a pseudofunctor for `f ↦ f^!`. -/
-theorem shriekMapComp_id_right {A B : (FTS S)ᵒᵖ} (f : A ⟶ B) :
+theorem shriekMapComp_id_right {A B : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : A ⟶ B) :
     (shriekMapComp f (𝟙 B)).hom ≫ shriekMap f ◁ (shriekMapId B).hom ≫
         (ρ_ (shriekMap f)).hom = eqToHom (by simp) :=
   (catRight (isBoundedBelowQuasiCoherentAtModel B.unop.left)
@@ -181,21 +181,21 @@ conditions of Categories, Definition 003N: (a) all are isomorphisms (they are `I
 `Stacks.Duality.shriekMapComp_id_left` and `Stacks.Duality.shriekMapComp_id_right`. -/
 @[sga "5 III 6.1"]
 noncomputable def upperShriekPseudofunctor :
-    LocallyDiscrete (FTS S)ᵒᵖ ⥤ᵖ Cat.{u, u + 1} :=
+    LocallyDiscrete (AlgebraicGeometry.FTS S)ᵒᵖ ⥤ᵖ Cat.{u, u + 1} :=
   LocallyDiscrete.mkPseudofunctor shriekObj shriekMap shriekMapId shriekMapComp
     shriekMapComp_assoc shriekMapComp_id_left shriekMapComp_id_right
 
 /-- The pseudofunctor sends `X` to `D⁺_QCoh(𝒪_X)`. -/
-theorem upperShriekPseudofunctor_obj (X : (FTS S)ᵒᵖ) :
+theorem upperShriekPseudofunctor_obj (X : (AlgebraicGeometry.FTS S)ᵒᵖ) :
     (upperShriekPseudofunctor S).obj ⟨X⟩ =
       Cat.of (quasiCoherentDerivedCategoryPlusAtModel X.unop.left) := rfl
 
 /-- The pseudofunctor sends `f` to `f^!` of [Stacks, Tag 0AA0] at the chosen compactification. -/
-theorem upperShriekPseudofunctor_map {X Y : (FTS S)ᵒᵖ} (f : X ⟶ Y) :
+theorem upperShriekPseudofunctor_map {X Y : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y) :
     ((upperShriekPseudofunctor S).map ⟨f⟩).toFunctor = upperShriekPlusAtModel (cc f.unop) := rfl
 
 /-- The compositor of the pseudofunctor is the canonical isomorphism of [Stacks, Tag 0ATX]. -/
-theorem upperShriekPseudofunctor_mapComp {X Y Z : (FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem upperShriekPseudofunctor_mapComp {X Y Z : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
     Cat.Hom.toNatIso ((upperShriekPseudofunctor S).mapComp ⟨f⟩ ⟨g⟩) =
       upperShriekCompIsoAtModelPlus (cc (g.unop ≫ f.unop)) (cc g.unop) (cc f.unop) := rfl
 
@@ -220,13 +220,13 @@ the axioms of a pseudofunctor are the conditions (a)–(d) of Categories, Defini
   gamma_C commuting by naturality. The unit (1_X)^! = id, which the source does not specify, is \
   the one determined by the compositor of 1_X, and (b), (c) follow from (d). Nothing is assumed"]
 theorem exists_upperShriekPseudofunctor :
-    ∃ P : LocallyDiscrete (FTS S)ᵒᵖ ⥤ᵖ Cat.{u, u + 1},
-      ∃ hobj : ∀ X : (FTS S)ᵒᵖ,
+    ∃ P : LocallyDiscrete (AlgebraicGeometry.FTS S)ᵒᵖ ⥤ᵖ Cat.{u, u + 1},
+      ∃ hobj : ∀ X : (AlgebraicGeometry.FTS S)ᵒᵖ,
           P.obj ⟨X⟩ = Cat.of (quasiCoherentDerivedCategoryPlusAtModel X.unop.left),
-        (∀ {X Y : (FTS S)ᵒᵖ} (f : X ⟶ Y),
+        (∀ {X Y : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y),
           eqToHom (hobj X).symm ≫ P.map ⟨f⟩ ≫ eqToHom (hobj Y) =
             (upperShriekPlusAtModel (cc f.unop)).toCatHom) ∧
-        (∀ {X Y Z : (FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z),
+        (∀ {X Y Z : (AlgebraicGeometry.FTS S)ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z),
           HEq (Cat.Hom.toNatIso (P.mapComp ⟨f⟩ ⟨g⟩))
             (upperShriekCompIsoAtModelPlus (cc (g.unop ≫ f.unop)) (cc g.unop) (cc f.unop))) :=
   ⟨upperShriekPseudofunctor S, fun _ => rfl, fun f => by simp; rfl, fun _ _ => HEq.rfl⟩

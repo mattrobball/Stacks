@@ -54,7 +54,7 @@ theorem isBoundedFlatOver_pullbackComplex {X S S' X' : Scheme.{u}} {f : X ⟶ S}
           ((CochainComplex.isStrictlyLE_iff G b).1 hb i hi)
   isFlatOver i := by
     have := hGq i
-    exact modulePullback_isFlatOver h (G.X i) (hG.isFlatOver i)
+    exact AlgebraicGeometry.modulePullback_isFlatOver h (G.X i) (hG.isFlatOver i)
 
 section Bound
 

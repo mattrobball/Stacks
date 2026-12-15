@@ -85,16 +85,16 @@ theorem homologyMapAux_zero_comp_fromLeftDerivedZero.{u, u', v}
         (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).fromLeftDerivedZero.app F =
       (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).fromLeftDerivedZero.app F' ≫
         colim.map t ≫ colimit.pre F f.op := by
-  have hφ := ProjectiveResolution.lift'_commutes t (ProjectiveResolution.of F')
-    ((presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π)
-  set φ := ProjectiveResolution.lift' t (ProjectiveResolution.of F')
-    ((presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π)
+  have hφ := CategoryTheory.ProjectiveResolution.lift'_commutes t (ProjectiveResolution.of F')
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π))
+  set φ := CategoryTheory.ProjectiveResolution.lift' t (ProjectiveResolution.of F')
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π))
   have h0 : φ.f 0 ≫
         Functor.whiskerLeft f.op ((ProjectiveResolution.of F).π.f 0) =
       (ProjectiveResolution.of F').π.f 0 ≫ t := by
     have h := congrArg (fun α => HomologicalComplex.Hom.f α 0) hφ
     rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f,
-      Functor.mapAugmentation_f_zero, ChainComplex.single₀_map_f_zero] at h
+      CategoryTheory.Functor.mapAugmentation_f_zero, ChainComplex.single₀_map_f_zero] at h
     exact h
   have key : HomologicalComplex.opcyclesMap
         ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).map φ ≫
@@ -236,14 +236,14 @@ lemma fiberColimitIso_naturality_base (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD
       (fiberColimitIso s F V).hom ≫
         colim.map (fiberCartesianRestriction s F h) ≫
           colimit.pre ((Functor.Fiber.fiberInclusion (p := s.p) (S := V')).op ⋙ F)
-            ((Functor.chosenPullbacks s.p).pullbackFunctor h).op := by
+            ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h).op := by
   refine (Iso.inv_comp_eq _).mp (colimit.hom_ext fun x => ?_)
   have hr : colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F) x ≫
         (fiberColimitIso s F V).inv ≫ (s.p.op.lan.obj F).map h.op ≫
           (fiberColimitIso s F V').hom =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h x.unop)) ≫
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop)) ≫
         colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V')).op ⋙ F)
-          (.op ((Functor.chosenPullbacks s.p).obj h x.unop)) :=
+          (.op ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x.unop)) :=
     (fiberwiseColimitFormula s).restriction F h x.unop
   rw [hr, ← assoc, colimit.ι_map, assoc, colimit.ι_pre, fiberCartesianRestriction_app]
   rfl
@@ -256,7 +256,7 @@ lemma fiberColimitHomologyZeroIso_naturality_base
     (s.p.op.lan.obj F).map h.op ≫ (fiberColimitHomologyZeroIso s F V').hom =
       (fiberColimitHomologyZeroIso s F V).hom ≫
         CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
-          ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+          ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
           (fiberCartesianRestriction s F h) 0 := by
   conv_lhs => rw [fiberColimitHomologyZeroIso_hom, ← assoc, fiberColimitIso_naturality_base]
   conv_rhs => rw [fiberColimitHomologyZeroIso_hom, assoc,

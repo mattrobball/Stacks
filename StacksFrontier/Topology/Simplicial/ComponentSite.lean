@@ -70,9 +70,9 @@ sheaf, its component in the sheaf-system description. -/
 @[stacks 09W0 "inverse_image_is_restriction"]
 noncomputable def inverseImageIsoComponent
     (X : SimplicialObject TopCat.{u}) (n : ℕ) :
-    (levelFunctor X (op (SimplexCategory.mk n))).sheafPullbackCocontinuous
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (levelFunctor X (op (SimplexCategory.mk n)))
         (Type u) (Opens.grothendieckTopology (X.obj (op (SimplexCategory.mk n))))
-        (SimplicialOpen.grothendieckTopology X) ≅
+        (SimplicialOpen.grothendieckTopology X)) ≅
       (sheafEquivalenceSimplicialSheafSystem X (Type u)).toEquivalence.functor ⋙
         SimplicialSheafSystem.componentFunctor X (Type u)
           (op (SimplexCategory.mk n)) := by
@@ -81,8 +81,8 @@ noncomputable def inverseImageIsoComponent
   let H := sheafToPresheaf J (Type u)
   letI := (fullyFaithfulSheafToPresheaf J (Type u)).full
   letI := (fullyFaithfulSheafToPresheaf J (Type u)).faithful
-  exact (v.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) J
-      (SimplicialOpen.grothendieckTopology X)) ≪≫
+  exact ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous v (Type u) J
+      (SimplicialOpen.grothendieckTopology X))) ≪≫
     Functor.fullyFaithfulCancelRight H (by
       let K := SimplicialOpen.grothendieckTopology X
       let E := sheafEquivalenceSimplicialSheafSystem X (Type u)

@@ -75,7 +75,7 @@ an `eqToHom` (`blowupTwistLE_eq_eqToHom_comp`), which costs nothing on sections.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.RegularSequence (globalSmulCenter)
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul whiskerLeft_tmul whiskerRight_tmul
   tensorObjTmul_smul_right tensorObjTmul_zero_left tensorObjTmul_eq_zero_of_locally)

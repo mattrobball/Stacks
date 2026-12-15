@@ -32,23 +32,23 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The zero class of `Pic(X ×_k T)` has degree-zero fibres. -/
-theorem hasDegreeZero_zero (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem hasDegreeZero_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     HasDegreeZero B hX hk f σ hσ T 0 := by
   rw [HasDegreeZero, map_zero]
   exact zero_mem _
 
 /-- The classifying map of the zero class is the constant map to the origin. -/
-theorem classifyingMap_zero (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem classifyingMap_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     classifyingMap B hX hk f σ hσ T 0 (hasDegreeZero_zero B hX hk f σ hσ T) = 1 := by
   have h := classifyingMap_add B hX hk f σ hσ T (hasDegreeZero_zero B hX hk f σ hσ T)
     (hasDegreeZero_zero B hX hk f σ hσ T)
@@ -65,12 +65,12 @@ variable [IsAlgClosed k]
 include σ hσ in
 /-- **The seesaw principle at rational points.** A class of `Pic(X ×_k T)` with degree-zero
 fibres whose pullback along every rational point of `T` is trivial is pulled back from `T`. -/
-theorem exists_eq_schemePullbackClass_of_points (T : BigFppfOver B (Spec (.of k)) hk)
-    [IsReduced ((Over.post (X := B.obj hk) B.inclusion).obj T).left]
+theorem exists_eq_schemePullbackClass_of_points (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    [AlgebraicGeometry.IsReduced ((Over.post (X := B.obj hk) B.inclusion).obj T).left]
     [LocallyOfFiniteType ((Over.post (X := B.obj hk) B.inclusion).obj T).hom]
     (x : picardAt B hX hk f T) (hx : HasDegreeZero B hX hk f σ hσ T x)
     (h0 : ∀ g : baseObj B hk ⟶ T, picardMap B hX hk f g x = 0) :
-    ∃ N : Stacks.Picard.ofScheme ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T),
+    ∃ N : Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T),
       Stacks.Picard.schemePullbackClass (baseChangeProj B hX hk f T) N = x := by
   have := isAbelianVariety_jacobian B hX hk f σ hσ
   have hcm : classifyingMap B hX hk f σ hσ T x hx =

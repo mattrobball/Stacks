@@ -60,6 +60,7 @@ reduces it to its isomorphism step `AlgebraicGeometry.Space.DerivedPushoutGluein
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -69,13 +70,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ w₄ w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`Lf^*` at arbitrary models.** The derived pullback along a morphism `f : X ⟶ Y` of algebraic
 spaces (`AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`, defined at the standard models),
@@ -350,3 +352,5 @@ theorem derivedPushoutEssentialImage_of_derivedPushoutGlueingIsIso
     (let := hY'; Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT) ha hb
 
 end AlgebraicGeometry.Space
+end
+end Stacks

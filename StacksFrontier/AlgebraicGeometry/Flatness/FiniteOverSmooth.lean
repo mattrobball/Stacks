@@ -72,7 +72,7 @@ universe u
 
 namespace Stacks.Flatness
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-! ### Fibre dimension on affine charts -/
 

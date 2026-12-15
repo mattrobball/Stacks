@@ -52,37 +52,39 @@ restriction to `U` of the quasi-coherent sheaf `M~`, in the sense of
 * [Stacks Project, Tag 0ATC](https://stacks.math.columbia.edu/tag/0ATC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct TopologicalSpace
+open _root_.CategoryTheory _root_.TensorProduct TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ideal `I₂ = Ker (I → Γ(U, (I/I²)~))` of `A`, for an ideal `I` of `A` and an open
 `U ⊆ Spec A`: the image in `A` of the kernel of the composite of `I → I/I²` with the map
 taking a global conormal class to its sections over `U`. -/
 @[stacks 0ATC "the ideal I₂"]
 def smallerFlatnessIdeal {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens) : Ideal A :=
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens) : Ideal A :=
   (LinearMap.ker
-    ((tilde.toOpen (ModuleCat.of A I.Cotangent) U).hom.comp I.toCotangent)).map I.subtype
+    ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of A I.Cotangent) U).hom.comp I.toCotangent)).map I.subtype
 
 /-- The map `I → Γ(U, (I/I²)~)` whose kernel defines `smallerFlatnessIdeal`. -/
 private def cotangentSectionMap {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens) :=
-  (tilde.toOpen (ModuleCat.of A I.Cotangent) U).hom.comp I.toCotangent
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens) :=
+  (AlgebraicGeometry.tilde.toOpen (ModuleCat.of A I.Cotangent) U).hom.comp I.toCotangent
 
 /-- The ideal `I₂` contains `I²`, so `I/I₂` is a square-zero ideal of `A/I₂`. -/
 private lemma smallerFlatnessIdeal_sq_le {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens) : I ^ 2 ≤ smallerFlatnessIdeal I U := by
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens) : I ^ 2 ≤ smallerFlatnessIdeal I U := by
   rw [← I.map_toCotangent_ker]
   exact Submodule.map_mono (LinearMap.ker_le_ker_comp _ _)
 
 /-- Pulling `I₂` back along `I → A` recovers the kernel it was defined as the image of. -/
 private lemma cotangentSectionMap_ker_comap {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens) :
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens) :
     Submodule.comap I.subtype (smallerFlatnessIdeal I U : Submodule A A) =
       LinearMap.ker (cotangentSectionMap I U) :=
   Submodule.comap_map_eq_of_injective I.subtype_injective _
@@ -177,20 +179,20 @@ private lemma lTensor_injective_of_finite_localizations
 
 /-- Membership in `I₂` is the pointwise vanishing over `U` of the conormal class. -/
 private lemma mem_smallerFlatnessIdeal_iff {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens) (a : I) :
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens) (a : I) :
     (a : A) ∈ smallerFlatnessIdeal I U ↔
       ∀ (p : PrimeSpectrum A) (_hp : p ∈ U),
         LocalizedModule.mkLinearMap p.asIdeal.primeCompl I.Cotangent (I.toCotangent a) = 0 := by
   change a ∈ Submodule.comap I.subtype (smallerFlatnessIdeal I U) ↔ _
   rw [cotangentSectionMap_ker_comap]
-  change (StructureSheaf.toOpenₗ A I.Cotangent U) (I.toCotangent a) = 0 ↔ _
+  change (AlgebraicGeometry.StructureSheaf.toOpenₗ A I.Cotangent U) (I.toCotangent a) = 0 ↔ _
   exact ⟨fun h p hp => congrArg (fun s => s.val ⟨p, hp⟩) h,
     fun h => Subtype.ext (funext fun p => h p.val p.property)⟩
 
 /-- The ideal `I/I₂` of `A/I₂` injects into the product of its localizations at a finite family
 of elements whose basic opens cover `U`. -/
 private lemma quotient_ideal_localizations_injective {A : Type u} [CommRing A]
-    (I : Ideal A) (U : (Spec (.of A)).Opens)
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens)
     (s : Finset A) (hs : ∀ p ∈ U, ∃ f ∈ s, p ∈ PrimeSpectrum.basicOpen f) :
     let K := smallerFlatnessIdeal I U
     let J := Ideal.map (Ideal.Quotient.mk K) I
@@ -223,7 +225,7 @@ private lemma quotient_ideal_localizations_injective {A : Type u} [CommRing A]
 
 /-- A quasi-compact open of an affine scheme is covered by finitely many basic opens. -/
 private lemma finite_basicOpen_cover {A : Type u} [CommRing A]
-    (U : (Spec (.of A)).Opens) (hU : IsCompact U.carrier) :
+    (U : (AlgebraicGeometry.Spec (.of A)).Opens) (hU : IsCompact U.carrier) :
     ∃ s : Finset A, (∀ p : PrimeSpectrum A, p ∈ U ↔ ∃ f ∈ s, p ∈ PrimeSpectrum.basicOpen f) := by
   classical
   obtain ⟨s, hs⟩ := PrimeSpectrum.isCompact_isOpen_iff.mp ⟨hU, U.isOpen⟩
@@ -235,7 +237,7 @@ private lemma finite_basicOpen_cover {A : Type u} [CommRing A]
 
 /-- Tensoring on the right by `F` with `sheafTensor` is the endofunctor `OXModule.tensorBy F`
 of the underlying ringed space: the two differ only in the sheafification functor. -/
-private noncomputable def sheafTensorFlipObjIsoTensorBy {X : Scheme.{u}} (F : X.Modules) :
+private noncomputable def sheafTensorFlipObjIsoTensorBy {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj F ≅
       OXModule.tensorBy (show OXModule X.toLocallyRingedSpace.toRingedSpace from F) :=
   Functor.isoWhiskerLeft
@@ -245,7 +247,7 @@ private noncomputable def sheafTensorFlipObjIsoTensorBy {X : Scheme.{u}} (F : X.
 
 /-- A flat sheaf of modules on a scheme is flat as a module over the structure sheaf of the
 underlying ringed space. -/
-private lemma oxModuleFlat_of_isFlat {X : Scheme.{u}} (F : X.Modules)
+private lemma oxModuleFlat_of_isFlat {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (hF : SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F) :
     OXModule.Flat (show OXModule X.toLocallyRingedSpace.toRingedSpace from F) := by
   have : Limits.PreservesLimitsOfShape Limits.WalkingCospan
@@ -255,7 +257,7 @@ private lemma oxModuleFlat_of_isFlat {X : Scheme.{u}} (F : X.Modules)
     inferInstance
 
 /-- A flat sheaf of modules has flat stalks. -/
-private lemma flat_stalk_of_isFlat {X : Scheme.{u}} (F : X.Modules)
+private lemma flat_stalk_of_isFlat {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (hF : SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F)
     (x : X.toPresheafedSpace) :
     Module.Flat (X.toLocallyRingedSpace.toRingedSpace.presheaf.stalk x)
@@ -264,8 +266,8 @@ private lemma flat_stalk_of_isFlat {X : Scheme.{u}} (F : X.Modules)
 
 /-- Along an open immersion, a flat sheaf of modules on the source is flat over the target:
 the stalk maps are isomorphisms. -/
-private lemma isFlatOver_of_isFlat_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] (F : X.Modules)
+private lemma isFlatOver_of_isFlat_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] (F : X.Modules)
     (hF : SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F) :
     IsFlatOver f.toLRSHom.toShHom F := by
   intro x
@@ -283,51 +285,51 @@ private lemma isFlatOver_of_isFlat_of_isOpenImmersion {X Y : Scheme.{u}} (f : X 
 /-- If `M~` restricted to `U` is flat over `Spec A`, then its sections over a basic open
 contained in `U` form a flat `A`-module. -/
 private lemma flat_basicOpen_sections {A : Type u} [CommRing A]
-    (M : ModuleCat (.of A : CommRingCat)) (U : (Spec (.of A)).Opens)
-    (hF : IsFlatOver U.ι.toLRSHom.toShHom ((tilde M).restrict U.ι))
+    (M : ModuleCat (.of A : CommRingCat)) (U : (AlgebraicGeometry.Spec (.of A)).Opens)
+    (hF : IsFlatOver U.ι.toLRSHom.toShHom ((AlgebraicGeometry.tilde M).restrict U.ι))
     (f : A) (hf : PrimeSpectrum.basicOpen f ≤ U) :
     Module.Flat A
-      ((modulesSpecToSheaf.obj (tilde M)).presheaf.obj (.op (PrimeSpectrum.basicOpen f))) := by
-  let F := (tilde M).restrict U.ι
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.obj (.op (PrimeSpectrum.basicOpen f))) := by
+  let F := (AlgebraicGeometry.tilde M).restrict U.ι
   let W := U.ι ⁻¹ᵁ PrimeSpectrum.basicOpen f
-  have hW : IsAffineOpen W :=
-    (IsAffineOpen.Spec_basicOpen (R := .of A) f).preimage_of_isOpenImmersion U.ι
+  have hW : AlgebraicGeometry.IsAffineOpen W :=
+    (AlgebraicGeometry.IsAffineOpen.Spec_basicOpen (R := .of A) f).preimage_of_isOpenImmersion U.ι
       (by
         convert hf using 1
-        simp only [Scheme.Opens.opensRange_ι]
+        simp only [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
         rfl)
-  have hWtop : W ≤ U.ι ⁻¹ᵁ (⊤ : (Spec (.of A)).Opens) := by simp
+  have hWtop : W ≤ U.ι ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := by simp
   have hsections := ((isFlatOver_tfae U.ι F).out 1 2 (by rfl) (by rfl)).mp hF
-  have H := hsections W hW ⊤ (isAffineOpen_top (Spec (.of A))) hWtop
+  have H := hsections W hW ⊤ (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))) hWtop
   let V := U.ι ''ᵁ W
   have hV : V = PrimeSpectrum.basicOpen f := by
     have h := U.ι.image_preimage_eq_opensRange_inf (PrimeSpectrum.basicOpen f)
-    rw [Scheme.Opens.opensRange_ι] at h
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at h
     exact h.trans (inf_eq_right.mpr hf)
-  let _ : Module Γ(Spec (.of A), ⊤) Γ(F, W) := Module.compHom _ (U.ι.appLE ⊤ W hWtop).hom
-  let _ : Module.Flat Γ(Spec (.of A), ⊤) Γ(F, W) := H
-  let φ := (Scheme.ΓSpecIso (.of A)).inv.hom
+  let _ : Module Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(F, W) := Module.compHom _ (U.ι.appLE ⊤ W hWtop).hom
+  let _ : Module.Flat Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(F, W) := H
+  let φ := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom
   let _ := φ.toAlgebra
   let _ : Module A Γ(F, W) := Module.compHom _ φ
-  have : Module.Flat A Γ(Spec (.of A), ⊤) :=
-    RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv)
-  have : IsScalarTower A Γ(Spec (.of A), ⊤) Γ(F, W) :=
+  have : Module.Flat A Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+    RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv)
+  have : IsScalarTower A Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(F, W) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : Module.Flat A Γ(F, W) := Module.Flat.trans A Γ(Spec (.of A), ⊤) Γ(F, W)
-  let e : Γ(F, W) ≃ₗ[A] ((modulesSpecToSheaf.obj (tilde M)).presheaf.obj (.op V)) :=
+  have : Module.Flat A Γ(F, W) := Module.Flat.trans A Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(F, W)
+  let e : Γ(F, W) ≃ₗ[A] ((AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.obj (.op V)) :=
     { __ := AddEquiv.refl _
       map_smul' a m := by
-        change ((tilde M).smul ((U.ι.appIso W).inv ((U.ι.appLE ⊤ W hWtop) (φ a)))).asHom.hom m =
-          ((tilde M).smul ((Spec (.of A)).presheaf.map
+        change ((AlgebraicGeometry.tilde M).smul ((U.ι.appIso W).inv ((U.ι.appLE ⊤ W hWtop) (φ a)))).asHom.hom m =
+          ((AlgebraicGeometry.tilde M).smul ((AlgebraicGeometry.Spec (.of A)).presheaf.map
             (homOfLE (show V ≤ ⊤ from le_top)).op (φ a))).asHom.hom m
-        rw [Scheme.Hom.appLE_appIso_inv_apply] }
+        rw [AlgebraicGeometry.Scheme.Hom.appLE_appIso_inv_apply] }
   have := Module.Flat.of_linearEquiv e.symm
-  let eV := (modulesSpecToSheaf.obj (tilde M)).presheaf.mapIso (eqToIso hV).op
+  let eV := (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.mapIso (eqToIso hV).op
   exact Module.Flat.of_linearEquiv eV.toLinearEquiv
 
 /-- The sections of `M~` over a basic open `D(f)` are the localization of `M` at `f`. -/
 private lemma isLocalizedModule_toOpen (R : CommRingCat.{u}) (M : ModuleCat R) (f : R) :
-    IsLocalizedModule (Submonoid.powers f) (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom :=
+    IsLocalizedModule (Submonoid.powers f) (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom :=
   inferInstance
 
 /-- **Stacks Project, Tag 0ATC.** Let `I` be an ideal of a commutative ring `A` and let
@@ -339,12 +341,12 @@ The source assumes `A` local; locality is not used. -/
 theorem flat_quotient_smallerFlatnessIdeal
     {A : Type u} [CommRing A]
     {M : Type u} [AddCommGroup M] [Module A M]
-    (I : Ideal A) (U : (Spec (.of A)).Opens)
+    (I : Ideal A) (U : (AlgebraicGeometry.Spec (.of A)).Opens)
     (hU : IsCompact U.carrier)
     (hquot : Module.Flat (A ⧸ I) (M ⧸ I • (⊤ : Submodule A M)))
-    (hflat : SheafOfModules.IsFlat.{u, u, u, u} (O := (U : Scheme).sheaf)
-      (show (U : Scheme).Modules from
-        (tilde (ModuleCat.of A M)).restrict U.ι)) :
+    (hflat : SheafOfModules.IsFlat.{u, u, u, u} (O := (U : AlgebraicGeometry.Scheme).sheaf)
+      (show (U : AlgebraicGeometry.Scheme).Modules from
+        (AlgebraicGeometry.tilde (ModuleCat.of A M)).restrict U.ι)) :
     Module.Flat (A ⧸ smallerFlatnessIdeal I U)
       (M ⧸ smallerFlatnessIdeal I U • (⊤ : Submodule A M)) := by
   classical
@@ -354,16 +356,16 @@ theorem flat_quotient_smallerFlatnessIdeal
     rw [← Ideal.map_pow, Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
     exact smallerFlatnessIdeal_sq_le I U
   obtain ⟨s, hs⟩ := finite_basicOpen_cover U hU
-  have hFo : IsFlatOver U.ι.toLRSHom.toShHom ((tilde (ModuleCat.of A M)).restrict U.ι) :=
+  have hFo : IsFlatOver U.ι.toLRSHom.toShHom ((AlgebraicGeometry.tilde (ModuleCat.of A M)).restrict U.ι) :=
     isFlatOver_of_isFlat_of_isOpenImmersion U.ι _ hflat
   have hloc (f : s) : Module.Flat A (LocalizedModule (Submonoid.powers (f : A)) M) := by
     have := flat_basicOpen_sections (ModuleCat.of A M) U hFo f
       fun p hp => (hs p).mpr ⟨f, f.property, hp⟩
     let _ : IsLocalizedModule.Away (R := (.of A : CommRingCat)) (f : A)
-        (tilde.toOpen (R := .of A) (ModuleCat.of A M) (PrimeSpectrum.basicOpen (f : A))).hom :=
+        (AlgebraicGeometry.tilde.toOpen (R := .of A) (ModuleCat.of A M) (PrimeSpectrum.basicOpen (f : A))).hom :=
       isLocalizedModule_toOpen (.of A) (ModuleCat.of A M) (f : A)
     exact Module.Flat.of_linearEquiv (IsLocalizedModule.iso (Submonoid.powers (f : A))
-      (tilde.toOpen (R := .of A) (ModuleCat.of A M) (PrimeSpectrum.basicOpen (f : A))).hom)
+      (AlgebraicGeometry.tilde.toOpen (R := .of A) (ModuleCat.of A M) (PrimeSpectrum.basicOpen (f : A))).hom)
   have hcore : Function.Injective (LinearMap.rTensor M (J.subtype.restrictScalars A)) := by
     rw [← LinearMap.lTensor_inj_iff_rTensor_inj]
     exact lTensor_injective_of_finite_localizations I hquot
@@ -378,3 +380,4 @@ theorem flat_quotient_smallerFlatnessIdeal
 end AlgebraicGeometry
 
 end
+end Stacks

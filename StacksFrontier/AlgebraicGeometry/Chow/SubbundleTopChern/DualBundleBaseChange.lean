@@ -48,29 +48,29 @@ variable {T X : Scheme.{u}} (g : T ⟶ X) (E : X.Modules)
 `(g^*ℰ)^∨ ≅ g^*(ℰ^∨)` followed by the base-change morphism of `𝐕(ℰ^∨)`. -/
 def dualBundleBaseChangeMap :
     dualVectorBundle ((Scheme.Modules.pullback g).obj E) ⟶ dualVectorBundle E :=
-  (vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).left ≫
-    vectorBundleBaseChangeMap g (dualSheaf E)
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).left ≫
+    AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap g (dualSheaf E)
 
 /-- The identification `𝐕((g^*ℰ)^∨) ≅ 𝐕(g^*(ℰ^∨))` induced by `g^*(ℰ^∨) ≅ (g^*ℰ)^∨`. -/
 def dualBundlePullbackIso :
     dualVectorBundle ((Scheme.Modules.pullback g).obj E) ≅
-      vectorBundle T ((Scheme.Modules.pullback g).obj (dualSheaf E)) where
-  hom := (vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).left
-  inv := (vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).inv).left
+      AlgebraicGeometry.Scheme.Modules.vectorBundle T ((Scheme.Modules.pullback g).obj (dualSheaf E)) where
+  hom := (AlgebraicGeometry.Scheme.Modules.vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).left
+  inv := (AlgebraicGeometry.Scheme.Modules.vectorBundleMap T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).inv).left
   hom_inv_id := congrArg (fun h => h.left)
-    ((vectorBundleMap_comp T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).inv
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).inv
       (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).symm.trans
-      ((congrArg (vectorBundleMap T) (Iso.inv_hom_id _)).trans (vectorBundleMap_id T)))
+      ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap T) (Iso.inv_hom_id _)).trans (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id T)))
   inv_hom_id := congrArg (fun h => h.left)
-    ((vectorBundleMap_comp T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp T (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom
       (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).inv).symm.trans
-      ((congrArg (vectorBundleMap T) (Iso.hom_inv_id _)).trans (vectorBundleMap_id T)))
+      ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap T) (Iso.hom_inv_id _)).trans (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id T)))
 
 /-- `dualBundleBaseChangeMap g E` is `dualBundlePullbackIso g E` followed by the base-change
 morphism of `𝐕(ℰ^∨)`. -/
 theorem dualBundleBaseChangeMap_eq :
     dualBundleBaseChangeMap g E =
-      (dualBundlePullbackIso g E).hom ≫ vectorBundleBaseChangeMap g (dualSheaf E) := rfl
+      (dualBundlePullbackIso g E).hom ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap g (dualSheaf E) := rfl
 
 /-- **The vector bundle of the dual of a pullback is the base change of the vector bundle of the
 dual**: `𝐕((g^*ℰ)^∨) = 𝐕(ℰ^∨) ×_X T`. -/
@@ -81,11 +81,11 @@ theorem isPullback_dualBundleBaseChangeMap :
       g := by
   have hA : IsPullback (dualBundlePullbackIso g E).hom
       (dualVectorBundleToBase ((Scheme.Modules.pullback g).obj E))
-      (vectorBundleToBase T ((Scheme.Modules.pullback g).obj (dualSheaf E))) (𝟙 T) :=
-    IsPullback.of_horiz_isIso ⟨(vectorBundleMap_left_comp T
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase T ((Scheme.Modules.pullback g).obj (dualSheaf E))) (𝟙 T) :=
+    IsPullback.of_horiz_isIso ⟨(AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp T
       (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom).trans
         (Category.comp_id _).symm⟩
-  have h := hA.paste_horiz (isPullback_vectorBundleBaseChangeMap g (dualSheaf E))
+  have h := hA.paste_horiz (AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleBaseChangeMap g (dualSheaf E))
   rw [Category.id_comp] at h
   exact h
 
@@ -95,9 +95,9 @@ theorem dualVectorBundleZeroSection_comp_dualBundleBaseChangeMap :
         dualBundleBaseChangeMap g E =
       g ≫ dualVectorBundleZeroSection E := by
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine Eq.trans ?_ (vectorBundleOverZeroSection_comp_vectorBundleBaseChangeMap g (dualSheaf E))
-  exact congrArg (· ≫ vectorBundleBaseChangeMap g (dualSheaf E)) (congrArg (fun h => h.left)
-    (vectorBundleOverZeroSection_comp_vectorBundleMap
+  refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_comp_vectorBundleBaseChangeMap g (dualSheaf E))
+  exact congrArg (· ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap g (dualSheaf E)) (congrArg (fun h => h.left)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_comp_vectorBundleMap
       (Stacks.FundamentalGroup.pullbackDualSheafIso g E hE).hom))
 
 /-- **The zero section of `𝐕((g^*ℰ)^∨)` is the base change of the zero section of `𝐕(ℰ^∨)`.** -/

@@ -82,7 +82,7 @@ Noetherianness of the relative spectrum and for the coherence of `F'`, and is an
 hypothesis there. -/
 structure GradedQcohAlgebra (X : Scheme.{u}) where
   /-- The sheaf of graded algebras. -/
-  alg : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf
+  alg : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf
   /-- Its homogeneous multiplication is commutative. -/
   isCommutative : alg.IsCommutative
   /-- It vanishes in negative degrees. -/
@@ -119,7 +119,7 @@ abbrev relSpec : Over X := FiniteTypeDominating.relativeSpecOver D.sheaf
 
 /-! ### The total module of a graded module -/
 
-variable (M : _root_.SheafOfModules.GradedModule.{u, u, u} D.alg)
+variable (M : SheafOfModules.GradedModule.{u, u, u} D.alg)
 
 /-- The coproduct of the homogeneous pieces of a graded module with quasi-coherent pieces is
 quasi-coherent. -/
@@ -136,20 +136,20 @@ The `𝒪_X`-module underlying it is the coproduct `∐_{n : ℤ} Fₙ`
 (`coprodIntIsoUngradedSheaf`), and that coproduct is quasi-coherent; quasi-coherence then passes
 to the module over `𝓑` by [Stacks, Tag 0H88]. -/
 theorem isQuasicoherent_ungradedSheaf (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent) :
-    (_root_.SheafOfModules.GradedModule.ungradedSheaf M).IsQuasicoherent := by
+    (SheafOfModules.GradedModule.ungradedSheaf M).IsQuasicoherent := by
   have hres : ((_root_.SheafOfModules.restrictScalars D.alg.ungradedStructureMap).obj
-      (_root_.SheafOfModules.GradedModule.ungradedSheaf M)).IsQuasicoherent :=
+      (SheafOfModules.GradedModule.ungradedSheaf M)).IsQuasicoherent :=
     (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       M.coprodIntIsoUngradedSheaf (D.isQuasicoherent_coprod_pieceModule M hqc)
   exact Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_of_isQuasicoherent_restrictScalars
     D.alg.ungradedStructureMap D.isQuasicoherent_sheaf
-    (_root_.SheafOfModules.GradedModule.ungradedSheaf M) hres
+    (SheafOfModules.GradedModule.ungradedSheaf M) hres
 
 /-- **The total module is of finite type over `𝓑`** as soon as the graded module is, which is
 [Stacks, Tag 0897]'s own hypothesis on it. -/
 theorem isFiniteType_ungradedSheaf (hft : M.IsFiniteType) :
-    (_root_.SheafOfModules.GradedModule.ungradedSheaf M).IsFiniteType :=
-  _root_.SheafOfModules.GradedModule.isFiniteType_ungradedSheaf M hft
+    (SheafOfModules.GradedModule.ungradedSheaf M).IsFiniteType :=
+  SheafOfModules.GradedModule.isFiniteType_ungradedSheaf M hft
 
 /-! ### `F'` on `X'` -/
 
@@ -159,7 +159,7 @@ variable (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
 i.e. in the form [Stacks, Tag 01SB] consumes. -/
 def totalQcoh :
     (_root_.SheafOfModules.isQuasicoherent (AlgebraSheaf.ringSheaf D.sheaf)).FullSubcategory :=
-  ⟨_root_.SheafOfModules.GradedModule.ungradedSheaf M, D.isQuasicoherent_ungradedSheaf M hqc⟩
+  ⟨SheafOfModules.GradedModule.ungradedSheaf M, D.isQuasicoherent_ungradedSheaf M hqc⟩
 
 /-- **`F'`: the quasi-coherent `𝒪_{X'}`-module on `X' = Spec_X(𝓑)` whose direct image is the
 total module `⨁ₙ Fₙ`.** This is [Stacks, Tag 01SB] at the relative spectrum, applied to the
@@ -187,7 +187,7 @@ theorem isFiniteType_baseChangeModule (hft : M.IsFiniteType) :
 /-- **`F'` is coherent** when `X'` is locally Noetherian and the graded module is quasi-coherent
 of finite type. This is [Stacks, Tag 01XZ] on `X'`. -/
 theorem isCoherent_baseChangeModule (hXN : IsLocallyNoetherian D.relSpec.left)
-    (hft : M.IsFiniteType) : (D.baseChangeModule M hqc).IsCoherent :=
+    (hft : M.IsFiniteType) : (Root.SheafOfModules.IsCoherent (D.baseChangeModule M hqc)) :=
   have := hXN
   have := D.isFiniteType_baseChangeModule M hqc hft
   CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType (D.baseChangeModule M hqc)

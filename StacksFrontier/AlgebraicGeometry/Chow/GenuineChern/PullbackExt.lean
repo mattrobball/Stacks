@@ -57,7 +57,7 @@ theorem app_basicOpen_eq {t₁ t₂ : E ⟶ (Scheme.Modules.pushforward f).obj N
       map_add' a b := map_add _ a b
       map_smul' r a := Scheme.Modules.map_smul E (homOfLE (X.basicOpen_le g)) r a }
   have hloc : IsLocalizedModule (Submonoid.powers g) ρ :=
-    isLocalizedModule_restrict_basicOpen E hU g ρ fun _ => rfl
+    AlgebraicGeometry.isLocalizedModule_restrict_basicOpen E hU g ρ fun _ => rfl
   obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, hx⟩ := hloc.surj z
   -- `g ^ n • z` is the restriction of `x`
   have hx' : (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom (g ^ n) • z =

@@ -46,11 +46,13 @@ with the datum itself, giving essential surjectivity.
 * [Stacks Project, Tag 08XA](https://stacks.math.columbia.edu/tag/08XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
@@ -700,3 +702,4 @@ public theorem isEffectiveDescentMorphismForModules_iff_universallyInjective :
 end ModuleCat
 
 end
+end Stacks

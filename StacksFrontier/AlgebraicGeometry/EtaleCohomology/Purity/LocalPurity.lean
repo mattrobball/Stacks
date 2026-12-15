@@ -50,7 +50,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.Purity
 
-open AlgebraicGeometry.AffineSpace Stacks.AlgebraicGeometry
+open _root_.AlgebraicGeometry.AffineSpace Stacks.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -243,7 +243,7 @@ variable {ℓ : ℕ}
 image along a closed immersion is one in the sense of `Stacks.EtaleCohomology.IsPurityClass`. -/
 theorem IsPurityClassFun.isPurityClass [Fact ℓ.Prime] {T Y : Scheme.{u}} {i : T ⟶ Y}
     [IsClosedImmersion i] {A : EtaleModules.{u, 0} (ZMod ℓ) Y} {c : ℕ}
-    {γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
+    {γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
     (h : IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) A γ) :
     IsPurityClass i A γ :=
   ⟨fun G q => h.1 G q _ rfl, h.2⟩
@@ -252,7 +252,7 @@ theorem IsPurityClassFun.isPurityClass [Fact ℓ.Prime] {T Y : Scheme.{u}} {i : 
 `Stacks.EtaleCohomology.Purity.IsPurityClassFun`. -/
 theorem _root_.Stacks.EtaleCohomology.IsPurityClass.isPurityClassFun [Fact ℓ.Prime]
     {T Y : Scheme.{u}} {i : T ⟶ Y} [IsClosedImmersion i] {A : EtaleModules.{u, 0} (ZMod ℓ) Y}
-    {c : ℕ} {γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
+    {c : ℕ} {γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
     (h : IsPurityClass i A γ) :
     IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) A γ :=
   isPurityClassFun_of_rfl _ _ γ h.1 h.2
@@ -262,7 +262,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize in
 identification `i_* Λ_T ≅ Λ_Y` is a purity class of degree `0`. -/
 theorem exists_purityClassFun_of_isIso {T Y : Scheme.{u}} (i : T ⟶ Y) [IsClosedImmersion i]
     [IsIso i] :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
         (unitSheaf (X := Y) ℓ) 0,
       IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) (unitSheaf (X := Y) ℓ) γ := by
   have : (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).IsEquivalence :=
@@ -302,7 +302,7 @@ theorem localPurityFun (N : ℕ) (hN : IsUnit (N : k)) (Y T : Scheme.{u}) (p : Y
     (i : T ⟶ Y) [IsClosedImmersion i] (d c : ℕ) [SmoothOfRelativeDimension (d + c) p]
     [SmoothOfRelativeDimension d (i ≫ p)] (x : T) :
     ∃ U : Y.Opens, i.base x ∈ U ∧
-      ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) (i ∣_ U)).obj
+      ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) (i ∣_ U)).obj
           (unitSheaf (X := (i ⁻¹ᵁ U).toScheme) N)) (unitSheaf (X := U.toScheme) N) (2 * c),
         IsPurityClassFun N (etaleModuleDirectImage.{u, 0} (ZMod N) (i ∣_ U))
           (unitSheaf (X := U.toScheme) N) γ := by

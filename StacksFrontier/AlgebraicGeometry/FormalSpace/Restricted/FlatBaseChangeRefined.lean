@@ -21,17 +21,19 @@ of that module whose statement the round strengthened
 keeps its original statement there; its strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Part (1): base change by a morphism of finite type on reductions -/
 
@@ -260,3 +262,4 @@ theorem isLocallyOfFiniteType_pullback_snd_of_isLocallyOfFiniteType {X Y Z : Fpp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

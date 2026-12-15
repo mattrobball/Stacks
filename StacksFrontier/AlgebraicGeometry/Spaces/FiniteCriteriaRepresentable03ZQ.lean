@@ -88,15 +88,17 @@ budget on a single `isDefEq`; naming them costs nothing and the application is t
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersions of the site -/
 
@@ -150,7 +152,7 @@ theorem sieve_ofArrows_openObjHom_mem_topology (U : BigFppfOver B S hS) :
   · exact isOpenImmersion_map_openObjHom B S hS U V
   · obtain ⟨V, hV⟩ : ∃ V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens, y ∈ V.val :=
       TopologicalSpace.Opens.mem_iSup.mp
-        (by rw [iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj U)]; trivial)
+        (by rw [AlgebraicGeometry.iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj U)]; trivial)
     have hr : y ∈ Set.range (V.val).ι.base := by
       rw [show Set.range (V.val).ι.base = (V.val : Set _) from (V.val).range_ι]
       exact hV
@@ -202,7 +204,7 @@ theorem relativelyRepresentable_of_isFinite
   have _ : (BigFppfOver.topology B S hS).Subcanonical := BigFppfOver.subcanonical B S hS
   have _ := B.hasPullbacks_schemes
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro U ξ₀
   set ξ : yoneda.obj U ⟶ Y := yonedaEquiv.symm ξ₀ with hξ
   -- the fibre product, formed in the category of sheaves and read in presheaves
@@ -221,15 +223,15 @@ theorem relativelyRepresentable_of_isFinite
       ∃ (Z : BigFppfOver B S hS) (p₀ : yoneda.obj Z ⟶ H.obj)
         (q₀ : yoneda.obj Z ⟶ yoneda.obj (openObj B S hS U V.val)),
         IsPullback p₀ q₀ fstH (yoneda.map (openObjHom B S hS U V.val)) ∧
-          ((BigFppfOver.toScheme B S hS).obj Z).size ≤
-            ((BigFppfOver.toScheme B S hS).obj U).size ^ ℵ₀ := by
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ^ ℵ₀ := by
     intro V
     obtain ⟨Z, p, _, _, hfZ, hpb⟩ := hfin (openObj B S hS U V.val) V.property
       (yoneda.map (openObjHom B S hS U V.val) ≫ ξ)
     refine ⟨Z, _, _, hpb.of_right' hH.flip, ?_⟩
     have _ := hfZ
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := inferInstance
-    have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map p) := inferInstance
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) := inferInstance
+    have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p) := inferInstance
     exact ((Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
           ((BigFppfOver.toScheme B S hS).map p)).trans
         (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) V.val)).trans
@@ -256,3 +258,4 @@ theorem relativelyRepresentable_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

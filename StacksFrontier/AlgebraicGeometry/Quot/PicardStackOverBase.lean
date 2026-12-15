@@ -50,15 +50,17 @@ Stacks 0DLZ.
 * [Stacks Project, Tag 0CBB](https://stacks.math.columbia.edu/tag/0CBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The natural map `Pic_{X/B} ⟶ Coh_{X/B}` is limit preserving on objects** (Stacks 06CU): it
 is representable by algebraic spaces and an open immersion (Stacks 0D03), hence limit preserving
@@ -76,7 +78,7 @@ theorem isLimitPreservingOnObjects_picardToCoherent (D : CoherentSituation B S h
 natural map `Pic_{X/B} ⟶ Coh_{X/B}` of Stacks 0D03 (Stacks 06CY and 06CW). -/
 theorem isLimitPreservingOnObjects_picardToCoherent_comp (D : CoherentSituation B S hS)
     (hflat : IsFlat B S hS D.f.hom) (hproper : IsProper B S hS D.f.hom)
-    {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
     (π : coherentCFG D ⟶ 𝒵)
     (hπ : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS _ _ π) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS _ _
@@ -92,7 +94,7 @@ The natural map is fully faithful, so the relative diagonal of the composite is 
 that of `π` (Stacks 0CBB). -/
 theorem relativeDiagonal_picardToCoherent_comp (D : CoherentSituation B S hS)
     (hflat : IsFlat B S hS D.f.hom) (hproper : IsProper B S hS D.f.hom)
-    {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
     (π : coherentCFG D ⟶ 𝒵)
     (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS
       (Stack.relativeDiagonal.{u, u + 1, u + 1} B S hS _ _ π).hom)
@@ -108,8 +110,8 @@ theorem relativeDiagonal_picardToCoherent_comp (D : CoherentSituation B S hS)
         Stack.IsQuasiSeparated B S hS
           (Stack.relativeDiagonal.{u, u + 1, u + 1} B S hS _ _
             (picardToCoherent D hflat hproper ≫ π)) :=
-  have hj : (CatFiberedInGroupoids.homFunctor (picardToCoherent D hflat hproper)).Full ∧
-      (CatFiberedInGroupoids.homFunctor (picardToCoherent D hflat hproper)).Faithful :=
+  have hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor (picardToCoherent D hflat hproper)).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (picardToCoherent D hflat hproper)).Faithful :=
     ⟨(picardToCoherentBasedFullyFaithful D hflat hproper).full,
       (picardToCoherentBasedFullyFaithful D hflat hproper).faithful⟩
   ⟨Stack.isRepresentableByAlgebraicSpaces_relativeDiagonal_comp.{u, u + 1, u + 1} B S hS _ π hj
@@ -120,3 +122,4 @@ theorem relativeDiagonal_picardToCoherent_comp (D : CoherentSituation B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

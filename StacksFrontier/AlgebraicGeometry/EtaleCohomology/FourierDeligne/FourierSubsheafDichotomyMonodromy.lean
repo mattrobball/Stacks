@@ -50,8 +50,8 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -63,8 +63,8 @@ dichotomy at `ℓ, N, c₀` at every geometric point, then either `ℓ^N` kills 
 `Q`. -/
 theorem fourier_subsheaf_level_dichotomy_of_monodromy
     (hT : FourierTwistNoConstantQuotientInput.{u}) (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {A Q : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (α : A ⟶ (DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -79,8 +79,8 @@ theorem fourier_subsheaf_level_dichotomy_of_monodromy
     (hQ : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
       (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj Q))
     (hQm : Mono ((etaleModuleInverseImageAdj.{u, 0} Λ jV).unit.app Q)) (ℓ N c₀ : ℕ)
-    (hdich : ∀ x : GeometricPoint (Spec (.of (Polynomial k))), ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
+    (hdich : ∀ x : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k))), ContinuousModuleLevelDichotomy
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
         (B.obj _ (schemeSizeBelow_spec_polynomial k B)) x Λ).functor.obj
         ⟨_, isFiniteTypeLocallyConstant_homology_two_fourierTransform_comp Λ k ψ B p₀ hψ hq j jQ
           F hF 2⟩) ℓ N c₀) :
@@ -126,9 +126,9 @@ theorem fourier_subsheaf_level_dichotomy_of_monodromy
   obtain ⟨U, hU, hKU, -⟩ :=
     exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule Λ hKc hKc
   have : Nonempty U := hU.to_subtype
-  have : IsIntegral (Spec (.of (Polynomial k))) := inferInstance
-  have : IsNormal (Spec (.of (Polynomial k))) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
+  have : AlgebraicGeometry.IsIntegral (Spec (.of (Polynomial k))) := inferInstance
+  have : AlgebraicGeometry.IsNormal (Spec (.of (Polynomial k))) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
   obtain ⟨r, hr⟩ := exists_inverseImage_comp_eq_nsmul_of_monodromy B
     (schemeSizeBelow_spec_polynomial k B) κ
     (isFiniteTypeLocallyConstant_homology_two_fourierTransform_comp Λ k ψ B p₀ hψ hq j jQ F hF 2)

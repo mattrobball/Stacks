@@ -106,7 +106,7 @@ attribute [local instance] abelianSheafHasSheafify
 
 /-- **The vanishing of module-valued cohomology is the vanishing of abelian cohomology**, for
 the underlying abelian sheaf ([Stacks, Tag 01F1] part (1)). -/
-theorem isZero_rightDerived_evaluation_iff_isZero_abelianCohomology (X : Scheme.{u}) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_rightDerived_evaluation_iff_isZero_abelianCohomology (X : Scheme.{u}) (n : ℕ)
     (M : X.Modules) :
     IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj M) ↔
       IsZero ((abelianCohomology.{u, u} X.toTopCat ⊤ n).obj
@@ -124,7 +124,7 @@ theorem isZero_rightDerived_evaluation_iff_isZero_abelianCohomology (X : Scheme.
 
 /-- A sheaf of modules on a scheme with no nonzero sections over the whole scheme has no nonzero
 global sections: a compatible family of sections is determined by its value over `⊤`. -/
-theorem subsingleton_sections_of_subsingleton_top {X : Scheme.{u}} (M : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sections_of_subsingleton_top {X : Scheme.{u}} (M : X.Modules)
     (h : Subsingleton (M.val.obj (op ⊤))) : Subsingleton M.sections := by
   refine ⟨fun s t => Subtype.ext (funext fun U => ?_)⟩
   have hs := s.property (homOfLE (le_top : U.unop ≤ ⊤)).op
@@ -136,7 +136,7 @@ theorem subsingleton_sections_of_subsingleton_top {X : Scheme.{u}} (M : X.Module
 
 /-- **The comparison `𝒪_X ⟶ g_*𝒪_{X'}` of abelian sheaves**, obtained from the comparison `g.c`
 of sheaves of rings by forgetting the multiplication. -/
-def structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X) :
+def _root_.Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X) :
     (SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf) ⟶
       (abelianPushforward.{u, u} g.base).obj
         ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)) :=
@@ -144,10 +144,10 @@ def structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X) :
     forget₂ RingCat.{u} AddCommGrpCat.{u})⟩
 
 /-- The comparison of abelian sheaves is an isomorphism as soon as `g.c` is. -/
-theorem isIso_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
-    (hg : IsIso g.c) : IsIso (structureSheafToAbelianPushforward g) := by
+theorem _root_.Stacks.AlgebraicGeometry.isIso_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
+    (hg : IsIso g.c) : IsIso (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g) := by
   have h : IsIso ((sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).map
-      (structureSheafToAbelianPushforward g)) := by
+      (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g)) := by
     change IsIso (Functor.whiskerRight g.c (forget₂ CommRingCat.{u} RingCat.{u} ⋙
       forget₂ RingCat.{u} AddCommGrpCat.{u}))
     infer_instance
@@ -158,9 +158,9 @@ theorem isIso_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶
 /-- **`H²(X, 𝒪_X) = 0` for a normal modification of a two-dimensional local base.** The fibres of
 `f : X ⟶ Spec A` have dimension at most one, so [Stacks, Tag 02V7] over the affine base kills
 the cohomology of every coherent module in degrees above one. -/
-theorem isZero_rightDerived_evaluation_two_of_isModification (A : Type u) [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
+theorem _root_.Stacks.AlgebraicGeometry.isZero_rightDerived_evaluation_two_of_isModification (A : Type u) [CommRing A]
+    [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A] (hdim : ringKrullDim A = 2)
+    {X : Scheme.{u}} [Stacks.AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)) (hf : Stacks.AlgebraicGeometry.IsModification f) :
     IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf)) := by
   have : IsProper f := hf.isProper
@@ -173,7 +173,7 @@ theorem isZero_rightDerived_evaluation_two_of_isModification (A : Type u) [CommR
       Z ∈ irreducibleComponents (f.fiber (IsLocalRing.closedPoint A))} :=
     (NoetherianSpace.finite_irreducibleComponents
       (α := f.fiber (IsLocalRing.closedPoint A))).fintype
-  let V : VanishingSituation.{u} :=
+  let V : Stacks.AlgebraicGeometry.VanishingSituation.{u} :=
     { A := A
       dimension_two := hdim
       X := X
@@ -181,22 +181,22 @@ theorem isZero_rightDerived_evaluation_two_of_isModification (A : Type u) [CommR
       modification := hf
       numberOfComponents := Fintype.card _
       components := (Fintype.equivFin _).symm }
-  let S : SemistableReduction.TwoModifications.{u} :=
+  let S : Stacks.AlgebraicGeometry.SemistableReduction.TwoModifications.{u} :=
     { situation := V
       X' := X
       g := 𝟙 X
       modification' := by
-        change IsModification (𝟙 X ≫ f)
+        change Stacks.AlgebraicGeometry.IsModification (𝟙 X ≫ f)
         rw [Category.id_comp]
         exact hf
-      normal := inferInstanceAs (IsNormal X) }
+      normal := inferInstanceAs (Stacks.AlgebraicGeometry.IsNormal X) }
   have hfib : ∀ y : Spec (.of A), topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     intro y
     have h := S.topologicalKrullDim_fiber_f'_le_one y
     change topologicalKrullDim ((𝟙 X ≫ f).fiber y) ≤ 1 at h
     rw [Category.id_comp] at h
     exact_mod_cast h
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   exact
     Stacks.AlgebraicGeometry.FibreDimension.isZero_rightDerived_moduleGlobalSections_of_affine_base
@@ -206,21 +206,21 @@ theorem isZero_rightDerived_evaluation_two_of_isModification (A : Type u) [CommR
 
 /-- If `H²(X, 𝒪_X)` vanishes and `g.c` is an isomorphism, then `H²(X, g_*𝒪_{X'})` vanishes in
 abelian cohomology. -/
-private theorem isZero_abelianCohomology_two_pushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
+private theorem _root_.Stacks.AlgebraicGeometry.isZero_abelianCohomology_two_pushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
     (hc : IsIso g.c)
     (h₂ : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     IsZero ((abelianCohomology.{u, u} X.toTopCat ⊤ 2).obj
       ((abelianPushforward.{u, u} g.base).obj
         ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)))) := by
-  have := isIso_structureSheafToAbelianPushforward g hc
-  exact ((isZero_rightDerived_evaluation_iff_isZero_abelianCohomology X 2 _).1 h₂).of_iso
+  have := Stacks.AlgebraicGeometry.isIso_structureSheafToAbelianPushforward g hc
+  exact ((Stacks.AlgebraicGeometry.isZero_rightDerived_evaluation_iff_isZero_abelianCohomology X 2 _).1 h₂).of_iso
     ((abelianCohomology.{u, u} X.toTopCat ⊤ 2).mapIso
-      (asIso (structureSheafToAbelianPushforward g))).symm
+      (asIso (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g))).symm
 
 /-- `R¹g_*𝒪_{X'}` has no nonzero global sections once the abelian sections of the abelian
 `R¹g_*` of `𝒪_{X'}` vanish. -/
-private theorem subsingleton_sections_rightDerived_one_of_isZero_abelianSections
+private theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sections_rightDerived_one_of_isZero_abelianSections
     {X' X : Scheme.{u}} (g : X' ⟶ X)
     (hsec : IsZero ((abelianSections.{u, u} X.toTopCat ⊤).obj
       (((abelianPushforward.{u, u} g.base).rightDerived 1).obj
@@ -235,12 +235,12 @@ private theorem subsingleton_sections_rightDerived_one_of_isZero_abelianSections
     hsec.of_iso ((abelianSections.{u, u} X.toTopCat ⊤).mapIso
       ((Stacks.Cohomology.ModulePushforwardComparison.rightDerived_modulePushforward_forget_iso
         g.toLRSHom.toShHom 1).app (SheafOfModules.unit X'.ringCatSheaf)))
-  exact subsingleton_sections_of_subsingleton_top _ (AddCommGrpCat.subsingleton_of_isZero hmod)
+  exact Stacks.AlgebraicGeometry.subsingleton_sections_of_subsingleton_top _ (AddCommGrpCat.subsingleton_of_isZero hmod)
 
 /-- **`R¹g_*𝒪_{X'}` has no nonzero global sections** when `H¹(X', 𝒪_{X'}) = 0` and
 `H²(X, 𝒪_X) = 0`, for a morphism `g : X' ⟶ X` with `g_*𝒪_{X'} = 𝒪_X`. The second Leray edge map
 `H¹(X', 𝒪_{X'}) ⟶ Γ(X, R¹g_*𝒪_{X'})` is onto because `H²(X, g_*𝒪_{X'}) = H²(X, 𝒪_X)` vanishes. -/
-theorem subsingleton_sections_rightDerived_one_of_isZero {X' X : Scheme.{u}} (g : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sections_rightDerived_one_of_isZero {X' X : Scheme.{u}} (g : X' ⟶ X)
     (hc : IsIso g.c)
     (h₁ : IsZero (((SheafOfModules.evaluation X'.ringCatSheaf (op ⊤)).rightDerived 1).obj
       (SheafOfModules.unit X'.ringCatSheaf)))
@@ -251,62 +251,62 @@ theorem subsingleton_sections_rightDerived_one_of_isZero {X' X : Scheme.{u}} (g 
   let gR := g.toLRSHom.toShHom
   let FAb := (SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)
   have h₁ab : IsZero ((abelianCohomology.{u, u} X'.toTopCat ⊤ 1).obj FAb) :=
-    (isZero_rightDerived_evaluation_iff_isZero_abelianCohomology X' 1 _).1 h₁
-  exact subsingleton_sections_rightDerived_one_of_isZero_abelianSections g
+    (Stacks.AlgebraicGeometry.isZero_rightDerived_evaluation_iff_isZero_abelianCohomology X' 1 _).1 h₁
+  exact Stacks.AlgebraicGeometry.subsingleton_sections_rightDerived_one_of_isZero_abelianSections g
     (isZero_abelianSections_rightDerived_one_of_isZero gR.hom.base FAb h₁ab
-      (isZero_abelianCohomology_two_pushforward g hc h₂))
+      (Stacks.AlgebraicGeometry.isZero_abelianCohomology_two_pushforward g hc h₂))
 
 /-! ### Linearity of the Leray edge map over the global functions -/
 
 /-- Multiplication by a global function, as an endomorphism of the structure sheaf viewed as a
 module over itself. -/
-def unitSmul (X : Scheme.{u}) (r : Γ(X, ⊤)) :
+def _root_.Stacks.AlgebraicGeometry.unitSmul (X : Scheme.{u}) (r : Γ(X, ⊤)) :
     SheafOfModules.unit X.ringCatSheaf ⟶ SheafOfModules.unit X.ringCatSheaf :=
   (Stacks.SheafOfModules.terminalSectionToEnd X.ringCatSheaf ⊤ isTerminalTop r).asHom.app _
 
 /-- Taking global sections is linear over the global functions, for the linear structure on
 sheaves of modules given by multiplication by global functions. -/
-theorem evaluationTop_linear (X : Scheme.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.evaluationTop_linear (X : Scheme.{u}) :
     letI : Linear Γ(X, ⊤) (SheafOfModules.{u} X.ringCatSheaf) :=
-      Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
+      Stacks.AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
     letI : Linear Γ(X, ⊤) (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) :=
       inferInstanceAs (Linear Γ(X, ⊤) (ModuleCat.{u} Γ(X, ⊤)))
     Functor.Linear Γ(X, ⊤) (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)) := by
   let : Linear Γ(X, ⊤) (SheafOfModules.{u} X.ringCatSheaf) :=
-    Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
+    Stacks.AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
   let : Linear Γ(X, ⊤) (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) :=
     inferInstanceAs (Linear Γ(X, ⊤) (ModuleCat.{u} Γ(X, ⊤)))
   refine ⟨fun {M N} f r => ?_⟩
   ext x
-  exact Scheme.smul_val_app_top X Γ(X, ⊤) (RingHom.id _) r f x
+  exact Stacks.AlgebraicGeometry.Scheme.smul_val_app_top X Γ(X, ⊤) (RingHom.id _) r f x
 
 /-- **A global function acts on cohomology through the map induced by multiplying by it.** -/
-theorem smul_rightDerived_evaluationTop_eq (X : Scheme.{u}) (n : ℕ) (r : Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.smul_rightDerived_evaluationTop_eq (X : Scheme.{u}) (n : ℕ) (r : Γ(X, ⊤))
     (x : ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj
       (SheafOfModules.unit X.ringCatSheaf)) :
     (show X.ringCatSheaf.obj.obj (op ⊤) from r) • x =
       (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).map
-        (unitSmul X r)).hom x := by
+        (Stacks.AlgebraicGeometry.unitSmul X r)).hom x := by
   let : Linear Γ(X, ⊤) (SheafOfModules.{u} X.ringCatSheaf) :=
-    Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
+    Stacks.AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
   let : Linear Γ(X, ⊤) (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) :=
     inferInstanceAs (Linear Γ(X, ⊤) (ModuleCat.{u} Γ(X, ⊤)))
   have : Functor.Linear Γ(X, ⊤) (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)) :=
-    evaluationTop_linear X
+    Stacks.AlgebraicGeometry.evaluationTop_linear X
   have := Stacks.DerivedLinear.rightDerived_linear (R := Γ(X, ⊤))
     (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)) n
-  have hsmul : unitSmul X r = r • 𝟙 (SheafOfModules.unit X.ringCatSheaf) :=
+  have hsmul : Stacks.AlgebraicGeometry.unitSmul X r = r • 𝟙 (SheafOfModules.unit X.ringCatSheaf) :=
     (Category.comp_id _).symm
   rw [hsmul, Functor.map_smul, CategoryTheory.Functor.map_id]
   rfl
 
 /-- **`g.c` intertwines multiplication by `r` with multiplication by `g^♯ r`.** -/
-theorem unitSmul_comp_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.unitSmul_comp_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g : X' ⟶ X)
     (r : Γ(X, ⊤)) :
-    (SheafOfModules.toSheaf X.ringCatSheaf).map (unitSmul X r) ≫
-        structureSheafToAbelianPushforward g =
-      structureSheafToAbelianPushforward g ≫ (abelianPushforward.{u, u} g.base).map
-        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r))) := by
+    (SheafOfModules.toSheaf X.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X r) ≫
+        Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g =
+      Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g ≫ (abelianPushforward.{u, u} g.base).map
+        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))) := by
   ext U s
   change g.c.app U (X.presheaf.map (isTerminalTop.from U.unop).op r *
       (show ↑(X.presheaf.obj U) from s)) =
@@ -321,12 +321,12 @@ theorem unitSmul_comp_structureSheafToAbelianPushforward {X' X : Scheme.{u}} (g 
 /-! ### Modifications between modifications -/
 
 /-- **`f_*𝒪_X = 𝒪_S` for a modification of a normal integral scheme** ([Stacks, Tag 0AY8]). -/
-theorem IsModification.isIso_c_of_isNormal_target {S X : Scheme.{u}} [IsIntegral S] [IsNormal S]
-    {f : X ⟶ S} (hf : IsModification f) : IsIso f.c := by
+theorem _root_.Stacks.AlgebraicGeometry.IsModification.isIso_c_of_isNormal_target {S X : Scheme.{u}} [IsIntegral S] [Stacks.AlgebraicGeometry.IsNormal S]
+    {f : X ⟶ S} (hf : Stacks.AlgebraicGeometry.IsModification f) : IsIso f.c := by
   have hX : IsIntegral X := hf.source_isIntegral
   have hP : IsProper f := hf.isProper
   have hfib : IsIso (f.fiberToSpecResidueField (genericPoint S)) :=
-    isIso_fiberToSpecResidueField_genericPoint_of_isBirational f hf.isBirational
+    Stacks.AlgebraicGeometry.isIso_fiberToSpecResidueField_genericPoint_of_isBirational f hf.isBirational
   have hfibΓ : IsIso (f.fiberToSpecResidueField (genericPoint S)).appTop := by
     have hc0 : IsIso (f.fiberToSpecResidueField (genericPoint S)).c :=
       PresheafedSpace.c_isIso_of_iso (f.fiberToSpecResidueField (genericPoint S)).toPshHom
@@ -342,15 +342,15 @@ theorem IsModification.isIso_c_of_isNormal_target {S X : Scheme.{u}} [IsIntegral
 /-! ### The Leray edge map on module-valued cohomology -/
 
 /-- The first cohomology `H¹(X, 𝒪_X)` of the structure sheaf, as a module over `Γ(X, 𝒪_X)`. -/
-abbrev structureSheafH1 (X : Scheme.{u}) : ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.structureSheafH1 (X : Scheme.{u}) : ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤)) :=
   ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived 1).obj
     (SheafOfModules.unit X.ringCatSheaf)
 
 /-- The comparison of `H¹(X, 𝒪_X)` with the abelian-sheaf cohomology of `𝒪_X`
 ([Stacks, Tag 01F1] part (1)). -/
-abbrev structureSheafH1ForgetIso (X : Scheme.{u}) :
+abbrev _root_.Stacks.AlgebraicGeometry.structureSheafH1ForgetIso (X : Scheme.{u}) :
     (forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).obj
-        (structureSheafH1 X) ≅
+        (Stacks.AlgebraicGeometry.structureSheafH1 X) ≅
       (abelianCohomology.{u, u} X.toTopCat ⊤ 1).obj
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf)) :=
   (Stacks.Cohomology.ModuleComparison.rightDerivedSectionsForgetIso
@@ -358,54 +358,54 @@ abbrev structureSheafH1ForgetIso (X : Scheme.{u}) :
 
 /-- **The Leray edge map `H¹(X, 𝒪_X) ⟶ H¹(X', 𝒪_{X'})`** of `g : X' ⟶ X`, as a morphism of
 abelian groups: `𝒪_X ⟶ g_*𝒪_{X'}` on cohomology followed by the first edge map. -/
-def leraySmulEdge {X' X : Scheme.{u}} (g : X' ⟶ X) :
+def _root_.Stacks.AlgebraicGeometry.leraySmulEdge {X' X : Scheme.{u}} (g : X' ⟶ X) :
     (forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).obj
-        (structureSheafH1 X) ⟶
+        (Stacks.AlgebraicGeometry.structureSheafH1 X) ⟶
       (forget₂ (ModuleCat.{u} (X'.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).obj
-        (structureSheafH1 X') :=
-  (structureSheafH1ForgetIso X).hom ≫
-    (abelianCohomology.{u, u} X.toTopCat ⊤ 1).map (structureSheafToAbelianPushforward g) ≫
+        (Stacks.AlgebraicGeometry.structureSheafH1 X') :=
+  (Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X).hom ≫
+    (abelianCohomology.{u, u} X.toTopCat ⊤ 1).map (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g) ≫
       (abelianEdgeMap.{u, u} g.base 1).app
         ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)) ≫
-        (structureSheafH1ForgetIso X').inv
+        (Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X').inv
 
 /-- **The edge map intertwines multiplication by `r` and by `g^♯ r`**, as morphisms. -/
-theorem leraySmulEdge_naturality {X' X : Scheme.{u}} (g : X' ⟶ X) (r : Γ(X, ⊤)) :
+theorem _root_.Stacks.AlgebraicGeometry.leraySmulEdge_naturality {X' X : Scheme.{u}} (g : X' ⟶ X) (r : Γ(X, ⊤)) :
     (forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).map
         (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived 1).map
-          (unitSmul X r)) ≫ leraySmulEdge g =
-      leraySmulEdge g ≫
+          (Stacks.AlgebraicGeometry.unitSmul X r)) ≫ Stacks.AlgebraicGeometry.leraySmulEdge g =
+      Stacks.AlgebraicGeometry.leraySmulEdge g ≫
         (forget₂ (ModuleCat.{u} (X'.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).map
           (((SheafOfModules.evaluation X'.ringCatSheaf (op ⊤)).rightDerived 1).map
-            (unitSmul X' (g.appTop r))) := by
+            (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))) := by
   have e₁ := (Stacks.Cohomology.ModuleComparison.rightDerivedSectionsForgetIso
-    X.ringCatSheaf (⊤ : Opens X) 1).hom.naturality (unitSmul X r)
+    X.ringCatSheaf (⊤ : Opens X) 1).hom.naturality (Stacks.AlgebraicGeometry.unitSmul X r)
   have e₂ := (Stacks.Cohomology.ModuleComparison.rightDerivedSectionsForgetIso
-    X'.ringCatSheaf (⊤ : Opens X') 1).inv.naturality (unitSmul X' (g.appTop r))
+    X'.ringCatSheaf (⊤ : Opens X') 1).inv.naturality (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))
   have e₃ : (abelianCohomology.{u, u} X.toTopCat ⊤ 1).map ((abelianPushforward.{u, u} g.base).map
-        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r)))) ≫
+        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r)))) ≫
       (abelianEdgeMap.{u, u} g.base 1).app
         ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)) =
       (abelianEdgeMap.{u, u} g.base 1).app
         ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)) ≫
       (abelianCohomology.{u, u} X'.toTopCat ⊤ 1).map
-        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r))) :=
+        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))) :=
     (abelianEdgeMap.{u, u} g.base 1).naturality
-      ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r)))
+      ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r)))
   have e₄ := congrArg (fun k => (abelianCohomology.{u, u} X.toTopCat ⊤ 1).map k)
-    (unitSmul_comp_structureSheafToAbelianPushforward g r)
+    (Stacks.AlgebraicGeometry.unitSmul_comp_structureSheafToAbelianPushforward g r)
   simp only [Functor.map_comp] at e₄
   dsimp only [Functor.comp_map] at e₁ e₂
   rw [show (((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj
-      (op ⊤)).rightDerived 1).map ((SheafOfModules.toSheaf X.ringCatSheaf).map (unitSmul X r)) =
+      (op ⊤)).rightDerived 1).map ((SheafOfModules.toSheaf X.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X r)) =
       (abelianCohomology.{u, u} X.toTopCat ⊤ 1).map
-        ((SheafOfModules.toSheaf X.ringCatSheaf).map (unitSmul X r)) from rfl] at e₁
+        ((SheafOfModules.toSheaf X.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X r)) from rfl] at e₁
   rw [show (((sheafSections (Opens.grothendieckTopology X') AddCommGrpCat.{u}).obj
       (op ⊤)).rightDerived 1).map
-        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r))) =
+        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))) =
       (abelianCohomology.{u, u} X'.toTopCat ⊤ 1).map
-        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (unitSmul X' (g.appTop r))) from rfl] at e₂
-  simp only [leraySmulEdge, structureSheafH1ForgetIso, Iso.app_hom, Iso.app_inv,
+        ((SheafOfModules.toSheaf X'.ringCatSheaf).map (Stacks.AlgebraicGeometry.unitSmul X' (g.appTop r))) from rfl] at e₂
+  simp only [Stacks.AlgebraicGeometry.leraySmulEdge, Stacks.AlgebraicGeometry.structureSheafH1ForgetIso, Iso.app_hom, Iso.app_inv,
     ← Category.assoc]
   rw [e₁]
   simp only [Category.assoc]
@@ -414,40 +414,40 @@ theorem leraySmulEdge_naturality {X' X : Scheme.{u}} (g : X' ⟶ X) (r : Γ(X, �
   rw [e₂]
 
 /-- **The Leray edge map `H¹(X, 𝒪_X) ⟶ H¹(X', 𝒪_{X'})` is injective** when `g_*𝒪_{X'} = 𝒪_X`. -/
-theorem leraySmulEdge_injective {X' X : Scheme.{u}} (g : X' ⟶ X) (hc : IsIso g.c) :
-    Function.Injective (leraySmulEdge g) := by
-  have := isIso_structureSheafToAbelianPushforward g hc
+theorem _root_.Stacks.AlgebraicGeometry.leraySmulEdge_injective {X' X : Scheme.{u}} (g : X' ⟶ X) (hc : IsIso g.c) :
+    Function.Injective (Stacks.AlgebraicGeometry.leraySmulEdge g) := by
+  have := Stacks.AlgebraicGeometry.isIso_structureSheafToAbelianPushforward g hc
   have hinj := abelianEdgeMap_injective.{u, u} g.base
     ((SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf))
-  have h1 : Function.Injective (structureSheafH1ForgetIso X).hom :=
+  have h1 : Function.Injective (Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X).hom :=
     ((AddCommGrpCat.mono_iff_injective _).1 inferInstance)
   have h2 : Function.Injective ((abelianCohomology.{u, u} X.toTopCat ⊤ 1).map
-      (structureSheafToAbelianPushforward g)) :=
+      (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g)) :=
     ((AddCommGrpCat.mono_iff_injective _).1 inferInstance)
-  have h4 : Function.Injective (structureSheafH1ForgetIso X').inv :=
+  have h4 : Function.Injective (Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X').inv :=
     ((AddCommGrpCat.mono_iff_injective _).1 inferInstance)
   intro a b hab
   exact h1 (h2 (hinj (h4 hab)))
 
 /-- **If the Leray edge map is onto and `H²(X, 𝒪_X) = 0`, then `Γ(X, R¹g_*𝒪_{X'}) = 0`.** The
 second edge map kills the image of the first and is onto. -/
-theorem subsingleton_sections_of_leraySmulEdge_surjective {X' X : Scheme.{u}} (g : X' ⟶ X)
-    (hc : IsIso g.c) (hsurj : Function.Surjective (leraySmulEdge g))
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_sections_of_leraySmulEdge_surjective {X' X : Scheme.{u}} (g : X' ⟶ X)
+    (hc : IsIso g.c) (hsurj : Function.Surjective (Stacks.AlgebraicGeometry.leraySmulEdge g))
     (h₂ : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     Subsingleton (((Scheme.Modules.pushforward g).rightDerived 1).obj
       (SheafOfModules.unit X'.ringCatSheaf)).sections := by
   let FAb := (SheafOfModules.toSheaf X'.ringCatSheaf).obj (SheafOfModules.unit X'.ringCatSheaf)
-  have := isIso_structureSheafToAbelianPushforward g hc
+  have := Stacks.AlgebraicGeometry.isIso_structureSheafToAbelianPushforward g hc
   have hsec2 := abelianSecondEdgeMap_one_surjective g.base FAb
-    (isZero_abelianCohomology_two_pushforward g hc h₂)
+    (Stacks.AlgebraicGeometry.isZero_abelianCohomology_two_pushforward g hc h₂)
   -- the first edge map is onto
   have hedge : Function.Surjective ((abelianEdgeMap.{u, u} g.base 1).app FAb) := by
     intro y
-    obtain ⟨x, hx⟩ := hsurj ((structureSheafH1ForgetIso X').inv y)
-    refine ⟨(abelianCohomology.{u, u} X.toTopCat ⊤ 1).map (structureSheafToAbelianPushforward g)
-      ((structureSheafH1ForgetIso X).hom x), ?_⟩
-    have h4 : Function.Injective (structureSheafH1ForgetIso X').inv :=
+    obtain ⟨x, hx⟩ := hsurj ((Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X').inv y)
+    refine ⟨(abelianCohomology.{u, u} X.toTopCat ⊤ 1).map (Stacks.AlgebraicGeometry.structureSheafToAbelianPushforward g)
+      ((Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X).hom x), ?_⟩
+    have h4 : Function.Injective (Stacks.AlgebraicGeometry.structureSheafH1ForgetIso X').inv :=
       ((AddCommGrpCat.mono_iff_injective _).1 inferInstance)
     exact h4 hx
   have hsec : IsZero ((abelianSections.{u, u} X.toTopCat ⊤).obj
@@ -461,38 +461,38 @@ theorem subsingleton_sections_of_leraySmulEdge_surjective {X' X : Scheme.{u}} (g
     have hz := abelianEdgeMap_comp_abelianSecondEdgeMap.{u, u} g.base FAb
     rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, hz]
     rfl
-  exact subsingleton_sections_rightDerived_one_of_isZero_abelianSections g hsec
+  exact Stacks.AlgebraicGeometry.subsingleton_sections_rightDerived_one_of_isZero_abelianSections g hsec
 
 /-- The ring map `A ⟶ Γ(X, 𝒪_X)` of a scheme over `Spec A`, as used by
 `AlgebraicGeometry.firstCohomologyAsBaseModule`. -/
-abbrev baseToGlobal {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) :
+abbrev _root_.Stacks.AlgebraicGeometry.baseToGlobal {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) :
     A →+* X.ringCatSheaf.obj.obj (op ⊤) :=
   ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
 
 /-- **The Leray edge map is semilinear along `g^♯ : Γ(X, 𝒪_X) ⟶ Γ(X', 𝒪_{X'})`.** -/
-theorem leraySmulEdge_smul {X' X : Scheme.{u}} (g : X' ⟶ X)
-    (r : Γ(X, ⊤)) (x : ↑(structureSheafH1 X)) :
-    leraySmulEdge g ((show X.ringCatSheaf.obj.obj (op ⊤) from r) • x) =
+theorem _root_.Stacks.AlgebraicGeometry.leraySmulEdge_smul {X' X : Scheme.{u}} (g : X' ⟶ X)
+    (r : Γ(X, ⊤)) (x : ↑(Stacks.AlgebraicGeometry.structureSheafH1 X)) :
+    Stacks.AlgebraicGeometry.leraySmulEdge g ((show X.ringCatSheaf.obj.obj (op ⊤) from r) • x) =
       (show X'.ringCatSheaf.obj.obj (op ⊤) from g.appTop r) •
-        (show ↑(structureSheafH1 X') from leraySmulEdge g x) := by
-  rw [smul_rightDerived_evaluationTop_eq X 1 r x,
-    smul_rightDerived_evaluationTop_eq X' 1 (g.appTop r)]
-  have h := ConcreteCategory.congr_hom (leraySmulEdge_naturality g r) x
+        (show ↑(Stacks.AlgebraicGeometry.structureSheafH1 X') from Stacks.AlgebraicGeometry.leraySmulEdge g x) := by
+  rw [Stacks.AlgebraicGeometry.smul_rightDerived_evaluationTop_eq X 1 r x,
+    Stacks.AlgebraicGeometry.smul_rightDerived_evaluationTop_eq X' 1 (g.appTop r)]
+  have h := ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.leraySmulEdge_naturality g r) x
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at h
   exact h
 
 /-- **The Leray edge map as an `A`-linear map** `H¹(X, 𝒪_X) ⟶ H¹(X', 𝒪_{X'})` of schemes over
 `Spec A`. -/
-def lerayEdgeLinearMap {A : Type u} [CommRing A] {X' X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+def _root_.Stacks.AlgebraicGeometry.lerayEdgeLinearMap {A : Type u} [CommRing A] {X' X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     (g : X' ⟶ X) :
-    firstCohomologyAsBaseModule X f →ₗ[A] firstCohomologyAsBaseModule X' (g ≫ f) where
-  toFun x := leraySmulEdge g x
-  map_add' x y := map_add (leraySmulEdge g).hom x y
+    Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f →ₗ[A] Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X' (g ≫ f) where
+  toFun x := Stacks.AlgebraicGeometry.leraySmulEdge g x
+  map_add' x y := map_add (Stacks.AlgebraicGeometry.leraySmulEdge g).hom x y
   map_smul' a x := by
-    have hg : baseToGlobal (g ≫ f) a = g.appTop (baseToGlobal f a) := by
-      rw [baseToGlobal, baseToGlobal, Scheme.Hom.comp_appTop]
+    have hg : Stacks.AlgebraicGeometry.baseToGlobal (g ≫ f) a = g.appTop (Stacks.AlgebraicGeometry.baseToGlobal f a) := by
+      rw [Stacks.AlgebraicGeometry.baseToGlobal, Stacks.AlgebraicGeometry.baseToGlobal, Scheme.Hom.comp_appTop]
       rfl
-    have h := leraySmulEdge_smul g (baseToGlobal f a) x
+    have h := Stacks.AlgebraicGeometry.leraySmulEdge_smul g (Stacks.AlgebraicGeometry.baseToGlobal f a) x
     rw [← hg] at h
     exact h
 
